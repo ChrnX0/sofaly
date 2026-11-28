@@ -81,9 +81,18 @@ object StripHome {
         val mood: Mood = Mood.COLOR,   // 28/11/2026 (pele das Fileiras): o foco é a borda creme; o card não acende na cor
         val worldAnim: WorldAnim = WorldAnim.SCENE,
     ) {
-        /** Largura e altura do card (dp). */
-        val cardW get() = Math.round(format.w * size.k).toFloat()
-        val cardH get() = Math.round(format.h * size.k).toFloat()
+        /**
+         * Pele do Projectivy (o mesmo desenho das Fileiras): no vidro escuro 16:9, o card, o vão, os cantos e o zoom do foco
+         * são os das Fileiras (Paulo, 28/11/2026: "a função e o modo do nosso, mas no visual do Projectivy").
+         */
+        val pele get() = own == Own.DARK && mood != Mood.TILE && format == Format.WIDE
+        /** Largura e altura do card (dp); na pele, o tamanho padrão é o 128x72 das Fileiras. */
+        val cardW get() = if (pele) Math.round(RowsHome.CARD_W * size.k / Size.SMALL.k).toFloat() else Math.round(format.w * size.k).toFloat()
+        val cardH get() = if (pele) Math.round(RowsHome.CARD_H * size.k / Size.SMALL.k).toFloat() else Math.round(format.h * size.k).toFloat()
+        /** Vão entre os cards (dp). */
+        val vao get() = if (pele) RowsHome.DEFAULT.gap.dp else gap.dp
+        /** Quanto o card em foco cresce. */
+        val zoomFoco get() = if (pele) RowsHome.DEFAULT.focusSize.k else 1.08f
         /** Altura do bloco de cards (2 linhas na grade; o nome embaixo do redondo). */
         val blocoH get() = when {
             format.grade -> 2 * cardH + VAO_GRADE
@@ -91,7 +100,7 @@ object StripHome {
             else -> cardH
         }
         /** Raio dos cantos: o redondo é um círculo. */
-        val raio get() = if (format == Format.ROUND) cardH / 2f else corners.dp
+        val raio get() = if (format == Format.ROUND) cardH / 2f else if (pele) RowsHome.DEFAULT.corners.dp else corners.dp
         /** Muda o desenho da HOME: entra na assinatura que a refaz. */
         fun signature() = "${desc.ordinal}${format.ordinal}${size.ordinal}${gap.ordinal}${corners.ordinal}${if (glass) 1 else 0}${if (name) 1 else 0}${own.ordinal}${mood.ordinal}${worldAnim.ordinal}"
     }

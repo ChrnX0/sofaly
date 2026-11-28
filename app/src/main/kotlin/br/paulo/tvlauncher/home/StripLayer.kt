@@ -72,7 +72,6 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         const val SO_ICONE = 1.7f          // "só o escolhido": ícone dos outros, sem placa
         const val SO_OUTROS = 0.72f        // "só o escolhido": tamanho dos outros
         const val NOME_FORA_SOBRA = 28f    // o nome embaixo do redondo pode passar um pouco da largura do círculo
-        const val FOCO_ESCALA = 1.08f      // o card em foco cresce (pele das Fileiras, 28/11/2026), além de subir 4 dp
         const val FOCO_BORDA = 2f          // borda creme do foco (dp), no lugar do anel laranja
         const val PROGRESSO_A = 3f         // barra de progresso dentro do pé do card (dp)
         const val SELO = 6f                // ponto de novidade no canto do card (dp)
@@ -259,16 +258,19 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         val nCols = StripHome.colunas(cards.size, grade)
         // largura de cada COLUNA (na fileira comum, coluna = card)
         val larguras = (0 until nCols).map { col -> if (grade) o.cardW else larguraCard(cards[col], col == s && o.name && fmt.nomeNoFoco, o) }
-        val vao = o.gap.dp
-        val (ini, vis) = StripHome.janela(sCol, larguras, vao, largura() - 2 * StripHome.MARGEM)
+        val vao = o.vao
+        val semMenu = hasWindowFocus() || br.paulo.tvlauncher.FineTuneActivity.aberto
+        // O card em foco cresce (zoom das Fileiras) e abre espaço: os vizinhos se afastam metade do que ele cresceu.
+        val zoom = if (focada && semMenu && fmt != StripHome.Format.ONLY && !grade) o.zoomFoco else 1f
+        val abre = larguras.getOrElse(sCol) { o.cardW } * (zoom - 1f) / 2f
+        val (ini, vis) = StripHome.janela(sCol, larguras, vao, largura() - 2 * StripHome.MARGEM - 2 * abre)
         // x de cada coluna: a 1ª visível começa na margem; as de antes ficam à esquerda, fora (a linha desliza)
         val xs = FloatArray(nCols)
-        var x = StripHome.MARGEM
-        for (i in ini until nCols) { xs[i] = x; x += larguras[i] + vao }
-        x = StripHome.MARGEM
+        var x = StripHome.MARGEM + abre
+        for (i in ini until nCols) { xs[i] = x + (if (i > sCol) 2 * abre else 0f); x += larguras[i] + vao }
+        x = StripHome.MARGEM + abre
         for (i in ini - 1 downTo 0) { x -= larguras[i] + vao; xs[i] = x }
         fun yDe(i: Int) = topo + StripHome.linhaDaGrade(i, grade) * (o.cardH + StripHome.VAO_GRADE)
-        val semMenu = hasWindowFocus() || br.paulo.tvlauncher.FineTuneActivity.aberto
         for ((i, k) in cards.withIndex()) {
             val col = StripHome.coluna(i, grade)
             val escolhido = i == s
@@ -277,7 +279,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             val lp = k.raiz.layoutParams
             if (lp.width != dpi(w)) { lp.width = dpi(w); k.raiz.layoutParams = lp }
             k.nomeFoco.visibility = if (escolhido && o.name && fmt.nomeNoFoco) View.VISIBLE else View.GONE
-            val cresce = if (escolhido && focada && semMenu && fmt != StripHome.Format.ONLY) FOCO_ESCALA else 1f
+            val cresce = if (escolhido) zoom else 1f
             val escala = (if (fmt == StripHome.Format.ONLY) soEscolhido(k, escolhido) else 1f) * cresce
             tingir(k, escolhido, focada)
             moverIconeDoCard(k, escolhido, focada && semMenu && visivel, kotlin.math.abs(col - sCol), o)
@@ -311,11 +313,11 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             }
             if (col - ini in -1..vis) pedirBanner(k, o)
         }
-        // Foco (pele das Fileiras, 28/11/2026): borda creme por cima do card em foco, que sobe 4 dp e cresce 8%; antes era
+        // Foco (pele das Fileiras, 28/11/2026): borda creme por cima do card em foco, que sobe 4 dp e cresce como nas Fileiras; antes era
         // um anel laranja em volta (laranja fica só para marca e progresso). Só com o foco na linha e nenhuma janela por cima.
         cards.getOrNull(s)?.let { _ ->
             val ligado = if (focada && semMenu) 1f else 0f
-            val kf = if (ligado > 0f && fmt != StripHome.Format.ONLY) FOCO_ESCALA else 1f
+            val kf = if (ligado > 0f) zoom else 1f
             val cw = larguras[sCol]; val ch = o.cardH
             (anel.background as? GradientDrawable ?: GradientDrawable().also { anel.background = it }).apply {
                 cornerRadius = dp(o.raio * kf); setColor(0); setStroke(dpi(FOCO_BORDA), DesignTokens.CREAM)
