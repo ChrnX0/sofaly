@@ -261,8 +261,8 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         val vao = o.vao
         val semMenu = hasWindowFocus() || br.paulo.tvlauncher.FineTuneActivity.aberto
         // O card em foco cresce (zoom das Fileiras) e abre espaço: os vizinhos se afastam metade do que ele cresceu.
-        val zoom = if (focada && semMenu && fmt != StripHome.Format.ONLY && !grade) o.zoomFoco else 1f
-        val abre = larguras.getOrElse(sCol) { o.cardW } * (zoom - 1f) / 2f
+        val zoomCard = if (focada && semMenu && fmt != StripHome.Format.ONLY && !grade) o.zoomFoco else 1f
+        val abre = larguras.getOrElse(sCol) { o.cardW } * (zoomCard - 1f) / 2f
         val (ini, vis) = StripHome.janela(sCol, larguras, vao, largura() - 2 * StripHome.MARGEM - 2 * abre)
         // x de cada coluna: a 1ª visível começa na margem; as de antes ficam à esquerda, fora (a linha desliza)
         val xs = FloatArray(nCols)
@@ -279,7 +279,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             val lp = k.raiz.layoutParams
             if (lp.width != dpi(w)) { lp.width = dpi(w); k.raiz.layoutParams = lp }
             k.nomeFoco.visibility = if (escolhido && o.name && fmt.nomeNoFoco) View.VISIBLE else View.GONE
-            val cresce = if (escolhido) zoom else 1f
+            val cresce = if (escolhido) zoomCard else 1f
             val escala = (if (fmt == StripHome.Format.ONLY) soEscolhido(k, escolhido) else 1f) * cresce
             tingir(k, escolhido, focada)
             moverIconeDoCard(k, escolhido, focada && semMenu && visivel, kotlin.math.abs(col - sCol), o)
@@ -317,7 +317,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         // um anel laranja em volta (laranja fica só para marca e progresso). Só com o foco na linha e nenhuma janela por cima.
         cards.getOrNull(s)?.let { _ ->
             val ligado = if (focada && semMenu) 1f else 0f
-            val kf = if (ligado > 0f) zoom else 1f
+            val kf = if (ligado > 0f) zoomCard else 1f
             val cw = larguras[sCol]; val ch = o.cardH
             (anel.background as? GradientDrawable ?: GradientDrawable().also { anel.background = it }).apply {
                 cornerRadius = dp(o.raio * kf); setColor(0); setStroke(dpi(FOCO_BORDA), DesignTokens.CREAM)
