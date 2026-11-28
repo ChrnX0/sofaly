@@ -236,7 +236,7 @@ object ComandosExtras {
                 br.paulo.tvlauncher.home.HomeDimmer.SAVER -> br.paulo.tvlauncher.home.HomeDimmer.set(ctx, false)
             }
             "parada modo=" + (if (br.paulo.tvlauncher.home.HomeDimmer.on(ctx)) "dim" else "saver") +
-                " descanso_ms=" + br.paulo.tvlauncher.privilege.PrivilegioDO.tempoDescanso(ctx)
+                " ambiente_ms=" + br.paulo.tvlauncher.home.CruzOnda3.ambienteMs(ctx) + " descanso_ms=" + br.paulo.tvlauncher.privilege.PrivilegioDO.tempoDescanso(ctx)
         }
         // Jeito dos widgets do descanso: EXTRAS --es o descanso_look [--es hora ring] [--es cartao card] [--es lugar top_end]
         "descanso_look" -> {

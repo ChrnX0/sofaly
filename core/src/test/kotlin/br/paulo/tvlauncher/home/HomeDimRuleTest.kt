@@ -20,6 +20,12 @@ class HomeDimRuleTest {
         assertEquals(HomeDimRule.MAXIMO, HomeDimRule.alpha(cinco + 10 * HomeDimRule.RAMP_MS, cinco))
     }
 
+    @Test fun relogioApagaMasFicaLegivel() {
+        assertEquals(1f, HomeDimRule.relogio(0, cinco))
+        assertEquals(1f, HomeDimRule.relogio(cinco, cinco), 0.001f)
+        assertEquals(HomeDimRule.RELOGIO_MIN, HomeDimRule.relogio(cinco + HomeDimRule.RAMP_MS, cinco), 0.001f)
+    }
+
     @Test fun descansoNuncaNaoEscurece() {
         assertEquals(0f, HomeDimRule.alpha(Long.MAX_VALUE / 2, Int.MAX_VALUE.toLong()))
         assertEquals(0f, HomeDimRule.alpha(cinco * 10, 0))

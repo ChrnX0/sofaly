@@ -4,27 +4,38 @@ package br.paulo.tvlauncher.home
  * Home que vai escurecendo (Paulo, 28/11/2026: "aquela tela que aparece ao esmaecer a home antes de entrar no descanso...
  * eu curto ela... conforme o tempo ela vai esmaecendo mais e mais até ficar bem escura").
  * Por quê: o descanso de tela trocava a home por outra tela; a pessoa prefere ver a própria home, viva, só mais escura.
- * Como: passado o tempo do descanso do Android sem ninguém mexer, um véu preto entra já em [PRIMEIRO] (o mesmo susto suave
- * do "dim" do Android) e sobe devagar até [MAXIMO] em [RAMPA_MS]. Regra pura (testada na JVM); quem desenha é o HomeDimmer.
+ * "O esmaecer" (Paulo, 28/11/2026) = o modo ambiente da cruz: depois de X minutos escolhidos nas Configurações somem os
+ * elementos da home, um véu escuro fica entre o fundo e um relógio com data e clima no canto de baixo à direita. Antes o
+ * descanso de tela vinha depois; agora o véu entra em [PRIMEIRO] e sobe devagar até [MAXIMO] em [RAMP_MS], e o relógio
+ * apaga junto até [RELOGIO_MIN]. Regra pura (testada na JVM); quem desenha é o HomeDimmer.
  */
 object HomeDimRule {
     /** De quanto em quanto tempo a home confere o tempo parado. */
     const val TICK_MS = 10_000L
     /** Do primeiro véu até o mais escuro. */
-    const val RAMP_MS = 10 * 60_000L
+    const val RAMP_MS = 20 * 60_000L
     const val PRIMEIRO = 0.35f
     const val MAXIMO = 0.88f
+    /** O relógio do canto também apaga, mas fica legível. */
+    const val RELOGIO_MIN = 0.55f
     /** O deslocamento de poucos pixels (contra marcar a tela) muda a cada 2 min. */
     const val SHIFT_EVERY_MS = 2 * 60_000L
 
     /**
-     * Opacidade do véu. [inicioMs] = tempo do descanso do Android (SCREEN_OFF_TIMEOUT); 0, negativo ou "nunca"
+     * Opacidade do véu. [inicioMs] = tempo do ambiente escolhido nas Configurações; 0, negativo ou "nunca"
      * ([Int.MAX_VALUE]) = não escurece.
      */
     fun alpha(paradoMs: Long, inicioMs: Long): Float {
         if (inicioMs <= 0 || inicioMs >= Int.MAX_VALUE || paradoMs < inicioMs) return 0f
         val f = ((paradoMs - inicioMs).toFloat() / RAMP_MS).coerceIn(0f, 1f)
         return PRIMEIRO + (MAXIMO - PRIMEIRO) * f
+    }
+
+    /** Opacidade do relógio do canto: 1 quando o véu entra, [RELOGIO_MIN] no mais escuro. */
+    fun relogio(paradoMs: Long, inicioMs: Long): Float {
+        val a = alpha(paradoMs, inicioMs)
+        if (a == 0f) return 1f
+        return 1f - (1f - RELOGIO_MIN) * (a - PRIMEIRO) / (MAXIMO - PRIMEIRO)
     }
 
     /** Deslocamento em passos (-1, 0 ou 1 em x e y), girando a cada [SHIFT_EVERY_MS] enquanto o véu está lá. */

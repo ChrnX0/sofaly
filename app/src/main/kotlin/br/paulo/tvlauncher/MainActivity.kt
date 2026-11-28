@@ -2029,7 +2029,12 @@ class MainActivity : Activity() {
     internal var todosAbertos = false
     /** Entre onResume e onPause: a HOME é o que está na tela (onNewIntent chega ANTES do onResume vindo de um app). */
     internal var homeNaFrente = false
-    internal val dimmer by lazy { br.paulo.tvlauncher.home.HomeDimmer(this) }
+    internal val dimmer by lazy {
+        br.paulo.tvlauncher.home.HomeDimmer(this, fundo = { fundo }, relogio = { montarRelogioCruz() },
+            // os minutos do "esmaecer" (ambiente) nas Configurações; com ele desligado, o tempo do descanso do Android
+            inicioMs = { if (br.paulo.tvlauncher.home.CruzOnda3.ligado(this, br.paulo.tvlauncher.home.CruzOnda3.CHAVE_AMBIENTE))
+                br.paulo.tvlauncher.home.CruzOnda3.ambienteMs(this) else br.paulo.tvlauncher.privilege.PrivilegioDO.tempoDescanso(this).toLong() })
+    }
     internal var cruzTemTv = false
     internal var cruzTemVod = false
     /** A 1ª leitura do player chegou (sem ela a cruz montaria sem a TV e pularia de lugar logo depois). */

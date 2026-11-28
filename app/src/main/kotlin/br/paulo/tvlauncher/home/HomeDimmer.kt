@@ -7,6 +7,7 @@ import android.media.AudioManager
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
@@ -18,13 +19,23 @@ import br.paulo.tvlauncher.privilege.PrivilegioDO
 
 /**
  * A home que vai escurecendo no lugar do descanso de tela (Paulo, 28/11/2026). Regra em [HomeDimRule].
- * Com a home na frente e o modo ligado, a janela segura a tela acesa (FLAG_KEEP_SCREEN_ON): o Android não escurece nem chama o
- * descanso. Passado o tempo do descanso sem tecla, um véu preto por cima de tudo sobe devagar; a home por baixo continua viva
- * (hora, foto que troca). A 1ª tecla só acorda (volume passa direto). Quem apaga a TV de verdade continua sendo o
- * "Desligar sozinha" ([AutoDesligar]), que não depende do descanso. Com um app na frente nada muda.
- * Desligado ([on] = false) volta o descanso de tela de antes (SleepingHome).
+ * É o "esmaecer" de antes (o modo ambiente da cruz), agora em qualquer home (Fileiras também) e sem o descanso depois:
+ * passados os minutos do ambiente (Configurações) sem tecla, somem os elementos da home, um véu escuro entra entre o fundo
+ * e o relógio com data e clima no canto de baixo à direita, e o véu escurece devagar. A foto do fundo continua trocando.
+ * Com a home na frente e o modo ligado, a janela segura a tela acesa (FLAG_KEEP_SCREEN_ON) para o descanso do Android não
+ * entrar; quem apaga a TV continua sendo o "Desligar sozinha" ([AutoDesligar], também nas Configurações), que não depende
+ * do descanso (o "dormir" do sistema fica desligado pelo PrivilegioDO). A 1ª tecla só acorda (volume passa direto).
+ * Com um app na frente nada muda. Desligado ([on] = false): o ambiente da cruz e o descanso de tela de antes.
  */
-class HomeDimmer(private val a: Activity) {
+class HomeDimmer(
+    private val a: Activity,
+    /** O fundo vivo da home: o véu entra logo acima dele; tudo o que está acima some. */
+    private val fundo: () -> View?,
+    /** O relógio do canto (hora, data, clima): o mesmo do ambiente da cruz. */
+    private val relogio: () -> View,
+    /** Minutos sem tecla até o esmaecer (os do ambiente nas Configurações). */
+    private val inicioMs: () -> Long,
+) {
     companion object {
         const val KEY = "idle_mode"        // "dim" (padrão) | "saver" (descanso de tela)
         const val DIM = "dim"
@@ -36,15 +47,19 @@ class HomeDimmer(private val a: Activity) {
 
     private val ui = Handler(Looper.getMainLooper())
     private var veu: View? = null
+    private var hora: View? = null
+    /** Feito uma vez só: ele se pendura no texto do clima da home (um ouvinte por relógio). */
+    private var relogioFeito: View? = null
+    /** Os elementos escondidos e a opacidade que cada um tinha (volta exatamente como estava). */
+    private val escondidos = mutableMapOf<View, Float>()
     private var ultimaTecla = SystemClock.elapsedRealtime()
     private var engolir = -1
-    private var fundoAntes: android.graphics.drawable.Drawable? = null
     private val passo = (2 * a.resources.displayMetrics.density).toInt().coerceAtLeast(1)
     private val tique = object : Runnable {
         override fun run() { conferir(); ui.postDelayed(this, HomeDimRule.TICK_MS) }
     }
 
-    private val escuro get() = (veu?.alpha ?: 0f) > 0.01f
+    val ativo get() = veu != null
 
     fun resume() {
         ui.removeCallbacks(tique)
@@ -66,7 +81,7 @@ class HomeDimmer(private val a: Activity) {
         val volume = e.keyCode == KeyEvent.KEYCODE_VOLUME_UP || e.keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || e.keyCode == KeyEvent.KEYCODE_VOLUME_MUTE
         if (e.keyCode == engolir) { if (e.action == KeyEvent.ACTION_UP) engolir = -1; return true }
         if (e.action == KeyEvent.ACTION_DOWN) ultimaTecla = SystemClock.elapsedRealtime()
-        if (escuro && !volume && e.action == KeyEvent.ACTION_DOWN) { engolir = e.keyCode; acordar(animar = true); return true }
+        if (ativo && !volume && e.action == KeyEvent.ACTION_DOWN) { engolir = e.keyCode; acordar(animar = true); return true }
         return false
     }
 
@@ -80,37 +95,56 @@ class HomeDimmer(private val a: Activity) {
 
     private fun conferir() {
         val p = parado()
-        val inicio = PrivilegioDO.tempoDescanso(a).toLong()
+        val inicio = inicioMs()
         val alvo = HomeDimRule.alpha(p, inicio)
-        if (alvo == 0f) { if (escuro) acordar(animar = true); return }
-        val v = veu ?: montarVeu()
-        v.animate().alpha(alvo).setDuration(if (v.alpha == 0f) 1000L else 2000L).start()
-        val (x, y) = HomeDimRule.shift(p, inicio)
-        a.findViewById<View>(android.R.id.content)?.apply { translationX = (x * passo).toFloat(); translationY = (y * passo).toFloat() }
+        if (alvo == 0f) { if (ativo) acordar(animar = true); return }
+        if (!ativo && !entrar()) return
+        val primeira = (veu?.alpha ?: 0f) == 0f
+        veu?.animate()?.alpha(alvo)?.setDuration(if (primeira) FADE_MS else 2000L)?.start()
+        hora?.let { h ->
+            h.animate().alpha(HomeDimRule.relogio(p, inicio)).setDuration(if (primeira) FADE_MS else 2000L).start()
+            val (x, y) = HomeDimRule.shift(p, inicio)
+            h.translationX = (x * passo).toFloat(); h.translationY = (y * passo).toFloat()
+        }
     }
 
-    private fun montarVeu(): View {
-        val decor = a.window.decorView as ViewGroup
-        // O deslocamento abre uma fresta de 2 dp na borda: preta enquanto o véu está lá.
-        fundoAntes = decor.background
-        decor.setBackgroundColor(Color.BLACK)
-        return View(a).apply {
-            setBackgroundColor(Color.BLACK); alpha = 0f
-            isFocusable = false; isClickable = false; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-            decor.addView(this, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
-            veu = this
+    private fun entrar(): Boolean {
+        val f = fundo() ?: return false
+        val tela = f.parent as? ViewGroup ?: return false
+        val i = tela.indexOfChild(f)
+        for (k in i + 1 until tela.childCount) {
+            val v = tela.getChildAt(k)
+            escondidos[v] = v.alpha
+            v.animate().alpha(0f).setDuration(FADE_MS).start()
         }
+        val margem = (40 * a.resources.displayMetrics.density).toInt()
+        veu = View(a).apply {
+            setBackgroundColor(Color.BLACK); alpha = 0f
+            isFocusable = false; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            tela.addView(this, i + 1, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        }
+        hora = (relogioFeito ?: relogio().also { relogioFeito = it }).apply {
+            animate().cancel(); (parent as? ViewGroup)?.removeView(this)
+            alpha = 0f; translationX = 0f; translationY = 0f
+            tela.addView(this, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.BOTTOM or Gravity.END).apply { marginEnd = (Grade.MARGEM * a.resources.displayMetrics.density).toInt(); bottomMargin = margem })
+        }
+        return true
     }
 
     private fun acordar(animar: Boolean) {
         val v = veu ?: return
-        a.findViewById<View>(android.R.id.content)?.apply { translationX = 0f; translationY = 0f }
-        val tirar = {
-            (v.parent as? ViewGroup)?.removeView(v)
-            if (veu === v) veu = null
-            (a.window.decorView).background = fundoAntes
+        val h = hora
+        veu = null; hora = null
+        val d = if (animar) VOLTA_MS else 0L
+        escondidos.forEach { (view, alfa) -> view.animate().cancel(); view.animate().alpha(alfa).setDuration(d).start() }
+        escondidos.clear()
+        for (x in listOfNotNull(v, h)) {
+            x.animate().cancel()
+            x.animate().alpha(0f).setDuration(d).withEndAction { (x.parent as? ViewGroup)?.removeView(x) }.start()
         }
-        v.animate().cancel()
-        if (animar) v.animate().alpha(0f).setDuration(250L).withEndAction(tirar).start() else tirar()
     }
 }
+
+private const val FADE_MS = 1000L
+private const val VOLTA_MS = 250L
