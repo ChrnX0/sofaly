@@ -175,7 +175,9 @@ class SleepingHome(private val ctx: Context) {
         // (Paulo, 25/11/2026: "o fundo da home não é igual ao fundo do descanso"). "Do tema" na barra continua no tema.
         val v = background(ctx)
         val fotoDaBarra = br.paulo.tvlauncher.home.StripBackground.choice(ctx).takeIf {
-            (v == BG_HOME || v == BG_PHOTOS) && br.paulo.tvlauncher.home.BottomBar.strip(ctx) &&
+            // Fileiras também (28/11/2026: a home nas Fileiras mostra a foto, o descanso caía no fundo escuro do tema)
+            (v == BG_HOME || v == BG_PHOTOS) &&
+                (br.paulo.tvlauncher.home.BottomBar.strip(ctx) || br.paulo.tvlauncher.home.BottomBar.rows(ctx)) &&
                 it != br.paulo.tvlauncher.home.StripBackground.Choice.THEME
         }
         raiz.addView(when {
