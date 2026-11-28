@@ -62,6 +62,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     private companion object {
         const val TRILHO_ICONE = 16f; const val TRILHO_VAO = 6f; const val TRILHO_OUTROS = 0.75f
         const val ROTULO_SP = 11f          // nome dentro do card
+        const val ICONE_SO = 0.5f          // card nosso com a pele do tema: só o ícone, como o das Fileiras (RowsLayer: cardH * 0.5)
         const val ICONE_LADO = 0.34f       // card nosso: ícone ao lado do nome (fração da altura; 0.42 até a pele de 28/11/2026)
         const val LADO_VAO = 6f            // dp entre o ícone e o nome
         /** Conjuntos de traço de uma cor só (Linha e Símbolo): esses ganham a tinta da placa; o Duotom tem halo e fica. */
@@ -617,11 +618,14 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             raiz.clipToOutline = true
             val banner = ImageView(context).apply { scaleType = ImageView.ScaleType.CENTER_CROP; visibility = View.GONE }
             raiz.addView(banner, LayoutParams(dpi(o.cardW), LayoutParams.MATCH_PARENT))
-            val lado = own != null && fmt.rotuloDentro   // ícone ao lado do nome
+            // Com a pele do tema, o card nosso é o das Fileiras: só o ícone, maior e no meio, sem o nome (o nome do app em foco
+            // já está na linha do mundo). Paulo, 28/11/2026: "os cards eu pedi no mesmo visual da foto".
+            val soIcone = tema != null
+            val lado = own != null && fmt.rotuloDentro && !soIcone   // ícone ao lado do nome
             val proprio = LinearLayout(context).apply {
                 orientation = if (lado) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL; gravity = Gravity.CENTER
             }
-            val rotulo = if (!fmt.rotuloDentro) null else texto(ROTULO_SP, forte, if (claro) DesignTokens.NIGHT else DesignTokens.CREAM).apply {
+            val rotulo = if (!fmt.rotuloDentro || soIcone) null else texto(ROTULO_SP, forte, if (claro) DesignTokens.NIGHT else DesignTokens.CREAM).apply {
                 setShadowLayer(0f, 0f, 0f, 0)   // dentro do card não leva a sombra da linha do mundo
                 includeFontPadding = false; gravity = Gravity.CENTER; text = item.nome
                 breakStrategy = android.text.Layout.BREAK_STRATEGY_BALANCED
@@ -637,6 +641,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             val tamIcone = o.cardH * when {
                 fmt == StripHome.Format.LOGO -> 0.8f
                 fmt == StripHome.Format.ROUND -> 0.6f
+                soIcone -> ICONE_SO
                 lado -> ICONE_LADO
                 rotulo == null -> 0.56f
                 duasLinhas -> 0.36f
