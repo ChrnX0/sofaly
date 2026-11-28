@@ -26,6 +26,16 @@ class HomeDimRuleTest {
         assertEquals(HomeDimRule.RELOGIO_MIN, HomeDimRule.relogio(cinco + HomeDimRule.RAMP_MS, cinco), 0.001f)
     }
 
+    @Test fun escureceAteAHoraDeDesligar() {
+        val tres = 180 * 60_000L
+        assertEquals(tres - cinco, HomeDimRule.rampa(cinco, tres))
+        assertEquals(HomeDimRule.RAMP_MS, HomeDimRule.rampa(cinco, 0))
+        assertEquals(HomeDimRule.RAMP_MIN_MS, HomeDimRule.rampa(cinco, cinco + 60_000L))
+        val r = HomeDimRule.rampa(cinco, tres)
+        assertEquals(HomeDimRule.MAXIMO, HomeDimRule.alpha(tres, cinco, r))
+        assertTrue(HomeDimRule.alpha(tres / 2, cinco, r) < HomeDimRule.MAXIMO)
+    }
+
     @Test fun descansoNuncaNaoEscurece() {
         assertEquals(0f, HomeDimRule.alpha(Long.MAX_VALUE / 2, Int.MAX_VALUE.toLong()))
         assertEquals(0f, HomeDimRule.alpha(cinco * 10, 0))

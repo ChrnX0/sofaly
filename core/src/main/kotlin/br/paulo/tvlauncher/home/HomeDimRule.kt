@@ -12,8 +12,17 @@ package br.paulo.tvlauncher.home
 object HomeDimRule {
     /** De quanto em quanto tempo a home confere o tempo parado. */
     const val TICK_MS = 10_000L
-    /** Do primeiro véu até o mais escuro. */
+    /** Do primeiro véu até o mais escuro, quando não há hora de desligar (o "Desligar sozinha" em Nunca). */
     const val RAMP_MS = 20 * 60_000L
+    /** A rampa mais curta, quando o desligar vem logo depois do esmaecer. */
+    const val RAMP_MIN_MS = 5 * 60_000L
+
+    /**
+     * Quanto dura o escurecer (Paulo, 28/11/2026: "gradualmente o fundo vai esmaecendo até dar o tempo de desligar a
+     * tela"): do esmaecer até o "Desligar sozinha" ([desligarMs] sem tecla; 0 = nunca → [RAMP_MS]).
+     */
+    fun rampa(inicioMs: Long, desligarMs: Long): Long =
+        if (desligarMs <= 0 || desligarMs <= inicioMs) RAMP_MS else (desligarMs - inicioMs).coerceAtLeast(RAMP_MIN_MS)
     const val PRIMEIRO = 0.35f
     const val MAXIMO = 0.88f
     /** O relógio do canto também apaga, mas fica legível. */
@@ -25,15 +34,15 @@ object HomeDimRule {
      * Opacidade do véu. [inicioMs] = tempo do ambiente escolhido nas Configurações; 0, negativo ou "nunca"
      * ([Int.MAX_VALUE]) = não escurece.
      */
-    fun alpha(paradoMs: Long, inicioMs: Long): Float {
+    fun alpha(paradoMs: Long, inicioMs: Long, rampaMs: Long = RAMP_MS): Float {
         if (inicioMs <= 0 || inicioMs >= Int.MAX_VALUE || paradoMs < inicioMs) return 0f
-        val f = ((paradoMs - inicioMs).toFloat() / RAMP_MS).coerceIn(0f, 1f)
+        val f = ((paradoMs - inicioMs).toFloat() / rampaMs.coerceAtLeast(1)).coerceIn(0f, 1f)
         return PRIMEIRO + (MAXIMO - PRIMEIRO) * f
     }
 
     /** Opacidade do relógio do canto: 1 quando o véu entra, [RELOGIO_MIN] no mais escuro. */
-    fun relogio(paradoMs: Long, inicioMs: Long): Float {
-        val a = alpha(paradoMs, inicioMs)
+    fun relogio(paradoMs: Long, inicioMs: Long, rampaMs: Long = RAMP_MS): Float {
+        val a = alpha(paradoMs, inicioMs, rampaMs)
         if (a == 0f) return 1f
         return 1f - (1f - RELOGIO_MIN) * (a - PRIMEIRO) / (MAXIMO - PRIMEIRO)
     }

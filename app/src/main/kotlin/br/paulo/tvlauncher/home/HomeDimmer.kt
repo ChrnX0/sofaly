@@ -96,13 +96,14 @@ class HomeDimmer(
     private fun conferir() {
         val p = parado()
         val inicio = inicioMs()
-        val alvo = HomeDimRule.alpha(p, inicio)
+        val rampa = HomeDimRule.rampa(inicio, AutoDesligar.minutos(a) * 60_000L)
+        val alvo = HomeDimRule.alpha(p, inicio, rampa)
         if (alvo == 0f) { if (ativo) acordar(animar = true); return }
         if (!ativo && !entrar()) return
         val primeira = (veu?.alpha ?: 0f) == 0f
         veu?.animate()?.alpha(alvo)?.setDuration(if (primeira) FADE_MS else 2000L)?.start()
         hora?.let { h ->
-            h.animate().alpha(HomeDimRule.relogio(p, inicio)).setDuration(if (primeira) FADE_MS else 2000L).start()
+            h.animate().alpha(HomeDimRule.relogio(p, inicio, rampa)).setDuration(if (primeira) FADE_MS else 2000L).start()
             val (x, y) = HomeDimRule.shift(p, inicio)
             h.translationX = (x * passo).toFloat(); h.translationY = (y * passo).toFloat()
         }
