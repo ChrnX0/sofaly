@@ -51,14 +51,16 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
     ilhaVeu = veu
 
     val sombra = 0x99000000.toInt()
+    val canto = ilhaNoCanto()
     // Ponto calmo em branco apagado (crítica de design 19/11/2026): laranja só no foco; âmbar/vermelho seguem como semáforo.
     val ponto = View(this).apply { background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(ILHA_PONTO_CALMO) } }
     ilhaPontoView = ponto
     val hora = RelogioTela(this, data = false).apply {
         format12Hour = "HH:mm"; format24Hour = "HH:mm"
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
+        // No canto (barra única, 28/11/2026): a hora grande e fina das Fileiras.
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, if (canto) 24f else 20f)
         setTextColor(Color.WHITE)
-        typeface = Typeface.create(fonteUi, Typeface.BOLD)
+        typeface = if (canto) br.paulo.tvlauncher.settings.Fontes.nunito(this@montarIlha, 300) else Typeface.create(fonteUi, Typeface.BOLD)
         includeFontPadding = false
     }
     ilhaHora = hora
@@ -82,7 +84,8 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
     val icone = ImageView(this).apply { visibility = View.GONE }
     val barras = BarrasSom(this).apply { visibility = View.GONE }
     val txt = texto(18f, Estilo.TEXTO, fonteUi).apply {
-        includeFontPadding = false; maxLines = 1; ellipsize = TextUtils.TruncateAt.END; maxWidth = dp(ILHA_TEXTO_MAX)
+        includeFontPadding = false; maxLines = 1; ellipsize = TextUtils.TruncateAt.END; maxWidth = dp(if (canto) ILHA_TEXTO_MAX + 120 else ILHA_TEXTO_MAX)
+        if (canto) typeface = br.paulo.tvlauncher.settings.Fontes.nunito(this@montarIlha, 300)
     }
     val extra = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
@@ -109,27 +112,47 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
     val pilula = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        background = GradientDrawable().apply {
+        background = if (canto) Estilo.fundo(this@montarIlha, ILHA_VIDRO, 21, 0x1FFFFFFF) else GradientDrawable().apply {
             cornerRadius = dp(br.paulo.tvlauncher.Estilo.RAIO).toFloat(); setColor(0xC70B0B0B.toInt()); setStroke(dp(1), 0x1FFFFFFF)
         }
         setPaddingRelative(dp(14), 0, dp(16), 0)
         // O leitor de tela lê a fila inteira (antes a pílula era invisível para ele e para o MCP).
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
         accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
-        addView(mundo, LinearLayout.LayoutParams(WRAP, WRAP))
-        addView(ponto, LinearLayout.LayoutParams(dp(8), dp(8)).apply { marginEnd = dp(10) })
-        addView(hora)
-        addView(trilho)
-        addView(temp, LinearLayout.LayoutParams(WRAP, WRAP).apply { marginStart = dp(10) })
-        addView(extra, LinearLayout.LayoutParams(WRAP, WRAP).apply { marginStart = dp(12) })
-        addView(contador, LinearLayout.LayoutParams(WRAP, WRAP).apply { marginStart = dp(10) })
+        if (canto) {
+            // Barra única (Paulo, 28/11/2026: "uma fusão do que temos hoje com a nossa ilha"): a Ilha e a pílula de status
+            // das Fileiras viram uma só, no alto à direita: [ponto] [evento] | Wi-Fi, engrenagem, hora. Ancorada na
+            // direita, ela cresce para a esquerda quando chega um evento. A temperatura sai (o clima está em Ferramentas).
+            temp.visibility = View.GONE
+            addView(ponto, LinearLayout.LayoutParams(dp(7), dp(7)))
+            addView(extra, LinearLayout.LayoutParams(WRAP, WRAP).apply { marginStart = dp(10) })
+            addView(contador, LinearLayout.LayoutParams(WRAP, WRAP).apply { marginStart = dp(10) })
+            addView(trilho)
+            addView(View(this@montarIlha).apply { setBackgroundColor(0x33FFFFFF) },
+                LinearLayout.LayoutParams(dp(1), dp(20)).apply { marginStart = dp(12); marginEnd = dp(12) })
+            addView(ImageView(this@montarIlha).apply { setImageDrawable(WifiGlyph(br.paulo.tvlauncher.DesignTokens.CREAM)) },
+                LinearLayout.LayoutParams(dp(17), dp(17)))
+            addView(ImageView(this@montarIlha).apply {
+                setImageDrawable(IconeCruz(IconeCruz.Tipo.CONFIG, IconeCruz.Estilo.LINHA).apply { corFixa = br.paulo.tvlauncher.DesignTokens.CREAM })
+            }, LinearLayout.LayoutParams(dp(19), dp(19)).apply { marginStart = dp(10); marginEnd = dp(12) })
+            addView(hora)
+        } else {
+            addView(mundo, LinearLayout.LayoutParams(WRAP, WRAP))
+            addView(ponto, LinearLayout.LayoutParams(dp(8), dp(8)).apply { marginEnd = dp(10) })
+            addView(hora)
+            addView(trilho)
+            addView(temp, LinearLayout.LayoutParams(WRAP, WRAP).apply { marginStart = dp(10) })
+            addView(extra, LinearLayout.LayoutParams(WRAP, WRAP).apply { marginStart = dp(12) })
+            addView(contador, LinearLayout.LayoutParams(WRAP, WRAP).apply { marginStart = dp(10) })
+        }
     }
     // Pílula SEMPRE no centro (Paulo, 22/11/2026: "dinâmica" = se adapta ao que aparece nela). Mora numa faixa da
     // largura da tela só dela: a troca de tamanho anima nessa faixa (cresce/encolhe para os dois lados igual, como a
     // Dynamic Island) sem animar mais nada da HOME.
     val palco = FrameLayout(this).apply { clipChildren = false; clipToPadding = false; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }
-    palco.addView(pilula, FrameLayout.LayoutParams(WRAP, dp(40), Gravity.CENTER_HORIZONTAL))
-    raiz.addView(palco, FrameLayout.LayoutParams(MATCH, dp(40), Gravity.TOP).apply {
+    palco.addView(pilula, if (canto) FrameLayout.LayoutParams(WRAP, dp(42), Gravity.END).apply { marginEnd = dp(Grade.MARGEM) }
+        else FrameLayout.LayoutParams(WRAP, dp(40), Gravity.CENTER_HORIZONTAL))
+    raiz.addView(palco, FrameLayout.LayoutParams(MATCH, dp(42), Gravity.TOP).apply {
         topMargin = dp(TOPO_PALCO + (ALTURA_TOPO - 40) / 2)
     })
     // 18sp, a menor letra da HOME (TelasTest, 25/11/2026: com 15sp a dica "amanhã 6:45 · ▲ para abrir" ficava abaixo).
@@ -140,8 +163,9 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
         alpha = 0f
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO   // a pílula já lê a fila inteira
     }
-    raiz.addView(dica, FrameLayout.LayoutParams(WRAP, WRAP, Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply {
+    raiz.addView(dica, FrameLayout.LayoutParams(WRAP, WRAP, Gravity.TOP or (if (canto) Gravity.END else Gravity.CENTER_HORIZONTAL)).apply {
         topMargin = dp(TOPO_PALCO + (ALTURA_TOPO - 40) / 2 + 46)
+        if (canto) marginEnd = dp(Grade.MARGEM)
     })
     ilhaDica = dica
     ilhaPilula = pilula; ilhaExtra = extra; ilhaIcone = icone; ilhaBarras = barras; ilhaTexto = txt; ilhaTemp = temp
@@ -153,6 +177,12 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
     ui.post(tarefaIlhaTique)
     cruz?.categoriaAtual()?.let { mundoNaIlha(it) }
 }
+
+/** A Ilha mora no alto à direita, junto com Wi-Fi, engrenagem e hora (barra única; 28/11/2026). */
+internal fun MainActivity.ilhaNoCanto(): Boolean = cruz?.faixa == true && cruz?.fileiras != true
+
+/** Vidro da pílula do canto: o grafite translúcido da pílula das Fileiras. */
+private const val ILHA_VIDRO = 0x8C282828.toInt()
 
 /**
  * Põe o mundo em foco na pílula (modo [WorldLabel.Place.PILL]) e tira o nome da coluna. Sem pílula (outra barra) ou no
@@ -362,8 +392,22 @@ internal fun MainActivity.aplicarIlha() {
         extra.visibility = View.GONE
         ilhaBarras?.tocando = false
     } else {
-        ilhaTexto?.text = e.texto
-        ilhaTexto?.setTextColor(if (e.atencao) Estilo.ATENCAO else Estilo.TEXTO)
+        if (ilhaNoCanto()) {
+            // título em negrito (âmbar se pede atenção) e o detalhe fino e mais apagado
+            val (titulo, detalhe) = BarraIlha.tituloEDetalhe(e.texto)
+            val sb = android.text.SpannableStringBuilder(titulo)
+            sb.setSpan(android.text.style.TypefaceSpan(br.paulo.tvlauncher.settings.Fontes.nunito(this, 600)), 0, sb.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            sb.setSpan(android.text.style.ForegroundColorSpan(if (e.atencao) Estilo.ATENCAO else Estilo.TEXTO), 0, sb.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            if (detalhe.isNotEmpty()) {
+                val ini = sb.length
+                sb.append("  ").append(detalhe)
+                sb.setSpan(android.text.style.ForegroundColorSpan(0xBFFFF3E6.toInt()), ini, sb.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+            ilhaTexto?.text = sb
+        } else {
+            ilhaTexto?.text = e.texto
+            ilhaTexto?.setTextColor(if (e.atencao) Estilo.ATENCAO else Estilo.TEXTO)
+        }
         val ic: Drawable? = when (e.tipo) {
             BarraIlha.Tipo.SEM_INTERNET -> IconeApp(IconeApp.Tipo.SEM_REDE, Estilo.ATENCAO)
             BarraIlha.Tipo.TIMER -> IconeApp(IconeApp.Tipo.TIMER)
@@ -386,7 +430,10 @@ internal fun MainActivity.aplicarIlha() {
         ilhaBarras?.tocando = e.tipo == BarraIlha.Tipo.TOCANDO && e.tocando
         extra.visibility = View.VISIBLE
     }
-    ilhaTemp?.visibility = if (e != null || ilhaTemp?.text.isNullOrEmpty()) View.GONE else View.VISIBLE
+    ilhaTemp?.visibility = if (e != null || ilhaTemp?.text.isNullOrEmpty() || ilhaNoCanto()) View.GONE else View.VISIBLE
+    // No canto o ponto toma a cor do evento da vez (os de atenção seguem o semáforo, pintado em atualizarIlha)
+    if (ilhaNoCanto() && BarraIlha.ponto(fila) == BarraIlha.Ponto.CALMO) (ilhaPontoView?.background as? GradientDrawable)?.setColor(
+        e?.let { BarraIlha.corDoPonto(it.tipo) }?.let { br.paulo.tvlauncher.settings.IconPalette.cor(it) } ?: ILHA_PONTO_CALMO)
 }
 
 /** Ao acordar a TV (Ilha): a barra fica aberta por 4 s, para quem chega ver tudo, e recolhe se o foco está na cruz. */
