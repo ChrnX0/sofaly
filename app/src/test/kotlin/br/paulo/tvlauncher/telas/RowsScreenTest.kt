@@ -46,7 +46,8 @@ class RowsScreenTest {
         saida.mkdirs()
         val app = RuntimeEnvironment.getApplication()
         SplashOverlay.setEnabled(app, false)
-        assertEquals("fileiras são o jeito de fábrica", BottomBar.Mode.ROWS, BottomBar.mode(app))
+        // 28/11/2026: a barra única voltou a ser o jeito de fábrica; as Fileiras são opção.
+        BottomBar.setMode(app, BottomBar.Mode.ROWS)
         System.setProperty("https.proxyHost", "127.0.0.1"); System.setProperty("https.proxyPort", "9")
         val a = Robolectric.buildActivity(MainActivity::class.java).setup().get()
         fun esperar() = repeat(6) { Thread.sleep(100); ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS) }
