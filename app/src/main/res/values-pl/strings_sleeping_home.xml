@@ -29,4 +29,8 @@
     <string name="sh_fundo_home">Jak ekran główny</string>
     <string name="sh_fundo_fotos">Zdjęcia i filmy po kolei</string>
     <string name="sh_fundo_arquivo">Plik tylko dla wygaszacza</string>
+    <string name="sh_modo">Gdy telewizor stoi na ekranie głównym</string>
+    <string name="sh_modo_det">Gdy nikt nie używa pilota, ekran główny powoli ciemnieje, aż będzie bardzo ciemny. Albo włącza się wygaszacz ekranu.</string>
+    <string name="sh_modo_escurecer">Ekran główny ciemnieje</string>
+    <string name="sh_modo_descanso">Wygaszacz ekranu</string>
 </resources>

@@ -29,4 +29,8 @@
     <string name="sh_fundo_home">Uguale alla home</string>
     <string name="sh_fundo_fotos">Foto e video che scorrono</string>
     <string name="sh_fundo_arquivo">Un file solo per il salvaschermo</string>
+    <string name="sh_modo">Quando la TV resta sulla home</string>
+    <string name="sh_modo_det">Se nessuno usa il telecomando, la home si scurisce piano fino a diventare molto scura. Oppure parte il salvaschermo.</string>
+    <string name="sh_modo_escurecer">La home si scurisce</string>
+    <string name="sh_modo_descanso">Salvaschermo</string>
 </resources>

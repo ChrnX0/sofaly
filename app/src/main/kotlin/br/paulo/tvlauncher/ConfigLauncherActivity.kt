@@ -657,6 +657,15 @@ class ConfigLauncherActivity : Activity() {
             else linhaDescanso.detalhe(getString(R.string.cfg_nao_gravou_do))
         }
         c.addView(linhaDescanso, lp())
+        // Home que vai escurecendo (Paulo, 28/11/2026) ou o descanso de tela de antes. OK alterna e grava na hora.
+        fun rotuloModo(dim: Boolean) = getString(if (dim) R.string.sh_modo_escurecer else R.string.sh_modo_descanso)
+        lateinit var linhaModo: LinhaCfg
+        linhaModo = linha(getString(R.string.sh_modo), getString(R.string.sh_modo_det),
+            valor = rotuloModo(br.paulo.tvlauncher.home.HomeDimmer.on(this))) {
+            val novo = !br.paulo.tvlauncher.home.HomeDimmer.on(this)
+            br.paulo.tvlauncher.home.HomeDimmer.set(this, novo); linhaModo.valor(rotuloModo(novo))
+        }
+        c.addView(linhaModo, lp())
         // Home que adormece (SleepingHome, 21/11/2026): a faixa de baixo roda sozinha (15 s, 30 s, 1 min ou desligado) e o
         // vidro atrás dela é opcional. Substituem as escolhas do protetor antigo (relógios, widgets, 14 liga/desliga).
         fun rotuloRodar(sg: Int) = when (sg) { 0 -> getString(R.string.sh_rodar_desl); 60 -> getString(R.string.sh_rodar_min); else -> getString(R.string.sh_rodar_s, sg) }

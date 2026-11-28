@@ -229,6 +229,15 @@ object ComandosExtras {
             M.firstOrNull { it.name.equals(n, true) }?.let { Extras.definirNumero(ctx, br.paulo.tvlauncher.home.StripHome.KEY_WORLD_ANIM, it.ordinal); "animacao_mundo=${it.name} (aperte HOME)" }
                 ?: "animacao_mundo=${br.paulo.tvlauncher.home.StripHome.options(ctx).worldAnim}; opções: ${M.joinToString { it.name.lowercase() }}"
         }
+        // Home que vai escurecendo × descanso de tela (28/11/2026): EXTRAS --es o parada [--es modo dim|saver]
+        "parada" -> {
+            when (i.getStringExtra("modo")?.lowercase()) {
+                br.paulo.tvlauncher.home.HomeDimmer.DIM -> br.paulo.tvlauncher.home.HomeDimmer.set(ctx, true)
+                br.paulo.tvlauncher.home.HomeDimmer.SAVER -> br.paulo.tvlauncher.home.HomeDimmer.set(ctx, false)
+            }
+            "parada modo=" + (if (br.paulo.tvlauncher.home.HomeDimmer.on(ctx)) "dim" else "saver") +
+                " descanso_ms=" + br.paulo.tvlauncher.privilege.PrivilegioDO.tempoDescanso(ctx)
+        }
         // Jeito dos widgets do descanso: EXTRAS --es o descanso_look [--es hora ring] [--es cartao card] [--es lugar top_end]
         "descanso_look" -> {
             val L = br.paulo.tvlauncher.screensaver.SleepingLook
