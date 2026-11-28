@@ -128,7 +128,7 @@ class HomeDimmer(
             animate().cancel(); (parent as? ViewGroup)?.removeView(this)
             alpha = 0f; translationX = 0f; translationY = 0f
             tela.addView(this, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
-                Gravity.BOTTOM or Gravity.END).apply { marginEnd = (Grade.MARGEM * a.resources.displayMetrics.density).toInt(); bottomMargin = margem })
+                Gravity.BOTTOM or Gravity.START).apply { marginStart = (Grade.MARGEM * a.resources.displayMetrics.density).toInt(); bottomMargin = margem })
         }
         return true
     }

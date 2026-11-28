@@ -2030,7 +2030,7 @@ class MainActivity : Activity() {
     /** Entre onResume e onPause: a HOME é o que está na tela (onNewIntent chega ANTES do onResume vindo de um app). */
     internal var homeNaFrente = false
     internal val dimmer by lazy {
-        br.paulo.tvlauncher.home.HomeDimmer(this, fundo = { fundo }, relogio = { montarRelogioCruz() },
+        br.paulo.tvlauncher.home.HomeDimmer(this, fundo = { fundo }, relogio = { br.paulo.tvlauncher.home.DimClock(this) },
             // os minutos do "esmaecer" (ambiente) nas Configurações; com ele desligado, o tempo do descanso do Android
             inicioMs = { if (br.paulo.tvlauncher.home.CruzOnda3.ligado(this, br.paulo.tvlauncher.home.CruzOnda3.CHAVE_AMBIENTE))
                 br.paulo.tvlauncher.home.CruzOnda3.ambienteMs(this) else br.paulo.tvlauncher.privilege.PrivilegioDO.tempoDescanso(this).toLong() })
