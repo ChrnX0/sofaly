@@ -74,7 +74,10 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         const val NOME_FORA_SOBRA = 28f    // o nome embaixo do redondo pode passar um pouco da largura do círculo
         const val FOCO_BORDA = 2f          // borda creme do foco (dp), no lugar do anel laranja
         const val PROGRESSO_A = 3f         // barra de progresso dentro do pé do card (dp)
-        const val SELO = 6f                // ponto de novidade no canto do card (dp)
+        const val SELO = 6f                // ponto da etiqueta de novidade (dp)
+        const val ETIQUETA_SP = 10f        // palavra da etiqueta de novidade
+        const val ETIQUETA_FUNDO = 0xCC141414.toInt()
+        const val ETIQUETA_FIO = 0x2EFFFFFF
         const val DESC_MAX = 640f          // o estado não passa disto (dp); o que sobra anda devagar
         const val ROLA_DP_S = 40f          // velocidade do texto andando (dp por segundo)
         const val ROLA_ESPERA = 1800L      // parado no começo e no fim antes de andar / voltar
@@ -152,6 +155,26 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         anel.elevation = dp(14f)
         anel.alpha = 0f
         addView(anel, LayoutParams(0, 0))
+    }
+
+    /** A palavra da etiqueta de novidade; "Parou em" não leva (já tem a barra de progresso). */
+    private fun seloDe(sit: CruzLogica.Situacao?): String? {
+        if (sit == null || sit.texto.isBlank()) return null
+        return when (sit.rotulo) {
+            context.getString(R.string.cruz_canto_parou) -> null
+            context.getString(R.string.cruz_canto_no_ar) -> context.getString(R.string.strip_selo_ao_vivo)
+            else -> sit.rotulo.uppercase()
+        }
+    }
+
+    /** Etiqueta de vidro: ponto laranja + palavra curta em maiúsculas. */
+    private fun etiqueta(palavra: String) = LinearLayout(context).apply {
+        orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+        background = Estilo.fundo(context, ETIQUETA_FUNDO, 99, ETIQUETA_FIO)
+        setPaddingRelative(dpi(6f), dpi(2f), dpi(7f), dpi(2f))
+        addView(View(context).apply { background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(Estilo.ACENTO) } },
+            LinearLayout.LayoutParams(dpi(SELO), dpi(SELO)).apply { marginEnd = dpi(4f) })
+        addView(texto(ETIQUETA_SP, forte, DesignTokens.CREAM).apply { setShadowLayer(0f, 0f, 0f, 0); letterSpacing = 0.06f; text = palavra })
     }
 
     private fun texto(sp: Float, tf: Typeface, cor: Int) = TextView(context).apply {
@@ -683,10 +706,10 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
                 raiz.addView(View(context).apply { setBackgroundColor(Estilo.ACENTO); pivotX = 0f; scaleX = p },
                     LayoutParams(dpi(o.cardW), dpi(PROGRESSO_A), Gravity.BOTTOM or Gravity.START))
             }
-            // Novidade agora (no ar, episódio novo, tocando): um ponto da marca no canto, como o selo das Fileiras.
-            if (item.situacao?.texto?.isNotBlank() == true) raiz.addView(View(context).apply {
-                background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(Estilo.ACENTO) }
-            }, LayoutParams(dpi(SELO), dpi(SELO), Gravity.TOP or Gravity.END).apply { topMargin = dpi(6f); marginEnd = dpi(6f) })
+            // Novidade agora: etiqueta de vidro no canto com a palavra (AO VIVO, GRAVANDO, TOCANDO...), ponto da marca antes
+            // (Paulo, 28/11/2026: "pontinho não é intuitivo", escolheu a etiqueta; refs. Tubi "New Episode", Insight Timer "LIVE").
+            seloDe(item.situacao)?.let { palavra -> raiz.addView(etiqueta(palavra),
+                LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.END).apply { topMargin = dpi(5f); marginEnd = dpi(5f) }) }
             addView(raiz, indexOfChild(anel), LayoutParams(dpi(o.cardW), dpi(o.cardH)))
             // Redondo: o nome fica embaixo do círculo, sempre à vista (como os apps de um celular).
             val fora = if (!fmt.nomeEmbaixo) null else texto(12f, media, desc2).apply {
