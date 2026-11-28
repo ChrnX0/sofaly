@@ -433,6 +433,7 @@ class MainActivity : Activity() {
         super.onResume()
         desligarPrevia()   // na frente de novo: o onResume abaixo já confere a aparência
         homeNaFrente = true
+        dimmer.resume()   // a home que vai escurecendo no lugar do descanso (28/11/2026)
         // A HOME foi recriada (pouca memória) e o pedido de PIN de um app travado veio no Intent do onCreate.
         br.paulo.tvlauncher.home.TravaCartaoTv.doIntent(intent)?.let { abrir(it) }
         // "Abrir ao ligar" (menu do card, bloco 4 do clone): na 1ª HOME depois de a TV ligar do zero, abre o app escolhido.
@@ -615,6 +616,7 @@ class MainActivity : Activity() {
         super.onPause()
         ligarPrevia()
         homeNaFrente = false
+        dimmer.pause()
         br.paulo.tvlauncher.home.PluginWidgetsTv.parar()
         SonsCruz.naFrente = false
         ui.removeCallbacks(tarefaIlhaTique); ui.removeCallbacks(tarefaIlhaGira)
@@ -2027,6 +2029,12 @@ class MainActivity : Activity() {
     internal var todosAbertos = false
     /** Entre onResume e onPause: a HOME é o que está na tela (onNewIntent chega ANTES do onResume vindo de um app). */
     internal var homeNaFrente = false
+    internal val dimmer by lazy {
+        br.paulo.tvlauncher.home.HomeDimmer(this, fundo = { fundo }, relogio = { br.paulo.tvlauncher.home.DimClock(this) },
+            // os minutos do "esmaecer" (ambiente) nas Configurações; com ele desligado, o tempo do descanso do Android
+            inicioMs = { if (br.paulo.tvlauncher.home.CruzOnda3.ligado(this, br.paulo.tvlauncher.home.CruzOnda3.CHAVE_AMBIENTE))
+                br.paulo.tvlauncher.home.CruzOnda3.ambienteMs(this) else br.paulo.tvlauncher.privilege.PrivilegioDO.tempoDescanso(this).toLong() })
+    }
     internal var cruzTemTv = false
     internal var cruzTemVod = false
     /** A 1ª leitura do player chegou (sem ela a cruz montaria sem a TV e pularia de lugar logo depois). */
@@ -2816,6 +2824,7 @@ class MainActivity : Activity() {
 
     /** Teclas da HOME: o ambiente, o "Todos os apps" (Voltar fecha, OK segurado = opções) e ▲ segurado na cruz. */
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (dimmer.key(event)) return true   // home escurecida: a 1ª tecla só acorda
         // Tecla durante a abertura com a logo: a logo sai na hora e a tecla segue para a HOME.
         if (event.action == KeyEvent.ACTION_DOWN && SplashOverlay.showing(this)) SplashOverlay.dismiss(this)
         // Quem já apertou uma tecla escolheu onde está: o foco inicial na cruz (1º desenho, que chega depois dos apps)

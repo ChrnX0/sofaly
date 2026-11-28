@@ -29,4 +29,8 @@
     <string name="sh_fundo_home">与主屏幕相同</string>
     <string name="sh_fundo_fotos">照片和视频轮播</string>
     <string name="sh_fundo_arquivo">仅用于屏保的文件</string>
+    <string name="sh_modo">电视停留在主屏幕时</string>
+    <string name="sh_modo_det">没人使用遥控器时，主屏幕会慢慢变暗，直到很暗。或者启动屏幕保护程序。</string>
+    <string name="sh_modo_escurecer">主屏幕慢慢变暗</string>
+    <string name="sh_modo_descanso">屏幕保护程序</string>
 </resources>

@@ -29,4 +29,8 @@
     <string name="sh_fundo_home">Comme l\'accueil</string>
     <string name="sh_fundo_fotos">Photos et vidéos qui défilent</string>
     <string name="sh_fundo_arquivo">Un fichier rien que pour l’économiseur</string>
+    <string name="sh_modo">Quand la TV reste sur l\'accueil</string>
+    <string name="sh_modo_det">Sans personne à la télécommande, l\'accueil s\'assombrit doucement jusqu\'à devenir très sombre. Ou l\'économiseur d\'écran démarre.</string>
+    <string name="sh_modo_escurecer">L\'accueil s\'assombrit</string>
+    <string name="sh_modo_descanso">Économiseur d\'écran</string>
 </resources>
