@@ -60,7 +60,8 @@ object RegistroErros {
             "${pi.versionName} (${if (Build.VERSION.SDK_INT >= 28) pi.longVersionCode else pi.versionCode.toLong()})"
         } catch (_: Exception) { "?" }
         val agora = System.currentTimeMillis()
-        val texto = montarTexto(agora, versao, "Android ${Build.VERSION.RELEASE} · ${Build.MODEL}", thread, e)
+        val texto = montarTexto(agora, versao, "Android ${Build.VERSION.RELEASE} · ${Build.MODEL}", thread, e,
+            runCatching { ScreenTrail.texto() }.getOrDefault(""))
         val dir = pasta(ctx)
         dir.mkdirs()
         File(dir, nomeArquivo(agora)).writeText(texto)
@@ -69,7 +70,7 @@ object RegistroErros {
     }
 
     /** Texto do arquivo: cabeçalho legível e a pilha completa (com as causas). Separado para o teste unitário. */
-    fun montarTexto(quando: Long, versao: String, aparelho: String, thread: String, e: Throwable): String {
+    fun montarTexto(quando: Long, versao: String, aparelho: String, thread: String, e: Throwable, telas: String = ""): String {
         val sw = StringWriter()
         e.printStackTrace(PrintWriter(sw))
         val pilha = sw.toString().let { if (it.length > LIMITE_CHARS) it.take(LIMITE_CHARS) + "\n… (cortado)" else it }
@@ -78,6 +79,7 @@ object RegistroErros {
             append("Versão do launcher: ").append(versao).append('\n')
             append("Aparelho: ").append(aparelho).append('\n')
             append("Thread: ").append(thread).append('\n')
+            if (telas.isNotBlank()) append("Telas: ").append(telas).append('\n')   // ScreenTrail: o que veio antes da queda
             append("Erro: ").append(resumo(e)).append("\n\n")
             append(pilha)
         }

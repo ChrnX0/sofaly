@@ -25,6 +25,7 @@ object SafeRecreate {
     fun pedir(a: Activity): Boolean {
         if (!permitido(a in pediram, a.isFinishing, a.isDestroyed)) return false
         pediram += a
+        br.paulo.tvlauncher.observer.ScreenTrail.marcar("recreate", a.javaClass.simpleName)
         return true
     }
 }
