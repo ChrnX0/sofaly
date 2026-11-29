@@ -96,6 +96,8 @@ class StripHomeTest {
         assertEquals("depois, um ciclo por vez", M.PRIMEIRA_MS + M.CYCLE_MS, M.proximaPausa(M.PRIMEIRA_MS), 1e-3f)
         assertEquals("descansa sempre na mesma pose", M.breath(M.PRIMEIRA_MS), M.breath(M.proximaPausa(M.proximaPausa(M.PRIMEIRA_MS))), 1e-3f)
         assertEquals("o descanso é bem maior que o gesto", true, M.DESCANSO_MS >= 5 * M.CYCLE_MS.toLong())
+        assertEquals("o texto longo também descansa entre uma volta e outra", true,
+            br.paulo.tvlauncher.home.StripLayer.ROLA_PAUSA >= M.DESCANSO_MS)
     }
 
     @Test fun animacoesDoMundo() {

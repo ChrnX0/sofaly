@@ -59,7 +59,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
 
     private val trilho = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER }
     private var trilhoDe: List<CruzLogica.Categoria> = emptyList()
-    private companion object {
+    internal companion object {
         const val TRILHO_ICONE = 16f; const val TRILHO_VAO = 6f; const val TRILHO_OUTROS = 0.75f
         const val ROTULO_SP = 11f          // nome dentro do card
         const val ICONE_SO = 0.5f          // card nosso com a pele do tema: só o ícone, como o das Fileiras (RowsLayer: cardH * 0.5)
@@ -81,7 +81,9 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         const val DESC_MAX = 640f          // o estado não passa disto (dp); o que sobra anda devagar
         const val ROLA_DP_S = 40f          // velocidade do texto andando (dp por segundo)
         const val ROLA_ESPERA = 1800L      // parado no começo e no fim antes de andar / voltar
-        const val ROLA_PAUSA = 2000L       // parado depois de voltar ao começo
+        // Parado no começo entre uma volta e a seguinte: o texto rola e descansa, como o ícone do mundo (29/11/2026).
+        // Com 2 s ele rolava sem parar e a home parada redesenhava a tela inteira 25 a 36 vezes/s (Sala, Ouvir e Jogar).
+        const val ROLA_PAUSA = WorldMotion.Motion.DESCANSO_MS
         const val ROLA_SOME = 320L         // some e volta ao começo
     }
     private val linha = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; clipChildren = false; clipToPadding = false }
