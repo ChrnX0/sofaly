@@ -306,6 +306,8 @@ object ComandosExtras {
         // Etapa 4b da G: `gpu` = último pedido de soltar GPU; `gpu_soltar --ei nivel 20|40` pede agora (teste).
         "gpu" -> br.paulo.tvlauncher.home.GpuTrim.ultimo
         "gpu_soltar" -> { br.paulo.tvlauncher.home.GpuTrim.soltar(i.getIntExtra("nivel", 20), "adb"); "pedido" }
+        // Pen drive (29/11/2026): quanto o Sofaly ocupa em cada pasta (KB), no interno e no pen drive. Só leitura.
+        "storage_usage" -> br.paulo.tvlauncher.backup.StorageUsage.json(ctx).toString()
         "leveza" -> LevezaTv.json(ctx).toString()   // degrau 2: memória e tempo da HOME (volte à HOME umas vezes antes)
         "observer" -> ObserverTv.report(ctx)
         "observer_notes" -> ObserverTv.notesRaw(ctx)   // diagnóstico só de leitura: a fila de recados como está no disco
