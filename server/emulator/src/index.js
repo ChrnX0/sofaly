@@ -75,7 +75,7 @@ function authorized(req, env) {
 }
 
 
-const stub = (env) => env.EMULATOR.getByName('nightly-2');
+const stub = (env) => env.EMULATOR.getByName('nightly-3');
 
 async function startRun(env, origin, now) {
   const id = runId(now);
