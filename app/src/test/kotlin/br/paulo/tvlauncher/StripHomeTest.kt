@@ -33,7 +33,15 @@ class StripHomeTest {
         assertEquals(StripHome.Corners.ROUND, o.corners)
         assertEquals(false, o.glass)
         assertEquals(false, o.name)
-        assertEquals("16:9 pequeno = 104 x 59 dp", 104f to 59f, o.cardW to o.cardH)
+        // Pele do Projectivy (28/11/2026): no vidro escuro 16:9, o card, o vão, os cantos e o zoom são os das Fileiras.
+        assertEquals(true, o.pele)
+        assertEquals("card das Fileiras = 128 x 72 dp", 128f to 72f, o.cardW to o.cardH)
+        assertEquals(8f, o.vao)
+        assertEquals(8f, o.raio)
+        assertEquals(1.3f, o.zoomFoco)
+        val sem = o.copy(own = StripHome.Own.WHITE)
+        assertEquals("fora da pele, 16:9 pequeno = 104 x 59 dp", 104f to 59f, sem.cardW to sem.cardH)
+        assertEquals(30f, sem.vao)
     }
 
     @Test fun janela() {
@@ -98,7 +106,7 @@ class StripHomeTest {
 
     @Test fun descricaoDoCardEmFoco() {
         fun i(id: String, nome: String = id, sub: String = "", s: CruzLogica.Situacao? = null) = StripHome.Itens(id, nome, sub, s)
-        assertEquals("**No ar** Jornal Hoje · faltam 25 min", StripHome.doCard(i("tv", "TV", "Canais", CruzLogica.Situacao("No ar", "Jornal Hoje · faltam 25 min", "tv"))))
+        assertEquals("nome do card + estado, sem o rótulo", "**TV** Jornal Hoje · faltam 25 min", StripHome.doCard(i("tv", "TV", "Canais", CruzLogica.Situacao("No ar", "Jornal Hoje · faltam 25 min", "tv"))))
         assertEquals("**Netflix** Filmes e séries", StripHome.doCard(i("app:n", "Netflix", "Filmes e séries")))
         assertEquals("linhas viram ·", "**Clima** 34° · Previsão", StripHome.doCard(i("t:clima", "Clima", "34°\nPrevisão")))
         assertEquals("sem linha de baixo: só o nome", "**Rádio**", StripHome.doCard(i("radio", "Rádio")))

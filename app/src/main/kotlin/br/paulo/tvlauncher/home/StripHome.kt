@@ -78,12 +78,21 @@ object StripHome {
         val desc: Desc = Desc.LIVE, val format: Format = Format.WIDE, val size: Size = Size.SMALL,
         val gap: Gap = Gap.WIDE, val corners: Corners = Corners.ROUND, val glass: Boolean = false, val name: Boolean = false,
         val own: Own = Own.DARK,   // Paulo, 25/11/2026: prefere o vidro escuro
-        val mood: Mood = Mood.GLOW,
+        val mood: Mood = Mood.COLOR,   // 28/11/2026 (pele das Fileiras): o foco é a borda creme; o card não acende na cor
         val worldAnim: WorldAnim = WorldAnim.SCENE,
     ) {
-        /** Largura e altura do card (dp). */
-        val cardW get() = Math.round(format.w * size.k).toFloat()
-        val cardH get() = Math.round(format.h * size.k).toFloat()
+        /**
+         * Pele do Projectivy (o mesmo desenho das Fileiras): no vidro escuro 16:9, o card, o vão, os cantos e o zoom do foco
+         * são os das Fileiras (Paulo, 28/11/2026: "a função e o modo do nosso, mas no visual do Projectivy").
+         */
+        val pele get() = own == Own.DARK && mood != Mood.TILE && format == Format.WIDE
+        /** Largura e altura do card (dp); na pele, o tamanho padrão é o 128x72 das Fileiras. */
+        val cardW get() = if (pele) Math.round(RowsHome.CARD_W * size.k / Size.SMALL.k).toFloat() else Math.round(format.w * size.k).toFloat()
+        val cardH get() = if (pele) Math.round(RowsHome.CARD_H * size.k / Size.SMALL.k).toFloat() else Math.round(format.h * size.k).toFloat()
+        /** Vão entre os cards (dp). */
+        val vao get() = if (pele) RowsHome.DEFAULT.gap.dp else gap.dp
+        /** Quanto o card em foco cresce. */
+        val zoomFoco get() = if (pele) RowsHome.DEFAULT.focusSize.k else 1.08f
         /** Altura do bloco de cards (2 linhas na grade; o nome embaixo do redondo). */
         val blocoH get() = when {
             format.grade -> 2 * cardH + VAO_GRADE
@@ -91,7 +100,7 @@ object StripHome {
             else -> cardH
         }
         /** Raio dos cantos: o redondo é um círculo. */
-        val raio get() = if (format == Format.ROUND) cardH / 2f else corners.dp
+        val raio get() = if (format == Format.ROUND) cardH / 2f else if (pele) RowsHome.DEFAULT.corners.dp else corners.dp
         /** Muda o desenho da HOME: entra na assinatura que a refaz. */
         fun signature() = "${desc.ordinal}${format.ordinal}${size.ordinal}${gap.ordinal}${corners.ordinal}${if (glass) 1 else 0}${if (name) 1 else 0}${own.ordinal}${mood.ordinal}${worldAnim.ordinal}"
     }
@@ -207,11 +216,12 @@ object StripHome {
     data class Itens(val id: String, val nome: String, val sub: String, val situacao: CruzLogica.Situacao?)
 
     /**
-     * A descrição do card em foco: o que ele tem agora ("**No ar** Jornal Hoje · faltam 25 min"); sem isso, o nome dele
-     * em negrito e a linha de baixo dele ("**Netflix** Filmes e séries", "**Clima** 34° · Previsão").
+     * A descrição do card em foco: o nome dele em negrito e o que ele tem agora ("**TV** Jornal Hoje · 35% · faltam 25 min";
+     * Paulo, 28/11/2026: o nome do app e o último estado dele; "No ar" saiu, "é meio óbvio"); sem estado, a linha de
+     * baixo dele ("**Netflix** Filmes e séries", "**Clima** 34° · Previsão").
      */
     fun doCard(i: Itens): String {
-        i.situacao?.takeIf { it.texto.isNotBlank() }?.let { return "**${it.rotulo}** ${semGritar(it.texto)}".trim() }
+        i.situacao?.takeIf { it.texto.isNotBlank() }?.let { return "**${i.nome}** ${semGritar(it.texto)}".trim() }
         val sub = i.sub.lineSequence().map { it.trim() }.filter { it.isNotEmpty() && !it.equals(i.nome, ignoreCase = true) }
             .distinct().joinToString(" · ")
         return if (sub.isEmpty()) "**${i.nome}**" else "**${i.nome}** ${semGritar(sub)}"

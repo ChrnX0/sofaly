@@ -1,0 +1,151 @@
+package br.paulo.tvlauncher.home
+
+import android.app.Activity
+import android.content.Context
+import android.graphics.Color
+import android.media.AudioManager
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
+import android.view.Gravity
+import android.view.KeyEvent
+import android.view.View
+import android.view.ViewGroup
+import android.view.WindowManager
+import android.widget.FrameLayout
+import br.paulo.tvlauncher.Prefs
+import br.paulo.tvlauncher.alarm.AutoDesligar
+import br.paulo.tvlauncher.privilege.PrivilegioDO
+
+/**
+ * A home que vai escurecendo no lugar do descanso de tela (Paulo, 28/11/2026). Regra em [HomeDimRule].
+ * É o "esmaecer" de antes (o modo ambiente da cruz), agora em qualquer home (Fileiras também) e sem o descanso depois:
+ * passados os minutos do ambiente (Configurações) sem tecla, somem os elementos da home, um véu escuro entra entre o fundo
+ * e o relógio com data e clima no canto de baixo à direita, e o véu escurece devagar. A foto do fundo continua trocando.
+ * Com a home na frente e o modo ligado, a janela segura a tela acesa (FLAG_KEEP_SCREEN_ON) para o descanso do Android não
+ * entrar; quem apaga a TV continua sendo o "Desligar sozinha" ([AutoDesligar], também nas Configurações), que não depende
+ * do descanso (o "dormir" do sistema fica desligado pelo PrivilegioDO). A 1ª tecla só acorda (volume passa direto).
+ * Com um app na frente nada muda. Desligado ([on] = false): o ambiente da cruz e o descanso de tela de antes.
+ */
+class HomeDimmer(
+    private val a: Activity,
+    /** O fundo vivo da home: o véu entra logo acima dele; tudo o que está acima some. */
+    private val fundo: () -> View?,
+    /** O relógio do canto (hora, data, clima): o mesmo do ambiente da cruz. */
+    private val relogio: () -> View,
+    /** Minutos sem tecla até o esmaecer (os do ambiente nas Configurações). */
+    private val inicioMs: () -> Long,
+) {
+    companion object {
+        const val KEY = "idle_mode"        // "dim" (padrão) | "saver" (descanso de tela)
+        const val DIM = "dim"
+        const val SAVER = "saver"
+        private fun prefs(ctx: Context) = ctx.getSharedPreferences(Prefs.LAUNCHER, Context.MODE_PRIVATE)
+        fun on(ctx: Context) = prefs(ctx).getString(KEY, DIM) != SAVER
+        fun set(ctx: Context, dim: Boolean) = prefs(ctx).edit().putString(KEY, if (dim) DIM else SAVER).apply()
+    }
+
+    private val ui = Handler(Looper.getMainLooper())
+    private var veu: View? = null
+    private var hora: View? = null
+    /** Feito uma vez só: ele se pendura no texto do clima da home (um ouvinte por relógio). */
+    private var relogioFeito: View? = null
+    /** Os elementos escondidos e a opacidade que cada um tinha (volta exatamente como estava). */
+    private val escondidos = mutableMapOf<View, Float>()
+    private var ultimaTecla = SystemClock.elapsedRealtime()
+    private var engolir = -1
+    private val passo = (2 * a.resources.displayMetrics.density).toInt().coerceAtLeast(1)
+    private val tique = object : Runnable {
+        override fun run() { conferir(); ui.postDelayed(this, HomeDimRule.TICK_MS) }
+    }
+
+    val ativo get() = veu != null
+
+    fun resume() {
+        ui.removeCallbacks(tique)
+        acordar(animar = false)
+        ultimaTecla = SystemClock.elapsedRealtime()
+        if (!on(a)) { a.window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); return }
+        a.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        ui.postDelayed(tique, HomeDimRule.TICK_MS)
+    }
+
+    fun pause() {
+        ui.removeCallbacks(tique)
+        a.window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        acordar(animar = false)
+    }
+
+    /** Antes de tudo no dispatchKeyEvent. Devolve true quando a tecla foi só para acordar. */
+    fun key(e: KeyEvent): Boolean {
+        val volume = e.keyCode == KeyEvent.KEYCODE_VOLUME_UP || e.keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || e.keyCode == KeyEvent.KEYCODE_VOLUME_MUTE
+        if (e.keyCode == engolir) { if (e.action == KeyEvent.ACTION_UP) engolir = -1; return true }
+        if (e.action == KeyEvent.ACTION_DOWN) ultimaTecla = SystemClock.elapsedRealtime()
+        if (ativo && !volume && e.action == KeyEvent.ACTION_DOWN) { engolir = e.keyCode; acordar(animar = true); return true }
+        return false
+    }
+
+    private fun parado(): Long {
+        if (runCatching { a.getSystemService(AudioManager::class.java).isMusicActive }.getOrDefault(false)) {
+            ultimaTecla = SystemClock.elapsedRealtime(); return 0L
+        }
+        // As teclas que só a acessibilidade vê (e o painel no navegador) também contam.
+        return minOf(SystemClock.elapsedRealtime() - ultimaTecla, AutoDesligar.semTeclaMs())
+    }
+
+    private fun conferir() {
+        val p = parado()
+        val inicio = inicioMs()
+        val rampa = HomeDimRule.rampa(inicio, AutoDesligar.minutos(a) * 60_000L)
+        val alvo = HomeDimRule.alpha(p, inicio, rampa)
+        if (alvo == 0f) { if (ativo) acordar(animar = true); return }
+        if (!ativo && !entrar()) return
+        val primeira = (veu?.alpha ?: 0f) == 0f
+        veu?.animate()?.alpha(alvo)?.setDuration(if (primeira) FADE_MS else 2000L)?.start()
+        hora?.let { h ->
+            h.animate().alpha(HomeDimRule.relogio(p, inicio, rampa)).setDuration(if (primeira) FADE_MS else 2000L).start()
+            val (x, y) = HomeDimRule.shift(p, inicio)
+            h.translationX = (x * passo).toFloat(); h.translationY = (y * passo).toFloat()
+        }
+    }
+
+    private fun entrar(): Boolean {
+        val f = fundo() ?: return false
+        val tela = f.parent as? ViewGroup ?: return false
+        val i = tela.indexOfChild(f)
+        for (k in i + 1 until tela.childCount) {
+            val v = tela.getChildAt(k)
+            escondidos[v] = v.alpha
+            v.animate().alpha(0f).setDuration(FADE_MS).start()
+        }
+        val margem = (40 * a.resources.displayMetrics.density).toInt()
+        veu = View(a).apply {
+            setBackgroundColor(Color.BLACK); alpha = 0f
+            isFocusable = false; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            tela.addView(this, i + 1, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        }
+        hora = (relogioFeito ?: relogio().also { relogioFeito = it }).apply {
+            animate().cancel(); (parent as? ViewGroup)?.removeView(this)
+            alpha = 0f; translationX = 0f; translationY = 0f
+            tela.addView(this, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.BOTTOM or Gravity.START).apply { marginStart = (Grade.MARGEM * a.resources.displayMetrics.density).toInt(); bottomMargin = margem })
+        }
+        return true
+    }
+
+    private fun acordar(animar: Boolean) {
+        val v = veu ?: return
+        val h = hora
+        veu = null; hora = null
+        val d = if (animar) VOLTA_MS else 0L
+        escondidos.forEach { (view, alfa) -> view.animate().cancel(); view.animate().alpha(alfa).setDuration(d).start() }
+        escondidos.clear()
+        for (x in listOfNotNull(v, h)) {
+            x.animate().cancel()
+            x.animate().alpha(0f).setDuration(d).withEndAction { (x.parent as? ViewGroup)?.removeView(x) }.start()
+        }
+    }
+}
+
+private const val FADE_MS = 1000L
+private const val VOLTA_MS = 250L

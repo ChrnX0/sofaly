@@ -194,6 +194,7 @@ async function atualizarEstado() {
   if (!e.logado) { mostrarEntrar(); return; }
   ultimoEstado = e;
   aplicarContraste(e.altoContraste);
+  aplicarVisual(e.visual, e.coresIcones);
   aplicarPapel(e);
   $('nomeAparelho').textContent = e.aparelho;
   document.title = e.aparelho;
@@ -1814,11 +1815,14 @@ async function desenharSofy(agora) {
   // Ideia 41: "Ajudar outras casas" (fichas comunitárias), desligado de fábrica.
   const ajudar = $('sofyAjudarCasas');
   if (ajudar) {
-    try { ajudar.checked = !!(await chamar('GET', '/api/sofy')).community_share; } catch (e) { /* fica como está */ }
+    // #541: quando o "Sim" foi dado na tela da TV, vai também o relato dos consertos; o aviso de baixo diz isso.
+    const rede = $('sofyAjudarRede');
+    const mostrar = (r) => { ajudar.checked = !!r.community_share; if (rede) rede.hidden = !r.fleet_consent; };
+    try { mostrar(await chamar('GET', '/api/sofy')); } catch (e) { /* fica como está */ }
     if (!ajudar.dataset.ligada) {
       ajudar.dataset.ligada = '1';
       ajudar.addEventListener('change', async () => {
-        try { ajudar.checked = !!(await chamar('POST', '/api/sofy', { community_share: ajudar.checked })).community_share; }
+        try { mostrar(await chamar('POST', '/api/sofy', { community_share: ajudar.checked })); }
         catch (e) { ajudar.checked = !ajudar.checked; }
       });
     }
@@ -2120,7 +2124,6 @@ function desenharAdGuard(r) {
     : 'Ligada à conta, mas o DNS da TV não está no AdGuard agora.';
   const f = r.familia;
   $('chkAdgFamilia').checked = f.ligada;
-  $('chkAdgDormir').checked = f.dormir;
   $('chkAdgYoutube').checked = f.youtubeSeguro;
   $('chkAdgBusca').checked = f.buscaSegura;
   $('chkAdgAdulto').checked = f.adulto;
@@ -2189,7 +2192,7 @@ $('btnServicosAdGuard').addEventListener('click', async () => {
 
 $('btnSalvarFamiliaAdGuard').addEventListener('click', () => confirmar('Salvar o controle dos pais', '', 'Salvar', async () => {
   const r = await chamar('POST', '/api/adguard/family', {
-    ligada: $('chkAdgFamilia').checked, dormir: $('chkAdgDormir').checked, youtubeSeguro: $('chkAdgYoutube').checked,
+    ligada: $('chkAdgFamilia').checked, youtubeSeguro: $('chkAdgYoutube').checked,
     buscaSegura: $('chkAdgBusca').checked, adulto: $('chkAdgAdulto').checked, servicos: [...adgServicos],
   });
   desenharAdGuard(r);
@@ -3091,6 +3094,24 @@ $('btnClimaAuto').addEventListener('click', async () => {
 // ---------- Alto contraste (estudo global 20/11/2026, ideia 3) ----------
 // Por quê: só a TV tinha. Para quê: quem enxerga pouco liga uma vez (na TV ou aqui) e vale em tudo. Como: a chave
 // da TV vem no /api/estado; o "mais contraste" do aparelho (prefers-contrast) também liga, pelo CSS.
+/**
+ * Tema do sistema da TV (28/11/2026: Aconchego, Azulejos ou Vidro valem também no painel). O <html> ganha data-look e
+ * cada ícone do sprite ganha a cor exclusiva dele em --cor-icone (a mesma da TV); o CSS decide onde ela aparece.
+ */
+function aplicarVisual(visual, cores) {
+  const raiz = document.documentElement;
+  if (visual) raiz.dataset.look = visual; else delete raiz.dataset.look;
+  if (!cores) return;
+  document.querySelectorAll('svg.i use').forEach((u) => {
+    const id = (u.getAttribute('href') || '').replace('#i-', '');
+    const svg = u.closest('svg');
+    if (!svg || !cores[id]) return;
+    svg.style.setProperty('--cor-icone', cores[id]);
+    const ic = svg.parentElement && svg.parentElement.closest('.ic');
+    if (ic) ic.style.setProperty('--cor-azulejo', cores[id]);
+  });
+}
+
 function aplicarContraste(ligado) {
   if (ligado) document.documentElement.dataset.contraste = 'alto';
   else delete document.documentElement.dataset.contraste;

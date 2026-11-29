@@ -29,4 +29,8 @@
     <string name="sh_fundo_home">Igual ao ecrã inicial</string>
     <string name="sh_fundo_fotos">Fotos e vídeos a passar</string>
     <string name="sh_fundo_arquivo">Um ficheiro só do protetor</string>
+    <string name="sh_modo">Quando a TV fica parada no início</string>
+    <string name="sh_modo_det">Sem ninguém mexer no comando, o próprio ecrã inicial vai escurecendo devagar até ficar bem escuro. Ou entra a proteção de ecrã.</string>
+    <string name="sh_modo_escurecer">O início vai escurecendo</string>
+    <string name="sh_modo_descanso">Proteção de ecrã</string>
 </resources>

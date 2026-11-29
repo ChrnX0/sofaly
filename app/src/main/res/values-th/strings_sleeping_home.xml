@@ -29,4 +29,8 @@
     <string name="sh_fundo_home">เหมือนหน้าจอหลัก</string>
     <string name="sh_fundo_fotos">รูปและวิดีโอสลับกัน</string>
     <string name="sh_fundo_arquivo">ไฟล์เดียวสำหรับโปรแกรมรักษาหน้าจอ</string>
+    <string name="sh_modo">เมื่อทีวีค้างอยู่ที่หน้าหลัก</string>
+    <string name="sh_modo_det">เมื่อไม่มีใครใช้รีโมต หน้าหลักจะค่อยๆ มืดลงจนมืดมาก หรือโปรแกรมรักษาหน้าจอจะเริ่ม</string>
+    <string name="sh_modo_escurecer">หน้าหลักค่อยๆ มืดลง</string>
+    <string name="sh_modo_descanso">โปรแกรมรักษาหน้าจอ</string>
 </resources>

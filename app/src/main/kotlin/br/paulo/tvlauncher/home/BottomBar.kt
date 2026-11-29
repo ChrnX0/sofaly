@@ -18,8 +18,11 @@ object BottomBar {
     const val KEY = "home_bottom_bar"
     /** Os jeitos da tela inicial, na ordem gravada na pref. */
     enum class Mode { CROSS, BAR, STRIP, ROWS }
-    /** 26/11/2026 (Paulo: "quero um clone deles"): as Fileiras do Projectivy ([RowsHome]) viram o jeito de fábrica. */
-    val DEFAULT = Mode.ROWS
+    /**
+     * 28/11/2026 (Paulo: "é isso!!! esse é o padrão por enquanto"): a barra única ([StripHome]) volta a ser o jeito de
+     * fábrica, com a pele das Fileiras (vidro, ícone na cor dele, foco creme). As Fileiras (26/11) seguem como opção.
+     */
+    val DEFAULT = Mode.STRIP
     fun mode(ctx: Context): Mode = Mode.entries.getOrNull(Extras.numero(ctx, KEY, DEFAULT.ordinal)) ?: DEFAULT
     fun setMode(ctx: Context, m: Mode) = Extras.definirNumero(ctx, KEY, m.ordinal)
     /** O próximo jeito (Ajuste fino: ◀ ▶ giram). */
