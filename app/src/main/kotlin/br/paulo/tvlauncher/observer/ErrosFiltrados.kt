@@ -33,26 +33,29 @@ object ErrosFiltrados {
     private val VERSAO = Regex("^Versão do launcher: ([A-Za-z0-9._+-]{1,40}(?: \\(\\d{1,19}\\))?)$")
     private val CODIGO = Regex("\\((\\d{1,19})\\)$")
     private val QUANDO = Regex("^Quando: (\\d{2}/\\d{2}/\\d{4})")
+    // A trilha do ScreenTrail: só nomes de classe, eventos e ms (o ScreenTrail já limpa; aqui confere de novo).
+    private val TELAS = Regex("^Telas: ([A-Za-z0-9_ ;-]{1,1200})$")
     const val MAX_FRAMES = 40
 
-    class Filtrado(val dia: String?, val versao: String?, val tipo: String?, val pilha: List<String>) {
+    class Filtrado(val dia: String?, val versao: String?, val tipo: String?, val pilha: List<String>, val telas: String? = null) {
         fun json(): JSONObject = JSONObject().put("dia", dia ?: JSONObject.NULL).put("versao", versao ?: JSONObject.NULL)
-            .put("tipo", tipo ?: JSONObject.NULL).put("pilha", JSONArray(pilha))
+            .put("tipo", tipo ?: JSONObject.NULL).put("telas", telas ?: JSONObject.NULL).put("pilha", JSONArray(pilha))
     }
 
     /** O texto gravado pelo [RegistroErros] -> só o que descreve o código. Pura (ErrosFiltradosTest). */
     fun filtrar(texto: String): Filtrado {
-        var dia: String? = null; var versao: String? = null; var tipo: String? = null
+        var dia: String? = null; var versao: String? = null; var tipo: String? = null; var telas: String? = null
         val pilha = ArrayList<String>()
         for (linha in texto.lineSequence()) {
             QUANDO.find(linha)?.let { dia = it.groupValues[1]; return@let }
             VERSAO.find(linha)?.let { versao = it.groupValues[1] }
             ERRO.find(linha)?.let { tipo = it.groupValues[1] }
+            TELAS.find(linha)?.let { telas = it.groupValues[1] }
             if (pilha.size >= MAX_FRAMES) continue
             FRAME.find(linha)?.let { pilha += "at ${it.groupValues[1]}(${it.groupValues[2]})" }
             CAUSA.find(linha)?.let { pilha += "Caused by: ${it.groupValues[1].substringAfterLast('.')}" }
         }
-        return Filtrado(dia, versao, tipo, pilha)
+        return Filtrado(dia, versao, tipo, pilha, telas)
     }
 
     /** O versionCode de "0.2 (12345)" -> 12345, ou null. Pura (ErrosFiltradosTest). */
