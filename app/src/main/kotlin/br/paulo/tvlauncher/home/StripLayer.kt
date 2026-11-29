@@ -229,7 +229,9 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         // Cards grandes (ou com placa, ou a grade de 2 linhas) não encostam no pé da tela nem na linha do mundo: sobem o que
         // precisar. [topo] = alto do bloco de cards (o card em foco sobe mais 4 dp).
         val folgaPlaca = if (o.glass) StripHome.PLACA else 0f
-        val topo = minOf(altura() - StripHome.CARDS_DO_FUNDO - o.cardH / 2f, altura() - 16f - folgaPlaca - o.blocoH)
+        // O zoom do foco (30% na pele do Projectivy) cresce para baixo também: a folga do pé conta com ele.
+        val folgaZoom = o.cardH * (o.zoomFoco - 1f) / 2f
+        val topo = minOf(altura() - StripHome.CARDS_DO_FUNDO - o.cardH / 2f, altura() - 16f - folgaPlaca - folgaZoom - o.blocoH)
         val topoLinha = minOf(altura() - StripHome.LINHA_DO_FUNDO, topo - folgaPlaca - StripHome.SUBIR_FOCO - 14f - StripHome.LINHA_A)
         if (height > 0 && altura() - topoLinha != baseAvisada) { baseAvisada = altura() - topoLinha; aoMudarBase?.invoke(baseAvisada) }
         // o trilho anda para que o vão do mundo escolhido fique sempre na altura da linha do mundo (sobe e desce nas setas)
@@ -289,9 +291,11 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         val (ini, vis) = StripHome.janela(sCol, larguras, vao, largura() - 2 * StripHome.MARGEM - 2 * abre)
         // x de cada coluna: a 1ª visível começa na margem; as de antes ficam à esquerda, fora (a linha desliza)
         val xs = FloatArray(nCols)
-        var x = StripHome.MARGEM + abre
-        for (i in ini until nCols) { xs[i] = x + (if (i > sCol) 2 * abre else 0f); x += larguras[i] + vao }
-        x = StripHome.MARGEM + abre
+        // O crescido fica centrado no lugar dele + metade do que cresceu; os de depois andam o crescimento inteiro (Sala, 29/11:
+        // com tudo deslocado, o vão depois do foco dobrava e o de antes sumia, encostando no vizinho).
+        var x = StripHome.MARGEM
+        for (i in ini until nCols) { xs[i] = x + (if (i == sCol) abre else if (i > sCol) 2 * abre else 0f); x += larguras[i] + vao }
+        x = StripHome.MARGEM
         for (i in ini - 1 downTo 0) { x -= larguras[i] + vao; xs[i] = x }
         fun yDe(i: Int) = topo + StripHome.linhaDaGrade(i, grade) * (o.cardH + StripHome.VAO_GRADE)
         for ((i, k) in cards.withIndex()) {
