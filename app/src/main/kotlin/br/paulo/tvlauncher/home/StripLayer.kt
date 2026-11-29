@@ -62,6 +62,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     private companion object {
         const val TRILHO_ICONE = 16f; const val TRILHO_VAO = 6f; const val TRILHO_OUTROS = 0.75f
         const val ROTULO_SP = 11f          // nome dentro do card
+        const val ICONE_SO = 0.5f          // card nosso com a pele do tema: só o ícone, como o das Fileiras (RowsLayer: cardH * 0.5)
         const val ICONE_LADO = 0.34f       // card nosso: ícone ao lado do nome (fração da altura; 0.42 até a pele de 28/11/2026)
         const val LADO_VAO = 6f            // dp entre o ícone e o nome
         /** Conjuntos de traço de uma cor só (Linha e Símbolo): esses ganham a tinta da placa; o Duotom tem halo e fica. */
@@ -71,10 +72,12 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         const val SO_ICONE = 1.7f          // "só o escolhido": ícone dos outros, sem placa
         const val SO_OUTROS = 0.72f        // "só o escolhido": tamanho dos outros
         const val NOME_FORA_SOBRA = 28f    // o nome embaixo do redondo pode passar um pouco da largura do círculo
-        const val FOCO_ESCALA = 1.08f      // o card em foco cresce (pele das Fileiras, 28/11/2026), além de subir 4 dp
         const val FOCO_BORDA = 2f          // borda creme do foco (dp), no lugar do anel laranja
         const val PROGRESSO_A = 3f         // barra de progresso dentro do pé do card (dp)
-        const val SELO = 6f                // ponto de novidade no canto do card (dp)
+        const val SELO = 6f                // ponto da etiqueta de novidade (dp)
+        const val ETIQUETA_SP = 10f        // palavra da etiqueta de novidade
+        const val ETIQUETA_FUNDO = 0xCC141414.toInt()
+        const val ETIQUETA_FIO = 0x2EFFFFFF
         const val DESC_MAX = 640f          // o estado não passa disto (dp); o que sobra anda devagar
         const val ROLA_DP_S = 40f          // velocidade do texto andando (dp por segundo)
         const val ROLA_ESPERA = 1800L      // parado no começo e no fim antes de andar / voltar
@@ -152,6 +155,26 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         anel.elevation = dp(14f)
         anel.alpha = 0f
         addView(anel, LayoutParams(0, 0))
+    }
+
+    /** A palavra da etiqueta de novidade; "Parou em" não leva (já tem a barra de progresso). */
+    private fun seloDe(sit: CruzLogica.Situacao?): String? {
+        if (sit == null || sit.texto.isBlank()) return null
+        return when (sit.rotulo) {
+            context.getString(R.string.cruz_canto_parou) -> null
+            context.getString(R.string.cruz_canto_no_ar) -> context.getString(R.string.strip_selo_ao_vivo)
+            else -> sit.rotulo.uppercase()
+        }
+    }
+
+    /** Etiqueta de vidro: ponto laranja + palavra curta em maiúsculas. */
+    private fun etiqueta(palavra: String) = LinearLayout(context).apply {
+        orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+        background = Estilo.fundo(context, ETIQUETA_FUNDO, 99, ETIQUETA_FIO)
+        setPaddingRelative(dpi(6f), dpi(2f), dpi(7f), dpi(2f))
+        addView(View(context).apply { background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(Estilo.ACENTO) } },
+            LinearLayout.LayoutParams(dpi(SELO), dpi(SELO)).apply { marginEnd = dpi(4f) })
+        addView(texto(ETIQUETA_SP, forte, DesignTokens.CREAM).apply { setShadowLayer(0f, 0f, 0f, 0); letterSpacing = 0.06f; text = palavra })
     }
 
     private fun texto(sp: Float, tf: Typeface, cor: Int) = TextView(context).apply {
@@ -258,16 +281,19 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         val nCols = StripHome.colunas(cards.size, grade)
         // largura de cada COLUNA (na fileira comum, coluna = card)
         val larguras = (0 until nCols).map { col -> if (grade) o.cardW else larguraCard(cards[col], col == s && o.name && fmt.nomeNoFoco, o) }
-        val vao = o.gap.dp
-        val (ini, vis) = StripHome.janela(sCol, larguras, vao, largura() - 2 * StripHome.MARGEM)
+        val vao = o.vao
+        val semMenu = hasWindowFocus() || br.paulo.tvlauncher.FineTuneActivity.aberto
+        // O card em foco cresce (zoom das Fileiras) e abre espaço: os vizinhos se afastam metade do que ele cresceu.
+        val zoomCard = if (focada && semMenu && fmt != StripHome.Format.ONLY && !grade) o.zoomFoco else 1f
+        val abre = larguras.getOrElse(sCol) { o.cardW } * (zoomCard - 1f) / 2f
+        val (ini, vis) = StripHome.janela(sCol, larguras, vao, largura() - 2 * StripHome.MARGEM - 2 * abre)
         // x de cada coluna: a 1ª visível começa na margem; as de antes ficam à esquerda, fora (a linha desliza)
         val xs = FloatArray(nCols)
-        var x = StripHome.MARGEM
-        for (i in ini until nCols) { xs[i] = x; x += larguras[i] + vao }
-        x = StripHome.MARGEM
+        var x = StripHome.MARGEM + abre
+        for (i in ini until nCols) { xs[i] = x + (if (i > sCol) 2 * abre else 0f); x += larguras[i] + vao }
+        x = StripHome.MARGEM + abre
         for (i in ini - 1 downTo 0) { x -= larguras[i] + vao; xs[i] = x }
         fun yDe(i: Int) = topo + StripHome.linhaDaGrade(i, grade) * (o.cardH + StripHome.VAO_GRADE)
-        val semMenu = hasWindowFocus() || br.paulo.tvlauncher.FineTuneActivity.aberto
         for ((i, k) in cards.withIndex()) {
             val col = StripHome.coluna(i, grade)
             val escolhido = i == s
@@ -276,7 +302,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             val lp = k.raiz.layoutParams
             if (lp.width != dpi(w)) { lp.width = dpi(w); k.raiz.layoutParams = lp }
             k.nomeFoco.visibility = if (escolhido && o.name && fmt.nomeNoFoco) View.VISIBLE else View.GONE
-            val cresce = if (escolhido && focada && semMenu && fmt != StripHome.Format.ONLY) FOCO_ESCALA else 1f
+            val cresce = if (escolhido) zoomCard else 1f
             val escala = (if (fmt == StripHome.Format.ONLY) soEscolhido(k, escolhido) else 1f) * cresce
             tingir(k, escolhido, focada)
             moverIconeDoCard(k, escolhido, focada && semMenu && visivel, kotlin.math.abs(col - sCol), o)
@@ -310,11 +336,11 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             }
             if (col - ini in -1..vis) pedirBanner(k, o)
         }
-        // Foco (pele das Fileiras, 28/11/2026): borda creme por cima do card em foco, que sobe 4 dp e cresce 8%; antes era
+        // Foco (pele das Fileiras, 28/11/2026): borda creme por cima do card em foco, que sobe 4 dp e cresce como nas Fileiras; antes era
         // um anel laranja em volta (laranja fica só para marca e progresso). Só com o foco na linha e nenhuma janela por cima.
         cards.getOrNull(s)?.let { _ ->
             val ligado = if (focada && semMenu) 1f else 0f
-            val kf = if (ligado > 0f && fmt != StripHome.Format.ONLY) FOCO_ESCALA else 1f
+            val kf = if (ligado > 0f) zoomCard else 1f
             val cw = larguras[sCol]; val ch = o.cardH
             (anel.background as? GradientDrawable ?: GradientDrawable().also { anel.background = it }).apply {
                 cornerRadius = dp(o.raio * kf); setColor(0); setStroke(dpi(FOCO_BORDA), DesignTokens.CREAM)
@@ -617,11 +643,14 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             raiz.clipToOutline = true
             val banner = ImageView(context).apply { scaleType = ImageView.ScaleType.CENTER_CROP; visibility = View.GONE }
             raiz.addView(banner, LayoutParams(dpi(o.cardW), LayoutParams.MATCH_PARENT))
-            val lado = own != null && fmt.rotuloDentro   // ícone ao lado do nome
+            // Com a pele do tema, o card nosso é o das Fileiras: só o ícone, maior e no meio, sem o nome (o nome do app em foco
+            // já está na linha do mundo). Paulo, 28/11/2026: "os cards eu pedi no mesmo visual da foto".
+            val soIcone = tema != null
+            val lado = own != null && fmt.rotuloDentro && !soIcone   // ícone ao lado do nome
             val proprio = LinearLayout(context).apply {
                 orientation = if (lado) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL; gravity = Gravity.CENTER
             }
-            val rotulo = if (!fmt.rotuloDentro) null else texto(ROTULO_SP, forte, if (claro) DesignTokens.NIGHT else DesignTokens.CREAM).apply {
+            val rotulo = if (!fmt.rotuloDentro || soIcone) null else texto(ROTULO_SP, forte, if (claro) DesignTokens.NIGHT else DesignTokens.CREAM).apply {
                 setShadowLayer(0f, 0f, 0f, 0)   // dentro do card não leva a sombra da linha do mundo
                 includeFontPadding = false; gravity = Gravity.CENTER; text = item.nome
                 breakStrategy = android.text.Layout.BREAK_STRATEGY_BALANCED
@@ -637,6 +666,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             val tamIcone = o.cardH * when {
                 fmt == StripHome.Format.LOGO -> 0.8f
                 fmt == StripHome.Format.ROUND -> 0.6f
+                soIcone -> ICONE_SO
                 lado -> ICONE_LADO
                 rotulo == null -> 0.56f
                 duasLinhas -> 0.36f
@@ -676,10 +706,10 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
                 raiz.addView(View(context).apply { setBackgroundColor(Estilo.ACENTO); pivotX = 0f; scaleX = p },
                     LayoutParams(dpi(o.cardW), dpi(PROGRESSO_A), Gravity.BOTTOM or Gravity.START))
             }
-            // Novidade agora (no ar, episódio novo, tocando): um ponto da marca no canto, como o selo das Fileiras.
-            if (item.situacao?.texto?.isNotBlank() == true) raiz.addView(View(context).apply {
-                background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(Estilo.ACENTO) }
-            }, LayoutParams(dpi(SELO), dpi(SELO), Gravity.TOP or Gravity.END).apply { topMargin = dpi(6f); marginEnd = dpi(6f) })
+            // Novidade agora: etiqueta de vidro no canto com a palavra (AO VIVO, GRAVANDO, TOCANDO...), ponto da marca antes
+            // (Paulo, 28/11/2026: "pontinho não é intuitivo", escolheu a etiqueta; refs. Tubi "New Episode", Insight Timer "LIVE").
+            seloDe(item.situacao)?.let { palavra -> raiz.addView(etiqueta(palavra),
+                LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.END).apply { topMargin = dpi(5f); marginEnd = dpi(5f) }) }
             addView(raiz, indexOfChild(anel), LayoutParams(dpi(o.cardW), dpi(o.cardH)))
             // Redondo: o nome fica embaixo do círculo, sempre à vista (como os apps de um celular).
             val fora = if (!fmt.nomeEmbaixo) null else texto(12f, media, desc2).apply {
