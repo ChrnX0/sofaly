@@ -1,0 +1,31 @@
+# Noite do emulador (README.md). Sem id de conta aqui: a conta entra na hora do deploy (`npx wrangler login`).
+name = "sofaly-emulator"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+APK_REPO = "ChrnX0/sofaly"   # o repo público de onde as TVs baixam (Config.ATUALIZACAO_REPO)
+NIGHTLY = "0"                # "1" liga a rodada diária do cron; até o Paulo aprovar, só rodada manual (POST /v1/run)
+SELF_URL = ""                # endereço deste Worker (para o container mandar os arquivos), preencher no primeiro deploy
+
+# 04:20 em Brasília (07:20 UTC): longe do uso da Sala e depois da noite do sofaly-api (03:15).
+[triggers]
+crons = ["20 7 * * *"]
+
+[[containers]]
+class_name = "Emulator"
+image = "./container/Dockerfile"
+instance_type = "standard-4"   # 4 vCPU, 12 GiB, 20 GB: o emulador precisa do KVM, que a Cloudflare dá (provado 27/11)
+max_instances = 1
+
+[[durable_objects.bindings]]
+name = "EMULATOR"
+class_name = "Emulator"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Emulator"]
+
+[[r2_buckets]]
+binding = "RUNS"
+bucket_name = "sofaly-emulator-runs"
