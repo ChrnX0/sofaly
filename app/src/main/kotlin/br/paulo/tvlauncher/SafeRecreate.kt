@@ -21,6 +21,9 @@ object SafeRecreate {
     /** Pode recriar agora? Não se já pediu, se está fechando ou se já foi destruída. Puro o bastante para testar. */
     fun permitido(jaPediu: Boolean, fechando: Boolean, destruida: Boolean) = !jaPediu && !fechando && !destruida
 
+    /** A HOME recria agora ou guarda para o próximo onResume? Só agora se está na frente (não parada) e a tela acesa (#712). */
+    fun homeAgora(parada: Boolean, acesa: Boolean) = !parada && acesa
+
     @Synchronized
     fun pedir(a: Activity): Boolean {
         if (!permitido(a in pediram, a.isFinishing, a.isDestroyed)) return false
