@@ -108,6 +108,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     private var mundoDesenhado = -1
     /** As opções com que os cards do mundo atual foram feitos (o jeito do mundo pode ser outro que o geral). */
     private var opcoesDesenhadas: StripHome.Options? = null
+    private var lookDesenhado: br.paulo.tvlauncher.settings.SystemLook? = null
     private var formatoDesenhado: StripHome.Format = StripHome.DEFAULT.format
     private var idsDesenhados: List<String> = emptyList()
     private var avisoAte = 0L
@@ -276,7 +277,9 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         // cards
         val fmt = o.format
         val grade = fmt.grade
-        if (mundoNovo || o != opcoesDesenhadas) { refazerCards(c, o); opcoesDesenhadas = o }
+        // O tema do sistema também refaz os cards: trocado em Ajustes, vale na volta para a home (o tema vale em TODO o sistema).
+        val look = br.paulo.tvlauncher.settings.SystemLook.atual
+        if (mundoNovo || o != opcoesDesenhadas || look != lookDesenhado) { refazerCards(c, o); opcoesDesenhadas = o; lookDesenhado = look }
         mundoDesenhado = cat; idsDesenhados = ids; formatoDesenhado = fmt
         val s = sel.coerceIn(0, (cards.size - 1).coerceAtLeast(0))
         val sCol = StripHome.coluna(s, grade)
@@ -680,7 +683,9 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             // num cantinho (Sala, 24/11/2026). Ela fica só no banner.
             val desenho = when {
                 conteudo -> null
-                tema?.tinta != null -> (item.icone as IconeCruz).let { c -> IconeCruz(c.tipo, IconeCruz.Estilo.LINHA).apply { corFixa = tema.tinta } }
+                // Tema sem cor própria no ícone (Vidro): traço creme, como as Configurações e as Fileiras (Sala, 29/11/2026: o
+                // Vidro mudava as Configurações e a barra seguia colorida).
+                tema != null -> (item.icone as IconeCruz).let { c -> IconeCruz(c.tipo, IconeCruz.Estilo.LINHA).apply { corFixa = tema.tinta ?: DesignTokens.CREAM } }
                 own != null -> iconeProprio(item.icone, o.mood)
                 else -> item.icone
             }
