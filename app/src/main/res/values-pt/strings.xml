@@ -844,7 +844,7 @@
     <string name="st_modo_tv">Memória da TV</string>
     <string name="st_modo_desconhecido">Sem formato</string>
     <string name="st_recomendado">Recomendado: %1$s (%2$s)</string>
-    <string name="st_motivo_lento">este pendrive é lento, os apps ficariam travando</string>
+    <string name="st_motivo_lento">pendrive lento: como memória da TV, os apps travariam</string>
     <string name="st_motivo_pequeno">menos de 8 GB, pequeno demais para ajudar</string>
     <string name="st_motivo_folgada">a TV ainda tem espaço, não vale apagar o pendrive</string>
     <string name="st_motivo_grande">metade para apps, metade para gravações e arquivos</string>

@@ -839,7 +839,7 @@
     <string name="st_modo_tv">TV storage</string>
     <string name="st_modo_desconhecido">Not formatted</string>
     <string name="st_recomendado">Recommended: %1$s (%2$s)</string>
-    <string name="st_motivo_lento">this drive is slow, apps would lag</string>
+    <string name="st_motivo_lento">slow drive: as TV memory, apps would lag</string>
     <string name="st_motivo_pequeno">under 8 GB, too small to help</string>
     <string name="st_motivo_folgada">the TV still has room, no need to erase the drive</string>
     <string name="st_motivo_grande">half for apps, half for recordings and files</string>
