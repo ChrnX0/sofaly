@@ -140,7 +140,8 @@ object LegendaBaixar {
     }
 
     /** Baixa a escolhida e guarda como a legenda deste vídeo. Devolve o arquivo .srt. */
-    fun baixar(ctx: Context, chaveVideo: String, c: LegendaExterna.Candidata): Result<File> = runCatching {
+    /** [antesDeGravar] roda sob a [TRAVA], logo antes de gravar a legenda que chegou (o player para a tradução ali). */
+    fun baixar(ctx: Context, chaveVideo: String, c: LegendaExterna.Candidata, antesDeGravar: () -> Unit = {}): Result<File> = runCatching {
         val conta = contaEmUso(ctx) ?: throw Falha(ctx.getString(R.string.legenda_sem_conta))
         entrar(conta)
         val r = pedir("${LegendaExterna.BASE}/download", conta, LegendaExterna.corpoDownload(c.arquivo), comToken = true)
@@ -158,7 +159,7 @@ object LegendaBaixar {
         } finally { conexao.disconnect() }
         val texto = LegendaExterna.decodificar(bytes)
         if (!LegendaExterna.pareceSrt(texto)) throw Falha(ctx.getString(R.string.legenda_invalida))
-        gravar(ctx, chaveVideo, texto, original = true)
+        synchronized(TRAVA) { antesDeGravar(); gravar(ctx, chaveVideo, texto, original = true) }
     }
 
     /** Lê até [max] bytes (o servidor podia mandar um arquivo enorme; legenda de verdade é pequena). */
@@ -179,12 +180,19 @@ object LegendaBaixar {
 
     fun guardada(ctx: Context, chaveVideo: String): File? = arquivo(ctx, chaveVideo, false).takeIf { it.exists() && it.length() > 0 }
 
-    private fun gravar(ctx: Context, chaveVideo: String, texto: String, original: Boolean): File {
+    /**
+     * Uma gravação de legenda por vez (29/11/2026). A tradução na TV e a legenda escolhida pela pessoa gravam no MESMO
+     * arquivo; a tradução confere "parar" e grava dentro desta trava ([LegendaTraduzida.gravarSeSegue]), então nunca
+     * passa por cima de uma legenda baixada depois que a pessoa escolheu.
+     */
+    val TRAVA = Any()
+
+    private fun gravar(ctx: Context, chaveVideo: String, texto: String, original: Boolean): File = synchronized(TRAVA) {
         if (original) arquivo(ctx, chaveVideo, true).writeText(texto)
         val destino = arquivo(ctx, chaveVideo, false)
         val tmp = File(destino.path + ".tmp"); tmp.writeText(texto); tmp.renameTo(destino)
         limpar(ctx)
-        return destino
+        destino
     }
 
     /** Ideia 90: a tradução feita na TV vira a legenda deste vídeo (e a "original" do ajuste de atraso). */
