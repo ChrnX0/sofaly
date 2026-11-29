@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.privilege.CompilarAot
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -33,5 +34,10 @@ class CompilarAotTest {
         assertFalse(CompilarAot.deveReiniciarAoAcordar(200, 200, 100, false, true, true, true, false))    // som tocando
         assertFalse(CompilarAot.deveReiniciarAoAcordar(200, 200, 100, false, true, false, false, false))  // despertador ou outro app
         assertFalse(CompilarAot.deveReiniciarAoAcordar(200, 200, 100, false, true, false, true, true))    // conferência de telas
+    }
+    @Test fun estadoDaVersao() {
+        assertEquals("not_yet", CompilarAot.estado(200, 100, 100))
+        assertEquals("pending_restart", CompilarAot.estado(200, 200, 100))
+        assertEquals("running", CompilarAot.estado(200, 200, 200))
     }
 }

@@ -47,6 +47,24 @@ object CompilarAot {
     /** A saída do `cmd package compile` diz "Success" quando deu certo. */
     fun deuCerto(saida: String?): Boolean = saida?.lineSequence()?.any { it.trim() == "Success" } == true
 
+    /**
+     * Em que pé está o código desta versão (29/11/2026, #714): "running" (compilada e o processo já é o novo), "pending_restart"
+     * (compilada, o processo ainda é o de antes) ou "not_yet" (ainda sem a nossa compilação; o Android pode ter compilado na
+     * manutenção dele). Vai no contexto do SLOW_HOME: na Sala o 47% das 13:13 veio com a v478850 instalada às 13:07, em
+     * `status=verify`, e a issue não tinha como dizer isso.
+     */
+    fun estado(versaoAtual: Int, versaoFeita: Int, reiniciouEm: Int): String = when {
+        versaoFeita != versaoAtual -> "not_yet"
+        reiniciouEm == versaoAtual -> "running"
+        else -> "pending_restart"
+    }
+
+    /** [estado] desta versão, lido das prefs do vigia (processo principal). */
+    fun estado(ctx: Context): String {
+        val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        return estado(BuildConfig.VERSION_CODE, p.getInt("versao_feita", 0), p.getInt("reiniciou_em", 0))
+    }
+
     @Volatile private var rodando = false
     /** O protetor está na tela (entre DREAMING_STARTED e DREAMING_STOPPED). */
     @Volatile private var noProtetor = false

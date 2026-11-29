@@ -734,6 +734,8 @@ object ObserverTv {
             .put("heap_used_mb", (rt.totalMemory() - rt.freeMemory()) / 1_048_576)
             .put("native_heap_mb", android.os.Debug.getNativeHeapAllocatedSize() / 1_048_576)
             .put("recent_events", org.json.JSONArray(antes.takeLast(10).map { it.key }))
+            .put("version", br.paulo.tvlauncher.BuildConfig.VERSION_CODE)
+            .put("aot", runCatching { br.paulo.tvlauncher.privilege.CompilarAot.estado(ctx) }.getOrDefault("unknown"))
     }
 
     // ---------------------------------------------------------------- adb e MCP
