@@ -412,7 +412,7 @@ class MainActivity : Activity() {
     override fun onConfigurationChanged(novo: android.content.res.Configuration) {
         super.onConfigurationChanged(novo)
         // Idioma trocado com a HOME na frente: remonta já, sem esperar a próxima volta.
-        if (idiomaMontado.isNotEmpty() && idiomaAtual() != idiomaMontado) recriar()
+        if (idiomaMontado.isNotEmpty() && idiomaAtual() != idiomaMontado) recriar("idioma_config")
     }
 
     /** Quando a HOME saiu da frente (para a volta decidir onde pôr o foco). */
@@ -431,6 +431,9 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        parada = false
+        // Troca que chegou com a HOME parada (#712): vale agora, com a HOME na frente e acesa.
+        recriarPendente?.let { m -> recriarPendente = null; recriar("pendente_$m"); if (recriando) return }
         desligarPrevia()   // na frente de novo: o onResume abaixo já confere a aparência
         homeNaFrente = true
         dimmer.resume()   // a home que vai escurecendo no lugar do descanso (28/11/2026)
@@ -481,11 +484,11 @@ class MainActivity : Activity() {
         }
         // O tema agora só troca na tela separada de Configurações do launcher (ConfigLauncherActivity), que não
         // tem como chamar recreate() nesta Activity diretamente — então aqui a gente mesmo percebe a troca ao voltar.
-        if (Tema.atual(this) != tema) { recriar(); return }
+        if (Tema.atual(this) != tema) { recriar("tema"); return }
         // Trocou o idioma (do sistema ou só do launcher): textos já montados (data, destaque) ficavam no antigo.
-        if (idiomaAtual() != idiomaMontado) { recriar(); return }
-        if ((tema == Tema.MEU || tema == Tema.PLUGIN) && FundoMeuDados.assinatura(this) + "|" + WallpaperPlugins.escolhidoId(this) != assinaturaFundo) { recriar(); return }   // outro arquivo/brilho/plugin
-        if (assinaturaDoLayout() != assinaturaLayout) { recriar(); return }   // cartões, cruz, alto contraste (16.3) ou letra mudaram
+        if (idiomaAtual() != idiomaMontado) { recriar("idioma"); return }
+        if ((tema == Tema.MEU || tema == Tema.PLUGIN) && FundoMeuDados.assinatura(this) + "|" + WallpaperPlugins.escolhidoId(this) != assinaturaFundo) { recriar("fundo"); return }   // outro arquivo/brilho/plugin
+        if (assinaturaDoLayout() != assinaturaLayout) { recriar("layout"); return }   // cartões, cruz, alto contraste (16.3) ou letra mudaram
         // Modo simples (12/11/2026, ideia 10; desligado por padrão): a HOME vira a tela de cards grandes.
         if (ModoSimples.ligado(this)) {
             try { startActivity(Intent(this, ModoSimplesActivity::class.java)); return } catch (_: Exception) {}
@@ -553,7 +556,7 @@ class MainActivity : Activity() {
     /** As do Desfazer e mais "extras", onde ficam as opções da barra única e os visuais prontos (só para a prévia). */
     private val PREFS_PREVIA = DesfazerRegras.PREFS_VIGIADAS + "extras"
     private var previaLigada = false
-    private val tarefaPrevia = Runnable { if (previaLigada && !isFinishing && !isDestroyed && aparenciaMudou()) { descongelar(); recriar() } }
+    private val tarefaPrevia = Runnable { if (previaLigada && !isFinishing && !isDestroyed && aparenciaMudou()) { descongelar(); recriar("previa") } }
     private val ouvintePrevia = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
         ui.removeCallbacks(tarefaPrevia); ui.postDelayed(tarefaPrevia, PREVIA_ESPERA_MS)
     }
@@ -661,9 +664,29 @@ class MainActivity : Activity() {
      * segundo derruba o app em removeViewImmediate (IllegalArgumentException "not attached", Sala v471041, 23/11/2026).
      */
     private var recriando = false
-    private fun recriar() { if (recriando || isFinishing || isDestroyed) return; recriando = true; recreateOnce() }
+    /**
+     * Só recria a HOME vista e acesa (#712, 29/11/2026). Na Sala, às 7:21, a HOME foi recriada duas vezes em 5 s sem estar na
+     * frente (só "started", tela acendendo) e caiu em removeViewImmediate no relaunch seguinte, que veio no meio de um
+     * onResume. Agora: parada ou com a tela apagada, a troca fica guardada e vale no próximo onResume; na frente, o
+     * recreate vai num post, depois que o onResume terminou e a janela já entrou. O motivo vai ao log e à trilha de telas.
+     */
+    private var recriarPendente: String? = null
+    private var parada = false
+    private fun recriar(motivo: String) {
+        if (recriando || isFinishing || isDestroyed) return
+        val acesa = runCatching { getSystemService(android.os.PowerManager::class.java)?.isInteractive }.getOrNull() != false
+        if (!SafeRecreate.homeAgora(parada, acesa)) {
+            if (recriarPendente == null) android.util.Log.i("TvLauncher.Home", "recriar adiado ($motivo): HOME parada ou tela apagada")
+            recriarPendente = motivo
+            return
+        }
+        recriando = true
+        android.util.Log.i("TvLauncher.Home", "recriar: $motivo")
+        br.paulo.tvlauncher.observer.ScreenTrail.marcar("recriar_$motivo", "MainActivity")
+        ui.post { if (!isFinishing && !isDestroyed) recreateOnce() }
+    }
 
-    private val refazerAjuste = Runnable { if (!isDestroyed && assinaturaDoLayout() != assinaturaLayout) recriar() }
+    private val refazerAjuste = Runnable { if (!isDestroyed && assinaturaDoLayout() != assinaturaLayout) recriar("ajuste") }
     private val ouvinteAjuste = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
         window?.decorView?.let { it.removeCallbacks(refazerAjuste); it.postDelayed(refazerAjuste, 120) }
     }
@@ -683,11 +706,12 @@ class MainActivity : Activity() {
         pai.removeViewAt(i)
         pai.addView(novo, i, FrameLayout.LayoutParams(MATCH, MATCH))
         fundo = novo
-        ui.postDelayed({ if (!isDestroyed) recriar() }, CAMPAINHA_FUNDO_MS)
+        ui.postDelayed({ if (!isDestroyed) recriar("campainha") }, CAMPAINHA_FUNDO_MS)
     }
 
     override fun onStop() {
         super.onStop()
+        parada = true
         desligarPrevia()   // coberta por uma tela opaca: a prévia não serve, o onResume confere na volta
         // HOME fora da tela: o aviso UI_HIDDEN que o Android nunca manda a este processo (GpuTrim, etapa 4b da G).
         if (!isChangingConfigurations) br.paulo.tvlauncher.home.GpuTrim.soltar(Memoria.GPU_HOME_ESCONDIDA, "home parada")
@@ -2076,7 +2100,7 @@ class MainActivity : Activity() {
                 val novo = if (i == 0) null else estilos[i - 1]
                 if (novo == atual) return@lista
                 LayoutHome.trocarIcone(this, t, novo)
-                recriar()
+                recriar("icone")
             }
         }
         if (tipoCat == null || nomeCat == null || tipoCat == tipo) { escolherDesenho(tipo, nome); return }
@@ -2651,7 +2675,7 @@ class MainActivity : Activity() {
         val nomes = pacotes.map { it.second } + getString(R.string.wp_icone_voltar)
         menuAberto = Estilo.lista(this, getString(R.string.wp_icone_titulo, nomeDe(pacote)), nomes) { i ->
             if (i < pacotes.size) abrir(pacotes[i].first)
-            else { CustomIcons.definir(this, pacote, null); recriar() }   // volta a seguir o pacote de todos (ou o do app)
+            else { CustomIcons.definir(this, pacote, null); recriar("icone_app") }   // volta a seguir o pacote de todos (ou o do app)
         }
     }
 
