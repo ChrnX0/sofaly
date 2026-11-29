@@ -106,6 +106,11 @@ el "telas: $n, com crash: $bad"
 $A shell am force-stop $PKG > /dev/null 2>&1
 $A shell am start -W -n "$PKG/$NS.MainActivity" > /dev/null 2>&1; sleep 6
 $A shell input keyevent KEYCODE_DPAD_CENTER; sleep 10
+# No emulador o adbd escuta na rede, então o shell próprio do Sofaly pede "Permitir depuração USB?" (numa TV real a
+# depuração sem fio começa desligada). A foto guarda a janela como prova; depois ela é fechada e a home é fotografada.
+if $A shell dumpsys activity activities | grep -m1 topResumedActivity | grep -q systemui; then
+  $A exec-out screencap -p > /s-dlg.png && put screens/Home-system-dialog.png /s-dlg.png image/png
+  $A shell input keyevent KEYCODE_BACK; sleep 4; fi
 $A exec-out screencap -p > /s-home.png && put screens/Home-after-setup.png /s-home.png image/png
 hc=$($A logcat -d -b crash | grep -c "FATAL EXCEPTION")
 [ "$hc" -gt 0 ] && { $A logcat -d -b crash | tail -40 > /c-home.txt; put crashes/Home-after-setup.txt /c-home.txt text/plain; }
