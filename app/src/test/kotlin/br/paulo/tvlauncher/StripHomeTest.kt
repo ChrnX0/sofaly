@@ -91,6 +91,11 @@ class StripHomeTest {
         assertEquals("ciclo contínuo: volta ao mesmo ponto", M.breath(1234f), M.breath(1234f + M.CYCLE_MS), 1e-3f)
         assertEquals("respiração suave, nunca passa de 1", true, (0..12000 step 37).all { kotlin.math.abs(M.breath(it.toFloat())) <= 1f })
         assertEquals(0f, M.wave(0f), 1e-4f)
+        // toca e descansa (29/11/2026): o 1º descanso vem depois do desenho, da entrada e de um ciclo inteiro
+        assertEquals(M.DRAW_MS + M.CALM_MS + M.CYCLE_MS, M.PRIMEIRA_MS, 1e-3f)
+        assertEquals("depois, um ciclo por vez", M.PRIMEIRA_MS + M.CYCLE_MS, M.proximaPausa(M.PRIMEIRA_MS), 1e-3f)
+        assertEquals("descansa sempre na mesma pose", M.breath(M.PRIMEIRA_MS), M.breath(M.proximaPausa(M.proximaPausa(M.PRIMEIRA_MS))), 1e-3f)
+        assertEquals("o descanso é bem maior que o gesto", true, M.DESCANSO_MS >= 5 * M.CYCLE_MS.toLong())
     }
 
     @Test fun animacoesDoMundo() {

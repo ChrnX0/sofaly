@@ -103,9 +103,13 @@ class HomeDimmer(
         if (alvo == 0f) { if (ativo) acordar(animar = true); return }
         if (!ativo && !entrar()) return
         val primeira = (veu?.alpha ?: 0f) == 0f
-        veu?.animate()?.alpha(alvo)?.setDuration(if (primeira) FADE_MS else 2000L)?.start()
+        // Só a entrada é animada. Depois o véu sobe uns 0,3% a cada 10 s: animar isso por 2 s pedia 60 quadros de tela
+        // inteira para uma mudança que o olho não vê (Sala, 29/11/2026: ~13 quadros/s com a home escurecida). Agora é um
+        // quadro por tique.
+        veu?.let { v -> if (primeira) v.animate().alpha(alvo).setDuration(FADE_MS).start() else { v.animate().cancel(); v.alpha = alvo } }
         hora?.let { h ->
-            h.animate().alpha(HomeDimRule.relogio(p, inicio, rampa)).setDuration(if (primeira) FADE_MS else 2000L).start()
+            val ah = HomeDimRule.relogio(p, inicio, rampa)
+            if (primeira) h.animate().alpha(ah).setDuration(FADE_MS).start() else { h.animate().cancel(); h.alpha = ah }
             val (x, y) = HomeDimRule.shift(p, inicio)
             h.translationX = (x * passo).toFloat(); h.translationY = (y * passo).toFloat()
         }
