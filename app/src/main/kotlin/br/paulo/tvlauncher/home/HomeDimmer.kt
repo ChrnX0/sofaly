@@ -52,6 +52,8 @@ class HomeDimmer(
     private var relogioFeito: View? = null
     /** Os elementos escondidos e a opacidade que cada um tinha (volta exatamente como estava). */
     private val escondidos = mutableMapOf<View, Float>()
+    /** Os que o esmaecer deixou INVISIBLE (só esses voltam a VISIBLE ao acordar). */
+    private val sumidos = mutableSetOf<View>()
     private var ultimaTecla = SystemClock.elapsedRealtime()
     private var engolir = -1
     private val passo = (2 * a.resources.displayMetrics.density).toInt().coerceAtLeast(1)
@@ -116,7 +118,10 @@ class HomeDimmer(
         for (k in i + 1 until tela.childCount) {
             val v = tela.getChildAt(k)
             escondidos[v] = v.alpha
-            v.animate().alpha(0f).setDuration(FADE_MS).start()
+            // Depois de sumir, fica INVISIBLE de verdade: com alpha 0 a view continua "à vista" para ela mesma, e o texto
+            // que anda e os ícones que mexem da Barra única seguiam pedindo quadro atrás do véu a noite toda (Sala, 29/11/2026).
+            v.animate().alpha(0f).setDuration(FADE_MS).withEndAction { if (v in escondidos && v.visibility == View.VISIBLE) {
+                v.visibility = View.INVISIBLE; sumidos += v } }.start()
         }
         val margem = (40 * a.resources.displayMetrics.density).toInt()
         veu = View(a).apply {
@@ -138,8 +143,12 @@ class HomeDimmer(
         val h = hora
         veu = null; hora = null
         val d = if (animar) VOLTA_MS else 0L
-        escondidos.forEach { (view, alfa) -> view.animate().cancel(); view.animate().alpha(alfa).setDuration(d).start() }
-        escondidos.clear()
+        escondidos.forEach { (view, alfa) ->
+            view.animate().cancel()
+            if (view in sumidos && view.visibility == View.INVISIBLE) view.visibility = View.VISIBLE
+            view.animate().alpha(alfa).setDuration(d).start()
+        }
+        escondidos.clear(); sumidos.clear()
         for (x in listOfNotNull(v, h)) {
             x.animate().cancel()
             x.animate().alpha(0f).setDuration(d).withEndAction { (x.parent as? ViewGroup)?.removeView(x) }.start()
