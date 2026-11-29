@@ -29,4 +29,8 @@
     <string name="sh_fundo_home">Hetzelfde als het startscherm</string>
     <string name="sh_fundo_fotos">Foto\'s en video\'s die voorbijkomen</string>
     <string name="sh_fundo_arquivo">Eén bestand alleen voor de schermbeveiliging</string>
+    <string name="sh_modo">Als de tv op het startscherm blijft</string>
+    <string name="sh_modo_det">Zonder dat iemand de afstandsbediening gebruikt, wordt het startscherm langzaam donkerder tot het heel donker is. Of de schermbeveiliging start.</string>
+    <string name="sh_modo_escurecer">Startscherm wordt donkerder</string>
+    <string name="sh_modo_descanso">Schermbeveiliging</string>
 </resources>

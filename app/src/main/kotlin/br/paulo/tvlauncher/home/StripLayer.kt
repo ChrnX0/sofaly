@@ -50,16 +50,19 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     private val curva = PathInterpolator(0.22f, 1f, 0.36f, 1f)
     /** Curva do voo do mundo: entra e sai devagar (ease-in-out suave), sem o arranque da [curva]. */
     private val curvaVoo = PathInterpolator(0.45f, 0f, 0.2f, 1f)
-    private val forte = Fontes.manrope(ctx, true)
-    private val media = Fontes.manrope(ctx, false)
-    private val desc2 = 0xBDFFF3E6.toInt()   // creme 74%
+    // Letra das Fileiras (Nunito) desde a pele nova de 28/11/2026: o nome do app em 500, o estado em 300, o mundo em 400.
+    private val forte = Fontes.nunito(ctx, 500)
+    private val media = Fontes.nunito(ctx, 300)
+    private val regular = Fontes.nunito(ctx, 400)
+    private val desc2 = 0xB8FFF3E6.toInt()   // creme 72%
+    private val pontoApagado = 0x66FFF3E6    // o " · " entre as partes do estado, creme 40%
 
     private val trilho = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER }
     private var trilhoDe: List<CruzLogica.Categoria> = emptyList()
     private companion object {
         const val TRILHO_ICONE = 16f; const val TRILHO_VAO = 6f; const val TRILHO_OUTROS = 0.75f
         const val ROTULO_SP = 11f          // nome dentro do card
-        const val ICONE_LADO = 0.42f       // card nosso: ícone ao lado do nome (fração da altura)
+        const val ICONE_LADO = 0.34f       // card nosso: ícone ao lado do nome (fração da altura; 0.42 até a pele de 28/11/2026)
         const val LADO_VAO = 6f            // dp entre o ícone e o nome
         /** Conjuntos de traço de uma cor só (Linha e Símbolo): esses ganham a tinta da placa; o Duotom tem halo e fica. */
         val TRACO_DE_UMA_COR = setOf(IconeCruz.Estilo.LINHA, IconeCruz.Estilo.SIMBOLO)
@@ -68,18 +71,33 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         const val SO_ICONE = 1.7f          // "só o escolhido": ícone dos outros, sem placa
         const val SO_OUTROS = 0.72f        // "só o escolhido": tamanho dos outros
         const val NOME_FORA_SOBRA = 28f    // o nome embaixo do redondo pode passar um pouco da largura do círculo
+        const val FOCO_ESCALA = 1.08f      // o card em foco cresce (pele das Fileiras, 28/11/2026), além de subir 4 dp
+        const val FOCO_BORDA = 2f          // borda creme do foco (dp), no lugar do anel laranja
+        const val PROGRESSO_A = 3f         // barra de progresso dentro do pé do card (dp)
+        const val SELO = 6f                // ponto de novidade no canto do card (dp)
+        const val DESC_MAX = 640f          // o estado não passa disto (dp); o que sobra anda devagar
+        const val ROLA_DP_S = 40f          // velocidade do texto andando (dp por segundo)
+        const val ROLA_ESPERA = 1800L      // parado no começo e no fim antes de andar / voltar
+        const val ROLA_PAUSA = 2000L       // parado depois de voltar ao começo
+        const val ROLA_SOME = 320L         // some e volta ao começo
     }
     private val linha = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; clipChildren = false; clipToPadding = false }
     private val icone = ImageView(ctx)
-    private val nome = texto(StripHome.FONTE_NOME, forte, DesignTokens.CREAM)
+    private val nome = texto(StripHome.FONTE_NOME, regular, DesignTokens.CREAM)
     private val barrinha = View(ctx).apply { background = GradientDrawable().apply { cornerRadius = dp(1f); setColor(0x59FFF3E6) } }
-    private val desc = texto(StripHome.FONTE_DESC, media, desc2).apply { ellipsize = TextUtils.TruncateAt.END }
+    // O estado não leva "…" (Paulo, 28/11/2026): o que não cabe espera, anda devagar até o fim, espera, some e volta ao
+    // começo ([rolar]). O TextView rola o próprio texto (scrollX) e esmaece a borda da direita enquanto tem mais.
+    private val desc = texto(StripHome.FONTE_DESC, media, desc2).apply {
+        ellipsize = null; setHorizontallyScrolling(true); isHorizontalFadingEdgeEnabled = true; setFadingEdgeLength(dpi(32f))
+    }
     private val placa = View(ctx)
     private val anel = View(ctx)
 
     private class Card(val item: HomeCruz.Item, val raiz: FrameLayout, val banner: ImageView, val proprio: LinearLayout,
                        val icone: ImageView, val nomeFoco: TextView, val rotulo: TextView?, val fora: TextView?,
-                       val fundo: GradientDrawable, val conteudo: Boolean, val own: StripHome.Own?) {
+                       val fundo: GradientDrawable, val conteudo: Boolean, val own: StripHome.Own?,
+                       /** Pele do tema do sistema nos cards nossos (vidro, ícone na cor dele); null = o jeito antigo. */
+                       val tema: RowsHome.OwnLook? = null) {
         var pediu = false
         var temBanner = false
     }
@@ -108,12 +126,13 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         val aVista = isShown && windowVisibility == View.VISIBLE
         (icone.drawable as? WorldMotion)?.let { if (aVista) it.start() else it.stop() }
         // os ícones dos cards também param fora da tela; ao voltar, o último desenho liga de novo os que se mexem
-        if (!aVista) pararIcones() else if (cards.isNotEmpty()) post { if (isShown) ultimo?.invoke() }
+        if (!aVista) { pararIcones(); pararRolagem() }
+        else { if (cards.isNotEmpty()) post { if (isShown) ultimo?.invoke() }; rolar() }
     }
     private fun pararIcones() { for (k in cards) (k.icone.drawable as? IconeCruz)?.animar(false) }
     override fun onWindowVisibilityChanged(v: Int) { super.onWindowVisibilityChanged(v); moverIcone() }
     override fun onVisibilityAggregated(v: Boolean) { super.onVisibilityAggregated(v); moverIcone() }
-    override fun onDetachedFromWindow() { (icone.drawable as? WorldMotion)?.stop(); pararIcones(); super.onDetachedFromWindow() }
+    override fun onDetachedFromWindow() { (icone.drawable as? WorldMotion)?.stop(); pararIcones(); pararRolagem(); super.onDetachedFromWindow() }
 
     init {
         clipChildren = false; clipToPadding = false
@@ -257,7 +276,8 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             val lp = k.raiz.layoutParams
             if (lp.width != dpi(w)) { lp.width = dpi(w); k.raiz.layoutParams = lp }
             k.nomeFoco.visibility = if (escolhido && o.name && fmt.nomeNoFoco) View.VISIBLE else View.GONE
-            val escala = if (fmt == StripHome.Format.ONLY) soEscolhido(k, escolhido) else 1f
+            val cresce = if (escolhido && focada && semMenu && fmt != StripHome.Format.ONLY) FOCO_ESCALA else 1f
+            val escala = (if (fmt == StripHome.Format.ONLY) soEscolhido(k, escolhido) else 1f) * cresce
             tingir(k, escolhido, focada)
             moverIconeDoCard(k, escolhido, focada && semMenu && visivel, kotlin.math.abs(col - sCol), o)
             val sobe = if (escolhido && focada) StripHome.SUBIR_FOCO else 0f
@@ -290,18 +310,19 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             }
             if (col - ini in -1..vis) pedirBanner(k, o)
         }
-        // anel laranja no escolhido (só com o foco na linha e nenhuma janela por cima)
+        // Foco (pele das Fileiras, 28/11/2026): borda creme por cima do card em foco, que sobe 4 dp e cresce 8%; antes era
+        // um anel laranja em volta (laranja fica só para marca e progresso). Só com o foco na linha e nenhuma janela por cima.
         cards.getOrNull(s)?.let { _ ->
-            val a = StripHome.ANEL
-            val r = o.raio + a
+            val ligado = if (focada && semMenu) 1f else 0f
+            val kf = if (ligado > 0f && fmt != StripHome.Format.ONLY) FOCO_ESCALA else 1f
+            val cw = larguras[sCol]; val ch = o.cardH
             (anel.background as? GradientDrawable ?: GradientDrawable().also { anel.background = it }).apply {
-                cornerRadius = dp(r); setColor(0); setStroke(dpi(a), Estilo.ACENTO)
+                cornerRadius = dp(o.raio * kf); setColor(0); setStroke(dpi(FOCO_BORDA), DesignTokens.CREAM)
             }
             val lp = anel.layoutParams
-            val aw = dpi(larguras[sCol] + 2 * a); val ah = dpi(o.cardH + 2 * a)
+            val aw = dpi(cw * kf); val ah = dpi(ch * kf)
             if (lp.width != aw || lp.height != ah) { lp.width = aw; lp.height = ah; anel.layoutParams = lp }
-            val ax = dp(xs[sCol] - a); val ay = dp(yDe(s) - StripHome.SUBIR_FOCO - a)
-            val ligado = if (focada && semMenu) 1f else 0f
+            val ax = dp(xs[sCol] - cw * (kf - 1f) / 2f); val ay = dp(yDe(s) - StripHome.SUBIR_FOCO - ch * (kf - 1f) / 2f)
             anel.animate().cancel()
             if (anima && !mundoNovo) anel.animate().translationX(ax).translationY(ay).alpha(ligado).setDuration(StripHome.MS).setInterpolator(curva).start()
             else { anel.translationX = ax; anel.translationY = ay; anel.alpha = if (anima && mundoNovo) 0f else ligado
@@ -362,6 +383,14 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     private fun tingir(k: Card, escolhido: Boolean, focada: Boolean) {
         val own = k.own ?: return
         val aceso = escolhido && focada
+        // Pele do tema (Vidro colorido de fábrica): a placa e o fio são os das Fileiras e o ícone já vem na cor dele; o foco
+        // é a borda creme por cima ([anel]), então a placa não muda no foco.
+        k.tema?.let { t ->
+            k.fundo.setColor(t.placa ?: placaPropria(own, false))
+            bordaPropria(k.fundo, own, null, t.borda)
+            if (k.icone.layerType != View.LAYER_TYPE_NONE) k.icone.setLayerType(View.LAYER_TYPE_NONE, null)
+            return
+        }
         val cor = corDoItem(k)
         val brilha = aceso && cor != null && opcoesDesenhadas?.mood == StripHome.Mood.GLOW
         k.fundo.setColor(if (brilha) placaAcesa(own, cor!!) else placaPropria(own, aceso))
@@ -388,9 +417,10 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     }
 
     /** Borda fina do vidro; no card aceso com brilho, na cor do item. */
-    private fun bordaPropria(f: GradientDrawable, own: StripHome.Own, cor: Int?) {
+    private fun bordaPropria(f: GradientDrawable, own: StripHome.Own, cor: Int?, fio: Int? = null) {
         val c = when {
             cor != null -> (cor and 0x00FFFFFF) or (150 shl 24)
+            fio != null -> fio
             own == StripHome.Own.GLASS -> android.graphics.Color.argb(72, 255, 255, 255)
             own == StripHome.Own.DARK -> android.graphics.Color.argb(26, 255, 255, 255)
             else -> 0
@@ -451,13 +481,71 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             if (negrito) {
                 sb.setSpan(TypefaceSpan(forte), ini, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                 sb.setSpan(ForegroundColorSpan(DesignTokens.CREAM), ini, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            } else {
+                // os " · " entre as partes do estado ficam mais apagados que o texto
+                var k = p.indexOf('·')
+                while (k >= 0) { sb.setSpan(ForegroundColorSpan(pontoApagado), ini + k, ini + k + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE); k = p.indexOf('·', k + 1) }
             }
         }
-        if (desc.text.toString() != sb.toString()) desc.text = sb
-        val cabe = (largura() - StripHome.MARGEM * 2 - StripHome.ICONE - 40f - nome.paint.measureText(c.nome) / dm.density).coerceAtLeast(120f)
+        val cabe = (largura() - StripHome.MARGEM * 2 - StripHome.ICONE - 40f - nome.paint.measureText(c.nome) / dm.density)
+            .coerceIn(120f, DESC_MAX)
         desc.maxWidth = dpi(cabe)
+        if (desc.text.toString() != sb.toString()) { desc.text = sb; rolar() }
         val vazio = sb.isEmpty()
         barrinha.visibility = if (vazio) View.GONE else View.VISIBLE
+    }
+
+    // ------------------------------------------------------------------ o estado que anda (no lugar do "…")
+
+    private var rolagem: android.animation.ValueAnimator? = null
+    private val tarefaRolar = Runnable { andarTexto() }
+
+    private fun pararRolagem() {
+        removeCallbacks(tarefaRolar); removeCallbacks(tarefaVoltar)
+        rolagem?.cancel(); rolagem = null
+        desc.scrollTo(0, 0)
+    }
+
+    /** Quanto do estado passa da largura dele (px); 0 = cabe. */
+    private fun sobraDoTexto(): Int {
+        val l = desc.layout ?: return 0
+        val visivel = desc.width - desc.totalPaddingLeft - desc.totalPaddingRight
+        return if (visivel <= 0) 0 else (kotlin.math.ceil(l.getLineWidth(0).toDouble()).toInt() - visivel).coerceAtLeast(0)
+    }
+
+    /** Texto novo: volta ao começo e, se não cabe, anda depois de [ROLA_ESPERA]. Sem movimento (PARADO), fica parado. */
+    private fun rolar() {
+        pararRolagem()
+        if (semAnimacao() || nivel == MovimentoAdaptativo.Nivel.PARADO) return
+        postDelayed(tarefaRolar, ROLA_ESPERA)
+    }
+
+    private fun andarTexto() {
+        val sobra = sobraDoTexto()
+        if (sobra <= dpi(2f) || !isShown) return
+        val ms = maxOf(1500L, (sobra / dm.density / ROLA_DP_S * 1000f).toLong())
+        rolagem = android.animation.ValueAnimator.ofInt(0, sobra).apply {
+            duration = ms
+            interpolator = android.view.animation.LinearInterpolator()
+            addUpdateListener { desc.scrollTo(it.animatedValue as Int, 0) }
+            addListener(object : android.animation.AnimatorListenerAdapter() {
+                private var cancelada = false
+                override fun onAnimationCancel(a: android.animation.Animator) { cancelada = true }
+                override fun onAnimationEnd(a: android.animation.Animator) {
+                    if (cancelada) return
+                    // parado no fim, some, volta ao começo, aparece, espera e anda de novo
+                    postDelayed(tarefaVoltar, ROLA_ESPERA)
+                }
+            })
+            start()
+        }
+    }
+
+    private val tarefaVoltar = Runnable {
+        desc.animate().alpha(0f).setDuration(ROLA_SOME / 2).withEndAction {
+            desc.scrollTo(0, 0)
+            desc.animate().alpha(1f).setDuration(ROLA_SOME / 2).withEndAction { postDelayed(tarefaRolar, ROLA_PAUSA) }.start()
+        }.start()
     }
 
     private fun fixa(k: CruzLogica.Categoria): String = context.getString(when (k) {
@@ -472,6 +560,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     /** "Não deu para abrir": vira a descrição por uns segundos (o leitor de tela fala pela HomeCruz). */
     fun aviso(texto: String, ms: Long) {
         avisoAte = System.currentTimeMillis() + ms
+        pararRolagem()
         desc.text = texto
         desc.setTextColor(Estilo.ACENTO)
         barrinha.visibility = View.VISIBLE
@@ -509,13 +598,17 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             // (Paulo, 25/11/2026: o marrom "tinha um destaque feio"; ícone alinhado à descrição, igual ao card do YouTube).
             val own = if (!app && !conteudo && fmt != StripHome.Format.LOGO) o.own else null
             val claro = own == StripHome.Own.WHITE
+            // Vidro escuro (o padrão) segue o tema do sistema, como os itens nossos das Fileiras (RowsHome.ownLook): no
+            // Vidro colorido, vidro grafite com fio claro e o desenho do ícone na cor exclusiva dele.
+            val tema = (item.icone as? IconeCruz)?.takeIf { own == StripHome.Own.DARK && o.mood != StripHome.Mood.TILE }
+                ?.let { RowsHome.ownLook(br.paulo.tvlauncher.settings.SystemLook.atual, it.tipo.name, RowsHome.DEFAULT) }
             val fundo = GradientDrawable().apply {
                 cornerRadius = dp(o.raio)
                 setColor(when {
                     conteudo -> DesignTokens.NIGHT
                     fmt == StripHome.Format.LOGO -> 0   // logo solto: sem placa
                     app -> fundoDoIcone(item.icone)
-                    else -> placaPropria(own, false)
+                    else -> tema?.placa ?: placaPropria(own, false)
                 })
             }
             if (own == StripHome.Own.GLASS) fundo.setStroke(dpi(1f), android.graphics.Color.argb(72, 255, 255, 255))
@@ -551,7 +644,13 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             }
             // A capa de um card de conteúdo é UM Drawable: em duas ImageViews, os limites da menor ganhavam e a capa saía
             // num cantinho (Sala, 24/11/2026). Ela fica só no banner.
-            val ic = ImageView(context).apply { setImageDrawable(if (conteudo) null else if (own != null) iconeProprio(item.icone, o.mood) else item.icone); scaleType = ImageView.ScaleType.FIT_CENTER }
+            val desenho = when {
+                conteudo -> null
+                tema?.tinta != null -> (item.icone as IconeCruz).let { c -> IconeCruz(c.tipo, IconeCruz.Estilo.LINHA).apply { corFixa = tema.tinta } }
+                own != null -> iconeProprio(item.icone, o.mood)
+                else -> item.icone
+            }
+            val ic = ImageView(context).apply { setImageDrawable(desenho); scaleType = ImageView.ScaleType.FIT_CENTER }
             proprio.addView(ic, LinearLayout.LayoutParams(dpi(tamIcone), dpi(tamIcone)))
             if (rotulo != null && lado) {
                 rotulo.gravity = Gravity.START or Gravity.CENTER_VERTICAL
@@ -571,6 +670,16 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
                 visibility = View.GONE
             }
             raiz.addView(nomeFoco, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.MATCH_PARENT).apply { marginStart = dpi(o.cardW) })
+            // Progresso (filme pela metade, programa no ar) DENTRO do pé do card, só a parte vista e na cor da marca
+            // (Paulo, 28/11/2026: "a barra vai para de baixo do card, fica menos poluído"; a porcentagem fica no texto).
+            item.progresso?.takeIf { it > 0.01f && it < 0.995f }?.let { p ->
+                raiz.addView(View(context).apply { setBackgroundColor(Estilo.ACENTO); pivotX = 0f; scaleX = p },
+                    LayoutParams(dpi(o.cardW), dpi(PROGRESSO_A), Gravity.BOTTOM or Gravity.START))
+            }
+            // Novidade agora (no ar, episódio novo, tocando): um ponto da marca no canto, como o selo das Fileiras.
+            if (item.situacao?.texto?.isNotBlank() == true) raiz.addView(View(context).apply {
+                background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(Estilo.ACENTO) }
+            }, LayoutParams(dpi(SELO), dpi(SELO), Gravity.TOP or Gravity.END).apply { topMargin = dpi(6f); marginEnd = dpi(6f) })
             addView(raiz, indexOfChild(anel), LayoutParams(dpi(o.cardW), dpi(o.cardH)))
             // Redondo: o nome fica embaixo do círculo, sempre à vista (como os apps de um celular).
             val fora = if (!fmt.nomeEmbaixo) null else texto(12f, media, desc2).apply {
@@ -578,7 +687,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
                 alpha = 0f
             }
             fora?.let { addView(it, indexOfChild(anel), LayoutParams(dpi(o.cardW + NOME_FORA_SOBRA), LayoutParams.WRAP_CONTENT)) }
-            cards += Card(item, raiz, banner, proprio, ic, nomeFoco, rotulo, fora, fundo, conteudo, own)
+            cards += Card(item, raiz, banner, proprio, ic, nomeFoco, rotulo, fora, fundo, conteudo, own, tema)
             tingir(cards.last(), escolhido = false, focada = false)
         }
     }

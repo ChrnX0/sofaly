@@ -78,7 +78,7 @@ object StripHome {
         val desc: Desc = Desc.LIVE, val format: Format = Format.WIDE, val size: Size = Size.SMALL,
         val gap: Gap = Gap.WIDE, val corners: Corners = Corners.ROUND, val glass: Boolean = false, val name: Boolean = false,
         val own: Own = Own.DARK,   // Paulo, 25/11/2026: prefere o vidro escuro
-        val mood: Mood = Mood.GLOW,
+        val mood: Mood = Mood.COLOR,   // 28/11/2026 (pele das Fileiras): o foco é a borda creme; o card não acende na cor
         val worldAnim: WorldAnim = WorldAnim.SCENE,
     ) {
         /** Largura e altura do card (dp). */
@@ -207,11 +207,12 @@ object StripHome {
     data class Itens(val id: String, val nome: String, val sub: String, val situacao: CruzLogica.Situacao?)
 
     /**
-     * A descrição do card em foco: o que ele tem agora ("**No ar** Jornal Hoje · faltam 25 min"); sem isso, o nome dele
-     * em negrito e a linha de baixo dele ("**Netflix** Filmes e séries", "**Clima** 34° · Previsão").
+     * A descrição do card em foco: o nome dele em negrito e o que ele tem agora ("**TV** Jornal Hoje · 35% · faltam 25 min";
+     * Paulo, 28/11/2026: o nome do app e o último estado dele; "No ar" saiu, "é meio óbvio"); sem estado, a linha de
+     * baixo dele ("**Netflix** Filmes e séries", "**Clima** 34° · Previsão").
      */
     fun doCard(i: Itens): String {
-        i.situacao?.takeIf { it.texto.isNotBlank() }?.let { return "**${it.rotulo}** ${semGritar(it.texto)}".trim() }
+        i.situacao?.takeIf { it.texto.isNotBlank() }?.let { return "**${i.nome}** ${semGritar(it.texto)}".trim() }
         val sub = i.sub.lineSequence().map { it.trim() }.filter { it.isNotEmpty() && !it.equals(i.nome, ignoreCase = true) }
             .distinct().joinToString(" · ")
         return if (sub.isEmpty()) "**${i.nome}**" else "**${i.nome}** ${semGritar(sub)}"
