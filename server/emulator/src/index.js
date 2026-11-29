@@ -5,7 +5,7 @@
 //
 // Rotas (todas com Authorization: Bearer <EMULATOR_TOKEN>, secret do Worker):
 //   POST /v1/run                 começa uma rodada agora (devolve o id)
-//   PUT  /v1/upload/<id>/<arq>   o container manda fotos, crashes e o relatório (vai para o R2)
+//   PUT  /v1/upload/<id>/<arq>   o container manda fotos, crashes e o relatório (guardado no Durable Object)
 //   GET  /v1/runs                as rodadas guardadas;  GET /v1/runs/<id>/<arq>  um arquivo
 // Cron: só roda sozinho com NIGHTLY = "1" (desligado até o Paulo ver o resultado e aprovar o gasto).
 import { Container } from '@cloudflare/containers';
@@ -13,6 +13,8 @@ import { runId } from './runid.js';
 
 const SLEEP_AFTER = '40m';
 const NAME = /^[A-Za-z0-9._/-]{1,120}$/;
+const MAX_FILE = 2_000_000;
+const KEEP_RUNS = 7;
 
 export class Emulator extends Container {
   sleepAfter = SLEEP_AFTER;
@@ -23,6 +25,40 @@ export class Emulator extends Container {
     if (this.ctx.container?.running) return 'already running';
     await this.start({ envVars });
     return 'started';
+  }
+
+  // Os arquivos das rodadas ficam no armazenamento deste Durable Object (SQLite), sem precisar do R2.
+  // Cada valor até 2 MB (uma foto 1920x1080 tem ~0,5 MB); guardamos só as últimas KEEP_RUNS rodadas.
+  async putFile(key, bytes, type) {
+    if (bytes.byteLength > MAX_FILE) return false;
+    await this.ctx.storage.put(`f:${key}`, { type, data: bytes, size: bytes.byteLength });
+    const run = key.split('/')[0];
+    const runs = (await this.ctx.storage.get('runs')) ?? [];
+    if (!runs.includes(run)) {
+      runs.push(run);
+      runs.sort();
+      while (runs.length > KEEP_RUNS) {
+        const old = runs.shift();
+        const files = await this.ctx.storage.list({ prefix: `f:${old}/` });
+        const keys = [...files.keys()];
+        for (let i = 0; i < keys.length; i += 128) await this.ctx.storage.delete(keys.slice(i, i + 128));   // limite por chamada
+      }
+      await this.ctx.storage.put('runs', runs);
+    }
+    return true;
+  }
+
+  async getFile(key) {
+    return (await this.ctx.storage.get(`f:${key}`)) ?? null;
+  }
+
+  async listRuns() {
+    return ((await this.ctx.storage.get('runs')) ?? []).slice().reverse();
+  }
+
+  async listFiles(run) {
+    const files = await this.ctx.storage.list({ prefix: `f:${run}/` });
+    return [...files.entries()].map(([k, v]) => ({ name: k.slice(`f:${run}/`.length), size: v.size }));
   }
 }
 
@@ -39,10 +75,11 @@ function authorized(req, env) {
 }
 
 
+const stub = (env) => env.EMULATOR.getByName('nightly');
+
 async function startRun(env, origin, now) {
   const id = runId(now);
-  const stub = env.EMULATOR.getByName('nightly');
-  const state = await stub.run({
+  const state = await stub(env).run({
     RUN_ID: id,
     UPLOAD_URL: `${origin}/v1/upload`,
     UPLOAD_TOKEN: env.EMULATOR_TOKEN,
@@ -67,25 +104,21 @@ export default {
     if (path.startsWith('/v1/upload/') && req.method === 'PUT') {
       const key = path.slice('/v1/upload/'.length);
       if (!NAME.test(key) || key.includes('..')) return json({ error: 'bad name' }, 400);
-      await env.RUNS.put(key, req.body, { httpMetadata: { contentType: req.headers.get('content-type') ?? 'application/octet-stream' } });
-      return json({ ok: true });
+      const ok = await stub(env).putFile(key, await req.arrayBuffer(), req.headers.get('content-type') ?? 'application/octet-stream');
+      return ok ? json({ ok: true }) : json({ error: 'too big' }, 413);
     }
 
     if (path === '/v1/runs' && req.method === 'GET') {
-      const list = await env.RUNS.list({ delimiter: '/' });
-      return json({ runs: (list.delimitedPrefixes ?? []).map((p) => p.replace(/\/$/, '')).sort().reverse() });
+      return json({ runs: await stub(env).listRuns() });
     }
 
     if (path.startsWith('/v1/runs/') && req.method === 'GET') {
       const key = path.slice('/v1/runs/'.length);
       if (!NAME.test(key) || key.includes('..')) return json({ error: 'bad name' }, 400);
-      if (!key.includes('/')) {
-        const list = await env.RUNS.list({ prefix: `${key}/` });
-        return json({ files: list.objects.map((o) => ({ name: o.key.slice(key.length + 1), size: o.size })) });
-      }
-      const obj = await env.RUNS.get(key);
-      if (!obj) return json({ error: 'not found' }, 404);
-      return new Response(obj.body, { headers: { 'content-type': obj.httpMetadata?.contentType ?? 'application/octet-stream' } });
+      if (!key.includes('/')) return json({ files: await stub(env).listFiles(key) });
+      const f = await stub(env).getFile(key);
+      if (!f) return json({ error: 'not found' }, 404);
+      return new Response(f.data, { headers: { 'content-type': f.type } });
     }
     return json({ error: 'not found' }, 404);
   },

@@ -25,7 +25,3 @@ class_name = "Emulator"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Emulator"]
-
-[[r2_buckets]]
-binding = "RUNS"
-bucket_name = "sofaly-emulator-runs"
