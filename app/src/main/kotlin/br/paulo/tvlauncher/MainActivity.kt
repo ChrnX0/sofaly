@@ -2367,8 +2367,9 @@ class MainActivity : Activity() {
         ilhaPilula?.animate()?.alpha(if (recolher) 1f else 0f)?.translationY(if (recolher) 0f else -dp(16).toFloat())?.setDuration(d)?.start()
         ilhaVeu?.animate()?.alpha(if (recolher) 0f else 1f)?.setDuration(d)?.start()
         relogioCruz?.animate()?.alpha(if (recolher) 1f else 0.35f)?.setDuration(d)?.start()
-        // Na barra embaixo a placa mora no pé da tela: descer 34 dp a cortaria.
-        if (cruz?.barra != true) cruz?.animate()?.translationY(if (recolher) 0f else dp(34).toFloat())?.setDuration(d)?.start()
+        // Na barra embaixo e na barra única os cards moram no pé da tela: descer 34 dp os cortaria (visto na Sala, v478734:
+        // com o foco na barra de cima, a barra única descia e ficava cortada na borda de baixo).
+        if (cruz?.barra != true && cruz?.faixa != true) cruz?.animate()?.translationY(if (recolher) 0f else dp(34).toFloat())?.setDuration(d)?.start()
     }
 
     /** Relógio grande da barra RELOGIO: hora, data por extenso e o tempo de agora (espelha a pílula do clima). */

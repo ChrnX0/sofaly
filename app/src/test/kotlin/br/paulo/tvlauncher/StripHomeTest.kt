@@ -170,4 +170,15 @@ class StripHomeTest {
         assertEquals(o, br.paulo.tvlauncher.home.WorldOptions.Rules.read(br.paulo.tvlauncher.home.WorldOptions.Rules.write(o)))
         assertNull(br.paulo.tvlauncher.home.WorldOptions.Rules.read("{\"sort\":\"az\"}").cards)
     }
+
+    /**
+     * Sala v478734 (29/11/2026): com o foco na barra de cima, a home descia 34 dp e a barra única ficava cortada no pé da
+     * tela. Na barra embaixo e na barra única os cards moram no pé: a descida só vale para a cruz.
+     */
+    @Test fun barraUnicaNaoDesceComABarraDeCima() {
+        val fonte = CodeSource.file("MainActivity.kt").readText()
+        val desce = fonte.lines().filter { "translationY(if (recolher) 0f else dp(34)" in it }
+        assertEquals(1, desce.size)
+        assertTrue(desce[0], "cruz?.barra != true" in desce[0] && "cruz?.faixa != true" in desce[0])
+    }
 }
