@@ -53,9 +53,16 @@ ROOT=$($A shell id -u | tr -d '\r')
 
 # APK: a Release mais nova (inclui o canal teste), o mesmo arquivo que as TVs baixam.
 REL=$(curl -s -m 30 "https://api.github.com/repos/$APK_REPO/releases?per_page=1")
-TAG=$(echo "$REL" | jq -r '.[0].tag_name')
-URL=$(echo "$REL" | jq -r '.[0].assets[] | select(.name=="sofaly-launcher.apk") | .browser_download_url')
-[ -n "$URL" ] && curl -sSLo /app.apk "$URL" || finish "sem APK na Release"
+# A API sem token tem limite de 60 pedidos/hora por IP (e o IP do Cloudflare é compartilhado):
+# se ela recusar, usa o link direto da última Release estável, que não passa pela API.
+TAG=$(echo "$REL" | jq -r '.[0].tag_name? // empty' 2>/dev/null)
+URL=$(echo "$REL" | jq -r '.[0].assets[]? | select(.name=="sofaly-launcher.apk") | .browser_download_url' 2>/dev/null)
+if [ -z "$URL" ]; then
+  el "API do GitHub: $(echo "$REL" | jq -r '.message? // "sem resposta"' 2>/dev/null | head -c 120)"
+  TAG=latest
+  URL="https://github.com/$APK_REPO/releases/latest/download/sofaly-launcher.apk"
+fi
+curl -sSfLo /app.apk "$URL" || finish "sem APK na Release ($URL)"
 INST=$(timeout 300 $A install -r /app.apk 2>&1 | tail -1)
 el "instalado $TAG: $INST"
 PKG=tv.sofaly.launcher
