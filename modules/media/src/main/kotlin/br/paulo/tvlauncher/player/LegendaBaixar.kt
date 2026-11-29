@@ -197,6 +197,9 @@ object LegendaBaixar {
     }.getOrNull()
 
     fun apagar(ctx: Context, chaveVideo: String) {
+        // Rastro (29/11/2026): quem apagou a legenda guardada (a Revisão viu ela sumir depois de mexer nas Configurações).
+        if (arquivo(ctx, chaveVideo, false).exists()) android.util.Log.i("TvLauncher.Legenda", "apagou a legenda guardada; chamada por " +
+            Throwable().stackTrace.drop(1).take(3).joinToString(" < ") { it.methodName })
         arquivo(ctx, chaveVideo, true).delete(); arquivo(ctx, chaveVideo, false).delete()
     }
 
