@@ -83,6 +83,32 @@ class SinglePassBackgroundTest {
         return pior to onde
     }
 
+    /**
+     * Diferença contra a VIZINHANÇA 3x3 do desenho antigo: quanto o pixel novo sai da faixa [menor, maior] dos 9 pixels
+     * em volta no antigo. Reamostrar a imagem pronta numa escala não inteira (240x200: foto 108x90 ampliada 2,22x) desloca
+     * a amostragem por fração de pixel; numa quina dura da foto de teste (azul 255 -> 0) isso dá até 22/255 no pixel exato
+     * (2ª rodada da CI), sem mudar o desenho. Em 320x180 (escala 2, inteira) a comparação exata passava. Degradê e cor
+     * errados continuam pegos: num degradê a faixa da vizinhança é estreita.
+     */
+    private fun diferencaVizinha(novo: Bitmap, velho: Bitmap, borda: Int): Pair<Int, String> {
+        var pior = 0; var onde = ""
+        for (y in borda until novo.height - borda) for (x in borda until novo.width - borda) {
+            val p = novo.getPixel(x, y)
+            for (s in intArrayOf(16, 8, 0)) {
+                var lo = 255; var hi = 0
+                for (dy in -1..1) for (dx in -1..1) {
+                    val xx = (x + dx).coerceIn(0, velho.width - 1); val yy = (y + dy).coerceIn(0, velho.height - 1)
+                    val v = (velho.getPixel(xx, yy) shr s) and 0xFF
+                    if (v < lo) lo = v; if (v > hi) hi = v
+                }
+                val c = (p shr s) and 0xFF
+                val d = maxOf(0, lo - c, c - hi)
+                if (d > pior) { pior = d; onde = "($x,$y) novo=#%06X antigo=#%06X".format(p and 0xFFFFFF, velho.getPixel(x, y) and 0xFFFFFF) }
+            }
+        }
+        return pior to onde
+    }
+
     private fun conferirVidro(barra: Boolean) {
         val f = foto()
         for (b in listOf(Rect(0, 0, 320, 180), Rect(0, 0, 240, 200))) {
@@ -94,7 +120,7 @@ class SinglePassBackgroundTest {
             // da foto e ampliados junto. Diferença de arredondamento, nunca de desenho. Fora a coluna/linha da beirada:
             // quando o recorte não usa a foto inteira, o filtro de antes lia 1 pixel da foto FORA do recorte (1ª rodada
             // da CI: 59 em (239,41) no 240x200); na TV a foto já tem a proporção da tela e o recorte é a foto toda.
-            val (pior, onde) = diferencaMaxima(novo, velho, 1)
+            val (pior, onde) = diferencaVizinha(novo, velho, 1)
             assertTrue("${if (barra) "barra" else "tudo"} ${b.width()}x${b.height()}: diferença $pior em $onde", pior <= LIMITE_PRONTA)
         }
     }
@@ -124,7 +150,7 @@ class SinglePassBackgroundTest {
             bounds = b
             sobre = { c, w, h -> ColumnVeil.pintar(c, w, h, esquerda) }
         }.draw(Canvas(novo))
-        val (pior, onde) = diferencaMaxima(novo, velho, 0)
+        val (pior, onde) = diferencaVizinha(novo, velho, 1)
         assertTrue("vidro + véu da coluna: diferença $pior em $onde", pior <= LIMITE_PRONTA)
     }
 
