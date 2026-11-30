@@ -239,7 +239,8 @@ private fun MainActivity.montarAsas(topo: ViewGroup, pilula: View) {
         txt.isSelected = mostrar
         txt.visibility = if (mostrar) View.VISIBLE else View.GONE
         fio.visibility = txt.visibility
-        ilhaEventoGrupo?.visibility = if (naFaixa) View.GONE else View.VISIBLE
+        ilhaNaFaixa = naFaixa
+        mostrarGrupoDoEvento()
     }
 }
 
@@ -263,6 +264,7 @@ private fun MainActivity.asasSoIcones(esquerda: ViewGroup, direita: LinearLayout
     txtCotacao.visibility = View.GONE
     pilulaCotacao.addView(ImageView(this).apply {
         setImageDrawable(CambioGlyph(corDoIconeDaAsa("cambio")))
+        setTag(R.id.tingir_no_foco, true)   // no foco a moeda escurece como os outros ícones (era cinza sobre branco)
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
     }, 0, LinearLayout.LayoutParams(dp(22), dp(22)))
     pilulaCotacao.contentDescription = getString(R.string.hc_cotacao_rotulo)
@@ -579,6 +581,9 @@ internal fun MainActivity.aplicarIlha() {
         if (c.text.toString() != t) c.text = t
         c.visibility = if (t.isEmpty()) View.GONE else View.VISIBLE
     }
+    // Sem evento e sem alerta, o ponto cinza e o fio sobravam sozinhos ("• | 16:32", pente fino na Sala 30/11/2026):
+    // a ilha fica só com a hora.
+    if (ilhaNoCanto()) { ilhaSemEvento = e == null && BarraIlha.ponto(fila) == BarraIlha.Ponto.CALMO; mostrarGrupoDoEvento() }
     if (e == ilhaEvento) return
     val mudouTipo = e?.tipo != ilhaEvento?.tipo
     if (mudouTipo && capaPronta && !semAnimacoes()) {
@@ -632,6 +637,12 @@ internal fun MainActivity.aplicarIlha() {
     // No canto o ponto toma a cor do evento da vez (os de atenção seguem o semáforo, pintado em atualizarIlha)
     if (ilhaNoCanto() && BarraIlha.ponto(fila) == BarraIlha.Ponto.CALMO) (ilhaPontoView?.background as? GradientDrawable)?.setColor(
         e?.let { BarraIlha.corDoPonto(it.tipo) }?.let { br.paulo.tvlauncher.settings.IconPalette.cor(it) } ?: ILHA_PONTO_CALMO)
+}
+
+/** Ponto + evento + fio da ilha no canto: some com o foco na faixa de cima (a ilha mostra o detalhe) ou sem nada a dizer. */
+private fun MainActivity.mostrarGrupoDoEvento() {
+    val v = if (ilhaNaFaixa || ilhaSemEvento) View.GONE else View.VISIBLE
+    ilhaEventoGrupo?.takeIf { it.visibility != v }?.visibility = v
 }
 
 /** Ao acordar a TV (Ilha): a barra fica aberta por 4 s, para quem chega ver tudo, e recolhe se o foco está na cruz. */
