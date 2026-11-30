@@ -766,8 +766,9 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
             val cx = cxPrateleira(k)
             val visivel = k != 0 && cx > 30f && cx < TELA_L - 40f
             mola.mover(v, dp(cx - 75f), dp(LINHA - CAT / 2f), if (visivel) 1f else 0f, 1f, animar, onda(kotlin.math.abs(k)), amortece = amortece)
-            ((v as? ViewGroup)?.getChildAt(0) as? ImageView)?.drawable.let { it as? IconeOuvir }
-                ?.animar(visivel && focada && !semMovimento && kotlin.math.abs(k) <= 2, 1200L + kotlin.math.abs(k) * 1900L)
+            // Vizinhos parados (Paulo, 30/11/2026, "a+b"): só o ícone em foco faz o gesto, e descansa 30 s entre um e outro.
+            // Antes os 4 vizinhos mais próximos também animavam, em revezamento: Rádio parada redesenhava ~22 vezes/s.
+            ((v as? ViewGroup)?.getChildAt(0) as? ImageView)?.drawable.let { it as? IconeOuvir }?.animar(false)
         }
         if (p != null) garantirItens(cat)
         for ((j, pr) in prats.withIndex()) {
