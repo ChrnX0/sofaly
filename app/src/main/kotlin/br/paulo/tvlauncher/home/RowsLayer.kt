@@ -86,6 +86,7 @@ class RowsLayer(ctx: Context) : FrameLayout(ctx) {
     private lateinit var topoView: LinearLayout
 
     init {
+        RowsDebug.atual = java.lang.ref.WeakReference(this)
         clipChildren = false; clipToPadding = false
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         addView(sombraEsq, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
@@ -146,6 +147,20 @@ class RowsLayer(ctx: Context) : FrameLayout(ctx) {
         aplicarTopo()
     }
 
+    /**
+     * O degradê da sombra pintado UMA vez numa imagem pequena (256 px no sentido dele, 1 px no outro) e esticado na tela.
+     * Medido na Sala (28/11/2026, v477533, chave fileiras_pecas): as duas sombras de tela cheia como GradientDrawable
+     * custavam ~36 ms em CADA quadro no Chromecast (Fileiras 61 ms por quadro; sem elas, 25 ms). Uma imagem esticada é
+     * só uma textura, como a foto do fundo.
+     */
+    private fun degradeBarato(direcao: GradientDrawable.Orientation, cores: IntArray): android.graphics.drawable.Drawable {
+        val deitado = direcao == GradientDrawable.Orientation.LEFT_RIGHT || direcao == GradientDrawable.Orientation.RIGHT_LEFT
+        val n = 256
+        val b = Images.create("home/RowsLayer", if (deitado) n else 1, if (deitado) 1 else n, Bitmap.Config.ARGB_8888)
+        GradientDrawable(direcao, cores).apply { setBounds(0, 0, b.width, b.height) }.draw(Canvas(b))
+        return android.graphics.drawable.BitmapDrawable(resources, b).apply { isFilterBitmap = true }
+    }
+
     /** Pílula, hora e sombra seguem as opções. */
     private fun aplicarTopo() {
         if (!::topoView.isInitialized) return
@@ -156,8 +171,8 @@ class RowsLayer(ctx: Context) : FrameLayout(ctx) {
         // cor e comprimento da sombra (bloco 5): a cor sem o alfa, o alfa da opacidade escolhida
         val rgb = (if (opcoes.shadowTint == RowsHome.ShadowTint.GRAPHITE) DesignTokens.NIGHT else DesignTokens.NIGHT_DEEP) and 0xFFFFFF
         fun cor(alfa: Int) = (alfa shl 24) or rgb
-        sombraEsq.background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(cor(a), cor((a * 0.45f).toInt()), cor(0)))
-        sombraBaixo.background = GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, intArrayOf(cor(a), cor((a * 0.35f).toInt()), cor(0)))
+        sombraEsq.background = degradeBarato(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(cor(a), cor((a * 0.45f).toInt()), cor(0)))
+        sombraBaixo.background = degradeBarato(GradientDrawable.Orientation.BOTTOM_TOP, intArrayOf(cor(a), cor((a * 0.35f).toInt()), cor(0)))
         (sombraEsq.layoutParams as? LayoutParams)?.let { it.width = if (opcoes.shadowW == RowsHome.ShadowLength.FULL) LayoutParams.MATCH_PARENT else (width * opcoes.shadowW.pct).toInt().coerceAtLeast(1); sombraEsq.layoutParams = it }
         (sombraBaixo.layoutParams as? LayoutParams)?.let { it.height = if (opcoes.shadowH == RowsHome.ShadowLength.FULL) LayoutParams.MATCH_PARENT else (height * opcoes.shadowH.pct).toInt().coerceAtLeast(1); it.gravity = Gravity.BOTTOM; sombraBaixo.layoutParams = it }
         sombraEsq.visibility = if (a > 0) View.VISIBLE else View.GONE
@@ -218,7 +233,7 @@ class RowsLayer(ctx: Context) : FrameLayout(ctx) {
     fun mostrar(cats: List<HomeCruz.Categoria>, cat: Int, sel: Int, focada: Boolean, animar: Boolean) {
         ultimo = { mostrar(cats, cat, sel, focada, false) }
         val o = opcoes
-        val ids = cats.flatMap { c -> listOf("#" + c.cat.id + c.nome + "/" + WorldOptions.of(context, c.cat).let { "${it.size}x${it.lines}" }) + c.itens.map { it.id } }
+        val ids = listOf("tema:" + br.paulo.tvlauncher.settings.SystemLook.atual.name) + cats.flatMap { c -> listOf("#" + c.cat.id + c.nome + "/" + WorldOptions.of(context, c.cat).let { "${it.size}x${it.lines}" }) + c.itens.map { it.id } }
         if (ids != idsDesenhados) { refazer(cats, o); idsDesenhados = ids; nomeMostrado = null }
         val anima = animar && !semAnimacao()
         wifi.alpha = if (conectado()) 1f else 0.35f
@@ -256,13 +271,14 @@ class RowsLayer(ctx: Context) : FrameLayout(ctx) {
                 // 27/11/2026: na fileira Ferramentas sobrava um pedaço de card colado à esquerda).
                 val vis = naTela && RowsHome.visivel(xs[i], k.w, fo, larg) && xs[i] + k.w * k1 > 0f && !RowsHome.passou(xs[i], fo)
                 val sobTopo = !emFoco && cy + f.linhaDe(i) * passoLinha - fo.cardH / 2f < topoFim
-                val a = if (!vis || sobTopo) 0f else if (emFoco) 1f else alfa
+                val a = if (!vis || sobTopo || (!emFoco && RowsDebug.off("outras"))) 0f else if (emFoco) 1f else alfa
                 k.raiz.pivotX = 0f; k.raiz.pivotY = dp(fo.cardH) / 2f
-                k.raiz.elevation = dp(if (escolhido) (if (o.effect == RowsHome.Effect.SHADOW) 16f else 8f) else 2f)
+                k.raiz.elevation = if (RowsDebug.off("elevacao")) 0f else dp(if (escolhido) (if (o.effect == RowsHome.Effect.SHADOW) 16f else 8f) else 2f)
                 mover(k.raiz, dp(xs[i]), dp(cy + f.linhaDe(i) * passoLinha - fo.cardH / 2f), a, k1, anima)
                 // ícone dos itens nossos: laranja no card em foco (Paulo, 26/11/2026), a tinta escolhida fora dele
                 (k.icone.drawable as? IconeCruz)?.let { d ->
-                    val c = if (escolhido && semMenu) Estilo.corIconeNoFoco(context) else k.icone.tag as? Int
+                    val manter = k.icone.getTag(R_TAG_MANTER) == true
+                    val c = if (escolhido && semMenu && !manter) Estilo.corIconeNoFoco(context) else k.icone.tag as? Int
                     if (c != null && d.corFixa != c) d.corFixa = c
                 }
                 if (vis || (naTela && kotlin.math.abs(i - s) < 8)) pedirBanner(k)
@@ -309,7 +325,7 @@ class RowsLayer(ctx: Context) : FrameLayout(ctx) {
                 RowsHome.GlowColor.WHITE -> 0xF2FFFFFF.toInt()
                 RowsHome.GlowColor.ACCENT -> Estilo.ACENTO
             })
-            anel.elevation = dp(20f)
+            anel.elevation = if (RowsDebug.off("elevacao")) 0f else dp(20f)
             val ligado = focada && semMenu && o.effect == RowsHome.Effect.GLOW
             mover(anel, dp(o.focoX - b), dp(cyCard - h / 2f - b), if (ligado) 1f else 0f, 1f, anima)
             animarBrilho(if (ligado) o.glowAnim else RowsHome.GlowAnim.NONE)
@@ -399,7 +415,9 @@ class RowsLayer(ctx: Context) : FrameLayout(ctx) {
         fileiras.clear()
         val fonte = letra(500)
         for (c in cats) {
-            val titulo = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; alpha = 0f }
+            // Título meio transparente fora do foco: sem camada à parte (ícone e texto lado a lado, mesmo desenho).
+            val titulo = object : LinearLayout(context) { override fun hasOverlappingRendering() = false }
+                .apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; alpha = 0f }
             if (o.rowIcon) titulo.addView(ImageView(context).apply { setImageDrawable(WorldGlyph(c.cat, DesignTokens.CREAM, 2.2f)) },
                 LinearLayout.LayoutParams(dpi(RowsHome.ICONE_TITULO), dpi(RowsHome.ICONE_TITULO)).apply { marginEnd = dpi(10f) })
             titulo.addView(TextView(context).apply {
@@ -417,7 +435,15 @@ class RowsLayer(ctx: Context) : FrameLayout(ctx) {
     }
 
     private fun criarCard(item: HomeCruz.Item, o: RowsHome.Options): Card {
-        val raiz = FrameLayout(context)
+        // Sem "sobreposição" (28/11/2026, SLOW_HOME na Sala): as fileiras fora do foco ficam meio transparentes (Dim, 0,4
+        // de fábrica) e, com o padrão (hasOverlappingRendering = true), cada card dessas fileiras virava uma camada fora
+        // da tela (saveLayer) a CADA quadro. Medido na Sala (v477422, mesma passada de 18 teclas): Fileiras 61 ms por
+        // quadro e 51% de quadros perdidos; Cruz, que já fazia isto (HomeCruz, 20/11/2026), 24 ms e 0,8%. Com a
+        // transparência aplicada em cada desenho, o fundo da placa apareceria sob o banner meio transparente: por isso,
+        // quando o banner aparece, a placa fica sem cor ([cobrirComBanner]) e o contorno continua o mesmo (canto e sombra).
+        val raiz = object : FrameLayout(context) {
+            override fun hasOverlappingRendering() = false
+        }
         val app = ehApp(item.id)
         val conteudo = item.id.startsWith("card:")
         val cor = when {
@@ -434,8 +460,20 @@ class RowsLayer(ctx: Context) : FrameLayout(ctx) {
             RowsHome.IconTint.BLACK -> DesignTokens.NIGHT
             RowsHome.IconTint.ACCENT -> if (o.cardBg == RowsHome.CardBg.ACCENT) DesignTokens.NIGHT else Estilo.ACENTO
         }
-        val fundo = GradientDrawable().apply { cornerRadius = dp(o.corners.dp); setColor(cor) }
+        // tema do sistema nos itens nossos (Aconchego, Azulejos, Vidro): RowsHome.ownLook
+        val tema = (item.icone as? IconeCruz)?.takeIf { !conteudo && !app }?.let { RowsHome.ownLook(br.paulo.tvlauncher.settings.SystemLook.atual, it.tipo.name, o) }
+        val corFinal = tema?.placa ?: cor
+        val tintaFinal = tema?.tinta ?: tinta
+        val fundo = Estilo.fundo(context, corFinal, o.corners.dp.toInt(), tema?.borda ?: 0)
         raiz.background = fundo
+        // O contorno (canto arredondado e sombra) vem da placa; com o banner por cima, a placa fica sem cor e o contorno
+        // continua opaco, como era quando a placa cheia ficava escondida atrás do banner.
+        raiz.outlineProvider = object : android.view.ViewOutlineProvider() {
+            override fun getOutline(v: View, out: android.graphics.Outline) {
+                fundo.getOutline(out)
+                if (v.getTag(R_TAG_BANNER) == true) out.alpha = 1f
+            }
+        }
         raiz.clipToOutline = true
         raiz.alpha = 0f
         val banner = ImageView(context).apply { scaleType = ImageView.ScaleType.CENTER_CROP; visibility = View.GONE }
@@ -444,11 +482,12 @@ class RowsLayer(ctx: Context) : FrameLayout(ctx) {
         val ic = ImageView(context).apply {
             scaleType = ImageView.ScaleType.FIT_CENTER
             // os itens nossos (TV, Séries, Configurações...) em traço creme sobre o grafite, como os atalhos dele
-            setImageDrawable(if (conteudo) null else (item.icone as? IconeCruz)?.let { c -> IconeCruz(c.tipo, IconeCruz.Estilo.LINHA).apply { corFixa = tinta } } ?: item.icone)
+            setImageDrawable(if (conteudo) null else (item.icone as? IconeCruz)?.let { c -> IconeCruz(c.tipo, IconeCruz.Estilo.LINHA).apply { corFixa = tintaFinal } } ?: item.icone)
         }
-        ic.tag = tinta   // a cor de volta quando o card perde o foco
+        ic.tag = tintaFinal   // a cor de volta quando o card perde o foco
+        ic.setTag(R_TAG_MANTER, tema?.manterNoFoco == true)
         raiz.addView(ic, LayoutParams(dpi(lado), dpi(lado), Gravity.CENTER))
-        if (conteudo) { banner.setImageDrawable(item.icone); banner.visibility = View.VISIBLE }
+        if (conteudo) { banner.setImageDrawable(item.icone); banner.visibility = View.VISIBLE; cobrirComBanner(raiz, fundo) }
         val w = o.largura(o.tvRatio)
         if (o.progress) item.progresso?.let { p ->
             // barra de progresso embaixo (filme pela metade, episódio): trilho escuro e a parte vista na cor de destaque
@@ -467,7 +506,7 @@ class RowsLayer(ctx: Context) : FrameLayout(ctx) {
         }
         raiz.addView(onda, LayoutParams(dpi(w), dpi(w), Gravity.CENTER))
         addView(raiz, indexOfChild(anel), LayoutParams(dpi(w), dpi(o.cardH)))
-        return Card(item, raiz, banner, ic, fundo, cor, onda, o).also { it.w = w }
+        return Card(item, raiz, banner, ic, fundo, corFinal, onda, o).also { it.w = w }
     }
 
     private fun pedirBanner(k: Card) {
@@ -482,7 +521,15 @@ class RowsLayer(ctx: Context) : FrameLayout(ctx) {
                 return@f
             }
             k.banner.setImageDrawable(d); k.banner.visibility = View.VISIBLE; k.icone.visibility = View.INVISIBLE
+            cobrirComBanner(k.raiz, k.fundo)
         }
+    }
+
+    /** O banner cobre o card inteiro: a placa embaixo dele fica sem cor (ver criarCard: sem camada, ela vazaria). */
+    private fun cobrirComBanner(raiz: View, fundo: GradientDrawable) {
+        raiz.setTag(R_TAG_BANNER, true)
+        fundo.setColor(0)
+        raiz.invalidateOutline()
     }
 
     private fun ehApp(id0: String) = id0.removePrefix(PREFIXO_CONTINUAR).let { id ->
@@ -520,12 +567,35 @@ class RowsLayer(ctx: Context) : FrameLayout(ctx) {
     }.getOrDefault(false)
 
     /** Para o teste de tela: o título da fileira em foco, o nome do foco e os cards visíveis. */
+    /** Medição (28/11/2026): aplica as peças desligadas pelo adb ([RowsDebug]) e reposiciona. Só na thread da tela. */
+    internal fun aplicarDepuracao() {
+        aplicarTopo()
+        if (RowsDebug.off("sombras")) { sombraEsq.visibility = View.GONE; sombraBaixo.visibility = View.GONE }
+        val semSombraTexto = RowsDebug.off("texto")
+        for (t in listOf(nome, hora, data)) if (semSombraTexto) t.setShadowLayer(0f, 0f, 0f, 0)
+        for (f in fileiras) {
+            if (semSombraTexto) (f.titulo.getChildAt(f.titulo.childCount - 1) as? TextView)?.setShadowLayer(0f, 0f, 0f, 0)
+            for (k in f.cards) {
+                k.raiz.clipToOutline = !RowsDebug.off("recorte")
+                if (RowsDebug.off("placa")) k.raiz.background = null
+                if (RowsDebug.off("icones")) k.icone.visibility = View.INVISIBLE
+                if (RowsDebug.off("banners")) k.banner.visibility = View.GONE
+            }
+        }
+        pilula.visibility = if (RowsDebug.off("topo")) View.GONE else pilula.visibility
+        ultimo?.invoke()
+    }
+
     internal fun nomeDoFoco(): TextView = nome
     internal fun cardsVisiveis(): List<View> = fileiras.flatMap { f -> f.cards.map { it.raiz } }.filter { it.alpha > 0.5f }
 
     private companion object {
         /** Placa dos itens nossos (atalhos): grafite neutro, nunca azulado (regra do Paulo). */
         const val PLACA_PROPRIA = 0xFF3A3A39.toInt()
+        /** Chave da tag "o ícone guarda a cor dele no foco" (tema Aconchego/Azulejos). */
+        val R_TAG_MANTER = br.paulo.tvlauncher.resources.R.id.tag_manter_cor
+        /** Chave da tag "o banner cobre este card" (a placa fica sem cor e o contorno segue opaco). */
+        val R_TAG_BANNER = br.paulo.tvlauncher.resources.R.id.tag_banner_cobre
     }
 }
 
@@ -547,4 +617,25 @@ internal class WifiGlyph(private val cor: Int) : Drawable() {
     override fun setAlpha(a: Int) { p.alpha = a; ponto.alpha = a }
     override fun setColorFilter(f: ColorFilter?) { p.colorFilter = f; ponto.colorFilter = f }
     @Deprecated("Deprecated in Java") override fun getOpacity() = PixelFormat.TRANSLUCENT
+}
+
+/**
+ * Medição da lentidão das Fileiras na TV (28/11/2026: 61 ms por quadro contra 24 ms na Cruz). Pelo adb,
+ * `EXTRAS --es o fileiras_pecas --es desligar sombras,elevacao,recorte,texto,outras,placa,icones,banners,topo` desliga
+ * peças do desenho para medir uma por vez; `--es desligar ""` religa tudo (algumas voltam só ao reabrir a HOME).
+ * Só vale na memória: o próximo processo começa com tudo ligado. Não muda nada para quem usa a TV sem o adb.
+ */
+object RowsDebug {
+    val PECAS = listOf("sombras", "elevacao", "recorte", "texto", "outras", "placa", "icones", "banners", "topo")
+    @Volatile var desligadas: Set<String> = emptySet()
+    @Volatile var atual: java.lang.ref.WeakReference<RowsLayer>? = null
+    fun off(p: String) = p in desligadas
+
+    /** Lê a lista do adb (nomes desconhecidos ficam de fora), aplica na HOME aberta e diz o que ficou desligado. */
+    fun comando(lista: String?): String {
+        desligadas = lista.orEmpty().split(',').map { it.trim().lowercase() }.filter { it in PECAS }.toSet()
+        val v = atual?.get()
+        v?.post { v.aplicarDepuracao() }
+        return "desligadas=${desligadas.joinToString(",").ifEmpty { "nenhuma" }} (${if (v != null) "aplicado" else "sem Fileiras abertas"}); peças: ${PECAS.joinToString(",")}"
+    }
 }

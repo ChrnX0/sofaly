@@ -377,7 +377,11 @@ internal fun MainActivity.atualizarCruz() {
             icCruz("podcasts", IconeCruz.Tipo.PODCASTS), {
             try { startActivity(Intent(this, PodcastsActivity::class.java)) }
             catch (e: Exception) { Log.w("TvLauncher.Cruz", "podcasts não abriram: ${e.javaClass.simpleName}"); cruz?.naoAbriu() }
-        }, situacao = situacaoTocando("podcast") ?: podcastCruz?.let { p ->
+        },
+            // A barra de progresso embaixo do card, como no "Continuar": a linha dizia "8% · faltam 20 min" e o card não
+            // mostrava nada (pente fino na Sala, 30/11/2026).
+            progresso = podcastCruz?.let { fracaoPodcast(it) },
+            situacao = situacaoTocando("podcast") ?: podcastCruz?.let { p ->
             situacaoParou(p.titulo, fracaoPodcast(p), faltaPodcast(p), CruzLogica.juntar(p.titulo, faltaPodcast(p)), "podcasts") })) +
         itensDePlugin(PluginCartao.Mundo.LISTEN) + appsDe(CruzLogica.Categoria.OUVIR)
     categoria(CruzLogica.Categoria.OUVIR, R.string.cruz_ouvir, IconeCruz.Tipo.OUVIR, comContinuar(CruzLogica.Categoria.OUVIR, ouvir))

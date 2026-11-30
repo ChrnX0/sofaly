@@ -29,4 +29,8 @@
     <string name="sh_fundo_home">Wie der Startbildschirm</string>
     <string name="sh_fundo_fotos">Fotos und Videos im Wechsel</string>
     <string name="sh_fundo_arquivo">Eine Datei nur für den Bildschirmschoner</string>
+    <string name="sh_modo">Wenn der Fernseher auf dem Startbildschirm bleibt</string>
+    <string name="sh_modo_det">Ohne Fernbedienung wird der Startbildschirm langsam dunkler, bis er sehr dunkel ist. Oder der Bildschirmschoner startet.</string>
+    <string name="sh_modo_escurecer">Startbildschirm wird dunkler</string>
+    <string name="sh_modo_descanso">Bildschirmschoner</string>
 </resources>

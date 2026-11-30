@@ -22,7 +22,7 @@ import kotlin.math.sin
  * Para quê: ao trocar de mundo o ícone se desenha traço a traço (0,7 s); depois respira sem parar num ciclo de 4 s (25/11: gestos maiores, Paulo achou o de 6 s parado demais), cada mundo com
  * um gesto próprio: a tela de Assistir pulsa o "play"; o fone de Ouvir balança e solta ondas; o controle de Jogar
  * inclina e acende os botões; os quadrados de Aplicativos respiram em sequência; os botões de Ferramentas deslizam.
- * Como: as mesmas formas do [WorldGlyph] (grade de 32), separadas em peças; ~30 quadros/s só enquanto está na tela
+ * Como: as mesmas formas do [WorldGlyph] (grade de 32), separadas em peças; ~30 quadros/s só enquanto mexe e está na tela; toca um ciclo e descansa 30 s (29/11/2026)
  * ([start]/[stop]). Movimento desligado (sistema, alto contraste, "Parado"): quem chama usa o [WorldGlyph] parado.
  * Refs: transitions.dev (draw-on de traço, ease-out), Mobbin Calm/Headspace (respiração lenta), Apple TV (ícones vivos).
  */
@@ -36,7 +36,15 @@ class WorldMotion(
     private val camada = RectF(-8f, -8f, 40f, 40f)
 
     private var rodando = false
-    private var inicio = SystemClock.uptimeMillis()
+    /**
+     * Relógio do gesto: só anda enquanto o ícone se mexe (toca e descansa, Paulo 29/11/2026). Parado no descanso, o ícone
+     * fica no último quadro e nenhum quadro novo é pedido; ao voltar, continua do mesmo ponto, sem pulo.
+     */
+    private var animMs = 0f
+    private var ultimo = SystemClock.uptimeMillis()
+    private var pausaEm = Motion.PRIMEIRA_MS
+    /** Fim do descanso atual (uptime); 0 = mexendo. */
+    private var descansaAte = 0L
     private val formas = WorldGlyph.formasDe(cat)
     private val pecas: List<Path> = formas.map { f -> Path().apply {
         when (f) {
@@ -61,12 +69,37 @@ class WorldMotion(
     private val proximo = Runnable { invalidateSelf() }
 
     /** Recomeça do desenho do traço (troca de mundo). */
-    fun reiniciar() { inicio = SystemClock.uptimeMillis(); invalidateSelf() }
+    fun reiniciar() {
+        animMs = 0f; pausaEm = Motion.PRIMEIRA_MS; descansaAte = 0L; ultimo = SystemClock.uptimeMillis()
+        unscheduleSelf(proximo); invalidateSelf()
+    }
+
+    /**
+     * Pede o próximo quadro: a cada [QUADRO_MS] mexendo; no descanso, um só pedido para quando ele acaba.
+     * Por quê (Sala, 29/11/2026): o ícone mexendo sem parar fazia a home parada redesenhar a tela inteira ~30 vezes por
+     * segundo, a noite toda.
+     */
+    private fun agendar(agora: Long) {
+        unscheduleSelf(proximo)   // um pedido só (outro redesenho da view também passa por aqui)
+        if (descansaAte != 0L) {
+            if (agora < descansaAte) { scheduleSelf(proximo, descansaAte); return }
+            descansaAte = 0L; ultimo = agora
+        }
+        if (animMs >= pausaEm) {
+            descansaAte = agora + Motion.DESCANSO_MS
+            pausaEm = Motion.proximaPausa(pausaEm)
+            scheduleSelf(proximo, descansaAte); return
+        }
+        scheduleSelf(proximo, agora + QUADRO_MS)
+    }
 
     override fun draw(c: Canvas) {
         val b = bounds
         if (b.isEmpty) return
-        val t = (SystemClock.uptimeMillis() - inicio).toFloat()
+        val agora = SystemClock.uptimeMillis()
+        if (rodando && descansaAte == 0L) animMs += (agora - ultimo).coerceIn(0L, 100L).toFloat()
+        ultimo = agora
+        val t = animMs
         val desenho = Motion.drawOn(t)
         val s = Motion.breath(t)            // -1..1, ciclo de 6 s, entra devagar depois do desenho
         val k = Motion.calm(t)              // 0 durante o desenho, 1 depois (o gesto entra sem tranco)
@@ -83,7 +116,7 @@ class WorldMotion(
             sc.desenhar(c, cat, anim!!, t / 1000f)
             if (camadaN >= 0) c.restoreToCount(camadaN)
             c.restoreToCount(n)
-            if (rodando) scheduleSelf(proximo, SystemClock.uptimeMillis() + QUADRO_MS)
+            if (rodando) agendar(agora)
             return
         }
         tinta.pathEffect = if (desenho < 1f) DashPathEffect(floatArrayOf(maior, maior), maior * (1f - desenho)) else null
@@ -136,12 +169,12 @@ class WorldMotion(
             }
         }
         c.restoreToCount(n)
-        if (rodando) scheduleSelf(proximo, SystemClock.uptimeMillis() + QUADRO_MS)
+        if (rodando) agendar(agora)
     }
 
     private fun peca(c: Canvas, i: Int) { pecas.getOrNull(i)?.let { c.drawPath(it, if (cheias[i]) tintaCheia else tinta) } }
 
-    override fun start() { if (!rodando) { rodando = true; invalidateSelf() } }
+    override fun start() { if (!rodando) { rodando = true; ultimo = SystemClock.uptimeMillis(); invalidateSelf() } }
     override fun stop() { rodando = false; unscheduleSelf(proximo) }
     override fun isRunning() = rodando
 
@@ -165,6 +198,15 @@ class WorldMotion(
         fun calm(t: Float): Float { val x = ((t - DRAW_MS) / CALM_MS).coerceIn(0f, 1f); return x * x * (3f - 2f * x) }
         /** 0..1 da onda de Ouvir, uma a cada metade do ciclo. */
         fun wave(t: Float): Float = (t % (CYCLE_MS / 2f)) / (CYCLE_MS / 2f)
+
+        // Toca e descansa (Paulo, 29/11/2026, como os ícones da Cruz): ao chegar, desenha, entra e faz um ciclo inteiro
+        // (~6 s); depois descansa [DESCANSO_MS] e volta a fazer um ciclo, sempre parando no fim de um ciclo.
+        /** Tempo de gesto até o 1º descanso: desenho + entrada + um ciclo. */
+        const val PRIMEIRA_MS = DRAW_MS + CALM_MS + CYCLE_MS
+        /** Descanso entre dois gestos (ms de relógio). */
+        const val DESCANSO_MS = 30_000L
+        /** Tempo de gesto da próxima parada, depois da que acabou de acontecer em [pausa]. */
+        fun proximaPausa(pausa: Float): Float = pausa + CYCLE_MS
     }
 
     companion object {

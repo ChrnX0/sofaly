@@ -29,4 +29,8 @@
     <string name="sh_fundo_home">Sama seperti beranda</string>
     <string name="sh_fundo_fotos">Foto dan video bergantian</string>
     <string name="sh_fundo_arquivo">Satu file khusus screensaver</string>
+    <string name="sh_modo">Saat TV diam di layar utama</string>
+    <string name="sh_modo_det">Jika tidak ada yang memakai remote, layar utama perlahan meredup sampai sangat gelap. Atau screensaver dimulai.</string>
+    <string name="sh_modo_escurecer">Layar utama meredup</string>
+    <string name="sh_modo_descanso">Screensaver</string>
 </resources>

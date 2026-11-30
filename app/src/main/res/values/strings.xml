@@ -839,7 +839,7 @@
     <string name="st_modo_tv">TV storage</string>
     <string name="st_modo_desconhecido">Not formatted</string>
     <string name="st_recomendado">Recommended: %1$s (%2$s)</string>
-    <string name="st_motivo_lento">this drive is slow, apps would lag</string>
+    <string name="st_motivo_lento">slow drive: as TV memory, apps would lag</string>
     <string name="st_motivo_pequeno">under 8 GB, too small to help</string>
     <string name="st_motivo_folgada">the TV still has room, no need to erase the drive</string>
     <string name="st_motivo_grande">half for apps, half for recordings and files</string>
@@ -961,6 +961,7 @@
     <string name="ief_s_roteador_mudo" formatted="true">router: didn’t answer</string>
     <string name="ief_s_roteador_nao_consultado" formatted="true">router: not checked</string>
     <string name="ief_s_historico" formatted="true">history: %1$d measurements in 24 h</string>
+    <string name="diag_adguard" formatted="true">Last 24 h: %1$d queries, %2$d blocked (%3$d%%)</string>
     <!-- Mensagens do login Google na TV (LoginGoogle.textoNaTv) -->
     <string name="lg_sem_resposta">Google did not answer right now; try again</string>
     <string name="lg_negado">the sign-in was denied on Google</string>

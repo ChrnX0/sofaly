@@ -998,15 +998,19 @@ object PainelWeb {
             // Sofy (20/11/2026): os movimentos (mesma fonte da TV, SofyMotion) e a chave "Sofy fala". O POST só liga/desliga a voz.
             "/api/sofy" -> when (req.metodo) {
                 "GET" -> return json(200, SofyMotion.toJson().put("voice_on", SofyVoice.voiceOn(app)).put("screen_reader", SofyVoice.screenReaderOn(app))
-                    .put("community_share", br.paulo.tvlauncher.observer.SofyCommunityTv.sharing(app)))
+                    .put("community_share", br.paulo.tvlauncher.observer.SofyCommunityTv.sharing(app))
+                    // #541: o "Sim" da tela da TV também manda o relato dos consertos; o painel avisa quando está ligado.
+                    .put("fleet_consent", br.paulo.tvlauncher.observer.SofyCommunityTv.fleetConsent(app)))
                 "POST" -> {
                     val o = try { JSONObject(req.corpoTexto()) } catch (e: Exception) { return erro(400, "JSON") }
-                    // Ideia 41: "Ajudar outras casas" (manda só pacote, versão e tipo das lições desta TV).
+                    // Ideia 41: "Ajudar outras casas" (manda só pacote, versão e tipo das lições desta TV). Desligar desliga também o
+                    // relato dos consertos e esquece o que foi (#541); ligar por aqui liga só as fichas.
                     if (o.has("community_share")) {
                         val sim = o.optBoolean("community_share")
                         br.paulo.tvlauncher.observer.SofyCommunityTv.setSharing(app, sim)
                         PainelArmazem.registrar(app, ip, "Ajudar outras casas", if (sim) "ligado" else "desligado")
-                        return json(200, JSONObject().put("ok", true).put("community_share", sim))
+                        return json(200, JSONObject().put("ok", true).put("community_share", br.paulo.tvlauncher.observer.SofyCommunityTv.sharing(app))
+                            .put("fleet_consent", br.paulo.tvlauncher.observer.SofyCommunityTv.fleetConsent(app)))
                     }
                     val ligar = try { o.getBoolean("voice") } catch (e: Exception) { return erro(400, "falta voice") }
                     SofyVoice.setVoiceOn(app, ligar)
@@ -1232,6 +1236,13 @@ object PainelWeb {
             "/api/roteador/esquecer" -> if (req.metodo == "POST") return roteadorEsquecer(ip)
             "/api/roteador/wifi-tv" -> if (req.metodo == "GET") return roteadorWifiTv()
             "/api/roteador/reconectar" -> return if (req.metodo == "POST") roteadorReconectar(ip) else json(200, estadoReconectar())
+            "/api/adguard" -> if (req.metodo == "GET") return json(200, adguardEstado())
+            "/api/adguard/key" -> if (req.metodo == "POST") return adguardChave(req, ip)
+            "/api/adguard/connect" -> if (req.metodo == "POST") return adguardLigar(ip)
+            "/api/adguard/family" -> if (req.metodo == "POST") return adguardFamilia(req, token, ip)
+            "/api/adguard/services" -> if (req.metodo == "GET") return adguardServicos()
+            "/api/adguard/stats" -> if (req.metodo == "GET") return adguardResumo(req)
+            "/api/adguard/forget" -> if (req.metodo == "POST") return adguardEsquecer(token, ip)
         }
 
         // /api/apps/<pacote>/<ação>
@@ -1373,6 +1384,10 @@ object PainelWeb {
             o.put("elevada", sessoes.elevada(token))
             // Alto contraste da TV vale também no painel (e no app do celular, que mostra o painel): estudo global, ideia 3.
             o.put("altoContraste", AltoContraste.ligado(app))
+            // Tema do sistema (28/11/2026: vale também no painel) e a cor exclusiva de cada ícone do painel.
+            o.put("visual", br.paulo.tvlauncher.settings.SystemLook.ler(app).name.lowercase())
+            o.put("coresIcones", JSONObject().also { c -> br.paulo.tvlauncher.settings.IconPalette.ICONES_PAINEL.forEach { id ->
+                c.put(id, String.format("#%06X", br.paulo.tvlauncher.settings.IconPalette.corDoPainel(id) and 0xFFFFFF)) } })
             // Ideia 15 (estudo global 20/11): o teclado da TV está aberto? O controle do celular (app) pergunta isto a cada
             // poucos segundos e, quando é true, abre o próprio teclado: digitar senha e busca no celular, não com a cruz.
             o.put("pedeTexto", TecladoCelular.tecladoNaTela())

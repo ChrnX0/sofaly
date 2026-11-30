@@ -29,4 +29,8 @@
     <string name="sh_fundo_home">होम जैसा</string>
     <string name="sh_fundo_fotos">बदलती तस्वीरें और वीडियो</string>
     <string name="sh_fundo_arquivo">सिर्फ़ स्क्रीन सेवर के लिए एक फ़ाइल</string>
+    <string name="sh_modo">जब टीवी होम पर रुका रहे</string>
+    <string name="sh_modo_det">रिमोट कोई न चलाए तो होम धीरे-धीरे गहरा होता जाता है, बहुत गहरा होने तक। या स्क्रीनसेवर शुरू होता है।</string>
+    <string name="sh_modo_escurecer">होम धीरे-धीरे गहरा होता है</string>
+    <string name="sh_modo_descanso">स्क्रीनसेवर</string>
 </resources>

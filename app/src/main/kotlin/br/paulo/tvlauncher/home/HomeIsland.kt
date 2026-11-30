@@ -51,14 +51,16 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
     ilhaVeu = veu
 
     val sombra = 0x99000000.toInt()
+    val canto = ilhaNoCanto()
     // Ponto calmo em branco apagado (crítica de design 19/11/2026): laranja só no foco; âmbar/vermelho seguem como semáforo.
     val ponto = View(this).apply { background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(ILHA_PONTO_CALMO) } }
     ilhaPontoView = ponto
     val hora = RelogioTela(this, data = false).apply {
         format12Hour = "HH:mm"; format24Hour = "HH:mm"
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
+        // No canto (barra única, 28/11/2026): a hora grande e fina das Fileiras.
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, if (canto) 24f else 20f)
         setTextColor(Color.WHITE)
-        typeface = Typeface.create(fonteUi, Typeface.BOLD)
+        typeface = if (canto) br.paulo.tvlauncher.settings.Fontes.nunito(this@montarIlha, 300) else Typeface.create(fonteUi, Typeface.BOLD)
         includeFontPadding = false
     }
     ilhaHora = hora
@@ -82,7 +84,8 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
     val icone = ImageView(this).apply { visibility = View.GONE }
     val barras = BarrasSom(this).apply { visibility = View.GONE }
     val txt = texto(18f, Estilo.TEXTO, fonteUi).apply {
-        includeFontPadding = false; maxLines = 1; ellipsize = TextUtils.TruncateAt.END; maxWidth = dp(ILHA_TEXTO_MAX)
+        includeFontPadding = false; maxLines = 1; ellipsize = TextUtils.TruncateAt.END; maxWidth = dp(if (canto) ILHA_TEXTO_MAX + 120 else ILHA_TEXTO_MAX)
+        if (canto) typeface = br.paulo.tvlauncher.settings.Fontes.nunito(this@montarIlha, 300)
     }
     val extra = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
@@ -109,27 +112,55 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
     val pilula = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        background = GradientDrawable().apply {
+        background = if (canto) Estilo.fundo(this@montarIlha, ILHA_VIDRO, 21, 0x1FFFFFFF) else GradientDrawable().apply {
             cornerRadius = dp(br.paulo.tvlauncher.Estilo.RAIO).toFloat(); setColor(0xC70B0B0B.toInt()); setStroke(dp(1), 0x1FFFFFFF)
         }
         setPaddingRelative(dp(14), 0, dp(16), 0)
         // O leitor de tela lê a fila inteira (antes a pílula era invisível para ele e para o MCP).
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
         accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
-        addView(mundo, LinearLayout.LayoutParams(WRAP, WRAP))
-        addView(ponto, LinearLayout.LayoutParams(dp(8), dp(8)).apply { marginEnd = dp(10) })
-        addView(hora)
-        addView(trilho)
-        addView(temp, LinearLayout.LayoutParams(WRAP, WRAP).apply { marginStart = dp(10) })
-        addView(extra, LinearLayout.LayoutParams(WRAP, WRAP).apply { marginStart = dp(12) })
-        addView(contador, LinearLayout.LayoutParams(WRAP, WRAP).apply { marginStart = dp(10) })
+        if (canto) {
+            // Barra única (Paulo, 28/11/2026: "uma fusão do que temos hoje com a nossa ilha"): a Ilha e a pílula de status
+            // das Fileiras viram uma só, no alto à direita: [ponto] [evento] | Wi-Fi, engrenagem, hora. Ancorada na
+            // direita, ela cresce para a esquerda quando chega um evento. A temperatura sai (o clima está em Ferramentas).
+            // Ilha mais limpa (Paulo, 30/11/2026, ideia 2): sem Wi-Fi e engrenagem fixos. Sem internet a Ilha já mostra o
+            // evento em vermelho; as Configurações estão no perfil e em Ferramentas. Fica: [ponto][evento] | hora.
+            temp.visibility = View.GONE
+            addView(LinearLayout(this@montarIlha).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                addView(ponto, LinearLayout.LayoutParams(dp(7), dp(7)))
+                addView(extra, LinearLayout.LayoutParams(WRAP, WRAP).apply { marginStart = dp(10) })
+                addView(contador, LinearLayout.LayoutParams(WRAP, WRAP).apply { marginStart = dp(10) })
+                addView(trilho)
+                addView(View(this@montarIlha).apply { setBackgroundColor(0x33FFFFFF) },
+                    LinearLayout.LayoutParams(dp(1), dp(20)).apply { marginStart = dp(12); marginEnd = dp(12) })
+            }.also { ilhaEventoGrupo = it }, LinearLayout.LayoutParams(WRAP, WRAP))
+            addView(hora)
+            // Com o foco na faixa de cima, a Ilha explica o item em foco ao lado da hora (como a Dynamic Island que cresce).
+            addView(View(this@montarIlha).apply { setBackgroundColor(0x33FFFFFF); visibility = View.GONE }.also { ilhaFocoFio = it },
+                LinearLayout.LayoutParams(dp(1), dp(20)).apply { marginStart = dp(14); marginEnd = dp(14) })
+            addView(texto(20f, Estilo.TEXTO, fonteUi).apply {
+                includeFontPadding = false; isSingleLine = true; ellipsize = TextUtils.TruncateAt.END; maxWidth = dp(ILHA_FOCO_MAX)
+                visibility = View.GONE
+            }.also { ilhaFocoTexto = it })
+        } else {
+            addView(mundo, LinearLayout.LayoutParams(WRAP, WRAP))
+            addView(ponto, LinearLayout.LayoutParams(dp(8), dp(8)).apply { marginEnd = dp(10) })
+            addView(hora)
+            addView(trilho)
+            addView(temp, LinearLayout.LayoutParams(WRAP, WRAP).apply { marginStart = dp(10) })
+            addView(extra, LinearLayout.LayoutParams(WRAP, WRAP).apply { marginStart = dp(12) })
+            addView(contador, LinearLayout.LayoutParams(WRAP, WRAP).apply { marginStart = dp(10) })
+        }
     }
     // Pílula SEMPRE no centro (Paulo, 22/11/2026: "dinâmica" = se adapta ao que aparece nela). Mora numa faixa da
     // largura da tela só dela: a troca de tamanho anima nessa faixa (cresce/encolhe para os dois lados igual, como a
     // Dynamic Island) sem animar mais nada da HOME.
     val palco = FrameLayout(this).apply { clipChildren = false; clipToPadding = false; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }
-    palco.addView(pilula, FrameLayout.LayoutParams(WRAP, dp(40), Gravity.CENTER_HORIZONTAL))
-    raiz.addView(palco, FrameLayout.LayoutParams(MATCH, dp(40), Gravity.TOP).apply {
+    // Barra única (Paulo, 30/11/2026, "Asas"): a ilha mora no CENTRO; quando o foco sobe, as asas saem de trás dela.
+    palco.addView(pilula, FrameLayout.LayoutParams(WRAP, dp(if (canto) 42 else 40), Gravity.CENTER_HORIZONTAL))
+    raiz.addView(palco, FrameLayout.LayoutParams(MATCH, dp(42), Gravity.TOP).apply {
         topMargin = dp(TOPO_PALCO + (ALTURA_TOPO - 40) / 2)
     })
     // 18sp, a menor letra da HOME (TelasTest, 25/11/2026: com 15sp a dica "amanhã 6:45 · ▲ para abrir" ficava abaixo).
@@ -149,10 +180,209 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
     // As pílulas da barra mudam por todo lado (timer a cada segundo, rádio, rede): a Ilha lê o estado delas a cada
     // arrumação da tela. Barato: monta um Estado pequeno e só mexe na pílula quando o evento muda.
     topo.viewTreeObserver.addOnGlobalLayoutListener { atualizarIlha() }
+    if (canto) montarAsas(topo, pilula)
     atualizarIlha()
     ui.post(tarefaIlhaTique)
     cruz?.categoriaAtual()?.let { mundoNaIlha(it) }
 }
+
+/** A Ilha mora no alto à direita, junto com Wi-Fi, engrenagem e hora (barra única; 28/11/2026). */
+internal fun MainActivity.ilhaNoCanto(): Boolean = cruz?.faixa == true && cruz?.fileiras != true
+
+/**
+ * Ilha com asas (barra única; Paulo escolheu a opção C em 30/11/2026, maquete https://claude.ai/artifact/TZSgB9oBjxPUPZ68iQc5mB).
+ * A ilha fica no centro e não sai dali. A faixa de cima vira duas asas, cada uma numa caixa cheia sem contorno (a das
+ * Configurações): à esquerda perfil, busca, voz e clima; à direita câmbio e data. A hora sai da asa (a ilha já mostra).
+ * Ao abrir e fechar, as asas deslizam de trás da ilha para os lados ([asaDeslize]).
+ */
+private fun MainActivity.montarAsas(topo: ViewGroup, pilula: View) {
+    val esquerda = topo.getChildAt(1) as? ViewGroup ?: return
+    val direita = topo.getChildAt(2) as? LinearLayout ?: return
+    // As cápsulas de dentro perdem o fundo próprio: a asa inteira é uma caixa só.
+    for (i in 0 until esquerda.childCount) esquerda.getChildAt(i).background = null
+    esquerda.background = Estilo.caixa(this, ALTURA_TOPO / 2)
+    esquerda.setPaddingRelative(dp(6), 0, dp(6), 0)
+    // A hora já está na ilha: a asa da direita fica com a cotação (que sai da cápsula do clima) e a data.
+    direita.getChildAt(0)?.visibility = View.GONE
+    (pilulaCotacao.parent as? ViewGroup)?.removeView(pilulaCotacao)
+    direita.addView(pilulaCotacao, 0, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO - 16)))
+    direita.background = Estilo.caixa(this, ALTURA_TOPO / 2)
+    direita.setPaddingRelative(dp(6), 0, dp(10), 0)
+    (direita.layoutParams as? FrameLayout.LayoutParams)?.let { it.marginEnd = dp(Grade.MARGEM); it.height = dp(ALTURA_TOPO); direita.layoutParams = it }
+    // A ilha cresce e encolhe com o evento: a asa da esquerda refaz a conta do espaço que sobra até ela.
+    pilula.addOnLayoutChangeListener { _, l, _, r, _, ol, _, or_, _ -> if (r - l != or_ - ol) esquerda.requestLayout() }
+    asasSoIcones(esquerda, direita)
+    // O detalhe do item em foco vai para a Ilha; o evento da vez volta quando o foco sai da faixa de cima.
+    topo.viewTreeObserver.addOnGlobalFocusChangeListener { _, novo ->
+        val naFaixa = novo != null && novo !== topo && generateSequence(novo.parent) { it.parent }.any { it === topo }
+        val texto = if (naFaixa) detalheDoFoco(novo!!) else ""
+        val fio = ilhaFocoFio ?: return@addOnGlobalFocusChangeListener
+        val txt = ilhaFocoTexto ?: return@addOnGlobalFocusChangeListener
+        val mostrar = texto.isNotEmpty()
+        if (txt.text.toString() == texto && (txt.visibility == View.VISIBLE) == mostrar) return@addOnGlobalFocusChangeListener
+        if (capaPronta && !semAnimacoes()) (pilula.parent as? ViewGroup)?.let {
+            android.transition.TransitionManager.beginDelayedTransition(it, android.transition.ChangeBounds()
+                .setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).setInterpolator(Estilo.curva()))
+        }
+        // A ilha não pode passar por cima das asas (Sala v480203: "Chuva 53% em 7 h" cobria o "53%" da asa do clima) e
+        // centrada na tela sobravam só ~9 letras (v480256), com ~250 px livres à direita. Com texto, ela vai para o
+        // centro do VÃO entre as asas e usa o vão inteiro; o que nem assim couber rola (marquee). Sem texto, volta ao centro.
+        val desvio = if (mostrar) vaoDoFoco(pilula, esquerda, direita, txt).let { (largura, centro) ->
+            txt.maxWidth = largura; centro } else 0f
+        if (mostrar) { txt.ellipsize = TextUtils.TruncateAt.MARQUEE; txt.marqueeRepeatLimit = -1 }
+        if (pilula.translationX != desvio) {
+            if (capaPronta && !semAnimacoes()) pilula.animate().translationX(desvio)
+                .setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).setInterpolator(Estilo.curva()).start()
+            else pilula.translationX = desvio
+        }
+        txt.text = texto
+        txt.isSelected = mostrar
+        txt.visibility = if (mostrar) View.VISIBLE else View.GONE
+        fio.visibility = txt.visibility
+        ilhaNaFaixa = naFaixa
+        mostrarGrupoDoEvento()
+    }
+}
+
+/**
+ * Asas só com ícones (Paulo escolheu a ideia 2 em 30/11/2026, prévia https://claude.ai/artifact/3qrNrPcw8bGPnirUcqeA7T):
+ * cada item da faixa de cima fica com o ícone (e um número curto: 21°, o dia); o texto longo sai da asa e aparece na
+ * Ilha quando o item ganha o foco ([detalheDoFoco]). Os textos continuam sendo preenchidos (só ficam escondidos): a Ilha
+ * e o leitor de tela leem deles.
+ */
+private fun MainActivity.asasSoIcones(esquerda: ViewGroup, direita: LinearLayout) {
+    // Clima: fica o ícone, a temperatura e, com chuva prevista, guarda-chuva + "65%" (Paulo, 30/11/2026); a frase
+    // inteira ("Chuva 65% em 13 h") vai para a Ilha.
+    chuvaSoCurta = true
+    mostrarChance(ultimaChance)
+    (txtChuva.parent as? ViewGroup)?.contentDescription = null
+    // Tocando agora e avisos (despertador, timer): fica a capa/ícone; o título vai para a Ilha.
+    // A cápsula do clima fica como está (o ícone dele pode ser um texto: txtIcone).
+    val clima = generateSequence(txtTemp as View) { it.parent as? View }.firstOrNull { it.parent === esquerda }
+    for (i in 0 until esquerda.childCount) (esquerda.getChildAt(i) as? ViewGroup)?.takeIf { it !== clima }?.let { esconderTextos(it) }
+    // Cotação: o ícone do câmbio no lugar de "US$ 5,65 · € 6,20".
+    txtCotacao.visibility = View.GONE
+    pilulaCotacao.addView(ImageView(this).apply {
+        setImageDrawable(CambioGlyph(corDoIconeDaAsa("cambio")))
+        setTag(R.id.tingir_no_foco, true)   // no foco a moeda escurece como os outros ícones (era cinza sobre branco)
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+    }, 0, LinearLayout.LayoutParams(dp(22), dp(22)))
+    pilulaCotacao.contentDescription = getString(R.string.hc_cotacao_rotulo)
+    // Data: o calendário com o número do dia; a data inteira vai para a Ilha.
+    (direita.getChildAt(direita.childCount - 1) as? LinearLayout)?.let { data ->
+        data.getChildAt(0)?.visibility = View.GONE
+        data.addView(ImageView(this).apply {
+            setImageDrawable(IconeLinha(IconeLinha.Tipo.CALENDARIO))
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }, LinearLayout.LayoutParams(dp(20), dp(20)).apply { marginEnd = dp(8) })
+        data.addView(RelogioTela(this, data = true).apply {
+            format12Hour = "d"; format24Hour = "d"
+            textSize = Estilo.Leitura.DICA   // em sp, o papel de leitura do sistema
+            setTextColor(textoClaro); typeface = fonteUi; includeFontPadding = false
+        })
+        data.setTag(R.id.tag_asa_data, true)
+    }
+}
+
+/** Esconde os textos de [g] sem apagá-los: quem lê o texto continua lendo. */
+private fun esconderTextos(g: ViewGroup) {
+    for (i in 0 until g.childCount) when (val f = g.getChildAt(i)) {
+        is TextView -> f.visibility = View.GONE
+        is ViewGroup -> esconderTextos(f)
+    }
+}
+
+/** A cor de um ícone da asa: a exclusiva dele nos temas coloridos, creme nos outros e no alto contraste. */
+private fun corDoIconeDaAsa(tipo: String): Int =
+    if (br.paulo.tvlauncher.settings.SystemLook.atual.iconeColorido && !Estilo.altoContraste)
+        br.paulo.tvlauncher.settings.IconPalette.cor(tipo) else br.paulo.tvlauncher.DesignTokens.CREAM
+
+/**
+ * O que a Ilha mostra com o foco em [v] (um item da faixa de cima): o texto que a asa escondeu. Clima = a linha da
+ * chuva; data = a data por extenso; botões só de ícone = o nome deles; o resto = os textos de dentro, juntos.
+ */
+internal fun MainActivity.detalheDoFoco(v: View): String {
+    fun dentro(alvo: View) = generateSequence(alvo as View?) { it.parent as? View }.any { it === v }
+    // Pela temperatura, não pela linha da chuva (que já saiu da asa e fez a Ilha mostrar só "23°", Sala v480148).
+    // Sem linha de chuva, a Ilha mostra a máxima e a mínima do dia.
+    if (dentro(txtTemp)) return txtChuva.text?.toString()?.takeIf { it.isNotBlank() }
+        ?: listOf(txtMax.text, txtMin.text).map { it?.toString().orEmpty() }.filter { it.any(Char::isDigit) }.joinToString("   ")
+            .ifEmpty { txtTemp.text.toString() }
+    // Dia da semana curto ("Seg., 30 de novembro"; Paulo 30/11/2026): por extenso não cabia parado no vão entre as asas.
+    if (v.getTag(R.id.tag_asa_data) == true) return android.text.format.DateFormat.format(
+        android.text.format.DateFormat.getBestDateTimePattern(resources.configuration.locales[0], "EEEMMMMd"), System.currentTimeMillis()).toString()
+            .replaceFirstChar { it.titlecase(resources.configuration.locales[0]) }
+    if (dentro(txtCotacao)) return txtCotacao.text.toString()
+    val textos = mutableListOf<String>()
+    fun juntar(f: View) {
+        if (f is TextView) f.text?.toString()?.trim()?.takeIf { it.isNotEmpty() && it != "·" && it != "…" }?.let { textos += it }
+        if (f is ViewGroup) for (i in 0 until f.childCount) juntar(f.getChildAt(i))
+    }
+    juntar(v)
+    return textos.joinToString(" · ").ifEmpty { v.contentDescription?.toString().orEmpty() }
+}
+
+/** Cotação: uma moeda com o cifrão, no traço dos ícones de linha (as setas ⇄ pareciam um botão sem rótulo, Sala 30/11). */
+internal class CambioGlyph(private val cor: Int) : Drawable() {
+    private val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+        style = android.graphics.Paint.Style.STROKE; strokeCap = android.graphics.Paint.Cap.ROUND; strokeJoin = android.graphics.Paint.Join.ROUND; color = cor
+    }
+    override fun draw(c: android.graphics.Canvas) {
+        val b = bounds
+        val s = minOf(b.width(), b.height()).toFloat()
+        val x = b.exactCenterX() - s / 2; val y = b.exactCenterY() - s / 2
+        fun px(f: Float) = x + s * f
+        fun py(f: Float) = y + s * f
+        p.strokeWidth = s * 0.09f
+        c.drawCircle(px(0.5f), py(0.5f), s * 0.42f, p)
+        t.textSize = s * 0.56f
+        c.drawText("$", px(0.5f), py(0.5f) - (t.ascent() + t.descent()) / 2, t)
+    }
+    private val t = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+        color = cor; textAlign = android.graphics.Paint.Align.CENTER; typeface = android.graphics.Typeface.DEFAULT_BOLD
+    }
+    override fun setAlpha(a: Int) { p.alpha = a; t.alpha = a }
+    override fun setColorFilter(f: android.graphics.ColorFilter?) { p.colorFilter = f; t.colorFilter = f }
+    @Deprecated("Deprecated in Java") override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
+}
+
+/** Largura máxima do detalhe do foco na Ilha (dp): cabe "Chuva 65% em 13 h" e o título de uma música. */
+private const val ILHA_FOCO_MAX = 300
+
+/**
+ * O vão livre entre as asas para a ilha com o texto do foco: a largura máxima do texto (o vão menos hora, fio e folgas)
+ * e quanto a ilha anda do centro da tela até o centro do vão. Posições sem translação (deslize das asas, desvio da ilha).
+ */
+private fun MainActivity.vaoDoFoco(pilula: View, esquerda: View, direita: View, txt: View): Pair<Int, Float> {
+    val maximo = dp(ILHA_FOCO_MAX + 160)
+    val palco = pilula.parent as? View
+    if (palco == null || pilula.width == 0 || esquerda.width == 0 || direita.width == 0) return dp(ILHA_FOCO_MAX) to 0f
+    fun x(v: View) = IntArray(2).also { v.getLocationOnScreen(it) }[0] - v.translationX.toInt()
+    val inicio = x(esquerda) + esquerda.width + dp(12)
+    val fim = x(direita) - dp(12)
+    val grupo = ilhaEventoGrupo?.takeIf { it.visibility == View.VISIBLE }?.width ?: 0
+    val foco = if (txt.visibility == View.VISIBLE) txt.width + dp(29) else 0
+    val resto = pilula.width - grupo - foco + dp(29)   // hora + folgas da ilha + o fio que entra
+    val largura = (fim - inicio - resto).coerceIn(dp(80), maximo)
+    val centroTela = x(palco) + palco.width / 2
+    return largura to ((inicio + fim) / 2 - centroTela).toFloat()
+}
+
+/** Quanto [v] (uma peça da faixa de cima) desliza para o centro quando a faixa recolhe: as asas somem atrás da ilha. */
+internal fun MainActivity.asaDeslize(v: View): Float {
+    val topo = topoRaiz as? ViewGroup ?: return 0f
+    return when (topo.indexOfChild(v)) {
+        0, 1 -> dp(ASA_DESLIZE).toFloat()
+        2 -> -dp(ASA_DESLIZE).toFloat()
+        else -> 0f
+    }
+}
+
+/** Deslize das asas (dp): curto, para ler como "sair de trás da ilha" sem atravessar a tela. */
+private const val ASA_DESLIZE = 80
+
+/** Vidro da pílula do canto: o grafite translúcido da pílula das Fileiras. */
+private const val ILHA_VIDRO = 0x8C282828.toInt()
 
 /**
  * Põe o mundo em foco na pílula (modo [WorldLabel.Place.PILL]) e tira o nome da coluna. Sem pílula (outra barra) ou no
@@ -242,10 +472,10 @@ internal fun MainActivity.pintarTrilho(t: BarraIlha.Trilho) {
     box.removeAllViews()
     for (i in t.mostrar) {
         val ic: Drawable = when (i) {
-            BarraIlha.Indicador.GRAVANDO -> IconeLinha(IconeLinha.Tipo.GRAVAR, cor = ILHA_VERMELHO)
-            BarraIlha.Indicador.NAO_PERTURBE -> IconeLinha(IconeLinha.Tipo.LUA, fracaoLua = 0.22, cor = 0xFFD9D5CF.toInt())
-            BarraIlha.Indicador.VISITA -> IconeLinha(IconeLinha.Tipo.PESSOA, cor = 0xFFD9D5CF.toInt())
-            BarraIlha.Indicador.FONE -> IconeLinha(IconeLinha.Tipo.FONE, cor = 0xFFD9D5CF.toInt())
+            BarraIlha.Indicador.GRAVANDO -> IconeLinha(IconeLinha.Tipo.GRAVAR, corDada = ILHA_VERMELHO)
+            BarraIlha.Indicador.NAO_PERTURBE -> IconeLinha(IconeLinha.Tipo.LUA, fracaoLua = 0.22, corDada = IconeLinha.corDoTema(IconeLinha.Tipo.LUA, 0xFFD9D5CF.toInt()))
+            BarraIlha.Indicador.VISITA -> IconeLinha(IconeLinha.Tipo.PESSOA, corDada = IconeLinha.corDoTema(IconeLinha.Tipo.PESSOA, 0xFFD9D5CF.toInt()))
+            BarraIlha.Indicador.FONE -> IconeLinha(IconeLinha.Tipo.FONE, corDada = IconeLinha.corDoTema(IconeLinha.Tipo.FONE, 0xFFD9D5CF.toInt()))
         }
         box.addView(ImageView(this).apply { setImageDrawable(ic) }, LinearLayout.LayoutParams(dp(15), dp(15)).apply { marginStart = dp(6) })
     }
@@ -351,6 +581,9 @@ internal fun MainActivity.aplicarIlha() {
         if (c.text.toString() != t) c.text = t
         c.visibility = if (t.isEmpty()) View.GONE else View.VISIBLE
     }
+    // Sem evento e sem alerta, o ponto cinza e o fio sobravam sozinhos ("• | 16:32", pente fino na Sala 30/11/2026):
+    // a ilha fica só com a hora.
+    if (ilhaNoCanto()) { ilhaSemEvento = e == null && BarraIlha.ponto(fila) == BarraIlha.Ponto.CALMO; mostrarGrupoDoEvento() }
     if (e == ilhaEvento) return
     val mudouTipo = e?.tipo != ilhaEvento?.tipo
     if (mudouTipo && capaPronta && !semAnimacoes()) {
@@ -362,8 +595,22 @@ internal fun MainActivity.aplicarIlha() {
         extra.visibility = View.GONE
         ilhaBarras?.tocando = false
     } else {
-        ilhaTexto?.text = e.texto
-        ilhaTexto?.setTextColor(if (e.atencao) Estilo.ATENCAO else Estilo.TEXTO)
+        if (ilhaNoCanto()) {
+            // título em negrito (âmbar se pede atenção) e o detalhe fino e mais apagado
+            val (titulo, detalhe) = BarraIlha.tituloEDetalhe(e.texto)
+            val sb = android.text.SpannableStringBuilder(titulo)
+            sb.setSpan(android.text.style.TypefaceSpan(br.paulo.tvlauncher.settings.Fontes.nunito(this, 600)), 0, sb.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            sb.setSpan(android.text.style.ForegroundColorSpan(if (e.atencao) Estilo.ATENCAO else Estilo.TEXTO), 0, sb.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            if (detalhe.isNotEmpty()) {
+                val ini = sb.length
+                sb.append("  ").append(detalhe)
+                sb.setSpan(android.text.style.ForegroundColorSpan(0xBFFFF3E6.toInt()), ini, sb.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+            ilhaTexto?.text = sb
+        } else {
+            ilhaTexto?.text = e.texto
+            ilhaTexto?.setTextColor(if (e.atencao) Estilo.ATENCAO else Estilo.TEXTO)
+        }
         val ic: Drawable? = when (e.tipo) {
             BarraIlha.Tipo.SEM_INTERNET -> IconeApp(IconeApp.Tipo.SEM_REDE, Estilo.ATENCAO)
             BarraIlha.Tipo.TIMER -> IconeApp(IconeApp.Tipo.TIMER)
@@ -386,12 +633,24 @@ internal fun MainActivity.aplicarIlha() {
         ilhaBarras?.tocando = e.tipo == BarraIlha.Tipo.TOCANDO && e.tocando
         extra.visibility = View.VISIBLE
     }
-    ilhaTemp?.visibility = if (e != null || ilhaTemp?.text.isNullOrEmpty()) View.GONE else View.VISIBLE
+    ilhaTemp?.visibility = if (e != null || ilhaTemp?.text.isNullOrEmpty() || ilhaNoCanto()) View.GONE else View.VISIBLE
+    // No canto o ponto toma a cor do evento da vez (os de atenção seguem o semáforo, pintado em atualizarIlha)
+    if (ilhaNoCanto() && BarraIlha.ponto(fila) == BarraIlha.Ponto.CALMO) (ilhaPontoView?.background as? GradientDrawable)?.setColor(
+        e?.let { BarraIlha.corDoPonto(it.tipo) }?.let { br.paulo.tvlauncher.settings.IconPalette.cor(it) } ?: ILHA_PONTO_CALMO)
+}
+
+/** Ponto + evento + fio da ilha no canto: some com o foco na faixa de cima (a ilha mostra o detalhe) ou sem nada a dizer. */
+private fun MainActivity.mostrarGrupoDoEvento() {
+    val v = if (ilhaNaFaixa || ilhaSemEvento) View.GONE else View.VISIBLE
+    ilhaEventoGrupo?.takeIf { it.visibility != v }?.visibility = v
 }
 
 /** Ao acordar a TV (Ilha): a barra fica aberta por 4 s, para quem chega ver tudo, e recolhe se o foco está na cruz. */
 internal fun MainActivity.abrirIlhaAoAcordar() {
     if (barraCruz != LayoutHome.BarraCruz.ILHA || ilhaPilula == null || !homeNaFrente) return
+    // Barra única: a pílula do canto já mostra o evento, a hora e o status; abrir a barra de cima punha as duas uma sobre a
+    // outra ao acordar (Sala, 29/11/2026). A leitura nova das fontes segue valendo.
+    if (ilhaNoCanto()) { filaApps.execute { runCatching { lerFontesIlha() }; ui.post { atualizarIlha() } }; return }
     recolherBarra(false)
     // Lê de novo agora (a Sofy da manhã só vale na janela das 6h ao meio-dia; a última leitura pode ser da noite).
     filaApps.execute { runCatching { lerFontesIlha() }; ui.post { atualizarIlha() } }

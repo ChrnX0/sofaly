@@ -33,7 +33,15 @@ class StripHomeTest {
         assertEquals(StripHome.Corners.ROUND, o.corners)
         assertEquals(false, o.glass)
         assertEquals(false, o.name)
-        assertEquals("16:9 pequeno = 104 x 59 dp", 104f to 59f, o.cardW to o.cardH)
+        // Pele do Projectivy (28/11/2026): no vidro escuro 16:9, o card, o vão, os cantos e o zoom são os das Fileiras.
+        assertEquals(true, o.pele)
+        assertEquals("card das Fileiras = 128 x 72 dp", 128f to 72f, o.cardW to o.cardH)
+        assertEquals(8f, o.vao)
+        assertEquals(8f, o.raio)
+        assertEquals(1.3f, o.zoomFoco)
+        val sem = o.copy(own = StripHome.Own.WHITE)
+        assertEquals("fora da pele, 16:9 pequeno = 104 x 59 dp", 104f to 59f, sem.cardW to sem.cardH)
+        assertEquals(30f, sem.vao)
     }
 
     @Test fun janela() {
@@ -83,6 +91,13 @@ class StripHomeTest {
         assertEquals("ciclo contínuo: volta ao mesmo ponto", M.breath(1234f), M.breath(1234f + M.CYCLE_MS), 1e-3f)
         assertEquals("respiração suave, nunca passa de 1", true, (0..12000 step 37).all { kotlin.math.abs(M.breath(it.toFloat())) <= 1f })
         assertEquals(0f, M.wave(0f), 1e-4f)
+        // toca e descansa (29/11/2026): o 1º descanso vem depois do desenho, da entrada e de um ciclo inteiro
+        assertEquals(M.DRAW_MS + M.CALM_MS + M.CYCLE_MS, M.PRIMEIRA_MS, 1e-3f)
+        assertEquals("depois, um ciclo por vez", M.PRIMEIRA_MS + M.CYCLE_MS, M.proximaPausa(M.PRIMEIRA_MS), 1e-3f)
+        assertEquals("descansa sempre na mesma pose", M.breath(M.PRIMEIRA_MS), M.breath(M.proximaPausa(M.proximaPausa(M.PRIMEIRA_MS))), 1e-3f)
+        assertEquals("o descanso é bem maior que o gesto", true, M.DESCANSO_MS >= 5 * M.CYCLE_MS.toLong())
+        assertEquals("o texto longo também descansa entre uma volta e outra", true,
+            br.paulo.tvlauncher.home.StripLayer.ROLA_PAUSA >= M.DESCANSO_MS)
     }
 
     @Test fun animacoesDoMundo() {
@@ -98,7 +113,7 @@ class StripHomeTest {
 
     @Test fun descricaoDoCardEmFoco() {
         fun i(id: String, nome: String = id, sub: String = "", s: CruzLogica.Situacao? = null) = StripHome.Itens(id, nome, sub, s)
-        assertEquals("**No ar** Jornal Hoje · faltam 25 min", StripHome.doCard(i("tv", "TV", "Canais", CruzLogica.Situacao("No ar", "Jornal Hoje · faltam 25 min", "tv"))))
+        assertEquals("nome do card + estado, sem o rótulo", "**TV** Jornal Hoje · faltam 25 min", StripHome.doCard(i("tv", "TV", "Canais", CruzLogica.Situacao("No ar", "Jornal Hoje · faltam 25 min", "tv"))))
         assertEquals("**Netflix** Filmes e séries", StripHome.doCard(i("app:n", "Netflix", "Filmes e séries")))
         assertEquals("linhas viram ·", "**Clima** 34° · Previsão", StripHome.doCard(i("t:clima", "Clima", "34°\nPrevisão")))
         assertEquals("sem linha de baixo: só o nome", "**Rádio**", StripHome.doCard(i("radio", "Rádio")))
@@ -154,5 +169,16 @@ class StripHomeTest {
         val o = br.paulo.tvlauncher.home.WorldOptions.Options(cards = 5)
         assertEquals(o, br.paulo.tvlauncher.home.WorldOptions.Rules.read(br.paulo.tvlauncher.home.WorldOptions.Rules.write(o)))
         assertNull(br.paulo.tvlauncher.home.WorldOptions.Rules.read("{\"sort\":\"az\"}").cards)
+    }
+
+    /**
+     * Sala v478734 (29/11/2026): com o foco na barra de cima, a home descia 34 dp e a barra única ficava cortada no pé da
+     * tela. Na barra embaixo e na barra única os cards moram no pé: a descida só vale para a cruz.
+     */
+    @Test fun barraUnicaNaoDesceComABarraDeCima() {
+        val fonte = CodeSource.file("MainActivity.kt").readText()
+        val desce = fonte.lines().filter { "translationY(if (recolher) 0f else dp(34)" in it }
+        assertEquals(1, desce.size)
+        assertTrue(desce[0], "cruz?.barra != true" in desce[0] && "cruz?.faixa != true" in desce[0])
     }
 }

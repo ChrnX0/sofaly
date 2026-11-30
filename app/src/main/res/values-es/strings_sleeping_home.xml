@@ -29,4 +29,8 @@
     <string name="sh_fundo_home">Igual que el inicio</string>
     <string name="sh_fundo_fotos">Fotos y videos pasando</string>
     <string name="sh_fundo_arquivo">Un archivo solo para el protector</string>
+    <string name="sh_modo">Cuando la TV se queda en el inicio</string>
+    <string name="sh_modo_det">Si nadie usa el control, el propio inicio se oscurece despacio hasta quedar muy oscuro. O entra el protector de pantalla.</string>
+    <string name="sh_modo_escurecer">El inicio se oscurece</string>
+    <string name="sh_modo_descanso">Protector de pantalla</string>
 </resources>

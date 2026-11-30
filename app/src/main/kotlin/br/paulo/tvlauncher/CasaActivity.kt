@@ -94,10 +94,15 @@ class CasaActivity : Activity() {
         rolagem = ScrollView(this).apply {
             isVerticalScrollBarEnabled = false; isFillViewport = true
             // Esmaece a borda de baixo quando há mais cartões: mostra que dá para descer.
-            isVerticalFadingEdgeEnabled = true; setFadingEdgeLength(dp(Estilo.E3))
+            // Em cima, a linha que subiu ao rolar some no esmaecido (48 dp, quase um cartão) em vez de ficar meio à mostra.
+            isVerticalFadingEdgeEnabled = true; setFadingEdgeLength(dp(Estilo.E6))
             addView(grade)
         }
-        raiz.addView(rolagem, LinearLayout.LayoutParams(-1, 0, 1f).apply { marginStart = -dp(FOLGA_DP); marginEnd = -dp(FOLGA_DP) })
+        // Folga entre o resumo e a rolagem (fotos com dados, 28/11/2026): sem ela, a linha que sobe ao rolar era cortada
+        // rente ao resumo e parecia passar por baixo dele; com a folga, ela some no esmaecido de cima, longe do texto.
+        raiz.addView(rolagem, LinearLayout.LayoutParams(-1, 0, 1f).apply {
+            marginStart = -dp(FOLGA_DP); marginEnd = -dp(FOLGA_DP); topMargin = dp(Estilo.E2)
+        })
         dicas = FrameLayout(this)
         raiz.addView(dicas, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(Estilo.E1) })
         mostrarDicas(false)
@@ -375,7 +380,7 @@ class CasaActivity : Activity() {
     private var ajusteTemp = 24.0
 
     private fun formatarGraus(g: Double): String =
-        java.text.NumberFormat.getNumberInstance().apply { maximumFractionDigits = 1 }.format(g) + " °"
+        java.text.NumberFormat.getNumberInstance().apply { maximumFractionDigits = 1 }.format(g) + "°"   // como no clima: "23°", sem espaço
 
     private val mandarTemp = Runnable {
         val c = ajuste ?: return@Runnable
@@ -554,7 +559,7 @@ class CasaActivity : Activity() {
             icone.definirCor(when {
                 ligado && foco -> Estilo.FOCO
                 ligado || foco -> Estilo.TEXTO_NO_FOCO
-                else -> Estilo.TEXTO
+                else -> Estilo.corEmRepouso(icone.tipo, Estilo.TEXTO)   // tema do sistema (28/11/2026)
             })
             estadoTv.setTextColor(when {
                 ligado && foco -> Estilo.ACENTO_NO_FOCO
@@ -634,7 +639,7 @@ class CasaActivity : Activity() {
 
     companion object {
         private const val COLUNAS = 4
-        private const val ALTURA_DP = 104
+        private const val ALTURA_DP = 124   // 104 cortava o estado do cartão de nome em 2 linhas ("Living room temperature", 28/11/2026)
         private const val ESPACO_DP = 12
         /** Folga em volta da grade para o cartão focado (até 8% maior no ajuste de brilho) não ser cortado pela rolagem. */
         private const val FOLGA_DP = 12

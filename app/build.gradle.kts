@@ -156,6 +156,8 @@ dependencies {
     // Etapa 3: os recursos (R) moram no :resources; a pasta continua em src/main/res, mas quem a compila é ele.
     implementation(project(":resources"))
     implementation(project(":weather"))   // refatoração G, etapa 5: clima, previsão, céu e localização
+    implementation(project(":media"))     // refatoração G, etapa 5: dados do player (catálogos, fichas, legendas)
+    implementation(project(":listen"))    // refatoração G, etapa 7: dados do Ouvir (rádios, podcasts, transcrição)
     // Shell proprio MARCO 2: cliente ADB embutido (pareamento + TLS + shell). Licenca Apache-2.0 (opcao da dupla).
     implementation("com.github.MuntashirAkon:libadb-android:3.1.1")
     implementation("com.github.MuntashirAkon:sun-security-android:1.1")
@@ -247,6 +249,9 @@ tasks.withType<Test>().configureEach {
     systemProperty("telas.atualizar", project.hasProperty("telasAtualizar").toString())
     systemProperty("telas.todas", project.hasProperty("telasTodas").toString())   // as 26 línguas (24/11/2026)
     systemProperty("telas.auditoria", project.hasProperty("auditoria").toString())
+    systemProperty("telas.submenus", project.hasProperty("submenus").toString())   // fotos dos submenus (SubmenusTelasTest)
+    systemProperty("telas.submenus.so", (project.findProperty("submenusSo") ?: "").toString())
+    systemProperty("telas.comdados", project.hasProperty("comDados").toString())   // telas que só abrem com dados (TelasComDadosTest)
 }
 
 // Túnel para a internet (opção E, 05/11/2026): o programa Go em tunel/ (Tailscale embutido, tsnet) compilado para ARM

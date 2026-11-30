@@ -150,9 +150,13 @@ class RemotePrefs(private val ctx: Context, private val name: String, private va
         synchronized(lock) {
             cache?.let { return it }
             esperarFila()   // uma gravação deste processo ainda a caminho: buscar antes dela leria o valor velho
-            val r = runCatching { chamar(CrossProcessPrefs.CALL_ALL, null) }.getOrNull()
+            val tentativa = runCatching { chamar(CrossProcessPrefs.CALL_ALL, null) }
+            val r = tentativa.getOrNull()
             if (r == null || r.getBoolean(CrossProcessPrefs.KEY_BIG)) {
                 // Dono não respondeu ou é cache grande: usa o arquivo local (o comportamento de antes).
+                // Rastro (29/11/2026, legenda e atraso perdidos depois das Configurações): diz quando a cópia local vale.
+                if (r == null) android.util.Log.w(TAG, "$name: o dono não respondeu (${tentativa.exceptionOrNull()?.javaClass?.simpleName ?: "nulo"}); lendo o arquivo local")
+                else android.util.Log.w(TAG, "$name: arquivo grande, fica local neste processo")
                 val l = local(); if (r != null) big = l
                 return l.all.filterValues { v -> v != null }.mapValues { it.value!! }
             }
@@ -214,6 +218,9 @@ class RemotePrefs(private val ctx: Context, private val name: String, private va
         override fun remove(key: String) = apply { removes.add(key); puts.remove(key) }
         override fun clear() = apply { clear = true }
 
+        /** Só os prefixos das chaves (antes do ":"), para o log: nunca os valores. */
+        fun resumo(): String = (puts.keys + removes).map { it.substringBefore(':') }.distinct().take(8).joinToString(",")
+
         private fun pedido(): Bundle = CrossProcessPrefs.toBundle(puts).apply {
             putBoolean(CrossProcessPrefs.KEY_CLEAR, clear)
             putStringArrayList(CrossProcessPrefs.KEY_REMOVE, ArrayList(removes))
@@ -237,7 +244,7 @@ class RemotePrefs(private val ctx: Context, private val name: String, private va
             aplicarNaCopia()
             esperarFila()   // na ordem: os apply() de antes chegam primeiro
             val r = runCatching { chamar(CrossProcessPrefs.CALL_EDIT, pedido()) }.getOrNull()
-            if (r == null) invalidate()
+            if (r == null) { invalidate(); android.util.Log.w(TAG, "$name: gravação não chegou ao dono (${resumo()})") }
             return r?.getBoolean("ok") == true
         }
 
@@ -246,7 +253,7 @@ class RemotePrefs(private val ctx: Context, private val name: String, private va
             val b = pedido()
             pendentes.incrementAndGet()
             fila.execute {
-                try { if (runCatching { chamar(CrossProcessPrefs.CALL_EDIT, b) }.getOrNull() == null) invalidate() }
+                try { if (runCatching { chamar(CrossProcessPrefs.CALL_EDIT, b) }.getOrNull() == null) { invalidate(); android.util.Log.w(TAG, "$name: gravação não chegou ao dono") } }
                 finally { pendentes.decrementAndGet() }
             }
         }
@@ -255,6 +262,7 @@ class RemotePrefs(private val ctx: Context, private val name: String, private va
     companion object {
         /** Uma fila só para as gravações em segundo plano: chegam ao dono na ordem em que foram feitas. */
         private const val FILA = "prefs-remotas"
+        private const val TAG = "TvLauncher.Prefs"
         private val fila = Executors.newSingleThreadExecutor { r -> Thread(r, FILA).apply { isDaemon = true } }
         private val pendentes = java.util.concurrent.atomic.AtomicInteger()
     }

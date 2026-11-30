@@ -36,7 +36,9 @@ object FotosRede {
 
     val TIPOS_ACEITOS = Pastas.TIPOS + ContaMidia.WEBDAV   // SMB, FTP, FTPS, SFTP, NFS e WebDAV
 
-    fun pasta(ctx: Context) = File(ctx.noBackupFilesDir, "fotos-rede")
+    /** Cópias reduzidas: vão para o pen drive quando há um (ExternalStore.filesMover, Paulo 29/11/2026). */
+    private fun interno(ctx: Context) = File(ctx.noBackupFilesDir, "fotos-rede")
+    fun pasta(ctx: Context): File = br.paulo.tvlauncher.ExternalStore.filesMover(ctx, "fotos-rede", interno(ctx))
     private fun arquivoOrigem(ctx: Context) = File(ctx.noBackupFilesDir, "fotos-rede-origem.json")
 
     // ---------------------------------------------------------------- origem (só texto; testes em FotosRedeTest)
@@ -59,7 +61,7 @@ object FotosRede {
         val app = ctx.applicationContext
         if (o == null) {
             arquivoOrigem(app).delete()
-            Fundo.rodar { synchronized(this) { pasta(app).listFiles()?.forEach { it.delete() } } }
+            Fundo.rodar { synchronized(this) { listOf(pasta(app), interno(app)).forEach { d -> d.listFiles()?.forEach { it.delete() } } } }
             return
         }
         arquivoOrigem(app).writeText(paraJson(o))
@@ -76,7 +78,9 @@ object FotosRede {
     /** As cópias locais, para o protetor (junto das enviadas pelo painel). */
     fun listar(ctx: Context): List<File> =
         if (origem(ctx) == null) emptyList()
-        else pasta(ctx).listFiles { f -> f.isFile && f.name.endsWith(".jpg") }?.sortedBy { it.name } ?: emptyList()
+        else br.paulo.tvlauncher.ExternalStore.juntas(pasta(ctx), interno(ctx))
+            .flatMap { d -> d.listFiles { f -> f.isFile && f.name.endsWith(".jpg") }.orEmpty().toList() }
+            .distinctBy { it.name }.sortedBy { it.name }
 
     // ---------------------------------------------------------------- regras puras
 

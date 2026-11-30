@@ -169,7 +169,8 @@ object Estilo {
     /** Cantos do Ajuste fino (CardStyle.Corners): multiplica os raios abaixo. A pílula continua pílula. */
     @Volatile var escalaRaio = 1f
     val RAIO_PEQUENO: Int get() = br.paulo.tvlauncher.settings.CardStyle.raio(DesignTokens.RADIUS_SMALL, escalaRaio)
-    val RAIO: Int get() = br.paulo.tvlauncher.settings.CardStyle.raio(DesignTokens.RADIUS_MEDIUM, escalaRaio)
+    // Os cantos do cartão vêm do tema do sistema (SystemLook, 28/11/2026); antes DesignTokens.RADIUS_MEDIUM.
+    val RAIO: Int get() = br.paulo.tvlauncher.settings.CardStyle.raio(br.paulo.tvlauncher.settings.SystemLook.atual.raio, escalaRaio)
     const val RAIO_PILULA = DesignTokens.RADIUS_PILL
 
     /** Grade de 8 dp. */
@@ -258,16 +259,23 @@ object Estilo {
         br.paulo.tvlauncher.settings.FocusStyle.RING -> fundo(ctx, FOCO_CARTAO, raioDp, TEXTO, ANEL_DP)
     }
 
-    /** A cor do ícone de linha no item em foco: laranja no padrão das Fileiras (Paulo, 26/11/2026), senão a do texto. */
-    fun corIconeNoFoco(ctx: Context): Int =
-        if (focoAtual(ctx) == br.paulo.tvlauncher.settings.FocusStyle.RING) ACENTO else if (focoEscurece(ctx)) TEXTO_NO_FOCO else TEXTO
+    /**
+     * A cor do ícone de linha no item em foco: laranja no padrão das Fileiras (Paulo, 26/11/2026) e no Fio, senão a do
+     * texto. No Fio (tema Aconchego) o traço de 4 dp sozinho sumia nas asas da barra única, onde o item é só um ícone
+     * (pente fino na Sala, v480666, 30/11/2026): o ícone laranja é o que diz onde está o foco.
+     */
+    fun corIconeNoFoco(ctx: Context): Int = when (focoAtual(ctx)) {
+        br.paulo.tvlauncher.settings.FocusStyle.RING, br.paulo.tvlauncher.settings.FocusStyle.LINE -> ACENTO
+        else -> if (focoEscurece(ctx)) TEXTO_NO_FOCO else TEXTO
+    }
 
     /**
      * Caixa (Paulo, 26/11/2026: "o painel web ficou bom pq tem caixas nas coisas"; pílulas com contorno e linhas soltas
      * saíram): todo item de lista, botão e pílula é uma caixa cheia de vidro, sem contorno, como os cartões das Fileiras.
      * No alto contraste a caixa ganha o fio claro, para a borda não depender só do tom.
      */
-    const val CAIXA = 0x61464644
+    // Desde 28/11/2026 a cor vem do tema do sistema (SystemLook): vidro, azulejo ou grafite quente. Era 0x61464644.
+    val CAIXA: Int get() = br.paulo.tvlauncher.settings.SystemLook.atual.caixa
     fun caixa(ctx: Context, raioDp: Int = RAIO): GradientDrawable = fundo(ctx, CAIXA, raioDp, if (altoContraste) BORDA else 0)
 
     /**
@@ -359,7 +367,15 @@ object Estilo {
 
     /** Vidro sem desfoque (o desfoque de verdade só existe em janela; ver [AvisoTv]): tinta escura + fio claro. */
     /** Vidro escuro, sem contorno (padrão único, 26/11/2026: caixa cheia, sem fio); o fio só no alto contraste. */
-    fun vidro(ctx: Context, raioDp: Int = RAIO): GradientDrawable = fundo(ctx, VIDRO_TINTA, raioDp, if (altoContraste) VIDRO_BORDA else 0)
+    fun vidro(ctx: Context, raioDp: Int = RAIO): GradientDrawable = fundo(ctx, vidroTinta(), raioDp, if (altoContraste) VIDRO_BORDA else 0)
+
+    /**
+     * Caixa sobre foto (descanso, barra da HOME) no tema do sistema (28/11/2026): Vidro = o vidro escuro de sempre;
+     * Azulejos e Aconchego = a cor da caixa do tema, com no máximo 70% de opacidade para a foto ainda aparecer.
+     */
+    fun vidroTinta(tema: br.paulo.tvlauncher.settings.SystemLook = br.paulo.tvlauncher.settings.SystemLook.atual): Int =
+        if (tema.vidro) VIDRO_TINTA
+        else (minOf(tema.caixa ushr 24, 0xB3) shl 24) or (tema.caixa and 0xFFFFFF)
 
     // ------------------------------------------------------------------ foco (UMA regra no app inteiro)
 
@@ -441,6 +457,14 @@ object Estilo {
             val pares = mutableListOf(t to Papel.CORPO)
             if (e != null) pares += e to Papel.LEGENDA
             if (direita is TextView) pares += direita to Papel.CORPO
+            // Valor comprido ("aprendendo (0 de 5 dias)") não espreme o título a uma palavra por linha (auditoria de
+            // 27/11/2026, Cuidar de longe): o valor fica com no máximo 45% da linha e quebra ele mesmo.
+            if (direita is TextView) addOnLayoutChangeListener { v, l, _, r, _, ol, _, or_, _ ->
+                if (r - l != or_ - ol) {
+                    val max = ((r - l - v.paddingStart - v.paddingEnd) * 0.45f).toInt()
+                    if (max > 0 && direita.maxWidth != max) { direita.maxWidth = max; v.post { v.requestLayout() } }
+                }
+            }
             focoLinha(this, *pares.toTypedArray())
         }
     }
@@ -484,6 +508,36 @@ object Estilo {
     }
 
     /**
+     * Nome que não parte palavra no meio (auditoria com dados, 27/11/2026: "Caça-palavra/s", "Quebra-ca/beça", "Siste/ma").
+     * Palavra com hífen pode quebrar logo depois do hífen (um espaço de largura zero vira o ponto de quebra) e, se ainda
+     * assim a maior palavra não couber na largura do texto, a letra diminui até [minFator] do tamanho original. Vale
+     * para o texto de agora e para os que vierem depois (setText).
+     */
+    fun semPartirPalavra(tv: TextView, minFator: Float = 0.8f) {
+        val base = tv.textSize
+        var ajustando = false
+        fun ajustar() {
+            if (ajustando) return
+            val w = tv.width - tv.compoundPaddingLeft - tv.compoundPaddingRight
+            if (w <= 0) return
+            ajustando = true
+            val t = tv.text?.toString().orEmpty()
+            if (t.contains('-') && !t.contains('\u200B')) tv.text = t.replace("-", "-\u200B")
+            val p = android.text.TextPaint(tv.paint).apply { textSize = base }
+            val maior = t.split(' ', '\n', '\u200B', '-').maxOfOrNull { p.measureText(it + "-") } ?: 0f
+            val alvo = if (maior > w) (base * w / maior).coerceAtLeast(base * minFator) else base
+            if (kotlin.math.abs(tv.textSize - alvo) > 0.5f) tv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, alvo)
+            ajustando = false
+        }
+        tv.addOnLayoutChangeListener { _, l, _, r, _, ol, _, or_, _ -> if (r - l != or_ - ol) tv.post { ajustar() } }
+        tv.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun afterTextChanged(s: android.text.Editable?) { if (!ajustando) tv.post { ajustar() } }
+        })
+    }
+
+    /**
      * Cartão (Paulo aprovou a prévia "Arte com véu", 26/11/2026): a peça das Fileiras fora da HOME. Uma caixa de vidro
      * com o ícone no centro e, embaixo dela, o nome; o [detalhe] aparece só no cartão em foco. Foco = caixa mais clara,
      * borda creme e ícone laranja ([fundoFocado], [corIconeNoFoco]). Use em fileiras de até 6 ([filaDeCartoes]).
@@ -491,12 +545,20 @@ object Estilo {
      */
     fun cartao(ctx: Context, icone: String, nome: CharSequence, detalhe: CharSequence? = null, alturaDp: Int = CARTAO_ALTURA,
                aoClicar: (() -> Unit)? = null): LinearLayout {
-        val desenho = br.paulo.tvlauncher.home.IconeCard(ctx, icone).apply { definirCor(TEXTO_2) }
+        val desenho = br.paulo.tvlauncher.home.IconeCard(ctx, icone).apply { definirCor(corDoIcone(icone)) }
         val caixaV = FrameLayout(ctx).apply {
             background = caixa(ctx)
-            addView(desenho, FrameLayout.LayoutParams(dp(ctx, 28), dp(ctx, 28), Gravity.CENTER))
+            if (br.paulo.tvlauncher.settings.SystemLook.atual.iconeEmAzulejo) {
+                // Azulejos: o desenho escuro dentro de um quadrado cheio na cor exclusiva do ícone.
+                val azulejo = FrameLayout(ctx).apply {
+                    background = fundo(ctx, br.paulo.tvlauncher.settings.IconPalette.cor(icone), 12)
+                    addView(desenho, FrameLayout.LayoutParams(dp(ctx, 26), dp(ctx, 26), Gravity.CENTER))
+                }
+                addView(azulejo, FrameLayout.LayoutParams(dp(ctx, 44), dp(ctx, 44), Gravity.CENTER))
+            } else addView(desenho, FrameLayout.LayoutParams(dp(ctx, 28), dp(ctx, 28), Gravity.CENTER))
         }
         val tNome = texto(ctx, Papel.CORPO, nome).apply { maxLines = 3; ellipsize = TextUtils.TruncateAt.END; setTextColor(TEXTO_2) }   // até 3 linhas (6 por fileira): "Casa e acesso remoto" não cabe em 2 (teste de telas, 27/11/2026)
+        semPartirPalavra(tNome)
         val tDet = detalhe?.let { texto(ctx, Papel.LEGENDA, it).apply { maxLines = 4; ellipsize = TextUtils.TruncateAt.END; visibility = View.INVISIBLE } }
         return LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
@@ -509,7 +571,9 @@ object Estilo {
             if (aoClicar != null) setOnClickListener { aoClicar() }
             setOnFocusChangeListener { _, foco ->
                 focarCartao(caixaV, tNome, foco)
-                desenho.definirCor(if (foco) corIconeNoFoco(ctx) else TEXTO_2)
+                // Aconchego e Azulejos: o ícone fica sempre na cor dele (o foco é o fio ou o anel); no Vidro segue o foco.
+                val proprio = br.paulo.tvlauncher.settings.SystemLook.atual.let { it.iconeColorido || it.iconeEmAzulejo }
+                desenho.definirCor(if (foco && !proprio) corIconeNoFoco(ctx) else corDoIcone(icone))
                 tDet?.visibility = if (foco) View.VISIBLE else View.INVISIBLE
             }
         }
@@ -526,6 +590,56 @@ object Estilo {
         nome?.setTextColor(if (foco) TEXTO else TEXTO_2)
         caixaV.animate().scaleX(if (foco) ESCALA_CARD else 1f).scaleY(if (foco) ESCALA_CARD else 1f)
             .setDuration(FOCO_MS).setInterpolator(desacelera).start()
+    }
+
+    /**
+     * A cor do desenho de um ícone no tema atual (28/11/2026): no Aconchego, a cor exclusiva do ícone (IconPalette);
+     * nos Azulejos, grafite escuro (o desenho fica sobre o azulejo colorido); no Vidro, o creme do texto secundário.
+     */
+    /**
+     * Ícone solto (sem azulejo atrás: lista de menu, linha de ajuste) no tema atual: Aconchego e Azulejos = a cor
+     * exclusiva do ícone; Vidro = o creme de sempre (TEXTO_2); alto contraste = TEXTO.
+     */
+    /** Ícone em repouso de um botão/tile (painel rápido, Casa): no Aconchego e nos Azulejos a cor dele; nos outros, [base]. */
+    fun corEmRepouso(tipo: String, base: Int): Int {
+        val tema = br.paulo.tvlauncher.settings.SystemLook.atual
+        return if (!altoContraste && (tema.iconeColorido || tema.iconeEmAzulejo)) br.paulo.tvlauncher.settings.IconPalette.cor(tipo) else base
+    }
+
+    fun corDoIconeSolto(tipo: String): Int {
+        val tema = br.paulo.tvlauncher.settings.SystemLook.atual
+        return when {
+            altoContraste -> TEXTO
+            tema.iconeColorido || tema.iconeEmAzulejo -> br.paulo.tvlauncher.settings.IconPalette.cor(tipo)
+            else -> TEXTO_2
+        }
+    }
+
+    /**
+     * O azulejo grande de um ícone (coluna da esquerda das Configurações, telas guiadas) no tema atual: (fundo, traço).
+     * Aconchego = caixa do tema com o traço na cor do ícone; Azulejos = a cor do ícone com traço escuro; Vidro = vidro
+     * com traço creme; alto contraste = o laranja com traço escuro (o de antes).
+     */
+    fun azulejoDoIcone(tipo: String): Pair<Int, Int> {
+        val tema = br.paulo.tvlauncher.settings.SystemLook.atual
+        val cor = br.paulo.tvlauncher.settings.IconPalette.cor(tipo)
+        return when {
+            altoContraste -> ACENTO to DesignTokens.NIGHT
+            tema.iconeEmAzulejo -> cor to DesignTokens.NIGHT
+            tema.iconeColorido && tema.vidro -> vidroTinta(tema) to cor
+            tema.iconeColorido -> (tema.caixa or (0xFF shl 24)) to cor
+            else -> vidroTinta(tema) to TEXTO
+        }
+    }
+
+    fun corDoIcone(tipo: String): Int {
+        val tema = br.paulo.tvlauncher.settings.SystemLook.atual
+        return when {
+            altoContraste -> TEXTO
+            tema.iconeEmAzulejo -> DesignTokens.NIGHT
+            tema.iconeColorido -> br.paulo.tvlauncher.settings.IconPalette.cor(tipo)
+            else -> TEXTO_2
+        }
     }
 
     /** Altura da caixa do [cartao] (dp): a dos cartões das Fileiras no tamanho médio. */
@@ -581,7 +695,8 @@ object Estilo {
                 f.setTextColor(cor ?: f.getTag(R.id.estilo_cor_normal) as Int)
             }
             // Só ícone de linha muda de cor; ilustração (o sol 3D do clima) fica como está.
-            is ImageView -> if (f.drawable is IconeLinha || f.drawable is IconeApp) {
+            // (ou o que pediu com a etiqueta tingir_no_foco: a moeda da cotação na asa, branca sobre o foco branco.)
+            is ImageView -> if (f.drawable is IconeLinha || f.drawable is IconeApp || f.getTag(R.id.tingir_no_foco) == true) {
                 if (icone != null) f.setColorFilter(icone) else f.clearColorFilter()
             }
             is ViewGroup -> tingir(f, cor, icone)

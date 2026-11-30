@@ -29,4 +29,8 @@
     <string name="sh_fundo_home">Same as the home</string>
     <string name="sh_fundo_fotos">Photos and videos going by</string>
     <string name="sh_fundo_arquivo">One file just for the screensaver</string>
+    <string name="sh_modo">When the TV sits on the home</string>
+    <string name="sh_modo_det">With nobody using the remote, the home items fade out, a clock with the date and weather shows in the corner and the screen darkens slowly until it is very dark. Or the screensaver comes in.</string>
+    <string name="sh_modo_escurecer">Home dims slowly</string>
+    <string name="sh_modo_descanso">Screensaver</string>
 </resources>

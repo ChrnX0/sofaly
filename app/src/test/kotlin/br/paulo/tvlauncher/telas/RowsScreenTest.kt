@@ -46,7 +46,8 @@ class RowsScreenTest {
         saida.mkdirs()
         val app = RuntimeEnvironment.getApplication()
         SplashOverlay.setEnabled(app, false)
-        assertEquals("fileiras são o jeito de fábrica", BottomBar.Mode.ROWS, BottomBar.mode(app))
+        // 28/11/2026: a barra única voltou a ser o jeito de fábrica; as Fileiras são opção.
+        BottomBar.setMode(app, BottomBar.Mode.ROWS)
         System.setProperty("https.proxyHost", "127.0.0.1"); System.setProperty("https.proxyPort", "9")
         val a = Robolectric.buildActivity(MainActivity::class.java).setup().get()
         fun esperar() = repeat(6) { Thread.sleep(100); ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS) }
@@ -86,6 +87,17 @@ class RowsScreenTest {
                 effect = RowsHome.Effect.SHADOW, fixed = false, dim = RowsHome.Dim.HALF)
             esperar()
             foto(a.window.decorView, "fileiras-opcoes-$idioma")
+            // tema do sistema (28/11/2026): a mesma HOME em cada tema, para comparar (não falha por cor)
+            cruz.opcoesFileiras = RowsHome.DEFAULT; esperar()
+            val antesTema = br.paulo.tvlauncher.settings.SystemLook.atual
+            try {
+                for (l in br.paulo.tvlauncher.settings.SystemLook.entries) {
+                    br.paulo.tvlauncher.settings.SystemLook.atual = l
+                    cruz.opcoesFileiras = RowsHome.DEFAULT.copy(dim = RowsHome.Dim.HALF); esperar()
+                    cruz.opcoesFileiras = RowsHome.DEFAULT; esperar()
+                    foto(a.window.decorView, "fileiras-tema-${l.name.lowercase()}-$idioma")
+                }
+            } finally { br.paulo.tvlauncher.settings.SystemLook.atual = antesTema }
         } finally {
             System.clearProperty("https.proxyHost"); System.clearProperty("https.proxyPort")
             a.finish()

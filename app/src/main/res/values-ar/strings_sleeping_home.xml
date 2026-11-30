@@ -29,4 +29,8 @@
     <string name="sh_fundo_home">مثل الشاشة الرئيسية</string>
     <string name="sh_fundo_fotos">صور وفيديوهات تتوالى</string>
     <string name="sh_fundo_arquivo">ملف لشاشة التوقف فقط</string>
+    <string name="sh_modo">عندما يبقى التلفاز على الشاشة الرئيسية</string>
+    <string name="sh_modo_det">إذا لم يستخدم أحد جهاز التحكم، تخفت الشاشة الرئيسية ببطء حتى تصبح داكنة جدًا. أو يبدأ شاشة التوقف.</string>
+    <string name="sh_modo_escurecer">الشاشة الرئيسية تخفت</string>
+    <string name="sh_modo_descanso">شاشة التوقف</string>
 </resources>
