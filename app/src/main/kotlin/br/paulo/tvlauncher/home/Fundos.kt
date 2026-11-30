@@ -43,6 +43,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 import org.json.JSONObject
 import br.paulo.tvlauncher.image.Images
+import br.paulo.tvlauncher.image.BakedGradient
 
 /** O que os fundos vivos precisam saber do mundo. [codigo] = código WMO do clima (-1 = ainda não chegou). */
 data class EstadoCeu(val agoraMs: Long, val lat: Double, val lon: Double, val codigo: Int, val chovendo: Boolean)
@@ -263,13 +264,14 @@ class FundoGaleria(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Uni
         setBackgroundColor(0xFF15140F.toInt())
         addView(imagem, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
         // Sombra no canto da hora e embaixo, onde ficam os cards: a pintura continua viva no meio.
+        // Os dois véus são fitas prontas esticadas (BakedGradient): degradê de tela cheia calculado a cada quadro pesava na TV.
         // (veus = false no protetor: lá a leitura fica por conta dos painéis de vidro, e a pintura aparece inteira.)
         if (veus) addView(View(ctx).apply {
-            background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0x000A0C08, 0x000A0C08, 0x000A0C08, 0xDB080907.toInt()))
+            background = BakedGradient.of("home/Fundos", ctx.resources, GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0x000A0C08, 0x000A0C08, 0x000A0C08, 0xDB080907.toInt()))
         }, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
         // Veu do topo, atras da hora e do clima: mantem o texto legivel mesmo sobre o ceu claro de uma pintura.
         if (veus) addView(View(ctx).apply {
-            background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0xB30A0C08.toInt(), 0x800A0C08.toInt(), 0x000A0C08))
+            background = BakedGradient.of("home/Fundos", ctx.resources, GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0xB30A0C08.toInt(), 0x800A0C08.toInt(), 0x000A0C08))
         }, LayoutParams(LayoutParams.MATCH_PARENT, ctx.dpf(260f).toInt(), Gravity.TOP))
         addView(etiqueta, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.END or Gravity.BOTTOM).apply {
             marginEnd = ctx.dpf(Grade.MARGEM.toFloat()).toInt()
