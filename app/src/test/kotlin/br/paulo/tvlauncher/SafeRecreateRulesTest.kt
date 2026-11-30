@@ -27,4 +27,13 @@ class SafeRecreateRulesTest {
         assertFalse("tela fechando", SafeRecreate.permitido(jaPediu = false, fechando = true, destruida = false))
         assertFalse("tela destruída", SafeRecreate.permitido(jaPediu = false, fechando = false, destruida = true))
     }
+
+    @Test fun homeSoRecriaNaFrenteEAcesa() {
+        assertTrue(SafeRecreate.homeAgora(parada = false, acesa = true))
+        assertFalse("HOME parada (07:21 na Sala, #712)", SafeRecreate.homeAgora(parada = true, acesa = true))
+        assertFalse("tela apagada", SafeRecreate.homeAgora(parada = false, acesa = false))
+        val home = CodeSource.file("MainActivity.kt").readText()
+        assertTrue("recriar da HOME passa por homeAgora", "SafeRecreate.homeAgora(parada, acesa)" in home)
+        assertTrue("recreate da HOME vai num post, depois do onResume", "ui.post { if (!isFinishing && !isDestroyed) recreateOnce() }" in home)
+    }
 }

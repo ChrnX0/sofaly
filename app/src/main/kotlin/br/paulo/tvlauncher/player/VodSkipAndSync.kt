@@ -255,7 +255,9 @@ internal fun VodActivity.baixarLegenda(c: LegendaExterna.Candidata) {
     mostrarAviso(getString(R.string.legenda_baixando))
     val k = chave
     Fundo.rodar {
-        val r = LegendaBaixar.baixar(this, k, c)
+        // A escolhida pela pessoa vale mais que a tradução: para a tradução e apaga a marca dela sob a mesma trava em que a
+        // tradução grava, antes de gravar esta (29/11/2026; antes a tradução podia gravar por cima logo depois).
+        val r = LegendaBaixar.baixar(this, k, c) { pararTraducao.set(true); LegendaTraduzida.esquecer(this, k) }
         // O atraso só zera quando a legenda nova chegou (revisor 26/11: um 429 apagava o atraso da que continua tocando).
         if (r.isSuccess) getSharedPreferences(Prefs.PLAYER, android.content.Context.MODE_PRIVATE).edit().remove("atraso:$k").apply()
         tela.post {

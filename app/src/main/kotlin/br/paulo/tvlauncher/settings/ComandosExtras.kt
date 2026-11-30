@@ -198,6 +198,10 @@ object ComandosExtras {
         }
         "movimento" -> MovimentoAdaptativo.comando(ctx, i.getStringExtra("nivel"))
         // Jeito da HOME (26/11/2026): cross, bar, strip, rows (Fileiras, clone do Projectivy). Aperte HOME depois.
+        // Medição das Fileiras (28/11/2026): desliga peças do desenho para medir uma por vez (RowsDebug, só na memória).
+        "fileiras_pecas" -> br.paulo.tvlauncher.home.RowsDebug.comando(i.getStringExtra("desligar"))
+        // Medição das telas de entrada (30/11/2026, #714): o mesmo para a CruzOuvir (Rádio, Podcasts, Jogos); reabra a tela.
+        "ouvir_pecas" -> br.paulo.tvlauncher.listen.ListenDebug.comando(ctx, i.getStringExtra("desligar"))
         "home" -> (i.getStringExtra("nome") ?: "").let { n ->
             val M = br.paulo.tvlauncher.home.BottomBar.Mode.entries
             M.firstOrNull { it.name.equals(n, true) }?.let { br.paulo.tvlauncher.home.BottomBar.setMode(ctx, it); "home=${it.name} (aperte HOME)" }
@@ -226,6 +230,15 @@ object ComandosExtras {
             val M = br.paulo.tvlauncher.home.StripHome.WorldAnim.entries
             M.firstOrNull { it.name.equals(n, true) }?.let { Extras.definirNumero(ctx, br.paulo.tvlauncher.home.StripHome.KEY_WORLD_ANIM, it.ordinal); "animacao_mundo=${it.name} (aperte HOME)" }
                 ?: "animacao_mundo=${br.paulo.tvlauncher.home.StripHome.options(ctx).worldAnim}; opções: ${M.joinToString { it.name.lowercase() }}"
+        }
+        // Home que vai escurecendo × descanso de tela (28/11/2026): EXTRAS --es o parada [--es modo dim|saver]
+        "parada" -> {
+            when (i.getStringExtra("modo")?.lowercase()) {
+                br.paulo.tvlauncher.home.HomeDimmer.DIM -> br.paulo.tvlauncher.home.HomeDimmer.set(ctx, true)
+                br.paulo.tvlauncher.home.HomeDimmer.SAVER -> br.paulo.tvlauncher.home.HomeDimmer.set(ctx, false)
+            }
+            "parada modo=" + (if (br.paulo.tvlauncher.home.HomeDimmer.on(ctx)) "dim" else "saver") +
+                " ambiente_ms=" + br.paulo.tvlauncher.home.CruzOnda3.ambienteMs(ctx) + " descanso_ms=" + br.paulo.tvlauncher.privilege.PrivilegioDO.tempoDescanso(ctx)
         }
         // Jeito dos widgets do descanso: EXTRAS --es o descanso_look [--es hora ring] [--es cartao card] [--es lugar top_end]
         "descanso_look" -> {
@@ -295,6 +308,8 @@ object ComandosExtras {
         // Etapa 4b da G: `gpu` = último pedido de soltar GPU; `gpu_soltar --ei nivel 20|40` pede agora (teste).
         "gpu" -> br.paulo.tvlauncher.home.GpuTrim.ultimo
         "gpu_soltar" -> { br.paulo.tvlauncher.home.GpuTrim.soltar(i.getIntExtra("nivel", 20), "adb"); "pedido" }
+        // Pen drive (29/11/2026): quanto o Sofaly ocupa em cada pasta (KB), no interno e no pen drive. Só leitura.
+        "storage_usage" -> br.paulo.tvlauncher.backup.StorageUsage.json(ctx).toString()
         "leveza" -> LevezaTv.json(ctx).toString()   // degrau 2: memória e tempo da HOME (volte à HOME umas vezes antes)
         "observer" -> ObserverTv.report(ctx)
         "observer_notes" -> ObserverTv.notesRaw(ctx)   // diagnóstico só de leitura: a fila de recados como está no disco
@@ -341,7 +356,7 @@ object ComandosExtras {
         "community" -> {
             // --ez fleet true = também o consentimento da rede de Sofys (#541), como o "Sim" da tela do sofáTV.
             if (i.hasExtra("on")) br.paulo.tvlauncher.observer.SofyCommunityTv.setSharing(ctx, i.getBooleanExtra("on", false), i.getBooleanExtra("fleet", false))
-            "ajudar outras casas=${br.paulo.tvlauncher.observer.SofyCommunityTv.sharing(ctx)} rede de Sofys=${br.paulo.tvlauncher.observer.SofyCommunityTv.fleetConsent(ctx)}"
+            "ajudar outras casas=${br.paulo.tvlauncher.observer.SofyCommunityTv.sharing(ctx)} rede de Sofys=${br.paulo.tvlauncher.observer.SofyCommunityTv.fleetConsent(ctx)} perguntar de novo=${br.paulo.tvlauncher.observer.SofyCommunityTv.needsReask(ctx)}"
         }
         "energy" -> {
             val w = i.getIntExtra("watts", -1); val c = i.getIntExtra("centavos", -1)

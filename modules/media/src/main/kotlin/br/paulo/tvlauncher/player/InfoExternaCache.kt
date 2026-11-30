@@ -118,9 +118,27 @@ object InfoExternaCache {
         val m = mapa(ctx)
         val novo = f(m[chave] ?: Guardado())
         por(m, chave, novo)   // tira e põe de volta: vai para o fim (mais recente)
-        gravar(ctx)
+        gravarLogo(ctx)
         novo
     }
+
+    /**
+     * Grava daqui a [GRAVAR_DEPOIS_MS], uma vez só para todas as mudanças até lá (30/11/2026, otimização geral): abrir um
+     * título mudava 2-3 vezes e cada mudança relia e regravava o arquivo inteiro (até 6000 títulos com sinopse e elenco,
+     * alguns MB de JSON) com trava entre processos. Os [sujos] seguram as mudanças até a gravação. Chamar com [trava].
+     */
+    private fun gravarLogo(ctx: Context) {
+        if (gravacaoMarcada) return
+        gravacaoMarcada = true
+        val app = ctx.applicationContext
+        br.paulo.tvlauncher.Fundo.rodar("externo-gravar") {
+            Thread.sleep(GRAVAR_DEPOIS_MS)
+            gravacaoMarcada = false
+            gravar(app)
+        }
+    }
+    @Volatile private var gravacaoMarcada = false
+    private const val GRAVAR_DEPOIS_MS = 2_000L
 
     // ================================================================ ficha (ao abrir)
 

@@ -48,8 +48,7 @@ class StripScreenTest {
         val app = RuntimeEnvironment.getApplication()
         SplashOverlay.setEnabled(app, false)
         LayoutHome.definirBarraCruz(app, LayoutHome.BarraCruz.ILHA)
-        // 26/11/2026: as Fileiras viraram o jeito de fábrica (RowsScreenTest); aqui a barra única é escolhida.
-        BottomBar.setMode(app, BottomBar.Mode.STRIP)
+        assertEquals("barra única é o jeito de fábrica (28/11/2026)", BottomBar.Mode.STRIP, BottomBar.mode(app))
         System.setProperty("https.proxyHost", "127.0.0.1"); System.setProperty("https.proxyPort", "9")
         val a = Robolectric.buildActivity(MainActivity::class.java).setup().get()
         fun esperar() = repeat(6) { Thread.sleep(100); ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS) }
@@ -93,8 +92,8 @@ class StripScreenTest {
                 esperar()
                 foto(a.window.decorView, "faixa-${own.name.lowercase()}-$idioma")
             }
-            // personalidade dos ícones (25/11/2026): brilho da cor (de fábrica, acima), cor própria e azulejo
-            for (mood in listOf(StripHome.Mood.COLOR, StripHome.Mood.TILE)) {
+            // personalidade dos ícones (25/11/2026): cor própria (de fábrica desde 28/11, acima), brilho da cor e azulejo
+            for (mood in listOf(StripHome.Mood.GLOW, StripHome.Mood.TILE)) {
                 cruz.opcoesFaixa = StripHome.DEFAULT.copy(mood = mood)
                 esperar()
                 foto(a.window.decorView, "faixa-${mood.name.lowercase()}-$idioma")

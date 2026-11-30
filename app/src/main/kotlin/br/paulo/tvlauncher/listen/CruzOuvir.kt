@@ -115,6 +115,8 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
         /** Arte do fundo: baixada bem pequena (32 px) e esticada; o próprio esticar já desfoca, sem custo de GPU. */
         const val ARTE_LADO = 32
         const val ARTE_ALFA = 0.24f
+        /** Largura (dp) do véu que escurece a coluna à esquerda. */
+        const val VEU_ESQUERDA = 600
 
         // Jeito Barra (dp numa tela de 960 x 540): a fileira embaixo, acima das dicas, como a barra da HOME.
         private const val TELA_A = 540f
@@ -171,6 +173,12 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
     private var amortece = MolaViews.AMORTECE
 
     private val arte: ImageView
+    private val veu: ColumnVeil
+    /** Para onde a arte do fundo está indo (0 = sem arte): o véu só entra no fundo sem arte. */
+    private var arteAlvo = 0f
+    /** Peças desligadas pelo adb para medir (ListenDebug); vazio no uso normal. */
+    private val pecas: Set<String>
+    private val pintarVeu: (android.graphics.Canvas, Float, Float) -> Unit = { c, w, h -> ColumnVeil.pintar(c, w, h, dpi(VEU_ESQUERDA)) }
     private val titulo: TextView
     private val rotulo: TextView
     private val cabecalho: LinearLayout
@@ -218,13 +226,10 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }
         addView(arte, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
-        // Véus: escurece a arte em cima e embaixo, e mais à esquerda (o texto da coluna fica sempre legível).
-        addView(View(ctx).apply {
-            background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0x66121212, 0x22121212, 0xAA121212.toInt()))
-        }, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
-        addView(View(ctx).apply {
-            background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(0xCC121212.toInt(), 0x99121212.toInt(), 0x00121212))
-        }, LayoutParams(dpi(600), LayoutParams.MATCH_PARENT))
+        // Véus: escurece a arte em cima e embaixo, e mais à esquerda (o texto da coluna fica sempre legível). Os dois num
+        // desenho só (ColumnVeil): eram duas camadas a mais por quadro na placa de vídeo (30/11/2026).
+        veu = ColumnVeil(ctx, dpi(VEU_ESQUERDA))
+        addView(veu, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
 
         titulo = TextView(ctx).apply {
             setTextSize(TypedValue.COMPLEX_UNIT_SP, FONTE_TITULO); setTextColor(Estilo.TEXTO); typeface = fonteForte
@@ -307,6 +312,9 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
         if (barra) montarBarra(ctx)
         if (fileiras) montarFileiras(ctx)
         setOnFocusChangeListener { _, _ -> posicionar(animar = false); anunciar() }
+        // Medição (#714): peças desligadas pelo adb (ListenDebug); sem arquivo, nada muda.
+        pecas = ListenDebug.desligadas(ctx)
+        if (pecas.isNotEmpty()) viewTreeObserver.addOnGlobalLayoutListener { ListenDebug.aplicar(this, pecas, arte, veu) }
     }
 
     /** O bloco de texto do jeito Barra: grupo (creme apagado), nome do item e a informação, presos acima da fileira. */
@@ -413,7 +421,8 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
         tocandoAgora = t
         if (t == null) {
             mola.mover(cartao, dp(CARTAO_X + 24f), dp(CARTAO_Y), 0f, 1f, animar)
-            arte.animate().alpha(0f).setDuration(if (animar) 400 else 0).start()
+            arteAlvo = 0f
+            arte.animate().alpha(0f).setDuration(if (animar) 400 else 0).withEndAction { veuNoFundo(true) }.start()
             return
         }
         cartaoRotulo.text = t.aoVivo ?: context.getString(if (t.pausado) R.string.ouv_pausado else R.string.ouv_tocando_agora)   // régua: sem maiúsculas
@@ -432,7 +441,30 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
         if (arte.tag != t.capa) {
             if (t.capa.isEmpty()) { arte.setImageDrawable(null); arte.tag = "" } else PlayerLogos.carregar(context, t.capa, arte, ARTE_LADO)
         }
-        arte.animate().alpha(if (t.capa.isEmpty()) 0f else ARTE_ALFA).setDuration(if (animar) 600 else 0).start()
+        val semArte = t.capa.isEmpty()
+        arteAlvo = if (semArte) 0f else ARTE_ALFA
+        if (!semArte) veuNoFundo(false)   // a arte entra entre o fundo e o véu: o véu volta a ser camada própria
+        arte.animate().alpha(arteAlvo).setDuration(if (animar) 600 else 0)
+            .withEndAction { if (semArte) veuNoFundo(true) }.start()
+    }
+
+    /**
+     * O véu da coluna vai DENTRO do fundo de vidro enquanto não há arte entre os dois (30/11/2026, #714): na Sala, fundo
+     * + véu em camadas próprias levavam a Rádio a 61 ms por quadro; sem os dois, 11 ms. Só quando o fundo é o vidro da
+     * própria tela e cobre exatamente esta view (senão o véu fica como View, como antes).
+     */
+    private fun veuNoFundo(junto: Boolean) {
+        val pai = parent as? View
+        val vidro = pai?.background as? br.paulo.tvlauncher.home.GlassDrawable
+        val cabe = pai != null && left == 0 && top == 0 && width == pai.width && height == pai.height
+        val fundir = junto && arteAlvo == 0f && arte.alpha == 0f && vidro != null && cabe && "veu" !in pecas
+        vidro?.sobre = if (fundir) pintarVeu else null
+        veu.visibility = if (fundir || "veu" in pecas) View.GONE else View.VISIBLE
+    }
+
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        post { veuNoFundo(arteAlvo == 0f) }
     }
 
     /** Com o foco no item que está tocando, o cartão sai: a linha do item já diz o mesmo (pente fino 19/11/2026). */

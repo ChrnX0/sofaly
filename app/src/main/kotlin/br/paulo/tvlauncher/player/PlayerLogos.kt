@@ -81,8 +81,8 @@ object PlayerLogos {
         querem.merge(k, 1, Int::plus)
         esperando[k]?.let { it += alvo; return }   // já está a caminho: só espera junto
         esperando[k] = mutableListOf(alvo)
-        val dir = File(ctx.cacheDir, "logos")
         trabalho.execute {
+            val dir = pastaLogos(ctx)   // na fila, não na tela: olhar o pen drive é disco
             // Ninguém mais quer (rolou para longe antes da vez dela): não baixa. Quem voltar a precisar pede de novo.
             // Lido UMA vez: lendo de novo, uma View que voltou a pedir no meio virava "falhou" sem ter baixado (5 min em branco).
             val pulou = (querem[k] ?: 0) <= 0
@@ -115,9 +115,8 @@ object PlayerLogos {
         if (url.isEmpty() || !M3u.urlAceita(url) || pular(url)) return null
         memoria.get("$LADO_PX|$url")?.let { return it }
         if (!pedidos.add(url)) return null
-        val dir = File(ctx.cacheDir, "logos")
         trabalho.execute {
-            val bmp = runCatching { obter(dir, url, LADO_PX) }.getOrNull()
+            val bmp = runCatching { obter(pastaLogos(ctx), url, LADO_PX) }.getOrNull()
             tela.post {
                 pedidos -= url
                 if (bmp == null) falhou[url] = SystemClock.elapsedRealtime() else { falhou -= url; memoria.put("$LADO_PX|$url", bmp); aoChegar() }
@@ -132,8 +131,11 @@ object PlayerLogos {
      */
     fun bitmapAgora(ctx: Context, url: String, lado: Int, opaco: Boolean): Bitmap? {
         if (url.isEmpty() || !M3u.urlAceita(url)) return null
-        return runCatching { obter(File(ctx.cacheDir, "logos"), url, lado, opaco) }.getOrNull()
+        return runCatching { obter(pastaLogos(ctx), url, lado, opaco) }.getOrNull()
     }
+
+    /** Logos e pôsteres: cache, vai para o pen drive quando há um (ExternalStore). */
+    private fun pastaLogos(ctx: Context) = br.paulo.tvlauncher.ExternalStore.cache(ctx, "logos", File(ctx.cacheDir, "logos"))
 
     private fun obter(dir: File, url: String, lado: Int, opaco: Boolean = lado > LADO_PX): Bitmap? {
         val arquivo = File(dir, hash(url))

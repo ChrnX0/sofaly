@@ -77,6 +77,23 @@ object BarraIlha {
     /** Quantos eventos revezam na pílula, e de quanto em quanto tempo (calmo o bastante para ler em voz baixa). */
     const val MAX_FILA = 3
     const val RODIZIO_MS = 6_000L
+
+    /**
+     * O ícone da paleta ([br.paulo.tvlauncher.settings.IconPalette]) cuja cor o ponto da Ilha toma com este evento na vez
+     * (pílula do canto da barra única, 28/11/2026: "o ponto toma a cor do evento"). Os de atenção ficam no semáforo.
+     */
+    fun corDoPonto(t: Tipo): String? = when (t) {
+        Tipo.SEM_INTERNET, Tipo.CAMPAINHA, Tipo.SERVICO_FORA -> null
+        Tipo.TIMER -> "timer"; Tipo.ALARME -> "despertador"; Tipo.LEMBRETE -> "tv"; Tipo.TOCANDO -> "tocando"
+        Tipo.SOFY -> "ia"; Tipo.RECADO -> "recado"; Tipo.LEMBRETE_CASA -> "casa"; Tipo.AGENDA, Tipo.CONTAGEM -> "calendario"
+        Tipo.ANIVERSARIO -> "estrela"; Tipo.JOGO -> "esporte"; Tipo.VENCIMENTO -> "chave"; Tipo.CEU -> "lua"; Tipo.SOL -> "sol"
+    }
+
+    /** "Título · detalhe" do evento em duas partes (título em negrito na pílula do canto); sem "·", tudo é título. */
+    fun tituloEDetalhe(texto: String): Pair<String, String> {
+        val k = texto.indexOf(" · ")
+        return if (k <= 0) texto.trim() to "" else texto.substring(0, k).trim() to texto.substring(k + 3).trim()
+    }
     /** Ícones de estado ao lado da hora: mais que isso vira "+N" (a tela tem que continuar calma). */
     const val MAX_TRILHO = 3
 

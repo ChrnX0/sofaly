@@ -39,7 +39,7 @@ object PlayerCarga {
     private const val MAX_GUIA = 150L * 1024 * 1024
     private const val AGENTE = "TvLauncher-Player/1.0"
 
-    private fun arquivoCanais(ctx: Context, id: String) = File(PlayerArmazem.pasta(ctx), "$id.canais.json")
+    private fun arquivoCanais(ctx: Context, id: String) = File(PlayerArmazem.pastaCatalogo(ctx), "$id.canais.json")
     /** Desde 10/11/2026 o guia fica num banco SQLite (GuiaBanco). O guia.json antigo é só apagado (migração). */
     private fun arquivoGuia(ctx: Context) = File(PlayerArmazem.pasta(ctx), "guia.db")
     private fun guiaJsonAntigo(ctx: Context) = File(PlayerArmazem.pasta(ctx), "guia.json")
@@ -52,8 +52,8 @@ object PlayerCarga {
 
     fun apagarCache(ctx: Context, id: String) {
         arquivoCanais(ctx, id).delete()
-        File(PlayerArmazem.pasta(ctx), "$id.filmes.json").delete()
-        File(PlayerArmazem.pasta(ctx), "$id.series.json").delete()
+        arquivoFilmes(ctx, id).delete()
+        arquivoSeries(ctx, id).delete()
         // O guia é de todas as contas juntas: refaz na próxima abertura.
         synchronized(this) { ultimaTentativaGuia = 0L }
         marcaTentativa(ctx).delete()
@@ -167,7 +167,8 @@ object PlayerCarga {
 
     // ---------------------------------------------------------------- filmes (só contas Xtream)
 
-    private fun arquivoFilmes(ctx: Context, id: String) = File(PlayerArmazem.pasta(ctx), "$id.filmes.json")
+    private fun arquivoFilmes(ctx: Context, id: String) = File(PlayerArmazem.pastaCatalogo(ctx), "$id.filmes.json")
+    private fun arquivoSeries(ctx: Context, id: String) = File(PlayerArmazem.pastaCatalogo(ctx), "$id.series.json")
 
     /**
      * O catálogo de filmes ou séries no disco precisa ser baixado de novo (algum arquivo falta ou passou da validade)?
@@ -177,7 +178,7 @@ object PlayerCarga {
     fun catalogoVelho(ctx: Context, series: Boolean): Boolean {
         val agora = System.currentTimeMillis()
         return PlayerArmazem.fontes(ctx).filter { it.xtream != null }.any { f ->
-            val a = if (series) File(PlayerArmazem.pasta(ctx), "${f.id}.series.json") else arquivoFilmes(ctx, f.id)
+            val a = if (series) arquivoSeries(ctx, f.id) else arquivoFilmes(ctx, f.id)
             !a.exists() || agora - a.lastModified() >= VALIDADE_LISTA
         }
     }
@@ -275,8 +276,11 @@ object PlayerCarga {
     fun fichaFilmeGuardada(ctx: Context, f: Filme): FichaFilme? = lerGuardada(ctx, FimDoVideo.nomeFicha(f.fonteId, false, f.id)) { Vod.lerFicha(it) }
     fun fichaSerieGuardada(ctx: Context, s: Serie): FichaSerie? = lerGuardada(ctx, FimDoVideo.nomeFicha(s.fonteId, true, s.id)) { Series.lerFicha(it) }
 
+    /** Fichas de filme/série: cache, vai para o pen drive quando há um (ExternalStore). */
+    private fun pastaFichas(ctx: Context) = br.paulo.tvlauncher.ExternalStore.cache(ctx, "fichas", File(ctx.cacheDir, "fichas"))
+
     private fun <T> lerGuardada(ctx: Context, nome: String, ler: (String) -> T?): T? {
-        val arq = File(File(ctx.cacheDir, "fichas"), nome)
+        val arq = File(pastaFichas(ctx), nome)
         return if (arq.exists()) runCatching { ler(arq.readText()) }.getOrNull() else null
     }
 
@@ -285,7 +289,7 @@ object PlayerCarga {
      * cacheDir: o Android pode limpar quando falta espaço, e o backup não leva. No máximo FimDoVideo.FICHAS_MAX arquivos.
      */
     private fun <T> fichaComDisco(ctx: Context, nome: String, ler: (String) -> T?, baixar: () -> String): T? {
-        val pasta = File(ctx.cacheDir, "fichas")
+        val pasta = pastaFichas(ctx)
         val arq = File(pasta, nome)
         val daRede = runCatching { baixar() }.onFailure { Log.w(TAG, "ficha: ${it.javaClass.simpleName}") }.getOrNull()
         val lida = daRede?.let { t -> runCatching { ler(t) }.getOrNull() }
@@ -306,7 +310,7 @@ object PlayerCarga {
     /** Séries de todas as contas Xtream. Cache de 12 h por conta; sem rede, o cache velho. */
     fun series(ctx: Context, forcar: Boolean = false, soCache: Boolean = false): List<Serie> = PlayerArmazem.fontes(ctx).flatMap { fonte ->
         val conta = fonte.xtream ?: return@flatMap catalogoM3u(ctx, fonte, soCache, forcar).series
-        val cache = File(PlayerArmazem.pasta(ctx), "${fonte.id}.series.json")
+        val cache = arquivoSeries(ctx, fonte.id)
         if (soCache) return@flatMap lerGuardado(cache) { Series.seriesDeJson(it, fonte.id) }
         val fresco = cache.exists() && System.currentTimeMillis() - cache.lastModified() < VALIDADE_LISTA
         if (fresco && !forcar) lerGuardado(cache) { Series.seriesDeJson(it, fonte.id) }.takeIf { it.isNotEmpty() }?.let { return@flatMap it }

@@ -24,7 +24,8 @@ private const val MATCH = android.view.ViewGroup.LayoutParams.MATCH_PARENT
 
 internal fun MainActivity.reagendarAmbiente() {
     ui.removeCallbacks(tarefaAmbiente)
-    if (cruz != null && homeNaFrente && CruzOnda3.ligado(this, CruzOnda3.CHAVE_AMBIENTE)) ui.postDelayed(tarefaAmbiente, CruzOnda3.ambienteMs(this))
+    // Com a home que escurece (HomeDimmer, padrão desde 28/11/2026) é ela quem faz o esmaecer, em qualquer home.
+    if (cruz != null && homeNaFrente && CruzOnda3.ligado(this, CruzOnda3.CHAVE_AMBIENTE) && !HomeDimmer.on(this)) ui.postDelayed(tarefaAmbiente, CruzOnda3.ambienteMs(this))
 }
 
 internal fun MainActivity.tocandoAgora() = capsulaPronta && capsulaTocando.visibility == View.VISIBLE && barrasTocando.tocando

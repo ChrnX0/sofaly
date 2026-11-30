@@ -259,9 +259,15 @@ object Estilo {
         br.paulo.tvlauncher.settings.FocusStyle.RING -> fundo(ctx, FOCO_CARTAO, raioDp, TEXTO, ANEL_DP)
     }
 
-    /** A cor do ícone de linha no item em foco: laranja no padrão das Fileiras (Paulo, 26/11/2026), senão a do texto. */
-    fun corIconeNoFoco(ctx: Context): Int =
-        if (focoAtual(ctx) == br.paulo.tvlauncher.settings.FocusStyle.RING) ACENTO else if (focoEscurece(ctx)) TEXTO_NO_FOCO else TEXTO
+    /**
+     * A cor do ícone de linha no item em foco: laranja no padrão das Fileiras (Paulo, 26/11/2026) e no Fio, senão a do
+     * texto. No Fio (tema Aconchego) o traço de 4 dp sozinho sumia nas asas da barra única, onde o item é só um ícone
+     * (pente fino na Sala, v480666, 30/11/2026): o ícone laranja é o que diz onde está o foco.
+     */
+    fun corIconeNoFoco(ctx: Context): Int = when (focoAtual(ctx)) {
+        br.paulo.tvlauncher.settings.FocusStyle.RING, br.paulo.tvlauncher.settings.FocusStyle.LINE -> ACENTO
+        else -> if (focoEscurece(ctx)) TEXTO_NO_FOCO else TEXTO
+    }
 
     /**
      * Caixa (Paulo, 26/11/2026: "o painel web ficou bom pq tem caixas nas coisas"; pílulas com contorno e linhas soltas
@@ -689,7 +695,8 @@ object Estilo {
                 f.setTextColor(cor ?: f.getTag(R.id.estilo_cor_normal) as Int)
             }
             // Só ícone de linha muda de cor; ilustração (o sol 3D do clima) fica como está.
-            is ImageView -> if (f.drawable is IconeLinha || f.drawable is IconeApp) {
+            // (ou o que pediu com a etiqueta tingir_no_foco: a moeda da cotação na asa, branca sobre o foco branco.)
+            is ImageView -> if (f.drawable is IconeLinha || f.drawable is IconeApp || f.getTag(R.id.tingir_no_foco) == true) {
                 if (icone != null) f.setColorFilter(icone) else f.clearColorFilter()
             }
             is ViewGroup -> tingir(f, cor, icone)

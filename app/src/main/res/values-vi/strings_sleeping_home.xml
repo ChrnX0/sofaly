@@ -29,4 +29,8 @@
     <string name="sh_fundo_home">Giống màn hình chính</string>
     <string name="sh_fundo_fotos">Ảnh và video lần lượt</string>
     <string name="sh_fundo_arquivo">Một tệp chỉ cho trình bảo vệ màn hình</string>
+    <string name="sh_modo">Khi TV đứng yên ở màn hình chính</string>
+    <string name="sh_modo_det">Khi không ai dùng điều khiển, màn hình chính tối dần cho đến khi rất tối. Hoặc trình bảo vệ màn hình bật lên.</string>
+    <string name="sh_modo_escurecer">Màn hình chính tối dần</string>
+    <string name="sh_modo_descanso">Trình bảo vệ màn hình</string>
 </resources>

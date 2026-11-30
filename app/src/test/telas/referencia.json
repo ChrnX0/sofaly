@@ -18,7 +18,7 @@
   "semNome": []
  },
  "ar\/automacoes": {
-  "menorSp": 14,
+  "menorSp": 18,
   "foco": true,
   "cortes": [],
   "sobrepostos": [],
@@ -243,7 +243,7 @@
   "semNome": []
  },
  "ar\/radio": {
-  "menorSp": 18,
+  "menorSp": 32,
   "foco": true,
   "cortes": [],
   "sobrepostos": [],
@@ -288,7 +288,7 @@
   "semNome": []
  },
  "en\/automacoes": {
-  "menorSp": 14,
+  "menorSp": 18,
   "foco": true,
   "cortes": [],
   "sobrepostos": [],
@@ -558,7 +558,7 @@
   "semNome": []
  },
  "pt\/automacoes": {
-  "menorSp": 14,
+  "menorSp": 18,
   "foco": true,
   "cortes": [],
   "sobrepostos": [],

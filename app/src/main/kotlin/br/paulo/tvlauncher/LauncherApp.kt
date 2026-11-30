@@ -72,6 +72,7 @@ class LauncherApp : Application() {
         // ler preferências antes da cópia (elas ficariam velhas na memória).
         if (android.os.Build.VERSION.SDK_INT >= 28 && getProcessName().endsWith(":migration")) return
         RegistroErros.instalar(this)
+        br.paulo.tvlauncher.observer.ScreenTrail.instalar(this)   // as últimas telas vão junto no arquivo de cada queda
         if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName) PackageMigration.retomarSeParou(this)
         // Atualização vigiada: anota a versão que abriu (versão nova = começa a vigiar) e liga o modo seguro, que não
         // deixa abrir a tela que derrubou uma versão ruim. Logo depois do RegistroErros: uma queda já conta.
@@ -124,6 +125,17 @@ class LauncherApp : Application() {
             // Modo hóspede (degrau 2): atualizar o app apaga os alarmes; reagenda a hora da saída.
             Fundo.rodar("vitais") { runCatching { VitaisTv.aoIniciar(this) } }   // degrau 2: quedas e travadas por dia
             Fundo.rodar("hospede") { runCatching { ModoHospede.agendar(this) }; runCatching { AgendaPerfisTv.agendar(this) } }
+            // Pen drive (ExternalStore, Paulo 29/11/2026): 2 min depois de abrir, pede as pastas uma vez. Com pen drive,
+            // isso apaga o catálogo velho do interno e MOVE as fotos do descanso, sem esperar alguém abrir o player,
+            // o protetor ou o painel. Sem isso, a Sala ficou com 7,4 MB de fotos e 6,9 MB de catálogo no interno depois
+            // de instalar a v480256 (30/11/2026), porque o protetor do Android não rodou.
+            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+                Fundo.rodar("pen-drive") {
+                    runCatching { br.paulo.tvlauncher.player.PlayerArmazem.pastaCatalogo(this) }
+                    runCatching { br.paulo.tvlauncher.screensaver.FotosProtetor.pasta(this) }
+                    runCatching { br.paulo.tvlauncher.panel.FotosRede.pasta(this) }
+                }
+            }, 120_000L)
         }
         BuildInfo.versao = BuildConfig.VERSION_NAME   // o MCP informa a versão no "initialize"
     }

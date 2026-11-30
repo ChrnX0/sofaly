@@ -492,11 +492,14 @@ class VodActivity : Activity() {
             prefIdioma = prefAcesso.para(chaveIdioma)
             segundoIdioma = ConfortoRegras.segundoUtil(Conforto.segundoIdioma(this), idiomaTv)
             // Ideia 90: tradução que ficou pela metade (o player fechou no meio) é refeita; a metade não fica valendo.
-            if (LegendaTraduzida.pelaMetade(this, chave)) LegendaBaixar.apagar(this, chave)
+            val metade = LegendaTraduzida.pelaMetade(this, chave)
+            if (metade) LegendaBaixar.apagar(this, chave)
             val leg = LegendaBaixar.guardada(this, chave)
             val trad = leg != null && LegendaTraduzida.ehTraducao(this, chave)
             val aoLado = direto?.let { runCatching { acharAoLado(it) }.getOrNull() }.orEmpty()
             var atraso = getSharedPreferences(Prefs.PLAYER, MODE_PRIVATE).getLong("atraso:$chave", 0L)
+            // Rastro (29/11/2026): o que o player achou ao abrir (legenda guardada, tradução pela metade, atraso).
+            android.util.Log.i("TvLauncher.Legenda", "abrindo: guardada=${leg != null} pelaMetade=$metade traduzida=$trad atrasoMs=$atraso")
             val mem = if (serie) MemoriaSerieTv.ler(this, chaveIdioma) else null
             // Elevação 6.4: episódio novo da série, com legenda baixada e sem atraso próprio: vale o atraso da série.
             var legFinal = leg

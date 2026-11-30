@@ -38,6 +38,17 @@ object LegendaTraduzida {
     /** Esquece a marca (a pessoa trocou por outra legenda). */
     fun esquecer(ctx: Context, chave: String) = prefs(ctx).edit().remove("legtrad:$chave").remove("legtrad_parcial:$chave").apply()
 
+    /**
+     * Grava um pedaço da tradução só se ninguém mandou parar, conferindo e gravando sob a trava das legendas (29/11/2026).
+     * O defeito visto pela Revisão: legenda baixada por "Buscar legenda na internet" com "Traduzir na TV" ligado sumia na
+     * volta ao filme, junto com o atraso. A tradução tinha conferido "parar" antes da última fala do 1º bloco e, logo
+     * depois que a pessoa escolheu a legenda, gravou a tradução parcial por cima dela e marcou "pela metade"; ao reabrir,
+     * o player apaga a tradução pela metade, ou seja, a legenda escolhida. Devolve false quando não gravou.
+     */
+    fun gravarSeSegue(parar: AtomicBoolean, gravar: () -> Unit): Boolean = synchronized(LegendaBaixar.TRAVA) {
+        if (parar.get()) false else { gravar(); true }
+    }
+
     private fun chaveOrigem(chave: String) = "$chave~${TraducaoLegenda.ORIGEM}"
 
     /** A legenda em inglês: a guardada de antes ou uma nova do OpenSubtitles (a feita para este arquivo primeiro). */
@@ -75,14 +86,21 @@ object LegendaTraduzida {
                 return true
             }
             if (!lote(primeiro)) return@runCatching
-            marcar(ctx, chave, parcial = true)
-            aoPrimeiro(LegendaBaixar.gravarTraduzida(ctx, chave, TraducaoLegenda.escrever(TraducaoLegenda.parcial(falas, feitas))))
+            var primeiroArq: File? = null
+            if (!gravarSeSegue(parar) {
+                    marcar(ctx, chave, parcial = true)
+                    primeiroArq = LegendaBaixar.gravarTraduzida(ctx, chave, TraducaoLegenda.escrever(TraducaoLegenda.parcial(falas, feitas)))
+                }) return@runCatching
+            primeiroArq?.let(aoPrimeiro)
             Log.i(TAG, "primeiro bloco: ${primeiro.size} falas em ${System.currentTimeMillis() - t0} ms")
             if (!lote(resto)) return@runCatching
-            val f = LegendaBaixar.gravarTraduzida(ctx, chave, TraducaoLegenda.escrever(TraducaoLegenda.parcial(falas, feitas)))
-            marcar(ctx, chave, parcial = false)
+            var f: File? = null
+            if (!gravarSeSegue(parar) {
+                    f = LegendaBaixar.gravarTraduzida(ctx, chave, TraducaoLegenda.escrever(TraducaoLegenda.parcial(falas, feitas)))
+                    marcar(ctx, chave, parcial = false)
+                }) return@runCatching
             Log.i(TAG, "${falas.size} falas em ${System.currentTimeMillis() - t0} ms")
-            aoFim(f)
+            aoFim(f ?: return@runCatching)
         }
     }
 }

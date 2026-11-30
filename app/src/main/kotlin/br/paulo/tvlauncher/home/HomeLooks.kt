@@ -19,13 +19,13 @@ import br.paulo.tvlauncher.settings.FocusStyle
  */
 object HomeLooks {
     enum class Look(val valores: Map<String, Int>) {
-        /** O de fábrica: Vale, cards em vidro escuro com brilho da cor, cena no ícone do mundo. */
+        /** O de fábrica: Vale, cards em vidro escuro com o ícone na cor dele (pele das Fileiras, 28/11/2026), cena no ícone do mundo. */
         SOFALY(mapOf(
             StripBackground.KEY to StripBackground.Choice.VALE.ordinal,
             StripHome.KEY_FORMAT to StripHome.Format.WIDE.ordinal, StripHome.KEY_SIZE to StripHome.Size.SMALL.ordinal,
             StripHome.KEY_GAP to StripHome.Gap.WIDE.ordinal, StripHome.KEY_CORNERS to StripHome.Corners.ROUND.ordinal,
             StripHome.KEY_GLASS to 0, StripHome.KEY_NAME to 0,
-            StripHome.KEY_OWN to StripHome.Own.DARK.ordinal, StripHome.KEY_MOOD to StripHome.Mood.GLOW.ordinal,
+            StripHome.KEY_OWN to StripHome.Own.DARK.ordinal, StripHome.KEY_MOOD to StripHome.Mood.COLOR.ordinal,
             StripHome.KEY_WORLD_ANIM to StripHome.WorldAnim.SCENE.ordinal, FocusStyle.KEY to FocusStyle.RING.ordinal)),
         /** Noite: céu escuro, cards de vidro sobre uma placa, cor própria nos ícones, luz calma no mundo. */
         NIGHT(mapOf(

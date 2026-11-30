@@ -29,4 +29,8 @@
     <string name="sh_fundo_home">Samma som startskärmen</string>
     <string name="sh_fundo_fotos">Foton och videor som växlar</string>
     <string name="sh_fundo_arquivo">En fil bara för skärmsläckaren</string>
+    <string name="sh_modo">När tv:n står på startskärmen</string>
+    <string name="sh_modo_det">När ingen använder fjärrkontrollen blir startskärmen sakta mörkare tills den är riktigt mörk. Eller så startar skärmsläckaren.</string>
+    <string name="sh_modo_escurecer">Startskärmen mörknar</string>
+    <string name="sh_modo_descanso">Skärmsläckare</string>
 </resources>
