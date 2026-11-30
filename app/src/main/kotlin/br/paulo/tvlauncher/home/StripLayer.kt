@@ -73,7 +73,8 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         const val SO_OUTROS = 0.72f        // "só o escolhido": tamanho dos outros
         const val NOME_FORA_SOBRA = 28f    // o nome embaixo do redondo pode passar um pouco da largura do círculo
         const val FOCO_BORDA = 2f          // borda creme do foco (dp), no lugar do anel laranja
-        const val TRILHO_ALFA = 64           // trilho da barra de progresso: creme a 25%
+        const val TRILHO_ALFA = 110          // trilho da barra de progresso: cinza claro a 43% (lê no card escuro e no branco)
+        const val PROGRESSO_RECUO = 8f       // a barra fica DENTRO do card, longe da borda creme do foco (dp)
         const val PROGRESSO_A = 4f         // barra de progresso dentro do pé do card (dp); era 3, sumia a 3 m (Sala, 30/11/2026)
         const val SELO = 6f                // ponto da etiqueta de novidade (dp)
         const val ETIQUETA_SP = 10f        // palavra da etiqueta de novidade
@@ -732,12 +733,19 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             // (Paulo, 28/11/2026: "a barra vai para de baixo do card, fica menos poluído"; a porcentagem fica no texto).
             // 30/11/2026 (Paulo: "pode por, mas a barra tem que ser real"): trilho claro com o total embaixo da parte vista,
             // para 8% ler como 8% a 3 m (só o fio laranja curto sumia). Todo card com progresso de verdade tem a mesma barra.
+            // Sala v480801: colada no pé, no card em foco ela se fundia com a borda creme e o trilho sumia. Agora é uma pílula
+            // recuada dentro do card (como a do Google TV e da Netflix), igual com e sem foco.
             if (item.progresso != null) {
-                val pista = FrameLayout(context).apply { setBackgroundColor(Estilo.alfa(Estilo.TEXTO, TRILHO_ALFA)) }
+                val larg = o.cardW - 2 * PROGRESSO_RECUO
+                val pista = FrameLayout(context).apply {
+                    background = Estilo.fundo(context, Estilo.alfa(DesignTokens.TEXT_SECONDARY, TRILHO_ALFA), (PROGRESSO_A / 2).toInt())
+                    clipToOutline = true
+                }
                 val cheio = View(context).apply { setBackgroundColor(Estilo.ACENTO); pivotX = 0f; scaleX = fracaoDaBarra(item.progresso) ?: 0f }
-                pista.addView(cheio, LayoutParams(dpi(o.cardW), LayoutParams.MATCH_PARENT))
+                pista.addView(cheio, LayoutParams(dpi(larg), LayoutParams.MATCH_PARENT))
                 pista.visibility = if (fracaoDaBarra(item.progresso) == null) View.GONE else View.VISIBLE
-                raiz.addView(pista, LayoutParams(dpi(o.cardW), dpi(PROGRESSO_A), Gravity.BOTTOM or Gravity.START))
+                raiz.addView(pista, LayoutParams(dpi(larg), dpi(PROGRESSO_A), Gravity.BOTTOM or Gravity.START).apply {
+                    marginStart = dpi(PROGRESSO_RECUO); bottomMargin = dpi(PROGRESSO_RECUO) })
                 barras[item.id] = cheio
             }
             // Novidade agora: etiqueta de vidro no canto com a palavra (AO VIVO, GRAVANDO, TOCANDO...), ponto da marca antes
