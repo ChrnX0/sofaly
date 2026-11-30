@@ -73,7 +73,7 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
         super.onAttachedToWindow()
         trocaMin().takeIf { it > 0 }?.let { postDelayed(trocar, it * 60_000L) }
     }
-    override fun onDetachedFromWindow() { removeCallbacks(trocar); super.onDetachedFromWindow() }
+    override fun onDetachedFromWindow() { removeCallbacks(trocar); pronta = null; prontaDe = null; super.onDetachedFromWindow() }
     private val veu = Paint()
     private val origem = Rect()
     private val destino = RectF()
@@ -152,11 +152,49 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
         c.drawBitmap(img, origem, destino, p)
     }
 
-    private companion object { const val TROCA_MS = 600L }
+    private companion object { const val TROCA_MS = 600L; const val MAX_REFEITAS = 4 }
 
     private fun noite(alfa: Int) = (alfa shl 24) or (DesignTokens.NIGHT and 0xFFFFFF)
 
+    /**
+     * Imagem pronta (30/11/2026, otimização geral): a HOME parada pintava foto + 2 véus de tela cheia a cada quadro
+     * (~10-14 ms de placa de vídeo na Sala, mediana 19-23 ms por quadro andando na barra). Agora foto e véus são pintados
+     * UMA vez numa imagem do tamanho do recorte da foto (1600x900 na TV) e cada quadro só desenha essa imagem esticada,
+     * como já se fazia com a foto. Só no modo recorte (o padrão); a troca com esmaecer e os outros modos desenham direto.
+     * Mesmo jeito do GlassDrawable (#737).
+     */
+    private var pronta: Bitmap? = null
+    private var prontaDe: Bitmap? = null
+    private var refeitas = 0
+    private val destinoPronta = RectF()
+
     override fun onDraw(c: Canvas) {
+        val img = foto
+        val b = if (img != null && anterior == null && modo == RowsHome.BgMode.CROP) prontaPara(img) else null
+        if (b == null) { desenharDireto(c); return }
+        destinoPronta.set(0f, 0f, width.toFloat(), height.toFloat())
+        c.drawBitmap(b, null, destinoPronta, pinta)
+    }
+
+    /** A imagem pronta da foto [img] no tamanho atual; null = desenhar direto (tamanho mudando sem parar). */
+    private fun prontaPara(img: Bitmap): Bitmap? {
+        if (width <= 0 || height <= 0) return null
+        val escala = maxOf(width.toFloat() / img.width, height.toFloat() / img.height)
+        val pw = (width / escala).toInt().coerceIn(1, img.width); val ph = (height / escala).toInt().coerceIn(1, img.height)
+        val atual = pronta
+        if (atual != null && prontaDe === img && atual.width == pw && atual.height == ph && !atual.isRecycled) return atual
+        if (prontaDe === img && atual != null) refeitas++ else refeitas = 0
+        if (refeitas > MAX_REFEITAS) return null
+        val b = runCatching { Images.create("home/StripBackground", pw, ph, Bitmap.Config.ARGB_8888) }.getOrNull() ?: return null
+        val cc = Canvas(b)
+        cc.scale(pw / width.toFloat(), ph / height.toFloat())
+        desenharDireto(cc)
+        pronta = b; prontaDe = img
+        return b
+    }
+
+    /** O desenho de sempre (foto, véu dinâmico e véus de leitura), direto no [c]. A imagem pronta é feita com ele. */
+    internal fun desenharDireto(c: Canvas) {
         val w = width.toFloat(); val h = height.toFloat()
         c.drawColor(DesignTokens.NIGHT)
         val img = foto ?: return
