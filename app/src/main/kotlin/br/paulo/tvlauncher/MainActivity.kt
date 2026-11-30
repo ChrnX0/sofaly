@@ -203,6 +203,14 @@ class MainActivity : Activity() {
     internal lateinit var txtTemp: TextView
     internal lateinit var txtChuva: TextView   // a linha informativa embaixo da temperatura: chuva prevista ou a condicao de agora
     internal lateinit var linhaChuva: LinearLayout
+    // Chance de chuva curta na linha do clima (Paulo, 30/11/2026: "trocar o Chuva por um ícone de guarda-chuva e a
+    // porcentagem"): guarda-chuva + "61%". A frase inteira ("Chuva 61% em 3 h") segue em txtChuva, escondida, e é o que a
+    // Ilha mostra com o foco no clima (detalheDoFoco) e o que as outras cópias da linha leem.
+    private lateinit var iconeChance: ImageView
+    private lateinit var txtChance: TextView
+    /** Asas da barra única: a linha do clima só aparece na forma curta (guarda-chuva + %); a frase fica para a Ilha. */
+    internal var chuvaSoCurta = false
+    internal var ultimaChance = -1   // a última chance passada a mostrarChance
     internal lateinit var txtMax: TextView   // "↑ 32°" ao lado da temperatura
     internal lateinit var txtMin: TextView   // "↓ 18°"
     private lateinit var iconeEclipse: IconeEclipse   // sol parcialmente coberto pela lua, desenhado em codigo
@@ -834,10 +842,17 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_VERTICAL
             addView(texto(Estilo.Leitura.DICA, textoClaro).apply { text = " · "; includeFontPadding = false })
             addView(txtChuva)
+            iconeChance = ImageView(this@MainActivity).apply {
+                setImageDrawable(IconeLinha(IconeLinha.Tipo.CHUVA, corDada = IconeLinha.corDoTema(IconeLinha.Tipo.CHUVA, textoClaro)))
+                visibility = View.GONE
+            }
+            addView(iconeChance, LinearLayout.LayoutParams(dp(18), dp(18)).apply { marginEnd = dp(4) })
+            txtChance = texto(Estilo.Leitura.DICA, textoClaro).apply { includeFontPadding = false; visibility = View.GONE }
+            addView(txtChance)
             // Sem texto de chuva, o " · " ficava solto ("… ·" na pílula do clima; crítica de design 19/11/2026).
             visibility = View.GONE
         }
-        txtChuva.addTextChangedListener(espelho { linhaChuva.visibility = if (txtChuva.text.isNullOrBlank()) View.GONE else View.VISIBLE })
+        txtChuva.addTextChangedListener(espelho { if (!chuvaSoCurta) linhaChuva.visibility = if (txtChuva.text.isNullOrBlank()) View.GONE else View.VISIBLE })
         val blocoClima = pilula(vidro = false).apply {
             addView(caixaIcone, LinearLayout.LayoutParams(dp(20), dp(20)).apply { marginEnd = dp(6) })
             addView(txtTemp)
@@ -2960,12 +2975,14 @@ class MainActivity : Activity() {
                             putInt("amanha_max", aMax).putInt("amanha_min", aMin).putInt("amanha_codigo", aCod).putInt("amanha_chuva", aChuva) } }
                         .putFloat("lat", r.ponto.lat.toFloat()).putFloat("lon", r.ponto.lon.toFloat())
                         .putInt("max", r.max).putInt("min", r.min).putString("linha", r.linha)
+                        .putInt("chance", if (r.chovendo) -1 else r.picoChuva)   // a chance curta da linha (mostrarChance)
                         .putString("horas", r.horas)   // próximas horas: o céu da noite confere se estará limpo
                         .putString("idioma", idiomaAtual())   // a linha é texto pronto nesse idioma
                         .putLong("em", System.currentTimeMillis()).apply()
                     txtMax.text = "↑ ${r.max}°"
                     txtMin.text = "↓ ${r.min}°"
                     txtChuva.text = r.linha
+                    mostrarChance(if (r.chovendo) -1 else r.picoChuva)
                     atualizarEclipse()   // escolhe o icone: o do clima ou, num eclipse real, o sol coberto
                 }
             } catch (e: Exception) {
@@ -3004,7 +3021,22 @@ class MainActivity : Activity() {
         txtMin.text = "↓ ${c.getInt("min", temp)}°"
         // Linha salva em outro idioma (a pessoa trocou): não mostra texto no idioma errado; a busca já vem.
         txtChuva.text = if (c.getString("idioma", null) == idiomaAtual()) c.getString("linha", "") else ""
+        mostrarChance(if (txtChuva.text.isNullOrBlank()) -1 else c.getInt("chance", -1))
         atualizarEclipse()
+    }
+
+    /**
+     * Linha do clima com chuva prevista: guarda-chuva + a chance ("61%", ou a palavra, conforme RainChance) no lugar da
+     * frase. [pct] <= 0 (sem chuva anunciada, ou chovendo agora): volta a frase (condição do céu ou "Chovendo agora").
+     */
+    internal fun mostrarChance(pct: Int) {
+        ultimaChance = pct
+        val curta = pct > 0
+        txtChance.text = if (curta) br.paulo.tvlauncher.weather.RainChance.texto(this, pct) else ""
+        txtChance.visibility = if (curta) View.VISIBLE else View.GONE
+        iconeChance.visibility = txtChance.visibility
+        txtChuva.visibility = if (curta || chuvaSoCurta) View.GONE else View.VISIBLE
+        if (chuvaSoCurta) linhaChuva.visibility = txtChance.visibility
     }
 
     /** Idioma em que as strings desta Activity saem (o do app, ou o do sistema). */
