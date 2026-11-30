@@ -150,8 +150,8 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
     // largura da tela só dela: a troca de tamanho anima nessa faixa (cresce/encolhe para os dois lados igual, como a
     // Dynamic Island) sem animar mais nada da HOME.
     val palco = FrameLayout(this).apply { clipChildren = false; clipToPadding = false; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }
-    palco.addView(pilula, if (canto) FrameLayout.LayoutParams(WRAP, dp(42), Gravity.END).apply { marginEnd = dp(Grade.MARGEM) }
-        else FrameLayout.LayoutParams(WRAP, dp(40), Gravity.CENTER_HORIZONTAL))
+    // Barra única (Paulo, 30/11/2026, "Asas"): a ilha mora no CENTRO; quando o foco sobe, as asas saem de trás dela.
+    palco.addView(pilula, FrameLayout.LayoutParams(WRAP, dp(if (canto) 42 else 40), Gravity.CENTER_HORIZONTAL))
     raiz.addView(palco, FrameLayout.LayoutParams(MATCH, dp(42), Gravity.TOP).apply {
         topMargin = dp(TOPO_PALCO + (ALTURA_TOPO - 40) / 2)
     })
@@ -163,9 +163,8 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
         alpha = 0f
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO   // a pílula já lê a fila inteira
     }
-    raiz.addView(dica, FrameLayout.LayoutParams(WRAP, WRAP, Gravity.TOP or (if (canto) Gravity.END else Gravity.CENTER_HORIZONTAL)).apply {
+    raiz.addView(dica, FrameLayout.LayoutParams(WRAP, WRAP, Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply {
         topMargin = dp(TOPO_PALCO + (ALTURA_TOPO - 40) / 2 + 46)
-        if (canto) marginEnd = dp(Grade.MARGEM)
     })
     ilhaDica = dica
     ilhaPilula = pilula; ilhaExtra = extra; ilhaIcone = icone; ilhaBarras = barras; ilhaTexto = txt; ilhaTemp = temp
@@ -173,6 +172,7 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
     // As pílulas da barra mudam por todo lado (timer a cada segundo, rádio, rede): a Ilha lê o estado delas a cada
     // arrumação da tela. Barato: monta um Estado pequeno e só mexe na pílula quando o evento muda.
     topo.viewTreeObserver.addOnGlobalLayoutListener { atualizarIlha() }
+    if (canto) montarAsas(topo, pilula)
     atualizarIlha()
     ui.post(tarefaIlhaTique)
     cruz?.categoriaAtual()?.let { mundoNaIlha(it) }
@@ -180,6 +180,43 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
 
 /** A Ilha mora no alto à direita, junto com Wi-Fi, engrenagem e hora (barra única; 28/11/2026). */
 internal fun MainActivity.ilhaNoCanto(): Boolean = cruz?.faixa == true && cruz?.fileiras != true
+
+/**
+ * Ilha com asas (barra única; Paulo escolheu a opção C em 30/11/2026, maquete https://claude.ai/artifact/TZSgB9oBjxPUPZ68iQc5mB).
+ * A ilha fica no centro e não sai dali. A faixa de cima vira duas asas, cada uma numa caixa cheia sem contorno (a das
+ * Configurações): à esquerda perfil, busca, voz e clima; à direita câmbio e data. A hora sai da asa (a ilha já mostra).
+ * Ao abrir e fechar, as asas deslizam de trás da ilha para os lados ([asaDeslize]).
+ */
+private fun MainActivity.montarAsas(topo: ViewGroup, pilula: View) {
+    val esquerda = topo.getChildAt(1) as? ViewGroup ?: return
+    val direita = topo.getChildAt(2) as? LinearLayout ?: return
+    // As cápsulas de dentro perdem o fundo próprio: a asa inteira é uma caixa só.
+    for (i in 0 until esquerda.childCount) esquerda.getChildAt(i).background = null
+    esquerda.background = Estilo.caixa(this, ALTURA_TOPO / 2)
+    esquerda.setPaddingRelative(dp(6), 0, dp(6), 0)
+    // A hora já está na ilha: a asa da direita fica com a cotação (que sai da cápsula do clima) e a data.
+    direita.getChildAt(0)?.visibility = View.GONE
+    (pilulaCotacao.parent as? ViewGroup)?.removeView(pilulaCotacao)
+    direita.addView(pilulaCotacao, 0, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO - 16)))
+    direita.background = Estilo.caixa(this, ALTURA_TOPO / 2)
+    direita.setPaddingRelative(dp(6), 0, dp(10), 0)
+    (direita.layoutParams as? FrameLayout.LayoutParams)?.let { it.marginEnd = dp(Grade.MARGEM); it.height = dp(ALTURA_TOPO); direita.layoutParams = it }
+    // A ilha cresce e encolhe com o evento: a asa da esquerda refaz a conta do espaço que sobra até ela.
+    pilula.addOnLayoutChangeListener { _, l, _, r, _, ol, _, or_, _ -> if (r - l != or_ - ol) esquerda.requestLayout() }
+}
+
+/** Quanto [v] (uma peça da faixa de cima) desliza para o centro quando a faixa recolhe: as asas somem atrás da ilha. */
+internal fun MainActivity.asaDeslize(v: View): Float {
+    val topo = topoRaiz as? ViewGroup ?: return 0f
+    return when (topo.indexOfChild(v)) {
+        0, 1 -> dp(ASA_DESLIZE).toFloat()
+        2 -> -dp(ASA_DESLIZE).toFloat()
+        else -> 0f
+    }
+}
+
+/** Deslize das asas (dp): curto, para ler como "sair de trás da ilha" sem atravessar a tela. */
+private const val ASA_DESLIZE = 80
 
 /** Vidro da pílula do canto: o grafite translúcido da pílula das Fileiras. */
 private const val ILHA_VIDRO = 0x8C282828.toInt()
