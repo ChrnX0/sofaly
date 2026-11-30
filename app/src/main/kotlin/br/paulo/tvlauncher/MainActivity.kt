@@ -822,8 +822,11 @@ class MainActivity : Activity() {
         txtMin = texto(Estilo.Leitura.DICA, textoClaro).apply { visibility = View.GONE }
         txtChuva = texto(Estilo.Leitura.DICA, textoClaro).apply {
             includeFontPadding = false
-            maxLines = 1
+            // Uma linha de verdade: só com maxLines o Android quebrava na palavra e cortava sem "…" ("Chuva" sozinho na
+            // asa da barra única, Sala 30/11/2026). Com o foco no clima o texto rola (marquee) e se lê inteiro.
+            isSingleLine = true
             ellipsize = TextUtils.TruncateAt.END
+            marqueeRepeatLimit = -1
             maxWidth = dp(320)   // 200 cortava "Poucas nuvens - Chuva 51% em 3 h" (Sala, 07/11); encolhe se faltar espaço (abaixo)
         }
         linhaChuva = LinearLayout(this).apply {
@@ -840,6 +843,13 @@ class MainActivity : Activity() {
             addView(txtTemp)
             addView(linhaChuva)
             setOnClickListener { abrirPrevisao() }
+            viewTreeObserver.addOnGlobalFocusChangeListener { _, _ ->
+                val foco = hasFocus()
+                if (txtChuva.isSelected != foco) {
+                    txtChuva.ellipsize = if (foco) TextUtils.TruncateAt.MARQUEE else TextUtils.TruncateAt.END
+                    txtChuva.isSelected = foco
+                }
+            }
         }
 
         // Pílula do despertador: o próximo toque ("⏰ amanhã 6:30"). Some se não houver alarme (ver atualizarPilulaAlarme).
@@ -977,7 +987,8 @@ class MainActivity : Activity() {
                 // com o clima no mínimo cabe, a barra deixa de mostrar um cartão por vez: primeiro os que a Ilha também
                 // mostra (contagem, lembrete), por último a cotação, que só existe aqui (visto na Sala 19/11: com
                 // despertador + feriado a cotação sumia). Cortado só daqui: a Ilha continua vendo o texto.
-                if (livre < dp(80)) listOf(pilulaContagem, pilulaLembreteCasa, pilulaCotacao)
+                // Na barra única a cotação mora na asa da direita (HomeIsland.montarAsas): falta de espaço aqui não a corta.
+                if (livre < dp(80)) listOfNotNull(pilulaContagem, pilulaLembreteCasa, pilulaCotacao.takeUnless { ilhaNoCanto() })
                     .firstOrNull { it.visibility == View.VISIBLE }
                     ?.let { p -> p.post { if (p.hasFocus()) focoPadrao(); cortadas += p; p.visibility = View.GONE } }
             }
@@ -1249,8 +1260,9 @@ class MainActivity : Activity() {
     /** Anel ao redor da foto: quase invisível normalmente, branco quando o botão está focado. */
     private fun anel(focado: Boolean): GradientDrawable = GradientDrawable().apply {
         shape = GradientDrawable.OVAL
+        // Foco do sistema (26/11/2026): borda creme cheia de ANEL_DP. A branca a 85% quase sumia sobre a foto (Sala 30/11).
         setColor(Color.TRANSPARENT)
-        setStroke(dp(3), if (focado) 0xD9FFFFFF.toInt() else 0x33FFFFFF)
+        if (focado) setStroke(dp(Estilo.ANEL_DP), Estilo.TEXTO) else setStroke(dp(3), 0x33FFFFFF)
     }
 
     // ---------------------------------------------------------------- apps, pilhas e ocultos
