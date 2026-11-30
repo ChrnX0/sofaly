@@ -201,8 +201,8 @@ class MainActivity : Activity() {
     private lateinit var txtIcone: TextView   // so para o texto de reserva
     private lateinit var imgIcone: ImageView   // o icone do clima (imagem de assets/clima/)
     internal lateinit var txtTemp: TextView
-    private lateinit var txtChuva: TextView   // a linha informativa embaixo da temperatura: chuva prevista ou a condicao de agora
-    private lateinit var linhaChuva: LinearLayout
+    internal lateinit var txtChuva: TextView   // a linha informativa embaixo da temperatura: chuva prevista ou a condicao de agora
+    internal lateinit var linhaChuva: LinearLayout
     private lateinit var txtMax: TextView   // "↑ 32°" ao lado da temperatura
     private lateinit var txtMin: TextView   // "↓ 18°"
     private lateinit var iconeEclipse: IconeEclipse   // sol parcialmente coberto pela lua, desenhado em codigo
@@ -1552,7 +1552,7 @@ class MainActivity : Activity() {
     internal lateinit var txtJogo: TextView
     // Cartões próprios da tela inicial (HomeCards, 18/11/2026)
     internal lateinit var pilulaCotacao: LinearLayout
-    private lateinit var txtCotacao: TextView
+    internal lateinit var txtCotacao: TextView
     internal lateinit var pilulaLembreteCasa: LinearLayout
     internal lateinit var txtLembreteCasa: TextView
     internal lateinit var pilulaContagem: LinearLayout
@@ -2444,6 +2444,10 @@ class MainActivity : Activity() {
     internal var ilhaFila: List<BarraIlha.Evento> = emptyList()
     internal var ilhaPasso = 0
     internal var ilhaPontoView: View? = null
+    // Ilha com as asas só de ícones (barra única, 30/11/2026): o grupo do evento e o detalhe do item em foco.
+    internal var ilhaEventoGrupo: View? = null
+    internal var ilhaFocoFio: View? = null
+    internal var ilhaFocoTexto: TextView? = null
     internal var ilhaTrilho: LinearLayout? = null
     internal var ilhaContador: TextView? = null
     internal var ilhaHora: TextView? = null
