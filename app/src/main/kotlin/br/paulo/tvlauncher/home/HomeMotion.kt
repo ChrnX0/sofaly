@@ -210,11 +210,15 @@ internal fun MainActivity.atualizarCruz() {
     val porDestino = porPacote.keys.groupBy { CategoriaApps.destino(it, this@atualizarCruz.categoria(it), false, escolhasCat[it], catsFicha?.get(it)) }
     val frequencia = frequenciaApps()
     val fixados = fixadosCruz()
+    // Barra de progresso real nos apps (Paulo, 30/11/2026: "todos os outros apps também"): onde o app parou, pela sessão
+    // de mídia que ele publica (MidiaRecente: YouTube, Netflix, Spotify...). App que não diz a posição fica sem barra.
+    fun progressoDoApp(pacote: String): Float? = midiaCruz.firstOrNull { it.registro.pacote == pacote }?.let { MidiaRecente.progresso(it.registro) }
     fun appsDe(k: CruzLogica.Categoria): List<HomeCruz.Item> =
         arrumar(k, CruzLogica.ordenarApps(porDestino[k].orEmpty(), ultimoUso, frequencia, fixados),
             porDestino[k].orEmpty().associateWith { nomeApp(it, porPacote.getValue(it).nome) }, fixados).map { id -> porPacote.getValue(id).let { app ->
             val nome = nomeApp(id, app.nome)
-            HomeCruz.Item("app:$id", nome, linhasApp(id, nome), icApp(app), { abrir(id) }, opcoes = { menuAppCruz(id) })
+            HomeCruz.Item("app:$id", nome, linhasApp(id, nome), icApp(app), { abrir(id) }, opcoes = { menuAppCruz(id) },
+                progresso = progressoDoApp(id))
         } }
 
     // Continuar (18/11/2026, pedido do dono): o canal de TV primeiro (a TV da casa); depois, do mais recente para o mais
@@ -341,12 +345,14 @@ internal fun MainActivity.atualizarCruz() {
             precisa ?: fichaSerie?.let { f -> CruzLogica.linhas(f.titulo, CruzLogica.juntar(epLegivel(f.episodio), faltaSerie(f)), metaFicha(f, serie = true), f.genero) }
                 ?: getString(R.string.home_destaque_series),
             icCruz("series", IconeCruz.Tipo.SERIES), { abrirCatalogo(SeriesActivity::class.java) },
+            progresso = fichaSerie?.takeIf { precisa == null }?.let { visto(it, serie = true) },
             situacao = fichaSerie?.takeIf { precisa == null }?.let { f ->
                 situacaoParou(epLegivel(f.episodio), visto(f, serie = true), faltaSerie(f), CruzLogica.juntar(epLegivel(f.episodio), faltaSerie(f)), "series") })
         assistir += HomeCruz.Item("filmes", getString(R.string.home_card_filmes),
             precisa ?: fichaFilme?.let { f -> CruzLogica.linhas(f.titulo, metaFicha(f, serie = false), f.genero, faltaFilme(f)) }
                 ?: getString(R.string.home_destaque_filmes),
             icCruz("filmes", IconeCruz.Tipo.FILMES), { abrirCatalogo(FilmesActivity::class.java) },
+            progresso = fichaFilme?.takeIf { precisa == null }?.let { visto(it, serie = false) },
             situacao = fichaFilme?.takeIf { precisa == null }?.let { f -> situacaoParou(null, visto(f, serie = false), faltaFilme(f), faltaFilme(f), "filmes") })
     }
     val pendrives = pendrivesCruz()
@@ -399,7 +405,7 @@ internal fun MainActivity.atualizarCruz() {
             val nome = nomeApp(p, app.nome)
             jogos += HomeCruz.Item("app:$p", nome,
                 CruzLogica.linhas(subApp(p, nome), quando(ultimoUso[p])?.let { getString(R.string.cruz_jogado, it) }),
-                icApp(app), { abrir(p) }, opcoes = { menuAppCruz(p) })
+                icApp(app), { abrir(p) }, opcoes = { menuAppCruz(p) }, progresso = progressoDoApp(p))
         }
         jogos += itensDePlugin(PluginCartao.Mundo.PLAY)
         categoria(CruzLogica.Categoria.JOGAR, R.string.cruz_jogar, IconeCruz.Tipo.JOGAR, comContinuar(CruzLogica.Categoria.JOGAR, jogos))
@@ -416,7 +422,8 @@ internal fun MainActivity.atualizarCruz() {
             icCruz(id, IconeCruz.Tipo.TODOS_APPS), { abrirTodos() })
         else porPacote.getValue(id).let { app ->
             val nome = nomeApp(id, app.nome)
-            HomeCruz.Item("app:$id", nome, linhasApp(id, nome), icApp(app), { abrir(id) }, opcoes = { menuAppCruz(id) })
+            HomeCruz.Item("app:$id", nome, linhasApp(id, nome), icApp(app), { abrir(id) }, opcoes = { menuAppCruz(id) },
+                progresso = progressoDoApp(id))
         }
     }
     // Pastas mostradas na tela inicial (AppFolders, 22/11/2026): entram antes de "Todos os apps" e abrem a tela já nelas.

@@ -27,7 +27,14 @@ class AppsEmDiscoTest {
         assertNull(AppsEmDisco.lerIndice(t, 474999, 1.5f))  // outra tela: ícone do tamanho errado
         assertNull(AppsEmDisco.lerIndice("{", 474999, 2f))
         assertNull(AppsEmDisco.lerIndice(null, 474999, 2f))
-        assertNull(AppsEmDisco.lerIndice(t.replace("\"formato\":1", "\"formato\":99"), 474999, 2f))
+        assertNull(AppsEmDisco.lerIndice(t.replace("\"formato\":${AppsEmDisco.FORMATO}", "\"formato\":99"), 474999, 2f))
+    }
+
+    @Test fun cruzEArquivoPorPacote() {
+        val t = AppsEmDisco.indice(regs, "BANNER", 474999, 2f, setOf("com.netflix.ninja"))
+        assertEquals(setOf("com.netflix.ninja"), AppsEmDisco.lerIndice(t, 474999, 2f)!!.comCruz)
+        assertEquals("com.netflix.ninja.i.png", AppsEmDisco.arquivo("com.netflix.ninja", false))
+        assertEquals("entrada_hdmi1.c.png", AppsEmDisco.arquivo("entrada:hdmi1", true))
     }
 
     @Test fun soGravaQuandoMuda() {
