@@ -26,6 +26,7 @@ import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.Agenda
 import br.paulo.tvlauncher.alarm.Despertador
 import br.paulo.tvlauncher.home.MovimentoAdaptativo
+import br.paulo.tvlauncher.image.BakedGradient
 import br.paulo.tvlauncher.home.FundoMeu
 import br.paulo.tvlauncher.home.criarFundo
 import br.paulo.tvlauncher.observer.SofyDrawable
@@ -187,7 +188,8 @@ class SleepingHome(private val ctx: Context) {
         }, FrameLayout.LayoutParams(-1, -1))
         // Véu: só luz, não caixa. Escurece um pouco em cima e embaixo, onde mora o texto, para ler em qualquer fundo.
         raiz.addView(View(ctx).apply {
-            background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0x73000000, 0x1A000000, 0x1A000000, 0x8C000000.toInt()))
+            // Fita pronta e esticada (BakedGradient): o descanso fica horas na tela; degradê calculado a cada quadro pesava.
+            background = BakedGradient.of("screensaver/SleepingHome", ctx.resources, GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0x73000000, 0x1A000000, 0x1A000000, 0x8C000000.toInt()))
         }, FrameLayout.LayoutParams(-1, -1))
 
         val coluna = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL; setPaddingRelative(dp(48), dp(30), dp(48), dp(22)) }
