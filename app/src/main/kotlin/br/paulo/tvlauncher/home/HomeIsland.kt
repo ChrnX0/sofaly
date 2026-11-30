@@ -306,8 +306,9 @@ internal fun MainActivity.detalheDoFoco(v: View): String {
     if (dentro(txtTemp)) return txtChuva.text?.toString()?.takeIf { it.isNotBlank() }
         ?: listOf(txtMax.text, txtMin.text).map { it?.toString().orEmpty() }.filter { it.any(Char::isDigit) }.joinToString("   ")
             .ifEmpty { txtTemp.text.toString() }
+    // Dia da semana curto ("Seg., 30 de novembro"; Paulo 30/11/2026): por extenso não cabia parado no vão entre as asas.
     if (v.getTag(R.id.tag_asa_data) == true) return android.text.format.DateFormat.format(
-        android.text.format.DateFormat.getBestDateTimePattern(resources.configuration.locales[0], "EEEEMMMMd"), System.currentTimeMillis()).toString()
+        android.text.format.DateFormat.getBestDateTimePattern(resources.configuration.locales[0], "EEEMMMMd"), System.currentTimeMillis()).toString()
             .replaceFirstChar { it.titlecase(resources.configuration.locales[0]) }
     if (dentro(txtCotacao)) return txtCotacao.text.toString()
     val textos = mutableListOf<String>()
