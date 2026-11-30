@@ -447,6 +447,7 @@ class MainActivity : Activity() {
         desligarPrevia()   // na frente de novo: o onResume abaixo já confere a aparência
         homeNaFrente = true
         dimmer.resume()   // a home que vai escurecendo no lugar do descanso (28/11/2026)
+        ui.removeCallbacks(tarefaProgresso); ui.postDelayed(tarefaProgresso, PROGRESSO_MS)
         // A HOME foi recriada (pouca memória) e o pedido de PIN de um app travado veio no Intent do onCreate.
         br.paulo.tvlauncher.home.TravaCartaoTv.doIntent(intent)?.let { abrir(it) }
         // "Abrir ao ligar" (menu do card, bloco 4 do clone): na 1ª HOME depois de a TV ligar do zero, abre o app escolhido.
@@ -635,7 +636,7 @@ class MainActivity : Activity() {
         dimmer.pause()
         br.paulo.tvlauncher.home.PluginWidgetsTv.parar()
         SonsCruz.naFrente = false
-        ui.removeCallbacks(tarefaIlhaTique); ui.removeCallbacks(tarefaIlhaGira)
+        ui.removeCallbacks(tarefaIlhaTique); ui.removeCallbacks(tarefaIlhaGira); ui.removeCallbacks(tarefaProgresso)
         CasaHA.aoTocarCampainha = null
         ModoSeguro.aoPausarHome()
         ui.removeCallbacks(tarefaAmbiente); ui.removeCallbacks(tarefaQuemVe)
@@ -1284,6 +1285,8 @@ class MainActivity : Activity() {
 
     /** pacote -> (APK|activity, Item). Vive enquanto o processo da HOME viver (sobrevive à troca de tema). */
     companion object {
+        /** De quanto em quanto a barra de progresso da barra única anda (a TV ao vivo). */
+        const val PROGRESSO_MS = 60_000L
         /** Quanto tempo a câmera da campainha fica no fundo da tela inicial (fundoDaCampainha). */
         const val CAMPAINHA_FUNDO_MS = 120_000L
         @Volatile var homeFriaMedida = false   // placar (elevação 2.1): a HOME "fria" é medida uma vez por processo
@@ -2498,6 +2501,19 @@ class MainActivity : Activity() {
         }
     }
     /** A cada minuto: lembrete do guia, agenda de hoje e o trilho de estado (nada disso muda a arrumação da tela sozinho). */
+    /**
+     * A barra de progresso anda sozinha (Paulo, 30/11/2026: "a TV tem que ir carregando com o programa ao vivo"): com a
+     * barra única na frente, refaz os dados da cruz a cada minuto. Ids iguais = só atualiza no lugar (barra e textos).
+     */
+    private val tarefaProgresso = object : Runnable {
+        override fun run() {
+            ui.removeCallbacks(this)
+            if (!homeNaFrente || isDestroyed) return
+            if (br.paulo.tvlauncher.home.BottomBar.strip(this@MainActivity)) atualizarCruz()
+            ui.postDelayed(this, PROGRESSO_MS)
+        }
+    }
+
     internal val tarefaIlhaTique = object : Runnable {
         override fun run() {
             if (!homeNaFrente || ilhaPilula == null) return

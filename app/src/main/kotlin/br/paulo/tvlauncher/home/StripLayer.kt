@@ -73,7 +73,8 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         const val SO_OUTROS = 0.72f        // "só o escolhido": tamanho dos outros
         const val NOME_FORA_SOBRA = 28f    // o nome embaixo do redondo pode passar um pouco da largura do círculo
         const val FOCO_BORDA = 2f          // borda creme do foco (dp), no lugar do anel laranja
-        const val PROGRESSO_A = 3f         // barra de progresso dentro do pé do card (dp)
+        const val TRILHO_ALFA = 64           // trilho da barra de progresso: creme a 25%
+        const val PROGRESSO_A = 4f         // barra de progresso dentro do pé do card (dp); era 3, sumia a 3 m (Sala, 30/11/2026)
         const val SELO = 6f                // ponto da etiqueta de novidade (dp)
         const val ETIQUETA_SP = 10f        // palavra da etiqueta de novidade
         const val ETIQUETA_FUNDO = 0xCC141414.toInt()
@@ -497,7 +498,20 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     }
 
     /** O texto do mundo mudou (o que tem agora); a linha fica onde está. */
-    fun atualizarTexto(cats: List<HomeCruz.Categoria>, cat: Int) { cats.getOrNull(cat)?.let { escreverDesc(it) } }
+    fun atualizarTexto(cats: List<HomeCruz.Categoria>, cat: Int) {
+        val c = cats.getOrNull(cat) ?: return
+        escreverDesc(c)
+        // A barra anda no lugar, sem refazer o card (a TV ao vivo vai enchendo a cada minuto; Paulo, 30/11/2026).
+        for (item in c.itens) barras[item.id]?.let { b -> val p = fracaoDaBarra(item.progresso)
+            (b.parent as? View)?.visibility = if (p == null) View.GONE else View.VISIBLE
+            if (p != null && b.scaleX != p) b.scaleX = p }
+    }
+
+    /** O progresso que vira barra: entre 1% e 99,5% (fora disso não há "onde parou" para mostrar). */
+    private fun fracaoDaBarra(p: Float?): Float? = p?.takeIf { it > 0.01f && it < 0.995f }
+
+    /** id do item -> o preenchimento laranja da barra dele (o pai é o trilho), para a barra andar sem refazer o card. */
+    private val barras = HashMap<String, View>()
 
     // O card em foco: a descrição fala dele (Paulo, 24/11/2026: "o que aparece deveria ser relacionado a cada card").
     private var selDesc = 0
@@ -626,6 +640,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     private fun refazerCards(c: HomeCruz.Categoria, o: StripHome.Options) {
         for (k in cards) { (k.icone.drawable as? IconeCruz)?.animar(false); k.raiz.animate().cancel(); removeView(k.raiz); k.fora?.let { it.animate().cancel(); removeView(it) } }
         cards.clear()
+        barras.clear()
         val fmt = o.format
         for (item in c.itens) {
             val raiz = FrameLayout(context)
@@ -715,9 +730,15 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             raiz.addView(nomeFoco, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.MATCH_PARENT).apply { marginStart = dpi(o.cardW) })
             // Progresso (filme pela metade, programa no ar) DENTRO do pé do card, só a parte vista e na cor da marca
             // (Paulo, 28/11/2026: "a barra vai para de baixo do card, fica menos poluído"; a porcentagem fica no texto).
-            item.progresso?.takeIf { it > 0.01f && it < 0.995f }?.let { p ->
-                raiz.addView(View(context).apply { setBackgroundColor(Estilo.ACENTO); pivotX = 0f; scaleX = p },
-                    LayoutParams(dpi(o.cardW), dpi(PROGRESSO_A), Gravity.BOTTOM or Gravity.START))
+            // 30/11/2026 (Paulo: "pode por, mas a barra tem que ser real"): trilho claro com o total embaixo da parte vista,
+            // para 8% ler como 8% a 3 m (só o fio laranja curto sumia). Todo card com progresso de verdade tem a mesma barra.
+            if (item.progresso != null) {
+                val pista = FrameLayout(context).apply { setBackgroundColor(Estilo.alfa(Estilo.TEXTO, TRILHO_ALFA)) }
+                val cheio = View(context).apply { setBackgroundColor(Estilo.ACENTO); pivotX = 0f; scaleX = fracaoDaBarra(item.progresso) ?: 0f }
+                pista.addView(cheio, LayoutParams(dpi(o.cardW), LayoutParams.MATCH_PARENT))
+                pista.visibility = if (fracaoDaBarra(item.progresso) == null) View.GONE else View.VISIBLE
+                raiz.addView(pista, LayoutParams(dpi(o.cardW), dpi(PROGRESSO_A), Gravity.BOTTOM or Gravity.START))
+                barras[item.id] = cheio
             }
             // Novidade agora: etiqueta de vidro no canto com a palavra (AO VIVO, GRAVANDO, TOCANDO...), ponto da marca antes
             // (Paulo, 28/11/2026: "pontinho não é intuitivo", escolheu a etiqueta; refs. Tubi "New Episode", Insight Timer "LIVE").
