@@ -203,8 +203,8 @@ class MainActivity : Activity() {
     internal lateinit var txtTemp: TextView
     internal lateinit var txtChuva: TextView   // a linha informativa embaixo da temperatura: chuva prevista ou a condicao de agora
     internal lateinit var linhaChuva: LinearLayout
-    private lateinit var txtMax: TextView   // "↑ 32°" ao lado da temperatura
-    private lateinit var txtMin: TextView   // "↓ 18°"
+    internal lateinit var txtMax: TextView   // "↑ 32°" ao lado da temperatura
+    internal lateinit var txtMin: TextView   // "↓ 18°"
     private lateinit var iconeEclipse: IconeEclipse   // sol parcialmente coberto pela lua, desenhado em codigo
     // Lugar do clima trocado no painel (LocalClima.kt; o painel roda neste mesmo processo): busca o clima na hora.
     // Campo (e não lambda solta): o SharedPreferences guarda o ouvinte por referência fraca.

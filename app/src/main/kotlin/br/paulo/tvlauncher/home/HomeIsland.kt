@@ -287,7 +287,10 @@ private fun corDoIconeDaAsa(tipo: String): Int =
  */
 internal fun MainActivity.detalheDoFoco(v: View): String {
     fun dentro(alvo: View) = generateSequence(alvo as View?) { it.parent as? View }.any { it === v }
-    if (dentro(txtChuva)) return txtChuva.text?.toString()?.takeIf { it.isNotBlank() } ?: txtTemp.text.toString()
+    // Sem previsão de chuva a linha fica vazia: aí a Ilha mostra a máxima e a mínima do dia (Sala 30/11: só "23°" repetia a asa).
+    if (dentro(txtChuva)) return txtChuva.text?.toString()?.takeIf { it.isNotBlank() }
+        ?: listOf(txtMax.text, txtMin.text).map { it?.toString().orEmpty() }.filter { it.any(Char::isDigit) }.joinToString("   ")
+            .ifEmpty { txtTemp.text.toString() }
     if (v.getTag(R.id.tag_asa_data) == true) return android.text.format.DateFormat.format(
         android.text.format.DateFormat.getBestDateTimePattern(resources.configuration.locales[0], "EEEEMMMMd"), System.currentTimeMillis()).toString()
             .replaceFirstChar { it.titlecase(resources.configuration.locales[0]) }
@@ -301,7 +304,7 @@ internal fun MainActivity.detalheDoFoco(v: View): String {
     return textos.joinToString(" · ").ifEmpty { v.contentDescription?.toString().orEmpty() }
 }
 
-/** Câmbio: duas setas opostas (ida e volta), no traço dos ícones de linha. */
+/** Cotação: uma moeda com o cifrão, no traço dos ícones de linha (as setas ⇄ pareciam um botão sem rótulo, Sala 30/11). */
 internal class CambioGlyph(private val cor: Int) : Drawable() {
     private val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
         style = android.graphics.Paint.Style.STROKE; strokeCap = android.graphics.Paint.Cap.ROUND; strokeJoin = android.graphics.Paint.Join.ROUND; color = cor
@@ -313,13 +316,15 @@ internal class CambioGlyph(private val cor: Int) : Drawable() {
         fun px(f: Float) = x + s * f
         fun py(f: Float) = y + s * f
         p.strokeWidth = s * 0.09f
-        c.drawLine(px(0.16f), py(0.34f), px(0.76f), py(0.34f), p)
-        c.drawLine(px(0.62f), py(0.2f), px(0.76f), py(0.34f), p)
-        c.drawLine(px(0.84f), py(0.66f), px(0.24f), py(0.66f), p)
-        c.drawLine(px(0.38f), py(0.8f), px(0.24f), py(0.66f), p)
+        c.drawCircle(px(0.5f), py(0.5f), s * 0.42f, p)
+        t.textSize = s * 0.56f
+        c.drawText("$", px(0.5f), py(0.5f) - (t.ascent() + t.descent()) / 2, t)
     }
-    override fun setAlpha(a: Int) { p.alpha = a }
-    override fun setColorFilter(f: android.graphics.ColorFilter?) { p.colorFilter = f }
+    private val t = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+        color = cor; textAlign = android.graphics.Paint.Align.CENTER; typeface = android.graphics.Typeface.DEFAULT_BOLD
+    }
+    override fun setAlpha(a: Int) { p.alpha = a; t.alpha = a }
+    override fun setColorFilter(f: android.graphics.ColorFilter?) { p.colorFilter = f; t.colorFilter = f }
     @Deprecated("Deprecated in Java") override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
 }
 
