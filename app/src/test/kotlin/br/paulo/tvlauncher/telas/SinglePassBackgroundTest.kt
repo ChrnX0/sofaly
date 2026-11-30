@@ -1,0 +1,121 @@
+package br.paulo.tvlauncher.telas
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.LinearGradient
+import android.graphics.Paint
+import android.graphics.Rect
+import android.graphics.RectF
+import android.graphics.Shader
+import android.graphics.drawable.GradientDrawable
+import br.paulo.tvlauncher.DesignTokens
+import br.paulo.tvlauncher.home.GlassDrawable
+import br.paulo.tvlauncher.listen.ColumnVeil
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.ConscryptMode
+import org.robolectric.annotation.GraphicsMode
+
+/**
+ * Fundo das telas de entrada num passe só (30/11/2026): Rádio, Jogos e Podcasts andavam a ~30 quadros/s na Sala porque
+ * cada quadro pintava 4-5 camadas de tela cheia. O desenho novo junta foto + véu (GlassDrawable) e os dois véus da
+ * CruzOuvir (ColumnVeil) em um shader cada. Aqui o desenho novo é comparado, pixel a pixel, com o desenho antigo
+ * (copiado abaixo como estava): nada pode mudar na tela além de arredondamento (até 3 de 255 por canal).
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@ConscryptMode(ConscryptMode.Mode.OFF)
+@Config(sdk = [34])
+class SinglePassBackgroundTest {
+
+    /** Uma "foto" com detalhe (degradê + xadrez) e proporção diferente da tela, para o recorte que preenche agir. */
+    private fun foto(): Bitmap {
+        val w = 200; val h = 90
+        val px = IntArray(w * h) { i ->
+            val x = i % w; val y = i / w
+            val xadrez = if ((x / 7 + y / 5) % 2 == 0) 40 else 0
+            val r = (x * 255 / w + xadrez).coerceAtMost(255); val g = (y * 255 / h); val b = ((x + y) * 3 % 256)
+            (0xFF shl 24) or (r shl 16) or (g shl 8) or b
+        }
+        return Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888).copy(Bitmap.Config.RGB_565, false)
+    }
+
+    /** O GlassDrawable de antes de 30/11/2026: Noite, foto recortada, véu do modo por cima (retângulos com degradê). */
+    private fun antigo(c: Canvas, foto: Bitmap, b: Rect, barra: Boolean) {
+        val w = b.width().toFloat(); val h = b.height().toFloat()
+        val escala = maxOf(w / foto.width, h / foto.height)
+        val vw = (w / escala).toInt().coerceAtMost(foto.width); val vh = (h / escala).toInt().coerceAtMost(foto.height)
+        val x0 = (foto.width - vw) / 2; val y0 = (foto.height - vh) / 2
+        c.drawColor(DesignTokens.NIGHT)
+        c.drawBitmap(foto, Rect(x0, y0, x0 + vw, y0 + vh), RectF(b), Paint(Paint.FILTER_BITMAP_FLAG))
+        val t = b.top.toFloat(); val l = b.left.toFloat(); val r = b.right.toFloat()
+        val noite = DesignTokens.NIGHT and 0xFFFFFF
+        val p = Paint()
+        if (barra) {
+            p.shader = LinearGradient(0f, t, 0f, t + h * 0.26f, (0x99 shl 24) or noite, noite, Shader.TileMode.CLAMP)
+            c.drawRect(l, t, r, t + h * 0.26f, p)
+            p.shader = LinearGradient(0f, t + h * 0.38f, 0f, t + h * 0.70f, noite, (0xE6 shl 24) or noite, Shader.TileMode.CLAMP)
+            c.drawRect(l, t + h * 0.38f, r, b.bottom.toFloat(), p)
+        } else {
+            p.shader = LinearGradient(0f, t, 0f, t + h,
+                intArrayOf((0x8C shl 24) or noite, (0x9E shl 24) or noite, (0xD9 shl 24) or noite, (0xFF shl 24) or noite),
+                floatArrayOf(0f, 0.35f, 0.62f, 1f), Shader.TileMode.CLAMP)
+            c.drawRect(l, t, r, b.bottom.toFloat(), p)
+        }
+    }
+
+    private fun diferencaMaxima(a: Bitmap, b: Bitmap, borda: Int): Pair<Int, String> {
+        var pior = 0; var onde = ""
+        for (y in borda until a.height - borda) for (x in borda until a.width - borda) {
+            val p = a.getPixel(x, y); val q = b.getPixel(x, y)
+            for (s in intArrayOf(16, 8, 0)) {
+                val d = kotlin.math.abs(((p shr s) and 0xFF) - ((q shr s) and 0xFF))
+                if (d > pior) { pior = d; onde = "($x,$y) novo=#%06X antigo=#%06X".format(p and 0xFFFFFF, q and 0xFFFFFF) }
+            }
+        }
+        return pior to onde
+    }
+
+    private fun conferirVidro(barra: Boolean) {
+        val f = foto()
+        for (b in listOf(Rect(0, 0, 320, 180), Rect(0, 0, 240, 200))) {
+            val novo = Bitmap.createBitmap(b.width(), b.height(), Bitmap.Config.ARGB_8888)
+            val velho = Bitmap.createBitmap(b.width(), b.height(), Bitmap.Config.ARGB_8888)
+            GlassDrawable(f, barra = barra, tudo = !barra).apply { bounds = b }.draw(Canvas(novo))
+            antigo(Canvas(velho), f, b, barra)
+            // a borda de 1 px pode amostrar a foto de um jeito um pouco diferente (drawBitmap × shader); o miolo não
+            val (pior, onde) = diferencaMaxima(novo, velho, 1)
+            assertTrue("${if (barra) "barra" else "tudo"} ${b.width()}x${b.height()}: diferença $pior em $onde", pior <= 3)
+        }
+    }
+
+    @Test fun vidroBarraIgualAoAntigo() = conferirVidro(barra = true)
+
+    @Test fun vidroTudoIgualAoAntigo() = conferirVidro(barra = false)
+
+    @Test fun veuDaColunaIgualAsDuasViewsAntigas() {
+        val ctx = RuntimeEnvironment.getApplication()
+        val w = 400; val h = 225; val esquerda = 150
+        val fundo = foto()
+        fun base(c: Canvas) = c.drawBitmap(fundo, null, RectF(0f, 0f, w.toFloat(), h.toFloat()), Paint(Paint.FILTER_BITMAP_FLAG))
+        val velho = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        Canvas(velho).also { c ->
+            base(c)
+            GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0x66121212, 0x22121212, 0xAA121212.toInt()))
+                .apply { setBounds(0, 0, w, h) }.draw(c)
+            GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(0xCC121212.toInt(), 0x99121212.toInt(), 0x00121212))
+                .apply { setBounds(0, 0, esquerda, h) }.draw(c)
+        }
+        val novo = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        Canvas(novo).also { c ->
+            base(c)
+            ColumnVeil(ctx, esquerda).apply { layout(0, 0, w, h) }.draw(c)
+        }
+        val (pior, onde) = diferencaMaxima(novo, velho, 0)
+        assertTrue("véu da coluna: diferença $pior em $onde", pior <= 3)
+    }
+}
