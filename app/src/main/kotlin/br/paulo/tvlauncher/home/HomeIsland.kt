@@ -238,8 +238,10 @@ private fun MainActivity.montarAsas(topo: ViewGroup, pilula: View) {
  * e o leitor de tela leem deles.
  */
 private fun MainActivity.asasSoIcones(esquerda: ViewGroup, direita: LinearLayout) {
-    // Clima: fica o ícone e a temperatura; "Chuva 65% em 13 h" vai para a Ilha.
-    (linhaChuva.parent as? ViewGroup)?.removeView(linhaChuva)
+    // Clima: fica o ícone, a temperatura e, com chuva prevista, guarda-chuva + "65%" (Paulo, 30/11/2026); a frase
+    // inteira ("Chuva 65% em 13 h") vai para a Ilha.
+    chuvaSoCurta = true
+    mostrarChance(ultimaChance)
     (txtChuva.parent as? ViewGroup)?.contentDescription = null
     // Tocando agora e avisos (despertador, timer): fica a capa/ícone; o título vai para a Ilha.
     // A cápsula do clima fica como está (o ícone dele pode ser um texto: txtIcone).
