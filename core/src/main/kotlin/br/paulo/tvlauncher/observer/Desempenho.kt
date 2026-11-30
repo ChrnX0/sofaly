@@ -27,6 +27,19 @@ object Desempenho {
     fun resumoRodada(quadros: Int, lentos: Int, muitoLentos: Int, piorMs: Double, duracaoMs: Long): String =
         "$quadros q em ${(duracaoMs.coerceAtLeast(0) + 500) / 1000} s; lentos $lentos; >2x $muitoLentos; pior ${piorMs.toInt()} ms"
 
+    /** Minutos do começo do processo em que a rodada é aquecimento e não vira sinal (ver [aquecendo]). */
+    const val AQUECIMENTO_MIN = 3
+
+    /**
+     * A rodada começou nos primeiros [AQUECIMENTO_MIN] minutos do processo? (#714, 30/11/2026) Os SLOW_HOME altos do
+     * uso real desde a v479759 (62%, 77%, 53%) vieram TODOS com o processo de 1-2 min, logo depois de instalar uma
+     * versão nova (update.aot_restart + tv_ligou); com o processo aquecido, a mesma HOME fica em ~20%. É o arranque
+     * de cada versão (provável: cache de shaders e texturas recomeçando), não a HOME do dia a dia: não vira sinal
+     * nem issue da Sofy. A rodada fica no [resumoRodada] com "aquecimento" para quem olhar.
+     */
+    fun aquecendo(inicioRodadaMs: Long, processoDesdeMs: Long): Boolean =
+        inicioRodadaMs - processoDesdeMs < AQUECIMENTO_MIN * 60_000L
+
     /** Quadros por milissegundo (índice = ms, o último = MAX_MS ou mais) + aberturas da HOME (ms, as últimas 20). */
     class Medida(val baldes: IntArray = IntArray(MAX_MS + 1), val aberturas: MutableList<Int> = ArrayList()) {
         val total: Int get() = baldes.sum()

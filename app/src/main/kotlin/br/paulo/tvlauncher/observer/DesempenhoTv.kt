@@ -63,8 +63,13 @@ object DesempenhoTv {
         if (ms > 2 * limiteMs) obsMuitoLentos++
         if (ms > obsPior) obsPior = ms
         if (obsQuadros >= OBS_RODADA) {
-            ultimaRodada = Desempenho.resumoRodada(obsQuadros, obsLentos, obsMuitoLentos, obsPior, SystemClock.uptimeMillis() - obsInicio)
-            ObserverTv.publish(ObserverCore.Signal.SLOW_FRAMES_PCT, obsLentos * 100L / obsQuadros)
+            val resumo = Desempenho.resumoRodada(obsQuadros, obsLentos, obsMuitoLentos, obsPior, SystemClock.uptimeMillis() - obsInicio)
+            // Arranque do processo (versão nova, reinício): não vira sinal (Desempenho.aquecendo, #714).
+            if (Desempenho.aquecendo(obsInicio, android.os.Process.getStartUptimeMillis())) ultimaRodada = "aquecimento: $resumo"
+            else {
+                ultimaRodada = resumo
+                ObserverTv.publish(ObserverCore.Signal.SLOW_FRAMES_PCT, obsLentos * 100L / obsQuadros)
+            }
             obsQuadros = 0; obsLentos = 0; obsMuitoLentos = 0; obsPior = 0.0
         }
         val acao = aoPesado ?: return
