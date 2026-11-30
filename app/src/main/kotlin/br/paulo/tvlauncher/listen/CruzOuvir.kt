@@ -220,7 +220,8 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
         addView(arte, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
         // Véus: escurece a arte em cima e embaixo, e mais à esquerda (o texto da coluna fica sempre legível). Os dois num
         // desenho só (ColumnVeil): eram duas camadas a mais por quadro na placa de vídeo (30/11/2026).
-        addView(ColumnVeil(ctx, dpi(600)), LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
+        val veu = ColumnVeil(ctx, dpi(600))
+        addView(veu, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
 
         titulo = TextView(ctx).apply {
             setTextSize(TypedValue.COMPLEX_UNIT_SP, FONTE_TITULO); setTextColor(Estilo.TEXTO); typeface = fonteForte
@@ -303,6 +304,9 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
         if (barra) montarBarra(ctx)
         if (fileiras) montarFileiras(ctx)
         setOnFocusChangeListener { _, _ -> posicionar(animar = false); anunciar() }
+        // Medição (#714): peças desligadas pelo adb (ListenDebug); sem arquivo, nada muda.
+        val pecas = ListenDebug.desligadas(ctx)
+        if (pecas.isNotEmpty()) viewTreeObserver.addOnGlobalLayoutListener { ListenDebug.aplicar(this, pecas, arte, veu) }
     }
 
     /** O bloco de texto do jeito Barra: grupo (creme apagado), nome do item e a informação, presos acima da fileira. */
