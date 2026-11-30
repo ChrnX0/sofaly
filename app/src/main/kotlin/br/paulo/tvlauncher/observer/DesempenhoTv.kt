@@ -110,9 +110,12 @@ object DesempenhoTv {
         val o = ouvinte ?: return
         ouvinte = null
         try { a.window.removeOnFrameMetricsAvailableListener(o) } catch (_: Exception) {}
-        // A rodada do Observador é de UMA ida à HOME: sem zerar, uma rodada começada nos primeiros minutos do processo
-        // e terminada horas depois era jogada fora como aquecimento. Na thread dos quadros, a mesma do julgar().
-        Handler(fio.looper).post { zerarRodadaObs() }
+        // Rodada começada no aquecimento do processo e não fechada: sem zerar, ela terminaria horas depois e seria jogada
+        // fora como aquecimento. Só essa é zerada: as outras seguem somando visitas curtas à HOME (uma ida de 5-10 s
+        // nunca chega a 600 quadros sozinha; revisão 30/11/2026). Na thread dos quadros, a mesma do julgar().
+        Handler(fio.looper).post {
+            if (obsQuadros > 0 && Desempenho.aquecendo(obsInicio, android.os.Process.getStartUptimeMillis())) zerarRodadaObs()
+        }
         val juntou = synchronized(trava) { parcial.also { parcial = Desempenho.Medida() } }
         if (juntou.total == 0 && juntou.aberturas.isEmpty()) return
         val app = a.applicationContext

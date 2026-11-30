@@ -4,7 +4,9 @@ import br.paulo.tvlauncher.home.AppsEmDisco
 import br.paulo.tvlauncher.home.AppsEmDisco.Registro
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Lista de apps da HOME em disco para a abertura a frio (Brainstorm 26/11/2026, item 27). */
@@ -46,5 +48,24 @@ class AppsEmDiscoTest {
         assertNotEquals(a, AppsEmDisco.assinatura(regs.take(1), "BANNER", setOf("com.netflix.ninja")))
         assertNotEquals(a, AppsEmDisco.assinatura(regs, "BANNER", emptySet()))
         assertNotEquals(a, AppsEmDisco.assinatura(listOf(regs[0].copy(chave = "novo.apk")) + regs[1], "BANNER", setOf("com.netflix.ninja")))
+    }
+
+    // Revisão 30/11/2026: este teste roda no testReleaseUnitTest (o AppsEmDiscoGravarTest, com Robolectric, só com -Ptelas).
+    @Test fun trocaSoQuandoGravouDireito() {
+        val dir = java.nio.file.Files.createTempDirectory("apps").toFile()
+        try {
+            val f = java.io.File(dir, "a.png").apply { writeText("velho") }
+            var avisos = 0
+            // Escrita que falha, que lança e que deixa arquivo vazio: o velho fica, o .tmp some, nada é avisado.
+            for (escrever in listOf<(java.io.File) -> Boolean>({ false }, { error("disco") }, { it.writeText(""); true }, { it.writeText("meio"); false })) {
+                assertTrue(runCatching { AppsEmDisco.trocarArquivo(dir, "a.png", escrever) { avisos++ } }.isFailure)
+                assertEquals("velho", f.readText())
+                assertFalse(java.io.File(dir, "a.png.tmp").exists())
+            }
+            assertEquals(0, avisos)
+            AppsEmDisco.trocarArquivo(dir, "a.png", { it.writeText("novo"); true }) { avisos++ }
+            assertEquals("novo", f.readText())
+            assertEquals(1, avisos)
+        } finally { dir.deleteRecursively() }
     }
 }

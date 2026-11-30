@@ -22,6 +22,7 @@ on:
       - '!app/src/main/res/values*/strings_versoes.xml'   # O que mudou / Conferir na TV: não é tela desenhada aqui
       - 'app/src/test/telas/**'
       - 'app/src/test/kotlin/br/paulo/tvlauncher/telas/**'
+      - 'modules/ui/src/main/kotlin/br/paulo/tvlauncher/home/AppsEmDisco.kt'   # AppsEmDiscoGravarTest (Robolectric)
       - '.github/workflows/telas.yml'
   push:
     branches: [main]
@@ -34,6 +35,7 @@ on:
       - '!app/src/main/res/values*/strings_versoes.xml'   # O que mudou / Conferir na TV: não é tela desenhada aqui
       - 'app/src/test/telas/**'
       - 'app/src/test/kotlin/br/paulo/tvlauncher/telas/**'
+      - 'modules/ui/src/main/kotlin/br/paulo/tvlauncher/home/AppsEmDisco.kt'   # AppsEmDiscoGravarTest (Robolectric)
       - '.github/workflows/telas.yml'
   workflow_dispatch:
 
