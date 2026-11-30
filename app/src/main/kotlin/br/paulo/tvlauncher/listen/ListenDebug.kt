@@ -37,7 +37,7 @@ object ListenDebug {
 
     /** Aplica nas views da tela: chamado a cada layout enquanto houver peça desligada (os itens entram depois). */
     fun aplicar(raiz: ViewGroup, pecas: Set<String>, arte: View, veu: View) {
-        if ("fundo" in pecas) (raiz.parent as? View)?.takeIf { it.background !is android.graphics.drawable.ColorDrawable }?.setBackgroundColor(0xFF121212.toInt())
+        if ("fundo" in pecas) (raiz.parent as? View)?.takeIf { it.background !is android.graphics.drawable.ColorDrawable }?.setBackgroundColor(br.paulo.tvlauncher.DesignTokens.NIGHT)
         if ("veu" in pecas) veu.visibility = View.GONE
         if ("arte" in pecas) arte.visibility = View.GONE
         percorrer(raiz) { v ->
