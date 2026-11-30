@@ -74,7 +74,7 @@ object SofyBusTv {
         } }.lineSequence().mapNotNull { SofyBus.parse(it) }.filter { System.currentTimeMillis() - it.at <= SofyBus.KEEP_MS }.toList()
     } catch (t: Throwable) { Log.w(TAG, "ler: ${t.javaClass.simpleName}"); emptyList() }
 
-    fun toJson(e: SofyBus.Event): JSONObject = JSONObject().put("at", e.at).put("source", e.source.name.lowercase())
+    private fun toJson(e: SofyBus.Event): JSONObject = JSONObject().put("at", e.at).put("source", e.source.name.lowercase())
         .put("kind", e.kind).put("ok", e.ok).apply { if (e.detail.isNotEmpty()) put("detail", e.detail) }
 
     /** Para o MCP `observer`: os [max] mais novos, a contagem e as falhas das últimas 24 h. Só leitura. */

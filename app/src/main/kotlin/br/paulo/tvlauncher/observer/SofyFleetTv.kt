@@ -11,11 +11,8 @@ import android.os.StatFs
 import android.os.SystemClock
 import br.paulo.tvlauncher.BuscaActivity
 import br.paulo.tvlauncher.BuildConfig
-import br.paulo.tvlauncher.Http
 import org.json.JSONObject
 import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
 import java.security.SecureRandom
 import java.util.Calendar
 
@@ -61,15 +58,7 @@ object SofyFleetTv {
     private fun send(app: Context, now: Long): Boolean {
         val packet = today(app, now)
         val body = packet.toString().toByteArray()
-        val c = URL(URL_CASES).openConnection() as HttpURLConnection
-        val code = try {
-            c.connectTimeout = 8_000; c.readTimeout = 8_000; c.requestMethod = "POST"; c.doOutput = true
-            c.setRequestProperty("User-Agent", Http.USER_AGENT); c.setRequestProperty("Content-Type", "application/json")
-            br.paulo.tvlauncher.relay.RelayTv.assinar(c, body)   // cota do dia por TV
-            c.setFixedLengthStreamingMode(body.size)
-            c.outputStream.use { it.write(body) }
-            c.responseCode
-        } catch (e: Exception) { 0 } finally { c.disconnect() }
+        val code = br.paulo.tvlauncher.relay.RelayTv.postJson(URL_CASES, body)   // cota do dia por TV
         val n = packet.optJSONArray("cases")?.length() ?: 0
         SofyBusTv.emit(app, SofyBus.Source.SOFY, "fleet_sent", ok = code == 200, detail = "$n casos")
         ObserverTv.logShadow(app, "fleet_sent", "$n casos, http $code")
