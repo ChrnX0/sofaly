@@ -40,6 +40,19 @@ object PlayerArmazem {
 
     fun pasta(ctx: Context): File = File(ctx.filesDir, "player").apply { mkdirs() }
 
+    /**
+     * Catálogos baixados (canais, filmes e séries de cada conta, até dezenas de MB; sem senha): baixam de novo, então
+     * vão para o pen drive quando há um (ExternalStore, Paulo 29/11/2026). Sem pen drive, a pasta [pasta] de sempre.
+     * As contas, o último canal e o guia (SQLite) ficam no interno.
+     */
+    fun pastaCatalogo(ctx: Context): File = br.paulo.tvlauncher.ExternalStore.files(ctx, "player-catalog", pasta(ctx)) {
+        File(ctx.filesDir, "player").listFiles { f -> ehCatalogo(f.name) }?.forEach { it.delete() }
+    }
+
+    /** Arquivo de catálogo (pode ir para o pen drive), inclusive os temporários de uma gravação que não terminou. */
+    fun ehCatalogo(nome: String): Boolean =
+        Regex("""^[A-Za-z0-9_-]+\.(canais|filmes|series)\.json(\.tmp-[0-9a-f]+)?$""").matches(nome)
+
     // ---------------------------------------------------------------- contas
 
     /** Há conta cadastrada? (só olha se o arquivo existe: barato o bastante para a HOME chamar a cada desenho) */
