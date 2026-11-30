@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.TvNotice
 import android.accessibilityservice.AccessibilityService
 import android.content.Context
@@ -7,7 +8,6 @@ import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
-import br.paulo.tvlauncher.AutorizaShizukuService
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.HoraDormirTv
 import br.paulo.tvlauncher.alarm.NaoPerturbe
@@ -90,6 +90,6 @@ object TempoTelaTv {
         if (TempoTela.cruzouAviso(restAntes, restDepois))
             TvNotice.show(app, app.getString(R.string.tela_titulo), app.getString(R.string.tela_5min), 8, sound = false, keepIfScreenOff = false,
                 priority = NaoPerturbe.Tipo.REGRA)
-        if (restDepois == 0L) AutorizaShizukuService.instancia?.let { fecharSeAcabou(it, pacote) }
+        if (restDepois == 0L) TvAccessibility.service?.let { fecharSeAcabou(it, pacote) }
     }
 }

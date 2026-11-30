@@ -1,9 +1,9 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.TvShell
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Fundo
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -32,7 +32,7 @@ object GoogleHomeTrimTv {
         if (!running.compareAndSet(false, true)) return
         Fundo.rodar("google-home-trim") {
             try {
-                val out = GuardiaoShizuku.comando(app, GoogleHomeTrim.COMMAND) ?: return@rodar   // sem shell: tenta na próxima batida
+                val out = TvShell.run(app, GoogleHomeTrim.COMMAND) ?: return@rodar   // sem shell: tenta na próxima batida
                 val pid = GoogleHomeTrim.killedPid(out)
                 p.edit().putLong("last_at", agora)
                     .apply { if (pid != null) putInt("count", p.getInt("count", 0) + 1).putLong("killed_at", agora) }

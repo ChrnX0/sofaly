@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.TvShell
+import br.paulo.tvlauncher.TvOwner
 import android.app.ActivityManager
 import android.content.Context
 import android.os.SystemClock
@@ -12,8 +14,6 @@ import br.paulo.tvlauncher.family.Diario
 import br.paulo.tvlauncher.player.OnDemand
 import br.paulo.tvlauncher.player.OnDemandTv
 import br.paulo.tvlauncher.network.HistoricoRede
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
-import br.paulo.tvlauncher.privilege.PrivilegioDO
 import org.json.JSONObject
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -68,7 +68,7 @@ object ObserverTv {
         }.getOrNull()?.trim()?.takeIf { it.isNotEmpty() }
             // 21/11/2026: na Sala o app lê vazio, e o shell (uid 2000) lê "reboot,deviceowner". Logo após ligar o shell
             // pode demorar a conectar: espera até 1 min (este caminho já roda fora da tela).
-            ?: runCatching { GuardiaoShizuku.comando(ctx, "getprop sys.boot.reason", 60_000) }.getOrNull()
+            ?: runCatching { TvShell.run(ctx, "getprop sys.boot.reason", 60_000) }.getOrNull()
                 ?.lineSequence()?.map { it.trim() }?.firstOrNull { it.isNotEmpty() }
         val reparo = ctx.getSharedPreferences(HistoricoRede.PREFS_REPARO, Context.MODE_PRIVATE).getLong("reinicio", 0L)
         val why = ObserverCore.bootWhy(motivo, p.getLong("alive_at", 0L), bootAt, reparo)
@@ -421,7 +421,7 @@ object ObserverTv {
             .filter { it.flags and android.content.pm.ApplicationInfo.FLAG_INSTALLED != 0 }
         val lista = apps.map { a ->
             ObserverPackages.Pkg(a.packageName, (a.flags and android.content.pm.ApplicationInfo.FLAG_SYSTEM) != 0,
-                !a.enabled || PrivilegioDO.estaOculto(ctx, a.packageName))
+                !a.enabled || TvOwner.isHidden(ctx, a.packageName))
         }
         val fichas = runCatching { org.json.JSONObject(ComunidadeApps.fichasJuntas(ctx)) }.getOrDefault(org.json.JSONObject())
         // Versão da Play: sem QUERY_ALL_PACKAGES o Android filtra a lista; o inventário diz que está incompleto.
@@ -439,7 +439,7 @@ object ObserverTv {
         val ai = try { ctx.packageManager.getApplicationInfo(pkg, android.content.pm.PackageManager.MATCH_UNINSTALLED_PACKAGES or android.content.pm.PackageManager.MATCH_DISABLED_COMPONENTS) }
             catch (_: Exception) { return null }
         if (ai.flags and android.content.pm.ApplicationInfo.FLAG_INSTALLED == 0) return null
-        return ai.enabled && !PrivilegioDO.estaOculto(ctx, pkg)
+        return ai.enabled && !TvOwner.isHidden(ctx, pkg)
     }
 
     /** As conferências de agora. A que não se aplica nesta TV (sem Cast, por exemplo) fica fora do mapa. */
@@ -496,7 +496,7 @@ object ObserverTv {
                     runCatching { Diario.anotar(ctx, "tv", "Observer: ${t.pkg}", "congelado e conferido") }
                 }
                 is ObserverTrial.Verdict.Undo -> {
-                    PrivilegioDO.ocultar(ctx, t.pkg, false)
+                    TvOwner.hide(ctx, t.pkg, false)
                     runCatching { OnDemandTv.forget(ctx, t.pkg) }   // quebrou algo: não volta a congelar sozinho depois de usado
                     val voltou = pkgOk(ctx, t.pkg) == true
                     // O Android recusou (shell fora do ar, DPM disse não): a prova fica para tentar na próxima batida (Codex, #335).

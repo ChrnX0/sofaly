@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.alarm
 
+import br.paulo.tvlauncher.TvAccessibility
 import android.graphics.Color
 import android.graphics.PixelFormat
 import android.media.AudioManager
@@ -8,7 +9,6 @@ import android.os.Looper
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
-import br.paulo.tvlauncher.AutorizaShizukuService
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.network.VolumeLg
 import br.paulo.tvlauncher.settings.Extras
@@ -63,7 +63,7 @@ object SonoSuave {
 
     private val passo = object : Runnable {
         override fun run() {
-            val svc = AutorizaShizukuService.instancia ?: return
+            val svc = TvAccessibility.service ?: return
             val f = fracao(System.currentTimeMillis(), inicio, fim)
             val am = svc.getSystemService(AudioManager::class.java)
             if (volumeAntes > 0) try {
@@ -82,7 +82,7 @@ object SonoSuave {
         val app = ctx.applicationContext
         if (!Extras.ligado(app, Extras.Chave.SONO_SUAVE)) return
         ui.post {
-            if (AutorizaShizukuService.instancia == null) return@post
+            if (TvAccessibility.service == null) return@post
             if (volumeAntes < 0) volumeAntes = try {
                 app.getSystemService(AudioManager::class.java).getStreamVolume(AudioManager.STREAM_MUSIC)
             } catch (_: Exception) { -1 }
