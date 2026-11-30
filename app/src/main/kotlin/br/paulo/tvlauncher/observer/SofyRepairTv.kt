@@ -4,7 +4,6 @@ import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.TvAccessibility
 import android.content.Context
 import android.content.pm.PackageManager
-import android.media.AudioManager
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Handler
@@ -345,6 +344,9 @@ object SofyRepairTv {
             // Não está mais esperando: o motivo antigo sai do relatório (a Revisão leu um "alguém está usando" velho).
             p.edit().remove("wait:${c.key}").apply()
             val step = passo as? SofyRepair.Step.Run ?: continue
+            // Freio "não cortar quem assiste" (ObserverCore.blockedBy; revisão 30/11/2026, item 2): o plano já pede a TV
+            // parada, mas protetor de tela aberto com música tocando também conta como parada. O freio segura isso.
+            brakeFor(app, c, step.tool)?.let { why -> noteWait(app, c, SofyRepair.Step.Wait(step.tool, "freio: $why")); continue }
             val applied = runCatching { runTool(app, c, step.tool) }.onFailure { Log.w(TAG, "${step.tool}: $it") }.getOrNull()
             if (applied == null && step.tool == Tool.REPAIR_SHELL) {   // ainda não é a hora (regras do AutoPairing): tenta depois
                 noteWait(app, c, SofyRepair.Step.Wait(Tool.REPAIR_SHELL, "pareamento: ${AutoPairing.lastWhy}"))
@@ -384,6 +386,17 @@ object SofyRepairTv {
 
     // ---------------------------------------------------------------- as ferramentas
 
+    /** Só o que interrompe passa pelo freio: reiniciar launcher/TV sempre; fechar um app só quando ele está na frente. */
+    private fun brakeFor(app: Context, c: SofyRepair.Case, tool: Tool): String? {
+        val last = when (tool) {
+            Tool.RESTART_LAUNCHER -> prefs(app).getLong("launcher_restart", 0L)
+            Tool.REBOOT -> prefs(app).getLong("reboot", 0L)
+            Tool.RESTART_APP -> if (JanelaNaFrente.pacote == c.subject.removePrefix("app:")) 0L else return null
+            else -> return null
+        }
+        return SofyBrakeTv.blocked(app, ObserverCore.Level.FULL, last)
+    }
+
     /** Aplica. true = aplicou (vai conferir depois); false = não deu; null = ainda não é hora (só REPAIR_SHELL). */
     private fun runTool(app: Context, c: SofyRepair.Case, tool: Tool): Boolean? {
         val pkg = c.subject.removePrefix("app:").takeIf { c.subject.startsWith("app:") && Regex("[A-Za-z0-9_.]+").matches(it) }
@@ -402,7 +415,6 @@ object SofyRepairTv {
                 TvShell.run(app, "pm clear --cache-only $pkg", 20_000)?.contains("Success") == true
             Tool.DISABLE_FEATURE -> switches[c.subject]?.invoke(app) ?: false
             Tool.RESTART_LAUNCHER -> {
-                if (app.getSystemService(AudioManager::class.java)?.isMusicActive == true) return false
                 prefs(app).edit().putLong("launcher_restart", System.currentTimeMillis()).commit()   // commit: o processo morre abaixo
                 // Marca a tentativa antes de morrer (o processo novo confere se o sinal sumiu).
                 saveCasesNow(app, c, tool)
