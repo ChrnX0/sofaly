@@ -26,9 +26,23 @@ import java.util.concurrent.TimeUnit
 @Config(sdk = [34])
 class PhotoBackgroundBakedTest {
 
+    /** Uma "foto" com detalhe (degradê + xadrez), 16:9 como as da barra, em RGB_565 como o PhotoBackground lê. */
+    private fun foto(): Bitmap {
+        val w = 320; val h = 180
+        val px = IntArray(w * h) { i ->
+            val x = i % w; val y = i / w
+            val xadrez = if ((x / 9 + y / 7) % 2 == 0) 40 else 0
+            val r = (x * 255 / w + xadrez).coerceAtMost(255); val g = (y * 255 / h); val b = ((x + y) * 3 % 256)
+            (0xFF shl 24) or (r shl 16) or (g shl 8) or b
+        }
+        return Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888).copy(Bitmap.Config.RGB_565, false)
+    }
+
     private fun fundo(w: Int, h: Int): PhotoBackground {
-        val v = PhotoBackground(RuntimeEnvironment.getApplication(), StripBackground.Choice.VALE) { it() }
-        repeat(3) { ShadowLooper.idleMainLooper(100, TimeUnit.MILLISECONDS) }
+        // Sem ler o arquivo (no Robolectric a leitura do asset não chega à view): a foto entra direto no campo.
+        val v = PhotoBackground(RuntimeEnvironment.getApplication(), StripBackground.Choice.THEME) { }
+        PhotoBackground::class.java.getDeclaredField("foto").apply { isAccessible = true }.set(v, foto())
+        ShadowLooper.idleMainLooper(100, TimeUnit.MILLISECONDS)
         v.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
         v.layout(0, 0, w, h)
         return v
