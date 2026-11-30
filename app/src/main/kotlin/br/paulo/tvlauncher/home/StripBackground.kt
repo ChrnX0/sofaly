@@ -281,7 +281,10 @@ class GlassDrawable(private val foto: Bitmap, private val gaveta: Boolean = fals
         val vw = (w / escala).toInt().coerceAtMost(foto.width); val vh = (h / escala).toInt().coerceAtMost(foto.height)
         val x0 = (foto.width - vw) / 2; val y0 = (foto.height - vh) / 2
         origem.set(x0, y0, x0 + vw, y0 + vh); destino.set(bounds)
-        c.drawColor(DesignTokens.NIGHT)
+        // O Noite por baixo só aparece se a foto tiver transparência: a foto cobre a tela toda (recorte que preenche).
+        // Era uma camada de tela cheia a mais em todo quadro (30/11/2026, Rádio/Jogos a ~30 quadros/s na Sala;
+        // SinglePassBackgroundTest confere que o pixel não muda).
+        if (foto.hasAlpha()) c.drawColor(DesignTokens.NIGHT)
         c.drawBitmap(foto, origem, destino, pinta)
         if (barra) { barra(c, h); return }
         if (tudo) { veuInteiro(c, h); return }
