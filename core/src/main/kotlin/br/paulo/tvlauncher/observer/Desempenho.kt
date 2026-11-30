@@ -58,7 +58,7 @@ object Desempenho {
         return MAX_MS
     }
 
-    fun mediana(l: List<Int>): Int? = if (l.isEmpty()) null else l.sorted()[l.size / 2]
+    fun mediana(l: List<Int>): Int? = upperMedian(l)
 
     data class Comparacao(val p90Antes: Int, val p90Agora: Int, val piorou: Boolean) {
         val porcento: Int get() = if (p90Antes == 0) 0 else ((p90Agora - p90Antes) * 100.0 / p90Antes).toInt()

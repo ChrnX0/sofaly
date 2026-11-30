@@ -96,15 +96,6 @@ object TurmaDiscord {
     }
 
     /**
-     * Quem da turma está jogando [jogo] agora (para "Lucas e Mari estão no Fortnite"). O widget só diz o nome do jogo,
-     * não por qual app; a tela usa isso só como frase, nunca para abrir nada.
-     */
-    fun jogandoAgora(t: Turma): List<Pair<String, List<String>>> =
-        (t.salas.flatMap { it.membros } + t.outros).filter { it.jogo != null }
-            .groupBy { it.jogo!! }.map { (j, ms) -> j to ms.map { it.nome } }
-            .sortedByDescending { it.second.size }
-
-    /**
      * Quem da turma está jogando o app [nomeApp] (o selo "2 da turma aqui" no card). Só nome igual, sem adivinhar: o
      * widget diz "Fortnite", e o app GeForce NOW não diz qual jogo roda dentro dele.
      */

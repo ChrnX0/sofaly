@@ -58,7 +58,7 @@ object McpProtocolo {
                 .put("capabilities", JSONObject().put("tools", JSONObject().put("listChanged", false))
                     .put("prompts", JSONObject().put("listChanged", false))
                     .put("resources", JSONObject().put("listChanged", false).put("subscribe", false)))
-                .put("serverInfo", JSONObject().put("name", NOME).put("version", BuildInfo.versao))
+                .put("serverInfo", JSONObject().put("name", NOME).put("version", BuildConfig.VERSION_NAME))
                 .put("instructions", instrucoes(ferramentas.acoesPedemOk)))
             "ping" -> ok(id, JSONObject())
             "tools/list" -> ok(id, JSONObject().put("tools", ferramentas.lista()))
@@ -183,7 +183,3 @@ object McpProtocolo {
         .put("id", id ?: JSONObject.NULL).put("error", JSONObject().put("code", codigo).put("message", mensagem))
 }
 
-/** A versão do app para o "serverInfo". Fica fora do BuildConfig para o protocolo rodar nos testes do computador. */
-object BuildInfo {
-    @Volatile var versao: String = "dev"
-}

@@ -56,7 +56,7 @@ object Compatibilidade {
 
     data class Teste(val id: String, val veredito: Veredito, val detalhe: String)
 
-    fun mediana(l: List<Int>): Int? = if (l.isEmpty()) null else l.sorted()[l.size / 2]
+    fun mediana(l: List<Int>): Int? = br.paulo.tvlauncher.observer.upperMedian(l)
 
     fun testes(f: Fatos): List<Teste> {
         val home = when {

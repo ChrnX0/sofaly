@@ -6,7 +6,6 @@ import br.paulo.tvlauncher.home.IdeiasInicio
 import br.paulo.tvlauncher.home.Moldura
 import br.paulo.tvlauncher.home.SugestoesTv
 import br.paulo.tvlauncher.input.VozFoco
-import br.paulo.tvlauncher.mcp.BuildInfo
 import br.paulo.tvlauncher.mcp.PedidoIa
 import br.paulo.tvlauncher.observer.LeakWatch
 import br.paulo.tvlauncher.observer.ObserverCore
@@ -139,6 +138,5 @@ class LauncherApp : Application() {
                 }
             }, 120_000L)
         }
-        BuildInfo.versao = BuildConfig.VERSION_NAME   // o MCP informa a versão no "initialize"
     }
 }

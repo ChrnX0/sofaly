@@ -52,12 +52,6 @@ class TurmaDiscordTest {
         TurmaDiscord.ler("""{"message": "Unknown Guild", "code": 10004}""")
     }
 
-    @Test fun jogandoAgora() {
-        val j = TurmaDiscord.jogandoAgora(TurmaDiscord.ler(widget))
-        assertEquals("Fortnite" to listOf("Lucas", "Mari"), j[0])
-        assertEquals("EA FC 26", j[1].first)
-    }
-
     @Test fun noAppSoComNomeIgual() {
         val t = TurmaDiscord.ler(widget)
         assertEquals(listOf("Lucas", "Mari"), TurmaDiscord.noApp(t, " fortnite "))

@@ -77,18 +77,20 @@ object Rede {
         return if (nome.isNullOrBlank() || nome == "<unknown ssid>") null else nome
     }
 
-    /** Menor tempo de 3 tentativas de conexão ao DNS da Cloudflare (1.1.1.1), em milissegundos. -1 se falhar. */
-    private fun latenciaMs(): Int {
-        var melhor = Int.MAX_VALUE
-        repeat(3) {
-            val inicio = System.nanoTime()
-            try {
-                Socket().use { it.connect(InetSocketAddress("1.1.1.1", 443), 2000) }
-                melhor = minOf(melhor, ((System.nanoTime() - inicio) / 1_000_000).toInt())
-            } catch (e: Exception) {
-                // tentativa perdida
-            }
-        }
-        return if (melhor == Int.MAX_VALUE) -1 else melhor
+    /** Menor tempo de 3 tentativas (o indicador de Wi-Fi das Configurações). -1 se falhar. */
+    private fun latenciaMs(): Int = melhorDe3(2000) ?: -1
+
+    /**
+     * Uma conexão até 1.1.1.1:443 (o DNS da Cloudflare): prova que a internet chega SEM depender de DNS. ms ou null.
+     * A única sonda de latência do app (30/11/2026: o indicador de Wi-Fi, o "Internet em uma frase" e o card Jogos
+     * tinham cada um a sua cópia, com tempos-limite diferentes).
+     */
+    fun tcpMs(timeoutMs: Int = 3000): Int? {
+        val inicio = System.nanoTime()
+        return try { Socket().use { it.connect(InetSocketAddress("1.1.1.1", 443), timeoutMs) }; ((System.nanoTime() - inicio) / 1_000_000).toInt() }
+        catch (_: Exception) { null }
     }
+
+    /** O menor de 3 [tcpMs]: uma volta lenta por acaso não conta. null = as 3 falharam. */
+    fun melhorDe3(timeoutMs: Int = 3000): Int? = (1..3).mapNotNull { tcpMs(timeoutMs) }.minOrNull()
 }

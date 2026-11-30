@@ -144,12 +144,8 @@ object DiagnosticoInternet {
     /** Para a ferramenta MCP diagnostico_rede: {frase, causa, nivel, sinais}, em português (o que a IA lê). */
     fun json(ctx: Context): JSONObject = InternetEmUmaFrase.explicar(medir(ctx)).json()
 
-    /** Conexão até 1.1.1.1:443: prova que a internet chega SEM depender de DNS. ms ou null. */
-    fun tcpMs(): Int? {   // público: o teste de rede do card Jogos (JogosTv) também usa
-        val ini = SystemClock.elapsedRealtime()
-        return try { Socket().use { it.connect(InetSocketAddress("1.1.1.1", 443), 3000) }; (SystemClock.elapsedRealtime() - ini).toInt() }
-        catch (_: Exception) { null }
-    }
+    /** Conexão até 1.1.1.1:443 (a sonda única, [Rede.tcpMs]). ms ou null. */
+    private fun tcpMs(): Int? = Rede.tcpMs(3000)
 
     /** A página de teste do Google (responde 204, vazia). (código, ms) ou (null, null) se não conectou. */
     private fun http(): Pair<Int?, Long?> {

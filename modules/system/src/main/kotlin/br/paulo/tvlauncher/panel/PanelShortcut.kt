@@ -30,8 +30,8 @@ object PanelShortcut {
 
     /** O conteúdo do .url. CRLF e só ASCII (o Windows lê o arquivo como .ini). */
     fun content(ip: String, port: Int): ByteArray {
-        val base = "http://${hostPart(ip)}:$port"
-        return ("[InternetShortcut]\r\nURL=$base/\r\nIconFile=$base$ICON_PATH\r\nIconIndex=0\r\n").toByteArray(Charsets.US_ASCII)
+        val url = panelUrl(ip, port)
+        return ("[InternetShortcut]\r\nURL=$url\r\nIconFile=${url.dropLast(1)}$ICON_PATH\r\nIconIndex=0\r\n").toByteArray(Charsets.US_ASCII)
     }
 
     /** IPv6 vai entre colchetes na URL. Qualquer coisa que não pareça IP é recusada (nada de texto estranho no .ini). */

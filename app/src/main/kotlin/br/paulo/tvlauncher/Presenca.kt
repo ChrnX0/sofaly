@@ -83,11 +83,7 @@ object Presenca {
 
     /** IPv4 privados (casa), até [MAX_FONTE]. Nada de nome nem de IP público: o shell só faz ping dentro de casa. */
     fun lerIps(texto: String): List<String> = texto.split(',', ';', ' ', '\n').map { it.trim() }
-        .filter { ip ->
-            val n = ip.split('.').map { it.toIntOrNull() }
-            n.size == 4 && n.all { it != null && it in 0..255 } && ip.split('.').none { it.length > 1 && it.startsWith("0") } &&
-                (n[0] == 10 || (n[0] == 192 && n[1] == 168) || (n[0] == 172 && n[1]!! in 16..31))
-        }.distinct().take(MAX_FONTE)
+        .filter { ip -> br.paulo.tvlauncher.network.Ipv4.parse(ip)?.let { br.paulo.tvlauncher.network.Ipv4.isPrivate(it) } == true }.distinct().take(MAX_FONTE)
 
     /** Comando fixo do shell para os [ips] (já validados por [lerIps]): um ping curto e o vizinho de cada um. */
     fun comandoIps(ips: List<String>): String = ips.joinToString("; ") { "ping -c 1 -W 1 $it >/dev/null 2>&1; ip neigh show $it" }
