@@ -224,7 +224,14 @@ private fun MainActivity.montarAsas(topo: ViewGroup, pilula: View) {
             android.transition.TransitionManager.beginDelayedTransition(it, android.transition.ChangeBounds()
                 .setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).setInterpolator(Estilo.curva()))
         }
+        // A ilha cresce para os dois lados e não pode passar por cima das asas (Sala v480203: "Chuva 53% em 7 h" cobria
+        // o "53%" da asa do clima). O texto fica no espaço livre entre as asas; o que não couber rola (marquee).
+        if (mostrar) {
+            txt.maxWidth = larguraLivreDoFoco(pilula, esquerda, direita, txt)
+            txt.ellipsize = TextUtils.TruncateAt.MARQUEE; txt.marqueeRepeatLimit = -1
+        }
         txt.text = texto
+        txt.isSelected = mostrar
         txt.visibility = if (mostrar) View.VISIBLE else View.GONE
         fio.visibility = txt.visibility
         ilhaEventoGrupo?.visibility = if (naFaixa) View.GONE else View.VISIBLE
@@ -333,6 +340,22 @@ internal class CambioGlyph(private val cor: Int) : Drawable() {
 
 /** Largura máxima do detalhe do foco na Ilha (dp): cabe "Chuva 65% em 13 h" e o título de uma música. */
 private const val ILHA_FOCO_MAX = 300
+
+/**
+ * Quanto o texto do foco pode ocupar sem a ilha (centrada) encostar nas asas: o dobro do menor meio-vão entre o centro
+ * da ilha e cada asa, menos o resto da ilha (hora, fio, folgas). Posições sem a translação do deslize das asas.
+ */
+private fun MainActivity.larguraLivreDoFoco(pilula: View, esquerda: View, direita: View, txt: View): Int {
+    val maximo = dp(ILHA_FOCO_MAX)
+    if (pilula.width == 0 || esquerda.width == 0 || direita.width == 0) return maximo
+    fun x(v: View) = IntArray(2).also { v.getLocationOnScreen(it) }[0] - v.translationX.toInt()
+    val centro = x(pilula) + pilula.width / 2
+    val meioVao = minOf(centro - (x(esquerda) + esquerda.width), x(direita) - centro) - dp(12)
+    val grupo = ilhaEventoGrupo?.takeIf { it.visibility == View.VISIBLE }?.width ?: 0
+    val foco = if (txt.visibility == View.VISIBLE) txt.width + dp(29) else 0
+    val resto = pilula.width - grupo - foco + dp(29)   // hora + folgas da ilha + o fio que entra
+    return (2 * meioVao - resto).coerceIn(dp(80), maximo)
+}
 
 /** Quanto [v] (uma peça da faixa de cima) desliza para o centro quando a faixa recolhe: as asas somem atrás da ilha. */
 internal fun MainActivity.asaDeslize(v: View): Float {
