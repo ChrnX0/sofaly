@@ -14,7 +14,7 @@ import android.view.View
  * Antes eram duas Views com GradientDrawable: duas camadas a mais por quadro na placa de vídeo, e Rádio, Jogos e
  * Podcasts andavam a ~30 quadros/s na Sala (mediana 57-61 ms; a HOME, com 2-3 camadas, fica em 16 ms; 30/11/2026).
  * Mesma cor nos dois véus, então "esquerdo por cima do de cima" (SRC_OVER) dá o mesmo pixel num passe só
- * (ColumnVeilScreenTest compara com o desenho antigo).
+ * (SinglePassBackgroundTest compara com o desenho antigo: até 4/255 de arredondamento).
  */
 class ColumnVeil(ctx: Context, private val larguraEsquerda: Int) : View(ctx) {
     private val pinta = Paint()

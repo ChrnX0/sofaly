@@ -22,9 +22,12 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * Fundo das telas de entrada num passe só (30/11/2026): Rádio, Jogos e Podcasts andavam a ~30 quadros/s na Sala porque
- * cada quadro pintava 4-5 camadas de tela cheia. O desenho novo junta foto + véu (GlassDrawable) e os dois véus da
- * CruzOuvir (ColumnVeil) em um shader cada. Aqui o desenho novo é comparado, pixel a pixel, com o desenho antigo
- * (copiado abaixo como estava): nada pode mudar na tela além de arredondamento (até 3 de 255 por canal).
+ * cada quadro pintava 4-5 camadas de tela cheia. O GlassDrawable deixa de pintar o Noite por baixo da foto (que cobre
+ * tudo) e os dois véus da CruzOuvir viram um desenho só (ColumnVeil). Aqui o desenho novo é comparado, pixel a pixel,
+ * com o desenho antigo (copiado abaixo como estava): nada pode mudar na tela além de arredondamento.
+ *
+ * Tentativa descartada (1ª rodada da CI): foto + véu num ComposeShader com BitmapShader trocava o azul da foto
+ * (diferença de até 112/255), então a foto continua no drawBitmap.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -87,9 +90,9 @@ class SinglePassBackgroundTest {
             val velho = Bitmap.createBitmap(b.width(), b.height(), Bitmap.Config.ARGB_8888)
             GlassDrawable(f, barra = barra, tudo = !barra).apply { bounds = b }.draw(Canvas(novo))
             antigo(Canvas(velho), f, b, barra)
-            // a borda de 1 px pode amostrar a foto de um jeito um pouco diferente (drawBitmap × shader); o miolo não
-            val (pior, onde) = diferencaMaxima(novo, velho, 1)
-            assertTrue("${if (barra) "barra" else "tudo"} ${b.width()}x${b.height()}: diferença $pior em $onde", pior <= 3)
+            // mesma foto, mesmo drawBitmap, mesmo véu: só sai o Noite que ficava escondido atrás da foto
+            val (pior, onde) = diferencaMaxima(novo, velho, 0)
+            assertTrue("${if (barra) "barra" else "tudo"} ${b.width()}x${b.height()}: diferença $pior em $onde", pior == 0)
         }
     }
 
@@ -116,6 +119,7 @@ class SinglePassBackgroundTest {
             ColumnVeil(ctx, esquerda).apply { layout(0, 0, w, h) }.draw(c)
         }
         val (pior, onde) = diferencaMaxima(novo, velho, 0)
-        assertTrue("véu da coluna: diferença $pior em $onde", pior <= 3)
+        // Até 4/255: dois degradês misturados um a um arredondam duas vezes; compostos no shader, uma (1ª rodada da CI: 4)
+        assertTrue("véu da coluna: diferença $pior em $onde", pior <= 4)
     }
 }

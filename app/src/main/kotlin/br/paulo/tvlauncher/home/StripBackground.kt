@@ -282,12 +282,12 @@ class GlassDrawable(private val foto: Bitmap, private val gaveta: Boolean = fals
         val x0 = (foto.width - vw) / 2; val y0 = (foto.height - vh) / 2
         origem.set(x0, y0, x0 + vw, y0 + vh); destino.set(bounds)
         // O Noite por baixo só aparece se a foto tiver transparência: a foto cobre a tela toda (recorte que preenche).
-        // Era uma camada de tela cheia a mais em todo quadro (30/11/2026, Rádio/Jogos a ~30 quadros/s na Sala).
+        // Era uma camada de tela cheia a mais em todo quadro (30/11/2026, Rádio/Jogos a ~30 quadros/s na Sala;
+        // SinglePassBackgroundTest confere que o pixel não muda).
         if (foto.hasAlpha()) c.drawColor(DesignTokens.NIGHT)
-        // Barra e Tudo: foto e véu num passe só (ComposeShader), o mesmo pixel de "foto, depois véu por cima"
-        // (GlassDrawableScreenTest compara com o desenho antigo).
-        if (barra || tudo) { c.drawRect(destino, passeUnico(x0, y0, vw, vh)); return }
         c.drawBitmap(foto, origem, destino, pinta)
+        if (barra) { barra(c, h); return }
+        if (tudo) { veuInteiro(c, h); return }
         if (!gaveta) { c.drawRect(destino, veu); return }
         // Gaveta: véu de cima atrás da pílula (como na barra) e o painel Noite que sobe um pouco antes do conteúdo.
         val t = bounds.top.toFloat()
@@ -301,46 +301,31 @@ class GlassDrawable(private val foto: Bitmap, private val gaveta: Boolean = fals
     }
     private val degrade = Paint()
 
-    /** Foto (recortada como no drawBitmap) com o véu do modo por cima, num shader só; refeito só quando o tamanho muda. */
-    private val unico = Paint(Paint.FILTER_BITMAP_FLAG)
-    private val chaveUnico = Rect()
-    private fun passeUnico(x0: Int, y0: Int, vw: Int, vh: Int): Paint {
-        if (unico.shader != null && chaveUnico == bounds) return unico
-        chaveUnico.set(bounds)
-        val l = bounds.left.toFloat(); val t = bounds.top.toFloat()
-        val w = bounds.width().toFloat(); val h = bounds.height().toFloat()
-        val sx = w / vw; val sy = h / vh
-        val fotoShader = android.graphics.BitmapShader(foto, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply {
-            setLocalMatrix(android.graphics.Matrix().apply { setScale(sx, sy); postTranslate(l - x0 * sx, t - y0 * sy) })
-        }
-        val (cores, posicoes) = if (tudo) veuInteiro() else veuBarra()
-        val veuShader = LinearGradient(0f, t, 0f, t + h, cores, posicoes, Shader.TileMode.CLAMP)
-        unico.shader = android.graphics.ComposeShader(fotoShader, veuShader, android.graphics.PorterDuff.Mode.SRC_OVER)
-        return unico
+    /** Barra: véu de cima atrás do título e da pílula; embaixo a foto escurece até o Noite atrás dos cards. */
+    private fun barra(c: Canvas, h: Float) {
+        val t = bounds.top.toFloat(); val l = bounds.left.toFloat(); val r = bounds.right.toFloat()
+        val noite = DesignTokens.NIGHT and 0xFFFFFF
+        degrade.shader = LinearGradient(0f, t, 0f, t + h * 0.26f, (0x99 shl 24) or noite, noite, Shader.TileMode.CLAMP)
+        c.drawRect(l, t, r, t + h * 0.26f, degrade)
+        degrade.shader = LinearGradient(0f, t + h * BARRA_DEGRADE, 0f, t + h * BARRA_ESCURO, noite, (0xE6 shl 24) or noite, Shader.TileMode.CLAMP)
+        c.drawRect(l, t + h * BARRA_DEGRADE, r, bounds.bottom.toFloat(), degrade)
+        degrade.shader = null
+    }
+    /**
+     * Véu da tela inteira (prévia aprovada 26/11/2026): Noite a 55% no alto, 62% a um terço, 85% a 62% e pleno embaixo.
+     * O texto nunca fica sobre a foto crua; a montanha aparece no meio, como nas Fileiras.
+     */
+    private fun veuInteiro(c: Canvas, h: Float) {
+        val t = bounds.top.toFloat()
+        val noite = DesignTokens.NIGHT and 0xFFFFFF
+        degrade.shader = LinearGradient(0f, t, 0f, t + h,
+            intArrayOf((0x8C shl 24) or noite, (0x9E shl 24) or noite, (0xD9 shl 24) or noite, (0xFF shl 24) or noite),
+            floatArrayOf(0f, 0.35f, 0.62f, 1f), Shader.TileMode.CLAMP)
+        c.drawRect(bounds.left.toFloat(), t, bounds.right.toFloat(), bounds.bottom.toFloat(), degrade)
+        degrade.shader = null
     }
 
-    companion object {
-        /**
-         * Barra: véu de cima atrás do título e da pílula (Noite a 60% indo a 0 até 26% da altura); sem véu até
-         * [BARRA_DEGRADE]; embaixo a foto escurece até o Noite a 90% em [BARRA_ESCURO] e fica assim até o fim.
-         * Antes eram dois retângulos com um degradê cada; num degradê só, com as mesmas paradas, dá o mesmo pixel.
-         */
-        fun veuBarra(): Pair<IntArray, FloatArray> {
-            val noite = DesignTokens.NIGHT and 0xFFFFFF
-            return intArrayOf((0x99 shl 24) or noite, noite, noite, (0xE6 shl 24) or noite, (0xE6 shl 24) or noite) to
-                floatArrayOf(0f, 0.26f, BARRA_DEGRADE, BARRA_ESCURO, 1f)
-        }
-
-        /**
-         * Véu da tela inteira (prévia aprovada 26/11/2026): Noite a 55% no alto, 62% a um terço, 85% a 62% e pleno
-         * embaixo. O texto nunca fica sobre a foto crua; a montanha aparece no meio, como nas Fileiras.
-         */
-        fun veuInteiro(): Pair<IntArray, FloatArray> {
-            val noite = DesignTokens.NIGHT and 0xFFFFFF
-            return intArrayOf((0x8C shl 24) or noite, (0x9E shl 24) or noite, (0xD9 shl 24) or noite, (0xFF shl 24) or noite) to
-                floatArrayOf(0f, 0.35f, 0.62f, 1f)
-        }
-
+    private companion object {
         /** Onde a foto começa a escurecer e onde chega ao Noite quase pleno (fração da altura), no jeito Barra. */
         const val BARRA_DEGRADE = 0.38f
         const val BARRA_ESCURO = 0.70f
