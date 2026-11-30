@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.TvShell
+import br.paulo.tvlauncher.TvAccessibility
 import android.content.Context
 import android.content.pm.PackageManager
 import android.media.AudioManager
@@ -10,7 +12,6 @@ import android.os.Looper
 import android.os.PowerManager
 import android.provider.Settings
 import android.util.Log
-import br.paulo.tvlauncher.AutorizaShizukuService
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.ProtetorTela
@@ -19,7 +20,6 @@ import br.paulo.tvlauncher.mcp.TunelTailscale
 import br.paulo.tvlauncher.panel.PainelControle
 import br.paulo.tvlauncher.panel.PainelSaude
 import br.paulo.tvlauncher.privilege.AutoPairing
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
 import br.paulo.tvlauncher.privilege.Privilegio
 import br.paulo.tvlauncher.privilege.SaudeAcesso
@@ -85,17 +85,17 @@ object SofyRepairTv {
      * tela; sem ela não há como saber e é melhor não acusar). Assunto "app:<pacote>" (as ferramentas de app entram).
      */
     fun expectApp(ctx: Context, pkg: String, afterMs: Long = 8_000) {
-        if (pkg.isBlank() || AutorizaShizukuService.instancia == null) return
+        if (pkg.isBlank() || TvAccessibility.service == null) return
         val at = System.currentTimeMillis()
-        expect(ctx, "app:$pkg", emptySet(), afterMs) { AutorizaShizukuService.instancia == null || (JanelaNaFrente.vistoEm[pkg] ?: 0L) >= at - 500 }
+        expect(ctx, "app:$pkg", emptySet(), afterMs) { TvAccessibility.service == null || (JanelaNaFrente.vistoEm[pkg] ?: 0L) >= at - 500 }
     }
 
     /** Abri uma tela (nossa ou do sistema) pelo [intent]: em [afterMs] o pacote dela tem que ter aparecido. */
     fun expectScreen(ctx: Context, subject: String, intent: android.content.Intent, needs: Set<Need> = emptySet(), afterMs: Long = 6_000) {
-        if (AutorizaShizukuService.instancia == null) return
+        if (TvAccessibility.service == null) return
         val pkg = intent.component?.packageName ?: runCatching { ctx.packageManager.resolveActivity(intent, 0)?.activityInfo?.packageName }.getOrNull() ?: return
         val at = System.currentTimeMillis()
-        expect(ctx, subject, needs, afterMs) { AutorizaShizukuService.instancia == null || (JanelaNaFrente.vistoEm[pkg] ?: 0L) >= at - 500 }
+        expect(ctx, subject, needs, afterMs) { TvAccessibility.service == null || (JanelaNaFrente.vistoEm[pkg] ?: 0L) >= at - 500 }
     }
 
     // ---------------------------------------------------------------- porta 1: sondas
@@ -110,7 +110,7 @@ object SofyRepairTv {
 
     private val probes = listOf(
         Probe(Type.ACCESS_LOST, "shell") { SaudeAcesso.shellEsperado(it) && (SaudeAcesso.shellDownMs(it) ?: 0L) >= SHELL_DOWN_MS },
-        Probe(Type.ACCESS_LOST, "accessibility") { Config.SERVICO_TECLAS_SEMPRE_LIGADO && SaudeAcesso.shellEsperado(it) && AutorizaShizukuService.instancia == null },
+        Probe(Type.ACCESS_LOST, "accessibility") { Config.SERVICO_TECLAS_SEMPRE_LIGADO && SaudeAcesso.shellEsperado(it) && TvAccessibility.service == null },
         Probe(Type.ACCESS_LOST, "wireless_debug") {
             Config.DEPURACAO_SEM_FIO_SEMPRE_LIGADA && SaudeAcesso.shellEsperado(it) && wifi(it) &&
                 Settings.Global.getInt(it.contentResolver, "adb_wifi_enabled", 0) != 1
@@ -388,18 +388,18 @@ object SofyRepairTv {
     private fun runTool(app: Context, c: SofyRepair.Case, tool: Tool): Boolean? {
         val pkg = c.subject.removePrefix("app:").takeIf { c.subject.startsWith("app:") && Regex("[A-Za-z0-9_.]+").matches(it) }
         return when (tool) {
-            Tool.GRANT_PERMISSIONS -> GuardiaoShizuku.verificarECurar(app) != null
+            Tool.GRANT_PERMISSIONS -> TvShell.checkAndHeal(app) != null
             Tool.RELIGHT_ACCESSIBILITY -> { Privilegio.religarAcessibilidade(app); true }
             Tool.RELIGHT_WIRELESS_DEBUG -> { Privilegio.religarDepuracaoSemFio(app); true }
-            Tool.RECONNECT_SHELL -> { GuardiaoShizuku.garantir(app, "Sofy", mesmoSemFalta = true); GuardiaoShizuku.comando(app, "echo ok", 30_000)?.contains("ok") == true }
+            Tool.RECONNECT_SHELL -> { TvShell.ensure(app, "Sofy", evenIfFine = true); TvShell.run(app, "echo ok", 30_000)?.contains("ok") == true }
             Tool.REPAIR_SHELL -> if (AutoPairing.maybe(app, SaudeAcesso.shellDownMs(app))) true else null
             Tool.RESTART_TUNNEL -> { prefs(app).edit().putLong("tunnel_restart", System.currentTimeMillis()).apply(); TunelTailscale.reiniciar(); true }
             Tool.REFRESH_DATA -> refreshers[c.subject]?.let { it(app); true } ?: false
             Tool.FREE_MEMORY -> PainelSaude.liberar(app) != null
             Tool.RESTART_APP -> pkg != null && pkg != app.packageName && (JanelaNaFrente.pacote != pkg || env(app, System.currentTimeMillis()).idle) &&
-                GuardiaoShizuku.comando(app, "am force-stop $pkg", 15_000) != null
+                TvShell.run(app, "am force-stop $pkg", 15_000) != null
             Tool.CLEAR_APP_CACHE -> pkg != null && pkg != app.packageName &&
-                GuardiaoShizuku.comando(app, "pm clear --cache-only $pkg", 20_000)?.contains("Success") == true
+                TvShell.run(app, "pm clear --cache-only $pkg", 20_000)?.contains("Success") == true
             Tool.DISABLE_FEATURE -> switches[c.subject]?.invoke(app) ?: false
             Tool.RESTART_LAUNCHER -> {
                 if (app.getSystemService(AudioManager::class.java)?.isMusicActive == true) return false

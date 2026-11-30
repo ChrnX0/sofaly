@@ -52,9 +52,14 @@ object SofyCommunityTv {
     fun daily(ctx: Context, now: Long) {
         val app = ctx.applicationContext
         val p = prefs(app)
+        // Envio e recebimento têm relógios separados: uma passada com "Ajudar outras casas" ainda desligado não
+        // gasta a vaga do envio (30/11: o 1º envio da Sala atrasava até 20 h depois de ligar o switch).
+        if (sharing(app) && now - p.getLong("community_sent_at", 0L) >= GAP_MS) {
+            p.edit().putLong("community_sent_at", now).apply()
+            send(app)
+        }
         if (now - p.getLong("community_at", 0L) < GAP_MS) return
         p.edit().putLong("community_at", now).apply()
-        if (sharing(app)) send(app)
         receive(app, now)
     }
 
@@ -71,7 +76,12 @@ object SofyCommunityTv {
     }
 
     private fun send(app: Context) {
-        val obj = todayBody(app) ?: return
+        // Sem lições nem regras não há o que mandar, mas o evento sai mesmo assim: "rodou e não tinha nada"
+        // fica diferente de "não rodou" no observador.
+        val obj = todayBody(app) ?: run {
+            SofyBusTv.emit(app, SofyBus.Source.SOFY, "community_sent", ok = true, detail = "nada a mandar")
+            return
+        }
         val lessons = obj.optJSONArray("lessons")?.length() ?: 0
         val rules = obj.optJSONArray("rules")?.length() ?: 0
         val body = obj.toString().toByteArray()

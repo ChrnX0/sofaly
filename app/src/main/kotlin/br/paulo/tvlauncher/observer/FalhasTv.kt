@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.TvNotice
 import android.app.Activity
 import android.content.Context
@@ -12,7 +13,6 @@ import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.ConfigLauncherActivity
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.player.PlayerArmazem
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.SaudeAcesso
 import java.net.HttpURLConnection
 import java.net.URL
@@ -84,7 +84,7 @@ object FalhasTv {
                 Falhas.Conserto.ACERTAR_RELOGIO -> a.startActivity(Intent(Settings.ACTION_DATE_SETTINGS))
                 Falhas.Conserto.LIBERAR_ESPACO -> a.startActivity(Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS))
                 Falhas.Conserto.RELIGAR_SHELL -> {
-                    GuardiaoShizuku.garantir(a, "falha 2.3", mesmoSemFalta = true)
+                    TvShell.ensure(a, "falha 2.3", evenIfFine = true)
                     TvNotice.quick(a.applicationContext, botao(a, t), a.getString(R.string.elv_f_religando))
                 }
                 Falhas.Conserto.ENTRAR_TUNEL -> a.startActivity(Intent(a, ConfigLauncherActivity::class.java)

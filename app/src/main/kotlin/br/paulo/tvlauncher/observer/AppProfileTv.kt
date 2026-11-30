@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.TvShell
 import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
 import android.content.Context
@@ -7,7 +8,6 @@ import android.util.Log
 import br.paulo.tvlauncher.family.Diario
 import br.paulo.tvlauncher.family.Perfil
 import br.paulo.tvlauncher.player.OnDemandTv
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.SaudeAcesso
 import org.json.JSONArray
 import org.json.JSONObject
@@ -120,7 +120,7 @@ object AppProfileTv {
         if (!runCatching { SaudeAcesso.shellEsperado(ctx) }.getOrDefault(false)) return 0
         val alvos = cards.map { it.pkg }.filter { it != keep && it != front && it != ctx.packageName }.take(12)
         if (alvos.isEmpty()) return 0
-        runCatching { GuardiaoShizuku.comando(ctx, alvos.joinToString("; ") { "am kill $it" }, 15_000) }
+        runCatching { TvShell.run(ctx, alvos.joinToString("; ") { "am kill $it" }, 15_000) }
         return alvos.size
     }
 
@@ -191,7 +191,7 @@ object AppProfileTv {
         if (!runCatching { SaudeAcesso.shellEsperado(ctx) }.getOrDefault(false)) return null
         dev.edit().putLong("apps_crashes_at", now).apply()
         val out = runCatching {
-            GuardiaoShizuku.comando(ctx, "dumpsys dropbox --print data_app_crash data_app_anr | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2} |^Process:'", 20_000)
+            TvShell.run(ctx, "dumpsys dropbox --print data_app_crash data_app_anr | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2} |^Process:'", 20_000)
         }.getOrNull() ?: return null
         val fmt = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US)
         val found = AppProfile.parseDropbox(out.lineSequence()) { d -> runCatching { fmt.parse(d)?.time }.getOrNull() }
@@ -326,7 +326,7 @@ object AppProfileTv {
         val cards = HashMap(s.cards)
         if (runCatching { SaudeAcesso.shellEsperado(app) }.getOrDefault(false)) {
             for (tip in t.filter { it.advice == AppProfile.Advice.RECOMPILE }.take(2)) {
-                val out = runCatching { GuardiaoShizuku.comando(app, "cmd package compile -m speed-profile -f ${tip.pkg}", 180_000) }.getOrNull()
+                val out = runCatching { TvShell.run(app, "cmd package compile -m speed-profile -f ${tip.pkg}", 180_000) }.getOrNull()
                 val ok = out?.contains("Success") == true
                 if (ok) cards[tip.pkg]?.let { cards[tip.pkg] = AppProfile.noteCompiled(it, now); addPending(app, "recompile", "${tip.pkg}|$now") }
                 SofyBusTv.emit(app, SofyBus.Source.SOFY, "acted_recompile", ok = ok)
@@ -446,7 +446,7 @@ object AppProfileTv {
         // Tentativas e o resultado da última: a Sofy se acusa se o tempo de abrir nunca chega (SofySelfCheck, ideia 38).
         dev.edit().putLong("apps_starts_tried", now).putInt("apps_starts_tries", dev.getInt("apps_starts_tries", 0) + 1).apply()
         val out = runCatching {
-            GuardiaoShizuku.comando(ctx, "logcat -d -b events -v epoch -s wm_activity_launch_time am_activity_launch_time", 15_000)
+            TvShell.run(ctx, "logcat -d -b events -v epoch -s wm_activity_launch_time am_activity_launch_time", 15_000)
         }.getOrNull()
         if (out == null) { dev.edit().putString("apps_starts_last", "o shell não respondeu").apply(); return s }
         val since = dev.getLong("apps_starts_at", 0L)

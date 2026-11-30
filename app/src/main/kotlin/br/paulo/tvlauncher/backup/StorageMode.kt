@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.backup
 
+import br.paulo.tvlauncher.TvShell
 import android.app.usage.StorageStatsManager
 import android.content.Context
 import android.content.pm.ApplicationInfo
@@ -51,7 +52,7 @@ object StorageMode {
 
     /** Lê discos e volumes pelo shell. null = sem shell. */
     fun ler(ctx: Context): Estado? {
-        val saida = GuardiaoShizuku.comando(ctx,
+        val saida = TvShell.run(ctx,
             "sm list-disks adoptable; echo ---; sm list-volumes all; echo ---; sm get-primary-storage-uuid; echo ---; df -k /mnt/expand/* 2>/dev/null",
             15_000) ?: return null
         val partes = saida.split(Regex("(?m)^---\\s*$"))
@@ -87,7 +88,7 @@ object StorageMode {
     fun medir(ctx: Context, comum: String): Double? {
         if (!StorageModeRules.caminhoSeguro(comum)) return null
         val f = "$comum/.sofaly-speed-test"
-        val saida = GuardiaoShizuku.comando(ctx, "dd if=/dev/zero of='$f' bs=1048576 count=32 conv=fsync 2>&1; rm -f '$f'", 60_000)
+        val saida = TvShell.run(ctx, "dd if=/dev/zero of='$f' bs=1048576 count=32 conv=fsync 2>&1; rm -f '$f'", 60_000)
         val v = saida?.let { StorageModeRules.velocidadeDd(it) } ?: return null
         // Guarda pelo nome do volume (o fim do caminho): a tela e o painel recomendam sozinhos da próxima vez.
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putFloat("speed:" + comum.substringAfterLast('/').lowercase(), v.toFloat()).apply()
@@ -110,7 +111,7 @@ object StorageMode {
     /** Formata. APAGA o pen drive. null = deu certo; senão o motivo. Até 20 min (o Android mede o disco ao adotar). */
     fun formatar(ctx: Context, disco: String, modo: StorageModeRules.Modo, comumPorcento: Int): String? {
         val cmd = StorageModeRules.comandoParticao(disco, modo, comumPorcento) ?: return "invalid"
-        val saida = GuardiaoShizuku.comando(ctx, cmd, 20 * 60_000L)
+        val saida = TvShell.run(ctx, cmd, 20 * 60_000L)
         val motivo = StorageModeRules.falhaParticao(saida)
         Log.i(TAG, "$cmd => ${motivo ?: "ok"}")
         if (motivo == null) AppStorage.atualizarEmFundo(ctx)
@@ -124,7 +125,7 @@ object StorageMode {
     fun moverCompartilhado(ctx: Context, uuid: String?): String? {
         val alvo = uuid ?: "internal"
         if (uuid != null && !StorageModeRules.uuidSeguro(uuid)) return "invalid"
-        val saida = GuardiaoShizuku.comando(ctx, "pm move-primary-storage $alvo", 30 * 60_000L)
+        val saida = TvShell.run(ctx, "pm move-primary-storage $alvo", 30 * 60_000L)
         return AppStorageRules.falha(saida)
     }
 

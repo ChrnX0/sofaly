@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.TvAccessibility
+import br.paulo.tvlauncher.TvOwner
 import android.app.admin.DevicePolicyManager
 import android.content.ComponentName
 import android.content.Context
@@ -9,7 +11,6 @@ import android.os.Looper
 import android.os.UserManager
 import android.util.Log
 import br.paulo.tvlauncher.AdminReceiver
-import br.paulo.tvlauncher.AutorizaShizukuService
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.HoraMudouReceiver
 import br.paulo.tvlauncher.resources.R
@@ -93,7 +94,7 @@ object TravaRelogio {
      */
     @Synchronized
     fun ajustar(ctx: Context) {
-        val donos = PrivilegioDO.somosDonos(ctx)
+        val donos = TvOwner.isOwner(ctx)
         // Tempo de tela por dia (ideia 33) também: mudar a data da TV zeraria a cota.
         val ligada = Extras.ligado(ctx, Extras.Chave.HORA_DORMIR) || Extras.ligado(ctx, Extras.Chave.TEMPO_TELA)
         val restricao = if (donos) restricaoNossa(ctx) else false
@@ -137,7 +138,7 @@ object TravaRelogio {
         Fundo.rodar {
             ajustar(app)
             Handler(Looper.getMainLooper()).post {
-                val servico = AutorizaShizukuService.instancia ?: return@post
+                val servico = TvAccessibility.service ?: return@post
                 // Só a janela de verdade: o pacoteNaFrente guardado pode ser de um app já fechado (fecharia à toa).
                 val pacote = try { servico.rootInActiveWindow?.packageName } catch (e: Exception) { null }
                 HoraDormirTv.janela(servico, pacote)   // sem janela, fora do horário ou app liberado: não faz nada
