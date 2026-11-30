@@ -1901,7 +1901,12 @@ class MainActivity : Activity() {
         if (!parental.ativo) return true
         // Ler e montar a lista inteira (dezenas de milhares de canais) a cada volta à HOME pesava na TV de 32 bits (#554).
         // O veredito só muda quando muda o canal ou um arquivo do player (listas, parental, grupos): guarda o último.
-        val chave = u.id + "|" + (java.io.File(filesDir, "player").listFiles().orEmpty()
+        // As listas podem estar no pen drive (PlayerArmazem.pastaCatalogo, 29/11/2026): entram na chave também.
+        val pastaPlayer = java.io.File(filesDir, "player")
+        val catalogo = PlayerArmazem.pastaCatalogo(this)
+        val arquivos = pastaPlayer.listFiles().orEmpty().toList() +
+            (if (catalogo.absolutePath == pastaPlayer.absolutePath) emptyList() else catalogo.listFiles().orEmpty().toList())
+        val chave = u.id + "|" + (arquivos
             .filter { it.isFile && it.name != "ultimo.json" }.sortedBy { it.name }
             .joinToString(",") { "${it.name}:${it.length()}:${it.lastModified()}" })
         liberadoMemo?.let { (k, v) -> if (k == chave) return v }
