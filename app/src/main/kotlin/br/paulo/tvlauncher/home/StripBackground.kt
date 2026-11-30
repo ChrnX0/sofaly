@@ -305,7 +305,7 @@ class GlassDrawable(private val foto: Bitmap, private val gaveta: Boolean = fals
         if (b == null || b.width != pw || b.height != ph || b.isRecycled) {
             if (b != null && (b.width != pw || b.height != ph)) refeitas++
             if (refeitas > MAX_REFEITAS || pw <= 0 || ph <= 0) { pintar(c, w.toFloat(), h.toFloat()); sobreDireto(c, w, h); return }
-            b = Images.create("home/GlassDrawable", pw, ph, Bitmap.Config.ARGB_8888)
+            b = Images.create("home/StripBackground", pw, ph, Bitmap.Config.ARGB_8888)
             val cc = Canvas(b)
             cc.scale(pw / w.toFloat(), ph / h.toFloat()); cc.translate(-bounds.left.toFloat(), -bounds.top.toFloat())
             pintar(cc, w.toFloat(), h.toFloat())
