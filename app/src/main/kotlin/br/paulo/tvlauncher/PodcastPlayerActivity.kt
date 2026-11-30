@@ -88,6 +88,8 @@ class PodcastPlayerActivity : Activity() {
         const val SEGUIR_L = 266
         const val SEGUIR_N = 3
         const val ANDAR_BARRA = 0; const val ANDAR_BOTOES = 1; const val ANDAR_SEGUIR = 2
+        /** Tamanho da imagem dos véus ([veusProntos]): 16:9, esticada para a tela. */
+        const val VEU_L = 192; const val VEU_A = 108
     }
 
     private enum class Acao { VOLTAR, ALTERNAR, AVANCAR, TEXTO, VELOCIDADE, SOM, DORMIR }
@@ -191,6 +193,23 @@ class PodcastPlayerActivity : Activity() {
         setShadowLayer(dp(6f), 0f, 0f, 0x99000000.toInt())
     }
 
+    /**
+     * Os dois véus da tela (da esquerda para a direita e de cima para baixo) pintados uma vez numa imagem pequena e
+     * esticada (30/11/2026, otimização geral). Antes eram duas Views de tela cheia com GradientDrawable: no Mali da TV
+     * cada degradê de tela cheia custa ~15 ms de placa de vídeo por quadro (Fileiras, #699), e esta tela redesenha 2 a 4
+     * vezes por segundo enquanto toca. Uma imagem pronta esticada é o mesmo desenho (degradês lisos) com o custo de uma.
+     */
+    private fun veusProntos(): android.graphics.drawable.Drawable {
+        fun noite(a: Int) = (a shl 24) or (br.paulo.tvlauncher.DesignTokens.NIGHT and 0xFFFFFF)
+        val b = br.paulo.tvlauncher.image.Images.create("PodcastPlayerActivity", VEU_L, VEU_A, android.graphics.Bitmap.Config.ARGB_8888)
+        val c = Canvas(b)
+        GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(noite(0x88), noite(0xCC), noite(0xE6)))
+            .apply { setBounds(0, 0, VEU_L, VEU_A) }.draw(c)
+        GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(noite(0), noite(0), noite(0xF0)))
+            .apply { setBounds(0, 0, VEU_L, VEU_A) }.draw(c)
+        return android.graphics.drawable.BitmapDrawable(resources, b).apply { isFilterBitmap = true }
+    }
+
     private fun montar(): View {
         // A raiz guarda o foco (as teclas são tratadas no dispatchKeyEvent; nenhuma view do Android anda com elas).
         val raiz = FrameLayout(this).apply {
@@ -205,12 +224,7 @@ class PodcastPlayerActivity : Activity() {
         }
         raiz.addView(arte, FrameLayout.LayoutParams(-1, -1))
         // Véus: a capa desfocada dá a cor da tela, mas o texto e os botões ficam sempre legíveis.
-        raiz.addView(View(this).apply {
-            background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(0x88121212.toInt(), 0xCC121212.toInt(), 0xE6121212.toInt()))
-        }, FrameLayout.LayoutParams(-1, -1))
-        raiz.addView(View(this).apply {
-            background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0x00121212, 0x00121212, 0xF0121212.toInt()))
-        }, FrameLayout.LayoutParams(-1, -1))
+        raiz.addView(View(this).apply { background = veusProntos() }, FrameLayout.LayoutParams(-1, -1))
 
         capa = CapaOuvir(this, 22f).apply { fonte(fonteForte); cobrir = true; elevation = dp(14f) }
         raiz.addView(capa, FrameLayout.LayoutParams(dpi(CAPA), dpi(CAPA)).apply { marginStart = dpi(MARGEM); topMargin = dpi(TOPO) })
