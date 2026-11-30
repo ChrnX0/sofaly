@@ -219,12 +219,13 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
      * barra única ([faixa] fica ligada junto); só o desenho muda ([RowsLayer]).
      */
     var fileiras = false
+        set(v) { if (field == v) return; field = v; aplicarModo(); posicionar(animar = false) }
     /**
      * Atualização de relógio (a barra de progresso anda a cada minuto): troca textos e barras no lugar, sem anunciar o
      * item em foco de novo (TalkBack/"Ler o foco") nem rodar aoMudar (arte, vitrine, mundo na ilha). Revisão, 30/11/2026.
+     * Campo simples, sem setter: o #754 pôs este campo entre `fileiras` e o setter dela, e o tique passou a refazer o modo.
      */
     var silencioso = false
-        set(v) { if (field == v) return; field = v; aplicarModo(); posicionar(animar = false) }
     var opcoesFileiras: RowsHome.Options
         get() = rows.opcoes
         set(v) { rows.opcoes = v; if (fileiras) posicionar(animar = false) }
