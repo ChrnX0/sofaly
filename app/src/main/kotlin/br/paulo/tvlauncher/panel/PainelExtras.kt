@@ -78,8 +78,8 @@ object PainelExtras {
         ultimoRecadoLink = agora
         val r = TvNotice.show(app, p.titulo.ifEmpty { app.getString(R.string.recado_link_titulo) }, p.texto, p.segundos,
             sound = true, keepIfScreenOff = false, stay = AvisoRegras.Fica.ATENCAO)
-        PainelArmazem.registrar(app, ip, "recado por link", r.name.lowercase())
-        return if (r == TvNotice.Result.SHOWN) ok() else erro(409, r.name.lowercase())
+        PainelArmazem.registrar(app, ip, "recado por link", r.word)
+        return if (r == TvNotice.Result.SHOWN) ok() else erro(409, r.word)
     }
 
     /** Cria (ou troca) o link do recado. Devolve o token, que só aparece agora. */
@@ -273,10 +273,7 @@ object PainelExtras {
                 val bytes = try { Base64.decode(o.optString("imagem"), Base64.DEFAULT) } catch (e: Exception) { return erro(400, "imagem inválida") }
                 val r = RecadoImagem.mostrar(app, o.optString("texto").ifBlank { null }, bytes,
                     if (o.has("segundos")) o.optInt("segundos") else null) ?: return erro(400, "imagem inválida (JPEG, PNG ou WebP até 4 MB)")
-                PainelArmazem.registrar(app, ip, "recado com foto (${bytes.size / 1024} KB)", when (r) {
-                    TvNotice.Result.SHOWN -> "mostrado"; TvNotice.Result.KEPT -> "guardado"
-                    TvNotice.Result.DROPPED -> "descartado"; TvNotice.Result.NO_ACCESSIBILITY -> "sem_acessibilidade"
-                })
+                PainelArmazem.registrar(app, ip, "recado com foto (${bytes.size / 1024} KB)", r.word)
                 if (r == TvNotice.Result.SHOWN) ok() else erro(409, "a acessibilidade do launcher está desligada, ou a TV está dormindo")
             }
             // ---- 2ª leva (10/11/2026)

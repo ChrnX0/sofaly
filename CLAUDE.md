@@ -171,7 +171,9 @@ which references shaped the result.
 ## Build, test, measure
 
 - JDK 21, Android SDK 36, Gradle wrapper 8.14, AGP 8.11, Kotlin 2.2. `./gradlew assembleRelease`;
-  JVM tests: `./gradlew testReleaseUnitTest` (or `scripts/testes-puros.sh`).
+  JVM tests: `./gradlew testReleaseUnitTest` (the reference). `scripts/testes-puros.sh <Test>` compiles one pure
+  test with kotlinc and a hand-kept file list per test; 24 of those lists were already stale on 30/11/2026, so a FALHOU there
+  is not proof of a bug (AcmeClientTest via `scripts/acme-pebble.sh` still uses it).
 - Screen test (idea 96): `./gradlew testReleaseUnitTest -Ptelas` draws the main screens with Robolectric (native
   graphics, 960x540 dp TV, en + pt) into `app/build/telas/` and fails if text shrank, got cut, overlaps other text or
   focus vanished, compared with `app/src/test/telas/referencia.json`. Changed a screen on purpose (or fixed one)? Rerun

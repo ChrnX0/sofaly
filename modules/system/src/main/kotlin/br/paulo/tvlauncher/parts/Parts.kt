@@ -25,9 +25,6 @@ object Parts {
     /** Nomes dos splits instalados agora (partes e as de arquitetura, ex.: "config.armeabi_v7a"). Vazio = APK cheio. */
     fun splits(ctx: Context): List<String> = fresh(ctx).splitNames?.toList().orEmpty()
 
-    /** APK cheio (o de sempre): sem split nenhum, todas as partes estão dentro. */
-    fun fullApk(ctx: Context): Boolean = splits(ctx).isEmpty()
-
     fun has(ctx: Context, part: String): Boolean = splits(ctx).let { it.isEmpty() || part in it }
 
     /** A pasta de libs nativas de agora (muda de lugar a cada instalação, inclusive a de uma parte). */

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -18,5 +19,19 @@ class TvNoticeWiringTest {
         assertTrue("TvNotice mora no :core", CodeSource.file("TvNotice.kt").path.replace('\\', '/').contains("/core/src/main/"))
         val codigo = core.lines().map { it.trim() }.filterNot { it.startsWith("*") || it.startsWith("/*") || it.startsWith("//") }
         assertTrue("sem AvisoTv no código do :core (só nos comentários)", codigo.none { it.contains("AvisoTv") })
+    }
+
+    /**
+     * As palavras que saem do app (registro do painel, 409 do webhook do recado, resposta do adb) são as de antes da
+     * refatoração, em português, iguais aos nomes do AvisoTv.Resultado. Revisão, 30/11/2026: o #751 trocou para
+     * "shown"/"dropped" sem querer, ao usar o nome do enum.
+     */
+    @Test fun palavrasDoResultadoSaoAsDeSempre() {
+        assertEquals(listOf("mostrado", "guardado", "descartado", "sem_acessibilidade"), TvNotice.Result.entries.map { it.word })
+        assertEquals(AvisoTv.Resultado.entries.map { it.name.lowercase() }, TvNotice.Result.entries.map { it.word })
+        val fora = listOf("panel/PainelExtras.kt", "panel/PainelWeb.kt", "ControleShizukuReceiver.kt", "network/UnifiCliente.kt")
+            .flatMap { CodeSource.file(it.substringAfterLast('/')).readLines() }
+        assertTrue("ninguém manda o nome em inglês do TvNotice.Result para fora",
+            fora.none { Regex("""(TvNotice\.show|simular)\(.*\)\.name\.lowercase\(\)""").containsMatchIn(it) })
     }
 }

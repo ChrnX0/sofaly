@@ -1740,7 +1740,7 @@ object PainelWeb {
         val r = TvNotice.show(app, app.getString(br.paulo.tvlauncher.resources.R.string.pg_recado), texto, segundos, sound = o.optBoolean("som", true), keepIfScreenOff = true, stay = AvisoRegras.Fica.ATENCAO)
         Gatilhos.disparar(app, Gatilhos.Evento.RECADO_CHEGOU)   // elevação 10.6
         // O texto não vai para o registro, só o tamanho (mesma regra do "digitar"): o registro é para ver o que mexeu na TV.
-        PainelArmazem.registrar(app, ip, "recado de ${texto.length} caractere(s)", r.name.lowercase())
+        PainelArmazem.registrar(app, ip, "recado de ${texto.length} caractere(s)", r.word)
         return when (r) {
             TvNotice.Result.SHOWN -> json(200, JSONObject().put("ok", true).put("situacao", "na tela"))
             TvNotice.Result.KEPT -> json(200, JSONObject().put("ok", true).put("situacao", "guardado"))

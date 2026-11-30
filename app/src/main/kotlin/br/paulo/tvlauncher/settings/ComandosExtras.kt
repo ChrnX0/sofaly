@@ -110,7 +110,7 @@ import java.io.File
  *  - compat                JSON do aparelho para a página "Funciona no seu aparelho?" (Compatibilidade.kt)
  *  - compat_texto          o mesmo em uma linha por teste
  *  - planos / planos_texto   tela "Conhecer o Pro" / plano atual e o que cada recurso exige (Planos.kt)
- *  - visual                link com o código do visual desta TV (tema por QR, VisualCodigo)
+ *  - visual_link           link com o código do visual desta TV (tema por QR, VisualCodigo)
  *  - visual_aplicar --es codigo <código ou link>   aplica um visual recebido
  *  - watchnext             o Watch Next dos outros apps é legível neste aparelho? (WatchNextTv)
  * Sofy (20/11/2026, SofyDrawable):
@@ -411,7 +411,7 @@ object ComandosExtras {
         "hospede_encerrar" -> { val app = ctx.applicationContext; Fundo.rodar("hospede-adb") { ModoHospede.encerrarEstadia(app) }; "limpando; ver depois com hospede" }
         "planos" -> abrir(ctx, ConhecerProActivity::class.java)   // tela "Conhecer o Pro" (venda ainda desligada)
         "planos_texto" -> Planos.texto(Planos.atual(ctx))
-        "visual" -> VisualCodigoTv.link(ctx)   // tema por QR: o link com o código do visual desta TV
+        "visual_link" -> VisualCodigoTv.link(ctx)   // tema por QR (era "visual", que o ramo de cima já pegava: nunca rodava): o link com o código do visual desta TV
         "visual_aplicar" -> VisualCodigoTv.aplicar(ctx, i.getStringExtra("codigo") ?: "")?.joinToString("\n") ?: "código inválido"
         "watchnext" -> WatchNextTv.diagnostico(ctx).toString(2)   // dá para ler o "continuar" dos outros apps aqui?
         "lg_procurar" -> VolumeLg.procurar(i.getStringExtra("ip") ?: "").joinToString("\n") { (ip, m) -> "$ip ${m.nome} ${m.modelo}" }

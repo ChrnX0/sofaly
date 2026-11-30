@@ -13,8 +13,13 @@ import br.paulo.tvlauncher.weather.AvisoRegras
  * e o resultado é [Result.NO_ACCESSIBILITY], o mesmo de uma TV sem o serviço ligado.
  */
 object TvNotice {
-    /** O que aconteceu com o aviso (espelha AvisoTv.Resultado). */
-    enum class Result { SHOWN, KEPT, DROPPED, NO_ACCESSIBILITY }
+    /**
+     * O que aconteceu com o aviso (espelha AvisoTv.Resultado). [word] é a palavra que sai do app (registro do painel,
+     * resposta 409 do webhook do recado, resultado do adb): a de sempre, em português, para quem já lê essas respostas.
+     */
+    enum class Result(val word: String) {
+        SHOWN("mostrado"), KEPT("guardado"), DROPPED("descartado"), NO_ACCESSIBILITY("sem_acessibilidade")
+    }
 
     /** Quem desenha o aviso (o AvisoTv). */
     interface Display {

@@ -23,12 +23,6 @@ object ClockStyle {
 
     fun format(ctx: Context) = Format.entries.getOrElse(Extras.numero(ctx, KEY_FORMAT, 0)) { Format.AUTO }
     fun color(ctx: Context) = Color.entries.getOrElse(Extras.numero(ctx, KEY_COLOR, 0)) { Color.DEFAULT }
-    fun nextFormat(ctx: Context) = Format.entries[(format(ctx).ordinal + 1) % Format.entries.size].also {
-        Extras.definirNumero(ctx, KEY_FORMAT, it.ordinal)
-    }
-    fun nextColor(ctx: Context) = Color.entries[(color(ctx).ordinal + 1) % Color.entries.size].also {
-        Extras.definirNumero(ctx, KEY_COLOR, it.ordinal)
-    }
 
     /** O padrão do TextClock para [f]; [sistema24] = o Android está em 24 h. Puro (ClockStyleTest). */
     fun pattern(f: Format, sistema24: Boolean): String = when (f) {
