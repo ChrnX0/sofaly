@@ -234,7 +234,7 @@ object CruzLogica {
 
     fun andamento(oQue: String?, fracao: Float?, falta: String?): String = listOfNotNull(
         oQue?.trim()?.takeIf { it.isNotEmpty() },
-        fracao?.takeIf { it >= 0.01f && it < 0.995f }?.let { "${kotlin.math.round(it * 100).toInt()}%" },
+        ProgressRules.shown(fracao)?.let { "${kotlin.math.round(it * 100).toInt()}%" },
         falta?.trim()?.takeIf { it.isNotEmpty() }?.replace(' ', NBSP),
     ).joinToString("$NBSP· ")
     private const val NBSP = '\u00A0'

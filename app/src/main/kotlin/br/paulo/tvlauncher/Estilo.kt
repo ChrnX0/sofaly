@@ -197,7 +197,7 @@ object Estilo {
     /** Véu do foco [FocusStyle.VEIL]: branco a 10% com fio branco a 38%. */
     const val VEU_TINTA = 0x1AFFFFFF
     const val VEU_BORDA = 0x61FFFFFF
-    /** Anel do foco [FocusStyle.RING]: a espessura do anel da barra (StripHome.ANEL) e um véu laranja a 12%. */
+    /** Anel do foco [FocusStyle.RING]: 3 dp de anel e um véu laranja a 12%. */
     const val ANEL_DP = 3
     const val ANEL_TINTA = 0x1FFF6A2B
     /** Fio que separa as opções de uma lista (régua: separar por fio, não por caixa): branco a 12%. */

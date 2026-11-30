@@ -168,11 +168,11 @@ internal fun MainActivity.atualizarCruz() {
         ?.let { BarraTempo.faltam(this, BarraTempo.duracao(it.duracao - it.ms)) }   // arredonda como a ficha (teste 100%, 23/11/2026: 1 h 35 × 1 h 36)
     // Quanto já foi visto (barra no pé do ícone em Continuar): filme/série pela posição salva; TV, o programa no ar.
     fun visto(f: PlayerArmazem.FichaHome, serie: Boolean): Float? = posicoesHome[f.chave]
-        ?.takeIf { it.duracao > 0 && (serie || Vod.deveRetomar(it)) }?.let { (it.ms.toFloat() / it.duracao).coerceIn(0f, 1f) }
+        ?.takeIf { serie || Vod.deveRetomar(it) }?.let { ProgressRules.fraction(it.ms, it.duracao) }
     // Bloco de guia com mais de 6 h (o canal sem grade põe um título só para o dia todo; Sala, 25/11/2026: "Ding-Ding Pula ·
     // 42% · faltam 14 h 2 min"): mostra o título, sem % nem quanto falta, que ali não querem dizer nada.
     val blocoLongo = programa != null && programa.fim - programa.inicio > CruzLogica.PROGRAMA_LONGO_MS
-    val noAr = programa?.takeIf { it.fim > it.inicio && !blocoLongo }?.let { ((agora - it.inicio).toFloat() / (it.fim - it.inicio)).coerceIn(0f, 1f) }
+    val noAr = programa?.takeIf { it.fim > it.inicio && !blocoLongo }?.let { ProgressRules.fraction(agora - it.inicio, it.fim - it.inicio) }
     // Sem internet: Séries, Filmes, Rádio e Podcasts avisam antes do OK (Na rede, TV gravada e pendrive seguem normais).
     val precisa = if (semInternetCruz) getString(R.string.cruz_precisa_internet) else null
     // A situação de cada item (1ª linha do canto de baixo à direita), sempre "rótulo + o quê · % · quanto falta" (Paulo, 18/11/2026 14:15
@@ -186,7 +186,7 @@ internal fun MainActivity.atualizarCruz() {
         falta?.takeIf { it.isNotBlank() }?.let { CruzLogica.Situacao(getString(R.string.cruz_canto_parou), CruzLogica.andamento(oQue, fracao, it), origem, listOfNotNull(tira)) }
     fun situacaoTocando(tipo: String): CruzLogica.Situacao? = ouvindoCruz?.takeIf { it.first == tipo && it.second.isNotBlank() }
         ?.let { CruzLogica.Situacao(getString(R.string.cruz_canto_tocando), it.second, tipo, listOf(getString(R.string.cruz_tocando, it.second))) }
-    fun fracaoPodcast(p: Podcasts.Posicao): Float? = if (p.durMs > 0) (p.ms.toFloat() / p.durMs).coerceIn(0f, 1f) else null
+    fun fracaoPodcast(p: Podcasts.Posicao): Float? = ProgressRules.fraction(p.ms, p.durMs)
     val cats = ArrayList<HomeCruz.Categoria>()
     // Opções de cada mundo (WorldOptions, 22/11/2026): nome trocado e mundo escondido; a ordem entra em appsDe/jogos/apps.
     fun categoria(k: CruzLogica.Categoria, nome: Int, tipo: IconeCruz.Tipo, itens: List<HomeCruz.Item>) {

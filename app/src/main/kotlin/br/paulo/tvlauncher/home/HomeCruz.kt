@@ -452,6 +452,7 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
             cats = novas
             for ((j, c) in novas.withIndex()) for ((i, it) in c.itens.withIndex()) preencher(viewsItem[j][i], it)
             if (faixa && !fileiras) strip.atualizarTexto(cats, estado.cat)
+            if (faixa && fileiras && ::rows.isInitialized) rows.atualizarBarras(cats)
             // O item em foco mudou de texto ou ícone (canal novo, episódio novo): a arte e o TalkBack acompanham.
             val agora = itemAtual()
             if (!silencioso && agora != null && (antes?.nome != agora.nome || antes.sub != agora.sub || antes.icone !== agora.icone || antes.situacao != agora.situacao)) avisarMudanca()
@@ -926,7 +927,7 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         val principal = CruzLogica.partes(item.sub, CruzLogica.tirarDoItem(item.situacao)).principal
         if (v.principal != principal || v.sub.text.toString() != principal) { v.principal = principal; v.sub.text = principal }
         v.sub.visibility = if (principal.isEmpty()) View.GONE else View.VISIBLE
-        val p = item.progresso
+        val p = ProgressRules.shown(item.progresso)
         if (p == null) { if (v.icone.foreground != null) v.icone.foreground = null }
         else {
             val b = v.barra ?: BarraProgresso().also { v.barra = it }
