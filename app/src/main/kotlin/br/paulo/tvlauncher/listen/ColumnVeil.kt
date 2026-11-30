@@ -38,6 +38,12 @@ class ColumnVeil(ctx: Context, private val larguraEsquerda: Int) : View(ctx) {
         /** Véu da esquerda (o texto da coluna fica sempre legível). */
         val ESQUERDA = intArrayOf(0xCC121212.toInt(), 0x99121212.toInt(), 0x00121212)
 
+        /** Pinta o véu em (0, 0, w, h) de [c]: o mesmo desenho da View, para ir dentro do fundo de vidro (GlassDrawable.sobre). */
+        fun pintar(c: Canvas, w: Float, h: Float, larguraEsquerda: Int) {
+            if (w <= 0f || h <= 0f) return
+            c.drawRect(0f, 0f, w, h, Paint().apply { shader = shader(h.toInt(), larguraEsquerda) })
+        }
+
         /** O véu esquerdo por cima do de cima, como as duas Views antigas (GradientDrawable com cores espaçadas por igual). */
         fun shader(altura: Int, larguraEsquerda: Int): Shader = ComposeShader(
             LinearGradient(0f, 0f, 0f, altura.toFloat(), CIMA_BAIXO, null, Shader.TileMode.CLAMP),

@@ -274,13 +274,63 @@ class GlassDrawable(private val foto: Bitmap, private val gaveta: Boolean = fals
     private val veu = Paint().apply { color = (GlassBackground.VEU shl 24) or (DesignTokens.NIGHT and 0xFFFFFF) }
     private val origem = Rect()
     private val destino = RectF()
+
+    /**
+     * Imagem pronta (30/11/2026, #714): foto + véus pintados UMA vez, no tamanho do recorte da foto (~800 x 450, ~1,4 MB),
+     * e cada quadro desenha só ela. Antes eram 3-4 camadas de tela cheia por quadro, e o Chromecast não dá conta: na
+     * Sala a Rádio ia a 61 ms por quadro; sem o fundo e o véu da coluna, 11 ms. A foto sai igual (o recorte é copiado
+     * 1:1 e ampliado como antes); só os degradês são feitos na resolução da foto (SinglePassBackgroundTest mede).
+     */
+    private var pronta: Bitmap? = null
+    private val pintaPronta = Paint(Paint.FILTER_BITMAP_FLAG)
+    /** Trocas de tamanho da imagem pronta; um tamanho que muda o tempo todo (animação) volta a pintar direto. */
+    private var refeitas = 0
+
+    /**
+     * O que vai por cima, dentro da imagem pronta, nas coordenadas da tela (0..w, 0..h). A CruzOuvir põe aqui o véu da
+     * coluna enquanto não há arte do que toca entre o fundo e ele: uma camada de tela cheia a menos por quadro.
+     */
+    var sobre: ((Canvas, Float, Float) -> Unit)? = null
+        set(v) { if (field !== v) { field = v; pronta = null; invalidateSelf() } }
+
     override fun draw(c: Canvas) {
-        val w = bounds.width().toFloat(); val h = bounds.height().toFloat()
-        if (w <= 0f || h <= 0f) return
+        val w = bounds.width(); val h = bounds.height()
+        if (w <= 0 || h <= 0) return
+        recortar(w.toFloat(), h.toFloat())
+        // No tamanho do recorte, a foto nítida (800 x 450) é copiada 1:1 e ampliada como antes. A foto do Vidro (borrada,
+        // 1/8) é pequena demais para os degradês: aí a imagem pronta fica com metade da tela.
+        val cheia = origem.width() >= w / 4
+        val pw = if (cheia) origem.width() else (w + 1) / 2; val ph = if (cheia) origem.height() else (h + 1) / 2
+        var b = pronta
+        if (b == null || b.width != pw || b.height != ph || b.isRecycled) {
+            if (b != null && (b.width != pw || b.height != ph)) refeitas++
+            if (refeitas > MAX_REFEITAS || pw <= 0 || ph <= 0) { pintar(c, w.toFloat(), h.toFloat()); sobreDireto(c, w, h); return }
+            b = Images.create("home/GlassDrawable", pw, ph, Bitmap.Config.ARGB_8888)
+            val cc = Canvas(b)
+            cc.scale(pw / w.toFloat(), ph / h.toFloat()); cc.translate(-bounds.left.toFloat(), -bounds.top.toFloat())
+            pintar(cc, w.toFloat(), h.toFloat())
+            sobreDireto(cc, w, h)
+            pronta = b
+        }
+        c.drawBitmap(b, null, bounds, pintaPronta)
+    }
+
+    private fun sobreDireto(c: Canvas, w: Int, h: Int) {
+        val f = sobre ?: return
+        c.save(); c.translate(bounds.left.toFloat(), bounds.top.toFloat()); f(c, w.toFloat(), h.toFloat()); c.restore()
+    }
+
+    /** O pedaço da foto que cobre a tela ("centerCrop"). */
+    private fun recortar(w: Float, h: Float) {
         val escala = maxOf(w / foto.width, h / foto.height)
         val vw = (w / escala).toInt().coerceAtMost(foto.width); val vh = (h / escala).toInt().coerceAtMost(foto.height)
         val x0 = (foto.width - vw) / 2; val y0 = (foto.height - vh) / 2
-        origem.set(x0, y0, x0 + vw, y0 + vh); destino.set(bounds)
+        origem.set(x0, y0, x0 + vw, y0 + vh)
+    }
+
+    /** O desenho de antes (foto recortada + véu do modo), em [c] nas coordenadas de [bounds]. */
+    private fun pintar(c: Canvas, w: Float, h: Float) {
+        destino.set(bounds)
         // O Noite por baixo só aparece se a foto tiver transparência: a foto cobre a tela toda (recorte que preenche).
         // Era uma camada de tela cheia a mais em todo quadro (30/11/2026, Rádio/Jogos a ~30 quadros/s na Sala;
         // SinglePassBackgroundTest confere que o pixel não muda).
@@ -326,6 +376,7 @@ class GlassDrawable(private val foto: Bitmap, private val gaveta: Boolean = fals
     }
 
     private companion object {
+        const val MAX_REFEITAS = 4
         /** Onde a foto começa a escurecer e onde chega ao Noite quase pleno (fração da altura), no jeito Barra. */
         const val BARRA_DEGRADE = 0.38f
         const val BARRA_ESCURO = 0.70f

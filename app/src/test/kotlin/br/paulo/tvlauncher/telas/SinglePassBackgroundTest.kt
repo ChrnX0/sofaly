@@ -90,10 +90,45 @@ class SinglePassBackgroundTest {
             val velho = Bitmap.createBitmap(b.width(), b.height(), Bitmap.Config.ARGB_8888)
             GlassDrawable(f, barra = barra, tudo = !barra).apply { bounds = b }.draw(Canvas(novo))
             antigo(Canvas(velho), f, b, barra)
-            // mesma foto, mesmo drawBitmap, mesmo véu: só sai o Noite que ficava escondido atrás da foto
+            // Imagem pronta (#714): a foto é copiada 1:1 e ampliada como antes; só os degradês são feitos na resolução
+            // da foto e ampliados junto. Diferença de arredondamento, nunca de desenho.
             val (pior, onde) = diferencaMaxima(novo, velho, 0)
-            assertTrue("${if (barra) "barra" else "tudo"} ${b.width()}x${b.height()}: diferença $pior em $onde", pior == 0)
+            assertTrue("${if (barra) "barra" else "tudo"} ${b.width()}x${b.height()}: diferença $pior em $onde", pior <= LIMITE_PRONTA)
         }
+    }
+
+    /** A imagem pronta é feita uma vez: o segundo quadro reaproveita (o ganho na Sala: 61 -> 11 ms com o véu junto). */
+    @Test fun imagemProntaFeitaUmaVez() {
+        val g = GlassDrawable(foto(), tudo = true).apply { bounds = Rect(0, 0, 320, 180) }
+        val campo = GlassDrawable::class.java.getDeclaredField("pronta").apply { isAccessible = true }
+        g.draw(Canvas(Bitmap.createBitmap(320, 180, Bitmap.Config.ARGB_8888)))
+        val primeira = campo.get(g)
+        g.draw(Canvas(Bitmap.createBitmap(320, 180, Bitmap.Config.ARGB_8888)))
+        assertTrue("pronta depois do 1º quadro", primeira != null)
+        assertTrue("2º quadro reaproveita a imagem", campo.get(g) === primeira)
+    }
+
+    /** O véu da coluna dentro do vidro (GlassDrawable.sobre) = o vidro com a View ColumnVeil por cima. */
+    @Test fun veuDentroDoVidroIgualAoVeuPorCima() {
+        val ctx = RuntimeEnvironment.getApplication()
+        val f = foto(); val b = Rect(0, 0, 320, 180); val esquerda = 120
+        val velho = Bitmap.createBitmap(320, 180, Bitmap.Config.ARGB_8888)
+        Canvas(velho).also { c ->
+            antigo(c, f, b, barra = true)
+            ColumnVeil(ctx, esquerda).apply { layout(0, 0, 320, 180) }.draw(c)
+        }
+        val novo = Bitmap.createBitmap(320, 180, Bitmap.Config.ARGB_8888)
+        GlassDrawable(f, barra = true).apply {
+            bounds = b
+            sobre = { c, w, h -> ColumnVeil.pintar(c, w, h, esquerda) }
+        }.draw(Canvas(novo))
+        val (pior, onde) = diferencaMaxima(novo, velho, 0)
+        assertTrue("vidro + véu da coluna: diferença $pior em $onde", pior <= LIMITE_PRONTA)
+    }
+
+    private companion object {
+        /** Diferença máxima por canal (0-255) da imagem pronta contra o desenho direto. */
+        const val LIMITE_PRONTA = 8
     }
 
     @Test fun vidroBarraIgualAoAntigo() = conferirVidro(barra = true)
