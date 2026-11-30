@@ -8,6 +8,7 @@ import android.widget.ImageView
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.player.M3u
 import br.paulo.tvlauncher.player.PlayerLogos
+import br.paulo.tvlauncher.image.BakedGradient
 
 /**
  * A cena do filme ou da série ATRÁS da ficha (18/11/2026, "usar tudo o que a lista dá"): a imagem larga que a lista já
@@ -27,11 +28,11 @@ object FundoFicha {
         // 960 px de largura bastam (fica atrás de um escuro) e custam ~1 MB na memória da TV de 2 GB.
         PlayerLogos.carregar(ctx, url, img, lado = 960)
         val escuro = View(ctx).apply {
-            background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+            background = BakedGradient.of("home/FundoFicha", ctx.resources, GradientDrawable.Orientation.LEFT_RIGHT,
                 intArrayOf(Estilo.FUNDO, Estilo.FUNDO, Estilo.alfa(Estilo.FUNDO, 0xB0), Estilo.alfa(Estilo.FUNDO, 0x70)))
         }
         val baixo = View(ctx).apply {
-            background = GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP,
+            background = BakedGradient.of("home/FundoFicha", ctx.resources, GradientDrawable.Orientation.BOTTOM_TOP,
                 intArrayOf(Estilo.FUNDO, Estilo.alfa(Estilo.FUNDO, 0x00)))
         }
         painel.addView(img, 0, FrameLayout.LayoutParams(-1, -1))

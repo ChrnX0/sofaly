@@ -2509,7 +2509,10 @@ class MainActivity : Activity() {
         override fun run() {
             ui.removeCallbacks(this)
             if (!homeNaFrente || isDestroyed) return
-            if (br.paulo.tvlauncher.home.BottomBar.strip(this@MainActivity)) atualizarCruz()
+            if (br.paulo.tvlauncher.home.BottomBar.strip(this@MainActivity)) {
+                cruz?.silencioso = true
+                try { atualizarCruz() } finally { cruz?.silencioso = false }
+            }
             ui.postDelayed(this, PROGRESSO_MS)
         }
     }
