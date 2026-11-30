@@ -9,6 +9,7 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import br.paulo.tvlauncher.network.CasaHA
 import br.paulo.tvlauncher.family.RecadoImagem
+import br.paulo.tvlauncher.image.BakedGradient
 
 /**
  * Câmera da casa como fundo (21/11/2026, item 2 do plano para passar o Projectivy: "câmera como fundo, liga com a Casa").
@@ -32,11 +33,11 @@ class CameraBackground(ctx: Context, private val camera: String, private val emS
     private var falhasSeguidas = 0
 
     init {
-        background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0xFF1E1E1E.toInt(), 0xFF0B0B0B.toInt()))
+        background = BakedGradient.of("home/CameraBackground", ctx.resources, GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0xFF1E1E1E.toInt(), 0xFF0B0B0B.toInt()))
         camadas.forEach { addView(it, LayoutParams(-1, -1)) }
         // Véu embaixo, onde ficam os nomes da cruz (o mesmo cuidado da Galeria).
         addView(View(ctx).apply {
-            background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0x330A0C08, 0x000A0C08, 0xC0080907.toInt()))
+            background = BakedGradient.of("home/CameraBackground", ctx.resources, GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0x330A0C08, 0x000A0C08, 0xC0080907.toInt()))
         }, LayoutParams(-1, -1))
     }
 
