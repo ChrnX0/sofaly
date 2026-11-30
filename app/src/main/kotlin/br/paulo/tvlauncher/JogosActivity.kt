@@ -349,7 +349,7 @@ class JogosActivity : Activity() {
             TurmaDiscord.Status.AUSENTE -> R.string.turma_ausente
             TurmaDiscord.Status.OCUPADO -> R.string.turma_ocupado
         })
-        return when { m.jogo == null -> status; m.status == TurmaDiscord.Status.ONLINE -> m.jogo; else -> "$status · ${m.jogo}" }
+        return when { m.jogo == null -> status; m.status == TurmaDiscord.Status.ONLINE -> m.jogo!!; else -> "$status · ${m.jogo}" }
     }
 
     private fun prateleiraOpcoes(): CruzOuvir.Prateleira {
