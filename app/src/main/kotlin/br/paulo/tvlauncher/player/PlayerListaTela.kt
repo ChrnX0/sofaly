@@ -25,6 +25,7 @@ import br.paulo.tvlauncher.settings.Fontes
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import br.paulo.tvlauncher.image.BakedGradient
 
 /**
  * Player universal, lista completa (06/11/2026): a tela de canais que abre com OK por cima do vídeo.
@@ -86,7 +87,8 @@ class PlayerListaTela(
     val raiz: FrameLayout = FrameLayout(act).apply {
         visibility = View.GONE
         // Escuro à esquerda, mais claro à direita: o vídeo continua aparecendo atrás do detalhe.
-        background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(Estilo.alfa(Estilo.FUNDO, 0xF5), Estilo.alfa(Estilo.FUNDO, 0xE6), Estilo.alfa(Estilo.FUNDO, 0xB3)))
+        // Fita pronta esticada (BakedGradient): degradê de tela cheia por cima do vídeo pesava na placa de vídeo da TV.
+        background = BakedGradient.of("player/PlayerListaTela", act.resources, GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(Estilo.alfa(Estilo.FUNDO, 0xF5), Estilo.alfa(Estilo.FUNDO, 0xE6), Estilo.alfa(Estilo.FUNDO, 0xB3)))
     }
     // Coluna esquerda nova (14/11/2026, esboço tv.png aprovado): ações fixas, LISTAS, Todos e Esportes fixos, A a Z rolando.
     // 14/11/2026 (Paulo): título só "TV", com Buscar e Filtro em botões ao lado, para caber Gravações no bloco.
