@@ -289,8 +289,9 @@ private fun corDoIconeDaAsa(tipo: String): Int =
  */
 internal fun MainActivity.detalheDoFoco(v: View): String {
     fun dentro(alvo: View) = generateSequence(alvo as View?) { it.parent as? View }.any { it === v }
-    // Sem previsão de chuva a linha fica vazia: aí a Ilha mostra a máxima e a mínima do dia (Sala 30/11: só "23°" repetia a asa).
-    if (dentro(txtChuva)) return txtChuva.text?.toString()?.takeIf { it.isNotBlank() }
+    // Pela temperatura, não pela linha da chuva (que já saiu da asa e fez a Ilha mostrar só "23°", Sala v480148).
+    // Sem linha de chuva, a Ilha mostra a máxima e a mínima do dia.
+    if (dentro(txtTemp)) return txtChuva.text?.toString()?.takeIf { it.isNotBlank() }
         ?: listOf(txtMax.text, txtMin.text).map { it?.toString().orEmpty() }.filter { it.any(Char::isDigit) }.joinToString("   ")
             .ifEmpty { txtTemp.text.toString() }
     if (v.getTag(R.id.tag_asa_data) == true) return android.text.format.DateFormat.format(
