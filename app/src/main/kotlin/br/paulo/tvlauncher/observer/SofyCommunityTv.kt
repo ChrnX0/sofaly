@@ -100,7 +100,7 @@ object SofyCommunityTv {
         val told = runCatching { JSONObject(pr.getString("community_told", null) ?: "{}") }.getOrDefault(JSONObject())
         told.keys().asSequence().toList().forEach { if (now - told.optLong(it) > SofyShare.LESSON_TTL_MS) told.remove(it) }
         // A lição desta TV mesma não precisa vir do servidor: a Sofy daqui já contou.
-        val mine = SofyShare.lessons(AppProfileTv.allCards(app), now).map { SofyShare.key(it) }.toSet()
+        val mine = runCatching { AppProfileTv.toldHere(app, now) }.getOrDefault(emptySet())
         val news = SofyShare.relevant(list.map { it.first }, installed, told.keys().asSequence().toSet() + mine)
         val homes = list.associate { SofyShare.key(it.first) to it.second }
         SofyBusTv.emit(app, SofyBus.Source.SOFY, "community_received", detail = "${list.size} lições, ${news.size} valem aqui")
