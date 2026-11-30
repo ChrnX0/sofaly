@@ -56,6 +56,8 @@ class LauncherApp : Application() {
         RelaySign.headers = { m, p, b -> br.paulo.tvlauncher.relay.RelayTv.assinatura(m, p, b) }
         // Módulos de área: o aviso na tela (TvNotice, no :core) é desenhado pelo AvisoTv, que mora no app.
         TvNotice.display = AvisoTv.comoTvNotice
+        // Módulos de área: shell, acessibilidade e Device Owner (ganchos do :core) moram no app.
+        CoreHooks.connect()
         // Módulo :weather: a fonte pelo plano mora no app.
         br.paulo.tvlauncher.weather.WeatherHost.kind = { c -> br.paulo.tvlauncher.weather.DataSources.weather(c) }
         // Módulo :media: fichas pelo TMDB conforme contrato, plano e chave (DataSources, no app).
