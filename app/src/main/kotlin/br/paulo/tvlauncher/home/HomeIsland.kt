@@ -224,11 +224,16 @@ private fun MainActivity.montarAsas(topo: ViewGroup, pilula: View) {
             android.transition.TransitionManager.beginDelayedTransition(it, android.transition.ChangeBounds()
                 .setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).setInterpolator(Estilo.curva()))
         }
-        // A ilha cresce para os dois lados e não pode passar por cima das asas (Sala v480203: "Chuva 53% em 7 h" cobria
-        // o "53%" da asa do clima). O texto fica no espaço livre entre as asas; o que não couber rola (marquee).
-        if (mostrar) {
-            txt.maxWidth = larguraLivreDoFoco(pilula, esquerda, direita, txt)
-            txt.ellipsize = TextUtils.TruncateAt.MARQUEE; txt.marqueeRepeatLimit = -1
+        // A ilha não pode passar por cima das asas (Sala v480203: "Chuva 53% em 7 h" cobria o "53%" da asa do clima) e
+        // centrada na tela sobravam só ~9 letras (v480256), com ~250 px livres à direita. Com texto, ela vai para o
+        // centro do VÃO entre as asas e usa o vão inteiro; o que nem assim couber rola (marquee). Sem texto, volta ao centro.
+        val desvio = if (mostrar) vaoDoFoco(pilula, esquerda, direita, txt).let { (largura, centro) ->
+            txt.maxWidth = largura; centro } else 0f
+        if (mostrar) { txt.ellipsize = TextUtils.TruncateAt.MARQUEE; txt.marqueeRepeatLimit = -1 }
+        if (pilula.translationX != desvio) {
+            if (capaPronta && !semAnimacoes()) pilula.animate().translationX(desvio)
+                .setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).setInterpolator(Estilo.curva()).start()
+            else pilula.translationX = desvio
         }
         txt.text = texto
         txt.isSelected = mostrar
@@ -342,19 +347,22 @@ internal class CambioGlyph(private val cor: Int) : Drawable() {
 private const val ILHA_FOCO_MAX = 300
 
 /**
- * Quanto o texto do foco pode ocupar sem a ilha (centrada) encostar nas asas: o dobro do menor meio-vão entre o centro
- * da ilha e cada asa, menos o resto da ilha (hora, fio, folgas). Posições sem a translação do deslize das asas.
+ * O vão livre entre as asas para a ilha com o texto do foco: a largura máxima do texto (o vão menos hora, fio e folgas)
+ * e quanto a ilha anda do centro da tela até o centro do vão. Posições sem translação (deslize das asas, desvio da ilha).
  */
-private fun MainActivity.larguraLivreDoFoco(pilula: View, esquerda: View, direita: View, txt: View): Int {
-    val maximo = dp(ILHA_FOCO_MAX)
-    if (pilula.width == 0 || esquerda.width == 0 || direita.width == 0) return maximo
+private fun MainActivity.vaoDoFoco(pilula: View, esquerda: View, direita: View, txt: View): Pair<Int, Float> {
+    val maximo = dp(ILHA_FOCO_MAX + 160)
+    val palco = pilula.parent as? View
+    if (palco == null || pilula.width == 0 || esquerda.width == 0 || direita.width == 0) return dp(ILHA_FOCO_MAX) to 0f
     fun x(v: View) = IntArray(2).also { v.getLocationOnScreen(it) }[0] - v.translationX.toInt()
-    val centro = x(pilula) + pilula.width / 2
-    val meioVao = minOf(centro - (x(esquerda) + esquerda.width), x(direita) - centro) - dp(12)
+    val inicio = x(esquerda) + esquerda.width + dp(12)
+    val fim = x(direita) - dp(12)
     val grupo = ilhaEventoGrupo?.takeIf { it.visibility == View.VISIBLE }?.width ?: 0
     val foco = if (txt.visibility == View.VISIBLE) txt.width + dp(29) else 0
     val resto = pilula.width - grupo - foco + dp(29)   // hora + folgas da ilha + o fio que entra
-    return (2 * meioVao - resto).coerceIn(dp(80), maximo)
+    val largura = (fim - inicio - resto).coerceIn(dp(80), maximo)
+    val centroTela = x(palco) + palco.width / 2
+    return largura to ((inicio + fim) / 2 - centroTela).toFloat()
 }
 
 /** Quanto [v] (uma peça da faixa de cima) desliza para o centro quando a faixa recolhe: as asas somem atrás da ilha. */
