@@ -282,6 +282,8 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         // O tema do sistema também refaz os cards: trocado em Ajustes, vale na volta para a home (o tema vale em TODO o sistema).
         val look = br.paulo.tvlauncher.settings.SystemLook.atual
         if (mundoNovo || o != opcoesDesenhadas || look != lookDesenhado) { refazerCards(c, o); opcoesDesenhadas = o; lookDesenhado = look }
+        // Trilha (#714, 30/11/2026): o mundo na tela entra no contexto do SLOW_HOME e no arquivo de queda.
+        if (mundoNovo) br.paulo.tvlauncher.observer.ScreenTrail.marcar("mundo_" + c.cat.id, "Home")
         mundoDesenhado = cat; idsDesenhados = ids; formatoDesenhado = fmt
         val s = sel.coerceIn(0, (cards.size - 1).coerceAtLeast(0))
         val sCol = StripHome.coluna(s, grade)
