@@ -261,7 +261,7 @@ private fun MainActivity.asasSoIcones(esquerda: ViewGroup, direita: LinearLayout
         }, LinearLayout.LayoutParams(dp(20), dp(20)).apply { marginEnd = dp(8) })
         data.addView(RelogioTela(this, data = true).apply {
             format12Hour = "d"; format24Hour = "d"
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, Estilo.Leitura.DICA)
+            textSize = Estilo.Leitura.DICA   // em sp, o papel de leitura do sistema
             setTextColor(textoClaro); typeface = fonteUi; includeFontPadding = false
         })
         data.setTag(R.id.tag_asa_data, true)
