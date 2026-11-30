@@ -27,17 +27,22 @@ object FotosProtetor {
     const val TROCA_MS = 60_000L
     private val EXTENSOES = setOf("jpg", "jpeg", "png", "webp")
 
-    fun pasta(ctx: Context) = File(ctx.filesDir, "fotos-protetor")
+    /** Interno de antes; com pen drive as fotos vão para lá (ExternalStore.filesMover, Paulo 29/11/2026). */
+    private fun interno(ctx: Context) = File(ctx.filesDir, "fotos-protetor")
+    fun pasta(ctx: Context): File = br.paulo.tvlauncher.ExternalStore.filesMover(ctx, "fotos-protetor", interno(ctx))
+    /** Onde há fotos: a pasta em uso e, com pen drive, as sobras do interno (enquanto movem ou se não couberam). */
+    private fun pastas(ctx: Context): List<File> = br.paulo.tvlauncher.ExternalStore.juntas(pasta(ctx), interno(ctx))
 
     /** Nome aceito: só letras, números, espaço, ponto, hífen e sublinhado, com extensão de imagem. Nada de "/" ou "..". */
     fun nomeValido(nome: String): Boolean =
         nome.length in 5..100 && Regex("""[\p{L}\p{N} ._-]+""").matches(nome) && !nome.startsWith(".") &&
             nome.substringAfterLast('.', "").lowercase() in EXTENSOES
 
-    fun listar(ctx: Context): List<File> =
-        pasta(ctx).listFiles { f -> f.isFile && nomeValido(f.name) }?.sortedBy { it.name.lowercase() } ?: emptyList()
+    fun listar(ctx: Context): List<File> = pastas(ctx).flatMap { d -> d.listFiles { f -> f.isFile && nomeValido(f.name) }.orEmpty().toList() }
+        .distinctBy { it.name }.sortedBy { it.name.lowercase() }
 
-    fun arquivo(ctx: Context, nome: String): File? = if (nomeValido(nome)) File(pasta(ctx), nome).takeIf { it.isFile } else null
+    fun arquivo(ctx: Context, nome: String): File? =
+        if (nomeValido(nome)) pastas(ctx).map { File(it, nome) }.firstOrNull { it.isFile } else null
 
     /**
      * Recebe uma foto do painel. Grava num temporário, confere que é mesmo uma imagem (o Android consegue ler as medidas)
@@ -62,7 +67,8 @@ object FotosProtetor {
             // Mesmo nome não apaga a foto que já está lá (duas "IMG_0001.jpg" de celulares diferentes): ganha "-2".
             // Escolher o nome e renomear juntos, sob trava: dois envios com o mesmo nome não pegam o mesmo "livre".
             synchronized(this) {
-                val destino = File(dir, nomeLivre(nome) { File(dir, it).exists() })
+                val todas = pastas(ctx)
+                val destino = File(dir, nomeLivre(nome) { n -> todas.any { File(it, n).exists() } })
                 if (!tmp.renameTo(destino)) return "não consegui gravar a foto na TV"
             }
             return null
@@ -83,7 +89,9 @@ object FotosProtetor {
         return nome
     }
 
-    fun apagar(ctx: Context, nome: String): Boolean = arquivo(ctx, nome)?.delete() == true
+    /** Apaga nas duas pastas (pen drive e interno): enquanto a foto muda de lugar, pode haver uma cópia em cada. */
+    fun apagar(ctx: Context, nome: String): Boolean =
+        nomeValido(nome) && pastas(ctx).map { File(it, nome) }.filter { it.isFile }.map { it.delete() }.any { it }
 
     /** Fator de redução (potência de 2) para a foto caber em [largura]x[altura] sem desperdício. */
     fun reducao(larguraFoto: Int, alturaFoto: Int, largura: Int, altura: Int): Int {

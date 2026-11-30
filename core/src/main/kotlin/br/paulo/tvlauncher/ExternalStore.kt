@@ -39,20 +39,68 @@ object ExternalStore {
     fun files(ctx: Context, area: String, interno: File, limparInterno: () -> Unit = { interno.deleteRecursively() }): File =
         escolher(ctx, area, interno, arquivos = true, limparInterno)
 
+    /**
+     * Como [files], para o que a pessoa pôs na TV e não se baixa de novo (fotos do descanso): ao passar para o pen
+     * drive, os arquivos do interno são MOVIDOS para lá (copia, confere o tamanho, só então apaga o do interno). O que
+     * não couber ou falhar fica no interno, e quem lista deve juntar as duas pastas ([juntas]). A cópia roda em segundo
+     * plano: enquanto não termina, cada foto está numa das duas pastas (nunca some).
+     */
+    fun filesMover(ctx: Context, area: String, interno: File): File {
+        val dir = escolher(ctx, area, interno, arquivos = true) {}
+        // Uma vez por processo e área (e de novo se o pen drive voltar depois de sair): o que sobrou no interno vai.
+        if (dir.absolutePath != interno.absolutePath && movidas.add(area + "|" + dir.absolutePath))
+            Fundo.rodar("pen-$area") { mover(interno, dir) }   // fotos grandes: nunca na thread de quem pediu a pasta
+        return dir
+    }
+
+    private val movidas = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+
+    /** A pasta em uso e, se for o pen drive, também a interna (sobras que não couberam): para listar as duas. */
+    fun juntas(dir: File, interno: File): List<File> =
+        if (dir.absolutePath == interno.absolutePath) listOf(dir) else listOf(dir, interno)
+
+    /**
+     * Move os arquivos de [de] para [para] (sem subpastas; nomes com "." no começo são temporários e ficam). Nome que já
+     * existe no destino: com o mesmo tamanho é a mesma foto (apaga a do interno); com outro tamanho, as duas ficam.
+     */
+    fun mover(de: File, para: File) {
+        // Cópia que caiu no meio (processo morto, pen drive tirado): recomeça do zero.
+        para.listFiles { f -> f.name.startsWith(".movendo-") }?.forEach { it.delete() }
+        val arquivos = de.listFiles { f -> f.isFile && !f.name.startsWith(".") }.orEmpty()
+        for (f in arquivos) runCatching {
+            val alvo = File(para, f.name)
+            if (alvo.exists()) { if (alvo.length() == f.length()) f.delete(); return@runCatching }
+            val tmp = File(para, ".movendo-" + f.name)
+            f.inputStream().use { i -> java.io.FileOutputStream(tmp).use { o -> i.copyTo(o); o.fd.sync() } }
+            if (tmp.length() == f.length() && tmp.renameTo(alvo)) f.delete() else tmp.delete()
+        }.onFailure { Log.w(TAG, "mover ${f.name}: ${it.javaClass.simpleName}") }
+    }
+
     /** Raiz do app no pen drive em uso agora (files), ou null. Barato: a resposta vale [ExternalStoreRules.VALIDADE_MS]. */
     fun pen(ctx: Context): File? = raiz(ctx, arquivos = true)
 
     private val limpas = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
 
     private fun escolher(ctx: Context, area: String, interno: File, arquivos: Boolean, limparInterno: () -> Unit): File {
-        val r = raiz(ctx, arquivos) ?: return interno.apply { mkdirs() }
+        val r = raiz(ctx, arquivos) ?: return semPen(area, interno)
         val dir = File(r, area)
-        if (!dir.isDirectory && !dir.mkdirs()) return interno.apply { mkdirs() }
+        if (!dir.isDirectory && !dir.mkdirs()) return semPen(area, interno)
         if (limpas.add(area)) {
             runCatching(limparInterno).onFailure { Log.w(TAG, "$area: limpar interno falhou: ${it.javaClass.simpleName}") }
             Log.i(TAG, "$area -> pen drive")
         }
         return dir
+    }
+
+    /**
+     * Sem pen drive: usa o interno e "esquece" que a área já foi limpa/movida. Assim, quando o pen drive volta, o que
+     * foi gravado no interno nesse meio tempo é limpo (cache) ou movido (fotos) de novo, sem esperar o app reiniciar
+     * (achado no teste da Sala, 30/11/2026: ~7 MB de catálogo ficavam no interno até reiniciar).
+     */
+    private fun semPen(area: String, interno: File): File {
+        limpas.remove(area)
+        movidas.removeIf { it.startsWith("$area|") }
+        return interno.apply { mkdirs() }
     }
 
     private fun raiz(ctx: Context, arquivos: Boolean): File? {
