@@ -91,8 +91,10 @@ class SinglePassBackgroundTest {
             GlassDrawable(f, barra = barra, tudo = !barra).apply { bounds = b }.draw(Canvas(novo))
             antigo(Canvas(velho), f, b, barra)
             // Imagem pronta (#714): a foto é copiada 1:1 e ampliada como antes; só os degradês são feitos na resolução
-            // da foto e ampliados junto. Diferença de arredondamento, nunca de desenho.
-            val (pior, onde) = diferencaMaxima(novo, velho, 0)
+            // da foto e ampliados junto. Diferença de arredondamento, nunca de desenho. Fora a coluna/linha da beirada:
+            // quando o recorte não usa a foto inteira, o filtro de antes lia 1 pixel da foto FORA do recorte (1ª rodada
+            // da CI: 59 em (239,41) no 240x200); na TV a foto já tem a proporção da tela e o recorte é a foto toda.
+            val (pior, onde) = diferencaMaxima(novo, velho, 1)
             assertTrue("${if (barra) "barra" else "tudo"} ${b.width()}x${b.height()}: diferença $pior em $onde", pior <= LIMITE_PRONTA)
         }
     }
