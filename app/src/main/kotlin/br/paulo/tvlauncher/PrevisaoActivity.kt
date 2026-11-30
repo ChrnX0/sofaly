@@ -22,7 +22,6 @@ import android.widget.LinearLayout
 import android.view.KeyEvent
 import android.widget.TextView
 import br.paulo.tvlauncher.alarm.Agenda
-import br.paulo.tvlauncher.alarm.FaixaDias
 import br.paulo.tvlauncher.home.EstadoCeu
 import br.paulo.tvlauncher.home.FundoVivo
 import br.paulo.tvlauncher.home.Grade
@@ -36,7 +35,6 @@ import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.Fontes
 import br.paulo.tvlauncher.settings.Tema
 import br.paulo.tvlauncher.weather.RainChance
-import br.paulo.tvlauncher.weather.Astronomia
 import br.paulo.tvlauncher.weather.ArcoSol
 import br.paulo.tvlauncher.weather.BarraAqi
 import br.paulo.tvlauncher.weather.Forecast

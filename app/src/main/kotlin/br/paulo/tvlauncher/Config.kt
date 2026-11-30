@@ -1,6 +1,5 @@
 package br.paulo.tvlauncher
 
-import br.paulo.tvlauncher.player.item
 import br.paulo.tvlauncher.weather.EclipseSolar
 import br.paulo.tvlauncher.weather.WeatherConfig
 

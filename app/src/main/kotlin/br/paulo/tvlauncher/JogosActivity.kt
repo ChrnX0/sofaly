@@ -26,7 +26,6 @@ import br.paulo.tvlauncher.games.TurmaDiscord
 import br.paulo.tvlauncher.games.TurmaDiscordTv
 import br.paulo.tvlauncher.home.CapaFoco
 import br.paulo.tvlauncher.home.CruzLogica
-import br.paulo.tvlauncher.home.IconeCruz
 import br.paulo.tvlauncher.home.SonsCruz
 import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.listen.CapaOuvir
