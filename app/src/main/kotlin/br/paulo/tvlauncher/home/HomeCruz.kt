@@ -219,6 +219,11 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
      * barra única ([faixa] fica ligada junto); só o desenho muda ([RowsLayer]).
      */
     var fileiras = false
+    /**
+     * Atualização de relógio (a barra de progresso anda a cada minuto): troca textos e barras no lugar, sem anunciar o
+     * item em foco de novo (TalkBack/"Ler o foco") nem rodar aoMudar (arte, vitrine, mundo na ilha). Revisão, 30/11/2026.
+     */
+    var silencioso = false
         set(v) { if (field == v) return; field = v; aplicarModo(); posicionar(animar = false) }
     var opcoesFileiras: RowsHome.Options
         get() = rows.opcoes
@@ -449,7 +454,7 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
             if (faixa && !fileiras) strip.atualizarTexto(cats, estado.cat)
             // O item em foco mudou de texto ou ícone (canal novo, episódio novo): a arte e o TalkBack acompanham.
             val agora = itemAtual()
-            if (agora != null && (antes?.nome != agora.nome || antes.sub != agora.sub || antes.icone !== agora.icone || antes.situacao != agora.situacao)) avisarMudanca()
+            if (!silencioso && agora != null && (antes?.nome != agora.nome || antes.sub != agora.sub || antes.icone !== agora.icone || antes.situacao != agora.situacao)) avisarMudanca()
             return
         }
         estado = if (assinatura == null) CruzLogica.inicial(novoMapa, lembrados, ultimoAberto?.substringAfter('|'))
