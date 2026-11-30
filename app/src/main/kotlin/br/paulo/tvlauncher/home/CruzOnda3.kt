@@ -22,8 +22,6 @@ object CruzOnda3 {
 
     // ---- modo ambiente
 
-    /** Parada este tempo na HOME (sem tecla), a cruz recua e ficam a arte e a hora grande. */
-    const val AMBIENTE_MS = 2 * 60_000L
     /** Ajustes do modo ambiente (bloco 7 do clone do Projectivy, o "modo ocioso" dele): depois de quanto tempo, quanto
      *  da tela inicial fica à vista e se a hora grande aparece. Índices em Extras.numero. */
     const val CHAVE_AMBIENTE_MIN = "cruz_ambiente_min"
