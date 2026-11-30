@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.TvNotice
+import br.paulo.tvlauncher.TvAccessibility
 import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
@@ -7,8 +9,6 @@ import android.net.Uri
 import android.os.Build
 import android.os.SystemClock
 import br.paulo.tvlauncher.Atualizador
-import br.paulo.tvlauncher.AutorizaShizukuService
-import br.paulo.tvlauncher.AvisoTv
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.ConfirmacoesTv
 import br.paulo.tvlauncher.Fundo
@@ -122,7 +122,7 @@ object McpPoder {
      * HomeActivity do Google aparecer antes de a nossa cobri-la). Sem acessibilidade, cai nele.
      */
     fun appNaFrente(): String? = try {
-        AutorizaShizukuService.instancia?.rootInActiveWindow?.packageName?.toString()
+        TvAccessibility.service?.rootInActiveWindow?.packageName?.toString()
     } catch (e: Exception) { null } ?: JanelaNaFrente.pacote
 
     /**
@@ -313,13 +313,13 @@ object McpPoder {
         val texto = Recado.limpar(a.optString("texto")) ?: throw McpProtocolo.ErroFerramenta("texto vazio ou com mais de ${Recado.MAX_CARACTERES} caracteres")
         val titulo = Recado.limpar(a.optString("titulo"))?.take(40) ?: app.getString(br.paulo.tvlauncher.resources.R.string.pg_recado)
         exigir(app, Confirmacoes.Acao.MCP_ACOES, txt(R.string.cf_aviso, texto.take(60)))
-        val r = AvisoTv.mostrar(app, titulo, texto, a.optInt("segundos", 30).coerceIn(5, 300), a.optBoolean("som"), guardarSeApagada = true, fica = AvisoRegras.Fica.ATENCAO)
+        val r = TvNotice.show(app, titulo, texto, a.optInt("segundos", 30).coerceIn(5, 300), a.optBoolean("som"), keepIfScreenOff = true, stay = AvisoRegras.Fica.ATENCAO)
         registrar(app, "aviso (MCP)", texto)
         return when (r) {
-            AvisoTv.Resultado.MOSTRADO -> "aviso na tela"
-            AvisoTv.Resultado.GUARDADO -> "a TV está dormindo: o aviso aparece quando a tela acender"
-            AvisoTv.Resultado.DESCARTADO -> "a TV está dormindo e o aviso foi descartado"
-            AvisoTv.Resultado.SEM_ACESSIBILIDADE -> throw McpProtocolo.ErroFerramenta("o serviço de acessibilidade do launcher está desligado")
+            TvNotice.Result.SHOWN -> "aviso na tela"
+            TvNotice.Result.KEPT -> "a TV está dormindo: o aviso aparece quando a tela acender"
+            TvNotice.Result.DROPPED -> "a TV está dormindo e o aviso foi descartado"
+            TvNotice.Result.NO_ACCESSIBILITY -> throw McpProtocolo.ErroFerramenta("o serviço de acessibilidade do launcher está desligado")
         }
     }
 

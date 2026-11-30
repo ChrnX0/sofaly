@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.TvNotice
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
@@ -10,7 +11,6 @@ import android.os.SystemClock
 import android.util.Log
 import android.view.KeyEvent
 import br.paulo.tvlauncher.AlarmesActivity
-import br.paulo.tvlauncher.AvisoTv
 import br.paulo.tvlauncher.BuscaActivity
 import br.paulo.tvlauncher.CalendarioActivity
 import br.paulo.tvlauncher.Config
@@ -146,7 +146,7 @@ object PedidoIa {
                     if (modo == Confirmacoes.Modo.PERGUNTAR) mostrar(app, p)
                     else {
                         responder(app, p.id, true)
-                        AvisoTv.rapido(app, if (origem == CanalTv.ORIGEM_VOZ) app.getString(R.string.pi_pedido_voz)
+                        TvNotice.quick(app, if (origem == CanalTv.ORIGEM_VOZ) app.getString(R.string.pi_pedido_voz)
                             else if (origem == CaixaComandoTv.ORIGEM || origem == BuscaActivity.ORIGEM) app.getString(R.string.cc_aviso_titulo) else "Claude",plano.acoes.joinToString(", ") { it.descricao })
                     }
                 }
@@ -294,9 +294,9 @@ object PedidoIa {
             }
             // Ideia 2 (14/11/2026): o que já existia por outro caminho (painel, voz), agora também no catálogo.
             is ComandosIa.Acao.Recado -> {
-                val r = AvisoTv.mostrar(app, app.getString(R.string.recado_link_titulo), a.texto, a.segundos, som = true,
-                    guardarSeApagada = true, fica = AvisoRegras.Fica.ATENCAO)
-                if (r == AvisoTv.Resultado.SEM_ACESSIBILIDADE) return "sem o serviço de acessibilidade"
+                val r = TvNotice.show(app, app.getString(R.string.recado_link_titulo), a.texto, a.segundos, sound = true,
+                    keepIfScreenOff = true, stay = AvisoRegras.Fica.ATENCAO)
+                if (r == TvNotice.Result.NO_ACCESSIBILITY) return "sem o serviço de acessibilidade"
             }
             is ComandosIa.Acao.Timer -> Timer.iniciar(app, a.minutos * 60, a.nome)
             is ComandosIa.Acao.DesligarEm -> if (a.minutos == 0) Desligamento.cancelar(app) else Desligamento.agendar(app, a.minutos)

@@ -173,7 +173,7 @@ object Desligamento {
         val ui = Handler(Looper.getMainLooper())
         val caminhos = listOf<Pair<String, () -> Boolean>>(
             "acessibilidade" to {
-                AutorizaShizukuService.instancia?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN) == true
+                TvAccessibility.service?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN) == true
             },
             "Device Owner" to { app.getSystemService(DevicePolicyManager::class.java).lockNow(); true },
         )
@@ -197,7 +197,7 @@ class DesligamentoReceiver : BroadcastReceiver() {
         if (intent.action == Desligamento.ACAO_DESLIGAR && marcado - System.currentTimeMillis() > 30_000) return
         when (intent.action) {
             Desligamento.ACAO_AVISO -> if (Desligamento.telaAcesa(ctx))
-                AvisoTv.rapido(ctx, ctx.getString(R.string.dl_um_minuto), ctx.getString(R.string.dl_para_nao, ctx.getString(R.string.lbl_nao_desligar)), 20)
+                TvNotice.quick(ctx, ctx.getString(R.string.dl_um_minuto), ctx.getString(R.string.dl_para_nao, ctx.getString(R.string.lbl_nao_desligar)), 20)
             Desligamento.ACAO_SUAVE -> if (Desligamento.telaAcesa(ctx)) SonoSuave.comecar(ctx, marcado)
             Desligamento.ACAO_DESLIGAR -> {
                 ctx.getSharedPreferences(Prefs.LAUNCHER, Context.MODE_PRIVATE).edit().remove(Desligamento.CHAVE).apply()

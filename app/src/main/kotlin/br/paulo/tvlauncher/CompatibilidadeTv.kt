@@ -94,7 +94,7 @@ object CompatibilidadeTv {
             versaoApp = BuildConfig.VERSION_NAME,
             versaoCode = BuildConfig.VERSION_CODE.toLong(),
             dono = PrivilegioDO.somosDonos(ctx),
-            acessibilidade = AutorizaShizukuService.instancia != null,
+            acessibilidade = TvAccessibility.service != null,
             homePreferida = homeNossa,
             aberturaMs = DesempenhoTv.aberturaMediana(ctx),
             acordarMs = lerAcordar(ctx),

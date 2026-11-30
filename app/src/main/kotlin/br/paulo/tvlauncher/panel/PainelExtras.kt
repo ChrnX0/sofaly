@@ -4,7 +4,6 @@ import br.paulo.tvlauncher.TvNotice
 import br.paulo.tvlauncher.alarm.NoiteCasa
 import android.content.Context
 import android.util.Base64
-import br.paulo.tvlauncher.AvisoTv
 import br.paulo.tvlauncher.Desfazer
 import br.paulo.tvlauncher.DesfazerRegras
 import br.paulo.tvlauncher.Fundo
@@ -77,10 +76,10 @@ object PainelExtras {
         if (agora - ultimoRecadoLink < RecadoLink.INTERVALO_MS) return erro(429, "devagar: 1 recado a cada 3 s")
         val p = RecadoLink.ler(corpo) ?: return erro(400, "mande {\"title\":\"...\",\"message\":\"...\",\"duration\":10}")
         ultimoRecadoLink = agora
-        val r = AvisoTv.mostrar(app, p.titulo.ifEmpty { app.getString(R.string.recado_link_titulo) }, p.texto, p.segundos,
-            som = true, guardarSeApagada = false, fica = AvisoRegras.Fica.ATENCAO)
+        val r = TvNotice.show(app, p.titulo.ifEmpty { app.getString(R.string.recado_link_titulo) }, p.texto, p.segundos,
+            sound = true, keepIfScreenOff = false, stay = AvisoRegras.Fica.ATENCAO)
         PainelArmazem.registrar(app, ip, "recado por link", r.name.lowercase())
-        return if (r == AvisoTv.Resultado.MOSTRADO) ok() else erro(409, r.name.lowercase())
+        return if (r == TvNotice.Result.SHOWN) ok() else erro(409, r.name.lowercase())
     }
 
     /** Cria (ou troca) o link do recado. Devolve o token, que só aparece agora. */

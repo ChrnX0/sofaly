@@ -248,10 +248,10 @@ class TimerActivity : Activity() {
     private fun marcar(seg: Int, nome: String) {
         Timer.iniciar(this, seg, nome)
         val titulo = if (nome.isNotEmpty()) " ($nome)" else ""
-        AvisoTv.rapido(this, "Timer", getString(R.string.tm_aviso_em, Timer.duracaoTexto(seg)) + titulo)
+        TvNotice.quick(this, "Timer", getString(R.string.tm_aviso_em, Timer.duracaoTexto(seg)) + titulo)
     }
 
-    private fun cancelar() = AvisoTv.rapido(this, "Timer",
+    private fun cancelar() = TvNotice.quick(this, "Timer",
         getString(if (Timer.cancelar(this)) R.string.tm_cancelada else R.string.tm_nenhuma))
 
     /**
@@ -280,8 +280,8 @@ class TimerActivity : Activity() {
             // Cronômetro (ideia 31): começa ou para; parado, mostra quanto marcou.
             val crono = Timer.cronometroInicio(this@TimerActivity) > 0
             addView(botao(getString(if (crono) R.string.tm_crono_parar else R.string.tm_crono_iniciar)) {
-                if (crono) Timer.pararCronometro(this@TimerActivity)?.let { AvisoTv.rapido(this@TimerActivity, getString(R.string.tm_crono), getString(R.string.tm_crono_marcou, it)) }
-                else { Timer.iniciarCronometro(this@TimerActivity); AvisoTv.rapido(this@TimerActivity, getString(R.string.tm_crono), getString(R.string.tm_crono_comecou)) }
+                if (crono) Timer.pararCronometro(this@TimerActivity)?.let { TvNotice.quick(this@TimerActivity, getString(R.string.tm_crono), getString(R.string.tm_crono_marcou, it)) }
+                else { Timer.iniciarCronometro(this@TimerActivity); TvNotice.quick(this@TimerActivity, getString(R.string.tm_crono), getString(R.string.tm_crono_comecou)) }
             }, android.widget.LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(Estilo.E2) })
             if (Timer.ativo(this@TimerActivity) != null) addView(botao(getString(R.string.tm_cancelar_atual)) { cancelar() },
                 android.widget.LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(Estilo.E1) })

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.TvAccessibility
 import android.content.ComponentName
 import android.content.Context
 import android.graphics.Rect
@@ -9,7 +10,6 @@ import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
-import br.paulo.tvlauncher.AutorizaShizukuService
 import br.paulo.tvlauncher.ConfirmacoesTv
 import br.paulo.tvlauncher.OuvinteNotificacoes
 import br.paulo.tvlauncher.resources.R
@@ -126,12 +126,12 @@ object McpPoder2 {
     private fun liberadoLer(app: Context) {
         if (!elementosSempre && !Extras.ligado(app, Extras.Chave.VER_TELA))
             erro("a opção 'Ver a tela pelo Claude' está desligada na TV (Configurações > Sistema > Extras)")
-        if (AutorizaShizukuService.instancia == null) erro("o serviço de acessibilidade do launcher está desligado")
+        if (TvAccessibility.service == null) erro("o serviço de acessibilidade do launcher está desligado")
     }
 
     /** Percorre a janela ativa (largura primeiro) e devolve os nós com algo útil. Senha nunca sai. */
     private fun nos(): List<AccessibilityNodeInfo> {
-        val raiz = AutorizaShizukuService.instancia?.rootInActiveWindow ?: return emptyList()
+        val raiz = TvAccessibility.service?.rootInActiveWindow ?: return emptyList()
         val saida = ArrayList<AccessibilityNodeInfo>()
         val fila = ArrayDeque<AccessibilityNodeInfo>().apply { add(raiz) }
         var vistos = 0

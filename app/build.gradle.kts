@@ -159,6 +159,7 @@ dependencies {
     implementation(project(":media"))     // refatoração G, etapa 5: dados do player (catálogos, fichas, legendas)
     implementation(project(":listen"))    // refatoração G, etapa 7: dados do Ouvir (rádios, podcasts, transcrição)
     implementation(project(":system"))    // refatoração G, 30/11/2026: camada de sistema sem tela (config, privilégios, regras)
+    implementation(project(":ui"))        // refatoração G, 30/11/2026: base visual (Estilo, tokens, peças da home e das configurações)
     // Shell proprio MARCO 2: cliente ADB embutido (pareamento + TLS + shell). Licenca Apache-2.0 (opcao da dupla).
     implementation("com.github.MuntashirAkon:libadb-android:3.1.1")
     implementation("com.github.MuntashirAkon:sun-security-android:1.1")

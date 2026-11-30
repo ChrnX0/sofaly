@@ -1,8 +1,8 @@
 package br.paulo.tvlauncher.weather
 
+import br.paulo.tvlauncher.TvNotice
 import android.content.Context
 import android.util.Log
-import br.paulo.tvlauncher.AvisoTv
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.home.IconeLinha
@@ -70,18 +70,18 @@ object AvisoTemperatura {
         val (max, min) = try { buscar(app) } catch (e: Exception) { return "previsão falhou: ${e.javaClass.simpleName}" }
         val graus = decidir(tipo, max, min) ?: return "sem ${tipo.name.lowercase()} forte"
         val r = mostrar(app, tipo, graus)
-        if (r == AvisoTv.Resultado.MOSTRADO) p.edit().putString("dia_" + tipo.name, dia).apply()
+        if (r == TvNotice.Result.SHOWN) p.edit().putString("dia_" + tipo.name, dia).apply()
         Log.i(TAG, "${tipo.name} $graus°: $r")
         return "avisou ${tipo.name} $graus° ($r)"
     }
 
-    fun mostrar(ctx: Context, tipo: Tipo, graus: Int): AvisoTv.Resultado {
+    fun mostrar(ctx: Context, tipo: Tipo, graus: Int): TvNotice.Result {
         val (titulo, texto) = when (tipo) {
             Tipo.CALOR -> ctx.getString(R.string.tp_calor) to ctx.getString(R.string.tp_calor_texto, graus)
             Tipo.FRIO -> ctx.getString(R.string.tp_frio) to ctx.getString(R.string.tp_frio_texto, graus)
         }
-        return AvisoTv.mostrar(ctx, titulo, texto, SEGUNDOS_NA_TELA, som = false, guardarSeApagada = false,
-            icone = IconeLinha(IconeLinha.Tipo.GOTA), fica = AvisoRegras.Fica.CHUVA)
+        return TvNotice.show(ctx, titulo, texto, SEGUNDOS_NA_TELA, sound = false, keepIfScreenOff = false,
+            icon = IconeLinha(IconeLinha.Tipo.GOTA), stay = AvisoRegras.Fica.CHUVA)
     }
 
     private fun buscar(app: Context): Pair<Double?, Double?> {

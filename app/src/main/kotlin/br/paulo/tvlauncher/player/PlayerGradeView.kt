@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.TvNotice
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -8,7 +9,6 @@ import android.text.TextPaint
 import android.text.TextUtils
 import android.view.KeyEvent
 import android.view.View
-import br.paulo.tvlauncher.AvisoTv
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Gravacoes
@@ -117,7 +117,7 @@ class PlayerGradeView(
                         app.getString(R.string.lb_troca_marcada_det, canal.nome, LembretesTv.hora(p.inicio))
                     else -> app.getString(R.string.bu_lembrete_nao) to p.titulo
                 }
-                AvisoTv.rapido(app, titulo, texto)
+                TvNotice.quick(app, titulo, texto)
             }
         }
     }
@@ -165,7 +165,7 @@ class PlayerGradeView(
                     else -> app.getString(R.string.grv_agendada) to (p.titulo + " · " +
                         (onde?.let { app.getString(R.string.grv_em, it) } ?: app.getString(R.string.grv_sem_destino_ainda)))
                 }
-                AvisoTv.rapido(app, titulo, texto, 8)
+                TvNotice.quick(app, titulo, texto, 8)
             }
         }
     }
@@ -174,7 +174,7 @@ class PlayerGradeView(
         val app = context.applicationContext
         Fundo.rodar("gravacao") {
             runCatching { Gravacoes.cancelar(app, a.id) }
-            post { AvisoTv.rapido(app, app.getString(R.string.grv_cancelada), a.programa) }
+            post { TvNotice.quick(app, app.getString(R.string.grv_cancelada), a.programa) }
         }
     }
 

@@ -1,7 +1,7 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.TvNotice
 import android.content.Context
-import br.paulo.tvlauncher.AvisoTv
 import br.paulo.tvlauncher.Avisos
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.CuidarDeLongeTv
@@ -75,8 +75,8 @@ object PainelCuidar {
             post && rota == "/responder" -> {
                 val texto = Recado.limpar(corpo?.optString("texto")) ?: return erro(400, "recado vazio ou longo demais (até ${Recado.MAX_CARACTERES} letras)")
                 val c = CuidarDeLongeTv.config(app)
-                AvisoTv.mostrar(app, c.nome.ifEmpty { app.getString(R.string.cuidar_titulo) }, texto, 300, som = true, guardarSeApagada = true,
-                    fica = AvisoRegras.Fica.ATENCAO, prioridade = NaoPerturbe.Tipo.ALERTA_OFICIAL)   // quem cuida de longe respondeu: passa
+                TvNotice.show(app, c.nome.ifEmpty { app.getString(R.string.cuidar_titulo) }, texto, 300, sound = true, keepIfScreenOff = true,
+                    stay = AvisoRegras.Fica.ATENCAO, priority = NaoPerturbe.Tipo.ALERTA_OFICIAL)   // quem cuida de longe respondeu: passa
                 PainelArmazem.registrar(app, ip, "cuidar de longe: resposta na TV", "ok")
                 ok(app)
             }

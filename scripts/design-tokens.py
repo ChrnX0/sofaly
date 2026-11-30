@@ -3,7 +3,7 @@
 
 Why: the TV, the web panel and the phone app each had their own colours, fonts and timings, so the same brand looked
 like 4 products. What for: change a value once and every surface follows. How: this script writes
-  - app/src/main/kotlin/br/paulo/tvlauncher/DesignTokens.kt   (TV app and screensaver)
+  - modules/ui/src/main/kotlin/br/paulo/tvlauncher/DesignTokens.kt   (TV app and screensaver)
   - celular/src/main/kotlin/br/paulo/onetv/celular/DesignTokens.kt   (phone app)
   - the block between "design-tokens:start" and "design-tokens:end" in app/src/main/assets/painel/style.css
 DesignTokensTest (JVM) fails when one of them is older than tokens.json.
@@ -84,7 +84,7 @@ def css() -> str:
 
 
 def main() -> None:
-    (RAIZ / "app/src/main/kotlin/br/paulo/tvlauncher/DesignTokens.kt").write_text(kotlin("br.paulo.tvlauncher"), encoding="utf-8")
+    (RAIZ / "modules/ui/src/main/kotlin/br/paulo/tvlauncher/DesignTokens.kt").write_text(kotlin("br.paulo.tvlauncher"), encoding="utf-8")
     (RAIZ / "celular/src/main/kotlin/br/paulo/onetv/celular/DesignTokens.kt").write_text(kotlin("br.paulo.onetv.celular"), encoding="utf-8")
     estilo = RAIZ / "app/src/main/assets/painel/style.css"
     texto = estilo.read_text(encoding="utf-8")

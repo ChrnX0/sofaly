@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.weather
 
+import br.paulo.tvlauncher.TvNotice
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
@@ -94,19 +95,19 @@ object AvisoChuva {
         val previsao = try { buscar(app, agora) } catch (e: Exception) {
             Log.w(TAG, "previsão falhou: $e"); return "previsão falhou: ${e.javaClass.simpleName}"
         } ?: return "sem chuva à vista"
-        val r = AvisoTv.mostrar(app, app.getString(R.string.ch_chuva), app.getString(R.string.ch_chance, previsao.chance, previsao.hora),
-            SEGUNDOS_NA_TELA, som = false, guardarSeApagada = false, icone = IconeLinha(IconeLinha.Tipo.CHUVA), fica = AvisoRegras.Fica.CHUVA)
-        if (r == AvisoTv.Resultado.MOSTRADO) Gatilhos.disparar(app, Gatilhos.Evento.CHUVA)   // ideia 7
-        if (r == AvisoTv.Resultado.MOSTRADO) p.edit().putLong("ultimo_aviso", System.currentTimeMillis()).apply()
+        val r = TvNotice.show(app, app.getString(R.string.ch_chuva), app.getString(R.string.ch_chance, previsao.chance, previsao.hora),
+            SEGUNDOS_NA_TELA, sound = false, keepIfScreenOff = false, icon = IconeLinha(IconeLinha.Tipo.CHUVA), stay = AvisoRegras.Fica.CHUVA)
+        if (r == TvNotice.Result.SHOWN) Gatilhos.disparar(app, Gatilhos.Evento.CHUVA)   // ideia 7
+        if (r == TvNotice.Result.SHOWN) p.edit().putLong("ultimo_aviso", System.currentTimeMillis()).apply()
         Avisos.enviar(app, Avisos.Tipo.CHUVA, app.getString(R.string.ch_chuva), app.getString(R.string.ch_chance, previsao.chance, previsao.hora))
         Log.i(TAG, "chuva ${previsao.chance}% às ${previsao.hora}: $r")
         return "avisou: ${previsao.chance}% às ${previsao.hora} ($r)"
     }
 
     /** Só para teste (comando adb CHUVA --ez simular true): mostra o cartão sem consultar nada nem mexer no silêncio. */
-    fun simular(ctx: Context): AvisoTv.Resultado =
-        AvisoTv.mostrar(ctx, ctx.getString(R.string.ch_chuva) + " (test)", ctx.getString(R.string.ch_chance, 70, "15:00"),
-            SEGUNDOS_NA_TELA, som = false, guardarSeApagada = false, icone = IconeLinha(IconeLinha.Tipo.CHUVA), fica = AvisoRegras.Fica.CHUVA)
+    fun simular(ctx: Context): TvNotice.Result =
+        TvNotice.show(ctx, ctx.getString(R.string.ch_chuva) + " (test)", ctx.getString(R.string.ch_chance, 70, "15:00"),
+            SEGUNDOS_NA_TELA, sound = false, keepIfScreenOff = false, icon = IconeLinha(IconeLinha.Tipo.CHUVA), stay = AvisoRegras.Fica.CHUVA)
 
     private fun buscar(app: Context, agora: Calendar): Previsao? {
         val ponto = Localizacao.atual(app) { Http.getText(it) } ?: throw IllegalStateException("sem localização")
