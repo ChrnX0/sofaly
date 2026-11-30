@@ -94,6 +94,8 @@ import br.paulo.tvlauncher.home.liberarEscondidos
 import br.paulo.tvlauncher.home.ligarMovimento
 import br.paulo.tvlauncher.home.menuTodos
 import br.paulo.tvlauncher.home.montarIlha
+import br.paulo.tvlauncher.home.ilhaNoCanto
+import br.paulo.tvlauncher.home.asaDeslize
 import br.paulo.tvlauncher.home.mundoNaIlha
 import br.paulo.tvlauncher.home.prateleirasManuais
 import br.paulo.tvlauncher.home.prefsApps
@@ -966,7 +968,9 @@ class MainActivity : Activity() {
         esquerda.addOnLayoutChangeListener { v, _, _, _, _, _, _, _, _ ->
             if (direita.width > 0) {
                 val resto = v.width - txtChuva.width                       // tudo da esquerda menos o texto do clima
-                val livre = direita.left - dp(24) - v.left - resto
+                // Ilha com asas (barra única, 30/11/2026): a asa da esquerda termina antes da ilha do centro, não da hora.
+                val limite = ilhaPilula?.takeIf { ilhaNoCanto() && it.width > 0 }?.let { (it.parent as View).left + it.left } ?: direita.left
+                val livre = limite - dp(24) - v.left - resto
                 val alvo = livre.coerceIn(dp(80), dp(320))
                 if (txtChuva.maxWidth != alvo) txtChuva.post { txtChuva.maxWidth = alvo }
                 // Cartões da tela inicial (19/11/2026, visto na Sala: "Feriado em 1 dia" passava por baixo da hora). Se nem
@@ -1535,7 +1539,7 @@ class MainActivity : Activity() {
 
     internal lateinit var txtJogo: TextView
     // Cartões próprios da tela inicial (HomeCards, 18/11/2026)
-    private lateinit var pilulaCotacao: LinearLayout
+    internal lateinit var pilulaCotacao: LinearLayout
     private lateinit var txtCotacao: TextView
     internal lateinit var pilulaLembreteCasa: LinearLayout
     internal lateinit var txtLembreteCasa: TextView
@@ -2338,7 +2342,11 @@ class MainActivity : Activity() {
         }
         fun mexer(v: View, fica: Boolean) {
             leitor(v, !recolher || fica)
-            v.animate().alpha(if (!recolher || fica) 1f else 0f).translationY(if (recolher && !fica) -dp(24).toFloat() else 0f).setDuration(d).start()
+            // Ilha com asas (barra única): as asas entram e saem de trás da ilha do centro, para os lados (Paulo, 30/11/2026).
+            val asa = if (ilhaNoCanto()) asaDeslize(v) else 0f
+            v.animate().alpha(if (!recolher || fica) 1f else 0f)
+                .translationY(if (recolher && !fica && asa == 0f) -dp(24).toFloat() else 0f)
+                .translationX(if (recolher && !fica) asa else 0f).setDuration(d).start()
         }
         for (i in 0 until topo.childCount) {
             val v = topo.getChildAt(i)
@@ -2360,11 +2368,13 @@ class MainActivity : Activity() {
         }
         tempoCruz?.animate()?.alpha(if (recolher) 1f else 0f)?.setDuration(d)?.start()
         leitor(tempoCruz, recolher)
-        leitor(ilhaPilula, recolher)
+        leitor(ilhaPilula, recolher || ilhaNoCanto())   // com asas, a ilha fica sempre à vista
         leitor(relogioCruz, recolher)   // aberta, a hora já está na barra (o relógio grande fica a 35%)
         // Ilha: recolhida = só a pílula; aberta = a barra de sempre com o véu atrás (a pílula dá lugar à hora dela).
         if (!recolher) { ui.removeCallbacks(tarefaIlhaEncolhe); ilhaDica?.animate()?.cancel(); ilhaDica?.alpha = 0f }
-        ilhaPilula?.animate()?.alpha(if (recolher) 1f else 0f)?.translationY(if (recolher) 0f else -dp(16).toFloat())?.setDuration(d)?.start()
+        // Barra única: a ilha não sai do centro nem some; as asas completam a faixa em volta dela.
+        if (ilhaNoCanto()) ilhaPilula?.animate()?.alpha(1f)?.translationY(0f)?.setDuration(d)?.start()
+        else ilhaPilula?.animate()?.alpha(if (recolher) 1f else 0f)?.translationY(if (recolher) 0f else -dp(16).toFloat())?.setDuration(d)?.start()
         ilhaVeu?.animate()?.alpha(if (recolher) 0f else 1f)?.setDuration(d)?.start()
         relogioCruz?.animate()?.alpha(if (recolher) 1f else 0.35f)?.setDuration(d)?.start()
         // Na barra embaixo e na barra única os cards moram no pé da tela: descer 34 dp os cortaria (visto na Sala, v478734:
