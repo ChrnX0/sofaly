@@ -184,7 +184,7 @@ open class ControleShizukuReceiver : BroadcastReceiver() {
             // Só pelo adb: --ez simular true mostra o cartão de teste (sem consultar a previsão nem mexer no silêncio);
             // sem ele, roda a verificação de verdade e responde o que decidiu (ex.: "sem chuva à vista").
             CHUVA -> if (this is ControleShizukuAdbReceiver) {
-                if (intent.getBooleanExtra("simular", false)) resultData = AvisoChuva.simular(ctx).name.lowercase()
+                if (intent.getBooleanExtra("simular", false)) resultData = AvisoChuva.simular(ctx).word
                 else {
                     val pendente = goAsync()   // a verificação faz HTTP: fora da thread principal
                     Fundo.rodar { try { pendente.resultData = AvisoChuva.verificar(ctx) } finally { pendente.finish() } }
