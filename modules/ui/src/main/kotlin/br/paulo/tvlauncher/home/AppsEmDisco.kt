@@ -111,41 +111,48 @@ object AppsEmDisco {
     /**
      * Grava o índice e só os PNG cujo desenho mudou (ou que faltam). Cada PNG vai para um .tmp e é trocado de uma vez,
      * e o índice vai por último: uma queda no meio deixa no máximo o desenho novo de um app no lugar do velho.
-     * PNG de app que saiu da lista é apagado.
+     * PNG de app que saiu da lista é apagado. Devolve false se algo falhou (quem chama tenta de novo na próxima vez).
      */
-    fun gravar(ctx: Context, estilo: String, itens: List<Triple<Registro, Drawable, Bitmap?>>) {
+    fun gravar(ctx: Context, estilo: String, itens: List<Triple<Registro, Drawable, Bitmap?>>): Boolean {
         val dir = pasta(ctx)
-        runCatching {
+        return runCatching {
             File(ctx.cacheDir, "home-apps.novo").deleteRecursively(); File(ctx.cacheDir, "home-apps.velho").deleteRecursively()
             dir.mkdirs()
             val usados = HashSet<String>()
             val comCruz = HashSet<String>()
+            // Antes do 1º PNG trocado, o índice velho sai: se a gravação cair no meio, não sobra índice dizendo um estilo
+            // (BANNER) em cima de PNGs de outro (REDONDO). Sem índice, a HOME a frio só monta do zero, uma vez.
+            val arqIndice = File(dir, "indice.json")
+            val antesDeTrocar = { if (arqIndice.exists()) arqIndice.delete() }
             for ((r, icone, cruz) in itens) {
                 val b = bitmapDe(icone)
-                guardarPng(dir, arquivo(r.pacote, false), b).also { usados += it }
-                cruz?.takeIf { !it.isRecycled }?.let { guardarPng(dir, arquivo(r.pacote, true), it); usados += arquivo(r.pacote, true); comCruz += r.pacote }
+                guardarPng(dir, arquivo(r.pacote, false), b, antesDeTrocar).also { usados += it }
+                cruz?.takeIf { !it.isRecycled }?.let { guardarPng(dir, arquivo(r.pacote, true), it, antesDeTrocar); usados += arquivo(r.pacote, true); comCruz += r.pacote }
             }
             val tmp = File(dir, "indice.json.tmp")
             tmp.writeText(indice(itens.map { it.first }, estilo, BuildConfig.VERSION_CODE, ctx.resources.displayMetrics.density, comCruz))
-            if (!tmp.renameTo(File(dir, "indice.json"))) error("não deu para trocar o índice")
+            if (!tmp.renameTo(arqIndice)) error("não deu para trocar o índice")
             dir.listFiles()?.forEach { f ->
                 if (f.name != "indice.json" && f.name !in usados) { f.delete(); escritos.remove(f.name) }
             }
-        }
+        }.isSuccess
     }
 
     /** Grava [b] em [nome] só se o PNG não existe ou guarda outro desenho. Devolve [nome]. */
-    private fun guardarPng(dir: File, nome: String, b: Bitmap): String {
+    private fun guardarPng(dir: File, nome: String, b: Bitmap, antesDeTrocar: () -> Unit): String {
         val f = File(dir, nome)
         if (f.isFile && escritos[nome]?.get() === b) return nome
         val tmp = File(dir, "$nome.tmp")
-        png(b, tmp)
+        // Disco cheio: o compress devolve false e deixa um PNG cortado. Ele não pode virar o arquivo de verdade nem entrar
+        // em [escritos] (o atalho de identidade pularia o arquivo para sempre).
+        if (!png(b, tmp) || tmp.length() <= 0L) { tmp.delete(); error("não deu para gravar $nome") }
+        antesDeTrocar()
         if (!tmp.renameTo(f)) { tmp.delete(); error("não deu para trocar $nome") }
         escritos[nome] = java.lang.ref.WeakReference(b)
         return nome
     }
 
-    private fun png(b: Bitmap, f: File) = FileOutputStream(f).use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    private fun png(b: Bitmap, f: File): Boolean = runCatching { FileOutputStream(f).use { b.compress(Bitmap.CompressFormat.PNG, 100, it) } }.getOrDefault(false)
 
     private fun bitmapDe(d: Drawable): Bitmap {
         (d as? BitmapDrawable)?.bitmap?.takeIf { !it.isRecycled }?.let { return it }

@@ -51,7 +51,8 @@ object SofyNormsTv {
         }
         for ((d, evs) in fresh.groupBy { dayOf(it.at).first }) {
             val o = pending.optJSONObject(d.toString()) ?: JSONObject()
-            for (e in evs) { val k = SofyNorms.keyOf(e); o.put(k, o.optDouble(k, 0.0) + 1) }
+            // Mesma contagem que o teste cobre (SofyNorms.countsOf), somada ao que o dia já tinha.
+            for ((k, v) in SofyNorms.countsOf(evs, Long.MIN_VALUE, Long.MAX_VALUE)) o.put(k, o.optDouble(k, 0.0) + v)
             pending.put(d.toString(), o)
         }
         if (fresh.isNotEmpty()) p.edit().putLong(KEY_SEEN, fresh.last().at).apply()

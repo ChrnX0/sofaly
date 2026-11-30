@@ -1521,8 +1521,8 @@ class MainActivity : Activity() {
         }
         val ass = AppsEmDisco.assinatura(regs.map { it.first }, estiloAppCruz.name, regs.filter { it.third != null }.map { it.first.pacote }.toSet())
         if (ass == assinaturaDisco) return
-        AppsEmDisco.gravar(this, estiloAppCruz.name, regs)
-        assinaturaDisco = ass
+        // Só marca como gravado se gravou (disco cheio, por exemplo): senão a próxima volta à HOME tenta de novo.
+        if (AppsEmDisco.gravar(this, estiloAppCruz.name, regs)) assinaturaDisco = ass
     }
 
     internal val filaApps = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "Apps") }

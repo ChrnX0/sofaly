@@ -6,7 +6,7 @@ import android.content.pm.PackageManager
 import br.paulo.tvlauncher.AppIdentity
 import br.paulo.tvlauncher.ComunidadeApps
 import br.paulo.tvlauncher.Prefs
-import br.paulo.tvlauncher.player.item
+import br.paulo.tvlauncher.TvOwner
 
 /**
  * Limpeza de apps de fábrica, com lista curada e desfazer (05/11/2026, fila longa do brainstorm).
@@ -84,8 +84,8 @@ object Debloat {
         if (ocultar && (if (item != null) !permitido(item) else !DebloatCatalog.permite(ctx, pacote))) return false
         // O retorno do setApplicationHidden não é confiável no Android 14 (visto na Sala: reexibir um app que não estava
         // oculto devolve true, e o Play Games "ocultava" sem ocultar). Vale o estado lido depois.
-        PrivilegioDO.ocultar(ctx, pacote, ocultar)
-        val mudou = PrivilegioDO.estaOculto(ctx, pacote) == ocultar
+        TvOwner.hide(ctx, pacote, ocultar)
+        val mudou = TvOwner.isHidden(ctx, pacote) == ocultar
         if (mudou) {
             val novo = ocultosPorAqui(ctx).toMutableSet().apply { if (ocultar) add(pacote) else remove(pacote) }
             prefs(ctx).edit().putStringSet(CHAVE, novo).apply()
@@ -98,8 +98,8 @@ object Debloat {
 
     /** Para o adb: cada candidato instalado, com testado/oculto. */
     fun relatorio(ctx: Context): String = todos(ctx).filter { instalado(ctx, it.pacote) }.joinToString("\n") {
-        "${it.pacote} testado=${it.testadoEm ?: "não"} oculto=${PrivilegioDO.estaOculto(ctx, it.pacote)} nunca=${it.pacote in NUNCA}"
+        "${it.pacote} testado=${it.testadoEm ?: "não"} oculto=${TvOwner.isHidden(ctx, it.pacote)} nunca=${it.pacote in NUNCA}"
     }.ifEmpty { "nenhum candidato instalado" } + "\n" + DebloatCatalog.sugestoes(ctx).joinToString("\n") {
-        "sugestao ${it.pkg} listas=${it.entry.lists} marca=${it.sameBrand} oculto=${PrivilegioDO.estaOculto(ctx, it.pkg)}"
+        "sugestao ${it.pkg} listas=${it.entry.lists} marca=${it.sameBrand} oculto=${TvOwner.isHidden(ctx, it.pkg)}"
     }
 }
