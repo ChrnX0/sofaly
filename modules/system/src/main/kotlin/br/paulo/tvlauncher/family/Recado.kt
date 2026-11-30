@@ -1,10 +1,8 @@
 package br.paulo.tvlauncher.family
 
-import br.paulo.tvlauncher.AvisoTv
-
 /**
  * Recado na TV (05/11/2026): uma mensagem mandada pelo painel no navegador (ou pelo adb) aparece por cima de qualquer
- * tela da TV, ex.: "O jantar está pronto!". Quem mostra é o [AvisoTv]; aqui só a validação, sem nada do Android,
+ * tela da TV, ex.: "O jantar está pronto!". Quem mostra é o aviso na TV (TvNotice); aqui só a validação, sem nada do Android,
  * para o teste rodar no PC (RecadoTest).
  */
 object Recado {

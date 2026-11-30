@@ -5,7 +5,6 @@ import android.net.ConnectivityManager
 import android.os.SystemClock
 import android.provider.Settings
 import br.paulo.tvlauncher.resources.R
-import br.paulo.tvlauncher.player.salvar
 import java.net.UnknownHostException
 
 /**

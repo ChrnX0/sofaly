@@ -180,7 +180,7 @@ object Presenca {
         try {
             o.put("aparelhos", JSONArray().apply {
                 UnifiCliente.ler(ctx).aparelhos.filter { it.mac != null }.forEach {
-                    put(JSONObject().put("nome", it.nome).put("mac", it.mac!!.lowercase()).put("conta", it.mac.lowercase() in esc))
+                    put(JSONObject().put("nome", it.nome).put("mac", it.mac!!.lowercase()).put("conta", it.mac!!.lowercase() in esc))
                 }
             })
         } catch (e: Exception) { o.put("erro", e.message ?: "roteador sem resposta") }
