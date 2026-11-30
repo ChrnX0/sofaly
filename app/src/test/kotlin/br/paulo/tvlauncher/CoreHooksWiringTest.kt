@@ -1,0 +1,35 @@
+package br.paulo.tvlauncher
+
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * Os ganchos do :core (TvShell, TvAccessibility, TvOwner) só funcionam se o app os ligar na partida do processo. Sem a
+ * chamada nada quebra na compilação: o shell, a acessibilidade e o dono sumiriam calados para os módulos de área.
+ */
+class CoreHooksWiringTest {
+    @Test fun appLigaOsGanchos() {
+        val app = CodeSource.file("LauncherApp.kt").readText()
+        assertTrue("LauncherApp.onCreate chama CoreHooks.connect()", app.contains("CoreHooks.connect()"))
+        val hooks = CodeSource.file("CoreHooks.kt").readText()
+        for (g in listOf("TvShell.runner =", "TvAccessibility.source =", "TvOwner.owner =")) assertTrue("CoreHooks liga $g", hooks.contains(g))
+    }
+
+    @Test fun ganchosMoramNoNucleoSemOApp() {
+        for (f in listOf("TvShell.kt", "TvAccessibility.kt", "TvOwner.kt")) {
+            val arq = CodeSource.file(f)
+            assertTrue("$f mora no :core", arq.path.replace('\\', '/').contains("/core/src/main/"))
+            val codigo = arq.readText().lines().map { it.trim() }.filterNot { it.startsWith("*") || it.startsWith("/*") || it.startsWith("//") }
+            for (app in listOf("GuardiaoShizuku", "AutorizaShizukuService", "PrivilegioDO"))
+                assertTrue("sem $app no código de $f (só nos comentários)", codigo.none { it.contains(app) })
+        }
+    }
+
+    @Test fun semLigacaoNadaAcontece() {
+        // Testes JVM não passam pelo LauncherApp: os ganchos ficam desligados e respondem como uma TV sem nada.
+        assertNull(TvAccessibility.service)
+        assertFalse(TvAccessibility.on)
+    }
+}
