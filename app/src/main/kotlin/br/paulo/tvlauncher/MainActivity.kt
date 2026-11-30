@@ -1495,7 +1495,7 @@ class MainActivity : Activity() {
             categorias[r.pacote] = r.categoria
             if (!r.pacote.startsWith("entrada:")) JogosTv.primar(this, r.pacote, r.categoria)
             if (r.doPacote) iconeDePacote += r.pacote
-            if (mesmoEstilo && l.cruz != null) iconeCruzApp[r.pacote] = estiloAppCruz to l.cruz
+            if (mesmoEstilo && l.cruz != null) iconeCruzApp[r.pacote] = estiloAppCruz to l.cruz!!
             Item(r.pacote, r.nome, android.graphics.drawable.BitmapDrawable(resources, l.icone)).also { cacheApps[r.pacote] = r.chave to it }
         }
         val uso = lidos.filter { it.registro.uso > 0 }.associate { it.registro.pacote to it.registro.uso }

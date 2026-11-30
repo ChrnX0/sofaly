@@ -38,7 +38,7 @@ class DesignTokensTest {
             assertTrue("style.css sem $varCss correto (rode scripts/design-tokens.py)",
                 bloco.contains("$varCss: ${cores.getJSONObject(nome).getString("value").lowercase()};"))
         }
-        val app = File(raiz(), "app/src/main/kotlin/br/paulo/tvlauncher/DesignTokens.kt").readText()
+        val app = File(raiz(), "modules/ui/src/main/kotlin/br/paulo/tvlauncher/DesignTokens.kt").readText()
         val celular = File(raiz(), "celular/src/main/kotlin/br/paulo/onetv/celular/DesignTokens.kt").readText()
         assertEquals("o DesignTokens do celular difere do app (rode scripts/design-tokens.py)",
             app.substringAfter("\n\n"), celular.substringAfter("\n\n"))
