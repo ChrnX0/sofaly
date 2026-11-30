@@ -20,6 +20,13 @@ object Desempenho {
     const val LIMITE_PIORA = 0.15
     const val MIN_DIFERENCA_MS = 3
 
+    /**
+     * Resumo de uma rodada do Observador (#714, 30/11/2026): "600 q em 41 s; lentos 160; >2x 30; pior 210 ms".
+     * Rodada curta = animação seguida; muitos ">2x" = trancos (memória, GC); pior alto = um travamento.
+     */
+    fun resumoRodada(quadros: Int, lentos: Int, muitoLentos: Int, piorMs: Double, duracaoMs: Long): String =
+        "$quadros q em ${(duracaoMs.coerceAtLeast(0) + 500) / 1000} s; lentos $lentos; >2x $muitoLentos; pior ${piorMs.toInt()} ms"
+
     /** Quadros por milissegundo (índice = ms, o último = MAX_MS ou mais) + aberturas da HOME (ms, as últimas 20). */
     class Medida(val baldes: IntArray = IntArray(MAX_MS + 1), val aberturas: MutableList<Int> = ArrayList()) {
         val total: Int get() = baldes.sum()

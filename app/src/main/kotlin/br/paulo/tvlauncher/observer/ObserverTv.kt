@@ -736,6 +736,9 @@ object ObserverTv {
             .put("recent_events", org.json.JSONArray(antes.takeLast(10).map { it.key }))
             .put("version", br.paulo.tvlauncher.BuildConfig.VERSION_CODE)
             .put("aot", runCatching { br.paulo.tvlauncher.privilege.CompilarAot.estado(ctx) }.getOrDefault("unknown"))
+            // #714 (30/11/2026): como foi a rodada de 600 quadros e o que esteve na tela antes (mundos e telas, com ms).
+            .put("round", DesempenhoTv.ultimaRodada)
+            .put("trail", ScreenTrail.texto())
     }
 
     // ---------------------------------------------------------------- adb e MCP

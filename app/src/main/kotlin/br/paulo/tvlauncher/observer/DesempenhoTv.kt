@@ -46,14 +46,26 @@ object DesempenhoTv {
     // ---- Observador: a mesma contagem, sempre (o juiz do movimento acima só conta enquanto pode descer um degrau).
     private var obsQuadros = 0
     private var obsLentos = 0
+    // Como foi a rodada (#714, 30/11/2026): na Sala, testes de 5 jeitos davam ~1% de quadros acima do limite e o uso real
+    // ~27%. Duração, os muito lentos e o pior quadro dizem se foi animação longa, aperto de memória ou um tranco.
+    private var obsInicio = 0L
+    private var obsMuitoLentos = 0
+    private var obsPior = 0.0
+    /** A última rodada que virou sinal, em texto curto (vai no contexto do SLOW_HOME). */
+    @Volatile var ultimaRodada: String = ""
+        private set
 
     private fun julgar(ms: Double) {
         if (SystemClock.uptimeMillis() < contarDesde) return   // montar a tela não conta
+        if (obsQuadros == 0) obsInicio = SystemClock.uptimeMillis()
         obsQuadros++
         if (ms > limiteMs) obsLentos++
+        if (ms > 2 * limiteMs) obsMuitoLentos++
+        if (ms > obsPior) obsPior = ms
         if (obsQuadros >= OBS_RODADA) {
+            ultimaRodada = Desempenho.resumoRodada(obsQuadros, obsLentos, obsMuitoLentos, obsPior, SystemClock.uptimeMillis() - obsInicio)
             ObserverTv.publish(ObserverCore.Signal.SLOW_FRAMES_PCT, obsLentos * 100L / obsQuadros)
-            obsQuadros = 0; obsLentos = 0
+            obsQuadros = 0; obsLentos = 0; obsMuitoLentos = 0; obsPior = 0.0
         }
         val acao = aoPesado ?: return
         rodada++
