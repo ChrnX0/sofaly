@@ -53,9 +53,13 @@ class IconeOuvir(val tipo: Tipo) : Drawable() {
 
         const val TRACO = IconeCruz.TRACO_FINO
         const val DURACAO_MS = 1500L
-        const val DESCANSO_MS = 2500L
-        /** O "Tocando" não descansa: o equalizador pula enquanto o som sai. */
-        private fun descanso(t: Tipo) = if (t == Tipo.TOCANDO) 0L else DESCANSO_MS
+        /**
+         * Descanso entre um gesto e outro: o mesmo da home ([br.paulo.tvlauncher.home.WorldMotion.Motion.DESCANSO_MS], 30 s).
+         * Antes 2,5 s (e o "Tocando" sem descanso): com o foco e os vizinhos alternando, Rádio parada redesenhava ~22
+         * vezes por segundo e Jogos ~16 na Sala (30/11/2026), cada quadro com a tela inteira.
+         */
+        const val DESCANSO_MS = br.paulo.tvlauncher.home.WorldMotion.Motion.DESCANSO_MS
+        internal fun descanso(@Suppress("UNUSED_PARAMETER") t: Tipo) = DESCANSO_MS
         private val COM_GESTO = setOf(Tipo.TOCANDO, Tipo.RECENTES, Tipo.PERTO, Tipo.GENEROS, Tipo.BUSCAR, Tipo.PAIS, Tipo.FAVORITAS, Tipo.NOVOS, Tipo.CONTROLE, Tipo.REDE)
     }
 
