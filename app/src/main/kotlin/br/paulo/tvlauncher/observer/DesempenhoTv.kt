@@ -70,7 +70,7 @@ object DesempenhoTv {
                 ultimaRodada = resumo
                 ObserverTv.publish(ObserverCore.Signal.SLOW_FRAMES_PCT, obsLentos * 100L / obsQuadros)
             }
-            obsQuadros = 0; obsLentos = 0; obsMuitoLentos = 0; obsPior = 0.0
+            zerarRodadaObs()
         }
         val acao = aoPesado ?: return
         rodada++
@@ -80,6 +80,8 @@ object DesempenhoTv {
         rodada = 0; lentos = 0
         if (pesada) acao()
     }
+
+    private fun zerarRodadaObs() { obsQuadros = 0; obsLentos = 0; obsMuitoLentos = 0; obsPior = 0.0 }
 
     fun ligar(a: Activity) {
         if (ouvinte != null) return
@@ -108,6 +110,9 @@ object DesempenhoTv {
         val o = ouvinte ?: return
         ouvinte = null
         try { a.window.removeOnFrameMetricsAvailableListener(o) } catch (_: Exception) {}
+        // A rodada do Observador é de UMA ida à HOME: sem zerar, uma rodada começada nos primeiros minutos do processo
+        // e terminada horas depois era jogada fora como aquecimento. Na thread dos quadros, a mesma do julgar().
+        Handler(fio.looper).post { zerarRodadaObs() }
         val juntou = synchronized(trava) { parcial.also { parcial = Desempenho.Medida() } }
         if (juntou.total == 0 && juntou.aberturas.isEmpty()) return
         val app = a.applicationContext

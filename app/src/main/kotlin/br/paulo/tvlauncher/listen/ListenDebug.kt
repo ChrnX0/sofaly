@@ -44,7 +44,9 @@ object ListenDebug {
             when (v) {
                 is CapaOuvir -> {
                     if ("capas" in pecas) v.visibility = View.INVISIBLE
-                    if ("icones" in pecas && v.icone is IconeOuvir) v.icone = null
+                    // Some a peça inteira (como no ImageView abaixo): tirar só o ícone fazia a capa desenhar o quadro
+                    // arredondado e as iniciais no lugar, trocando um custo por outro e enganando a medição.
+                    if ("icones" in pecas && v.icone is IconeOuvir) v.visibility = View.INVISIBLE
                 }
                 is TextView -> {
                     if ("sombra" in pecas && v.shadowRadius > 0f) v.setShadowLayer(0f, 0f, 0f, 0)
