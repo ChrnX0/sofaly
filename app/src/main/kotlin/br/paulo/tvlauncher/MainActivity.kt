@@ -2466,6 +2466,8 @@ class MainActivity : Activity() {
     internal var ilhaPontoView: View? = null
     // Ilha com as asas só de ícones (barra única, 30/11/2026): o grupo do evento e o detalhe do item em foco.
     internal var ilhaEventoGrupo: View? = null
+    internal var ilhaNaFaixa = false        // foco na faixa de cima: a ilha mostra o detalhe do foco
+    internal var ilhaSemEvento = false      // nada a dizer (sem evento, ponto calmo): a ilha fica só com a hora
     internal var ilhaFocoFio: View? = null
     internal var ilhaFocoTexto: TextView? = null
     internal var ilhaTrilho: LinearLayout? = null
