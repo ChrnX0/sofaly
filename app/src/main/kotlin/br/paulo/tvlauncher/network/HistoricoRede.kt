@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.TvOwner
 import android.content.Context
 import android.media.AudioManager
 import android.net.ConnectivityManager
@@ -16,7 +17,6 @@ import br.paulo.tvlauncher.observer.ObserverTv
 import br.paulo.tvlauncher.panel.PainelControle
 import br.paulo.tvlauncher.panel.PainelSaude
 import br.paulo.tvlauncher.panel.eventos
-import br.paulo.tvlauncher.privilege.PrivilegioDO
 import br.paulo.tvlauncher.txt
 import java.io.File
 import java.net.InetSocketAddress
@@ -231,7 +231,7 @@ object HistoricoRede {
             ReparoWifi.Acao.NADA -> {}
             ReparoWifi.Acao.RELIGAR_WIFI -> {
                 religadas++; ultimaReligada = agora
-                if (!PrivilegioDO.somosDonos(app)) { evento(app, "sem Wi-Fi há $minFora min; sem Device Owner para religar"); return }
+                if (!TvOwner.isOwner(app)) { evento(app, "sem Wi-Fi há $minFora min; sem Device Owner para religar"); return }
                 religando = true
                 val desligou = wm.setWifiEnabled(false)
                 SystemClock.sleep(3000)

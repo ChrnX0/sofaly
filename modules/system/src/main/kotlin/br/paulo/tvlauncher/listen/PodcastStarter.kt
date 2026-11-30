@@ -2,7 +2,6 @@ package br.paulo.tvlauncher.listen
 
 import android.content.Context
 import android.util.Log
-import br.paulo.tvlauncher.player.PlayerLogos
 import java.util.Locale
 import org.json.JSONObject
 
@@ -10,7 +9,7 @@ import org.json.JSONObject
  * Podcasts que já vêm no app (18/11/2026, Paulo: "queria que viesse já carregado com algumas").
  *
  * A lista é feita à mão em `assets/podcasts/starter.json`, separada por idioma. Cada feed foi aberto de verdade antes
- * de entrar (a data fica em "checked"): tem episódio recente, áudio e capa de até 2 MB (o limite do [PlayerLogos]).
+ * de entrar (a data fica em "checked"): tem episódio recente, áudio e capa de até 2 MB (o limite do PlayerLogos).
  * Por enquanto: português, inglês e espanhol. Outro idioma cai no inglês.
  *
  * Dois usos:

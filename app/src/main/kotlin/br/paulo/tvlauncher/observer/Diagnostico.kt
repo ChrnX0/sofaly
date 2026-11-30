@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.TvOwner
 import android.app.ActivityManager
 import android.app.ApplicationExitInfo
 import android.content.Context
@@ -13,7 +14,6 @@ import android.os.SystemClock
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.network.Dns
 import br.paulo.tvlauncher.network.Rede
-import br.paulo.tvlauncher.privilege.PrivilegioDO
 import br.paulo.tvlauncher.txt
 import java.net.HttpURLConnection
 import java.net.URL
@@ -96,7 +96,7 @@ object Diagnostico {
 
     /** VPN: qual app está fixado como "sempre ativa" e se o túnel está de pé (e validado). */
     fun vpn(ctx: Context): Item {
-        val fixada = PrivilegioDO.vpnFixada(ctx)
+        val fixada = TvOwner.pinnedVpn(ctx)
         val cm = ctx.getSystemService(ConnectivityManager::class.java)
         @Suppress("DEPRECATION")
         val tunel = cm.allNetworks.firstOrNull { cm.getNetworkCapabilities(it)?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true }

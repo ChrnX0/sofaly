@@ -26,7 +26,6 @@ import br.paulo.tvlauncher.games.TurmaDiscord
 import br.paulo.tvlauncher.games.TurmaDiscordTv
 import br.paulo.tvlauncher.home.CapaFoco
 import br.paulo.tvlauncher.home.CruzLogica
-import br.paulo.tvlauncher.home.IconeCruz
 import br.paulo.tvlauncher.home.SonsCruz
 import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.listen.CapaOuvir
@@ -350,7 +349,7 @@ class JogosActivity : Activity() {
             TurmaDiscord.Status.AUSENTE -> R.string.turma_ausente
             TurmaDiscord.Status.OCUPADO -> R.string.turma_ocupado
         })
-        return when { m.jogo == null -> status; m.status == TurmaDiscord.Status.ONLINE -> m.jogo; else -> "$status · ${m.jogo}" }
+        return when { m.jogo == null -> status; m.status == TurmaDiscord.Status.ONLINE -> m.jogo!!; else -> "$status · ${m.jogo}" }
     }
 
     private fun prateleiraOpcoes(): CruzOuvir.Prateleira {

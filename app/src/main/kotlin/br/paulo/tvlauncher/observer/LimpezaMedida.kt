@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.TvShell
 import android.app.ActivityManager
 import android.app.usage.UsageStatsManager
 import android.content.Context
@@ -9,7 +10,6 @@ import br.paulo.tvlauncher.ConfigLauncherActivity
 import br.paulo.tvlauncher.PlacarActivity
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.privilege.Debloat
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 
 /**
  * Antes e depois da limpeza (elevação 14.3, onda 0, 17/11/2026), a parte que mede na TV. As regras e a frase moram em
@@ -64,7 +64,7 @@ object LimpezaMedida {
             val comp = componente(app, p) ?: continue
             // force-stop: o tempo "a frio" é o que a limpeza muda (app quente abre da memória, igual antes e depois).
             abriuAlgum = true
-            val saida = GuardiaoShizuku.comando(app, "am force-stop $p; am start -W -n $comp", 15_000)
+            val saida = TvShell.run(app, "am force-stop $p; am start -W -n $comp", 15_000)
             AntesDepois.tempoDoAmStart(saida)?.let { tempos[p] = it }
             if (saida == null) break   // sem shell ou o app não avisou que abriu: não adianta tentar os outros
         }
@@ -77,7 +77,7 @@ object LimpezaMedida {
 
     private fun voltarParaConfig(app: Context) {
         val comp = "${app.packageName}/${ConfigLauncherActivity::class.java.name}"
-        if (GuardiaoShizuku.comando(app, "am start -f 0x20000 -n $comp", 5_000) != null) return
+        if (TvShell.run(app, "am start -f 0x20000 -n $comp", 5_000) != null) return
         try {
             app.startActivity(android.content.Intent(app, ConfigLauncherActivity::class.java)
                 .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))

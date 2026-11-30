@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.alarm
 
+import br.paulo.tvlauncher.TvShell
+import br.paulo.tvlauncher.TvAccessibility
 import android.accessibilityservice.AccessibilityService
 import android.app.admin.DevicePolicyManager
 import android.content.BroadcastReceiver
@@ -29,7 +31,6 @@ import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.resources.R
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.txt
 
 /**
@@ -160,7 +161,7 @@ object AutoDesligar {
         if (tocando(a)) ultimaMidia = agora   // filme ainda passando = TV em uso (até o teto, ver AutoDesligarRegra)
         val faltam = AutoDesligarRegra.prazo(ultima, ultimaMidia, min) - agora
         if (faltam > AVISO_S * 1000L + 1000) { reagendar(); return }   // alguém mexeu ou algo tocou enquanto dormíamos
-        val servico = AutorizaShizukuService.instancia
+        val servico = TvAccessibility.service
         if (servico == null) {
             // Sem o serviço não vemos as teclas: desligar agora poderia ser no meio do uso. Tenta de novo mais tarde.
             Log.w(TAG, "serviço de acessibilidade desligado: não desligo a TV")
@@ -251,14 +252,14 @@ object AutoDesligar {
     private fun apagarChromecast(a: Context) {
         val caminhos = listOf<Pair<String, () -> Boolean>>(
             "acessibilidade" to {
-                AutorizaShizukuService.instancia?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN) == true
+                TvAccessibility.service?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN) == true
             },
             "Device Owner" to {
                 try { a.getSystemService(DevicePolicyManager::class.java).lockNow(); true } catch (e: Exception) { false }
             },
             "shell" to {
                 // Fora da thread da tela: o shell leva ~1 s.
-                Fundo.rodar { GuardiaoShizuku.comando(a, "input keyevent ${KeyEvent.KEYCODE_SLEEP}") }; true
+                Fundo.rodar { TvShell.run(a, "input keyevent ${KeyEvent.KEYCODE_SLEEP}") }; true
             },
         )
         fun tentar(i: Int) {
@@ -289,7 +290,7 @@ object AutoDesligar {
 
     /** Usado só pelo comando de teste por adb: mostra o aviso agora, como se o prazo tivesse vencido. */
     fun testarAviso() = principal.post {
-        val s = AutorizaShizukuService.instancia ?: return@post
+        val s = TvAccessibility.service ?: return@post
         mostrarAviso(s)
     }
 }

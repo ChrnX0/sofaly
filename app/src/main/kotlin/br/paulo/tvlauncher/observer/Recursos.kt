@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.TvAccessibility
+import br.paulo.tvlauncher.TvOwner
 import android.Manifest
 import android.app.AppOpsManager
 import android.content.Context
@@ -7,7 +9,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Process
 import android.provider.Settings
-import br.paulo.tvlauncher.AutorizaShizukuService
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.privilege.PrivilegioDO
 import br.paulo.tvlauncher.privilege.SaudeAcesso
@@ -39,7 +40,7 @@ object Recursos {
     } catch (e: Exception) { false }
 
     fun listar(ctx: Context): List<Recurso> {
-        val dono = PrivilegioDO.somosDonos(ctx)
+        val dono = TvOwner.isOwner(ctx)
         return listOf(
             Recurso("Device Owner", dono, ctx.getString(R.string.rec_do_sem), if (SaudeAcesso.shellEsperado(ctx)) VIRAR_DONO else null),
             Recurso(ctx.getString(R.string.rec_agenda), tem(ctx, Manifest.permission.READ_CALENDAR), ctx.getString(R.string.rec_agenda_sem), PEDIR_PERMISSAO),
@@ -51,7 +52,7 @@ object Recursos {
                 Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, android.net.Uri.parse("package:${ctx.packageName}"))),
             Recurso(ctx.getString(R.string.rec_seguras), tem(ctx, "android.permission.WRITE_SECURE_SETTINGS"),
                 ctx.getString(R.string.rec_seguras_sem), null),
-            Recurso(ctx.getString(R.string.rec_teclas), AutorizaShizukuService.instancia != null, ctx.getString(R.string.rec_teclas_sem),
+            Recurso(ctx.getString(R.string.rec_teclas), TvAccessibility.service != null, ctx.getString(R.string.rec_teclas_sem),
                 Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)),
         )
     }

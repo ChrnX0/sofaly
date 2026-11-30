@@ -1,11 +1,11 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.TvShell
 import android.content.Context
 import android.os.Environment
 import android.os.StatFs
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.ConsumoRede
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 
 /**
  * Limpar caches (10/11/2026, 2ª leva das ideias; li no TV Remote, "Clean caches"): pede ao Android para apagar o cache
@@ -36,7 +36,7 @@ object Caches {
     fun limpar(ctx: Context): Limpeza {
         val antes = livre()
         // "Quero 1 TB livre": o Android apaga todo cache que puder para chegar perto disso.
-        val saida = GuardiaoShizuku.comando(ctx, "pm trim-caches 1000G") ?: return Limpeza(null, antes, semShell = true)
+        val saida = TvShell.run(ctx, "pm trim-caches 1000G") ?: return Limpeza(null, antes, semShell = true)
         if (saida.contains("Error", ignoreCase = true) || saida.contains("Exception")) return Limpeza(null, livre(), falha = saida.trim().take(120))
         val depois = livre()
         return Limpeza((depois - antes).coerceAtLeast(0), depois)

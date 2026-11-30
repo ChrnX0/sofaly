@@ -1,11 +1,11 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.TvOwner
 import android.content.Context
 import br.paulo.tvlauncher.resources.R
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.SystemClock
-import br.paulo.tvlauncher.privilege.PrivilegioDO
 import java.net.HttpURLConnection
 import java.net.InetSocketAddress
 import java.net.Socket
@@ -59,7 +59,7 @@ object DiagnosticoInternet {
                 dnsMs = pegar(dns, null),
                 dnsNome = dnsFixo,
                 httpCodigo = cod, httpMs = ms,
-                vpnFixada = try { PrivilegioDO.vpnFixada(app) != null } catch (_: Exception) { false },
+                vpnFixada = try { TvOwner.pinnedVpn(app) != null } catch (_: Exception) { false },
                 vpnDePe = vpnDePe,
                 roteador = ro, roteadorMudo = mudo,
                 historico = hist,
