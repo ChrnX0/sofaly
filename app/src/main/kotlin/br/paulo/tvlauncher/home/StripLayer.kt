@@ -503,9 +503,31 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         val c = cats.getOrNull(cat) ?: return
         escreverDesc(c)
         // A barra anda no lugar, sem refazer o card (a TV ao vivo vai enchendo a cada minuto; Paulo, 30/11/2026).
-        for (item in c.itens) barras[item.id]?.let { b -> val p = fracaoDaBarra(item.progresso)
-            (b.parent as? View)?.visibility = if (p == null) View.GONE else View.VISIBLE
-            if (p != null && b.scaleX != p) b.scaleX = p }
+        for (item in c.itens) {
+            // Progresso que chegou depois do card (guia carregou, internet voltou, app passou a dizer a posição): a barra nasce aqui.
+            if (item.id !in barras && fracaoDaBarra(item.progresso) != null) {
+                val o = opcoesDesenhadas ?: continue
+                cards.firstOrNull { it.item.id == item.id }?.let { k -> porBarra(k.raiz, item, o) }
+            }
+            barras[item.id]?.let { b -> val p = fracaoDaBarra(item.progresso)
+                (b.parent as? View)?.visibility = if (p == null) View.GONE else View.VISIBLE
+                if (p != null && b.scaleX != p) b.scaleX = p }
+        }
+    }
+
+    /** A barra de progresso do card: pílula recuada no pé, trilho cinza claro com a parte vista em laranja. */
+    private fun porBarra(raiz: FrameLayout, item: HomeCruz.Item, o: StripHome.Options) {
+        val larg = o.cardW - 2 * PROGRESSO_RECUO
+        val pista = FrameLayout(context).apply {
+            background = Estilo.fundo(context, Estilo.alfa(DesignTokens.TEXT_SECONDARY, TRILHO_ALFA), (PROGRESSO_A / 2).toInt())
+            clipToOutline = true
+        }
+        val cheio = View(context).apply { setBackgroundColor(Estilo.ACENTO); pivotX = 0f; scaleX = fracaoDaBarra(item.progresso) ?: 0f }
+        pista.addView(cheio, LayoutParams(dpi(larg), LayoutParams.MATCH_PARENT))
+        pista.visibility = if (fracaoDaBarra(item.progresso) == null) View.GONE else View.VISIBLE
+        raiz.addView(pista, LayoutParams(dpi(larg), dpi(PROGRESSO_A), Gravity.BOTTOM or Gravity.START).apply {
+            marginStart = dpi(PROGRESSO_RECUO); bottomMargin = dpi(PROGRESSO_RECUO) })
+        barras[item.id] = cheio
     }
 
     /** O progresso que vira barra: entre 1% e 99,5% (fora disso não há "onde parou" para mostrar). */
@@ -735,19 +757,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             // para 8% ler como 8% a 3 m (só o fio laranja curto sumia). Todo card com progresso de verdade tem a mesma barra.
             // Sala v480801: colada no pé, no card em foco ela se fundia com a borda creme e o trilho sumia. Agora é uma pílula
             // recuada dentro do card (como a do Google TV e da Netflix), igual com e sem foco.
-            if (item.progresso != null) {
-                val larg = o.cardW - 2 * PROGRESSO_RECUO
-                val pista = FrameLayout(context).apply {
-                    background = Estilo.fundo(context, Estilo.alfa(DesignTokens.TEXT_SECONDARY, TRILHO_ALFA), (PROGRESSO_A / 2).toInt())
-                    clipToOutline = true
-                }
-                val cheio = View(context).apply { setBackgroundColor(Estilo.ACENTO); pivotX = 0f; scaleX = fracaoDaBarra(item.progresso) ?: 0f }
-                pista.addView(cheio, LayoutParams(dpi(larg), LayoutParams.MATCH_PARENT))
-                pista.visibility = if (fracaoDaBarra(item.progresso) == null) View.GONE else View.VISIBLE
-                raiz.addView(pista, LayoutParams(dpi(larg), dpi(PROGRESSO_A), Gravity.BOTTOM or Gravity.START).apply {
-                    marginStart = dpi(PROGRESSO_RECUO); bottomMargin = dpi(PROGRESSO_RECUO) })
-                barras[item.id] = cheio
-            }
+            if (item.progresso != null) porBarra(raiz, item, o)
             // Novidade agora: etiqueta de vidro no canto com a palavra (AO VIVO, GRAVANDO, TOCANDO...), ponto da marca antes
             // (Paulo, 28/11/2026: "pontinho não é intuitivo", escolheu a etiqueta; refs. Tubi "New Episode", Insight Timer "LIVE").
             seloDe(item.situacao)?.let { palavra -> raiz.addView(etiqueta(palavra),

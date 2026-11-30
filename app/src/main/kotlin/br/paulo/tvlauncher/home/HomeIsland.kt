@@ -583,7 +583,8 @@ internal fun MainActivity.aplicarIlha() {
     }
     // Sem evento e sem alerta, o ponto cinza e o fio sobravam sozinhos ("• | 16:32", pente fino na Sala 30/11/2026):
     // a ilha fica só com a hora.
-    if (ilhaNoCanto()) { ilhaSemEvento = e == null && BarraIlha.ponto(fila) == BarraIlha.Ponto.CALMO; mostrarGrupoDoEvento() }
+    // Os indicadores (gravando, não perturbe, visita, fone) moram no mesmo grupo: com algum ligado, o grupo fica.
+    if (ilhaNoCanto()) { ilhaSemEvento = e == null && BarraIlha.ponto(fila) == BarraIlha.Ponto.CALMO && ilhaIndicadores.isEmpty(); mostrarGrupoDoEvento() }
     if (e == ilhaEvento) return
     val mudouTipo = e?.tipo != ilhaEvento?.tipo
     if (mudouTipo && capaPronta && !semAnimacoes()) {
