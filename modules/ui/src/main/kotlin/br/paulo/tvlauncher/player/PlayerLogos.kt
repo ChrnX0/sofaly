@@ -220,7 +220,7 @@ object PlayerLogos {
 }
 
 /** Regra de nova tentativa dos logos, à parte (sem Android) para o teste JVM: falhou há menos de 5 min = não tenta. */
-internal object TentativaLogo {
+object TentativaLogo {
     const val ESPERA_MS = 5 * 60_000L
     fun pular(falhaEm: Long?, agora: Long): Boolean = falhaEm != null && agora - falhaEm < ESPERA_MS
 }
