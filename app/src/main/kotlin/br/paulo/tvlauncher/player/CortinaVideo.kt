@@ -14,6 +14,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.settings.Fontes
+import br.paulo.tvlauncher.image.BakedGradient
 
 /**
  * Zero tela preta (estudo A dos players, 20/11/2026): enquanto o filme ou episódio abre, a tela mostra a cena dele
@@ -41,7 +42,7 @@ object CortinaVideo {
             PlayerLogos.carregar(ctx, imagem, img, lado = 960)
             raiz.addView(img, FrameLayout.LayoutParams(-1, -1))
             raiz.addView(View(ctx).apply {
-                background = GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP,
+                background = BakedGradient.of("player/CortinaVideo", ctx.resources, GradientDrawable.Orientation.BOTTOM_TOP,
                     intArrayOf(Estilo.FUNDO, Estilo.alfa(Estilo.FUNDO, 0xA0), Estilo.alfa(Estilo.FUNDO, 0x20)))
             }, FrameLayout.LayoutParams(-1, -1))
         }

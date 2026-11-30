@@ -16,7 +16,7 @@ import kotlin.math.abs
 
 /**
  * Véus de tela cheia como fita pronta esticada (BakedGradient, 30/11/2026): o desenho tem de sair igual ao degradê
- * calculado a cada quadro (GradientDrawable), com os véus reais do descanso (SleepingHome) e da galeria (Fundos).
+ * calculado a cada quadro (GradientDrawable), com os véus reais do descanso (SleepingHome), da galeria (Fundos), da lista de canais e da cortina do vídeo.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -50,6 +50,8 @@ class BakedGradientTest {
             Triple(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0x000A0C08, 0x000A0C08, 0x000A0C08, 0xDB080907.toInt()), 540),
             Triple(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0xB30A0C08.toInt(), 0x800A0C08.toInt(), 0x000A0C08), 260),
             Triple(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(0xCC1E1E1E.toInt(), 0x001E1E1E), 540),
+            Triple(GradientDrawable.Orientation.BOTTOM_TOP, intArrayOf(0xFF1E1E1E.toInt(), 0xA01E1E1E.toInt(), 0x201E1E1E), 540),
+            Triple(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(0xFF1E1E1E.toInt(), 0xFF1E1E1E.toInt(), 0xB01E1E1E.toInt(), 0x701E1E1E), 540),
         )
         for ((o, cores, h) in casos) {
             val d = maiorDiferenca(o, cores, 960, h)
