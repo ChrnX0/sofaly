@@ -174,7 +174,7 @@ object Rotinas {
             Acao.LIGAR -> if (deveAcordar(r.acao, telaAcesa(ctx), protetorNaTela(ctx), JanelaNaFrente.pacote, ctx.packageName)) acordar(ctx, null)
                 else Log.i(TAG, "tela já acesa: LIGAR não faz nada (não interrompo quem está vendo)")
             Acao.ABRIR -> acordar(ctx, r.pacote.ifBlank { null })
-            Acao.DESLIGAR -> if (podeDesligar(r.ocioso, minutosSemTecla(), TvAccessibility.service != null)) desligar(ctx)
+            Acao.DESLIGAR -> if (podeDesligar(r.ocioso, minutosSemTecla(), TvAccessibility.on)) desligar(ctx)
                 else Log.i(TAG, "não desliguei: alguém mexeu no controle há ${minutosSemTecla()} min (limite ${r.ocioso})")
             // Não acende a tela por conta própria: a cena decide (ex.: "Noite" só apaga a luz).
             Acao.CENA -> Log.i(TAG, Cenas.rodar(ctx, r.cena, "rotina"))

@@ -16,7 +16,7 @@ import br.paulo.tvlauncher.privilege.SaudeAcesso
 /**
  * Modo sem Device Owner (05/11/2026, fila longa do brainstorm). Quem instala o launcher sem o passo do `dpm` (que exige
  * a TV sem contas Google e um PC uma vez) ainda tem a HOME, o clima, o despertador e o protetor. Cada poder extra vira
- * "se tiver": o código de cada um já confere antes de usar (PrivilegioDO.somosDonos, checkSelfPermission), e esta lista
+ * "se tiver": o código de cada um já confere antes de usar (TvOwner.isOwner, checkSelfPermission), e esta lista
  * mostra nas Configurações o que está ligado, o que falta e como ligar o que der sem PC.
  *
  * [Recurso.pedir]: o que o OK faz quando falta. [PEDIR_PERMISSAO] = pedir a permissão pela janela do Android (só serve
@@ -52,7 +52,7 @@ object Recursos {
                 Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, android.net.Uri.parse("package:${ctx.packageName}"))),
             Recurso(ctx.getString(R.string.rec_seguras), tem(ctx, "android.permission.WRITE_SECURE_SETTINGS"),
                 ctx.getString(R.string.rec_seguras_sem), null),
-            Recurso(ctx.getString(R.string.rec_teclas), TvAccessibility.service != null, ctx.getString(R.string.rec_teclas_sem),
+            Recurso(ctx.getString(R.string.rec_teclas), TvAccessibility.on, ctx.getString(R.string.rec_teclas_sem),
                 Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)),
         )
     }

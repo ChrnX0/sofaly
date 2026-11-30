@@ -100,8 +100,6 @@ object SettingsJournalTv {
         }
     }
 
-    fun hasCandidate(ctx: Context, firstAt: Long) = SettingsJournal.candidate(load(ctx), firstAt) != null
-
     /**
      * Escrita da própria Sofy (desfazer/refazer não é "mudança de alguém"): o espelho recebe o valor ANTES de gravar,
      * então o ouvinte, que roda depois na thread principal, vê "igual ao que eu já sabia" e não anota nada.

@@ -8,7 +8,6 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
 
@@ -34,10 +33,8 @@ object CrossProcessPrefs {
         runCatching { android.app.Application.getProcessName() }.getOrNull()?.endsWith(":player") == true
     }
 
-    /** Os nomes (sem .xml) dos arquivos de ajustes desta pasta. Puro, testado. */
-    fun settingsFiles(dir: File?): List<String> =
-        dir?.listFiles()?.filter { it.isFile && it.name.endsWith(".xml") && it.length() <= MAX_BYTES }
-            ?.map { it.name.removeSuffix(".xml") }?.sorted().orEmpty()
+    /** O arquivo de [bytes] é cache e fica no processo principal (o PrefsProvider responde KEY_BIG). Puro, testado. */
+    fun tooBig(bytes: Long): Boolean = bytes > MAX_BYTES
 
     fun authority(ctx: Context) = "${ctx.packageName}.prefs"
     fun uri(ctx: Context, name: String): Uri = Uri.parse("content://${authority(ctx)}/${Uri.encode(name)}")
@@ -58,6 +55,7 @@ object CrossProcessPrefs {
     }
 
     /** Só para testes: esquece as instâncias remotas. */
+    @androidx.annotation.VisibleForTesting
     fun resetForTest() = remotos.clear()
 
     private class Wrapped(base: Context) : ContextWrapper(base) {

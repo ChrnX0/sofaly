@@ -373,7 +373,7 @@ internal fun PainelWeb.primeiraEstado(): JSONObject {
 }
 
 internal fun PainelWeb.estadoPoderes() = PrimeiraPoderes.Estado(
-    teclas = TvAccessibility.service != null,
+    teclas = TvAccessibility.on,
     dev = Settings.Global.getInt(app.contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1,
     shell = SaudeAcesso.shellEsperado(app),
     dono = PrivilegioDO.somosDonos(app))
@@ -391,7 +391,7 @@ internal fun PainelWeb.fazerPoderNaTv(req: Requisicao, ip: String): Resposta {
             PrimeiraPoderes.Passo.DEV -> app.startActivity(i(Settings.ACTION_DEVICE_INFO_SETTINGS))
             PrimeiraPoderes.Passo.PAREAR -> {
                 // A janela do pareamento é do serviço de acessibilidade: monta na thread da tela.
-                if (TvAccessibility.service == null) return erro(409, "ligue antes as teclas do controle (passo 1)")
+                if (!TvAccessibility.on) return erro(409, "ligue antes as teclas do controle (passo 1)")
                 android.os.Handler(android.os.Looper.getMainLooper()).post { PareamentoNaTv.comecar(app) }
             }
             PrimeiraPoderes.Passo.DONO -> app.startActivity(android.content.Intent(app, BoasVindasActivity::class.java)
