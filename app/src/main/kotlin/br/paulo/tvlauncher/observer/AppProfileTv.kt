@@ -218,7 +218,7 @@ object AppProfileTv {
     /**
      * Uma vez por dia: quanto cada app gastou de internet nas últimas 24 h em SEGUNDO PLANO (NetworkStatsManager, estado
      * "default" = fora da frente). Vai para a ficha (média que esquece devagar); a dica aparece com 3 dias acima de 300 MB.
-     * "bg_state_split" anota se o Android desta TV separa frente e fundo (algumas versões só dão o total).
+     * Só conta quando o Android desta TV separa frente e fundo (algumas versões só dão o total).
      */
     private fun withBackground(ctx: Context, dev: android.content.SharedPreferences, s: AppProfile.State, now: Long): AppProfile.State? {
         if (now - dev.getLong("apps_bg_at", 0L) < TIPS_GAP_MS) return null
@@ -235,7 +235,6 @@ object AppProfileTv {
                 if (b.state == android.app.usage.NetworkStats.Bucket.STATE_DEFAULT) bytes[b.uid] = (bytes[b.uid] ?: 0L) + b.rxBytes + b.txBytes
             } }
         }
-        dev.edit().putBoolean("bg_state_split", split).apply()
         if (!split) return null   // sem separar frente e fundo, "parado" seria o total: não anota
         val pm = ctx.packageManager
         val cards = HashMap(s.cards)

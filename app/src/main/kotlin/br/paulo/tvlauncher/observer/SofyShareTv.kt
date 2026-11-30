@@ -76,7 +76,9 @@ object SofyShareTv {
         val pr = prefs(app)
         val told = runCatching { JSONObject(pr.getString("share_told", null) ?: "{}") }.getOrDefault(JSONObject())
         told.keys().asSequence().toList().forEach { if (now - told.optLong(it) > SofyShare.LESSON_TTL_MS) told.remove(it) }
-        val news = SofyShare.relevant(p.lessons, installed, told.keys().asSequence().toSet())
+        // Como no "Ajudar outras casas": o que a Sofy daqui já viu não vira um segundo recado vindo da outra TV.
+        val mine = SofyShare.lessons(AppProfileTv.allCards(app), now).map { SofyShare.key(it) }.toSet()
+        val news = SofyShare.relevant(p.lessons, installed, told.keys().asSequence().toSet() + mine)
         SofyBusTv.emit(app, SofyBus.Source.SOFY, "lessons_received", detail = "${p.lessons.size} lições, ${news.size} valem aqui")
         val tv = JuntoRegras.nomeBonito(p.from)
         for (l in news) {
