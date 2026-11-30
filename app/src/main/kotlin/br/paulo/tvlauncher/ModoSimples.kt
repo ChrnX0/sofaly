@@ -100,7 +100,7 @@ class ModoSimplesActivity : Activity() {
         super.onResume()
         // Desligaram o modo simples (painel, celular, Configurações): a tela some e diz por quê.
         if (!ModoSimples.ligado(this)) {
-            AvisoTv.rapido(this, getString(R.string.aviso_simples_titulo), getString(R.string.aviso_simples_texto)); finish(); return
+            TvNotice.quick(this, getString(R.string.aviso_simples_titulo), getString(R.string.aviso_simples_texto)); finish(); return
         }
         Fundo.rodar("simples") {
             val instalados = ModoSimples.instalados(this)
@@ -196,10 +196,10 @@ class ModoSimplesActivity : Activity() {
                 runOnUiThread {
                     if (aceitos > 0) {
                         falar(getString(R.string.ms_avisei_falado))
-                        AvisoTv.rapido(app, titulo, getString(R.string.ms_avisei))
+                        TvNotice.quick(app, titulo, getString(R.string.ms_avisei))
                     } else {
                         falar(getString(R.string.ms_ninguem_recebeu))
-                        AvisoTv.rapido(app, titulo, getString(R.string.ms_ninguem_recebeu))
+                        TvNotice.quick(app, titulo, getString(R.string.ms_ninguem_recebeu))
                     }
                 }
             }

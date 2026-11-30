@@ -204,7 +204,7 @@ object LembretesTv {
             else if (acesa || primeiro.manual) abrirPergunta(app, primeiro, acordar = !acesa)
             else Log.i(TAG, "tela apagada: ${primeiro.titulo} (automático) não acorda a TV")
             devidos.filter { it !== primeiro }.forEach {
-                if (acesa) AvisoTv.rapido(app, txt(R.string.lb_comeca_as, hora(it.inicio)), "${it.titulo} · ${it.canalNome}", 12)
+                if (acesa) TvNotice.quick(app, txt(R.string.lb_comeca_as, hora(it.inicio)), "${it.titulo} · ${it.canalNome}", 12)
             }
             if (!primeiro.trocar) Avisos.enviar(app, Avisos.Tipo.LEMBRETE, txt(R.string.lb_comeca_as, hora(primeiro.inicio)), "${primeiro.titulo} · ${primeiro.canalNome}")
         }
@@ -219,7 +219,7 @@ object LembretesTv {
                 .putExtra("inicio", l.inicio).putExtra("acordar", acordar).putExtra("trocar", l.trocar))
         } catch (e: Exception) {
             Log.w(TAG, "não abri a pergunta: $e")
-            AvisoTv.rapido(app, txt(R.string.lb_comeca_as, hora(l.inicio)), "${l.titulo} · ${l.canalNome}", 15)
+            TvNotice.quick(app, txt(R.string.lb_comeca_as, hora(l.inicio)), "${l.titulo} · ${l.canalNome}", 15)
         }
     }
 

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.TvAccessibility
 import android.accessibilityservice.AccessibilityService
 import android.app.admin.DevicePolicyManager
 import android.app.usage.StorageStatsManager
@@ -14,7 +15,6 @@ import android.os.storage.StorageManager
 import android.util.Log
 import android.view.Display
 import br.paulo.tvlauncher.AdminReceiver
-import br.paulo.tvlauncher.AutorizaShizukuService
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.PainelApps
@@ -61,7 +61,7 @@ object PainelControle {
      */
     fun foto(): Pair<ByteArray?, String?> {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null to "Android antigo demais para foto da tela"
-        val servico = AutorizaShizukuService.instancia ?: return null to "o serviço de acessibilidade do launcher está desligado"
+        val servico = TvAccessibility.service ?: return null to "o serviço de acessibilidade do launcher está desligado"
         synchronized(trava) {
             ultimaFoto?.let { (quando, jpg) -> if (System.currentTimeMillis() - quando < 700) return jpg to null }
             val pronto = CountDownLatch(1)
@@ -117,7 +117,7 @@ object PainelControle {
         val cancelouAviso = AutoDesligar.avisoNaTela()
         AutoDesligar.atividade()
         if (cancelouAviso) return null
-        val servico = AutorizaShizukuService.instancia.takeIf { !pelaIa || PlayPolicy.aiMayUseAccessibility(BuildConfig.PLAY) }
+        val servico = TvAccessibility.service.takeIf { !pelaIa || PlayPolicy.aiMayUseAccessibility(BuildConfig.PLAY) }
         // `input keyevent 3` não passa pelo filtro de teclas da acessibilidade e cairia no launcher do Google: sem o
         // serviço (IA na versão da Play), INÍCIO é a nossa própria tela inicial por Intent.
         // Teste 100% (Sala, 23/11/2026): o GLOBAL_ACTION_HOME da acessibilidade também resolve para o HomeActivity do

@@ -219,7 +219,7 @@ class ReceitasActivity : Activity() {
 
     private fun desfazer() {
         val m = ReceitasTv.mudancasDesfazer(this)
-        val feito = { ReceitasTv.desfazer(this); AvisoTv.rapido(applicationContext, getString(R.string.rec_titulo), getString(R.string.rec_desfeita)); escolher() }
+        val feito = { ReceitasTv.desfazer(this); TvNotice.quick(applicationContext, getString(R.string.rec_titulo), getString(R.string.rec_desfeita)); escolher() }
         if (Receitas.pedePin(m, PainelArmazem.temPin(this))) PinNaTela.pedir(this, getString(R.string.rec_pin)) { feito() } else feito()
     }
 

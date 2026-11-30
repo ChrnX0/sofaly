@@ -243,7 +243,7 @@ object BarraDesfazer {
             Fundo.rodar("desfazer") {
                 val r = Desfazer.desfazer(app, passo.id)
                 ui.post {
-                    AvisoTv.rapido(app, activity.getString(R.string.desf_botao), Desfazer.frase(app, r))
+                    TvNotice.quick(app, activity.getString(R.string.desf_botao), Desfazer.frase(app, r))
                     if (!activity.isDestroyed) aoDesfazer()
                 }
             }
@@ -300,7 +300,7 @@ object TelaMudancas {
                 Fundo.rodar("desfazer") {
                     val r = Desfazer.desfazer(app, p.id)
                     activity.runOnUiThread {
-                        AvisoTv.rapido(app, activity.getString(R.string.desf_botao), Desfazer.frase(app, r))
+                        TvNotice.quick(app, activity.getString(R.string.desf_botao), Desfazer.frase(app, r))
                         if (!activity.isDestroyed) aoDesfazer()
                     }
                 }

@@ -30,7 +30,7 @@ object TextoTela {
 
     /** Os textos da janela ativa. Vazio se a acessibilidade estiver desligada ou sem permissão de ler a tela. */
     fun ler(): List<String> {
-        val raiz = AutorizaShizukuService.instancia?.rootInActiveWindow ?: return emptyList()
+        val raiz = TvAccessibility.service?.rootInActiveWindow ?: return emptyList()
         val brutos = ArrayList<String>()
         val fila = ArrayDeque<AccessibilityNodeInfo>().apply { add(raiz) }
         var vistos = 0

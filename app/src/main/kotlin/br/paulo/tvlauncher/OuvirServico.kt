@@ -319,7 +319,7 @@ class OuvirServico : Service() {
                     if (n != pedidoEp) return@post   // outro pedido chegou depois
                     if (proibido) {
                         Log.w(TAG, "endereço do episódio aponta para a própria rede: não toquei")
-                        AvisoTv.rapido(this, e.ep.titulo, getString(R.string.pod_falhou), 6); parar()
+                        TvNotice.quick(this, e.ep.titulo, getString(R.string.pod_falhou), 6); parar()
                     } else comecarEp(e, inicio)
                 }
             }
@@ -458,7 +458,7 @@ class OuvirServico : Service() {
                 if (episodio?.ep?.guid == guid) {
                     textoGerando = false; textoErro = erro; publicar()
                     // A falha dizia nada: o palco fechava e o botão voltava a "gerar" (revisor 26/11).
-                    if (erro == "falhou") AvisoTv.rapido(app, app.getString(R.string.tx_titulo), app.getString(R.string.tx_falhou_det), 6)
+                    if (erro == "falhou") TvNotice.quick(app, app.getString(R.string.tx_titulo), app.getString(R.string.tx_falhou_det), 6)
                 }
             }
         }
@@ -658,7 +658,7 @@ class OuvirServico : Service() {
             ui.postDelayed({ if (player === p && p.playWhenReady) { reconectar(p); p.prepare() } }, ESPERA_RETENTATIVA_MS)
             return
         }
-        AvisoTv.rapido(this, nome, getString(if (radio != null) R.string.ra_falhou else R.string.pod_falhou), 6)
+        TvNotice.quick(this, nome, getString(if (radio != null) R.string.ra_falhou else R.string.pod_falhou), 6)
         ui.post { parar() }
     }
 
@@ -792,7 +792,7 @@ class OuvirServico : Service() {
         val durDoPlayer = player?.duration?.let { it != C.TIME_UNSET && it > 0 } == true
         if (durDoPlayer && dur > 0 && !Podcasts.ehOuvido(pos, dur)) {
             Log.w(TAG, "fim antes da hora ($pos de $dur ms): guardei a posição")
-            AvisoTv.rapido(this, episodio?.ep?.titulo.orEmpty(), getString(R.string.pod_falhou), 6)
+            TvNotice.quick(this, episodio?.ep?.titulo.orEmpty(), getString(R.string.pod_falhou), 6)
             parar(); return
         }
         salvarPosicao(fim = true)
@@ -841,7 +841,7 @@ class OuvirServico : Service() {
                 puladas += ad.first
                 Log.i(TAG, "pulei propaganda (${(ad.last - ad.first) / 1000}s)")
                 irPara(ad.last)
-                AvisoTv.rapido(this@OuvirServico, getString(R.string.tx_pulei), getString(R.string.tx_pulei_det, ((ad.last - ad.first) / 1000).toInt()), 3)
+                TvNotice.quick(this@OuvirServico, getString(R.string.tx_pulei), getString(R.string.tx_pulei_det, ((ad.last - ad.first) / 1000).toInt()), 3)
             }
             ui.postDelayed(this, 1_000)
         }

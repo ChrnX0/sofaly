@@ -355,7 +355,7 @@ object BackupNoturno {
         val acesa = app.getSystemService(PowerManager::class.java)?.isInteractive == true
         val tocando = runCatching { app.getSystemService(AudioManager::class.java)?.isMusicActive == true }.getOrDefault(true)
         return BackupNoturnoRegras.tvOciosa(acesa, protetorNaTela(app), Rotinas.minutosSemTecla(),
-            AutorizaShizukuService.instancia != null, tocando)
+            TvAccessibility.service != null, tocando)
     }
 
     /** O nosso protetor (um DreamService) roda no nosso processo enquanto aparece (mesma conta de Rotinas). */

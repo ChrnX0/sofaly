@@ -206,9 +206,9 @@ object VigiaAtualizacao {
         }
         if (!e.avisoPendente) return true
         val r = try {
-            AvisoTv.mostrar(ctx, txt(R.string.vig_aviso_titulo), texto, segundos = 20, som = false, guardarSeApagada = true, fica = AvisoRegras.Fica.ATENCAO)
-        } catch (ex: Exception) { AvisoTv.Resultado.SEM_ACESSIBILIDADE }
-        if (r == AvisoTv.Resultado.MOSTRADO || r == AvisoTv.Resultado.GUARDADO) {
+            TvNotice.show(ctx, txt(R.string.vig_aviso_titulo), texto, seconds = 20, sound = false, keepIfScreenOff = true, stay = AvisoRegras.Fica.ATENCAO)
+        } catch (ex: Exception) { TvNotice.Result.NO_ACCESSIBILITY }
+        if (r == TvNotice.Result.SHOWN || r == TvNotice.Result.KEPT) {
             mexer(ctx) { it.copy(avisoPendente = false) to Unit }
             return true
         }

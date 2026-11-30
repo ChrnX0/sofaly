@@ -92,8 +92,8 @@ object SessaoJunto {
             app.startActivity(Intent(app, SessaoJuntoActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 .putExtra(SessaoJuntoActivity.EXTRA_MODO, SessaoJuntoActivity.MODO_CONVITE))
         } catch (_: Exception) {
-            AvisoTv.mostrar(app, app.getString(R.string.junto_convite_titulo, EntreTvs.nome(app, c.de)), c.titulo, 30,
-                som = true, guardarSeApagada = false)
+            TvNotice.show(app, app.getString(R.string.junto_convite_titulo, EntreTvs.nome(app, c.de)), c.titulo, 30,
+                sound = true, keepIfScreenOff = false)
         }
     }
 
@@ -148,7 +148,7 @@ object SessaoJunto {
             ?: return 404 to JSONObject().put("erro", "não existe")
         if (acao == "sair") {
             encerrar(app, avisarOutra = false)
-            AvisoTv.rapido(app, app.getString(R.string.junto_titulo), app.getString(R.string.junto_saiu, EntreTvs.nome(app, s.par)))
+            TvNotice.quick(app, app.getString(R.string.junto_titulo), app.getString(R.string.junto_saiu, EntreTvs.nome(app, s.par)))
             return 200 to JSONObject().put("ok", true)
         }
         val e = JuntoRegras.eventoDeJson(corpo) ?: return 400 to JSONObject().put("erro", "evento")
@@ -157,9 +157,9 @@ object SessaoJunto {
         if (e.chave != null && e.chave != s.chave && JuntoRegras.valeNaSessao(s.chave, e.chave)) s.chave = e.chave
         if (!s.aceita) {
             s.aceita = true
-            AvisoTv.rapido(app, app.getString(R.string.junto_titulo), app.getString(R.string.junto_entrou, EntreTvs.nome(app, s.par)))
+            TvNotice.quick(app, app.getString(R.string.junto_titulo), app.getString(R.string.junto_entrou, EntreTvs.nome(app, s.par)))
         }
-        e.reacao?.let { AvisoTv.rapido(app, EntreTvs.nome(app, s.par), it, 4) }
+        e.reacao?.let { TvNotice.quick(app, EntreTvs.nome(app, s.par), it, 4) }
         avisarPlayer(app, s, e)
         return 200 to JSONObject().put("ok", true)
     }
@@ -182,7 +182,7 @@ object SessaoJunto {
             "convidar" -> Fundo.rodar("junto-convite") {
                 val erro = convidar(app, i.getStringExtra("host") ?: "", i.getStringExtra("titulo") ?: "", i.getStringExtra("chave") ?: "")
                 val nome = EntreTvs.nome(app, i.getStringExtra("host") ?: "")
-                AvisoTv.rapido(app, app.getString(R.string.junto_titulo),
+                TvNotice.quick(app, app.getString(R.string.junto_titulo),
                     if (erro == null) app.getString(R.string.junto_convidou, nome) else app.getString(R.string.junto_falhou, nome))
             }
             "evento" -> {
@@ -208,7 +208,7 @@ object SessaoJunto {
         val s = atual ?: return null
         if (!JuntoRegras.parada(s.ultimo, System.currentTimeMillis())) return s
         encerrar(app, avisarOutra = true)
-        AvisoTv.rapido(app, app.getString(R.string.junto_titulo), app.getString(R.string.junto_saiu, EntreTvs.nome(app, s.par)))
+        TvNotice.quick(app, app.getString(R.string.junto_titulo), app.getString(R.string.junto_saiu, EntreTvs.nome(app, s.par)))
         return null
     }
 

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.input
 
+import br.paulo.tvlauncher.TvAccessibility
 import android.os.Bundle
 import android.view.accessibility.AccessibilityNodeInfo
 import br.paulo.tvlauncher.AutorizaShizukuService
@@ -11,7 +12,7 @@ import br.paulo.tvlauncher.AutorizaShizukuService
  */
 object DigitarNaTv {
     fun escrever(texto: String): Boolean {
-        val servico = AutorizaShizukuService.instancia ?: return false
+        val servico = TvAccessibility.service ?: return false
         val campo = runCatching { servico.findFocus(AccessibilityNodeInfo.FOCUS_INPUT) }.getOrNull() ?: return false
         if (!campo.isEditable) return false
         val final = TextoNaTv.juntar(campo.text, campo.isShowingHintText, texto)

@@ -55,7 +55,7 @@ object ContinuarOutraTv {
         Fundo.rodar("continuar-enviar") {
             val r = EntreTvs.chamar(app, host, "/continuar", JuntoRegras.continuarParaJson(c))
             val nome = EntreTvs.nome(app, host)
-            AvisoTv.rapido(app, app.getString(R.string.cont_titulo),
+            TvNotice.quick(app, app.getString(R.string.cont_titulo),
                 if (r.codigo == 200) app.getString(R.string.cont_enviado, nome) else app.getString(R.string.cont_falhou, nome))
         }
     }
@@ -90,8 +90,8 @@ object ContinuarOutraTv {
         try {
             app.startActivity(Intent(app, ContinuarActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (_: Exception) {
-            AvisoTv.mostrar(app, app.getString(R.string.cont_pergunta), "${c.titulo} · ${JuntoRegras.tempo(c.posMs)}", 30,
-                som = true, guardarSeApagada = true)
+            TvNotice.show(app, app.getString(R.string.cont_pergunta), "${c.titulo} · ${JuntoRegras.tempo(c.posMs)}", 30,
+                sound = true, keepIfScreenOff = true)
         }
         return 200 to JSONObject().put("ok", true)
     }
@@ -120,7 +120,7 @@ class ContinuarActivity : Activity() {
         if (VigiaAtualizacao.fechada(this)) return
         // Sem convite valendo (venceu enquanto a pessoa chegava aqui): diz o motivo em vez de piscar e sumir.
         val c = ContinuarOutraTv.pendente() ?: run {
-            AvisoTv.rapido(this, getString(R.string.aviso_continuar_titulo), getString(R.string.aviso_continuar_texto)); finish(); return
+            TvNotice.quick(this, getString(R.string.aviso_continuar_titulo), getString(R.string.aviso_continuar_texto)); finish(); return
         }
         val tipo = JuntoRegras.tipoDaChave(c.chave)
         val podeAbrir = c.url != null || tipo == JuntoRegras.Tipo.CANAL

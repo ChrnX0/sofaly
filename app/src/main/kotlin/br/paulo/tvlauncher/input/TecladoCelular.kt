@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.input
 
+import br.paulo.tvlauncher.TvAccessibility
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Context
 import android.view.accessibility.AccessibilityEvent
@@ -25,7 +26,7 @@ object TecladoCelular {
      * (flagRetrieveInteractiveWindows): não precisa de evento a mais nem de inscrição. Sem o serviço, false.
      */
     fun tecladoNaTela(): Boolean = runCatching {
-        AutorizaShizukuService.instancia?.windows?.any { it.type == android.view.accessibility.AccessibilityWindowInfo.TYPE_INPUT_METHOD } == true
+        TvAccessibility.service?.windows?.any { it.type == android.view.accessibility.AccessibilityWindowInfo.TYPE_INPUT_METHOD } == true
     }.getOrDefault(false)
 
     fun ativo(ctx: Context): Boolean =

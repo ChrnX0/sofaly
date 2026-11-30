@@ -288,8 +288,8 @@ object ManutencaoNoturna {
         val rel = ManutencaoRegras.deJson(prefs(app).getString("ultimo", null)) ?: return
         val texto = ManutencaoRegras.resumo(rel, { rotulo(app, it) }, app.getString(R.string.mnt_consertei), app.getString(R.string.mnt_falhou))
         if (!ManutencaoRegras.deveMostrarResumo(rel, System.currentTimeMillis(), texto != null, telaAcesa(app), SaudeAcesso.naHome(app))) return
-        val r = AvisoTv.mostrar(app, app.getString(R.string.mnt_titulo), texto!!, 15, som = false, guardarSeApagada = false)
-        if (r == AvisoTv.Resultado.MOSTRADO) marcarMostrado(app, rel)
+        val r = TvNotice.show(app, app.getString(R.string.mnt_titulo), texto!!, 15, sound = false, keepIfScreenOff = false)
+        if (r == TvNotice.Result.SHOWN) marcarMostrado(app, rel)
     }
 
     private fun marcarMostrado(app: Context, rel: ManutencaoRegras.Relatorio) =

@@ -219,7 +219,7 @@ object RecadoVideo {
             } catch (_: Exception) {}
         }
         // Vendo um filme, de madrugada ou com a tela apagada: só o aviso de passagem (que já respeita a tela apagada).
-        AvisoTv.mostrar(app, titulo, app.getString(R.string.vid_onde), 20, som = true, guardarSeApagada = true, fica = AvisoRegras.Fica.ATENCAO)
+        TvNotice.show(app, titulo, app.getString(R.string.vid_onde), 20, sound = true, keepIfScreenOff = true, stay = AvisoRegras.Fica.ATENCAO)
     }
 
     fun marcarVisto(ctx: Context, arquivo: String) {

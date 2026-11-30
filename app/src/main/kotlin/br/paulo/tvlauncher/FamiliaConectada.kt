@@ -115,9 +115,9 @@ object FamiliaConectada {
             val nome = "familia-" + java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.US).format(java.util.Date()) +
                 when (RecadoImagem.tipo(foto)) { RecadoImagem.Tipo.PNG -> ".png"; RecadoImagem.Tipo.WEBP -> ".webp"; else -> ".jpg" }
             FotosProtetor.receber(app, nome, foto.size.toLong(), foto.inputStream())
-            AvisoTv.mostrar(app, titulo, t ?: "📷", 60, som = true, guardarSeApagada = true, imagem = bmp, fica = AvisoRegras.Fica.ATENCAO, vistoId = vistoId)
+            TvNotice.show(app, titulo, t ?: "📷", 60, sound = true, keepIfScreenOff = true, image = bmp, stay = AvisoRegras.Fica.ATENCAO, seenId = vistoId)
         } else {
-            AvisoTv.mostrar(app, titulo, t!!, 60, som = true, guardarSeApagada = true, fica = AvisoRegras.Fica.ATENCAO, vistoId = vistoId)
+            TvNotice.show(app, titulo, t!!, 60, sound = true, keepIfScreenOff = true, stay = AvisoRegras.Fica.ATENCAO, seenId = vistoId)
         }
         Gatilhos.disparar(app, Gatilhos.Evento.RECADO_CHEGOU)   // elevação 10.6
         if (t != null) Mural.editar(app) { Mural.adicionar(it, Mural.Lista.RECADOS, "$quem: $t") }

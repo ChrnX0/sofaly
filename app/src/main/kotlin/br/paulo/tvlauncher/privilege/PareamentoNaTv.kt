@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.TvNotice
+import br.paulo.tvlauncher.TvAccessibility
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
@@ -20,8 +22,6 @@ import android.view.View
 import android.view.WindowManager
 import android.widget.LinearLayout
 import android.widget.TextView
-import br.paulo.tvlauncher.AutorizaShizukuService
-import br.paulo.tvlauncher.AvisoTv
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.PlayPolicy
@@ -78,11 +78,11 @@ object PareamentoNaTv {
      * medido em 04/11/2026, as Opções do desenvolvedor da TV escondem as janelas flutuantes de apps
      * (dumpsys window: mForceHideNonSystemOverlayWindow=true). A janela de acessibilidade não entra nesse bloqueio.
      */
-    fun podeMostrar(@Suppress("UNUSED_PARAMETER") ctx: Context) = AutorizaShizukuService.instancia != null
+    fun podeMostrar(@Suppress("UNUSED_PARAMETER") ctx: Context) = TvAccessibility.service != null
 
     fun comecar(ctx: Context): Boolean {
         val app = ctx.applicationContext
-        val svc = AutorizaShizukuService.instancia ?: return false
+        val svc = TvAccessibility.service ?: return false
         // Janela antiga ainda na tela: só reabre as Configurações. Janela antiga que SUMIU (o serviço de acessibilidade
         // foi religado, e as janelas dele vão junto — medido com o uiautomator): esquece e monta de novo.
         if (janela?.isAttachedToWindow == true) return true
@@ -260,7 +260,7 @@ object PareamentoNaTv {
 
     /** Os textos das janelas que NÃO são do launcher (a tela de pareamento das Configurações). */
     private fun textosDaTela(): List<String> {
-        val svc = AutorizaShizukuService.instancia ?: return emptyList()
+        val svc = TvAccessibility.service ?: return emptyList()
         val saida = ArrayList<String>()
         fun andar(n: android.view.accessibility.AccessibilityNodeInfo?, prof: Int) {
             if (n == null || prof > 30 || saida.size > 400) return
@@ -310,7 +310,7 @@ object PareamentoNaTv {
             GuardiaoShizuku.parearEGarantir(app, null, -1)
             // Confirmação que se vê (Paulo, 17/11/2026): ao parear, o Android fecha sozinho a caixinha do código e
             // parecia erro. Agora um aviso grande diz que deu certo e, depois, se o shell respondeu de verdade.
-            AvisoTv.rapido(app, app.getString(R.string.pn_ok_titulo), app.getString(R.string.pn_ok_texto), 8)
+            TvNotice.quick(app, app.getString(R.string.pn_ok_titulo), app.getString(R.string.pn_ok_texto), 8)
             principal.postDelayed({ fechar(app) }, 2500)
             // Confere o shell com um comando real (até ~1 min: o guardião conecta na mesma fila logo depois).
             var shell = false
@@ -318,8 +318,8 @@ object PareamentoNaTv {
                 if (GuardiaoShizuku.comando(app, "echo ok", 10_000)?.trim() == "ok") { shell = true; break }
                 try { Thread.sleep(2_000) } catch (_: InterruptedException) { break }
             }
-            if (shell) AvisoTv.rapido(app, app.getString(R.string.pn_ok_titulo), app.getString(R.string.pn_ok_shell), 8)
-            else AvisoTv.rapido(app, app.getString(R.string.pn_ok_titulo), app.getString(R.string.pn_ok_lento), 10)
+            if (shell) TvNotice.quick(app, app.getString(R.string.pn_ok_titulo), app.getString(R.string.pn_ok_shell), 8)
+            else TvNotice.quick(app, app.getString(R.string.pn_ok_titulo), app.getString(R.string.pn_ok_lento), 10)
         }
     }
 }

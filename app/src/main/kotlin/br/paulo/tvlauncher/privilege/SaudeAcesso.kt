@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.TvAccessibility
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -10,7 +11,6 @@ import android.os.PowerManager
 import android.os.SystemClock
 import android.util.Log
 import br.paulo.tvlauncher.AppIdentity
-import br.paulo.tvlauncher.AutorizaShizukuService
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.ManutencaoNoturna
 import br.paulo.tvlauncher.resources.R
@@ -212,7 +212,7 @@ object SaudeAcesso {
             SaudeRegras.precisaAvisar(shell, agora, LIMITE_SHELL_MS, p.getLong("aviso_shell", 0), parede, INTERVALO_AVISO_MS, acordouEm)
         val avisarTunel = SaudeRegras.precisaAvisar(tunel, agora, LIMITE_TUNEL_MS, p.getLong("aviso_tunel", 0), parede, INTERVALO_AVISO_MS, acordouEm)
         if (!avisarShell && !avisarTunel) return
-        val ctxTela: Context = AutorizaShizukuService.instancia ?: app   // o serviço pode abrir tela vindo de segundo plano
+        val ctxTela: Context = TvAccessibility.service ?: app   // o serviço pode abrir tela vindo de segundo plano
         try {
             ctxTela.startActivity(Intent(ctxTela, SaudeAvisoActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

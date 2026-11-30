@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.relay
 
+import br.paulo.tvlauncher.TvNotice
 import android.content.Context
 import android.content.Intent
 import android.util.Log
@@ -160,7 +161,7 @@ object RelayCasas {
         RelayTv.ajustar(ctx)
         Log.i(TAG, "casa conectada pelo celular: ${c.id}")
         br.paulo.tvlauncher.panel.PainelArmazem.registrar(ctx, "fora de casa: ${de.nome}", "outra casa conectada: ${c.nome}", "ok")
-        br.paulo.tvlauncher.AvisoTv.rapido(ctx, ctx.getString(br.paulo.tvlauncher.resources.R.string.casas_titulo),
+        br.paulo.tvlauncher.TvNotice.quick(ctx, ctx.getString(br.paulo.tvlauncher.resources.R.string.casas_titulo),
             ctx.getString(br.paulo.tvlauncher.resources.R.string.casas_pelo_celular, c.nome, de.nome), 8)
     }
 

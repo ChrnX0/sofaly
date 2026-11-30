@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.TvNotice
 import br.paulo.tvlauncher.Fundo
 import android.content.Context
 import android.os.Handler
@@ -1720,9 +1721,9 @@ object PainelWeb {
         PainelArmazem.registrar(app, ip, "compartilhado: ${d.tipo.name.lowercase()}", "")
         return when (d.tipo) {
             Compartilhar.Tipo.RECADO -> {
-                val r = AvisoTv.mostrar(app, app.getString(br.paulo.tvlauncher.resources.R.string.pg_recado), d.valor, 60, som = true, guardarSeApagada = true, fica = AvisoRegras.Fica.ATENCAO)
+                val r = TvNotice.show(app, app.getString(br.paulo.tvlauncher.resources.R.string.pg_recado), d.valor, 60, sound = true, keepIfScreenOff = true, stay = AvisoRegras.Fica.ATENCAO)
                 Gatilhos.disparar(app, Gatilhos.Evento.RECADO_CHEGOU)   // elevação 10.6
-                if (r == AvisoTv.Resultado.MOSTRADO || r == AvisoTv.Resultado.GUARDADO) json(200, JSONObject().put("ok", true).put("feito", "recado"))
+                if (r == TvNotice.Result.SHOWN || r == TvNotice.Result.KEPT) json(200, JSONObject().put("ok", true).put("feito", "recado"))
                 else erro(409, "a acessibilidade do launcher está desligada na TV: sem ela o recado não aparece")
             }
             else -> PainelControle.abrirLink(app, d.valor)?.let { erro(409, it) }
@@ -1736,13 +1737,13 @@ object PainelWeb {
         val texto = Recado.limpar(o.optString("texto"))
             ?: return erro(400, "escreva o recado (até ${Recado.MAX_CARACTERES} caracteres)")
         val segundos = Recado.duracao(if (o.has("segundos")) o.optInt("segundos") else null)
-        val r = AvisoTv.mostrar(app, app.getString(br.paulo.tvlauncher.resources.R.string.pg_recado), texto, segundos, som = o.optBoolean("som", true), guardarSeApagada = true, fica = AvisoRegras.Fica.ATENCAO)
+        val r = TvNotice.show(app, app.getString(br.paulo.tvlauncher.resources.R.string.pg_recado), texto, segundos, sound = o.optBoolean("som", true), keepIfScreenOff = true, stay = AvisoRegras.Fica.ATENCAO)
         Gatilhos.disparar(app, Gatilhos.Evento.RECADO_CHEGOU)   // elevação 10.6
         // O texto não vai para o registro, só o tamanho (mesma regra do "digitar"): o registro é para ver o que mexeu na TV.
         PainelArmazem.registrar(app, ip, "recado de ${texto.length} caractere(s)", r.name.lowercase())
         return when (r) {
-            AvisoTv.Resultado.MOSTRADO -> json(200, JSONObject().put("ok", true).put("situacao", "na tela"))
-            AvisoTv.Resultado.GUARDADO -> json(200, JSONObject().put("ok", true).put("situacao", "guardado"))
+            TvNotice.Result.SHOWN -> json(200, JSONObject().put("ok", true).put("situacao", "na tela"))
+            TvNotice.Result.KEPT -> json(200, JSONObject().put("ok", true).put("situacao", "guardado"))
             else -> erro(409, "a acessibilidade do launcher está desligada na TV: sem ela o recado não aparece")
         }
     }
