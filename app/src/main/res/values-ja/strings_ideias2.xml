@@ -62,4 +62,5 @@
     <string name="cr_servico">Android システム(サービス %1$d)</string>
     <string name="cr_nada">まだ何も計測していません。</string>
     <string name="cr_sem_acesso">アプリの使用状況にアクセスできません。シェルの自己修復で許可されます。</string>
+    <string name="noite_teto_casa">夜の音量上限(全員、23時〜6時)</string>
 </resources>

@@ -62,4 +62,5 @@
     <string name="cr_servico">Android-järjestelmä (palvelu %1$d)</string>
     <string name="cr_nada">Mitään ei ole vielä mitattu.</string>
     <string name="cr_sem_acesso">Ei pääsyä sovellusten käyttöön. Komentotulkin itsekorjaus myöntää sen.</string>
+    <string name="noite_teto_casa">Yön äänenvoimakkuusraja kaikille (klo 23–6)</string>
 </resources>

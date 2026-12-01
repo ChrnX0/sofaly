@@ -10,6 +10,8 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.alarm.HoraDormir
 import br.paulo.tvlauncher.alarm.HoraDormirTv
+import br.paulo.tvlauncher.alarm.NightVolume
+import br.paulo.tvlauncher.observer.SofyHabitsTv
 import br.paulo.tvlauncher.family.PinTv
 import br.paulo.tvlauncher.family.TempoTela
 import br.paulo.tvlauncher.family.TempoTelaTv
@@ -36,7 +38,7 @@ class ExtrasActivity : Activity() {
         /** Título da linha que recebe o foco ao abrir (vem da busca dos ajustes). */
         const val EXTRA_FOCO = "foco"
         /** Linhas do Extras que a busca dos ajustes acha (ConfigSystemTab as põe no índice; #38 do teste 100%). */
-        val LINHAS_DA_BUSCA = listOf(R.string.pb_filtro, R.string.dormir_titulo, R.string.dormir_teto, R.string.tela_titulo,
+        val LINHAS_DA_BUSCA = listOf(R.string.pb_filtro, R.string.dormir_titulo, R.string.dormir_teto, R.string.noite_teto_casa, R.string.tela_titulo,
             R.string.extras_caches, R.string.extras_consumo, R.string.extras_tocando, R.string.tec_titulo, R.string.extras_teclas,
             R.string.extras_calibracao, R.string.casa_titulo, R.string.extras_acordar_pc, R.string.extras_diario_ver,
             R.string.extras_diario_apagar)
@@ -97,6 +99,12 @@ class ExtrasActivity : Activity() {
         linhaDormir({ getString(R.string.dormir_teto) }, { "${Extras.numero(this, HoraDormir.CHAVE_TETO, HoraDormir.PADRAO_TETO)}%" }, 5) { d ->
             val v = Math.floorMod(Extras.numero(this, HoraDormir.CHAVE_TETO, HoraDormir.PADRAO_TETO) + d, 105)   // 0..100, dá a volta
             Extras.definirNumero(this, HoraDormir.CHAVE_TETO, v)
+        }
+        // Teto da noite para a casa toda (23 h às 6 h, NightVolume no :core): antes só ligava aceitando a sugestão da Sofy.
+        linhaDormir({ getString(R.string.noite_teto_casa) }, {
+            Extras.numero(this, SofyHabitsTv.KEY_NIGHT_CEILING, 0).let { if (it > 0) "$it%" else getString(R.string.al_desligado) }
+        }, 1) { d ->
+            Extras.definirNumero(this, SofyHabitsTv.KEY_NIGHT_CEILING, NightVolume.proximo(Extras.numero(this, SofyHabitsTv.KEY_NIGHT_CEILING, 0), d))
         }
         secao(R.string.tela_titulo) { infoTela() }
         // Tempo de tela por dia (ideia 33): a cota (OK = +30 min; ← →) e "mais 30 min hoje". Mudar pede o PIN com a chave ligada.

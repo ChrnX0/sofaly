@@ -62,4 +62,5 @@
     <string name="cr_servico">Sistema Android (servizio %1$d)</string>
     <string name="cr_nada">Ancora nulla di misurato.</string>
     <string name="cr_sem_acesso">Nessun accesso all\'utilizzo delle app. L\'autoriparazione della shell lo concede.</string>
+    <string name="noite_teto_casa">Limite di volume di notte, per tutti (23–6)</string>
 </resources>

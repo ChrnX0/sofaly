@@ -62,4 +62,5 @@
     <string name="cr_servico">System Android (usługa %1$d)</string>
     <string name="cr_nada">Jeszcze nic nie zmierzono.</string>
     <string name="cr_sem_acesso">Brak dostępu do użycia aplikacji. Samonaprawa powłoki go nadaje.</string>
+    <string name="noite_teto_casa">Nocny limit głośności dla wszystkich (23–6)</string>
 </resources>
