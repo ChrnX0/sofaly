@@ -57,6 +57,16 @@ object ObserverStore {
      */
     @Volatile private var learningMoved = false
 
+    /** O hábito de uso por hora, em memória (lido de [learning] na primeira vez). Quem aprende e grava é o ObserverTv. */
+    @Volatile var habitCache: ObserverHabit? = null
+
+    fun habit(ctx: Context): ObserverHabit = habitCache ?: ObserverHabit.fromJson(
+        learning(ctx).getString("habit", null)?.let { runCatching { org.json.JSONObject(it) }.getOrNull() })
+        .also { habitCache = it }
+
+    /** Hora em que a manutenção da madrugada (e a sonda) começa: a mais quieta desta casa, ou 4h sem dados. */
+    fun quietStart(ctx: Context): Int = habit(ctx.applicationContext).quietStart()
+
     fun learning(ctx: Context): android.content.SharedPreferences = synchronized(lock) {
         val app = ctx.applicationContext
         val l = app.getSharedPreferences("sofy_learning", Context.MODE_PRIVATE)
