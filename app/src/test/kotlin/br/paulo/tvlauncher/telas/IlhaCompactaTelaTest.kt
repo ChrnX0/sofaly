@@ -1,0 +1,79 @@
+package br.paulo.tvlauncher.telas
+
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.test.core.app.ApplicationProvider
+import br.paulo.tvlauncher.CodeSource
+import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.home.compactarSoIcone
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.ConscryptMode
+
+/**
+ * As duas correções da ilha do #787, medidas (Revisão, 01/12/2026: só a forma do funil estava coberta).
+ * 1. Pílula da asa só com ícone mede 40 dp (era 56) e fica centrada; no "Tocando agora" a capa mantém o espaço até as barras.
+ * 2. Quem muda o que aparece na ilha pede medida nova (o grupo do evento sumia e a pílula ficava com a largura velha).
+ */
+@RunWith(RobolectricTestRunner::class)
+@ConscryptMode(ConscryptMode.Mode.OFF)
+@Config(sdk = [34], qualifiers = "pt-w960dp-h540dp-land-television-xhdpi")
+class IlhaCompactaTelaTest {
+    private val ctx get() = ApplicationProvider.getApplicationContext<android.content.Context>()
+    private fun dp(v: Int) = Estilo.dp(ctx, v)
+
+    private fun medir(v: View): Int {
+        v.measure(View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED), View.MeasureSpec.makeMeasureSpec(dp(40), View.MeasureSpec.EXACTLY))
+        return v.measuredWidth
+    }
+
+    @Test fun despertadorSoIconeMede40dp() {
+        val p = Estilo.pilula(ctx, android.graphics.drawable.ColorDrawable(0), vidro = false)
+        p.addView(TextView(ctx).apply { text = "hoje 9:30"; visibility = View.GONE })
+        assertEquals("antes: 14 + 20 + 8 + 14", dp(56), medir(p))
+        compactarSoIcone(LinearLayout(ctx).apply { addView(p) })
+        assertEquals(dp(40), medir(p))
+        assertEquals("ícone centrado: folga igual dos dois lados", p.paddingStart, p.paddingEnd)
+        assertEquals(0, ((p.getChildAt(0) as ImageView).layoutParams as ViewGroup.MarginLayoutParams).marginEnd)
+    }
+
+    @Test fun tocandoAgoraMantemOEspacoEntreCapaEBarras() {
+        val p = Estilo.pilula(ctx, null, vidro = false)
+        val capa = ImageView(ctx)
+        val barras = View(ctx)
+        p.addView(capa, LinearLayout.LayoutParams(dp(18), dp(18)).apply { marginEnd = dp(8) })
+        p.addView(barras, LinearLayout.LayoutParams(dp(11), dp(12)).apply { marginEnd = dp(8) })
+        p.addView(TextView(ctx).apply { text = "Rádio"; visibility = View.GONE })
+        compactarSoIcone(LinearLayout(ctx).apply { addView(p) })
+        assertEquals(dp(8), (capa.layoutParams as ViewGroup.MarginLayoutParams).marginEnd)
+        assertEquals("o último visível não sobra à direita", 0, (barras.layoutParams as ViewGroup.MarginLayoutParams).marginEnd)
+        assertEquals(dp(10 + 18 + 8 + 11 + 10), medir(p))
+    }
+
+    @Test fun pilulaComTextoNaoMuda() {
+        val p = Estilo.pilula(ctx, android.graphics.drawable.ColorDrawable(0), vidro = false)
+        p.addView(TextView(ctx).apply { text = "21°" })
+        val antes = p.paddingStart
+        compactarSoIcone(LinearLayout(ctx).apply { addView(p) })
+        assertEquals(antes, p.paddingStart)
+    }
+
+    @Test fun mudancasNaIlhaPedemMedidaNova() {
+        val l = CodeSource.file("HomeIsland.kt").readLines()
+        fun corpo(inicio: String): List<String> {
+            val i = l.indexOfFirst { inicio in it }
+            assertTrue("sumiu: $inicio", i >= 0)
+            return l.subList(i, (i + 1 until l.size).firstOrNull { l[it].startsWith("}") } ?: l.size)
+        }
+        assertTrue("o grupo do evento muda e não pede medida", corpo("fun MainActivity.mostrarGrupoDoEvento()").any { "refazerIlhaDepois(" in it })
+        assertTrue("o foco da faixa muda a ilha e não pede medida", corpo("private fun MainActivity.montarAsas(").any { "refazerIlhaDepois(" in it })
+        assertTrue("as asas não compactam os ícones", corpo("private fun MainActivity.asasSoIcones(").any { "compactarSoIcone(" in it })
+    }
+}

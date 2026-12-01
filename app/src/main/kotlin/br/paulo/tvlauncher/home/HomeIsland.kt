@@ -298,13 +298,15 @@ private fun esconderTextos(g: ViewGroup) {
  * 56 dp para um ícone de 20 (14 + 14 de margem e 8 entre ícone e texto), e no foco virava uma placa larga só com o ícone.
  * Agora 40 dp, quase redonda; a asa da esquerda encolhe e sobra espaço para o texto do foco na ilha (Revisão, 01/12/2026).
  */
-private fun MainActivity.compactarSoIcone(g: ViewGroup) {
+internal fun compactarSoIcone(g: ViewGroup) {
     if (g.isFocusable && g is LinearLayout && (0 until g.childCount).none { (g.getChildAt(it) as? TextView)?.visibility == View.VISIBLE }) {
-        (0 until g.childCount).map { g.getChildAt(it) }.filterIsInstance<ImageView>().forEach { im ->
-            (im.layoutParams as? ViewGroup.MarginLayoutParams)?.let { it.marginEnd = 0; im.layoutParams = it }
+        // Só o último visível perde a margem do fim (era a folga até o texto). Entre a capa e as barras do "Tocando
+        // agora" o espaço fica; zerar só as ImageView deixava as barras com 8 dp sobrando à direita (Revisão, #787).
+        (0 until g.childCount).map { g.getChildAt(it) }.lastOrNull { it.visibility != View.GONE }?.let { v ->
+            (v.layoutParams as? ViewGroup.MarginLayoutParams)?.let { it.marginEnd = 0; v.layoutParams = it }
         }
-        g.setPaddingRelative(dp(10), 0, dp(10), 0)
-        g.minimumWidth = dp(40)
+        g.setPaddingRelative(Estilo.dp(g.context, 10), 0, Estilo.dp(g.context, 10), 0)
+        g.minimumWidth = Estilo.dp(g.context, 40)
     }
     for (i in 0 until g.childCount) (g.getChildAt(i) as? ViewGroup)?.let { compactarSoIcone(it) }
 }
