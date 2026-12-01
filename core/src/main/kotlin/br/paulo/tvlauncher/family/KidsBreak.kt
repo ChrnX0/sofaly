@@ -111,8 +111,10 @@ object KidsBreak {
 
     /**
      * Quanto a TV ficou desligada, pela hora do sistema gravada no último tique ([paredeAntes]) e a de agora. O
-     * elapsedRealtime recomeça no boot e não diz isso. Hora inválida (sem marca, relógio para trás antes de o NTP
-     * acertar, ou mais de 30 dias): 0, o lado que protege a pausa.
+     * elapsedRealtime recomeça no boot e não diz isso. [paredeAgora] deve ser a hora do BOOT (hora de agora menos o
+     * elapsedRealtime): o tempo ligada desde o boot não é descanso. Hora inválida (sem marca, relógio para trás antes de
+     * o NTP acertar, ou mais de 30 dias): 0, o lado que protege a pausa. Quem chama passa 0 também quando a hora não é
+     * automática: mudar o relógio à mão e reiniciar não pode virar descanso.
      */
     fun desligadaMs(paredeAntes: Long, paredeAgora: Long): Long {
         if (paredeAntes <= 0L || paredeAgora < paredeAntes) return 0L
@@ -145,18 +147,28 @@ object KidsBreak {
      * gravou). Serve para o processo novo ([depoisDeParar]): a conta não andou enquanto o processo estava parado, e só
      * os eventos dizem se nesse tempo a TV dormiu ou ficou acesa.
      */
-    fun maiorApagadaMs(eventos: List<Pair<Long, Boolean>>, de: Long, ate: Long, apagadaNoInicio: Boolean): Long {
-        if (ate <= de) return 0L
+    fun maiorApagadaMs(eventos: List<Pair<Long, Boolean>>, de: Long, ate: Long, apagadaNoInicio: Boolean): Long =
+        trechosApagados(eventos, de, ate, apagadaNoInicio).first
+
+    /**
+     * Como [maiorApagadaMs], e também o trecho apagado ainda aberto em [ate] (0 se a tela está acesa no fim).
+     * [jaApagadaMs] = quanto a tela já estava apagada seguido antes de [de] (o paradoMs gravado): soma no 1º trecho
+     * quando ele começa apagado, para o processo novo não perder o descanso que já vinha contando.
+     */
+    fun trechosApagados(eventos: List<Pair<Long, Boolean>>, de: Long, ate: Long, apagadaNoInicio: Boolean,
+                        jaApagadaMs: Long = 0L): Pair<Long, Long> {
+        val ja = if (apagadaNoInicio) jaApagadaMs.coerceAtLeast(0L) else 0L
+        if (ate <= de) return (if (apagadaNoInicio) ja else 0L).let { it to it }
         var apagada = apagadaNoInicio
-        var desde = de
+        var desde = de - ja
         var maior = 0L
         for ((t, acendeu) in eventos.sortedBy { it.first }) {
             if (t < de || t > ate) continue
             if (apagada && acendeu) { maior = maxOf(maior, t - desde); apagada = false }
             else if (!apagada && !acendeu) { apagada = true; desde = t }
         }
-        if (apagada) maior = maxOf(maior, ate - desde)
-        return maior
+        val aberto = if (apagada) ate - desde else 0L
+        return maxOf(maior, aberto) to aberto
     }
 
     /**
@@ -166,9 +178,11 @@ object KidsBreak {
      * ou mais, a conta zera; com menos, o uso continua, sem tempo parado (a tela está acesa agora ou o próximo tique conta).
      * No meio do descanso nada muda aqui: quem chama não renova a marca e o tique desconta o tempo todo.
      */
-    fun depoisDeParar(e: Estado, maiorApagadaMs: Long, descansoMin: Int): Estado {
+    fun depoisDeParar(e: Estado, maiorApagadaMs: Long, descansoMin: Int, apagadaAgoraMs: Long = 0L): Estado {
         if (descansando(e)) return e
-        return if (maiorApagadaMs >= descansoMin.coerceAtLeast(1) * 60_000L) INICIO else e.copy(paradoMs = 0L)
+        // [apagadaAgoraMs] = o trecho apagado que segue aberto agora: vira o paradoMs (o próximo tique continua dele).
+        return if (maiorApagadaMs >= descansoMin.coerceAtLeast(1) * 60_000L) INICIO
+        else e.copy(paradoMs = apagadaAgoraMs.coerceAtLeast(0L))
     }
 
     /** Nossas telas que são diversão (contam na pausa); o resto do launcher (HOME, Extras, ajustes) não conta. */
@@ -198,6 +212,18 @@ object KidsBreak {
         "com.google.android.katniss", "com.google.android.inputmethod.latin", "com.google.android.tvkeyboard",
         "com.google.android.gms", "com.google.android.gsf", "com.google.android.permissioncontroller",
         "com.android.permissioncontroller", "android", "com.android.systemui",
+        // As Configurações do Google TV abrem como painel do lado, com o app de antes visível atrás.
+        "com.android.tv.settings",
+    )
+
+    /**
+     * Nossas Activities que são painel ou aviso por cima de outra tela (tema translúcido): o painel rápido (BACK
+     * segurado), timer, lembrete, pergunta, atalho de voz, confirmações e aviso de saúde. Ao fechar, o app de baixo não
+     * manda evento: contar como "frente" soltava a conta e pulava a pausa (revisão do 2º turno do #801).
+     */
+    val NOSSOS_SOBREPOSTOS = setOf(
+        "PainelRapidoActivity", "TimerActivity", "LembreteActivity", "PerguntaTvActivity", "AtalhoVozActivity",
+        "ConfirmarIaActivity", "ConfirmarRoteadorActivity", "SaudeAvisoActivity",
     )
 
     /**
@@ -207,7 +233,8 @@ object KidsBreak {
      */
     fun mudaAFrente(pacote: String?, classe: String?, nossos: Set<String>, teclados: Set<String> = emptySet()): Boolean {
         if (pacote == null || pacote in SOBREPOSTOS || pacote in teclados) return false
-        if (pacote in nossos) return classe?.endsWith("Activity") == true
+        if (pacote in nossos) return classe?.endsWith("Activity") == true && classe.substringAfterLast('.') !in NOSSOS_SOBREPOSTOS
+        if (pacote == LAUNCHER_GOOGLE) return classe?.contains(".dashboard.") != true   // o painel dele é lateral
         return true
     }
 

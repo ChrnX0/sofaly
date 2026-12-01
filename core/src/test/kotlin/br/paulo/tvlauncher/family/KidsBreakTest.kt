@@ -284,6 +284,28 @@ class KidsBreakTest {
         assertFalse(KidsBreak.mudaAFrente(null, null, nossos))
     }
 
+    @Test fun paineisPorCimaNaoMudamAFrente() {
+        assertFalse(KidsBreak.mudaAFrente("tv.sofaly.launcher", "br.paulo.tvlauncher.PainelRapidoActivity", nossos))
+        assertFalse(KidsBreak.mudaAFrente("tv.sofaly.launcher", "br.paulo.tvlauncher.TimerActivity", nossos))
+        assertFalse(KidsBreak.mudaAFrente("com.android.tv.settings", "x.MainSettings", nossos))
+        assertFalse(KidsBreak.mudaAFrente(KidsBreak.LAUNCHER_GOOGLE, "x.dashboard.DashboardHandler", nossos))
+        assertTrue(KidsBreak.mudaAFrente(KidsBreak.LAUNCHER_GOOGLE, "x.details.DetailsActivity", nossos))
+    }
+
+    @Test fun processoNovoNaoPerdeODescansoQueJaContava() {
+        val m = 60_000L
+        // 8 min apagada antes de o processo parar; parado 1 min, ainda apagada: 9 min seguidos e aberto.
+        assertEquals(9 * m to 9 * m, KidsBreak.trechosApagados(emptyList(), 0L, m, true, 8 * m))
+        val e = KidsBreak.Estado(usoMs = 20 * m, paradoMs = 8 * m)
+        assertEquals(e.copy(paradoMs = 9 * m), KidsBreak.depoisDeParar(e, 9 * m, 10, 9 * m))
+        // O que já vinha apagado não soma se a tela estava acesa no último tique.
+        assertEquals(0L to 0L, KidsBreak.trechosApagados(emptyList(), 0L, m, false, 8 * m))
+        // Apagada 8 min antes, acendeu depois de 3 min: o trecho fechou em 11 min (>= Y=10: zera), nada aberto agora.
+        val (maior, aberto) = KidsBreak.trechosApagados(listOf(3 * m to true), 0L, 5 * m, true, 8 * m)
+        assertEquals(11 * m, maior); assertEquals(0L, aberto)
+        assertEquals(KidsBreak.INICIO, KidsBreak.depoisDeParar(e, maior, 10, aberto))
+    }
+
     @Test fun gravaHoraETelaETextoAntigoAindaLe() {
         val e = KidsBreak.Estado(KidsBreak.Fase.USANDO, usoMs = 5L)
         val t = KidsBreak.escrever(e, 123L, 456L, apagada = true)

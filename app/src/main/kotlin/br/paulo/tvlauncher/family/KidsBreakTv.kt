@@ -59,7 +59,15 @@ object KidsBreakTv {
     fun estado(ctx: Context): KidsBreak.Estado = KidsBreak.ler(Extras.texto(ctx, KidsBreak.CHAVE_ESTADO)).first
     private fun gravar(ctx: Context, e: KidsBreak.Estado, apagada: Boolean = !telaAcesa(ctx)) =
         Extras.definirTexto(ctx, KidsBreak.CHAVE_ESTADO,
-            KidsBreak.escrever(e, SystemClock.elapsedRealtime(), System.currentTimeMillis(), apagada))
+            KidsBreak.escrever(e, SystemClock.elapsedRealtime(), if (horaAutomatica(ctx)) System.currentTimeMillis() else 0L, apagada))
+
+    /**
+     * A hora do sistema vem da rede? Só aí ela mede quanto a TV ficou desligada: com a hora manual, a criança adiantava
+     * o relógio e reiniciava para "descansar" (revisão do 2º turno do #801). Lida das Configurações (não precisa de dono).
+     */
+    private fun horaAutomatica(ctx: Context): Boolean = runCatching {
+        android.provider.Settings.Global.getInt(ctx.contentResolver, android.provider.Settings.Global.AUTO_TIME, 1) == 1
+    }.getOrDefault(false)
 
     private fun telaAcesa(ctx: Context) = ctx.getSystemService(PowerManager::class.java)?.isInteractive ?: false
 
@@ -101,7 +109,9 @@ object KidsBreakTv {
         // voltar, o relógio de 1 min ainda não andou e o descanso gravado está velho; sem isto, a TV prenderia a
         // criança na HOME até 1 min depois do fim. O tique usa o tempo desde a marca, então chamar fora de hora é exato.
         val marca = KidsBreak.ler(Extras.texto(servico, KidsBreak.CHAVE_ESTADO)).second
-        if (KidsBreak.passoDesde(marca, SystemClock.elapsedRealtime()) > 5_000L) {
+        // Depois de reiniciar a TV o passo é 0, mas o tempo desligada já pode ter encerrado o descanso: tique também.
+        if (KidsBreak.passoDesde(marca, SystemClock.elapsedRealtime()) > 5_000L ||
+            KidsBreak.reiniciou(marca, SystemClock.elapsedRealtime())) {
             tique(servico.applicationContext)
             if (!descansandoAgora(servico)) return
         }
@@ -138,9 +148,9 @@ object KidsBreakTv {
         if (!KidsBreak.reiniciou(marca, agora) && !KidsBreak.descansando(antes) &&
             KidsBreak.passoDesde(marca, agora) > KidsBreak.MAX_PASSO_MS) {
             val (parede, apagadaAntes) = KidsBreak.lerTique(texto)
-            val apagadaMs = if (parede > 0L) maiorApagada(app, parede, apagadaAntes) else null
+            val trechos = if (parede > 0L) trechosApagados(app, parede, apagadaAntes, antes.paradoMs) else null
             when {
-                apagadaMs != null -> gravar(app, KidsBreak.depoisDeParar(antes, apagadaMs, descansoMin(app)))
+                trechos != null -> gravar(app, KidsBreak.depoisDeParar(antes, trechos.first, descansoMin(app), trechos.second))
                 telaAcesa(app) -> gravar(app, antes)
             }
         }
@@ -154,12 +164,14 @@ object KidsBreakTv {
     }
 
     /**
-     * O maior trecho seguido de tela apagada desde [parede] (hora do sistema do último tique), pelos eventos de tela do
-     * Android (UsageStats: SCREEN_INTERACTIVE / SCREEN_NON_INTERACTIVE). null = sem como saber (sem a permissão de uso).
+     * O maior trecho seguido de tela apagada desde [parede] (hora do sistema do último tique) e o que segue aberto agora,
+     * pelos eventos de tela do Android (UsageStats: SCREEN_INTERACTIVE / SCREEN_NON_INTERACTIVE). null = sem como saber:
+     * sem a permissão de uso (o queryEvents devolve vazio, não null, por isso a conferência antes) ou com a hora manual.
      */
-    private fun maiorApagada(ctx: Context, parede: Long, apagadaAntes: Boolean): Long? = runCatching {
+    private fun trechosApagados(ctx: Context, parede: Long, apagadaAntes: Boolean, jaApagadaMs: Long): Pair<Long, Long>? = runCatching {
+        if (!br.paulo.tvlauncher.observer.Recursos.usoLiberado(ctx) || !horaAutomatica(ctx)) return@runCatching null
         val agora = System.currentTimeMillis()
-        if (agora <= parede) return@runCatching 0L
+        if (agora <= parede) return@runCatching null
         val ev = ctx.getSystemService(android.app.usage.UsageStatsManager::class.java)
             ?.queryEvents(parede, agora) ?: return@runCatching null
         val lista = ArrayList<Pair<Long, Boolean>>()
@@ -171,7 +183,7 @@ object KidsBreakTv {
                 android.app.usage.UsageEvents.Event.SCREEN_NON_INTERACTIVE -> lista += e.timeStamp to false
             }
         }
-        KidsBreak.maiorApagadaMs(lista, parede, agora, apagadaAntes)
+        KidsBreak.trechosApagados(lista, parede, agora, apagadaAntes, jaApagadaMs)
     }.getOrNull()
 
     private fun tique(app: Context) {
@@ -180,7 +192,8 @@ object KidsBreakTv {
         // A TV reiniciou: o tempo desligada (pela hora do sistema) conta como descanso; menos de Y min (o "Reiniciar"
         // das Configurações) não zera o uso ([KidsBreak.depoisDeReiniciar], revisões do #797 e do #801).
         val antes = if (KidsBreak.reiniciou(marca, SystemClock.elapsedRealtime()))
-            KidsBreak.depoisDeReiniciar(lido, KidsBreak.desligadaMs(KidsBreak.lerTique(texto).first, System.currentTimeMillis()), descansoMin(app))
+            KidsBreak.depoisDeReiniciar(lido, if (!horaAutomatica(app)) 0L else KidsBreak.desligadaMs(
+                KidsBreak.lerTique(texto).first, System.currentTimeMillis() - SystemClock.elapsedRealtime()), descansoMin(app))
         else lido
         // O tempo desde o último tique gravado (elapsedRealtime: não volta e ignora o relógio da TV). Depois de um
         // sono profundo vem grande (a TV dormiu = descansou); depois de reiniciar a TV, 0.
