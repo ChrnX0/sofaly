@@ -100,7 +100,7 @@ object StripBackground {
     }
     val hold = SceneHold()
     /** Só para teste: zera a cena do processo. */
-    internal var holdForTest: SceneHold = hold
+    var holdForTest: SceneHold = hold
 
     private fun prefsClima(ctx: Context) = ctx.getSharedPreferences(br.paulo.tvlauncher.Prefs.CLIMA, Context.MODE_PRIVATE)
 
