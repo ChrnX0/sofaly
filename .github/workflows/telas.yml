@@ -18,6 +18,7 @@ on:
       - 'app/src/main/kotlin/**/Estilo.kt'
       - 'app/src/main/kotlin/**/Home.kt'
       - 'app/src/main/kotlin/**/DesenhoHome.kt'
+      - 'app/src/main/kotlin/**/home/HomeIsland.kt'   # IlhaCompactaTelaTest (Robolectric)
       - 'app/src/main/res/**'
       - '!app/src/main/res/values*/strings_versoes.xml'   # O que mudou / Conferir na TV: não é tela desenhada aqui
       - 'app/src/test/telas/**'
@@ -31,6 +32,7 @@ on:
       - 'app/src/main/kotlin/**/Estilo.kt'
       - 'app/src/main/kotlin/**/Home.kt'
       - 'app/src/main/kotlin/**/DesenhoHome.kt'
+      - 'app/src/main/kotlin/**/home/HomeIsland.kt'   # IlhaCompactaTelaTest (Robolectric)
       - 'app/src/main/res/**'
       - '!app/src/main/res/values*/strings_versoes.xml'   # O que mudou / Conferir na TV: não é tela desenhada aqui
       - 'app/src/test/telas/**'

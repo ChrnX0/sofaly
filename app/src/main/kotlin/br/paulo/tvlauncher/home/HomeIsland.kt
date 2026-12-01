@@ -222,6 +222,9 @@ private fun MainActivity.montarAsas(topo: ViewGroup, pilula: View) {
         // fica só com a hora, no centro, sem cobrir a asa (Revisão, 01/12/2026).
         val largura = if (texto.isNotEmpty()) larguraDoFoco(pilula, esquerda, direita, txt) else 0
         val mostrar = texto.isNotEmpty() && largura > 0
+        // O que não coube na ilha não some: vai para o balão logo abaixo dela, também no centro (Revisão, Sala v481188:
+        // foco no despertador mostrava só "01:02", sem "hoje 9:30").
+        detalheNoBalao(if (mostrar) "" else texto)
         if (txt.text.toString() == texto && (txt.visibility == View.VISIBLE) == mostrar) return@addOnGlobalFocusChangeListener
         if (capaPronta && !semAnimacoes()) (pilula.parent as? ViewGroup)?.let { transicaoNaIlha(it, android.transition.ChangeBounds()) }
         // A ilha não pode passar por cima das asas (Sala v480203: "Chuva 53% em 7 h" cobria o "53%" da asa do clima).
@@ -285,6 +288,34 @@ private fun MainActivity.asasSoIcones(esquerda: ViewGroup, direita: LinearLayout
     }
 }
 
+/**
+ * Balão de baixo da ilha com o detalhe do item em foco que não coube nela (asa da esquerda cheia). Fica enquanto o foco
+ * estiver no item; [texto] vazio apaga só o que este caminho pôs (o balão do evento, [crescerIlhaTexto], segue o dele).
+ */
+private fun MainActivity.detalheNoBalao(texto: String) {
+    val d = ilhaDica ?: return
+    if (texto.isEmpty()) {
+        if (d.tag != BALAO_DO_FOCO) return
+        d.tag = null
+        d.animate().cancel()
+        if (semAnimacoes()) d.alpha = 0f else d.animate().alpha(0f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).start()
+        return
+    }
+    ui.removeCallbacks(tarefaIlhaEncolhe)
+    d.tag = BALAO_DO_FOCO
+    // Depois do quadro: a barra abre no mesmo foco e, ao abrir, apaga o balão.
+    d.post {
+        if (d.tag != BALAO_DO_FOCO) return@post
+        d.text = texto
+        d.setTextColor(Estilo.TEXTO)
+        d.animate().cancel()
+        if (semAnimacoes()) { d.alpha = 1f; d.translationY = 0f }
+        else { d.translationY = -dp(6).toFloat(); d.animate().alpha(1f).translationY(0f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).setInterpolator(Estilo.curva()).start() }
+    }
+}
+
+private const val BALAO_DO_FOCO = "foco"
+
 /** Esconde os textos de [g] sem apagá-los: quem lê o texto continua lendo. */
 private fun esconderTextos(g: ViewGroup) {
     for (i in 0 until g.childCount) when (val f = g.getChildAt(i)) {
@@ -298,13 +329,15 @@ private fun esconderTextos(g: ViewGroup) {
  * 56 dp para um ícone de 20 (14 + 14 de margem e 8 entre ícone e texto), e no foco virava uma placa larga só com o ícone.
  * Agora 40 dp, quase redonda; a asa da esquerda encolhe e sobra espaço para o texto do foco na ilha (Revisão, 01/12/2026).
  */
-private fun MainActivity.compactarSoIcone(g: ViewGroup) {
+internal fun compactarSoIcone(g: ViewGroup) {
     if (g.isFocusable && g is LinearLayout && (0 until g.childCount).none { (g.getChildAt(it) as? TextView)?.visibility == View.VISIBLE }) {
-        (0 until g.childCount).map { g.getChildAt(it) }.filterIsInstance<ImageView>().forEach { im ->
-            (im.layoutParams as? ViewGroup.MarginLayoutParams)?.let { it.marginEnd = 0; im.layoutParams = it }
+        // Só o último visível perde a margem do fim (era a folga até o texto). Entre a capa e as barras do "Tocando
+        // agora" o espaço fica; zerar só as ImageView deixava as barras com 8 dp sobrando à direita (Revisão, #787).
+        (0 until g.childCount).map { g.getChildAt(it) }.lastOrNull { it.visibility != View.GONE }?.let { v ->
+            (v.layoutParams as? ViewGroup.MarginLayoutParams)?.let { it.marginEnd = 0; v.layoutParams = it }
         }
-        g.setPaddingRelative(dp(10), 0, dp(10), 0)
-        g.minimumWidth = dp(40)
+        g.setPaddingRelative(Estilo.dp(g.context, 10), 0, Estilo.dp(g.context, 10), 0)
+        g.minimumWidth = Estilo.dp(g.context, 40)
     }
     for (i in 0 until g.childCount) (g.getChildAt(i) as? ViewGroup)?.let { compactarSoIcone(it) }
 }
@@ -578,6 +611,7 @@ private fun MainActivity.ilhaCortada(texto: String): Boolean {
 internal fun MainActivity.crescerIlhaTexto(texto: String, atencao: Boolean) {
     val d = ilhaDica ?: return
     if (!homeNaFrente || !barraRecolhida) return
+    d.tag = null
     d.text = texto
     d.setTextColor(if (atencao) Estilo.ATENCAO else Estilo.TEXTO)
     d.animate().cancel()
