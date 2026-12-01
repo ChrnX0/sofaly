@@ -4,7 +4,7 @@ import br.paulo.tvlauncher.TvNotice
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.resources.R
-import br.paulo.tvlauncher.VodActivity
+import br.paulo.tvlauncher.AppIdentity
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
 import br.paulo.tvlauncher.settings.Extras
@@ -24,7 +24,7 @@ object NaoPerturbeTv {
         val app = ctx.applicationContext
         if (!Extras.ligado(app, Extras.Chave.NAO_PERTURBE)) return null
         val p = JanelaNaFrente.pacote
-        val filme = (p == app.packageName && JanelaNaFrente.classe == VodActivity::class.java.name) || p in NaoPerturbe.APPS_FILME
+        val filme = (p == app.packageName && JanelaNaFrente.classe == AppIdentity.className("VodActivity")) || p in NaoPerturbe.APPS_FILME
         val c = Calendar.getInstance()
         return NaoPerturbe.motivo(true, filme, c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE),
             runCatching { ModoVisita.ativo(app) }.getOrDefault(false), NoiteCasa.inicio(app), NoiteCasa.fim(app))

@@ -4,7 +4,6 @@ import android.content.Context
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.util.Log
-import br.paulo.tvlauncher.AlarmeTocandoActivity
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.txt
 
@@ -32,12 +31,14 @@ object SomAlarme {
 
     /**
      * Rampa de volume: segundos para ir do mínimo ao máximo. Desde o #304 o som SEMPRE sobe em pelo menos
-     * [AlarmeTocandoActivity.RAMPA_MIN_SEG] (Paulo: acordar devagar), então "Direto" e "1 min" eram opções que mentiam
+     * [RAMPA_MIN_SEG] (Paulo: acordar devagar), então "Direto" e "1 min" eram opções que mentiam
      * (debug 20/11/2026): ficam só as que acontecem de verdade. Alarmes antigos com 0 ou 60 contam como a primeira.
      */
-    val RAMPAS = listOf(AlarmeTocandoActivity.RAMPA_MIN_SEG, 120)
+    /** A subida mínima do som do alarme, em segundos (a tela que toca, AlarmeTocandoActivity, também usa). */
+    const val RAMPA_MIN_SEG = 90
+    val RAMPAS = listOf(RAMPA_MIN_SEG, 120)
     fun rampaReal(seg: Int) = RAMPAS.lastOrNull { it <= seg } ?: RAMPAS.first()
-    fun rampaTexto(seg: Int) = if (rampaReal(seg) <= AlarmeTocandoActivity.RAMPA_MIN_SEG) txt(R.string.som_rampa1) else txt(R.string.som_rampa2)
+    fun rampaTexto(seg: Int) = if (rampaReal(seg) <= RAMPA_MIN_SEG) txt(R.string.som_rampa1) else txt(R.string.som_rampa2)
 
     /** Cria o player em loop, ainda não iniciado (chame start()). null se o arquivo falhar. [CANAL] = o suave (prévia e plano B). */
     fun criar(ctx: Context, som: Int): MediaPlayer? = try {

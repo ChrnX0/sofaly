@@ -208,4 +208,15 @@ object BarraIlha {
 
     /** Texto para o leitor de tela e o MCP: a hora e a fila inteira (quem ouve não espera o rodízio). */
     fun descricao(hora: String, fila: List<Evento>): String = (listOf(hora) + fila.map { it.texto }).joinToString(". ")
+    /**
+     * Largura do texto do foco com a ilha NO CENTRO da tela (Paulo, 01/12/2026: "Por qual motivo a ilha dinâmica não
+     * está centralizada?!"). Antes a ilha ia para o centro do vão entre as asas, e como a asa da esquerda (perfil, busca,
+     * voz, clima) é mais larga que a da direita (câmbio, data), ela andava ~150 px para a direita. Agora fica no centro
+     * e o texto usa só o espaço que cabe dos DOIS lados: 2 × o lado mais curto até uma asa, menos o resto da ilha
+     * (hora, fio, folgas). O que não couber rola (marquee). Posições em px na tela; [min]/[max] também em px.
+     */
+    fun larguraFocoCentrada(inicio: Int, fim: Int, centro: Int, resto: Int, min: Int, max: Int): Int {
+        val meio = minOf(centro - inicio, fim - centro)
+        return (2 * meio - resto).coerceIn(min, max)
+    }
 }

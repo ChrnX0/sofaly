@@ -448,7 +448,7 @@ class MainActivity : Activity() {
         desligarPrevia()   // na frente de novo: o onResume abaixo já confere a aparência
         homeNaFrente = true
         dimmer.resume()   // a home que vai escurecendo no lugar do descanso (28/11/2026)
-        ui.removeCallbacks(tarefaProgresso); ui.postDelayed(tarefaProgresso, PROGRESSO_MS)
+        ui.removeCallbacks(tarefaProgresso); ui.postDelayed(tarefaProgresso, ateAViradaDoMinuto())
         // A HOME foi recriada (pouca memória) e o pedido de PIN de um app travado veio no Intent do onCreate.
         br.paulo.tvlauncher.home.TravaCartaoTv.doIntent(intent)?.let { abrir(it) }
         // "Abrir ao ligar" (menu do card, bloco 4 do clone): na 1ª HOME depois de a TV ligar do zero, abre o app escolhido.
@@ -1288,6 +1288,11 @@ class MainActivity : Activity() {
     companion object {
         /** De quanto em quanto a barra de progresso da barra única anda (a TV ao vivo). */
         const val PROGRESSO_MS = 60_000L
+        /**
+         * Até a próxima virada do minuto do relógio, mais 200 ms de folga: o tique da barra anda junto com a hora da tela
+         * (Revisão na Sala, 01/12/2026: com 60 s contados do onResume, "falta 1 min" ainda aparecia com o relógio já na hora seguinte).
+         */
+        fun ateAViradaDoMinuto(agora: Long = System.currentTimeMillis()): Long = PROGRESSO_MS - agora % PROGRESSO_MS + 200
         /** Quanto tempo a câmera da campainha fica no fundo da tela inicial (fundoDaCampainha). */
         const val CAMPAINHA_FUNDO_MS = 120_000L
         @Volatile var homeFriaMedida = false   // placar (elevação 2.1): a HOME "fria" é medida uma vez por processo
@@ -2514,7 +2519,7 @@ class MainActivity : Activity() {
                 cruz?.silencioso = true
                 try { atualizarCruz() } finally { cruz?.silencioso = false }
             }
-            ui.postDelayed(this, PROGRESSO_MS)
+            ui.postDelayed(this, ateAViradaDoMinuto())
         }
     }
 

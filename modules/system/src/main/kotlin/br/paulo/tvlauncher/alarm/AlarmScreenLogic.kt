@@ -1,9 +1,8 @@
 package br.paulo.tvlauncher.alarm
 
-import br.paulo.tvlauncher.AlarmesActivity
 
 /**
- * As contas da tela do despertador ([AlarmesActivity]) sem Android, para testar na JVM (redesenho no jeito da cruz,
+ * As contas da tela do despertador (AlarmesActivity) sem Android, para testar na JVM (redesenho no jeito da cruz,
  * 18/11/2026; Paulo: "a tela de configuração de alarme tem que melhorar, UI e UX").
  */
 object AlarmScreenLogic {

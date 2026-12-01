@@ -44,8 +44,6 @@ import br.paulo.tvlauncher.settings.Fontes
 class AlarmeTocandoActivity : Activity() {
     companion object {
         const val EXTRA_TIMER = "timer"
-        /** Menor subida do som do despertador, em segundos (o timer continua direto). */
-        const val RAMPA_MIN_SEG = 90
     }
     private var timer = false
     private var nomeTimer = ""
@@ -216,7 +214,7 @@ class AlarmeTocandoActivity : Activity() {
         // Nunca começa no volume cheio (Paulo, 19/11/2026: "sobe gradualmente, evita som máximo para não assustar"): mesmo
         // com "Toque: direto", o som do alarme sobe em pelo menos RAMPA_MIN_SEG. Não depende da LG aceitar as teclas de
         // volume pela rede (no toque de 19/11 ela não aceitou o "baixar" e ficou no 17).
-        segRampa = if (alarme == null) 0 else maxOf(alarme.rampa, RAMPA_MIN_SEG)
+        segRampa = if (alarme == null) 0 else maxOf(alarme.rampa, br.paulo.tvlauncher.alarm.SomAlarme.RAMPA_MIN_SEG)
         inicioRampa = System.currentTimeMillis()
         // Volume garantido: tira do mudo e sobe a TV até o mínimo escolhido (só no despertador; o timer fica como está).
         if (!timer) volume = AlarmeGarantia.subirVolume(this, segRampa)
