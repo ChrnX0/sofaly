@@ -13,6 +13,7 @@ import android.view.View
 import br.paulo.tvlauncher.DesignTokens
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.image.Images
+import br.paulo.tvlauncher.resources.R
 
 /**
  * Fundo da barra única (Paulo, 24/11/2026: "coloca os 3 planos de fundo que você me mostrou, adota o Vale como padrão").
@@ -26,7 +27,19 @@ import br.paulo.tvlauncher.image.Images
 object StripBackground {
     const val KEY = "strip_bg"   // -1 = nunca escolhido; senão o índice de [Choice]
 
-    enum class Choice(val asset: String?) { VALE("fundos/vale.jpg"), SERRA("fundos/serra.jpg"), NOITE("fundos/noite.jpg"), THEME(null) }
+    /**
+     * As escolhas, na ordem gravada (o índice vai para [KEY]: nunca reordenar). WEATHER ("Com o tempo", plano "Clima",
+     * PR 4, 01/12/2026) entrou por último: uma versão antiga lê o 4 como Vale ([resolve]), então backup e migração seguem
+     * funcionando. Ele não tem foto própria: a foto sai de [fotoAgora].
+     */
+    enum class Choice(val asset: String?, @androidx.annotation.StringRes val rotulo: Int) {
+        VALE("fundos/vale.jpg", R.string.st_fundo_vale), SERRA("fundos/serra.jpg", R.string.st_fundo_serra),
+        NOITE("fundos/noite.jpg", R.string.st_fundo_noite), THEME(null, R.string.st_fundo_tema),
+        WEATHER(null, R.string.st_fundo_clima)
+    }
+
+    /** Os rótulos de todas as escolhas, na ordem dos índices (o Ajuste fino gira por esta lista). */
+    val rotulos: List<Int> get() = Choice.entries.map { it.rotulo }
 
     /** Pura (teste na JVM): o índice gravado; nunca escolhido = Vale. */
     fun resolve(stored: Int): Choice = Choice.entries.getOrNull(stored) ?: Choice.VALE
@@ -40,6 +53,41 @@ object StripBackground {
         return Choice.entries[n]
     }
 
+    /**
+     * A foto de cada cena do tempo (índice de [br.paulo.tvlauncher.weather.photoOf], que fica em `:weather` e não vê este
+     * enum). Pura (teste na JVM).
+     */
+    fun photo(indice: Int): Choice = listOf(Choice.VALE, Choice.SERRA, Choice.NOITE).getOrElse(indice) { Choice.VALE }
+
+    /** Até quando o clima salvo vale para escolher a foto: o mesmo limite que a HOME usa para mostrá-lo (3 h). */
+    const val CLIMA_VALE_MS = 3 * 3600_000L
+
+    /**
+     * A foto do tempo a partir do clima salvo (pura: teste na JVM). [codigo] < 0 ou dado com mais de [CLIMA_VALE_MS]
+     * dá Vale; senão [br.paulo.tvlauncher.weather.sceneOf] + [photo], a mesma regra do [PhotoBackground] na tela.
+     */
+    fun photoFromSaved(codigo: Int, chovendo: Boolean, eDia: Boolean, lat: Double, lon: Double, emMs: Long, agoraMs: Long): Choice {
+        if (codigo < 0 || agoraMs - emMs > CLIMA_VALE_MS || emMs > agoraMs + CLIMA_VALE_MS) return Choice.VALE
+        return photo(br.paulo.tvlauncher.weather.photoOf(br.paulo.tvlauncher.weather.sceneOf(codigo, chovendo, agoraMs, lat, lon, eDia)))
+    }
+
+    /**
+     * A foto que está valendo agora: a própria escolha; com "Com o tempo", a do clima salvo pela HOME ([Prefs.CLIMA]);
+     * "Do tema" dá null (não é foto). Quem mostra a foto da barra fora dela (o vidro das outras telas, o /arte.jpg do
+     * painel, a primeira foto do [PhotoBackground]) passa por aqui, para todos mostrarem a mesma.
+     */
+    fun fotoAgora(ctx: Context, escolha: Choice = choice(ctx)): Choice? = when (escolha) {
+        Choice.THEME -> null
+        Choice.WEATHER -> {
+            val c = ctx.getSharedPreferences(br.paulo.tvlauncher.Prefs.CLIMA, Context.MODE_PRIVATE)
+            photoFromSaved(c.getInt("codigo", -1), c.getBoolean("chovendo", false), c.getBoolean("eDia", true),
+                c.getFloat("lat", br.paulo.tvlauncher.Config.LATITUDE.toFloat()).toDouble(),
+                c.getFloat("lon", br.paulo.tvlauncher.Config.LONGITUDE.toFloat()).toDouble(),
+                c.getLong("em", 0L), System.currentTimeMillis())
+        }
+        else -> escolha
+    }
+
     /** "Novo fundo agora": a próxima das três fotos (não passa pelo "do tema"). */
     fun nextPhoto(atual: Choice): Choice = Choice.entries[(atual.ordinal + 1) % 3]
 }
@@ -48,6 +96,13 @@ object StripBackground {
 class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
                       private val emSegundoPlano: (() -> Unit) -> Unit) : View(ctx), FundoVivo {
     private var foto: Bitmap? = null
+    /** A foto mostrada: a própria [escolha], ou, com "Com o tempo", a da cena atual (Vale, Serra ou Noite). */
+    private var mostrada: StripBackground.Choice? = StripBackground.fotoAgora(ctx, escolha)
+    /** A foto mostrada agora (teste de telas). */
+    internal val fotoMostrada: StripBackground.Choice? get() = mostrada
+    /** "Com o tempo": a cena que decidiu a foto e desde quando (relógio monotônico, para [shouldSwitch]). */
+    private var cena = br.paulo.tvlauncher.weather.WeatherScene.UNKNOWN
+    private var cenaDesde = 0L
     /** Versão pequena e borrada da foto (modos "Caber com fundo borrado" e "Borrar") e a cor média dela (cores dinâmicas). */
     private var borrada: Bitmap? = null
     private var corMedia = DesignTokens.NIGHT
@@ -68,7 +123,8 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
             postDelayed(this, min * 60_000L)
         }
     }
-    private fun trocaMin(): Int = if (BottomBar.rows(context)) RowsHome.options(context).bgEvery.min else 0
+    // "Com o tempo" troca pela cena, não pelo relógio: a troca automática das Fileiras não é agendada.
+    private fun trocaMin(): Int = if (escolha != StripBackground.Choice.WEATHER && BottomBar.rows(context)) RowsHome.options(context).bgEvery.min else 0
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
         trocaMin().takeIf { it > 0 }?.let { postDelayed(trocar, it * 60_000L) }
@@ -81,7 +137,7 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
     init { carregar() }
 
     private fun carregar() {
-        val asset = escolha.asset ?: return
+        val asset = mostrada?.asset ?: return
         emSegundoPlano {
             val b = runCatching { context.assets.open(asset).use { Images.decodeStream("home/StripBackground", it, null, BitmapFactory.Options().apply { inPreferredConfig = Bitmap.Config.RGB_565 }) } }.getOrNull()
             val pequena = b?.let { runCatching { Images.scaled("home/StripBackground", it, maxOf(1, it.width / 8), maxOf(1, it.height / 8), true) }.getOrNull() }
@@ -108,10 +164,27 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
         }
     }
 
-    override fun atualizar(e: EstadoCeu) {}
+    /**
+     * "Com o tempo" (plano "Clima", PR 4): a HOME passa o tempo a cada minuto e a cada clima novo, o descanso também.
+     * A foto só troca quando a cena muda e já ficou [br.paulo.tvlauncher.weather.WeatherScene.SEGURA_MS] na tela
+     * (sem dado: fica a última); a troca reusa o esmaecer de [TROCA_MS]. As outras escolhas não dependem do tempo.
+     */
+    override fun atualizar(e: EstadoCeu) {
+        if (escolha != StripBackground.Choice.WEATHER) return
+        val nova = br.paulo.tvlauncher.weather.sceneOf(e.codigo, e.chovendo, e.agoraMs, e.lat, e.lon)
+        val agora = android.os.SystemClock.elapsedRealtime()
+        if (!br.paulo.tvlauncher.weather.shouldSwitch(cena, nova, cenaDesde, agora)) return
+        cena = nova; cenaDesde = agora
+        val f = StripBackground.photo(br.paulo.tvlauncher.weather.photoOf(nova))
+        if (f == mostrada) return
+        mostrada = f
+        carregar()
+    }
 
     override fun proximo(): Boolean {
+        if (escolha == StripBackground.Choice.WEATHER) return false   // a foto segue o tempo: "Novo fundo agora" não troca
         escolha = StripBackground.nextPhoto(escolha)
+        mostrada = escolha
         Extras.definirNumero(context, StripBackground.KEY, escolha.ordinal)
         carregar()
         return true
@@ -252,7 +325,7 @@ object GlassBackground {
 
     /** A foto da barra em metade do tamanho (800 x 450, RGB 565: ~700 KB), guardada só a da escolha atual. */
     private fun nitida(ctx: Context): Bitmap? {
-        val escolha = StripBackground.choice(ctx)
+        val escolha = StripBackground.fotoAgora(ctx) ?: return null   // "Com o tempo": a foto da cena, como na barra
         val asset = escolha.asset ?: return null
         return synchronized(nitidas) {
             nitidas[escolha] ?: runCatching {
@@ -266,7 +339,7 @@ object GlassBackground {
     /** O fundo de vidro, ou null quando a HOME não é a barra ou o fundo da barra não é foto (aí fica o grafite). */
     fun of(ctx: Context): android.graphics.drawable.Drawable? {
         if (!BottomBar.strip(ctx)) return null
-        val escolha = StripBackground.choice(ctx)
+        val escolha = StripBackground.fotoAgora(ctx) ?: return null
         val asset = escolha.asset ?: return null
         val bmp = synchronized(cache) {
             cache[escolha] ?: runCatching {

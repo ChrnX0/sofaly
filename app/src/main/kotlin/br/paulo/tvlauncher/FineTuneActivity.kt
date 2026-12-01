@@ -241,7 +241,7 @@ class FineTuneActivity : Activity() {
         val prop = listOf("16/9", "4/3", "3/2", "1/1", "2/3", getString(R.string.rw_poster))
         val comp = nomes(R.string.rw_curta, R.string.rw_media, R.string.rw_longa, R.string.rw_tela_toda)
         val B = br.paulo.tvlauncher.home.StripBackground
-        val fundos = listOf(R.string.st_fundo_vale, R.string.st_fundo_serra, R.string.st_fundo_noite, R.string.st_fundo_tema)
+        val fundos = B.rotulos   // todas as escolhas, na ordem dos índices (inclui "Com o tempo")
         fun enumA(t: Int, nomes: List<String>, key: String, atual: () -> Int) =
             Ajuste(t, { nomes[atual()] }) { p -> nomes[gira(key, atual(), nomes.size, p)] }
         val C3 = br.paulo.tvlauncher.home.CruzOnda3
@@ -354,7 +354,7 @@ class FineTuneActivity : Activity() {
         val animsMundo = listOf(R.string.st_anim_cena, R.string.st_anim_luz, R.string.st_anim_pulo)
         val B = br.paulo.tvlauncher.home.StripBackground
         val jeitos = listOf(R.string.st_telas_gaveta, R.string.st_telas_vidro, R.string.st_telas_barra, R.string.st_telas_painel, R.string.st_telas_guiada)
-        val fundos = listOf(R.string.st_fundo_vale, R.string.st_fundo_serra, R.string.st_fundo_noite, R.string.st_fundo_tema)
+        val fundos = B.rotulos   // todas as escolhas, na ordem dos índices (inclui "Com o tempo")
         return listOf(
             Ajuste(R.string.st_fundo, { getString(fundos[B.choice(this).ordinal]) }) { p -> getString(fundos[B.next(this, p).ordinal]) },
             // Jeito das outras telas (Paulo, 24/11/2026: Gaveta padrão, Vidro e Barra como opção; ScreenStyle).
