@@ -8,7 +8,6 @@ import br.paulo.tvlauncher.weather.shouldSwitch
 import java.time.Instant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -30,7 +29,6 @@ class WeatherSceneTest {
         val claros = setOf(0, 1, 2)
         for (c in 0..99) {
             val cena = dia(c)
-            assertNotNull(cena)
             val esperado = if (c in claros) WeatherScene.CLEAR_DAY else WeatherScene.OVERCAST_DAY
             assertEquals("código $c", esperado, cena)
         }
@@ -115,8 +113,10 @@ class WeatherSceneTest {
         for (c in WeatherScene.entries - WeatherScene.UNKNOWN) assertFalse(shouldSwitch(c, WeatherScene.UNKNOWN, 0L, 10 * 60 * MIN))
     }
 
-    @Test fun relogioQueVoltouTroca() {
-        assertTrue(shouldSwitch(WeatherScene.CLEAR_DAY, WeatherScene.NIGHT, 10 * 60 * MIN, 0L))
+    /** Relógio que voltou (agora antes de desde) não troca: não pode furar os 15 min. */
+    @Test fun relogioQueVoltouNaoTroca() {
+        assertFalse(shouldSwitch(WeatherScene.CLEAR_DAY, WeatherScene.NIGHT, 10 * 60 * MIN, 0L))
+        assertFalse(shouldSwitch(WeatherScene.CLEAR_DAY, WeatherScene.NIGHT, 10 * 60 * MIN, 10 * 60 * MIN - 1))
     }
 
     /** Índices na ordem de `StripBackground.Choice`: VALE=0, SERRA=1, NOITE=2. */

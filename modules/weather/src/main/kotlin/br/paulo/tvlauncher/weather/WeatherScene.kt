@@ -41,14 +41,14 @@ fun sceneOf(codigo: Int, chovendo: Boolean, agoraMs: Long, lat: Double, lon: Dou
  * Se a foto deve trocar de [atual] para [nova], com [atual] na tela desde [desdeMs].
  * Por quê: o clima oscila entre leituras e cada troca decodifica uma foto grande. Para quê: no máximo uma troca a
  * cada [WeatherScene.SEGURA_MS]. Como: mesma cena não troca; ir para UNKNOWN nunca troca (fica a última foto); sair de UNKNOWN
- * troca na hora; senão troca depois de [WeatherScene.SEGURA_MS]. Relógio que voltou (agora antes de desde) também troca, para
- * a foto não ficar presa até o relógio alcançar a hora antiga.
+ * troca na hora; senão troca depois de [WeatherScene.SEGURA_MS]. [desdeMs] e [agoraMs] vêm de um relógio monotônico
+ * (`SystemClock.elapsedRealtime()`), não da hora do sistema: um ajuste do NTP para trás não pode furar os 15 min, e um
+ * relógio monotônico nunca volta, então a foto também não fica presa. (`sceneOf` segue com a hora do sistema, para o sol.)
  */
 fun shouldSwitch(atual: WeatherScene, nova: WeatherScene, desdeMs: Long, agoraMs: Long): Boolean = when {
     nova == atual -> false
     nova == WeatherScene.UNKNOWN -> false
     atual == WeatherScene.UNKNOWN -> true
-    agoraMs < desdeMs -> true
     else -> agoraMs - desdeMs >= WeatherScene.SEGURA_MS
 }
 
