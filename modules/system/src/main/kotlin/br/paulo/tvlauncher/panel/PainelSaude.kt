@@ -1,16 +1,14 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.TvShell
 import android.app.ActivityManager
 import android.content.Context
 import android.os.Environment
 import android.os.PowerManager
 import android.os.StatFs
 import android.os.SystemClock
-import br.paulo.tvlauncher.Avisos
-import br.paulo.tvlauncher.resources.R
-import br.paulo.tvlauncher.network.HistoricoRede
+import br.paulo.tvlauncher.observer.DiskTrend
 import br.paulo.tvlauncher.observer.TendenciaDisco
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import java.io.File
 import java.time.LocalDate
 import org.json.JSONArray
@@ -52,25 +50,25 @@ object PainelSaude {
         o.put("ligadaHa", SystemClock.elapsedRealtime())
         try {   // ideia 41: quando o armazenamento enche, pela medida de cada dia
             val s = StatFs(Environment.getDataDirectory().path)
-            TendenciaDisco.diasAteEncher(pontosDisco(ctx), LocalDate.now(), s.totalBytes)?.let { o.put("discoDiasAteEncher", it) }
-            o.put("discoMedidas", pontosDisco(ctx).size)
+            TendenciaDisco.diasAteEncher(DiskTrend.points(ctx), LocalDate.now(), s.totalBytes)?.let { o.put("discoDiasAteEncher", it) }
+            o.put("discoMedidas", DiskTrend.points(ctx).size)
         } catch (_: Exception) {}
         try { o.put("termico", rotuloTermico(ctx.getSystemService(PowerManager::class.java).currentThermalStatus)) } catch (_: Exception) {}
 
         var zonas = lerZonasDireto()
-        if (zonas.isEmpty() && comShell) zonas = GuardiaoShizuku.comando(ctx, CMD_TEMPERATURA)?.let { lerZonas(it) } ?: emptyList()
+        if (zonas.isEmpty() && comShell) zonas = TvShell.run(ctx, CMD_TEMPERATURA)?.let { lerZonas(it) } ?: emptyList()
         if (zonas.isNotEmpty()) o.put("temperaturas", JSONArray().apply { for ((nome, c) in zonas) put(JSONObject().put("nome", nome).put("celsius", c)) })
 
         if (comShell) {
             // "-S" (medido na Sala em 11/11/2026): ~0,15 s com a mesma seção "Total PSS by process" (mais a coluna de swap).
             // Sem ele, o dumpsys meminfo levava 20 a 40 s e a aba Saúde ficava em "Lendo…".
-            val saida = GuardiaoShizuku.comando(ctx, "dumpsys meminfo -S")
+            val saida = TvShell.run(ctx, "dumpsys meminfo -S")
             if (saida == null) o.put("semShell", true)
             else {
                 // "Quem está pesando a TV" (22/11/2026, estudo do Tellyscope, proposta B): além da memória, o processador
                 // de cada app no último minuto (dumpsys cpuinfo, ~0,1 s) e a internet de hoje (ConsumoRedeTv, a mesma
                 // conta da aba Extras). Entram os 12 que mais ocupam memória e os que mais usam o processador.
-                val cpu = GuardiaoShizuku.comando(ctx, "dumpsys cpuinfo")?.let { cpuPorProcesso(it) } ?: emptyMap()
+                val cpu = TvShell.run(ctx, "dumpsys cpuinfo")?.let { cpuPorProcesso(it) } ?: emptyMap()
                 val rede = runCatching { br.paulo.tvlauncher.network.ConsumoRedeTv.medir(ctx, 1).getOrNull() }.getOrNull()
                     ?.associate { it.nome to it.bytes } ?: emptyMap()
                 o.put("cpuMedida", cpu.isNotEmpty())
@@ -90,43 +88,12 @@ object PainelSaude {
         return o
     }
 
-    private const val PREFS_TENDENCIA = "saude_tendencia"
-    private fun pontosDisco(ctx: Context) =
-        TendenciaDisco.ler(ctx.getSharedPreferences(PREFS_TENDENCIA, Context.MODE_PRIVATE).getString("disco", null))
-
-    /**
-     * Ideia 41: guarda o espaço livre de hoje (uma vez por dia, chamado pelo [HistoricoRede]) e, se a reta diz que
-     * enche em até [TendenciaDisco.AVISAR_DIAS] dias, avisa no celular (no máximo uma vez por semana).
-     */
-    fun registrarDisco(ctx: Context) {
-        val app = ctx.applicationContext
-        val s = StatFs(Environment.getDataDirectory().path)
-        val hoje = LocalDate.now()
-        val p = app.getSharedPreferences(PREFS_TENDENCIA, Context.MODE_PRIVATE)
-        val l = TendenciaDisco.registrar(pontosDisco(app), hoje, s.availableBytes)
-        p.edit().putString("disco", TendenciaDisco.escrever(l)).apply()
-        val dias = TendenciaDisco.diasAteEncher(l, hoje, s.totalBytes) ?: return
-        if (dias > TendenciaDisco.AVISAR_DIAS) return
-        val avisado = runCatching { LocalDate.parse(p.getString("avisado", "")) }.getOrNull()
-        if (avisado != null && avisado > hoje.minusDays(7)) return
-        p.edit().putString("avisado", hoje.toString()).apply()
-        // Disco previsto (Sofy, ideia 45): a Ilha e o barramento também ficam sabendo, não só o celular.
-        runCatching {
-            br.paulo.tvlauncher.observer.SofyBusTv.emit(app, br.paulo.tvlauncher.observer.SofyBus.Source.SOFY, "disk_filling", ok = false, detail = "$dias dias")
-            br.paulo.tvlauncher.observer.ObserverStore.enqueueNote(app, br.paulo.tvlauncher.observer.ObserverCore.sofyNote(
-                br.paulo.tvlauncher.observer.ObserverCore.Kind.DISK_FILLING, System.currentTimeMillis(),
-                br.paulo.tvlauncher.observer.ObserverCore.Step.SUGGESTS, listOf(dias.toString())))
-        }
-        Avisos.enviar(app, Avisos.Tipo.ARMAZENAMENTO, app.getString(R.string.rd_disco_titulo),
-            app.getString(R.string.rd_disco_texto, dias, s.availableBytes / (1L shl 20)))
-    }
-
     /** Encerra os processos em segundo plano e devolve quanto de RAM livre ganhou (bytes), ou null sem shell. */
     fun liberar(ctx: Context): Long? {
         val am = ctx.getSystemService(ActivityManager::class.java)
         fun livre() = ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) }.availMem
         val antes = livre()
-        GuardiaoShizuku.comando(ctx, "am kill-all") ?: return null
+        TvShell.run(ctx, "am kill-all") ?: return null
         Thread.sleep(1500)   // o Android leva um instante para devolver a memória dos processos encerrados
         return livre() - antes
     }

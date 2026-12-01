@@ -14,7 +14,11 @@ class CoreHooksWiringTest {
         val app = CodeSource.file("LauncherApp.kt").readText()
         assertTrue("LauncherApp.onCreate chama CoreHooks.connect()", app.contains("CoreHooks.connect()"))
         val hooks = CodeSource.file("CoreHooks.kt").readText()
-        for (g in listOf("TvShell.runner =", "TvAccessibility.source =", "TvOwner.owner =")) assertTrue("CoreHooks liga $g", hooks.contains(g))
+        val ganchos = listOf("TvShell.runner =", "TvAccessibility.source =", "TvOwner.owner =", "TvScreensaver.screensaver =",
+            "Avisos.digitarMudou =", "Gatilhos.aoLembretesCasa =",
+            // Observador (ObserverStore, no :system): trava, recado grave, onde contar e a batida de cada amostra da rede.
+            "ObserverStore.lock =", "ObserverStore.onUrgentNote =", "ObserverStore.onPresent =", "ObserverStore.onNetworkSample =")
+        for (g in ganchos) assertTrue("CoreHooks liga $g", hooks.contains(g))
     }
 
     @Test fun ganchosMoramNoNucleoSemOApp() {

@@ -3,6 +3,7 @@ package br.paulo.tvlauncher.panel
 import br.paulo.tvlauncher.Markup
 import br.paulo.tvlauncher.DeviceName
 import br.paulo.tvlauncher.TvNotice
+import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.Fundo
 import android.content.Context
 import android.os.Handler
@@ -1856,7 +1857,7 @@ object PainelWeb {
         if (!sessoes.elevada(token)) return precisaPin()
         PainelArmazem.registrar(app, ip, "reiniciar a TV", "pedido")
         // Depois da resposta sair: senão o navegador fica sem saber se deu certo.
-        Handler(Looper.getMainLooper()).postDelayed({ PainelControle.reiniciarTv(app) }, 1500)
+        Handler(Looper.getMainLooper()).postDelayed({ TvOwner.reboot(app) }, 1500)
         return json(200, JSONObject().put("ok", true))
     }
 

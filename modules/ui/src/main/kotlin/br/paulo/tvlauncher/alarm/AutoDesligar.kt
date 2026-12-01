@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.alarm
 
 import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.TvAccessibility
+import br.paulo.tvlauncher.TvIdle
 import android.accessibilityservice.AccessibilityService
 import android.app.admin.DevicePolicyManager
 import android.content.BroadcastReceiver
@@ -60,7 +61,10 @@ object AutoDesligar {
     const val PADRAO_MIN = 180
 
     private val principal = Handler(Looper.getMainLooper())
-    @Volatile private var ultima = SystemClock.elapsedRealtime()
+    /** A hora da última tecla mora no [TvIdle] (no :core), que o reparo do Wi-Fi lê sem passar por aqui. */
+    private var ultima: Long
+        get() = TvIdle.lastKeyAt
+        set(v) { TvIdle.lastKeyAt = v }
     /** Última vez que se viu som tocando (0 = nunca). Atualizada pelo aviso de mudança de reprodução e em [verificar]. */
     @Volatile private var ultimaMidia = 0L
     private var app: Context? = null
@@ -112,8 +116,8 @@ object AutoDesligar {
     /** O aviso de "vai desligar" está na tela agora. */
     fun avisoNaTela() = janela != null
 
-    /** Há quanto tempo ninguém aperta tecla (controle, painel, MCP). Usado também pelo reparo do Wi-Fi. */
-    fun semTeclaMs(): Long = SystemClock.elapsedRealtime() - ultima
+    /** Há quanto tempo ninguém aperta tecla (controle, painel, MCP). O mesmo que [TvIdle.ms] (que o reparo do Wi-Fi usa). */
+    fun semTeclaMs(): Long = TvIdle.ms()
 
     /** Até quando a TV não pode desligar sozinha (elapsedRealtime): a Sofy conferindo as telas (SofyScreenCheckTv). */
     @Volatile private var seguradaAte = 0L

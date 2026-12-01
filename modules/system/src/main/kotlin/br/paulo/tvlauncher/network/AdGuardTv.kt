@@ -1,13 +1,14 @@
 package br.paulo.tvlauncher.network
 
 import br.paulo.tvlauncher.DeviceName
+import br.paulo.tvlauncher.TvNotice
+import br.paulo.tvlauncher.TvScreens
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.SystemClock
 import android.util.Log
-import br.paulo.tvlauncher.alarm.HoraDormirTv
 import br.paulo.tvlauncher.resources.R
 
 /**
@@ -20,6 +21,8 @@ import br.paulo.tvlauncher.resources.R
  */
 object AdGuardTv {
     private const val TAG = "TvLauncher.AdGuard"
+    /** Ação do alarme do fim da pausa (AdGuardPauseReceiver, no app). O texto é o de antes: alarmes já agendados batem nele. */
+    const val ACAO_RETOMAR = "br.paulo.tvlauncher.ADGUARD_RETOMAR"
     private const val CACHE_RESUMO_MS = 5 * 60_000L
     @Volatile private var cacheResumo: Pair<Long, AdGuardDns.Resumo>? = null
 
@@ -64,7 +67,7 @@ object AdGuardTv {
      * As regras da Família de agora, no formato que vai para o DNS. SEM horário (28/11/2026, teste na Sala): o
      * screen_time_schedule do AdGuard não corta a internet, só diz QUANDO as regras dos pais valem, e é lido em UTC.
      * Mandar a hora de dormir ali desligava o controle dos pais durante o dia. A hora de dormir fica só na TV
-     * ([HoraDormirTv]); no DNS as regras valem o dia todo.
+     * (HoraDormirTv); no DNS as regras valem o dia todo.
      */
     fun regras(ctx: Context): AdGuardDns.RegrasFamilia =
         AdGuardDns.RegrasFamilia(AdGuardStore.familiaLigada(ctx), emptyList(), AdGuardStore.servicos(ctx),
@@ -148,9 +151,9 @@ object AdGuardTv {
     private fun semRede(ctx: Context): Boolean =
         ctx.getSystemService(android.net.ConnectivityManager::class.java)?.activeNetwork == null
 
-    /** O alarme que devolve o bloqueio. Explícito, para o receiver não exportado. */
+    /** O alarme que devolve o bloqueio. Explícito (pelo nome da classe, mesmo componente de antes), para o receiver não exportado. */
     private fun pendente(ctx: Context): PendingIntent = PendingIntent.getBroadcast(ctx, 7303,
-        Intent(ctx, br.paulo.tvlauncher.AdGuardPauseReceiver::class.java).setAction(br.paulo.tvlauncher.AdGuardPauseReceiver.ACAO),
+        Intent().setClassName(ctx, TvScreens.className(TvScreens.ADGUARD_PAUSE_RECEIVER)).setAction(ACAO_RETOMAR),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
     /**
@@ -277,8 +280,8 @@ object AdGuardTv {
         // Aviso que não se perde: vai para a central de avisos e, com a tela apagada, espera ela acender (o rapido era
         // descartado no modo jogo ou com a tela apagada, e só a 1ª falha avisa; revisão de 01/12/2026).
         if (falhas == 0) runCatching {
-            br.paulo.tvlauncher.AvisoTv.mostrar(ctx, "AdGuard DNS", ctx.getString(R.string.adg_volta_falhou), 8,
-                som = false, guardarSeApagada = true)
+            TvNotice.show(ctx, "AdGuard DNS", ctx.getString(R.string.adg_volta_falhou), 8,
+                sound = false, keepIfScreenOff = true)
         }
     }
 

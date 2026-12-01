@@ -5,6 +5,7 @@ import br.paulo.tvlauncher.mcp.McpSchema.enumS
 import br.paulo.tvlauncher.mcp.McpSchema.s
 import br.paulo.tvlauncher.TvNotice
 import br.paulo.tvlauncher.TvAccessibility
+import br.paulo.tvlauncher.TvOwner
 import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
@@ -31,7 +32,6 @@ import br.paulo.tvlauncher.panel.PainelControle
 import br.paulo.tvlauncher.privilege.Confirmacoes
 import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
-import br.paulo.tvlauncher.privilege.PrivilegioDO
 import br.paulo.tvlauncher.txt
 import java.io.File
 import java.net.URL
@@ -405,7 +405,7 @@ object McpPoder {
             .put("memoria_mb", JSONObject().put("total", mb(mem.totalMem)).put("livre", mb(mem.availMem)).put("pouca", mem.lowMemory))
             .put("disco_mb", JSONObject().put("total", mb(raiz.totalSpace)).put("livre", mb(raiz.usableSpace)))
             .put("ligada_ha_min", SystemClock.elapsedRealtime() / 60_000)
-            .put("device_owner", PrivilegioDO.somosDonos(app))
+            .put("device_owner", TvOwner.isOwner(app))
             .put("shell_ia_ligado", McpServidor.shellLigado(app))
             .put("tunel", JSONObject().put("rodando", TunelTailscale.rodando()).put("endereco", TunelTailscale.nome(app) ?: JSONObject.NULL))
             .put("atualizacao_pendente", Atualizador.pendente(app) ?: JSONObject.NULL)
@@ -420,10 +420,10 @@ object McpPoder {
         "reiniciar" -> {
             exigir(app, Confirmacoes.Acao.REMOVER, txt(R.string.cf_reiniciar))
             registrar(app, "reiniciar TV (MCP)", "pedido")
-            if (!PrivilegioDO.somosDonos(app)) throw McpProtocolo.ErroFerramenta("o launcher não é mais o dono do aparelho (Device Owner)")
+            if (!TvOwner.isOwner(app)) throw McpProtocolo.ErroFerramenta("o launcher não é mais o dono do aparelho (Device Owner)")
             // Reinicia 2 s DEPOIS de responder: no teste de 10/11/2026 o túnel caía antes da resposta e o cliente via
             // "Bad Gateway" com a TV reiniciando normalmente.
-            Fundo.rodar { Thread.sleep(2000); PainelControle.reiniciarTv(app)?.let { android.util.Log.w("TvLauncher.Mcp", "reiniciar: $it") } }
+            Fundo.rodar { Thread.sleep(2000); TvOwner.reboot(app)?.let { android.util.Log.w("TvLauncher.Mcp", "reiniciar: $it") } }
             "reiniciando em 2 s: a TV e o MCP voltam em ~2 min"
         }
         else -> throw McpProtocolo.ErroFerramenta("acao desconhecida")
