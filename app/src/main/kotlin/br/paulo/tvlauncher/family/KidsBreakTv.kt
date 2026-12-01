@@ -226,11 +226,12 @@ object KidsBreakTv {
                 trechos != null -> gravar(app, KidsBreak.depoisDeParar(antes, trechos.first, descansoMin(app), trechos.second))
                 telaAcesa(app) -> gravar(app, antes)
             }
-        } else if (!reiniciou(app, texto, marca) && KidsBreak.reinicioPendente(texto) &&
+        } else if (!reiniciou(app, texto, marca) && KidsBreak.reinicioPendente(texto) && !KidsBreak.descansando(antes) &&
             KidsBreak.passoDesde(marca, agora) > KidsBreak.RENOVAR_MARCA_MS) {
             // Processo novo no meio da espera da hora certa: o tempo parado não pode virar "tela apagada" na espera
             // ([KidsBreak.tiqueEspera]) e zerar a conta (revisão do #812). Sem hora certa não há eventos de tela que
-            // digam o que houve: só renova a marca, guardando o que a espera já viu.
+            // digam o que houve: só renova a marca, guardando o que a espera já viu. No descanso não: lá o tempo parado
+            // conta como descanso, como fora da espera.
             gravar(app, antes)
         }
         principal.postDelayed(object : Runnable {
