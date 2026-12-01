@@ -317,7 +317,7 @@ class DavServidorTest {
             "xmlns:Z=\"urn:schemas-microsoft-com:\"><D:set><D:prop><Z:Win32LastModifiedTime>Thu, 01 Jan 2026 12:00:00 GMT" +
             "</Z:Win32LastModifiedTime></D:prop></D:set></D:propertyupdate>").toByteArray())
         assertEquals(207, pp.codigo)
-        assertEquals(DavLogica.lerDataHttp("Thu, 01 Jan 2026 12:00:00 GMT"), File(raiz, "Download/ola.txt").lastModified())
+        assertEquals(HttpDate.parse("Thu, 01 Jan 2026 12:00:00 GMT"), File(raiz, "Download/ola.txt").lastModified())
     }
 
     @Test fun origemDeFoReRecusada() {

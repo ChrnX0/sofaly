@@ -70,13 +70,6 @@ object Falhas {
         if (listaVencida || codigoHttp == 401 || codigoHttp == 403 || codigoHttp == 458 || codigoHttp == 512) Tipo.LISTA_VENCEU
         else Tipo.CANAL_CAIU
 
-    /** Data "Date:" do HTTP (RFC 1123), em ms; null se não ler. */
-    fun dataHttp(cabecalho: String?): Long? = runCatching {
-        val f = java.text.SimpleDateFormat("EEE, dd MMM yyyy HH:mm:ss zzz", java.util.Locale.US)
-        f.timeZone = java.util.TimeZone.getTimeZone("GMT")
-        f.parse(cabecalho ?: return null)?.time
-    }.getOrNull()
-
     private val CODIGO_CRU = Regex("""\b(?:HTTP|errno|E[A-Z]{3,}|[A-Za-z]+Exception|ERR_[A-Z_]+|0x[0-9a-fA-F]+)\b|\b[45]\d\d\b""")
 
     /** A frase não tem código de erro cru (vale para o que a pessoa lê). */

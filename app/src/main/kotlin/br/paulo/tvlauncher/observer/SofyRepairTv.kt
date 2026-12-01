@@ -1,11 +1,10 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ActiveNetwork
 import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.TvAccessibility
 import android.content.Context
 import android.content.pm.PackageManager
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
@@ -102,16 +101,12 @@ object SofyRepairTv {
     private data class Probe(val type: Type, val subject: String, val bad: (Context) -> Boolean)
 
     private fun granted(c: Context, p: String) = c.checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED
-    private fun wifi(c: Context): Boolean {
-        val cm = c.getSystemService(ConnectivityManager::class.java) ?: return false
-        return cm.getNetworkCapabilities(cm.activeNetwork)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
-    }
 
     private val probes = listOf(
         Probe(Type.ACCESS_LOST, "shell") { SaudeAcesso.shellEsperado(it) && (SaudeAcesso.shellDownMs(it) ?: 0L) >= SHELL_DOWN_MS },
         Probe(Type.ACCESS_LOST, "accessibility") { Config.SERVICO_TECLAS_SEMPRE_LIGADO && SaudeAcesso.shellEsperado(it) && TvAccessibility.service == null },
         Probe(Type.ACCESS_LOST, "wireless_debug") {
-            Config.DEPURACAO_SEM_FIO_SEMPRE_LIGADA && SaudeAcesso.shellEsperado(it) && wifi(it) &&
+            Config.DEPURACAO_SEM_FIO_SEMPRE_LIGADA && SaudeAcesso.shellEsperado(it) && ActiveNetwork.isWifi(it) &&
                 Settings.Global.getInt(it.contentResolver, "adb_wifi_enabled", 0) != 1
         },
         Probe(Type.ACCESS_LOST, "tunnel") { SaudeAcesso.tunnelDown() },

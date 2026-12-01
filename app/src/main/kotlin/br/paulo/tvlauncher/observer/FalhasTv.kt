@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.HttpDate
 import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.TvNotice
 import android.app.Activity
@@ -55,7 +56,7 @@ object FalhasTv {
         try {
             c.connectTimeout = 5000; c.readTimeout = 5000; c.requestMethod = "HEAD"
             c.responseCode
-            Falhas.dataHttp(c.getHeaderField("Date")) to false
+            HttpDate.parse(c.getHeaderField("Date")) to false
         } finally { c.disconnect() }
     } catch (e: Exception) {
         var x: Throwable? = e
