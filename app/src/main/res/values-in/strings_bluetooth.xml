@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bta_titulo">Headphone dan speaker</string>
+    <string name="bta_sub">Satu klik untuk menghubungkan atau memutuskan. Remote TV tidak ditampilkan di sini.</string>
+    <string name="bta_sem_permissao">Perlu izin Bluetooth</string>
+    <string name="bta_permitir">Izinkan</string>
+    <string name="bta_sem_permissao_det">TV memerlukan izin perangkat di sekitar untuk menampilkan headphone dan speaker Anda.</string>
+    <string name="bta_desligado">Bluetooth nonaktif</string>
+    <string name="bta_ligar">Aktifkan</string>
+    <string name="bta_desligado_det">TV akan bertanya dulu sebelum mengaktifkan Bluetooth.</string>
+    <string name="bta_conectar">Hubungkan</string>
+    <string name="bta_desconectar">Putuskan</string>
+    <string name="bta_conectando">Menghubungkan…</string>
+    <string name="bta_desconectando">Memutuskan…</string>
+    <string name="bta_conectado">Terhubung</string>
+    <string name="bta_nao_conectado">Tidak terhubung</string>
+    <string name="bta_falhou">Gagal terhubung. Nyalakan perangkat dan letakkan dekat TV.</string>
+    <string name="bta_tipo_fone">Headphone</string>
+    <string name="bta_tipo_caixa">Speaker</string>
+    <string name="bta_tipo_audio">Perangkat audio</string>
+    <string name="bta_det_conectado">Suara sekarang keluar di sini. Jika diputuskan, suara kembali ke speaker TV.</string>
+    <string name="bta_det_desconectado">Nyalakan perangkat dulu dan letakkan dekat TV.</string>
+    <string name="bta_recusou">TV menolak. Gunakan Setelan, Remote &amp; Aksesori.</string>
+    <string name="bta_vazio">Belum ada headphone atau speaker yang disambungkan</string>
+    <string name="bta_parear">Sambungkan perangkat baru</string>
+    <string name="bta_parear_det">Membuka pencarian perangkat Bluetooth di TV. Aktifkan dulu mode penyambungan di headphone atau speaker.</string>
+</resources>

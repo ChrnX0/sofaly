@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bta_titulo">Ακουστικά και ηχεία</string>
+    <string name="bta_sub">Ένα κλικ συνδέει ή αποσυνδέει. Το τηλεχειριστήριο της τηλεόρασης δεν εμφανίζεται εδώ.</string>
+    <string name="bta_sem_permissao">Χρειάζεται άδεια Bluetooth</string>
+    <string name="bta_permitir">Να επιτρέπεται</string>
+    <string name="bta_sem_permissao_det">Η τηλεόραση χρειάζεται την άδεια για συσκευές σε κοντινή απόσταση για να δείξει τα ακουστικά και τα ηχεία σας.</string>
+    <string name="bta_desligado">Το Bluetooth είναι απενεργοποιημένο</string>
+    <string name="bta_ligar">Ενεργοποίηση</string>
+    <string name="bta_desligado_det">Η τηλεόραση θα ρωτήσει πριν ενεργοποιήσει το Bluetooth.</string>
+    <string name="bta_conectar">Σύνδεση</string>
+    <string name="bta_desconectar">Αποσύνδεση</string>
+    <string name="bta_conectando">Σύνδεση…</string>
+    <string name="bta_desconectando">Αποσύνδεση…</string>
+    <string name="bta_conectado">Συνδέθηκε</string>
+    <string name="bta_nao_conectado">Δεν συνδέθηκε</string>
+    <string name="bta_falhou">Δεν έγινε σύνδεση. Ανοίξτε τη συσκευή και κρατήστε τη κοντά στην τηλεόραση.</string>
+    <string name="bta_tipo_fone">Ακουστικά</string>
+    <string name="bta_tipo_caixa">Ηχείο</string>
+    <string name="bta_tipo_audio">Συσκευή ήχου</string>
+    <string name="bta_det_conectado">Ο ήχος παίζει τώρα εδώ. Με την αποσύνδεση ο ήχος επιστρέφει στα ηχεία της τηλεόρασης.</string>
+    <string name="bta_det_desconectado">Ανοίξτε πρώτα τη συσκευή και κρατήστε τη κοντά στην τηλεόραση.</string>
+    <string name="bta_recusou">Η τηλεόραση αρνήθηκε. Χρησιμοποιήστε Ρυθμίσεις, Τηλεχειριστήρια και αξεσουάρ.</string>
+    <string name="bta_vazio">Δεν υπάρχουν ακόμα συζευγμένα ακουστικά ή ηχεία</string>
+    <string name="bta_parear">Σύζευξη νέας συσκευής</string>
+    <string name="bta_parear_det">Ανοίγει την αναζήτηση συσκευών Bluetooth της τηλεόρασης. Βάλτε πρώτα τα ακουστικά ή το ηχείο σε λειτουργία σύζευξης.</string>
+</resources>

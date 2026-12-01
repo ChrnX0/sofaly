@@ -492,6 +492,11 @@
             android:exported="false"
             android:label="@string/wp_trocar_icone" />
         <!-- Degrau 3: relatar um problema pelo celular (RelatarProblema.kt) -->
+        <!-- Fones e caixas Bluetooth em um clique (ideia do cleanyourtv, BluetoothAudioActivity.kt) -->
+        <activity
+            android:name=".BluetoothAudioActivity"
+            android:exported="false"
+            android:label="@string/bta_titulo" />
         <!-- O que a Sofy sabe, com Esquecer (Brainstorm item 28, SofyMemoryActivity.kt) -->
         <activity
             android:name=".SofyMemoryActivity"

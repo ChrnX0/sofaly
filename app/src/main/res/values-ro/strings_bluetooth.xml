@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bta_titulo">Căști și boxe</string>
+    <string name="bta_sub">Un clic conectează sau deconectează. Telecomanda TV nu apare aici.</string>
+    <string name="bta_sem_permissao">Lipsește permisiunea Bluetooth</string>
+    <string name="bta_permitir">Permite</string>
+    <string name="bta_sem_permissao_det">Televizorul are nevoie de permisiunea pentru dispozitive din apropiere ca să vă arate căștile și boxele.</string>
+    <string name="bta_desligado">Bluetooth este oprit</string>
+    <string name="bta_ligar">Pornește</string>
+    <string name="bta_desligado_det">Televizorul vă întreabă înainte să pornească Bluetooth.</string>
+    <string name="bta_conectar">Conectează</string>
+    <string name="bta_desconectar">Deconectează</string>
+    <string name="bta_conectando">Se conectează…</string>
+    <string name="bta_desconectando">Se deconectează…</string>
+    <string name="bta_conectado">Conectat</string>
+    <string name="bta_nao_conectado">Neconectat</string>
+    <string name="bta_falhou">Nu s-a conectat. Porniți dispozitivul și țineți-l aproape de televizor.</string>
+    <string name="bta_tipo_fone">Căști</string>
+    <string name="bta_tipo_caixa">Boxă</string>
+    <string name="bta_tipo_audio">Dispozitiv audio</string>
+    <string name="bta_det_conectado">Sunetul se aude acum aici. La deconectare, sunetul revine la difuzoarele televizorului.</string>
+    <string name="bta_det_desconectado">Porniți mai întâi dispozitivul și țineți-l aproape de televizor.</string>
+    <string name="bta_recusou">Televizorul a refuzat. Folosiți Setări, Telecomenzi și accesorii.</string>
+    <string name="bta_vazio">Încă nu există căști sau boxe asociate</string>
+    <string name="bta_parear">Asociază un dispozitiv nou</string>
+    <string name="bta_parear_det">Deschide căutarea de dispozitive Bluetooth a televizorului. Puneți mai întâi căștile sau boxa în modul de asociere.</string>
+</resources>

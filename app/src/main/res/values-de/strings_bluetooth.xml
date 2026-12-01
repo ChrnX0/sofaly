@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bta_titulo">Kopfhörer und Lautsprecher</string>
+    <string name="bta_sub">Ein Klick verbindet oder trennt. Die TV-Fernbedienung wird hier nicht angezeigt.</string>
+    <string name="bta_sem_permissao">Bluetooth-Berechtigung fehlt</string>
+    <string name="bta_permitir">Erlauben</string>
+    <string name="bta_sem_permissao_det">Der Fernseher braucht die Berechtigung für Geräte in der Nähe, um Ihre Kopfhörer und Lautsprecher anzuzeigen.</string>
+    <string name="bta_desligado">Bluetooth ist aus</string>
+    <string name="bta_ligar">Einschalten</string>
+    <string name="bta_desligado_det">Der Fernseher fragt, bevor Bluetooth eingeschaltet wird.</string>
+    <string name="bta_conectar">Verbinden</string>
+    <string name="bta_desconectar">Trennen</string>
+    <string name="bta_conectando">Wird verbunden…</string>
+    <string name="bta_desconectando">Wird getrennt…</string>
+    <string name="bta_conectado">Verbunden</string>
+    <string name="bta_nao_conectado">Nicht verbunden</string>
+    <string name="bta_falhou">Nicht verbunden. Schalten Sie das Gerät ein und halten Sie es nahe am Fernseher.</string>
+    <string name="bta_tipo_fone">Kopfhörer</string>
+    <string name="bta_tipo_caixa">Lautsprecher</string>
+    <string name="bta_tipo_audio">Audiogerät</string>
+    <string name="bta_det_conectado">Der Ton kommt jetzt hier heraus. Beim Trennen geht der Ton zurück an die Lautsprecher des Fernsehers.</string>
+    <string name="bta_det_desconectado">Schalten Sie das Gerät zuerst ein und halten Sie es nahe am Fernseher.</string>
+    <string name="bta_recusou">Der Fernseher hat abgelehnt. Nutzen Sie Einstellungen, Fernbedienungen und Zubehör.</string>
+    <string name="bta_vazio">Noch keine Kopfhörer oder Lautsprecher gekoppelt</string>
+    <string name="bta_parear">Neues Gerät koppeln</string>
+    <string name="bta_parear_det">Öffnet die Suche des Fernsehers nach Bluetooth-Geräten. Versetzen Sie Kopfhörer oder Lautsprecher vorher in den Kopplungsmodus.</string>
+</resources>

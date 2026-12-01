@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bta_titulo">Kuulokkeet ja kaiuttimet</string>
+    <string name="bta_sub">Yksi painallus yhdistää tai katkaisee yhteyden. TV:n kaukosäädin ei näy tässä.</string>
+    <string name="bta_sem_permissao">Bluetooth-lupa tarvitaan</string>
+    <string name="bta_permitir">Salli</string>
+    <string name="bta_sem_permissao_det">TV tarvitsee lähellä olevien laitteiden luvan, jotta se voi näyttää kuulokkeesi ja kaiuttimesi.</string>
+    <string name="bta_desligado">Bluetooth on pois päältä</string>
+    <string name="bta_ligar">Laita päälle</string>
+    <string name="bta_desligado_det">TV kysyy ennen kuin se laittaa Bluetoothin päälle.</string>
+    <string name="bta_conectar">Yhdistä</string>
+    <string name="bta_desconectar">Katkaise yhteys</string>
+    <string name="bta_conectando">Yhdistetään…</string>
+    <string name="bta_desconectando">Katkaistaan yhteyttä…</string>
+    <string name="bta_conectado">Yhdistetty</string>
+    <string name="bta_nao_conectado">Ei yhdistetty</string>
+    <string name="bta_falhou">Yhteys ei onnistunut. Laita laite päälle ja pidä se lähellä TV:tä.</string>
+    <string name="bta_tipo_fone">Kuulokkeet</string>
+    <string name="bta_tipo_caixa">Kaiutin</string>
+    <string name="bta_tipo_audio">Äänilaite</string>
+    <string name="bta_det_conectado">Ääni kuuluu nyt tästä. Kun katkaiset yhteyden, ääni palaa TV:n omiin kaiuttimiin.</string>
+    <string name="bta_det_desconectado">Laita laite ensin päälle ja pidä se lähellä TV:tä.</string>
+    <string name="bta_recusou">TV ei sallinut tätä. Käytä kohtaa Asetukset, Kaukosäätimet ja lisävarusteet.</string>
+    <string name="bta_vazio">Kuulokkeita tai kaiuttimia ei ole vielä yhdistetty pariksi</string>
+    <string name="bta_parear">Muodosta pari uuden laitteen kanssa</string>
+    <string name="bta_parear_det">Avaa TV:n Bluetooth-laitteiden haun. Laita kuulokkeet tai kaiutin ensin parinmuodostustilaan.</string>
+</resources>

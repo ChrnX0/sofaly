@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bta_titulo">Hörlurar och högtalare</string>
+    <string name="bta_sub">Ett klick ansluter eller kopplar från. TV-fjärrkontrollen visas inte här.</string>
+    <string name="bta_sem_permissao">Bluetooth-behörighet behövs</string>
+    <string name="bta_permitir">Tillåt</string>
+    <string name="bta_sem_permissao_det">TV:n behöver behörighet för enheter i närheten för att visa dina hörlurar och högtalare.</string>
+    <string name="bta_desligado">Bluetooth är av</string>
+    <string name="bta_ligar">Slå på</string>
+    <string name="bta_desligado_det">TV:n frågar innan Bluetooth slås på.</string>
+    <string name="bta_conectar">Anslut</string>
+    <string name="bta_desconectar">Koppla från</string>
+    <string name="bta_conectando">Ansluter…</string>
+    <string name="bta_desconectando">Kopplar från…</string>
+    <string name="bta_conectado">Ansluten</string>
+    <string name="bta_nao_conectado">Inte ansluten</string>
+    <string name="bta_falhou">Det gick inte att ansluta. Slå på enheten och håll den nära TV:n.</string>
+    <string name="bta_tipo_fone">Hörlurar</string>
+    <string name="bta_tipo_caixa">Högtalare</string>
+    <string name="bta_tipo_audio">Ljudenhet</string>
+    <string name="bta_det_conectado">Ljudet spelas här nu. Om du kopplar från går ljudet tillbaka till TV:ns egna högtalare.</string>
+    <string name="bta_det_desconectado">Slå på enheten först och håll den nära TV:n.</string>
+    <string name="bta_recusou">TV:n nekade. Använd Inställningar, Fjärrkontroller och tillbehör.</string>
+    <string name="bta_vazio">Inga hörlurar eller högtalare har parkopplats än</string>
+    <string name="bta_parear">Parkoppla en ny enhet</string>
+    <string name="bta_parear_det">Öppnar TV:ns sökning efter Bluetooth-enheter. Sätt hörlurarna eller högtalaren i parkopplingsläge först.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bta_titulo">हेडफ़ोन और स्पीकर</string>
+    <string name="bta_sub">एक क्लिक से कनेक्ट या डिसकनेक्ट करें। टीवी का रिमोट यहाँ नहीं दिखता।</string>
+    <string name="bta_sem_permissao">ब्लूटूथ की अनुमति चाहिए</string>
+    <string name="bta_permitir">अनुमति दें</string>
+    <string name="bta_sem_permissao_det">आपके हेडफ़ोन और स्पीकर दिखाने के लिए टीवी को आस-पास के डिवाइस की अनुमति चाहिए।</string>
+    <string name="bta_desligado">ब्लूटूथ बंद है</string>
+    <string name="bta_ligar">चालू करें</string>
+    <string name="bta_desligado_det">ब्लूटूथ चालू करने से पहले टीवी आपसे पूछेगा।</string>
+    <string name="bta_conectar">कनेक्ट करें</string>
+    <string name="bta_desconectar">डिसकनेक्ट करें</string>
+    <string name="bta_conectando">कनेक्ट हो रहा है…</string>
+    <string name="bta_desconectando">डिसकनेक्ट हो रहा है…</string>
+    <string name="bta_conectado">कनेक्ट है</string>
+    <string name="bta_nao_conectado">कनेक्ट नहीं है</string>
+    <string name="bta_falhou">कनेक्ट नहीं हुआ। डिवाइस चालू करें और उसे टीवी के पास रखें।</string>
+    <string name="bta_tipo_fone">हेडफ़ोन</string>
+    <string name="bta_tipo_caixa">स्पीकर</string>
+    <string name="bta_tipo_audio">ऑडियो डिवाइस</string>
+    <string name="bta_det_conectado">अब आवाज़ यहाँ से आ रही है। डिसकनेक्ट करने पर आवाज़ टीवी के अपने स्पीकर पर लौट आएगी।</string>
+    <string name="bta_det_desconectado">पहले डिवाइस चालू करें और उसे टीवी के पास रखें।</string>
+    <string name="bta_recusou">टीवी ने मना कर दिया। सेटिंग, रिमोट और एक्सेसरी में जाएँ।</string>
+    <string name="bta_vazio">अभी कोई हेडफ़ोन या स्पीकर जोड़ा नहीं गया है</string>
+    <string name="bta_parear">नया डिवाइस जोड़ें</string>
+    <string name="bta_parear_det">टीवी पर ब्लूटूथ डिवाइस की खोज खोलता है। पहले हेडफ़ोन या स्पीकर को पेयरिंग मोड में रखें।</string>
+</resources>

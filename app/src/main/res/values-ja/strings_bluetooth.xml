@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bta_titulo">ヘッドホンとスピーカー</string>
+    <string name="bta_sub">1回押すと接続または切断します。テレビのリモコンはここに表示されません。</string>
+    <string name="bta_sem_permissao">Bluetoothの許可が必要です</string>
+    <string name="bta_permitir">許可</string>
+    <string name="bta_sem_permissao_det">ヘッドホンとスピーカーを表示するには、付近のデバイスの許可が必要です。</string>
+    <string name="bta_desligado">Bluetoothがオフです</string>
+    <string name="bta_ligar">オンにする</string>
+    <string name="bta_desligado_det">Bluetoothをオンにする前に、テレビが確認します。</string>
+    <string name="bta_conectar">接続</string>
+    <string name="bta_desconectar">切断</string>
+    <string name="bta_conectando">接続中…</string>
+    <string name="bta_desconectando">切断中…</string>
+    <string name="bta_conectado">接続済み</string>
+    <string name="bta_nao_conectado">未接続</string>
+    <string name="bta_falhou">接続できませんでした。機器の電源を入れて、テレビの近くに置いてください。</string>
+    <string name="bta_tipo_fone">ヘッドホン</string>
+    <string name="bta_tipo_caixa">スピーカー</string>
+    <string name="bta_tipo_audio">オーディオ機器</string>
+    <string name="bta_det_conectado">今はこの機器から音が出ます。切断すると、テレビのスピーカーに戻ります。</string>
+    <string name="bta_det_desconectado">まず機器の電源を入れて、テレビの近くに置いてください。</string>
+    <string name="bta_recusou">テレビが拒否しました。設定の「リモコンとアクセサリ」を使ってください。</string>
+    <string name="bta_vazio">ペア設定済みのヘッドホンやスピーカーはありません</string>
+    <string name="bta_parear">新しい機器をペア設定</string>
+    <string name="bta_parear_det">テレビのBluetooth機器の検索を開きます。先にヘッドホンやスピーカーをペア設定モードにしてください。</string>
+</resources>
