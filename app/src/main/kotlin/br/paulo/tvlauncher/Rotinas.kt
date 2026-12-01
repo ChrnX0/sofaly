@@ -210,7 +210,7 @@ object Rotinas {
     @Suppress("DEPRECATION")
     private fun protetorNaTela(ctx: Context): Boolean = try {
         ctx.getSystemService(android.app.ActivityManager::class.java)?.getRunningServices(50)
-            ?.any { it.service.className == ProtetorTela::class.java.name } == true
+            ?.any { it.service.className == TvScreensaver.CLASS_NAME } == true
     } catch (e: Exception) { false }
 
     private fun acordar(ctx: Context, pacote: String?) {

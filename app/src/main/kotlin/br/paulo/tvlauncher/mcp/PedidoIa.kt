@@ -22,7 +22,7 @@ import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.PluginTilesTv
 import br.paulo.tvlauncher.PrevisaoActivity
-import br.paulo.tvlauncher.ProtetorTela
+import br.paulo.tvlauncher.TvScreensaver
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Timer
 import br.paulo.tvlauncher.alarm.Despertador
@@ -130,7 +130,7 @@ object PedidoIa {
                 p.situacao = Situacao.ESPERANDO
                 // Confirmações (09/11/2026): "Perguntar" mostra o OK no controle; "Bloqueado" recusa; "Permitir" (e "Liberar
                 // tudo", o padrão da Sala, que o dono escolheu em 06/11: "tire o ok") executa e a TV só avisa o que fez.
-                val modo = Confirmacoes.comProtetor(ConfirmacoesTv.modo(app, Confirmacoes.Acao.MCP_ACOES), ProtetorTela.aberto(), origem,
+                val modo = Confirmacoes.comProtetor(ConfirmacoesTv.modo(app, Confirmacoes.Acao.MCP_ACOES), TvScreensaver.isOpen(), origem,
                     plano.acoes.any { it is ComandosIa.Acao.AbrirApp || it is ComandosIa.Acao.AbrirTela })
                 if (modo == Confirmacoes.Modo.BLOQUEAR) {
                     falhar("bloqueado na TV (Configurações › Sistema › Avançado › Confirmações)")
@@ -180,7 +180,7 @@ object PedidoIa {
         try {
             // A pergunta precisa aparecer: atrás do protetor ninguém veria. Fechar o protetor aqui só mostra a pergunta;
             // nada roda sem o OK (e sem resposta em 3 min, vira notificação).
-            ProtetorTela.fecharSeAberto()
+            TvScreensaver.closeIfOpen()
             app.startActivity(Intent(app, ConfirmarIaActivity::class.java)
                 .putExtra(ConfirmarIaActivity.EXTRA_ID, p.id)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
@@ -239,7 +239,7 @@ object PedidoIa {
                 // Confere de novo: o app pode ter sido desinstalado entre a pergunta e o OK.
                 val pm = app.packageManager
                 val i = pm.getLeanbackLaunchIntentForPackage(a.pacote) ?: pm.getLaunchIntentForPackage(a.pacote) ?: return "o app não abre mais"
-                ProtetorTela.fecharSeAberto()   // senão o app abre por baixo do protetor
+                TvScreensaver.closeIfOpen()   // senão o app abre por baixo do protetor
                 app.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             }
             is ComandosIa.Acao.AbrirTela -> {
@@ -250,7 +250,7 @@ object PedidoIa {
                     "configuracoes" -> ConfigLauncherActivity::class.java
                     else -> MainActivity::class.java
                 }
-                ProtetorTela.fecharSeAberto()
+                TvScreensaver.closeIfOpen()
                 app.startActivity(Intent(app, classe).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             }
             is ComandosIa.Acao.Despertador -> {

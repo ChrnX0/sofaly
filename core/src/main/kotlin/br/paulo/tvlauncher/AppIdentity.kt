@@ -25,4 +25,10 @@ object AppIdentity {
 
     /** "PlayerActivity" -> "br.paulo.tvlauncher.PlayerActivity" (classe do código, não importa o pacote instalado). */
     fun className(curto: String): String = "$NAMESPACE.$curto"
+
+    /** A classe do Device Owner. NUNCA muda (CLAUDE.md): o AppIdentityAdminTest confere que é a AdminReceiver de verdade. */
+    const val ADMIN_CLASS = "$NAMESPACE.AdminReceiver"
+
+    /** O componente do Device Owner (o mesmo que ComponentName(ctx, AdminReceiver::class.java)), para quem não vê o :app. */
+    fun admin(ctx: android.content.Context): android.content.ComponentName = android.content.ComponentName(ctx.packageName, ADMIN_CLASS)
 }
