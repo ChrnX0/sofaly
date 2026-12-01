@@ -17,6 +17,12 @@ object JanelaNaFrente {
     @Volatile var classe: String? = null
         private set
 
+    /**
+     * O pacote do nosso protetor de tela quando ele está aberto, ou null (ProtetorTela.pacote(), no :app). O CoreHooks
+     * liga na partida do processo; sem ele (testes JVM) é como se o protetor estivesse fechado.
+     */
+    @Volatile var protetorPacote: () -> String? = { null }
+
     /** Chamado pelo serviço de acessibilidade a cada tela que abre. */
     fun apareceu(pacote: CharSequence?, classe: CharSequence? = null) {
         val p = pacote?.toString() ?: return
@@ -28,7 +34,7 @@ object JanelaNaFrente {
         // nossa (o despertador tocando), abrindo por cima dele ainda conta.
         val c = classe?.toString() ?: ""
         if (c.contains("ProtetorTela") || c.contains("Dream")) return
-        if (br.paulo.tvlauncher.ProtetorTela.aberto() && p == br.paulo.tvlauncher.ProtetorTela.pacote() &&
+        if (p == protetorPacote() &&
             !c.startsWith(br.paulo.tvlauncher.AppIdentity.NAMESPACE + ".")) return
         this.pacote = p
         this.classe = classe?.toString()
