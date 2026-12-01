@@ -8,4 +8,6 @@
     <string name="adg_pin">暂停拦截需要家长 PIN</string>
     <string name="adg_falhou">无法更改电视的 DNS</string>
     <string name="adg_volta_falhou">AdGuard 没有响应，拦截仍处于暂停状态。电视会自动重试。</string>
+    <string name="adg_tentando">拦截尚未恢复，电视会继续自动重试</string>
+    <string name="adg_sem_rede">现在没有网络，电视会自动重试。</string>
 </resources>

@@ -2305,6 +2305,7 @@ traduzirPainelCom({T:{
 "Salvar o controle dos pais":"자녀 보호 저장",
 "Desligar o AdGuard na TV (o DNS volta ao de antes)":"TV에서 AdGuard 끄기(DNS가 이전으로 돌아감)",
 "(nenhuma guardada)":"(저장된 키 없음)",
+"O bloqueio ainda não voltou: a TV segue tentando sozinha.":"차단이 아직 돌아오지 않았습니다. TV가 계속 다시 시도합니다.",
 "Sem chave.":"키가 없습니다.",
 "Chave guardada. Falta ligar a TV.":"키를 저장했습니다. 이제 TV를 연결하세요.",
 "Ligada: o DNS da TV passa pelo AdGuard.":"연결됨: TV의 DNS가 AdGuard를 거칩니다.",

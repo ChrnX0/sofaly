@@ -217,6 +217,10 @@ class DiagnosticoActivity : Activity() {
             ui.post {
                 if (isDestroyed || g != geracao) return@post
                 when {
+                    // Passou da hora e a pausa segue: a TV está tentando devolver o bloqueio (sem rede ou AdGuard fora).
+                    // "Pausado até" com um horário que já passou não dizia isso (revisão do #794).
+                    ate != null && ate <= System.currentTimeMillis() ->
+                        linha.montarLinha(getString(R.string.adg_tentando), getString(R.string.adg_retomar), 1, linha.hasFocus())
                     ate != null -> linha.montarLinha(getString(R.string.adg_pausado,
                         DateUtils.formatDateTime(this, ate, DateUtils.FORMAT_SHOW_TIME)), getString(R.string.adg_retomar), 1, linha.hasFocus())
                     ativo -> linha.montarLinha(getString(R.string.adg_pausar), getString(R.string.adg_pausar_det), -1, linha.hasFocus())
@@ -249,7 +253,8 @@ class DiagnosticoActivity : Activity() {
                 // OK manual que não trouxe o bloqueio de volta: diz na hora (o aviso automático só sai na 1ª falha). Pausa
                 // apagada sem AdGuard (conta desligada, DNS trocado à mão) não é falha: a escolha da pessoa fica.
                 val voltou = try { AdGuardTv.retomar(app) } catch (e: Exception) { false }
-                depois(voltou || AdGuardStore.pausaAte(app) == null, R.string.adg_volta_falhou)
+                depois(voltou || AdGuardStore.pausaAte(app) == null,
+                    if (AdGuardTv.ultimaFalhaFoiRede) R.string.adg_sem_rede else R.string.adg_volta_falhou)
                 return@rodar
             }
             val pin = AdGuardStore.familiaLigada(app) && PainelArmazem.temPin(app)

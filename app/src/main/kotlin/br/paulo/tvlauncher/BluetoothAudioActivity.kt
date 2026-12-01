@@ -76,7 +76,7 @@ class BluetoothAudioActivity : Activity() {
         if (BluetoothAudioTv.permitido(this)) return
         val explicacao = shouldShowRequestPermissionRationale(p)
         if (explicacao) lembrarQueNegou()
-        if (doBotao && !explicacao && prefs().getBoolean(JA_NEGOU, false)) {
+        if (doBotao && !explicacao && jaNegouNestaInstalacao()) {
             runCatching {
                 startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.fromParts("package", packageName, null)))
             }.onFailure { abrirConfig() }
@@ -86,7 +86,15 @@ class BluetoothAudioActivity : Activity() {
     }
 
     private fun prefs() = getSharedPreferences("extras", MODE_PRIVATE)
-    private fun lembrarQueNegou() { prefs().edit().putBoolean(JA_NEGOU, true).apply() }
+    /**
+     * Guarda QUANDO este app foi instalado, não um "sim": as prefs "extras" vão no backup completo e na migração de
+     * pacote, e numa TV restaurada a pessoa nunca negou nada a ESTA instalação (revisão do #794). Outra instalação =
+     * outro número = não vale.
+     */
+    private fun lembrarQueNegou() { prefs().edit().putLong(JA_NEGOU, instalado()).apply() }
+    private fun jaNegouNestaInstalacao(): Boolean =
+        runCatching { prefs().getLong(JA_NEGOU, 0L) }.getOrDefault(0L).let { it != 0L && it == instalado() }
+    private fun instalado(): Long = runCatching { packageManager.getPackageInfo(packageName, 0).firstInstallTime }.getOrDefault(-1L)
 
     @Deprecated("Activity simples, sem AndroidX")
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {

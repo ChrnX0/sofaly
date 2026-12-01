@@ -2305,6 +2305,7 @@ traduzirPainelCom({T:{
 "Salvar o controle dos pais":"حفظ الرقابة الأبوية",
 "Desligar o AdGuard na TV (o DNS volta ao de antes)":"إيقاف AdGuard على التلفاز (يعود DNS كما كان)",
 "(nenhuma guardada)":"(لا يوجد مفتاح محفوظ)",
+"O bloqueio ainda não voltou: a TV segue tentando sozinha.":"لم يعد الحظر بعد: يواصل التلفاز المحاولة تلقائيًا.",
 "Sem chave.":"لا يوجد مفتاح.",
 "Chave guardada. Falta ligar a TV.":"تم حفظ المفتاح. بقي ربط التلفاز.",
 "Ligada: o DNS da TV passa pelo AdGuard.":"متصل: DNS التلفاز يمر عبر AdGuard.",

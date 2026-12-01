@@ -2305,6 +2305,7 @@ traduzirPainelCom({T:{
 "Salvar o controle dos pais":"Uložit rodičovskou kontrolu",
 "Desligar o AdGuard na TV (o DNS volta ao de antes)":"Vypnout AdGuard v televizi (DNS se vrátí na původní)",
 "(nenhuma guardada)":"(žádný uložený)",
+"O bloqueio ainda não voltou: a TV segue tentando sozinha.":"Blokování se ještě nevrátilo: televize to dál zkouší sama.",
 "Sem chave.":"Žádný klíč.",
 "Chave guardada. Falta ligar a TV.":"Klíč uložen. Zbývá připojit televizi.",
 "Ligada: o DNS da TV passa pelo AdGuard.":"Připojeno: DNS televize jde přes AdGuard.",
