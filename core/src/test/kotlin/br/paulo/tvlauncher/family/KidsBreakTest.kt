@@ -202,13 +202,117 @@ class KidsBreakTest {
         assertFalse(KidsBreak.conta(null, null, nossos, isentos, emptySet()))
     }
 
-    @Test fun reinicioZeraOUsoMasNaoOMeioDoDescanso() {
+    @Test fun reinicioLongoZeraOUsoCurtoNao() {
         assertTrue(KidsBreak.reiniciou(marca = 5_000_000L, agora = 30_000L))
         assertFalse(KidsBreak.reiniciou(marca = 0L, agora = 30_000L))
         assertFalse(KidsBreak.reiniciou(marca = 30_000L, agora = 90_000L))
         val usando = KidsBreak.Estado(KidsBreak.Fase.AVISADO, usoMs = 28 * 60_000L)
-        assertEquals(KidsBreak.INICIO, KidsBreak.depoisDeReiniciar(usando))
+        // Desligada a noite toda (8 h): o uso zera.
+        assertEquals(KidsBreak.INICIO, KidsBreak.depoisDeReiniciar(usando, 8 * 3_600_000L, 10))
+        // O "Reiniciar" das Configurações (1 min) não dá mais 30 min: o uso continua (revisão do #801).
+        val curto = KidsBreak.depoisDeReiniciar(usando, 60_000L, 10)
+        assertEquals(28 * 60_000L, curto.usoMs)
+        assertEquals(KidsBreak.Fase.AVISADO, curto.fase)
+        // Desligada exatamente Y: zera.
+        assertEquals(KidsBreak.INICIO, KidsBreak.depoisDeReiniciar(usando, 10 * 60_000L, 10))
+        // Hora inválida (0): o uso continua.
+        assertEquals(28 * 60_000L, KidsBreak.depoisDeReiniciar(usando, 0L, 10).usoMs)
+    }
+
+    @Test fun reinicioNoDescansoDescontaMasNaoEncerraAntes() {
         val descansando = KidsBreak.Estado(KidsBreak.Fase.DESCANSANDO, descansoMs = 4 * 60_000L)
-        assertEquals(descansando, KidsBreak.depoisDeReiniciar(descansando))
+        assertEquals(KidsBreak.Estado(KidsBreak.Fase.DESCANSANDO, descansoMs = 3 * 60_000L),
+            KidsBreak.depoisDeReiniciar(descansando, 60_000L, 10))
+        assertEquals(KidsBreak.INICIO, KidsBreak.depoisDeReiniciar(descansando, 5 * 60_000L, 10))
+        assertEquals(descansando, KidsBreak.depoisDeReiniciar(descansando, 0L, 10))
+    }
+
+    @Test fun desligadaPelaHoraDoSistema() {
+        assertEquals(0L, KidsBreak.desligadaMs(0L, 1_000_000L))                       // sem marca
+        assertEquals(0L, KidsBreak.desligadaMs(2_000_000L, 1_000_000L))               // relógio para trás (antes do NTP)
+        assertEquals(60_000L, KidsBreak.desligadaMs(1_000_000L, 1_060_000L))
+        assertEquals(0L, KidsBreak.desligadaMs(1_000_000L, 1_000_000L + 31L * 24 * 3_600_000L))   // mais de 30 dias
+    }
+
+    @Test fun maiorTrechoApagadoSeguido() {
+        val h = 3_600_000L
+        // Tique às 22h com a tela acesa; apagou às 23h, acendeu às 7h: 8 h seguidas.
+        assertEquals(8 * h, KidsBreak.maiorApagadaMs(listOf(23 * h to false, 31 * h to true), 22 * h, 32 * h, false))
+        // Apagada no último tique e nenhum evento até agora: tudo apagado.
+        assertEquals(10 * h, KidsBreak.maiorApagadaMs(emptyList(), 22 * h, 32 * h, true))
+        // Acesa e nenhum evento: nada apagado (o processo parou com a TV ligada).
+        assertEquals(0L, KidsBreak.maiorApagadaMs(emptyList(), 22 * h, 32 * h, false))
+        // Dois trechos de 5 min não somam: vale o maior seguido.
+        val m = 60_000L
+        assertEquals(5 * m, KidsBreak.maiorApagadaMs(listOf(10 * m to false, 15 * m to true, 20 * m to false, 25 * m to true), 0L, 30 * m, false))
+        // Eventos fora da janela não contam; fora de ordem são ordenados.
+        assertEquals(8 * h, KidsBreak.maiorApagadaMs(listOf(31 * h to true, 23 * h to false, 5 * h to false), 22 * h, 32 * h, false))
+        assertEquals(0L, KidsBreak.maiorApagadaMs(emptyList(), 10L, 5L, true))
+    }
+
+    @Test fun processoNovoDepoisDaNoiteZeraDoDiaNao() {
+        val usando = KidsBreak.Estado(KidsBreak.Fase.USANDO, usoMs = 25 * 60_000L, paradoMs = 30_000L)
+        assertEquals(KidsBreak.INICIO, KidsBreak.depoisDeParar(usando, 8 * 3_600_000L, 10))
+        assertEquals(usando.copy(paradoMs = 0L), KidsBreak.depoisDeParar(usando, 2 * 60_000L, 10))
+        val descansando = KidsBreak.Estado(KidsBreak.Fase.DESCANSANDO, descansoMs = 4 * 60_000L)
+        assertEquals(descansando, KidsBreak.depoisDeParar(descansando, 8 * 3_600_000L, 10))
+    }
+
+    @Test fun telaDoGoogleQueNaoConta() {
+        val g = KidsBreak.LAUNCHER_GOOGLE
+        // A HOME do Google: o fechar da pausa a abre; contar fazia o laço de HOME.
+        assertFalse(KidsBreak.conta(g, "$g.home.HomeActivity", nossos, isentos, emptySet()))
+        assertFalse(KidsBreak.conta(g, "$g.dashboard.DashboardHandler", nossos, isentos, emptySet()))
+        assertFalse(KidsBreak.conta(g, "$g.profile.chooser.ProfileChooserActivity", nossos, isentos, emptySet()))
+        assertFalse(KidsBreak.conta(g, "$g.gemini.chat.ChatActivity", nossos, isentos, emptySet()))
+        assertFalse(KidsBreak.conta(g, null, nossos, isentos, emptySet()))
+        assertTrue(KidsBreak.conta(g, "$g.details.DetailsActivity", nossos, isentos, emptySet()))
+    }
+
+    @Test fun sobrepostosNaoMudamAFrente() {
+        assertFalse(KidsBreak.mudaAFrente("tv.sofaly.launcher", "android.app.Dialog", nossos))
+        assertFalse(KidsBreak.mudaAFrente("tv.sofaly.launcher", "android.widget.FrameLayout", nossos))
+        assertFalse(KidsBreak.mudaAFrente("tv.sofaly.launcher", null, nossos))
+        assertTrue(KidsBreak.mudaAFrente("tv.sofaly.launcher", "br.paulo.tvlauncher.PlayerActivity", nossos))
+        assertTrue(KidsBreak.mudaAFrente("tv.sofaly.launcher", "br.paulo.tvlauncher.MainActivity", nossos))
+        assertFalse(KidsBreak.mudaAFrente("com.google.android.tvkeyboard", "x", nossos))
+        assertFalse(KidsBreak.mudaAFrente("com.google.android.katniss", "x", nossos))
+        assertFalse(KidsBreak.mudaAFrente("android", null, nossos))
+        assertFalse(KidsBreak.mudaAFrente("com.outro.teclado", "x", nossos, setOf("com.outro.teclado")))
+        assertTrue(KidsBreak.mudaAFrente("com.google.android.youtube.tv", null, nossos))
+        assertTrue(KidsBreak.mudaAFrente(KidsBreak.LAUNCHER_GOOGLE, "x.home.HomeActivity", nossos))
+        assertFalse(KidsBreak.mudaAFrente(null, null, nossos))
+    }
+
+    @Test fun paineisPorCimaNaoMudamAFrente() {
+        assertFalse(KidsBreak.mudaAFrente("tv.sofaly.launcher", "br.paulo.tvlauncher.PainelRapidoActivity", nossos))
+        assertFalse(KidsBreak.mudaAFrente("tv.sofaly.launcher", "br.paulo.tvlauncher.TimerActivity", nossos))
+        assertFalse(KidsBreak.mudaAFrente("com.android.tv.settings", "x.MainSettings", nossos))
+        assertFalse(KidsBreak.mudaAFrente(KidsBreak.LAUNCHER_GOOGLE, "x.dashboard.DashboardHandler", nossos))
+        assertTrue(KidsBreak.mudaAFrente(KidsBreak.LAUNCHER_GOOGLE, "x.details.DetailsActivity", nossos))
+    }
+
+    @Test fun processoNovoNaoPerdeODescansoQueJaContava() {
+        val m = 60_000L
+        // 8 min apagada antes de o processo parar; parado 1 min, ainda apagada: 9 min seguidos e aberto.
+        assertEquals(9 * m to 9 * m, KidsBreak.trechosApagados(emptyList(), 0L, m, true, 8 * m))
+        val e = KidsBreak.Estado(usoMs = 20 * m, paradoMs = 8 * m)
+        assertEquals(e.copy(paradoMs = 9 * m), KidsBreak.depoisDeParar(e, 9 * m, 10, 9 * m))
+        // O que já vinha apagado não soma se a tela estava acesa no último tique.
+        assertEquals(0L to 0L, KidsBreak.trechosApagados(emptyList(), 0L, m, false, 8 * m))
+        // Apagada 8 min antes, acendeu depois de 3 min: o trecho fechou em 11 min (>= Y=10: zera), nada aberto agora.
+        val (maior, aberto) = KidsBreak.trechosApagados(listOf(3 * m to true), 0L, 5 * m, true, 8 * m)
+        assertEquals(11 * m, maior); assertEquals(0L, aberto)
+        assertEquals(KidsBreak.INICIO, KidsBreak.depoisDeParar(e, maior, 10, aberto))
+    }
+
+    @Test fun gravaHoraETelaETextoAntigoAindaLe() {
+        val e = KidsBreak.Estado(KidsBreak.Fase.USANDO, usoMs = 5L)
+        val t = KidsBreak.escrever(e, 123L, 456L, apagada = true)
+        assertEquals(e to 123L, KidsBreak.ler(t))
+        assertEquals(456L to true, KidsBreak.lerTique(t))
+        assertEquals(0L to false, KidsBreak.lerTique("USANDO;5;0;0;123"))
+        assertEquals(0L to false, KidsBreak.lerTique(null))
+        assertEquals(0L to false, KidsBreak.lerTique("lixo"))
     }
 }
