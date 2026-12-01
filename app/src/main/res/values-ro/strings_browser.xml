@@ -9,4 +9,7 @@
     <string name="browser_video_title">Videoclip de la %1$s</string>
     <string name="browser_tool_title">Browser</string>
     <string name="browser_tool_sub">Pagini web și videoclipuri pe ecranul mare</string>
+    <string name="browser_favs">Favorite</string>
+    <string name="browser_fav_save">Salvează această pagină</string>
+    <string name="browser_fav_remove">Elimină</string>
 </resources>

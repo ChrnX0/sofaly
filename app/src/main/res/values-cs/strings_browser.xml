@@ -9,4 +9,7 @@
     <string name="browser_video_title">Video z webu %1$s</string>
     <string name="browser_tool_title">Prohlížeč</string>
     <string name="browser_tool_sub">Weby a videa na velké obrazovce</string>
+    <string name="browser_favs">Oblíbené</string>
+    <string name="browser_fav_save">Uložit tuto stránku</string>
+    <string name="browser_fav_remove">Odebrat</string>
 </resources>

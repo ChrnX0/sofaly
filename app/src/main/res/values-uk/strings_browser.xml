@@ -9,4 +9,7 @@
     <string name="browser_video_title">Відео з %1$s</string>
     <string name="browser_tool_title">Браузер</string>
     <string name="browser_tool_sub">Сайти та відео на великому екрані</string>
+    <string name="browser_favs">Обране</string>
+    <string name="browser_fav_save">Зберегти цю сторінку</string>
+    <string name="browser_fav_remove">Видалити</string>
 </resources>

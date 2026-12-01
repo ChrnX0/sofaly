@@ -9,4 +9,7 @@
     <string name="browser_video_title">来自 %1$s 的视频</string>
     <string name="browser_tool_title">浏览器</string>
     <string name="browser_tool_sub">在大屏幕上浏览网页和视频</string>
+    <string name="browser_favs">收藏夹</string>
+    <string name="browser_fav_save">保存此页面</string>
+    <string name="browser_fav_remove">移除</string>
 </resources>

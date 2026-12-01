@@ -9,4 +9,7 @@
     <string name="browser_video_title">Videó innen: %1$s</string>
     <string name="browser_tool_title">Böngésző</string>
     <string name="browser_tool_sub">Weboldalak és videók a nagy képernyőn</string>
+    <string name="browser_favs">Kedvencek</string>
+    <string name="browser_fav_save">Oldal mentése</string>
+    <string name="browser_fav_remove">Eltávolítás</string>
 </resources>

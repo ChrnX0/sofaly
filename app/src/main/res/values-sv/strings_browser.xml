@@ -9,4 +9,7 @@
     <string name="browser_video_title">Video från %1$s</string>
     <string name="browser_tool_title">Webbläsare</string>
     <string name="browser_tool_sub">Webbsidor och videor på stora skärmen</string>
+    <string name="browser_favs">Favoriter</string>
+    <string name="browser_fav_save">Spara den här sidan</string>
+    <string name="browser_fav_remove">Ta bort</string>
 </resources>

@@ -23,7 +23,9 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.browser.CursorView
 import br.paulo.tvlauncher.resources.R
+import br.paulo.tvlauncher.web.BrowserFavorites
 import br.paulo.tvlauncher.web.BrowserRules
+import br.paulo.tvlauncher.family.Perfil
 import br.paulo.tvlauncher.web.VideoSniffer
 import java.util.concurrent.CopyOnWriteArrayList
 
@@ -90,6 +92,8 @@ class BrowserActivity : Activity() {
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_address), false).apply { setOnClickListener { pedirEndereco() } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_home), false).apply { setOnClickListener { web.loadUrl(BrowserRules.HOME) } },
+                LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
+            addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_favs), false).apply { setOnClickListener { abrirFavoritos() } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
             addView(titulo, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(Estilo.E3); marginEnd = dp(Estilo.E2) })
             addView(botaoVideo, LinearLayout.LayoutParams(-2, -2))
@@ -187,6 +191,54 @@ class BrowserActivity : Activity() {
             .setPositiveButton(android.R.string.ok) { _, _ -> BrowserRules.toUrl(campo.text.toString())?.let { web.loadUrl(it) } }
             .setNegativeButton(android.R.string.cancel, null).create()
         CampoTv.enterConfirma(campo, d)
+        d.show()
+    }
+
+    // ---------------------------------------------------------------- favoritos
+
+    // De cada perfil (Perfil.chaveDados: "" = compartilhado), como os favoritos de TV e filmes.
+    private fun prefsFav() = getSharedPreferences("browser_favs", MODE_PRIVATE)
+    private fun chaveFav() = "favs:" + Perfil.chaveDados(this)
+    private fun favoritos(): List<BrowserFavorites.Fav> = BrowserFavorites.parse(prefsFav().getString(chaveFav(), ""))
+    private fun guardarFavoritos(l: List<BrowserFavorites.Fav>) { prefsFav().edit().putString(chaveFav(), BrowserFavorites.toJson(l)).apply() }
+
+    private fun abrirFavoritos() {
+        val atual = web.url?.takeIf { BrowserRules.allowed(it) }
+        val coluna = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPaddingRelative(Estilo.dp(this@BrowserActivity, 20), Estilo.dp(this@BrowserActivity, 8), Estilo.dp(this@BrowserActivity, 20), 0)
+        }
+        var janela: CaixaTv.Janela? = null
+        fun montar() {
+            coluna.removeAllViews()
+            val lista = favoritos()
+            if (atual != null) {
+                val ja = BrowserFavorites.has(lista, atual)
+                coluna.addView(Estilo.botao(this, getString(if (ja) R.string.browser_fav_remove else R.string.browser_fav_save)).apply {
+                    setOnClickListener {
+                        guardarFavoritos(if (ja) BrowserFavorites.remove(lista, atual) else BrowserFavorites.add(lista, atual, web.title.orEmpty()))
+                        montar()
+                    }
+                }, LinearLayout.LayoutParams(-1, -2))
+            }
+            lista.forEach { f ->
+                val linha = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+                linha.addView(Estilo.botao(this, f.title, false).apply {
+                    maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END; gravity = Gravity.START or Gravity.CENTER_VERTICAL
+                    setOnClickListener { janela?.dismiss(); web.loadUrl(f.url) }
+                }, LinearLayout.LayoutParams(0, -2, 1f))
+                linha.addView(Estilo.botao(this, "✕", false).apply {
+                    contentDescription = getString(R.string.browser_fav_remove)
+                    setOnClickListener { guardarFavoritos(BrowserFavorites.remove(favoritos(), f.url)); montar() }
+                }, LinearLayout.LayoutParams(-2, -2).apply { marginStart = Estilo.dp(this@BrowserActivity, Estilo.E2) })
+                coluna.addView(linha, LinearLayout.LayoutParams(-1, -2).apply { topMargin = Estilo.dp(this@BrowserActivity, Estilo.E1) })
+            }
+        }
+        montar()
+        val rolagem = android.widget.ScrollView(this).apply { addView(coluna) }
+        val d = CaixaTv(this).setTitle(getString(R.string.browser_favs)).setView(rolagem)
+            .setNegativeButton(android.R.string.cancel, null).create()
+        janela = d
         d.show()
     }
 

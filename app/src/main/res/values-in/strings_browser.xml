@@ -9,4 +9,7 @@
     <string name="browser_video_title">Video dari %1$s</string>
     <string name="browser_tool_title">Peramban</string>
     <string name="browser_tool_sub">Laman web dan video di layar besar</string>
+    <string name="browser_favs">Favorit</string>
+    <string name="browser_fav_save">Simpan halaman ini</string>
+    <string name="browser_fav_remove">Hapus</string>
 </resources>
