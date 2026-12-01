@@ -7,7 +7,7 @@
      (verde-água, violeta, azul): padrão único da TV, 27/11/2026.
    - Só três raios: 8, 16 e pílula. Rótulo de seção em CAIXA ALTA espaçada. Manrope no texto e Nunito nos títulos, como o site (19/11/2026). Seis tamanhos: 34 / 26 / 20 / 17 / 15 / 13 px.
    - Linha de ajuste = ícone redondo + nome + valor ou interruptor. Ícones de linha em SVG (index.html, <symbol>).
-   - Tema claro ou escuro conforme o celular/computador (prefers-color-scheme). Toda cor mora num token abaixo.
+   - Sempre escuro (grafite com véu sobre a arte), qualquer que seja o modo do navegador: Paulo, 01/12/2026 (o claro lia mal o texto cinza sobre a foto). Toda cor mora num token abaixo.
    Nenhuma classe antiga foi renomeada: o JS (app.js, ui.js, extras.js...) monta as listas com estes nomes. */
 
 @font-face { font-family: "Manrope"; font-weight: 400 500; font-display: swap; src: url("manrope-400.woff2") format("woff2"); }
@@ -118,58 +118,6 @@
   color-scheme: dark;
 }
 /* Tema claro: fundo creme, cartão branco, vermelho-laranja escuro (contraste 4.5:1 ou mais em todo texto). */
-@media (prefers-color-scheme: light) {
-  :root {
-    --fundo: var(--t-paper);
-    --arte-veu: 255,248,240;
-    --superficie: #ffffff;
-    --superficie2: rgba(20, 20, 19, .06);
-    --superficie-hover: rgba(20, 20, 19, .10);
-    --superficie3: #ffffff;
-    --flutuante: #ffffff;
-    --afundado: rgba(20, 20, 19, .04);
-    --campo: rgba(20, 20, 19, .06);
-    --campo-foco: #ffffff;
-    --borda: rgba(20, 20, 19, .08);
-    --borda-forte: rgba(20, 20, 19, .20);
-    --texto: var(--t-night);
-    --texto-fraco: #4d4c48;
-    --texto-apagado: #64635e;
-    --acento: var(--t-orange-on-light);
-    --acento-texto: #ffffff;
-    --acento-hover: #a83200;
-    --acento-fundo: rgba(206, 61, 0, .10);
-    --foco: var(--t-night);                               /* no claro o "selecionado" é a pílula Noite com letra clara */
-    --foco-texto: var(--t-cream);
-    --foco-hover: #2a2a27;
-    --selecao: var(--t-night);
-    --selecao-texto: var(--t-cream);
-    --perigo: #b3261e;
-    --perigo-fundo: rgba(179, 38, 30, .08);
-    --perigo-borda: rgba(179, 38, 30, .4);
-    --ok: var(--acento);
-    --ok-fundo: var(--acento-fundo);
-    --atencao: #8a5a00;
-    --atencao-fundo: rgba(138, 90, 0, .10);
-    --alerta: #8a5a00;
-    --alerta-fundo: rgba(138, 90, 0, .1);
-    /* Auditoria 27/11/2026: esta linha se chamava --selecao e passava por cima da de cima, deixando o botão principal
-       e a aba escolhida com letra creme em laranja-claro (quase ilegível no tema claro). Agora só pinta o texto marcado. */
-    --trecho: rgba(206, 61, 0, .22);
-    --area-assistir: var(--texto);
-    --area-apps: var(--texto);
-    --area-conectado: var(--texto);
-    --area-casa: var(--texto);
-    --vidro-topo: rgba(255, 248, 240, .82);
-    --vidro-barra: rgba(255, 255, 255, .94);
-    --veu: rgba(20, 20, 19, .45);
-    --brilho: rgba(255, 106, 43, .14);
-    --brilho2: transparent;
-    --sombra: 0 16px 40px rgba(20, 20, 19, .16);
-    --sombra-leve: 0 1px 2px rgba(20, 20, 19, .05);
-    color-scheme: light;
-  }
-}
 
 * { box-sizing: border-box; }
 /* O atributo "hidden" tem a mesma especificidade de uma classe; sem o !important, uma classe que define
@@ -1111,12 +1059,6 @@ input[type=time]:focus-within, input[type=date]:focus-within { border-color: var
     --acento: var(--t-orange-high);
   }
 }
-@media (prefers-color-scheme: light) {
-  :root[data-contraste="alto"] { --borda: rgba(20, 20, 19, .6); --borda-forte: var(--t-night); --acento: #8a2900; }
-}
-@media (prefers-color-scheme: light) and (prefers-contrast: more) {
-  :root { --borda: rgba(20, 20, 19, .6); --borda-forte: var(--t-night); --acento: #8a2900; }
-}
 
 /* Ideia 11: abas embaixo do controle, no desenho das pílulas da barra de baixo (selecionado = pílula do foco). */
 .abas-controle { display: flex; gap: 8px; margin: 16px 0 8px; overflow-x: auto; scrollbar-width: none; }
@@ -1490,17 +1432,9 @@ html[data-look="tiles"] .linha-hub .ic:has(svg.i) { background: var(--cor-azulej
 html[data-look="tiles"] .linha-hub .ic svg.i { color: var(--t-night); }
 html[data-look="tiles"] .aba:not(.ativa) .ic:has(svg.i) { background: var(--cor-azulejo, var(--superficie2)) !important; }
 html[data-look="tiles"] .aba:not(.ativa) .ic svg.i { color: var(--t-night); }
-@media not (prefers-color-scheme: light) {
-  /* grafite com um toque quente, nunca marrom (Paulo, 27/11/2026: fundos marrons viraram grafite) */
-  html[data-look="cozy"] { --superficie: #292826; --superficie2: #33322f; --superficie-hover: #3a3936; }
-  html[data-look="tiles"] { --superficie: #282826; --superficie2: #323230; }
-  html[data-look="glass"] .cartao, html[data-look="glass_color"] .cartao { background: rgba(40, 40, 38, .55); border-color: rgba(255, 255, 255, .10);
-    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
-}
-@media (prefers-color-scheme: light) {
-  html[data-look="cozy"] .aba .ic svg.i, html[data-look="cozy"] .linha-hub .ic svg.i,
-  html[data-look="cozy"] .rapido button svg.i, html[data-look="cozy"] h2 svg.i,
-  html[data-look="glass_color"] .aba .ic svg.i, html[data-look="glass_color"] .linha-hub .ic svg.i, html[data-look="glass_color"] h2 svg.i {
-    color: color-mix(in srgb, var(--cor-icone, currentColor) 65%, #000); }
-}
+/* grafite com um toque quente, nunca marrom (Paulo, 27/11/2026: fundos marrons viraram grafite) */
+html[data-look="cozy"] { --superficie: #292826; --superficie2: #33322f; --superficie-hover: #3a3936; }
+html[data-look="tiles"] { --superficie: #282826; --superficie2: #323230; }
+html[data-look="glass"] .cartao, html[data-look="glass_color"] .cartao { background: rgba(40, 40, 38, .55); border-color: rgba(255, 255, 255, .10);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
 html[data-contraste="alto"] svg.i { color: currentColor !important; }
