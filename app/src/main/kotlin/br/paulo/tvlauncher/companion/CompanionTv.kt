@@ -68,10 +68,6 @@ object CompanionTv {
         sofy(ctx, CompanionRules.pictureKind(part), r.verdict != PictureMath.Verdict.UNSURE, CompanionRules.eventDetail(r))
     }
 
-    /** As TVs já vistas por esta caixa e se cada uma tem medida. Serve à Sofy para notar "TV nova". */
-    fun knownDisplays(ctx: Context): Set<String> =
-        prefs(ctx).all.keys.filter { it.startsWith("picture.") }.map { it.removePrefix("picture.") }.toSet()
-
     // ------------------------------------------------------------------ a tela de padrões, comandada pelo celular
 
     /** O padrão que a TV deve mostrar agora, ou null = a tela de padrões normal (◀ ▶ no controle). */

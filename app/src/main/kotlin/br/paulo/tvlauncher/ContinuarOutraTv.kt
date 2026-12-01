@@ -110,6 +110,7 @@ object ContinuarOutraTv {
     /** O pedido vale 30 min (depois disso o cartão não abre mais). */
     fun pendente(): JuntoRegras.Continuar? = pendente?.takeIf { System.currentTimeMillis() - it.second < 30 * 60_000L }?.first
     fun esquecer() { pendente = null }
+    @androidx.annotation.VisibleForTesting
     internal fun paraTeste(c: JuntoRegras.Continuar?) { pendente = c?.let { it to System.currentTimeMillis() } }
 }
 

@@ -55,8 +55,6 @@ object Podcasts {
             .put("verificado_em", a.verificadoEm).put("desde", a.desde)) }
     }).toString()
 
-    fun assinaturasDeJson(t: String?): List<Assinatura> = assinaturasDeJsonOuNull(t) ?: emptyList()
-
     /** Null = texto que não abre (arquivo estragado); vazio = sem assinaturas. */
     fun assinaturasDeJsonOuNull(t: String?): List<Assinatura>? = runCatching {
         val a = JSONObject(t ?: return emptyList()).optJSONArray("assinaturas") ?: return emptyList()

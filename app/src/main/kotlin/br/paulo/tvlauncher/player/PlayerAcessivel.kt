@@ -58,6 +58,7 @@ object PlayerAcessivel {
     val LIMITE_DB = -1f
 
     /** Nível de saída de um sinal em [entradaDb] dBFS depois do compressor (sem joelho): a regra que o efeito segue. */
+    @androidx.annotation.VisibleForTesting
     fun saidaComprimida(entradaDb: Float, c: Compressor = COMPRESSOR): Float {
         val comprimido = if (entradaDb <= c.limiarDb) entradaDb else c.limiarDb + (entradaDb - c.limiarDb) / c.razao
         return minOf(comprimido + c.ganhoDepoisDb, LIMITE_DB)

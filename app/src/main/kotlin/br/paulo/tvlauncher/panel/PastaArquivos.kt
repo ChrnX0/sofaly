@@ -81,8 +81,6 @@ object Pastas {
     /** Os tipos de conta que são pastas de arquivos (as outras são servidores de mídia ou links). */
     val TIPOS = setOf(ContaMidia.SMB, ContaMidia.FTP, ContaMidia.FTPS, ContaMidia.SFTP, ContaMidia.NFS, ContaMidia.ONEDRIVE, ContaMidia.DROPBOX, ContaMidia.BOX, ContaMidia.GDRIVE)
 
-    fun ehPasta(c: ContaMidia) = c.tipo in TIPOS
-
     /**
      * As que a gravação usa. NFS fica de fora por enquanto (o nosso cliente NFS só lê). As nuvens também: gravar ao vivo
      * nelas depende da internet de envio da casa; a gravação vai para o pendrive/rede e é COPIADA para a nuvem depois.

@@ -1,4 +1,4 @@
-package br.paulo.tvlauncher.mcp
+package br.paulo.tvlauncher.player
 
 import android.content.Context
 import android.os.Build
@@ -13,7 +13,7 @@ import br.paulo.tvlauncher.Prefs
  * pulo (defeito do decodificador do aparelho), e tentar de novo a cada versão do launcher seria uma travada de 8 s por
  * versão. Só uma atualização do sistema (que pode trazer o decodificador consertado) dá nova chance.
  */
-object Tunel {
+object TunneledPlayback {
     private const val PREFS = Prefs.PLAYER
     private const val CHAVE = "tunel_falhou_sistema"
 

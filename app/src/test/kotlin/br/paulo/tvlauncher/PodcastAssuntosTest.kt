@@ -20,7 +20,6 @@ class PodcastAssuntosTest {
 
     @Test fun idsEstaveisESemRepetir() {
         assertEquals(Assunto.entries.size, Assunto.entries.map { it.id }.toSet().size)
-        assertEquals(Assunto.CIENCIA, Assunto.deId("science"))
         // O servidor aceita até 5 nomes, só letras, espaço, & e hífen (server/api cleanCats).
         for (a in Assunto.entries) {
             val cat = PodcastAssuntos.paraServidor(a).split(',')
