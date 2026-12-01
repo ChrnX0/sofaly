@@ -67,9 +67,9 @@ object PlayerCarga {
      * canal ter os termos conferidos.
      */
     fun canais(ctx: Context, forcar: Boolean = false): List<Canal> =
-        comCatalogo(PlayerDados.juntar(PlayerArmazem.fontes(ctx).map { it to canaisDaFonte(ctx, it, forcar) }))
+        comCatalogo(ctx, PlayerDados.juntar(PlayerArmazem.fontes(ctx).map { it to canaisDaFonte(ctx, it, forcar) }))
 
-    private fun comCatalogo(doUsuario: List<Canal>): List<Canal> = CanalOficiais.juntar(doUsuario, CanalOficiais.DE_FABRICA)
+    private fun comCatalogo(ctx: Context, doUsuario: List<Canal>): List<Canal> = CanalOficiais.juntar(doUsuario, CatalogoOficialConfig.lista(ctx))
 
     /**
      * Canais para a voz e o Claude ("coloca na Globo", CanalTv): só o cache, MESMO vencido. NUNCA baixa: baixar uma lista
@@ -77,7 +77,7 @@ object PlayerCarga {
      * a TV ao vivo uma vez", e o player grava o cache quando abre). Ids e números iguais aos do player (mesmo juntar).
      */
     fun canaisDoCache(ctx: Context): List<Canal> =
-        comCatalogo(PlayerDados.juntar(PlayerArmazem.fontes(ctx).map { f ->
+        comCatalogo(ctx, PlayerDados.juntar(PlayerArmazem.fontes(ctx).map { f ->
             val cache = arquivoCanais(ctx, f.id)
             f to (if (cache.exists()) runCatching { PlayerDados.canaisDeJson(cache.readText(), f) }.getOrDefault(emptyList()) else emptyList())
         }))
