@@ -166,14 +166,28 @@ object KidsBreak {
      * - Hora certa: o tempo desligada ([desligadaMs] de [paredeAntes] até a hora do boot, [bootParede]) é descanso.
      */
     fun aoReiniciar(e: Estado, reiniciouAgora: Boolean, pendente: Boolean, paredeAntes: Long, bootParede: Long,
-                    automatica: Boolean, valido: Boolean, descansoMin: Int, desdeBootMs: Long = 0L): Pair<Estado, Boolean> = when {
+                    automatica: Boolean, valido: Boolean, descansoMin: Int, desdeBootMs: Long = 0L,
+                    usoPendenteMs: Long = 0L): Pair<Estado, Boolean> = when {
         !reiniciouAgora && !pendente -> e to false
-        !automatica -> depoisDeReiniciar(e, 0L, descansoMin) to false
-        reiniciouAgora && pendente -> depoisDeReiniciar(e, 0L, descansoMin) to false
-        !valido && desdeBootMs >= ESPERA_HORA_MAX_MS -> depoisDeReiniciar(e, 0L, descansoMin) to false
+        !automatica -> somarPendente(depoisDeReiniciar(e, 0L, descansoMin), usoPendenteMs) to false
+        reiniciouAgora && pendente -> somarPendente(depoisDeReiniciar(e, 0L, descansoMin), usoPendenteMs) to false
+        !valido && desdeBootMs >= ESPERA_HORA_MAX_MS ->
+            somarPendente(depoisDeReiniciar(e, 0L, descansoMin), usoPendenteMs) to false
         !valido -> e to true
-        else -> depoisDeReiniciar(e, desligadaMs(paredeAntes, bootParede), descansoMin) to false
+        else -> somarPendente(depoisDeReiniciar(e, desligadaMs(paredeAntes, bootParede), descansoMin), usoPendenteMs) to false
     }
+
+    /**
+     * O uso visto enquanto o reinício esperava a hora certa (revisão do #812): sem isto, reiniciar de novo a cada espera
+     * de 10 min apagava esses minutos e a pausa nunca chegava. Ele vem DEPOIS do tempo desligada: soma ao que sobrou da
+     * conta (zerada, se a TV descansou Y min desligada) e corta o "parado seguido".
+     */
+    fun somarPendente(e: Estado, usoPendenteMs: Long): Estado =
+        if (usoPendenteMs <= 0L || descansando(e)) e else e.copy(usoMs = e.usoMs + usoPendenteMs, paradoMs = 0L)
+
+    /** Soma um passo ao uso pendente quando há uso de verdade (um sono profundo não conta, como no [tique]). */
+    fun somarUsoPendente(atual: Long, passoMs: Long, usando: Boolean): Long =
+        if (usando && passoMs in 1L..MAX_PASSO_MS) atual.coerceAtLeast(0L) + passoMs else atual.coerceAtLeast(0L)
 
     /** Uma TV desligada por mais que isto é um relógio errado, não um desligamento (não conta como descanso). */
     const val MAX_DESLIGADA_MS = 30L * 24 * 3_600_000L
@@ -290,6 +304,14 @@ object KidsBreak {
      * segurado), timer, lembrete, pergunta, atalho de voz, confirmações e aviso de saúde. Ao fechar, o app de baixo não
      * manda evento: contar como "frente" soltava a conta e pulava a pausa (revisão do 2º turno do #801).
      */
+    /**
+     * As Configurações só são translúcidas no estilo "painel ao lado" (fora do alto contraste): no outro estilo o
+     * SidePanel.janela as deixa opacas, o app de baixo para e elas viram a frente (revisão do #812).
+     */
+    const val CONFIG = "ConfigLauncherActivity"
+    fun sobrepostos(configTranslucida: Boolean): Set<String> =
+        if (configTranslucida) NOSSOS_SOBREPOSTOS else NOSSOS_SOBREPOSTOS - CONFIG
+
     val NOSSOS_SOBREPOSTOS = setOf(
         "PainelRapidoActivity", "TimerActivity", "LembreteActivity", "PerguntaTvActivity", "AtalhoVozActivity",
         "ConfirmarIaActivity", "ConfirmarRoteadorActivity", "SaudeAvisoActivity",
@@ -305,9 +327,10 @@ object KidsBreak {
      * teclados instalados) nem, no nosso pacote, quando não é uma Activity (a CaixaTv de busca ou de filtros sobre o
      * player chega como `android.app.Dialog`; ao fechar, o player não manda evento). Nesses casos vale a tela de antes.
      */
-    fun mudaAFrente(pacote: String?, classe: String?, nossos: Set<String>, teclados: Set<String> = emptySet()): Boolean {
+    fun mudaAFrente(pacote: String?, classe: String?, nossos: Set<String>, teclados: Set<String> = emptySet(),
+                    sobrepostos: Set<String> = NOSSOS_SOBREPOSTOS): Boolean {
         if (pacote == null || pacote in SOBREPOSTOS || pacote in teclados) return false
-        if (pacote in nossos) return classe?.endsWith("Activity") == true && classe.substringAfterLast('.') !in NOSSOS_SOBREPOSTOS
+        if (pacote in nossos) return classe?.endsWith("Activity") == true && classe.substringAfterLast('.') !in sobrepostos
         if (pacote == LAUNCHER_GOOGLE) return classe?.contains(".dashboard.") != true   // o painel dele é lateral
         return true
     }
@@ -345,9 +368,14 @@ object KidsBreak {
      * (5 ou 7 campos) ainda é lido. [pendente] = um reinício espera a hora certa ([aoReiniciar]).
      */
     fun escrever(e: Estado, marca: Long, parede: Long = 0L, apagada: Boolean = false, pendente: Boolean = false,
-                 boot: Int = 0, melhor: Long = 0L): String =
+                 boot: Int = 0, melhor: Long = 0L, usoPendente: Long = 0L): String =
         "${e.fase.name};${e.usoMs};${e.paradoMs};${e.descansoMs};$marca;$parede;${if (apagada) 1 else 0}" +
-            if (pendente || boot > 0 || melhor > 0L) ";${if (pendente) 1 else 0};$boot;${maxOf(melhor, parede)}" else ""
+            (if (pendente || boot > 0 || melhor > 0L || usoPendente > 0L) ";${if (pendente) 1 else 0};$boot;${maxOf(melhor, parede)}" else "") +
+            if (pendente && usoPendente > 0L) ";$usoPendente" else ""
+
+    /** O uso visto durante a espera da hora certa (campo 11, só com o reinício pendente; [somarPendente]). */
+    fun lerUsoPendente(texto: String?): Long =
+        if (!reinicioPendente(texto)) 0L else (texto.orEmpty().split(';').getOrNull(10)?.toLongOrNull() ?: 0L).coerceAtLeast(0L)
 
     /**
      * A maior hora certa já gravada (campo 10, nunca zerado; ou a [parede] de um texto antigo): o piso do

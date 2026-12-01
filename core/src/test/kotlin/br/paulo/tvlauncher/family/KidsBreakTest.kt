@@ -453,4 +453,84 @@ class KidsBreakTest {
         assertEquals(456L, KidsBreak.lerMelhor("USANDO;5;0;0;123;456;0"))   // texto de antes: a parede
         assertEquals(0L, KidsBreak.lerMelhor(null))
     }
+
+    // ---- Revisão do #812 ----
+
+    @Test fun usoDaEsperaNaoSomeAoEsgotarAEspera() {
+        val m = 60_000L
+        val x28 = KidsBreak.Estado(usoMs = 28 * m)
+        // Espera de 10 min esgotada sem hora certa: decide com 0 e soma os 9 min vistos durante a espera.
+        val (e, p) = KidsBreak.aoReiniciar(x28, false, true, 0L, 0L, automatica = true, valido = false, descansoMin = 10,
+            desdeBootMs = KidsBreak.ESPERA_HORA_MAX_MS, usoPendenteMs = 9 * m)
+        assertFalse(p)
+        assertEquals(37 * m, e.usoMs)
+        // Reiniciou de novo no meio da espera: também soma.
+        val (e2, _) = KidsBreak.aoReiniciar(x28, true, true, 0L, 0L, true, false, 10, usoPendenteMs = 5 * m)
+        assertEquals(33 * m, e2.usoMs)
+    }
+
+    @Test fun usoDaEsperaFicaSozinhoQuandoATvDescansouDesligada() {
+        val m = 60_000L
+        val x28 = KidsBreak.Estado(usoMs = 28 * m)
+        val antes = 1_800_000_000_000L
+        // Desligada 2 h (>= Y = 10): a conta zera e fica só o uso visto na espera.
+        val (e, p) = KidsBreak.aoReiniciar(x28, false, true, antes, antes + 120 * m, true, true, 10, usoPendenteMs = 4 * m)
+        assertFalse(p)
+        assertEquals(4 * m, e.usoMs)
+        assertEquals(0L, e.paradoMs)
+        // Desligada 3 min (< Y): soma, e o "parado seguido" é cortado pelo uso.
+        val (e3, _) = KidsBreak.aoReiniciar(x28, false, true, antes, antes + 3 * m, true, true, 10, usoPendenteMs = 4 * m)
+        assertEquals(32 * m, e3.usoMs)
+        assertEquals(0L, e3.paradoMs)
+    }
+
+    @Test fun reiniciarACadaEsperaNaoPulaAPausa() {
+        val m = 60_000L
+        var e = KidsBreak.Estado(usoMs = 28 * m)
+        // A criança reinicia logo que cada espera de 10 min acaba, vendo o tempo todo, sem hora certa (Wi-Fi desligado).
+        repeat(3) {
+            var pend = 0L
+            var r = KidsBreak.aoReiniciar(e, true, false, 0L, 0L, true, false, 10, desdeBootMs = m)
+            assertTrue(r.second)
+            for (min in 1..9) pend = KidsBreak.somarUsoPendente(pend, m, usando = true)
+            r = KidsBreak.aoReiniciar(r.first, false, true, 0L, 0L, true, false, 10,
+                desdeBootMs = KidsBreak.ESPERA_HORA_MAX_MS, usoPendenteMs = pend)
+            assertFalse(r.second)
+            e = r.first
+        }
+        assertEquals(55 * m, e.usoMs)
+        // E o próximo minuto de uso dá a pausa (X = 30).
+        assertEquals(Evento.DESCANSAR, KidsBreak.tique(e, m, acesa = true, usando = true, usoMin = 30, descansoMin = 10).evento)
+    }
+
+    @Test fun somarUsoPendenteSoContaUsoDeVerdade() {
+        assertEquals(60_000L, KidsBreak.somarUsoPendente(0L, 60_000L, usando = true))
+        assertEquals(0L, KidsBreak.somarUsoPendente(0L, 60_000L, usando = false))
+        assertEquals(5L, KidsBreak.somarUsoPendente(5L, KidsBreak.MAX_PASSO_MS + 1, usando = true))   // sono profundo
+        assertEquals(0L, KidsBreak.somarUsoPendente(0L, -1L, usando = true))
+    }
+
+    @Test fun usoPendenteGravaELe() {
+        val e = KidsBreak.Estado(usoMs = 5L)
+        val t = KidsBreak.escrever(e, 123L, 456L, pendente = true, boot = 3, melhor = 456L, usoPendente = 777L)
+        assertEquals(777L, KidsBreak.lerUsoPendente(t))
+        assertTrue(KidsBreak.reinicioPendente(t))
+        assertEquals(3, KidsBreak.lerBoot(t))
+        assertEquals(e to 123L, KidsBreak.ler(t))
+        // Sem reinício pendente o campo não é escrito nem lido.
+        assertEquals(0L, KidsBreak.lerUsoPendente(KidsBreak.escrever(e, 123L, 456L, boot = 3, usoPendente = 777L)))
+        assertEquals(0L, KidsBreak.lerUsoPendente(KidsBreak.escrever(e, 123L, 456L, pendente = true, boot = 3)))
+        assertEquals(0L, KidsBreak.lerUsoPendente("USANDO;5;0;0;123;456;0;1;3;456"))   // texto do #812
+        assertEquals(0L, KidsBreak.lerUsoPendente(null))
+    }
+
+    @Test fun configuracoesOpacasMudamAFrente() {
+        val nossos = setOf("tv.sofaly.launcher")
+        val cfg = "br.paulo.tvlauncher.ConfigLauncherActivity"
+        assertFalse(KidsBreak.mudaAFrente("tv.sofaly.launcher", cfg, nossos, sobrepostos = KidsBreak.sobrepostos(true)))
+        assertTrue(KidsBreak.mudaAFrente("tv.sofaly.launcher", cfg, nossos, sobrepostos = KidsBreak.sobrepostos(false)))
+        // As outras sobrepostas seguem sobrepostas nos dois estilos.
+        assertFalse(KidsBreak.mudaAFrente("tv.sofaly.launcher", "br.paulo.tvlauncher.TimerActivity", nossos,
+            sobrepostos = KidsBreak.sobrepostos(false)))
+    }
 }
