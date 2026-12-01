@@ -25,7 +25,6 @@ import br.paulo.tvlauncher.image.Images
  * Só aparece na barra única: os visuais mexem nas opções dela, na cruz não mudariam quase nada.
  */
 internal fun ConfigLauncherActivity.linhaVisuaisProntos(c: LinearLayout) {
-    if (!br.paulo.tvlauncher.home.BottomBar.strip(this)) return
     c.addView(Estilo.texto(this, Estilo.Papel.SECAO, getString(R.string.hl_titulo)), lp())
     val fila = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; clipChildren = false; clipToPadding = false
         setPaddingRelative(dp(4), dp(8), dp(4), dp(8)) }

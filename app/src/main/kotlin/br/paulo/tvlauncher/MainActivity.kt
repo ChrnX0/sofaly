@@ -438,7 +438,7 @@ class MainActivity : Activity() {
         "${br.paulo.tvlauncher.settings.CardStyle.assinatura(this)}|${br.paulo.tvlauncher.settings.BackgroundStyle.assinatura(this)}|" +
         "${br.paulo.tvlauncher.home.AppChannels.mode(this)}|${br.paulo.tvlauncher.home.CrossRhythm.ler(this)}|" +
         "${br.paulo.tvlauncher.home.AllAppsLayout.mode(this)}|${br.paulo.tvlauncher.home.ContinueOption.on(this)}|" +
-        "${br.paulo.tvlauncher.home.WorldOptions.signature(this)}|${br.paulo.tvlauncher.home.BottomBar.mode(this)}|" +
+        "${br.paulo.tvlauncher.home.WorldOptions.signature(this)}|" +
         br.paulo.tvlauncher.home.StripHome.options(this).signature() + "|" + br.paulo.tvlauncher.home.StripBackground.choice(this)   // ajuste fino (21/11/2026); Continuar e só ícone (23/11)
 
     override fun onResume() {
@@ -1114,8 +1114,7 @@ class MainActivity : Activity() {
         val camera = br.paulo.tvlauncher.settings.BackgroundStyle.camera(this).takeIf { it.isNotEmpty() && CasaHA.configurado(this) }
         // Barra única (24/11/2026): a foto escolhida (Vale de fábrica) no lugar do fundo do tema; "do tema" = null.
         val fotoDaBarra = br.paulo.tvlauncher.home.StripBackground.choice(this)
-            .takeIf { br.paulo.tvlauncher.home.BottomBar.strip(this) &&
-                it != br.paulo.tvlauncher.home.StripBackground.Choice.THEME }
+            .takeIf { it != br.paulo.tvlauncher.home.StripBackground.Choice.THEME }
         val vivo = if (br.paulo.tvlauncher.settings.BackgroundStyle.tint(this) == br.paulo.tvlauncher.settings.BackgroundStyle.Tint.SOLID)
             br.paulo.tvlauncher.settings.BackgroundStyle.solido(this)
         else (if (camera != null) br.paulo.tvlauncher.home.CameraBackground(this, camera) { bloco -> rede.execute { bloco() } }
@@ -2262,7 +2261,7 @@ class MainActivity : Activity() {
         // barra única (na cruz e na barra de categorias essa área tem ícones); a base acompanha a linha do mundo (grade de 2
         // linhas sobe a linha).
         camadaWidgets = null
-        if (br.paulo.tvlauncher.home.BottomBar.strip(this)) {
+        run {
             val w = br.paulo.tvlauncher.home.PluginWidgetsTv.Camada(this)
             raiz.addView(w, 1, br.paulo.tvlauncher.home.PluginWidgetsTv.lpCamada(this))
             camadaWidgets = w
@@ -2579,10 +2578,7 @@ class MainActivity : Activity() {
     private fun lerContinuarCruz() {
         // Os canais dos apps também alimentam o painel de "Todos os apps" na forma Pastas e canais (B, 22/11/2026).
         // Barra única (24/11/2026, Paulo: "sim" aos cards com o conteúdo dos apps, como no Projectivy): lê sempre.
-        cartoesApps = if (br.paulo.tvlauncher.home.AppChannels.mode(this) == br.paulo.tvlauncher.home.AppChannels.Mode.OFF &&
-            br.paulo.tvlauncher.home.AllAppsLayout.mode(this) != br.paulo.tvlauncher.home.AllAppsLayout.Mode.FOLDERS &&
-            !br.paulo.tvlauncher.home.BottomBar.strip(this)) emptyList()
-            else br.paulo.tvlauncher.home.AppChannels.ler(this)
+        cartoesApps = br.paulo.tvlauncher.home.AppChannels.ler(this)
         radioCruz = runCatching { Radios.ultima(this) }.getOrNull()
         val perfilDados = runCatching { br.paulo.tvlauncher.family.Perfil.chaveDados(this) }.getOrDefault("")
         midiaPorApp = runCatching { MidiaRecente.validos(MidiaRecente.ler(this), System.currentTimeMillis(), perfilDados).associateBy { it.pacote } }.getOrDefault(emptyMap())

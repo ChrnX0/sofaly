@@ -187,7 +187,6 @@ class SleepingHome(private val ctx: Context) {
         val fotoDaBarra = br.paulo.tvlauncher.home.StripBackground.choice(ctx).takeIf {
             // Fileiras também (28/11/2026: a home nas Fileiras mostra a foto, o descanso caía no fundo escuro do tema)
             (v == BG_HOME || v == BG_PHOTOS) &&
-                br.paulo.tvlauncher.home.BottomBar.strip(ctx) &&
                 it != br.paulo.tvlauncher.home.StripBackground.Choice.THEME
         }
         val fundo = when {
