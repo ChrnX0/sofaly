@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.parts
 
+import br.paulo.tvlauncher.GitHubFiles
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
@@ -86,10 +87,10 @@ object PartsInstall {
             return "esperando a tela apagar (Android ${Build.VERSION.SDK_INT})"
         }
         val codigo = Atualizador.instalado(app).longVersionCode
-        val release = JSONObject(Atualizador.baixarTexto("https://api.github.com/repos/${Config.ATUALIZACAO_REPO}/releases/tags/v$codigo"))
+        val release = JSONObject(GitHubFiles.text("https://api.github.com/repos/${Config.ATUALIZACAO_REPO}/releases/tags/v$codigo"))
         val links = Atualizador.links(release)
         val urlIndice = links[PartsPlan.INDEX] ?: return "v$codigo não tem ${PartsPlan.INDEX}"
-        val indice = PartsPlan.parse(Atualizador.baixarTexto(urlIndice))?.takeIf { it.versionCode == codigo }
+        val indice = PartsPlan.parse(GitHubFiles.text(urlIndice))?.takeIf { it.versionCode == codigo }
             ?: return "${PartsPlan.INDEX} de v$codigo ilegível ou de outra versão"
         val plano = PartsPlan.files(indice, PartsPlan.abi(android.os.Process.is64Bit()), setOf(part))
             ?.filter { it.split == part }?.takeIf { it.isNotEmpty() && it.all { f -> links[f.name] != null } }
@@ -98,7 +99,7 @@ object PartsInstall {
         try {
             val arquivos = plano.map { f ->
                 File(pasta, f.name).also { destino ->
-                    Atualizador.baixarArquivo(links.getValue(f.name), destino)
+                    GitHubFiles.download(links.getValue(f.name), destino)
                     if (destino.length() != f.size || Atualizador.sha256(destino) != f.sha256) return "${f.name}: tamanho ou SHA-256 não confere"
                 }
             }

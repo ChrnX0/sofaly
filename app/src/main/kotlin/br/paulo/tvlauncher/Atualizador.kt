@@ -16,8 +16,6 @@ import br.paulo.tvlauncher.parts.PartsPlan
 import br.paulo.tvlauncher.player.CanalAtualizacao
 import br.paulo.tvlauncher.privilege.Confirmacoes
 import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
 import java.security.MessageDigest
 import org.json.JSONObject
 
@@ -159,7 +157,7 @@ object Atualizador {
 
     private fun verificarAgora(app: Context, instalar: Boolean, soComTelaApagada: Boolean): String {
         // Canal de teste (62c): lê a lista e aceita pré-lançamento; o normal pede só o /latest (CanalAtualizacao).
-        val json = CanalAtualizacao.escolher(baixarTexto(CanalAtualizacao.url(Config.ATUALIZACAO_REPO, canalTeste(app))))
+        val json = CanalAtualizacao.escolher(GitHubFiles.text(CanalAtualizacao.url(Config.ATUALIZACAO_REPO, canalTeste(app))))
             ?: return txt(R.string.atu_sem_tag)
         // A tag é "v<versionCode>" (o workflow cria assim).
         val codigo = CanalAtualizacao.codigo(json.optString("tag_name")) ?: return txt(R.string.atu_sem_tag)
@@ -212,11 +210,11 @@ object Atualizador {
         val urlApk = links.getValue(nomeApk)
         val urlSha = links.getValue("$nomeApk.sha256")
 
-        val esperado = baixarTexto(urlSha).trim().split(Regex("\\s+")).first().lowercase()
+        val esperado = GitHubFiles.text(urlSha).trim().split(Regex("\\s+")).first().lowercase()
         val arquivo = File(app.cacheDir, "atualizacao.apk")
         try {
             // Dentro do try (auditoria 10/11/2026): se a rede cair no meio, o finally apaga o APK pela metade.
-            baixarArquivo(urlApk, arquivo)
+            GitHubFiles.download(urlApk, arquivo)
             if (sha256(arquivo) != esperado) return txt(R.string.atu_sha, codigo)
 
             // Confere o APK baixado (ConferenciaApk, com teste JVM): mesmo pacote, versão igual à da tag e MAIOR que a
@@ -281,7 +279,7 @@ object Atualizador {
         // repetir a mesma falha até o limite.
         if (prefs(app).getLong(PARTES_FALHOU, 0L) == codigo) return null
         val urlIndice = links[PartsPlan.INDEX] ?: return null
-        val indice = PartsPlan.parse(baixarTexto(urlIndice))?.takeIf { it.versionCode == codigo } ?: return null
+        val indice = PartsPlan.parse(GitHubFiles.text(urlIndice))?.takeIf { it.versionCode == codigo } ?: return null
         val partes = PartsPlan.keep(Parts.splits(app), PartsInstall.inUse(app))
         val plano = PartsPlan.files(indice, PartsPlan.abi(android.os.Process.is64Bit()), partes) ?: return null
         if (plano.any { links[it.name] == null }) return null
@@ -289,7 +287,7 @@ object Atualizador {
         try {
             val arquivos = plano.map { f ->
                 File(pasta, f.name).also { destino ->
-                    baixarArquivo(links.getValue(f.name), destino)
+                    GitHubFiles.download(links.getValue(f.name), destino)
                     if (destino.length() != f.size || sha256(destino) != f.sha256) return txt(R.string.atu_sha, codigo)
                 }
             }
@@ -321,10 +319,10 @@ object Atualizador {
             return PackageMigration.start(app)
         }
         val links = links(json)
-        val esperado = baixarTexto(links.getValue("$nomeApk.sha256")).trim().split(Regex("\\s+")).first().lowercase()
+        val esperado = GitHubFiles.text(links.getValue("$nomeApk.sha256")).trim().split(Regex("\\s+")).first().lowercase()
         val arquivo = File(app.cacheDir, "sofaly.apk")
         try {
-            baixarArquivo(links.getValue(nomeApk), arquivo)
+            GitHubFiles.download(links.getValue(nomeApk), arquivo)
             if (sha256(arquivo) != esperado) return txt(R.string.atu_sha, codigo)
             val novo = app.packageManager.getPackageArchiveInfo(arquivo.path, PackageManager.GET_SIGNING_CERTIFICATES)
                 ?: return recusar(app, codigo, txt(R.string.atu_ilegivel, codigo))
@@ -395,29 +393,6 @@ object Atualizador {
             // Device Owner: o Android instala sem perguntar. Se o processo morrer aqui, é a atualização em si.
             sessao.commit(pi.intentSender)
         }
-    }
-
-    private fun conexao(url: String) = (URL(url).openConnection() as HttpURLConnection).apply {
-        connectTimeout = 15_000
-        readTimeout = 30_000
-        setRequestProperty("User-Agent", Http.USER_AGENT)
-        setRequestProperty("Accept", "application/vnd.github+json")
-    }
-
-    internal fun baixarTexto(url: String): String {
-        val c = conexao(url)
-        try {
-            if (c.responseCode != 200) throw java.io.IOException("HTTP ${c.responseCode} em $url")
-            return c.inputStream.bufferedReader().use { it.readText() }
-        } finally { c.disconnect() }
-    }
-
-    internal fun baixarArquivo(url: String, destino: File) {
-        val c = conexao(url)
-        try {
-            if (c.responseCode != 200) throw java.io.IOException("HTTP ${c.responseCode} em $url")
-            c.inputStream.use { entrada -> destino.outputStream().use { entrada.copyTo(it) } }
-        } finally { c.disconnect() }
     }
 
     internal fun sha256(f: File): String {
