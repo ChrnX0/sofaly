@@ -135,7 +135,6 @@ SaudeAvisoActivity.kt titulo 1
 SeriesActivity.kt letra 2
 ServicosFilmesActivity.kt cor 1
 SessaoJunto.kt titulo 1
-SinalWifi.kt cor 1
 SleepingHome.kt letra 2
 SofalyLogo.kt cor 2
 SofyDrawable.kt letra 2

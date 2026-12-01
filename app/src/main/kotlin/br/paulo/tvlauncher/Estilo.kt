@@ -750,7 +750,7 @@ object Estilo {
     fun barraDicas(ctx: Context, vararg dicas: Pair<String, String>): ViewGroup = LinhaQuebravel(ctx, dp(ctx, 20), dp(ctx, 8)).apply {
         // Estudo global 20/11 (ideia 5): a barra de dicas ocupava a tela para sempre (Paulo já tinha tirado a de Filmes).
         // Por quê: depois de aprender as teclas, a dica é só ruído. Para quê: a tela fica com o que importa. Como: cada
-        // tela mostra as dicas nas DICAS_VEZES primeiras aberturas e depois some (a ajuda continua em Configurações > Ajuda).
+        // tela mostra as dicas nas 3 primeiras aberturas e depois some (a ajuda continua em Configurações > Ajuda).
         // Paulo, 26/11/2026 (protótipo aprovado): "não precisa disso". A linha de teclas não aparece em tela nenhuma; as
         // teclas continuam em Configurações > Ajuda. A peça fica para não mexer nos chamadores.
         visibility = View.GONE
@@ -768,32 +768,6 @@ object Estilo {
                 includeFontPadding = false; setShadowLayer(dp(ctx, 6).toFloat(), 0f, 0f, 0x99000000.toInt())
             }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginStart = dp(ctx, 8) })
         }, ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-    }
-
-    /**
-     * Dicas escritas numa frase só ("OK abrir · segure OK: mais opções · VOLTAR categorias") viram a [barraDicas] padrão:
-     * cada trecho separado por " · " vira tecla + ação (antes do ":" é a tecla; sem ":", a primeira palavra).
-     */
-    /** Quantas vezes cada tela mostra as dicas antes de sumir. */
-    const val DICAS_VEZES = 3
-    private val dicasContadas = java.util.WeakHashMap<Context, Boolean>()
-
-    /** Conta uma abertura por tela (o mesmo Context redesenhando não conta de novo). Testes de tela: sempre mostram. */
-    fun dicaAindaAjuda(ctx: Context): Boolean {
-        val tela = ctx.javaClass.name
-        val p = ctx.getSharedPreferences("dicas_vistas", Context.MODE_PRIVATE)
-        val vistas = p.getInt(tela, 0)
-        if (dicasContadas.put(ctx, true) == null) p.edit().putInt(tela, vistas + 1).apply()
-        return vistas < DICAS_VEZES
-    }
-
-    fun dicasDeTexto(ctx: Context, frase: String): ViewGroup = barraDicas(ctx, *paresDeDicas(frase).toTypedArray())
-
-    /** A parte pura de [dicasDeTexto] (testável sem Android). */
-    fun paresDeDicas(frase: String): List<Pair<String, String>> = frase.split(" · ").map { it.trim() }.filter { it.isNotEmpty() }.map { t ->
-        val dois = t.indexOfFirst { it == ':' || it == '：' }
-        if (dois > 0) t.substring(0, dois).trim() to t.substring(dois + 1).trim()
-        else t.indexOf(' ').let { e -> if (e > 0) t.substring(0, e) to t.substring(e + 1).trim() else t to "" }
     }
 
     /**
