@@ -1,16 +1,15 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.AppIdentity
 import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.TvOwner
 import android.app.admin.DevicePolicyManager
-import android.content.ComponentName
 import android.content.Context
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.UserManager
 import android.util.Log
-import br.paulo.tvlauncher.AdminReceiver
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.HoraMudouReceiver
 import br.paulo.tvlauncher.resources.R
@@ -71,7 +70,7 @@ object TravaRelogio {
     private const val CHAVE_ANTES = "hora_auto_antes"   // a hora automática estava ligada antes de travarmos?
 
     private fun dpm(ctx: Context) = ctx.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
-    private fun admin(ctx: Context) = ComponentName(ctx, AdminReceiver::class.java)
+    private fun admin(ctx: Context) = AppIdentity.admin(ctx)
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(ARQUIVO, Context.MODE_PRIVATE)
 
     /** A restrição posta pelo NOSSO admin (getUserRestrictions(admin) só mostra as nossas). */

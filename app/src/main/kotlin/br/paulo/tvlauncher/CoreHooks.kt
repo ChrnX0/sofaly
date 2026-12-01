@@ -6,7 +6,7 @@ import br.paulo.tvlauncher.privilege.PrivilegioDO
 
 /**
  * Liga os ganchos do :core ao que mora no :app (refatoração G, 30/11/2026): shell (GuardiaoShizuku), acessibilidade
- * (AutorizaShizukuService) e Device Owner (PrivilegioDO). Chamado uma vez no LauncherApp.onCreate.
+ * (AutorizaShizukuService), Device Owner (PrivilegioDO) e protetor de tela (ProtetorTela). Chamado uma vez no LauncherApp.onCreate.
  */
 object CoreHooks {
     fun connect() {
@@ -21,7 +21,11 @@ object CoreHooks {
                 android.os.Handler(android.os.Looper.getMainLooper()).post { br.paulo.tvlauncher.input.TecladoCelular.ajustar(s) }
             }
         }
-        br.paulo.tvlauncher.privilege.JanelaNaFrente.protetorPacote = { ProtetorTela.pacote() }
+        TvScreensaver.screensaver = object : TvScreensaver.Screensaver {
+            override fun isOpen() = ProtetorTela.aberto()
+            override fun closeIfOpen() = ProtetorTela.fecharSeAberto()
+            override fun packageName() = ProtetorTela.pacote()
+        }
         br.paulo.tvlauncher.Gatilhos.aoLembretesCasa = { br.paulo.tvlauncher.home.HomeCardsTv.avisarLembretes(it) }
         TvOwner.owner = object : TvOwner.Owner {
             override fun isOwner(ctx: Context) = PrivilegioDO.somosDonos(ctx)

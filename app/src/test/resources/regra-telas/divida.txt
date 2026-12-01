@@ -141,8 +141,8 @@ SofyDrawable.kt letra 2
 StripLayer.kt letra 1
 SomNoFone.kt letra 4
 SplashOverlay.kt letra 1
-Timer.kt letra 1
-Timer.kt titulo 1
+TimerActivity.kt letra 1
+TimerActivity.kt titulo 1
 TituloCard.kt letra 2
 VodActivity.kt letra 3
 VodActivity.kt titulo 1

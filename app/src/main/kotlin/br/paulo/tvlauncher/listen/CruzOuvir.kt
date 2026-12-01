@@ -212,6 +212,10 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
     init {
         isFocusable = true
         isFocusableInTouchMode = false
+        // Como a cruz da HOME (HomeCruz): posição absoluta por translationX a partir da esquerda. Em árabe os filhos
+        // começavam na borda direita e Rádio, Podcasts e Jogos saíam da tela (telas ar, 01/12/2026). Fica sempre da
+        // esquerda para a direita; o texto em árabe continua escrito na direção dele.
+        layoutDirection = View.LAYOUT_DIRECTION_LTR
         clipChildren = false
         clipToPadding = false
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES

@@ -1,10 +1,9 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.AppIdentity
 import android.app.admin.DevicePolicyManager
-import android.content.ComponentName
 import android.content.Context
 import android.os.Build
-import br.paulo.tvlauncher.AdminReceiver
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.PlayPolicy
@@ -151,7 +150,7 @@ object DonoEmprestado {
     private fun tirarEscopos(ctx: Context, pacote: String) {
         if (Build.VERSION.SDK_INT < 26 || !somosDono(ctx)) return
         val dpm = ctx.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
-        val admin = ComponentName(ctx, AdminReceiver::class.java)
+        val admin = AppIdentity.admin(ctx)
         try { dpm.setDelegatedScopes(admin, pacote, emptyList()) } catch (e: Exception) { anotar(ctx, "não tirei os escopos de $pacote: $e") }
         val mantidos = mapa(ctx).values.filter { it.total }.map { it.pacote }.toSet()
         val delegados = ESCOPOS.flatMap { e -> runCatching { dpm.getDelegatePackages(admin, e) }.getOrNull().orEmpty() }.toSet()

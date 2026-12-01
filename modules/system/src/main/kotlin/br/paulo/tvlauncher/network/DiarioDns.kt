@@ -1,11 +1,10 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.AppIdentity
 import android.app.admin.DevicePolicyManager
 import android.app.admin.DnsEvent
-import android.content.ComponentName
 import android.content.Context
 import android.util.Log
-import br.paulo.tvlauncher.AdminReceiver
 import br.paulo.tvlauncher.settings.Extras
 import java.io.File
 import java.text.SimpleDateFormat
@@ -36,7 +35,7 @@ object DiarioDns {
     private const val CHAVE_ERRO = "diario_dns_erro"
 
     private fun dpm(ctx: Context) = ctx.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
-    private fun admin(ctx: Context) = ComponentName(ctx, AdminReceiver::class.java)
+    private fun admin(ctx: Context) = AppIdentity.admin(ctx)
 
     /** Liga ou desliga o registro de rede conforme a chave em [Extras]. Idempotente. */
     fun ajustar(ctx: Context) {

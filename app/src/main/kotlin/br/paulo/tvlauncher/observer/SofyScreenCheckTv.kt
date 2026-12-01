@@ -8,7 +8,7 @@ import android.graphics.Rect
 import android.util.Log
 import android.view.accessibility.AccessibilityNodeInfo
 import br.paulo.tvlauncher.Fundo
-import br.paulo.tvlauncher.ProtetorTela
+import br.paulo.tvlauncher.TvScreensaver
 import br.paulo.tvlauncher.alarm.NaoPerturbe
 import java.util.Calendar
 
@@ -200,20 +200,20 @@ object SofyScreenCheckTv {
 
     /** Fecha o nosso protetor, se aberto, e espera ele sair (até 5 s). true = não há protetor na frente. */
     private fun tirarProtetor(): Boolean {
-        if (!ProtetorTela.aberto()) return true
-        ProtetorTela.fecharSeAberto()
+        if (!TvScreensaver.isOpen()) return true
+        TvScreensaver.closeIfOpen()
         val fim = android.os.SystemClock.elapsedRealtime() + 5_000L
         while (android.os.SystemClock.elapsedRealtime() < fim) {
-            if (!ProtetorTela.aberto()) { Thread.sleep(1_000); return true }   // a janela dele some logo depois do sinal
+            if (!TvScreensaver.isOpen()) { Thread.sleep(1_000); return true }   // a janela dele some logo depois do sinal
             Thread.sleep(200)
         }
-        return !ProtetorTela.aberto()
+        return !TvScreensaver.isOpen()
     }
 
     /** Tela apagada ou o nosso protetor na frente: ninguém está vendo. */
     private fun paradaDeVerdade(app: Context): Boolean {
         val pm = app.getSystemService(android.os.PowerManager::class.java)
-        return pm?.isInteractive == false || ProtetorTela.aberto()
+        return pm?.isInteractive == false || TvScreensaver.isOpen()
     }
 
     /**
@@ -246,7 +246,7 @@ object SofyScreenCheckTv {
     private fun lerAgora(app: Context, s: AccessibilityService, nome: String, classe: Class<*>,
                          motivos: MutableList<String>): SofyScreenCheck.Tela? {
         // O protetor por cima (abriu no meio da rodada): a árvore seria a dele, não a da tela. Não é defeito da tela.
-        if (ProtetorTela.aberto()) {
+        if (TvScreensaver.isOpen()) {
             Log.w(TAG, "$nome: o protetor está por cima")
             motivos += "$nome: protetor por cima"
             tirarProtetor()
