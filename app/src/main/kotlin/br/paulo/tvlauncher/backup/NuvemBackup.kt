@@ -1,7 +1,6 @@
 package br.paulo.tvlauncher.backup
 
 import br.paulo.tvlauncher.player.ContaMidia
-import br.paulo.tvlauncher.player.item
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.net.URLEncoder

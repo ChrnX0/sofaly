@@ -2,18 +2,10 @@ package br.paulo.tvlauncher.family
 
 import android.accounts.AccountManager
 import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
-import android.graphics.Canvas
-import android.graphics.Color
-import android.graphics.Paint
-import android.graphics.RectF
 import android.util.Log
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.Prefs
-import br.paulo.tvlauncher.settings.Fontes
 import java.io.File
-import br.paulo.tvlauncher.image.Images
 
 /**
  * Perfis do launcher = as contas Google que estão na TV. O perfil ATIVO é só do launcher: muda a bolinha do topo,
@@ -27,6 +19,9 @@ import br.paulo.tvlauncher.image.Images
  *  2. a inicial do e-mail, num círculo colorido (precisa da permissão GET_ACCOUNTS, concedida uma vez por adb:
  *       pm grant br.paulo.tvlauncher android.permission.GET_ACCOUNTS)
  *  3. um ícone de pessoa.
+ *
+ * Os dados ficam aqui; a imagem (foto, inicial ou ícone) é desenhada por [PerfilAvatar] (Refatoração G, 01/12/2026:
+ * a parte de dados não depende de tela e pode ir para o :system).
  *
  * Quem põe a foto do item 1 sem adb é o [FotoPerfil] (13/11/2026): baixa a foto da conta quando alguém entra pelo
  * login Google, ou recebe uma imagem enviada pelo painel web. Ela não vem "sozinha" porque o Android não entrega a
@@ -136,85 +131,5 @@ object Perfil {
         val p = contexto.getSharedPreferences(PREFS_NOMES, Context.MODE_PRIVATE)
         if (p.getBoolean("manual|" + conta.lowercase(), false)) return
         if (limparNome(nome) != null) definirNome(contexto, conta, nome, manual = false)
-    }
-
-    /**
-     * Cache dos avatares já desenhados (04/11/2026): o onResume da HOME redesenhava a bolinha toda vez — decodificar a
-     * foto, recortar e escalar na thread da tela. A chave inclui o caminho e a data da foto, então trocar a foto por
-     * adb (ou trocar de conta) gera chave nova e redesenha. Poucas contas na TV: o mapa fica pequeno.
-     * Quem recebe o Bitmap não pode dar recycle() nele (hoje ninguém dá).
-     */
-    private val cacheAvatar = HashMap<String, Bitmap>()
-
-    @Synchronized
-    fun avatar(contexto: Context, lado: Int, conta: String? = ativa(contexto), todas: List<String>? = null): Bitmap {
-        if (conta != null) {
-            val primeira = conta == (todas ?: contas(contexto)).firstOrNull()
-            val arquivo = acharFoto(contexto, conta, primeira)
-            if (arquivo != null) {
-                val chave = "$conta|$lado|${arquivo.path}|${arquivo.lastModified()}"
-                cacheAvatar[chave]?.let { return it }
-                carregarFoto(arquivo, lado)?.let { foto ->
-                    cacheAvatar.keys.removeAll { it.startsWith("$conta|$lado|") }   // a versão velha desta foto
-                    cacheAvatar[chave] = foto
-                    return foto
-                }
-            }
-        }
-        val inicial = conta?.firstOrNull()?.uppercaseChar()?.toString() ?: ""
-        return cacheAvatar.getOrPut("inicial|$inicial|$lado") { desenharInicial(inicial, lado) }
-    }
-
-    private fun acharFoto(contexto: Context, conta: String, primeira: Boolean): File? {
-        val pasta = contexto.getExternalFilesDir(null) ?: return null
-        val base = "perfil-" + usuario(conta).lowercase()
-        val nomes = mutableListOf("$base.jpg", "$base.jpeg", "$base.png")
-        if (primeira) nomes += listOf("perfil.jpg", "perfil.jpeg", "perfil.png")   // nome antigo
-        return nomes.map { File(pasta, it) }.firstOrNull { it.exists() }
-    }
-
-    private fun carregarFoto(arquivo: File, lado: Int): Bitmap? {
-        return try {
-            // 1º lê só o tamanho; 2º decodifica já reduzido (poupa RAM numa foto grande).
-            val limites = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            Images.decodeFile("family/Perfil", arquivo.path, limites)
-            var amostra = 1
-            while (limites.outWidth / (amostra * 2) >= lado * 2 && limites.outHeight / (amostra * 2) >= lado * 2) {
-                amostra *= 2
-            }
-            val original = Images.decodeFile("family/Perfil", arquivo.path, BitmapFactory.Options().apply { inSampleSize = amostra })
-                ?: return null
-            // Recorta o quadrado central e ajusta ao tamanho do botão. O recorte redondo é feito pela View.
-            val menor = minOf(original.width, original.height)
-            val quadrado = Images.create("family/Perfil", 
-                original, (original.width - menor) / 2, (original.height - menor) / 2, menor, menor
-            )
-            Images.scaled("family/Perfil", quadrado, lado, lado, true)
-        } catch (e: Exception) {
-            Log.w(TAG, "foto invalida: $e")
-            null
-        }
-    }
-
-    private fun desenharInicial(letra: String, lado: Int): Bitmap {
-        val bitmap = Images.create("family/Perfil", lado, lado, Bitmap.Config.ARGB_8888)
-        val tela = Canvas(bitmap)
-        val tinta = Paint(Paint.ANTI_ALIAS_FLAG)
-        // Grafite com um toque de laranja pela letra (era verde/azul/roxo; 27/11/2026 só a paleta).
-        tinta.color = br.paulo.tvlauncher.Estilo.corCapa(letra)
-        tela.drawRect(0f, 0f, lado.toFloat(), lado.toFloat(), tinta)
-        tinta.color = Color.WHITE
-        if (letra.isNotEmpty()) {
-            tinta.textSize = lado * 0.5f
-            tinta.textAlign = Paint.Align.CENTER
-            tinta.typeface = Fontes.nunito(500)
-            val y = lado / 2f - (tinta.descent() + tinta.ascent()) / 2f   // centraliza na vertical
-            tela.drawText(letra, lado / 2f, y, tinta)
-        } else {
-            // ícone de pessoa: cabeça + ombros
-            tela.drawCircle(lado / 2f, lado * 0.38f, lado * 0.18f, tinta)
-            tela.drawOval(RectF(lado * 0.22f, lado * 0.58f, lado * 0.78f, lado * 1.1f), tinta)
-        }
-        return bitmap
     }
 }

@@ -31,7 +31,7 @@ import java.util.TimeZone
 object ModoHospede {
     private const val TAG = "TvLauncher.Hospede"
     private const val PREFS = "modo_visita"
-    private const val ATIVO = "hospede_ativo"
+    private const val ATIVO = ModoVisita.HOSPEDE_ATIVO
     private const val SAIDA = "hospede_saida"
     private const val HORA = "hospede_hora"
     private const val REGRAS = "hospede_regras"
@@ -44,7 +44,7 @@ object ModoHospede {
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     private val zona get() = TimeZone.getDefault()
 
-    fun ativo(ctx: Context) = prefs(ctx).getBoolean(ATIVO, false)
+    fun ativo(ctx: Context) = ModoVisita.hospedeAtivo(ctx)
 
     /**
      * Liga o modo. Desligar é [desligarComPin] (na TV) ou [desligar] (painel/adb, que já são autenticados).

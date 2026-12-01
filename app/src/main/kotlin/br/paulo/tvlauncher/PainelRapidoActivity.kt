@@ -33,6 +33,7 @@ import br.paulo.tvlauncher.alarm.Despertador
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.Mural
 import br.paulo.tvlauncher.family.Perfil
+import br.paulo.tvlauncher.family.PerfilAvatar
 import br.paulo.tvlauncher.family.PerfilCriancaTv
 import br.paulo.tvlauncher.home.IconeCard
 import br.paulo.tvlauncher.home.abrir
@@ -358,7 +359,7 @@ class PainelRapidoActivity : Activity() {
             scaleType = ImageView.ScaleType.CENTER_CROP
             clipToOutline = true
             outlineProvider = circulo()
-            setImageBitmap(Perfil.avatar(this@PainelRapidoActivity, dp(BOTAO_DP), conta = if (visita) null else Perfil.ativa(this@PainelRapidoActivity)))
+            setImageBitmap(PerfilAvatar.avatar(this@PainelRapidoActivity, dp(BOTAO_DP), conta = if (visita) null else Perfil.ativa(this@PainelRapidoActivity)))
         }
         val perfil = botaoRedondo(fotoPerfil, getString(R.string.pr_perfis)) {
             linhaPerfis.visibility = if (linhaPerfis.visibility == View.VISIBLE) View.GONE else View.VISIBLE
@@ -439,7 +440,7 @@ class PainelRapidoActivity : Activity() {
         for (conta in contas) {
             val eAtiva = conta == ativa
             val foto = ImageView(this).apply {
-                setImageBitmap(Perfil.avatar(this@PainelRapidoActivity, dp(48), conta, contas))
+                setImageBitmap(PerfilAvatar.avatar(this@PainelRapidoActivity, dp(48), conta, contas))
                 scaleType = ImageView.ScaleType.CENTER_CROP
                 clipToOutline = true
                 outlineProvider = circulo()

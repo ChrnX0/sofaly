@@ -38,6 +38,7 @@ import br.paulo.tvlauncher.backup.MudarDeTv
 import br.paulo.tvlauncher.backup.StorageMode
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.Perfil
+import br.paulo.tvlauncher.family.PerfilAvatar
 import br.paulo.tvlauncher.family.Uso
 import br.paulo.tvlauncher.games.Jogos
 import br.paulo.tvlauncher.games.JogosTv
@@ -1212,7 +1213,7 @@ class MainActivity : Activity() {
 
     /** A foto da conta ativa; no modo visita, o boneco genérico (conta = null), para não mostrar quem é o dono. */
     private fun avatarDaBolinha() =
-        if (ModoVisita.ativo(this)) Perfil.avatar(this, dp(44), conta = null) else Perfil.avatar(this, dp(44))
+        if (ModoVisita.ativo(this)) PerfilAvatar.avatar(this, dp(44), conta = null) else PerfilAvatar.avatar(this, dp(44))
 
 
     private var ultimaTemp: Int? = null   // a temperatura mostrada no topo (para a linha "Hoje" da previsao bater com ela)
