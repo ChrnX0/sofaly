@@ -33,7 +33,6 @@ import br.paulo.tvlauncher.games.TurmaDiscordTv
 import br.paulo.tvlauncher.home.LayoutHome
 import br.paulo.tvlauncher.home.MovimentoAdaptativo
 import br.paulo.tvlauncher.home.WatchNextTv
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.input.TeclaFalsa
 import br.paulo.tvlauncher.input.TesteTeclas
 import br.paulo.tvlauncher.listen.OuvirEstado

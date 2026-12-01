@@ -15,7 +15,6 @@ import android.view.KeyEvent
 import br.paulo.tvlauncher.family.CuidarDeLonge
 import br.paulo.tvlauncher.home.HomeCards
 import br.paulo.tvlauncher.home.HomeCardsTv
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.panel.PainelControle
 import br.paulo.tvlauncher.settings.Extras

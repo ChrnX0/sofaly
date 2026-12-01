@@ -6,7 +6,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import br.paulo.tvlauncher.family.ModoVisita
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.input.AtalhosVoz
 import br.paulo.tvlauncher.player.avisar
 import br.paulo.tvlauncher.settings.Extras

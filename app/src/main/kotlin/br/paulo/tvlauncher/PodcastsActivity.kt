@@ -11,7 +11,6 @@ import android.widget.EditText
 import android.widget.FrameLayout
 import br.paulo.tvlauncher.home.CruzLogica
 import br.paulo.tvlauncher.home.SonsCruz
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.listen.CapaOuvir
 import br.paulo.tvlauncher.listen.CruzOuvir
 import br.paulo.tvlauncher.listen.IconeOuvir

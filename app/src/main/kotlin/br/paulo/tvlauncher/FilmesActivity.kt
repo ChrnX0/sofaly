@@ -23,7 +23,6 @@ import br.paulo.tvlauncher.home.FundoFicha
 import br.paulo.tvlauncher.home.GridRequest
 import br.paulo.tvlauncher.home.IconeMidia
 import br.paulo.tvlauncher.home.TituloCard
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.input.SegurarOk
 import br.paulo.tvlauncher.panel.PainelCatalogo
 import br.paulo.tvlauncher.player.BarraTempo

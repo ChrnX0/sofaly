@@ -10,7 +10,6 @@ import br.paulo.tvlauncher.backup.DriveRegras
 import br.paulo.tvlauncher.backup.Nuvem
 import br.paulo.tvlauncher.backup.NuvemBackup
 import br.paulo.tvlauncher.backup.RetornoNuvem
-import br.paulo.tvlauncher.home.abrir
 import java.io.IOException
 import java.io.InputStream
 import java.net.HttpURLConnection

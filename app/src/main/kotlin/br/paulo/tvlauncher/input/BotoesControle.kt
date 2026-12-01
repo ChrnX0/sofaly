@@ -17,7 +17,6 @@ import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.VigiaTrailer
 import br.paulo.tvlauncher.family.CuidarDeLonge
 import br.paulo.tvlauncher.home.Home
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.network.Cenas
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
 

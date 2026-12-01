@@ -9,7 +9,6 @@ import br.paulo.tvlauncher.FilaAppsActivity
 import br.paulo.tvlauncher.PainelApps
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.Diario
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.panel.PainelVizinhos
 import br.paulo.tvlauncher.panel.PainelWeb
 import java.net.HttpURLConnection

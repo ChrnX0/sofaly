@@ -1,6 +1,5 @@
 package br.paulo.tvlauncher.home
 
-import br.paulo.tvlauncher.player.item
 
 /**
  * Tela inicial em cruz (17/11/2026, ideia do dono; especificação em home-grupos/cruz-especificacao-2026-11-17.md):
