@@ -63,12 +63,54 @@ object StripBackground {
     const val CLIMA_VALE_MS = 3 * 3600_000L
 
     /**
-     * A foto do tempo a partir do clima salvo (pura: teste na JVM). [codigo] < 0 ou dado com mais de [CLIMA_VALE_MS]
-     * dá Vale; senão [br.paulo.tvlauncher.weather.sceneOf] + [photo], a mesma regra do [PhotoBackground] na tela.
+     * A cena de agora (pura: teste na JVM). Com [codigo] (>= 0), [br.paulo.tvlauncher.weather.sceneOf]. Sem ele (-1, ou
+     * clima velho), o sol ainda decide (revisão do #825): de noite, NIGHT; de dia, UNKNOWN (fica a foto que estava), a
+     * não ser que a de agora seja a Noite ([atual]): aí amanheceu e vira CLEAR_DAY (Vale), senão a Noite ficaria o dia todo.
      */
-    fun photoFromSaved(codigo: Int, chovendo: Boolean, eDia: Boolean, lat: Double, lon: Double, emMs: Long, agoraMs: Long): Choice {
-        if (codigo < 0 || agoraMs - emMs > CLIMA_VALE_MS || emMs > agoraMs + CLIMA_VALE_MS) return Choice.VALE
-        return photo(br.paulo.tvlauncher.weather.photoOf(br.paulo.tvlauncher.weather.sceneOf(codigo, chovendo, agoraMs, lat, lon, eDia)))
+    fun sceneNow(codigo: Int, chovendo: Boolean, agoraMs: Long, lat: Double, lon: Double, eDia: Boolean,
+                 atual: $W.WeatherScene): $W.WeatherScene {
+        if (codigo >= 0) return $W.sceneOf(codigo, chovendo, agoraMs, lat, lon, eDia)
+        if (!$W.Astronomia.eDia(agoraMs, lat, lon, eDia)) return $W.WeatherScene.NIGHT
+        return if (atual == $W.WeatherScene.NIGHT) $W.WeatherScene.CLEAR_DAY else $W.WeatherScene.UNKNOWN
+    }
+
+    /** O código do clima salvo, ou -1 quando passou de [CLIMA_VALE_MS] (ou vem do futuro: relógio acertado). */
+    fun codigoValido(codigo: Int, emMs: Long, agoraMs: Long): Int =
+        if (codigo < 0 || agoraMs - emMs > CLIMA_VALE_MS || emMs > agoraMs + CLIMA_VALE_MS) -1 else codigo
+
+    /** A foto do tempo a partir do clima salvo, sem cena anterior (pura: teste na JVM). */
+    fun photoFromSaved(codigo: Int, chovendo: Boolean, eDia: Boolean, lat: Double, lon: Double, emMs: Long, agoraMs: Long): Choice =
+        photo($W.photoOf(sceneNow(codigoValido(codigo, emMs, agoraMs), chovendo, agoraMs, lat, lon, eDia, $W.WeatherScene.UNKNOWN)))
+
+    /**
+     * A cena que vale no processo inteiro (revisão do #825): HOME, descanso, vidro das outras telas e /arte.jpg do
+     * painel liam regras diferentes (a HOME segurava 15 min, as outras trocavam na hora; limites de idade diferentes) e
+     * mostravam fotos diferentes. Agora todos passam por aqui: uma cena, uma espera de
+     * [br.paulo.tvlauncher.weather.WeatherScene.SEGURA_MS] (relógio monotônico), o mesmo eDia salvo.
+     */
+    class SceneHold {
+        var cena = $W.WeatherScene.UNKNOWN; private set
+        private var desde = 0L
+        /** Oferece o tempo de agora; devolve a cena que fica valendo. [agoraMono] = `SystemClock.elapsedRealtime()`. */
+        @Synchronized fun offer(codigo: Int, chovendo: Boolean, agoraMs: Long, lat: Double, lon: Double, eDia: Boolean, agoraMono: Long): $W.WeatherScene {
+            val nova = sceneNow(codigo, chovendo, agoraMs, lat, lon, eDia, cena)
+            if ($W.shouldSwitch(cena, nova, desde, agoraMono)) { cena = nova; desde = agoraMono }
+            return cena
+        }
+    }
+    val hold = SceneHold()
+    /** Só para teste: zera a cena do processo. */
+    internal var holdForTest: SceneHold = hold
+
+    private fun prefsClima(ctx: Context) = ctx.getSharedPreferences(br.paulo.tvlauncher.Prefs.CLIMA, Context.MODE_PRIVATE)
+
+    /**
+     * Quem mostra a foto passa o tempo que tem ([e], da HOME ou do descanso): a cena do processo anda e volta a foto.
+     * O eDia vem do salvo, o mesmo de [fotoAgora] (perto dos polos, sem nascer e pôr, a API decide).
+     */
+    fun observe(ctx: Context, e: EstadoCeu): Choice {
+        val eDia = prefsClima(ctx).getBoolean("eDia", true)
+        return photo($W.photoOf(holdForTest.offer(e.codigo, e.chovendo, e.agoraMs, e.lat, e.lon, eDia, android.os.SystemClock.elapsedRealtime())))
     }
 
     /**
@@ -76,14 +118,16 @@ object StripBackground {
      * "Do tema" dá null (não é foto). Quem mostra a foto da barra fora dela (o vidro das outras telas, o /arte.jpg do
      * painel, a primeira foto do [PhotoBackground]) passa por aqui, para todos mostrarem a mesma.
      */
-    fun fotoAgora(ctx: Context, escolha: Choice = choice(ctx)): Choice? = when (escolha) {
+    fun fotoAgora(ctx: Context, escolha: Choice = choice(ctx), agoraMs: Long = System.currentTimeMillis()): Choice? = when (escolha) {
         Choice.THEME -> null
         Choice.WEATHER -> {
-            val c = ctx.getSharedPreferences(br.paulo.tvlauncher.Prefs.CLIMA, Context.MODE_PRIVATE)
-            photoFromSaved(c.getInt("codigo", -1), c.getBoolean("chovendo", false), c.getBoolean("eDia", true),
+            // A cena do processo, alimentada pelo clima salvo (a HOME o grava a cada busca): a mesma de quem já mostra.
+            val c = prefsClima(ctx)
+            photo($W.photoOf(holdForTest.offer(codigoValido(c.getInt("codigo", -1), c.getLong("em", 0L), agoraMs),
+                c.getBoolean("chovendo", false), agoraMs,
                 c.getFloat("lat", br.paulo.tvlauncher.Config.LATITUDE.toFloat()).toDouble(),
                 c.getFloat("lon", br.paulo.tvlauncher.Config.LONGITUDE.toFloat()).toDouble(),
-                c.getLong("em", 0L), System.currentTimeMillis())
+                c.getBoolean("eDia", true), android.os.SystemClock.elapsedRealtime())))
         }
         else -> escolha
     }
@@ -100,9 +144,6 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
     private var mostrada: StripBackground.Choice? = StripBackground.fotoAgora(ctx, escolha)
     /** A foto mostrada agora (teste de telas). */
     internal val fotoMostrada: StripBackground.Choice? get() = mostrada
-    /** "Com o tempo": a cena que decidiu a foto e desde quando (relógio monotônico, para [shouldSwitch]). */
-    private var cena = br.paulo.tvlauncher.weather.WeatherScene.UNKNOWN
-    private var cenaDesde = 0L
     /** Versão pequena e borrada da foto (modos "Caber com fundo borrado" e "Borrar") e a cor média dela (cores dinâmicas). */
     private var borrada: Bitmap? = null
     private var corMedia = DesignTokens.NIGHT
@@ -175,11 +216,7 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
      */
     override fun atualizar(e: EstadoCeu) {
         if (escolha != StripBackground.Choice.WEATHER) return
-        val nova = br.paulo.tvlauncher.weather.sceneOf(e.codigo, e.chovendo, e.agoraMs, e.lat, e.lon)
-        val agora = android.os.SystemClock.elapsedRealtime()
-        if (!br.paulo.tvlauncher.weather.shouldSwitch(cena, nova, cenaDesde, agora)) return
-        cena = nova; cenaDesde = agora
-        val f = StripBackground.photo(br.paulo.tvlauncher.weather.photoOf(nova))
+        val f = StripBackground.observe(context, e)   // a cena do processo (a mesma do vidro e do painel)
         if (f == mostrada) return
         mostrada = f
         carregar()
