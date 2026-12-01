@@ -48,7 +48,9 @@ object TvScreens {
 
     /** Serviços do manifesto, pelo mesmo nome de classe. O ouvinte de notificações (TvNotifications.component). */
     const val NOTIFICATION_LISTENER = "OuvinteNotificacoes"
-    val SERVICES = listOf(NOTIFICATION_LISTENER)
+    /** O serviço de acessibilidade (teclas do controle, HOME, vigia de janelas). */
+    const val ACCESSIBILITY_SERVICE = "AutorizaShizukuService"
+    val SERVICES = listOf(NOTIFICATION_LISTENER, ACCESSIBILITY_SERVICE)
 
     /** Extra da tela de Configurações: qual aba abre (ConfigLauncherActivity.EXTRA_ABA aponta para cá). */
     const val CONFIG_EXTRA_TAB = "aba"

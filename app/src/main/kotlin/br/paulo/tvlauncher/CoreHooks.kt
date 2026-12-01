@@ -47,6 +47,11 @@ object CoreHooks {
             override fun isHidden(ctx: Context, pkg: String) = PrivilegioDO.estaOculto(ctx, pkg)
             override fun hide(ctx: Context, pkg: String, hidden: Boolean) = PrivilegioDO.ocultar(ctx, pkg, hidden)
             override fun grant(ctx: Context, pkg: String, permission: String) = PrivilegioDO.conceder(ctx, pkg, permission)
+            override fun permissionState(ctx: Context, pkg: String, permission: String) = PrivilegioDO.estadoPermissao(ctx, pkg, permission)
+            override fun setPermission(ctx: Context, pkg: String, permission: String, state: Int) =
+                PrivilegioDO.definirPermissao(ctx, pkg, permission, state)
+            override fun applyPolicies(ctx: Context) = PrivilegioDO.aplicar(ctx)
+            override fun reinforceVpn(ctx: Context) = PrivilegioDO.reforcarVpn(ctx)
         }
     }
 }

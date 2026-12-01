@@ -20,7 +20,6 @@ import br.paulo.tvlauncher.DesfazerRegras.Passo
 import br.paulo.tvlauncher.family.Diario
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.privilege.Debloat
-import br.paulo.tvlauncher.privilege.PrivilegioDO
 
 /**
  * Elevação 2.11: guarda os passos (prefs "desfazer", fora do backup: é sobre ESTA TV e estes dias) e desfaz.
@@ -92,7 +91,7 @@ object Desfazer {
         for (r in passo.reverso) {
             val pacote = r.substringAfter(':')
             val ocultar = r.startsWith("ocultar:")
-            if (Debloat.definir(ctx, pacote, ocultar) || PrivilegioDO.estaOculto(ctx, pacote) == ocultar) rev++
+            if (Debloat.definir(ctx, pacote, ocultar) || TvOwner.isHidden(ctx, pacote) == ocultar) rev++
         }
         desfezEm = System.currentTimeMillis()
         prefs(ctx).edit().putString("passos", DesfazerRegras.paraJson(DesfazerRegras.marcarDesfeito(todos, id))).apply()
