@@ -3,7 +3,6 @@ package br.paulo.tvlauncher.panel
 import br.paulo.tvlauncher.player.ContaMidia
 import br.paulo.tvlauncher.player.FontesMidia
 import br.paulo.tvlauncher.player.MidiaContas
-import br.paulo.tvlauncher.player.item
 import java.io.BufferedInputStream
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream

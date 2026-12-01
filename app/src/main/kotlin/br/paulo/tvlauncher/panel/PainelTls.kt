@@ -6,7 +6,6 @@ import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Log
 import br.paulo.tvlauncher.Config
-import br.paulo.tvlauncher.player.salvar
 import java.io.File
 import java.security.KeyFactory
 import java.security.KeyStore
