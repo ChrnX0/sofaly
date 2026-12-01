@@ -1,6 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
-import br.paulo.tvlauncher.MainActivity
+import br.paulo.tvlauncher.AppIdentity
 
 /**
  * Qual app está na frente agora, pelo que o serviço de acessibilidade vê (cada janela que abre).
@@ -45,5 +45,5 @@ object JanelaNaFrente {
 
     /** A NOSSA HOME está na frente (teclas coloridas e números remapeados só valem aqui, ver RemapTeclas). */
     fun homeNaFrente(ctx: android.content.Context): Boolean =
-        pacote == ctx.packageName && classe == MainActivity::class.java.name
+        pacote == ctx.packageName && classe == AppIdentity.className("MainActivity")
 }

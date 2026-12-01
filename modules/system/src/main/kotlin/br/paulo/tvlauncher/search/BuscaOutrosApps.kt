@@ -1,9 +1,8 @@
 package br.paulo.tvlauncher.search
 
-import br.paulo.tvlauncher.BuscaActivity
 
 /**
- * "Busca que continua nos outros apps" (ideia 14, 14/11/2026). No fim do resultado da busca única ([BuscaActivity]),
+ * "Busca que continua nos outros apps" (ideia 14, 14/11/2026). No fim do resultado da busca única ((BuscaActivity)),
  * uma linha por app de vídeo instalado: "Procurar “termo” no YouTube", na Netflix, no Prime Video.
  *
  * Caminho padrão do Android: Intent.ACTION_SEARCH com o termo em SearchManager.QUERY e o pacote fixo. Se o app não

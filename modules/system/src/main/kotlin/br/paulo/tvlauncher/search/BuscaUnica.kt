@@ -1,14 +1,12 @@
 package br.paulo.tvlauncher.search
 
-import br.paulo.tvlauncher.BuscaActivity
 import br.paulo.tvlauncher.alarm.Lembretes
 import br.paulo.tvlauncher.player.PlayerFiltro
 import br.paulo.tvlauncher.player.Programa
-import br.paulo.tvlauncher.player.item
 
 /**
  * Busca única da HOME e "Hoje na TV" (12/11/2026, ideias 2 e 8). Só a regra, pura e testada (BuscaUnicaTest); a tela é a
- * [BuscaActivity].
+ * (BuscaActivity).
  *
  * Uma caixa só procura em tudo o que a TV já tem guardado: canais, programas do guia (próximas 24 h), filmes, séries e
  * apps. Nada é baixado na hora: sem cache de um catálogo, aquele grupo só fica vazio.
