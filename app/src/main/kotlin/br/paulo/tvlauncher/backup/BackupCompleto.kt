@@ -66,7 +66,8 @@ object BackupCompleto {
         "world_options", "app_folders", "app_names",   // 22/11/2026: ordem/nome/escondido de cada mundo, pastas e nomes trocados dos apps
         "addons",   // addons no protocolo do Stremio (16/11/2026): a lista instalada e o aceite dos termos
         "backup_recuperacao",   // elevação 19.6: só a parte PÚBLICA da chave de recuperação (a TV restaurada segue trancando com ela)
-        "catalogo_pasta")   // elevação 8.2: o "pôster e sinopse" das pastas ligado e os nomes corrigidos à mão
+        "catalogo_pasta",   // elevação 8.2: o "pôster e sinopse" das pastas ligado e os nomes corrigidos à mão
+        "perfil_nomes")   // 01/12/2026: o nome de cada perfil ("Ana" em vez do usuário do e-mail) e a marca "manual|<conta>" do painel
     /**
      * Preferências que NÃO vão, de propósito (o AuditoriaTempoTest confere que nenhuma outra ficou esquecida):
      * "confirmacoes" (restaurar um backup não pode liberar nada sem o PIN, ver ConfirmacoesTv), "painel_log" (registro),
@@ -128,6 +129,11 @@ object BackupCompleto {
         "diario",   // ideias 58/59: linha do tempo de 7 dias (passageira) e o link do dono, que se cadastra de novo pelo painel
         "uso_local",   // ideia 67: contagem de uso das telas, só para o dono ver nesta TV; nunca sai dela
         "comunidade_apps",   // ideia 70: só a data da última busca das fichas da comunidade (cache baixado de novo)
+        // Auditoria de 01/12/2026 (o regex passou a pegar PREFS_*/ARQUIVO_* e dígitos): estas quatro são passageiras ou desta TV.
+        "cruz",   // cruz: o último item escolhido em cada categoria e o último aberto (vale 6 h); foco da HOME, refaz sozinho
+        "filtro_forcado",   // filtro noturno ligado/desligado na hora: vale até a próxima virada do horário (12 h no máximo)
+        "player_vod_m3u",   // só a contagem de filmes/episódios de cada lista M3U (cache): relida na próxima carga da lista
+        "reparo_wifi",   // hora do último reinício do reparo do Wi-Fi DESTA TV (trava de 6 h): de outro aparelho não vale
         "foto_perfil",   // só marca "esta foto foi enviada à mão" (FotoPerfil); a foto em si não vai no backup e a chave leva o e-mail
         // Ideias de 12/11/2026. "avisos_celular": as inscrições valem só com a chave VAPID do Keystore desta instalação
         // (inscrever de novo pelo painel). "desempenho" é medida por versão; "retrospectiva" se refaz no domingo; "presenca"
@@ -158,7 +164,7 @@ object BackupCompleto {
         "podcasts.json", "podcast_posicoes.json")   // rodada 2: rádios favoritas, minutos por canal
     private const val ESTADO_TUNEL = "tailscaled.state"
     /** No máximo tantas cópias por perfil vão no backup (8 contas x 5 arquivos já sobra). */
-    private const val MAX_COPIAS_PERFIL = 64
+    internal const val MAX_COPIAS_PERFIL = 64
 
     /**
      * Arquivo de files/player que vai no backup: os fixos e, desde a ideia 11 (perfis de verdade), as cópias de cada
