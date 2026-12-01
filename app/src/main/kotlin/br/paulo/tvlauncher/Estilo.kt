@@ -397,7 +397,9 @@ object Estilo {
             val jeito = focoAtual(ctx)
             view.foreground = if (!foco) null else when (jeito) {
                 br.paulo.tvlauncher.settings.FocusStyle.BOX -> fundo(ctx, 0, RAIO + 3, FOCO, 3)
-                br.paulo.tvlauncher.settings.FocusStyle.VEIL -> fundo(ctx, VEU_TINTA, RAIO + 1, VEU_BORDA, VEU_BORDA_DP)
+                // Cartão com o vidro fosco: só o fio creme por cima (o vidro claro sobre o cartão deixava o laranja do
+                // texto com 3,8:1, Placar, 01/12/2026); o cartão cresce como nos outros jeitos.
+                br.paulo.tvlauncher.settings.FocusStyle.VEIL -> fundo(ctx, 0, RAIO + 1, VEU_BORDA, VEU_BORDA_DP)
                 br.paulo.tvlauncher.settings.FocusStyle.LINE -> traco(ctx)
                 br.paulo.tvlauncher.settings.FocusStyle.RING -> fundo(ctx, 0, RAIO + ANEL_DP, TEXTO, ANEL_DP)
             }
