@@ -48,7 +48,7 @@ object BackupCompleto {
     internal val PREFS_EXTRAS = listOf("player", "painel_seguro", "mcp_seguro", "unifi_seguro", "tunel_seguro",
         "adguard_seguro",   // conta AdGuard DNS (27/11/2026): ids do servidor/aparelho da TV e a Família no DNS
         "extras", "cenas", "casa_ha", "modo_visita", "aviso_chuva", "aviso_temperatura", "clima",
-        "home_vpn",   // VPN da casa (HomeVpn, 01/12/2026): o app de VPN que a família escolheu
+        "home_vpn",   // VPN da casa (HomeVpn, 01/12/2026): o app de VPN que a família escolheu ("home_vpn_local" fica)
         "launch_on_boot",   // "Abrir ao ligar" do menu do card (CardMenu, 26/11/2026)
         "card_lock",   // controle parental do menu do card (CardMenu, 26/11/2026): apps que pedem o PIN
         "jogos",   // card Jogos (14/11/2026): grupos escolhidos, IP e app do PC
@@ -76,7 +76,9 @@ object BackupCompleto {
      * "confirmacoes" (restaurar um backup não pode liberar nada sem o PIN, ver ConfirmacoesTv), "painel_log" (registro),
      * "atualizador", "aviso_tv" e "loja_curada" (estado passageiro ou cache baixado de novo).
      */
-    internal val FORA_DE_PROPOSITO = setOf("confirmacoes", "familia_link", "familia_vistos", "plugins",   // vistos: passageiros, números dos celulares
+    internal val FORA_DE_PROPOSITO = setOf("confirmacoes",
+        "home_vpn_local",   // "nós fixamos esta VPN" só vale no aparelho que fixou (HomeVpn.aplicada)
+        "familia_link", "familia_vistos", "plugins",   // vistos: passageiros, números dos celulares
           // plugins: o OK vale para o certificado desta TV
         "wallpaper_plugins",   // plugins de fundo (18/11/2026): o OK também é por certificado desta TV
         "plugin_tiles",   // botões de outros apps (24/11/2026): OK por certificado desta TV, como "plugins"

@@ -46,13 +46,13 @@ object PainelApps {
      * Apps que o painel NUNCA oculta nem desinstala, porque sem eles a TV quebra ou o painel some:
      * o próprio launcher (HOME + Device Owner), o sistema, as Configurações, o instalador e o controle de permissões,
      * o launcher do Google (o Gemini, a página de filme e o painel do Google dependem dele, ver Config.APPS_OCULTAR)
-     * e os serviços do Google. Mais dois que mudam em tempo de execução: o teclado ativo e o app da VPN da casa (HomeVpn).
+     * e os serviços do Google. Mais dois que mudam em tempo de execução: o teclado ativo e o app da VPN sempre ativa (a da casa, HomeVpn, ou outra).
      */
     private val PROTEGIDOS_FIXOS = MenuApp.PROTEGIDOS_FIXOS   // a lista mora no MenuApp para os testes alcançarem
 
     fun protegido(ctx: Context, pacote: String): Boolean {
         if (pacote in PROTEGIDOS_FIXOS || pacote == ctx.packageName) return true
-        if (pacote == br.paulo.tvlauncher.network.HomeVpn.chosen(ctx).ifEmpty { null }) return true   // a VPN da casa
+        if (pacote == br.paulo.tvlauncher.privilege.PrivilegioDO.vpnFixada(ctx)) return true   // a VPN sempre ativa de fato
         // Teclado ativo: "pacote/.Classe". Ocultar o teclado deixaria a TV sem como digitar.
         val teclado = Settings.Secure.getString(ctx.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
         return teclado != null && teclado.substringBefore('/') == pacote

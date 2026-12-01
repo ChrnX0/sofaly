@@ -10,6 +10,7 @@ import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.network.HomeVpn
+import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.DocumentPickerActivity
 import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.ProtetorTela
@@ -209,11 +210,17 @@ object PrivilegioDO {
      * Aplica a VPN da casa ([HomeVpn]): fixa a escolhida, ou desfaz a que nós fixamos antes se a escolha virou "nenhuma".
      * Nunca tira uma VPN sempre ativa posta por outra pessoa (ver [HomeVpn.plan]). Sem Device Owner, não faz nada.
      */
-    fun aplicarVpnDaCasa(ctx: Context) {
-        if (!PlayPolicy.allowed(PlayPolicy.Power.HOME_VPN, BuildConfig.PLAY) || !somosDonos(ctx)) return
+    fun aplicarVpnDaCasa(ctx: Context): Boolean {
+        if (!PlayPolicy.allowed(PlayPolicy.Power.HOME_VPN, BuildConfig.PLAY) || !somosDonos(ctx)) return false
         val atual = vpnFixada(ctx)
-        val acao = HomeVpn.plan(HomeVpn.chosen(ctx), HomeVpn.aplicada(ctx), atual) ?: return
-        if (vpnSempreAtiva(ctx, acao.ifEmpty { null })) HomeVpn.marcarAplicada(ctx, acao)
+        val acao = HomeVpn.plan(HomeVpn.chosen(ctx), HomeVpn.aplicada(ctx), atual) ?: return true   // já está como deve
+        // vpnSempreAtiva engole a exceção do Android: confere o que ficou de fato no sistema
+        vpnSempreAtiva(ctx, acao.ifEmpty { null })
+        val ok = (vpnFixada(ctx) ?: "") == acao
+        if (ok) HomeVpn.marcarAplicada(ctx, acao)
+        // a trava de "parar/limpar" segue o app da VPN fixada agora (ExtrasDO.pacotesCriticos), não só no boot
+        ExtrasDO.travarCriticos(ctx, Extras.ligado(ctx, Extras.Chave.TRAVAR_CRITICOS))
+        return ok
     }
 
     /**
