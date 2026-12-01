@@ -146,7 +146,7 @@ class SleepingHome(private val ctx: Context) {
     private val fina: Typeface = Typeface.create("sans-serif-thin", Typeface.NORMAL)
     private val leve: Typeface = Typeface.create("sans-serif-light", Typeface.NORMAL)
     private val lugar = TextView(ctx).apply {
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f); setTextColor(0xD98EC5FF.toInt()); typeface = leve; visibility = View.GONE; maxLines = 1
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f); setTextColor(br.paulo.tvlauncher.home.DimClock.COR_DICA); typeface = leve; visibility = View.GONE; maxLines = 1
         setShadowLayer(10 * ctx.resources.displayMetrics.density, 0f, ctx.resources.displayMetrics.density, 0x59000000)
     }
     private val faixa = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
@@ -369,7 +369,7 @@ class SleepingHome(private val ctx: Context) {
         topoDireita.removeAllViews(); sofy?.stop(); sofy = null; ceuMov?.stop(); ceuMov = null
         val entrada = if (f != null && tempAgora != null) f.entrada(tempAgora, chovendo) else null
         val fr = entrada?.let { DicasClima.frase(it) }
-        // Embaixo da data, a dica que mais pesa no dia (Paulo: "tipo se vai chover?"): a do guarda-chuva, em azul de chuva.
+        // Embaixo da data, a dica que mais pesa no dia (Paulo: "tipo se vai chover?"): a do guarda-chuva, em creme (a paleta é grafite, creme e laranja; o azul só nos números de chuva).
         val dicaTopo = entrada?.let { "${ctx.getString(R.string.cl_d_guarda)}: ${ForecastText.dica(ctx, DicasClima.guardaChuva(it)).replaceFirstChar { c -> c.lowercase(ctx.resources.configuration.locales[0]) }}" }
         lugar.text = dicaTopo ?: ""; lugar.visibility = if (dicaTopo == null) View.GONE else View.VISIBLE
         if (tempAgora != null) {
