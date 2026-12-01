@@ -18,6 +18,7 @@ import br.paulo.tvlauncher.alarm.ConsumoRede
 import br.paulo.tvlauncher.alarm.Despertador
 import br.paulo.tvlauncher.listen.Podcasts
 import br.paulo.tvlauncher.observer.Caches
+import br.paulo.tvlauncher.observer.ObserverStore
 import br.paulo.tvlauncher.observer.ObserverTv
 import br.paulo.tvlauncher.player.IdadesTmdb
 import br.paulo.tvlauncher.player.InfoExternaCache
@@ -47,7 +48,7 @@ import org.json.JSONObject
  *     ([ManutencaoRegras.limparCaches]: 150 MB de cache novo desde a última, ou menos de 500 MB livres).
  *
  * Quando: alarme às [HORA] (AlarmManager, acorda o aparelho); desde 20/11/2026 a hora vem do hábito da casa que o
- * Observador aprende ([ObserverTv.quietStart], 1h a 4h, 4h sem dados). TV em uso (tela acesa com um app na frente, ou alguém
+ * Observador aprende ([ObserverStore.quietStart], 1h a 4h, 4h sem dados). TV em uso (tela acesa com um app na frente, ou alguém
  * mexeu no controle há menos de 1 h) = tenta de novo 1 h depois; passou das 5h59 = fica para a noite seguinte.
  */
 object ManutencaoNoturna {
@@ -68,7 +69,7 @@ object ManutencaoNoturna {
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
     /** Começo da janela da madrugada: o aprendido pelo Observador, ou [HORA] se ele ainda não sabe. */
-    private fun inicio(ctx: Context): Int = runCatching { ObserverTv.quietStart(ctx) }.getOrDefault(HORA)
+    private fun inicio(ctx: Context): Int = runCatching { ObserverStore.quietStart(ctx) }.getOrDefault(HORA)
 
     /** (Re)agenda a próxima. Idempotente: chamar no boot, ao ligar o serviço de acessibilidade e quando o fuso muda. */
     fun agendar(ctx: Context, quando: Long? = null) {

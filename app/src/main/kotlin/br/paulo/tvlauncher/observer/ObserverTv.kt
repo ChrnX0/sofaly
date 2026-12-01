@@ -151,7 +151,7 @@ object ObserverTv {
         var log = p.getString("log", null)
         val picoDecide = SofyLearnTv.picoReady(ctx)
         val pending = picoPending(p)
-        val use = habit(ctx).hour(hd)?.use ?: 0.0
+        val use = ObserverStore.habit(ctx).hour(hd)?.use ?: 0.0
         for (f in change.appeared) {
             // Pico em sombra (fase 2): a nota de "vale avisar?" vai ao registro; quem decide ainda é a regra (severidade ≥ WARNING).
             val vezes = ObserverCore.readLog(log, agora).let { a ->
@@ -287,16 +287,11 @@ object ObserverTv {
 
     // ---------------------------------------------------------------- hábito e sonda noturna (fase 2b)
 
-    @Volatile private var habit: ObserverHabit? = null
     @Volatile private var lastHabitAt = 0L
     @Volatile private var lastHabitSave = 0L
 
-    private fun habit(ctx: Context): ObserverHabit = habit ?: ObserverHabit.fromJson(
-        ObserverStore.learning(ctx).getString("habit", null)?.let { runCatching { org.json.JSONObject(it) }.getOrNull() })
-        .also { habit = it }
-
     /** "O que a Sofy sabe" (Brainstorm item 28): quantas horas do dia ela já conhece e quantos sinais de rede têm o normal. */
-    fun knownUseHours(ctx: Context): Int = runCatching { habit(ctx.applicationContext).let { h -> (0..23).count { h.hour(it) != null } } }.getOrDefault(0)
+    fun knownUseHours(ctx: Context): Int = runCatching { ObserverStore.habit(ctx.applicationContext).let { h -> (0..23).count { h.hour(it) != null } } }.getOrDefault(0)
     fun knownNetworkSignals(ctx: Context): Int = runCatching {
         val p = ctx.applicationContext.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE)
         ObserverStore.baseline(p).toJson().keys().asSequence().count { it != "v" }
@@ -304,7 +299,7 @@ object ObserverTv {
 
     /** Esquecer: a memória e a cópia gravada somem juntas (a próxima amostra recomeça do zero). */
     @Synchronized fun forgetUseHours(ctx: Context) {
-        habit = null; lastHabitSave = 0L
+        ObserverStore.habitCache = null; lastHabitSave = 0L
         ObserverStore.learning(ctx.applicationContext).edit().remove("habit").apply()
     }
     @Synchronized fun forgetNetworkNormal(ctx: Context) {
@@ -317,7 +312,7 @@ object ObserverTv {
         if (agora - lastHabitAt < LEARN_GAP_MS) return
         lastHabitAt = agora
         val inUse = ctx.getSystemService(android.os.PowerManager::class.java)?.isInteractive == true && Rotinas.minutosSemTecla() < 60
-        val h = habit(ctx)
+        val h = ObserverStore.habit(ctx)
         h.learn(ObserverStore.hours(agora).second, inUse)
         runCatching { SofyHabitsTv.sampleVolume(ctx, inUse, ObserverStore.hours(agora).second) }   // ideia 16: o volume de cada hora, por pessoa
         if (agora - lastHabitSave > BASE_SAVE_GAP_MS) {
@@ -326,8 +321,6 @@ object ObserverTv {
         }
     }
 
-    /** Hora em que a manutenção da madrugada (e a sonda) começa: a mais quieta desta casa, ou 4h sem dados. */
-    fun quietStart(ctx: Context): Int = habit(ctx.applicationContext).quietStart()
 
     /**
      * A sonda da madrugada (ManutencaoNoturna, depois dos passos dela): uma fotografia de todos os sinais com a casa
@@ -346,14 +339,14 @@ object ObserverTv {
         val snap = ObserverStore.blackBox.snapshot().filterValues { agora - it.at <= ObserverCore.STALE_MS }
         val usable = ObserverMorning.usableNight(snap)
         synchronized(this) {
-            val why = "${quietStart(app)}h" + if (usable) "" else "; sem internet: fora da comparação"
+            val why = "${ObserverStore.quietStart(app)}h" + if (usable) "" else "; sem internet: fora da comparação"
             val log = ObserverCore.appendLog(p.getString("log", null),
                 ObserverCore.logEntry(agora, "night", null, null, why, snap), agora)
             val e = p.edit().putString("log", log)
             if (usable) e.putString("nights", ObserverMorning.appendNight(p.getString("nights", null), ObserverMorning.nightOf(agora, snap)))
             ObserverStore.base?.let { e.putString("baseline", it.toJson().toString()) }
             e.apply()
-            habit?.let { ObserverStore.learning(app).edit().putString("habit", it.toJson().toString()).apply() }
+            ObserverStore.habitCache?.let { ObserverStore.learning(app).edit().putString("habit", it.toJson().toString()).apply() }
         }
         Log.i(TAG, "sonda da madrugada: ${snap.mapValues { it.value.value }}")
     }
@@ -677,7 +670,7 @@ object ObserverTv {
         for (i in 0 until minOf(logMax, log.length())) logNovo.put(log.get(i))
         return org.json.JSONObject()
             .put("phase", 3).put("acts", true).put("running", app != null)
-            .put("quiet_start_hour", runCatching { quietStart(ctx) }.getOrDefault(ObserverHabit.DEFAULT_HOUR))
+            .put("quiet_start_hour", runCatching { ObserverStore.quietStart(ctx) }.getOrDefault(ObserverHabit.DEFAULT_HOUR))
             .put("signals", sinais).put("now", agoraJson)
             .put("notes", ObserverCore.toJson(ObserverStore.notes(ctx)))
             .put("morning", runCatching { morning(ctx).toJson() }.getOrNull() ?: org.json.JSONObject.NULL)
@@ -698,7 +691,7 @@ object ObserverTv {
             .put("events", runCatching { SofyBusTv.json(ctx) }.getOrNull() ?: org.json.JSONObject.NULL)
             .put("last_drop", runCatching { org.json.JSONObject(ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE).getString("last_drop", null)!!) }.getOrNull() ?: org.json.JSONObject.NULL)
             .put("controllers", runCatching { ControllerBatteryTv.json() }.getOrNull() ?: org.json.JSONArray())
-            .put("night_plan", runCatching { org.json.JSONArray(SofyNight.plan(quietStart(ctx), br.paulo.tvlauncher.BackupNoturno.horarioEscolhido(ctx)).map {
+            .put("night_plan", runCatching { org.json.JSONArray(SofyNight.plan(ObserverStore.quietStart(ctx), br.paulo.tvlauncher.BackupNoturno.horarioEscolhido(ctx)).map {
                 org.json.JSONObject().put("task", it.task.name).put("at", "%02d:%02d".format(it.minuteOfDay / 60, it.minuteOfDay % 60)).put("learned", it.learned) }) }.getOrNull() ?: org.json.JSONArray())
             .put("log_total", log.length()).put("log", logNovo)
     }
@@ -706,7 +699,7 @@ object ObserverTv {
     fun report(ctx: Context): String = buildString {
         val agora = System.currentTimeMillis()
         appendLine("Observer (fase 3: observa, aprende, registra e desfaz congelamento que quebrou algo). ativa=${app != null}")
-        val hab = habit(ctx)
+        val hab = ObserverStore.habit(ctx)
         appendLine("madrugada começa às ${hab.quietStart()}h; uso por hora (0-23): " +
             (0 until 24).joinToString(" ") { h -> hab.hour(h)?.let { "${Math.round(it.use * 100)}%" } ?: "-" })
         appendLine("sinais (último valor, idade):")

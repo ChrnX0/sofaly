@@ -79,7 +79,7 @@ object BackupNoturno {
     fun minutoDoDia(ctx: Context): Int {
         val p = prefs(ctx)
         if (p.contains("minuto_do_dia")) return p.getInt("minuto_do_dia", BackupNoturnoRegras.PADRAO_MINUTO_DO_DIA)
-        return runCatching { br.paulo.tvlauncher.observer.SofyNight.backupMinute(br.paulo.tvlauncher.observer.ObserverTv.quietStart(ctx), null) }
+        return runCatching { br.paulo.tvlauncher.observer.SofyNight.backupMinute(br.paulo.tvlauncher.observer.ObserverStore.quietStart(ctx), null) }
             .getOrDefault(BackupNoturnoRegras.PADRAO_MINUTO_DO_DIA)
     }
     fun horarioEscolhido(ctx: Context): Int? = prefs(ctx).takeIf { it.contains("minuto_do_dia") }?.getInt("minuto_do_dia", 0)
