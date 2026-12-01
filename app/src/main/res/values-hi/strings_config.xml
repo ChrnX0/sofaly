@@ -124,7 +124,7 @@
     <string name="cl_apps_visita">मेहमान मोड में छिपे ऐप</string>
     <string name="cl_carregando_apps">ऐप लोड हो रहे हैं…</string>
     <string name="cl_vpn_nao_fixa">लॉन्चर कोई VPN स्थिर नहीं करता</string>
-    <string name="cl_vpn_adguard">AdGuard VPN ऐप, हमेशा चालू</string>
+    <string name="cl_vpn_sempre_ativa">%1$s, हमेशा चालू</string>
     <string name="cl_painel_navegador">ब्राउज़र पैनल</string>
     <string name="cl_painel_defina">चालू करने के लिए नीचे PIN सेट करें</string>
     <string name="cl_painel_desligou">अपने-आप बंद हुआ: बहुत बार ग़लत PIN</string>

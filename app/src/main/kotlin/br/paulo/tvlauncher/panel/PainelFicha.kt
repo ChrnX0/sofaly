@@ -71,7 +71,7 @@ object PainelFicha {
         componentes("enabled_notification_listeners").forEach { por(it, "lê as notificações") }
         componentes("assistant").forEach { por(it, "assistente de voz") }
         componentes("voice_interaction_service").forEach { por(it, "assistente de voz") }
-        if (Config.VPN_FIXA.isNotEmpty()) por(Config.VPN_FIXA, "VPN sempre ativa")
+        por(br.paulo.tvlauncher.network.HomeVpn.chosen(ctx).ifEmpty { null }, "VPN sempre ativa")
         try {
             val dpm = ctx.getSystemService(DevicePolicyManager::class.java)
             dpm.activeAdmins?.forEach { if (it.packageName != ctx.packageName) por(it.packageName, "administrador do aparelho") }

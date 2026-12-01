@@ -124,7 +124,7 @@
     <string name="cl_apps_visita">Misafir modunda gizlenen uygulamalar</string>
     <string name="cl_carregando_apps">Uygulamalar yükleniyor…</string>
     <string name="cl_vpn_nao_fixa">launcher VPN sabitlemiyor</string>
-    <string name="cl_vpn_adguard">AdGuard VPN uygulaması, her zaman açık</string>
+    <string name="cl_vpn_sempre_ativa">%1$s, her zaman açık</string>
     <string name="cl_painel_navegador">Tarayıcı paneli</string>
     <string name="cl_painel_defina">açmak için aşağıda bir PIN belirleyin</string>
     <string name="cl_painel_desligou">kendini kapattı: çok fazla yanlış PIN</string>

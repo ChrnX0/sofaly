@@ -48,6 +48,7 @@ object BackupCompleto {
     internal val PREFS_EXTRAS = listOf("player", "painel_seguro", "mcp_seguro", "unifi_seguro", "tunel_seguro",
         "adguard_seguro",   // conta AdGuard DNS (27/11/2026): ids do servidor/aparelho da TV e a Família no DNS
         "extras", "cenas", "casa_ha", "modo_visita", "aviso_chuva", "aviso_temperatura", "clima",
+        "home_vpn",   // VPN da casa (HomeVpn, 01/12/2026): o app de VPN que a família escolheu
         "launch_on_boot",   // "Abrir ao ligar" do menu do card (CardMenu, 26/11/2026)
         "card_lock",   // controle parental do menu do card (CardMenu, 26/11/2026): apps que pedem o PIN
         "jogos",   // card Jogos (14/11/2026): grupos escolhidos, IP e app do PC

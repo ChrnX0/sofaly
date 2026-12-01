@@ -124,7 +124,7 @@
     <string name="cl_apps_visita">Застосунки, приховані в гостьовому режимі</string>
     <string name="cl_carregando_apps">Завантаження застосунків…</string>
     <string name="cl_vpn_nao_fixa">лаунчер не закріплює VPN</string>
-    <string name="cl_vpn_adguard">Застосунок AdGuard VPN, завжди ввімкнений</string>
+    <string name="cl_vpn_sempre_ativa">%1$s, завжди увімкнена</string>
     <string name="cl_painel_navegador">Панель у браузері</string>
     <string name="cl_painel_defina">задайте PIN нижче, щоб увімкнути</string>
     <string name="cl_painel_desligou">вимкнулася сама: забагато неправильних PIN</string>

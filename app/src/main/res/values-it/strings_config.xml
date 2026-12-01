@@ -124,7 +124,7 @@
     <string name="cl_apps_visita">App nascoste in modalità ospiti</string>
     <string name="cl_carregando_apps">Caricamento delle app…</string>
     <string name="cl_vpn_nao_fixa">il launcher non fissa alcuna VPN</string>
-    <string name="cl_vpn_adguard">app AdGuard VPN, sempre attiva</string>
+    <string name="cl_vpn_sempre_ativa">%1$s, sempre attiva</string>
     <string name="cl_painel_navegador">Pannello nel browser</string>
     <string name="cl_painel_defina">imposta un PIN qui sotto per attivarlo</string>
     <string name="cl_painel_desligou">si è spento da solo: troppi PIN errati</string>

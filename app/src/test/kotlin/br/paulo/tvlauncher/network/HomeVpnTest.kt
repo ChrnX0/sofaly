@@ -1,0 +1,45 @@
+package br.paulo.tvlauncher.network
+
+import br.paulo.tvlauncher.CodeSource
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** VPN da casa (01/12/2026): a família escolhe o app de VPN; o launcher só desfaz o que ele mesmo fixou. */
+class HomeVpnTest {
+    @Test fun listaSemRepetidoNemONosso() {
+        assertEquals(listOf("com.celzero.bravedns", "com.wireguard.android"),
+            HomeVpn.vpnPackages(listOf("com.wireguard.android", "tv.sofaly.launcher", "com.celzero.bravedns", "", "com.wireguard.android"), "tv.sofaly.launcher"))
+    }
+
+    @Test fun okDaAVolta() {
+        val vpns = listOf("a.vpn", "b.vpn")
+        assertEquals("a.vpn", HomeVpn.next("", vpns))
+        assertEquals("b.vpn", HomeVpn.next("a.vpn", vpns))
+        assertEquals("", HomeVpn.next("b.vpn", vpns))
+        // escolhida e depois desinstalada: volta para "nenhuma" em vez de travar
+        assertEquals("", HomeVpn.next("sumiu.vpn", emptyList()))
+        assertEquals("a.vpn", HomeVpn.next("sumiu.vpn", vpns))
+    }
+
+    @Test fun planoSoMexeNoQueENosso() {
+        assertEquals("a.vpn", HomeVpn.plan("a.vpn", "", null))          // fixar a escolhida
+        assertNull(HomeVpn.plan("a.vpn", "a.vpn", "a.vpn"))             // já está: não mexe
+        assertEquals("b.vpn", HomeVpn.plan("b.vpn", "a.vpn", "a.vpn"))  // troca
+        assertEquals("", HomeVpn.plan("", "a.vpn", "a.vpn"))            // "nenhuma": tira a que nós fixamos
+        assertNull(HomeVpn.plan("", "a.vpn", "outra.vpn"))              // a pessoa trocou no Android: não tocar
+        assertNull(HomeVpn.plan("", "", "outra.vpn"))                   // nunca fixamos: não tocar
+        assertNull(HomeVpn.plan("", "", null))
+    }
+
+    @Test fun vpnFixaSaiuDoCodigo() {
+        assertFalse(CodeSource.file("Config.kt").readText().contains("const val VPN_FIXA"))
+        val doDono = CodeSource.file("PrivilegioDO.kt").readText()
+        assertTrue(doDono.contains("PlayPolicy.allowed(PlayPolicy.Power.HOME_VPN, BuildConfig.PLAY)"))
+        assertTrue(doDono.contains("aplicarVpnDaCasa(ctx)"))
+        // sem lockdown: se a VPN cair, a TV segue com internet
+        assertFalse(doDono.contains("setAlwaysOnVpnPackage(admin, pacote, true"))
+    }
+}
