@@ -62,6 +62,32 @@ class SleepingHomeTelaTest {
 
     @After fun limpar() { Forecast.dadosDeTeste = null }
 
+    /**
+     * Plano "Clima", PR 3 (01/12/2026): com o descanso no fundo de um tema (Céu, Galeria), o fundo recebe o tempo da
+     * previsão, como o da HOME. Antes ninguém chamava o atualizar dele: o Céu ficava no grafite e a Galeria sem a
+     * pintura. Fotos em app/build/telas/descanso-fundo-<tema>.png.
+     */
+    @Config(qualifiers = "pt-w960dp-h540dp-land-television-xhdpi")
+    @Test fun fundoDoTemaRecebeOTempo() {
+        for (tema in listOf(br.paulo.tvlauncher.settings.Tema.CEU, br.paulo.tvlauncher.settings.Tema.GALERIA)) {
+            Forecast.dadosDeTeste = ClimaTelaTest().previsao()
+            val a = Robolectric.buildActivity(Activity::class.java).setup().get()
+            android.provider.Settings.Global.putFloat(a.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
+            SleepingHome.setBackground(a, tema.name)
+            val s = SleepingHome(a)
+            a.setContentView(s.montar(), FrameLayout.LayoutParams(-1, -1))
+            repeat(150) { if (s.ultimoCeu == null) { Thread.sleep(100); ShadowLooper.idleMainLooper(100, TimeUnit.MILLISECONDS) } }
+            ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
+            // A foto antes da conferência: assim ela sai também quando falha (a foto do "antes" no PR).
+            MedirTela.medir(a, "descanso-fundo", "descanso-fundo-${tema.name.lowercase()}", 18f, cartao = true)
+            val e = s.ultimoCeu
+            assertTrue("${tema.name}: o fundo do descanso recebeu o tempo", e != null)
+            assertTrue("${tema.name}: com previsão, o código do tempo chega (achou ${e?.codigo})", (e?.codigo ?: -1) >= 0)
+            s.soltar(); a.finish()
+            SleepingHome.setBackground(a, SleepingHome.BG_HOME)
+        }
+    }
+
     private fun andar(lingua: String) {
         Forecast.dadosDeTeste = ClimaTelaTest().previsao()
         val a = Robolectric.buildActivity(Activity::class.java).setup().get()

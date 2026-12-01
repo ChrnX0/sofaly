@@ -166,6 +166,16 @@ class SleepingHome(private val ctx: Context) {
 
     // ------------------------------------------------------------------ montar
 
+    /**
+     * O fundo desenhado embaixo de tudo, para receber o tempo (plano "Clima", PR 3, 01/12/2026). Antes ninguém chamava o
+     * [br.paulo.tvlauncher.home.FundoVivo.atualizar] dele no descanso: o Céu ficava no grafite e a Galeria sem a pintura.
+     */
+    private var fundoVivo: View? = null
+
+    /** O último tempo passado ao fundo (para o teste de telas conferir que chegou). */
+    internal var ultimoCeu: br.paulo.tvlauncher.home.EstadoCeu? = null
+        private set
+
     fun montar(): View {
         val noFundo: (() -> Unit) -> Unit = { bloco -> Fundo.rodar("descanso-fundo") { bloco() } }
         val arquivoProprio = if (background(ctx) == BG_FILE) file(ctx) else null
@@ -178,11 +188,13 @@ class SleepingHome(private val ctx: Context) {
                 (br.paulo.tvlauncher.home.BottomBar.strip(ctx) || br.paulo.tvlauncher.home.BottomBar.rows(ctx)) &&
                 it != br.paulo.tvlauncher.home.StripBackground.Choice.THEME
         }
-        raiz.addView(when {
+        val fundo = when {
             arquivoProprio != null -> FundoMeu(ctx, noFundo, arquivoProprio).apply { setBackgroundColor(Color.BLACK) }
             fotoDaBarra != null -> br.paulo.tvlauncher.home.PhotoBackground(ctx, fotoDaBarra, noFundo)
             else -> criarFundo(ctx, backgroundTheme(ctx), decoracao = false, noFundo)
-        }, FrameLayout.LayoutParams(-1, -1))
+        }
+        fundoVivo = fundo
+        raiz.addView(fundo, FrameLayout.LayoutParams(-1, -1))
         // Véu: só luz, não caixa. Escurece um pouco em cima e embaixo, onde mora o texto, para ler em qualquer fundo.
         raiz.addView(View(ctx).apply {
             // Fita pronta e esticada (BakedGradient): o descanso fica horas na tela; degradê calculado a cada quadro pesava.
@@ -340,6 +352,10 @@ class SleepingHome(private val ctx: Context) {
         val codigo = f?.codigo ?: topo.codigo
         val agoraMs = System.currentTimeMillis()
         val eDia = Astronomia.eDia(agoraMs, lat, lon, f?.eDia ?: true)
+        // O fundo recebe o mesmo tempo que a HOME passa ao dela (MainActivity.atualizarFundo): sem dado, código -1.
+        br.paulo.tvlauncher.home.EstadoCeu(agoraMs, lat, lon, codigo ?: -1, chovendo).let { e ->
+            (fundoVivo as? br.paulo.tvlauncher.home.FundoVivo)?.let { ultimoCeu = e }
+        }
 
         // ---- topo direito: ícone do céu, temperatura, máxima/mínima; e a dica do guarda-chuva embaixo da data
         topoDireita.removeAllViews(); sofy?.stop(); sofy = null; ceuMov?.stop(); ceuMov = null
