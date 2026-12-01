@@ -129,12 +129,11 @@ object BackupCompleto {
         "diario",   // ideias 58/59: linha do tempo de 7 dias (passageira) e o link do dono, que se cadastra de novo pelo painel
         "uso_local",   // ideia 67: contagem de uso das telas, só para o dono ver nesta TV; nunca sai dela
         "comunidade_apps",   // ideia 70: só a data da última busca das fichas da comunidade (cache baixado de novo)
-        // Auditoria de 01/12/2026 (o regex passou a pegar PREFS_*/ARQUIVO_* e dígitos): estas cinco são passageiras.
+        // Auditoria de 01/12/2026 (o regex passou a pegar PREFS_*/ARQUIVO_* e dígitos): estas quatro são passageiras ou desta TV.
         "cruz",   // cruz: o último item escolhido em cada categoria e o último aberto (vale 6 h); foco da HOME, refaz sozinho
         "filtro_forcado",   // filtro noturno ligado/desligado na hora: vale até a próxima virada do horário (12 h no máximo)
         "player_vod_m3u",   // só a contagem de filmes/episódios de cada lista M3U (cache): relida na próxima carga da lista
         "reparo_wifi",   // hora do último reinício do reparo do Wi-Fi DESTA TV (trava de 6 h): de outro aparelho não vale
-        "aviso_tv_ultimo",   // o último aviso mostrado (cartão do protetor antigo): passageiro
         "foto_perfil",   // só marca "esta foto foi enviada à mão" (FotoPerfil); a foto em si não vai no backup e a chave leva o e-mail
         // Ideias de 12/11/2026. "avisos_celular": as inscrições valem só com a chave VAPID do Keystore desta instalação
         // (inscrever de novo pelo painel). "desempenho" é medida por versão; "retrospectiva" se refaz no domingo; "presenca"
