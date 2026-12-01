@@ -20,15 +20,21 @@ class NetListingCache<T>(private val relogio: () -> Long, private val validadeMs
 
     private class Entrada<T>(val em: Long, val itens: List<T>)
     private val mapa = LinkedHashMap<String, Entrada<T>>()
+    /** Quantas vezes cada pasta foi esquecida: uma listagem que começou antes de um [esquecer] não é guardada. */
+    private val geracao = HashMap<String, Long>()
 
     /** A listagem guardada de [chave], se ainda vale; senão chama [listar] (fora da trava: rede é lenta) e guarda. */
     fun obter(chave: String, listar: () -> List<T>): List<T> {
         val agora = relogio()
+        val antes: Long
         synchronized(mapa) {
             mapa[chave]?.let { if (agora - it.em in 0 until validadeMs) return it.itens else mapa.remove(chave) }
+            antes = geracao[chave] ?: 0L
         }
         val itens = listar()   // falhou = exceção sobe e nada fica guardado
         synchronized(mapa) {
+            // Alguém gravou/criou/apagou enquanto a rede respondia: esta lista pode ser a de antes. Devolve, não guarda.
+            if ((geracao[chave] ?: 0L) != antes) return itens
             mapa.remove(chave)
             mapa[chave] = Entrada(agora, itens)
             while (mapa.size > max) mapa.remove(mapa.keys.first())
@@ -37,5 +43,5 @@ class NetListingCache<T>(private val relogio: () -> Long, private val validadeMs
     }
 
     /** A pasta mudou (gravou, criou, apagou): a próxima pergunta lista de novo. */
-    fun esquecer(chave: String) { synchronized(mapa) { mapa.remove(chave) } }
+    fun esquecer(chave: String) { synchronized(mapa) { mapa.remove(chave); geracao[chave] = (geracao[chave] ?: 0L) + 1 } }
 }

@@ -214,9 +214,11 @@ object BarraIlha {
      * voz, clima) é mais larga que a da direita (câmbio, data), ela andava ~150 px para a direita. Agora fica no centro
      * e o texto usa só o espaço que cabe dos DOIS lados: 2 × o lado mais curto até uma asa, menos o resto da ilha
      * (hora, fio, folgas). O que não couber rola (marquee). Posições em px na tela; [min]/[max] também em px.
+     * Menos que [min]: 0 = sem texto (forçar o mínimo fazia a ilha passar por cima da asa; Revisão, 01/12/2026).
      */
     fun larguraFocoCentrada(inicio: Int, fim: Int, centro: Int, resto: Int, min: Int, max: Int): Int {
         val meio = minOf(centro - inicio, fim - centro)
-        return (2 * meio - resto).coerceIn(min, max)
+        val l = 2 * meio - resto
+        return if (l < min) 0 else l.coerceAtMost(max)
     }
 }
