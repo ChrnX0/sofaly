@@ -55,7 +55,6 @@ class StripScreenTest {
         try {
             esperar(); esperar()
             val cruz = a.cruz!!
-            assertTrue("barra única ligada", cruz.faixa)
             cruz.requestFocus(); esperar()
             fun tecla(k: Int) { cruz.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, k)); cruz.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, k)); esperar() }
             foto(a.window.decorView, "faixa-$idioma")

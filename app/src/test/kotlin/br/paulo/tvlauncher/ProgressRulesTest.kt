@@ -27,18 +27,15 @@ class ProgressRulesTest {
 
 class HomeCruzModoTest {
     /**
-     * O #754 pôs `silencioso` entre o campo de modo e o setter dele: o setter passou a ser do `silencioso` e o tique de 1 min
-     * refazia o modo (cards pulando). A linha seguinte a `var faixa` tem que ser o setter que reaplica o modo;
-     * `silencioso` não tem setter.
+     * O #754 pôs um setter no campo `silencioso`: o tique de 1 min passou a refazer o modo (cards pulando). `silencioso` é
+     * um campo simples, sem setter. (Desde 01/12/2026 a HOME é só a barra única e o campo de modo `faixa` não existe mais.)
      */
-    @Test fun faixaReaplicaOModoESilenciosoNao() {
+    @Test fun silenciosoNaoTemSetter() {
         val l = CodeSource.file("HomeCruz.kt").readLines()
-        val i = l.indexOfFirst { it.trim() == "var faixa = false" }
-        org.junit.Assert.assertTrue("var faixa sumiu", i >= 0)
-        org.junit.Assert.assertTrue(l[i + 1], l[i + 1].trim().startsWith("set(v)") && "aplicarModo()" in l[i + 1])
         val j = l.indexOfFirst { it.trim() == "var silencioso = false" }
         org.junit.Assert.assertTrue("var silencioso sumiu", j >= 0)
         org.junit.Assert.assertFalse(l[j + 1], l[j + 1].trim().startsWith("set("))
+        org.junit.Assert.assertFalse("o modo faixa não existe mais", l.any { it.trim().startsWith("var faixa") })
     }
 }
 
