@@ -309,6 +309,9 @@ private fun MainActivity.montarGaveta(pilula: View) {
     // Muitos itens (música, alarme, timer, contagem...) não cabem: a fileira rola, e o chip em foco entra na tela
     // (Revisão do #829: sem isto os últimos chips ficavam com largura 0 e o foco parava num chip invisível).
     val rolo = android.widget.HorizontalScrollView(this).apply {
+        // O HorizontalScrollView nasce focável e, com ele no caminho, [chipsVivos] devolvia o rolo no lugar dos chips
+        // (Revisão do #832): a ilha pegava foco sem item vivo e o ▲ até o chip se perdia. Quem foca é o chip.
+        isFocusable = false
         isHorizontalScrollBarEnabled = false
         isHorizontalFadingEdgeEnabled = true
         setFadingEdgeLength(dp(24))
@@ -365,11 +368,12 @@ internal fun MainActivity.naGaveta(v: View): Boolean {
 }
 
 /** Os chips que estão de pé (pílulas focáveis e visíveis, sem contar a própria gaveta, que pode estar fechada). */
-private fun chipsVivos(g: ViewGroup): List<View> {
+internal fun chipsVivos(g: ViewGroup): List<View> {
     val r = ArrayList<View>()
     fun andar(v: View) {
         if (v.visibility != View.VISIBLE) return
-        if (v !== g && v.isFocusable) { r += v; return }
+        // O rolo (HorizontalScrollView) é só o trilho dos chips: nunca conta como chip, mesmo se algum dia ficar focável.
+        if (v !== g && v.isFocusable && v !is android.widget.HorizontalScrollView) { r += v; return }
         if (v is ViewGroup) for (i in 0 until v.childCount) andar(v.getChildAt(i))
     }
     for (i in 0 until g.childCount) andar(g.getChildAt(i))
