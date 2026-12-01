@@ -106,6 +106,9 @@ class IlhaCompactaTelaTest {
         val main = CodeSource.file("MainActivity.kt").readText()
         assertTrue("▲ da cruz não abre a gaveta antes de focar o chip", "focarBotaoDaIlha(b)" in main)
         assertTrue("o clima não foi para a asa da direita", corpo("private fun MainActivity.montarAsas(").let { c -> c.any { "txtTemp.parent" in it } && c.any { "direita.addView(bloco" in it } })
+        assertTrue("o foco na gaveta não recolhe os outros chips", gaveta.any { "recolherChips(gaveta" in it })
+        assertTrue("fechar a gaveta não devolve os chips ao que eram", corpo("internal fun MainActivity.fecharGaveta(").any { "restaurarChips(" in it })
+        assertTrue("sumiu a dica de teclas na gaveta", l.none { "para ver os outros" in it })
         assertTrue("as asas não compactam os ícones", corpo("private fun MainActivity.asasSoIcones(").any { "compactarSoIcone(" in it })
     }
 }
