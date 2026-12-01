@@ -174,7 +174,9 @@
   "menorSp": 18,
   "foco": true,
   "cortes": [],
-  "sobrepostos": [],
+  "sobrepostos": [
+   "مشاهدة × ١٢ : ٠٠"
+  ],
   "soCor": [],
   "contraste": [],
   "semNome": []

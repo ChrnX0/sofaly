@@ -186,7 +186,7 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
 }
 
 /** A Ilha mora no alto à direita, junto com Wi-Fi, engrenagem e hora (barra única; 28/11/2026). */
-internal fun MainActivity.ilhaNoCanto(): Boolean = cruz?.faixa == true
+internal fun MainActivity.ilhaNoCanto(): Boolean = cruz != null
 
 /**
  * Ilha com asas (barra única; Paulo escolheu a opção C em 30/11/2026, maquete https://claude.ai/artifact/TZSgB9oBjxPUPZ68iQc5mB).
@@ -560,25 +560,10 @@ private const val ASA_DESLIZE = 80
 private const val ILHA_VIDRO = 0x8C282828.toInt()
 
 /**
- * Põe o mundo em foco na pílula (modo [WorldLabel.Place.PILL]) e tira o nome da coluna. Sem pílula (outra barra) ou no
- * modo coluna, a coluna mostra o nome como antes.
+ * O mundo em foco já mora na linha dele, acima dos cards (barra única): a pílula da Ilha fica só com a hora, sem repetir.
  */
-internal fun MainActivity.mundoNaIlha(c: HomeCruz.Categoria) {
-    val mundo = ilhaMundo
-    // Barra única: o mundo já está na linha dele, acima dos cards; a pílula fica só com a hora (sem repetir).
-    if (cruz?.faixa == true) { mundo?.visibility = View.GONE; return }
-    val naPilula = mundo != null && WorldLabel.place(this) == WorldLabel.Place.PILL
-    cruz?.nomeNaColuna(!naPilula)
-    if (!naPilula || mundo == null) return
-    if (ilhaMundoNome?.text?.toString() == c.nome && mundo.visibility == View.VISIBLE) return
-    // A pílula muda de largura deslizando para os dois lados (centro fixo); o mundo novo acende junto.
-    if (capaPronta && !semAnimacoes()) {
-        (ilhaPilula?.parent as? ViewGroup)?.let { transicaoNaIlha(it, android.transition.ChangeBounds()) }
-        mundo.alpha = 0.35f; mundo.animate().alpha(1f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).start()
-    }
-    ilhaMundoIcone?.setImageDrawable(icCruz("ilha:" + c.cat.id, WorldLabel.tipo(c.cat)))   // outra cópia do desenho da categoria
-    ilhaMundoNome?.text = c.nome
-    mundo.visibility = View.VISIBLE
+internal fun MainActivity.mundoNaIlha(@Suppress("UNUSED_PARAMETER") c: HomeCruz.Categoria) {
+    ilhaMundo?.visibility = View.GONE
 }
 
 /** Fora da thread da tela: o que a Ilha lê de banco/agenda/sistema. Modo visita fecha a agenda (como no "Bom dia"). */

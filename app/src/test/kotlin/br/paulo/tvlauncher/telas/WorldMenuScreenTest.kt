@@ -52,7 +52,6 @@ class WorldMenuScreenTest {
         saida.mkdirs()
         val app = RuntimeEnvironment.getApplication()
         SplashOverlay.setEnabled(app, false)
-        br.paulo.tvlauncher.home.BottomBar.setMode(app, br.paulo.tvlauncher.home.BottomBar.Mode.CROSS)   // estas fotos são da cruz; a barra única tem a dela (StripScreenTest)
         LayoutHome.definirBarraCruz(app, LayoutHome.BarraCruz.ILHA)
         LayoutHome.definirIconesCruz(app, IconeCruz.Estilo.OBJETO)
         System.setProperty("https.proxyHost", "127.0.0.1"); System.setProperty("https.proxyPort", "9")
@@ -63,7 +62,7 @@ class WorldMenuScreenTest {
             val cruz = a.cruz!!
             cruz.requestFocus()
             fun tecla(k: Int) { cruz.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, k)); cruz.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, k)); esperar() }
-            repeat(8) { tecla(KeyEvent.KEYCODE_DPAD_LEFT) }
+            repeat(8) { tecla(KeyEvent.KEYCODE_DPAD_UP) }   // barra única: ▲ sobe de mundo até o 1º
             var achou = 0
             while (true) {
                 val c = cruz.categoriaAtual() ?: break
@@ -83,7 +82,9 @@ class WorldMenuScreenTest {
                     d.dismiss(); esperar(); achou++
                 }
                 val antes = c.nome
-                tecla(KeyEvent.KEYCODE_DPAD_RIGHT)
+                // ▼ desce ao próximo mundo; em mundo de grade (2 linhas) primeiro desce a linha, por isso até 12 toques
+                var toques = 0
+                do { tecla(KeyEvent.KEYCODE_DPAD_DOWN); toques++ } while (cruz.categoriaAtual()?.nome == antes && toques < 12)
                 if (cruz.categoriaAtual()?.nome == antes) break
             }
             assertEquals("passou por Ferramentas e Assistir", 2, achou)

@@ -158,14 +158,7 @@ class FineTuneActivity : Activity() {
         Ajuste(R.string.cs_cantos, { nomeCantos(CardStyle.corners(this)) }) { passo ->
             nomeCantos(CardStyle.next(this, CardStyle.KEY_CORNERS, CardStyle.corners(this), passo))
         },
-        Ajuste(R.string.cs_brilho, { nomeBrilho(CardStyle.glow(this)) }) { passo ->
-            nomeBrilho(CardStyle.next(this, CardStyle.KEY_GLOW, CardStyle.glow(this), passo))
-        },
-    ) + (if (br.paulo.tvlauncher.home.BottomBar.mode(this) == br.paulo.tvlauncher.home.BottomBar.Mode.CROSS) listOf(
-        // Tamanho da cruz só vale no jeito cruz (MainActivity ignora com a barra embaixo): na barra a linha não aparece.
-        Ajuste(R.string.cs_tamanho, { nomeTamanho(CardStyle.size(this)) }) { passo ->
-            nomeTamanho(CardStyle.next(this, CardStyle.KEY_SIZE, CardStyle.size(this), passo))
-        }) else emptyList()) + listOf(
+    ) + listOf(
         // Fundo (BackgroundStyle, item 2): cor por cima / sólida, cor, desfoque, transição e "novo fundo agora".
         Ajuste(R.string.bg_tintura, { nomeTintura(BackgroundStyle.tint(this)) }) { passo ->
             nomeTintura(BackgroundStyle.Tint.entries[BackgroundStyle.next(this, BackgroundStyle.KEY_TINT, BackgroundStyle.tint(this), BackgroundStyle.Tint.entries.size, passo)])
@@ -390,16 +383,6 @@ class FineTuneActivity : Activity() {
             CardStyle.Corners.SQUARE -> R.string.cs_retos
             CardStyle.Corners.DEFAULT -> R.string.ck_padrao
             CardStyle.Corners.ROUND -> R.string.cs_redondos
-        })
-        fun Activity.nomeBrilho(k: CardStyle.Glow) = getString(when (k) {
-            CardStyle.Glow.OFF -> R.string.cs_sem
-            CardStyle.Glow.SOFT -> R.string.cs_suave
-            CardStyle.Glow.STRONG -> R.string.cs_forte
-        })
-        fun Activity.nomeTamanho(k: CardStyle.Size) = getString(when (k) {
-            CardStyle.Size.SMALL -> R.string.cs_menor
-            CardStyle.Size.DEFAULT -> R.string.ck_padrao
-            CardStyle.Size.LARGE -> R.string.cs_maior
         })
     }
 

@@ -2271,9 +2271,7 @@ class MainActivity : Activity() {
         }
         cruz = c
         c.id = View.generateViewId()
-        c.detalheEmCima = true   // 23/11/2026: os detalhes moram no canto de cima em todas as barras (Paulo)
-        // 24/11/2026: a barra única (mundo ▲ ▼, cards ◀ ▶), o jeito de fábrica; cards com a arte de TV de cada app.
-        c.faixa = br.paulo.tvlauncher.home.BottomBar.strip(this)
+        // A barra única (mundo ▲ ▼, cards ◀ ▶) é a HOME inteira (01/12/2026); cards com a arte de TV de cada app.
         c.opcoesFaixa = br.paulo.tvlauncher.home.StripHome.options(this)
         c.bannerDe = { item, pronto -> bannerDaFaixa(item, pronto) }
         c.aoMudar = { cat, item -> arteDoItem(item); vitrineDoItem(item); mundoNaIlha(cat) }
@@ -2294,12 +2292,6 @@ class MainActivity : Activity() {
             }
         }
         c.aoPasso = { t -> deslizarArte(t) }
-        // Ajuste fino (CardStyle): brilho atrás do escolhido e tamanho da cruz, com o centro no cruzamento (não sai do lugar).
-        c.brilho = br.paulo.tvlauncher.settings.CardStyle.glow(this).alpha
-        br.paulo.tvlauncher.settings.CardStyle.size(this).scale.takeIf { it != 1f && !c.faixa }?.let { k ->
-            val d = resources.displayMetrics.density
-            c.pivotX = HomeCruz.COLUNA * d; c.pivotY = HomeCruz.LINHA * d; c.scaleX = k; c.scaleY = k
-        }
         raizCruz = raiz
         vigiarTela()
         montarBarraCruz(raiz, c)
@@ -2424,9 +2416,7 @@ class MainActivity : Activity() {
         else ilhaPilula?.animate()?.alpha(if (recolher) 1f else 0f)?.translationY(if (recolher) 0f else -dp(16).toFloat())?.setDuration(d)?.start()
         ilhaVeu?.animate()?.alpha(if (recolher) 0f else 1f)?.setDuration(d)?.start()
         relogioCruz?.animate()?.alpha(if (recolher) 1f else 0.35f)?.setDuration(d)?.start()
-        // Na barra única os cards moram no pé da tela: descer 34 dp os cortaria (visto na Sala, v478734: com o foco na barra
-        // de cima, a barra única descia e ficava cortada na borda de baixo). A descida só vale para a cruz.
-        if (cruz?.faixa != true) cruz?.animate()?.translationY(if (recolher) 0f else dp(34).toFloat())?.setDuration(d)?.start()
+        // Os cards moram no pé da tela: descer 34 dp os cortaria (visto na Sala, v478734), então a barra única não desce.
     }
 
     /** Relógio grande da barra RELOGIO: hora, data por extenso e o tempo de agora (espelha a pílula do clima). */
