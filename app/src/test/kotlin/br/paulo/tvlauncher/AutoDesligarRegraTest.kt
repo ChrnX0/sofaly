@@ -28,4 +28,19 @@ class AutoDesligarRegraTest {
     @Test fun teclaDepoisDaMidiaReiniciaTudo() {
         assertEquals(80 * min, AutoDesligarRegra.prazo(50 * min, 20 * min, 30))
     }
+
+    // ---- Revisão do #809: som para dormir com timer ----
+
+    @Test fun ruidoComTimerSeguraEReconfereACadaMinuto() {
+        val agora = 1_000_000L
+        // "Até a noite acabar": 6 h pela frente, mas reconfere em 1 min (parou antes = a conta volta já).
+        assertEquals(AutoDesligarRegra.CONFERIR_RUIDO_MS, AutoDesligarRegra.seguraPeloRuido("ruido", true, agora + 6 * 3_600_000L, agora))
+        // Faltando 20 s, reconfere logo depois do fim.
+        assertEquals(21_000L, AutoDesligarRegra.seguraPeloRuido("ruido", true, agora + 20_000L, agora))
+        // Parado, pausado, sem timer ou outro tipo de som: não segura.
+        assertEquals(null, AutoDesligarRegra.seguraPeloRuido("ruido", false, agora + 60_000L, agora))
+        assertEquals(null, AutoDesligarRegra.seguraPeloRuido("ruido", true, 0L, agora))
+        assertEquals(null, AutoDesligarRegra.seguraPeloRuido("radio", true, agora + 60_000L, agora))
+        assertEquals(null, AutoDesligarRegra.seguraPeloRuido(null, true, agora + 60_000L, agora))
+    }
 }

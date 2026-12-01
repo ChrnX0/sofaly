@@ -36,8 +36,6 @@ object SleepNoise {
     const val SUBIDA_MS = 8_000L
     /** O fim devagar dura no máximo isto (e no máximo 1/3 do timer). */
     const val DESCIDA_MAX_MS = 10 * 60_000L
-    /** Sem teto da noite, o volume da TV desce até esta porcentagem ao começar (nunca sobe). */
-    const val VOLUME_PADRAO_PCT = 30
 
     /**
      * Gerador do ruído. [semente] fixa = a mesma sequência sempre (o teste repete exato). Xorshift de 32 bits: rápido,
@@ -119,19 +117,41 @@ object SleepNoise {
         return alvo * subida * fim
     }
 
+    /**
+     * Quanto o ganho pode SUBIR por bloco de [blocoMs]: do zero ao [GANHO_INICIAL] em [SUBIDA_MS], como no começo.
+     * Descer não tem limite (o fim devagar já é suave).
+     */
+    fun subidaMaxima(blocoMs: Long): Float = GANHO_INICIAL * blocoMs / SUBIDA_MS
+
+    /**
+     * O ganho do próximo bloco: o [alvo] de [ganho], mas subindo no máximo [subidaMaxima] por bloco a partir do [antes].
+     * Trocar o timer no meio do fim devagar ("Desligado" ou "+15 min" no menu Som) fazia o ganho pular de ~0,03 para
+     * 0,35 em 100 ms, uns 20 dB de uma vez de madrugada (revisão do #809). Agora volta devagar.
+     */
+    fun suavizar(antes: Float, alvo: Float, blocoMs: Long): Float = min(alvo, antes + subidaMaxima(blocoMs))
+
     /** Já acabou (o fim devagar chegou ao zero)? */
     fun acabou(decorridoMs: Long, totalMs: Long): Boolean = totalMs > 0 && decorridoMs >= totalMs
 
     /**
-     * O volume da TV ao começar (0..[max]): desce até o teto da noite [tetoPct] (null = sem teto: [VOLUME_PADRAO_PCT]),
+     * O volume da TV ao começar (0..[max]): desce até o teto da noite [tetoPct] (null = sem teto: não mexe),
      * nunca sobe acima de [atual]. Volume já zerado fica zerado (a pessoa calou de propósito).
      */
     fun volumeInicial(atual: Int, max: Int, tetoPct: Int?): Int {
         if (max <= 0 || atual <= 0) return atual.coerceAtLeast(0)
-        val pct = (tetoPct ?: VOLUME_PADRAO_PCT).coerceIn(0, 100)
+        // Sem teto (de dia): não mexe. O ruído já começa baixo e sobe devagar; baixar a TV de dia e nunca devolver deixava
+        // o volume mais baixo sem explicação (revisão do #809).
+        val pct = (tetoPct ?: return atual).coerceIn(0, 100)
         val limite = (max * pct / 100).coerceAtLeast(1)
         return min(atual, limite)
     }
+
+    /**
+     * O volume para devolver quando o ruído acaba: o de [antes], se o volume [atual] ainda é o que o ruído pôs ([posto]:
+     * ninguém mexeu) e não é [noite] (de madrugada a TV não sobe sozinha; o volume baixo fica). null = não mexe.
+     */
+    fun volumeDeVolta(antes: Int, posto: Int, atual: Int, noite: Boolean): Int? =
+        if (antes < 0 || noite || atual != posto || antes <= atual) null else antes
 
     /** Minutos que faltam até [fimEm] (relógio do aparelho), arredondado para cima; 0 = sem timer ou já passou. */
     fun minutosRestantes(fimEm: Long, agora: Long): Int =

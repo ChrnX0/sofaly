@@ -124,7 +124,7 @@ class SleepNoiseTest {
             val v = SleepNoise.volumeInicial(atual, max, teto)
             assertTrue("atual=$atual max=$max teto=$teto -> $v", v <= atual && v >= 0)
         }
-        assertEquals(30, SleepNoise.volumeInicial(80, 100, null))
+        assertEquals(80, SleepNoise.volumeInicial(80, 100, null))   // de dia (sem teto) não mexe
         assertEquals(20, SleepNoise.volumeInicial(80, 100, 20))
         assertEquals(10, SleepNoise.volumeInicial(10, 100, 50))
         assertEquals(0, SleepNoise.volumeInicial(0, 100, null))
@@ -137,5 +137,29 @@ class SleepNoiseTest {
         assertEquals(0, SleepNoise.minutosRestantes(500, 1000))
         assertEquals(1, SleepNoise.minutosRestantes(1000 + 1, 1000))
         assertEquals(30, SleepNoise.minutosRestantes(1000 + 30 * 60_000L, 1000))
+    }
+
+    // ---- Revisão do #809 ----
+
+    @Test fun trocarOTimerNoFimDevagarNaoPulaOVolume() {
+        val bloco = 100L
+        // No fim devagar (~0,03) a pessoa escolheu "Desligado": o alvo volta a 0,35, mas sobe devagar.
+        var g = 0.03f
+        val passos = mutableListOf<Float>()
+        repeat(200) { g = SleepNoise.suavizar(g, SleepNoise.GANHO_INICIAL, bloco); passos += g }
+        assertTrue(passos.first() - 0.03f <= SleepNoise.subidaMaxima(bloco) + 1e-6f)
+        assertEquals(SleepNoise.GANHO_INICIAL, passos.last(), 1e-6f)
+        // Do mínimo ao alvo leva o mesmo que a subida do começo (8 s), não 100 ms.
+        val blocosAteOAlvo = passos.indexOfFirst { it >= SleepNoise.GANHO_INICIAL - 1e-6f } + 1
+        assertTrue("$blocosAteOAlvo", blocosAteOAlvo >= 70)
+        // Descer não tem freio: o fim devagar segue igual.
+        assertEquals(0.01f, SleepNoise.suavizar(0.3f, 0.01f, bloco), 1e-6f)
+    }
+
+    @Test fun volumeVoltaNoFimSoSeNinguemMexeu() {
+        assertEquals(60, SleepNoise.volumeDeVolta(antes = 60, posto = 20, atual = 20, noite = false))
+        assertEquals(null, SleepNoise.volumeDeVolta(60, 20, 35, false))   // a pessoa mudou o volume: fica o dela
+        assertEquals(null, SleepNoise.volumeDeVolta(60, 20, 20, true))    // de madrugada a TV não sobe sozinha
+        assertEquals(null, SleepNoise.volumeDeVolta(-1, -1, 20, false))   // o ruído não baixou nada
     }
 }

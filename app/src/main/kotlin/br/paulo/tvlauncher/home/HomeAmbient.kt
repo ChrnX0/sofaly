@@ -30,10 +30,15 @@ internal fun MainActivity.reagendarAmbiente() {
 
 internal fun MainActivity.tocandoAgora() = capsulaPronta && capsulaTocando.visibility == View.VISIBLE && barrasTocando.tocando
 
-internal fun MainActivity.entrarAmbiente() {
+/**
+ * [pedido] = o descanso foi pedido (Voltar duas vezes, "Descansar a tela" do ruído): entra mesmo com o som tocando e
+ * com o esmaecer automático desligado. Sem isso o ruído (a pílula Tocando sempre acesa) recusava e a HOME ficava clara a
+ * noite inteira (revisão do #809).
+ */
+internal fun MainActivity.entrarAmbiente(pedido: Boolean = false) {
     val c = cruz ?: return
     if (ambiente || !homeNaFrente) return
-    if (!CruzOnda3.entraAmbiente(CruzOnda3.ligado(this, CruzOnda3.CHAVE_AMBIENTE), c.hasFocus() || c.isFocused, todosAbertos,
+    if (!pedido && !CruzOnda3.entraAmbiente(CruzOnda3.ligado(this, CruzOnda3.CHAVE_AMBIENTE), c.hasFocus() || c.isFocused, todosAbertos,
             menuAberto?.isShowing == true, tocandoAgora())) { reagendarAmbiente(); return }
     ambiente = true
     (fundo as? WallpaperPluginView)?.ocioso(true)
@@ -207,6 +212,11 @@ internal fun MainActivity.descansarAgora() {
     br.paulo.tvlauncher.Fundo.rodar("descansar") {
         val r = br.paulo.tvlauncher.TvShell.run(this, "cmd dreams start-dreaming", 5_000)
         // Vindo de outra tela (o Rádio), a HOME só fica "na frente" depois do onResume: espera um pouco.
-        if (r == null) ui.postDelayed({ if (!isDestroyed) entrarAmbiente() }, 600)
+        // Com a home que escurece (o padrão), ela escurece já, mesmo com o som tocando; senão, o ambiente da cruz.
+        if (r == null) ui.postDelayed({
+            if (isDestroyed) return@postDelayed
+            if (HomeDimmer.on(this) && dimmer.descansarAgora()) return@postDelayed
+            entrarAmbiente(pedido = true)
+        }, 600)
     }
 }

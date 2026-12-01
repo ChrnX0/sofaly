@@ -74,6 +74,7 @@ class HomeDimmer(
 
     fun pause() {
         ui.removeCallbacks(tique)
+        pedido = false
         a.window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         acordar(animar = false)
     }
@@ -82,12 +83,36 @@ class HomeDimmer(
     fun key(e: KeyEvent): Boolean {
         val volume = e.keyCode == KeyEvent.KEYCODE_VOLUME_UP || e.keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || e.keyCode == KeyEvent.KEYCODE_VOLUME_MUTE
         if (e.keyCode == engolir) { if (e.action == KeyEvent.ACTION_UP) engolir = -1; return true }
-        if (e.action == KeyEvent.ACTION_DOWN) ultimaTecla = SystemClock.elapsedRealtime()
+        // Volume não desfaz o descanso pedido (baixar o ruído no escuro é o uso normal); as outras teclas acordam.
+        if (e.action == KeyEvent.ACTION_DOWN) { if (!volume || !pedido) ultimaTecla = SystemClock.elapsedRealtime(); if (!volume) pedido = false }
         if (ativo && !volume && e.action == KeyEvent.ACTION_DOWN) { engolir = e.keyCode; acordar(animar = true); return true }
         return false
     }
 
+    /**
+     * O descanso foi pedido (Voltar duas vezes na HOME sem shell, "Descansar a tela" do ruído para dormir): escurece já,
+     * e o som tocando não o desfaz (o ruído toca a noite toda). A 1ª tecla acorda e volta ao normal. false = não deu
+     * (modo desligado ou a home não está montada).
+     */
+    fun descansarAgora(): Boolean {
+        if (!on(a)) return false
+        pedido = true
+        ultimaTecla = SystemClock.elapsedRealtime() - inicioMs()
+        conferir()
+        return ativo
+    }
+    private var pedido = false
+
+    /** HOME (vem pela acessibilidade, não passa por [key]): desfaz o descanso pedido e acorda a home. */
+    fun acordarPedido() {
+        pedido = false
+        ultimaTecla = SystemClock.elapsedRealtime()
+        acordar(animar = true)
+    }
+
     private fun parado(): Long {
+        // Pedido: conta só desde o pedido (sem o som e sem as teclas da acessibilidade, que viram o próprio pedido).
+        if (pedido) return SystemClock.elapsedRealtime() - ultimaTecla
         if (runCatching { a.getSystemService(AudioManager::class.java).isMusicActive }.getOrDefault(false)) {
             ultimaTecla = SystemClock.elapsedRealtime(); return 0L
         }
