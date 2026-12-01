@@ -42,4 +42,19 @@ class HomeVpnTest {
         // sem lockdown: se a VPN cair, a TV segue com internet
         assertFalse(doDono.contains("setAlwaysOnVpnPackage(admin, pacote, true"))
     }
+
+    @Test fun revisaoDo840() {
+        // 1) a linha mostra o que está fixado de fato e só lista quem aceita "sempre ativa"
+        val tela = CodeSource.file("ConfigLauncherActivity.kt").readText()
+        assertTrue(tela.contains("val p = PrivilegioDO.vpnFixada(this) ?: \"\""))
+        assertTrue(tela.contains("if (!PrivilegioDO.aplicarVpnDaCasa(app)) HomeVpn.choose(app, anterior)"))
+        assertTrue(CodeSource.file("HomeVpn.kt").readText().contains("getBoolean(META_SEMPRE_ATIVA, true) != false"))
+        // 2) a trava de parar/limpar acompanha a troca, sem esperar o boot
+        val doDono = CodeSource.file("PrivilegioDO.kt").readText()
+        val f = doDono.substringAfter("fun aplicarVpnDaCasa").substringBefore("\n    }")
+        assertTrue(f.contains("ExtrasDO.travarCriticos("))
+        // 3) "nós fixamos" não viaja no backup
+        assertTrue("home_vpn_local" in br.paulo.tvlauncher.backup.BackupCompleto.FORA_DE_PROPOSITO)
+        assertFalse("home_vpn_local" in br.paulo.tvlauncher.backup.BackupCompleto.PREFS_EXTRAS)
+    }
 }
