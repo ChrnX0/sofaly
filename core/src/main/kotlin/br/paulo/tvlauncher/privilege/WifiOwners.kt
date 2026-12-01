@@ -47,37 +47,47 @@ object WifiOwners {
     fun pausaApos(feitas: Int, total: Int): Long = if (feitas > 0 && feitas < total && feitas % LOTE == 0) PAUSA_MS else 0L
 
     /**
-     * Os donos de rede nesta TV, pelo shell próprio (TvShell). null = sem shell ou sem resposta. Guarda por 1 min: uma
-     * leva de congelamentos não roda o dumpsys a cada app. Sem resposta também fica guardado (por [CACHE_NULO_MS]): com o
-     * shell fora, cada chamada esperaria de 15 a 40 s de novo (revisão do #766). BLOQUEIA até ~20 s: nunca na thread da tela.
+     * Os donos de rede nesta TV, pelo shell próprio (TvShell). Guarda por 1 min: uma leva de congelamentos não roda o
+     * dumpsys a cada app. Sem resposta do shell, vale o último conjunto lido (guardado também no disco, porque os donos
+     * quase nunca mudam) e o shell só é tentado de novo depois de [ESPERA_FALHA_MS]: com o shell fora, cada chamada
+     * esperaria de 15 a 40 s (revisão do #766). null = nunca leu nesta TV e o shell não respondeu. BLOQUEIA até ~20 s.
      */
     @Synchronized fun donos(ctx: Context): Set<String>? {
         val agora = System.currentTimeMillis()
-        cache?.let { (quando, d) -> if (agora - quando < (if (d == null) CACHE_NULO_MS else CACHE_MS)) return d }
+        lido?.let { (quando, d) -> if (agora - quando < CACHE_MS) return d }
+        if (agora - falhouEm < ESPERA_FALHA_MS) return conhecidos(ctx)
         val saida = TvShell.run(ctx, COMANDO)
-        return saida?.let { parse(it) }.also { cache = agora to it }
+        if (saida == null) { falhouEm = agora; return conhecidos(ctx) }
+        return parse(saida).also { d ->
+            lido = agora to d
+            runCatching { prefs(ctx).edit().putStringSet(CHAVE, d).apply() }
+        }
     }
 
-    /** O que já se sabe, sem chamar o shell (para listas na tela, como as sugestões da Limpeza). null = ainda não leu. */
-    fun conhecidos(): Set<String>? = cache?.second
+    /** O último conjunto lido (memória ou disco), sem chamar o shell. null = nunca leu nesta TV. */
+    fun conhecidos(ctx: Context): Set<String>? =
+        lido?.second ?: runCatching { prefs(ctx).getStringSet(CHAVE, null)?.toSet() }.getOrNull()
 
     /**
      * A trava pronta para Congelar/PrivilegioDO: false (e um log) se [pacote] é dono de rede Wi-Fi salva. [consultarShell]
      * = false quando o shell nem é esperado nesta TV (nunca pareou): vale só o que já se sabe, sem acordar a depuração.
      */
     fun liberado(ctx: Context, pacote: String, consultarShell: Boolean = true): Boolean {
-        val d = if (consultarShell) runCatching { donos(ctx) }.getOrNull() else conhecidos()
+        val d = if (consultarShell) runCatching { donos(ctx) }.getOrNull() else conhecidos(ctx)
         return podeCongelar(pacote, d).also {
             if (!it) Log.w("TvLauncher.WifiOwners", "recusado: $pacote é dono de uma rede Wi-Fi salva (congelar apagaria a rede)")
         }
     }
 
     /** Este pacote é dono de rede, pelo que já se sabe (para dizer o motivo de uma recusa). */
-    fun donoConhecido(pacote: String): Boolean = conhecidos()?.contains(pacote) == true
+    fun donoConhecido(ctx: Context, pacote: String): Boolean = conhecidos(ctx)?.contains(pacote) == true
 
-    @Volatile private var cache: Pair<Long, Set<String>?>? = null
+    private fun prefs(ctx: Context) = ctx.applicationContext.getSharedPreferences("wifi_owners", Context.MODE_PRIVATE)
+    private const val CHAVE = "donos"
+    @Volatile private var lido: Pair<Long, Set<String>>? = null
+    @Volatile private var falhouEm = 0L
     private const val CACHE_MS = 60_000L
-    private const val CACHE_NULO_MS = 120_000L
+    private const val ESPERA_FALHA_MS = 30_000L
 
     const val LOTE = 4
     const val PAUSA_MS = 20_000L

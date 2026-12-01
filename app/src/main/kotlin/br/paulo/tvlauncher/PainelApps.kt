@@ -188,7 +188,7 @@ object PainelApps {
         // Sem Device Owner, o PrivilegioDO congela pelo shell próprio (Congelar.kt); se nem o shell estiver pareado, falha.
         PrivilegioDO.ocultar(ctx, pacote, oculto)
         return if (PrivilegioDO.estaOculto(ctx, pacote) == oculto) null
-        else if (oculto && WifiOwners.donoConhecido(pacote)) "este app criou a rede Wi-Fi salva da casa: ocultar apagaria a rede"
+        else if (oculto && WifiOwners.donoConhecido(ctx, pacote)) "este app criou a rede Wi-Fi salva da casa: ocultar apagaria a rede"
         else if (PrivilegioDO.somosDonos(ctx)) "o Android recusou"
         else "o Android recusou (sem Device Owner, precisa do shell próprio pareado)"
     }

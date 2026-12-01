@@ -146,7 +146,7 @@ object DebloatCatalog {
     fun sugestoes(ctx: Context): List<Suggestion> {
         val (sistema, persistentes) = sistemaInstalado(ctx)
         val jaDecididos = Debloat.todos(ctx).map { it.pacote }.toSet()
-        return sugerir(catalogo(ctx), sistema, marcas(Build.MANUFACTURER, Build.BRAND), protegidosAgora(ctx) + persistentes + WifiOwners.conhecidos().orEmpty(), jaDecididos)
+        return sugerir(catalogo(ctx), sistema, marcas(Build.MANUFACTURER, Build.BRAND), protegidosAgora(ctx) + persistentes + WifiOwners.conhecidos(ctx).orEmpty(), jaDecididos)
     }
 
     /** O [Debloat.definir] pergunta aqui antes de ocultar um pacote que não está na lista testada. */
