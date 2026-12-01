@@ -45,7 +45,7 @@ class HomeVpnTest {
 
     @Test fun revisaoDo840() {
         // 1) a linha mostra o que está fixado de fato e só lista quem aceita "sempre ativa"
-        val tela = CodeSource.file("ConfigLauncherActivity.kt").readText()
+        val tela = CodeSource.file("ConfigHomeNetworkTab.kt").readText()  // aba Casa e Rede (saiu da ConfigLauncherActivity no #867)
         assertTrue(tela.contains("val p = PrivilegioDO.vpnFixada(this) ?: \"\""))
         assertTrue(tela.contains("if (!PrivilegioDO.aplicarVpnDaCasa(app)) HomeVpn.choose(app, anterior)"))
         assertTrue(CodeSource.file("HomeVpn.kt").readText().contains("getBoolean(META_SEMPRE_ATIVA, true) != false"))
