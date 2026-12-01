@@ -125,7 +125,7 @@ object SofyHabitsTv {
         val opens = opens(ctx, now - 7 * DAY_MS, now)
         val have = runCatching { Rotinas.listar(ctx) }.getOrDefault(emptyList()).filter { it.acao == Rotinas.Acao.ABRIR }.map { it.pacote }.toSet()
         val skip = have + setOf(ctx.packageName, "com.google.android.apps.tv.launcherx", "com.google.android.tvlauncher", "com.android.tv.settings")
-        val launchable = launchable(ctx)
+        val launchable = AppProfileTv.launchable(ctx)
         return SofyHabits.routine(opens.filter { launchable == null || it.second in launchable }, TimeZone.getDefault(), skip)
     }
 
@@ -139,7 +139,7 @@ object SofyHabitsTv {
         if (contas.size < 2) return null
         val active = profileKey(ctx)
         val fichas = AppProfileTv.opensByProfile(ctx)
-        val launchable = launchable(ctx)
+        val launchable = AppProfileTv.launchable(ctx)
         val recent = opens(ctx, now - 30 * 60_000L, now).filter { (launchable == null || it.second in launchable) && it.second != ctx.packageName }
             .map { ObserverTv.hours(it.first).second to it.second }.distinct()
         val other = SofyHabits.whoIsWatching(fichas, active, recent) ?: return null
@@ -149,14 +149,6 @@ object SofyHabitsTv {
     /** Ideia 19: o app de costume desta hora para quem está na TV (marca na HOME; a ordem não muda). */
     fun usualNow(ctx: Context, now: Long): String? =
         AppProfileTv.opensByProfile(ctx)[profileKey(ctx)]?.let { SofyHabits.usual(it, ObserverTv.hours(now).second) }
-
-    private fun launchable(ctx: Context): Set<String>? = runCatching {
-        val pm = ctx.packageManager
-        val i = android.content.Intent(android.content.Intent.ACTION_MAIN)
-        (pm.queryIntentActivities(android.content.Intent(i).addCategory(android.content.Intent.CATEGORY_LEANBACK_LAUNCHER), 0) +
-            pm.queryIntentActivities(android.content.Intent(i).addCategory(android.content.Intent.CATEGORY_LAUNCHER), 0))
-            .map { it.activityInfo.packageName }.toSet()
-    }.getOrNull()
 
     /** Aberturas de app (ACTIVITY_RESUMED) entre [from] e [to]: instante e pacote. Sem a permissão de uso, vazio. */
     private fun opens(ctx: Context, from: Long, to: Long): List<Pair<Long, String>> = try {

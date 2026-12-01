@@ -3,13 +3,11 @@ package br.paulo.tvlauncher.network
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.JsonSeguro
 import br.paulo.tvlauncher.mcp.McpServidor
 import br.paulo.tvlauncher.mcp.TunelTailscale
 import br.paulo.tvlauncher.player.JuntoRegras
-import java.net.HttpURLConnection
-import java.net.URL
-import javax.net.ssl.HttpsURLConnection
 import org.json.JSONObject
 
 /**
@@ -69,25 +67,12 @@ object EntreTvs {
         }
         val endereco = JuntoRegras.enderecoDoPar(TunelTailscale.nome(ctx), host) ?: return Resposta(0, null, 0)
         val inicio = System.currentTimeMillis()
-        var c: HttpURLConnection? = null
         return try {
-            c = (URL("https://$endereco$caminho").openConnection() as HttpsURLConnection).apply {
-                connectTimeout = 4_000; readTimeout = 6_000; instanceFollowRedirects = false; useCaches = false
-                setRequestProperty("Accept", "application/json")
-                if (corpo != null) {
-                    requestMethod = "POST"; doOutput = true
-                    setRequestProperty("Content-Type", "application/json; charset=utf-8")
-                    val b = corpo.toString().toByteArray()
-                    setFixedLengthStreamingMode(b.size)
-                    outputStream.use { it.write(b) }
-                }
-            }
-            val cod = c.responseCode
-            val texto = (if (cod in 200..299) c.inputStream else c.errorStream)?.use { s -> s.readBytes().take(64 * 1024).toByteArray().toString(Charsets.UTF_8) }
+            val (cod, texto) = Http.exchange("https://$endereco$caminho", corpo?.toString(), connectMs = 4_000, readMs = 6_000)
             Resposta(cod, texto?.let { JsonSeguro.objeto(it) }, System.currentTimeMillis() - inicio)
         } catch (e: Exception) {
             Log.w(TAG, "$host$caminho: ${e.javaClass.simpleName}")
             Resposta(0, null, System.currentTimeMillis() - inicio)
-        } finally { c?.disconnect() }
+        }
     }
 }

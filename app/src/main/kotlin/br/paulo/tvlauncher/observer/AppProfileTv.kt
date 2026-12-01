@@ -411,8 +411,8 @@ object AppProfileTv {
         }
     }
 
-    /** Pacotes com ícone na TV (Leanback ou launcher comum); null se o Android não respondeu (aí não filtra). */
-    private fun launchable(ctx: Context): Set<String>? = runCatching {
+    /** Pacotes com ícone na TV (Leanback ou launcher comum); null se o Android não respondeu (aí não filtra). Sofy usa também. */
+    fun launchable(ctx: Context): Set<String>? = runCatching {
         val pm = ctx.packageManager
         fun of(cat: String) = pm.queryIntentActivities(android.content.Intent(android.content.Intent.ACTION_MAIN).addCategory(cat), 0)
             .map { it.activityInfo.packageName }

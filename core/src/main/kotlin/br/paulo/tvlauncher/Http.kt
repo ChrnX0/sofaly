@@ -59,6 +59,38 @@ object Http {
         followRedirects: Boolean = true,
     ): String? = try { getText(url, connectMs, readMs, maxBytes, cut, followRedirects) } catch (e: IOException) { null }
 
+    /**
+     * GET (sem [body]) ou POST JSON numa outra TV ou serviço nosso: devolve o código HTTP e até [maxBytes] do corpo
+     * (cortado), também de uma resposta de erro. Erro de rede vira IOException. Antes, EntreTvs e MudarDeTv tinham
+     * cada um a sua cópia, que lia o corpo inteiro na memória antes de cortar (enxugamento da G, 01/12/2026).
+     */
+    @Throws(IOException::class)
+    fun exchange(
+        url: String,
+        body: String?,
+        connectMs: Int,
+        readMs: Int,
+        headers: Map<String, String> = emptyMap(),
+        maxBytes: Int = 64 * 1024,
+    ): Pair<Int, String?> {
+        val c = URL(url).openConnection() as HttpURLConnection
+        try {
+            c.connectTimeout = connectMs; c.readTimeout = readMs; c.instanceFollowRedirects = false; c.useCaches = false
+            c.setRequestProperty("Accept", "application/json")
+            if (body != null) {
+                c.requestMethod = "POST"; c.doOutput = true
+                for ((k, v) in headers) c.setRequestProperty(k, v)
+                c.setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                val b = body.toByteArray()
+                c.setFixedLengthStreamingMode(b.size)
+                c.outputStream.use { it.write(b) }
+            }
+            val code = c.responseCode
+            val text = (if (code in 200..299) c.inputStream else c.errorStream)?.use { readLimited(it, maxBytes, cut = true) }
+            return code to text?.toString(Charsets.UTF_8)
+        } finally { c.disconnect() }
+    }
+
     /** Lê até [max] bytes. Passou do teto: corta ([cut]) ou devolve null. Puro (HttpTest). */
     fun readLimited(input: InputStream, max: Int, cut: Boolean): ByteArray? {
         val out = ByteArrayOutputStream()

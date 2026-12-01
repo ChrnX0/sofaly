@@ -81,7 +81,8 @@ import br.paulo.tvlauncher.settings.recolherNoSimples
 import br.paulo.tvlauncher.weather.LocalClima
 import java.util.concurrent.Executors
 
-private const val PEDIDO_RECURSOS = 41   // código do requestPermissions dos recursos (Recursos.kt)
+/** Código do requestPermissions dos recursos (Recursos.kt): a aba Sistema pede, esta tela recebe. */
+internal const val PEDIDO_RECURSOS = 41
 
 private const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
 private const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT

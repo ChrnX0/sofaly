@@ -43,10 +43,10 @@ import br.paulo.tvlauncher.privilege.FactoryBaselineRules
 import br.paulo.tvlauncher.privilege.PareamentoNaTv
 import br.paulo.tvlauncher.privilege.PrivilegioDO
 import br.paulo.tvlauncher.privilege.SaudeAcesso
+import br.paulo.tvlauncher.PEDIDO_RECURSOS
 import br.paulo.tvlauncher.privilege.ShellProprio
 import br.paulo.tvlauncher.privilege.VirarDono
 
-private const val PEDIDO_RECURSOS = 41   // código do requestPermissions dos recursos (Recursos.kt)
 
 /** Aba Sistema das Configurações. Saiu da ConfigLauncherActivity na refatoração de 21/11/2026. */
 
