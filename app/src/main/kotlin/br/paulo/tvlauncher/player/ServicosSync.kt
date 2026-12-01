@@ -60,11 +60,12 @@ object ServicosSync {
         if (bloqueado(ctx)) return false
         val e = prefs(ctx).edit().putString("opcoes_${s.id}", SincronizarFilmes.opcoesParaJson(o).toString())
         val antigo = prefs(ctx).getString("perfil", null)
-        if (antigo == null || nenhumaLigada(ctx)) {
+        if (SincronizarFilmes.assumeDono(antigo, nenhumaLigada(ctx))) {
             val novo = Perfil.chaveDados(ctx)
             // Outro perfil assume a sincronização: as fotos (base dos Interesses, atividades, cópia do Simkl) eram do
-            // outro. Mantê-las faria a mescla de três vias "tirar lá fora" o que só este perfil não tem.
-            if (antigo != null && antigo != novo) listOf(Servico.TRAKT, Servico.SIMKL).forEach { esquecer(ctx, it) }
+            // outro. Mantê-las faria a mescla de três vias "tirar lá fora" o que só este perfil não tem. (Com
+            // SEM_DONO o esquecerPerfil já esqueceu.)
+            if (antigo != null && antigo != SincronizarFilmes.SEM_DONO && antigo != novo) listOf(Servico.TRAKT, Servico.SIMKL).forEach { esquecer(ctx, it) }
             e.putString("perfil", novo)
         }
         e.apply()
@@ -74,12 +75,18 @@ object ServicosSync {
     /**
      * O perfil [chave] foi apagado (perfil local, PR 6): se a sincronização era dele, solta (sem isso ficaria presa a
      * um id que não existe mais) e esquece as fotos de lá (eram dele; o próximo dono começa do zero, como na troca de
-     * dono do [definirOpcoes]). As opções e as contas ficam: o próximo perfil que ligar assume.
+     * dono do [definirOpcoes]). A sincronização fica PARADA: as opções desligam e o dono vira [SincronizarFilmes.SEM_DONO]
+     * (tirar a chave liberaria para qualquer perfil, mandando o que ele vê para a conta de quem foi apagado). As contas
+     * ficam conectadas; o próximo perfil que ligar uma opção assume.
      */
     fun esquecerPerfil(ctx: Context, chave: String) {
-        if (chave.isEmpty() || prefs(ctx).getString("perfil", null) != chave) return
+        val antigo = prefs(ctx).getString("perfil", null)
+        val novo = SincronizarFilmes.donoDepoisDeApagar(antigo, chave)
+        if (novo == antigo) return
         listOf(Servico.TRAKT, Servico.SIMKL).forEach { esquecer(ctx, it) }
-        prefs(ctx).edit().remove("perfil").apply()
+        val desligadas = SincronizarFilmes.opcoesParaJson(Opcoes()).toString()
+        prefs(ctx).edit().putString("perfil", novo)
+            .putString("opcoes_${Servico.TRAKT.id}", desligadas).putString("opcoes_${Servico.SIMKL.id}", desligadas).apply()
     }
 
     private fun nenhumaLigada(ctx: Context) = listOf(Servico.TRAKT, Servico.SIMKL).none { opcoes(ctx, it).let { o -> o.interesses || o.assistidos || o.continuar || o.contar } }
@@ -97,7 +104,11 @@ object ServicosSync {
 
     /** O perfil ativo é o dono da sincronização? */
     fun perfilCerto(ctx: Context): Boolean =
-        prefs(ctx).getString("perfil", null)?.let { it == Perfil.chaveDados(ctx) } ?: true
+        SincronizarFilmes.donoCerto(prefs(ctx).getString("perfil", null), Perfil.chaveDados(ctx))
+
+    /** Para o aviso das telas: é de OUTRO perfil (não conta o dono apagado, que só espera alguém ligar de novo). */
+    fun deOutroPerfil(ctx: Context): Boolean =
+        !perfilCerto(ctx) && prefs(ctx).getString("perfil", null) != SincronizarFilmes.SEM_DONO
 
     /** Esta conta sincroniza agora (conectada, alguma opção ligada, perfil certo, sem visita nem infantil)? */
     fun ativo(ctx: Context, s: Servico): Boolean {

@@ -449,6 +449,22 @@ object SincronizarFilmes {
     /** Pode mandar para fora? Só com a opção ligada, e nunca em Modo visita nem no perfil infantil. */
     fun podeEnviar(ligado: Boolean, visita: Boolean, infantil: Boolean): Boolean = ligado && !visita && !infantil
 
+    /**
+     * Marca do dono apagado: a sincronização não é de ninguém e fica parada até alguém ligar de novo. Nunca é a chave
+     * de um perfil de verdade (nem a "" de sem conta), então [donoCerto] dá false para todos.
+     */
+    const val SEM_DONO = "#sem-dono"
+
+    /** O perfil ativo ([chaveAtiva]) é o dono? Sem dono gravado (nunca ligada), qualquer um; com [SEM_DONO], ninguém. */
+    fun donoCerto(dono: String?, chaveAtiva: String): Boolean = dono?.let { it == chaveAtiva } ?: true
+
+    /** Gravar opções agora amarra a sincronização ao perfil ativo? Sem dono, dono apagado ou nada ligado. */
+    fun assumeDono(dono: String?, nenhumaLigada: Boolean): Boolean = dono == null || dono == SEM_DONO || nenhumaLigada
+
+    /** O dono depois de apagar o perfil [apagado]: se era ele, vira [SEM_DONO] (não null, que liberaria para todos). */
+    fun donoDepoisDeApagar(dono: String?, apagado: String): String? =
+        if (apagado.isNotEmpty() && dono == apagado) SEM_DONO else dono
+
     /** Resultado da mescla dos Interesses: o novo conjunto local e o que mandar para fora. */
     data class Mescla(val local: Set<Int>, val adicionarFora: Set<Int>, val tirarFora: Set<Int>, val base: Set<Int>)
 

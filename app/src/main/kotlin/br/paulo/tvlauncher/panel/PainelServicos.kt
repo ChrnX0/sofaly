@@ -70,7 +70,7 @@ object PainelServicos {
         val o = ServicosSync.opcoes(app, s)
         return JSONObject().put("opcoes", SincronizarFilmes.opcoesParaJson(o))
             .put("ultima", ServicosSync.ultima(app, s)).put("aviso", ServicosSync.aviso(app, s) ?: "")
-            .put("parado", when { ServicosSync.bloqueado(app) -> "bloqueado"; !ServicosSync.perfilCerto(app) -> "outroPerfil"; else -> "" })
+            .put("parado", when { ServicosSync.bloqueado(app) -> "bloqueado"; ServicosSync.deOutroPerfil(app) -> "outroPerfil"; else -> "" })
     }
 
     /** Mesmo formato curto do armazém (s, id, n, t, d) + a chave: o painel devolve o objeto como veio em escolherListas. */
