@@ -46,6 +46,10 @@ class OuvirTelaTest {
     @Config(qualifiers = "en-w960dp-h540dp-land-television-xhdpi")
     @Test fun radioEn() = radio("en")
 
+    /** Árabe (01/12/2026): a cruz saía quase toda pela borda direita; o item em foco e o título têm que ficar na tela. */
+    @Config(qualifiers = "ar-ldrtl-w960dp-h540dp-land-television-xhdpi")
+    @Test fun radioAr() = radio("ar")
+
     @Config(qualifiers = "pt-w960dp-h540dp-land-television-xhdpi")
     @Test fun podcastsPt() = podcasts("pt")
 
@@ -184,6 +188,29 @@ class OuvirTelaTest {
         return a to cruz
     }
 
+    /**
+     * O nome do item em foco e o [titulo] da tela aparecem inteiros na largura da tela (posição real, com translationX).
+     * Em árabe a cruz começava na borda direita e andava para fora (01/12/2026); a medida de letras não via, porque texto
+     * fora da tela não entra nela.
+     */
+    private fun naTela(a: Activity, cruz: CruzOuvir, titulo: String) {
+        val largura = a.window.decorView.width
+        val alvos = listOfNotNull(cruz.itemAtual()?.nome, titulo)
+        fun textos(v: android.view.View): List<android.widget.TextView> = when (v) {
+            is android.widget.TextView -> listOf(v)
+            is android.view.ViewGroup -> (0 until v.childCount).flatMap { textos(v.getChildAt(it)) }
+            else -> emptyList()
+        }
+        val vistos = textos(cruz).filter { it.isShown && it.alpha > 0f && it.text.toString() in alvos }
+        for (alvo in alvos) {
+            val tv = vistos.firstOrNull { it.text.toString() == alvo }
+            assertTrue("\"$alvo\" não aparece na cruz", tv != null)
+            val xy = IntArray(2); tv!!.getLocationOnScreen(xy)
+            assertTrue("\"$alvo\" fora da tela: x=${xy[0]}..${xy[0] + tv.width} de 0..$largura",
+                xy[0] >= 0 && xy[0] + tv.width <= largura)
+        }
+    }
+
     private fun tecla(cruz: CruzOuvir, k: Int, segurar: Boolean = false) {
         val desce = KeyEvent(KeyEvent.ACTION_DOWN, k)
         cruz.dispatchKeyEvent(desce)
@@ -233,11 +260,13 @@ class OuvirTelaTest {
         assertTrue("a cruz tem o foco", cruz.isFocused)
         val problemas = mutableListOf<String>()
         problemas += MedirTela.medir(a, "radio-tocando", "ouvir-radio-$lingua-1-tocando", 14f, cartao = true)
+        naTela(a, cruz, a.getString(R.string.ra_coluna))
 
         tecla(cruz, KeyEvent.KEYCODE_DPAD_RIGHT)
         assertEquals("fav:1", cruz.itemAtual()?.id)
         tecla(cruz, KeyEvent.KEYCODE_DPAD_DOWN)
         assertEquals("fav:2", cruz.itemAtual()?.id)
+        naTela(a, cruz, a.getString(R.string.ra_coluna))
         problemas += MedirTela.medir(a, "radio-favoritas", "ouvir-radio-$lingua-2-favoritas", 14f, cartao = true)
         tecla(cruz, KeyEvent.KEYCODE_DPAD_CENTER)
         assertEquals(listOf("fav:2"), tocados)
