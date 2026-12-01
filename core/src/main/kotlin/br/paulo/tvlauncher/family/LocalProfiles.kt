@@ -1,0 +1,131 @@
+package br.paulo.tvlauncher.family
+
+import java.text.Normalizer
+
+/**
+ * Perfis sem conta Google ("perfis locais", plano de 01/12/2026): uma pessoa da casa que só existe dentro do launcher,
+ * em cima dos perfis de verdade da ideia 11 ([PerfilDados]). Nada de usuário Android: o dono, a HOME, a acessibilidade,
+ * a fila adb, o painel e o MCP só existem no usuário 0.
+ *
+ * Só a regra pura (sem Android), testada em LocalProfilesTest; quem guarda e lê do disco vem depois (LocalProfileStore,
+ * em :system). Nada aqui muda o que já está gravado nas TVs:
+ *  - o id local é `p-<slug>-<4 caracteres base36>`, só `[a-z0-9._-]`, sem `@`, até [MAX_ID] caracteres. Ele passa
+ *    inalterado por [PerfilDados.sanitizar] e [PerfilDados.lerChave], então serve igual como chave curta
+ *    (favoritos@p-ana-x7k2.json, ordem@...) e como id inteiro (perfil_ativo, startup_app@...);
+ *  - o nome para mostrar mora em "perfil_nomes" (o mesmo das contas Google); o registro guarda só id e data de criação.
+ */
+object LocalProfiles {
+    const val PREFIXO = "p-"
+    /** No máximo tantos perfis locais. */
+    const val MAX = 8
+    /** No máximo tantos perfis no total (Google + locais): o backup leva 64 cópias de perfil ÷ 5 arquivos por perfil = 12. */
+    const val MAX_TOTAL = 12
+    /** Tamanho máximo do slug do nome dentro do id. */
+    const val MAX_SLUG = 20
+    /** Tamanho máximo do id inteiro (p- + 20 + - + 4 = 27 cabe; a folga protege de mudança futura). */
+    const val MAX_ID = 31
+    /** Quantos sufixos aleatórios [newId] tenta antes de desistir. */
+    const val TENTATIVAS = 5
+    private const val TAM_SUFIXO = 4
+    private val SUFIXO = Regex("[a-z0-9]{$TAM_SUFIXO}")
+    /** O formato exato que [newId] gera: `p-<slug>-<sufixo>` ou `p-<sufixo>`. */
+    private val FORMATO = Regex("p-(?:[a-z0-9]{1,$MAX_SLUG}-)?[a-z0-9]{$TAM_SUFIXO}")
+    private val BASE36 = ('a'..'z') + ('0'..'9')
+
+    /** Um perfil local no registro: só o [id] e quando foi criado ([createdAt], ms). O nome fica em "perfil_nomes". */
+    data class Entry(val id: String, val createdAt: Long)
+
+    /**
+     * O pedaço do nome que entra no id. Por quê: o id vira nome de arquivo e chave de preferência, então só `[a-z0-9]`.
+     * Como: tira os acentos ("Mãe" -> "mae", "João" -> "joao"), joga fora o resto (espaço, emoji, pontuação) e corta em
+     * [MAX_SLUG]. Nome só com emoji ou vazio dá "".
+     */
+    fun slug(nome: String?): String {
+        val semAcento = Normalizer.normalize(nome.orEmpty(), Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "")
+        return semAcento.lowercase().filter { it in 'a'..'z' || it in '0'..'9' }.take(MAX_SLUG)
+    }
+
+    /** Quatro caracteres base36 ao acaso, o sufixo padrão de [newId] (os testes passam o seu, previsível). */
+    fun randomSuffix(): String = String(CharArray(TAM_SUFIXO) { BASE36.random() })
+
+    /**
+     * Id novo para a pessoa [nome]. Para quê: criar um perfil local sem colidir com nenhum perfil que já existe.
+     * Como: `p-<slug>-<sufixo>` (ou `p-<sufixo>` sem slug), tentando [TENTATIVAS] sufixos de [aleatorio]. Um id só vale
+     * se passa inalterado por [PerfilDados.lerChave] (o VALIDA + sanitizar) e não está em [ocupadas]. [ocupadas] =
+     * [PerfilDados.sanitizar] de cada conta Google mais os ids locais existentes (quem chama monta). Devolve null se
+     * todos colidirem (ou o sorteio vier inválido): quem chama avisa e não cria.
+     */
+    fun newId(nome: String?, ocupadas: Set<String>, aleatorio: () -> String = ::randomSuffix): String? {
+        val s = slug(nome)
+        repeat(TENTATIVAS) {
+            val sufixo = aleatorio()
+            if (!SUFIXO.matches(sufixo)) return@repeat
+            val id = if (s.isEmpty()) "$PREFIXO$sufixo" else "$PREFIXO$s-$sufixo"
+            if (id.length <= MAX_ID && isLocal(id) && id !in ocupadas) return id
+        }
+        return null
+    }
+
+    /**
+     * [id] é de um perfil local? Por quê: separar a pessoa sem conta da conta Google (que sempre tem `@`) sem guardar
+     * marca à parte. Como: começa com [PREFIXO], não tem `@`, passa inalterado por [PerfilDados.lerChave] (só
+     * `[a-z0-9._-]`, nada de "/" que viraria caminho de arquivo) e tem o formato exato de [newId] ([FORMATO]: "p-.",
+     * "p--" e afins ficam de fora, porque o id vira nome de arquivo e libera apagar pelo painel).
+     */
+    fun isLocal(id: String?): Boolean =
+        id != null && id.startsWith(PREFIXO) && id.length in (PREFIXO.length + 1)..MAX_ID && '@' !in id &&
+            PerfilDados.lerChave(id) == id && FORMATO.matches(id)
+
+    /** Ainda cabe mais um perfil local? [google] e [locais] = quantos existem hoje. Para quê: travar o "+" com aviso. */
+    fun canCreate(google: Int, locais: Int): Boolean = locais < MAX && google + locais < MAX_TOTAL
+
+    /**
+     * A lista de perfis para mostrar e escolher: contas Google primeiro (o `firstOrNull()` das TVs instaladas não muda),
+     * depois os locais. Um local que colide com o [PerfilDados.sanitizar] de uma conta Google adicionada depois SAI da
+     * lista (os dois dividiriam favoritos e posições) e o caso vai para [aviso] (log). Locais inválidos ou repetidos
+     * também saem.
+     */
+    fun merge(google: List<String>, locais: List<String>, aviso: (String) -> Unit = {}): List<String> {
+        val chavesGoogle = google.map { PerfilDados.sanitizar(it) }.toSet()
+        val vistos = HashSet<String>()
+        val saida = ArrayList<String>(google.size + locais.size)
+        saida.addAll(google)
+        for (id in locais) {
+            when {
+                !isLocal(id) -> aviso("perfil local inválido fora da lista: $id")
+                id in chavesGoogle -> aviso("perfil local $id colide com uma conta Google: fora da lista")
+                !vistos.add(id) -> aviso("perfil local repetido: $id")
+                else -> saida.add(id)
+            }
+        }
+        return saida
+    }
+
+    /**
+     * O registro em texto: uma linha por perfil, `id<TAB>criadoEm`. Por quê texto e não JSON: o :core não tem o plugin
+     * de serialização, e a regra do JSON tipado vale para APIs de fora. Só entra o que [isLocal] aceita.
+     */
+    fun encode(perfis: List<Entry>): String =
+        perfis.filter { isLocal(it.id) && it.createdAt >= 0 }.joinToString("\n") { "${it.id}\t${it.createdAt}" }
+
+    /**
+     * Lê o registro de [encode]. Qualquer linha estragada (id inválido, data que não é número, coluna a mais ou a menos)
+     * faz devolver a lista vazia: um registro mexido à mão não vira nome de arquivo estranho. Linhas em branco são
+     * ignoradas; id repetido fica só a primeira vez; no máximo [MAX].
+     */
+    fun decode(texto: String?): List<Entry> {
+        if (texto.isNullOrBlank()) return emptyList()
+        val saida = ArrayList<Entry>()
+        val vistos = HashSet<String>()
+        for (linha in texto.lines()) {
+            if (linha.isBlank()) continue
+            val partes = linha.trim().split('\t')
+            if (partes.size != 2) return emptyList()
+            val id = partes[0]
+            val criado = partes[1].toLongOrNull()
+            if (!isLocal(id) || criado == null || criado < 0) return emptyList()
+            if (vistos.add(id)) saida.add(Entry(id, criado))
+        }
+        return saida.take(MAX)
+    }
+}

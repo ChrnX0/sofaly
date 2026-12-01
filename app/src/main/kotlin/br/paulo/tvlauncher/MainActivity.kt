@@ -1155,8 +1155,12 @@ class MainActivity : Activity() {
     /** Passa ao fundo vivo a hora, o lugar e o clima de agora (ver Fundos.kt). */
     private fun atualizarFundo() {
         val p = pontoAtual
-        (fundo as? FundoVivo)?.atualizar(EstadoCeu(System.currentTimeMillis(), p?.lat ?: Config.LATITUDE,
-            p?.lon ?: Config.LONGITUDE, ultimoCodigo, ultimoChovendo))
+        // Antes da primeira busca, o lugar salvo com o clima (como recalcularDiaNoite): sem ele o fundo calculava o sol
+        // em 0°/0° e "Com o tempo" trocava para a Noite numa tarde de sol (revisão do #825).
+        val c = if (p == null) getSharedPreferences(Prefs.CLIMA, MODE_PRIVATE) else null
+        (fundo as? FundoVivo)?.atualizar(EstadoCeu(System.currentTimeMillis(),
+            p?.lat ?: c!!.getFloat("lat", Config.LATITUDE.toFloat()).toDouble(),
+            p?.lon ?: c!!.getFloat("lon", Config.LONGITUDE.toFloat()).toDouble(), ultimoCodigo, ultimoChovendo))
     }
 
     /** A bolinha do perfil, no canto superior direito: mostra a foto/inicial da conta ativa e abre o popup (OK). */
