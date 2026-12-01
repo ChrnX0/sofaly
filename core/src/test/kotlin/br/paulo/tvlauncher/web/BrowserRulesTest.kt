@@ -43,4 +43,16 @@ class BrowserRulesTest {
         assertTrue(BrowserRules.cursorStep(5) > BrowserRules.cursorStep(1))
         assertEquals(BrowserRules.MAX_STEP, BrowserRules.cursorStep(1000))
     }
+
+    @Test fun refererEhSoAOrigem() {
+        assertEquals("https://site.com/", BrowserRules.refererOf("https://site.com/a/b?token=1#x"))
+        assertEquals("http://site.com:8080/", BrowserRules.refererOf("http://site.com:8080"))
+        assertEquals("https://site.com/", BrowserRules.refererOf("https://user:senha@site.com/p"))
+    }
+
+    @Test fun refererRecusaEsquemaEstranho() {
+        assertEquals(null, BrowserRules.refererOf("file:///sdcard/a.html"))
+        assertEquals(null, BrowserRules.refererOf(null))
+        assertEquals(null, BrowserRules.refererOf("https:///x"))
+    }
 }
