@@ -677,11 +677,16 @@
         <p id="statusPodcasts" class="aviso" hidden></p>
       </div>
       <div id="cartaoFotoDoPerfil" class="cartao">
-        <h2>Foto do perfil</h2>
+        <h2>Perfis da TV</h2>
         <p class="aviso">A imagem da bolinha do perfil, no alto da tela da TV. Escolha qualquer foto: a TV recorta um quadrado
           do meio e guarda só nela. JPG, PNG ou WebP, até 8 MB. <span id="dicaPerfilGoogle" hidden>Para usar a foto da conta
           Google, abra na TV: Configurações › TV e filmes › Buscar foto da conta.</span></p>
         <div id="listaPerfis" class="lista-perfis"></div>
+        <p class="aviso">Uma pessoa sem conta Google ganha um perfil só nesta TV, com favoritos, histórico e foto próprios.</p>
+        <form id="formPerfilLocal" class="barra-acoes" autocomplete="off">
+          <input id="nomePerfilLocal" type="text" maxlength="30" placeholder="Nome da pessoa" aria-label="Nome da pessoa">
+          <button type="submit" class="botao-secundario">Adicionar pessoa</button>
+        </form>
         <p id="statusPerfil" class="aviso" hidden></p>
       </div>
     </section>
