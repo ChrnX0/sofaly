@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.observer
 
 import br.paulo.tvlauncher.ActiveNetwork
+import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.TvAccessibility
 import android.content.Context
@@ -15,7 +16,6 @@ import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.TvScreensaver
 import br.paulo.tvlauncher.alarm.NaoPerturbe
 import br.paulo.tvlauncher.mcp.TunelTailscale
-import br.paulo.tvlauncher.panel.PainelControle
 import br.paulo.tvlauncher.panel.PainelSaude
 import br.paulo.tvlauncher.privilege.AutoPairing
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
@@ -432,7 +432,7 @@ object SofyRepairTv {
             Tool.REBOOT -> {
                 prefs(app).edit().putLong("reboot", System.currentTimeMillis()).commit()
                 saveCasesNow(app, c, tool)
-                PainelControle.reiniciarTv(app) == null
+                TvOwner.reboot(app) == null
             }
             Tool.ASK_AI -> {
                 aiPlan = emptyList()   // se a pergunta falhar, o plano de OUTRO caso não pode ficar neste

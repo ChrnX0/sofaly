@@ -213,16 +213,6 @@ object PainelControle {
         return if (ok) null else "o Android recusou"
     }
 
-    // ---------------------------------------------------------------- a TV inteira
-
-    /** Reinicia a TV (Device Owner). O painel volta sozinho depois do boot, se estiver ligado. */
-    fun reiniciarTv(ctx: Context): String? {
-        if (!PrivilegioDO.somosDonos(ctx)) return "o launcher não é mais o dono do aparelho (Device Owner)"
-        return try {
-            ctx.getSystemService(DevicePolicyManager::class.java).reboot(AppIdentity.admin(ctx)); null
-        } catch (e: Exception) { Log.w(TAG, "reboot: $e"); "o Android recusou: ${e.javaClass.simpleName}" }
-    }
-
     // ---------------------------------------------------------------- uso e espaço
 
     /** Minutos de uso HOJE (desde a meia-noite) por pacote, só os que foram usados. */

@@ -11,11 +11,10 @@ import android.os.SystemClock
 import android.util.Log
 import br.paulo.tvlauncher.Avisos
 import br.paulo.tvlauncher.resources.R
-import br.paulo.tvlauncher.alarm.AutoDesligar
+import br.paulo.tvlauncher.TvIdle
+import br.paulo.tvlauncher.observer.DiskTrend
 import br.paulo.tvlauncher.observer.ObserverCore
-import br.paulo.tvlauncher.observer.ObserverTv
-import br.paulo.tvlauncher.panel.PainelControle
-import br.paulo.tvlauncher.panel.PainelSaude
+import br.paulo.tvlauncher.observer.ObserverStore
 import java.io.File
 import java.net.InetSocketAddress
 import java.net.Socket
@@ -183,12 +182,12 @@ object HistoricoRede {
         anteriorComInternet = a.internet
         if (antes == false && a.internet) runCatching { avisarVolta(app) }.onFailure { Log.w(TAG, "aviso de volta: $it") }
         runCatching { cuidarDoWifi(app, a) }.onFailure { Log.w(TAG, "reparo do Wi-Fi: $it") }
-        runCatching { ObserverTv.fromNetworkSample(app, a.internet, a.latMs, a.dbm) }   // a batida do Observador é esta amostra
+        runCatching { ObserverStore.onNetworkSample(app, a.internet, a.latMs, a.dbm) }   // a batida do Observador é esta amostra
         val hoje = LocalDate.now()
         if (hoje != ultimoDiaDiario) {
             ultimoDiaDiario = hoje
             runCatching { consolidarDias(app) }.onFailure { Log.w(TAG, "dias: $it") }
-            runCatching { PainelSaude.registrarDisco(app) }.onFailure { Log.w(TAG, "disco: $it") }
+            runCatching { DiskTrend.record(app) }.onFailure { Log.w(TAG, "disco: $it") }
         }
     }
 
@@ -210,7 +209,7 @@ object HistoricoRede {
                 evento(app, "Wi-Fi voltou depois de $religadas religada(s) pelo launcher")
                 // A Sofy conta o que fez (24/11/2026): só agora, quando deu certo, e com quanto tempo a TV ficou sem Wi-Fi.
                 val fora = semWifiDesde?.let { (agora - it) / 60_000 } ?: 0L
-                runCatching { ObserverTv.acted(app, ObserverCore.Kind.WIFI_RESTARTED, fora,
+                runCatching { ObserverStore.acted(app, ObserverCore.Kind.WIFI_RESTARTED, fora,
                     "sem Wi-Fi por $fora min; desliguei e religuei o Wi-Fi $religadas vez(es) e ele voltou") }
             }
             // Com rede o relógio é o do NTP: um "último reinício" no futuro (gravado com o relógio errado) travaria o
@@ -225,7 +224,7 @@ object HistoricoRede {
         val som = app.getSystemService(AudioManager::class.java)?.isMusicActive == true
         val minFora = (agora - desde) / 60_000
         val tela = app.getSystemService(android.os.PowerManager::class.java)?.isInteractive == true
-        when (ReparoWifi.decidir(agora, desde, religadas, ultimaReligada, p.getLong("reinicio", 0L), som, tela, AutoDesligar.semTeclaMs())) {
+        when (ReparoWifi.decidir(agora, desde, religadas, ultimaReligada, p.getLong("reinicio", 0L), som, tela, TvIdle.ms())) {
             ReparoWifi.Acao.NADA -> {}
             ReparoWifi.Acao.RELIGAR_WIFI -> {
                 religadas++; ultimaReligada = agora
@@ -242,7 +241,7 @@ object HistoricoRede {
                 p.edit().putLong("reinicio", agora).putLong("reinicio_min", minFora).commit()   // antes de reiniciar: nunca em ciclo
                 gravar(app, ResumoRede.linhaEvento(agora, "sem Wi-Fi há $minFora min e religar não bastou: o launcher reiniciou a TV"))
                 Log.w(TAG, "sem Wi-Fi há $minFora min: reiniciando a TV")
-                PainelControle.reiniciarTv(app)?.let { evento(app, "reiniciar a TV falhou: $it") }
+                TvOwner.reboot(app)?.let { evento(app, "reiniciar a TV falhou: $it") }
             }
         }
     }

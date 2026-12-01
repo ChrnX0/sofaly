@@ -249,7 +249,7 @@ object KidsBreakTv {
      * sem a permissão de uso (o queryEvents devolve vazio, não null, por isso a conferência antes) ou com a hora manual.
      */
     private fun trechosApagados(ctx: Context, parede: Long, apagadaAntes: Boolean, jaApagadaMs: Long): Pair<Long, Long>? = runCatching {
-        if (!br.paulo.tvlauncher.observer.Recursos.usoLiberado(ctx) || !relogioValido(ctx)) return@runCatching null
+        if (!Uso.liberado(ctx) || !relogioValido(ctx)) return@runCatching null
         val agora = System.currentTimeMillis()
         if (agora <= parede) return@runCatching null
         val ev = ctx.getSystemService(android.app.usage.UsageStatsManager::class.java)

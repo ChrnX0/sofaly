@@ -15,10 +15,9 @@ object SofyHouseTv {
     private const val GAME_GAP_MS = 2 * 3_600_000L
     private const val DAILY_GAP_MS = 20 * 3_600_000L
     private const val TELL_GAP_MS = 7 * SofyHouse.DAY_MS
-    /** Watts da TV + Chromecast e tarifa (centavos por kWh), para a energia da Retrospectiva (ideia 30). 0 = não informado.
-     *  Nas preferências do Extras (vão no backup); adb: EXTRAS --es o energy --ei watts 120 --ei centavos 95. */
-    const val KEY_WATTS = "energy_watts"
-    const val KEY_CENTS_KWH = "energy_cents_kwh"
+    /** Watts e tarifa da energia: as chaves moram no Extras (nas preferências dele, que vão no backup). */
+    const val KEY_WATTS = br.paulo.tvlauncher.settings.Extras.KEY_ENERGY_WATTS
+    const val KEY_CENTS_KWH = br.paulo.tvlauncher.settings.Extras.KEY_ENERGY_CENTS_KWH
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE)
 

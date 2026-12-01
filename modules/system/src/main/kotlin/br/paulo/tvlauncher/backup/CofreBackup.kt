@@ -24,6 +24,8 @@ import org.json.JSONObject
  */
 object CofreBackup {
     const val TIPO = "tv-launcher-backup-cifrado"
+    /** O texto aberto do backup completo; um backup real tem dezenas de KB (o BackupCompleto e o Drive usam o mesmo). */
+    const val LIMITE_BYTES = 3 * 1024 * 1024
     private const val VOLTAS = 150_000          // ~1 a 2 s na TV de 32 bits; o PIN usa 100 mil
     private val aleatorio = SecureRandom()
 

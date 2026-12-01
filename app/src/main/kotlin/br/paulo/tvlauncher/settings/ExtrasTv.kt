@@ -6,13 +6,12 @@ import br.paulo.tvlauncher.panel.PainelExtras
 import br.paulo.tvlauncher.privilege.ExtrasDO
 
 /**
- * Ligar ou desligar uma chave de [Extras] pela TV, com o efeito colateral de cada uma. Um ponto só, usado pela tela
- * Extras e pelas abas das Configurações (ideia 46); antes isso ficava dentro da ExtrasActivity.
+ * O efeito colateral de cada chave de [Extras] ligada ou desligada pela TV ([Extras.alternar], ligado no CoreHooks),
+ * e o rótulo de cada uma (ideia 46; antes isso ficava dentro da ExtrasActivity).
  */
 object ExtrasTv {
-    fun alternar(ctx: Context, c: Extras.Chave) {
-        val app = ctx.applicationContext
-        Extras.definir(app, c, !Extras.ligado(app, c))
+    /** Depois que [Extras.alternar] mudou o valor de [c]. */
+    fun efeitos(app: Context, c: Extras.Chave) {
         when (c) {
             Extras.Chave.FILTRO_NOTURNO -> FiltroNoturno.avaliar()
             Extras.Chave.JANELA_OTA, Extras.Chave.TRAVAR_CRITICOS, Extras.Chave.DIARIO_DNS ->

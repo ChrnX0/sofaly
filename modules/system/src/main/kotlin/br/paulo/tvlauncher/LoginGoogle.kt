@@ -94,7 +94,7 @@ object LoginGoogle {
     private val iniciosNaTv = ArrayDeque<Long>()
 
     /** Até [max] inícios por [janelaMs]; registra este se couber. Pura (com a fila de fora) para o teste JVM. */
-    internal fun cabeNoRitmo(fila: ArrayDeque<Long>, agora: Long, max: Int = 6, janelaMs: Long = 60_000): Boolean {
+    fun cabeNoRitmo(fila: ArrayDeque<Long>, agora: Long, max: Int = 6, janelaMs: Long = 60_000): Boolean {
         while (fila.isNotEmpty() && agora - fila.first() >= janelaMs) fila.removeFirst()
         if (fila.size >= max) return false
         fila.addLast(agora)
@@ -167,7 +167,7 @@ object LoginGoogle {
      * Antes, o limite recusava a sessão NOVA: qualquer um pela internet, com 5 pedidos, impedia o dono de entrar.
      * Puro (teste JVM em LoginGoogleTest).
      */
-    internal fun abrirVaga(sessoes: MutableMap<String, Sessao>, agora: Long, max: Int = MAX_SESSOES,
+    fun abrirVaga(sessoes: MutableMap<String, Sessao>, agora: Long, max: Int = MAX_SESSOES,
                            novaPrioritaria: Boolean = false, maxPrioritarias: Int = MAX_PRIORITARIAS) {
         sessoes.values.removeIf { it.expira < agora || it.usada }
         // Duas turmas com vagas separadas (15/11/2026): quem já entrou (prioritárias) e o resto. Um pedido anônimo só
@@ -185,7 +185,7 @@ object LoginGoogle {
     }
 
     /** Escopos pedidos ao Google. O Drive só entra no login do backup: o do conector nunca entrega o Drive. Puro. */
-    internal fun escopos(f: Finalidade): String = if (f == Finalidade.DRIVE) DriveRegras.ESCOPOS_LOGIN else "email profile"
+    fun escopos(f: Finalidade): String = if (f == Finalidade.DRIVE) DriveRegras.ESCOPOS_LOGIN else "email profile"
 
     private fun concluir(app: Context, s: Sessao, token: JSONObject) {
         val u = obter("https://openidconnect.googleapis.com/v1/userinfo", token.getString("access_token"))
