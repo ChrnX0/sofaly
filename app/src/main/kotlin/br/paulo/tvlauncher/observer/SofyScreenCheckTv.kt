@@ -151,7 +151,7 @@ object SofyScreenCheckTv {
             if (acendi && !parei) br.paulo.tvlauncher.Rotinas.desligar(app)
         }
         Log.i(TAG, "li ${lidas.size} de ${lista.size} telas" + (if (acendi) " (acendi a tela)" else "") + (if (parei) "; alguém mexeu: parei" else ""))
-        if (lidas.size < lista.size && !parei) ObserverTv.logShadow(app, "self_defect", SofyScreenCheck.placar(lidas.size, lista.size, motivos))
+        if (lidas.size < lista.size && !parei) ObserverStore.logShadow(app, "self_defect", SofyScreenCheck.placar(lidas.size, lista.size, motivos))
         // Banco de prova (SofyBench): só guarda os textos para todos os modelos lerem a mesma tela; não analisa nem grava regra.
         if (capture) { for (t in lidas) SofyBenchTv.capture(t.nome, t.caixas.map { it.texto }); return }
         for (t in lidas) runCatching { analisar(app, t) }.onFailure { Log.w(TAG, "${t.nome}: $it") }
@@ -284,7 +284,7 @@ object SofyScreenCheckTv {
         if (achados.isEmpty()) { Log.i(TAG, "$nome: ok (${tela.caixas.size} textos)"); return }
         val resumo = SofyScreenCheck.resumo(nome, achados)
         Log.w(TAG, resumo)
-        ObserverTv.logShadow(app, "self_defect", resumo)   // a tarefa diária abre a issue a partir daqui
+        ObserverStore.logShadow(app, "self_defect", resumo)   // a tarefa diária abre a issue a partir daqui
         SofyRepairTv.signal(app, SofyRepair.Type.SCREEN_BROKEN, "screen:$nome", achados.first().defeito.name)
     }
 
@@ -305,7 +305,7 @@ object SofyScreenCheckTv {
         if (achados.isEmpty()) return
         val resumo = SofyContentCheck.resumo(achados)
         Log.w(TAG, "${tela.nome}: $resumo")
-        ObserverTv.logShadow(app, "self_defect", "conteúdo de ${tela.nome}: $resumo")
+        ObserverStore.logShadow(app, "self_defect", "conteúdo de ${tela.nome}: $resumo")
         for (a in achados.distinctBy { it.defeito }) {
             val tipo = if (a.defeito in SofyContentCheck.deDado) SofyRepair.Type.INCOHERENT else SofyRepair.Type.SCREEN_BROKEN
             SofyRepairTv.signal(app, tipo, "content:${tela.nome}:${a.defeito.name.lowercase()}", a.onde.take(80))

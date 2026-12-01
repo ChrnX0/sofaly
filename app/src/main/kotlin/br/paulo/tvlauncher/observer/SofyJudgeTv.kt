@@ -32,7 +32,7 @@ object SofyJudgeTv {
         val novo = synchronized(lastWhy) { (lastWhy[t] != v.why).also { lastWhy[t] = v.why } }
         SofyBusTv.emit(app, SofyBus.Source.SOFY, "conflict_${t.name.lowercase()}", ok = false, detail = v.why, minGapMs = 10 * 60_000L)
         if (novo) {
-            ObserverTv.logShadow(app, "judge_wait", "${t.name.lowercase()} esperou ${v.waitMs / 60_000} min: ${v.why}")
+            ObserverStore.logShadow(app, "judge_wait", "${t.name.lowercase()} esperou ${v.waitMs / 60_000} min: ${v.why}")
             runCatching { Diario.anotar(app, "tv", "Sofy segurou: ${t.name.lowercase()}", v.why) }
         }
         Log.i(TAG, "$t espera ${v.waitMs / 60_000} min: ${v.why}")

@@ -61,7 +61,7 @@ object SofyFleetTv {
         val code = br.paulo.tvlauncher.relay.RelayTv.postJson(URL_CASES, body)   // cota do dia por TV
         val n = packet.optJSONArray("cases")?.length() ?: 0
         SofyBusTv.emit(app, SofyBus.Source.SOFY, "fleet_sent", ok = code == 200, detail = "$n casos")
-        ObserverTv.logShadow(app, "fleet_sent", "$n casos, http $code")
+        ObserverStore.logShadow(app, "fleet_sent", "$n casos, http $code")
         return code == 200
     }
 

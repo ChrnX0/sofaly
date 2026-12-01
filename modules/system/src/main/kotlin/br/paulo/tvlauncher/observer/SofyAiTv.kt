@@ -180,7 +180,7 @@ object SofyAi {
             else -> "ok: " + tools.joinToString(",") { it.name.lowercase() }
         } + r.by
         note(res)
-        if (tools.isNotEmpty()) ObserverTv.logShadow(app, "ai_plan", "${c.type.name} ${c.subject}: ${tools.joinToString(",") { it.name.lowercase() }} ($cause)")
+        if (tools.isNotEmpty()) ObserverStore.logShadow(app, "ai_plan", "${c.type.name} ${c.subject}: ${tools.joinToString(",") { it.name.lowercase() }} ($cause)")
         return tools
     }
 

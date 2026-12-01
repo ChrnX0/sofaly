@@ -22,20 +22,20 @@ object SofyLearnTv {
     @Synchronized fun record(ctx: Context, action: SofyScore.Action, outcome: SofyScore.Outcome, picoAgreed: Boolean? = null, detail: String = "") {
         val app = ctx.applicationContext
         val now = System.currentTimeMillis()
-        val l = ObserverTv.learning(app)
+        val l = ObserverStore.learning(app)
         l.edit().putString("score", SofyScore.add(l.getString("score", null), SofyScore.Record(now, action, outcome, picoAgreed, detail), now)).apply()
         SofyBusTv.emit(app, SofyBus.Source.SOFY, "score_${action.name.lowercase()}", ok = outcome == SofyScore.Outcome.HIT)
         runCatching { adjustLimits(app, now) }.onFailure { Log.w(TAG, "limites: $it") }
     }
 
-    fun records(ctx: Context): List<SofyScore.Record> = SofyScore.records(ObserverTv.learning(ctx).getString("score", null))
+    fun records(ctx: Context): List<SofyScore.Record> = SofyScore.records(ObserverStore.learning(ctx).getString("score", null))
 
     /** Ideia 37: o pico decide os avisos pequenos? (critério escrito em [SofyScore.picoReady]) */
     fun picoReady(ctx: Context): Boolean = runCatching { SofyScore.picoReady(records(ctx), System.currentTimeMillis()) }.getOrDefault(false)
 
     // ---------------------------------------------------------------- limites (ideia 35)
 
-    private fun limitsJson(ctx: Context): JSONObject = ObserverTv.learning(ctx).getString("limits", null)
+    private fun limitsJson(ctx: Context): JSONObject = ObserverStore.learning(ctx).getString("limits", null)
         ?.let { runCatching { JSONObject(it) }.getOrNull() } ?: JSONObject()
 
     /** O valor de agora do limite (o de fábrica enquanto ela não mudou). */
@@ -56,29 +56,29 @@ object SofyLearnTv {
             }
             o.put("history", JSONArray().apply { for (i in maxOf(0, hist.length() - 20) until hist.length()) put(hist.get(i)) })
             mudou = true
-            ObserverTv.logShadow(ctx, "limit_changed", "${l.name}: ${SofyLimits.fmt(c.from)} → ${SofyLimits.fmt(c.to)} (${c.why})")
+            ObserverStore.logShadow(ctx, "limit_changed", "${l.name}: ${SofyLimits.fmt(c.from)} → ${SofyLimits.fmt(c.to)} (${c.why})")
             runCatching { Diario.anotar(ctx, "tv", "Sofy mudou um limite", "${l.name}: ${SofyLimits.fmt(c.from)} → ${SofyLimits.fmt(c.to)}. ${c.why}") }
             SofyBusTv.emit(ctx, SofyBus.Source.SOFY, "limit_changed", detail = l.name)
         }
-        if (mudou) ObserverTv.learning(ctx).edit().putString("limits", o.toString()).apply()
+        if (mudou) ObserverStore.learning(ctx).edit().putString("limits", o.toString()).apply()
     }
 
     /** Desfazer: todos os limites voltam ao de fábrica (adb `EXTRAS --es o sofy_limits_reset`). O histórico fica. */
     @Synchronized fun resetLimits(ctx: Context): String {
         val o = limitsJson(ctx)
         val hist = o.optJSONArray("history") ?: JSONArray()
-        ObserverTv.learning(ctx).edit().putString("limits", JSONObject().put("history", hist).toString()).apply()
-        ObserverTv.logShadow(ctx, "limit_changed", "todos os limites voltaram ao de fábrica (a pedido)")
+        ObserverStore.learning(ctx).edit().putString("limits", JSONObject().put("history", hist).toString()).apply()
+        ObserverStore.logShadow(ctx, "limit_changed", "todos os limites voltaram ao de fábrica (a pedido)")
         return "limites de fábrica: " + SofyLimits.ALL.joinToString { "${it.name}=${SofyLimits.fmt(it.default)}" }
     }
 
     // ---------------------------------------------------------------- experimento noturno (ideia 36)
 
     private fun experiment(ctx: Context): SofyExperiment.State = SofyExperiment.fromJson(
-        ctx.getSharedPreferences(ObserverTv.PREFS, Context.MODE_PRIVATE).getString("experiment", null)?.let { runCatching { JSONObject(it) }.getOrNull() }, EXPERIMENT)
+        ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE).getString("experiment", null)?.let { runCatching { JSONObject(it) }.getOrNull() }, EXPERIMENT)
 
     private fun save(ctx: Context, s: SofyExperiment.State) =
-        ctx.getSharedPreferences(ObserverTv.PREFS, Context.MODE_PRIVATE).edit().putString("experiment", SofyExperiment.toJson(s).toString()).apply()
+        ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE).edit().putString("experiment", SofyExperiment.toJson(s).toString()).apply()
 
     /** De madrugada (ManutencaoNoturna): roda ou não a ação desta noite. [act] faz a ação e devolve o que fez. */
     @Synchronized fun night(ctx: Context, act: () -> String): String {
@@ -103,7 +103,7 @@ object SofyLearnTv {
         save(app, s)
         val keep = s.keepOn ?: return
         record(app, SofyScore.Action.EXPERIMENT, if (keep) SofyScore.Outcome.HIT else SofyScore.Outcome.MISS, detail = EXPERIMENT)
-        ObserverTv.logShadow(app, "experiment_decided", s.why)
+        ObserverStore.logShadow(app, "experiment_decided", s.why)
         runCatching { Diario.anotar(app, "tv", "Sofy terminou um experimento", s.why) }
     }
 

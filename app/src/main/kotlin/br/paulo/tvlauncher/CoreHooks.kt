@@ -21,6 +21,9 @@ object CoreHooks {
                 android.os.Handler(android.os.Looper.getMainLooper()).post { br.paulo.tvlauncher.input.TecladoCelular.ajustar(s) }
             }
         }
+        // Um monitor só para o registro e os recados da Sofy (ObserverStore no :system, o juiz no ObserverTv).
+        br.paulo.tvlauncher.observer.ObserverStore.lock = br.paulo.tvlauncher.observer.ObserverTv
+        br.paulo.tvlauncher.observer.ObserverStore.onUrgentNote = { br.paulo.tvlauncher.observer.SofyTv.phone(it) }
         TvScreensaver.screensaver = object : TvScreensaver.Screensaver {
             override fun isOpen() = ProtetorTela.aberto()
             override fun closeIfOpen() = ProtetorTela.fecharSeAberto()

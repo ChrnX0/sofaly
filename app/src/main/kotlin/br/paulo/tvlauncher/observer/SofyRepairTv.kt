@@ -155,7 +155,7 @@ object SofyRepairTv {
         saveCases(app, SofyRepair.onSignal(before, s, antes))
         if (novo) {
             Log.i(TAG, "caso: ${s.type} ${s.subject} ${s.detail}")
-            ObserverTv.logShadow(app, "repair_case", "${s.type.name} ${s.subject} ${s.detail}".trim())
+            ObserverStore.logShadow(app, "repair_case", "${s.type.name} ${s.subject} ${s.detail}".trim())
             runCatching { SofyFleetTv.snapshot(app, SofyRepair.key(s.type, s.subject)) }   // rede de Sofys: estado em faixas
         }
     }
@@ -295,7 +295,7 @@ object SofyRepairTv {
                 if (tool == Tool.UNDO_LAST_CHANGE) { if (ok) SettingsJournalTv.keep(app, c.key) else SettingsJournalTv.redo(app, c.key) }
                 val o = if (ok) "repaired" else "repair_failed"
                 SofyBusTv.emit(app, SofyBus.Source.SOFY, o, ok = ok, detail = "${c.subject} ${tool.name.lowercase()}")
-                ObserverTv.logShadow(app, o, "${c.type.name} ${c.subject}: ${tool.name.lowercase()}")
+                ObserverStore.logShadow(app, o, "${c.type.name} ${c.subject}: ${tool.name.lowercase()}")
                 Log.i(TAG, "$o: ${c.subject} com ${tool.name}")
             }
             novo
@@ -309,8 +309,8 @@ object SofyRepairTv {
         cases = cases.map { c ->
             val t = c.takeIf { it.state == SofyRepair.State.OPEN }?.let { SofyRepair.looping(it, now) } ?: return@map c
             Log.w(TAG, "laço: ${c.subject} com ${t.name}; troca de estratégia")
-            ObserverTv.logShadow(app, "repair_loop", "${c.type.name} ${c.subject}: ${t.name.lowercase()}")
-            ObserverTv.logShadow(app, SofyRepair.defectLog(c), "REPAIR_LOOP: ${SofyRepair.brief(c)}")
+            ObserverStore.logShadow(app, "repair_loop", "${c.type.name} ${c.subject}: ${t.name.lowercase()}")
+            ObserverStore.logShadow(app, SofyRepair.defectLog(c), "REPAIR_LOOP: ${SofyRepair.brief(c)}")
             SofyRepair.onLoop(c, t, now)
         }
         saveLearned(app, learned)
@@ -327,7 +327,7 @@ object SofyRepairTv {
             Log.w(TAG, "trava contra laço disparou: ${e.toolsLastHour} ferramentas na última hora")
             val abertos = cases.filter { it.state == SofyRepair.State.OPEN }
             val log = if (abertos.isNotEmpty() && abertos.all { SofyRepair.isTest(it) }) "test_defect" else "self_defect"
-            ObserverTv.logShadow(app, log, "REPAIR_LOOP_GUARD: ${e.toolsLastHour} ferramentas na última hora")
+            ObserverStore.logShadow(app, log, "REPAIR_LOOP_GUARD: ${e.toolsLastHour} ferramentas na última hora")
         }
         // Acesso e permissão primeiro: são a causa de muita coisa (sem shell, metade das ferramentas não roda).
         val ordem = cases.filter { it.state == SofyRepair.State.OPEN }
@@ -361,7 +361,7 @@ object SofyRepairTv {
             }
             if (step.tool == Tool.REPAIR_SHELL) p.edit().remove("wait:${c.key}").apply()
             Log.i(TAG, "${c.subject}: ${step.tool} aplicada=$applied")
-            ObserverTv.logShadow(app, "repair_try", "${c.type.name} ${c.subject}: ${step.tool.name.lowercase()}${if (applied == true) "" else " (não aplicou)"}")
+            ObserverStore.logShadow(app, "repair_try", "${c.type.name} ${c.subject}: ${step.tool.name.lowercase()}${if (applied == true) "" else " (não aplicou)"}")
             // Reinício do launcher/da TV: a tentativa já foi gravada antes de o processo morrer (saveCasesNow).
             if (applied == true && (step.tool == Tool.RESTART_LAUNCHER || step.tool == Tool.REBOOT)) break
             var novo = SofyRepair.onRun(c, step.tool, now, applied == true)
@@ -389,7 +389,7 @@ object SofyRepairTv {
         if (p.getString("wait:${c.key}", null) == txt) return
         p.edit().putString("wait:${c.key}", txt).apply()
         Log.i(TAG, "${c.subject} esperando ($txt)")
-        ObserverTv.logShadow(app, "repair_wait", "${c.type.name} ${c.subject}: $txt")
+        ObserverStore.logShadow(app, "repair_wait", "${c.type.name} ${c.subject}: $txt")
     }
 
     // ---------------------------------------------------------------- as ferramentas
@@ -447,7 +447,7 @@ object SofyRepairTv {
             }
             Tool.REPORT -> {
                 // Vira issue pela tarefa diária, que lê o registro "observer" (mesmo caminho do autoexame).
-                ObserverTv.logShadow(app, SofyRepair.defectLog(c), "REPAIR_${c.type.name}: ${SofyRepair.brief(c)}")
+                ObserverStore.logShadow(app, SofyRepair.defectLog(c), "REPAIR_${c.type.name}: ${SofyRepair.brief(c)}")
                 SofyBusTv.emit(app, SofyBus.Source.SOFY, "repair_gave_up", ok = false, detail = "${c.type.name.lowercase()} ${c.subject}")
                 true
             }

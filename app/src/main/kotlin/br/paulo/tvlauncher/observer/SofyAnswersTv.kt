@@ -29,7 +29,7 @@ object SofyAnswersTv {
         Fundo.rodar("sofy-checar") {
             val texto = runCatching { answer(app, p) }.getOrNull() ?: return@rodar
             SofyBusTv.emit(app, SofyBus.Source.SOFY, "answered", detail = p.name.lowercase())
-            ObserverTv.logShadow(app, "answered", "${p.name}: $texto")
+            ObserverStore.logShadow(app, "answered", "${p.name}: $texto")
             TvNotice.show(app, title(app, p), texto, 20, sound = false, keepIfScreenOff = false, history = false)
         }
     }
@@ -57,7 +57,7 @@ object SofyAnswersTv {
         Problem.SLOW -> {
             val mi = ActivityManager.MemoryInfo().also { app.getSystemService(ActivityManager::class.java).getMemoryInfo(it) }
             val livre = mi.availMem shr 20
-            val normal = ObserverTv.normalOf(app, ObserverCore.Signal.MEMORY_AVAILABLE_MB)?.toLong()
+            val normal = ObserverStore.normalOf(app, ObserverCore.Signal.MEMORY_AVAILABLE_MB)?.toLong()
             when (SofyAnswers.slow(livre, mi.totalMem shr 20, normal)) {
                 SofyAnswers.Slow.OK -> app.getString(R.string.sofy_help_slow_ok, livre)
                 else -> PainelSaude.liberar(app)?.let { app.getString(R.string.sofy_help_slow_freed, (it shr 20).coerceAtLeast(0)) }

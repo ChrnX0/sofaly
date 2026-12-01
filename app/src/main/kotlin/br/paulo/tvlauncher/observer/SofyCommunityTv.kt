@@ -44,7 +44,7 @@ object SofyCommunityTv {
         if (!on) SofyFleetTv.forget(ctx)
     }
 
-    private fun prefs(ctx: Context) = ctx.getSharedPreferences(ObserverTv.PREFS, Context.MODE_PRIVATE)
+    private fun prefs(ctx: Context) = ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE)
 
     /** Pelo autoexame diário. Rede: chamar fora da tela. */
     fun daily(ctx: Context, now: Long) {
@@ -108,9 +108,9 @@ object SofyCommunityTv {
             told.put(SofyShare.key(l), now)
             val nome = runCatching { pm.getApplicationLabel(pm.getApplicationInfo(l.pkg, 0)).toString() }.getOrDefault(l.pkg)
             val n = homes[SofyShare.key(l)] ?: SofyShare.COMMUNITY_MIN_HOMES
-            ObserverTv.logShadow(app, "community_lesson", "${l.pkg} v${l.ver} ${l.kind} em $n casas")
+            ObserverStore.logShadow(app, "community_lesson", "${l.pkg} v${l.ver} ${l.kind} em $n casas")
             val kind = if (l.kind == "crashy") ObserverCore.Kind.HOMES_CRASHY else ObserverCore.Kind.HOMES_SLOWER
-            ObserverTv.enqueueNote(app, ObserverCore.sofyNote(kind, now, ObserverCore.Step.OBSERVED, listOf(nome, n.toString())))
+            ObserverStore.enqueueNote(app, ObserverCore.sofyNote(kind, now, ObserverCore.Step.OBSERVED, listOf(nome, n.toString())))
         }
         pr.edit().putString("community_told", told.toString()).apply()
     }
