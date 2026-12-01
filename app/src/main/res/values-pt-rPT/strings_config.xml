@@ -124,7 +124,7 @@
     <string name="cl_apps_visita">Apps escondidos no modo visita</string>
     <string name="cl_carregando_apps">A carregar os apps…</string>
     <string name="cl_vpn_nao_fixa">o launcher não fixa VPN</string>
-    <string name="cl_vpn_adguard">app AdGuard VPN, sempre ativa</string>
+    <string name="cl_vpn_sempre_ativa">%1$s, sempre ativa</string>
     <string name="cl_painel_navegador">Painel no navegador</string>
     <string name="cl_painel_defina">defina um PIN abaixo para ligar</string>
     <string name="cl_painel_desligou">desligou sozinho: PIN errado muitas vezes</string>

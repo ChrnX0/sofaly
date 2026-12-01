@@ -124,7 +124,7 @@
     <string name="cl_apps_visita">Aplikasi yang disembunyikan di mode tamu</string>
     <string name="cl_carregando_apps">Memuat aplikasi…</string>
     <string name="cl_vpn_nao_fixa">launcher tidak mengunci VPN</string>
-    <string name="cl_vpn_adguard">aplikasi AdGuard VPN, selalu aktif</string>
+    <string name="cl_vpn_sempre_ativa">%1$s, selalu aktif</string>
     <string name="cl_painel_navegador">Panel browser</string>
     <string name="cl_painel_defina">atur PIN di bawah untuk mengaktifkannya</string>
     <string name="cl_painel_desligou">mati sendiri: terlalu banyak PIN salah</string>

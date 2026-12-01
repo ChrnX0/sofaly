@@ -49,6 +49,11 @@ object PlayPolicy {
          * Mídia da casa (pasta compartilhada, Jellyfin, Plex, DLNA, pendrive), rádio e podcasts ficam.
          */
         LIVE_TV_LISTS, ADDON_STREAMS,
+        /**
+         * Rede do Sofaly (01/12/2026, Paulo: "tudo bem se der apenas para ficar nos extras"): fixar a VPN da casa
+         * pelo Device Owner (HomeVpn) e, adiante, o motor de rede próprio. Na versão da Play, nada de VPN.
+         */
+        HOME_VPN,
     }
 
     /** O poder existe nesta versão? Fora da Play, todos. */

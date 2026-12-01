@@ -124,7 +124,7 @@
     <string name="cl_apps_visita">Εφαρμογές κρυφές στη λειτουργία επισκέπτη</string>
     <string name="cl_carregando_apps">Φόρτωση εφαρμογών…</string>
     <string name="cl_vpn_nao_fixa">ο launcher δεν κλειδώνει VPN</string>
-    <string name="cl_vpn_adguard">Εφαρμογή AdGuard VPN, πάντα ενεργή</string>
+    <string name="cl_vpn_sempre_ativa">%1$s, πάντα ενεργό</string>
     <string name="cl_painel_navegador">Πίνακας browser</string>
     <string name="cl_painel_defina">ορίστε PIN παρακάτω για ενεργοποίηση</string>
     <string name="cl_painel_desligou">απενεργοποιήθηκε μόνος του: πάρα πολλά λάθος PIN</string>

@@ -124,7 +124,7 @@
     <string name="cl_apps_visita">Im Gastmodus ausgeblendete Apps</string>
     <string name="cl_carregando_apps">Apps werden geladen …</string>
     <string name="cl_vpn_nao_fixa">der Launcher legt kein VPN fest</string>
-    <string name="cl_vpn_adguard">AdGuard-VPN-App, immer an</string>
+    <string name="cl_vpn_sempre_ativa">%1$s, immer aktiv</string>
     <string name="cl_painel_navegador">Browser-Panel</string>
     <string name="cl_painel_defina">lege unten eine PIN fest, um es einzuschalten</string>
     <string name="cl_painel_desligou">hat sich ausgeschaltet: zu viele falsche PINs</string>

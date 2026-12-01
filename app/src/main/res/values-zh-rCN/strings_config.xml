@@ -124,7 +124,7 @@
     <string name="cl_apps_visita">访客模式下隐藏的应用</string>
     <string name="cl_carregando_apps">正在加载应用…</string>
     <string name="cl_vpn_nao_fixa">启动器不固定 VPN</string>
-    <string name="cl_vpn_adguard">AdGuard VPN 应用，始终开启</string>
+    <string name="cl_vpn_sempre_ativa">%1$s(始终开启)</string>
     <string name="cl_painel_navegador">浏览器面板</string>
     <string name="cl_painel_defina">在下方设置 PIN 即可开启</string>
     <string name="cl_painel_desligou">已自动关闭：PIN 错误次数过多</string>

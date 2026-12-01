@@ -124,7 +124,7 @@
     <string name="cl_apps_visita">التطبيقات المخفية في وضع الضيوف</string>
     <string name="cl_carregando_apps">جارٍ تحميل التطبيقات…</string>
     <string name="cl_vpn_nao_fixa">المشغّل لا يثبّت أي VPN</string>
-    <string name="cl_vpn_adguard">تطبيق AdGuard VPN، يعمل دائمًا</string>
+    <string name="cl_vpn_sempre_ativa">%1$s، تعمل دائمًا</string>
     <string name="cl_painel_navegador">لوحة المتصفح</string>
     <string name="cl_painel_defina">عيّن PIN أدناه لتفعيلها</string>
     <string name="cl_painel_desligou">توقفت وحدها: محاولات PIN خاطئة كثيرة</string>

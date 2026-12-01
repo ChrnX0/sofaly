@@ -95,6 +95,8 @@
          permissão de tempo de execução; o Device Owner concede sozinho. Só leitura. WatchNextTv.diagnostico mede. -->
     <uses-permission android:name="android.permission.READ_TV_LISTINGS" />
     <queries>
+        <!-- VPN da casa (HomeVpn.kt, 01/12/2026): listar os apps de VPN instalados para a família escolher um. -->
+        <intent><action android:name="android.net.VpnService" /></intent>
         <!-- Busca por voz (estudo global 20/11): saber se a TV tem o reconhecimento de voz do sistema. -->
         <intent><action android:name="android.speech.action.RECOGNIZE_SPEECH" /></intent>
         <!-- Troca de pacote (PackageMigration.kt): os dois nomes deste launcher precisam se enxergar. -->
