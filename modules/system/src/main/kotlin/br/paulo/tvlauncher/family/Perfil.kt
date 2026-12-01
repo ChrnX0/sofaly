@@ -5,10 +5,12 @@ import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.Prefs
+import br.paulo.tvlauncher.resources.R
 import java.io.File
 
 /**
- * Perfis do launcher = as contas Google que estão na TV. O perfil ATIVO é só do launcher: muda a bolinha do topo,
+ * Perfis do launcher = as contas Google que estão na TV e, desde 01/12/2026, os perfis locais (pessoas sem conta Google,
+ * [LocalProfileStore]; a lista unida é [perfis]). O perfil ATIVO é só do launcher: muda a bolinha do topo,
  * mas não troca a conta do YouTube, do Gemini etc. (isso é do Google TV, não do launcher).
  *
  * Imagem de cada perfil, em ordem de preferência:
@@ -43,11 +45,32 @@ object Perfil {
     }
 
     /**
-     * A conta escolhida no popup. Se nada foi escolhido (ou a conta sumiu da TV), é a primeira.
+     * Todos os perfis para mostrar e escolher: as contas Google primeiro (o `firstOrNull()` das TVs instaladas não
+     * muda), depois os perfis locais ([LocalProfileStore]). Um local que colide com a chave de uma conta Google sai
+     * ([LocalProfiles.merge]). No máximo [LocalProfiles.MAX_TOTAL]: se contas Google entram depois e passam do teto, os
+     * locais do fim ficam de fora (o backup só leva as cópias de tantos perfis). [contas] continua "só contas Google".
+     */
+    fun perfis(contexto: Context): List<String> {
+        val unida = LocalProfiles.merge(contas(contexto), LocalProfileStore.list(contexto)) { avisar(it) }
+        if (unida.size > LocalProfiles.MAX_TOTAL) avisar("${unida.size - LocalProfiles.MAX_TOTAL} perfis passam do teto: fora da lista")
+        return unida.take(LocalProfiles.MAX_TOTAL)
+    }
+
+    /** O mesmo aviso não enche o log a cada HOME: só quando muda. */
+    @Volatile private var ultimoAviso: String? = null
+    private fun avisar(t: String) { if (t != ultimoAviso) { ultimoAviso = t; Log.w(TAG, t) } }
+
+    /** [id] é de um perfil local (sem conta Google)? */
+    fun ehLocal(id: String?): Boolean = LocalProfiles.isLocal(id)
+
+    /**
+     * O perfil escolhido no popup. Se nada foi escolhido (ou o perfil sumiu da TV), é o primeiro.
      * Só o processo do launcher chama (HOME, painel rápido, agenda): aproveita para acertar o perfil dos dados
      * ([sincronizarDados]), assim uma conta removida da TV não deixa os dados presos no perfil dela.
+     * Cuidado: passar [todas] = [contas] (só Google) derruba um perfil local ativo para a primeira conta Google
+     * (PerfilLocalTest documenta). Quem já tem a lista passa a de [perfis].
      */
-    fun ativa(contexto: Context, todas: List<String> = contas(contexto)): String? {
+    fun ativa(contexto: Context, todas: List<String> = perfis(contexto)): String? {
         val salva = contexto.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(CHAVE_ATIVO, null)
         val conta = if (salva != null && salva in todas) salva else todas.firstOrNull()
         sincronizarDados(contexto, conta)
@@ -101,10 +124,16 @@ object Perfil {
     private const val PREFS_NOMES = "perfil_nomes"
     const val MAX_NOME = 30
 
-    /** O nome para mostrar: o guardado, ou o usuário do e-mail. */
+    /**
+     * O nome para mostrar: o guardado, ou o usuário do e-mail. Um perfil local sem nome guardado vira "Pessoa"
+     * (traduzido), nunca o id "p-ana-x7k2".
+     */
     fun nome(contexto: Context, conta: String): String =
-        contexto.getSharedPreferences(PREFS_NOMES, Context.MODE_PRIVATE).getString(conta.lowercase(), null)
-            ?.takeIf { it.isNotBlank() } ?: usuario(conta)
+        nomeParaMostrar(nomeGuardado(contexto, conta), conta) { contexto.getString(R.string.pp_pessoa) }
+
+    /** A regra de [nome], pura (PerfilNomeTest): o [guardado] não vazio; senão [reserva] para um local; senão o usuário. */
+    fun nomeParaMostrar(guardado: String?, conta: String, reserva: () -> String): String =
+        guardado?.takeIf { it.isNotBlank() } ?: if (ehLocal(conta)) reserva() else usuario(conta)
 
     /** Só o nome guardado (null se não tem). */
     fun nomeGuardado(contexto: Context, conta: String): String? =

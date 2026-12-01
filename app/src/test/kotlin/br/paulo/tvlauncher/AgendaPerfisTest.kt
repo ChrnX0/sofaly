@@ -23,6 +23,14 @@ class AgendaPerfisTest {
         assertEquals(emptyList<Entrada>(), AgendaPerfis.ler("""[{"conta":"a","dias":0,"min":60},{"conta":"","dias":1,"min":60},{"conta":"b","dias":1,"min":9999}]"""))
     }
 
+    /** Perfil local (01/12/2026): o id sem "@" vai e volta e troca no horário como uma conta Google. */
+    @Test fun entradaComPerfilLocal() {
+        val vo = Entrada("p-vo-x7k2", AgendaPerfis.TODOS, 9 * 60)
+        val l = listOf(vo, pais)
+        assertEquals(l, AgendaPerfis.ler(AgendaPerfis.escrever(l)))
+        assertEquals(vo, AgendaPerfis.deveAplicar(l, em(16, 10), sp, em(15, 20)))
+    }
+
     @Test fun proximaTroca() {
         assertEquals(pedro to em(16, 14), AgendaPerfis.proxima(agenda, em(16, 9), sp))
         assertEquals(pais to em(16, 20), AgendaPerfis.proxima(agenda, em(16, 15), sp))

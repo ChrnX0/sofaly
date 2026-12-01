@@ -7,6 +7,7 @@ import br.paulo.tvlauncher.RecuperacaoTv
 import br.paulo.tvlauncher.Rotinas
 import br.paulo.tvlauncher.Timer
 import br.paulo.tvlauncher.alarm.Despertador
+import br.paulo.tvlauncher.family.Perfil
 import br.paulo.tvlauncher.family.PerfilDados
 import br.paulo.tvlauncher.mcp.TunelTailscale
 import br.paulo.tvlauncher.network.CasaHA
@@ -67,7 +68,8 @@ object BackupCompleto {
         "addons",   // addons no protocolo do Stremio (16/11/2026): a lista instalada e o aceite dos termos
         "backup_recuperacao",   // elevação 19.6: só a parte PÚBLICA da chave de recuperação (a TV restaurada segue trancando com ela)
         "catalogo_pasta",   // elevação 8.2: o "pôster e sinopse" das pastas ligado e os nomes corrigidos à mão
-        "perfil_nomes")   // 01/12/2026: o nome de cada perfil ("Ana" em vez do usuário do e-mail) e a marca "manual|<conta>" do painel
+        "perfil_nomes",   // 01/12/2026: o nome de cada perfil ("Ana" em vez do usuário do e-mail) e a marca "manual|<conta>" do painel
+        "local_profiles")   // 01/12/2026: os perfis locais, pessoas sem conta Google (LocalProfileStore: id e data de criação)
     /**
      * Preferências que NÃO vão, de propósito (o AuditoriaTempoTest confere que nenhuma outra ficou esquecida):
      * "confirmacoes" (restaurar um backup não pode liberar nada sem o PIN, ver ConfirmacoesTv), "painel_log" (registro),
@@ -172,6 +174,17 @@ object BackupCompleto {
      */
     fun arquivoPlayerPermitido(nome: String): Boolean = nome in ARQUIVOS_PLAYER || PerfilDados.ehCopiaDePerfil(nome)
 
+    /**
+     * As cópias de perfil na ordem em que entram no backup (cabem só [MAX_COPIAS_PERFIL]): primeiro as dos perfis que
+     * existem na TV agora ([vivos] = chaves curtas), depois as órfãs (de uma conta que saiu); cada grupo em ordem
+     * alfabética. Por quê: cortar só por ordem alfabética podia deixar de fora a cópia de um perfil vivo. Pura.
+     */
+    internal fun ordenarCopias(copias: List<String>, vivos: Set<String>): List<String> =
+        copias.sortedWith(compareBy<String>({ chaveDaCopia(it) !in vivos }, { it }))
+
+    /** "favoritos@ana.json" -> "ana". */
+    private fun chaveDaCopia(nome: String): String = nome.substringAfter('@').substringBeforeLast('.')
+
     /** O caminho que o importar aceita (o ensaio da ideia 64 confere com a mesma regra). */
     fun caminhoPermitido(caminho: String): Boolean =
         caminho == "tunel/$ESTADO_TUNEL" || (caminho.startsWith("player/") && arquivoPlayerPermitido(caminho.removePrefix("player/")))
@@ -197,7 +210,8 @@ object BackupCompleto {
         val pastaPlayer = PlayerArmazem.pasta(app)
         for (n in ARQUIVOS_PLAYER) lerPequeno(File(pastaPlayer, n))?.let { arquivos.put("player/$n", it) }
         // Perfis de verdade (ideia 11): as cópias de cada perfil vão junto, com os mesmos nomes.
-        val copias = pastaPlayer.list()?.filter { PerfilDados.ehCopiaDePerfil(it) }?.sorted().orEmpty()
+        val vivos = runCatching { Perfil.perfis(app).map { PerfilDados.sanitizar(it) }.toSet() }.getOrDefault(emptySet())
+        val copias = ordenarCopias(pastaPlayer.list()?.filter { PerfilDados.ehCopiaDePerfil(it) }.orEmpty(), vivos)
         if (copias.size > MAX_COPIAS_PERFIL) Log.w(TAG, "${copias.size - MAX_COPIAS_PERFIL} cópias de perfil ficaram fora do backup")
         for (n in copias.take(MAX_COPIAS_PERFIL)) lerPequeno(File(pastaPlayer, n))?.let { arquivos.put("player/$n", it) }
         lerPequeno(File(TunelTailscale.pastaEstado(app), ESTADO_TUNEL))?.let { arquivos.put("tunel/$ESTADO_TUNEL", it) }

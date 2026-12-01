@@ -173,6 +173,7 @@
     <string name="al_volume_nao_mexe">ไม่เปลี่ยน</string>
     <!-- PopupPerfil.kt -->
     <string name="pp_sem_conta">ไม่มีบัญชี Google</string>
+    <string name="pp_pessoa">บุคคล</string>
     <string name="pp_ativo">"  ·  ใช้งานอยู่"</string>
     <string name="pp_adicionar">เพิ่มโปรไฟล์</string>
     <string name="pr_bt_controle">รีโมต</string>

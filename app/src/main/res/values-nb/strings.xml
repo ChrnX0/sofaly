@@ -173,6 +173,7 @@
     <string name="al_volume_nao_mexe">ikke endre</string>
     <!-- PopupPerfil.kt -->
     <string name="pp_sem_conta">Ingen Google-konto</string>
+    <string name="pp_pessoa">Person</string>
     <string name="pp_ativo">"  ·  aktiv"</string>
     <string name="pp_adicionar">Legg til profil</string>
     <string name="pr_bt_controle">Fjernkontroll</string>

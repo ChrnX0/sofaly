@@ -3,6 +3,7 @@ package br.paulo.tvlauncher
 import android.content.SharedPreferences
 import br.paulo.tvlauncher.backup.BackupCompleto
 import br.paulo.tvlauncher.backup.BackupConfig
+import br.paulo.tvlauncher.family.LocalProfileStore
 import br.paulo.tvlauncher.family.LocalProfiles
 import br.paulo.tvlauncher.family.PerfilDados
 import org.json.JSONObject
@@ -53,6 +54,24 @@ class BackupCompletoTiposTest {
         assertEquals("Ana", r.getJSONObject("ana@gmail.com").getString("v"))
         assertEquals(true, r.getJSONObject("manual|ana@gmail.com").getBoolean("v"))
         assertEquals("Mãe", r.getJSONObject("p-mae-x7k2").getString("v"))
+    }
+
+    /** 01/12/2026: o registro dos perfis locais (LocalProfileStore) vai no backup completo e passa pela conferência. */
+    @Test fun perfisLocaisSaemNoBackup() {
+        assertTrue(LocalProfileStore.PREFS in BackupCompleto.PREFS_EXTRAS)
+        assertEquals("local_profiles", LocalProfileStore.PREFS)
+        val registro = LocalProfiles.encode(listOf(LocalProfiles.Entry("p-mae-x7k2", 1_000L)))
+        val exportado = JSONObject(BackupConfig.exportarArquivo(prefs(mapOf("lista" to registro))).toString())
+        val r = BackupCompleto.conferirTipos("local_profiles", exportado, emptyMap()) {}
+        assertEquals(listOf(LocalProfiles.Entry("p-mae-x7k2", 1_000L)), LocalProfiles.decode(r.getJSONObject("lista").getString("v")))
+    }
+
+    /** As cópias dos perfis vivos entram antes das órfãs: o corte em MAX_COPIAS_PERFIL nunca deixa um vivo de fora. */
+    @Test fun copiasDosPerfisVivosPrimeiro() {
+        val copias = listOf("favoritos@zeca.json", "posicoes@aaa-velho.json", "favoritos@p-mae-x7k2.json", "posicoes@ana.json")
+        assertEquals(listOf("favoritos@p-mae-x7k2.json", "posicoes@ana.json", "favoritos@zeca.json", "posicoes@aaa-velho.json"),
+            BackupCompleto.ordenarCopias(copias, setOf("ana", "p-mae-x7k2")))
+        assertEquals("sem perfil vivo: ordem alfabética, como antes", copias.sorted(), BackupCompleto.ordenarCopias(copias, emptySet()))
     }
 
     /** Todos os perfis possíveis (Google + locais) cabem inteiros nas cópias de perfil do backup. */

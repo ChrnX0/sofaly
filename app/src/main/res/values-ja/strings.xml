@@ -153,6 +153,7 @@
     <string name="al_perdido_e">と</string>
     <string name="al_volume_nao_mexe">変更しない</string>
     <string name="pp_sem_conta">Google アカウントなし</string>
+    <string name="pp_pessoa">メンバー</string>
     <string name="pp_ativo">"  ·  使用中"</string>
     <string name="pp_adicionar">プロフィールを追加</string>
     <string name="pr_bt_controle">リモコン</string>

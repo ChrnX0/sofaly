@@ -65,7 +65,7 @@ object AgendaPerfisTv {
         val agora = System.currentTimeMillis()
         val e = AgendaPerfis.deveAplicar(l, agora, zona, prefs(ctx).getLong(APLICADA, 0L)) ?: return false
         prefs(ctx).edit().putLong(APLICADA, agora).apply()
-        val contas = Perfil.contas(ctx)
+        val contas = Perfil.perfis(ctx)   // um perfil local (01/12/2026) também pode estar na agenda; só Google o derrubaria
         val para = contas.firstOrNull { PerfilDados.sanitizar(it) == PerfilDados.sanitizar(e.conta) } ?: return false
         val de = Perfil.ativa(ctx, contas)
         if (de == para) return false
@@ -148,7 +148,7 @@ class AgendaFamiliaActivity : Activity() {
     }
 
     private fun escolherConta() {
-        val contas = Perfil.contas(this)
+        val contas = Perfil.perfis(this)
         if (contas.isEmpty()) { aviso(getString(R.string.agf_sem_contas)); return }
         escolher(getString(R.string.agf_quem), contas.map { Perfil.nome(this, it) }) { i -> escolherDias(contas[i]) }
     }
