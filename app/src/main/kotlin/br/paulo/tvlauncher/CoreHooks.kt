@@ -21,6 +21,7 @@ object CoreHooks {
                 android.os.Handler(android.os.Looper.getMainLooper()).post { br.paulo.tvlauncher.input.TecladoCelular.ajustar(s) }
             }
         }
+        br.paulo.tvlauncher.privilege.JanelaNaFrente.protetorPacote = { ProtetorTela.pacote() }
         TvOwner.owner = object : TvOwner.Owner {
             override fun isOwner(ctx: Context) = PrivilegioDO.somosDonos(ctx)
             override fun pinnedVpn(ctx: Context) = PrivilegioDO.vpnFixada(ctx)
