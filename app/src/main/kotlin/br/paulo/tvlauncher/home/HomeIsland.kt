@@ -313,7 +313,9 @@ private fun MainActivity.montarGaveta(pilula: View) {
     val gaveta = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         gravity = Gravity.CENTER_HORIZONTAL
-        background = Estilo.fundo(this@montarGaveta, GAVETA_VIDRO, 24, GAVETA_BORDA)
+        // Sem contorno (Paulo, 01/12/2026: "feia com esses contornos estranhos"): o vidro mais fechado e uma sombra.
+        background = Estilo.fundo(this@montarGaveta, GAVETA_VIDRO, 24)
+        elevation = dp(8).toFloat()
         setPaddingRelative(dp(8), dp(8), dp(8), dp(2))
         visibility = View.GONE
         // Fechada, nenhum chip recebe o foco (a busca de foco do Android acharia os que estão VISIBLE dentro dela).
@@ -395,9 +397,8 @@ internal fun MainActivity.focarBotaoDaIlha(b: View) {
     if (ilhaGaveta != null && naGaveta(b)) abrirGaveta(b) else b.requestFocus()
 }
 
-/** Gaveta da ilha: o vidro da ilha mais fechado (ela está em foco) e um fio creme em volta. */
-private const val GAVETA_VIDRO = 0xE6262626.toInt()
-private const val GAVETA_BORDA = 0x8CFFF3E6.toInt()
+/** Gaveta da ilha: o vidro da ilha mais fechado (ela está em foco), sem contorno. */
+private const val GAVETA_VIDRO = 0xF0222222.toInt()
 
 /** Esconde os textos de [g] sem apagá-los: quem lê o texto continua lendo. */
 private fun esconderTextos(g: ViewGroup) {
