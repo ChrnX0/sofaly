@@ -691,7 +691,8 @@ class OuvirServico : Service() {
         val p = player ?: return; if (p.playWhenReady) pausar() else continuar()
     }
     fun pausar() {
-        ruidoPlayer?.let { it.pausar(); marcarPausa(true); publicar(); return }
+        // Pausa pedida (tecla, "Ok Google, pausar"): não é a do foco, então o foco voltando não a desfaz (revisão do #809).
+        ruidoPlayer?.let { it.pausar(); pausaDoFoco = false; marcarPausa(true); publicar(); return }
         player?.playWhenReady = false
     }
     fun continuar() {
@@ -833,7 +834,7 @@ class OuvirServico : Service() {
 
     /**
      * Volume de partida ([SleepNoise.volumeInicial]): desce até o teto da noite que já vale na casa (hora de dormir das
-     * crianças ou o teto da noite, HoraDormirTv.tetoAgora), ou a 30% sem teto. Nunca sobe. VOLUME + segue pelo mesmo
+     * crianças ou o teto da noite, HoraDormirTv.tetoAgora); sem teto (de dia) não mexe. Nunca sobe; no fim volta ([devolverVolume]). VOLUME + segue pelo mesmo
      * HoraDormirTv.tecla de sempre.
      */
     private fun baixarVolumeParaDormir() {
@@ -842,7 +843,34 @@ class OuvirServico : Service() {
             val atual = am.getStreamVolume(android.media.AudioManager.STREAM_MUSIC)
             val max = am.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC)
             val novo = SleepNoise.volumeInicial(atual, max, br.paulo.tvlauncher.alarm.HoraDormirTv.tetoAgora(this))
-            if (novo < atual) am.setStreamVolume(android.media.AudioManager.STREAM_MUSIC, novo, 0)
+            if (novo < atual) {
+                am.setStreamVolume(android.media.AudioManager.STREAM_MUSIC, novo, 0)
+                // Guarda para devolver no fim (revisão do #809: a TV ficava mais baixa sem explicação).
+                if (volumeAntesRuido < 0) volumeAntesRuido = atual
+                volumePostoRuido = novo
+            }
+        }
+    }
+
+    /** O volume de antes de o ruído baixar (-1 = não baixou) e o que ele pôs. */
+    private var volumeAntesRuido = -1
+    private var volumePostoRuido = -1
+
+    /**
+     * O ruído acabou, parou ou foi trocado: devolve o volume de antes ([SleepNoise.volumeDeVolta]), só se ninguém mexeu
+     * no volume enquanto tocava, e nunca dentro da noite da casa (de madrugada a TV não sobe sozinha).
+     */
+    private fun devolverVolume() {
+        val antes = volumeAntesRuido; val posto = volumePostoRuido
+        // Esquece sempre: guardar para "devolver de dia" fazia o volume subir sozinho de manhã, no meio de uma rádio
+        // (o serviço continua vivo); de noite o volume baixo fica, como a hora de dormir manda.
+        volumeAntesRuido = -1; volumePostoRuido = -1
+        if (antes < 0) return
+        runCatching {
+            val am = getSystemService(android.media.AudioManager::class.java) ?: return
+            val atual = am.getStreamVolume(android.media.AudioManager.STREAM_MUSIC)
+            val noite = br.paulo.tvlauncher.alarm.HoraDormirTv.tetoAgora(this) != null
+            SleepNoise.volumeDeVolta(antes, posto, atual, noite)?.let { am.setStreamVolume(android.media.AudioManager.STREAM_MUSIC, it, 0) }
         }
     }
 
@@ -879,6 +907,7 @@ class OuvirServico : Service() {
     private fun soltarRuido() {
         // O timer do ruído é dele (sem o Runnable dormir): não passa para o podcast ou a rádio que vier depois.
         if (ruidoPlayer != null) { dormirAte = 0L; ui.removeCallbacks(tiqueRuido) }
+        devolverVolume()   // também quando o ruído nem chegou a tocar (falha no comecar)
         ruidoPlayer?.soltar(); ruidoPlayer = null; pausaDoFoco = false
         focoRuido?.let { f -> runCatching { getSystemService(android.media.AudioManager::class.java)?.abandonAudioFocusRequest(f) } }
         focoRuido = null

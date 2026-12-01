@@ -162,10 +162,12 @@ object AutoDesligar {
         if (faltam > AVISO_S * 1000L + 1000) { reagendar(); return }   // alguém mexeu ou algo tocou enquanto dormíamos
         // Som para dormir com timer tocando: ele mesmo acaba (devagar) e a TV não é cortada no meio, nem acende o aviso
         // de madrugada. Sem timer, vale o teto de sempre. Depois que ele acaba, a conta volta (01/12/2026).
+        // Reconfere a cada minuto (AutoDesligarRegra.seguraPeloRuido): parou antes do fim, a conta volta já.
         val ruido = runCatching { br.paulo.tvlauncher.listen.OuvirEstado.ler(a) }.getOrNull()
-        if (ruido != null && ruido.tipo == "ruido" && ruido.tocando && ruido.ate > agora) {
-            ultimaMidia = ruido.ate
-            principal.postDelayed(verificar, ruido.ate - agora + 60_000L); return
+        val segura = ruido?.let { AutoDesligarRegra.seguraPeloRuido(it.tipo, it.tocando, it.ate, agora) }
+        if (segura != null) {
+            ultimaMidia = agora   // tocando agora; o fim do timer não vira "mídia" no futuro
+            principal.postDelayed(verificar, segura); return
         }
         val servico = TvAccessibility.service
         if (servico == null) {
