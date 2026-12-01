@@ -223,10 +223,7 @@ private fun MainActivity.montarAsas(topo: ViewGroup, pilula: View) {
         val largura = if (texto.isNotEmpty()) larguraDoFoco(pilula, esquerda, direita, txt) else 0
         val mostrar = texto.isNotEmpty() && largura > 0
         if (txt.text.toString() == texto && (txt.visibility == View.VISIBLE) == mostrar) return@addOnGlobalFocusChangeListener
-        if (capaPronta && !semAnimacoes()) (pilula.parent as? ViewGroup)?.let {
-            android.transition.TransitionManager.beginDelayedTransition(it, android.transition.ChangeBounds()
-                .setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).setInterpolator(Estilo.curva()))
-        }
+        if (capaPronta && !semAnimacoes()) (pilula.parent as? ViewGroup)?.let { transicaoNaIlha(it, android.transition.ChangeBounds()) }
         // A ilha não pode passar por cima das asas (Sala v480203: "Chuva 53% em 7 h" cobria o "53%" da asa do clima).
         // Ela fica SEMPRE no centro da tela (Paulo, 01/12/2026; antes ia para o centro do vão e andava ~150 px para a
         // direita): o texto usa o espaço simétrico até a asa mais perto e o que não couber rola (marquee).
@@ -244,6 +241,7 @@ private fun MainActivity.montarAsas(topo: ViewGroup, pilula: View) {
         fio.visibility = txt.visibility
         ilhaNaFaixa = naFaixa
         mostrarGrupoDoEvento()
+        refazerIlhaDepois(pilula)
     }
 }
 
@@ -262,7 +260,7 @@ private fun MainActivity.asasSoIcones(esquerda: ViewGroup, direita: LinearLayout
     // Tocando agora e avisos (despertador, timer): fica a capa/ícone; o título vai para a Ilha.
     // A cápsula do clima fica como está (o ícone dele pode ser um texto: txtIcone).
     val clima = generateSequence(txtTemp as View) { it.parent as? View }.firstOrNull { it.parent === esquerda }
-    for (i in 0 until esquerda.childCount) (esquerda.getChildAt(i) as? ViewGroup)?.takeIf { it !== clima }?.let { esconderTextos(it) }
+    for (i in 0 until esquerda.childCount) (esquerda.getChildAt(i) as? ViewGroup)?.takeIf { it !== clima }?.let { esconderTextos(it); compactarSoIcone(it) }
     // Cotação: o ícone do câmbio no lugar de "US$ 5,65 · € 6,20".
     txtCotacao.visibility = View.GONE
     pilulaCotacao.addView(ImageView(this).apply {
@@ -293,6 +291,22 @@ private fun esconderTextos(g: ViewGroup) {
         is TextView -> f.visibility = View.GONE
         is ViewGroup -> esconderTextos(f)
     }
+}
+
+/**
+ * Pílula que ficou só com o ícone (despertador, timer, vencimento): sem a folga que era do texto. O despertador tinha
+ * 56 dp para um ícone de 20 (14 + 14 de margem e 8 entre ícone e texto), e no foco virava uma placa larga só com o ícone.
+ * Agora 40 dp, quase redonda; a asa da esquerda encolhe e sobra espaço para o texto do foco na ilha (Revisão, 01/12/2026).
+ */
+private fun MainActivity.compactarSoIcone(g: ViewGroup) {
+    if (g.isFocusable && g is LinearLayout && (0 until g.childCount).none { (g.getChildAt(it) as? TextView)?.visibility == View.VISIBLE }) {
+        (0 until g.childCount).map { g.getChildAt(it) }.filterIsInstance<ImageView>().forEach { im ->
+            (im.layoutParams as? ViewGroup.MarginLayoutParams)?.let { it.marginEnd = 0; im.layoutParams = it }
+        }
+        g.setPaddingRelative(dp(10), 0, dp(10), 0)
+        g.minimumWidth = dp(40)
+    }
+    for (i in 0 until g.childCount) (g.getChildAt(i) as? ViewGroup)?.let { compactarSoIcone(it) }
 }
 
 /** A cor de um ícone da asa: a exclusiva dele nos temas coloridos, creme nos outros e no alto contraste. */
@@ -400,7 +414,7 @@ internal fun MainActivity.mundoNaIlha(c: HomeCruz.Categoria) {
     if (ilhaMundoNome?.text?.toString() == c.nome && mundo.visibility == View.VISIBLE) return
     // A pílula muda de largura deslizando para os dois lados (centro fixo); o mundo novo acende junto.
     if (capaPronta && !semAnimacoes()) {
-        (ilhaPilula?.parent as? ViewGroup)?.let { android.transition.TransitionManager.beginDelayedTransition(it, android.transition.ChangeBounds().setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).setInterpolator(Estilo.curva())) }
+        (ilhaPilula?.parent as? ViewGroup)?.let { transicaoNaIlha(it, android.transition.ChangeBounds()) }
         mundo.alpha = 0.35f; mundo.animate().alpha(1f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).start()
     }
     ilhaMundoIcone?.setImageDrawable(icCruz("ilha:" + c.cat.id, WorldLabel.tipo(c.cat)))   // outra cópia do desenho da categoria
@@ -590,7 +604,7 @@ internal fun MainActivity.aplicarIlha() {
     if (e == ilhaEvento) return
     val mudouTipo = e?.tipo != ilhaEvento?.tipo
     if (mudouTipo && capaPronta && !semAnimacoes()) {
-        android.transition.TransitionManager.beginDelayedTransition(pilula.parent as? ViewGroup ?: pilula, android.transition.AutoTransition().setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).setInterpolator(Estilo.curva()))
+        transicaoNaIlha(pilula.parent as? ViewGroup ?: pilula, android.transition.AutoTransition())
     }
     ilhaEvento = e
     val extra = ilhaExtra ?: return
@@ -645,7 +659,32 @@ internal fun MainActivity.aplicarIlha() {
 /** Ponto + evento + fio da ilha no canto: some com o foco na faixa de cima (a ilha mostra o detalhe) ou sem nada a dizer. */
 private fun MainActivity.mostrarGrupoDoEvento() {
     val v = if (ilhaNaFaixa || ilhaSemEvento) View.GONE else View.VISIBLE
-    ilhaEventoGrupo?.takeIf { it.visibility != v }?.visibility = v
+    val g = ilhaEventoGrupo?.takeIf { it.visibility != v } ?: return
+    g.visibility = v
+    ilhaPilula?.let { refazerIlhaDepois(it) }
+}
+
+/**
+ * Uma transição por vez na faixa da ilha: a que ainda corre vai direto ao fim antes de a nova começar, e ao terminar a
+ * faixa refaz a medida.
+ * Porquê (Revisão na Sala, v481128, 01/12/2026): subindo da barra para a faixa com um alarme armado, três transições
+ * se sobrepunham (abrir a faixa, foco, evento). O grupo do evento sumia, mas a ilha ficava com a largura de quando ele
+ * aparecia: uma pílula larga e vazia, com a hora na ponta direita, até o próximo movimento do foco. O uiautomator
+ * mostrou a pílula com 479 px e só a hora dentro.
+ */
+internal fun MainActivity.transicaoNaIlha(raiz: ViewGroup, t: android.transition.Transition) {
+    android.transition.TransitionManager.endTransitions(raiz)
+    t.setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).setInterpolator(Estilo.curva())
+    t.addListener(object : android.transition.TransitionListenerAdapter() {
+        override fun onTransitionEnd(transition: android.transition.Transition) { raiz.requestLayout() }
+        override fun onTransitionCancel(transition: android.transition.Transition) { raiz.requestLayout() }
+    })
+    android.transition.TransitionManager.beginDelayedTransition(raiz, t)
+}
+
+/** Depois de mudar o que aparece na ilha, a faixa dela mede de novo no quadro seguinte (fora de qualquer transição). */
+private fun MainActivity.refazerIlhaDepois(pilula: View) {
+    pilula.post { pilula.forceLayout(); (pilula.parent as? View)?.requestLayout() }
 }
 
 /** Ao acordar a TV (Ilha): a barra fica aberta por 4 s, para quem chega ver tudo, e recolhe se o foco está na cruz. */
