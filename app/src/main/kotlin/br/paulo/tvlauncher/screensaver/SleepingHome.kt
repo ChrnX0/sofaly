@@ -76,6 +76,8 @@ class SleepingHome(private val ctx: Context) {
         const val ESCURO_ALFA = 0.55f
         const val DESLOCAR_MS = 2 * 60_000L
         const val ATUALIZAR_MS = 15 * 60_000L
+        /** De quanto em quanto o fundo vivo (Céu, Galeria) recebe a hora de agora: o mesmo minuto da HOME. */
+        const val CEU_ANDA_MS = 60_000L
         const val TROCA_MS = 450L
         /** Marca a janela da faixa (o teste de telas acha as linhas por ela). */
         const val TAG_JANELA = "sleeping-strip"
@@ -265,6 +267,7 @@ class SleepingHome(private val ctx: Context) {
         ui.postDelayed(escurecer, ESCURECER_MS)
         ui.postDelayed(deslocar, DESLOCAR_MS)
         ui.postDelayed(atualizar, ATUALIZAR_MS)
+        if (fundoVivo is br.paulo.tvlauncher.home.FundoVivo) ui.postDelayed(ceuAnda, CEU_ANDA_MS)
         return raiz
     }
 
@@ -688,6 +691,18 @@ class SleepingHome(private val ctx: Context) {
                 ui.post { if (!solto) { agenda = ag; resumos = rs; ceu = c; recados = rc; preencher(f) } }
             }
             ui.postDelayed(this, ATUALIZAR_MS)
+        }
+    }
+
+    /**
+     * O céu anda com o relógio, como na HOME (MainActivity passa o tempo ao fundo a cada minuto): repassa o último tempo
+     * com a hora de agora. Sem isso o Céu só mudava a cada 15 min (com o cache dele, até 30) e um tempo que chegava
+     * enquanto o primeiro desenho ainda rodava era descartado (o fundo ignora pedidos durante o desenho).
+     */
+    private val ceuAnda = object : Runnable {
+        override fun run() {
+            ultimoCeu?.let { e -> (fundoVivo as? br.paulo.tvlauncher.home.FundoVivo)?.atualizar(e.copy(agoraMs = System.currentTimeMillis())) }
+            ui.postDelayed(this, CEU_ANDA_MS)
         }
     }
 

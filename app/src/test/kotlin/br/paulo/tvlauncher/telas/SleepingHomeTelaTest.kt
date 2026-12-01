@@ -76,7 +76,8 @@ class SleepingHomeTelaTest {
             SleepingHome.setBackground(a, tema.name)
             val s = SleepingHome(a)
             a.setContentView(s.montar(), FrameLayout.LayoutParams(-1, -1))
-            repeat(150) { if (s.ultimoCeu == null) { Thread.sleep(100); ShadowLooper.idleMainLooper(100, TimeUnit.MILLISECONDS) } }
+            // Espera o código do tempo chegar (a previsão vem numa linha de fundo), não só o primeiro aviso sem dado (-1).
+            repeat(150) { if ((s.ultimoCeu?.codigo ?: -1) < 0) { Thread.sleep(100); ShadowLooper.idleMainLooper(100, TimeUnit.MILLISECONDS) } }
             ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
             // A foto antes da conferência: assim ela sai também quando falha (a foto do "antes" no PR).
             MedirTela.medir(a, "descanso-fundo", "descanso-fundo-${tema.name.lowercase()}", 18f, cartao = true)
