@@ -3,7 +3,7 @@
 <resources>
     <string name="ft_titulo">Penyesuaian halus</string>
     <string name="ft_abrir">Sesuaikan sambil melihat layar utama</string>
-    <string name="ft_abrir_det">Font, jam, warna sorotan, sudut, cahaya, dan ukuran, langsung</string>
+    <string name="ft_abrir_det">Font, jam, warna sorotan, dan sudut, langsung</string>
     <string name="cs_destaque">Warna sorotan</string>
     <string name="cs_cantos">Sudut</string>
     <string name="cs_brilho">Cahaya fokus</string>

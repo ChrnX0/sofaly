@@ -3,7 +3,7 @@
 <resources>
     <string name="ft_titulo">Точне налаштування</string>
     <string name="ft_abrir">Налаштовуйте, бачачи головний екран</string>
-    <string name="ft_abrir_det">Шрифт, годинник, колір виділення, кути, світіння й розмір, наживо</string>
+    <string name="ft_abrir_det">Шрифт, годинник, колір виділення та кути, наживо</string>
     <string name="cs_destaque">Колір виділення</string>
     <string name="cs_cantos">Кути</string>
     <string name="cs_brilho">Світіння фокуса</string>

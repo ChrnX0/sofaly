@@ -3,7 +3,7 @@
 <resources>
     <string name="ft_titulo">Feinabstimmung</string>
     <string name="ft_abrir">Mit Blick auf den Startbildschirm anpassen</string>
-    <string name="ft_abrir_det">Schrift, Uhr, Akzentfarbe, Ecken, Leuchten und Größe, live</string>
+    <string name="ft_abrir_det">Schrift, Uhr, Akzentfarbe und Ecken, live</string>
     <string name="cs_destaque">Akzentfarbe</string>
     <string name="cs_cantos">Ecken</string>
     <string name="cs_brilho">Fokus-Leuchten</string>

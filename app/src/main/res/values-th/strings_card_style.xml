@@ -3,7 +3,7 @@
 <resources>
     <string name="ft_titulo">ปรับแต่ง</string>
     <string name="ft_abrir">ปรับขณะดูหน้าจอหลัก</string>
-    <string name="ft_abrir_det">แบบอักษร นาฬิกา สีไฮไลต์ มุม แสงเรือง และขนาด แบบสด</string>
+    <string name="ft_abrir_det">แบบอักษร นาฬิกา สีไฮไลต์ และมุม แบบสด</string>
     <string name="cs_destaque">สีไฮไลต์</string>
     <string name="cs_cantos">มุม</string>
     <string name="cs_brilho">แสงเรืองเมื่อเลือก</string>

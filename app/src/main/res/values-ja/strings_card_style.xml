@@ -3,7 +3,7 @@
 <resources>
     <string name="ft_titulo">微調整</string>
     <string name="ft_abrir">ホーム画面を見ながら調整</string>
-    <string name="ft_abrir_det">フォント、時計、アクセント色、角、光彩、サイズをその場で</string>
+    <string name="ft_abrir_det">フォント、時計、アクセント色、角をその場で</string>
     <string name="cs_destaque">アクセント色</string>
     <string name="cs_cantos">角</string>
     <string name="cs_brilho">フォーカスの光彩</string>
