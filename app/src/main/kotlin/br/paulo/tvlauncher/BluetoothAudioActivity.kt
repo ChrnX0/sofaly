@@ -43,7 +43,8 @@ class BluetoothAudioActivity : Activity() {
     /** Aparelhos cujo último pedido não deu certo (aviso na linha até o próximo OK). */
     private val falhou = HashSet<String>()
     private val linhas = mutableListOf<View>()
-    private var focoEndereco: String? = null
+    /** A chave de cada linha (endereço do aparelho, ou "parear"/"permissao"/"ligar"), na ordem de [linhas]. */
+    private val chaves = mutableListOf<String>()
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
@@ -82,18 +83,21 @@ class BluetoothAudioActivity : Activity() {
 
     /** Refaz a tela com o estado de agora, mantendo o foco no mesmo aparelho. */
     private fun montar() {
+        // O foco fica na linha onde a pessoa ESTÁ (a tela se refaz a cada aviso do Bluetooth; revisão de 01/12/2026).
+        val emFoco = window?.decorView?.findFocus()
+        val chaveFoco = linhas.indexOfFirst { emFoco != null && (it === emFoco || isDescendant(it, emFoco)) }
+            .takeIf { it >= 0 }?.let { chaves.getOrNull(it) }
         val t = ColumnsScreen(this, getString(R.string.bta_titulo), getString(R.string.bta_sub))
         val lista = t.section(getString(R.string.bta_titulo))
-        linhas.clear()
-        var focar: View? = null
+        linhas.clear(); chaves.clear()
         val itens = itens()
         val ligado = testItems != null || bt?.ligado() == true
         when {
             testItems == null && !BluetoothAudioTv.permitido(this) ->
-                linha(t, lista, getString(R.string.bta_sem_permissao), getString(R.string.bta_permitir), null,
+                linha(t, lista, "permissao", getString(R.string.bta_sem_permissao), getString(R.string.bta_permitir), null,
                     getString(R.string.bta_sem_permissao_det)) { garantirPermissao() }
             !ligado ->
-                linha(t, lista, getString(R.string.bta_desligado), getString(R.string.bta_ligar), null,
+                linha(t, lista, "ligar", getString(R.string.bta_desligado), getString(R.string.bta_ligar), null,
                     getString(R.string.bta_desligado_det)) { ligarBluetooth() }
             itens == null -> Unit   // o perfil de áudio chega num instante e refaz a tela
             else -> for (item in itens) {
@@ -104,23 +108,23 @@ class BluetoothAudioActivity : Activity() {
                     State.CONNECTING -> getString(R.string.bta_conectando)
                     State.DISCONNECTING -> getString(R.string.bta_desconectando)
                 }
+                if (estado == State.CONNECTED) falhou -= item.address   // conectou depois do prazo: o aviso sai
                 val sob = when {
-                    item.address in falhou -> getString(R.string.bta_falhou)
                     estado == State.CONNECTED -> getString(R.string.bta_conectado)
+                    item.address in falhou -> getString(R.string.bta_falhou)
                     else -> getString(R.string.bta_nao_conectado)
                 }
                 val det = getString(when (item.kind) { Kind.HEADPHONES -> R.string.bta_tipo_fone; Kind.SPEAKER -> R.string.bta_tipo_caixa; Kind.AUDIO -> R.string.bta_tipo_audio }) +
                     "\n\n" + getString(if (estado == State.CONNECTED) R.string.bta_det_conectado else R.string.bta_det_desconectado)
-                val l = linha(t, lista, item.name, acao, sob, det) { alternar(item.address, estado) }
-                if (item.address == focoEndereco) focar = l
+                linha(t, lista, item.address, item.name, acao, sob, det) { alternar(item.address, estado) }
             }
         }
         // Nenhum fone ou caixa pareado ainda: a linha de parear diz isso na coluna da direita.
         val nenhum = ligado && itens != null && itens.isEmpty()
-        linha(t, lista, getString(R.string.bta_parear), null, if (nenhum) getString(R.string.bta_vazio) else null,
-            getString(R.string.bta_parear_det)) { focoEndereco = null; abrirParear() }
+        linha(t, lista, "parear", getString(R.string.bta_parear), null, if (nenhum) getString(R.string.bta_vazio) else null,
+            getString(R.string.bta_parear_det)) { abrirParear() }
         setContentView(t.root)
-        t.start(focar ?: linhas.firstOrNull())
+        t.start(chaveFoco?.let { k -> linhas.getOrNull(chaves.indexOf(k)) } ?: linhas.firstOrNull())
     }
 
     /** O estado da linha: o pedido em andamento manda até o Android confirmar ou o tempo acabar. */
@@ -136,7 +140,6 @@ class BluetoothAudioActivity : Activity() {
 
     private fun alternar(endereco: String, estado: State) {
         val conectar = BluetoothAudioRules.pedido(estado) ?: return
-        focoEndereco = endereco
         falhou -= endereco
         pendentes[endereco] = conectar to SystemClock.elapsedRealtime()
         montar()
@@ -178,12 +181,18 @@ class BluetoothAudioActivity : Activity() {
     }
 
     /** Uma linha: [titulo], [sob] embaixo (estado), [acao] à direita, [explica] na coluna da direita. */
-    private fun linha(t: ColumnsScreen, lista: LinearLayout, titulo: String, acao: String?, sob: String?, explica: String,
+    private fun isDescendant(pai: View, v: View): Boolean {
+        var p = v.parent
+        while (p is View) { if (p === pai) return true; p = p.parent }
+        return false
+    }
+
+    private fun linha(t: ColumnsScreen, lista: LinearLayout, chave: String, titulo: String, acao: String?, sob: String?, explica: String,
                       aoClicar: () -> Unit): View {
         val l = Estilo.linhaOpcao(this, titulo, sob, acao?.let { Estilo.valor(this, it, seta = false) }).apply { setOnClickListener { aoClicar() } }
         t.describe(l) { ColumnsScreen.Info(null, titulo, explica) }
         lista.addView(l, t.lpRow())
-        linhas += l
+        linhas += l; chaves += chave
         return l
     }
 }

@@ -20,7 +20,8 @@ import br.paulo.tvlauncher.network.BluetoothAudioRules.State
 /**
  * O lado Android de [BluetoothAudioRules]: o perfil de áudio (A2DP) aberto enquanto a tela está aberta.
  * [abrir] pede o perfil ao Android (chega num instante, em [aoMudar]); [itens] lê os pareados de áudio; [pedir] chama o
- * connect/disconnect escondido por reflexão (FORA da thread da tela: no Android 13+ ele espera a resposta do serviço).
+ * connect/disconnect escondido por reflexão (@UnsupportedAppUsage sem maxTargetSdk no AOSP 12-14: lista cinza, visível com
+ * targetSdk 34; conferido nos fontes em 01/12/2026. FORA da thread da tela: no Android 13+ ele espera a resposta do serviço).
  * [fechar] devolve o perfil e solta o aviso de mudança. Sem permissão ou sem Bluetooth, [itens] = null.
  */
 @SuppressLint("MissingPermission")   // quem abre confere a permissão antes ([permitido])
@@ -29,10 +30,18 @@ class BluetoothAudioTv(ctx: Context, private val aoMudar: () -> Unit) {
     private val adapter: BluetoothAdapter? = app.getSystemService(BluetoothManager::class.java)?.adapter
     @Volatile private var a2dp: BluetoothA2dp? = null
     private var ouvindo = false
+    /** Pedido de perfil feito e ainda sem resposta (não pede outro). */
+    @Volatile private var pedindo = false
+    /** A tela já fechou: o perfil que chegar atrasado é devolvido na hora (senão prendia a tela fechada na memória). */
+    @Volatile private var fechado = false
 
     private val ouvinte = object : BluetoothProfile.ServiceListener {
-        override fun onServiceConnected(perfil: Int, proxy: BluetoothProfile) { a2dp = proxy as? BluetoothA2dp; aoMudar() }
-        override fun onServiceDisconnected(perfil: Int) { a2dp = null; aoMudar() }
+        override fun onServiceConnected(perfil: Int, proxy: BluetoothProfile) {
+            pedindo = false
+            if (fechado) { runCatching { adapter?.closeProfileProxy(BluetoothProfile.A2DP, proxy) }; return }
+            a2dp = proxy as? BluetoothA2dp; aoMudar()
+        }
+        override fun onServiceDisconnected(perfil: Int) { a2dp = null; if (!fechado) aoMudar() }
     }
     private val mudou = object : BroadcastReceiver() { override fun onReceive(c: Context, i: Intent) = aoMudar() }
 
@@ -40,17 +49,19 @@ class BluetoothAudioTv(ctx: Context, private val aoMudar: () -> Unit) {
     fun pronto(): Boolean = a2dp != null
 
     fun abrir() {
+        fechado = false
         if (!permitido(app) || adapter == null) return
         if (!ouvindo) {
             val f = IntentFilter(BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED).apply { addAction(BluetoothAdapter.ACTION_STATE_CHANGED) }
             runCatching { if (Build.VERSION.SDK_INT >= 33) app.registerReceiver(mudou, f, Context.RECEIVER_EXPORTED) else app.registerReceiver(mudou, f) }
                 .onSuccess { ouvindo = true }
         }
-        if (a2dp == null) runCatching { adapter.getProfileProxy(app, ouvinte, BluetoothProfile.A2DP) }
-            .onFailure { Log.w(TAG, "perfil A2DP: ${it.javaClass.simpleName}") }
+        if (a2dp == null && !pedindo) runCatching { pedindo = adapter.getProfileProxy(app, ouvinte, BluetoothProfile.A2DP) }
+            .onFailure { pedindo = false; Log.w(TAG, "perfil A2DP: ${it.javaClass.simpleName}") }
     }
 
     fun fechar() {
+        fechado = true
         if (ouvindo) { runCatching { app.unregisterReceiver(mudou) }; ouvindo = false }
         a2dp?.let { p -> runCatching { adapter?.closeProfileProxy(BluetoothProfile.A2DP, p) } }
         a2dp = null
@@ -63,8 +74,7 @@ class BluetoothAudioTv(ctx: Context, private val aoMudar: () -> Unit) {
         return runCatching {
             adapter!!.bondedDevices.orEmpty().filter { d ->
                 val c = d.bluetoothClass
-                // hashCode() da BluetoothClass é a classe crua (com os bits de serviço), sem API escondida.
-                BluetoothAudioRules.eAudio(c?.majorDeviceClass, c?.hashCode(), temSaidaDeAudio(d))
+                BluetoothAudioRules.eAudio(c?.majorDeviceClass, temSaidaDeAudio(d))
             }.map { d ->
                 Item(d.address, nome(d), BluetoothAudioRules.kind(d.bluetoothClass?.deviceClass),
                     BluetoothAudioRules.deEstado(p.getConnectionState(d)))
@@ -82,7 +92,7 @@ class BluetoothAudioTv(ctx: Context, private val aoMudar: () -> Unit) {
         val d = runCatching { adapter!!.bondedDevices.firstOrNull { it.address == endereco } }.getOrNull() ?: return false
         // Só aparelho de áudio: o connect do A2DP já recusa o resto, mas a lista é a única porta (o controle nunca passa).
         val c = d.bluetoothClass
-        if (!BluetoothAudioRules.eAudio(c?.majorDeviceClass, c?.hashCode(), temSaidaDeAudio(d))) return false
+        if (!BluetoothAudioRules.eAudio(c?.majorDeviceClass, temSaidaDeAudio(d))) return false
         return try {
             BluetoothA2dp::class.java.getMethod(if (conectar) "connect" else "disconnect", BluetoothDevice::class.java)
                 .invoke(p, d) as? Boolean == true

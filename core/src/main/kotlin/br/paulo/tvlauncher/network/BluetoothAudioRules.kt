@@ -24,19 +24,16 @@ object BluetoothAudioRules {
 
     // BluetoothClass.Device.Major.AUDIO_VIDEO e as classes de aparelho (valores públicos e fixos do Android).
     private const val MAJOR_AUDIO_VIDEO = 0x0400
-    private const val SERVICE_AUDIO = 0x200000
     private val FONES = setOf(0x0404 /* wearable headset */, 0x0408 /* handsfree */, 0x0418 /* headphones */)
     private val CAIXAS = setOf(0x0414 /* loudspeaker */, 0x0428 /* hifi */, 0x0420 /* car audio */, 0x041C /* portable audio */)
 
     /**
-     * É fone/caixa? [majorClass]/[deviceClass] de BluetoothClass (null = desconhecida), [classBits] = a classe crua (para o
-     * bit de serviço de áudio), [a2dpSink] = o aparelho anuncia o UUID de saída de áudio. Classe desconhecida sem UUID
-     * fica de fora: na dúvida, o controle nunca aparece.
+     * É fone/caixa? [majorClass] de BluetoothClass (null = desconhecida), [a2dpSink] = o aparelho anuncia o UUID de saída
+     * de áudio. Só isso: o bit de "serviço de áudio" da classe também vem ligado em celulares e computadores (que mandam
+     * som, não recebem; revisão de 01/12/2026), e no controle com microfone. Classe desconhecida sem UUID fica de fora:
+     * na dúvida, o controle nunca aparece.
      */
-    fun eAudio(majorClass: Int?, classBits: Int?, a2dpSink: Boolean): Boolean =
-        a2dpSink || majorClass == MAJOR_AUDIO_VIDEO || (classBits != null && classBits and SERVICE_AUDIO != 0 && majorClass != PERIPHERAL)
-
-    private const val PERIPHERAL = 0x0500   // controle, teclado, gamepad: nunca, mesmo com bit de áudio (controle com microfone)
+    fun eAudio(majorClass: Int?, a2dpSink: Boolean): Boolean = a2dpSink || majorClass == MAJOR_AUDIO_VIDEO
 
     fun kind(deviceClass: Int?): Kind = when (deviceClass) {
         in FONES -> Kind.HEADPHONES
