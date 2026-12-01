@@ -84,7 +84,7 @@ object ChaveRecuperacao {
     fun pareceCodigo(t: String): Boolean = t.trim().uppercase().startsWith("$PREFIXO-") && t.length >= 50
 
     /** Os 32 bytes da chave secreta, ou null se o código está incompleto ou com letra trocada. */
-    internal fun brutoDoCodigo(codigo: String): ByteArray? {
+    fun brutoDoCodigo(codigo: String): ByteArray? {
         val t = codigo.trim().uppercase().removePrefix(PREFIXO).replace(Regex("[^0-9A-Z]"), "")
             .replace('O', '0').replace('I', '1').replace('L', '1')
         var acc = 0; var bits = 0
