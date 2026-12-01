@@ -94,20 +94,6 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
         addView(barras, LinearLayout.LayoutParams(dp(11), dp(12)).apply { marginEnd = dp(8) })
         addView(txt)
     }
-    // Nome do mundo da cruz na pílula, com o ícone dele à esquerda (WorldLabel, Paulo 22/11/2026): lugar fixo, a
-    // coluna fica sem nome. Um fio separa o mundo (onde estou) da hora (o sistema). Só aparece no modo PILL.
-    val mundoIcone = ImageView(this).apply { importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }
-    val mundoNome = texto(18f, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false; maxLines = 1 }
-    val mundo = LinearLayout(this).apply {
-        orientation = LinearLayout.HORIZONTAL
-        gravity = Gravity.CENTER_VERTICAL
-        visibility = View.GONE
-        addView(mundoIcone, LinearLayout.LayoutParams(dp(34), dp(28)).apply { marginEnd = dp(10) })
-        addView(mundoNome)
-        addView(View(this@montarIlha).apply { setBackgroundColor(0x33FFFFFF) },
-            LinearLayout.LayoutParams(dp(1), dp(18)).apply { marginStart = dp(14); marginEnd = dp(14) })
-    }
-    ilhaMundo = mundo; ilhaMundoIcone = mundoIcone; ilhaMundoNome = mundoNome
     val pilula = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
@@ -144,7 +130,6 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
                 visibility = View.GONE
             }.also { ilhaFocoTexto = it })
         } else {
-            addView(mundo, LinearLayout.LayoutParams(WRAP, WRAP))
             addView(ponto, LinearLayout.LayoutParams(dp(8), dp(8)).apply { marginEnd = dp(10) })
             addView(hora)
             addView(trilho)
@@ -182,7 +167,6 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
     if (canto) montarAsas(topo, pilula)
     atualizarIlha()
     ui.post(tarefaIlhaTique)
-    cruz?.categoriaAtual()?.let { mundoNaIlha(it) }
 }
 
 /** A Ilha mora no alto à direita, junto com Wi-Fi, engrenagem e hora (barra única; 28/11/2026). */
@@ -558,13 +542,6 @@ private const val ASA_DESLIZE = 80
 
 /** Vidro da pílula do canto: o grafite translúcido da pílula das Fileiras. */
 private const val ILHA_VIDRO = 0x8C282828.toInt()
-
-/**
- * O mundo em foco já mora na linha dele, acima dos cards (barra única): a pílula da Ilha fica só com a hora, sem repetir.
- */
-internal fun MainActivity.mundoNaIlha(@Suppress("UNUSED_PARAMETER") c: HomeCruz.Categoria) {
-    ilhaMundo?.visibility = View.GONE
-}
 
 /** Fora da thread da tela: o que a Ilha lê de banco/agenda/sistema. Modo visita fecha a agenda (como no "Bom dia"). */
 internal fun MainActivity.lerFontesIlha() {

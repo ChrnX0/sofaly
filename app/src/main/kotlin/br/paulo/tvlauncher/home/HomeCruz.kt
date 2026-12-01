@@ -53,23 +53,8 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         // Até 4 linhas por item nas telas de Ouvir (CruzOuvir); o item tem SUB_SOBRA dp a mais embaixo do ícone para o texto.
         const val SUB_LINHAS = 4
         const val SUB_SOBRA = 76
-        // Na HOME, embaixo do nome fica UMA linha (Paulo, 18/11/2026 12:15 local); o resto vai para o canto de baixo à
-        // direita, onde a tela está vazia ([CruzLogica.partes]). Aparece quando o foco para, para não piscar navegando.
-        const val DETALHE_L = 330         // largura do bloco de detalhes
-        const val DETALHE_MARGEM = 48     // da borda direita
-        const val DETALHE_BAIXO = 44      // da borda de baixo
-        // 23/11/2026 (Paulo, foto da Sala): com a cruz mais baixa os detalhes saíram do canto de baixo e foram para o
-        // canto de cima à direita, abaixo da pílula da hora (que vai até ~72 dp), onde a tela está vazia.
-        const val DETALHE_TOPO = 96
-        const val DETALHE_LINHAS = 5
-        const val DETALHE_ESPERA_MS = 300L
-        // A informação de baixo é UMA, mas pode quebrar em 2 linhas na palavra (cortar "Vídeos, músicas e fotos da rede
-        // da …" a 3 letras do fim e repetir inteiro no canto ficava pior); passou de 2, termina em "…" e vai inteira para o canto.
-        const val ITEM_LINHAS = 2
         const val TEXTO_TOPO = 9        // do topo do ícone ao topo do nome (o nome fica na metade de cima do ícone)
         const val PONTO = CrossLook.PONTO   // ponto laranja à esquerda do nome do escolhido
-        const val TRACO_L = 4           // régua 22/11/2026: o ponto virou traço vertical de 4 x 14 dp, pontas redondas
-        const val TRACO_A = 14
         val CAT_ESQUERDA get() = CrossRhythm.atual.catEsquerda    // centro da categoria logo à esquerda da coluna
         val CAT_DIREITA get() = CrossRhythm.atual.catDireita    // centro da 1ª categoria à direita (depois do texto mais longo)
         val PASSO_CATS get() = CrossRhythm.atual.passoCats     // entre categorias à direita
@@ -96,15 +81,9 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         val ALFA_ESCOLHIDO_FORA: Float get() = if (Estilo.altoContraste) 1f else 0.75f
         // ---- movimento (Paulo 18/11/2026: "mais suave e orgânico"): mola em vez de tempo fixo. A mola guarda a velocidade
         // quando a tecla vem no meio do caminho (nada "freia e recomeça"), e os vizinhos saem um pouco depois (onda).
-        const val MOLA_W = 17f          // rigidez (rad/s): ~0,3 s até assentar, perto dos 220 ms de antes
-        const val MOLA_AMORTECE = 0.86f // < 1 passa um tiquinho do alvo e volta (1 % na posição); 1 = sem passar
         const val ONDA_MS = 16L         // atraso por passo de distância do item escolhido
         const val ONDA_MAX_MS = 64L
-        // Trocar de categoria é um salto lateral grande: sem passar do alvo (amortecimento 1), para não "balançar".
-        const val MOLA_AMORTECE_CATEGORIA = 1f
-        // Segurando a seta (a partir da 3ª repetição): mola 40% mais rígida e sem onda, para atravessar a lista sem fila.
         const val REPETICAO_RAPIDA = 2
-        const val RAPIDA_W = 1.4f
         // O som, segurando a seta, toca 1 vez a cada 3 itens (não metralha).
         const val SOM_A_CADA = 3
         const val APERTO = 0.92f        // "aperto" do ícone no OK: resposta no mesmo quadro do toque
@@ -112,17 +91,6 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         const val MOVER_AVISO_MS = 600_000L   // a dica do reordenar fica até terminar
         const val NAO_ABRIU_MS = 4000L  // "Não deu para abrir" no lugar da linha de baixo
         const val FONTE_POSICAO = 18f   // "3 de 9"
-        const val BARRA_A = 5f          // altura da barra de progresso (dp)
-        const val BARRA_L = 0.72f       // largura da barra em fração do ícone
-        // Seta ▼ "tem mais embaixo": abaixo do 3º vizinho (o último visível), no centro dos ícones pequenos.
-        const val SETA_L = 28
-        const val SETA_A = 12
-        val SETA_Y get() = CrossRhythm.atual.setaY
-        const val SETA_DX = 64f        // a seta sai do eixo dos ícones e fica sob os nomes
-        const val DICA_MS = 1500L       // cruz parada por este tempo: a seta aparece (some na próxima tecla)
-        // O ícone escolhido começa a animação dele depois que a coluna assenta (~0,3 s de mola): durante o movimento a view
-        // tem camada de GPU, e um desenho que muda a cada quadro obrigaria a refazer a camada inteira a cada 33 ms.
-        const val ICONE_ESPERA_MS = 450L
         const val COR_CATEGORIA = 0xFFE8E2DA.toInt()
         const val COR_SUB = CrossLook.COR_SUB
     }
