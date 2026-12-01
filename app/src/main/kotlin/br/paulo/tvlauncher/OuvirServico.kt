@@ -40,8 +40,6 @@ import br.paulo.tvlauncher.listen.TranscricaoNuvem
 import br.paulo.tvlauncher.player.Episodio
 import br.paulo.tvlauncher.player.PlayerEngine
 import br.paulo.tvlauncher.player.Posicao
-import br.paulo.tvlauncher.player.avisar
-import br.paulo.tvlauncher.settings.irPara
 import java.util.concurrent.CopyOnWriteArraySet
 
 /**

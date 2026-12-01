@@ -26,7 +26,6 @@ import br.paulo.tvlauncher.home.BibliotecaIndice
 import br.paulo.tvlauncher.home.BibliotecaUnica
 import br.paulo.tvlauncher.home.IconeMidia
 import br.paulo.tvlauncher.input.SegurarOk
-import br.paulo.tvlauncher.panel.entrar
 import br.paulo.tvlauncher.player.AddonInstallDialog
 import br.paulo.tvlauncher.player.AddonsProtocolo
 import br.paulo.tvlauncher.player.AddonsTv

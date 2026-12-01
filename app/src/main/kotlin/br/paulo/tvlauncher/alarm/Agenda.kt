@@ -8,7 +8,6 @@ import android.util.Log
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.Perfil
-import br.paulo.tvlauncher.panel.eventos
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.txt
 import java.util.Calendar

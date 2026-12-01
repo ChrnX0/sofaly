@@ -37,7 +37,6 @@ import br.paulo.tvlauncher.player.BarraTempo
 import br.paulo.tvlauncher.player.Episodio
 import br.paulo.tvlauncher.player.PlayerLogos
 import br.paulo.tvlauncher.settings.Fontes
-import br.paulo.tvlauncher.settings.irPara
 import java.util.Date
 
 /**

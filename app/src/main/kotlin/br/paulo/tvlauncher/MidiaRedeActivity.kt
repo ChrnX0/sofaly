@@ -46,7 +46,6 @@ import br.paulo.tvlauncher.panel.Sftp
 import br.paulo.tvlauncher.panel.Smb
 import br.paulo.tvlauncher.panel.Upnp
 import br.paulo.tvlauncher.panel.WebDav
-import br.paulo.tvlauncher.panel.entrar
 import br.paulo.tvlauncher.player.CatalogoPasta
 import br.paulo.tvlauncher.player.ContaMidia
 import br.paulo.tvlauncher.player.FimDoVideo

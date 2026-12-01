@@ -17,7 +17,6 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.panel.PainelWeb
 import br.paulo.tvlauncher.panel.QrCodigo
-import br.paulo.tvlauncher.panel.entrar
 import br.paulo.tvlauncher.player.ServicosContas
 import br.paulo.tvlauncher.player.ServicosContas.Situacao
 import br.paulo.tvlauncher.player.ServicosFilmes

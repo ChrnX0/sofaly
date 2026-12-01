@@ -7,7 +7,6 @@ import br.paulo.tvlauncher.panel.MtpLoja
 import br.paulo.tvlauncher.panel.MtpServico
 import br.paulo.tvlauncher.panel.PainelArquivos
 import br.paulo.tvlauncher.panel.PtpIp
-import br.paulo.tvlauncher.panel.entrar
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.InputStream

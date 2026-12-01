@@ -10,7 +10,6 @@ import android.os.Parcel
 import android.util.Log
 import br.paulo.tvlauncher.PluginsTv
 import br.paulo.tvlauncher.settings.Tema
-import br.paulo.tvlauncher.txt
 import java.io.File
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors

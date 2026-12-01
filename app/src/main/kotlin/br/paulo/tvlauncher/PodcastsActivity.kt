@@ -25,7 +25,6 @@ import br.paulo.tvlauncher.listen.Radios
 import br.paulo.tvlauncher.player.BarraTempo
 import br.paulo.tvlauncher.player.Episodio
 import br.paulo.tvlauncher.player.Posicao
-import br.paulo.tvlauncher.player.escolherVelocidade
 import br.paulo.tvlauncher.settings.Fontes
 import br.paulo.tvlauncher.settings.Planos
 import java.text.DateFormat

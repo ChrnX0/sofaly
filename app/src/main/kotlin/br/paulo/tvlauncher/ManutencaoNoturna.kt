@@ -25,7 +25,6 @@ import br.paulo.tvlauncher.player.ServicosContas
 import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.PrivilegioDO
 import br.paulo.tvlauncher.privilege.SaudeAcesso
-import br.paulo.tvlauncher.settings.temTexto
 import java.io.File
 import java.util.Calendar
 import java.util.TimeZone

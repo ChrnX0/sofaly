@@ -2,7 +2,6 @@ package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.JsonEmFluxo
 import br.paulo.tvlauncher.TrailerLink
-import br.paulo.tvlauncher.txt
 import java.net.URLEncoder
 import org.json.JSONArray
 import org.json.JSONObject

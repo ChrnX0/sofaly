@@ -16,7 +16,6 @@ import br.paulo.tvlauncher.family.PinFamilia
 import br.paulo.tvlauncher.family.TentativasPin
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.panel.PinSeguro
-import br.paulo.tvlauncher.panel.conferirPin
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.privilege.Confirmacoes
 import br.paulo.tvlauncher.privilege.DonoEmprestado

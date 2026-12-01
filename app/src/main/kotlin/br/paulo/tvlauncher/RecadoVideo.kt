@@ -12,7 +12,6 @@ import android.util.Log
 import br.paulo.tvlauncher.family.Mural
 import br.paulo.tvlauncher.family.Recado
 import br.paulo.tvlauncher.network.Cenas
-import br.paulo.tvlauncher.player.avisar
 import br.paulo.tvlauncher.privilege.SaudeAcesso
 import br.paulo.tvlauncher.weather.AvisoRegras
 import java.io.File

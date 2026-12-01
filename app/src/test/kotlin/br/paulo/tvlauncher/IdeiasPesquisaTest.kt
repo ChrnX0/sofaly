@@ -8,7 +8,6 @@ import br.paulo.tvlauncher.network.AgregadorDns
 import br.paulo.tvlauncher.network.Cenas
 import br.paulo.tvlauncher.network.Dns
 import br.paulo.tvlauncher.network.DnsSeguro
-import br.paulo.tvlauncher.panel.precisaPin
 import br.paulo.tvlauncher.privilege.DebloatPosOta
 import br.paulo.tvlauncher.privilege.ExtrasDO
 import br.paulo.tvlauncher.settings.CorDoFundo

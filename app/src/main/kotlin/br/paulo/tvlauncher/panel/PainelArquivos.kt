@@ -4,7 +4,6 @@ import android.content.Context
 import android.media.MediaScannerConnection
 import android.os.Environment
 import android.util.Log
-import br.paulo.tvlauncher.player.avisar
 import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import java.io.File
 import java.io.FileOutputStream

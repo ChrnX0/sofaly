@@ -16,8 +16,6 @@ import br.paulo.tvlauncher.observer.ObserverCore
 import br.paulo.tvlauncher.observer.ObserverTv
 import br.paulo.tvlauncher.panel.PainelControle
 import br.paulo.tvlauncher.panel.PainelSaude
-import br.paulo.tvlauncher.panel.eventos
-import br.paulo.tvlauncher.txt
 import java.io.File
 import java.net.InetSocketAddress
 import java.net.Socket
