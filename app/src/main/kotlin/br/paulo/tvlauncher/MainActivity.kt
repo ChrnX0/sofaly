@@ -80,7 +80,7 @@ import br.paulo.tvlauncher.home.arteDoItem
 import br.paulo.tvlauncher.home.vitrineDoItem
 import br.paulo.tvlauncher.home.atualizarCruz
 import br.paulo.tvlauncher.home.atualizarIlha
-import br.paulo.tvlauncher.home.religarBalao
+import br.paulo.tvlauncher.home.focarBotaoDaIlha
 import br.paulo.tvlauncher.home.bannerTodos
 import br.paulo.tvlauncher.home.pacoteDoItem
 import br.paulo.tvlauncher.home.botaoDoEvento
@@ -485,7 +485,6 @@ class MainActivity : Activity() {
         CasaHA.aoTocarCampainha = { ui.post { if (ilhaPilula != null) atualizarIlha(); fundoDaCampainha() } }
         if (ilhaPilula != null) {
             ui.removeCallbacks(tarefaIlhaTique); ui.post(tarefaIlhaTique)
-            religarBalao()
             ui.removeCallbacks(tarefaIlhaGira); if (ilhaFila.size > 1) ui.postDelayed(tarefaIlhaGira, BarraIlha.RODIZIO_MS)
         }
         // A tela acendeu com a HOME ainda pausada (o Android retoma a HOME logo depois do SCREEN_ON): a logo entra agora.
@@ -1566,7 +1565,7 @@ class MainActivity : Activity() {
         Estilo.pilula(this, icone, vidro = vidro)
 
     internal lateinit var pilulaVencimento: LinearLayout
-    private lateinit var avisos: LinearLayout   // 2ª cápsula do topo: despertador, timer e lista vencendo
+    internal lateinit var avisos: LinearLayout   // 2ª cápsula do topo: despertador, timer e lista vencendo
 
     /** A cápsula dos avisos só aparece com pelo menos um deles (vazia, sobrava uma bolha de vidro sem nada). */
     private fun atualizarAvisos() {
@@ -2381,7 +2380,7 @@ class MainActivity : Activity() {
             // Ilha (19/11/2026): ▲ saindo da cruz vai direto ao botão do evento que a pílula mostrava (pausar, cancelar o
             // timer, Diagnóstico), como a Central da Apple TV abre na aba do que está ativo.
             if (velho === c && novo !== c && barraCruz == LayoutHome.BarraCruz.ILHA) {
-                botaoDoEvento(ilhaEvento)?.takeIf { it !== novo && it.visibility == View.VISIBLE && it.isFocusable }?.let { b -> b.post { b.requestFocus() } }
+                botaoDoEvento(ilhaEvento)?.takeIf { it !== novo && it.visibility == View.VISIBLE && it.isFocusable }?.let { b -> b.post { focarBotaoDaIlha(b) } }
             }
             recolherBarra(novo === c)
         }
@@ -2515,6 +2514,8 @@ class MainActivity : Activity() {
     internal var ilhaTrilhoMostrado: BarraIlha.Trilho? = null
     /** Ilha que cresce: a faixa de baixo com o evento que chegou e "▲ para abrir"; some em [BarraIlha.CRESCER_MS]. */
     internal var ilhaDica: TextView? = null
+    /** Gaveta da ilha selecionável (HomeIsland.montarGaveta): data + os itens vivos, aberta com o foco na ilha. */
+    internal var ilhaGaveta: LinearLayout? = null
     internal val tarefaIlhaEncolhe = Runnable { ilhaDica?.animate()?.alpha(0f)?.translationY(-dp(6).toFloat())?.setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST)?.start() }
     /** Rodízio da fila: troca o evento da vez a cada [BarraIlha.RODIZIO_MS], só com a barra recolhida e a HOME na frente. */
     internal val tarefaIlhaGira = object : Runnable {

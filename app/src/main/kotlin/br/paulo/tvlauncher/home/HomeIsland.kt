@@ -197,6 +197,8 @@ internal fun MainActivity.ilhaNoCanto(): Boolean = cruz?.faixa == true && cruz?.
 private fun MainActivity.montarAsas(topo: ViewGroup, pilula: View) {
     val esquerda = topo.getChildAt(1) as? ViewGroup ?: return
     val direita = topo.getChildAt(2) as? LinearLayout ?: return
+    // Os itens vivos (tocando, despertador, timer, avisos) saem da asa e vão para a gaveta da ilha, com o texto inteiro.
+    montarGaveta(pilula)
     // As cápsulas de dentro perdem o fundo próprio: a asa inteira é uma caixa só.
     for (i in 0 until esquerda.childCount) esquerda.getChildAt(i).background = null
     esquerda.background = Estilo.caixa(this, ALTURA_TOPO / 2)
@@ -213,17 +215,15 @@ private fun MainActivity.montarAsas(topo: ViewGroup, pilula: View) {
     asasSoIcones(esquerda, direita)
     // O detalhe do item em foco vai para a Ilha; o evento da vez volta quando o foco sai da faixa de cima.
     topo.viewTreeObserver.addOnGlobalFocusChangeListener { _, novo ->
-        val naFaixa = novo != null && novo !== topo && generateSequence(novo.parent) { it.parent }.any { it === topo }
-        val texto = if (naFaixa) detalheDoFoco(novo!!) else ""
+        val naGaveta = novo != null && naGaveta(novo)
+        val naFaixa = naGaveta || (novo != null && novo !== topo && generateSequence(novo.parent) { it.parent }.any { it === topo })
+        val texto = if (naFaixa && !naGaveta) detalheDoFoco(novo!!) else ""
         val fio = ilhaFocoFio ?: return@addOnGlobalFocusChangeListener
         val txt = ilhaFocoTexto ?: return@addOnGlobalFocusChangeListener
         // Sem espaço dos dois lados (asa da esquerda cheia: alarme, timer, chuva): o texto do foco não aparece, a ilha
         // fica só com a hora, no centro, sem cobrir a asa (Revisão, 01/12/2026).
         val largura = if (texto.isNotEmpty()) larguraDoFoco(pilula, esquerda, direita, txt) else 0
         val mostrar = texto.isNotEmpty() && largura > 0
-        // O que não coube na ilha não some: vai para o balão logo abaixo dela, também no centro (Revisão, Sala v481188:
-        // foco no despertador mostrava só "01:02", sem "hoje 9:30").
-        detalheNoBalao(if (mostrar) "" else texto)
         if (txt.text.toString() == texto && (txt.visibility == View.VISIBLE) == mostrar) return@addOnGlobalFocusChangeListener
         if (capaPronta && !semAnimacoes()) (pilula.parent as? ViewGroup)?.let { transicaoNaIlha(it, android.transition.ChangeBounds()) }
         // A ilha não pode passar por cima das asas (Sala v480203: "Chuva 53% em 7 h" cobria o "53%" da asa do clima).
@@ -288,56 +288,116 @@ private fun MainActivity.asasSoIcones(esquerda: ViewGroup, direita: LinearLayout
 }
 
 /**
- * Balão de baixo da ilha com o detalhe do item em foco que não coube nela (asa da esquerda cheia). Fica enquanto o foco
- * estiver no item; [texto] vazio apaga só o que este caminho pôs (o balão do evento, [crescerIlhaTexto], segue o dele).
+ * Ilha selecionável (Paulo escolheu em 01/12/2026, prévia https://claude.ai/artifact/9Rzok6t6euFAGADbQZRZK2; no lugar do
+ * balão do foco, que ele recusou: "onde isso é inteligente?"). Os itens vivos (tocando agora, despertador, timer e os
+ * avisos) saem da asa da esquerda e moram numa gaveta presa embaixo da ilha, sempre no centro. Parada, a ilha mostra a
+ * hora e o evento da vez. Com o foco nela, a gaveta desce com a data e um chip por item: os chips SÃO as pílulas de
+ * sempre (OK pausa, abre os despertadores, cancela o timer). ◀ ▶ andam entre os chips e, passando da ponta, vão para a
+ * asa. Sem item vivo a ilha não pega foco (o ▲ vai direto para as asas).
  */
-private fun MainActivity.detalheNoBalao(texto: String) {
-    val d = ilhaDica ?: return
-    if (texto.isEmpty()) {
-        if (d.tag != BALAO_DO_FOCO) return
-        d.tag = null
-        d.animate().cancel()
-        if (semAnimacoes()) d.alpha = 0f else d.animate().alpha(0f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).start()
-        return
+private fun MainActivity.montarGaveta(pilula: View) {
+    val palco = pilula.parent as? View ?: return
+    val raiz = palco.parent as? ViewGroup ?: return
+    val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+    for (c in listOf<View>(capsulaTocando, avisos)) {
+        (c.parent as? ViewGroup)?.removeView(c)
+        c.background = null
+        chips.addView(c, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO)))
     }
-    ui.removeCallbacks(tarefaIlhaEncolhe)
-    d.tag = BALAO_DO_FOCO
-    balaoSegueOFoco(d, ++balaoVez)
-    // Depois do quadro: a barra abre no mesmo foco e, ao abrir, apaga o balão.
-    d.post {
-        if (d.tag != BALAO_DO_FOCO) return@post
-        d.text = texto
-        d.setTextColor(Estilo.TEXTO)
-        d.animate().cancel()
-        if (semAnimacoes()) { d.alpha = 1f; d.translationY = 0f }
-        else { d.translationY = -dp(6).toFloat(); d.animate().alpha(1f).translationY(0f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).setInterpolator(Estilo.curva()).start() }
+    val padrao = android.text.format.DateFormat.getBestDateTimePattern(resources.configuration.locales[0], "EEEMMMMd")
+    val data = RelogioTela(this, data = true).apply {
+        format12Hour = padrao; format24Hour = padrao
+        textSize = Estilo.Leitura.DICA
+        setTextColor(textoClaro); typeface = fonteUi; includeFontPadding = false
     }
+    val gaveta = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        gravity = Gravity.CENTER_HORIZONTAL
+        background = Estilo.fundo(this@montarGaveta, GAVETA_VIDRO, 24, GAVETA_BORDA)
+        setPaddingRelative(dp(8), dp(8), dp(8), dp(2))
+        visibility = View.GONE
+        // Fechada, nenhum chip recebe o foco (a busca de foco do Android acharia os que estão VISIBLE dentro dela).
+        descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
+        addView(data, LinearLayout.LayoutParams(WRAP, WRAP))
+        addView(chips, LinearLayout.LayoutParams(WRAP, WRAP))
+    }
+    raiz.addView(gaveta, FrameLayout.LayoutParams(WRAP, WRAP, Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply {
+        topMargin = ((palco.layoutParams as? ViewGroup.MarginLayoutParams)?.topMargin ?: 0) + dp(46)
+    })
+    ilhaGaveta = gaveta
+    pilula.setOnFocusChangeListener { _, tem -> if (tem) abrirGaveta(null) }
+    // O foco saiu da gaveta (para a asa, para os cards): ela sobe e a ilha volta a ser só hora e evento.
+    raiz.viewTreeObserver.addOnGlobalFocusChangeListener { _, novo ->
+        if (novo != null && novo !== pilula && !naGaveta(novo)) fecharGaveta()
+    }
+    atualizarFocoDaIlha()
 }
 
-private const val BALAO_DO_FOCO = "foco"
-
-/** Cada vez que o balão abre ganha um número: só o laço da última vez segue vivo (o foco anda entre pílulas). */
-private var balaoVez = 0
-
-/**
- * O texto do balão é uma cópia do item em foco, e o timer e a chuva mudam sozinhos: a cada segundo, enquanto o balão é
- * do foco, a cópia é refeita (Revisão do #792: com o timer em foco o balão ficava parado em "4:59").
- */
-private fun MainActivity.balaoSegueOFoco(d: TextView, vez: Int) {
-    d.postDelayed({
-        // Com a HOME pausada o laço para, como as outras tarefas de 1 s; [religarBalao] o retoma no onResume
-        // (Revisão do #802: seguir girando acordava o looper 3600 vezes por hora de Netflix).
-        if (vez != balaoVez || d.tag != BALAO_DO_FOCO || isDestroyed || !homeNaFrente) return@postDelayed
-        currentFocus?.let { detalheDoFoco(it) }?.takeIf { it.isNotEmpty() && it != d.text.toString() }?.let { d.text = it }
-        balaoSegueOFoco(d, vez)
-    }, 1000L)
+private fun MainActivity.naGaveta(v: View): Boolean {
+    val g = ilhaGaveta ?: return false
+    return generateSequence(v) { it.parent as? View }.any { it === g }
 }
 
-/** Volta da pausa com o balão do foco aberto: o foco é o mesmo e nada religaria o laço (Revisão do #798). */
-internal fun MainActivity.religarBalao() {
-    val d = ilhaDica ?: return
-    if (d.tag == BALAO_DO_FOCO) balaoSegueOFoco(d, ++balaoVez)
+/** Os chips que estão de pé (pílulas focáveis e visíveis, sem contar a própria gaveta, que pode estar fechada). */
+private fun chipsVivos(g: ViewGroup): List<View> {
+    val r = ArrayList<View>()
+    fun andar(v: View) {
+        if (v.visibility != View.VISIBLE) return
+        if (v !== g && v.isFocusable) { r += v; return }
+        if (v is ViewGroup) for (i in 0 until v.childCount) andar(v.getChildAt(i))
+    }
+    for (i in 0 until g.childCount) andar(g.getChildAt(i))
+    return r
 }
+
+/** Abre a gaveta e põe o foco em [alvo] (um chip dela) ou no primeiro chip. */
+internal fun MainActivity.abrirGaveta(alvo: View?) {
+    val g = ilhaGaveta ?: return
+    val chips = chipsVivos(g)
+    if (chips.isEmpty()) { atualizarFocoDaIlha(); return }
+    if (g.visibility != View.VISIBLE) {
+        ui.removeCallbacks(tarefaIlhaEncolhe); ilhaDica?.animate()?.cancel(); ilhaDica?.alpha = 0f
+        g.descendantFocusability = ViewGroup.FOCUS_AFTER_DESCENDANTS
+        g.visibility = View.VISIBLE
+        g.animate().cancel()
+        if (semAnimacoes()) { g.alpha = 1f; g.translationY = 0f }
+        else { g.alpha = 0f; g.translationY = -dp(8).toFloat(); g.animate().alpha(1f).translationY(0f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).setInterpolator(Estilo.curva()).start() }
+        // Aberta, a ilha não é mais um destino: ▲ num chip não volta para ela e reabre a gaveta.
+        ilhaPilula?.isFocusable = false
+    }
+    val destino = alvo?.takeIf { it in chips } ?: chips.first()
+    g.post { if (g.visibility == View.VISIBLE && !destino.hasFocus()) destino.requestFocus() }
+}
+
+internal fun MainActivity.fecharGaveta() {
+    val g = ilhaGaveta ?: return
+    if (g.visibility != View.VISIBLE) return
+    g.descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
+    g.animate().cancel()
+    if (semAnimacoes()) g.visibility = View.GONE
+    else g.animate().alpha(0f).translationY(-dp(8).toFloat()).setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST)
+        .withEndAction { g.visibility = View.GONE }.start()
+    atualizarFocoDaIlha()
+}
+
+/** A ilha pega foco só fechada e com algum item vivo; aberta sem item (o timer acabou), ela fecha. */
+internal fun MainActivity.atualizarFocoDaIlha() {
+    val g = ilhaGaveta ?: return
+    val p = ilhaPilula ?: return
+    val tem = chipsVivos(g).isNotEmpty()
+    val focavel = tem && g.visibility != View.VISIBLE
+    if (p.isFocusable != focavel) p.isFocusable = focavel
+    if (!tem && g.visibility == View.VISIBLE && !g.hasFocus()) fecharGaveta()
+}
+
+/** ▲ saindo da cruz com um evento na ilha: o chip dele (a gaveta abre antes, senão o chip não aceita o foco). */
+internal fun MainActivity.focarBotaoDaIlha(b: View) {
+    if (ilhaGaveta != null && naGaveta(b)) abrirGaveta(b) else b.requestFocus()
+}
+
+/** Gaveta da ilha: o vidro da ilha mais fechado (ela está em foco) e um fio creme em volta. */
+private const val GAVETA_VIDRO = 0xE6262626.toInt()
+private const val GAVETA_BORDA = 0x8CFFF3E6.toInt()
 
 /** Esconde os textos de [g] sem apagá-los: quem lê o texto continua lendo. */
 private fun esconderTextos(g: ViewGroup) {
@@ -587,6 +647,7 @@ internal fun MainActivity.atualizarIlha() {
         sol = ilhaUv?.takeIf { agora - it.second < 90 * 60_000L }?.let { getString(R.string.ilha_uv, it.first) },
     ))
     pintarTrilho(BarraIlha.trilho(ilhaIndicadores))
+    atualizarFocoDaIlha()
     if (fila != ilhaFila && BarraIlha.mesmaEstrutura(ilhaFila, fila)) {
         // Só o texto mudou (o timer conta a cada segundo): não reinicia o rodízio nem repete o anúncio do TalkBack.
         ilhaFila = fila
