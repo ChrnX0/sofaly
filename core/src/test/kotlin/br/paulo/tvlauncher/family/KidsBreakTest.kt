@@ -401,4 +401,45 @@ class KidsBreakTest {
             assertFalse(c, KidsBreak.mudaAFrente("tv.sofaly.launcher", "br.paulo.tvlauncher.$c", nossos))
         assertTrue(KidsBreak.mudaAFrente("tv.sofaly.launcher", "br.paulo.tvlauncher.MainActivity", nossos))
     }
+
+    // ---- Revisão do 3º turno ----
+
+    @Test fun imagemDoSistemaMaisNovaQueOApkNaoEnganaOReinicio() {
+        val m = 60_000L
+        val ultima = BUILD + 60L * 86_400_000L   // última hora certa gravada: 2 meses depois do build do APK
+        // Boot antes do NTP com a data da imagem (depois do APK, antes da última hora certa): não vale.
+        assertFalse(KidsBreak.relogioValido(ultima - 30L * 86_400_000L, VERSAO, true, ultima))
+        assertTrue(KidsBreak.relogioValido(ultima + 8 * 3_600_000L, VERSAO, true, ultima))
+        val x28 = KidsBreak.Estado(usoMs = 28 * m)
+        assertEquals(x28 to true, KidsBreak.aoReiniciar(x28, true, false, ultima, ultima - 30L * 86_400_000L, true,
+            KidsBreak.relogioValido(ultima - 30L * 86_400_000L, VERSAO, true, ultima), 10, desdeBootMs = 40_000L))
+    }
+
+    @Test fun semHoraCertaDesisteDepoisDeDezMinutos() {
+        val x28 = KidsBreak.Estado(usoMs = 28 * MIN)
+        assertEquals(x28 to true, KidsBreak.aoReiniciar(x28, false, true, BUILD, 0L, true, false, 10, desdeBootMs = 9 * MIN))
+        assertEquals(x28 to false, KidsBreak.aoReiniciar(x28, false, true, BUILD, 0L, true, false, 10,
+            desdeBootMs = KidsBreak.ESPERA_HORA_MAX_MS))
+    }
+
+    @Test fun contaDeBootsMostraOReinicio() {
+        assertTrue(KidsBreak.reiniciouPelaConta(41, 42))
+        assertFalse(KidsBreak.reiniciouPelaConta(42, 42))
+        assertFalse(KidsBreak.reiniciouPelaConta(0, 42))   // texto antigo
+        assertFalse(KidsBreak.reiniciouPelaConta(42, 0))   // o sistema não informa
+        val t = KidsBreak.escrever(KidsBreak.INICIO, 5L, 6L, false, pendente = false, boot = 42)
+        assertEquals(42, KidsBreak.lerBoot(t)); assertFalse(KidsBreak.reinicioPendente(t))
+        assertEquals(6L to false, KidsBreak.lerTique(t))
+        val t2 = KidsBreak.escrever(KidsBreak.INICIO, 5L, 6L, false, pendente = true, boot = 42)
+        assertEquals(42, KidsBreak.lerBoot(t2)); assertTrue(KidsBreak.reinicioPendente(t2))
+        assertEquals(0, KidsBreak.lerBoot("USANDO;5;0;0;123;456;0"))
+    }
+
+    @Test fun dormiuLogoDepoisDeLigarContaComoDescanso() {
+        // Armou aos 30 s; a TV dormiu e o 1º tique veio 3 h depois: passo grande (descanso), não 90 s.
+        val p = KidsBreak.passoDepoisDoBoot(30_000L + 3 * 3_600_000L, armadoEm = 30_000L)
+        assertEquals(30_000L + 3 * 3_600_000L, p)
+        // Armou aos 50 s e o tique veio 60 s depois (acordada): até 90 s, sem virar sono.
+        assertEquals(KidsBreak.MAX_PASSO_MS, KidsBreak.passoDepoisDoBoot(110_000L, armadoEm = 50_000L))
+    }
 }

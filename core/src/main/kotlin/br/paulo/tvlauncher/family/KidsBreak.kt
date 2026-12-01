@@ -119,7 +119,20 @@ object KidsBreak {
      * [MAX_PASSO_MS] para não virar "a TV dormiu". Sem isto o trecho entre o boot e o 1º tique (30 a 120 s) não caía em
      * lugar nenhum, e cada reinício no meio do descanso o alongava (revisão do #806).
      */
-    fun passoDepoisDoBoot(agora: Long): Long = agora.coerceIn(0L, MAX_PASSO_MS)
+    fun passoDepoisDoBoot(agora: Long, armadoEm: Long = 0L): Long {
+        // Do armar até agora o relógio do tique vale como sempre: mais que MAX_PASSO_MS = a TV dormiu logo depois de
+        // ligar (no descanso, isso também desconta). Do boot até o armar, até MAX_PASSO_MS (revisão do 3º turno).
+        val desdeArmar = if (armadoEm in 1L..agora) agora - armadoEm else 0L
+        return if (desdeArmar > MAX_PASSO_MS) armadoEm.coerceIn(0L, MAX_PASSO_MS) + desdeArmar
+        else agora.coerceIn(0L, MAX_PASSO_MS)
+    }
+
+    /**
+     * O Android conta os boots (Settings.Global.BOOT_COUNT). Mudou desde o tique gravado = reiniciou, mesmo quando o
+     * elapsedRealtime de agora já passou da marca (último tique logo depois de ligar, 1º tique depois do outro boot).
+     * Sem a conta (0 = texto antigo ou o sistema não informa) vale só o [reiniciou] pela marca.
+     */
+    fun reiniciouPelaConta(bootAntes: Int, bootAgora: Int): Boolean = bootAntes > 0 && bootAgora > 0 && bootAntes != bootAgora
 
     /** 01/01/2026 00:00 UTC: o zero do versionCode (minutos desde esta hora, no build). */
     const val EPOCA_VERSAO_MS = 1_767_225_600_000L
@@ -127,28 +140,37 @@ object KidsBreak {
     /**
      * A hora do sistema já é a certa? O Chromecast não tem relógio com bateria: até o NTP acertar, ele liga com uma hora
      * velha (perto da data da imagem do sistema). Uma hora antes do build deste APK ([versionCode] = minutos desde
-     * [EPOCA_VERSAO_MS]) não pode ser a certa. [automatica] = hora da rede ligada: com a hora manual nada vale (a criança
+     * [EPOCA_VERSAO_MS]) não pode ser a certa, nem uma antes da última hora certa gravada ([ultimaParede]): a imagem do
+     * sistema pode ser mais nova que o APK (revisão do 3º turno). [automatica] = hora da rede ligada: com a hora manual nada vale (a criança
      * adiantava o relógio e reiniciava para "descansar").
      */
-    fun relogioValido(agora: Long, versionCode: Int, automatica: Boolean): Boolean =
-        automatica && agora >= EPOCA_VERSAO_MS + versionCode.coerceAtLeast(0) * 60_000L
+    fun relogioValido(agora: Long, versionCode: Int, automatica: Boolean, ultimaParede: Long = 0L): Boolean =
+        automatica && agora >= maxOf(EPOCA_VERSAO_MS + versionCode.coerceAtLeast(0) * 60_000L, ultimaParede)
+
+    /**
+     * Quanto o reinício pendente espera a hora certa antes de desistir e decidir com 0 (TV sem internet: a hora nunca
+     * acerta; esperar para sempre deixava a conta parada).
+     */
+    const val ESPERA_HORA_MAX_MS = 10 * 60_000L
 
     /**
      * Resolve um reinício da TV: o que vale da conta e se ainda falta decidir (a hora certa não chegou).
      * - [reiniciouAgora] = o elapsedRealtime recomeçou desde o último tique; [pendente] = um reinício anterior ainda espera
      *   a hora certa. Nenhum dos dois: nada muda.
      * - Hora manual: decide já, sem tempo desligada (o lado que protege a pausa).
-     * - Hora automática mas ainda errada (antes do NTP): espera, sem mexer na conta. Decidir agora perdia a noite inteira
+     * - Hora automática mas ainda errada (antes do NTP): espera, sem mexer na conta (quem chama não anda o uso enquanto
+     *   espera, senão a pausa da véspera vinha antes de a noite contar), até [ESPERA_HORA_MAX_MS] depois do boot. Decidir agora perdia a noite inteira
      *   da TV fora da tomada: a pausa vinha 2 min depois de ligar de manhã (revisão do #806).
      * - Reiniciou de novo antes da hora certa: decide com 0 (o tempo desde a [paredeAntes] guardada inclui a sessão de
      *   antes, que não foi descanso).
      * - Hora certa: o tempo desligada ([desligadaMs] de [paredeAntes] até a hora do boot, [bootParede]) é descanso.
      */
     fun aoReiniciar(e: Estado, reiniciouAgora: Boolean, pendente: Boolean, paredeAntes: Long, bootParede: Long,
-                    automatica: Boolean, valido: Boolean, descansoMin: Int): Pair<Estado, Boolean> = when {
+                    automatica: Boolean, valido: Boolean, descansoMin: Int, desdeBootMs: Long = 0L): Pair<Estado, Boolean> = when {
         !reiniciouAgora && !pendente -> e to false
         !automatica -> depoisDeReiniciar(e, 0L, descansoMin) to false
         reiniciouAgora && pendente -> depoisDeReiniciar(e, 0L, descansoMin) to false
+        !valido && desdeBootMs >= ESPERA_HORA_MAX_MS -> depoisDeReiniciar(e, 0L, descansoMin) to false
         !valido -> e to true
         else -> depoisDeReiniciar(e, desligadaMs(paredeAntes, bootParede), descansoMin) to false
     }
@@ -322,9 +344,13 @@ object KidsBreak {
      * estava apagada nele ([apagada], o começo de [maiorApagadaMs]). Os campos novos vão no fim: um texto antigo
      * (5 ou 7 campos) ainda é lido. [pendente] = um reinício espera a hora certa ([aoReiniciar]).
      */
-    fun escrever(e: Estado, marca: Long, parede: Long = 0L, apagada: Boolean = false, pendente: Boolean = false): String =
+    fun escrever(e: Estado, marca: Long, parede: Long = 0L, apagada: Boolean = false, pendente: Boolean = false,
+                 boot: Int = 0): String =
         "${e.fase.name};${e.usoMs};${e.paradoMs};${e.descansoMs};$marca;$parede;${if (apagada) 1 else 0}" +
-            if (pendente) ";1" else ""
+            if (pendente || boot > 0) ";${if (pendente) 1 else 0};$boot" else ""
+
+    /** A conta de boots do tique gravado ([reiniciouPelaConta]); texto antigo: 0. */
+    fun lerBoot(texto: String?): Int = (texto.orEmpty().split(';').getOrNull(8)?.toIntOrNull() ?: 0).coerceAtLeast(0)
 
     /** Um reinício ainda espera a hora certa ([aoReiniciar])? Campo 8, só escrito quando sim (texto antigo: não). */
     fun reinicioPendente(texto: String?): Boolean = texto.orEmpty().split(';').getOrNull(7) == "1"
