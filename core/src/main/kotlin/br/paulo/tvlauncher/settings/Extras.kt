@@ -131,6 +131,22 @@ object Extras {
     fun ligado(ctx: Context, c: Chave): Boolean = prefs(ctx).getBoolean(c.name, c.padrao)
     fun definir(ctx: Context, c: Chave, sim: Boolean) { prefs(ctx).edit().putBoolean(c.name, sim).apply() }
 
+    /**
+     * O efeito de mudar uma chave pela TV (filtro noturno, regras do Device Owner, o painel...). Mora no app
+     * (ExtrasTv.efeitos) e é ligado no CoreHooks; sem ele (testes JVM) a chave só muda de valor.
+     */
+    @Volatile var onToggled: (Context, Chave) -> Unit = { _, _ -> }
+
+    /**
+     * Liga ou desliga [c] pela TV, com o efeito de cada chave ([onToggled]). Um ponto só: tela Extras, Configurações,
+     * painel rápido, perfis, receitas e sugestões (era o ExtrasTv.alternar; desceu na refatoração G, 01/12/2026).
+     */
+    fun alternar(ctx: Context, c: Chave) {
+        val app = ctx.applicationContext
+        definir(app, c, !ligado(app, c))
+        onToggled(app, c)
+    }
+
     fun texto(ctx: Context, chave: String, padrao: String = ""): String = prefs(ctx).getString(chave, padrao) ?: padrao
     fun definirTexto(ctx: Context, chave: String, valor: String) { prefs(ctx).edit().putString(chave, valor).apply() }
     /**

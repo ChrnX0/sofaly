@@ -28,6 +28,9 @@ object ObserverStore {
     /** A Sofy decide onde contar um recado novo (SofyTv.present, no :app: na hora, na Ilha ou no resumo). Ligado no CoreHooks. */
     @Volatile var onPresent: (Context) -> Unit = {}
 
+    /** Pede à Sofy para contar o que estiver na fila ([onPresent]). Chamar fora de travas e da thread da tela. */
+    fun present(ctx: Context) = onPresent(ctx)
+
     /**
      * Cada amostra do HistoricoRede (no :system) é a batida do Observador, que mora no ObserverTv (no :app, com o juiz).
      * Ligado no CoreHooks; sem ele (testes JVM) a amostra só vai para o histórico da rede.
@@ -141,7 +144,7 @@ object ObserverStore {
         }
         runCatching { Diario.anotar(app, "tv", "Sofy: ${kind.name}", why) }
         SofyBusTv.emit(app, SofyBus.Source.SOFY, "acted_${kind.name.lowercase()}", detail = "$minutes min")
-        Fundo.rodar { runCatching { onPresent(app) } }
+        Fundo.rodar { runCatching { present(app) } }
     }
 
     /** Um recado que não veio do juiz (pilha do controle, ...): entra na fila e a Sofy decide onde contar. */

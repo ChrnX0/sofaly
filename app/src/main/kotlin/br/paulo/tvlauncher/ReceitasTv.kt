@@ -5,7 +5,6 @@ import android.content.Context
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.settings.Extras
-import br.paulo.tvlauncher.settings.ExtrasTv
 import br.paulo.tvlauncher.settings.Planos
 import br.paulo.tvlauncher.settings.Receitas
 import br.paulo.tvlauncher.settings.TamanhoTexto
@@ -45,7 +44,7 @@ object ReceitasTv {
     /** Grava uma lista de mudanças, na ordem, com o efeito colateral de cada ajuste (o mesmo da tela Extras). */
     private fun gravar(ctx: Context, mudancas: List<Pair<Receitas.Ajuste, Int>>) {
         val app = ctx.applicationContext
-        fun chave(c: Extras.Chave, v: Int) { if (Extras.ligado(app, c) != (v == 1)) ExtrasTv.alternar(app, c) }
+        fun chave(c: Extras.Chave, v: Int) { if (Extras.ligado(app, c) != (v == 1)) Extras.alternar(app, c) }
         for ((a, v) in mudancas) when (a) {
             Receitas.Ajuste.HOSPEDE -> if (v == 1) ModoHospede.ligar(app) else ModoHospede.desligar(app)
             Receitas.Ajuste.VISITA -> ModoVisita.definir(app, v == 1)
