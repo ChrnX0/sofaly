@@ -76,6 +76,8 @@ class SleepingHome(private val ctx: Context) {
         const val ESCURO_ALFA = 0.55f
         const val DESLOCAR_MS = 2 * 60_000L
         const val ATUALIZAR_MS = 15 * 60_000L
+        /** De quanto em quanto o fundo vivo (Céu, Galeria) recebe a hora de agora: o mesmo minuto da HOME. */
+        const val CEU_ANDA_MS = 60_000L
         const val TROCA_MS = 450L
         /** Marca a janela da faixa (o teste de telas acha as linhas por ela). */
         const val TAG_JANELA = "sleeping-strip"
@@ -166,6 +168,16 @@ class SleepingHome(private val ctx: Context) {
 
     // ------------------------------------------------------------------ montar
 
+    /**
+     * O fundo desenhado embaixo de tudo, para receber o tempo (plano "Clima", PR 3, 01/12/2026). Antes ninguém chamava o
+     * [br.paulo.tvlauncher.home.FundoVivo.atualizar] dele no descanso: o Céu ficava no grafite e a Galeria sem a pintura.
+     */
+    private var fundoVivo: View? = null
+
+    /** O último tempo passado ao fundo (para o teste de telas conferir que chegou). */
+    internal var ultimoCeu: br.paulo.tvlauncher.home.EstadoCeu? = null
+        private set
+
     fun montar(): View {
         val noFundo: (() -> Unit) -> Unit = { bloco -> Fundo.rodar("descanso-fundo") { bloco() } }
         val arquivoProprio = if (background(ctx) == BG_FILE) file(ctx) else null
@@ -178,11 +190,13 @@ class SleepingHome(private val ctx: Context) {
                 (br.paulo.tvlauncher.home.BottomBar.strip(ctx) || br.paulo.tvlauncher.home.BottomBar.rows(ctx)) &&
                 it != br.paulo.tvlauncher.home.StripBackground.Choice.THEME
         }
-        raiz.addView(when {
+        val fundo = when {
             arquivoProprio != null -> FundoMeu(ctx, noFundo, arquivoProprio).apply { setBackgroundColor(Color.BLACK) }
             fotoDaBarra != null -> br.paulo.tvlauncher.home.PhotoBackground(ctx, fotoDaBarra, noFundo)
             else -> criarFundo(ctx, backgroundTheme(ctx), decoracao = false, noFundo)
-        }, FrameLayout.LayoutParams(-1, -1))
+        }
+        fundoVivo = fundo
+        raiz.addView(fundo, FrameLayout.LayoutParams(-1, -1))
         // Véu: só luz, não caixa. Escurece um pouco em cima e embaixo, onde mora o texto, para ler em qualquer fundo.
         raiz.addView(View(ctx).apply {
             // Fita pronta e esticada (BakedGradient): o descanso fica horas na tela; degradê calculado a cada quadro pesava.
@@ -253,6 +267,7 @@ class SleepingHome(private val ctx: Context) {
         ui.postDelayed(escurecer, ESCURECER_MS)
         ui.postDelayed(deslocar, DESLOCAR_MS)
         ui.postDelayed(atualizar, ATUALIZAR_MS)
+        if (fundoVivo is br.paulo.tvlauncher.home.FundoVivo) ui.postDelayed(ceuAnda, CEU_ANDA_MS)
         return raiz
     }
 
@@ -340,6 +355,10 @@ class SleepingHome(private val ctx: Context) {
         val codigo = f?.codigo ?: topo.codigo
         val agoraMs = System.currentTimeMillis()
         val eDia = Astronomia.eDia(agoraMs, lat, lon, f?.eDia ?: true)
+        // O fundo recebe o mesmo tempo que a HOME passa ao dela (MainActivity.atualizarFundo): sem dado, código -1.
+        br.paulo.tvlauncher.home.EstadoCeu(agoraMs, lat, lon, codigo ?: -1, chovendo).let { e ->
+            (fundoVivo as? br.paulo.tvlauncher.home.FundoVivo)?.let { it.atualizar(e); ultimoCeu = e }
+        }
 
         // ---- topo direito: ícone do céu, temperatura, máxima/mínima; e a dica do guarda-chuva embaixo da data
         topoDireita.removeAllViews(); sofy?.stop(); sofy = null; ceuMov?.stop(); ceuMov = null
@@ -672,6 +691,18 @@ class SleepingHome(private val ctx: Context) {
                 ui.post { if (!solto) { agenda = ag; resumos = rs; ceu = c; recados = rc; preencher(f) } }
             }
             ui.postDelayed(this, ATUALIZAR_MS)
+        }
+    }
+
+    /**
+     * O céu anda com o relógio, como na HOME (MainActivity passa o tempo ao fundo a cada minuto): repassa o último tempo
+     * com a hora de agora. Sem isso o Céu só mudava a cada 15 min (com o cache dele, até 30) e um tempo que chegava
+     * enquanto o primeiro desenho ainda rodava era descartado (o fundo ignora pedidos durante o desenho).
+     */
+    private val ceuAnda = object : Runnable {
+        override fun run() {
+            ultimoCeu?.let { e -> (fundoVivo as? br.paulo.tvlauncher.home.FundoVivo)?.atualizar(e.copy(agoraMs = System.currentTimeMillis())) }
+            ui.postDelayed(this, CEU_ANDA_MS)
         }
     }
 
