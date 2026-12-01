@@ -8,4 +8,6 @@
     <string name="browser_open_title">Open address or search</string>
     <string name="browser_open_hint">Type an address or what to search</string>
     <string name="browser_video_title">Video from %1$s</string>
+    <string name="browser_tool_title">Browser</string>
+    <string name="browser_tool_sub">Web pages and videos on the big screen</string>
 </resources>

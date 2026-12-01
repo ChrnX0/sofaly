@@ -29,7 +29,9 @@ class IconeCruz(val tipo: Tipo, val estilo: Estilo = Estilo.OBJETO) : Drawable()
         // Painel rápido (22/11/2026, Paulo: usava a mesma engrenagem das Configurações): dois interruptores.
         PAINEL,
         // Ajuda (23/11/2026): o azulejo da aba Ajuda nas Configurações (círculo com ponto de interrogação).
-        AJUDA }
+        AJUDA,
+        // Navegador (01/12/2026): o globo da entrada do navegador com player, no mundo Ferramentas. No FIM do enum.
+        NAVEGADOR }
     /**
      * [DUOTOM] (17/11/2026, 3º estilo embutido): o traço do Símbolo em branco quente sobre um halo suave na cor do grupo.
      * [LINHA] (18/11/2026, PADRÃO): o dono achou os desenhos "infantis". Traço fino de uma cor só (creme), desenho adulto
@@ -259,6 +261,7 @@ class IconeCruz(val tipo: Tipo, val estilo: Estilo = Estilo.OBJETO) : Drawable()
             Tipo.CLIMA -> solNuvem(c)
             Tipo.AJUSTE -> controles(c)
             Tipo.CONFIG, Tipo.AJUDA -> engrenagem(c)
+            Tipo.NAVEGADOR -> controles(c)
             Tipo.PAINEL -> interruptores(c)
         }
         cheio.shader = null; cheio.alpha = 255
@@ -537,7 +540,7 @@ class IconeCruz(val tipo: Tipo, val estilo: Estilo = Estilo.OBJETO) : Drawable()
                 c.drawPath(p, traco)
                 c.drawLine(17f, 6f, 21f, 6f, traco); c.drawLine(21f, 6f, 17f, 10f, traco); c.drawLine(17f, 10f, 21f, 10f, traco)
             }
-            Tipo.FERRAMENTAS, Tipo.DESPERTADOR, Tipo.CASA, Tipo.CLIMA, Tipo.AJUSTE, Tipo.CONFIG, Tipo.PAINEL, Tipo.AJUDA -> ferramenta(c, 1.5f)
+            Tipo.FERRAMENTAS, Tipo.DESPERTADOR, Tipo.CASA, Tipo.CLIMA, Tipo.AJUSTE, Tipo.CONFIG, Tipo.PAINEL, Tipo.AJUDA, Tipo.NAVEGADOR -> ferramenta(c, 1.5f)
         }
     }
 
@@ -582,6 +585,9 @@ class IconeCruz(val tipo: Tipo, val estilo: Estilo = Estilo.OBJETO) : Drawable()
             Tipo.PAINEL -> {   // dois interruptores: o de cima ligado (bolinha à direita), o de baixo desligado
                 r.set(3.5f, 4.5f, 20.5f, 11.5f); c.drawRoundRect(r, 3.5f, 3.5f, traco); c.drawCircle(17f, 8f, 1.9f, traco)
                 r.set(3.5f, 12.5f, 20.5f, 19.5f); c.drawRoundRect(r, 3.5f, 3.5f, traco); c.drawCircle(7f, 16f, 1.9f, traco)
+            }
+            Tipo.NAVEGADOR -> {   // globo: círculo, meridiano em elipse e equador
+                c.drawCircle(12f, 12f, 8.5f, traco); r.set(8.2f, 3.5f, 15.8f, 20.5f); c.drawOval(r, traco); c.drawLine(3.5f, 12f, 20.5f, 12f, traco)
             }
             Tipo.AJUDA -> {   // círculo com o ponto de interrogação
                 c.drawCircle(12f, 12f, 8.5f, traco)
@@ -704,7 +710,7 @@ class IconeCruz(val tipo: Tipo, val estilo: Estilo = Estilo.OBJETO) : Drawable()
                 c.drawPath(p, traco)
                 c.drawLine(18.5f, 5f, 18.5f, 9f, traco); c.drawLine(16.5f, 7f, 20.5f, 7f, traco)
             }
-            Tipo.FERRAMENTAS, Tipo.DESPERTADOR, Tipo.CASA, Tipo.CLIMA, Tipo.AJUSTE, Tipo.CONFIG, Tipo.PAINEL, Tipo.AJUDA -> ferramenta(c, TRACO_FINO * escalaTraco)
+            Tipo.FERRAMENTAS, Tipo.DESPERTADOR, Tipo.CASA, Tipo.CLIMA, Tipo.AJUSTE, Tipo.CONFIG, Tipo.PAINEL, Tipo.AJUDA, Tipo.NAVEGADOR -> ferramenta(c, TRACO_FINO * escalaTraco)
         }
     }
 
@@ -841,7 +847,7 @@ class IconeCruz(val tipo: Tipo, val estilo: Estilo = Estilo.OBJETO) : Drawable()
             Tipo.CLIMA -> {   // os raios do sol brilham
                 alfa(sino); c.drawCircle(9f, 9f, 5.4f, traco)
             }
-            Tipo.FERRAMENTAS, Tipo.CASA, Tipo.AJUSTE, Tipo.CONFIG, Tipo.PAINEL, Tipo.AJUDA -> {   // a luz da janela / o ponto acende de leve
+            Tipo.FERRAMENTAS, Tipo.CASA, Tipo.AJUSTE, Tipo.CONFIG, Tipo.PAINEL, Tipo.AJUDA, Tipo.NAVEGADOR -> {   // a luz da janela / o ponto acende de leve
                 cheio.alpha = (sino * 0.6f * 255).toInt(); c.drawCircle(12f, 12f, 1.4f, cheio)
             }
         }
@@ -901,11 +907,11 @@ class IconeCruz(val tipo: Tipo, val estilo: Estilo = Estilo.OBJETO) : Drawable()
             Tipo.AJUSTE -> 0xFFF59E5B.toInt()         // laranja claro
             Tipo.CONFIG -> 0xFFD9CFC2.toInt()         // cinza quente
             Tipo.PAINEL -> 0xFF8FD3C4.toInt()         // verde-água (interruptor ligado)
-            Tipo.AJUDA -> 0xFFD9CFC2.toInt()          // cinza quente (técnico, como as Configurações)
+            Tipo.AJUDA, Tipo.NAVEGADOR -> 0xFFD9CFC2.toInt()   // cinza quente (técnico, como as Configurações)
         }
 
         /** Tipos ainda sem arte pronta nos conjuntos (Vintage, Joia...): desenham o traço da Linha (IconSetsTest). */
-        val SEM_ARTE = setOf(Tipo.FERRAMENTAS, Tipo.DESPERTADOR, Tipo.CASA, Tipo.CLIMA, Tipo.AJUSTE, Tipo.CONFIG, Tipo.PAINEL, Tipo.AJUDA)
+        val SEM_ARTE = setOf(Tipo.FERRAMENTAS, Tipo.DESPERTADOR, Tipo.CASA, Tipo.CLIMA, Tipo.AJUSTE, Tipo.CONFIG, Tipo.PAINEL, Tipo.AJUDA, Tipo.NAVEGADOR)
 
         /** A cor clara do traço (Símbolo/Duotom), também nos ícones de app do pacote embutido. */
         const val COR_TRACO = 0xFFFFF3E6.toInt()

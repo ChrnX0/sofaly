@@ -61,6 +61,7 @@ object IconSetArt {
         IconeCruz.Tipo.CONFIG -> "settings"
         IconeCruz.Tipo.PAINEL -> "quick-panel"
         IconeCruz.Tipo.AJUDA -> "help"
+        IconeCruz.Tipo.NAVEGADOR -> "browser"
     }
 
     /** A camada parada ([movel] = false) ou a que se mexe, ou null sem arte. */

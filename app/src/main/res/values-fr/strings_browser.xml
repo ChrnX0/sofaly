@@ -7,4 +7,6 @@
     <string name="browser_open_title">Ouvrir une adresse ou rechercher</string>
     <string name="browser_open_hint">Saisissez une adresse ou ce que vous cherchez</string>
     <string name="browser_video_title">Vidéo de %1$s</string>
+    <string name="browser_tool_title">Navigateur</string>
+    <string name="browser_tool_sub">Pages web et vidéos sur grand écran</string>
 </resources>

@@ -7,4 +7,6 @@
     <string name="browser_open_title">アドレスを開く／検索</string>
     <string name="browser_open_hint">アドレスまたは検索ワードを入力</string>
     <string name="browser_video_title">%1$s の動画</string>
+    <string name="browser_tool_title">ブラウザ</string>
+    <string name="browser_tool_sub">大画面でウェブページと動画を</string>
 </resources>

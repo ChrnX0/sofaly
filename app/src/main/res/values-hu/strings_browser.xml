@@ -7,4 +7,6 @@
     <string name="browser_open_title">Cím megnyitása vagy keresés</string>
     <string name="browser_open_hint">Írjon be egy címet vagy keresőszót</string>
     <string name="browser_video_title">Videó innen: %1$s</string>
+    <string name="browser_tool_title">Böngésző</string>
+    <string name="browser_tool_sub">Weboldalak és videók a nagy képernyőn</string>
 </resources>

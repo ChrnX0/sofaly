@@ -7,4 +7,6 @@
     <string name="browser_open_title">فتح عنوان أو بحث</string>
     <string name="browser_open_hint">اكتب عنوانًا أو ما تريد البحث عنه</string>
     <string name="browser_video_title">فيديو من %1$s</string>
+    <string name="browser_tool_title">المتصفح</string>
+    <string name="browser_tool_sub">صفحات الويب والفيديو على الشاشة الكبيرة</string>
 </resources>

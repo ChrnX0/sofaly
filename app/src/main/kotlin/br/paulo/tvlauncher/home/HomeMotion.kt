@@ -4,6 +4,7 @@ import android.content.Intent
 import android.util.Log
 import br.paulo.tvlauncher.AddonsActivity
 import br.paulo.tvlauncher.AlarmesActivity
+import br.paulo.tvlauncher.BrowserActivity
 import br.paulo.tvlauncher.CasaActivity
 import br.paulo.tvlauncher.ConfigLauncherActivity
 import br.paulo.tvlauncher.FineTuneActivity
@@ -323,6 +324,8 @@ internal fun MainActivity.atualizarCruz() {
         icCruz("t:clima", IconeCruz.Tipo.CLIMA), { abrirPrevisao() })
     if (br.paulo.tvlauncher.network.CasaHA.configurado(this)) ferramentas += HomeCruz.Item("t:casa", getString(R.string.casa_titulo),
         getString(R.string.tl_casa_sub), icCruz("t:casa", IconeCruz.Tipo.CASA), { abrirCatalogo(CasaActivity::class.java) })
+    ferramentas += HomeCruz.Item("t:navegador", getString(R.string.browser_tool_title), getString(R.string.browser_tool_sub),
+        icCruz("t:navegador", IconeCruz.Tipo.NAVEGADOR), { abrirCatalogo(BrowserActivity::class.java) })
     ferramentas += HomeCruz.Item("t:ajuste", getString(R.string.ft_titulo), getString(R.string.ft_abrir_det),
         icCruz("t:ajuste", IconeCruz.Tipo.AJUSTE), { FineTuneActivity.abrir(this) })
     ferramentas += HomeCruz.Item("t:painel", getString(R.string.aj_painel_titulo), getString(R.string.tl_painel_sub),

@@ -7,4 +7,6 @@
     <string name="browser_open_title">Avaa osoite tai hae</string>
     <string name="browser_open_hint">Kirjoita osoite tai hakusana</string>
     <string name="browser_video_title">Video: %1$s</string>
+    <string name="browser_tool_title">Selain</string>
+    <string name="browser_tool_sub">Verkkosivut ja videot isolla ruudulla</string>
 </resources>
