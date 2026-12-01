@@ -325,8 +325,10 @@ private var balaoVez = 0
  */
 private fun MainActivity.balaoSegueOFoco(d: TextView, vez: Int) {
     d.postDelayed({
-        if (vez != balaoVez || d.tag != BALAO_DO_FOCO || !homeNaFrente) return@postDelayed
-        currentFocus?.let { detalheDoFoco(it) }?.takeIf { it.isNotEmpty() && it != d.text.toString() }?.let { d.text = it }
+        if (vez != balaoVez || d.tag != BALAO_DO_FOCO || isDestroyed) return@postDelayed
+        // Com a HOME pausada (um app, as Configurações) só pula a conta e segue: ao voltar, o foco é o mesmo e nada
+        // religaria o laço (Revisão do #798: o balão ficava parado em "4:59" depois de abrir um app e voltar).
+        if (homeNaFrente) currentFocus?.let { detalheDoFoco(it) }?.takeIf { it.isNotEmpty() && it != d.text.toString() }?.let { d.text = it }
         balaoSegueOFoco(d, vez)
     }, 1000L)
 }

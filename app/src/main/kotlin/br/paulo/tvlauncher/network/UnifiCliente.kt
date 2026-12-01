@@ -10,7 +10,6 @@ import android.os.Looper
 import android.util.Log
 import br.paulo.tvlauncher.ConfirmarRoteadorActivity
 import br.paulo.tvlauncher.panel.ChecagensPainel
-import br.paulo.tvlauncher.weather.AvisoRegras
 import java.io.ByteArrayOutputStream
 import java.net.HttpURLConnection
 import java.net.SocketTimeoutException
@@ -438,7 +437,7 @@ object UnifiCliente {
         if (!semeado) return "primeira leitura: ${leitura.aparelhos.size} aparelho(s) anotados, sem aviso"
         if (novos.isEmpty()) return "nenhum aparelho novo (${leitura.aparelhos.size} conectados)"
         val titulo = if (novos.size == 1) "📶  Aparelho novo na rede" else "📶  ${novos.size} aparelhos novos na rede"
-        val r = TvNotice.show(app, titulo, Unifi.textoNovos(novos), 30, sound = false, keepIfScreenOff = true, stay = AvisoRegras.Fica.ATENCAO)
+        val r = TvNotice.show(app, titulo, Unifi.textoNovos(novos), 30, sound = false, keepIfScreenOff = true)
         Log.i(TAG, "${novos.size} aparelho(s) novo(s): ${r.word}")
         return "avisou ${novos.size} aparelho(s) novo(s) (${r.word})"
     }

@@ -8,7 +8,6 @@ import br.paulo.tvlauncher.AppIdentity
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
 import br.paulo.tvlauncher.settings.Extras
-import br.paulo.tvlauncher.weather.AvisoRegras
 import java.util.Calendar
 
 /**
@@ -63,7 +62,7 @@ object NaoPerturbeTv {
         val texto = if (fila.size == 1) "${fila[0].titulo}: ${fila[0].texto}"
             else NaoPerturbe.textoResumo(fila) { app.getString(R.string.elv_np_mais, it) }
         // Os avisos já estão um a um na central de avisos (painel rápido): o resumo não entra de novo no histórico.
-        TvNotice.show(app, titulo, texto, 20, sound = false, keepIfScreenOff = true, stay = AvisoRegras.Fica.ATENCAO,
+        TvNotice.show(app, titulo, texto, 20, sound = false, keepIfScreenOff = true,
             history = false, priority = NaoPerturbe.Tipo.REGRA)
     }
 }

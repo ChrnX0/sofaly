@@ -13,7 +13,6 @@ import br.paulo.tvlauncher.family.Mural
 import br.paulo.tvlauncher.family.Recado
 import br.paulo.tvlauncher.network.Cenas
 import br.paulo.tvlauncher.privilege.SaudeAcesso
-import br.paulo.tvlauncher.weather.AvisoRegras
 import java.io.File
 import java.io.InputStream
 import org.json.JSONArray
@@ -218,7 +217,7 @@ object RecadoVideo {
             } catch (_: Exception) {}
         }
         // Vendo um filme, de madrugada ou com a tela apagada: só o aviso de passagem (que já respeita a tela apagada).
-        TvNotice.show(app, titulo, app.getString(R.string.vid_onde), 20, sound = true, keepIfScreenOff = true, stay = AvisoRegras.Fica.ATENCAO)
+        TvNotice.show(app, titulo, app.getString(R.string.vid_onde), 20, sound = true, keepIfScreenOff = true)
     }
 
     fun marcarVisto(ctx: Context, arquivo: String) {

@@ -77,6 +77,8 @@ class IlhaCompactaTelaTest {
         assertTrue("o foco da faixa muda a ilha e não pede medida", corpo("private fun MainActivity.montarAsas(").any { "refazerIlhaDepois(" in it })
         assertTrue("o detalhe que não cabe na ilha some em vez de ir para o balão", corpo("private fun MainActivity.montarAsas(").any { "detalheNoBalao(" in it })
         assertTrue("o balão fica com a cópia parada do timer", corpo("private fun MainActivity.detalheNoBalao(").any { "balaoSegueOFoco(" in it })
+        val laco = corpo("private fun MainActivity.balaoSegueOFoco(")
+        assertTrue("com a HOME pausada o laço do balão morre e não volta", laco.none { "!homeNaFrente" in it && "return" in it })
         assertTrue("as asas não compactam os ícones", corpo("private fun MainActivity.asasSoIcones(").any { "compactarSoIcone(" in it })
     }
 }

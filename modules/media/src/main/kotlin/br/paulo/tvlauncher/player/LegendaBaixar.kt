@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.Http
 import android.content.Context
 import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.resources.R
@@ -163,11 +164,7 @@ object LegendaBaixar {
     }
 
     /** Lê até [max] bytes (o servidor podia mandar um arquivo enorme; legenda de verdade é pequena). */
-    private fun ler(e: java.io.InputStream, max: Int): ByteArray {
-        val saida = java.io.ByteArrayOutputStream(); val buf = ByteArray(16_384)
-        while (saida.size() < max) { val n = e.read(buf, 0, minOf(buf.size, max - saida.size())); if (n < 0) break; saida.write(buf, 0, n) }
-        return saida.toByteArray()
-    }
+    private fun ler(e: java.io.InputStream, max: Int): ByteArray = Http.readLimited(e, max, cut = true)!!
 
     // ---------------------------------------------------------------- disco
 

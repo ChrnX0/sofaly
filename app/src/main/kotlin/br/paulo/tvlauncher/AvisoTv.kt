@@ -21,7 +21,6 @@ import br.paulo.tvlauncher.alarm.NaoPerturbe
 import br.paulo.tvlauncher.alarm.NaoPerturbeTv
 import br.paulo.tvlauncher.games.JogosTv
 import br.paulo.tvlauncher.observer.SofyDrawable
-import br.paulo.tvlauncher.weather.AvisoRegras
 
 /**
  * Aviso por cima de QUALQUER tela (Netflix, YouTube, a HOME…): o recado mandado pelo painel e o aviso de chuva
@@ -41,8 +40,6 @@ import br.paulo.tvlauncher.weather.AvisoRegras
 object AvisoTv {
     private const val TAG = "TvLauncher.Aviso"
     private const val PREFS = "aviso_tv"
-    /** Último aviso mostrado (lido pelo protetor antigo, aposentado em 21/11/2026). Fora do backup: é passageiro. */
-    const val PREFS_ULTIMO = "aviso_tv_ultimo"
     private const val SOFY_DP = 60   // a Sofy inteira na pílula; 44 dp ficou pequeno a 3 m (Sala, 20/11/2026): agora ~50% maior
     private const val VALIDADE_PENDENTE_MS = 12 * 60 * 60_000L   // recado de mais de 12 h atrás já não serve
 
@@ -62,7 +59,6 @@ object AvisoTv {
         ctx: Context, titulo: String, texto: String, segundos: Int, som: Boolean, guardarSeApagada: Boolean,
         imagem: android.graphics.Bitmap? = null,   // recado com foto (10/11/2026, RecadoImagem.kt); não é guardado com a tela apagada
         icone: android.graphics.drawable.Drawable? = null,   // ícone de linha à esquerda (sistema de design); null = ponto de luz
-        fica: AvisoRegras.Fica = AvisoRegras.Fica.PASSAGEIRO,   // quanto tempo o cartão fica no protetor (12/11/2026)
         historico: Boolean = true,   // false = confirmação curta, fora da central de avisos do painel rápido (ideia 35)
         prioridade: NaoPerturbe.Tipo = NaoPerturbe.Tipo.COMUM,   // elevação 11.4: alarme, campainha, alerta oficial e regra passam
         vistoId: String? = null,   // recado da família conectada (17/11/2026, "❤ Vi"): OK no aviso marca como visto (FamiliaVistos)
@@ -74,12 +70,6 @@ object AvisoTv {
             NotificacoesTv.avisarMudanca()
             return if (guardarSeApagada) Resultado.GUARDADO else Resultado.DESCARTADO
         }
-        // Guarda o último aviso (recado ou chuva) para o protetor de tela mostrar como cartão por algumas horas
-        // ("quadro da família", 10/11/2026). Só o texto: a foto do recado não é guardada. Quanto tempo fica: [fica]
-        // (só o que pede atenção fica horas; confirmação como "O Claude olhou a tela" sai em 2 min).
-        app.getSharedPreferences(PREFS_ULTIMO, Context.MODE_PRIVATE).edit()
-            .putString("titulo", titulo).putString("texto", texto).putLong("em", System.currentTimeMillis())
-            .putString("fica", fica.name).apply()
         NotificacoesTv.avisarMudanca()
         // Modo jogo (card Jogos, 14/11/2026): o aviso fica só na central de avisos (painel rápido), sem cartão por cima do jogo.
         if (JogosTv.modoJogoAgora(app)) return Resultado.DESCARTADO.also { Log.i(TAG, "modo jogo: aviso só na central ($titulo)") }
@@ -88,7 +78,7 @@ object AvisoTv {
             if (!guardarSeApagada) return Resultado.DESCARTADO.also { Log.i(TAG, "tela apagada: aviso descartado ($titulo)") }
             app.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
                 .putString("titulo", titulo).putString("texto", texto).putInt("segundos", segundos)
-                .putBoolean("som", som).putString("fica", fica.name).putLong("em", System.currentTimeMillis())
+                .putBoolean("som", som).putLong("em", System.currentTimeMillis())
                 .putString("visto", vistoId).apply()
             principal.post { esperarTelaAcender(app) }
             return Resultado.GUARDADO
@@ -105,9 +95,9 @@ object AvisoTv {
     val comoTvNotice = object : TvNotice.Display {
         override fun show(
             ctx: Context, title: String, text: String, seconds: Int, sound: Boolean, keepIfScreenOff: Boolean,
-            image: android.graphics.Bitmap?, icon: android.graphics.drawable.Drawable?, stay: AvisoRegras.Fica,
+            image: android.graphics.Bitmap?, icon: android.graphics.drawable.Drawable?,
             history: Boolean, priority: NaoPerturbe.Tipo, seenId: String?,
-        ): TvNotice.Result = when (mostrar(ctx, title, text, seconds, sound, keepIfScreenOff, image, icon, stay, history, priority, seenId)) {
+        ): TvNotice.Result = when (mostrar(ctx, title, text, seconds, sound, keepIfScreenOff, image, icon, history, priority, seenId)) {
             Resultado.MOSTRADO -> TvNotice.Result.SHOWN
             Resultado.GUARDADO -> TvNotice.Result.KEPT
             Resultado.DESCARTADO -> TvNotice.Result.DROPPED
@@ -198,14 +188,13 @@ object AvisoTv {
         val texto = p.getString("texto", null)
         val segundos = p.getInt("segundos", 60)
         val som = p.getBoolean("som", true)
-        val fica = AvisoRegras.Fica.values().firstOrNull { it.name == p.getString("fica", null) } ?: AvisoRegras.Fica.ATENCAO
         val visto = p.getString("visto", null)
         p.edit().clear().apply()
         if (titulo == null || texto == null || System.currentTimeMillis() - em > VALIDADE_PENDENTE_MS) return
         val h = java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault()).format(java.util.Date(em))
         // historico = false: o aviso já entrou na central quando chegou; entregar de novo o repetia lá com "(enviado às
         // 14:09)" (Sala, 18/11/2026: o mesmo "Aparelho novo na rede" duas vezes).
-        mostrar(app, app.getString(R.string.av_enviado_as, titulo, h), texto, segundos, som, guardarSeApagada = true, fica = fica,
+        mostrar(app, app.getString(R.string.av_enviado_as, titulo, h), texto, segundos, som, guardarSeApagada = true,
             historico = false, vistoId = visto)
     }
 

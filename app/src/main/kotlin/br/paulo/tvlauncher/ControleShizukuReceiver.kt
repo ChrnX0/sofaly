@@ -23,7 +23,6 @@ import br.paulo.tvlauncher.privilege.ServidorShizuku
 import br.paulo.tvlauncher.privilege.ShizukuEmbutido
 import br.paulo.tvlauncher.settings.ComandosExtras
 import br.paulo.tvlauncher.weather.AvisoChuva
-import br.paulo.tvlauncher.weather.AvisoRegras
 import br.paulo.tvlauncher.weather.LocalClima
 
 /**
@@ -163,7 +162,7 @@ open class ControleShizukuReceiver : BroadcastReceiver() {
                 val t = Recado.limpar(intent.getStringExtra("texto"))
                 resultData = if (t == null) "texto vazio ou com mais de ${Recado.MAX_CARACTERES} caracteres"
                 else AvisoTv.mostrar(ctx, ctx.getString(R.string.pg_recado), t, Recado.duracao(intent.getIntExtra("segundos", 60)),
-                    intent.getBooleanExtra("som", true), guardarSeApagada = true, fica = AvisoRegras.Fica.ATENCAO).name.lowercase()
+                    intent.getBooleanExtra("som", true), guardarSeApagada = true).name.lowercase()
             }
             // Só pelo adb: o endereço do clima (LocalClima.kt) pelo CEP e o número. Sem --es cep, apaga o endereço.
             // Ex.: am broadcast -a br.paulo.tvlauncher.LOCAL_CLIMA --es cep 01001000 --es numero 100

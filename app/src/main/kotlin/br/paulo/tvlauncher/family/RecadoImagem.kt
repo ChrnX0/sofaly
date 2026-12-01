@@ -5,7 +5,6 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import br.paulo.tvlauncher.resources.R
-import br.paulo.tvlauncher.weather.AvisoRegras
 import br.paulo.tvlauncher.image.Images
 
 /**
@@ -54,6 +53,6 @@ object RecadoImagem {
     fun mostrar(ctx: Context, texto: String?, bytes: ByteArray, segundos: Int?): TvNotice.Result? {
         val t = Recado.limpar(texto ?: "📷") ?: return null
         val bmp = decodificar(bytes) ?: return null
-        return TvNotice.show(ctx, ctx.getString(R.string.pg_recado), t, Recado.duracao(segundos), sound = true, keepIfScreenOff = false, image = bmp, stay = AvisoRegras.Fica.ATENCAO)
+        return TvNotice.show(ctx, ctx.getString(R.string.pg_recado), t, Recado.duracao(segundos), sound = true, keepIfScreenOff = false, image = bmp)
     }
 }
