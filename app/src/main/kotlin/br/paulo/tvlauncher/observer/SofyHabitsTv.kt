@@ -23,12 +23,10 @@ import org.json.JSONObject
  */
 object SofyHabitsTv {
     private const val TAG = "TvLauncher.SofyHabits"
-    /** Teto da noite (ideia 21): % do máximo entre 23 h e 6 h; 0 = desligado. Nas preferências do Extras (vai no backup). */
+    /** Teto da noite (ideia 21): % do máximo na Noite da casa ([NoiteCasa]); 0 = desligado. Nas preferências do Extras (vai no backup). */
     const val KEY_NIGHT_CEILING = "sofy_night_ceiling"
     /** 1 = a pessoa desligou o teto da noite em Extras (não sugerir de novo). */
     const val KEY_NIGHT_CEILING_OFF = "sofy_night_ceiling_off"
-    const val NIGHT_FROM = 23
-    const val NIGHT_TO = 6
     private const val DAY_MS = 86_400_000L
 
     @Volatile private var people: HashMap<String, SofyHabits.Person>? = null
@@ -97,10 +95,15 @@ object SofyHabitsTv {
     }
 
     /** O teto que vale AGORA (hora de dormir das crianças primeiro), em %; null = sem teto. Lido pela tecla de volume. */
-    fun ceilingNow(ctx: Context, hour: Int): Int? {
+    fun ceilingNow(ctx: Context, minuteOfDay: Int): Int? {
         val t = Extras.numero(ctx, KEY_NIGHT_CEILING, 0)
-        return t.takeIf { it > 0 && (hour >= NIGHT_FROM || hour < NIGHT_TO) }
+        return t.takeIf { it > 0 && br.paulo.tvlauncher.alarm.NightVolume.naNoite(minuteOfDay,
+            br.paulo.tvlauncher.alarm.NoiteCasa.inicio(ctx), br.paulo.tvlauncher.alarm.NoiteCasa.fim(ctx)) }
     }
+
+    /** O horário do teto ("23:00–07:00"), igual ao da Noite da casa. */
+    fun nightRange(ctx: Context): String =
+        br.paulo.tvlauncher.alarm.NightVolume.faixa(br.paulo.tvlauncher.alarm.NoiteCasa.inicio(ctx), br.paulo.tvlauncher.alarm.NoiteCasa.fim(ctx))
 
     /** Ideia 20: noites da semana em que ela desligou sozinha (barramento "house.auto_off") e o degrau mais curto. */
     fun dozed(ctx: Context, events: List<SofyBus.Event>): Pair<Int, Int?> {

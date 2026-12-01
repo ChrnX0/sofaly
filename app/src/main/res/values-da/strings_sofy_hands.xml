@@ -11,7 +11,7 @@
     <string name="sofy_sug_rotina_titulo">Gør det til en rutine?</string>
     <string name="sofy_sug_rotina">%1$s blev åbnet omkring %2$s på %3$d dage. Åbn den selv kl. %2$s de dage?</string>
     <string name="sofy_sug_teto_titulo">Lydstyrkegrænse om natten?</string>
-    <string name="sofy_sug_teto">Sent om aftenen er lyden meget højere end om dagen. Højst %1$d%% fra 23 til 6?</string>
+    <string name="sofy_sug_teto">Sent om aftenen er lyden meget højere end om dagen. Højst %1$d%% (%2$s)?</string>
     <string name="sofy_sug_perfil_titulo">Skift profil?</string>
     <string name="sofy_sug_perfil">De apps, der er åbne nu, ser %1$s normalt. Skift til profilen for %1$s?</string>
     <string name="sofy_sug_trocar">Skift</string>

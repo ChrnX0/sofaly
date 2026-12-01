@@ -1,6 +1,8 @@
 package br.paulo.tvlauncher.alarm
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class NightVolumeTest {
@@ -21,5 +23,17 @@ class NightVolumeTest {
         assertEquals(0, NightVolume.proximo(85, 1))    // acima do maior: sobe = dá a volta
         assertEquals(80, NightVolume.proximo(85, -1))
         assertEquals(0, NightVolume.proximo(10, -1))   // abaixo do menor teto: desce = desligado
+    }
+
+    @Test fun naNoiteSegueONoiteDaCasaComVolta() {
+        val i = 23 * 60; val f = 7 * 60                       // 23:00–07:00, a da Sala
+        assertTrue(NightVolume.naNoite(23 * 60, i, f))
+        assertTrue(NightVolume.naNoite(6 * 60 + 30, i, f))     // 06:30: antes (fixo 23-6) ficava fora
+        assertFalse(NightVolume.naNoite(7 * 60, i, f))
+        assertFalse(NightVolume.naNoite(22 * 60 + 59, i, f))
+        assertTrue(NightVolume.naNoite(60, 0, 6 * 60))         // noite sem volta
+        assertFalse(NightVolume.naNoite(6 * 60, 0, 6 * 60))
+        assertFalse(NightVolume.naNoite(100, 300, 300))        // início = fim: nunca
+        assertEquals("23:00–07:00", NightVolume.faixa(i, f))
     }
 }

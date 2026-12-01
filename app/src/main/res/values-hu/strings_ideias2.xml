@@ -62,5 +62,5 @@
     <string name="cr_servico">Android rendszer (%1$d szolgáltatás)</string>
     <string name="cr_nada">Még nincs mérés.</string>
     <string name="cr_sem_acesso">Nincs hozzáférés az alkalmazáshasználathoz. A shell önjavítása megadja.</string>
-    <string name="noite_teto_casa">Éjszakai hangerőkorlát mindenkinek (23–6 óra)</string>
+    <string name="noite_teto_casa">Éjszakai hangerőkorlát mindenkinek</string>
 </resources>

@@ -62,5 +62,5 @@
     <string name="cr_servico">Σύστημα Android (υπηρεσία %1$d)</string>
     <string name="cr_nada">Τίποτα δεν μετρήθηκε ακόμα.</string>
     <string name="cr_sem_acesso">Χωρίς πρόσβαση στη χρήση εφαρμογών. Η αυτοεπιδιόρθωση του shell τη δίνει.</string>
-    <string name="noite_teto_casa">Όριο έντασης τη νύχτα για όλους (23–6)</string>
+    <string name="noite_teto_casa">Όριο έντασης τη νύχτα για όλους</string>
 </resources>

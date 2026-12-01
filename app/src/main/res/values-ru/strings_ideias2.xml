@@ -62,5 +62,5 @@
     <string name="cr_servico">Система Android (служба %1$d)</string>
     <string name="cr_nada">Пока ничего не измерено.</string>
     <string name="cr_sem_acesso">Нет доступа к использованию приложений. Самовосстановление оболочки его выдаёт.</string>
-    <string name="noite_teto_casa">Ночной предел громкости для всех (23–6 ч)</string>
+    <string name="noite_teto_casa">Ночной предел громкости для всех</string>
 </resources>

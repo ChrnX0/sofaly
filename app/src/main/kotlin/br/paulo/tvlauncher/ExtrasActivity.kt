@@ -100,8 +100,8 @@ class ExtrasActivity : Activity() {
             val v = Math.floorMod(Extras.numero(this, HoraDormir.CHAVE_TETO, HoraDormir.PADRAO_TETO) + d, 105)   // 0..100, dá a volta
             Extras.definirNumero(this, HoraDormir.CHAVE_TETO, v)
         }
-        // Teto da noite para a casa toda (23 h às 6 h, NightVolume no :core): antes só ligava aceitando a sugestão da Sofy.
-        linhaDormir({ getString(R.string.noite_teto_casa) }, {
+        // Teto da noite para a casa toda (na Noite da casa, NightVolume no :core): antes só ligava aceitando a sugestão da Sofy.
+        linhaDormir({ getString(R.string.noite_teto_casa) + " (" + SofyHabitsTv.nightRange(this) + ")" }, {
             Extras.numero(this, SofyHabitsTv.KEY_NIGHT_CEILING, 0).let { if (it > 0) "$it%" else getString(R.string.al_desligado) }
         }, 1) { d ->
             SofyHabitsTv.setCeilingByHand(this, NightVolume.proximo(Extras.numero(this, SofyHabitsTv.KEY_NIGHT_CEILING, 0), d))
