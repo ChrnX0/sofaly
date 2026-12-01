@@ -337,7 +337,7 @@ class SleepingHome(private val ctx: Context) {
      * 3 dias, feriado prolongado) é "hoje", sem hora: antes caía no dia da semana do INÍCIO e na terça aparecia
      * "Viagem · segunda", como se fosse na segunda que vem.
      */
-    internal fun quando(ms: Long, diaInteiro: Boolean, agora: Long = System.currentTimeMillis(),
+    fun quando(ms: Long, diaInteiro: Boolean, agora: Long = System.currentTimeMillis(),
                         fuso: java.util.TimeZone = java.util.TimeZone.getDefault()): String {
         val dias = diasAte(agora, ms, fuso)
         val dia = when {
