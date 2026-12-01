@@ -1,0 +1,8 @@
+# Cabeçalhos do sofaly.tv (Workers Static Assets lê este arquivo; ele mesmo não é servido).
+# Sem includeSubDomains no HSTS de propósito: os nomes <id>.lan.sofaly.tv das TVs não podem ficar presos a regras do site.
+# SAMEORIGIN e não DENY: as telas de exemplo da página inicial são iframes do próprio site.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Strict-Transport-Security: max-age=31536000
