@@ -29,14 +29,20 @@ object BluetoothAudioRules {
 
     /**
      * É fone/caixa? [majorClass] de BluetoothClass (null = desconhecida), [a2dpSink] = o aparelho anuncia o UUID de saída
-     * de áudio. Só isso: o bit de "serviço de áudio" da classe também vem ligado em celulares e computadores (que mandam
-     * som, não recebem; revisão de 01/12/2026), e no controle com microfone. Classe desconhecida sem UUID fica de fora:
-     * na dúvida, o controle nunca aparece.
+     * de áudio, [uuidsConhecidos] = o Android tem a lista de UUIDs do aparelho (não vazia). Só isso: o bit de "serviço de
+     * áudio" da classe também vem ligado em celulares e computadores (que mandam som, não recebem; revisão de 01/12/2026),
+     * e no controle com microfone. Classe desconhecida sem UUID fica de fora: na dúvida, o controle nunca aparece.
      */
-    fun eAudio(majorClass: Int?, a2dpSink: Boolean, deviceClass: Int? = null): Boolean =
-        // Sem o UUID, só fone/caixa pela classe EXATA (UUIDs às vezes não estão no cache). Aparelho auditivo, microfone ou
-        // fone só LE Audio têm major AUDIO_VIDEO mas o A2DP recusa sempre (revisão do #784, 01/12/2026): ficam fora.
-        a2dpSink || (majorClass == MAJOR_AUDIO_VIDEO && (deviceClass in FONES || deviceClass in CAIXAS))
+    fun eAudio(majorClass: Int?, a2dpSink: Boolean, deviceClass: Int? = null, uuidsConhecidos: Boolean = false): Boolean =
+        when {
+            a2dpSink -> true
+            // Com a lista de UUIDs em mãos e sem saída de áudio, o A2DP recusa sempre: fone mono, kit de carro só de
+            // chamada (HFP) ficavam na lista dando "recusou" a cada OK (revisão do #791, 01/12/2026).
+            uuidsConhecidos -> false
+            // Sem UUIDs (às vezes não estão no cache), só fone/caixa pela classe EXATA. Aparelho auditivo, microfone ou fone
+            // só LE Audio têm major AUDIO_VIDEO mas o A2DP recusa sempre (revisão do #784, 01/12/2026): ficam fora.
+            else -> majorClass == MAJOR_AUDIO_VIDEO && (deviceClass in FONES || deviceClass in CAIXAS)
+        }
 
     fun kind(deviceClass: Int?): Kind = when (deviceClass) {
         in FONES -> Kind.HEADPHONES

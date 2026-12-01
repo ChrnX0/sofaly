@@ -7,4 +7,5 @@
     <string name="adg_retomar">今すぐブロックを再開</string>
     <string name="adg_pin">ブロックを一時停止する保護者 PIN</string>
     <string name="adg_falhou">テレビの DNS を変更できませんでした</string>
+    <string name="adg_volta_falhou">AdGuard が応答しないため、ブロックは一時停止のままです。テレビが自動で再試行します。</string>
 </resources>
