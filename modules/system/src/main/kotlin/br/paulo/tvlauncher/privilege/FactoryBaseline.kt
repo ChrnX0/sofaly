@@ -7,7 +7,8 @@ import android.provider.Settings
 import android.util.Log
 import br.paulo.tvlauncher.AppIdentity
 import br.paulo.tvlauncher.family.Diario
-import br.paulo.tvlauncher.home.IconPackFreezer
+import br.paulo.tvlauncher.TvOwner
+import br.paulo.tvlauncher.home.IconCache
 import br.paulo.tvlauncher.network.Dns
 import br.paulo.tvlauncher.player.OnDemandTv
 
@@ -42,7 +43,7 @@ object FactoryBaseline {
             ctx.packageManager.getInstalledApplications(PackageManager.MATCH_UNINSTALLED_PACKAGES or PackageManager.MATCH_DISABLED_COMPONENTS)
         }.getOrDefault(emptyList())
         return todos.filter { (it.flags and ApplicationInfo.FLAG_INSTALLED) != 0 }
-            .filter { !it.enabled || PrivilegioDO.estaOculto(ctx, it.packageName) }
+            .filter { !it.enabled || TvOwner.isHidden(ctx, it.packageName) }
             .map { it.packageName }.toSet()
     }
 
@@ -68,7 +69,7 @@ object FactoryBaseline {
     /** Pacotes que outra função mantém congelados de propósito, com o motivo. */
     fun gerenciados(ctx: Context): Map<String, String> = buildMap {
         runCatching { OnDemandTv.entries(ctx).forEach { put(it.pkg, "on_demand") } }
-        runCatching { IconPackFreezer.congelados(ctx).forEach { put(it.first, "icon_pack") } }
+        runCatching { IconCache.frozenPacks(ctx).forEach { put(it.first, "icon_pack") } }
     }
 
     private fun nunca(ctx: Context) = AppIdentity.PACKAGES + ctx.packageName
@@ -95,8 +96,8 @@ object FactoryBaseline {
         var ok = 0
         for (pkg in p.mostrar) {
             // O que a limpeza ocultou volta pelo Debloat (mantém a lista "ocultei" dele certa); o resto, direto.
-            if (pkg in daLimpeza) Debloat.definir(ctx, pkg, false) else PrivilegioDO.ocultar(ctx, pkg, false)
-            if (!PrivilegioDO.estaOculto(ctx, pkg) && !Congelar.congelado(ctx, pkg)) ok++
+            if (pkg in daLimpeza) Debloat.definir(ctx, pkg, false) else TvOwner.hide(ctx, pkg, false)
+            if (!TvOwner.isHidden(ctx, pkg) && !Congelar.congelado(ctx, pkg)) ok++
         }
         var dns = false
         if (p.dnsMudou) dns = aplicarDns(ctx, f.dnsModo, f.dnsHost)
@@ -123,8 +124,8 @@ object FactoryBaseline {
         var ok = 0
         val lista = antes.ocultos.sorted()
         lista.forEachIndexed { i, pkg ->
-            PrivilegioDO.ocultar(ctx, pkg, true)
-            if (PrivilegioDO.estaOculto(ctx, pkg)) ok++
+            TvOwner.hide(ctx, pkg, true)
+            if (TvOwner.isHidden(ctx, pkg)) ok++
             // Em lotes, com pausa: um reinício logo depois de muitas mudanças perde parte delas (WifiOwners.pausaApos).
             WifiOwners.pausaApos(i + 1, lista.size).let { if (it > 0) Thread.sleep(it) }
         }

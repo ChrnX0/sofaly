@@ -73,7 +73,7 @@ object AvisoTv {
         NotificacoesTv.avisarMudanca()
         // Modo jogo (card Jogos, 14/11/2026): o aviso fica só na central de avisos (painel rápido), sem cartão por cima do jogo.
         if (JogosTv.modoJogoAgora(app)) return Resultado.DESCARTADO.also { Log.i(TAG, "modo jogo: aviso só na central ($titulo)") }
-        if (AutorizaShizukuService.instancia == null) return Resultado.SEM_ACESSIBILIDADE
+        if (TvAccessibility.service == null) return Resultado.SEM_ACESSIBILIDADE
         if (!telaAcesa(app)) {
             if (!guardarSeApagada) return Resultado.DESCARTADO.also { Log.i(TAG, "tela apagada: aviso descartado ($titulo)") }
             app.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
@@ -147,7 +147,7 @@ object AvisoTv {
         val id = vistoAtual ?: return false
         if (janela == null || e.keyCode !in setOf(KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER)) return false
         if (e.action == KeyEvent.ACTION_UP) principal.post {
-            val svc = AutorizaShizukuService.instancia ?: return@post
+            val svc = TvAccessibility.service ?: return@post
             fechar()
             val quem = FamiliaVistos.marcar(svc, id)
             rapido(svc, "❤", svc.getString(R.string.famc_vi_ok, quem ?: svc.getString(R.string.famc_alguem)), 4)
@@ -213,7 +213,7 @@ object AvisoTv {
         titulo: String, texto: String, segundos: Int, som: Boolean,
         imagem: android.graphics.Bitmap? = null, icone: android.graphics.drawable.Drawable? = null, vistoId: String? = null,
     ) {
-        val svc = AutorizaShizukuService.instancia ?: return
+        val svc = TvAccessibility.service ?: return
         fechar()   // um aviso por vez: o novo substitui o anterior
         fun dp(v: Int) = Estilo.dp(svc, v)
         val largura = (svc.resources.displayMetrics.widthPixels * 0.5).toInt()   // não tapa o filme: no máximo metade da largura (com 42% a frase de chuva quebrava em 2 linhas)

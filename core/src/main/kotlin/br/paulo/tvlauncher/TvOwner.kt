@@ -15,6 +15,8 @@ object TvOwner {
         fun pinnedVpn(ctx: Context): String?
         fun isHidden(ctx: Context, pkg: String): Boolean
         fun hide(ctx: Context, pkg: String, hidden: Boolean): Boolean
+        /** Concede uma permissão de execução a [pkg] (setPermissionGrantState). */
+        fun grant(ctx: Context, pkg: String, permission: String): Boolean
     }
 
     @Volatile var owner: Owner? = null
@@ -23,6 +25,8 @@ object TvOwner {
     fun pinnedVpn(ctx: Context): String? = owner?.pinnedVpn(ctx)
     fun isHidden(ctx: Context, pkg: String): Boolean = owner?.isHidden(ctx, pkg) ?: false
     fun hide(ctx: Context, pkg: String, hidden: Boolean): Boolean = owner?.hide(ctx, pkg, hidden) ?: false
+    /** Concede [permission] a [pkg] como dono (era o PrivilegioDO.conceder; o Bluetooth dos controles de jogo, 01/12/2026). */
+    fun grant(ctx: Context, pkg: String, permission: String): Boolean = owner?.grant(ctx, pkg, permission) ?: false
 
     /**
      * Reinicia a TV (API do Device Owner, 01/12/2026: era o PainelControle.reiniciarTv, no :app). null = o Android

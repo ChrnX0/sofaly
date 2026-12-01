@@ -4,9 +4,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Resources
-import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.util.Log
 import br.paulo.tvlauncher.BuildConfig
@@ -15,7 +12,6 @@ import br.paulo.tvlauncher.privilege.Congelar
 import java.io.File
 import java.util.concurrent.Executors
 import org.json.JSONObject
-import br.paulo.tvlauncher.image.Images
 
 /**
  * Pacote de ícones CONGELADO (pedido do Paulo, 18/11/2026: "ao instalar o pacote de ícone, ele seja congelado, não fique
@@ -34,19 +30,13 @@ import br.paulo.tvlauncher.image.Images
  */
 object IconPackFreezer {
     private const val TAG = "TvLauncher.Icones"
-    private const val PREFS = "icon_pack_frozen"
-    private const val LADO = 192   // px da cópia: o maior ícone da cruz (112 dp) numa TV xhdpi cabe com folga
+    private const val PREFS = IconCache.FROZEN_PREFS
     private val fila = Executors.newSingleThreadExecutor { r -> Thread(r, "IconPackFreezer").apply { isDaemon = true } }
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     /** Pacotes que NÓS congelamos (pacote -> nome): a lista de pacotes não os acha mais pela busca normal. */
-    fun congelados(ctx: Context): List<Pair<String, String>> = prefs(ctx).all.mapNotNull { (k, v) ->
-        if (!instalado(ctx, k)) null else k to (v as? String ?: k)
-    }
-
-    private fun instalado(ctx: Context, p: String) =
-        runCatching { ctx.packageManager.getApplicationInfo(p, PackageManager.MATCH_DISABLED_COMPONENTS); true }.getOrDefault(false)
+    fun congelados(ctx: Context): List<Pair<String, String>> = IconCache.frozenPacks(ctx)
 
     /** Os recursos do pacote, mesmo desativado; null se não deu. */
     fun recursos(ctx: Context, pacote: String): Resources? = runCatching {
@@ -56,27 +46,11 @@ object IconPackFreezer {
 
     // ---------------------------------------------------------------- cópia dos ícones
 
-    private fun arquivo(ctx: Context, pacote: String, nome: String) = File(File(ctx.filesDir, "icon-cache/$pacote"), "$nome.png")
+    /** A cópia guardada do ícone [nome] do pacote, ou null (a cópia mora no IconCache, :system). */
+    fun copia(ctx: Context, pacote: String, nome: String): Drawable? = IconCache.copy(ctx, pacote, nome)
 
-    /** A cópia guardada do ícone [nome] do pacote, ou null. */
-    fun copia(ctx: Context, pacote: String, nome: String): Drawable? {
-        val f = arquivo(ctx, pacote, nome)
-        if (!f.isFile) return null
-        return Images.decodeFile("home/IconPackFreezer", f.path)?.let { BitmapDrawable(ctx.resources, it) }
-    }
-
-    /** Guarda a cópia (PNG [LADO] x [LADO]). Silencioso se falhar: na próxima vez lê do pacote de novo. */
-    fun guardar(ctx: Context, pacote: String, nome: String, d: Drawable) {
-        runCatching {
-            val bmp = Images.create("home/IconPackFreezer", LADO, LADO, Bitmap.Config.ARGB_8888)
-            d.mutate().setBounds(0, 0, LADO, LADO); d.draw(Canvas(bmp))
-            val f = arquivo(ctx, pacote, nome).apply { parentFile?.mkdirs() }
-            val tmp = File(f.path + ".part")
-            tmp.outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
-            bmp.recycle()
-            tmp.renameTo(f)
-        }
-    }
+    /** Guarda a cópia (PNG de IconCache.SIDE px). Silencioso se falhar: na próxima vez lê do pacote de novo. */
+    fun guardar(ctx: Context, pacote: String, nome: String, d: Drawable) = IconCache.save(ctx, pacote, nome, d)
 
     /** O appfilter já lido, guardado em JSON: a HOME acha o ícone de cada app mesmo com o pacote congelado. */
     fun guardarMapa(ctx: Context, pacote: String, m: PacoteIconesRegras.Mapa) {

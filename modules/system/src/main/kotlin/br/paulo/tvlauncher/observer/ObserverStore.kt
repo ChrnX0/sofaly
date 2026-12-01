@@ -28,6 +28,14 @@ object ObserverStore {
     /** A Sofy decide onde contar um recado novo (SofyTv.present, no :app: na hora, na Ilha ou no resumo). Ligado no CoreHooks. */
     @Volatile var onPresent: (Context) -> Unit = {}
 
+    /**
+     * Antes de congelar um app (OnDemandTv): a foto das checagens do Observador (ObserverTv.beforeFreeze, ligado no
+     * CoreHooks). Sem ele (testes JVM) não há foto e nenhum período de teste começa.
+     */
+    @Volatile var onBeforeFreeze: (Context) -> Map<ObserverTrial.Check, Boolean>? = { null }
+    /** Começa o período de teste do app congelado, comparando com a foto de antes (ObserverTv.startTrial). */
+    @Volatile var onStartTrial: (ctx: Context, pkg: String, before: Map<ObserverTrial.Check, Boolean>) -> Unit = { _, _, _ -> }
+
     /** Pede à Sofy para contar o que estiver na fila ([onPresent]). Chamar fora de travas e da thread da tela. */
     fun present(ctx: Context) = onPresent(ctx)
 

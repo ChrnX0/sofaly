@@ -14,7 +14,6 @@ import br.paulo.tvlauncher.network.Rede
 import br.paulo.tvlauncher.player.OnDemandTv
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
 import br.paulo.tvlauncher.settings.Extras
-import br.paulo.tvlauncher.settings.FiltroNoturno
 import java.net.InetSocketAddress
 import java.net.Socket
 
@@ -142,7 +141,7 @@ object JogosTv {
         // Ela exige BLUETOOTH_CONNECT de quem abre: o Device Owner concede em silêncio.
         val bt = android.Manifest.permission.BLUETOOTH_CONNECT
         if (android.os.Build.VERSION.SDK_INT >= 31 && ctx.checkSelfPermission(bt) != android.content.pm.PackageManager.PERMISSION_GRANTED)
-            br.paulo.tvlauncher.privilege.PrivilegioDO.conceder(ctx, ctx.packageName, bt)
+            br.paulo.tvlauncher.TvOwner.grant(ctx, ctx.packageName, bt)
         return listOf(
             Intent().setClassName("com.android.tv.settings", "com.android.tv.settings.accessories.AddAccessoryActivity"),
             Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS),
@@ -164,10 +163,16 @@ object JogosTv {
 
     @Volatile private var ultimoModo = false
 
+    /**
+     * O modo jogo ligou ou desligou: o filtro noturno (FiltroNoturno, no :ui) espera ou volta. Ligado no CoreHooks
+     * (refatoração G, 01/12/2026: o JogosTv desceu para o :system e não enxerga o filtro).
+     */
+    @Volatile var onGameModeChanged: () -> Unit = {}
+
     /** O serviço de acessibilidade chama a cada tela que abre: entrou/saiu de um jogo -> o filtro noturno se reavalia. */
     fun janela(ctx: Context) {
         val agora = modoJogoAgora(ctx)
-        if (agora != ultimoModo) { ultimoModo = agora; FiltroNoturno.avaliar() }
+        if (agora != ultimoModo) { ultimoModo = agora; onGameModeChanged() }
     }
 
     // ---------------------------------------------------------------- controle ligado abre a tela Jogos
