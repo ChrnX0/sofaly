@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Barra única (StripHome / StripLayer), 24/11/2026 -->
 <resources>
-    <string name="bb_faixa">단일 바</string>
     <string name="strip_desc_watch">영화, 시리즈, TV</string>
     <string name="strip_desc_listen">음악, 라디오, 팟캐스트</string>
     <string name="strip_desc_play">게임과 클라우드 게임</string>

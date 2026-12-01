@@ -16,18 +16,10 @@
     <string name="wo_descer">Posunout dolů</string>
     <string name="wo_renomear_app">Přejmenovat</string>
     <string name="wo_vazio_original">Prázdné = původní název</string>
-    <string name="wo_so_icone">Zobrazit jen ikonu</string>
-    <string name="wo_com_nome">Zobrazit název</string>
-    <string name="wo_nomes_titulo">Popisky ikon</string>
-    <string name="wo_so_icone_curto">Jen ikona</string>
-    <string name="wo_com_nome_curto">S názvem</string>
     <string name="co_titulo">Pokračovat</string>
     <string name="co_mostrar">Zobrazeno</string>
     <string name="co_esconder">Skryto</string>
     <string name="tec_cfg_det">Stisk, podržení, dvojitý a trojitý stisk u každého tlačítka</string>
-    <string name="bb_titulo">Rozvržení domovské obrazovky</string>
-    <string name="bb_cruz">Kříž</string>
-    <string name="bb_barra">Spodní lišta</string>
     <string name="wo_ultimos">Naposledy použité první</string>
     <string name="wo_aleatorio">Libovolné pořadí (mění se každý den)</string>
 </resources>

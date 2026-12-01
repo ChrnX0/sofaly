@@ -16,18 +16,10 @@
     <string name="wo_descer">Mută în jos</string>
     <string name="wo_renomear_app">Redenumește</string>
     <string name="wo_vazio_original">Gol = numele original</string>
-    <string name="wo_so_icone">Arată doar pictograma</string>
-    <string name="wo_com_nome">Arată numele</string>
-    <string name="wo_nomes_titulo">Etichetele pictogramelor</string>
-    <string name="wo_so_icone_curto">Doar pictogramă</string>
-    <string name="wo_com_nome_curto">Cu nume</string>
     <string name="co_titulo">Continuă</string>
     <string name="co_mostrar">Afișat</string>
     <string name="co_esconder">Ascuns</string>
     <string name="tec_cfg_det">Apăsare, ținere, apăsare dublă și triplă pe fiecare buton</string>
-    <string name="bb_titulo">Aspectul ecranului principal</string>
-    <string name="bb_cruz">Cruce</string>
-    <string name="bb_barra">Bară jos</string>
     <string name="wo_ultimos">Cele folosite recent primele</string>
     <string name="wo_aleatorio">Orice ordine (se schimbă zilnic)</string>
 </resources>

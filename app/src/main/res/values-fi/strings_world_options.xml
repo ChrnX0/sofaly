@@ -16,18 +16,10 @@
     <string name="wo_descer">Siirrä alas</string>
     <string name="wo_renomear_app">Nimeä uudelleen</string>
     <string name="wo_vazio_original">Tyhjä = alkuperäinen nimi</string>
-    <string name="wo_so_icone">Näytä vain kuvake</string>
-    <string name="wo_com_nome">Näytä nimi</string>
-    <string name="wo_nomes_titulo">Kuvakkeiden nimet</string>
-    <string name="wo_so_icone_curto">Vain kuvake</string>
-    <string name="wo_com_nome_curto">Nimen kanssa</string>
     <string name="co_titulo">Jatka</string>
     <string name="co_mostrar">Näkyvissä</string>
     <string name="co_esconder">Piilossa</string>
     <string name="tec_cfg_det">Painallus, pitäminen, kaksois- ja kolmoispainallus kullekin painikkeelle</string>
-    <string name="bb_titulo">Aloitusnäytön asettelu</string>
-    <string name="bb_cruz">Risti</string>
-    <string name="bb_barra">Alapalkki</string>
     <string name="wo_ultimos">Viimeksi käytetyt ensin</string>
     <string name="wo_aleatorio">Mikä tahansa järjestys (vaihtuu päivittäin)</string>
 </resources>

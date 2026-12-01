@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Barra única (StripHome / StripLayer), 24/11/2026 -->
 <resources>
-    <string name="bb_faixa">单栏</string>
     <string name="strip_desc_watch">电影、剧集和电视</string>
     <string name="strip_desc_listen">音乐、电台和播客</string>
     <string name="strip_desc_play">游戏和云游戏</string>

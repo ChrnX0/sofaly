@@ -16,18 +16,10 @@
     <string name="wo_descer">เลื่อนลง</string>
     <string name="wo_renomear_app">เปลี่ยนชื่อ</string>
     <string name="wo_vazio_original">ว่าง = ชื่อเดิม</string>
-    <string name="wo_so_icone">แสดงเฉพาะไอคอน</string>
-    <string name="wo_com_nome">แสดงชื่อ</string>
-    <string name="wo_nomes_titulo">ป้ายไอคอน</string>
-    <string name="wo_so_icone_curto">ไอคอนเท่านั้น</string>
-    <string name="wo_com_nome_curto">พร้อมชื่อ</string>
     <string name="co_titulo">ดูต่อ</string>
     <string name="co_mostrar">แสดง</string>
     <string name="co_esconder">ซ่อน</string>
     <string name="tec_cfg_det">กด กดค้าง กดสองครั้ง และกดสามครั้งบนแต่ละปุ่ม</string>
-    <string name="bb_titulo">รูปแบบหน้าจอหลัก</string>
-    <string name="bb_cruz">กากบาท</string>
-    <string name="bb_barra">แถบด้านล่าง</string>
     <string name="wo_ultimos">ที่ใช้ล่าสุดก่อน</string>
     <string name="wo_aleatorio">ลำดับใดก็ได้ (เปลี่ยนทุกวัน)</string>
 </resources>

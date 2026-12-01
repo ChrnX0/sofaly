@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Barra única (StripHome / StripLayer), 24/11/2026 -->
 <resources>
-    <string name="bb_faixa">Jeden pasek</string>
     <string name="strip_desc_watch">Filmy, seriale i TV</string>
     <string name="strip_desc_listen">Muzyka, radio i podcasty</string>
     <string name="strip_desc_play">Gry i granie w chmurze</string>

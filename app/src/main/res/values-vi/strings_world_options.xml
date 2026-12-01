@@ -16,18 +16,10 @@
     <string name="wo_descer">Xuống dưới</string>
     <string name="wo_renomear_app">Đổi tên</string>
     <string name="wo_vazio_original">Để trống = tên gốc</string>
-    <string name="wo_so_icone">Chỉ hiện biểu tượng</string>
-    <string name="wo_com_nome">Hiện tên</string>
-    <string name="wo_nomes_titulo">Nhãn biểu tượng</string>
-    <string name="wo_so_icone_curto">Chỉ biểu tượng</string>
-    <string name="wo_com_nome_curto">Có tên</string>
     <string name="co_titulo">Xem tiếp</string>
     <string name="co_mostrar">Đang hiện</string>
     <string name="co_esconder">Đang ẩn</string>
     <string name="tec_cfg_det">Nhấn, giữ, nhấn hai lần và ba lần trên mỗi nút</string>
-    <string name="bb_titulo">Bố cục màn hình chính</string>
-    <string name="bb_cruz">Chữ thập</string>
-    <string name="bb_barra">Thanh dưới cùng</string>
     <string name="wo_ultimos">Dùng gần đây trước</string>
     <string name="wo_aleatorio">Thứ tự bất kỳ (đổi mỗi ngày)</string>
 </resources>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Barra única (StripHome / StripLayer), 24/11/2026 -->
 <resources>
-    <string name="bb_faixa">شريط واحد</string>
     <string name="strip_desc_watch">أفلام ومسلسلات وتلفاز</string>
     <string name="strip_desc_listen">موسيقى وراديو وبودكاست</string>
     <string name="strip_desc_play">ألعاب وألعاب سحابية</string>

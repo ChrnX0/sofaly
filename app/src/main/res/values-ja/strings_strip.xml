@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Barra única (StripHome / StripLayer), 24/11/2026 -->
 <resources>
-    <string name="bb_faixa">シングルバー</string>
     <string name="strip_desc_watch">映画、シリーズ、テレビ</string>
     <string name="strip_desc_listen">音楽、ラジオ、ポッドキャスト</string>
     <string name="strip_desc_play">ゲームとクラウドゲーム</string>

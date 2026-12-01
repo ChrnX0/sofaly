@@ -339,8 +339,66 @@ private fun MainActivity.montarGaveta(pilula: View) {
     // O foco saiu da gaveta (para a asa, para os cards): ela sobe e a ilha volta a ser só hora e evento.
     raiz.viewTreeObserver.addOnGlobalFocusChangeListener { _, novo ->
         if (novo != null && novo !== pilula && !naGaveta(novo)) fecharGaveta()
+        else if (novo != null && naGaveta(novo)) recolherChips(gaveta, novo)
     }
     atualizarFocoDaIlha()
+}
+
+/** Guarda como o chip era antes de virar só ícone, para voltar ao que era (textos, folgas e medida mínima). */
+private class ChipGuardado(
+    val textos: List<Pair<TextView, Int>>, val padIni: Int, val padFim: Int, val minLarg: Int,
+    val ultimo: View?, val margemFim: Int,
+)
+private val chipsGuardados = java.util.WeakHashMap<View, ChipGuardado>()
+
+private fun textosDe(v: View, saida: MutableList<TextView> = ArrayList()): List<TextView> {
+    if (v is TextView) saida += v
+    if (v is ViewGroup) for (i in 0 until v.childCount) textosDe(v.getChildAt(i), saida)
+    return saida
+}
+
+/**
+ * Ilha híbrida (Paulo, 01/12/2026: "a ilha e a faixa se integram"; sem dica de teclas): na gaveta só o chip em foco mostra
+ * o texto inteiro; os outros ficam só com o ícone, e quem olha vê o que há ali sem ler uma linha de ajuda. [foco] é a view
+ * com o foco (um chip ou algo dentro dele). Fechando a gaveta, tudo volta ao que era ([restaurarChips]).
+ */
+internal fun recolherChips(g: ViewGroup, foco: View) {
+    val chips = chipsVivos(g)
+    val doFoco = chips.firstOrNull { c -> generateSequence(foco) { it.parent as? View }.any { it === c } }
+    for (c in chips) {
+        if (c === doFoco) restaurarChip(c) else recolherChip(c)
+    }
+}
+
+internal fun restaurarChips(g: ViewGroup) {
+    for (i in 0 until g.childCount) restaurarArvore(g.getChildAt(i))
+}
+
+private fun restaurarArvore(v: View) {
+    restaurarChip(v)
+    if (v is ViewGroup) for (i in 0 until v.childCount) restaurarArvore(v.getChildAt(i))
+}
+
+private fun recolherChip(c: View) {
+    if (c in chipsGuardados) return
+    val ctx = c.context
+    val textos = textosDe(c).map { it to it.visibility }
+    val ultimo = (c as? ViewGroup)?.let { g -> (0 until g.childCount).map { g.getChildAt(it) }.lastOrNull { it.visibility != View.GONE } }
+    chipsGuardados[c] = ChipGuardado(textos, c.paddingStart, c.paddingEnd, c.minimumWidth, ultimo,
+        (ultimo?.layoutParams as? ViewGroup.MarginLayoutParams)?.marginEnd ?: 0)
+    for ((t, _) in textos) t.visibility = View.GONE
+    // Só o ícone: folga igual dos dois lados e sem a folga do fim, como as pílulas das asas (compactarSoIcone).
+    c.setPaddingRelative(Estilo.dp(ctx, 10), 0, Estilo.dp(ctx, 10), 0)
+    c.minimumWidth = Estilo.dp(ctx, 40)
+    if (ultimo != null) (ultimo.layoutParams as? ViewGroup.MarginLayoutParams)?.let { it.marginEnd = 0; ultimo.layoutParams = it }
+}
+
+private fun restaurarChip(c: View) {
+    val g = chipsGuardados.remove(c) ?: return
+    for ((t, vis) in g.textos) t.visibility = vis
+    c.setPaddingRelative(g.padIni, c.paddingTop, g.padFim, c.paddingBottom)
+    c.minimumWidth = g.minLarg
+    g.ultimo?.let { u -> (u.layoutParams as? ViewGroup.MarginLayoutParams)?.let { it.marginEnd = g.margemFim; u.layoutParams = it } }
 }
 
 private fun limitarTextos(g: ViewGroup, max: Int) {
@@ -404,6 +462,7 @@ internal fun MainActivity.fecharGaveta() {
     val g = ilhaGaveta ?: return
     if (gavetaFechada(g)) return
     g.descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
+    restaurarChips(g)
     g.animate().cancel()
     if (semAnimacoes()) g.visibility = View.GONE
     else g.animate().alpha(0f).translationY(-dp(8).toFloat()).setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST)

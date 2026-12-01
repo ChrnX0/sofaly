@@ -16,18 +16,10 @@
     <string name="wo_descer">Move down</string>
     <string name="wo_renomear_app">Rename</string>
     <string name="wo_vazio_original">Empty = original name</string>
-    <string name="wo_so_icone">Show only the icon</string>
-    <string name="wo_com_nome">Show the name</string>
-    <string name="wo_nomes_titulo">Icon labels</string>
-    <string name="wo_so_icone_curto">Icon only</string>
-    <string name="wo_com_nome_curto">With name</string>
     <string name="co_titulo">Continue</string>
     <string name="co_mostrar">Shown</string>
     <string name="co_esconder">Hidden</string>
     <string name="tec_cfg_det">Press, hold, double and triple press on each button</string>
-    <string name="bb_titulo">Home layout</string>
-    <string name="bb_cruz">Cross</string>
-    <string name="bb_barra">Bottom bar</string>
     <string name="wo_ultimos">Last used first</string>
     <string name="wo_aleatorio">Random (changes every day)</string>
 </resources>

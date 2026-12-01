@@ -16,18 +16,10 @@
     <string name="wo_descer">Sposta giù</string>
     <string name="wo_renomear_app">Rinomina</string>
     <string name="wo_vazio_original">Vuoto = nome originale</string>
-    <string name="wo_so_icone">Mostra solo l\'icona</string>
-    <string name="wo_com_nome">Mostra il nome</string>
-    <string name="wo_nomes_titulo">Etichette delle icone</string>
-    <string name="wo_so_icone_curto">Solo icona</string>
-    <string name="wo_com_nome_curto">Con nome</string>
     <string name="co_titulo">Continua</string>
     <string name="co_mostrar">Visibile</string>
     <string name="co_esconder">Nascosto</string>
     <string name="tec_cfg_det">Tocco, tieni premuto, doppio e triplo su ogni tasto</string>
-    <string name="bb_titulo">Disposizione della home</string>
-    <string name="bb_cruz">Croce</string>
-    <string name="bb_barra">Barra in basso</string>
     <string name="wo_ultimos">Usati di recente prima</string>
     <string name="wo_aleatorio">Casuale (cambia ogni giorno)</string>
 </resources>

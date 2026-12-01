@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Barra única (StripHome / StripLayer), 24/11/2026 -->
 <resources>
-    <string name="bb_faixa">Barra única</string>
     <string name="strip_desc_watch">Películas, series y TV</string>
     <string name="strip_desc_listen">Música, radio y pódcasts</string>
     <string name="strip_desc_play">Juegos y juegos en la nube</string>

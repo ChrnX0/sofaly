@@ -16,18 +16,10 @@
     <string name="wo_descer">नीचे</string>
     <string name="wo_renomear_app">नाम बदलें</string>
     <string name="wo_vazio_original">खाली = मूल नाम</string>
-    <string name="wo_so_icone">सिर्फ़ आइकन दिखाएँ</string>
-    <string name="wo_com_nome">नाम दिखाएँ</string>
-    <string name="wo_nomes_titulo">आइकन के नाम</string>
-    <string name="wo_so_icone_curto">सिर्फ़ आइकन</string>
-    <string name="wo_com_nome_curto">नाम के साथ</string>
     <string name="co_titulo">जारी रखें</string>
     <string name="co_mostrar">दिखता है</string>
     <string name="co_esconder">छिपा है</string>
     <string name="tec_cfg_det">हर बटन पर दबाना, दबाए रखना, दो और तीन बार</string>
-    <string name="bb_titulo">होम स्क्रीन का रूप</string>
-    <string name="bb_cruz">क्रॉस</string>
-    <string name="bb_barra">नीचे की पट्टी</string>
     <string name="wo_ultimos">हाल में इस्तेमाल किए पहले</string>
     <string name="wo_aleatorio">कोई भी क्रम (हर दिन बदलता है)</string>
 </resources>

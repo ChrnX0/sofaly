@@ -16,18 +16,10 @@
     <string name="wo_descer">Omlaag</string>
     <string name="wo_renomear_app">Hernoemen</string>
     <string name="wo_vazio_original">Leeg = oorspronkelijke naam</string>
-    <string name="wo_so_icone">Alleen het pictogram tonen</string>
-    <string name="wo_com_nome">De naam tonen</string>
-    <string name="wo_nomes_titulo">Labels van pictogrammen</string>
-    <string name="wo_so_icone_curto">Alleen pictogram</string>
-    <string name="wo_com_nome_curto">Met naam</string>
     <string name="co_titulo">Verder kijken</string>
     <string name="co_mostrar">Getoond</string>
     <string name="co_esconder">Verborgen</string>
     <string name="tec_cfg_det">Drukken, ingedrukt houden, dubbel en driemaal drukken op elke knop</string>
-    <string name="bb_titulo">Indeling van het startscherm</string>
-    <string name="bb_cruz">Kruis</string>
-    <string name="bb_barra">Balk onderaan</string>
     <string name="wo_ultimos">Laatst gebruikt eerst</string>
     <string name="wo_aleatorio">Willekeurig (wisselt elke dag)</string>
 </resources>
