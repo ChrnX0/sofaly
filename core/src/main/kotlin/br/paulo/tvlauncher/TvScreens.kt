@@ -44,7 +44,9 @@ object TvScreens {
     const val ADGUARD_PAUSE_RECEIVER = "AdGuardPauseReceiver"
     /** A Retrospectiva da semana (o alarme de domingo à noite monta o resumo). */
     const val RETROSPECTIVE_RECEIVER = "RetrospectivaReceiver"
-    val RECEIVERS = listOf(SHUTDOWN_RECEIVER, LISTEN_COMMAND_RECEIVER, ADGUARD_PAUSE_RECEIVER, RETROSPECTIVE_RECEIVER)
+    /** Gatilhos de mídia: o player (processo ":player") avisa que um filme começou ou pausou (Gatilhos.avisarDoPlayer). */
+    const val TRIGGER_RECEIVER = "GatilhoReceiver"
+    val RECEIVERS = listOf(SHUTDOWN_RECEIVER, LISTEN_COMMAND_RECEIVER, ADGUARD_PAUSE_RECEIVER, RETROSPECTIVE_RECEIVER, TRIGGER_RECEIVER)
 
     /** Serviços do manifesto, pelo mesmo nome de classe. O ouvinte de notificações (TvNotifications.component). */
     const val NOTIFICATION_LISTENER = "OuvinteNotificacoes"

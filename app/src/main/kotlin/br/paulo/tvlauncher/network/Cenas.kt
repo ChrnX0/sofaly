@@ -29,11 +29,10 @@ object Cenas {
     private const val PREFS = "cenas"
     private const val CHAVE = "lista"
     const val MAX_CENAS = 20
-    private val NOME = Regex("^[\\p{L}\\p{M}\\p{N} _-]{1,40}$")   // p{M}: sinais de vogal do hindi (degrau 3)
 
     class Cena(val nome: String, val acoes: String, val hash: String)
 
-    fun nomeValido(n: String): Boolean = NOME.matches(n.trim())
+    fun nomeValido(n: String): Boolean = SceneNames.valid(n)   // a regra mora no :core (G, 01/12/2026)
 
     /** 32 caracteres hexadecimais (128 bits). */
     fun gerarToken(aleatorio: SecureRandom = SecureRandom()): String =

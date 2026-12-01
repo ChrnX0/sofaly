@@ -41,6 +41,11 @@ object CoreHooks {
         // Ligar uma chave dos Extras pela TV (Extras.alternar, no :core): o efeito de cada uma mora no app.
         br.paulo.tvlauncher.settings.Extras.onToggled = { app, c -> br.paulo.tvlauncher.settings.ExtrasTv.efeitos(app, c) }
         br.paulo.tvlauncher.Gatilhos.aoLembretesCasa = { br.paulo.tvlauncher.home.HomeCardsTv.avisarLembretes(it) }
+        // Gatilhos (no :system): a cena de cada evento e o "ligou hoje" do Cuidar de longe moram no app.
+        br.paulo.tvlauncher.Gatilhos.runScene = { c, nome, origem -> br.paulo.tvlauncher.network.Cenas.rodar(c, nome, origem) }
+        br.paulo.tvlauncher.Gatilhos.onTvOn = { br.paulo.tvlauncher.CuidarDeLongeTv.tvLigou(it) }
+        // Desempenho (no :system) publica no Observador (ObserverTv.publish: caixa-preta e a batida da Sofy).
+        br.paulo.tvlauncher.observer.ObserverStore.onPublish = { sinal, valor -> br.paulo.tvlauncher.observer.ObserverTv.publish(sinal, valor) }
         TvOwner.owner = object : TvOwner.Owner {
             override fun isOwner(ctx: Context) = PrivilegioDO.somosDonos(ctx)
             override fun pinnedVpn(ctx: Context) = PrivilegioDO.vpnFixada(ctx)
