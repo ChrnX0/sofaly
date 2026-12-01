@@ -46,7 +46,7 @@ object SofyGuard {
 
     /**
      * Os recados da tecla presa (43) e do PIN errado (47) vão à Ilha: são sugestão, não "só observou". Com OBSERVED (até
-     * 25/11/2026) a SofyPolicy mandava os dois só ao Diário e o ObserverTv.notes ainda os escondia (tipo nunca "ativo"):
+     * 25/11/2026) a SofyPolicy mandava os dois só ao Diário e o ObserverStore.notes ainda os escondia (tipo nunca "ativo"):
      * o aviso prometido nunca aparecia (teste da noite na Sala: tecla segurada 9,5 s, recado nenhum).
      */
     fun keyStuckNote(keyName: String, at: Long): ObserverCore.Note =

@@ -11,7 +11,7 @@ import java.util.Calendar
 import org.json.JSONObject
 
 /**
- * A ponte Android da Sofy (20/11/2026): pega os recados do Observador ([ObserverTv.notes]) que ainda não foram vistos,
+ * A ponte Android da Sofy (20/11/2026): pega os recados do Observador ([ObserverStore.notes]) que ainda não foram vistos,
  * passa cada um pela regra ([SofyPolicy.decide]) e entrega o que é para agora: a pílula com a Sofy desenhada
  * ([SofyDrawable], movimento da expressão) e a voz ([SofyVoice]). Guarda o teto de falas e os tipos calados.
  *
@@ -28,7 +28,7 @@ object SofyTv {
         val app = ctx.applicationContext
         val now = now(app)
         runCatching { phone(app, now) }.onFailure { Log.w(TAG, "celular: $it") }   // antes da TV marcar o recado como visto
-        val notes = runCatching { ObserverTv.notes(app) }.getOrDefault(emptyList()).filter { it.canAppear(now.at) }
+        val notes = runCatching { ObserverStore.notes(app) }.getOrDefault(emptyList()).filter { it.canAppear(now.at) }
         for (n in notes.reversed()) {   // do mais velho para o mais novo
             val d = SofyPolicy.decide(n, now)
             if (d.place != SofyPolicy.Place.OVERLAY) continue
@@ -39,7 +39,7 @@ object SofyTv {
             if (r != TvNotice.Result.SHOWN) { Log.i(TAG, "${n.typeKey}: não mostrou ($r)"); continue }
             SofyVoice.say(app, d.voice, listOf(title, text).filter { it.isNotBlank() }.joinToString(". "), face)
             if (SofyPolicy.countsForBudget(n, d)) registrarFala(app, now.at)
-            ObserverTv.markSeen(app, n.id)
+            ObserverStore.markSeen(app, n.id)
             Log.i(TAG, "${n.typeKey}: ${d.place} ${d.expression} voz=${d.voice} (${d.why})")
             return   // uma por vez: a próxima espera a próxima olhada (e o teto)
         }
@@ -56,7 +56,7 @@ object SofyTv {
         val p = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val sent = p.getString("phone_sent", "").orEmpty().split(',').filter { it.isNotEmpty() }
         val sentAt = p.getString("phone_at", "").orEmpty().split(',').mapNotNull { it.toLongOrNull() }.filter { now.at - it < DAY_MS }
-        val notes = runCatching { ObserverTv.notes(app) }.getOrDefault(emptyList())
+        val notes = runCatching { ObserverStore.notes(app) }.getOrDefault(emptyList())
         val n = notes.reversed().firstOrNull { it.id !in sent && SofyPolicy.toPhone(it, now, sentAt) } ?: return
         val title = texto(app, n.titleKey, n.args) ?: return
         val text = texto(app, n.textKey, n.args).orEmpty()
@@ -78,7 +78,7 @@ object SofyTv {
         val now = now(app)
         val p = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val on = p.getString("island", "").orEmpty().split(',').filter { it.isNotEmpty() }
-        val notes = runCatching { ObserverTv.notes(app) }.getOrDefault(emptyList())
+        val notes = runCatching { ObserverStore.notes(app) }.getOrDefault(emptyList())
         val n = SofyPolicy.islandNote(notes, now, on.toSet()) ?: return null
         val title = texto(app, n.titleKey, n.args) ?: return null
         if (n.id !in on) {
@@ -93,7 +93,7 @@ object SofyTv {
     fun morningLine(ctx: Context): IslandLine? {
         val app = ctx.applicationContext
         val now = now(app)
-        val notes = runCatching { ObserverTv.notes(app) }.getOrDefault(emptyList())
+        val notes = runCatching { ObserverStore.notes(app) }.getOrDefault(emptyList())
         val l = SofyPolicy.morningNotes(notes, now) { at -> Calendar.getInstance().apply { timeInMillis = at }.let { it.get(Calendar.HOUR_OF_DAY) * 60 + it.get(Calendar.MINUTE) } }
         val titles = l.mapNotNull { n -> texto(app, n.titleKey, n.args)?.let { n.id to it } }
         if (titles.isEmpty()) return null
@@ -102,7 +102,7 @@ object SofyTv {
     }
 
     /** A Ilha mostrou o resumo da manhã: os recados dele não voltam. */
-    fun shown(ctx: Context, line: IslandLine) = line.ids.forEach { ObserverTv.markSeen(ctx.applicationContext, it) }
+    fun shown(ctx: Context, line: IslandLine) = line.ids.forEach { ObserverStore.markSeen(ctx.applicationContext, it) }
 
     /**
      * Uma voz só (24/11/2026, ideia 3): quem pergunta alguma coisa à pessoa fora da Sofy (Sugestões, e o que vier) pede

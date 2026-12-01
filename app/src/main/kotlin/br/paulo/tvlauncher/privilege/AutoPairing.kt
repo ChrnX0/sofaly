@@ -21,6 +21,7 @@ import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.TvScreensaver
 import br.paulo.tvlauncher.input.TecladoCelular
+import br.paulo.tvlauncher.observer.ObserverStore
 import br.paulo.tvlauncher.observer.ObserverTv
 import br.paulo.tvlauncher.observer.SofyBus
 import br.paulo.tvlauncher.observer.SofyBusTv
@@ -226,7 +227,7 @@ object AutoPairing {
         // Deu certo: o recuo zera (a próxima queda começa do intervalo curto de novo).
         if (ok) prefs(a.app).edit().remove("attempts").apply()
         SofyBusTv.emit(a.app, SofyBus.Source.SOFY, if (ok) "access_repaired" else "access_repair_failed", ok = ok, detail = why)
-        ObserverTv.logShadow(a.app, if (ok) "access_repaired" else "access_repair_failed", why)
+        ObserverStore.logShadow(a.app, if (ok) "access_repaired" else "access_repair_failed", why)
     }
 
     // ---------------------------------------------------------------- tela (acessibilidade)

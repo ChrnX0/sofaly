@@ -47,7 +47,7 @@ object ControllerBatteryTv {
         for (r in avisar) {
             warned[r.id] = ControllerBattery.Warned(now, r.level)
             val pct = ControllerBattery.percent(r.level)
-            ObserverTv.enqueueNote(app, ObserverCore.sofyNote(ObserverCore.Kind.REMOTE_BATTERY_LOW, now, ObserverCore.Step.SUGGESTS, listOf(pct.toString())))
+            ObserverStore.enqueueNote(app, ObserverCore.sofyNote(ObserverCore.Kind.REMOTE_BATTERY_LOW, now, ObserverCore.Step.SUGGESTS, listOf(pct.toString())))
             SofyBusTv.emit(app, SofyBus.Source.DEVICE, "battery_low", ok = false, detail = "$pct%")
             runCatching { Diario.anotar(app, "tv", "Sofy: pilha do controle", "$pct% de carga") }
             Log.i(TAG, "pilha no fim: $pct%")

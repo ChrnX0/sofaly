@@ -33,7 +33,7 @@ object SofyHabitsTv {
     @Volatile private var lastSave = 0L
 
     private fun load(ctx: Context): HashMap<String, SofyHabits.Person> = people ?: SofyHabits.fromJson(
-        ObserverTv.learning(ctx).getString("habits", null)?.let { runCatching { JSONObject(it) }.getOrNull() }).also { people = it }
+        ObserverStore.learning(ctx).getString("habits", null)?.let { runCatching { JSONObject(it) }.getOrNull() }).also { people = it }
 
     private fun profileKey(ctx: Context) = runCatching { Perfil.chaveDados(ctx) }.getOrDefault("")
 
@@ -65,7 +65,7 @@ object SofyHabitsTv {
 
     @Synchronized fun save(ctx: Context) {
         val all = people ?: return
-        ObserverTv.learning(ctx).edit().putString("habits", SofyHabits.toJson(all).toString()).apply()
+        ObserverStore.learning(ctx).edit().putString("habits", SofyHabits.toJson(all).toString()).apply()
     }
 
     fun json(ctx: Context): JSONObject = SofyHabits.toJson(load(ctx.applicationContext))
@@ -74,7 +74,7 @@ object SofyHabitsTv {
     fun peopleCount(ctx: Context): Int = runCatching { load(ctx.applicationContext).size }.getOrDefault(0)
     @Synchronized fun forget(ctx: Context) {
         people = HashMap(); lastSave = 0L
-        ObserverTv.learning(ctx.applicationContext).edit().remove("habits").apply()
+        ObserverStore.learning(ctx.applicationContext).edit().remove("habits").apply()
     }
 
     // ---------------------------------------------------------------- o que as Sugestões perguntam
@@ -141,14 +141,14 @@ object SofyHabitsTv {
         val fichas = AppProfileTv.opensByProfile(ctx)
         val launchable = AppProfileTv.launchable(ctx)
         val recent = opens(ctx, now - 30 * 60_000L, now).filter { (launchable == null || it.second in launchable) && it.second != ctx.packageName }
-            .map { ObserverTv.hours(it.first).second to it.second }.distinct()
+            .map { ObserverStore.hours(it.first).second to it.second }.distinct()
         val other = SofyHabits.whoIsWatching(fichas, active, recent) ?: return null
         return contas.firstOrNull { PerfilDados.chaveDoPerfil(it, false) == other }
     }
 
     /** Ideia 19: o app de costume desta hora para quem está na TV (marca na HOME; a ordem não muda). */
     fun usualNow(ctx: Context, now: Long): String? =
-        AppProfileTv.opensByProfile(ctx)[profileKey(ctx)]?.let { SofyHabits.usual(it, ObserverTv.hours(now).second) }
+        AppProfileTv.opensByProfile(ctx)[profileKey(ctx)]?.let { SofyHabits.usual(it, ObserverStore.hours(now).second) }
 
     /** Aberturas de app (ACTIVITY_RESUMED) entre [from] e [to]: instante e pacote. Sem a permissão de uso, vazio. */
     private fun opens(ctx: Context, from: Long, to: Long): List<Pair<Long, String>> = try {

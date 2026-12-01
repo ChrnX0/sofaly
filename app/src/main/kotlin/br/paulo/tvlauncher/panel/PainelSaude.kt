@@ -113,7 +113,7 @@ object PainelSaude {
         // Disco previsto (Sofy, ideia 45): a Ilha e o barramento também ficam sabendo, não só o celular.
         runCatching {
             br.paulo.tvlauncher.observer.SofyBusTv.emit(app, br.paulo.tvlauncher.observer.SofyBus.Source.SOFY, "disk_filling", ok = false, detail = "$dias dias")
-            br.paulo.tvlauncher.observer.ObserverTv.enqueueNote(app, br.paulo.tvlauncher.observer.ObserverCore.sofyNote(
+            br.paulo.tvlauncher.observer.ObserverStore.enqueueNote(app, br.paulo.tvlauncher.observer.ObserverCore.sofyNote(
                 br.paulo.tvlauncher.observer.ObserverCore.Kind.DISK_FILLING, System.currentTimeMillis(),
                 br.paulo.tvlauncher.observer.ObserverCore.Step.SUGGESTS, listOf(dias.toString())))
         }

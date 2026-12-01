@@ -19,7 +19,7 @@ object SofyShareTv {
     private val sent = HashMap<String, Long>()
     private val received = ArrayList<Long>()
 
-    private fun prefs(ctx: Context) = ctx.getSharedPreferences(ObserverTv.PREFS, Context.MODE_PRIVATE)
+    private fun prefs(ctx: Context) = ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE)
 
     /** Uma vez por dia (pelo autoexame), só com "TVs da família" ligado e outra TV da conta online. */
     fun daily(ctx: Context, now: Long) {
@@ -39,7 +39,7 @@ object SofyShareTv {
         var ok = 0
         for (tv in others) if (EntreTvs.chamar(app, tv.host, "/sofy/licoes", body).codigo == 200) ok++
         SofyBusTv.emit(app, SofyBus.Source.SOFY, "lessons_sent", ok = ok > 0, detail = "${lessons.size} lições, $ok de ${others.size} TVs")
-        ObserverTv.logShadow(app, "lessons_sent", "${lessons.size} lições para ${others.size} TVs da casa ($ok receberam)")
+        ObserverStore.logShadow(app, "lessons_sent", "${lessons.size} lições para ${others.size} TVs da casa ($ok receberam)")
     }
 
     /** A outra TV pergunta se este pacote saiu daqui. */
@@ -84,9 +84,9 @@ object SofyShareTv {
         for (l in news) {
             told.put(SofyShare.key(l), now)
             val nome = runCatching { pm.getApplicationLabel(pm.getApplicationInfo(l.pkg, 0)).toString() }.getOrDefault(l.pkg)
-            ObserverTv.logShadow(app, "lesson_from_tv", "$tv: ${l.pkg} v${l.ver} ${l.kind}")
+            ObserverStore.logShadow(app, "lesson_from_tv", "$tv: ${l.pkg} v${l.ver} ${l.kind}")
             val kind = if (l.kind == "crashy") ObserverCore.Kind.OTHER_TV_CRASHY else ObserverCore.Kind.OTHER_TV_SLOWER
-            ObserverTv.enqueueNote(app, ObserverCore.sofyNote(kind, now, ObserverCore.Step.OBSERVED, listOf(nome, tv)))
+            ObserverStore.enqueueNote(app, ObserverCore.sofyNote(kind, now, ObserverCore.Step.OBSERVED, listOf(nome, tv)))
         }
         pr.edit().putString("share_told", told.toString()).apply()
     }

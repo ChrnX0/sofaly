@@ -20,7 +20,7 @@ object SofyHouseTv {
     const val KEY_WATTS = "energy_watts"
     const val KEY_CENTS_KWH = "energy_cents_kwh"
 
-    private fun prefs(ctx: Context) = ctx.getSharedPreferences(ObserverTv.PREFS, Context.MODE_PRIVATE)
+    private fun prefs(ctx: Context) = ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE)
 
     /** Já contou isto há menos de [gap]? Senão, marca agora e deixa contar. */
     private fun once(ctx: Context, key: String, gap: Long, now: Long): Boolean {
@@ -35,16 +35,16 @@ object SofyHouseTv {
         val front = runCatching { AppProfileTv.frontPackage(ctx) }.getOrNull() ?: return
         if (front !in SofyJudge.CLOUD_GAMES) return
         val lat = snap[ObserverCore.Signal.LATENCY_MS]?.value
-        val normal = ObserverTv.normalOf(ctx, ObserverCore.Signal.LATENCY_MS)?.toLong()
+        val normal = ObserverStore.normalOf(ctx, ObserverCore.Signal.LATENCY_MS)?.toLong()
         if (!SofyHouse.gameLag(lat, normal) || !once(ctx, "house_game_lag_at", GAME_GAP_MS, now)) return
         val app = ctx.applicationContext
         SofyBusTv.emit(app, SofyBus.Source.NETWORK, "game_lag", ok = false, detail = "$lat ms (normal $normal ms)")
-        ObserverTv.logShadow(app, "game_lag", "jogo na nuvem com a internet a $lat ms (normal da casa: $normal ms)")
+        ObserverStore.logShadow(app, "game_lag", "jogo na nuvem com a internet a $lat ms (normal da casa: $normal ms)")
         // Modo jogo ligado = avisos esperam: fica só a nota na Ilha para depois.
         if (!Extras.ligado(app, Extras.Chave.MODO_JOGO)) runCatching {
             TvNotice.quick(app, app.getString(R.string.observer_game_lag_title), app.getString(R.string.observer_game_lag_text, lat.toString()), 8)
         }
-        ObserverTv.enqueueNote(app, ObserverCore.sofyNote(ObserverCore.Kind.GAME_LAG, now, ObserverCore.Step.SUGGESTS, listOf(lat.toString())))
+        ObserverStore.enqueueNote(app, ObserverCore.sofyNote(ObserverCore.Kind.GAME_LAG, now, ObserverCore.Step.SUGGESTS, listOf(lat.toString())))
     }
 
     /** 27, 29 e 31: uma vez por dia (pelo autoexame da Sofy). Cada um fala no máximo uma vez por semana (o Wi-Fi, a cada 2). */
@@ -55,14 +55,14 @@ object SofyHouseTv {
         runCatching { wifi(app, events, now) }.onFailure { Log.w(TAG, "wifi: $it") }
         val wake = SofyHouse.wakeFailures(events, now)
         if (wake >= SofyHouse.WAKE_FAILS && once(app, "house_wake_told_at", TELL_GAP_MS, now)) {
-            ObserverTv.logShadow(app, "tv_wake_failing", "a LG não respondeu ao despertador em $wake manhãs da semana")
+            ObserverStore.logShadow(app, "tv_wake_failing", "a LG não respondeu ao despertador em $wake manhãs da semana")
             runCatching { Diario.anotar(app, "tv", "Sofy: a TV não ligou com o despertador", "$wake manhãs nesta semana. Conferir o HDMI-CEC (SimpLink) na LG.") }
-            ObserverTv.enqueueNote(app, ObserverCore.sofyNote(ObserverCore.Kind.TV_WAKE_FAILING, now, ObserverCore.Step.SUGGESTS, listOf(wake.toString())))
+            ObserverStore.enqueueNote(app, ObserverCore.sofyNote(ObserverCore.Kind.TV_WAKE_FAILING, now, ObserverCore.Step.SUGGESTS, listOf(wake.toString())))
         }
         SofyHouse.homeHubFailures(events, now)?.let { n ->
             if (!once(app, "house_ha_told_at", TELL_GAP_MS, now)) return@let
-            ObserverTv.logShadow(app, "home_hub_failing", "$n comandos ao Home Assistant falharam em 24 h")
-            ObserverTv.enqueueNote(app, ObserverCore.sofyNote(ObserverCore.Kind.HOME_HUB_FAILING, now, ObserverCore.Step.SUGGESTS, listOf(n.toString())))
+            ObserverStore.logShadow(app, "home_hub_failing", "$n comandos ao Home Assistant falharam em 24 h")
+            ObserverStore.enqueueNote(app, ObserverCore.sofyNote(ObserverCore.Kind.HOME_HUB_FAILING, now, ObserverCore.Step.SUGGESTS, listOf(n.toString())))
         }
     }
 
@@ -71,7 +71,7 @@ object SofyHouseTv {
      * o Android sabe) vão ao Diário e a Ilha avisa. Só leitura: ela nunca muda o roteador.
      */
     private fun wifi(app: Context, events: List<SofyBus.Event>, now: Long) {
-        val dbm = ObserverTv.blackBox.snapshot()[ObserverCore.Signal.WIFI_DBM]?.value
+        val dbm = ObserverStore.blackBox.snapshot()[ObserverCore.Signal.WIFI_DBM]?.value
         val weakNow = dbm != null && dbm in -126L..-76L
         val drops = SofyHouse.wifiNeedsHelp(events, if (weakNow) SofyHouse.WIFI_WEAK else 0, now) ?: return
         if (now - prefs(app).getLong("house_wifi_told_at", 0L) < SofyHouse.WIFI_GAP_MS) return
@@ -81,10 +81,10 @@ object SofyHouseTv {
         val todas = (dicas.ifEmpty { android }).take(4)
         if (todas.isEmpty()) return   // nada concreto a sugerir: não fala por falar
         prefs(app).edit().putLong("house_wifi_told_at", now).apply()
-        ObserverTv.logShadow(app, "wifi_advice", "$drops quedas na semana; ${todas.size} dicas")
+        ObserverStore.logShadow(app, "wifi_advice", "$drops quedas na semana; ${todas.size} dicas")
         runCatching { Diario.anotar(app, "tv", "Sofy: o Wi-Fi pode melhorar", todas.joinToString("\n")) }
         SofyBusTv.emit(app, SofyBus.Source.NETWORK, "wifi_advice", ok = false, detail = "$drops quedas")
-        ObserverTv.enqueueNote(app, ObserverCore.sofyNote(ObserverCore.Kind.WIFI_ADVICE, now, ObserverCore.Step.SUGGESTS, listOf(drops.toString())))
+        ObserverStore.enqueueNote(app, ObserverCore.sofyNote(ObserverCore.Kind.WIFI_ADVICE, now, ObserverCore.Step.SUGGESTS, listOf(drops.toString())))
     }
 
     /** Sem UniFi: as dicas que o próprio Android permite (sinal, banda, velocidade do link). */
@@ -103,6 +103,6 @@ object SofyHouseTv {
         val usual = runCatching { SofyHabitsTv.usualNow(app, System.currentTimeMillis()) }.getOrNull()
         val n = usual?.let { runCatching { AppProfileTv.prepareFor(app, it) }.getOrDefault(0) } ?: 0
         SofyBusTv.emit(app, SofyBus.Source.HOUSE, "arrived", detail = if (usual != null) "preparou o de costume ($n apps soltos)" else "")
-        if (usual != null) ObserverTv.logShadow(app, "arrived", "alguém chegou: deixei $usual pronto ($n apps soltos)")
+        if (usual != null) ObserverStore.logShadow(app, "arrived", "alguém chegou: deixei $usual pronto ($n apps soltos)")
     }
 }
