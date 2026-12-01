@@ -91,10 +91,10 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
         private val ALFA_COLUNA get() = HomeCruz.ALFA_COLUNA
 
         // Cartão "Tocando agora" (canto de cima à direita, acima da linha das prateleiras: termina antes de y = 200).
-        const val CARTAO_X = 500f
+        const val CARTAO_X = 556f      // 02/12: a pílula da hora da ilha (centro, até ~546 dp) cobria o rótulo do cartão em Jogos; o cartão sai dela e perde largura de texto, a borda direita é a mesma
         const val CARTAO_Y = 30f
         const val CARTAO_CAPA = 120
-        const val CARTAO_TEXTO = 296     // largura do texto à esquerda da capa
+        const val CARTAO_TEXTO = 240     // largura do texto à esquerda da capa
         const val FONTE_CARTAO_TITULO = 21f
         const val FONTE_CARTAO = 18f
         const val FONTE_TITULO = 32f     // nome da tela ("Rádio"); era 26 e perdia para o rótulo laranja (crítica 19/11/2026)

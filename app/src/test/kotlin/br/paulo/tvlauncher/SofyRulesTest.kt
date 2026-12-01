@@ -163,4 +163,12 @@ class SofyRulesSecondTest {
         assertTrue(p.contains("- Curto\n") && !p.contains("Curto [cut]"))
         assertTrue(SofyRules.SYSTEM.contains("[cut]"))
     }
+
+    /** #845: a IA leu a hora da ilha ("01 : 34") como contagem regressiva no despertador. A hora vai no pedido. */
+    @Test fun horaDaIlhaVaiNoPedido() {
+        val p = SofyRules.prompt("despertador", listOf("01 : 34", "Próximo alarme", "--:--", "Nenhum alarme ligado"), emptyList(), "01:34")
+        assertTrue(p.contains("Clock now: 01:34\n"))
+        assertTrue(SofyRules.SYSTEM.contains("Clock now"))
+        assertTrue(!SofyRules.prompt("despertador", listOf("x"), emptyList()).contains("Clock now"))
+    }
 }

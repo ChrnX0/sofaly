@@ -24,3 +24,14 @@ test('wrangler.toml da raiz não declara rota nem domínio; o de server/api decl
   assert.match(readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8'),
     /^routes = \[\{ pattern = "api\.sofaly\.tv", custom_domain = true \}\]$/m);
 });
+
+// O wrangler deploy de cada merge troca as variáveis do painel pelas de [vars]. DISABLED e UPDATES_HOLD são mudadas no
+// painel na hora do aperto (desligar a API, segurar uma versão ruim): declaradas aqui, voltariam sozinhas no merge seguinte.
+test('DISABLED e UPDATES_HOLD ficam no painel: fora de [vars] e com keep_vars', () => {
+  for (const caminho of ['../wrangler.toml', '../../../wrangler.toml']) {
+    const texto = readFileSync(new URL(caminho, import.meta.url), 'utf8');
+    assert.match(texto, /^keep_vars = true$/m, caminho);
+    const vars = texto.split(/^\[vars\]$/m)[1].split(/^\[/m)[0];
+    assert.doesNotMatch(vars, /^\s*(DISABLED|UPDATES_HOLD)\s*=/m, caminho);
+  }
+});

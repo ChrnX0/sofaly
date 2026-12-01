@@ -54,6 +54,13 @@ object PlayPolicy {
          * pelo Device Owner (HomeVpn) e, adiante, o motor de rede próprio. Na versão da Play, nada de VPN.
          */
         HOME_VPN,
+        /**
+         * TV ao vivo oficial (01/12/2026, Paulo: "o caminho mais seguro"): catálogo curado de canais abertos que a própria
+         * emissora publica ([br.paulo.tvlauncher.player.CanalOficiais]). Na versão da Play fica DESLIGADO por enquanto:
+         * a Play já remove players de TV ao vivo por denúncia de terceiros, e só vale arriscar o catálogo lá depois de
+         * a lista ter termos conferidos canal a canal e de o Paulo decidir. Fora da Play (APK do site) liga normal.
+         */
+        OFFICIAL_CATALOG,
     }
 
     /** O poder existe nesta versão? Fora da Play, todos. */

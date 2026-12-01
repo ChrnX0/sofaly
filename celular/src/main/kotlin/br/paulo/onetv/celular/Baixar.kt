@@ -121,11 +121,16 @@ OneTvBaixar.fim(id,true);}catch(e){OneTvBaixar.fim(id,false);}})()"""
         "HTMLAnchorElement.prototype.click=function(){if(this.download)window.__oneTvNome=this.download;return c.apply(this,arguments);};})()"
 
     /** Recebe o blob em pedaços. Só a página da TV fica no WebView ([PainelActivity] manda o resto ao navegador). */
-    class Ponte(private val ctx: Context) {
+    /**
+     * [permitida] diz se a página aberta agora pode gravar: o WebView expõe a ponte a TODA página que carrega, e a TV
+     * também abre em http (primeira configuração), onde qualquer aparelho da rede pode se passar pelo IP dela.
+     */
+    class Ponte(private val ctx: Context, private val permitida: () -> Boolean = { true }) {
         private val abertos = HashMap<Int, Triple<Uri, OutputStream, String>>()
         private var proximo = 1
 
         @JavascriptInterface @Synchronized fun inicio(nome: String?, mime: String?): Int {
+            if (!permitida()) return -1
             val n = nomeSeguro(nome)
             val d = try { abrir(ctx, n, mime) } catch (_: Exception) { null } ?: run { aviso(ctx, false, n); return -1 }
             val id = proximo++

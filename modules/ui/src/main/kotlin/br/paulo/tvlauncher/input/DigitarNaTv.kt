@@ -3,7 +3,6 @@ package br.paulo.tvlauncher.input
 import br.paulo.tvlauncher.TvAccessibility
 import android.os.Bundle
 import android.view.accessibility.AccessibilityNodeInfo
-import br.paulo.tvlauncher.AutorizaShizukuService
 
 /**
  * Ideia 56: escreve [texto] no campo em foco pela acessibilidade (AutorizaShizukuService). Regras em TextoNaTv.

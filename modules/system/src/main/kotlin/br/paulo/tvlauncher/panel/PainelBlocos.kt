@@ -1,6 +1,5 @@
 package br.paulo.tvlauncher.panel
 
-import br.paulo.tvlauncher.PainelBlocosActivity
 
 /**
  * Ideia 42 (14/11/2026): os blocos (tiles) do painel rápido escolhidos por você, na ordem que você quiser. Objeto puro,
