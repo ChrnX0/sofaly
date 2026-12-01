@@ -19,12 +19,6 @@
     <string name="cruz_objeto">사물</string>
     <string name="cruz_simbolo">기호</string>
     <string name="cruz_duotom">투톤</string>
-    <string name="cruz_barra">상단 바</string>
-    <string name="cruz_barra_det">프로필, 검색, 음성, 날씨, 시계</string>
-    <string name="cruz_barra_recua">물러남</string>
-    <string name="cruz_barra_leve">가볍게</string>
-    <string name="cruz_barra_relogio">큰 시계</string>
-    <string name="cruz_barra_capsulas">캡슐</string>
     <string name="cruz_arte">선택한 항목의 이미지</string>
     <string name="cruz_arte_det">항목 뒤, 오른쪽</string>
     <string name="cruz_ligada">켜짐</string>
@@ -37,7 +31,6 @@
     <string name="cruz_soltar">고정 해제</string>
     <string name="cruz_tocando">재생 중: %1$s</string>
     <string name="cruz_precisa_internet">인터넷이 필요합니다</string>
-    <string name="cruz_barra_vidro">유리</string>
     <string name="cruz_ambiente">앰비언트 모드</string>
     <string name="cruz_ambiente_det">2분간 조작이 없으면 아트와 큰 시계만 남습니다</string>
     <string name="cruz_paralaxe">움직이는 아트</string>
@@ -80,7 +73,6 @@
     <string name="cruz_pendrive">USB 드라이브: %1$s</string>
     <string name="casa_fora_titulo">Home Assistant가 응답하지 않습니다</string>
     <string name="casa_fora_texto">서버가 켜져 있는지 확인하세요. TV가 몇 초마다 자동으로 다시 시도합니다.</string>
-    <string name="cruz_barra_ilha">아일랜드</string>
     <string name="cruz_canto_no_ar">방송 중</string>
     <string name="cruz_canto_gravando">녹화 중</string>
     <string name="cruz_canto_tocando">재생 중</string>

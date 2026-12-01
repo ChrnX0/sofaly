@@ -56,19 +56,11 @@ object Moldura {
         if (a.javaClass.simpleName == "ConfigLauncherActivity" && (ScreenStyle.panel(a) || ScreenStyle.guided(a))) return
         val conteudo = a.findViewById<ViewGroup>(android.R.id.content) as? FrameLayout ?: return
         if (conteudo.childCount == 0 || conteudo.findViewWithTag<android.view.View>(MARCA) != null) return
-        if (BottomBar.strip(a) && ScreenStyle.drawer(a)) gaveta(a, conteudo)
-        if (BottomBar.strip(a)) cabecalho(a, conteudo)
-        if (BottomBar.strip(a)) {
-            // Barra única: a pílula da hora no alto, no centro, como na barra (coerência das telas, 24/11/2026).
-            conteudo.addView(pilula(a), FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Estilo.dp(a, PILULA_ALTURA),
-                Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply { topMargin = Estilo.dp(a, TOPO) })
-            return
-        }
-        conteudo.addView(relogio(a), FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Estilo.dp(a, ALTURA),
-            Gravity.TOP or Gravity.END).apply {
-            topMargin = Estilo.dp(a, TOPO)
-            marginEnd = Estilo.dp(a, Estilo.MARGEM_LATERAL)
-        })
+        if (ScreenStyle.drawer(a)) gaveta(a, conteudo)
+        cabecalho(a, conteudo)
+        // Barra única: a pílula da hora no alto, no centro, como na barra (coerência das telas, 24/11/2026).
+        conteudo.addView(pilula(a), FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Estilo.dp(a, PILULA_ALTURA),
+            Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply { topMargin = Estilo.dp(a, TOPO) })
     }
 
     /**

@@ -19,12 +19,6 @@
     <string name="cruz_objeto">Objekt</string>
     <string name="cruz_simbolo">Symbol</string>
     <string name="cruz_duotom">Duoton</string>
-    <string name="cruz_barra">Översta listen</string>
-    <string name="cruz_barra_det">Profil, sök, röst, väder och klocka</string>
-    <string name="cruz_barra_recua">Stegar bakåt</string>
-    <string name="cruz_barra_leve">Lätt</string>
-    <string name="cruz_barra_relogio">Stor klocka</string>
-    <string name="cruz_barra_capsulas">Kapslar</string>
     <string name="cruz_arte">Bild för objektet i fokus</string>
     <string name="cruz_arte_det">Bakom objekten, till höger</string>
     <string name="cruz_ligada">På</string>
@@ -37,7 +31,6 @@
     <string name="cruz_soltar">Lossa från toppen</string>
     <string name="cruz_tocando">Spelas: %1$s</string>
     <string name="cruz_precisa_internet">Kräver internet</string>
-    <string name="cruz_barra_vidro">Glas</string>
     <string name="cruz_ambiente">Omgivningsläge</string>
     <string name="cruz_ambiente_det">Efter 2 min utan aktivitet stannar bara bilden och en stor klocka</string>
     <string name="cruz_paralaxe">Rörlig bild</string>
@@ -80,7 +73,6 @@
     <string name="cruz_pendrive">USB-minne: %1$s</string>
     <string name="casa_fora_titulo">Home Assistant är offline</string>
     <string name="casa_fora_texto">Kontrollera att dess server är på. Tv:n försöker igen av sig själv med några sekunders mellanrum.</string>
-    <string name="cruz_barra_ilha">Ö</string>
     <string name="cruz_canto_no_ar">Sänds nu</string>
     <string name="cruz_canto_gravando">Spelar in</string>
     <string name="cruz_canto_tocando">Spelas</string>

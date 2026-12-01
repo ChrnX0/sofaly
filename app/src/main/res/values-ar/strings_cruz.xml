@@ -19,12 +19,6 @@
     <string name="cruz_objeto">شيء</string>
     <string name="cruz_simbolo">رمز</string>
     <string name="cruz_duotom">لونان</string>
-    <string name="cruz_barra">الشريط العلوي</string>
-    <string name="cruz_barra_det">الملف والبحث والصوت والطقس والساعة</string>
-    <string name="cruz_barra_recua">يتراجع</string>
-    <string name="cruz_barra_leve">خفيف</string>
-    <string name="cruz_barra_relogio">ساعة كبيرة</string>
-    <string name="cruz_barra_capsulas">كبسولات</string>
     <string name="cruz_arte">صورة العنصر المحدد</string>
     <string name="cruz_arte_det">خلف العناصر، على اليمين</string>
     <string name="cruz_ligada">تشغيل</string>
@@ -37,7 +31,6 @@
     <string name="cruz_soltar">إلغاء التثبيت</string>
     <string name="cruz_tocando">قيد التشغيل: %1$s</string>
     <string name="cruz_precisa_internet">يحتاج إلى الإنترنت</string>
-    <string name="cruz_barra_vidro">زجاج</string>
     <string name="cruz_ambiente">الوضع المحيطي</string>
     <string name="cruz_ambiente_det">بعد دقيقتين دون حركة يبقى الفن والساعة الكبيرة فقط</string>
     <string name="cruz_paralaxe">حركة الصورة</string>
@@ -80,7 +73,6 @@
     <string name="cruz_pendrive">ذاكرة USB: %1$s</string>
     <string name="casa_fora_titulo">Home Assistant لا يستجيب</string>
     <string name="casa_fora_texto">تأكد من أن الخادم الخاص به يعمل. يعيد التلفاز المحاولة تلقائيًا كل بضع ثوانٍ.</string>
-    <string name="cruz_barra_ilha">جزيرة</string>
     <string name="cruz_canto_no_ar">على الهواء</string>
     <string name="cruz_canto_gravando">يسجّل</string>
     <string name="cruz_canto_tocando">يُشغَّل</string>

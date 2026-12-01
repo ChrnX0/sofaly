@@ -70,10 +70,6 @@ class TelasTest {
     private val telas: List<Pair<String, Class<out Activity>>> = listOf(
         "boas-vindas" to BoasVindasActivity::class.java,
         "home" to MainActivity::class.java,
-        "home-leve" to MainActivity::class.java,     // cruz com a barra Leve (sem cápsulas) e ícones Duotom
-        "home-relogio" to MainActivity::class.java,  // cruz com a barra Relógio grande e ícones Símbolo
-        "home-vidro" to MainActivity::class.java,    // cruz com a barra de Vidro (padrão por algumas horas na onda 3)
-        "home-recua" to MainActivity::class.java,    // cruz com a barra Recua ("home" usa a Ilha, padrão desde 18/11/2026)
         "configuracoes" to ConfigLauncherActivity::class.java,
         // Configurações iguais ao painel (20/11/2026): abas com o índice "Nesta página" e as pílulas "Conversa com".
         "configuracoes-remoto" to ConfigLauncherActivity::class.java,
@@ -207,19 +203,7 @@ class TelasTest {
             br.paulo.tvlauncher.home.SplashOverlay.setEnabled(app, false)
             br.paulo.tvlauncher.settings.AltoContraste.definir(app, nome.endsWith("-ac"))
             // "home" é a cruz (a única tela inicial; a antiga, em fileira/grade, saiu em 21/11/2026).
-            br.paulo.tvlauncher.home.LayoutHome.definirBarraCruz(app, when (nome) {
-                "home-leve" -> br.paulo.tvlauncher.home.LayoutHome.BarraCruz.LEVE
-                "home-relogio" -> br.paulo.tvlauncher.home.LayoutHome.BarraCruz.RELOGIO
-                "home-vidro" -> br.paulo.tvlauncher.home.LayoutHome.BarraCruz.VIDRO
-                "home-recua" -> br.paulo.tvlauncher.home.LayoutHome.BarraCruz.RECUA
-                else -> br.paulo.tvlauncher.home.LayoutHome.BarraCruz.ILHA
-            })
-            br.paulo.tvlauncher.home.LayoutHome.definirIconesCruz(app, when (nome) {
-                "home-leve" -> br.paulo.tvlauncher.home.IconeCruz.Estilo.DUOTOM
-                "home-relogio" -> br.paulo.tvlauncher.home.IconeCruz.Estilo.SIMBOLO
-                "home-vidro" -> br.paulo.tvlauncher.home.IconeCruz.Estilo.OBJETO
-                else -> br.paulo.tvlauncher.home.IconeCruz.Estilo.LINHA   // o padrão desde 18/11/2026
-            })
+            br.paulo.tvlauncher.home.LayoutHome.definirIconesCruz(app, br.paulo.tvlauncher.home.IconeCruz.Estilo.LINHA)   // o padrão desde 18/11/2026
             // A Previsão busca o tempo numa thread: com rede, às vezes chega antes da foto (outro desenho, outra letra
             // menor) e às vezes não. Sem rede (proxy que recusa) e sem a resposta guardada na memória, a tela é sempre a mesma: a medida não depende da sorte.
             val semRede = nome in TELAS_SEM_REDE || cls == MainActivity::class.java

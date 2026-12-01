@@ -63,7 +63,6 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
     companion object {
         /** O [Item.abrir] de quem só informa ("nenhuma recente ainda"). */
         val NADA: () -> Unit = {}
-        private const val NEUTRO = Estilo.GRAFITE_QUADRO   // grafite quente: o quadro da capa sem foto
         // Geometria da HomeCruz (dp numa tela de 960 x 540): o mesmo lugar da linha, da coluna e das prateleiras.
         private val LINHA get() = HomeCruz.LINHA
         private val COLUNA get() = HomeCruz.COLUNA

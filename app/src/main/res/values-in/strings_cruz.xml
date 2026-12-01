@@ -19,12 +19,6 @@
     <string name="cruz_objeto">Objek</string>
     <string name="cruz_simbolo">Simbol</string>
     <string name="cruz_duotom">Dua warna</string>
-    <string name="cruz_barra">Bilah atas</string>
-    <string name="cruz_barra_det">Profil, cari, suara, cuaca, dan jam</string>
-    <string name="cruz_barra_recua">Mundur</string>
-    <string name="cruz_barra_leve">Ringan</string>
-    <string name="cruz_barra_relogio">Jam besar</string>
-    <string name="cruz_barra_capsulas">Kapsul</string>
     <string name="cruz_arte">Gambar item yang dipilih</string>
     <string name="cruz_arte_det">Di belakang item, di kanan</string>
     <string name="cruz_ligada">Aktif</string>
@@ -37,7 +31,6 @@
     <string name="cruz_soltar">Lepas sematan</string>
     <string name="cruz_tocando">Diputar: %1$s</string>
     <string name="cruz_precisa_internet">Perlu internet</string>
-    <string name="cruz_barra_vidro">Kaca</string>
     <string name="cruz_ambiente">Mode ambien</string>
     <string name="cruz_ambiente_det">Setelah diam 2 menit, hanya gambar dan jam besar yang tersisa</string>
     <string name="cruz_paralaxe">Gambar bergerak</string>
@@ -80,7 +73,6 @@
     <string name="cruz_pendrive">Flashdisk: %1$s</string>
     <string name="casa_fora_titulo">Home Assistant tidak merespons</string>
     <string name="casa_fora_texto">Pastikan servernya menyala. TV mencoba lagi sendiri setiap beberapa detik.</string>
-    <string name="cruz_barra_ilha">Pulau</string>
     <string name="cruz_canto_no_ar">Sedang tayang</string>
     <string name="cruz_canto_gravando">Merekam</string>
     <string name="cruz_canto_tocando">Diputar</string>

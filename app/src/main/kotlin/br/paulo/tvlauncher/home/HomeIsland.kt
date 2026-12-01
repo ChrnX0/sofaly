@@ -879,7 +879,7 @@ private fun MainActivity.refazerIlhaDepois(pilula: View) {
 
 /** Ao acordar a TV (Ilha): a barra fica aberta por 4 s, para quem chega ver tudo, e recolhe se o foco está na cruz. */
 internal fun MainActivity.abrirIlhaAoAcordar() {
-    if (barraCruz != LayoutHome.BarraCruz.ILHA || ilhaPilula == null || !homeNaFrente) return
+    if (ilhaPilula == null || !homeNaFrente) return
     // Barra única: a pílula do canto já mostra o evento, a hora e o status; abrir a barra de cima punha as duas uma sobre a
     // outra ao acordar (Sala, 29/11/2026). A leitura nova das fontes segue valendo.
     if (ilhaNoCanto()) { filaApps.execute { runCatching { lerFontesIlha() }; ui.post { atualizarIlha() } }; return }

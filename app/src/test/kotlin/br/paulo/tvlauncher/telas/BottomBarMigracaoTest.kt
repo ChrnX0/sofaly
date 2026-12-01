@@ -20,11 +20,14 @@ class BottomBarMigracaoTest {
         for (antigo in listOf(0, 1, 3, 9)) {
             Extras.definirNumero(ctx, BottomBar.KEY, antigo)
             BottomBar.migrarParaBarraUnica(ctx)
-            assertEquals("jeito $antigo", BottomBar.Mode.STRIP, BottomBar.mode(ctx))
+            assertEquals("jeito $antigo", BottomBar.BARRA_UNICA, Extras.numero(ctx, BottomBar.KEY, -1))
         }
         BottomBar.migrarParaBarraUnica(ctx)   // já na barra única: nada muda
-        assertEquals(BottomBar.Mode.STRIP, BottomBar.mode(ctx))
+        assertEquals(BottomBar.BARRA_UNICA, Extras.numero(ctx, BottomBar.KEY, -1))
     }
 
-    @Test fun semPrefEhBarraUnica() { assertEquals(BottomBar.Mode.STRIP, BottomBar.mode(ctx)) }
+    @Test fun semPrefNadaMuda() {
+        BottomBar.migrarParaBarraUnica(ctx)
+        assertEquals(BottomBar.BARRA_UNICA, Extras.numero(ctx, BottomBar.KEY, BottomBar.BARRA_UNICA))
+    }
 }

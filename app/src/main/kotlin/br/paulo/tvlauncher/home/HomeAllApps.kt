@@ -403,7 +403,7 @@ internal fun MainActivity.menuAppCruz(pacote: String) {
     // Bloco 4 do clone (26/11/2026): Abrir e Atalhos no topo; nas Fileiras e na barra, Reordenar com ◀ ▶ (como no dele)
     val (primeiras, ultimas) = opcoesDoCard(pacote)
     opcoes.addAll(0, primeiras)
-    if (!todosAbertos && BottomBar.strip(this)) opcoes += Opcao(getString(R.string.rw_reordenar)) { reordenarNoMundo(pacote) }
+    if (!todosAbertos) opcoes += Opcao(getString(R.string.rw_reordenar)) { reordenarNoMundo(pacote) }
     else opcoes += opcoesDeOrdem(pacote)   // Subir/Descer quando o mundo está "Do meu jeito" (WorldOptions)
     opcoes += Opcao(getString(R.string.cruz_mover)) { moverAppCruz(pacote) }
     opcoes += Opcao(getString(R.string.wp_trocar_icone)) { trocarIconeCruz(pacote) }

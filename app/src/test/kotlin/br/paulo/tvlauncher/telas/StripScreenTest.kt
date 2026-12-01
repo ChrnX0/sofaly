@@ -7,7 +7,6 @@ import android.view.View
 import androidx.test.platform.app.InstrumentationRegistry
 import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.home.BottomBar
-import br.paulo.tvlauncher.home.LayoutHome
 import br.paulo.tvlauncher.home.SplashOverlay
 import br.paulo.tvlauncher.home.StripHome
 import org.junit.Assert.assertEquals
@@ -47,8 +46,6 @@ class StripScreenTest {
         saida.mkdirs()
         val app = RuntimeEnvironment.getApplication()
         SplashOverlay.setEnabled(app, false)
-        LayoutHome.definirBarraCruz(app, LayoutHome.BarraCruz.ILHA)
-        assertEquals("barra única é o jeito de fábrica (28/11/2026)", BottomBar.Mode.STRIP, BottomBar.mode(app))
         System.setProperty("https.proxyHost", "127.0.0.1"); System.setProperty("https.proxyPort", "9")
         val a = Robolectric.buildActivity(MainActivity::class.java).setup().get()
         fun esperar() = repeat(6) { Thread.sleep(100); ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS) }

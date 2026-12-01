@@ -19,12 +19,6 @@
     <string name="cruz_objeto">Objekt</string>
     <string name="cruz_simbolo">Symbol</string>
     <string name="cruz_duotom">Duotone</string>
-    <string name="cruz_barra">Øvre linje</string>
-    <string name="cruz_barra_det">Profil, søk, tale, vær og klokke</string>
-    <string name="cruz_barra_recua">Trinn tilbake</string>
-    <string name="cruz_barra_leve">Lys</string>
-    <string name="cruz_barra_relogio">Stor klokke</string>
-    <string name="cruz_barra_capsulas">Kapsler</string>
     <string name="cruz_arte">Kunst for elementet i fokus</string>
     <string name="cruz_arte_det">Bak elementene, til høyre</string>
     <string name="cruz_ligada">På</string>
@@ -37,7 +31,6 @@
     <string name="cruz_soltar">Løsne fra toppen</string>
     <string name="cruz_tocando">Spiller: %1$s</string>
     <string name="cruz_precisa_internet">Krever internett</string>
-    <string name="cruz_barra_vidro">Glass</string>
     <string name="cruz_ambiente">Omgivelsesmodus</string>
     <string name="cruz_ambiente_det">Uvirksom i 2 min, bare kunsten og en stor klokke blir igjen</string>
     <string name="cruz_paralaxe">Bevegelig kunst</string>
@@ -80,7 +73,6 @@
     <string name="cruz_pendrive">USB-stasjon: %1$s</string>
     <string name="casa_fora_titulo">Home Assistant er frakoblet</string>
     <string name="casa_fora_texto">Sjekk at serveren er på. TV-en prøver igjen av seg selv med noen sekunders mellomrom.</string>
-    <string name="cruz_barra_ilha">Øy</string>
     <string name="cruz_canto_no_ar">På lufta</string>
     <string name="cruz_canto_gravando">Tar opp</string>
     <string name="cruz_canto_tocando">Spiller</string>

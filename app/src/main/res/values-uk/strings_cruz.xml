@@ -19,12 +19,6 @@
     <string name="cruz_objeto">Об\'єкт</string>
     <string name="cruz_simbolo">Символ</string>
     <string name="cruz_duotom">Двоколірний</string>
-    <string name="cruz_barra">Верхня панель</string>
-    <string name="cruz_barra_det">Профіль, пошук, голос, погода й годинник</string>
-    <string name="cruz_barra_recua">Відступ</string>
-    <string name="cruz_barra_leve">Легка</string>
-    <string name="cruz_barra_relogio">Великий годинник</string>
-    <string name="cruz_barra_capsulas">Капсули</string>
     <string name="cruz_arte">Зображення елемента у фокусі</string>
     <string name="cruz_arte_det">За елементами, праворуч</string>
     <string name="cruz_ligada">Увімк.</string>
@@ -37,7 +31,6 @@
     <string name="cruz_soltar">Відкріпити згори</string>
     <string name="cruz_tocando">Відтворюється: %1$s</string>
     <string name="cruz_precisa_internet">Потрібен інтернет</string>
-    <string name="cruz_barra_vidro">Скло</string>
     <string name="cruz_ambiente">Фоновий режим</string>
     <string name="cruz_ambiente_det">Після 2 хв простою лишаються тільки зображення й великий годинник</string>
     <string name="cruz_paralaxe">Рухоме зображення</string>
@@ -80,7 +73,6 @@
     <string name="cruz_pendrive">USB-накопичувач: %1$s</string>
     <string name="casa_fora_titulo">Home Assistant недоступний</string>
     <string name="casa_fora_texto">Перевірте, чи ввімкнено його сервер. Телевізор сам пробує знову кожні кілька секунд.</string>
-    <string name="cruz_barra_ilha">Острів</string>
     <string name="cruz_canto_no_ar">В ефірі</string>
     <string name="cruz_canto_gravando">Запис</string>
     <string name="cruz_canto_tocando">Відтворюється</string>

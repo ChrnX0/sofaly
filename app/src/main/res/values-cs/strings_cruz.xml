@@ -19,12 +19,6 @@
     <string name="cruz_objeto">Předmět</string>
     <string name="cruz_simbolo">Symbol</string>
     <string name="cruz_duotom">Dvoubarevný</string>
-    <string name="cruz_barra">Horní lišta</string>
-    <string name="cruz_barra_det">Profil, hledání, hlas, počasí a hodiny</string>
-    <string name="cruz_barra_recua">Ustupující</string>
-    <string name="cruz_barra_leve">Lehká</string>
-    <string name="cruz_barra_relogio">Velké hodiny</string>
-    <string name="cruz_barra_capsulas">Kapsle</string>
     <string name="cruz_arte">Obrázek položky ve fokusu</string>
     <string name="cruz_arte_det">Za položkami, vpravo</string>
     <string name="cruz_ligada">Zapnuto</string>
@@ -37,7 +31,6 @@
     <string name="cruz_soltar">Odepnout shora</string>
     <string name="cruz_tocando">Přehrává se: %1$s</string>
     <string name="cruz_precisa_internet">Vyžaduje internet</string>
-    <string name="cruz_barra_vidro">Sklo</string>
     <string name="cruz_ambiente">Ambientní režim</string>
     <string name="cruz_ambiente_det">Po 2 min nečinnosti zůstane jen obrázek a velké hodiny</string>
     <string name="cruz_paralaxe">Pohyblivý obrázek</string>
@@ -80,7 +73,6 @@
     <string name="cruz_pendrive">USB disk: %1$s</string>
     <string name="casa_fora_titulo">Home Assistant je offline</string>
     <string name="casa_fora_texto">Zkontrolujte, že je jeho server zapnutý. Televizor to sám zkouší znovu každých pár sekund.</string>
-    <string name="cruz_barra_ilha">Ostrov</string>
     <string name="cruz_canto_no_ar">Ve vysílání</string>
     <string name="cruz_canto_gravando">Nahrává se</string>
     <string name="cruz_canto_tocando">Přehrává se</string>
