@@ -75,11 +75,16 @@ class IlhaCompactaTelaTest {
         }
         assertTrue("o grupo do evento muda e não pede medida", corpo("fun MainActivity.mostrarGrupoDoEvento()").any { "refazerIlhaDepois(" in it })
         assertTrue("o foco da faixa muda a ilha e não pede medida", corpo("private fun MainActivity.montarAsas(").any { "refazerIlhaDepois(" in it })
-        assertTrue("o detalhe que não cabe na ilha some em vez de ir para o balão", corpo("private fun MainActivity.montarAsas(").any { "detalheNoBalao(" in it })
-        assertTrue("o balão fica com a cópia parada do timer", corpo("private fun MainActivity.detalheNoBalao(").any { "balaoSegueOFoco(" in it })
-        assertTrue("com a HOME pausada o laço do balão segue girando", corpo("private fun MainActivity.balaoSegueOFoco(").any { "!homeNaFrente" in it && "return" in it })
+        // Ilha selecionável (Paulo, 01/12/2026): os itens vivos moram na gaveta da ilha, não na asa, e o balão saiu.
+        assertTrue("os itens vivos não saem da asa", corpo("private fun MainActivity.montarAsas(").any { "montarGaveta(" in it })
+        val gaveta = corpo("private fun MainActivity.montarGaveta(")
+        assertTrue("tocando agora e avisos não vão para a gaveta", gaveta.any { "capsulaTocando" in it && "avisos" in it })
+        assertTrue("fechada, a gaveta deixa os chips pegarem foco", gaveta.any { "FOCUS_BLOCK_DESCENDANTS" in it })
+        assertTrue("a gaveta não fica no centro", gaveta.any { "CENTER_HORIZONTAL" in it && "FrameLayout.LayoutParams" in it })
+        assertTrue("a ilha pega foco sem item vivo", corpo("internal fun MainActivity.atualizarFocoDaIlha(").any { "tem && " in it })
+        assertTrue("o balão do foco voltou", l.none { "detalheNoBalao" in it || "balaoSegueOFoco" in it })
         val main = CodeSource.file("MainActivity.kt").readText()
-        assertTrue("ao voltar à HOME o laço do balão não é religado", "religarBalao()" in main)
+        assertTrue("▲ da cruz não abre a gaveta antes de focar o chip", "focarBotaoDaIlha(b)" in main)
         assertTrue("as asas não compactam os ícones", corpo("private fun MainActivity.asasSoIcones(").any { "compactarSoIcone(" in it })
     }
 }

@@ -5,6 +5,8 @@ import br.paulo.tvlauncher.home.CruzLogica.Categoria
 import br.paulo.tvlauncher.home.CruzLogica.Tecla
 import br.paulo.tvlauncher.home.StripHome
 import br.paulo.tvlauncher.home.StripBackground.Choice
+import br.paulo.tvlauncher.home.StripBackground.SceneHold
+import br.paulo.tvlauncher.weather.WeatherScene
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -106,6 +108,18 @@ class StripHomeTest {
             assertEquals("noite (mesmo com chuva): Noite", Choice.NOITE, foto(61, true, meiaNoite))
             assertEquals("clima com mais de 3 h: Vale", Choice.VALE, foto(61, true, meioDia, em = meioDia - B.CLIMA_VALE_MS - 1))
             assertEquals("clima de 3 h ainda vale", Choice.SERRA, foto(61, true, meioDia, em = meioDia - B.CLIMA_VALE_MS))
+            assertEquals("sem clima, de noite: o sol decide (Noite)", Choice.NOITE, foto(-1, false, meiaNoite))
+            assertEquals("clima velho, de noite: Noite", Choice.NOITE, foto(0, false, meiaNoite, em = meiaNoite - B.CLIMA_VALE_MS - 1))
+            // A cena do processo (revisão do #825): uma espera só para HOME, descanso, vidro e painel.
+            val h = SceneHold()
+            assertEquals("sem dado de dia: fica sem cena (a foto que estava)", WeatherScene.UNKNOWN, h.offer(-1, false, meioDia, 0.0, 0.0, true, 0L))
+            assertEquals("chuva: sai do sem cena na hora", WeatherScene.OVERCAST_DAY, h.offer(61, true, meioDia, 0.0, 0.0, true, 1_000L))
+            assertEquals("céu limpo logo depois: segura a cena 15 min", WeatherScene.OVERCAST_DAY, h.offer(0, false, meioDia, 0.0, 0.0, true, 60_000L))
+            assertEquals("sem dado: fica a última", WeatherScene.OVERCAST_DAY, h.offer(-1, false, meioDia, 0.0, 0.0, true, WeatherScene.SEGURA_MS + 2_000L))
+            assertEquals("15 min depois troca", WeatherScene.CLEAR_DAY, h.offer(0, false, meioDia, 0.0, 0.0, true, WeatherScene.SEGURA_MS + 2_000L))
+            val n = SceneHold()
+            assertEquals("sem dado à noite: Noite", WeatherScene.NIGHT, n.offer(-1, false, meiaNoite, 0.0, 0.0, true, 0L))
+            assertEquals("amanheceu sem dado: depois da espera, Vale (a Noite não fica o dia todo)", WeatherScene.CLEAR_DAY, n.offer(-1, false, meioDia, 0.0, 0.0, true, WeatherScene.SEGURA_MS))
         } finally { java.util.TimeZone.setDefault(antes) }
     }
 
