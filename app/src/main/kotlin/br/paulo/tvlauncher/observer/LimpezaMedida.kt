@@ -25,7 +25,7 @@ import br.paulo.tvlauncher.privilege.Debloat
 object LimpezaMedida {
     private const val TAG = "TvLauncher.Limpeza"
     private const val ANTES = "limpeza_antes"
-    private const val FRASE = "limpeza_frase"
+    private const val FRASE = MedidasTv.FRASE_LIMPEZA
     private const val QUATORZE_DIAS = 14L * 24 * 3600 * 1000
 
     fun antes(ctx: Context): AntesDepois.Medida? = AntesDepois.ler(MedidasTv.lerTexto(ctx, ANTES))
