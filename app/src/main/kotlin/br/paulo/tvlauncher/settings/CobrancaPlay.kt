@@ -23,16 +23,14 @@ import com.android.billingclient.api.QueryPurchasesParams
  * com os planos-base que o Paulo escolher (mensal/anual). Preço NÃO mora no código: vem da Play, já na moeda do país.
  *
  * O plano vale pela compra que a Play devolve ([atualizar], a cada abertura e ao voltar da compra) e fica guardado nas
- * prefs "cobranca" para a TV sem internet não cair para o Básico. Sem resposta da Play por [VALIDADE_MS], volta ao
- * Básico. Toda compra nova é RECONHECIDA (acknowledge) na hora: sem isso a Play devolve o dinheiro em 3 dias.
+ * prefs "cobranca" para a TV sem internet não cair para o Básico. Sem resposta da Play por [Planos.VALIDADE_MS], volta
+ * ao Básico. Toda compra nova é RECONHECIDA (acknowledge) na hora: sem isso a Play devolve o dinheiro em 3 dias.
+ * Ler o plano guardado é do [Planos.planoGuardado] (no :system, sem a biblioteca da Play); aqui só se grava.
  */
 object CobrancaPlay {
     private const val TAG = "TvLauncher.Cobranca"
     const val PRODUTO_PRO = "sofaly_pro"
     const val PRODUTO_ULTRA = "sofaly_ultra"
-    private const val PREFS = "cobranca"
-    /** Quanto tempo o plano guardado vale sem conseguir falar com a Play (TV sem internet, Play fora do ar). */
-    const val VALIDADE_MS = 14L * 24 * 3600 * 1000
 
     // ---------------------------------------------------------------- lógica pura (CobrancaPlayTest)
 
@@ -43,20 +41,11 @@ object CobrancaPlay {
         else -> Planos.Plano.BASICO
     }
 
-    /** O plano guardado ainda vale? [conferidoMs] = última vez que a Play respondeu. */
-    fun guardadoValido(conferidoMs: Long, agoraMs: Long): Boolean = conferidoMs > 0 && agoraMs - conferidoMs in 0..VALIDADE_MS
-
     // ---------------------------------------------------------------- estado
 
-    fun planoGuardado(ctx: Context): Planos.Plano {
-        val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        if (!guardadoValido(p.getLong("conferido", 0), System.currentTimeMillis())) return Planos.Plano.BASICO
-        return runCatching { Planos.Plano.valueOf(p.getString("plano", "BASICO")!!) }.getOrDefault(Planos.Plano.BASICO)
-    }
-
     private fun guardar(ctx: Context, plano: Planos.Plano) {
-        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-            .putString("plano", plano.name).putLong("conferido", System.currentTimeMillis()).apply()
+        ctx.getSharedPreferences(Planos.PREFS_COBRANCA, Context.MODE_PRIVATE).edit()
+            .putString(Planos.CHAVE_PLANO, plano.name).putLong(Planos.CHAVE_CONFERIDO, System.currentTimeMillis()).apply()
         Log.i(TAG, "plano: $plano")
     }
 
@@ -104,7 +93,7 @@ object CobrancaPlay {
         conectado(app) { c ->
             c.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.SUBS).build()) { r, compras ->
                 if (r.responseCode == BillingClient.BillingResponseCode.OK) tratar(app, compras)
-                fim?.invoke(planoGuardado(app))
+                fim?.invoke(Planos.planoGuardado(app))
             }
             val produtos = listOf(PRODUTO_PRO, PRODUTO_ULTRA).map {
                 QueryProductDetailsParams.Product.newBuilder().setProductId(it).setProductType(BillingClient.ProductType.SUBS).build()

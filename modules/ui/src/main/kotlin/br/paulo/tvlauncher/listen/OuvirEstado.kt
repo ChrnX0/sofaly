@@ -4,7 +4,7 @@ import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
 import android.os.SystemClock
-import br.paulo.tvlauncher.OuvirComandoReceiver
+import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.alarm.TocandoAgora
 import br.paulo.tvlauncher.player.PlayerArmazem
 import java.io.File
@@ -20,7 +20,7 @@ import org.json.JSONObject
  * app); quem lê confere se o processo que gravou ainda está vivo (o arquivo de um ":player" que caiu não vale).
  *
  * Os comandos (pausar/continuar/parar) vão no sentido contrário por [comandar]: um broadcast explícito ao
- * [OuvirComandoReceiver], que roda no ":player". Explícito = chega mesmo com o app em segundo plano (protetor de tela).
+ * OuvirComandoReceiver (pelo nome, TvScreens.LISTEN_COMMAND_RECEIVER), que roda no ":player". Explícito = chega mesmo com o app em segundo plano (protetor de tela).
  * Lógica pura (JSON, validade): OuvirEstadoTest.
  */
 object OuvirEstado {
@@ -101,7 +101,7 @@ object OuvirEstado {
     fun comandar(ctx: Context, o: String): Boolean {
         if (o !in COMANDOS) return false
         return runCatching {
-            ctx.sendBroadcast(Intent(ctx, OuvirComandoReceiver::class.java).setAction(ACAO_COMANDO).putExtra(EXTRA_O, o)); true
+            ctx.sendBroadcast(Intent().setClassName(ctx, TvScreens.className(TvScreens.LISTEN_COMMAND_RECEIVER)).setAction(ACAO_COMANDO).putExtra(EXTRA_O, o)); true
         }.getOrDefault(false)
     }
 }

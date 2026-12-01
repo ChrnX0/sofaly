@@ -29,6 +29,8 @@
     // Pedaços longos para textos montados por partes ("… a cada " + n + " min"): troca dentro do texto.
     const PEDACOS = Object.keys(T).filter((k) => k.length >= 18 && k.includes(' ')).sort((a, b) => b.length - a.length);
     const memo = new Map();
+    // Só chaves próprias: um texto como "constructor" ou "toString" acharia a função do Object.prototype.
+    const dono = (k) => Object.prototype.hasOwnProperty.call(T, k) ? T[k] : null;
     // O que este arquivo escreveu não é traduzido de novo: trocar o texto dispara o observador, e um padrão em
     // português ("(.+) de (.+)") casaria com a frase já em espanhol ou francês e a estragaria. Guardar por nó (e não
     // por texto) evita outra armadilha: "Apagar" em espanhol é "Desligar", e em português é "Excluir".
@@ -37,9 +39,9 @@
       const t = bruto.replace(/\s+/g, ' ').trim();
       if (!t || !/[A-Za-zÀ-ú]/.test(t)) return null;
       if (memo.has(t)) return memo.get(t);
-      let r = T[t] || null;
+      let r = dono(t);
       // Um texto só muda pela 1ª letra ("o adb está ocupado" no diário, "O adb está ocupado" no erro): mesma chave.
-      if (!r && t[0] !== t[0].toLowerCase()) { const k = T[t[0].toLowerCase() + t.slice(1)]; if (k) r = k[0].toUpperCase() + k.slice(1); }
+      if (!r && t[0] !== t[0].toLowerCase()) { const k = dono(t[0].toLowerCase() + t.slice(1)); if (k) r = k[0].toUpperCase() + k.slice(1); }
       if (!r) for (const [rx, e] of P) { if (rx.test(t)) { r = t.replace(rx, e); break; } }
       if (!r) {
         let s = t;
