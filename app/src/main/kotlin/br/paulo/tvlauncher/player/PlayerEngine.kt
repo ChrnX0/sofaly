@@ -57,6 +57,9 @@ object PlayerEngine {
         configure: ExoPlayer.Builder.() -> Unit = {},
     ): ExoPlayer = ExoPlayer.Builder(ctx, renderers).apply(configure).build().also { p ->
         p.setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(contentType).build(), audioFocus)
+        // Fone caiu = pausa (HeadphonesRules): o player do processo ":player" não depende da tecla do HeadphonesGuard.
+        // O despertador (audioFocus=false) segue tocando: ele PRECISA sair no alto-falante.
+        if (audioFocus) p.setHandleAudioBecomingNoisy(true)
     }
 
     /** .m3u8 = HLS. Sem extensão conhecida, o Media3 descobre sozinho pelo conteúdo (ex.: .ts do Xtream). */
