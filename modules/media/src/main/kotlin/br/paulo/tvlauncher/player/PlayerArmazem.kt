@@ -1,9 +1,6 @@
 package br.paulo.tvlauncher.player
 
 import android.content.Context
-import android.security.keystore.KeyGenParameterSpec
-import android.security.keystore.KeyProperties
-import android.util.Base64
 import android.util.Log
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.PlayPolicy
@@ -11,12 +8,7 @@ import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.family.ControleParental
 import br.paulo.tvlauncher.family.PerfilDados
 import java.io.File
-import java.security.KeyStore
 import java.util.UUID
-import javax.crypto.Cipher
-import javax.crypto.KeyGenerator
-import javax.crypto.SecretKey
-import javax.crypto.spec.GCMParameterSpec
 import org.json.JSONObject
 
 /**
@@ -363,27 +355,12 @@ object PlayerArmazem {
 
     // ---------------------------------------------------------------- cifra (mesma receita do IaArmazem)
 
-    private fun chave(): SecretKey {
-        val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-        (ks.getKey(APELIDO, null) as? SecretKey)?.let { return it }
-        val gerador = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
-        gerador.init(KeyGenParameterSpec.Builder(APELIDO, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
-            .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
-            .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-            .setKeySize(256)
-            .build())
-        return gerador.generateKey()
-    }
-
     fun cifrar(texto: String): Pair<String, String> {
-        val c = Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.ENCRYPT_MODE, chave()) }
-        return Base64.encodeToString(c.doFinal(texto.toByteArray(Charsets.UTF_8)), Base64.NO_WRAP) to
-            Base64.encodeToString(c.iv, Base64.NO_WRAP)
+        val s = br.paulo.tvlauncher.KeystoreAes.cifrar(APELIDO, texto.toByteArray(Charsets.UTF_8))
+        return s.dadosB64 to s.ivB64
     }
 
     fun decifrar(dados: String, iv: String): String {
-        val c = Cipher.getInstance("AES/GCM/NoPadding")
-        c.init(Cipher.DECRYPT_MODE, chave(), GCMParameterSpec(128, Base64.decode(iv, Base64.NO_WRAP)))
-        return String(c.doFinal(Base64.decode(dados, Base64.NO_WRAP)), Charsets.UTF_8)
+        return String(br.paulo.tvlauncher.KeystoreAes.decifrarB64(APELIDO, dados, iv), Charsets.UTF_8)
     }
 }

@@ -2,18 +2,12 @@ package br.paulo.tvlauncher.panel
 
 import android.content.Context
 import android.provider.Settings
-import android.security.keystore.KeyGenParameterSpec
-import android.security.keystore.KeyProperties
 import android.util.Log
 import br.paulo.tvlauncher.Config
+import br.paulo.tvlauncher.KeystoreAes
 import java.io.File
 import java.security.KeyFactory
-import java.security.KeyStore
 import java.security.spec.PKCS8EncodedKeySpec
-import javax.crypto.Cipher
-import javax.crypto.KeyGenerator
-import javax.crypto.SecretKey
-import javax.crypto.spec.GCMParameterSpec
 import javax.net.ssl.SSLContext
 import org.json.JSONObject
 
@@ -241,28 +235,13 @@ object PainelTls {
     }
 
     internal fun cifrar(claro: ByteArray): ByteArray {
-        val c = Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.ENCRYPT_MODE, chaveDoKeystore()) }
-        val iv = c.iv
-        return byteArrayOf(iv.size.toByte()) + iv + c.doFinal(claro)
+        val s = KeystoreAes.cifrar(APELIDO, claro)
+        return byteArrayOf(s.iv.size.toByte()) + s.iv + s.dados
     }
 
     internal fun decifrar(b: ByteArray): ByteArray {
         val n = b[0].toInt()
         require(n in 12..16 && b.size > 1 + n) { "arquivo curto" }
-        val c = Cipher.getInstance("AES/GCM/NoPadding")
-        c.init(Cipher.DECRYPT_MODE, chaveDoKeystore(), GCMParameterSpec(128, b.copyOfRange(1, 1 + n)))
-        return c.doFinal(b, 1 + n, b.size - 1 - n)
-    }
-
-    private fun chaveDoKeystore(): SecretKey {
-        val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-        (ks.getEntry(APELIDO, null) as? KeyStore.SecretKeyEntry)?.let { return it.secretKey }
-        val gerador = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
-        gerador.init(KeyGenParameterSpec.Builder(APELIDO, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
-            .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
-            .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-            .setKeySize(256)
-            .build())
-        return gerador.generateKey()
+        return KeystoreAes.decifrar(APELIDO, b.copyOfRange(1 + n, b.size), b.copyOfRange(1, 1 + n))
     }
 }

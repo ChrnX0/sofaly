@@ -1,13 +1,11 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.KeystoreAes
 import br.paulo.tvlauncher.TvNotice
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
-import android.security.keystore.KeyGenParameterSpec
-import android.security.keystore.KeyProperties
-import android.util.Base64
 import android.util.Log
 import br.paulo.tvlauncher.Gatilhos
 import br.paulo.tvlauncher.resources.R
@@ -20,11 +18,6 @@ import br.paulo.tvlauncher.txt
 import br.paulo.tvlauncher.weather.AvisoRegras
 import java.net.HttpURLConnection
 import java.net.URL
-import java.security.KeyStore
-import javax.crypto.Cipher
-import javax.crypto.KeyGenerator
-import javax.crypto.SecretKey
-import javax.crypto.spec.GCMParameterSpec
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -406,10 +399,9 @@ object CasaHA {
         val e = enderecoValido(endereco) ?: return txt(R.string.casa_err_endereco)
         if (!tokenValido(token)) return txt(R.string.casa_err_token)
         return try {
-            val c = Cipher.getInstance("AES/GCM/NoPadding"); c.init(Cipher.ENCRYPT_MODE, chave())
+            val s = KeystoreAes.cifrar(APELIDO, token.trim().toByteArray())
             prefs(ctx).edit().putString("endereco", e).remove("ha_uuid")   // outra chave pode ser de outro HA
-                .putString("token_cifrado", Base64.encodeToString(c.doFinal(token.trim().toByteArray()), Base64.NO_WRAP))
-                .putString("token_iv", Base64.encodeToString(c.iv, Base64.NO_WRAP)).commit()
+                .putString("token_cifrado", s.dadosB64).putString("token_iv", s.ivB64).commit()
             null
         } catch (ex: Exception) { txt(R.string.casa_err_keystore, ex.javaClass.simpleName) }
     }
@@ -443,10 +435,8 @@ object CasaHA {
 
     /** Cifra [token] com o Keystore DESTA instalação (restaurar backup). Devolve false se o Keystore falhar. */
     internal fun definirToken(ctx: Context, token: String): Boolean = try {
-        val c = Cipher.getInstance("AES/GCM/NoPadding"); c.init(Cipher.ENCRYPT_MODE, chave())
-        prefs(ctx).edit()
-            .putString("token_cifrado", Base64.encodeToString(c.doFinal(token.trim().toByteArray()), Base64.NO_WRAP))
-            .putString("token_iv", Base64.encodeToString(c.iv, Base64.NO_WRAP)).commit()
+        val s = KeystoreAes.cifrar(APELIDO, token.trim().toByteArray())
+        prefs(ctx).edit().putString("token_cifrado", s.dadosB64).putString("token_iv", s.ivB64).commit()
     } catch (ex: Exception) { Log.w(TAG, "Keystore: ${ex.javaClass.simpleName}"); false }
 
     private fun token(ctx: Context): String? {
@@ -454,20 +444,8 @@ object CasaHA {
         val cif = p.getString("token_cifrado", null) ?: return null
         val iv = p.getString("token_iv", null) ?: return null
         return try {
-            val c = Cipher.getInstance("AES/GCM/NoPadding")
-            c.init(Cipher.DECRYPT_MODE, chave(), GCMParameterSpec(128, Base64.decode(iv, Base64.NO_WRAP)))
-            String(c.doFinal(Base64.decode(cif, Base64.NO_WRAP)))
+            String(KeystoreAes.decifrarB64(APELIDO, cif, iv))
         } catch (e: Exception) { Log.w(TAG, "token ilegível: ${e.javaClass.simpleName}"); null }
-    }
-
-    private fun chave(): SecretKey {
-        val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-        (ks.getEntry(APELIDO, null) as? KeyStore.SecretKeyEntry)?.let { return it.secretKey }
-        val g = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
-        g.init(KeyGenParameterSpec.Builder(APELIDO, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
-            .setBlockModes(KeyProperties.BLOCK_MODE_GCM).setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-            .setKeySize(256).build())
-        return g.generateKey()
     }
 
     // ---------------------------------------------------------------- pedidos (fora da thread da tela)
