@@ -36,7 +36,6 @@
     <string name="al_apagar_q">%1$s alarmı silinsin mi?</string>
     <string name="al_salvo">Alarm kaydedildi: %1$s</string>
     <string name="al_resumo">%1$s çalar</string>
-    <string name="al_resumo_desligado">Kapalı: çalmayacak</string>
     <string name="al_op_hora">Saat</string>
     <string name="al_op_minuto">Dakika</string>
 </resources>

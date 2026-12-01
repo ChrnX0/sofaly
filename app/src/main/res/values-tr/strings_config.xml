@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">Önümüzdeki %2$d saatte olasılık %%%1$d’i aşınca her uygulamanın üstünde görünür</string>
     <string name="cl_protetor">Ekran koruyucu</string>
     <string name="cl_protetor_det">Ekran koruyucu başlamadan önceki boşta kalma süresi</string>
-    <string name="cl_widget_faixa">Cam şerit</string>
-    <string name="cl_widget_cartoes">Kartlar</string>
-    <string name="cl_widget_solto">Kutusuz</string>
-    <string name="cl_linha_baixo">Ekran koruyucu widget’ları</string>
     <string name="cl_desligar">Boştayken kapat</string>
     <string name="cl_desligar_det">Oynatılan video kullanım sayılır; 60 sn önce uyarır</string>
     <string name="cl_visita_det">Profili, takvimi ve aşağıda işaretli uygulamaları gizler</string>

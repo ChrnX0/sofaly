@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">Aparece sobre cualquier app cuando la probabilidad pasa de %1$d%% en las próximas %2$d h</string>
     <string name="cl_protetor">Protector de pantalla</string>
     <string name="cl_protetor_det">Tiempo inactiva antes de que empiece el protector</string>
-    <string name="cl_widget_faixa">Franja de vidrio</string>
-    <string name="cl_widget_cartoes">Tarjetas</string>
-    <string name="cl_widget_solto">Sin recuadro</string>
-    <string name="cl_linha_baixo">Widgets del protector</string>
     <string name="cl_desligar">Apagar sin uso</string>
     <string name="cl_desligar_det">Un video reproduciéndose cuenta como uso; avisa 60 s antes</string>
     <string name="cl_visita_det">Oculta el perfil, el calendario y las apps marcadas abajo</string>

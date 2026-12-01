@@ -1,6 +1,5 @@
 package br.paulo.tvlauncher
 
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.panel.PastaGravavel
 import br.paulo.tvlauncher.panel.Pastas
 import br.paulo.tvlauncher.panel.Sftp

@@ -12,7 +12,6 @@
     <string name="pod_de">%1$s من %2$s</string>
     <string name="pod_velocidade">السرعة</string>
     <string name="pod_silencio">تخطي الصمت</string>
-    <string name="pod_silencio_det">يحذف التوقفات في الكلام</string>
     <string name="pod_ligado">مفعّل</string>
     <string name="pod_desligado">متوقف</string>
     <string name="pod_continuar">متابعة</string>
@@ -36,7 +35,6 @@
     <string name="pod_adicionando">جارٍ إضافة البودكاست…</string>
     <string name="pod_adicionado">تمت إضافة البودكاست</string>
     <string name="pod_nao_deu">تعذرت الإضافة: %s</string>
-    <string name="pod_horas">%1$d س %2$s</string>
     <string name="pod_minutos">%d د</string>
     <string name="pod_hoje">اليوم</string>
     <string name="pod_ontem">أمس</string>

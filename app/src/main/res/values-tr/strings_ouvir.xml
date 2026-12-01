@@ -12,7 +12,6 @@
     <string name="pod_de">%1$s / %2$s</string>
     <string name="pod_velocidade">Hız</string>
     <string name="pod_silencio">Sessizlikleri atla</string>
-    <string name="pod_silencio_det">Konuşmadaki duraklamaları keser</string>
     <string name="pod_ligado">açık</string>
     <string name="pod_desligado">kapalı</string>
     <string name="pod_continuar">Devam et</string>
@@ -36,7 +35,6 @@
     <string name="pod_adicionando">Podcast ekleniyor…</string>
     <string name="pod_adicionado">Podcast eklendi</string>
     <string name="pod_nao_deu">Eklenemedi: %s</string>
-    <string name="pod_horas">%1$d sa %2$s</string>
     <string name="pod_minutos">%d dk</string>
     <string name="pod_hoje">bugün</string>
     <string name="pod_ontem">dün</string>

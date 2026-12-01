@@ -188,11 +188,9 @@
     <string name="cal_dia_todo">Celý den</string>
     <string name="cal_sem_titulo">(bez názvu)</string>
     <!-- ProtetorTela.kt -->
-    <string name="pt_chovendo">"  ·  prší"</string>
     <string name="pt_lua">Měsíc</string>
     <string name="pt_sol">Slunce</string>
     <string name="pt_umidade">Vlhkost</string>
-    <string name="pt_chuva">Déšť</string>
     <!-- IconesClima.kt -->
     <string name="cl_chuva">Déšť</string>
     <string name="cl_limpo">Jasno</string>
@@ -242,7 +240,6 @@
     <string name="pv_max_min">max %1$d°   min %2$d°   ·   pocitově %3$d°</string>
     <string name="pv_24h">Příštích 24 hodin</string>
     <string name="pv_agora">Nyní</string>
-    <string name="pv_chance">Pravděpodobnost deště</string>
     <string name="pv_7d">Příštích 9 dní</string>
     <string name="pv_hoje">Dnes</string>
     <string name="pv_mais_quente">Tepleji</string>
@@ -639,30 +636,9 @@
     <string name="rede_plex_sem_servidor">Tento účet Plex nemá žádný server.</string>
     <string name="rede_plex_inacessivel">Server v účtu byl nalezen, ale odsud neodpověděl. Zkontrolujte, že je zapnutý a ve stejné síti.</string>
     <string name="rede_plex_varios">Přidáno serverů Plex: %1$d.</string>
-    <string name="pg_amanha">Zítra</string>
     <string name="pg_recado">Zpráva</string>
-    <string name="pg_app_despertador">Budík</string>
-    <string name="pg_bom_dia">Dobré ráno</string>
-    <string name="pg_boa_tarde">Dobré odpoledne</string>
-    <string name="pg_boa_noite">Dobrý večer</string>
     <string name="pg_agora">teď</string>
-    <string name="pg_ontem">včera</string>
-    <string name="pg_mais_notif">+%1$d oznámení</string>
-    <string name="pg_dia_todo">dnes</string>
-    <string name="pg_hoje_as">dnes v %1$s</string>
-    <string name="pg_amanha_as">zítra v %1$s</string>
     <!-- Widgets de baixo do protetor (15/11/2026, WidgetsProtetor.kt) -->
-    <string name="pw_agora">Nyní</string>
-    <string name="pw_proximas_horas">Další hodiny</string>
-    <string name="pw_hoje">Dnes</string>
-    <string name="pw_chuva_pct">%1$d%% pravděpodobnost deště</string>
-    <string name="pw_umidade_pct">%1$d%% vlhkost</string>
-    <string name="pw_ate_umas">%1$s přibližně do %2$s</string>
-    <string name="pw_chuva_pelas">%1$s, déšť kolem %2$s</string>
-    <string name="pw_chuva_segue">%1$s na další hodiny</string>
-    <string name="pw_amanha_frase">Zítra %1$d°, %2$s</string>
-    <string name="pw_nasce">východ slunce %1$s</string>
-    <string name="pw_poe">západ slunce %1$s</string>
     <!-- Painel rápido (PainelRapidoActivity, 11/11/2026) -->
     <string name="pr_notificacoes">Oznámení</string>
     <string name="pr_sem_notificacoes">Žádná oznámení</string>

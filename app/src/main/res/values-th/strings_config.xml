@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">แสดงทับแอปใดก็ได้เมื่อโอกาสฝนตกเกิน %1$d%% ใน %2$d ชม. ข้างหน้า</string>
     <string name="cl_protetor">โปรแกรมรักษาหน้าจอ</string>
     <string name="cl_protetor_det">เวลาว่างก่อนเริ่มโปรแกรมรักษาหน้าจอ</string>
-    <string name="cl_widget_faixa">แถบกระจก</string>
-    <string name="cl_widget_cartoes">การ์ด</string>
-    <string name="cl_widget_solto">ไม่มีกรอบ</string>
-    <string name="cl_linha_baixo">วิดเจ็ตโปรแกรมรักษาหน้าจอ</string>
     <string name="cl_desligar">ปิดเมื่อไม่ได้ใช้งาน</string>
     <string name="cl_desligar_det">วิดีโอที่กำลังเล่นนับเป็นการใช้งาน เตือน 60 วินาทีก่อน</string>
     <string name="cl_visita_det">ซ่อนโปรไฟล์ ปฏิทิน และแอปที่เลือกไว้ด้านล่าง</string>

@@ -21,7 +21,6 @@ import br.paulo.tvlauncher.home.Organizacao
 import br.paulo.tvlauncher.home.PacoteIcones
 import br.paulo.tvlauncher.home.PacoteIconesRegras
 import br.paulo.tvlauncher.home.SonsCruz
-import br.paulo.tvlauncher.player.rotuloTamanho
 import br.paulo.tvlauncher.weather.RainChance
 import br.paulo.tvlauncher.weather.AvisoChuva
 import br.paulo.tvlauncher.weather.AvisoTemperatura

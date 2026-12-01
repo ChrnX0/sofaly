@@ -1,6 +1,5 @@
 package br.paulo.tvlauncher.backup
 
-import br.paulo.tvlauncher.panel.recuperacao
 import java.security.SecureRandom
 import java.util.Base64
 import javax.crypto.AEADBadTagException

@@ -188,11 +188,9 @@
     <string name="cal_dia_todo">Hele dagen</string>
     <string name="cal_sem_titulo">(uten tittel)</string>
     <!-- ProtetorTela.kt -->
-    <string name="pt_chovendo">"  ·  regner"</string>
     <string name="pt_lua">Måne</string>
     <string name="pt_sol">Sol</string>
     <string name="pt_umidade">Luftfuktighet</string>
-    <string name="pt_chuva">Regn</string>
     <!-- IconesClima.kt -->
     <string name="cl_chuva">Regn</string>
     <string name="cl_limpo">Klar himmel</string>
@@ -242,7 +240,6 @@
     <string name="pv_max_min">maks %1$d°   min %2$d°   ·   føles som %3$d°</string>
     <string name="pv_24h">Neste 24 timer</string>
     <string name="pv_agora">Nå</string>
-    <string name="pv_chance">Sjanse for regn</string>
     <string name="pv_7d">Neste 9 dager</string>
     <string name="pv_hoje">I dag</string>
     <string name="pv_mais_quente">Varmere</string>
@@ -636,30 +633,9 @@
     <string name="rede_plex_sem_servidor">Denne Plex-kontoen har ingen server.</string>
     <string name="rede_plex_inacessivel">Fant serveren på kontoen, men den svarte ikke herfra. Sjekk at den er på og på samme nettverk.</string>
     <string name="rede_plex_varios">%1$d Plex-servere lagt til.</string>
-    <string name="pg_amanha">I morgen</string>
     <string name="pg_recado">Melding</string>
-    <string name="pg_app_despertador">Alarm</string>
-    <string name="pg_bom_dia">God morgen</string>
-    <string name="pg_boa_tarde">God ettermiddag</string>
-    <string name="pg_boa_noite">God kveld</string>
     <string name="pg_agora">nå</string>
-    <string name="pg_ontem">i går</string>
-    <string name="pg_mais_notif">+%1$d varsler</string>
-    <string name="pg_dia_todo">i dag</string>
-    <string name="pg_hoje_as">i dag kl. %1$s</string>
-    <string name="pg_amanha_as">i morgen kl. %1$s</string>
     <!-- Widgets de baixo do protetor (15/11/2026, WidgetsProtetor.kt) -->
-    <string name="pw_agora">Nå</string>
-    <string name="pw_proximas_horas">De neste timene</string>
-    <string name="pw_hoje">I dag</string>
-    <string name="pw_chuva_pct">%1$d%% sjanse for regn</string>
-    <string name="pw_umidade_pct">%1$d%% luftfuktighet</string>
-    <string name="pw_ate_umas">%1$s til omtrent %2$s</string>
-    <string name="pw_chuva_pelas">%1$s, regn rundt %2$s</string>
-    <string name="pw_chuva_segue">%1$s de neste timene</string>
-    <string name="pw_amanha_frase">I morgen %1$d°, %2$s</string>
-    <string name="pw_nasce">soloppgang %1$s</string>
-    <string name="pw_poe">solnedgang %1$s</string>
     <!-- Painel rápido (PainelRapidoActivity, 11/11/2026) -->
     <string name="pr_notificacoes">Varsler</string>
     <string name="pr_sem_notificacoes">Ingen varsler</string>

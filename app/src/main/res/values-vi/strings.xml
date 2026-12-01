@@ -188,11 +188,9 @@
     <string name="cal_dia_todo">Cả ngày</string>
     <string name="cal_sem_titulo">(không có tiêu đề)</string>
     <!-- ProtetorTela.kt -->
-    <string name="pt_chovendo">"  ·  đang mưa"</string>
     <string name="pt_lua">Mặt trăng</string>
     <string name="pt_sol">Mặt trời</string>
     <string name="pt_umidade">Độ ẩm</string>
-    <string name="pt_chuva">Mưa</string>
     <!-- IconesClima.kt -->
     <string name="cl_chuva">Mưa</string>
     <string name="cl_limpo">Trời quang</string>
@@ -242,7 +240,6 @@
     <string name="pv_max_min">cao %1$d°   thấp %2$d°   ·   cảm giác như %3$d°</string>
     <string name="pv_24h">24 giờ tới</string>
     <string name="pv_agora">Bây giờ</string>
-    <string name="pv_chance">Khả năng mưa</string>
     <string name="pv_7d">9 ngày tới</string>
     <string name="pv_hoje">Hôm nay</string>
     <string name="pv_mais_quente">Ấm hơn</string>
@@ -636,30 +633,9 @@
     <string name="rede_plex_sem_servidor">Tài khoản Plex này không có máy chủ nào.</string>
     <string name="rede_plex_inacessivel">Đã tìm thấy máy chủ trong tài khoản, nhưng nó không phản hồi từ đây. Hãy kiểm tra máy chủ đang bật và cùng mạng.</string>
     <string name="rede_plex_varios">Đã thêm %1$d máy chủ Plex.</string>
-    <string name="pg_amanha">Ngày mai</string>
     <string name="pg_recado">Tin nhắn</string>
-    <string name="pg_app_despertador">Báo thức</string>
-    <string name="pg_bom_dia">Chào buổi sáng</string>
-    <string name="pg_boa_tarde">Chào buổi chiều</string>
-    <string name="pg_boa_noite">Chào buổi tối</string>
     <string name="pg_agora">bây giờ</string>
-    <string name="pg_ontem">hôm qua</string>
-    <string name="pg_mais_notif">+%1$d thông báo</string>
-    <string name="pg_dia_todo">hôm nay</string>
-    <string name="pg_hoje_as">hôm nay lúc %1$s</string>
-    <string name="pg_amanha_as">ngày mai lúc %1$s</string>
     <!-- Widgets de baixo do protetor (15/11/2026, WidgetsProtetor.kt) -->
-    <string name="pw_agora">Bây giờ</string>
-    <string name="pw_proximas_horas">Vài giờ tới</string>
-    <string name="pw_hoje">Hôm nay</string>
-    <string name="pw_chuva_pct">Khả năng mưa %1$d%%</string>
-    <string name="pw_umidade_pct">Độ ẩm %1$d%%</string>
-    <string name="pw_ate_umas">%1$s đến khoảng %2$s</string>
-    <string name="pw_chuva_pelas">%1$s, mưa khoảng %2$s</string>
-    <string name="pw_chuva_segue">%1$s trong vài giờ tới</string>
-    <string name="pw_amanha_frase">Ngày mai %1$d°, %2$s</string>
-    <string name="pw_nasce">mặt trời mọc %1$s</string>
-    <string name="pw_poe">mặt trời lặn %1$s</string>
     <!-- Painel rápido (PainelRapidoActivity, 11/11/2026) -->
     <string name="pr_notificacoes">Thông báo</string>
     <string name="pr_sem_notificacoes">Không có thông báo</string>

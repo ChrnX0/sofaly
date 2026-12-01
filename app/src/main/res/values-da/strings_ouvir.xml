@@ -12,7 +12,6 @@
     <string name="pod_de">%1$s af %2$s</string>
     <string name="pod_velocidade">Hastighed</string>
     <string name="pod_silencio">Spring stilhed over</string>
-    <string name="pod_silencio_det">Klipper pauserne i talen</string>
     <string name="pod_ligado">til</string>
     <string name="pod_desligado">fra</string>
     <string name="pod_continuar">Fortsæt</string>
@@ -36,7 +35,6 @@
     <string name="pod_adicionando">Tilføjer podcasten…</string>
     <string name="pod_adicionado">Podcast tilføjet</string>
     <string name="pod_nao_deu">Kunne ikke tilføje den: %s</string>
-    <string name="pod_horas">%1$d t %2$s</string>
     <string name="pod_minutos">%d min</string>
     <string name="pod_hoje">i dag</string>
     <string name="pod_ontem">i går</string>

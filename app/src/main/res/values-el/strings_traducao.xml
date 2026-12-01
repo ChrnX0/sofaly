@@ -57,7 +57,6 @@
     <string name="dl_desliga_em">Η τηλεόραση κλείνει σε %1$s.</string>
     <string name="dl_atalho_voz">Φωνητική συντόμευση</string>
     <string name="mcp_olhou_tela">Το Claude κοίταξε την οθόνη</string>
-    <string name="pg_max_min">μέγ. %1$d° · ελάχ. %2$d°</string>
     <string name="pg_compras">Λίστα αγορών</string>
     <string name="cf_negar">Άρνηση</string>
     <string name="cf_permitir">Να επιτρέπεται</string>

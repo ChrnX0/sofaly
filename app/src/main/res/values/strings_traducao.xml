@@ -57,7 +57,6 @@
     <string name="dl_desliga_em">The TV turns off in %1$s.</string>
     <string name="dl_atalho_voz">Voice shortcut</string>
     <string name="mcp_olhou_tela">Claude looked at the screen</string>
-    <string name="pg_max_min">high %1$d° · low %2$d°</string>
     <string name="pg_compras">Shopping list</string>
     <string name="cf_negar">Deny</string>
     <string name="cf_permitir">Allow</string>

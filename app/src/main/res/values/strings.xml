@@ -188,11 +188,9 @@
     <string name="cal_dia_todo">All day</string>
     <string name="cal_sem_titulo">(no title)</string>
     <!-- ProtetorTela.kt -->
-    <string name="pt_chovendo">"  ·  raining"</string>
     <string name="pt_lua">Moon</string>
     <string name="pt_sol">Sun</string>
     <string name="pt_umidade">Humidity</string>
-    <string name="pt_chuva">Rain</string>
     <!-- IconesClima.kt -->
     <string name="cl_chuva">Rain</string>
     <string name="cl_limpo">Clear sky</string>
@@ -242,7 +240,6 @@
     <string name="pv_max_min">high %1$d°   low %2$d°   ·   feels like %3$d°</string>
     <string name="pv_24h">Next 24 hours</string>
     <string name="pv_agora">Now</string>
-    <string name="pv_chance">Chance of rain</string>
     <string name="pv_7d">Next 9 days</string>
     <string name="pv_hoje">Today</string>
     <string name="pv_mais_quente">Warmer</string>
@@ -636,30 +633,9 @@
     <string name="rede_plex_sem_servidor">This Plex account has no server.</string>
     <string name="rede_plex_inacessivel">Found the server on the account, but it did not answer from here. Check it is on and on the same network.</string>
     <string name="rede_plex_varios">%1$d Plex servers added.</string>
-    <string name="pg_amanha">Tomorrow</string>
     <string name="pg_recado">Message</string>
-    <string name="pg_app_despertador">Alarm</string>
-    <string name="pg_bom_dia">Good morning</string>
-    <string name="pg_boa_tarde">Good afternoon</string>
-    <string name="pg_boa_noite">Good evening</string>
     <string name="pg_agora">now</string>
-    <string name="pg_ontem">yesterday</string>
-    <string name="pg_mais_notif">+%1$d notifications</string>
-    <string name="pg_dia_todo">today</string>
-    <string name="pg_hoje_as">today at %1$s</string>
-    <string name="pg_amanha_as">tomorrow at %1$s</string>
     <!-- Widgets de baixo do protetor (15/11/2026, WidgetsProtetor.kt) -->
-    <string name="pw_agora">Now</string>
-    <string name="pw_proximas_horas">Next hours</string>
-    <string name="pw_hoje">Today</string>
-    <string name="pw_chuva_pct">%1$d%% chance of rain</string>
-    <string name="pw_umidade_pct">%1$d%% humidity</string>
-    <string name="pw_ate_umas">%1$s until about %2$s</string>
-    <string name="pw_chuva_pelas">%1$s, rain around %2$s</string>
-    <string name="pw_chuva_segue">%1$s for the next hours</string>
-    <string name="pw_amanha_frase">Tomorrow %1$d°, %2$s</string>
-    <string name="pw_nasce">sunrise %1$s</string>
-    <string name="pw_poe">sunset %1$s</string>
     <!-- Painel rápido (PainelRapidoActivity, 11/11/2026) -->
     <string name="pr_notificacoes">Notifications</string>
     <string name="pr_sem_notificacoes">No notifications</string>

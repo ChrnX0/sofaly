@@ -32,7 +32,8 @@ class RegraTelasTest {
                 // Estilo.telaLista e os moldes de 26/11/2026 (ColumnsScreen, CardsScreen) trazem o título. A regra da barra de
                 // dicas saiu: Paulo, 26/11/2026, "essas dicas são absolutamente idiotas. remove de tudo".
                 val lista = "telaLista(" in s
-                val molde = "ColumnsScreen(" in s || "CardsScreen(" in s
+                // ListWithSheet (01/12/2026): a lista com ficha dos Addons e da Mídia na rede, que traz o tituloTela.
+                val molde = "ColumnsScreen(" in s || "CardsScreen(" in s || "ListWithSheet(" in s
                 if ("tituloTela" !in s && !lista && !molde) r["${f.name} titulo"] = 1
             }
         }

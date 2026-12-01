@@ -18,7 +18,6 @@ import br.paulo.tvlauncher.panel.ErroHttp
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.panel.PainelHttp
 import br.paulo.tvlauncher.panel.Requisicao
-import br.paulo.tvlauncher.panel.conferirPin
 import br.paulo.tvlauncher.player.JuntoRegras
 import br.paulo.tvlauncher.privilege.Confirmacoes
 import br.paulo.tvlauncher.txt

@@ -13,7 +13,6 @@
     <string name="tela_acabou">A mai képernyőidő lejárt. Holnap találkozunk!</string>
     <string name="tela_5min">Ma még 5 perc képernyőidő van hátra</string>
     <string name="tela_pin">PIN a képernyőidő módosításához</string>
-    <string name="tela_cota_linha">Napi képernyőidő: %1$s (ma hátra: %2$s)</string>
     <string name="tela_mais">Még %1$d perc ma</string>
     <string name="tela_mais_ok">Még %1$d perc mára</string>
     <string name="tela_h">ó</string>

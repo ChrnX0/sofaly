@@ -12,7 +12,6 @@
     <string name="pod_de">%1$s din %2$s</string>
     <string name="pod_velocidade">Viteză</string>
     <string name="pod_silencio">Sari peste tăceri</string>
-    <string name="pod_silencio_det">Taie pauzele din vorbire</string>
     <string name="pod_ligado">activat</string>
     <string name="pod_desligado">dezactivat</string>
     <string name="pod_continuar">Continuă</string>
@@ -36,7 +35,6 @@
     <string name="pod_adicionando">Se adaugă podcastul…</string>
     <string name="pod_adicionado">Podcast adăugat</string>
     <string name="pod_nao_deu">Nu s-a putut adăuga: %s</string>
-    <string name="pod_horas">%1$d h %2$s</string>
     <string name="pod_minutos">%d min</string>
     <string name="pod_hoje">azi</string>
     <string name="pod_ontem">ieri</string>

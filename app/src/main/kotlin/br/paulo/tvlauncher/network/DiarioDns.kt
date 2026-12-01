@@ -6,7 +6,6 @@ import android.content.ComponentName
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.AdminReceiver
-import br.paulo.tvlauncher.panel.eventos
 import br.paulo.tvlauncher.settings.Extras
 import java.io.File
 import java.text.SimpleDateFormat

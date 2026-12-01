@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">Shows over any app when the chance goes above %1$d%% in the next %2$d h</string>
     <string name="cl_protetor">Screensaver</string>
     <string name="cl_protetor_det">Idle time before the screensaver starts</string>
-    <string name="cl_widget_faixa">Glass strip</string>
-    <string name="cl_widget_cartoes">Cards</string>
-    <string name="cl_widget_solto">No box</string>
-    <string name="cl_linha_baixo">Screensaver widgets</string>
     <string name="cl_desligar">Turn off when idle</string>
     <string name="cl_desligar_det">A playing video counts as use; warns 60 s before</string>
     <string name="cl_visita_det">Hides the profile, calendar and the apps checked below</string>

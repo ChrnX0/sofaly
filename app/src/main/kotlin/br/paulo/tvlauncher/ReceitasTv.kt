@@ -8,7 +8,6 @@ import android.view.KeyEvent
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.PinNaTela
 import br.paulo.tvlauncher.panel.PainelArmazem
-import br.paulo.tvlauncher.panel.confirmar
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.ExtrasTv

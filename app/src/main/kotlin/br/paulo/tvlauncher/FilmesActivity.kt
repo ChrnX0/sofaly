@@ -51,7 +51,6 @@ import br.paulo.tvlauncher.player.PosterGridSize
 import br.paulo.tvlauncher.player.SincronizarFilmes
 import br.paulo.tvlauncher.player.Vod
 import br.paulo.tvlauncher.player.VodFiltro
-import br.paulo.tvlauncher.player.avisoBreve
 import br.paulo.tvlauncher.player.vazioDoCatalogo
 import br.paulo.tvlauncher.search.BuscaUnica
 import java.util.Locale

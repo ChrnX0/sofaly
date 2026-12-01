@@ -7,10 +7,8 @@
     <string name="uso_completo">Täydellinen</string>
     <string name="uso_cuida">Henkilölle, josta huolehdin</string>
     <string name="uso_pergunta">Miten tätä TV:tä käytetään?</string>
-    <string name="uso_pergunta_det">Voit muuttaa tätä myöhemmin kohdassa Asetukset › Järjestelmä.</string>
     <string name="uso_simples_det">Vain olennainen: sovellukset, kello ja sää. Vähemmän valintoja Asetuksissa.</string>
     <string name="uso_completo_det">Kaikki: kaukosäädin puhelimesta, kodin laitteet, verkkoasema ja lisävalinnat.</string>
-    <string name="uso_cuida_det">Vanhempien tai isovanhempien TV: helppo heille, ja sinä autat puhelimestasi, kaukaa.</string>
     <string name="uso_cuidar_longe">Huolehdi etäältä</string>
     <string name="uso_cuidar_longe_det">Pois, kunnes siellä asuva henkilö hyväksyy sen TV:ssä.</string>
     <string name="uso_cartoes">Isot kortit aloitusnäytössä</string>

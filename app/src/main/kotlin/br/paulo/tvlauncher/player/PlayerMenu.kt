@@ -3,7 +3,6 @@ package br.paulo.tvlauncher.player
 import android.content.Context
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.resources.R
-import br.paulo.tvlauncher.panel.entrar
 
 /**
  * O menu do ▼ dos players: filmes, séries, arquivos da rede e TV ao vivo (20/11/2026, Paulo: "bonito, mas complicado

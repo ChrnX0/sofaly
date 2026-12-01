@@ -36,7 +36,6 @@
     <string name="al_apagar_q">Törli a(z) %1$s ébresztőt?</string>
     <string name="al_salvo">Ébresztő mentve: %1$s</string>
     <string name="al_resumo">Csörög: %1$s</string>
-    <string name="al_resumo_desligado">Ki: nem fog csörögni</string>
     <string name="al_op_hora">Óra</string>
     <string name="al_op_minuto">Perc</string>
 </resources>

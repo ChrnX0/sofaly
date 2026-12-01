@@ -13,7 +13,6 @@
     <string name="tela_acabou">Ο σημερινός χρόνος οθόνης τελείωσε. Τα λέμε αύριο!</string>
     <string name="tela_5min">Απομένουν 5 λεπτά χρόνου οθόνης σήμερα</string>
     <string name="tela_pin">PIN για αλλαγή χρόνου οθόνης</string>
-    <string name="tela_cota_linha">Χρόνος οθόνης την ημέρα: %1$s (απομένει σήμερα: %2$s)</string>
     <string name="tela_mais">Δώστε %1$d επιπλέον λεπτά σήμερα</string>
     <string name="tela_mais_ok">%1$d επιπλέον λεπτά για σήμερα</string>
     <string name="tela_h">ώ.</string>

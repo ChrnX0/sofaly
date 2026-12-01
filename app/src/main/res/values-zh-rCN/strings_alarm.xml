@@ -36,7 +36,6 @@
     <string name="al_apagar_q">删除 %1$s 的闹钟？</string>
     <string name="al_salvo">闹钟已保存：%1$s</string>
     <string name="al_resumo">%1$s 响铃</string>
-    <string name="al_resumo_desligado">已关闭：不会响铃</string>
     <string name="al_op_hora">小时</string>
     <string name="al_op_minuto">分钟</string>
 </resources>

@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">今後 %2$d 時間の降水確率が %1$d%% を超えると、どのアプリの上にも表示します</string>
     <string name="cl_protetor">スクリーンセーバー</string>
     <string name="cl_protetor_det">スクリーンセーバーが始まるまでの待ち時間</string>
-    <string name="cl_widget_faixa">ガラスの帯</string>
-    <string name="cl_widget_cartoes">カード</string>
-    <string name="cl_widget_solto">枠なし</string>
-    <string name="cl_linha_baixo">スクリーンセーバーのウィジェット</string>
     <string name="cl_desligar">使っていないときに電源オフ</string>
     <string name="cl_desligar_det">動画の再生中は使用中とみなします。60 秒前に警告</string>
     <string name="cl_visita_det">プロフィール、カレンダー、下で選んだアプリを隠します</string>

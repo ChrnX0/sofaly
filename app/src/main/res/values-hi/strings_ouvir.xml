@@ -12,7 +12,6 @@
     <string name="pod_de">%2$s में से %1$s</string>
     <string name="pod_velocidade">गति</string>
     <string name="pod_silencio">चुप्पी छोड़ें</string>
-    <string name="pod_silencio_det">बोलने के बीच के ठहराव हटाता है</string>
     <string name="pod_ligado">चालू</string>
     <string name="pod_desligado">बंद</string>
     <string name="pod_continuar">जारी रखें</string>
@@ -36,7 +35,6 @@
     <string name="pod_adicionando">पॉडकास्ट जोड़ा जा रहा है…</string>
     <string name="pod_adicionado">पॉडकास्ट जोड़ा गया</string>
     <string name="pod_nao_deu">जोड़ा नहीं जा सका: %s</string>
-    <string name="pod_horas">%1$d घं %2$s</string>
     <string name="pod_minutos">%d मिनट</string>
     <string name="pod_hoje">आज</string>
     <string name="pod_ontem">कल</string>

@@ -24,8 +24,6 @@
     <string name="co_titulo">Συνέχεια</string>
     <string name="co_mostrar">Εμφανίζεται</string>
     <string name="co_esconder">Κρυφό</string>
-    <string name="wo_nomes_det">Όνομα κάτω από το εικονίδιο κάθε κατηγορίας, ή μόνο το εικονίδιο</string>
-    <string name="co_det">Ό,τι αφήσατε στη μέση, στην κορυφή κάθε κατηγορίας</string>
     <string name="tec_cfg_det">Πάτημα, κράτημα, διπλό και τριπλό πάτημα σε κάθε κουμπί</string>
     <string name="bb_titulo">Διάταξη αρχικής οθόνης</string>
     <string name="bb_cruz">Σταυρός</string>

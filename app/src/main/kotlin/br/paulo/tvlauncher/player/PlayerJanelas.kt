@@ -12,8 +12,6 @@ import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.TentativasPin
 import br.paulo.tvlauncher.panel.PainelArmazem
-import br.paulo.tvlauncher.settings.gravarTentativas
-import br.paulo.tvlauncher.settings.lerTentativas
 
 /**
  * Player universal, busca e filtros (06/11/2026): as janelinhas (AlertDialog do próprio Android) de busca, filtros e

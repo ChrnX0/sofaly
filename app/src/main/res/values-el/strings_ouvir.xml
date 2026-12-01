@@ -12,7 +12,6 @@
     <string name="pod_de">%1$s από %2$s</string>
     <string name="pod_velocidade">Ταχύτητα</string>
     <string name="pod_silencio">Παράλειψη σιωπών</string>
-    <string name="pod_silencio_det">Κόβει τις παύσεις στην ομιλία</string>
     <string name="pod_ligado">ενεργό</string>
     <string name="pod_desligado">ανενεργό</string>
     <string name="pod_continuar">Συνέχεια</string>
@@ -36,7 +35,6 @@
     <string name="pod_adicionando">Προσθήκη του podcast…</string>
     <string name="pod_adicionado">Το podcast προστέθηκε</string>
     <string name="pod_nao_deu">Δεν ήταν δυνατή η προσθήκη: %s</string>
-    <string name="pod_horas">%1$d ώ. %2$s</string>
     <string name="pod_minutos">%d λεπ.</string>
     <string name="pod_hoje">σήμερα</string>
     <string name="pod_ontem">χθες</string>

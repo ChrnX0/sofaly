@@ -13,7 +13,6 @@
     <string name="tela_acabou">Timpul de ecran de azi s-a terminat. Ne vedem mâine!</string>
     <string name="tela_5min">Mai sunt 5 minute de ecran azi</string>
     <string name="tela_pin">PIN pentru a schimba timpul de ecran</string>
-    <string name="tela_cota_linha">Timp de ecran pe zi: %1$s (rămas azi: %2$s)</string>
     <string name="tela_mais">Dă încă %1$d minute azi</string>
     <string name="tela_mais_ok">Încă %1$d minute pentru azi</string>
     <string name="tela_h">h</string>

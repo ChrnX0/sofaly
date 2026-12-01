@@ -45,7 +45,6 @@
     <string name="dl_desliga_em">La TV se apaga en %1$s.</string>
     <string name="dl_atalho_voz">Atajo de voz</string>
     <string name="mcp_olhou_tela">Claude miró la pantalla</string>
-    <string name="pg_max_min">máx %1$d° · mín %2$d°</string>
     <string name="pg_compras">Lista de compras</string>
     <string name="cf_negar">Denegar</string>
     <string name="cf_permitir">Permitir</string>

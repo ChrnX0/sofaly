@@ -36,7 +36,6 @@
     <string name="al_apagar_q">¿Borrar la alarma de las %1$s?</string>
     <string name="al_salvo">Alarma guardada: %1$s</string>
     <string name="al_resumo">Suena %1$s</string>
-    <string name="al_resumo_desligado">Desactivada: no sonará</string>
     <string name="al_op_hora">Hora</string>
     <string name="al_op_minuto">Minuto</string>
 </resources>

@@ -12,7 +12,6 @@
     <string name="pod_de">%1$s / %2$s</string>
     <string name="pod_velocidade">播放速度</string>
     <string name="pod_silencio">跳过静音</string>
-    <string name="pod_silencio_det">去掉说话中的停顿</string>
     <string name="pod_ligado">开</string>
     <string name="pod_desligado">关</string>
     <string name="pod_continuar">继续收听</string>
@@ -36,7 +35,6 @@
     <string name="pod_adicionando">正在添加播客…</string>
     <string name="pod_adicionado">已添加播客</string>
     <string name="pod_nao_deu">无法添加：%s</string>
-    <string name="pod_horas">%1$d 小时 %2$s</string>
     <string name="pod_minutos">%d 分钟</string>
     <string name="pod_hoje">今天</string>
     <string name="pod_ontem">昨天</string>

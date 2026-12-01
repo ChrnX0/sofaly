@@ -13,7 +13,6 @@
     <string name="tela_acabou">Tämän päivän ruutuaika on lopussa. Nähdään huomenna!</string>
     <string name="tela_5min">Ruutuaikaa jäljellä tänään 5 minuuttia</string>
     <string name="tela_pin">PIN ruutuajan muuttamiseen</string>
-    <string name="tela_cota_linha">Ruutuaika päivässä: %1$s (jäljellä tänään: %2$s)</string>
     <string name="tela_mais">Anna %1$d minuuttia lisää tänään</string>
     <string name="tela_mais_ok">%1$d minuuttia lisää tälle päivälle</string>
     <string name="tela_h">t</string>

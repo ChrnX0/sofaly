@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">Näkyy minkä tahansa sovelluksen päällä, kun todennäköisyys ylittää %1$d%% seuraavien %2$d t aikana</string>
     <string name="cl_protetor">Näytönsäästäjä</string>
     <string name="cl_protetor_det">Toimettomuusaika ennen näytönsäästäjän alkamista</string>
-    <string name="cl_widget_faixa">Lasipalkki</string>
-    <string name="cl_widget_cartoes">Kortit</string>
-    <string name="cl_widget_solto">Ei laatikkoa</string>
-    <string name="cl_linha_baixo">Näytönsäästäjän widgetit</string>
     <string name="cl_desligar">Sammuta, kun toimeton</string>
     <string name="cl_desligar_det">Toistuva video lasketaan käytöksi; varoittaa 60 s etukäteen</string>
     <string name="cl_visita_det">Piilottaa profiilin, kalenterin ja alla rastitetut sovellukset</string>

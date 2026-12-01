@@ -36,7 +36,6 @@
     <string name="al_apagar_q">Smazat budík %1$s?</string>
     <string name="al_salvo">Budík uložen: %1$s</string>
     <string name="al_resumo">Zvoní %1$s</string>
-    <string name="al_resumo_desligado">Vypnuto: nezazvoní</string>
     <string name="al_op_hora">Hodina</string>
     <string name="al_op_minuto">Minuta</string>
 </resources>

@@ -14,7 +14,6 @@ import br.paulo.tvlauncher.network.ConsumoRedeTv
 import br.paulo.tvlauncher.network.HistoricoRede
 import br.paulo.tvlauncher.network.ResumoRede
 import br.paulo.tvlauncher.observer.Recursos
-import br.paulo.tvlauncher.panel.eventos
 import br.paulo.tvlauncher.settings.Extras
 import java.util.Calendar
 import org.json.JSONArray

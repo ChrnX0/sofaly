@@ -36,7 +36,6 @@
     <string name="al_apagar_q">Hapus alarm %1$s?</string>
     <string name="al_salvo">Alarm disimpan: %1$s</string>
     <string name="al_resumo">Berbunyi %1$s</string>
-    <string name="al_resumo_desligado">Nonaktif: tidak akan berbunyi</string>
     <string name="al_op_hora">Jam</string>
     <string name="al_op_minuto">Menit</string>
 </resources>

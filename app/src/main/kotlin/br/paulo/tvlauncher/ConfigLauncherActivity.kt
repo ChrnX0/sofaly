@@ -45,7 +45,6 @@ import br.paulo.tvlauncher.panel.PinSeguro
 import br.paulo.tvlauncher.panel.QrCodigo
 import br.paulo.tvlauncher.player.ContaIptv
 import br.paulo.tvlauncher.player.PlayerArmazem
-import br.paulo.tvlauncher.player.avisar
 import br.paulo.tvlauncher.privilege.Confirmacoes
 import br.paulo.tvlauncher.privilege.Debloat
 import br.paulo.tvlauncher.privilege.PrivilegioDO

@@ -12,7 +12,6 @@
     <string name="pod_de">%1$s из %2$s</string>
     <string name="pod_velocidade">Скорость</string>
     <string name="pod_silencio">Пропускать тишину</string>
-    <string name="pod_silencio_det">Убирает паузы в речи</string>
     <string name="pod_ligado">вкл.</string>
     <string name="pod_desligado">выкл.</string>
     <string name="pod_continuar">Продолжить</string>
@@ -36,7 +35,6 @@
     <string name="pod_adicionando">Добавляем подкаст…</string>
     <string name="pod_adicionado">Подкаст добавлен</string>
     <string name="pod_nao_deu">Не удалось добавить: %s</string>
-    <string name="pod_horas">%1$d ч %2$s</string>
     <string name="pod_minutos">%d мин</string>
     <string name="pod_hoje">сегодня</string>
     <string name="pod_ontem">вчера</string>

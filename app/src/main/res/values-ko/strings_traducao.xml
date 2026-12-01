@@ -45,7 +45,6 @@
     <string name="dl_desliga_em">TV가 %1$s 후 꺼집니다.</string>
     <string name="dl_atalho_voz">음성 바로가기</string>
     <string name="mcp_olhou_tela">Claude가 화면을 봤습니다</string>
-    <string name="pg_max_min">최고 %1$d° · 최저 %2$d°</string>
     <string name="pg_compras">장보기 목록</string>
     <string name="cf_negar">거부</string>
     <string name="cf_permitir">허용</string>

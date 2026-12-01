@@ -26,7 +26,6 @@ import br.paulo.tvlauncher.observer.Diagnostico
 import br.paulo.tvlauncher.observer.RegistroErros
 import br.paulo.tvlauncher.observer.VitaisTv
 import br.paulo.tvlauncher.panel.PainelArmazem
-import br.paulo.tvlauncher.player.item
 import br.paulo.tvlauncher.settings.CorSegura
 import br.paulo.tvlauncher.settings.Fontes
 import java.util.concurrent.Executors

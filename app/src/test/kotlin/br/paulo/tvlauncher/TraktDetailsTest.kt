@@ -4,7 +4,6 @@ import br.paulo.tvlauncher.family.Classificacao
 import br.paulo.tvlauncher.player.InfoExterna
 import br.paulo.tvlauncher.player.ServicosFilmes
 import br.paulo.tvlauncher.player.TraktDetails
-import br.paulo.tvlauncher.player.item
 import java.util.Locale
 import java.util.TimeZone
 import org.json.JSONObject
