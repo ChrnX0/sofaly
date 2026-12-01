@@ -450,6 +450,19 @@ class PlayerActivity : Activity() {
     }
 
     private val ouvinte = object : Player.Listener {
+        /**
+         * O ExoPlayer parou sozinho: fone caiu (HeadphonesRules) ou outro app tomou o som de vez. Entra na pausa do ao
+         * vivo, como a tecla: o selo aparece, play/pause continua de onde parou e a memória solta no teto (revisão do #770).
+         */
+        override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+            if (playWhenReady || pausa.pausado) return
+            if (reason != Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_BECOMING_NOISY &&
+                reason != Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_FOCUS_LOSS) return
+            val p = player ?: return
+            tela.removeCallbacks(pausaEstourou)
+            tela.postDelayed(pausaEstourou, pausa.pausar(p))
+            mostrarInfo()
+        }
         override fun onPlaybackStateChanged(estado: Int) {
             player?.let { tunel.onState(it, estado) }
             when (estado) {
