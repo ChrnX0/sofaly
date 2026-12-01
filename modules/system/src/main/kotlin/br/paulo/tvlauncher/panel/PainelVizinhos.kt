@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.DeviceName
 import android.content.Context
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
@@ -43,7 +44,7 @@ object PainelVizinhos {
     private val filaResolver = ArrayDeque<NsdServiceInfo>()
     private var resolvendo = false
 
-    fun nomeDaTv(ctx: Context): String = Settings.Global.getString(ctx.contentResolver, "device_name") ?: "TV"
+    fun nomeDaTv(ctx: Context): String = DeviceName.or(ctx, "TV")
 
     fun idDaTv(ctx: Context): String = idCurto(Settings.Secure.getString(ctx.contentResolver, Settings.Secure.ANDROID_ID) ?: "")
 

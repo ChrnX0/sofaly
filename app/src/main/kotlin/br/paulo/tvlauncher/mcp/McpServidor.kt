@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.Markup
 import br.paulo.tvlauncher.FamiliaVistos
 import android.content.Context
 import android.util.Log
@@ -351,14 +352,14 @@ object McpServidor {
         try {
             autorizacao().conferirPedido(cliente, redirect, p["response_type"], desafio, p["code_challenge_method"])
         } catch (e: McpAutorizacao.Erro) {
-            return pagina(tx, tx.pedidoInvalido, "<p>${esc(tx.mensagem(e.descricao))}</p>", null)
+            return pagina(tx, tx.pedidoInvalido, "<p>${Markup.escape(tx.mensagem(e.descricao))}</p>", null)
         }
         val nome = autorizacao().nomeDoCliente(cliente) ?: "?"
         // Com o login Google configurado, o PIN não vale pela internet (é ele o ponto fraco): só a conta Google.
         if (LoginGoogle.configurado(app)) {
             if (req.metodo == "POST") return pagina(tx, tx.useGoogle, "<p>${tx.useGoogleTexto}</p>", null)
             val s = try { LoginGoogle.iniciar(app, p, prioritaria = autorizacao().temLogin(cliente)) } catch (e: Exception) {
-                return pagina(tx, tx.naoDeu, "<p>${esc(tx.mensagem(e.message ?: "erro ao falar com o Google"))}</p>", null)
+                return pagina(tx, tx.naoDeu, "<p>${Markup.escape(tx.mensagem(e.message ?: "erro ao falar com o Google"))}</p>", null)
             }
             return paginaGoogle(tx, s, nome)
         }
@@ -410,7 +411,7 @@ object McpServidor {
                     s.usada = true
                 }
                 try { autorizacao().conferirPedido(cliente, redirect, p["response_type"], desafio, p["code_challenge_method"]) }
-                catch (e: McpAutorizacao.Erro) { return pagina(tx, tx.pedidoInvalido, "<p>${esc(tx.mensagem(e.descricao))}</p>", null) }
+                catch (e: McpAutorizacao.Erro) { return pagina(tx, tx.pedidoInvalido, "<p>${Markup.escape(tx.mensagem(e.descricao))}</p>", null) }
                 // mcp-3: a mesma confirmação do caminho do PIN. Sem ela, quem convencesse alguém da casa a digitar um
                 // código em google.com/device ganhava o acesso sem ninguém ver nada na TV. Roda FORA de qualquer
                 // synchronized (pode esperar até 60 s pela resposta no controle, e não pode travar outros pedidos).
@@ -425,17 +426,17 @@ object McpServidor {
             }
             else -> {
                 PainelArmazem.registrar(app, "internet", "login MCP Google", "recusado: ${s.mensagem.take(120)}")
-                pagina(tx, tx.naoLiberado, "<p class=\"aviso\">${esc(tx.mensagem(s.mensagem))}</p>", null)
+                pagina(tx, tx.naoLiberado, "<p class=\"aviso\">${Markup.escape(tx.mensagem(s.mensagem))}</p>", null)
             }
         }
     }
 
     private fun paginaGoogle(tx: McpTextos, s: LoginGoogle.Sessao, nome: String): Resposta {
-        val url = esc(s.urlVerificacao)
-        val corpo = "<p>${tx.querUsar(esc(nome))}</p>" +
+        val url = Markup.escape(s.urlVerificacao)
+        val corpo = "<p>${tx.querUsar(Markup.escape(nome))}</p>" +
             "<p>${tx.abra("<a href=\"$url\" target=\"_blank\" rel=\"noopener\">$url</a>")}</p>" +
             "<p>${tx.entreGoogle}</p>" +
-            "<p style=\"font-size:32px;letter-spacing:4px\"><b>${esc(s.codigoUsuario)}</b></p>" +
+            "<p style=\"font-size:32px;letter-spacing:4px\"><b>${Markup.escape(s.codigoUsuario)}</b></p>" +
             "<p>${tx.continua}</p>"
         val r = pagina(tx, tx.entrarGoogle, corpo, null)
         return Resposta(r.codigo, r.tipo, r.corpo, r.extras + ("Refresh" to "4; url=/authorize/google?s=${s.id}"))
@@ -454,18 +455,17 @@ object McpServidor {
         } catch (e: McpAutorizacao.Erro) { erroOAuth(400, e.codigo, e.descricao) }
     }
 
-    private fun esc(s: String) = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
 
     private fun paginaPin(tx: McpTextos, p: Map<String, String>, nome: String, aviso: String?, redirect: String): Resposta {
         val ocultos = listOf("client_id", "redirect_uri", "response_type", "code_challenge", "code_challenge_method", "state", "scope", "resource")
-            .mapNotNull { k -> p[k]?.let { "<input type=\"hidden\" name=\"$k\" value=\"${esc(it)}\">" } }.joinToString("")
+            .mapNotNull { k -> p[k]?.let { "<input type=\"hidden\" name=\"$k\" value=\"${Markup.escape(it)}\">" } }.joinToString("")
         // O nome vem do próprio cliente (pode mentir); o destino da volta não: mostramos os dois.
         val destino = try { URI(redirect).host ?: "?" } catch (e: Exception) { "?" }
-        val corpo = "<p>${tx.querUsarDestino(esc(nome), esc(destino))}</p>" +
+        val corpo = "<p>${tx.querUsarDestino(Markup.escape(nome), Markup.escape(destino))}</p>" +
             // Dizer a verdade sobre o consentimento (revisão 09/11/2026: a frase fixa "só com OK" ficou errada em 06/11).
             (if (ConfirmacoesTv.modo(app, Confirmacoes.Acao.MCP_ACOES) == Confirmacoes.Modo.PERGUNTAR) "<p>${tx.comOk}</p>"
             else "<p>${tx.semOk}</p>") +
-            (aviso?.let { "<p class=\"aviso\">${esc(it)}</p>" } ?: "") +
+            (aviso?.let { "<p class=\"aviso\">${Markup.escape(it)}</p>" } ?: "") +
             "<form method=\"post\" action=\"/authorize\">$ocultos" +
             "<input name=\"pin\" type=\"password\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"12\" placeholder=\"${tx.pinPainel}\" autofocus>" +
             "<button type=\"submit\">${tx.permitir}</button></form>"
@@ -476,9 +476,9 @@ object McpServidor {
     private fun pagina(tx: McpTextos, titulo: String, corpo: String, redirect: String?): Resposta {
         val origem = redirect?.let { try { URI(it).let { u -> "${u.scheme}://${u.authority}" } } catch (e: Exception) { null } }
         val html = "<!doctype html><html lang=\"${tx.lang}\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" +
-            "<title>${esc(titulo)}</title><style>body{font-family:sans-serif;background:#111;color:#eee;max-width:420px;margin:40px auto;padding:0 16px}" +
+            "<title>${Markup.escape(titulo)}</title><style>body{font-family:sans-serif;background:#111;color:#eee;max-width:420px;margin:40px auto;padding:0 16px}" +
             "input,button{font-size:18px;padding:10px;margin:6px 0;width:100%;box-sizing:border-box}.aviso{color:#f99}</style></head>" +
-            "<body><h1>${esc(titulo)}</h1>$corpo</body></html>"
+            "<body><h1>${Markup.escape(titulo)}</h1>$corpo</body></html>"
         val csp = "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" +
             (origem?.let { " $it" } ?: "")
         return Resposta(200, "text/html; charset=utf-8", html.toByteArray(), mapOf("Content-Security-Policy" to csp, "Vary" to "Accept-Language"))

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.Markup
 import org.json.JSONObject
 import java.util.Date
 import java.util.Locale
@@ -60,7 +61,7 @@ object PaginaCertificado {
         val porSistema = Sistema.entries.filter { it != Sistema.OUTRO }.flatMap { so ->
             listOf("PRIMEIRO_${so.name}" to (if (so == meu) "primeiro" else ""), "ABERTO_${so.name}" to (if (so == meu) "open" else ""))
         } + ("SISTEMA" to (if (meu == Sistema.OUTRO) "não reconhecido (abra o seu abaixo)" else meu.rotulo))
-        for ((k, v) in valores + porSistema) html = html.replace("{{$k}}", escapar(v))
+        for ((k, v) in valores + porSistema) html = html.replace("{{$k}}", Markup.escape(v))
         return html
     }
 
@@ -68,11 +69,4 @@ object PaginaCertificado {
     fun localDoNavegador(idioma: String?): Locale =
         idioma?.split(',')?.firstOrNull()?.substringBefore(';')?.trim()?.takeIf { it.isNotEmpty() && it != "*" }
             ?.let { Locale.forLanguageTag(it) }?.takeIf { it.language.isNotEmpty() } ?: Locale.forLanguageTag("pt-BR")
-
-    fun escapar(t: String): String = buildString(t.length) {
-        for (ch in t) when (ch) {
-            '&' -> append("&amp;"); '<' -> append("&lt;"); '>' -> append("&gt;")
-            '"' -> append("&quot;"); '\'' -> append("&#39;"); else -> append(ch)
-        }
-    }
 }

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.DeviceName
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -7,7 +8,6 @@ import android.content.IntentFilter
 import android.os.Build
 import android.os.PowerManager
 import android.os.SystemClock
-import android.provider.Settings
 import android.util.Log
 import br.paulo.tvlauncher.Desligamento
 import br.paulo.tvlauncher.Fundo
@@ -61,7 +61,7 @@ object AcordarComLg {
         Fundo.rodar("aprender-entrada-lg") {
             Thread.sleep(10_000)   // a LG troca de entrada e de rótulo depois do Active Source do CEC
             val e = VolumeLg.entrada(ctx) ?: return@rodar
-            val nosso = runCatching { Settings.Global.getString(ctx.contentResolver, "device_name") }.getOrNull()
+            val nosso = DeviceName.of(ctx)
             if (acesa(ctx) && LgNetcast.entradaDoChromecast(e, nosso, null) && e.nome != VolumeLg.entradaAprendida(ctx)) {
                 VolumeLg.aprenderEntrada(ctx, e.nome)
                 Log.i(TAG, "entrada do Chromecast na LG: ${e.nome}")
@@ -114,7 +114,7 @@ object AcordarComLg {
         }
         if (acesa(ctx)) { ultimo = "LG ligou, mas o Chromecast já tinha acordado"; return }
         if (e == null) { ultimo = "LG ligou, mas não disse a entrada"; Log.i(TAG, ultimo); return }
-        val nosso = runCatching { Settings.Global.getString(ctx.contentResolver, "device_name") }.getOrNull()
+        val nosso = DeviceName.of(ctx)
         if (!LgNetcast.entradaDoChromecast(e, nosso, VolumeLg.entradaAprendida(ctx))) {
             ultimo = "LG ligou em ${e.nome} (${e.rotulo}): não é o Chromecast, não acordei"
             Log.i(TAG, ultimo)

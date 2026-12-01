@@ -187,7 +187,7 @@ class ModoSimplesActivity : Activity() {
         // vinha. E só diz "avisei" depois que pelo menos um celular aceitou o aviso; senão manda ligar para alguém.
         if (Avisos.podeAvisar(this, Avisos.Tipo.AJUDA)) cards += card(getString(R.string.ms_pedir_ajuda), null, Estilo.ATENCAO) {
             val app = applicationContext
-            val tv = android.provider.Settings.Global.getString(contentResolver, "device_name") ?: "TV"
+            val tv = DeviceName.or(this, "TV")
             val titulo = getString(R.string.ms_pedido_ajuda)
             val texto = getString(R.string.ms_alguem_pediu, tv)
             Fundo.rodar("pedir-ajuda") {

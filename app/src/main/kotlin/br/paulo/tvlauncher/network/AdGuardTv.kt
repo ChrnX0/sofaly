@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.DeviceName
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
@@ -26,7 +27,7 @@ object AdGuardTv {
         AdGuardDns.Api(AdGuardStore.chave(ctx) ?: throw AdGuardDns.Falha(AdGuardDns.Erro.CHAVE_RECUSADA))
 
     private fun nomeTv(ctx: Context): String =
-        android.provider.Settings.Global.getString(ctx.contentResolver, "device_name")?.trim()?.ifEmpty { null } ?: "TV"
+        DeviceName.or(ctx, "TV")
 
     /**
      * Cria (ou reencontra) o servidor e o aparelho da TV na conta e liga o DNS privado nele. Devolve false se o DNS
