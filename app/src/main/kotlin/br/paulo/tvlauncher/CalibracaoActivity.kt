@@ -94,7 +94,7 @@ class CalibracaoActivity : Activity() {
     }
 
     companion object {
-        const val EXTRA_PHONE = "companion_phone"
+        const val EXTRA_PHONE = br.paulo.tvlauncher.companion.CompanionTv.EXTRA_PHONE
     }
 }
 

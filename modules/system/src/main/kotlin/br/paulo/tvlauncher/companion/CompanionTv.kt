@@ -1,12 +1,12 @@
 package br.paulo.tvlauncher.companion
 
 import android.content.Context
+import br.paulo.tvlauncher.AppIdentity
 import android.content.Intent
 import android.hardware.display.DisplayManager
 import android.os.Build
 import android.util.Log
 import android.view.Display
-import br.paulo.tvlauncher.CalibracaoActivity
 import br.paulo.tvlauncher.observer.SofyBus
 import br.paulo.tvlauncher.observer.SofyBusTv
 import org.json.JSONObject
@@ -24,6 +24,8 @@ import org.json.JSONObject
 object CompanionTv {
     private const val TAG = "TvLauncher.Companion"
     const val PREFS = "companion"
+    /** Extra da tela de calibração: aberta pelo celular (CalibracaoActivity). */
+    const val EXTRA_PHONE = "companion_phone"
 
     /**
      * A chave da TV ligada no HDMI. Android 12+ lê o EDID (DeviceProductInfo); antes disso, ou sem EDID, vale "hdmi":
@@ -87,8 +89,8 @@ object CompanionTv {
     fun showPattern(ctx: Context, p: PictureMath.Pattern) {
         phonePattern = p; phoneAt = System.currentTimeMillis()
         val l = listener
-        if (l != null) l() else ctx.startActivity(Intent(ctx, CalibracaoActivity::class.java)
-            .putExtra(CalibracaoActivity.EXTRA_PHONE, true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP))
+        if (l != null) l() else ctx.startActivity(Intent().setClassName(ctx, AppIdentity.className("CalibracaoActivity"))
+            .putExtra(EXTRA_PHONE, true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP))
     }
 
     /** O celular terminou (ou desistiu): a tela de padrões fecha e a TV volta ao que estava. */
@@ -115,7 +117,7 @@ object CompanionTv {
      * O painel grava no processo principal e o Som no fone lê no :player pelo dono (CrossProcessPrefs.kt): um player já
      * aberto vê o atraso novo (achado do revisor, 24/11/2026). Mesmo padrão do EfeitosSom.
      */
-    internal fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 }
 
 /** Regras puras do [CompanionTv] (CompanionRulesTest). */

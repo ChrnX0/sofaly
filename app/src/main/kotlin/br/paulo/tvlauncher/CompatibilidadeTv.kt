@@ -9,12 +9,10 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Process
 import android.os.SystemClock
-import br.paulo.tvlauncher.home.Home
 import br.paulo.tvlauncher.home.WatchNextTv
 import br.paulo.tvlauncher.observer.DesempenhoTv
 import br.paulo.tvlauncher.observer.LevezaTv
 import br.paulo.tvlauncher.observer.RegistroErros
-import br.paulo.tvlauncher.privilege.PrivilegioDO
 import org.json.JSONArray
 
 /**
@@ -77,7 +75,7 @@ object CompatibilidadeTv {
             pm.resolveActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), PackageManager.MATCH_DEFAULT_ONLY)
                 ?.activityInfo?.packageName == ctx.packageName
         }.getOrDefault(false)
-        val googleTv = runCatching { pm.getPackageInfo(Home.LAUNCHERX, 0); true }.getOrDefault(false)
+        val googleTv = runCatching { pm.getPackageInfo(br.paulo.tvlauncher.observer.GoogleHomeTrim.PACKAGE, 0); true }.getOrDefault(false)
         val agora = System.currentTimeMillis()
         val quedas = runCatching { RegistroErros.listar(ctx).count { agora - it.quando < 24 * 3_600_000L && it.daVersao(BuildConfig.VERSION_CODE.toLong()) } }.getOrDefault(0)
         return Compatibilidade.Fatos(
@@ -93,7 +91,7 @@ object CompatibilidadeTv {
             fireOs = pm.hasSystemFeature("amazon.hardware.fire_tv"),
             versaoApp = BuildConfig.VERSION_NAME,
             versaoCode = BuildConfig.VERSION_CODE.toLong(),
-            dono = PrivilegioDO.somosDonos(ctx),
+            dono = TvOwner.isOwner(ctx),
             acessibilidade = TvAccessibility.on,
             homePreferida = homeNossa,
             aberturaMs = DesempenhoTv.aberturaMediana(ctx),

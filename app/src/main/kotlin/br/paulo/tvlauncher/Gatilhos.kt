@@ -17,7 +17,6 @@ import br.paulo.tvlauncher.alarm.Agenda
 import br.paulo.tvlauncher.alarm.Aniversarios
 import br.paulo.tvlauncher.alarm.FiltroRede
 import br.paulo.tvlauncher.alarm.RelogioGatilhos
-import br.paulo.tvlauncher.home.HomeCardsTv
 import br.paulo.tvlauncher.home.MidiaRecente
 import br.paulo.tvlauncher.network.Cenas
 import br.paulo.tvlauncher.settings.Extras
@@ -161,6 +160,9 @@ object Gatilhos {
         } catch (e: Exception) { Log.w(TAG, "rede: $e") }
     }
 
+    /** O cartão "lembretes da casa" da HOME (gancho ligado em CoreHooks: a HOME mora no :app). */
+    @Volatile var aoLembretesCasa: (Context) -> Unit = {}
+
     @Volatile private var conferidoEm = 0L
 
     /** A cada minuto: internet que caiu há 1 min, e os eventos de hora (só se algum tem cena; o trabalho vai ao Fundo). */
@@ -172,7 +174,7 @@ object Gatilhos {
             val antes = conferidoEm.takeIf { it > 0 } ?: (agora - 60_000)
             conferidoEm = agora
             // Lembrete da casa com hora (HomeCards, 18/11/2026): o aviso sai na hora mesmo sem ninguém voltar à HOME.
-            if (Extras.ligado(app, Extras.Chave.CARTAO_LEMBRETE_CASA)) Fundo.rodar("lembretes-casa") { runCatching { HomeCardsTv.avisarLembretes(app) } }
+            if (Extras.ligado(app, Extras.Chave.CARTAO_LEMBRETE_CASA)) Fundo.rodar("lembretes-casa") { runCatching { aoLembretesCasa(app) } }
             val ligados = todos(app).keys.intersect(DE_HORA)
             if (ligados.isEmpty()) return
             Fundo.rodar("gatilhos-hora") {

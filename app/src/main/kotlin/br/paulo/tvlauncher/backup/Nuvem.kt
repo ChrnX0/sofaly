@@ -1,7 +1,7 @@
 package br.paulo.tvlauncher.backup
 
 import br.paulo.tvlauncher.Http
-import br.paulo.tvlauncher.LauncherApp
+import br.paulo.tvlauncher.AppContext
 import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.panel.PastaArquivos
 import br.paulo.tvlauncher.player.ContaMidia
@@ -329,7 +329,7 @@ object Nuvem {
     /** Token de acesso da conta, renovando quando falta menos de 2 minutos. O token de renovação novo é gravado. */
     fun acesso(c: ContaMidia): String = synchronized(cache) {
         cache[c.id]?.let { (t, ate) -> if (System.currentTimeMillis() < ate) return t }
-        val atual = runCatching { MidiaArmazem.conta(LauncherApp.instancia, c.id) }.getOrNull() ?: c
+        val atual = runCatching { MidiaArmazem.conta(AppContext.app, c.id) }.getOrNull() ?: c
         val r = when (c.tipo) {
             ContaMidia.ONEDRIVE -> postarForm("$MS_LOGIN/token", mapOf("client_id" to atual.usuarioId, "grant_type" to "refresh_token",
                 "refresh_token" to atual.token, "scope" to MS_ESCOPOS))
@@ -347,7 +347,7 @@ object Nuvem {
         val t = lerTokens(conferir(r))
         if (t.renovacao != null && t.renovacao != atual.token) {
             // O Box invalida o token velho: se não gravar o novo, a conta pede login de novo na próxima renovação.
-            val gravou = runCatching { MidiaArmazem.salvar(LauncherApp.instancia, atual.copy(token = t.renovacao)) }.getOrNull() != null
+            val gravou = runCatching { MidiaArmazem.salvar(AppContext.app, atual.copy(token = t.renovacao)) }.getOrNull() != null
             if (!gravou) android.util.Log.w("TvLauncher.Nuvem", "não gravei o token de renovação novo (${c.tipo})")
         }
         cache[c.id] = t.acesso to (System.currentTimeMillis() + (t.expiraEmS - 120).coerceAtLeast(60) * 1000)

@@ -32,7 +32,7 @@ import br.paulo.tvlauncher.privilege.JanelaNaFrente
  */
 object Home {
     private const val TAG = "TvLauncher.Home"
-    const val LAUNCHERX = "com.google.android.apps.tv.launcherx"
+    const val LAUNCHERX = br.paulo.tvlauncher.observer.GoogleHomeTrim.PACKAGE   // um nome só (GoogleHomeTrim, :core)
     private const val HOME_DELE = "$LAUNCHERX.home.HomeActivity"
     const val SEGURAR_HOME_MS = 700L
 

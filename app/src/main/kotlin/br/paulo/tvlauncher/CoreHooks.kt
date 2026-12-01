@@ -22,6 +22,7 @@ object CoreHooks {
             }
         }
         br.paulo.tvlauncher.privilege.JanelaNaFrente.protetorPacote = { ProtetorTela.pacote() }
+        br.paulo.tvlauncher.Gatilhos.aoLembretesCasa = { br.paulo.tvlauncher.home.HomeCardsTv.avisarLembretes(it) }
         TvOwner.owner = object : TvOwner.Owner {
             override fun isOwner(ctx: Context) = PrivilegioDO.somosDonos(ctx)
             override fun pinnedVpn(ctx: Context) = PrivilegioDO.vpnFixada(ctx)
