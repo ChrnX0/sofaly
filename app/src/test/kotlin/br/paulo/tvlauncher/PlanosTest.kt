@@ -3,6 +3,7 @@ package br.paulo.tvlauncher
 import br.paulo.tvlauncher.settings.Planos
 import br.paulo.tvlauncher.settings.Planos.Plano
 import br.paulo.tvlauncher.settings.Planos.Recurso
+import br.paulo.tvlauncher.settings.Tema
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -36,6 +37,38 @@ class PlanosTest {
     @Test fun fontesPagas() {
         for (r in listOf(Recurso.FICHAS_TMDB, Recurso.CLIMA_PRO, Recurso.SIMKL_NOTA_TODOS)) assertEquals(r.name, Plano.PRO, Planos.MINIMO[r])
         assertEquals(Plano.ULTRA, Planos.MINIMO[Recurso.CLIMA_3_MODELOS])
+    }
+
+    /** Meu fundo (foto, GIF ou vídeo da pessoa) é do Básico (Paulo, 01/12/2026); o plugin de fundo segue Pro. */
+    @Test fun meuFundoNoBasico() {
+        assertTrue(Tema.MEU.name in Planos.TEMAS_BASICO)
+        assertFalse(Tema.PLUGIN.name in Planos.TEMAS_BASICO)
+        assertEquals(Plano.PRO, Planos.MINIMO[Recurso.PLUGINS])
+    }
+
+    /**
+     * A promessa pública do Paulo (01/12/2026): "o que é grátis continua grátis". Esta é a lista do que o Básico tem
+     * hoje; nada dela pode passar para o Pro ou o Ultra. Se este teste falhou porque um item saiu do Básico, a mudança
+     * quebra a promessa: desfaça. Se falhou porque o Básico GANHOU algo, acrescente aqui (a lista só cresce).
+     */
+    @Test fun promessaDoBasico() {
+        val promessa = "promessa do Paulo de 01/12/2026: o que é grátis continua grátis, nada do Básico vai para um plano pago"
+        val temasHoje = setOf("ESCURO", "GALERIA", "CEU", "MEU")
+        // Recursos com plano mínimo Básico (ou sem linha em MINIMO) em 01/12/2026: nenhum ainda. O resto do Básico
+        // (tela inicial, protetor, despertador, player, rádios...) nem passa por Planos.Recurso.
+        val recursosHoje = emptySet<String>()
+        for (t in temasHoje) assertTrue("tema $t saiu do Básico: $promessa", t in Planos.TEMAS_BASICO)
+        for (r in recursosHoje) {
+            val rec = Recurso.values().firstOrNull { it.name == r }
+            assertTrue("recurso $r sumiu: $promessa", rec != null)
+            assertTrue("recurso $r saiu do Básico: $promessa", Planos.permite(Plano.BASICO, rec!!))
+        }
+        assertTrue("o Básico tem 1 lista de IPTV: $promessa", Planos.listasIptv(Plano.BASICO) >= 1)
+        // A lista só cresce: o que entrar no Básico entra aqui também, para ficar protegido.
+        val temasAgora = Planos.TEMAS_BASICO - temasHoje
+        assertTrue("o Básico ganhou $temasAgora: acrescente em temasHoje", temasAgora.isEmpty())
+        val recursosAgora = Recurso.values().filter { Planos.permite(Plano.BASICO, it) }.map { it.name }.toSet() - recursosHoje
+        assertTrue("o Básico ganhou $recursosAgora: acrescente em recursosHoje", recursosAgora.isEmpty())
     }
 
     /** Toda função paga dos degraus 3 e 4 que já existe na TV tem a trava ligada em algum lugar do código. */

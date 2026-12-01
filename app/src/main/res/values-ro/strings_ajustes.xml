@@ -103,7 +103,7 @@
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
-    <string name="pl_basico_itens">• Ecran principal, screensaver\n• Alarmă, ecran simplu\n• Player și radiouri\n• 1 listă IPTV\n• 2 teme</string>
+    <string name="pl_basico_itens">• Ecran principal, screensaver\n• Alarmă, ecran simplu\n• Player și radiouri\n• 1 listă IPTV\n• 3 teme și propria fotografie</string>
     <string name="pl_pro_itens">• Tot ce are Basic\n• Multe liste IPTV, înregistrare\n• Panou web complet\n• Claude, rutine, Home Assistant\n• Toate temele, copie în cloud</string>
     <string name="pl_ultra_itens">• Tot ce are Pro\n• Vreme mai bună (3 modele)\n• Pagini de film bogate\n• Subtitrări automate\n• Până la 3 TV-uri</string>
     <string name="pl_qr">Scanați cu telefonul pentru a vedea prețurile și a cumpăra.</string>
@@ -111,6 +111,7 @@
     <string name="pl_assinar_preco">Abonează-te · %1$s</string>
     <string name="pl_seu_plano">Planul dvs.</string>
     <string name="pl_loja_indisponivel">Google Play nu a putut deschide achiziția. Verificați internetul și încercați din nou.</string>
+    <string name="pl_promessa">Ce e gratuit rămâne gratuit: nimic din Basic nu va trece vreodată într-un plan plătit.</string>
     <string name="atu_pela_play">Actualizările vin din Google Play.</string>
     <string name="cfg_sec_tema">Temă și fundal</string>
     <string name="cfg_sec_leitura">Citire</string>

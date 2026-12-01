@@ -97,7 +97,7 @@
     <string name="pl_basico">Base</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
-    <string name="pl_basico_itens">• Schermata Home, salvaschermo\n• Sveglia, schermata facile\n• Lettore e radio\n• 1 lista IPTV\n• 2 temi</string>
+    <string name="pl_basico_itens">• Schermata Home, salvaschermo\n• Sveglia, schermata facile\n• Lettore e radio\n• 1 lista IPTV\n• 3 temi e la tua foto</string>
     <string name="pl_pro_itens">• Tutto di Base\n• Più liste IPTV, registrazione\n• Pannello web completo\n• Claude, routine, Home Assistant\n• Tutti i temi, backup nel cloud</string>
     <string name="pl_ultra_itens">• Tutto di Pro\n• Meteo migliore (3 modelli)\n• Schede film complete\n• Sottotitoli automatici\n• Fino a 3 TV</string>
     <string name="pl_qr">Scansiona con il telefono per vedere i prezzi e acquistare.</string>
@@ -105,6 +105,7 @@
     <string name="pl_assinar_preco">Abbonati · %1$s</string>
     <string name="pl_seu_plano">Il tuo piano</string>
     <string name="pl_loja_indisponivel">Google Play non ha aperto l’acquisto. Controlla internet e riprova.</string>
+    <string name="pl_promessa">Ciò che è gratis resta gratis: niente del piano Base passerà mai a un piano a pagamento.</string>
     <string name="atu_pela_play">Gli aggiornamenti arrivano da Google Play.</string>
     <string name="cfg_sec_tema">Tema e sfondo</string>
     <string name="cfg_sec_leitura">Lettura</string>

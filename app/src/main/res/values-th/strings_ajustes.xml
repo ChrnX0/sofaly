@@ -103,7 +103,7 @@
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
-    <string name="pl_basico_itens">• หน้าจอหลัก โปรแกรมรักษาหน้าจอ\n• นาฬิกาปลุก หน้าจอแบบง่าย\n• เครื่องเล่นและวิทยุ\n• รายการ IPTV 1 รายการ\n• 2 ธีม</string>
+    <string name="pl_basico_itens">• หน้าจอหลัก โปรแกรมรักษาหน้าจอ\n• นาฬิกาปลุก หน้าจอแบบง่าย\n• เครื่องเล่นและวิทยุ\n• รายการ IPTV 1 รายการ\n• 3 ธีมและรูปของคุณเอง</string>
     <string name="pl_pro_itens">• ทุกอย่างใน Basic\n• รายการ IPTV หลายรายการ การบันทึก\n• แผงควบคุมเว็บเต็มรูปแบบ\n• Claude กิจวัตร Home Assistant\n• ทุกธีม สำรองข้อมูลบนคลาวด์</string>
     <string name="pl_ultra_itens">• ทุกอย่างใน Pro\n• สภาพอากาศที่ดีกว่า (3 แบบจำลอง)\n• หน้าภาพยนตร์ที่ละเอียด\n• คำบรรยายอัตโนมัติ\n• สูงสุด 3 ทีวี</string>
     <string name="pl_qr">สแกนด้วยโทรศัพท์เพื่อดูราคาและซื้อ</string>
@@ -111,6 +111,7 @@
     <string name="pl_assinar_preco">สมัครสมาชิก · %1$s</string>
     <string name="pl_seu_plano">แพ็กเกจของคุณ</string>
     <string name="pl_loja_indisponivel">Google Play เปิดการซื้อไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง</string>
+    <string name="pl_promessa">ของฟรียังคงฟรี: ไม่มีอะไรใน Basic ที่จะย้ายไปอยู่ในแพ็กเกจที่ต้องจ่ายเงิน</string>
     <string name="atu_pela_play">การอัปเดตมาจาก Google Play</string>
     <string name="cfg_sec_tema">ธีมและพื้นหลัง</string>
     <string name="cfg_sec_leitura">การอ่าน</string>

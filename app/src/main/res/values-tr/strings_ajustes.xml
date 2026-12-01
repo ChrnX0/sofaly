@@ -97,7 +97,7 @@
     <string name="pl_basico">Temel</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
-    <string name="pl_basico_itens">• Ana ekran, ekran koruyucu\n• Alarm, kolay ekran\n• Oynatıcı ve radyolar\n• 1 IPTV listesi\n• 2 tema</string>
+    <string name="pl_basico_itens">• Ana ekran, ekran koruyucu\n• Alarm, kolay ekran\n• Oynatıcı ve radyolar\n• 1 IPTV listesi\n• 3 tema ve kendi fotoğrafınız</string>
     <string name="pl_pro_itens">• Temel’deki her şey\n• Çok sayıda IPTV listesi, kayıt\n• Tam web paneli\n• Claude, rutinler, Home Assistant\n• Tüm temalar, bulut yedeği</string>
     <string name="pl_ultra_itens">• Pro’daki her şey\n• Daha iyi hava durumu (3 model)\n• Zengin film sayfaları\n• Otomatik altyazılar\n• En fazla 3 TV</string>
     <string name="pl_qr">Fiyatları görmek ve satın almak için telefonunuzla tarayın.</string>
@@ -105,6 +105,7 @@
     <string name="pl_assinar_preco">Abone ol · %1$s</string>
     <string name="pl_seu_plano">Planınız</string>
     <string name="pl_loja_indisponivel">Google Play satın almayı açamadı. İnterneti kontrol edip tekrar deneyin.</string>
+    <string name="pl_promessa">Ücretsiz olan ücretsiz kalır: Temel\'deki hiçbir şey asla ücretli bir plana geçmeyecek.</string>
     <string name="atu_pela_play">Güncellemeler Google Play üzerinden gelir.</string>
     <string name="cfg_sec_tema">Tema ve arka plan</string>
     <string name="cfg_sec_leitura">Okuma</string>

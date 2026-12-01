@@ -97,7 +97,7 @@
     <string name="pl_basico">बेसिक</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
-    <string name="pl_basico_itens">• होम स्क्रीन, स्क्रीनसेवर\n• अलार्म, आसान स्क्रीन\n• प्लेयर और रेडियो\n• 1 IPTV सूची\n• 2 थीम</string>
+    <string name="pl_basico_itens">• होम स्क्रीन, स्क्रीनसेवर\n• अलार्म, आसान स्क्रीन\n• प्लेयर और रेडियो\n• 1 IPTV सूची\n• 3 थीम और आपकी अपनी फ़ोटो</string>
     <string name="pl_pro_itens">• बेसिक का सब कुछ\n• कई IPTV सूचियाँ, रिकॉर्डिंग\n• पूरा वेब पैनल\n• Claude, रूटीन, Home Assistant\n• सभी थीम, क्लाउड बैकअप</string>
     <string name="pl_ultra_itens">• Pro का सब कुछ\n• बेहतर मौसम (3 मॉडल)\n• विस्तृत फ़िल्म पेज\n• अपने-आप सबटाइटल\n• 3 टीवी तक</string>
     <string name="pl_qr">कीमतें देखने और खरीदने के लिए फ़ोन से स्कैन करें।</string>
@@ -105,6 +105,7 @@
     <string name="pl_assinar_preco">सदस्यता लें · %1$s</string>
     <string name="pl_seu_plano">आपका प्लान</string>
     <string name="pl_loja_indisponivel">Google Play ख़रीद नहीं खोल सका। इंटरनेट जाँचें और फिर कोशिश करें।</string>
+    <string name="pl_promessa">जो मुफ़्त है, वह मुफ़्त ही रहेगा: बेसिक की कोई भी चीज़ कभी पेड प्लान में नहीं जाएगी।</string>
     <string name="atu_pela_play">अपडेट Google Play से आते हैं।</string>
     <string name="cfg_sec_tema">थीम और पृष्ठभूमि</string>
     <string name="cfg_sec_leitura">पढ़ना</string>
