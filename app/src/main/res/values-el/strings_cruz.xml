@@ -19,12 +19,6 @@
     <string name="cruz_objeto">Αντικείμενο</string>
     <string name="cruz_simbolo">Σύμβολο</string>
     <string name="cruz_duotom">Δίχρωμο</string>
-    <string name="cruz_barra">Επάνω μπάρα</string>
-    <string name="cruz_barra_det">Προφίλ, αναζήτηση, φωνή, καιρός και ρολόι</string>
-    <string name="cruz_barra_recua">Υποχωρεί</string>
-    <string name="cruz_barra_leve">Ελαφριά</string>
-    <string name="cruz_barra_relogio">Μεγάλο ρολόι</string>
-    <string name="cruz_barra_capsulas">Κάψουλες</string>
     <string name="cruz_arte">Εικόνα του στοιχείου στην εστίαση</string>
     <string name="cruz_arte_det">Πίσω από τα στοιχεία, δεξιά</string>
     <string name="cruz_ligada">Ενεργό</string>
@@ -37,7 +31,6 @@
     <string name="cruz_soltar">Ξεκαρφίτσωμα από την κορυφή</string>
     <string name="cruz_tocando">Παίζει: %1$s</string>
     <string name="cruz_precisa_internet">Χρειάζεται internet</string>
-    <string name="cruz_barra_vidro">Γυαλί</string>
     <string name="cruz_ambiente">Λειτουργία περιβάλλοντος</string>
     <string name="cruz_ambiente_det">Μετά από 2 λεπ. αδράνειας, μένουν μόνο η εικόνα και ένα μεγάλο ρολόι</string>
     <string name="cruz_paralaxe">Κινούμενη εικόνα</string>
@@ -80,7 +73,6 @@
     <string name="cruz_pendrive">USB στικ: %1$s</string>
     <string name="casa_fora_titulo">Το Home Assistant είναι εκτός σύνδεσης</string>
     <string name="casa_fora_texto">Ελέγξτε ότι ο διακομιστής του είναι ανοιχτός. Η τηλεόραση ξαναδοκιμάζει μόνη της κάθε λίγα δευτερόλεπτα.</string>
-    <string name="cruz_barra_ilha">Νησί</string>
     <string name="cruz_canto_no_ar">Στον αέρα</string>
     <string name="cruz_canto_gravando">Εγγραφή</string>
     <string name="cruz_canto_tocando">Παίζει</string>

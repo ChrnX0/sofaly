@@ -19,12 +19,6 @@
     <string name="cruz_objeto">Đồ vật</string>
     <string name="cruz_simbolo">Symbol</string>
     <string name="cruz_duotom">Duotone</string>
-    <string name="cruz_barra">Thanh trên cùng</string>
-    <string name="cruz_barra_det">Hồ sơ, tìm kiếm, giọng nói, thời tiết và đồng hồ</string>
-    <string name="cruz_barra_recua">Thu nhỏ</string>
-    <string name="cruz_barra_leve">Nhẹ</string>
-    <string name="cruz_barra_relogio">Đồng hồ lớn</string>
-    <string name="cruz_barra_capsulas">Viên nhộng</string>
     <string name="cruz_arte">Ảnh của mục đang chọn</string>
     <string name="cruz_arte_det">Phía sau các mục, bên phải</string>
     <string name="cruz_ligada">Bật</string>
@@ -37,7 +31,6 @@
     <string name="cruz_soltar">Bỏ ghim khỏi đầu</string>
     <string name="cruz_tocando">Đang phát: %1$s</string>
     <string name="cruz_precisa_internet">Cần internet</string>
-    <string name="cruz_barra_vidro">Kính mờ</string>
     <string name="cruz_ambiente">Chế độ chờ</string>
     <string name="cruz_ambiente_det">Không dùng 2 phút, chỉ còn ảnh và đồng hồ lớn</string>
     <string name="cruz_paralaxe">Ảnh chuyển động</string>
@@ -80,7 +73,6 @@
     <string name="cruz_pendrive">Ổ USB: %1$s</string>
     <string name="casa_fora_titulo">Home Assistant đang ngoại tuyến</string>
     <string name="casa_fora_texto">Hãy kiểm tra máy chủ của nó có đang bật. TV tự thử lại mỗi vài giây.</string>
-    <string name="cruz_barra_ilha">Đảo</string>
     <string name="cruz_canto_no_ar">Đang phát sóng</string>
     <string name="cruz_canto_gravando">Đang ghi</string>
     <string name="cruz_canto_tocando">Đang phát</string>

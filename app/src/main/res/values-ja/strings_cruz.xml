@@ -19,12 +19,6 @@
     <string name="cruz_objeto">オブジェクト</string>
     <string name="cruz_simbolo">シンボル</string>
     <string name="cruz_duotom">ツートン</string>
-    <string name="cruz_barra">上部バー</string>
-    <string name="cruz_barra_det">プロフィール、検索、音声、天気、時計</string>
-    <string name="cruz_barra_recua">控えめ</string>
-    <string name="cruz_barra_leve">ライト</string>
-    <string name="cruz_barra_relogio">大きな時計</string>
-    <string name="cruz_barra_capsulas">カプセル</string>
     <string name="cruz_arte">選択中の項目の画像</string>
     <string name="cruz_arte_det">項目の後ろ、右側</string>
     <string name="cruz_ligada">オン</string>
@@ -37,7 +31,6 @@
     <string name="cruz_soltar">固定を解除</string>
     <string name="cruz_tocando">再生中: %1$s</string>
     <string name="cruz_precisa_internet">インターネットが必要です</string>
-    <string name="cruz_barra_vidro">ガラス</string>
     <string name="cruz_ambiente">アンビエントモード</string>
     <string name="cruz_ambiente_det">2分操作がないとアートと大きな時計だけになります</string>
     <string name="cruz_paralaxe">アートの動き</string>
@@ -80,7 +73,6 @@
     <string name="cruz_pendrive">USB メモリ: %1$s</string>
     <string name="casa_fora_titulo">Home Assistant に接続できません</string>
     <string name="casa_fora_texto">サーバーの電源が入っているか確認してください。テレビは数秒ごとに自動で再接続します。</string>
-    <string name="cruz_barra_ilha">アイランド</string>
     <string name="cruz_canto_no_ar">放送中</string>
     <string name="cruz_canto_gravando">録画中</string>
     <string name="cruz_canto_tocando">再生中</string>

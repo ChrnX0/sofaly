@@ -19,12 +19,6 @@
     <string name="cruz_objeto">Tárgy</string>
     <string name="cruz_simbolo">Szimbólum</string>
     <string name="cruz_duotom">Kéttónusú</string>
-    <string name="cruz_barra">Felső sáv</string>
-    <string name="cruz_barra_det">Profil, keresés, hang, időjárás és óra</string>
-    <string name="cruz_barra_recua">Lépcsős</string>
-    <string name="cruz_barra_leve">Világos</string>
-    <string name="cruz_barra_relogio">Nagy óra</string>
-    <string name="cruz_barra_capsulas">Kapszulák</string>
     <string name="cruz_arte">A kijelölt elem képe</string>
     <string name="cruz_arte_det">Az elemek mögött, jobbra</string>
     <string name="cruz_ligada">Be</string>
@@ -37,7 +31,6 @@
     <string name="cruz_soltar">Kitűzés megszüntetése</string>
     <string name="cruz_tocando">Lejátszás: %1$s</string>
     <string name="cruz_precisa_internet">Internet kell hozzá</string>
-    <string name="cruz_barra_vidro">Üveg</string>
     <string name="cruz_ambiente">Környezeti mód</string>
     <string name="cruz_ambiente_det">2 perc tétlenség után csak a kép és egy nagy óra marad</string>
     <string name="cruz_paralaxe">Mozgó kép</string>
@@ -80,7 +73,6 @@
     <string name="cruz_pendrive">USB-meghajtó: %1$s</string>
     <string name="casa_fora_titulo">A Home Assistant offline</string>
     <string name="casa_fora_texto">Ellenőrizze, hogy a szervere be van-e kapcsolva. A TV néhány másodpercenként magától újrapróbálja.</string>
-    <string name="cruz_barra_ilha">Sziget</string>
     <string name="cruz_canto_no_ar">Adásban</string>
     <string name="cruz_canto_gravando">Felvétel</string>
     <string name="cruz_canto_tocando">Lejátszás</string>

@@ -19,12 +19,6 @@
     <string name="cruz_objeto">วัตถุ</string>
     <string name="cruz_simbolo">Symbol</string>
     <string name="cruz_duotom">Duotone</string>
-    <string name="cruz_barra">แถบด้านบน</string>
-    <string name="cruz_barra_det">โปรไฟล์ ค้นหา เสียง สภาพอากาศ และนาฬิกา</string>
-    <string name="cruz_barra_recua">ถอยไปด้านหลัง</string>
-    <string name="cruz_barra_leve">สว่าง</string>
-    <string name="cruz_barra_relogio">นาฬิกาใหญ่</string>
-    <string name="cruz_barra_capsulas">แคปซูล</string>
     <string name="cruz_arte">ภาพของรายการที่เลือก</string>
     <string name="cruz_arte_det">ด้านหลังรายการ ทางขวา</string>
     <string name="cruz_ligada">เปิด</string>
@@ -37,7 +31,6 @@
     <string name="cruz_soltar">เลิกปักหมุดจากด้านบน</string>
     <string name="cruz_tocando">กำลังเล่น: %1$s</string>
     <string name="cruz_precisa_internet">ต้องใช้อินเทอร์เน็ต</string>
-    <string name="cruz_barra_vidro">กระจก</string>
     <string name="cruz_ambiente">โหมดแอมเบียนต์</string>
     <string name="cruz_ambiente_det">เมื่อว่าง 2 นาที จะเหลือเพียงภาพและนาฬิกาใหญ่</string>
     <string name="cruz_paralaxe">ภาพเคลื่อนไหว</string>
@@ -80,7 +73,6 @@
     <string name="cruz_pendrive">ไดรฟ์ USB: %1$s</string>
     <string name="casa_fora_titulo">Home Assistant ออฟไลน์</string>
     <string name="casa_fora_texto">ตรวจสอบว่าเซิร์ฟเวอร์เปิดอยู่ ทีวีจะลองอีกครั้งเองทุกๆ ไม่กี่วินาที</string>
-    <string name="cruz_barra_ilha">เกาะ</string>
     <string name="cruz_canto_no_ar">กำลังออกอากาศ</string>
     <string name="cruz_canto_gravando">กำลังบันทึก</string>
     <string name="cruz_canto_tocando">กำลังเล่น</string>

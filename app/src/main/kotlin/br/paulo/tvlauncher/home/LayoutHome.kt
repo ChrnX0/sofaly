@@ -58,25 +58,6 @@ object LayoutHome {
         IconeCruz.Estilo.AZULEJO -> R.string.cruz_azulejo
     }
 
-    /**
-     * Barra de cima na cruz (17/11/2026, Paulo: "quero todas as opções"):
-     * - [BarraCruz.ILHA] (PADRÃO desde 18/11/2026, a mistura A+B+D do estudo da barra, ver BarraIlha): recolhe como a Recua;
-     *   no centro a pílula com a hora cresce com o que está acontecendo; no canto, uma linha sobre a categoria em foco;
-     * - [BarraCruz.RECUA] (padrão até a Ilha; o Vidro foi padrão por algumas horas em 18/11/2026 e o dono preferiu a que recolhe): com a cruz em foco, só hora e tempo, pequenos; ▲ traz a barra inteira e a cruz desce;
-     * - [BarraCruz.LEVE]: a barra sempre à mostra, sem as cápsulas de vidro;
-     * - [BarraCruz.RELOGIO]: como a Recua, e um relógio grande com data e tempo no canto livre de baixo;
-     * - [BarraCruz.HOJE]: a barra de cápsulas de sempre;
-     * - [BarraCruz.VIDRO] (onda 3, 18/11/2026): a barra sempre à mostra numa faixa só de vidro parado.
-     * A ordem é a guardada nas preferências (o número): opção nova entra no FIM.
-     */
-    enum class BarraCruz { RECUA, LEVE, RELOGIO, HOJE, VIDRO, ILHA }
-    const val CHAVE_BARRA = "cruz_barra"
-    fun barraCruz(ctx: Context) = barraCruz(Extras.numero(ctx, CHAVE_BARRA, BarraCruz.ILHA.ordinal))
-    fun barraCruz(valor: Int) = BarraCruz.entries.getOrElse(valor) { BarraCruz.ILHA }
-    fun definirBarraCruz(ctx: Context, b: BarraCruz) = Extras.definirNumero(ctx, CHAVE_BARRA, b.ordinal)
-    fun proximaBarraCruz(ctx: Context) = BarraCruz.entries.let { it[(barraCruz(ctx).ordinal + 1) % it.size] }
-        .also { definirBarraCruz(ctx, it) }
-
     /** Arte do item em foco atrás da cruz (capa à direita, sobre o fundo escolhido em Tema). Ligada de fábrica. */
     const val CHAVE_ARTE = "cruz_arte"
     fun arteCruz(ctx: Context) = Extras.numero(ctx, CHAVE_ARTE, 1) != 0

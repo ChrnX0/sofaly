@@ -19,12 +19,6 @@
     <string name="cruz_objeto">Objeto</string>
     <string name="cruz_simbolo">Símbolo</string>
     <string name="cruz_duotom">Duotom</string>
-    <string name="cruz_barra">Barra de cima</string>
-    <string name="cruz_barra_det">Perfil, busca, voz, tempo e relógio</string>
-    <string name="cruz_barra_recua">Recua</string>
-    <string name="cruz_barra_leve">Leve</string>
-    <string name="cruz_barra_relogio">Relógio grande</string>
-    <string name="cruz_barra_capsulas">Cápsulas</string>
     <string name="cruz_arte">Arte do item em foco</string>
     <string name="cruz_arte_det">Atrás dos itens, à direita</string>
     <string name="cruz_ligada">Ligada</string>
@@ -37,7 +31,6 @@
     <string name="cruz_soltar">Tirar do topo</string>
     <string name="cruz_tocando">Tocando: %1$s</string>
     <string name="cruz_precisa_internet">Precisa de internet</string>
-    <string name="cruz_barra_vidro">Vidro</string>
     <string name="cruz_ambiente">Modo ambiente</string>
     <string name="cruz_ambiente_det">Parada 2 min, ficam só a arte e a hora grande</string>
     <string name="cruz_paralaxe">Movimento da arte</string>
@@ -80,7 +73,6 @@
     <string name="cruz_pendrive">Pendrive: %1$s</string>
     <string name="casa_fora_titulo">O Home Assistant está fora do ar</string>
     <string name="casa_fora_texto">Confira se o servidor dele está ligado. A TV tenta de novo sozinha a cada poucos segundos.</string>
-    <string name="cruz_barra_ilha">Ilha</string>
     <string name="cruz_canto_no_ar">No ar</string>
     <string name="cruz_canto_gravando">Gravando</string>
     <string name="cruz_canto_tocando">Tocando</string>

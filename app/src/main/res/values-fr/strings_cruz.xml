@@ -19,12 +19,6 @@
     <string name="cruz_objeto">Objet</string>
     <string name="cruz_simbolo">Symbole</string>
     <string name="cruz_duotom">Bichrome</string>
-    <string name="cruz_barra">Barre du haut</string>
-    <string name="cruz_barra_det">Profil, recherche, voix, météo et heure</string>
-    <string name="cruz_barra_recua">Discrète</string>
-    <string name="cruz_barra_leve">Légère</string>
-    <string name="cruz_barra_relogio">Grande horloge</string>
-    <string name="cruz_barra_capsulas">Capsules</string>
     <string name="cruz_arte">Image de l\'élément sélectionné</string>
     <string name="cruz_arte_det">Derrière les éléments, à droite</string>
     <string name="cruz_ligada">Activée</string>
@@ -37,7 +31,6 @@
     <string name="cruz_soltar">Désépingler</string>
     <string name="cruz_tocando">En cours : %1$s</string>
     <string name="cruz_precisa_internet">Nécessite Internet</string>
-    <string name="cruz_barra_vidro">Verre</string>
     <string name="cruz_ambiente">Mode ambiance</string>
     <string name="cruz_ambiente_det">Après 2 min sans bouger, seuls l’image et une grande horloge restent</string>
     <string name="cruz_paralaxe">Image en mouvement</string>
@@ -80,7 +73,6 @@
     <string name="cruz_pendrive">Clé USB : %1$s</string>
     <string name="casa_fora_titulo">Home Assistant ne répond pas</string>
     <string name="casa_fora_texto">Vérifiez que son serveur est allumé. La TV réessaie toute seule toutes les quelques secondes.</string>
-    <string name="cruz_barra_ilha">Île</string>
     <string name="cruz_canto_no_ar">À l’antenne</string>
     <string name="cruz_canto_gravando">Enregistre</string>
     <string name="cruz_canto_tocando">En lecture</string>

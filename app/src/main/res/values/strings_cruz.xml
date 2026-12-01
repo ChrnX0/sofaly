@@ -19,12 +19,6 @@
     <string name="cruz_objeto">Object</string>
     <string name="cruz_simbolo">Symbol</string>
     <string name="cruz_duotom">Duotone</string>
-    <string name="cruz_barra">Top bar</string>
-    <string name="cruz_barra_det">Profile, search, voice, weather and clock</string>
-    <string name="cruz_barra_recua">Steps back</string>
-    <string name="cruz_barra_leve">Light</string>
-    <string name="cruz_barra_relogio">Big clock</string>
-    <string name="cruz_barra_capsulas">Capsules</string>
     <string name="cruz_arte">Art of the item in focus</string>
     <string name="cruz_arte_det">Behind the items, on the right</string>
     <string name="cruz_ligada">On</string>
@@ -37,7 +31,6 @@
     <string name="cruz_soltar">Unpin from top</string>
     <string name="cruz_tocando">Playing: %1$s</string>
     <string name="cruz_precisa_internet">Needs the internet</string>
-    <string name="cruz_barra_vidro">Glass</string>
     <string name="cruz_ambiente">Ambient mode</string>
     <string name="cruz_ambiente_det">Idle for 2 min, only the art and a big clock stay</string>
     <string name="cruz_paralaxe">Moving art</string>
@@ -80,7 +73,6 @@
     <string name="cruz_pendrive">USB drive: %1$s</string>
     <string name="casa_fora_titulo">Home Assistant is offline</string>
     <string name="casa_fora_texto">Check that its server is on. The TV tries again by itself every few seconds.</string>
-    <string name="cruz_barra_ilha">Island</string>
     <string name="cruz_canto_no_ar">On air</string>
     <string name="cruz_canto_gravando">Recording</string>
     <string name="cruz_canto_tocando">Playing</string>

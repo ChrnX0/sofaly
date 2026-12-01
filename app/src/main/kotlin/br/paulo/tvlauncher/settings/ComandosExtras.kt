@@ -219,11 +219,7 @@ object ComandosExtras {
             Extras.definirTexto(ctx, HoraDormir.CHAVE_PERMITIDOS, it) }.ifEmpty { "lista vazia: só os essenciais abrem" }
         "recado_link" -> PainelExtras.novoLinkRecado(ctx)
         "tecla" -> teclaFalsa(i)
-        // Barra de cima da cruz (ilha, recua, leve, relogio, hoje, vidro) e o movimento dos ícones (MovimentoAdaptativo).
-        "barra" -> (i.getStringExtra("nome") ?: "").let { n ->
-            LayoutHome.BarraCruz.entries.firstOrNull { it.name.equals(n, true) }?.let { LayoutHome.definirBarraCruz(ctx, it); "barra=${it.name} (aperte HOME)" }
-                ?: "barra=${LayoutHome.barraCruz(ctx)}; opções: ${LayoutHome.BarraCruz.entries.joinToString { it.name.lowercase() }}"
-        }
+        // O movimento dos ícones (MovimentoAdaptativo).
         "movimento" -> MovimentoAdaptativo.comando(ctx, i.getStringExtra("nivel"))
         // Jeito da HOME (26/11/2026): cross, bar, strip, rows (Fileiras, clone do Projectivy). Aperte HOME depois.
         // Medição das telas de entrada (30/11/2026, #714): o mesmo para a CruzOuvir (Rádio, Podcasts, Jogos); reabra a tela.

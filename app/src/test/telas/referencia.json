@@ -152,44 +152,6 @@
   "contraste": [],
   "semNome": []
  },
- "ar\/home-leve": {
-  "menorSp": 15,
-  "foco": true,
-  "cortes": [],
-  "sobrepostos": [],
-  "soCor": [],
-  "contraste": [],
-  "semNome": []
- },
- "ar\/home-recua": {
-  "menorSp": 18,
-  "foco": true,
-  "cortes": [],
-  "sobrepostos": [],
-  "soCor": [],
-  "contraste": [],
-  "semNome": []
- },
- "ar\/home-relogio": {
-  "menorSp": 18,
-  "foco": true,
-  "cortes": [],
-  "sobrepostos": [
-   "مشاهدة × ١٢ : ٠٠"
-  ],
-  "soCor": [],
-  "contraste": [],
-  "semNome": []
- },
- "ar\/home-vidro": {
-  "menorSp": 15,
-  "foco": true,
-  "cortes": [],
-  "sobrepostos": [],
-  "soCor": [],
-  "contraste": [],
-  "semNome": []
- },
  "ar\/jogos": {
   "menorSp": 18,
   "foco": true,
@@ -417,42 +379,6 @@
  },
  "en\/home-ac": {
   "menorSp": 18,
-  "foco": true,
-  "cortes": [],
-  "sobrepostos": [],
-  "soCor": [],
-  "contraste": [],
-  "semNome": []
- },
- "en\/home-leve": {
-  "menorSp": 15,
-  "foco": true,
-  "cortes": [],
-  "sobrepostos": [],
-  "soCor": [],
-  "contraste": [],
-  "semNome": []
- },
- "en\/home-recua": {
-  "menorSp": 18,
-  "foco": true,
-  "cortes": [],
-  "sobrepostos": [],
-  "soCor": [],
-  "contraste": [],
-  "semNome": []
- },
- "en\/home-relogio": {
-  "menorSp": 18,
-  "foco": true,
-  "cortes": [],
-  "sobrepostos": [],
-  "soCor": [],
-  "contraste": [],
-  "semNome": []
- },
- "en\/home-vidro": {
-  "menorSp": 15,
   "foco": true,
   "cortes": [],
   "sobrepostos": [],
@@ -694,42 +620,6 @@
   "contraste": [],
   "semNome": []
  },
- "pt\/home-leve": {
-  "menorSp": 15,
-  "foco": true,
-  "cortes": [],
-  "sobrepostos": [],
-  "soCor": [],
-  "contraste": [],
-  "semNome": []
- },
- "pt\/home-recua": {
-  "menorSp": 18,
-  "foco": true,
-  "cortes": [],
-  "sobrepostos": [],
-  "soCor": [],
-  "contraste": [],
-  "semNome": []
- },
- "pt\/home-relogio": {
-  "menorSp": 18,
-  "foco": true,
-  "cortes": [],
-  "sobrepostos": [],
-  "soCor": [],
-  "contraste": [],
-  "semNome": []
- },
- "pt\/home-vidro": {
-  "menorSp": 15,
-  "foco": true,
-  "cortes": [],
-  "sobrepostos": [],
-  "soCor": [],
-  "contraste": [],
-  "semNome": []
- },
  "pt\/jogos": {
   "menorSp": 18,
   "foco": true,
@@ -957,42 +847,6 @@
  },
  "tlh\/home-ac": {
   "menorSp": 18,
-  "foco": true,
-  "cortes": [],
-  "sobrepostos": [],
-  "soCor": [],
-  "contraste": [],
-  "semNome": []
- },
- "tlh\/home-leve": {
-  "menorSp": 15,
-  "foco": true,
-  "cortes": [],
-  "sobrepostos": [],
-  "soCor": [],
-  "contraste": [],
-  "semNome": []
- },
- "tlh\/home-recua": {
-  "menorSp": 18,
-  "foco": true,
-  "cortes": [],
-  "sobrepostos": [],
-  "soCor": [],
-  "contraste": [],
-  "semNome": []
- },
- "tlh\/home-relogio": {
-  "menorSp": 18,
-  "foco": true,
-  "cortes": [],
-  "sobrepostos": [],
-  "soCor": [],
-  "contraste": [],
-  "semNome": []
- },
- "tlh\/home-vidro": {
-  "menorSp": 15,
   "foco": true,
   "cortes": [],
   "sobrepostos": [],
