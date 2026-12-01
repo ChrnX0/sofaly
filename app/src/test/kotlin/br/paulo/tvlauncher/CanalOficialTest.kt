@@ -59,4 +59,9 @@ class CanalOficialTest {
         assertEquals(listOf("x:1", "x:2", "oficial:bra"), r.map { it.id })
         assertEquals(10, r.last().numero)
     }
+
+    @Test fun comListaDeFabricaVaziaOsCanaisDoUsuarioFicamIguais() {
+        val meu = listOf(Canal(id = "x:1", nome = "A", numero = 1, url = "https://u/1"))
+        assertEquals(meu, CanalOficiais.juntar(meu, CanalOficiais.DE_FABRICA))
+    }
 }

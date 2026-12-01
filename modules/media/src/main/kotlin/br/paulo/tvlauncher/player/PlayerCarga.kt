@@ -60,9 +60,16 @@ object PlayerCarga {
         GuiaBanco.apagar(arquivoGuia(ctx)); guiaJsonAntigo(ctx).delete(); arquivoAdiante(ctx).delete()
     }
 
-    /** Canais de todas as contas, juntos e sem número repetido. */
+    /**
+     * Canais de todas as contas, juntos e sem número repetido, e depois o catálogo oficial curado (TV ao vivo grátis,
+     * [CanalOficiais]) sem repetir o que o usuário já tem. É o mesmo funil do player, do painel, da voz e do parental,
+     * então o canal do catálogo já tem guia, favorito e bloqueio. A lista de fábrica começa vazia: nada muda até um
+     * canal ter os termos conferidos.
+     */
     fun canais(ctx: Context, forcar: Boolean = false): List<Canal> =
-        PlayerDados.juntar(PlayerArmazem.fontes(ctx).map { it to canaisDaFonte(ctx, it, forcar) })
+        comCatalogo(PlayerDados.juntar(PlayerArmazem.fontes(ctx).map { it to canaisDaFonte(ctx, it, forcar) }))
+
+    private fun comCatalogo(doUsuario: List<Canal>): List<Canal> = CanalOficiais.juntar(doUsuario, CanalOficiais.DE_FABRICA)
 
     /**
      * Canais para a voz e o Claude ("coloca na Globo", CanalTv): só o cache, MESMO vencido. NUNCA baixa: baixar uma lista
@@ -70,10 +77,10 @@ object PlayerCarga {
      * a TV ao vivo uma vez", e o player grava o cache quando abre). Ids e números iguais aos do player (mesmo juntar).
      */
     fun canaisDoCache(ctx: Context): List<Canal> =
-        PlayerDados.juntar(PlayerArmazem.fontes(ctx).map { f ->
+        comCatalogo(PlayerDados.juntar(PlayerArmazem.fontes(ctx).map { f ->
             val cache = arquivoCanais(ctx, f.id)
             f to (if (cache.exists()) runCatching { PlayerDados.canaisDeJson(cache.readText(), f) }.getOrDefault(emptyList()) else emptyList())
-        })
+        }))
 
     /** Os programas guardados de alguns canais, lidos em fluxo do cache do guia (nunca baixa). Sem cache: guia vazio. */
     fun guiaDoCache(ctx: Context, guiaIds: Set<String>): Guia {
