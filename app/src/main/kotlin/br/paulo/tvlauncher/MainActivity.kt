@@ -99,7 +99,6 @@ import br.paulo.tvlauncher.home.menuTodos
 import br.paulo.tvlauncher.home.montarIlha
 import br.paulo.tvlauncher.home.ilhaNoCanto
 import br.paulo.tvlauncher.home.asaDeslize
-import br.paulo.tvlauncher.home.mundoNaIlha
 import br.paulo.tvlauncher.home.prateleirasManuais
 import br.paulo.tvlauncher.home.prefsApps
 import br.paulo.tvlauncher.home.reagendarAmbiente
@@ -437,7 +436,7 @@ class MainActivity : Activity() {
         "${AltoContraste.ligado(this)}|${TamanhoTexto.atual(this)}|${PacoteIcones.versao(this)}|${LayoutHome.iconesTrocados(this)}|" +
         "${br.paulo.tvlauncher.settings.FontChoice.currentId(this)}|${br.paulo.tvlauncher.settings.ClockStyle.format(this)}|${br.paulo.tvlauncher.settings.ClockStyle.color(this)}|" +
         "${br.paulo.tvlauncher.settings.CardStyle.assinatura(this)}|${br.paulo.tvlauncher.settings.BackgroundStyle.assinatura(this)}|" +
-        "${br.paulo.tvlauncher.home.AppChannels.mode(this)}|${br.paulo.tvlauncher.home.CrossRhythm.ler(this)}|${br.paulo.tvlauncher.home.WorldLabel.place(this)}|" +
+        "${br.paulo.tvlauncher.home.AppChannels.mode(this)}|${br.paulo.tvlauncher.home.CrossRhythm.ler(this)}|" +
         "${br.paulo.tvlauncher.home.AllAppsLayout.mode(this)}|${br.paulo.tvlauncher.home.ContinueOption.on(this)}|" +
         "${br.paulo.tvlauncher.home.WorldOptions.signature(this)}|${br.paulo.tvlauncher.home.BottomBar.mode(this)}|" +
         br.paulo.tvlauncher.home.StripHome.options(this).signature() + "|" + br.paulo.tvlauncher.home.StripBackground.choice(this)   // ajuste fino (21/11/2026); Continuar e só ícone (23/11)
@@ -2274,7 +2273,7 @@ class MainActivity : Activity() {
         // A barra única (mundo ▲ ▼, cards ◀ ▶) é a HOME inteira (01/12/2026); cards com a arte de TV de cada app.
         c.opcoesFaixa = br.paulo.tvlauncher.home.StripHome.options(this)
         c.bannerDe = { item, pronto -> bannerDaFaixa(item, pronto) }
-        c.aoMudar = { cat, item -> arteDoItem(item); vitrineDoItem(item); mundoNaIlha(cat) }
+        c.aoMudar = { cat, item -> arteDoItem(item); vitrineDoItem(item) }
         // Proposta B dos cartões dos apps: a vitrine no alto à direita, acima da linha das categorias (AppShowcase).
         if (br.paulo.tvlauncher.home.AppChannels.mode(this) == br.paulo.tvlauncher.home.AppChannels.Mode.SHOWCASE)
             vitrine = br.paulo.tvlauncher.home.AppShowcase(this, fonteUi, Typeface.create(fonteUi, Typeface.BOLD)).also {
@@ -2456,9 +2455,6 @@ class MainActivity : Activity() {
     // ------------------------------------------------------------------ barra Ilha (A+B+D, 18/11/2026; ver BarraIlha)
 
     internal var ilhaPilula: LinearLayout? = null
-    internal var ilhaMundo: LinearLayout? = null
-    internal var ilhaMundoIcone: ImageView? = null
-    internal var ilhaMundoNome: TextView? = null
     internal var ilhaExtra: LinearLayout? = null
     internal var ilhaIcone: ImageView? = null
     internal var ilhaBarras: BarrasSom? = null
