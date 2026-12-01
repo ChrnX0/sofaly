@@ -37,6 +37,7 @@ CasaActivity.kt letra 1
 CasasActivity.kt dicas 1
 CenasActivity.kt dicas 1
 CeuDeVerdade.kt cor 4
+CrossLook.kt cor 1
 ColunaCategorias.kt cor 2
 ConectarClaudeActivity.kt letra 1
 ConfigDoors.kt letra 1
@@ -70,7 +71,7 @@ FotoPerfilActivity.kt letra 1
 Fundos.kt cor 6
 GloboRadios.kt cor 4
 GuardarDadosActivity.kt titulo 1
-HomeCruz.kt cor 2
+HomeCruz.kt cor 1
 HomeCruz.kt letra 8
 HomeIsland.kt cor 3
 HomeIsland.kt letra 1

@@ -199,7 +199,7 @@ object ModoHospede {
     fun talvezBoasVindas(a: Activity) {
         if (!ativo(a) || !prefs(a).getBoolean(BOAS_VINDAS, false)) return
         prefs(a).edit().putBoolean(BOAS_VINDAS, false).apply()
-        try { a.startActivity(Intent(a, HospedeBoasVindasActivity::class.java)) } catch (_: Exception) {}
+        try { a.startActivity(TvScreens.intent(a, TvScreens.GUEST_WELCOME)) } catch (_: Exception) {}
     }
 }
 

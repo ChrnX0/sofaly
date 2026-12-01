@@ -23,7 +23,7 @@ object IconSetArt {
 
     /** Quem lê os arquivos: o do app (um teste pode trocar). */
     @Volatile var assets: AssetManager? = null
-        get() = field ?: runCatching { br.paulo.tvlauncher.LauncherApp.instancia.assets }.getOrNull()
+        get() = field ?: runCatching { br.paulo.tvlauncher.AppContext.app.assets }.getOrNull()
 
     // ~12 MB: as duas camadas de ~18 ícones de um conjunto (432 KB cada em ARGB_8888)
     private val cache = object : LruCache<String, Bitmap>(12 * 1024 * 1024) {

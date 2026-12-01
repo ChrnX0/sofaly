@@ -11,7 +11,6 @@ import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.view.View
-import br.paulo.tvlauncher.AboutActivity
 import br.paulo.tvlauncher.DesignTokens
 import br.paulo.tvlauncher.settings.Fontes
 
@@ -23,7 +22,7 @@ import br.paulo.tvlauncher.settings.Fontes
  *
  * Desenhada em código, a partir do mesmo SVG da marca (quadro 120 x 112): nítida em qualquer tamanho e sem PNG.
  * Onde aparece: a abertura ao ligar ([SplashOverlay]), o topo das Configurações, a tela "Sobre a Sofaly"
- * ([AboutActivity]) e o canto do protetor de tela. A HOME não tem a logo fixa (decidido com o Paulo: brigaria com a barra).
+ * (`AboutActivity`) e o canto do protetor de tela. A HOME não tem a logo fixa (decidido com o Paulo: brigaria com a barra).
  */
 object SofalyLogo {
     /** Cores da marca: laranja do sofá (fundo escuro), o mesmo mais escuro (fundo claro), creme do texto e o miolo da tela. */

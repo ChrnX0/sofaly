@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.TvScreens
 import android.app.Activity
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -20,7 +21,6 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.TextView
-import br.paulo.tvlauncher.ConfigLauncherActivity
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Rtl
@@ -482,8 +482,8 @@ fun vazioDoCatalogo(act: Activity, titulo: String): View {
     val botao = Estilo.botao(act, act.getString(R.string.vod_adicionar_lista)).apply {
         isFocusable = true
         setOnClickListener {
-            act.startActivity(android.content.Intent(act, ConfigLauncherActivity::class.java)
-                .putExtra(ConfigLauncherActivity.EXTRA_ABA, ConfigLauncherActivity.ABA_CONTA))
+            act.startActivity(TvScreens.intent(act, TvScreens.CONFIG)
+                .putExtra(TvScreens.CONFIG_EXTRA_TAB, TvScreens.CONFIG_TAB_ACCOUNT))
         }
     }
     return Estilo.estadoVazio(act, null, titulo, act.getString(R.string.vod_vazio_texto), botao)

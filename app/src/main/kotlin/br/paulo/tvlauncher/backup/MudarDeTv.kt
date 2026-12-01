@@ -1,11 +1,11 @@
 package br.paulo.tvlauncher.backup
 
+import br.paulo.tvlauncher.TvScreens
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.util.Log
 import br.paulo.tvlauncher.Config
-import br.paulo.tvlauncher.FilaAppsActivity
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.PainelApps
 import br.paulo.tvlauncher.resources.R
@@ -187,6 +187,6 @@ object MudarDeTv {
         val p = prefs(ctx)
         if (!p.getBoolean("abrir", false)) return
         p.edit().putBoolean("abrir", false).apply()
-        runCatching { ctx.startActivity(Intent(ctx, FilaAppsActivity::class.java)) }
+        runCatching { ctx.startActivity(TvScreens.intent(ctx, TvScreens.APP_QUEUE)) }
     }
 }

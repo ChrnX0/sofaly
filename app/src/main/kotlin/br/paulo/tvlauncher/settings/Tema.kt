@@ -2,7 +2,7 @@ package br.paulo.tvlauncher.settings
 
 import android.content.Context
 import android.graphics.Typeface
-import br.paulo.tvlauncher.LauncherApp
+import br.paulo.tvlauncher.AppContext
 import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.home.FundoMeuDados
@@ -105,7 +105,7 @@ object Fontes {
     }
 
     /** O mesmo, sem precisar de um Context à mão (usa o do app). Serve nos lugares que só tinham Typeface.create(...). */
-    fun nunito(peso: Int): Typeface = nunito(LauncherApp.instancia, peso)
+    fun nunito(peso: Int): Typeface = nunito(AppContext.app, peso)
 
     /**
      * Manrope (OFL), pesos 500 e 700: a linha do mundo da barra única (Paulo, 24/11/2026: a Nunito ficou "redondinha
