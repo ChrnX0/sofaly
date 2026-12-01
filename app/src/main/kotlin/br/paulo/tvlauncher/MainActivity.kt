@@ -132,7 +132,6 @@ import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.PlayerFiltro
 import br.paulo.tvlauncher.player.PlayerLogos
 import br.paulo.tvlauncher.player.Posicao
-import br.paulo.tvlauncher.player.item
 import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.Privilegio
 import br.paulo.tvlauncher.privilege.PrivilegioDO

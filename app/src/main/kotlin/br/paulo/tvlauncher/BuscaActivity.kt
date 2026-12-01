@@ -19,7 +19,6 @@ import android.widget.LinearLayout
 import br.paulo.tvlauncher.alarm.Lembretes
 import br.paulo.tvlauncher.home.BibliotecaIndice
 import br.paulo.tvlauncher.home.BibliotecaUnica
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.listen.Radios
 import br.paulo.tvlauncher.mcp.CaixaComando
 import br.paulo.tvlauncher.mcp.CaixaComandoTv

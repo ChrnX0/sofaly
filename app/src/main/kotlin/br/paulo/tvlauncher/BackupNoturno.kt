@@ -18,7 +18,6 @@ import br.paulo.tvlauncher.backup.CofreBackup
 import br.paulo.tvlauncher.backup.DriveBackup
 import br.paulo.tvlauncher.backup.EnsaioRestauracao
 import br.paulo.tvlauncher.backup.NuvemBackup
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.observer.RegistroErros
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.panel.Smb

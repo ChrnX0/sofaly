@@ -30,7 +30,6 @@ import br.paulo.tvlauncher.home.MovimentoAdaptativo
 import br.paulo.tvlauncher.home.criarFundo
 import br.paulo.tvlauncher.observer.SofyDrawable
 import br.paulo.tvlauncher.observer.SofyPolicy
-import br.paulo.tvlauncher.player.item
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.Fontes
 import br.paulo.tvlauncher.settings.Tema

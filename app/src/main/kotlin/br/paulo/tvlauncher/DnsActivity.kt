@@ -20,7 +20,6 @@ import android.widget.ScrollView
 import android.widget.TextView
 import br.paulo.tvlauncher.network.Dns
 import br.paulo.tvlauncher.network.DnsSeguro
-import br.paulo.tvlauncher.player.salvar
 import java.util.concurrent.Executors
 
 private const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT

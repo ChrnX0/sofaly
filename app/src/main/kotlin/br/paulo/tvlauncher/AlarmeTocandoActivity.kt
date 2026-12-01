@@ -30,7 +30,6 @@ import br.paulo.tvlauncher.network.TvWakeRetry
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.PlayerEngine
-import br.paulo.tvlauncher.player.item
 import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.screensaver.RelogioTela
 import br.paulo.tvlauncher.settings.Fontes

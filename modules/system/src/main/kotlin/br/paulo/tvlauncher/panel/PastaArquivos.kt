@@ -4,7 +4,6 @@ import br.paulo.tvlauncher.backup.PastaBox
 import br.paulo.tvlauncher.backup.PastaDrive
 import br.paulo.tvlauncher.backup.PastaDropbox
 import br.paulo.tvlauncher.backup.PastaOneDrive
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.player.ContaMidia
 import br.paulo.tvlauncher.player.MidiaContas
 import java.io.File

@@ -31,7 +31,6 @@ import br.paulo.tvlauncher.backup.RetornoNuvem
 import br.paulo.tvlauncher.home.BibliotecaIndice
 import br.paulo.tvlauncher.home.BibliotecaUnica
 import br.paulo.tvlauncher.home.IconeMidia
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.input.LeitorNomes
 import br.paulo.tvlauncher.input.SegurarOk
 import br.paulo.tvlauncher.network.Descoberta
@@ -58,8 +57,6 @@ import br.paulo.tvlauncher.player.Jellyfin
 import br.paulo.tvlauncher.player.MidiaArmazem
 import br.paulo.tvlauncher.player.MidiaContas
 import br.paulo.tvlauncher.player.Plex
-import br.paulo.tvlauncher.player.item
-import br.paulo.tvlauncher.player.salvar
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
@@ -1231,7 +1228,7 @@ class MidiaRedeActivity : Activity() {
                     org.json.JSONObject(Nuvem.conferir(Nuvem.get("${Nuvem.GRAPH}/me/drive?\$select=owner", tokens.acesso)))
                         .optJSONObject("owner")?.optJSONObject("user")?.optString("displayName")
                 }.getOrNull()?.takeIf { it.isNotBlank() } ?: "OneDrive"
-                if (!cancelar.get()) salvarNuvem(ContaMidia.ONEDRIVE, "OneDrive", nome, appId, tokens.renovacao, estado)
+                if (!cancelar.get()) salvarNuvem(ContaMidia.ONEDRIVE, "OneDrive", nome, appId, tokens.renovacao!!, estado)
                 return@rodar
             }
             naTela { estado.text = getString(R.string.rede_plex_venceu); codigoTv.alpha = 0.3f }
@@ -1302,7 +1299,7 @@ class MidiaRedeActivity : Activity() {
                     org.json.JSONObject(Nuvem.conferir(Nuvem.postarJson("${Nuvem.DBX_API}/2/users/get_current_account", tokens.acesso, "null")))
                         .let { o -> o.optJSONObject("name")?.optString("display_name")?.takeIf { it.isNotBlank() } ?: o.optString("email") }
                 }.getOrNull()?.takeIf { it.isNotBlank() } ?: "Dropbox"
-                if (!cancelar.get()) salvarNuvem(ContaMidia.DROPBOX, "Dropbox", nome, chave, tokens.renovacao, estado)
+                if (!cancelar.get()) salvarNuvem(ContaMidia.DROPBOX, "Dropbox", nome, chave, tokens.renovacao!!, estado)
             }
         }
     }
@@ -1400,7 +1397,7 @@ class MidiaRedeActivity : Activity() {
             }.getOrNull()
             if (tokens?.renovacao == null) { naTela { estado.text = getString(R.string.rede_nuvem_recusado) }; return@rodar }
             val quem = runCatching { nome(tokens.acesso) }.getOrNull()?.takeIf { it.isNotBlank() } ?: servico
-            if (!cancelar.get()) salvarNuvem(tipo, servico, quem, appId, tokens.renovacao, estado, segredo)
+            if (!cancelar.get()) salvarNuvem(tipo, servico, quem, appId, tokens.renovacao!!, estado, segredo)
         }
     }
 

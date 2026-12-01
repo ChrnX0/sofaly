@@ -8,7 +8,6 @@ import androidx.media3.datasource.BaseDataSource
 import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.TransferListener
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.panel.PastaArquivos
 import br.paulo.tvlauncher.panel.Pastas
 import java.io.IOException
