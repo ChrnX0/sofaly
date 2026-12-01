@@ -93,7 +93,7 @@ class NuvemTest {
         val c = ContaMidia("ab12", ContaMidia.ONEDRIVE, "OneDrive", "OneDrive", "", "Ana", "", "", "RT", "0a1b2c3d-4e5f-6789-abcd-ef0123456789")
         val volta = MidiaContas.deJson(MidiaContas.paraJson(listOf(c)))
         assertEquals(listOf(c), volta)
-        assertTrue(Pastas.ehPasta(c))
+        assertTrue(c.tipo in Pastas.TIPOS)
     }
 
     @Test fun paginaDoBoxLevaRetornoEEstado() {

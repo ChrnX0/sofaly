@@ -23,9 +23,6 @@ object AdGuardTv {
     private fun nomeTv(ctx: Context): String =
         android.provider.Settings.Global.getString(ctx.contentResolver, "device_name")?.trim()?.ifEmpty { null } ?: "TV"
 
-    /** Só lê a conta (prova que a chave vale): quantos servidores e aparelhos ela tem. */
-    fun conferirChave(ctx: Context): Pair<Int, Int> { val a = api(ctx); return a.servidores().size to a.aparelhos().size }
-
     /**
      * Cria (ou reencontra) o servidor e o aparelho da TV na conta e liga o DNS privado nele. Devolve false se o DNS
      * novo não resolveu nomes e a TV voltou ao DNS de antes (a ligação na conta fica feita).

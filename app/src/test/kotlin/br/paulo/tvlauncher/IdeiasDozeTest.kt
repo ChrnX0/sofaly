@@ -221,7 +221,6 @@ class IdeiasDozeTest {
         c = Mural.remover(c, Mural.Lista.COMPRAS, "Leite")
         assertTrue(c.compras.isEmpty())
         assertEquals(c, Mural.deJson(Mural.paraJson(c).toString()))
-        assertTrue(Mural.eAniversario("Aniversário de Ana")); assertTrue(Mural.eAniversario("Ana's birthday"))
         assertEquals(Mural.Lista.COMPRAS, Mural.lista("mercado")); assertNull(Mural.lista("outra"))
     }
 

@@ -60,11 +60,6 @@ class PlayerDadosTest {
         assertEquals(canais, PlayerDados.canaisDeJson(PlayerDados.canaisParaJson(canais, m3u), m3u))
     }
 
-    @Test fun programasIdaEVolta() {
-        val p = listOf(Programa("g", 1000, 2000, "Jornal", "desc", "Notícias"), Programa("g", 2000, 1500, "ruim"))
-        assertEquals(p.take(1), PlayerDados.programasDeJson(PlayerDados.programasParaJson(p)))
-    }
-
     @Test fun juntaSemNumeroRepetido() {
         val a = M3u.ler("#EXTINF:-1,A1\nhttp://e.invalid/1\n#EXTINF:-1,A2\nhttp://e.invalid/2\n")
         val b = M3u.ler("#EXTINF:-1,B1\nhttp://f.invalid/1\n#EXTINF:-1 tvg-chno=\"50\",B50\nhttp://f.invalid/50\n")

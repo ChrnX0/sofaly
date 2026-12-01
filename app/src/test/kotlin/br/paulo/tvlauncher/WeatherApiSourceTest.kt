@@ -105,8 +105,8 @@ class WeatherApiSourceTest {
     }
 
     @Test fun pausaLongaSoSemChave() {
-        assertEquals(6 * 3_600_000L, WeatherApiSource.pausaPara(503))
-        for (c in listOf(400, 429, 500, 502)) assertEquals(15 * 60_000L, WeatherApiSource.pausaPara(c))
+        assertEquals(6 * 3_600_000L, br.paulo.tvlauncher.weather.SofalyWeatherCall.pausaPara(503))
+        for (c in listOf(400, 429, 500, 502)) assertEquals(15 * 60_000L, br.paulo.tvlauncher.weather.SofalyWeatherCall.pausaPara(c))
     }
 
     private fun previsao(dias: List<String>, horas: List<String>, fonte: String) = JSONObject()

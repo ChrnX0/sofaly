@@ -36,8 +36,6 @@ object StorageMode {
         val adotadoUuid: String?,
         /** Gravação medida (MB/s) da parte comum, guardada por volume; null = ainda não medida. */
         val velocidade: Double? = null,
-        /** fsUuid da parte comum (chave da medida guardada). */
-        val comumUuid: String? = null,
     )
 
     data class Estado(val pens: List<Pen>, val livreTv: Long, val totalTv: Long, val primarioNoPen: Boolean)
@@ -70,7 +68,7 @@ object StorageMode {
             val tamPub = caminhoPub?.let { statfs(it)?.first } ?: 0L
             val tamPri = pri?.fsUuid?.let { tamanhosExpand["/mnt/expand/$it"]?.first } ?: 0L
             Pen(d, StorageModeRules.modo(dv), dv, tamPub + tamPri, caminhoPub, pri?.fsUuid,
-                pub?.fsUuid?.let { velocidadeGuardada(ctx, it) }, pub?.fsUuid)
+                pub?.fsUuid?.let { velocidadeGuardada(ctx, it) })
         }
         // Parte comum de um misto: guardada para gravaveis() (que roda sem shell) dizer MIXED_PUBLIC.
         val mistos = pens.filter { it.modo == StorageModeRules.Modo.MISTO }.flatMap { p ->

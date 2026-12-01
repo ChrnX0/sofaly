@@ -4,20 +4,13 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.os.SystemClock
 import android.provider.Settings
-import android.security.keystore.KeyGenParameterSpec
-import android.security.keystore.KeyProperties
-import android.util.Base64
 import android.util.Log
 import br.paulo.tvlauncher.Config
+import br.paulo.tvlauncher.KeystoreAes
 import br.paulo.tvlauncher.NomeNo
 import br.paulo.tvlauncher.network.EntreTvs
 import java.io.File
 import java.net.Inet4Address
-import java.security.KeyStore
-import javax.crypto.Cipher
-import javax.crypto.KeyGenerator
-import javax.crypto.SecretKey
-import javax.crypto.spec.GCMParameterSpec
 
 /**
  * Sobe e vigia o túnel para a internet (programa Go em tunel/, empacotado como libtsnet.so). Opção E, 05/11/2026.
@@ -295,12 +288,10 @@ object TunelTailscale {
         if (chave == null) { prefs(ctx).edit().remove("chave_cifrada").remove("chave_iv").apply(); return true }
         if (!chaveValida(chave)) return false
         return try {
-            val c = Cipher.getInstance("AES/GCM/NoPadding")
-            c.init(Cipher.ENCRYPT_MODE, chaveDoKeystore())
-            val cifrada = c.doFinal(chave.toByteArray(Charsets.US_ASCII))
+            val s = KeystoreAes.cifrar(APELIDO, chave.toByteArray(Charsets.US_ASCII))
             prefs(ctx).edit()
-                .putString("chave_cifrada", Base64.encodeToString(cifrada, Base64.NO_WRAP))
-                .putString("chave_iv", Base64.encodeToString(c.iv, Base64.NO_WRAP))
+                .putString("chave_cifrada", s.dadosB64)
+                .putString("chave_iv", s.ivB64)
                 .remove("erro")
                 .commit()
         } catch (e: Exception) { Log.w(TAG, "não cifrou a chave: ${e.javaClass.simpleName}"); false }
@@ -311,19 +302,7 @@ object TunelTailscale {
         val cifrada = p.getString("chave_cifrada", null) ?: return null
         val iv = p.getString("chave_iv", null) ?: return null
         return try {
-            val c = Cipher.getInstance("AES/GCM/NoPadding")
-            c.init(Cipher.DECRYPT_MODE, chaveDoKeystore(), GCMParameterSpec(128, Base64.decode(iv, Base64.NO_WRAP)))
-            String(c.doFinal(Base64.decode(cifrada, Base64.NO_WRAP)), Charsets.US_ASCII)
+            String(KeystoreAes.decifrarB64(APELIDO, cifrada, iv), Charsets.US_ASCII)
         } catch (e: Exception) { Log.w(TAG, "não decifrou a chave: ${e.javaClass.simpleName}"); null }
-    }
-
-    private fun chaveDoKeystore(): SecretKey {
-        val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-        (ks.getEntry(APELIDO, null) as? KeyStore.SecretKeyEntry)?.let { return it.secretKey }
-        val g = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
-        g.init(KeyGenParameterSpec.Builder(APELIDO, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
-            .setBlockModes(KeyProperties.BLOCK_MODE_GCM).setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-            .setKeySize(256).build())
-        return g.generateKey()
     }
 }

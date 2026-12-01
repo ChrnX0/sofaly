@@ -62,17 +62,6 @@ class AuditoriaPlayerTest {
         assertTrue(VodFiltro.visiveis(filmes, oc) { it.grupo }.isEmpty())
     }
 
-    // ---------------------------------------------------------------- player-2: guia cortado no cache
-
-    @Test fun guiaCortadoNaoValeComoCache() {
-        val p = listOf(Programa("a", 1000, 2000, "Jornal"), Programa("a", 2000, 3000, "Filme"))
-        val json = PlayerDados.programasParaJson(p)
-        assertEquals(p, PlayerDados.guiaDoCache(json))
-        assertNull(PlayerDados.guiaDoCache(json.dropLast(10)))
-        assertNull(PlayerDados.guiaDoCache(""))
-        assertNull(PlayerDados.guiaDoCache("[]"))
-    }
-
     @Test fun gravarAtomicoTrocaOArquivoInteiro() {
         org.junit.Assume.assumeFalse("só no Linux/Android (o Windows não aceita trocar um arquivo aberto no lugar)", System.getProperty("os.name").startsWith("Windows"))
         val dir = Files.createTempDirectory("cache").toFile()

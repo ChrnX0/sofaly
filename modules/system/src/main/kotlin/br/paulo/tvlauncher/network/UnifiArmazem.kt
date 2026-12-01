@@ -1,15 +1,8 @@
 package br.paulo.tvlauncher.network
 
 import android.content.Context
-import android.security.keystore.KeyGenParameterSpec
-import android.security.keystore.KeyProperties
-import android.util.Base64
 import android.util.Log
-import java.security.KeyStore
-import javax.crypto.Cipher
-import javax.crypto.KeyGenerator
-import javax.crypto.SecretKey
-import javax.crypto.spec.GCMParameterSpec
+import br.paulo.tvlauncher.KeystoreAes
 import org.json.JSONArray
 
 /**
@@ -69,12 +62,10 @@ object UnifiArmazem {
             return true
         }
         return try {
-            val c = Cipher.getInstance("AES/GCM/NoPadding")
-            c.init(Cipher.ENCRYPT_MODE, chaveDoKeystore())
-            val cifrada = c.doFinal(chave.toByteArray(Charsets.US_ASCII))
+            val s = KeystoreAes.cifrar(APELIDO, chave.toByteArray(Charsets.US_ASCII))
             prefs(ctx).edit()
-                .putString("chave_cifrada", Base64.encodeToString(cifrada, Base64.NO_WRAP))
-                .putString("chave_iv", Base64.encodeToString(c.iv, Base64.NO_WRAP))
+                .putString("chave_cifrada", s.dadosB64)
+                .putString("chave_iv", s.ivB64)
                 .putString("chave_final", chave.takeLast(4))
                 .commit()
         } catch (e: Exception) {
@@ -89,9 +80,7 @@ object UnifiArmazem {
         val cifrada = p.getString("chave_cifrada", null) ?: return null
         val iv = p.getString("chave_iv", null) ?: return null
         return try {
-            val c = Cipher.getInstance("AES/GCM/NoPadding")
-            c.init(Cipher.DECRYPT_MODE, chaveDoKeystore(), GCMParameterSpec(128, Base64.decode(iv, Base64.NO_WRAP)))
-            String(c.doFinal(Base64.decode(cifrada, Base64.NO_WRAP)), Charsets.US_ASCII)
+            String(KeystoreAes.decifrarB64(APELIDO, cifrada, iv), Charsets.US_ASCII)
         } catch (e: Exception) {
             Log.w(TAG, "não consegui decifrar a chave: ${e.javaClass.simpleName}")   // nunca a chave no log
             null
@@ -112,17 +101,5 @@ object UnifiArmazem {
 
     fun definirConhecidos(ctx: Context, lista: List<String>) {
         prefs(ctx).edit().putString("conhecidos", JSONArray(lista).toString()).putBoolean("semeado", true).apply()
-    }
-
-    private fun chaveDoKeystore(): SecretKey {
-        val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-        (ks.getEntry(APELIDO, null) as? KeyStore.SecretKeyEntry)?.let { return it.secretKey }
-        val gerador = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
-        gerador.init(KeyGenParameterSpec.Builder(APELIDO, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
-            .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
-            .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-            .setKeySize(256)
-            .build())
-        return gerador.generateKey()
     }
 }

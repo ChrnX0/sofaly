@@ -56,7 +56,7 @@ class OpenModelsSourceTest {
     }
 
     @Test fun pausa() {
-        assertEquals(6 * 3_600_000L, OpenModelsSource.pausaPara(503))
-        assertEquals(15 * 60_000L, OpenModelsSource.pausaPara(502))
+        assertEquals(6 * 3_600_000L, br.paulo.tvlauncher.weather.SofalyWeatherCall.pausaPara(503))
+        assertEquals(15 * 60_000L, br.paulo.tvlauncher.weather.SofalyWeatherCall.pausaPara(502))
     }
 }

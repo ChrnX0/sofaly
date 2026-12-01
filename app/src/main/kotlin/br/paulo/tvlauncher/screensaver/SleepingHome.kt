@@ -112,9 +112,6 @@ class SleepingHome(private val ctx: Context) {
         fun setBackground(ctx: Context, v: String) = prefs(ctx).edit().putString(KEY_BACKGROUND, v).apply()
         /** O tema que o descanso desenha embaixo de tudo (no "arquivo só do descanso", ele fica no lugar). */
         fun backgroundTheme(ctx: Context): Tema = background(ctx).let { v -> Tema.disponiveis(ctx).firstOrNull { it.name == v } } ?: Tema.atual(ctx)
-        /** Próxima opção da lista (dá a volta). Pura sobre a lista. */
-        fun nextOf(opcoes: List<String>, atual: String): String = opcoes[(opcoes.indexOf(atual).coerceAtLeast(-1) + 1) % opcoes.size]
-
         fun glass(ctx: Context): Boolean = prefs(ctx).getBoolean(KEY_GLASS, false)
         fun setGlass(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean(KEY_GLASS, v).apply()
         private fun prefs(ctx: Context) = ctx.getSharedPreferences(Prefs.LAUNCHER, Context.MODE_PRIVATE)

@@ -1,18 +1,12 @@
 package br.paulo.tvlauncher.relay
 
 import android.content.Context
-import android.security.keystore.KeyGenParameterSpec
-import android.security.keystore.KeyProperties
 import android.util.Log
 import br.paulo.tvlauncher.Http
+import br.paulo.tvlauncher.KeystoreAes
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
-import java.security.KeyStore
-import javax.crypto.Cipher
-import javax.crypto.KeyGenerator
-import javax.crypto.SecretKey
-import javax.crypto.spec.GCMParameterSpec
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -48,18 +42,15 @@ object RelayTv {
         val cif = p.getString("chaves", null); val iv = p.getString("chaves_iv", null)
         val i = if (cif != null && iv != null) {
             runCatching {
-                val c = Cipher.getInstance("AES/GCM/NoPadding")
-                c.init(Cipher.DECRYPT_MODE, chave(), GCMParameterSpec(128, RelayCrypto.deB64(iv)))
-                val b = c.doFinal(RelayCrypto.deB64(cif))
+                val b = KeystoreAes.decifrar(APELIDO, RelayCrypto.deB64(cif), RelayCrypto.deB64(iv))
                 Identidade(b.copyOfRange(0, 32), b.copyOfRange(32, 64))
             }.onFailure { Log.w(TAG, "identidade ilegível: ${it.javaClass.simpleName}") }.getOrNull()
                 ?: return null   // não recria por cima: um Keystore com soluço não pode trocar o id da TV
         } else {
             val nova = Identidade(RelayCrypto.aleatorios(32), RelayCrypto.aleatorios(32))
             val ok = runCatching {
-                val c = Cipher.getInstance("AES/GCM/NoPadding"); c.init(Cipher.ENCRYPT_MODE, chave())
-                p.edit().putString("chaves", RelayCrypto.b64(c.doFinal(nova.ed + nova.x)))
-                    .putString("chaves_iv", RelayCrypto.b64(c.iv)).commit()
+                val s = KeystoreAes.cifrar(APELIDO, nova.ed + nova.x)
+                p.edit().putString("chaves", RelayCrypto.b64(s.dados)).putString("chaves_iv", RelayCrypto.b64(s.iv)).commit()
             }.onFailure { Log.w(TAG, "Keystore: ${it.javaClass.simpleName}") }.getOrDefault(false)
             if (!ok) return null
             Log.i(TAG, "identidade nova: ${nova.id}")
@@ -78,21 +69,10 @@ object RelayTv {
 
     @Synchronized internal fun deMigracao(ctx: Context, b64: String): Boolean {
         val b = runCatching { RelayCrypto.deB64(b64) }.getOrNull()?.takeIf { it.size == 64 } ?: return false
-        val c = Cipher.getInstance("AES/GCM/NoPadding"); c.init(Cipher.ENCRYPT_MODE, chave())
-        val ok = prefs(ctx).edit().putString("chaves", RelayCrypto.b64(c.doFinal(b)))
-            .putString("chaves_iv", RelayCrypto.b64(c.iv)).commit()
+        val s = KeystoreAes.cifrar(APELIDO, b)
+        val ok = prefs(ctx).edit().putString("chaves", RelayCrypto.b64(s.dados)).putString("chaves_iv", RelayCrypto.b64(s.iv)).commit()
         if (ok) cache = Identidade(b.copyOfRange(0, 32), b.copyOfRange(32, 64))
         return ok
-    }
-
-    private fun chave(): SecretKey {
-        val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-        (ks.getEntry(APELIDO, null) as? KeyStore.SecretKeyEntry)?.let { return it.secretKey }
-        val g = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
-        g.init(KeyGenParameterSpec.Builder(APELIDO, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
-            .setBlockModes(KeyProperties.BLOCK_MODE_GCM).setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-            .setKeySize(256).build())
-        return g.generateKey()
     }
 
     // ---------------------------------------------------------------- aparelhos pareados
