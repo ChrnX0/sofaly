@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pausa de 5 minutos do AdGuard DNS (Diagnóstico, AdGuardTv.pausar, 01/12/2026) -->
+    <string name="adg_pausar">Pausar o bloqueio por 5 minutos</string>
+    <string name="adg_pausar_det">Para quando um app ou site não abre. O bloqueio volta sozinho.</string>
+    <string name="adg_pausado">Bloqueio pausado até %1$s</string>
+    <string name="adg_retomar">Voltar a bloquear agora</string>
+    <string name="adg_pin">PIN dos pais para pausar o bloqueio</string>
+    <string name="adg_falhou">Não consegui trocar o DNS da TV</string>
+</resources>

@@ -40,6 +40,27 @@ internal fun PainelWeb.adguardEstado(): JSONObject {
             .put("adulto", AdGuardStore.bloquearAdulto(app))
             .put("servicos", JSONArray(AdGuardStore.servicos(app).sorted())))
         .put("sincronia", if (s == null) JSONObject.NULL else JSONObject().put("em", s.first).put("resultado", s.second))
+        .put("pausaAte", AdGuardStore.pausaAte(app) ?: JSONObject.NULL)
+}
+
+/**
+ * Pausa o bloqueio por 5 minutos (AdGuardTv.pausar): para quando um app ou site não abre por causa do DNS. Com o
+ * controle dos pais ligado, pausar também tira o filtro das crianças, então pede o PIN de novo (como [adguardFamilia]).
+ */
+internal fun PainelWeb.adguardPausar(token: String?, ip: String): Resposta {
+    if (AdGuardStore.familiaLigada(app) && !sessoes.elevada(token)) return precisaPin()
+    if (!AdGuardStore.ligada(app)) return erro(400, "a TV ainda não está ligada ao AdGuard")
+    if (!AdGuardTv.dnsAtivo(app)) return erro(409, "a TV não está usando o DNS do AdGuard agora")
+    val ate = try { AdGuardTv.pausar(app) } catch (e: Exception) { null } ?: return erro(500, "não consegui trocar o DNS da TV")
+    PainelArmazem.registrar(app, ip, "adguard: pausar", "até $ate")
+    return json(200, adguardEstado())
+}
+
+/** Volta a bloquear agora, antes do fim da pausa. Não pede PIN: só devolve a proteção. */
+internal fun PainelWeb.adguardRetomar(ip: String): Resposta {
+    val ok = try { AdGuardTv.retomar(app) } catch (e: Exception) { false }
+    PainelArmazem.registrar(app, ip, "adguard: retomar", if (ok) "ok" else "DNS não voltou ao AdGuard")
+    return json(200, adguardEstado().put("resolveu", ok))
 }
 
 /** {"chave": "..."}: confere com uma leitura (servidores e aparelhos) ANTES de guardar. */

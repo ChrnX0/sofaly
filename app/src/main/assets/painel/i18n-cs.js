@@ -2325,6 +2325,12 @@ traduzirPainelCom({T:{
 "chave inválida (cole a chave inteira criada no AdGuard DNS)":"neplatný klíč (vložte celý klíč vytvořený v AdGuard DNS)",
 "salve a chave antes":"nejdřív uložte klíč",
 "a TV ainda não está ligada ao AdGuard":"televize ještě není připojena k AdGuard",
+"Pausar o bloqueio por 5 min":"Pozastavit blokování na 5 min",
+"Voltar a bloquear agora":"Znovu blokovat hned",
+"Para quando um app ou site não abre. O bloqueio volta sozinho em 5 minutos.":"Když se aplikace nebo web neotevře. Blokování se samo vrátí za 5 minut.",
+"Pausar":"Pozastavit",
+"a TV não está usando o DNS do AdGuard agora":"televize teď nepoužívá DNS AdGuard",
+"não consegui trocar o DNS da TV":"nepodařilo se změnit DNS televize",
 },P:[
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","Platný do $1. Otisk (porovnejte s otiskem v panelu na jiném zařízení):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","Do vypršení zbývá $1 dní. Vytvořte nový v panelu (Vzdálený přístup, karta „Instalovat jako aplikaci (https)“) a nainstalujte ho znovu."],
@@ -2538,4 +2544,5 @@ traduzirPainelCom({T:{
 ["^\\(guardada: (.+)\\)$","(uložený: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","Posledních 24 h: $1 dotazů, $2 blokováno ($3 %)."],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 blokováno)"],
+["^Bloqueio pausado até (.+)\\.$","Blokování pozastaveno do $1."],
 ]});

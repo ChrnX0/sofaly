@@ -31,13 +31,34 @@ object AdGuardStore {
     }
 
     /** DNS que a TV usava antes de ligar (para voltar ao desligar). "modo|host". */
-    fun dnsAnterior(ctx: Context): Dns.Estado? {
-        val t = prefs(ctx).getString("dns_antes", null) ?: return null
+    fun dnsAnterior(ctx: Context): Dns.Estado? = lerDns(ctx, "dns_antes")
+
+    private fun lerDns(ctx: Context, chave: String): Dns.Estado? {
+        val t = prefs(ctx).getString(chave, null) ?: return null
         val modo = runCatching { Dns.Modo.valueOf(t.substringBefore('|')) }.getOrNull() ?: return null
         return Dns.Estado(modo, t.substringAfter('|', "").ifEmpty { null })
     }
     fun guardarDnsAnterior(ctx: Context, e: Dns.Estado) {
         if (!prefs(ctx).contains("dns_antes")) prefs(ctx).edit().putString("dns_antes", "${e.modo}|${e.host.orEmpty()}").apply()
+    }
+
+    // ---------------------------------------------------------------- pausa de 5 minutos (AdGuardPause)
+
+    /** Até quando o bloqueio está pausado (ms), ou null sem pausa. Porquê guardar: o alarme e o boot precisam saber. */
+    fun pausaAte(ctx: Context): Long? = prefs(ctx).getLong("pausa_ate", 0L).takeIf { it > 0L }
+
+    /** O DNS que a pausa pôs na TV ("modo|host"): o retomar só devolve o AdGuard se o DNS ainda for este. */
+    fun dnsPostoNaPausa(ctx: Context): Dns.Estado? = lerDns(ctx, "pausa_dns")
+
+    /**
+     * Grava (ou apaga, com null) a pausa e o DNS que ela pôs. commit: o alarme que retoma pode rodar logo depois,
+     * noutro processo vivo.
+     */
+    fun guardarPausa(ctx: Context, ate: Long?, dns: Dns.Estado? = null) {
+        val e = prefs(ctx).edit()
+        if (ate == null) e.remove("pausa_ate").remove("pausa_dns") else e.putLong("pausa_ate", ate)
+        if (ate != null) { if (dns == null) e.remove("pausa_dns") else e.putString("pausa_dns", "${dns.modo}|${dns.host.orEmpty()}") }
+        e.commit()
     }
 
     // ---------------------------------------------------------------- o que a Família manda para o DNS

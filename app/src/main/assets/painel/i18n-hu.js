@@ -2325,6 +2325,12 @@ traduzirPainelCom({T:{
 "chave inválida (cole a chave inteira criada no AdGuard DNS)":"érvénytelen kulcs (illeszd be az AdGuard DNS-ben létrehozott teljes kulcsot)",
 "salve a chave antes":"előbb mentsd a kulcsot",
 "a TV ainda não está ligada ao AdGuard":"a tévé még nincs összekapcsolva az AdGuarddal",
+"Pausar o bloqueio por 5 min":"Blokkolás szüneteltetése 5 percre",
+"Voltar a bloquear agora":"Blokkolás újra most",
+"Para quando um app ou site não abre. O bloqueio volta sozinho em 5 minutos.":"Ha egy alkalmazás vagy oldal nem nyílik meg. A blokkolás 5 perc múlva magától visszaáll.",
+"Pausar":"Szüneteltetés",
+"a TV não está usando o DNS do AdGuard agora":"a tévé most nem az AdGuard DNS-t használja",
+"não consegui trocar o DNS da TV":"nem sikerült módosítani a tévé DNS-ét",
 },P:[
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","Érvényes eddig: $1. Ujjlenyomat (vesse össze egy másik eszközön lévő panelével):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","$1 nap van hátra a lejáratig. Hozzon létre újat a panelen (Távoli hozzáférés, „Telepítés alkalmazásként (https)” kártya), és telepítse újra."],
@@ -2538,4 +2544,5 @@ traduzirPainelCom({T:{
 ["^\\(guardada: (.+)\\)$","(mentve: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","Utolsó 24 óra: $1 lekérdezés, $2 tiltva ($3%)."],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 tiltva)"],
+["^Bloqueio pausado até (.+)\\.$","Blokkolás szüneteltetve eddig: $1."],
 ]});

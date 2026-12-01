@@ -2325,6 +2325,12 @@ traduzirPainelCom({T:{
 "chave inválida (cole a chave inteira criada no AdGuard DNS)":"ogiltig nyckel (klistra in hela nyckeln som skapades i AdGuard DNS)",
 "salve a chave antes":"spara nyckeln först",
 "a TV ainda não está ligada ao AdGuard":"tv:n är inte ansluten till AdGuard ännu",
+"Pausar o bloqueio por 5 min":"Pausa blockeringen i 5 min",
+"Voltar a bloquear agora":"Blockera igen nu",
+"Para quando um app ou site não abre. O bloqueio volta sozinho em 5 minutos.":"För när en app eller webbplats inte öppnas. Blockeringen kommer tillbaka av sig själv om 5 minuter.",
+"Pausar":"Pausa",
+"a TV não está usando o DNS do AdGuard agora":"TV:n använder inte AdGuard-DNS just nu",
+"não consegui trocar o DNS da TV":"kunde inte ändra TV:ns DNS",
 },P:[
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","Giltigt till $1. Fingeravtryck (jämför med det i panelen på en annan enhet):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","$1 dagar kvar innan det går ut. Skapa ett nytt i panelen (Fjärråtkomst, kortet \"Installera som app (https)\") och installera det igen."],
@@ -2538,4 +2544,5 @@ traduzirPainelCom({T:{
 ["^\\(guardada: (.+)\\)$","(sparad: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","Senaste 24 h: $1 förfrågningar, $2 blockerade ($3 %)."],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 blockerade)"],
+["^Bloqueio pausado até (.+)\\.$","Blockeringen pausad till $1."],
 ]});

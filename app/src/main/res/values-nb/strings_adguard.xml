@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pausa de 5 minutos do AdGuard DNS (Diagnóstico, AdGuardTv.pausar, 01/12/2026) -->
+    <string name="adg_pausar">Sett blokkering på pause i 5 minutter</string>
+    <string name="adg_pausar_det">Når en app eller et nettsted ikke vil åpne seg. Blokkeringen kommer tilbake av seg selv.</string>
+    <string name="adg_pausado">Blokkering på pause til %1$s</string>
+    <string name="adg_retomar">Blokker igjen nå</string>
+    <string name="adg_pin">Foreldre-PIN for å sette blokkering på pause</string>
+    <string name="adg_falhou">Klarte ikke å endre DNS-en til TV-en</string>
+</resources>

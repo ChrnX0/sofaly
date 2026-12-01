@@ -2325,6 +2325,12 @@ traduzirPainelCom({T:{
 "chave inválida (cole a chave inteira criada no AdGuard DNS)":"неверный ключ (вставьте весь ключ, созданный в AdGuard DNS)",
 "salve a chave antes":"сначала сохраните ключ",
 "a TV ainda não está ligada ao AdGuard":"телевизор ещё не подключён к AdGuard",
+"Pausar o bloqueio por 5 min":"Приостановить блокировку на 5 мин",
+"Voltar a bloquear agora":"Снова блокировать сейчас",
+"Para quando um app ou site não abre. O bloqueio volta sozinho em 5 minutos.":"Когда приложение или сайт не открывается. Блокировка вернётся сама через 5 минут.",
+"Pausar":"Приостановить",
+"a TV não está usando o DNS do AdGuard agora":"телевизор сейчас не использует DNS AdGuard",
+"não consegui trocar o DNS da TV":"не удалось изменить DNS телевизора",
 },P:[
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","Действителен до $1. Отпечаток (сверьте его с отпечатком в панели на другом устройстве):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","До окончания срока осталось дней: $1. Создайте новый в панели (Удалённый доступ, карточка «Установить как приложение (https)») и установите заново."],
@@ -2538,4 +2544,5 @@ traduzirPainelCom({T:{
 ["^\\(guardada: (.+)\\)$","(сохранён: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","За 24 ч: $1 запросов, $2 заблокировано ($3%)."],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 заблокировано)"],
+["^Bloqueio pausado até (.+)\\.$","Блокировка приостановлена до $1."],
 ]});

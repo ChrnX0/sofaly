@@ -2325,6 +2325,12 @@ traduzirPainelCom({T:{
 "chave inválida (cole a chave inteira criada no AdGuard DNS)":"μη έγκυρο κλειδί (επικολλήστε ολόκληρο το κλειδί από το AdGuard DNS)",
 "salve a chave antes":"αποθηκεύστε πρώτα το κλειδί",
 "a TV ainda não está ligada ao AdGuard":"η τηλεόραση δεν έχει συνδεθεί ακόμα στο AdGuard",
+"Pausar o bloqueio por 5 min":"Παύση αποκλεισμού για 5 λεπτά",
+"Voltar a bloquear agora":"Αποκλεισμός ξανά τώρα",
+"Para quando um app ou site não abre. O bloqueio volta sozinho em 5 minutos.":"Για όταν μια εφαρμογή ή ένας ιστότοπος δεν ανοίγει. Ο αποκλεισμός επιστρέφει μόνος του σε 5 λεπτά.",
+"Pausar":"Παύση",
+"a TV não está usando o DNS do AdGuard agora":"η τηλεόραση δεν χρησιμοποιεί τώρα το DNS του AdGuard",
+"não consegui trocar o DNS da TV":"δεν ήταν δυνατή η αλλαγή του DNS της τηλεόρασης",
 },P:[
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","Ισχύει έως $1. Αποτύπωμα (συγκρίνετέ το με αυτό του πίνακα σε άλλη συσκευή):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","Απομένουν $1 ημέρες πριν λήξει. Δημιουργήστε νέο στον πίνακα (Απομακρυσμένη πρόσβαση, κάρτα «Εγκατάσταση ως εφαρμογή (https)») και εγκαταστήστε το ξανά."],
@@ -2538,4 +2544,5 @@ traduzirPainelCom({T:{
 ["^\\(guardada: (.+)\\)$","(αποθηκευμένο: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","Τελευταίες 24 ώρες: $1 ερωτήματα, $2 αποκλεισμένα ($3%)."],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 αποκλεισμένα)"],
+["^Bloqueio pausado até (.+)\\.$","Ο αποκλεισμός σε παύση έως τις $1."],
 ]});

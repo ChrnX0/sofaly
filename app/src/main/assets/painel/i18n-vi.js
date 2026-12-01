@@ -2325,6 +2325,12 @@ traduzirPainelCom({T:{
 "chave inválida (cole a chave inteira criada no AdGuard DNS)":"khóa không hợp lệ (dán toàn bộ khóa tạo trong AdGuard DNS)",
 "salve a chave antes":"hãy lưu khóa trước",
 "a TV ainda não está ligada ao AdGuard":"TV chưa kết nối với AdGuard",
+"Pausar o bloqueio por 5 min":"Tạm dừng chặn 5 phút",
+"Voltar a bloquear agora":"Chặn lại ngay",
+"Para quando um app ou site não abre. O bloqueio volta sozinho em 5 minutos.":"Dùng khi một ứng dụng hoặc trang web không mở được. Việc chặn tự bật lại sau 5 phút.",
+"Pausar":"Tạm dừng",
+"a TV não está usando o DNS do AdGuard agora":"TV hiện không dùng DNS AdGuard",
+"não consegui trocar o DNS da TV":"không đổi được DNS của TV",
 },P:[
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","Có hiệu lực đến $1. Dấu vân tay (so với dấu vân tay trong bảng điều khiển trên thiết bị khác):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","Còn $1 ngày trước khi hết hạn. Tạo chứng chỉ mới trong bảng điều khiển (Truy cập từ xa, thẻ \"Cài như ứng dụng (https)\") và cài lại."],
@@ -2538,4 +2544,5 @@ traduzirPainelCom({T:{
 ["^\\(guardada: (.+)\\)$","(đã lưu: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","24 giờ qua: $1 truy vấn, $2 bị chặn ($3%)."],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 bị chặn)"],
+["^Bloqueio pausado até (.+)\\.$","Đã tạm dừng chặn đến $1."],
 ]});
