@@ -1197,6 +1197,9 @@ class MainActivity : Activity() {
                 return
             }
             txtTimer.text = t
+            // Com as asas o texto fica escondido (só o ícone): o leitor de tela lê o tempo por aqui (Revisão, v481261:
+            // ficava "1:00:00 · teste" parado).
+            pilulaTimer.contentDescription = t
             pilulaTimer.visibility = View.VISIBLE
             atualizarAvisos()
             // Na volta do segundo: o texto anda junto com o relógio, sem pular números.
