@@ -45,7 +45,7 @@ object DriveBackup {
     } catch (e: Exception) { Log.w(TAG, "não consegui cifrar o token: ${e.javaClass.simpleName}"); false }
 
     /** Só para a troca de pacote: e-mail e refresh token abertos (o Keystore do app antigo não abre no novo). */
-    internal fun contaParaMigracao(ctx: Context): Pair<String, String>? {
+    fun contaParaMigracao(ctx: Context): Pair<String, String>? {
         val email = prefs(ctx).getString("drive_email", null) ?: return null
         return refresh(ctx)?.let { email to it }
     }
@@ -72,7 +72,7 @@ object DriveBackup {
     }
 
     /** Um access token novo (vale ~1 h). Lança IllegalStateException com texto para a tela/registro. */
-    internal fun acesso(ctx: Context): String {
+    fun acesso(ctx: Context): String {
         val r = refresh(ctx) ?: run {
             if (conectado(ctx)) esquecer(ctx)   // Keystore perdeu a chave: a conta guardada não abre mais
             throw IllegalStateException("conecte a conta do Google Drive de novo")
@@ -113,7 +113,7 @@ object DriveBackup {
     fun baixar(ctx: Context, id: String): String {
         if (!DriveRegras.idValido(id)) throw IllegalArgumentException("cópia inválida")
         val (codigo, texto) = pedir("GET", "${DriveRegras.API}/$id?alt=media", acesso(ctx),
-            limite = BackupCompleto.LIMITE_BYTES * 2)
+            limite = CofreBackup.LIMITE_BYTES * 2)
         if (codigo !in 200..299) throw IllegalStateException("o Drive não entregou a cópia ($codigo)")
         return texto
     }
@@ -135,7 +135,7 @@ object DriveBackup {
      * A pasta [nome] na raiz do Drive (criada pelo launcher), guardada em [chave]. Também a "OneTV-gravacoes" das
      * gravações copiadas (RecordingCloudCopy, 20/11/2026).
      */
-    internal fun pasta(ctx: Context, token: String, nome: String, chave: String): String {
+    fun pasta(ctx: Context, token: String, nome: String, chave: String): String {
         prefs(ctx).getString(chave, null)?.takeIf { DriveRegras.idValido(it) }?.let { id ->
             val (codigo, texto) = pedir("GET", "${DriveRegras.API}/$id?fields=id,trashed", token)
             val naLixeira = runCatching { org.json.JSONObject(texto).optBoolean("trashed") }.getOrDefault(true)

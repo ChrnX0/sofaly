@@ -12,7 +12,7 @@ import br.paulo.tvlauncher.alarm.ConsumoRede
 import br.paulo.tvlauncher.network.ConsumoRedeTv
 import br.paulo.tvlauncher.network.HistoricoRede
 import br.paulo.tvlauncher.network.ResumoRede
-import br.paulo.tvlauncher.observer.Recursos
+import br.paulo.tvlauncher.family.Uso
 import br.paulo.tvlauncher.settings.Extras
 import java.util.Calendar
 import org.json.JSONArray
@@ -105,7 +105,7 @@ object Retrospectiva {
     // ---- na TV
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-    private fun pendente(ctx: Context) = PendingIntent.getBroadcast(ctx, 44, Intent(ctx, RetrospectivaReceiver::class.java),
+    private fun pendente(ctx: Context) = PendingIntent.getBroadcast(ctx, 44, Intent().setClassName(ctx, TvScreens.className(TvScreens.RETROSPECTIVE_RECEIVER)),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
     fun agendar(ctx: Context) {
@@ -157,7 +157,7 @@ object Retrospectiva {
     fun ultimaMedida(ctx: Context): Resumo? {
         val r = ultima(ctx)
         val semMedida = r == null || (r.minutosTv < 1 && r.bytes == null)
-        return if (semMedida && Recursos.usoLiberado(ctx)) runCatching { montar(ctx) }.getOrNull() ?: r else r
+        return if (semMedida && Uso.liberado(ctx)) runCatching { montar(ctx) }.getOrNull() ?: r else r
     }
 
     /** O cartão do protetor (título, linha 1, linha 2) enquanto valer, ou null. */
@@ -170,7 +170,7 @@ object Retrospectiva {
             semQueda = ctx.getString(R.string.rt_sem_queda), quedas = { ctx.resources.getQuantityString(R.plurals.rt_quedas, it, it) }))
         // Energia (Sofy, ideia 30): só quando a casa disse os watts (não inventamos o consumo da TV).
         val e = br.paulo.tvlauncher.observer.SofyHouse.energy(r.minutosTv,
-            Extras.numero(ctx, br.paulo.tvlauncher.observer.SofyHouseTv.KEY_WATTS, 0), Extras.numero(ctx, br.paulo.tvlauncher.observer.SofyHouseTv.KEY_CENTS_KWH, 0))
+            Extras.numero(ctx, Extras.KEY_ENERGY_WATTS, 0), Extras.numero(ctx, Extras.KEY_ENERGY_CENTS_KWH, 0))
         val energia = e?.let { (kwh, cents) ->
             "≈ " + java.text.NumberFormat.getNumberInstance().apply { maximumFractionDigits = 1 }.format(kwh) + " kWh" +
                 (cents?.let { " (" + java.text.NumberFormat.getCurrencyInstance().format(it / 100.0) + ")" } ?: "")

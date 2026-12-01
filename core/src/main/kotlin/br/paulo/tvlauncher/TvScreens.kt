@@ -42,7 +42,9 @@ object TvScreens {
     const val LISTEN_COMMAND_RECEIVER = "OuvirComandoReceiver"
     /** Fim da pausa de 5 minutos do AdGuard DNS (AdGuardTv agenda o alarme por aqui). */
     const val ADGUARD_PAUSE_RECEIVER = "AdGuardPauseReceiver"
-    val RECEIVERS = listOf(SHUTDOWN_RECEIVER, LISTEN_COMMAND_RECEIVER, ADGUARD_PAUSE_RECEIVER)
+    /** A Retrospectiva da semana (o alarme de domingo à noite monta o resumo). */
+    const val RETROSPECTIVE_RECEIVER = "RetrospectivaReceiver"
+    val RECEIVERS = listOf(SHUTDOWN_RECEIVER, LISTEN_COMMAND_RECEIVER, ADGUARD_PAUSE_RECEIVER, RETROSPECTIVE_RECEIVER)
 
     /** Extra da tela de Configurações: qual aba abre (ConfigLauncherActivity.EXTRA_ABA aponta para cá). */
     const val CONFIG_EXTRA_TAB = "aba"
