@@ -74,7 +74,8 @@ class SleepNoisePlayer(val cor: SleepNoise.Cor, fimEm: Long, private val aoAcaba
                 val total = if (fim > 0) fim - inicio else 0L
                 val decorrido = agora - inicio
                 if (SleepNoise.acabou(decorrido, total)) { vivo = false; aoAcabar(); break }
-                val ganho = SleepNoise.ganho(decorrido, total)
+                // Nunca sobe mais rápido que a subida do começo (timer trocado no meio do fim devagar: sem pulo).
+                val ganho = SleepNoise.suavizar(ganhoAntes, SleepNoise.ganho(decorrido, total), BLOCO * 1000L / SleepNoise.TAXA)
                 gen.encher(buf)
                 val passo = (ganho - ganhoAntes) / buf.size
                 for (i in buf.indices) buf[i] *= ganhoAntes + passo * i

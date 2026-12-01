@@ -25,4 +25,18 @@ object AutoDesligarRegra {
         val teto = ultimaTecla + maxOf(minutos, TETO_MIDIA_MIN) * 60_000L
         return minOf(porUso, teto)
     }
+
+    /** De quanto em quanto se reconfere um som para dormir que segura o desligamento ([seguraPeloRuido]). */
+    const val CONFERIR_RUIDO_MS = 60_000L
+
+    /**
+     * Som para dormir com timer tocando ([tipo] "ruido", [ate] = fim do timer no relógio do aparelho): ele mesmo acaba
+     * devagar, e a TV não é cortada no meio nem acende o aviso de madrugada (01/12/2026). Devolve em quanto tempo
+     * reconferir, ou null quando não segura (sem timer vale o teto de sempre). Reconfere de minuto em minuto, e não só no
+     * fim do timer: o som pode parar antes (Parar, outro app, pausa longa, timer encurtado) e aí a conta volta na hora,
+     * em vez de deixar a TV acesa e muda até o fim antigo (revisão do #809: "até a noite acabar" parado à 01:05 deixava
+     * a TV ligada até as 7h).
+     */
+    fun seguraPeloRuido(tipo: String?, tocando: Boolean, ate: Long, agora: Long): Long? =
+        if (tipo == "ruido" && tocando && ate > agora) minOf(ate - agora + 1_000L, CONFERIR_RUIDO_MS) else null
 }

@@ -529,8 +529,10 @@ class RadioActivity : Activity() {
         val foco = ops.indexOf(ultimo).takeIf { it >= 0 } ?: ops.indexOf(30)
         Estilo.lista(this, nomeRuido(c), itens, listOf(foco), focoInicial = foco, separarUltimo = true, rodape = getString(R.string.sn_footer)) { i ->
             val escolha = ops[i]
+            // A noite acabou com a lista aberta (6:59 -> 7:00): não vira "daqui a 20 horas" nem fecha calada; toca 30 min
+            // (revisão do #809).
             val ms = SleepNoise.duracaoMs(escolha, minutoAgora(), NoiteCasa.inicio(this), fim)
-                ?: return@lista   // a noite acabou com a lista aberta: não vira "daqui a 20 horas"
+                ?: SleepNoise.duracaoMs(30, minutoAgora(), NoiteCasa.inicio(this), fim) ?: (30 * 60_000L)
             prefs.edit().putString(CHAVE_RUIDO_COR, c.name).putInt(CHAVE_RUIDO_MIN, escolha).apply()
             OuvirServico.tocarRuido(this, c, ms)
             mexeu()
