@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pausa no modo infantil (KidsBreak, 01/12/2026): usar X min seguidos, descansar Y. -->
+<resources>
+    <string name="kids_break_title">키즈 모드 휴식</string>
+    <string name="kids_break_watch">시청 시간</string>
+    <string name="kids_break_rest">그다음 휴식</string>
+    <string name="kids_break_skip">지금 이 휴식 끝내기</string>
+    <string name="kids_break_none">지금은 휴식 중이 아닙니다</string>
+    <string name="kids_break_pin">휴식을 끝내려면 부모 PIN</string>
+    <string name="kids_break_skipped">휴식을 끝냈어요. 즐겁게 봐요!</string>
+    <string name="kids_break_2min">2분 후 휴식</string>
+    <string name="kids_break_now">휴식 시간이에요! 눈을 쉬고 몸을 조금 움직여요. %1$d분 후에 돌아와요.</string>
+    <string name="kids_break_over">휴식이 끝났어요. 다시 볼 수 있어요.</string>
+    <string name="kids_break_off">휴식 꺼짐</string>
+    <string name="kids_break_no_kids_mode">키즈 모드 꺼짐</string>
+    <string name="kids_break_resting">휴식 중: %1$d분 남음</string>
+    <string name="kids_break_next">다음 휴식까지 %1$d분</string>
+    <string name="kids_break_body">키즈 모드에서 이만큼 시청하면 TV가 휴식을 위해 홈 화면으로 돌아가고, 그 후 저절로 풀립니다. 휴식 시간 동안 화면이 꺼져 있어도 휴식으로 계산됩니다.</string>
+    <string name="kids_break_min">%1$d분</string>
+    <string name="kids_break_pin_change">휴식 설정을 바꾸려면 부모 PIN</string>
+</resources>

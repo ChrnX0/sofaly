@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pausa no modo infantil (KidsBreak, 01/12/2026): usar X min seguidos, descansar Y. -->
+<resources>
+    <string name="kids_break_title">Przerwy w trybie dziecięcym</string>
+    <string name="kids_break_watch">Oglądaj przez</string>
+    <string name="kids_break_rest">Potem odpoczywaj przez</string>
+    <string name="kids_break_skip">Zakończ tę przerwę teraz</string>
+    <string name="kids_break_none">Teraz nie ma przerwy</string>
+    <string name="kids_break_pin">PIN rodziców, aby zakończyć przerwę</string>
+    <string name="kids_break_skipped">Przerwa zakończona. Miłego oglądania!</string>
+    <string name="kids_break_2min">Za 2 minuty przerwa</string>
+    <string name="kids_break_now">Czas na przerwę! Odpocznij oczami i trochę się poruszaj. Powrót za %1$d min.</string>
+    <string name="kids_break_over">Przerwa się skończyła. Możesz znowu oglądać.</string>
+    <string name="kids_break_off">Przerwy wyłączone</string>
+    <string name="kids_break_no_kids_mode">Tryb dziecięcy wyłączony</string>
+    <string name="kids_break_resting">Odpoczynek: zostało %1$d min</string>
+    <string name="kids_break_next">Następna przerwa za %1$d min</string>
+    <string name="kids_break_body">W trybie dziecięcym po tym czasie oglądania telewizor wraca do ekranu głównego na przerwę, a potem sam się odblokowuje. Wyłączony ekran przez czas odpoczynku też liczy się jako przerwa.</string>
+    <string name="kids_break_min">%1$d min</string>
+    <string name="kids_break_pin_change">PIN rodziców, aby zmienić przerwy</string>
+</resources>

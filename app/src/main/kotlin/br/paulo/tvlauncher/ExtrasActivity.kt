@@ -12,6 +12,9 @@ import br.paulo.tvlauncher.alarm.HoraDormir
 import br.paulo.tvlauncher.alarm.HoraDormirTv
 import br.paulo.tvlauncher.alarm.NightVolume
 import br.paulo.tvlauncher.observer.SofyHabitsTv
+import br.paulo.tvlauncher.family.KidsBreak
+import br.paulo.tvlauncher.family.KidsBreakTv
+import br.paulo.tvlauncher.family.PerfilCriancaTv
 import br.paulo.tvlauncher.family.PinTv
 import br.paulo.tvlauncher.family.TempoTela
 import br.paulo.tvlauncher.family.TempoTelaTv
@@ -38,7 +41,7 @@ class ExtrasActivity : Activity() {
         /** Título da linha que recebe o foco ao abrir (vem da busca dos ajustes). */
         const val EXTRA_FOCO = "foco"
         /** Linhas do Extras que a busca dos ajustes acha (ConfigSystemTab as põe no índice; #38 do teste 100%). */
-        val LINHAS_DA_BUSCA = listOf(R.string.pb_filtro, R.string.dormir_titulo, R.string.dormir_teto, R.string.noite_teto_casa, R.string.tela_titulo,
+        val LINHAS_DA_BUSCA = listOf(R.string.pb_filtro, R.string.dormir_titulo, R.string.dormir_teto, R.string.noite_teto_casa, R.string.tela_titulo, R.string.kids_break_title,
             R.string.extras_caches, R.string.extras_consumo, R.string.extras_tocando, R.string.tec_titulo, R.string.extras_teclas,
             R.string.extras_calibracao, R.string.casa_titulo, R.string.extras_acordar_pc, R.string.extras_diario_ver,
             R.string.extras_diario_apagar)
@@ -113,6 +116,18 @@ class ExtrasActivity : Activity() {
         }
         linhaTela({ getString(R.string.tela_mais, TempoTela.EXTRA_MIN) }, { null }, setas = false) { _ ->
             TempoTelaTv.darMais(this); aviso(getString(R.string.tela_mais_ok, TempoTela.EXTRA_MIN))
+        }
+        // Pausa no modo infantil (KidsBreak, 01/12/2026): usar X min (0 = desligada), descansar Y; e pular a de agora.
+        secao(R.string.kids_break_title) { infoPausa() }
+        linhaPausa({ getString(R.string.kids_break_watch) }, {
+            KidsBreakTv.usoMin(this).let { if (it == 0) getString(R.string.al_desligado) else getString(R.string.kids_break_min, it) }
+        }) { d -> KidsBreakTv.mudarUso(this, d) }
+        linhaPausa({ getString(R.string.kids_break_rest) }, { getString(R.string.kids_break_min, KidsBreakTv.descansoMin(this)) }) { d ->
+            KidsBreakTv.mudarDescanso(this, d)
+        }
+        linha({ getString(R.string.kids_break_skip) }) {
+            if (!KidsBreak.descansando(KidsBreakTv.estado(this))) aviso(getString(R.string.kids_break_none))
+            else KidsBreakTv.pular(this) { atualizarTextos() }
         }
         secao(R.string.cfg2_sec_ferramentas)
         linha({ getString(R.string.extras_caches) }, { getString(R.string.extras_livre, Caches.livreTexto()) }) {
@@ -196,6 +211,19 @@ class ExtrasActivity : Activity() {
         return ColumnsScreen.Info(getString(R.string.col_now), agora, getString(R.string.col_screen_body))
     }
 
+    /** Pausa no modo infantil: desligada, fora do modo infantil, descansando ou quanto falta para a próxima. */
+    private fun infoPausa(): ColumnsScreen.Info {
+        val x = KidsBreakTv.usoMin(this)
+        val e = KidsBreakTv.estado(this)
+        val agora = when {
+            x == 0 -> getString(R.string.kids_break_off)
+            !KidsBreakTv.infantil(this) -> getString(R.string.kids_break_no_kids_mode)
+            KidsBreak.descansando(e) -> getString(R.string.kids_break_resting, KidsBreak.minutosDescanso(e))
+            else -> getString(R.string.kids_break_next, KidsBreak.minutosAtePausa(e, x))
+        }
+        return ColumnsScreen.Info(getString(R.string.col_now), agora, getString(R.string.kids_break_body))
+    }
+
     private fun numero(rotulo: Int, chave: String, padrao: () -> Int, passo: Int, min: Int, max: Int, hora: Boolean,
                        segueNoite: Boolean = false) {
         fun valor() = Extras.numero(this, chave, padrao())
@@ -272,6 +300,29 @@ class ExtrasActivity : Activity() {
         }
         val t = linha(texto, valor) { mudar(1) }
         if (setas) t.setOnKeyListener { _, code, e ->
+            if (e.action != KeyEvent.ACTION_DOWN) return@setOnKeyListener false
+            when (code) {
+                KeyEvent.KEYCODE_DPAD_LEFT -> { mudar(-1); true }
+                KeyEvent.KEYCODE_DPAD_RIGHT -> { mudar(1); true }
+                else -> false
+            }
+        }
+    }
+
+    /**
+     * Linha da pausa no modo infantil: OK = degrau seguinte; ← → = para trás/para a frente. Com a pausa ligada e PIN
+     * definido, mudar pede o PIN dos pais (o das crianças não vale: senão a criança encurtaria a própria pausa).
+     * Ligar (sair do "desligada") não pede: é a direção segura.
+     */
+    private fun linhaPausa(texto: () -> String, valor: () -> String?, aplicar: (Int) -> Unit) {
+        fun mudar(d: Int) {
+            val fazer = { aplicar(d); atualizarTextos() }
+            if (KidsBreakTv.usoMin(this) > 0 && PainelArmazem.temPin(this))
+                PerfilCriancaTv.pedirPinPais(this, getString(R.string.kids_break_pin_change)) { certo -> if (certo) fazer() }
+            else fazer()
+        }
+        val t = linha(texto, valor) { mudar(1) }
+        t.setOnKeyListener { _, code, e ->
             if (e.action != KeyEvent.ACTION_DOWN) return@setOnKeyListener false
             when (code) {
                 KeyEvent.KEYCODE_DPAD_LEFT -> { mudar(-1); true }

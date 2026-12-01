@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pausa no modo infantil (KidsBreak, 01/12/2026): usar X min seguidos, descansar Y. -->
+<resources>
+    <string name="kids_break_title">Pausas en modo infantil</string>
+    <string name="kids_break_watch">Ver durante</string>
+    <string name="kids_break_rest">Después descansar</string>
+    <string name="kids_break_skip">Terminar esta pausa ahora</string>
+    <string name="kids_break_none">Ninguna pausa ahora</string>
+    <string name="kids_break_pin">PIN de los padres para terminar la pausa</string>
+    <string name="kids_break_skipped">Pausa terminada. ¡Disfruta!</string>
+    <string name="kids_break_2min">Faltan 2 minutos para una pausa</string>
+    <string name="kids_break_now">¡Hora de la pausa! Descansa la vista y muévete un poco. Vuelve en %1$d min.</string>
+    <string name="kids_break_over">La pausa terminó. Ya puedes volver a ver.</string>
+    <string name="kids_break_off">Pausas desactivadas</string>
+    <string name="kids_break_no_kids_mode">Modo infantil desactivado</string>
+    <string name="kids_break_resting">Descansando: faltan %1$d min</string>
+    <string name="kids_break_next">Próxima pausa en %1$d min</string>
+    <string name="kids_break_body">En modo infantil, tras este tiempo viendo, la TV vuelve a la pantalla de inicio para un descanso y luego se desbloquea sola. La pantalla apagada durante el tiempo de descanso también cuenta como pausa.</string>
+    <string name="kids_break_min">%1$d min</string>
+    <string name="kids_break_pin_change">PIN de los padres para cambiar las pausas</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pausa no modo infantil (KidsBreak, 01/12/2026): usar X min seguidos, descansar Y. -->
+<resources>
+    <string name="kids_break_title">Pauzes in kindermodus</string>
+    <string name="kids_break_watch">Kijken gedurende</string>
+    <string name="kids_break_rest">Daarna rusten</string>
+    <string name="kids_break_skip">Deze pauze nu beëindigen</string>
+    <string name="kids_break_none">Nu geen pauze</string>
+    <string name="kids_break_pin">Ouder-pincode om de pauze te beëindigen</string>
+    <string name="kids_break_skipped">Pauze beëindigd. Veel plezier!</string>
+    <string name="kids_break_2min">Nog 2 minuten tot een pauze</string>
+    <string name="kids_break_now">Tijd voor een pauze! Laat je ogen rusten en beweeg even. Verder over %1$d min.</string>
+    <string name="kids_break_over">De pauze is voorbij. Je kunt weer kijken.</string>
+    <string name="kids_break_off">Pauzes uit</string>
+    <string name="kids_break_no_kids_mode">Kindermodus uit</string>
+    <string name="kids_break_resting">Rust: nog %1$d min</string>
+    <string name="kids_break_next">Volgende pauze over %1$d min</string>
+    <string name="kids_break_body">In kindermodus gaat de tv na deze kijktijd terug naar het startscherm voor een pauze en ontgrendelt daarna vanzelf. Een uitgeschakeld scherm gedurende de rusttijd telt ook als pauze.</string>
+    <string name="kids_break_min">%1$d min</string>
+    <string name="kids_break_pin_change">Ouder-pincode om pauzes te wijzigen</string>
+</resources>

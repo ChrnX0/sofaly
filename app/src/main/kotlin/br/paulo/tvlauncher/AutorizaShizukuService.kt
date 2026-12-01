@@ -77,6 +77,7 @@ class AutorizaShizukuService : AccessibilityService() {
             br.paulo.tvlauncher.home.TravaCartaoTv.janela(this, evento.packageName, evento.className)   // app travado por PIN aberto por outro caminho
             HoraDormirTv.janela(this, evento.packageName)   // hora de dormir: app fora da lista volta para a HOME
             TempoTelaTv.janela(this, evento.packageName)   // tempo de tela por dia (ideia 33): conta e fecha se acabou
+            br.paulo.tvlauncher.family.KidsBreakTv.janela(this, evento.packageName)   // pausa no modo infantil: na pausa, app volta para a HOME
             JogosTv.janela(this)   // modo jogo: entrou ou saiu de um jogo -> o filtro noturno se reavalia
             NaoPerturbeTv.janela(this)   // elevação 11.4: o filme acabou -> o resumo dos avisos que esperaram
             VigiaTrailer.janela(this, evento.packageName, evento.className)   // trailer no YouTube: saiu dele por outro caminho -> fecha o YouTube
