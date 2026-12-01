@@ -15,7 +15,7 @@ on:
     types: [opened, synchronize, reopened, ready_for_review, labeled]
     paths:
       - 'app/src/main/kotlin/**/*Activity.kt'
-      - 'app/src/main/kotlin/**/Estilo.kt'
+      - 'modules/ui/src/main/kotlin/br/paulo/tvlauncher/Estilo.kt'
       - 'app/src/main/kotlin/**/Home.kt'
       - 'app/src/main/kotlin/**/DesenhoHome.kt'
       - 'app/src/main/kotlin/**/home/HomeIsland.kt'   # IlhaCompactaTelaTest (Robolectric)
@@ -29,7 +29,7 @@ on:
     branches: [main]
     paths:   # a mesma lista do pull_request
       - 'app/src/main/kotlin/**/*Activity.kt'
-      - 'app/src/main/kotlin/**/Estilo.kt'
+      - 'modules/ui/src/main/kotlin/br/paulo/tvlauncher/Estilo.kt'
       - 'app/src/main/kotlin/**/Home.kt'
       - 'app/src/main/kotlin/**/DesenhoHome.kt'
       - 'app/src/main/kotlin/**/home/HomeIsland.kt'   # IlhaCompactaTelaTest (Robolectric)

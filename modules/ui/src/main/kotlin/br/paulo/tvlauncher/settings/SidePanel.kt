@@ -28,7 +28,7 @@ import br.paulo.tvlauncher.home.MovimentoAdaptativo
  * valor à direita), Projectivy (painel à direita com a home viva), Ajustes do tvOS e do Google TV (painel lateral).
  * Movimento pelo transitions.dev: abrir 250 ms (desacelera), fechar 150 ms (acelera), linhas entrando a cada 40 ms.
  */
-internal object SidePanel {
+object SidePanel {
     /** Largura do painel (de 960 dp): cabe a linha de opção com título, explicação e valor sem apertar. */
     const val LARGURA_DP = 560
     /** Margem de dentro do painel. */

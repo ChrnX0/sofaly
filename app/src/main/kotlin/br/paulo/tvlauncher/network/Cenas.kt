@@ -4,6 +4,7 @@ import android.content.Context
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.mcp.ComandosIa
 import br.paulo.tvlauncher.mcp.PedidoIa
+import br.paulo.tvlauncher.Sha256
 import java.security.MessageDigest
 import java.security.SecureRandom
 import org.json.JSONArray
@@ -38,8 +39,7 @@ object Cenas {
     fun gerarToken(aleatorio: SecureRandom = SecureRandom()): String =
         ByteArray(16).also { aleatorio.nextBytes(it) }.joinToString("") { "%02x".format(it) }
 
-    fun resumo(token: String): String =
-        MessageDigest.getInstance("SHA-256").digest(token.toByteArray()).joinToString("") { "%02x".format(it) }
+    fun resumo(token: String): String = Sha256.hex(token)
 
     /** A cena cujo hash bate com o do [token], comparando em tempo constante. Pura. */
     fun achar(token: String, cenas: List<Cena>): Cena? {

@@ -100,7 +100,7 @@ object StripBackground {
     }
     val hold = SceneHold()
     /** Só para teste: zera a cena do processo. */
-    internal var holdForTest: SceneHold = hold
+    var holdForTest: SceneHold = hold
 
     private fun prefsClima(ctx: Context) = ctx.getSharedPreferences(br.paulo.tvlauncher.Prefs.CLIMA, Context.MODE_PRIVATE)
 
@@ -143,7 +143,7 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
     /** A foto mostrada: a própria [escolha], ou, com "Com o tempo", a da cena atual (Vale, Serra ou Noite). */
     private var mostrada: StripBackground.Choice? = StripBackground.fotoAgora(ctx, escolha)
     /** A foto mostrada agora (teste de telas). */
-    internal val fotoMostrada: StripBackground.Choice? get() = mostrada
+    val fotoMostrada: StripBackground.Choice? get() = mostrada
     /** Versão pequena e borrada da foto (modos "Caber com fundo borrado" e "Borrar") e a cor média dela (cores dinâmicas). */
     private var borrada: Bitmap? = null
     private var corMedia = DesignTokens.NIGHT
@@ -308,7 +308,7 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
     }
 
     /** O desenho de sempre (foto, véu dinâmico e véus de leitura), direto no [c]. A imagem pronta é feita com ele. */
-    internal fun desenharDireto(c: Canvas) {
+    fun desenharDireto(c: Canvas) {
         val w = width.toFloat(); val h = height.toFloat()
         c.drawColor(DesignTokens.NIGHT)
         val img = foto ?: return
@@ -401,7 +401,7 @@ object GlassBackground {
     }
 
     /** Uma passada de caixa (horizontal e depois vertical) com borda presa. Puro sobre o vetor: testável. */
-    internal fun caixa(px: IntArray, w: Int, h: Int, r: Int) {
+    fun caixa(px: IntArray, w: Int, h: Int, r: Int) {
         val tmp = IntArray(px.size)
         fun passo(origem: IntArray, destino: IntArray, n: Int, linhas: Int, idx: (Int, Int) -> Int) {
             for (l in 0 until linhas) for (i in 0 until n) {

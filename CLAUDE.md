@@ -7,7 +7,7 @@ Code comments and identifiers are in Brazilian Portuguese (the Android app); **n
 and `values-pt/` (Portuguese); the app follows the TV's system language. Read `README.md` first for the feature list.
 Code layout (21/11/2026 refactor): sources live in subpackages by area under `br/paulo/tvlauncher/` (home, player,
 listen, panel, mcp, weather, alarm, screensaver, privilege, network, backup, observer, family, games, settings, input,
-search); manifest components, JNI classes and the core (Fundo, Estilo, Prefs, Http...) stay in the root package. Modules (G refactor, 27/11/2026): pure logic
+search); manifest components, JNI classes and the core (Fundo, Estilo, Prefs, Http...) stay in the root package (Estilo now in `:ui`, same package). Modules (G refactor, 27/11/2026): pure logic
 with no R/BuildConfig lives in `:core` (`core/src/main/kotlin`, same packages); resources are compiled by `:resources`
 (the folder stays `app/src/main/res`), so R is `br.paulo.tvlauncher.resources.R` (import it, also in root-package files). `:resources` also generates
 `br.paulo.tvlauncher.BuildConfig` (same name and constants as before; fields and `-Pplay` logic in `resources/build.gradle.kts`,
@@ -27,7 +27,7 @@ MUST use the hooks; new or touched code in `:app` uses them too (one path, so a 
 `PrivilegioDO`/`AutorizaShizukuService`/`GuardiaoShizuku` are called directly only for what the hooks don't cover (the
 service's own internals, owner-only APIs beyond hide/VPN). Files move there when they compile without `:app` (no Views). Fifth: `:ui` (`modules/ui`, 30/11/2026): screen pieces that compile
 without `:app` (DesignTokens, written by `scripts/design-tokens.py`; app-list and card helpers of `home/`; subtitle and media helpers of the
-player). `Estilo` and `HomeCruz` still live in `:app`; the cross measures `Estilo` uses are in `CrossLook` (`:ui`), so `Estilo` no longer needs `HomeCruz`. Typed JSON (G, 27/11/2026): new parsers of external APIs use
+player; since 01/12/2026 also `Estilo`, `Tema`/`Fontes`, `Fundos`, `SidePanel`, `CardStyle` and the icon sets). `HomeCruz` still lives in `:app`; the cross measures `Estilo` uses are in `CrossLook` (`:ui`). Typed JSON (G, 27/11/2026): new parsers of external APIs use
 `@Serializable` models with kotlinx.serialization (first: `MetModels.kt`/`MetJson` for MET Norway in `:weather`); convert an
 old `JSONObject` parser only with a golden test that proves the same output (`ClimaMetTest.mesmaSaidaDoConversorAntigo`). Don't make module classes `internal` if `:app` or its
 tests use them. Tests
