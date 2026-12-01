@@ -67,20 +67,21 @@ object KidsBreakTv {
         val texto = Extras.texto(ctx, KidsBreak.CHAVE_ESTADO)
         val esperando = pendente ?: KidsBreak.reinicioPendente(texto)
         val antes = KidsBreak.lerTique(texto).first
+        val melhor = KidsBreak.lerMelhor(texto)
         val parede = when {
             esperando -> antes
-            relogioValido(ctx, antes) -> System.currentTimeMillis()
+            relogioValido(ctx, melhor) -> System.currentTimeMillis()
             else -> 0L
         }
         Extras.definirTexto(ctx, KidsBreak.CHAVE_ESTADO,
-            KidsBreak.escrever(e, SystemClock.elapsedRealtime(), parede, apagada, esperando, contaBoot(ctx)))
+            KidsBreak.escrever(e, SystemClock.elapsedRealtime(), parede, apagada, esperando, contaBoot(ctx), melhor))
     }
 
     /**
      * A hora do sistema é automática e já passou do build deste APK e da última hora certa gravada ([ultimaParede]):
      * [KidsBreak.relogioValido].
      */
-    private fun relogioValido(ctx: Context, ultimaParede: Long = KidsBreak.lerTique(Extras.texto(ctx, KidsBreak.CHAVE_ESTADO)).first): Boolean =
+    private fun relogioValido(ctx: Context, ultimaParede: Long = KidsBreak.lerMelhor(Extras.texto(ctx, KidsBreak.CHAVE_ESTADO))): Boolean =
         KidsBreak.relogioValido(System.currentTimeMillis(), br.paulo.tvlauncher.BuildConfig.VERSION_CODE, horaAutomatica(ctx), ultimaParede)
 
     /** Quantos boots o Android já contou (0 = não informa). */
@@ -258,7 +259,7 @@ object KidsBreakTv {
         // das Configurações) não zera o uso ([KidsBreak.depoisDeReiniciar], revisões do #797 e do #801). Sem a hora certa
         // ainda (antes do NTP), espera: o reinício fica pendente e se resolve no 1º tique com a hora certa (#806).
         val (antes, pendente) = KidsBreak.aoReiniciar(lido, reiniciou, KidsBreak.reinicioPendente(texto),
-            paredeAntes, System.currentTimeMillis() - agoraMs, horaAutomatica(app), relogioValido(app, paredeAntes),
+            paredeAntes, System.currentTimeMillis() - agoraMs, horaAutomatica(app), relogioValido(app, KidsBreak.lerMelhor(texto)),
             descansoMin(app), desdeBootMs = agoraMs)
         val acesa = telaAcesa(app)
         // Esperando a hora certa fora do descanso: a conta não anda (o uso da véspera não pode dar a pausa antes de a

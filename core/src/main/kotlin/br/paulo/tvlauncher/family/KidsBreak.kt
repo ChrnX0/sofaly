@@ -345,9 +345,19 @@ object KidsBreak {
      * (5 ou 7 campos) ainda é lido. [pendente] = um reinício espera a hora certa ([aoReiniciar]).
      */
     fun escrever(e: Estado, marca: Long, parede: Long = 0L, apagada: Boolean = false, pendente: Boolean = false,
-                 boot: Int = 0): String =
+                 boot: Int = 0, melhor: Long = 0L): String =
         "${e.fase.name};${e.usoMs};${e.paradoMs};${e.descansoMs};$marca;$parede;${if (apagada) 1 else 0}" +
-            if (pendente || boot > 0) ";${if (pendente) 1 else 0};$boot" else ""
+            if (pendente || boot > 0 || melhor > 0L) ";${if (pendente) 1 else 0};$boot;${maxOf(melhor, parede)}" else ""
+
+    /**
+     * A maior hora certa já gravada (campo 10, nunca zerado; ou a [parede] de um texto antigo): o piso do
+     * [relogioValido]. A [parede] vira 0 quando a hora do tique não vale, e o piso não pode sumir junto (revisão do 3º
+     * turno, 2ª passada).
+     */
+    fun lerMelhor(texto: String?): Long {
+        val p = texto.orEmpty().split(';')
+        return maxOf((p.getOrNull(9)?.toLongOrNull() ?: 0L).coerceAtLeast(0L), lerTique(texto).first)
+    }
 
     /** A conta de boots do tique gravado ([reiniciouPelaConta]); texto antigo: 0. */
     fun lerBoot(texto: String?): Int = (texto.orEmpty().split(';').getOrNull(8)?.toIntOrNull() ?: 0).coerceAtLeast(0)

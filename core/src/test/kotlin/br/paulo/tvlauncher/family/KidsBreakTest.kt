@@ -442,4 +442,15 @@ class KidsBreakTest {
         // Armou aos 50 s e o tique veio 60 s depois (acordada): até 90 s, sem virar sono.
         assertEquals(KidsBreak.MAX_PASSO_MS, KidsBreak.passoDepoisDoBoot(110_000L, armadoEm = 50_000L))
     }
+
+    @Test fun pisoDaHoraCertaNaoSomeQuandoATickeVemSemHora() {
+        // Tique com hora certa grava 1000; depois um tique sem hora certa grava parede 0, mas o piso fica.
+        val certo = KidsBreak.escrever(KidsBreak.INICIO, 5L, 1_000L, boot = 3)
+        assertEquals(1_000L, KidsBreak.lerMelhor(certo))
+        val semHora = KidsBreak.escrever(KidsBreak.INICIO, 6L, 0L, boot = 3, melhor = KidsBreak.lerMelhor(certo))
+        assertEquals(0L to false, KidsBreak.lerTique(semHora))
+        assertEquals(1_000L, KidsBreak.lerMelhor(semHora))
+        assertEquals(456L, KidsBreak.lerMelhor("USANDO;5;0;0;123;456;0"))   // texto de antes: a parede
+        assertEquals(0L, KidsBreak.lerMelhor(null))
+    }
 }
