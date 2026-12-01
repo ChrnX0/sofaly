@@ -23,7 +23,7 @@ object WallpaperLink {
      * Extensão do arquivo pelo ÚLTIMO trecho do caminho (o domínio e o "?w=1920" não contam): jpg, png ou webp; qualquer
      * outra coisa vira jpg (o conteúdo é conferido como foto de qualquer jeito).
      */
-    internal fun extensao(link: String): String {
+    fun extensao(link: String): String {
         val trecho = link.substringBefore('#').substringBefore('?').substringAfter("://").substringAfter('/', "").substringAfterLast('/')
         val e = trecho.substringAfterLast('.', "").lowercase().let { if (it == "jpeg") "jpg" else it }
         return if (e in setOf("jpg", "png", "webp")) e else "jpg"
