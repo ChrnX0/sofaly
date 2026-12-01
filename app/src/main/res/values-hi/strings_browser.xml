@@ -9,4 +9,7 @@
     <string name="browser_video_title">%1$s का वीडियो</string>
     <string name="browser_tool_title">ब्राउज़र</string>
     <string name="browser_tool_sub">बड़ी स्क्रीन पर वेब पेज और वीडियो</string>
+    <string name="browser_favs">पसंदीदा</string>
+    <string name="browser_fav_save">इस पेज को सहेजें</string>
+    <string name="browser_fav_remove">हटाएं</string>
 </resources>

@@ -9,4 +9,7 @@
     <string name="browser_video_title">فيديو من %1$s</string>
     <string name="browser_tool_title">المتصفح</string>
     <string name="browser_tool_sub">صفحات الويب والفيديو على الشاشة الكبيرة</string>
+    <string name="browser_favs">المفضلة</string>
+    <string name="browser_fav_save">حفظ هذه الصفحة</string>
+    <string name="browser_fav_remove">إزالة</string>
 </resources>

@@ -23,7 +23,9 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.browser.CursorView
 import br.paulo.tvlauncher.resources.R
+import br.paulo.tvlauncher.web.BrowserFavorites
 import br.paulo.tvlauncher.web.BrowserRules
+import br.paulo.tvlauncher.family.Perfil
 import br.paulo.tvlauncher.web.VideoSniffer
 import java.util.concurrent.CopyOnWriteArrayList
 
@@ -90,6 +92,8 @@ class BrowserActivity : Activity() {
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_address), false).apply { setOnClickListener { pedirEndereco() } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_home), false).apply { setOnClickListener { web.loadUrl(BrowserRules.HOME) } },
+                LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
+            addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_favs), false).apply { setOnClickListener { abrirFavoritos() } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
             addView(titulo, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(Estilo.E3); marginEnd = dp(Estilo.E2) })
             addView(botaoVideo, LinearLayout.LayoutParams(-2, -2))
@@ -190,6 +194,54 @@ class BrowserActivity : Activity() {
         d.show()
     }
 
+    // ---------------------------------------------------------------- favoritos
+
+    // De cada perfil (Perfil.chaveDados: "" = compartilhado), como os favoritos de TV e filmes.
+    private fun prefsFav() = getSharedPreferences("browser_favs", MODE_PRIVATE)
+    private fun chaveFav() = "favs:" + Perfil.chaveDados(this)
+    private fun favoritos(): List<BrowserFavorites.Fav> = BrowserFavorites.parse(prefsFav().getString(chaveFav(), ""))
+    private fun guardarFavoritos(l: List<BrowserFavorites.Fav>) { prefsFav().edit().putString(chaveFav(), BrowserFavorites.toJson(l)).apply() }
+
+    private fun abrirFavoritos() {
+        val atual = web.url?.takeIf { BrowserRules.allowed(it) }
+        val coluna = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPaddingRelative(Estilo.dp(this@BrowserActivity, 20), Estilo.dp(this@BrowserActivity, 8), Estilo.dp(this@BrowserActivity, 20), 0)
+        }
+        var janela: CaixaTv.Janela? = null
+        fun montar() {
+            coluna.removeAllViews()
+            val lista = favoritos()
+            if (atual != null) {
+                val ja = BrowserFavorites.has(lista, atual)
+                coluna.addView(Estilo.botao(this, getString(if (ja) R.string.browser_fav_remove else R.string.browser_fav_save)).apply {
+                    setOnClickListener {
+                        guardarFavoritos(if (ja) BrowserFavorites.remove(lista, atual) else BrowserFavorites.add(lista, atual, web.title.orEmpty()))
+                        montar()
+                    }
+                }, LinearLayout.LayoutParams(-1, -2))
+            }
+            lista.forEach { f ->
+                val linha = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+                linha.addView(Estilo.botao(this, f.title, false).apply {
+                    maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END; gravity = Gravity.START or Gravity.CENTER_VERTICAL
+                    setOnClickListener { janela?.dismiss(); web.loadUrl(f.url) }
+                }, LinearLayout.LayoutParams(0, -2, 1f))
+                linha.addView(Estilo.botao(this, "✕", false).apply {
+                    contentDescription = getString(R.string.browser_fav_remove)
+                    setOnClickListener { guardarFavoritos(BrowserFavorites.remove(favoritos(), f.url)); montar() }
+                }, LinearLayout.LayoutParams(-2, -2).apply { marginStart = Estilo.dp(this@BrowserActivity, Estilo.E2) })
+                coluna.addView(linha, LinearLayout.LayoutParams(-1, -2).apply { topMargin = Estilo.dp(this@BrowserActivity, Estilo.E1) })
+            }
+        }
+        montar()
+        val rolagem = android.widget.ScrollView(this).apply { addView(coluna) }
+        val d = CaixaTv(this).setTitle(getString(R.string.browser_favs)).setView(rolagem)
+            .setNegativeButton(android.R.string.cancel, null).create()
+        janela = d
+        d.show()
+    }
+
     // ---------------------------------------------------------------- cursor
 
     override fun dispatchKeyEvent(e: KeyEvent): Boolean {
@@ -218,6 +270,19 @@ class BrowserActivity : Activity() {
             KeyEvent.KEYCODE_DPAD_RIGHT -> dx = passo
         }
         val w = raiz.width.toFloat(); val h = raiz.height.toFloat()
+        // Barra de cima (Voltar, Endereço, Início, Favoritos): sem isso o cursor, a 4-6 px por toque, nunca chegava lá.
+        // Seta para cima perto do topo (página sem rolagem) teleporta o cursor para a barra; dentro dela, esquerda/direita
+        // saltam de botão em botão e para baixo volta à página.
+        if (cy < barra.height) {
+            when (e.keyCode) {
+                KeyEvent.KEYCODE_DPAD_DOWN -> { cy = barra.height + 24f; cursor.mover(cx, cy); return }
+                KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT -> { saltarNaBarra(dx > 0); return }
+                else -> return
+            }
+        }
+        if (dy < 0 && cy <= barra.height + passo * 4 && web.scrollY <= 0) {
+            cy = barra.height / 2f; cursor.mover(cx, cy); return
+        }
         val rolar = (dy < 0 && cy <= barra.height + passo && web.scrollY > 0) ||
             (dy > 0 && cy >= h - passo - 1) ||
             (dx < 0 && cx <= passo && web.scrollX > 0) ||
@@ -227,6 +292,18 @@ class BrowserActivity : Activity() {
             cx = (cx + dx).coerceIn(0f, w - 1); cy = (cy + dy).coerceIn(0f, h - 1)
             cursor.mover(cx, cy)
         }
+    }
+
+    /** Leva o cursor ao centro do botão seguinte (ou anterior) da barra de cima. */
+    private fun saltarNaBarra(paraDireita: Boolean) {
+        val centros = (0 until barra.childCount).map { barra.getChildAt(it) }
+            .filter { it.visibility == View.VISIBLE && (it.isClickable || it.isFocusable) }
+            .map { v -> val l = IntArray(2); v.getLocationInWindow(l); l[0] + v.width / 2f }
+            .sorted()
+        if (centros.isEmpty()) return
+        val alvo = if (paraDireita) centros.firstOrNull { it > cx + 4f } ?: centros.last()
+                   else centros.lastOrNull { it < cx - 4f } ?: centros.first()
+        cx = alvo; cursor.mover(cx, cy)
     }
 
     /** OK = um toque no ponto do cursor (vale para a página e para os botões da barra). */

@@ -10,4 +10,7 @@
     <string name="browser_video_title">Video from %1$s</string>
     <string name="browser_tool_title">Browser</string>
     <string name="browser_tool_sub">Web pages and videos on the big screen</string>
+    <string name="browser_favs">Favorites</string>
+    <string name="browser_fav_save">Save this page</string>
+    <string name="browser_fav_remove">Remove</string>
 </resources>

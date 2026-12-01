@@ -9,4 +9,7 @@
     <string name="browser_video_title">%1$s의 동영상</string>
     <string name="browser_tool_title">브라우저</string>
     <string name="browser_tool_sub">큰 화면으로 웹 페이지와 동영상을</string>
+    <string name="browser_favs">즐겨찾기</string>
+    <string name="browser_fav_save">이 페이지 저장</string>
+    <string name="browser_fav_remove">삭제</string>
 </resources>

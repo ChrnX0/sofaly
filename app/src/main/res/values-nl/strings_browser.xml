@@ -9,4 +9,7 @@
     <string name="browser_video_title">Video van %1$s</string>
     <string name="browser_tool_title">Browser</string>
     <string name="browser_tool_sub">Webpagina\'s en video\'s op het grote scherm</string>
+    <string name="browser_favs">Favorieten</string>
+    <string name="browser_fav_save">Deze pagina opslaan</string>
+    <string name="browser_fav_remove">Verwijderen</string>
 </resources>

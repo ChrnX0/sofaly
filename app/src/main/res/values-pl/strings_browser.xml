@@ -9,4 +9,7 @@
     <string name="browser_video_title">Wideo z %1$s</string>
     <string name="browser_tool_title">Przeglądarka</string>
     <string name="browser_tool_sub">Strony internetowe i filmy na dużym ekranie</string>
+    <string name="browser_favs">Ulubione</string>
+    <string name="browser_fav_save">Zapisz tę stronę</string>
+    <string name="browser_fav_remove">Usuń</string>
 </resources>

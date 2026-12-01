@@ -9,4 +9,7 @@
     <string name="browser_video_title">Βίντεο από %1$s</string>
     <string name="browser_tool_title">Πρόγραμμα περιήγησης</string>
     <string name="browser_tool_sub">Ιστοσελίδες και βίντεο στη μεγάλη οθόνη</string>
+    <string name="browser_favs">Αγαπημένα</string>
+    <string name="browser_fav_save">Αποθήκευση αυτής της σελίδας</string>
+    <string name="browser_fav_remove">Αφαίρεση</string>
 </resources>

@@ -9,4 +9,7 @@
     <string name="browser_video_title">%1$s sitesinden video</string>
     <string name="browser_tool_title">Tarayıcı</string>
     <string name="browser_tool_sub">Web sayfaları ve videolar büyük ekranda</string>
+    <string name="browser_favs">Sık kullanılanlar</string>
+    <string name="browser_fav_save">Bu sayfayı kaydet</string>
+    <string name="browser_fav_remove">Kaldır</string>
 </resources>
