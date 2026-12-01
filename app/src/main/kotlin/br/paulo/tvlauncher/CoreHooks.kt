@@ -16,6 +16,11 @@ object CoreHooks {
             override fun checkAndHeal(ctx: Context, timeoutMs: Long) = GuardiaoShizuku.verificarECurar(ctx, timeoutMs)
         }
         TvAccessibility.source = { AutorizaShizukuService.instancia }
+        Avisos.digitarMudou = {
+            AutorizaShizukuService.instancia?.let { s ->
+                android.os.Handler(android.os.Looper.getMainLooper()).post { br.paulo.tvlauncher.input.TecladoCelular.ajustar(s) }
+            }
+        }
         TvOwner.owner = object : TvOwner.Owner {
             override fun isOwner(ctx: Context) = PrivilegioDO.somosDonos(ctx)
             override fun pinnedVpn(ctx: Context) = PrivilegioDO.vpnFixada(ctx)

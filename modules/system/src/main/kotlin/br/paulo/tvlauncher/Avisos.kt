@@ -4,7 +4,6 @@ import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Log
-import br.paulo.tvlauncher.input.TecladoCelular
 import br.paulo.tvlauncher.panel.WebPush
 import java.net.HttpURLConnection
 import java.net.URL
@@ -29,6 +28,12 @@ import org.json.JSONObject
  *   pedido de ajuda, que são pontuais).
  */
 object Avisos {
+    /**
+     * Mudou o que liga o aviso "Digitar na TV" (inscrições ou a chave): o serviço de acessibilidade precisa ligar ou
+     * desligar o evento de foco (TecladoCelular.ajustar). Ligado em CoreHooks.connect; assim Avisos não depende do serviço.
+     */
+    @Volatile var digitarMudou: (() -> Unit)? = null
+
     /** Prazo de um envio a vários celulares juntos (cada um tem 10 s de conexão + 15 s de leitura). */
     const val ENVIO_PRAZO_MS = 30_000L
     private const val TAG = "TvLauncher.Avisos"
@@ -79,7 +84,7 @@ object Avisos {
             .put("nome", it.nome).put("desde", it.desde)) }
     }.toString()).commit().also {
         // Ideia 57: o evento de foco de campo depende de haver celular inscrito.
-        AutorizaShizukuService.instancia?.let { s -> android.os.Handler(android.os.Looper.getMainLooper()).post { TecladoCelular.ajustar(s) } }
+        digitarMudou?.invoke()
     }
 
     /** Nova inscrição vinda do painel. Erro em texto, ou null se deu certo. Mesmo endpoint = atualiza. */
@@ -106,7 +111,7 @@ object Avisos {
     fun ligado(ctx: Context, t: Tipo): Boolean = prefs(ctx).getBoolean("tipo_${t.name}", t.padrao)
     fun definir(ctx: Context, t: Tipo, sim: Boolean) {
         prefs(ctx).edit().putBoolean("tipo_${t.name}", sim).commit()
-        if (t == Tipo.DIGITAR) AutorizaShizukuService.instancia?.let { s -> android.os.Handler(android.os.Looper.getMainLooper()).post { TecladoCelular.ajustar(s) } }
+        if (t == Tipo.DIGITAR) digitarMudou?.invoke()
     }
 
     /** A chave pública VAPID (65 bytes em base64url), que o navegador pede ao se inscrever. Cria na 1ª vez. */

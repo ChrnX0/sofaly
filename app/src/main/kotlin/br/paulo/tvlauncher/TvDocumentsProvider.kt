@@ -180,8 +180,15 @@ class TvDocumentsProvider : DocumentsProvider() {
         return c
     }
 
-    private fun listarOuFalhar(ctx: Context, pai: DocumentIds.Id): List<Item> = try {
-        listar(ctx, pai)
+    /**
+     * Pastas da rede listadas há menos de 10 s (NetListingCache, 01/12/2026): o RetroArch pergunta por cada ROM, e cada
+     * pergunta listava a pasta inteira no PC de novo. A memória e o pen drive não passam por aqui (já são rápidos).
+     */
+    private val listagensRede = NetListingCache<Item>({ android.os.SystemClock.elapsedRealtime() })
+
+    private fun listarOuFalhar(ctx: Context, pai: DocumentIds.Id, novo: Boolean = false): List<Item> = try {
+        if (pai.tipo == DocumentIds.LOCAL || novo) listar(ctx, pai).also { if (novo) listagensRede.esquecer(pai.toString()) }
+        else listagensRede.obter(pai.toString()) { listar(ctx, pai) }
     } catch (e: FileNotFoundException) { throw e } catch (e: Exception) {
         Log.w(TAG, "listar ${pai.tipo}: ${e.javaClass.simpleName}")
         throw FileNotFoundException(e.message ?: "falhou")
@@ -222,6 +229,7 @@ class TvDocumentsProvider : DocumentsProvider() {
         }
         val c = conta(ctx, i) ?: throw FileNotFoundException(documentId)
         val caminho = caminhoRede(c, i)
+        if (escrever) i.pai?.let { listagensRede.esquecer(it.toString()) }   // tamanho novo na próxima listagem
         return if (escrever) escreverRede(c, caminho) else lerRede(ctx, c, caminho)
     }
 
@@ -284,7 +292,7 @@ class TvDocumentsProvider : DocumentsProvider() {
         val nome = displayName?.trim().orEmpty()
         if (!DocumentIds.nomeValido(nome)) throw FileNotFoundException("nome inválido")
         val pasta = mimeType == Document.MIME_TYPE_DIR
-        val existentes = listarOuFalhar(ctx, pai).map { it.nome }.toSet()
+        val existentes = listarOuFalhar(ctx, pai, novo = true).map { it.nome }.toSet()
         // O app manda "jogo.srm" com tipo conhecido; se o nome não tem extensão e o tipo tem, a extensão entra.
         val ext = if (pasta || nome.contains('.')) null else mimeType?.let { MimeTypeMap.getSingleton().getExtensionFromMimeType(it) }
         val novo = pai.filho(DocumentIds.nomeLivre(if (ext != null) "$nome.$ext" else nome, existentes))
@@ -332,6 +340,7 @@ class TvDocumentsProvider : DocumentsProvider() {
     }
 
     private fun avisarMudanca(ctx: Context, pai: DocumentIds.Id) {
+        listagensRede.esquecer(pai.toString())
         runCatching { ctx.contentResolver.notifyChange(DocumentsContract.buildChildDocumentsUri(autoridade(ctx), pai.toString()), null) }
     }
 }
