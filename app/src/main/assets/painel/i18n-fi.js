@@ -2305,6 +2305,7 @@ traduzirPainelCom({T:{
 "Salvar o controle dos pais":"Tallenna lapsilukko",
 "Desligar o AdGuard na TV (o DNS volta ao de antes)":"Poista AdGuard käytöstä televisiossa (DNS palautuu ennalleen)",
 "(nenhuma guardada)":"(ei tallennettua)",
+"O bloqueio ainda não voltou: a TV segue tentando sozinha.":"Esto ei ole vielä palannut: televisio yrittää edelleen itse.",
 "Sem chave.":"Ei avainta.",
 "Chave guardada. Falta ligar a TV.":"Avain tallennettu. Televisio pitää vielä yhdistää.",
 "Ligada: o DNS da TV passa pelo AdGuard.":"Yhdistetty: television DNS kulkee AdGuardin kautta.",

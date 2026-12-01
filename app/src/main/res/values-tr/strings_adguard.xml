@@ -8,4 +8,6 @@
     <string name="adg_pin">Engellemeyi duraklatmak için ebeveyn PIN\'i</string>
     <string name="adg_falhou">TV\'nin DNS\'i değiştirilemedi</string>
     <string name="adg_volta_falhou">AdGuard yanıt vermedi, engelleme hâlâ duraklatıldı. TV kendiliğinden yeniden deneyecek.</string>
+    <string name="adg_tentando">Engelleme henüz geri gelmedi. TV kendiliğinden denemeye devam ediyor</string>
+    <string name="adg_sem_rede">Şu an internet yok. TV kendiliğinden yeniden deneyecek.</string>
 </resources>

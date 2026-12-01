@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pausa no modo infantil (KidsBreak, 01/12/2026): usar X min seguidos, descansar Y. -->
+<resources>
+    <string name="kids_break_title">Breaks in kids mode</string>
+    <string name="kids_break_watch">Watch for</string>
+    <string name="kids_break_rest">Then rest for</string>
+    <string name="kids_break_skip">End this break now</string>
+    <string name="kids_break_none">No break right now</string>
+    <string name="kids_break_pin">Parents\' PIN to end the break</string>
+    <string name="kids_break_skipped">Break ended. Enjoy!</string>
+    <string name="kids_break_2min">2 minutes until a break</string>
+    <string name="kids_break_now">Time for a break! Rest your eyes and move a little. Back in %1$d min.</string>
+    <string name="kids_break_over">The break is over. You can watch again.</string>
+    <string name="kids_break_off">Breaks are off</string>
+    <string name="kids_break_no_kids_mode">Kids mode is off</string>
+    <string name="kids_break_resting">Resting: %1$d min left</string>
+    <string name="kids_break_next">Next break in %1$d min</string>
+    <string name="kids_break_body">In kids mode, after this much watching the TV goes back to the home screen for a rest, then unlocks by itself. Screen off for the rest time also counts as a break.</string>
+    <string name="kids_break_min">%1$d min</string>
+    <string name="kids_break_pin_change">Parents\' PIN to change breaks</string>
+</resources>

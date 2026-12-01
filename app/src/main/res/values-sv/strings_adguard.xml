@@ -8,4 +8,6 @@
     <string name="adg_pin">Föräldrars PIN för att pausa blockeringen</string>
     <string name="adg_falhou">Kunde inte ändra TV:ns DNS</string>
     <string name="adg_volta_falhou">AdGuard svarade inte, så blockeringen är fortfarande pausad. Tv:n försöker igen av sig själv.</string>
+    <string name="adg_tentando">Blockeringen är inte tillbaka än. Tv:n fortsätter att försöka</string>
+    <string name="adg_sem_rede">Inget internet just nu. Tv:n försöker igen av sig själv.</string>
 </resources>

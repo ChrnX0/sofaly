@@ -8,4 +8,6 @@
     <string name="adg_pin">Eltern-PIN zum Pausieren</string>
     <string name="adg_falhou">DNS des Fernsehers ließ sich nicht ändern</string>
     <string name="adg_volta_falhou">AdGuard hat nicht geantwortet, die Sperre bleibt pausiert. Der Fernseher versucht es selbst weiter.</string>
+    <string name="adg_tentando">Die Sperre ist noch nicht zurück. Der Fernseher versucht es weiter</string>
+    <string name="adg_sem_rede">Gerade kein Internet. Der Fernseher versucht es selbst erneut.</string>
 </resources>

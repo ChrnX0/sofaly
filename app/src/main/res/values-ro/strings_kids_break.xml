@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pausa no modo infantil (KidsBreak, 01/12/2026): usar X min seguidos, descansar Y. -->
+<resources>
+    <string name="kids_break_title">Pauze în modul copii</string>
+    <string name="kids_break_watch">Vizionare timp de</string>
+    <string name="kids_break_rest">Apoi odihnă timp de</string>
+    <string name="kids_break_skip">Încheie această pauză acum</string>
+    <string name="kids_break_none">Nicio pauză acum</string>
+    <string name="kids_break_pin">PIN-ul părinților pentru a încheia pauza</string>
+    <string name="kids_break_skipped">Pauză încheiată. Vizionare plăcută!</string>
+    <string name="kids_break_2min">2 minute până la o pauză</string>
+    <string name="kids_break_now">E timpul pentru o pauză! Odihnește-ți ochii și mișcă-te puțin. Revii în %1$d min.</string>
+    <string name="kids_break_over">Pauza s-a terminat. Poți viziona din nou.</string>
+    <string name="kids_break_off">Pauze dezactivate</string>
+    <string name="kids_break_no_kids_mode">Modul copii dezactivat</string>
+    <string name="kids_break_resting">Odihnă: mai sunt %1$d min</string>
+    <string name="kids_break_next">Următoarea pauză în %1$d min</string>
+    <string name="kids_break_body">În modul copii, după acest timp de vizionare televizorul revine la ecranul de pornire pentru o pauză, apoi se deblochează singur. Ecranul stins pe durata odihnei contează și el ca pauză.</string>
+    <string name="kids_break_min">%1$d min</string>
+    <string name="kids_break_pin_change">PIN-ul părinților pentru a schimba pauzele</string>
+</resources>

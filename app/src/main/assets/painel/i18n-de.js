@@ -2305,6 +2305,7 @@ traduzirPainelCom({T:{
 "Salvar o controle dos pais":"Kindersicherung speichern",
 "Desligar o AdGuard na TV (o DNS volta ao de antes)":"AdGuard auf dem Fernseher ausschalten (DNS wird wie vorher)",
 "(nenhuma guardada)":"(keiner gespeichert)",
+"O bloqueio ainda não voltou: a TV segue tentando sozinha.":"Die Sperre ist noch nicht zurück: Der Fernseher versucht es weiter.",
 "Sem chave.":"Kein Schlüssel.",
 "Chave guardada. Falta ligar a TV.":"Schlüssel gespeichert. Der Fernseher muss noch verbunden werden.",
 "Ligada: o DNS da TV passa pelo AdGuard.":"Verbunden: Das DNS des Fernsehers läuft über AdGuard.",

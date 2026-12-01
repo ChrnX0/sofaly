@@ -2305,6 +2305,7 @@ traduzirPainelCom({T:{
 "Salvar o controle dos pais":"पैरेंटल कंट्रोल सहेजें",
 "Desligar o AdGuard na TV (o DNS volta ao de antes)":"टीवी पर AdGuard बंद करें (DNS पहले जैसा हो जाएगा)",
 "(nenhuma guardada)":"(कोई सहेजी नहीं)",
+"O bloqueio ainda não voltou: a TV segue tentando sozinha.":"ब्लॉकिंग अभी वापस नहीं आई: टीवी खुद कोशिश करता रहेगा।",
 "Sem chave.":"कुंजी नहीं है।",
 "Chave guardada. Falta ligar a TV.":"कुंजी सहेज ली गई। टीवी को जोड़ना बाकी है।",
 "Ligada: o DNS da TV passa pelo AdGuard.":"जुड़ा है: टीवी का DNS AdGuard से होकर जाता है।",

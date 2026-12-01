@@ -129,8 +129,19 @@ object AdGuardTv {
      * ([Dns.voltarAoAutomaticoSeQuebrado]) que trocou o servidor fixo da pausa por ele: isso não é escolha da pessoa.
      */
     private fun aindaDaPausa(ctx: Context, atual: Dns.Estado, pausa: Dns.Estado): Boolean =
-        DnsSeguro.igual(atual, pausa) || (pausa.modo == Dns.Modo.HOST && atual.modo == Dns.Modo.AUTOMATICO &&
-            Dns.servidorQueCaiu(ctx).equals(pausa.host, ignoreCase = true))
+        DnsSeguro.igual(atual, pausa) || (atual.modo == Dns.Modo.AUTOMATICO && Dns.servidorQueCaiu(ctx).let { caiu ->
+            // A rede de segurança derrubou o servidor fixo da pausa, ou o próprio AdGuard no meio de uma tentativa de
+            // volta (revisão do #794): nenhum dos dois é escolha da pessoa.
+            (pausa.modo == Dns.Modo.HOST && caiu.equals(pausa.host, ignoreCase = true)) ||
+                caiu.equals(AdGuardStore.hostDot(ctx), ignoreCase = true)
+        })
+
+    /**
+     * A última volta que falhou foi por falta de rede (não por culpa do AdGuard)? O OK manual do Diagnóstico usa isso
+     * para dizer a causa certa.
+     */
+    @Volatile var ultimaFalhaFoiRede = false
+        private set
 
     /** Sem rede ativa (logo depois do boot, Wi-Fi caído): o teste de resolução falharia na hora, sem dizer nada do DNS. */
     private fun semRede(ctx: Context): Boolean =
@@ -193,6 +204,7 @@ object AdGuardTv {
      */
     @Synchronized
     fun retomar(ctx: Context): Boolean {
+        ultimaFalhaFoiRede = false
         if (AdGuardStore.pausaAte(ctx) == null) return false
         val host = AdGuardStore.hostDot(ctx)
         if (!AdGuardStore.ligada(ctx) || host == null) { esquecerPausa(ctx); return false }
@@ -201,13 +213,13 @@ object AdGuardTv {
         if (!aindaDaPausa(ctx, atual, pausa)) {
             esquecerPausa(ctx); Log.i(TAG, "retomar: o DNS mudou durante a pausa; deixo como está"); return false
         }
-        if (semRede(ctx)) { Log.i(TAG, "retomar: sem rede; tento de novo em 1 min"); agendar(ctx, TENTAR_DE_NOVO_MS); return false }
+        if (semRede(ctx)) { Log.i(TAG, "retomar: sem rede; tento de novo em 1 min"); redeFora(ctx); return false }
         return try {
             if (!servidorTemNome(ctx, host)) {
                 // Wi-Fi ligado sem internet também cai aqui: se nem um nome comum resolve, é a rede, não o AdGuard
                 // (1 min, sem contar falha; senão a volta esperaria até 30 min depois de a internet voltar).
                 if (Dns.testarResolucao(ctx) == null) {
-                    Log.i(TAG, "retomar: a rede não resolve nomes; tento de novo em 1 min"); agendar(ctx, TENTAR_DE_NOVO_MS); return false
+                    Log.i(TAG, "retomar: a rede não resolve nomes; tento de novo em 1 min"); redeFora(ctx); return false
                 }
                 tentarDepois(ctx, "o nome do servidor do AdGuard não resolve"); return false
             }
@@ -215,10 +227,21 @@ object AdGuardTv {
             val voltou = DnsSeguro.conferirDepoisDeTrocar(ctx, atual, Dns.Estado(Dns.Modo.HOST, host))
             if (voltou && Dns.testarResolucao(ctx) == null) {
                 Log.i(TAG, "retomar: nem o DNS de antes resolve (rede fora?); tento de novo em 1 min")
-                agendar(ctx, TENTAR_DE_NOVO_MS)
+                redeFora(ctx)
                 return false
             }
             if (voltou) { tentarDepois(ctx, "o AdGuard não resolveu; voltei ao DNS de antes"); return false }
+            // "Não voltou" não basta (revisão do #794): o DnsSeguro também devolve false quando o DNS mudou no meio do
+            // teste (a rede de segurança ao voltar para a HOME) ou quando a volta ao DNS de antes não gravou. Sucesso
+            // = o DNS da TV É o AdGuard agora E resolve nomes.
+            val agora = Dns.atual(ctx)
+            if (!DnsSeguro.igual(agora, Dns.Estado(Dns.Modo.HOST, host))) {
+                tentarDepois(ctx, "o DNS mudou durante o teste (${agora.modo})"); return false
+            }
+            if (Dns.testarResolucao(ctx) == null) {
+                runCatching { Dns.aplicar(ctx, atual.modo, atual.host) }   // nunca deixa a TV num DNS que não resolve
+                tentarDepois(ctx, "o AdGuard ficou gravado sem resolver; voltei ao DNS de antes"); return false
+            }
             esquecerPausa(ctx)
             Log.i(TAG, "bloqueio de volta")
             true
@@ -228,6 +251,12 @@ object AdGuardTv {
             tentarDepois(ctx, "erro ${e.javaClass.simpleName}")
             false
         }
+    }
+
+    /** A volta falhou por falta de rede: tenta em 1 minuto, sem contar falha do AdGuard. */
+    private fun redeFora(ctx: Context) {
+        ultimaFalhaFoiRede = true
+        agendar(ctx, TENTAR_DE_NOVO_MS)
     }
 
     /**

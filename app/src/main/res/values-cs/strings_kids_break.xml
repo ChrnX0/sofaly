@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pausa no modo infantil (KidsBreak, 01/12/2026): usar X min seguidos, descansar Y. -->
+<resources>
+    <string name="kids_break_title">Přestávky v dětském režimu</string>
+    <string name="kids_break_watch">Dívat se</string>
+    <string name="kids_break_rest">Pak odpočívat</string>
+    <string name="kids_break_skip">Ukončit tuto přestávku hned</string>
+    <string name="kids_break_none">Teď žádná přestávka</string>
+    <string name="kids_break_pin">PIN rodičů pro ukončení přestávky</string>
+    <string name="kids_break_skipped">Přestávka ukončena. Užij si to!</string>
+    <string name="kids_break_2min">Za 2 minuty přestávka</string>
+    <string name="kids_break_now">Čas na přestávku! Odpočiň si oči a trochu se protáhni. Zpět za %1$d min.</string>
+    <string name="kids_break_over">Přestávka skončila. Můžeš se zase dívat.</string>
+    <string name="kids_break_off">Přestávky vypnuty</string>
+    <string name="kids_break_no_kids_mode">Dětský režim vypnut</string>
+    <string name="kids_break_resting">Odpočinek: zbývá %1$d min</string>
+    <string name="kids_break_next">Další přestávka za %1$d min</string>
+    <string name="kids_break_body">V dětském režimu se televize po této době sledování vrátí na domovskou obrazovku na přestávku a pak se sama odemkne. Vypnutá obrazovka po dobu odpočinku se také počítá jako přestávka.</string>
+    <string name="kids_break_min">%1$d min</string>
+    <string name="kids_break_pin_change">PIN rodičů pro změnu přestávek</string>
+</resources>

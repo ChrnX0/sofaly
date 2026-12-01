@@ -8,4 +8,6 @@
     <string name="adg_pin">PIN dos pais para pausar o bloqueio</string>
     <string name="adg_falhou">Não consegui trocar o DNS da TV</string>
     <string name="adg_volta_falhou">O AdGuard não respondeu e o bloqueio segue pausado. A TV vai tentar de novo sozinha.</string>
+    <string name="adg_tentando">O bloqueio ainda não voltou. A TV segue tentando sozinha</string>
+    <string name="adg_sem_rede">Sem internet agora. A TV vai tentar de novo sozinha.</string>
 </resources>

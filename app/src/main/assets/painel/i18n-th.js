@@ -2305,6 +2305,7 @@ traduzirPainelCom({T:{
 "Salvar o controle dos pais":"บันทึกการควบคุมโดยผู้ปกครอง",
 "Desligar o AdGuard na TV (o DNS volta ao de antes)":"ปิด AdGuard บนทีวี (DNS กลับเป็นแบบเดิม)",
 "(nenhuma guardada)":"(ยังไม่ได้บันทึก)",
+"O bloqueio ainda não voltou: a TV segue tentando sozinha.":"การบล็อกยังไม่กลับมา ทีวีกำลังลองใหม่เอง",
 "Sem chave.":"ไม่มีคีย์",
 "Chave guardada. Falta ligar a TV.":"บันทึกคีย์แล้ว เหลือเชื่อมทีวี",
 "Ligada: o DNS da TV passa pelo AdGuard.":"เชื่อมแล้ว: DNS ของทีวีผ่าน AdGuard",

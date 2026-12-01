@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pausa no modo infantil (KidsBreak, 01/12/2026): usar X min seguidos, descansar Y. -->
+<resources>
+    <string name="kids_break_title">استراحات في وضع الأطفال</string>
+    <string name="kids_break_watch">المشاهدة لمدة</string>
+    <string name="kids_break_rest">ثم الراحة لمدة</string>
+    <string name="kids_break_skip">إنهاء هذه الاستراحة الآن</string>
+    <string name="kids_break_none">لا توجد استراحة الآن</string>
+    <string name="kids_break_pin">رمز PIN للوالدين لإنهاء الاستراحة</string>
+    <string name="kids_break_skipped">انتهت الاستراحة. استمتع!</string>
+    <string name="kids_break_2min">دقيقتان حتى الاستراحة</string>
+    <string name="kids_break_now">حان وقت الاستراحة! أرح عينيك وتحرّك قليلًا. العودة بعد %1$d دقيقة.</string>
+    <string name="kids_break_over">انتهت الاستراحة. يمكنك المشاهدة مرة أخرى.</string>
+    <string name="kids_break_off">الاستراحات متوقفة</string>
+    <string name="kids_break_no_kids_mode">وضع الأطفال متوقف</string>
+    <string name="kids_break_resting">راحة: بقي %1$d دقيقة</string>
+    <string name="kids_break_next">الاستراحة التالية بعد %1$d دقيقة</string>
+    <string name="kids_break_body">في وضع الأطفال، بعد هذه المدة من المشاهدة يعود التلفزيون إلى الشاشة الرئيسية للراحة ثم يُفتح وحده. إطفاء الشاشة طوال مدة الراحة يُحسب أيضًا استراحة.</string>
+    <string name="kids_break_min">%1$d دقيقة</string>
+    <string name="kids_break_pin_change">رمز PIN للوالدين لتغيير الاستراحات</string>
+</resources>

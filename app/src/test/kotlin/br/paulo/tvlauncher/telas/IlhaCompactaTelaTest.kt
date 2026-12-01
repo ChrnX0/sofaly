@@ -39,7 +39,9 @@ class IlhaCompactaTelaTest {
         assertEquals("antes: 14 + 20 + 8 + 14", dp(56), medir(p))
         compactarSoIcone(LinearLayout(ctx).apply { addView(p) })
         assertEquals(dp(40), medir(p))
-        assertEquals("ícone centrado: folga igual dos dois lados", p.paddingStart, p.paddingEnd)
+        p.layout(0, 0, p.measuredWidth, p.measuredHeight)
+        val icone = p.getChildAt(0)
+        assertEquals("ícone centrado: folga igual dos dois lados", icone.left, p.width - icone.right)
         assertEquals(0, ((p.getChildAt(0) as ImageView).layoutParams as ViewGroup.MarginLayoutParams).marginEnd)
     }
 
@@ -74,6 +76,7 @@ class IlhaCompactaTelaTest {
         assertTrue("o grupo do evento muda e não pede medida", corpo("fun MainActivity.mostrarGrupoDoEvento()").any { "refazerIlhaDepois(" in it })
         assertTrue("o foco da faixa muda a ilha e não pede medida", corpo("private fun MainActivity.montarAsas(").any { "refazerIlhaDepois(" in it })
         assertTrue("o detalhe que não cabe na ilha some em vez de ir para o balão", corpo("private fun MainActivity.montarAsas(").any { "detalheNoBalao(" in it })
+        assertTrue("o balão fica com a cópia parada do timer", corpo("private fun MainActivity.detalheNoBalao(").any { "balaoSegueOFoco(" in it })
         assertTrue("as asas não compactam os ícones", corpo("private fun MainActivity.asasSoIcones(").any { "compactarSoIcone(" in it })
     }
 }

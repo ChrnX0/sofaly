@@ -8,4 +8,6 @@
     <string name="adg_pin">PIN γονέων για παύση του αποκλεισμού</string>
     <string name="adg_falhou">Δεν ήταν δυνατή η αλλαγή του DNS της τηλεόρασης</string>
     <string name="adg_volta_falhou">Το AdGuard δεν απάντησε, οπότε ο αποκλεισμός παραμένει σε παύση. Η τηλεόραση θα ξαναδοκιμάσει μόνη της.</string>
+    <string name="adg_tentando">Ο αποκλεισμός δεν επέστρεψε ακόμα. Η τηλεόραση συνεχίζει να προσπαθεί</string>
+    <string name="adg_sem_rede">Δεν υπάρχει ίντερνετ τώρα. Η τηλεόραση θα ξαναδοκιμάσει μόνη της.</string>
 </resources>

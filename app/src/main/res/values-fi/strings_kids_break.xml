@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pausa no modo infantil (KidsBreak, 01/12/2026): usar X min seguidos, descansar Y. -->
+<resources>
+    <string name="kids_break_title">Tauot lapsitilassa</string>
+    <string name="kids_break_watch">Katsele</string>
+    <string name="kids_break_rest">Lepää sitten</string>
+    <string name="kids_break_skip">Lopeta tämä tauko nyt</string>
+    <string name="kids_break_none">Ei taukoa juuri nyt</string>
+    <string name="kids_break_pin">Vanhempien PIN tauon lopettamiseen</string>
+    <string name="kids_break_skipped">Tauko lopetettu. Mukavia hetkiä!</string>
+    <string name="kids_break_2min">2 minuuttia taukoon</string>
+    <string name="kids_break_now">Tauon aika! Lepuuta silmiä ja liiku vähän. Jatkuu %1$d min kuluttua.</string>
+    <string name="kids_break_over">Tauko on ohi. Voit katsoa taas.</string>
+    <string name="kids_break_off">Tauot pois päältä</string>
+    <string name="kids_break_no_kids_mode">Lapsitila pois päältä</string>
+    <string name="kids_break_resting">Lepo: %1$d min jäljellä</string>
+    <string name="kids_break_next">Seuraava tauko %1$d min kuluttua</string>
+    <string name="kids_break_body">Lapsitilassa TV palaa tämän katseluajan jälkeen aloitusnäyttöön tauolle ja vapautuu sitten itsestään. Myös näytön oleminen pois päältä lepoajan verran lasketaan tauoksi.</string>
+    <string name="kids_break_min">%1$d min</string>
+    <string name="kids_break_pin_change">Vanhempien PIN taukojen muuttamiseen</string>
+</resources>

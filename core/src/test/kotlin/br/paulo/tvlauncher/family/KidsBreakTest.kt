@@ -1,0 +1,181 @@
+package br.paulo.tvlauncher.family
+
+import br.paulo.tvlauncher.family.KidsBreak.Evento
+import br.paulo.tvlauncher.family.KidsBreak.Fase
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** Pausa no modo infantil (01/12/2026): usar X min seguidos, descansar Y (KidsBreak). */
+class KidsBreakTest {
+    private val MIN = 60_000L
+
+    /** Roda [n] tiques de 1 min com a mesma situação; devolve o estado final e os eventos que aconteceram. */
+    private fun minutos(e0: KidsBreak.Estado, n: Int, acesa: Boolean = true, usando: Boolean = true, x: Int = 30, y: Int = 10):
+            Pair<KidsBreak.Estado, List<Evento>> {
+        var e = e0
+        val eventos = mutableListOf<Evento>()
+        repeat(n) {
+            val p = KidsBreak.tique(e, MIN, acesa, usando, x, y)
+            e = p.estado
+            if (p.evento != Evento.NADA) eventos += p.evento
+        }
+        return e to eventos
+    }
+
+    @Test fun usaAvisaDescansaELibera() {
+        // 27 min de uso: ainda nada.
+        val (a, ev1) = minutos(KidsBreak.INICIO, 27)
+        assertEquals(Fase.USANDO, a.fase); assertTrue(ev1.isEmpty())
+        // 28º min: faltam 2 -> avisa uma vez só.
+        val (b, ev2) = minutos(a, 1)
+        assertEquals(listOf(Evento.AVISAR), ev2); assertEquals(Fase.AVISADO, b.fase)
+        val (c, ev3) = minutos(b, 1)
+        assertTrue(ev3.isEmpty())
+        // 30º min: pausa de 10 min.
+        val (d, ev4) = minutos(c, 1)
+        assertEquals(listOf(Evento.DESCANSAR), ev4)
+        assertTrue(KidsBreak.descansando(d)); assertEquals(10, KidsBreak.minutosDescanso(d))
+        // Descansando, a tela acesa e o app "na frente" não mudam nada; 9 min depois ainda falta 1.
+        val (e, ev5) = minutos(d, 9)
+        assertTrue(ev5.isEmpty()); assertEquals(1, KidsBreak.minutosDescanso(e))
+        // 10º min: libera e a conta recomeça do zero.
+        val (f, ev6) = minutos(e, 1)
+        assertEquals(listOf(Evento.LIBERAR), ev6); assertEquals(KidsBreak.INICIO, f)
+    }
+
+    @Test fun desligadaNaoFazNada() {
+        val (e, ev) = minutos(KidsBreak.INICIO, 120, x = 0)
+        assertEquals(KidsBreak.INICIO, e); assertTrue(ev.isEmpty())
+        // Desligar no meio do descanso volta ao início (sem prender a criança).
+        val descansando = KidsBreak.Estado(Fase.DESCANSANDO, 0, 0, 5 * MIN)
+        assertEquals(KidsBreak.INICIO, KidsBreak.tique(descansando, MIN, true, true, 0, 10).estado)
+    }
+
+    @Test fun homeEAppsLiberadosNaoContamNemZeram() {
+        val (a, _) = minutos(KidsBreak.INICIO, 20)
+        val (b, ev) = minutos(a, 60, usando = false)   // 1 h na HOME, tela acesa
+        assertTrue(ev.isEmpty()); assertEquals(20 * MIN, b.usoMs)
+        val (_, ev2) = minutos(b, 10)
+        assertEquals(listOf(Evento.AVISAR, Evento.DESCANSAR), ev2)
+    }
+
+    @Test fun telaApagadaPorYMinutosZeraOUso() {
+        val (a, _) = minutos(KidsBreak.INICIO, 25)
+        // 9 min apagada (Y = 10): não zera; acendeu, continua de onde estava.
+        val (b, _) = minutos(a, 9, acesa = false)
+        assertEquals(25 * MIN, b.usoMs)
+        val (c, _) = minutos(b, 1)
+        assertEquals(26 * MIN, c.usoMs); assertEquals(0L, c.paradoMs)
+        // 10 min apagada seguidos: descansou, zera.
+        val (d, _) = minutos(c, 10, acesa = false)
+        assertEquals(KidsBreak.INICIO, d)
+    }
+
+    @Test fun apagadaEmPedacosNaoSomaComoDescanso() {
+        var e = minutos(KidsBreak.INICIO, 20).first
+        repeat(3) { e = minutos(e, 5, acesa = false).first; e = minutos(e, 1, usando = false).first }
+        assertEquals(20 * MIN, e.usoMs)   // 3 x 5 min apagada, com a tela acesa no meio: não é descanso seguido
+    }
+
+    @Test fun tvDormindoContaComoDescanso() {
+        val (a, _) = minutos(KidsBreak.INICIO, 29)
+        // O relógio de 1 min parou no sono profundo: o próximo tique vem 40 min depois, já com a tela acesa.
+        val p = KidsBreak.tique(a, 40 * MIN, acesa = true, usando = true, usoMin = 30, descansoMin = 10)
+        assertEquals(KidsBreak.INICIO, p.estado); assertEquals(Evento.NADA, p.evento)
+        // Um sono curto (3 min) não zera nem vira uso.
+        val q = KidsBreak.tique(a, 3 * MIN, acesa = true, usando = true, usoMin = 30, descansoMin = 10)
+        assertEquals(a.usoMs, q.estado.usoMs); assertEquals(3 * MIN, q.estado.paradoMs)
+    }
+
+    @Test fun descansoCorreComATvDormindo() {
+        val d = KidsBreak.Estado(Fase.DESCANSANDO, 0, 0, 10 * MIN)
+        assertEquals(Evento.LIBERAR, KidsBreak.tique(d, 15 * MIN, false, false, 30, 10).evento)
+        val p = KidsBreak.tique(d, 4 * MIN, false, false, 30, 10)
+        assertEquals(6, KidsBreak.minutosDescanso(p.estado))
+    }
+
+    @Test fun relogioQueVoltaNaoConta() {
+        val (a, _) = minutos(KidsBreak.INICIO, 10)
+        val p = KidsBreak.tique(a, -5 * MIN, true, true, 30, 10)
+        assertEquals(a, p.estado)
+        val d = KidsBreak.Estado(Fase.DESCANSANDO, 0, 0, 7 * MIN)
+        assertEquals(d, KidsBreak.tique(d, -60 * MIN, true, true, 30, 10).estado)
+    }
+
+    @Test fun passoDesdeAMarcaGravada() {
+        assertEquals(60_000L, KidsBreak.passoDesde(1_000_000L, 1_060_000L))
+        assertEquals(0L, KidsBreak.passoDesde(5_000_000L, 20_000L))   // reiniciou: o elapsedRealtime recomeçou
+        assertEquals(0L, KidsBreak.passoDesde(0L, 20_000L))           // nada gravado
+    }
+
+    @Test fun reiniciarNoMeioDoDescansoNaoLibera() {
+        val d = KidsBreak.Estado(Fase.DESCANSANDO, 0, 0, 8 * MIN)
+        val (lido, marca) = KidsBreak.ler(KidsBreak.escrever(d, 9_000_000L))
+        assertEquals(d, lido)
+        val p = KidsBreak.tique(lido, KidsBreak.passoDesde(marca, 30_000L), true, true, 30, 10)
+        assertEquals(8, KidsBreak.minutosDescanso(p.estado)); assertTrue(KidsBreak.descansando(p.estado))
+    }
+
+    @Test fun yMenorNoMeioDoDescansoValeONovo() {
+        val d = KidsBreak.Estado(Fase.DESCANSANDO, 0, 0, 15 * MIN)
+        val p = KidsBreak.tique(d, MIN, true, false, 30, 5)
+        assertEquals(4, KidsBreak.minutosDescanso(p.estado))
+    }
+
+    @Test fun xMaiorDepoisDoAvisoAvisaDeNovo() {
+        val (a, ev) = minutos(KidsBreak.INICIO, 19, x = 20)
+        assertEquals(listOf(Evento.AVISAR), ev); assertEquals(Fase.AVISADO, a.fase)
+        val (b, ev2) = minutos(a, 1, x = 45)
+        assertTrue(ev2.isEmpty()); assertEquals(Fase.USANDO, b.fase)
+        val (_, ev3) = minutos(b, 25, x = 45)
+        assertEquals(listOf(Evento.AVISAR, Evento.DESCANSAR), ev3)
+    }
+
+    @Test fun xMenorQueOUsoDescansaNaHora() {
+        val (a, _) = minutos(KidsBreak.INICIO, 40, x = 60)
+        assertEquals(listOf(Evento.DESCANSAR), minutos(a, 1, x = 20).second)
+    }
+
+    @Test fun pausaSoComecaComAppQueConta() {
+        val (a, _) = minutos(KidsBreak.INICIO, 40, x = 60)
+        val (b, ev) = minutos(a, 5, usando = false, x = 20)   // X baixou com a criança na HOME
+        assertTrue(ev.isEmpty()); assertFalse(KidsBreak.descansando(b))
+        assertEquals(listOf(Evento.DESCANSAR), minutos(b, 1, x = 20).second)
+    }
+
+    @Test fun pularRecomeca() {
+        val d = KidsBreak.Estado(Fase.DESCANSANDO, 0, 0, 9 * MIN)
+        assertFalse(KidsBreak.descansando(KidsBreak.pular()))
+        assertEquals(KidsBreak.INICIO, KidsBreak.pular())
+        assertTrue(KidsBreak.descansando(d))
+    }
+
+    @Test fun minutosParaOsTextos() {
+        assertEquals(1, KidsBreak.minutosDescanso(KidsBreak.Estado(Fase.DESCANSANDO, 0, 0, 1_000)))
+        assertEquals(0, KidsBreak.minutosDescanso(KidsBreak.INICIO))
+        assertEquals(30, KidsBreak.minutosAtePausa(KidsBreak.INICIO, 30))
+        assertEquals(5, KidsBreak.minutosAtePausa(KidsBreak.Estado(usoMs = 25 * MIN), 30))
+        assertEquals(0, KidsBreak.minutosAtePausa(KidsBreak.INICIO, 0))
+    }
+
+    @Test fun degrausDaLinhaDeExtras() {
+        assertEquals(20, KidsBreak.proximo(KidsBreak.USOS, 0, 1))
+        assertEquals(0, KidsBreak.proximo(KidsBreak.USOS, 60, 1))     // dá a volta: desligada
+        assertEquals(60, KidsBreak.proximo(KidsBreak.USOS, 0, -1))
+        assertEquals(30, KidsBreak.proximo(KidsBreak.USOS, 25, 1))    // fora da lista: o vizinho na direção
+        assertEquals(5, KidsBreak.proximo(KidsBreak.DESCANSOS, 15, 1))
+        assertEquals(15, KidsBreak.proximo(KidsBreak.DESCANSOS, 5, -1))
+        assertEquals(0, KidsBreak.usoValido(25)); assertEquals(45, KidsBreak.usoValido(45))
+        assertEquals(10, KidsBreak.descansoValido(7)); assertEquals(5, KidsBreak.descansoValido(5))
+    }
+
+    @Test fun textoEstragadoVoltaAoInicio() {
+        assertEquals(KidsBreak.INICIO to 0L, KidsBreak.ler(null))
+        assertEquals(KidsBreak.INICIO to 0L, KidsBreak.ler("lixo;1;2"))
+        val e = KidsBreak.Estado(Fase.AVISADO, 28 * MIN, 0, 0)
+        assertEquals(e to 123L, KidsBreak.ler(KidsBreak.escrever(e, 123L)))
+        assertEquals(KidsBreak.Estado(Fase.USANDO, 0, 0, 0) to 0L, KidsBreak.ler("USANDO;-5;x"))
+    }
+}

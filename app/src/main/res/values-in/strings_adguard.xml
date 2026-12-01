@@ -8,4 +8,6 @@
     <string name="adg_pin">PIN orang tua untuk menjeda pemblokiran</string>
     <string name="adg_falhou">Tidak bisa mengubah DNS TV</string>
     <string name="adg_volta_falhou">AdGuard tidak merespons, jadi pemblokiran masih dijeda. TV akan terus mencoba sendiri.</string>
+    <string name="adg_tentando">Pemblokiran belum kembali. TV terus mencoba sendiri</string>
+    <string name="adg_sem_rede">Tidak ada internet sekarang. TV akan mencoba lagi sendiri.</string>
 </resources>

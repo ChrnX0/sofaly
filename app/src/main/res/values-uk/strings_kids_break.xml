@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pausa no modo infantil (KidsBreak, 01/12/2026): usar X min seguidos, descansar Y. -->
+<resources>
+    <string name="kids_break_title">Перерви в дитячому режимі</string>
+    <string name="kids_break_watch">Дивитися</string>
+    <string name="kids_break_rest">Потім відпочивати</string>
+    <string name="kids_break_skip">Завершити перерву зараз</string>
+    <string name="kids_break_none">Зараз перерви немає</string>
+    <string name="kids_break_pin">PIN батьків, щоб завершити перерву</string>
+    <string name="kids_break_skipped">Перерву завершено. Приємного перегляду!</string>
+    <string name="kids_break_2min">До перерви 2 хвилини</string>
+    <string name="kids_break_now">Час для перерви! Дай очам відпочити й порухайся. Повернемося через %1$d хв.</string>
+    <string name="kids_break_over">Перерва скінчилася. Можна знову дивитися.</string>
+    <string name="kids_break_off">Перерви вимкнено</string>
+    <string name="kids_break_no_kids_mode">Дитячий режим вимкнено</string>
+    <string name="kids_break_resting">Відпочинок: лишилося %1$d хв</string>
+    <string name="kids_break_next">Наступна перерва через %1$d хв</string>
+    <string name="kids_break_body">У дитячому режимі після цього часу перегляду телевізор повертається на головний екран для відпочинку, а потім сам розблоковується. Вимкнений екран на час відпочинку теж вважається перервою.</string>
+    <string name="kids_break_min">%1$d хв</string>
+    <string name="kids_break_pin_change">PIN батьків, щоб змінити перерви</string>
+</resources>

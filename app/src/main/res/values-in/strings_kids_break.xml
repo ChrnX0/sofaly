@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pausa no modo infantil (KidsBreak, 01/12/2026): usar X min seguidos, descansar Y. -->
+<resources>
+    <string name="kids_break_title">Jeda di mode anak</string>
+    <string name="kids_break_watch">Tonton selama</string>
+    <string name="kids_break_rest">Lalu istirahat selama</string>
+    <string name="kids_break_skip">Akhiri jeda ini sekarang</string>
+    <string name="kids_break_none">Tidak ada jeda sekarang</string>
+    <string name="kids_break_pin">PIN orang tua untuk mengakhiri jeda</string>
+    <string name="kids_break_skipped">Jeda selesai. Selamat menonton!</string>
+    <string name="kids_break_2min">2 menit lagi jeda</string>
+    <string name="kids_break_now">Waktunya jeda! Istirahatkan mata dan bergeraklah sedikit. Kembali dalam %1$d mnt.</string>
+    <string name="kids_break_over">Jeda sudah selesai. Kamu bisa menonton lagi.</string>
+    <string name="kids_break_off">Jeda nonaktif</string>
+    <string name="kids_break_no_kids_mode">Mode anak nonaktif</string>
+    <string name="kids_break_resting">Istirahat: sisa %1$d mnt</string>
+    <string name="kids_break_next">Jeda berikutnya dalam %1$d mnt</string>
+    <string name="kids_break_body">Di mode anak, setelah menonton selama ini TV kembali ke layar utama untuk istirahat, lalu terbuka sendiri. Layar mati selama waktu istirahat juga dihitung sebagai jeda.</string>
+    <string name="kids_break_min">%1$d mnt</string>
+    <string name="kids_break_pin_change">PIN orang tua untuk mengubah jeda</string>
+</resources>

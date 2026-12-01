@@ -8,4 +8,6 @@
     <string name="adg_pin">Code parental pour suspendre le blocage</string>
     <string name="adg_falhou">Impossible de changer le DNS de la TV</string>
     <string name="adg_volta_falhou">AdGuard n\'a pas répondu : le blocage reste en pause. La TV réessaiera toute seule.</string>
+    <string name="adg_tentando">Le blocage n\'est pas encore revenu. La TV continue d\'essayer</string>
+    <string name="adg_sem_rede">Pas d\'internet pour l\'instant. La TV réessaiera toute seule.</string>
 </resources>

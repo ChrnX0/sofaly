@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pausa no modo infantil (KidsBreak, 01/12/2026): usar X min seguidos, descansar Y. -->
+<resources>
+    <string name="kids_break_title">พักในโหมดเด็ก</string>
+    <string name="kids_break_watch">ดูได้นาน</string>
+    <string name="kids_break_rest">แล้วพักนาน</string>
+    <string name="kids_break_skip">จบการพักนี้เลย</string>
+    <string name="kids_break_none">ตอนนี้ไม่มีการพัก</string>
+    <string name="kids_break_pin">PIN ของผู้ปกครองเพื่อจบการพัก</string>
+    <string name="kids_break_skipped">จบการพักแล้ว ขอให้สนุก!</string>
+    <string name="kids_break_2min">อีก 2 นาทีจะถึงเวลาพัก</string>
+    <string name="kids_break_now">ได้เวลาพักแล้ว! พักสายตาและขยับร่างกายหน่อย กลับมาในอีก %1$d นาที</string>
+    <string name="kids_break_over">หมดเวลาพักแล้ว ดูต่อได้เลย</string>
+    <string name="kids_break_off">ปิดการพัก</string>
+    <string name="kids_break_no_kids_mode">ปิดโหมดเด็ก</string>
+    <string name="kids_break_resting">กำลังพัก: เหลือ %1$d นาที</string>
+    <string name="kids_break_next">พักครั้งถัดไปในอีก %1$d นาที</string>
+    <string name="kids_break_body">ในโหมดเด็ก เมื่อดูครบเวลานี้ ทีวีจะกลับไปหน้าหลักเพื่อพัก แล้วปลดล็อกเอง การปิดหน้าจอตลอดช่วงเวลาพักก็นับเป็นการพักด้วย</string>
+    <string name="kids_break_min">%1$d นาที</string>
+    <string name="kids_break_pin_change">PIN ของผู้ปกครองเพื่อเปลี่ยนการพัก</string>
+</resources>

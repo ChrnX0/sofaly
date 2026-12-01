@@ -2128,6 +2128,7 @@ function desenharAdGuard(r) {
   $('familiaAdGuard').hidden = !r.ligada;
   $('estadoAdGuard').textContent = !r.chave ? 'Sem chave.'
     : !r.ligada ? 'Chave guardada. Falta ligar a TV.'
+    : pausado && r.pausaAte <= Date.now() ? 'O bloqueio ainda não voltou: a TV segue tentando sozinha.'
     : pausado ? `Bloqueio pausado até ${new Date(r.pausaAte).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}.`
     : r.dnsAtivo ? 'Ligada: o DNS da TV passa pelo AdGuard.'
     : 'Ligada à conta, mas o DNS da TV não está no AdGuard agora.';
