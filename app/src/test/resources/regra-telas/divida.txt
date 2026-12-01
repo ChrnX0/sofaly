@@ -94,6 +94,7 @@ MainActivity.kt cor 7
 MainActivity.kt letra 5
 MainActivity.kt titulo 1
 MidiaRedeActivity.kt letra 11
+LendRequestCard.kt letra 3
 ListWithSheet.kt letra 1
 ModoSimples.kt cor 2
 ModoSimples.kt letra 1
@@ -105,9 +106,7 @@ OptionList.kt letra 2
 PainelRapidoActivity.kt cor 1
 PainelRapidoActivity.kt titulo 1
 PareamentoNaTv.kt letra 1
-PedidoDhizukuActivity.kt letra 3
 PedidoDhizukuActivity.kt titulo 1
-PedidoShizukuActivity.kt letra 3
 PedidoShizukuActivity.kt titulo 1
 Perfil.kt cor 6
 PlayerAcessivel.kt cor 3
