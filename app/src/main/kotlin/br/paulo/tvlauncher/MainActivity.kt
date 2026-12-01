@@ -440,8 +440,7 @@ class MainActivity : Activity() {
         "${br.paulo.tvlauncher.home.AppChannels.mode(this)}|${br.paulo.tvlauncher.home.CrossRhythm.ler(this)}|${br.paulo.tvlauncher.home.WorldLabel.place(this)}|" +
         "${br.paulo.tvlauncher.home.AllAppsLayout.mode(this)}|${br.paulo.tvlauncher.home.ContinueOption.on(this)}|" +
         "${br.paulo.tvlauncher.home.WorldOptions.signature(this)}|${br.paulo.tvlauncher.home.BottomBar.mode(this)}|" +
-        br.paulo.tvlauncher.home.StripHome.options(this).signature() + "|" + br.paulo.tvlauncher.home.StripBackground.choice(this) +   // ajuste fino (21/11/2026); Continuar e só ícone (23/11)
-        "|" + br.paulo.tvlauncher.home.RowsHome.options(this).signature()   // Fileiras (26/11/2026)
+        br.paulo.tvlauncher.home.StripHome.options(this).signature() + "|" + br.paulo.tvlauncher.home.StripBackground.choice(this)   // ajuste fino (21/11/2026); Continuar e só ícone (23/11)
 
     override fun onResume() {
         super.onResume()
@@ -1116,8 +1115,8 @@ class MainActivity : Activity() {
         val camera = br.paulo.tvlauncher.settings.BackgroundStyle.camera(this).takeIf { it.isNotEmpty() && CasaHA.configurado(this) }
         // Barra única (24/11/2026): a foto escolhida (Vale de fábrica) no lugar do fundo do tema; "do tema" = null.
         val fotoDaBarra = br.paulo.tvlauncher.home.StripBackground.choice(this)
-            .takeIf { (br.paulo.tvlauncher.home.BottomBar.strip(this) || br.paulo.tvlauncher.home.BottomBar.rows(this)) &&
-                it != br.paulo.tvlauncher.home.StripBackground.Choice.THEME }   // Fileiras: foto de fundo como o Projectivy
+            .takeIf { br.paulo.tvlauncher.home.BottomBar.strip(this) &&
+                it != br.paulo.tvlauncher.home.StripBackground.Choice.THEME }
         val vivo = if (br.paulo.tvlauncher.settings.BackgroundStyle.tint(this) == br.paulo.tvlauncher.settings.BackgroundStyle.Tint.SOLID)
             br.paulo.tvlauncher.settings.BackgroundStyle.solido(this)
         else (if (camera != null) br.paulo.tvlauncher.home.CameraBackground(this, camera) { bloco -> rede.execute { bloco() } }
@@ -1128,9 +1127,7 @@ class MainActivity : Activity() {
         br.paulo.tvlauncher.settings.BackgroundStyle.proximoFundo = { (fundo as? FundoVivo)?.proximo() ?: false }
         // Sem fundo preto aqui (nem na janela, ver onCreate): o fundo vivo já cobre a tela inteira e é opaco. Cada camada
         // de tela cheia a mais é a GPU pintando 1920x1080 de novo A CADA QUADRO (medido: 3 camadas, 22 ms por quadro).
-        val focoNoFundo = fotoDaBarra != null && br.paulo.tvlauncher.home.BottomBar.rows(this) && br.paulo.tvlauncher.home.RowsHome.options(this).focusBg
-        // Fileiras com "Arte do card em foco no fundo" (bloco 5): a capa liga mesmo com Meu fundo/Galeria, porque nas Fileiras o fundo é a foto delas
-        capa = CapaFoco(this).apply { desligada = if (focoNoFundo) false else tema == Tema.GALERIA || tema == Tema.MEU || tema == Tema.PLUGIN || fotoDaBarra != null || !LayoutHome.arteCruz(this@MainActivity) }   // Fileiras com "Fundo do card em foco" (bloco 5): a arte do foco vira o fundo   // Galeria: a obra é o fundo, sem brilho por cima
+        capa = CapaFoco(this).apply { desligada = tema == Tema.GALERIA || tema == Tema.MEU || tema == Tema.PLUGIN || fotoDaBarra != null || !LayoutHome.arteCruz(this@MainActivity) }   // Galeria: a obra é o fundo, sem brilho por cima
         montarCruz(raiz)
         conteudo = raiz
         return FrameLayout(this).apply {
@@ -1144,10 +1141,7 @@ class MainActivity : Activity() {
             // de fundo escurecida, a perda de nitidez não aparece). A ampliação parte do canto de cima à direita.
             // Esboço do dono (06/11 noite): de volta ao alto à direita, atrás do topo e do destaque, sumindo antes dos apps.
             // 12/11/2026: 600 x 400 dp (era 680 x 330), o tamanho da arte de filme/série aprovada no teste do dono.
-            // Fileiras com a arte do foco no fundo: a capa cobre a tela inteira (metade da resolução, ampliada 2x como sempre)
-            if (focoNoFundo) capa.telaCheia = true
-            addView(capa, if (focoNoFundo) FrameLayout.LayoutParams(resources.displayMetrics.widthPixels / 2, resources.displayMetrics.heightPixels / 2, Gravity.TOP or Gravity.END)
-                else FrameLayout.LayoutParams(dp(300), dp(200), Gravity.TOP or Gravity.END))
+            addView(capa, FrameLayout.LayoutParams(dp(300), dp(200), Gravity.TOP or Gravity.END))
             capa.escalaBase = 2f
             capa.addOnLayoutChangeListener { v, _, _, _, _, _, _, _, _ -> v.pivotX = v.width.toFloat(); v.pivotY = 0f }
             addView(raiz, FrameLayout.LayoutParams(MATCH, MATCH))
@@ -2278,13 +2272,8 @@ class MainActivity : Activity() {
         cruz = c
         c.id = View.generateViewId()
         c.detalheEmCima = true   // 23/11/2026: os detalhes moram no canto de cima em todas as barras (Paulo)
-        c.barra = br.paulo.tvlauncher.home.BottomBar.on(this)   // 23/11/2026: 2º jeito, categorias paradas embaixo
         // 24/11/2026: a barra única (mundo ▲ ▼, cards ◀ ▶), o jeito de fábrica; cards com a arte de TV de cada app.
-        c.faixa = br.paulo.tvlauncher.home.BottomBar.strip(this) || br.paulo.tvlauncher.home.BottomBar.rows(this)
-        // 26/11/2026: as Fileiras do Projectivy (mesmas teclas da barra única, outro desenho e a pílula própria no alto).
-        c.fileiras = br.paulo.tvlauncher.home.BottomBar.rows(this)
-        c.opcoesFileiras = br.paulo.tvlauncher.home.RowsHome.options(this)
-        c.aoEngrenagem = { startActivity(Intent(this, ConfigLauncherActivity::class.java)) }
+        c.faixa = br.paulo.tvlauncher.home.BottomBar.strip(this)
         c.opcoesFaixa = br.paulo.tvlauncher.home.StripHome.options(this)
         c.bannerDe = { item, pronto -> bannerDaFaixa(item, pronto) }
         c.aoMudar = { cat, item -> arteDoItem(item); vitrineDoItem(item); mundoNaIlha(cat) }
@@ -2295,7 +2284,7 @@ class MainActivity : Activity() {
             }
         c.aoSom = { som, cat -> if (homeNaFrente) SonsCruz.tocar(this, som, cat) }   // voltando de um app (HOME), sem som
         c.aoSubirTopo = { repeticao ->
-            if (c.fileiras) ui.post { c.engrenagem().apply { nextFocusDownId = c.id }.requestFocus() } else {
+            run {
             // Só o ▲ que SAI da cruz para a barra arma a Central (▲ entre itens da cruz continua repetindo normalmente).
             // Visto na Sala (v464530): o foco só sai da cruz DEPOIS do dispatchKeyEvent, então o aviso vem daqui.
             // E só um ▲ NOVO no 1º item (repetição 0): segurar ▲ para subir a coluna chegava ao topo e abria a Central
@@ -2307,7 +2296,7 @@ class MainActivity : Activity() {
         c.aoPasso = { t -> deslizarArte(t) }
         // Ajuste fino (CardStyle): brilho atrás do escolhido e tamanho da cruz, com o centro no cruzamento (não sai do lugar).
         c.brilho = br.paulo.tvlauncher.settings.CardStyle.glow(this).alpha
-        br.paulo.tvlauncher.settings.CardStyle.size(this).scale.takeIf { it != 1f && !c.barra && !c.faixa }?.let { k ->
+        br.paulo.tvlauncher.settings.CardStyle.size(this).scale.takeIf { it != 1f && !c.faixa }?.let { k ->
             val d = resources.displayMetrics.density
             c.pivotX = HomeCruz.COLUNA * d; c.pivotY = HomeCruz.LINHA * d; c.scaleX = k; c.scaleY = k
         }
@@ -2330,8 +2319,6 @@ class MainActivity : Activity() {
      */
     private fun montarBarraCruz(raiz: FrameLayout, c: HomeCruz) {
         val topo = topoRaiz as? ViewGroup ?: return
-        // Fileiras (clone do Projectivy): a barra de cima sai; a pílula com Wi-Fi, engrenagem e hora é das Fileiras.
-        if (c.fileiras) { topo.visibility = View.GONE; return }
         // ▼ em qualquer item da barra volta para a cruz (ela ocupa a tela inteira: a busca de foco "para baixo" não a acha).
         fun descer(v: View) {
             if (v.isFocusable) v.nextFocusDownId = c.id
@@ -2392,7 +2379,6 @@ class MainActivity : Activity() {
 
     internal fun recolherBarra(recolher: Boolean, animar: Boolean = true) {
         val topo = topoRaiz as? ViewGroup ?: return
-        if (cruz?.fileiras == true) return
         if (recolher == barraRecolhida && animar) return
         barraRecolhida = recolher
         val d = if (animar) 220L else 0L
@@ -2438,9 +2424,9 @@ class MainActivity : Activity() {
         else ilhaPilula?.animate()?.alpha(if (recolher) 1f else 0f)?.translationY(if (recolher) 0f else -dp(16).toFloat())?.setDuration(d)?.start()
         ilhaVeu?.animate()?.alpha(if (recolher) 0f else 1f)?.setDuration(d)?.start()
         relogioCruz?.animate()?.alpha(if (recolher) 1f else 0.35f)?.setDuration(d)?.start()
-        // Na barra embaixo e na barra única os cards moram no pé da tela: descer 34 dp os cortaria (visto na Sala, v478734:
-        // com o foco na barra de cima, a barra única descia e ficava cortada na borda de baixo).
-        if (cruz?.barra != true && cruz?.faixa != true) cruz?.animate()?.translationY(if (recolher) 0f else dp(34).toFloat())?.setDuration(d)?.start()
+        // Na barra única os cards moram no pé da tela: descer 34 dp os cortaria (visto na Sala, v478734: com o foco na barra
+        // de cima, a barra única descia e ficava cortada na borda de baixo). A descida só vale para a cruz.
+        if (cruz?.faixa != true) cruz?.animate()?.translationY(if (recolher) 0f else dp(34).toFloat())?.setDuration(d)?.start()
     }
 
     /** Relógio grande da barra RELOGIO: hora, data por extenso e o tempo de agora (espelha a pílula do clima). */
@@ -2530,17 +2516,14 @@ class MainActivity : Activity() {
     }
     /**
      * A barra de progresso anda sozinha (Paulo, 30/11/2026: "a TV tem que ir carregando com o programa ao vivo"): refaz os
-     * dados da cruz a cada minuto. Ids iguais = só atualiza no lugar (barra e textos). Vale na barra única, nas Fileiras e
-     * na cruz (todas desenham a barra); a barra embaixo antiga fica como estava.
+     * dados da cruz a cada minuto. Ids iguais = só atualiza no lugar (barra e textos). Vale na barra única e na cruz.
      */
     private val tarefaProgresso = object : Runnable {
         override fun run() {
             ui.removeCallbacks(this)
             if (!homeNaFrente || isDestroyed) return
-            if (!br.paulo.tvlauncher.home.BottomBar.on(this@MainActivity)) {
-                cruz?.silencioso = true
-                try { atualizarCruz() } finally { cruz?.silencioso = false }
-            }
+            cruz?.silencioso = true
+            try { atualizarCruz() } finally { cruz?.silencioso = false }
             ui.postDelayed(this, ateAViradaDoMinuto())
         }
     }

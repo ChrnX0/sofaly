@@ -27,14 +27,14 @@ class ProgressRulesTest {
 
 class HomeCruzModoTest {
     /**
-     * O #754 pôs `silencioso` entre `fileiras` e o setter dela: o setter passou a ser do `silencioso` e o tique de 1 min
-     * refazia o modo (cards pulando), enquanto trocar para Fileiras deixava de reaplicar o modo. A linha seguinte a
-     * `var fileiras` tem que ser o setter que reaplica o modo; `silencioso` não tem setter.
+     * O #754 pôs `silencioso` entre o campo de modo e o setter dele: o setter passou a ser do `silencioso` e o tique de 1 min
+     * refazia o modo (cards pulando). A linha seguinte a `var faixa` tem que ser o setter que reaplica o modo;
+     * `silencioso` não tem setter.
      */
-    @Test fun fileirasReaplicaOModoESilenciosoNao() {
+    @Test fun faixaReaplicaOModoESilenciosoNao() {
         val l = CodeSource.file("HomeCruz.kt").readLines()
-        val i = l.indexOfFirst { it.trim() == "var fileiras = false" }
-        org.junit.Assert.assertTrue("var fileiras sumiu", i >= 0)
+        val i = l.indexOfFirst { it.trim() == "var faixa = false" }
+        org.junit.Assert.assertTrue("var faixa sumiu", i >= 0)
         org.junit.Assert.assertTrue(l[i + 1], l[i + 1].trim().startsWith("set(v)") && "aplicarModo()" in l[i + 1])
         val j = l.indexOfFirst { it.trim() == "var silencioso = false" }
         org.junit.Assert.assertTrue("var silencioso sumiu", j >= 0)
