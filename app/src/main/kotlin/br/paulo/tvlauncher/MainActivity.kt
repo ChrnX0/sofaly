@@ -80,6 +80,7 @@ import br.paulo.tvlauncher.home.arteDoItem
 import br.paulo.tvlauncher.home.vitrineDoItem
 import br.paulo.tvlauncher.home.atualizarCruz
 import br.paulo.tvlauncher.home.atualizarIlha
+import br.paulo.tvlauncher.home.religarBalao
 import br.paulo.tvlauncher.home.bannerTodos
 import br.paulo.tvlauncher.home.pacoteDoItem
 import br.paulo.tvlauncher.home.botaoDoEvento
@@ -484,6 +485,7 @@ class MainActivity : Activity() {
         CasaHA.aoTocarCampainha = { ui.post { if (ilhaPilula != null) atualizarIlha(); fundoDaCampainha() } }
         if (ilhaPilula != null) {
             ui.removeCallbacks(tarefaIlhaTique); ui.post(tarefaIlhaTique)
+            religarBalao()
             ui.removeCallbacks(tarefaIlhaGira); if (ilhaFila.size > 1) ui.postDelayed(tarefaIlhaGira, BarraIlha.RODIZIO_MS)
         }
         // A tela acendeu com a HOME ainda pausada (o Android retoma a HOME logo depois do SCREEN_ON): a logo entra agora.

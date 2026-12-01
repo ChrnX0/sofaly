@@ -6,13 +6,12 @@ import android.net.Uri
 import android.util.Log
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.FilaAppsActivity
+import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.PainelApps
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.Diario
 import br.paulo.tvlauncher.panel.PainelVizinhos
 import br.paulo.tvlauncher.panel.PainelWeb
-import java.net.HttpURLConnection
-import java.net.URL
 import java.security.KeyPair
 import java.security.SecureRandom
 import java.util.Base64
@@ -143,29 +142,13 @@ object MudarDeTv {
     }
 
     /** GET (sem corpo) ou POST na outra TV da rede de casa. Devolve (código HTTP, JSON); 0 = sem resposta. */
-    private fun chamar(base: String, caminho: String, corpo: String?, segredo: String?): Pair<Int, JSONObject?> {
-        var c: HttpURLConnection? = null
-        return try {
-            c = (URL(base + caminho).openConnection() as HttpURLConnection).apply {
-                connectTimeout = 4_000; readTimeout = 90_000; instanceFollowRedirects = false; useCaches = false
-                setRequestProperty("Accept", "application/json")
-                if (corpo != null) {
-                    requestMethod = "POST"; doOutput = true
-                    // As mesmas checagens de qualquer POST do painel (Origin igual ao Host e X-Painel).
-                    setRequestProperty("Origin", base); setRequestProperty("X-Painel", "1")
-                    setRequestProperty("X-Mudar", segredo ?: "")
-                    setRequestProperty("Content-Type", "application/json; charset=utf-8")
-                    val b = corpo.toByteArray()
-                    setFixedLengthStreamingMode(b.size)
-                    outputStream.use { it.write(b) }
-                }
-            }
-            val codigo = c.responseCode
-            val texto = (if (codigo in 200..299) c.inputStream else c.errorStream)?.use { s -> s.readBytes().take(64 * 1024).toByteArray().toString(Charsets.UTF_8) }
-            codigo to texto?.let { runCatching { JSONObject(it) }.getOrNull() }
-        } catch (e: Exception) {
-            Log.w(TAG, "$caminho: $e"); 0 to null
-        } finally { c?.disconnect() }
+    private fun chamar(base: String, caminho: String, corpo: String?, segredo: String?): Pair<Int, JSONObject?> = try {
+        // As mesmas checagens de qualquer POST do painel (Origin igual ao Host e X-Painel).
+        val (codigo, texto) = Http.exchange(base + caminho, corpo, connectMs = 4_000, readMs = 90_000,
+            headers = mapOf("Origin" to base, "X-Painel" to "1", "X-Mudar" to (segredo ?: "")))
+        codigo to texto?.let { runCatching { JSONObject(it) }.getOrNull() }
+    } catch (e: Exception) {
+        Log.w(TAG, "$caminho: $e"); 0 to null
     }
 
     // ---------------------------------------------------------------- a fila de apps (TV nova)
