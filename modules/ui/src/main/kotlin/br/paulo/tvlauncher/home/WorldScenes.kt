@@ -28,7 +28,7 @@ import kotlin.math.sqrt
  * Refs: SF Symbols (bounce, variable color, wiggle), transitions.dev (traço que se desenha), Mobbin Facebook "Life
  * updates" e Lifesum (ícones que contam uma cena).
  */
-internal class WorldScenes(private val creme: Int, private val laranja: Int, private val w: Float) {
+class WorldScenes(private val creme: Int, private val laranja: Int, private val w: Float) {
 
     var alfa = 255
     var filtro: android.graphics.ColorFilter? = null
