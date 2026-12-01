@@ -16,18 +16,10 @@
     <string name="wo_descer">لأسفل</string>
     <string name="wo_renomear_app">إعادة التسمية</string>
     <string name="wo_vazio_original">فارغ = الاسم الأصلي</string>
-    <string name="wo_so_icone">إظهار الرمز فقط</string>
-    <string name="wo_com_nome">إظهار الاسم</string>
-    <string name="wo_nomes_titulo">تسميات الأيقونات</string>
-    <string name="wo_so_icone_curto">الرمز فقط</string>
-    <string name="wo_com_nome_curto">مع الاسم</string>
     <string name="co_titulo">متابعة</string>
     <string name="co_mostrar">ظاهر</string>
     <string name="co_esconder">مخفي</string>
     <string name="tec_cfg_det">ضغطة، ضغط مطوّل، مزدوجة وثلاثية لكل زر</string>
-    <string name="bb_titulo">شكل الشاشة الرئيسية</string>
-    <string name="bb_cruz">صليب</string>
-    <string name="bb_barra">شريط في الأسفل</string>
     <string name="wo_ultimos">الأحدث استخدامًا أولًا</string>
     <string name="wo_aleatorio">عشوائي (يتغيّر كل يوم)</string>
 </resources>

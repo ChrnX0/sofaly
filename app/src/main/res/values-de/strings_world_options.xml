@@ -16,18 +16,10 @@
     <string name="wo_descer">Nach unten</string>
     <string name="wo_renomear_app">Umbenennen</string>
     <string name="wo_vazio_original">Leer = ursprünglicher Name</string>
-    <string name="wo_so_icone">Nur das Symbol zeigen</string>
-    <string name="wo_com_nome">Namen zeigen</string>
-    <string name="wo_nomes_titulo">Symbolbeschriftung</string>
-    <string name="wo_so_icone_curto">Nur Symbol</string>
-    <string name="wo_com_nome_curto">Mit Namen</string>
     <string name="co_titulo">Weiterschauen</string>
     <string name="co_mostrar">Sichtbar</string>
     <string name="co_esconder">Ausgeblendet</string>
     <string name="tec_cfg_det">Drücken, halten, doppelt und dreifach für jede Taste</string>
-    <string name="bb_titulo">Startbildschirm-Layout</string>
-    <string name="bb_cruz">Kreuz</string>
-    <string name="bb_barra">Leiste unten</string>
     <string name="wo_ultimos">Zuletzt benutzte zuerst</string>
     <string name="wo_aleatorio">Zufällig (wechselt täglich)</string>
 </resources>

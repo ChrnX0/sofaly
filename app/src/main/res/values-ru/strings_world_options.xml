@@ -16,18 +16,10 @@
     <string name="wo_descer">Ниже</string>
     <string name="wo_renomear_app">Переименовать</string>
     <string name="wo_vazio_original">Пусто = исходное имя</string>
-    <string name="wo_so_icone">Только значок</string>
-    <string name="wo_com_nome">Показывать название</string>
-    <string name="wo_nomes_titulo">Подписи значков</string>
-    <string name="wo_so_icone_curto">Только значок</string>
-    <string name="wo_com_nome_curto">С названием</string>
     <string name="co_titulo">Продолжить</string>
     <string name="co_mostrar">Показано</string>
     <string name="co_esconder">Скрыто</string>
     <string name="tec_cfg_det">Нажатие, удержание, двойное и тройное для каждой кнопки</string>
-    <string name="bb_titulo">Вид главного экрана</string>
-    <string name="bb_cruz">Крест</string>
-    <string name="bb_barra">Панель внизу</string>
     <string name="wo_ultimos">Сначала недавние</string>
     <string name="wo_aleatorio">Случайно (меняется каждый день)</string>
 </resources>

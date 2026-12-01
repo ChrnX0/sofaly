@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Barra única (StripHome / StripLayer), 24/11/2026 -->
 <resources>
-    <string name="bb_faixa">Thanh đơn</string>
     <string name="strip_desc_watch">Phim, phim bộ và TV</string>
     <string name="strip_desc_listen">Nhạc, radio và podcast</string>
     <string name="strip_desc_play">Trò chơi và chơi game đám mây</string>

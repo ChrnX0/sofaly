@@ -16,18 +16,10 @@
     <string name="wo_descer">Descer</string>
     <string name="wo_renomear_app">Renomear</string>
     <string name="wo_vazio_original">Vazio = nome original</string>
-    <string name="wo_so_icone">Mostrar só o ícone</string>
-    <string name="wo_com_nome">Mostrar o nome</string>
-    <string name="wo_nomes_titulo">Legenda dos ícones</string>
-    <string name="wo_so_icone_curto">Só o ícone</string>
-    <string name="wo_com_nome_curto">Com nome</string>
     <string name="co_titulo">Continuar</string>
     <string name="co_mostrar">Aparece</string>
     <string name="co_esconder">Escondido</string>
     <string name="tec_cfg_det">Toque, segurar, duplo e triplo em cada botão</string>
-    <string name="bb_titulo">Jeito da tela inicial</string>
-    <string name="bb_cruz">Cruz</string>
-    <string name="bb_barra">Barra embaixo</string>
     <string name="wo_ultimos">Últimos usados primeiro</string>
     <string name="wo_aleatorio">Aleatória (muda a cada dia)</string>
 </resources>
