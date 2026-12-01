@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.family.FotoPerfil
+import br.paulo.tvlauncher.family.Perfil
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -43,6 +44,28 @@ class FotoPerfilTest {
         assertNull("sem @ não é conta", FotoPerfil.nomeArquivo("fulano"))
         assertNull(FotoPerfil.nomeArquivo("a".repeat(65) + "@x.com"))
         assertNull(FotoPerfil.nomeArquivo("ação@x.com"))
+    }
+
+    /**
+     * Perfil local (01/12/2026): o id sem `@` só vira nome de arquivo se for um perfil conhecido desta TV E tiver o
+     * formato de LocalProfiles.newId. Assim nada vindo do navegador vira caminho de arquivo.
+     */
+    @Test fun perfilLocalSoComIdConhecido() {
+        val conhecidos = listOf("ana@gmail.com", "p-ana-x7k2", "p-x7k2")
+        assertEquals("perfil-p-ana-x7k2.jpg", FotoPerfil.nomeArquivo("p-ana-x7k2", conhecidos))
+        assertEquals("perfil-p-x7k2.jpg", FotoPerfil.nomeArquivo("p-x7k2", conhecidos))
+        // O mesmo nome que o PerfilAvatar procura: "perfil-" + usuario(id).
+        assertEquals("perfil-" + Perfil.usuario("p-ana-x7k2").lowercase() + ".jpg", FotoPerfil.nomeArquivo("p-ana-x7k2", conhecidos))
+        assertNull("sem a lista de conhecidos", FotoPerfil.nomeArquivo("p-ana-x7k2"))
+        assertNull("id desconhecido", FotoPerfil.nomeArquivo("p-joao-ab12", conhecidos))
+        assertNull("caminho", FotoPerfil.nomeArquivo("../x", conhecidos + "../x"))
+        assertNull("barra", FotoPerfil.nomeArquivo("p-a/b", conhecidos + "p-a/b"))
+        assertNull("escondido", FotoPerfil.nomeArquivo(".p-ana-x7k2", conhecidos + ".p-ana-x7k2"))
+        assertNull("sem o formato local", FotoPerfil.nomeArquivo("fulano", conhecidos + "fulano"))
+        assertNull("maiúsculas não são o id", FotoPerfil.nomeArquivo("P-ANA-X7K2", conhecidos + "P-ANA-X7K2"))
+        // A conta Google continua igual, com ou sem a lista.
+        assertEquals("perfil-ana.jpg", FotoPerfil.nomeArquivo("ana@gmail.com", conhecidos))
+        assertNull(FotoPerfil.nomeArquivo("a/b@x.com", conhecidos + "a/b@x.com"))
     }
 
     private fun bytes(vararg v: Int) = ByteArray(v.size) { v[it].toByte() }

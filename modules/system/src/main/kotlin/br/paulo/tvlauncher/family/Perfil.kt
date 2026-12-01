@@ -17,7 +17,8 @@ import java.io.File
  *  1. a foto em  <pasta de arquivos do app>/perfil-<usuario>.jpg (ou .jpeg/.png), onde <usuario> é a parte do
  *     e-mail antes do @, em minúsculas. Para colocar, por adb:
  *       adb push foto.jpg /sdcard/Android/data/br.paulo.tvlauncher/files/perfil-fulano.jpg
- *     (a primeira conta também aceita o nome antigo, perfil.jpg)
+ *     (a primeira conta também aceita o nome antigo, perfil.jpg). Um perfil local usa o id inteiro:
+ *     perfil-p-ana-x7k2.jpg (desde 01/12/2026).
  *  2. a inicial do e-mail, num círculo colorido (precisa da permissão GET_ACCOUNTS, concedida uma vez por adb:
  *       pm grant br.paulo.tvlauncher android.permission.GET_ACCOUNTS)
  *  3. um ícone de pessoa.
