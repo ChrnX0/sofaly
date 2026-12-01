@@ -1,12 +1,11 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.AppIdentity
 import android.app.admin.DevicePolicyManager
 import android.app.admin.SystemUpdatePolicy
-import android.content.ComponentName
 import android.content.Context
 import android.os.Build
 import android.util.Log
-import br.paulo.tvlauncher.AdminReceiver
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.TravaRelogio
 import br.paulo.tvlauncher.network.DiarioDns
@@ -29,7 +28,7 @@ object ExtrasDO {
     const val JANELA_FIM_MIN = 5 * 60      // 5h00
 
     private fun dpm(ctx: Context) = ctx.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
-    private fun admin(ctx: Context) = ComponentName(ctx, AdminReceiver::class.java)
+    private fun admin(ctx: Context) = AppIdentity.admin(ctx)
 
     fun aplicar(ctx: Context) {
         if (!PrivilegioDO.somosDonos(ctx)) {

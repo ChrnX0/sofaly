@@ -42,7 +42,7 @@ import br.paulo.tvlauncher.settings.Fontes
  */
 class AlarmeTocandoActivity : Activity() {
     companion object {
-        const val EXTRA_TIMER = "timer"
+        const val EXTRA_TIMER = Timer.EXTRA_TIMER
     }
     private var timer = false
     private var nomeTimer = ""

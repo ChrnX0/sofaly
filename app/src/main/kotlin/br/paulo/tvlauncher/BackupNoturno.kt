@@ -361,7 +361,7 @@ object BackupNoturno {
     @Suppress("DEPRECATION")
     private fun protetorNaTela(app: Context): Boolean = try {
         app.getSystemService(android.app.ActivityManager::class.java)?.getRunningServices(50)
-            ?.any { it.service.className == ProtetorTela::class.java.name } == true
+            ?.any { it.service.className == TvScreensaver.CLASS_NAME } == true
     } catch (e: Exception) { false }
 
     fun rotuloDestino(ctx: Context, d: String): String = when {

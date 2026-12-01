@@ -1,11 +1,11 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.AppIdentity
 import br.paulo.tvlauncher.TvAccessibility
 import android.accessibilityservice.AccessibilityService
 import android.app.admin.DevicePolicyManager
 import android.app.usage.StorageStatsManager
 import android.app.usage.UsageStatsManager
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -14,7 +14,6 @@ import android.os.Process
 import android.os.storage.StorageManager
 import android.util.Log
 import android.view.Display
-import br.paulo.tvlauncher.AdminReceiver
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.PainelApps
@@ -207,7 +206,7 @@ object PainelControle {
         var ok = false
         try {
             ctx.getSystemService(DevicePolicyManager::class.java).clearApplicationUserData(
-                ComponentName(ctx, AdminReceiver::class.java), pacote, executor
+                AppIdentity.admin(ctx), pacote, executor
             ) { _, sucesso -> ok = sucesso; pronto.countDown() }
         } catch (e: Exception) { return "o Android recusou: ${e.javaClass.simpleName}" }
         if (!pronto.await(30, TimeUnit.SECONDS)) return "o Android não respondeu em 30 s"
@@ -220,7 +219,7 @@ object PainelControle {
     fun reiniciarTv(ctx: Context): String? {
         if (!PrivilegioDO.somosDonos(ctx)) return "o launcher não é mais o dono do aparelho (Device Owner)"
         return try {
-            ctx.getSystemService(DevicePolicyManager::class.java).reboot(ComponentName(ctx, AdminReceiver::class.java)); null
+            ctx.getSystemService(DevicePolicyManager::class.java).reboot(AppIdentity.admin(ctx)); null
         } catch (e: Exception) { Log.w(TAG, "reboot: $e"); "o Android recusou: ${e.javaClass.simpleName}" }
     }
 

@@ -1,9 +1,8 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.AppIdentity
 import android.app.admin.DevicePolicyManager
-import android.content.ComponentName
 import android.content.Context
-import br.paulo.tvlauncher.AdminReceiver
 import br.paulo.tvlauncher.settings.Extras
 
 /**
@@ -27,7 +26,7 @@ import br.paulo.tvlauncher.settings.Extras
  * reativar. Nunca chamamos removeActiveAdmin: no aparelho com dono, isso mexeria no próprio Device Owner.
  */
 object TravaSemDono {
-    private fun admin(ctx: Context) = ComponentName(ctx, AdminReceiver::class.java)
+    private fun admin(ctx: Context) = AppIdentity.admin(ctx)
 
     /** Falta virar administrador? Só quando a chave está ligada e o launcher ainda não é administrador ativo. */
     fun falta(ctx: Context): Boolean = try {
@@ -37,7 +36,7 @@ object TravaSemDono {
 
     /** O comando do shell. O usuário Android vem do uid do processo (uid = usuário × 100000 + app). */
     fun comando(ctx: Context): String =
-        montar(ctx.packageName, AdminReceiver::class.java.name, android.os.Process.myUid() / 100_000)
+        montar(ctx.packageName, AppIdentity.ADMIN_CLASS, android.os.Process.myUid() / 100_000)
 
     /** Puro, para o teste no PC (TravaSemDonoTest). */
     fun montar(pacote: String, classe: String, usuario: Int): String =
