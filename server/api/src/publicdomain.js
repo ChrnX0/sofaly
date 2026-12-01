@@ -41,7 +41,8 @@ export const MANIFEST = Object.freeze({
   behaviorHints: { configurable: false, configurationRequired: false },
 });
 
-const ID_RE = /^[A-Za-z0-9._-]{1,100}$/;
+// 1º caractere letra ou número: "pd:.." passava e virava https://archive.org/metadata/.. (a página inicial do Archive).
+const ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/;
 
 /** Termo de busca seguro para a consulta do Archive (só letras, números e espaço; até 60). Vazio = sem busca. */
 export function cleanSearch(s) {
