@@ -99,7 +99,7 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
     /** A foto mostrada: a própria [escolha], ou, com "Com o tempo", a da cena atual (Vale, Serra ou Noite). */
     private var mostrada: StripBackground.Choice? = StripBackground.fotoAgora(ctx, escolha)
     /** A foto mostrada agora (teste de telas). */
-    internal val fotoMostrada: StripBackground.Choice? get() = mostrada
+    val fotoMostrada: StripBackground.Choice? get() = mostrada
     /** "Com o tempo": a cena que decidiu a foto e desde quando (relógio monotônico, para [shouldSwitch]). */
     private var cena = br.paulo.tvlauncher.weather.WeatherScene.UNKNOWN
     private var cenaDesde = 0L
@@ -271,7 +271,7 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
     }
 
     /** O desenho de sempre (foto, véu dinâmico e véus de leitura), direto no [c]. A imagem pronta é feita com ele. */
-    internal fun desenharDireto(c: Canvas) {
+    fun desenharDireto(c: Canvas) {
         val w = width.toFloat(); val h = height.toFloat()
         c.drawColor(DesignTokens.NIGHT)
         val img = foto ?: return
@@ -364,7 +364,7 @@ object GlassBackground {
     }
 
     /** Uma passada de caixa (horizontal e depois vertical) com borda presa. Puro sobre o vetor: testável. */
-    internal fun caixa(px: IntArray, w: Int, h: Int, r: Int) {
+    fun caixa(px: IntArray, w: Int, h: Int, r: Int) {
         val tmp = IntArray(px.size)
         fun passo(origem: IntArray, destino: IntArray, n: Int, linhas: Int, idx: (Int, Int) -> Int) {
             for (l in 0 until linhas) for (i in 0 until n) {

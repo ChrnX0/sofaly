@@ -8,7 +8,7 @@ import android.content.pm.PackageManager
 import android.os.IBinder
 import android.os.Parcel
 import android.util.Log
-import br.paulo.tvlauncher.PluginsTv
+import br.paulo.tvlauncher.Sha256
 import br.paulo.tvlauncher.settings.Tema
 import java.io.File
 import java.util.concurrent.CountDownLatch
@@ -19,7 +19,7 @@ import org.json.JSONObject
 
 /**
  * A parte Android dos plugins de fundo ([WallpaperPluginContract]): achar os instalados, guardar o OK do dono por
- * (pacote, certificado) como nos cartões ([PluginsTv]), escolher um, e buscar os fundos dele com prazo e cache.
+ * (pacote, certificado) como nos cartões (`PluginsTv`), escolher um, e buscar os fundos dele com prazo e cache.
  *
  * Segurança, na mesma ordem dos cartões: (1) nada é chamado sem o OK do dono, dado com o PIN parental em
  * Configurações › Aparência › Plugins; (2) o OK vale só para o certificado daquele momento (APK trocado = desligado);
@@ -66,7 +66,7 @@ object WallpaperPlugins {
 
     fun permitido(ctx: Context, pacote: String): Boolean {
         val ok = prefs(ctx).getString("ok:$pacote", null) ?: return false
-        return PluginCartao.permitido(mapOf(pacote to ok), pacote, PluginsTv.certificado(ctx, pacote))
+        return PluginCartao.permitido(mapOf(pacote to ok), pacote, Sha256.signingCert(ctx, pacote))
     }
 
     /** O escolhido como fundo ("pacote/classe"), só pelas preferências (barato: o Tema.atual chama em todo onResume). */
@@ -81,7 +81,7 @@ object WallpaperPlugins {
     /** Usa [p] como fundo: guarda o OK com o certificado de agora e põe o tema. False = sem certificado legível. */
     fun usar(ctx: Context, p: Provider): Boolean {
         if (ExtensionHealth.bloqueado(ctx, p.pacote)) return false
-        val cert = PluginsTv.certificado(ctx, p.pacote) ?: return false
+        val cert = Sha256.signingCert(ctx, p.pacote) ?: return false
         ExtensionHealth.perdoar(ctx, p.pacote)
         prefs(ctx).edit().putString("ok:${p.pacote}", cert).putString(CHOSEN, p.id).apply()
         limparCache(ctx)
