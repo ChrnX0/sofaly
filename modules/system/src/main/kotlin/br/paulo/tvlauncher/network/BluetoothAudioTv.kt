@@ -50,13 +50,14 @@ class BluetoothAudioTv(ctx: Context, private val aoMudar: () -> Unit) {
 
     fun abrir() {
         fechado = false
-        if (!permitido(app) || adapter == null) return
+        val ad = adapter
+        if (!permitido(app) || ad == null) return
         if (!ouvindo) {
             val f = IntentFilter(BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED).apply { addAction(BluetoothAdapter.ACTION_STATE_CHANGED) }
             runCatching { if (Build.VERSION.SDK_INT >= 33) app.registerReceiver(mudou, f, Context.RECEIVER_EXPORTED) else app.registerReceiver(mudou, f) }
                 .onSuccess { ouvindo = true }
         }
-        if (a2dp == null && !pedindo) runCatching { pedindo = adapter.getProfileProxy(app, ouvinte, BluetoothProfile.A2DP) }
+        if (a2dp == null && !pedindo) runCatching { pedindo = ad.getProfileProxy(app, ouvinte, BluetoothProfile.A2DP) }
             .onFailure { pedindo = false; Log.w(TAG, "perfil A2DP: ${it.javaClass.simpleName}") }
     }
 
