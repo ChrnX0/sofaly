@@ -63,34 +63,25 @@ class WeatherSceneTest {
         assertEquals(WeatherScene.OVERCAST_DAY, dia(2, chovendo = true))
     }
 
-    /** O corte é o crepúsculo civil (-6°): o sol já abaixo do horizonte, mas acima de -6°, ainda é dia. */
-    @Test fun corteEmMenosSeisGraus() {
-        var t = Instant.parse("2026-03-20T17:00:00Z").toEpochMilli()
-        val fim = Instant.parse("2026-03-20T20:00:00Z").toEpochMilli()
-        var primeiroNoite = -1L
-        while (t <= fim) {
-            if (Astronomia.alturaSol(t, LAT, LON) < -6.0) { primeiroNoite = t; break }
+    /**
+     * A noite da foto é a MESMA do ícone do clima (Astronomia.eDia): a cada minuto de um dia inteiro, NIGHT se e só se
+     * não é dia. E a noite chega depois do pôr (margem do crepúsculo), não no pôr.
+     */
+    @Test fun noiteIgualAoIconeDoClima() {
+        var t = Instant.parse("2026-03-20T00:00:00Z").toEpochMilli()
+        val fim = t + 24 * 60 * MIN
+        var trocas = 0
+        var antes: WeatherScene? = null
+        while (t < fim) {
+            val cena = sceneOf(0, false, t, LAT, LON)
+            assertEquals("em ${Instant.ofEpochMilli(t)}", !Astronomia.eDia(t, LAT, LON, true), cena == WeatherScene.NIGHT)
+            if (antes != null && antes != cena) trocas++
+            antes = cena
             t += MIN
         }
-        assertTrue("o sol passa de -6° no fim da tarde", primeiroNoite > 0)
-        val antes = primeiroNoite - MIN
-        assertTrue(Astronomia.alturaSol(antes, LAT, LON) >= -6.0)
-        assertEquals(WeatherScene.CLEAR_DAY, sceneOf(0, false, antes, LAT, LON))
-        assertEquals(WeatherScene.NIGHT, sceneOf(0, false, primeiroNoite, LAT, LON))
-        // No equador, no equinócio, -6° chega ~24 min depois do pôr (~18h07 UTC em 0°): confere que é perto das 18h30.
-        val pertoDas = Instant.parse("2026-03-20T18:30:00Z").toEpochMilli()
-        assertTrue("corte em ${Instant.ofEpochMilli(primeiroNoite)}", kotlin.math.abs(primeiroNoite - pertoDas) < 15 * MIN)
-
-        // Crepúsculo: sol já abaixo do horizonte (entre 0° e -6°) ainda é dia.
-        var crepusculo = -1L
-        t = Instant.parse("2026-03-20T17:00:00Z").toEpochMilli()
-        while (t < primeiroNoite) {
-            val h = Astronomia.alturaSol(t, LAT, LON)
-            if (h < -1.0 && h > -5.0) { crepusculo = t; break }
-            t += MIN
-        }
-        assertTrue(crepusculo > 0)
-        assertEquals(WeatherScene.CLEAR_DAY, sceneOf(0, false, crepusculo, LAT, LON))
+        assertEquals("um amanhecer e um anoitecer", 2, trocas)
+        val (_, por) = Astronomia.nascerEPor(Instant.parse("2026-03-20T12:00:00Z").toEpochMilli(), LAT, LON)!!
+        assertEquals("logo depois do pôr ainda é dia", WeatherScene.CLEAR_DAY, sceneOf(0, false, por + MIN, LAT, LON))
     }
 
     @Test fun seguraQuinzeMinutos() {
