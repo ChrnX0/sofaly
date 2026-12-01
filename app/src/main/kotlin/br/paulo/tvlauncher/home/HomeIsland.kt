@@ -79,7 +79,7 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
         setPaddingRelative(dp(7), dp(2), dp(7), dp(2))
     }
     ilhaContador = contador
-    fun copiarTemp() { temp.text = txtTemp.text.toString().takeIf { it.isNotBlank() && it != "…" }.orEmpty(); temp.visibility = if (temp.text.isEmpty() || ilhaEvento != null) View.GONE else View.VISIBLE }
+    fun copiarTemp() { temp.text = txtTemp.text.toString().takeIf { it.isNotBlank() && it != "…" }.orEmpty(); temp.visibility = if (temp.text.isEmpty() || ilhaEvento != null || ilhaNoCanto()) View.GONE else View.VISIBLE }   // a mesma regra de aplicarIlha: a ilha no canto não mostra a temperatura (30/11/2026)
     txtTemp.addTextChangedListener(espelho { copiarTemp() })
     val icone = ImageView(this).apply { visibility = View.GONE }
     val barras = BarrasSom(this).apply { visibility = View.GONE }

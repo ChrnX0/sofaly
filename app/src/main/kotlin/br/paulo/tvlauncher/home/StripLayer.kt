@@ -531,7 +531,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     }
 
     /** O progresso que vira barra: entre 1% e 99,5% (fora disso não há "onde parou" para mostrar). */
-    private fun fracaoDaBarra(p: Float?): Float? = p?.takeIf { it > 0.01f && it < 0.995f }
+    private fun fracaoDaBarra(p: Float?): Float? = ProgressRules.shown(p)
 
     /** id do item -> o preenchimento laranja da barra dele (o pai é o trilho), para a barra andar sem refazer o card. */
     private val barras = HashMap<String, View>()
@@ -826,5 +826,4 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     internal fun linhaDoMundo(): View = linha
     internal fun descricao(): TextView = desc
     internal fun cardsVisiveis(): List<View> = cards.map { it.raiz }.filter { it.alpha > 0.5f }
-    internal fun anel(): View = anel
 }

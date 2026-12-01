@@ -2500,16 +2500,16 @@ class MainActivity : Activity() {
             ui.postDelayed(this, BarraIlha.RODIZIO_MS)
         }
     }
-    /** A cada minuto: lembrete do guia, agenda de hoje e o trilho de estado (nada disso muda a arrumação da tela sozinho). */
     /**
-     * A barra de progresso anda sozinha (Paulo, 30/11/2026: "a TV tem que ir carregando com o programa ao vivo"): com a
-     * barra única na frente, refaz os dados da cruz a cada minuto. Ids iguais = só atualiza no lugar (barra e textos).
+     * A barra de progresso anda sozinha (Paulo, 30/11/2026: "a TV tem que ir carregando com o programa ao vivo"): refaz os
+     * dados da cruz a cada minuto. Ids iguais = só atualiza no lugar (barra e textos). Vale na barra única, nas Fileiras e
+     * na cruz (todas desenham a barra); a barra embaixo antiga fica como estava.
      */
     private val tarefaProgresso = object : Runnable {
         override fun run() {
             ui.removeCallbacks(this)
             if (!homeNaFrente || isDestroyed) return
-            if (br.paulo.tvlauncher.home.BottomBar.strip(this@MainActivity)) {
+            if (!br.paulo.tvlauncher.home.BottomBar.on(this@MainActivity)) {
                 cruz?.silencioso = true
                 try { atualizarCruz() } finally { cruz?.silencioso = false }
             }
@@ -2517,6 +2517,7 @@ class MainActivity : Activity() {
         }
     }
 
+    /** A cada minuto: lembrete do guia, agenda de hoje e o trilho de estado (nada disso muda a arrumação da tela sozinho). */
     internal val tarefaIlhaTique = object : Runnable {
         override fun run() {
             if (!homeNaFrente || ilhaPilula == null) return
