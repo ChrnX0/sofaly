@@ -69,36 +69,42 @@ class PhotoBackgroundBakedTest {
     }
 
     /**
-     * "Com o tempo" (plano "Clima", PR 4): sem clima salvo a primeira foto é o Vale (nunca tela preta); o tempo que a
-     * HOME passa troca a foto pela cena (noite = Noite), sem dado fica a última, e "Novo fundo agora" não troca.
+     * "Com o tempo" (plano "Clima", PR 4 + revisão): a primeira foto sai do clima salvo; o tempo que a HOME passa troca a
+     * foto pela cena; sem dado, de noite, o sol decide (Noite); "Novo fundo agora" não troca; e o vidro/painel
+     * ([StripBackground.fotoAgora]) dão a MESMA foto que a barra, porque a cena é uma só no processo.
      */
     @Test fun comOTempoSegueACena() {
         val app = RuntimeEnvironment.getApplication()
-        app.getSharedPreferences(br.paulo.tvlauncher.Prefs.CLIMA, android.content.Context.MODE_PRIVATE).edit().clear().commit()
+        val prefs = app.getSharedPreferences(br.paulo.tvlauncher.Prefs.CLIMA, android.content.Context.MODE_PRIVATE)
+        prefs.edit().clear().commit()
         val antes = java.util.TimeZone.getDefault()
         java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("UTC"))
+        val holdAntes = StripBackground.holdForTest
+        StripBackground.holdForTest = StripBackground.SceneHold()
         try {
-            val v = PhotoBackground(app, StripBackground.Choice.WEATHER) { }
-            org.junit.Assert.assertEquals("sem clima salvo: Vale", StripBackground.Choice.VALE, v.fotoMostrada)
+            val meioDia = java.time.Instant.parse("2026-03-20T12:00:00Z").toEpochMilli()
             val meiaNoite = java.time.Instant.parse("2026-03-20T00:00:00Z").toEpochMilli()
+            org.junit.Assert.assertEquals("sem clima salvo, de dia: Vale", StripBackground.Choice.VALE,
+                StripBackground.fotoAgora(app, StripBackground.Choice.WEATHER, meioDia))
+            val v = PhotoBackground(app, StripBackground.Choice.WEATHER) { }
             v.atualizar(br.paulo.tvlauncher.home.EstadoCeu(meiaNoite, 0.0, 0.0, -1, false))
-            org.junit.Assert.assertEquals("sem dado do tempo: fica a foto", StripBackground.Choice.VALE, v.fotoMostrada)
-            v.atualizar(br.paulo.tvlauncher.home.EstadoCeu(meiaNoite, 0.0, 0.0, 0, false))
-            org.junit.Assert.assertEquals("de noite: Noite", StripBackground.Choice.NOITE, v.fotoMostrada)
-            v.atualizar(br.paulo.tvlauncher.home.EstadoCeu(meiaNoite, 0.0, 0.0, -1, false))
-            org.junit.Assert.assertEquals("o dado sumiu: fica a última", StripBackground.Choice.NOITE, v.fotoMostrada)
+            org.junit.Assert.assertEquals("sem dado, de noite: o sol decide (Noite)", StripBackground.Choice.NOITE, v.fotoMostrada)
+            v.atualizar(br.paulo.tvlauncher.home.EstadoCeu(meiaNoite, 0.0, 0.0, 61, true))
+            org.junit.Assert.assertEquals("noite ganha de chuva", StripBackground.Choice.NOITE, v.fotoMostrada)
+            org.junit.Assert.assertEquals("o vidro e o painel mostram a mesma foto da barra", v.fotoMostrada,
+                StripBackground.fotoAgora(app, StripBackground.Choice.WEATHER, meiaNoite))
             org.junit.Assert.assertTrue("novo fundo agora não troca a foto do tempo", !v.proximo())
-            // Clima salvo de dia com chuva: a primeira foto já é a Serra (a HOME abre sem piscar o Vale antes).
-            val agora = System.currentTimeMillis()
-            app.getSharedPreferences(br.paulo.tvlauncher.Prefs.CLIMA, android.content.Context.MODE_PRIVATE).edit()
-                .putInt("codigo", 61).putBoolean("chovendo", true).putLong("em", agora).commit()
-            val f = StripBackground.fotoAgora(app, StripBackground.Choice.WEATHER)
-            assertTrue("clima salvo dá uma das fotos ($f)", f == StripBackground.Choice.SERRA || f == StripBackground.Choice.NOITE)
             org.junit.Assert.assertEquals("outras escolhas não mudam", StripBackground.Choice.SERRA, StripBackground.fotoAgora(app, StripBackground.Choice.SERRA))
             org.junit.Assert.assertEquals("do tema não é foto", null, StripBackground.fotoAgora(app, StripBackground.Choice.THEME))
+            // Processo novo (cena zerada) com clima salvo de dia com chuva: a primeira foto já é a Serra.
+            StripBackground.holdForTest = StripBackground.SceneHold()
+            prefs.edit().putInt("codigo", 61).putBoolean("chovendo", true).putLong("em", meioDia).commit()
+            org.junit.Assert.assertEquals("clima salvo de dia com chuva: Serra", StripBackground.Choice.SERRA,
+                StripBackground.fotoAgora(app, StripBackground.Choice.WEATHER, meioDia))
         } finally {
+            StripBackground.holdForTest = holdAntes
             java.util.TimeZone.setDefault(antes)
-            app.getSharedPreferences(br.paulo.tvlauncher.Prefs.CLIMA, android.content.Context.MODE_PRIVATE).edit().clear().commit()
+            prefs.edit().clear().commit()
         }
     }
 
