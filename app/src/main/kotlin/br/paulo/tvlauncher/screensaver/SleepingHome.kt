@@ -354,7 +354,7 @@ class SleepingHome(private val ctx: Context) {
         val eDia = Astronomia.eDia(agoraMs, lat, lon, f?.eDia ?: true)
         // O fundo recebe o mesmo tempo que a HOME passa ao dela (MainActivity.atualizarFundo): sem dado, código -1.
         br.paulo.tvlauncher.home.EstadoCeu(agoraMs, lat, lon, codigo ?: -1, chovendo).let { e ->
-            (fundoVivo as? br.paulo.tvlauncher.home.FundoVivo)?.let { ultimoCeu = e }
+            (fundoVivo as? br.paulo.tvlauncher.home.FundoVivo)?.let { it.atualizar(e); ultimoCeu = e }
         }
 
         // ---- topo direito: ícone do céu, temperatura, máxima/mínima; e a dica do guarda-chuva embaixo da data
