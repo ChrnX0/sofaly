@@ -1,5 +1,8 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.mcp.McpSchema.enumS
+import br.paulo.tvlauncher.mcp.McpSchema.i
+import br.paulo.tvlauncher.mcp.McpSchema.s
 import br.paulo.tvlauncher.TvAccessibility
 import android.content.ComponentName
 import android.content.Context
@@ -51,14 +54,7 @@ object McpPoder2 {
 
     private fun ferramenta(nome: String, descricao: String, props: JSONObject = JSONObject(), obrigatorios: List<String> = emptyList(),
                            leitura: Boolean = false) =
-        JSONObject().put("name", nome).put("description", descricao)
-            .put("inputSchema", JSONObject().put("type", "object").put("properties", props)
-                .apply { if (obrigatorios.isNotEmpty()) put("required", JSONArray(obrigatorios)) })
-            .put("annotations", JSONObject().put("readOnlyHint", leitura))
-
-    private fun s(desc: String) = JSONObject().put("type", "string").put("description", desc)
-    private fun i(desc: String) = JSONObject().put("type", "integer").put("description", desc)
-    private fun enumS(vararg v: String) = JSONObject().put("type", "string").put("enum", JSONArray(v.toList()))
+        McpSchema.tool(nome, descricao, props, obrigatorios, leitura)
 
     val LISTA: List<JSONObject> = listOf(
         ferramenta("elementos_na_tela", "Os elementos da tela da TV agora, pela acessibilidade: texto, tipo, se é clicável, se " +

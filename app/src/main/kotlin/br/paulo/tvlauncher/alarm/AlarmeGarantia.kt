@@ -15,7 +15,6 @@ import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.network.LgNetcast
 import br.paulo.tvlauncher.network.VolumeLg
 import br.paulo.tvlauncher.observer.MedidasTv
-import br.paulo.tvlauncher.weather.AvisoRegras
 
 /**
  * "Alarme à prova de falha" (10/11/2026), a parte que mexe na TV. As regras (testadas) moram em AlarmePerdido.kt.
@@ -156,7 +155,7 @@ object AlarmeGarantia {
     }
 
     private fun tentarAviso(app: Context, texto: String, tentativa: Int) {
-        val r = try { TvNotice.show(app, app.getString(R.string.al_titulo), texto, 60, sound = true, keepIfScreenOff = true, stay = AvisoRegras.Fica.ATENCAO,
+        val r = try { TvNotice.show(app, app.getString(R.string.al_titulo), texto, 60, sound = true, keepIfScreenOff = true,
             priority = NaoPerturbe.Tipo.ALARME) }
             catch (e: Exception) { Log.w(TAG, "aviso de alarme perdido: $e"); TvNotice.Result.NO_ACCESSIBILITY }
         if (r == TvNotice.Result.NO_ACCESSIBILITY && tentativa < 12) {

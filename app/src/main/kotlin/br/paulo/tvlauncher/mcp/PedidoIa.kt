@@ -39,7 +39,6 @@ import br.paulo.tvlauncher.player.VodTv
 import br.paulo.tvlauncher.privilege.Confirmacoes
 import br.paulo.tvlauncher.settings.FiltroNoturno
 import br.paulo.tvlauncher.settings.Planos
-import br.paulo.tvlauncher.weather.AvisoRegras
 import java.security.SecureRandom
 import java.util.concurrent.Executors
 import org.json.JSONArray
@@ -293,7 +292,7 @@ object PedidoIa {
             // Ideia 2 (14/11/2026): o que já existia por outro caminho (painel, voz), agora também no catálogo.
             is ComandosIa.Acao.Recado -> {
                 val r = TvNotice.show(app, app.getString(R.string.recado_link_titulo), a.texto, a.segundos, sound = true,
-                    keepIfScreenOff = true, stay = AvisoRegras.Fica.ATENCAO)
+                    keepIfScreenOff = true)
                 if (r == TvNotice.Result.NO_ACCESSIBILITY) return "sem o serviço de acessibilidade"
             }
             is ComandosIa.Acao.Timer -> Timer.iniciar(app, a.minutos * 60, a.nome)

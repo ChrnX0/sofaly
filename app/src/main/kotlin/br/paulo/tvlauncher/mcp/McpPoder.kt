@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.mcp.McpSchema.enumS
+import br.paulo.tvlauncher.mcp.McpSchema.s
 import br.paulo.tvlauncher.TvNotice
 import br.paulo.tvlauncher.TvAccessibility
 import android.app.ActivityManager
@@ -30,7 +32,6 @@ import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
 import br.paulo.tvlauncher.privilege.PrivilegioDO
 import br.paulo.tvlauncher.txt
-import br.paulo.tvlauncher.weather.AvisoRegras
 import java.io.File
 import java.net.URL
 import java.security.MessageDigest
@@ -52,13 +53,7 @@ import org.json.JSONObject
 object McpPoder {
     private fun ferramenta(nome: String, descricao: String, props: JSONObject = JSONObject(), obrigatorios: List<String> = emptyList(),
                            leitura: Boolean = false, destrutiva: Boolean = false) =
-        JSONObject().put("name", nome).put("description", descricao)
-            .put("inputSchema", JSONObject().put("type", "object").put("properties", props)
-                .apply { if (obrigatorios.isNotEmpty()) put("required", JSONArray(obrigatorios)) })
-            .put("annotations", JSONObject().put("readOnlyHint", leitura).apply { if (!leitura) put("destructiveHint", destrutiva) })
-
-    private fun s(desc: String) = JSONObject().put("type", "string").put("description", desc)
-    private fun enumS(vararg v: String) = JSONObject().put("type", "string").put("enum", JSONArray(v.toList()))
+        McpSchema.tool(nome, descricao, props, obrigatorios, leitura, destructive = if (leitura) null else destrutiva)
 
     val LISTA: List<JSONObject> = listOf(
         ferramenta("controle_remoto", "Aperta teclas do controle na TV, em sequência: ${PainelControle.TECLAS.keys.joinToString(", ")}. " +
@@ -311,7 +306,7 @@ object McpPoder {
         val texto = Recado.limpar(a.optString("texto")) ?: throw McpProtocolo.ErroFerramenta("texto vazio ou com mais de ${Recado.MAX_CARACTERES} caracteres")
         val titulo = Recado.limpar(a.optString("titulo"))?.take(40) ?: app.getString(br.paulo.tvlauncher.resources.R.string.pg_recado)
         exigir(app, Confirmacoes.Acao.MCP_ACOES, txt(R.string.cf_aviso, texto.take(60)))
-        val r = TvNotice.show(app, titulo, texto, a.optInt("segundos", 30).coerceIn(5, 300), a.optBoolean("som"), keepIfScreenOff = true, stay = AvisoRegras.Fica.ATENCAO)
+        val r = TvNotice.show(app, titulo, texto, a.optInt("segundos", 30).coerceIn(5, 300), a.optBoolean("som"), keepIfScreenOff = true)
         registrar(app, "aviso (MCP)", texto)
         return when (r) {
             TvNotice.Result.SHOWN -> "aviso na tela"

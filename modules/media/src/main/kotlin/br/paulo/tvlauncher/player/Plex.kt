@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.network.Endereco
 import br.paulo.tvlauncher.panel.Upnp
 import java.io.InputStream
@@ -297,14 +298,6 @@ object Plex {
         } finally { c.disconnect() }
     }
 
-    private fun limitado(i: InputStream): String {
-        val saida = java.io.ByteArrayOutputStream()
-        val buf = ByteArray(16 * 1024)
-        while (true) {
-            val n = i.read(buf); if (n < 0) break
-            saida.write(buf, 0, n)
-            require(saida.size() <= MAX_BYTES) { "resposta grande demais" }
-        }
-        return saida.toString("UTF-8")
-    }
+    private fun limitado(i: InputStream): String =
+        (Http.readLimited(i, MAX_BYTES, cut = false) ?: throw IllegalArgumentException("resposta grande demais")).toString(Charsets.UTF_8)
 }

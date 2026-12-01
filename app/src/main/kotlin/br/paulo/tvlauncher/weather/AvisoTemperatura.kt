@@ -81,7 +81,7 @@ object AvisoTemperatura {
             Tipo.FRIO -> ctx.getString(R.string.tp_frio) to ctx.getString(R.string.tp_frio_texto, graus)
         }
         return TvNotice.show(ctx, titulo, texto, SEGUNDOS_NA_TELA, sound = false, keepIfScreenOff = false,
-            icon = IconeLinha(IconeLinha.Tipo.GOTA), stay = AvisoRegras.Fica.CHUVA)
+            icon = IconeLinha(IconeLinha.Tipo.GOTA))
     }
 
     private fun buscar(app: Context): Pair<Double?, Double?> {

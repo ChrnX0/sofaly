@@ -40,7 +40,6 @@ import br.paulo.tvlauncher.privilege.ExtrasDO
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.ExtrasAbas
 import br.paulo.tvlauncher.settings.FiltroNoturno
-import br.paulo.tvlauncher.weather.AvisoRegras
 import java.io.OutputStream
 import org.json.JSONArray
 import org.json.JSONObject
@@ -76,7 +75,7 @@ object PainelExtras {
         val p = RecadoLink.ler(corpo) ?: return erro(400, "mande {\"title\":\"...\",\"message\":\"...\",\"duration\":10}")
         ultimoRecadoLink = agora
         val r = TvNotice.show(app, p.titulo.ifEmpty { app.getString(R.string.recado_link_titulo) }, p.texto, p.segundos,
-            sound = true, keepIfScreenOff = false, stay = AvisoRegras.Fica.ATENCAO)
+            sound = true, keepIfScreenOff = false)
         PainelArmazem.registrar(app, ip, "recado por link", r.word)
         return if (r == TvNotice.Result.SHOWN) ok() else erro(409, r.word)
     }

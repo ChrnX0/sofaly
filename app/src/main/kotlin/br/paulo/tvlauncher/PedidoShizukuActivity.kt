@@ -3,22 +3,11 @@ package br.paulo.tvlauncher
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.content.pm.ApplicationInfo
-import android.graphics.Color
-import android.graphics.drawable.GradientDrawable
-import android.graphics.drawable.StateListDrawable
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
-import android.util.TypedValue
-import android.view.Gravity
-import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.LinearLayout
-import android.widget.TextView
 import br.paulo.tvlauncher.family.PinNaTela
 import br.paulo.tvlauncher.privilege.ServidorShizuku
-import br.paulo.tvlauncher.settings.Fontes
-import br.paulo.tvlauncher.settings.Tema
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuApiConstants.REQUEST_PERMISSION_REPLY_ALLOWED
 import rikka.shizuku.ShizukuApiConstants.REQUEST_PERMISSION_REPLY_IS_ONETIME
@@ -42,7 +31,6 @@ class PedidoShizukuActivity : Activity() {
     private var pid = -1
     private var requestCode = -1
 
-    private fun dp(v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
 
     override fun onCreate(estado: Bundle?) {
         super.onCreate(estado)
@@ -74,68 +62,10 @@ class PedidoShizukuActivity : Activity() {
         }
     }
 
-    private fun montar(ai: ApplicationInfo) {
-        val tema = Tema.atual(this)
-        val nome = ai.loadLabel(packageManager).toString()
-
-        fun botao(texto: String, aoClicar: () -> Unit) = TextView(this).apply {
-            text = texto
-            setTextColor(Color.WHITE)
-            textSize = 20f
-            typeface = Fontes.uiMedia(this@PedidoShizukuActivity, tema)
-            gravity = Gravity.CENTER
-            setPaddingRelative(dp(28), dp(14), dp(28), dp(14))
-            isFocusable = true
-            background = StateListDrawable().apply {
-                addState(intArrayOf(android.R.attr.state_focused),
-                    GradientDrawable().apply { cornerRadius = dp(28).toFloat(); setColor(0x55FFFFFF) })
-                addState(intArrayOf(),
-                    GradientDrawable().apply { cornerRadius = dp(28).toFloat(); setColor(0x1AFFFFFF) })
-            }
-            setOnClickListener { aoClicar() }
-        }
-
-        val negar = botao(getString(R.string.emp_negar)) { responder(false) }
-        val permitir = botao(getString(R.string.emp_permitir)) { conferirPinEPermitir() }
-
-        val painel = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER_HORIZONTAL
-            setPaddingRelative(dp(32), dp(28), dp(32), dp(24))
-            background = GradientDrawable().apply { cornerRadius = dp(br.paulo.tvlauncher.Estilo.RAIO).toFloat(); setColor(0xF01E1E1E.toInt()) }
-            addView(ImageView(this@PedidoShizukuActivity).apply { setImageDrawable(ai.loadIcon(packageManager)) },
-                LinearLayout.LayoutParams(dp(64), dp(64)).apply { bottomMargin = dp(14) })
-            addView(TextView(this@PedidoShizukuActivity).apply {
-                text = getString(R.string.emp_pedido_titulo, nome)
-                setTextColor(Color.WHITE)
-                textSize = 24f
-                gravity = Gravity.CENTER
-                typeface = Fontes.uiMedia(this@PedidoShizukuActivity, tema)
-            })
-            addView(TextView(this@PedidoShizukuActivity).apply {
-                text = getString(R.string.emp_pedido_texto)
-                setTextColor(0xCCFFFFFF.toInt())
-                textSize = 18f
-                gravity = Gravity.CENTER
-                typeface = Fontes.ui(this@PedidoShizukuActivity, tema)
-            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-                topMargin = dp(10); bottomMargin = dp(22)
-            })
-            addView(LinearLayout(this@PedidoShizukuActivity).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER
-                addView(negar, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(16) })
-                addView(permitir)
-            })
-        }
-
-        setContentView(LinearLayout(this).apply {
-            gravity = Gravity.CENTER
-            setBackgroundColor(0xCC000000.toInt())
-            addView(painel, LinearLayout.LayoutParams(dp(640), ViewGroup.LayoutParams.WRAP_CONTENT))
-        })
-        negar.requestFocus()   // o padrão é o seguro
-    }
+    private fun montar(ai: ApplicationInfo) = LendRequestCard.mostrar(this, ai,
+        getString(R.string.emp_pedido_titulo, ai.loadLabel(packageManager).toString()), getString(R.string.emp_pedido_texto),
+        listOf(getString(R.string.emp_negar) to { responder(false) }, getString(R.string.emp_permitir) to { conferirPinEPermitir() }),
+        largura = 640, folgaBotao = 28, entreBotoes = 16)
 
     /** "Permitir sempre": só com o PIN do painel certo (PinNaTela). */
     private fun conferirPinEPermitir() = PinNaTela.pedir(this, getString(R.string.emp_pin_titulo)) { if (!respondido) responder(true) }
