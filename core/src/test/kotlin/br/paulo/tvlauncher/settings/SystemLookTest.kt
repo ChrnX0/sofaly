@@ -28,7 +28,8 @@ class SystemLookTest {
     }
 
     @Test fun cadaTemaTemSeuFoco() {
-        assertEquals(FocusStyle.BOX, SystemLook.GLASS.focoPadrao)
+        assertEquals(FocusStyle.VEIL, SystemLook.GLASS.focoPadrao)
+        assertEquals(FocusStyle.VEIL, SystemLook.GLASS_COLOR.focoPadrao)   // vidro fosco, nunca a placa branca (Paulo, 01/12/2026)
         assertEquals(FocusStyle.RING, SystemLook.TILES.focoPadrao)
         assertEquals(FocusStyle.LINE, SystemLook.COZY.focoPadrao)
         assertTrue(SystemLook.COZY.iconeColorido)
