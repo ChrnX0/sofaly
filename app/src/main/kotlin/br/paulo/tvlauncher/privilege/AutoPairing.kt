@@ -82,6 +82,9 @@ object AutoPairing {
     /** O último motivo de não tentar (para o relatório da Sofy). */
     @Volatile var lastWhy = ""
         private set
+    /** Quando a recusa de [lastWhy] passa (relógio de parede; 0 = não depende de hora). A Sofy mostra "(até HH:mm)". */
+    @Volatile var lastUntil = 0L
+        private set
 
     fun maybe(ctx: Context, shellDownForMs: Long?): Boolean {
         val app = ctx.applicationContext
@@ -90,6 +93,13 @@ object AutoPairing {
         if (AutoPairingRules.decide(s) != AutoPairingRules.Decision.TRY) {
             val w = AutoPairingRules.why(s)
             if (w != lastWhy) { lastWhy = w; Log.i(TAG, "não tentou: $w") }
+            // Só os dois motivos que passam com a hora (o mesmo ramo do why): a queda curta e o recuo.
+            val down = s.shellDownForMs
+            lastUntil = when {
+                w.startsWith("fora há só") && down != null -> s.now - down + AutoPairingRules.MIN_DOWN_MS
+                w.startsWith("recuo") -> AutoPairingRules.nextAt(s)
+                else -> 0L
+            }
             return false
         }
         val list = (AutoPairingRules.recent(s.attempts, s.now) + s.now).joinToString(",")

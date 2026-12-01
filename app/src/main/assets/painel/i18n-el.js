@@ -2157,6 +2157,7 @@ traduzirPainelCom({T:{
 "o Android pediu confirmação na TV (o launcher deixou de ser Device Owner?)":"το Android ζήτησε επιβεβαίωση στην τηλεόραση (δεν είναι πλέον ο launcher Device Owner;)",
 "o Android recusou (algumas, como câmera e microfone, ele só deixa a pessoa conceder na TV)":"το Android αρνήθηκε (κάποια, όπως κάμερα και μικρόφωνο, μόνο το άτομο μπορεί να τα δώσει στην τηλεόραση)",
 "o Android recusou (sem Device Owner, precisa do shell próprio pareado)":"το Android αρνήθηκε (χωρίς Device Owner χρειάζεται το δικό της shell σε σύζευξη)",
+"este app criou a rede Wi-Fi salva da casa: ocultar apagaria a rede":"αυτή η εφαρμογή δημιούργησε το αποθηκευμένο Wi-Fi του σπιτιού: η απόκρυψη θα το διέγραφε",
 "o adb está ocupado; tente de novo":"το adb είναι απασχολημένο· δοκιμάστε ξανά",
 "o app não pede essa permissão":"η εφαρμογή δεν ζητά αυτό το δικαίωμα",
 "o app não pede esse acesso":"η εφαρμογή δεν ζητά αυτή την πρόσβαση",

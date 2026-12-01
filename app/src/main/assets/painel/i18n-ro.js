@@ -2157,6 +2157,7 @@ traduzirPainelCom({T:{
 "o Android pediu confirmação na TV (o launcher deixou de ser Device Owner?)":"Android a cerut confirmare pe TV (launcherul nu mai este Device Owner?)",
 "o Android recusou (algumas, como câmera e microfone, ele só deixa a pessoa conceder na TV)":"Android a refuzat (unele, precum camera și microfonul, doar persoana le poate acorda pe TV)",
 "o Android recusou (sem Device Owner, precisa do shell próprio pareado)":"Android a refuzat (fără Device Owner are nevoie de shellul propriu asociat)",
+"este app criou a rede Wi-Fi salva da casa: ocultar apagaria a rede":"această aplicație a creat rețeaua Wi-Fi salvată a casei: ascunderea ar șterge rețeaua",
 "o adb está ocupado; tente de novo":"adb e ocupat; încercați din nou",
 "o app não pede essa permissão":"aplicația nu cere această permisiune",
 "o app não pede esse acesso":"aplicația nu cere acest acces",

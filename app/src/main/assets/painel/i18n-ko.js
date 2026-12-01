@@ -2157,6 +2157,7 @@ traduzirPainelCom({T:{
 "o Android pediu confirmação na TV (o launcher deixou de ser Device Owner?)":"Android가 TV에서 확인을 요청했습니다(런처가 더 이상 Device Owner가 아닌가요?)",
 "o Android recusou (algumas, como câmera e microfone, ele só deixa a pessoa conceder na TV)":"Android가 거부했습니다(카메라, 마이크 등은 TV에서 본인만 허용할 수 있습니다)",
 "o Android recusou (sem Device Owner, precisa do shell próprio pareado)":"Android가 거부했습니다(Device Owner 없이는 페어링한 자체 셸이 필요합니다)",
+"este app criou a rede Wi-Fi salva da casa: ocultar apagaria a rede":"이 앱이 집의 저장된 Wi-Fi 네트워크를 만들었습니다. 숨기면 네트워크가 삭제됩니다",
 "o adb está ocupado; tente de novo":"adb가 사용 중입니다. 다시 시도하세요",
 "o app não pede essa permissão":"앱이 이 권한을 요청하지 않습니다",
 "o app não pede esse acesso":"앱이 이 접근 권한을 요청하지 않습니다",

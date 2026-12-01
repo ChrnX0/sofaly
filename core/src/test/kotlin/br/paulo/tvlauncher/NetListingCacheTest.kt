@@ -1,0 +1,56 @@
+package br.paulo.tvlauncher
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class NetListingCacheTest {
+    private var agora = 1_000L
+    private var listagens = 0
+    private fun lista(vararg n: String): () -> List<String> = { listagens++; n.toList() }
+
+    @Test fun mesmaPastaDentroDoPrazoListaUmaVez() {
+        val c = NetListingCache<String>({ agora })
+        repeat(500) { c.obter("net:pc/roms", lista("a.sfc", "b.sfc")) }   // 500 ROMs perguntadas uma a uma
+        assertEquals(1, listagens)
+    }
+
+    @Test fun passouOPrazoListaDeNovo() {
+        val c = NetListingCache<String>({ agora })
+        c.obter("p", lista("a"))
+        agora += NetListingCache.VALIDADE_MS
+        assertEquals(listOf("b"), c.obter("p", lista("b")))
+        assertEquals(2, listagens)
+    }
+
+    @Test fun esquecerDepoisDeGravar() {
+        val c = NetListingCache<String>({ agora })
+        c.obter("p", lista("a"))
+        c.esquecer("p")
+        assertEquals(listOf("a", "novo"), c.obter("p", lista("a", "novo")))
+        assertEquals(2, listagens)
+    }
+
+    @Test fun falhaNaoFicaGuardada() {
+        val c = NetListingCache<String>({ agora })
+        runCatching { c.obter("p") { listagens++; throw java.io.IOException("PC desligado") } }
+        assertEquals(listOf("a"), c.obter("p", lista("a")))
+        assertEquals(2, listagens)
+    }
+
+    @Test fun limiteTiraAMaisAntiga() {
+        val c = NetListingCache<String>({ agora }, max = 2)
+        c.obter("1", lista("a")); c.obter("2", lista("b")); c.obter("3", lista("c"))
+        c.obter("2", lista("b")); c.obter("3", lista("c"))
+        assertEquals(3, listagens)
+        c.obter("1", lista("a"))
+        assertEquals(4, listagens)
+    }
+
+    @Test fun relogioVoltouNaoUsaGuardada() {
+        val c = NetListingCache<String>({ agora })
+        c.obter("p", lista("a"))
+        agora -= 5
+        c.obter("p", lista("a"))
+        assertEquals(2, listagens)
+    }
+}

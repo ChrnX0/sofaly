@@ -2157,6 +2157,7 @@ traduzirPainelCom({T:{
 "o Android pediu confirmação na TV (o launcher deixou de ser Device Owner?)":"Android запросил подтверждение на телевизоре (лаунчер больше не Device Owner?)",
 "o Android recusou (algumas, como câmera e microfone, ele só deixa a pessoa conceder na TV)":"Android отказал (некоторые, как камеру и микрофон, может выдать только человек на телевизоре)",
 "o Android recusou (sem Device Owner, precisa do shell próprio pareado)":"Android отказал (без Device Owner нужна сопряжённая собственная оболочка)",
+"este app criou a rede Wi-Fi salva da casa: ocultar apagaria a rede":"это приложение создало сохранённую сеть Wi-Fi дома: скрытие удалит сеть",
 "o adb está ocupado; tente de novo":"adb занят; попробуйте снова",
 "o app não pede essa permissão":"приложение не запрашивает это разрешение",
 "o app não pede esse acesso":"приложение не запрашивает этот доступ",
