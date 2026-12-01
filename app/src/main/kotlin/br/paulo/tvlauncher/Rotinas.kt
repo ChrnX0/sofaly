@@ -4,7 +4,6 @@ import br.paulo.tvlauncher.resources.R
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.app.admin.DevicePolicyManager
-import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.PowerManager
@@ -251,11 +250,4 @@ object Rotinas {
     fun rotuloApp(ctx: Context, pacote: String): String? = if (pacote.isBlank()) null else try {
         ctx.packageManager.getApplicationLabel(ctx.packageManager.getApplicationInfo(pacote, 0)).toString()
     } catch (e: Exception) { pacote }
-}
-
-/** Recebe o alarme da rotina (não exportado: só o PendingIntent do próprio launcher chega aqui). */
-class RotinaReceiver : BroadcastReceiver() {
-    override fun onReceive(ctx: Context, intent: Intent) {
-        Rotinas.rodar(ctx.applicationContext, intent.getIntExtra(Rotinas.EXTRA_ID, 0), peloAlarme = true)
-    }
 }

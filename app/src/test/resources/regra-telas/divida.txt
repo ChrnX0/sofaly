@@ -48,7 +48,7 @@ PerguntaTvActivity.kt titulo 1
 ConfirmarIaActivity.kt titulo 1
 ConfirmarRoteadorActivity.kt titulo 1
 ConhecerProActivity.kt letra 1
-ContinuarOutraTv.kt titulo 1
+ContinuarActivity.kt titulo 1
 CorSegura.kt cor 3
 CortinaVideo.kt letra 2
 CrossColumn.kt cor 1
@@ -63,7 +63,7 @@ IconPalette.kt cor 14
 DiagnosticoActivity.kt letra 1
 DnsActivity.kt letra 1
 EscolherAppActivity.kt titulo 1
-FamiliaConectada.kt letra 1
+FamiliaConectadaActivity.kt letra 1
 FilmesActivity.kt letra 2
 Forecast.kt cor 6
 ForecastViews.kt cor 6
@@ -98,7 +98,7 @@ MidiaRedeActivity.kt letra 11
 LendRequestCard.kt letra 3
 ListWithSheet.kt letra 1
 ModoSimples.kt cor 2
-ModoSimples.kt letra 1
+ModoSimplesActivity.kt letra 1
 Moldura.kt letra 2
 MtpIp.kt cor 8
 Nfs.kt cor 1
@@ -128,13 +128,13 @@ PrevisaoActivity.kt titulo 1
 RadioActivity.kt cor 8
 RadioActivity.kt letra 6
 RadioActivity.kt titulo 1
-RelatarProblema.kt letra 2
+RelatarProblemaActivity.kt letra 2
 RotinaAcordarActivity.kt titulo 1
 RotinasActivity.kt letra 1
 SaudeAvisoActivity.kt titulo 1
 SeriesActivity.kt letra 2
 ServicosFilmesActivity.kt cor 1
-SessaoJunto.kt titulo 1
+SessaoJuntoActivity.kt titulo 1
 SleepingHome.kt letra 2
 SofalyLogo.kt cor 2
 SofyDrawable.kt letra 2
@@ -160,7 +160,7 @@ CatalogActivity.kt caixa 1
 HomeCruz.kt caixa 3
 HomeIsland.kt caixa 3
 MainActivity.kt caixa 4
-ModoSimples.kt caixa 1
+ModoSimplesActivity.kt caixa 1
 PainelRapidoActivity.kt caixa 10
 PlayerListaTela.kt caixa 1
 RowsLayer.kt caixa 2
