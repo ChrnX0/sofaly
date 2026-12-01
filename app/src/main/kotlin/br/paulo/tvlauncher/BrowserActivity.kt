@@ -271,6 +271,16 @@ class BrowserActivity : Activity() {
                 if (e.action == KeyEvent.ACTION_DOWN) mexer(e)
                 return true
             }
+            // Rolar a página sem andar com o cursor: canal +/−, página +/− e avançar/voltar do controle (a Revisão viu que só
+            // o cursor encostado na borda rolava, e quem não sabe disso achava que a seta "não fazia nada").
+            KeyEvent.KEYCODE_CHANNEL_UP, KeyEvent.KEYCODE_PAGE_UP, KeyEvent.KEYCODE_MEDIA_REWIND,
+            KeyEvent.KEYCODE_CHANNEL_DOWN, KeyEvent.KEYCODE_PAGE_DOWN, KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> {
+                if (e.action == KeyEvent.ACTION_DOWN) {
+                    val sobe = e.keyCode == KeyEvent.KEYCODE_CHANNEL_UP || e.keyCode == KeyEvent.KEYCODE_PAGE_UP || e.keyCode == KeyEvent.KEYCODE_MEDIA_REWIND
+                    web.scrollBy(0, (raiz.height * 0.7f).toInt() * if (sobe) -1 else 1)
+                }
+                return true
+            }
             KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> {
                 if (e.action == KeyEvent.ACTION_DOWN && e.repeatCount == 0) tocar()
                 return true
@@ -303,11 +313,12 @@ class BrowserActivity : Activity() {
         if (dy < 0 && cy <= barra.height + passo * 4 && web.scrollY <= 0) {
             cy = barra.height / 2f; cursor.mover(cx, cy); focarSobOCursor(); return
         }
-        val rolar = (dy < 0 && cy <= barra.height + passo && web.scrollY > 0) ||
-            (dy > 0 && cy >= h - passo - 1) ||
+        val borda = Estilo.dp(this, 72).toFloat()   // perto da borda a seta já rola a página (antes só no último pixel)
+        val rolar = (dy < 0 && cy <= barra.height + borda && web.scrollY > 0) ||
+            (dy > 0 && cy >= h - borda) ||
             (dx < 0 && cx <= passo && web.scrollX > 0) ||
             (dx > 0 && cx >= w - passo - 1)
-        if (rolar) web.scrollBy(dx * 2, dy * 2)
+        if (rolar) web.scrollBy(dx * 4, dy * 4)
         else {
             cx = (cx + dx).coerceIn(0f, w - 1); cy = (cy + dy).coerceIn(0f, h - 1)
             cursor.mover(cx, cy)
@@ -363,7 +374,12 @@ class BrowserActivity : Activity() {
 
     override fun onDestroy() {
         if (telaCheia != null) runCatching { web.webChromeClient?.onHideCustomView() }   // sair em tela cheia não deixa o callback pendurado
-        if (::web.isInitialized) { raiz.removeView(web); web.destroy() }
+        if (::web.isInitialized) {
+            // Solta o que a página segurou antes de destruir: a Revisão mediu o launcher em 270 MB depois de 6 páginas
+            // (170 MB sem navegador) e a memória não voltava ao sair da tela.
+            runCatching { web.stopLoading(); web.loadUrl("about:blank"); web.clearHistory(); web.clearCache(true); web.clearFormData() }
+            raiz.removeView(web); web.removeAllViews(); web.destroy()
+        }
         super.onDestroy()
     }
 
