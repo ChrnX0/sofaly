@@ -79,7 +79,7 @@ class BrowserActivity : Activity() {
             webChromeClient = clienteDeTela()
             isFocusable = false   // o foco fica com a barra; o cursor é quem "toca" a página
         }
-        raiz.addView(web, FrameLayout.LayoutParams(-1, -1).apply { topMargin = dp(64) })
+        raiz.addView(web, FrameLayout.LayoutParams(-1, -1).apply { topMargin = dp(ALTURA_BARRA) })
 
         titulo = Estilo.tituloTela(this, "").apply { setTextColor(Estilo.TEXTO_3) }
         botaoVideo = Estilo.botao(this, getString(R.string.browser_play)).apply {
@@ -88,7 +88,8 @@ class BrowserActivity : Activity() {
         }
         barra = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-            setPaddingRelative(dp(24), dp(8), dp(24), dp(8))
+            // Margem segura da TV (varredura de design, 01/12/2026): os botões ficavam a 9 dp do topo e a 24 dp dos lados.
+            setPaddingRelative(dp(Estilo.MARGEM_LATERAL), dp(Estilo.MARGEM_VERTICAL), dp(Estilo.MARGEM_LATERAL), dp(8))
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_back), false).apply { setOnClickListener { onBackPressed() } })
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_address), false).apply { setOnClickListener { pedirEndereco() } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
@@ -101,7 +102,7 @@ class BrowserActivity : Activity() {
             addView(titulo, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(Estilo.E3); marginEnd = dp(Estilo.E2) })
             addView(botaoVideo, LinearLayout.LayoutParams(-2, -2))
         }
-        raiz.addView(barra, FrameLayout.LayoutParams(-1, dp(64), Gravity.TOP))
+        raiz.addView(barra, FrameLayout.LayoutParams(-1, dp(ALTURA_BARRA), Gravity.TOP))
 
         cursor = CursorView(this)
         raiz.addView(cursor, FrameLayout.LayoutParams(-1, -1))
@@ -357,5 +358,7 @@ class BrowserActivity : Activity() {
         /** Endereço ou busca para abrir (passa por [BrowserRules.toUrl]). */
         const val EXTRA_URL = "url"
         private const val MAX_VIDEOS = 20
+        /** Barra de cima: margem segura de cima (27 dp) + botão (~48) + folga embaixo (8). A página começa logo abaixo. */
+        private const val ALTURA_BARRA = Estilo.MARGEM_VERTICAL + 56
     }
 }

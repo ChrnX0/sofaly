@@ -147,7 +147,7 @@ class AuditoriaTelasTest {
         val tamanhos = sortedSetOf<Float>()
         for ((i, par) in textos.withIndex()) {
             val (t, r) = par
-            val tam = ((t.textSize / sp) * 10).roundToInt() / 10f
+            val tam = ((tamanhoVisto(t, dp) / sp) * 10).roundToInt() / 10f
             tamanhos += tam
             val negrito = t.typeface?.isBold == true || (t.typeface?.weight ?: 400) >= 600
             // Contraste: o fundo é a mediana da luminância dos pontos atrás das letras.
@@ -242,6 +242,17 @@ class AuditoriaTelasTest {
     }
 
     companion object {
+        /**
+         * O tamanho que a tela mostra: onde o texto usa AbsoluteSizeSpan (título e detalhe na mesma linha, como Cenas,
+         * Rotinas, Teclas e Diagnóstico), vale o menor span; o tamanho base do TextView (14 sp, nunca definido) não
+         * aparece e acusava 14 sp onde a tela mostra 18 e 20 (varredura de design, 01/12/2026).
+         */
+        private fun tamanhoVisto(t: TextView, dp: Float): Float {
+            val spans = (t.text as? android.text.Spanned)?.let { it.getSpans(0, it.length, android.text.style.AbsoluteSizeSpan::class.java) }
+            if (spans.isNullOrEmpty()) return t.textSize
+            return spans.minOf { if (it.dip) it.size * dp else it.size.toFloat() }
+        }
+
         /** A escala declarada no app: os 5 papéis de [br.paulo.tvlauncher.Estilo.Papel] + os tamanhos de leitura de [br.paulo.tvlauncher.Estilo.Leitura]. */
         val ESCALA: Set<Float> by lazy {
             br.paulo.tvlauncher.Estilo.Papel.entries.map { it.sp }.toSet() +
