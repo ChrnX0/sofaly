@@ -49,3 +49,18 @@ class TiqueDoMinutoTest {
         assertEquals(46_200L, MainActivity.ateAViradaDoMinuto(14_000L))
     }
 }
+
+class IlhaTransicaoTest {
+    /**
+     * Transições sobrepostas na faixa da ilha deixavam a pílula larga e vazia (Revisão, Sala v481128, 01/12/2026): toda
+     * transição da ilha passa por `transicaoNaIlha`, que encerra a anterior e refaz a medida no fim.
+     */
+    @Test fun toda_transicao_da_ilha_passa_pelo_funil() {
+        val l = CodeSource.file("HomeIsland.kt").readLines()
+        val diretas = l.withIndex().filter { "beginDelayedTransition(" in it.value }.map { it.index }
+        org.junit.Assert.assertEquals("só o funil chama beginDelayedTransition: ${diretas.map { l[it].trim() }}", 1, diretas.size)
+        val funil = l.indexOfFirst { "fun MainActivity.transicaoNaIlha(" in it }
+        org.junit.Assert.assertTrue("o funil sumiu", funil in 0 until diretas[0])
+        org.junit.Assert.assertTrue("o funil encerra a transição anterior", l.subList(funil, diretas[0]).any { "endTransitions(" in it })
+    }
+}
