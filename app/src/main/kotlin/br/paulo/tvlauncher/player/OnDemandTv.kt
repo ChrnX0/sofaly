@@ -13,7 +13,6 @@ import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.OuvinteNotificacoes
 import br.paulo.tvlauncher.PainelApps
 import br.paulo.tvlauncher.home.IconPackFreezer
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.observer.ObserverTv
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
 import br.paulo.tvlauncher.privilege.PrivilegioDO

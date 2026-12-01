@@ -11,7 +11,6 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import br.paulo.tvlauncher.family.UsoTv
 import br.paulo.tvlauncher.home.SofalyWordmark
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.observer.MedidasTv
 import br.paulo.tvlauncher.observer.Recursos
 import br.paulo.tvlauncher.panel.PainelArmazem

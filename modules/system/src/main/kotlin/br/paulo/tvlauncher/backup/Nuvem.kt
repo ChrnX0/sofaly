@@ -2,12 +2,9 @@ package br.paulo.tvlauncher.backup
 
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.AppContext
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.panel.PastaArquivos
 import br.paulo.tvlauncher.player.ContaMidia
 import br.paulo.tvlauncher.player.MidiaArmazem
-import br.paulo.tvlauncher.player.item
-import br.paulo.tvlauncher.player.salvar
 import java.io.IOException
 import java.io.InputStream
 import java.net.HttpURLConnection

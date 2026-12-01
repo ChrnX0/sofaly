@@ -36,7 +36,6 @@ import br.paulo.tvlauncher.observer.ErrosFiltrados
 import br.paulo.tvlauncher.observer.ModoLeveTv
 import br.paulo.tvlauncher.player.LojaCurada
 import br.paulo.tvlauncher.player.VideoAoVivo
-import br.paulo.tvlauncher.player.salvar
 import br.paulo.tvlauncher.privilege.ExtrasDO
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.ExtrasAbas

@@ -3,7 +3,6 @@ package br.paulo.tvlauncher.backup
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.home.AppStorage
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.panel.Smb
 import br.paulo.tvlauncher.player.ContaMidia
 import br.paulo.tvlauncher.player.MidiaArmazem

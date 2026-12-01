@@ -7,7 +7,6 @@ import android.os.Bundle
 import android.widget.LinearLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.alarm.Datas
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.panel.Pastas
 import br.paulo.tvlauncher.panel.confirmar
 import br.paulo.tvlauncher.player.GravacaoDestino

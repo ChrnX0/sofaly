@@ -32,7 +32,6 @@ import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.home.EstadoCeu
 import br.paulo.tvlauncher.home.FundoMeuRegras
 import br.paulo.tvlauncher.home.FundoVivo
-import br.paulo.tvlauncher.player.item
 import br.paulo.tvlauncher.player.mostrarProximo
 import br.paulo.tvlauncher.settings.CorDoFundo
 import br.paulo.tvlauncher.settings.Fontes

@@ -8,7 +8,6 @@ import br.paulo.tvlauncher.Rotinas
 import br.paulo.tvlauncher.Timer
 import br.paulo.tvlauncher.alarm.Despertador
 import br.paulo.tvlauncher.family.PerfilDados
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.mcp.TunelTailscale
 import br.paulo.tvlauncher.network.CasaHA
 import br.paulo.tvlauncher.network.Unifi
@@ -19,7 +18,6 @@ import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerDados
 import br.paulo.tvlauncher.player.ServicosContas
 import br.paulo.tvlauncher.player.ServicosFilmes
-import br.paulo.tvlauncher.player.item
 import java.io.File
 import java.util.Base64
 import org.json.JSONArray

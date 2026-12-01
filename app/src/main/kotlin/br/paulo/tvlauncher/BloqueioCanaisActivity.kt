@@ -22,7 +22,6 @@ import br.paulo.tvlauncher.family.ControleParental
 import br.paulo.tvlauncher.player.Canal
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
-import br.paulo.tvlauncher.player.item
 import br.paulo.tvlauncher.settings.Fontes
 
 /**
