@@ -71,8 +71,8 @@ object AvisoTemperatura {
         val graus = decidir(tipo, max, min) ?: return "sem ${tipo.name.lowercase()} forte"
         val r = mostrar(app, tipo, graus)
         if (r == TvNotice.Result.SHOWN) p.edit().putString("dia_" + tipo.name, dia).apply()
-        Log.i(TAG, "${tipo.name} $graus°: $r")
-        return "avisou ${tipo.name} $graus° ($r)"
+        Log.i(TAG, "${tipo.name} $graus°: ${r.word}")
+        return "avisou ${tipo.name} $graus° (${r.word})"
     }
 
     fun mostrar(ctx: Context, tipo: Tipo, graus: Int): TvNotice.Result {

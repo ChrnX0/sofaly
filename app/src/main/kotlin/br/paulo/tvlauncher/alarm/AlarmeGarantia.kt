@@ -170,7 +170,7 @@ object AlarmeGarantia {
             // Só apaga se ninguém guardou um aviso mais novo enquanto este tentava.
             if (p.getString("aviso_pendente", null) == texto) p.edit().remove("aviso_pendente").remove("aviso_em").apply()
         }
-        Log.i(TAG, "aviso de alarme perdido: $r")
+        Log.i(TAG, "aviso de alarme perdido: ${r.word}")
     }
 
     /** Um aviso que ficou sem aparecer (acessibilidade demorou mais de 3 min no boot): tenta de novo, por até 24 h. */
