@@ -38,4 +38,13 @@ class AdGuardPauseTest {
         assertEquals(agora + AdGuardPause.PAUSA_MS, AdGuardPause.ate(agora, 24 * 3_600_000L))
         assertEquals(agora + 60_000L, AdGuardPause.ate(agora, -5L))
     }
+
+    @Test fun recuoCresceAteMeiaHoraESemFim() {
+        assertEquals(60_000L, AdGuardPause.recuoMs(0))
+        assertEquals(120_000L, AdGuardPause.recuoMs(1))
+        assertEquals(16 * 60_000L, AdGuardPause.recuoMs(4))
+        assertEquals(30 * 60_000L, AdGuardPause.recuoMs(5))
+        assertEquals(30 * 60_000L, AdGuardPause.recuoMs(1_000))
+        assertEquals(60_000L, AdGuardPause.recuoMs(-3))
+    }
 }

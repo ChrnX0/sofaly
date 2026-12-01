@@ -7,4 +7,5 @@
     <string name="adg_retomar">Nu weer blokkeren</string>
     <string name="adg_pin">Ouder-pincode om blokkeren te pauzeren</string>
     <string name="adg_falhou">Kon de DNS van de tv niet wijzigen</string>
+    <string name="adg_volta_falhou">AdGuard reageerde niet, dus blokkeren blijft gepauzeerd. De tv probeert het zelf opnieuw.</string>
 </resources>
