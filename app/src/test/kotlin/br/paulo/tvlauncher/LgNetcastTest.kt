@@ -75,11 +75,6 @@ class LgNetcastTest {
         assertEquals(-11, LgNetcast.teclas(11, -5))
     }
 
-    @Test fun descerNuncaSobe() {
-        assertEquals(-10, LgNetcast.descerAte(40, 30))
-        assertEquals(0, LgNetcast.descerAte(20, 30))
-    }
-
     @Test fun porcentagemParaNivel() {
         assertEquals(30, LgNetcast.nivelDaPorcentagem(30))
         assertEquals(15, LgNetcast.nivelDaPorcentagem(50, 30))
@@ -91,15 +86,6 @@ class LgNetcastTest {
         assertFalse(LgNetcast.agenteUdap(LgNetcast.CAMINHO_AUTH))
         assertFalse(LgNetcast.agenteUdap(LgNetcast.CAMINHO_COMANDO))
         assertFalse(LgNetcast.agenteUdap(LgNetcast.CAMINHO_VOLUME))
-    }
-
-    @Test fun alarmeNuncaPassaDoTeto() {
-        assertEquals(30, LgNetcast.alvoAlarme(8, 100, 50))     // o caso de 14/11: pedia 50, agora para em 30
-        assertEquals(30, LgNetcast.alvoAlarme(0, 100, 100))
-        assertEquals(20, LgNetcast.alvoAlarme(5, 100, 20))
-        assertNull(LgNetcast.alvoAlarme(30, 100, 70))          // já está no teto: não mexe
-        assertNull(LgNetcast.alvoAlarme(66, 100, 50))          // nunca abaixa
-        assertNull(LgNetcast.alvoAlarme(8, 100, 0))            // mínimo desligado
     }
 
     @Test fun devolverDepoisDoAlarme() {

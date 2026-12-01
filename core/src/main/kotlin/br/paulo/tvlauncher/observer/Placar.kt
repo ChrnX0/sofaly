@@ -43,7 +43,7 @@ object Placar {
     data class Serie(val pontos: List<Ponto> = emptyList()) {
         val ultimo get() = pontos.lastOrNull()
         fun somar(p: Ponto, guardar: Int = GUARDAR) = Serie((pontos + p).takeLast(guardar))
-        fun mediana(): Long? = pontos.map { it.valor }.sorted().let { if (it.isEmpty()) null else it[it.size / 2] }
+        fun mediana(): Long? = upperMedian(pontos.map { it.valor })
     }
 
     fun texto(s: Serie): String = JSONArray().apply { s.pontos.forEach { put(JSONArray().put(it.valor).put(it.em)) } }.toString()

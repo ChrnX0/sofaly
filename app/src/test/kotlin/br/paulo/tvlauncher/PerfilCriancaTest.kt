@@ -60,6 +60,5 @@ class PerfilCriancaTest {
         assertEquals(setOf("ana", "bia"), PerfilCrianca.alternar(criancas, "bia"))
         assertEquals(emptySet<String>(), PerfilCrianca.alternar(criancas, "ana"))
         assertEquals(criancas, PerfilCrianca.alternar(criancas, ""))
-        assertEquals("ana", PerfilCrianca.nomeCurto("ana@gmail.com"))
     }
 }

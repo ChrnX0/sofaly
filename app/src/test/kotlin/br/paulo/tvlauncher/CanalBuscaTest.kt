@@ -69,13 +69,6 @@ class CanalBuscaTest {
         assertEquals("m:3", CanalBusca.buscar(outros, "band").firstOrNull()?.canal?.id)   // começo de palavra vale
     }
 
-    @Test fun guiaSoDosCanaisPedidos() {
-        val json = PlayerDados.programasParaJson(listOf(
-            Programa("globo", 1, 2, "Jornal", "", ""), Programa("sbt/1", 1, 2, "Show", "", ""), Programa("outro", 1, 2, "X", "", "")))
-        val lidos = CanalBusca.programasDoCache(java.io.StringReader(json), setOf("globo", "sbt/1"))
-        assertEquals(listOf("Jornal", "Show"), lidos.map { it.titulo })
-    }
-
     @Test fun numero() {
         assertEquals("a:3", primeiro("4"))
         assertEquals("a:3", primeiro("canal 4"))
@@ -115,11 +108,8 @@ class CanalBuscaTest {
 
     @Test fun oQuePassaComGuia() {
         val h = 3_600_000L
-        val json = PlayerDados.programasParaJson(listOf(
-            Programa("globo", 20 * h, 21 * h, "Jornal"), Programa("globo", 21 * h, 22 * h, "Novela"),
-            Programa("outro", 20 * h, 22 * h, "Filme")))
-        val progs = CanalBusca.programasDoCache(StringReader(json), setOf("globo"))
-        assertEquals(2, progs.size)
+        // O guia já filtrado pelos canais pedidos (o caminho vivo lê do guia.db: PlayerCarga.guiaDoCache).
+        val progs = listOf(Programa("globo", 20 * h, 21 * h, "Jornal"), Programa("globo", 21 * h, 22 * h, "Novela"))
         var pedidos = 0
         val dados = CanalBusca.Dados(lista, { true }, { ids -> pedidos++; assertEquals(setOf("globo"), ids); Guia(progs) })
         val plano = ComandosIa.conferir("""{"acoes":[{"tipo":"o_que_passa","canal":"Globo"},{"tipo":"o_que_passa","canal":"tv globo"}]}""", emptyMap())
@@ -127,10 +117,6 @@ class CanalBuscaTest {
         assertEquals("TV Globo HD (5) agora: Jornal (até 21:00). Depois: Novela (21:00).", r.acoes[0].descricao)
         assertEquals(1, pedidos)   // o guia é lido uma vez só
         assertEquals("SBT (4): sem programação no guia.", CanalBusca.textoAgora(lista[2], Guia(progs), 0L, TimeZone.getTimeZone("UTC")))
-    }
-
-    @Test fun cacheDoGuiaComDefeitoNaoQuebra() {
-        assertTrue(CanalBusca.programasDoCache(StringReader("""[{"c":"globo","i":1,"f":2,"t":"A \"}\" B"},{"c":"globo","i":5"""), setOf("globo")).size == 1)
     }
 
     @Test fun frasesDeVoz() {

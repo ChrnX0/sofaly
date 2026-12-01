@@ -100,8 +100,8 @@ object AvisoChuva {
         if (r == TvNotice.Result.SHOWN) Gatilhos.disparar(app, Gatilhos.Evento.CHUVA)   // ideia 7
         if (r == TvNotice.Result.SHOWN) p.edit().putLong("ultimo_aviso", System.currentTimeMillis()).apply()
         Avisos.enviar(app, Avisos.Tipo.CHUVA, app.getString(R.string.ch_chuva), app.getString(R.string.ch_chance, previsao.chance, previsao.hora))
-        Log.i(TAG, "chuva ${previsao.chance}% às ${previsao.hora}: $r")
-        return "avisou: ${previsao.chance}% às ${previsao.hora} ($r)"
+        Log.i(TAG, "chuva ${previsao.chance}% às ${previsao.hora}: ${r.word}")
+        return "avisou: ${previsao.chance}% às ${previsao.hora} (${r.word})"
     }
 
     /** Só para teste (comando adb CHUVA --ez simular true): mostra o cartão sem consultar nada nem mexer no silêncio. */

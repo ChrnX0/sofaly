@@ -33,13 +33,6 @@ class JogosTest {
         assertEquals(Grupo.TV, Jogos.grupo("com.jogo.instalado", emptyMap()))
     }
 
-    @Test fun agruparNaOrdemESemGrupoVazio() {
-        val apps = listOf("com.jogo.tv" to true, "com.retroarch" to false, "com.netflix.ninja" to false, "com.nvidia.geforcenow" to false)
-        val g = Jogos.agrupar(apps, emptyMap())
-        assertEquals(listOf(Grupo.NUVEM, Grupo.RETRO, Grupo.TV), g.keys.toList())
-        assertEquals(listOf("com.jogo.tv"), g[Grupo.TV])
-    }
-
     @Test fun escolhasIdaEVolta() {
         val m = Jogos.escolher(Jogos.escolher(emptyMap(), "a", "PC"), "b", Jogos.FORA)
         assertEquals(m, Jogos.escolhasDeJson(Jogos.escolhasParaJson(m)))

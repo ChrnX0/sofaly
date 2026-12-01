@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.content.pm.ProviderInfo
 import android.os.Looper
+import br.paulo.tvlauncher.CodeSource
 import br.paulo.tvlauncher.CrossProcessPrefs
 import br.paulo.tvlauncher.PrefsProvider
 import org.junit.After
@@ -120,13 +121,10 @@ class CrossProcessPrefsTest {
         assertEquals("cache grande não viaja entre processos", "local", player().getString("cache", null))
     }
 
-    @Test fun soArquivosPequenosDeAjuste() {
-        val dir = File(RuntimeEnvironment.getApplication().cacheDir, "prefs-lista").apply { mkdirs() }
-        File(dir, "a.xml").writeText("<map/>")
-        File(dir, "grande.xml").writeBytes(ByteArray((CrossProcessPrefs.MAX_BYTES + 1).toInt()))
-        File(dir, "b.bak").writeText("x")
-        assertEquals(listOf("a"), CrossProcessPrefs.settingsFiles(dir))
-        assertTrue(CrossProcessPrefs.settingsFiles(File(dir, "nao-existe")).isEmpty())
+    @Test fun soArquivosPequenosViajam() {
+        assertFalse(CrossProcessPrefs.tooBig(CrossProcessPrefs.MAX_BYTES))
+        assertTrue(CrossProcessPrefs.tooBig(CrossProcessPrefs.MAX_BYTES + 1))
+        assertTrue("o PrefsProvider usa a mesma regra", CodeSource.file("PrefsProvider.kt").readText().contains("CrossProcessPrefs.tooBig("))
     }
 
     private companion object { const val NOME = "prefs_teste" }

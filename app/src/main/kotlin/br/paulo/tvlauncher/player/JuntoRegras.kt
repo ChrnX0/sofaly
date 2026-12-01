@@ -253,11 +253,7 @@ object JuntoRegras {
     fun hostDaCasa(hostPorta: String): Boolean {
         val h = hostPorta.substringBefore(':').lowercase()
         if (h.isEmpty()) return false
-        val n = h.split('.').map { it.toIntOrNull() }
-        if (n.size == 4 && n.all { it != null && it in 0..255 }) {
-            val (a, b) = n[0]!! to n[1]!!
-            return a == 10 || (a == 172 && b in 16..31) || (a == 192 && b == 168)
-        }
+        br.paulo.tvlauncher.network.Ipv4.parse(h)?.let { return br.paulo.tvlauncher.network.Ipv4.isPrivate(it) }
         return h.all { it.isLetterOrDigit() || it == '-' || it == '.' } &&
             ('.' !in h || h.endsWith(".local") || h.endsWith(".lan") || h.endsWith(".home.arpa"))
     }

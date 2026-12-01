@@ -32,6 +32,7 @@ object ScreenTrail {
         passos.joinToString("; ") { "${it.tela} ${it.evento} -${(agora - it.em).coerceAtLeast(0)}" }
 
     @Synchronized
+    @androidx.annotation.VisibleForTesting
     fun limpar() = passos.clear()
 
     fun instalar(app: Application) {

@@ -81,17 +81,6 @@ object Jogos {
 
     private fun grupoDe(nome: String): Grupo? = Grupo.values().firstOrNull { it.name == nome }
 
-    /**
-     * Os jogos de [apps] (pacote -> declara categoria de jogo) por grupo, na ordem dos grupos. Grupo vazio não entra.
-     * Dentro do grupo, a ordem de [apps] (quem chama já ordena por nome ou uso).
-     */
-    fun agrupar(apps: List<Pair<String, Boolean>>, escolhas: Map<String, String>): Map<Grupo, List<String>> {
-        val m = linkedMapOf<Grupo, MutableList<String>>()
-        for (g in Grupo.values()) m[g] = mutableListOf()
-        for ((p, cat) in apps) if (ehJogo(p, cat, escolhas)) m.getValue(grupo(p, escolhas)) += p
-        return m.filterValues { it.isNotEmpty() }
-    }
-
     /** Muda a escolha de um app ([valor] = nome de um [Grupo], [FORA], ou null = volta ao automático). */
     fun escolher(escolhas: Map<String, String>, pacote: String, valor: String?): Map<String, String> =
         if (valor == null) escolhas - pacote else escolhas + (pacote to valor)
@@ -146,7 +135,6 @@ object Jogos {
 
     /** IPv4 "192.168.1.10" válido? (o IP do PC fica nas preferências, nunca no código). */
     fun ipValido(texto: String): Boolean {
-        val p = texto.trim().split('.')
-        return p.size == 4 && p.all { it.isNotEmpty() && it.length <= 3 && it.all(Char::isDigit) && it.toInt() in 0..255 }
+        return br.paulo.tvlauncher.network.Ipv4.valid(texto.trim())
     }
 }

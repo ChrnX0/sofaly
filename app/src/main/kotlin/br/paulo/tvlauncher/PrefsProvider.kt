@@ -38,7 +38,7 @@ class PrefsProvider : ContentProvider() {
         return when (method) {
             CrossProcessPrefs.CALL_ALL -> {
                 val xml = File(ctx.applicationInfo.dataDir, "shared_prefs/$name.xml")
-                if (xml.length() > CrossProcessPrefs.MAX_BYTES) {
+                if (CrossProcessPrefs.tooBig(xml.length())) {
                     android.util.Log.w("TvLauncher.Prefs", "$name: ${xml.length() / 1024} KB, grande demais para o :player; ele fica com a cópia local")
                     Bundle().apply { putBoolean(CrossProcessPrefs.KEY_BIG, true) }
                 }

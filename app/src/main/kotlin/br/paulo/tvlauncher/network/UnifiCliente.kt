@@ -441,7 +441,7 @@ object UnifiCliente {
         if (novos.isEmpty()) return "nenhum aparelho novo (${leitura.aparelhos.size} conectados)"
         val titulo = if (novos.size == 1) "📶  Aparelho novo na rede" else "📶  ${novos.size} aparelhos novos na rede"
         val r = TvNotice.show(app, titulo, Unifi.textoNovos(novos), 30, sound = false, keepIfScreenOff = true, stay = AvisoRegras.Fica.ATENCAO)
-        Log.i(TAG, "${novos.size} aparelho(s) novo(s): $r")
+        Log.i(TAG, "${novos.size} aparelho(s) novo(s): ${r.word}")
         return "avisou ${novos.size} aparelho(s) novo(s) (${r.word})"
     }
 }

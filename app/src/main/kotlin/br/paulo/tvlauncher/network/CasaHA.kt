@@ -113,9 +113,8 @@ object CasaHA {
         val h = host.lowercase().trimEnd('.')
         if (h.isNotEmpty() && '.' !in h && ':' !in h) return true
         if (h.endsWith(".local") || h.endsWith(".lan") || h.endsWith(".home.arpa")) return true
-        val n = h.split('.').takeIf { it.size == 4 }?.map { it.toIntOrNull() ?: return false } ?: return false
-        if (n.any { it !in 0..255 }) return false
-        return n[0] == 10 || n[0] == 127 || (n[0] == 172 && n[1] in 16..31) || (n[0] == 192 && n[1] == 168)
+        val n = Ipv4.parse(h) ?: return false
+        return n[0] == 127 || Ipv4.isPrivate(n)
     }
 
     /**

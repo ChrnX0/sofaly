@@ -82,7 +82,7 @@ object SonoSuave {
         val app = ctx.applicationContext
         if (!Extras.ligado(app, Extras.Chave.SONO_SUAVE)) return
         ui.post {
-            if (TvAccessibility.service == null) return@post
+            if (!TvAccessibility.on) return@post
             if (volumeAntes < 0) volumeAntes = try {
                 app.getSystemService(AudioManager::class.java).getStreamVolume(AudioManager.STREAM_MUSIC)
             } catch (_: Exception) { -1 }

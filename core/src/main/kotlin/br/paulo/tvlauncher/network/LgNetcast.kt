@@ -76,9 +76,6 @@ object LgNetcast {
         return d.coerceIn(-MAX_TECLAS, MAX_TECLAS)
     }
 
-    /** Teclas só para BAIXAR até [teto] (0 se já está abaixo): hora de dormir e desligar suave nunca sobem o volume. */
-    fun descerAte(atual: Int, teto: Int, maximo: Int = 100): Int = minOf(0, teclas(atual, teto, maximo))
-
     /** Porcentagem do máximo da TV para nível (o teto da hora de dormir é em %). */
     fun nivelDaPorcentagem(pct: Int, maximo: Int = 100): Int = maximo * pct.coerceIn(0, 100) / 100
 
@@ -146,14 +143,6 @@ object LgNetcast {
 
     /** Durante a subida: alguém mexeu no volume (passou mais de 2 pontos do que esperávamos)? Então paramos de subir. */
     fun mexeramNaRampa(lido: Int, esperado: Int): Boolean = Math.abs(lido - esperado) > 2
-
-    /** Para quanto o despertador sobe a LG: o mínimo [pct] do máximo, limitado a [TETO_ALARME]; null = não mexe. */
-    fun alvoAlarme(atual: Int, maximo: Int, pct: Int): Int? {
-        if (maximo <= 0 || pct <= 0) return null
-        val minimo = ((maximo * pct.coerceIn(0, 100) + 99) / 100).coerceIn(1, maximo)
-        val alvo = minOf(minimo, TETO_ALARME, maximo)
-        return if (atual < alvo) alvo else null
-    }
 
     /**
      * Ao parar o despertador: para quanto voltar (null = não mexe). Volta ao [original] se fomos nós que subimos

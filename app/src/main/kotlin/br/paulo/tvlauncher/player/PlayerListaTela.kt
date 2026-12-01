@@ -447,12 +447,9 @@ class PlayerListaTela(
         col.addView(detBarra, LinearLayout.LayoutParams(-1, dp(BarraTempo.ESPESSURA_DP)).apply { topMargin = dp(8) })
         detDescricao = TextView(act).apply { textSize = Estilo.Leitura.ITEM_DETALHE; setTextColor(suave); maxLines = 5; ellipsize = TextUtils.TruncateAt.END; setLineSpacing(0f, 1.15f) }
         col.addView(detDescricao, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
-        // 24/11/2026 (Paulo viu na Sala): o "DEPOIS" saía cortado ao meio pela dica de 4 linhas. Os dois agora dividem o
-        // espaço num só pé (RodapeFicha): nada aparece cortado, e a dica encolhe antes de os programas sumirem.
-        detSeguir = RodapeFicha(act).apply {
-            vao(dp(12))
-            // Paulo, 26/11/2026: sem dica de teclas na ficha do canal (as teclas ficam em Configurações > Ajuda)
-        }
+        // 24/11/2026 (Paulo viu na Sala): o "DEPOIS" saía cortado ao meio. RodapeFicha mostra só o que cabe inteiro.
+        // Paulo, 26/11/2026: sem dica de teclas na ficha do canal (as teclas ficam em Configurações > Ajuda)
+        detSeguir = RodapeFicha(act)
         col.addView(detSeguir, LinearLayout.LayoutParams(-1, 0, 1f).apply { topMargin = dp(12) })
         return col
     }
@@ -550,19 +547,14 @@ class PlayerListaTela(
 }
 
 /**
- * O pé da ficha do canal (24/11/2026, Paulo viu na Sala o "DEPOIS" cortado ao meio): em cima, "DEPOIS" e os programas a
- * seguir; embaixo, encostada no fundo, a dica de teclas (uma linha por tecla). Tudo que aparece aparece inteiro: o que
- * não cabe some em vez de sair cortado. Quando falta espaço, a dica cede as últimas linhas (a primeira, "OK assistir",
- * fica) até caberem 2 programas; um "DEPOIS" sem nenhum programa embaixo também some.
+ * O pé da ficha do canal (24/11/2026, Paulo viu na Sala o "DEPOIS" cortado ao meio): "DEPOIS" e os programas a seguir.
+ * Tudo que aparece aparece inteiro: o que não cabe some em vez de sair cortado; um "DEPOIS" sem nenhum programa embaixo
+ * também some. (A dica de teclas que dividia este espaço saiu em 26/11/2026; a conta dela saiu em 30/11/2026.)
  */
 class RodapeFicha(ctx: android.content.Context) : ViewGroup(ctx) {
     private val topo = mutableListOf<View>()
-    private val dica = mutableListOf<View>()
-    private var vaoPx = 0
 
-    fun vao(px: Int) { vaoPx = px }
-    fun trocarTopo(novos: List<View>) { topo.forEach { removeView(it) }; topo.clear(); novos.forEach { topo += it; addView(it) } }
-    fun porDica(linhas: List<View>) { dica.forEach { removeView(it) }; dica.clear(); linhas.forEach { dica += it; addView(it) } }
+        fun trocarTopo(novos: List<View>) { topo.forEach { removeView(it) }; topo.clear(); novos.forEach { topo += it; addView(it) } }
 
     override fun onMeasure(larguraSpec: Int, alturaSpec: Int) {
         val l = View.MeasureSpec.getSize(larguraSpec)
@@ -571,37 +563,23 @@ class RodapeFicha(ctx: android.content.Context) : ViewGroup(ctx) {
         for (i in 0 until childCount) getChildAt(i).measure(largura, livre)
         val h = if (View.MeasureSpec.getMode(alturaSpec) == View.MeasureSpec.UNSPECIFIED) Int.MAX_VALUE / 4
             else View.MeasureSpec.getSize(alturaSpec) - paddingTop - paddingBottom
-        val (nTopo, nDica) = RodapeConta.escolher(topo.map { it.measuredHeight }, dica.map { it.measuredHeight }, h, vaoPx)
+        val nTopo = RodapeConta.escolher(topo.map { it.measuredHeight }, h)
         topo.forEachIndexed { i, v -> v.visibility = if (i < nTopo) View.VISIBLE else View.GONE }
-        dica.forEachIndexed { i, v -> v.visibility = if (i < nDica) View.VISIBLE else View.GONE }
         setMeasuredDimension(l, View.MeasureSpec.getSize(alturaSpec))
     }
 
     override fun onLayout(mudou: Boolean, e: Int, t: Int, d: Int, b: Int) {
         var y = paddingTop
         for (v in topo) if (v.visibility == View.VISIBLE) { v.layout(paddingLeft, y, paddingLeft + v.measuredWidth, y + v.measuredHeight); y += v.measuredHeight }
-        var fim = (b - t) - paddingBottom
-        for (v in dica.asReversed()) if (v.visibility == View.VISIBLE) { v.layout(paddingLeft, fim - v.measuredHeight, paddingLeft + v.measuredWidth, fim); fim -= v.measuredHeight }
     }
 }
 
 /** A conta do [RodapeFicha], pura (teste JVM). */
 object RodapeConta {
-    /**
-     * Quantos do topo (rótulo + programas) e quantas linhas da dica aparecem em `h` px, com `vao` entre os dois grupos.
-     * Pura, para o teste JVM.
-     */
-    fun escolher(topo: List<Int>, dica: List<Int>, h: Int, vao: Int): Pair<Int, Int> {
-        fun quantos(alturas: List<Int>, cabe: Int): Int { var s = 0; var n = 0; for (a in alturas) { if (s + a > cabe) break; s += a; n++ }; return n }
-        var nDica = quantos(dica, h)
-        fun topoCom(k: Int): Int {
-            val resto = h - dica.take(k).sum() - (if (k > 0) vao else 0)
-            val n = quantos(topo, resto)
-            return if (n <= 1) 0 else n   // o rótulo sozinho não serve
-        }
-        val querProgramas = minOf(2, (topo.size - 1).coerceAtLeast(0))
-        var nTopo = topoCom(nDica)
-        while (nDica > 1 && (nTopo - 1).coerceAtLeast(0) < querProgramas) { nDica--; nTopo = topoCom(nDica) }
-        return nTopo to nDica
+    /** Quantos do topo (rótulo + programas) cabem inteiros em `h` px. O rótulo sozinho não serve: 0. */
+    fun escolher(topo: List<Int>, h: Int): Int {
+        var soma = 0; var n = 0
+        for (a in topo) { if (soma + a > h) break; soma += a; n++ }
+        return if (n <= 1) 0 else n
     }
 }

@@ -205,48 +205,6 @@ object CanalBusca {
         return partes.joinToString(". ") + "."
     }
 
-    /**
-     * Lê do cache do guia (o JSON do PlayerDados.programasParaJson: uma lista de objetos pequenos) só os programas dos
-     * canais pedidos. Lido em fluxo, um objeto por vez: o arquivo pode ter dezenas de MB, e carregar tudo no processo
-     * da HOME para responder sobre UM canal pesaria na TV de 2 GB. Arquivo com defeito: fica com o que deu para ler.
-     */
-    fun programasDoCache(leitor: Reader, guiaIds: Set<String>): List<Programa> {
-        val saida = ArrayList<Programa>()
-        if (guiaIds.isEmpty()) return saida
-        val obj = StringBuilder()
-        // Filtro barato antes do JSONObject: o objeto só interessa se tiver "c":"<id> pedido" (mesmo escape do gravador).
-        val marcas = guiaIds.map { "\"c\":" + JSONObject.quote(it) }
-        val buf = CharArray(8192)
-        var n = 0; var pos = 0
-        var nivel = 0; var emTexto = false; var escape = false
-        while (true) {
-            if (pos >= n) { n = leitor.read(buf); pos = 0; if (n < 0) break; if (n == 0) continue }   // lido em blocos
-            val ch = buf[pos++]
-            if (nivel > 0) obj.append(ch)
-            if (emTexto) {
-                when { escape -> escape = false; ch == '\\' -> escape = true; ch == '"' -> emTexto = false }
-                continue
-            }
-            when (ch) {
-                '"' -> if (nivel > 0) emTexto = true
-                '{' -> { if (nivel == 0) { obj.setLength(0); obj.append(ch) }; nivel++ }
-                '}' -> if (nivel > 0) {
-                    nivel--
-                    if (nivel == 0) {
-                        val txt = obj.toString()
-                        if (marcas.any { txt.contains(it) }) runCatching { JSONObject(txt) }.getOrNull()?.let { o ->
-                            val c = o.optString("c"); val ini = o.optLong("i"); val fim = o.optLong("f")
-                            if (c in guiaIds && fim > ini) saida += Programa(c, ini, fim, o.optString("t"), o.optString("d"), o.optString("k"))
-                        }
-                        obj.setLength(0)
-                    }
-                }
-            }
-            if (obj.length > 64 * 1024) { obj.setLength(0); nivel = 0; emTexto = false }   // objeto absurdo: descarta
-        }
-        return saida
-    }
-
     // ---------------------------------------------------------------- resolver as ações do catálogo
 
     /** O que a TV sabe dos canais na hora de resolver um pedido. [guia] é lido só se alguma ação precisar. */

@@ -33,8 +33,7 @@ object HomeAssistantFinder {
 
     /** Os endereços da rede /24 da TV, sem ela mesma, começando pelos vizinhos do último endereço que funcionava. */
     fun candidatos(ipTv: String, ultimoHost: String?): List<String> {
-        val p = ipTv.split('.').mapNotNull { it.toIntOrNull() }
-        if (p.size != 4 || p.any { it !in 0..255 }) return emptyList()
+        val p = Ipv4.parse(ipTv) ?: return emptyList()
         val base = "${p[0]}.${p[1]}.${p[2]}."
         val perto = ultimoHost?.takeIf { it.startsWith(base) }?.substringAfterLast('.')?.toIntOrNull() ?: p[3]
         return (1..254).filter { it != p[3] }.sortedBy { kotlin.math.abs(it - perto) }.map { base + it }

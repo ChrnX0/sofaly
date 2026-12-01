@@ -56,7 +56,4 @@ object PerfilCrianca {
     /** Liga/desliga [chave] (PerfilDados.sanitizar da conta) no conjunto das contas de criança. */
     fun alternar(criancas: Set<String>, chave: String): Set<String> =
         if (chave.isEmpty()) criancas else if (chave in criancas) criancas - chave else criancas + chave
-
-    /** O aviso curto da troca: o nome é a parte do e-mail antes do @ ("ana@gmail.com" -> "ana"). */
-    fun nomeCurto(conta: String): String = conta.substringBefore('@').ifEmpty { conta }
 }

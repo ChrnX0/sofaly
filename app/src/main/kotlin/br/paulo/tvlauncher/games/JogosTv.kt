@@ -9,7 +9,6 @@ import android.os.SystemClock
 import android.view.InputDevice
 import br.paulo.tvlauncher.JogosActivity
 import br.paulo.tvlauncher.network.AcordarPc
-import br.paulo.tvlauncher.network.DiagnosticoInternet
 import br.paulo.tvlauncher.network.Rede
 import br.paulo.tvlauncher.player.OnDemandTv
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
@@ -213,8 +212,7 @@ object JogosTv {
         val cabo = caps?.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) == true
         @Suppress("DEPRECATION")
         val dbm = if (cabo) 0 else (app.getSystemService(Context.WIFI_SERVICE) as android.net.wifi.WifiManager).connectionInfo?.rssi ?: -127
-        val tempos = (1..3).mapNotNull { DiagnosticoInternet.tcpMs() }
-        val ms = tempos.minOrNull()
+        val ms = Rede.melhorDe3()
         return Medida(Jogos.avaliarRede(caps != null, cabo, if (dbm in -126..-1) dbm else 0, ms), ms)
     }
 

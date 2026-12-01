@@ -32,7 +32,7 @@ object LevezaTv {
     }
 
     /** Mediana (a do meio): uma volta lenta por acaso (o Android compilando) não puxa o número. */
-    fun mediana(l: List<Long>): Long? = l.sorted().let { if (it.isEmpty()) null else it[it.size / 2] }
+    fun mediana(l: List<Long>): Long? = upperMedian(l)
 
     @Synchronized fun json(ctx: Context): JSONObject {
         val am = ctx.getSystemService(ActivityManager::class.java)

@@ -22,7 +22,10 @@ no media3), with `MediaHost` for what lives in the app (TMDB/Simkl plan gates, "
 podcast feeds/search/topics, "Meu jornal", transcription; players, the media3 radio delay and the screens stay in `:app`). Fourth: `:system` (`modules/system`, 30/11/2026): the TV's system layer with no screens (Config, panel/MCP protocol
 logic, rules); it sees `:core`, `:resources` and the data modules, never `:app`. What only exists in the app reaches it through the
 `:core` hooks `TvShell` (adb shell queue), `TvAccessibility` (the accessibility service), `TvOwner` (Device Owner) and `TvNotice`
-(notice on screen), all wired in `CoreHooks.connect()`. Files move there when they compile without `:app` (no Views). Fifth: `:ui` (`modules/ui`, 30/11/2026): screen pieces that compile
+(notice on screen), all wired in `CoreHooks.connect()`. Which path to use (30/11/2026): code in `:core` and the modules
+MUST use the hooks; new or touched code in `:app` uses them too (one path, so a file can move without edits);
+`PrivilegioDO`/`AutorizaShizukuService`/`GuardiaoShizuku` are called directly only for what the hooks don't cover (the
+service's own internals, owner-only APIs beyond hide/VPN). Files move there when they compile without `:app` (no Views). Fifth: `:ui` (`modules/ui`, 30/11/2026): screen pieces that compile
 without `:app` (DesignTokens, written by `scripts/design-tokens.py`; app-list and card helpers of `home/`; subtitle and media helpers of the
 player). `Estilo` and `HomeCruz` still live in `:app` (they depend on each other and on screens). Typed JSON (G, 27/11/2026): new parsers of external APIs use
 `@Serializable` models with kotlinx.serialization (first: `MetModels.kt`/`MetJson` for MET Norway in `:weather`); convert an

@@ -78,7 +78,7 @@ object PareamentoNaTv {
      * medido em 04/11/2026, as Opções do desenvolvedor da TV escondem as janelas flutuantes de apps
      * (dumpsys window: mForceHideNonSystemOverlayWindow=true). A janela de acessibilidade não entra nesse bloqueio.
      */
-    fun podeMostrar(@Suppress("UNUSED_PARAMETER") ctx: Context) = TvAccessibility.service != null
+    fun podeMostrar(@Suppress("UNUSED_PARAMETER") ctx: Context) = TvAccessibility.on
 
     fun comecar(ctx: Context): Boolean {
         val app = ctx.applicationContext
