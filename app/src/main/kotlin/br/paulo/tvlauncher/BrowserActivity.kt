@@ -301,7 +301,7 @@ class BrowserActivity : Activity() {
             }
         }
         if (dy < 0 && cy <= barra.height + passo * 4 && web.scrollY <= 0) {
-            cy = barra.height / 2f; cursor.mover(cx, cy); return
+            cy = barra.height / 2f; cursor.mover(cx, cy); focarSobOCursor(); return
         }
         val rolar = (dy < 0 && cy <= barra.height + passo && web.scrollY > 0) ||
             (dy > 0 && cy >= h - passo - 1) ||
@@ -324,6 +324,17 @@ class BrowserActivity : Activity() {
         val alvo = if (paraDireita) centros.firstOrNull { it > cx + 4f } ?: centros.last()
                    else centros.lastOrNull { it < cx - 4f } ?: centros.first()
         cx = alvo; cursor.mover(cx, cy)
+        focarSobOCursor()
+    }
+
+    /** Dentro da barra, o foco (anel) acompanha o botão sob o cursor; sem isso o anel ficava em "Voltar". */
+    private fun focarSobOCursor() {
+        for (i in 0 until barra.childCount) {
+            val v = barra.getChildAt(i)
+            if (v.visibility != View.VISIBLE || !v.isFocusable) continue
+            val l = IntArray(2); v.getLocationInWindow(l)
+            if (cx >= l[0] && cx <= l[0] + v.width) { v.requestFocus(); return }
+        }
     }
 
     /** OK = um toque no ponto do cursor (vale para a página e para os botões da barra). */
