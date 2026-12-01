@@ -238,18 +238,19 @@ class DiagnosticoActivity : Activity() {
         val app = applicationContext
         val titulo = (linha.tag as? Conteudo)?.titulo ?: getString(R.string.adg_pausar)
         linha.montarLinha(titulo, getString(R.string.diag_verificando), -1, linha.hasFocus())
-        fun depois(ok: Boolean) = ui.post {
+        fun depois(ok: Boolean, falha: Int = R.string.adg_falhou) = ui.post {
             pausaOcupada = false
             if (isDestroyed) return@post
-            if (!ok) TvNotice.quick(this, "AdGuard DNS", getString(R.string.adg_falhou), 4)
+            if (!ok) TvNotice.quick(this, "AdGuard DNS", getString(falha), 4)
             mostrarPausa(linha, g)
         }
         val pausar = { Fundo.rodar("diag-adguard-pausa") { depois(try { AdGuardTv.pausar(app) != null } catch (e: Exception) { false }) } }
         Fundo.rodar("diag-adguard-pausa") {
             if (AdGuardStore.pausaAte(app) != null) {
-                // retomar pode voltar ao DNS de antes se o AdGuard não resolver (DnsSeguro): não é falha da pausa.
-                try { AdGuardTv.retomar(app) } catch (e: Exception) {}
-                depois(true)
+                // OK manual que não trouxe o bloqueio de volta: diz na hora (o aviso automático só sai na 1ª falha). Pausa
+                // apagada sem AdGuard (conta desligada, DNS trocado à mão) não é falha: a escolha da pessoa fica.
+                val voltou = try { AdGuardTv.retomar(app) } catch (e: Exception) { false }
+                depois(voltou || AdGuardStore.pausaAte(app) == null, R.string.adg_volta_falhou)
                 return@rodar
             }
             val pin = AdGuardStore.familiaLigada(app) && PainelArmazem.temPin(app)

@@ -32,6 +32,8 @@ class BluetoothAudioActivity : Activity() {
     companion object {
         private const val PEDIDO_PERMISSAO = 71
         private const val PEDIDO_LIGAR = 72
+        /** Prefs "extras": a pessoa já negou o Bluetooth uma vez (o Android mostrou a explicação). */
+        private const val JA_NEGOU = "bta_ja_negou"
         /** Teste de tela (TelasComDadosTest): aparelhos de mentira no lugar do Bluetooth. */
         @JvmStatic var testItems: List<Item>? = null
     }
@@ -60,26 +62,38 @@ class BluetoothAudioActivity : Activity() {
     override fun onStart() { super.onStart(); bt?.abrir() }
     override fun onStop() { bt?.fechar(); ui.removeCallbacksAndMessages(null); super.onStop() }
 
-    /** O Device Owner concede em silêncio; sem dono, a pergunta do Android (uma vez). */
-    private fun garantirPermissao() {
+    /**
+     * O Device Owner concede em silêncio; sem dono, a pergunta do Android. [doBotao] = a pessoa apertou "Permitir".
+     * Negada de vez (o Android não pergunta mais), o "Permitir" abre a página do app nas Configurações. "De vez" só vale
+     * quando a pessoa JÁ negou antes (o Android mostrou a explicação uma vez, [JA_NEGOU]) e agora a explicação sumiu:
+     * fechar a 1ª pergunta com VOLTAR também deixa a explicação em false, e isso não é negar (revisão do #791,
+     * 01/12/2026). Nunca a partir do onCreate: só de abrir a tela a pessoa não pode cair nas Configurações.
+     */
+    private fun garantirPermissao(doBotao: Boolean = false) {
         if (BluetoothAudioTv.permitido(this)) return
         val p = android.Manifest.permission.BLUETOOTH_CONNECT
         br.paulo.tvlauncher.privilege.PrivilegioDO.conceder(this, packageName, p)
-        if (!BluetoothAudioTv.permitido(this)) requestPermissions(arrayOf(p), PEDIDO_PERMISSAO)
+        if (BluetoothAudioTv.permitido(this)) return
+        val explicacao = shouldShowRequestPermissionRationale(p)
+        if (explicacao) lembrarQueNegou()
+        if (doBotao && !explicacao && prefs().getBoolean(JA_NEGOU, false)) {
+            runCatching {
+                startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.fromParts("package", packageName, null)))
+            }.onFailure { abrirConfig() }
+            return
+        }
+        requestPermissions(arrayOf(p), PEDIDO_PERMISSAO)
     }
+
+    private fun prefs() = getSharedPreferences("extras", MODE_PRIVATE)
+    private fun lembrarQueNegou() { prefs().edit().putBoolean(JA_NEGOU, true).apply() }
 
     @Deprecated("Activity simples, sem AndroidX")
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode != PEDIDO_PERMISSAO) return
-        // Negada de vez (o Android não pergunta mais): o "Permitir" levaria a lugar nenhum. Abre a página do app nas
-        // Configurações, como o painel rápido fazia antes (revisão do #784, 01/12/2026).
-        val p = android.Manifest.permission.BLUETOOTH_CONNECT
-        if (!BluetoothAudioTv.permitido(this) && !shouldShowRequestPermissionRationale(p)) {
-            runCatching {
-                startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.fromParts("package", packageName, null)))
-            }.onFailure { runCatching { startActivity(Intent(android.provider.Settings.ACTION_SETTINGS)) } }
-        }
+        // Negou agora com a explicação disponível: da próxima vez que ela sumir, é "negada de vez".
+        if (!BluetoothAudioTv.permitido(this) && shouldShowRequestPermissionRationale(android.Manifest.permission.BLUETOOTH_CONNECT)) lembrarQueNegou()
         bt?.abrir(); montar()
     }
 
@@ -108,7 +122,7 @@ class BluetoothAudioActivity : Activity() {
         when {
             testItems == null && !BluetoothAudioTv.permitido(this) ->
                 linha(t, lista, "permissao", getString(R.string.bta_sem_permissao), getString(R.string.bta_permitir), null,
-                    getString(R.string.bta_sem_permissao_det)) { garantirPermissao() }
+                    getString(R.string.bta_sem_permissao_det)) { garantirPermissao(doBotao = true) }
             !ligado ->
                 linha(t, lista, "ligar", getString(R.string.bta_desligado), getString(R.string.bta_ligar), null,
                     getString(R.string.bta_desligado_det)) { ligarBluetooth() }

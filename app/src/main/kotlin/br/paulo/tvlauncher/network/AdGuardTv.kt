@@ -203,7 +203,14 @@ object AdGuardTv {
         }
         if (semRede(ctx)) { Log.i(TAG, "retomar: sem rede; tento de novo em 1 min"); agendar(ctx, TENTAR_DE_NOVO_MS); return false }
         return try {
-            if (!servidorTemNome(ctx, host)) { tentarDepois(ctx, "o nome do servidor do AdGuard não resolve"); return false }
+            if (!servidorTemNome(ctx, host)) {
+                // Wi-Fi ligado sem internet também cai aqui: se nem um nome comum resolve, é a rede, não o AdGuard
+                // (1 min, sem contar falha; senão a volta esperaria até 30 min depois de a internet voltar).
+                if (Dns.testarResolucao(ctx) == null) {
+                    Log.i(TAG, "retomar: a rede não resolve nomes; tento de novo em 1 min"); agendar(ctx, TENTAR_DE_NOVO_MS); return false
+                }
+                tentarDepois(ctx, "o nome do servidor do AdGuard não resolve"); return false
+            }
             if (!Dns.aplicar(ctx, Dns.Modo.HOST, host)) { tentarDepois(ctx, "não consegui gravar o DNS"); return false }
             val voltou = DnsSeguro.conferirDepoisDeTrocar(ctx, atual, Dns.Estado(Dns.Modo.HOST, host))
             if (voltou && Dns.testarResolucao(ctx) == null) {
@@ -232,8 +239,11 @@ object AdGuardTv {
         val espera = AdGuardPause.recuoMs(falhas)
         Log.w(TAG, "retomar: $motivo; tento de novo em ${espera / 60_000} min (falha ${falhas + 1})")
         if (!agendar(ctx, espera)) Log.w(TAG, "retomar: sem alarme; a próxima tentativa fica para quando o launcher reabrir")
+        // Aviso que não se perde: vai para a central de avisos e, com a tela apagada, espera ela acender (o rapido era
+        // descartado no modo jogo ou com a tela apagada, e só a 1ª falha avisa; revisão de 01/12/2026).
         if (falhas == 0) runCatching {
-            br.paulo.tvlauncher.AvisoTv.rapido(ctx, "AdGuard DNS", ctx.getString(R.string.adg_volta_falhou), 8)
+            br.paulo.tvlauncher.AvisoTv.mostrar(ctx, "AdGuard DNS", ctx.getString(R.string.adg_volta_falhou), 8,
+                som = false, guardarSeApagada = true)
         }
     }
 

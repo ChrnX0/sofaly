@@ -75,7 +75,7 @@ class BluetoothAudioTv(ctx: Context, private val aoMudar: () -> Unit) {
         return runCatching {
             adapter!!.bondedDevices.orEmpty().filter { d ->
                 val c = d.bluetoothClass
-                BluetoothAudioRules.eAudio(c?.majorDeviceClass, temSaidaDeAudio(d), c?.deviceClass)
+                BluetoothAudioRules.eAudio(c?.majorDeviceClass, temSaidaDeAudio(d), c?.deviceClass, temUuids(d))
             }.map { d ->
                 Item(d.address, nome(d), BluetoothAudioRules.kind(d.bluetoothClass?.deviceClass),
                     BluetoothAudioRules.deEstado(p.getConnectionState(d)))
@@ -93,7 +93,7 @@ class BluetoothAudioTv(ctx: Context, private val aoMudar: () -> Unit) {
         val d = runCatching { adapter!!.bondedDevices.firstOrNull { it.address == endereco } }.getOrNull() ?: return false
         // Só aparelho de áudio: o connect do A2DP já recusa o resto, mas a lista é a única porta (o controle nunca passa).
         val c = d.bluetoothClass
-        if (!BluetoothAudioRules.eAudio(c?.majorDeviceClass, temSaidaDeAudio(d), c?.deviceClass)) return false
+        if (!BluetoothAudioRules.eAudio(c?.majorDeviceClass, temSaidaDeAudio(d), c?.deviceClass, temUuids(d))) return false
         return try {
             BluetoothA2dp::class.java.getMethod(if (conectar) "connect" else "disconnect", BluetoothDevice::class.java)
                 .invoke(p, d) as? Boolean == true
@@ -106,6 +106,10 @@ class BluetoothAudioTv(ctx: Context, private val aoMudar: () -> Unit) {
     /** O nome que a pessoa deu (apelido, Android 11+) ou o de fábrica. */
     private fun nome(d: BluetoothDevice): String =
         (if (Build.VERSION.SDK_INT >= 30) runCatching { d.alias }.getOrNull() else null) ?: d.name ?: d.address
+
+    /** O Android tem a lista de UUIDs do aparelho? (Vazia ou null = ainda não buscou; aí vale a classe.) */
+    private fun temUuids(d: BluetoothDevice): Boolean =
+        runCatching { !d.uuids.isNullOrEmpty() }.getOrDefault(false)
 
     private fun temSaidaDeAudio(d: BluetoothDevice): Boolean =
         runCatching { d.uuids.orEmpty().any { it == A2DP_SINK } }.getOrDefault(false)
