@@ -96,7 +96,8 @@ object Perfil {
 
     // Nome da pessoa (17/11/2026, Sala: os perfis apareciam como "solbadiali", o usuário do e-mail). O Android não dá
     // o nome da conta Google a quem é de fora do Google; ele chega pelo login Google (campo "given_name"/"name") ou
-    // pelo painel web. Fica só na TV, num arquivo de preferências próprio.
+    // pelo painel web. Fica só na TV, num arquivo de preferências próprio (desde 01/12/2026 no backup completo:
+    // BackupCompleto.PREFS_EXTRAS).
     private const val PREFS_NOMES = "perfil_nomes"
     const val MAX_NOME = 30
 

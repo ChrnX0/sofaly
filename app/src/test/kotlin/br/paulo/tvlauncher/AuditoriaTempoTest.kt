@@ -69,12 +69,17 @@ class AuditoriaTempoTest {
 
     @Test fun backupDoTamanhoCertoPassa() { BackupCompleto.conferirTamanho("x".repeat(1000)) }
 
-    /** Varre o código: toda preferência do app vai no backup completo, menos as que ficam de fora de propósito. */
+    /**
+     * Varre o código: toda preferência do app vai no backup completo, menos as que ficam de fora de propósito.
+     * Desde 01/12/2026 o regex pega também `PREFS_NOMES`, `ARQUIVO_X`... (sufixo depois do nome) e nomes com dígitos:
+     * o antigo só via `PREFS =`/`ARQUIVO =`, e "perfil_nomes" (o nome de cada perfil) ficava fora do backup sem ninguém ver.
+     */
     @Test fun nenhumaPreferenciaEsquecidaNoBackupCompleto() {
         val pasta = File("src/main/kotlin/br/paulo/tvlauncher")
         assertTrue("rodar a partir da pasta app/", pasta.isDirectory)
         val nomes = HashSet<String>()
-        val padroes = listOf(Regex("""getSharedPreferences\(\s*"([a-z_]+)""""), Regex("""const val (?:PREFS|ARQUIVO) = "([a-z_]+)""""))
+        val padroes = listOf(Regex("""getSharedPreferences\(\s*"([a-z0-9_]+)""""),
+            Regex("""const val (?:PREFS|ARQUIVO)\w* = "([a-z0-9_]+)""""))
         CodeSource.all().forEach { f ->
             val t = f.readText()
             for (r in padroes) r.findAll(t).forEach { nomes.add(it.groupValues[1]) }
@@ -83,5 +88,9 @@ class AuditoriaTempoTest {
         val esquecidas = nomes - cobertas.toSet()
         assertTrue("fora do backup completo: $esquecidas", esquecidas.isEmpty())
         assertFalse("confirmacoes fica de fora de propósito", "confirmacoes" in BackupCompleto.PREFS_EXTRAS)
+        assertTrue("o regex novo pega PREFS_<sufixo> (perfil_nomes)", "perfil_nomes" in nomes)
+        assertTrue("o nome de cada perfil viaja no backup", "perfil_nomes" in BackupCompleto.PREFS_EXTRAS)
+        val dosDois = BackupCompleto.PREFS_EXTRAS.toSet() intersect BackupCompleto.FORA_DE_PROPOSITO
+        assertTrue("na lista que vai E na que fica de fora: $dosDois", dosDois.isEmpty())
     }
 }
