@@ -84,13 +84,13 @@ object SofyScreenCheckTv {
      * (nomes de [TELAS]; vazio = todas), com a revisão da IA e a segunda opinião em cada uma. Mesmos freios da noite,
      * menos a hora: só com a TV parada; dormindo, acende a tela como de madrugada.
      */
-    fun agora(ctx: Context, nomes: List<String>, capture: Boolean = false): String {
+    fun agora(ctx: Context, nomes: List<String>): String {
         val app = ctx.applicationContext
         val s = TvAccessibility.service ?: return "sem acessibilidade"
         if (!paradaDeVerdade(app)) return "a TV está em uso: só com a tela apagada ou o protetor"
         val lista = TELAS.filter { nomes.isEmpty() || it.first in nomes }
         if (lista.isEmpty()) return "telas: " + TELAS.joinToString(",") { it.first }
-        Fundo.rodar("sofy-telas-agora") { rodada(app, s, lista, capture) }
+        Fundo.rodar("sofy-telas-agora") { rodada(app, s, lista) }
         return "conferindo ${lista.size} telas: " + lista.joinToString(",") { it.first }
     }
 
@@ -105,12 +105,12 @@ object SofyScreenCheckTv {
     /** Há uma conferência de telas rodando agora (CompilarAot não reinicia o processo no meio dela). */
     fun ocupado() = emRodada.get()
 
-    private fun rodada(app: Context, s: AccessibilityService, lista: List<Pair<String, Class<*>>>, capture: Boolean = false) {
+    private fun rodada(app: Context, s: AccessibilityService, lista: List<Pair<String, Class<*>>>) {
         if (!emRodada.compareAndSet(false, true)) { Log.w(TAG, "outra conferência já está rodando: pulei"); return }
-        try { rodada0(app, s, lista, capture) } finally { emRodada.set(false) }
+        try { rodada0(app, s, lista) } finally { emRodada.set(false) }
     }
 
-    private fun rodada0(app: Context, s: AccessibilityService, lista: List<Pair<String, Class<*>>>, capture: Boolean) {
+    private fun rodada0(app: Context, s: AccessibilityService, lista: List<Pair<String, Class<*>>>) {
         val pm = app.getSystemService(android.os.PowerManager::class.java)
         val acendi = pm?.isInteractive == false
         val inicio = android.os.SystemClock.elapsedRealtime()
@@ -152,8 +152,6 @@ object SofyScreenCheckTv {
         }
         Log.i(TAG, "li ${lidas.size} de ${lista.size} telas" + (if (acendi) " (acendi a tela)" else "") + (if (parei) "; alguém mexeu: parei" else ""))
         if (lidas.size < lista.size && !parei) ObserverStore.logShadow(app, "self_defect", SofyScreenCheck.placar(lidas.size, lista.size, motivos))
-        // Banco de prova (SofyBench): só guarda os textos para todos os modelos lerem a mesma tela; não analisa nem grava regra.
-        if (capture) { for (t in lidas) SofyBenchTv.capture(t.nome, t.caixas.map { it.texto }); return }
         for (t in lidas) runCatching { analisar(app, t) }.onFailure { Log.w(TAG, "${t.nome}: $it") }
     }
 

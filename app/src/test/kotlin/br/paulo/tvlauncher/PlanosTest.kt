@@ -79,4 +79,15 @@ class PlanosTest {
             Recurso.PLUGINS, Recurso.SESSAO_JUNTO))
             assertTrue("sem trava: ${r.name}", codigo.contains("Planos.Recurso.${r.name}"))
     }
+
+    /**
+     * Paulo (01/12/2026): o que está na tabela mas nenhuma tela confere fica marcado "ainda não aplicado". Este teste
+     * mantém a marca honesta: recurso conferido no código sai da lista; recurso novo sem conferência entra nela.
+     */
+    @Test fun naoAplicadoBateComOCodigo() {
+        val codigo = CodeSource.all().filter { it.name != "Planos.kt" }.joinToString("\n") { it.readText() }
+        val conferido = Recurso.values().filter { Regex("""\bRecurso\.${it.name}\b""").containsMatchIn(codigo) }.toSet()
+        assertEquals(Recurso.values().toSet() - conferido, Planos.NAO_APLICADO)
+        assertTrue("texto do adb mostra a marca", Planos.texto(Plano.BASICO).contains("TEMAS_TODOS: PRO ainda não aplicado"))
+    }
 }

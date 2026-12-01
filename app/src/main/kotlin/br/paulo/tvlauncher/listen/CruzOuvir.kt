@@ -172,8 +172,6 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
     private val veu: ColumnVeil
     /** Para onde a arte do fundo está indo (0 = sem arte): o véu só entra no fundo sem arte. */
     private var arteAlvo = 0f
-    /** Peças desligadas pelo adb para medir (ListenDebug); vazio no uso normal. */
-    private val pecas: Set<String>
     private val pintarVeu: (android.graphics.Canvas, Float, Float) -> Unit = { c, w, h -> ColumnVeil.pintar(c, w, h, dpi(VEU_ESQUERDA)) }
     private val titulo: TextView
     private val rotulo: TextView
@@ -312,9 +310,6 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
         if (barra) montarBarra(ctx)
         if (fileiras) montarFileiras(ctx)
         setOnFocusChangeListener { _, _ -> posicionar(animar = false); anunciar() }
-        // Medição (#714): peças desligadas pelo adb (ListenDebug); sem arquivo, nada muda.
-        pecas = ListenDebug.desligadas(ctx)
-        if (pecas.isNotEmpty()) viewTreeObserver.addOnGlobalLayoutListener { ListenDebug.aplicar(this, pecas, arte, veu) }
     }
 
     /** O bloco de texto do jeito Barra: grupo (creme apagado), nome do item e a informação, presos acima da fileira. */
@@ -457,9 +452,9 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
         val pai = parent as? View
         val vidro = pai?.background as? br.paulo.tvlauncher.home.GlassDrawable
         val cabe = pai != null && left == 0 && top == 0 && width == pai.width && height == pai.height
-        val fundir = junto && arteAlvo == 0f && arte.alpha == 0f && vidro != null && cabe && "veu" !in pecas
+        val fundir = junto && arteAlvo == 0f && arte.alpha == 0f && vidro != null && cabe
         vidro?.sobre = if (fundir) pintarVeu else null
-        veu.visibility = if (fundir || "veu" in pecas) View.GONE else View.VISIBLE
+        veu.visibility = if (fundir) View.GONE else View.VISIBLE
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
