@@ -862,12 +862,14 @@ class OuvirServico : Service() {
      */
     private fun devolverVolume() {
         val antes = volumeAntesRuido; val posto = volumePostoRuido
-        volumeAntesRuido = -1; volumePostoRuido = -1
         if (antes < 0) return
         runCatching {
             val am = getSystemService(android.media.AudioManager::class.java) ?: return
             val atual = am.getStreamVolume(android.media.AudioManager.STREAM_MUSIC)
             val noite = br.paulo.tvlauncher.alarm.HoraDormirTv.tetoAgora(this) != null
+            // De noite e ninguém mexeu: guarda o par para devolver no próximo ruído de dia; senão, esquece.
+            if (noite && atual == posto) return
+            volumeAntesRuido = -1; volumePostoRuido = -1
             SleepNoise.volumeDeVolta(antes, posto, atual, noite)?.let { am.setStreamVolume(android.media.AudioManager.STREAM_MUSIC, it, 0) }
         }
     }
@@ -905,7 +907,7 @@ class OuvirServico : Service() {
     private fun soltarRuido() {
         // O timer do ruído é dele (sem o Runnable dormir): não passa para o podcast ou a rádio que vier depois.
         if (ruidoPlayer != null) { dormirAte = 0L; ui.removeCallbacks(tiqueRuido) }
-        if (ruidoPlayer != null) devolverVolume()
+        devolverVolume()   // também quando o ruído nem chegou a tocar (falha no comecar)
         ruidoPlayer?.soltar(); ruidoPlayer = null; pausaDoFoco = false
         focoRuido?.let { f -> runCatching { getSystemService(android.media.AudioManager::class.java)?.abandonAudioFocusRequest(f) } }
         focoRuido = null

@@ -83,7 +83,8 @@ class HomeDimmer(
     fun key(e: KeyEvent): Boolean {
         val volume = e.keyCode == KeyEvent.KEYCODE_VOLUME_UP || e.keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || e.keyCode == KeyEvent.KEYCODE_VOLUME_MUTE
         if (e.keyCode == engolir) { if (e.action == KeyEvent.ACTION_UP) engolir = -1; return true }
-        if (e.action == KeyEvent.ACTION_DOWN) { ultimaTecla = SystemClock.elapsedRealtime(); pedido = false }
+        // Volume não desfaz o descanso pedido (baixar o ruído no escuro é o uso normal); as outras teclas acordam.
+        if (e.action == KeyEvent.ACTION_DOWN) { if (!volume || !pedido) ultimaTecla = SystemClock.elapsedRealtime(); if (!volume) pedido = false }
         if (ativo && !volume && e.action == KeyEvent.ACTION_DOWN) { engolir = e.keyCode; acordar(animar = true); return true }
         return false
     }
@@ -101,6 +102,13 @@ class HomeDimmer(
         return ativo
     }
     private var pedido = false
+
+    /** HOME (vem pela acessibilidade, não passa por [key]): desfaz o descanso pedido e acorda a home. */
+    fun acordarPedido() {
+        pedido = false
+        ultimaTecla = SystemClock.elapsedRealtime()
+        acordar(animar = true)
+    }
 
     private fun parado(): Long {
         // Pedido: conta só desde o pedido (sem o som e sem as teclas da acessibilidade, que viram o próprio pedido).

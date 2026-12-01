@@ -146,7 +146,6 @@ object SleepNoise {
         return min(atual, limite)
     }
 
-    /** Minutos que faltam até [fimEm] (relógio do aparelho), arredondado para cima; 0 = sem timer ou já passou. */
     /**
      * O volume para devolver quando o ruído acaba: o de [antes], se o volume [atual] ainda é o que o ruído pôs ([posto]:
      * ninguém mexeu) e não é [noite] (de madrugada a TV não sobe sozinha; o volume baixo fica). null = não mexe.
@@ -154,6 +153,7 @@ object SleepNoise {
     fun volumeDeVolta(antes: Int, posto: Int, atual: Int, noite: Boolean): Int? =
         if (antes < 0 || noite || atual != posto || antes <= atual) null else antes
 
+    /** Minutos que faltam até [fimEm] (relógio do aparelho), arredondado para cima; 0 = sem timer ou já passou. */
     fun minutosRestantes(fimEm: Long, agora: Long): Int =
         if (fimEm <= 0 || fimEm <= agora) 0 else ((fimEm - agora + 59_999) / 60_000).toInt()
 }
