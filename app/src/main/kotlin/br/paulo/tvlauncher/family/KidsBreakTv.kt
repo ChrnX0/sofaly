@@ -64,10 +64,10 @@ object KidsBreakTv {
      * vai dizer quanto a TV ficou desligada. [pendente] null = mantém o que estava gravado.
      */
     private fun gravar(ctx: Context, e: KidsBreak.Estado, apagada: Boolean = !telaAcesa(ctx), pendente: Boolean? = null,
-                       usoPendente: Long? = null) {
+                       espera: KidsBreak.Espera? = null) {
         val texto = Extras.texto(ctx, KidsBreak.CHAVE_ESTADO)
         val esperando = pendente ?: KidsBreak.reinicioPendente(texto)
-        val usoEsperando = if (!esperando) 0L else usoPendente ?: KidsBreak.lerUsoPendente(texto)
+        val vistoNaEspera = if (!esperando) KidsBreak.Espera() else espera ?: KidsBreak.lerEspera(texto)
         val antes = KidsBreak.lerTique(texto).first
         val melhor = KidsBreak.lerMelhor(texto)
         val parede = when {
@@ -76,7 +76,7 @@ object KidsBreakTv {
             else -> 0L
         }
         Extras.definirTexto(ctx, KidsBreak.CHAVE_ESTADO,
-            KidsBreak.escrever(e, SystemClock.elapsedRealtime(), parede, apagada, esperando, contaBoot(ctx), melhor, usoEsperando))
+            KidsBreak.escrever(e, SystemClock.elapsedRealtime(), parede, apagada, esperando, contaBoot(ctx), melhor, vistoNaEspera))
     }
 
     /**
@@ -130,9 +130,13 @@ object KidsBreakTv {
     private fun conta(ctx: Context, pacote: String?, classe: String?): Boolean = KidsBreak.conta(pacote, classe,
         NOSSOS, br.paulo.tvlauncher.alarm.HoraDormir.ESSENCIAIS, HoraDormirTv.permitidos(ctx))
 
-    /** As nossas telas que ficam por cima sem mudar a frente; as Configurações só quando abrem como painel translúcido. */
+    /**
+     * As nossas telas que ficam por cima sem mudar a frente; as Configurações só quando abrem como painel translúcido
+     * (no Android 10 o SidePanel.janela não consegue torná-las opacas: setTranslucent só existe do 11 em diante).
+     */
     private fun sobrepostos(ctx: Context): Set<String> =
-        KidsBreak.sobrepostos(runCatching { br.paulo.tvlauncher.home.ScreenStyle.panel(ctx) }.getOrDefault(true))
+        KidsBreak.sobrepostos(android.os.Build.VERSION.SDK_INT < 30 ||
+            runCatching { br.paulo.tvlauncher.home.ScreenStyle.panel(ctx) }.getOrDefault(true))
 
     /** Uma janela de [pacote] ([classe] = a Activity) apareceu: arma o relógio e, na pausa, fecha o app que conta. */
     fun janela(servico: AccessibilityService, pacote: CharSequence?, classe: CharSequence? = null) {
@@ -266,7 +270,7 @@ object KidsBreakTv {
         // ainda (antes do NTP), espera: o reinício fica pendente e se resolve no 1º tique com a hora certa (#806).
         val (antes, pendente) = KidsBreak.aoReiniciar(lido, reiniciou, KidsBreak.reinicioPendente(texto),
             paredeAntes, System.currentTimeMillis() - agoraMs, horaAutomatica(app), relogioValido(app, KidsBreak.lerMelhor(texto)),
-            descansoMin(app), desdeBootMs = agoraMs, usoPendenteMs = KidsBreak.lerUsoPendente(texto))
+            descansoMin(app), desdeBootMs = agoraMs, espera = KidsBreak.lerEspera(texto))
         val acesa = telaAcesa(app)
         // O tempo desde o último tique gravado (elapsedRealtime: não volta e ignora o relógio da TV). Depois de um
         // sono profundo vem grande (a TV dormiu = descansou); depois de reiniciar a TV, o tempo desde o boot.
@@ -281,8 +285,9 @@ object KidsBreakTv {
         // noite desligada contar como descanso; revisão do 3º turno). O uso de agora fica guardado à parte e entra na
         // conta quando o reinício se resolver (revisão do #812). O descanso, esse, segue correndo.
         if (pendente && !KidsBreak.descansando(antes)) {
-            val usoPend = KidsBreak.somarUsoPendente(if (reiniciou) 0L else KidsBreak.lerUsoPendente(texto), passo, usando)
-            gravar(app, antes, apagada = !acesa, pendente = true, usoPendente = usoPend); return
+            val visto = KidsBreak.tiqueEspera(if (reiniciou) KidsBreak.Espera() else KidsBreak.lerEspera(texto),
+                passo, acesa, usando, descansoMin(app))
+            gravar(app, antes, apagada = !acesa, pendente = true, espera = visto); return
         }
         // O reinício encerrou o descanso (a TV ficou desligada mais que o que faltava): avisa que acabou.
         val liberouNoReinicio = KidsBreak.descansando(lido) && !KidsBreak.descansando(antes)

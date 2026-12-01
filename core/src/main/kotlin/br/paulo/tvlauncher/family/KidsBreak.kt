@@ -167,27 +167,51 @@ object KidsBreak {
      */
     fun aoReiniciar(e: Estado, reiniciouAgora: Boolean, pendente: Boolean, paredeAntes: Long, bootParede: Long,
                     automatica: Boolean, valido: Boolean, descansoMin: Int, desdeBootMs: Long = 0L,
-                    usoPendenteMs: Long = 0L): Pair<Estado, Boolean> = when {
+                    espera: Espera = Espera()): Pair<Estado, Boolean> = when {
         !reiniciouAgora && !pendente -> e to false
-        !automatica -> somarPendente(depoisDeReiniciar(e, 0L, descansoMin), usoPendenteMs) to false
-        reiniciouAgora && pendente -> somarPendente(depoisDeReiniciar(e, 0L, descansoMin), usoPendenteMs) to false
+        !automatica -> resolverEspera(e, 0L, espera, descansoMin) to false
+        reiniciouAgora && pendente -> resolverEspera(e, 0L, espera, descansoMin) to false
         !valido && desdeBootMs >= ESPERA_HORA_MAX_MS ->
-            somarPendente(depoisDeReiniciar(e, 0L, descansoMin), usoPendenteMs) to false
+            resolverEspera(e, 0L, espera, descansoMin) to false
         !valido -> e to true
-        else -> somarPendente(depoisDeReiniciar(e, desligadaMs(paredeAntes, bootParede), descansoMin), usoPendenteMs) to false
+        else -> resolverEspera(e, desligadaMs(paredeAntes, bootParede), espera, descansoMin) to false
     }
 
     /**
-     * O uso visto enquanto o reinício esperava a hora certa (revisão do #812): sem isto, reiniciar de novo a cada espera
-     * de 10 min apagava esses minutos e a pausa nunca chegava. Ele vem DEPOIS do tempo desligada: soma ao que sobrou da
-     * conta (zerada, se a TV descansou Y min desligada) e corta o "parado seguido".
+     * O que aconteceu enquanto o reinício esperava a hora certa (revisão do #812): sem isto, reiniciar de novo a cada
+     * espera de 10 min apagava o uso visto nela e a pausa nunca chegava. [usoMs] = uso desde o último descanso completo
+     * dentro da espera; [paradoMs] = tela apagada seguida no fim dela; [acendeu] = a tela acendeu em algum momento
+     * (corta o "parado seguido" de antes); [descansou] = houve Y min seguidos de tela apagada dentro da espera.
      */
-    fun somarPendente(e: Estado, usoPendenteMs: Long): Estado =
-        if (usoPendenteMs <= 0L || descansando(e)) e else e.copy(usoMs = e.usoMs + usoPendenteMs, paradoMs = 0L)
+    data class Espera(val usoMs: Long = 0L, val paradoMs: Long = 0L, val acendeu: Boolean = false, val descansou: Boolean = false)
 
-    /** Soma um passo ao uso pendente quando há uso de verdade (um sono profundo não conta, como no [tique]). */
-    fun somarUsoPendente(atual: Long, passoMs: Long, usando: Boolean): Long =
-        if (usando && passoMs in 1L..MAX_PASSO_MS) atual.coerceAtLeast(0L) + passoMs else atual.coerceAtLeast(0L)
+    /** Um tique durante a espera: as mesmas regras do [tique] (uso, tela apagada, sono profundo), sem avisos. */
+    fun tiqueEspera(w: Espera, passoMs: Long, acesa: Boolean, usando: Boolean, descansoMin: Int): Espera {
+        val passo = passoMs.coerceAtLeast(0L)
+        val descansoMax = descansoMin.coerceAtLeast(1) * 60_000L
+        if (passo > MAX_PASSO_MS || !acesa) {
+            val parado = w.paradoMs + passo
+            return if (parado >= descansoMax) Espera(paradoMs = parado, acendeu = w.acendeu, descansou = true)
+            else w.copy(paradoMs = parado)
+        }
+        return w.copy(usoMs = if (usando) w.usoMs + passo else w.usoMs, paradoMs = 0L, acendeu = true)
+    }
+
+    /**
+     * Resolve o reinício: primeiro o tempo desligada ([depoisDeReiniciar]), depois o que a espera viu, na ordem em que
+     * aconteceu. Um descanso completo dentro da espera zera tudo antes dele; a tela acesa corta o parado seguido.
+     */
+    fun resolverEspera(e: Estado, desligadaMs: Long, w: Espera, descansoMin: Int): Estado {
+        val r = depoisDeReiniciar(e, desligadaMs, descansoMin)
+        if (descansando(r)) return r
+        val base = if (w.descansou) INICIO else r
+        if (!w.acendeu && !w.descansou) {
+            // A tela não acendeu na espera: o apagado dela continua o de antes.
+            val parado = base.paradoMs + w.paradoMs
+            return if (parado >= descansoMin.coerceAtLeast(1) * 60_000L) INICIO else base.copy(paradoMs = parado)
+        }
+        return base.copy(usoMs = base.usoMs + w.usoMs, paradoMs = w.paradoMs)
+    }
 
     /** Uma TV desligada por mais que isto é um relógio errado, não um desligamento (não conta como descanso). */
     const val MAX_DESLIGADA_MS = 30L * 24 * 3_600_000L
@@ -368,14 +392,18 @@ object KidsBreak {
      * (5 ou 7 campos) ainda é lido. [pendente] = um reinício espera a hora certa ([aoReiniciar]).
      */
     fun escrever(e: Estado, marca: Long, parede: Long = 0L, apagada: Boolean = false, pendente: Boolean = false,
-                 boot: Int = 0, melhor: Long = 0L, usoPendente: Long = 0L): String =
+                 boot: Int = 0, melhor: Long = 0L, espera: Espera = Espera()): String =
         "${e.fase.name};${e.usoMs};${e.paradoMs};${e.descansoMs};$marca;$parede;${if (apagada) 1 else 0}" +
-            (if (pendente || boot > 0 || melhor > 0L || usoPendente > 0L) ";${if (pendente) 1 else 0};$boot;${maxOf(melhor, parede)}" else "") +
-            if (pendente && usoPendente > 0L) ";$usoPendente" else ""
+            (if (pendente || boot > 0 || melhor > 0L) ";${if (pendente) 1 else 0};$boot;${maxOf(melhor, parede)}" else "") +
+            if (pendente && espera != Espera()) ";${espera.usoMs},${espera.paradoMs},${if (espera.acendeu) 1 else 0},${if (espera.descansou) 1 else 0}" else ""
 
-    /** O uso visto durante a espera da hora certa (campo 11, só com o reinício pendente; [somarPendente]). */
-    fun lerUsoPendente(texto: String?): Long =
-        if (!reinicioPendente(texto)) 0L else (texto.orEmpty().split(';').getOrNull(10)?.toLongOrNull() ?: 0L).coerceAtLeast(0L)
+    /** O que a espera da hora certa já viu (campo 11, só com o reinício pendente; [resolverEspera]). */
+    fun lerEspera(texto: String?): Espera {
+        if (!reinicioPendente(texto)) return Espera()
+        val c = texto.orEmpty().split(';').getOrNull(10)?.split(',') ?: return Espera()
+        fun n(i: Int) = (c.getOrNull(i)?.toLongOrNull() ?: 0L).coerceAtLeast(0L)
+        return Espera(n(0), n(1), c.getOrNull(2) == "1", c.getOrNull(3) == "1")
+    }
 
     /**
      * A maior hora certa já gravada (campo 10, nunca zerado; ou a [parede] de um texto antigo): o piso do

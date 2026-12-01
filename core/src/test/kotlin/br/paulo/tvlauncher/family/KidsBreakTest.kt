@@ -456,45 +456,74 @@ class KidsBreakTest {
 
     // ---- Revisão do #812 ----
 
+    private val m = 60_000L
+    private fun vendo(min: Int, w: KidsBreak.Espera = KidsBreak.Espera()) =
+        (1..min).fold(w) { a, _ -> KidsBreak.tiqueEspera(a, m, acesa = true, usando = true, descansoMin = 5) }
+    private fun apagada(min: Int, w: KidsBreak.Espera) =
+        (1..min).fold(w) { a, _ -> KidsBreak.tiqueEspera(a, m, acesa = false, usando = false, descansoMin = 5) }
+
     @Test fun usoDaEsperaNaoSomeAoEsgotarAEspera() {
-        val m = 60_000L
         val x28 = KidsBreak.Estado(usoMs = 28 * m)
         // Espera de 10 min esgotada sem hora certa: decide com 0 e soma os 9 min vistos durante a espera.
-        val (e, p) = KidsBreak.aoReiniciar(x28, false, true, 0L, 0L, automatica = true, valido = false, descansoMin = 10,
-            desdeBootMs = KidsBreak.ESPERA_HORA_MAX_MS, usoPendenteMs = 9 * m)
+        val (e, p) = KidsBreak.aoReiniciar(x28, false, true, 0L, 0L, automatica = true, valido = false, descansoMin = 5,
+            desdeBootMs = KidsBreak.ESPERA_HORA_MAX_MS, espera = vendo(9))
         assertFalse(p)
         assertEquals(37 * m, e.usoMs)
         // Reiniciou de novo no meio da espera: também soma.
-        val (e2, _) = KidsBreak.aoReiniciar(x28, true, true, 0L, 0L, true, false, 10, usoPendenteMs = 5 * m)
+        val (e2, _) = KidsBreak.aoReiniciar(x28, true, true, 0L, 0L, true, false, 5, espera = vendo(5))
         assertEquals(33 * m, e2.usoMs)
     }
 
     @Test fun usoDaEsperaFicaSozinhoQuandoATvDescansouDesligada() {
-        val m = 60_000L
         val x28 = KidsBreak.Estado(usoMs = 28 * m)
         val antes = 1_800_000_000_000L
-        // Desligada 2 h (>= Y = 10): a conta zera e fica só o uso visto na espera.
-        val (e, p) = KidsBreak.aoReiniciar(x28, false, true, antes, antes + 120 * m, true, true, 10, usoPendenteMs = 4 * m)
+        // Desligada 2 h (>= Y): a conta zera e fica só o uso visto na espera.
+        val (e, p) = KidsBreak.aoReiniciar(x28, false, true, antes, antes + 120 * m, true, true, 5, espera = vendo(4))
         assertFalse(p)
         assertEquals(4 * m, e.usoMs)
         assertEquals(0L, e.paradoMs)
         // Desligada 3 min (< Y): soma, e o "parado seguido" é cortado pelo uso.
-        val (e3, _) = KidsBreak.aoReiniciar(x28, false, true, antes, antes + 3 * m, true, true, 10, usoPendenteMs = 4 * m)
+        val (e3, _) = KidsBreak.aoReiniciar(x28, false, true, antes, antes + 3 * m, true, true, 5, espera = vendo(4))
         assertEquals(32 * m, e3.usoMs)
         assertEquals(0L, e3.paradoMs)
     }
 
+    @Test fun descansoDentroDaEsperaZeraTudo() {
+        // O caso da revisão: 20 guardados, 8 vistos na espera, tela apagada 6 min (Y = 5) ainda dentro da espera.
+        val w = apagada(6, vendo(8))
+        assertTrue(w.descansou)
+        assertEquals(0L, w.usoMs)
+        val e = KidsBreak.resolverEspera(KidsBreak.Estado(usoMs = 20 * m), 0L, w, 5)
+        assertEquals(0L, e.usoMs)
+        // Apagada 2 min no fim da espera: o apagado segue contando depois (não vira 0 na resolução).
+        val w2 = apagada(2, vendo(8))
+        val e2 = KidsBreak.resolverEspera(KidsBreak.Estado(usoMs = 20 * m), 0L, w2, 5)
+        assertEquals(28 * m, e2.usoMs)
+        assertEquals(2 * m, e2.paradoMs)
+        // E mais 3 min apagada depois da resolução completam o descanso.
+        assertEquals(KidsBreak.INICIO, KidsBreak.tique(e2, 3 * m, acesa = false, usando = false, usoMin = 30, descansoMin = 5).estado)
+    }
+
+    @Test fun esperaToda_ApagadaContinuaOParadoDeAntes() {
+        // A TV voltou com a tela apagada e ficou assim: o parado de antes do reinício e o da espera se somam.
+        val antes = KidsBreak.Estado(usoMs = 20 * m, paradoMs = 2 * m)
+        val e = KidsBreak.resolverEspera(antes, 0L, apagada(2, KidsBreak.Espera()), 5)
+        assertEquals(4 * m, e.paradoMs)
+        assertEquals(20 * m, e.usoMs)
+        assertEquals(KidsBreak.INICIO, KidsBreak.resolverEspera(antes, 0L, apagada(3, KidsBreak.Espera()), 5))
+        // Acesa sem uso (na HOME) corta o parado, como no tique.
+        val naHome = KidsBreak.tiqueEspera(KidsBreak.Espera(), m, acesa = true, usando = false, descansoMin = 5)
+        assertEquals(0L, KidsBreak.resolverEspera(antes, 0L, naHome, 5).paradoMs)
+    }
+
     @Test fun reiniciarACadaEsperaNaoPulaAPausa() {
-        val m = 60_000L
         var e = KidsBreak.Estado(usoMs = 28 * m)
         // A criança reinicia logo que cada espera de 10 min acaba, vendo o tempo todo, sem hora certa (Wi-Fi desligado).
         repeat(3) {
-            var pend = 0L
             var r = KidsBreak.aoReiniciar(e, true, false, 0L, 0L, true, false, 10, desdeBootMs = m)
             assertTrue(r.second)
-            for (min in 1..9) pend = KidsBreak.somarUsoPendente(pend, m, usando = true)
             r = KidsBreak.aoReiniciar(r.first, false, true, 0L, 0L, true, false, 10,
-                desdeBootMs = KidsBreak.ESPERA_HORA_MAX_MS, usoPendenteMs = pend)
+                desdeBootMs = KidsBreak.ESPERA_HORA_MAX_MS, espera = vendo(9))
             assertFalse(r.second)
             e = r.first
         }
@@ -503,25 +532,30 @@ class KidsBreakTest {
         assertEquals(Evento.DESCANSAR, KidsBreak.tique(e, m, acesa = true, usando = true, usoMin = 30, descansoMin = 10).evento)
     }
 
-    @Test fun somarUsoPendenteSoContaUsoDeVerdade() {
-        assertEquals(60_000L, KidsBreak.somarUsoPendente(0L, 60_000L, usando = true))
-        assertEquals(0L, KidsBreak.somarUsoPendente(0L, 60_000L, usando = false))
-        assertEquals(5L, KidsBreak.somarUsoPendente(5L, KidsBreak.MAX_PASSO_MS + 1, usando = true))   // sono profundo
-        assertEquals(0L, KidsBreak.somarUsoPendente(0L, -1L, usando = true))
+    @Test fun esperaSoContaUsoDeVerdade() {
+        val w = KidsBreak.Espera()
+        assertEquals(m, KidsBreak.tiqueEspera(w, m, true, true, 5).usoMs)
+        assertEquals(0L, KidsBreak.tiqueEspera(w, m, true, false, 5).usoMs)
+        // Sono profundo conta como apagada, não como uso.
+        val dormiu = KidsBreak.tiqueEspera(w, KidsBreak.MAX_PASSO_MS + 1, true, true, 5)
+        assertEquals(0L, dormiu.usoMs)
+        assertEquals(0L, KidsBreak.tiqueEspera(w, -1L, true, true, 5).usoMs)
     }
 
-    @Test fun usoPendenteGravaELe() {
+    @Test fun esperaGravaELe() {
         val e = KidsBreak.Estado(usoMs = 5L)
-        val t = KidsBreak.escrever(e, 123L, 456L, pendente = true, boot = 3, melhor = 456L, usoPendente = 777L)
-        assertEquals(777L, KidsBreak.lerUsoPendente(t))
+        val w = KidsBreak.Espera(777L, 30L, acendeu = true, descansou = true)
+        val t = KidsBreak.escrever(e, 123L, 456L, pendente = true, boot = 3, melhor = 456L, espera = w)
+        assertEquals(w, KidsBreak.lerEspera(t))
         assertTrue(KidsBreak.reinicioPendente(t))
         assertEquals(3, KidsBreak.lerBoot(t))
+        assertEquals(456L, KidsBreak.lerMelhor(t))
         assertEquals(e to 123L, KidsBreak.ler(t))
         // Sem reinício pendente o campo não é escrito nem lido.
-        assertEquals(0L, KidsBreak.lerUsoPendente(KidsBreak.escrever(e, 123L, 456L, boot = 3, usoPendente = 777L)))
-        assertEquals(0L, KidsBreak.lerUsoPendente(KidsBreak.escrever(e, 123L, 456L, pendente = true, boot = 3)))
-        assertEquals(0L, KidsBreak.lerUsoPendente("USANDO;5;0;0;123;456;0;1;3;456"))   // texto do #812
-        assertEquals(0L, KidsBreak.lerUsoPendente(null))
+        assertEquals(KidsBreak.Espera(), KidsBreak.lerEspera(KidsBreak.escrever(e, 123L, 456L, boot = 3, espera = w)))
+        assertEquals(KidsBreak.Espera(), KidsBreak.lerEspera(KidsBreak.escrever(e, 123L, 456L, pendente = true, boot = 3)))
+        assertEquals(KidsBreak.Espera(), KidsBreak.lerEspera("USANDO;5;0;0;123;456;0;1;3;456"))   // texto do #812
+        assertEquals(KidsBreak.Espera(), KidsBreak.lerEspera(null))
     }
 
     @Test fun configuracoesOpacasMudamAFrente() {
