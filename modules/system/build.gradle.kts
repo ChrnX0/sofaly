@@ -44,3 +44,8 @@ dependencies {
     api("commons-net:commons-net:3.13.0")
     api("com.github.mwiede:jsch:2.28.8")
 }
+
+// Relay do api.sofaly.tv (26/11/2026): a parte pura (criptografia, envelopes, WebSocket) mora em relay-core/ e é compilada
+// aqui (refatoração G, 01/12/2026: o relay da TV mora no :system; o :app a enxerga por este módulo) e no app do celular,
+// para os dois lados nunca divergirem. Usa o bcprov declarado acima, na mesma versão do :app.
+android.sourceSets["main"].java.srcDir(rootProject.file("relay-core/src/main/kotlin"))

@@ -29,11 +29,13 @@ object TvScreens {
     const val SIMPLE_MODE = "ModoSimplesActivity"
     const val ALARM_RINGING = "AlarmeTocandoActivity"
     const val ALARMS = "AlarmesActivity"
+    /** As casas pareadas (Sessão junto, ajudar de longe): o RelayCasas abre quando chega um pedido de parear. */
+    const val HOUSES = "CasasActivity"
 
     /** Todas as telas acima (para o teste). */
     val ALL = listOf(
         MAIN, CONFIG, PLAYER, GUEST_WELCOME, APP_QUEUE, PHONE_CAMERA, WAKE_ROUTINE, CONFIRM_ROUTER, WELCOME, MEET_PRO,
-        WIDGET_LAYOUT, GAMES, NIGHTLY_BACKUP, ABOUT, BROWSER, SAFE_HOME, SIMPLE_MODE, ALARM_RINGING, ALARMS,
+        WIDGET_LAYOUT, GAMES, NIGHTLY_BACKUP, ABOUT, BROWSER, SAFE_HOME, SIMPLE_MODE, ALARM_RINGING, ALARMS, HOUSES,
     )
 
     /** Receptores do manifesto, pelo mesmo nome de classe (o teste confere que cada um existe e está declarado). */
