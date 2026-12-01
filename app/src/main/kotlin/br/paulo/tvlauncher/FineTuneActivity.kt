@@ -107,24 +107,7 @@ class FineTuneActivity : Activity() {
             nomeRitmo(r[Math.floorMod(br.paulo.tvlauncher.home.CrossRhythm.ler(this).ordinal + passo, r.size)]
                 .also { br.paulo.tvlauncher.settings.Extras.definirNumero(this, br.paulo.tvlauncher.home.CrossRhythm.KEY, it.ordinal) })
         },
-    ) + (if (br.paulo.tvlauncher.home.BottomBar.strip(this)) emptyList() else listOf(
-        // Esconder o que não vale (Paulo, 25/11/2026, onda A da simplificação): na barra única a cruz some (HomeCruz
-        // deixa a cruz GONE) e o nome do mundo tem linha própria (mundoNaIlha); estas duas linhas não mudariam nada.
-        // Nome do mundo (22/11/2026, Paulo): junto da hora, na pílula do topo, ou na coluna como era.
-        Ajuste(R.string.wl_titulo, { nomeLugarMundo(br.paulo.tvlauncher.home.WorldLabel.place(this)) }) { passo ->
-            val m = br.paulo.tvlauncher.home.WorldLabel.Place.entries
-            nomeLugarMundo(m[Math.floorMod(br.paulo.tvlauncher.home.WorldLabel.place(this).ordinal + passo, m.size)]
-                .also { br.paulo.tvlauncher.settings.Extras.definirNumero(this, br.paulo.tvlauncher.home.WorldLabel.KEY, it.ordinal) })
-        },
-        // Nome das categorias na cruz (Paulo, 22/11/2026): com nome ou só o ícone, em todas de uma vez. Cada categoria
-        // também troca sozinha no menu dela (segurar OK); aqui mostra "Só o ícone" só quando todas estão assim.
-        Ajuste(R.string.wo_nomes_titulo, { nomeDasCategorias() }) { _ ->
-            val todasSo = soIconeEmTodas()
-            for (c in br.paulo.tvlauncher.home.CruzLogica.Categoria.entries)
-                br.paulo.tvlauncher.home.WorldOptions.update(this, c) { it.copy(iconOnly = !todasSo) }
-            nomeDasCategorias()
-        },
-    )) + (if (br.paulo.tvlauncher.home.BottomBar.strip(this)) ajustesFaixa() else emptyList()) + listOf(
+    ) + ajustesFaixa() + listOf(
         // Continuar no topo de cada categoria (Paulo, 22/11/2026): desligado de fábrica (ContinueOption).
         Ajuste(R.string.co_titulo, { getString(if (br.paulo.tvlauncher.home.ContinueOption.on(this)) R.string.co_mostrar else R.string.co_esconder) }) { _ ->
             val on = !br.paulo.tvlauncher.home.ContinueOption.on(this)
@@ -237,9 +220,6 @@ class FineTuneActivity : Activity() {
         )
     }
 
-    private fun soIconeEmTodas() = br.paulo.tvlauncher.home.CruzLogica.Categoria.entries
-        .all { br.paulo.tvlauncher.home.WorldOptions.of(this, it).iconOnly }
-    private fun nomeDasCategorias() = getString(if (soIconeEmTodas()) R.string.wo_so_icone_curto else R.string.wo_com_nome_curto)
 
     /** Nome da câmera escolhida (o id do HA, sem o "camera."), ou "Nenhuma". */
     private val nomeCamera: String get() = BackgroundStyle.camera(this).removePrefix("camera.").ifEmpty { getString(R.string.bg_nenhuma) }
@@ -296,10 +276,6 @@ class FineTuneActivity : Activity() {
         br.paulo.tvlauncher.home.AppChannels.Mode.SHOWCASE -> R.string.ac_vitrine
     })
 
-    private fun nomeLugarMundo(k: br.paulo.tvlauncher.home.WorldLabel.Place) = getString(when (k) {
-        br.paulo.tvlauncher.home.WorldLabel.Place.COLUMN -> R.string.ac_coluna
-        br.paulo.tvlauncher.home.WorldLabel.Place.PILL -> R.string.wl_pilula
-    })
 
     private fun nomeFormaTodos(k: br.paulo.tvlauncher.home.AllAppsLayout.Mode) = getString(when (k) {
         br.paulo.tvlauncher.home.AllAppsLayout.Mode.SHELVES -> R.string.aa_layout_shelves
