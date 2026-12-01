@@ -434,6 +434,8 @@ details summary { cursor: pointer; color: var(--texto-fraco); margin-top: 12px; 
 .numero strong { font-size: 20px; font-weight: 700; letter-spacing: -.01em; overflow-wrap: anywhere; }
 .numero span { color: var(--texto-fraco); font-size: 15px; }
 .numero.ruim strong { color: var(--perigo); }
+/* Número com rótulo longo (tendência do disco) ocupa duas colunas: antes quebrava em 5 linhas e ficava mais alto que os vizinhos (varredura 01/12/2026) */
+.numero.largo { grid-column: span 2; }
 
 /* "Mais" (celular) */
 .titulo-grupo { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--texto-fraco); margin: 24px 4px 12px; }
