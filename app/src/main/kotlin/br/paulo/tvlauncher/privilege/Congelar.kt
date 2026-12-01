@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.TvShell
 import android.content.Context
 import android.content.pm.PackageManager
 import android.util.Log
@@ -55,7 +56,7 @@ object Congelar {
         if (congelado(ctx, pacote) == congelar) return true   // já está como pedido
         // Dono de rede Wi-Fi salva: o Android apagaria a rede ao desativar o app, e a TV sairia da internet (WifiOwners).
         if (congelar && !WifiOwners.liberado(ctx, pacote)) return false
-        val saida = GuardiaoShizuku.comando(ctx, cmd)
+        val saida = TvShell.run(ctx, cmd)
         val ok = congelado(ctx, pacote) == congelar
         Log.i(TAG, "$cmd => ok=$ok saída=${saida?.trim()?.take(200)}")
         return ok

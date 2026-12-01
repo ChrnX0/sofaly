@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.TvAccessibility
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Context
@@ -15,7 +16,6 @@ import android.provider.Settings
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
-import br.paulo.tvlauncher.AutorizaShizukuService
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.PlayPolicy
@@ -66,7 +66,7 @@ object AutoPairing {
         shellExpected = SaudeAcesso.shellEsperado(ctx),
         shellDownForMs = shellDownForMs,
         screensaverOpen = ProtetorTela.aberto(),
-        accessibilityOn = AutorizaShizukuService.instancia != null,
+        accessibilityOn = TvAccessibility.service != null,
         wifiOn = wifiOn(ctx),
         attempts = attempts(ctx),
         now = System.currentTimeMillis(),
@@ -147,7 +147,7 @@ object AutoPairing {
     private fun tick(a: Attempt) {
         if (!running || a.pairing) return
         if (System.currentTimeMillis() - a.startedAt > AutoPairingRules.ATTEMPT_MS) { finish(a, false, "prazo"); return }
-        val svc = AutorizaShizukuService.instancia ?: run { finish(a, false, "sem acessibilidade"); return }
+        val svc = TvAccessibility.service ?: run { finish(a, false, "sem acessibilidade"); return }
         val roots = roots(svc)
         val texts = roots.flatMap { texts(it) }
         a.lastTexts = texts
@@ -171,7 +171,7 @@ object AutoPairing {
 
     /** Android 13+: anda pelo foco com as teclas globais do serviço de acessibilidade (o jeito do Google TV). */
     @androidx.annotation.RequiresApi(33)
-    private fun byFocus(a: Attempt, svc: AutorizaShizukuService, texts: List<String>) {
+    private fun byFocus(a: Attempt, svc: AccessibilityService, texts: List<String>) {
         val focus = runCatching { svc.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)?.also { it.refresh() } }.getOrNull()
             ?.takeIf { it.packageName?.toString() != svc.packageName }?.let { texts(it) }.orEmpty()
         val m = AutoPairingRules.move(focus, texts, a.openedWireless, a.pairLabels, a.wirelessLabels)
@@ -216,7 +216,7 @@ object AutoPairing {
         watchScreen(false)
         a.listener?.let { l -> runCatching { (a.app.getSystemService(Context.NSD_SERVICE) as NsdManager).stopServiceDiscovery(l) } }
         // Volta para a HOME (a caixinha do código fecha sozinha ao parear; sem parear, sai das Configurações do mesmo jeito).
-        AutorizaShizukuService.instancia?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME)
+        TvAccessibility.service?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME)
         log(a.app, (if (ok) "consertado: " else "não consertou: ") + why)
         // Onde se perdeu: o caminho (passos repetidos juntados) e o que a tela mostrava, sem números (sem IP/porta/código).
         if (!ok) {
@@ -241,7 +241,7 @@ object AutoPairing {
         AccessibilityEvent.TYPE_VIEW_SCROLLED or AccessibilityEvent.TYPE_VIEW_SELECTED or AccessibilityEvent.TYPE_WINDOWS_CHANGED
 
     private fun watchScreen(on: Boolean) {
-        val s = AutorizaShizukuService.instancia ?: return
+        val s = TvAccessibility.service ?: return
         runCatching {
             val info: AccessibilityServiceInfo = s.serviceInfo ?: return
             val tipos = if (on) info.eventTypes or SCREEN_EVENTS
@@ -251,7 +251,7 @@ object AutoPairing {
         }.onFailure { Log.w(TAG, "eventos da tela: ${it.javaClass.simpleName}") }
     }
 
-    private fun roots(svc: AutorizaShizukuService): List<AccessibilityNodeInfo> =
+    private fun roots(svc: AccessibilityService): List<AccessibilityNodeInfo> =
         (runCatching { svc.windows.mapNotNull { it.root } }.getOrNull() ?: emptyList())
             .ifEmpty { listOfNotNull(runCatching { svc.rootInActiveWindow }.getOrNull()) }
             .filter { it.packageName?.toString() != svc.packageName }

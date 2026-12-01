@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.TvOwner
 import android.content.Context
 import android.os.Build
 import android.util.Log
@@ -30,7 +31,7 @@ object DebloatPosOta {
         if (!sistemaMudou(anterior, atual) || !Extras.ligado(ctx, Extras.Chave.DEBLOAT_POS_OTA)) return 0
         var n = 0
         for (p in Debloat.ocultosPorAqui(ctx)) {
-            if (!PrivilegioDO.estaOculto(ctx, p) && Debloat.definir(ctx, p, true)) n++
+            if (!TvOwner.isHidden(ctx, p) && Debloat.definir(ctx, p, true)) n++
         }
         Log.i(TAG, "sistema atualizado ($anterior -> $atual): $n app(s) ocultado(s) de novo")
         return n

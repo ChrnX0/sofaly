@@ -1,11 +1,12 @@
 package br.paulo.tvlauncher.observer
 
+import android.accessibilityservice.AccessibilityService
+import br.paulo.tvlauncher.TvAccessibility
 import android.content.Context
 import android.content.Intent
 import android.graphics.Rect
 import android.util.Log
 import android.view.accessibility.AccessibilityNodeInfo
-import br.paulo.tvlauncher.AutorizaShizukuService
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.ProtetorTela
 import br.paulo.tvlauncher.alarm.NaoPerturbe
@@ -63,7 +64,7 @@ object SofyScreenCheckTv {
     /** Chamado pela batida da Sofy. Devolve true se começou uma rodada agora. */
     fun talvez(ctx: Context): Boolean {
         val app = ctx.applicationContext
-        val s = AutorizaShizukuService.instancia ?: return false
+        val s = TvAccessibility.service ?: return false
         if (!paradaDeVerdade(app)) return false
         val cal = Calendar.getInstance()
         if (!NaoPerturbe.madrugada(cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE))) return false
@@ -85,7 +86,7 @@ object SofyScreenCheckTv {
      */
     fun agora(ctx: Context, nomes: List<String>, capture: Boolean = false): String {
         val app = ctx.applicationContext
-        val s = AutorizaShizukuService.instancia ?: return "sem acessibilidade"
+        val s = TvAccessibility.service ?: return "sem acessibilidade"
         if (!paradaDeVerdade(app)) return "a TV está em uso: só com a tela apagada ou o protetor"
         val lista = TELAS.filter { nomes.isEmpty() || it.first in nomes }
         if (lista.isEmpty()) return "telas: " + TELAS.joinToString(",") { it.first }
@@ -104,12 +105,12 @@ object SofyScreenCheckTv {
     /** Há uma conferência de telas rodando agora (CompilarAot não reinicia o processo no meio dela). */
     fun ocupado() = emRodada.get()
 
-    private fun rodada(app: Context, s: AutorizaShizukuService, lista: List<Pair<String, Class<*>>>, capture: Boolean = false) {
+    private fun rodada(app: Context, s: AccessibilityService, lista: List<Pair<String, Class<*>>>, capture: Boolean = false) {
         if (!emRodada.compareAndSet(false, true)) { Log.w(TAG, "outra conferência já está rodando: pulei"); return }
         try { rodada0(app, s, lista, capture) } finally { emRodada.set(false) }
     }
 
-    private fun rodada0(app: Context, s: AutorizaShizukuService, lista: List<Pair<String, Class<*>>>, capture: Boolean) {
+    private fun rodada0(app: Context, s: AccessibilityService, lista: List<Pair<String, Class<*>>>, capture: Boolean) {
         val pm = app.getSystemService(android.os.PowerManager::class.java)
         val acendi = pm?.isInteractive == false
         val inicio = android.os.SystemClock.elapsedRealtime()
@@ -159,7 +160,7 @@ object SofyScreenCheckTv {
     private val principal = android.os.Handler(android.os.Looper.getMainLooper())
 
     /** Põe o véu preto e espera ele estar na tela (até 2 s). null = não deu (segue sem véu). */
-    private fun cobrir(s: AutorizaShizukuService): android.view.View? {
+    private fun cobrir(s: AccessibilityService): android.view.View? {
         val pronto = java.util.concurrent.CountDownLatch(1)
         var v: android.view.View? = null
         principal.post {
@@ -221,7 +222,7 @@ object SofyScreenCheckTv {
      * demorava a abrir a leitura pegava a barra da HOME (relógio, clima e "Assistir, TV…" lidos como texto encavalado).
      * Lê duas vezes e só fica o defeito que aparece nas duas: tela ainda carregando não é defeito.
      */
-    private fun ler(app: Context, s: AutorizaShizukuService, nome: String, classe: Class<*>,
+    private fun ler(app: Context, s: AccessibilityService, nome: String, classe: Class<*>,
                     motivos: MutableList<String>): SofyScreenCheck.Tela? {
         // Espera a tela pedida ficar NA FRENTE antes de contar o tempo de carregar (27/11/2026: a 1ª rodada real leu 2
         // e a 2ª 3 de 10, porque o HOME do Google, que tem prioridade, vinha por cima e a nossa HOME voltava atrás dele).
@@ -242,7 +243,7 @@ object SofyScreenCheckTv {
         return segunda.copy(confirmados = ficam)
     }
 
-    private fun lerAgora(app: Context, s: AutorizaShizukuService, nome: String, classe: Class<*>,
+    private fun lerAgora(app: Context, s: AccessibilityService, nome: String, classe: Class<*>,
                          motivos: MutableList<String>): SofyScreenCheck.Tela? {
         // O protetor por cima (abriu no meio da rodada): a árvore seria a dele, não a da tela. Não é defeito da tela.
         if (ProtetorTela.aberto()) {
@@ -266,7 +267,7 @@ object SofyScreenCheckTv {
      * a tela com o véu por cima ela vinha nula ("janela nenhuma") mesmo com a nossa tela na frente; a lista de janelas
      * (flagRetrieveInteractiveWindows) tem a janela do app. Fica a ativa se ela já for nossa.
      */
-    private fun raizDoApp(s: AutorizaShizukuService, pacote: String): AccessibilityNodeInfo? {
+    private fun raizDoApp(s: AccessibilityService, pacote: String): AccessibilityNodeInfo? {
         runCatching { s.rootInActiveWindow }.getOrNull()?.let { if (it.packageName?.toString() == pacote) return it }
         val janelas = runCatching { s.windows }.getOrNull() ?: return null
         val app = janelas.firstOrNull { it.type == android.view.accessibility.AccessibilityWindowInfo.TYPE_APPLICATION } ?: return null
@@ -342,11 +343,11 @@ object SofyScreenCheckTv {
      * HOME do Google (prioridade 2) e a nossa só voltava segundos depois, por cima da próxima tela aberta. HOME do
      * sistema só se o VOLTAR não bastou.
      */
-    private fun voltar(s: AutorizaShizukuService) {
+    private fun voltar(s: AccessibilityService) {
         val home = br.paulo.tvlauncher.MainActivity::class.java.name
-        runCatching { s.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK) }
+        runCatching { s.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK) }
         if (esperarFrente(VOLTAR_MS) { it == home }) return
-        runCatching { s.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_HOME) }
+        runCatching { s.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME) }
         esperarFrente(FRENTE_MS) { it == home }
     }
 

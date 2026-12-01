@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.home
 
+import android.accessibilityservice.AccessibilityService
+import br.paulo.tvlauncher.TvAccessibility
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -8,7 +10,6 @@ import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
 import android.view.accessibility.AccessibilityNodeInfo
-import br.paulo.tvlauncher.AutorizaShizukuService
 import br.paulo.tvlauncher.AvisoTv
 import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.PainelRapidoActivity
@@ -69,8 +70,8 @@ object Home {
      */
     fun abrirPainelGoogle(ctx: Context) {
         googleLiberadoAte = SystemClock.elapsedRealtime() + 5_000
-        val servico = AutorizaShizukuService.instancia
-        if (servico != null && servico.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_NOTIFICATIONS)) return
+        val servico = TvAccessibility.service
+        if (servico != null && servico.performGlobalAction(AccessibilityService.GLOBAL_ACTION_NOTIFICATIONS)) return
         try {
             ctx.startActivity(Intent("android.app.action.TOGGLE_NOTIFICATION_HANDLER_PANEL").setPackage(LAUNCHERX)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -91,7 +92,7 @@ object Home {
     /** Procura o tile "Google Home" no painel do Google e toca nele; tenta de novo enquanto o painel monta (até ~2,7 s). */
     private fun tocarTileCasa(tentativa: Int) {
         if (SystemClock.elapsedRealtime() > tocarCasaAte) return
-        val servico = AutorizaShizukuService.instancia ?: return
+        val servico = TvAccessibility.service ?: return
         val raiz = try { servico.rootInActiveWindow } catch (_: Exception) { null }
         var no: AccessibilityNodeInfo? = raiz?.findAccessibilityNodeInfosByText("Google Home")?.firstOrNull()
         while (no != null && !no.isClickable) no = no.parent   // o texto fica dentro do tile; quem recebe o clique é ele
@@ -182,7 +183,7 @@ object Home {
         if (agora - ultimoDesvioPainel < 1500) return   // trava contra laço
         ultimoDesvioPainel = agora
         Log.i(TAG, "o painel do Google apareceu: trocando pelo nosso")
-        AutorizaShizukuService.instancia?.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK)
+        TvAccessibility.service?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
         PainelRapidoActivity.abrir(ctx)
     }
 }

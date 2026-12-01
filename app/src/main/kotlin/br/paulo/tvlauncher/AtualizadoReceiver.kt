@@ -34,7 +34,7 @@ class AtualizadoReceiver : BroadcastReceiver() {
     }
 
     private fun conferir(ctx: Context, tentativa: Int, pronto: () -> Unit) {
-        val servico = AutorizaShizukuService.instancia
+        val servico = TvAccessibility.service
         val naFrente = servico?.let { s -> try { s.rootInActiveWindow?.packageName?.toString() } catch (_: Exception) { null } }
         when (HomeDesvio.depoisDeAtualizar(servico != null, naFrente, tentativa)) {
             HomeDesvio.AposAtualizar.TROCAR -> {
