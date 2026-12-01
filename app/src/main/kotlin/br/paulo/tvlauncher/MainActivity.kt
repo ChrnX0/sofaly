@@ -81,6 +81,7 @@ import br.paulo.tvlauncher.home.vitrineDoItem
 import br.paulo.tvlauncher.home.atualizarCruz
 import br.paulo.tvlauncher.home.atualizarIlha
 import br.paulo.tvlauncher.home.focarBotaoDaIlha
+import br.paulo.tvlauncher.home.naGaveta
 import br.paulo.tvlauncher.home.bannerTodos
 import br.paulo.tvlauncher.home.pacoteDoItem
 import br.paulo.tvlauncher.home.botaoDoEvento
@@ -650,7 +651,9 @@ class MainActivity : Activity() {
         ui.removeCallbacks(tarefaAmbiente); ui.removeCallbacks(tarefaQuemVe)
         sairAmbiente(animar = false)
         if (desviadaParaSegura) return
-        focoTopo = currentFocus?.takeIf { f -> generateSequence(f.parent) { it.parent }.any { it === topoRaiz } }
+        // Os chips da ilha moram na gaveta (fora da barra de cima), mas contam como topo: a volta depois de muito tempo
+        // fora devolve o foco à cruz e a gaveta fecha (Revisão do #829).
+        focoTopo = currentFocus?.takeIf { f -> generateSequence(f.parent) { it.parent }.any { it === topoRaiz } || naGaveta(f) }
         pausadaEm = android.os.SystemClock.elapsedRealtime()
         DesempenhoTv.aoPesado = null
         DesempenhoTv.desligar(this)

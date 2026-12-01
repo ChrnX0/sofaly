@@ -82,6 +82,12 @@ class IlhaCompactaTelaTest {
         assertTrue("fechada, a gaveta deixa os chips pegarem foco", gaveta.any { "FOCUS_BLOCK_DESCENDANTS" in it })
         assertTrue("a gaveta não fica no centro", gaveta.any { "CENTER_HORIZONTAL" in it && "FrameLayout.LayoutParams" in it })
         assertTrue("a ilha pega foco sem item vivo", corpo("internal fun MainActivity.atualizarFocoDaIlha(").any { "tem && " in it })
+        assertTrue("muitos chips não rolam (o foco parava num chip de largura 0)", gaveta.any { "HorizontalScrollView" in it })
+        val abrir = corpo("internal fun MainActivity.abrirGaveta(")
+        val i = abrir.indexOfFirst { "requestFocus()" in it }; val j = abrir.indexOfFirst { "isFocusable = false" in it }
+        assertTrue("a pílula perde o focável antes de o chip ter o foco (a gaveta pisca e fecha)", i in 0 until j)
+        assertTrue("reabrir no fade de fechar não conta como fechada", abrir.any { "gavetaFechada(g)" in it })
+        assertTrue("o foco num chip não conta como topo no onPause", CodeSource.file("MainActivity.kt").readText().contains("|| naGaveta(f)"))
         assertTrue("o balão do foco voltou", l.none { "detalheNoBalao" in it || "balaoSegueOFoco" in it })
         val main = CodeSource.file("MainActivity.kt").readText()
         assertTrue("▲ da cruz não abre a gaveta antes de focar o chip", "focarBotaoDaIlha(b)" in main)

@@ -304,6 +304,17 @@ private fun MainActivity.montarGaveta(pilula: View) {
         c.background = null
         chips.addView(c, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO)))
     }
+    // Texto de aviso longo ("Playon vence em 3 dias", aniversário com nome e idade) não estica o chip sem fim.
+    limitarTextos(avisos, dp(GAVETA_TEXTO_MAX))
+    // Muitos itens (música, alarme, timer, contagem...) não cabem: a fileira rola, e o chip em foco entra na tela
+    // (Revisão do #829: sem isto os últimos chips ficavam com largura 0 e o foco parava num chip invisível).
+    val rolo = android.widget.HorizontalScrollView(this).apply {
+        isHorizontalScrollBarEnabled = false
+        isHorizontalFadingEdgeEnabled = true
+        setFadingEdgeLength(dp(24))
+        clipToPadding = false
+        addView(chips, ViewGroup.LayoutParams(WRAP, WRAP))
+    }
     val padrao = android.text.format.DateFormat.getBestDateTimePattern(resources.configuration.locales[0], "EEEMMMMd")
     val data = RelogioTela(this, data = true).apply {
         format12Hour = padrao; format24Hour = padrao
@@ -321,10 +332,12 @@ private fun MainActivity.montarGaveta(pilula: View) {
         // Fechada, nenhum chip recebe o foco (a busca de foco do Android acharia os que estão VISIBLE dentro dela).
         descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
         addView(data, LinearLayout.LayoutParams(WRAP, WRAP))
-        addView(chips, LinearLayout.LayoutParams(WRAP, WRAP))
+        addView(rolo, LinearLayout.LayoutParams(WRAP, WRAP))
     }
+    // Margens iguais dos dois lados: a gaveta segue no centro e nunca encosta nas bordas da tela.
     raiz.addView(gaveta, FrameLayout.LayoutParams(WRAP, WRAP, Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply {
         topMargin = ((palco.layoutParams as? ViewGroup.MarginLayoutParams)?.topMargin ?: 0) + dp(46)
+        marginStart = dp(GAVETA_MARGEM); marginEnd = dp(GAVETA_MARGEM)
     })
     ilhaGaveta = gaveta
     pilula.setOnFocusChangeListener { _, tem -> if (tem) abrirGaveta(null) }
@@ -335,7 +348,18 @@ private fun MainActivity.montarGaveta(pilula: View) {
     atualizarFocoDaIlha()
 }
 
-private fun MainActivity.naGaveta(v: View): Boolean {
+private fun limitarTextos(g: ViewGroup, max: Int) {
+    for (i in 0 until g.childCount) when (val f = g.getChildAt(i)) {
+        is TextView -> { f.maxWidth = max; f.isSingleLine = true; f.ellipsize = TextUtils.TruncateAt.END }
+        is ViewGroup -> limitarTextos(f, max)
+    }
+}
+
+/** Fechada ou fechando: o fade de fechar ainda está VISIBLE, mas já bloqueou o foco dos chips (Revisão do #829). */
+private fun gavetaFechada(g: View): Boolean =
+    g.visibility != View.VISIBLE || (g as? ViewGroup)?.descendantFocusability == ViewGroup.FOCUS_BLOCK_DESCENDANTS
+
+internal fun MainActivity.naGaveta(v: View): Boolean {
     val g = ilhaGaveta ?: return false
     return generateSequence(v) { it.parent as? View }.any { it === g }
 }
@@ -357,23 +381,32 @@ internal fun MainActivity.abrirGaveta(alvo: View?) {
     val g = ilhaGaveta ?: return
     val chips = chipsVivos(g)
     if (chips.isEmpty()) { atualizarFocoDaIlha(); return }
-    if (g.visibility != View.VISIBLE) {
+    if (gavetaFechada(g)) {
         ui.removeCallbacks(tarefaIlhaEncolhe); ilhaDica?.animate()?.cancel(); ilhaDica?.alpha = 0f
         g.descendantFocusability = ViewGroup.FOCUS_AFTER_DESCENDANTS
         g.visibility = View.VISIBLE
         g.animate().cancel()
         if (semAnimacoes()) { g.alpha = 1f; g.translationY = 0f }
-        else { g.alpha = 0f; g.translationY = -dp(8).toFloat(); g.animate().alpha(1f).translationY(0f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).setInterpolator(Estilo.curva()).start() }
-        // Aberta, a ilha não é mais um destino: ▲ num chip não volta para ela e reabre a gaveta.
-        ilhaPilula?.isFocusable = false
+        else {
+            // Reabrindo no meio do fade de fechar, a animação parte de onde está (sem piscar).
+            if (g.alpha == 1f) { g.alpha = 0f; g.translationY = -dp(8).toFloat() }
+            g.animate().alpha(1f).translationY(0f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).setInterpolator(Estilo.curva()).start()
+        }
     }
     val destino = alvo?.takeIf { it in chips } ?: chips.first()
-    g.post { if (g.visibility == View.VISIBLE && !destino.hasFocus()) destino.requestFocus() }
+    g.post {
+        if (gavetaFechada(g)) return@post
+        if (!destino.hasFocus()) destino.requestFocus()
+        // Aberta, a ilha não é mais um destino (▲ num chip não volta para ela). Só DEPOIS de o chip ter o foco: tirar o
+        // focável da pílula ainda focada faz o Android limpar o foco e mandá-lo para a 1ª view focável da tela, e a
+        // gaveta fechava na hora (Revisão do #829: vindo da asa com ◀ ▶ a gaveta piscava e fechava).
+        if (destino.hasFocus()) ilhaPilula?.isFocusable = false
+    }
 }
 
 internal fun MainActivity.fecharGaveta() {
     val g = ilhaGaveta ?: return
-    if (g.visibility != View.VISIBLE) return
+    if (gavetaFechada(g)) return
     g.descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
     g.animate().cancel()
     if (semAnimacoes()) g.visibility = View.GONE
@@ -386,10 +419,12 @@ internal fun MainActivity.fecharGaveta() {
 internal fun MainActivity.atualizarFocoDaIlha() {
     val g = ilhaGaveta ?: return
     val p = ilhaPilula ?: return
+    // A pílula com o foco não perde o focável aqui (o Android jogaria o foco longe); [abrirGaveta] tira depois.
+    if (p.hasFocus()) return
     val tem = chipsVivos(g).isNotEmpty()
-    val focavel = tem && g.visibility != View.VISIBLE
+    val focavel = tem && gavetaFechada(g)
     if (p.isFocusable != focavel) p.isFocusable = focavel
-    if (!tem && g.visibility == View.VISIBLE && !g.hasFocus()) fecharGaveta()
+    if (!tem && !gavetaFechada(g) && !g.hasFocus()) fecharGaveta()
 }
 
 /** ▲ saindo da cruz com um evento na ilha: o chip dele (a gaveta abre antes, senão o chip não aceita o foco). */
@@ -399,6 +434,9 @@ internal fun MainActivity.focarBotaoDaIlha(b: View) {
 
 /** Gaveta da ilha: o vidro da ilha mais fechado (ela está em foco), sem contorno. */
 private const val GAVETA_VIDRO = 0xF0222222.toInt()
+/** Até onde a gaveta vai (dp de cada lado da tela de 960) e o máximo de um texto de aviso num chip. */
+private const val GAVETA_MARGEM = 160
+private const val GAVETA_TEXTO_MAX = 240
 
 /** Esconde os textos de [g] sem apagá-los: quem lê o texto continua lendo. */
 private fun esconderTextos(g: ViewGroup) {
