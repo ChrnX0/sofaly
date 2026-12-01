@@ -15,7 +15,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import br.paulo.tvlauncher.DesignTokens
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
+import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.screensaver.ExtensionHealth
 import br.paulo.tvlauncher.screensaver.PluginWidget
 import br.paulo.tvlauncher.settings.Planos
@@ -90,7 +90,7 @@ object PluginWidgetsTv {
         if (!ok) {
             // Sem a tela de consentimento: o shell (uid 2000 tem MODIFY_APPWIDGET_BIND_PERMISSIONS) libera o launcher.
             val usuario = android.os.Process.myUid() / 100_000
-            GuardiaoShizuku.comando(ctx, "appwidget grantbind --package ${ctx.packageName} --user $usuario", 15_000)
+            TvShell.run(ctx, "appwidget grantbind --package ${ctx.packageName} --user $usuario", 15_000)
             ok = ligar()
         }
         if (!ok) { runCatching { h.deleteAppWidgetId(id) }; return Resultado.SEM_PERMISSAO to -1 }

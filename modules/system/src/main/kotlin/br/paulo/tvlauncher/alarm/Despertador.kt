@@ -5,7 +5,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.util.Log
-import br.paulo.tvlauncher.AppIdentity
+import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.resources.R
 import org.json.JSONArray
@@ -134,7 +134,7 @@ object Despertador {
         AlarmeGarantia.anotar(ctx, prox?.first?.id ?: 0, prox?.second ?: 0L)   // o toque "devido", para a próxima conferência
         val toque = PendingIntent.getActivity(
             ctx, 1,
-            Intent().setClassName(ctx, AppIdentity.className("AlarmeTocandoActivity"))   // mesmo componente: o PendingIntent antigo continua o mesmo
+            Intent().setClassName(ctx, TvScreens.className(TvScreens.ALARM_RINGING))   // mesmo componente: o PendingIntent antigo continua o mesmo
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
                 .putExtra(EXTRA_ID, prox?.first?.id ?: 0)
                 .putExtra(AlarmeGarantia.EXTRA_PREVISTO, prox?.second ?: 0L),   // a tela confere se chegou atrasado
@@ -147,7 +147,7 @@ object Despertador {
         }
         // O segundo PendingIntent é o que o sistema abre se alguém tocar no ícone de "próximo alarme": a lista.
         val mostrar = PendingIntent.getActivity(
-            ctx, 2, Intent().setClassName(ctx, AppIdentity.className("AlarmesActivity")), PendingIntent.FLAG_IMMUTABLE
+            ctx, 2, Intent().setClassName(ctx, TvScreens.className(TvScreens.ALARMS)), PendingIntent.FLAG_IMMUTABLE
         )
         try {
             am.setAlarmClock(AlarmManager.AlarmClockInfo(prox.second, mostrar), toque)

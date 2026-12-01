@@ -4,7 +4,6 @@ import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.app.AlarmManager
 import android.app.PendingIntent
-import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.util.Log
@@ -200,16 +199,5 @@ object ModoHospede {
         if (!ativo(a) || !prefs(a).getBoolean(BOAS_VINDAS, false)) return
         prefs(a).edit().putBoolean(BOAS_VINDAS, false).apply()
         try { a.startActivity(TvScreens.intent(a, TvScreens.GUEST_WELCOME)) } catch (_: Exception) {}
-    }
-}
-
-/** O alarme da hora da saída (ModoHospede.agendar). */
-class HospedeReceiver : BroadcastReceiver() {
-    override fun onReceive(ctx: Context, intent: Intent) {
-        if (intent.action != ModoHospede.ACAO_SAIDA || !ModoHospede.ativo(ctx)) return
-        // Sem goAsync: a limpeza total pode levar minutos (até 30 s por app) e passava do prazo de 60 s do broadcast
-        // (ANR). O processo do launcher fica vivo pelo serviço de acessibilidade, então a thread termina o trabalho.
-        val app = ctx.applicationContext
-        Fundo.rodar("hospede-saida") { ModoHospede.encerrarEstadia(app) }
     }
 }
