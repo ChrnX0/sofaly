@@ -186,7 +186,7 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
 }
 
 /** A Ilha mora no alto à direita, junto com Wi-Fi, engrenagem e hora (barra única; 28/11/2026). */
-internal fun MainActivity.ilhaNoCanto(): Boolean = cruz?.faixa == true && cruz?.fileiras != true
+internal fun MainActivity.ilhaNoCanto(): Boolean = cruz?.faixa == true
 
 /**
  * Ilha com asas (barra única; Paulo escolheu a opção C em 30/11/2026, maquete https://claude.ai/artifact/TZSgB9oBjxPUPZ68iQc5mB).
