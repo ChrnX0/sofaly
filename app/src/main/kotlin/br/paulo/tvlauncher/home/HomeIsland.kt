@@ -218,7 +218,10 @@ private fun MainActivity.montarAsas(topo: ViewGroup, pilula: View) {
         val texto = if (naFaixa) detalheDoFoco(novo!!) else ""
         val fio = ilhaFocoFio ?: return@addOnGlobalFocusChangeListener
         val txt = ilhaFocoTexto ?: return@addOnGlobalFocusChangeListener
-        val mostrar = texto.isNotEmpty()
+        // Sem espaço dos dois lados (asa da esquerda cheia: alarme, timer, chuva): o texto do foco não aparece, a ilha
+        // fica só com a hora, no centro, sem cobrir a asa (Revisão, 01/12/2026).
+        val largura = if (texto.isNotEmpty()) larguraDoFoco(pilula, esquerda, direita, txt) else 0
+        val mostrar = texto.isNotEmpty() && largura > 0
         if (txt.text.toString() == texto && (txt.visibility == View.VISIBLE) == mostrar) return@addOnGlobalFocusChangeListener
         if (capaPronta && !semAnimacoes()) (pilula.parent as? ViewGroup)?.let {
             android.transition.TransitionManager.beginDelayedTransition(it, android.transition.ChangeBounds()
@@ -227,7 +230,7 @@ private fun MainActivity.montarAsas(topo: ViewGroup, pilula: View) {
         // A ilha não pode passar por cima das asas (Sala v480203: "Chuva 53% em 7 h" cobria o "53%" da asa do clima).
         // Ela fica SEMPRE no centro da tela (Paulo, 01/12/2026; antes ia para o centro do vão e andava ~150 px para a
         // direita): o texto usa o espaço simétrico até a asa mais perto e o que não couber rola (marquee).
-        if (mostrar) txt.maxWidth = larguraDoFoco(pilula, esquerda, direita, txt)
+        if (mostrar) txt.maxWidth = largura
         val desvio = 0f
         if (mostrar) { txt.ellipsize = TextUtils.TruncateAt.MARQUEE; txt.marqueeRepeatLimit = -1 }
         if (pilula.translationX != desvio) {
