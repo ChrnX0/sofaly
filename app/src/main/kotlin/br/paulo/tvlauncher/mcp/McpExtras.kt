@@ -27,10 +27,7 @@ import org.json.JSONObject
  */
 object McpExtras {
     private fun ferramenta(nome: String, descricao: String, props: JSONObject = JSONObject(), obrigatorios: List<String> = emptyList(), leitura: Boolean = true) =
-        JSONObject().put("name", nome).put("description", descricao)
-            .put("inputSchema", JSONObject().put("type", "object").put("properties", props)
-                .apply { if (obrigatorios.isNotEmpty()) put("required", JSONArray(obrigatorios)) })
-            .put("annotations", JSONObject().put("readOnlyHint", leitura))
+        McpSchema.tool(nome, descricao, props, obrigatorios, leitura)
 
     val LISTA: List<JSONObject> = listOf(
         ferramenta("ver_tela", "Foto da tela da TV agora (JPEG) e os textos que aparecem nela (títulos, menus). Use para " +

@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.mcp.McpSchema.enumS
+import br.paulo.tvlauncher.mcp.McpSchema.s
 import br.paulo.tvlauncher.TvNotice
 import br.paulo.tvlauncher.TvAccessibility
 import android.app.ActivityManager
@@ -51,13 +53,7 @@ import org.json.JSONObject
 object McpPoder {
     private fun ferramenta(nome: String, descricao: String, props: JSONObject = JSONObject(), obrigatorios: List<String> = emptyList(),
                            leitura: Boolean = false, destrutiva: Boolean = false) =
-        JSONObject().put("name", nome).put("description", descricao)
-            .put("inputSchema", JSONObject().put("type", "object").put("properties", props)
-                .apply { if (obrigatorios.isNotEmpty()) put("required", JSONArray(obrigatorios)) })
-            .put("annotations", JSONObject().put("readOnlyHint", leitura).apply { if (!leitura) put("destructiveHint", destrutiva) })
-
-    private fun s(desc: String) = JSONObject().put("type", "string").put("description", desc)
-    private fun enumS(vararg v: String) = JSONObject().put("type", "string").put("enum", JSONArray(v.toList()))
+        McpSchema.tool(nome, descricao, props, obrigatorios, leitura, destructive = if (leitura) null else destrutiva)
 
     val LISTA: List<JSONObject> = listOf(
         ferramenta("controle_remoto", "Aperta teclas do controle na TV, em sequência: ${PainelControle.TECLAS.keys.joinToString(", ")}. " +

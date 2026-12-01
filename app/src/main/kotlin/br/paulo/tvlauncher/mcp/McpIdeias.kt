@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.mcp.McpSchema.enumS
+import br.paulo.tvlauncher.mcp.McpSchema.s
 import android.content.Context
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.CompatibilidadeTv
@@ -23,13 +25,8 @@ import org.json.JSONObject
  * rede; o mural e os lembretes são listas da própria TV.
  */
 object McpIdeias {
-    private fun s(d: String) = JSONObject().put("type", "string").put("description", d)
-    private fun enumS(vararg v: String) = JSONObject().put("type", "string").put("enum", JSONArray(v.toList()))
     private fun ferramenta(nome: String, descricao: String, props: JSONObject = JSONObject(), obrigatorios: List<String> = emptyList(), leitura: Boolean = true) =
-        JSONObject().put("name", nome).put("description", descricao)
-            .put("inputSchema", JSONObject().put("type", "object").put("properties", props)
-                .apply { if (obrigatorios.isNotEmpty()) put("required", JSONArray(obrigatorios)) })
-            .put("annotations", JSONObject().put("readOnlyHint", leitura))
+        McpSchema.tool(nome, descricao, props, obrigatorios, leitura)
 
     val LISTA: List<JSONObject> = listOf(
         ferramenta("lembretes", "Lembretes da grade da TV: listar, definir as palavras do 'Meu time' (ex.: 'Flamengo, Fórmula 1'; " +
