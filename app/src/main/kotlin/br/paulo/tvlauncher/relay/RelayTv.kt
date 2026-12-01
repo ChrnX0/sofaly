@@ -170,6 +170,22 @@ object RelayTv {
         for ((k, v) in assinatura(c.requestMethod, c.url.path, corpo)) c.setRequestProperty(k, v)
     }
 
+    /**
+     * POST de JSON assinado com [assinar] (a cota do dia por TV). Devolve o código HTTP, ou 0 se a rede falhou. Um só
+     * lugar para os envios da Sofy (comunidade e frota; revisão 30/11/2026, item 60): assinatura, tempo e cabeçalhos.
+     */
+    fun postJson(url: String, corpo: ByteArray): Int {
+        val c = URL(url).openConnection() as HttpURLConnection
+        return try {
+            c.connectTimeout = 8_000; c.readTimeout = 8_000; c.requestMethod = "POST"; c.doOutput = true
+            c.setRequestProperty("User-Agent", Http.USER_AGENT); c.setRequestProperty("Content-Type", "application/json")
+            assinar(c, corpo)
+            c.setFixedLengthStreamingMode(corpo.size)
+            c.outputStream.use { it.write(corpo) }
+            c.responseCode
+        } catch (e: Exception) { 0 } finally { c.disconnect() }
+    }
+
     /** Pedido assinado ao api.sofaly.tv. Erro de rede vira IOException. */
     @Throws(IOException::class)
     fun pedir(ctx: Context, metodo: String, caminho: String, corpo: ByteArray = ByteArray(0)): Resposta {

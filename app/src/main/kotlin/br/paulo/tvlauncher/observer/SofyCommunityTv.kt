@@ -4,8 +4,6 @@ import android.content.Context
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.settings.Extras
 import org.json.JSONObject
-import java.net.HttpURLConnection
-import java.net.URL
 
 /**
  * Fichas comunitárias (ideia 41; servidor em server/api/src/community.js). Duas metades separadas de propósito:
@@ -85,15 +83,7 @@ object SofyCommunityTv {
         val lessons = obj.optJSONArray("lessons")?.length() ?: 0
         val rules = obj.optJSONArray("rules")?.length() ?: 0
         val body = obj.toString().toByteArray()
-        val c = URL(URL_LESSONS).openConnection() as HttpURLConnection
-        val code = try {
-            c.connectTimeout = 8_000; c.readTimeout = 8_000; c.requestMethod = "POST"; c.doOutput = true
-            c.setRequestProperty("User-Agent", Http.USER_AGENT); c.setRequestProperty("Content-Type", "application/json")
-            br.paulo.tvlauncher.relay.RelayTv.assinar(c, body)   // cota do dia por TV (item 23)
-            c.setFixedLengthStreamingMode(body.size)
-            c.outputStream.use { it.write(body) }
-            c.responseCode
-        } catch (e: Exception) { 0 } finally { c.disconnect() }
+        val code = br.paulo.tvlauncher.relay.RelayTv.postJson(URL_LESSONS, body)   // cota do dia por TV (item 23)
         SofyBusTv.emit(app, SofyBus.Source.SOFY, "community_sent", ok = code == 200, detail = "$lessons lições, $rules regras")
     }
 
@@ -110,7 +100,7 @@ object SofyCommunityTv {
         val told = runCatching { JSONObject(pr.getString("community_told", null) ?: "{}") }.getOrDefault(JSONObject())
         told.keys().asSequence().toList().forEach { if (now - told.optLong(it) > SofyShare.LESSON_TTL_MS) told.remove(it) }
         // A lição desta TV mesma não precisa vir do servidor: a Sofy daqui já contou.
-        val mine = SofyShare.lessons(AppProfileTv.allCards(app), now).map { SofyShare.key(it) }.toSet()
+        val mine = runCatching { AppProfileTv.toldHere(app, now) }.getOrDefault(emptySet())
         val news = SofyShare.relevant(list.map { it.first }, installed, told.keys().asSequence().toSet() + mine)
         val homes = list.associate { SofyShare.key(it.first) to it.second }
         SofyBusTv.emit(app, SofyBus.Source.SOFY, "community_received", detail = "${list.size} lições, ${news.size} valem aqui")

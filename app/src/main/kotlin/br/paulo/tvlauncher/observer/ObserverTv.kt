@@ -162,6 +162,8 @@ object ObserverTv {
             val x = ObserverCore.tellingFeatures(f, snap, base, hw, hd, use, 0.0, vezes)
             val nota = pico.score(ObserverPico.Task.WORTH_TELLING, x)
             val entry = ObserverCore.logEntry(agora, "appeared", f.kind, f.severity, f.why, snap).put("pico_tell", Math.round(nota * 100) / 100.0)
+            // O porquê da nota (revisão 30/11/2026, item 57): as 3 medidas que mais empurraram, peso × valor.
+            runCatching { entry.put("pico_why", JSONObject().apply { pico.explain(ObserverPico.Task.WORTH_TELLING, x).take(3).forEach { (k, v) -> put(k, Math.round(v * 100) / 100.0) } }) }
             // HOME lenta com causa (ideia 6): o que estava acontecendo na hora, para o episódio virar conserto.
             if (f.kind == ObserverCore.Kind.SLOW_HOME || f.kind == ObserverCore.Kind.UNUSUAL_FRAMES) runCatching { entry.put("context", slowContext(ctx, agora)) }
             log = ObserverCore.appendLog(log, entry, agora)
