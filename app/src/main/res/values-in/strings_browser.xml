@@ -7,4 +7,6 @@
     <string name="browser_open_title">Buka alamat atau cari</string>
     <string name="browser_open_hint">Ketik alamat atau yang ingin dicari</string>
     <string name="browser_video_title">Video dari %1$s</string>
+    <string name="browser_tool_title">Peramban</string>
+    <string name="browser_tool_sub">Laman web dan video di layar besar</string>
 </resources>

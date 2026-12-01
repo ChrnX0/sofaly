@@ -7,4 +7,6 @@
     <string name="browser_open_title">Otevřít adresu nebo hledat</string>
     <string name="browser_open_hint">Zadejte adresu nebo hledaný výraz</string>
     <string name="browser_video_title">Video z webu %1$s</string>
+    <string name="browser_tool_title">Prohlížeč</string>
+    <string name="browser_tool_sub">Weby a videa na velké obrazovce</string>
 </resources>

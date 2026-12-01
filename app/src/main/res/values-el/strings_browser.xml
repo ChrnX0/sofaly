@@ -7,4 +7,6 @@
     <string name="browser_open_title">Άνοιγμα διεύθυνσης ή αναζήτηση</string>
     <string name="browser_open_hint">Πληκτρολογήστε μια διεύθυνση ή τι θέλετε να αναζητήσετε</string>
     <string name="browser_video_title">Βίντεο από %1$s</string>
+    <string name="browser_tool_title">Πρόγραμμα περιήγησης</string>
+    <string name="browser_tool_sub">Ιστοσελίδες και βίντεο στη μεγάλη οθόνη</string>
 </resources>

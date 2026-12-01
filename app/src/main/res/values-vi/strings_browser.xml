@@ -7,4 +7,6 @@
     <string name="browser_open_title">Mở địa chỉ hoặc tìm kiếm</string>
     <string name="browser_open_hint">Nhập địa chỉ hoặc nội dung cần tìm</string>
     <string name="browser_video_title">Video từ %1$s</string>
+    <string name="browser_tool_title">Trình duyệt</string>
+    <string name="browser_tool_sub">Trang web và video trên màn hình lớn</string>
 </resources>

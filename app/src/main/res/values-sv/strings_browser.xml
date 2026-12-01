@@ -7,4 +7,6 @@
     <string name="browser_open_title">Öppna adress eller sök</string>
     <string name="browser_open_hint">Skriv en adress eller vad du vill söka efter</string>
     <string name="browser_video_title">Video från %1$s</string>
+    <string name="browser_tool_title">Webbläsare</string>
+    <string name="browser_tool_sub">Webbsidor och videor på stora skärmen</string>
 </resources>
