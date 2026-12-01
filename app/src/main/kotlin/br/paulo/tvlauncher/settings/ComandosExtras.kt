@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.settings
 
 import br.paulo.tvlauncher.AppIdentity
+import br.paulo.tvlauncher.BrowserActivity
 import android.content.Context
 import android.content.Intent
 import br.paulo.tvlauncher.Atualizador
@@ -141,6 +142,14 @@ import java.io.File
  */
 object ComandosExtras {
     fun tratar(ctx: Context, i: Intent): String = when (i.getStringExtra("o")) {
+        // Navegador do Sofaly (#848) aberto por adb, já que a activity não é exportada: --es url <endereço ou busca> (opcional).
+        "navegador" -> {
+            ctx.startActivity(Intent(ctx, BrowserActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                .putExtra(BrowserActivity.EXTRA_URL, i.getStringExtra("url").orEmpty()))
+            "aberto"
+        }
+        // Nível do Widevine desta TV (L1 toca Netflix/Globoplay em HD; L3 só em baixa; sem Widevine, nada com DRM).
+        "drm" -> widevine()
         "sofy" -> previaSofy(ctx, i)
         "sofy_voz" -> vozSofy(ctx, i)
         // Teto de volume da noite (#778/#782) lido por adb: valor, marca de "desligado à mão", horário e se vale agora.
@@ -512,6 +521,11 @@ object ComandosExtras {
         ctx.startActivity(Intent().setComponent(comp).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         return "aberto"
     }
+
+    private fun widevine(): String = runCatching {
+        val d = android.media.MediaDrm(java.util.UUID.fromString("edef8ba9-79d6-4ace-a3c8-27dcd51d21ed"))
+        try { "widevine nivel=${d.getPropertyString("securityLevel")} versao=${d.getPropertyString("version")}" } finally { d.release() }
+    }.getOrElse { "sem Widevine: ${it.javaClass.simpleName}" }
 
     private fun abrir(ctx: Context, c: Class<*>): String {
         ctx.startActivity(Intent(ctx, c).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
