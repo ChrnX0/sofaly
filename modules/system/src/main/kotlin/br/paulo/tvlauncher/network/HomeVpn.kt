@@ -50,10 +50,14 @@ object HomeVpn {
     fun vpnPackages(pacotes: List<String>, nosso: String): List<String> =
         pacotes.filter { it.isNotBlank() && it != nosso }.distinct().sorted()
 
-    /** Próxima opção ao apertar OK na linha: nenhuma → cada VPN instalada → nenhuma. */
+    /**
+     * Próxima opção ao apertar OK na linha: nenhuma → cada VPN instalada → nenhuma.
+     * Se a escolhida foi desinstalada (não está na lista), o OK vai para a primeira VPN que existe.
+     */
     fun next(atual: String, instaladas: List<String>): String {
         val opcoes = listOf("") + instaladas
         val i = opcoes.indexOf(atual)
+        if (i < 0) return instaladas.firstOrNull() ?: ""
         return opcoes[(i + 1) % opcoes.size]
     }
 
