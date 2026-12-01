@@ -28,6 +28,8 @@ object LocalProfiles {
     const val TENTATIVAS = 5
     private const val TAM_SUFIXO = 4
     private val SUFIXO = Regex("[a-z0-9]{$TAM_SUFIXO}")
+    /** O formato exato que [newId] gera: `p-<slug>-<sufixo>` ou `p-<sufixo>`. */
+    private val FORMATO = Regex("p-(?:[a-z0-9]{1,$MAX_SLUG}-)?[a-z0-9]{$TAM_SUFIXO}")
     private val BASE36 = ('a'..'z') + ('0'..'9')
 
     /** Um perfil local no registro: só o [id] e quando foi criado ([createdAt], ms). O nome fica em "perfil_nomes". */
@@ -66,12 +68,13 @@ object LocalProfiles {
 
     /**
      * [id] é de um perfil local? Por quê: separar a pessoa sem conta da conta Google (que sempre tem `@`) sem guardar
-     * marca à parte. Como: começa com [PREFIXO], não tem `@` e passa inalterado por [PerfilDados.lerChave] (só
-     * `[a-z0-9._-]`, nada de "/" que viraria caminho de arquivo).
+     * marca à parte. Como: começa com [PREFIXO], não tem `@`, passa inalterado por [PerfilDados.lerChave] (só
+     * `[a-z0-9._-]`, nada de "/" que viraria caminho de arquivo) e tem o formato exato de [newId] ([FORMATO]: "p-.",
+     * "p--" e afins ficam de fora, porque o id vira nome de arquivo e libera apagar pelo painel).
      */
     fun isLocal(id: String?): Boolean =
         id != null && id.startsWith(PREFIXO) && id.length in (PREFIXO.length + 1)..MAX_ID && '@' !in id &&
-            PerfilDados.lerChave(id) == id
+            PerfilDados.lerChave(id) == id && FORMATO.matches(id)
 
     /** Ainda cabe mais um perfil local? [google] e [locais] = quantos existem hoje. Para quê: travar o "+" com aviso. */
     fun canCreate(google: Int, locais: Int): Boolean = locais < MAX && google + locais < MAX_TOTAL

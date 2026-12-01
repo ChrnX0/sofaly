@@ -89,6 +89,8 @@ class LocalProfilesTest {
         assertFalse(LocalProfiles.isLocal("p-" + "a".repeat(40)))
         assertFalse(LocalProfiles.isLocal(""))
         assertFalse(LocalProfiles.isLocal(null))
+        // passam pelo lerChave, mas newId nunca gera
+        for (id in listOf("p-.", "p-..", "p-_", "p--", "p-ana-x7k", "p-ana-x7k2-", "p-ana.x7k2")) assertFalse(id, LocalProfiles.isLocal(id))
     }
 
     @Test fun limites() {
@@ -99,8 +101,7 @@ class LocalProfilesTest {
         assertFalse(LocalProfiles.canCreate(google = 4, locais = 8))
         assertFalse(LocalProfiles.canCreate(google = 5, locais = 7))
         assertFalse(LocalProfiles.canCreate(google = LocalProfiles.MAX_TOTAL, locais = 0))
-        // 64 cópias de perfil no backup ÷ 5 arquivos por perfil: 12 perfis cabem inteiros
-        assertTrue(LocalProfiles.MAX_TOTAL * PerfilDados.ARQUIVOS_POR_PERFIL.size <= 64)
+        // o teto do backup (MAX_TOTAL x arquivos por perfil <= BackupCompleto.MAX_COPIAS_PERFIL) fica em BackupCompletoTiposTest
     }
 
     @Test fun googlePrimeiroDepoisLocais() {

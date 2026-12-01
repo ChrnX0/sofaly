@@ -74,7 +74,6 @@ class PerfilDadosTest {
         assertFalse(PerfilDados.ehCopiaDePerfil("favoritos@ana.json.tmp"))
     }
 
-    /** O ensaio do backup noturno aceita as cópias por perfil com a mesma regra do importar (BackupCompleto.caminhoPermitido). */
     /** Perfil sem conta Google (plano de 01/12/2026): o id local passa inalterado e as cópias dele vão no backup. */
     @Test fun perfilLocalPassaInalterado() {
         assertEquals("p-ana-x7k2", PerfilDados.sanitizar("p-ana-x7k2"))
@@ -86,6 +85,7 @@ class PerfilDadosTest {
         assertTrue(PerfilDados.ehCopiaDePerfil("series_ultimos@p-zz99.json"))
     }
 
+    /** O ensaio do backup noturno aceita as cópias por perfil com a mesma regra do importar (BackupCompleto.caminhoPermitido). */
     @Test fun ensaioAceitaCopiasDePerfil() {
         val b64 = Base64.getEncoder()
         fun permitido(c: String) = c == "tunel/tailscaled.state" ||

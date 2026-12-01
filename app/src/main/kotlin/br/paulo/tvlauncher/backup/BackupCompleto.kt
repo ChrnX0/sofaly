@@ -165,7 +165,7 @@ object BackupCompleto {
         "podcasts.json", "podcast_posicoes.json")   // rodada 2: rádios favoritas, minutos por canal
     private const val ESTADO_TUNEL = "tailscaled.state"
     /** No máximo tantas cópias por perfil vão no backup (8 contas x 5 arquivos já sobra). */
-    private const val MAX_COPIAS_PERFIL = 64
+    internal const val MAX_COPIAS_PERFIL = 64
 
     /**
      * Arquivo de files/player que vai no backup: os fixos e, desde a ideia 11 (perfis de verdade), as cópias de cada
