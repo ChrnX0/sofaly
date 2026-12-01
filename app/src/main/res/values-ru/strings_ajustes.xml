@@ -97,7 +97,7 @@
     <string name="pl_basico">Базовый</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
-    <string name="pl_basico_itens">• Главный экран, заставка\n• Будильник, простой экран\n• Плеер и радио\n• 1 IPTV-список\n• 2 темы</string>
+    <string name="pl_basico_itens">• Главный экран, заставка\n• Будильник, простой экран\n• Плеер и радио\n• 1 IPTV-список\n• 3 темы и своё фото</string>
     <string name="pl_pro_itens">• Всё из Базового\n• Много IPTV-списков, запись\n• Полная веб-панель\n• Claude, расписания, Home Assistant\n• Все темы, резервная копия в облаке</string>
     <string name="pl_ultra_itens">• Всё из Pro\n• Точнее погода (3 модели)\n• Подробные карточки фильмов\n• Автоматические субтитры\n• До 3 ТВ</string>
     <string name="pl_qr">Отсканируйте телефоном, чтобы увидеть цены и купить.</string>
@@ -105,6 +105,7 @@
     <string name="pl_assinar_preco">Оформить · %1$s</string>
     <string name="pl_seu_plano">Ваш тариф</string>
     <string name="pl_loja_indisponivel">Google Play не открыл покупку. Проверьте интернет и попробуйте снова.</string>
+    <string name="pl_promessa">Бесплатное останется бесплатным: ничего из Базового никогда не перейдёт в платный план.</string>
     <string name="atu_pela_play">Обновления приходят через Google Play.</string>
     <string name="cfg_sec_tema">Тема и фон</string>
     <string name="cfg_sec_leitura">Чтение</string>

@@ -103,7 +103,7 @@
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
-    <string name="pl_basico_itens">• Startskærm, pauseskærm\n• Alarm, nem skærm\n• Afspiller og radio\n• 1 IPTV-liste\n• 2 temaer</string>
+    <string name="pl_basico_itens">• Startskærm, pauseskærm\n• Alarm, nem skærm\n• Afspiller og radio\n• 1 IPTV-liste\n• 3 temaer og dit eget foto</string>
     <string name="pl_pro_itens">• Alt i Basic\n• Mange IPTV-lister, optagelse\n• Fuldt webpanel\n• Claude, rutiner, Home Assistant\n• Alle temaer, sikkerhedskopi i skyen</string>
     <string name="pl_ultra_itens">• Alt i Pro\n• Bedre vejr (3 modeller)\n• Rige filmsider\n• Automatiske undertekster\n• Op til 3 tv</string>
     <string name="pl_qr">Scan med din telefon for at se priser og købe.</string>
@@ -111,6 +111,7 @@
     <string name="pl_assinar_preco">Abonner · %1$s</string>
     <string name="pl_seu_plano">Dit abonnement</string>
     <string name="pl_loja_indisponivel">Google Play kunne ikke åbne købet. Tjek internettet, og prøv igen.</string>
+    <string name="pl_promessa">Det, der er gratis, forbliver gratis: intet fra Basic flytter nogensinde til en betalt plan.</string>
     <string name="atu_pela_play">Opdateringer kommer fra Google Play.</string>
     <string name="cfg_sec_tema">Tema og baggrund</string>
     <string name="cfg_sec_leitura">Læsning</string>

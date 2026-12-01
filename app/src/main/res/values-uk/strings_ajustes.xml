@@ -103,7 +103,7 @@
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
-    <string name="pl_basico_itens">• Головний екран, заставка\n• Будильник, простий екран\n• Плеєр і радіо\n• 1 список IPTV\n• 2 теми</string>
+    <string name="pl_basico_itens">• Головний екран, заставка\n• Будильник, простий екран\n• Плеєр і радіо\n• 1 список IPTV\n• 3 теми і власне фото</string>
     <string name="pl_pro_itens">• Усе з Basic\n• Багато списків IPTV, запис\n• Повна вебпанель\n• Claude, розклади, Home Assistant\n• Усі теми, копія в хмарі</string>
     <string name="pl_ultra_itens">• Усе з Pro\n• Краща погода (3 моделі)\n• Багаті сторінки фільмів\n• Автоматичні субтитри\n• До 3 телевізорів</string>
     <string name="pl_qr">Відскануйте телефоном, щоб побачити ціни й купити.</string>
@@ -111,6 +111,7 @@
     <string name="pl_assinar_preco">Підписатися · %1$s</string>
     <string name="pl_seu_plano">Ваш план</string>
     <string name="pl_loja_indisponivel">Google Play не вдалося відкрити покупку. Перевірте інтернет і спробуйте ще раз.</string>
+    <string name="pl_promessa">Безкоштовне лишається безкоштовним: ніщо з Basic ніколи не перейде до платного плану.</string>
     <string name="atu_pela_play">Оновлення надходять з Google Play.</string>
     <string name="cfg_sec_tema">Тема і фон</string>
     <string name="cfg_sec_leitura">Читання</string>

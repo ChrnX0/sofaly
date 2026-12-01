@@ -97,7 +97,7 @@
     <string name="pl_basico">الأساسية</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
-    <string name="pl_basico_itens">• الشاشة الرئيسية، شاشة التوقف\n• المنبّه، الشاشة السهلة\n• المشغّل والراديو\n• قائمة IPTV واحدة\n• سمتان</string>
+    <string name="pl_basico_itens">• الشاشة الرئيسية، شاشة التوقف\n• المنبّه، الشاشة السهلة\n• المشغّل والراديو\n• قائمة IPTV واحدة\n• 3 سمات وصورتك الخاصة</string>
     <string name="pl_pro_itens">• كل ما في الأساسية\n• قوائم IPTV كثيرة، التسجيل\n• لوحة ويب كاملة\n• Claude والروتينات وHome Assistant\n• كل السمات، نسخ احتياطي سحابي</string>
     <string name="pl_ultra_itens">• كل ما في Pro\n• طقس أدق (3 نماذج)\n• صفحات أفلام غنية\n• ترجمات تلقائية\n• حتى 3 أجهزة تلفزيون</string>
     <string name="pl_qr">امسح بهاتفك لرؤية الأسعار والشراء.</string>
@@ -105,6 +105,7 @@
     <string name="pl_assinar_preco">اشترك · %1$s</string>
     <string name="pl_seu_plano">خطتك</string>
     <string name="pl_loja_indisponivel">تعذّر على Google Play فتح الشراء. تحقق من الإنترنت وحاول مرة أخرى.</string>
+    <string name="pl_promessa">ما هو مجاني يبقى مجانيًا: لن ينتقل أي شيء من الأساسية إلى خطة مدفوعة أبدًا.</string>
     <string name="atu_pela_play">تصل التحديثات عبر Google Play.</string>
     <string name="cfg_sec_tema">السمة والخلفية</string>
     <string name="cfg_sec_leitura">القراءة</string>

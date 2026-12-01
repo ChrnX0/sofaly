@@ -97,7 +97,7 @@
     <string name="pl_basico">Dasar</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
-    <string name="pl_basico_itens">• Layar utama, screensaver\n• Alarm, layar mudah\n• Pemutar dan radio\n• 1 daftar IPTV\n• 2 tema</string>
+    <string name="pl_basico_itens">• Layar utama, screensaver\n• Alarm, layar mudah\n• Pemutar dan radio\n• 1 daftar IPTV\n• 3 tema dan foto Anda sendiri</string>
     <string name="pl_pro_itens">• Semua di Dasar\n• Banyak daftar IPTV, perekaman\n• Panel web lengkap\n• Claude, rutinitas, Home Assistant\n• Semua tema, cadangan cloud</string>
     <string name="pl_ultra_itens">• Semua di Pro\n• Cuaca lebih akurat (3 model)\n• Halaman film lengkap\n• Subtitle otomatis\n• Hingga 3 TV</string>
     <string name="pl_qr">Pindai dengan ponsel untuk melihat harga dan membeli.</string>
@@ -105,6 +105,7 @@
     <string name="pl_assinar_preco">Berlangganan · %1$s</string>
     <string name="pl_seu_plano">Paket Anda</string>
     <string name="pl_loja_indisponivel">Google Play tidak dapat membuka pembelian. Periksa internet dan coba lagi.</string>
+    <string name="pl_promessa">Yang gratis tetap gratis: tidak ada isi paket Dasar yang akan pindah ke paket berbayar.</string>
     <string name="atu_pela_play">Pembaruan datang dari Google Play.</string>
     <string name="cfg_sec_tema">Tema dan latar</string>
     <string name="cfg_sec_leitura">Membaca</string>
