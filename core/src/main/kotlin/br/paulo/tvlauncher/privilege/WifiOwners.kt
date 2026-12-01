@@ -37,7 +37,28 @@ object WifiOwners {
      * Pode congelar [pacote]? [donos] = null quando não deu para ler (sem shell): aí vale o que era antes (pode), porque
      * travar tudo sem shell tiraria a limpeza de quem não tem esse risco. Com leitura, quem é dono de rede não pode.
      */
-    fun podeCongelar(pacote: String, donos: Set<String>?): Boolean = donos == null || pacote !in donos
+    fun podeCongelar(pacote: String, donos: Set<String>?): Boolean = pacote !in SEMPRE && (donos == null || pacote !in donos)
+
+    /**
+     * Donos da rede da casa em quase toda TV Google (o assistente da 1ª configuração cria a rede), travados mesmo sem
+     * nenhuma leitura: numa TV com Device Owner e sem shell, [conhecidos] fica null para sempre e a trava sumia
+     * (revisão do #773, 01/12/2026).
+     */
+    val SEMPRE = setOf("com.google.android.tungsten.setupwraith", "com.google.android.apps.tv.setupwraith")
+
+    /** Tudo o que se sabe proteger agora, sem shell: [SEMPRE] + o último conjunto lido. Para quem só filtra (FiltroDpm). */
+    fun protegidos(ctx: Context): Set<String> = SEMPRE + conhecidos(ctx).orEmpty()
+
+    /**
+     * O conjunto novo a partir da saída do shell. null = leitura que não vale: saída vazia (dumpsys wifi falha no boot e
+     * depois de OTA com "Can't find service: wifi") ou cortada pelo tempo do shell ("[saída cortada..."). Uma leitura boa
+     * nunca encolhe o que já se sabia ([antigos] entra na união): rede apagada deixa o app travado à toa (lado seguro),
+     * leitura parcial nunca libera o dono da rede da casa (revisão do #773).
+     */
+    fun leitura(saida: String?, antigos: Set<String>?): Set<String>? {
+        if (saida.isNullOrBlank() || saida.trimStart().startsWith("[saída cortada")) return null
+        return parse(saida) + antigos.orEmpty()
+    }
 
     /**
      * Pausa depois da mudança número [feitas] (contando de 1) numa leva de congelamentos: o Android grava o estado em
@@ -56,9 +77,10 @@ object WifiOwners {
         val agora = System.currentTimeMillis()
         lido?.let { (quando, d) -> if (agora - quando < CACHE_MS) return d }
         if (agora - falhouEm < ESPERA_FALHA_MS) return conhecidos(ctx)
-        val saida = TvShell.run(ctx, COMANDO)
-        if (saida == null) { falhouEm = agora; return conhecidos(ctx) }
-        return parse(saida).also { d ->
+        val antigos = conhecidos(ctx)
+        val novo = leitura(TvShell.run(ctx, COMANDO), antigos)
+        if (novo == null) { falhouEm = agora; return antigos }
+        return novo.also { d ->
             lido = agora to d
             runCatching { prefs(ctx).edit().putStringSet(CHAVE, d).apply() }
         }

@@ -68,8 +68,15 @@ object FiltroDpm {
         val ler = metodo != null && !poderTotal && (RegrasDono.mexeEmPacote(metodo) || RegrasDono.mexeEmAjuste(metodo))
         val args = if (ler) carregar()?.metodos?.get(metodo)?.let { ler(it, dados) } else null
         return RegrasDono.transacao(descritor, metodo, args?.let { RegrasDono.alvos(it) }, nosso, poderTotal,
-            args?.let { RegrasDono.textos(it) }, MenuApp.PROTEGIDOS_FIXOS) to metodo
+            args?.let { RegrasDono.textos(it) }, protegidos()) to metodo
     }
+
+    /**
+     * O que um cliente sem "poder total" não alcança: os fixos do menu e os donos da rede Wi-Fi da casa (ocultar um deles
+     * apagaria a rede; revisão do #773, 01/12/2026). Sem leitura do disco possível, ficam só os fixos + [WifiOwners.SEMPRE].
+     */
+    private fun protegidos(): Set<String> = MenuApp.PROTEGIDOS_FIXOS +
+        (runCatching { WifiOwners.protegidos(br.paulo.tvlauncher.AppContext.app) }.getOrNull() ?: WifiOwners.SEMPRE)
 
     /** Argumentos de [m] lidos de uma cópia de [dados]; null se algum tipo não for conhecido. */
     private fun ler(m: Method, dados: Parcel): List<RegrasDono.Arg>? {
