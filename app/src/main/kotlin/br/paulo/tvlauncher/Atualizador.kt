@@ -200,12 +200,7 @@ object Atualizador {
             else -> listOf(NOME_APK_32, NOME_ANTIGO_32)
         }
         // Mapa nome do arquivo -> link de download, para escolher o primeiro nome que tiver o APK e o .sha256 juntos.
-        val links = HashMap<String, String>()
-        val assets = json.optJSONArray("assets")
-        for (i in 0 until (assets?.length() ?: 0)) {
-            val a = assets!!.getJSONObject(i)
-            links[a.optString("name")] = a.optString("browser_download_url")
-        }
+        val links = links(json)
         // Partes sob demanda (refatoração G, 27/11/2026): base + só as partes em uso, em vez do APK cheio. Por enquanto
         // só no canal de teste (a prova na Sala vem antes das outras TVs). Release sem parts.json, índice estranho ou
         // plano incompleto: segue o APK cheio, como sempre.
@@ -306,6 +301,12 @@ object Atualizador {
         }
     }
 
+    /** Release do GitHub -> mapa nome do arquivo -> link de download (o updater e as partes sob demanda leem igual). */
+    fun links(release: JSONObject): Map<String, String> {
+        val assets = release.optJSONArray("assets") ?: return emptyMap()
+        return (0 until assets.length()).associate { i -> assets.getJSONObject(i).let { it.optString("name") to it.optString("browser_download_url") } }
+    }
+
     /**
      * App antigo: baixa e confere o APK do app NOVO (sha, pacote tv.sofaly.launcher, versão da tag, MESMA chave) e o
      * instala em silêncio. Quando o PackageInstaller responde "instalado", o [Resultado] chama PackageMigration.start.
@@ -319,9 +320,7 @@ object Atualizador {
             if (!instalar || (soComTelaApagada && telaAcesa(app))) return txt(R.string.atu_migracao_disponivel, codigo)
             return PackageMigration.start(app)
         }
-        val links = HashMap<String, String>()
-        val assets = json.optJSONArray("assets")
-        for (i in 0 until (assets?.length() ?: 0)) assets!!.getJSONObject(i).let { links[it.optString("name")] = it.optString("browser_download_url") }
+        val links = links(json)
         val esperado = baixarTexto(links.getValue("$nomeApk.sha256")).trim().split(Regex("\\s+")).first().lowercase()
         val arquivo = File(app.cacheDir, "sofaly.apk")
         try {

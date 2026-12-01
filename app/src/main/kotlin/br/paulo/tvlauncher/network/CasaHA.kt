@@ -583,8 +583,6 @@ object CasaHA {
         rodando = true; ui.post(tique)
     }
 
-    fun parar() { rodando = false; ui.removeCallbacks(tique) }
-
     private fun vigiar(ctx: Context) {
         if (!configurado(ctx)) return
         try { publicarEstado(ctx) } catch (_: Exception) {}

@@ -65,7 +65,6 @@ class PlayerListaTela(
     private val tela = Handler(Looper.getMainLooper())
     private val papel = Estilo.TEXTO       // cores do sistema de design (Estilo), como em Filmes e no player (ideia 17)
     private val suave = Estilo.TEXTO_2
-    private val apagado = Estilo.TEXTO_3
     private val ambar = Estilo.ATENCAO
     private val fonteMedia = Fontes.nunito(500)
     private val hora = SimpleDateFormat("HH:mm", Locale.getDefault())

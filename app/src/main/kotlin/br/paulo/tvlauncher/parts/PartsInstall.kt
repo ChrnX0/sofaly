@@ -87,9 +87,7 @@ object PartsInstall {
         }
         val codigo = Atualizador.instalado(app).longVersionCode
         val release = JSONObject(Atualizador.baixarTexto("https://api.github.com/repos/${Config.ATUALIZACAO_REPO}/releases/tags/v$codigo"))
-        val links = HashMap<String, String>()
-        val assets = release.optJSONArray("assets")
-        for (i in 0 until (assets?.length() ?: 0)) assets!!.getJSONObject(i).let { links[it.optString("name")] = it.optString("browser_download_url") }
+        val links = Atualizador.links(release)
         val urlIndice = links[PartsPlan.INDEX] ?: return "v$codigo não tem ${PartsPlan.INDEX}"
         val indice = PartsPlan.parse(Atualizador.baixarTexto(urlIndice))?.takeIf { it.versionCode == codigo }
             ?: return "${PartsPlan.INDEX} de v$codigo ilegível ou de outra versão"
