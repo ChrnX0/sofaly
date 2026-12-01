@@ -40,7 +40,8 @@ object SofyRulesTv {
         }
         rules = after
         if (SofyAi.configured(app) && texts.isNotEmpty()) {
-            val answer = SofyAi.ask(app, SofyRules.SYSTEM, SofyRules.prompt(screen, texts, rules))
+            val answer = SofyAi.ask(app, SofyRules.SYSTEM, SofyRules.prompt(screen, texts, rules,
+                java.text.SimpleDateFormat("HH:mm", java.util.Locale.ROOT).format(java.util.Date())))
             val review = SofyRules.parse(answer, screen, texts, rules, System.currentTimeMillis())
             for (d in review.defects) {
                 Log.w(TAG, "IA em $screen: $d")
