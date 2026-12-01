@@ -142,14 +142,23 @@ object AppsEmDisco {
     private fun guardarPng(dir: File, nome: String, b: Bitmap, antesDeTrocar: () -> Unit): String {
         val f = File(dir, nome)
         if (f.isFile && escritos[nome]?.get() === b) return nome
-        val tmp = File(dir, "$nome.tmp")
-        // Disco cheio: o compress devolve false e deixa um PNG cortado. Ele não pode virar o arquivo de verdade nem entrar
-        // em [escritos] (o atalho de identidade pularia o arquivo para sempre).
-        if (!png(b, tmp) || tmp.length() <= 0L) { tmp.delete(); error("não deu para gravar $nome") }
-        antesDeTrocar()
-        if (!tmp.renameTo(f)) { tmp.delete(); error("não deu para trocar $nome") }
+        trocarArquivo(dir, nome, { png(b, it) }, antesDeTrocar)
         escritos[nome] = java.lang.ref.WeakReference(b)
         return nome
+    }
+
+    /**
+     * Grava [nome] por um .tmp e troca de uma vez. Disco cheio: o compress devolve false e deixa um PNG cortado; ele não
+     * pode virar o arquivo de verdade nem entrar em [escritos] (o atalho de identidade pularia o arquivo para sempre).
+     * [antesDeTrocar] só roda quando o .tmp ficou bom, logo antes da troca. Falhou: o arquivo velho fica e lança erro.
+     * Lógica pura (sem Bitmap), testada no AppsEmDiscoTest, que roda em todo build.
+     */
+    fun trocarArquivo(dir: File, nome: String, escrever: (File) -> Boolean, antesDeTrocar: () -> Unit) {
+        val f = File(dir, nome)
+        val tmp = File(dir, "$nome.tmp")
+        if (!runCatching { escrever(tmp) }.getOrDefault(false) || tmp.length() <= 0L) { tmp.delete(); error("não deu para gravar $nome") }
+        antesDeTrocar()
+        if (!tmp.renameTo(f)) { tmp.delete(); error("não deu para trocar $nome") }
     }
 
     private fun png(b: Bitmap, f: File): Boolean = runCatching { FileOutputStream(f).use { b.compress(Bitmap.CompressFormat.PNG, 100, it) } }.getOrDefault(false)
