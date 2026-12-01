@@ -9,7 +9,10 @@ import java.time.Instant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.After
+import org.junit.Before
 import org.junit.Test
+import java.util.TimeZone
 
 /**
  * Mapa puro do tempo para a foto do fundo "Com o tempo" (plano "Clima", PR 1). Lugar público fixo: o ponto 0°/0°
@@ -21,6 +24,12 @@ class WeatherSceneTest {
     private val MEIO_DIA = Instant.parse("2026-03-20T12:00:00Z").toEpochMilli()
     private val MEIA_NOITE = Instant.parse("2026-03-20T00:00:00Z").toEpochMilli()
     private val MIN = 60_000L
+
+    // O nascer/pôr escolhe o dia local pelo fuso padrão da JVM: fixa UTC para o teste não depender da máquina
+    // (num fuso a mais de ~6 h de UTC o nascer cairia depois do pôr e todo "dia" viraria noite).
+    private val fusoAntes = TimeZone.getDefault()
+    @Before fun fusoUtc() { TimeZone.setDefault(TimeZone.getTimeZone("UTC")) }
+    @After fun fusoDeVolta() { TimeZone.setDefault(fusoAntes) }
 
     /** Cena de dia (meio-dia no lugar fixo), para isolar a regra do código do tempo. */
     private fun dia(codigo: Int, chovendo: Boolean = false) = sceneOf(codigo, chovendo, MEIO_DIA, LAT, LON)
