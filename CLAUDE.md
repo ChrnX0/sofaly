@@ -181,7 +181,7 @@ which references shaped the result.
 - Screen test (idea 96): `./gradlew testReleaseUnitTest -Ptelas` draws the main screens with Robolectric (native
   graphics, 960x540 dp TV, en + pt) into `app/build/telas/` and fails if text shrank, got cut, overlaps other text or
   focus vanished, compared with `app/src/test/telas/referencia.json`. Changed a screen on purpose (or fixed one)? Rerun
-  with `-PtelasAtualizar` and commit the new reference. Workflow `telas.yml` runs it on PRs that touch screens.
+  with `-PtelasAtualizar` and commit the new reference. Workflow `telas.yml` runs it on every PR and every push to `main` (no path filter since 01/12/2026: #874 broke a screen from a file outside the list and passed green).
   Screens that only open with data (dialogs, requests, cast, VOD, simple mode...): `-Ptelas -PcomDados` runs
   `TelasComDadosTest`, which fills fake data (fixtures) and saves photos to `app/build/telas/com-dados/<lang>/` plus a report (never fails).
   The fixtures live in `DadosDeTeste` (per screen; fake AndroidKeyStore `ChaveiroDeTeste`, fake HTTP answers `RedeDeTeste`);

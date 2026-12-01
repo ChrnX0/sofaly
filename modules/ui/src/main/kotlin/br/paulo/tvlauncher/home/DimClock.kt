@@ -25,10 +25,13 @@ import br.paulo.tvlauncher.weather.IconesClima
 import kotlin.math.max
 import kotlin.math.min
 
+/** Creme da dica do guarda-chuva no topo do descanso (era azul de chuva; varredura 01/12/2026: fora da paleta). Público: o SleepingHome usa a mesma. */
+const val COR_DICA_DESCANSO: Int = 0xD9FFF3E6.toInt()
+
 /**
  * O relógio do esmaecer (Paulo, 28/11/2026, versão "D2" de https://claude.ai/artifact/MkDmUhRpwp5pT7ZCaknZnW, com o clima
  * do jeito da foto que ele mandou): a hora grande e fina (a do C) e, embaixo, uma linha só separada por fios finos:
- * data | ícone, temperatura de agora em destaque · máxima/mínima | a dica do guarda-chuva em azul. Mesmos dados e a mesma
+ * data | ícone, temperatura de agora em destaque · máxima/mínima | a dica do guarda-chuva em creme. Mesmos dados e a mesma
  * dica do topo do descanso (SleepingHome.preencher); relê a previsão a cada 15 min enquanto está na tela.
  */
 class DimClock(private val ctx: Context) : LinearLayout(ctx) {
@@ -59,7 +62,7 @@ class DimClock(private val ctx: Context) : LinearLayout(ctx) {
     private val fioTempo = fio()
     private val tempo = LinearLayout(ctx).apply { orientation = HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
     private val fioDica = fio()
-    private val dica = linha().apply { setTextColor(AZUL_CHUVA) }
+    private val dica = linha().apply { setTextColor(COR_DICA_DESCANSO) }
 
     init {
         orientation = VERTICAL
@@ -129,6 +132,5 @@ class DimClock(private val ctx: Context) : LinearLayout(ctx) {
         const val ESCALA_HORA = 2.2f            // 56 sp × 2,2 ≈ 123 sp
         const val SOMBRA = 0x59000000
         const val FIO = 0x73FFFFFF
-        val AZUL_CHUVA = 0xD98EC5FF.toInt()     // o azul da dica no topo do descanso
     }
 }
