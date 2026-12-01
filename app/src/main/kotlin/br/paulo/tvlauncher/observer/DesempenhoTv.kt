@@ -51,19 +51,27 @@ object DesempenhoTv {
     private var obsInicio = 0L
     private var obsMuitoLentos = 0
     private var obsPior = 0.0
+    // Tempo só DENTRO da HOME (revisão do #761): a rodada soma visitas, e o tempo fora (2 h de Netflix) não pode entrar na
+    // duração que separa animação longa de aperto de memória. Trecho = do 1º ao último quadro de uma visita.
+    private var obsTempoFechado = 0L
+    private var obsTrechoDesde = 0L
+    private var obsUltimoQuadro = 0L
     /** A última rodada que virou sinal, em texto curto (vai no contexto do SLOW_HOME). */
     @Volatile var ultimaRodada: String = ""
         private set
 
     private fun julgar(ms: Double) {
         if (SystemClock.uptimeMillis() < contarDesde) return   // montar a tela não conta
-        if (obsQuadros == 0) obsInicio = SystemClock.uptimeMillis()
+        val agora = SystemClock.uptimeMillis()
+        if (obsQuadros == 0) obsInicio = agora
+        if (obsTrechoDesde == 0L) obsTrechoDesde = agora
+        obsUltimoQuadro = agora
         obsQuadros++
         if (ms > limiteMs) obsLentos++
         if (ms > 2 * limiteMs) obsMuitoLentos++
         if (ms > obsPior) obsPior = ms
         if (obsQuadros >= OBS_RODADA) {
-            val resumo = Desempenho.resumoRodada(obsQuadros, obsLentos, obsMuitoLentos, obsPior, SystemClock.uptimeMillis() - obsInicio)
+            val resumo = Desempenho.resumoRodada(obsQuadros, obsLentos, obsMuitoLentos, obsPior, obsTempoFechado + agora - obsTrechoDesde)
             // Arranque do processo (versão nova, reinício): não vira sinal (Desempenho.aquecendo, #714).
             if (Desempenho.aquecendo(obsInicio, android.os.Process.getStartUptimeMillis())) ultimaRodada = "aquecimento: $resumo"
             else {
@@ -81,7 +89,16 @@ object DesempenhoTv {
         if (pesada) acao()
     }
 
-    private fun zerarRodadaObs() { obsQuadros = 0; obsLentos = 0; obsMuitoLentos = 0; obsPior = 0.0 }
+    private fun zerarRodadaObs() {
+        obsQuadros = 0; obsLentos = 0; obsMuitoLentos = 0; obsPior = 0.0
+        obsTempoFechado = 0L; obsTrechoDesde = 0L; obsUltimoQuadro = 0L
+    }
+
+    /** Saiu da HOME: o trecho desta visita entra no tempo da rodada (até o último quadro) e o relógio para. */
+    private fun fecharTrechoObs() {
+        if (obsTrechoDesde != 0L) obsTempoFechado += obsUltimoQuadro - obsTrechoDesde
+        obsTrechoDesde = 0L
+    }
 
     fun ligar(a: Activity) {
         if (ouvinte != null) return
@@ -115,6 +132,7 @@ object DesempenhoTv {
         // nunca chega a 600 quadros sozinha; revisão 30/11/2026). Na thread dos quadros, a mesma do julgar().
         Handler(fio.looper).post {
             if (obsQuadros > 0 && Desempenho.aquecendo(obsInicio, android.os.Process.getStartUptimeMillis())) zerarRodadaObs()
+            else fecharTrechoObs()
         }
         val juntou = synchronized(trava) { parcial.also { parcial = Desempenho.Medida() } }
         if (juntou.total == 0 && juntou.aberturas.isEmpty()) return
