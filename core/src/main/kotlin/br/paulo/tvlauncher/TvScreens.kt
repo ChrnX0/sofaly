@@ -24,11 +24,12 @@ object TvScreens {
     const val GAMES = "JogosActivity"
     const val NIGHTLY_BACKUP = "BackupNoturnoActivity"
     const val ABOUT = "AboutActivity"
+    const val BROWSER = "BrowserActivity"
 
     /** Todas as telas acima (para o teste). */
     val ALL = listOf(
         MAIN, CONFIG, PLAYER, GUEST_WELCOME, APP_QUEUE, PHONE_CAMERA, WAKE_ROUTINE, CONFIRM_ROUTER, WELCOME, MEET_PRO,
-        WIDGET_LAYOUT, GAMES, NIGHTLY_BACKUP, ABOUT,
+        WIDGET_LAYOUT, GAMES, NIGHTLY_BACKUP, ABOUT, BROWSER,
     )
 
     /** Extra da tela de Configurações: qual aba abre (ConfigLauncherActivity.EXTRA_ABA aponta para cá). */
