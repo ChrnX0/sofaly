@@ -146,7 +146,7 @@ class SleepingHome(private val ctx: Context) {
     private val fina: Typeface = Typeface.create("sans-serif-thin", Typeface.NORMAL)
     private val leve: Typeface = Typeface.create("sans-serif-light", Typeface.NORMAL)
     private val lugar = TextView(ctx).apply {
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f); setTextColor(br.paulo.tvlauncher.home.DimClock.COR_DICA); typeface = leve; visibility = View.GONE; maxLines = 1
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f); setTextColor(br.paulo.tvlauncher.home.COR_DICA_DESCANSO); typeface = leve; visibility = View.GONE; maxLines = 1
         setShadowLayer(10 * ctx.resources.displayMetrics.density, 0f, ctx.resources.displayMetrics.density, 0x59000000)
     }
     private val faixa = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
