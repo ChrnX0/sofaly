@@ -61,6 +61,8 @@ class DiagnosticoActivity : Activity() {
     // Número da rodada atual. "Verificar de novo" no meio da carga começa outra rodada; os resultados que chegarem da
     // rodada velha são jogados fora (senão apps e erros apareciam duas vezes na lista nova).
     private var geracao = 0
+    /** A linha da pausa do AdGuard está no meio de um pedido (PIN, pausar ou retomar): OK fica sem efeito até acabar. */
+    private var pausaOcupada = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -230,10 +232,14 @@ class DiagnosticoActivity : Activity() {
      * também tira o filtro das crianças, então pede o PIN dos pais (o do painel; o das crianças não vale aqui).
      */
     private fun alternarPausa(linha: TextView, g: Int) {
+        // Um pedido por vez: um 2º OK enquanto o 1º roda dava "não consegui" falso ou desfazia a pausa logo em seguida.
+        if (pausaOcupada) return
+        pausaOcupada = true
         val app = applicationContext
         val titulo = (linha.tag as? Conteudo)?.titulo ?: getString(R.string.adg_pausar)
         linha.montarLinha(titulo, getString(R.string.diag_verificando), -1, linha.hasFocus())
         fun depois(ok: Boolean) = ui.post {
+            pausaOcupada = false
             if (isDestroyed) return@post
             if (!ok) TvNotice.quick(this, "AdGuard DNS", getString(R.string.adg_falhou), 4)
             mostrarPausa(linha, g)
@@ -248,11 +254,11 @@ class DiagnosticoActivity : Activity() {
             }
             val pin = AdGuardStore.familiaLigada(app) && PainelArmazem.temPin(app)
             ui.post {
-                if (isDestroyed || g != geracao) return@post
+                if (isDestroyed || g != geracao) { pausaOcupada = false; return@post }
                 if (!pin) { pausar(); return@post }
-                PinTv.pedir(this, getString(R.string.adg_pin)) { certo ->
+                PinTv.pedir(this, getString(R.string.adg_pin), aoCancelar = { pausaOcupada = false; mostrarPausa(linha, g) }) { certo ->
                     if (certo) pausar()
-                    else { TvNotice.quick(this, getString(R.string.adg_pin), getString(R.string.trava_home_errado), 4); mostrarPausa(linha, g) }
+                    else { pausaOcupada = false; TvNotice.quick(this, getString(R.string.adg_pin), getString(R.string.trava_home_errado), 4); mostrarPausa(linha, g) }
                 }
             }
         }

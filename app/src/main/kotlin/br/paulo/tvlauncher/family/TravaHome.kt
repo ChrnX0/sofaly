@@ -47,7 +47,11 @@ object TravaHome {
  * Confere fora da thread da tela: o PBKDF2 passa de 1 s na TV.
  */
 object PinTv {
-    fun pedir(act: Activity, titulo: String, familia: Boolean = false, resultado: (Boolean) -> Unit) {
+    /**
+     * [aoCancelar]: chamado quando a pessoa sai sem digitar (Cancelar ou VOLTAR), para quem esperava a resposta não
+     * ficar preso em "Verificando…" (revisão de 01/12/2026). [resultado] só vem quando houve um PIN para conferir.
+     */
+    fun pedir(act: Activity, titulo: String, familia: Boolean = false, aoCancelar: (() -> Unit)? = null, resultado: (Boolean) -> Unit) {
         val campo = EditText(act).apply {
             inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
             isSingleLine = true
@@ -65,7 +69,8 @@ object PinTv {
         }
         val d = CaixaTv(act).setTitle(titulo).setView(moldura)
             .setPositiveButton(android.R.string.ok) { _, _ -> conferir() }
-            .setNegativeButton(android.R.string.cancel, null).create()
+            .setNegativeButton(android.R.string.cancel) { _, _ -> aoCancelar?.invoke() }
+            .setOnCancelListener { aoCancelar?.invoke() }.create()
         campo.setOnEditorActionListener { _, a, _ ->
             if (a == EditorInfo.IME_ACTION_DONE || a == EditorInfo.IME_ACTION_GO) { d.dismiss(); conferir(); true } else false
         }

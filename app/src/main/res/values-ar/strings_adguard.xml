@@ -7,4 +7,5 @@
     <string name="adg_retomar">الحظر مرة أخرى الآن</string>
     <string name="adg_pin">رمز PIN للوالدين لإيقاف الحظر</string>
     <string name="adg_falhou">تعذّر تغيير DNS التلفاز</string>
+    <string name="adg_volta_falhou">لم يستجب AdGuard، لذا يبقى الحظر متوقفًا مؤقتًا. سيواصل التلفاز المحاولة تلقائيًا.</string>
 </resources>

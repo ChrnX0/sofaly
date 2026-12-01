@@ -7,4 +7,5 @@
     <string name="adg_retomar">Blocca di nuovo ora</string>
     <string name="adg_pin">PIN dei genitori per sospendere il blocco</string>
     <string name="adg_falhou">Impossibile cambiare il DNS della TV</string>
+    <string name="adg_volta_falhou">AdGuard non ha risposto, il blocco resta in pausa. La TV riproverà da sola.</string>
 </resources>

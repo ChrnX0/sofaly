@@ -7,4 +7,5 @@
     <string name="adg_retomar">Blokker igjen nå</string>
     <string name="adg_pin">Foreldre-PIN for å sette blokkering på pause</string>
     <string name="adg_falhou">Klarte ikke å endre DNS-en til TV-en</string>
+    <string name="adg_volta_falhou">AdGuard svarte ikke, så blokkeringen er fortsatt satt på pause. TV-en prøver igjen selv.</string>
 </resources>

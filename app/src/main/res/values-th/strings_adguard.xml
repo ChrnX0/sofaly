@@ -7,4 +7,5 @@
     <string name="adg_retomar">บล็อกอีกครั้งตอนนี้</string>
     <string name="adg_pin">PIN ผู้ปกครองเพื่อหยุดการบล็อกชั่วคราว</string>
     <string name="adg_falhou">เปลี่ยน DNS ของทีวีไม่ได้</string>
+    <string name="adg_volta_falhou">AdGuard ไม่ตอบสนอง การบล็อกจึงยังหยุดชั่วคราวอยู่ ทีวีจะลองใหม่เอง</string>
 </resources>
