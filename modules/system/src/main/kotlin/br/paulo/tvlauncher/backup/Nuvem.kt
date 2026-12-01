@@ -228,7 +228,8 @@ object Nuvem {
     private fun ler(c: HttpURLConnection): Resposta {
         val cod = c.responseCode
         val corpo = (if (cod in 200..299) c.inputStream else c.errorStream)?.use { s ->
-            s.readBytes().let { if (it.size > 8 * 1024 * 1024) throw IOException("resposta grande demais") else String(it, Charsets.UTF_8) }
+            // Teto na leitura (antes lia tudo e só depois conferia o tamanho: o teto não protegia a memória).
+            (Http.readLimited(s, 8 * 1024 * 1024, cut = false) ?: throw IOException("resposta grande demais")).toString(Charsets.UTF_8)
         }.orEmpty()
         c.disconnect()
         return Resposta(cod, corpo)

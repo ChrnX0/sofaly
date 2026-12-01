@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.DeviceName
 import br.paulo.tvlauncher.KeystoreAes
 import br.paulo.tvlauncher.TvNotice
@@ -485,11 +486,7 @@ object CasaHA {
             corpo?.let { b -> c.outputStream.use { it.write(b.toByteArray()) } }
             if (c.responseCode == 401) throw Erro("o Home Assistant recusou o token")
             if (c.responseCode !in 200..299) throw Erro("o Home Assistant respondeu ${c.responseCode}")
-            return c.inputStream.use { ent ->
-                val s = java.io.ByteArrayOutputStream(); val b = ByteArray(16 * 1024)
-                while (true) { val n = ent.read(b); if (n < 0) break; s.write(b, 0, n); if (s.size() > limite) throw Erro("resposta grande demais") }
-                s.toByteArray()
-            }
+            return c.inputStream.use { ent -> Http.readLimited(ent, limite, cut = false) ?: throw Erro("resposta grande demais") }
         } catch (ex: Erro) { throw ex
         } catch (ex: java.net.ConnectException) { throw SemConexao("não consegui falar com o Home Assistant: ${ex.javaClass.simpleName}")
         } catch (ex: java.net.SocketTimeoutException) { throw SemConexao("não consegui falar com o Home Assistant: ${ex.javaClass.simpleName}")

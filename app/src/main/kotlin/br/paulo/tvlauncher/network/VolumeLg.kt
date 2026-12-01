@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.Http
 import android.content.Context
 import android.os.SystemClock
 import android.util.Log
@@ -325,9 +326,7 @@ object VolumeLg {
             val codigo = c.responseCode
             val texto = (if (codigo in 200..299) c.inputStream else c.errorStream)?.use { s ->
                 // Lê no máximo 16 KB: a varredura bate na 8080 de 254 aparelhos, e uma câmera que manda vídeo enchia a memória.
-                val buf = ByteArray(16 * 1024); var n = 0
-                while (n < buf.size) { val r = s.read(buf, n, buf.size - n); if (r < 0) break; n += r }
-                String(buf, 0, n, Charsets.UTF_8)
+                Http.readLimited(s, 16 * 1024, cut = true)!!.toString(Charsets.UTF_8)
             }.orEmpty()
             codigo to texto
         } catch (_: Exception) { null } finally { c?.disconnect() }
