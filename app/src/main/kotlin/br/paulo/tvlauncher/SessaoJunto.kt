@@ -9,13 +9,11 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
-import android.os.Bundle
 import android.util.Log
 import br.paulo.tvlauncher.listen.SomNoFone
 import br.paulo.tvlauncher.network.Cenas
 import br.paulo.tvlauncher.network.EntreTvs
 import br.paulo.tvlauncher.player.JuntoRegras
-import org.json.JSONArray
 import org.json.JSONObject
 
 /**
@@ -224,16 +222,6 @@ object SessaoJunto {
         ?: (convitePendente()?.let { "convite de ${it.de}: ${it.titulo}" } ?: "nenhuma")
 }
 
-/** Player -> principal (não exportado; o player está em ":player"). */
-class JuntoReceiver : BroadcastReceiver() {
-    override fun onReceive(ctx: Context, intent: Intent) {
-        when (intent.action) {
-            SessaoJunto.ACAO_LOCAL -> SessaoJunto.doPlayer(ctx, intent)
-            ContinuarOutraTv.ACAO_ENVIAR -> ContinuarOutraTv.doPlayer(ctx, intent)
-        }
-    }
-}
-
 /**
  * O lado do player (processo ":player"): uma instância por tela de vídeo. Recebe os eventos da outra TV e manda os
  * daqui. Quem usa: VodActivity (filmes, séries, arquivos) e PlayerActivity (canais: só "mesmo canal" e reações).
@@ -368,80 +356,5 @@ class JuntoNoPlayer(private val a: Activity, private val aplicar: (tocando: Bool
             return
         }
         Estilo.lista(a, a.getString(R.string.junto_escolher), tvs.map { it.second }) { i -> convidar(tvs[i].first, titulo) }
-    }
-}
-
-/**
- * Cartões da Sessão junto no processo principal: o convite recebido ("Sala chama para assistir X junto · Entrar /
- * Agora não"). Também guarda a lista de TVs para o player (ele não tem a do túnel): ver [JuntoTvsProvider].
- */
-class SessaoJuntoActivity : Activity() {
-    companion object {
-        const val EXTRA_MODO = "modo"
-        const val MODO_CONVITE = "convite"
-    }
-
-    override fun onCreate(b: Bundle?) {
-        super.onCreate(b)
-        if (VigiaAtualizacao.fechada(this)) return
-        val c = SessaoJunto.convitePendente() ?: run { finish(); return }
-        val nome = EntreTvs.nome(this, c.de)
-        val canal = JuntoRegras.tipoDaChave(c.chave) == JuntoRegras.Tipo.CANAL
-        val agoraNao = Estilo.botao(this, getString(R.string.junto_agora_nao), primario = false).apply {
-            setOnClickListener { SessaoJunto.recusar(); finish() }
-        }
-        val entrar = Estilo.botao(this, getString(R.string.junto_entrar)).apply {
-            setOnClickListener {
-                SessaoJunto.aceitar(this@SessaoJuntoActivity)
-                // Canal: abre a TV ao vivo; ela procura o canal pelo nome (o id muda de lista para lista).
-                if (canal) try {
-                    startActivity(Intent(this@SessaoJuntoActivity, PlayerActivity::class.java))
-                } catch (_: Exception) {}
-                finish()
-            }
-        }
-        val texto = getString(if (canal) R.string.junto_convite_canal else R.string.junto_convite_texto, c.titulo)
-        setContentView(Estilo.dialogo(this, null, getString(R.string.junto_convite_titulo, nome), texto, listOf(agoraNao, entrar), larguraDp = 760))
-        entrar.post { entrar.requestFocus() }
-    }
-}
-
-/** Lista das TVs da conta para o processo do player (JSON curto), lida por ContentResolver.call. Não exportado. */
-class JuntoTvsProvider : android.content.ContentProvider() {
-    override fun onCreate() = true
-    override fun call(method: String, arg: String?, extras: Bundle?): Bundle? {
-        val ctx = context ?: return null
-        return when (method) {
-            "tvs" -> Bundle().apply { putString("tvs", JSONArray(EntreTvs.outras(ctx).filter { it.online }.map { it.host }).toString()) }
-            // Assistir junto: também as casas do relay, já com o nome para mostrar (o player não lê a lista delas).
-            "junto" -> Bundle().apply {
-                putString("tvs", JSONArray().apply {
-                    EntreTvs.paraJunto(ctx).filter { it.online }.forEach { put(JSONObject().put("host", it.host).put("nome", EntreTvs.nome(ctx, it.host))) }
-                }.toString())
-            }
-            else -> null
-        }
-    }
-    override fun query(u: android.net.Uri, p: Array<out String>?, s: String?, a: Array<out String>?, o: String?) = null
-    override fun getType(u: android.net.Uri): String? = null
-    override fun insert(u: android.net.Uri, v: android.content.ContentValues?) = null
-    override fun delete(u: android.net.Uri, s: String?, a: Array<out String>?) = 0
-    override fun update(u: android.net.Uri, v: android.content.ContentValues?, s: String?, a: Array<out String>?) = 0
-
-    companion object {
-        fun autoridade(ctx: Context) = "${ctx.packageName}.juntotvs"
-        /** Do processo do player: as TVs online da conta (bloqueia pouco: só lê memória do principal). */
-        fun tvs(ctx: Context): List<String> = try {
-            val b = ctx.contentResolver.call(android.net.Uri.parse("content://${autoridade(ctx)}"), "tvs", null, null)
-            val a = JSONArray(b?.getString("tvs") ?: "[]")
-            (0 until a.length()).map { a.getString(it) }
-        } catch (_: Exception) { emptyList() }
-
-        /** Do processo do player: (host, nome) de quem pode assistir junto, contando as casas do relay. */
-        fun junto(ctx: Context): List<Pair<String, String>> = try {
-            val b = ctx.contentResolver.call(android.net.Uri.parse("content://${autoridade(ctx)}"), "junto", null, null)
-            val a = JSONArray(b?.getString("tvs") ?: "[]")
-            (0 until a.length()).mapNotNull { a.optJSONObject(it) }.map { it.optString("host") to it.optString("nome") }
-        } catch (_: Exception) { emptyList() }
     }
 }

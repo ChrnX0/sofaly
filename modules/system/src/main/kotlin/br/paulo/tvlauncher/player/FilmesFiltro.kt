@@ -1,6 +1,5 @@
 package br.paulo.tvlauncher.player
 
-import br.paulo.tvlauncher.FilmesActivity
 import kotlin.random.Random
 
 /**

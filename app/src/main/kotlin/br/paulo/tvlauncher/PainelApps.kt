@@ -3,7 +3,6 @@ package br.paulo.tvlauncher
 import android.app.PendingIntent
 import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
-import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
@@ -432,15 +431,4 @@ object PainelApps {
     /** Como [naTela] descreve um pacote que acabou de ir para a frente (usado também pelos eventos ao vivo do painel). */
     fun rotuloNaTela(ctx: Context, pacote: String): String =
         if (pacote == ctx.packageName) "na tela inicial" else infoApp(ctx, pacote)?.let { nome(ctx.packageManager, it) } ?: pacote
-}
-
-/** Recebe o resultado do PackageInstaller (desinstalar e instalar, ver PainelApps). Não exportado: só o nosso PendingIntent chega. */
-class ResultadoDesinstalarReceiver : BroadcastReceiver() {
-    override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action != PainelApps.ACAO_RESULTADO) return
-        val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
-        val mensagem = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)
-        Log.i("TvLauncher.PainelApps", "resultado desinstalar id=${intent.getIntExtra("id", -1)} status=$status $mensagem")
-        PainelApps.resultado(intent.getIntExtra("id", -1), status, mensagem)
-    }
 }

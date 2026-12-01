@@ -2,21 +2,13 @@ package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Planos
-import br.paulo.tvlauncher.settings.PlanosTv
-import android.app.Activity
 import android.content.Context
-import android.os.Bundle
-import android.view.Gravity
-import android.widget.ImageView
-import android.widget.LinearLayout
 import br.paulo.tvlauncher.family.Mural
 import br.paulo.tvlauncher.family.Recado
 import br.paulo.tvlauncher.family.RecadoImagem
 import br.paulo.tvlauncher.mcp.McpServidor
 import br.paulo.tvlauncher.mcp.TunelTailscale
 import br.paulo.tvlauncher.network.Cenas
-import br.paulo.tvlauncher.network.EntreTvs
-import br.paulo.tvlauncher.panel.QrCodigo
 import br.paulo.tvlauncher.screensaver.FotosProtetor
 import java.security.MessageDigest
 
@@ -122,71 +114,4 @@ object FamiliaConectada {
         if (t != null) Mural.editar(app) { Mural.adicionar(it, Mural.Lista.RECADOS, "$quem: $t") }
         return null
     }
-}
-
-/** Configurações › Família › Família conectada: o QR do link (para mandar aos parentes) e trocar ou desligar. */
-class FamiliaConectadaActivity : Activity() {
-    override fun onCreate(b: Bundle?) {
-        super.onCreate(b)
-        montar()
-    }
-
-    private fun montar() {
-        if (!FamiliaConectada.ligado(this)) FamiliaConectada.novoLink(this)
-        val link = FamiliaConectada.link(this)
-        val raiz = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            background = Estilo.fundoTela(context)
-            setPaddingRelative(dp(Estilo.MARGEM_LATERAL), dp(Estilo.MARGEM_VERTICAL + 9), dp(Estilo.MARGEM_LATERAL), dp(Estilo.MARGEM_VERTICAL))
-        }
-        val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        col.addView(Estilo.tituloTela(this, getString(R.string.famc_titulo)))
-        col.addView(Estilo.texto(this, Estilo.Papel.CORPO, getString(if (link != null) R.string.famc_texto else R.string.famc_sem_tunel)).apply { textSize = 20f },
-            LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16) })
-        val pronto = Estilo.linhaOpcao(this, getString(R.string.fp_fechar)).apply { setOnClickListener { finish() } }   // era "Começar"
-        col.addView(pronto, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(20) })
-        // Degrau 4: recado em vídeo. Opt-in de quem mora aqui (desligado de fábrica) e a lista dos que chegaram.
-        col.addView(Estilo.linhaOpcao(this, getString(R.string.vid_aceitar), getString(R.string.vid_aceitar_det),
-            Estilo.valor(this, getString(if (RecadoVideo.aceita(this)) R.string.rec_ligado else R.string.rec_desligado), seta = false)).apply {
-            setOnClickListener {
-                val a = this@FamiliaConectadaActivity
-                if (!RecadoVideo.aceita(a) && !PlanosTv.pedir(a, Planos.Recurso.RECADO_VIDEO)) return@setOnClickListener   // ligar: Pro
-                RecadoVideo.definirAceita(a, !RecadoVideo.aceita(a)); recreateOnce()
-            }
-        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-        if (RecadoVideo.lista(this).isNotEmpty()) col.addView(Estilo.linhaOpcao(this, getString(R.string.vid_lista),
-            getString(R.string.vid_quantos, RecadoVideo.lista(this).size)).apply {
-            setOnClickListener { startActivity(android.content.Intent(this@FamiliaConectadaActivity, RecadoVideoActivity::class.java)) }
-        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-        // Degrau 4: as TVs da mesma conta conversam (Sessão junto, Continuar em outra TV). Opt-in, desligado de fábrica.
-        col.addView(Estilo.linhaOpcao(this, getString(R.string.junto_tvs), getString(R.string.junto_tvs_det),
-            Estilo.valor(this, getString(if (EntreTvs.ligado(this)) R.string.rec_ligado else R.string.rec_desligado), seta = false)).apply {
-            setOnClickListener {
-                val a = this@FamiliaConectadaActivity
-                // Ligar as TVs da família pede ao menos o Pro (Continuar em outra TV); o convite da sessão junto pede o Ultra.
-                if (!EntreTvs.ligado(a) && !PlanosTv.pedir(a, Planos.Recurso.CONTINUAR_OUTRA_TV)) return@setOnClickListener
-                EntreTvs.definir(a, !EntreTvs.ligado(a)); recreateOnce()
-            }
-        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-        col.addView(Estilo.linhaOpcao(this, getString(R.string.famc_trocar), getString(R.string.famc_trocar_det)).apply {
-            setOnClickListener { FamiliaConectada.novoLink(this@FamiliaConectadaActivity); recreateOnce() }
-        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-        col.addView(Estilo.linhaOpcao(this, getString(R.string.famc_desligar)).apply {
-            setOnClickListener { FamiliaConectada.desligar(this@FamiliaConectadaActivity); finish() }
-        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-        // Auditoria de telas (27/11/2026): os cartões tinham 300 dp e cortavam o texto ("junto e passar…"), e a coluna
-        // passava da altura da tela. Agora ocupam a largura da coluna e a coluna rola.
-        val rolagem = android.widget.ScrollView(this).apply { isVerticalScrollBarEnabled = false; addView(col) }
-        raiz.addView(rolagem, LinearLayout.LayoutParams(0, -1, 1f))
-        if (link != null) {
-            val lado = (resources.displayMetrics.heightPixels * 0.55f).toInt()
-            raiz.addView(ImageView(this).apply { setImageBitmap(QrCodigo.bitmap(link, lado)) },
-                LinearLayout.LayoutParams(lado, lado).apply { marginStart = dp(40) })
-        }
-        setContentView(raiz)
-        pronto.requestFocus()
-    }
-
-    private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 }
