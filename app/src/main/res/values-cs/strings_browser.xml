@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browser_back">Zpět</string>
+    <string name="browser_address">Adresa nebo hledání</string>
+    <string name="browser_home">Úvodní stránka</string>
+    <string name="browser_play">Přehrát v Sofaly</string>
+    <string name="browser_open_title">Otevřít adresu nebo hledat</string>
+    <string name="browser_open_hint">Zadejte adresu nebo hledaný výraz</string>
+    <string name="browser_video_title">Video z webu %1$s</string>
+</resources>

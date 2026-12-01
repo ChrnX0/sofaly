@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browser_back">返回</string>
+    <string name="browser_address">网址或搜索</string>
+    <string name="browser_home">起始页</string>
+    <string name="browser_play">在 Sofaly 中播放</string>
+    <string name="browser_open_title">打开网址或搜索</string>
+    <string name="browser_open_hint">输入网址或要搜索的内容</string>
+    <string name="browser_video_title">来自 %1$s 的视频</string>
+</resources>

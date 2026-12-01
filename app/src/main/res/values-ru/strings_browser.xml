@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browser_back">Назад</string>
+    <string name="browser_address">Адрес или поиск</string>
+    <string name="browser_home">Главная страница</string>
+    <string name="browser_play">Воспроизвести в Sofaly</string>
+    <string name="browser_open_title">Открыть адрес или найти</string>
+    <string name="browser_open_hint">Введите адрес или поисковый запрос</string>
+    <string name="browser_video_title">Видео с %1$s</string>
+</resources>

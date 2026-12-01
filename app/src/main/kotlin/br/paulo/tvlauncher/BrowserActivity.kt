@@ -78,7 +78,7 @@ class BrowserActivity : Activity() {
         }
         raiz.addView(web, FrameLayout.LayoutParams(-1, -1).apply { topMargin = dp(64) })
 
-        titulo = Estilo.texto(this, Estilo.Papel.CORPO).apply { setTextColor(Estilo.TEXTO_3); maxLines = 1 }
+        titulo = Estilo.tituloTela(this, "").apply { setTextColor(Estilo.TEXTO_3) }
         botaoVideo = Estilo.botao(this, getString(R.string.browser_play)).apply {
             visibility = View.GONE
             setOnClickListener { tocarNoSofaly() }
@@ -176,7 +176,7 @@ class BrowserActivity : Activity() {
 
     private fun pedirEndereco() {
         val campo = EditText(this).apply {
-            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI; isSingleLine = true; textSize = 20f
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI; isSingleLine = true
             hint = getString(R.string.browser_open_hint)
         }
         val moldura = FrameLayout(this).apply {
