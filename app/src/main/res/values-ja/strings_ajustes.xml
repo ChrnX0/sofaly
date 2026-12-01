@@ -97,7 +97,7 @@
     <string name="pl_basico">ベーシック</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
-    <string name="pl_basico_itens">• ホーム画面、スクリーンセーバー\n• アラーム、かんたん画面\n• プレーヤーとラジオ\n• IPTV リスト 1 件\n• テーマ 2 種</string>
+    <string name="pl_basico_itens">• ホーム画面、スクリーンセーバー\n• アラーム、かんたん画面\n• プレーヤーとラジオ\n• IPTV リスト 1 件\n• テーマ 3 種と自分の写真</string>
     <string name="pl_pro_itens">• ベーシックの全機能\n• 複数の IPTV リスト、録画\n• Web パネルの全機能\n• Claude、ルーティン、Home Assistant\n• 全テーマ、クラウドバックアップ</string>
     <string name="pl_ultra_itens">• Pro の全機能\n• より正確な天気(3 モデル)\n• 充実した映画ページ\n• 自動字幕\n• テレビ 3 台まで</string>
     <string name="pl_qr">スマホで読み取って、価格の確認と購入ができます。</string>
@@ -105,6 +105,7 @@
     <string name="pl_assinar_preco">登録する · %1$s</string>
     <string name="pl_seu_plano">ご利用中のプラン</string>
     <string name="pl_loja_indisponivel">Google Play で購入画面を開けませんでした。インターネットを確認してもう一度お試しください。</string>
+    <string name="pl_promessa">無料のものはずっと無料。ベーシックの機能が有料プランに移ることはありません。</string>
     <string name="atu_pela_play">アップデートは Google Play から届きます。</string>
     <string name="cfg_sec_tema">テーマと背景</string>
     <string name="cfg_sec_leitura">読みやすさ</string>

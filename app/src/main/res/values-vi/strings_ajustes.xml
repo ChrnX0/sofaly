@@ -103,7 +103,7 @@
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
-    <string name="pl_basico_itens">• Màn hình chính, trình bảo vệ màn hình\n• Báo thức, màn hình dễ dùng\n• Trình phát và radio\n• 1 danh sách IPTV\n• 2 giao diện</string>
+    <string name="pl_basico_itens">• Màn hình chính, trình bảo vệ màn hình\n• Báo thức, màn hình dễ dùng\n• Trình phát và radio\n• 1 danh sách IPTV\n• 3 giao diện và ảnh của riêng bạn</string>
     <string name="pl_pro_itens">• Mọi thứ trong Basic\n• Nhiều danh sách IPTV, ghi hình\n• Bảng điều khiển web đầy đủ\n• Claude, thói quen, Home Assistant\n• Mọi giao diện, sao lưu đám mây</string>
     <string name="pl_ultra_itens">• Mọi thứ trong Pro\n• Thời tiết tốt hơn (3 mô hình)\n• Trang phim phong phú\n• Phụ đề tự động\n• Tối đa 3 TV</string>
     <string name="pl_qr">Quét bằng điện thoại để xem giá và mua.</string>
@@ -111,6 +111,7 @@
     <string name="pl_assinar_preco">Đăng ký · %1$s</string>
     <string name="pl_seu_plano">Gói của bạn</string>
     <string name="pl_loja_indisponivel">Google Play không mở được giao dịch mua. Hãy kiểm tra internet và thử lại.</string>
+    <string name="pl_promessa">Miễn phí thì mãi miễn phí: không có gì trong Basic bị chuyển sang gói trả phí.</string>
     <string name="atu_pela_play">Cập nhật đến từ Google Play.</string>
     <string name="cfg_sec_tema">Chủ đề và nền</string>
     <string name="cfg_sec_leitura">Đọc</string>

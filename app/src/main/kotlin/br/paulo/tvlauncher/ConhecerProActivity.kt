@@ -79,6 +79,10 @@ class ConhecerProActivity : Activity() {
                 LinearLayout.LayoutParams(dp(200), -2).apply { topMargin = dp(8) })
         }, LinearLayout.LayoutParams(-2, -2))
         raiz.addView(linha, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(20) })
+        // A promessa (Paulo, 01/12/2026): o que é grátis continua grátis. Nada do Básico passa para um plano pago
+        // (PlanosTest.promessaDoBasico). A página dos planos do site recebe a mesma frase quando o Paulo aprovar as fotos.
+        raiz.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.pl_promessa)),
+            LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(16) })
         setContentView(raiz)
         (linha.getChildAt(3) ?: linha.getChildAt(1))?.requestFocus()
     }
