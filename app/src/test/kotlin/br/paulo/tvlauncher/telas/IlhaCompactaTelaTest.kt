@@ -7,6 +7,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.CodeSource
 import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.home.chipsVivos
 import br.paulo.tvlauncher.home.compactarSoIcone
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -66,6 +67,18 @@ class IlhaCompactaTelaTest {
         assertEquals(antes, p.paddingStart)
     }
 
+    /** Revisão do #832: o rolo da gaveta (HorizontalScrollView, focável de fábrica) escondia os chips de [chipsVivos]. */
+    @Test fun chipsVivosPulamORoloEAchamOsChips() {
+        fun chip(visivel: Boolean) = LinearLayout(ctx).apply { isFocusable = true; visibility = if (visivel) View.VISIBLE else View.GONE }
+        val a = chip(true); val b = chip(true); val oculto = chip(false)
+        val chips = LinearLayout(ctx).apply { addView(a); addView(oculto); addView(b) }
+        val rolo = android.widget.HorizontalScrollView(ctx).apply { addView(chips) }   // focável, como nasce
+        val gaveta = LinearLayout(ctx).apply { addView(rolo) }
+        assertEquals("os chips visíveis, não o rolo", listOf<View>(a, b), chipsVivos(gaveta))
+        a.visibility = View.GONE; b.visibility = View.GONE
+        assertTrue("sem item vivo a lista é vazia (a ilha não pega foco)", chipsVivos(gaveta).isEmpty())
+    }
+
     @Test fun mudancasNaIlhaPedemMedidaNova() {
         val l = CodeSource.file("HomeIsland.kt").readLines()
         fun corpo(inicio: String): List<String> {
@@ -83,6 +96,7 @@ class IlhaCompactaTelaTest {
         assertTrue("a gaveta não fica no centro", gaveta.any { "CENTER_HORIZONTAL" in it && "FrameLayout.LayoutParams" in it })
         assertTrue("a ilha pega foco sem item vivo", corpo("internal fun MainActivity.atualizarFocoDaIlha(").any { "tem && " in it })
         assertTrue("muitos chips não rolam (o foco parava num chip de largura 0)", gaveta.any { "HorizontalScrollView" in it })
+        assertTrue("o rolo da gaveta fica focável e esconde os chips", gaveta.any { "isFocusable = false" in it })
         val abrir = corpo("internal fun MainActivity.abrirGaveta(")
         val i = abrir.indexOfFirst { "requestFocus()" in it }; val j = abrir.indexOfFirst { "isFocusable = false" in it }
         assertTrue("a pílula perde o focável antes de o chip ter o foco (a gaveta pisca e fecha)", i in 0 until j)
