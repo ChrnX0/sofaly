@@ -29,7 +29,7 @@ object SofyRecipesTv {
             Http.getTextOrNull(URL_RECIPES, maxBytes = 256 * 1024)?.let { text ->
                 // Só guarda o que passou pela assinatura; sem ela (ou velha) fica a lista anterior.
                 val inner = SofyRecipes.open(runCatching { JSONObject(text) }.getOrNull(), now)
-                if (inner == null) ObserverTv.logShadow(app, "recipes_refused", "assinatura, versão ou data")
+                if (inner == null) ObserverStore.logShadow(app, "recipes_refused", "assinatura, versão ou data")
                 else {
                     p.edit().putString("list", inner.toString()).apply()
                     SofyBusTv.emit(app, SofyBus.Source.SOFY, "recipes_received", detail = "${SofyRecipes.parse(inner).size} receitas")
@@ -59,7 +59,7 @@ object SofyRecipesTv {
             val s = score.optJSONObject(r.id) ?: JSONObject().put("hit", 0).put("miss", 0)
             val k = if (v == SofyRecipes.Verdict.HIT) "hit" else "miss"
             score.put(r.id, s.put(k, s.optInt(k) + 1))
-            ObserverTv.logShadow(app, "recipe_shadow", "${r.id} ${v.name} (receita: ${r.tools.joinToString(",")})")
+            ObserverStore.logShadow(app, "recipe_shadow", "${r.id} ${v.name} (receita: ${r.tools.joinToString(",")})")
         }
         if (mudou) p.edit().putString("score", score.toString())
             .putString("judged", org.json.JSONArray(seen.takeLast(MAX_JUDGED)).toString()).apply()

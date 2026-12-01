@@ -21,7 +21,7 @@ object SofyNormsTv {
     private const val INCOMPLETE = "_incomplete"
     private const val KEY_LAST = "norms_last"
 
-    private fun prefs(ctx: Context) = ctx.getSharedPreferences(ObserverTv.PREFS, Context.MODE_PRIVATE)
+    private fun prefs(ctx: Context) = ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE)
 
     /** Número do dia local (dias desde 1970 no fuso da TV) e o começo dele em ms. */
     private fun dayOf(ms: Long): Pair<Int, Long> {
@@ -74,9 +74,9 @@ object SofyNormsTv {
         if (done.isNotEmpty()) e.putString(KEY, SofyNorms.toJson(book))
             .putString(KEY_LAST, JSONArray().apply { found.forEach { put(JSONObject().put("kind", it.kind.name).put("key", it.key).put("why", it.detail)) } }.toString())
         e.apply()
-        for (f in newNormal) ObserverTv.logShadow(app, "norm_new", "${f.key}: ${f.detail} (${SofyNorms.ACCEPT_AFTER} dias seguidos = novo normal)")
+        for (f in newNormal) ObserverStore.logShadow(app, "norm_new", "${f.key}: ${f.detail} (${SofyNorms.ACCEPT_AFTER} dias seguidos = novo normal)")
         for (f in found) {
-            ObserverTv.logShadow(app, "norm_broken", "${f.kind.name} ${f.key}: ${f.detail}")
+            ObserverStore.logShadow(app, "norm_broken", "${f.kind.name} ${f.key}: ${f.detail}")
             runCatching { Diario.anotar(app, "tv", "Sofy: fora do normal da casa", "${f.key}: ${f.detail}") }
             SofyRepairTv.signal(app, SofyRepair.Type.INCOHERENT, "norm:${f.key}".take(90), "${f.kind.name} ${f.detail}")
         }

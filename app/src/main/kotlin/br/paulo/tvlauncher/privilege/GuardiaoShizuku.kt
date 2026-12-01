@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.ActiveNetwork
 import android.app.AlarmManager
 import android.content.Context
 import android.net.ConnectivityManager
@@ -300,9 +301,8 @@ object GuardiaoShizuku {
 
     /** Espera até 60 s por um Wi-Fi conectado. */
     private fun esperarWifi(app: Context): Boolean {
-        val cm = app.getSystemService(ConnectivityManager::class.java) ?: return false
         repeat(60) {
-            if (cm.getNetworkCapabilities(cm.activeNetwork)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true) return true
+            if (ActiveNetwork.isWifi(app)) return true
             Thread.sleep(1000)
         }
         return false

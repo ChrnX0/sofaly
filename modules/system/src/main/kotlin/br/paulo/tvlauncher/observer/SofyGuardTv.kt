@@ -24,7 +24,7 @@ object SofyGuardTv {
     @Volatile private var lostAt = 0L
     private val stuckAt = HashMap<Int, Long>()
 
-    private fun prefs(ctx: Context) = ctx.getSharedPreferences(ObserverTv.PREFS, Context.MODE_PRIVATE)
+    private fun prefs(ctx: Context) = ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE)
 
     /** No funil das teclas (thread principal): barato, só conta. Nunca engole a tecla. */
     fun key(ctx: Context, e: KeyEvent) {
@@ -49,7 +49,7 @@ object SofyGuardTv {
         // Disco e travas do ObserverTv fora da thread principal: aqui estamos no funil das teclas (revisor, 25/11/2026).
         Fundo.rodar("sofy-perdido") {
             SofyBusTv.emit(app, SofyBus.Source.SOFY, "lost_help")
-            ObserverTv.logShadow(app, "lost_help", "VOLTAR/INÍCIO repetidos sem navegar: mostrei como voltar")
+            ObserverStore.logShadow(app, "lost_help", "VOLTAR/INÍCIO repetidos sem navegar: mostrei como voltar")
         }
     }
 
@@ -58,8 +58,8 @@ object SofyGuardTv {
         val nome = KeyEvent.keyCodeToString(keyCode).removePrefix("KEYCODE_")
         Fundo.rodar("sofy-tecla-presa") {
             SofyBusTv.emit(app, SofyBus.Source.DEVICE, "key_stuck", ok = false, detail = nome)
-            ObserverTv.logShadow(app, "key_stuck", "tecla $nome segurada por mais de 8 s")
-            ObserverTv.enqueueNote(app, SofyGuard.keyStuckNote(nome, System.currentTimeMillis()))
+            ObserverStore.logShadow(app, "key_stuck", "tecla $nome segurada por mais de 8 s")
+            ObserverStore.enqueueNote(app, SofyGuard.keyStuckNote(nome, System.currentTimeMillis()))
         }
     }
 
@@ -72,9 +72,9 @@ object SofyGuardTv {
         val p = prefs(app)
         if (now - p.getLong("guard_pin_told_at", 0L) < PIN_GAP_MS) return
         p.edit().putLong("guard_pin_told_at", now).apply()
-        ObserverTv.logShadow(app, "panel_pin_wrong", "$n PINs errados no painel em 1 h")
+        ObserverStore.logShadow(app, "panel_pin_wrong", "$n PINs errados no painel em 1 h")
         runCatching { Diario.anotar(app, "tv", "Sofy: PIN errado no painel", "$n tentativas erradas na última hora") }
-        ObserverTv.enqueueNote(app, SofyGuard.pinWrongNote(n, now))
+        ObserverStore.enqueueNote(app, SofyGuard.pinWrongNote(n, now))
     }
 
     /** 46 e 48: uma vez por dia (pelo autoexame). Apps novos com poder demais; atualização do Google que quebrou algo. */
@@ -102,10 +102,10 @@ object SofyGuardTv {
             val powers = SofyGuard.powers(info.requestedPermissions?.toList().orEmpty(), info.services?.mapNotNull { it.permission }.orEmpty())
             if (!SofyGuard.tooPowerful(powers)) continue
             val nome = runCatching { pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString() }.getOrDefault(pkg)
-            ObserverTv.logShadow(app, "app_powerful", "$pkg pede: ${powers.joinToString(", ")}")
+            ObserverStore.logShadow(app, "app_powerful", "$pkg pede: ${powers.joinToString(", ")}")
             runCatching { Diario.anotar(app, "tv", "Sofy: app novo com muito poder", "$nome ($pkg): ${powers.joinToString(", ")}") }
             SofyBusTv.emit(app, SofyBus.Source.SOFY, "app_powerful", ok = false, detail = powers.joinToString(","))
-            ObserverTv.enqueueNote(app, ObserverCore.sofyNote(ObserverCore.Kind.APP_POWERFUL, now, ObserverCore.Step.SUGGESTS, listOf(nome, powers.size.toString())))
+            ObserverStore.enqueueNote(app, ObserverCore.sofyNote(ObserverCore.Kind.APP_POWERFUL, now, ObserverCore.Step.SUGGESTS, listOf(nome, powers.size.toString())))
         }
     }
 
@@ -140,10 +140,10 @@ object SofyGuardTv {
         if (broke.isEmpty()) return
         val updated = SofyGuard.watchedUpdated(beforeVers, v)
         val why = "parou: ${broke.joinToString(", ")}" + if (updated.isEmpty()) " (sem atualização do Google)" else " depois de atualizar ${updated.joinToString(", ")}"
-        ObserverTv.logShadow(app, "system_update_broke", why)
+        ObserverStore.logShadow(app, "system_update_broke", why)
         runCatching { Diario.anotar(app, "tv", "Sofy: algo do Google parou", why) }
         SofyBusTv.emit(app, SofyBus.Source.UPDATE, "google_broke", ok = false, detail = broke.joinToString(","))
-        if (updated.isNotEmpty()) ObserverTv.enqueueNote(app, ObserverCore.sofyNote(ObserverCore.Kind.SYSTEM_UPDATE_BROKE, now,
+        if (updated.isNotEmpty()) ObserverStore.enqueueNote(app, ObserverCore.sofyNote(ObserverCore.Kind.SYSTEM_UPDATE_BROKE, now,
             ObserverCore.Step.OBSERVED, listOf(broke.size.toString())))
     }
 }

@@ -31,11 +31,11 @@ object SofyRulesTv {
         for ((r, v) in broken) {
             val why = "regra ${r.id} (${r.kind.name.lowercase()} ${r.pattern}) em $screen: \"${v.take(60)}\""
             Log.w(TAG, why)
-            ObserverTv.logShadow(app, "self_defect", why)   // a tarefa diária abre a issue a partir daqui
+            ObserverStore.logShadow(app, "self_defect", why)   // a tarefa diária abre a issue a partir daqui
             SofyRepairTv.signal(app, SofyRepair.Type.SCREEN_BROKEN, "rule:${r.id}", v.take(80))
         }
         for (r in after) rules.firstOrNull { it.id == r.id }?.let { old ->
-            if (old.state != r.state) ObserverTv.logShadow(app, "ai_rule_${r.state.name.lowercase()}", "${r.pattern} ($screen)" +
+            if (old.state != r.state) ObserverStore.logShadow(app, "ai_rule_${r.state.name.lowercase()}", "${r.pattern} ($screen)" +
                 if (r.state == SofyRules.State.DROPPED) ": alarme falso em \"${r.example}\"" else "")
         }
         rules = after
@@ -44,14 +44,14 @@ object SofyRulesTv {
             val review = SofyRules.parse(answer, screen, texts, rules, System.currentTimeMillis())
             for (d in review.defects) {
                 Log.w(TAG, "IA em $screen: $d")
-                ObserverTv.logShadow(app, "self_defect", "IA viu em $screen: $d")
+                ObserverStore.logShadow(app, "self_defect", "IA viu em $screen: $d")
                 SofyRepairTv.signal(app, SofyRepair.Type.SCREEN_BROKEN, "screen:$screen", ("IA: $d").take(120))
             }
             // Segunda opinião: só entra na sombra a regra com que OUTRA IA concorda (Paulo, 25/11/2026).
             val aceitas = if (review.rules.isEmpty()) emptyList()
                 else SofyRules.agreed(SofyAi.second(app, SofyRules.SECOND_SYSTEM, SofyRules.secondPrompt(screen, texts, review.rules)), review.rules)
-            for (r in review.rules - aceitas.toSet()) ObserverTv.logShadow(app, "ai_rule_rejected", "${r.kind.name} ${r.pattern} ($screen): a segunda IA não concordou")
-            for (r in aceitas) ObserverTv.logShadow(app, "ai_rule_new", "${r.kind.name} ${r.pattern} ($screen): ${r.why}")
+            for (r in review.rules - aceitas.toSet()) ObserverStore.logShadow(app, "ai_rule_rejected", "${r.kind.name} ${r.pattern} ($screen): a segunda IA não concordou")
+            for (r in aceitas) ObserverStore.logShadow(app, "ai_rule_new", "${r.kind.name} ${r.pattern} ($screen): ${r.why}")
             rules = SofyRules.merge(rules, aceitas)
             Log.i(TAG, "$screen: ${review.defects.size} defeitos, ${aceitas.size}/${review.rules.size} regras novas aceitas, ${rules.size} guardadas")
         }
@@ -64,7 +64,7 @@ object SofyRulesTv {
         val rules = rules(app)
         val news = incoming.filter { n -> rules.none { it.id == n.id } }.take(SofyRules.PER_NIGHT)
         if (news.isEmpty()) return 0
-        for (r in news) ObserverTv.logShadow(app, "ai_rule_new", "${r.kind.name} ${r.pattern} (${r.screen}): ${r.why}")
+        for (r in news) ObserverStore.logShadow(app, "ai_rule_new", "${r.kind.name} ${r.pattern} (${r.screen}): ${r.why}")
         prefs(app).edit().putString(KEY, SofyRules.toJson(SofyRules.merge(rules, news))).apply()
         return news.size
     }

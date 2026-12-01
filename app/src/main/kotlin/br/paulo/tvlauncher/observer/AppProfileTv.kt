@@ -40,7 +40,7 @@ object AppProfileTv {
     private fun load(ctx: Context): MutableMap<String, AppProfile.State> = states ?: HashMap(read(ctx)).also { states = it; view = HashMap(it) }
 
     private fun read(ctx: Context): Map<String, AppProfile.State> = AppProfile.fromJson(
-        ObserverTv.learning(ctx).getString("apps", null)?.let { runCatching { JSONObject(it) }.getOrNull() })
+        ObserverStore.learning(ctx).getString("apps", null)?.let { runCatching { JSONObject(it) }.getOrNull() })
 
     /**
      * Cópia só de leitura das fichas, trocada inteira a cada gravação. Quem só LÊ (juiz, lições, hábitos, MCP) usa esta
@@ -68,7 +68,7 @@ object AppProfileTv {
         val skip = ignore(app) + events.map { it.pkg }.filter { launchable != null && it !in launchable }
         val before = all[profile] ?: AppProfile.State(emptyMap())
         val clean = if (launchable == null) before else before.copy(cards = before.cards.filterKeys { it in launchable })
-        var s = AppProfile.learn(clean, events, { ObserverTv.hours(it).second }, now, skip)
+        var s = AppProfile.learn(clean, events, { ObserverStore.hours(it).second }, now, skip)
         s = withStarts(app, dev, s)
         s = withVersionsAndMemory(app, s)
         runCatching { prewarm(app, s, now) }.onFailure { Log.w(TAG, "abrir quente: $it") }?.getOrNull()?.let { s = it }
@@ -79,7 +79,7 @@ object AppProfileTv {
         runCatching { updateHand(app, dev, now) }
         all[profile] = s
         view = HashMap(all)
-        ObserverTv.learning(app).edit().putString("apps", AppProfile.toJson(all).toString()).apply()
+        ObserverStore.learning(app).edit().putString("apps", AppProfile.toJson(all).toString()).apply()
         dev.edit().putLong("apps_events_at", now).apply()
         if (now - dev.getLong("apps_tips_at", 0L) >= TIPS_GAP_MS) {
             dev.edit().putLong("apps_tips_at", now).apply()
@@ -137,7 +137,7 @@ object AppProfileTv {
         // Placar (ideia 34): acertou se o app abrir até 1 h depois da hora firme.
         val prazo = now + (Math.floorMod((tip.hour ?: 0) * 60 - minuto, 1440) + 60) * 60_000L
         addPending(ctx, "prewarm", "${tip.pkg}|$now|$prazo")
-        ObserverTv.logShadow(ctx, "acted_prewarm", "hora firme às ${tip.hour}h: soltei a memória de $n apps parados")
+        ObserverStore.logShadow(ctx, "acted_prewarm", "hora firme às ${tip.hour}h: soltei a memória de $n apps parados")
         return s.copy(cards = s.cards + (tip.pkg to s.cards.getValue(tip.pkg).copy(prewarmDay = dia)))
     }
 
@@ -162,13 +162,13 @@ object AppProfileTv {
         dev.edit().putString("prehome_session", sessao).putLong("prehome_at", now).apply()
         val n = freeOthers(ctx, f, f, s.cards.values)
         SofyBusTv.emit(ctx, SofyBus.Source.SOFY, "prehome", detail = "$n apps")
-        ObserverTv.logShadow(ctx, "acted_prehome", "a volta à HOME está perto: soltei a memória de $n apps parados")
+        ObserverStore.logShadow(ctx, "acted_prehome", "a volta à HOME está perto: soltei a memória de $n apps parados")
     }
 
     /** A HOME apareceu ([cold] = o processo tinha morrido). Depois de um pré-HOME (até 3 h), conta no placar. */
     fun homeShown(ctx: Context, cold: Boolean) {
         val app = ctx.applicationContext
-        val dev = app.getSharedPreferences(ObserverTv.PREFS, Context.MODE_PRIVATE)
+        val dev = app.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE)
         val at = dev.getLong("prehome_at", 0L)
         if (at == 0L) return
         dev.edit().remove("prehome_at").apply()
@@ -205,9 +205,9 @@ object AppProfileTv {
             told.put(c.pkg, now)
             val nome = runCatching { ctx.packageManager.getApplicationLabel(ctx.packageManager.getApplicationInfo(c.pkg, 0)).toString() }.getOrDefault(c.pkg)
             val kind = if (AppProfile.crashesSinceUpdate(c, now)) ObserverCore.Kind.APP_CRASHY_UPDATE else ObserverCore.Kind.APP_CRASHY
-            ObserverTv.enqueueNote(ctx, ObserverCore.sofyNote(kind, now, ObserverCore.Step.SUGGESTS, listOf(nome, n.toString())))
+            ObserverStore.enqueueNote(ctx, ObserverCore.sofyNote(kind, now, ObserverCore.Step.SUGGESTS, listOf(nome, n.toString())))
             SofyBusTv.emit(ctx, SofyBus.Source.SOFY, "app_crashy", ok = false)
-            ObserverTv.logShadow(ctx, "app_crashy", "${c.pkg} travou $n vezes em 7 dias${if (kind == ObserverCore.Kind.APP_CRASHY_UPDATE) ", desde a versão nova" else ""}")
+            ObserverStore.logShadow(ctx, "app_crashy", "${c.pkg} travou $n vezes em 7 dias${if (kind == ObserverCore.Kind.APP_CRASHY_UPDATE) ", desde a versão nova" else ""}")
         }
         dev.edit().putString("crashy_told", told.toString()).apply()
         return s.copy(cards = cards)
@@ -302,11 +302,11 @@ object AppProfileTv {
             val profile = runCatching { Perfil.chaveDados(app) }.getOrDefault("")
             val s = snapshot(app)[profile] ?: return@rodar
             val c = s.cards[pkg] ?: return@rodar
-            if (!AppProfile.heavy(c, ObserverTv.normalOf(app, ObserverCore.Signal.MEMORY_AVAILABLE_MB))) return@rodar
+            if (!AppProfile.heavy(c, ObserverStore.normalOf(app, ObserverCore.Signal.MEMORY_AVAILABLE_MB))) return@rodar
             lastRecipe = now
             val n = freeOthers(app, pkg, null, s.cards.values)
             SofyBusTv.emit(app, SofyBus.Source.SOFY, "recipe_memory", detail = "$n apps")
-            ObserverTv.logShadow(app, "acted_recipe", "app pesado vai abrir: soltei a memória de $n apps parados")
+            ObserverStore.logShadow(app, "acted_recipe", "app pesado vai abrir: soltei a memória de $n apps parados")
         }
     }
 
@@ -329,7 +329,7 @@ object AppProfileTv {
                 val ok = out?.contains("Success") == true
                 if (ok) cards[tip.pkg]?.let { cards[tip.pkg] = AppProfile.noteCompiled(it, now); addPending(app, "recompile", "${tip.pkg}|$now") }
                 SofyBusTv.emit(app, SofyBus.Source.SOFY, "acted_recompile", ok = ok)
-                ObserverTv.logShadow(app, "acted_recompile", "${tip.why}: recompilei (${if (ok) "ok" else "falhou"})")
+                ObserverStore.logShadow(app, "acted_recompile", "${tip.why}: recompilei (${if (ok) "ok" else "falhou"})")
                 feito += "recompilou 1 (${if (ok) "ok" else "falhou"})"
             }
         }
@@ -340,15 +340,15 @@ object AppProfileTv {
             if (ok) {
                 val nome = runCatching { app.packageManager.getApplicationLabel(app.packageManager.getApplicationInfo(tip.pkg, 0)).toString() }.getOrDefault(tip.pkg)
                 addPending(app, "on_demand", "${tip.pkg}|$now")
-                ObserverTv.enqueueNote(app, ObserverCore.sofyNote(ObserverCore.Kind.APP_ON_DEMAND, now, ObserverCore.Step.ACTED_REVERSIBLE, listOf(nome)))
+                ObserverStore.enqueueNote(app, ObserverCore.sofyNote(ObserverCore.Kind.APP_ON_DEMAND, now, ObserverCore.Step.ACTED_REVERSIBLE, listOf(nome)))
                 runCatching { Diario.anotar(app, "tv", "Sofy: app sob demanda", "$nome: ${tip.why}") }
             }
-            ObserverTv.logShadow(app, "acted_on_demand", "${tip.why}: ${if (ok) "sob demanda" else "não deu ($motivo)"}")
+            ObserverStore.logShadow(app, "acted_on_demand", "${tip.why}: ${if (ok) "sob demanda" else "não deu ($motivo)"}")
             feito += "sob demanda 1 (${if (ok) "ok" else "não deu"})"
         }
         all[profile] = s.copy(cards = cards)
         view = HashMap(all)
-        ObserverTv.learning(app).edit().putString("apps", AppProfile.toJson(all).toString()).apply()
+        ObserverStore.learning(app).edit().putString("apps", AppProfile.toJson(all).toString()).apply()
         // Experimento noturno (ideia 36): numa noite fecha os apps parados, na outra não; o tempo de abrir a HOME no dia
         // seguinte decide se a ação fica.
         feito += SofyLearnTv.night(app) { "fechou ${freeOthers(app, "", null, cards.values)} apps parados" }
@@ -359,7 +359,7 @@ object AppProfileTv {
 
     /** Ações à espera do desfecho, por tipo: "pacote|quando[|prazo]" (no registro "observer": são desta TV). */
     @Synchronized private fun addPending(ctx: Context, kind: String, entry: String) {
-        val p = ctx.getSharedPreferences(ObserverTv.PREFS, Context.MODE_PRIVATE)
+        val p = ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE)
         val l = p.getString("score_pending_$kind", "").orEmpty().split(';').filter { it.isNotBlank() } + entry
         p.edit().putString("score_pending_$kind", l.takeLast(20).joinToString(";")).apply()
     }
@@ -492,7 +492,7 @@ object AppProfileTv {
         val t = tips(ctx, s, now)
         if (t.isEmpty()) return
         val why = t.joinToString("; ") { "${it.advice.name.lowercase()} ${it.pkg}: ${it.why}" }
-        ObserverTv.logShadow(ctx, "app_tip", why)
+        ObserverStore.logShadow(ctx, "app_tip", why)
         runCatching { Diario.anotar(ctx, "tv", "Sofy: ficha dos apps", why) }
         Log.i(TAG, "dicas (sombra, perfil ${profile.ifEmpty { "-" }}): $why")
     }

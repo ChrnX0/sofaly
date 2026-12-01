@@ -1,12 +1,11 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.ActiveNetwork
 import br.paulo.tvlauncher.TvAccessibility
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Context
 import android.content.Intent
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.os.Build
@@ -21,6 +20,7 @@ import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.TvScreensaver
 import br.paulo.tvlauncher.input.TecladoCelular
+import br.paulo.tvlauncher.observer.ObserverStore
 import br.paulo.tvlauncher.observer.ObserverTv
 import br.paulo.tvlauncher.observer.SofyBus
 import br.paulo.tvlauncher.observer.SofyBusTv
@@ -56,18 +56,13 @@ object AutoPairing {
     private fun attempts(ctx: Context): List<Long> =
         prefs(ctx).getString("attempts", "")!!.split(',').mapNotNull { it.toLongOrNull() }
 
-    private fun wifiOn(ctx: Context): Boolean {
-        val cm = ctx.getSystemService(ConnectivityManager::class.java) ?: return false
-        return cm.getNetworkCapabilities(cm.activeNetwork)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
-    }
-
     fun state(ctx: Context, shellDownForMs: Long?) = AutoPairingRules.State(
         enabled = PlayPolicy.allowed(PlayPolicy.Power.READ_PAIRING_CODE, BuildConfig.PLAY),
         shellExpected = SaudeAcesso.shellEsperado(ctx),
         shellDownForMs = shellDownForMs,
         screensaverOpen = TvScreensaver.isOpen(),
         accessibilityOn = TvAccessibility.service != null,
-        wifiOn = wifiOn(ctx),
+        wifiOn = ActiveNetwork.isWifi(ctx),
         attempts = attempts(ctx),
         now = System.currentTimeMillis(),
     )
@@ -226,7 +221,7 @@ object AutoPairing {
         // Deu certo: o recuo zera (a próxima queda começa do intervalo curto de novo).
         if (ok) prefs(a.app).edit().remove("attempts").apply()
         SofyBusTv.emit(a.app, SofyBus.Source.SOFY, if (ok) "access_repaired" else "access_repair_failed", ok = ok, detail = why)
-        ObserverTv.logShadow(a.app, if (ok) "access_repaired" else "access_repair_failed", why)
+        ObserverStore.logShadow(a.app, if (ok) "access_repaired" else "access_repair_failed", why)
     }
 
     // ---------------------------------------------------------------- tela (acessibilidade)
