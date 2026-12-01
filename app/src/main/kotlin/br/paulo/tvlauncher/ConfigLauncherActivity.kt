@@ -102,6 +102,12 @@ private const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
  */
 class ConfigLauncherActivity : Activity() {
     companion object {
+        /**
+         * A janela das Configurações que está na frente é translúcida (o app de baixo segue tocando)? Gravada no onResume
+         * pela janela que ESTA instância montou no onCreate, não pela preferência de agora: trocar o estilo com a tela
+         * aberta não muda a janela já montada (revisão do #812, pausa infantil). null = nenhuma abriu neste processo.
+         */
+        @Volatile var translucidaNaFrente: Boolean? = null
         const val EXTRA_ABA = "aba"
         /** Termo para abrir já na busca dos ajustes (vem da busca da TV, Brainstorm item 13, 26/11/2026). */
         const val EXTRA_BUSCA = "busca"
@@ -158,6 +164,12 @@ class ConfigLauncherActivity : Activity() {
     internal var painel = false
     /** A janela é mesmo o vidro ao lado da HOME (só no jeito PANEL); [painel] também vale no GUIADO (lista estreita). */
     internal var janelaPainel = false
+
+    override fun onResume() {
+        super.onResume()
+        // No Android 10 o SidePanel.janela não consegue tirar a translucidez do tema (setTranslucent só do 11 em diante).
+        translucidaNaFrente = janelaPainel || android.os.Build.VERSION.SDK_INT < 30
+    }
     /** Jeito GUIADO (ScreenStyle.GUIDED, 26/11/2026, molde do Projectivy): explicação à esquerda, lista estreita à direita. */
     internal var guiado = false
     internal var guia: br.paulo.tvlauncher.settings.GuidedPane? = null
