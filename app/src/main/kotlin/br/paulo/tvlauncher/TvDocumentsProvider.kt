@@ -230,7 +230,7 @@ class TvDocumentsProvider : DocumentsProvider() {
         val c = conta(ctx, i) ?: throw FileNotFoundException(documentId)
         val caminho = caminhoRede(c, i)
         if (escrever) i.pai?.let { listagensRede.esquecer(it.toString()) }   // tamanho novo na próxima listagem
-        return if (escrever) escreverRede(c, caminho) else lerRede(ctx, c, caminho)
+        return if (escrever) escreverRede(ctx, c, caminho, i.pai) else lerRede(ctx, c, caminho)
     }
 
     /**
@@ -268,7 +268,7 @@ class TvDocumentsProvider : DocumentsProvider() {
     }
 
     /** Gravação na rede: um cano; o app escreve numa ponta e uma linha nossa manda para a pasta da rede. */
-    private fun escreverRede(c: ContaMidia, caminho: String): ParcelFileDescriptor {
+    private fun escreverRede(ctx: Context, c: ContaMidia, caminho: String, pai: DocumentIds.Id?): ParcelFileDescriptor {
         if (!Pastas.gravavel(c)) throw FileNotFoundException("só leitura")
         val (ler, escrever) = ParcelFileDescriptor.createReliablePipe()
         Fundo.rodar("docs-gravar") {
@@ -281,6 +281,9 @@ class TvDocumentsProvider : DocumentsProvider() {
             } catch (e: Exception) {
                 Log.w(TAG, "gravar rede: ${e.javaClass.simpleName}")
                 runCatching { ler.closeWithError("falhou") }
+            } finally {
+                // Só agora o arquivo tem o tamanho final (ou falhou): o que foi listado durante o envio sai do cache.
+                pai?.let { avisarMudanca(ctx, it) }
             }
         }
         return escrever
