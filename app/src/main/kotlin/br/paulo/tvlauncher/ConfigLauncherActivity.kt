@@ -1,5 +1,15 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.settings.abaEnergia
+import br.paulo.tvlauncher.settings.abaFamilia
+import br.paulo.tvlauncher.settings.secaoHospede
+import br.paulo.tvlauncher.settings.pedirRegrasHospede
+import br.paulo.tvlauncher.settings.abaCasa
+import br.paulo.tvlauncher.settings.vpnAtiva
+import br.paulo.tvlauncher.settings.abaRede
+import br.paulo.tvlauncher.settings.abaRemoto
+import br.paulo.tvlauncher.settings.abrirQrPainel
+import br.paulo.tvlauncher.settings.linhaQr
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Planos
 import br.paulo.tvlauncher.settings.PlanosTv
@@ -128,7 +138,7 @@ class ConfigLauncherActivity : Activity() {
     internal val trabalho = Executors.newSingleThreadExecutor()   // rede, PBKDF2 e PackageManager fora da thread da tela
     /** Leituras locais rápidas (contas de TV no Keystore): fila separada, para não esperar uma consulta de rede da `trabalho`. */
     internal val leitura = Executors.newSingleThreadExecutor()
-    @Volatile private var medindoVelocidade = false
+    @Volatile internal var medindoVelocidade = false
     internal val ui = Handler(Looper.getMainLooper())
 
     private val textoClaro = Estilo.TEXTO     // cores do sistema de design
@@ -631,499 +641,19 @@ class ConfigLauncherActivity : Activity() {
 
     // ================================================================ aba: Conta
 
-
-
-
-
-
-
-
-
     // ================================================================ aba: Controle parental
-
-
-
-
-
-
-
 
     // ================================================================ aba: Aparência
 
-
     // ================================================================ aba: Tela e energia
-
-    private fun abaEnergia(c: LinearLayout) {
-        // OK passa para a próxima opção da lista e grava na hora.
-        val opcoes = listOf(60_000, 5 * 60_000, 10 * 60_000, 15 * 60_000, 30 * 60_000, Int.MAX_VALUE)
-        fun rotuloTempo(ms: Int) = if (ms == Int.MAX_VALUE) getString(R.string.cfg_nunca) else getString(R.string.cfg_min, ms / 60_000)
-        lateinit var linhaDescanso: LinhaCfg
-        linhaDescanso = linha(getString(R.string.cl_protetor), getString(R.string.cl_protetor_det),
-            valor = rotuloTempo(PrivilegioDO.tempoDescanso(this))) {
-            val atual = PrivilegioDO.tempoDescanso(this)
-            // Próxima opção depois da atual; se o valor atual não estiver na lista (mudado por fora), começa da primeira.
-            val proximo = opcoes[(opcoes.indexOf(atual) + 1) % opcoes.size]
-            if (PrivilegioDO.definirTempoDescanso(this, proximo)) linhaDescanso.valor(rotuloTempo(proximo))
-            else linhaDescanso.detalhe(getString(R.string.cfg_nao_gravou_do))
-        }
-        c.addView(linhaDescanso, lp())
-        // Home que vai escurecendo (Paulo, 28/11/2026) ou o descanso de tela de antes. OK alterna e grava na hora.
-        fun rotuloModo(dim: Boolean) = getString(if (dim) R.string.sh_modo_escurecer else R.string.sh_modo_descanso)
-        lateinit var linhaModo: LinhaCfg
-        linhaModo = linha(getString(R.string.sh_modo), getString(R.string.sh_modo_det),
-            valor = rotuloModo(br.paulo.tvlauncher.home.HomeDimmer.on(this))) {
-            val novo = !br.paulo.tvlauncher.home.HomeDimmer.on(this)
-            br.paulo.tvlauncher.home.HomeDimmer.set(this, novo); linhaModo.valor(rotuloModo(novo))
-        }
-        c.addView(linhaModo, lp())
-        // Home que adormece (SleepingHome, 21/11/2026): a faixa de baixo roda sozinha (15 s, 30 s, 1 min ou desligado) e o
-        // vidro atrás dela é opcional. Substituem as escolhas do protetor antigo (relógios, widgets, 14 liga/desliga).
-        fun rotuloRodar(sg: Int) = when (sg) { 0 -> getString(R.string.sh_rodar_desl); 60 -> getString(R.string.sh_rodar_min); else -> getString(R.string.sh_rodar_s, sg) }
-        lateinit var linhaRodar: LinhaCfg
-        linhaRodar = linha(getString(R.string.sh_rodar), getString(R.string.sh_rodar_det), valor = rotuloRodar(SleepingHome.rotateSeconds(this))) {
-            val novo = SleepingHome.nextRotate(SleepingHome.rotateSeconds(this))
-            SleepingHome.setRotate(this, novo); linhaRodar.valor(rotuloRodar(novo))
-        }
-        c.addView(linhaRodar, lp())
-        // Fundo do descanso (Paulo, 22/11/2026: "deixar o user fazer o que ele quiser"): o da home (padrão), outro tema só
-        // no descanso, uma foto/GIF/vídeo só do descanso, ou fotos e vídeos passando (painel, pasta da rede, pastas da TV).
-        fun rotuloFundo(v: String) = when (v) {
-            SleepingHome.BG_HOME -> getString(R.string.sh_fundo_home)
-            SleepingHome.BG_PHOTOS -> getString(R.string.sh_fundo_fotos)
-            SleepingHome.BG_FILE -> SleepingHome.file(this)?.name ?: getString(R.string.sh_fundo_arquivo)
-            else -> runCatching { br.paulo.tvlauncher.settings.Tema.valueOf(v).nome }.getOrDefault(v)
-        }
-        lateinit var linhaFundo: LinhaCfg
-        linhaFundo = linha(getString(R.string.sh_fundo), getString(R.string.sh_fundo_det), valor = rotuloFundo(SleepingHome.background(this))) {
-            val opcoes = SleepingHome.backgroundOptions(this)
-            val nomes = opcoes.map { if (it == SleepingHome.BG_FILE) getString(R.string.sh_fundo_arquivo) else rotuloFundo(it) }
-            Estilo.lista(this, getString(R.string.sh_fundo), nomes, marcadas = listOf(opcoes.indexOf(SleepingHome.background(this)))) { i ->
-                val escolha = opcoes.getOrNull(i) ?: return@lista
-                if (escolha != SleepingHome.BG_FILE) { SleepingHome.setBackground(this, escolha); linhaFundo.valor(rotuloFundo(escolha)); return@lista }
-                // Um arquivo só do descanso: as mesmas pastas do "Meu fundo" (fotos, GIFs e vídeos).
-                trabalho.execute {
-                    val arquivos = br.paulo.tvlauncher.home.FundoMeuDados.candidatos()
-                    runOnUiThread {
-                        if (isDestroyed) return@runOnUiThread
-                        if (arquivos.isEmpty()) { aviso(getString(R.string.fm_vazio)); return@runOnUiThread }
-                        val repetidos = arquivos.groupingBy { it.name }.eachCount().filterValues { it > 1 }.keys
-                        val nomesArq = arquivos.map { f -> if (f.name in repetidos) "${f.parentFile?.name ?: "?"}/${f.name}" else f.name }
-                        Estilo.lista(this, getString(R.string.sh_fundo_arquivo), nomesArq,
-                            marcadas = listOf(arquivos.indexOfFirst { it == SleepingHome.file(this) })) { k ->
-                            val f = arquivos.getOrNull(k) ?: return@lista
-                            SleepingHome.setFile(this, f); SleepingHome.setBackground(this, SleepingHome.BG_FILE)
-                            linhaFundo.valor(rotuloFundo(SleepingHome.BG_FILE))
-                        }
-                    }
-                }
-            }
-        }
-        c.addView(linhaFundo, lp())
-        lateinit var linhaVidro: LinhaCfg
-        linhaVidro = linha(getString(R.string.sh_vidro), getString(R.string.sh_vidro_det), chave = SleepingHome.glass(this)) {
-            SleepingHome.setGlass(this, !SleepingHome.glass(this)); linhaVidro.ligado(SleepingHome.glass(this))
-        }
-        c.addView(linhaVidro, lp())
-        // Jeito dos widgets do descanso (25/11/2026): a hora (7 jeitos), o que passa embaixo e o canto (SleepingLook).
-        fun linhaLook(titulo: Int, det: Int, chave: String, nomes: List<Int>, atual: () -> Int, valores: List<String>) {
-            lateinit var l: LinhaCfg
-            l = linha(getString(titulo), getString(det), valor = getString(nomes[atual()])) {
-                Estilo.lista(this, getString(titulo), nomes.map { getString(it) }, marcadas = listOf(atual())) { i ->
-                    val v = valores.getOrNull(i) ?: return@lista
-                    SleepingLook.set(this, chave, v); l.valor(getString(nomes[i]))
-                }
-            }
-            c.addView(l, lp())
-        }
-        linhaLook(R.string.slk_hora, R.string.slk_hora_det, SleepingLook.KEY_CLOCK, SleepingLookNomes.CLOCK,
-            { SleepingLook.clock(this).ordinal }, SleepingLook.Clock.entries.map { it.name })
-        linhaLook(R.string.slk_cartao, R.string.slk_cartao_det, SleepingLook.KEY_CARD, SleepingLookNomes.CARD,
-            { SleepingLook.card(this).ordinal }, SleepingLook.Card.entries.map { it.name })
-        linhaLook(R.string.slk_lugar, R.string.slk_lugar_det, SleepingLook.KEY_PLACE, SleepingLookNomes.PLACE,
-            { SleepingLook.place(this).ordinal }, SleepingLook.Place.entries.map { it.name })
-        // (11/11/2026) Saiu a linha "Estilo do protetor": o protetor é um só (o da Galeria) e o TEMA decide o fundo
-        // (pintura na Galeria, wallpaper escuro no Escuro). O "clássico" escolhido por engano deixava o Escuro diferente.
-        // Desligar sozinha (AutoDesligar): depois de X min sem ninguém apertar o controle, avisa por 60 s e apaga a TV.
-        fun rotuloDesligar(m: Int) = if (m == 0) getString(R.string.cfg_nunca) else if (m % 60 == 0) "${m / 60} h" else "$m min"
-        lateinit var linhaDesligar: LinhaCfg
-        linhaDesligar = linha(getString(R.string.cl_desligar), getString(R.string.cl_desligar_det),
-            valor = rotuloDesligar(AutoDesligar.minutos(this))) {
-            val o = AutoDesligar.OPCOES
-            val proximo = o[(o.indexOf(AutoDesligar.minutos(this)) + 1) % o.size]
-            AutoDesligar.definir(this, proximo)
-            linhaDesligar.valor(rotuloDesligar(proximo))
-        }
-        c.addView(linhaDesligar, lp())
-        linhasAoLigar(c)   // "Ao ligar a TV" (StartupApp): o que abre quando a TV acende
-        linhaQr(c, DestinoPainel.FOTOS, R.string.qrd_fotos, R.string.qrd_fotos_det)
-        linhaQr(c, DestinoPainel.MURAL, R.string.qrd_mural, R.string.qrd_mural_det)
-        extrasDaAba(c, ExtrasAbas.Aba.ENERGIA)
-    }
 
     // ================================================================ aba: Visitas e rotinas
 
-    /** Família (14/11/2026): o controle parental e, embaixo, as visitas (modo visita e os apps que ele esconde). */
-    private fun abaFamilia(c: LinearLayout) {
-        abaParental(c)
-        // Agenda da família (degrau 2, AgendaPerfisTv): o perfil troca sozinho no horário. Atrás do PIN dos pais.
-        c.addView(linha(getString(R.string.agf_titulo), getString(R.string.agf_cfg_det, AgendaPerfisTv.lista(this).size), seta = true) {
-            pedirPinParental {
-                reconstruirAoVoltar = true
-                startActivity(Intent(this, AgendaFamiliaActivity::class.java))
-            }
-        }, lp())
-        // Família conectada (degrau 3, FamiliaConectada.kt): filhos e netos mandam foto e recado por um link. Atrás do PIN
-        // dos pais (o link abre a TV para quem o tiver). Abrir a tela liga o link; "Desligar" lá dentro desliga.
-        c.addView(linha(getString(R.string.famc_titulo), getString(if (FamiliaConectada.ligado(this)) R.string.famc_ligado else R.string.famc_det), seta = true) {
-            // Plano (17/11/2026): o link de fora de casa é Pro; quem já ligou antes ainda entra para DESLIGAR.
-            if (!FamiliaConectada.ligado(this) && !PlanosTv.pedir(this, Planos.Recurso.FAMILIA_LINK)) return@linha
-            pedirPinParental {
-                reconstruirAoVoltar = true
-                startActivity(Intent(this, FamiliaConectadaActivity::class.java))
-            }
-        }, lp())
-        // Outras casas (26/11/2026, CasasActivity): ligar a TV de um parente por código de 8 letras para Assistir junto, sem
-        // Tailscale. Atrás do PIN dos pais (uma casa ligada pode mandar convites para esta TV).
-        c.addView(linha(getString(R.string.casas_menu), getString(R.string.casas_menu_det), seta = true) {
-            pedirPinParental {
-                reconstruirAoVoltar = true
-                startActivity(Intent(this, CasasActivity::class.java))
-            }
-        }, lp())
-        // Cuidar de longe (ideias 77-79, 15/11/2026): pedido de ajuda, lembrete com aviso, TV que não ligou. Desligado de fábrica.
-        secao(c, getString(R.string.cuidar_titulo))
-        c.addView(linha(getString(R.string.cuidar_titulo), getString(
-            if (CuidarDeLonge.consentido(CuidarDeLongeTv.config(this))) R.string.cuidar_cfg_ligado else R.string.cuidar_cfg_det), seta = true) {
-            reconstruirAoVoltar = true
-            startActivity(Intent(this, CuidarDeLongeActivity::class.java))
-        }, lp())
-        secao(c, getString(R.string.cfg2_sec_visitas))
-        // Modo visita (ModoVisita.kt): esconde perfil, agenda e os apps marcados, até desligar. Na HOME, com o modo
-        // ligado, o OK na bolinha do perfil oferece "Sair" (o popup não abre).
-        lateinit var linhaVisita: LinhaCfg
-        linhaVisita = linha(getString(R.string.cfg_visita), getString(R.string.cl_visita_det),
-            chave = ModoVisita.ativo(this)) {
-            ModoVisita.definir(this, !ModoVisita.ativo(this))
-            linhaVisita.ligado(ModoVisita.ativo(this))
-        }
-        c.addView(linhaVisita, lp())
-        // Wi-Fi das visitas em QR (ideia 54): OK configura; com a rede gravada, uma 2ª linha mostra o QR.
-        c.addView(linha(getString(R.string.l51_wifi_titulo),
-            WifiVisita.rede(this).ifEmpty { getString(R.string.l51_wifi_nao) }, seta = true) {
-            WifiVisita.pedir(this) { if (it) recarregarAba() }
-        }, lp())
-        if (WifiVisita.configurado(this)) c.addView(linha(getString(R.string.l51_wifi_qr_titulo), "", seta = true) {
-            WifiVisita.mostrarQr(this)
-        }, lp())
-        // A lista de apps do modo visita era longa e ficava aberta aqui; agora é uma tela própria (AppsEscolhaActivity).
-        c.addView(linha(getString(R.string.cl_apps_visita), getString(R.string.cfg2_apps_visita_det), seta = true) {
-            startActivity(Intent(this, AppsEscolhaActivity::class.java).putExtra(AppsEscolhaActivity.EXTRA_MODO, AppsEscolhaActivity.MODO_VISITA))
-        }, lp())
-        secaoHospede(c)
-    }
-
-    /**
-     * Modo hóspede (degrau 2, 16/11/2026, casa de aluguel): ModoHospede.kt. Ligar é livre; desligar pede o PIN. A saída
-     * e a hora mudam com OK (ciclos curtos, sem teclado); as regras da casa abrem um campo de texto.
-     */
-    private fun secaoHospede(c: LinearLayout) {
-        secao(c, getString(R.string.hos_titulo))
-        lateinit var chave: LinhaCfg
-        chave = linha(getString(R.string.hos_titulo), getString(R.string.hos_det), chave = ModoHospede.ativo(this)) {
-            if (ModoHospede.ativo(this)) ModoHospede.desligarComPin(this) { recarregarAba() }
-            else if (ModoHospede.ligar(this)) recarregarAba()
-            else android.widget.Toast.makeText(this, getString(R.string.emp_sem_pin), android.widget.Toast.LENGTH_LONG).show()   // sem PIN o modo trancaria a TV
-        }
-        c.addView(chave, lp())
-        lateinit var linhaSaida: LinhaCfg
-        linhaSaida = linha(getString(R.string.hos_saida), getString(R.string.hos_saida_det), valor = ModoHospede.textoSaida(this)) {
-            ModoHospede.proximaSaida(this); linhaSaida.valor(ModoHospede.textoSaida(this))
-        }
-        c.addView(linhaSaida, lp())
-        lateinit var linhaHora: LinhaCfg
-        linhaHora = linha(getString(R.string.hos_hora), "", valor = "%02d:00".format(ModoHospede.hora(this))) {
-            ModoHospede.proximaHora(this)
-            linhaHora.valor("%02d:00".format(ModoHospede.hora(this))); linhaSaida.valor(ModoHospede.textoSaida(this))
-        }
-        c.addView(linhaHora, lp())
-        c.addView(linha(getString(R.string.hos_regras), ModoHospede.regras(this).ifBlank { getString(R.string.hos_regras_vazio) }, seta = true) {
-            pedirRegrasHospede()
-        }, lp())
-        // Degrau 3: limpeza total = todos os apps da TV (menos os que mantêm a TV funcionando). Ligar desfaz a lista escolhida.
-        lateinit var linhaTotal: LinhaCfg
-        linhaTotal = linha(getString(R.string.hos_total), getString(R.string.hos_total_det), chave = ModoHospede.total(this)) {
-            val novo = !ModoHospede.total(this)
-            ModoHospede.definirTotal(this, novo)
-            linhaTotal.ligado(novo)
-        }
-        c.addView(linhaTotal, lp())
-        c.addView(linha(getString(R.string.hos_apps), getString(R.string.hos_apps_det), seta = true) {
-            reconstruirAoVoltar = true
-            startActivity(Intent(this, AppsEscolhaActivity::class.java).putExtra(AppsEscolhaActivity.EXTRA_MODO, AppsEscolhaActivity.MODO_HOSPEDE))
-        }, lp())
-        lateinit var linhaEncerrar: LinhaCfg
-        linhaEncerrar = linha(getString(R.string.hos_encerrar), ModoHospede.ultimaLimpeza(this)?.let { getString(R.string.hos_ultima, it) }
-            ?: getString(R.string.hos_encerrar_det), seta = true) {
-            CaixaTv(this).setTitle(getString(R.string.hos_encerrar)).setMessage(getString(R.string.hos_encerrar_pergunta))
-                .setNegativeButton(getString(R.string.cl_cancelar), null)
-                .setPositiveButton(getString(R.string.hos_encerrar_sim)) { _, _ ->
-                    linhaEncerrar.detalhe(getString(R.string.hos_limpando))
-                    val app = applicationContext
-                    Fundo.rodar("hospede-encerrar") {
-                        val r = ModoHospede.encerrarEstadia(app)
-                        runOnUiThread { if (!isDestroyed) { linhaEncerrar.detalhe(r); linhaSaida.valor(ModoHospede.textoSaida(this)) } }
-                    }
-                }.show().getButton(android.content.DialogInterface.BUTTON_NEGATIVE)?.requestFocus()
-        }
-        c.addView(linhaEncerrar, lp())
-    }
-
-    /** As regras da casa (até 600 letras), mostradas nas boas-vindas do hóspede. */
-    private fun pedirRegrasHospede() {
-        val campo = android.widget.EditText(this).apply {
-            setText(ModoHospede.regras(this@ConfigLauncherActivity)); hint = getString(R.string.hos_regras_dica)
-            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE or android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
-            minLines = 3; maxLines = 6
-            filters = arrayOf(android.text.InputFilter.LengthFilter(600))
-        }
-        CaixaTv(this).setTitle(getString(R.string.hos_regras)).setView(FrameLayout(this).apply { setPaddingRelative(dp(20), dp(8), dp(20), 0); addView(campo) })
-            .setNegativeButton(getString(R.string.cl_cancelar), null)
-            .setPositiveButton("OK") { _, _ -> ModoHospede.definirRegras(this, campo.text.toString()); recarregarAba() }
-            .show()
-    }
-
-    /** Casa e automações (14/11/2026): automações, a tela Casa e o que se configura pelo celular. */
-    private fun abaCasa(c: LinearLayout) {
-        // Automações (14/11/2026, ideia 1): o editor único de horários (as antigas Rotinas), botões, eventos e links.
-        c.addView(linha(getString(R.string.aut_titulo), getString(R.string.aut_cfg_det), seta = true) {
-            startActivity(Intent(this, AutomacoesActivity::class.java))
-        }, lp())
-        // Botões do controle (23/11/2026, Paulo não achava: morava só em Extras): toque, segurar, duplo e triplo.
-        c.addView(linha(getString(R.string.tec_titulo), getString(R.string.tec_cfg_det), seta = true) {
-            startActivity(Intent(this, TeclasActivity::class.java))
-        }, lp())
-        if (CasaHA.configurado(this)) c.addView(linha(getString(R.string.casa_titulo), getString(R.string.cfg2_casa_det), seta = true) {
-            startActivity(Intent(this, CasaActivity::class.java))
-        }, lp())
-        // Ideia 43: o que só se configura pelo painel web, com o QR que abre a página certa no celular.
-        secao(c, getString(R.string.cfg2_sec_celular))
-        linhaQr(c, DestinoPainel.CENAS, R.string.qrd_cenas, R.string.qrd_cenas_det)
-        linhaQr(c, DestinoPainel.CASA, R.string.qrd_casa, R.string.qrd_casa_det)
-        linhaQr(c, DestinoPainel.TIME, R.string.qrd_time, R.string.qrd_time_det)
-    }
-
     // ================================================================ aba: Rede
-
-    // VPN da casa (01/12/2026, HomeVpn): OK passa por "nenhuma" e cada app de VPN instalado (Rethink, WireGuard, o do
-    // provedor); o escolhido vira "VPN sempre ativa" pelo Device Owner (PrivilegioDO.aplicarVpnDaCasa), sem lockdown.
-    // Antes era o AdGuard VPN fixo no código (Config.VPN_FIXA), retirado. Na versão da Play a linha só mostra o estado.
-    private fun vpnAtiva(): Boolean = try {
-        val cm = getSystemService(android.net.ConnectivityManager::class.java)
-        @Suppress("DEPRECATION")
-        cm.allNetworks.any { cm.getNetworkCapabilities(it)?.hasTransport(android.net.NetworkCapabilities.TRANSPORT_VPN) == true }
-    } catch (e: Exception) { false }
-
-    internal fun abaRede(c: LinearLayout) {
-        secao(c, getString(R.string.cl_aba_rede))
-        // Se o DNS fixo caiu e o launcher voltou para o automático (Dns.voltarAoAutomaticoSeQuebrado), avisa aqui.
-        val caiu = Dns.servidorQueCaiu(this)
-        c.addView(linha(getString(R.string.cfg_dns), Dns.rotulo(this) + (if (caiu != null) getString(R.string.cfg_dns_caiu, caiu) else ""), seta = true) {
-            startActivity(Intent(this, DnsActivity::class.java))
-        }, lp())
-        val podeFixar = br.paulo.tvlauncher.PlayPolicy.allowed(br.paulo.tvlauncher.PlayPolicy.Power.HOME_VPN, br.paulo.tvlauncher.BuildConfig.PLAY)
-        // Estado real do sistema (Device Owner), não só a escolha gravada: se a fixação falhou, a linha não mente.
-        fun vpnDetalhe(): String {
-            val p = PrivilegioDO.vpnFixada(this) ?: ""
-            if (p.isEmpty()) return getString(R.string.cl_vpn_nao_fixa)
-            val nome = try { packageManager.getApplicationLabel(packageManager.getApplicationInfo(p, 0)).toString() } catch (e: Exception) { p }
-            return getString(R.string.cl_vpn_sempre_ativa, nome)
-        }
-        lateinit var linhaVpn: LinhaCfg
-        linhaVpn = linha("VPN", vpnDetalhe(), valor = if (vpnAtiva()) getString(R.string.cfg_vpn_conectada) else getString(R.string.cfg_vpn_desconectada)) {
-            if (!podeFixar) return@linha
-            val instaladas = HomeVpn.installed(this)
-            if (instaladas.isEmpty() && HomeVpn.chosen(this).isEmpty()) return@linha
-            val anterior = HomeVpn.chosen(this)
-            val app = applicationContext
-            Fundo.rodar("vpn-casa") {
-                HomeVpn.choose(app, HomeVpn.next(anterior, instaladas))
-                // não fixou (sem Device Owner, app recusou): a escolha volta, para a próxima ida não pular ninguém
-                if (!PrivilegioDO.aplicarVpnDaCasa(app)) HomeVpn.choose(app, anterior)
-                runOnUiThread { if (!isDestroyed) linhaVpn.detalhe(vpnDetalhe()) }
-            }
-        }
-        c.addView(linhaVpn, lp())
-        lateinit var linhaVelocidade: LinhaCfg
-        linhaVelocidade = linha(getString(R.string.cfg_velocidade), getString(R.string.cfg_velocidade_det), seta = true) {
-            // Linha própria, fora da fila `trabalho` (auditoria 10/11): na fila única, o PIN esperava o download de 25 MB.
-            // Um teste por vez: OK repetido não empilha downloads.
-            if (!medindoVelocidade) {
-                medindoVelocidade = true
-                linhaVelocidade.detalhe(getString(R.string.cfg_testando))
-                Fundo.rodar("velocidade") {
-                    val r = Velocidade.texto(Velocidade.medir())
-                    medindoVelocidade = false
-                    ui.post { if (!isDestroyed) linhaVelocidade.detalhe(r) }
-                }
-            }
-        }
-        c.addView(linhaVelocidade, lp())
-        linhaQr(c, DestinoPainel.ROTEADOR, R.string.qrd_roteador, R.string.qrd_roteador_det)
-        extrasDaAba(c, ExtrasAbas.Aba.REDE, comSecao = false)
-    }
 
     // ================================================================ aba: Acesso remoto
 
-    private fun abaRemoto(c: LinearLayout) {
-        // Painel no navegador (PainelWeb.kt): administrar a TV pelo celular/computador da casa, com PIN.
-        secao(c, getString(R.string.cl_painel_navegador))
-        lateinit var linhaPainel: LinhaCfg
-        lateinit var linhaPin: LinhaCfg
-        fun detalhePainel(): String = when {
-            !PainelArmazem.temPin(this) -> getString(R.string.cl_painel_defina)
-            PainelArmazem.desligadoPorErros(this) -> getString(R.string.cl_painel_desligou)
-            PainelArmazem.ligado(this) && PainelWeb.ligado() -> getString(R.string.cl_painel_abra, PainelWeb.endereco() ?: getString(R.string.cl_sem_rede))
-            PainelArmazem.ligado(this) -> getString(R.string.cl_painel_porta, Config.PAINEL_PORTA)
-            else -> getString(R.string.cl_painel_det)
-        }
-        fun ligadoPainel() = PainelArmazem.ligado(this) && PainelArmazem.temPin(this) && !PainelArmazem.desligadoPorErros(this)
-        linhaPainel = linha(getString(R.string.cl_painel), detalhePainel(), chave = ligadoPainel()) {
-            when {
-                !PainelArmazem.temPin(this) -> linhaPainel.detalhe(getString(R.string.cl_painel_pin_primeiro))
-                PainelArmazem.desligadoPorErros(this) -> {
-                    PainelArmazem.definirDesligadoPorErros(this, false)
-                    PainelArmazem.definirLigado(this, true)
-                    PainelWeb.recomecar(this)
-                }
-                else -> {
-                    PainelArmazem.definirLigado(this, !PainelArmazem.ligado(this))
-                    PainelWeb.ajustar(this)
-                }
-            }
-            if (PainelArmazem.temPin(this)) {
-                linhaPainel.ligado(ligadoPainel()); linhaPainel.detalhe(detalhePainel())
-                // A porta abre numa thread à parte: confere de novo daqui a pouco.
-                ui.postDelayed({ if (!isDestroyed) linhaPainel.detalhe(detalhePainel()) }, 800)
-            }
-        }
-        c.addView(linhaPainel, lp())
-        linhaPin = linha(getString(R.string.cl_cf_pin), getString(R.string.cl_pin_det),
-            valor = if (PainelArmazem.temPin(this)) getString(R.string.cl_definido) else getString(R.string.cl_nao_definido)) {
-            // Trocar um PIN que já existe pede o PIN atual: senão qualquer um no controle trocava e desligava o parental.
-            val trocar = { definirNovoPin(linhaPin) {
-                linhaPin.valor(getString(R.string.cl_definido))
-                linhaPainel.ligado(ligadoPainel()); linhaPainel.detalhe(detalhePainel())
-                ui.postDelayed({ if (!isDestroyed) linhaPainel.detalhe(detalhePainel()) }, 800)
-            } }
-            if (PainelArmazem.temPin(this)) pedirPinParental(getString(R.string.cl_pin_atual), trocar) else trocar()
-        }
-        c.addView(linhaPin, lp())
-        // Entrar pelo celular sem digitar o PIN (EntrarPeloQrActivity). Com alguma trava para criança ligada (controle
-        // parental, hora de dormir, PIN para mexer na HOME), quem está na TV pode ser uma criança: pede o PIN antes.
-        c.addView(linha(getString(R.string.cl_entrar_celular), getString(R.string.cl_entrar_celular_det), seta = true) {
-            abrirQrPainel(null, null)
-        }, lp())
-        val acessos = PainelArmazem.resumoRegistro(this, 3)
-        c.addView(info(getString(R.string.cl_ultimos), if (acessos.isEmpty()) getString(R.string.cl_nenhum_ainda) else acessos.joinToString("\n"), maxLinhas = 4), lp())
-
-        // A TV como unidade de rede (PainelDav, 14/11/2026): WebDAV na porta https do painel, senha = PIN. Desligada
-        // por padrão; a mesma chave existe na aba Configurações do painel (PainelConfig "unidadeRede").
-        secao(c, getString(R.string.ur_secao))
-        lateinit var linhaUnidade: LinhaCfg
-        fun detalheUnidade(): String = when {
-            !PainelArmazem.unidadeRede(this) -> getString(R.string.ur_det)
-            !PainelArmazem.podeLigar(this) -> getString(R.string.ur_painel)
-            else -> PainelWeb.enderecoUnidade(this)?.let { getString(R.string.ur_abra, it) } ?: getString(R.string.ur_https)
-        }
-        linhaUnidade = linha(getString(R.string.ur_titulo), detalheUnidade(), chave = PainelArmazem.unidadeRede(this)) {
-            PainelArmazem.definirUnidadeRede(this, !PainelArmazem.unidadeRede(this))
-            PainelWeb.unidadeRedeMudou(this)
-            linhaUnidade.ligado(PainelArmazem.unidadeRede(this)); linhaUnidade.detalhe(detalheUnidade())
-        }
-        c.addView(linhaUnidade, lp())
-        // Quem já foi aceito na TV para o MTP pela rede (MtpNaRede). OK esquece todos: cada computador pergunta de novo.
-        lateinit var linhaPcs: LinhaCfg
-        fun detalhePcs(): String = MtpNaRede.permitidos(this).let {
-            if (it.isEmpty()) getString(R.string.mtp_pcs_nenhum) else getString(R.string.mtp_pcs_lista, it.joinToString(", "))
-        }
-        linhaPcs = linha(getString(R.string.mtp_pcs), detalhePcs()) {
-            if (MtpNaRede.permitidos(this).isNotEmpty()) {
-                MtpNaRede.esquecerTodos(this)
-                android.widget.Toast.makeText(this, R.string.mtp_pcs_esquecidos, android.widget.Toast.LENGTH_SHORT).show()
-                linhaPcs.detalhe(detalhePcs())
-            }
-        }
-        c.addView(linhaPcs, lp())
-
-        // Claude pela internet (McpServidor + TunelTailscale, 05/11/2026). A chave do Tailscale se cola no painel (PIN).
-        secao(c, getString(R.string.cl_claude_internet))
-        lateinit var linhaMcp: LinhaCfg
-        fun detalheMcp(): String {
-            val nome = TunelTailscale.nome(this)
-            return when {
-                !PainelArmazem.temPin(this) -> getString(R.string.cl_mcp_pin)
-                !McpServidor.ligado(this) -> getString(R.string.cl_mcp_off)
-                TunelTailscale.urlLogin != null || TunelTailscale.urlAtivar != null -> getString(R.string.cl_mcp_tailscale)
-                TunelTailscale.rodando() && nome != null -> "https://$nome/mcp"
-                else -> getString(R.string.cl_mcp_subindo, TunelTailscale.ultimoErro(this)?.let { getString(R.string.cl_ultimo_erro, it) } ?: "")
-            }
-        }
-        linhaMcp = linha(getString(R.string.cl_acesso_claude), detalheMcp(), chave = McpServidor.ligado(this)) {
-            if (!PainelArmazem.temPin(this)) { linhaMcp.detalhe(detalheMcp()); return@linha }
-            McpServidor.definirLigado(this, !McpServidor.ligado(this))
-            linhaMcp.ligado(McpServidor.ligado(this)); linhaMcp.detalhe(detalheMcp())
-            ui.postDelayed({ if (!isDestroyed) linhaMcp.detalhe(detalheMcp()) }, 3000)
-        }
-        c.addView(linhaMcp, lp())
-        c.addView(linha(getString(R.string.cl_conectar_qr), getString(R.string.cl_conectar_qr_det), seta = true) {
-            startActivity(Intent(this, ConectarClaudeActivity::class.java))
-        }, lp())
-        lateinit var linhaRede: LinhaCfg
-        linhaRede = linha(getString(R.string.cl_rede_tailscale), getString(R.string.cl_rede_tailscale_det),
-            chave = TunelTailscale.redeLigada(this)) {
-            TunelTailscale.definirRede(this, !TunelTailscale.redeLigada(this)); linhaRede.ligado(TunelTailscale.redeLigada(this))
-        }
-        c.addView(linhaRede, lp())
-        lateinit var linhaShell: LinhaCfg
-        linhaShell = linha(getString(R.string.cl_shell_claude), getString(R.string.cl_shell_claude_det),
-            chave = McpServidor.shellLigado(this)) {
-            McpServidor.definirShell(this, !McpServidor.shellLigado(this)); linhaShell.ligado(McpServidor.shellLigado(this))
-        }
-        c.addView(linhaShell, lp())
-        lateinit var linhaLogins: LinhaCfg
-        linhaLogins = linha(getString(R.string.cl_logins), "", valor = getString(R.string.cl_ativos, McpServidor.logins(this))) {
-            McpServidor.revogar(this)
-            linhaLogins.valor(getString(R.string.cl_ativos, McpServidor.logins(this))); linhaLogins.detalhe(getString(R.string.cl_revogados))
-        }
-        c.addView(linhaLogins, lp())
-        extrasDaAba(c, ExtrasAbas.Aba.REMOTO)
-    }
-
     // ================================================================ QR que abre o painel na página certa (ideia 43)
-
-    /**
-     * Abre o QR de entrada no painel ([EntrarPeloQrActivity]); com [destino], o celular entra já naquela página.
-     * Com alguma trava para criança ligada (controle parental, hora de dormir, PIN para mexer na HOME), quem está na
-     * TV pode ser uma criança: pede o PIN antes.
-     */
-    private fun abrirQrPainel(destino: DestinoPainel?, titulo: String?) {
-        val abrir = {
-            startActivity(Intent(this, EntrarPeloQrActivity::class.java)
-                .putExtra(EntrarPeloQrActivity.EXTRA_DESTINO, destino?.name).putExtra(EntrarPeloQrActivity.EXTRA_TITULO, titulo))
-        }
-        when {
-            !PainelArmazem.podeLigar(this) || !PainelWeb.ligado() -> aviso(getString(R.string.cl_ligue_painel))
-            PlayerArmazem.parental(this).ligado || Extras.ligado(this, Extras.Chave.HORA_DORMIR) ||
-                Extras.ligado(this, Extras.Chave.PIN_HOME) -> pedirPinParental(getString(R.string.cl_pin_painel), abrir)
-            else -> abrir()
-        }
-    }
-
-    /** Linha "<algo> pelo celular": mostra o QR que entra no painel já em [destino]. */
-    private fun linhaQr(c: LinearLayout, destino: DestinoPainel, titulo: Int, detalhe: Int) {
-        val t = getString(titulo)
-        c.addView(linha(t, getString(detalhe), seta = true) { abrirQrPainel(destino, t) }, lp())
-    }
 
     // ================================================================ chaves de Extras dentro das abas (ideia 46)
 
@@ -1156,11 +686,6 @@ class ConfigLauncherActivity : Activity() {
     }
 
     // ================================================================ aba: Sistema
-
-
-
-
-
 
     // ================================================================ caixas de texto (PIN, endereço)
 
@@ -1297,13 +822,6 @@ class ConfigLauncherActivity : Activity() {
     // ================================================================ busca nos ajustes (elevação 12.2)
 
     internal val indiceMontando = ArrayList<BuscaAjustes.Entrada>()
-
-
-
-
-
-
-
 
     // ================================================================ peças
 
@@ -1641,7 +1159,6 @@ class ConfigLauncherActivity : Activity() {
         fechar.requestFocus()
     }
 }
-
 
 /**
  * Fileira de abas que nunca passa da largura: mede as abas do tamanho delas; se a soma não cabe, divide a largura
