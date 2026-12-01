@@ -100,6 +100,41 @@ object KidsBreak {
      */
     fun passoDesde(marca: Long, agora: Long): Long = if (marca <= 0L || agora < marca) 0L else agora - marca
 
+    /**
+     * A TV reiniciou desde a [marca] (o elapsedRealtime recomeçou)? Antes do 1º tique depois disso, [depoisDeReiniciar]
+     * decide o que vale da conta da véspera.
+     */
+    fun reiniciou(marca: Long, agora: Long): Boolean = marca > 0L && agora < marca
+
+    /**
+     * Depois de a TV reiniciar (desligada da tomada, de madrugada): o uso de antes NÃO é carregado para o dia seguinte
+     * (28 min à noite davam pausa 2 min depois de ligar de manhã; revisão do #797). A pausa em curso continua: reiniciar
+     * no meio do descanso não pode encerrá-lo.
+     */
+    fun depoisDeReiniciar(e: Estado): Estado = if (descansando(e)) e else INICIO
+
+    /** Nossas telas que são diversão (contam na pausa); o resto do launcher (HOME, Extras, ajustes) não conta. */
+    val NOSSAS_QUE_CONTAM = setOf(
+        "PlayerActivity", "FilmesActivity", "SeriesActivity", "VodActivity", "MidiaRedeActivity", "ElencoActivity",
+        "AddonsActivity", "ServicosFilmesActivity", "ContinuarActivity", "GravacoesActivity", "RadioActivity",
+        "PodcastsActivity", "PodcastPlayerActivity", "JogosActivity", "PlacarActivity", "SessaoJuntoActivity",
+    )
+    /** A HOME do Google: trailers e vídeos tocam nela; o que importa de sistema (teclado, contas) vive em outros pacotes. */
+    const val LAUNCHER_GOOGLE = "com.google.android.apps.tv.launcherx"
+
+    /**
+     * O app da frente conta na pausa? Regra PRÓPRIA (revisão do #797): a do tempo de tela isenta o nosso pacote inteiro
+     * e a HOME do Google, e o modo infantil mora justamente no nosso player (TV ao vivo, Filmes, Séries) e nos jogos.
+     * [nossos] = nossos pacotes; [classe] = a Activity da frente (nome completo ou simples); [isentos] = os essenciais da
+     * hora de dormir (teclado, sistema, Configurações); [permitidos] = os liberados pelos pais na hora de dormir.
+     */
+    fun conta(pacote: String?, classe: String?, nossos: Set<String>, isentos: Set<String>, permitidos: Set<String>): Boolean {
+        if (pacote == null) return false
+        if (pacote in nossos) return classe?.substringAfterLast('.') in NOSSAS_QUE_CONTAM
+        if (pacote == LAUNCHER_GOOGLE) return true
+        return pacote !in isentos && pacote !in permitidos
+    }
+
     /** O próximo degrau de [lista] a partir de [atual] (+1 = sobe, -1 = desce, dá a volta); fora da lista, o vizinho na direção. */
     fun proximo(lista: List<Int>, atual: Int, delta: Int): Int {
         val i = lista.indexOf(atual)
