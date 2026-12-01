@@ -1,6 +1,12 @@
 package br.paulo.tvlauncher.player
 
 import android.app.Activity
+import android.widget.ListView
+import android.widget.AdapterView
+import android.widget.AbsListView
+import android.view.KeyEvent
+import android.graphics.drawable.GradientDrawable
+import android.graphics.Color
 import android.text.InputType
 import android.text.TextUtils
 import android.view.View
@@ -44,6 +50,8 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
         const val ASSISTIDOS = "*assistidos"
         const val TODOS = "*todos"
         const val BUSCA = "*busca"
+        /** Cor do vidro dos selos (preto a 85%). */
+        const val VIDRO = 0xD9121212.toInt()
     }
 
     /** O que fazer com a grade quando a conta chegar. A ordem importa: do mais forte ao mais fraco. */
@@ -290,6 +298,61 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
         text = t; textSize = Estilo.Leitura.ROTULO; typeface = Fontes.nunito(600); setTextColor(Estilo.TEXTO_3)
         setPaddingRelative(dp(10), dp(4), dp(10), dp(8)); maxLines = 1; ellipsize = TextUtils.TruncateAt.END
     }
+
+    // ---------------------------------------------------------------- a grade de pôsteres (igual em Filmes e Séries)
+    // Enxugamento da G (01/12/2026): grade, teclas, medida, moldura de foco e vidro dos selos eram cópias nas duas telas.
+
+    /** Medida atual da grade (PosterGridSize); até a grade ter tamanho, a de antes (5 colunas, pôster de 180). */
+    protected var medidaGrade = PosterGridSize.Medida(Estilo.Leitura.GRADE_COLUNAS, Estilo.Leitura.POSTER_ALTURA, Estilo.Leitura.POSTER_ALTURA + PosterGridSize.EXTRA_CARD)
+
+    /**
+     * A grade de pôsteres. Colunas e altura do pôster pelo espaço real (PosterGridSize, 19/11/2026): 2 fileiras inteiras,
+     * sem fileira cortada.
+     */
+    protected fun novaGrade(): GridView = GridView(this).apply {
+        numColumns = Estilo.Leitura.GRADE_COLUNAS
+        horizontalSpacing = dp(PosterGridSize.VAO_COLUNAS); verticalSpacing = dp(PosterGridSize.VAO_FILEIRAS)
+        stretchMode = GridView.STRETCH_COLUMN_WIDTH
+        estiloLista(this)
+        setPaddingRelative(dp(4), dp(4), dp(4), dp(4)); clipToPadding = false
+        addOnLayoutChangeListener { v, l, t, r, b, _, _, _, _ ->
+            val d = resources.displayMetrics.density
+            val m = PosterGridSize.calcular(((r - l - v.paddingLeft - v.paddingRight) / d).toInt(), ((b - t - v.paddingTop - v.paddingBottom) / d).toInt())
+            if (m == medidaGrade) return@addOnLayoutChangeListener
+            medidaGrade = m
+            // Depois deste layout (mudar a grade dentro dele seria ignorado): as colunas novas e os cards na altura nova.
+            v.post { if (!isDestroyed) { numColumns = m.colunas; adaptadorGrade.notifyDataSetChanged() } }
+        }
+    }
+
+    /** Teclas, foco e OK da grade. ◀ na 1ª coluna volta para a categoria escolhida; ▶ na última pula para as letras. */
+    protected fun ligarGrade(abrir: (T) -> Unit) {
+        grade.setOnKeyListener { v, tecla, e ->
+            val codigo = br.paulo.tvlauncher.Rtl.tecla(tecla, v)   // 16.8: no árabe a coluna de categorias fica à direita
+            if (e.action != KeyEvent.ACTION_DOWN) false
+            else if (codigo == KeyEvent.KEYCODE_DPAD_LEFT && grade.selectedItemPosition % grade.numColumns == 0) { coluna.focar(); true }
+            // ▶ na última coluna de uma grade grande: as letras, para pular (acréscimo 3).
+            else if (codigo == KeyEvent.KEYCODE_DPAD_RIGHT && e.repeatCount == 0 && podePularLetra() &&
+                (grade.selectedItemPosition % grade.numColumns == grade.numColumns - 1 || grade.selectedItemPosition == naGrade.size - 1)) { pularParaLetra(); true }
+            else false
+        }
+        grade.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(p: AdapterView<*>?, v: View?, pos: Int, id: Long) { mostrarFocado(naGrade.getOrNull(pos)) }
+            override fun onNothingSelected(p: AdapterView<*>?) {}
+        }
+        grade.setOnItemClickListener { _, _, pos, _ -> naGrade.getOrNull(pos)?.let(abrir) }
+    }
+
+    protected fun estiloLista(l: AbsListView) {
+        l.isVerticalScrollBarEnabled = false
+        PlayerFoco.molduraSoComFoco(l, GradientDrawable().apply { cornerRadius = dp(Estilo.RAIO_PEQUENO).toFloat(); setColor(Estilo.SUPERFICIE_ALTA); setStroke(dp(2), papel) })
+        l.setDrawSelectorOnTop(l is GridView)   // no pôster a moldura vai por cima (a capa cobre o fundo)
+        l.cacheColorHint = Color.TRANSPARENT
+        if (l is ListView) l.divider = null
+    }
+
+    /** Vidro escuro dos selos do pôster e do aviso de carregando. */
+    protected fun vidro(raio: Int) = GradientDrawable().apply { cornerRadius = dp(raio).toFloat(); setColor(VIDRO) }
 
     protected fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 }

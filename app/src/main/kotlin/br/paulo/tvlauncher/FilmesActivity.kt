@@ -1,7 +1,6 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.resources.R
-import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.text.TextUtils
@@ -10,7 +9,6 @@ import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.AbsListView
-import android.widget.AdapterView
 import android.widget.BaseAdapter
 import android.widget.FrameLayout
 import android.widget.GridView
@@ -47,7 +45,6 @@ import br.paulo.tvlauncher.player.OndeAssistir
 import br.paulo.tvlauncher.player.PlayerAcessivel
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
-import br.paulo.tvlauncher.player.PlayerFoco
 import br.paulo.tvlauncher.player.PlayerLista
 import br.paulo.tvlauncher.player.PlayerLogos
 import br.paulo.tvlauncher.player.Posicao
@@ -90,7 +87,6 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
     override fun addedOf(t: Filme) = t.adicionado
     override fun lembrarCategoria(k: String) = k != BUSCA && k != COLECAO
 
-
     private var filmes: List<Filme> = emptyList()      // o que a tela mostra (sem as categorias ocultas, até o PIN)
     // Nota de fora (Trakt, InfoExterna): valem no Filtro (nota mínima) e na ordem "Nota".
     @Volatile private var notasFora: Map<String, Float> = emptyMap()
@@ -125,23 +121,8 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
         direita.addView(painel.topo)
         direita.addView(painel.faixa, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10) })
         painel.alinharCom(coluna.caixaAcoes)
-        grade = GridView(this).apply {
-            numColumns = Estilo.Leitura.GRADE_COLUNAS
-            horizontalSpacing = dp(PosterGridSize.VAO_COLUNAS); verticalSpacing = dp(PosterGridSize.VAO_FILEIRAS)
-            stretchMode = GridView.STRETCH_COLUMN_WIDTH
-            estiloLista(this)
-            setPaddingRelative(dp(4), dp(4), dp(4), dp(4)); clipToPadding = false
-        }
+        grade = novaGrade()
         direita.addView(grade, LinearLayout.LayoutParams(-1, 0, 1f))
-        // Colunas e altura do pôster pelo espaço real da grade (PosterGridSize): 2 fileiras inteiras, sem fileira cortada.
-        grade.addOnLayoutChangeListener { v, l, t, r, b, _, _, _, _ ->
-            val d = resources.displayMetrics.density
-            val m = PosterGridSize.calcular(((r - l - v.paddingLeft - v.paddingRight) / d).toInt(), ((b - t - v.paddingTop - v.paddingBottom) / d).toInt())
-            if (m == medidaGrade) return@addOnLayoutChangeListener
-            medidaGrade = m
-            // Depois deste layout (mudar a grade dentro dele seria ignorado): as colunas novas e os cards na altura nova.
-            v.post { if (!isDestroyed) { grade.numColumns = m.colunas; adaptadorGrade.notifyDataSetChanged() } }
-        }
         // Dica fixa das teclas, no mesmo jeito da lista de canais do player (player_lista_teclas: 11sp, cor apagada).
         // Sem faixa de dicas embaixo (Paulo, 20/11/2026: tirava espaço dos pôsteres). Como no Netflix, Google TV e Apple TV,
         // a grade de pôsteres é só conteúdo; o "segurar OK" continua na Ajuda.
@@ -160,21 +141,7 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
         setContentView(raiz)
 
         grade.adapter = adaptadorGrade
-        // ◀ na 1ª coluna da grade volta para a categoria escolhida (não para a linha da coluna que estiver mais perto).
-        grade.setOnKeyListener { v, tecla, e ->
-            val codigo = Rtl.tecla(tecla, v)   // 16.8: no árabe a coluna de categorias fica à direita
-            if (e.action != KeyEvent.ACTION_DOWN) false
-            else if (codigo == KeyEvent.KEYCODE_DPAD_LEFT && grade.selectedItemPosition % grade.numColumns == 0) { coluna.focar(); true }
-            // ▶ na última coluna de uma grade grande: as letras, para pular (acréscimo 3).
-            else if (codigo == KeyEvent.KEYCODE_DPAD_RIGHT && e.repeatCount == 0 && podePularLetra() &&
-                (grade.selectedItemPosition % grade.numColumns == grade.numColumns - 1 || grade.selectedItemPosition == naGrade.size - 1)) { pularParaLetra(); true }
-            else false
-        }
-        grade.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(p: AdapterView<*>?, v: View?, pos: Int, id: Long) { mostrarFocado(naGrade.getOrNull(pos)) }
-            override fun onNothingSelected(p: AdapterView<*>?) {}
-        }
-        grade.setOnItemClickListener { _, _, pos, _ -> naGrade.getOrNull(pos)?.let { abrirFicha(it, trocar = true) } }
+        ligarGrade { abrirFicha(it, trocar = true) }
         carregar()
     }
 
@@ -529,9 +496,6 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
     private class Card(val capa: ImageView, val nome: TextView, val barra: BarraTempo.Barra, val etiqueta: TextView, val estrela: TextView,
                        val moldura: View, val selo: TextView)
 
-    /** Medida atual da grade (PosterGridSize); até a grade ter tamanho, a de antes (5 colunas, pôster de 180). */
-    private var medidaGrade = PosterGridSize.Medida(Estilo.Leitura.GRADE_COLUNAS, Estilo.Leitura.POSTER_ALTURA, Estilo.Leitura.POSTER_ALTURA + PosterGridSize.EXTRA_CARD)
-
     override val adaptadorGrade = object : BaseAdapter() {
         override fun getCount() = naGrade.size
         override fun getItem(p: Int) = naGrade[p]
@@ -564,7 +528,7 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
             if (pct == null) c.etiqueta.visibility = View.GONE else {
                 c.etiqueta.visibility = View.VISIBLE
                 c.etiqueta.text = when (pct) { 100 -> getString(R.string.filmes_assistido); else -> BarraTempo.faltam(this@FilmesActivity, BarraTempo.duracao(pos!!.duracao - pos.ms)) }
-                (c.etiqueta.background as GradientDrawable).setColor(if (pct == 100) corConcluida else 0xD9121212.toInt())
+                (c.etiqueta.background as GradientDrawable).setColor(if (pct == 100) corConcluida else VIDRO)
             }
             c.estrela.visibility = if (f.chave in interesses) View.VISIBLE else View.GONE
             (c.capa as? CapaCartao)?.semente = Idioma.semMarca(f.nome)   // capa gerada quando não há pôster (ideia 8)
@@ -582,13 +546,13 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
         moldura.addView(capa, FrameLayout.LayoutParams(-1, -1))
         val etiqueta = TextView(this).apply {
             textSize = Estilo.Leitura.DICA; typeface = fonteMedia; setTextColor(papel); setPaddingRelative(dp(7), dp(2), dp(7), dp(2))
-            background = GradientDrawable().apply { cornerRadius = dp(br.paulo.tvlauncher.Estilo.RAIO_PEQUENO).toFloat(); setColor(0xD9121212.toInt()) }
+            background = vidro(Estilo.RAIO_PEQUENO)
             maxLines = 1; ellipsize = TextUtils.TruncateAt.END   // selo de uma linha: nunca cobre metade do pôster
         }
         moldura.addView(etiqueta, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.START).apply { setMargins(dp(5), 0, 0, dp(5)) })
         val estrela = TextView(this).apply {
             text = "★"; textSize = 18f; setTextColor(ambar); setPaddingRelative(dp(6), dp(1), dp(6), dp(2))
-            background = GradientDrawable().apply { cornerRadius = dp(br.paulo.tvlauncher.Estilo.RAIO_PEQUENO).toFloat(); setColor(0xD9121212.toInt()) }
+            background = vidro(Estilo.RAIO_PEQUENO)
         }
         moldura.addView(estrela, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.END).apply { setMargins(0, dp(5), dp(5), 0) })
         // 19/11/2026: o nome saiu de cima do pôster (repetia o título da arte e gastava 48 dp por fileira). Fica POR CIMA
@@ -603,7 +567,7 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
         val selo = TextView(this).apply {
             text = getString(R.string.filmes_selo_leg); textSize = Estilo.Leitura.DICA; typeface = fonteMedia; setTextColor(papel)
             setPaddingRelative(dp(6), dp(1), dp(6), dp(2)); visibility = View.GONE
-            background = GradientDrawable().apply { cornerRadius = dp(br.paulo.tvlauncher.Estilo.RAIO_PEQUENO).toFloat(); setColor(0xD9121212.toInt()) }
+            background = vidro(Estilo.RAIO_PEQUENO)
         }
         moldura.addView(selo, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.START).apply { setMargins(dp(5), dp(5), 0, 0) })
         col.addView(moldura, LinearLayout.LayoutParams(-1, dp(medidaGrade.alturaPoster)))
@@ -1113,14 +1077,6 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
 
     // ---------------------------------------------------------------- peças
 
-    private fun estiloLista(l: AbsListView) {
-        l.isVerticalScrollBarEnabled = false
-        PlayerFoco.molduraSoComFoco(l, GradientDrawable().apply { cornerRadius = dp(br.paulo.tvlauncher.Estilo.RAIO_PEQUENO).toFloat(); setColor(Estilo.SUPERFICIE_ALTA); setStroke(dp(2), papel) })
-        l.setDrawSelectorOnTop(l is GridView)   // no pôster a moldura vai por cima (a capa cobre o fundo)
-        l.cacheColorHint = Color.TRANSPARENT
-        if (l is ListView) l.divider = null
-    }
-
     /**
      * Ponto onde parou, em minutos ("19 min", "1 h 05 min"). Antes era "19:26", que de longe parece a hora do dia
      * (crítica de design 19/11/2026). Arredonda para baixo: volta um pouco antes, nunca depois.
@@ -1129,7 +1085,4 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
         val min = (ms / 60_000).coerceAtLeast(1)
         return if (min < 60) "$min min" else String.format(Locale.ROOT, "%d h %02d min", min / 60, min % 60)
     }
-
-    private fun vidro(raio: Int) = GradientDrawable().apply { cornerRadius = dp(raio).toFloat(); setColor(0xD9121212.toInt()) }
-
 }

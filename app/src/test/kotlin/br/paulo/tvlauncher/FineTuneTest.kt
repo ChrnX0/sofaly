@@ -43,7 +43,7 @@ class FineTuneTest {
         // nada gravado (-1) ou número estranho: o foco do tema (SystemLook, 28/11/2026)
         assertEquals(br.paulo.tvlauncher.settings.FocusStyle.LINE, br.paulo.tvlauncher.settings.FocusStyle.deNumero(-1, br.paulo.tvlauncher.settings.SystemLook.COZY))
         assertEquals(br.paulo.tvlauncher.settings.FocusStyle.RING, br.paulo.tvlauncher.settings.FocusStyle.deNumero(9, br.paulo.tvlauncher.settings.SystemLook.TILES))
-        assertEquals(br.paulo.tvlauncher.settings.FocusStyle.BOX, br.paulo.tvlauncher.settings.FocusStyle.deNumero(-1, br.paulo.tvlauncher.settings.SystemLook.GLASS))
+        assertEquals(br.paulo.tvlauncher.settings.FocusStyle.VEIL, br.paulo.tvlauncher.settings.FocusStyle.deNumero(-1, br.paulo.tvlauncher.settings.SystemLook.GLASS))
     }
 
     @Test fun reguaSemLetraPequenaNemMaiuscula() {

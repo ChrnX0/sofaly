@@ -24,8 +24,11 @@ enum class SystemLook(
     /** Caixa de vidro (translúcida, com fio claro onde fica sobre foto). */
     val vidro: Boolean = false,
 ) {
-    /** Vidro: caixa de vidro fosco (grafite a 34%) com cantos grandes; foco = placa creme com texto escuro. */
-    GLASS(0x57282826, 22, FocusStyle.BOX, iconeColorido = false, iconeEmAzulejo = false, vidro = true),
+    /**
+     * Vidro: caixa de vidro fosco (grafite a 34%) com cantos grandes; foco = vidro fosco claro com fio creme, texto claro.
+     * Era a placa branca do Quadro, que ofuscava à noite (Paulo, 01/12/2026: "vidro fosco... agride menos os olhos").
+     */
+    GLASS(0x57282826, 22, FocusStyle.VEIL, iconeColorido = false, iconeEmAzulejo = false, vidro = true),
     /** Azulejos: caixa quase opaca, ícone em azulejo de cor cheia; foco = anel claro e o cartão cresce. */
     TILES(0xE6282826.toInt(), 16, FocusStyle.RING, iconeColorido = false, iconeEmAzulejo = true),
     /** Aconchego: caixa grafite quente, ícone com cor própria no desenho; foco = fio laranja vertical. */
@@ -35,7 +38,7 @@ enum class SystemLook(
      * sejam coloridos"): o mesmo vidro do [GLASS], com o desenho de cada ícone na cor exclusiva dele. No FIM do enum:
      * o número já gravado nas Extras continua apontando para o mesmo tema.
      */
-    GLASS_COLOR(0x57282826, 22, FocusStyle.BOX, iconeColorido = true, iconeEmAzulejo = false, vidro = true);
+    GLASS_COLOR(0x57282826, 22, FocusStyle.VEIL, iconeColorido = true, iconeEmAzulejo = false, vidro = true);
 
     companion object {
         const val KEY = "system_look"
