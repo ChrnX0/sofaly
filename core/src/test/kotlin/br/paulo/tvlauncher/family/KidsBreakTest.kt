@@ -178,4 +178,37 @@ class KidsBreakTest {
         assertEquals(e to 123L, KidsBreak.ler(KidsBreak.escrever(e, 123L)))
         assertEquals(KidsBreak.Estado(Fase.USANDO, 0, 0, 0) to 0L, KidsBreak.ler("USANDO;-5;x"))
     }
+
+    // ---- revisão do #797
+
+    private val nossos = setOf("tv.sofaly.launcher", "br.paulo.tvlauncher")
+    private val isentos = setOf("tv.sofaly.launcher", "com.google.android.apps.tv.launcherx", "com.android.tv.settings", "com.google.android.tvkeyboard")
+
+    @Test fun nossoPlayerEJogosContamAHomeNao() {
+        assertTrue(KidsBreak.conta("tv.sofaly.launcher", "br.paulo.tvlauncher.PlayerActivity", nossos, isentos, emptySet()))
+        assertTrue(KidsBreak.conta("tv.sofaly.launcher", "br.paulo.tvlauncher.JogosActivity", nossos, isentos, emptySet()))
+        assertTrue(KidsBreak.conta("tv.sofaly.launcher", "SeriesActivity", nossos, isentos, emptySet()))
+        assertFalse(KidsBreak.conta("tv.sofaly.launcher", "br.paulo.tvlauncher.MainActivity", nossos, isentos, emptySet()))
+        assertFalse(KidsBreak.conta("tv.sofaly.launcher", "br.paulo.tvlauncher.ExtrasActivity", nossos, isentos, emptySet()))
+        assertFalse(KidsBreak.conta("tv.sofaly.launcher", null, nossos, isentos, emptySet()))
+    }
+
+    @Test fun homeDoGoogleContaEssenciaisEPermitidosNao() {
+        assertTrue(KidsBreak.conta("com.google.android.apps.tv.launcherx", "x.Trailer", nossos, isentos, emptySet()))
+        assertFalse(KidsBreak.conta("com.android.tv.settings", null, nossos, isentos, emptySet()))
+        assertFalse(KidsBreak.conta("com.google.android.tvkeyboard", null, nossos, isentos, emptySet()))
+        assertFalse(KidsBreak.conta("com.app.livros", null, nossos, isentos, setOf("com.app.livros")))
+        assertTrue(KidsBreak.conta("com.google.android.youtube.tv", null, nossos, isentos, emptySet()))
+        assertFalse(KidsBreak.conta(null, null, nossos, isentos, emptySet()))
+    }
+
+    @Test fun reinicioZeraOUsoMasNaoOMeioDoDescanso() {
+        assertTrue(KidsBreak.reiniciou(marca = 5_000_000L, agora = 30_000L))
+        assertFalse(KidsBreak.reiniciou(marca = 0L, agora = 30_000L))
+        assertFalse(KidsBreak.reiniciou(marca = 30_000L, agora = 90_000L))
+        val usando = KidsBreak.Estado(KidsBreak.Fase.AVISADO, usoMs = 28 * 60_000L)
+        assertEquals(KidsBreak.INICIO, KidsBreak.depoisDeReiniciar(usando))
+        val descansando = KidsBreak.Estado(KidsBreak.Fase.DESCANSANDO, descansoMs = 4 * 60_000L)
+        assertEquals(descansando, KidsBreak.depoisDeReiniciar(descansando))
+    }
 }
