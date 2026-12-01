@@ -45,8 +45,6 @@
     <string name="cruz_quem">ใครกำลังดู</string>
     <string name="cruz_quem_det">ถามโปรไฟล์เมื่อเปิดทีวี (2 โปรไฟล์ขึ้นไป)</string>
     <string name="cruz_quem_titulo">ใครกำลังดู</string>
-    <string name="cruz_dormir_atalho">ปิดในอีก 30 นาทีตอนกลางคืน</string>
-    <string name="cruz_dormir_atalho_det">ทางลัดในดูต่อหลัง 22:00 น.</string>
     <string name="cruz_dormir">ปิดในอีก 30 นาที</string>
     <string name="cruz_dormir_sub">หน้าจอค่อยๆ หรี่ลงแล้วทีวีจะปิด</string>
     <string name="cruz_desliga_as">ปิดเวลา %1$s</string>

@@ -45,8 +45,6 @@
     <string name="cruz_quem">Hvem ser på?</string>
     <string name="cruz_quem_det">Spør om profilen når TV-en slås på (2 eller flere)</string>
     <string name="cruz_quem_titulo">Hvem ser på?</string>
-    <string name="cruz_dormir_atalho">Sov om 30 min om kvelden</string>
-    <string name="cruz_dormir_atalho_det">Snarvei i Fortsett etter kl. 22</string>
     <string name="cruz_dormir">Sov om 30 min</string>
     <string name="cruz_dormir_sub">Skjermen dempes sakte og TV-en slås av</string>
     <string name="cruz_desliga_as">Slås av kl. %1$s</string>

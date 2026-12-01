@@ -9,6 +9,7 @@ import android.os.SystemClock
 import android.view.InputDevice
 import br.paulo.tvlauncher.JogosActivity
 import br.paulo.tvlauncher.network.AcordarPc
+import br.paulo.tvlauncher.network.Ipv4
 import br.paulo.tvlauncher.network.Rede
 import br.paulo.tvlauncher.player.OnDemandTv
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
@@ -40,10 +41,11 @@ object JogosTv {
         cacheJogo.remove(pacote)
     }
 
-    fun ipPc(ctx: Context): String = prefs(ctx).getString(CHAVE_IP_PC, "") ?: ""
-    /** Vazio apaga. false = IP inválido. */
+    /** O IP do PC na forma única (um guardado antes com zero à esquerda sai sem os zeros: o painel reenvia o que lê). */
+    fun ipPc(ctx: Context): String = (prefs(ctx).getString(CHAVE_IP_PC, "") ?: "").let { Ipv4.canonical(it) ?: it }
+    /** Vazio apaga. false = IP inválido. Grava na forma única ("192.168.001.005" vira "192.168.1.5"). */
     fun guardarIpPc(ctx: Context, ip: String): Boolean {
-        val t = ip.trim()
+        val t = ip.trim().let { Ipv4.canonical(it) ?: it }
         if (t.isNotEmpty() && !Jogos.ipValido(t)) return false
         prefs(ctx).edit().putString(CHAVE_IP_PC, t).apply(); return true
     }

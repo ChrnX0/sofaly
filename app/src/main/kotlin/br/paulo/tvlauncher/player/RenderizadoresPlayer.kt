@@ -89,9 +89,5 @@ open class RenderizadoresPlayer(ctx: Context, private val atrasoMs: Int = 0, pri
 
         /** Valores oferecidos no menu, de -500 a +500 ms. */
         val ATRASOS: List<Int> = (-ATRASO_MAX..ATRASO_MAX step ATRASO_PASSO).toList()
-
-        /** Próximo valor do atraso ao apertar ◀/▶ no menu (para no limite). */
-        fun proximoAtraso(atual: Int, mais: Boolean): Int =
-            (atual + if (mais) ATRASO_PASSO else -ATRASO_PASSO).coerceIn(-ATRASO_MAX, ATRASO_MAX)
     }
 }

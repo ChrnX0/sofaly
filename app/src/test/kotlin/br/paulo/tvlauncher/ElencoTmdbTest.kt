@@ -56,7 +56,7 @@ class ElencoTmdbTest {
     }
 
     @Test fun creditosENaLista() {
-        val c = ElencoTmdb.lerCreditos("""{"cast":[{"id":10,"media_type":"movie"},{"id":20,"media_type":"tv"},{"id":30,"media_type":"person"}]}""")
+        val c = ElencoTmdb.lerCreditosCompletos("""{"cast":[{"id":10,"media_type":"movie"},{"id":20,"media_type":"tv"},{"id":30,"media_type":"person"},{"id":0,"media_type":"movie"}]}""")!!.ids
         assertEquals(setOf(false to 10, true to 20), c)
         val cred = ElencoTmdb.Creditos(c, emptySet())
         val cat = listOf(ElencoTmdb.NaLista(false, 10, "Filme A", 2001), ElencoTmdb.NaLista(false, 10, "Filme A [L]", 2001),

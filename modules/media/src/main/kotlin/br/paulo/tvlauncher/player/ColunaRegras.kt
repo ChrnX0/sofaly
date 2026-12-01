@@ -107,12 +107,6 @@ object ColunaRegras {
     /** '#' (números e símbolos) e A a Z, na ordem em que aparecem na grade em ordem de nome. */
     val LETRAS: List<Char> = listOf('#') + ('A'..'Z')
 
-    /** A letra de um título na ordem por nome ([Vod.chaveNome]: sem prefixo de país, sem acento). */
-    fun letraDe(chaveNome: String): Char {
-        val c = chaveNome.firstOrNull()?.uppercaseChar() ?: return '#'
-        return if (c in 'A'..'Z') c else '#'
-    }
-
     /**
      * Onde começa a [letra] numa grade em ordem de nome (as chaves já ordenadas): o 1º título dela ou, se não houver,
      * o 1º depois dela. '#' = o começo. -1 = grade vazia.

@@ -314,7 +314,7 @@ internal fun MainActivity.atualizarCruz() {
     // para cuidar da TV e do dia. Começa com o que já existe; a lista é dele para mudar.
     val hora = android.text.format.DateFormat.getTimeFormat(this)
     val ferramentas = ArrayList<HomeCruz.Item>()
-    itemDormir(sempre = true)?.let { ferramentas += it }
+    ferramentas += itemDormir()
     ferramentas += HomeCruz.Item("t:despertador", getString(R.string.pr_despertador),
         runCatching { br.paulo.tvlauncher.alarm.Despertador.proximo(this) }.getOrNull()?.let { (_, em) -> getString(R.string.tl_proximo, hora.format(java.util.Date(em))) }
             ?: getString(R.string.al_nenhum),

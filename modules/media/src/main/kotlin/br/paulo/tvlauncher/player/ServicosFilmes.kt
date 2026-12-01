@@ -251,9 +251,6 @@ object ServicosFilmes {
         listOf("name", "username", "user_name").map { o.optString(it) }.firstOrNull { it.isNotBlank() && it != "null" }
     }.getOrNull()?.take(60)
 
-    /** Limite de consultas por dia, se a resposta trouxer ("api_requests"). */
-    fun mdblistLerLimite(json: String): Int? = runCatching { JSONObject(json).optInt("api_requests", -1) }.getOrNull()?.takeIf { it > 0 }
-
     // ================================================================ renovação (Trakt)
 
     /** Folga para renovar antes de vencer: um dia (o trabalho periódico roda de poucas em poucas horas). */

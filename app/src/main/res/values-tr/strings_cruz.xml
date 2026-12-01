@@ -45,8 +45,6 @@
     <string name="cruz_quem">Kim izliyor?</string>
     <string name="cruz_quem_det">TV açılınca profili sorar (2 veya daha fazla)</string>
     <string name="cruz_quem_titulo">Kim izliyor?</string>
-    <string name="cruz_dormir_atalho">Gece 30 dk sonra uyu</string>
-    <string name="cruz_dormir_atalho_det">22.00’den sonra Devam et’te kısayol</string>
     <string name="cruz_dormir">30 dk sonra uyu</string>
     <string name="cruz_dormir_sub">Ekran yavaşça kararır ve TV kapanır</string>
     <string name="cruz_desliga_as">%1$s’te kapanır</string>

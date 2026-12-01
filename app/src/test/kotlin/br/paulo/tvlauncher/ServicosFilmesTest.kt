@@ -92,7 +92,6 @@ class ServicosFilmesTest {
         assertFalse(ServicosFilmes.mdblistChaveValida("abcdefghijklmnop qrst"))
         assertEquals("https://api.mdblist.com/user?apikey=abc", ServicosFilmes.mdblistUrlUsuario(" abc "))
         assertEquals("paulo", ServicosFilmes.mdblistLerUsuario("""{"api_requests":1000,"api_requests_count":3,"name":"paulo"}"""))
-        assertEquals(1000, ServicosFilmes.mdblistLerLimite("""{"api_requests":1000}"""))
         assertNull(ServicosFilmes.mdblistLerUsuario("""{"error":"Invalid API key"}"""))
     }
 

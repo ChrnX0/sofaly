@@ -29,7 +29,7 @@ object SofalyLogo {
     /** Cores da marca: laranja do sofá (fundo escuro), o mesmo mais escuro (fundo claro), creme do texto e o miolo da tela. */
     const val ORANGE = DesignTokens.ORANGE   // uma fonte só: design/tokens.json
     const val CREAM = 0xFFFFF3E6.toInt()
-    const val SCREEN = 0xFF1E1E1E.toInt()   // grafite (27/11/2026, opção B): o azul-noite antigo fugia da regra do escuro sem azul
+    const val SCREEN = DesignTokens.SURFACE   // grafite (27/11/2026, opção B): o azul-noite antigo fugia da regra do escuro sem azul
     const val WHITE = android.graphics.Color.WHITE   // o "Sofa" do nome
 
     /** Quadro do símbolo (o SVG vai de y = -10 a 102; aqui já somado 10). */

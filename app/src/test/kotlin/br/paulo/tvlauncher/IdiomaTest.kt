@@ -33,10 +33,10 @@ class IdiomaTest {
     }
 
     @Test fun rotuloSemIdiomaContaComoPortugues() {
-        assertEquals(true, Idioma.ePortugues(Faixa(null, rotulo = "Dublado")))
-        assertEquals(true, Idioma.ePortugues(Faixa("und", rotulo = "Português (Brasil)")))
-        assertEquals(false, Idioma.ePortugues(Faixa(null, rotulo = "English")))
-        assertEquals(true, Idioma.ePortugues(Faixa("pob")))
+        assertEquals(true, Idioma.eDoIdioma(Faixa(null, rotulo = "Dublado"), "pt"))
+        assertEquals(true, Idioma.eDoIdioma(Faixa("und", rotulo = "Português (Brasil)"), "pt"))
+        assertEquals(false, Idioma.eDoIdioma(Faixa(null, rotulo = "English"), "pt"))
+        assertEquals(true, Idioma.eDoIdioma(Faixa("pob"), "pt"))
     }
 
     @Test fun legendaSoComAudioEstrangeiro() {

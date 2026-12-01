@@ -45,8 +45,6 @@
     <string name="cruz_quem">谁在看？</string>
     <string name="cruz_quem_det">打开电视时询问资料（2 个或以上）</string>
     <string name="cruz_quem_titulo">谁在看？</string>
-    <string name="cruz_dormir_atalho">夜间 30 分钟后睡眠</string>
-    <string name="cruz_dormir_atalho_det">22 点后在“继续”中显示快捷方式</string>
     <string name="cruz_dormir">30 分钟后睡眠</string>
     <string name="cruz_dormir_sub">屏幕慢慢变暗，电视随后关闭</string>
     <string name="cruz_desliga_as">将于 %1$s 关闭</string>
