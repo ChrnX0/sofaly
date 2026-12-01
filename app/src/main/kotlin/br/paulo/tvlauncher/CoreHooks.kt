@@ -44,6 +44,10 @@ object CoreHooks {
         // Gatilhos (no :system): a cena de cada evento e o "ligou hoje" do Cuidar de longe moram no app.
         br.paulo.tvlauncher.Gatilhos.runScene = { c, nome, origem -> br.paulo.tvlauncher.network.Cenas.rodar(c, nome, origem) }
         br.paulo.tvlauncher.Gatilhos.onTvOn = { br.paulo.tvlauncher.CuidarDeLongeTv.tvLigou(it) }
+        // Loja curada (no :system) instala pelo mesmo caminho do painel (PainelApps.instalar: dono, shell ou regra da Play).
+        br.paulo.tvlauncher.player.LojaCurada.install = { c, entrada, tamanho ->
+            br.paulo.tvlauncher.PainelApps.instalar(c, entrada, tamanho).let { br.paulo.tvlauncher.player.LojaCurada.Installed(it.versao, it.motivo) }
+        }
         // Relay (no :system): o controle remoto de fora de casa e o que chega de outra casa moram no app.
         br.paulo.tvlauncher.relay.RelayTv.remoteKey = { c, nome -> br.paulo.tvlauncher.panel.PainelControle.tecla(c, nome) }
         br.paulo.tvlauncher.relay.RelayTv.remoteText = { c, texto -> br.paulo.tvlauncher.panel.PainelControle.digitar(c, texto) }

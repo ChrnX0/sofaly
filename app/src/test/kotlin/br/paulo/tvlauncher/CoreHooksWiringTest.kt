@@ -23,7 +23,9 @@ class CoreHooksWiringTest {
             // Gatilhos (cena de cada evento, "ligou hoje" do Cuidar de longe) e o desempenho publicando no Observador.
             "Gatilhos.runScene =", "Gatilhos.onTvOn =", "ObserverStore.onPublish =",
             // Relay: o controle de fora de casa e o que chega de outra casa (continuar, Sessão junto).
-            "RelayTv.remoteKey =", "RelayTv.remoteText =", "RelayCasas.onContinue =", "RelayCasas.onTogether =")
+            "RelayTv.remoteKey =", "RelayTv.remoteText =", "RelayCasas.onContinue =", "RelayCasas.onTogether =",
+            // Loja curada: instala pelo mesmo caminho do painel.
+            "LojaCurada.install =")
         for (g in ganchos) assertTrue("CoreHooks liga $g", hooks.contains(g))
     }
 
