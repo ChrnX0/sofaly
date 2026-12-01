@@ -68,7 +68,7 @@ object MidiaRecente {
             .sortedByDescending { it.quando }
 
     /** Fração já vista (0..1), ou null quando o app não manda duração (rádio ao vivo, alguns apps de vídeo). */
-    fun progresso(r: Registro): Float? = if (r.durMs > 0 && r.posMs > 0) (r.posMs.toFloat() / r.durMs).coerceIn(0f, 1f) else null
+    fun progresso(r: Registro): Float? = if (r.posMs > 0) ProgressRules.fraction(r.posMs, r.durMs) else null
 
     fun paraJson(l: List<Registro>): String = JSONArray().apply {
         for (r in l) put(JSONObject().put("p", r.pacote).put("t", r.titulo).put("s", r.sub).put("pos", r.posMs).put("dur", r.durMs).put("q", r.quando)

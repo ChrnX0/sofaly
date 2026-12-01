@@ -410,7 +410,22 @@ class RowsLayer(ctx: Context) : FrameLayout(ctx) {
 
     // ------------------------------------------------------------------ cards
 
+    /** "Quanto já foi visto" de cada card, pelo id do item (a TV ao vivo anda a cada minuto sem refazer os cards). */
+    private val barras = HashMap<String, MutableList<View>>()   // lista: o mesmo item pode estar em duas fileiras
+
+    private fun mostrarBarra(cheio: View, progresso: Float?) {
+        val p = ProgressRules.shown(progresso)
+        (cheio.parent as? View)?.let { v -> val vis = if (p == null) View.GONE else View.VISIBLE; if (v.visibility != vis) v.visibility = vis }
+        if (p != null && cheio.scaleX != p) cheio.scaleX = p
+    }
+
+    /** Mesmos cards, dados novos (tique de 1 min da MainActivity): só as barras mudam, no lugar. */
+    fun atualizarBarras(cats: List<HomeCruz.Categoria>) {
+        for (c in cats) for (item in c.itens) barras[item.id]?.forEach { mostrarBarra(it, item.progresso) }
+    }
+
     private fun refazer(cats: List<HomeCruz.Categoria>, o: RowsHome.Options) {
+        barras.clear()
         for (f in fileiras) { removeView(f.titulo); for (k in f.cards) { k.raiz.animate().cancel(); removeView(k.raiz) } }
         fileiras.clear()
         val fonte = letra(500)
@@ -489,12 +504,15 @@ class RowsLayer(ctx: Context) : FrameLayout(ctx) {
         raiz.addView(ic, LayoutParams(dpi(lado), dpi(lado), Gravity.CENTER))
         if (conteudo) { banner.setImageDrawable(item.icone); banner.visibility = View.VISIBLE; cobrirComBanner(raiz, fundo) }
         val w = o.largura(o.tvRatio)
-        if (o.progress) item.progresso?.let { p ->
-            // barra de progresso embaixo (filme pela metade, episódio): trilho escuro e a parte vista na cor de destaque
-            raiz.addView(View(context).apply { background = GradientDrawable().apply { setColor(0x66000000) } },
-                LayoutParams(LayoutParams.MATCH_PARENT, dpi(4f), Gravity.BOTTOM))
-            raiz.addView(View(context).apply { pivotX = 0f; scaleX = p.coerceIn(0f, 1f); background = GradientDrawable().apply { setColor(Estilo.ACENTO) } },
-                LayoutParams(LayoutParams.MATCH_PARENT, dpi(4f), Gravity.BOTTOM))
+        if (o.progress) {
+            // barra de progresso embaixo (filme pela metade, episódio, TV ao vivo): trilho escuro e a parte vista na cor de
+            // destaque. Nasce em todo card (escondida sem progresso) para andar no lugar a cada minuto ([atualizarBarras]).
+            val pista = FrameLayout(context).apply { background = GradientDrawable().apply { setColor(0x66000000) } }
+            val cheio = View(context).apply { pivotX = 0f; background = GradientDrawable().apply { setColor(Estilo.ACENTO) } }
+            pista.addView(cheio, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
+            raiz.addView(pista, LayoutParams(LayoutParams.MATCH_PARENT, dpi(4f), Gravity.BOTTOM))
+            barras.getOrPut(item.id) { ArrayList(1) } += cheio
+            mostrarBarra(cheio, item.progresso)
         }
         // selo: o item tem novidade agora (no ar, episódio novo, tocando): um ponto na cor de destaque no canto
         if (o.badge && item.situacao?.texto?.isNotBlank() == true) raiz.addView(View(context).apply {

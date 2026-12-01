@@ -468,6 +468,20 @@ object AppProfileTv {
         return s.copy(cards = cards)
     }
 
+    /**
+     * As lições ([SofyShare.key]) que a Sofy DESTA TV já avisou: travando e mais lento desde a versão nova, pela mesma
+     * regra do aviso local ([AppProfile.advise]). Quem recebe lição de outra TV ou da comunidade pula só estas (revisão
+     * do #756): pular as que [SofyShare.lessons] mandaria calava o recado quando a regra de mandar é mais solta que a de
+     * avisar (400 → 700 ms vira lição, mas não aviso aqui).
+     */
+    fun toldHere(ctx: Context, now: Long = System.currentTimeMillis()): Set<String> = snapshot(ctx).values.flatMapTo(HashSet()) { s ->
+        tips(ctx, s, now).mapNotNull { t ->
+            val kind = when (t.advice) { AppProfile.Advice.CRASHY -> "crashy"; AppProfile.Advice.SLOWER_AFTER_UPDATE -> "slower"; else -> return@mapNotNull null }
+            val ver = s.cards[t.pkg]?.ver?.takeIf { it > 0 } ?: return@mapNotNull null
+            SofyShare.key(SofyShare.Lesson(t.pkg, ver, kind))
+        }
+    }
+
     private fun tips(ctx: Context, s: AppProfile.State, now: Long): List<AppProfile.Tip> {
         val onDemand = runCatching { OnDemandTv.entries(ctx).map { it.pkg }.toSet() }.getOrDefault(emptySet())
         return AppProfile.advise(s.cards.values, now, onDemand, SofyLearnTv.limit(ctx, SofyLimits.RECOMPILE_SLOW_MS).toInt(),

@@ -146,7 +146,6 @@ object StripHome {
     const val FONTE_NOME = 24f
     const val FONTE_DESC = 18f
     const val SUBIR_FOCO = 4f       // o card em foco sobe 4 dp
-    const val ANEL = 3f             // anel laranja (px no estudo; aqui dp/2 arredondado na tela)
     const val PLACA = 8f            // folga da placa de vidro em volta dos cards
     const val MS = 250L             // passo das animações (token "fast" do sistema)
     const val MS_VOO = 680L         // o ícone do mundo voando do trilho para a linha (e de volta): lento e macio (Paulo 25/11: "mais gentil")
