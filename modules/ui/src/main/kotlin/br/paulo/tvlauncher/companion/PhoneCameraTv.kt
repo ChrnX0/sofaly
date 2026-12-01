@@ -1,10 +1,10 @@
 package br.paulo.tvlauncher.companion
 
+import br.paulo.tvlauncher.TvScreens
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import br.paulo.tvlauncher.PhoneCameraActivity
 import br.paulo.tvlauncher.image.Images
 
 /**
@@ -12,7 +12,7 @@ import br.paulo.tvlauncher.image.Images
  *
  * Por quê: mostrar na tela grande o que o celular vê (o desenho da criança, o bebê dormindo no quarto, um documento,
  * quem canta no karaokê). Para quê: todo mundo da sala vê junto, sem cabo nem app. Como: o celular manda fotos JPEG
- * (~8 por segundo) pelo WebSocket do painel; a [PhoneCameraActivity] mostra a mais nova e fecha sozinha quando elas
+ * (~8 por segundo) pelo WebSocket do painel; a `PhoneCameraActivity` mostra a mais nova e fecha sozinha quando elas
  * param. Nada é gravado; a Sofy recebe só "começou/terminou".
  */
 object PhoneCameraTv {
@@ -37,7 +37,7 @@ object PhoneCameraTv {
         ativa = true
         dismissed = false
         latest = null; lastAt = System.currentTimeMillis(); desde = lastAt
-        ctx.startActivity(Intent(ctx, PhoneCameraActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP))
+        ctx.startActivity(TvScreens.intent(ctx, TvScreens.PHONE_CAMERA).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP))
         CompanionTv.sofy(ctx, "phone_camera", true, "start")
         return true
     }

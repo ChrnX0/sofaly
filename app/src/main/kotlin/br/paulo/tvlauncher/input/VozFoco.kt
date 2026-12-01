@@ -6,7 +6,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
 import android.widget.TextView
-import br.paulo.tvlauncher.LauncherApp
 import br.paulo.tvlauncher.ModoSimplesActivity
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Extras
@@ -15,7 +14,7 @@ import java.util.Locale
 
 /**
  * Ideia 48 (14/11/2026): com a chave LER_FOCO ligada, toda tela do launcher fala o que ganhou o foco. Um ponto só,
- * sem tocar em cada tela: o [LauncherApp] chama [aoRetomar] em cada Activity, que ganha um ouvinte global de foco.
+ * sem tocar em cada tela: o `LauncherApp` chama [aoRetomar] em cada Activity, que ganha um ouvinte global de foco.
  *
  * Antes só o modo simples falava o card em foco; ele continua com a voz dele (a tela dele fica de fora daqui, para
  * não falar duas vezes). Fala depois de [ESPERA_MS] parado no item: descer uma lista rápido não vira uma enxurrada.

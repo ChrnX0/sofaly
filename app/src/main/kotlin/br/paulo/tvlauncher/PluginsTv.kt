@@ -276,7 +276,7 @@ class PluginsActivity : Activity() {
 
     private fun pro(): Boolean {
         if (Planos.permite(this, Planos.Recurso.PLUGINS)) return true
-        startActivity(Intent(this, ConhecerProActivity::class.java))
+        startActivity(TvScreens.intent(this, TvScreens.MEET_PRO))
         return false
     }
 
@@ -363,7 +363,7 @@ class PluginsActivity : Activity() {
             val n = PluginWidgetsTv.escolhidos(this).size
             coluna.addView(Estilo.linhaOpcao(this, getString(R.string.wdg_titulo), getString(R.string.wdg_det),
                 Estilo.valor(this, "$n / ${PluginWidget.MAX}")).apply {
-                setOnClickListener { if (pro()) startActivity(Intent(this@PluginsActivity, WidgetLayoutActivity::class.java)) }
+                setOnClickListener { if (pro()) startActivity(TvScreens.intent(this@PluginsActivity, TvScreens.WIDGET_LAYOUT)) }
             }, t.lpRow())
         }
 

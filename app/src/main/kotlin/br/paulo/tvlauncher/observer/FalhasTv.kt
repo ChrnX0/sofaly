@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.HttpDate
 import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.TvNotice
@@ -9,9 +10,7 @@ import android.content.Intent
 import android.provider.Settings
 import android.util.Log
 import br.paulo.tvlauncher.BackupNoturno
-import br.paulo.tvlauncher.BackupNoturnoActivity
 import br.paulo.tvlauncher.CaixaTv
-import br.paulo.tvlauncher.ConfigLauncherActivity
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.privilege.SaudeAcesso
@@ -80,17 +79,17 @@ object FalhasTv {
         try {
             when (Falhas.conserto(t)) {
                 Falhas.Conserto.OUTRO_CANAL -> outroCanal?.invoke()
-                Falhas.Conserto.ABRIR_CONTA -> a.startActivity(Intent(a, ConfigLauncherActivity::class.java)
-                    .putExtra(ConfigLauncherActivity.EXTRA_ABA, ConfigLauncherActivity.ABA_CONTA))
+                Falhas.Conserto.ABRIR_CONTA -> a.startActivity(TvScreens.intent(a, TvScreens.CONFIG)
+                    .putExtra(TvScreens.CONFIG_EXTRA_TAB, TvScreens.CONFIG_TAB_ACCOUNT))
                 Falhas.Conserto.ACERTAR_RELOGIO -> a.startActivity(Intent(Settings.ACTION_DATE_SETTINGS))
                 Falhas.Conserto.LIBERAR_ESPACO -> a.startActivity(Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS))
                 Falhas.Conserto.RELIGAR_SHELL -> {
                     TvShell.ensure(a, "falha 2.3", evenIfFine = true)
                     TvNotice.quick(a.applicationContext, botao(a, t), a.getString(R.string.elv_f_religando))
                 }
-                Falhas.Conserto.ENTRAR_TUNEL -> a.startActivity(Intent(a, ConfigLauncherActivity::class.java)
-                    .putExtra(ConfigLauncherActivity.EXTRA_ABA, ConfigLauncherActivity.ABA_REMOTO))
-                Falhas.Conserto.REFAZER_BACKUP -> a.startActivity(Intent(a, BackupNoturnoActivity::class.java))
+                Falhas.Conserto.ENTRAR_TUNEL -> a.startActivity(TvScreens.intent(a, TvScreens.CONFIG)
+                    .putExtra(TvScreens.CONFIG_EXTRA_TAB, TvScreens.CONFIG_TAB_REMOTE))
+                Falhas.Conserto.REFAZER_BACKUP -> a.startActivity(TvScreens.intent(a, TvScreens.NIGHTLY_BACKUP))
             }
         } catch (e: Exception) { Log.w(TAG, "conserto de $t: ${e.javaClass.simpleName}") }
     }

@@ -1,12 +1,12 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.TvScreens
 import android.app.Activity
 import android.app.Dialog
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.view.Window
-import br.paulo.tvlauncher.ConhecerProActivity
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.resources.R
 
@@ -22,7 +22,7 @@ object PlanosTv {
         val d = Dialog(a)
         val agoraNao = Estilo.botao(a, a.getString(R.string.plt_agora_nao), primario = false).apply { setOnClickListener { d.dismiss() } }
         val ver = Estilo.botao(a, a.getString(R.string.plt_ver)).apply {
-            setOnClickListener { d.dismiss(); a.startActivity(Intent(a, ConhecerProActivity::class.java)) }
+            setOnClickListener { d.dismiss(); a.startActivity(TvScreens.intent(a, TvScreens.MEET_PRO)) }
         }
         d.requestWindowFeature(Window.FEATURE_NO_TITLE)
         d.setContentView(Estilo.dialogo(a, null, a.getString(R.string.plt_titulo, plano), a.getString(R.string.plt_texto, plano),
