@@ -2157,6 +2157,7 @@ traduzirPainelCom({T:{
 "o Android pediu confirmação na TV (o launcher deixou de ser Device Owner?)":"az Android megerősítést kért a TV-n (a launcher már nem Device Owner?)",
 "o Android recusou (algumas, como câmera e microfone, ele só deixa a pessoa conceder na TV)":"az Android elutasította (egyeseket, például a kamerát és a mikrofont, csak a személy adhatja meg a TV-n)",
 "o Android recusou (sem Device Owner, precisa do shell próprio pareado)":"az Android elutasította (Device Owner nélkül a párosított saját shell kell hozzá)",
+"este app criou a rede Wi-Fi salva da casa: ocultar apagaria a rede":"ez az alkalmazás hozta létre az otthon mentett Wi-Fi-hálózatát: elrejtése törölné a hálózatot",
 "o adb está ocupado; tente de novo":"az adb foglalt; próbálja újra",
 "o app não pede essa permissão":"az alkalmazás nem kéri ezt az engedélyt",
 "o app não pede esse acesso":"az alkalmazás nem kéri ezt a hozzáférést",

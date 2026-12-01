@@ -2157,6 +2157,7 @@ traduzirPainelCom({T:{
 "o Android pediu confirmação na TV (o launcher deixou de ser Device Owner?)":"Android 在电视上请求确认（启动器不再是 Device Owner 了吗？）",
 "o Android recusou (algumas, como câmera e microfone, ele só deixa a pessoa conceder na TV)":"Android 拒绝了（有些权限如相机和麦克风只能由本人在电视上授予）",
 "o Android recusou (sem Device Owner, precisa do shell próprio pareado)":"Android 拒绝了（没有 Device Owner 时需要已配对的自有 shell）",
+"este app criou a rede Wi-Fi salva da casa: ocultar apagaria a rede":"此应用创建了家里已保存的 Wi-Fi 网络:隐藏它会删除该网络",
 "o adb está ocupado; tente de novo":"adb 正忙；请重试",
 "o app não pede essa permissão":"该应用未请求此权限",
 "o app não pede esse acesso":"该应用未请求此访问",

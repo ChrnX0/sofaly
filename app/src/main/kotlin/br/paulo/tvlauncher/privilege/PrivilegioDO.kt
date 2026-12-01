@@ -143,8 +143,10 @@ object PrivilegioDO {
     fun ocultar(ctx: Context, pacote: String, oculto: Boolean): Boolean = try {
         // Antes da 1ª mudança, a foto de como a TV estava (FactoryBaseline, "Como estava antes da Sofaly").
         if (oculto) runCatching { FactoryBaseline.garantirFoto(ctx) }
-        // Dono de rede Wi-Fi salva não é ocultado/congelado: a rede da casa poderia sumir junto (WifiOwners).
-        if (oculto && !WifiOwners.liberado(ctx, pacote)) false
+        // Dono de rede Wi-Fi salva não é ocultado/congelado: a rede da casa poderia sumir junto (WifiOwners). Já oculto =
+        // nada a travar (não paga o shell). Shell que nunca funcionou nesta TV = só o que já se sabe (revisão do #766).
+        if (oculto && !estaOculto(ctx, pacote) &&
+            !WifiOwners.liberado(ctx, pacote, consultarShell = SaudeAcesso.shellEsperado(ctx))) false
         // Sem Device Owner (12/11/2026): congela pelo shell próprio (pm disable-user, ver Congelar.kt). BLOQUEIA até ~20 s.
         else if (!somosDonos(ctx)) Congelar.definir(ctx, pacote, oculto)
         else {

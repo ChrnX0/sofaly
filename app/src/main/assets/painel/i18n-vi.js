@@ -2157,6 +2157,7 @@ traduzirPainelCom({T:{
 "o Android pediu confirmação na TV (o launcher deixou de ser Device Owner?)":"Android đã yêu cầu xác nhận trên TV (launcher không còn là Device Owner?)",
 "o Android recusou (algumas, como câmera e microfone, ele só deixa a pessoa conceder na TV)":"Android từ chối (một số quyền, như camera và micro, chỉ người dùng mới cấp được trên TV)",
 "o Android recusou (sem Device Owner, precisa do shell próprio pareado)":"Android từ chối (không có Device Owner thì cần shell riêng đã ghép nối)",
+"este app criou a rede Wi-Fi salva da casa: ocultar apagaria a rede":"ứng dụng này đã tạo mạng Wi-Fi đã lưu của nhà: ẩn nó sẽ xóa mạng",
 "o adb está ocupado; tente de novo":"adb đang bận; hãy thử lại",
 "o app não pede essa permissão":"ứng dụng không yêu cầu quyền này",
 "o app não pede esse acesso":"ứng dụng không yêu cầu quyền truy cập này",

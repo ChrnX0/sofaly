@@ -405,6 +405,7 @@ internal fun ConfigLauncherActivity.abaAvancado(c: LinearLayout) {
         if (FactoryBaseline.podeDesfazerRestauracao(this)) {
             lateinit var linhaVolta: LinhaCfg
             linhaVolta = linha(getString(R.string.fb_desfazer), getString(R.string.fb_desfazer_det), seta = true) {
+                if (FactoryBaseline.desfazendo()) return@linha   // 2º OK durante o desfazer (leva minutos): ignora
                 linhaVolta.detalhe(getString(R.string.fb_restaurando))
                 Fundo.rodar("factory-undo") {
                     val r = FactoryBaseline.desfazerRestauracao(app)
