@@ -3,7 +3,6 @@ package br.paulo.tvlauncher
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import java.io.File
 
 /**
@@ -33,7 +32,7 @@ object RetroLibraryTv {
 
     /** Lê os volumes agora (bloqueia até ~40 s; chamar fora da thread da tela). Null = sem shell. */
     fun ler(ctx: Context): List<RetroLibrary.Jogo>? {
-        val saida = GuardiaoShizuku.comando(ctx, comandoBusca(), 40_000) ?: return null
+        val saida = TvShell.run(ctx, comandoBusca(), 40_000) ?: return null
         try { File(ctx.cacheDir, CACHE).writeText(saida) } catch (_: Exception) {}
         return RetroLibrary.montar(saida)
     }
@@ -77,7 +76,7 @@ object RetroLibraryTv {
             try { i?.let { ctx.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } } catch (_: Exception) {}
             return Resultado.SEM_NUCLEO
         }
-        val r = GuardiaoShizuku.comando(ctx, RetroLibrary.comandoCopiar(jogo.caminho, destino), 40_000)
+        val r = TvShell.run(ctx, RetroLibrary.comandoCopiar(jogo.caminho, destino), 40_000)
         if (r?.contains("ok") != true) return Resultado.FALHOU
         val i = Intent(Intent.ACTION_MAIN).apply {
             component = ComponentName(RetroLibrary.RETROARCH, RetroLibrary.RETROARCH_ATIVIDADE)

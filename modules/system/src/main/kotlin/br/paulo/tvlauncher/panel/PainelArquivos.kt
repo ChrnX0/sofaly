@@ -4,7 +4,7 @@ import android.content.Context
 import android.media.MediaScannerConnection
 import android.os.Environment
 import android.util.Log
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
+import br.paulo.tvlauncher.TvShell
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
@@ -19,7 +19,7 @@ import org.json.JSONObject
  *
  * Acesso: um app comum só enxerga as próprias pastas. Para ver a memória interna inteira o Android exige a permissão
  * especial "acesso a todos os arquivos" (MANAGE_EXTERNAL_STORAGE), que NÃO dá para conceder pelo Device Owner, só pelo
- * shell (appops). Por isso [garantirAcesso] pede ao nosso próprio shell (GuardiaoShizuku.comando), uma vez.
+ * shell (appops). Por isso [garantirAcesso] pede ao nosso próprio shell (TvShell.run), uma vez.
  *
  * Segurança: todo caminho vem do navegador como texto relativo e passa por duas barreiras: os pedaços (sem "..", sem
  * barra, ChecagensPainel.caminhoRelativoValido) e o caminho REAL, com links resolvidos, tem de ficar dentro da raiz
@@ -49,7 +49,7 @@ object PainelArquivos {
      */
     fun garantirAcesso(ctx: Context): Boolean {
         if (temAcesso()) return true
-        val r = GuardiaoShizuku.comando(ctx, "appops set --uid ${ctx.packageName} MANAGE_EXTERNAL_STORAGE allow")
+        val r = TvShell.run(ctx, "appops set --uid ${ctx.packageName} MANAGE_EXTERNAL_STORAGE allow")
         Log.i(TAG, "concedendo acesso a todos os arquivos pelo shell: ${r ?: "sem resposta do shell"}")
         return temAcesso()
     }
