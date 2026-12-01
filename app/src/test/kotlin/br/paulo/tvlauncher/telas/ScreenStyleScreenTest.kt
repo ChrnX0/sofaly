@@ -65,7 +65,6 @@ class ScreenStyleScreenTest {
         saida.mkdirs()
         val app = RuntimeEnvironment.getApplication()
         SplashOverlay.setEnabled(app, false)
-        BottomBar.setMode(app, BottomBar.Mode.STRIP)
         ScreenStyle.set(app, jeito)
         System.setProperty("https.proxyHost", "127.0.0.1"); System.setProperty("https.proxyPort", "9")
         val problemas = mutableListOf<String>()

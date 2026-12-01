@@ -292,12 +292,10 @@ internal fun MainActivity.atualizarCruz() {
     // um de cada app por vez; só de apps visíveis.
     // Barra única (24/11/2026): os cards de conteúdo (capas de filmes e episódios) entram sempre no fim do mundo do app,
     // como as fileiras do Projectivy; ◀ ▶ chegam neles e OK abre direto o título.
-    val modoCartoes = AppChannels.mode(this)
-    val naBarra = BottomBar.strip(this)
-    fun cartoesColuna(k: CruzLogica.Categoria): List<HomeCruz.Item> = if (modoCartoes != AppChannels.Mode.COLUMN && !naBarra) emptyList() else
+    fun cartoesColuna(k: CruzLogica.Categoria): List<HomeCruz.Item> =
         AppChannels.intercalar(cartoesApps.filter { cd -> cd.pacote in porPacote &&
             CategoriaApps.destino(cd.pacote, this@atualizarCruz.categoria(cd.pacote), false, escolhasCat[cd.pacote], catsFicha?.get(cd.pacote)) == k },
-            if (naBarra) AppChannels.MAX_NA_BARRA else AppChannels.MAX_NA_COLUNA).map { cd ->
+            AppChannels.MAX_NA_BARRA).map { cd ->
             HomeCruz.Item("card:${cd.id}", nomeDe(cd.pacote), CruzLogica.linhas(cd.titulo, cd.detalhe.takeIf { it.isNotBlank() }, cd.canal.takeIf { it.isNotBlank() }),
                 PosterDrawable(this, cd.poster, porPacote[cd.pacote]?.let { icApp(it) }),
                 { if (!AppChannels.abrir(this, cd)) cruz?.naoAbriu() }, opcoes = { menuAppCruz(cd.pacote) })

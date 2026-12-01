@@ -39,7 +39,7 @@ enum class ScreenStyle {
         fun set(ctx: Context, s: ScreenStyle) = Extras.definirNumero(ctx, KEY, s.ordinal)
         /** O jeito Barra vale agora? Só com a HOME na barra única e fora do alto contraste (que pede fundo chapado). */
         fun barra(ctx: Context): Boolean =
-            BottomBar.strip(ctx) && of(ctx) == STRIP && !br.paulo.tvlauncher.Estilo.altoContraste
+            of(ctx) == STRIP && !br.paulo.tvlauncher.Estilo.altoContraste
         /** As Configurações abrem no painel ao lado? Fora do alto contraste (que pede a tela chapada, sem nada por trás). */
         fun panel(ctx: Context): Boolean = of(ctx) == PANEL && !br.paulo.tvlauncher.Estilo.altoContraste
         /** As Configurações abrem na tela guiada (o molde do Projectivy)? Também fora do alto contraste. */

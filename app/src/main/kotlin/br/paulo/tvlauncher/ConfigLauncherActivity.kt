@@ -1624,11 +1624,6 @@ class ConfigLauncherActivity : Activity() {
         }
     }
 
-    internal fun nomePronto(id: String) = getString(when (id) {
-        "leitura" -> R.string.vpr_leitura; "galeria" -> R.string.vpr_galeria; "galeria_grande" -> R.string.vpr_galeria_grande
-        "cores" -> R.string.vpr_cores; else -> R.string.vpr_classico
-    })
-
     /** O QR do "Compartilhar visual": cartão por cima, com o link curto embaixo para quem não tem leitor de QR. */
     internal fun mostrarQrVisual() {
         val link = VisualCodigoTv.link(this)

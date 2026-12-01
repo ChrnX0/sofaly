@@ -84,8 +84,7 @@ class OuvirTelaTest {
     private fun montar(): Pair<Activity, CruzOuvir> {
         InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
         val a = Robolectric.buildActivity(Activity::class.java).setup().get()
-        // O desenho em cruz (o que a tela usa fora da barra: gaveta, painel ou alto contraste) é o que estes testes medem.
-        br.paulo.tvlauncher.home.BottomBar.setMode(a, br.paulo.tvlauncher.home.BottomBar.Mode.CROSS)
+        // Sem o jeito Barra (o padrão é a tela guiada) a CruzOuvir desenha em cruz: é o que estes testes medem.
         val raiz = FrameLayout(a).apply { background = Estilo.fundoTela(a) }
         a.setContentView(raiz)
         val cruz = CruzOuvir(a, Typeface.DEFAULT, Typeface.DEFAULT_BOLD)

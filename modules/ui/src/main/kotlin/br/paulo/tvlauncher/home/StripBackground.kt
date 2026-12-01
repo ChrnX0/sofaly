@@ -442,7 +442,6 @@ object GlassBackground {
 
     /** O fundo de vidro, ou null quando a HOME não é a barra ou o fundo da barra não é foto (aí fica o grafite). */
     fun of(ctx: Context): android.graphics.drawable.Drawable? {
-        if (!BottomBar.strip(ctx)) return null
         val escolha = StripBackground.fotoAgora(ctx) ?: return null
         val asset = escolha.asset ?: return null
         val bmp = synchronized(cache) {

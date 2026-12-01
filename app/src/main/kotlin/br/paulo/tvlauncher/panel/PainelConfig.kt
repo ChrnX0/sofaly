@@ -54,7 +54,7 @@ object PainelConfig {
             .put("tamanhoTexto", TamanhoTexto.atual(app))
             .put("animacaoMundo", br.paulo.tvlauncher.home.StripHome.options(app).worldAnim.name.lowercase())   // Ajuste fino › Animação do mundo
             // Os mesmos padrões da TV (25/11/2026, onda B/D/E no painel): visuais prontos, objetivos e o pedido em frase.
-            .put("barraUnica", br.paulo.tvlauncher.home.BottomBar.strip(app))
+            .put("barraUnica", true)
             .put("visualPronto", br.paulo.tvlauncher.home.HomeLooks.atual(app)?.name?.lowercase() ?: JSONObject.NULL)
             .put("visualVoltar", fotoVisual != null)
             .put("objetivo", br.paulo.tvlauncher.settings.SettingsGoals.ativo(app)?.name?.lowercase() ?: JSONObject.NULL)
