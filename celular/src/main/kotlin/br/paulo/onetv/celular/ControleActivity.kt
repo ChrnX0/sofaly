@@ -64,7 +64,10 @@ class ControleActivity : Activity() {
     // Só pergunta com a tela na frente (revisor 26/11: a resposta atrasada reagendava com o app fechado, e cada volta
     // somava outra cadeia de perguntas).
     private var ativo = false
-    override fun onResume() { super.onResume(); ativo = true; abriuPainel = false; ui.removeCallbacks(perguntar); ui.post(perguntar); ControleNotificacao.mostrar(this, tv) }
+    // Cada volta à tela começa uma rodada nova de perguntas. Uma resposta da rodada anterior que chega depois (o pedido
+    // leva até 12 s fora de casa) não agenda mais nada: antes, ela abria uma 2ª fila de perguntas a cada 2 s.
+    private var rodada = 0
+    override fun onResume() { super.onResume(); ativo = true; rodada++; abriuPainel = false; ui.removeCallbacks(perguntar); ui.post(perguntar); ControleNotificacao.mostrar(this, tv) }
     override fun onPause() { ativo = false; ui.removeCallbacks(perguntar); super.onPause() }
 
     private fun dp(v: Int) = Visual.dp(this, v)
@@ -212,6 +215,7 @@ class ControleActivity : Activity() {
     private val perguntar = object : Runnable {
         private var pediaAntes = false
         override fun run() {
+            val minha = rodada
             ApiTv.emSegundoPlano {
                 val r = ApiTv.estado(tv)
                 // Sessão caiu: com a chave de aparelho, entra de novo sem PIN antes de abrir o painel.
@@ -220,7 +224,7 @@ class ControleActivity : Activity() {
                 if (r.codigo == 200) r.json?.optString("aparelho")?.let { Tvs.renomear(applicationContext, tv, it) }   // caça 27/11
                 if (r.codigo == 200) Visual.guardarLook(applicationContext, r.json?.optString("visual"))   // tema da TV (28/11/2026)
                 ui.post {
-                    if (isFinishing || !ativo) return@post
+                    if (isFinishing || !ativo || minha != rodada) return@post
                     if (semSessao && !voltou) { entrarPrimeiro(); return@post }
                     if (!semSessao) oferecerFora(r.codigo)
                     val pede = r.json?.optBoolean("pedeTexto") == true
