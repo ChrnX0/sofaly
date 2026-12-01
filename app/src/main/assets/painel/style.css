@@ -1076,6 +1076,9 @@ input[type=time]:focus-within, input[type=date]:focus-within { border-color: var
 .pagina-ajustes .cartao label:has(> input[type=checkbox]:first-child) > :not(input) { grid-column: 1; font-weight: 600; }
 .pagina-ajustes .cartao label > input[type=checkbox]:first-child { grid-column: 2; grid-row: 1 / span 2; }
 .pagina-ajustes .cartao label:has(> input[type=checkbox]:first-child) > span:empty { display: none; }
+/* Estrela de favorito na linha com interruptor: terceira coluna, na altura do interruptor (antes caía na 2ª linha, sob o texto; varredura 01/12/2026) */
+.pagina-ajustes .cartao label:has(> input[type=checkbox]:first-child):has(> .estrela) { grid-template-columns: minmax(0, 1fr) auto auto; }
+.pagina-ajustes .cartao label:has(> input[type=checkbox]:first-child) > .estrela { grid-column: 3; grid-row: 1 / span 2; margin: 0 -8px 0 0; }
 /* Celular estreito ou língua de nome longo: os ícones apertam para a pílula da página aberta caber */
 @media (max-width: 899px) {
   .abas { gap: 2px; padding: 7px; }
@@ -1503,4 +1506,6 @@ html[data-look="tiles"] .aba:not(.ativa) .ic svg.i { color: var(--t-night); }
   html[data-look="glass_color"] .aba .ic svg.i, html[data-look="glass_color"] .linha-hub .ic svg.i, html[data-look="glass_color"] h2 svg.i {
     color: color-mix(in srgb, var(--cor-icone, currentColor) 65%, #000); }
 }
+/* A estrela de favorito não é ícone de área: não herda a cor exclusiva do tema (no título ficava oliva, fora da cor de foco) */
+html[data-look] .estrela svg.i { color: inherit; }
 html[data-contraste="alto"] svg.i { color: currentColor !important; }

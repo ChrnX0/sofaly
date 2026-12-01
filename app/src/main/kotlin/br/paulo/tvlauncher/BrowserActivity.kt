@@ -194,7 +194,8 @@ class BrowserActivity : Activity() {
     private fun tocarNoSofaly() {
         val v = VideoSniffer.find(videos.toList()).firstOrNull() ?: return
         val site = BrowserRules.siteName(web.url ?: v.url)
-        VodActivity.abrirUrl(this, v.url, getString(R.string.browser_video_title, site))
+        val cab = BrowserRules.refererOf(web.url)?.let { mapOf("Referer" to it, "User-Agent" to web.settings.userAgentString) }.orEmpty()
+        VodActivity.abrirUrlComCabecalhos(this, v.url, getString(R.string.browser_video_title, site), cab)
     }
 
     private fun pedirEndereco() {
@@ -350,6 +351,7 @@ class BrowserActivity : Activity() {
     override fun onResume() { super.onResume(); if (::web.isInitialized) web.onResume() }
 
     override fun onDestroy() {
+        if (telaCheia != null) runCatching { web.webChromeClient?.onHideCustomView() }   // sair em tela cheia não deixa o callback pendurado
         if (::web.isInitialized) { raiz.removeView(web); web.destroy() }
         super.onDestroy()
     }
