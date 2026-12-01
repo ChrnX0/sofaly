@@ -30,6 +30,9 @@ import br.paulo.tvlauncher.VodActivity
 import br.paulo.tvlauncher.companion.PhoneCameraTv
 import br.paulo.tvlauncher.mcp.PedidoPendente
 import br.paulo.tvlauncher.network.UnifiCliente
+import br.paulo.tvlauncher.network.BluetoothAudioRules.Item as BtItem
+import br.paulo.tvlauncher.network.BluetoothAudioRules.Kind as BtKind
+import br.paulo.tvlauncher.network.BluetoothAudioRules.State as BtState
 import br.paulo.tvlauncher.player.ElencoTmdb
 import br.paulo.tvlauncher.player.InfoExternaCache
 import br.paulo.tvlauncher.settings.Extras
@@ -143,6 +146,8 @@ class TelasComDadosTest {
         }
         caso("casa") { comDados(br.paulo.tvlauncher.CasaActivity::class.java, "casa", listOf(
             "-ajuste" to listOf(KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_DPAD_CENTER))) }
+
+        caso("fones-e-caixas", ::fonesECaixas)
 
         relatorio.append("\n## Fora desta lista\n")
         FORA.forEach { relatorio.append("- ").append(it).append('\n') }
@@ -286,6 +291,23 @@ class TelasComDadosTest {
         esperar(); foto(a, "pergunta-na-tv")
         tecla(a, KeyEvent.KEYCODE_BACK)   // nega: solta a thread
         th.join(3_000)
+    }
+
+    /** Fones e caixas Bluetooth (BluetoothAudioActivity): um conectado, dois não; depois OK no 2º (conectando). */
+    private fun fonesECaixas() {
+        br.paulo.tvlauncher.BluetoothAudioActivity.testItems = listOf(
+            BtItem("A", t("Fone da Maria", "Maria's headphones"), BtKind.HEADPHONES, BtState.CONNECTED),
+            BtItem("B", t("Caixa da sala", "Living room speaker"), BtKind.SPEAKER, BtState.DISCONNECTED),
+            BtItem("C", "JBL Flip 5", BtKind.SPEAKER, BtState.DISCONNECTED))
+        try {
+            val a = Robolectric.buildActivity(br.paulo.tvlauncher.BluetoothAudioActivity::class.java).setup().get()
+            esperar(); foto(a, "fones-e-caixas")
+            tecla(a, KeyEvent.KEYCODE_DPAD_DOWN); esperar(); foto(a, "fones-e-caixas", "-caixa")
+            a.window.decorView.findFocus()?.performClick(); ShadowLooper.idleMainLooper(100, TimeUnit.MILLISECONDS)
+            foto(a, "fones-e-caixas", "-conectando")
+            esperar(800); foto(a, "fones-e-caixas", "-conectou")
+            a.finish()
+        } finally { br.paulo.tvlauncher.BluetoothAudioActivity.testItems = null }
     }
 
     private fun guardarDados() {

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bta_titulo">سماعات الرأس ومكبرات الصوت</string>
+    <string name="bta_sub">نقرة واحدة للاتصال أو قطع الاتصال. جهاز التحكم بالتلفزيون لا يظهر هنا.</string>
+    <string name="bta_sem_permissao">يلزم إذن البلوتوث</string>
+    <string name="bta_permitir">سماح</string>
+    <string name="bta_sem_permissao_det">يحتاج التلفزيون إلى إذن الأجهزة المجاورة لعرض سماعاتك ومكبرات الصوت.</string>
+    <string name="bta_desligado">البلوتوث متوقف</string>
+    <string name="bta_ligar">تشغيل</string>
+    <string name="bta_desligado_det">سيسألك التلفزيون قبل تشغيل البلوتوث.</string>
+    <string name="bta_conectar">اتصال</string>
+    <string name="bta_desconectar">قطع الاتصال</string>
+    <string name="bta_conectando">جارٍ الاتصال…</string>
+    <string name="bta_desconectando">جارٍ قطع الاتصال…</string>
+    <string name="bta_conectado">متصل</string>
+    <string name="bta_nao_conectado">غير متصل</string>
+    <string name="bta_falhou">لم يتم الاتصال. شغّل الجهاز وأبقه قريبًا من التلفزيون.</string>
+    <string name="bta_tipo_fone">سماعات الرأس</string>
+    <string name="bta_tipo_caixa">مكبر صوت</string>
+    <string name="bta_tipo_audio">جهاز صوت</string>
+    <string name="bta_det_conectado">الصوت يخرج من هنا الآن. عند قطع الاتصال يعود الصوت إلى مكبرات صوت التلفزيون.</string>
+    <string name="bta_det_desconectado">شغّل الجهاز أولاً وأبقه قريبًا من التلفزيون.</string>
+    <string name="bta_recusou">رفض التلفزيون. استخدم الإعدادات، أجهزة التحكم عن بُعد والملحقات.</string>
+    <string name="bta_vazio">لا توجد سماعات أو مكبرات صوت مقترنة بعد</string>
+    <string name="bta_parear">إقران جهاز جديد</string>
+    <string name="bta_parear_det">يفتح بحث التلفزيون عن أجهزة البلوتوث. ضع السماعات أو مكبر الصوت في وضع الإقران أولاً.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bta_titulo">Auriculares y altavoces</string>
+    <string name="bta_sub">Un clic conecta o desconecta. El mando de la TV no aparece aquí.</string>
+    <string name="bta_sem_permissao">Falta el permiso de Bluetooth</string>
+    <string name="bta_permitir">Permitir</string>
+    <string name="bta_sem_permissao_det">La TV necesita el permiso de dispositivos cercanos para mostrar tus auriculares y altavoces.</string>
+    <string name="bta_desligado">Bluetooth desactivado</string>
+    <string name="bta_ligar">Activar</string>
+    <string name="bta_desligado_det">La TV preguntará antes de activar el Bluetooth.</string>
+    <string name="bta_conectar">Conectar</string>
+    <string name="bta_desconectar">Desconectar</string>
+    <string name="bta_conectando">Conectando…</string>
+    <string name="bta_desconectando">Desconectando…</string>
+    <string name="bta_conectado">Conectado</string>
+    <string name="bta_nao_conectado">No conectado</string>
+    <string name="bta_falhou">No se conectó. Enciende el dispositivo y déjalo cerca de la TV.</string>
+    <string name="bta_tipo_fone">Auriculares</string>
+    <string name="bta_tipo_caixa">Altavoz</string>
+    <string name="bta_tipo_audio">Dispositivo de audio</string>
+    <string name="bta_det_conectado">El sonido sale por aquí ahora. Al desconectar, el sonido vuelve a los altavoces de la TV.</string>
+    <string name="bta_det_desconectado">Enciende el dispositivo primero y déjalo cerca de la TV.</string>
+    <string name="bta_recusou">La TV lo rechazó. Usa Configuración, Controles remotos y accesorios.</string>
+    <string name="bta_vazio">Aún no hay auriculares ni altavoces vinculados</string>
+    <string name="bta_parear">Vincular un dispositivo nuevo</string>
+    <string name="bta_parear_det">Abre la búsqueda de dispositivos Bluetooth de la TV. Pon antes los auriculares o el altavoz en modo de vinculación.</string>
+</resources>

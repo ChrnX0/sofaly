@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bta_titulo">Hovedtelefoner og højttalere</string>
+    <string name="bta_sub">Ét klik forbinder eller afbryder. Tv\'ets fjernbetjening vises ikke her.</string>
+    <string name="bta_sem_permissao">Bluetooth-tilladelse mangler</string>
+    <string name="bta_permitir">Tillad</string>
+    <string name="bta_sem_permissao_det">Tv\'et skal have tilladelse til enheder i nærheden for at vise dine hovedtelefoner og højttalere.</string>
+    <string name="bta_desligado">Bluetooth er slået fra</string>
+    <string name="bta_ligar">Slå til</string>
+    <string name="bta_desligado_det">Tv\'et spørger, før Bluetooth slås til.</string>
+    <string name="bta_conectar">Forbind</string>
+    <string name="bta_desconectar">Afbryd</string>
+    <string name="bta_conectando">Forbinder…</string>
+    <string name="bta_desconectando">Afbryder…</string>
+    <string name="bta_conectado">Forbundet</string>
+    <string name="bta_nao_conectado">Ikke forbundet</string>
+    <string name="bta_falhou">Kunne ikke forbinde. Tænd enheden, og hold den tæt på tv\'et.</string>
+    <string name="bta_tipo_fone">Hovedtelefoner</string>
+    <string name="bta_tipo_caixa">Højttaler</string>
+    <string name="bta_tipo_audio">Lydenhed</string>
+    <string name="bta_det_conectado">Lyden spiller her nu. Når du afbryder, går lyden tilbage til tv\'ets egne højttalere.</string>
+    <string name="bta_det_desconectado">Tænd enheden først, og hold den tæt på tv\'et.</string>
+    <string name="bta_recusou">Tv\'et afviste. Brug Indstillinger, Fjernbetjeninger og tilbehør.</string>
+    <string name="bta_vazio">Ingen hovedtelefoner eller højttalere parret endnu</string>
+    <string name="bta_parear">Par en ny enhed</string>
+    <string name="bta_parear_det">Åbner tv\'ets søgning efter Bluetooth-enheder. Sæt først hovedtelefonerne eller højttaleren i parringstilstand.</string>
+</resources>

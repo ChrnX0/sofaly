@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bta_titulo">Fejhallgatók és hangszórók</string>
+    <string name="bta_sub">Egy kattintással csatlakoztat vagy bont. A TV távirányítója itt nem jelenik meg.</string>
+    <string name="bta_sem_permissao">Bluetooth-engedély szükséges</string>
+    <string name="bta_permitir">Engedélyezés</string>
+    <string name="bta_sem_permissao_det">A TV-nek szüksége van a közeli eszközök engedélyére, hogy megmutassa a fejhallgatóit és hangszóróit.</string>
+    <string name="bta_desligado">A Bluetooth ki van kapcsolva</string>
+    <string name="bta_ligar">Bekapcsolás</string>
+    <string name="bta_desligado_det">A TV megkérdezi, mielőtt bekapcsolja a Bluetooth-t.</string>
+    <string name="bta_conectar">Csatlakoztatás</string>
+    <string name="bta_desconectar">Leválasztás</string>
+    <string name="bta_conectando">Csatlakozás…</string>
+    <string name="bta_desconectando">Leválasztás…</string>
+    <string name="bta_conectado">Csatlakoztatva</string>
+    <string name="bta_nao_conectado">Nincs csatlakoztatva</string>
+    <string name="bta_falhou">Nem sikerült csatlakozni. Kapcsolja be az eszközt, és tartsa a TV közelében.</string>
+    <string name="bta_tipo_fone">Fejhallgató</string>
+    <string name="bta_tipo_caixa">Hangszóró</string>
+    <string name="bta_tipo_audio">Audioeszköz</string>
+    <string name="bta_det_conectado">A hang most itt szól. Leválasztáskor a hang visszakerül a TV saját hangszóróira.</string>
+    <string name="bta_det_desconectado">Először kapcsolja be az eszközt, és tartsa a TV közelében.</string>
+    <string name="bta_recusou">A TV elutasította. Használja a Beállítások, Távirányítók és tartozékok menüt.</string>
+    <string name="bta_vazio">Még nincs párosított fejhallgató vagy hangszóró</string>
+    <string name="bta_parear">Új eszköz párosítása</string>
+    <string name="bta_parear_det">Megnyitja a TV Bluetooth-eszközkeresőjét. Előbb tegye a fejhallgatót vagy a hangszórót párosítási módba.</string>
+</resources>

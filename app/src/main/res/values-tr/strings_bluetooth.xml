@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bta_titulo">Kulaklıklar ve hoparlörler</string>
+    <string name="bta_sub">Tek tıkla bağlanır veya bağlantı kesilir. TV kumandası burada listelenmez.</string>
+    <string name="bta_sem_permissao">Bluetooth izni gerekli</string>
+    <string name="bta_permitir">İzin ver</string>
+    <string name="bta_sem_permissao_det">Kulaklıklarınızı ve hoparlörlerinizi göstermek için TV\'nin yakındaki cihazlar iznine ihtiyacı var.</string>
+    <string name="bta_desligado">Bluetooth kapalı</string>
+    <string name="bta_ligar">Aç</string>
+    <string name="bta_desligado_det">TV, Bluetooth\'u açmadan önce size soracak.</string>
+    <string name="bta_conectar">Bağlan</string>
+    <string name="bta_desconectar">Bağlantıyı kes</string>
+    <string name="bta_conectando">Bağlanıyor…</string>
+    <string name="bta_desconectando">Bağlantı kesiliyor…</string>
+    <string name="bta_conectado">Bağlı</string>
+    <string name="bta_nao_conectado">Bağlı değil</string>
+    <string name="bta_falhou">Bağlanamadı. Cihazı açın ve TV\'ye yakın tutun.</string>
+    <string name="bta_tipo_fone">Kulaklık</string>
+    <string name="bta_tipo_caixa">Hoparlör</string>
+    <string name="bta_tipo_audio">Ses cihazı</string>
+    <string name="bta_det_conectado">Ses artık buradan çalıyor. Bağlantıyı kesince ses TV\'nin kendi hoparlörlerine döner.</string>
+    <string name="bta_det_desconectado">Önce cihazı açın ve TV\'ye yakın tutun.</string>
+    <string name="bta_recusou">TV izin vermedi. Ayarlar\'da Uzaktan kumandalar ve aksesuarlar\'ı kullanın.</string>
+    <string name="bta_vazio">Henüz eşlenmiş kulaklık veya hoparlör yok</string>
+    <string name="bta_parear">Yeni cihaz eşle</string>
+    <string name="bta_parear_det">TV\'nin Bluetooth cihaz aramasını açar. Önce kulaklığı veya hoparlörü eşleme moduna alın.</string>
+</resources>

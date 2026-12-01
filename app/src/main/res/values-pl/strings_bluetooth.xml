@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bta_titulo">Słuchawki i głośniki</string>
+    <string name="bta_sub">Jedno kliknięcie łączy lub rozłącza. Pilota telewizora tu nie ma.</string>
+    <string name="bta_sem_permissao">Potrzebne uprawnienie Bluetooth</string>
+    <string name="bta_permitir">Zezwól</string>
+    <string name="bta_sem_permissao_det">Telewizor potrzebuje uprawnienia do urządzeń w pobliżu, aby pokazać słuchawki i głośniki.</string>
+    <string name="bta_desligado">Bluetooth jest wyłączony</string>
+    <string name="bta_ligar">Włącz</string>
+    <string name="bta_desligado_det">Telewizor zapyta, zanim włączy Bluetooth.</string>
+    <string name="bta_conectar">Połącz</string>
+    <string name="bta_desconectar">Rozłącz</string>
+    <string name="bta_conectando">Łączenie…</string>
+    <string name="bta_desconectando">Rozłączanie…</string>
+    <string name="bta_conectado">Połączono</string>
+    <string name="bta_nao_conectado">Nie połączono</string>
+    <string name="bta_falhou">Nie udało się połączyć. Włącz urządzenie i trzymaj je blisko telewizora.</string>
+    <string name="bta_tipo_fone">Słuchawki</string>
+    <string name="bta_tipo_caixa">Głośnik</string>
+    <string name="bta_tipo_audio">Urządzenie audio</string>
+    <string name="bta_det_conectado">Dźwięk gra teraz tutaj. Po rozłączeniu dźwięk wróci do głośników telewizora.</string>
+    <string name="bta_det_desconectado">Najpierw włącz urządzenie i trzymaj je blisko telewizora.</string>
+    <string name="bta_recusou">Telewizor odmówił. Użyj Ustawienia, Piloty i akcesoria.</string>
+    <string name="bta_vazio">Nie sparowano jeszcze słuchawek ani głośników</string>
+    <string name="bta_parear">Sparuj nowe urządzenie</string>
+    <string name="bta_parear_det">Otwiera wyszukiwanie urządzeń Bluetooth na telewizorze. Najpierw włącz w słuchawkach lub głośniku tryb parowania.</string>
+</resources>

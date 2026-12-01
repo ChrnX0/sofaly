@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bta_titulo">Cuffie e altoparlanti</string>
+    <string name="bta_sub">Un clic per connettere o disconnettere. Il telecomando della TV non è elencato qui.</string>
+    <string name="bta_sem_permissao">Serve l\'autorizzazione Bluetooth</string>
+    <string name="bta_permitir">Consenti</string>
+    <string name="bta_sem_permissao_det">La TV ha bisogno dell\'autorizzazione per i dispositivi nelle vicinanze per mostrare cuffie e altoparlanti.</string>
+    <string name="bta_desligado">Il Bluetooth è disattivato</string>
+    <string name="bta_ligar">Attiva</string>
+    <string name="bta_desligado_det">La TV chiederà conferma prima di attivare il Bluetooth.</string>
+    <string name="bta_conectar">Connetti</string>
+    <string name="bta_desconectar">Disconnetti</string>
+    <string name="bta_conectando">Connessione…</string>
+    <string name="bta_desconectando">Disconnessione…</string>
+    <string name="bta_conectado">Connesso</string>
+    <string name="bta_nao_conectado">Non connesso</string>
+    <string name="bta_falhou">Connessione non riuscita. Accendi il dispositivo e tienilo vicino alla TV.</string>
+    <string name="bta_tipo_fone">Cuffie</string>
+    <string name="bta_tipo_caixa">Altoparlante</string>
+    <string name="bta_tipo_audio">Dispositivo audio</string>
+    <string name="bta_det_conectado">Ora l\'audio esce da qui. Disconnettendo, l\'audio torna agli altoparlanti della TV.</string>
+    <string name="bta_det_desconectado">Prima accendi il dispositivo e tienilo vicino alla TV.</string>
+    <string name="bta_recusou">La TV ha rifiutato. Usa Impostazioni, Telecomandi e accessori.</string>
+    <string name="bta_vazio">Nessuna cuffia o altoparlante ancora associato</string>
+    <string name="bta_parear">Associa un nuovo dispositivo</string>
+    <string name="bta_parear_det">Apre la ricerca dei dispositivi Bluetooth della TV. Metti prima le cuffie o l\'altoparlante in modalità di associazione.</string>
+</resources>

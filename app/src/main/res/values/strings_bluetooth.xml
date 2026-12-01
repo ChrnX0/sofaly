@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Headphones and speakers in one click (BluetoothAudioActivity, 01/12/2026) -->
+    <string name="bta_titulo">Headphones and speakers</string>
+    <string name="bta_sub">One click connects or disconnects. The TV remote is not listed here.</string>
+    <string name="bta_sem_permissao">Bluetooth permission needed</string>
+    <string name="bta_permitir">Allow</string>
+    <string name="bta_sem_permissao_det">The TV needs the nearby devices permission to show your headphones and speakers.</string>
+    <string name="bta_desligado">Bluetooth is off</string>
+    <string name="bta_ligar">Turn on</string>
+    <string name="bta_desligado_det">The TV will ask before turning Bluetooth on.</string>
+    <string name="bta_conectar">Connect</string>
+    <string name="bta_desconectar">Disconnect</string>
+    <string name="bta_conectando">Connecting…</string>
+    <string name="bta_desconectando">Disconnecting…</string>
+    <string name="bta_conectado">Connected</string>
+    <string name="bta_nao_conectado">Not connected</string>
+    <string name="bta_falhou">Did not connect. Turn it on and keep it near the TV.</string>
+    <string name="bta_tipo_fone">Headphones</string>
+    <string name="bta_tipo_caixa">Speaker</string>
+    <string name="bta_tipo_audio">Audio device</string>
+    <string name="bta_det_conectado">Sound plays here now. Disconnecting sends the sound back to the TV\'s own speakers.</string>
+    <string name="bta_det_desconectado">Turn the device on first and keep it near the TV.</string>
+    <string name="bta_recusou">The TV refused. Use Settings, Remotes and accessories.</string>
+    <string name="bta_vazio">No headphones or speakers paired yet</string>
+    <string name="bta_parear">Pair a new device</string>
+    <string name="bta_parear_det">Opens the TV\'s search for Bluetooth devices. Put the headphones or speaker in pairing mode first.</string>
+</resources>

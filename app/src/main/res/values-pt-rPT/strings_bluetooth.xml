@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bta_titulo">Auscultadores e colunas</string>
+    <string name="bta_sub">Um clique liga ou desliga. O comando da TV não aparece aqui.</string>
+    <string name="bta_sem_permissao">Falta a autorização do Bluetooth</string>
+    <string name="bta_permitir">Permitir</string>
+    <string name="bta_sem_permissao_det">A TV precisa da autorização de dispositivos próximos para mostrar os seus auscultadores e colunas.</string>
+    <string name="bta_desligado">Bluetooth desligado</string>
+    <string name="bta_ligar">Ligar</string>
+    <string name="bta_desligado_det">A TV pergunta antes de ligar o Bluetooth.</string>
+    <string name="bta_conectar">Ligar</string>
+    <string name="bta_desconectar">Desligar</string>
+    <string name="bta_conectando">A ligar…</string>
+    <string name="bta_desconectando">A desligar…</string>
+    <string name="bta_conectado">Ligado</string>
+    <string name="bta_nao_conectado">Não ligado</string>
+    <string name="bta_falhou">Não ligou. Ligue o dispositivo e mantenha-o perto da TV.</string>
+    <string name="bta_tipo_fone">Auscultadores</string>
+    <string name="bta_tipo_caixa">Coluna</string>
+    <string name="bta_tipo_audio">Dispositivo de áudio</string>
+    <string name="bta_det_conectado">O som sai agora por aqui. Ao desligar, o som volta para os altifalantes da TV.</string>
+    <string name="bta_det_desconectado">Ligue primeiro o dispositivo e mantenha-o perto da TV.</string>
+    <string name="bta_recusou">A TV recusou. Use Definições, Comandos e acessórios.</string>
+    <string name="bta_vazio">Ainda não há auscultadores nem colunas emparelhados</string>
+    <string name="bta_parear">Emparelhar um dispositivo novo</string>
+    <string name="bta_parear_det">Abre a pesquisa de dispositivos Bluetooth da TV. Ponha primeiro os auscultadores ou a coluna em modo de emparelhamento.</string>
+</resources>

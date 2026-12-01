@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bta_titulo">Tai nghe và loa</string>
+    <string name="bta_sub">Một lần nhấn để kết nối hoặc ngắt kết nối. Điều khiển TV không có trong danh sách này.</string>
+    <string name="bta_sem_permissao">Cần quyền Bluetooth</string>
+    <string name="bta_permitir">Cho phép</string>
+    <string name="bta_sem_permissao_det">TV cần quyền thiết bị ở gần để hiển thị tai nghe và loa của bạn.</string>
+    <string name="bta_desligado">Bluetooth đang tắt</string>
+    <string name="bta_ligar">Bật</string>
+    <string name="bta_desligado_det">TV sẽ hỏi trước khi bật Bluetooth.</string>
+    <string name="bta_conectar">Kết nối</string>
+    <string name="bta_desconectar">Ngắt kết nối</string>
+    <string name="bta_conectando">Đang kết nối…</string>
+    <string name="bta_desconectando">Đang ngắt kết nối…</string>
+    <string name="bta_conectado">Đã kết nối</string>
+    <string name="bta_nao_conectado">Chưa kết nối</string>
+    <string name="bta_falhou">Không kết nối được. Hãy bật thiết bị và để gần TV.</string>
+    <string name="bta_tipo_fone">Tai nghe</string>
+    <string name="bta_tipo_caixa">Loa</string>
+    <string name="bta_tipo_audio">Thiết bị âm thanh</string>
+    <string name="bta_det_conectado">Âm thanh đang phát ở đây. Ngắt kết nối sẽ đưa âm thanh về loa của TV.</string>
+    <string name="bta_det_desconectado">Hãy bật thiết bị trước và để gần TV.</string>
+    <string name="bta_recusou">TV đã từ chối. Hãy vào Cài đặt, Điều khiển và phụ kiện.</string>
+    <string name="bta_vazio">Chưa ghép nối tai nghe hoặc loa nào</string>
+    <string name="bta_parear">Ghép nối thiết bị mới</string>
+    <string name="bta_parear_det">Mở phần tìm thiết bị Bluetooth của TV. Hãy đặt tai nghe hoặc loa ở chế độ ghép nối trước.</string>
+</resources>
