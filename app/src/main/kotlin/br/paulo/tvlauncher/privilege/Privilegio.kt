@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.ActiveNetwork
 import android.content.ComponentName
 import android.content.Context
 import android.database.ContentObserver
@@ -107,9 +108,7 @@ object Privilegio {
         val app = ctx.applicationContext   // o contexto do app inteiro, que não morre com uma tela
         val principal = Handler(Looper.getMainLooper())
         val cm = app.getSystemService(ConnectivityManager::class.java)
-        val temWifi = {
-            cm.getNetworkCapabilities(cm.activeNetwork)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
-        }
+        val temWifi = { ActiveNetwork.isWifi(app) }
         // Espera crescente (privilegios-9, 10/11/2026): se o Android desliga de novo logo depois de cada religada, a
         // espera dobra (3 s, 6 s, 12 s... até 5 min) em vez de brigar com ele a cada 3 s. Ver EsperaCrescente.
         // Tudo aqui roda na thread principal (o observador e os posts usam o mesmo Handler), então não precisa trava.

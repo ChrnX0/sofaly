@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.HttpDate
 import android.content.Context
 import android.util.Log
 import java.io.File
@@ -212,7 +213,7 @@ object PainelDav {
             val tamanho = if (faixa == null) total else faixa.second - faixa.first + 1
             val extras = HashMap(CABECALHOS).apply {
                 put("Accept-Ranges", "bytes")
-                put("Last-Modified", DavLogica.dataHttp(f.lastModified()))
+                put("Last-Modified", HttpDate.format(f.lastModified()))
                 put("ETag", DavLogica.etag(item(f, rel)))
                 if (tipo == "application/octet-stream") put("Content-Disposition", PainelHttp.nomeParaBaixar(f.name))
                 if (faixa != null) put("Content-Range", "bytes ${faixa.first}-${faixa.second}/$total")

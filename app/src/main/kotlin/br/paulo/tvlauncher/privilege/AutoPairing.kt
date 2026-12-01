@@ -1,12 +1,11 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.ActiveNetwork
 import br.paulo.tvlauncher.TvAccessibility
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Context
 import android.content.Intent
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.os.Build
@@ -57,18 +56,13 @@ object AutoPairing {
     private fun attempts(ctx: Context): List<Long> =
         prefs(ctx).getString("attempts", "")!!.split(',').mapNotNull { it.toLongOrNull() }
 
-    private fun wifiOn(ctx: Context): Boolean {
-        val cm = ctx.getSystemService(ConnectivityManager::class.java) ?: return false
-        return cm.getNetworkCapabilities(cm.activeNetwork)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
-    }
-
     fun state(ctx: Context, shellDownForMs: Long?) = AutoPairingRules.State(
         enabled = PlayPolicy.allowed(PlayPolicy.Power.READ_PAIRING_CODE, BuildConfig.PLAY),
         shellExpected = SaudeAcesso.shellEsperado(ctx),
         shellDownForMs = shellDownForMs,
         screensaverOpen = TvScreensaver.isOpen(),
         accessibilityOn = TvAccessibility.service != null,
-        wifiOn = wifiOn(ctx),
+        wifiOn = ActiveNetwork.isWifi(ctx),
         attempts = attempts(ctx),
         now = System.currentTimeMillis(),
     )

@@ -28,7 +28,7 @@ class FalhasTest {
         assertTrue(d(Falhas.Sinais(agora, horaDaInternet = agora + 60_000)).isEmpty())          // 1 min: normal
         assertEquals(listOf(Falhas.Tipo.RELOGIO_ERRADO), d(Falhas.Sinais(86_400_000L)))          // 1970
         assertEquals(listOf(Falhas.Tipo.RELOGIO_ERRADO), d(Falhas.Sinais(agora, certificadoForaDaData = true)))
-        assertEquals(agora - agora % 1000, Falhas.dataHttp(java.text.SimpleDateFormat("EEE, dd MMM yyyy HH:mm:ss 'GMT'", java.util.Locale.US)
+        assertEquals(agora - agora % 1000, HttpDate.parse(java.text.SimpleDateFormat("EEE, dd MMM yyyy HH:mm:ss 'GMT'", java.util.Locale.US)
             .apply { timeZone = java.util.TimeZone.getTimeZone("GMT") }.format(java.util.Date(agora))))
     }
 

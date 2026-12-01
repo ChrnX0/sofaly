@@ -103,7 +103,7 @@ class FuzzLeitoresTest {
         fuzz("dav-cabecalhos", listOf(b("https://tv.lan:8444/dav/pasta/a%20b.txt"), b("Basic dXNlcjoxMjM0NTY="),
             b("Tue, 17 Nov 2026 10:00:00 GMT"), b("/dav/../etc"))) { e ->
             val t = String(e, Charsets.UTF_8)
-            DavLogica.destino(t, "tv.lan:8444"); DavLogica.senhaBasic(t); DavLogica.lerDataHttp(t)
+            DavLogica.destino(t, "tv.lan:8444"); DavLogica.senhaBasic(t); HttpDate.parse(t)
             DavLogica.relativo(t); DavLogica.profundidade(t); DavLogica.sobrescrever(t)
         }
         fuzz("dav-chunked", listOf(b("5\r\nolá!\r\n0\r\n\r\n"), b("a;ext=1\r\n0123456789\r\n0\r\n\r\n"))) { e ->

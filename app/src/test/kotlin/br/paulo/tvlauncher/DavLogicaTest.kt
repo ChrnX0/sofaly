@@ -97,11 +97,11 @@ class DavLogicaTest {
     }
 
     @Test fun datas() {
-        assertEquals("Thu, 01 Jan 1970 00:00:00 GMT", DavLogica.dataHttp(0))
+        assertEquals("Thu, 01 Jan 1970 00:00:00 GMT", HttpDate.format(0))
         assertEquals("1970-01-01T00:00:00Z", DavLogica.dataIso(0))
-        assertEquals(1_000L * 86_400, DavLogica.lerDataHttp("Fri, 02 Jan 1970 00:00:00 GMT"))
-        assertNull(DavLogica.lerDataHttp("ontem"))
-        assertNull(DavLogica.lerDataHttp(""))
+        assertEquals(1_000L * 86_400, HttpDate.parse("Fri, 02 Jan 1970 00:00:00 GMT"))
+        assertNull(HttpDate.parse("ontem"))
+        assertNull(HttpDate.parse(""))
     }
 
     @Test fun proppatchDoWindowsDevolveADataPedida() {
@@ -112,7 +112,7 @@ class DavLogicaTest {
         val p = DavLogica.propsDoProppatch(xml)
         assertEquals(listOf("Win32CreationTime", "Win32LastModifiedTime", "Win32FileAttributes"), p.map { it.nome })
         assertTrue(p.all { it.ns == "urn:schemas-microsoft-com:" })
-        assertEquals(DavLogica.lerDataHttp("Sat, 14 Nov 2026 11:00:00 GMT"), DavLogica.dataPedida(p))
+        assertEquals(HttpDate.parse("Sat, 14 Nov 2026 11:00:00 GMT"), DavLogica.dataPedida(p))
         val resp = DavLogica.proppatchXml("a.txt", false, p)
         assertTrue(resp.contains("<P1:Win32LastModifiedTime xmlns:P1=\"urn:schemas-microsoft-com:\"/>"))
         assertTrue(resp.contains("200 OK"))

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.HttpDate
 import br.paulo.tvlauncher.Markup
 import java.io.ByteArrayOutputStream
 import java.io.IOException
@@ -173,19 +174,6 @@ object DavLogica {
         return sb.toString()
     }
 
-    /** Data no formato do HTTP (RFC 1123), sempre em GMT e em inglês: "Sat, 14 Nov 2026 19:50:29 GMT". */
-    fun dataHttp(ms: Long): String = SimpleDateFormat("EEE, dd MMM yyyy HH:mm:ss 'GMT'", Locale.US)
-        .apply { timeZone = TimeZone.getTimeZone("GMT") }.format(Date(ms))
-
-    /** Data RFC 1123 -> milissegundos, ou null. Para o PROPPATCH do Windows, que manda a data do arquivo original. */
-    fun lerDataHttp(t: String?): Long? {
-        val texto = t?.trim()?.takeIf { it.isNotEmpty() } ?: return null
-        return try {
-            SimpleDateFormat("EEE, dd MMM yyyy HH:mm:ss zzz", Locale.US).apply { timeZone = TimeZone.getTimeZone("GMT"); isLenient = false }
-                .parse(texto)?.time
-        } catch (e: java.text.ParseException) { null }
-    }
-
     /** Data ISO 8601 (creationdate do WebDAV): "2026-11-14T19:50:29Z". */
     fun dataIso(ms: Long): String = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US)
         .apply { timeZone = TimeZone.getTimeZone("UTC") }.format(Date(ms))
@@ -215,7 +203,7 @@ object DavLogica {
                 sb.append("<D:getcontenttype>").append(Markup.escape(tipo(nome))).append("</D:getcontenttype>")
                 sb.append("<D:getetag>").append(Markup.escape(etag(i))).append("</D:getetag>")
             }
-            sb.append("<D:getlastmodified>").append(dataHttp(i.modificado)).append("</D:getlastmodified>")
+            sb.append("<D:getlastmodified>").append(HttpDate.format(i.modificado)).append("</D:getlastmodified>")
             sb.append("<D:creationdate>").append(dataIso(i.modificado)).append("</D:creationdate>")
             sb.append("<D:supportedlock><D:lockentry><D:lockscope><D:exclusive/></D:lockscope><D:locktype><D:write/></D:locktype></D:lockentry></D:supportedlock>")
             if (n == 0 && i.pasta && livre != null) {
@@ -292,7 +280,7 @@ object DavLogica {
     /** Data de modificação que o cliente pediu no PROPPATCH (Windows: Win32LastModifiedTime; outros: getlastmodified). */
     fun dataPedida(props: List<Prop>): Long? = props.firstOrNull {
         it.nome.equals("Win32LastModifiedTime", ignoreCase = true) || it.nome == "getlastmodified" || it.nome == "lastmodified"
-    }?.let { lerDataHttp(it.valor) }
+    }?.let { HttpDate.parse(it.valor) }
 
     /** Página simples ao abrir uma pasta no navegador (sem script; nomes escapados). */
     fun paginaPasta(rel: String, itens: List<Item>): String {
