@@ -456,7 +456,15 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
             if (faixa && fileiras && ::rows.isInitialized) rows.atualizarBarras(cats)
             // O item em foco mudou de texto ou ícone (canal novo, episódio novo): a arte e o TalkBack acompanham.
             val agora = itemAtual()
-            if (!silencioso && agora != null && (antes?.nome != agora.nome || antes.sub != agora.sub || antes.icone !== agora.icone || antes.situacao != agora.situacao)) avisarMudanca()
+            val mudou = agora != null && (antes?.nome != agora.nome || antes.sub != agora.sub || antes.icone !== agora.icone || antes.situacao != agora.situacao)
+            if (mudou && !silencioso) avisarMudanca()
+            else if (mudou) {
+                // Tique de 1 min na cruz (Revisão, 01/12/2026): o canto ("No ar SP1 · 42% · faltam 58 min") e o texto do
+                // leitor acompanham a barra, sem piscar, sem falar e sem aoMudar. Canto escondido/esperando: o próximo
+                // mostrarDetalhe já lê os dados novos.
+                anunciar(falar = false)
+                if (!faixa && detalhe.alpha >= 0.99f) mostrarDetalhe.run()
+            }
             return
         }
         estado = if (assinatura == null) CruzLogica.inicial(novoMapa, lembrados, ultimoAberto?.substringAfter('|'))
@@ -1287,13 +1295,14 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
     // ------------------------------------------------------------------ TalkBack
 
     /** O leitor de tela ouve "Assistir, Séries, T1 E4", e a dica de teclas na 1ª vez que a cruz ganha o foco. */
-    private fun anunciar() {
+    private fun anunciar(falar: Boolean = true) {
         val c = categoriaAtual() ?: return
         val i = itemAtual() ?: return
         // As linhas do item sem o que a situação já diz, como na tela (o leitor falava "falta 1 h 36 min" duas vezes;
         // teste 100%, 24/11/2026).
         val linhas = CruzLogica.partes(i.sub, CruzLogica.tirarDoItem(i.situacao)).let { listOf(it.principal) + it.detalhes }.filter { it.isNotEmpty() }.joinToString("\n")
         contentDescription = listOf(c.nome, i.nome, i.situacao?.let { it.rotulo + " " + it.texto }.orEmpty(), linhas, posicao.text.toString()).filter { it.isNotEmpty() }.joinToString(", ")
+        if (!falar) return
         if (isFocused) sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_FOCUSED)
         br.paulo.tvlauncher.input.VozFoco.anunciar(this)   // LER_FOCO: o foco não sai da cruz, então ela mesma avisa a voz
     }
