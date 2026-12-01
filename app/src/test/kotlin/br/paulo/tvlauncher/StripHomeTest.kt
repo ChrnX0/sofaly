@@ -5,7 +5,10 @@ import br.paulo.tvlauncher.home.CruzLogica.Categoria
 import br.paulo.tvlauncher.home.CruzLogica.Tecla
 import br.paulo.tvlauncher.home.StripHome
 import br.paulo.tvlauncher.home.StripBackground.Choice
+import br.paulo.tvlauncher.home.StripBackground.Held
+import br.paulo.tvlauncher.home.StripBackground.MemoryHoldStore
 import br.paulo.tvlauncher.home.StripBackground.SceneHold
+import br.paulo.tvlauncher.home.StripBackground.SceneInput
 import br.paulo.tvlauncher.weather.WeatherScene
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -110,16 +113,68 @@ class StripHomeTest {
             assertEquals("clima de 3 h ainda vale", Choice.SERRA, foto(61, true, meioDia, em = meioDia - B.CLIMA_VALE_MS))
             assertEquals("sem clima, de noite: o sol decide (Noite)", Choice.NOITE, foto(-1, false, meiaNoite))
             assertEquals("clima velho, de noite: Noite", Choice.NOITE, foto(0, false, meiaNoite, em = meiaNoite - B.CLIMA_VALE_MS - 1))
-            // A cena do processo (revisão do #825): uma espera só para HOME, descanso, vidro e painel.
+            // A cena da TV (revisões do #825 e do #827): uma espera só para HOME, descanso, vidro e painel.
+            fun ent(codigo: Int, chovendo: Boolean, agora: Long) = B.normalizedInput(codigo, chovendo, agora - 60_000L, 0.0, 0.0, true, agora)
             val h = SceneHold()
-            assertEquals("sem dado de dia: fica sem cena (a foto que estava)", WeatherScene.UNKNOWN, h.offer(-1, false, meioDia, 0.0, 0.0, true, 0L))
-            assertEquals("chuva: sai do sem cena na hora", WeatherScene.OVERCAST_DAY, h.offer(61, true, meioDia, 0.0, 0.0, true, 1_000L))
-            assertEquals("céu limpo logo depois: segura a cena 15 min", WeatherScene.OVERCAST_DAY, h.offer(0, false, meioDia, 0.0, 0.0, true, 60_000L))
-            assertEquals("sem dado: fica a última", WeatherScene.OVERCAST_DAY, h.offer(-1, false, meioDia, 0.0, 0.0, true, WeatherScene.SEGURA_MS + 2_000L))
-            assertEquals("15 min depois troca", WeatherScene.CLEAR_DAY, h.offer(0, false, meioDia, 0.0, 0.0, true, WeatherScene.SEGURA_MS + 2_000L))
+            assertEquals("sem dado de dia: fica sem cena (a foto que estava)", WeatherScene.UNKNOWN, h.offer(ent(-1, false, meioDia), 0L))
+            assertEquals("chuva: sai do sem cena na hora", WeatherScene.OVERCAST_DAY, h.offer(ent(61, true, meioDia), 1_000L))
+            assertEquals("céu limpo logo depois: segura a cena 15 min", WeatherScene.OVERCAST_DAY, h.offer(ent(0, false, meioDia), 60_000L))
+            assertEquals("sem dado: fica a última", WeatherScene.OVERCAST_DAY, h.offer(ent(-1, false, meioDia), WeatherScene.SEGURA_MS + 2_000L))
+            assertEquals("15 min depois troca", WeatherScene.CLEAR_DAY, h.offer(ent(0, false, meioDia), WeatherScene.SEGURA_MS + 2_000L))
             val n = SceneHold()
-            assertEquals("sem dado à noite: Noite", WeatherScene.NIGHT, n.offer(-1, false, meiaNoite, 0.0, 0.0, true, 0L))
-            assertEquals("amanheceu sem dado: depois da espera, Vale (a Noite não fica o dia todo)", WeatherScene.CLEAR_DAY, n.offer(-1, false, meioDia, 0.0, 0.0, true, WeatherScene.SEGURA_MS))
+            assertEquals("sem dado à noite: Noite", WeatherScene.NIGHT, n.offer(ent(-1, false, meiaNoite), 0L))
+            assertEquals("amanheceu sem dado: depois da espera, Vale (a Noite não fica o dia todo)", WeatherScene.CLEAR_DAY, n.offer(ent(-1, false, meioDia), WeatherScene.SEGURA_MS))
+        } finally { java.util.TimeZone.setDefault(antes) }
+    }
+
+    /**
+     * Revisão do #827, achado 1: uma entrada só. O clima velho (mais de 3 h) vira -1 e a chuva dele some, para todos os
+     * chamadores; sem isso o descanso (código cru do modelo) e o painel (salvo de 3 h) puxavam a cena para lados opostos.
+     */
+    @Test fun cenaComEntradaNormalizada() {
+        val B = br.paulo.tvlauncher.home.StripBackground
+        val agora = 1_000_000_000_000L
+        val fresca = B.normalizedInput(61, true, agora - 60_000L, 1.0, 2.0, false, agora)
+        assertEquals(SceneInput(61, true, agora, 1.0, 2.0, false), fresca)
+        val velha = B.normalizedInput(61, true, agora - B.CLIMA_VALE_MS - 1, 1.0, 2.0, false, agora)
+        assertEquals("clima velho: sem código", -1, velha.codigo)
+        assertFalse("clima velho: a chuva dele não conta", velha.chovendo)
+        assertEquals("do futuro (relógio acertado): sem código", -1, B.normalizedInput(0, false, agora + B.CLIMA_VALE_MS + 1, 0.0, 0.0, true, agora).codigo)
+        assertEquals("sem clima salvo", -1, B.normalizedInput(-1, true, agora, 0.0, 0.0, true, agora).codigo)
+    }
+
+    /**
+     * Revisão do #827, achados 2 e 3: a cena guardada vale entre processos. Dois [SceneHold] com o mesmo guarda são a HOME
+     * e o `:player` lendo o mesmo arquivo; com guardas separados (a cena na memória de cada processo, como antes) a foto
+     * diverge, e este teste falha se o guarda deixar de ser compartilhado.
+     */
+    @Test fun cenaCompartilhadaEntreProcessos() {
+        val B = br.paulo.tvlauncher.home.StripBackground
+        val antes = java.util.TimeZone.getDefault()
+        java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("UTC"))
+        try {
+            val meioDia = java.time.Instant.parse("2026-03-20T12:00:00Z").toEpochMilli()
+            fun ent(codigo: Int, chovendo: Boolean) = B.normalizedInput(codigo, chovendo, meioDia - 60_000L, 0.0, 0.0, true, meioDia)
+            val arquivo = MemoryHoldStore()
+            val home = SceneHold(arquivo)
+            assertEquals("a HOME vê chuva: Serra", WeatherScene.OVERCAST_DAY, home.offer(ent(61, true), 10_000L))
+            // A chuva parou um minuto depois e Filmes (no :player) abre: climas diferentes nos dois momentos.
+            val player = SceneHold(arquivo)
+            assertEquals("o :player lê a cena guardada: segue a Serra da HOME", WeatherScene.OVERCAST_DAY, player.offer(ent(0, false), 70_000L))
+            val sozinho = SceneHold(MemoryHoldStore())
+            assertEquals("sem a cena compartilhada, o :player mostraria o Vale (a divergência do achado)", WeatherScene.CLEAR_DAY, sozinho.offer(ent(0, false), 70_000L))
+            assertEquals("de volta à HOME: a mesma Serra", WeatherScene.OVERCAST_DAY, home.offer(ent(0, false), 80_000L))
+            // Depois da espera, quem oferecer primeiro troca para todos.
+            assertEquals("15 min depois o :player troca", WeatherScene.CLEAR_DAY, player.offer(ent(0, false), 10_000L + WeatherScene.SEGURA_MS))
+            assertEquals("e a HOME segue a troca, mesmo com outra chuva logo depois", WeatherScene.CLEAR_DAY, home.offer(ent(61, true), 20_000L + WeatherScene.SEGURA_MS))
+            assertEquals(Held(WeatherScene.CLEAR_DAY, 10_000L + WeatherScene.SEGURA_MS), arquivo.read())
+            // TV reiniciada: o relógio monotônico recomeça; o "desde" gravado fica no futuro e a espera conta como cumprida.
+            assertEquals("depois de reiniciar, a cena guardada não prende a foto", WeatherScene.OVERCAST_DAY, SceneHold(arquivo).offer(ent(61, true), 5_000L))
+            assertEquals("e grava o desde do boot novo", 5_000L, arquivo.read().desdeMono)
+            // Arquivo estragado ou de outra versão: sem cena (sai dela na hora).
+            assertEquals(WeatherScene.UNKNOWN, B.heldFrom("CHUVA_DE_SAPO", 9L).cena)
+            assertEquals(Held(WeatherScene.NIGHT, 9L), B.heldFrom("NIGHT", 9L))
+            assertEquals(WeatherScene.UNKNOWN, B.heldFrom(null, 0L).cena)
         } finally { java.util.TimeZone.setDefault(antes) }
     }
 

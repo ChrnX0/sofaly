@@ -3005,7 +3005,6 @@ class MainActivity : Activity() {
                     ultimoChovendo = r.chovendo
                     ultimoChuvaAgora = r.chuvaAgora
                     ultimoEDia = r.eDia
-                    atualizarFundo()
                     iconeClima = r.icone
                     ceuCoberto = r.codigo > 2 || r.chovendo
                     // Item Clima da cruz copia a temperatura na montagem: refaz quando ela muda (teste 100%, 23/11/2026: 28° × 33°).
@@ -3029,6 +3028,9 @@ class MainActivity : Activity() {
                         .putString("horas", r.horas)   // próximas horas: o céu da noite confere se estará limpo
                         .putString("idioma", idiomaAtual())   // a linha é texto pronto nesse idioma
                         .putLong("em", System.currentTimeMillis()).apply()
+                    // Depois de salvar: "Com o tempo" lê a cena do clima salvo (StripBackground.savedInput), a entrada
+                    // única da HOME, do descanso, do vidro e do painel; antes de salvar ele veria o clima anterior.
+                    atualizarFundo()
                     txtMax.text = "↑ ${r.max}°"
                     txtMin.text = "↓ ${r.min}°"
                     txtChuva.text = r.linha

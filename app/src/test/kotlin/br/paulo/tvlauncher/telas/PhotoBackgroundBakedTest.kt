@@ -69,42 +69,69 @@ class PhotoBackgroundBakedTest {
     }
 
     /**
-     * "Com o tempo" (plano "Clima", PR 4 + revisão): a primeira foto sai do clima salvo; o tempo que a HOME passa troca a
-     * foto pela cena; sem dado, de noite, o sol decide (Noite); "Novo fundo agora" não troca; e o vidro/painel
-     * ([StripBackground.fotoAgora]) dão a MESMA foto que a barra, porque a cena é uma só no processo.
+     * "Com o tempo" (plano "Clima", PR 4 + revisões do #825 e do #827): a primeira foto sai do clima salvo; sem dado, de
+     * noite, o sol decide (Noite); "Novo fundo agora" não troca. E o que só a entrada única e a cena guardada garantem:
+     * a barra recebe um código diferente do salvo (o do descanso, cru do modelo) e mesmo assim mostra a foto do salvo; o
+     * clima salvo muda um minuto depois e o vidro/painel ([StripBackground.fotoAgora]) e uma tela nova (outro processo,
+     * que só tem as prefs) seguem a cena guardada pela barra, em vez de trocar na hora. Sem a cena guardada nas prefs,
+     * ou com a barra lendo o código de [br.paulo.tvlauncher.home.EstadoCeu], as afirmações marcadas falham.
      */
     @Test fun comOTempoSegueACena() {
         val app = RuntimeEnvironment.getApplication()
         val prefs = app.getSharedPreferences(br.paulo.tvlauncher.Prefs.CLIMA, android.content.Context.MODE_PRIVATE)
-        prefs.edit().clear().commit()
+        val cena = app.getSharedPreferences(StripBackground.PREFS_SCENE, android.content.Context.MODE_PRIVATE)
+        prefs.edit().clear().commit(); cena.edit().clear().commit()
         val antes = java.util.TimeZone.getDefault()
         java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("UTC"))
-        val holdAntes = StripBackground.holdForTest
-        StripBackground.holdForTest = StripBackground.SceneHold()
+        val W = StripBackground.Choice.WEATHER
+        val VALE = StripBackground.Choice.VALE
+        val SERRA = StripBackground.Choice.SERRA
+        val NOITE = StripBackground.Choice.NOITE
         try {
             val meioDia = java.time.Instant.parse("2026-03-20T12:00:00Z").toEpochMilli()
             val meiaNoite = java.time.Instant.parse("2026-03-20T00:00:00Z").toEpochMilli()
-            org.junit.Assert.assertEquals("sem clima salvo, de dia: Vale", StripBackground.Choice.VALE,
-                StripBackground.fotoAgora(app, StripBackground.Choice.WEATHER, meioDia))
-            val v = PhotoBackground(app, StripBackground.Choice.WEATHER) { }
-            v.atualizar(br.paulo.tvlauncher.home.EstadoCeu(meiaNoite, 0.0, 0.0, -1, false))
-            org.junit.Assert.assertEquals("sem dado, de noite: o sol decide (Noite)", StripBackground.Choice.NOITE, v.fotoMostrada)
-            v.atualizar(br.paulo.tvlauncher.home.EstadoCeu(meiaNoite, 0.0, 0.0, 61, true))
-            org.junit.Assert.assertEquals("noite ganha de chuva", StripBackground.Choice.NOITE, v.fotoMostrada)
-            org.junit.Assert.assertEquals("o vidro e o painel mostram a mesma foto da barra", v.fotoMostrada,
-                StripBackground.fotoAgora(app, StripBackground.Choice.WEATHER, meiaNoite))
-            org.junit.Assert.assertTrue("novo fundo agora não troca a foto do tempo", !v.proximo())
-            org.junit.Assert.assertEquals("outras escolhas não mudam", StripBackground.Choice.SERRA, StripBackground.fotoAgora(app, StripBackground.Choice.SERRA))
+            org.junit.Assert.assertEquals("sem clima salvo, de dia: Vale", VALE, StripBackground.fotoAgora(app, W, meioDia))
+            val noite = PhotoBackground(app, W) { }
+            noite.atualizar(br.paulo.tvlauncher.home.EstadoCeu(meiaNoite, 0.0, 0.0, -1, false))
+            org.junit.Assert.assertEquals("sem dado, de noite: o sol decide (Noite)", NOITE, noite.fotoMostrada)
+            org.junit.Assert.assertEquals("o vidro e o painel mostram a mesma foto da barra", noite.fotoMostrada, StripBackground.fotoAgora(app, W, meiaNoite))
+            org.junit.Assert.assertTrue("novo fundo agora não troca a foto do tempo", !noite.proximo())
+            org.junit.Assert.assertEquals("outras escolhas não mudam", SERRA, StripBackground.fotoAgora(app, SERRA))
             org.junit.Assert.assertEquals("do tema não é foto", null, StripBackground.fotoAgora(app, StripBackground.Choice.THEME))
-            // Processo novo (cena zerada) com clima salvo de dia com chuva: a primeira foto já é a Serra.
-            StripBackground.holdForTest = StripBackground.SceneHold()
-            prefs.edit().putInt("codigo", 61).putBoolean("chovendo", true).putLong("em", meioDia).commit()
-            org.junit.Assert.assertEquals("clima salvo de dia com chuva: Serra", StripBackground.Choice.SERRA,
-                StripBackground.fotoAgora(app, StripBackground.Choice.WEATHER, meioDia))
+
+            // TV nova (prefs da cena vazias, de dia), salvo = chuva; a barra recebe o código cru do modelo (céu limpo).
+            cena.edit().clear().commit()
+            prefs.edit().putInt("codigo", 61).putBoolean("chovendo", true).putLong("em", meioDia).putFloat("lat", 0f).putFloat("lon", 0f).commit()
+            org.junit.Assert.assertEquals("a primeira foto sai do clima salvo com chuva: Serra", SERRA, StripBackground.fotoAgora(app, W, meioDia))
+            // (a view lê a hora real do teste, quando este clima salvo já é velho: quem segura a Serra é a cena guardada)
+            val barra = PhotoBackground(app, W) { }
+            org.junit.Assert.assertEquals("a barra abre com a cena guardada: Serra", SERRA, barra.fotoMostrada)
+            barra.atualizar(br.paulo.tvlauncher.home.EstadoCeu(meioDia, 0.0, 0.0, 1, false))
+            org.junit.Assert.assertEquals("entrada única: o código de quem chama (limpo) não vira Vale", SERRA, barra.fotoMostrada)
+
+            // Um minuto depois a chuva para no clima salvo: o painel e uma tela nova seguem a Serra guardada.
+            org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMinutes(1))
+            val depois = meioDia + 60_000L
+            prefs.edit().putInt("codigo", 0).putBoolean("chovendo", false).putLong("em", depois).commit()
+            org.junit.Assert.assertEquals("sem a cena guardada este clima daria Vale (o teste prova algo)", VALE,
+                StripBackground.photoFromSaved(0, false, true, 0.0, 0.0, depois, depois))
+            org.junit.Assert.assertEquals("o painel segue a cena da barra: Serra", SERRA, StripBackground.fotoAgora(app, W, depois))
+            val outraTela = PhotoBackground(app, W) { }   // o :player só tem as prefs: a cena guardada
+            org.junit.Assert.assertEquals("uma tela nova (outro processo) segue a Serra", SERRA, outraTela.fotoMostrada)
+            barra.atualizar(br.paulo.tvlauncher.home.EstadoCeu(depois, 0.0, 0.0, 0, false))
+            org.junit.Assert.assertEquals("a barra segura a Serra 15 min", SERRA, barra.fotoMostrada)
+            org.junit.Assert.assertEquals("a cena fica gravada nas prefs (o :player lê dali)", "OVERCAST_DAY", cena.getString("scene", null))
+
+            // Passada a espera, quem chamar primeiro troca, e todos veem o Vale.
+            org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMillis(br.paulo.tvlauncher.weather.WeatherScene.SEGURA_MS))
+            val fim = depois + br.paulo.tvlauncher.weather.WeatherScene.SEGURA_MS
+            prefs.edit().putLong("em", fim).commit()
+            org.junit.Assert.assertEquals("15 min depois o painel troca: Vale", VALE, StripBackground.fotoAgora(app, W, fim))
+            barra.atualizar(br.paulo.tvlauncher.home.EstadoCeu(fim, 0.0, 0.0, 61, true))
+            org.junit.Assert.assertEquals("e a barra também, qualquer que seja o código de quem chama", VALE, barra.fotoMostrada)
         } finally {
-            StripBackground.holdForTest = holdAntes
             java.util.TimeZone.setDefault(antes)
-            prefs.edit().clear().commit()
+            prefs.edit().clear().commit(); cena.edit().clear().commit()
         }
     }
 

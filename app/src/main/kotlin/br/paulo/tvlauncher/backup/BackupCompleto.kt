@@ -99,6 +99,7 @@ object BackupCompleto {
         "mtp_permitidos", "painel_log", "atualizador", "aviso_tv", "loja_curada",
         "parts",   // refatoração G: última tentativa e resultado de cada parte sob demanda, desta TV (refaz sozinho)
         "cartoes_cache",   // cartões da tela inicial (HomeCards): cotação guardada e falhas dos serviços medidas daqui
+        "weather_scene",   // cena do fundo "Com o tempo" (StripBackground.PREFS_SCENE): relógio monotônico desta TV e deste boot
         "ceu",   // cache do TLE da Estação Espacial (protetor com tempo): renovado a cada 12 h, de outro aparelho não vale
         "compatibilidade",   // medidas do "acordar" deste aparelho (CompatibilidadeTv): de outro aparelho não valem
         "qualidade_tv",   // TV ao vivo: banda, travadas e resolução real medidas NESTA rede e neste aparelho (QualidadeTv)

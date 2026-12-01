@@ -356,6 +356,8 @@ class SleepingHome(private val ctx: Context) {
         val agoraMs = System.currentTimeMillis()
         val eDia = Astronomia.eDia(agoraMs, lat, lon, f?.eDia ?: true)
         // O fundo recebe o mesmo tempo que a HOME passa ao dela (MainActivity.atualizarFundo): sem dado, código -1.
+        // A foto "Com o tempo" usa só a hora daqui: a cena sai do clima salvo (StripBackground.savedInput), a mesma
+        // entrada da HOME, do vidro e do painel (revisão do #827); o código do topo/modelo serve ao céu desenhado.
         br.paulo.tvlauncher.home.EstadoCeu(agoraMs, lat, lon, codigo ?: -1, chovendo).let { e ->
             (fundoVivo as? br.paulo.tvlauncher.home.FundoVivo)?.let { it.atualizar(e); ultimoCeu = e }
         }
