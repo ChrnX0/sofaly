@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.TvNotice
 import android.content.Context
 import android.net.ConnectivityManager
@@ -10,7 +11,6 @@ import android.os.Looper
 import android.util.Log
 import br.paulo.tvlauncher.ConfirmarRoteadorActivity
 import br.paulo.tvlauncher.panel.ChecagensPainel
-import java.io.ByteArrayOutputStream
 import java.net.HttpURLConnection
 import java.net.SocketTimeoutException
 import java.net.URL
@@ -347,18 +347,8 @@ object UnifiCliente {
         } finally { c.disconnect() }
     }
 
-    private fun lerLimitado(c: HttpURLConnection): String {
-        val saida = ByteArrayOutputStream()
-        c.inputStream.use { ent ->
-            val buf = ByteArray(16 * 1024)
-            while (true) {
-                val n = ent.read(buf)
-                if (n < 0) break
-                saida.write(buf, 0, n)
-                if (saida.size() > LIMITE_RESPOSTA) throw Falha("resposta grande demais do roteador")
-            }
-        }
-        return saida.toString("UTF-8")
+    private fun lerLimitado(c: HttpURLConnection): String = c.inputStream.use { ent ->
+        (Http.readLimited(ent, LIMITE_RESPOSTA, cut = false) ?: throw Falha("resposta grande demais do roteador")).toString(Charsets.UTF_8)
     }
 
     /**

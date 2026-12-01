@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.backup
 
+import br.paulo.tvlauncher.Http
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.LoginGoogle
@@ -173,15 +174,6 @@ object DriveBackup {
     }
 
     /** Lê no máximo [limite] bytes: uma resposta maior que isso é recusada (nada de encher a memória da TV). */
-    private fun ler(entrada: java.io.InputStream, limite: Int): String {
-        val saida = java.io.ByteArrayOutputStream()
-        val buf = ByteArray(16 * 1024)
-        while (true) {
-            val n = entrada.read(buf)
-            if (n < 0) break
-            saida.write(buf, 0, n)
-            if (saida.size() > limite) throw IllegalStateException("resposta do Drive grande demais")
-        }
-        return saida.toString("UTF-8")
-    }
+    private fun ler(entrada: java.io.InputStream, limite: Int): String =
+        (Http.readLimited(entrada, limite, cut = false) ?: throw IllegalStateException("resposta do Drive grande demais")).toString(Charsets.UTF_8)
 }
