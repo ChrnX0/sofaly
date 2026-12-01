@@ -68,7 +68,7 @@ object Perfil {
      * Só o processo do launcher chama (HOME, painel rápido, agenda): aproveita para acertar o perfil dos dados
      * ([sincronizarDados]), assim uma conta removida da TV não deixa os dados presos no perfil dela.
      * Cuidado: passar [todas] = [contas] (só Google) derruba um perfil local ativo para a primeira conta Google
-     * (PerfilLocalTest documenta). Quem já tem a lista passa a de [perfis].
+     * (telas/PerfilLocalTest documenta). Quem já tem a lista passa a de [perfis].
      */
     fun ativa(contexto: Context, todas: List<String> = perfis(contexto)): String? {
         val salva = contexto.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(CHAVE_ATIVO, null)
