@@ -29,14 +29,20 @@ class AberturaProntaTest {
         assertNull(AberturaPronta.ler(null))
     }
 
+    /** O formato que a TV grava de verdade (AberturaProntaTv): "<hora>|<resposta crua>" ou "<hora>|-". */
     @Test fun cache_guarda_tambem_o_nao_tem() {
         val agora = 1_000_000_000L
-        val m = AberturaSerie.Marca(5_000, 62_000)
-        assertEquals(m to true, AberturaPronta.doCache(AberturaPronta.paraCache(m, agora), agora + 1))
+        val resposta = "{\"intro\":{\"start_ms\":5000,\n\"end_ms\":62000}}"
+        val guardado = AberturaPronta.paraCache(resposta, agora)
+        assertEquals("$agora|{\"intro\":{\"start_ms\":5000, \"end_ms\":62000}}", guardado)   // uma linha só
+        assertEquals(resposta.replace('\n', ' '), AberturaPronta.doCache(guardado, agora + AberturaPronta.REPERGUNTAR_MS * 9))
         // "não tem" vale uma semana; depois pergunta de novo
-        assertEquals(null to true, AberturaPronta.doCache(AberturaPronta.paraCache(null, agora), agora + 1))
+        assertEquals("-", AberturaPronta.doCache(AberturaPronta.paraCache(null, agora), agora + 1))
         assertNull(AberturaPronta.doCache(AberturaPronta.paraCache(null, agora), agora + AberturaPronta.REPERGUNTAR_MS + 1))
         assertNull(AberturaPronta.doCache(null, agora))
         assertNull(AberturaPronta.doCache("lixo", agora))
+        assertNull(AberturaPronta.doCache("$agora|", agora))
+        // o formato velho ("ini-fim|hora") não é lido como novo: pergunta de novo
+        assertNull(AberturaPronta.doCache("5000-62000|$agora", agora))
     }
 }

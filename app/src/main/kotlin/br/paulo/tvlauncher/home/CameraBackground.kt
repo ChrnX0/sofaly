@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.DesignTokens
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.drawable.GradientDrawable
@@ -33,7 +34,7 @@ class CameraBackground(ctx: Context, private val camera: String, private val emS
     private var falhasSeguidas = 0
 
     init {
-        background = BakedGradient.of("home/CameraBackground", ctx.resources, GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0xFF1E1E1E.toInt(), 0xFF0B0B0B.toInt()))
+        background = BakedGradient.of("home/CameraBackground", ctx.resources, GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(DesignTokens.SURFACE, 0xFF0B0B0B.toInt()))
         camadas.forEach { addView(it, LayoutParams(-1, -1)) }
         // Véu embaixo, onde ficam os nomes da cruz (o mesmo cuidado da Galeria).
         addView(View(ctx).apply {

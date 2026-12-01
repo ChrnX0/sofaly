@@ -15,7 +15,6 @@ object CruzOnda3 {
     const val CHAVE_AMBIENTE = "cruz_ambiente"
     const val CHAVE_PARALAXE = "cruz_paralaxe"
     const val CHAVE_QUEM = "cruz_quem"
-    const val CHAVE_DORMIR = "cruz_dormir"
 
     fun ligado(ctx: Context, chave: String) = Extras.numero(ctx, chave, 1) != 0
     fun alternar(ctx: Context, chave: String) = Extras.definirNumero(ctx, chave, if (ligado(ctx, chave)) 0 else 1)
@@ -80,7 +79,4 @@ object CruzOnda3 {
     // ---- "Dormir em 30 min"
 
     const val DORMIR_MIN = 30
-
-    /** O atalho aparece em Continuar das 22 h às 4 h (ou a qualquer hora enquanto há um timer de sono marcado). */
-    fun mostraDormir(ligado: Boolean, hora: Int, temTimer: Boolean) = temTimer || (ligado && (hora >= 22 || hora < 4))
 }

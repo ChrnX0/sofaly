@@ -102,9 +102,6 @@ object Idioma {
         return if (base.length == 3) tres[base] ?: base else base
     }
 
-    /** Português: pela língua ("pt", "pt-BR", "por") ou, sem língua, pelo rótulo ("Dublado", "Português"). */
-    fun ePortugues(f: Faixa): Boolean = eDoIdioma(f, "pt")
-
     /**
      * A faixa está no idioma da TV: pela língua ("en", "en-US", "eng") ou, só em português e sem língua, pelo rótulo
      * ("Dublado", "Português"): rótulos assim só existem nas listas brasileiras.

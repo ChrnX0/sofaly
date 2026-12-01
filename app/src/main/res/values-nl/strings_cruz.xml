@@ -45,8 +45,6 @@
     <string name="cruz_quem">Wie kijkt er?</string>
     <string name="cruz_quem_det">Vraagt om het profiel als de tv aangaat (2 of meer)</string>
     <string name="cruz_quem_titulo">Wie kijkt er?</string>
-    <string name="cruz_dormir_atalho">\'s Avonds slapen over 30 min</string>
-    <string name="cruz_dormir_atalho_det">Snelkoppeling in Verder kijken na 22:00</string>
     <string name="cruz_dormir">Slapen over 30 min</string>
     <string name="cruz_dormir_sub">Het scherm dimt langzaam en de tv gaat uit</string>
     <string name="cruz_desliga_as">Gaat uit om %1$s</string>

@@ -69,15 +69,9 @@ object Capitulos {
     /** Índice do capítulo em [posMs], ou -1 (antes do primeiro). */
     fun atual(c: List<Capitulo>, posMs: Long): Int = c.indexOfLast { it.inicioMs <= posMs }
 
-    /** Onde começa o próximo capítulo, ou null (já no último). */
-    fun proximo(c: List<Capitulo>, posMs: Long): Long? = c.getOrNull(atual(c, posMs) + 1)?.inicioMs
+    /** Onde começa o próximo capítulo, ou null (já no último). Regra em [br.paulo.tvlauncher.ChapterJump]. */
+    fun proximo(c: List<Capitulo>, posMs: Long): Long? = br.paulo.tvlauncher.ChapterJump.next(c.map { it.inicioMs }, posMs)
 
-    /**
-     * ⏮ de capítulo: com mais de 3 s dentro do capítulo, volta ao começo dele (como faixa de música); senão, ao anterior.
-     */
-    fun anterior(c: List<Capitulo>, posMs: Long): Long? {
-        val i = atual(c, posMs)
-        if (i < 0) return null
-        return if (posMs - c[i].inicioMs > 3_000 || i == 0) c[i].inicioMs else c[i - 1].inicioMs
-    }
+    /** ⏮ de capítulo, ou null antes do primeiro. Regra em [br.paulo.tvlauncher.ChapterJump]. */
+    fun anterior(c: List<Capitulo>, posMs: Long): Long? = br.paulo.tvlauncher.ChapterJump.previous(c.map { it.inicioMs }, posMs)
 }

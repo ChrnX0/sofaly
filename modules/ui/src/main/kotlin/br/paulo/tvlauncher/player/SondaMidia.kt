@@ -46,18 +46,11 @@ object Capitulos {
         ABERTURA.containsMatchIn(t) && (c.fimMs - c.inicioMs) in 20_000L..240_000L
     }
 
-    /** Começo do próximo capítulo depois de [posMs], ou -1 no último. */
-    fun proximo(caps: List<Capitulo>, posMs: Long): Long = caps.firstOrNull { it.inicioMs > posMs + 1_000 }?.inicioMs ?: -1L
+    /** Começo do próximo capítulo depois de [posMs], ou -1 no último. Regra em [br.paulo.tvlauncher.ChapterJump]. */
+    fun proximo(caps: List<Capitulo>, posMs: Long): Long = br.paulo.tvlauncher.ChapterJump.next(caps.map { it.inicioMs }, posMs) ?: -1L
 
-    /**
-     * Começo do capítulo atual ou do anterior: como o ⏮ de um player de DVD, se já passaram mais de 3 s do começo
-     * deste, volta ao começo dele; senão, vai ao anterior.
-     */
-    fun anterior(caps: List<Capitulo>, posMs: Long): Long {
-        val i = caps.indexOfLast { it.inicioMs <= posMs }
-        if (i < 0) return 0L
-        return if (posMs - caps[i].inicioMs > 3_000 || i == 0) caps[i].inicioMs else caps[i - 1].inicioMs
-    }
+    /** ⏮ de capítulo (antes do primeiro: 0). Regra em [br.paulo.tvlauncher.ChapterJump]. */
+    fun anterior(caps: List<Capitulo>, posMs: Long): Long = br.paulo.tvlauncher.ChapterJump.previous(caps.map { it.inicioMs }, posMs) ?: 0L
 
     /** Fontes anexadas ao MKV (pelo tipo ou, se vier sem tipo, pela extensão do nome). */
     fun ehFonte(mime: String?, nome: String?): Boolean {

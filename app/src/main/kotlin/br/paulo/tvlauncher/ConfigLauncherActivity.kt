@@ -934,7 +934,7 @@ class ConfigLauncherActivity : Activity() {
                 medindoVelocidade = true
                 linhaVelocidade.detalhe(getString(R.string.cfg_testando))
                 Fundo.rodar("velocidade") {
-                    val r = Velocidade.medir()
+                    val r = Velocidade.texto(Velocidade.medir())
                     medindoVelocidade = false
                     ui.post { if (!isDestroyed) linhaVelocidade.detalhe(r) }
                 }

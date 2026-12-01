@@ -45,8 +45,6 @@
     <string name="cruz_quem">Ai đang xem?</string>
     <string name="cruz_quem_det">Hỏi hồ sơ khi bật TV (từ 2 hồ sơ trở lên)</string>
     <string name="cruz_quem_titulo">Ai đang xem?</string>
-    <string name="cruz_dormir_atalho">Ngủ sau 30 phút vào ban đêm</string>
-    <string name="cruz_dormir_atalho_det">Phím tắt trong Xem tiếp sau 10 giờ tối</string>
     <string name="cruz_dormir">Ngủ sau 30 phút</string>
     <string name="cruz_dormir_sub">Màn hình tối dần và TV tắt</string>
     <string name="cruz_desliga_as">Tắt lúc %1$s</string>

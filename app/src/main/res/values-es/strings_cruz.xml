@@ -45,8 +45,6 @@
     <string name="cruz_quem">¿Quién está viendo?</string>
     <string name="cruz_quem_det">Pregunta el perfil al encender la TV (con 2 o más)</string>
     <string name="cruz_quem_titulo">¿Quién está viendo?</string>
-    <string name="cruz_dormir_atalho">Dormir en 30 min de noche</string>
-    <string name="cruz_dormir_atalho_det">Atajo en Continuar después de las 22 h</string>
     <string name="cruz_dormir">Dormir en 30 min</string>
     <string name="cruz_dormir_sub">La pantalla se oscurece despacio y la TV se apaga</string>
     <string name="cruz_desliga_as">Se apaga a las %1$s</string>

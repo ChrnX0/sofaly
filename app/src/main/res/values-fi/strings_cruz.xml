@@ -45,8 +45,6 @@
     <string name="cruz_quem">Kuka katsoo?</string>
     <string name="cruz_quem_det">Kysyy profiilia, kun TV käynnistyy (2 tai enemmän)</string>
     <string name="cruz_quem_titulo">Kuka katsoo?</string>
-    <string name="cruz_dormir_atalho">Uni 30 min päästä yöllä</string>
-    <string name="cruz_dormir_atalho_det">Pikakuvake Jatka-kohdassa klo 22 jälkeen</string>
     <string name="cruz_dormir">Uni 30 min päästä</string>
     <string name="cruz_dormir_sub">Näyttö himmenee hitaasti ja TV sammuu</string>
     <string name="cruz_desliga_as">Sammuu klo %1$s</string>

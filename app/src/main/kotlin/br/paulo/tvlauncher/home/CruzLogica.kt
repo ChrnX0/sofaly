@@ -146,8 +146,10 @@ object CruzLogica {
 
     /**
      * Menor sequência de teclas (sem HOME) do estado de abertura até abrir [alvo]; null se não chega em [limite] teclas.
-     * É a conta da tabela da amostra; serve ao teste e a quem quiser mostrar "N teclas" no painel.
+     * É o oráculo do CruzLogicaTest (a tabela da amostra): a tela não usa, o teste prova com ele quantas teclas cada
+     * destino custa.
      */
+    @androidx.annotation.VisibleForTesting
     fun menorCaminho(m: Mapa, alvo: String, lembrados: Map<String, String> = emptyMap(), limite: Int = 14): List<Tecla>? {
         val ini = inicial(m, lembrados)
         val fila = ArrayDeque(listOf(ini to emptyList<Tecla>()))

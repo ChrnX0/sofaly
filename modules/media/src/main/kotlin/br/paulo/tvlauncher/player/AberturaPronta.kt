@@ -41,15 +41,17 @@ object AberturaPronta {
         } catch (_: Exception) { null }
     }
 
-    /** Guardado: "ini-fim" ou "-" (não tem), com a hora; null = perguntar ao banco. */
-    fun doCache(texto: String?, agora: Long): Pair<AberturaSerie.Marca?, Boolean>? {
-        val p = texto?.split('|') ?: return null
-        val em = p.getOrNull(1)?.toLongOrNull() ?: return null
-        if (p[0] == "-") return if (agora - em < REPERGUNTAR_MS) null to true else null
-        val n = p[0].split('-').mapNotNull { it.toLongOrNull() }
-        if (n.size != 2) return null
-        return AberturaSerie.Marca(n[0], n[1]).takeIf { AberturaSerie.valida(it) }?.let { it to true }
+    /**
+     * O cache que a TV grava (AberturaProntaTv, desde 20/11/2026): "<hora>|<resposta crua do IntroDB>" ou "<hora>|-"
+     * (não tem marcação). Devolve o corpo guardado ("-" = não tem, e isso ainda vale) ou null = perguntar ao banco.
+     * O "não tem" vence em [REPERGUNTAR_MS]; uma resposta guardada não vence (o cache inteiro recomeça quando enche).
+     */
+    fun doCache(guardado: String?, agora: Long): String? {
+        val em = guardado?.substringBefore('|')?.toLongOrNull() ?: return null
+        val corpo = guardado.substringAfter('|', "")
+        return corpo.takeIf { it.isNotEmpty() && (it != "-" || agora - em < REPERGUNTAR_MS) }
     }
 
-    fun paraCache(m: AberturaSerie.Marca?, agora: Long) = (if (m == null) "-" else "${m.ini}-${m.fim}") + "|$agora"
+    /** O que vai para o cache: a resposta numa linha só, ou "-" quando não há marcação. */
+    fun paraCache(resposta: String?, agora: Long) = "$agora|" + (resposta?.replace('\n', ' ') ?: "-")
 }

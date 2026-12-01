@@ -35,12 +35,6 @@ class CruzOnda3Test {
         assertFalse("desligado", CruzOnda3.perguntaQuemVe(false, 3, 8 * hora, 3000, false))
     }
 
-    @Test fun dormirSoANoiteOuComTimerMarcado() {
-        for (h in listOf(22, 23, 0, 3)) assertTrue("$h h", CruzOnda3.mostraDormir(true, h, false))
-        for (h in listOf(4, 12, 21)) assertFalse("$h h", CruzOnda3.mostraDormir(true, h, false))
-        assertFalse(CruzOnda3.mostraDormir(false, 23, false))
-        assertTrue("timer marcado aparece sempre (para cancelar)", CruzOnda3.mostraDormir(false, 15, true))
-    }
 
     @Test fun ociosoDepoisDoTempoEscolhido() {
         assertEquals(2 * 60_000L, CruzOnda3.ambienteMs(1))      // padrão de fábrica: 2 min (o de antes)

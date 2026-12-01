@@ -45,8 +45,6 @@
     <string name="cruz_quem">Хто дивиться?</string>
     <string name="cruz_quem_det">Запитує профіль під час увімкнення телевізора (2 або більше)</string>
     <string name="cruz_quem_titulo">Хто дивиться?</string>
-    <string name="cruz_dormir_atalho">Сон через 30 хв уночі</string>
-    <string name="cruz_dormir_atalho_det">Ярлик у Продовжити після 22:00</string>
     <string name="cruz_dormir">Сон через 30 хв</string>
     <string name="cruz_dormir_sub">Екран повільно тьмяніє, і телевізор вимикається</string>
     <string name="cruz_desliga_as">Вимкнеться о %1$s</string>

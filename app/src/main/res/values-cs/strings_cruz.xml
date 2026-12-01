@@ -45,8 +45,6 @@
     <string name="cruz_quem">Kdo se dívá?</string>
     <string name="cruz_quem_det">Při zapnutí televizoru se zeptá na profil (2 a více)</string>
     <string name="cruz_quem_titulo">Kdo se dívá?</string>
-    <string name="cruz_dormir_atalho">Spánek za 30 min v noci</string>
-    <string name="cruz_dormir_atalho_det">Zkratka v Pokračovat po 22. hodině</string>
     <string name="cruz_dormir">Spánek za 30 min</string>
     <string name="cruz_dormir_sub">Obrazovka pomalu ztmavne a televizor se vypne</string>
     <string name="cruz_desliga_as">Vypne se v %1$s</string>

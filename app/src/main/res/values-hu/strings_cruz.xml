@@ -45,8 +45,6 @@
     <string name="cruz_quem">Ki néz?</string>
     <string name="cruz_quem_det">A TV bekapcsolásakor rákérdez a profilra (2 vagy több esetén)</string>
     <string name="cruz_quem_titulo">Ki néz?</string>
-    <string name="cruz_dormir_atalho">Alvás 30 perc múlva éjjel</string>
-    <string name="cruz_dormir_atalho_det">Parancsikon a Folytatásban este 10 után</string>
     <string name="cruz_dormir">Alvás 30 perc múlva</string>
     <string name="cruz_dormir_sub">A képernyő lassan elsötétül, és a TV kikapcsol</string>
     <string name="cruz_desliga_as">Kikapcsol: %1$s</string>

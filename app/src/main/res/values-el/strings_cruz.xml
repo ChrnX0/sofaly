@@ -45,8 +45,6 @@
     <string name="cruz_quem">Ποιος βλέπει;</string>
     <string name="cruz_quem_det">Ρωτά για το προφίλ όταν ανοίγει η τηλεόραση (2 ή περισσότερα)</string>
     <string name="cruz_quem_titulo">Ποιος βλέπει;</string>
-    <string name="cruz_dormir_atalho">Ύπνος σε 30 λεπ. τη νύχτα</string>
-    <string name="cruz_dormir_atalho_det">Συντόμευση στη Συνέχεια μετά τις 10 μ.μ.</string>
     <string name="cruz_dormir">Ύπνος σε 30 λεπ.</string>
     <string name="cruz_dormir_sub">Η οθόνη χαμηλώνει αργά και η τηλεόραση κλείνει</string>
     <string name="cruz_desliga_as">Κλείνει στις %1$s</string>

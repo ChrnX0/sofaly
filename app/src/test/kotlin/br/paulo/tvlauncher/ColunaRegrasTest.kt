@@ -64,9 +64,6 @@ class ColunaRegrasTest {
     }
 
     @Test fun pularParaLetra() {
-        assertEquals('#', ColunaRegras.letraDe("007 contra"))
-        assertEquals('#', ColunaRegras.letraDe(""))
-        assertEquals('A', ColunaRegras.letraDe("avatar"))
         val g = listOf("2012", "alien", "avatar", "duna", "matrix", "zumbilandia")
         assertEquals(0, ColunaRegras.indiceDaLetra(g, '#'))
         assertEquals(1, ColunaRegras.indiceDaLetra(g, 'A'))

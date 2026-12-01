@@ -84,16 +84,6 @@ object ElencoTmdb {
             .firstOrNull { n -> n.length in 2..60 && n.any(::letraLatina) && n.filter { it.isLetter() }.all(::letraLatina) }
     }.getOrNull()
 
-    /** Os títulos em que a pessoa atuou: (é série, id TMDB). */
-    fun lerCreditos(json: String): Set<Pair<Boolean, Int>> = runCatching {
-        val c = JSONObject(json).optJSONArray("cast") ?: return emptySet()
-        (0 until c.length()).mapNotNull { i ->
-            val o = c.optJSONObject(i) ?: return@mapNotNull null
-            val serie = when (o.optString("media_type")) { "tv" -> true; "movie" -> false; else -> return@mapNotNull null }
-            o.optInt("id").takeIf { it > 0 }?.let { serie to it }
-        }.toSet()
-    }.getOrDefault(emptySet())
-
     /**
      * Os créditos da pessoa: ids e também nome+ano de cada título. Só pelo id quase nada aparecia ("Nada mais com esta
      * pessoa" para o Timothée Chalamet com Duna: Parte Dois na lista, Sala 17/11/2026): a maioria dos títulos da lista

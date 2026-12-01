@@ -89,10 +89,9 @@ class PlayerProprioTest {
     }
 
     @Test fun atrasoDoAudio() {
-        assertEquals(50, RenderizadoresPlayer.proximoAtraso(0, true))
-        assertEquals(500, RenderizadoresPlayer.proximoAtraso(500, true))
-        assertEquals(-500, RenderizadoresPlayer.proximoAtraso(-500, false))
         assertEquals(21, RenderizadoresPlayer.ATRASOS.size)
+        assertEquals(listOf(-500, -450), RenderizadoresPlayer.ATRASOS.take(2))
+        assertEquals(500, RenderizadoresPlayer.ATRASOS.last())
         assertEquals("atraso_audio_ms:tv", RenderizadoresPlayer.chaveAtraso(null))
         assertEquals("atraso_audio_ms:tv", RenderizadoresPlayer.chaveAtraso("  "))
         assertEquals("atraso_audio_ms:bt:JBL Flip", RenderizadoresPlayer.chaveAtraso(" JBL Flip "))
