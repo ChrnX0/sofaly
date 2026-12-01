@@ -82,6 +82,33 @@ class StripHomeTest {
         assertEquals("novo fundo agora gira só entre as fotos", Choice.VALE, B.nextPhoto(Choice.NOITE))
     }
 
+    /** "Com o tempo" (plano "Clima", PR 4, 01/12/2026): índice novo no fim, rótulos e a foto do clima salvo. */
+    @Test fun fundoComOTempo() {
+        val B = br.paulo.tvlauncher.home.StripBackground
+        assertEquals("o índice 4 é \"Com o tempo\" (os 0-3 gravados continuam valendo)", Choice.WEATHER, B.resolve(4))
+        assertEquals("índice desconhecido (versão mais nova) cai no Vale", Choice.VALE, B.resolve(99))
+        for (c in Choice.entries) assertTrue("novo fundo agora só dá foto ($c)", B.nextPhoto(c) in setOf(Choice.VALE, Choice.SERRA, Choice.NOITE))
+        assertEquals("o Ajuste fino lista todas as escolhas", Choice.entries.size, B.rotulos.size)
+        assertEquals("cada escolha com rótulo próprio", Choice.entries.size, B.rotulos.toSet().size)
+        assertEquals(listOf(Choice.VALE, Choice.SERRA, Choice.NOITE), (0..2).map { B.photo(it) })
+        // O dia e a noite saem do nascer e pôr no fuso padrão: fixa UTC (lugar 0°/0°, equinócio).
+        val antes = java.util.TimeZone.getDefault()
+        java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("UTC"))
+        try {
+            val meioDia = java.time.Instant.parse("2026-03-20T12:00:00Z").toEpochMilli()
+            val meiaNoite = java.time.Instant.parse("2026-03-20T00:00:00Z").toEpochMilli()
+            fun foto(codigo: Int, chovendo: Boolean, agora: Long, em: Long = agora - 60_000L) =
+                B.photoFromSaved(codigo, chovendo, true, 0.0, 0.0, em, agora)
+            assertEquals("sem clima salvo: Vale", Choice.VALE, foto(-1, false, meioDia))
+            assertEquals("dia limpo: Vale", Choice.VALE, foto(0, false, meioDia))
+            assertEquals("chuva de dia: Serra", Choice.SERRA, foto(61, true, meioDia))
+            assertEquals("nublado de dia: Serra", Choice.SERRA, foto(3, false, meioDia))
+            assertEquals("noite (mesmo com chuva): Noite", Choice.NOITE, foto(61, true, meiaNoite))
+            assertEquals("clima com mais de 3 h: Vale", Choice.VALE, foto(61, true, meioDia, em = meioDia - B.CLIMA_VALE_MS - 1))
+            assertEquals("clima de 3 h ainda vale", Choice.SERRA, foto(61, true, meioDia, em = meioDia - B.CLIMA_VALE_MS))
+        } finally { java.util.TimeZone.setDefault(antes) }
+    }
+
     @Test fun iconeVivoDoMundo() {
         val M = br.paulo.tvlauncher.home.WorldMotion.Motion
         assertEquals(0f, M.drawOn(0f), 1e-4f)
