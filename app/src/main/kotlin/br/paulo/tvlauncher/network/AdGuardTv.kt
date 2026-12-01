@@ -177,6 +177,10 @@ object AdGuardTv {
         if (!AdGuardStore.ligada(ctx) || !dnsAtivo(ctx)) return null
         val antes = dnsDaPausa(ctx)
         if (!Dns.aplicar(ctx, antes.modo, antes.host)) { Log.w(TAG, "pausa: não consegui trocar o DNS"); return null }
+        // A marca "caiu_de" de uma queda antiga não pode valer para esta pausa (revisão do #799): o aindaDaPausa a usa
+        // para aceitar o automático como obra da rede de segurança, e uma marca velha engolia a troca que a pessoa fez à
+        // mão no Android. A partir daqui, só uma queda DESTA pausa (servidor da pausa ou o AdGuard numa volta) grava.
+        Dns.esquecerQueCaiu(ctx)
         val ate = AdGuardPause.ate(System.currentTimeMillis())
         AdGuardStore.guardarPausa(ctx, ate, antes)
         agendar(ctx, ate - System.currentTimeMillis())
@@ -243,6 +247,7 @@ object AdGuardTv {
                 tentarDepois(ctx, "o AdGuard ficou gravado sem resolver; voltei ao DNS de antes"); return false
             }
             esquecerPausa(ctx)
+            Dns.esquecerQueCaiu(ctx)   // a volta deu certo: nenhuma queda desta pausa vale mais
             Log.i(TAG, "bloqueio de volta")
             true
         } catch (e: Exception) {
