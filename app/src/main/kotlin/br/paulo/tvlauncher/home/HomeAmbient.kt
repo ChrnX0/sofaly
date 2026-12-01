@@ -46,7 +46,6 @@ internal fun MainActivity.entrarAmbiente(pedido: Boolean = false) {
     val alfa = CruzOnda3.ambienteAlfa(this)
     c.animate().alpha(alfa).setDuration(d).start()
     topoRaiz?.animate()?.alpha(alfa)?.setDuration(d)?.start()
-    relogioCruz?.animate()?.alpha(0f)?.setDuration(d)?.start()
     if (!CruzOnda3.ambienteHora(this)) { c.announceForAccessibility(getString(R.string.cruz_ambiente)); return }
     // A hora grande no canto livre de baixo (a mesma da barra "Relógio grande"), com a data e o tempo.
     val r = relogioAmbiente ?: montarRelogioCruz().also { v ->
@@ -69,7 +68,6 @@ internal fun MainActivity.sairAmbiente(animar: Boolean = true) {
     val d = if (animar) CruzOnda3.VOLTA_MS else 0L
     cruz?.animate()?.alpha(1f)?.setDuration(d)?.start()
     topoRaiz?.animate()?.alpha(1f)?.setDuration(d)?.start()
-    relogioCruz?.animate()?.alpha(if (barraRecolhida) 1f else 0.35f)?.setDuration(d)?.start()
     relogioAmbiente?.animate()?.alpha(0f)?.setDuration(d)?.withEndAction { relogioAmbiente?.visibility = View.GONE }?.start()
     reagendarAmbiente()
 }

@@ -125,21 +125,7 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
         linhaApps.valor(rotuloApps())
     }
     c.addView(linhaApps, lp())
-    // Barra de cima (Ilha, Recua, Leve, Relógio grande, Vidro ou a de sempre) e a arte do item em foco atrás da cruz.
-    fun rotuloBarra() = getString(when (LayoutHome.barraCruz(this)) {
-        LayoutHome.BarraCruz.RECUA -> R.string.cruz_barra_recua
-        LayoutHome.BarraCruz.LEVE -> R.string.cruz_barra_leve
-        LayoutHome.BarraCruz.RELOGIO -> R.string.cruz_barra_relogio
-        LayoutHome.BarraCruz.HOJE -> R.string.cruz_barra_capsulas
-        LayoutHome.BarraCruz.VIDRO -> R.string.cruz_barra_vidro
-        LayoutHome.BarraCruz.ILHA -> R.string.cruz_barra_ilha
-    })
-    lateinit var linhaBarra: LinhaCfg
-    linhaBarra = linha(getString(R.string.cruz_barra), getString(R.string.cruz_barra_det), valor = rotuloBarra()) {
-        LayoutHome.proximaBarraCruz(this)
-        linhaBarra.valor(rotuloBarra())
-    }
-    c.addView(linhaBarra, lp())
+    // A arte do item em foco atrás da cruz (a barra de cima é só a Ilha desde 01/12/2026).
     fun rotuloArte() = getString(if (LayoutHome.arteCruz(this)) R.string.cruz_ligada else R.string.cruz_desligada)
     lateinit var linhaArte: LinhaCfg
     linhaArte = linha(getString(R.string.cruz_arte), getString(R.string.cruz_arte_det), valor = rotuloArte()) {

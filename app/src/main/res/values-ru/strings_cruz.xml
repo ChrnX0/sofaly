@@ -19,12 +19,6 @@
     <string name="cruz_objeto">Предмет</string>
     <string name="cruz_simbolo">Символ</string>
     <string name="cruz_duotom">Двухцветный</string>
-    <string name="cruz_barra">Верхняя панель</string>
-    <string name="cruz_barra_det">Профиль, поиск, голос, погода и часы</string>
-    <string name="cruz_barra_recua">Скрывается</string>
-    <string name="cruz_barra_leve">Лёгкая</string>
-    <string name="cruz_barra_relogio">Большие часы</string>
-    <string name="cruz_barra_capsulas">Капсулы</string>
     <string name="cruz_arte">Картинка выбранного пункта</string>
     <string name="cruz_arte_det">За пунктами, справа</string>
     <string name="cruz_ligada">Вкл.</string>
@@ -37,7 +31,6 @@
     <string name="cruz_soltar">Открепить</string>
     <string name="cruz_tocando">Играет: %1$s</string>
     <string name="cruz_precisa_internet">Нужен интернет</string>
-    <string name="cruz_barra_vidro">Стекло</string>
     <string name="cruz_ambiente">Фоновый режим</string>
     <string name="cruz_ambiente_det">Через 2 мин без действий остаются только картинка и большие часы</string>
     <string name="cruz_paralaxe">Движение картинки</string>
@@ -80,7 +73,6 @@
     <string name="cruz_pendrive">USB-накопитель: %1$s</string>
     <string name="casa_fora_titulo">Home Assistant недоступен</string>
     <string name="casa_fora_texto">Проверьте, что его сервер включён. Телевизор сам повторяет попытку каждые несколько секунд.</string>
-    <string name="cruz_barra_ilha">Остров</string>
     <string name="cruz_canto_no_ar">В эфире</string>
     <string name="cruz_canto_gravando">Запись</string>
     <string name="cruz_canto_tocando">Играет</string>

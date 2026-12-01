@@ -333,8 +333,6 @@ class FineTuneActivity : Activity() {
     }
 
     companion object {
-        /** A pasta onde o tema exportado fica (Environment.DIRECTORY_DOWNLOADS; o mesmo nome em todo Android). */
-        const val PASTA_TEMA = "Download"
         /** O painel está na tela: a HOME atrás mostra o ponto e o brilho do escolhido mesmo sem o foco da janela. */
         @Volatile var aberto = false
         const val LARGURA = 400       // dp: a cruz (coluna em 225 dp) fica toda à vista à esquerda

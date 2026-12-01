@@ -31,7 +31,7 @@ import kotlin.math.sin
  * como opção (25/11/2026). Como: TextClock (o Android acerta a hora e o formato 12/24 h); o que anda (pontos que
  * respiram, fio do minuto, ponto do anel) redesenha devagar e para junto com o descanso ([parar]) ou sem movimento.
  */
-internal class SleepingClock(
+class SleepingClock(
     private val ctx: Context,
     val estilo: SleepingLook.Clock,
     private val fina: Typeface,
@@ -284,7 +284,7 @@ internal class SleepingClock(
 }
 
 /** A conta pura da régua (SleepingLookTest). */
-internal object ReguaConta {
+object ReguaConta {
     /** Trechos (início, fim) em 0..1 das horas com chance >= [limite]; [chances] = da hora atual em diante (n+1 pontos). */
     fun faixasDeChuva(chances: List<Int>, limite: Int): List<Pair<Float, Float>> {
         val n = (chances.size - 1).coerceAtLeast(1)

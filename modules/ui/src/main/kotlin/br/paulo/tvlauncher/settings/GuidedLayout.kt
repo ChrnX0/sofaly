@@ -24,7 +24,7 @@ import br.paulo.tvlauncher.home.IconeCruz
  * Medidas tiradas das fotos da Sala (1920x1080 = 960x540 dp): azulejo 108 px = 54 dp, título fino grande, explicação
  * em 2 a 4 linhas. Letra nunca menor que a da casa (18 sp no corpo), diferente dele (14 sp).
  */
-internal class GuidedPane(ctx: Context) : LinearLayout(ctx) {
+class GuidedPane(ctx: Context) : LinearLayout(ctx) {
 
     private val azulejo = FrameLayout(ctx)
     private val icone = View(ctx)

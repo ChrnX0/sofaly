@@ -19,12 +19,6 @@
     <string name="cruz_objeto">实物</string>
     <string name="cruz_simbolo">符号</string>
     <string name="cruz_duotom">双色</string>
-    <string name="cruz_barra">顶部栏</string>
-    <string name="cruz_barra_det">个人资料、搜索、语音、天气和时钟</string>
-    <string name="cruz_barra_recua">收起</string>
-    <string name="cruz_barra_leve">轻量</string>
-    <string name="cruz_barra_relogio">大时钟</string>
-    <string name="cruz_barra_capsulas">胶囊</string>
     <string name="cruz_arte">所选项目的图片</string>
     <string name="cruz_arte_det">项目后方，右侧</string>
     <string name="cruz_ligada">开</string>
@@ -37,7 +31,6 @@
     <string name="cruz_soltar">取消置顶</string>
     <string name="cruz_tocando">正在播放：%1$s</string>
     <string name="cruz_precisa_internet">需要联网</string>
-    <string name="cruz_barra_vidro">玻璃</string>
     <string name="cruz_ambiente">氛围模式</string>
     <string name="cruz_ambiente_det">静置 2 分钟后只留下图片和大时钟</string>
     <string name="cruz_paralaxe">图片随动</string>
@@ -80,7 +73,6 @@
     <string name="cruz_pendrive">U 盘：%1$s</string>
     <string name="casa_fora_titulo">Home Assistant 无响应</string>
     <string name="casa_fora_texto">请确认它的服务器已开启。电视会每隔几秒自动重试。</string>
-    <string name="cruz_barra_ilha">岛</string>
     <string name="cruz_canto_no_ar">正在播出</string>
     <string name="cruz_canto_gravando">正在录制</string>
     <string name="cruz_canto_tocando">正在播放</string>

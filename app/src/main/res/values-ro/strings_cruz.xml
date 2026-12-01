@@ -19,12 +19,6 @@
     <string name="cruz_objeto">Obiect</string>
     <string name="cruz_simbolo">Simbol</string>
     <string name="cruz_duotom">Bicolor</string>
-    <string name="cruz_barra">Bara de sus</string>
-    <string name="cruz_barra_det">Profil, căutare, voce, vreme și ceas</string>
-    <string name="cruz_barra_recua">Retrasă</string>
-    <string name="cruz_barra_leve">Ușoară</string>
-    <string name="cruz_barra_relogio">Ceas mare</string>
-    <string name="cruz_barra_capsulas">Capsule</string>
     <string name="cruz_arte">Imaginea elementului focalizat</string>
     <string name="cruz_arte_det">În spatele elementelor, în dreapta</string>
     <string name="cruz_ligada">Activat</string>
@@ -37,7 +31,6 @@
     <string name="cruz_soltar">Anulează fixarea sus</string>
     <string name="cruz_tocando">Se redă: %1$s</string>
     <string name="cruz_precisa_internet">Necesită internet</string>
-    <string name="cruz_barra_vidro">Sticlă</string>
     <string name="cruz_ambiente">Mod ambiental</string>
     <string name="cruz_ambiente_det">După 2 min de inactivitate rămân doar imaginea și un ceas mare</string>
     <string name="cruz_paralaxe">Imagine în mișcare</string>
@@ -80,7 +73,6 @@
     <string name="cruz_pendrive">Stick USB: %1$s</string>
     <string name="casa_fora_titulo">Home Assistant este offline</string>
     <string name="casa_fora_texto">Verificați dacă serverul lui e pornit. TV-ul reîncearcă singur la câteva secunde.</string>
-    <string name="cruz_barra_ilha">Insulă</string>
     <string name="cruz_canto_no_ar">În emisie</string>
     <string name="cruz_canto_gravando">Înregistrare</string>
     <string name="cruz_canto_tocando">Redare</string>

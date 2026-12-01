@@ -27,7 +27,7 @@ import br.paulo.tvlauncher.image.Images
  * Projectivy mostra essas fileiras e a Sofaly não mostrava nada. Verificado na Sala em 21/11: com READ_TV_LISTINGS
  * (o Device Owner concede) lemos 10 fileiras e 43 cartões com capa.
  * Para quê: o Paulo quer ver as duas propostas funcionando antes de escolher, então as duas existem e se trocam no Ajuste
- * fino: [Mode.COLUMN] (proposta A: até [MAX_NA_COLUNA] cartões entram na coluna do mundo do app, depois dos apps) e
+ * fino: [Mode.COLUMN] (proposta A: cartões na coluna do mundo do app, depois dos apps; na barra única entram sempre, até [MAX_NA_BARRA]) e
  * [Mode.SHOWCASE] (proposta B: a vitrine do app escolhido aparece no alto à direita, AppShowcase).
  * Como: [ler] fora da tela (uma consulta a cada volta para a HOME); capas pequenas em cache ([capa]); OK abre o
  * INTENT_URI que o próprio app gravou no cartão ([abrir]), e sem ele, o app.
@@ -38,7 +38,6 @@ object AppChannels {
     // Padrão DESLIGADO (21/11, Paulo viu a vitrine na Sala: "poluiu"). A e B seguem no Ajuste fino para quem quiser.
     fun mode(ctx: Context) = Mode.entries.getOrElse(Extras.numero(ctx, KEY_MODE, Mode.OFF.ordinal)) { Mode.OFF }
 
-    const val MAX_NA_COLUNA = 6
     const val MAX_VITRINE = 3
     /** Cards de conteúdo no fim de cada mundo da barra única (24/11/2026). */
     const val MAX_NA_BARRA = 10

@@ -19,12 +19,6 @@
     <string name="cruz_objeto">Objekt</string>
     <string name="cruz_simbolo">Symbol</string>
     <string name="cruz_duotom">Duotone</string>
-    <string name="cruz_barra">Øverste bjælke</string>
-    <string name="cruz_barra_det">Profil, søg, stemme, vejr og ur</string>
-    <string name="cruz_barra_recua">Trin tilbage</string>
-    <string name="cruz_barra_leve">Let</string>
-    <string name="cruz_barra_relogio">Stort ur</string>
-    <string name="cruz_barra_capsulas">Kapsler</string>
     <string name="cruz_arte">Billede af elementet i fokus</string>
     <string name="cruz_arte_det">Bag elementerne, til højre</string>
     <string name="cruz_ligada">Til</string>
@@ -37,7 +31,6 @@
     <string name="cruz_soltar">Frigør fra toppen</string>
     <string name="cruz_tocando">Afspiller: %1$s</string>
     <string name="cruz_precisa_internet">Kræver internet</string>
-    <string name="cruz_barra_vidro">Glas</string>
     <string name="cruz_ambiente">Omgivelsestilstand</string>
     <string name="cruz_ambiente_det">Efter 2 min uden aktivitet bliver kun billedet og et stort ur</string>
     <string name="cruz_paralaxe">Bevægeligt billede</string>
@@ -80,7 +73,6 @@
     <string name="cruz_pendrive">USB-drev: %1$s</string>
     <string name="casa_fora_titulo">Home Assistant er offline</string>
     <string name="casa_fora_texto">Tjek, at dens server er tændt. Tv\'et prøver selv igen med få sekunders mellemrum.</string>
-    <string name="cruz_barra_ilha">Ø</string>
     <string name="cruz_canto_no_ar">Sendes nu</string>
     <string name="cruz_canto_gravando">Optager</string>
     <string name="cruz_canto_tocando">Afspiller</string>
