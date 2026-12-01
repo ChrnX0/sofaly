@@ -62,7 +62,7 @@ class BackupCompletoTiposTest {
         assertEquals("local_profiles", LocalProfileStore.PREFS)
         val registro = LocalProfiles.encode(listOf(LocalProfiles.Entry("p-mae-x7k2", 1_000L)))
         val exportado = JSONObject(BackupConfig.exportarArquivo(prefs(mapOf("lista" to registro))).toString())
-        val r = BackupCompleto.conferirTipos("local_profiles", exportado, emptyMap()) {}
+        val r = BackupCompleto.conferirTipos("local_profiles", exportado, emptyMap<String, Any>()) {}
         assertEquals(listOf(LocalProfiles.Entry("p-mae-x7k2", 1_000L)), LocalProfiles.decode(r.getJSONObject("lista").getString("v")))
     }
 
