@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ruído para dormir (SleepNoise, 01/12/2026): prateleira "Sons para dormir" da tela Rádio. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="sn_shelf">助眠声音</string>
+    <string name="sn_white">白噪音</string>
+    <string name="sn_pink">粉红噪音</string>
+    <string name="sn_brown">棕色噪音</string>
+    <string name="sn_white_det">均匀的沙沙声，盖住人声和脚步</string>
+    <string name="sn_pink_det">更柔和，像持续的雨声</string>
+    <string name="sn_brown_det">低沉柔和，像远处的瀑布</string>
+    <string name="sn_until_night_end">直到夜晚结束（%1$s）</string>
+    <string name="sn_no_timer">不定时</string>
+    <string name="sn_ends_in">%1$d 分钟后慢慢消失</string>
+    <string name="sn_rest">让屏幕休息</string>
+    <string name="sn_rest_det">屏幕变暗，声音继续</string>
+    <string name="sn_stop_det">立即关闭声音</string>
+    <string name="sn_footer">由电视本身生成，无需联网。起初音量低，结束时慢慢消失。</string>
+</resources>

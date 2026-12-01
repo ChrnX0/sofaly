@@ -107,6 +107,8 @@ import br.paulo.tvlauncher.home.sairAmbiente
 import br.paulo.tvlauncher.home.talvezPerguntarQuemVe
 import br.paulo.tvlauncher.home.teclaDoAmbiente
 import br.paulo.tvlauncher.home.voltarDuplo
+import br.paulo.tvlauncher.home.descansarAgora
+import br.paulo.tvlauncher.home.EXTRA_DESCANSAR
 import br.paulo.tvlauncher.home.vigiarTela
 import br.paulo.tvlauncher.listen.BarrasSom
 import br.paulo.tvlauncher.listen.OuvirEstado
@@ -443,6 +445,11 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         parada = false
+        // "Descansar a tela" (sons para dormir) com a HOME ainda fechada: o pedido chega no onCreate, não no
+        // onNewIntent; vale aqui, com a HOME já na frente (revisão de 01/12/2026).
+        if (intent?.getBooleanExtra(EXTRA_DESCANSAR, false) == true) {
+            intent.removeExtra(EXTRA_DESCANSAR); window.decorView.postDelayed({ if (!isFinishing) descansarAgora() }, 800)
+        }
         // Troca que chegou com a HOME parada (#712): vale agora, com a HOME na frente e acesa.
         recriarPendente?.let { m -> recriarPendente = null; recriar("pendente_$m"); if (recriando) return }
         desligarPrevia()   // na frente de novo: o onResume abaixo já confere a aparência
@@ -751,6 +758,8 @@ class MainActivity : Activity() {
         super.onNewIntent(intent)
         // App travado por PIN aberto por outro caminho (busca, botão do controle, modo simples): pede o PIN aqui.
         br.paulo.tvlauncher.home.TravaCartaoTv.doIntent(intent)?.let { abrir(it); return }
+        // "Descansar a tela" do ruído para dormir (Rádio, no :player): protetor de tela agora, o som segue.
+        if (intent?.getBooleanExtra(EXTRA_DESCANSAR, false) == true) { intent.removeExtra(EXTRA_DESCANSAR); descansarAgora(); return }
         if (intent?.hasCategory(Intent.CATEGORY_HOME) == true) {
             sairAmbiente(animar = false)
             focoTopo = null

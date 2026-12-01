@@ -1,11 +1,11 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.AppIdentity
 import android.app.admin.DevicePolicyManager
 import android.content.ComponentName
 import android.content.Context
 import android.provider.Settings
 import android.util.Log
-import br.paulo.tvlauncher.AdminReceiver
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.DocumentPickerActivity
 import br.paulo.tvlauncher.MainActivity
@@ -27,7 +27,7 @@ object PrivilegioDO {
     private const val TAG = "TvLauncher.DO"
 
     private fun dpm(ctx: Context) = ctx.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
-    private fun admin(ctx: Context) = ComponentName(ctx, AdminReceiver::class.java)
+    private fun admin(ctx: Context) = AppIdentity.admin(ctx)
 
     fun somosDonos(ctx: Context): Boolean = try { dpm(ctx).isDeviceOwnerApp(ctx.packageName) } catch (e: Exception) { false }
 

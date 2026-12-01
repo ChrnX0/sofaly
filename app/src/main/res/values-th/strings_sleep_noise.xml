@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ruído para dormir (SleepNoise, 01/12/2026): prateleira "Sons para dormir" da tela Rádio. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="sn_shelf">เสียงช่วยนอน</string>
+    <string name="sn_white">เสียงรบกวนสีขาว</string>
+    <string name="sn_pink">เสียงรบกวนสีชมพู</string>
+    <string name="sn_brown">เสียงรบกวนสีน้ำตาล</string>
+    <string name="sn_white_det">เสียงซ่าสม่ำเสมอ กลบเสียงพูดและเสียงเดิน</string>
+    <string name="sn_pink_det">นุ่มกว่า เหมือนฝนตกต่อเนื่อง</string>
+    <string name="sn_brown_det">ทุ้มและนุ่ม เหมือนน้ำตกที่อยู่ไกล</string>
+    <string name="sn_until_night_end">จนกว่าจะหมดกลางคืน (%1$s)</string>
+    <string name="sn_no_timer">ไม่ตั้งเวลา</string>
+    <string name="sn_ends_in">ค่อยๆ เบาลงใน %1$d นาที</string>
+    <string name="sn_rest">พักหน้าจอ</string>
+    <string name="sn_rest_det">หน้าจอมืดลง เสียงยังเล่นต่อ</string>
+    <string name="sn_stop_det">ปิดเสียงตอนนี้</string>
+    <string name="sn_footer">สร้างบนทีวีเอง ไม่ใช้อินเทอร์เน็ต เริ่มเบาและค่อยๆ เบาลงตอนท้าย</string>
+</resources>

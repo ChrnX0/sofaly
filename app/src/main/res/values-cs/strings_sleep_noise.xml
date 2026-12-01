@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ruído para dormir (SleepNoise, 01/12/2026): prateleira "Sons para dormir" da tela Rádio. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="sn_shelf">Zvuky na spaní</string>
+    <string name="sn_white">Bílý šum</string>
+    <string name="sn_pink">Růžový šum</string>
+    <string name="sn_brown">Hnědý šum</string>
+    <string name="sn_white_det">Rovnoměrný šum, který přehluší hlasy a kroky</string>
+    <string name="sn_pink_det">Jemnější, jako vytrvalý déšť</string>
+    <string name="sn_brown_det">Hluboký a měkký, jako vzdálený vodopád</string>
+    <string name="sn_until_night_end">Do konce noci (%1$s)</string>
+    <string name="sn_no_timer">Bez časovače</string>
+    <string name="sn_ends_in">Pomalu ztichne za %1$d min</string>
+    <string name="sn_rest">Nechat obrazovku odpočinout</string>
+    <string name="sn_rest_det">Obrazovka ztmavne, zvuk hraje dál</string>
+    <string name="sn_stop_det">Vypne zvuk hned</string>
+    <string name="sn_footer">Vytváří ho sama televize, bez internetu. Začíná potichu a na konci pomalu ztichne.</string>
+</resources>

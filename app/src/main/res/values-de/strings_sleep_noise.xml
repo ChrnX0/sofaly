@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ruído para dormir (SleepNoise, 01/12/2026): prateleira "Sons para dormir" da tela Rádio. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="sn_shelf">Schlafklänge</string>
+    <string name="sn_white">Weißes Rauschen</string>
+    <string name="sn_pink">Rosa Rauschen</string>
+    <string name="sn_brown">Braunes Rauschen</string>
+    <string name="sn_white_det">Gleichmäßiges Rauschen, das Stimmen und Schritte überdeckt</string>
+    <string name="sn_pink_det">Sanfter, wie gleichmäßiger Regen</string>
+    <string name="sn_brown_det">Tief und weich, wie ein ferner Wasserfall</string>
+    <string name="sn_until_night_end">Bis die Nacht endet (%1$s)</string>
+    <string name="sn_no_timer">Ohne Timer</string>
+    <string name="sn_ends_in">Klingt in %1$d Min. aus</string>
+    <string name="sn_rest">Bildschirm ruhen lassen</string>
+    <string name="sn_rest_det">Der Bildschirm wird dunkel, der Ton läuft weiter</string>
+    <string name="sn_stop_det">Schaltet den Ton jetzt aus</string>
+    <string name="sn_footer">Direkt auf dem Fernseher erzeugt, ohne Internet. Beginnt leise und klingt am Ende langsam aus.</string>
+</resources>

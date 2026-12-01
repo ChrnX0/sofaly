@@ -31,7 +31,7 @@ class ProvedorDhizuku : DhizukuProvider() {
     override fun onCreateService(client: IDhizukuClient?): DhizukuService? {
         val ctx = context ?: return null
         if (DonoEmprestado.parado(ctx) != RegrasDono.Parado.NAO) return null
-        return ServicoDhizuku(ctx, ComponentName(ctx, AdminReceiver::class.java), client)
+        return ServicoDhizuku(ctx, AppIdentity.admin(ctx), client)
     }
 }
 

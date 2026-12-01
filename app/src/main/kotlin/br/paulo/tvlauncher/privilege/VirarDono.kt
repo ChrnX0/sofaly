@@ -1,8 +1,8 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.AppIdentity
 import android.content.Context
 import android.util.Log
-import br.paulo.tvlauncher.AdminReceiver
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Prefs
@@ -116,7 +116,7 @@ object VirarDono {
                 if (!Congelar.definir(app, GOOGLE, true)) return Resultado(false, app.getString(R.string.cl_vd_google))
                 Thread.sleep(3_000)   // o AccountManager leva um momento para esquecer o autenticador
             }
-            val admin = "${app.packageName}/${AdminReceiver::class.java.name}"
+            val admin = "${app.packageName}/${AppIdentity.ADMIN_CLASS}"
             saida = GuardiaoShizuku.comando(app, "dpm set-device-owner --user 0 $admin", 30_000)
             Log.i(TAG, "set-device-owner => ${saida?.trim()}")
         } finally {

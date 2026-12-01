@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ruído para dormir (SleepNoise, 01/12/2026): prateleira "Sons para dormir" da tela Rádio. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="sn_shelf">Altató hangok</string>
+    <string name="sn_white">Fehér zaj</string>
+    <string name="sn_pink">Rózsaszín zaj</string>
+    <string name="sn_brown">Barna zaj</string>
+    <string name="sn_white_det">Egyenletes sustorgás, elnyomja a hangokat és lépteket</string>
+    <string name="sn_pink_det">Lágyabb, mint az egyenletes eső</string>
+    <string name="sn_brown_det">Mély és lágy, mint egy távoli vízesés</string>
+    <string name="sn_until_night_end">Az éjszaka végéig (%1$s)</string>
+    <string name="sn_no_timer">Időzítő nélkül</string>
+    <string name="sn_ends_in">%1$d perc múlva lassan elhalkul</string>
+    <string name="sn_rest">Képernyő pihentetése</string>
+    <string name="sn_rest_det">A képernyő elsötétül, a hang szól tovább</string>
+    <string name="sn_stop_det">Most kikapcsolja a hangot</string>
+    <string name="sn_footer">Maga a tévé állítja elő, internet nélkül. Halkan indul, és a végén lassan elhalkul.</string>
+</resources>

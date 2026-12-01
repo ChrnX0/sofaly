@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ruído para dormir (SleepNoise, 01/12/2026): prateleira "Sons para dormir" da tela Rádio. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="sn_shelf">Ljud för sömn</string>
+    <string name="sn_white">Vitt brus</string>
+    <string name="sn_pink">Rosa brus</string>
+    <string name="sn_brown">Brunt brus</string>
+    <string name="sn_white_det">Jämnt brus som döljer röster och steg</string>
+    <string name="sn_pink_det">Mjukare, som stilla regn</string>
+    <string name="sn_brown_det">Djupt och mjukt, som ett avlägset vattenfall</string>
+    <string name="sn_until_night_end">Tills natten är slut (%1$s)</string>
+    <string name="sn_no_timer">Ingen timer</string>
+    <string name="sn_ends_in">Tonar ut om %1$d min</string>
+    <string name="sn_rest">Vila skärmen</string>
+    <string name="sn_rest_det">Skärmen mörknar, ljudet fortsätter</string>
+    <string name="sn_stop_det">Stänger av ljudet nu</string>
+    <string name="sn_footer">Skapas av tv:n själv, utan internet. Börjar lågt och tonar ut långsamt i slutet.</string>
+</resources>

@@ -41,14 +41,16 @@ object OuvirEstado {
      * [tipo] "radio" (depois "podcast"); [id] da fonte; [titulo] = o nome da rádio; [detalhe] = a música que ela manda
      * (vazio se não manda); [tocando] = tocar pedido (true também enquanto conecta; false = pausado); [pid] do ":player" que gravou;
      * [desde] = SystemClock.elapsedRealtime() da última mudança (o relógio é do sistema, vale entre processos).
+     * [ate] = quando o timer para dormir acaba (mesmo relógio; 0 = sem timer). O "Desligar a TV sem uso" lê isso para
+     * não cortar no meio um som para dormir que já acaba sozinho (sons para dormir, 01/12/2026).
      */
     data class Estado(val tipo: String, val id: String, val titulo: String, val detalhe: String, val tocando: Boolean,
-                      val pid: Int, val desde: Long)
+                      val pid: Int, val desde: Long, val ate: Long = 0L)
 
     // ---------------------------------------------------------------- puro
 
     fun paraJson(e: Estado): String = JSONObject().put("tipo", e.tipo).put("id", e.id).put("titulo", e.titulo)
-        .put("detalhe", e.detalhe).put("tocando", e.tocando).put("pid", e.pid).put("desde", e.desde).toString()
+        .put("detalhe", e.detalhe).put("tocando", e.tocando).put("pid", e.pid).put("desde", e.desde).put("ate", e.ate).toString()
 
     /** Null para texto inválido, sem título ou sem pid (arquivo truncado, versão antiga). */
     fun deJson(t: String?): Estado? = runCatching {
@@ -57,7 +59,7 @@ object OuvirEstado {
         val pid = o.optInt("pid", 0)
         if (titulo.isEmpty() || pid <= 0) null
         else Estado(o.optString("tipo", "radio"), o.optString("id"), titulo.take(120), o.optString("detalhe").trim().take(200),
-            o.optBoolean("tocando"), pid, o.optLong("desde", 0L))
+            o.optBoolean("tocando"), pid, o.optLong("desde", 0L), o.optLong("ate", 0L))
     }.getOrNull()
 
     /**

@@ -19,7 +19,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.PlayPolicy
-import br.paulo.tvlauncher.ProtetorTela
+import br.paulo.tvlauncher.TvScreensaver
 import br.paulo.tvlauncher.input.TecladoCelular
 import br.paulo.tvlauncher.observer.ObserverTv
 import br.paulo.tvlauncher.observer.SofyBus
@@ -65,7 +65,7 @@ object AutoPairing {
         enabled = PlayPolicy.allowed(PlayPolicy.Power.READ_PAIRING_CODE, BuildConfig.PLAY),
         shellExpected = SaudeAcesso.shellEsperado(ctx),
         shellDownForMs = shellDownForMs,
-        screensaverOpen = ProtetorTela.aberto(),
+        screensaverOpen = TvScreensaver.isOpen(),
         accessibilityOn = TvAccessibility.service != null,
         wifiOn = wifiOn(ctx),
         attempts = attempts(ctx),
@@ -134,7 +134,7 @@ object AutoPairing {
         log(app, "tentativa: shell fora, protetor na frente; abrindo a depuração sem fio")
         watchScreen(true)
         SofyBusTv.emit(app, SofyBus.Source.SOFY, "access_repair_started")
-        ProtetorTela.fecharSeAberto()   // acorda e segura a TV 20 s (sem isso a tela abre atrás do protetor)
+        TvScreensaver.closeIfOpen()   // acorda e segura a TV 20 s (sem isso a tela abre atrás do protetor)
         discover(a)
         main.postDelayed({
             try {

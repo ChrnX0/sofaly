@@ -13,7 +13,7 @@ import android.provider.Settings
 import android.util.Log
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.Fundo
-import br.paulo.tvlauncher.ProtetorTela
+import br.paulo.tvlauncher.TvScreensaver
 import br.paulo.tvlauncher.alarm.NaoPerturbe
 import br.paulo.tvlauncher.mcp.TunelTailscale
 import br.paulo.tvlauncher.panel.PainelControle
@@ -238,7 +238,7 @@ object SofyRepairTv {
 
     private fun env(app: Context, now: Long): SofyRepair.Env {
         val pm = app.getSystemService(PowerManager::class.java)
-        val idle = pm?.isInteractive == false || ProtetorTela.aberto()
+        val idle = pm?.isInteractive == false || TvScreensaver.isOpen()
         val cal = Calendar.getInstance().apply { timeInMillis = now }
         val p = prefs(app)
         val runs = p.getString("runs", "").orEmpty().split(',').mapNotNull { it.toLongOrNull() }.filter { now - it < SofyRepair.HOUR }

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ruído para dormir (SleepNoise, 01/12/2026): prateleira "Sons para dormir" da tela Rádio. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="sn_shelf">أصوات للنوم</string>
+    <string name="sn_white">ضوضاء بيضاء</string>
+    <string name="sn_pink">ضوضاء وردية</string>
+    <string name="sn_brown">ضوضاء بنية</string>
+    <string name="sn_white_det">هسيس منتظم يغطي الأصوات والخطوات</string>
+    <string name="sn_pink_det">أنعم، مثل مطر هادئ</string>
+    <string name="sn_brown_det">عميق وناعم، مثل شلال بعيد</string>
+    <string name="sn_until_night_end">حتى ينتهي الليل (%1$s)</string>
+    <string name="sn_no_timer">بلا مؤقت</string>
+    <string name="sn_ends_in">يخفت ببطء بعد %1$d دقيقة</string>
+    <string name="sn_rest">إراحة الشاشة</string>
+    <string name="sn_rest_det">تُظلم الشاشة ويستمر الصوت</string>
+    <string name="sn_stop_det">يطفئ الصوت الآن</string>
+    <string name="sn_footer">يُصنع على التلفزيون نفسه، دون إنترنت. يبدأ منخفضًا ويخفت ببطء في النهاية.</string>
+</resources>
