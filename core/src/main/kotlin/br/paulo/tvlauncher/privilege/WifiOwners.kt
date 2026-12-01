@@ -102,7 +102,7 @@ object WifiOwners {
     }
 
     /** Este pacote é dono de rede, pelo que já se sabe (para dizer o motivo de uma recusa). */
-    fun donoConhecido(ctx: Context, pacote: String): Boolean = conhecidos(ctx)?.contains(pacote) == true
+    fun donoConhecido(ctx: Context, pacote: String): Boolean = pacote in SEMPRE || conhecidos(ctx)?.contains(pacote) == true
 
     private fun prefs(ctx: Context) = ctx.applicationContext.getSharedPreferences("wifi_owners", Context.MODE_PRIVATE)
     private const val CHAVE = "donos"
