@@ -103,7 +103,7 @@
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
-    <string name="pl_basico_itens">• Home screen, screensaver\n• Alarm, easy screen\n• Player and radios\n• 1 IPTV list\n• 2 themes</string>
+    <string name="pl_basico_itens">• Home screen, screensaver\n• Alarm, easy screen\n• Player and radios\n• 1 IPTV list\n• 3 themes and your own photo</string>
     <string name="pl_pro_itens">• Everything in Basic\n• Many IPTV lists, recording\n• Full web panel\n• Claude, routines, Home Assistant\n• All themes, cloud backup</string>
     <string name="pl_ultra_itens">• Everything in Pro\n• Better weather (3 models)\n• Rich movie pages\n• Automatic subtitles\n• Up to 3 TVs</string>
     <string name="pl_qr">Scan with your phone to see prices and buy.</string>
@@ -111,6 +111,7 @@
     <string name="pl_assinar_preco">Subscribe · %1$s</string>
     <string name="pl_seu_plano">Your plan</string>
     <string name="pl_loja_indisponivel">Google Play could not open the purchase. Check the internet and try again.</string>
+    <string name="pl_promessa">What\'s free stays free: nothing in Basic will ever move to a paid plan.</string>
     <string name="atu_pela_play">Updates come from Google Play.</string>
     <string name="cfg_sec_tema">Theme and background</string>
     <string name="cfg_sec_leitura">Reading</string>

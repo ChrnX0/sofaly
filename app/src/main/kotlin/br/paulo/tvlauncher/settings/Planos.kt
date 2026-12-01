@@ -73,8 +73,15 @@ object Planos {
     fun listasIptv(plano: Plano) = if (plano == Plano.BASICO) 1 else Int.MAX_VALUE
     /** Quantas TVs da mesma casa a compra cobre. */
     fun tvsPorCompra(plano: Plano) = if (plano == Plano.ULTRA) 3 else 1
-    /** Temas liberados no Básico (os outros pedem o Pro). */
-    val TEMAS_BASICO = setOf(Tema.ESCURO.name, Tema.GALERIA.name, Tema.CEU.name)   // Céu: satélite e mapa sem custo
+    /**
+     * Temas liberados no Básico (os outros pedem o Pro). Meu fundo (foto, GIF ou vídeo da pessoa) entrou no Básico por
+     * decisão do Paulo (01/12/2026): nas avaliações dos concorrentes a queixa mais citada é "tudo é pago / o que era
+     * grátis virou pago", e o exemplo número um é justamente pôr a própria foto de fundo. Junto veio a promessa pública
+     * "o que é grátis continua grátis": nada sai do Básico (PlanosTest.promessaDoBasico guarda a lista). Plugin de
+     * fundo segue Pro (Recurso.PLUGINS).
+     */
+    val TEMAS_BASICO = setOf(Tema.ESCURO.name, Tema.GALERIA.name, Tema.CEU.name,   // Céu: satélite e mapa sem custo
+        Tema.MEU.name)   // Meu fundo: o arquivo é da pessoa, não custa nada para nós
 
     /** O plano deste aparelho. Sem venda ativa: Ultra. Com venda: virá da compra (ainda não existe). */
     fun atual(ctx: Context): Plano = if (!VENDA_ATIVA) Plano.ULTRA else CobrancaPlay.planoGuardado(ctx)

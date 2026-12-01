@@ -97,7 +97,7 @@
     <string name="pl_basico">Podstawowy</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
-    <string name="pl_basico_itens">• Ekran główny, wygaszacz\n• Budzik, łatwy ekran\n• Odtwarzacz i radio\n• 1 lista IPTV\n• 2 motywy</string>
+    <string name="pl_basico_itens">• Ekran główny, wygaszacz\n• Budzik, łatwy ekran\n• Odtwarzacz i radio\n• 1 lista IPTV\n• 3 motywy i własne zdjęcie</string>
     <string name="pl_pro_itens">• Wszystko z Podstawowego\n• Wiele list IPTV, nagrywanie\n• Pełny panel WWW\n• Claude, rutyny, Home Assistant\n• Wszystkie motywy, kopia w chmurze</string>
     <string name="pl_ultra_itens">• Wszystko z Pro\n• Lepsza pogoda (3 modele)\n• Bogate karty filmów\n• Automatyczne napisy\n• Do 3 telewizorów</string>
     <string name="pl_qr">Zeskanuj telefonem, aby zobaczyć ceny i kupić.</string>
@@ -105,6 +105,7 @@
     <string name="pl_assinar_preco">Subskrybuj · %1$s</string>
     <string name="pl_seu_plano">Twój plan</string>
     <string name="pl_loja_indisponivel">Google Play nie otworzył zakupu. Sprawdź internet i spróbuj ponownie.</string>
+    <string name="pl_promessa">Co darmowe, zostaje darmowe: nic z planu Podstawowego nigdy nie przejdzie do płatnego.</string>
     <string name="atu_pela_play">Aktualizacje przychodzą z Google Play.</string>
     <string name="cfg_sec_tema">Motyw i tło</string>
     <string name="cfg_sec_leitura">Czytanie</string>
