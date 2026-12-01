@@ -23,7 +23,6 @@ import br.paulo.tvlauncher.panel.ChecagensPainel
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.panel.PainelArquivos
 import br.paulo.tvlauncher.panel.PainelControle
-import br.paulo.tvlauncher.player.salvar
 import br.paulo.tvlauncher.privilege.Confirmacoes
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.txt

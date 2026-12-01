@@ -9,7 +9,6 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import br.paulo.tvlauncher.ConfirmarRoteadorActivity
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.panel.ChecagensPainel
 import br.paulo.tvlauncher.panel.estadoReconectar
 import br.paulo.tvlauncher.weather.AvisoRegras

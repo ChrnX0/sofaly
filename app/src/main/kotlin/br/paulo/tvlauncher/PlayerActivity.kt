@@ -29,7 +29,6 @@ import br.paulo.tvlauncher.alarm.Datas
 import br.paulo.tvlauncher.family.ControleParental
 import br.paulo.tvlauncher.family.Perfil
 import br.paulo.tvlauncher.family.RetrospectivaAno
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.home.tocandoAgora
 import br.paulo.tvlauncher.input.AvancoSegurado
 import br.paulo.tvlauncher.input.EfeitosSom
@@ -75,7 +74,6 @@ import br.paulo.tvlauncher.player.Xtream
 import br.paulo.tvlauncher.player.Zapeio
 import br.paulo.tvlauncher.player.alternarSom
 import br.paulo.tvlauncher.player.escolherImagem
-import br.paulo.tvlauncher.player.item
 import br.paulo.tvlauncher.settings.Fontes
 import br.paulo.tvlauncher.settings.lembrarRecente
 import br.paulo.tvlauncher.settings.mostrarBusca

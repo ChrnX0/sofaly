@@ -30,7 +30,6 @@ import br.paulo.tvlauncher.family.UsoLocal
 import br.paulo.tvlauncher.family.UsoTv
 import br.paulo.tvlauncher.home.SofalyWordmark
 import br.paulo.tvlauncher.home.WrapRow
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.settings.linhasAoLigar
 import br.paulo.tvlauncher.mcp.McpServidor
 import br.paulo.tvlauncher.mcp.TunelTailscale

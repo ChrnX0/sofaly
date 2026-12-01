@@ -20,7 +20,6 @@ import androidx.media3.extractor.TrackOutput
 import androidx.media3.extractor.text.SubtitleParser
 import br.paulo.tvlauncher.FfNativo
 import br.paulo.tvlauncher.LeitorNativo
-import br.paulo.tvlauncher.home.abrir
 import java.io.EOFException
 import java.io.IOException
 

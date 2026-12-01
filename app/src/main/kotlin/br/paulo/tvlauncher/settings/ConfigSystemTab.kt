@@ -34,10 +34,8 @@ import br.paulo.tvlauncher.backup.MudarDeTv
 import br.paulo.tvlauncher.family.UsoLocal
 import br.paulo.tvlauncher.family.UsoTv
 import br.paulo.tvlauncher.home.SplashOverlay
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.observer.LimpezaMedida
 import br.paulo.tvlauncher.observer.Recursos
-import br.paulo.tvlauncher.player.item
 import br.paulo.tvlauncher.privilege.Debloat
 import br.paulo.tvlauncher.privilege.DebloatCatalog
 import br.paulo.tvlauncher.privilege.FactoryBaseline

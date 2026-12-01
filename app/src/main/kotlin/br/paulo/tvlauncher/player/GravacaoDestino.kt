@@ -8,7 +8,6 @@ import android.os.storage.StorageManager
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.resources.R
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.network.Rede
 import br.paulo.tvlauncher.panel.PainelArquivos
 import br.paulo.tvlauncher.panel.PastaGravavel
