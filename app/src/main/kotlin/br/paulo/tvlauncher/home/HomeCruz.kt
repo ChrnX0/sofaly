@@ -606,7 +606,7 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         if (p.subirTopo) { aoSubirTopo?.invoke(repeticao); return false }
         val mudouLinha = p.naApps != naApps
         naApps = p.naApps
-        if (p.tecla != null) aplicar(p.tecla)
+        p.tecla?.let { aplicar(it) }
         if (mudouLinha) {
             if (repeticao == 0) aoSom?.invoke(SonsCruz.Som.ANDAR, categoriaAtual()?.cat)
             rigidez = MOLA_W; amortecer = MOLA_AMORTECE; semOnda = false

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.GitHubFiles
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
@@ -8,8 +9,6 @@ import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.PainelApps
 import br.paulo.tvlauncher.screensaver.PluginCatalog
 import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
 import java.security.MessageDigest
 import java.util.concurrent.atomic.AtomicBoolean
 import org.json.JSONArray
@@ -175,7 +174,7 @@ object LojaCurada {
         var criado: File? = null
         try {
             val tmp = File.createTempFile("loja", ".apk", ctx.cacheDir).also { criado = it }
-            val rel = JSONObject(baixarTexto("https://api.github.com/repos/${item.repo}/releases/latest"))
+            val rel = JSONObject(GitHubFiles.text("https://api.github.com/repos/${item.repo}/releases/latest", readMs = 60_000))
             val assets = rel.optJSONArray("assets") ?: JSONArray()
             val nomes = (0 until assets.length()).map { assets.getJSONObject(it).optString("name") }
             val nome = escolherApk(nomes, Build.SUPPORTED_ABIS.toList()) ?: return "erro: o Release ${rel.optString("tag_name")} não tem APK para esta TV"
@@ -183,7 +182,7 @@ object LojaCurada {
             val url = asset.optString("browser_download_url")
             if (!url.startsWith("https://github.com/${item.repo}/releases/download/")) return "erro: endereço do APK fora do projeto"
             if (asset.optLong("size") > LIMITE) return "erro: APK maior que 300 MB"
-            baixar(url, tmp)
+            GitHubFiles.download(url, tmp, readMs = 60_000, maxBytes = LIMITE)
             @Suppress("DEPRECATION")
             val info = ctx.packageManager.getPackageArchiveInfo(tmp.path, PackageManager.GET_SIGNING_CERTIFICATES)
                 ?: return "erro: o arquivo baixado não é um APK válido"
@@ -200,36 +199,5 @@ object LojaCurada {
         } finally {
             criado?.delete(); ocupada.set(false)
         }
-    }
-
-    private fun conexao(url: String) = (URL(url).openConnection() as HttpURLConnection).apply {
-        connectTimeout = 15_000; readTimeout = 60_000
-        setRequestProperty("User-Agent", Http.USER_AGENT); setRequestProperty("Accept", "application/vnd.github+json")
-    }
-
-    private fun baixarTexto(url: String): String {
-        val c = conexao(url)
-        try {
-            if (c.responseCode != 200) throw java.io.IOException("HTTP ${c.responseCode}")
-            return c.inputStream.bufferedReader().use { it.readText() }
-        } finally { c.disconnect() }
-    }
-
-    /** Baixa com teto de [LIMITE]: um servidor que mande mais que isso é cortado. */
-    private fun baixar(url: String, destino: File) {
-        val c = conexao(url)
-        try {
-            if (c.responseCode != 200) throw java.io.IOException("HTTP ${c.responseCode}")
-            c.inputStream.use { e ->
-                destino.outputStream().use { s ->
-                    val b = ByteArray(64 * 1024); var total = 0L
-                    while (true) {
-                        val n = e.read(b); if (n < 0) break
-                        total += n; if (total > LIMITE) throw java.io.IOException("maior que o limite")
-                        s.write(b, 0, n)
-                    }
-                }
-            }
-        } finally { c.disconnect() }
     }
 }
