@@ -1,6 +1,5 @@
 package br.paulo.tvlauncher
 
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.panel.ChecagensPainel
 import br.paulo.tvlauncher.panel.ErroHttp
 import br.paulo.tvlauncher.panel.PainelHttp

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pausa de 5 minutos do AdGuard DNS (Diagnóstico, AdGuardTv.pausar, 01/12/2026) -->
+    <string name="adg_pausar">Blokkolás szüneteltetése 5 percre</string>
+    <string name="adg_pausar_det">Ha egy alkalmazás vagy oldal nem nyílik meg. A blokkolás magától visszaáll.</string>
+    <string name="adg_pausado">Blokkolás szüneteltetve eddig: %1$s</string>
+    <string name="adg_retomar">Blokkolás újra most</string>
+    <string name="adg_pin">Szülői PIN a blokkolás szüneteltetéséhez</string>
+    <string name="adg_falhou">Nem sikerült módosítani a tévé DNS-ét</string>
+</resources>

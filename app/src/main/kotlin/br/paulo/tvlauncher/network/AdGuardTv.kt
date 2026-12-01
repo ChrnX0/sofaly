@@ -1,6 +1,10 @@
 package br.paulo.tvlauncher.network
 
+import android.app.AlarmManager
+import android.app.PendingIntent
 import android.content.Context
+import android.content.Intent
+import android.os.SystemClock
 import android.util.Log
 import br.paulo.tvlauncher.alarm.HoraDormirTv
 
@@ -27,11 +31,13 @@ object AdGuardTv {
      * Cria (ou reencontra) o servidor e o aparelho da TV na conta e liga o DNS privado nele. Devolve false se o DNS
      * novo não resolveu nomes e a TV voltou ao DNS de antes (a ligação na conta fica feita).
      */
+    @Synchronized
     fun ligar(ctx: Context): Boolean {
         val l = AdGuardDns.ligar(api(ctx), nomeTv(ctx), AdGuardStore.servidorId(ctx), AdGuardStore.aparelhoId(ctx))
         AdGuardStore.guardarLigacao(ctx, l)
         val antes = Dns.atual(ctx)
         AdGuardStore.guardarDnsAnterior(ctx, antes)
+        esquecerPausa(ctx)   // ligar de novo no meio de uma pausa: o bloqueio volta agora, o alarme fica sem função
         val novo = Dns.Estado(Dns.Modo.HOST, l.hostDot)
         if (!Dns.aplicar(ctx, Dns.Modo.HOST, l.hostDot)) throw AdGuardDns.Falha(AdGuardDns.Erro.OUTRO)
         Dns.salvar(ctx, Dns.Servidor(ctx.getString(br.paulo.tvlauncher.resources.R.string.dns_adguard_pessoal), l.hostDot))
@@ -42,10 +48,12 @@ object AdGuardTv {
     }
 
     /** Desliga na TV: volta o DNS de antes e apaga a chave. A conta AdGuard não é alterada. */
+    @Synchronized
     fun desligar(ctx: Context) {
         val host = AdGuardStore.hostDot(ctx)
         val antes = AdGuardStore.dnsAnterior(ctx) ?: Dns.Estado(Dns.Modo.AUTOMATICO, null)
         if (host != null && Dns.atual(ctx).let { it.modo == Dns.Modo.HOST && it.host.equals(host, true) }) Dns.aplicar(ctx, antes.modo, antes.host)
+        esquecerPausa(ctx)   // pausado, o DNS já está no de antes; só o alarme precisa sair
         AdGuardStore.esquecer(ctx)
         cacheResumo = null
     }
@@ -91,4 +99,138 @@ object AdGuardTv {
     }
 
     fun servicos(ctx: Context): List<AdGuardDns.Servico> = api(ctx).servicos()
+
+    // ---------------------------------------------------------------- pausa de 5 minutos (AdGuardPause, 01/12/2026)
+    // ligar, desligar, pausar, retomar e conferirPausa são @Synchronized: o alarme, o painel e a tela de Diagnóstico
+    // rodam em threads diferentes, e um "Esquecer" no meio de um retomar deixaria a TV no AdGuard sem chave guardada.
+
+    /** Sem rede, quanto esperar para tentar devolver o bloqueio de novo. */
+    private const val TENTAR_DE_NOVO_MS = 60_000L
+
+    /** O DNS da TV está no servidor do AdGuard agora? Só então há o que pausar. */
+    fun dnsAtivo(ctx: Context): Boolean {
+        val host = AdGuardStore.hostDot(ctx) ?: return false
+        return Dns.atual(ctx).let { it.modo == Dns.Modo.HOST && it.host.equals(host, ignoreCase = true) }
+    }
+
+    /**
+     * Para onde a TV vai durante a pausa: o DNS de antes de ligar. Se esse "antes" for o próprio AdGuard (ligou duas
+     * vezes), vai para o automático, para a pausa liberar de verdade.
+     */
+    private fun dnsDaPausa(ctx: Context): Dns.Estado {
+        val host = AdGuardStore.hostDot(ctx)
+        val a = AdGuardStore.dnsAnterior(ctx)
+        return if (a == null || (a.modo == Dns.Modo.HOST && a.host.equals(host, ignoreCase = true))) Dns.Estado(Dns.Modo.AUTOMATICO, null) else a
+    }
+
+    /**
+     * O DNS de agora ainda é o que a pausa pôs? Também vale o automático quando foi a rede de segurança
+     * ([Dns.voltarAoAutomaticoSeQuebrado]) que trocou o servidor fixo da pausa por ele: isso não é escolha da pessoa.
+     */
+    private fun aindaDaPausa(ctx: Context, atual: Dns.Estado, pausa: Dns.Estado): Boolean =
+        DnsSeguro.igual(atual, pausa) || (pausa.modo == Dns.Modo.HOST && atual.modo == Dns.Modo.AUTOMATICO &&
+            Dns.servidorQueCaiu(ctx).equals(pausa.host, ignoreCase = true))
+
+    /** Sem rede ativa (logo depois do boot, Wi-Fi caído): o teste de resolução falharia na hora, sem dizer nada do DNS. */
+    private fun semRede(ctx: Context): Boolean =
+        ctx.getSystemService(android.net.ConnectivityManager::class.java)?.activeNetwork == null
+
+    /** O alarme que devolve o bloqueio. Explícito, para o receiver não exportado. */
+    private fun pendente(ctx: Context): PendingIntent = PendingIntent.getBroadcast(ctx, 7303,
+        Intent(ctx, br.paulo.tvlauncher.AdGuardPauseReceiver::class.java).setAction(br.paulo.tvlauncher.AdGuardPauseReceiver.ACAO),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+
+    /**
+     * Agenda o alarme para daqui a [emMs]. Relógio desde o boot (ELAPSED_REALTIME), não a hora do dia: se o NTP
+     * acertar a hora para trás no meio da pausa, ela continua durando 5 minutos. Devolve false se não agendou.
+     */
+    private fun agendar(ctx: Context, emMs: Long): Boolean {
+        val am = ctx.getSystemService(AlarmManager::class.java) ?: return false
+        val quando = SystemClock.elapsedRealtime() + emMs
+        return try {
+            if (android.os.Build.VERSION.SDK_INT >= 31 && !am.canScheduleExactAlarms())
+                am.setAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP, quando, pendente(ctx))
+            else am.setExactAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP, quando, pendente(ctx))
+            true
+        } catch (e: Exception) { Log.w(TAG, "pausa: alarme não agendado ($e); volta quando o launcher reabrir ou no painel"); false }
+    }
+
+    /**
+     * Pausa o bloqueio por [AdGuardPause.PAUSA_MS]: a TV volta ao DNS de antes e um alarme devolve o AdGuard. Porquê:
+     * um app ou site que não abre por causa do DNS ganha uma saída de um OK. Só pausa se a conta está ligada E o DNS da
+     * TV está no AdGuard agora. Devolve até quando, ou null se não pausou. FORA da thread da tela.
+     */
+    @Synchronized
+    fun pausar(ctx: Context): Long? {
+        if (!AdGuardStore.ligada(ctx) || !dnsAtivo(ctx)) return null
+        val antes = dnsDaPausa(ctx)
+        if (!Dns.aplicar(ctx, antes.modo, antes.host)) { Log.w(TAG, "pausa: não consegui trocar o DNS"); return null }
+        val ate = AdGuardPause.ate(System.currentTimeMillis())
+        AdGuardStore.guardarPausa(ctx, ate, antes)
+        agendar(ctx, ate - System.currentTimeMillis())
+        // O "antes" é gravado uma vez só, ao ligar: pode ser um servidor fixo de semanas atrás que já não responde. Se
+        // não resolver, a pausa usa o automático, e é ele que o retomar espera encontrar.
+        if (antes.modo == Dns.Modo.HOST && !semRede(ctx) &&
+            DnsSeguro.conferirDepoisDeTrocar(ctx, Dns.Estado(Dns.Modo.AUTOMATICO, null), antes))
+            AdGuardStore.guardarPausa(ctx, ate, Dns.Estado(Dns.Modo.AUTOMATICO, null))
+        Log.i(TAG, "bloqueio pausado por ${AdGuardPause.PAUSA_MS / 60_000} min")
+        return ate
+    }
+
+    /**
+     * Devolve o bloqueio (alarme, abertura do launcher, painel ou o OK na TV). Só regrava o AdGuard se a conta continua
+     * ligada e o DNS ainda é o que a pausa pôs (se a pessoa trocou o DNS à mão nesse meio-tempo, a escolha dela fica).
+     * Depois confere com [DnsSeguro], como o [ligar]: se o AdGuard não resolver, a TV volta ao DNS da pausa. Sem rede,
+     * ou se nem o DNS da pausa resolve (o problema é a rede, não o AdGuard), a pausa fica guardada e o alarme tenta de
+     * novo em 1 minuto: o bloqueio não pode sumir de vez por causa de um Wi-Fi que ainda não subiu. Nunca deixa a TV
+     * sem DNS. Devolve true se o AdGuard voltou. FORA da thread da tela.
+     */
+    @Synchronized
+    fun retomar(ctx: Context): Boolean {
+        if (AdGuardStore.pausaAte(ctx) == null) return false
+        val host = AdGuardStore.hostDot(ctx)
+        if (!AdGuardStore.ligada(ctx) || host == null) { esquecerPausa(ctx); return false }
+        val pausa = AdGuardStore.dnsPostoNaPausa(ctx) ?: dnsDaPausa(ctx)
+        val atual = Dns.atual(ctx)
+        if (!aindaDaPausa(ctx, atual, pausa)) {
+            esquecerPausa(ctx); Log.i(TAG, "retomar: o DNS mudou durante a pausa; deixo como está"); return false
+        }
+        if (semRede(ctx)) { Log.i(TAG, "retomar: sem rede; tento de novo em 1 min"); agendar(ctx, TENTAR_DE_NOVO_MS); return false }
+        return try {
+            if (!Dns.aplicar(ctx, Dns.Modo.HOST, host)) { esquecerPausa(ctx); Log.w(TAG, "retomar: não consegui gravar o DNS"); return false }
+            val voltou = DnsSeguro.conferirDepoisDeTrocar(ctx, atual, Dns.Estado(Dns.Modo.HOST, host))
+            if (voltou && Dns.testarResolucao(ctx) == null) {
+                Log.i(TAG, "retomar: nem o DNS de antes resolve (rede fora?); tento de novo em 1 min")
+                agendar(ctx, TENTAR_DE_NOVO_MS)
+                return false
+            }
+            esquecerPausa(ctx)
+            Log.i(TAG, "bloqueio de volta${if (voltou) ", mas o AdGuard não resolveu: voltei ao DNS de antes" else ""}")
+            !voltou
+        } catch (e: Exception) {
+            Log.w(TAG, "retomar falhou (${e.javaClass.simpleName}); deixo o DNS de antes")
+            runCatching { Dns.aplicar(ctx, atual.modo, atual.host) }
+            esquecerPausa(ctx)
+            false
+        }
+    }
+
+    /**
+     * A cada processo novo do launcher (LauncherApp: boot, atualização ou parada forçada, que apagam os alarmes):
+     * pausa vencida volta já; pausa que ainda vale ganha o alarme de novo. FORA da thread da tela.
+     */
+    @Synchronized
+    fun conferirPausa(ctx: Context) {
+        when (val e = AdGuardPause.estado(System.currentTimeMillis(), AdGuardStore.pausaAte(ctx))) {
+            AdGuardPause.Estado.Ativa -> Unit
+            AdGuardPause.Estado.Venceu -> retomar(ctx)
+            is AdGuardPause.Estado.Pausada -> if (!agendar(ctx, e.faltaMs)) retomar(ctx)
+        }
+    }
+
+    /** Apaga a pausa e o alarme, sem mexer no DNS (quem chama cuida dele). */
+    private fun esquecerPausa(ctx: Context) {
+        AdGuardStore.guardarPausa(ctx, null)
+        runCatching { ctx.getSystemService(AlarmManager::class.java)?.cancel(pendente(ctx)) }
+    }
 }

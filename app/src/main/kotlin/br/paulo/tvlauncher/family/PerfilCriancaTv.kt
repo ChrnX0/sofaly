@@ -6,7 +6,6 @@ import android.content.Context
 import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.panel.PainelArmazem
-import br.paulo.tvlauncher.panel.restaurar
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.ExtrasTv

@@ -34,7 +34,6 @@ import br.paulo.tvlauncher.observer.ObserverTv
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.panel.PainelControle
 import br.paulo.tvlauncher.panel.PainelPermissoes
-import br.paulo.tvlauncher.panel.precisaPin
 import br.paulo.tvlauncher.player.OnDemandTv
 import br.paulo.tvlauncher.privilege.PrivilegioDO
 

@@ -12,7 +12,7 @@ import android.content.Context
 enum class FocusStyle {
     /** Traço laranja curto, vertical, de pontas redondas, à esquerda do item; sem caixa. Vertical para não parecer progresso. */
     LINE,
-    /** Véu de vidro claro (branco a 10%) com fio branco fino. */
+    /** Vidro fosco claro (branco a 16%) com fio creme; o foco dos temas de vidro desde 01/12/2026. */
     VEIL,
     /** O quadro branco cheio de antes (texto escurece), para quem enxerga menos. */
     BOX,
@@ -36,8 +36,8 @@ enum class FocusStyle {
          * A última escolha lida, para as cores "no foco" do Estilo (TEXTO_NO_FOCO...), que não recebem Context.
          * Porquê: na Sala (22/11) o painel rápido pintava o título focado de escuro sobre o Fio (fundo escuro) e ele sumia.
          */
-        // BOX = o foco do tema de fábrica (Vidro colorido, 28/11/2026). Não ler SystemLook aqui: os dois enums se citam e o início em ciclo dá NPE.
-        @Volatile var atual: FocusStyle = BOX
+        // VEIL = o foco do tema de fábrica (Vidro colorido; era BOX até 01/12/2026). Não ler SystemLook aqui: os dois enums se citam e o início em ciclo dá NPE.
+        @Volatile var atual: FocusStyle = VEIL
 
         fun ler(ctx: Context): FocusStyle = deNumero(Extras.numero(ctx, KEY, -1), SystemLook.ler(ctx)).also { atual = it }
 

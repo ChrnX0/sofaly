@@ -4,7 +4,6 @@ import br.paulo.tvlauncher.observer.ObserverCore
 import br.paulo.tvlauncher.observer.ObserverCore.Signal
 import br.paulo.tvlauncher.observer.ObserverMorning
 import br.paulo.tvlauncher.observer.ObserverMorning.Change
-import br.paulo.tvlauncher.player.item
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals

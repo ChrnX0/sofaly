@@ -2325,6 +2325,12 @@ traduzirPainelCom({T:{
 "chave inválida (cole a chave inteira criada no AdGuard DNS)":"無効なキーです（AdGuard DNS で作成したキーを丸ごと貼り付けてください）",
 "salve a chave antes":"先にキーを保存してください",
 "a TV ainda não está ligada ao AdGuard":"テレビはまだ AdGuard につながっていません",
+"Pausar o bloqueio por 5 min":"ブロックを5分間一時停止",
+"Voltar a bloquear agora":"今すぐブロックを再開",
+"Para quando um app ou site não abre. O bloqueio volta sozinho em 5 minutos.":"アプリやサイトが開かないときに。ブロックは5分後に自動で戻ります。",
+"Pausar":"一時停止",
+"a TV não está usando o DNS do AdGuard agora":"テレビは今 AdGuard DNS を使っていません",
+"não consegui trocar o DNS da TV":"テレビの DNS を変更できませんでした",
 },P:[
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","有効期限 $1。フィンガープリント（別のデバイスのパネルに表示されるものと照合してください）:"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","期限切れまであと $1 日です。パネルで新しく作成し（リモートアクセス、「アプリとしてインストール(https)」カード）、もう一度インストールしてください。"],
@@ -2538,4 +2544,5 @@ traduzirPainelCom({T:{
 ["^\\(guardada: (.+)\\)$","（保存済み：$1）"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","直近 24 時間：$1 件のクエリ、$2 件をブロック（$3%）。"],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1：$2（$3 件ブロック）"],
+["^Bloqueio pausado até (.+)\\.$","$1 までブロックを一時停止中。"],
 ]});

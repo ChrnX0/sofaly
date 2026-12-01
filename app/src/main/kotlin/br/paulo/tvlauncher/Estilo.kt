@@ -93,7 +93,10 @@ object Estilo {
     /** O ÚNICO acento: "ligado", valor escolhido, progresso. Foco NÃO usa acento: foco é branco. */
     val ACENTO: Int get() = if (altoContraste) acentoAlto else acentoBase
     /** Acento legível sobre o foco branco. */
-    val ACENTO_NO_FOCO: Int get() = if (!focoBranco) ACENTO else if (altoContraste && acentoBase == DesignTokens.ORANGE) 0xFF8A2900.toInt() else acentoNoFocoBase
+    // No vidro fosco (Véu) o laranja sobre o vidro claro dava 3,8:1 (AuditoriaTelasTest, Placar "✓ on target", 01/12/2026):
+    // o texto em destaque fica creme como o resto, e o ✓ continua dizendo que está escolhido.
+    val ACENTO_NO_FOCO: Int get() = if (br.paulo.tvlauncher.settings.FocusStyle.atual == br.paulo.tvlauncher.settings.FocusStyle.VEIL) TEXTO
+        else if (!focoBranco) ACENTO else if (altoContraste && acentoBase == DesignTokens.ORANGE) 0xFF8A2900.toInt() else acentoNoFocoBase
     /** A cor de destaque escolhida no Ajuste fino (CardStyle.aplicar); laranja da marca de fábrica. */
     @Volatile var acentoBase = DesignTokens.ORANGE
     @Volatile var acentoAlto = DesignTokens.ORANGE_HIGH
@@ -193,9 +196,14 @@ object Estilo {
     const val ESCALA_CARD = 1.05f   // era 1,08 (régua 22/11/2026: nada "pula" na tela)
     const val ESCALA_LINHA = 1f      // era 1,02: linha de lista não cresce; o foco basta
 
-    /** Véu do foco [FocusStyle.VEIL]: branco a 10% com fio branco a 38%. */
-    const val VEU_TINTA = 0x1AFFFFFF
-    const val VEU_BORDA = 0x61FFFFFF
+    /**
+     * Vidro fosco do foco [FocusStyle.VEIL]: branco a 16% com fio creme de 2 dp a 70%. O texto continua claro.
+     * Porquê (Paulo, 01/12/2026: "pq não vidro fosco no clima? agride menos os olhos durante a noite"): a placa branca
+     * cheia do Quadro ofuscava no escuro. Era branco a 10% com fio branco a 38% e 1 dp, fraco demais para ler a 3 m.
+     */
+    const val VEU_TINTA = 0x29FFFFFF
+    const val VEU_BORDA = 0xB3FFF3E6.toInt()
+    const val VEU_BORDA_DP = 2
     /** Anel do foco [FocusStyle.RING]: 3 dp de anel e um véu laranja a 12%. */
     const val ANEL_DP = 3
     const val ANEL_TINTA = 0x1FFF6A2B
@@ -248,7 +256,7 @@ object Estilo {
      */
     fun fundoFocado(ctx: Context, raioDp: Int, base: Drawable? = null): Drawable = when (focoAtual(ctx)) {
         br.paulo.tvlauncher.settings.FocusStyle.BOX -> fundo(ctx, FOCO, raioDp)
-        br.paulo.tvlauncher.settings.FocusStyle.VEIL -> fundo(ctx, VEU_TINTA, raioDp, VEU_BORDA)
+        br.paulo.tvlauncher.settings.FocusStyle.VEIL -> fundo(ctx, VEU_TINTA, raioDp, VEU_BORDA, VEU_BORDA_DP)
         br.paulo.tvlauncher.settings.FocusStyle.LINE ->
             if (base == null) traco(ctx) else android.graphics.drawable.LayerDrawable(arrayOf(base, traco(ctx)))
         // Anel laranja de 3 dp, como o da barra da HOME, sobre um véu laranja bem leve (o texto continua claro).
@@ -388,7 +396,9 @@ object Estilo {
             val jeito = focoAtual(ctx)
             view.foreground = if (!foco) null else when (jeito) {
                 br.paulo.tvlauncher.settings.FocusStyle.BOX -> fundo(ctx, 0, RAIO + 3, FOCO, 3)
-                br.paulo.tvlauncher.settings.FocusStyle.VEIL -> fundo(ctx, VEU_TINTA, RAIO + 1, VEU_BORDA)
+                // Cartão com o vidro fosco: só o fio creme por cima (o vidro claro sobre o cartão deixava o laranja do
+                // texto com 3,8:1, Placar, 01/12/2026); o cartão cresce como nos outros jeitos.
+                br.paulo.tvlauncher.settings.FocusStyle.VEIL -> fundo(ctx, 0, RAIO + 1, VEU_BORDA, VEU_BORDA_DP)
                 br.paulo.tvlauncher.settings.FocusStyle.LINE -> traco(ctx)
                 br.paulo.tvlauncher.settings.FocusStyle.RING -> fundo(ctx, 0, RAIO + ANEL_DP, TEXTO, ANEL_DP)
             }

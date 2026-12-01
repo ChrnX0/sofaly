@@ -10,7 +10,6 @@ import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.panel.PinSeguro
-import br.paulo.tvlauncher.panel.conferirPin
 
 /**
  * Pede o PIN do painel numa tela qualquer e roda [aoAcertar] se acertar (15/11/2026, pedidos de poder emprestado:

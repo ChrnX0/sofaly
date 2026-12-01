@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pausa de 5 minutos do AdGuard DNS (Diagnóstico, AdGuardTv.pausar, 01/12/2026) -->
+    <string name="adg_pausar">Приостановить блокировку на 5 минут</string>
+    <string name="adg_pausar_det">Когда приложение или сайт не открывается. Блокировка вернётся сама.</string>
+    <string name="adg_pausado">Блокировка приостановлена до %1$s</string>
+    <string name="adg_retomar">Снова блокировать сейчас</string>
+    <string name="adg_pin">Родительский PIN для паузы блокировки</string>
+    <string name="adg_falhou">Не удалось изменить DNS телевизора</string>
+</resources>

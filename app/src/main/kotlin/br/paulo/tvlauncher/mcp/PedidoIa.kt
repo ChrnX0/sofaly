@@ -36,7 +36,6 @@ import br.paulo.tvlauncher.network.VolumeLg
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.player.CanalTv
 import br.paulo.tvlauncher.player.VodTv
-import br.paulo.tvlauncher.player.avisar
 import br.paulo.tvlauncher.privilege.Confirmacoes
 import br.paulo.tvlauncher.settings.FiltroNoturno
 import br.paulo.tvlauncher.settings.Planos

@@ -21,8 +21,6 @@ import br.paulo.tvlauncher.home.CrossRhythm
 import br.paulo.tvlauncher.home.HomeCruz
 import br.paulo.tvlauncher.home.MolaViews
 import br.paulo.tvlauncher.home.SonsCruz
-import br.paulo.tvlauncher.home.prateleira
-import br.paulo.tvlauncher.home.tocandoAgora
 import br.paulo.tvlauncher.player.PlayerLogos
 
 /**

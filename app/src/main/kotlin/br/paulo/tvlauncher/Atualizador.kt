@@ -10,7 +10,6 @@ import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.os.PowerManager
 import android.util.Log
-import br.paulo.tvlauncher.panel.confirmar
 import br.paulo.tvlauncher.parts.Parts
 import br.paulo.tvlauncher.parts.PartsInstall
 import br.paulo.tvlauncher.parts.PartsPlan

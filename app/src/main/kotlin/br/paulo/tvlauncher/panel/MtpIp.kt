@@ -1,6 +1,5 @@
 package br.paulo.tvlauncher.panel
 
-import br.paulo.tvlauncher.player.avisar
 import java.io.ByteArrayOutputStream
 import java.io.EOFException
 import java.io.File

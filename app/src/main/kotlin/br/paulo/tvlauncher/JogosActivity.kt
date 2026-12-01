@@ -34,7 +34,6 @@ import br.paulo.tvlauncher.network.AcordarPc
 import br.paulo.tvlauncher.network.Rede
 import br.paulo.tvlauncher.panel.QrCodigo
 import br.paulo.tvlauncher.player.OnDemandTv
-import br.paulo.tvlauncher.player.avisar
 import br.paulo.tvlauncher.settings.Fontes
 
 /**

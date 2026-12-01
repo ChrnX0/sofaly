@@ -18,11 +18,14 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import br.paulo.tvlauncher.family.PinTv
+import br.paulo.tvlauncher.network.AdGuardStore
+import br.paulo.tvlauncher.network.AdGuardTv
 import br.paulo.tvlauncher.network.DiagnosticoInternet
 import br.paulo.tvlauncher.observer.Diagnostico
 import br.paulo.tvlauncher.observer.RegistroErros
 import br.paulo.tvlauncher.observer.VitaisTv
-import br.paulo.tvlauncher.player.item
+import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.settings.CorSegura
 import br.paulo.tvlauncher.settings.Fontes
 import java.util.concurrent.Executors
@@ -160,6 +163,10 @@ class DiagnosticoActivity : Activity() {
                 if (r == null) Diagnostico.Item("AdGuard DNS", "—", 1)
                 else Diagnostico.Item("AdGuard DNS", getString(R.string.diag_adguard, r.consultas, r.bloqueadas, r.porcentoBloqueado), 0)
             }
+            // Pausa de 5 min (01/12/2026): saída rápida quando um app ou site não abre por causa do DNS.
+            val pausa = info(getString(R.string.adg_pausar), getString(R.string.diag_verificando)).also { adicionar(it) }
+            virarAcao(pausa) { alternarPausa(pausa, g) }
+            mostrarPausa(pausa, g)
         }
 
         secao(getString(R.string.diag_apps))
@@ -190,6 +197,62 @@ class DiagnosticoActivity : Activity() {
                 for ((pacote, nome) in apps) if (pacote !in ocorr)
                     adicionar(linha(nome, getString(R.string.diag_nada), 0) { mostrarDetalhe(nome, pacote, emptyList()) })
                 mostrarErrosDoLauncher()
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------- pausa do AdGuard DNS
+
+    /**
+     * Mostra na linha o estado da pausa: "pausado até 14:32" (OK volta a bloquear) ou "pausar 5 minutos". Sem o DNS do
+     * AdGuard ativo e sem pausa, a linha sai (não há o que pausar). Lê o DNS fora da thread da tela.
+     */
+    private fun mostrarPausa(linha: TextView, g: Int) {
+        val app = applicationContext
+        Fundo.rodar("diag-adguard-pausa") {
+            val ate = AdGuardStore.pausaAte(app)   // vencida e o alarme não tocou: mostra igual, o OK devolve o bloqueio
+            val ativo = AdGuardTv.dnsAtivo(app)
+            ui.post {
+                if (isDestroyed || g != geracao) return@post
+                when {
+                    ate != null -> linha.montarLinha(getString(R.string.adg_pausado,
+                        DateUtils.formatDateTime(this, ate, DateUtils.FORMAT_SHOW_TIME)), getString(R.string.adg_retomar), 1, linha.hasFocus())
+                    ativo -> linha.montarLinha(getString(R.string.adg_pausar), getString(R.string.adg_pausar_det), -1, linha.hasFocus())
+                    else -> lista.removeView(linha)
+                }
+            }
+        }
+    }
+
+    /**
+     * OK na linha da pausa: pausado volta a bloquear; senão pausa por 5 minutos. Com o controle dos pais ligado, pausar
+     * também tira o filtro das crianças, então pede o PIN dos pais (o do painel; o das crianças não vale aqui).
+     */
+    private fun alternarPausa(linha: TextView, g: Int) {
+        val app = applicationContext
+        val titulo = (linha.tag as? Conteudo)?.titulo ?: getString(R.string.adg_pausar)
+        linha.montarLinha(titulo, getString(R.string.diag_verificando), -1, linha.hasFocus())
+        fun depois(ok: Boolean) = ui.post {
+            if (isDestroyed) return@post
+            if (!ok) TvNotice.quick(this, "AdGuard DNS", getString(R.string.adg_falhou), 4)
+            mostrarPausa(linha, g)
+        }
+        val pausar = { Fundo.rodar("diag-adguard-pausa") { depois(try { AdGuardTv.pausar(app) != null } catch (e: Exception) { false }) } }
+        Fundo.rodar("diag-adguard-pausa") {
+            if (AdGuardStore.pausaAte(app) != null) {
+                // retomar pode voltar ao DNS de antes se o AdGuard não resolver (DnsSeguro): não é falha da pausa.
+                try { AdGuardTv.retomar(app) } catch (e: Exception) {}
+                depois(true)
+                return@rodar
+            }
+            val pin = AdGuardStore.familiaLigada(app) && PainelArmazem.temPin(app)
+            ui.post {
+                if (isDestroyed || g != geracao) return@post
+                if (!pin) { pausar(); return@post }
+                PinTv.pedir(this, getString(R.string.adg_pin)) { certo ->
+                    if (certo) pausar()
+                    else { TvNotice.quick(this, getString(R.string.adg_pin), getString(R.string.trava_home_errado), 4); mostrarPausa(linha, g) }
+                }
             }
         }
     }

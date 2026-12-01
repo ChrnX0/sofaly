@@ -2325,6 +2325,12 @@ traduzirPainelCom({T:{
 "chave inválida (cole a chave inteira criada no AdGuard DNS)":"virheellinen avain (liitä koko AdGuard DNS:ssä luotu avain)",
 "salve a chave antes":"tallenna avain ensin",
 "a TV ainda não está ligada ao AdGuard":"televisio ei ole vielä yhdistetty AdGuardiin",
+"Pausar o bloqueio por 5 min":"Keskeytä esto 5 minuutiksi",
+"Voltar a bloquear agora":"Estä taas nyt",
+"Para quando um app ou site não abre. O bloqueio volta sozinho em 5 minutos.":"Kun sovellus tai sivusto ei aukea. Esto palaa itsestään 5 minuutin päästä.",
+"Pausar":"Keskeytä",
+"a TV não está usando o DNS do AdGuard agora":"TV ei käytä nyt AdGuard-DNS:ää",
+"não consegui trocar o DNS da TV":"TV:n DNS:ää ei voitu vaihtaa",
 },P:[
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","Voimassa $1 asti. Sormenjälki (vertaa toisen laitteen paneelissa näkyvään):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","$1 päivää vanhenemiseen. Tee uusi paneelissa (Etäkäyttö, kortti \"Asenna sovelluksena (https)\") ja asenna se uudelleen."],
@@ -2538,4 +2544,5 @@ traduzirPainelCom({T:{
 ["^\\(guardada: (.+)\\)$","(tallennettu: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","Viimeiset 24 h: $1 kyselyä, $2 estetty ($3 %)."],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 estetty)"],
+["^Bloqueio pausado até (.+)\\.$","Esto keskeytetty klo $1 asti."],
 ]});

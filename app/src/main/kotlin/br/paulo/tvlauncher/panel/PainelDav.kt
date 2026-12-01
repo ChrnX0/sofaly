@@ -2,7 +2,6 @@ package br.paulo.tvlauncher.panel
 
 import android.content.Context
 import android.util.Log
-import br.paulo.tvlauncher.player.avisar
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream

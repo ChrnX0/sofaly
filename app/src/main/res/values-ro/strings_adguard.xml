@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pausa de 5 minutos do AdGuard DNS (Diagnóstico, AdGuardTv.pausar, 01/12/2026) -->
+    <string name="adg_pausar">Pune blocarea pe pauză 5 minute</string>
+    <string name="adg_pausar_det">Pentru când o aplicație sau un site nu se deschide. Blocarea revine singură.</string>
+    <string name="adg_pausado">Blocare pe pauză până la %1$s</string>
+    <string name="adg_retomar">Blochează din nou acum</string>
+    <string name="adg_pin">PIN-ul părinților pentru a pune blocarea pe pauză</string>
+    <string name="adg_falhou">Nu am putut schimba DNS-ul televizorului</string>
+</resources>

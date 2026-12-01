@@ -2325,6 +2325,12 @@ traduzirPainelCom({T:{
 "chave inválida (cole a chave inteira criada no AdGuard DNS)":"geçersiz anahtar (AdGuard DNS'te oluşturulan anahtarın tamamını yapıştırın)",
 "salve a chave antes":"önce anahtarı kaydedin",
 "a TV ainda não está ligada ao AdGuard":"TV henüz AdGuard'a bağlı değil",
+"Pausar o bloqueio por 5 min":"Engellemeyi 5 dk duraklat",
+"Voltar a bloquear agora":"Şimdi yeniden engelle",
+"Para quando um app ou site não abre. O bloqueio volta sozinho em 5 minutos.":"Bir uygulama veya site açılmadığında. Engelleme 5 dakika sonra kendiliğinden geri gelir.",
+"Pausar":"Duraklat",
+"a TV não está usando o DNS do AdGuard agora":"TV şu anda AdGuard DNS'i kullanmıyor",
+"não consegui trocar o DNS da TV":"TV'nin DNS'i değiştirilemedi",
 },P:[
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","$1 tarihine kadar geçerli. Parmak izi (başka bir cihazdaki paneldekiyle karşılaştırın):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","Süresinin dolmasına $1 gün kaldı. Panelde yenisini oluşturun (Uzaktan erişim, \"Uygulama olarak kur (https)\" kartı) ve yeniden yükleyin."],
@@ -2538,4 +2544,5 @@ traduzirPainelCom({T:{
 ["^\\(guardada: (.+)\\)$","(kayıtlı: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","Son 24 sa: $1 sorgu, $2 engellendi (%$3)."],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 engellendi)"],
+["^Bloqueio pausado até (.+)\\.$","Engelleme $1 saatine kadar duraklatıldı."],
 ]});

@@ -2325,6 +2325,12 @@ traduzirPainelCom({T:{
 "chave inválida (cole a chave inteira criada no AdGuard DNS)":"คีย์ไม่ถูกต้อง (วางคีย์ทั้งหมดที่สร้างใน AdGuard DNS)",
 "salve a chave antes":"บันทึกคีย์ก่อน",
 "a TV ainda não está ligada ao AdGuard":"ทีวียังไม่ได้เชื่อมกับ AdGuard",
+"Pausar o bloqueio por 5 min":"หยุดการบล็อกชั่วคราว 5 นาที",
+"Voltar a bloquear agora":"บล็อกอีกครั้งตอนนี้",
+"Para quando um app ou site não abre. O bloqueio volta sozinho em 5 minutos.":"สำหรับตอนที่แอปหรือเว็บไซต์เปิดไม่ได้ การบล็อกจะกลับมาเองใน 5 นาที",
+"Pausar":"หยุดชั่วคราว",
+"a TV não está usando o DNS do AdGuard agora":"ตอนนี้ทีวีไม่ได้ใช้ DNS ของ AdGuard",
+"não consegui trocar o DNS da TV":"เปลี่ยน DNS ของทีวีไม่ได้",
 },P:[
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","ใช้ได้ถึง $1 ลายนิ้วมือ (เทียบกับที่แสดงในแผงควบคุมบนอุปกรณ์อื่น):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","เหลือ $1 วันก่อนหมดอายุ สร้างใหม่ในแผงควบคุม (การเข้าถึงระยะไกล การ์ด \"ติดตั้งเป็นแอป (https)\") แล้วติดตั้งอีกครั้ง"],
@@ -2538,4 +2544,5 @@ traduzirPainelCom({T:{
 ["^\\(guardada: (.+)\\)$","(บันทึกแล้ว: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","24 ชม. ล่าสุด: $1 คำขอ ถูกบล็อก $2 ($3%)"],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 (ถูกบล็อก $3)"],
+["^Bloqueio pausado até (.+)\\.$","หยุดการบล็อกชั่วคราวถึง $1"],
 ]});

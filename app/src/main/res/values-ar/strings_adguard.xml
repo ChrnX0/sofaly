@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pausa de 5 minutos do AdGuard DNS (Diagnóstico, AdGuardTv.pausar, 01/12/2026) -->
+    <string name="adg_pausar">إيقاف الحظر مؤقتًا 5 دقائق</string>
+    <string name="adg_pausar_det">عندما لا يفتح تطبيق أو موقع. يعود الحظر تلقائيًا.</string>
+    <string name="adg_pausado">الحظر متوقف مؤقتًا حتى %1$s</string>
+    <string name="adg_retomar">الحظر مرة أخرى الآن</string>
+    <string name="adg_pin">رمز PIN للوالدين لإيقاف الحظر</string>
+    <string name="adg_falhou">تعذّر تغيير DNS التلفاز</string>
+</resources>

@@ -21,7 +21,6 @@ import br.paulo.tvlauncher.home.AppShelf
 import br.paulo.tvlauncher.home.CategoriaApps
 import br.paulo.tvlauncher.home.MenuApp
 import br.paulo.tvlauncher.panel.PainelFicha
-import br.paulo.tvlauncher.panel.eventos
 import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.PacoteDividido
 import br.paulo.tvlauncher.privilege.PrivilegioDO

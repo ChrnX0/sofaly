@@ -2325,6 +2325,12 @@ traduzirPainelCom({T:{
 "chave inválida (cole a chave inteira criada no AdGuard DNS)":"nieprawidłowy klucz (wklej cały klucz utworzony w AdGuard DNS)",
 "salve a chave antes":"najpierw zapisz klucz",
 "a TV ainda não está ligada ao AdGuard":"telewizor nie jest jeszcze połączony z AdGuard",
+"Pausar o bloqueio por 5 min":"Wstrzymaj blokowanie na 5 min",
+"Voltar a bloquear agora":"Blokuj ponownie teraz",
+"Para quando um app ou site não abre. O bloqueio volta sozinho em 5 minutos.":"Gdy aplikacja lub strona się nie otwiera. Blokowanie wróci samo za 5 minut.",
+"Pausar":"Wstrzymaj",
+"a TV não está usando o DNS do AdGuard agora":"telewizor nie używa teraz DNS AdGuard",
+"não consegui trocar o DNS da TV":"nie udało się zmienić DNS telewizora",
 },P:[
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","Ważny do $1. Odcisk cyfrowy (porównaj z tym w panelu na innym urządzeniu):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","Zostało $1 dni do wygaśnięcia. Utwórz nowy w panelu (Dostęp zdalny, karta \"Zainstaluj jako aplikację (https)\") i zainstaluj ponownie."],
@@ -2538,4 +2544,5 @@ traduzirPainelCom({T:{
 ["^\\(guardada: (.+)\\)$","(zapisany: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","Ostatnie 24 h: $1 zapytań, $2 zablokowanych ($3%)."],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 zablokowanych)"],
+["^Bloqueio pausado até (.+)\\.$","Blokowanie wstrzymane do $1."],
 ]});
