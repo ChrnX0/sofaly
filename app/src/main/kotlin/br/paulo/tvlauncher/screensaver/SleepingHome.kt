@@ -332,14 +332,20 @@ class SleepingHome(private val ctx: Context) {
         return java.time.temporal.ChronoUnit.DAYS.between(a, b).toInt()
     }
 
-    /** "hoje, 21:00" / "amanhã, 9:00" / "segunda, 21:00". */
-    private fun quando(ms: Long, diaInteiro: Boolean): String {
-        val dia = when (diasAte(System.currentTimeMillis(), ms)) {
-            0 -> ctx.getString(R.string.pv_hoje)
-            1 -> ctx.getString(R.string.pr_amanha)
-            else -> SimpleDateFormat("EEEE", Locale.getDefault()).format(Date(ms))
+    /**
+     * "hoje, 21:00" / "amanhã, 9:00" / "segunda, 21:00". Evento que começou num dia anterior e ainda não acabou (viagem de
+     * 3 dias, feriado prolongado) é "hoje", sem hora: antes caía no dia da semana do INÍCIO e na terça aparecia
+     * "Viagem · segunda", como se fosse na segunda que vem.
+     */
+    internal fun quando(ms: Long, diaInteiro: Boolean, agora: Long = System.currentTimeMillis(),
+                        fuso: java.util.TimeZone = java.util.TimeZone.getDefault()): String {
+        val dias = diasAte(agora, ms, fuso)
+        val dia = when {
+            dias <= 0 -> ctx.getString(R.string.pv_hoje)
+            dias == 1 -> ctx.getString(R.string.pr_amanha)
+            else -> SimpleDateFormat("EEEE", Locale.getDefault()).apply { timeZone = fuso }.format(Date(ms))
         }
-        return if (diaInteiro) dia else "$dia, ${android.text.format.DateFormat.getTimeFormat(ctx).format(Date(ms))}"
+        return if (diaInteiro || dias < 0) dia else "$dia, ${android.text.format.DateFormat.getTimeFormat(ctx).format(Date(ms))}"
     }
 
     private fun preencher(f: ForecastData?) {
