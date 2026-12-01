@@ -62,4 +62,5 @@
     <string name="cr_servico">Système Android (service %1$d)</string>
     <string name="cr_nada">Rien de mesuré pour l\'instant.</string>
     <string name="cr_sem_acesso">Pas d\'accès à l\'utilisation des applis. L\'autoréparation du shell l\'accorde.</string>
+    <string name="noite_teto_casa">Limite de volume la nuit, pour tous (23 h à 6 h)</string>
 </resources>

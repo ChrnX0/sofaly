@@ -62,4 +62,5 @@
     <string name="cr_servico">Android-systeem (service %1$d)</string>
     <string name="cr_nada">Nog niets gemeten.</string>
     <string name="cr_sem_acesso">Geen toegang tot app-gebruik. Het zelfherstel van de shell geeft die toegang.</string>
+    <string name="noite_teto_casa">Volumelimiet \'s nachts, voor iedereen (23–6 uur)</string>
 </resources>

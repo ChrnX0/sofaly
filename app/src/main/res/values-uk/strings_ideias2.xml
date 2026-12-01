@@ -62,4 +62,5 @@
     <string name="cr_servico">Система Android (служба %1$d)</string>
     <string name="cr_nada">Ще нічого не виміряно.</string>
     <string name="cr_sem_acesso">Немає доступу до використання застосунків. Самовідновлення оболонки його надає.</string>
+    <string name="noite_teto_casa">Нічна межа гучності для всіх (23–6 год)</string>
 </resources>

@@ -62,4 +62,5 @@
     <string name="cr_servico">Hệ thống Android (dịch vụ %1$d)</string>
     <string name="cr_nada">Chưa đo gì.</string>
     <string name="cr_sem_acesso">Không có quyền xem mức sử dụng ứng dụng. Tính năng tự sửa của shell sẽ cấp quyền này.</string>
+    <string name="noite_teto_casa">Giới hạn âm lượng ban đêm cho mọi người (23–6 giờ)</string>
 </resources>
