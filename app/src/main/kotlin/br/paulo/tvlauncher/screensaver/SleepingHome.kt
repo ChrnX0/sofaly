@@ -175,7 +175,7 @@ class SleepingHome(private val ctx: Context) {
     private var fundoVivo: View? = null
 
     /** O último tempo passado ao fundo (para o teste de telas conferir que chegou). */
-    var ultimoCeu: br.paulo.tvlauncher.home.EstadoCeu? = null
+    internal var ultimoCeu: br.paulo.tvlauncher.home.EstadoCeu? = null
         private set
 
     fun montar(): View {
@@ -325,7 +325,7 @@ class SleepingHome(private val ctx: Context) {
      * meio-dia mas deixava os minutos: às 17:23, um compromisso de amanhã às 14:00 dava 23 h 37 min = "hoje" (teste 100%,
      * Sala, 23/11/2026: "Oftalmo · Hoje, 14:00" no descanso, sendo amanhã).
      */
-    fun diasAte(agora: Long, ms: Long, fuso: java.util.TimeZone = java.util.TimeZone.getDefault()): Int {
+    internal fun diasAte(agora: Long, ms: Long, fuso: java.util.TimeZone = java.util.TimeZone.getDefault()): Int {
         val z = fuso.toZoneId()
         val a = java.time.Instant.ofEpochMilli(agora).atZone(z).toLocalDate()
         val b = java.time.Instant.ofEpochMilli(ms).atZone(z).toLocalDate()
@@ -557,7 +557,7 @@ class SleepingHome(private val ctx: Context) {
     }
 
     @androidx.annotation.VisibleForTesting
-    fun linhaItens(itens: List<Triple<String, String, String>>): View = linhaBase().apply {
+    internal fun linhaItens(itens: List<Triple<String, String, String>>): View = linhaBase().apply {
         // Sem ícone: os ícones 3D são do tempo (não há calendário nem relógio); o título e o "quando" bastam.
         itens.forEach { (_, t, q) -> addView(item(null, t, q), LinearLayout.LayoutParams(0, -2, 1f)) }
         repeat(3 - itens.size) { addView(View(ctx), LinearLayout.LayoutParams(0, 1, 1f)) }
