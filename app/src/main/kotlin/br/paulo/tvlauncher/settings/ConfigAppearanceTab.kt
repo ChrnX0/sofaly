@@ -164,6 +164,22 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
         c.addView(l, lp())
     }
     linhaOnda3(R.string.cruz_ambiente, R.string.cruz_ambiente_det, CruzOnda3.CHAVE_AMBIENTE)
+    // Os ajustes do modo ambiente e o "Voltar duas vezes" (moravam no Ajuste fino das Fileiras, que saiu em 01/12/2026):
+    // cada OK passa ao próximo valor e volta ao primeiro. Os padrões são os de CruzOnda3.
+    fun linhaCiclo(titulo: Int, opcoes: List<String>, chave: String, padrao: Int) {
+        fun atual() = Extras.numero(this, chave, padrao).coerceIn(0, opcoes.size - 1)
+        lateinit var l: LinhaCfg
+        l = linha(getString(titulo), "", valor = opcoes[atual()]) {
+            Extras.definirNumero(this, chave, (atual() + 1) % opcoes.size)
+            l.valor(opcoes[atual()])
+        }
+        c.addView(l, lp())
+    }
+    val simNao = listOf(getString(R.string.st_sem), getString(R.string.st_com))
+    linhaCiclo(R.string.rw_ocioso_min, CruzOnda3.AMBIENTE_MINUTOS.map { getString(R.string.rw_min, it) }, CruzOnda3.CHAVE_AMBIENTE_MIN, 1)
+    linhaCiclo(R.string.rw_ocioso_opacidade, CruzOnda3.AMBIENTE_ALFAS.map { "${(it * 100).toInt()}%" }, CruzOnda3.CHAVE_AMBIENTE_ALFA, 0)
+    linhaCiclo(R.string.rw_ocioso_hora, simNao, CruzOnda3.CHAVE_AMBIENTE_HORA, 1)
+    linhaCiclo(R.string.rw_voltar2, simNao, CruzOnda3.CHAVE_VOLTAR2, 0)
     linhaOnda3(R.string.cruz_paralaxe, R.string.cruz_paralaxe_det, CruzOnda3.CHAVE_PARALAXE)
     linhaOnda3(R.string.cruz_quem, R.string.cruz_quem_det, CruzOnda3.CHAVE_QUEM)
     // "Dormir em 30 min à noite" saiu daqui (teste 100%, 24/11/2026): o Dormir fica o dia todo em Ferramentas.

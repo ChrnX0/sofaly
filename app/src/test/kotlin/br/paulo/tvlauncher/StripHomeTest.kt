@@ -323,12 +323,10 @@ class StripHomeTest {
 
     /**
      * Sala v478734 (29/11/2026): com o foco na barra de cima, a home descia 34 dp e a barra única ficava cortada no pé da
-     * tela. Na barra única os cards moram no pé: a descida só vale para a cruz.
+     * tela. Os cards moram no pé: a HOME não desce mais (a descida era só da cruz, que saiu em 01/12/2026).
      */
     @Test fun barraUnicaNaoDesceComABarraDeCima() {
         val fonte = CodeSource.file("MainActivity.kt").readText()
-        val desce = fonte.lines().filter { "translationY(if (recolher) 0f else dp(34)" in it }
-        assertEquals(1, desce.size)
-        assertTrue(desce[0], "cruz?.faixa != true" in desce[0])
+        assertEquals(0, fonte.lines().count { "translationY(if (recolher) 0f else dp(34)" in it })
     }
 }
