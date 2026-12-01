@@ -164,10 +164,32 @@ object Moldura {
                 linha.visibility = android.view.View.INVISIBLE; return
             }
             nome.text = n; desc.text = d.orEmpty()
+            desc.visibility = android.view.View.VISIBLE
             linha.visibility = android.view.View.VISIBLE
+            caberNaLinha(linha, nome, desc)
         }
         // post: roda depois dos outros ouvintes de foco (o rótulo da fileira da Barra já trocou de texto).
         conteudo.viewTreeObserver.addOnGlobalFocusChangeListener { _, novo -> conteudo.post { linhaDoFoco(novo) } }
+    }
+
+    /**
+     * Texto cortado no alto é pior que texto ausente (teste de telas, 01/12/2026): depois que o layout mede a linha,
+     * se a explicação não coube inteira ela some; se nem o nome coube, a linha toda some e fica só o título.
+     */
+    private fun caberNaLinha(linha: android.view.View, nome: android.widget.TextView, desc: android.widget.TextView) {
+        fun cortado(t: android.widget.TextView) = t.visibility == android.view.View.VISIBLE &&
+            (t.layout?.let { l -> l.getEllipsisCount(l.lineCount - 1) > 0 } ?: false)
+        linha.viewTreeObserver.addOnPreDrawListener(object : android.view.ViewTreeObserver.OnPreDrawListener {
+            override fun onPreDraw(): Boolean {
+                val vto = linha.viewTreeObserver
+                if (!vto.isAlive) return true
+                vto.removeOnPreDrawListener(this)
+                if (linha.visibility != android.view.View.VISIBLE || linha.width == 0) return true
+                if (cortado(nome)) { linha.visibility = android.view.View.INVISIBLE; return false }
+                if (cortado(desc)) { desc.visibility = android.view.View.GONE; return false }
+                return true
+            }
+        })
     }
 
     /** Algum texto visível igual a [n] fora do item focado e fora da própria linha do cabeçalho? */
