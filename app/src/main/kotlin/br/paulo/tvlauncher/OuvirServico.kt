@@ -862,14 +862,14 @@ class OuvirServico : Service() {
      */
     private fun devolverVolume() {
         val antes = volumeAntesRuido; val posto = volumePostoRuido
+        // Esquece sempre: guardar para "devolver de dia" fazia o volume subir sozinho de manhã, no meio de uma rádio
+        // (o serviço continua vivo); de noite o volume baixo fica, como a hora de dormir manda.
+        volumeAntesRuido = -1; volumePostoRuido = -1
         if (antes < 0) return
         runCatching {
             val am = getSystemService(android.media.AudioManager::class.java) ?: return
             val atual = am.getStreamVolume(android.media.AudioManager.STREAM_MUSIC)
             val noite = br.paulo.tvlauncher.alarm.HoraDormirTv.tetoAgora(this) != null
-            // De noite e ninguém mexeu: guarda o par para devolver no próximo ruído de dia; senão, esquece.
-            if (noite && atual == posto) return
-            volumeAntesRuido = -1; volumePostoRuido = -1
             SleepNoise.volumeDeVolta(antes, posto, atual, noite)?.let { am.setStreamVolume(android.media.AudioManager.STREAM_MUSIC, it, 0) }
         }
     }
