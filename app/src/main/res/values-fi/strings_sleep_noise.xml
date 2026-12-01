@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ruído para dormir (SleepNoise, 01/12/2026): prateleira "Sons para dormir" da tela Rádio. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="sn_shelf">Unen äänet</string>
+    <string name="sn_white">Valkoinen kohina</string>
+    <string name="sn_pink">Vaaleanpunainen kohina</string>
+    <string name="sn_brown">Ruskea kohina</string>
+    <string name="sn_white_det">Tasainen kohina peittää äänet ja askeleet</string>
+    <string name="sn_pink_det">Pehmeämpi, kuin tasainen sade</string>
+    <string name="sn_brown_det">Syvä ja pehmeä, kuin kaukainen vesiputous</string>
+    <string name="sn_until_night_end">Kunnes yö päättyy (%1$s)</string>
+    <string name="sn_no_timer">Ei ajastinta</string>
+    <string name="sn_ends_in">Hiljenee %1$d min kuluttua</string>
+    <string name="sn_rest">Lepuuta näyttöä</string>
+    <string name="sn_rest_det">Näyttö tummenee, ääni jatkuu</string>
+    <string name="sn_stop_det">Sammuttaa äänen nyt</string>
+    <string name="sn_footer">Tehty televisiossa itse, ilman internetiä. Alkaa hiljaa ja hiljenee lopussa hitaasti.</string>
+</resources>

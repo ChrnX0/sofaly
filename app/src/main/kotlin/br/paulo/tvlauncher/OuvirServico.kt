@@ -35,6 +35,8 @@ import br.paulo.tvlauncher.listen.OuvirEstado
 import br.paulo.tvlauncher.listen.PodcastFeed
 import br.paulo.tvlauncher.listen.Podcasts
 import br.paulo.tvlauncher.listen.Radios
+import br.paulo.tvlauncher.listen.SleepNoise
+import br.paulo.tvlauncher.listen.SleepNoisePlayer
 import br.paulo.tvlauncher.listen.Transcricao
 import br.paulo.tvlauncher.listen.TranscricaoNuvem
 import br.paulo.tvlauncher.player.Episodio
@@ -58,7 +60,9 @@ import java.util.concurrent.CopyOnWriteArraySet
  *   pausa), então o som não volta sozinho depois. Perda passageira (o Assistente falando) só abaixa/pausa e volta;
  * - a tela apaga (TV desligada pelo controle, timer de sono, "Desligar sozinha" depois de 3 h sem tecla);
  * - pausado por mais de [TocandoAgora.PAUSADA_MAX_MS]: solta a conexão e a memória;
- * - a rádio cai: tenta de novo [RETENTATIVAS] vezes (3 s entre elas), depois avisa e para.
+ * - a rádio cai: tenta de novo [RETENTATIVAS] vezes (3 s entre elas), depois avisa e para;
+ * - o ruído para dormir ([SleepNoise], 01/12/2026, terceiro tipo de som ao lado da rádio e do podcast) chega ao fim do
+ *   timer: o volume desce devagar até zero e o serviço para (não pausa).
  */
 class OuvirServico : Service() {
     /** No :player, ajustes pelo dono do processo principal (CrossProcessPrefs.kt). */
@@ -138,6 +142,22 @@ class OuvirServico : Service() {
             fila = l.drop(1)   // depois: o tocarEp do primeiro limpa a fila antiga
         }
 
+        private const val ACAO_RUIDO = "br.paulo.tvlauncher.OUVIR_RUIDO"
+        private const val EXTRA_COR = "cor"
+        private const val EXTRA_DURACAO = "duracao"
+
+        /**
+         * Ruído para dormir ([SleepNoise], 01/12/2026): toca a cor [cor] por [duracaoMs] (0 = sem timer), com o fim
+         * devagar. Troca o que estiver tocando (rádio ou podcast). Chame com a tela na frente.
+         */
+        fun tocarRuido(ctx: Context, cor: SleepNoise.Cor, duracaoMs: Long) {
+            instancia?.let { it.ruidoTocar(cor, duracaoMs); return }
+            val i = Intent(ctx, OuvirServico::class.java).setAction(ACAO_RUIDO).putExtra(EXTRA_COR, cor.name).putExtra(EXTRA_DURACAO, duracaoMs)
+            try {
+                if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(i) else ctx.startService(i)
+            } catch (e: Exception) { Log.w(TAG, "não deu para começar o serviço: $e") }
+        }
+
         fun tocarRadio(ctx: Context, r: Radios.Radio) {
             instancia?.let { it.tocar(r); return }
             val i = Intent(ctx, OuvirServico::class.java).setAction(ACAO_RADIO).putExtra(EXTRA_RADIO, Radios.paraJson(listOf(r)).toString())
@@ -172,7 +192,12 @@ class OuvirServico : Service() {
     /** O episódio tocando (ou pausado), ou null. Só um dos dois, [radio] ou [episodio], existe. */
     var episodio: EpisodioTocando? = null
         private set
-    private val ativo: Boolean get() = radio != null || episodio != null
+    /** O ruído para dormir tocando (ou pausado), ou null. Só um de [radio], [episodio] e [ruido] existe. */
+    var ruido: SleepNoise.Cor? = null
+        private set
+    private var ruidoPlayer: SleepNoisePlayer? = null
+    private var focoRuido: android.media.AudioFocusRequest? = null
+    private val ativo: Boolean get() = radio != null || episodio != null || ruido != null
     /** A música que a rádio manda (ICY), "" se não manda. */
     var musica: String = ""
         private set
@@ -187,9 +212,9 @@ class OuvirServico : Service() {
     private var pausouEm = 0L
 
     /** Som saindo agora. */
-    val tocando: Boolean get() = player?.isPlaying == true
+    val tocando: Boolean get() = player?.isPlaying == true || ruidoPlayer?.tocando == true
     /** Pausado pela pessoa (ou pelo Android), com a rádio ainda carregada. */
-    val pausado: Boolean get() = player?.playWhenReady == false
+    val pausado: Boolean get() = player?.playWhenReady == false || ruidoPlayer?.pausado == true
 
     private val pausaLonga = Runnable { Log.i(TAG, "pausado há muito tempo: parei"); parar() }
     /** Podcast: grava onde está a cada [SALVAR_MS] tocando (a TV pode ser desligada da tomada a qualquer hora). */
@@ -203,7 +228,7 @@ class OuvirServico : Service() {
      */
     private val outroTocando = object : android.media.AudioManager.AudioPlaybackCallback() {
         override fun onPlaybackConfigChanged(configs: MutableList<android.media.AudioPlaybackConfiguration>?) {
-            if (!ativo || !pausado) return
+            if (!ativo || !pausado || pausaDoFoco) return   // pausa passageira do ruído (Assistente): volta sozinha
             // Logo depois de pausar, o nosso próprio som ainda pode constar como ativo por um instante.
             if (SystemClock.elapsedRealtime() - pausouEm < 2_000) return
             val am = getSystemService(android.media.AudioManager::class.java) ?: return
@@ -236,13 +261,15 @@ class OuvirServico : Service() {
         // startForegroundService exige startForeground logo: primeiro a notificação, depois o resto.
         val r = intent?.takeIf { it.action == ACAO_RADIO }?.getStringExtra(EXTRA_RADIO)?.let { Radios.deJson(it).firstOrNull() }
         val e = intent?.takeIf { it.action == ACAO_EPISODIO }?.getStringExtra(EXTRA_EP)?.let { EpisodioTocando.deJson(it) }
-        primeiroPlano(r?.nome ?: e?.podcast ?: radio?.nome ?: episodio?.podcast ?: "", "")
+        val rc = intent?.takeIf { it.action == ACAO_RUIDO }?.getStringExtra(EXTRA_COR)?.let { c -> SleepNoise.Cor.entries.firstOrNull { it.name == c } }
+        primeiroPlano(r?.nome ?: e?.podcast ?: rc?.let { nomeRuido(it) } ?: radio?.nome ?: episodio?.podcast ?: "", "")
         // Sem primeiro plano o serviço já pediu para parar: não cria player (ficava tocando sem serviço, sem liberar).
         if (!emPrimeiroPlano) return START_NOT_STICKY
         when {
             r != null -> tocar(r)
             // daFila: o serviço ligou agora para o 1º do Meu jornal; a fila já está no companion (o parar limpa a velha).
             e != null -> tocarEp(e, intent.getLongExtra("inicio", RETOMAR), daFila = true)
+            rc != null -> ruidoTocar(rc, intent.getLongExtra(EXTRA_DURACAO, 0L))
             !ativo -> parar()
         }
         // Se o Android matar o processo, não recria sozinho: o som não pode voltar sem ninguém pedir.
@@ -257,7 +284,7 @@ class OuvirServico : Service() {
         if (episodio != null) salvarPosicao()
         soltarPlayer()
         sessao?.let { runCatching { it.isActive = false; it.release() } }; sessao = null
-        radio = null; episodio = null; musica = ""
+        radio = null; episodio = null; ruido = null; musica = ""
         OuvirEstado.gravar(this, null)
         if (instancia === this) instancia = null
         avisar()
@@ -585,7 +612,7 @@ class OuvirServico : Service() {
         if (episodio != null) salvarPosicao()
         ui.removeCallbacks(salvarPeriodico)
         soltarPlayer()
-        radio = null; episodio = null; musica = ""; tentativas = 0; pausouEm = 0L; capitulos = emptyList(); texto = emptyList(); textoCarregando = false
+        radio = null; episodio = null; ruido = null; musica = ""; tentativas = 0; pausouEm = 0L; capitulos = emptyList(); texto = emptyList(); textoCarregando = false
         textoGerando = false; textoErro = ""; textoGerado = false
         resumo = ""; resumindo = false; propagandas = emptyList(); puladas.clear()
     }
@@ -659,9 +686,16 @@ class OuvirServico : Service() {
         ui.post { parar() }
     }
 
-    fun alternar() { val p = player ?: return; if (p.playWhenReady) pausar() else continuar() }
-    fun pausar() { player?.playWhenReady = false }
+    fun alternar() {
+        ruidoPlayer?.let { if (it.pausado) continuar() else pausar(); return }
+        val p = player ?: return; if (p.playWhenReady) pausar() else continuar()
+    }
+    fun pausar() {
+        ruidoPlayer?.let { it.pausar(); marcarPausa(true); publicar(); return }
+        player?.playWhenReady = false
+    }
     fun continuar() {
+        ruidoPlayer?.let { if (pedirFocoRuido()) { pausaDoFoco = false; it.continuar(); marcarPausa(false) }; publicar(); return }
         val p = player ?: return
         val pausadoHa = if (pausouEm > 0) SystemClock.elapsedRealtime() - pausouEm else 0L
         if (episodio != null) {
@@ -761,8 +795,93 @@ class OuvirServico : Service() {
     private val dormir = Runnable { dormirAte = 0L; pausar(); publicar() }
     fun definirDormir(ms: Long?) {
         ui.removeCallbacks(dormir); dormirAte = 0L
-        if (ms != null && ms > 0) { dormirAte = SystemClock.elapsedRealtime() + ms; ui.postDelayed(dormir, ms) }
+        if (ms != null && ms > 0) dormirAte = SystemClock.elapsedRealtime() + ms
+        // Ruído: o próprio som acaba com o fim devagar (e para de vez); rádio e podcast pausam no fim.
+        val rp = ruidoPlayer
+        if (rp != null) rp.fimEm = dormirAte
+        else if (ms != null && ms > 0) ui.postDelayed(dormir, ms)
         publicar()
+    }
+
+    // ---------------------------------------------------------------- ruído para dormir (01/12/2026)
+
+    private fun nomeRuido(c: SleepNoise.Cor) = getString(when (c) {
+        SleepNoise.Cor.BRANCO -> R.string.sn_white
+        SleepNoise.Cor.ROSA -> R.string.sn_pink
+        SleepNoise.Cor.MARROM -> R.string.sn_brown
+    })
+
+    /** Começa o ruído [cor] por [duracaoMs] (0 = sem timer): troca o que estiver tocando e baixa o volume da TV se estiver alto. */
+    fun ruidoTocar(cor: SleepNoise.Cor, duracaoMs: Long) {
+        fila = emptyList()
+        pedidoEp++   // episódio pedido e ainda não começado não passa por cima do ruído
+        ui.removeCallbacks(dormir); dormirAte = 0L
+        largarAtual()
+        if (!pedirFocoRuido()) { Log.w(TAG, "sem foco de áudio para o ruído"); parar(); return }
+        baixarVolumeParaDormir()
+        if (duracaoMs > 0) dormirAte = SystemClock.elapsedRealtime() + duracaoMs
+        var este: SleepNoisePlayer? = null
+        // Só o som DESTE pedido para o serviço (um ruído trocado por outro não derruba o novo).
+        val rp = SleepNoisePlayer(cor, dormirAte) { ui.post { if (ruidoPlayer != null && ruidoPlayer === este) { Log.i(TAG, "ruído acabou devagar: parei"); parar() } } }
+        este = rp
+        if (!rp.comecar()) { parar(); return }
+        ruidoPlayer = rp; ruido = cor
+        garantirSessao()
+        primeiroPlano(nomeRuido(cor), "")
+        publicar()
+    }
+
+    /**
+     * Volume de partida ([SleepNoise.volumeInicial]): desce até o teto da noite que já vale na casa (hora de dormir das
+     * crianças ou o teto da noite, HoraDormirTv.tetoAgora), ou a 30% sem teto. Nunca sobe. VOLUME + segue pelo mesmo
+     * HoraDormirTv.tecla de sempre.
+     */
+    private fun baixarVolumeParaDormir() {
+        runCatching {
+            val am = getSystemService(android.media.AudioManager::class.java) ?: return
+            val atual = am.getStreamVolume(android.media.AudioManager.STREAM_MUSIC)
+            val max = am.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC)
+            val novo = SleepNoise.volumeInicial(atual, max, br.paulo.tvlauncher.alarm.HoraDormirTv.tetoAgora(this))
+            if (novo < atual) am.setStreamVolume(android.media.AudioManager.STREAM_MUSIC, novo, 0)
+        }
+    }
+
+    private fun marcarPausa(pausadoAgora: Boolean) {
+        ui.removeCallbacks(pausaLonga)
+        pausouEm = if (pausadoAgora) SystemClock.elapsedRealtime() else 0L
+        if (pausadoAgora) ui.postDelayed(pausaLonga, TocandoAgora.PAUSADA_MAX_MS)
+    }
+
+    /**
+     * Foco de áudio do ruído (sem ExoPlayer aqui, então pedido à mão). Perda de vez = outro app tocou: para, como a rádio.
+     * Perda passageira (o Assistente falando): pausa e volta sozinho.
+     */
+    private val mudouFocoRuido = android.media.AudioManager.OnAudioFocusChangeListener { f ->
+        val rp = ruidoPlayer ?: return@OnAudioFocusChangeListener
+        when (f) {
+            android.media.AudioManager.AUDIOFOCUS_LOSS -> { Log.i(TAG, "outro app pegou o som: parei o ruído"); parar() }
+            android.media.AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> if (!rp.pausado) { rp.pausar(); pausaDoFoco = true; publicar() }
+            android.media.AudioManager.AUDIOFOCUS_GAIN -> if (pausaDoFoco) { pausaDoFoco = false; rp.continuar(); publicar() }
+        }
+    }
+    private var pausaDoFoco = false
+
+    private fun pedirFocoRuido(): Boolean {
+        val am = getSystemService(android.media.AudioManager::class.java) ?: return true
+        val pedido = focoRuido ?: android.media.AudioFocusRequest.Builder(android.media.AudioManager.AUDIOFOCUS_GAIN)
+            .setAudioAttributes(android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_MEDIA)
+                .setContentType(android.media.AudioAttributes.CONTENT_TYPE_MUSIC).build())
+            .setWillPauseWhenDucked(false)   // abaixar não importa: o ruído já é baixo
+            .setOnAudioFocusChangeListener(mudouFocoRuido, ui).build().also { focoRuido = it }
+        return runCatching { am.requestAudioFocus(pedido) != android.media.AudioManager.AUDIOFOCUS_REQUEST_FAILED }.getOrDefault(true)
+    }
+
+    private fun soltarRuido() {
+        // O timer do ruído é dele (sem o Runnable dormir): não passa para o podcast ou a rádio que vier depois.
+        if (ruidoPlayer != null) { dormirAte = 0L; ui.removeCallbacks(tiqueRuido) }
+        ruidoPlayer?.soltar(); ruidoPlayer = null; pausaDoFoco = false
+        focoRuido?.let { f -> runCatching { getSystemService(android.media.AudioManager::class.java)?.abandonAudioFocusRequest(f) } }
+        focoRuido = null
     }
 
     /** Posição e duração do episódio (ms); duração 0 = ainda não sabe. */
@@ -806,7 +925,7 @@ class OuvirServico : Service() {
         ui.removeCallbacks(pausaLonga); ui.removeCallbacks(salvarPeriodico); ui.removeCallbacks(dormir); dormirAte = 0L
         if (episodio != null) salvarPosicao()
         soltarPlayer()
-        radio = null; episodio = null; musica = ""
+        radio = null; episodio = null; ruido = null; musica = ""
         sessao?.let { runCatching { it.setPlaybackState(estadoSessao(PlaybackState.STATE_STOPPED)); it.isActive = false } }
         OuvirEstado.gravar(this, null)
         if (emPrimeiroPlano) { stopForeground(STOP_FOREGROUND_REMOVE); emPrimeiroPlano = false }
@@ -816,7 +935,7 @@ class OuvirServico : Service() {
         stopSelf(ultimoInicio)
     }
 
-    private fun soltarPlayer() { pararGravador(); efeitos.soltar(); ui.removeCallbacks(vigiaFim); player?.let { runCatching { it.release() } }; player = null }
+    private fun soltarPlayer() { soltarRuido(); pararGravador(); efeitos.soltar(); ui.removeCallbacks(vigiaFim); player?.let { runCatching { it.release() } }; player = null }
 
     /** Liga ou solta a voz clara no player da vez, conforme o ajuste do podcast (ou o geral, na rádio). */
     private fun aplicarEfeito() {
@@ -847,6 +966,7 @@ class OuvirServico : Service() {
     // ---------------------------------------------------------------- estado para fora
 
     private fun publicar() {
+        ruido?.let { publicarRuido(it); return }
         val r = radio; val e = episodio
         if (r == null && e == null) return
         val agora = tocando
@@ -872,6 +992,29 @@ class OuvirServico : Service() {
         primeiroPlano(titulo, detalhe)
         avisar()
     }
+
+    /** O ruído para fora: tipo "ruido", o nome da cor e quanto falta ("Fades out in 25 min"). */
+    private fun publicarRuido(c: SleepNoise.Cor) {
+        val pedido = ruidoPlayer?.pausado == false
+        val nome = nomeRuido(c)
+        val falta = SleepNoise.minutosRestantes(dormirAte, SystemClock.elapsedRealtime())
+        val detalhe = if (falta > 0) getString(R.string.sn_ends_in, falta) else ""
+        OuvirEstado.gravar(this, OuvirEstado.Estado("ruido", c.name, nome, detalhe, pedido, Process.myPid(), SystemClock.elapsedRealtime(), dormirAte))
+        sessao?.let { s ->
+            runCatching {
+                s.setPlaybackState(estadoSessao(if (pedido) PlaybackState.STATE_PLAYING else PlaybackState.STATE_PAUSED))
+                s.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, nome)
+                    .putString(MediaMetadata.METADATA_KEY_ARTIST, getString(R.string.sn_shelf))
+                    .putLong(MediaMetadata.METADATA_KEY_DURATION, -1L).build())
+            }
+        }
+        primeiroPlano(nome, detalhe)
+        avisar()
+        ui.removeCallbacks(tiqueRuido)
+        if (falta > 0) ui.postDelayed(tiqueRuido, 60_000L)
+    }
+    /** A cada minuto com timer: o "faltam N min" da pílula, do protetor e da notificação. */
+    private val tiqueRuido = Runnable { if (ruido != null) publicar() }
 
     private fun avisar() = ouvintes.forEach { f -> ui.post { runCatching { f() } } }
 
@@ -943,7 +1086,7 @@ class OuvirServico : Service() {
         } catch (e: Exception) {
             Log.w(TAG, "primeiro plano: $e")
             // Sem primeiro plano o Android derruba o processo depois (ForegroundServiceDidNotStartInTime): sai antes.
-            if (!emPrimeiroPlano) { soltarPlayer(); radio = null; episodio = null; stopSelf() }
+            if (!emPrimeiroPlano) { soltarPlayer(); radio = null; episodio = null; ruido = null; stopSelf() }
         }
     }
 }

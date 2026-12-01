@@ -191,9 +191,22 @@ internal fun MainActivity.voltarDuplo(e: KeyEvent): Boolean {
     ultimoVoltar = if (duplo) 0L else agora
     if (!duplo) return false
     engolirTecla = KeyEvent.KEYCODE_BACK
-    br.paulo.tvlauncher.Fundo.rodar("voltar-duplo") {
-        val r = br.paulo.tvlauncher.privilege.GuardiaoShizuku.comando(this, "cmd dreams start-dreaming", 5_000)
-        if (r == null) ui.post { if (!isDestroyed) entrarAmbiente() }
-    }
+    descansarAgora()
     return true
+}
+
+/** Extra do Intent para a MainActivity: abre o descanso da tela já (o "Descansar a tela" do ruído para dormir). */
+const val EXTRA_DESCANSAR = "descansar"
+
+/**
+ * Descansa a tela agora: o protetor de tela do sistema (o nosso ProtetorTela, que mostra o que o Ouvir toca) pelo shell
+ * próprio ([br.paulo.tvlauncher.TvShell]); sem shell, o modo ambiente da HOME. Escurece sem apagar: apagar a tela
+ * (SCREEN_OFF) pararia o som. Quem chama: Voltar duas vezes na HOME e "Descansar a tela" do ruído para dormir (01/12/2026).
+ */
+internal fun MainActivity.descansarAgora() {
+    br.paulo.tvlauncher.Fundo.rodar("descansar") {
+        val r = br.paulo.tvlauncher.TvShell.run(this, "cmd dreams start-dreaming", 5_000)
+        // Vindo de outra tela (o Rádio), a HOME só fica "na frente" depois do onResume: espera um pouco.
+        if (r == null) ui.postDelayed({ if (!isDestroyed) entrarAmbiente() }, 600)
+    }
 }

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ruído para dormir (SleepNoise, 01/12/2026): prateleira "Sons para dormir" da tela Rádio. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="sn_shelf">Sonidos para dormir</string>
+    <string name="sn_white">Ruido blanco</string>
+    <string name="sn_pink">Ruido rosa</string>
+    <string name="sn_brown">Ruido marrón</string>
+    <string name="sn_white_det">Siseo uniforme que tapa voces y pasos</string>
+    <string name="sn_pink_det">Más suave, como lluvia constante</string>
+    <string name="sn_brown_det">Grave y suave, como una cascada lejana</string>
+    <string name="sn_until_night_end">Hasta que acabe la noche (%1$s)</string>
+    <string name="sn_no_timer">Sin temporizador</string>
+    <string name="sn_ends_in">Se apaga despacio en %1$d min</string>
+    <string name="sn_rest">Descansar la pantalla</string>
+    <string name="sn_rest_det">La pantalla se oscurece, el sonido sigue</string>
+    <string name="sn_stop_det">Apaga el sonido ahora</string>
+    <string name="sn_footer">Hecho en la propia TV, sin internet. Empieza bajo y se apaga despacio al final.</string>
+</resources>
