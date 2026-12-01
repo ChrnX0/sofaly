@@ -1,7 +1,6 @@
 package br.paulo.tvlauncher.mcp
 
 import br.paulo.tvlauncher.Config
-import br.paulo.tvlauncher.player.item
 
 /**
  * Atalhos de porta pela rede Tailscale (05/11/2026): "nas:8096" faz a TV abrir 127.0.0.1:8096 e repassar para a porta 8096

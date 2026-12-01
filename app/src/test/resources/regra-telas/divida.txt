@@ -43,7 +43,7 @@ ConfigDoors.kt letra 1
 ConfigLauncherActivity.kt cor 1
 ConfigLauncherActivity.kt letra 2
 ConfigSearch.kt letra 2
-ConfirmacoesTv.kt titulo 1
+PerguntaTvActivity.kt titulo 1
 ConfirmarIaActivity.kt titulo 1
 ConfirmarRoteadorActivity.kt titulo 1
 ConhecerProActivity.kt letra 1

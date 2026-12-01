@@ -126,6 +126,10 @@ object DesempenhoTv {
     fun desligar(a: Activity) {
         val o = ouvinte ?: return
         ouvinte = null
+        // Quadro de antes da saída (a animação de abrir o app) pode chegar à thread dos quadros DEPOIS do fecharTrechoObs()
+        // e reabrir o trecho: a próxima visita somaria o tempo fora da HOME (revisão do #764). Fechado, nada conta até o
+        // próximo ligar(), que volta a marcar o início.
+        contarDesde = Long.MAX_VALUE
         try { a.window.removeOnFrameMetricsAvailableListener(o) } catch (_: Exception) {}
         // Rodada começada no aquecimento do processo e não fechada: sem zerar, ela terminaria horas depois e seria jogada
         // fora como aquecimento. Só essa é zerada: as outras seguem somando visitas curtas à HOME (uma ida de 5-10 s

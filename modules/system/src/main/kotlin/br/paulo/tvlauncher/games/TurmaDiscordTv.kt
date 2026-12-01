@@ -84,7 +84,7 @@ object TurmaDiscordTv {
 
     /** Para o teste de tela (JogosTurmaTelaTest): a turma como se tivesse acabado de chegar do Discord. */
     @androidx.annotation.VisibleForTesting
-    internal fun lembrar(e: Estado) { ultimo = System.currentTimeMillis() to e }
+    fun lembrar(e: Estado) { ultimo = System.currentTimeMillis() to e }
 
     enum class Chamado { ENVIADO, ESPERE, SEM_WEBHOOK, FALHOU }
 
