@@ -2157,6 +2157,7 @@ traduzirPainelCom({T:{
 "o Android pediu confirmação na TV (o launcher deixou de ser Device Owner?)":"Android pyysi vahvistusta TV:ssä (eikö launcher ole enää Device Owner?)",
 "o Android recusou (algumas, como câmera e microfone, ele só deixa a pessoa conceder na TV)":"Android kieltäytyi (joitakin, kuten kameraa ja mikrofonia, vain henkilö itse voi myöntää TV:ssä)",
 "o Android recusou (sem Device Owner, precisa do shell próprio pareado)":"Android kieltäytyi (ilman Device Owneria tarvitaan pariliitetty oma shell)",
+"este app criou a rede Wi-Fi salva da casa: ocultar apagaria a rede":"tämä sovellus loi kodin tallennetun Wi-Fi-verkon: piilottaminen poistaisi verkon",
 "o adb está ocupado; tente de novo":"adb on varattu; yritä uudelleen",
 "o app não pede essa permissão":"sovellus ei pyydä tätä käyttöoikeutta",
 "o app não pede esse acesso":"sovellus ei pyydä tätä pääsyä",

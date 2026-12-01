@@ -25,6 +25,7 @@ import br.paulo.tvlauncher.panel.eventos
 import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.PacoteDividido
 import br.paulo.tvlauncher.privilege.PrivilegioDO
+import br.paulo.tvlauncher.privilege.WifiOwners
 import java.io.ByteArrayOutputStream
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CountDownLatch
@@ -187,6 +188,7 @@ object PainelApps {
         // Sem Device Owner, o PrivilegioDO congela pelo shell próprio (Congelar.kt); se nem o shell estiver pareado, falha.
         PrivilegioDO.ocultar(ctx, pacote, oculto)
         return if (PrivilegioDO.estaOculto(ctx, pacote) == oculto) null
+        else if (oculto && WifiOwners.donoConhecido(pacote)) "este app criou a rede Wi-Fi salva da casa: ocultar apagaria a rede"
         else if (PrivilegioDO.somosDonos(ctx)) "o Android recusou"
         else "o Android recusou (sem Device Owner, precisa do shell próprio pareado)"
     }

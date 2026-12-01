@@ -50,8 +50,13 @@ object FactoryBaseline {
         Settings.Global.getString(ctx.contentResolver, "private_dns_mode") to Settings.Global.getString(ctx.contentResolver, "private_dns_specifier")
     }.getOrDefault(null to null)
 
-    /** Tira a foto uma vez (antes da 1ª mudança). Devolve a foto existente ou a nova. */
-    @Synchronized fun garantirFoto(ctx: Context): FactoryBaselineRules.Snapshot {
+    /**
+     * Tira a foto uma vez (antes da 1ª mudança). Devolve a foto existente ou a nova. A que já existe sai SEM o lock: o
+     * desfazer da restauração segura o lock com pausas de 20 s, e todo ocultar passa por aqui (revisão do #766).
+     */
+    fun garantirFoto(ctx: Context): FactoryBaselineRules.Snapshot = foto(ctx) ?: tirarFoto(ctx)
+
+    @Synchronized private fun tirarFoto(ctx: Context): FactoryBaselineRules.Snapshot {
         foto(ctx)?.let { return it }
         val (m, h) = dnsAgora(ctx)
         val f = FactoryBaselineRules.foto(System.currentTimeMillis(), ocultosAgora(ctx), Debloat.ocultosPorAqui(ctx), m, h)
@@ -102,8 +107,18 @@ object FactoryBaseline {
 
     fun podeDesfazerRestauracao(ctx: Context) = prefs(ctx).contains(RESTAURACAO)
 
+    private val desfazendo = java.util.concurrent.atomic.AtomicBoolean(false)
+
+    /** O desfazer está rodando (leva minutos, com pausas): a tela ignora um 2º OK em vez de esperar e dizer "nada mudou". */
+    fun desfazendo() = desfazendo.get()
+
     /** Oculta de novo o que a restauração mostrou e devolve o DNS de antes dela. Uma vez só. */
-    @Synchronized fun desfazerRestauracao(ctx: Context, origem: String = "tv"): Resultado? {
+    fun desfazerRestauracao(ctx: Context, origem: String = "tv"): Resultado? {
+        if (!desfazendo.compareAndSet(false, true)) return null
+        return try { desfazerTravado(ctx, origem) } finally { desfazendo.set(false) }
+    }
+
+    @Synchronized private fun desfazerTravado(ctx: Context, origem: String): Resultado? {
         val antes = FactoryBaselineRules.deJson(prefs(ctx).getString(RESTAURACAO, null)) ?: return null
         var ok = 0
         val lista = antes.ocultos.sorted()

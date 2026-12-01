@@ -2157,6 +2157,7 @@ traduzirPainelCom({T:{
 "o Android pediu confirmação na TV (o launcher deixou de ser Device Owner?)":"Android がテレビで確認を求めました（ランチャーは Device Owner でなくなりましたか？）",
 "o Android recusou (algumas, como câmera e microfone, ele só deixa a pessoa conceder na TV)":"Android が拒否しました（カメラやマイクなどは本人がテレビでしか許可できません）",
 "o Android recusou (sem Device Owner, precisa do shell próprio pareado)":"Android が拒否しました（Device Owner がない場合はペア設定した専用シェルが必要です）",
+"este app criou a rede Wi-Fi salva da casa: ocultar apagaria a rede":"このアプリが家の保存済み Wi-Fi を作成しました。非表示にするとネットワークが消えます",
 "o adb está ocupado; tente de novo":"adb が使用中です。もう一度試してください",
 "o app não pede essa permissão":"アプリはこの権限を求めていません",
 "o app não pede esse acesso":"アプリはこのアクセスを求めていません",

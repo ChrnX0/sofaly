@@ -2157,6 +2157,7 @@ traduzirPainelCom({T:{
 "o Android pediu confirmação na TV (o launcher deixou de ser Device Owner?)":"Android ขอการยืนยันบนทีวี (Launcher ไม่ได้เป็น Device Owner แล้วหรือ)",
 "o Android recusou (algumas, como câmera e microfone, ele só deixa a pessoa conceder na TV)":"Android ปฏิเสธ (บางสิทธิ์ เช่น กล้องและไมโครโฟน มีแค่ผู้ใช้ที่ให้ได้บนทีวี)",
 "o Android recusou (sem Device Owner, precisa do shell próprio pareado)":"Android ปฏิเสธ (หากไม่มี Device Owner ต้องใช้เชลล์ของตัวเองที่จับคู่แล้ว)",
+"este app criou a rede Wi-Fi salva da casa: ocultar apagaria a rede":"แอปนี้สร้างเครือข่าย Wi-Fi ที่บันทึกไว้ของบ้าน: การซ่อนจะลบเครือข่าย",
 "o adb está ocupado; tente de novo":"adb ไม่ว่าง ลองอีกครั้ง",
 "o app não pede essa permissão":"แอปไม่ได้ขอสิทธิ์นี้",
 "o app não pede esse acesso":"แอปไม่ได้ขอการเข้าถึงนี้",

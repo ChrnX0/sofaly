@@ -2157,6 +2157,7 @@ traduzirPainelCom({T:{
 "o Android pediu confirmação na TV (o launcher deixou de ser Device Owner?)":"Android TV'de onay istedi (launcher artık Device Owner değil mi?)",
 "o Android recusou (algumas, como câmera e microfone, ele só deixa a pessoa conceder na TV)":"Android reddetti (kamera ve mikrofon gibi bazılarını yalnızca kişi TV'de verebilir)",
 "o Android recusou (sem Device Owner, precisa do shell próprio pareado)":"Android reddetti (Device Owner olmadan eşleştirilmiş kendi kabuk gerekir)",
+"este app criou a rede Wi-Fi salva da casa: ocultar apagaria a rede":"bu uygulama evin kayıtlı Wi-Fi ağını oluşturdu: gizlemek ağı siler",
 "o adb está ocupado; tente de novo":"adb meşgul; tekrar deneyin",
 "o app não pede essa permissão":"uygulama bu izni istemiyor",
 "o app não pede esse acesso":"uygulama bu erişimi istemiyor",

@@ -48,25 +48,36 @@ object WifiOwners {
 
     /**
      * Os donos de rede nesta TV, pelo shell próprio (TvShell). null = sem shell ou sem resposta. Guarda por 1 min: uma
-     * leva de congelamentos não roda o dumpsys a cada app. BLOQUEIA até ~20 s: nunca na thread da tela.
+     * leva de congelamentos não roda o dumpsys a cada app. Sem resposta também fica guardado (por [CACHE_NULO_MS]): com o
+     * shell fora, cada chamada esperaria de 15 a 40 s de novo (revisão do #766). BLOQUEIA até ~20 s: nunca na thread da tela.
      */
     @Synchronized fun donos(ctx: Context): Set<String>? {
         val agora = System.currentTimeMillis()
-        cache?.let { (quando, d) -> if (agora - quando < CACHE_MS) return d }
-        val saida = TvShell.run(ctx, COMANDO) ?: return null
-        return parse(saida).also { cache = agora to it }
+        cache?.let { (quando, d) -> if (agora - quando < (if (d == null) CACHE_NULO_MS else CACHE_MS)) return d }
+        val saida = TvShell.run(ctx, COMANDO)
+        return saida?.let { parse(it) }.also { cache = agora to it }
     }
 
-    /** A trava pronta para Congelar/PrivilegioDO: false (e um log) se [pacote] é dono de rede Wi-Fi salva. */
-    fun liberado(ctx: Context, pacote: String): Boolean {
-        val d = runCatching { donos(ctx) }.getOrNull()
+    /** O que já se sabe, sem chamar o shell (para listas na tela, como as sugestões da Limpeza). null = ainda não leu. */
+    fun conhecidos(): Set<String>? = cache?.second
+
+    /**
+     * A trava pronta para Congelar/PrivilegioDO: false (e um log) se [pacote] é dono de rede Wi-Fi salva. [consultarShell]
+     * = false quando o shell nem é esperado nesta TV (nunca pareou): vale só o que já se sabe, sem acordar a depuração.
+     */
+    fun liberado(ctx: Context, pacote: String, consultarShell: Boolean = true): Boolean {
+        val d = if (consultarShell) runCatching { donos(ctx) }.getOrNull() else conhecidos()
         return podeCongelar(pacote, d).also {
             if (!it) Log.w("TvLauncher.WifiOwners", "recusado: $pacote é dono de uma rede Wi-Fi salva (congelar apagaria a rede)")
         }
     }
 
-    @Volatile private var cache: Pair<Long, Set<String>>? = null
+    /** Este pacote é dono de rede, pelo que já se sabe (para dizer o motivo de uma recusa). */
+    fun donoConhecido(pacote: String): Boolean = conhecidos()?.contains(pacote) == true
+
+    @Volatile private var cache: Pair<Long, Set<String>?>? = null
     private const val CACHE_MS = 60_000L
+    private const val CACHE_NULO_MS = 120_000L
 
     const val LOTE = 4
     const val PAUSA_MS = 20_000L
