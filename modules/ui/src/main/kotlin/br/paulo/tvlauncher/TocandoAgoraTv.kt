@@ -1,7 +1,6 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.resources.R
-import android.content.ComponentName
 import android.content.Context
 import android.media.MediaMetadata
 import android.media.session.MediaController
@@ -9,7 +8,6 @@ import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
 import br.paulo.tvlauncher.alarm.TocandoAgora
 import br.paulo.tvlauncher.listen.OuvirEstado
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.screensaver.Protetor
 import br.paulo.tvlauncher.settings.Extras
 import org.json.JSONObject
@@ -24,13 +22,13 @@ import org.json.JSONObject
  * mídia que o serviço também publica fica de fora da lista das outras (senão a rádio apareceria duas vezes).
  */
 object TocandoAgoraTv {
-    private fun componente(ctx: Context) = ComponentName(ctx, OuvinteNotificacoes::class.java)
-    private fun alvo(ctx: Context) = "${ctx.packageName}/${OuvinteNotificacoes::class.java.name}"
+    private fun componente(ctx: Context) = TvNotifications.component(ctx)
+    private fun alvo(ctx: Context) = "${ctx.packageName}/${TvNotifications.className()}"
 
     /** Liga ou desliga o acesso do ouvinte pelo shell próprio. Fora da thread da tela (o shell espera até 40 s). */
     fun ajustar(ctx: Context, ligar: Boolean): String =
         // O protetor Galeria também usa o ouvinte (notificações na tela): desligar o Tocando agora não o desliga.
-        if (!ligar && Protetor.estilo(ctx) == Protetor.GALERIA) "ok (o protetor de tela continua usando)" else GuardiaoShizuku.comando(ctx, "cmd notification ${if (ligar) "allow_listener" else "disallow_listener"} ${alvo(ctx)}")
+        if (!ligar && Protetor.estilo(ctx) == Protetor.GALERIA) "ok (o protetor de tela continua usando)" else TvShell.run(ctx, "cmd notification ${if (ligar) "allow_listener" else "disallow_listener"} ${alvo(ctx)}")
             ?.trim()?.ifEmpty { "ok" } ?: "sem shell (o adb próprio está desligado?)"
 
     private fun controladores(ctx: Context): List<MediaController> = try {
@@ -64,7 +62,7 @@ object TocandoAgoraTv {
     fun json(ctx: Context): JSONObject {
         nosso(ctx)?.let { return jsonNosso(ctx, it).put("ligado", true) }
         if (!Extras.ligado(ctx, Extras.Chave.TOCANDO_AGORA)) return JSONObject().put("ligado", false)
-        val c = atual(ctx) ?: return JSONObject().put("ligado", true).put("nada", true).put("acesso", OuvinteNotificacoes.conectado)
+        val c = atual(ctx) ?: return JSONObject().put("ligado", true).put("nada", true).put("acesso", TvNotifications.connected)
         val m = c.metadata
         val rotulo = try { ctx.packageManager.getApplicationLabel(ctx.packageManager.getApplicationInfo(c.packageName, 0)).toString() }
             catch (e: Exception) { c.packageName }

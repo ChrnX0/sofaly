@@ -101,8 +101,9 @@ class StorageActivity : Activity() {
             secao(getString(R.string.st_pen, tam(pen.tamanho), nomeModo(pen.modo)))
             pen.velocidade?.let { velocidade.putIfAbsent(pen.disco, it) }
             // Detecta sozinho: sem medida guardada, mede uma vez ao abrir (32 MB, alguns segundos) e recomenda por ela.
-            if (velocidade[pen.disco] == null && pen.comum != null && autoMedidos.add(pen.disco)) {
-                medir(pen.disco, pen.comum)   // o aviso de que mede e para quê vai na própria linha (abaixo)
+            val comum = pen.comum   // local: o Pen mora no :system e a classe de outro módulo não deixa smart cast
+            if (velocidade[pen.disco] == null && comum != null && autoMedidos.add(pen.disco)) {
+                medir(pen.disco, comum)   // o aviso de que mede e para quê vai na própria linha (abaixo)
             }
             val rec = StorageModeRules.recomendar(e.livreTv, pen.tamanho, velocidade[pen.disco])
             val textoRec = getString(R.string.st_recomendado, nomeModo(rec.modo), nomeMotivo(rec.motivo)) +
@@ -189,9 +190,10 @@ class StorageActivity : Activity() {
      */
     private fun confirmarFormatar(pen: StorageMode.Pen, modo: StorageModeRules.Modo) {
         // Passo 0 (Sala, 20/11/2026): pen drive lento não vira memória da TV. Sem medida ainda, mede e volta aqui.
-        if (modo != StorageModeRules.Modo.COMUM && pen.comum != null) {
+        val parteComum = pen.comum   // local: o Pen mora no :system e a classe de outro módulo não deixa smart cast
+        if (modo != StorageModeRules.Modo.COMUM && parteComum != null) {
             val v = velocidade[pen.disco]
-            if (v == null) { mostrar(getString(R.string.st_medindo)); medir(pen.disco, pen.comum) { confirmarFormatar(pen, modo) }; return }
+            if (v == null) { mostrar(getString(R.string.st_medindo)); medir(pen.disco, parteComum) { confirmarFormatar(pen, modo) }; return }
             if (!StorageModeRules.podeFormatar(modo, v, medivel = true)) {
                 CaixaTv(this).setTitle(getString(R.string.st_lento_titulo))
                     .setMessage(getString(R.string.st_lento_bloqueado, "%.1f".format(v), StorageModeRules.ADOTAR_MIN_MBS.toInt()))
