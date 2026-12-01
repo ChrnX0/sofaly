@@ -182,4 +182,14 @@ class BarraIlhaTest {
         assertEquals(listOf(BarraIlha.Tipo.TOCANDO, BarraIlha.Tipo.SOFY), f.map { it.tipo })
         assertEquals(BarraIlha.Tipo.SOFY, BarraIlha.chegou(f.take(1), f)?.tipo)
     }
+
+    @Test fun ilhaComTextoFicaNoCentroEUsaOLadoMaisCurto() {
+        // tela 1920, centro 960; asa da esquerda termina em 700 (260 até o centro), a da direita começa em 1400 (440)
+        assertEquals(2 * 260 - 100, BarraIlha.larguraFocoCentrada(700, 1400, 960, 100, 80, 900))
+        // espelhado: o mesmo resultado (só o lado mais curto conta)
+        assertEquals(2 * 260 - 100, BarraIlha.larguraFocoCentrada(520, 1220, 960, 100, 80, 900))
+        // limites
+        assertEquals(80, BarraIlha.larguraFocoCentrada(940, 980, 960, 100, 80, 900))
+        assertEquals(900, BarraIlha.larguraFocoCentrada(0, 1920, 960, 100, 80, 900))
+    }
 }
