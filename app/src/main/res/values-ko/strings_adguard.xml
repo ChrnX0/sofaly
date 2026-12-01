@@ -7,4 +7,5 @@
     <string name="adg_retomar">지금 다시 차단</string>
     <string name="adg_pin">차단을 일시 중지하는 보호자 PIN</string>
     <string name="adg_falhou">TV의 DNS를 바꾸지 못했습니다</string>
+    <string name="adg_volta_falhou">AdGuard가 응답하지 않아 차단이 계속 일시 중지되어 있습니다. TV가 알아서 다시 시도합니다.</string>
 </resources>

@@ -7,4 +7,5 @@
     <string name="adg_retomar">Знову блокувати зараз</string>
     <string name="adg_pin">Батьківський PIN для паузи блокування</string>
     <string name="adg_falhou">Не вдалося змінити DNS телевізора</string>
+    <string name="adg_volta_falhou">AdGuard не відповів, тому блокування досі на паузі. Телевізор сам спробує знову.</string>
 </resources>

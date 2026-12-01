@@ -36,4 +36,19 @@ object AdGuardPause {
 
     /** Até quando pausar, a partir de [agora]. A duração fica entre 1 minuto e [PAUSA_MS], para nunca passar do teto. */
     fun ate(agora: Long, duracaoMs: Long = PAUSA_MS): Long = agora + duracaoMs.coerceIn(MINIMO_MS, PAUSA_MS)
+
+    /** Primeira espera antes de tentar devolver o bloqueio de novo, e o teto das esperas seguintes. */
+    const val RECUO_INICIAL_MS = 60_000L
+    const val RECUO_MAXIMO_MS = 30 * 60_000L
+
+    /**
+     * Quanto esperar antes da tentativa seguinte de devolver o bloqueio, depois de [falhas] tentativas que não deram
+     * certo (0 = primeira falha): 1, 2, 4, 8, 16 e depois 30 minutos, sem fim. Porquê não desistir (revisão de
+     * 01/12/2026): com a Família ligada, desistir deixava a TV sem o filtro das crianças, em silêncio. Porquê crescer:
+     * cada tentativa troca o DNS da TV por até ~27 s; com o AdGuard fora do ar por horas, isso não pode ser a cada minuto.
+     */
+    fun recuoMs(falhas: Int): Long {
+        val n = falhas.coerceIn(0, 10)
+        return (RECUO_INICIAL_MS shl n).coerceAtMost(RECUO_MAXIMO_MS)
+    }
 }

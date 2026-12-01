@@ -19,6 +19,10 @@ class BluetoothAudioRulesTest {
         assertFalse(BluetoothAudioRules.eAudio(0x0200, a2dpSink = false))  // celular: manda som, não recebe
         assertFalse(BluetoothAudioRules.eAudio(0x0100, a2dpSink = false))  // computador
         assertFalse(BluetoothAudioRules.eAudio(null, a2dpSink = false))    // na dúvida, fora
+        // UUIDs conhecidos sem saída de áudio: fone mono / kit de carro só HFP, o A2DP recusa sempre (revisão do #791)
+        assertFalse(BluetoothAudioRules.eAudio(0x0400, a2dpSink = false, deviceClass = 0x0404, uuidsConhecidos = true))
+        assertFalse(BluetoothAudioRules.eAudio(0x0400, a2dpSink = false, deviceClass = 0x0420, uuidsConhecidos = true))
+        assertTrue(BluetoothAudioRules.eAudio(0x0400, a2dpSink = true, deviceClass = 0x0404, uuidsConhecidos = true))
     }
 
     @Test fun tipoPelaClasse() {

@@ -56,9 +56,19 @@ object AdGuardStore {
      */
     fun guardarPausa(ctx: Context, ate: Long?, dns: Dns.Estado? = null) {
         val e = prefs(ctx).edit()
-        if (ate == null) e.remove("pausa_ate").remove("pausa_dns") else e.putLong("pausa_ate", ate)
+        if (ate == null) e.remove("pausa_ate").remove("pausa_dns").remove("pausa_falhas") else e.putLong("pausa_ate", ate).remove("pausa_falhas")
         if (ate != null) { if (dns == null) e.remove("pausa_dns") else e.putString("pausa_dns", "${dns.modo}|${dns.host.orEmpty()}") }
         e.commit()
+    }
+
+    /**
+     * Quantas vezes seguidas a volta do bloqueio falhou (AdGuardPause.recuoMs decide a espera seguinte). Zera ao pausar
+     * e ao apagar a pausa. Devolve o número de antes de somar.
+     */
+    fun somarFalhaDaPausa(ctx: Context): Int {
+        val n = prefs(ctx).getInt("pausa_falhas", 0)
+        prefs(ctx).edit().putInt("pausa_falhas", n + 1).commit()
+        return n
     }
 
     // ---------------------------------------------------------------- o que a Família manda para o DNS

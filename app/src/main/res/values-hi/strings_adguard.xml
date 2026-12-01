@@ -7,4 +7,5 @@
     <string name="adg_retomar">अभी फिर से ब्लॉक करें</string>
     <string name="adg_pin">ब्लॉकिंग रोकने के लिए माता-पिता का PIN</string>
     <string name="adg_falhou">TV का DNS नहीं बदल सका</string>
+    <string name="adg_volta_falhou">AdGuard ने जवाब नहीं दिया, इसलिए ब्लॉकिंग अभी रुकी है। टीवी खुद फिर से कोशिश करता रहेगा।</string>
 </resources>

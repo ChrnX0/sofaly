@@ -7,6 +7,7 @@ import android.content.Intent
 import android.os.SystemClock
 import android.util.Log
 import br.paulo.tvlauncher.alarm.HoraDormirTv
+import br.paulo.tvlauncher.resources.R
 
 /**
  * A conta AdGuard DNS do dono, do lado da TV (27/11/2026). Liga as peças que já existiam:
@@ -180,10 +181,15 @@ object AdGuardTv {
     /**
      * Devolve o bloqueio (alarme, abertura do launcher, painel ou o OK na TV). Só regrava o AdGuard se a conta continua
      * ligada e o DNS ainda é o que a pausa pôs (se a pessoa trocou o DNS à mão nesse meio-tempo, a escolha dela fica).
-     * Depois confere com [DnsSeguro], como o [ligar]: se o AdGuard não resolver, a TV volta ao DNS da pausa. Sem rede,
-     * ou se nem o DNS da pausa resolve (o problema é a rede, não o AdGuard), a pausa fica guardada e o alarme tenta de
-     * novo em 1 minuto: o bloqueio não pode sumir de vez por causa de um Wi-Fi que ainda não subiu. Nunca deixa a TV
-     * sem DNS. Devolve true se o AdGuard voltou. FORA da thread da tela.
+     * Depois confere com [DnsSeguro], como o [ligar]: se o AdGuard não resolver, a TV volta ao DNS da pausa. Nunca deixa
+     * a TV sem DNS. Devolve true se o AdGuard voltou. FORA da thread da tela.
+     *
+     * Nada aqui desiste da volta (revisão de 01/12/2026): com a Família ligada, desistir deixava a TV sem o filtro das
+     * crianças, em silêncio. Sem rede, a pausa fica guardada e o alarme tenta de novo em 1 minuto. Com rede, mas o
+     * AdGuard sem responder (ou o DNS não gravou, ou deu erro), a pausa fica guardada, a TV avisa na 1ª falha e o
+     * alarme tenta de novo com espera crescente ([AdGuardPause.recuoMs]: 1, 2, 4... até 30 min). Antes de trocar o DNS,
+     * confere se o nome do servidor do AdGuard resolve: se nem isso, nem troca (não derruba a internet da TV por ~27 s
+     * à toa).
      */
     @Synchronized
     fun retomar(ctx: Context): Boolean {
@@ -197,22 +203,54 @@ object AdGuardTv {
         }
         if (semRede(ctx)) { Log.i(TAG, "retomar: sem rede; tento de novo em 1 min"); agendar(ctx, TENTAR_DE_NOVO_MS); return false }
         return try {
-            if (!Dns.aplicar(ctx, Dns.Modo.HOST, host)) { esquecerPausa(ctx); Log.w(TAG, "retomar: não consegui gravar o DNS"); return false }
+            if (!servidorTemNome(ctx, host)) {
+                // Wi-Fi ligado sem internet também cai aqui: se nem um nome comum resolve, é a rede, não o AdGuard
+                // (1 min, sem contar falha; senão a volta esperaria até 30 min depois de a internet voltar).
+                if (Dns.testarResolucao(ctx) == null) {
+                    Log.i(TAG, "retomar: a rede não resolve nomes; tento de novo em 1 min"); agendar(ctx, TENTAR_DE_NOVO_MS); return false
+                }
+                tentarDepois(ctx, "o nome do servidor do AdGuard não resolve"); return false
+            }
+            if (!Dns.aplicar(ctx, Dns.Modo.HOST, host)) { tentarDepois(ctx, "não consegui gravar o DNS"); return false }
             val voltou = DnsSeguro.conferirDepoisDeTrocar(ctx, atual, Dns.Estado(Dns.Modo.HOST, host))
             if (voltou && Dns.testarResolucao(ctx) == null) {
                 Log.i(TAG, "retomar: nem o DNS de antes resolve (rede fora?); tento de novo em 1 min")
                 agendar(ctx, TENTAR_DE_NOVO_MS)
                 return false
             }
+            if (voltou) { tentarDepois(ctx, "o AdGuard não resolveu; voltei ao DNS de antes"); return false }
             esquecerPausa(ctx)
-            Log.i(TAG, "bloqueio de volta${if (voltou) ", mas o AdGuard não resolveu: voltei ao DNS de antes" else ""}")
-            !voltou
+            Log.i(TAG, "bloqueio de volta")
+            true
         } catch (e: Exception) {
             Log.w(TAG, "retomar falhou (${e.javaClass.simpleName}); deixo o DNS de antes")
             runCatching { Dns.aplicar(ctx, atual.modo, atual.host) }
-            esquecerPausa(ctx)
+            tentarDepois(ctx, "erro ${e.javaClass.simpleName}")
             false
         }
+    }
+
+    /**
+     * A volta do bloqueio falhou com a rede no ar: guarda a pausa, agenda a próxima tentativa com espera crescente e,
+     * na 1ª falha, avisa na tela (quem pausou pode estar contando com o filtro de volta, e era isso que sumia calado).
+     */
+    private fun tentarDepois(ctx: Context, motivo: String) {
+        val falhas = AdGuardStore.somarFalhaDaPausa(ctx)
+        val espera = AdGuardPause.recuoMs(falhas)
+        Log.w(TAG, "retomar: $motivo; tento de novo em ${espera / 60_000} min (falha ${falhas + 1})")
+        if (!agendar(ctx, espera)) Log.w(TAG, "retomar: sem alarme; a próxima tentativa fica para quando o launcher reabrir")
+        // Aviso que não se perde: vai para a central de avisos e, com a tela apagada, espera ela acender (o rapido era
+        // descartado no modo jogo ou com a tela apagada, e só a 1ª falha avisa; revisão de 01/12/2026).
+        if (falhas == 0) runCatching {
+            br.paulo.tvlauncher.AvisoTv.mostrar(ctx, "AdGuard DNS", ctx.getString(R.string.adg_volta_falhou), 8,
+                som = false, guardarSeApagada = true)
+        }
+    }
+
+    /** O nome do servidor DoT do AdGuard resolve pelo DNS de agora (sem cache)? Sem isso o DNS privado não sobe. */
+    private fun servidorTemNome(ctx: Context, host: String): Boolean {
+        val rede = ctx.getSystemService(android.net.ConnectivityManager::class.java)?.activeNetwork ?: return false
+        return Dns.resolverSemCache(rede, host) != null
     }
 
     /**

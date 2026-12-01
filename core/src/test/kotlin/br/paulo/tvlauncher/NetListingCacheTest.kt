@@ -72,4 +72,12 @@ class NetListingCacheTest {
         c.obter("net:pc/savesB", lista("y"))   // vizinha com nome parecido continua guardada
         assertEquals(5, listagens)
     }
+
+    @Test fun apagarPastaDuranteListagemDeSubpastaNaoGuardaAListaVelha() {
+        val c = NetListingCache<String>({ agora })
+        // Lendo "saves/sub" pela rede; no meio, outra thread apaga "saves" inteira.
+        c.obter("net:pc/saves/sub") { listagens++; c.esquecerArvore("net:pc/saves"); listOf("velho.srm") }
+        assertEquals(listOf<String>(), c.obter("net:pc/saves/sub", lista()))   // a lista velha não ficou guardada
+        assertEquals(2, listagens)
+    }
 }
