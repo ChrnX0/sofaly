@@ -106,12 +106,70 @@ object KidsBreak {
      */
     fun reiniciou(marca: Long, agora: Long): Boolean = marca > 0L && agora < marca
 
+    /** Uma TV desligada por mais que isto é um relógio errado, não um desligamento (não conta como descanso). */
+    const val MAX_DESLIGADA_MS = 30L * 24 * 3_600_000L
+
     /**
-     * Depois de a TV reiniciar (desligada da tomada, de madrugada): o uso de antes NÃO é carregado para o dia seguinte
-     * (28 min à noite davam pausa 2 min depois de ligar de manhã; revisão do #797). A pausa em curso continua: reiniciar
-     * no meio do descanso não pode encerrá-lo.
+     * Quanto a TV ficou desligada, pela hora do sistema gravada no último tique ([paredeAntes]) e a de agora. O
+     * elapsedRealtime recomeça no boot e não diz isso. Hora inválida (sem marca, relógio para trás antes de o NTP
+     * acertar, ou mais de 30 dias): 0, o lado que protege a pausa.
      */
-    fun depoisDeReiniciar(e: Estado): Estado = if (descansando(e)) e else INICIO
+    fun desligadaMs(paredeAntes: Long, paredeAgora: Long): Long {
+        if (paredeAntes <= 0L || paredeAgora < paredeAntes) return 0L
+        val d = paredeAgora - paredeAntes
+        return if (d > MAX_DESLIGADA_MS) 0L else d
+    }
+
+    /**
+     * Depois de a TV reiniciar. O tempo desligada ([desligadaMs]) é descanso, igual à tela apagada:
+     * - com Y min ou mais (desligada da tomada de madrugada), o uso zera: 28 min à noite não dão pausa 2 min depois de
+     *   ligar de manhã (revisão do #797);
+     * - com menos (o "Reiniciar" das Configurações, que a criança alcança sem PIN), o uso continua: reiniciar aos 28 min
+     *   não dá mais 30 (revisão do #801);
+     * - no meio do descanso, o tempo desligada desconta do que falta, e reiniciar não o encerra antes da hora.
+     */
+    fun depoisDeReiniciar(e: Estado, desligadaMs: Long, descansoMin: Int): Estado {
+        val desligada = desligadaMs.coerceAtLeast(0L)
+        val descansoMax = descansoMin.coerceAtLeast(1) * 60_000L
+        if (descansando(e)) {
+            val falta = e.descansoMs.coerceAtMost(descansoMax) - desligada
+            return if (falta <= 0L) INICIO else e.copy(descansoMs = falta)
+        }
+        val parado = e.paradoMs + desligada
+        return if (parado >= descansoMax) INICIO else e.copy(paradoMs = parado)
+    }
+
+    /**
+     * O maior trecho SEGUIDO de tela apagada entre [de] e [ate] (hora do sistema), pelos eventos de tela do Android
+     * ([eventos]: hora e true = acendeu, false = apagou). [apagadaNoInicio] = como a tela estava em [de] (o último tique
+     * gravou). Serve para o processo novo ([depoisDeParar]): a conta não andou enquanto o processo estava parado, e só
+     * os eventos dizem se nesse tempo a TV dormiu ou ficou acesa.
+     */
+    fun maiorApagadaMs(eventos: List<Pair<Long, Boolean>>, de: Long, ate: Long, apagadaNoInicio: Boolean): Long {
+        if (ate <= de) return 0L
+        var apagada = apagadaNoInicio
+        var desde = de
+        var maior = 0L
+        for ((t, acendeu) in eventos.sortedBy { it.first }) {
+            if (t < de || t > ate) continue
+            if (apagada && acendeu) { maior = maxOf(maior, t - desde); apagada = false }
+            else if (!apagada && !acendeu) { apagada = true; desde = t }
+        }
+        if (apagada) maior = maxOf(maior, ate - desde)
+        return maior
+    }
+
+    /**
+     * Processo novo depois de um tempo parado (atualização de madrugada, falta de memória, REINICIAR do launcher). O
+     * tempo parado não pode virar descanso de graça (revisão do #797: com a tela acesa não foi descanso), nem sumir
+     * (revisão do #801: a TV que dormiu a noite inteira com o processo parado descansou). Com [maiorApagadaMs] de Y min
+     * ou mais, a conta zera; com menos, o uso continua, sem tempo parado (a tela está acesa agora ou o próximo tique conta).
+     * No meio do descanso nada muda aqui: quem chama não renova a marca e o tique desconta o tempo todo.
+     */
+    fun depoisDeParar(e: Estado, maiorApagadaMs: Long, descansoMin: Int): Estado {
+        if (descansando(e)) return e
+        return if (maiorApagadaMs >= descansoMin.coerceAtLeast(1) * 60_000L) INICIO else e.copy(paradoMs = 0L)
+    }
 
     /** Nossas telas que são diversão (contam na pausa); o resto do launcher (HOME, Extras, ajustes) não conta. */
     val NOSSAS_QUE_CONTAM = setOf(
@@ -123,6 +181,37 @@ object KidsBreak {
     const val LAUNCHER_GOOGLE = "com.google.android.apps.tv.launcherx"
 
     /**
+     * Telas do launcher do Google que NÃO contam (revisão do #801): a HOME dele (`.home.HomeActivity`, que o próprio
+     * fechar da pausa abre ao mandar HOME: contar fazia um laço de HOME com a tela piscando), o painel (`.dashboard.`),
+     * o seletor de perfil (`.profile.`), o Gemini (`.gemini.`), a busca (`.search.`) e a configuração da conta. O resto
+     * dele (páginas de detalhe com trailer) conta. Sem a classe, não conta (o lado que não faz laço).
+     */
+    val LAUNCHER_GOOGLE_ISENTAS = listOf(".home.", ".dashboard.", ".profile.", ".gemini.", ".search.", ".setup.", ".account")
+
+    /**
+     * Janelas que só aparecem POR CIMA de outra tela e não mudam o que a criança está vendo (revisão do #801): o teclado,
+     * a voz (katniss), o seletor de contas e os diálogos do Google, o pedido de permissão e as janelas do sistema.
+     * Quando fecham, a tela de baixo não manda evento novo: sem isto a pausa ficava presa no teclado (que não conta) e a
+     * criança assistia sem limite depois de uma busca.
+     */
+    val SOBREPOSTOS = setOf(
+        "com.google.android.katniss", "com.google.android.inputmethod.latin", "com.google.android.tvkeyboard",
+        "com.google.android.gms", "com.google.android.gsf", "com.google.android.permissioncontroller",
+        "com.android.permissioncontroller", "android", "com.android.systemui",
+    )
+
+    /**
+     * Esta janela muda o que está na frente para a pausa? Não quando é sobreposta ([SOBREPOSTOS] + [teclados], os
+     * teclados instalados) nem, no nosso pacote, quando não é uma Activity (a CaixaTv de busca ou de filtros sobre o
+     * player chega como `android.app.Dialog`; ao fechar, o player não manda evento). Nesses casos vale a tela de antes.
+     */
+    fun mudaAFrente(pacote: String?, classe: String?, nossos: Set<String>, teclados: Set<String> = emptySet()): Boolean {
+        if (pacote == null || pacote in SOBREPOSTOS || pacote in teclados) return false
+        if (pacote in nossos) return classe?.endsWith("Activity") == true
+        return true
+    }
+
+    /**
      * O app da frente conta na pausa? Regra PRÓPRIA (revisão do #797): a do tempo de tela isenta o nosso pacote inteiro
      * e a HOME do Google, e o modo infantil mora justamente no nosso player (TV ao vivo, Filmes, Séries) e nos jogos.
      * [nossos] = nossos pacotes; [classe] = a Activity da frente (nome completo ou simples); [isentos] = os essenciais da
@@ -131,7 +220,7 @@ object KidsBreak {
     fun conta(pacote: String?, classe: String?, nossos: Set<String>, isentos: Set<String>, permitidos: Set<String>): Boolean {
         if (pacote == null) return false
         if (pacote in nossos) return classe?.substringAfterLast('.') in NOSSAS_QUE_CONTAM
-        if (pacote == LAUNCHER_GOOGLE) return true
+        if (pacote == LAUNCHER_GOOGLE) return classe != null && LAUNCHER_GOOGLE_ISENTAS.none { classe.contains(it) }
         return pacote !in isentos && pacote !in permitidos
     }
 
@@ -149,7 +238,19 @@ object KidsBreak {
     /** Y válido: um dos [DESCANSOS]. */
     fun descansoValido(min: Int): Int = if (min in DESCANSOS) min else PADRAO_DESCANSO
 
-    fun escrever(e: Estado, marca: Long): String = "${e.fase.name};${e.usoMs};${e.paradoMs};${e.descansoMs};$marca"
+    /**
+     * O estado e a marca, mais a hora do sistema do tique ([parede], para saber quanto a TV ficou desligada) e se a tela
+     * estava apagada nele ([apagada], o começo de [maiorApagadaMs]). Os dois campos novos vão no fim: um texto antigo
+     * (5 campos) ainda é lido.
+     */
+    fun escrever(e: Estado, marca: Long, parede: Long = 0L, apagada: Boolean = false): String =
+        "${e.fase.name};${e.usoMs};${e.paradoMs};${e.descansoMs};$marca;$parede;${if (apagada) 1 else 0}"
+
+    /** A hora do sistema e a tela apagada do último tique gravado; texto antigo ou estragado: (0, false). */
+    fun lerTique(texto: String?): Pair<Long, Boolean> {
+        val p = texto.orEmpty().split(';')
+        return ((p.getOrNull(5)?.toLongOrNull() ?: 0L).coerceAtLeast(0L)) to (p.getOrNull(6) == "1")
+    }
 
     /** O estado gravado e a marca dele; texto vazio ou estragado = o início, sem marca. */
     fun ler(texto: String?): Pair<Estado, Long> {
