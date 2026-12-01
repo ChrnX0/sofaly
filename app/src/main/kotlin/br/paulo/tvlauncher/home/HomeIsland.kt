@@ -302,6 +302,7 @@ private fun MainActivity.detalheNoBalao(texto: String) {
     }
     ui.removeCallbacks(tarefaIlhaEncolhe)
     d.tag = BALAO_DO_FOCO
+    balaoSegueOFoco(d, ++balaoVez)
     // Depois do quadro: a barra abre no mesmo foco e, ao abrir, apaga o balão.
     d.post {
         if (d.tag != BALAO_DO_FOCO) return@post
@@ -314,6 +315,21 @@ private fun MainActivity.detalheNoBalao(texto: String) {
 }
 
 private const val BALAO_DO_FOCO = "foco"
+
+/** Cada vez que o balão abre ganha um número: só o laço da última vez segue vivo (o foco anda entre pílulas). */
+private var balaoVez = 0
+
+/**
+ * O texto do balão é uma cópia do item em foco, e o timer e a chuva mudam sozinhos: a cada segundo, enquanto o balão é
+ * do foco, a cópia é refeita (Revisão do #792: com o timer em foco o balão ficava parado em "4:59").
+ */
+private fun MainActivity.balaoSegueOFoco(d: TextView, vez: Int) {
+    d.postDelayed({
+        if (vez != balaoVez || d.tag != BALAO_DO_FOCO || !homeNaFrente) return@postDelayed
+        currentFocus?.let { detalheDoFoco(it) }?.takeIf { it.isNotEmpty() && it != d.text.toString() }?.let { d.text = it }
+        balaoSegueOFoco(d, vez)
+    }, 1000L)
+}
 
 /** Esconde os textos de [g] sem apagá-los: quem lê o texto continua lendo. */
 private fun esconderTextos(g: ViewGroup) {
