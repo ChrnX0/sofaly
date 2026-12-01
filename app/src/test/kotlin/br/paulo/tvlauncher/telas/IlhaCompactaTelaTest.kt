@@ -73,6 +73,7 @@ class IlhaCompactaTelaTest {
         }
         assertTrue("o grupo do evento muda e não pede medida", corpo("fun MainActivity.mostrarGrupoDoEvento()").any { "refazerIlhaDepois(" in it })
         assertTrue("o foco da faixa muda a ilha e não pede medida", corpo("private fun MainActivity.montarAsas(").any { "refazerIlhaDepois(" in it })
+        assertTrue("o detalhe que não cabe na ilha some em vez de ir para o balão", corpo("private fun MainActivity.montarAsas(").any { "detalheNoBalao(" in it })
         assertTrue("as asas não compactam os ícones", corpo("private fun MainActivity.asasSoIcones(").any { "compactarSoIcone(" in it })
     }
 }

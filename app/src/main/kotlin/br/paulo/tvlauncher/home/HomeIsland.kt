@@ -222,6 +222,9 @@ private fun MainActivity.montarAsas(topo: ViewGroup, pilula: View) {
         // fica só com a hora, no centro, sem cobrir a asa (Revisão, 01/12/2026).
         val largura = if (texto.isNotEmpty()) larguraDoFoco(pilula, esquerda, direita, txt) else 0
         val mostrar = texto.isNotEmpty() && largura > 0
+        // O que não coube na ilha não some: vai para o balão logo abaixo dela, também no centro (Revisão, Sala v481188:
+        // foco no despertador mostrava só "01:02", sem "hoje 9:30").
+        detalheNoBalao(if (mostrar) "" else texto)
         if (txt.text.toString() == texto && (txt.visibility == View.VISIBLE) == mostrar) return@addOnGlobalFocusChangeListener
         if (capaPronta && !semAnimacoes()) (pilula.parent as? ViewGroup)?.let { transicaoNaIlha(it, android.transition.ChangeBounds()) }
         // A ilha não pode passar por cima das asas (Sala v480203: "Chuva 53% em 7 h" cobria o "53%" da asa do clima).
@@ -284,6 +287,34 @@ private fun MainActivity.asasSoIcones(esquerda: ViewGroup, direita: LinearLayout
         data.setTag(R.id.tag_asa_data, true)
     }
 }
+
+/**
+ * Balão de baixo da ilha com o detalhe do item em foco que não coube nela (asa da esquerda cheia). Fica enquanto o foco
+ * estiver no item; [texto] vazio apaga só o que este caminho pôs (o balão do evento, [crescerIlhaTexto], segue o dele).
+ */
+private fun MainActivity.detalheNoBalao(texto: String) {
+    val d = ilhaDica ?: return
+    if (texto.isEmpty()) {
+        if (d.tag != BALAO_DO_FOCO) return
+        d.tag = null
+        d.animate().cancel()
+        if (semAnimacoes()) d.alpha = 0f else d.animate().alpha(0f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).start()
+        return
+    }
+    ui.removeCallbacks(tarefaIlhaEncolhe)
+    d.tag = BALAO_DO_FOCO
+    // Depois do quadro: a barra abre no mesmo foco e, ao abrir, apaga o balão.
+    d.post {
+        if (d.tag != BALAO_DO_FOCO) return@post
+        d.text = texto
+        d.setTextColor(Estilo.TEXTO)
+        d.animate().cancel()
+        if (semAnimacoes()) { d.alpha = 1f; d.translationY = 0f }
+        else { d.translationY = -dp(6).toFloat(); d.animate().alpha(1f).translationY(0f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).setInterpolator(Estilo.curva()).start() }
+    }
+}
+
+private const val BALAO_DO_FOCO = "foco"
 
 /** Esconde os textos de [g] sem apagá-los: quem lê o texto continua lendo. */
 private fun esconderTextos(g: ViewGroup) {
@@ -580,6 +611,7 @@ private fun MainActivity.ilhaCortada(texto: String): Boolean {
 internal fun MainActivity.crescerIlhaTexto(texto: String, atencao: Boolean) {
     val d = ilhaDica ?: return
     if (!homeNaFrente || !barraRecolhida) return
+    d.tag = null
     d.text = texto
     d.setTextColor(if (atencao) Estilo.ATENCAO else Estilo.TEXTO)
     d.animate().cancel()
