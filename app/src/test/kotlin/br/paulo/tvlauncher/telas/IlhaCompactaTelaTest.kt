@@ -5,7 +5,6 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.test.core.app.ApplicationProvider
 import br.paulo.tvlauncher.CodeSource
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.home.compactarSoIcone
@@ -26,7 +25,7 @@ import org.robolectric.annotation.ConscryptMode
 @ConscryptMode(ConscryptMode.Mode.OFF)
 @Config(sdk = [34], qualifiers = "pt-w960dp-h540dp-land-television-xhdpi")
 class IlhaCompactaTelaTest {
-    private val ctx get() = ApplicationProvider.getApplicationContext<android.content.Context>()
+    private val ctx get() = org.robolectric.RuntimeEnvironment.getApplication()
     private fun dp(v: Int) = Estilo.dp(ctx, v)
 
     private fun medir(v: View): Int {
