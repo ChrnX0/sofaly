@@ -1,19 +1,12 @@
 package br.paulo.tvlauncher.observer
 
 import android.content.Context
-import android.security.keystore.KeyGenParameterSpec
-import android.security.keystore.KeyProperties
-import android.util.Base64
 import android.util.Log
 import br.paulo.tvlauncher.Http
+import br.paulo.tvlauncher.KeystoreAes
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
-import java.security.KeyStore
-import javax.crypto.Cipher
-import javax.crypto.KeyGenerator
-import javax.crypto.SecretKey
-import javax.crypto.spec.GCMParameterSpec
 
 /**
  * A parte Android de [SofyAiRules]: onde ficam o provedor e a chave do dono, e o pedido à IA.
@@ -114,9 +107,8 @@ object SofyAi {
         if (key != null) {
             if (key.isBlank()) e.remove(slot + "key").remove(slot + "iv")
             else runCatching {
-                val c = Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.ENCRYPT_MODE, secret()) }
-                e.putString(slot + "key", Base64.encodeToString(c.doFinal(key.trim().toByteArray()), Base64.NO_WRAP))
-                    .putString(slot + "iv", Base64.encodeToString(c.iv, Base64.NO_WRAP))
+                val s = KeystoreAes.cifrar(ALIAS, key.trim().toByteArray())
+                e.putString(slot + "key", s.dadosB64).putString(slot + "iv", s.ivB64)
             }.onFailure { Log.w(TAG, "não guardei a chave: ${it.javaClass.simpleName}") }
         }
         e.apply()
@@ -151,19 +143,8 @@ object SofyAi {
         val cif = p.getString(slot + "key", null) ?: return null
         val iv = p.getString(slot + "iv", null) ?: return null
         return runCatching {
-            val c = Cipher.getInstance("AES/GCM/NoPadding")
-            c.init(Cipher.DECRYPT_MODE, secret(), GCMParameterSpec(128, Base64.decode(iv, Base64.NO_WRAP)))
-            String(c.doFinal(Base64.decode(cif, Base64.NO_WRAP)))
+            String(KeystoreAes.decifrarB64(ALIAS, cif, iv))
         }.getOrNull()
-    }
-
-    private fun secret(): SecretKey {
-        val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-        (ks.getEntry(ALIAS, null) as? KeyStore.SecretKeyEntry)?.let { return it.secretKey }
-        val g = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
-        g.init(KeyGenParameterSpec.Builder(ALIAS, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
-            .setBlockModes(KeyProperties.BLOCK_MODE_GCM).setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE).setKeySize(256).build())
-        return g.generateKey()
     }
 
     private fun askedToday(ctx: Context): Int {

@@ -2,8 +2,6 @@ package br.paulo.tvlauncher.weather
 
 import android.util.Log
 import br.paulo.tvlauncher.alarm.FaixaDias
-import java.net.HttpURLConnection
-import java.net.URL
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -24,26 +22,18 @@ object OpenModelsSource {
     private const val TAG = "TvLauncher.OpenModels"
     const val URL_BASE = "https://api.sofaly.tv/v1/weather/open"
     const val FONTE = "open-models"
-    /** 503 = servidor sem a fonte configurada (só muda com um deploy): não pergunta de novo por 6 h. */
-    private const val PAUSA_MS = 6 * 3_600_000L
-    /** Falha passageira (sem rede, 502, 429): tenta de novo em 15 min. */
-    private const val PAUSA_CURTA_MS = 15 * 60_000L
-    /** O servidor guarda 30 min; aqui 15 min para a HOME, a Previsão e os avisos dividirem uma chamada. */
-    private const val GUARDA_MS = 15 * 60_000L
 
-    @Volatile private var pausaAte = 0L
-    private class Guardado(val chave: String, val corpo: String, val em: Long)
-    @Volatile private var guardado: Guardado? = null
+    private val chamada = SofalyWeatherCall(URL_BASE, TAG)
 
-    fun emPausa(agora: Long = System.currentTimeMillis()) = agora < pausaAte
+    fun emPausa(agora: Long = System.currentTimeMillis()) = chamada.emPausa(agora)
 
     /** Só para o teste de telas (ver [ClimaMet.esquecerCache]). */
-    fun esquecerCache() { guardado = null }
+    fun esquecerCache() = chamada.esquecerCache()
 
     /** Previsão do ponto no formato da Open-Meteo, ou null. Fora da thread da tela. */
     fun previsao(lat: Double, lon: Double, desdeAgora: Boolean, dias: Int = FaixaDias.DIAS): JSONObject? {
         if (emPausa()) return null
-        val corpo = buscar(lat, lon) ?: return null
+        val corpo = chamada.buscar(lat, lon) ?: return null
         return try {
             ajustar(JSONObject(corpo), dias, desdeAgora, WeatherConfig.USAR_FAHRENHEIT)
         } catch (e: Exception) {
@@ -52,34 +42,7 @@ object OpenModelsSource {
         }
     }
 
-    @Synchronized
-    private fun buscar(lat: Double, lon: Double): String? {
-        val chave = ClimaMet.coord(lat) + "," + ClimaMet.coord(lon)
-        val agora = System.currentTimeMillis()
-        guardado?.takeIf { it.chave == chave && agora - it.em < GUARDA_MS }?.let { return it.corpo }
-        val c = URL("$URL_BASE?lat=${ClimaMet.coord(lat)}&lon=${ClimaMet.coord(lon)}").openConnection() as HttpURLConnection
-        return try {
-            c.connectTimeout = 8000; c.readTimeout = 8000
-            c.setRequestProperty("User-Agent", ClimaMet.AGENTE)
-            br.paulo.tvlauncher.RelaySign.sign(c)   // cota do dia por TV (item 23)
-            if (c.responseCode == 200) {
-                c.inputStream.bufferedReader().use { it.readText() }.also { guardado = Guardado(chave, it, agora) }
-            } else {
-                val pausa = pausaPara(c.responseCode)
-                Log.i(TAG, "servidor respondeu ${c.responseCode}: MET Norway por ${pausa / 60_000} min")
-                pausaAte = agora + pausa
-                null
-            }
-        } catch (e: Exception) {
-            Log.w(TAG, "falhou: ${e.javaClass.simpleName}")
-            pausaAte = agora + PAUSA_CURTA_MS
-            null
-        } finally { c.disconnect() }
-    }
-
     // ---------------------------------------------------------------- lógica pura (OpenModelsSourceTest)
-
-    fun pausaPara(status: Int): Long = if (status == 503) PAUSA_MS else PAUSA_CURTA_MS
 
     private val TEMPERATURAS = setOf("temperature_2m", "apparent_temperature", "dew_point_2m", "temperature_2m_max", "temperature_2m_min")
 

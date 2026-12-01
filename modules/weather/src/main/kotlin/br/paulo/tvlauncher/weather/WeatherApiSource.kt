@@ -2,8 +2,6 @@ package br.paulo.tvlauncher.weather
 
 import android.util.Log
 import br.paulo.tvlauncher.alarm.FaixaDias
-import java.net.HttpURLConnection
-import java.net.URL
 import java.text.SimpleDateFormat
 import java.util.Locale
 import java.util.TimeZone
@@ -28,28 +26,21 @@ import org.json.JSONObject
 object WeatherApiSource {
     private const val TAG = "TvLauncher.WeatherApi"
     const val URL_BASE = "https://api.sofaly.tv/v1/weather"
-    /** Sem chave no servidor (503): não pergunta de novo por 6 h (a TV fica no MET Norway). */
-    private const val PAUSA_MS = 6 * 3_600_000L
-    /** Falha passageira (sem rede, 502 da WeatherAPI, 429 do limite do servidor): tenta de novo em 15 min. */
-    private const val PAUSA_CURTA_MS = 15 * 60_000L
     /** Exigido no plano Free da WeatherAPI (weatherapi.com/terms.aspx); a tela de Previsão mostra quando os dados vêm dela. */
     const val FONTE = "weatherapi.com"
-    /** O servidor guarda 30 min; aqui 15 min basta para a HOME (5 em 5 min), a Previsão e os avisos dividirem uma chamada. */
-    private const val GUARDA_MS = 15 * 60_000L
 
-    @Volatile private var pausaAte = 0L
-    private class Guardado(val chave: String, val corpo: String, val em: Long)
-    @Volatile private var guardado: Guardado? = null
+    private val chamada = SofalyWeatherCall(URL_BASE, TAG)
 
-    fun emPausa(agora: Long = System.currentTimeMillis()) = agora < pausaAte
+    fun emPausa(agora: Long = System.currentTimeMillis()) = chamada.emPausa(agora)
 
     /** Só para o teste de telas (ver [ClimaMet.esquecerCache]). */
-    fun esquecerCache() { guardado = null }
+    fun esquecerCache() = chamada.esquecerCache()
 
     /** Previsão do ponto no formato da Open-Meteo, ou null (sem servidor, sem chave, resposta estranha). Fora da thread da tela. */
     fun previsao(lat: Double, lon: Double, desdeAgora: Boolean, dias: Int = FaixaDias.DIAS): JSONObject? {
         if (emPausa()) return null
-        val corpo = buscar(lat, lon, dias) ?: return null
+        // Sem "days": o servidor sempre devolve todos os dias do plano (uma entrada de cache por lugar); [converter] corta.
+        val corpo = chamada.buscar(lat, lon) ?: return null
         return try {
             converter(JSONObject(corpo), System.currentTimeMillis(), lat, lon, dias, desdeAgora, WeatherConfig.USAR_FAHRENHEIT)
         } catch (e: Exception) {
@@ -58,37 +49,7 @@ object WeatherApiSource {
         }
     }
 
-    @Synchronized
-    private fun buscar(lat: Double, lon: Double, dias: Int): String? {
-        // Sem "days": o servidor sempre devolve todos os dias do plano contratado (uma entrada de cache por lugar) e o
-        // [converter] corta no que a tela pediu.
-        val chave = ClimaMet.coord(lat) + "," + ClimaMet.coord(lon)
-        val agora = System.currentTimeMillis()
-        guardado?.takeIf { it.chave == chave && agora - it.em < GUARDA_MS }?.let { return it.corpo }
-        val c = URL("$URL_BASE?lat=${ClimaMet.coord(lat)}&lon=${ClimaMet.coord(lon)}").openConnection() as HttpURLConnection
-        return try {
-            c.connectTimeout = 8000; c.readTimeout = 8000
-            c.setRequestProperty("User-Agent", ClimaMet.AGENTE)
-            br.paulo.tvlauncher.RelaySign.sign(c)   // cota do dia por TV (item 23)
-            if (c.responseCode == 200) {
-                c.inputStream.bufferedReader().use { it.readText() }.also { guardado = Guardado(chave, it, agora) }
-            } else {
-                val pausa = pausaPara(c.responseCode)
-                Log.i(TAG, "servidor respondeu ${c.responseCode}: MET Norway por ${pausa / 60_000} min")
-                pausaAte = agora + pausa
-                null
-            }
-        } catch (e: Exception) {
-            Log.w(TAG, "falhou: ${e.javaClass.simpleName}")
-            pausaAte = agora + PAUSA_CURTA_MS   // sem rede: tenta de novo logo
-            null
-        } finally { c.disconnect() }
-    }
-
     // ---------------------------------------------------------------- lógica pura (WeatherApiSourceTest)
-
-    /** 503 = servidor sem a chave (só muda com um deploy): pausa longa. Qualquer outra coisa é passageira. */
-    fun pausaPara(status: Int): Long = if (status == 503) PAUSA_MS else PAUSA_CURTA_MS
 
     /** Quantos dias a previsão convertida tem. */
     fun dias(j: JSONObject): Int = j.optJSONObject("daily")?.optJSONArray("time")?.length() ?: 0

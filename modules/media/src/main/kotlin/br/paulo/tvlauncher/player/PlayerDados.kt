@@ -128,28 +128,6 @@ object PlayerDados {
         })
     }
 
-    fun programasParaJson(programas: List<Programa>): String = JSONArray().apply {
-        programas.forEach { p ->
-            put(JSONObject().put("c", p.guiaId).put("i", p.inicio).put("f", p.fim).put("t", p.titulo).put("d", p.descricao).put("k", p.categoria))
-        }
-    }.toString()
-
-    /**
-     * O guia guardado em cache, se ele prestar. Um arquivo cortado no meio (TV desligada durante a gravação) vira lista
-     * vazia no programasDeJson; antes isso valia como "guia fresco" por 6 h e o player ficava sem programação. Agora
-     * vazio = null = "não serve, baixa de novo", igual aos canais, filmes e séries.
-     */
-    fun guiaDoCache(texto: String?): List<Programa>? = programasDeJson(texto).takeIf { it.isNotEmpty() }
-
-    fun programasDeJson(texto: String?): List<Programa> {
-        val a = runCatching { JSONArray(texto ?: return emptyList()) }.getOrNull() ?: return emptyList()
-        return (0 until a.length()).mapNotNull { i ->
-            val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val ini = o.optLong("i"); val fim = o.optLong("f")
-            if (fim <= ini) null else Programa(o.optString("c"), ini, fim, o.optString("t"), o.optString("d"), o.optString("k"))
-        }
-    }
-
     /**
      * Junta os canais de várias fontes numa lista só, sem número repetido: a 1ª fonte fica com os seus números;
      * as seguintes, se baterem, vão para depois do maior número usado (o usuário vê "Canal 1001" em vez de dois "1").

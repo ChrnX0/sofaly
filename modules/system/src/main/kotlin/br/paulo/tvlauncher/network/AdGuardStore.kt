@@ -1,15 +1,8 @@
 package br.paulo.tvlauncher.network
 
 import android.content.Context
-import android.security.keystore.KeyGenParameterSpec
-import android.security.keystore.KeyProperties
-import android.util.Base64
 import android.util.Log
-import java.security.KeyStore
-import javax.crypto.Cipher
-import javax.crypto.KeyGenerator
-import javax.crypto.SecretKey
-import javax.crypto.spec.GCMParameterSpec
+import br.paulo.tvlauncher.KeystoreAes
 
 /**
  * O que a ligação com a conta AdGuard DNS do dono guarda na TV (27/11/2026; lógica em [AdGuardDns], no :core).
@@ -78,13 +71,11 @@ object AdGuardStore {
 
     /** Grava a chave (já validada por [AdGuardDns.chaveValida]), cifrada. Trocar a chave esquece a ligação antiga. */
     fun definirChave(ctx: Context, chave: String): Boolean = try {
-        val c = Cipher.getInstance("AES/GCM/NoPadding")
-        c.init(Cipher.ENCRYPT_MODE, chaveDoKeystore())
-        val cifrada = c.doFinal(chave.toByteArray(Charsets.US_ASCII))
+        val s = KeystoreAes.cifrar(APELIDO, chave.toByteArray(Charsets.US_ASCII))
         val e = prefs(ctx).edit()
         if (chave.takeLast(4) != prefs(ctx).getString("chave_final", null)) e.remove("servidor").remove("aparelho").remove("host").remove("assinatura")
-        e.putString("chave_cifrada", Base64.encodeToString(cifrada, Base64.NO_WRAP))
-            .putString("chave_iv", Base64.encodeToString(c.iv, Base64.NO_WRAP))
+        e.putString("chave_cifrada", s.dadosB64)
+            .putString("chave_iv", s.ivB64)
             .putString("chave_final", chave.takeLast(4))
             .commit()
     } catch (e: Exception) {
@@ -98,9 +89,7 @@ object AdGuardStore {
         val cifrada = p.getString("chave_cifrada", null) ?: return null
         val iv = p.getString("chave_iv", null) ?: return null
         return try {
-            val c = Cipher.getInstance("AES/GCM/NoPadding")
-            c.init(Cipher.DECRYPT_MODE, chaveDoKeystore(), GCMParameterSpec(128, Base64.decode(iv, Base64.NO_WRAP)))
-            String(c.doFinal(Base64.decode(cifrada, Base64.NO_WRAP)), Charsets.US_ASCII)
+            String(KeystoreAes.decifrarB64(APELIDO, cifrada, iv), Charsets.US_ASCII)
         } catch (e: Exception) {
             Log.w(TAG, "não consegui decifrar a chave: ${e.javaClass.simpleName}")   // nunca a chave no log
             null
@@ -109,16 +98,4 @@ object AdGuardStore {
 
     /** Apaga tudo da TV (a conta AdGuard não é tocada: o servidor "Sofaly · …" fica lá para o dono apagar no site). */
     fun esquecer(ctx: Context) { prefs(ctx).edit().clear().commit() }
-
-    private fun chaveDoKeystore(): SecretKey {
-        val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-        (ks.getEntry(APELIDO, null) as? KeyStore.SecretKeyEntry)?.let { return it.secretKey }
-        val gerador = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
-        gerador.init(KeyGenParameterSpec.Builder(APELIDO, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
-            .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
-            .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-            .setKeySize(256)
-            .build())
-        return gerador.generateKey()
-    }
 }

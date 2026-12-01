@@ -17,7 +17,6 @@ import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.RenderersFactory
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
-import br.paulo.tvlauncher.mcp.Tunel
 
 /**
  * Motor único dos players (proposta C, item 10, 20/11/2026): a TV ao vivo e os filmes e séries montam o ExoPlayer do
@@ -73,7 +72,7 @@ object PlayerEngine {
  * Modo túnel com volta automática, igual nos dois players. O vídeo vai do decodificador direto para a tela, no tempo do
  * áudio (os decodificadores da Sala anunciam "tunneled-playback"). Se der erro de decodificador/áudio, ou se ficar
  * "carregando" com bastante coisa já baixada (visto na Sala 20/11: preso depois de pular, sem erro), desliga o túnel
- * neste aparelho (Tunel.desistir) e [reload] continua no modo comum, no mesmo ponto.
+ * neste aparelho (TunneledPlayback.desistir) e [reload] continua no modo comum, no mesmo ponto.
  */
 @OptIn(UnstableApi::class)
 class TunnelGuard(private val ctx: Context, private val handler: Handler, private val tag: String, private val reload: (ExoPlayer) -> Unit) {
@@ -85,7 +84,7 @@ class TunnelGuard(private val ctx: Context, private val handler: Handler, privat
     /** Pede o túnel (se [allowed] e se este aparelho não falhou com ele). Só vale com SurfaceView. */
     fun request(p: ExoPlayer, allowed: Boolean) {
         player = p; logged = false
-        on = allowed && Tunel.permitido(ctx)
+        on = allowed && TunneledPlayback.permitido(ctx)
         apply(p, on)
     }
 
@@ -99,7 +98,7 @@ class TunnelGuard(private val ctx: Context, private val handler: Handler, privat
     fun onError(p: ExoPlayer, code: Int, name: String): Boolean {
         if (!on || !FimDoVideo.erroDoTunel(code)) return false
         Log.w(tag, "túnel falhou ($name): volta ao modo comum")
-        Tunel.desistir(ctx)
+        TunneledPlayback.desistir(ctx)
         turnOff(p, reloadNow = true)
         return true
     }
@@ -120,7 +119,7 @@ class TunnelGuard(private val ctx: Context, private val handler: Handler, privat
         val ahead = p.bufferedPosition - p.currentPosition
         if (!FimDoVideo.tunelPreso(ahead)) return@Runnable
         Log.w(tag, "túnel preso carregando com ${ahead / 1000} s baixados: volta ao modo comum")
-        Tunel.desistir(ctx)
+        TunneledPlayback.desistir(ctx)
         turnOff(p, reloadNow = true)
     }
 

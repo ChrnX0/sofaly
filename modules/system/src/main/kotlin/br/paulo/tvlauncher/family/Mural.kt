@@ -71,9 +71,6 @@ object Mural {
         Lista.RECADOS -> c.copy(recados = emptyList(), lidos = emptyList())
     }
 
-    /** "Aniversário de Ana" / "Ana's birthday": título de evento de dia inteiro que é aniversário. */
-    fun eAniversario(titulo: String): Boolean = Lembretes.normalizar(titulo).let { "aniversario" in it || "birthday" in it }
-
     fun paraJson(c: Conteudo): JSONObject = JSONObject().put("compras", JSONArray(c.compras)).put("recados", JSONArray(c.recados))
         .put("lidos", JSONArray(c.lidos))
 

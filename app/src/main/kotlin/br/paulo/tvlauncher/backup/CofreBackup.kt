@@ -33,9 +33,6 @@ object CofreBackup {
     /** Senha aceita: 8 a 128 caracteres. Curta demais cairia em força bruta mesmo com o PBKDF2. */
     fun senhaValida(s: String): Boolean = s.length in 8..128
 
-    /** É um arquivo deste cofre? (só olha o envelope; não precisa da senha) */
-    fun eCifrado(texto: String): Boolean = runCatching { JSONObject(texto).optString("tipo") == TIPO }.getOrDefault(false)
-
     /**
      * Tranca [claro] com a [senha]. Com [recuperacao] (a chave PÚBLICA da chave de recuperação, elevação 19.6) sai a
      * versão 2: o texto é cifrado com uma chave aleatória (a "chave do arquivo"), e essa chave vai trancada duas vezes,

@@ -106,8 +106,6 @@ class ConfigLauncherActivity : Activity() {
         const val EXTRA_ABA = "aba"
         /** Termo para abrir já na busca dos ajustes (vem da busca da TV, Brainstorm item 13, 26/11/2026). */
         const val EXTRA_BUSCA = "busca"
-        /** Azulejo das abas técnicas (Sistema, Ajuda, Avançado): cinza quente, sem cor de área. */
-        const val AZULEJO_NEUTRO = 0xFFD9CFC2.toInt()   // índice da aba para abrir (ex.: o atalho "Conta" de outra tela)
         /** Índices das abas que outras telas abrem direto (a ordem mudou em 14/11/2026: use estes, não números). */
         const val ABA_CONTA = 1
         const val ABA_REMOTO = 5

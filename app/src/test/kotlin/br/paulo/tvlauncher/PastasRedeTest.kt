@@ -82,7 +82,7 @@ class PastasRedeTest {
     @Test fun contasNovasSobrevivemAoJson() {
         val c = ContaMidia("h1", ContaMidia.SFTP, "PC", "pc:2222", "home/ana", "ana", "s", token = "SHA256:abc")
         assertEquals(listOf(c), MidiaContas.deJson(MidiaContas.paraJson(listOf(c))))
-        for (t in listOf(ContaMidia.FTP, ContaMidia.FTPS, ContaMidia.NFS)) assertTrue(Pastas.ehPasta(c.copy(tipo = t)))
+        for (t in listOf(ContaMidia.FTP, ContaMidia.FTPS, ContaMidia.NFS)) assertTrue(t in Pastas.TIPOS)
     }
 
     // ------------------------------------------------------------ NFS por dentro

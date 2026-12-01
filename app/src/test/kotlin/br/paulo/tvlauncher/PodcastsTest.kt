@@ -19,9 +19,9 @@ class PodcastsTest {
     @Test
     fun assinaturasIdaEVolta() {
         val l = listOf(Podcasts.Assinatura(f, "Café", "Autor", "https://a.org/c.jpg", true, "\"e1\"", "Tue, 17 Nov 2026 09:00:00 GMT", 5, 4))
-        assertEquals(l, Podcasts.assinaturasDeJson(Podcasts.assinaturasParaJson(l)))
-        assertTrue(Podcasts.assinaturasDeJson("lixo").isEmpty())
-        assertTrue(Podcasts.assinaturasDeJson("""{"assinaturas":[{"url":"javascript:x","titulo":"y"}]}""").isEmpty())
+        assertEquals(l, Podcasts.assinaturasDeJsonOuNull(Podcasts.assinaturasParaJson(l)))
+        assertNull(Podcasts.assinaturasDeJsonOuNull("lixo"))   // arquivo estragado
+        assertTrue(Podcasts.assinaturasDeJsonOuNull("""{"assinaturas":[{"url":"javascript:x","titulo":"y"}]}""")!!.isEmpty())
     }
 
     @Test

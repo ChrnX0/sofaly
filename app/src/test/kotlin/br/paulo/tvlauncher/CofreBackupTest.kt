@@ -14,7 +14,6 @@ class CofreBackupTest {
 
     @Test fun abreComASenhaCerta() {
         val cofre = CofreBackup.trancar(texto, "senha-boa-123")
-        assertTrue(CofreBackup.eCifrado(cofre))
         assertFalse(cofre.contains("unifi"))          // nada em claro no arquivo
         assertEquals(texto, CofreBackup.abrir(cofre, "senha-boa-123"))
     }
@@ -37,6 +36,5 @@ class CofreBackupTest {
     @Test fun cadaBackupTemSalNovo() {
         assertNotEquals(CofreBackup.trancar(texto, "senha-boa-123"), CofreBackup.trancar(texto, "senha-boa-123"))
         assertFalse(CofreBackup.senhaValida("curta"))
-        assertFalse(CofreBackup.eCifrado("""{"versao":2}"""))
     }
 }

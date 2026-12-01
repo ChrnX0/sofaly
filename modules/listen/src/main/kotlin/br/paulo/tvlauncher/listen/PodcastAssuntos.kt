@@ -38,10 +38,6 @@ object PodcastAssuntos {
         LAZER("leisure", listOf("Leisure", "Games", "Video Games", "Hobbies", "Home & Garden", "Automotive", "Aviation",
             "Crafts", "Animation & Manga", "Fiction", "Drama", "Comedy Fiction", "Science Fiction")),
         ;
-
-        companion object {
-            fun deId(id: String?): Assunto? = entries.firstOrNull { it.id == id }
-        }
     }
 
     private val porNome: Map<String, Assunto> = HashMap<String, Assunto>().apply {
