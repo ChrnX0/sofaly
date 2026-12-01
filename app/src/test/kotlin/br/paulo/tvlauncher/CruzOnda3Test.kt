@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.family.LocalProfiles
 import br.paulo.tvlauncher.home.CruzLogica
 import br.paulo.tvlauncher.home.CruzOnda3
 import org.junit.Assert.assertEquals
@@ -33,6 +34,15 @@ class CruzOnda3Test {
         assertFalse("HOME muito depois de ligar", CruzOnda3.perguntaQuemVe(true, 2, 8 * hora, 10 * 60_000L, false))
         assertFalse("modo visita", CruzOnda3.perguntaQuemVe(true, 2, 8 * hora, 3000, true))
         assertFalse("desligado", CruzOnda3.perguntaQuemVe(false, 3, 8 * hora, 3000, false))
+    }
+
+    /** Perfis locais (01/12/2026): 1 conta Google + 1 pessoa sem conta já são dois perfis, a pergunta aparece. */
+    @Test fun quemEstaVendoContaOsPerfisLocais() {
+        val hora = 60 * 60_000L
+        val perfis = LocalProfiles.merge(listOf("ana@gmail.com"), listOf("p-bia-x7k2"))
+        assertEquals(2, perfis.size)
+        assertTrue(CruzOnda3.perguntaQuemVe(true, perfis.size, 8 * hora, 3000, false))
+        assertFalse("só a conta Google", CruzOnda3.perguntaQuemVe(true, listOf("ana@gmail.com").size, 8 * hora, 3000, false))
     }
 
 

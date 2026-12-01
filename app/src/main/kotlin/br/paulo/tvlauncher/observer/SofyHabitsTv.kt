@@ -135,7 +135,7 @@ object SofyHabitsTv {
      */
     fun whoIsWatching(ctx: Context, now: Long): String? {
         if (ModoVisita.ativo(ctx)) return null
-        val contas = Perfil.contas(ctx)
+        val contas = Perfil.perfis(ctx)   // perfis locais também (01/12/2026): a chave curta deles é o próprio id
         if (contas.size < 2) return null
         val active = profileKey(ctx)
         val fichas = AppProfileTv.opensByProfile(ctx)

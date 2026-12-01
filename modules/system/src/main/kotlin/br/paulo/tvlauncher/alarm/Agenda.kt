@@ -28,11 +28,12 @@ object Agenda {
     /**
      * As contas que a agenda mostra (ideia 32): com [Extras.Chave.AGENDA_TODAS] ligada (padrão), todas as contas Google
      * da TV juntas; desligada, só a do perfil ativo (como era). Modo visita: nenhuma (a agenda fica fechada).
+     * Um perfil local (sem conta Google, 01/12/2026) não tem agenda: só entra o perfil ativo que tem `@`.
      */
     fun contas(ctx: Context): List<String> = when {
         ModoVisita.ativo(ctx) -> emptyList()
-        Extras.ligado(ctx, Extras.Chave.AGENDA_TODAS) -> Perfil.contas(ctx).ifEmpty { listOfNotNull(Perfil.ativa(ctx)) }
-        else -> listOfNotNull(Perfil.ativa(ctx))
+        Extras.ligado(ctx, Extras.Chave.AGENDA_TODAS) -> Perfil.contas(ctx).ifEmpty { listOfNotNull(Perfil.ativa(ctx)?.takeIf { '@' in it }) }
+        else -> listOfNotNull(Perfil.ativa(ctx)?.takeIf { '@' in it })
     }
 
     /** Os eventos das contas da agenda ([contas]) entre [de] e [ate]. */

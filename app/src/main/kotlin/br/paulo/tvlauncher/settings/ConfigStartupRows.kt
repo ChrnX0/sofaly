@@ -24,7 +24,7 @@ internal fun ConfigLauncherActivity.linhasAoLigar(c: LinearLayout) {
         EntradasTv.eh(v) -> EntradasTv.listar(this).firstOrNull { it.chave == v }?.nome ?: v.removePrefix(EntradasTv.PREFIXO)
         else -> Cenas.appsInstalados(this)[v] ?: v
     }
-    val contas = Perfil.contas(this)
+    val contas = Perfil.perfis(this)   // contas Google + perfis locais (01/12/2026)
     val ativa = Perfil.ativa(this, contas)
     fun resumo(): String {
         val proprio = StartupApp.choiceForProfile(this, ativa)

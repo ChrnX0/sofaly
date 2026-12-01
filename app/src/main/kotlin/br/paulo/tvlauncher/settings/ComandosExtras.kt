@@ -27,6 +27,10 @@ import br.paulo.tvlauncher.SessaoJunto
 import br.paulo.tvlauncher.TesteTeclasActivity
 import br.paulo.tvlauncher.TocandoAgoraTv
 import br.paulo.tvlauncher.alarm.HoraDormir
+import br.paulo.tvlauncher.family.LocalProfileStore
+import br.paulo.tvlauncher.family.LocalProfiles
+import br.paulo.tvlauncher.family.Perfil
+import br.paulo.tvlauncher.family.PerfilCriancaTv
 import br.paulo.tvlauncher.family.RecadoImagem
 import br.paulo.tvlauncher.family.TravaRelogio
 import br.paulo.tvlauncher.games.TurmaDiscordTv
@@ -130,6 +134,10 @@ import java.io.File
  *                                          Sem "ligado": mostra o estado e a entrada que a LG mostra agora.
  *  - teto_noite                          teto de volume da noite: valor, desligado à mão, horário (Noite da casa), se vale agora.
  *  - lg_acordar --es entrada HDMI1         diz em que entrada da LG está o Chromecast (normalmente aprende sozinho).
+ * Perfis locais, pessoas sem conta Google (01/12/2026, LocalProfileStore):
+ *  - perfis                JSON com cada perfil (contas Google e locais): id, nome, local, criança, ativo
+ *  - perfil_local_criar --es nome X   cria um perfil local; devolve o id. Apagar por adb não existe, de propósito
+ *                                     (apagar leva os dados da pessoa e pede o PIN dos pais na TV).
  */
 object ComandosExtras {
     fun tratar(ctx: Context, i: Intent): String = when (i.getStringExtra("o")) {
@@ -187,6 +195,8 @@ object ComandosExtras {
         "tocando_acao" -> if (TocandoAgoraTv.controlar(ctx, i.getStringExtra("acao") ?: "")) "ok" else "nada tocando"
         // Ouvir (17/11/2026): o estado do nosso som aparece em "tocando"; aqui, parar de vez (alternar = tocando_acao).
         "ouvir_parar" -> if (OuvirEstado.ler(ctx) != null && OuvirEstado.comandar(ctx, OuvirEstado.PARAR)) "ok" else "nada tocando"
+        "perfis" -> perfisJson(ctx)
+        "perfil_local_criar" -> criarPerfilLocal(ctx, i.getStringExtra("nome"))
         "chave" -> Extras.Chave.values().firstOrNull { it.name == i.getStringExtra("nome") }?.let { c ->
             Extras.definir(ctx, c, i.getBooleanExtra("ligado", false))
             when (c) {
@@ -457,6 +467,30 @@ object ComandosExtras {
             "\ndiario_dns_erro=${DiarioDns.erro(ctx)}" + "\nrelogio_travado=${TravaRelogio.travado(ctx)}" +
             "\ncanal=${if (Atualizador.canalTeste(ctx)) "teste" else "normal"}"
         else -> "comando desconhecido; ver ComandosExtras.kt"
+    }
+
+    /** "perfis": a lista unida (Perfil.perfis), na ordem do painel rápido. */
+    private fun perfisJson(ctx: Context): String {
+        val todos = Perfil.perfis(ctx)
+        val ativa = Perfil.ativa(ctx, todos)
+        return org.json.JSONArray().apply {
+            for (id in todos) put(org.json.JSONObject()
+                .put("id", id)
+                .put("nome", Perfil.nome(ctx, id))
+                .put("local", Perfil.ehLocal(id))
+                .put("crianca", PerfilCriancaTv.eCrianca(ctx, id))
+                .put("ativo", id == ativa))
+        }.toString()
+    }
+
+    /** "perfil_local_criar --es nome X": cria e devolve o id, ou diz por que não criou. */
+    private fun criarPerfilLocal(ctx: Context, nome: String?): String {
+        if (Perfil.limparNome(nome) == null) return "falta o nome (--es nome X)"
+        val google = Perfil.contas(ctx).size
+        val locais = LocalProfileStore.list(ctx).size
+        if (!LocalProfiles.canCreate(google, locais))
+            return "não cabe mais um perfil (no máximo ${LocalProfiles.MAX} locais e ${LocalProfiles.MAX_TOTAL} no total; hoje $google Google + $locais locais)"
+        return LocalProfileStore.add(ctx, nome) ?: "não criou (sem id livre ou falha ao gravar)"
     }
 
     /** Tecla falsa (63): agenda o plano na thread principal, onde o sistema entrega as teclas de verdade. */

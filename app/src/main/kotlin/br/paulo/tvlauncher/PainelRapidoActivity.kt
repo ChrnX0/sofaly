@@ -428,9 +428,13 @@ class PainelRapidoActivity : Activity() {
         if (foco) setStroke(dp(Estilo.ANEL_DP), Estilo.TEXTO)
     }
 
-    /** As contas Google da TV como bolinhas (OK troca o perfil ativo) e o "+" (Configurações > Contas e perfis). */
+    /**
+     * Os perfis da TV como bolinhas (OK troca o perfil ativo) e o "+" (Configurações > Contas e perfis). Desde 01/12/2026
+     * são as contas Google e depois os perfis locais (Perfil.perfis): com a lista só das contas, o ativa() derrubaria
+     * um perfil local ativo para a primeira conta Google.
+     */
     private fun perfis(): View {
-        val contas = Perfil.contas(this)
+        val contas = Perfil.perfis(this)
         val ativa = Perfil.ativa(this, contas)
         val legenda = Estilo.texto(this, Estilo.Papel.LEGENDA, ativa?.let { Perfil.nome(this, it) } ?: getString(R.string.pp_sem_conta))
         val bolinhas = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; clipChildren = false }
@@ -496,7 +500,7 @@ class PainelRapidoActivity : Activity() {
                 v.background = if (foco) Estilo.fundoFocado(this@PainelRapidoActivity, Estilo.RAIO, Estilo.caixa(this@PainelRapidoActivity)) else Estilo.caixa(this@PainelRapidoActivity)
                 (v as TextView).setTextColor(when { !foco -> Estilo.TEXTO_2; Estilo.focoEscurece(this@PainelRapidoActivity) -> Estilo.TEXTO_NO_FOCO; else -> Estilo.TEXTO })
             }
-            visibility = if (contas.isEmpty()) View.GONE else View.VISIBLE
+            visibility = if (contas.isEmpty()) View.GONE else View.VISIBLE   // contas = perfis(): um perfil local também marca
         }
         mostrarCrianca()
         return LinearLayout(this).apply {

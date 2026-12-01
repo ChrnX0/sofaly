@@ -39,6 +39,18 @@ class SoSeTest {
         assertFalse(SoSe.vale(SoSe.Condicao.Perfil("ana@x.com"), e(perfil = null)))
     }
 
+    /** Perfil local (01/12/2026): o id sem "@" cabe no tamanho aceito (9..120) e vai e volta pelo JSON. */
+    @Test fun perfil_local() {
+        val c = SoSe.Condicao.de("perfil:p-ana-x7k2")!!
+        assertEquals(SoSe.Condicao.Perfil("p-ana-x7k2"), c)
+        assertTrue(SoSe.vale(c, e(perfil = "p-ana-x7k2")))
+        assertFalse(SoSe.vale(c, e()))
+        assertEquals(SoSe.Condicao.Perfil("p-abcd"), SoSe.Condicao.de("perfil:p-abcd"))   // o id mais curto (sem slug)
+        val m = mapOf(Gatilhos.Evento.CAMPAINHA to listOf(c))
+        assertEquals(m, SoSe.lerJson(SoSe.paraJson(m)))
+        assertEquals(5, SoSe.opcoes(listOf("p-ana-x7k2")).size)
+    }
+
     @Test fun todas_juntas_e_gravar() {
         val l = listOf(SoSe.Condicao.AlguemEmCasa, SoSe.Condicao.DepoisDoPorDoSol)
         assertFalse(SoSe.todas(l, e()))

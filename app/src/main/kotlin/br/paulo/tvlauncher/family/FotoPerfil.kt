@@ -67,11 +67,20 @@ object FotoPerfil {
         }
     }
 
-    /** "Fulano.Silva@gmail.com" -> "perfil-fulano.silva.jpg". Null se o nome tiver algo que não serve para arquivo. */
-    fun nomeArquivo(conta: String): String? {
+    /**
+     * "Fulano.Silva@gmail.com" -> "perfil-fulano.silva.jpg". Null se o nome tiver algo que não serve para arquivo.
+     *
+     * Perfil local (sem conta Google, 01/12/2026): o id "p-ana-x7k2" -> "perfil-p-ana-x7k2.jpg", o mesmo nome que o
+     * [PerfilAvatar] procura ("perfil-" + [Perfil.usuario], que num id sem `@` é o id inteiro). Por quê só com
+     * [conhecidos]: sem `@` qualquer texto vindo do navegador viraria nome de arquivo. Como: o id tem de estar em
+     * [conhecidos] (quem chama passa [Perfil.perfis]) E passar em [LocalProfiles.isLocal] (só `[a-z0-9-]` no formato
+     * de newId: nada de "/", ".." ou nome escondido). Sem [conhecidos] (o padrão) continua só conta Google.
+     */
+    fun nomeArquivo(conta: String, conhecidos: Collection<String> = emptyList()): String? {
         val u = Perfil.usuario(conta).lowercase()
         val ok = u.length in 1..64 && u.all { it in 'a'..'z' || it in '0'..'9' || it in "._+-" } && !u.startsWith(".")
-        return if (ok && '@' in conta) "perfil-$u.jpg" else null
+        val local = '@' !in conta && conta in conhecidos && LocalProfiles.isLocal(conta)
+        return if (ok && ('@' in conta || local)) "perfil-$u.jpg" else null
     }
 
     /** Os primeiros bytes dizem o tipo de verdade (a extensão e o Content-Type podem mentir). JPEG, PNG ou WebP. */
@@ -106,15 +115,18 @@ object FotoPerfil {
         prefs(ctx).edit().apply { if (sim) putBoolean("manual|" + conta.lowercase(), true) else remove("manual|" + conta.lowercase()) }.apply()
     }
 
-    /** O arquivo da foto desta conta, se existir (o mesmo que o [Perfil] lê). */
-    fun arquivo(ctx: Context, conta: String): File? {
+    /**
+     * O arquivo da foto desta conta, se existir (o mesmo que o [Perfil] lê). [conhecidos]: para um perfil local, a
+     * lista de perfis da TV ([nomeArquivo]); sem ela só vale conta Google.
+     */
+    fun arquivo(ctx: Context, conta: String, conhecidos: Collection<String> = emptyList()): File? {
         val pasta = ctx.getExternalFilesDir(null) ?: return null
-        return File(pasta, nomeArquivo(conta) ?: return null).takeIf { it.isFile }
+        return File(pasta, nomeArquivo(conta, conhecidos) ?: return null).takeIf { it.isFile }
     }
 
-    fun remover(ctx: Context, conta: String): Boolean {
+    fun remover(ctx: Context, conta: String, conhecidos: Collection<String> = emptyList()): Boolean {
         val pasta = ctx.getExternalFilesDir(null) ?: return false
-        val base = (nomeArquivo(conta) ?: return false).removeSuffix(".jpg")
+        val base = (nomeArquivo(conta, conhecidos) ?: return false).removeSuffix(".jpg")
         // Apaga também .jpeg/.png de mesmo nome (fotos antigas postas por adb), senão a bolinha continuaria com elas.
         val apagou = listOf("jpg", "jpeg", "png").map { File(pasta, "$base.$it").delete() }.any { it }
         marcarManual(ctx, conta, false)
@@ -126,9 +138,13 @@ object FotoPerfil {
     /**
      * Recebe uma imagem (do painel web ou do Google) e a guarda como a foto de [conta].
      * Devolve null se deu certo, ou o motivo (texto para mostrar à pessoa) se não deu.
+     * [conhecidos]: para um perfil local, a lista de perfis da TV ([nomeArquivo]); sem ela só vale conta Google.
      */
-    fun receber(ctx: Context, conta: String, tamanho: Long, corpo: InputStream, manual: Boolean): String? {
-        val nome = nomeArquivo(conta) ?: return "conta inválida"
+    fun receber(
+        ctx: Context, conta: String, tamanho: Long, corpo: InputStream, manual: Boolean,
+        conhecidos: Collection<String> = emptyList(),
+    ): String? {
+        val nome = nomeArquivo(conta, conhecidos) ?: return "conta inválida"
         if (tamanho > LIMITE_BYTES) return "foto maior que 8 MB"
         val pasta = ctx.getExternalFilesDir(null) ?: return "a TV está sem a pasta do launcher agora"
         pasta.mkdirs()

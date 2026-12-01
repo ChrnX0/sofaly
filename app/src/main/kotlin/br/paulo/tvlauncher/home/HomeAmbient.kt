@@ -135,7 +135,7 @@ internal fun MainActivity.vigiarTela() {
 internal fun MainActivity.talvezPerguntarQuemVe() {
     if (perguntouNestaVez || !homeNaFrente || isDestroyed) return
     val desde = android.os.SystemClock.elapsedRealtime() - acendeuEm
-    val contas = Perfil.contas(this)
+    val contas = Perfil.perfis(this)   // contas Google + perfis locais (01/12/2026)
     if (!CruzOnda3.perguntaQuemVe(CruzOnda3.ligado(this, CruzOnda3.CHAVE_QUEM), contas.size, dormiuMs, desde, ModoVisita.ativo(this))) {
         if (desde > CruzOnda3.QUEM_JANELA_MS) perguntouNestaVez = true
         return

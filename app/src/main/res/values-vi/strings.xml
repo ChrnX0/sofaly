@@ -173,6 +173,7 @@
     <string name="al_volume_nao_mexe">không đổi</string>
     <!-- PopupPerfil.kt -->
     <string name="pp_sem_conta">Không có tài khoản Google</string>
+    <string name="pp_pessoa">Người</string>
     <string name="pp_ativo">"  ·  đang dùng"</string>
     <string name="pp_adicionar">Thêm hồ sơ</string>
     <string name="pr_bt_controle">Điều khiển</string>

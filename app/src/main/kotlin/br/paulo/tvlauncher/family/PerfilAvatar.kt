@@ -31,7 +31,8 @@ object PerfilAvatar {
     @Synchronized
     fun avatar(contexto: Context, lado: Int, conta: String? = Perfil.ativa(contexto), todas: List<String>? = null): Bitmap {
         if (conta != null) {
-            val primeira = conta == (todas ?: Perfil.contas(contexto)).firstOrNull()
+            // O nome antigo perfil.jpg é só da primeira conta GOOGLE: um perfil local nunca o herda (01/12/2026).
+            val primeira = !Perfil.ehLocal(conta) && conta == (todas ?: Perfil.contas(contexto)).firstOrNull()
             val arquivo = acharFoto(contexto, conta, primeira)
             if (arquivo != null) {
                 val chave = "$conta|$lado|${arquivo.path}|${arquivo.lastModified()}"
@@ -43,7 +44,12 @@ object PerfilAvatar {
                 }
             }
         }
-        val inicial = conta?.firstOrNull()?.uppercaseChar()?.toString() ?: ""
+        // Perfil local: a inicial do nome da pessoa (do id "p-ana-x7k2" todo perfil viraria "P"). O cache é por letra
+        // (cor e desenho só dependem dela), então renomear para outra inicial já gera chave nova.
+        // Nome só de emoji não tem letra: fica o ícone de pessoa.
+        val letra = if (conta != null && Perfil.ehLocal(conta)) Perfil.nome(contexto, conta).firstOrNull { it.isLetterOrDigit() }
+            else conta?.firstOrNull()
+        val inicial = letra?.uppercaseChar()?.toString() ?: ""
         return cacheAvatar.getOrPut("inicial|$inicial|$lado") { desenharInicial(inicial, lado) }
     }
 

@@ -98,7 +98,7 @@ class AutomacoesActivity : Activity() {
             // Elevação 10.5: com cena escolhida, uma linha "só se" logo abaixo (◀ ▶ / OK trocam a condição).
             if (gatilhos[e] != null) {
                 lateinit var w: TextView
-                val opcoes = SoSe.opcoes(runCatching { Perfil.contas(this) }.getOrDefault(emptyList()))
+                val opcoes = SoSe.opcoes(runCatching { Perfil.perfis(this) }.getOrDefault(emptyList()))
                 fun girarSoSe(passo: Int) {
                     val m = Gatilhos.soSe(this).toMutableMap()
                     val atual = m[e].orEmpty()
@@ -170,7 +170,8 @@ class AutomacoesActivity : Activity() {
                 SoSe.Condicao.AlguemEmCasa -> getString(R.string.elv_ss_em_casa)
                 SoSe.Condicao.DepoisDoPorDoSol -> getString(R.string.elv_ss_noite)
                 SoSe.Condicao.DiaUtil -> getString(R.string.elv_ss_dia_util)
-                is SoSe.Condicao.Perfil -> getString(R.string.elv_ss_perfil, Perfil.usuario(c.conta))
+                // perfil local (01/12/2026): o nome da pessoa, nunca o id "p-ana-x7k2"
+                is SoSe.Condicao.Perfil -> getString(R.string.elv_ss_perfil, if (Perfil.ehLocal(c.conta)) Perfil.nome(this, c.conta) else Perfil.usuario(c.conta))
             }
         })
 
