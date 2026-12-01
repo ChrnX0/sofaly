@@ -307,7 +307,7 @@ class PrevisaoActivity : Activity() {
                 isFocusable = true
                 background = itemFoco(false)
                 contentDescription = "$hora, $tempH°, ${RainChance.texto(this@PrevisaoActivity, d.hChuva[i], modoChance)}"
-                setOnFocusChangeListener { v, f -> v.background = itemFoco(f) }
+                setOnFocusChangeListener { v, f -> v.background = itemFoco(f); Estilo.tingirNoFoco(v, f) }
             }
             item.addView(texto(18f, textoSuave).apply { text = hora; gravity = Gravity.CENTER; maxLines = 1 })
             item.addView(IconesClima.imagem(this, if (i == i0) iconeAgora else IconesClima.chave(d.hCodigo[i], eDiaNaHora(i), false)),
@@ -467,7 +467,7 @@ class PrevisaoActivity : Activity() {
         background = fundoCartao(false)
         isFocusable = true
         contentDescription = "$rotulo: $valor"
-        setOnFocusChangeListener { v, f -> v.background = fundoCartao(f) }
+        setOnFocusChangeListener { v, f -> v.background = fundoCartao(f); Estilo.tingirNoFoco(v, f) }
         setOnClickListener { irPara(1, descendo = true) }
         addView(LinearLayout(this@PrevisaoActivity).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
@@ -521,7 +521,7 @@ class PrevisaoActivity : Activity() {
         background = fundoCartao(false)
         if (focavel) {
             isFocusable = true
-            setOnFocusChangeListener { v, f -> v.background = fundoCartao(f) }
+            setOnFocusChangeListener { v, f -> v.background = fundoCartao(f); Estilo.tingirNoFoco(v, f) }
         }
         addView(Estilo.texto(context, Estilo.Papel.SECAO, titulo))   // nome de grupo no papel padrão
     }
