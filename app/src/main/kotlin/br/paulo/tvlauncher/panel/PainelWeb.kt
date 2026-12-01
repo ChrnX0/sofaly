@@ -1244,6 +1244,8 @@ object PainelWeb {
             "/api/adguard/services" -> if (req.metodo == "GET") return adguardServicos()
             "/api/adguard/stats" -> if (req.metodo == "GET") return adguardResumo(req)
             "/api/adguard/forget" -> if (req.metodo == "POST") return adguardEsquecer(token, ip)
+            "/api/adguard/pause" -> if (req.metodo == "POST") return adguardPausar(token, ip)
+            "/api/adguard/resume" -> if (req.metodo == "POST") return adguardRetomar(ip)
         }
 
         // /api/apps/<pacote>/<ação>

@@ -2325,6 +2325,12 @@ traduzirPainelCom({T:{
 "chave inválida (cole a chave inteira criada no AdGuard DNS)":"密钥无效（请粘贴在 AdGuard DNS 中创建的完整密钥）",
 "salve a chave antes":"请先保存密钥",
 "a TV ainda não está ligada ao AdGuard":"电视尚未连接到 AdGuard",
+"Pausar o bloqueio por 5 min":"暂停拦截 5 分钟",
+"Voltar a bloquear agora":"立即恢复拦截",
+"Para quando um app ou site não abre. O bloqueio volta sozinho em 5 minutos.":"当某个应用或网站打不开时使用。5 分钟后拦截会自动恢复。",
+"Pausar":"暂停",
+"a TV não está usando o DNS do AdGuard agora":"电视目前没有使用 AdGuard DNS",
+"não consegui trocar o DNS da TV":"无法更改电视的 DNS",
 },P:[
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","有效期至 $1。指纹（与另一台设备上面板中的指纹核对）："],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","还有 $1 天过期。请在面板中生成新证书（远程访问，“安装为应用(https)”卡片）并重新安装。"],
@@ -2538,4 +2544,5 @@ traduzirPainelCom({T:{
 ["^\\(guardada: (.+)\\)$","（已保存：$1）"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","最近 24 小时：$1 次查询，$2 次被拦截（$3%）。"],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1：$2（$3 次被拦截）"],
+["^Bloqueio pausado até (.+)\\.$","拦截已暂停至 $1。"],
 ]});

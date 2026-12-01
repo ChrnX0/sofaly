@@ -2325,6 +2325,12 @@ traduzirPainelCom({T:{
 "chave inválida (cole a chave inteira criada no AdGuard DNS)":"अमान्य कुंजी (AdGuard DNS में बनी पूरी कुंजी चिपकाएँ)",
 "salve a chave antes":"पहले कुंजी सहेजें",
 "a TV ainda não está ligada ao AdGuard":"टीवी अभी AdGuard से नहीं जुड़ा है",
+"Pausar o bloqueio por 5 min":"ब्लॉकिंग 5 मिनट के लिए रोकें",
+"Voltar a bloquear agora":"अभी फिर से ब्लॉक करें",
+"Para quando um app ou site não abre. O bloqueio volta sozinho em 5 minutos.":"जब कोई ऐप या साइट न खुले। ब्लॉकिंग 5 मिनट में अपने आप लौट आती है।",
+"Pausar":"रोकें",
+"a TV não está usando o DNS do AdGuard agora":"TV अभी AdGuard DNS का उपयोग नहीं कर रहा",
+"não consegui trocar o DNS da TV":"TV का DNS नहीं बदल सका",
 },P:[
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","$1 तक मान्य। फ़िंगरप्रिंट (किसी दूसरे डिवाइस पर पैनल वाले से मिलाएँ):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","समाप्त होने में $1 दिन बाकी हैं। पैनल में नया बनाएँ (रिमोट एक्सेस, \"ऐप के रूप में इंस्टॉल करें (https)\" कार्ड) और फिर से इंस्टॉल करें।"],
@@ -2538,4 +2544,5 @@ traduzirPainelCom({T:{
 ["^\\(guardada: (.+)\\)$","(सहेजी गई: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","पिछले 24 घंटे: $1 क्वेरी, $2 रोकी गईं ($3%)।"],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 रोकी गईं)"],
+["^Bloqueio pausado até (.+)\\.$","ब्लॉकिंग $1 तक रुकी है।"],
 ]});

@@ -2325,6 +2325,12 @@ traduzirPainelCom({T:{
 "chave inválida (cole a chave inteira criada no AdGuard DNS)":"cheie nevalidă (lipește întreaga cheie creată în AdGuard DNS)",
 "salve a chave antes":"salvează mai întâi cheia",
 "a TV ainda não está ligada ao AdGuard":"televizorul nu este încă conectat la AdGuard",
+"Pausar o bloqueio por 5 min":"Pune blocarea pe pauză 5 min",
+"Voltar a bloquear agora":"Blochează din nou acum",
+"Para quando um app ou site não abre. O bloqueio volta sozinho em 5 minutos.":"Pentru când o aplicație sau un site nu se deschide. Blocarea revine singură în 5 minute.",
+"Pausar":"Pauză",
+"a TV não está usando o DNS do AdGuard agora":"televizorul nu folosește acum DNS-ul AdGuard",
+"não consegui trocar o DNS da TV":"nu am putut schimba DNS-ul televizorului",
 },P:[
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","Valabil până la $1. Amprentă (comparați-o cu cea din panou pe alt dispozitiv):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","Mai sunt $1 zile până expiră. Generați unul nou în panou (Acces de la distanță, cardul „Instalați ca aplicație (https)”) și instalați-l din nou."],
@@ -2538,4 +2544,5 @@ traduzirPainelCom({T:{
 ["^\\(guardada: (.+)\\)$","(salvată: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","Ultimele 24 h: $1 interogări, $2 blocate ($3%)."],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 blocate)"],
+["^Bloqueio pausado até (.+)\\.$","Blocare pe pauză până la $1."],
 ]});

@@ -2325,6 +2325,12 @@ traduzirPainelCom({T:{
 "chave inválida (cole a chave inteira criada no AdGuard DNS)":"kunci tidak valid (tempel seluruh kunci yang dibuat di AdGuard DNS)",
 "salve a chave antes":"simpan kuncinya dulu",
 "a TV ainda não está ligada ao AdGuard":"TV belum terhubung ke AdGuard",
+"Pausar o bloqueio por 5 min":"Jeda pemblokiran 5 menit",
+"Voltar a bloquear agora":"Blokir lagi sekarang",
+"Para quando um app ou site não abre. O bloqueio volta sozinho em 5 minutos.":"Untuk saat aplikasi atau situs tidak mau terbuka. Pemblokiran kembali sendiri dalam 5 menit.",
+"Pausar":"Jeda",
+"a TV não está usando o DNS do AdGuard agora":"TV sedang tidak memakai DNS AdGuard",
+"não consegui trocar o DNS da TV":"tidak bisa mengubah DNS TV",
 },P:[
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","Berlaku sampai $1. Sidik jari (cocokkan dengan yang ada di panel pada perangkat lain):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","Tersisa $1 hari sebelum kedaluwarsa. Buat yang baru di panel (Akses jarak jauh, kartu \"Pasang sebagai aplikasi (https)\") lalu pasang lagi."],
@@ -2538,4 +2544,5 @@ traduzirPainelCom({T:{
 ["^\\(guardada: (.+)\\)$","(tersimpan: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","24 jam terakhir: $1 kueri, $2 diblokir ($3%)."],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 diblokir)"],
+["^Bloqueio pausado até (.+)\\.$","Pemblokiran dijeda sampai $1."],
 ]});

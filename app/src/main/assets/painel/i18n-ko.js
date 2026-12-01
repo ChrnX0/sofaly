@@ -2325,6 +2325,12 @@ traduzirPainelCom({T:{
 "chave inválida (cole a chave inteira criada no AdGuard DNS)":"잘못된 키입니다(AdGuard DNS에서 만든 키 전체를 붙여넣으세요)",
 "salve a chave antes":"먼저 키를 저장하세요",
 "a TV ainda não está ligada ao AdGuard":"TV가 아직 AdGuard에 연결되지 않았습니다",
+"Pausar o bloqueio por 5 min":"차단 5분 일시 중지",
+"Voltar a bloquear agora":"지금 다시 차단",
+"Para quando um app ou site não abre. O bloqueio volta sozinho em 5 minutos.":"앱이나 사이트가 열리지 않을 때. 차단은 5분 뒤 자동으로 돌아옵니다.",
+"Pausar":"일시 중지",
+"a TV não está usando o DNS do AdGuard agora":"TV가 지금 AdGuard DNS를 사용하지 않습니다",
+"não consegui trocar o DNS da TV":"TV의 DNS를 바꾸지 못했습니다",
 },P:[
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","$1까지 유효. 지문(다른 기기의 패널에 표시된 것과 비교하세요):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","만료까지 $1일 남았습니다. 패널에서 새로 만들고(원격 액세스, \"앱으로 설치(https)\" 카드) 다시 설치하세요."],
@@ -2538,4 +2544,5 @@ traduzirPainelCom({T:{
 ["^\\(guardada: (.+)\\)$","(저장됨: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","최근 24시간: 쿼리 $1건, 차단 $2건($3%)."],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 (차단 $3)"],
+["^Bloqueio pausado até (.+)\\.$","$1까지 차단 일시 중지됨."],
 ]});

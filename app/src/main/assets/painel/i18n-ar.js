@@ -2325,6 +2325,12 @@ traduzirPainelCom({T:{
 "chave inválida (cole a chave inteira criada no AdGuard DNS)":"مفتاح غير صالح (الصق المفتاح كاملًا كما أُنشئ في AdGuard DNS)",
 "salve a chave antes":"احفظ المفتاح أولًا",
 "a TV ainda não está ligada ao AdGuard":"التلفاز غير مرتبط بـ AdGuard بعد",
+"Pausar o bloqueio por 5 min":"إيقاف الحظر مؤقتًا 5 دقائق",
+"Voltar a bloquear agora":"الحظر مرة أخرى الآن",
+"Para quando um app ou site não abre. O bloqueio volta sozinho em 5 minutos.":"عندما لا يفتح تطبيق أو موقع. يعود الحظر تلقائيًا بعد 5 دقائق.",
+"Pausar":"إيقاف مؤقت",
+"a TV não está usando o DNS do AdGuard agora":"التلفاز لا يستخدم DNS ‏AdGuard الآن",
+"não consegui trocar o DNS da TV":"تعذّر تغيير DNS التلفاز",
 },P:[
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","صالحة حتى $1. البصمة (قارنها ببصمة اللوحة على جهاز آخر):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","بقي $1 يومًا على انتهاء الصلاحية. أنشئ شهادة جديدة من اللوحة (الوصول عن بُعد، بطاقة \"التثبيت كتطبيق (https)\") وثبّتها من جديد."],
@@ -2538,4 +2544,5 @@ traduzirPainelCom({T:{
 ["^\\(guardada: (.+)\\)$","(محفوظ: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","آخر 24 ساعة: $1 استعلام، $2 محظور ($3%)."],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 محظور)"],
+["^Bloqueio pausado até (.+)\\.$","الحظر متوقف مؤقتًا حتى $1."],
 ]});

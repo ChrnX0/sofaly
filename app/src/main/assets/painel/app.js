@@ -2111,15 +2111,24 @@ $('btnCarregarTv').addEventListener('click', async () => {
 // ---------- AdGuard DNS (conta do dono; AdGuardTv.kt) ----------
 
 let adgServicos = new Set();
+let adgFimPausa = 0;
 
 function desenharAdGuard(r) {
   $('campoChaveAdGuard').value = '';
   $('chaveAtualAdGuard').textContent = r.chave ? `(guardada: ${r.chave})` : '(nenhuma guardada)';
-  $('btnLigarAdGuard').hidden = !r.chave || (r.ligada && r.dnsAtivo);
+  // Pausa de 5 min (AdGuardPause.kt): a TV apaga a pausa quando o bloqueio volta. Passou da hora e ainda está aqui =
+  // a TV ainda não conseguiu devolver (sem rede, alarme perdido): continua "pausado", com o botão de voltar a bloquear.
+  const pausado = !!(r.ligada && r.pausaAte);
+  clearTimeout(adgFimPausa);
+  if (pausado) adgFimPausa = setTimeout(carregarAdGuard, Math.min(Math.max(r.pausaAte - Date.now() + 5000, 30000), 6 * 60000));
+  $('btnLigarAdGuard').hidden = !r.chave || (r.ligada && r.dnsAtivo) || pausado;
+  $('btnPausarAdGuard').hidden = !(r.ligada && r.dnsAtivo) || pausado;
+  $('btnRetomarAdGuard').hidden = !pausado;
   $('btnEsquecerAdGuard').hidden = !r.chave;
   $('familiaAdGuard').hidden = !r.ligada;
   $('estadoAdGuard').textContent = !r.chave ? 'Sem chave.'
     : !r.ligada ? 'Chave guardada. Falta ligar a TV.'
+    : pausado ? `Bloqueio pausado até ${new Date(r.pausaAte).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}.`
     : r.dnsAtivo ? 'Ligada: o DNS da TV passa pelo AdGuard.'
     : 'Ligada à conta, mas o DNS da TV não está no AdGuard agora.';
   const f = r.familia;
@@ -2172,6 +2181,18 @@ $('btnLigarAdGuard').addEventListener('click', async () => {
     mostrar($('statusAdGuard'), r.resolveu ? 'Salvo.' : 'O DNS do AdGuard não respondeu; a TV voltou ao DNS de antes.');
     if (r.ligada) carregarResumoAdGuard();
   } catch (e) { mostrar($('statusAdGuard'), textoErro(e)); }
+});
+
+// Pausar: com o controle dos pais ligado, a TV pede o PIN (o confirmar mostra o campo quando a resposta pede).
+$('btnPausarAdGuard').addEventListener('click', async () => {
+  const r = await confirmar('Pausar o bloqueio por 5 min',
+    'Para quando um app ou site não abre. O bloqueio volta sozinho em 5 minutos.',
+    'Pausar', () => chamar('POST', '/api/adguard/pause'), false);
+  if (r) desenharAdGuard(r);
+});
+
+$('btnRetomarAdGuard').addEventListener('click', async () => {
+  try { desenharAdGuard(await chamar('POST', '/api/adguard/resume')); } catch (e) { mostrar($('statusAdGuard'), textoErro(e)); }
 });
 
 $('btnServicosAdGuard').addEventListener('click', async () => {

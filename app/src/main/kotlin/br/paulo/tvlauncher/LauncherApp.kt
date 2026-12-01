@@ -132,6 +132,9 @@ class LauncherApp : Application() {
             // Modo hóspede (degrau 2): atualizar o app apaga os alarmes; reagenda a hora da saída.
             Fundo.rodar("vitais") { runCatching { VitaisTv.aoIniciar(this) } }   // degrau 2: quedas e travadas por dia
             Fundo.rodar("hospede") { runCatching { ModoHospede.agendar(this) }; runCatching { AgendaPerfisTv.agendar(this) } }
+            // Pausa de 5 min do AdGuard DNS: boot, atualização ou parada forçada apagam o alarme que devolve o bloqueio.
+            // Vencida volta a bloquear já (ou assim que houver rede); senão reagenda (AdGuardTv.conferirPausa).
+            Fundo.rodar("adguard-pausa") { runCatching { br.paulo.tvlauncher.network.AdGuardTv.conferirPausa(this) } }
             // Pen drive (ExternalStore, Paulo 29/11/2026): 2 min depois de abrir, pede as pastas uma vez. Com pen drive,
             // isso apaga o catálogo velho do interno e MOVE as fotos do descanso, sem esperar alguém abrir o player,
             // o protetor ou o painel. Sem isso, a Sala ficou com 7,4 MB de fotos e 6,9 MB de catálogo no interno depois
