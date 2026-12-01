@@ -36,7 +36,6 @@
     <string name="al_apagar_q">Apagar o alarme das %1$s?</string>
     <string name="al_salvo">Alarme salvo: %1$s</string>
     <string name="al_resumo">Toca %1$s</string>
-    <string name="al_resumo_desligado">Desligado: não vai tocar</string>
     <string name="al_op_hora">Hora</string>
     <string name="al_op_minuto">Minuto</string>
 </resources>

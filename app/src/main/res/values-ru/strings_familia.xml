@@ -13,7 +13,6 @@
     <string name="tela_acabou">Экранное время на сегодня закончилось. До завтра!</string>
     <string name="tela_5min">На сегодня осталось 5 минут экранного времени</string>
     <string name="tela_pin">PIN для изменения экранного времени</string>
-    <string name="tela_cota_linha">Экранное время в день: %1$s (осталось сегодня: %2$s)</string>
     <string name="tela_mais">Добавить %1$d мин сегодня</string>
     <string name="tela_mais_ok">+%1$d мин на сегодня</string>
     <string name="tela_h">ч</string>

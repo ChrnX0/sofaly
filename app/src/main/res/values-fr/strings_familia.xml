@@ -13,7 +13,6 @@
     <string name="tela_acabou">Le temps d’écran du jour est terminé. À demain !</string>
     <string name="tela_5min">Il reste 5 minutes de temps d’écran aujourd’hui</string>
     <string name="tela_pin">PIN pour changer le temps d’écran</string>
-    <string name="tela_cota_linha">Temps d’écran par jour : %1$s (reste aujourd’hui : %2$s)</string>
     <string name="tela_mais">Donner %1$d minutes de plus aujourd’hui</string>
     <string name="tela_mais_ok">%1$d minutes de plus pour aujourd’hui</string>
     <string name="tela_h">h</string>

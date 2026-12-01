@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">Hiện trên mọi ứng dụng khi khả năng mưa vượt %1$d%% trong %2$d giờ tới</string>
     <string name="cl_protetor">Trình bảo vệ màn hình</string>
     <string name="cl_protetor_det">Thời gian chờ trước khi bật trình bảo vệ màn hình</string>
-    <string name="cl_widget_faixa">Dải kính mờ</string>
-    <string name="cl_widget_cartoes">Thẻ</string>
-    <string name="cl_widget_solto">Không khung</string>
-    <string name="cl_linha_baixo">Tiện ích trình bảo vệ màn hình</string>
     <string name="cl_desligar">Tắt khi không dùng</string>
     <string name="cl_desligar_det">Video đang phát được tính là đang dùng; báo trước 60 giây</string>
     <string name="cl_visita_det">Ẩn hồ sơ, lịch và các ứng dụng được đánh dấu bên dưới</string>

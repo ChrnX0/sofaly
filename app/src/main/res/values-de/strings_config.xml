@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">Erscheint über jeder App, wenn die Wahrscheinlichkeit in den nächsten %2$d h über %1$d%% steigt</string>
     <string name="cl_protetor">Bildschirmschoner</string>
     <string name="cl_protetor_det">Leerlaufzeit, bevor der Bildschirmschoner startet</string>
-    <string name="cl_widget_faixa">Glasleiste</string>
-    <string name="cl_widget_cartoes">Karten</string>
-    <string name="cl_widget_solto">Ohne Rahmen</string>
-    <string name="cl_linha_baixo">Widgets des Bildschirmschoners</string>
     <string name="cl_desligar">Bei Nichtnutzung ausschalten</string>
     <string name="cl_desligar_det">Ein laufendes Video zählt als Nutzung; warnt 60 s vorher</string>
     <string name="cl_visita_det">Blendet Profil, Kalender und die unten markierten Apps aus</string>

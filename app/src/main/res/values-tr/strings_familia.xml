@@ -13,7 +13,6 @@
     <string name="tela_acabou">Bugünkü ekran süresi bitti. Yarın görüşürüz!</string>
     <string name="tela_5min">Bugün 5 dakika ekran süresi kaldı</string>
     <string name="tela_pin">Ekran süresini değiştirmek için PIN</string>
-    <string name="tela_cota_linha">Günlük ekran süresi: %1$s (bugün kalan: %2$s)</string>
     <string name="tela_mais">Bugün %1$d dakika daha ver</string>
     <string name="tela_mais_ok">Bugün için %1$d dakika daha</string>
     <string name="tela_h">sa</string>

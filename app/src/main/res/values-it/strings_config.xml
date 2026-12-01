@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">Compare sopra qualsiasi app quando la probabilità supera il %1$d%% nelle prossime %2$d h</string>
     <string name="cl_protetor">Salvaschermo</string>
     <string name="cl_protetor_det">Tempo di inattività prima del salvaschermo</string>
-    <string name="cl_widget_faixa">Striscia di vetro</string>
-    <string name="cl_widget_cartoes">Schede</string>
-    <string name="cl_widget_solto">Senza riquadro</string>
-    <string name="cl_linha_baixo">Widget del salvaschermo</string>
     <string name="cl_desligar">Spegni se inattiva</string>
     <string name="cl_desligar_det">Un video in riproduzione conta come uso; avvisa 60 s prima</string>
     <string name="cl_visita_det">Nasconde il profilo, il calendario e le app segnate qui sotto</string>

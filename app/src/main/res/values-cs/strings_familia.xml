@@ -13,7 +13,6 @@
     <string name="tela_acabou">Dnešní čas u obrazovky skončil. Uvidíme se zítra!</string>
     <string name="tela_5min">Dnes zbývá 5 minut času u obrazovky</string>
     <string name="tela_pin">PIN pro změnu času u obrazovky</string>
-    <string name="tela_cota_linha">Čas u obrazovky denně: %1$s (dnes zbývá: %2$s)</string>
     <string name="tela_mais">Dát dnes o %1$d minut víc</string>
     <string name="tela_mais_ok">O %1$d minut víc pro dnešek</string>
     <string name="tela_h">h</string>

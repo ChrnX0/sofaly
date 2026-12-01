@@ -63,7 +63,6 @@
     <string name="dl_desliga_em">Телевізор вимкнеться через %1$s.</string>
     <string name="dl_atalho_voz">Голосова команда</string>
     <string name="mcp_olhou_tela">Claude подивився на екран</string>
-    <string name="pg_max_min">макс. %1$d° · мін. %2$d°</string>
     <string name="pg_compras">Список покупок</string>
     <string name="cf_negar">Відхилити</string>
     <string name="cf_permitir">Дозволити</string>

@@ -12,7 +12,6 @@
     <string name="pod_de">%1$s de %2$s</string>
     <string name="pod_velocidade">Velocidad</string>
     <string name="pod_silencio">Saltar silencios</string>
-    <string name="pod_silencio_det">Quita las pausas del habla</string>
     <string name="pod_ligado">activado</string>
     <string name="pod_desligado">desactivado</string>
     <string name="pod_continuar">Continuar</string>
@@ -36,7 +35,6 @@
     <string name="pod_adicionando">Agregando el podcast…</string>
     <string name="pod_adicionado">Podcast agregado</string>
     <string name="pod_nao_deu">No se pudo agregar: %s</string>
-    <string name="pod_horas">%1$d h %2$s</string>
     <string name="pod_minutos">%d min</string>
     <string name="pod_hoje">hoy</string>
     <string name="pod_ontem">ayer</string>

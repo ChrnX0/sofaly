@@ -36,7 +36,6 @@
     <string name="al_apagar_q">Usunąć budzik %1$s?</string>
     <string name="al_salvo">Budzik zapisany: %1$s</string>
     <string name="al_resumo">Zadzwoni %1$s</string>
-    <string name="al_resumo_desligado">Wyłączony: nie zadzwoni</string>
     <string name="al_op_hora">Godzina</string>
     <string name="al_op_minuto">Minuta</string>
 </resources>

@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">Bármely alkalmazás fölött megjelenik, ha az esély %1$d%% fölé megy a következő %2$d órában</string>
     <string name="cl_protetor">Képernyővédő</string>
     <string name="cl_protetor_det">Tétlenségi idő a képernyővédő indulása előtt</string>
-    <string name="cl_widget_faixa">Üvegsáv</string>
-    <string name="cl_widget_cartoes">Kártyák</string>
-    <string name="cl_widget_solto">Doboz nélkül</string>
-    <string name="cl_linha_baixo">Képernyővédő widgetjei</string>
     <string name="cl_desligar">Kikapcsolás tétlenség esetén</string>
     <string name="cl_desligar_det">A lejátszott videó használatnak számít; 60 mp-cel előtte figyelmeztet</string>
     <string name="cl_visita_det">Elrejti a profilt, a naptárat és a lent bejelölt alkalmazásokat</string>

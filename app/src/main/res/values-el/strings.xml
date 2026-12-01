@@ -188,11 +188,9 @@
     <string name="cal_dia_todo">Ολοήμερο</string>
     <string name="cal_sem_titulo">(χωρίς τίτλο)</string>
     <!-- ProtetorTela.kt -->
-    <string name="pt_chovendo">"  ·  βρέχει"</string>
     <string name="pt_lua">Σελήνη</string>
     <string name="pt_sol">Ήλιος</string>
     <string name="pt_umidade">Υγρασία</string>
-    <string name="pt_chuva">Βροχή</string>
     <!-- IconesClima.kt -->
     <string name="cl_chuva">Βροχή</string>
     <string name="cl_limpo">Καθαρός ουρανός</string>
@@ -242,7 +240,6 @@
     <string name="pv_max_min">μέγ. %1$d°   ελάχ. %2$d°   ·   αίσθηση %3$d°</string>
     <string name="pv_24h">Επόμενες 24 ώρες</string>
     <string name="pv_agora">Τώρα</string>
-    <string name="pv_chance">Πιθανότητα βροχής</string>
     <string name="pv_7d">Επόμενες 9 ημέρες</string>
     <string name="pv_hoje">Σήμερα</string>
     <string name="pv_mais_quente">Πιο ζεστά</string>
@@ -636,30 +633,9 @@
     <string name="rede_plex_sem_servidor">Αυτός ο λογαριασμός Plex δεν έχει διακομιστή.</string>
     <string name="rede_plex_inacessivel">Ο διακομιστής βρέθηκε στον λογαριασμό, αλλά δεν απάντησε από εδώ. Ελέγξτε ότι είναι ανοιχτός και στο ίδιο δίκτυο.</string>
     <string name="rede_plex_varios">Προστέθηκαν %1$d διακομιστές Plex.</string>
-    <string name="pg_amanha">Αύριο</string>
     <string name="pg_recado">Μήνυμα</string>
-    <string name="pg_app_despertador">Ξυπνητήρι</string>
-    <string name="pg_bom_dia">Καλημέρα</string>
-    <string name="pg_boa_tarde">Καλό απόγευμα</string>
-    <string name="pg_boa_noite">Καλησπέρα</string>
     <string name="pg_agora">τώρα</string>
-    <string name="pg_ontem">χθες</string>
-    <string name="pg_mais_notif">+%1$d ειδοποιήσεις</string>
-    <string name="pg_dia_todo">σήμερα</string>
-    <string name="pg_hoje_as">σήμερα στις %1$s</string>
-    <string name="pg_amanha_as">αύριο στις %1$s</string>
     <!-- Widgets de baixo do protetor (15/11/2026, WidgetsProtetor.kt) -->
-    <string name="pw_agora">Τώρα</string>
-    <string name="pw_proximas_horas">Επόμενες ώρες</string>
-    <string name="pw_hoje">Σήμερα</string>
-    <string name="pw_chuva_pct">%1$d%% πιθανότητα βροχής</string>
-    <string name="pw_umidade_pct">%1$d%% υγρασία</string>
-    <string name="pw_ate_umas">%1$s ως τις %2$s περίπου</string>
-    <string name="pw_chuva_pelas">%1$s, βροχή γύρω στις %2$s</string>
-    <string name="pw_chuva_segue">%1$s τις επόμενες ώρες</string>
-    <string name="pw_amanha_frase">Αύριο %1$d°, %2$s</string>
-    <string name="pw_nasce">ανατολή %1$s</string>
-    <string name="pw_poe">δύση %1$s</string>
     <!-- Painel rápido (PainelRapidoActivity, 11/11/2026) -->
     <string name="pr_notificacoes">Ειδοποιήσεις</string>
     <string name="pr_sem_notificacoes">Καμία ειδοποίηση</string>

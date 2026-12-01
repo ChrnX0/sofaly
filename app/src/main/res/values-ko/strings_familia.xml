@@ -13,7 +13,6 @@
     <string name="tela_acabou">오늘의 화면 시간이 끝났습니다. 내일 만나요!</string>
     <string name="tela_5min">오늘 화면 시간이 5분 남았습니다</string>
     <string name="tela_pin">화면 시간 변경 시 PIN</string>
-    <string name="tela_cota_linha">하루 화면 시간: %1$s(오늘 남은 시간: %2$s)</string>
     <string name="tela_mais">오늘 %1$d분 더 주기</string>
     <string name="tela_mais_ok">오늘 %1$d분 추가</string>
     <string name="tela_h">시간</string>

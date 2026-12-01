@@ -36,7 +36,6 @@
     <string name="al_apagar_q">Eliminare la sveglia delle %1$s?</string>
     <string name="al_salvo">Sveglia salvata: %1$s</string>
     <string name="al_resumo">Suona %1$s</string>
-    <string name="al_resumo_desligado">Disattivata: non suonerà</string>
     <string name="al_op_hora">Ora</string>
     <string name="al_op_minuto">Minuto</string>
 </resources>

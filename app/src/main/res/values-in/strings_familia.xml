@@ -13,7 +13,6 @@
     <string name="tela_acabou">Waktu layar hari ini sudah habis. Sampai besok!</string>
     <string name="tela_5min">Sisa 5 menit waktu layar hari ini</string>
     <string name="tela_pin">PIN untuk mengubah waktu layar</string>
-    <string name="tela_cota_linha">Waktu layar per hari: %1$s (sisa hari ini: %2$s)</string>
     <string name="tela_mais">Beri %1$d menit lagi hari ini</string>
     <string name="tela_mais_ok">%1$d menit lagi untuk hari ini</string>
     <string name="tela_h">j</string>

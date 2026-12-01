@@ -24,8 +24,6 @@
     <string name="co_titulo">Fortsätt</string>
     <string name="co_mostrar">Visas</string>
     <string name="co_esconder">Dold</string>
-    <string name="wo_nomes_det">Namn under varje kategoriikon, eller bara ikonen</string>
-    <string name="co_det">Det du lämnade halvvägs, överst i varje kategori</string>
     <string name="tec_cfg_det">Tryck, håll, dubbel- och trippeltryck på varje knapp</string>
     <string name="bb_titulo">Startskärmens layout</string>
     <string name="bb_cruz">Kors</string>

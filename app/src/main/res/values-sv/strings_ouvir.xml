@@ -12,7 +12,6 @@
     <string name="pod_de">%1$s av %2$s</string>
     <string name="pod_velocidade">Hastighet</string>
     <string name="pod_silencio">Hoppa över tystnad</string>
-    <string name="pod_silencio_det">Klipper bort pauserna i talet</string>
     <string name="pod_ligado">på</string>
     <string name="pod_desligado">av</string>
     <string name="pod_continuar">Fortsätt</string>
@@ -36,7 +35,6 @@
     <string name="pod_adicionando">Lägger till podden…</string>
     <string name="pod_adicionado">Podden tillagd</string>
     <string name="pod_nao_deu">Kunde inte lägga till den: %s</string>
-    <string name="pod_horas">%1$d h %2$s</string>
     <string name="pod_minutos">%d min</string>
     <string name="pod_hoje">i dag</string>
     <string name="pod_ontem">i går</string>

@@ -12,7 +12,6 @@
     <string name="pod_de">%1$s / %2$s</string>
     <string name="pod_velocidade">再生速度</string>
     <string name="pod_silencio">無音をスキップ</string>
-    <string name="pod_silencio_det">話の間をカットします</string>
     <string name="pod_ligado">オン</string>
     <string name="pod_desligado">オフ</string>
     <string name="pod_continuar">続きから</string>
@@ -36,7 +35,6 @@
     <string name="pod_adicionando">ポッドキャストを追加中…</string>
     <string name="pod_adicionado">ポッドキャストを追加しました</string>
     <string name="pod_nao_deu">追加できませんでした: %s</string>
-    <string name="pod_horas">%1$d 時間 %2$s</string>
     <string name="pod_minutos">%d 分</string>
     <string name="pod_hoje">今日</string>
     <string name="pod_ontem">昨日</string>

@@ -13,7 +13,6 @@
     <string name="tela_acabou">De schermtijd van vandaag is op. Tot morgen!</string>
     <string name="tela_5min">Nog 5 minuten schermtijd vandaag</string>
     <string name="tela_pin">Pincode om de schermtijd te wijzigen</string>
-    <string name="tela_cota_linha">Schermtijd per dag: %1$s (vandaag over: %2$s)</string>
     <string name="tela_mais">Vandaag %1$d minuten extra geven</string>
     <string name="tela_mais_ok">%1$d minuten extra voor vandaag</string>
     <string name="tela_h">u</string>

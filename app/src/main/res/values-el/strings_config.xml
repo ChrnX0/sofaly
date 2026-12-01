@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">Εμφανίζεται πάνω από κάθε εφαρμογή όταν η πιθανότητα ξεπερνά το %1$d%% τις επόμενες %2$d ώ.</string>
     <string name="cl_protetor">Προφύλαξη οθόνης</string>
     <string name="cl_protetor_det">Χρόνος αδράνειας πριν ξεκινήσει η προφύλαξη οθόνης</string>
-    <string name="cl_widget_faixa">Γυάλινη λωρίδα</string>
-    <string name="cl_widget_cartoes">Κάρτες</string>
-    <string name="cl_widget_solto">Χωρίς πλαίσιο</string>
-    <string name="cl_linha_baixo">Widgets προφύλαξης</string>
     <string name="cl_desligar">Κλείσιμο σε αδράνεια</string>
     <string name="cl_desligar_det">Ένα βίντεο που παίζει μετρά ως χρήση· προειδοποιεί 60 δ. πριν</string>
     <string name="cl_visita_det">Κρύβει το προφίλ, το ημερολόγιο και τις εφαρμογές που επιλέγονται παρακάτω</string>

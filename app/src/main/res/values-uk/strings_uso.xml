@@ -7,10 +7,8 @@
     <string name="uso_completo">Повне</string>
     <string name="uso_cuida">Для того, про кого я дбаю</string>
     <string name="uso_pergunta">Як використовуватиметься цей телевізор?</string>
-    <string name="uso_pergunta_det">Змінити це можна пізніше в Налаштування › Система.</string>
     <string name="uso_simples_det">Лише основне: застосунки, годинник і погода. Менше параметрів у Налаштуваннях.</string>
     <string name="uso_completo_det">Усе: керування з телефона, домашні пристрої, мережевий диск і додаткові параметри.</string>
-    <string name="uso_cuida_det">Телевізор батьків чи бабусі й дідуся: просто для них, а ви допомагаєте з телефона, здалеку.</string>
     <string name="uso_cuidar_longe">Турбота на відстані</string>
     <string name="uso_cuidar_longe_det">Вимкнено, доки мешканець не погодиться на телевізорі.</string>
     <string name="uso_cartoes">Великі картки на головному екрані</string>

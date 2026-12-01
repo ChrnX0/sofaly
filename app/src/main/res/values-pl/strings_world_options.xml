@@ -24,8 +24,6 @@
     <string name="co_titulo">Kontynuuj</string>
     <string name="co_mostrar">Widoczne</string>
     <string name="co_esconder">Ukryte</string>
-    <string name="wo_nomes_det">Nazwa pod ikoną każdej kategorii albo tylko ikona</string>
-    <string name="co_det">To, co zostało w połowie, na górze każdej kategorii</string>
     <string name="tec_cfg_det">Naciśnij, przytrzymaj, podwójnie i potrójnie dla każdego przycisku</string>
     <string name="bb_titulo">Układ ekranu głównego</string>
     <string name="bb_cruz">Krzyż</string>

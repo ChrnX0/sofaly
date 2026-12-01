@@ -12,7 +12,6 @@
     <string name="pod_de">%1$s จาก %2$s</string>
     <string name="pod_velocidade">ความเร็ว</string>
     <string name="pod_silencio">ข้ามช่วงเงียบ</string>
-    <string name="pod_silencio_det">ตัดช่วงหยุดในการพูด</string>
     <string name="pod_ligado">เปิด</string>
     <string name="pod_desligado">ปิด</string>
     <string name="pod_continuar">ฟังต่อ</string>
@@ -36,7 +35,6 @@
     <string name="pod_adicionando">กำลังเพิ่มพอดแคสต์…</string>
     <string name="pod_adicionado">เพิ่มพอดแคสต์แล้ว</string>
     <string name="pod_nao_deu">เพิ่มไม่ได้: %s</string>
-    <string name="pod_horas">%1$d ชม. %2$s</string>
     <string name="pod_minutos">%d นาที</string>
     <string name="pod_hoje">วันนี้</string>
     <string name="pod_ontem">เมื่อวาน</string>

@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">Avisa por cima do app quando a chance passa de %1$d%% nas próximas %2$d h</string>
     <string name="cl_protetor">Protetor de tela</string>
     <string name="cl_protetor_det">Tempo parado até o protetor aparecer</string>
-    <string name="cl_widget_faixa">Faixa de vidro</string>
-    <string name="cl_widget_cartoes">Cartões</string>
-    <string name="cl_widget_solto">Sem caixa</string>
-    <string name="cl_linha_baixo">Widgets do protetor</string>
     <string name="cl_desligar">Desligar a TV sem uso</string>
     <string name="cl_desligar_det">Vídeo tocando conta como uso; avisa 60 s antes</string>
     <string name="cl_visita_det">Esconde o perfil, a agenda e os apps marcados abaixo</string>

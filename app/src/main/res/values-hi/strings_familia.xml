@@ -13,7 +13,6 @@
     <string name="tela_acabou">आज का स्क्रीन समय ख़त्म। कल मिलते हैं!</string>
     <string name="tela_5min">आज 5 मिनट स्क्रीन समय बाकी</string>
     <string name="tela_pin">स्क्रीन समय बदलने के लिए PIN</string>
-    <string name="tela_cota_linha">रोज़ का स्क्रीन समय: %1$s (आज बाकी: %2$s)</string>
     <string name="tela_mais">आज %1$d मिनट और दें</string>
     <string name="tela_mais_ok">आज के लिए %1$d मिनट और</string>
     <string name="tela_h">घंटे</string>

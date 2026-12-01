@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">З\'являється поверх будь-якого застосунку, коли ймовірність перевищує %1$d%% у найближчі %2$d год</string>
     <string name="cl_protetor">Заставка</string>
     <string name="cl_protetor_det">Час простою до запуску заставки</string>
-    <string name="cl_widget_faixa">Скляна смуга</string>
-    <string name="cl_widget_cartoes">Картки</string>
-    <string name="cl_widget_solto">Без рамки</string>
-    <string name="cl_linha_baixo">Віджети заставки</string>
     <string name="cl_desligar">Вимикати під час простою</string>
     <string name="cl_desligar_det">Відео, що відтворюється, вважається використанням; попереджає за 60 с</string>
     <string name="cl_visita_det">Приховує профіль, календар і застосунки, позначені нижче</string>

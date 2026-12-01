@@ -57,7 +57,6 @@
     <string name="dl_desliga_em">Tv\'et slukker om %1$s.</string>
     <string name="dl_atalho_voz">Stemmegenvej</string>
     <string name="mcp_olhou_tela">Claude kiggede på skærmen</string>
-    <string name="pg_max_min">maks. %1$d° · min. %2$d°</string>
     <string name="pg_compras">Indkøbsliste</string>
     <string name="cf_negar">Afvis</string>
     <string name="cf_permitir">Tillad</string>

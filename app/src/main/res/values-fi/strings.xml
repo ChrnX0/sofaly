@@ -188,11 +188,9 @@
     <string name="cal_dia_todo">Koko päivän</string>
     <string name="cal_sem_titulo">(ei otsikkoa)</string>
     <!-- ProtetorTela.kt -->
-    <string name="pt_chovendo">"  ·  sataa"</string>
     <string name="pt_lua">Kuu</string>
     <string name="pt_sol">Aurinko</string>
     <string name="pt_umidade">Kosteus</string>
-    <string name="pt_chuva">Sade</string>
     <!-- IconesClima.kt -->
     <string name="cl_chuva">Sade</string>
     <string name="cl_limpo">Selkeää</string>
@@ -242,7 +240,6 @@
     <string name="pv_max_min">ylin %1$d°   alin %2$d°   ·   tuntuu kuin %3$d°</string>
     <string name="pv_24h">Seuraavat 24 tuntia</string>
     <string name="pv_agora">Nyt</string>
-    <string name="pv_chance">Sateen todennäköisyys</string>
     <string name="pv_7d">Seuraavat 9 päivää</string>
     <string name="pv_hoje">Tänään</string>
     <string name="pv_mais_quente">Lämpimämpi</string>
@@ -636,30 +633,9 @@
     <string name="rede_plex_sem_servidor">Tällä Plex-tilillä ei ole palvelinta.</string>
     <string name="rede_plex_inacessivel">Palvelin löytyi tililtä, mutta se ei vastannut täältä. Tarkista, että se on päällä ja samassa verkossa.</string>
     <string name="rede_plex_varios">%1$d Plex-palvelinta lisätty.</string>
-    <string name="pg_amanha">Huomenna</string>
     <string name="pg_recado">Viesti</string>
-    <string name="pg_app_despertador">Herätys</string>
-    <string name="pg_bom_dia">Hyvää huomenta</string>
-    <string name="pg_boa_tarde">Hyvää iltapäivää</string>
-    <string name="pg_boa_noite">Hyvää iltaa</string>
     <string name="pg_agora">nyt</string>
-    <string name="pg_ontem">eilen</string>
-    <string name="pg_mais_notif">+%1$d ilmoitusta</string>
-    <string name="pg_dia_todo">tänään</string>
-    <string name="pg_hoje_as">tänään klo %1$s</string>
-    <string name="pg_amanha_as">huomenna klo %1$s</string>
     <!-- Widgets de baixo do protetor (15/11/2026, WidgetsProtetor.kt) -->
-    <string name="pw_agora">Nyt</string>
-    <string name="pw_proximas_horas">Seuraavat tunnit</string>
-    <string name="pw_hoje">Tänään</string>
-    <string name="pw_chuva_pct">Sateen todennäköisyys %1$d%%</string>
-    <string name="pw_umidade_pct">Kosteus %1$d%%</string>
-    <string name="pw_ate_umas">%1$s noin klo %2$s asti</string>
-    <string name="pw_chuva_pelas">%1$s, sadetta noin klo %2$s</string>
-    <string name="pw_chuva_segue">%1$s seuraavat tunnit</string>
-    <string name="pw_amanha_frase">Huomenna %1$d°, %2$s</string>
-    <string name="pw_nasce">auringonnousu %1$s</string>
-    <string name="pw_poe">auringonlasku %1$s</string>
     <!-- Painel rápido (PainelRapidoActivity, 11/11/2026) -->
     <string name="pr_notificacoes">Ilmoitukset</string>
     <string name="pr_sem_notificacoes">Ei ilmoituksia</string>

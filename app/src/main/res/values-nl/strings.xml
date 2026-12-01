@@ -188,11 +188,9 @@
     <string name="cal_dia_todo">Hele dag</string>
     <string name="cal_sem_titulo">(geen titel)</string>
     <!-- ProtetorTela.kt -->
-    <string name="pt_chovendo">"  ·  regen"</string>
     <string name="pt_lua">Maan</string>
     <string name="pt_sol">Zon</string>
     <string name="pt_umidade">Luchtvochtigheid</string>
-    <string name="pt_chuva">Regen</string>
     <!-- IconesClima.kt -->
     <string name="cl_chuva">Regen</string>
     <string name="cl_limpo">Heldere lucht</string>
@@ -242,7 +240,6 @@
     <string name="pv_max_min">max %1$d°   min %2$d°   ·   voelt als %3$d°</string>
     <string name="pv_24h">Komende 24 uur</string>
     <string name="pv_agora">Nu</string>
-    <string name="pv_chance">Kans op regen</string>
     <string name="pv_7d">Komende 9 dagen</string>
     <string name="pv_hoje">Vandaag</string>
     <string name="pv_mais_quente">Warmer</string>
@@ -636,30 +633,9 @@
     <string name="rede_plex_sem_servidor">Dit Plex-account heeft geen server.</string>
     <string name="rede_plex_inacessivel">De server staat op het account, maar antwoordde niet vanaf hier. Controleer of hij aan staat en op hetzelfde netwerk zit.</string>
     <string name="rede_plex_varios">%1$d Plex-servers toegevoegd.</string>
-    <string name="pg_amanha">Morgen</string>
     <string name="pg_recado">Bericht</string>
-    <string name="pg_app_despertador">Wekker</string>
-    <string name="pg_bom_dia">Goedemorgen</string>
-    <string name="pg_boa_tarde">Goedemiddag</string>
-    <string name="pg_boa_noite">Goedenavond</string>
     <string name="pg_agora">nu</string>
-    <string name="pg_ontem">gisteren</string>
-    <string name="pg_mais_notif">+%1$d meldingen</string>
-    <string name="pg_dia_todo">vandaag</string>
-    <string name="pg_hoje_as">vandaag om %1$s</string>
-    <string name="pg_amanha_as">morgen om %1$s</string>
     <!-- Widgets de baixo do protetor (15/11/2026, WidgetsProtetor.kt) -->
-    <string name="pw_agora">Nu</string>
-    <string name="pw_proximas_horas">Komende uren</string>
-    <string name="pw_hoje">Vandaag</string>
-    <string name="pw_chuva_pct">%1$d%% kans op regen</string>
-    <string name="pw_umidade_pct">%1$d%% luchtvochtigheid</string>
-    <string name="pw_ate_umas">%1$s tot ongeveer %2$s</string>
-    <string name="pw_chuva_pelas">%1$s, regen rond %2$s</string>
-    <string name="pw_chuva_segue">%1$s de komende uren</string>
-    <string name="pw_amanha_frase">Morgen %1$d°, %2$s</string>
-    <string name="pw_nasce">zonsopkomst %1$s</string>
-    <string name="pw_poe">zonsondergang %1$s</string>
     <!-- Painel rápido (PainelRapidoActivity, 11/11/2026) -->
     <string name="pr_notificacoes">Meldingen</string>
     <string name="pr_sem_notificacoes">Geen meldingen</string>

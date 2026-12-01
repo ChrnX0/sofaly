@@ -57,7 +57,6 @@
     <string name="dl_desliga_em">A TV ennyi idő múlva kikapcsol: %1$s.</string>
     <string name="dl_atalho_voz">Hangalapú parancsikon</string>
     <string name="mcp_olhou_tela">A Claude megnézte a képernyőt</string>
-    <string name="pg_max_min">max. %1$d° · min. %2$d°</string>
     <string name="pg_compras">Bevásárlólista</string>
     <string name="cf_negar">Megtagadás</string>
     <string name="cf_permitir">Engedélyezés</string>

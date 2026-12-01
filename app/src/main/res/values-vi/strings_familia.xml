@@ -13,7 +13,6 @@
     <string name="tela_acabou">Thời gian dùng màn hình hôm nay đã hết. Hẹn gặp ngày mai!</string>
     <string name="tela_5min">Còn 5 phút thời gian dùng màn hình hôm nay</string>
     <string name="tela_pin">PIN để đổi thời gian dùng màn hình</string>
-    <string name="tela_cota_linha">Thời gian dùng màn hình mỗi ngày: %1$s (còn lại hôm nay: %2$s)</string>
     <string name="tela_mais">Cho thêm %1$d phút hôm nay</string>
     <string name="tela_mais_ok">Thêm %1$d phút cho hôm nay</string>
     <string name="tela_h">giờ</string>

@@ -24,8 +24,6 @@
     <string name="co_titulo">Continuă</string>
     <string name="co_mostrar">Afișat</string>
     <string name="co_esconder">Ascuns</string>
-    <string name="wo_nomes_det">Numele sub fiecare pictogramă de categorie, sau doar pictograma</string>
-    <string name="co_det">Ce ați lăsat la jumătate, în partea de sus a fiecărei categorii</string>
     <string name="tec_cfg_det">Apăsare, ținere, apăsare dublă și triplă pe fiecare buton</string>
     <string name="bb_titulo">Aspectul ecranului principal</string>
     <string name="bb_cruz">Cruce</string>

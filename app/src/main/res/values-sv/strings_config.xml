@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">Visas ovanpå alla appar när risken går över %1$d%% de kommande %2$d h</string>
     <string name="cl_protetor">Skärmsläckare</string>
     <string name="cl_protetor_det">Inaktiv tid innan skärmsläckaren startar</string>
-    <string name="cl_widget_faixa">Glaslist</string>
-    <string name="cl_widget_cartoes">Kort</string>
-    <string name="cl_widget_solto">Ingen ruta</string>
-    <string name="cl_linha_baixo">Skärmsläckarens widgetar</string>
     <string name="cl_desligar">Stäng av vid inaktivitet</string>
     <string name="cl_desligar_det">En video som spelas räknas som användning; varnar 60 s innan</string>
     <string name="cl_visita_det">Döljer profilen, kalendern och apparna som är markerade nedan</string>

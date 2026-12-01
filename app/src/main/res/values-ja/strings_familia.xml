@@ -13,7 +13,6 @@
     <string name="tela_acabou">今日の視聴時間は終わりました。また明日！</string>
     <string name="tela_5min">今日の視聴時間は残り 5 分です</string>
     <string name="tela_pin">視聴時間を変更するための PIN</string>
-    <string name="tela_cota_linha">1 日の視聴時間: %1$s（今日の残り: %2$s）</string>
     <string name="tela_mais">今日 %1$d 分追加する</string>
     <string name="tela_mais_ok">今日 %1$d 分追加しました</string>
     <string name="tela_h">時間</string>

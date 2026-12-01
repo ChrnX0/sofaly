@@ -57,7 +57,6 @@
     <string name="dl_desliga_em">De tv gaat over %1$s uit.</string>
     <string name="dl_atalho_voz">Spraakopdracht</string>
     <string name="mcp_olhou_tela">Claude keek naar het scherm</string>
-    <string name="pg_max_min">max %1$d° · min %2$d°</string>
     <string name="pg_compras">Boodschappenlijst</string>
     <string name="cf_negar">Weigeren</string>
     <string name="cf_permitir">Toestaan</string>

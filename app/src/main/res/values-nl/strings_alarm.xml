@@ -36,7 +36,6 @@
     <string name="al_apagar_q">De wekker van %1$s verwijderen?</string>
     <string name="al_salvo">Wekker opgeslagen: %1$s</string>
     <string name="al_resumo">Gaat af %1$s</string>
-    <string name="al_resumo_desligado">Uit: hij gaat niet af</string>
     <string name="al_op_hora">Uur</string>
     <string name="al_op_minuto">Minuut</string>
 </resources>

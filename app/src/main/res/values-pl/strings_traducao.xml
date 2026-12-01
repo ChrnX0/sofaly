@@ -45,7 +45,6 @@
     <string name="dl_desliga_em">Telewizor wyłączy się za %1$s.</string>
     <string name="dl_atalho_voz">Polecenie głosowe</string>
     <string name="mcp_olhou_tela">Claude spojrzał na ekran</string>
-    <string name="pg_max_min">maks. %1$d° · min. %2$d°</string>
     <string name="pg_compras">Lista zakupów</string>
     <string name="cf_negar">Odmów</string>
     <string name="cf_permitir">Zezwól</string>

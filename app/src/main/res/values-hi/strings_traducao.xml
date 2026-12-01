@@ -45,7 +45,6 @@
     <string name="dl_desliga_em">TV %1$s में बंद होगा।</string>
     <string name="dl_atalho_voz">वॉइस शॉर्टकट</string>
     <string name="mcp_olhou_tela">Claude ने स्क्रीन देखी</string>
-    <string name="pg_max_min">अधिकतम %1$d° · न्यूनतम %2$d°</string>
     <string name="pg_compras">ख़रीदारी सूची</string>
     <string name="cf_negar">अस्वीकार</string>
     <string name="cf_permitir">अनुमति दें</string>

@@ -13,7 +13,6 @@
     <string name="tela_acabou">Il tempo davanti allo schermo di oggi è finito. A domani!</string>
     <string name="tela_5min">Restano 5 minuti di schermo per oggi</string>
     <string name="tela_pin">PIN per cambiare il tempo davanti allo schermo</string>
-    <string name="tela_cota_linha">Tempo davanti allo schermo al giorno: %1$s (rimasto oggi: %2$s)</string>
     <string name="tela_mais">Dai %1$d minuti in più oggi</string>
     <string name="tela_mais_ok">%1$d minuti in più per oggi</string>
     <string name="tela_h">h</string>

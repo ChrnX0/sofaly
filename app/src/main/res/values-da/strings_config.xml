@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">Vises over enhver app, når risikoen går over %1$d%% de næste %2$d t</string>
     <string name="cl_protetor">Pauseskærm</string>
     <string name="cl_protetor_det">Inaktiv tid, før pauseskærmen starter</string>
-    <string name="cl_widget_faixa">Glasbjælke</string>
-    <string name="cl_widget_cartoes">Kort</string>
-    <string name="cl_widget_solto">Ingen boks</string>
-    <string name="cl_linha_baixo">Pauseskærmens widgets</string>
     <string name="cl_desligar">Sluk ved inaktivitet</string>
     <string name="cl_desligar_det">En video, der afspilles, tæller som brug; advarer 60 s før</string>
     <string name="cl_visita_det">Skjuler profilen, kalenderen og de apps, der er markeret nedenfor</string>

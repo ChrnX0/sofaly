@@ -36,7 +36,6 @@
     <string name="al_apagar_q">Poistetaanko herätys %1$s?</string>
     <string name="al_salvo">Herätys tallennettu: %1$s</string>
     <string name="al_resumo">Soi %1$s</string>
-    <string name="al_resumo_desligado">Pois: se ei soi</string>
     <string name="al_op_hora">Tunti</string>
     <string name="al_op_minuto">Minuutti</string>
 </resources>

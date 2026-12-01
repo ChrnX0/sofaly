@@ -24,8 +24,6 @@
     <string name="co_titulo">Folytatás</string>
     <string name="co_mostrar">Látható</string>
     <string name="co_esconder">Rejtett</string>
-    <string name="wo_nomes_det">Név minden kategória ikonja alatt, vagy csak az ikon</string>
-    <string name="co_det">Amit félbehagyott, minden kategória tetején</string>
     <string name="tec_cfg_det">Megnyomás, nyomva tartás, dupla és tripla megnyomás minden gombon</string>
     <string name="bb_titulo">Kezdőképernyő elrendezése</string>
     <string name="bb_cruz">Kereszt</string>

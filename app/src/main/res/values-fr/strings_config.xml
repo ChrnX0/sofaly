@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">S’affiche par-dessus toute app quand le risque dépasse %1$d%% dans les %2$d prochaines heures</string>
     <string name="cl_protetor">Économiseur d’écran</string>
     <string name="cl_protetor_det">Temps d’inactivité avant l’économiseur</string>
-    <string name="cl_widget_faixa">Bande vitrée</string>
-    <string name="cl_widget_cartoes">Cartes</string>
-    <string name="cl_widget_solto">Sans cadre</string>
-    <string name="cl_linha_baixo">Widgets de l’économiseur</string>
     <string name="cl_desligar">Éteindre si inutilisée</string>
     <string name="cl_desligar_det">Une vidéo en lecture compte comme utilisation ; prévient 60 s avant</string>
     <string name="cl_visita_det">Masque le profil, l’agenda et les apps cochées ci-dessous</string>

@@ -13,7 +13,6 @@
     <string name="tela_acabou">Today\'s screen time is over. See you tomorrow!</string>
     <string name="tela_5min">5 minutes of screen time left today</string>
     <string name="tela_pin">PIN to change screen time</string>
-    <string name="tela_cota_linha">Screen time per day: %1$s (left today: %2$s)</string>
     <string name="tela_mais">Give %1$d more minutes today</string>
     <string name="tela_mais_ok">%1$d more minutes for today</string>
     <string name="tela_h">h</string>

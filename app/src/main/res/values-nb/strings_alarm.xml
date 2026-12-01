@@ -36,7 +36,6 @@
     <string name="al_apagar_q">Slette alarmen %1$s?</string>
     <string name="al_salvo">Alarm lagret: %1$s</string>
     <string name="al_resumo">Ringer %1$s</string>
-    <string name="al_resumo_desligado">Av: den ringer ikke</string>
     <string name="al_op_hora">Time</string>
     <string name="al_op_minuto">Minutt</string>
 </resources>

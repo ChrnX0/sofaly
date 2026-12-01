@@ -13,7 +13,6 @@
     <string name="tela_acabou">انتهى وقت الشاشة لليوم. نراك غدًا!</string>
     <string name="tela_5min">بقيت 5 دقائق من وقت الشاشة اليوم</string>
     <string name="tela_pin">PIN لتغيير وقت الشاشة</string>
-    <string name="tela_cota_linha">وقت الشاشة يوميًا: %1$s (المتبقي اليوم: %2$s)</string>
     <string name="tela_mais">امنح %1$d دقيقة إضافية اليوم</string>
     <string name="tela_mais_ok">%1$d دقيقة إضافية لليوم</string>
     <string name="tela_h">س</string>

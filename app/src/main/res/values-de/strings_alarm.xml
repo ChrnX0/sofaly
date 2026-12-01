@@ -36,7 +36,6 @@
     <string name="al_apagar_q">Wecker %1$s löschen?</string>
     <string name="al_salvo">Wecker gespeichert: %1$s</string>
     <string name="al_resumo">Klingelt %1$s</string>
-    <string name="al_resumo_desligado">Aus: klingelt nicht</string>
     <string name="al_op_hora">Stunde</string>
     <string name="al_op_minuto">Minute</string>
 </resources>

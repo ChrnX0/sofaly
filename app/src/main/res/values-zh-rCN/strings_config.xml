@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">未来 %2$d 小时降雨概率超过 %1$d%% 时，在任何应用上方显示</string>
     <string name="cl_protetor">屏保</string>
     <string name="cl_protetor_det">屏保启动前的空闲时间</string>
-    <string name="cl_widget_faixa">玻璃条</string>
-    <string name="cl_widget_cartoes">卡片</string>
-    <string name="cl_widget_solto">无边框</string>
-    <string name="cl_linha_baixo">屏保小组件</string>
     <string name="cl_desligar">空闲时关机</string>
     <string name="cl_desligar_det">正在播放的视频算作使用；关机前 60 秒提醒</string>
     <string name="cl_visita_det">隐藏个人资料、日历和下方勾选的应用</string>
