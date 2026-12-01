@@ -29,14 +29,14 @@ object Moldura {
         "ExtrasActivity", "FotoPerfilActivity", "LicencasActivity", "AjudaActivity", "ModoSimplesActivity", "RotinasActivity", "AutomacoesActivity", "TeclasActivity", "TesteTeclasActivity",
         "MidiaRedeActivity",   // parte 2: Na rede já usa a margem e o título do sistema
         // A ilha nunca some (Paulo, 01/12/2026): as outras telas de lista com título curto no alto, onde a pílula cabe sem
-        // cobrir o título (a varredura de design achou estas sem a hora). Rádio e Podcasts entraram depois (a Revisão
-        // não viu a hora na Sala, 01/12). Jogos fica de fora: a hora cobre o chip "Rede" do canto (JogosTurmaTelaTest). Catálogos, player e "Serviços de filmes e séries" (título longo, passaria da
+        // cobrir o título (a varredura de design achou estas sem a hora). Rádio, Podcasts e Jogos entraram depois (a Revisão
+        // não viu a hora na Sala, 01/12). Catálogos, player e "Serviços de filmes e séries" (título longo, passaria da
         // pílula) seguem de fora.
         "GravacoesActivity", "FamiliaConectadaActivity", "ConhecerProActivity", "PlacarActivity", "PluginsActivity",
         "RelatarProblemaActivity", "SofyMemoryActivity", "StorageActivity", "ReceitasActivity", "CuidarDeLongeActivity",
         "AddonsActivity", "AgendaFamiliaActivity", "BluetoothAudioActivity", "BloqueioCanaisActivity", "ConferirTvActivity",
         "VindoDoProjectivyActivity", "PainelBlocosActivity", "RecadoVideoActivity",
-        "RadioActivity", "PodcastsActivity",
+        "RadioActivity", "PodcastsActivity", "JogosActivity",
     )
     private const val MARCA = "moldura-relogio"
 
