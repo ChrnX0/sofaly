@@ -155,6 +155,10 @@ class HomeDimmer(
         val margem = (40 * a.resources.displayMetrics.density).toInt()
         veu = View(a).apply {
             setBackgroundColor(Color.BLACK); alpha = 0f
+            // Uma cor só, nada sobreposto: o alpha vai direto na tinta. Sem isto, cada quadro com o véu no meio do caminho
+            // abria uma camada fora da tela de 1920x1080 ("alpha caused saveLayer", perfetto da Sala 01/12/2026, #714), e
+            // a HOME escurecida da madrugada é onde o SLOW_HOME mais aparece.
+            forceHasOverlappingRendering(false)
             isFocusable = false; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             tela.addView(this, i + 1, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         }

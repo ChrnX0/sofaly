@@ -44,7 +44,7 @@ object BrowserRules {
     }
 
     /** Pixels por passo do cursor: começa devagar (precisão) e chega ao máximo se o botão ficar apertado ([repeat] = repetições da tecla). */
-    fun cursorStep(repeat: Int): Int = (MIN_STEP + repeat * 2).coerceAtMost(MAX_STEP)
+    fun cursorStep(repeat: Int): Int = (MIN_STEP + repeat * 3).coerceAtMost(MAX_STEP)
 
     /** Só a origem da página (https://site.com/), como o navegador faria entre sites: não vaza caminho nem parâmetros. */
     fun refererOf(page: String?): String? {
@@ -56,6 +56,6 @@ object BrowserRules {
         return if (host.isEmpty()) null else u.substring(0, i) + host + "/"
     }
 
-    const val MIN_STEP = 6
-    const val MAX_STEP = 40
+    const val MIN_STEP = 14   // um toque só (como o adb ou um clique rápido) já anda de verdade; a Revisão mediu 4 px com 6 e não chegava a lugar nenhum
+    const val MAX_STEP = 64
 }
