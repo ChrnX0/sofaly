@@ -31,11 +31,18 @@ class TvNoticeWiringTest {
         assertEquals(AvisoTv.Resultado.entries.map { it.name.lowercase() }, TvNotice.Result.entries.map { it.word })
         // Revisão, 30/11/2026: o CHUVA do adb ainda respondia "(SHOWN)" porque AvisoChuva/AvisoTemperatura interpolavam o enum.
         val fora = listOf("panel/PainelExtras.kt", "panel/PainelWeb.kt", "ControleShizukuReceiver.kt", "network/UnifiCliente.kt",
-            "weather/AvisoChuva.kt", "weather/AvisoTemperatura.kt", "alarm/AlarmeGarantia.kt")
-            .flatMap { CodeSource.file(it.substringAfterLast('/')).readLines() }
-        assertTrue("ninguém manda o nome em inglês do TvNotice.Result para fora",
-            fora.none { Regex("""(TvNotice\.show|simular)\(.*\)\.name\.lowercase\(\)""").containsMatchIn(it) })
+            "weather/AvisoChuva.kt", "weather/AvisoTemperatura.kt", "alarm/AlarmeGarantia.kt", "settings/ComandosExtras.kt")
+            .map { CodeSource.file(it.substringAfterLast('/')).readText() }
+        // A chamada pode ocupar várias linhas e ter parênteses dentro (até 3 níveis): "recado_foto" do adb ainda
+        // respondia "SHOWN" com RecadoImagem.mostrar(...)?.name (Revisão, 01/12/2026).
+        val p1 = """\((?:[^()])*\)"""
+        val p2 = """\((?:[^()]|$p1)*\)"""
+        val p3 = """\((?:[^()]|$p2)*\)"""
+        val chamada = Regex("""(TvNotice\.show|RecadoImagem\.mostrar|simular)$p3\s*\??\.name\b""")
+        assertTrue("ninguém manda o nome em inglês do TvNotice.Result para fora", fora.none { chamada.containsMatchIn(it) })
+        assertTrue("a regra pega a chamada em várias linhas", chamada.containsMatchIn(
+            "RecadoImagem.mostrar(ctx, t, f.readBytes(),\n    if (i.hasExtra(\"s\")) 1 else null)?.name ?: \"x\""))
         assertTrue("o resultado entra no texto pela palavra (r.word), nunca pelo enum cru",
-            fora.none { Regex("""\$\{?r\}?(?![\w.])""").containsMatchIn(it) })
+            fora.none { t -> t.lines().any { Regex("""\$\{?r\}?(?![\w.])""").containsMatchIn(it) } })
     }
 }

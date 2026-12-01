@@ -99,8 +99,10 @@ object CasaHA {
         val porta = m.groupValues[3].removePrefix(":").toIntOrNull()
         if (porta != null && porta !in 1..65535) return null
         // http manda o token em texto aberto: só dentro de casa (auditoria de 10/11/2026). Fora de casa, https.
-        if (m.groupValues[1] == "http" && !hostDeCasa(m.groupValues[2])) return null
-        return t
+        // IP com zero à esquerda (guardado antes do Ipv4 estrito) volta na forma única: "192.168.1.5".
+        val host = Ipv4.canonical(m.groupValues[2]) ?: m.groupValues[2]
+        if (m.groupValues[1] == "http" && !hostDeCasa(host)) return null
+        return m.groupValues[1] + "://" + host + m.groupValues[3]
     }
 
     /**
@@ -113,7 +115,7 @@ object CasaHA {
         val h = host.lowercase().trimEnd('.')
         if (h.isNotEmpty() && '.' !in h && ':' !in h) return true
         if (h.endsWith(".local") || h.endsWith(".lan") || h.endsWith(".home.arpa")) return true
-        val n = Ipv4.parse(h) ?: return false
+        val n = Ipv4.parse(Ipv4.canonical(h) ?: return false) ?: return false
         return n[0] == 127 || Ipv4.isPrivate(n)
     }
 
@@ -391,7 +393,8 @@ object CasaHA {
     // ---------------------------------------------------------------- configuração (na TV)
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-    fun endereco(ctx: Context): String? = prefs(ctx).getString("endereco", null)
+    /** O endereço guardado, na forma única (um IP guardado antes com zero à esquerda sai sem os zeros). */
+    fun endereco(ctx: Context): String? = prefs(ctx).getString("endereco", null)?.let { enderecoValido(it) ?: it }
     /** `uuid` do anúncio mDNS do Home Assistant que já aceitou a chave (HomeAssistantFinder só manda a chave a ele). */
     fun uuidHa(ctx: Context): String? = prefs(ctx).getString("ha_uuid", null)
     fun guardarUuidHa(ctx: Context, uuid: String) { prefs(ctx).edit().putString("ha_uuid", uuid.take(64)).apply() }

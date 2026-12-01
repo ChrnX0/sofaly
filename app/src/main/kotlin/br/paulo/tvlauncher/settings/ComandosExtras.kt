@@ -152,7 +152,7 @@ object ComandosExtras {
             val f = File(i.getStringExtra("arquivo") ?: "")
             if (!f.isFile || f.length() > RecadoImagem.MAX_BYTES) "arquivo ausente ou maior que 4 MB"
             else RecadoImagem.mostrar(ctx, i.getStringExtra("texto"), f.readBytes(),
-                if (i.hasExtra("segundos")) i.getIntExtra("segundos", 60) else null)?.name ?: "imagem ou texto inválido"
+                if (i.hasExtra("segundos")) i.getIntExtra("segundos", 60) else null)?.word ?: "imagem ou texto inválido"
         }
         "cena" -> Cenas.rodar(ctx, i.getStringExtra("nome") ?: "", "adb")
         "cena_criar" -> Cenas.criar(ctx, i.getStringExtra("nome") ?: "", i.getStringExtra("acoes") ?: "", Cenas.appsInstalados(ctx))
@@ -508,7 +508,7 @@ object ComandosExtras {
         val r = AvisoTv.mostrar(ctx, "Sofy", fala ?: "${e.name.lowercase()}  ${e.eyes} ${e.mouth}".trim(),
             if (fala != null) SofyPolicy.secondsOnScreen(fala) + 2 else 6, false, false, icone = face, historico = false)
         if (fala != null && r == AvisoTv.Resultado.MOSTRADO) SofyVoice.say(ctx, SofyPolicy.Voice.SPEAK, fala, face)
-        return "${e.name}: $r"
+        return "${e.name}: ${r.name.lowercase()}"
     }
 
     private fun vozSofy(ctx: Context, i: Intent): String {
