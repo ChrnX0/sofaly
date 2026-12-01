@@ -181,9 +181,11 @@ object KidsBreak {
      * O que aconteceu enquanto o reinício esperava a hora certa (revisão do #812): sem isto, reiniciar de novo a cada
      * espera de 10 min apagava o uso visto nela e a pausa nunca chegava. [usoMs] = uso desde o último descanso completo
      * dentro da espera; [paradoMs] = tela apagada seguida no fim dela; [acendeu] = a tela acendeu em algum momento
-     * (corta o "parado seguido" de antes); [descansou] = houve Y min seguidos de tela apagada dentro da espera.
+     * (corta o "parado seguido" de antes); [descansou] = houve Y min seguidos de tela apagada dentro da espera;
+     * [inicioApagadaMs] = a tela apagada do começo da espera, antes de acender (emenda com o parado de antes).
      */
-    data class Espera(val usoMs: Long = 0L, val paradoMs: Long = 0L, val acendeu: Boolean = false, val descansou: Boolean = false)
+    data class Espera(val usoMs: Long = 0L, val paradoMs: Long = 0L, val acendeu: Boolean = false, val descansou: Boolean = false,
+                      val inicioApagadaMs: Long = 0L)
 
     /** Um tique durante a espera: as mesmas regras do [tique] (uso, tela apagada, sono profundo), sem avisos. */
     fun tiqueEspera(w: Espera, passoMs: Long, acesa: Boolean, usando: Boolean, descansoMin: Int): Espera {
@@ -191,8 +193,9 @@ object KidsBreak {
         val descansoMax = descansoMin.coerceAtLeast(1) * 60_000L
         if (passo > MAX_PASSO_MS || !acesa) {
             val parado = w.paradoMs + passo
-            return if (parado >= descansoMax) Espera(paradoMs = parado, acendeu = w.acendeu, descansou = true)
-            else w.copy(paradoMs = parado)
+            val inicio = if (w.acendeu) w.inicioApagadaMs else w.inicioApagadaMs + passo
+            return if (parado >= descansoMax) Espera(paradoMs = parado, acendeu = w.acendeu, descansou = true, inicioApagadaMs = inicio)
+            else w.copy(paradoMs = parado, inicioApagadaMs = inicio)
         }
         return w.copy(usoMs = if (usando) w.usoMs + passo else w.usoMs, paradoMs = 0L, acendeu = true)
     }
@@ -204,7 +207,9 @@ object KidsBreak {
     fun resolverEspera(e: Estado, desligadaMs: Long, w: Espera, descansoMin: Int): Estado {
         val r = depoisDeReiniciar(e, desligadaMs, descansoMin)
         if (descansando(r)) return r
-        val base = if (w.descansou) INICIO else r
+        // O apagado do começo da espera emenda com o parado de antes (desligada incluída): pode completar o descanso.
+        val emendou = w.acendeu && r.paradoMs + w.inicioApagadaMs >= descansoMin.coerceAtLeast(1) * 60_000L
+        val base = if (w.descansou || emendou) INICIO else r
         if (!w.acendeu && !w.descansou) {
             // A tela não acendeu na espera: o apagado dela continua o de antes.
             val parado = base.paradoMs + w.paradoMs
@@ -395,14 +400,14 @@ object KidsBreak {
                  boot: Int = 0, melhor: Long = 0L, espera: Espera = Espera()): String =
         "${e.fase.name};${e.usoMs};${e.paradoMs};${e.descansoMs};$marca;$parede;${if (apagada) 1 else 0}" +
             (if (pendente || boot > 0 || melhor > 0L) ";${if (pendente) 1 else 0};$boot;${maxOf(melhor, parede)}" else "") +
-            if (pendente && espera != Espera()) ";${espera.usoMs},${espera.paradoMs},${if (espera.acendeu) 1 else 0},${if (espera.descansou) 1 else 0}" else ""
+            if (pendente && espera != Espera()) ";${espera.usoMs},${espera.paradoMs},${if (espera.acendeu) 1 else 0},${if (espera.descansou) 1 else 0},${espera.inicioApagadaMs}" else ""
 
     /** O que a espera da hora certa já viu (campo 11, só com o reinício pendente; [resolverEspera]). */
     fun lerEspera(texto: String?): Espera {
         if (!reinicioPendente(texto)) return Espera()
         val c = texto.orEmpty().split(';').getOrNull(10)?.split(',') ?: return Espera()
         fun n(i: Int) = (c.getOrNull(i)?.toLongOrNull() ?: 0L).coerceAtLeast(0L)
-        return Espera(n(0), n(1), c.getOrNull(2) == "1", c.getOrNull(3) == "1")
+        return Espera(n(0), n(1), c.getOrNull(2) == "1", c.getOrNull(3) == "1", n(4))
     }
 
     /**

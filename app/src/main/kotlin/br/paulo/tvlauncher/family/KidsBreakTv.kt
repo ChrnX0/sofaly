@@ -135,8 +135,8 @@ object KidsBreakTv {
      * (no Android 10 o SidePanel.janela não consegue torná-las opacas: setTranslucent só existe do 11 em diante).
      */
     private fun sobrepostos(ctx: Context): Set<String> =
-        KidsBreak.sobrepostos(android.os.Build.VERSION.SDK_INT < 30 ||
-            runCatching { br.paulo.tvlauncher.home.ScreenStyle.panel(ctx) }.getOrDefault(true))
+        KidsBreak.sobrepostos(br.paulo.tvlauncher.ConfigLauncherActivity.translucidaNaFrente ?: (android.os.Build.VERSION.SDK_INT < 30 ||
+            runCatching { br.paulo.tvlauncher.home.ScreenStyle.panel(ctx) }.getOrDefault(true)))
 
     /** Uma janela de [pacote] ([classe] = a Activity) apareceu: arma o relógio e, na pausa, fecha o app que conta. */
     fun janela(servico: AccessibilityService, pacote: CharSequence?, classe: CharSequence? = null) {
@@ -226,6 +226,12 @@ object KidsBreakTv {
                 trechos != null -> gravar(app, KidsBreak.depoisDeParar(antes, trechos.first, descansoMin(app), trechos.second))
                 telaAcesa(app) -> gravar(app, antes)
             }
+        } else if (!reiniciou(app, texto, marca) && KidsBreak.reinicioPendente(texto) &&
+            KidsBreak.passoDesde(marca, agora) > KidsBreak.RENOVAR_MARCA_MS) {
+            // Processo novo no meio da espera da hora certa: o tempo parado não pode virar "tela apagada" na espera
+            // ([KidsBreak.tiqueEspera]) e zerar a conta (revisão do #812). Sem hora certa não há eventos de tela que
+            // digam o que houve: só renova a marca, guardando o que a espera já viu.
+            gravar(app, antes)
         }
         principal.postDelayed(object : Runnable {
             override fun run() {

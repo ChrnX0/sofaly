@@ -532,6 +532,19 @@ class KidsBreakTest {
         assertEquals(Evento.DESCANSAR, KidsBreak.tique(e, m, acesa = true, usando = true, usoMin = 30, descansoMin = 10).evento)
     }
 
+    @Test fun apagadaNoComecoDaEsperaEmendaComOParadoDeAntes() {
+        // 3 min parada antes do reinício + 2 min apagada no começo da espera (Y = 5): descansou, mesmo acendendo depois.
+        val antes = KidsBreak.Estado(usoMs = 20 * m, paradoMs = 3 * m)
+        val w = vendo(4, apagada(2, KidsBreak.Espera()))
+        assertEquals(2 * m, w.inicioApagadaMs)
+        val e = KidsBreak.resolverEspera(antes, 0L, w, 5)
+        assertEquals(4 * m, e.usoMs)
+        // Só 1 min apagada no começo: não emenda o bastante, soma.
+        assertEquals(24 * m, KidsBreak.resolverEspera(antes, 0L, vendo(4, apagada(1, KidsBreak.Espera())), 5).usoMs)
+        // Apagada depois de acender não entra no começo.
+        assertEquals(0L, apagada(2, vendo(1)).inicioApagadaMs)
+    }
+
     @Test fun esperaSoContaUsoDeVerdade() {
         val w = KidsBreak.Espera()
         assertEquals(m, KidsBreak.tiqueEspera(w, m, true, true, 5).usoMs)
@@ -544,7 +557,7 @@ class KidsBreakTest {
 
     @Test fun esperaGravaELe() {
         val e = KidsBreak.Estado(usoMs = 5L)
-        val w = KidsBreak.Espera(777L, 30L, acendeu = true, descansou = true)
+        val w = KidsBreak.Espera(777L, 30L, acendeu = true, descansou = true, inicioApagadaMs = 42L)
         val t = KidsBreak.escrever(e, 123L, 456L, pendente = true, boot = 3, melhor = 456L, espera = w)
         assertEquals(w, KidsBreak.lerEspera(t))
         assertTrue(KidsBreak.reinicioPendente(t))
@@ -555,6 +568,7 @@ class KidsBreakTest {
         assertEquals(KidsBreak.Espera(), KidsBreak.lerEspera(KidsBreak.escrever(e, 123L, 456L, boot = 3, espera = w)))
         assertEquals(KidsBreak.Espera(), KidsBreak.lerEspera(KidsBreak.escrever(e, 123L, 456L, pendente = true, boot = 3)))
         assertEquals(KidsBreak.Espera(), KidsBreak.lerEspera("USANDO;5;0;0;123;456;0;1;3;456"))   // texto do #812
+        assertEquals(KidsBreak.Espera(7L, 8L, true, false), KidsBreak.lerEspera("USANDO;5;0;0;123;456;0;1;3;456;7,8,1,0"))
         assertEquals(KidsBreak.Espera(), KidsBreak.lerEspera(null))
     }
 
