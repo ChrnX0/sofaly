@@ -114,6 +114,9 @@ class LauncherApp : Application() {
         // Fone caiu = o que tocava pausa (HeadphonesRules, ideia do cleanyourtv, 01/12/2026). Só no processo principal.
         if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName)
             runCatching { br.paulo.tvlauncher.network.HeadphonesGuard.start(this) }
+        // Vigia do controle Bluetooth travado, em modo sombra: só registra (RemoteWatchRules). Só no processo principal.
+        if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName)
+            runCatching { br.paulo.tvlauncher.observer.RemoteWatch.start(this) { br.paulo.tvlauncher.privilege.SaudeAcesso.shellEsperado(it) } }
         // Backup noturno: reagenda a cada processo novo (uma atualização do app apaga os alarmes dele). Só no processo
         // principal (o player roda em ":player") e fora da thread da tela (lê preferências do disco).
         if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName) {
