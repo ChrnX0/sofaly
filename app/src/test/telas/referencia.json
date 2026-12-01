@@ -29,9 +29,7 @@
  "ar\/boas-vindas": {
   "menorSp": 18,
   "foco": true,
-  "cortes": [
-   "الأساسيات فقط: التطبيقات والساعة والطقس."
-  ],
+  "cortes": [],
   "sobrepostos": [],
   "soCor": [],
   "contraste": [],
@@ -101,11 +99,9 @@
   "semNome": []
  },
  "ar\/entrar-celular": {
-  "menorSp": 20,
+  "menorSp": 18,
   "foco": true,
-  "cortes": [
-   "إعادة المحاولة"
-  ],
+  "cortes": [],
   "sobrepostos": [],
   "soCor": [],
   "contraste": [],
@@ -305,9 +301,7 @@
  "en\/boas-vindas": {
   "menorSp": 18,
   "foco": true,
-  "cortes": [
-   "Just the essentials: apps, clock and wea"
-  ],
+  "cortes": [],
   "sobrepostos": [],
   "soCor": [],
   "contraste": [],
@@ -334,9 +328,7 @@
  "en\/configuracoes-ac": {
   "menorSp": 18,
   "foco": true,
-  "cortes": [
-   "Categories, icons and background"
-  ],
+  "cortes": [],
   "sobrepostos": [],
   "soCor": [],
   "contraste": [],
@@ -379,11 +371,9 @@
   "semNome": []
  },
  "en\/entrar-celular": {
-  "menorSp": 20,
+  "menorSp": 18,
   "foco": true,
-  "cortes": [
-   "Try again"
-  ],
+  "cortes": [],
   "sobrepostos": [],
   "soCor": [],
   "contraste": [],
@@ -581,9 +571,7 @@
  "pt\/boas-vindas": {
   "menorSp": 18,
   "foco": true,
-  "cortes": [
-   "Só o essencial: apps, hora e clima. Meno"
-  ],
+  "cortes": [],
   "sobrepostos": [],
   "soCor": [],
   "contraste": [],
@@ -653,11 +641,9 @@
   "semNome": []
  },
  "pt\/entrar-celular": {
-  "menorSp": 20,
+  "menorSp": 18,
   "foco": true,
-  "cortes": [
-   "Tentar de novo"
-  ],
+  "cortes": [],
   "sobrepostos": [],
   "soCor": [],
   "contraste": [],
