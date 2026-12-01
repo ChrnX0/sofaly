@@ -68,10 +68,10 @@ object StripBackground {
      * não ser que a de agora seja a Noite ([atual]): aí amanheceu e vira CLEAR_DAY (Vale), senão a Noite ficaria o dia todo.
      */
     fun sceneNow(codigo: Int, chovendo: Boolean, agoraMs: Long, lat: Double, lon: Double, eDia: Boolean,
-                 atual: $W.WeatherScene): $W.WeatherScene {
-        if (codigo >= 0) return $W.sceneOf(codigo, chovendo, agoraMs, lat, lon, eDia)
-        if (!$W.Astronomia.eDia(agoraMs, lat, lon, eDia)) return $W.WeatherScene.NIGHT
-        return if (atual == $W.WeatherScene.NIGHT) $W.WeatherScene.CLEAR_DAY else $W.WeatherScene.UNKNOWN
+                 atual: br.paulo.tvlauncher.weather.WeatherScene): br.paulo.tvlauncher.weather.WeatherScene {
+        if (codigo >= 0) return br.paulo.tvlauncher.weather.sceneOf(codigo, chovendo, agoraMs, lat, lon, eDia)
+        if (!br.paulo.tvlauncher.weather.Astronomia.eDia(agoraMs, lat, lon, eDia)) return br.paulo.tvlauncher.weather.WeatherScene.NIGHT
+        return if (atual == br.paulo.tvlauncher.weather.WeatherScene.NIGHT) br.paulo.tvlauncher.weather.WeatherScene.CLEAR_DAY else br.paulo.tvlauncher.weather.WeatherScene.UNKNOWN
     }
 
     /** O código do clima salvo, ou -1 quando passou de [CLIMA_VALE_MS] (ou vem do futuro: relógio acertado). */
@@ -80,7 +80,7 @@ object StripBackground {
 
     /** A foto do tempo a partir do clima salvo, sem cena anterior (pura: teste na JVM). */
     fun photoFromSaved(codigo: Int, chovendo: Boolean, eDia: Boolean, lat: Double, lon: Double, emMs: Long, agoraMs: Long): Choice =
-        photo($W.photoOf(sceneNow(codigoValido(codigo, emMs, agoraMs), chovendo, agoraMs, lat, lon, eDia, $W.WeatherScene.UNKNOWN)))
+        photo(br.paulo.tvlauncher.weather.photoOf(sceneNow(codigoValido(codigo, emMs, agoraMs), chovendo, agoraMs, lat, lon, eDia, br.paulo.tvlauncher.weather.WeatherScene.UNKNOWN)))
 
     /**
      * A cena que vale no processo inteiro (revisão do #825): HOME, descanso, vidro das outras telas e /arte.jpg do
@@ -89,12 +89,12 @@ object StripBackground {
      * [br.paulo.tvlauncher.weather.WeatherScene.SEGURA_MS] (relógio monotônico), o mesmo eDia salvo.
      */
     class SceneHold {
-        var cena = $W.WeatherScene.UNKNOWN; private set
+        var cena = br.paulo.tvlauncher.weather.WeatherScene.UNKNOWN; private set
         private var desde = 0L
         /** Oferece o tempo de agora; devolve a cena que fica valendo. [agoraMono] = `SystemClock.elapsedRealtime()`. */
-        @Synchronized fun offer(codigo: Int, chovendo: Boolean, agoraMs: Long, lat: Double, lon: Double, eDia: Boolean, agoraMono: Long): $W.WeatherScene {
+        @Synchronized fun offer(codigo: Int, chovendo: Boolean, agoraMs: Long, lat: Double, lon: Double, eDia: Boolean, agoraMono: Long): br.paulo.tvlauncher.weather.WeatherScene {
             val nova = sceneNow(codigo, chovendo, agoraMs, lat, lon, eDia, cena)
-            if ($W.shouldSwitch(cena, nova, desde, agoraMono)) { cena = nova; desde = agoraMono }
+            if (br.paulo.tvlauncher.weather.shouldSwitch(cena, nova, desde, agoraMono)) { cena = nova; desde = agoraMono }
             return cena
         }
     }
@@ -110,7 +110,7 @@ object StripBackground {
      */
     fun observe(ctx: Context, e: EstadoCeu): Choice {
         val eDia = prefsClima(ctx).getBoolean("eDia", true)
-        return photo($W.photoOf(holdForTest.offer(e.codigo, e.chovendo, e.agoraMs, e.lat, e.lon, eDia, android.os.SystemClock.elapsedRealtime())))
+        return photo(br.paulo.tvlauncher.weather.photoOf(holdForTest.offer(e.codigo, e.chovendo, e.agoraMs, e.lat, e.lon, eDia, android.os.SystemClock.elapsedRealtime())))
     }
 
     /**
@@ -123,7 +123,7 @@ object StripBackground {
         Choice.WEATHER -> {
             // A cena do processo, alimentada pelo clima salvo (a HOME o grava a cada busca): a mesma de quem já mostra.
             val c = prefsClima(ctx)
-            photo($W.photoOf(holdForTest.offer(codigoValido(c.getInt("codigo", -1), c.getLong("em", 0L), agoraMs),
+            photo(br.paulo.tvlauncher.weather.photoOf(holdForTest.offer(codigoValido(c.getInt("codigo", -1), c.getLong("em", 0L), agoraMs),
                 c.getBoolean("chovendo", false), agoraMs,
                 c.getFloat("lat", br.paulo.tvlauncher.Config.LATITUDE.toFloat()).toDouble(),
                 c.getFloat("lon", br.paulo.tvlauncher.Config.LONGITUDE.toFloat()).toDouble(),
