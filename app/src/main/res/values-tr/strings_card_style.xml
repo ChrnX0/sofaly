@@ -3,7 +3,7 @@
 <resources>
     <string name="ft_titulo">İnce ayar</string>
     <string name="ft_abrir">Ana ekranı görerek ayarla</string>
-    <string name="ft_abrir_det">Yazı tipi, saat, vurgu rengi, köşeler, parıltı ve boyut, canlı</string>
+    <string name="ft_abrir_det">Yazı tipi, saat, vurgu rengi ve köşeler, canlı</string>
     <string name="cs_destaque">Vurgu rengi</string>
     <string name="cs_cantos">Köşeler</string>
     <string name="cs_brilho">Odak parıltısı</string>

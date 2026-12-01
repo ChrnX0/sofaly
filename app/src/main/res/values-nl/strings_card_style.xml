@@ -3,7 +3,7 @@
 <resources>
     <string name="ft_titulo">Fijnafstelling</string>
     <string name="ft_abrir">Afstellen terwijl je het startscherm ziet</string>
-    <string name="ft_abrir_det">Lettertype, klok, accentkleur, hoeken, gloed en grootte, live</string>
+    <string name="ft_abrir_det">Lettertype, klok, accentkleur en hoeken, live</string>
     <string name="cs_destaque">Accentkleur</string>
     <string name="cs_cantos">Hoeken</string>
     <string name="cs_brilho">Focusgloed</string>

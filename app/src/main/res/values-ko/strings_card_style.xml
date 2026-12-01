@@ -3,7 +3,7 @@
 <resources>
     <string name="ft_titulo">세부 조정</string>
     <string name="ft_abrir">홈 화면을 보면서 조정</string>
-    <string name="ft_abrir_det">글꼴, 시계, 강조 색, 모서리, 빛, 크기를 실시간으로</string>
+    <string name="ft_abrir_det">글꼴, 시계, 강조 색, 모서리를 실시간으로</string>
     <string name="cs_destaque">강조 색</string>
     <string name="cs_cantos">모서리</string>
     <string name="cs_brilho">포커스 빛</string>

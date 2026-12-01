@@ -3,7 +3,7 @@
 <resources>
     <string name="ft_titulo">Λεπτή ρύθμιση</string>
     <string name="ft_abrir">Ρύθμιση βλέποντας την αρχική οθόνη</string>
-    <string name="ft_abrir_det">Γραμματοσειρά, ρολόι, χρώμα έμφασης, γωνίες, λάμψη και μέγεθος, ζωντανά</string>
+    <string name="ft_abrir_det">Γραμματοσειρά, ρολόι, χρώμα έμφασης και γωνίες, ζωντανά</string>
     <string name="cs_destaque">Χρώμα έμφασης</string>
     <string name="cs_cantos">Γωνίες</string>
     <string name="cs_brilho">Λάμψη εστίασης</string>

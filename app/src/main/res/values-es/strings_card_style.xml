@@ -3,7 +3,7 @@
 <resources>
     <string name="ft_titulo">Ajuste fino</string>
     <string name="ft_abrir">Ajustar viendo la pantalla de inicio</string>
-    <string name="ft_abrir_det">Letra, hora, color de realce, esquinas, brillo y tamaño, en vivo</string>
+    <string name="ft_abrir_det">Letra, hora, color de realce y esquinas, en vivo</string>
     <string name="cs_destaque">Color de realce</string>
     <string name="cs_cantos">Esquinas</string>
     <string name="cs_brilho">Brillo del foco</string>
