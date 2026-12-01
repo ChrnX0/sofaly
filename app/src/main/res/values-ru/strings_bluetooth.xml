@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bta_titulo">Наушники и колонки</string>
+    <string name="bta_sub">Одно нажатие подключает или отключает. Пульт телевизора здесь не показан.</string>
+    <string name="bta_sem_permissao">Нужно разрешение Bluetooth</string>
+    <string name="bta_permitir">Разрешить</string>
+    <string name="bta_sem_permissao_det">Телевизору нужно разрешение на доступ к устройствам поблизости, чтобы показать ваши наушники и колонки.</string>
+    <string name="bta_desligado">Bluetooth выключен</string>
+    <string name="bta_ligar">Включить</string>
+    <string name="bta_desligado_det">Телевизор спросит, прежде чем включить Bluetooth.</string>
+    <string name="bta_conectar">Подключить</string>
+    <string name="bta_desconectar">Отключить</string>
+    <string name="bta_conectando">Подключение…</string>
+    <string name="bta_desconectando">Отключение…</string>
+    <string name="bta_conectado">Подключено</string>
+    <string name="bta_nao_conectado">Не подключено</string>
+    <string name="bta_falhou">Не удалось подключить. Включите устройство и держите его рядом с телевизором.</string>
+    <string name="bta_tipo_fone">Наушники</string>
+    <string name="bta_tipo_caixa">Колонка</string>
+    <string name="bta_tipo_audio">Аудиоустройство</string>
+    <string name="bta_det_conectado">Звук сейчас идёт сюда. После отключения звук вернётся в динамики телевизора.</string>
+    <string name="bta_det_desconectado">Сначала включите устройство и держите его рядом с телевизором.</string>
+    <string name="bta_recusou">Телевизор отказал. Откройте Настройки, Пульты и аксессуары.</string>
+    <string name="bta_vazio">Пока нет подключённых наушников или колонок</string>
+    <string name="bta_parear">Подключить новое устройство</string>
+    <string name="bta_parear_det">Открывает поиск Bluetooth-устройств на телевизоре. Сначала переведите наушники или колонку в режим сопряжения.</string>
+</resources>

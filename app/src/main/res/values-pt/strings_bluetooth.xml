@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fones e caixas em um clique (BluetoothAudioActivity, 01/12/2026) -->
+    <string name="bta_titulo">Fones e caixas de som</string>
+    <string name="bta_sub">Um clique conecta ou desconecta. O controle da TV não aparece aqui.</string>
+    <string name="bta_sem_permissao">Falta a permissão do Bluetooth</string>
+    <string name="bta_permitir">Permitir</string>
+    <string name="bta_sem_permissao_det">A TV precisa da permissão de aparelhos por perto para mostrar seus fones e caixas.</string>
+    <string name="bta_desligado">Bluetooth desligado</string>
+    <string name="bta_ligar">Ligar</string>
+    <string name="bta_desligado_det">A TV pergunta antes de ligar o Bluetooth.</string>
+    <string name="bta_conectar">Conectar</string>
+    <string name="bta_desconectar">Desconectar</string>
+    <string name="bta_conectando">Conectando…</string>
+    <string name="bta_desconectando">Desconectando…</string>
+    <string name="bta_conectado">Conectado</string>
+    <string name="bta_nao_conectado">Não conectado</string>
+    <string name="bta_falhou">Não conectou. Ligue o aparelho e deixe perto da TV.</string>
+    <string name="bta_tipo_fone">Fone de ouvido</string>
+    <string name="bta_tipo_caixa">Caixa de som</string>
+    <string name="bta_tipo_audio">Aparelho de som</string>
+    <string name="bta_det_conectado">O som sai por aqui agora. Ao desconectar, o som volta para os alto-falantes da TV.</string>
+    <string name="bta_det_desconectado">Ligue o aparelho antes e deixe perto da TV.</string>
+    <string name="bta_recusou">A TV recusou. Use Configurações, Controles remotos e acessórios.</string>
+    <string name="bta_vazio">Nenhum fone ou caixa pareado ainda</string>
+    <string name="bta_parear">Parear um aparelho novo</string>
+    <string name="bta_parear_det">Abre a busca de aparelhos Bluetooth da TV. Deixe o fone ou a caixa no modo de parear antes.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bta_titulo">耳机和音箱</string>
+    <string name="bta_sub">点一下即可连接或断开。电视遥控器不在此列出。</string>
+    <string name="bta_sem_permissao">需要蓝牙权限</string>
+    <string name="bta_permitir">允许</string>
+    <string name="bta_sem_permissao_det">电视需要“附近的设备”权限，才能显示您的耳机和音箱。</string>
+    <string name="bta_desligado">蓝牙已关闭</string>
+    <string name="bta_ligar">开启</string>
+    <string name="bta_desligado_det">电视会先询问您，再开启蓝牙。</string>
+    <string name="bta_conectar">连接</string>
+    <string name="bta_desconectar">断开连接</string>
+    <string name="bta_conectando">正在连接…</string>
+    <string name="bta_desconectando">正在断开…</string>
+    <string name="bta_conectado">已连接</string>
+    <string name="bta_nao_conectado">未连接</string>
+    <string name="bta_falhou">未能连接。请打开设备，并放在电视附近。</string>
+    <string name="bta_tipo_fone">耳机</string>
+    <string name="bta_tipo_caixa">音箱</string>
+    <string name="bta_tipo_audio">音频设备</string>
+    <string name="bta_det_conectado">声音现在从这里播放。断开后，声音会回到电视自带的扬声器。</string>
+    <string name="bta_det_desconectado">请先打开设备，并放在电视附近。</string>
+    <string name="bta_recusou">电视拒绝了。请前往“设置”中的“遥控器和配件”。</string>
+    <string name="bta_vazio">还没有配对的耳机或音箱</string>
+    <string name="bta_parear">配对新设备</string>
+    <string name="bta_parear_det">打开电视的蓝牙设备搜索。请先让耳机或音箱进入配对模式。</string>
+</resources>

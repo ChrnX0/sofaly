@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bta_titulo">Koptelefoons en speakers</string>
+    <string name="bta_sub">Eén klik verbindt of verbreekt de verbinding. De afstandsbediening van de tv staat hier niet.</string>
+    <string name="bta_sem_permissao">Bluetooth-toestemming nodig</string>
+    <string name="bta_permitir">Toestaan</string>
+    <string name="bta_sem_permissao_det">De tv heeft toestemming voor apparaten in de buurt nodig om je koptelefoons en speakers te tonen.</string>
+    <string name="bta_desligado">Bluetooth staat uit</string>
+    <string name="bta_ligar">Aanzetten</string>
+    <string name="bta_desligado_det">De tv vraagt het eerst voordat Bluetooth aangaat.</string>
+    <string name="bta_conectar">Verbinden</string>
+    <string name="bta_desconectar">Verbinding verbreken</string>
+    <string name="bta_conectando">Verbinden…</string>
+    <string name="bta_desconectando">Verbinding verbreken…</string>
+    <string name="bta_conectado">Verbonden</string>
+    <string name="bta_nao_conectado">Niet verbonden</string>
+    <string name="bta_falhou">Geen verbinding. Zet het apparaat aan en houd het bij de tv.</string>
+    <string name="bta_tipo_fone">Koptelefoon</string>
+    <string name="bta_tipo_caixa">Speaker</string>
+    <string name="bta_tipo_audio">Audioapparaat</string>
+    <string name="bta_det_conectado">Het geluid komt nu hier uit. Verbinding verbreken stuurt het geluid terug naar de speakers van de tv.</string>
+    <string name="bta_det_desconectado">Zet het apparaat eerst aan en houd het bij de tv.</string>
+    <string name="bta_recusou">De tv weigerde. Gebruik Instellingen, Afstandsbedieningen en accessoires.</string>
+    <string name="bta_vazio">Nog geen koptelefoons of speakers gekoppeld</string>
+    <string name="bta_parear">Nieuw apparaat koppelen</string>
+    <string name="bta_parear_det">Opent het zoeken naar Bluetooth-apparaten op de tv. Zet de koptelefoon of speaker eerst in de koppelmodus.</string>
+</resources>

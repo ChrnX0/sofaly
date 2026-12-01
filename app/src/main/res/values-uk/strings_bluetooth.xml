@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bta_titulo">Навушники й колонки</string>
+    <string name="bta_sub">Одне натискання підключає або відключає. Пульт телевізора тут не показано.</string>
+    <string name="bta_sem_permissao">Потрібен дозвіл Bluetooth</string>
+    <string name="bta_permitir">Дозволити</string>
+    <string name="bta_sem_permissao_det">Щоб показати ваші навушники й колонки, телевізору потрібен дозвіл на пристрої поблизу.</string>
+    <string name="bta_desligado">Bluetooth вимкнено</string>
+    <string name="bta_ligar">Увімкнути</string>
+    <string name="bta_desligado_det">Телевізор запитає, перш ніж увімкнути Bluetooth.</string>
+    <string name="bta_conectar">Підключити</string>
+    <string name="bta_desconectar">Відключити</string>
+    <string name="bta_conectando">Підключення…</string>
+    <string name="bta_desconectando">Відключення…</string>
+    <string name="bta_conectado">Підключено</string>
+    <string name="bta_nao_conectado">Не підключено</string>
+    <string name="bta_falhou">Не вдалося підключити. Увімкніть пристрій і тримайте його біля телевізора.</string>
+    <string name="bta_tipo_fone">Навушники</string>
+    <string name="bta_tipo_caixa">Колонка</string>
+    <string name="bta_tipo_audio">Аудіопристрій</string>
+    <string name="bta_det_conectado">Звук зараз грає тут. Після відключення звук повернеться до динаміків телевізора.</string>
+    <string name="bta_det_desconectado">Спочатку увімкніть пристрій і тримайте його біля телевізора.</string>
+    <string name="bta_recusou">Телевізор відмовив. Скористайтеся Налаштуваннями, розділ «Пульти й аксесуари».</string>
+    <string name="bta_vazio">Ще немає підключених навушників чи колонок</string>
+    <string name="bta_parear">Підключити новий пристрій</string>
+    <string name="bta_parear_det">Відкриває пошук пристроїв Bluetooth на телевізорі. Спочатку переведіть навушники чи колонку в режим підключення.</string>
+</resources>

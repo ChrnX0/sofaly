@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bta_titulo">หูฟังและลำโพง</string>
+    <string name="bta_sub">คลิกเดียวเพื่อเชื่อมต่อหรือยกเลิกการเชื่อมต่อ รีโมททีวีจะไม่แสดงที่นี่</string>
+    <string name="bta_sem_permissao">ต้องมีสิทธิ์ Bluetooth</string>
+    <string name="bta_permitir">อนุญาต</string>
+    <string name="bta_sem_permissao_det">ทีวีต้องมีสิทธิ์เข้าถึงอุปกรณ์ที่อยู่ใกล้เคียงเพื่อแสดงหูฟังและลำโพงของคุณ</string>
+    <string name="bta_desligado">Bluetooth ปิดอยู่</string>
+    <string name="bta_ligar">เปิด</string>
+    <string name="bta_desligado_det">ทีวีจะถามก่อนเปิด Bluetooth</string>
+    <string name="bta_conectar">เชื่อมต่อ</string>
+    <string name="bta_desconectar">ยกเลิกการเชื่อมต่อ</string>
+    <string name="bta_conectando">กำลังเชื่อมต่อ…</string>
+    <string name="bta_desconectando">กำลังยกเลิกการเชื่อมต่อ…</string>
+    <string name="bta_conectado">เชื่อมต่อแล้ว</string>
+    <string name="bta_nao_conectado">ไม่ได้เชื่อมต่อ</string>
+    <string name="bta_falhou">เชื่อมต่อไม่สำเร็จ เปิดอุปกรณ์และวางไว้ใกล้ทีวี</string>
+    <string name="bta_tipo_fone">หูฟัง</string>
+    <string name="bta_tipo_caixa">ลำโพง</string>
+    <string name="bta_tipo_audio">อุปกรณ์เสียง</string>
+    <string name="bta_det_conectado">ตอนนี้เสียงออกที่นี่ เมื่อยกเลิกการเชื่อมต่อ เสียงจะกลับไปที่ลำโพงของทีวี</string>
+    <string name="bta_det_desconectado">เปิดอุปกรณ์ก่อนและวางไว้ใกล้ทีวี</string>
+    <string name="bta_recusou">ทีวีปฏิเสธ ใช้การตั้งค่า &gt; รีโมทและอุปกรณ์เสริม</string>
+    <string name="bta_vazio">ยังไม่มีหูฟังหรือลำโพงที่จับคู่ไว้</string>
+    <string name="bta_parear">จับคู่อุปกรณ์ใหม่</string>
+    <string name="bta_parear_det">เปิดการค้นหาอุปกรณ์ Bluetooth ของทีวี ให้หูฟังหรือลำโพงเข้าสู่โหมดจับคู่ก่อน</string>
+</resources>

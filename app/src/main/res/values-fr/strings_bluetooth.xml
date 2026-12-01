@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bta_titulo">Casques et enceintes</string>
+    <string name="bta_sub">Un clic pour connecter ou déconnecter. La télécommande de la TV n\'apparaît pas ici.</string>
+    <string name="bta_sem_permissao">Autorisation Bluetooth nécessaire</string>
+    <string name="bta_permitir">Autoriser</string>
+    <string name="bta_sem_permissao_det">La TV a besoin de l\'autorisation « Appareils à proximité » pour afficher vos casques et enceintes.</string>
+    <string name="bta_desligado">Le Bluetooth est désactivé</string>
+    <string name="bta_ligar">Activer</string>
+    <string name="bta_desligado_det">La TV vous demandera avant d\'activer le Bluetooth.</string>
+    <string name="bta_conectar">Connecter</string>
+    <string name="bta_desconectar">Déconnecter</string>
+    <string name="bta_conectando">Connexion…</string>
+    <string name="bta_desconectando">Déconnexion…</string>
+    <string name="bta_conectado">Connecté</string>
+    <string name="bta_nao_conectado">Non connecté</string>
+    <string name="bta_falhou">Connexion impossible. Allumez l\'appareil et gardez-le près de la TV.</string>
+    <string name="bta_tipo_fone">Casque</string>
+    <string name="bta_tipo_caixa">Enceinte</string>
+    <string name="bta_tipo_audio">Appareil audio</string>
+    <string name="bta_det_conectado">Le son est maintenant diffusé ici. Déconnecter renvoie le son vers les haut-parleurs de la TV.</string>
+    <string name="bta_det_desconectado">Allumez d\'abord l\'appareil et gardez-le près de la TV.</string>
+    <string name="bta_recusou">La TV a refusé. Passez par Paramètres, Télécommandes et accessoires.</string>
+    <string name="bta_vazio">Aucun casque ni enceinte associé pour l\'instant</string>
+    <string name="bta_parear">Associer un nouvel appareil</string>
+    <string name="bta_parear_det">Ouvre la recherche d\'appareils Bluetooth de la TV. Mettez d\'abord le casque ou l\'enceinte en mode association.</string>
+</resources>

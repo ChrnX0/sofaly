@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bta_titulo">Sluchátka a reproduktory</string>
+    <string name="bta_sub">Jedním kliknutím připojíte nebo odpojíte. Ovladač televize zde není.</string>
+    <string name="bta_sem_permissao">Chybí oprávnění Bluetooth</string>
+    <string name="bta_permitir">Povolit</string>
+    <string name="bta_sem_permissao_det">Televize potřebuje oprávnění k zařízením v okolí, aby zobrazila vaše sluchátka a reproduktory.</string>
+    <string name="bta_desligado">Bluetooth je vypnuté</string>
+    <string name="bta_ligar">Zapnout</string>
+    <string name="bta_desligado_det">Televize se zeptá, než Bluetooth zapne.</string>
+    <string name="bta_conectar">Připojit</string>
+    <string name="bta_desconectar">Odpojit</string>
+    <string name="bta_conectando">Připojování…</string>
+    <string name="bta_desconectando">Odpojování…</string>
+    <string name="bta_conectado">Připojeno</string>
+    <string name="bta_nao_conectado">Nepřipojeno</string>
+    <string name="bta_falhou">Nepřipojilo se. Zapněte zařízení a mějte ho blízko televize.</string>
+    <string name="bta_tipo_fone">Sluchátka</string>
+    <string name="bta_tipo_caixa">Reproduktor</string>
+    <string name="bta_tipo_audio">Zvukové zařízení</string>
+    <string name="bta_det_conectado">Zvuk teď hraje tady. Po odpojení se zvuk vrátí do reproduktorů televize.</string>
+    <string name="bta_det_desconectado">Nejdřív zařízení zapněte a mějte ho blízko televize.</string>
+    <string name="bta_recusou">Televize odmítla. Použijte Nastavení, Dálkové ovladače a příslušenství.</string>
+    <string name="bta_vazio">Zatím nejsou spárována žádná sluchátka ani reproduktory</string>
+    <string name="bta_parear">Spárovat nové zařízení</string>
+    <string name="bta_parear_det">Otevře hledání zařízení Bluetooth v televizi. Nejdřív dejte sluchátka nebo reproduktor do režimu párování.</string>
+</resources>
