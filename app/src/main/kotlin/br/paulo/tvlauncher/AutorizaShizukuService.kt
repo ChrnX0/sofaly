@@ -52,6 +52,7 @@ class AutorizaShizukuService : AccessibilityService() {
         AcordarComLg.iniciar(this)   // LG ligada pelo controle dela acorda o Chromecast: volta também quando o processo renasce com a tela apagada
         UnifiCliente.vigiar(this) // aparelho novo no roteador UniFi (a cada 5 min, só com o aviso ligado no painel)
         FiltroNoturno.iniciar(this)
+        br.paulo.tvlauncher.family.KidsBreakTv.aoConectar(this)   // pausa no modo infantil: o relógio volta com o processo
         SaudeAcesso.vigiar(this)   // aviso "acesso remoto parado" (shell próprio / túnel), ver SaudeAcesso.kt
         ManutencaoNoturna.vigiar(this); ManutencaoNoturna.agendar(this)   // manutenção de madrugada + resumo de manhã
         CuidarDeLongeTv.iniciar(this)   // Cuidar de longe: lê a tecla de ajuda e agenda o próximo lembrete/aviso

@@ -27,7 +27,7 @@ import br.paulo.tvlauncher.settings.Extras
  * Quem chama: o serviço de acessibilidade, a cada janela ([janela]), e a ExtrasActivity (linhas e [pular]).
  */
 object KidsBreakTv {
-    private const val PASSO_MS = 60_000L
+    private const val PASSO_MS = KidsBreak.PASSO_MS
     private val principal by lazy { Handler(Looper.getMainLooper()) }
     @Volatile private var armado = false
     @Volatile private var ultimoAviso = 0L
@@ -50,16 +50,34 @@ object KidsBreakTv {
         val antes = usoMin(ctx)
         val novo = KidsBreak.proximo(KidsBreak.USOS, antes, delta)
         Extras.definirNumero(ctx, KidsBreak.CHAVE_USO, novo)
-        if (antes == 0 || novo == 0) gravar(ctx, KidsBreak.INICIO)
+        if (antes == 0 || novo == 0) gravar(ctx, KidsBreak.INICIO, pendente = false)
     }
 
     fun mudarDescanso(ctx: Context, delta: Int) =
         Extras.definirNumero(ctx, KidsBreak.CHAVE_DESCANSO, KidsBreak.proximo(KidsBreak.DESCANSOS, descansoMin(ctx), delta))
 
     fun estado(ctx: Context): KidsBreak.Estado = KidsBreak.ler(Extras.texto(ctx, KidsBreak.CHAVE_ESTADO)).first
-    private fun gravar(ctx: Context, e: KidsBreak.Estado, apagada: Boolean = !telaAcesa(ctx)) =
+    /**
+     * Grava o estado com a marca de agora. A hora do sistema só vai junto quando é a certa ([relogioValido]): antes do
+     * NTP ela fica perto da data da imagem do sistema, e um reinício depois disso contava esse buraco como descanso
+     * (revisão do #806). Com um reinício esperando a hora certa ([pendente]), guarda a hora de ANTES do reinício, a que
+     * vai dizer quanto a TV ficou desligada. [pendente] null = mantém o que estava gravado.
+     */
+    private fun gravar(ctx: Context, e: KidsBreak.Estado, apagada: Boolean = !telaAcesa(ctx), pendente: Boolean? = null) {
+        val texto = Extras.texto(ctx, KidsBreak.CHAVE_ESTADO)
+        val esperando = pendente ?: KidsBreak.reinicioPendente(texto)
+        val parede = when {
+            esperando -> KidsBreak.lerTique(texto).first
+            relogioValido(ctx) -> System.currentTimeMillis()
+            else -> 0L
+        }
         Extras.definirTexto(ctx, KidsBreak.CHAVE_ESTADO,
-            KidsBreak.escrever(e, SystemClock.elapsedRealtime(), if (horaAutomatica(ctx)) System.currentTimeMillis() else 0L, apagada))
+            KidsBreak.escrever(e, SystemClock.elapsedRealtime(), parede, apagada, esperando))
+    }
+
+    /** A hora do sistema é automática e já passou do build deste APK ([KidsBreak.relogioValido]). */
+    private fun relogioValido(ctx: Context): Boolean =
+        KidsBreak.relogioValido(System.currentTimeMillis(), br.paulo.tvlauncher.BuildConfig.VERSION_CODE, horaAutomatica(ctx))
 
     /**
      * A hora do sistema vem da rede? Só aí ela mede quanto a TV ficou desligada: com a hora manual, a criança adiantava
@@ -132,6 +150,15 @@ object KidsBreakTv {
         TvNotice.show(ctx, ctx.getString(R.string.kids_break_title), texto, 8, sound = false, keepIfScreenOff = false,
             priority = NaoPerturbe.Tipo.REGRA)
 
+    /**
+     * O serviço de acessibilidade (re)conectou: o processo acabou de subir. Arma já, sem esperar uma janela nova: com o
+     * processo morto por falta de memória e o YouTube tocando, nenhuma janela chegava e a criança via 2 h sem tique
+     * (revisão do #806). A frente, até a 1ª janela, é a do [JanelaNaFrente].
+     */
+    fun aoConectar(ctx: Context) {
+        if (usoMin(ctx) > 0) armar(ctx)
+    }
+
     private fun armar(ctx: Context) {
         if (armado) return
         armado = true
@@ -146,7 +173,7 @@ object KidsBreakTv {
         val (antes, marca) = KidsBreak.ler(texto)
         val agora = SystemClock.elapsedRealtime()
         if (!KidsBreak.reiniciou(marca, agora) && !KidsBreak.descansando(antes) &&
-            KidsBreak.passoDesde(marca, agora) > KidsBreak.MAX_PASSO_MS) {
+            KidsBreak.passoDesde(marca, agora) > KidsBreak.RENOVAR_MARCA_MS) {
             val (parede, apagadaAntes) = KidsBreak.lerTique(texto)
             val trechos = if (parede > 0L) trechosApagados(app, parede, apagadaAntes, antes.paradoMs) else null
             when {
@@ -169,7 +196,7 @@ object KidsBreakTv {
      * sem a permissão de uso (o queryEvents devolve vazio, não null, por isso a conferência antes) ou com a hora manual.
      */
     private fun trechosApagados(ctx: Context, parede: Long, apagadaAntes: Boolean, jaApagadaMs: Long): Pair<Long, Long>? = runCatching {
-        if (!br.paulo.tvlauncher.observer.Recursos.usoLiberado(ctx) || !horaAutomatica(ctx)) return@runCatching null
+        if (!br.paulo.tvlauncher.observer.Recursos.usoLiberado(ctx) || !relogioValido(ctx)) return@runCatching null
         val agora = System.currentTimeMillis()
         if (agora <= parede) return@runCatching null
         val ev = ctx.getSystemService(android.app.usage.UsageStatsManager::class.java)
@@ -189,15 +216,17 @@ object KidsBreakTv {
     private fun tique(app: Context) {
         val texto = Extras.texto(app, KidsBreak.CHAVE_ESTADO)
         val (lido, marca) = KidsBreak.ler(texto)
+        val agoraMs = SystemClock.elapsedRealtime()
+        val reiniciou = KidsBreak.reiniciou(marca, agoraMs)
         // A TV reiniciou: o tempo desligada (pela hora do sistema) conta como descanso; menos de Y min (o "Reiniciar"
-        // das Configurações) não zera o uso ([KidsBreak.depoisDeReiniciar], revisões do #797 e do #801).
-        val antes = if (KidsBreak.reiniciou(marca, SystemClock.elapsedRealtime()))
-            KidsBreak.depoisDeReiniciar(lido, if (!horaAutomatica(app)) 0L else KidsBreak.desligadaMs(
-                KidsBreak.lerTique(texto).first, System.currentTimeMillis() - SystemClock.elapsedRealtime()), descansoMin(app))
-        else lido
+        // das Configurações) não zera o uso ([KidsBreak.depoisDeReiniciar], revisões do #797 e do #801). Sem a hora certa
+        // ainda (antes do NTP), espera: o reinício fica pendente e se resolve no 1º tique com a hora certa (#806).
+        val (antes, pendente) = KidsBreak.aoReiniciar(lido, reiniciou, KidsBreak.reinicioPendente(texto),
+            KidsBreak.lerTique(texto).first, System.currentTimeMillis() - agoraMs, horaAutomatica(app), relogioValido(app),
+            descansoMin(app))
         // O tempo desde o último tique gravado (elapsedRealtime: não volta e ignora o relógio da TV). Depois de um
-        // sono profundo vem grande (a TV dormiu = descansou); depois de reiniciar a TV, 0.
-        val passo = KidsBreak.passoDesde(marca, SystemClock.elapsedRealtime())
+        // sono profundo vem grande (a TV dormiu = descansou); depois de reiniciar a TV, o tempo desde o boot.
+        val passo = if (reiniciou) KidsBreak.passoDepoisDoBoot(agoraMs) else KidsBreak.passoDesde(marca, agoraMs)
         val acesa = telaAcesa(app)
         // A frente da pausa (sem os sobrepostos); antes da 1ª janela deste processo, a do JanelaNaFrente.
         val pacote = frentePacote ?: JanelaNaFrente.pacote
@@ -205,7 +234,7 @@ object KidsBreakTv {
         val infantil = infantil(app)
         val usando = acesa && infantil && conta(app, pacote, classe)
         val p = KidsBreak.tique(antes, passo, acesa, usando, usoMin(app), descansoMin(app))
-        gravar(app, p.estado, apagada = !acesa)
+        gravar(app, p.estado, apagada = !acesa, pendente = pendente)
         if (!infantil) return   // fora do modo infantil a conta segue (a tela apagada ainda zera), mas sem avisos
         when (p.evento) {
             KidsBreak.Evento.AVISAR -> avisar(app, app.getString(R.string.kids_break_2min))
@@ -229,7 +258,7 @@ object KidsBreakTv {
     fun pular(act: Activity, aoFim: (Boolean) -> Unit) {
         if (!KidsBreak.descansando(estado(act))) { aoFim(false); return }
         val fazer = {
-            gravar(act, KidsBreak.pular())
+            gravar(act, KidsBreak.pular(), pendente = false)
             TvNotice.quick(act, act.getString(R.string.kids_break_title), act.getString(R.string.kids_break_skipped), 5)
             aoFim(true)
         }
