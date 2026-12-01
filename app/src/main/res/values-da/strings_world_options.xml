@@ -24,8 +24,6 @@
     <string name="co_titulo">Fortsæt</string>
     <string name="co_mostrar">Vist</string>
     <string name="co_esconder">Skjult</string>
-    <string name="wo_nomes_det">Navn under hvert kategoriikon, eller kun ikonet</string>
-    <string name="co_det">Det, du stoppede halvvejs, øverst i hver kategori</string>
     <string name="tec_cfg_det">Tryk, hold, dobbelt- og tredobbelt tryk på hver knap</string>
     <string name="bb_titulo">Startskærmens layout</string>
     <string name="bb_cruz">Kors</string>

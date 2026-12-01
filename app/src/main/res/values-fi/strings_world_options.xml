@@ -24,8 +24,6 @@
     <string name="co_titulo">Jatka</string>
     <string name="co_mostrar">Näkyvissä</string>
     <string name="co_esconder">Piilossa</string>
-    <string name="wo_nomes_det">Nimi kunkin luokan kuvakkeen alla tai vain kuvake</string>
-    <string name="co_det">Kesken jäänyt, kunkin luokan yläosassa</string>
     <string name="tec_cfg_det">Painallus, pitäminen, kaksois- ja kolmoispainallus kullekin painikkeelle</string>
     <string name="bb_titulo">Aloitusnäytön asettelu</string>
     <string name="bb_cruz">Risti</string>

@@ -45,7 +45,6 @@
     <string name="dl_desliga_em">Der Fernseher schaltet sich in %1$s aus.</string>
     <string name="dl_atalho_voz">Sprachkürzel</string>
     <string name="mcp_olhou_tela">Claude hat den Bildschirm angesehen</string>
-    <string name="pg_max_min">max. %1$d° · min. %2$d°</string>
     <string name="pg_compras">Einkaufsliste</string>
     <string name="cf_negar">Ablehnen</string>
     <string name="cf_permitir">Erlauben</string>

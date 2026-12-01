@@ -13,7 +13,6 @@
     <string name="tela_acabou">Dagens skjermtid er brukt opp. Vi ses i morgen!</string>
     <string name="tela_5min">5 minutter skjermtid igjen i dag</string>
     <string name="tela_pin">PIN-kode for å endre skjermtiden</string>
-    <string name="tela_cota_linha">Skjermtid per dag: %1$s (igjen i dag: %2$s)</string>
     <string name="tela_mais">Gi %1$d minutter til i dag</string>
     <string name="tela_mais_ok">%1$d minutter til for i dag</string>
     <string name="tela_h">t</string>

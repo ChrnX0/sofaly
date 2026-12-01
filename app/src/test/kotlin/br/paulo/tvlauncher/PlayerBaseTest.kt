@@ -1,6 +1,5 @@
 package br.paulo.tvlauncher
 
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.player.Guia
 import br.paulo.tvlauncher.player.M3u
 import br.paulo.tvlauncher.player.Xmltv

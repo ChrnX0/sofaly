@@ -11,7 +11,6 @@ import br.paulo.tvlauncher.player.SincronizarFilmes.Item
 import br.paulo.tvlauncher.player.SincronizarFilmes.Tipo
 import br.paulo.tvlauncher.player.SincronizarFilmes.Titulo
 import br.paulo.tvlauncher.player.Vod
-import br.paulo.tvlauncher.player.item
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

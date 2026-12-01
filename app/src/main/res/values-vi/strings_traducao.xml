@@ -57,7 +57,6 @@
     <string name="dl_desliga_em">TV sẽ tắt sau %1$s.</string>
     <string name="dl_atalho_voz">Phím tắt giọng nói</string>
     <string name="mcp_olhou_tela">Claude đã xem màn hình</string>
-    <string name="pg_max_min">cao %1$d° · thấp %2$d°</string>
     <string name="pg_compras">Danh sách mua sắm</string>
     <string name="cf_negar">Từ chối</string>
     <string name="cf_permitir">Cho phép</string>

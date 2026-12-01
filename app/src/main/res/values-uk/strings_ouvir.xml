@@ -12,7 +12,6 @@
     <string name="pod_de">%1$s з %2$s</string>
     <string name="pod_velocidade">Швидкість</string>
     <string name="pod_silencio">Пропускати тишу</string>
-    <string name="pod_silencio_det">Вирізає паузи в мовленні</string>
     <string name="pod_ligado">увімк.</string>
     <string name="pod_desligado">вимк.</string>
     <string name="pod_continuar">Продовжити</string>
@@ -36,7 +35,6 @@
     <string name="pod_adicionando">Додавання подкасту…</string>
     <string name="pod_adicionado">Подкаст додано</string>
     <string name="pod_nao_deu">Не вдалося додати: %s</string>
-    <string name="pod_horas">%1$d год %2$s</string>
     <string name="pod_minutos">%d хв</string>
     <string name="pod_hoje">сьогодні</string>
     <string name="pod_ontem">учора</string>

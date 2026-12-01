@@ -29,7 +29,6 @@ import androidx.media3.common.text.CueGroup
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import br.paulo.tvlauncher.alarm.Cronometros
-import br.paulo.tvlauncher.home.tocandoAgora
 import br.paulo.tvlauncher.input.AvancoSegurado
 import br.paulo.tvlauncher.input.EfeitosSom
 import br.paulo.tvlauncher.input.SpeechTap

@@ -60,7 +60,6 @@
     <string name="dl_desliga_em">A TV desliga em %1$s.</string>
     <string name="dl_atalho_voz">Atalho de voz</string>
     <string name="mcp_olhou_tela">O Claude olhou a tela</string>
-    <string name="pg_max_min">máx %1$d° · mín %2$d°</string>
     <string name="pg_compras">Lista de compras</string>
     <string name="cf_negar">Negar</string>
     <string name="cf_permitir">Permitir</string>

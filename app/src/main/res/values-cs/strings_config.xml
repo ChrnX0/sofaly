@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">Zobrazí se přes jakoukoli aplikaci, když pravděpodobnost překročí %1$d%% v příštích %2$d h</string>
     <string name="cl_protetor">Spořič obrazovky</string>
     <string name="cl_protetor_det">Doba nečinnosti před spuštěním spořiče</string>
-    <string name="cl_widget_faixa">Skleněný pruh</string>
-    <string name="cl_widget_cartoes">Karty</string>
-    <string name="cl_widget_solto">Bez rámečku</string>
-    <string name="cl_linha_baixo">Widgety spořiče</string>
     <string name="cl_desligar">Vypnout při nečinnosti</string>
     <string name="cl_desligar_det">Přehrávané video se počítá jako použití; varuje 60 s předem</string>
     <string name="cl_visita_det">Skryje profil, kalendář a aplikace zaškrtnuté níže</string>

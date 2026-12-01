@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">अगले %2$d घंटे में संभावना %1$d%% से ऊपर जाने पर किसी भी ऐप के ऊपर दिखती है</string>
     <string name="cl_protetor">स्क्रीन सेवर</string>
     <string name="cl_protetor_det">स्क्रीन सेवर शुरू होने से पहले निष्क्रिय समय</string>
-    <string name="cl_widget_faixa">काँच की पट्टी</string>
-    <string name="cl_widget_cartoes">कार्ड</string>
-    <string name="cl_widget_solto">बिना बॉक्स</string>
-    <string name="cl_linha_baixo">स्क्रीन सेवर विजेट</string>
     <string name="cl_desligar">निष्क्रिय होने पर बंद करें</string>
     <string name="cl_desligar_det">चलता वीडियो उपयोग माना जाता है; 60 s पहले चेतावनी</string>
     <string name="cl_visita_det">प्रोफ़ाइल, कैलेंडर और नीचे चुने ऐप छिपाता है</string>

@@ -5,7 +5,6 @@ import androidx.test.platform.app.InstrumentationRegistry
 import br.paulo.tvlauncher.AlarmesActivity
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.alarm.Despertador
-import br.paulo.tvlauncher.player.salvar
 import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

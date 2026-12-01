@@ -12,7 +12,6 @@
     <string name="pod_de">%1$s / %2$s</string>
     <string name="pod_velocidade">Nopeus</string>
     <string name="pod_silencio">Ohita hiljaiset kohdat</string>
-    <string name="pod_silencio_det">Leikkaa tauot puheesta</string>
     <string name="pod_ligado">päällä</string>
     <string name="pod_desligado">pois</string>
     <string name="pod_continuar">Jatka</string>
@@ -36,7 +35,6 @@
     <string name="pod_adicionando">Lisätään podcastia…</string>
     <string name="pod_adicionado">Podcast lisätty</string>
     <string name="pod_nao_deu">Lisääminen epäonnistui: %s</string>
-    <string name="pod_horas">%1$d t %2$s</string>
     <string name="pod_minutos">%d min</string>
     <string name="pod_hoje">tänään</string>
     <string name="pod_ontem">eilen</string>

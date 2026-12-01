@@ -24,8 +24,6 @@
     <string name="co_titulo">ดูต่อ</string>
     <string name="co_mostrar">แสดง</string>
     <string name="co_esconder">ซ่อน</string>
-    <string name="wo_nomes_det">ชื่อใต้ไอคอนของแต่ละหมวดหมู่ หรือไอคอนเท่านั้น</string>
-    <string name="co_det">สิ่งที่คุณทำค้างไว้ ที่ด้านบนของแต่ละหมวดหมู่</string>
     <string name="tec_cfg_det">กด กดค้าง กดสองครั้ง และกดสามครั้งบนแต่ละปุ่ม</string>
     <string name="bb_titulo">รูปแบบหน้าจอหลัก</string>
     <string name="bb_cruz">กากบาท</string>

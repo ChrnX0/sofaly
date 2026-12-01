@@ -12,7 +12,6 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.text.InputType
-import android.text.TextUtils
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
@@ -24,7 +23,6 @@ import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.ListView
 import android.widget.TextView
 import br.paulo.tvlauncher.backup.Nuvem
 import br.paulo.tvlauncher.backup.RetornoNuvem
@@ -46,7 +44,6 @@ import br.paulo.tvlauncher.panel.Sftp
 import br.paulo.tvlauncher.panel.Smb
 import br.paulo.tvlauncher.panel.Upnp
 import br.paulo.tvlauncher.panel.WebDav
-import br.paulo.tvlauncher.panel.entrar
 import br.paulo.tvlauncher.player.CatalogoPasta
 import br.paulo.tvlauncher.player.ContaMidia
 import br.paulo.tvlauncher.player.FimDoVideo
@@ -125,19 +122,20 @@ class MidiaRedeActivity : Activity() {
     /** Login do Plex em andamento: virar true cancela a espera pelo código. */
     private var cancelarPlex: AtomicBoolean? = null
 
-    private lateinit var trilha: TextView
-    private lateinit var titulo: TextView
-    private lateinit var aviso: TextView
-    private lateinit var lista: ListView
-    private lateinit var dicas: FrameLayout
+    private lateinit var quadro: ListWithSheet   // lista + ficha + camada dos painéis (ListWithSheet, igual nos Addons)
+    private val trilha get() = quadro.trilha
+    private val titulo get() = quadro.titulo
+    private val aviso get() = quadro.aviso
+    private val lista get() = quadro.lista
+    private val dicas get() = quadro.dicas
     private lateinit var foto: ImageView
-    private lateinit var camada: FrameLayout   // painéis (formulários, confirmação, código do Plex)
+    private val camada get() = quadro.camada   // painéis (formulários, confirmação, código do Plex)
 
     // ---- ideia 29: ficha ao lado da lista (pôster + sinopse) e a pasta que emenda o próximo arquivo
-    private lateinit var ficha: LinearLayout
-    private lateinit var fichaCapa: ImageView
-    private lateinit var fichaTitulo: TextView
-    private lateinit var fichaTexto: TextView
+    private val ficha get() = quadro.ficha
+    private val fichaCapa get() = quadro.fichaCapa
+    private val fichaTitulo get() = quadro.fichaTitulo
+    private val fichaTexto get() = quadro.fichaTexto
     private val capas = Executors.newSingleThreadExecutor()
     private val cacheCapas = android.util.LruCache<String, Bitmap>(12)
     private var capaPedida: String? = null
@@ -152,57 +150,17 @@ class MidiaRedeActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (VigiaAtualizacao.fechada(this)) return   // modo seguro: tela que derrubou esta versão (VigiaAtualizacao)
-        val raiz = FrameLayout(this).apply { background = Estilo.fundoTela(this@MidiaRedeActivity) }
-        val coluna = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPaddingRelative(dp(Estilo.MARGEM_LATERAL), dp(Estilo.MARGEM_VERTICAL), dp(Estilo.MARGEM_LATERAL), dp(Estilo.MARGEM_VERTICAL))
-            clipToPadding = false   // a lista entra 12 dp na margem (folga do foco); sem isso a margem cortava a pílula
+        quadro = ListWithSheet(this, getString(R.string.rede_titulo), adaptador, { abrir(it) }) { atualizarFicha() }
+        // "Segurar" que não vem do controle (acessibilidade, leitor de tela, MCP): o mesmo remover do segure OK.
+        lista.onItemLongClickListener = AdapterView.OnItemLongClickListener { _, _, pos, _ ->
+            val conta = pilha.size == 1 && (pilha[0].itens.getOrNull(pos) as? Linha)?.alvo is ContaMidia
+            if (conta) confirmarRemover(pos)
+            val lido = !conta && pilha.size > 1 && CatalogoPasta.ligado(this@MidiaRedeActivity) && videoLido(pos)
+            if (lido) corrigirCasamento(pos)
+            conta || lido
         }
-        trilha = Estilo.texto(this, Estilo.Papel.SECAO).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.START; visibility = View.GONE }
-        titulo = Estilo.tituloTela(this, getString(R.string.rede_titulo)).apply { setPaddingRelative(0, dp(4), 0, 0) }
-        aviso = Estilo.texto(this, Estilo.Papel.LEGENDA).apply { setPaddingRelative(0, dp(Estilo.E1), 0, dp(Estilo.E2)); textSize = 18f }
-        lista = ListView(this).apply {
-            divider = null; dividerHeight = dp(6); isVerticalScrollBarEnabled = false; itemsCanFocus = false
-            selector = android.graphics.drawable.ColorDrawable(Color.TRANSPARENT)
-            clipToPadding = false; setPaddingRelative(dp(18), dp(4), dp(18), dp(4))   // a linha com foco cresce 2%: folga para não cortar
-            adapter = adaptador
-            onItemClickListener = AdapterView.OnItemClickListener { _, _, pos, _ -> abrir(pos) }
-            // "Segurar" que não vem do controle (acessibilidade, leitor de tela, MCP): o mesmo remover do segure OK.
-            onItemLongClickListener = AdapterView.OnItemLongClickListener { _, _, pos, _ ->
-                val conta = pilha.size == 1 && (pilha[0].itens.getOrNull(pos) as? Linha)?.alvo is ContaMidia
-                if (conta) confirmarRemover(pos)
-                val lido = !conta && pilha.size > 1 && CatalogoPasta.ligado(this@MidiaRedeActivity) && videoLido(pos)
-                if (lido) corrigirCasamento(pos)
-                conta || lido
-            }
-            onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(p: AdapterView<*>?, v: View?, pos: Int, id: Long) = pintarFoco()
-                override fun onNothingSelected(p: AdapterView<*>?) = pintarFoco()
-            }
-            setOnFocusChangeListener { _, _ -> pintarFoco() }
-        }
-        dicas = FrameLayout(this).apply { setPaddingRelative(0, dp(Estilo.E2), 0, 0) }
-        coluna.addView(trilha); coluna.addView(titulo); coluna.addView(aviso)
-        // Lista à esquerda e, quando o item tem pôster ou sinopse (Jellyfin, Emby, Plex, DLNA com capa), a ficha à direita.
-        ficha = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; visibility = View.GONE; setPaddingRelative(dp(Estilo.E2), dp(4), 0, 0) }
-        fichaCapa = ImageView(this).apply { scaleType = ImageView.ScaleType.FIT_START; adjustViewBounds = true }
-        fichaTitulo = Estilo.texto(this, Estilo.Papel.CORPO).apply { maxLines = 2; ellipsize = TextUtils.TruncateAt.END; setPaddingRelative(0, dp(Estilo.E1), 0, 0) }
-        fichaTexto = Estilo.texto(this, Estilo.Papel.LEGENDA).apply { maxLines = 9; ellipsize = TextUtils.TruncateAt.END; setLineSpacing(0f, 1.2f); setPaddingRelative(0, dp(6), 0, 0) }
-        ficha.addView(fichaCapa, LinearLayout.LayoutParams(dp(200), dp(300)))
-        ficha.addView(fichaTitulo); ficha.addView(fichaTexto)
-        val miolo = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        miolo.addView(lista, LinearLayout.LayoutParams(0, -1, 1f).apply { marginStart = -dp(12); marginEnd = -dp(12) })
-        miolo.addView(ficha, LinearLayout.LayoutParams(dp(360), -1).apply { marginStart = dp(Estilo.E2) })
-        coluna.addView(miolo, LinearLayout.LayoutParams(-1, 0, 1f)); coluna.addView(dicas)
-        raiz.addView(coluna, FrameLayout.LayoutParams(-1, -1))
         foto = ImageView(this).apply { visibility = View.GONE; setBackgroundColor(Color.BLACK); scaleType = ImageView.ScaleType.FIT_CENTER }
-        raiz.addView(foto, FrameLayout.LayoutParams(-1, -1))
-        camada = FrameLayout(this).apply { visibility = View.GONE; setBackgroundColor(0xB3000000.toInt()); isClickable = true }
-        raiz.addView(camada, FrameLayout.LayoutParams(-1, -1))
-        setContentView(raiz)
-        // Com o teclado aberto, a janela encolhia e cortava o painel (botões pela metade, visto na TV): empurra em vez de encolher.
-        window.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN)
-        Estilo.entrar(coluna)
+        quadro.montar(foto)
         pilha += Nivel(getString(R.string.rede_titulo), null, emptyList())
         desenharRaiz()
         procurar()
@@ -709,25 +667,19 @@ class MidiaRedeActivity : Activity() {
 
     private fun desenhar(texto: String) {
         val nivel = pilha.lastOrNull() ?: return
-        titulo.text = nivel.titulo
-        trilha.text = pilha.dropLast(1).joinToString("  ›  ") { it.titulo }
-        trilha.visibility = if (pilha.size > 1) View.VISIBLE else View.GONE
-        aviso.text = texto
+        quadro.cabecalho(nivel.titulo, pilha.dropLast(1).map { it.titulo }, texto)
         adaptador.notifyDataSetChanged()
         val alvo = nivel.foco.takeIf { it >= 0 && nivel.itens.getOrNull(it) is Linha } ?: nivel.itens.indexOfFirst { it is Linha }
         // No 1º item, setSelection rolava o nome do grupo ("SEUS SERVIDORES") para fora: mostra a lista desde o topo.
         if (alvo >= 0 && nivel.itens.take(alvo).all { it is Secao }) lista.setSelectionFromTop(alvo, alturaSecoes(alvo)) else lista.setSelection(maxOf(0, alvo))
-        dicas.removeAllViews()
         // "segure OK remover" só quando há conta salva para remover (Sala, 17/11/2026: aparecia só com o pendrive, que não sai).
         val temConta = nivel.itens.any { (it as? Linha)?.alvo is ContaMidia }
-        dicas.addView(if (pilha.size == 1 && temConta) Estilo.barraDicas(this, "OK" to getString(R.string.rede_dica_abrir),
+        quadro.terminar(if (pilha.size == 1 && temConta) Estilo.barraDicas(this, "OK" to getString(R.string.rede_dica_abrir),
             getString(R.string.rede_tecla_segurar) to getString(R.string.rede_dica_remover), getString(R.string.rede_tecla_voltar) to getString(R.string.rede_dica_sair))
         else if (pilha.size == 1) Estilo.barraDicas(this, "OK" to getString(R.string.rede_dica_abrir), getString(R.string.rede_tecla_voltar) to getString(R.string.rede_dica_sair))
         else if (nivel.lidos.isNotEmpty() && CatalogoPasta.ligado(this)) Estilo.barraDicas(this, "OK" to getString(R.string.rede_dica_abrir),
             getString(R.string.rede_tecla_segurar) to getString(R.string.elv_cat_dica), getString(R.string.rede_tecla_voltar) to getString(R.string.rede_dica_subir))
         else Estilo.barraDicas(this, "OK" to getString(R.string.rede_dica_abrir), getString(R.string.rede_tecla_voltar) to getString(R.string.rede_dica_subir)))
-        if (camada.visibility != View.VISIBLE) lista.requestFocus()
-        lista.post { pintarFoco() }
     }
 
     /** Mensagem para a pessoa, sem detalhe técnico (e sem nada da conta). */
@@ -810,8 +762,7 @@ class MidiaRedeActivity : Activity() {
 
     private fun fecharPainel() {
         cancelarPlex?.set(true); cancelarPlex = null
-        camada.visibility = View.GONE; camada.removeAllViews()
-        lista.requestFocus()
+        quadro.fecharPainel()
     }
 
     private class Campo(val dica: String, val senha: Boolean = false, val endereco: Boolean = false, val inicial: String = "")
@@ -1472,16 +1423,7 @@ class MidiaRedeActivity : Activity() {
 
     // ---------------------------------------------------------------- lista
 
-    /** A linha selecionada com a lista focada vira pílula branca (Estilo.focarLinha); as outras voltam ao normal. */
-    private fun pintarFoco() {
-        val sel = lista.selectedItemPosition
-        for (i in 0 until lista.childCount) {
-            val v = lista.getChildAt(i)
-            val pos = lista.firstVisiblePosition + i
-            if (v is LinearLayout && v.tag == TAG_LINHA) focar(v, lista.hasFocus() && pos == sel)
-        }
-        atualizarFicha()
-    }
+    private fun pintarFoco() = quadro.pintarFoco()
 
     /** Altura dos [n] nomes de grupo do topo, para o 1º item ficar logo abaixo deles. */
     private fun alturaSecoes(n: Int): Int {
@@ -1489,12 +1431,6 @@ class MidiaRedeActivity : Activity() {
         val t = Estilo.secao(this, "X")
         t.measure(View.MeasureSpec.makeMeasureSpec(resources.displayMetrics.widthPixels, View.MeasureSpec.AT_MOST), View.MeasureSpec.UNSPECIFIED)
         return n * (t.measuredHeight + lista.dividerHeight) + lista.paddingTop
-    }
-
-    private fun focar(v: LinearLayout, foco: Boolean) {
-        Estilo.focarLinha(v, foco)
-        (v.getChildAt(0) as? ImageView)?.let { if (foco) it.setColorFilter(Estilo.TEXTO_NO_FOCO) else it.clearColorFilter() }
-        v.animate().scaleX(if (foco) Estilo.ESCALA_LINHA else 1f).scaleY(if (foco) Estilo.ESCALA_LINHA else 1f).setDuration(Estilo.FOCO_MS).start()
     }
 
     private val adaptador = object : BaseAdapter() {
@@ -1514,7 +1450,7 @@ class MidiaRedeActivity : Activity() {
                 return t
             }
             val l = item as Linha
-            val linha = (velha as? LinearLayout) ?: novaLinha(pai.context)
+            val linha = (velha as? LinearLayout) ?: quadro.novaLinha(pai.context, comValor = true)
             val icone = linha.getChildAt(0) as ImageView
             val textos = linha.getChildAt(1) as LinearLayout
             val t = textos.getChildAt(0) as TextView
@@ -1526,23 +1462,8 @@ class MidiaRedeActivity : Activity() {
             t.text = l.titulo
             s.text = l.sub.orEmpty(); s.visibility = if (l.sub.isNullOrEmpty()) View.GONE else View.VISIBLE
             valor.text = l.valor?.let { "$it  ›" }.orEmpty(); valor.visibility = if (l.valor == null) View.GONE else View.VISIBLE
-            focar(linha, lista.hasFocus() && p == lista.selectedItemPosition)
+            quadro.focar(linha, lista.hasFocus() && p == lista.selectedItemPosition)
             return linha
-        }
-
-        private fun novaLinha(ctx: Context): LinearLayout = LinearLayout(ctx).apply {
-            tag = TAG_LINHA
-            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-            minimumHeight = dp(56)
-            setPaddingRelative(dp(Estilo.E2 + 4), dp(10), dp(Estilo.E2 + 4), dp(10))
-            addView(ImageView(ctx), LinearLayout.LayoutParams(dp(24), dp(24)).apply { marginEnd = dp(Estilo.E2) })
-            addView(LinearLayout(ctx).apply {
-                orientation = LinearLayout.VERTICAL
-                addView(Estilo.texto(ctx, Estilo.Papel.CORPO).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END })
-                addView(Estilo.texto(ctx, Estilo.Papel.LEGENDA).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END; setPaddingRelative(0, dp(3), 0, 0) })
-            }, LinearLayout.LayoutParams(0, -2, 1f))
-            addView(Estilo.texto(ctx, Estilo.Papel.CORPO), LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
-            background = Estilo.superficie(ctx, false)
         }
     }
 
@@ -1551,7 +1472,6 @@ class MidiaRedeActivity : Activity() {
     companion object {
         /** Elevação 3.11: aberta pela busca da HOME; procura este termo no primeiro Jellyfin/Emby/Plex guardado. */
         const val EXTRA_BUSCA = "busca"
-        private const val TAG_LINHA = "linha"
         private const val CODIGO_TOCAR = 29
         /** ContaMidia.pasta de um LINK que é lista M3U (OK abre a lista em vez de tocar). */
         private const val LISTA = "lista"

@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">Tampil di atas aplikasi apa pun saat peluang melebihi %1$d%% dalam %2$d jam ke depan</string>
     <string name="cl_protetor">Screensaver</string>
     <string name="cl_protetor_det">Waktu diam sebelum screensaver dimulai</string>
-    <string name="cl_widget_faixa">Strip kaca</string>
-    <string name="cl_widget_cartoes">Kartu</string>
-    <string name="cl_widget_solto">Tanpa kotak</string>
-    <string name="cl_linha_baixo">Widget screensaver</string>
     <string name="cl_desligar">Matikan saat tidak dipakai</string>
     <string name="cl_desligar_det">Video yang diputar dihitung sebagai pemakaian; memperingatkan 60 dtk sebelumnya</string>
     <string name="cl_visita_det">Menyembunyikan profil, kalender, dan aplikasi yang dicentang di bawah</string>

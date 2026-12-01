@@ -2,7 +2,6 @@ package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.player.Vod
 import br.paulo.tvlauncher.player.Xtream
-import br.paulo.tvlauncher.player.item
 import java.io.IOException
 import java.io.Reader
 import java.io.StringReader

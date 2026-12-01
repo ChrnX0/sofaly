@@ -12,7 +12,6 @@
     <string name="pod_de">%1$s / %2$s</string>
     <string name="pod_velocidade">Sebesség</string>
     <string name="pod_silencio">Csendek átugrása</string>
-    <string name="pod_silencio_det">Kivágja a beszéd szüneteit</string>
     <string name="pod_ligado">be</string>
     <string name="pod_desligado">ki</string>
     <string name="pod_continuar">Folytatás</string>
@@ -36,7 +35,6 @@
     <string name="pod_adicionando">A podcast hozzáadása…</string>
     <string name="pod_adicionado">Podcast hozzáadva</string>
     <string name="pod_nao_deu">Nem sikerült hozzáadni: %s</string>
-    <string name="pod_horas">%1$d óra %2$s</string>
     <string name="pod_minutos">%d perc</string>
     <string name="pod_hoje">ma</string>
     <string name="pod_ontem">tegnap</string>

@@ -36,7 +36,6 @@
     <string name="al_apagar_q">حذف منبّه %1$s؟</string>
     <string name="al_salvo">تم حفظ المنبّه: %1$s</string>
     <string name="al_resumo">يرن %1$s</string>
-    <string name="al_resumo_desligado">متوقف: لن يرن</string>
     <string name="al_op_hora">الساعة</string>
     <string name="al_op_minuto">الدقيقة</string>
 </resources>

@@ -32,7 +32,6 @@ import br.paulo.tvlauncher.SeriesActivity
 import br.paulo.tvlauncher.home.IconeCruz
 import br.paulo.tvlauncher.home.LayoutHome
 import br.paulo.tvlauncher.home.SplashOverlay
-import br.paulo.tvlauncher.player.salvar
 import br.paulo.tvlauncher.settings.AltoContraste
 import br.paulo.tvlauncher.settings.CorSegura
 import br.paulo.tvlauncher.weather.ClimaMet

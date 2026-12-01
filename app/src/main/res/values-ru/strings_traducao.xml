@@ -45,7 +45,6 @@
     <string name="dl_desliga_em">ТВ выключится через %1$s.</string>
     <string name="dl_atalho_voz">Голосовая команда</string>
     <string name="mcp_olhou_tela">Claude посмотрел на экран</string>
-    <string name="pg_max_min">макс %1$d° · мин %2$d°</string>
     <string name="pg_compras">Список покупок</string>
     <string name="cf_negar">Запретить</string>
     <string name="cf_permitir">Разрешить</string>

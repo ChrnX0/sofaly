@@ -7,10 +7,8 @@
     <string name="uso_completo">Úplný</string>
     <string name="uso_cuida">Pro někoho, o koho pečuji</string>
     <string name="uso_pergunta">Jak se bude tento televizor používat?</string>
-    <string name="uso_pergunta_det">Později to můžete změnit v Nastavení › Systém.</string>
     <string name="uso_simples_det">Jen to podstatné: aplikace, hodiny a počasí. Méně možností v Nastavení.</string>
     <string name="uso_completo_det">Vše: ovládání z telefonu, domácí zařízení, síťový disk a pokročilé možnosti.</string>
-    <string name="uso_cuida_det">Televizor rodičů nebo prarodičů: snadný pro ně, a vy pomáháte z telefonu, i na dálku.</string>
     <string name="uso_cuidar_longe">Péče na dálku</string>
     <string name="uso_cuidar_longe_det">Vypnuto, dokud s tím člověk, který tam bydlí, nesouhlasí na televizoru.</string>
     <string name="uso_cartoes">Velké karty na domovské obrazovce</string>

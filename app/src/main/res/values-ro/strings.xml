@@ -188,11 +188,9 @@
     <string name="cal_dia_todo">Toată ziua</string>
     <string name="cal_sem_titulo">(fără titlu)</string>
     <!-- ProtetorTela.kt -->
-    <string name="pt_chovendo">"  ·  plouă"</string>
     <string name="pt_lua">Luna</string>
     <string name="pt_sol">Soarele</string>
     <string name="pt_umidade">Umiditate</string>
-    <string name="pt_chuva">Ploaie</string>
     <!-- IconesClima.kt -->
     <string name="cl_chuva">Ploaie</string>
     <string name="cl_limpo">Cer senin</string>
@@ -242,7 +240,6 @@
     <string name="pv_max_min">max. %1$d°   min. %2$d°   ·   resimțit %3$d°</string>
     <string name="pv_24h">Următoarele 24 de ore</string>
     <string name="pv_agora">Acum</string>
-    <string name="pv_chance">Șanse de ploaie</string>
     <string name="pv_7d">Următoarele 9 zile</string>
     <string name="pv_hoje">Azi</string>
     <string name="pv_mais_quente">Mai cald</string>
@@ -639,30 +636,9 @@
     <string name="rede_plex_sem_servidor">Acest cont Plex nu are niciun server.</string>
     <string name="rede_plex_inacessivel">Am găsit serverul în cont, dar nu a răspuns de aici. Verificați că e pornit și în aceeași rețea.</string>
     <string name="rede_plex_varios">%1$d servere Plex adăugate.</string>
-    <string name="pg_amanha">Mâine</string>
     <string name="pg_recado">Mesaj</string>
-    <string name="pg_app_despertador">Alarmă</string>
-    <string name="pg_bom_dia">Bună dimineața</string>
-    <string name="pg_boa_tarde">Bună ziua</string>
-    <string name="pg_boa_noite">Bună seara</string>
     <string name="pg_agora">acum</string>
-    <string name="pg_ontem">ieri</string>
-    <string name="pg_mais_notif">+%1$d notificări</string>
-    <string name="pg_dia_todo">azi</string>
-    <string name="pg_hoje_as">azi la %1$s</string>
-    <string name="pg_amanha_as">mâine la %1$s</string>
     <!-- Widgets de baixo do protetor (15/11/2026, WidgetsProtetor.kt) -->
-    <string name="pw_agora">Acum</string>
-    <string name="pw_proximas_horas">Următoarele ore</string>
-    <string name="pw_hoje">Azi</string>
-    <string name="pw_chuva_pct">%1$d%% șanse de ploaie</string>
-    <string name="pw_umidade_pct">%1$d%% umiditate</string>
-    <string name="pw_ate_umas">%1$s până pe la %2$s</string>
-    <string name="pw_chuva_pelas">%1$s, ploaie pe la %2$s</string>
-    <string name="pw_chuva_segue">%1$s în următoarele ore</string>
-    <string name="pw_amanha_frase">Mâine %1$d°, %2$s</string>
-    <string name="pw_nasce">răsărit %1$s</string>
-    <string name="pw_poe">apus %1$s</string>
     <!-- Painel rápido (PainelRapidoActivity, 11/11/2026) -->
     <string name="pr_notificacoes">Notificări</string>
     <string name="pr_sem_notificacoes">Nicio notificare</string>

@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">Verschijnt boven elke app als de kans in de komende %2$d u boven %1$d%% komt</string>
     <string name="cl_protetor">Schermbeveiliging</string>
     <string name="cl_protetor_det">Tijd zonder gebruik voordat de schermbeveiliging start</string>
-    <string name="cl_widget_faixa">Glazen strook</string>
-    <string name="cl_widget_cartoes">Kaarten</string>
-    <string name="cl_widget_solto">Geen kader</string>
-    <string name="cl_linha_baixo">Widgets van de schermbeveiliging</string>
     <string name="cl_desligar">Uitzetten bij geen gebruik</string>
     <string name="cl_desligar_det">Een spelende video telt als gebruik; waarschuwt 60 s ervoor</string>
     <string name="cl_visita_det">Verbergt het profiel, de agenda en de apps die hieronder zijn aangevinkt</string>

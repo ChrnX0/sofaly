@@ -12,7 +12,6 @@
     <string name="pod_de">%1$s trên %2$s</string>
     <string name="pod_velocidade">Tốc độ</string>
     <string name="pod_silencio">Bỏ qua khoảng lặng</string>
-    <string name="pod_silencio_det">Cắt các khoảng ngừng trong lời nói</string>
     <string name="pod_ligado">bật</string>
     <string name="pod_desligado">tắt</string>
     <string name="pod_continuar">Tiếp tục</string>
@@ -36,7 +35,6 @@
     <string name="pod_adicionando">Đang thêm podcast…</string>
     <string name="pod_adicionado">Đã thêm podcast</string>
     <string name="pod_nao_deu">Không thêm được: %s</string>
-    <string name="pod_horas">%1$d giờ %2$s</string>
     <string name="pod_minutos">%d phút</string>
     <string name="pod_hoje">hôm nay</string>
     <string name="pod_ontem">hôm qua</string>

@@ -36,7 +36,6 @@
     <string name="al_apagar_q">Видалити будильник на %1$s?</string>
     <string name="al_salvo">Будильник збережено: %1$s</string>
     <string name="al_resumo">Дзвонить %1$s</string>
-    <string name="al_resumo_desligado">Вимкнено: не дзвонитиме</string>
     <string name="al_op_hora">Година</string>
     <string name="al_op_minuto">Хвилина</string>
 </resources>

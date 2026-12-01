@@ -50,7 +50,6 @@ object BackupCompleto {
         "launch_on_boot",   // "Abrir ao ligar" do menu do card (CardMenu, 26/11/2026)
         "card_lock",   // controle parental do menu do card (CardMenu, 26/11/2026): apps que pedem o PIN
         "jogos",   // card Jogos (14/11/2026): grupos escolhidos, IP e app do PC
-        "dicas_vistas",   // 20/11/2026: quem já aprendeu as teclas não precisa rever as dicas na TV nova
         "busca_recentes",   // 20/11/2026: as últimas buscas da pessoa (6 no máximo) viajam junto
         "painel_atalhos",   // "Seus atalhos" do painel (PanelShortcuts, 20/11/2026): só ids de chaves e blocos, viajam junto
         "sofy",   // Sofy (20/11/2026): a chave "Sofy fala" e os tipos de fala que a pessoa calou viajam junto

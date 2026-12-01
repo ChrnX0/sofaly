@@ -36,7 +36,6 @@
     <string name="al_apagar_q">Xóa báo thức %1$s?</string>
     <string name="al_salvo">Đã lưu báo thức: %1$s</string>
     <string name="al_resumo">Reo %1$s</string>
-    <string name="al_resumo_desligado">Tắt: sẽ không reo</string>
     <string name="al_op_hora">Giờ</string>
     <string name="al_op_minuto">Phút</string>
 </resources>

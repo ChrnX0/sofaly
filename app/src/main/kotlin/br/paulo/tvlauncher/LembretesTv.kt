@@ -25,7 +25,6 @@ import br.paulo.tvlauncher.player.CanalTv
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.Programa
-import br.paulo.tvlauncher.player.avisar
 import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.settings.Extras
 import java.io.File

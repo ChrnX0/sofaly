@@ -57,7 +57,6 @@
     <string name="dl_desliga_em">Tv:n stängs av om %1$s.</string>
     <string name="dl_atalho_voz">Röstgenväg</string>
     <string name="mcp_olhou_tela">Claude tittade på skärmen</string>
-    <string name="pg_max_min">högst %1$d° · lägst %2$d°</string>
     <string name="pg_compras">Inköpslista</string>
     <string name="cf_negar">Neka</string>
     <string name="cf_permitir">Tillåt</string>

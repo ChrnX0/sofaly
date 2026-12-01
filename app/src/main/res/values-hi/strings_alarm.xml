@@ -36,7 +36,6 @@
     <string name="al_apagar_q">%1$s का अलार्म हटाएँ?</string>
     <string name="al_salvo">अलार्म सहेजा गया: %1$s</string>
     <string name="al_resumo">%1$s बजेगा</string>
-    <string name="al_resumo_desligado">बंद: नहीं बजेगा</string>
     <string name="al_op_hora">घंटा</string>
     <string name="al_op_minuto">मिनट</string>
 </resources>

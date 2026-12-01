@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">Pojawia się nad każdą aplikacją, gdy szansa przekroczy %1$d%% w ciągu %2$d h</string>
     <string name="cl_protetor">Wygaszacz</string>
     <string name="cl_protetor_det">Czas bezczynności przed wygaszaczem</string>
-    <string name="cl_widget_faixa">Szklany pasek</string>
-    <string name="cl_widget_cartoes">Karty</string>
-    <string name="cl_widget_solto">Bez ramki</string>
-    <string name="cl_linha_baixo">Widżety wygaszacza</string>
     <string name="cl_desligar">Wyłącz przy bezczynności</string>
     <string name="cl_desligar_det">Odtwarzane wideo liczy się jako użycie; ostrzega 60 s wcześniej</string>
     <string name="cl_visita_det">Ukrywa profil, kalendarz i zaznaczone poniżej aplikacje</string>

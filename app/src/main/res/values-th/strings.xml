@@ -188,11 +188,9 @@
     <string name="cal_dia_todo">ทั้งวัน</string>
     <string name="cal_sem_titulo">(ไม่มีชื่อ)</string>
     <!-- ProtetorTela.kt -->
-    <string name="pt_chovendo">"  ·  ฝนตก"</string>
     <string name="pt_lua">ดวงจันทร์</string>
     <string name="pt_sol">ดวงอาทิตย์</string>
     <string name="pt_umidade">ความชื้น</string>
-    <string name="pt_chuva">ฝน</string>
     <!-- IconesClima.kt -->
     <string name="cl_chuva">ฝน</string>
     <string name="cl_limpo">ท้องฟ้าแจ่มใส</string>
@@ -242,7 +240,6 @@
     <string name="pv_max_min">สูงสุด %1$d°   ต่ำสุด %2$d°   ·   รู้สึกเหมือน %3$d°</string>
     <string name="pv_24h">24 ชั่วโมงข้างหน้า</string>
     <string name="pv_agora">ตอนนี้</string>
-    <string name="pv_chance">โอกาสฝนตก</string>
     <string name="pv_7d">9 วันข้างหน้า</string>
     <string name="pv_hoje">วันนี้</string>
     <string name="pv_mais_quente">อุ่นขึ้น</string>
@@ -636,30 +633,9 @@
     <string name="rede_plex_sem_servidor">บัญชี Plex นี้ไม่มีเซิร์ฟเวอร์</string>
     <string name="rede_plex_inacessivel">พบเซิร์ฟเวอร์ในบัญชี แต่ไม่ตอบสนองจากที่นี่ ตรวจสอบว่าเปิดอยู่และอยู่ในเครือข่ายเดียวกัน</string>
     <string name="rede_plex_varios">เพิ่มเซิร์ฟเวอร์ Plex %1$d เครื่องแล้ว</string>
-    <string name="pg_amanha">พรุ่งนี้</string>
     <string name="pg_recado">ข้อความ</string>
-    <string name="pg_app_despertador">นาฬิกาปลุก</string>
-    <string name="pg_bom_dia">สวัสดีตอนเช้า</string>
-    <string name="pg_boa_tarde">สวัสดีตอนบ่าย</string>
-    <string name="pg_boa_noite">สวัสดีตอนเย็น</string>
     <string name="pg_agora">ตอนนี้</string>
-    <string name="pg_ontem">เมื่อวาน</string>
-    <string name="pg_mais_notif">+%1$d การแจ้งเตือน</string>
-    <string name="pg_dia_todo">วันนี้</string>
-    <string name="pg_hoje_as">วันนี้ เวลา %1$s</string>
-    <string name="pg_amanha_as">พรุ่งนี้ เวลา %1$s</string>
     <!-- Widgets de baixo do protetor (15/11/2026, WidgetsProtetor.kt) -->
-    <string name="pw_agora">ตอนนี้</string>
-    <string name="pw_proximas_horas">ชั่วโมงถัดไป</string>
-    <string name="pw_hoje">วันนี้</string>
-    <string name="pw_chuva_pct">โอกาสฝนตก %1$d%%</string>
-    <string name="pw_umidade_pct">ความชื้น %1$d%%</string>
-    <string name="pw_ate_umas">%1$s จนถึงประมาณ %2$s</string>
-    <string name="pw_chuva_pelas">%1$s ฝนตกราว %2$s</string>
-    <string name="pw_chuva_segue">%1$s ในชั่วโมงถัดไป</string>
-    <string name="pw_amanha_frase">พรุ่งนี้ %1$d° %2$s</string>
-    <string name="pw_nasce">พระอาทิตย์ขึ้น %1$s</string>
-    <string name="pw_poe">พระอาทิตย์ตก %1$s</string>
     <!-- Painel rápido (PainelRapidoActivity, 11/11/2026) -->
     <string name="pr_notificacoes">การแจ้งเตือน</string>
     <string name="pr_sem_notificacoes">ไม่มีการแจ้งเตือน</string>

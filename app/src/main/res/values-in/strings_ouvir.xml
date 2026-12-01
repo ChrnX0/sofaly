@@ -12,7 +12,6 @@
     <string name="pod_de">%1$s dari %2$s</string>
     <string name="pod_velocidade">Kecepatan</string>
     <string name="pod_silencio">Lewati jeda hening</string>
-    <string name="pod_silencio_det">Memotong jeda dalam percakapan</string>
     <string name="pod_ligado">aktif</string>
     <string name="pod_desligado">nonaktif</string>
     <string name="pod_continuar">Lanjutkan</string>
@@ -36,7 +35,6 @@
     <string name="pod_adicionando">Menambahkan podcast…</string>
     <string name="pod_adicionado">Podcast ditambahkan</string>
     <string name="pod_nao_deu">Tidak bisa ditambahkan: %s</string>
-    <string name="pod_horas">%1$d jam %2$s</string>
     <string name="pod_minutos">%d mnt</string>
     <string name="pod_hoje">hari ini</string>
     <string name="pod_ontem">kemarin</string>

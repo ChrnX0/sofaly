@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">يظهر فوق أي تطبيق عندما يتجاوز الاحتمال %1$d%% في الـ%2$d ساعات القادمة</string>
     <string name="cl_protetor">شاشة التوقف</string>
     <string name="cl_protetor_det">مدة الخمول قبل بدء شاشة التوقف</string>
-    <string name="cl_widget_faixa">شريط زجاجي</string>
-    <string name="cl_widget_cartoes">بطاقات</string>
-    <string name="cl_widget_solto">بلا إطار</string>
-    <string name="cl_linha_baixo">أدوات شاشة التوقف</string>
     <string name="cl_desligar">الإطفاء عند عدم الاستخدام</string>
     <string name="cl_desligar_det">الفيديو المُشغَّل يُحسب استخدامًا؛ ينبّه قبل 60 ث</string>
     <string name="cl_visita_det">يخفي الملف الشخصي والتقويم والتطبيقات المحددة أدناه</string>

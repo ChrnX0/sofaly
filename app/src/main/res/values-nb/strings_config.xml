@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">Vises over alle apper når sjansen går over %1$d%% de neste %2$d t</string>
     <string name="cl_protetor">Skjermsparer</string>
     <string name="cl_protetor_det">Uvirksom tid før skjermspareren starter</string>
-    <string name="cl_widget_faixa">Glasstripe</string>
-    <string name="cl_widget_cartoes">Kort</string>
-    <string name="cl_widget_solto">Uten boks</string>
-    <string name="cl_linha_baixo">Skjermsparerwidgets</string>
     <string name="cl_desligar">Slå av ved inaktivitet</string>
     <string name="cl_desligar_det">En video som spilles teller som bruk; varsler 60 s før</string>
     <string name="cl_visita_det">Skjuler profilen, kalenderen og appene som er krysset av nedenfor</string>

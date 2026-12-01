@@ -12,7 +12,6 @@
     <string name="pod_de">%1$s van %2$s</string>
     <string name="pod_velocidade">Snelheid</string>
     <string name="pod_silencio">Stiltes overslaan</string>
-    <string name="pod_silencio_det">Knipt de pauzes in spraak weg</string>
     <string name="pod_ligado">aan</string>
     <string name="pod_desligado">uit</string>
     <string name="pod_continuar">Verder</string>
@@ -36,7 +35,6 @@
     <string name="pod_adicionando">De podcast toevoegen…</string>
     <string name="pod_adicionado">Podcast toegevoegd</string>
     <string name="pod_nao_deu">Kon hem niet toevoegen: %s</string>
-    <string name="pod_horas">%1$d u %2$s</string>
     <string name="pod_minutos">%d min</string>
     <string name="pod_hoje">vandaag</string>
     <string name="pod_ontem">gisteren</string>

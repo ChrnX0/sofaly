@@ -188,11 +188,9 @@
     <string name="cal_dia_todo">Увесь день</string>
     <string name="cal_sem_titulo">(без назви)</string>
     <!-- ProtetorTela.kt -->
-    <string name="pt_chovendo">"  ·  йде дощ"</string>
     <string name="pt_lua">Місяць</string>
     <string name="pt_sol">Сонце</string>
     <string name="pt_umidade">Вологість</string>
-    <string name="pt_chuva">Дощ</string>
     <!-- IconesClima.kt -->
     <string name="cl_chuva">Дощ</string>
     <string name="cl_limpo">Ясно</string>
@@ -242,7 +240,6 @@
     <string name="pv_max_min">макс. %1$d°   мін. %2$d°   ·   відчувається як %3$d°</string>
     <string name="pv_24h">Наступні 24 години</string>
     <string name="pv_agora">Зараз</string>
-    <string name="pv_chance">Імовірність дощу</string>
     <string name="pv_7d">Наступні 9 днів</string>
     <string name="pv_hoje">Сьогодні</string>
     <string name="pv_mais_quente">Тепліше</string>
@@ -642,30 +639,9 @@
     <string name="rede_plex_sem_servidor">У цьому обліковому записі Plex немає сервера.</string>
     <string name="rede_plex_inacessivel">Сервер в обліковому записі знайдено, але він не відповів звідси. Перевірте, що він увімкнений і в тій самій мережі.</string>
     <string name="rede_plex_varios">Додано серверів Plex: %1$d.</string>
-    <string name="pg_amanha">Завтра</string>
     <string name="pg_recado">Повідомлення</string>
-    <string name="pg_app_despertador">Будильник</string>
-    <string name="pg_bom_dia">Доброго ранку</string>
-    <string name="pg_boa_tarde">Доброго дня</string>
-    <string name="pg_boa_noite">Доброго вечора</string>
     <string name="pg_agora">зараз</string>
-    <string name="pg_ontem">учора</string>
-    <string name="pg_mais_notif">+%1$d сповіщень</string>
-    <string name="pg_dia_todo">сьогодні</string>
-    <string name="pg_hoje_as">сьогодні о %1$s</string>
-    <string name="pg_amanha_as">завтра о %1$s</string>
     <!-- Widgets de baixo do protetor (15/11/2026, WidgetsProtetor.kt) -->
-    <string name="pw_agora">Зараз</string>
-    <string name="pw_proximas_horas">Найближчі години</string>
-    <string name="pw_hoje">Сьогодні</string>
-    <string name="pw_chuva_pct">Імовірність дощу %1$d%%</string>
-    <string name="pw_umidade_pct">Вологість %1$d%%</string>
-    <string name="pw_ate_umas">%1$s приблизно до %2$s</string>
-    <string name="pw_chuva_pelas">%1$s, дощ близько %2$s</string>
-    <string name="pw_chuva_segue">%1$s найближчими годинами</string>
-    <string name="pw_amanha_frase">Завтра %1$d°, %2$s</string>
-    <string name="pw_nasce">схід %1$s</string>
-    <string name="pw_poe">захід %1$s</string>
     <!-- Painel rápido (PainelRapidoActivity, 11/11/2026) -->
     <string name="pr_notificacoes">Сповіщення</string>
     <string name="pr_sem_notificacoes">Немає сповіщень</string>

@@ -32,7 +32,6 @@ import br.paulo.tvlauncher.alarm.OptionList
 import br.paulo.tvlauncher.network.Cenas
 import br.paulo.tvlauncher.network.LgNetcast
 import br.paulo.tvlauncher.network.VolumeLg
-import br.paulo.tvlauncher.panel.entrar
 import br.paulo.tvlauncher.settings.Fontes
 import java.util.Calendar
 

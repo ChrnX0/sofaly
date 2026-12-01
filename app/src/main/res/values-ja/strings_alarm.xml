@@ -36,7 +36,6 @@
     <string name="al_apagar_q">%1$s のアラームを削除しますか?</string>
     <string name="al_salvo">アラームを保存しました: %1$s</string>
     <string name="al_resumo">%1$s に鳴ります</string>
-    <string name="al_resumo_desligado">オフ: 鳴りません</string>
     <string name="al_op_hora">時</string>
     <string name="al_op_minuto">分</string>
 </resources>

@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">Появляется поверх любого приложения, когда вероятность выше %1$d%% в ближайшие %2$d ч</string>
     <string name="cl_protetor">Заставка</string>
     <string name="cl_protetor_det">Время бездействия до заставки</string>
-    <string name="cl_widget_faixa">Стеклянная полоса</string>
-    <string name="cl_widget_cartoes">Карточки</string>
-    <string name="cl_widget_solto">Без рамки</string>
-    <string name="cl_linha_baixo">Виджеты заставки</string>
     <string name="cl_desligar">Выключать при бездействии</string>
     <string name="cl_desligar_det">Играющее видео считается использованием; предупреждает за 60 с</string>
     <string name="cl_visita_det">Скрывает профиль, календарь и отмеченные ниже приложения</string>

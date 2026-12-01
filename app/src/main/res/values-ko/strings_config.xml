@@ -118,10 +118,6 @@
     <string name="cl_aviso_chuva_det">앞으로 %2$d시간 안에 확률이 %1$d%%를 넘으면 모든 앱 위에 표시</string>
     <string name="cl_protetor">화면 보호기</string>
     <string name="cl_protetor_det">화면 보호기 시작 전 대기 시간</string>
-    <string name="cl_widget_faixa">유리 띠</string>
-    <string name="cl_widget_cartoes">카드</string>
-    <string name="cl_widget_solto">상자 없음</string>
-    <string name="cl_linha_baixo">화면 보호기 위젯</string>
     <string name="cl_desligar">사용하지 않을 때 끄기</string>
     <string name="cl_desligar_det">재생 중인 동영상은 사용으로 간주, 60초 전에 경고</string>
     <string name="cl_visita_det">프로필, 캘린더, 아래에서 선택한 앱을 숨김</string>

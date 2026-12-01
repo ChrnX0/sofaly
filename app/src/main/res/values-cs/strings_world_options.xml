@@ -24,8 +24,6 @@
     <string name="co_titulo">Pokračovat</string>
     <string name="co_mostrar">Zobrazeno</string>
     <string name="co_esconder">Skryto</string>
-    <string name="wo_nomes_det">Název pod ikonou každé kategorie, nebo jen ikona</string>
-    <string name="co_det">Co jste nechali v půlce, nahoře v každé kategorii</string>
     <string name="tec_cfg_det">Stisk, podržení, dvojitý a trojitý stisk u každého tlačítka</string>
     <string name="bb_titulo">Rozvržení domovské obrazovky</string>
     <string name="bb_cruz">Kříž</string>

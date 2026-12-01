@@ -24,8 +24,6 @@
     <string name="co_titulo">Xem tiếp</string>
     <string name="co_mostrar">Đang hiện</string>
     <string name="co_esconder">Đang ẩn</string>
-    <string name="wo_nomes_det">Tên dưới mỗi biểu tượng danh mục, hoặc chỉ biểu tượng</string>
-    <string name="co_det">Những gì bạn xem dở, ở đầu mỗi danh mục</string>
     <string name="tec_cfg_det">Nhấn, giữ, nhấn hai lần và ba lần trên mỗi nút</string>
     <string name="bb_titulo">Bố cục màn hình chính</string>
     <string name="bb_cruz">Chữ thập</string>

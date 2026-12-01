@@ -188,11 +188,9 @@
     <string name="cal_dia_todo">Egész nap</string>
     <string name="cal_sem_titulo">(nincs cím)</string>
     <!-- ProtetorTela.kt -->
-    <string name="pt_chovendo">"  ·  esik"</string>
     <string name="pt_lua">Hold</string>
     <string name="pt_sol">Nap</string>
     <string name="pt_umidade">Páratartalom</string>
-    <string name="pt_chuva">Eső</string>
     <!-- IconesClima.kt -->
     <string name="cl_chuva">Eső</string>
     <string name="cl_limpo">Derült ég</string>
@@ -242,7 +240,6 @@
     <string name="pv_max_min">max. %1$d°   min. %2$d°   ·   hőérzet %3$d°</string>
     <string name="pv_24h">A következő 24 óra</string>
     <string name="pv_agora">Most</string>
-    <string name="pv_chance">Eső esélye</string>
     <string name="pv_7d">A következő 9 nap</string>
     <string name="pv_hoje">Ma</string>
     <string name="pv_mais_quente">Melegebb</string>
@@ -636,30 +633,9 @@
     <string name="rede_plex_sem_servidor">Ennek a Plex-fióknak nincs szervere.</string>
     <string name="rede_plex_inacessivel">A fiókon megtaláltam a szervert, de innen nem válaszolt. Ellenőrizze, hogy be van-e kapcsolva és ugyanazon a hálózaton van-e.</string>
     <string name="rede_plex_varios">%1$d Plex-szerver hozzáadva.</string>
-    <string name="pg_amanha">Holnap</string>
     <string name="pg_recado">Üzenet</string>
-    <string name="pg_app_despertador">Ébresztő</string>
-    <string name="pg_bom_dia">Jó reggelt</string>
-    <string name="pg_boa_tarde">Jó napot</string>
-    <string name="pg_boa_noite">Jó estét</string>
     <string name="pg_agora">most</string>
-    <string name="pg_ontem">tegnap</string>
-    <string name="pg_mais_notif">+%1$d értesítés</string>
-    <string name="pg_dia_todo">ma</string>
-    <string name="pg_hoje_as">ma %1$s-kor</string>
-    <string name="pg_amanha_as">holnap %1$s-kor</string>
     <!-- Widgets de baixo do protetor (15/11/2026, WidgetsProtetor.kt) -->
-    <string name="pw_agora">Most</string>
-    <string name="pw_proximas_horas">Következő órák</string>
-    <string name="pw_hoje">Ma</string>
-    <string name="pw_chuva_pct">%1$d%% esély esőre</string>
-    <string name="pw_umidade_pct">%1$d%% páratartalom</string>
-    <string name="pw_ate_umas">%1$s körülbelül %2$s-ig</string>
-    <string name="pw_chuva_pelas">%1$s, eső %2$s körül</string>
-    <string name="pw_chuva_segue">%1$s a következő órákban</string>
-    <string name="pw_amanha_frase">Holnap %1$d°, %2$s</string>
-    <string name="pw_nasce">napkelte %1$s</string>
-    <string name="pw_poe">napnyugta %1$s</string>
     <!-- Painel rápido (PainelRapidoActivity, 11/11/2026) -->
     <string name="pr_notificacoes">Értesítések</string>
     <string name="pr_sem_notificacoes">Nincsenek értesítések</string>

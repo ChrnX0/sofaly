@@ -10,7 +10,6 @@ import android.media.session.PlaybackState
 import android.service.notification.NotificationListenerService
 import br.paulo.tvlauncher.alarm.TocandoAgora
 import br.paulo.tvlauncher.listen.OuvirEstado
-import br.paulo.tvlauncher.player.avisar
 import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.screensaver.Protetor
 import br.paulo.tvlauncher.settings.Extras

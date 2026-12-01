@@ -24,8 +24,6 @@
     <string name="co_titulo">Продовжити</string>
     <string name="co_mostrar">Показано</string>
     <string name="co_esconder">Сховано</string>
-    <string name="wo_nomes_det">Назва під іконкою кожної категорії або лише іконка</string>
-    <string name="co_det">Те, що ви не додивилися, вгорі кожної категорії</string>
     <string name="tec_cfg_det">Натискання, утримання, подвійне й потрійне натискання кожної кнопки</string>
     <string name="bb_titulo">Вигляд головного екрана</string>
     <string name="bb_cruz">Хрест</string>

@@ -7,10 +7,8 @@
     <string name="uso_completo">Complet</string>
     <string name="uso_cuida">Pentru cineva de care am grijă</string>
     <string name="uso_pergunta">Cum va fi folosit acest TV?</string>
-    <string name="uso_pergunta_det">Puteți schimba mai târziu în Setări › Sistem.</string>
     <string name="uso_simples_det">Doar esențialul: aplicații, ceas și vreme. Mai puține opțiuni în Setări.</string>
     <string name="uso_completo_det">Totul: control de pe telefon, dispozitive de casă, unitate de rețea și opțiuni avansate.</string>
-    <string name="uso_cuida_det">TV-ul părinților sau bunicilor: ușor pentru ei, iar dvs. ajutați de pe telefon, de departe.</string>
     <string name="uso_cuidar_longe">Grijă de la distanță</string>
     <string name="uso_cuidar_longe_det">Dezactivat până când persoana care locuiește acolo este de acord pe TV.</string>
     <string name="uso_cartoes">Carduri mari pe ecranul principal</string>

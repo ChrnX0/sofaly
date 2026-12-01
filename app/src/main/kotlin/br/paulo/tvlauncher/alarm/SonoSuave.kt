@@ -12,7 +12,6 @@ import android.view.WindowManager
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.network.VolumeLg
 import br.paulo.tvlauncher.settings.Extras
-import br.paulo.tvlauncher.settings.irPara
 
 /**
  * Desligar suave (12/11/2026, ideia 5): nos últimos [DURACAO_MS] do timer de sono ("desligar em 30 min"), a tela escurece

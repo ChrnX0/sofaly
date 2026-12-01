@@ -1,7 +1,6 @@
 package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.family.Classificacao
-import br.paulo.tvlauncher.txt
 import java.net.URLEncoder
 import java.util.Locale
 import java.util.TimeZone

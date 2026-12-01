@@ -36,7 +36,6 @@
     <string name="al_apagar_q">Supprimer l’alarme de %1$s ?</string>
     <string name="al_salvo">Alarme enregistrée : %1$s</string>
     <string name="al_resumo">Sonne %1$s</string>
-    <string name="al_resumo_desligado">Désactivée : elle ne sonnera pas</string>
     <string name="al_op_hora">Heure</string>
     <string name="al_op_minuto">Minute</string>
 </resources>
