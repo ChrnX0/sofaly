@@ -152,6 +152,14 @@ class BrowserActivity : Activity() {
             barra.visibility = View.VISIBLE; cursor.visibility = View.VISIBLE
         }
 
+        // Vídeo com proteção (Netflix, Prime...): só esse pedido é aceito, e só de página https; câmera, microfone e o resto
+        // seguem negados. Sem isso o WebView recusa o Widevine em silêncio e o site fica no esqueleto.
+        override fun onPermissionRequest(request: android.webkit.PermissionRequest) {
+            val drm = android.webkit.PermissionRequest.RESOURCE_PROTECTED_MEDIA_ID
+            val https = request.origin.scheme.equals("https", true)
+            if (https && request.resources.size == 1 && request.resources[0] == drm) request.grant(arrayOf(drm)) else request.deny()
+        }
+
         // Janelas "alert/confirm/prompt" da página (golpe e propaganda) são fechadas sem mostrar.
         override fun onJsAlert(v: WebView, url: String, message: String, result: JsResult): Boolean { result.cancel(); return true }
         override fun onJsConfirm(v: WebView, url: String, message: String, result: JsResult): Boolean { result.cancel(); return true }
