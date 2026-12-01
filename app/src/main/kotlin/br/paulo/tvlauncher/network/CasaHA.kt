@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.DeviceName
 import br.paulo.tvlauncher.KeystoreAes
 import br.paulo.tvlauncher.TvNotice
 import android.content.Context
@@ -612,7 +613,7 @@ object CasaHA {
     fun publicarEstado(ctx: Context) {
         val ligada = ctx.getSystemService(PowerManager::class.java)?.isInteractive ?: true
         val app = JanelaNaFrente.pacote ?: ""
-        val nome = android.provider.Settings.Global.getString(ctx.contentResolver, "device_name") ?: "Sala"
+        val nome = DeviceName.or(ctx, "Sala")
         val atributos = JSONObject().put("friendly_name", "TV $nome").put("app", app).put("icon", "mdi:television")
         // Mídia (11/11/2026): "pausou o filme, acende a luz baixa" e "me avisa quando acabar" viram automações do HA.
         val midia = try { TocandoAgoraTv.json(ctx) } catch (e: Exception) { JSONObject().put("ligado", false) }

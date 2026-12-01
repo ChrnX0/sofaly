@@ -137,7 +137,7 @@ object CuidarDeLongeTv {
 
     /** Nome da TV que vai nos avisos ("Sala"); o mesmo do Avisos.enviarUm. */
     private fun nomeTv(ctx: Context): String =
-        runCatching { android.provider.Settings.Global.getString(ctx.contentResolver, "device_name") }.getOrNull()?.takeIf { it.isNotBlank() } ?: "TV"
+        DeviceName.of(ctx)?.takeIf { it.isNotBlank() } ?: "TV"
 
     /** Nomes dos aparelhos inscritos nos avisos do celular (id -> nome), para escolher quem recebe. */
     fun aparelhos(ctx: Context): List<Pair<String, String>> = Avisos.inscricoes(ctx).map { it.endpoint.takeLast(16) to it.nome }

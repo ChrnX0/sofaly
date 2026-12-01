@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.Markup
+
 /**
  * A TV na tela "Rede" do Windows (14/11/2026, pedido do dono). O Windows lista ali os aparelhos UPnP que se anunciam
  * por SSDP (mensagens UDP para 239.255.255.250:1900); é assim que o Chromecast embutido já aparece como "Sala de estar".
@@ -69,7 +71,7 @@ object Ssdp {
 
     /** A descrição do aparelho (o XML que o LOCATION aponta). [pagina] é o que o duplo clique abre. */
     fun descricao(nome: String, uuid: String, pagina: String): String {
-        fun e(t: String) = DavLogica.escaparXml(t)
+        fun e(t: String) = Markup.escape(t)
         return "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<root xmlns=\"urn:schemas-upnp-org:device-1-0\">" +
             "<specVersion><major>1</major><minor>0</minor></specVersion><device>" +
             "<deviceType>$TIPO</deviceType><friendlyName>${e(nome)}</friendlyName>" +
@@ -103,7 +105,7 @@ object Ssdp {
      * (no Windows: botão direito no aparelho › Exibir página da Web do dispositivo).
      */
     fun descricaoMtp(nome: String, uuid: String, pagina: String, serie: String): String {
-        fun e(t: String) = DavLogica.escaparXml(t)
+        fun e(t: String) = Markup.escape(t)
         return "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<root xmlns=\"urn:schemas-upnp-org:device-1-0\" " +
             "xmlns:pnpx=\"http://schemas.microsoft.com/windows/pnpx/2005/11\" " +
             "xmlns:df=\"http://schemas.microsoft.com/windows/2008/09/devicefoundation\">" +

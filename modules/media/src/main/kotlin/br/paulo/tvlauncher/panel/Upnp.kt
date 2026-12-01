@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.Markup
 import br.paulo.tvlauncher.Http
 import java.io.ByteArrayInputStream
 import java.io.InputStream
@@ -127,7 +128,7 @@ object Upnp {
         """<?xml version="1.0" encoding="utf-8"?>""" +
             """<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" s:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">""" +
             """<s:Body><u:Browse xmlns:u="$ST_PASTAS">""" +
-            "<ObjectID>${escapar(id)}</ObjectID><BrowseFlag>BrowseDirectChildren</BrowseFlag><Filter>*</Filter>" +
+            "<ObjectID>${Markup.escape(id)}</ObjectID><BrowseFlag>BrowseDirectChildren</BrowseFlag><Filter>*</Filter>" +
             "<StartingIndex>$inicio</StartingIndex><RequestedCount>$quantos</RequestedCount><SortCriteria></SortCriteria>" +
             "</u:Browse></s:Body></s:Envelope>"
 
@@ -273,7 +274,6 @@ object Upnp {
         return if (l.length == 0) null else l.item(0).textContent.trim().ifEmpty { null }
     }
 
-    private fun escapar(s: String) = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
     private fun baixar(url: String): ByteArray {
         val c = URL(url).openConnection() as HttpURLConnection

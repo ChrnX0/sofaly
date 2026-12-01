@@ -1,12 +1,13 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.Markup
+import br.paulo.tvlauncher.DeviceName
 import br.paulo.tvlauncher.TvNotice
 import br.paulo.tvlauncher.Fundo
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.os.Process
-import android.provider.Settings
 import android.util.Log
 import br.paulo.tvlauncher.AvisoTv
 import br.paulo.tvlauncher.BuildConfig
@@ -433,8 +434,8 @@ object PainelWeb {
         val est = PainelTls.estado(app, ipsDaRede(), ligadoTls())
         val ip = if (est.isNull("enderecoIp")) "" else est.optString("enderecoIp", "")
         var html = modelo.replace(Regex("<!--se:comip-->(.*?)<!--fim:comip-->", RegexOption.DOT_MATCHES_ALL)) { if (ip.isNotEmpty()) it.groupValues[1] else "" }
-        html = html.replace("{{ENDERECO}}", DavLogica.escaparXml("https://${PainelTls.nome(app)}:${PainelTls.PORTA}${DavLogica.PREFIXO}/"))
-            .replace("{{ENDERECO_IP}}", DavLogica.escaparXml(if (ip.isEmpty()) "" else ip.trimEnd('/') + DavLogica.PREFIXO + "/"))
+        html = html.replace("{{ENDERECO}}", Markup.escape("https://${PainelTls.nome(app)}:${PainelTls.PORTA}${DavLogica.PREFIXO}/"))
+            .replace("{{ENDERECO_IP}}", Markup.escape(if (ip.isEmpty()) "" else ip.trimEnd('/') + DavLogica.PREFIXO + "/"))
         return Resposta(200, "text/html; charset=utf-8", html.toByteArray())
     }
 
@@ -1380,7 +1381,7 @@ object PainelWeb {
         val logado = sessoes.existe(token)
         val o = JSONObject().put("logado", logado)
         if (logado) {
-            o.put("aparelho", Settings.Global.getString(app.contentResolver, "device_name") ?: "TV")
+            o.put("aparelho", DeviceName.or(app, "TV"))
             o.put("naTela", PainelApps.naTela(app))
             o.put("elevada", sessoes.elevada(token))
             // Alto contraste da TV vale também no painel (e no app do celular, que mostra o painel): estudo global, ideia 3.

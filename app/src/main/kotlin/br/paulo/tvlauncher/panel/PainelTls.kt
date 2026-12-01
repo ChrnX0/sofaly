@@ -1,7 +1,7 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.DeviceName
 import android.content.Context
-import android.provider.Settings
 import android.util.Log
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.KeystoreAes
@@ -107,7 +107,7 @@ object PainelTls {
 
     /** Emite um certificado novo (CA nova): os aparelhos que já tinham o antigo precisam instalar o novo. */
     @Synchronized fun emitir(ctx: Context, ip: String?, prefixo: Int): CertificadoX509.Emissao? = try {
-        val rotulo = Settings.Global.getString(ctx.contentResolver, "device_name")?.takeIf { it.isNotBlank() } ?: "TV"
+        val rotulo = DeviceName.or(ctx, "TV")
         val e = CertificadoX509.emitir(nomes(ctx), ip, prefixo, rotulo)
         salvar(ctx, e)
         atual = e

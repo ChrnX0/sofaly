@@ -116,7 +116,7 @@ object Desligamento {
         ui.postDelayed(depois, PRAZO_LG_MS)   // garantia: a LG sumiu da rede ou demorou
         Fundo.rodar("Desligar-lg") {
             val e = VolumeLg.entrada(app)
-            val nosso = runCatching { android.provider.Settings.Global.getString(app.contentResolver, "device_name") }.getOrNull()
+            val nosso = DeviceName.of(app)
             if (!LgNetcast.desligarLgJunto(e, nosso, VolumeLg.entradaAprendida(app))) {
                 Log.i(TAG, "LG fica ligada: entrada ${e?.nome ?: "não lida"} não é a do Chromecast")
                 if (e != null && lgAntes > 0) VolumeLg.irPara(app, lgAntes)   // o volume que o sono suave baixou volta
@@ -147,7 +147,7 @@ object Desligamento {
             if (!LgNetcast.desligarAoApagar(SystemClock.elapsedRealtime(), lgDesligadaEm)) return@rodar
             if (!VolumeLg.naRede(app)) { Log.i(TAG, "Chromecast dormiu; LG já fora da rede"); return@rodar }
             val e = VolumeLg.entrada(app)
-            val nosso = runCatching { android.provider.Settings.Global.getString(app.contentResolver, "device_name") }.getOrNull()
+            val nosso = DeviceName.of(app)
             if (!LgNetcast.desligarLgJunto(e, nosso, VolumeLg.entradaAprendida(app))) {
                 Log.i(TAG, "Chromecast dormiu; LG fica ligada: entrada ${e?.nome ?: "não lida"} não é a do Chromecast")
                 return@rodar

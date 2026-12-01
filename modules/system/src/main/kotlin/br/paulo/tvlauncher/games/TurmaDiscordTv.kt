@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.games
 
+import br.paulo.tvlauncher.DeviceName
 import android.content.Context
 import br.paulo.tvlauncher.Http
 import java.net.HttpURLConnection
@@ -94,7 +95,7 @@ object TurmaDiscordTv {
         if (url.isEmpty() || !TurmaDiscord.webhookValido(url)) return Chamado.SEM_WEBHOOK
         val agora = System.currentTimeMillis()
         if (agora - ultimoChamado < ESPERA_CHAMADO_MS) return Chamado.ESPERE
-        val nomeTv = runCatching { android.provider.Settings.Global.getString(ctx.contentResolver, "device_name") }.getOrNull() ?: ""
+        val nomeTv = DeviceName.of(ctx) ?: ""
         return try {
             val c = (URL(url.trim()).openConnection() as HttpURLConnection).apply {
                 requestMethod = "POST"; doOutput = true
