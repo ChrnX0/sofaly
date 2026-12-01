@@ -740,7 +740,7 @@
     <string name="fp_ok">Valmis: tilin %1$s kuva on nyt profiilipainikkeessa.</string>
     <string name="fp_sem_foto">Kirjauduttu tilillä %1$s, mutta kuvaa ei voitu tallentaa. Yritä uudelleen tai lähetä kuva verkkopaneelista (välilehti Näytönsäästäjän kuvat).</string>
     <string name="fp_falha">Se ei onnistunut: %1$s</string>
-    <string name="fp_sem_google">Google-kirjautumista ei ole vielä määritetty tähän TV:hen.\n\nKaksi tapaa laittaa kuva profiilipainikkeeseen:\n• Verkkopaneeli > välilehti Näytönsäästäjän kuvat > Profiilikuva: valitse mikä tahansa kuva puhelimestasi.\n• Määritä Google-kirjautuminen (verkkopaneeli > välilehti Claude) ja palaa tänne hakemaan tilin kuva.</string>
+    <string name="fp_sem_google">Google-kirjautumista ei ole vielä määritetty tähän TV:hen.\n\nKaksi tapaa laittaa kuva profiilipainikkeeseen:\n• Verkkopaneeli > välilehti Näytönsäästäjän kuvat > Television profiilit: valitse mikä tahansa kuva puhelimestasi.\n• Määritä Google-kirjautuminen (verkkopaneeli > välilehti Claude) ja palaa tänne hakemaan tilin kuva.</string>
     <!-- Player sem NextLib (15/11/2026): ideias 2 a 8 -->
     <string name="vod_capitulo_n">Kappale %1$d</string>
     <string name="vod_capitulos_titulo">Kappaleet</string>

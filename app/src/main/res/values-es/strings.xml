@@ -662,7 +662,7 @@ AS\\Peliculas).</string>
     <string name="fp_ok">Listo: la foto de %1$s ya está en el botón del perfil.</string>
     <string name="fp_sem_foto">Sesión iniciada como %1$s, pero no se pudo guardar la foto. Inténtalo de nuevo o envía una foto desde el panel web (pestaña Fotos del protector).</string>
     <string name="fp_falha">No funcionó: %1$s</string>
-    <string name="fp_sem_google">El inicio de sesión de Google aún no está configurado en esta TV.\n\nDos formas de poner una foto en el botón del perfil:\n• Panel web > pestaña Fotos del protector > Foto del perfil: elige cualquier imagen de tu teléfono.\n• Configura el inicio de sesión de Google (panel web > pestaña Claude) y vuelve aquí para traer la foto de la cuenta.</string>
+    <string name="fp_sem_google">El inicio de sesión de Google aún no está configurado en esta TV.\n\nDos formas de poner una foto en el botón del perfil:\n• Panel web > pestaña Fotos del protector > Perfiles de la TV: elige cualquier imagen de tu teléfono.\n• Configura el inicio de sesión de Google (panel web > pestaña Claude) y vuelve aquí para traer la foto de la cuenta.</string>
     <string name="vod_capitulo_n">Capítulo %1$d</string>
     <string name="vod_capitulos_titulo">Capítulos</string>
     <string name="vod_capitulos_opcao">Capítulos (%1$d)</string>

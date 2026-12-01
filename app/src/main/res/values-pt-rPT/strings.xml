@@ -662,7 +662,7 @@ AS\\Filmes).</string>
     <string name="fp_ok">Pronto: a foto de %1$s já está na bolinha do perfil.</string>
     <string name="fp_sem_foto">Entrou como %1$s, mas não deu para guardar a foto. Tente de novo ou envie uma foto pelo painel web (aba Fotos do protetor).</string>
     <string name="fp_falha">Não deu certo: %1$s</string>
-    <string name="fp_sem_google">O login Google ainda não está configurado nesta TV.\n\nDois jeitos de pôr uma foto na bolinha do perfil:\n• Painel web > aba Fotos do protetor > Foto do perfil: escolha qualquer imagem do telemóvel.\n• Configure o login Google (painel web > aba Claude) e volte aqui para buscar a foto da conta.</string>
+    <string name="fp_sem_google">O login Google ainda não está configurado nesta TV.\n\nDois jeitos de pôr uma foto na bolinha do perfil:\n• Painel web > aba Fotos do protetor > Perfis da TV: escolha qualquer imagem do telemóvel.\n• Configure o login Google (painel web > aba Claude) e volte aqui para buscar a foto da conta.</string>
     <string name="vod_capitulo_n">Capítulo %1$d</string>
     <string name="vod_capitulos_titulo">Capítulos</string>
     <string name="vod_capitulos_opcao">Capítulos (%1$d)</string>

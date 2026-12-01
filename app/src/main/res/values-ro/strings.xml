@@ -743,7 +743,7 @@
     <string name="fp_ok">Gata: fotografia lui %1$s este acum pe butonul de profil.</string>
     <string name="fp_sem_foto">Conectat ca %1$s, dar fotografia nu a putut fi salvată. Încercați din nou sau trimiteți o fotografie din panoul web (fila Fotografii screensaver).</string>
     <string name="fp_falha">Nu a funcționat: %1$s</string>
-    <string name="fp_sem_google">Conectarea Google nu este încă configurată pe acest TV.\n\nDouă moduri de a pune o fotografie pe butonul de profil:\n• Panou web > fila Fotografii screensaver > Fotografie de profil: alegeți orice imagine de pe telefon.\n• Configurați conectarea Google (panou web > fila Claude) și reveniți aici pentru a aduce fotografia contului.</string>
+    <string name="fp_sem_google">Conectarea Google nu este încă configurată pe acest TV.\n\nDouă moduri de a pune o fotografie pe butonul de profil:\n• Panou web > fila Fotografii screensaver > Profilurile televizorului: alegeți orice imagine de pe telefon.\n• Configurați conectarea Google (panou web > fila Claude) și reveniți aici pentru a aduce fotografia contului.</string>
     <!-- Player sem NextLib (15/11/2026): ideias 2 a 8 -->
     <string name="vod_capitulo_n">Capitolul %1$d</string>
     <string name="vod_capitulos_titulo">Capitole</string>

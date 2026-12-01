@@ -32,7 +32,12 @@ import br.paulo.tvlauncher.backup.DriveBackup
 import br.paulo.tvlauncher.backup.MudarDeTv
 import br.paulo.tvlauncher.backup.MudarDeTvRegras
 import br.paulo.tvlauncher.family.FotoPerfil
+import br.paulo.tvlauncher.family.LocalProfileCleanup
+import br.paulo.tvlauncher.family.LocalProfileStore
+import br.paulo.tvlauncher.family.LocalProfiles
+import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.Perfil
+import br.paulo.tvlauncher.family.PerfilCriancaTv
 import br.paulo.tvlauncher.family.Recado
 import br.paulo.tvlauncher.home.MenuApp
 import br.paulo.tvlauncher.input.TecladoCelular
@@ -54,6 +59,7 @@ import br.paulo.tvlauncher.privilege.PrimeiraPoderes
 import br.paulo.tvlauncher.privilege.SaudeAcesso
 import br.paulo.tvlauncher.screensaver.FotosProtetor
 import br.paulo.tvlauncher.settings.AltoContraste
+import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.txt
 import br.paulo.tvlauncher.weather.LocalClima
 import java.io.File
@@ -1181,45 +1187,63 @@ object PainelWeb {
                 val nome = TunelTailscale.nome(app) ?: return erro(404, "o endereço ainda não existe (ligue o acesso na aba Claude)")
                 return Resposta(200, "image/png", QrCodigo.png("https://$nome/mcp"))
             }
-            // Foto da bolinha do perfil (FotoPerfil.kt, 13/11/2026). A conta tem de ser uma das contas Google desta TV:
-            // o nome do arquivo sai dela, então nada que venha do navegador vira caminho de arquivo.
-            "/api/perfil" -> if (req.metodo == "GET") return json(200, JSONObject().put("google", LoginGoogle.configurado(app))
-                .put("contas", org.json.JSONArray().apply {
-                    for (c in Perfil.contas(app)) put(JSONObject().put("conta", c)
-                        .put("foto", FotoPerfil.arquivo(app, c)?.lastModified() ?: 0L).put("manual", FotoPerfil.manual(app, c))
-                        .put("nome", Perfil.nomeGuardado(app, c) ?: ""))
-                }))
+            // Foto da bolinha do perfil (FotoPerfil.kt, 13/11/2026). O perfil tem de ser um dos perfis desta TV (contas
+            // Google e, desde 01/12/2026, perfis locais: Perfil.perfis): o nome do arquivo sai dele, então nada que venha
+            // do navegador vira caminho de arquivo (PanelProfiles.perfilConhecido + FotoPerfil.nomeArquivo com os conhecidos).
+            // A chave do JSON continua "conta" (o app.js já lê assim); "local" marca o perfil sem conta Google.
+            "/api/perfil" -> if (req.metodo == "GET") {
+                val perfis = Perfil.perfis(app)
+                val google = Perfil.contas(app).size
+                val locais = LocalProfileStore.list(app).size
+                return json(200, JSONObject().put("google", LoginGoogle.configurado(app))
+                    .put("podeCriar", !ModoVisita.ativo(app) && LocalProfiles.canCreate(google, locais))
+                    .put("visita", ModoVisita.ativo(app))
+                    .put("contas", org.json.JSONArray().apply {
+                        for (c in perfis) put(JSONObject().put("conta", c).put("local", Perfil.ehLocal(c))
+                            .put("foto", FotoPerfil.arquivo(app, c, perfis)?.lastModified() ?: 0L).put("manual", FotoPerfil.manual(app, c))
+                            .put("nome", Perfil.nomeGuardado(app, c) ?: "")
+                            // O nome que a TV mostra (Perfil.nome: o guardado, "Pessoa" num local sem nome, o usuário do
+                            // e-mail numa conta): o painel usa no título do apagar e na inicial, nunca um "“”" vazio.
+                            .put("mostrar", Perfil.nome(app, c)))
+                    }))
+            }
             // Nome do perfil (17/11/2026): o que a TV mostra na bolinha e nos avisos, no lugar do usuário do e-mail.
             "/api/perfil/nome" -> if (req.metodo == "POST") {
                 val o = corpoJson(req) ?: return erro(400, "corpo inválido")
-                val conta = Perfil.contas(app).firstOrNull { it.equals(o.optString("conta"), ignoreCase = true) }
+                val conta = PanelProfiles.perfilConhecido(o.optString("conta"), Perfil.perfis(app))
                     ?: return erro(404, "essa conta não está nesta TV")
+                PanelProfiles.recusaNome(conta, Perfil.limparNome(o.optString("nome")))?.let { return erro(400, it) }
                 Perfil.definirNome(app, conta, o.optString("nome"))
                 PainelArmazem.registrar(app, ip, "nome do perfil", "ok")   // sem o e-mail nem o nome no registro
                 return json(200, JSONObject().put("ok", true).put("nome", Perfil.nome(app, conta)))
             }
             "/api/perfil/foto" -> {
-                val conta = Perfil.contas(app).firstOrNull { it.equals(req.consulta["conta"], ignoreCase = true) }
+                val perfis = Perfil.perfis(app)
+                val conta = PanelProfiles.perfilConhecido(req.consulta["conta"], perfis)
                     ?: return erro(404, "essa conta não está nesta TV")
                 when (req.metodo) {
                     "GET" -> {
-                        val f = FotoPerfil.arquivo(app, conta) ?: return erro(404, "essa conta está sem foto")
+                        val f = FotoPerfil.arquivo(app, conta, perfis) ?: return erro(404, "essa conta está sem foto")
                         return Resposta(200, "image/jpeg", f.readBytes(), mapOf("Cache-Control" to "no-store"))
                     }
                     "POST" -> {
-                        val motivo = FotoPerfil.receber(app, conta, req.tamanho, req.fluxoCorpo(), manual = true)
+                        val motivo = FotoPerfil.receber(app, conta, req.tamanho, req.fluxoCorpo(), manual = true, conhecidos = perfis)
                         PainelArmazem.registrar(app, ip, "enviar foto do perfil", motivo ?: "ok")   // sem o e-mail no registro
                         return if (motivo == null) json(200, JSONObject().put("ok", true)) else erro(400, motivo)
                     }
                 }
             }
             "/api/perfil/foto/apagar" -> if (req.metodo == "POST") {
-                val conta = Perfil.contas(app).firstOrNull { it.equals(req.consulta["conta"], ignoreCase = true) }
+                val perfis = Perfil.perfis(app)
+                val conta = PanelProfiles.perfilConhecido(req.consulta["conta"], perfis)
                     ?: return erro(404, "essa conta não está nesta TV")
-                val ok = FotoPerfil.remover(app, conta)
+                val ok = FotoPerfil.remover(app, conta, perfis)
                 PainelArmazem.registrar(app, ip, "apagar foto do perfil", if (ok) "ok" else "não existe")
                 return if (ok) json(200, JSONObject().put("ok", true)) else erro(404, "essa conta está sem foto")
             }
+            // Perfis sem conta Google (plano de 01/12/2026, PR 7). Rotas novas em inglês (regra de 18/11/2026).
+            "/api/profile/create" -> if (req.metodo == "POST") return perfilCriar(req, token, ip)
+            "/api/profile/delete" -> if (req.metodo == "POST") return perfilApagar(req, token, ip)
             // Player universal, passo 4 (06/11/2026): contas de TV ao vivo. Listar mostra só nome, tipo e servidor (nunca
             // usuário, senha nem o link inteiro, que no Xtream e em muitas listas leva a senha). Cadastrar e apagar pedem o PIN.
             "/api/tv/contas" -> when (req.metodo) {
@@ -1656,6 +1680,48 @@ object PainelWeb {
         // No registro vai só o servidor visível (sem usuário, senha nem caminho do link).
         PainelArmazem.registrar(app, ip, "TV: cadastrar conta ${f.nome} (${f.servidorVisivel})", "ok")
         return json(200, JSONObject().put("ok", true).put("id", f.id))
+    }
+
+    /**
+     * Cria um perfil local (pessoa sem conta Google) pelo painel, com as travas da TV (PanelProfiles.pedidoCriarPerfil):
+     * modo visita não cria; perfil de criança ativo ou a HOME trancada (chave PIN_HOME) pedem o PIN de novo. O nome
+     * passa pelo Perfil.limparNome; o id sai do LocalProfileStore (nunca do navegador).
+     */
+    private fun perfilCriar(req: Requisicao, token: String?, ip: String): Resposta {
+        val o = corpoJson(req) ?: return erro(400, "JSON inválido")
+        val gate = LocalProfiles.createGate(
+            visita = ModoVisita.ativo(app),
+            criancaAtiva = PerfilCriancaTv.eCrianca(app, Perfil.ativa(app)),
+            homeTrancada = Extras.ligado(app, Extras.Chave.PIN_HOME),
+            temPin = PainelArmazem.temPin(app))
+        val pedido = PanelProfiles.pedidoCriarPerfil(Perfil.limparNome(o.optString("nome")), gate, sessoes.elevada(token),
+            Perfil.contas(app).size, LocalProfileStore.list(app).size)
+        val nome = when (pedido) {
+            is PanelProfiles.PedidoPerfil.Ok -> pedido.valor
+            is PanelProfiles.PedidoPerfil.Recusa -> return erro(pedido.codigo, pedido.motivo)
+            PanelProfiles.PedidoPerfil.PrecisaPin -> return precisaPin()
+        }
+        val id = LocalProfileStore.add(app, nome) ?: return erro(500, "não consegui criar o perfil")
+        PainelArmazem.registrar(app, ip, "criar perfil", "ok")   // sem o nome no registro
+        return json(200, JSONObject().put("ok", true).put("conta", id).put("nome", Perfil.nome(app, id)))
+    }
+
+    /**
+     * Apaga um perfil local pelo painel: sessão elevada (o PIN de novo, como o [tvApagar]) e só id local desta TV
+     * (PanelProfiles.pedidoApagarPerfil; conta Google nunca). O resto é o mesmo apagar da TV (LocalProfileCleanup: acerta
+     * o perfil ativo e o modo criança, tira do registro e limpa os dados do perfil fora da tela).
+     */
+    private fun perfilApagar(req: Requisicao, token: String?, ip: String): Resposta {
+        if (!sessoes.elevada(token)) return precisaPin()
+        val o = corpoJson(req) ?: return erro(400, "JSON inválido")
+        val id = when (val pedido = PanelProfiles.pedidoApagarPerfil(o.optString("conta"), Perfil.perfis(app), elevada = true)) {
+            is PanelProfiles.PedidoPerfil.Ok -> pedido.valor
+            is PanelProfiles.PedidoPerfil.Recusa -> return erro(pedido.codigo, pedido.motivo)
+            PanelProfiles.PedidoPerfil.PrecisaPin -> return precisaPin()
+        }
+        if (!LocalProfileCleanup.run(app, id)) return erro(500, "não consegui apagar o perfil")
+        PainelArmazem.registrar(app, ip, "apagar perfil", "ok")
+        return json(200, JSONObject().put("ok", true))
     }
 
     private fun tvApagar(req: Requisicao, token: String?, ip: String): Resposta {

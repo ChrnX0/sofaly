@@ -1941,7 +1941,7 @@ $('arquivoFotos').addEventListener('change', async (ev) => {
   if (arquivos.length) mostrar($('statusFotos'), `${ok} de ${arquivos.length} foto(s) enviada(s).`);
 });
 
-// ---------- foto do perfil (FotoPerfil.kt) ----------
+// ---------- perfis e foto do perfil (FotoPerfil.kt; perfis sem conta Google desde 01/12/2026) ----------
 
 async function carregarPerfis() {
   const lista = $('listaPerfis');
@@ -1949,6 +1949,8 @@ async function carregarPerfis() {
   try { r = await chamar('GET', '/api/perfil'); } catch (e) { mostrar($('statusPerfil'), textoErro(e)); return; }
   lista.replaceChildren();
   $('dicaPerfilGoogle').hidden = !r.google;
+  // Adicionar pessoa: some em modo visita e quando a TV já tem o máximo de perfis (LocalProfiles.canCreate).
+  $('formPerfilLocal').hidden = !r.podeCriar;
   if (!r.contas.length) { mostrar($('statusPerfil'), 'A TV está sem conta Google (ou o launcher está sem a permissão de ver as contas).'); return; }
   for (const c of r.contas) {
     const q = `conta=${encodeURIComponent(c.conta)}`;
@@ -1962,21 +1964,27 @@ async function carregarPerfis() {
     } else {
       rosto = document.createElement('span');
       rosto.className = 'sem-foto';
-      rosto.textContent = c.conta.charAt(0).toUpperCase();
+      // Perfil local: a inicial do nome (o id "p-ana-x7k2" daria sempre "P"), como a bolinha da TV.
+      // "mostrar" = o nome que a TV mostra ("Pessoa" num local sem nome guardado), nunca vazio.
+      rosto.textContent = ((c.local && (c.nome || c.mostrar)) || c.conta).charAt(0).toUpperCase();
     }
     const nome = document.createElement('span');
     nome.className = 'nome';
-    nome.textContent = c.conta + (c.foto ? (c.manual ? ' · foto enviada por você' : ' · foto da conta Google') : ' · sem foto');
+    const estadoFoto = c.foto ? (c.manual ? ' · foto enviada por você' : ' · foto da conta Google') : ' · sem foto';
+    // Perfil local: nada de id na tela; dois pedaços de texto, cada um com a sua tradução.
+    if (c.local) nome.append(document.createTextNode('Perfil sem conta Google'), document.createTextNode(estadoFoto));
+    else nome.textContent = c.conta + estadoFoto;
     // Nome que a TV mostra no lugar do usuário do e-mail (Perfil.nome).
     const apelido = document.createElement('input');
     apelido.type = 'text'; apelido.maxLength = 30; apelido.value = c.nome || '';
-    apelido.placeholder = c.conta.split('@')[0];
+    apelido.placeholder = c.local ? 'Nome da pessoa' : c.conta.split('@')[0];
     apelido.setAttribute('aria-label', 'Nome na TV');
     apelido.addEventListener('change', async () => {
       try {
         const r2 = await chamar('POST', '/api/perfil/nome', { conta: c.conta, nome: apelido.value });
         mostrar($('statusPerfil'), `Na TV este perfil aparece como “${r2.nome}”.`);
-      } catch (e) { mostrar($('statusPerfil'), textoErro(e)); }
+        c.nome = apelido.value.trim(); c.mostrar = r2.nome;
+      } catch (e) { apelido.value = c.nome || ''; mostrar($('statusPerfil'), textoErro(e)); }
     });
     const escolher = document.createElement('input');
     escolher.type = 'file'; escolher.accept = 'image/jpeg,image/png,image/webp'; escolher.hidden = true;
@@ -2004,9 +2012,42 @@ async function carregarPerfis() {
       });
       linha.append(tirar);
     }
+    // Apagar: só perfil local (conta Google sai pelas Configurações do Android). Pede o PIN de novo (sessão elevada,
+    // o mesmo quadro das contas de TV): o confirmar mostra o campo de PIN quando a TV responde "precisaPin".
+    if (c.local) {
+      const apagar = document.createElement('button');
+      apagar.type = 'button'; apagar.className = 'botao-perigo'; apagar.textContent = 'Apagar';
+      apagar.addEventListener('click', async () => {
+        const ok = await confirmar(`Apagar o perfil “${c.mostrar || c.nome || apelido.value.trim()}”?`,
+          'Somem os favoritos, o histórico, a foto e o nome desta pessoa na TV. As contas Google não mudam.',
+          'Apagar', () => chamar('POST', '/api/profile/delete', { conta: c.conta }));
+        if (ok) { mostrar($('statusPerfil'), 'Perfil apagado.'); carregarPerfis(); }
+      });
+      linha.append(apagar);
+    }
     lista.appendChild(linha);
   }
 }
+
+// Adicionar pessoa (perfil sem conta Google). Com perfil de criança ativo ou a tela inicial trancada, a TV pede o PIN
+// de novo: aí o mesmo quadro de confirmar pergunta o PIN e tenta outra vez.
+$('formPerfilLocal').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const campo = $('nomePerfilLocal');
+  const nome = campo.value.trim();
+  if (!nome) { mostrar($('statusPerfil'), 'Digite o nome da pessoa.'); campo.focus(); return; }
+  const criar = () => chamar('POST', '/api/profile/create', { nome });
+  let r = null;
+  try { r = await criar(); } catch (e) {
+    if (!(e instanceof PrecisaPin)) { mostrar($('statusPerfil'), textoErro(e)); return; }
+    r = await confirmar('Adicionar pessoa',
+      'Com o perfil de criança ativo ou a tela inicial trancada, criar um perfil pede o PIN.', 'Adicionar', criar, false);
+  }
+  if (!r) return;
+  campo.value = '';
+  mostrar($('statusPerfil'), 'Perfil criado. Ele já aparece na TV.');
+  carregarPerfis();
+});
 
 // ---------- acessos ----------
 
