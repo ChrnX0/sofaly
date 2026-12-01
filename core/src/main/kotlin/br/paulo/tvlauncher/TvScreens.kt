@@ -27,16 +27,20 @@ object TvScreens {
     const val BROWSER = "BrowserActivity"
     const val SAFE_HOME = "HomeSeguraActivity"
     const val SIMPLE_MODE = "ModoSimplesActivity"
+    const val ALARM_RINGING = "AlarmeTocandoActivity"
+    const val ALARMS = "AlarmesActivity"
 
     /** Todas as telas acima (para o teste). */
     val ALL = listOf(
         MAIN, CONFIG, PLAYER, GUEST_WELCOME, APP_QUEUE, PHONE_CAMERA, WAKE_ROUTINE, CONFIRM_ROUTER, WELCOME, MEET_PRO,
-        WIDGET_LAYOUT, GAMES, NIGHTLY_BACKUP, ABOUT, BROWSER, SAFE_HOME, SIMPLE_MODE,
+        WIDGET_LAYOUT, GAMES, NIGHTLY_BACKUP, ABOUT, BROWSER, SAFE_HOME, SIMPLE_MODE, ALARM_RINGING, ALARMS,
     )
 
     /** Receptores do manifesto, pelo mesmo nome de classe (o teste confere que cada um existe e está declarado). */
     const val SHUTDOWN_RECEIVER = "DesligamentoReceiver"
-    val RECEIVERS = listOf(SHUTDOWN_RECEIVER)
+    /** Comandos do Ouvir para o player (roda no ":player"; OuvirEstado manda por aqui). */
+    const val LISTEN_COMMAND_RECEIVER = "OuvirComandoReceiver"
+    val RECEIVERS = listOf(SHUTDOWN_RECEIVER, LISTEN_COMMAND_RECEIVER)
 
     /** Extra da tela de Configurações: qual aba abre (ConfigLauncherActivity.EXTRA_ABA aponta para cá). */
     const val CONFIG_EXTRA_TAB = "aba"
