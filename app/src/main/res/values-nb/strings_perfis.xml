@@ -10,4 +10,21 @@
     <string name="perfil_crianca_sem_pin">Angi nettpanelets PIN-kode først: det er foreldrenes PIN-kode som beskytter barneprofilen</string>
     <string name="perfil_pin_sair">Foreldrenes PIN-kode for å gå ut av barneprofilen</string>
     <string name="perfil_pin_marcar">Foreldrenes PIN-kode for å endre barneprofilen</string>
+    <!-- Perfis locais (pessoas sem conta Google): criar, renomear e apagar na TV (01/12/2026) -->
+    <string name="pp_adicionar_pessoa">Legg til en person</string>
+    <string name="pp_adicionar_google">Legg til en Google-konto</string>
+    <string name="pp_editar_linha">Rediger profil · %1$s</string>
+    <string name="pp_renomear">Gi nytt navn</string>
+    <string name="pp_apagar">Slett</string>
+    <string name="pp_nome_titulo">Personens navn</string>
+    <string name="pp_cheio">Denne TV-en har allerede maksimalt antall profiler</string>
+    <string name="pp_visita">Gjestemodus er på: ingen nye profiler nå</string>
+    <string name="pp_pin_mudar">Foreldre-PIN for å endre profiler</string>
+    <string name="pp_pin_apagar">Foreldre-PIN for å slette profilen</string>
+    <string name="pp_apagar_titulo">Slette %1$s?</string>
+    <string name="pp_apagar_texto">Favoritter, Fortsett å se og app-rekkefølgen til denne personen forsvinner fra TV-en. Delte favoritter og Google-kontoer blir værende.</string>
+    <string name="pp_apagar_automacoes">Automatiseringer som avhenger av denne profilen: %1$d. De stopper til du redigerer dem.</string>
+    <string name="pp_criado">Profil opprettet: %1$s</string>
+    <string name="pp_apagado">Profil slettet: %1$s</string>
+    <string name="pp_nao_criou">Kunne ikke opprette profilen</string>
 </resources>

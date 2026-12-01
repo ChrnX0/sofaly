@@ -10,4 +10,21 @@
     <string name="perfil_crianca_sem_pin">Сначала задайте PIN веб-панели: это родительский PIN, который защищает детский профиль</string>
     <string name="perfil_pin_sair">Родительский PIN для выхода из детского профиля</string>
     <string name="perfil_pin_marcar">Родительский PIN для изменения детского профиля</string>
+    <!-- Perfis locais (pessoas sem conta Google): criar, renomear e apagar na TV (01/12/2026) -->
+    <string name="pp_adicionar_pessoa">Добавить человека</string>
+    <string name="pp_adicionar_google">Добавить аккаунт Google</string>
+    <string name="pp_editar_linha">Изменить профиль · %1$s</string>
+    <string name="pp_renomear">Переименовать</string>
+    <string name="pp_apagar">Удалить</string>
+    <string name="pp_nome_titulo">Имя человека</string>
+    <string name="pp_cheio">На этом телевизоре уже максимум профилей</string>
+    <string name="pp_visita">Включён гостевой режим: сейчас профили не создаются</string>
+    <string name="pp_pin_mudar">PIN родителей для изменения профилей</string>
+    <string name="pp_pin_apagar">PIN родителей для удаления профиля</string>
+    <string name="pp_apagar_titulo">Удалить %1$s?</string>
+    <string name="pp_apagar_texto">Избранное, «Продолжить просмотр» и порядок приложений этого человека исчезнут с телевизора. Общее избранное и аккаунты Google останутся.</string>
+    <string name="pp_apagar_automacoes">Автоматизаций, зависящих от этого профиля: %1$d. Они остановятся, пока вы их не измените.</string>
+    <string name="pp_criado">Профиль создан: %1$s</string>
+    <string name="pp_apagado">Профиль удалён: %1$s</string>
+    <string name="pp_nao_criou">Не удалось создать профиль</string>
 </resources>

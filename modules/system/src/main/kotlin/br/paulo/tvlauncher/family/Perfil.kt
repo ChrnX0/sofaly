@@ -84,6 +84,15 @@ object Perfil {
         sincronizarDados(contexto, conta)
     }
 
+    /**
+     * Esquece o perfil escolhido (apagar o único perfil local da TV, PR 6): sem nada guardado, [ativa] volta ao
+     * primeiro da lista (ou a nenhum) e os dados voltam ao compartilhado.
+     */
+    fun limparAtiva(contexto: Context) {
+        contexto.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(CHAVE_ATIVO).commit()
+        sincronizarDados(contexto, null)
+    }
+
     // ---------------------------------------------------------------- perfil dos dados (ideia 11)
 
     /**

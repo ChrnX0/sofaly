@@ -30,6 +30,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import br.paulo.tvlauncher.alarm.Despertador
+import br.paulo.tvlauncher.family.LocalProfileMenu
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.Mural
 import br.paulo.tvlauncher.family.Perfil
@@ -140,6 +141,8 @@ class PainelRapidoActivity : Activity() {
         private const val DETALHE_SP = 16f
         /** Botões redondos do cabeçalho e do Tocando agora. */
         private const val BOTAO_DP = 34
+        /** A tag da bolinha "+" (um id de perfil nunca é "+"): o foco volta para ela depois de apagar o último perfil. */
+        private const val TAG_MAIS = "+"
         /** Fundo do painel: azul-ardósia escuro e opaco, como o do Google (e próximo do FUNDO do launcher). */
         private const val FUNDO_PAINEL = DesignTokens.SURFACE
         /** Ícone de tile desligado: o texto do sistema a 85%. */
@@ -429,9 +432,11 @@ class PainelRapidoActivity : Activity() {
     }
 
     /**
-     * Os perfis da TV como bolinhas (OK troca o perfil ativo) e o "+" (Configurações > Contas e perfis). Desde 01/12/2026
-     * são as contas Google e depois os perfis locais (Perfil.perfis): com a lista só das contas, o ativa() derrubaria
-     * um perfil local ativo para a primeira conta Google.
+     * Os perfis da TV como bolinhas (OK troca o perfil ativo) e o "+". Desde 01/12/2026 são as contas Google e depois os
+     * perfis locais (Perfil.perfis): com a lista só das contas, o ativa() derrubaria um perfil local ativo para a primeira
+     * conta Google. O "+" pergunta "Adicionar pessoa" ou "Adicionar conta Google" (LocalProfileMenu); um perfil local se
+     * edita (renomear, apagar) pelo OK longo na bolinha ou pela linha "Editar perfil" embaixo, que fica à vista porque o
+     * controle do Chromecast não tem tecla Menu.
      */
     private fun perfis(): View {
         val contas = Perfil.perfis(this)
@@ -451,6 +456,9 @@ class PainelRapidoActivity : Activity() {
                 // pede o PIN dos pais (sem PIN certo, fica onde está). A HOME redesenha a bolinha no onResume.
                 if (eAtiva) finish() else PerfilCriancaTv.trocar(this, ativa, conta) { trocou -> if (trocou) finish() }
             }
+            b.tag = conta
+            b.contentDescription = Perfil.nome(this, conta)
+            if (Perfil.ehLocal(conta)) b.setOnLongClickListener { LocalProfileMenu.editar(this, conta) { refazerPerfis(it) }; true }
             b.setOnFocusChangeListener { v, foco ->
                 v.background = anelPerfil(foco, eAtiva)
                 v.animate().scaleX(if (foco) 1.1f else 1f).scaleY(if (foco) 1.1f else 1f).setDuration(Estilo.FOCO_MS).start()
@@ -466,7 +474,10 @@ class PainelRapidoActivity : Activity() {
             typeface = Estilo.fonte(200)
             includeFontPadding = false
         }
-        val b = bolinhaPerfil(mais, false) { abrirEFechar(Intent(Settings.ACTION_SETTINGS)) }
+        val b = bolinhaPerfil(mais, false) {
+            LocalProfileMenu.mais(this, contaGoogle = { abrirEFechar(Intent(Settings.ACTION_SETTINGS)) }) { novo -> refazerPerfis(novo) }
+        }
+        b.tag = TAG_MAIS
         b.contentDescription = getString(R.string.pp_adicionar)
         b.setOnFocusChangeListener { v, foco ->
             v.background = anelPerfil(foco, false)
@@ -483,24 +494,20 @@ class PainelRapidoActivity : Activity() {
         }
         // "Perfil de criança" (ideia 11): vale para a última bolinha com foco (de início, a ativa). Mudar pede o PIN dos pais.
         alvoCrianca = ativa
-        txtCrianca = Estilo.texto(this, Estilo.Papel.LEGENDA, "").apply {
-            isFocusable = true
-            isClickable = true
-            maxLines = 1
-            ellipsize = TextUtils.TruncateAt.END
-            typeface = Estilo.fonte(500)
-            setPaddingRelative(dp(Estilo.E2 - 4), dp(7), dp(Estilo.E2 - 4), dp(7))
-            background = Estilo.caixa(this@PainelRapidoActivity)
+        txtCrianca = linhaPerfilCaixa().apply {
             setOnClickListener {
                 val conta = alvoCrianca ?: return@setOnClickListener
                 PerfilCriancaTv.alternarMarca(this@PainelRapidoActivity, conta, ativa) { mostrarCrianca() }
             }
-            setOnFocusChangeListener { v, foco ->
-                // Foco do padrão único (26/11/2026): o jeito escolhido (Anel por padrão), não um branco próprio.
-                v.background = if (foco) Estilo.fundoFocado(this@PainelRapidoActivity, Estilo.RAIO, Estilo.caixa(this@PainelRapidoActivity)) else Estilo.caixa(this@PainelRapidoActivity)
-                (v as TextView).setTextColor(when { !foco -> Estilo.TEXTO_2; Estilo.focoEscurece(this@PainelRapidoActivity) -> Estilo.TEXTO_NO_FOCO; else -> Estilo.TEXTO })
-            }
             visibility = if (contas.isEmpty()) View.GONE else View.VISIBLE   // contas = perfis(): um perfil local também marca
+        }
+        // "Editar perfil · Ana" (01/12/2026): só para um perfil local (uma conta Google se edita no Android). Fica à vista
+        // porque o controle do Chromecast não tem tecla Menu; o OK longo na bolinha faz o mesmo.
+        txtEditar = linhaPerfilCaixa().apply {
+            setOnClickListener {
+                val conta = alvoCrianca ?: return@setOnClickListener
+                LocalProfileMenu.editar(this@PainelRapidoActivity, conta) { refazerPerfis(it) }
+            }
         }
         mostrarCrianca()
         return LinearLayout(this).apply {
@@ -509,16 +516,59 @@ class PainelRapidoActivity : Activity() {
             addView(rolagem)
             addView(legenda, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(4) })
             addView(txtCrianca, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(Estilo.E1) })
+            addView(txtEditar, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(Estilo.E1) })
         }
     }
 
     private var alvoCrianca: String? = null
     private var txtCrianca: TextView? = null
+    private var txtEditar: TextView? = null
 
-    /** "Perfil de criança · ana: sim/não" para a conta [alvoCrianca]. */
+    /** Uma linha-botão da caixa de perfis ("Perfil de criança", "Editar perfil"): a mesma caixa e o mesmo foco. */
+    private fun linhaPerfilCaixa() = Estilo.texto(this, Estilo.Papel.LEGENDA, "").apply {
+        isFocusable = true
+        isClickable = true
+        maxLines = 1
+        ellipsize = TextUtils.TruncateAt.END
+        typeface = Estilo.fonte(500)
+        setPaddingRelative(dp(Estilo.E2 - 4), dp(7), dp(Estilo.E2 - 4), dp(7))
+        background = Estilo.caixa(this@PainelRapidoActivity)
+        setOnFocusChangeListener { v, foco ->
+            // Foco do padrão único (26/11/2026): o jeito escolhido (Anel por padrão), não um branco próprio.
+            v.background = if (foco) Estilo.fundoFocado(this@PainelRapidoActivity, Estilo.RAIO, Estilo.caixa(this@PainelRapidoActivity)) else Estilo.caixa(this@PainelRapidoActivity)
+            (v as TextView).setTextColor(when { !foco -> Estilo.TEXTO_2; Estilo.focoEscurece(this@PainelRapidoActivity) -> Estilo.TEXTO_NO_FOCO; else -> Estilo.TEXTO })
+        }
+    }
+
+    /**
+     * Refaz a linha de perfis depois de criar, renomear ou apagar um perfil local, no mesmo lugar e aberta, com o foco
+     * na bolinha de [focar] (null = na do perfil ativo; sem nenhuma, no "+"). A bolinha do topo também (o ativo pode
+     * ter mudado ao apagar).
+     */
+    private fun refazerPerfis(focar: String?) {
+        if (isFinishing) return
+        val pai = linhaPerfis.parent as? ViewGroup ?: return
+        val i = pai.indexOfChild(linhaPerfis)
+        val lp = linhaPerfis.layoutParams
+        pai.removeView(linhaPerfis)
+        linhaPerfis = perfis()
+        pai.addView(linhaPerfis, i, lp)
+        val ativa = Perfil.ativa(this)
+        fotoPerfil.setImageBitmap(PerfilAvatar.avatar(this, dp(BOTAO_DP), conta = if (visita) null else ativa))
+        val alvo = linhaPerfis.findViewWithTag<View>(focar ?: ativa) ?: linhaPerfis.findViewWithTag<View>(TAG_MAIS)
+        alvo?.requestFocus()
+    }
+
+    /** "Perfil de criança · ana: sim/não" para a conta [alvoCrianca] (e "Editar perfil · ana" se ela é um perfil local). */
     private fun mostrarCrianca() {
+        val conta = alvoCrianca
+        txtEditar?.let { e ->
+            val local = conta != null && Perfil.ehLocal(conta)
+            e.visibility = if (local && !visita) View.VISIBLE else View.GONE
+            if (local) e.text = getString(R.string.pp_editar_linha, Perfil.nome(this, conta!!))
+        }
         val t = txtCrianca ?: return
-        val conta = alvoCrianca ?: return
+        conta ?: return
         t.text = getString(R.string.perfil_crianca_linha, Perfil.nome(this, conta),
             getString(if (PerfilCriancaTv.eCrianca(this, conta)) R.string.pr_ligado else R.string.perfil_crianca_nao))
     }

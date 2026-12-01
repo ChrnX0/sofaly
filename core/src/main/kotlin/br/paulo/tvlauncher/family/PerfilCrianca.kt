@@ -56,4 +56,23 @@ object PerfilCrianca {
     /** Liga/desliga [chave] (PerfilDados.sanitizar da conta) no conjunto das contas de criança. */
     fun alternar(criancas: Set<String>, chave: String): Set<String> =
         if (chave.isEmpty()) criancas else if (chave in criancas) criancas - chave else criancas + chave
+
+    /**
+     * O que fazer com o perfil ativo ao apagar o perfil local [apagado] (plano de 01/12/2026, PR 6):
+     *  - [trocarPara]: o perfil que vira o ativo (pela troca sem PIN, que já sai/entra das regras de criança);
+     *  - [restaurar]: sem outro perfil para onde ir, sai do modo criança direto (volta o modo infantil e a hora de dormir
+     *    de antes) — só se o apagado era de criança;
+     *  - [limparAtiva]: não sobra perfil nenhum: o "perfil_ativo" fica vazio.
+     */
+    data class Apagar(val trocarPara: String?, val restaurar: Boolean, val limparAtiva: Boolean)
+
+    /**
+     * [apagado] e [ativo] são ids inteiros; [outro] = o primeiro perfil que sobra (null = nenhum); [criancas] = as chaves
+     * marcadas (num id local a chave é o próprio id). Apagar um perfil que não é o ativo não mexe em nada.
+     */
+    fun aoApagar(apagado: String, ativo: String?, outro: String?, criancas: Set<String>): Apagar = when {
+        apagado != ativo -> Apagar(null, restaurar = false, limparAtiva = false)
+        outro != null && outro != apagado -> Apagar(outro, restaurar = false, limparAtiva = false)
+        else -> Apagar(null, restaurar = apagado in criancas, limparAtiva = true)
+    }
 }

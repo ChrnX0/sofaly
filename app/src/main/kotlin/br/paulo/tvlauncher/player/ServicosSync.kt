@@ -71,6 +71,17 @@ object ServicosSync {
         return true
     }
 
+    /**
+     * O perfil [chave] foi apagado (perfil local, PR 6): se a sincronização era dele, solta (sem isso ficaria presa a
+     * um id que não existe mais) e esquece as fotos de lá (eram dele; o próximo dono começa do zero, como na troca de
+     * dono do [definirOpcoes]). As opções e as contas ficam: o próximo perfil que ligar assume.
+     */
+    fun esquecerPerfil(ctx: Context, chave: String) {
+        if (chave.isEmpty() || prefs(ctx).getString("perfil", null) != chave) return
+        listOf(Servico.TRAKT, Servico.SIMKL).forEach { esquecer(ctx, it) }
+        prefs(ctx).edit().remove("perfil").apply()
+    }
+
     private fun nenhumaLigada(ctx: Context) = listOf(Servico.TRAKT, Servico.SIMKL).none { opcoes(ctx, it).let { o -> o.interesses || o.assistidos || o.continuar || o.contar } }
 
     fun listas(ctx: Context): List<ListaFora> =

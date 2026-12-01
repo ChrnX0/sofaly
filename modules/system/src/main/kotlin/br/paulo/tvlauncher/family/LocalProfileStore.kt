@@ -61,4 +61,21 @@ object LocalProfileStore {
         Log.i(TAG, "perfil local criado")
         return id
     }
+
+    /**
+     * Tira [id] do registro (apagar pela TV, PR 6). Só a linha do registro: o resto (nome, favoritos, capas...) quem
+     * apaga é o plano [LocalProfiles.cleanupPlan]. Devolve true se o id estava lá. Commit: a HOME relê logo depois.
+     */
+    @Synchronized
+    fun remove(ctx: Context, id: String): Boolean {
+        val atuais = entries(ctx)
+        if (atuais.none { it.id == id }) return false
+        val texto = LocalProfiles.encode(atuais.filter { it.id != id })
+        val p = prefs(ctx).edit()
+        if (texto.isEmpty()) p.remove(CHAVE) else p.putString(CHAVE, texto)
+        if (!p.commit()) return false
+        textoLido = null
+        Log.i(TAG, "perfil local apagado")
+        return true
+    }
 }

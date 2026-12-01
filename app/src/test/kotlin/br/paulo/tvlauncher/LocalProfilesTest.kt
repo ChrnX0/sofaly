@@ -152,4 +152,92 @@ class LocalProfilesTest {
         val muitos = (1..20).joinToString("\n") { "p-a-%04d\t%d".format(it, it) }
         assertEquals(LocalProfiles.MAX, LocalProfiles.decode(muitos).size)
     }
+
+    // ---------------------------------------------------------------- criar e apagar pela TV (PR 5 + PR 6)
+
+    @Test fun travaDoCriar() {
+        val g = LocalProfiles.Gate.FREE
+        assertEquals(g, LocalProfiles.createGate(visita = false, criancaAtiva = false, homeTrancada = false, temPin = true))
+        assertEquals(LocalProfiles.Gate.BLOCKED, LocalProfiles.createGate(visita = true, criancaAtiva = false, homeTrancada = false, temPin = true))
+        assertEquals(LocalProfiles.Gate.BLOCKED, LocalProfiles.createGate(visita = true, criancaAtiva = true, homeTrancada = true, temPin = false))
+        assertEquals(LocalProfiles.Gate.PIN, LocalProfiles.createGate(visita = false, criancaAtiva = true, homeTrancada = false, temPin = true))
+        assertEquals(LocalProfiles.Gate.PIN, LocalProfiles.createGate(visita = false, criancaAtiva = false, homeTrancada = true, temPin = true))
+        // sem PIN definido não dá para pedir (como no TravaHome): segue
+        assertEquals(g, LocalProfiles.createGate(visita = false, criancaAtiva = true, homeTrancada = true, temPin = false))
+    }
+
+    private val id = "p-ana-x7k2"
+    private val conhecidos = LocalProfiles.Known(
+        covers = listOf("com.exemplo.videos.jpg", "com.exemplo.videos@$id.jpg", "com.exemplo.musica@$id.jpg",
+            "com.exemplo.videos@ana.jpg", "com.exemplo.videos@p-ana-x7k2x.jpg", "recentes.json", "x@$id.jpg.tmp"),
+        photos = listOf("perfil-$id.jpg", "perfil-$id.png", "perfil-ana.jpg", "perfil.jpg", "perfil-p-ana-x7k.jpg"),
+        playerKeys = listOf("marco_filmes_", "marco_filmes_$id", "ultima_series_$id", "ultima_series_ana", "ordem_filmes",
+            "categoria", "marco_filmes_x$id", "marco_filmes_${id}x"))
+
+    private fun plano() = LocalProfiles.cleanupPlan(id, id, conhecidos)
+    private fun arquivos(p: LocalProfiles.Place) =
+        plano().filterIsInstance<LocalProfiles.Target.DeleteFile>().filter { it.place == p }.map { it.name }
+    private fun chaves(prefs: String) =
+        plano().filterIsInstance<LocalProfiles.Target.RemoveKey>().filter { it.prefs == prefs }.map { it.key }.toSet()
+
+    @Test fun apagarCobreOsCincoArquivosDoPerfil() {
+        assertEquals(PerfilDados.ARQUIVOS_POR_PERFIL.map { PerfilDados.nomeArquivo(it, id) }.toSet(), arquivos(LocalProfiles.Place.PLAYER_FILES).toSet())
+        assertEquals(5, arquivos(LocalProfiles.Place.PLAYER_FILES).size)
+        assertTrue(arquivos(LocalProfiles.Place.PLAYER_FILES).all { PerfilDados.ehCopiaDePerfil(it) })
+    }
+
+    @Test fun apagarCobreOsOutrosAlvos() {
+        assertEquals(listOf("com.exemplo.musica@$id.jpg", "com.exemplo.videos@$id.jpg"), arquivos(LocalProfiles.Place.COVERS))
+        assertEquals(listOf("perfil-$id.jpg", "perfil-$id.png"), arquivos(LocalProfiles.Place.PHOTOS))
+        assertEquals(setOf("ordem@$id"), chaves(LocalProfiles.LAUNCHER_PREFS))
+        assertEquals(setOf("marco_filmes_$id", "ultima_series_$id"), chaves(LocalProfiles.PLAYER_PREFS))
+        assertEquals(setOf("startup_app@$id"), chaves(LocalProfiles.EXTRAS_PREFS))
+        assertEquals(setOf(id, "manual|$id"), chaves(LocalProfiles.NAMES_PREFS))
+        assertEquals(setOf("manual|$id"), chaves(LocalProfiles.PHOTO_PREFS))
+        assertEquals(listOf(LocalProfiles.Target.RemoveFromSet(LocalProfiles.LAUNCHER_PREFS, "perfis_crianca", id)),
+            plano().filterIsInstance<LocalProfiles.Target.RemoveFromSet>())
+        val esquece = plano().filterIsInstance<LocalProfiles.Target.Forget>()
+        assertEquals(LocalProfiles.Store.entries.toSet(), esquece.map { it.store }.toSet())
+        assertTrue(esquece.all { it.key == id })
+        // o registro vem primeiro: daí em diante a HOME já não vê o perfil
+        assertEquals(LocalProfiles.Target.Forget(LocalProfiles.Store.REGISTRY, id), plano().first())
+    }
+
+    @Test fun apagarNuncaTocaACopiaCompartilhada() {
+        val p = plano()
+        for (t in p) when (t) {
+            is LocalProfiles.Target.DeleteFile -> {
+                assertFalse(t.name, '/' in t.name)
+                if (t.place != LocalProfiles.Place.PHOTOS) assertTrue("sem @ = a cópia compartilhada: ${t.name}", "@$id." in t.name)
+            }
+            is LocalProfiles.Target.RemoveKey -> assertTrue(t.key, t.key.endsWith("@$id") || t.key.endsWith("_$id") || t.key.endsWith(id))
+            else -> Unit
+        }
+        val nomes = p.mapNotNull { (it as? LocalProfiles.Target.DeleteFile)?.name }
+        for (compartilhado in listOf("favoritos.json", "posicoes.json", "com.exemplo.videos.jpg", "perfil.jpg", "perfil-ana.jpg",
+                "com.exemplo.videos@ana.jpg", "com.exemplo.videos@p-ana-x7k2x.jpg", "x@$id.jpg.tmp"))
+            assertFalse(compartilhado, compartilhado in nomes)
+        val todasChaves = p.mapNotNull { (it as? LocalProfiles.Target.RemoveKey)?.key }
+        for (k in listOf("ordem", "marco_filmes_", "ultima_series_ana", "categoria", "startup_app", "marco_filmes_x$id", "marco_filmes_${id}x"))
+            assertFalse(k, k in todasChaves)
+    }
+
+    @Test fun apagarSoParaIdLocal() {
+        assertTrue(LocalProfiles.cleanupPlan("ana@gmail.com", "ana", conhecidos).isEmpty())   // conta Google: nunca
+        assertTrue(LocalProfiles.cleanupPlan("ana", "ana", conhecidos).isEmpty())
+        assertTrue(LocalProfiles.cleanupPlan("p-a/b", "p-a_b", conhecidos).isEmpty())
+        assertTrue(LocalProfiles.cleanupPlan(id, "outra", conhecidos).isEmpty())   // chave que não é a do id
+        assertTrue(LocalProfiles.cleanupPlan("", "", conhecidos).isEmpty())
+    }
+
+    /** Os nomes de preferências do plano são os mesmos dos donos (que são privados em outros módulos). */
+    @Test fun nomesDasPreferenciasBatemComOsDonos() {
+        assertTrue(CodeSource.file("Perfil.kt").readText().contains("PREFS_NOMES = \"${LocalProfiles.NAMES_PREFS}\""))
+        assertTrue(CodeSource.file("FotoPerfil.kt").readText().contains("PREFS = \"${LocalProfiles.PHOTO_PREFS}\""))
+        assertTrue(CodeSource.file("Extras.kt").readText().contains("ARQUIVO = \"${LocalProfiles.EXTRAS_PREFS}\""))
+        assertTrue(CodeSource.file("PerfilCriancaTv.kt").readText().contains("CHAVE_CRIANCAS = \"perfis_crianca\""))
+        assertTrue(CodeSource.file("StartupApp.kt").readText().contains("KEY_PROFILE = \"startup_app@\""))
+        assertTrue(CodeSource.file("CatalogActivity.kt").readText().contains("\"\${nome}_\${kind}_\" + Perfil.chaveDados(this)"))
+        assertTrue(CodeSource.file("Organizacao.kt").readText().contains("PerfilDados.chaveLeitura(\"ordem\""))
+    }
 }

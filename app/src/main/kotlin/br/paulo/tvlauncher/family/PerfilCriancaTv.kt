@@ -90,6 +90,27 @@ object PerfilCriancaTv {
     }
 
     /**
+     * Acerta o perfil ativo antes de apagar o perfil local [id] (PR 6; o PIN e a confirmação já vieram). [restantes] = os
+     * perfis que sobram, na ordem de [Perfil.perfis] (sem o [id]). Regra pura em [PerfilCrianca.aoApagar]:
+     *  - [id] não é o ativo: nada muda;
+     *  - sobra outro perfil: troca para ele sem PIN ([trocarSemPin], que já devolve o modo infantil e a hora de dormir
+     *    de antes se o apagado era de criança);
+     *  - não sobra nenhum (0 Google e era o único local): sai do modo criança direto e esvazia o "perfil_ativo".
+     * Chamar ANTES de tirar a marca de criança (o plano de apagar tira "perfis_crianca"): a decisão precisa dela.
+     */
+    fun aoApagarPerfil(ctx: Context, id: String, restantes: List<String>) {
+        val a = PerfilCrianca.aoApagar(id, Perfil.ativa(ctx), restantes.firstOrNull { it != id }, criancas(ctx))
+        val para = a.trocarPara
+        when {
+            para != null -> trocarSemPin(ctx, id, para)
+            a.limparAtiva -> {
+                if (a.restaurar) sair(ctx)
+                Perfil.limparAtiva(ctx)
+            }
+        }
+    }
+
+    /**
      * Liga/desliga a marca de criança de [conta] (pede o PIN dos pais; sem PIN definido, só avisa como definir). Se a
      * conta é a ativa, aplica na hora (marcar = entrar; desmarcar = sair). [aoFim] recebe a marca nova (ou a de antes).
      */

@@ -10,4 +10,21 @@
     <string name="perfil_crianca_sem_pin">Najpierw ustaw PIN panelu WWW: to PIN rodziców, który chroni profil dziecka</string>
     <string name="perfil_pin_sair">PIN rodziców, by wyjść z profilu dziecka</string>
     <string name="perfil_pin_marcar">PIN rodziców, by zmienić profil dziecka</string>
+    <!-- Perfis locais (pessoas sem conta Google): criar, renomear e apagar na TV (01/12/2026) -->
+    <string name="pp_adicionar_pessoa">Dodaj osobę</string>
+    <string name="pp_adicionar_google">Dodaj konto Google</string>
+    <string name="pp_editar_linha">Edytuj profil · %1$s</string>
+    <string name="pp_renomear">Zmień nazwę</string>
+    <string name="pp_apagar">Usuń</string>
+    <string name="pp_nome_titulo">Imię osoby</string>
+    <string name="pp_cheio">Ten telewizor ma już maksymalną liczbę profili</string>
+    <string name="pp_visita">Tryb gościa jest włączony: teraz nie tworzy się profili</string>
+    <string name="pp_pin_mudar">PIN rodziców do zmiany profili</string>
+    <string name="pp_pin_apagar">PIN rodziców do usunięcia profilu</string>
+    <string name="pp_apagar_titulo">Usunąć %1$s?</string>
+    <string name="pp_apagar_texto">Ulubione, Oglądaj dalej i kolejność aplikacji tej osoby znikną z telewizora. Wspólne ulubione i konta Google zostają.</string>
+    <string name="pp_apagar_automacoes">Automatyzacje zależne od tego profilu: %1$d. Zatrzymają się, dopóki ich nie edytujesz.</string>
+    <string name="pp_criado">Utworzono profil: %1$s</string>
+    <string name="pp_apagado">Usunięto profil: %1$s</string>
+    <string name="pp_nao_criou">Nie udało się utworzyć profilu</string>
 </resources>

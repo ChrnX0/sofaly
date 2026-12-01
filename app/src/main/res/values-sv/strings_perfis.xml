@@ -10,4 +10,21 @@
     <string name="perfil_crianca_sem_pin">Ange webbpanelens PIN-kod först: det är föräldrarnas PIN-kod som skyddar barnprofilen</string>
     <string name="perfil_pin_sair">Föräldrarnas PIN-kod för att lämna barnprofilen</string>
     <string name="perfil_pin_marcar">Föräldrarnas PIN-kod för att ändra barnprofilen</string>
+    <!-- Perfis locais (pessoas sem conta Google): criar, renomear e apagar na TV (01/12/2026) -->
+    <string name="pp_adicionar_pessoa">Lägg till en person</string>
+    <string name="pp_adicionar_google">Lägg till ett Google-konto</string>
+    <string name="pp_editar_linha">Redigera profil · %1$s</string>
+    <string name="pp_renomear">Byt namn</string>
+    <string name="pp_apagar">Radera</string>
+    <string name="pp_nome_titulo">Personens namn</string>
+    <string name="pp_cheio">Den här tv:n har redan högsta antalet profiler</string>
+    <string name="pp_visita">Gästläget är på: inga nya profiler nu</string>
+    <string name="pp_pin_mudar">Föräldrarnas PIN för att ändra profiler</string>
+    <string name="pp_pin_apagar">Föräldrarnas PIN för att radera profilen</string>
+    <string name="pp_apagar_titulo">Radera %1$s?</string>
+    <string name="pp_apagar_texto">Favoriter, Fortsätt titta och appordningen för den här personen försvinner från tv:n. Delade favoriter och Google-konton finns kvar.</string>
+    <string name="pp_apagar_automacoes">Automationer som beror på den här profilen: %1$d. De stannar tills du redigerar dem.</string>
+    <string name="pp_criado">Profil skapad: %1$s</string>
+    <string name="pp_apagado">Profil raderad: %1$s</string>
+    <string name="pp_nao_criou">Profilen kunde inte skapas</string>
 </resources>

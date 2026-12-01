@@ -10,4 +10,21 @@
     <string name="perfil_crianca_sem_pin">Nejprve nastavte PIN webového panelu: je to rodičovský PIN, který chrání dětský profil</string>
     <string name="perfil_pin_sair">Rodičovský PIN pro opuštění dětského profilu</string>
     <string name="perfil_pin_marcar">Rodičovský PIN pro změnu dětského profilu</string>
+    <!-- Perfis locais (pessoas sem conta Google): criar, renomear e apagar na TV (01/12/2026) -->
+    <string name="pp_adicionar_pessoa">Přidat osobu</string>
+    <string name="pp_adicionar_google">Přidat účet Google</string>
+    <string name="pp_editar_linha">Upravit profil · %1$s</string>
+    <string name="pp_renomear">Přejmenovat</string>
+    <string name="pp_apagar">Smazat</string>
+    <string name="pp_nome_titulo">Jméno osoby</string>
+    <string name="pp_cheio">Tato televize už má nejvyšší počet profilů</string>
+    <string name="pp_visita">Režim hosta je zapnutý: teď se profily nevytvářejí</string>
+    <string name="pp_pin_mudar">PIN rodičů pro změnu profilů</string>
+    <string name="pp_pin_apagar">PIN rodičů pro smazání profilu</string>
+    <string name="pp_apagar_titulo">Smazat %1$s?</string>
+    <string name="pp_apagar_texto">Oblíbené, Pokračovat ve sledování a pořadí aplikací této osoby z televize zmizí. Sdílené oblíbené a účty Google zůstanou.</string>
+    <string name="pp_apagar_automacoes">Automatizace závislé na tomto profilu: %1$d. Zastaví se, dokud je neupravíte.</string>
+    <string name="pp_criado">Profil vytvořen: %1$s</string>
+    <string name="pp_apagado">Profil smazán: %1$s</string>
+    <string name="pp_nao_criou">Profil se nepodařilo vytvořit</string>
 </resources>

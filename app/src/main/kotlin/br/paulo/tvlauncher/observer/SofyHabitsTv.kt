@@ -72,6 +72,15 @@ object SofyHabitsTv {
 
     /** "O que a Sofy sabe" (Brainstorm item 28): de quantas pessoas ela tem ficha, e Esquecer todas. */
     fun peopleCount(ctx: Context): Int = runCatching { load(ctx.applicationContext).size }.getOrDefault(0)
+
+    /** Esquece os hábitos do perfil [key] (apagar um perfil local, PR 6). */
+    @Synchronized fun forgetProfile(ctx: Context, key: String) {
+        if (key.isEmpty()) return
+        val all = load(ctx.applicationContext)
+        if (all.remove(SofyHabits.profileId(key)) == null) return
+        ObserverStore.learning(ctx.applicationContext).edit().putString("habits", SofyHabits.toJson(all).toString()).apply()
+    }
+
     @Synchronized fun forget(ctx: Context) {
         people = HashMap(); lastSave = 0L
         ObserverStore.learning(ctx.applicationContext).edit().remove("habits").apply()

@@ -10,4 +10,21 @@
     <string name="perfil_crianca_sem_pin">先にウェブパネルの PIN を設定してください: それが子どもプロフィールを守る保護者の PIN です</string>
     <string name="perfil_pin_sair">子どもプロフィールを終了するための保護者の PIN</string>
     <string name="perfil_pin_marcar">子どもプロフィールを変更するための保護者の PIN</string>
+    <!-- Perfis locais (pessoas sem conta Google): criar, renomear e apagar na TV (01/12/2026) -->
+    <string name="pp_adicionar_pessoa">メンバーを追加</string>
+    <string name="pp_adicionar_google">Google アカウントを追加</string>
+    <string name="pp_editar_linha">プロフィールを編集 · %1$s</string>
+    <string name="pp_renomear">名前を変更</string>
+    <string name="pp_apagar">削除</string>
+    <string name="pp_nome_titulo">メンバーの名前</string>
+    <string name="pp_cheio">このテレビのプロフィールはすでに上限です</string>
+    <string name="pp_visita">ゲストモード中のため、今はプロフィールを作成できません</string>
+    <string name="pp_pin_mudar">プロフィールを変更するための保護者の PIN</string>
+    <string name="pp_pin_apagar">プロフィールを削除するための保護者の PIN</string>
+    <string name="pp_apagar_titulo">%1$s を削除しますか？</string>
+    <string name="pp_apagar_texto">このメンバーのお気に入り、続きを見る、アプリの並び順がテレビから消えます。共有のお気に入りと Google アカウントは残ります。</string>
+    <string name="pp_apagar_automacoes">このプロフィールに依存する自動化: %1$d 件。編集するまで停止します。</string>
+    <string name="pp_criado">プロフィールを作成しました: %1$s</string>
+    <string name="pp_apagado">プロフィールを削除しました: %1$s</string>
+    <string name="pp_nao_criou">プロフィールを作成できませんでした</string>
 </resources>

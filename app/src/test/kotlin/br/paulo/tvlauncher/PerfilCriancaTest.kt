@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.family.PerfilCrianca
+import br.paulo.tvlauncher.family.PerfilDados
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -59,5 +60,37 @@ class PerfilCriancaTest {
         assertEquals(setOf("ana", "bia"), PerfilCrianca.alternar(criancas, "bia"))
         assertEquals(emptySet<String>(), PerfilCrianca.alternar(criancas, "ana"))
         assertEquals(criancas, PerfilCrianca.alternar(criancas, ""))
+    }
+
+    // ---------------------------------------------------------------- apagar um perfil local (PR 6)
+
+    private val vo = "p-vo-a1b2"
+
+    @Test fun apagarOPerfilDeCriancaAtivoDevolveOModoInfantilEAHoraDeDormir() {
+        val marcadas = setOf(vo)
+        val a = PerfilCrianca.aoApagar(vo, ativo = vo, outro = "paulo@gmail.com", criancas = marcadas)
+        assertEquals("paulo@gmail.com", a.trocarPara)
+        assertFalse(a.limparAtiva)
+        // a troca sem PIN para o outro (adulto) é que volta o estado de antes: restaurar
+        val t = PerfilCrianca.decidir(vo, PerfilDados.sanitizar("paulo@gmail.com"), marcadas, temPin = true)
+        assertTrue(t.restaurar); assertFalse(t.ligar)
+        val antes = PerfilCrianca.Estado(infantil = false, dormir = false)
+        val guardado = PerfilCrianca.guardar(null, antes)
+        assertEquals(antes, PerfilCrianca.aoSair(guardado, PerfilCrianca.LIGADO))
+    }
+
+    @Test fun apagarOUnicoPerfilSaiDoModoCriancaDireto() {
+        val a = PerfilCrianca.aoApagar(vo, ativo = vo, outro = null, criancas = setOf(vo))
+        assertNull(a.trocarPara); assertTrue(a.restaurar); assertTrue(a.limparAtiva)
+        // o único, mas não de criança: só esvazia o ativo
+        val b = PerfilCrianca.aoApagar(vo, ativo = vo, outro = null, criancas = emptySet())
+        assertNull(b.trocarPara); assertFalse(b.restaurar); assertTrue(b.limparAtiva)
+        // o "outro" igual ao apagado não conta
+        assertTrue(PerfilCrianca.aoApagar(vo, ativo = vo, outro = vo, criancas = emptySet()).limparAtiva)
+    }
+
+    @Test fun apagarQuemNaoEOAtivoNaoMexeNoAtivo() {
+        val a = PerfilCrianca.aoApagar(vo, ativo = "paulo@gmail.com", outro = "paulo@gmail.com", criancas = setOf(vo))
+        assertNull(a.trocarPara); assertFalse(a.restaurar); assertFalse(a.limparAtiva)
     }
 }

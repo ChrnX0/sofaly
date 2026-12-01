@@ -10,4 +10,21 @@
     <string name="perfil_crianca_sem_pin">Définissez d’abord le PIN du panneau web : c’est le PIN des parents qui protège le profil enfant</string>
     <string name="perfil_pin_sair">PIN des parents pour quitter le profil enfant</string>
     <string name="perfil_pin_marcar">PIN des parents pour changer le profil enfant</string>
+    <!-- Perfis locais (pessoas sem conta Google): criar, renomear e apagar na TV (01/12/2026) -->
+    <string name="pp_adicionar_pessoa">Ajouter une personne</string>
+    <string name="pp_adicionar_google">Ajouter un compte Google</string>
+    <string name="pp_editar_linha">Modifier le profil · %1$s</string>
+    <string name="pp_renomear">Renommer</string>
+    <string name="pp_apagar">Supprimer</string>
+    <string name="pp_nome_titulo">Nom de la personne</string>
+    <string name="pp_cheio">Ce téléviseur a déjà le maximum de profils</string>
+    <string name="pp_visita">Le mode invité est activé : pas de nouveau profil pour l\'instant</string>
+    <string name="pp_pin_mudar">PIN des parents pour modifier les profils</string>
+    <string name="pp_pin_apagar">PIN des parents pour supprimer le profil</string>
+    <string name="pp_apagar_titulo">Supprimer %1$s ?</string>
+    <string name="pp_apagar_texto">Les favoris, Reprendre et l\'ordre des applis de cette personne quittent le téléviseur. Les favoris partagés et les comptes Google restent.</string>
+    <string name="pp_apagar_automacoes">Automatisations qui dépendent de ce profil : %1$d. Elles s\'arrêtent jusqu\'à ce que vous les modifiiez.</string>
+    <string name="pp_criado">Profil créé : %1$s</string>
+    <string name="pp_apagado">Profil supprimé : %1$s</string>
+    <string name="pp_nao_criou">Impossible de créer le profil</string>
 </resources>

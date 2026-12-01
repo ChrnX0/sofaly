@@ -10,4 +10,21 @@
     <string name="perfil_crianca_sem_pin">Hãy đặt PIN bảng điều khiển web trước: đó là PIN của bố mẹ để bảo vệ hồ sơ trẻ em</string>
     <string name="perfil_pin_sair">PIN của bố mẹ để thoát hồ sơ trẻ em</string>
     <string name="perfil_pin_marcar">PIN của bố mẹ để đổi hồ sơ trẻ em</string>
+    <!-- Perfis locais (pessoas sem conta Google): criar, renomear e apagar na TV (01/12/2026) -->
+    <string name="pp_adicionar_pessoa">Thêm người</string>
+    <string name="pp_adicionar_google">Thêm tài khoản Google</string>
+    <string name="pp_editar_linha">Sửa hồ sơ · %1$s</string>
+    <string name="pp_renomear">Đổi tên</string>
+    <string name="pp_apagar">Xóa</string>
+    <string name="pp_nome_titulo">Tên người</string>
+    <string name="pp_cheio">TV này đã có số hồ sơ tối đa</string>
+    <string name="pp_visita">Chế độ khách đang bật: hiện không tạo hồ sơ mới</string>
+    <string name="pp_pin_mudar">Mã PIN của cha mẹ để thay đổi hồ sơ</string>
+    <string name="pp_pin_apagar">Mã PIN của cha mẹ để xóa hồ sơ</string>
+    <string name="pp_apagar_titulo">Xóa %1$s?</string>
+    <string name="pp_apagar_texto">Mục yêu thích, Xem tiếp và thứ tự ứng dụng của người này sẽ bị xóa khỏi TV. Mục yêu thích chung và tài khoản Google vẫn giữ nguyên.</string>
+    <string name="pp_apagar_automacoes">Tự động hóa phụ thuộc vào hồ sơ này: %1$d. Chúng dừng cho đến khi bạn sửa.</string>
+    <string name="pp_criado">Đã tạo hồ sơ: %1$s</string>
+    <string name="pp_apagado">Đã xóa hồ sơ: %1$s</string>
+    <string name="pp_nao_criou">Không thể tạo hồ sơ</string>
 </resources>

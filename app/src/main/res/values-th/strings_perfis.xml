@@ -10,4 +10,21 @@
     <string name="perfil_crianca_sem_pin">ตั้ง PIN ของแผงควบคุมเว็บก่อน: เป็น PIN ของผู้ปกครองที่ป้องกันโปรไฟล์เด็ก</string>
     <string name="perfil_pin_sair">PIN ของผู้ปกครองเพื่อออกจากโปรไฟล์เด็ก</string>
     <string name="perfil_pin_marcar">PIN ของผู้ปกครองเพื่อเปลี่ยนโปรไฟล์เด็ก</string>
+    <!-- Perfis locais (pessoas sem conta Google): criar, renomear e apagar na TV (01/12/2026) -->
+    <string name="pp_adicionar_pessoa">เพิ่มบุคคล</string>
+    <string name="pp_adicionar_google">เพิ่มบัญชี Google</string>
+    <string name="pp_editar_linha">แก้ไขโปรไฟล์ · %1$s</string>
+    <string name="pp_renomear">เปลี่ยนชื่อ</string>
+    <string name="pp_apagar">ลบ</string>
+    <string name="pp_nome_titulo">ชื่อบุคคล</string>
+    <string name="pp_cheio">ทีวีเครื่องนี้มีโปรไฟล์ครบจำนวนสูงสุดแล้ว</string>
+    <string name="pp_visita">เปิดโหมดผู้เยี่ยมชมอยู่: ตอนนี้จะไม่สร้างโปรไฟล์ใหม่</string>
+    <string name="pp_pin_mudar">PIN ของผู้ปกครองเพื่อเปลี่ยนโปรไฟล์</string>
+    <string name="pp_pin_apagar">PIN ของผู้ปกครองเพื่อลบโปรไฟล์</string>
+    <string name="pp_apagar_titulo">ลบ %1$s ไหม</string>
+    <string name="pp_apagar_texto">รายการโปรด ดูต่อ และลำดับแอปของบุคคลนี้จะถูกลบออกจากทีวี รายการโปรดที่ใช้ร่วมกันและบัญชี Google ยังอยู่</string>
+    <string name="pp_apagar_automacoes">ระบบอัตโนมัติที่ขึ้นกับโปรไฟล์นี้: %1$d รายการ จะหยุดทำงานจนกว่าคุณจะแก้ไข</string>
+    <string name="pp_criado">สร้างโปรไฟล์แล้ว: %1$s</string>
+    <string name="pp_apagado">ลบโปรไฟล์แล้ว: %1$s</string>
+    <string name="pp_nao_criou">สร้างโปรไฟล์ไม่ได้</string>
 </resources>

@@ -58,6 +58,16 @@ object AgendaPerfisTv {
         } catch (e: Exception) { Log.w(TAG, "alarme: $e") }
     }
 
+    /** Tira da agenda as trocas para o perfil [id] (apagar um perfil local, PR 6) e refaz o alarme. */
+    fun esquecerPerfil(ctx: Context, id: String) {
+        val chave = PerfilDados.sanitizar(id)
+        val l = lista(ctx)
+        val fica = l.filter { PerfilDados.sanitizar(it.conta) != chave }
+        if (fica.size == l.size) return
+        prefs(ctx).edit().putString(LISTA, AgendaPerfis.escrever(fica)).apply()
+        agendar(ctx)
+    }
+
     /** Aplica a troca que vale agora, se ainda não aplicada. true = trocou o perfil. */
     fun conferir(ctx: Context): Boolean {
         val l = lista(ctx)

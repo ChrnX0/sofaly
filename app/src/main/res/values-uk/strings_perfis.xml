@@ -10,4 +10,21 @@
     <string name="perfil_crianca_sem_pin">Спершу задайте PIN вебпанелі: це PIN батьків, що захищає дитячий профіль</string>
     <string name="perfil_pin_sair">PIN батьків, щоб вийти з дитячого профілю</string>
     <string name="perfil_pin_marcar">PIN батьків, щоб змінити дитячий профіль</string>
+    <!-- Perfis locais (pessoas sem conta Google): criar, renomear e apagar na TV (01/12/2026) -->
+    <string name="pp_adicionar_pessoa">Додати людину</string>
+    <string name="pp_adicionar_google">Додати обліковий запис Google</string>
+    <string name="pp_editar_linha">Змінити профіль · %1$s</string>
+    <string name="pp_renomear">Перейменувати</string>
+    <string name="pp_apagar">Видалити</string>
+    <string name="pp_nome_titulo">Ім\'я людини</string>
+    <string name="pp_cheio">На цьому телевізорі вже максимум профілів</string>
+    <string name="pp_visita">Увімкнено гостьовий режим: зараз профілі не створюються</string>
+    <string name="pp_pin_mudar">PIN батьків для зміни профілів</string>
+    <string name="pp_pin_apagar">PIN батьків для видалення профілю</string>
+    <string name="pp_apagar_titulo">Видалити %1$s?</string>
+    <string name="pp_apagar_texto">Обране, «Продовжити перегляд» і порядок застосунків цієї людини зникнуть з телевізора. Спільне обране й облікові записи Google залишаться.</string>
+    <string name="pp_apagar_automacoes">Автоматизацій, що залежать від цього профілю: %1$d. Вони зупиняться, доки ви їх не зміните.</string>
+    <string name="pp_criado">Профіль створено: %1$s</string>
+    <string name="pp_apagado">Профіль видалено: %1$s</string>
+    <string name="pp_nao_criou">Не вдалося створити профіль</string>
 </resources>

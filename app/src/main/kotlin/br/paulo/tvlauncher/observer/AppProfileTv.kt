@@ -51,6 +51,16 @@ object AppProfileTv {
     @Volatile private var view: Map<String, AppProfile.State>? = null
     private fun snapshot(ctx: Context): Map<String, AppProfile.State> = view ?: read(ctx.applicationContext)
 
+    /** Esquece a ficha do perfil [key] (apagar um perfil local, PR 6). Fora da tela: a trava pode esperar o [tick]. */
+    @Synchronized fun forgetProfile(ctx: Context, key: String) {
+        if (key.isEmpty()) return
+        val app = ctx.applicationContext
+        val all = load(app)
+        if (all.remove(key) == null) return
+        view = HashMap(all)
+        ObserverStore.learning(app).edit().putString("apps", AppProfile.toJson(all).toString()).apply()
+    }
+
     /** Na batida da rede (a cada 5 min); só trabalha de [GAP_MS] em [GAP_MS]. Fora da tela. */
     @Synchronized fun tick(ctx: Context) {
         val now = System.currentTimeMillis()

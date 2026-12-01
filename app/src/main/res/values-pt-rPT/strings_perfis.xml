@@ -10,4 +10,21 @@
     <string name="perfil_crianca_sem_pin">Defina antes o PIN do painel web: é o PIN dos pais que protege o perfil de criança</string>
     <string name="perfil_pin_sair">PIN dos pais para sair do perfil de criança</string>
     <string name="perfil_pin_marcar">PIN dos pais para mudar o perfil de criança</string>
+    <!-- Perfis locais (pessoas sem conta Google): criar, renomear e apagar na TV (01/12/2026) -->
+    <string name="pp_adicionar_pessoa">Adicionar pessoa</string>
+    <string name="pp_adicionar_google">Adicionar conta Google</string>
+    <string name="pp_editar_linha">Editar perfil · %1$s</string>
+    <string name="pp_renomear">Mudar o nome</string>
+    <string name="pp_apagar">Apagar</string>
+    <string name="pp_nome_titulo">Nome da pessoa</string>
+    <string name="pp_cheio">A TV já tem o máximo de perfis</string>
+    <string name="pp_visita">Com o modo visita ligado, não se criam perfis</string>
+    <string name="pp_pin_mudar">PIN dos pais para mexer nos perfis</string>
+    <string name="pp_pin_apagar">PIN dos pais para apagar o perfil</string>
+    <string name="pp_apagar_titulo">Apagar %1$s?</string>
+    <string name="pp_apagar_texto">Favoritos, Continuar a ver e ordem das apps desta pessoa saem da TV. Os favoritos partilhados e as contas Google ficam.</string>
+    <string name="pp_apagar_automacoes">Automatizações que dependem deste perfil: %1$d. Param até serem editadas.</string>
+    <string name="pp_criado">Perfil criado: %1$s</string>
+    <string name="pp_apagado">Perfil apagado: %1$s</string>
+    <string name="pp_nao_criou">Não foi possível criar o perfil</string>
 </resources>

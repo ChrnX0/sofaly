@@ -10,4 +10,21 @@
     <string name="perfil_crianca_sem_pin">Aseta ensin verkkopaneelin PIN: se on vanhempien PIN, joka suojaa lapsen profiilia</string>
     <string name="perfil_pin_sair">Vanhempien PIN lapsen profiilista poistumiseen</string>
     <string name="perfil_pin_marcar">Vanhempien PIN lapsen profiilin muuttamiseen</string>
+    <!-- Perfis locais (pessoas sem conta Google): criar, renomear e apagar na TV (01/12/2026) -->
+    <string name="pp_adicionar_pessoa">Lisää henkilö</string>
+    <string name="pp_adicionar_google">Lisää Google-tili</string>
+    <string name="pp_editar_linha">Muokkaa profiilia · %1$s</string>
+    <string name="pp_renomear">Nimeä uudelleen</string>
+    <string name="pp_apagar">Poista</string>
+    <string name="pp_nome_titulo">Henkilön nimi</string>
+    <string name="pp_cheio">Tässä televisiossa on jo enimmäismäärä profiileja</string>
+    <string name="pp_visita">Vierastila on päällä: uusia profiileja ei nyt luoda</string>
+    <string name="pp_pin_mudar">Vanhempien PIN profiilien muuttamiseen</string>
+    <string name="pp_pin_apagar">Vanhempien PIN profiilin poistamiseen</string>
+    <string name="pp_apagar_titulo">Poistetaanko %1$s?</string>
+    <string name="pp_apagar_texto">Tämän henkilön suosikit, Jatka katsomista ja sovellusjärjestys poistuvat televisiosta. Jaetut suosikit ja Google-tilit jäävät.</string>
+    <string name="pp_apagar_automacoes">Tästä profiilista riippuvat automaatiot: %1$d. Ne pysähtyvät, kunnes muokkaat niitä.</string>
+    <string name="pp_criado">Profiili luotu: %1$s</string>
+    <string name="pp_apagado">Profiili poistettu: %1$s</string>
+    <string name="pp_nao_criou">Profiilin luominen ei onnistunut</string>
 </resources>
