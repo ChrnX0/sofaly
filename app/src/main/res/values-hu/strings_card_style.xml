@@ -3,7 +3,7 @@
 <resources>
     <string name="ft_titulo">Finomhangolás</string>
     <string name="ft_abrir">Állítsa be, miközben látja a kezdőképernyőt</string>
-    <string name="ft_abrir_det">Betűtípus, óra, kiemelőszín, sarkok, ragyogás és méret, élőben</string>
+    <string name="ft_abrir_det">Betűtípus, óra, kiemelőszín és sarkok, élőben</string>
     <string name="cs_destaque">Kiemelőszín</string>
     <string name="cs_cantos">Sarkok</string>
     <string name="cs_brilho">Fókusz ragyogása</string>

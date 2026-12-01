@@ -3,7 +3,7 @@
 <resources>
     <string name="ft_titulo">Finjustering</string>
     <string name="ft_abrir">Juster mens du ser startskjermen</string>
-    <string name="ft_abrir_det">Skrift, klokke, uthevingsfarge, hjørner, glød og størrelse, direkte</string>
+    <string name="ft_abrir_det">Skrift, klokke, uthevingsfarge og hjørner, direkte</string>
     <string name="cs_destaque">Uthevingsfarge</string>
     <string name="cs_cantos">Hjørner</string>
     <string name="cs_brilho">Fokusglød</string>

@@ -3,7 +3,7 @@
 <resources>
     <string name="ft_titulo">Dostrajanie</string>
     <string name="ft_abrir">Dostosuj, widząc ekran główny</string>
-    <string name="ft_abrir_det">Czcionka, zegar, kolor akcentu, rogi, poświata i rozmiar, na żywo</string>
+    <string name="ft_abrir_det">Czcionka, zegar, kolor akcentu i rogi, na żywo</string>
     <string name="cs_destaque">Kolor akcentu</string>
     <string name="cs_cantos">Rogi</string>
     <string name="cs_brilho">Poświata fokusu</string>
