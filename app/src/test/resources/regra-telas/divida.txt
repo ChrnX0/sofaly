@@ -4,7 +4,7 @@
 # RegraTelasTest só deixa estes números DESCEREM. Consertou uma tela? Baixe ou apague a linha.
 AboutActivity.kt letra 2
 AboutActivity.kt titulo 1
-AddonsActivity.kt letra 2
+AddonsActivity.kt letra 1
 Agenda.kt cor 1
 AjudaActivity.kt letra 1
 AlarmeTocandoActivity.kt letra 3
@@ -93,7 +93,8 @@ LembretesTv.kt titulo 1
 MainActivity.kt cor 7
 MainActivity.kt letra 5
 MainActivity.kt titulo 1
-MidiaRedeActivity.kt letra 12
+MidiaRedeActivity.kt letra 11
+ListWithSheet.kt letra 1
 ModoSimples.kt cor 2
 ModoSimples.kt letra 1
 Moldura.kt letra 2

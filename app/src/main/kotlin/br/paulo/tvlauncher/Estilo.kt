@@ -23,7 +23,6 @@ import br.paulo.tvlauncher.home.IconeLinha
 import br.paulo.tvlauncher.home.SofalySymbol
 import br.paulo.tvlauncher.home.SonsCruz
 import br.paulo.tvlauncher.home.World
-import br.paulo.tvlauncher.panel.entrar
 import br.paulo.tvlauncher.player.JanelaIcones
 import br.paulo.tvlauncher.settings.Fontes
 
