@@ -217,10 +217,7 @@ object ComandosExtras {
         }
         "movimento" -> MovimentoAdaptativo.comando(ctx, i.getStringExtra("nivel"))
         // Jeito da HOME (26/11/2026): cross, bar, strip, rows (Fileiras, clone do Projectivy). Aperte HOME depois.
-        // Medição das Fileiras (28/11/2026): desliga peças do desenho para medir uma por vez (RowsDebug, só na memória).
-        "fileiras_pecas" -> br.paulo.tvlauncher.home.RowsDebug.comando(i.getStringExtra("desligar"))
         // Medição das telas de entrada (30/11/2026, #714): o mesmo para a CruzOuvir (Rádio, Podcasts, Jogos); reabra a tela.
-        "ouvir_pecas" -> br.paulo.tvlauncher.listen.ListenDebug.comando(ctx, i.getStringExtra("desligar"))
         "home" -> (i.getStringExtra("nome") ?: "").let { n ->
             val M = br.paulo.tvlauncher.home.BottomBar.Mode.entries
             M.firstOrNull { it.name.equals(n, true) }?.let { br.paulo.tvlauncher.home.BottomBar.setMode(ctx, it); "home=${it.name} (aperte HOME)" }
@@ -359,17 +356,7 @@ object ComandosExtras {
         }
         // `screen_review [--es telas previsao,agenda]`: confere agora as telas (revisão da IA + segunda opinião), só com a TV parada.
         "screen_review" -> br.paulo.tvlauncher.observer.SofyScreenCheckTv.agora(ctx,
-            i.getStringExtra("telas").orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() }, i.getBooleanExtra("capture", false))
-        // Banco de prova dos modelos (Paulo, 26/11/2026): `sofy_bench --es task repair|review|second|real --es models a,b
-        // [--ei reps N] [--es effort low]`; `sofy_bench_status`, `sofy_bench_stop`, `sofy_bench_dump [--ei from N]`,
-        // `sofy_bench_clear`. "real" usa as telas lidas por `screen_review --ez capture true`.
-        "sofy_bench" -> br.paulo.tvlauncher.observer.SofyBenchTv.start(ctx, i.getStringExtra("task").orEmpty(),
-            i.getStringExtra("models").orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() }, i.getIntExtra("reps", 1),
-            i.getStringExtra("effort").orEmpty())
-        "sofy_bench_status" -> br.paulo.tvlauncher.observer.SofyBenchTv.status()
-        "sofy_bench_stop" -> br.paulo.tvlauncher.observer.SofyBenchTv.stop()
-        "sofy_bench_dump" -> br.paulo.tvlauncher.observer.SofyBenchTv.dump(ctx, i.getIntExtra("from", 0))
-        "sofy_bench_clear" -> br.paulo.tvlauncher.observer.SofyBenchTv.clear(ctx)
+            i.getStringExtra("telas").orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() })
         "sofy_ai_test" -> { val c = ctx.applicationContext; val slot = if (i.getBooleanExtra("backup", false)) br.paulo.tvlauncher.observer.SofyAi.BACKUP else ""
             br.paulo.tvlauncher.Fundo.rodar("sofy-ia-teste") { android.util.Log.i("TvLauncher.SofyAi", "teste${if (slot.isEmpty()) "" else " (reserva)"}: " + br.paulo.tvlauncher.observer.SofyAi.test(c, slot)) }; "testando (veja o logcat TvLauncher.SofyAi)" }
         "community" -> {

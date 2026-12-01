@@ -69,6 +69,18 @@ object Planos {
 
     fun permite(plano: Plano, r: Recurso) = plano.ordinal >= (MINIMO[r] ?: Plano.BASICO).ordinal
 
+    /**
+     * AINDA NÃO APLICADO (Paulo, 01/12/2026: "ainda não aplicado mesmo, porque eu não decidi como vai ser"): recursos que
+     * estão na tabela [MINIMO] mas que nenhuma tela confere, então hoje ficam liberados em qualquer plano. A tabela é o
+     * rascunho dos planos; quando um deles passar a ser conferido no código, sai daqui (PlanosTest.naoAplicadoBateComOCodigo).
+     */
+    val NAO_APLICADO: Set<Recurso> = setOf(
+        Recurso.IPTV_VARIAS_LISTAS, Recurso.IPTV_TV_DE_VOLTA, Recurso.IPTV_GRAVACAO, Recurso.LISTAS_TRAKT_SIMKL,
+        Recurso.PAINEL_COMPLETO, Recurso.FORA_DE_CASA, Recurso.CLAUDE_MCP, Recurso.ROTINAS, Recurso.HOME_ASSISTANT,
+        Recurso.UNIDADE_DE_REDE, Recurso.TEMAS_TODOS, Recurso.BACKUP_NUVEM, Recurso.LEGENDA_AUTOMATICA,
+        Recurso.SUPORTE_COM_PRAZO, Recurso.VARIAS_CASAS, Recurso.SERVIDOR_SOFALY,
+    )
+
     /** Quantas listas IPTV cabem (Básico 1; Pro e Ultra sem limite). */
     fun listasIptv(plano: Plano) = if (plano == Plano.BASICO) 1 else Int.MAX_VALUE
     /** Quantas TVs da mesma casa a compra cobre. */
@@ -91,6 +103,9 @@ object Planos {
     /** Para o adb e o painel: o plano e o que cada recurso exige. */
     fun texto(plano: Plano): String = buildString {
         append("plano: $plano (venda ${if (VENDA_ATIVA) "ativa" else "desligada: tudo liberado"})\n")
-        Recurso.values().forEach { append("${it.name}: ${MINIMO[it]} ${if (permite(plano, it)) "ok" else "bloqueado"}\n") }
+        Recurso.values().forEach {
+            val estado = if (it in NAO_APLICADO) "ainda não aplicado" else if (permite(plano, it)) "ok" else "bloqueado"
+            append("${it.name}: ${MINIMO[it]} $estado\n")
+        }
     }.trimEnd()
 }
