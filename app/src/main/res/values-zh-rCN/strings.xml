@@ -662,7 +662,7 @@ AS\\Movies）。</string>
     <string name="fp_ok">完成：%1$s 的照片已显示在个人资料按钮上。</string>
     <string name="fp_sem_foto">已以 %1$s 身份登录，但无法保存照片。请重试，或从网页面板（屏保照片标签页）发送照片。</string>
     <string name="fp_falha">未成功：%1$s</string>
-    <string name="fp_sem_google">此电视尚未设置 Google 登录。\n\n在个人资料按钮上显示照片的两种方法：\n• 网页面板 > 屏保照片标签页 > 个人资料照片：从手机中任选一张图片。\n• 设置 Google 登录（网页面板 > Claude 标签页），再回到这里获取账号照片。</string>
+    <string name="fp_sem_google">此电视尚未设置 Google 登录。\n\n在个人资料按钮上显示照片的两种方法：\n• 网页面板 > 屏保照片标签页 > 电视个人资料：从手机中任选一张图片。\n• 设置 Google 登录（网页面板 > Claude 标签页），再回到这里获取账号照片。</string>
     <string name="vod_capitulo_n">第 %1$d 章</string>
     <string name="vod_capitulos_titulo">章节</string>
     <string name="vod_capitulos_opcao">章节（%1$d）</string>

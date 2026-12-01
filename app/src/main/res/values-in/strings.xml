@@ -662,7 +662,7 @@ AS\\Film).</string>
     <string name="fp_ok">Selesai: foto %1$s sekarang ada di tombol profil.</string>
     <string name="fp_sem_foto">Masuk sebagai %1$s, tetapi foto tidak bisa disimpan. Coba lagi, atau kirim foto dari panel web (tab Foto screensaver).</string>
     <string name="fp_falha">Tidak berhasil: %1$s</string>
-    <string name="fp_sem_google">Login Google belum diatur di TV ini.\n\nDua cara memasang foto di tombol profil:\n• Panel web > tab Foto screensaver > Foto profil: pilih gambar apa pun dari ponsel.\n• Atur login Google (panel web > tab Claude) lalu kembali ke sini untuk mengambil foto akun.</string>
+    <string name="fp_sem_google">Login Google belum diatur di TV ini.\n\nDua cara memasang foto di tombol profil:\n• Panel web > tab Foto screensaver > Profil TV: pilih gambar apa pun dari ponsel.\n• Atur login Google (panel web > tab Claude) lalu kembali ke sini untuk mengambil foto akun.</string>
     <string name="vod_capitulo_n">Bab %1$d</string>
     <string name="vod_capitulos_titulo">Bab</string>
     <string name="vod_capitulos_opcao">Bab (%1$d)</string>

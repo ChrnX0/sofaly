@@ -70,6 +70,26 @@ class PanelProfilesTest {
         assertTrue(PanelProfiles.pedidoCriarPerfil("Vó", livre, true, LocalProfiles.MAX_TOTAL - 2, 1) is PanelProfiles.PedidoPerfil.Ok)
     }
 
+    @Test fun perfilLocalNaoFicaSemNomePeloPainel() {
+        // Revisão do PR 7: o vazio apagava o nome guardado e o "Apagar" mostrava "Apagar o perfil “”?" (sem tradução).
+        assertEquals(PanelProfiles.PERFIL_NOME_INVALIDO, PanelProfiles.recusaNome("p-vo-x7k2", null))
+        assertEquals(PanelProfiles.PERFIL_NOME_INVALIDO, PanelProfiles.recusaNome("p-vo-x7k2", " "))
+        assertNull(PanelProfiles.recusaNome("p-vo-x7k2", "Vó"))
+        // Conta Google: o vazio segue valendo (volta ao usuário do e-mail).
+        assertNull(PanelProfiles.recusaNome("ana@gmail.com", null))
+        assertNull(PanelProfiles.recusaNome("ana@gmail.com", "Ana"))
+    }
+
+    @Test fun apagarMostraONomeDaTvNuncaVazio() {
+        // O /api/perfil manda "mostrar" (Perfil.nome, "Pessoa" num local sem nome) e o app.js usa no título do apagar.
+        fun fonte(vararg c: String) = c.map(::File).first { it.isFile }.readText()
+        val web = fonte("src/main/kotlin/br/paulo/tvlauncher/panel/PainelWeb.kt", "app/src/main/kotlin/br/paulo/tvlauncher/panel/PainelWeb.kt")
+        val js = fonte("src/main/assets/painel/app.js", "app/src/main/assets/painel/app.js")
+        assertTrue("o /api/perfil não manda \"mostrar\"", ".put(\"mostrar\", Perfil.nome(app, c))" in web)
+        assertTrue("o /api/perfil/nome não recusa o vazio num perfil local", "PanelProfiles.recusaNome(" in web)
+        assertTrue("o título do apagar não usa c.mostrar", "`Apagar o perfil “\${c.mostrar || " in js)
+    }
+
     @Test fun motivosDosPerfisTemTraducaoNoPainel() {
         val en = listOf("src/main/assets/painel/i18n-en.js", "app/src/main/assets/painel/i18n-en.js").map(::File).first { it.isFile }.readText()
         for (m in listOf(PanelProfiles.PERFIL_DESCONHECIDO, PanelProfiles.PERFIL_SO_LOCAL, PanelProfiles.PERFIL_VISITA,

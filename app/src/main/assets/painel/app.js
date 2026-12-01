@@ -1965,7 +1965,8 @@ async function carregarPerfis() {
       rosto = document.createElement('span');
       rosto.className = 'sem-foto';
       // Perfil local: a inicial do nome (o id "p-ana-x7k2" daria sempre "P"), como a bolinha da TV.
-      rosto.textContent = ((c.local && c.nome) || c.conta).charAt(0).toUpperCase();
+      // "mostrar" = o nome que a TV mostra ("Pessoa" num local sem nome guardado), nunca vazio.
+      rosto.textContent = ((c.local && (c.nome || c.mostrar)) || c.conta).charAt(0).toUpperCase();
     }
     const nome = document.createElement('span');
     nome.className = 'nome';
@@ -1982,7 +1983,8 @@ async function carregarPerfis() {
       try {
         const r2 = await chamar('POST', '/api/perfil/nome', { conta: c.conta, nome: apelido.value });
         mostrar($('statusPerfil'), `Na TV este perfil aparece como “${r2.nome}”.`);
-      } catch (e) { mostrar($('statusPerfil'), textoErro(e)); }
+        c.nome = apelido.value.trim(); c.mostrar = r2.nome;
+      } catch (e) { apelido.value = c.nome || ''; mostrar($('statusPerfil'), textoErro(e)); }
     });
     const escolher = document.createElement('input');
     escolher.type = 'file'; escolher.accept = 'image/jpeg,image/png,image/webp'; escolher.hidden = true;
@@ -2016,7 +2018,7 @@ async function carregarPerfis() {
       const apagar = document.createElement('button');
       apagar.type = 'button'; apagar.className = 'botao-perigo'; apagar.textContent = 'Apagar';
       apagar.addEventListener('click', async () => {
-        const ok = await confirmar(`Apagar o perfil “${c.nome || apelido.value}”?`,
+        const ok = await confirmar(`Apagar o perfil “${c.mostrar || c.nome || apelido.value.trim()}”?`,
           'Somem os favoritos, o histórico, a foto e o nome desta pessoa na TV. As contas Google não mudam.',
           'Apagar', () => chamar('POST', '/api/profile/delete', { conta: c.conta }));
         if (ok) { mostrar($('statusPerfil'), 'Perfil apagado.'); carregarPerfis(); }

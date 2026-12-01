@@ -740,7 +740,7 @@
     <string name="fp_ok">Klaar: de foto van %1$s staat nu op de profielknop.</string>
     <string name="fp_sem_foto">Ingelogd als %1$s, maar de foto kon niet worden opgeslagen. Probeer het opnieuw, of stuur een foto via het webpaneel (tabblad Foto\'s schermbeveiliging).</string>
     <string name="fp_falha">Het lukte niet: %1$s</string>
-    <string name="fp_sem_google">Inloggen met Google is nog niet ingesteld op deze tv.\n\nTwee manieren om een foto op de profielknop te zetten:\n• Webpaneel > tabblad Foto\'s schermbeveiliging > Profielfoto: kies een willekeurige foto van je telefoon.\n• Stel inloggen met Google in (webpaneel > tabblad Claude) en kom hier terug om de foto van het account op te halen.</string>
+    <string name="fp_sem_google">Inloggen met Google is nog niet ingesteld op deze tv.\n\nTwee manieren om een foto op de profielknop te zetten:\n• Webpaneel > tabblad Foto\'s schermbeveiliging > Profielen van de tv: kies een willekeurige foto van je telefoon.\n• Stel inloggen met Google in (webpaneel > tabblad Claude) en kom hier terug om de foto van het account op te halen.</string>
     <!-- Player sem NextLib (15/11/2026): ideias 2 a 8 -->
     <string name="vod_capitulo_n">Hoofdstuk %1$d</string>
     <string name="vod_capitulos_titulo">Hoofdstukken</string>

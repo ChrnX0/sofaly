@@ -50,6 +50,15 @@ object PanelProfiles {
     }
 
     /**
+     * Renomear pelo painel (POST /api/perfil/nome): o motivo da recusa, ou null = pode guardar. Um perfil local não fica
+     * sem nome (como o quadro de renomear da TV): o vazio apagaria o nome guardado e a pessoa sumiria do painel como
+     * "“”" (e na TV como "Pessoa"). Numa conta Google o vazio segue valendo: volta ao usuário do e-mail.
+     * [nomeLimpo] = o nome já passado pelo Perfil.limparNome (null = vazio).
+     */
+    fun recusaNome(conta: String, nomeLimpo: String?): String? =
+        if (LocalProfiles.isLocal(conta) && nomeLimpo.isNullOrBlank()) PERFIL_NOME_INVALIDO else null
+
+    /**
      * Criar um perfil local pelo painel (POST /api/profile/create), com as mesmas travas da TV ([LocalProfiles.createGate]):
      * modo visita não cria; perfil de criança ativo ou HOME trancada pedem o PIN (aqui: a sessão elevada). [nomeLimpo] =
      * o nome já passado pelo Perfil.limparNome (null = vazio ou inválido). [google]/[locais] = quantos já existem.

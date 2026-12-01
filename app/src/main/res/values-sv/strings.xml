@@ -740,7 +740,7 @@
     <string name="fp_ok">Klart: fotot för %1$s finns nu på profilknappen.</string>
     <string name="fp_sem_foto">Inloggad som %1$s, men fotot kunde inte sparas. Försök igen, eller skicka ett foto från webbpanelen (fliken Skärmsläckarfoton).</string>
     <string name="fp_falha">Det fungerade inte: %1$s</string>
-    <string name="fp_sem_google">Google-inloggning är inte konfigurerad på den här tv:n än.\n\nTvå sätt att sätta ett foto på profilknappen:\n• Webbpanelen > fliken Skärmsläckarfoton > Profilfoto: välj valfri bild från telefonen.\n• Konfigurera Google-inloggning (webbpanelen > fliken Claude) och kom tillbaka hit för att hämta kontots foto.</string>
+    <string name="fp_sem_google">Google-inloggning är inte konfigurerad på den här tv:n än.\n\nTvå sätt att sätta ett foto på profilknappen:\n• Webbpanelen > fliken Skärmsläckarfoton > Tv:ns profiler: välj valfri bild från telefonen.\n• Konfigurera Google-inloggning (webbpanelen > fliken Claude) och kom tillbaka hit för att hämta kontots foto.</string>
     <!-- Player sem NextLib (15/11/2026): ideias 2 a 8 -->
     <string name="vod_capitulo_n">Kapitel %1$d</string>
     <string name="vod_capitulos_titulo">Kapitel</string>

@@ -1201,7 +1201,10 @@ object PainelWeb {
                     .put("contas", org.json.JSONArray().apply {
                         for (c in perfis) put(JSONObject().put("conta", c).put("local", Perfil.ehLocal(c))
                             .put("foto", FotoPerfil.arquivo(app, c, perfis)?.lastModified() ?: 0L).put("manual", FotoPerfil.manual(app, c))
-                            .put("nome", Perfil.nomeGuardado(app, c) ?: ""))
+                            .put("nome", Perfil.nomeGuardado(app, c) ?: "")
+                            // O nome que a TV mostra (Perfil.nome: o guardado, "Pessoa" num local sem nome, o usuário do
+                            // e-mail numa conta): o painel usa no título do apagar e na inicial, nunca um "“”" vazio.
+                            .put("mostrar", Perfil.nome(app, c)))
                     }))
             }
             // Nome do perfil (17/11/2026): o que a TV mostra na bolinha e nos avisos, no lugar do usuário do e-mail.
@@ -1209,6 +1212,7 @@ object PainelWeb {
                 val o = corpoJson(req) ?: return erro(400, "corpo inválido")
                 val conta = PanelProfiles.perfilConhecido(o.optString("conta"), Perfil.perfis(app))
                     ?: return erro(404, "essa conta não está nesta TV")
+                PanelProfiles.recusaNome(conta, Perfil.limparNome(o.optString("nome")))?.let { return erro(400, it) }
                 Perfil.definirNome(app, conta, o.optString("nome"))
                 PainelArmazem.registrar(app, ip, "nome do perfil", "ok")   // sem o e-mail nem o nome no registro
                 return json(200, JSONObject().put("ok", true).put("nome", Perfil.nome(app, conta)))

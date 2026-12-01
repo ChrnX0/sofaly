@@ -87,6 +87,22 @@ class PainelCaminhosNaTvTest {
         }
     }
 
+    /**
+     * O contrário (revisão do PR 7): a TV manda ao cartão do painel pelo nome do cartão (fp_sem_google). O cartão
+     * "Foto do perfil" virou "Perfis da TV"; cada língua da TV tem de citar o título que o painel mostra nela.
+     */
+    @Test fun aTvCitaOCartaoDePerfisComONomeDoPainel() {
+        val cartao = "Perfis da TV"
+        assertTrue("o painel não tem mais o cartão \"$cartao\"", "<h2>$cartao</h2>" in File(painel, "index.html").readText())
+        assertTrue("values-pt/fp_sem_google não cita \"$cartao\"", cartao in textosTv("pt").getValue("fp_sem_google"))
+        for (l in LINGUAS) {
+            val linha = File(painel, "i18n-$l.js").readLines().single { it.startsWith("\"$cartao\":") }
+            val nome = linha.substringAfter("\":\"").substringBeforeLast("\"")
+            val texto = textosTv(l)["fp_sem_google"] ?: error("${pastaTv(l)} sem fp_sem_google")
+            assertTrue("${pastaTv(l)}/fp_sem_google não cita o cartão do painel ($nome): $texto", nome in texto)
+        }
+    }
+
     /** Caminhos que mudaram com as portas e não podem voltar em nenhum texto (painel, servidor, ferramentas da IA). */
     @Test fun nenhumCaminhoVelhoNasFontes() {
         val velhos = listOf("Configurações › Sistema › Confirmações", "Configurações › Sistema › Shell)", "Configurações do launcher >")
