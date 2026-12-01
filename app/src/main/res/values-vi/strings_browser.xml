@@ -12,4 +12,6 @@
     <string name="browser_favs">Yêu thích</string>
     <string name="browser_fav_save">Lưu trang này</string>
     <string name="browser_fav_remove">Xóa</string>
+    <string name="browser_reader">Chế độ đọc</string>
+    <string name="browser_reader_empty">Trang này không có văn bản để đọc</string>
 </resources>

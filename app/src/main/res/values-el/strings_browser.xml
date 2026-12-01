@@ -12,4 +12,6 @@
     <string name="browser_favs">Αγαπημένα</string>
     <string name="browser_fav_save">Αποθήκευση αυτής της σελίδας</string>
     <string name="browser_fav_remove">Αφαίρεση</string>
+    <string name="browser_reader">Λειτουργία ανάγνωσης</string>
+    <string name="browser_reader_empty">Δεν υπάρχει κείμενο για ανάγνωση σε αυτή τη σελίδα</string>
 </resources>
