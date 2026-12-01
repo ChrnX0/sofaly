@@ -45,8 +45,9 @@ async function chamar(metodo, caminho, corpo, corpoCru) {
   }
   const dados = await resp.json().catch(() => ({}));
   fim();
-  // 401 em /api/entrar e /api/confirmar é "PIN errado" (a sessão continua); nas outras rotas é sessão expirada.
-  if (resp.status === 401 && caminho !== '/api/entrar' && caminho !== '/api/confirmar') {
+  // 401 em /api/entrar e /api/confirmar é "PIN errado" (a sessão continua), e em /api/convite/entrar é convite
+  // inválido ou vencido (ainda não havia sessão); nas outras rotas é sessão expirada.
+  if (resp.status === 401 && caminho !== '/api/entrar' && caminho !== '/api/confirmar' && caminho !== '/api/convite/entrar') {
     mostrarEntrar('Sessão expirada: entre de novo.');
     throw new Error('Sessão expirada: entre de novo.');
   }

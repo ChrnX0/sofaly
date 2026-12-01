@@ -36,6 +36,8 @@ test('id: só pd:<identificador válido>, fora os bloqueados', () => {
   assert.equal(archiveId('pd%3Ahis_girl_friday'), 'his_girl_friday');
   assert.equal(archiveId('tt0111161'), null);
   assert.equal(archiveId('pd:../x'), null);
+  assert.equal(archiveId('pd:..'), null);   // virava https://archive.org/metadata/.. (a página inicial)
+  assert.equal(archiveId('pd:.hidden'), null);
   assert.equal(archiveId('pd:sex_madness'), null);
 });
 
