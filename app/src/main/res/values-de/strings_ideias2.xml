@@ -62,5 +62,5 @@
     <string name="cr_servico">Android-System (Dienst %1$d)</string>
     <string name="cr_nada">Noch nichts gemessen.</string>
     <string name="cr_sem_acesso">Kein Zugriff auf die App-Nutzung. Die Selbstreparatur der Shell erteilt ihn.</string>
-    <string name="noite_teto_casa">Nachtlimit für die Lautstärke, für alle (23–6 Uhr)</string>
+    <string name="noite_teto_casa">Nachtlimit für die Lautstärke, für alle</string>
 </resources>

@@ -11,7 +11,7 @@
     <string name="sofy_sug_rotina_titulo">设为日常安排？</string>
     <string name="sofy_sug_rotina">%1$s 在 %3$d 天里都在 %2$s 左右打开。在这些日子的 %2$s 自动打开？</string>
     <string name="sofy_sug_teto_titulo">夜间音量上限？</string>
-    <string name="sofy_sug_teto">深夜音量比白天高很多。晚上 11 点到早上 6 点最高 %1$d%%？</string>
+    <string name="sofy_sug_teto">深夜音量比白天高很多。(%2$s)最高 %1$d%%？</string>
     <string name="sofy_sug_perfil_titulo">切换个人资料？</string>
     <string name="sofy_sug_perfil">现在打开的应用是 %1$s 常看的。切换到 %1$s 的个人资料？</string>
     <string name="sofy_sug_trocar">切换</string>

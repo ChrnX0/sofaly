@@ -11,7 +11,7 @@
     <string name="sofy_sug_rotina_titulo">Farne una routine?</string>
     <string name="sofy_sug_rotina">%1$s è stata aperta verso le %2$s per %3$d giorni. Aprirla da sola alle %2$s in quei giorni?</string>
     <string name="sofy_sug_teto_titulo">Limite di volume di notte?</string>
-    <string name="sofy_sug_teto">A tarda notte il volume sale molto più che di giorno. Non superare il %1$d%% dalle 23 alle 6?</string>
+    <string name="sofy_sug_teto">A tarda notte il volume sale molto più che di giorno. Non superare il %1$d%% (%2$s)?</string>
     <string name="sofy_sug_perfil_titulo">Cambiare profilo?</string>
     <string name="sofy_sug_perfil">Le app aperte ora sono quelle che guarda di solito %1$s. Passare al profilo di %1$s?</string>
     <string name="sofy_sug_trocar">Cambia</string>

@@ -11,7 +11,7 @@
     <string name="sofy_sug_rotina_titulo">Zrobić z tego rutynę?</string>
     <string name="sofy_sug_rotina">%1$s otwierano około %2$s przez %3$d dni. Otwierać samodzielnie o %2$s w te dni?</string>
     <string name="sofy_sug_teto_titulo">Limit głośności w nocy?</string>
-    <string name="sofy_sug_teto">Późną nocą głośność jest dużo wyższa niż w dzień. Nie więcej niż %1$d%% od 23 do 6?</string>
+    <string name="sofy_sug_teto">Późną nocą głośność jest dużo wyższa niż w dzień. Nie więcej niż %1$d%% (%2$s)?</string>
     <string name="sofy_sug_perfil_titulo">Zmienić profil?</string>
     <string name="sofy_sug_perfil">Otwarte teraz aplikacje zwykle ogląda %1$s. Przełączyć na profil %1$s?</string>
     <string name="sofy_sug_trocar">Zmień</string>

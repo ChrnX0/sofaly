@@ -75,7 +75,7 @@ class BluetoothAudioTv(ctx: Context, private val aoMudar: () -> Unit) {
         return runCatching {
             adapter!!.bondedDevices.orEmpty().filter { d ->
                 val c = d.bluetoothClass
-                BluetoothAudioRules.eAudio(c?.majorDeviceClass, temSaidaDeAudio(d))
+                BluetoothAudioRules.eAudio(c?.majorDeviceClass, temSaidaDeAudio(d), c?.deviceClass)
             }.map { d ->
                 Item(d.address, nome(d), BluetoothAudioRules.kind(d.bluetoothClass?.deviceClass),
                     BluetoothAudioRules.deEstado(p.getConnectionState(d)))
@@ -93,7 +93,7 @@ class BluetoothAudioTv(ctx: Context, private val aoMudar: () -> Unit) {
         val d = runCatching { adapter!!.bondedDevices.firstOrNull { it.address == endereco } }.getOrNull() ?: return false
         // Só aparelho de áudio: o connect do A2DP já recusa o resto, mas a lista é a única porta (o controle nunca passa).
         val c = d.bluetoothClass
-        if (!BluetoothAudioRules.eAudio(c?.majorDeviceClass, temSaidaDeAudio(d))) return false
+        if (!BluetoothAudioRules.eAudio(c?.majorDeviceClass, temSaidaDeAudio(d), c?.deviceClass)) return false
         return try {
             BluetoothA2dp::class.java.getMethod(if (conectar) "connect" else "disconnect", BluetoothDevice::class.java)
                 .invoke(p, d) as? Boolean == true

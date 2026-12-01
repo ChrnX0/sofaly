@@ -11,7 +11,7 @@
     <string name="sofy_sug_rotina_titulo">Legyen belőle rutin?</string>
     <string name="sofy_sug_rotina">A(z) %1$s alkalmazást %3$d napon %2$s körül nyitották meg. Nyíljon meg magától %2$s-kor ezeken a napokon?</string>
     <string name="sofy_sug_teto_titulo">Éjszakai hangerőkorlát?</string>
-    <string name="sofy_sug_teto">Késő éjjel a hangerő sokkal magasabb, mint nappal. Legfeljebb %1$d%% 23 és 6 óra között?</string>
+    <string name="sofy_sug_teto">Késő éjjel a hangerő sokkal magasabb, mint nappal. Legfeljebb %1$d%% (%2$s)?</string>
     <string name="sofy_sug_perfil_titulo">Profilváltás?</string>
     <string name="sofy_sug_perfil">A most megnyitott alkalmazásokat általában %1$s nézi. Váltás %1$s profiljára?</string>
     <string name="sofy_sug_trocar">Váltás</string>

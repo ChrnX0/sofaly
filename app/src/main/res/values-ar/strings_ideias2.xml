@@ -62,5 +62,5 @@
     <string name="cr_servico">نظام Android (الخدمة %1$d)</string>
     <string name="cr_nada">لم يُقَس شيء بعد.</string>
     <string name="cr_sem_acesso">لا وصول إلى استخدام التطبيقات. الإصلاح الذاتي للصدفة يمنحه.</string>
-    <string name="noite_teto_casa">حد الصوت ليلًا للجميع (23 إلى 6)</string>
+    <string name="noite_teto_casa">حد الصوت ليلًا للجميع</string>
 </resources>

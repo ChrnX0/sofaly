@@ -62,5 +62,5 @@
     <string name="cr_servico">Android-systemet (tjeneste %1$d)</string>
     <string name="cr_nada">Ingenting målt ennå.</string>
     <string name="cr_sem_acesso">Ingen tilgang til appbruk. Skallets selvreparasjon gir den.</string>
-    <string name="noite_teto_casa">Volumgrense om natten for alle (23–6)</string>
+    <string name="noite_teto_casa">Volumgrense om natten for alle</string>
 </resources>
