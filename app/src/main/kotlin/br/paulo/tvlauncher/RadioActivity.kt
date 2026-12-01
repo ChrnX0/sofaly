@@ -26,6 +26,9 @@ import br.paulo.tvlauncher.listen.IconeOuvir
 import br.paulo.tvlauncher.listen.MenuSom
 import br.paulo.tvlauncher.listen.PodcastPlayerLogic
 import br.paulo.tvlauncher.listen.Radios
+import br.paulo.tvlauncher.listen.SleepNoise
+import br.paulo.tvlauncher.alarm.NightVolume
+import br.paulo.tvlauncher.alarm.NoiteCasa
 import br.paulo.tvlauncher.settings.Fontes
 import br.paulo.tvlauncher.weather.Localizacao
 import java.util.Locale
@@ -43,6 +46,10 @@ import java.util.Locale
  * escurece (o som segue); qualquer tecla acende. Catálogo e espelhos: [Radios].
  *
  * Quem toca é o [OuvirServico] (17/11/2026): sair da tela NÃO para o som, a não ser que o dono escolha o jeito antigo.
+ *
+ * Sons para dormir (01/12/2026, [SleepNoise]): prateleira com ruído branco, rosa e marrom feitos na própria TV; OK abre o
+ * timer (até a noite da casa acabar, 15/30/60/90 min, sem timer). À noite ela é a primeira prateleira. Tocando, a
+ * prateleira Tocando troca para Pausar, Som (timer), Descansar a tela e Parar.
  */
 class RadioActivity : Activity() {
     /** No :player, ajustes pelo dono do processo principal (CrossProcessPrefs.kt). */
@@ -53,6 +60,9 @@ class RadioActivity : Activity() {
         const val EXTRA_BUSCA = "busca"
         private const val PREFS = "ouvir"   // no backup completo (BackupCompleto.PREFS_EXTRAS)
         private const val CHAVE_CONTINUAR = "continuar_fora"
+        /** A última cor e o último timer do ruído para dormir (a lista do timer abre neles). */
+        private const val CHAVE_RUIDO_COR = "ruido_cor"
+        private const val CHAVE_RUIDO_MIN = "ruido_min"
         /** Sair da tela deixa o som tocando? Padrão sim. Prefs lidas só no ":player". */
         fun continuarFora(ctx: android.content.Context) =
             ctx.getSharedPreferences(PREFS, MODE_PRIVATE).getBoolean(CHAVE_CONTINUAR, true)
@@ -68,6 +78,12 @@ class RadioActivity : Activity() {
     private lateinit var veuNome: TextView
     private lateinit var veuMusica: TextView
     private val tocando: Radios.Radio? get() = OuvirServico.instancia?.radio
+    /** O ruído para dormir tocando (ou pausado), ou null. */
+    private val ruido: SleepNoise.Cor? get() = OuvirServico.instancia?.ruido
+    /** Algum som nosso nesta tela (rádio ou ruído). */
+    private val algoTocando: Boolean get() = tocando != null || ruido != null
+    /** Saindo pelo "Descansar a tela" (o onStop não para o ruído no jeito antigo). */
+    private var descansando = false
     /** O que a tela mostrou por último (id, música, pausado): só refaz quando muda. */
     private var visto: List<Any?>? = null
     private val mudou: () -> Unit = { aoMudarSom() }
@@ -140,6 +156,7 @@ class RadioActivity : Activity() {
 
     override fun onStart() {
         super.onStart()
+        descansando = false
         OuvirServico.ouvir(mudou)
         aoMudarSom()   // pode ter mudado com a tela atrás (pausado pela HOME, parado pelo protetor)
     }
@@ -153,7 +170,10 @@ class RadioActivity : Activity() {
         window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         resultado = null   // a busca não volta na próxima vez (a tela abre limpa)
         // O jeito antigo, para quem escolheu: sair da tela para o som. Tela que só apagou também conta (o serviço já para).
-        if (!continuarFora(this)) OuvirServico.instancia?.parar()
+        // "Descansar a tela" do ruído para dormir sai desta tela de propósito: o som segue mesmo no jeito antigo.
+        val descansou = descansando && ruido != null
+        descansando = false
+        if (!continuarFora(this) && !descansou) OuvirServico.instancia?.parar()
     }
 
     override fun onDestroy() { ui.removeCallbacksAndMessages(null); OuvirServico.esquecer(mudou); super.onDestroy() }
@@ -165,12 +185,18 @@ class RadioActivity : Activity() {
         val r = s?.radio
         veuNome.text = r?.nome.orEmpty(); veuMusica.text = s?.musica.orEmpty()
         r?.let { veuCapa.cor = corDe(it.id); veuCapa.monograma = CapaOuvir.iniciais(it.nome); veuCapa.carregar(it.logo) }
+        val rc = s?.ruido
+        if (rc != null && s != null) {
+            veuNome.text = nomeRuido(rc); veuMusica.text = faltaRuido(s)
+            veuCapa.cor = corRuido(rc); veuCapa.monograma = ""; veuCapa.carregar("")
+        }
         // Tela acesa só com o som saindo E esta tela na frente; fora dela, o protetor de tela entra normalmente.
         if (s?.tocando == true) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        if (r == null) { ui.removeCallbacks(escurecer); veuLigado(false) }
+        if (r == null && rc == null) { ui.removeCallbacks(escurecer); veuLigado(false) }
         // + voltar 30 s: o botão aparece quando a gravação começa, e o "−0:30" muda ao voltar/ir ao vivo.
-        val agora = listOf(r?.id, s?.musica.orEmpty(), s?.pausado == true, s?.podeVoltar == true, (s?.atrasoS ?: 0) / AtrasoRadio.PASSO_S)
+        val agora = listOf(r?.id, s?.musica.orEmpty(), s?.pausado == true, s?.podeVoltar == true, (s?.atrasoS ?: 0) / AtrasoRadio.PASSO_S,
+            rc, s?.dormirAte?.let { SleepNoise.minutosRestantes(it, android.os.SystemClock.elapsedRealtime()) })
         if (agora != visto) {
             // Começou a tocar (OK numa rádio): o foco fica onde está; o cartão de cima à direita já mostra o que toca.
             visto = agora
@@ -192,9 +218,9 @@ class RadioActivity : Activity() {
             when (e.keyCode) {
                 // ⏯ do controle: pausa/continua daqui também (a sessão de mídia já faz isso fora da tela)
                 // ▶ e ⏸ separados (controle da LG pelo HDMI) fazem o que dizem; só ⏯ alterna (debug 20/11/2026).
-                KeyEvent.KEYCODE_MEDIA_PLAY -> if (tocando != null) { if (e.repeatCount == 0) OuvirServico.instancia?.continuar(); return true }
-                KeyEvent.KEYCODE_MEDIA_PAUSE -> if (tocando != null) { if (e.repeatCount == 0) OuvirServico.instancia?.pausar(); return true }
-                KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE -> if (tocando != null) { if (e.repeatCount == 0) OuvirServico.instancia?.alternar(); return true }
+                KeyEvent.KEYCODE_MEDIA_PLAY -> if (algoTocando) { if (e.repeatCount == 0) OuvirServico.instancia?.continuar(); return true }
+                KeyEvent.KEYCODE_MEDIA_PAUSE -> if (algoTocando) { if (e.repeatCount == 0) OuvirServico.instancia?.pausar(); return true }
+                KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE -> if (algoTocando) { if (e.repeatCount == 0) OuvirServico.instancia?.alternar(); return true }
                 // ⏪ volta 30 s no ao vivo; ⏩ volta ao ao vivo ([AtrasoRadio]).
                 KeyEvent.KEYCODE_MEDIA_REWIND -> if (tocando != null) { if (e.repeatCount == 0) OuvirServico.instancia?.voltarRadio(); return true }
                 KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> if (tocando != null) { if (e.repeatCount == 0) OuvirServico.instancia?.aoVivo(); return true }
@@ -205,7 +231,7 @@ class RadioActivity : Activity() {
 
     private fun mexeu() {
         ui.removeCallbacks(escurecer)
-        if (tocando != null) ui.postDelayed(escurecer, ESCURECER_MS)
+        if (algoTocando) ui.postDelayed(escurecer, ESCURECER_MS)
     }
 
     // ---------------------------------------------------------------- dados
@@ -312,6 +338,8 @@ class RadioActivity : Activity() {
                     }),
             ))
         }
+        val rc = s?.ruido
+        if (rc != null && s != null) l += prateleiraTocandoRuido(s, rc)
         // Já tocou (21/11/2026): as músicas que esta rádio anunciou desde que começou a tocar, a mais nova primeiro.
         if (r != null && s != null) {
             val jt = s.tocadas(r.id)
@@ -332,12 +360,17 @@ class RadioActivity : Activity() {
                 if (lista.isEmpty()) listOf(aviso("res:carregando", getString(R.string.ra_carregando), "", IconeOuvir.Tipo.BUSCAR))
                 else lista.map { itemRadio("res:", it) })
         }
+        // Sons para dormir: à noite, logo depois do que toca (a primeira coisa vista); de dia, depois das Recentes.
+        val noite = naNoite()
+        val dormir = prateleiraDormir(noite)
+        if (noite) l.add(l.indexOfFirst { it.id == "tocando" } + 1, dormir)
         l += CruzOuvir.Prateleira("fav", getString(R.string.ra_favoritas), IconeOuvir.Tipo.FAVORITAS,
             if (favoritas.isEmpty()) listOf(aviso("fav:vazio", getString(R.string.ouv_sem_favoritas), "", IconeOuvir.Tipo.FAVORITAS))
             else favoritas.mapIndexed { i, x -> itemRadio("fav:", x, numero = if (i < 9) i + 1 else null) })
         l += CruzOuvir.Prateleira("rec", getString(R.string.ouv_recentes), IconeOuvir.Tipo.RECENTES,
             if (recentes.isEmpty()) listOf(aviso("rec:vazio", getString(R.string.ouv_sem_recentes), getString(R.string.ouv_sem_recentes_det), IconeOuvir.Tipo.RECENTES))
             else recentes.map { itemRadio("rec:", it) })
+        if (!noite) l += dormir
         if (carregando) {
             l += CruzOuvir.Prateleira("perto", getString(R.string.ra_perto), IconeOuvir.Tipo.PERTO,
                 listOf(aviso("perto:carregando", getString(R.string.ra_carregando), "", IconeOuvir.Tipo.PERTO)))
@@ -370,7 +403,8 @@ class RadioActivity : Activity() {
         // Abrindo: o que toca (se toca), senão as favoritas (se há), senão as mais ouvidas do país.
         val inicio = when {
             !focarInicio -> null
-            r != null -> "tocando" to null
+            r != null || rc != null -> "tocando" to null
+            noite -> "dormir" to null
             favoritas.isNotEmpty() -> "fav" to null
             recentes.isNotEmpty() -> "rec" to null
             else -> "pais" to null
@@ -381,6 +415,10 @@ class RadioActivity : Activity() {
 
     private fun cartao(): CruzOuvir.Tocando? {
         val s = OuvirServico.instancia ?: return null
+        s.ruido?.let { c ->
+            return CruzOuvir.Tocando(nomeRuido(c), CruzLogica.linhas(faltaRuido(s), getString(R.string.sn_shelf)), "", corRuido(c), "",
+                cobrir = false, progresso = null, tempo = null, pausado = s.pausado, chave = "sn:" + c.name)
+        }
         val r = s.radio ?: return null
         return CruzOuvir.Tocando(r.nome, CruzLogica.linhas(s.musica, detalhe(r)), r.logo, corDe(r.id), CapaOuvir.iniciais(r.nome),
             cobrir = false, progresso = null, tempo = null, pausado = s.pausado,
@@ -410,6 +448,105 @@ class RadioActivity : Activity() {
             CruzLogica.linhas(estado, if (tocandoEsta) s?.musica else null, r.tags.ifEmpty { null }, detalhe(r)),
             capa = r.logo, cor = corDe(r.id), monograma = CapaOuvir.iniciais(r.nome),
             abrir = { tocar(r) }, opcoes = { favoritar(r) })
+    }
+
+    // ---------------------------------------------------------------- sons para dormir (01/12/2026, SleepNoise)
+
+    private fun minutoAgora(): Int = java.util.Calendar.getInstance().let { it.get(java.util.Calendar.HOUR_OF_DAY) * 60 + it.get(java.util.Calendar.MINUTE) }
+
+    /** Agora é a noite da casa ([NoiteCasa], a mesma do Não perturbe e do teto de volume)? */
+    private fun naNoite(): Boolean = NightVolume.naNoite(minutoAgora(), NoiteCasa.inicio(this), NoiteCasa.fim(this))
+
+    private fun nomeRuido(c: SleepNoise.Cor) = getString(when (c) {
+        SleepNoise.Cor.BRANCO -> R.string.sn_white
+        SleepNoise.Cor.ROSA -> R.string.sn_pink
+        SleepNoise.Cor.MARROM -> R.string.sn_brown
+    })
+
+    private fun detRuido(c: SleepNoise.Cor) = getString(when (c) {
+        SleepNoise.Cor.BRANCO -> R.string.sn_white_det
+        SleepNoise.Cor.ROSA -> R.string.sn_pink_det
+        SleepNoise.Cor.MARROM -> R.string.sn_brown_det
+    })
+
+    /** O quadro de cada cor: grafite claro, âmbar quente (nunca rosa) e sépia; o ícone da lua por cima. */
+    private fun corRuido(c: SleepNoise.Cor): Int = when (c) {
+        SleepNoise.Cor.BRANCO -> 0xFF8E8A84.toInt()
+        SleepNoise.Cor.ROSA -> 0xFFB7793A.toInt()
+        SleepNoise.Cor.MARROM -> 0xFF6E4E35.toInt()
+    }
+
+    /** "Fades out in 25 min", ou "No timer". */
+    private fun faltaRuido(s: OuvirServico): String {
+        val m = SleepNoise.minutosRestantes(s.dormirAte, android.os.SystemClock.elapsedRealtime())
+        return if (m > 0) getString(R.string.sn_ends_in, m) else getString(R.string.sn_no_timer)
+    }
+
+    private fun prateleiraDormir(noite: Boolean): CruzOuvir.Prateleira {
+        val atual = ruido
+        return CruzOuvir.Prateleira("dormir", getString(R.string.sn_shelf), IconeOuvir.Tipo.DORMIR, SleepNoise.Cor.entries.map { c ->
+            val esta = atual == c
+            val estado = when {
+                esta && OuvirServico.instancia?.pausado == true -> getString(R.string.ouv_pausado)
+                esta -> "● " + getString(R.string.ouv_tocando_agora)
+                else -> null
+            }
+            CruzOuvir.Item("sn:" + c.name, nomeRuido(c), CruzLogica.linhas(estado, detRuido(c)), IconeOuvir.Tipo.DORMIR, cor = corRuido(c),
+                abrir = { escolherTimer(c, noite) })
+        })
+    }
+
+    /** O que toca é ruído: Pausar/Continuar, Som (o timer, [MenuSom]), Descansar a tela e Parar. */
+    private fun prateleiraTocandoRuido(s: OuvirServico, c: SleepNoise.Cor) =
+        CruzOuvir.Prateleira("tocando", getString(R.string.ouv_prat_tocando), IconeOuvir.Tipo.TOCANDO, listOf(
+            CruzOuvir.Item("pausar", getString(if (s.pausado) R.string.ouv_continuar else R.string.ouv_pausar),
+                CruzLogica.linhas(nomeRuido(c), faltaRuido(s)), if (s.pausado) IconeOuvir.Tipo.CONTINUAR else IconeOuvir.Tipo.PAUSAR,
+                abrir = { OuvirServico.instancia?.alternar() }),
+            CruzOuvir.Item("som", getString(R.string.som_titulo), faltaRuido(s), IconeOuvir.Tipo.DORMIR,
+                abrir = { MenuSom.abrir(this) { montar() } }),
+            CruzOuvir.Item("descansar", getString(R.string.sn_rest), getString(R.string.sn_rest_det), IconeOuvir.Tipo.SAIR,
+                abrir = { descansarTela() }),
+            CruzOuvir.Item("parar", getString(R.string.ra_parar), getString(R.string.sn_stop_det), IconeOuvir.Tipo.PARAR,
+                abrir = { OuvirServico.instancia?.parar() }),
+        ))
+
+    /**
+     * O timer do ruído [c]: "até a noite acabar (07:00)" no topo (só dentro da noite), 15/30/60/90 min e sem timer. A
+     * última escolha fica marcada (prefs "ouvir", no backup). Escolher toca.
+     */
+    private fun escolherTimer(c: SleepNoise.Cor, noite: Boolean) {
+        val ops = SleepNoise.opcoes(noite)
+        val fim = NoiteCasa.fim(this)
+        val itens = ops.map { o ->
+            when (o) {
+                SleepNoise.ATE_FIM_DA_NOITE -> getString(R.string.sn_until_night_end, "%02d:%02d".format(fim / 60, fim % 60))
+                SleepNoise.SEM_TIMER -> getString(R.string.sn_no_timer)
+                else -> getString(R.string.pl_dormir_min, o)
+            } as CharSequence
+        }
+        val prefs = getSharedPreferences(PREFS, MODE_PRIVATE)
+        val ultimo = prefs.getInt(CHAVE_RUIDO_MIN, if (noite) SleepNoise.ATE_FIM_DA_NOITE else 30)
+        val foco = ops.indexOf(ultimo).takeIf { it >= 0 } ?: ops.indexOf(30)
+        Estilo.lista(this, nomeRuido(c), itens, listOf(foco), focoInicial = foco, separarUltimo = true, rodape = getString(R.string.sn_footer)) { i ->
+            val escolha = ops[i]
+            val ms = SleepNoise.duracaoMs(escolha, minutoAgora(), NoiteCasa.inicio(this), fim)
+                ?: return@lista   // a noite acabou com a lista aberta: não vira "daqui a 20 horas"
+            prefs.edit().putString(CHAVE_RUIDO_COR, c.name).putInt(CHAVE_RUIDO_MIN, escolha).apply()
+            OuvirServico.tocarRuido(this, c, ms)
+            mexeu()
+        }
+    }
+
+    /**
+     * Descansar a tela: o :player não tem adb próprio, então pede à HOME (MainActivity, extra "descansar"), que abre o
+     * protetor de tela pelo shell (ou o modo ambiente). O protetor mostra o que o Ouvir toca; a tela escurece, não apaga.
+     */
+    private fun descansarTela() {
+        descansando = true
+        runCatching {
+            startActivity(android.content.Intent(this, MainActivity::class.java)
+                .putExtra(br.paulo.tvlauncher.home.EXTRA_DESCANSAR, true).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+        }
     }
 
     private fun pedirNome() {

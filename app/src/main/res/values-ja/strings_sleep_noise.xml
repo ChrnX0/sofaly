@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ruído para dormir (SleepNoise, 01/12/2026): prateleira "Sons para dormir" da tela Rádio. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="sn_shelf">睡眠サウンド</string>
+    <string name="sn_white">ホワイトノイズ</string>
+    <string name="sn_pink">ピンクノイズ</string>
+    <string name="sn_brown">ブラウンノイズ</string>
+    <string name="sn_white_det">声や足音を隠す均一なサー音</string>
+    <string name="sn_pink_det">よりやわらか、降り続く雨のよう</string>
+    <string name="sn_brown_det">低くやわらか、遠くの滝のよう</string>
+    <string name="sn_until_night_end">夜が終わるまで（%1$s）</string>
+    <string name="sn_no_timer">タイマーなし</string>
+    <string name="sn_ends_in">%1$d分後にゆっくり消えます</string>
+    <string name="sn_rest">画面を休ませる</string>
+    <string name="sn_rest_det">画面は暗くなり、音は続きます</string>
+    <string name="sn_stop_det">今すぐ音を止めます</string>
+    <string name="sn_footer">テレビ本体で生成、インターネット不要。小さな音で始まり、最後にゆっくり消えます。</string>
+</resources>

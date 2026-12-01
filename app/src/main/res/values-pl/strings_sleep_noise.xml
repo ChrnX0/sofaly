@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ruído para dormir (SleepNoise, 01/12/2026): prateleira "Sons para dormir" da tela Rádio. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="sn_shelf">Dźwięki do snu</string>
+    <string name="sn_white">Biały szum</string>
+    <string name="sn_pink">Różowy szum</string>
+    <string name="sn_brown">Brązowy szum</string>
+    <string name="sn_white_det">Równy szum, który zagłusza głosy i kroki</string>
+    <string name="sn_pink_det">Łagodniejszy, jak równy deszcz</string>
+    <string name="sn_brown_det">Głęboki i miękki, jak odległy wodospad</string>
+    <string name="sn_until_night_end">Do końca nocy (%1$s)</string>
+    <string name="sn_no_timer">Bez timera</string>
+    <string name="sn_ends_in">Wycisza się za %1$d min</string>
+    <string name="sn_rest">Wygaś ekran</string>
+    <string name="sn_rest_det">Ekran ciemnieje, dźwięk gra dalej</string>
+    <string name="sn_stop_det">Wyłącza dźwięk teraz</string>
+    <string name="sn_footer">Tworzony przez sam telewizor, bez internetu. Zaczyna cicho i powoli wycisza się na końcu.</string>
+</resources>

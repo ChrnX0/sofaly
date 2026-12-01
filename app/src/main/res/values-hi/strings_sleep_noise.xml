@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ruído para dormir (SleepNoise, 01/12/2026): prateleira "Sons para dormir" da tela Rádio. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="sn_shelf">नींद की आवाज़ें</string>
+    <string name="sn_white">सफ़ेद शोर</string>
+    <string name="sn_pink">गुलाबी शोर</string>
+    <string name="sn_brown">भूरा शोर</string>
+    <string name="sn_white_det">एकसार सरसराहट जो आवाज़ें और कदम ढक देती है</string>
+    <string name="sn_pink_det">ज़्यादा नरम, लगातार बारिश जैसा</string>
+    <string name="sn_brown_det">गहरा और नरम, दूर के झरने जैसा</string>
+    <string name="sn_until_night_end">रात ख़त्म होने तक (%1$s)</string>
+    <string name="sn_no_timer">बिना टाइमर</string>
+    <string name="sn_ends_in">%1$d मिनट में धीरे-धीरे बंद</string>
+    <string name="sn_rest">स्क्रीन को आराम दें</string>
+    <string name="sn_rest_det">स्क्रीन धुंधली होती है, आवाज़ चलती रहती है</string>
+    <string name="sn_stop_det">आवाज़ अभी बंद करता है</string>
+    <string name="sn_footer">टीवी पर ही बनता है, बिना इंटरनेट। धीमे शुरू होता है और अंत में धीरे-धीरे बंद होता है।</string>
+</resources>

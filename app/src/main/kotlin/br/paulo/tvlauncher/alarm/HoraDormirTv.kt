@@ -70,7 +70,7 @@ object HoraDormirTv {
      * O teto de agora, em %: a hora de dormir das crianças manda; fora dela, o teto da noite que a Sofy propôs e a pessoa
      * aceitou (ideia 21, 23 h às 6 h). null = sem teto.
      */
-    private fun tetoAgora(ctx: Context): Int? =
+    fun tetoAgora(ctx: Context): Int? =
         if (valendo(ctx)) teto(ctx) else br.paulo.tvlauncher.observer.SofyHabitsTv.ceilingNow(ctx, agoraMin())
 
     private fun algumTeto(ctx: Context) = Extras.ligado(ctx, Extras.Chave.HORA_DORMIR) ||

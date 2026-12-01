@@ -23,7 +23,8 @@ object MenuSom {
     fun abrir(a: Activity, foco: Int = 0, aoMudar: () -> Unit) {
         val s = OuvirServico.instancia ?: return
         val e = s.episodio
-        val linhas = if (e != null) Linha.entries.toList() else listOf(Linha.VOZ, Linha.DORMIR)
+        // Ruído para dormir: só o timer (voz clara não muda um chiado).
+        val linhas = if (e != null) Linha.entries.toList() else if (s.ruido != null) listOf(Linha.DORMIR) else listOf(Linha.VOZ, Linha.DORMIR)
         val ef = OuvirServico.efetivo(a, e?.feed)
         val proprio = e?.let { OuvirServico.ajuste(a, it.feed) } != null
         fun liga(b: Boolean) = a.getString(if (b) R.string.pod_ligado else R.string.pod_desligado).replaceFirstChar { it.titlecase(Locale.getDefault()) }

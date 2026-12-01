@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ruído para dormir (SleepNoise, 01/12/2026): prateleira "Sons para dormir" da tela Rádio. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="sn_shelf">Звуки для сна</string>
+    <string name="sn_white">Белый шум</string>
+    <string name="sn_pink">Розовый шум</string>
+    <string name="sn_brown">Коричневый шум</string>
+    <string name="sn_white_det">Ровный шум заглушает голоса и шаги</string>
+    <string name="sn_pink_det">Мягче, как ровный дождь</string>
+    <string name="sn_brown_det">Глубокий и мягкий, как далёкий водопад</string>
+    <string name="sn_until_night_end">До конца ночи (%1$s)</string>
+    <string name="sn_no_timer">Без таймера</string>
+    <string name="sn_ends_in">Плавно стихнет через %1$d мин</string>
+    <string name="sn_rest">Дать экрану отдохнуть</string>
+    <string name="sn_rest_det">Экран темнеет, звук продолжается</string>
+    <string name="sn_stop_det">Выключает звук сейчас</string>
+    <string name="sn_footer">Создаётся самим телевизором, без интернета. Начинается тихо и плавно стихает в конце.</string>
+</resources>

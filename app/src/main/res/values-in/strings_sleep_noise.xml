@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ruído para dormir (SleepNoise, 01/12/2026): prateleira "Sons para dormir" da tela Rádio. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="sn_shelf">Suara tidur</string>
+    <string name="sn_white">Derau putih</string>
+    <string name="sn_pink">Derau merah muda</string>
+    <string name="sn_brown">Derau cokelat</string>
+    <string name="sn_white_det">Desis rata yang menutupi suara dan langkah</string>
+    <string name="sn_pink_det">Lebih lembut, seperti hujan terus-menerus</string>
+    <string name="sn_brown_det">Dalam dan lembut, seperti air terjun di kejauhan</string>
+    <string name="sn_until_night_end">Sampai malam berakhir (%1$s)</string>
+    <string name="sn_no_timer">Tanpa timer</string>
+    <string name="sn_ends_in">Memudar dalam %1$d mnt</string>
+    <string name="sn_rest">Istirahatkan layar</string>
+    <string name="sn_rest_det">Layar meredup, suara tetap jalan</string>
+    <string name="sn_stop_det">Matikan suara sekarang</string>
+    <string name="sn_footer">Dibuat di TV sendiri, tanpa internet. Mulai pelan dan memudar perlahan di akhir.</string>
+</resources>
