@@ -270,6 +270,19 @@ class BrowserActivity : Activity() {
             KeyEvent.KEYCODE_DPAD_RIGHT -> dx = passo
         }
         val w = raiz.width.toFloat(); val h = raiz.height.toFloat()
+        // Barra de cima (Voltar, Endereço, Início, Favoritos): sem isso o cursor, a 4-6 px por toque, nunca chegava lá.
+        // Seta para cima perto do topo (página sem rolagem) teleporta o cursor para a barra; dentro dela, esquerda/direita
+        // saltam de botão em botão e para baixo volta à página.
+        if (cy < barra.height) {
+            when (e.keyCode) {
+                KeyEvent.KEYCODE_DPAD_DOWN -> { cy = barra.height + 24f; cursor.mover(cx, cy); return }
+                KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT -> { saltarNaBarra(dx > 0); return }
+                else -> return
+            }
+        }
+        if (dy < 0 && cy <= barra.height + passo * 4 && web.scrollY <= 0) {
+            cy = barra.height / 2f; cursor.mover(cx, cy); return
+        }
         val rolar = (dy < 0 && cy <= barra.height + passo && web.scrollY > 0) ||
             (dy > 0 && cy >= h - passo - 1) ||
             (dx < 0 && cx <= passo && web.scrollX > 0) ||
@@ -279,6 +292,18 @@ class BrowserActivity : Activity() {
             cx = (cx + dx).coerceIn(0f, w - 1); cy = (cy + dy).coerceIn(0f, h - 1)
             cursor.mover(cx, cy)
         }
+    }
+
+    /** Leva o cursor ao centro do botão seguinte (ou anterior) da barra de cima. */
+    private fun saltarNaBarra(paraDireita: Boolean) {
+        val centros = (0 until barra.childCount).map { barra.getChildAt(it) }
+            .filter { it.visibility == View.VISIBLE && (it.isClickable || it.isFocusable) }
+            .map { v -> val l = IntArray(2); v.getLocationInWindow(l); l[0] + v.width / 2f }
+            .sorted()
+        if (centros.isEmpty()) return
+        val alvo = if (paraDireita) centros.firstOrNull { it > cx + 4f } ?: centros.last()
+                   else centros.lastOrNull { it < cx - 4f } ?: centros.first()
+        cx = alvo; cursor.mover(cx, cy)
     }
 
     /** OK = um toque no ponto do cursor (vale para a página e para os botões da barra). */
