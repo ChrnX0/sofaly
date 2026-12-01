@@ -907,8 +907,7 @@ class IconeCruz(val tipo: Tipo, val estilo: Estilo = Estilo.OBJETO) : Drawable()
             Tipo.AJUSTE -> 0xFFF59E5B.toInt()         // laranja claro
             Tipo.CONFIG -> 0xFFD9CFC2.toInt()         // cinza quente
             Tipo.PAINEL -> 0xFF8FD3C4.toInt()         // verde-água (interruptor ligado)
-            Tipo.AJUDA -> 0xFFD9CFC2.toInt()          // cinza quente (técnico, como as Configurações)
-            Tipo.NAVEGADOR -> 0xFFD9CFC2.toInt()      // cinza quente (ferramenta, como as Configurações)
+            Tipo.AJUDA, Tipo.NAVEGADOR -> 0xFFD9CFC2.toInt()   // cinza quente (técnico, como as Configurações)
         }
 
         /** Tipos ainda sem arte pronta nos conjuntos (Vintage, Joia...): desenham o traço da Linha (IconSetsTest). */
