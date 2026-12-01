@@ -63,14 +63,7 @@ object Config {
     // voltou, a cada 10 min) e se reconcede o que falta (autocura). O servidor do Shizuku embutido (emprestar o shell a
     // outros apps) tem chave própria nas Configurações, desligada de fábrica: ver ShizukuEmbutido.kt.
     const val SHELL_AUTOMATICO = true
-    // VPN_FIXA: app que o Device Owner fixa como "VPN sempre ativa" (sem lockdown: se cair, a TV segue com internet).
-    // 04/11/2026: o app AdGuard VPN, decisão do dono — a VPN própria do launcher (IKEv2) foi aposentada.
-    // "" = o launcher não mexe na VPN.
-    // 04/11/2026 (noite): VAZIO, a pedido do dono. Com a AdGuard VPN sempre ativa, o 1-Stream (IPTV) parou de baixar a
-    // lista de canais na TV da Sala; sem ela, voltou na hora (medido às 19:02). O app AdGuard VPN foi desinstalado da TV.
-    // A causa ainda não foi investigada. Pista: o AdGuard VPN tinha sido atualizado pela Play Store em 03/11, 13:58.
-    // Antes de pôr um pacote aqui de novo, resolver isso (ex.: o 1-Stream nas exclusões do app de VPN).
-    const val VPN_FIXA = ""
+    // VPN_FIXA (AdGuard VPN, 04/11/2026) saiu em 01/12/2026: a VPN agora é escolha da família (network/HomeVpn.kt).
     // Atualização automática pelo GitHub Releases (Atualizador.kt, 05/11/2026). Só instala APK do MESMO pacote e assinado
     // com a MESMA chave do launcher instalado; numa TV atualizada pelo PC (chave própria) o Release é sempre recusado.
     // Num fork: troque o repositório para o seu.

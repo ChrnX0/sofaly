@@ -35,6 +35,7 @@ import br.paulo.tvlauncher.mcp.McpServidor
 import br.paulo.tvlauncher.mcp.TunelTailscale
 import br.paulo.tvlauncher.network.CasaHA
 import br.paulo.tvlauncher.network.Dns
+import br.paulo.tvlauncher.network.HomeVpn
 import br.paulo.tvlauncher.network.Velocidade
 import br.paulo.tvlauncher.network.WifiVisita
 import br.paulo.tvlauncher.panel.DestinoPainel
@@ -913,8 +914,9 @@ class ConfigLauncherActivity : Activity() {
 
     // ================================================================ aba: Rede
 
-    // Desde 04/11/2026 a VPN é o app AdGuard VPN (decisão do dono); o launcher só o fixa como "VPN sempre ativa" pelo
-    // Device Owner (Config.VPN_FIXA, PrivilegioDO.aplicar) e mostra o estado aqui.
+    // VPN da casa (01/12/2026, HomeVpn): OK passa por "nenhuma" e cada app de VPN instalado (Rethink, WireGuard, o do
+    // provedor); o escolhido vira "VPN sempre ativa" pelo Device Owner (PrivilegioDO.aplicarVpnDaCasa), sem lockdown.
+    // Antes era o AdGuard VPN fixo no código (Config.VPN_FIXA), retirado. Na versão da Play a linha só mostra o estado.
     private fun vpnAtiva(): Boolean = try {
         val cm = getSystemService(android.net.ConnectivityManager::class.java)
         @Suppress("DEPRECATION")
@@ -928,13 +930,24 @@ class ConfigLauncherActivity : Activity() {
         c.addView(linha(getString(R.string.cfg_dns), Dns.rotulo(this) + (if (caiu != null) getString(R.string.cfg_dns_caiu, caiu) else ""), seta = true) {
             startActivity(Intent(this, DnsActivity::class.java))
         }, lp())
-        val vpnDetalhe = if (Config.VPN_FIXA.isEmpty()) getString(R.string.cl_vpn_nao_fixa) else getString(R.string.cl_vpn_adguard)
-        c.addView(linha("VPN", vpnDetalhe, valor = if (vpnAtiva()) getString(R.string.cfg_vpn_conectada) else getString(R.string.cfg_vpn_desconectada)) {
-            if (Config.VPN_FIXA.isEmpty()) return@linha
-            val abrir = packageManager.getLeanbackLaunchIntentForPackage(Config.VPN_FIXA)
-                ?: packageManager.getLaunchIntentForPackage(Config.VPN_FIXA)
-            if (abrir != null) startActivity(abrir.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        }, lp())
+        val podeFixar = br.paulo.tvlauncher.PlayPolicy.allowed(br.paulo.tvlauncher.PlayPolicy.Power.HOME_VPN, br.paulo.tvlauncher.BuildConfig.PLAY)
+        fun vpnDetalhe(): String {
+            val p = HomeVpn.chosen(this)
+            if (p.isEmpty()) return getString(R.string.cl_vpn_nao_fixa)
+            val nome = try { packageManager.getApplicationLabel(packageManager.getApplicationInfo(p, 0)).toString() } catch (e: Exception) { p }
+            return getString(R.string.cl_vpn_sempre_ativa, nome)
+        }
+        lateinit var linhaVpn: LinhaCfg
+        linhaVpn = linha("VPN", vpnDetalhe(), valor = if (vpnAtiva()) getString(R.string.cfg_vpn_conectada) else getString(R.string.cfg_vpn_desconectada)) {
+            if (!podeFixar) return@linha
+            val instaladas = HomeVpn.installed(this)
+            if (instaladas.isEmpty() && HomeVpn.chosen(this).isEmpty()) return@linha
+            HomeVpn.choose(this, HomeVpn.next(HomeVpn.chosen(this), instaladas))
+            linhaVpn.detalhe(vpnDetalhe())
+            val app = applicationContext
+            Fundo.rodar("vpn-casa") { PrivilegioDO.aplicarVpnDaCasa(app) }
+        }
+        c.addView(linhaVpn, lp())
         lateinit var linhaVelocidade: LinhaCfg
         linhaVelocidade = linha(getString(R.string.cfg_velocidade), getString(R.string.cfg_velocidade_det), seta = true) {
             // Linha própria, fora da fila `trabalho` (auditoria 10/11): na fila única, o PIN esperava o download de 25 MB.

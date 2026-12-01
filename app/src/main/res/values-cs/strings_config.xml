@@ -124,7 +124,7 @@
     <string name="cl_apps_visita">Aplikace skryté v režimu pro hosty</string>
     <string name="cl_carregando_apps">Načítají se aplikace…</string>
     <string name="cl_vpn_nao_fixa">launcher nepřipíná VPN</string>
-    <string name="cl_vpn_adguard">Aplikace AdGuard VPN, vždy zapnutá</string>
+    <string name="cl_vpn_sempre_ativa">%1$s, vždy zapnutá</string>
     <string name="cl_painel_navegador">Panel v prohlížeči</string>
     <string name="cl_painel_defina">pro zapnutí nastavte níže PIN</string>
     <string name="cl_painel_desligou">sám se vypnul: příliš mnoho špatných PINů</string>

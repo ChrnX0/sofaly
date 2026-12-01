@@ -7,6 +7,9 @@ import android.content.Context
 import android.provider.Settings
 import android.util.Log
 import br.paulo.tvlauncher.Config
+import br.paulo.tvlauncher.BuildConfig
+import br.paulo.tvlauncher.PlayPolicy
+import br.paulo.tvlauncher.network.HomeVpn
 import br.paulo.tvlauncher.DocumentPickerActivity
 import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.ProtetorTela
@@ -43,8 +46,7 @@ object PrivilegioDO {
                 fixarHome(ctx)
                 fixarSeletor(ctx)
                 if (Config.OTIMIZAR_MEMORIA) Config.APPS_OCULTAR.forEach { ocultar(ctx, it, true) }
-                // VPN sempre ativa = app AdGuard VPN (04/11/2026). Vazio = o launcher não mexe na VPN.
-                if (Config.VPN_FIXA.isNotEmpty()) vpnSempreAtiva(ctx, Config.VPN_FIXA)
+                aplicarVpnDaCasa(ctx)   // a VPN que a família escolheu nas Configurações (HomeVpn), se houver
                 ExtrasDO.aplicar(ctx)   // janela de atualização, apps críticos travados, diário de DNS (ver ExtrasDO.kt)
             }
         }
@@ -186,7 +188,8 @@ object PrivilegioDO {
     /**
      * Fixa [pacote] como "VPN sempre ativa" (null = nenhuma). Idempotente: só grava se mudou. lockdown = false de
      * propósito: se o app da VPN cair, a TV continua com internet (sem VPN) em vez de ficar sem rede nenhuma.
-     * Desde 04/11/2026 é o app AdGuard VPN (Config.VPN_FIXA); antes era a VPN própria do launcher, aposentada.
+     * Desde 01/12/2026 o pacote é o que a família escolhe nas Configurações ([HomeVpn]); antes era um valor fixo no
+     * código (Config.VPN_FIXA, AdGuard VPN), retirado porque quebrou o 1-Stream e brigaria com a VPN da família.
      */
     fun vpnSempreAtiva(ctx: Context, pacote: String?): Boolean = try {
         if (!somosDonos(ctx)) false
@@ -203,7 +206,18 @@ object PrivilegioDO {
     }
 
     /**
-     * Empurrão na VPN sempre ativa: se o app fixado ([Config.VPN_FIXA]) não está com túnel de pé, tira e põe de novo o
+     * Aplica a VPN da casa ([HomeVpn]): fixa a escolhida, ou desfaz a que nós fixamos antes se a escolha virou "nenhuma".
+     * Nunca tira uma VPN sempre ativa posta por outra pessoa (ver [HomeVpn.plan]). Sem Device Owner, não faz nada.
+     */
+    fun aplicarVpnDaCasa(ctx: Context) {
+        if (!PlayPolicy.allowed(PlayPolicy.Power.HOME_VPN, BuildConfig.PLAY) || !somosDonos(ctx)) return
+        val atual = vpnFixada(ctx)
+        val acao = HomeVpn.plan(HomeVpn.chosen(ctx), HomeVpn.aplicada(ctx), atual) ?: return
+        if (vpnSempreAtiva(ctx, acao.ifEmpty { null })) HomeVpn.marcarAplicada(ctx, acao)
+    }
+
+    /**
+     * Empurrão na VPN sempre ativa: se o app fixado ([HomeVpn.chosen]) não está com túnel de pé, tira e põe de novo o
      * "sempre ativa" — o Android então reinicia o serviço de VPN do app.
      *
      * Por quê (medido em 04/11/2026): no boot o sistema inicia o AdGuard VPN ANTES de o Wi-Fi estar pronto; ele termina
@@ -212,8 +226,8 @@ object PrivilegioDO {
      * (Privilegio.vigiarDepuracaoSemFio) e no relógio do guardião. Não faz nada se já há VPN de pé.
      */
     fun reforcarVpn(ctx: Context) {
-        val pacote = Config.VPN_FIXA
-        if (pacote.isEmpty() || !somosDonos(ctx) || vpnDePe(ctx)) return
+        val pacote = HomeVpn.chosen(ctx)
+        if (pacote.isEmpty() || !PlayPolicy.allowed(PlayPolicy.Power.HOME_VPN, BuildConfig.PLAY) || !somosDonos(ctx) || vpnDePe(ctx)) return
         try {
             dpm(ctx).setAlwaysOnVpnPackage(admin(ctx), null, false)
             dpm(ctx).setAlwaysOnVpnPackage(admin(ctx), pacote, false)

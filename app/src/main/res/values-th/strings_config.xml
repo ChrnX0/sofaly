@@ -124,7 +124,7 @@
     <string name="cl_apps_visita">แอปที่ซ่อนในโหมดผู้เยี่ยมชม</string>
     <string name="cl_carregando_apps">กำลังโหลดแอป…</string>
     <string name="cl_vpn_nao_fixa">Launcher ไม่ได้ตรึง VPN</string>
-    <string name="cl_vpn_adguard">แอป AdGuard VPN เปิดตลอดเวลา</string>
+    <string name="cl_vpn_sempre_ativa">%1$s เปิดตลอดเวลา</string>
     <string name="cl_painel_navegador">แผงควบคุมในเบราว์เซอร์</string>
     <string name="cl_painel_defina">ตั้ง PIN ด้านล่างเพื่อเปิด</string>
     <string name="cl_painel_desligou">ปิดตัวเองแล้ว: ใส่ PIN ผิดหลายครั้งเกินไป</string>
