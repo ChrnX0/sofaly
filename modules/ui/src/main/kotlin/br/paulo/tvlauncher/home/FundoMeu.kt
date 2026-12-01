@@ -32,6 +32,11 @@ import br.paulo.tvlauncher.image.Images
 class FundoMeu(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Unit, escolhido: File? = null) : FrameLayout(ctx), FundoVivo {
     /** [escolhido]: um arquivo que não é o "Meu fundo" da home (o do descanso, ou um item das fotos e vídeos passando). */
     private val arquivo: File? = escolhido ?: FundoMeuDados.arquivo(ctx)
+    /**
+     * A cor de foco da HOME ([CorDoFundo]) sai só do "Meu fundo" da home. Antes, cada foto ou vídeo do descanso também
+     * a gravava, e depois de horas de descanso o foco da HOME ficava com a cor da última foto que passou (caça 01/12).
+     */
+    private val guardaCor = escolhido == null
     private val tipo = arquivo?.let { FundoMeuRegras.tipo(it.name) }
     private var imagem: ImageView? = null
     private var animada: AnimatedImageDrawable? = null
@@ -65,7 +70,7 @@ class FundoMeu(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Unit, e
                     // Cor do foco: o 1º quadro, já pequeno (antes o GIF não guardava cor e a borda ficava com a da Galeria).
                     runCatching {
                         Images.decodeFile("home/FundoMeu", f.path, BitmapFactory.Options().apply { inSampleSize = 8 })
-                            ?.let { CorDoFundo.guardar(app, it); it.recycle() }
+                            ?.let { if (guardaCor) CorDoFundo.guardar(app, it); it.recycle() }
                     }
                     // Reduzido ao tamanho da tela, como a foto: um GIF 4K inteiro não cabe na HOME de uma TV de 32 bits.
                     Images.decodeDrawable("home/FundoMeu", ImageDecoder.createSource(f)) { dec, info, _ ->
@@ -77,7 +82,7 @@ class FundoMeu(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Unit, e
                     val bmp = Images.decodeFile("home/FundoMeu", f.path, BitmapFactory.Options().apply {
                         inSampleSize = FundoMeuRegras.amostragem(o.outWidth, o.outHeight, dm.widthPixels, dm.heightPixels)
                     })
-                    bmp?.let { runCatching { CorDoFundo.guardar(app, it) } }
+                    if (guardaCor) bmp?.let { runCatching { CorDoFundo.guardar(app, it) } }
                     bmp?.let { android.graphics.drawable.BitmapDrawable(resources, it) }
                 }
             }.getOrNull() ?: return@emSegundoPlano
@@ -97,7 +102,7 @@ class FundoMeu(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Unit, e
                 // Quadro já pequeno (a cor usa 24x24): o frameAtTime inteiro de um vídeo 4K ocupava ~33 MB.
                 MediaMetadataRetriever().use { r ->
                     r.setDataSource(f.path)
-                    r.getScaledFrameAtTime(-1, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, 320, 180)?.let { CorDoFundo.guardar(app, it); it.recycle() }
+                    r.getScaledFrameAtTime(-1, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, 320, 180)?.let { if (guardaCor) CorDoFundo.guardar(app, it); it.recycle() }
                 }
             }
         }
