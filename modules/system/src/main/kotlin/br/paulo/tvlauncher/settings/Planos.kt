@@ -90,13 +90,32 @@ object Planos {
      * decisão do Paulo (01/12/2026): nas avaliações dos concorrentes a queixa mais citada é "tudo é pago / o que era
      * grátis virou pago", e o exemplo número um é justamente pôr a própria foto de fundo. Junto veio a promessa pública
      * "o que é grátis continua grátis": nada sai do Básico (PlanosTest.promessaDoBasico guarda a lista). Plugin de
-     * fundo segue Pro (Recurso.PLUGINS).
+     * fundo segue Pro (Recurso.PLUGINS). Pelo nome de [Tema] (que mora no :ui, acima deste módulo); PlanosTest confere
+     * que cada nome existe.
      */
-    val TEMAS_BASICO = setOf(Tema.ESCURO.name, Tema.GALERIA.name, Tema.CEU.name,   // Céu: satélite e mapa sem custo
-        Tema.MEU.name)   // Meu fundo: o arquivo é da pessoa, não custa nada para nós
+    val TEMAS_BASICO = setOf("ESCURO", "GALERIA", "CEU",   // Céu: satélite e mapa sem custo
+        "MEU")   // Meu fundo: o arquivo é da pessoa, não custa nada para nós
 
-    /** O plano deste aparelho. Sem venda ativa: Ultra. Com venda: virá da compra (ainda não existe). */
-    fun atual(ctx: Context): Plano = if (!VENDA_ATIVA) Plano.ULTRA else CobrancaPlay.planoGuardado(ctx)
+    /** Onde a cobrança da Play (CobrancaPlay, no app) guarda o plano comprado; aqui só se lê. */
+    const val PREFS_COBRANCA = "cobranca"
+    const val CHAVE_PLANO = "plano"
+    /** Última vez que a Play respondeu (ms). */
+    const val CHAVE_CONFERIDO = "conferido"
+    /** Quanto tempo o plano guardado vale sem conseguir falar com a Play (TV sem internet, Play fora do ar). */
+    const val VALIDADE_MS = 14L * 24 * 3600 * 1000
+
+    /** O plano guardado ainda vale? [conferidoMs] = última vez que a Play respondeu. */
+    fun guardadoValido(conferidoMs: Long, agoraMs: Long): Boolean = conferidoMs > 0 && agoraMs - conferidoMs in 0..VALIDADE_MS
+
+    /** O plano que a cobrança guardou; Básico se nunca guardou ou se passou de [VALIDADE_MS] sem resposta da Play. */
+    fun planoGuardado(ctx: Context): Plano {
+        val p = ctx.getSharedPreferences(PREFS_COBRANCA, Context.MODE_PRIVATE)
+        if (!guardadoValido(p.getLong(CHAVE_CONFERIDO, 0), System.currentTimeMillis())) return Plano.BASICO
+        return runCatching { Plano.valueOf(p.getString(CHAVE_PLANO, "BASICO")!!) }.getOrDefault(Plano.BASICO)
+    }
+
+    /** O plano deste aparelho. Sem venda ativa: Ultra. Com venda: o que a cobrança da Play guardou. */
+    fun atual(ctx: Context): Plano = if (!VENDA_ATIVA) Plano.ULTRA else planoGuardado(ctx)
 
     fun permite(ctx: Context, r: Recurso) = permite(atual(ctx), r)
 

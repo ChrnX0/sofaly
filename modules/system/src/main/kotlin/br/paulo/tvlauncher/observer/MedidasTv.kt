@@ -18,6 +18,8 @@ import java.io.File
  */
 object MedidasTv {
     private const val TAG = "TvLauncher.Medidas"
+    /** A frase da última limpeza (LimpezaMedida grava; o placar do adb mostra). */
+    const val FRASE_LIMPEZA = "limpeza_frase"
     private fun pasta(ctx: Context) = File(ctx.filesDir, "medidas").apply { mkdirs() }
     private fun arquivo(ctx: Context, chave: String) = File(pasta(ctx), "$chave.json")
 
@@ -106,7 +108,7 @@ object MedidasTv {
         for (c in listOf(Placar.Chave.HOME, Placar.Chave.HOME_FRIA, Placar.Chave.CANAL, Placar.Chave.INSTALACAO, Placar.Chave.LIMPEZA,
                 Placar.Chave.VOD, Placar.Chave.VOD_TRAVADAS, Placar.Chave.VOD_PERDIDOS))
             o.put("serie_$c", org.json.JSONArray(Placar.texto(ler(ctx, c))))
-        LimpezaMedida.ultimaFrase(ctx)?.let { o.put("limpeza_frase", it) }
+        lerTexto(ctx, FRASE_LIMPEZA)?.takeIf { it.isNotBlank() }?.let { o.put("limpeza_frase", it) }
         return o.toString(2)
     }
 }

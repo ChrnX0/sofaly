@@ -29,7 +29,7 @@
 //   POST   /v1/report              assinada: relato de problema, guardado em particular (src/reports.js)
 //   GET    /v1/reports             só com o REPORTS_TOKEN: a fila de relatos, para a Sofy virar issue sem dado pessoal
 // As rotas públicas aceitam a assinatura sem exigir: com ela, a cota do dia é por aparelho (src/quota.js).
-import { verifySignature, ID_RE, CODE_RE, newCode, parseJson, allowList } from './rules.js';
+import { verifySignature, ID_RE, CODE_RE, newCode, parseJson, allowList, LIMITS } from './rules.js';
 import { recommendedBody } from './addons.js';
 import { pluginsBody } from './plugins.js';
 import { handlePodcasts } from './podcasts.js';
@@ -181,6 +181,9 @@ export default {
     }
     const use = path.match(/^\/v1\/pairing\/([A-Z2-9]{8})$/);
     if (use && req.method === 'POST' && CODE_RE.test(use[1])) {
+      // O código é de uso único: um envelope grande demais para a caixa da TV gastava o código e a entrega falhava
+      // depois (a TV seguia mostrando um código morto). Confere o tamanho antes de gastar.
+      if (body.byteLength > LIMITS.envelopeBytes) return json({ error: 'too large' }, 413);
       const r = await pairing(env, use[1]).use();
       if (r.error) return fail(r);
       const tvBox = mailbox(env, r.tv);

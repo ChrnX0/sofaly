@@ -48,10 +48,15 @@ object SofyRules {
         "group holding a number>\",\"min\":n,\"max\":n,\"why\":\"...\"} = every captured number stays within min..max. Patterns: " +
         "short, no nested quantifiers, must NOT match any text shown now unless that text is a defect you list. Prefer screen \"*\" " +
         "for rules that hold everywhere. Answer ONLY with JSON {\"defects\":[\"short sentence\"],\"rules\":[...]} (at most 3 rules, " +
-        "empty arrays are fine). A text ending in \"[cut]\" was shortened by us, not by the app: never report it as cut. No other text."
+        "empty arrays are fine). A text ending in \"[cut]\" was shortened by us, not by the app: never report it as cut. " +
+        "Every screen shows the CURRENT TIME in the top bar (given as \"Clock now\"): a time equal to it is that clock, not a " +
+        "countdown or an alarm, never report it. No other text."
 
-    fun prompt(screen: String, texts: List<String>, rules: List<Rule>): String = buildString {
+    fun prompt(screen: String, texts: List<String>, rules: List<Rule>, clock: String = ""): String = buildString {
         append("Screen: ").append(screen).append('\n')
+        // A hora da ilha vai junto (#845, 01/12/2026): sem ela a IA leu "01 : 34" no despertador como contagem regressiva
+        // que contradizia "Nenhum alarme ligado", e era só o relógio do alto às 01:34.
+        if (clock.isNotBlank()) append("Clock now: ").append(clock).append('\n')
         append("Texts (one per line):\n")
         // Texto longo cortado AQUI ganha "[cut]" (27/11/2026): sem a marca, 2 dos 4 modelos acusaram "linha cortada no fim"
         // no Diagnóstico da Sala, e o corte era nosso.

@@ -46,6 +46,11 @@ class PlanosTest {
         assertEquals(Plano.PRO, Planos.MINIMO[Recurso.PLUGINS])
     }
 
+    /** TEMAS_BASICO guarda o tema pelo nome (Planos mora no :system, abaixo do :ui do Tema): cada nome tem que existir. */
+    @Test fun temasDoBasicoExistem() {
+        for (t in Planos.TEMAS_BASICO) assertTrue("tema $t não existe em Tema", Tema.values().any { it.name == t })
+    }
+
     /**
      * A promessa pública do Paulo (01/12/2026): "o que é grátis continua grátis". Esta é a lista do que o Básico tem
      * hoje; nada dela pode passar para o Pro ou o Ultra. Se este teste falhou porque um item saiu do Básico, a mudança

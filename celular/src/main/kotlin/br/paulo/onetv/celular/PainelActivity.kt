@@ -44,6 +44,9 @@ class PainelActivity : Activity() {
     private lateinit var web: WebView
     private lateinit var tv: Pareamento.Tv
     private var tentouFora = false
+    // A página aberta agora é o https da TV (certificado fixado)? Só então a ponte de downloads grava. Lida pela ponte,
+    // que roda fora da thread da tela.
+    @Volatile private var paginaSegura = false
     /** Aviso próprio quando a TV não responde (no lugar da página de erro do WebView). */
     private lateinit var semTv: View
     /** Quem espera a resposta do seletor de arquivos aberto pela página (no máximo um por vez). */
@@ -71,7 +74,8 @@ class PainelActivity : Activity() {
             // Ponte só de escrita em Downloads; só a TV carrega aqui (shouldOverrideUrlLoading manda o resto para fora).
             // Só com a TV pareada pelo QR (certificado fixado): uma "TV" achada pela rede pode ser qualquer aparelho
             // anunciando o nome, e com a ponte gravaria arquivos em Downloads sem a pessoa pedir.
-            if (tv.fp.isNotEmpty()) addJavascriptInterface(Baixar.Ponte(applicationContext), "OneTvBaixar")
+            // E só grava com a página atual em https da TV (caça 01/12): o http da primeira configuração fica sem ponte.
+            if (tv.fp.isNotEmpty()) addJavascriptInterface(Baixar.Ponte(applicationContext) { paginaSegura }, "OneTvBaixar")
             setDownloadListener { url, _, disposicao, mime, _ ->
                 val nome = Baixar.nomeSeguro(URLUtil.guessFileName(url, disposicao, mime))
                 if (url.startsWith("blob:")) evaluateJavascript(Baixar.jsDoBlob(url, nome, mime), null)
@@ -188,6 +192,10 @@ class PainelActivity : Activity() {
             if (daTv(req.url)) return false
             try { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, req.url)) } catch (_: Exception) {}
             return true
+        }
+
+        override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
+            paginaSegura = url != null && url.startsWith("https://") && daTv(Uri.parse(url))
         }
 
         override fun onPageFinished(view: WebView, url: String?) { view.evaluateJavascript(Baixar.JS_NOME, null) }

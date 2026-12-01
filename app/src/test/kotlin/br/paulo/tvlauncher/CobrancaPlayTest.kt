@@ -18,11 +18,11 @@ class CobrancaPlayTest {
 
     @Test fun guardadoValeDuasSemanas() {
         val agora = 1_800_000_000_000L
-        assertFalse(CobrancaPlay.guardadoValido(0, agora))
-        assertTrue(CobrancaPlay.guardadoValido(agora - 1000, agora))
-        assertTrue(CobrancaPlay.guardadoValido(agora - CobrancaPlay.VALIDADE_MS, agora))
-        assertFalse(CobrancaPlay.guardadoValido(agora - CobrancaPlay.VALIDADE_MS - 1, agora))
-        assertFalse("relógio que voltou não estende", CobrancaPlay.guardadoValido(agora + 60_000, agora))
+        assertFalse(Planos.guardadoValido(0, agora))
+        assertTrue(Planos.guardadoValido(agora - 1000, agora))
+        assertTrue(Planos.guardadoValido(agora - Planos.VALIDADE_MS, agora))
+        assertFalse(Planos.guardadoValido(agora - Planos.VALIDADE_MS - 1, agora))
+        assertFalse("relógio que voltou não estende", Planos.guardadoValido(agora + 60_000, agora))
     }
 
     /** Venda só no build da Play; o APK do site (Sala) nunca cobra. */

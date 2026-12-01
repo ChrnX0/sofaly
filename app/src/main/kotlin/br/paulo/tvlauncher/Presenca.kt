@@ -3,7 +3,6 @@ package br.paulo.tvlauncher
 import br.paulo.tvlauncher.resources.R
 import android.app.AlarmManager
 import android.app.PendingIntent
-import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.PowerManager
@@ -181,14 +180,5 @@ object Presenca {
             })
         } catch (e: Exception) { o.put("erro", e.message ?: "roteador sem resposta") }
         return o
-    }
-}
-
-/** Alarme periódico da [Presenca]. Não exportado. */
-class PresencaReceiver : BroadcastReceiver() {
-    override fun onReceive(ctx: Context, intent: Intent) {
-        val r = goAsync()
-        val app = ctx.applicationContext
-        Fundo.rodar("presenca") { try { Presenca.conferir(app) } catch (_: Exception) {} finally { r.finish() } }
     }
 }

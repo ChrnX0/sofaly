@@ -66,6 +66,7 @@ class PlayPolicyTest {
             PlayPolicy.Power.LIVE_TV_LISTS to listOf("PlayerArmazem.kt", "ConfigAccountTab.kt", "PainelWeb.kt"),
             PlayPolicy.Power.ADDON_STREAMS to listOf("AddonsTv.kt", "AddonsProtocolo.kt"),
             PlayPolicy.Power.HOME_VPN to listOf("PrivilegioDO.kt", "ConfigHomeNetworkTab.kt"),
+            PlayPolicy.Power.OFFICIAL_CATALOG to listOf("CatalogoOficialConfig.kt"),
         )
         assertTrue(usos.keys == PlayPolicy.Power.values().toSet())
         for ((p, arquivos) in usos) for (a in arquivos) assertTrue("$a sem $p", fonte(a).contains("PlayPolicy.Power.${p.name}"))
