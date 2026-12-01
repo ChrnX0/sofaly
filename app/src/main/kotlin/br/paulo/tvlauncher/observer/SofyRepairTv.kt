@@ -341,12 +341,13 @@ object SofyRepairTv {
             }
             val passo = SofyRepair.next(c, learned, e.copy(unavailable = e.unavailable + semAlvo))
             if (passo is SofyRepair.Step.Wait) { noteWait(app, c, passo); continue }
-            // Não está mais esperando: o motivo antigo sai do relatório (a Revisão leu um "alguém está usando" velho).
-            p.edit().remove("wait:${c.key}").apply()
             val step = passo as? SofyRepair.Step.Run ?: continue
             // Freio "não cortar quem assiste" (ObserverCore.blockedBy; revisão 30/11/2026, item 2): o plano já pede a TV
             // parada, mas protetor de tela aberto com música tocando também conta como parada. O freio segura isso.
+            // Antes do remove abaixo: senão o noteWait nunca acha o texto anterior e cada batida grava uma linha (#759).
             brakeFor(app, c, step.tool)?.let { why -> noteWait(app, c, SofyRepair.Step.Wait(step.tool, "freio: $why")); continue }
+            // Não está mais esperando: o motivo antigo sai do relatório (a Revisão leu um "alguém está usando" velho).
+            p.edit().remove("wait:${c.key}").apply()
             val applied = runCatching { runTool(app, c, step.tool) }.onFailure { Log.w(TAG, "${step.tool}: $it") }.getOrNull()
             if (applied == null && step.tool == Tool.REPAIR_SHELL) {   // ainda não é a hora (regras do AutoPairing): tenta depois
                 noteWait(app, c, SofyRepair.Step.Wait(Tool.REPAIR_SHELL, "pareamento: ${AutoPairing.lastWhy}"))
@@ -386,15 +387,17 @@ object SofyRepairTv {
 
     // ---------------------------------------------------------------- as ferramentas
 
-    /** Só o que interrompe passa pelo freio: reiniciar launcher/TV sempre; fechar um app só quando ele está na frente. */
+    /** Só o que interrompe passa pelo freio: reiniciar o launcher, a TV ou fechar um app. */
     private fun brakeFor(app: Context, c: SofyRepair.Case, tool: Tool): String? {
         val last = when (tool) {
             Tool.RESTART_LAUNCHER -> prefs(app).getLong("launcher_restart", 0L)
             Tool.REBOOT -> prefs(app).getLong("reboot", 0L)
-            Tool.RESTART_APP -> if (JanelaNaFrente.pacote == c.subject.removePrefix("app:")) 0L else return null
+            // Todo app: um de música tocando por trás do protetor também é "quem assiste" (revisão do #759).
+            Tool.RESTART_APP -> 0L
             else -> return null
         }
-        return SofyBrakeTv.blocked(app, ObserverCore.Level.FULL, last)
+        // Sem os minutos ("há 12 min"): o texto do motivo precisa ficar igual entre batidas para o noteWait não repetir.
+        return SofyBrakeTv.blocked(app, ObserverCore.Level.FULL, last)?.replace(Regex(" há \\d+ min"), " há pouco")
     }
 
     /** Aplica. true = aplicou (vai conferir depois); false = não deu; null = ainda não é hora (só REPAIR_SHELL). */
