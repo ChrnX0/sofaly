@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ruído para dormir (SleepNoise, 01/12/2026): prateleira "Sons para dormir" da tela Rádio. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="sn_shelf">수면 사운드</string>
+    <string name="sn_white">백색 소음</string>
+    <string name="sn_pink">핑크 소음</string>
+    <string name="sn_brown">브라운 소음</string>
+    <string name="sn_white_det">목소리와 발소리를 덮는 고른 쉬익 소리</string>
+    <string name="sn_pink_det">더 부드럽게, 꾸준한 빗소리처럼</string>
+    <string name="sn_brown_det">깊고 부드럽게, 먼 폭포처럼</string>
+    <string name="sn_until_night_end">밤이 끝날 때까지(%1$s)</string>
+    <string name="sn_no_timer">타이머 없음</string>
+    <string name="sn_ends_in">%1$d분 후 천천히 꺼짐</string>
+    <string name="sn_rest">화면 쉬게 하기</string>
+    <string name="sn_rest_det">화면은 어두워지고 소리는 계속됩니다</string>
+    <string name="sn_stop_det">지금 소리 끄기</string>
+    <string name="sn_footer">TV에서 직접 만들어요, 인터넷 없이. 작게 시작해 끝에 천천히 꺼집니다.</string>
+</resources>

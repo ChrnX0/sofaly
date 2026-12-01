@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ruído para dormir (SleepNoise, 01/12/2026): prateleira "Sons para dormir" da tela Rádio. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="sn_shelf">Slaapgeluiden</string>
+    <string name="sn_white">Witte ruis</string>
+    <string name="sn_pink">Roze ruis</string>
+    <string name="sn_brown">Bruine ruis</string>
+    <string name="sn_white_det">Gelijkmatig geruis dat stemmen en stappen maskeert</string>
+    <string name="sn_pink_det">Zachter, als aanhoudende regen</string>
+    <string name="sn_brown_det">Diep en zacht, als een verre waterval</string>
+    <string name="sn_until_night_end">Tot de nacht voorbij is (%1$s)</string>
+    <string name="sn_no_timer">Geen timer</string>
+    <string name="sn_ends_in">Dooft langzaam uit over %1$d min</string>
+    <string name="sn_rest">Scherm laten rusten</string>
+    <string name="sn_rest_det">Het scherm wordt donker, het geluid gaat door</string>
+    <string name="sn_stop_det">Zet het geluid nu uit</string>
+    <string name="sn_footer">Gemaakt op de tv zelf, zonder internet. Begint zacht en dooft aan het eind langzaam uit.</string>
+</resources>

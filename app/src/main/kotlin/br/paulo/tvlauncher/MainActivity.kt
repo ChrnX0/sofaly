@@ -106,6 +106,8 @@ import br.paulo.tvlauncher.home.sairAmbiente
 import br.paulo.tvlauncher.home.talvezPerguntarQuemVe
 import br.paulo.tvlauncher.home.teclaDoAmbiente
 import br.paulo.tvlauncher.home.voltarDuplo
+import br.paulo.tvlauncher.home.descansarAgora
+import br.paulo.tvlauncher.home.EXTRA_DESCANSAR
 import br.paulo.tvlauncher.home.vigiarTela
 import br.paulo.tvlauncher.listen.BarrasSom
 import br.paulo.tvlauncher.listen.OuvirEstado
@@ -749,6 +751,8 @@ class MainActivity : Activity() {
         super.onNewIntent(intent)
         // App travado por PIN aberto por outro caminho (busca, botão do controle, modo simples): pede o PIN aqui.
         br.paulo.tvlauncher.home.TravaCartaoTv.doIntent(intent)?.let { abrir(it); return }
+        // "Descansar a tela" do ruído para dormir (Rádio, no :player): protetor de tela agora, o som segue.
+        if (intent?.getBooleanExtra(EXTRA_DESCANSAR, false) == true) { intent.removeExtra(EXTRA_DESCANSAR); descansarAgora(); return }
         if (intent?.hasCategory(Intent.CATEGORY_HOME) == true) {
             sairAmbiente(animar = false)
             focoTopo = null

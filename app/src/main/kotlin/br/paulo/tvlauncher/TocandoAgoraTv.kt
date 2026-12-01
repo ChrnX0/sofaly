@@ -119,7 +119,11 @@ object TocandoAgoraTv {
 
     /** O nosso som (rádio), ou null. Leve: um arquivo pequeno e a lista de processos do app. */
     private fun nosso(ctx: Context): OuvirEstado.Estado? = runCatching { OuvirEstado.ler(ctx) }.getOrNull()
-    private fun rotuloNosso(ctx: Context, e: OuvirEstado.Estado) = ctx.getString(if (e.tipo == "podcast") R.string.pod_titulo else R.string.ra_coluna)
+    private fun rotuloNosso(ctx: Context, e: OuvirEstado.Estado) = ctx.getString(when (e.tipo) {
+        "podcast" -> R.string.pod_titulo
+        "ruido" -> R.string.sn_shelf   // ruído para dormir (SleepNoise, 01/12/2026)
+        else -> R.string.ra_coluna
+    })
     private fun jsonNosso(ctx: Context, e: OuvirEstado.Estado): JSONObject = JSONObject().put("app", rotuloNosso(ctx, e))
         .put("pacote", ctx.packageName).put("titulo", e.titulo).put("artista", e.detalhe).put("tocando", e.tocando)
         .put("nosso", true).put("tipo", e.tipo)

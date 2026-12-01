@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ruído para dormir (SleepNoise, 01/12/2026): prateleira "Sons para dormir" da tela Rádio. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="sn_shelf">Sunete pentru somn</string>
+    <string name="sn_white">Zgomot alb</string>
+    <string name="sn_pink">Zgomot roz</string>
+    <string name="sn_brown">Zgomot maro</string>
+    <string name="sn_white_det">Fâșâit uniform care acoperă vocile și pașii</string>
+    <string name="sn_pink_det">Mai blând, ca o ploaie constantă</string>
+    <string name="sn_brown_det">Grav și moale, ca o cascadă îndepărtată</string>
+    <string name="sn_until_night_end">Până se termină noaptea (%1$s)</string>
+    <string name="sn_no_timer">Fără cronometru</string>
+    <string name="sn_ends_in">Se stinge încet în %1$d min</string>
+    <string name="sn_rest">Odihnește ecranul</string>
+    <string name="sn_rest_det">Ecranul se întunecă, sunetul continuă</string>
+    <string name="sn_stop_det">Oprește sunetul acum</string>
+    <string name="sn_footer">Creat chiar de televizor, fără internet. Pornește încet și se stinge lent la final.</string>
+</resources>

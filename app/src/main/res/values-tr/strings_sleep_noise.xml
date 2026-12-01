@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ruído para dormir (SleepNoise, 01/12/2026): prateleira "Sons para dormir" da tela Rádio. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="sn_shelf">Uyku sesleri</string>
+    <string name="sn_white">Beyaz gürültü</string>
+    <string name="sn_pink">Pembe gürültü</string>
+    <string name="sn_brown">Kahverengi gürültü</string>
+    <string name="sn_white_det">Sesleri ve adımları bastıran düzgün hışırtı</string>
+    <string name="sn_pink_det">Daha yumuşak, sürekli yağmur gibi</string>
+    <string name="sn_brown_det">Derin ve yumuşak, uzaktaki bir şelale gibi</string>
+    <string name="sn_until_night_end">Gece bitene kadar (%1$s)</string>
+    <string name="sn_no_timer">Zamanlayıcı yok</string>
+    <string name="sn_ends_in">%1$d dk içinde yavaşça kısılır</string>
+    <string name="sn_rest">Ekranı dinlendir</string>
+    <string name="sn_rest_det">Ekran kararır, ses devam eder</string>
+    <string name="sn_stop_det">Sesi şimdi kapatır</string>
+    <string name="sn_footer">İnternetsiz, doğrudan TV\'de üretilir. Düşük başlar ve sonunda yavaşça kısılır.</string>
+</resources>

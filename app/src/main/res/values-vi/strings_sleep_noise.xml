@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ruído para dormir (SleepNoise, 01/12/2026): prateleira "Sons para dormir" da tela Rádio. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="sn_shelf">Âm thanh ru ngủ</string>
+    <string name="sn_white">Tiếng ồn trắng</string>
+    <string name="sn_pink">Tiếng ồn hồng</string>
+    <string name="sn_brown">Tiếng ồn nâu</string>
+    <string name="sn_white_det">Tiếng xì đều che tiếng nói và bước chân</string>
+    <string name="sn_pink_det">Êm hơn, như mưa đều</string>
+    <string name="sn_brown_det">Trầm và êm, như thác nước xa</string>
+    <string name="sn_until_night_end">Đến khi hết đêm (%1$s)</string>
+    <string name="sn_no_timer">Không hẹn giờ</string>
+    <string name="sn_ends_in">Nhỏ dần sau %1$d phút</string>
+    <string name="sn_rest">Cho màn hình nghỉ</string>
+    <string name="sn_rest_det">Màn hình tối đi, âm thanh vẫn phát</string>
+    <string name="sn_stop_det">Tắt âm thanh ngay</string>
+    <string name="sn_footer">Tạo ngay trên TV, không cần internet. Bắt đầu nhỏ và nhỏ dần ở cuối.</string>
+</resources>

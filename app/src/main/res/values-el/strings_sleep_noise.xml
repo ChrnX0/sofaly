@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ruído para dormir (SleepNoise, 01/12/2026): prateleira "Sons para dormir" da tela Rádio. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="sn_shelf">Ήχοι για ύπνο</string>
+    <string name="sn_white">Λευκός θόρυβος</string>
+    <string name="sn_pink">Ροζ θόρυβος</string>
+    <string name="sn_brown">Καφέ θόρυβος</string>
+    <string name="sn_white_det">Σταθερό σφύριγμα που καλύπτει φωνές και βήματα</string>
+    <string name="sn_pink_det">Πιο απαλός, σαν σταθερή βροχή</string>
+    <string name="sn_brown_det">Βαθύς και απαλός, σαν μακρινός καταρράκτης</string>
+    <string name="sn_until_night_end">Μέχρι να τελειώσει η νύχτα (%1$s)</string>
+    <string name="sn_no_timer">Χωρίς χρονόμετρο</string>
+    <string name="sn_ends_in">Σβήνει σιγά σε %1$d λεπτά</string>
+    <string name="sn_rest">Ξεκούραση οθόνης</string>
+    <string name="sn_rest_det">Η οθόνη σκοτεινιάζει, ο ήχος συνεχίζει</string>
+    <string name="sn_stop_det">Κλείνει τον ήχο τώρα</string>
+    <string name="sn_footer">Δημιουργείται από την ίδια την τηλεόραση, χωρίς internet. Ξεκινά χαμηλά και σβήνει σιγά στο τέλος.</string>
+</resources>
