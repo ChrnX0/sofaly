@@ -104,7 +104,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
                        val icone: ImageView, val nomeFoco: TextView, val rotulo: TextView?, val fora: TextView?,
                        val fundo: GradientDrawable, val conteudo: Boolean, val own: StripHome.Own?,
                        /** Pele do tema do sistema nos cards nossos (vidro, ícone na cor dele); null = o jeito antigo. */
-                       val tema: RowsHome.OwnLook? = null) {
+                       val tema: CardSkin.OwnLook? = null) {
         var pediu = false
         var temBanner = false
     }
@@ -676,7 +676,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             // Vidro escuro (o padrão) segue o tema do sistema, como os itens nossos das Fileiras (RowsHome.ownLook): no
             // Vidro colorido, vidro grafite com fio claro e o desenho do ícone na cor exclusiva dele.
             val tema = (item.icone as? IconeCruz)?.takeIf { own == StripHome.Own.DARK && o.mood != StripHome.Mood.TILE }
-                ?.let { RowsHome.ownLook(br.paulo.tvlauncher.settings.SystemLook.atual, it.tipo.name, RowsHome.DEFAULT) }
+                ?.let { CardSkin.ownLook(br.paulo.tvlauncher.settings.SystemLook.atual, it.tipo.name) }
             val fundo = GradientDrawable().apply {
                 cornerRadius = dp(o.raio)
                 setColor(when {

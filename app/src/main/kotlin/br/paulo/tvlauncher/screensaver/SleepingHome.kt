@@ -187,7 +187,7 @@ class SleepingHome(private val ctx: Context) {
         val fotoDaBarra = br.paulo.tvlauncher.home.StripBackground.choice(ctx).takeIf {
             // Fileiras também (28/11/2026: a home nas Fileiras mostra a foto, o descanso caía no fundo escuro do tema)
             (v == BG_HOME || v == BG_PHOTOS) &&
-                (br.paulo.tvlauncher.home.BottomBar.strip(ctx) || br.paulo.tvlauncher.home.BottomBar.rows(ctx)) &&
+                br.paulo.tvlauncher.home.BottomBar.strip(ctx) &&
                 it != br.paulo.tvlauncher.home.StripBackground.Choice.THEME
         }
         val fundo = when {
@@ -477,7 +477,7 @@ class SleepingHome(private val ctx: Context) {
         val tema = br.paulo.tvlauncher.settings.SystemLook.atual
         addView(ImageView(ctx).apply {
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-            background = if (tema.vidro) Estilo.fundo(ctx, placa, 12, br.paulo.tvlauncher.home.RowsHome.VIDRO_FIO)
+            background = if (tema.vidro) Estilo.fundo(ctx, placa, 12, br.paulo.tvlauncher.home.CardSkin.VIDRO_FIO)
                 else Estilo.fundo(ctx, placa, 12)
             setImageDrawable(br.paulo.tvlauncher.home.IconeLinha(tipo, corDada = traco))
             val m = dp(9); setPaddingRelative(m, m, m, m)

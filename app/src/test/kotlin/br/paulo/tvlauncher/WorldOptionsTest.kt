@@ -39,12 +39,6 @@ class WorldOptionsTest {
         assertEquals(uso.toSet(), a.toSet())
     }
 
-    @Test fun tamanhoPorCategoriaGuarda() {
-        val o = Options(size = 3)
-        assertEquals(3, Rules.read(Rules.write(o)).size)
-        assertNull(Rules.read("""{"sort":"usage"}""").size)
-    }
-
     @Test fun moverNasPontas() {
         assertEquals(listOf("b", "a", "c"), Rules.move(listOf("a", "b", "c"), "b", -1))
         assertEquals(listOf("a", "b", "c"), Rules.move(listOf("a", "b", "c"), "a", -1))

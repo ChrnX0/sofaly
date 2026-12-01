@@ -98,16 +98,6 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
             CAT_DIREITA, CAT_L, FOLGA_CAT, TEXTO_TETO)
         const val TELA_L = 960f
         const val TELA_A = 540f
-        // ---- "Barra embaixo" (BottomBar, 23/11/2026; visual com referências do Mobbin: Quizlet/Tubi na categoria escolhida,
-        // Hulu na barra de largura toda, Apple Music no título da linha com "›").
-        const val BARRA_MARGEM = 48f     // das bordas da tela até a placa da barra
-        const val BARRA_BAIXO = 28f      // da borda de baixo até a placa
-        const val BARRA_PLACA_A = 132f   // altura da placa das categorias
-        const val BARRA_APPS_VAO = 44f   // da placa até o pé da linha de apps (cabe o nome do app escolhido)
-        const val BARRA_PASSO_APPS = 150f // entre os centros dos apps na linha
-        const val BARRA_ESCALA_APP = 0.8f // app fora da escolha na linha
-        const val BARRA_ALFA_APP = 0.7f
-        const val BARRA_ALFA_CAT = 0.8f   // categoria não escolhida
         // ---- fontes (sp): tabela do estudo 32 / 20 / 16 / 18
         const val FONTE_ESCOLHIDO = 32f // nome do item escolhido (fora da escolha fica 0,6 x = ~19)
         const val FONTE_ROTULO = CrossLook.FONTE_ROTULO   // nome da categoria em foco
@@ -187,15 +177,6 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
     var ultimoAberto: String? = null
 
     /**
-     * "Barra embaixo" ([BottomBar]): as categorias paradas na linha de baixo e a linha de apps só com ▲. Quem usa define
-     * antes de montar; trocar depois refaz o lugar de tudo (a MainActivity refaz a HOME quando o ajuste muda).
-     */
-    var barra = false
-        set(v) { if (field == v) return; field = v; naApps = false; aplicarModo(); posicionar(animar = false) }
-    /** Na barra: a linha de apps está aberta (o foco está num app) ou fechada (o foco está na categoria). */
-    private var naApps = false
-
-    /**
      * "Barra única" ([StripHome], 24/11/2026): mundo acima (▲ ▼) e uma linha de cards embaixo (◀ ▶). O desenho é do
      * [StripLayer]; o estado e as teclas continuam aqui. Quem usa define antes de montar.
      */
@@ -208,28 +189,13 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
     /** Banner de TV de um item da barra única (só apps); quem usa responde na thread principal. */
     var bannerDe: ((Item, (Drawable?) -> Unit) -> Unit)?
         get() = strip.bannerDe
-        set(v) { strip.bannerDe = v; rows.bannerDe = v }
-    /**
-     * "Fileiras" ([RowsHome], 26/11/2026, clone do Projectivy): uma fileira por categoria. Usa as teclas e o estado da
-     * barra única ([faixa] fica ligada junto); só o desenho muda ([RowsLayer]).
-     */
-    var fileiras = false
-        set(v) { if (field == v) return; field = v; aplicarModo(); posicionar(animar = false) }
+        set(v) { strip.bannerDe = v }
     /**
      * Atualização de relógio (a barra de progresso anda a cada minuto): troca textos e barras no lugar, sem anunciar o
      * item em foco de novo (TalkBack/"Ler o foco") nem rodar aoMudar (arte, vitrine, mundo na ilha). Revisão, 30/11/2026.
-     * Campo simples, sem setter: o #754 pôs este campo entre `fileiras` e o setter dela, e o tique passou a refazer o modo.
+     * Campo simples, sem setter (o #754 mostrou que um setter aqui refaz o modo a cada tique).
      */
     var silencioso = false
-    var opcoesFileiras: RowsHome.Options
-        get() = rows.opcoes
-        set(v) { rows.opcoes = v; if (fileiras) posicionar(animar = false) }
-    /** Engrenagem da pílula do alto nas Fileiras (abre as Configurações). */
-    var aoEngrenagem: (() -> Unit)?
-        get() = rows.aoEngrenagem
-        set(v) { rows.aoEngrenagem = v }
-    /** A engrenagem das Fileiras, para o ▲ da 1ª fileira chegar nela. */
-    internal fun engrenagem(): View = rows.engrenagem
     /** Distância (dp) do pé da tela até o topo da linha do mundo, a cada mudança (camada dos widgets). */
     var aoMudarBase: ((Float) -> Unit)?
         get() = strip.aoMudarBase
@@ -243,16 +209,9 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
     private var assinatura: List<String>? = null
 
     private val viewsCat = ArrayList<View>()
-    /** A camada da barra única ([faixa]); some nos outros jeitos. */
+    /** A camada da barra única ([faixa]). */
     private val strip: StripLayer
-    /** A camada das Fileiras ([fileiras]). */
-    private lateinit var rows: RowsLayer
     private val veu: View
-    private val placa: View
-    private val realce: View
-    /** Barra embaixo: "Ouvir ›" acima da linha de apps e o nome do app escolhido embaixo dele. */
-    private val tituloApps: TextView
-    private val nomeApp: TextView
     private val viewsItem = ArrayList<List<ItemView>>()
     private val rotulo: TextView
     /** "3 de 9" ao lado do nome da categoria: quanto falta na coluna (estudo da HOME, onda 2). */
@@ -322,16 +281,6 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
             background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(0xCC121212.toInt(), 0x99121212.toInt(), 0x00121212))
         }
         addView(veu, LayoutParams(dpi(600), LayoutParams.MATCH_PARENT))
-        // Barra embaixo: a placa (vidro escuro de cantos redondos, largura toda) e o realce da categoria escolhida.
-        // Ficam atrás das categorias (que entram depois, em [definir]); somem na cruz.
-        placa = View(ctx).apply {
-            background = GradientDrawable().apply { cornerRadius = dp(28f); setColor(0xB30B0B0B.toInt()); setStroke(dpi(1), 0x14FFFFFF) }
-            visibility = View.GONE
-            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-        }
-        addView(placa, LayoutParams(dpi((TELA_L - 2 * BARRA_MARGEM).toInt()), dpi(BARRA_PLACA_A.toInt())))
-        realce = View(ctx).apply { visibility = View.GONE; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }
-        addView(realce, LayoutParams(dpi(150), dpi((BARRA_PLACA_A - 16f).toInt())))
         rotulo = TextView(ctx).apply {
             setTextSize(TypedValue.COMPLEX_UNIT_SP, FONTE_ROTULO)
             // Régua de estilo (22/11/2026): o nome do mundo em creme 72%, leve e sem espaçamento; o laranja ficou só
@@ -385,51 +334,22 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         addView(detalhe, LayoutParams(dpi(DETALHE_L), LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.END).apply {
             marginEnd = dpi(DETALHE_MARGEM); topMargin = dpi(DETALHE_TOPO)
         })
-        tituloApps = TextView(ctx).apply {
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, FONTE_ROTULO)
-            setTextColor(Estilo.TEXTO)
-            typeface = fonteForte
-            maxLines = 1
-            includeFontPadding = false
-            setShadowLayer(dp(6f), 0f, 0f, 0x99000000.toInt())
-            alpha = 0f; visibility = View.GONE
-            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-        }
-        addView(tituloApps, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
-        nomeApp = TextView(ctx).apply {
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, FONTE_CATEGORIA)
-            setTextColor(Estilo.TEXTO)
-            typeface = fonte
-            maxLines = 1
-            ellipsize = TextUtils.TruncateAt.END
-            gravity = Gravity.CENTER_HORIZONTAL
-            includeFontPadding = false
-            setShadowLayer(dp(6f), 0f, 0f, 0x99000000.toInt())
-            alpha = 0f; visibility = View.GONE
-            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-        }
-        addView(nomeApp, LayoutParams(dpi(BARRA_PASSO_APPS.toInt() + 40), LayoutParams.WRAP_CONTENT))
         strip = StripLayer(ctx).apply { visibility = View.GONE }
         addView(strip, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
-        rows = RowsLayer(ctx).apply { visibility = View.GONE }
-        addView(rows, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
         setOnFocusChangeListener { _, tem -> posicionar(animar = false); anunciar(); atualizarDetalhe(); if (tem) dicaDepois() else esconderDica() }
     }
 
-    /** Mostra as peças de um jeito e esconde as do outro (cruz: véu, nome do mundo, seta; barra: placa, realce, títulos). */
+    /** Mostra as peças de um jeito e esconde as do outro (cruz: véu, nome do mundo, seta; barra única: só a camada dela). */
     private fun aplicarModo() {
-        veu.visibility = if (barra || faixa) View.GONE else View.VISIBLE
-        for (v in listOf(placa, realce, tituloApps, nomeApp)) v.visibility = if (barra && !faixa) View.VISIBLE else View.GONE
-        cabecalho.alpha = if (barra || faixa) 0f else 1f
-        if (barra || faixa) esconderDica()
-        for (l in viewsItem) for (iv in l) textosDe(iv)?.alpha = if (barra) 0f else 1f
+        veu.visibility = if (faixa) View.GONE else View.VISIBLE
+        cabecalho.alpha = if (faixa) 0f else 1f
+        if (faixa) esconderDica()
         // Barra única: as peças da cruz ficam fora (não desenham); só a camada dela aparece.
         val cruzVis = if (faixa) View.GONE else View.VISIBLE
         for (v in viewsCat) v.visibility = cruzVis
         for (l in viewsItem) for (iv in l) iv.raiz.visibility = cruzVis
         if (::cabecalho.isInitialized) cabecalho.visibility = if (faixa) View.GONE else View.VISIBLE
-        strip.visibility = if (faixa && !fileiras) View.VISIBLE else View.GONE
-        if (::rows.isInitialized) rows.visibility = if (faixa && fileiras) View.VISIBLE else View.GONE
+        strip.visibility = if (faixa) View.VISIBLE else View.GONE
         if (faixa) { detalhe.animate().cancel(); detalhe.alpha = 0f }
     }
 
@@ -447,8 +367,7 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
             val antes = itemAtual()
             cats = novas
             for ((j, c) in novas.withIndex()) for ((i, it) in c.itens.withIndex()) preencher(viewsItem[j][i], it)
-            if (faixa && !fileiras) strip.atualizarTexto(cats, estado.cat)
-            if (faixa && fileiras && ::rows.isInitialized) rows.atualizarBarras(cats)
+            if (faixa) strip.atualizarTexto(cats, estado.cat)
             // O item em foco mudou de texto ou ícone (canal novo, episódio novo): a arte e o TalkBack acompanham.
             val agora = itemAtual()
             val mudou = agora != null && (antes?.nome != agora.nome || antes.sub != agora.sub || antes.icone !== agora.icone || antes.situacao != agora.situacao)
@@ -478,7 +397,7 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         viewsCat.clear(); viewsItem.clear()
         for (c in novas) {
             viewsCat += criarCategoria(c).also { addView(it, LayoutParams(dpi(150), LayoutParams.WRAP_CONTENT)) }
-            viewsItem += c.itens.map { item -> criarItem().also { preencher(it, item); addView(it.raiz, LayoutParams(dpi(LARGURA_ITEM), dpi(ICONE_A + SUB_SOBRA))); if (barra) textosDe(it)?.alpha = 0f } }
+            viewsItem += c.itens.map { item -> criarItem().also { preencher(it, item); addView(it.raiz, LayoutParams(dpi(LARGURA_ITEM), dpi(ICONE_A + SUB_SOBRA))) } }
         }
         if (faixa) aplicarModo()
         posicionar(animar = false)
@@ -496,10 +415,8 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         // se refaz pelo último uso). Fica pendente e [atualizar] foca nele assim que ele aparecer.
         val e = CruzLogica.focar(mapa, estado, u.substringAfter('|'), cat) ?: run { voltarPendente = true; return }
         voltarPendente = false
-        // Na barra, voltando de um app a linha de apps fica aberta no app que estava aberto (dá para ver onde se está).
-        if (e == estado && (!barra || naApps)) return
+        if (e == estado) return
         estado = e
-        if (barra) naApps = true
         posicionar(animar = false); avisarMudanca()
     }
 
@@ -516,13 +433,13 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
     fun pararDeMover(): Boolean {
         if (movendo == null) return false
         movendo = null; aoMover = null
-        if (fileiras) rows.fimDoAviso() else strip.aviso(itemAtual()?.nome.orEmpty(), 1)
+        strip.aviso(itemAtual()?.nome.orEmpty(), 1)
         return true
     }
     private fun avisoDeMover() {
         // Na tela só o nome do card que anda (Paulo, 26/11/2026: dicas de teclas saem de tudo); as teclas ficam para o leitor de tela.
         val nome = itemAtual()?.nome.orEmpty()
-        if (fileiras) rows.aviso(nome, MOVER_AVISO_MS) else if (faixa) strip.aviso(nome, MOVER_AVISO_MS)
+        if (faixa) strip.aviso(nome, MOVER_AVISO_MS)
         announceForAccessibility(context.getString(R.string.rw_reordenar_dica))
     }
 
@@ -533,7 +450,7 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
     fun marcarAberto(itemId: String) { ultimoAberto = "|$itemId" }
 
     /** HOME: Assistir; HOME de novo: a TV. */
-    fun home() { if (barra && !faixa) teclaBarra(CruzLogica.Tecla.HOME) else aplicar(CruzLogica.Tecla.HOME) }
+    fun home() { aplicar(CruzLogica.Tecla.HOME) }
 
     fun itemAtual(): Item? = cats.getOrNull(estado.cat)?.itens?.getOrNull(estado.sel.getOrElse(estado.cat) { 0 })
     fun categoriaAtual(): Categoria? = cats.getOrNull(estado.cat)
@@ -568,7 +485,6 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
             return true
         }
         if (faixa) return teclaFaixa(t)
-        if (barra) return teclaBarra(t)
         if (t == CruzLogica.Tecla.CIMA && CruzLogica.passo(mapa, estado, t) is CruzLogica.Resultado.SubirTopo) {
             aoSubirTopo?.invoke(repeticao)
             return false   // o Android procura o foco acima (a barra de cima)
@@ -579,7 +495,6 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
 
     override fun onKeyLongPress(keyCode: Int, event: KeyEvent): Boolean {
         if (keyCode != KeyEvent.KEYCODE_DPAD_CENTER && keyCode != KeyEvent.KEYCODE_ENTER && keyCode != KeyEvent.KEYCODE_NUMPAD_ENTER) return false
-        if (barra && !faixa && !naApps) return false   // na linha das categorias o OK só abre a linha de apps
         val op = itemAtual()?.opcoes ?: return false   // sem opções: o soltar abre normalmente
         op()
         return true
@@ -589,25 +504,7 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         val ok = keyCode == KeyEvent.KEYCODE_DPAD_CENTER || keyCode == KeyEvent.KEYCODE_ENTER || keyCode == KeyEvent.KEYCODE_NUMPAD_ENTER
         if (!ok) return super.onKeyUp(keyCode, event)
         if (movendo != null) { pararDeMover(); return true }   // OK termina o reordenar (não abre o app)
-        if (event.isTracking && !event.isCanceled) { if (barra && !faixa) teclaBarra(CruzLogica.Tecla.OK) else aplicar(CruzLogica.Tecla.OK) }
-        return true
-    }
-
-    /**
-     * Uma tecla na barra embaixo: [BottomBar.passo] traduz para a tecla da cruz (◀ ▶ nos apps = ▲ ▼ da coluna), abre
-     * ou fecha a linha de apps. Devolve false só no ▲ que sai para a barra de cima (o Android procura o foco acima).
-     */
-    private fun teclaBarra(t: CruzLogica.Tecla): Boolean {
-        val p = BottomBar.passo(t, naApps, estado.sel.getOrElse(estado.cat) { 0 })
-        if (p.subirTopo) { aoSubirTopo?.invoke(repeticao); return false }
-        val mudouLinha = p.naApps != naApps
-        naApps = p.naApps
-        p.tecla?.let { aplicar(it) }
-        if (mudouLinha) {
-            if (repeticao == 0) aoSom?.invoke(SonsCruz.Som.ANDAR, categoriaAtual()?.cat)
-            rigidez = MOLA_W; amortecer = MOLA_AMORTECE; semOnda = false
-            posicionar(animar = true); anunciar(); atualizarDetalhe()
-        } else if (p.tecla == null && repeticao == 0) aoSom?.invoke(SonsCruz.Som.BORDA, categoriaAtual()?.cat)
+        if (event.isTracking && !event.isCanceled) { aplicar(CruzLogica.Tecla.OK) }
         return true
     }
 
@@ -618,8 +515,8 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
     private fun teclaFaixa(t: CruzLogica.Tecla): Boolean {
         val sel = estado.sel.getOrElse(estado.cat) { 0 }
         val n = categoriaAtual()?.itens?.size ?: 0
-        // Grade: a barra tem a de 2 linhas do jeito dos cards; as Fileiras, as linhas do mundo (menu do mundo)
-        val linhas = categoriaAtual()?.let { if (fileiras) WorldOptions.of(context, it.cat).lines else if (strip.formato(it.cat).grade) 2 else 1 } ?: 1
+        // Grade de 2 linhas (jeito dos cards): ◀ ▶ andam por coluna
+        val linhas = categoriaAtual()?.let { if (strip.formato(it.cat).grade) 2 else 1 } ?: 1
         val p = StripHome.passo(t, estado.cat, sel, n, linhas = linhas)
         if (p.subirTopo) { aoSubirTopo?.invoke(repeticao); return false }
         p.paraSel?.let { irParaFaixa(it); return true }
@@ -678,7 +575,6 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
 
     /** O ícone do item escolhido "aperta" e volta: o toque foi entendido, no mesmo quadro. */
     private fun apertar() {
-        if (faixa && fileiras) { rows.apertar(estado.cat, estado.sel.getOrElse(estado.cat) { 0 }); return }
         if (faixa) { strip.apertar(estado.sel.getOrElse(estado.cat) { 0 }); return }
         val iv = viewAtual() ?: return
         if (semAnimacao()) return
@@ -695,7 +591,7 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
      * destaque por [NAO_ABRIU_MS], e o leitor de tela fala. Depois volta ao texto de antes.
      */
     fun naoAbriu() {
-        if (faixa) { context.getString(R.string.cruz_nao_abriu).let { if (fileiras) rows.aviso(it, NAO_ABRIU_MS) else strip.aviso(it, NAO_ABRIU_MS); announceForAccessibility(it) }; return }
+        if (faixa) { context.getString(R.string.cruz_nao_abriu).let { strip.aviso(it, NAO_ABRIU_MS); announceForAccessibility(it) }; return }
         val iv = viewAtual() ?: return
         val aviso = context.getString(R.string.cruz_nao_abriu)
         iv.sub.text = aviso
@@ -718,7 +614,7 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
     private val mostrarDica = Runnable {
         val n = categoriaAtual()?.itens?.size ?: 0
         val sel = estado.sel.getOrElse(estado.cat) { 0 }
-        val tem = !barra && !faixa && sel + ALFA_COLUNA.keys.max() < n - 1 && (hasFocus() || isFocused)
+        val tem = !faixa && sel + ALFA_COLUNA.keys.max() < n - 1 && (hasFocus() || isFocused)
         maisAbaixo.animate().cancel()
         if (tem) maisAbaixo.animate().alpha(0.8f).setDuration(if (semAnimacao()) 0L else 300L).start() else maisAbaixo.alpha = 0f
     }
@@ -769,15 +665,14 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
     // ---- detalhes no canto de baixo
 
     private val mostrarDetalhe = Runnable {
-        if (faixa || (barra && !naApps)) { detalhe.animate().cancel(); detalhe.alpha = 0f; detalhe.text = ""; return@Runnable }
+        if (faixa) { detalhe.animate().cancel(); detalhe.alpha = 0f; detalhe.text = ""; return@Runnable }
         val i = itemAtual()
         val iv = viewAtual()
         val linhas = if (i == null || iv == null || !(hasFocus() || isFocused)) emptyList() else {
             val p = CruzLogica.partes(i.sub, CruzLogica.tirarDoItem(i.situacao))
             val cortada = p.principal.isNotEmpty() && android.text.StaticLayout.Builder
                 .obtain(p.principal, 0, p.principal.length, iv.sub.paint, dpi(TEXTO_MAX)).setIncludePad(false).build().lineCount > ITEM_LINHAS
-            // Barra embaixo: a linha de baixo do item não aparece; sem isto o título ("Faces da Verdade") sumia da tela (Sala 24/11/2026).
-            CruzLogica.detalhes(p, principalCortada = cortada || barra)
+            CruzLogica.detalhes(p, principalCortada = cortada)
         }
         val s = i?.situacao?.takeIf { it.texto.isNotBlank() && iv != null && (hasFocus() || isFocused) }
         // Nome que não coube ("What universal fre…", visto na Sala 18/11/2026 no Continuar): vai inteiro no topo do canto.
@@ -949,18 +844,11 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
 
     /** Põe cada view no lugar do estado atual (animado ou de uma vez). */
     private fun posicionar(animar: Boolean) {
-        if (faixa && fileiras) {
-            rows.nivel = if (semAnimacao()) MovimentoAdaptativo.Nivel.PARADO else nivel
-            rows.lembrar(estado.sel)
-            rows.mostrar(cats, estado.cat, estado.sel.getOrElse(estado.cat) { 0 }, hasFocus() || isFocused, animar)
-            return
-        }
         if (faixa) {
             strip.nivel = if (semAnimacao()) MovimentoAdaptativo.Nivel.PARADO else nivel
             strip.mostrar(cats, estado.cat, estado.sel.getOrElse(estado.cat) { 0 }, hasFocus() || isFocused, animar, direcaoFaixa)
             return
         }
-        if (barra) { posicionarBarra(animar); return }
         posicionarRotulo(animar)
         val f = estado.cat
         val focada = hasFocus() || isFocused
@@ -1028,103 +916,10 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
     /** Altura da tela em dp (a TV é 960 x 540; antes de medir, vale isso). */
     private fun telaA() = if (height > 0) height / dm.density else TELA_A
 
-    /**
-     * A barra embaixo ([BottomBar]): as categorias espalhadas por igual na placa de baixo (largura toda) e, com a linha
-     * aberta, os apps da categoria numa linha acima dela, o escolhido inteiro e os outros em 80%. Mesmas molas da cruz.
-     */
-    private fun posicionarBarra(animar: Boolean) {
-        val f = estado.cat
-        val focada = hasFocus() || isFocused
-        val semMovimento = semAnimacao()
-        semMov = semMovimento
-        val nivelAgora = if (semMovimento) MovimentoAdaptativo.Nivel.PARADO else nivel
-        val descEsc = MovimentoAdaptativo.descansoEscolhido(nivelAgora)
-        val n = viewsCat.size.coerceAtLeast(1)
-        val largura = TELA_L - 2 * BARRA_MARGEM
-        val slot = largura / n
-        val yPlaca = telaA() - BARRA_BAIXO - BARRA_PLACA_A
-        placa.translationX = dp(BARRA_MARGEM); placa.translationY = dp(yPlaca)
-        val catTopo = yPlaca + (BARRA_PLACA_A - (CAT_A + 30f)) / 2f
-        fun centro(j: Int) = BARRA_MARGEM + slot * (j + 0.5f)
-        for ((j, v) in viewsCat.withIndex()) {
-            val sel = j == f
-            mover(v, dp(centro(j) - 75f), dp(catTopo), if (sel) 1f else BARRA_ALFA_CAT, 1f, animar)
-            // Escolhida: nome na cor da categoria sobre o fundo leve dela (Quizlet/Tubi no Mobbin); as outras em creme.
-            val cor = if (sel) BottomBar.cor(cats.getOrNull(j)?.cat) else COR_CATEGORIA
-            ((v as? ViewGroup)?.getChildAt(1) as? TextView)?.let { if (it.currentTextColor != cor) it.setTextColor(cor) }
-            // O ícone fica com as cores dele (conjuntos Vintage, Joia e Fotorrealista são coloridos); só o nome muda de cor.
-            ((v as? ViewGroup)?.getChildAt(0) as? ImageView)?.let { iv ->
-                (iv.drawable as? IconeCruz)?.animar(sel && focada && !naApps && descEsc != null, descEsc ?: IconeCruz.DESCANSO_ESCOLHIDO_MS)
-            }
-        }
-        // O realce da escolhida: fundo leve na cor dela; o anel laranja só com o foco na barra (linha de apps fechada).
-        val rl = minOf(slot - 12f, 176f)
-        (realce.layoutParams as LayoutParams).let { if (it.width != dpi(rl.toInt())) { it.width = dpi(rl.toInt()); realce.layoutParams = it } }
-        val corCat = BottomBar.cor(cats.getOrNull(f)?.cat)
-        val anel = focada && !naApps && (hasWindowFocus() || br.paulo.tvlauncher.FineTuneActivity.aberto)
-        realce.background = GradientDrawable().apply {
-            cornerRadius = dp(br.paulo.tvlauncher.Estilo.RAIO.toFloat())
-            setColor(Estilo.alfa(corCat, 0x29))
-            if (anel) setStroke(dpi(3), Estilo.ACENTO)
-        }
-        mover(realce, dp(centro(f) - rl / 2f), dp(yPlaca + 8f), 1f, 1f, animar)
-        // A linha de apps: o pé do ícone escolhido fica BARRA_APPS_VAO acima da placa.
-        val topoApps = yPlaca - BARRA_APPS_VAO - ICONE_A
-        val cabem = (largura / BARRA_PASSO_APPS).toInt().coerceAtLeast(1)
-        for ((j, lista) in viewsItem.withIndex()) {
-            val sel = estado.sel.getOrElse(j) { 0 }
-            val aberta = naApps && j == f
-            val ini = BottomBar.primeiro(sel, lista.size, cabem)
-            for ((i, iv) in lista.withIndex()) {
-                iv.traco.alpha = 0f
-                iv.sub.alpha = 0f
-                haloDe(iv.icone)?.alpha = 0
-                textosDe(iv)?.let { if (it.alpha != 0f) it.alpha = 0f }
-                if (!aberta) {
-                    // linha fechada: os apps se recolhem na categoria deles e somem
-                    mover(iv.raiz, dp(centro(j) - ICONE_L * BARRA_ESCALA_APP / 2f), dp(catTopo), 0f, BARRA_ESCALA_APP, animar)
-                    if (iv.icone.isActivated) iv.icone.isActivated = false
-                    (iv.icone.drawable as? IconeCruz)?.animar(false)
-                    continue
-                }
-                val escolhido = i == sel
-                val visivel = i - ini in 0 until cabem
-                val esc = if (escolhido) 1f else BARRA_ESCALA_APP
-                val cx = BARRA_MARGEM + BARRA_PASSO_APPS * (i - ini + 0.5f)
-                // pivô do item = (0, meio do ícone): x é a borda esquerda do ícone já na escala
-                val alfa = if (!visivel) 0f else if (escolhido) (if (focada) 1f else ALFA_ESCOLHIDO_FORA) else BARRA_ALFA_APP
-                mover(iv.raiz, dp(cx - ICONE_L * esc / 2f), dp(topoApps), alfa, esc, animar, onda(kotlin.math.abs(i - sel)))
-                val aceso = escolhido && focada
-                if (iv.icone.isActivated != aceso) iv.icone.isActivated = aceso
-                (iv.icone.drawable as? IconeCruz)?.animar(aceso && descEsc != null, descEsc ?: IconeCruz.DESCANSO_ESCOLHIDO_MS, if (animar) ICONE_ESPERA_MS else 0L)
-                if (escolhido) {
-                    nomeApp.text = cats.getOrNull(j)?.itens?.getOrNull(i)?.nome.orEmpty()
-                    nomeApp.translationX = dp(cx) - (nomeApp.layoutParams.width / 2f)
-                    nomeApp.translationY = dp(topoApps + ICONE_A + 8f)
-                }
-            }
-        }
-        // "Ouvir ›" acima da linha (Apple Music no Mobbin) e o nome do escolhido embaixo dele: só com a linha aberta.
-        tituloApps.text = cats.getOrNull(f)?.nome?.let { "$it  ›" }.orEmpty()
-        tituloApps.translationX = dp(BARRA_MARGEM + 8f)
-        tituloApps.translationY = dp(topoApps - 44f)
-        val alvo = if (naApps) 1f else 0f
-        for (v in listOf(tituloApps, nomeApp)) {
-            if (v.alpha == alvo) continue
-            if (animar && !semMovimento) v.animate().alpha(alvo).setDuration(if (naApps) 220L else 120L).start()
-            else { v.animate().cancel(); v.alpha = alvo }
-        }
-    }
-
     /** Para o teste de tela da barra única: a linha do mundo, a descrição e os cards visíveis. */
     internal fun linhaDoMundo(): View = strip.linhaDoMundo()
     internal fun descricaoDoMundo(): TextView = strip.descricao()
-    internal fun cardsDaFaixa(): List<View> = if (fileiras) rows.cardsVisiveis() else strip.cardsVisiveis()
-    /** Para o teste de tela das Fileiras: o nome grande do card em foco. */
-    internal fun nomeDoFoco(): TextView = rows.nomeDoFoco()
-
-    /** Para o teste de tela: a linha de apps da barra está aberta. */
-    internal fun appsAbertos(): Boolean = barra && naApps
+    internal fun cardsDaFaixa(): List<View> = strip.cardsVisiveis()
 
     /** Para o teste de tela: o nome do mundo em foco ("ASSISTIR  1 de 4"). */
     internal fun rotuloAtual(): View = cabecalho
@@ -1308,5 +1103,5 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         info.isClickable = true
     }
 
-    override fun performClick(): Boolean { super.performClick(); if (barra && !faixa) teclaBarra(CruzLogica.Tecla.OK) else aplicar(CruzLogica.Tecla.OK); return true }
+    override fun performClick(): Boolean { super.performClick(); aplicar(CruzLogica.Tecla.OK); return true }
 }
