@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.DeviceName
 import br.paulo.tvlauncher.mcp.McpSchema.enumS
 import br.paulo.tvlauncher.mcp.McpSchema.s
 import br.paulo.tvlauncher.TvNotice
@@ -398,7 +399,7 @@ object McpPoder {
         fun mb(b: Long) = b / (1024 * 1024)
         return JSONObject()
             .put("aparelho", "${Build.MANUFACTURER} ${Build.MODEL}")
-            .put("nome", android.provider.Settings.Global.getString(app.contentResolver, "device_name") ?: JSONObject.NULL)
+            .put("nome", DeviceName.of(app) ?: JSONObject.NULL)
             .put("android", "${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
             .put("launcher", "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
             .put("memoria_mb", JSONObject().put("total", mb(mem.totalMem)).put("livre", mb(mem.availMem)).put("pouca", mem.lowMemory))

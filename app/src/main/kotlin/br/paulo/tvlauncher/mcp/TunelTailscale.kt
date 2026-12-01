@@ -1,9 +1,9 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.DeviceName
 import android.content.Context
 import android.net.ConnectivityManager
 import android.os.SystemClock
-import android.provider.Settings
 import android.util.Log
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.KeystoreAes
@@ -40,7 +40,7 @@ object TunelTailscale {
      * dele) até alguém pedir a troca ([trocarPrefixo]). A escolha fica gravada na 1ª vez e não muda sozinha.
      */
     fun nomeNo(ctx: Context): String =
-        NomeNo.montar(runCatching { Settings.Global.getString(ctx.contentResolver, "device_name") }.getOrNull(), prefixo(ctx))
+        NomeNo.montar(DeviceName.of(ctx), prefixo(ctx))
 
     /** "sofaly" ou "onetv" (ver [nomeNo]). */
     fun prefixo(ctx: Context): String {

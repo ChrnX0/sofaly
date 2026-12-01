@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.Markup
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.io.InputStream
@@ -172,16 +173,6 @@ object DavLogica {
         return sb.toString()
     }
 
-    fun escaparXml(t: String): String {
-        val sb = StringBuilder(t.length + 16)
-        for (ch in t) when (ch) {
-            '&' -> sb.append("&amp;"); '<' -> sb.append("&lt;"); '>' -> sb.append("&gt;")
-            '"' -> sb.append("&quot;"); '\'' -> sb.append("&apos;")
-            else -> sb.append(ch)
-        }
-        return sb.toString()
-    }
-
     /** Data no formato do HTTP (RFC 1123), sempre em GMT e em inglês: "Sat, 14 Nov 2026 19:50:29 GMT". */
     fun dataHttp(ms: Long): String = SimpleDateFormat("EEE, dd MMM yyyy HH:mm:ss 'GMT'", Locale.US)
         .apply { timeZone = TimeZone.getTimeZone("GMT") }.format(Date(ms))
@@ -215,14 +206,14 @@ object DavLogica {
         sb.append("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<D:multistatus xmlns:D=\"DAV:\">\n")
         itens.forEachIndexed { n, i ->
             val nome = i.rel.substringAfterLast('/')
-            sb.append("<D:response><D:href>").append(escaparXml(href(i.rel, i.pasta))).append("</D:href><D:propstat><D:prop>")
-            sb.append("<D:displayname>").append(escaparXml(if (i.rel.isEmpty()) "TV" else nome)).append("</D:displayname>")
+            sb.append("<D:response><D:href>").append(Markup.escape(href(i.rel, i.pasta))).append("</D:href><D:propstat><D:prop>")
+            sb.append("<D:displayname>").append(Markup.escape(if (i.rel.isEmpty()) "TV" else nome)).append("</D:displayname>")
             if (i.pasta) sb.append("<D:resourcetype><D:collection/></D:resourcetype>")
             else {
                 sb.append("<D:resourcetype/>")
                 sb.append("<D:getcontentlength>").append(i.tamanho).append("</D:getcontentlength>")
-                sb.append("<D:getcontenttype>").append(escaparXml(tipo(nome))).append("</D:getcontenttype>")
-                sb.append("<D:getetag>").append(escaparXml(etag(i))).append("</D:getetag>")
+                sb.append("<D:getcontenttype>").append(Markup.escape(tipo(nome))).append("</D:getcontenttype>")
+                sb.append("<D:getetag>").append(Markup.escape(etag(i))).append("</D:getetag>")
             }
             sb.append("<D:getlastmodified>").append(dataHttp(i.modificado)).append("</D:getlastmodified>")
             sb.append("<D:creationdate>").append(dataIso(i.modificado)).append("</D:creationdate>")
@@ -253,9 +244,9 @@ object DavLogica {
     fun lockXml(token: String, rel: String, pasta: Boolean, dono: String?, segundos: Int): String =
         "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<D:prop xmlns:D=\"DAV:\"><D:lockdiscovery><D:activelock>" +
             "<D:locktype><D:write/></D:locktype><D:lockscope><D:exclusive/></D:lockscope><D:depth>0</D:depth>" +
-            (if (dono != null) "<D:owner>${escaparXml(dono)}</D:owner>" else "") +
-            "<D:timeout>Second-$segundos</D:timeout><D:locktoken><D:href>${escaparXml(token)}</D:href></D:locktoken>" +
-            "<D:lockroot><D:href>${escaparXml(href(rel, pasta))}</D:href></D:lockroot>" +
+            (if (dono != null) "<D:owner>${Markup.escape(dono)}</D:owner>" else "") +
+            "<D:timeout>Second-$segundos</D:timeout><D:locktoken><D:href>${Markup.escape(token)}</D:href></D:locktoken>" +
+            "<D:lockroot><D:href>${Markup.escape(href(rel, pasta))}</D:href></D:lockroot>" +
             "</D:activelock></D:lockdiscovery></D:prop>\n"
 
     /** O texto de dentro de <owner> do pedido de LOCK (só para devolver igual), sem marcação, até 200 letras. */
@@ -292,8 +283,8 @@ object DavLogica {
     /** A resposta 207 do PROPPATCH: tudo "200 OK" (aceitamos; só a data de modificação é aplicada de verdade). */
     fun proppatchXml(rel: String, pasta: Boolean, props: List<Prop>): String {
         val sb = StringBuilder("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<D:multistatus xmlns:D=\"DAV:\"><D:response><D:href>")
-        sb.append(escaparXml(href(rel, pasta))).append("</D:href><D:propstat><D:prop>")
-        props.forEachIndexed { n, p -> sb.append("<P$n:${p.nome} xmlns:P$n=\"${escaparXml(p.ns)}\"/>") }
+        sb.append(Markup.escape(href(rel, pasta))).append("</D:href><D:propstat><D:prop>")
+        props.forEachIndexed { n, p -> sb.append("<P$n:${p.nome} xmlns:P$n=\"${Markup.escape(p.ns)}\"/>") }
         sb.append("</D:prop><D:status>HTTP/1.1 200 OK</D:status></D:propstat></D:response></D:multistatus>\n")
         return sb.toString()
     }
@@ -306,12 +297,12 @@ object DavLogica {
     /** Página simples ao abrir uma pasta no navegador (sem script; nomes escapados). */
     fun paginaPasta(rel: String, itens: List<Item>): String {
         val sb = StringBuilder("<!doctype html><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\">")
-        sb.append("<title>").append(escaparXml("TV/" + rel)).append("</title><h1>").append(escaparXml("TV/" + rel)).append("</h1><ul>")
-        if (rel.isNotEmpty()) sb.append("<li><a href=\"").append(escaparXml(href(rel.substringBeforeLast('/', ""), true))).append("\">..</a></li>")
+        sb.append("<title>").append(Markup.escape("TV/" + rel)).append("</title><h1>").append(Markup.escape("TV/" + rel)).append("</h1><ul>")
+        if (rel.isNotEmpty()) sb.append("<li><a href=\"").append(Markup.escape(href(rel.substringBeforeLast('/', ""), true))).append("\">..</a></li>")
         for (i in itens) {
             val nome = i.rel.substringAfterLast('/')
-            sb.append("<li><a href=\"").append(escaparXml(href(i.rel, i.pasta))).append("\">")
-                .append(escaparXml(nome + if (i.pasta) "/" else "")).append("</a></li>")
+            sb.append("<li><a href=\"").append(Markup.escape(href(i.rel, i.pasta))).append("\">")
+                .append(Markup.escape(nome + if (i.pasta) "/" else "")).append("</a></li>")
         }
         return sb.append("</ul>").toString()
     }

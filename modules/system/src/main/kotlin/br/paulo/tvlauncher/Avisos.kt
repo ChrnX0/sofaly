@@ -191,7 +191,7 @@ object Avisos {
 
     private fun enviarCru(app: Context, i: Inscricao, tipoNome: String, titulo: String, texto: String, ttl: Int, urgente: Boolean): Int = try {
         val corpoClaro = JSONObject().put("titulo", titulo.take(80)).put("texto", texto.take(240)).put("tipo", tipoNome)
-            .put("tv", runCatching { android.provider.Settings.Global.getString(app.contentResolver, "device_name") }.getOrNull() ?: "TV").toString().toByteArray()
+            .put("tv", DeviceName.of(app) ?: "TV").toString().toByteArray()
         val efemera = KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp256r1")) }.generateKeyPair()
         val sal = ByteArray(16).also { SecureRandom().nextBytes(it) }
         val corpo = WebPush.cifrar(corpoClaro, WebPush.deB64url(i.p256dh), WebPush.deB64url(i.auth), efemera, sal)
