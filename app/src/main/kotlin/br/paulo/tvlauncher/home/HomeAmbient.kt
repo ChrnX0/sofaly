@@ -208,10 +208,12 @@ const val EXTRA_DESCANSAR = "descansar"
  */
 internal fun MainActivity.descansarAgora() {
     br.paulo.tvlauncher.Fundo.rodar("descansar") {
-        val r = br.paulo.tvlauncher.TvShell.run(this, "cmd dreams start-dreaming", 5_000)
+        // `service call dreams 1` = IDreamManager.dream(), como no painel rápido. O `cmd dreams start-dreaming` exige root:
+        // com o shell próprio ligado ele devolvia o erro (não null), e Voltar duas vezes não fazia nada (caça 01/12).
+        val r = br.paulo.tvlauncher.TvShell.run(this, "service call dreams 1", 5_000)
         // Vindo de outra tela (o Rádio), a HOME só fica "na frente" depois do onResume: espera um pouco.
         // Com a home que escurece (o padrão), ela escurece já, mesmo com o som tocando; senão, o ambiente da cruz.
-        if (r == null) ui.postDelayed({
+        if (!br.paulo.tvlauncher.PainelRapidoActivity.chamadaRespondeu(r)) ui.postDelayed({
             if (isDestroyed) return@postDelayed
             if (HomeDimmer.on(this) && dimmer.descansarAgora()) return@postDelayed
             entrarAmbiente(pedido = true)
