@@ -44,6 +44,8 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
     val veu = View(this).apply {
         background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0xC70B0B0B.toInt(), 0x800B0B0B.toInt(), 0x000B0B0B))
         alpha = 0f
+        // Só o degradê, nada sobreposto: o alpha vai direto na tinta, sem camada 1920x332 por quadro no esmaecer (#714).
+        forceHasOverlappingRendering(false)
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
     }
     raiz.addView(veu, raiz.indexOfChild(topo).coerceAtLeast(0), FrameLayout.LayoutParams(MATCH, dp(TOPO_PALCO + ALTURA_TOPO + 90)))
