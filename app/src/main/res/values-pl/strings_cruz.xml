@@ -19,12 +19,6 @@
     <string name="cruz_objeto">Obiekt</string>
     <string name="cruz_simbolo">Symbol</string>
     <string name="cruz_duotom">Dwukolorowy</string>
-    <string name="cruz_barra">Górny pasek</string>
-    <string name="cruz_barra_det">Profil, wyszukiwanie, głos, pogoda i zegar</string>
-    <string name="cruz_barra_recua">Chowa się</string>
-    <string name="cruz_barra_leve">Lekki</string>
-    <string name="cruz_barra_relogio">Duży zegar</string>
-    <string name="cruz_barra_capsulas">Kapsułki</string>
     <string name="cruz_arte">Obraz wybranej pozycji</string>
     <string name="cruz_arte_det">Za pozycjami, po prawej</string>
     <string name="cruz_ligada">Wł.</string>
@@ -37,7 +31,6 @@
     <string name="cruz_soltar">Odepnij</string>
     <string name="cruz_tocando">Gra: %1$s</string>
     <string name="cruz_precisa_internet">Wymaga internetu</string>
-    <string name="cruz_barra_vidro">Szkło</string>
     <string name="cruz_ambiente">Tryb ambient</string>
     <string name="cruz_ambiente_det">Po 2 min bezczynności zostaje tylko obraz i duży zegar</string>
     <string name="cruz_paralaxe">Ruchomy obraz</string>
@@ -80,7 +73,6 @@
     <string name="cruz_pendrive">Pendrive: %1$s</string>
     <string name="casa_fora_titulo">Home Assistant nie odpowiada</string>
     <string name="casa_fora_texto">Sprawdź, czy jego serwer jest włączony. Telewizor sam ponawia próbę co kilka sekund.</string>
-    <string name="cruz_barra_ilha">Wyspa</string>
     <string name="cruz_canto_no_ar">Na antenie</string>
     <string name="cruz_canto_gravando">Nagrywa</string>
     <string name="cruz_canto_tocando">Odtwarzane</string>

@@ -19,12 +19,6 @@
     <string name="cruz_objeto">Objekt</string>
     <string name="cruz_simbolo">Symbol</string>
     <string name="cruz_duotom">Zweifarbig</string>
-    <string name="cruz_barra">Obere Leiste</string>
-    <string name="cruz_barra_det">Profil, Suche, Sprache, Wetter und Uhr</string>
-    <string name="cruz_barra_recua">Zurückhaltend</string>
-    <string name="cruz_barra_leve">Leicht</string>
-    <string name="cruz_barra_relogio">Große Uhr</string>
-    <string name="cruz_barra_capsulas">Kapseln</string>
     <string name="cruz_arte">Bild des gewählten Eintrags</string>
     <string name="cruz_arte_det">Hinter den Einträgen, rechts</string>
     <string name="cruz_ligada">An</string>
@@ -37,7 +31,6 @@
     <string name="cruz_soltar">Nicht mehr oben anheften</string>
     <string name="cruz_tocando">Läuft: %1$s</string>
     <string name="cruz_precisa_internet">Braucht Internet</string>
-    <string name="cruz_barra_vidro">Glas</string>
     <string name="cruz_ambiente">Ambiente-Modus</string>
     <string name="cruz_ambiente_det">Nach 2 Min. Ruhe bleiben nur Bild und große Uhr</string>
     <string name="cruz_paralaxe">Bewegtes Bild</string>
@@ -80,7 +73,6 @@
     <string name="cruz_pendrive">USB-Stick: %1$s</string>
     <string name="casa_fora_titulo">Home Assistant ist nicht erreichbar</string>
     <string name="casa_fora_texto">Prüfe, ob sein Server eingeschaltet ist. Der Fernseher versucht es alle paar Sekunden von selbst erneut.</string>
-    <string name="cruz_barra_ilha">Insel</string>
     <string name="cruz_canto_no_ar">Läuft</string>
     <string name="cruz_canto_gravando">Nimmt auf</string>
     <string name="cruz_canto_tocando">Läuft gerade</string>

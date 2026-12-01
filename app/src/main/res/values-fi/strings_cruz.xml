@@ -19,12 +19,6 @@
     <string name="cruz_objeto">Esine</string>
     <string name="cruz_simbolo">Symboli</string>
     <string name="cruz_duotom">Kaksisävy</string>
-    <string name="cruz_barra">Yläpalkki</string>
-    <string name="cruz_barra_det">Profiili, haku, puhe, sää ja kello</string>
-    <string name="cruz_barra_recua">Väistyvä</string>
-    <string name="cruz_barra_leve">Kevyt</string>
-    <string name="cruz_barra_relogio">Iso kello</string>
-    <string name="cruz_barra_capsulas">Kapselit</string>
     <string name="cruz_arte">Kohdistetun kohteen kuva</string>
     <string name="cruz_arte_det">Kohteiden takana, oikealla</string>
     <string name="cruz_ligada">Päällä</string>
@@ -37,7 +31,6 @@
     <string name="cruz_soltar">Irrota ylhäältä</string>
     <string name="cruz_tocando">Toistetaan: %1$s</string>
     <string name="cruz_precisa_internet">Vaatii internetin</string>
-    <string name="cruz_barra_vidro">Lasi</string>
     <string name="cruz_ambiente">Tunnelmatila</string>
     <string name="cruz_ambiente_det">2 min toimettomana, vain kuva ja iso kello jäävät</string>
     <string name="cruz_paralaxe">Liikkuva kuva</string>
@@ -80,7 +73,6 @@
     <string name="cruz_pendrive">USB-asema: %1$s</string>
     <string name="casa_fora_titulo">Home Assistant ei ole yhteydessä</string>
     <string name="casa_fora_texto">Tarkista, että sen palvelin on päällä. TV yrittää uudelleen itsestään muutaman sekunnin välein.</string>
-    <string name="cruz_barra_ilha">Saari</string>
     <string name="cruz_canto_no_ar">Lähetyksessä</string>
     <string name="cruz_canto_gravando">Tallennetaan</string>
     <string name="cruz_canto_tocando">Toistetaan</string>

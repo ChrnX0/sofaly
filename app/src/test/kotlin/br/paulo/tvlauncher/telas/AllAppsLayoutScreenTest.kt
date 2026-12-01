@@ -55,7 +55,6 @@ class AllAppsLayoutScreenTest {
         saida.mkdirs()
         val app = RuntimeEnvironment.getApplication()
         SplashOverlay.setEnabled(app, false)
-        LayoutHome.definirBarraCruz(app, LayoutHome.BarraCruz.ILHA)
         LayoutHome.definirIconesCruz(app, IconeCruz.Estilo.OBJETO)
         System.setProperty("https.proxyHost", "127.0.0.1"); System.setProperty("https.proxyPort", "9")
         AppFolders.save(app, emptyList())

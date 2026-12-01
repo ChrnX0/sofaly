@@ -432,7 +432,7 @@ class MainActivity : Activity() {
     private var pausadaEm = 0L
 
     /** O que, mudando em Configurações, faz a HOME se refazer ao voltar (cartões, cruz, alto contraste 16.3, letra). */
-    private fun assinaturaDoLayout() = "${LayoutHome.iconesCruz(this)}|${LayoutHome.barraCruz(this)}|${LayoutHome.arteCruz(this)}|" +
+    private fun assinaturaDoLayout() = "${LayoutHome.iconesCruz(this)}|${LayoutHome.arteCruz(this)}|" +
         "${AltoContraste.ligado(this)}|${TamanhoTexto.atual(this)}|${PacoteIcones.versao(this)}|${LayoutHome.iconesTrocados(this)}|" +
         "${br.paulo.tvlauncher.settings.FontChoice.currentId(this)}|${br.paulo.tvlauncher.settings.ClockStyle.format(this)}|${br.paulo.tvlauncher.settings.ClockStyle.color(this)}|" +
         "${br.paulo.tvlauncher.settings.CardStyle.assinatura(this)}|${br.paulo.tvlauncher.settings.BackgroundStyle.assinatura(this)}|" +
@@ -2285,7 +2285,7 @@ class MainActivity : Activity() {
             // Visto na Sala (v464530): o foco só sai da cruz DEPOIS do dispatchKeyEvent, então o aviso vem daqui.
             // E só um ▲ NOVO no 1º item (repetição 0): segurar ▲ para subir a coluna chegava ao topo e abria a Central
             // sem querer (debug 20/11/2026).
-            if (barraCruz == LayoutHome.BarraCruz.ILHA && repeticao == 0) ilhaCimaDaCruz = true
+            if (repeticao == 0) ilhaCimaDaCruz = true
             ui.post { bolinhaPerfil?.requestFocus() }   // ▲ no 1º item: o perfil, 1º da barra
             }
         }
@@ -2297,15 +2297,12 @@ class MainActivity : Activity() {
 
     // ------------------------------------------------------------------ barra de cima e arte do item, na cruz
 
-    internal val barraCruz by lazy { LayoutHome.barraCruz(this) }
-    internal var relogioCruz: View? = null       // relógio grande (barra RELOGIO), no canto livre de baixo
-    private var tempoCruz: TextView? = null     // "27°" ao lado da hora, com a barra recolhida
     internal var barraRecolhida = false
 
     /**
-     * Aplica o estilo da barra de cima escolhido em Configurações (LayoutHome.BarraCruz). Recua e Relógio: com a cruz em
-     * foco, a barra some (fica só a hora, ou nada no Relógio); o foco subindo para ela a traz de volta e a cruz desce 34 dp.
-     * Leve: a barra fica, sem as cápsulas de vidro. As views somem só por alpha (continuam focáveis: o ▲ precisa achá-las).
+     * Monta a barra de cima da HOME: a Ilha (a única desde 01/12/2026; Recua, Leve, Relógio, Cápsulas e Vidro foram
+     * apagados). Com a cruz em foco a barra recolhe; o foco subindo para ela a traz de volta. As views somem só por
+     * alpha (continuam focáveis: o ▲ precisa achá-las).
      */
     private fun montarBarraCruz(raiz: FrameLayout, c: HomeCruz) {
         val topo = topoRaiz as? ViewGroup ?: return
@@ -2315,51 +2312,13 @@ class MainActivity : Activity() {
             if (v is ViewGroup) for (i in 0 until v.childCount) descer(v.getChildAt(i))
         }
         descer(topo)
-        if (barraCruz == LayoutHome.BarraCruz.HOJE) return
-        val esquerda = topo.getChildAt(1) as? ViewGroup
-        val direita = topo.getChildAt(2) as? LinearLayout
-        if (barraCruz == LayoutHome.BarraCruz.LEVE) {
-            esquerda?.let { e -> for (i in 0 until e.childCount) e.getChildAt(i).background = null }
-            return
-        }
-        // Vidro (onda 3, como a barra do tvOS 26): uma faixa só, translúcida e parada, atrás da barra inteira; as cápsulas
-        // perdem o fundo próprio. Sem desfoque de verdade (custa caro no Chromecast): gradiente claro + fio de luz em cima.
-        if (barraCruz == LayoutHome.BarraCruz.VIDRO) {
-            esquerda?.let { e -> for (i in 0 until e.childCount) e.getChildAt(i).background = null }
-            val vidro = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0x33FFFFFF, 0x14FFFFFF)).apply {
-                cornerRadius = dp(ALTURA_TOPO / 2).toFloat()
-                setStroke(dp(1), 0x2EFFFFFF)
-            }
-            topo.background = android.graphics.drawable.InsetDrawable(vidro, dp(Grade.MARGEM - 20), 0, dp(Grade.MARGEM - 20), 0)
-            return
-        }
-        BarraIlha.agora = null   // outro estilo de barra (ou a tela refeita): o MCP não fica com a fila velha
-        if (barraCruz == LayoutHome.BarraCruz.ILHA) montarIlha(raiz, topo)
-        // Recua: a temperatura entra ao lado da hora enquanto a barra está recolhida.
-        if (barraCruz == LayoutHome.BarraCruz.RECUA && direita != null) {
-            val t = texto(18f, textoClaro, fonteUi).apply { includeFontPadding = false; text = txtTemp.text; alpha = 0f }
-            direita.addView(t, 0, LinearLayout.LayoutParams(WRAP, WRAP).apply { marginEnd = dp(4) })
-            // Enquanto o clima não chegou ("…"), nada: "… ·" solto parecia texto quebrado (crítica de design 19/11/2026).
-            fun copiar() { t.text = txtTemp.text.toString().takeIf { it.isNotBlank() && it != "…" }?.let { "$it  ·" }.orEmpty() }
-            txtTemp.addTextChangedListener(espelho { copiar() })
-            copiar()
-            tempoCruz = t
-        }
-        // A pílula "Tocando agora" costuma aparecer DEPOIS que a barra já recolheu (estava GONE, sem posição): a cada novo
-        // layout dela, com a barra recolhida, ela vai para o começo da linha (visto na TV, v462231: ficava sobre a temperatura).
-        capsulaTocando.addOnLayoutChangeListener { v, l, _, _, _, _, _, _, _ ->
-            if (barraRecolhida && barraCruz != LayoutHome.BarraCruz.ILHA && v.translationX != -l.toFloat()) { v.animate().cancel(); v.alpha = 1f; v.translationY = 0f; v.translationX = -l.toFloat() }
-        }
-        if (barraCruz == LayoutHome.BarraCruz.RELOGIO) relogioCruz = montarRelogioCruz().also {
-            raiz.addView(it, FrameLayout.LayoutParams(WRAP, WRAP, Gravity.BOTTOM or Gravity.END).apply {
-                marginEnd = dp(Grade.MARGEM); bottomMargin = dp(40)
-            })
-        }
+        BarraIlha.agora = null   // a tela refeita: o MCP não fica com a fila velha
+        montarIlha(raiz, topo)
         window.decorView.viewTreeObserver.addOnGlobalFocusChangeListener { velho, novo ->
             if (novo == null || todosAbertos) return@addOnGlobalFocusChangeListener
             // Ilha (19/11/2026): ▲ saindo da cruz vai direto ao botão do evento que a pílula mostrava (pausar, cancelar o
             // timer, Diagnóstico), como a Central da Apple TV abre na aba do que está ativo.
-            if (velho === c && novo !== c && barraCruz == LayoutHome.BarraCruz.ILHA) {
+            if (velho === c && novo !== c) {
                 botaoDoEvento(ilhaEvento)?.takeIf { it !== novo && it.visibility == View.VISIBLE && it.isFocusable }?.let { b -> b.post { focarBotaoDaIlha(b) } }
             }
             recolherBarra(novo === c)
@@ -2377,47 +2336,27 @@ class MainActivity : Activity() {
         fun leitor(v: View?, visivel: Boolean) {
             v?.importantForAccessibility = if (visivel) View.IMPORTANT_FOR_ACCESSIBILITY_AUTO else View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
         }
-        fun mexer(v: View, fica: Boolean) {
-            leitor(v, !recolher || fica)
+        fun mexer(v: View) {
+            leitor(v, !recolher)
             // Ilha com asas (barra única): as asas entram e saem de trás da ilha do centro, para os lados (Paulo, 30/11/2026).
             val asa = if (ilhaNoCanto()) asaDeslize(v) else 0f
-            v.animate().alpha(if (!recolher || fica) 1f else 0f)
-                .translationY(if (recolher && !fica && asa == 0f) -dp(24).toFloat() else 0f)
-                .translationX(if (recolher && !fica) asa else 0f).setDuration(d).start()
+            v.animate().alpha(if (!recolher) 1f else 0f)
+                .translationY(if (recolher && asa == 0f) -dp(24).toFloat() else 0f)
+                .translationX(if (recolher) asa else 0f).setDuration(d).start()
         }
-        for (i in 0 until topo.childCount) {
-            val v = topo.getChildAt(i)
-            // Recua: a direita (hora, e a temperatura) fica; Relógio: some tudo (a hora está grande embaixo).
-            val fica = recolher && i == 2 && barraCruz == LayoutHome.BarraCruz.RECUA
-            // A pílula "Tocando agora" nunca some com a barra (visto na TV 17/11/2026: estava na árvore de acessibilidade,
-            // mas invisível): o grupo dela fica, e só os vizinhos (busca, clima, avisos) recolhem.
-            // Na Ilha o que toca está na pílula do centro: a cápsula recolhe com as outras.
-            if (v is ViewGroup && capsulaTocando.parent === v && barraCruz != LayoutHome.BarraCruz.ILHA) {
-                v.animate().cancel(); v.alpha = 1f; v.translationY = 0f; leitor(v, true)
-                for (j in 0 until v.childCount) v.getChildAt(j).let {
-                    // Recolhida, a pílula vai para o começo da linha (onde ficavam busca e clima, agora apagados): no lugar
-                    // de sempre ela batia na temperatura que entra ao lado da hora (visto na TV, v462204).
-                    if (it === capsulaTocando) it.animate().alpha(1f).translationY(0f)
-                        .translationX(if (recolher) -it.left.toFloat() else 0f).setDuration(d).start()
-                    else mexer(it, fica)
-                }
-            } else mexer(v, fica)
-        }
-        tempoCruz?.animate()?.alpha(if (recolher) 1f else 0f)?.setDuration(d)?.start()
-        leitor(tempoCruz, recolher)
+        // Na Ilha o que toca está na pílula do centro: a cápsula "Tocando agora" recolhe com as outras.
+        for (i in 0 until topo.childCount) mexer(topo.getChildAt(i))
         leitor(ilhaPilula, recolher || ilhaNoCanto())   // com asas, a ilha fica sempre à vista
-        leitor(relogioCruz, recolher)   // aberta, a hora já está na barra (o relógio grande fica a 35%)
         // Ilha: recolhida = só a pílula; aberta = a barra de sempre com o véu atrás (a pílula dá lugar à hora dela).
         if (!recolher) { ui.removeCallbacks(tarefaIlhaEncolhe); ilhaDica?.animate()?.cancel(); ilhaDica?.alpha = 0f }
         // Barra única: a ilha não sai do centro nem some; as asas completam a faixa em volta dela.
         if (ilhaNoCanto()) ilhaPilula?.animate()?.alpha(1f)?.translationY(0f)?.setDuration(d)?.start()
         else ilhaPilula?.animate()?.alpha(if (recolher) 1f else 0f)?.translationY(if (recolher) 0f else -dp(16).toFloat())?.setDuration(d)?.start()
         ilhaVeu?.animate()?.alpha(if (recolher) 0f else 1f)?.setDuration(d)?.start()
-        relogioCruz?.animate()?.alpha(if (recolher) 1f else 0.35f)?.setDuration(d)?.start()
         // Os cards moram no pé da tela: descer 34 dp os cortaria (visto na Sala, v478734), então a barra única não desce.
     }
 
-    /** Relógio grande da barra RELOGIO: hora, data por extenso e o tempo de agora (espelha a pílula do clima). */
+    /** Relógio grande do descanso (HomeAmbient): hora, data por extenso e o tempo de agora (espelha a pílula do clima). */
     internal fun montarRelogioCruz(): View = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         gravity = Gravity.END

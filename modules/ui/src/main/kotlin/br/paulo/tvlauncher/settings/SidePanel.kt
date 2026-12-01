@@ -33,9 +33,6 @@ object SidePanel {
     const val LARGURA_DP = 560
     /** Margem de dentro do painel. */
     const val MARGEM_DP = 28
-    const val RAIO_DP = 28
-    /** Quanto o sistema borra a HOME atrás do vidro (dp). */
-    const val BORRAO_DP = 36
     /** Quanto a HOME escurece fora da prévia (0 = nada, 1 = preto). */
     const val ESCURECE = 0.45f
     const val ABRIR_MS = br.paulo.tvlauncher.DesignTokens.MS_FAST

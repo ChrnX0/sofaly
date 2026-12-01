@@ -19,12 +19,6 @@
     <string name="cruz_objeto">Nesne</string>
     <string name="cruz_simbolo">Sembol</string>
     <string name="cruz_duotom">Çift renk</string>
-    <string name="cruz_barra">Üst çubuk</string>
-    <string name="cruz_barra_det">Profil, arama, ses, hava ve saat</string>
-    <string name="cruz_barra_recua">Geri çekilir</string>
-    <string name="cruz_barra_leve">Hafif</string>
-    <string name="cruz_barra_relogio">Büyük saat</string>
-    <string name="cruz_barra_capsulas">Kapsüller</string>
     <string name="cruz_arte">Seçili öğenin görseli</string>
     <string name="cruz_arte_det">Öğelerin arkasında, sağda</string>
     <string name="cruz_ligada">Açık</string>
@@ -37,7 +31,6 @@
     <string name="cruz_soltar">Sabitlemeyi kaldır</string>
     <string name="cruz_tocando">Çalıyor: %1$s</string>
     <string name="cruz_precisa_internet">İnternet gerekiyor</string>
-    <string name="cruz_barra_vidro">Cam</string>
     <string name="cruz_ambiente">Ortam modu</string>
     <string name="cruz_ambiente_det">2 dk hareketsiz kalınca yalnızca görsel ve büyük saat kalır</string>
     <string name="cruz_paralaxe">Hareketli görsel</string>
@@ -80,7 +73,6 @@
     <string name="cruz_pendrive">USB bellek: %1$s</string>
     <string name="casa_fora_titulo">Home Assistant yanıt vermiyor</string>
     <string name="casa_fora_texto">Sunucusunun açık olduğunu kontrol edin. TV birkaç saniyede bir kendisi yeniden dener.</string>
-    <string name="cruz_barra_ilha">Ada</string>
     <string name="cruz_canto_no_ar">Yayında</string>
     <string name="cruz_canto_gravando">Kaydediliyor</string>
     <string name="cruz_canto_tocando">Çalıyor</string>

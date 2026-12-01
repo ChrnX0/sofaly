@@ -59,17 +59,6 @@ object Estilo {
     /** Vidro (sobre imagem): tinta escura translúcida + fio claro. Igual à pílula da HOME que o dono aprovou. */
     const val VIDRO_TINTA = 0x8C121212.toInt()
     const val VIDRO_BORDA = 0x38FFFFFF
-    /**
-     * Painel ao lado (A+B no estilo da E, Paulo, 25/11/2026): a tinta do painel de vidro das Configurações sobre a HOME
-     * viva. Com o borrão do sistema por trás, 72% basta para ler; sem borrão (aparelho sem suporte, economia de bateria,
-     * "Remover animações"), quase sólido, para o texto não brigar com a HOME.
-     */
-    const val PAINEL_VIDRO = 0xB8121212.toInt()
-    const val PAINEL_CHEIO = 0xF2121212.toInt()
-    /** O degradê do painel ([br.paulo.tvlauncher.settings.SidePanel.degrade]): lado de dentro mais leve, borda da tela mais firme. */
-    const val PAINEL_VIDRO_DENTRO = 0x73121212
-    const val PAINEL_VIDRO_FORA = 0xD1121212.toInt()
-    const val PAINEL_CHEIO_DENTRO = 0xD9121212.toInt()
 
     /** Texto: principal, explicação (70%) e rótulo apagado (48%). Nunca branco puro em bloco grande: cansa a vista. */
     const val TEXTO = DesignTokens.CREAM
@@ -204,9 +193,8 @@ object Estilo {
     const val VEU_TINTA = 0x29FFFFFF
     const val VEU_BORDA = 0xB3FFF3E6.toInt()
     const val VEU_BORDA_DP = 2
-    /** Anel do foco [FocusStyle.RING]: 3 dp de anel e um véu laranja a 12%. */
+    /** Anel do foco [FocusStyle.RING]: 3 dp de anel. */
     const val ANEL_DP = 3
-    const val ANEL_TINTA = 0x1FFF6A2B
     /** Fio que separa as opções de uma lista (régua: separar por fio, não por caixa): branco a 12%. */
     const val FIO = 0x1FFFFFFF
 
@@ -304,10 +292,6 @@ object Estilo {
 
     /** O cartão em foco no padrão das Fileiras (Paulo aprovou a prévia, 26/11/2026): caixa mais clara e quase opaca. */
     const val FOCO_CARTAO = 0xF53E3D3A.toInt()
-
-    /** Vidro claro do foco de linha (branco a 10%) e a espessura do anel nas linhas (o card da HOME segue com [ANEL_DP]). */
-    const val FOCO_VIDRO = 0x1AFFFFFF
-    const val ANEL_LINHA_DP = 2
 
     /** O foco escurece o texto? Só no Quadro (texto escuro sobre branco); no Fio e no Véu o texto acende para o creme pleno. */
     fun focoEscurece(ctx: Context): Boolean = focoAtual(ctx) == br.paulo.tvlauncher.settings.FocusStyle.BOX

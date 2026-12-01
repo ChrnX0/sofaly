@@ -19,12 +19,6 @@
     <string name="cruz_objeto">Object</string>
     <string name="cruz_simbolo">Symbool</string>
     <string name="cruz_duotom">Duotoon</string>
-    <string name="cruz_barra">Bovenbalk</string>
-    <string name="cruz_barra_det">Profiel, zoeken, stem, weer en klok</string>
-    <string name="cruz_barra_recua">Stapt terug</string>
-    <string name="cruz_barra_leve">Licht</string>
-    <string name="cruz_barra_relogio">Grote klok</string>
-    <string name="cruz_barra_capsulas">Capsules</string>
     <string name="cruz_arte">Afbeelding van het item in focus</string>
     <string name="cruz_arte_det">Achter de items, rechts</string>
     <string name="cruz_ligada">Aan</string>
@@ -37,7 +31,6 @@
     <string name="cruz_soltar">Losmaken van bovenaan</string>
     <string name="cruz_tocando">Speelt: %1$s</string>
     <string name="cruz_precisa_internet">Vereist internet</string>
-    <string name="cruz_barra_vidro">Glas</string>
     <string name="cruz_ambiente">Sfeermodus</string>
     <string name="cruz_ambiente_det">Na 2 min zonder gebruik blijven alleen de afbeelding en een grote klok</string>
     <string name="cruz_paralaxe">Bewegende afbeelding</string>
@@ -80,7 +73,6 @@
     <string name="cruz_pendrive">Usb-stick: %1$s</string>
     <string name="casa_fora_titulo">Home Assistant is offline</string>
     <string name="casa_fora_texto">Controleer of de server aan staat. De tv probeert het elke paar seconden zelf opnieuw.</string>
-    <string name="cruz_barra_ilha">Eiland</string>
     <string name="cruz_canto_no_ar">In de uitzending</string>
     <string name="cruz_canto_gravando">Opname</string>
     <string name="cruz_canto_tocando">Speelt af</string>
