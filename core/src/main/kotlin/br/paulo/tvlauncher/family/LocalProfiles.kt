@@ -128,4 +128,127 @@ object LocalProfiles {
         }
         return saida.take(MAX)
     }
+
+    // ---------------------------------------------------------------- criar, renomear e apagar na TV (PR 5 + PR 6)
+
+    /** O que fazer quando alguém pede para criar (ou renomear) um perfil pela TV. */
+    enum class Gate {
+        /** Pode seguir. */
+        FREE,
+        /** Pede o PIN dos pais antes. */
+        PIN,
+        /** Não deixa (modo visita). */
+        BLOCKED,
+    }
+
+    /**
+     * Criar/renomear pela TV pode seguir? Por quê: uma visita não deixa perfis na TV, e uma criança no perfil dela não
+     * enche a TV de perfis. Como: [visita] bloqueia sempre; com perfil de criança ativo ([criancaAtiva]) ou a HOME
+     * trancada ([homeTrancada]), pede o PIN dos pais quando há PIN ([temPin]); sem PIN definido não dá para pedir (o
+     * mesmo do TravaHome), então segue.
+     */
+    fun createGate(visita: Boolean, criancaAtiva: Boolean, homeTrancada: Boolean, temPin: Boolean): Gate = when {
+        visita -> Gate.BLOCKED
+        (criancaAtiva || homeTrancada) && temPin -> Gate.PIN
+        else -> Gate.FREE
+    }
+
+    /** Onde mora um arquivo que o apagar tira. */
+    enum class Place {
+        /** files/player (favoritos@chave.json e os outros de [PerfilDados.ARQUIVOS_POR_PERFIL]). */
+        PLAYER_FILES,
+        /** noBackupFilesDir/midia_recente (capas "pacote@chave.jpg" do Continuar). */
+        COVERS,
+        /** getExternalFilesDir (a foto "perfil-<id>.jpg"). */
+        PHOTOS,
+    }
+
+    /** Guardados com regra própria, que o lado Android esquece pela função de cada um. */
+    enum class Store {
+        /** MidiaRecente: os registros do Continuar com este perfil. */
+        RECENT_MEDIA,
+        /** AppProfileTv: a ficha dos apps deste perfil. */
+        APP_PROFILE,
+        /** SofyHabitsTv: os hábitos (volume por hora) deste perfil. */
+        SOFY_HABITS,
+        /** AgendaPerfisTv: as trocas agendadas para este perfil. */
+        FAMILY_SCHEDULE,
+        /** ServicosSync: a sincronização Trakt/Simkl presa a este perfil. */
+        MOVIE_SYNC,
+        /** LocalProfileStore: a linha do registro. Vem primeiro: daí em diante a HOME já não vê o perfil (nem o reativa). */
+        REGISTRY,
+    }
+
+    /** Um alvo do apagar ([cleanupPlan]). */
+    sealed class Target {
+        data class DeleteFile(val place: Place, val name: String) : Target()
+        data class RemoveKey(val prefs: String, val key: String) : Target()
+        data class RemoveFromSet(val prefs: String, val key: String, val value: String) : Target()
+        data class Forget(val store: Store, val key: String) : Target()
+    }
+
+    /** O que existe hoje na TV, para o plano achar os nomes que dependem de listar (capas, fotos, chaves do catálogo). */
+    data class Known(
+        val covers: Collection<String> = emptyList(),
+        val photos: Collection<String> = emptyList(),
+        val playerKeys: Collection<String> = emptyList(),
+    )
+
+    // Os arquivos de preferências que o apagar mexe. Nomes repetidos aqui de propósito (os donos são privados em outros
+    // módulos); o LocalProfilesTest confere cada um contra o texto do dono.
+    const val LAUNCHER_PREFS = br.paulo.tvlauncher.Prefs.LAUNCHER   // ordem@chave, perfis_crianca
+    const val PLAYER_PREFS = br.paulo.tvlauncher.Prefs.PLAYER       // chaves da CatalogActivity
+    const val EXTRAS_PREFS = br.paulo.tvlauncher.Prefs.EXTRAS       // Extras: startup_app@id
+    const val NAMES_PREFS = "perfil_nomes"       // Perfil: nome e manual|id
+    const val PHOTO_PREFS = "foto_perfil"        // FotoPerfil: manual|id
+    private val EXT_FOTO = listOf("jpg", "jpeg", "png")
+
+    /**
+     * Tudo o que apagar o perfil local [id] (chave curta [chave]) tira da TV. Para quê: não sobrar nada preso a um id
+     * que não existe mais (favoritos, capas, sincronização...). Como: devolve a lista; quem executa é o lado Android.
+     * Só um id local ([isLocal]) com [chave] = [PerfilDados.sanitizar] dele; qualquer outra coisa (conta Google, id
+     * mexido) devolve a lista vazia. NUNCA entra um arquivo ou chave sem `@chave`/`_chave`: a cópia compartilhada
+     * (favoritos.json, "ordem", "marco_filmes_") fica intacta (teste). As regras "perfil:id" da SoSe não entram: uma
+     * condição de perfil que não existe nunca casa, então a regra já fica parada sozinha.
+     */
+    fun cleanupPlan(id: String, chave: String, conhecidos: Known = Known()): List<Target> {
+        if (!isLocal(id) || PerfilDados.sanitizar(id) != chave || chave != id) return emptyList()
+        val alvos = ArrayList<Target>()
+        alvos += Target.Forget(Store.REGISTRY, id)
+        // os 5 arquivos do player por perfil
+        for (base in PerfilDados.ARQUIVOS_POR_PERFIL.sorted()) alvos += Target.DeleteFile(Place.PLAYER_FILES, PerfilDados.nomeArquivo(base, chave))
+        // capas do Continuar: "pacote@chave.jpg"
+        val capa = Regex("[^@/\\\\]+@" + Regex.escape(chave) + "\\.jpg")
+        conhecidos.covers.filter { capa.matches(it) }.sorted().forEach { alvos += Target.DeleteFile(Place.COVERS, it) }
+        // a foto "perfil-<id>.jpg" (e .jpeg/.png postas por adb)
+        val fotos = EXT_FOTO.map { "perfil-$id.$it" }.toSet()
+        conhecidos.photos.filter { it in fotos }.sorted().forEach { alvos += Target.DeleteFile(Place.PHOTOS, it) }
+        // preferências
+        alvos += Target.RemoveKey(LAUNCHER_PREFS, PerfilDados.chavePrefs("ordem", chave))
+        val catalogo = Regex("[a-z0-9]+_[a-z0-9]+_" + Regex.escape(chave))   // "${nome}_${kind}_<chave>" da CatalogActivity
+        conhecidos.playerKeys.filter { catalogo.matches(it) }.sorted().forEach { alvos += Target.RemoveKey(PLAYER_PREFS, it) }
+        alvos += Target.RemoveKey(EXTRAS_PREFS, "startup_app@$id")
+        alvos += Target.RemoveFromSet(LAUNCHER_PREFS, "perfis_crianca", chave)
+        alvos += Target.RemoveKey(NAMES_PREFS, id)
+        alvos += Target.RemoveKey(NAMES_PREFS, "manual|$id")
+        alvos += Target.RemoveKey(PHOTO_PREFS, "manual|$id")
+        // guardados com regra própria
+        alvos += Target.Forget(Store.RECENT_MEDIA, chave)
+        alvos += Target.Forget(Store.APP_PROFILE, chave)
+        alvos += Target.Forget(Store.SOFY_HABITS, chave)
+        alvos += Target.Forget(Store.FAMILY_SCHEDULE, id)
+        alvos += Target.Forget(Store.MOVIE_SYNC, chave)
+        return alvos.filter { seguro(it, id, chave) }
+    }
+
+    /** A trava final do [cleanupPlan]: cada alvo leva o perfil no nome (nunca a cópia compartilhada). */
+    private fun seguro(t: Target, id: String, chave: String): Boolean = when (t) {
+        is Target.DeleteFile -> '/' !in t.name && '\\' !in t.name && when (t.place) {
+            Place.PLAYER_FILES, Place.COVERS -> t.name.contains("@$chave.")
+            Place.PHOTOS -> t.name.startsWith("perfil-$id.")
+        }
+        is Target.RemoveKey -> t.key.endsWith("@$chave") || t.key.endsWith("_$chave") || t.key == id || t.key == "manual|$id"
+        is Target.RemoveFromSet -> t.value == chave
+        is Target.Forget -> t.key == chave || t.key == id
+    }
 }

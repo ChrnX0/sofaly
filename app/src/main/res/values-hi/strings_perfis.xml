@@ -10,4 +10,21 @@
     <string name="perfil_crianca_sem_pin">पहले वेब पैनल PIN सेट करें: यही माता-पिता का PIN है जो बच्चे की प्रोफ़ाइल की रक्षा करता है</string>
     <string name="perfil_pin_sair">बच्चे की प्रोफ़ाइल से निकलने के लिए माता-पिता का PIN</string>
     <string name="perfil_pin_marcar">बच्चे की प्रोफ़ाइल बदलने के लिए माता-पिता का PIN</string>
+    <!-- Perfis locais (pessoas sem conta Google): criar, renomear e apagar na TV (01/12/2026) -->
+    <string name="pp_adicionar_pessoa">व्यक्ति जोड़ें</string>
+    <string name="pp_adicionar_google">Google खाता जोड़ें</string>
+    <string name="pp_editar_linha">प्रोफ़ाइल बदलें · %1$s</string>
+    <string name="pp_renomear">नाम बदलें</string>
+    <string name="pp_apagar">हटाएँ</string>
+    <string name="pp_nome_titulo">व्यक्ति का नाम</string>
+    <string name="pp_cheio">इस टीवी पर पहले से अधिकतम प्रोफ़ाइल हैं</string>
+    <string name="pp_visita">मेहमान मोड चालू है: अभी नई प्रोफ़ाइल नहीं बनेगी</string>
+    <string name="pp_pin_mudar">प्रोफ़ाइल बदलने के लिए माता-पिता का PIN</string>
+    <string name="pp_pin_apagar">प्रोफ़ाइल हटाने के लिए माता-पिता का PIN</string>
+    <string name="pp_apagar_titulo">%1$s हटाएँ?</string>
+    <string name="pp_apagar_texto">इस व्यक्ति के पसंदीदा, देखना जारी रखें और ऐप का क्रम टीवी से हट जाएँगे। साझा पसंदीदा और Google खाते बने रहेंगे।</string>
+    <string name="pp_apagar_automacoes">इस प्रोफ़ाइल पर निर्भर ऑटोमेशन: %1$d। बदलने तक ये रुके रहेंगे।</string>
+    <string name="pp_criado">प्रोफ़ाइल बनी: %1$s</string>
+    <string name="pp_apagado">प्रोफ़ाइल हटाई गई: %1$s</string>
+    <string name="pp_nao_criou">प्रोफ़ाइल नहीं बन सकी</string>
 </resources>

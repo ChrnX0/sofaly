@@ -10,4 +10,21 @@
     <string name="perfil_crianca_sem_pin">Set the web panel PIN first: it is the parents\' PIN that protects the kid profile</string>
     <string name="perfil_pin_sair">Parents\' PIN to leave the kid profile</string>
     <string name="perfil_pin_marcar">Parents\' PIN to change the kid profile</string>
+    <!-- Perfis locais (pessoas sem conta Google): criar, renomear e apagar na TV (01/12/2026) -->
+    <string name="pp_adicionar_pessoa">Add a person</string>
+    <string name="pp_adicionar_google">Add a Google account</string>
+    <string name="pp_editar_linha">Edit profile · %1$s</string>
+    <string name="pp_renomear">Rename</string>
+    <string name="pp_apagar">Delete</string>
+    <string name="pp_nome_titulo">Person\'s name</string>
+    <string name="pp_cheio">This TV already has as many profiles as it can hold</string>
+    <string name="pp_visita">Guest mode is on: no new profiles now</string>
+    <string name="pp_pin_mudar">Parents\' PIN to change profiles</string>
+    <string name="pp_pin_apagar">Parents\' PIN to delete the profile</string>
+    <string name="pp_apagar_titulo">Delete %1$s?</string>
+    <string name="pp_apagar_texto">Favorites, Continue watching and app order of this person leave the TV. Shared favorites and Google accounts stay.</string>
+    <string name="pp_apagar_automacoes">Automations that depend on this profile: %1$d. They stop until you edit them.</string>
+    <string name="pp_criado">Profile created: %1$s</string>
+    <string name="pp_apagado">Profile deleted: %1$s</string>
+    <string name="pp_nao_criou">Could not create the profile</string>
 </resources>

@@ -10,4 +10,21 @@
     <string name="perfil_crianca_sem_pin">عيّن PIN لوحة الويب أولًا: إنه PIN الوالدين الذي يحمي ملف الطفل</string>
     <string name="perfil_pin_sair">PIN الوالدين للخروج من ملف الطفل</string>
     <string name="perfil_pin_marcar">PIN الوالدين لتغيير ملف الطفل</string>
+    <!-- Perfis locais (pessoas sem conta Google): criar, renomear e apagar na TV (01/12/2026) -->
+    <string name="pp_adicionar_pessoa">إضافة شخص</string>
+    <string name="pp_adicionar_google">إضافة حساب Google</string>
+    <string name="pp_editar_linha">تعديل الملف الشخصي · %1$s</string>
+    <string name="pp_renomear">إعادة التسمية</string>
+    <string name="pp_apagar">حذف</string>
+    <string name="pp_nome_titulo">اسم الشخص</string>
+    <string name="pp_cheio">يضم هذا التلفزيون الحد الأقصى من الملفات الشخصية</string>
+    <string name="pp_visita">وضع الضيف مفعّل: لا تُنشأ ملفات شخصية الآن</string>
+    <string name="pp_pin_mudar">PIN الوالدين لتغيير الملفات الشخصية</string>
+    <string name="pp_pin_apagar">PIN الوالدين لحذف الملف الشخصي</string>
+    <string name="pp_apagar_titulo">حذف %1$s؟</string>
+    <string name="pp_apagar_texto">ستُزال المفضلة ومتابعة المشاهدة وترتيب التطبيقات لهذا الشخص من التلفزيون. تبقى المفضلة المشتركة وحسابات Google.</string>
+    <string name="pp_apagar_automacoes">الأتمتة المعتمدة على هذا الملف الشخصي: %1$d. تتوقف حتى تعدّلها.</string>
+    <string name="pp_criado">تم إنشاء الملف الشخصي: %1$s</string>
+    <string name="pp_apagado">تم حذف الملف الشخصي: %1$s</string>
+    <string name="pp_nao_criou">تعذّر إنشاء الملف الشخصي</string>
 </resources>

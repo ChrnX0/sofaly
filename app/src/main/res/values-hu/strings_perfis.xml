@@ -10,4 +10,21 @@
     <string name="perfil_crianca_sem_pin">Előbb állítsa be a webpanel PIN-jét: ez a szülői PIN, amely a gyerekprofilt védi</string>
     <string name="perfil_pin_sair">Szülői PIN a gyerekprofilból való kilépéshez</string>
     <string name="perfil_pin_marcar">Szülői PIN a gyerekprofil módosításához</string>
+    <!-- Perfis locais (pessoas sem conta Google): criar, renomear e apagar na TV (01/12/2026) -->
+    <string name="pp_adicionar_pessoa">Személy hozzáadása</string>
+    <string name="pp_adicionar_google">Google-fiók hozzáadása</string>
+    <string name="pp_editar_linha">Profil szerkesztése · %1$s</string>
+    <string name="pp_renomear">Átnevezés</string>
+    <string name="pp_apagar">Törlés</string>
+    <string name="pp_nome_titulo">A személy neve</string>
+    <string name="pp_cheio">Ezen a tévén már a lehető legtöbb profil van</string>
+    <string name="pp_visita">A vendégmód be van kapcsolva: most nem jön létre új profil</string>
+    <string name="pp_pin_mudar">Szülői PIN a profilok módosításához</string>
+    <string name="pp_pin_apagar">Szülői PIN a profil törléséhez</string>
+    <string name="pp_apagar_titulo">Törlöd: %1$s?</string>
+    <string name="pp_apagar_texto">A személy kedvencei, a Folytatás és az alkalmazások sorrendje lekerül a tévéről. A közös kedvencek és a Google-fiókok maradnak.</string>
+    <string name="pp_apagar_automacoes">A profiltól függő automatizálások: %1$d. Leállnak, amíg nem szerkeszted őket.</string>
+    <string name="pp_criado">Profil létrehozva: %1$s</string>
+    <string name="pp_apagado">Profil törölve: %1$s</string>
+    <string name="pp_nao_criou">Nem sikerült létrehozni a profilt</string>
 </resources>

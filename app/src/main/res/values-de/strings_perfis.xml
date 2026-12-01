@@ -10,4 +10,21 @@
     <string name="perfil_crianca_sem_pin">Lege zuerst die PIN des Web-Panels fest: sie ist die Eltern-PIN, die das Kinderprofil schützt</string>
     <string name="perfil_pin_sair">Eltern-PIN zum Verlassen des Kinderprofils</string>
     <string name="perfil_pin_marcar">Eltern-PIN zum Ändern des Kinderprofils</string>
+    <!-- Perfis locais (pessoas sem conta Google): criar, renomear e apagar na TV (01/12/2026) -->
+    <string name="pp_adicionar_pessoa">Person hinzufügen</string>
+    <string name="pp_adicionar_google">Google-Konto hinzufügen</string>
+    <string name="pp_editar_linha">Profil bearbeiten · %1$s</string>
+    <string name="pp_renomear">Umbenennen</string>
+    <string name="pp_apagar">Löschen</string>
+    <string name="pp_nome_titulo">Name der Person</string>
+    <string name="pp_cheio">Dieser Fernseher hat schon die maximale Anzahl an Profilen</string>
+    <string name="pp_visita">Der Gastmodus ist an: jetzt keine neuen Profile</string>
+    <string name="pp_pin_mudar">Eltern-PIN zum Ändern der Profile</string>
+    <string name="pp_pin_apagar">Eltern-PIN zum Löschen des Profils</string>
+    <string name="pp_apagar_titulo">%1$s löschen?</string>
+    <string name="pp_apagar_texto">Favoriten, Weiterschauen und App-Reihenfolge dieser Person verlassen den Fernseher. Gemeinsame Favoriten und Google-Konten bleiben.</string>
+    <string name="pp_apagar_automacoes">Automationen, die von diesem Profil abhängen: %1$d. Sie ruhen, bis du sie bearbeitest.</string>
+    <string name="pp_criado">Profil erstellt: %1$s</string>
+    <string name="pp_apagado">Profil gelöscht: %1$s</string>
+    <string name="pp_nao_criou">Das Profil konnte nicht erstellt werden</string>
 </resources>

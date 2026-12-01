@@ -10,4 +10,21 @@
     <string name="perfil_crianca_sem_pin">请先设置网页面板 PIN：它就是保护儿童资料的家长 PIN</string>
     <string name="perfil_pin_sair">退出儿童资料需要家长 PIN</string>
     <string name="perfil_pin_marcar">更改儿童资料需要家长 PIN</string>
+    <!-- Perfis locais (pessoas sem conta Google): criar, renomear e apagar na TV (01/12/2026) -->
+    <string name="pp_adicionar_pessoa">添加成员</string>
+    <string name="pp_adicionar_google">添加 Google 账号</string>
+    <string name="pp_editar_linha">编辑个人资料 · %1$s</string>
+    <string name="pp_renomear">重命名</string>
+    <string name="pp_apagar">删除</string>
+    <string name="pp_nome_titulo">成员姓名</string>
+    <string name="pp_cheio">这台电视的个人资料已达上限</string>
+    <string name="pp_visita">访客模式已开启：现在不创建个人资料</string>
+    <string name="pp_pin_mudar">更改个人资料需要家长 PIN</string>
+    <string name="pp_pin_apagar">删除个人资料需要家长 PIN</string>
+    <string name="pp_apagar_titulo">删除 %1$s？</string>
+    <string name="pp_apagar_texto">此成员的收藏、继续观看和应用顺序将从电视上移除。共享收藏和 Google 账号会保留。</string>
+    <string name="pp_apagar_automacoes">依赖此个人资料的自动化：%1$d 个。在你编辑前它们会停止。</string>
+    <string name="pp_criado">已创建个人资料：%1$s</string>
+    <string name="pp_apagado">已删除个人资料：%1$s</string>
+    <string name="pp_nao_criou">无法创建个人资料</string>
 </resources>

@@ -1,6 +1,8 @@
 package br.paulo.tvlauncher.telas
 
 import android.content.Context
+import br.paulo.tvlauncher.family.LocalProfileStore
+import br.paulo.tvlauncher.family.Perfil
 import br.paulo.tvlauncher.listen.PodcastFeed
 import br.paulo.tvlauncher.listen.PodcastStarter
 import br.paulo.tvlauncher.listen.Podcasts
@@ -25,7 +27,7 @@ object DadosDeTeste {
 
     /** As telas que [preparar] sabe encher (nome simples da Activity). */
     val TELAS = setOf("FilmesActivity", "SeriesActivity", "PlayerActivity", "VodActivity", "RadioActivity", "PodcastsActivity",
-        "CasaActivity", "PrevisaoActivity", "JogosActivity", "ConfigLauncherActivity")
+        "CasaActivity", "PrevisaoActivity", "JogosActivity", "ConfigLauncherActivity", "PainelRapidoActivity")
 
     /** Prepara os dados que a tela [tela] (nome simples da Activity) precisa, no idioma [lingua] ("pt"/"en"). */
     fun preparar(ctx: Context, tela: String, lingua: String) {
@@ -37,6 +39,7 @@ object DadosDeTeste {
             "CasaActivity" -> casa(ctx, lingua)
             "PrevisaoActivity" -> clima()
             "JogosActivity" -> jogos(ctx, lingua)
+            "PainelRapidoActivity" -> perfisLocais(ctx, lingua)
             // Configurações: tudo junto (lista de TV, Casa, rádios e podcasts), como numa TV em uso.
             "ConfigLauncherActivity" -> { listaDeTv(ctx, lingua); radios(ctx, lingua); podcasts(ctx, lingua); casa(ctx, lingua) }
         }
@@ -50,6 +53,18 @@ object DadosDeTeste {
     }
 
     private fun pt(l: String, p: String, e: String) = if (l == "pt") p else e
+
+    // ================================================================ perfis locais (pessoas sem conta Google)
+
+    /**
+     * Duas pessoas sem conta Google na linha de perfis do painel rápido (criar, renomear e apagar pela TV, 01/12/2026):
+     * a primeira fica ativa. O Robolectric não tem conta Google: a linha mostra só os locais e o "+".
+     */
+    fun perfisLocais(ctx: Context, l: String) {
+        for (nome in listOf(pt(l, "Vó", "Grandma"), "Pedro"))
+            if (LocalProfileStore.list(ctx).none { Perfil.nomeGuardado(ctx, it) == nome }) LocalProfileStore.add(ctx, nome)
+        LocalProfileStore.list(ctx).firstOrNull()?.let { Perfil.definirAtiva(ctx, it) }
+    }
 
     // ================================================================ TV ao vivo, Filmes e Séries (uma lista M3U)
 

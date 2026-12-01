@@ -135,6 +135,23 @@ class SincronizarFilmesTest {
         assertFalse(SincronizarFilmes.podeEnviar(false, false, false))
     }
 
+    /** Apagar o perfil dono (perfil local) PARA a sincronização: nem o próximo perfil nem ninguém assume sem ligar. */
+    @Test fun donoApagadoParaASincronizacao() {
+        val dono = SincronizarFilmes.donoDepoisDeApagar("p-vo-a1b2", "p-vo-a1b2")
+        assertEquals(SincronizarFilmes.SEM_DONO, dono)
+        assertFalse(SincronizarFilmes.donoCerto(dono, "p-paulo"))
+        assertFalse(SincronizarFilmes.donoCerto(dono, ""))                  // nem o perfil sem conta
+        assertFalse(SincronizarFilmes.donoCerto(dono, "p-vo-a1b2"))         // nem um id igual reaproveitado
+        assertTrue(SincronizarFilmes.assumeDono(dono, nenhumaLigada = false)) // quem ligar de novo assume
+        // Apagar outro perfil não mexe no dono; nunca ligada continua livre.
+        assertEquals("p-paulo", SincronizarFilmes.donoDepoisDeApagar("p-paulo", "p-vo-a1b2"))
+        assertNull(SincronizarFilmes.donoDepoisDeApagar(null, "p-vo-a1b2"))
+        assertEquals("", SincronizarFilmes.donoDepoisDeApagar("", ""))
+        assertTrue(SincronizarFilmes.donoCerto(null, "p-paulo"))
+        assertTrue(SincronizarFilmes.donoCerto("p-paulo", "p-paulo"))
+        assertFalse(SincronizarFilmes.assumeDono("p-paulo", nenhumaLigada = false))
+    }
+
     @Test fun interessesPrimeiraVezEUniao() {
         val u = setOf(1, 2, 3, 4)
         val m = SincronizarFilmes.mesclarInteresses(setOf(1, 2), setOf(2, 3), null, enviar = true, universo = u)

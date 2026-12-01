@@ -10,4 +10,21 @@
     <string name="perfil_crianca_sem_pin">Önce web paneli PIN’ini belirleyin: çocuk profilini koruyan ebeveyn PIN’i odur</string>
     <string name="perfil_pin_sair">Çocuk profilinden çıkmak için ebeveyn PIN’i</string>
     <string name="perfil_pin_marcar">Çocuk profilini değiştirmek için ebeveyn PIN’i</string>
+    <!-- Perfis locais (pessoas sem conta Google): criar, renomear e apagar na TV (01/12/2026) -->
+    <string name="pp_adicionar_pessoa">Kişi ekle</string>
+    <string name="pp_adicionar_google">Google hesabı ekle</string>
+    <string name="pp_editar_linha">Profili düzenle · %1$s</string>
+    <string name="pp_renomear">Yeniden adlandır</string>
+    <string name="pp_apagar">Sil</string>
+    <string name="pp_nome_titulo">Kişinin adı</string>
+    <string name="pp_cheio">Bu TV\'de zaten en fazla sayıda profil var</string>
+    <string name="pp_visita">Misafir modu açık: şimdi yeni profil oluşturulmaz</string>
+    <string name="pp_pin_mudar">Profilleri değiştirmek için ebeveyn PIN\'i</string>
+    <string name="pp_pin_apagar">Profili silmek için ebeveyn PIN\'i</string>
+    <string name="pp_apagar_titulo">%1$s silinsin mi?</string>
+    <string name="pp_apagar_texto">Bu kişinin favorileri, İzlemeye devam et ve uygulama sırası TV\'den kalkar. Ortak favoriler ve Google hesapları kalır.</string>
+    <string name="pp_apagar_automacoes">Bu profile bağlı otomasyonlar: %1$d. Siz düzenleyene kadar dururlar.</string>
+    <string name="pp_criado">Profil oluşturuldu: %1$s</string>
+    <string name="pp_apagado">Profil silindi: %1$s</string>
+    <string name="pp_nao_criou">Profil oluşturulamadı</string>
 </resources>

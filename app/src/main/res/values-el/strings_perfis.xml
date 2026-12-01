@@ -10,4 +10,21 @@
     <string name="perfil_crianca_sem_pin">Ορίστε πρώτα το PIN του πίνακα web: είναι το PIN των γονιών που προστατεύει το παιδικό προφίλ</string>
     <string name="perfil_pin_sair">PIN γονιών για έξοδο από το παιδικό προφίλ</string>
     <string name="perfil_pin_marcar">PIN γονιών για αλλαγή του παιδικού προφίλ</string>
+    <!-- Perfis locais (pessoas sem conta Google): criar, renomear e apagar na TV (01/12/2026) -->
+    <string name="pp_adicionar_pessoa">Προσθήκη ατόμου</string>
+    <string name="pp_adicionar_google">Προσθήκη λογαριασμού Google</string>
+    <string name="pp_editar_linha">Επεξεργασία προφίλ · %1$s</string>
+    <string name="pp_renomear">Μετονομασία</string>
+    <string name="pp_apagar">Διαγραφή</string>
+    <string name="pp_nome_titulo">Όνομα ατόμου</string>
+    <string name="pp_cheio">Αυτή η τηλεόραση έχει ήδη τα περισσότερα προφίλ που χωρούν</string>
+    <string name="pp_visita">Η λειτουργία επισκέπτη είναι ενεργή: δεν δημιουργούνται προφίλ τώρα</string>
+    <string name="pp_pin_mudar">PIN γονέων για αλλαγή προφίλ</string>
+    <string name="pp_pin_apagar">PIN γονέων για διαγραφή του προφίλ</string>
+    <string name="pp_apagar_titulo">Διαγραφή %1$s;</string>
+    <string name="pp_apagar_texto">Τα αγαπημένα, η Συνέχεια παρακολούθησης και η σειρά των εφαρμογών αυτού του ατόμου φεύγουν από την τηλεόραση. Τα κοινά αγαπημένα και οι λογαριασμοί Google μένουν.</string>
+    <string name="pp_apagar_automacoes">Αυτοματισμοί που εξαρτώνται από αυτό το προφίλ: %1$d. Σταματούν μέχρι να τους επεξεργαστείτε.</string>
+    <string name="pp_criado">Δημιουργήθηκε προφίλ: %1$s</string>
+    <string name="pp_apagado">Διαγράφηκε το προφίλ: %1$s</string>
+    <string name="pp_nao_criou">Δεν ήταν δυνατή η δημιουργία του προφίλ</string>
 </resources>

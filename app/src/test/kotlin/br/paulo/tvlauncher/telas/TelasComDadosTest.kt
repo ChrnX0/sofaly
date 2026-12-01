@@ -28,6 +28,8 @@ import br.paulo.tvlauncher.PrevisaoActivity
 import br.paulo.tvlauncher.SaudeAvisoActivity
 import br.paulo.tvlauncher.VodActivity
 import br.paulo.tvlauncher.companion.PhoneCameraTv
+import br.paulo.tvlauncher.family.LocalProfileMenu
+import br.paulo.tvlauncher.family.LocalProfileStore
 import br.paulo.tvlauncher.mcp.PedidoPendente
 import br.paulo.tvlauncher.network.UnifiCliente
 import br.paulo.tvlauncher.network.BluetoothAudioRules.Item as BtItem
@@ -148,6 +150,7 @@ class TelasComDadosTest {
             "-ajuste" to listOf(KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_DPAD_CENTER))) }
 
         caso("fones-e-caixas", ::fonesECaixas)
+        caso("perfis-locais", ::perfisLocais)
 
         relatorio.append("\n## Fora desta lista\n")
         FORA.forEach { relatorio.append("- ").append(it).append('\n') }
@@ -308,6 +311,39 @@ class TelasComDadosTest {
             esperar(800); foto(a, "fones-e-caixas", "-conectou")
             a.finish()
         } finally { br.paulo.tvlauncher.BluetoothAudioActivity.testItems = null }
+    }
+
+    /**
+     * Perfis locais no painel rápido (01/12/2026): a linha de perfis aberta com duas pessoas, a escolha do "+"
+     * (pessoa ou conta Google), a caixa do nome, o menu "Editar perfil" (Renomear, Apagar) e a confirmação de apagar.
+     */
+    private fun perfisLocais() {
+        val app = RuntimeEnvironment.getApplication()
+        DadosDeTeste.preparar(app, "PainelRapidoActivity", lingua)
+        try {
+            val a = Robolectric.buildActivity(br.paulo.tvlauncher.PainelRapidoActivity::class.java).setup().get()
+            esperar(1500)
+            // A linha de perfis começa fechada (abre pelo botão do perfil no topo): aqui, aberta à mão.
+            val linha = br.paulo.tvlauncher.PainelRapidoActivity::class.java.getDeclaredField("linhaPerfis")
+                .apply { isAccessible = true }.get(a) as View
+            linha.visibility = View.VISIBLE
+            val id = LocalProfileStore.list(app).first()
+            linha.findViewWithTag<View>(id)?.requestFocus()
+            esperar(); foto(a, "perfis-locais")
+            linha.findViewWithTag<View>("+")?.let { it.requestFocus(); it.performClick() }
+            esperar(1200); foto(a, "perfis-locais", "-mais")
+            ShadowDialog.getLatestDialog()?.dismiss()
+            LocalProfileMenu.pedirNome(a, a.getString(br.paulo.tvlauncher.resources.R.string.pp_adicionar_pessoa), "") { }
+            esperar(); foto(a, "perfis-locais", "-nome")
+            ShadowDialog.getLatestDialog()?.dismiss()
+            LocalProfileMenu.editar(a, id) { }
+            esperar(1200); foto(a, "perfis-locais", "-editar")
+            ShadowDialog.getLatestDialog()?.dismiss()
+            LocalProfileMenu.confirmar(a, id) { }   // só a pergunta: o teste não aperta Apagar
+            esperar(); foto(a, "perfis-locais", "-apagar")
+            ShadowDialog.getLatestDialog()?.dismiss()
+            a.finish()
+        } finally { DadosDeTeste.limpar() }
     }
 
     private fun guardarDados() {

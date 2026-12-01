@@ -109,6 +109,25 @@ object MidiaRecente {
         pasta(ctx).listFiles()?.filter { it.name == "$pacote.jpg" || it.name.startsWith("$pacote@") }?.forEach { it.delete() }
     }
 
+    /** Os nomes das capas guardadas (para o plano de apagar um perfil local achar as "pacote@chave.jpg"). */
+    fun nomesCapas(ctx: Context): List<String> = pasta(ctx).list()?.toList().orEmpty()
+
+    /**
+     * Esquece o perfil [chave] (apagar um perfil local, PR 6): os registros do Continuar dele e as [capas] dele (nomes
+     * do plano, LocalProfiles.cleanupPlan). Só apaga capa que termina em "@chave.jpg": a capa sem dono ("pacote.jpg")
+     * é de todos e fica.
+     */
+    fun esquecerPerfil(ctx: Context, chave: String, capas: Collection<String>) {
+        if (chave.isEmpty()) return
+        synchronized(trava) { esquecerPerfilTravado(ctx, chave, capas) }
+    }
+
+    private fun esquecerPerfilTravado(ctx: Context, chave: String, capas: Collection<String>) {
+        val lista = ler(ctx)
+        if (lista.any { it.perfil == chave }) PlayerCarga.gravarAtomico(arquivo(ctx), paraJson(lista.filter { it.perfil != chave }))
+        capas.filter { '/' !in it && it.endsWith("@$chave.jpg") }.forEach { File(pasta(ctx), it).delete() }
+    }
+
     // ---------------------------------------------------------------- sessão de mídia -> registro
 
     /** Último título guardado por app nesta execução: só regrava a capa quando o título muda. */

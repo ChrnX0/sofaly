@@ -3,12 +3,18 @@ package br.paulo.tvlauncher.telas
 import android.accounts.Account
 import android.accounts.AccountManager
 import android.app.Application
+import android.content.Context
 import br.paulo.tvlauncher.AppContext
+import br.paulo.tvlauncher.Prefs
+import br.paulo.tvlauncher.family.LocalProfileCleanup
 import br.paulo.tvlauncher.family.LocalProfileStore
 import br.paulo.tvlauncher.family.LocalProfiles
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.Perfil
+import br.paulo.tvlauncher.player.PlayerArmazem
+import java.io.File
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -91,5 +97,60 @@ class PerfilLocalTest {
         assertTrue(ids.all { it != null })
         assertNull(LocalProfileStore.add(app, "Mais uma"))
         assertEquals(LocalProfiles.MAX, LocalProfileStore.list(app).size)
+    }
+
+    // ---------------------------------------------------------------- apagar pela TV (PR 6)
+
+    /** Espera o [Fundo] do apagar terminar (até 5 s). */
+    private fun esperar(pronto: () -> Boolean) {
+        val ate = System.currentTimeMillis() + 5_000
+        while (!pronto() && System.currentTimeMillis() < ate) Thread.sleep(50)
+    }
+
+    @Test fun apagarTiraOPerfilESeusDadosENuncaOCompartilhado() {
+        contaGoogle("ana@gmail.com")
+        val id = LocalProfileStore.add(app, "Vó")!!
+        Perfil.definirAtiva(app, id)
+        val pasta = PlayerArmazem.pasta(app)
+        File(pasta, "favoritos.json").writeText("[1]")
+        File(pasta, "favoritos@$id.json").writeText("[2]")
+        val launcher = app.getSharedPreferences(Prefs.LAUNCHER, Context.MODE_PRIVATE)
+        launcher.edit().putString("ordem", "a").putString("ordem@$id", "b").commit()
+
+        assertTrue(LocalProfileCleanup.run(app, id))
+        // na hora: sai da lista e o ativo passa para quem sobrou
+        assertEquals(listOf("ana@gmail.com"), Perfil.perfis(app))
+        assertEquals("ana@gmail.com", Perfil.ativa(app))
+        esperar { Perfil.nomeGuardado(app, id) == null && !launcher.contains("ordem@$id") && !File(pasta, "favoritos@$id.json").exists() }
+        assertFalse(File(pasta, "favoritos@$id.json").exists())
+        assertFalse(launcher.contains("ordem@$id"))
+        assertNull(Perfil.nomeGuardado(app, id))
+        // a cópia compartilhada fica intacta
+        assertEquals("[1]", File(pasta, "favoritos.json").readText())
+        assertEquals("a", launcher.getString("ordem", null))
+        // apagar de novo, ou apagar uma conta Google: nada
+        assertFalse(LocalProfileCleanup.run(app, id))
+        assertFalse(LocalProfileCleanup.run(app, "ana@gmail.com"))
+        assertEquals(listOf("ana@gmail.com"), Perfil.perfis(app))
+    }
+
+    @Test fun apagarOUnicoPerfilEsvaziaOAtivo() {
+        val id = LocalProfileStore.add(app, "Ana")!!
+        Perfil.definirAtiva(app, id)
+        assertEquals(id, Perfil.chaveDados(app))
+        assertTrue(LocalProfileCleanup.run(app, id))
+        assertTrue(Perfil.perfis(app).isEmpty())
+        assertNull(Perfil.ativa(app))
+        assertEquals("os dados voltam ao compartilhado", "", Perfil.chaveDados(app))
+    }
+
+    @Test fun removerDoRegistro() {
+        val a = LocalProfileStore.add(app, "A")!!
+        val b = LocalProfileStore.add(app, "B")!!
+        assertTrue(LocalProfileStore.remove(app, a))
+        assertEquals(listOf(b), LocalProfileStore.list(app))
+        assertFalse(LocalProfileStore.remove(app, a))
+        assertTrue(LocalProfileStore.remove(app, b))
+        assertTrue(LocalProfileStore.list(app).isEmpty())
     }
 }

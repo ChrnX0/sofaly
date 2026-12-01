@@ -10,4 +10,21 @@
     <string name="perfil_crianca_sem_pin">먼저 웹 패널 PIN을 설정하세요: 어린이 프로필을 보호하는 부모 PIN입니다</string>
     <string name="perfil_pin_sair">어린이 프로필에서 나가려면 부모 PIN 필요</string>
     <string name="perfil_pin_marcar">어린이 프로필을 변경하려면 부모 PIN 필요</string>
+    <!-- Perfis locais (pessoas sem conta Google): criar, renomear e apagar na TV (01/12/2026) -->
+    <string name="pp_adicionar_pessoa">사람 추가</string>
+    <string name="pp_adicionar_google">Google 계정 추가</string>
+    <string name="pp_editar_linha">프로필 편집 · %1$s</string>
+    <string name="pp_renomear">이름 바꾸기</string>
+    <string name="pp_apagar">삭제</string>
+    <string name="pp_nome_titulo">사람 이름</string>
+    <string name="pp_cheio">이 TV에는 이미 최대 개수의 프로필이 있습니다</string>
+    <string name="pp_visita">게스트 모드가 켜져 있어 지금은 프로필을 만들 수 없습니다</string>
+    <string name="pp_pin_mudar">프로필을 바꾸기 위한 부모 PIN</string>
+    <string name="pp_pin_apagar">프로필을 삭제하기 위한 부모 PIN</string>
+    <string name="pp_apagar_titulo">%1$s 삭제할까요?</string>
+    <string name="pp_apagar_texto">이 사람의 즐겨찾기, 이어 보기, 앱 순서가 TV에서 사라집니다. 공유 즐겨찾기와 Google 계정은 남습니다.</string>
+    <string name="pp_apagar_automacoes">이 프로필에 의존하는 자동화: %1$d개. 편집할 때까지 멈춥니다.</string>
+    <string name="pp_criado">프로필 생성됨: %1$s</string>
+    <string name="pp_apagado">프로필 삭제됨: %1$s</string>
+    <string name="pp_nao_criou">프로필을 만들 수 없습니다</string>
 </resources>

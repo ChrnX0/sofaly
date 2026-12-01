@@ -90,7 +90,7 @@ class SincronizarActivity : Activity() {
             val ultima = ServicosSync.ultima(this, servico)
             val aviso = ServicosSync.aviso(this, servico)
             val bloqueado = ServicosSync.bloqueado(this)
-            val outroPerfil = !ServicosSync.perfilCerto(this)
+            val outroPerfil = ServicosSync.deOutroPerfil(this)
             ui.post {
                 if (isDestroyed) return@post
                 if (conta == null) {   // a conta saiu (ou nunca entrou): diz o que falta em vez de fechar calada

@@ -10,4 +10,21 @@
     <string name="perfil_crianca_sem_pin">Atur PIN panel web dulu: itulah PIN orang tua yang melindungi profil anak</string>
     <string name="perfil_pin_sair">PIN orang tua untuk keluar dari profil anak</string>
     <string name="perfil_pin_marcar">PIN orang tua untuk mengubah profil anak</string>
+    <!-- Perfis locais (pessoas sem conta Google): criar, renomear e apagar na TV (01/12/2026) -->
+    <string name="pp_adicionar_pessoa">Tambah orang</string>
+    <string name="pp_adicionar_google">Tambah akun Google</string>
+    <string name="pp_editar_linha">Edit profil · %1$s</string>
+    <string name="pp_renomear">Ganti nama</string>
+    <string name="pp_apagar">Hapus</string>
+    <string name="pp_nome_titulo">Nama orang</string>
+    <string name="pp_cheio">TV ini sudah punya jumlah profil maksimum</string>
+    <string name="pp_visita">Mode tamu aktif: tidak ada profil baru sekarang</string>
+    <string name="pp_pin_mudar">PIN orang tua untuk mengubah profil</string>
+    <string name="pp_pin_apagar">PIN orang tua untuk menghapus profil</string>
+    <string name="pp_apagar_titulo">Hapus %1$s?</string>
+    <string name="pp_apagar_texto">Favorit, Lanjutkan menonton, dan urutan aplikasi orang ini hilang dari TV. Favorit bersama dan akun Google tetap ada.</string>
+    <string name="pp_apagar_automacoes">Otomatisasi yang bergantung pada profil ini: %1$d. Berhenti sampai Anda mengeditnya.</string>
+    <string name="pp_criado">Profil dibuat: %1$s</string>
+    <string name="pp_apagado">Profil dihapus: %1$s</string>
+    <string name="pp_nao_criou">Profil tidak dapat dibuat</string>
 </resources>
