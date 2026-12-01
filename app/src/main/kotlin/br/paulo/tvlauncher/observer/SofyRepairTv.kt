@@ -347,12 +347,15 @@ object SofyRepairTv {
             // Antes do remove abaixo: senão o noteWait nunca acha o texto anterior e cada batida grava uma linha (#759).
             brakeFor(app, c, step.tool)?.let { why -> noteWait(app, c, SofyRepair.Step.Wait(step.tool, "freio: $why")); continue }
             // Não está mais esperando: o motivo antigo sai do relatório (a Revisão leu um "alguém está usando" velho).
-            p.edit().remove("wait:${c.key}").apply()
+            // O pareamento pode recusar e esperar de novo: aí só sai depois, senão cada batida grava uma linha (#763).
+            // As outras saem antes (reiniciar o launcher mata o processo dentro do runTool).
+            if (step.tool != Tool.REPAIR_SHELL) p.edit().remove("wait:${c.key}").apply()
             val applied = runCatching { runTool(app, c, step.tool) }.onFailure { Log.w(TAG, "${step.tool}: $it") }.getOrNull()
             if (applied == null && step.tool == Tool.REPAIR_SHELL) {   // ainda não é a hora (regras do AutoPairing): tenta depois
                 noteWait(app, c, SofyRepair.Step.Wait(Tool.REPAIR_SHELL, "pareamento: ${AutoPairing.lastWhy}"))
                 continue
             }
+            if (step.tool == Tool.REPAIR_SHELL) p.edit().remove("wait:${c.key}").apply()
             Log.i(TAG, "${c.subject}: ${step.tool} aplicada=$applied")
             ObserverTv.logShadow(app, "repair_try", "${c.type.name} ${c.subject}: ${step.tool.name.lowercase()}${if (applied == true) "" else " (não aplicou)"}")
             // Reinício do launcher/da TV: a tentativa já foi gravada antes de o processo morrer (saveCasesNow).
@@ -397,7 +400,10 @@ object SofyRepairTv {
             else -> return null
         }
         // Sem os minutos ("há 12 min"): o texto do motivo precisa ficar igual entre batidas para o noteWait não repetir.
-        return SofyBrakeTv.blocked(app, ObserverCore.Level.FULL, last)?.replace(Regex(" há \\d+ min"), " há pouco")
+        // A mesma ação vale por 6 h: "há pouco" escondia quando o freio solta (revisão do #763).
+        return SofyBrakeTv.blocked(app, ObserverCore.Level.FULL, last)
+            ?.replace(Regex("rodou há \\d+ min"), "rodou nas últimas ${ObserverCore.MIN_INTERVAL_INTERRUPTING_MS / 3_600_000L} h")
+            ?.replace(Regex(" há \\d+ min"), " há pouco")
     }
 
     /** Aplica. true = aplicou (vai conferir depois); false = não deu; null = ainda não é hora (só REPAIR_SHELL). */
