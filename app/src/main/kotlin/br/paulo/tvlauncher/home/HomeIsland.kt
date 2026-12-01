@@ -325,12 +325,18 @@ private var balaoVez = 0
  */
 private fun MainActivity.balaoSegueOFoco(d: TextView, vez: Int) {
     d.postDelayed({
-        if (vez != balaoVez || d.tag != BALAO_DO_FOCO || isDestroyed) return@postDelayed
-        // Com a HOME pausada (um app, as Configurações) só pula a conta e segue: ao voltar, o foco é o mesmo e nada
-        // religaria o laço (Revisão do #798: o balão ficava parado em "4:59" depois de abrir um app e voltar).
-        if (homeNaFrente) currentFocus?.let { detalheDoFoco(it) }?.takeIf { it.isNotEmpty() && it != d.text.toString() }?.let { d.text = it }
+        // Com a HOME pausada o laço para, como as outras tarefas de 1 s; [religarBalao] o retoma no onResume
+        // (Revisão do #802: seguir girando acordava o looper 3600 vezes por hora de Netflix).
+        if (vez != balaoVez || d.tag != BALAO_DO_FOCO || isDestroyed || !homeNaFrente) return@postDelayed
+        currentFocus?.let { detalheDoFoco(it) }?.takeIf { it.isNotEmpty() && it != d.text.toString() }?.let { d.text = it }
         balaoSegueOFoco(d, vez)
     }, 1000L)
+}
+
+/** Volta da pausa com o balão do foco aberto: o foco é o mesmo e nada religaria o laço (Revisão do #798). */
+internal fun MainActivity.religarBalao() {
+    val d = ilhaDica ?: return
+    if (d.tag == BALAO_DO_FOCO) balaoSegueOFoco(d, ++balaoVez)
 }
 
 /** Esconde os textos de [g] sem apagá-los: quem lê o texto continua lendo. */
