@@ -999,7 +999,7 @@ class OuvirServico : Service() {
         val nome = nomeRuido(c)
         val falta = SleepNoise.minutosRestantes(dormirAte, SystemClock.elapsedRealtime())
         val detalhe = if (falta > 0) getString(R.string.sn_ends_in, falta) else ""
-        OuvirEstado.gravar(this, OuvirEstado.Estado("ruido", c.name, nome, detalhe, pedido, Process.myPid(), SystemClock.elapsedRealtime()))
+        OuvirEstado.gravar(this, OuvirEstado.Estado("ruido", c.name, nome, detalhe, pedido, Process.myPid(), SystemClock.elapsedRealtime(), dormirAte))
         sessao?.let { s ->
             runCatching {
                 s.setPlaybackState(estadoSessao(if (pedido) PlaybackState.STATE_PLAYING else PlaybackState.STATE_PAUSED))

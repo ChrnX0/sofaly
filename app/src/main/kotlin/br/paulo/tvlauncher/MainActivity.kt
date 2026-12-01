@@ -444,6 +444,11 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         parada = false
+        // "Descansar a tela" (sons para dormir) com a HOME ainda fechada: o pedido chega no onCreate, não no
+        // onNewIntent; vale aqui, com a HOME já na frente (revisão de 01/12/2026).
+        if (intent?.getBooleanExtra(EXTRA_DESCANSAR, false) == true) {
+            intent.removeExtra(EXTRA_DESCANSAR); window.decorView.postDelayed({ if (!isFinishing) descansarAgora() }, 800)
+        }
         // Troca que chegou com a HOME parada (#712): vale agora, com a HOME na frente e acesa.
         recriarPendente?.let { m -> recriarPendente = null; recriar("pendente_$m"); if (recriando) return }
         desligarPrevia()   // na frente de novo: o onResume abaixo já confere a aparência
