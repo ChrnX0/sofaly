@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browser_back">뒤로</string>
+    <string name="browser_address">주소 또는 검색</string>
+    <string name="browser_home">시작 페이지</string>
+    <string name="browser_play">Sofaly에서 재생</string>
+    <string name="browser_open_title">주소 열기 또는 검색</string>
+    <string name="browser_open_hint">주소나 검색어를 입력하세요</string>
+    <string name="browser_video_title">%1$s의 동영상</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browser_back">वापस</string>
+    <string name="browser_address">पता या खोज</string>
+    <string name="browser_home">होम पेज</string>
+    <string name="browser_play">Sofaly में चलाएं</string>
+    <string name="browser_open_title">पता खोलें या खोजें</string>
+    <string name="browser_open_hint">कोई पता या खोजने की बात लिखें</string>
+    <string name="browser_video_title">%1$s का वीडियो</string>
+</resources>

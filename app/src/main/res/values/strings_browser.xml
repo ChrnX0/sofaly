@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Browser with player (cleanyourtv item 7): web pages with the remote's cursor; videos found on the page open in our player. -->
+<resources>
+    <string name="browser_back">Back</string>
+    <string name="browser_address">Address or search</string>
+    <string name="browser_home">Start page</string>
+    <string name="browser_play">Play in Sofaly</string>
+    <string name="browser_open_title">Open address or search</string>
+    <string name="browser_open_hint">Type an address or what to search</string>
+    <string name="browser_video_title">Video from %1$s</string>
+</resources>

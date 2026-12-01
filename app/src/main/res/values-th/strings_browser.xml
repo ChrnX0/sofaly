@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browser_back">ย้อนกลับ</string>
+    <string name="browser_address">ที่อยู่หรือคำค้นหา</string>
+    <string name="browser_home">หน้าแรก</string>
+    <string name="browser_play">เล่นใน Sofaly</string>
+    <string name="browser_open_title">เปิดที่อยู่หรือค้นหา</string>
+    <string name="browser_open_hint">พิมพ์ที่อยู่หรือสิ่งที่ต้องการค้นหา</string>
+    <string name="browser_video_title">วิดีโอจาก %1$s</string>
+</resources>
