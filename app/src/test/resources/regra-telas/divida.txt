@@ -156,7 +156,7 @@ AllAppsScreen.kt caixa 1
 ColunaCategorias.kt caixa 1
 ConfigDoors.kt caixa 2
 CrossColumn.kt caixa 1
-FilmesActivity.kt caixa 1
+CatalogActivity.kt caixa 1
 HomeCruz.kt caixa 3
 HomeIsland.kt caixa 3
 MainActivity.kt caixa 4
@@ -164,7 +164,6 @@ ModoSimples.kt caixa 1
 PainelRapidoActivity.kt caixa 10
 PlayerListaTela.kt caixa 1
 RowsLayer.kt caixa 2
-SeriesActivity.kt caixa 1
 SleepingClock.kt caixa 1
 SleepingHome.kt caixa 2
 StripLayer.kt caixa 5
