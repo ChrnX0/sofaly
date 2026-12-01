@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Barra única (StripHome / StripLayer), 24/11/2026 -->
 <resources>
-    <string name="bb_faixa">Egységes sáv</string>
     <string name="strip_desc_watch">Filmek, sorozatok és TV</string>
     <string name="strip_desc_listen">Zene, rádió és podcastok</string>
     <string name="strip_desc_play">Játékok és felhőalapú játék</string>

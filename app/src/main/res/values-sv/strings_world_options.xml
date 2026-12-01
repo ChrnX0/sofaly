@@ -16,18 +16,10 @@
     <string name="wo_descer">Flytta ner</string>
     <string name="wo_renomear_app">Byt namn</string>
     <string name="wo_vazio_original">Tomt = ursprungligt namn</string>
-    <string name="wo_so_icone">Visa bara ikonen</string>
-    <string name="wo_com_nome">Visa namnet</string>
-    <string name="wo_nomes_titulo">Ikonetiketter</string>
-    <string name="wo_so_icone_curto">Bara ikon</string>
-    <string name="wo_com_nome_curto">Med namn</string>
     <string name="co_titulo">Fortsätt</string>
     <string name="co_mostrar">Visas</string>
     <string name="co_esconder">Dold</string>
     <string name="tec_cfg_det">Tryck, håll, dubbel- och trippeltryck på varje knapp</string>
-    <string name="bb_titulo">Startskärmens layout</string>
-    <string name="bb_cruz">Kors</string>
-    <string name="bb_barra">List längst ner</string>
     <string name="wo_ultimos">Senast använda först</string>
     <string name="wo_aleatorio">Valfri ordning (byts varje dag)</string>
 </resources>

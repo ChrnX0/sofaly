@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Barra única (StripHome / StripLayer), 24/11/2026 -->
 <resources>
-    <string name="bb_faixa">एक पट्टी</string>
     <string name="strip_desc_watch">फ़िल्में, सीरीज़ और टीवी</string>
     <string name="strip_desc_listen">संगीत, रेडियो और पॉडकास्ट</string>
     <string name="strip_desc_play">गेम और क्लाउड गेमिंग</string>

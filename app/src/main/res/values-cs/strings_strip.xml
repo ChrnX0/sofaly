@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Barra única (StripHome / StripLayer), 24/11/2026 -->
 <resources>
-    <string name="bb_faixa">Jedna lišta</string>
     <string name="strip_desc_watch">Filmy, seriály a TV</string>
     <string name="strip_desc_listen">Hudba, rádio a podcasty</string>
     <string name="strip_desc_play">Hry a cloudové hraní</string>

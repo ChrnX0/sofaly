@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Barra única (StripHome / StripLayer), 24/11/2026 -->
 <resources>
-    <string name="bb_faixa">Єдина панель</string>
     <string name="strip_desc_watch">Фільми, серіали й ТБ</string>
     <string name="strip_desc_listen">Музика, радіо й подкасти</string>
     <string name="strip_desc_play">Ігри й хмарні ігри</string>

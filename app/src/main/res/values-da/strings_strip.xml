@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Barra única (StripHome / StripLayer), 24/11/2026 -->
 <resources>
-    <string name="bb_faixa">Enkel bjælke</string>
     <string name="strip_desc_watch">Film, serier og tv</string>
     <string name="strip_desc_listen">Musik, radio og podcasts</string>
     <string name="strip_desc_play">Spil og cloud-gaming</string>

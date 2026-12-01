@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Barra única (StripHome / StripLayer), 24/11/2026 -->
 <resources>
-    <string name="bb_faixa">Enkel list</string>
     <string name="strip_desc_watch">Filmer, serier och tv</string>
     <string name="strip_desc_listen">Musik, radio och poddar</string>
     <string name="strip_desc_play">Spel och molnspel</string>

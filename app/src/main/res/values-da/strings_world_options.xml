@@ -16,18 +16,10 @@
     <string name="wo_descer">Flyt ned</string>
     <string name="wo_renomear_app">Omdøb</string>
     <string name="wo_vazio_original">Tom = originalt navn</string>
-    <string name="wo_so_icone">Vis kun ikonet</string>
-    <string name="wo_com_nome">Vis navnet</string>
-    <string name="wo_nomes_titulo">Ikonetiketter</string>
-    <string name="wo_so_icone_curto">Kun ikon</string>
-    <string name="wo_com_nome_curto">Med navn</string>
     <string name="co_titulo">Fortsæt</string>
     <string name="co_mostrar">Vist</string>
     <string name="co_esconder">Skjult</string>
     <string name="tec_cfg_det">Tryk, hold, dobbelt- og tredobbelt tryk på hver knap</string>
-    <string name="bb_titulo">Startskærmens layout</string>
-    <string name="bb_cruz">Kors</string>
-    <string name="bb_barra">Bundbjælke</string>
     <string name="wo_ultimos">Senest brugte først</string>
     <string name="wo_aleatorio">Vilkårlig rækkefølge (skifter hver dag)</string>
 </resources>
