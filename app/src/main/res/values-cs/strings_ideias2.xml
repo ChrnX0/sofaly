@@ -62,5 +62,5 @@
     <string name="cr_servico">Systém Android (služba %1$d)</string>
     <string name="cr_nada">Zatím nic nezměřeno.</string>
     <string name="cr_sem_acesso">Bez přístupu k využití aplikací. Samooprava shellu ho udělí.</string>
-    <string name="noite_teto_casa">Noční limit hlasitosti pro všechny (23–6 h)</string>
+    <string name="noite_teto_casa">Noční limit hlasitosti pro všechny</string>
 </resources>

@@ -10,7 +10,10 @@ import org.junit.Test
 
 class BluetoothAudioRulesTest {
     @Test fun soFoneECaixaEntramNuncaOControle() {
-        assertTrue(BluetoothAudioRules.eAudio(0x0400, a2dpSink = false))   // fone/caixa pela classe
+        assertTrue(BluetoothAudioRules.eAudio(0x0400, a2dpSink = false, deviceClass = 0x0418))   // fone pela classe exata
+        assertTrue(BluetoothAudioRules.eAudio(0x0400, a2dpSink = false, deviceClass = 0x0414))   // caixa pela classe exata
+        assertFalse(BluetoothAudioRules.eAudio(0x0400, a2dpSink = false, deviceClass = 0x0410))  // microfone: A2DP recusa
+        assertFalse(BluetoothAudioRules.eAudio(0x0400, a2dpSink = false))                         // AUDIO_VIDEO sem classe nem UUID
         assertTrue(BluetoothAudioRules.eAudio(null, a2dpSink = true))      // classe desconhecida, mas anuncia saída de áudio
         assertFalse(BluetoothAudioRules.eAudio(0x0500, a2dpSink = false))  // controle da TV (periférico), mesmo com microfone
         assertFalse(BluetoothAudioRules.eAudio(0x0200, a2dpSink = false))  // celular: manda som, não recebe

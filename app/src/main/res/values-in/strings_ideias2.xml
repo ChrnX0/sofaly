@@ -62,5 +62,5 @@
     <string name="cr_servico">Sistem Android (layanan %1$d)</string>
     <string name="cr_nada">Belum ada yang diukur.</string>
     <string name="cr_sem_acesso">Tidak ada akses ke penggunaan aplikasi. Perbaikan mandiri shell memberikannya.</string>
-    <string name="noite_teto_casa">Batas volume malam untuk semua (23.00–06.00)</string>
+    <string name="noite_teto_casa">Batas volume malam untuk semua</string>
 </resources>

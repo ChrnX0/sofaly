@@ -71,7 +71,7 @@ object HoraDormirTv {
      * aceitou (ideia 21, 23 h às 6 h). null = sem teto.
      */
     private fun tetoAgora(ctx: Context): Int? =
-        if (valendo(ctx)) teto(ctx) else br.paulo.tvlauncher.observer.SofyHabitsTv.ceilingNow(ctx, agoraMin() / 60)
+        if (valendo(ctx)) teto(ctx) else br.paulo.tvlauncher.observer.SofyHabitsTv.ceilingNow(ctx, agoraMin())
 
     private fun algumTeto(ctx: Context) = Extras.ligado(ctx, Extras.Chave.HORA_DORMIR) ||
         Extras.numero(ctx, br.paulo.tvlauncher.observer.SofyHabitsTv.KEY_NIGHT_CEILING, 0) > 0
@@ -104,7 +104,7 @@ object HoraDormirTv {
             override fun run() {
                 if (!algumTeto(app) || !VolumeLg.configurado(app)) { vigiaLg = false; return }
                 val t = if (Extras.ligado(app, Extras.Chave.HORA_DORMIR) && noHorario(app)) teto(app)
-                    else br.paulo.tvlauncher.observer.SofyHabitsTv.ceilingNow(app, agoraMin() / 60)
+                    else br.paulo.tvlauncher.observer.SofyHabitsTv.ceilingNow(app, agoraMin())
                 if (t != null) Fundo.rodar("HoraDormir-lg") { VolumeLg.baixarAte(app, LgNetcast.nivelDaPorcentagem(t)) }
                 principal.postDelayed(this, VIGIA_LG_MS)
             }

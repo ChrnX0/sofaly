@@ -43,6 +43,7 @@ class BluetoothAudioActivity : Activity() {
     /** Aparelhos cujo último pedido não deu certo (aviso na linha até o próximo OK). */
     private val falhou = HashSet<String>()
     private val linhas = mutableListOf<View>()
+    private var listaChegou = false
     /** A chave de cada linha (endereço do aparelho, ou "parear"/"permissao"/"ligar"), na ordem de [linhas]. */
     private val chaves = mutableListOf<String>()
 
@@ -70,7 +71,16 @@ class BluetoothAudioActivity : Activity() {
     @Deprecated("Activity simples, sem AndroidX")
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == PEDIDO_PERMISSAO) { bt?.abrir(); montar() }
+        if (requestCode != PEDIDO_PERMISSAO) return
+        // Negada de vez (o Android não pergunta mais): o "Permitir" levaria a lugar nenhum. Abre a página do app nas
+        // Configurações, como o painel rápido fazia antes (revisão do #784, 01/12/2026).
+        val p = android.Manifest.permission.BLUETOOTH_CONNECT
+        if (!BluetoothAudioTv.permitido(this) && !shouldShowRequestPermissionRationale(p)) {
+            runCatching {
+                startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.fromParts("package", packageName, null)))
+            }.onFailure { runCatching { startActivity(Intent(android.provider.Settings.ACTION_SETTINGS)) } }
+        }
+        bt?.abrir(); montar()
     }
 
     @Deprecated("Activity simples, sem AndroidX")
@@ -85,13 +95,16 @@ class BluetoothAudioActivity : Activity() {
     private fun montar() {
         // O foco fica na linha onde a pessoa ESTÁ (a tela se refaz a cada aviso do Bluetooth; revisão de 01/12/2026).
         val emFoco = window?.decorView?.findFocus()
-        val chaveFoco = linhas.indexOfFirst { emFoco != null && (it === emFoco || isDescendant(it, emFoco)) }
+        var chaveFoco = linhas.indexOfFirst { emFoco != null && (it === emFoco || isDescendant(it, emFoco)) }
             .takeIf { it >= 0 }?.let { chaves.getOrNull(it) }
         val t = ColumnsScreen(this, getString(R.string.bta_titulo), getString(R.string.bta_sub))
         val lista = t.section(getString(R.string.bta_titulo))
         linhas.clear(); chaves.clear()
         val itens = itens()
         val ligado = testItems != null || bt?.ligado() == true
+        // Na 1ª vez que a lista chega (o perfil A2DP vem depois do onCreate), o foco vai ao 1º aparelho: senão ficava em
+        // "Parear um aparelho novo" e o primeiro OK abria a busca em vez de conectar (revisão do #784, 01/12/2026).
+        if (!listaChegou && itens != null) { listaChegou = true; itens.firstOrNull()?.let { chaveFoco = it.address } }
         when {
             testItems == null && !BluetoothAudioTv.permitido(this) ->
                 linha(t, lista, "permissao", getString(R.string.bta_sem_permissao), getString(R.string.bta_permitir), null,

@@ -11,7 +11,7 @@
     <string name="sofy_sug_rotina_titulo">Να γίνει ρουτίνα;</string>
     <string name="sofy_sug_rotina">Το %1$s άνοιξε γύρω στις %2$s για %3$d ημέρες. Να ανοίγει μόνο του στις %2$s αυτές τις μέρες;</string>
     <string name="sofy_sug_teto_titulo">Όριο έντασης τη νύχτα;</string>
-    <string name="sofy_sug_teto">Αργά τη νύχτα η ένταση είναι πολύ υψηλότερη από τη μέρα. Έως %1$d%% από τις 23 ως τις 6;</string>
+    <string name="sofy_sug_teto">Αργά τη νύχτα η ένταση είναι πολύ υψηλότερη από τη μέρα. Έως %1$d%% (%2$s);</string>
     <string name="sofy_sug_perfil_titulo">Αλλαγή προφίλ;</string>
     <string name="sofy_sug_perfil">Τις εφαρμογές που άνοιξαν τώρα τις βλέπει συνήθως ο/η %1$s. Αλλαγή στο προφίλ του/της %1$s;</string>
     <string name="sofy_sug_trocar">Αλλαγή</string>

@@ -11,7 +11,7 @@
     <string name="sofy_sug_rotina_titulo">Зробити це розкладом?</string>
     <string name="sofy_sug_rotina">%1$s відкривали близько %2$s протягом %3$d днів. Відкривати саму о %2$s у ці дні?</string>
     <string name="sofy_sug_teto_titulo">Межа гучності вночі?</string>
-    <string name="sofy_sug_teto">Пізно вночі гучність набагато вища, ніж удень. Не більше %1$d%% з 23 до 6?</string>
+    <string name="sofy_sug_teto">Пізно вночі гучність набагато вища, ніж удень. Не більше %1$d%% (%2$s)?</string>
     <string name="sofy_sug_perfil_titulo">Змінити профіль?</string>
     <string name="sofy_sug_perfil">Відкриті зараз застосунки зазвичай дивиться %1$s. Перейти в профіль %1$s?</string>
     <string name="sofy_sug_trocar">Змінити</string>

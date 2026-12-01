@@ -128,7 +128,7 @@ object SugestoesTv {
                 a.getString(R.string.sofy_sug_rotina_titulo) to
                     a.getString(R.string.sofy_sug_rotina, Rotinas.rotuloApp(a, r.pkg) ?: r.pkg, hhmm(r.minuteOfDay), r.days)
             }
-            Sugestoes.Tipo.TETO_NOITE -> a.getString(R.string.sofy_sug_teto_titulo) to a.getString(R.string.sofy_sug_teto, sofy.teto ?: 0)
+            Sugestoes.Tipo.TETO_NOITE -> a.getString(R.string.sofy_sug_teto_titulo) to a.getString(R.string.sofy_sug_teto, sofy.teto ?: 0, br.paulo.tvlauncher.observer.SofyHabitsTv.nightRange(a))
         }
         CaixaTv(a).setTitle(titulo).setMessage(texto)
             .setPositiveButton(a.getString(R.string.sug_ligar)) { _, _ -> aplicar(a, tipo, sofy); respondeu(a, tipo, SofyScore.Outcome.HIT) }

@@ -33,7 +33,10 @@ object BluetoothAudioRules {
      * som, não recebem; revisão de 01/12/2026), e no controle com microfone. Classe desconhecida sem UUID fica de fora:
      * na dúvida, o controle nunca aparece.
      */
-    fun eAudio(majorClass: Int?, a2dpSink: Boolean): Boolean = a2dpSink || majorClass == MAJOR_AUDIO_VIDEO
+    fun eAudio(majorClass: Int?, a2dpSink: Boolean, deviceClass: Int? = null): Boolean =
+        // Sem o UUID, só fone/caixa pela classe EXATA (UUIDs às vezes não estão no cache). Aparelho auditivo, microfone ou
+        // fone só LE Audio têm major AUDIO_VIDEO mas o A2DP recusa sempre (revisão do #784, 01/12/2026): ficam fora.
+        a2dpSink || (majorClass == MAJOR_AUDIO_VIDEO && (deviceClass in FONES || deviceClass in CAIXAS))
 
     fun kind(deviceClass: Int?): Kind = when (deviceClass) {
         in FONES -> Kind.HEADPHONES

@@ -127,12 +127,21 @@ import java.io.File
  *  - lg_desligar --ez ligado true|false   o timer de sono desliga a LG pela rede? Ligado por padrão.
  *  - lg_acordar [--ez ligado true|false]  a LG ligou na entrada do Chromecast: acordar o Chromecast? Ligado por padrão.
  *                                          Sem "ligado": mostra o estado e a entrada que a LG mostra agora.
+ *  - teto_noite                          teto de volume da noite: valor, desligado à mão, horário (Noite da casa), se vale agora.
  *  - lg_acordar --es entrada HDMI1         diz em que entrada da LG está o Chromecast (normalmente aprende sozinho).
  */
 object ComandosExtras {
     fun tratar(ctx: Context, i: Intent): String = when (i.getStringExtra("o")) {
         "sofy" -> previaSofy(ctx, i)
         "sofy_voz" -> vozSofy(ctx, i)
+        // Teto de volume da noite (#778/#782) lido por adb: valor, marca de "desligado à mão", horário e se vale agora.
+        "teto_noite" -> org.json.JSONObject()
+            .put("teto", br.paulo.tvlauncher.settings.Extras.numero(ctx, br.paulo.tvlauncher.observer.SofyHabitsTv.KEY_NIGHT_CEILING, 0))
+            .put("desligado_a_mao", br.paulo.tvlauncher.settings.Extras.numero(ctx, br.paulo.tvlauncher.observer.SofyHabitsTv.KEY_NIGHT_CEILING_OFF, 0) > 0)
+            .put("horario", br.paulo.tvlauncher.observer.SofyHabitsTv.nightRange(ctx))
+            .put("agora", java.util.Calendar.getInstance().let { c ->
+                br.paulo.tvlauncher.observer.SofyHabitsTv.ceilingNow(ctx, c.get(java.util.Calendar.HOUR_OF_DAY) * 60 + c.get(java.util.Calendar.MINUTE)) ?: org.json.JSONObject.NULL })
+            .toString()
         "sofy_olhar" -> { SofyTv.present(ctx); SofyTv.now(ctx.applicationContext).let { "olhou; falas nas últimas 24 h: ${it.shownAt.size}" } }
         "teclas_armar" -> { TesteTeclas.armar(); "armado por ${TesteTeclas.JANELA_MS / 1000} s" }
         "teclas" -> TesteTeclas.json().toString()
