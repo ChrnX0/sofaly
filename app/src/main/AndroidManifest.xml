@@ -275,6 +275,12 @@
             android:name=".AboutActivity"
             android:exported="false"
             android:label="@string/brand_about" />
+        <!-- Navegador com player (cleanyourtv, item 7): WebView do sistema com cursor; o vídeo da página vai para o nosso player. -->
+        <activity
+            android:name=".BrowserActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:label="@string/browser_address" />
         <!-- Elevação 2.1 (17/11/2026): "Como esta TV está indo", o placar dos 7 pilares. -->
         <activity
             android:name=".PlacarActivity"

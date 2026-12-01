@@ -1,0 +1,46 @@
+package br.paulo.tvlauncher.web
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class BrowserRulesTest {
+    @Test fun soHttpEHttpsNavegam() {
+        assertTrue(BrowserRules.allowed("https://a.com"))
+        assertTrue(BrowserRules.allowed(" HTTP://a.com/x"))
+        assertFalse(BrowserRules.allowed("intent://scan/#Intent;scheme=zxing;end"))
+        assertFalse(BrowserRules.allowed("file:///sdcard/x"))
+        assertFalse(BrowserRules.allowed("javascript:alert(1)"))
+        assertFalse(BrowserRules.allowed("content://x/y"))
+        assertFalse(BrowserRules.allowed("data:text/html,<b>"))
+    }
+
+    @Test fun enderecoOuBusca() {
+        assertNull(BrowserRules.toUrl("   "))
+        assertEquals("https://a.com/x", BrowserRules.toUrl("https://a.com/x"))
+        assertEquals("https://g1.globo.com", BrowserRules.toUrl("g1.globo.com"))
+        assertEquals("https://exemplo.com/a", BrowserRules.toUrl("exemplo.com/a"))
+        assertEquals("https://localhost.lan:8080", BrowserRules.toUrl("localhost.lan:8080"))
+        assertEquals(BrowserRules.SEARCH + "receita+de+bolo", BrowserRules.toUrl("receita de bolo"))
+        assertEquals(BrowserRules.SEARCH + "gatos", BrowserRules.toUrl("gatos"))
+    }
+
+    @Test fun esquemaPerigosoViraBuscaENaoRoda() {
+        val r = BrowserRules.toUrl("javascript:alert(1)")!!
+        assertTrue(r.startsWith(BrowserRules.SEARCH))
+        assertTrue(BrowserRules.allowed(r))
+    }
+
+    @Test fun nomeDoSite() {
+        assertEquals("a.com", BrowserRules.siteName("https://www.a.com/x?y=1"))
+        assertEquals("b.com", BrowserRules.siteName("http://user:pw@b.com:8080/p"))
+    }
+
+    @Test fun cursorAceleraEParaNoMaximo() {
+        assertEquals(BrowserRules.MIN_STEP, BrowserRules.cursorStep(0))
+        assertTrue(BrowserRules.cursorStep(5) > BrowserRules.cursorStep(1))
+        assertEquals(BrowserRules.MAX_STEP, BrowserRules.cursorStep(1000))
+    }
+}

@@ -1,0 +1,266 @@
+package br.paulo.tvlauncher
+
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.os.Bundle
+import android.os.SystemClock
+import android.text.InputType
+import android.view.Gravity
+import android.view.KeyEvent
+import android.view.MotionEvent
+import android.view.View
+import android.view.ViewGroup
+import android.webkit.JsPromptResult
+import android.webkit.JsResult
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.EditText
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.TextView
+import br.paulo.tvlauncher.browser.CursorView
+import br.paulo.tvlauncher.resources.R
+import br.paulo.tvlauncher.web.BrowserRules
+import br.paulo.tvlauncher.web.VideoSniffer
+import java.util.concurrent.CopyOnWriteArrayList
+
+/**
+ * Navegador do Sofaly com player (item 7 do cleanyourtv, 01/12/2026; motor = WebView do sistema, decidido com o Paulo).
+ *
+ * Porquê: a TV não tem mouse e páginas com vídeo (notícia, TV pública, filme em domínio público) são ruins de usar no
+ * controle. Para quê: navegar com um cursor que o direcional move, e mandar o vídeo que a página usa para o nosso
+ * player (tela cheia, legenda, retomar de onde parou). Como: [CursorView] + setas (passo em [BrowserRules.cursorStep], a
+ * página rola quando o cursor encosta na borda), OK vira toque; o WebViewClient anota cada endereço pedido pela página
+ * e [VideoSniffer] diz quais são vídeo; o botão "Tocar no Sofaly" abre o primeiro (HLS antes de MP4) em [VodActivity].
+ * Segurança: só http/https navegam ([BrowserRules.allowed]), pop-ups e janelas JS falsas são cortados, certificado inválido
+ * nunca é aceito, sem acesso a arquivos da TV.
+ *
+ * Limites: vídeo com DRM (Netflix, Globoplay) não toca em WebView comum; vídeo que exige cabeçalho (Referer) do site pode
+ * não abrir no player. Aberta por enquanto só com adb (`am start -n <pacote>/br.paulo.tvlauncher.BrowserActivity --es url ...`);
+ * a entrada na tela inicial vem em outro PR.
+ */
+class BrowserActivity : Activity() {
+    private lateinit var raiz: FrameLayout
+    private lateinit var web: WebView
+    private lateinit var barra: LinearLayout
+    private lateinit var cursor: CursorView
+    private lateinit var titulo: TextView
+    private lateinit var botaoVideo: TextView
+    private val videos = CopyOnWriteArrayList<String>()
+    private var telaCheia: View? = null
+    private var aoSairDaTelaCheia: WebChromeClient.CustomViewCallback? = null
+    private var cx = 0f
+    private var cy = 0f
+
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (VigiaAtualizacao.fechada(this)) return   // modo seguro: tela que derrubou esta versão (VigiaAtualizacao)
+        fun dp(v: Int) = Estilo.dp(this, v)
+        raiz = FrameLayout(this).apply { background = Estilo.fundoTela(context) }
+
+        web = WebView(this).apply {
+            settings.apply {
+                javaScriptEnabled = true
+                domStorageEnabled = true
+                allowFileAccess = false
+                allowContentAccess = false
+                setSupportMultipleWindows(false)
+                javaScriptCanOpenWindowsAutomatically = false
+                textZoom = 125   // letra maior para quem vê de longe
+            }
+            webViewClient = clienteDaPagina()
+            webChromeClient = clienteDeTela()
+            isFocusable = false   // o foco fica com a barra; o cursor é quem "toca" a página
+        }
+        raiz.addView(web, FrameLayout.LayoutParams(-1, -1).apply { topMargin = dp(64) })
+
+        titulo = Estilo.tituloTela(this, "").apply { setTextColor(Estilo.TEXTO_3) }
+        botaoVideo = Estilo.botao(this, getString(R.string.browser_play)).apply {
+            visibility = View.GONE
+            setOnClickListener { tocarNoSofaly() }
+        }
+        barra = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+            setPaddingRelative(dp(24), dp(8), dp(24), dp(8))
+            addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_back), false).apply { setOnClickListener { onBackPressed() } })
+            addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_address), false).apply { setOnClickListener { pedirEndereco() } },
+                LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
+            addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_home), false).apply { setOnClickListener { web.loadUrl(BrowserRules.HOME) } },
+                LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
+            addView(titulo, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(Estilo.E3); marginEnd = dp(Estilo.E2) })
+            addView(botaoVideo, LinearLayout.LayoutParams(-2, -2))
+        }
+        raiz.addView(barra, FrameLayout.LayoutParams(-1, dp(64), Gravity.TOP))
+
+        cursor = CursorView(this)
+        raiz.addView(cursor, FrameLayout.LayoutParams(-1, -1))
+        setContentView(raiz)
+        raiz.post {
+            cx = raiz.width / 2f; cy = raiz.height / 2f
+            cursor.mover(cx, cy)
+        }
+
+        val inicio = intent.getStringExtra(EXTRA_URL)?.let { BrowserRules.toUrl(it) } ?: BrowserRules.HOME
+        web.loadUrl(inicio)
+    }
+
+    private fun clienteDaPagina() = object : WebViewClient() {
+        // Só http/https navegam: "intent:", "file:", "javascript:" e outros esquemas não abrem nada.
+        override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest): Boolean = !BrowserRules.allowed(r.url.toString())
+
+        // Roda em outra thread: só anota o endereço que a página pediu se for vídeo (m3u8, mpd, mp4, webm).
+        override fun shouldInterceptRequest(v: WebView, r: WebResourceRequest): WebResourceResponse? {
+            val u = r.url.toString()
+            if (VideoSniffer.kindOf(u) != null && videos.size < MAX_VIDEOS && !videos.contains(u)) {
+                videos.add(u)
+                runOnUiThread { atualizarBotao() }
+            }
+            return null
+        }
+
+        override fun onPageStarted(v: WebView, url: String, favicon: android.graphics.Bitmap?) {
+            videos.clear(); atualizarBotao()
+            titulo.text = BrowserRules.siteName(url)
+        }
+
+        override fun onPageFinished(v: WebView, url: String) { procurarVideoNaPagina(v) }
+        // onReceivedSslError não é sobrescrito de propósito: o padrão recusa o certificado inválido.
+    }
+
+    private fun clienteDeTela() = object : WebChromeClient() {
+        override fun onShowCustomView(view: View, cb: CustomViewCallback) {
+            telaCheia = view; aoSairDaTelaCheia = cb
+            raiz.addView(view, ViewGroup.LayoutParams(-1, -1))
+            barra.visibility = View.GONE; cursor.visibility = View.GONE
+        }
+
+        override fun onHideCustomView() {
+            telaCheia?.let { raiz.removeView(it) }
+            telaCheia = null
+            aoSairDaTelaCheia?.onCustomViewHidden(); aoSairDaTelaCheia = null
+            barra.visibility = View.VISIBLE; cursor.visibility = View.VISIBLE
+        }
+
+        // Janelas "alert/confirm/prompt" da página (golpe e propaganda) são fechadas sem mostrar.
+        override fun onJsAlert(v: WebView, url: String, message: String, result: JsResult): Boolean { result.cancel(); return true }
+        override fun onJsConfirm(v: WebView, url: String, message: String, result: JsResult): Boolean { result.cancel(); return true }
+        override fun onJsPrompt(v: WebView, url: String, message: String, default: String?, result: JsPromptResult): Boolean { result.cancel(); return true }
+    }
+
+    /** Lê os `<video>` da página (o endereço pode estar só no HTML, sem pedido de rede visível). */
+    private fun procurarVideoNaPagina(v: WebView) {
+        val js = "(function(){try{return Array.prototype.map.call(document.querySelectorAll('video,video source')," +
+            "function(e){return e.currentSrc||e.src||''}).join('\\n')}catch(e){return ''}})()"
+        v.evaluateJavascript(js) { r ->
+            val texto = runCatching { org.json.JSONTokener(r).nextValue() as? String }.getOrNull().orEmpty()
+            texto.split('\n').map { it.trim() }.filter { it.isNotEmpty() && VideoSniffer.kindOf(it) != null }.forEach {
+                if (videos.size < MAX_VIDEOS && !videos.contains(it)) videos.add(it)
+            }
+            atualizarBotao()
+        }
+    }
+
+    private fun atualizarBotao() {
+        botaoVideo.visibility = if (VideoSniffer.find(videos.toList()).isEmpty()) View.GONE else View.VISIBLE
+    }
+
+    private fun tocarNoSofaly() {
+        val v = VideoSniffer.find(videos.toList()).firstOrNull() ?: return
+        val site = BrowserRules.siteName(web.url ?: v.url)
+        VodActivity.abrirUrl(this, v.url, getString(R.string.browser_video_title, site))
+    }
+
+    private fun pedirEndereco() {
+        val campo = EditText(this).apply {
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI; isSingleLine = true
+            hint = getString(R.string.browser_open_hint)
+        }
+        val moldura = FrameLayout(this).apply {
+            setPaddingRelative(Estilo.dp(this@BrowserActivity, 20), Estilo.dp(this@BrowserActivity, 8), Estilo.dp(this@BrowserActivity, 20), 0)
+            addView(campo)
+        }
+        val d = CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert).setTitle(getString(R.string.browser_open_title)).setView(moldura)
+            .setPositiveButton(android.R.string.ok) { _, _ -> BrowserRules.toUrl(campo.text.toString())?.let { web.loadUrl(it) } }
+            .setNegativeButton(android.R.string.cancel, null).create()
+        CampoTv.enterConfirma(campo, d)
+        d.show()
+    }
+
+    // ---------------------------------------------------------------- cursor
+
+    override fun dispatchKeyEvent(e: KeyEvent): Boolean {
+        if (!::web.isInitialized || telaCheia != null) return super.dispatchKeyEvent(e)   // vídeo em tela cheia: a página trata as teclas
+        when (e.keyCode) {
+            KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT -> {
+                if (e.action == KeyEvent.ACTION_DOWN) mexer(e)
+                return true
+            }
+            KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> {
+                if (e.action == KeyEvent.ACTION_DOWN && e.repeatCount == 0) tocar()
+                return true
+            }
+        }
+        return super.dispatchKeyEvent(e)
+    }
+
+    /** Move o cursor; encostado no fundo, ou logo abaixo da barra com a página já rolada, a seta rola a página (o cursor fica). */
+    private fun mexer(e: KeyEvent) {
+        val passo = BrowserRules.cursorStep(e.repeatCount)
+        var dx = 0; var dy = 0
+        when (e.keyCode) {
+            KeyEvent.KEYCODE_DPAD_UP -> dy = -passo
+            KeyEvent.KEYCODE_DPAD_DOWN -> dy = passo
+            KeyEvent.KEYCODE_DPAD_LEFT -> dx = -passo
+            KeyEvent.KEYCODE_DPAD_RIGHT -> dx = passo
+        }
+        val w = raiz.width.toFloat(); val h = raiz.height.toFloat()
+        val rolar = (dy < 0 && cy <= barra.height + passo && web.scrollY > 0) ||
+            (dy > 0 && cy >= h - passo - 1) ||
+            (dx < 0 && cx <= passo && web.scrollX > 0) ||
+            (dx > 0 && cx >= w - passo - 1)
+        if (rolar) web.scrollBy(dx * 2, dy * 2)
+        else {
+            cx = (cx + dx).coerceIn(0f, w - 1); cy = (cy + dy).coerceIn(0f, h - 1)
+            cursor.mover(cx, cy)
+        }
+    }
+
+    /** OK = um toque no ponto do cursor (vale para a página e para os botões da barra). */
+    private fun tocar() {
+        val t = SystemClock.uptimeMillis()
+        val baixo = MotionEvent.obtain(t, t, MotionEvent.ACTION_DOWN, cx, cy, 0)
+        raiz.dispatchTouchEvent(baixo); baixo.recycle()
+        raiz.postDelayed({
+            val agora = SystemClock.uptimeMillis()
+            val cima = MotionEvent.obtain(t, agora, MotionEvent.ACTION_UP, cx, cy, 0)
+            raiz.dispatchTouchEvent(cima); cima.recycle()
+        }, 60)
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() {
+        when {
+            telaCheia != null -> web.webChromeClient?.onHideCustomView()
+            ::web.isInitialized && web.canGoBack() -> web.goBack()
+            else -> super.onBackPressed()
+        }
+    }
+
+    override fun onPause() { super.onPause(); if (::web.isInitialized) web.onPause() }
+    override fun onResume() { super.onResume(); if (::web.isInitialized) web.onResume() }
+
+    override fun onDestroy() {
+        if (::web.isInitialized) { raiz.removeView(web); web.destroy() }
+        super.onDestroy()
+    }
+
+    companion object {
+        /** Endereço ou busca para abrir (passa por [BrowserRules.toUrl]). */
+        const val EXTRA_URL = "url"
+        private const val MAX_VIDEOS = 20
+    }
+}

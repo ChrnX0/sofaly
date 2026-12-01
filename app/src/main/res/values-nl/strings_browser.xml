@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browser_back">Terug</string>
+    <string name="browser_address">Adres of zoekopdracht</string>
+    <string name="browser_home">Startpagina</string>
+    <string name="browser_play">Afspelen in Sofaly</string>
+    <string name="browser_open_title">Adres openen of zoeken</string>
+    <string name="browser_open_hint">Typ een adres of wat je wilt zoeken</string>
+    <string name="browser_video_title">Video van %1$s</string>
+</resources>

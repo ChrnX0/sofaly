@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browser_back">Kembali</string>
+    <string name="browser_address">Alamat atau pencarian</string>
+    <string name="browser_home">Halaman awal</string>
+    <string name="browser_play">Putar di Sofaly</string>
+    <string name="browser_open_title">Buka alamat atau cari</string>
+    <string name="browser_open_hint">Ketik alamat atau yang ingin dicari</string>
+    <string name="browser_video_title">Video dari %1$s</string>
+</resources>

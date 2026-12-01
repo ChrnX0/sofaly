@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browser_back">Înapoi</string>
+    <string name="browser_address">Adresă sau căutare</string>
+    <string name="browser_home">Pagina de pornire</string>
+    <string name="browser_play">Redă în Sofaly</string>
+    <string name="browser_open_title">Deschide o adresă sau caută</string>
+    <string name="browser_open_hint">Scrie o adresă sau ce vrei să cauți</string>
+    <string name="browser_video_title">Videoclip de la %1$s</string>
+</resources>
