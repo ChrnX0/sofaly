@@ -3,7 +3,7 @@
 <resources>
     <string name="ft_titulo">微调</string>
     <string name="ft_abrir">边看主屏幕边调整</string>
-    <string name="ft_abrir_det">字体、时钟、强调色、圆角、光晕和大小，实时预览</string>
+    <string name="ft_abrir_det">字体、时钟、强调色和圆角，实时预览</string>
     <string name="cs_destaque">强调色</string>
     <string name="cs_cantos">圆角</string>
     <string name="cs_brilho">焦点光晕</string>

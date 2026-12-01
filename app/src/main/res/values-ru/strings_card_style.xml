@@ -3,7 +3,7 @@
 <resources>
     <string name="ft_titulo">Тонкая настройка</string>
     <string name="ft_abrir">Настроить, глядя на главный экран</string>
-    <string name="ft_abrir_det">Шрифт, часы, цвет акцента, углы, свечение и размер — сразу</string>
+    <string name="ft_abrir_det">Шрифт, часы, цвет акцента и углы — сразу</string>
     <string name="cs_destaque">Цвет акцента</string>
     <string name="cs_cantos">Углы</string>
     <string name="cs_brilho">Свечение фокуса</string>

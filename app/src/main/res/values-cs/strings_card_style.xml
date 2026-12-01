@@ -3,7 +3,7 @@
 <resources>
     <string name="ft_titulo">Jemné doladění</string>
     <string name="ft_abrir">Upravte při pohledu na domovskou obrazovku</string>
-    <string name="ft_abrir_det">Písmo, hodiny, barva zvýraznění, rohy, záře a velikost, živě</string>
+    <string name="ft_abrir_det">Písmo, hodiny, barva zvýraznění a rohy, živě</string>
     <string name="cs_destaque">Barva zvýraznění</string>
     <string name="cs_cantos">Rohy</string>
     <string name="cs_brilho">Záře fokusu</string>

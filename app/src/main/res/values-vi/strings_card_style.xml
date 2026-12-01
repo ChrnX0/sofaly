@@ -3,7 +3,7 @@
 <resources>
     <string name="ft_titulo">Tinh chỉnh</string>
     <string name="ft_abrir">Chỉnh trong khi xem màn hình chính</string>
-    <string name="ft_abrir_det">Phông chữ, đồng hồ, màu nổi bật, góc bo, ánh sáng và kích thước, xem trực tiếp</string>
+    <string name="ft_abrir_det">Phông chữ, đồng hồ, màu nổi bật và góc bo, xem trực tiếp</string>
     <string name="cs_destaque">Màu nổi bật</string>
     <string name="cs_cantos">Góc bo</string>
     <string name="cs_brilho">Ánh sáng khi chọn</string>

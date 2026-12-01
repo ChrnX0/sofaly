@@ -3,7 +3,7 @@
 <resources>
     <string name="ft_titulo">Regolazione fine</string>
     <string name="ft_abrir">Regola vedendo la schermata Home</string>
-    <string name="ft_abrir_det">Carattere, ora, colore di risalto, angoli, bagliore e dimensione, dal vivo</string>
+    <string name="ft_abrir_det">Carattere, ora, colore di risalto e angoli, dal vivo</string>
     <string name="cs_destaque">Colore di risalto</string>
     <string name="cs_cantos">Angoli</string>
     <string name="cs_brilho">Bagliore del focus</string>

@@ -3,7 +3,7 @@
 <resources>
     <string name="ft_titulo">Ajuste fino</string>
     <string name="ft_abrir">Ajustar a ver o ecrã inicial</string>
-    <string name="ft_abrir_det">Letra, hora, cor de destaque, cantos, brilho e tamanho, ao vivo</string>
+    <string name="ft_abrir_det">Letra, hora, cor de destaque e cantos, ao vivo</string>
     <string name="cs_destaque">Cor de destaque</string>
     <string name="cs_cantos">Cantos</string>
     <string name="cs_brilho">Brilho do foco</string>

@@ -3,7 +3,7 @@
 <resources>
     <string name="ft_titulo">Ajustare fină</string>
     <string name="ft_abrir">Ajustați văzând ecranul principal</string>
-    <string name="ft_abrir_det">Font, ceas, culoare de evidențiere, colțuri, strălucire și mărime, în timp real</string>
+    <string name="ft_abrir_det">Font, ceas, culoare de evidențiere și colțuri, în timp real</string>
     <string name="cs_destaque">Culoare de evidențiere</string>
     <string name="cs_cantos">Colțuri</string>
     <string name="cs_brilho">Strălucirea focalizării</string>

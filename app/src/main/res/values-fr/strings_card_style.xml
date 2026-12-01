@@ -3,7 +3,7 @@
 <resources>
     <string name="ft_titulo">Réglage fin</string>
     <string name="ft_abrir">Régler en voyant l\'écran d\'accueil</string>
-    <string name="ft_abrir_det">Police, heure, couleur d\'accent, coins, halo et taille, en direct</string>
+    <string name="ft_abrir_det">Police, heure, couleur d\'accent et coins, en direct</string>
     <string name="cs_destaque">Couleur d\'accent</string>
     <string name="cs_cantos">Coins</string>
     <string name="cs_brilho">Halo du focus</string>
