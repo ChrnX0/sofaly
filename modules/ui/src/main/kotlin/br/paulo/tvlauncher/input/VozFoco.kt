@@ -6,7 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
 import android.widget.TextView
-import br.paulo.tvlauncher.ModoSimplesActivity
+import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Extras
 import java.lang.ref.WeakReference
@@ -33,7 +33,7 @@ object VozFoco {
     private var pendente: WeakReference<Runnable>? = null
 
     fun aoRetomar(a: Activity) {
-        if (a is ModoSimplesActivity) return
+        if (TvScreens.isScreen(a, TvScreens.SIMPLE_MODE)) return
         val ligado = Extras.ligado(a, Extras.Chave.LER_FOCO)
         if (!ligado) { soltar(); return }
         val raiz = a.window?.decorView ?: return

@@ -43,6 +43,13 @@ object CanalOficiais {
     fun limpar(lista: List<CanalOficial>): List<CanalOficial> =
         lista.filter(::valido).distinctBy { it.id }
 
+    /** Só os países escolhidos ("br", "pt"...); conjunto vazio = todos (a pessoa ainda não escolheu nenhum). */
+    fun dosPaises(lista: List<CanalOficial>, paises: Set<String>): List<CanalOficial> {
+        if (paises.isEmpty()) return lista
+        val p = paises.map { it.trim().lowercase() }.toSet()
+        return lista.filter { it.pais.lowercase() in p }
+    }
+
     /** O mesmo canal das listas do usuário: o resto do player não precisa saber que ele é do catálogo. */
     fun paraCanal(c: CanalOficial, numero: Int): Canal = Canal(
         id = "oficial:" + c.id,

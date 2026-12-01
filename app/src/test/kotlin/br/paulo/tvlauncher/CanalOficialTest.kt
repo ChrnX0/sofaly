@@ -64,4 +64,12 @@ class CanalOficialTest {
         val meu = listOf(Canal(id = "x:1", nome = "A", numero = 1, url = "https://u/1"))
         assertEquals(meu, CanalOficiais.juntar(meu, CanalOficiais.DE_FABRICA))
     }
+
+    @Test fun dosPaisesVazioMostraTodosEEscolhaFiltra() {
+        val l = listOf(oficial("a", pais = "br"), oficial("b", pais = "pt"), oficial("c", pais = "BR"))
+        assertEquals(3, CanalOficiais.dosPaises(l, emptySet()).size)
+        assertEquals(listOf("a", "c"), CanalOficiais.dosPaises(l, setOf("br")).map { it.id })
+        assertEquals(listOf("b"), CanalOficiais.dosPaises(l, setOf(" PT ")).map { it.id })
+        assertTrue(CanalOficiais.dosPaises(l, setOf("us")).isEmpty())
+    }
 }
