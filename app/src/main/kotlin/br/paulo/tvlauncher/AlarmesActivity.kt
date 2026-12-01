@@ -326,10 +326,12 @@ class AlarmesActivity : Activity() {
             val prox = Despertador.proximo(this@AlarmesActivity)
             proxRotulo.text = getString(R.string.al_proximo_rotulo)
             if (prox == null) {
-                proxHora.text = "--:--"; proxHora.alpha = 0.35f
-                proxDia.text = getString(R.string.al_nenhum)
+                // Sem alarme: a frase fala por si (varredura de melhorias 01/12/2026: o "--:--" a 35% parecia uma hora quebrada).
+                proxHora.visibility = View.GONE
+                proxDia.text = getString(R.string.al_nenhum); proxDia.textSize = 32f; proxDia.setTextColor(Estilo.TEXTO)
             } else {
                 val c = Calendar.getInstance().apply { timeInMillis = prox.second }
+                proxHora.visibility = View.VISIBLE; proxDia.textSize = 22f; proxDia.setTextColor(HomeCruz.COR_SUB)
                 proxHora.text = "%02d:%02d".format(c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE)); proxHora.alpha = 1f
                 val dia = when (Datas.diasAte(prox.second, System.currentTimeMillis())) {
                     0L -> getString(R.string.al_hoje)
