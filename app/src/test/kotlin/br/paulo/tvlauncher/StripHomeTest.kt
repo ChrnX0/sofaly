@@ -7,6 +7,7 @@ import br.paulo.tvlauncher.home.StripHome
 import br.paulo.tvlauncher.home.StripBackground.Choice
 import br.paulo.tvlauncher.home.StripBackground.Held
 import br.paulo.tvlauncher.home.StripBackground.MemoryHoldStore
+import br.paulo.tvlauncher.home.StripBackground.Reading
 import br.paulo.tvlauncher.home.StripBackground.SceneHold
 import br.paulo.tvlauncher.home.StripBackground.SceneInput
 import br.paulo.tvlauncher.weather.WeatherScene
@@ -141,6 +142,50 @@ class StripHomeTest {
         assertFalse("clima velho: a chuva dele não conta", velha.chovendo)
         assertEquals("do futuro (relógio acertado): sem código", -1, B.normalizedInput(0, false, agora + B.CLIMA_VALE_MS + 1, 0.0, 0.0, true, agora).codigo)
         assertEquals("sem clima salvo", -1, B.normalizedInput(-1, true, agora, 0.0, 0.0, true, agora).codigo)
+    }
+
+    /**
+     * Revisão do #827: o clima salvo pela HOME não anda com o descanso no ar. A entrada única fica com a leitura mais nova
+     * que ainda vale entre a da HOME e a da previsão do descanso; velha (mais de 3 h) não conta, nem que seja a mais nova.
+     */
+    @Test fun leituraMaisNovaVale() {
+        val B = br.paulo.tvlauncher.home.StripBackground
+        val agora = 1_000_000_000_000L
+        val homeVelha = Reading(61, true, agora - B.CLIMA_VALE_MS - 60_000L)
+        val descanso = Reading(1, false, agora - 5 * 60_000L)
+        assertEquals("o salvo passou das 3 h: vale a previsão do descanso", descanso, B.newestReading(listOf(homeVelha, descanso), agora))
+        val homeNova = Reading(61, true, agora - 60_000L)
+        assertEquals("a HOME salvou depois: vale a dela", homeNova, B.newestReading(listOf(homeNova, descanso), agora))
+        assertEquals("a ordem da lista não importa", homeNova, B.newestReading(listOf(descanso, homeNova), agora))
+        assertEquals("nenhuma vale: sem dado", -1, B.newestReading(listOf(homeVelha, Reading(-1, false, agora)), agora).codigo)
+        assertEquals("do futuro (relógio acertado) não vale", descanso,
+            B.newestReading(listOf(descanso, Reading(3, false, agora + B.CLIMA_VALE_MS + 1)), agora))
+    }
+
+    /**
+     * Revisão do #827: a cena gravada no boot anterior não pode prender a foto. Gravada aos 60 s do boot de ontem, ela é
+     * MENOR que o relógio de hoje aos 90 s; só a contagem de boots ([Held.boot]) mostra que é de outro boot.
+     */
+    @Test fun cenaDeOutroBootNaoSegura() {
+        val B = br.paulo.tvlauncher.home.StripBackground
+        val antes = java.util.TimeZone.getDefault()
+        java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("UTC"))
+        try {
+            val manha = java.time.Instant.parse("2026-03-20T12:00:00Z").toEpochMilli()
+            val sol = B.normalizedInput(0, false, manha - 60_000L, 0.0, 0.0, true, manha)
+            val ontem = Held(WeatherScene.NIGHT, 60_000L, 7)
+            assertEquals("mesmo boot: a Noite segura os 15 min", Held(WeatherScene.NIGHT, 60_000L, 7), B.advance(ontem, sol, 90_000L, 7))
+            assertEquals("outro boot: troca na hora para o Vale", Held(WeatherScene.CLEAR_DAY, 90_000L, 8), B.advance(ontem, sol, 90_000L, 8))
+            val semBoot = Held(WeatherScene.NIGHT, 60_000L)
+            assertEquals("gravada sem a contagem (versão anterior): conta como outro boot", WeatherScene.CLEAR_DAY, B.advance(semBoot, sol, 90_000L, 8).cena)
+            assertEquals("sem a contagem dos dois lados: só o desde no futuro diz reinício", WeatherScene.NIGHT, B.advance(semBoot, sol, 90_000L).cena)
+            // Pelo guarda: o boot vai junto com a cena.
+            val arquivo = MemoryHoldStore()
+            arquivo.write(ontem)
+            assertEquals(WeatherScene.CLEAR_DAY, SceneHold(arquivo).offer(sol, 90_000L, 8))
+            assertEquals(8, arquivo.read().boot)
+            assertEquals(Held(WeatherScene.NIGHT, 9L, 3), B.heldFrom("NIGHT", 9L, 3))
+        } finally { java.util.TimeZone.setDefault(antes) }
     }
 
     /**

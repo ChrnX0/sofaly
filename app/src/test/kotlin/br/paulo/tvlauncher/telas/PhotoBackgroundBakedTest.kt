@@ -74,7 +74,9 @@ class PhotoBackgroundBakedTest {
      * a barra recebe um código diferente do salvo (o do descanso, cru do modelo) e mesmo assim mostra a foto do salvo; o
      * clima salvo muda um minuto depois e o vidro/painel ([StripBackground.fotoAgora]) e uma tela nova (outro processo,
      * que só tem as prefs) seguem a cena guardada pela barra, em vez de trocar na hora. Sem a cena guardada nas prefs,
-     * ou com a barra lendo o código de [br.paulo.tvlauncher.home.EstadoCeu], as afirmações marcadas falham.
+     * ou com a barra lendo o código de [br.paulo.tvlauncher.home.EstadoCeu], as afirmações marcadas falham. As de
+     * "entrada única" rodam onde a espera de 15 min não esconde nada: com a cena vazia (sai dela na hora) e depois de
+     * cumprida a espera (revisão do #827: antes a espera segurava a foto qualquer que fosse a entrada).
      */
     @Test fun comOTempoSegueACena() {
         val app = RuntimeEnvironment.getApplication()
@@ -106,8 +108,12 @@ class PhotoBackgroundBakedTest {
             // (a view lê a hora real do teste, quando este clima salvo já é velho: quem segura a Serra é a cena guardada)
             val barra = PhotoBackground(app, W) { }
             org.junit.Assert.assertEquals("a barra abre com a cena guardada: Serra", SERRA, barra.fotoMostrada)
+            // Cena vazia: a primeira oferta troca na hora, então só a entrada decide. Lendo o código de quem chama
+            // (1, céu limpo) a barra iria para o Vale.
+            cena.edit().clear().commit()
             barra.atualizar(br.paulo.tvlauncher.home.EstadoCeu(meioDia, 0.0, 0.0, 1, false))
             org.junit.Assert.assertEquals("entrada única: o código de quem chama (limpo) não vira Vale", SERRA, barra.fotoMostrada)
+            org.junit.Assert.assertEquals("e a cena gravada é a do salvo", "OVERCAST_DAY", cena.getString("scene", null))
 
             // Um minuto depois a chuva para no clima salvo: o painel e uma tela nova seguem a Serra guardada.
             org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMinutes(1))
@@ -122,13 +128,53 @@ class PhotoBackgroundBakedTest {
             org.junit.Assert.assertEquals("a barra segura a Serra 15 min", SERRA, barra.fotoMostrada)
             org.junit.Assert.assertEquals("a cena fica gravada nas prefs (o :player lê dali)", "OVERCAST_DAY", cena.getString("scene", null))
 
-            // Passada a espera, quem chamar primeiro troca, e todos veem o Vale.
+            // Passada a espera a troca é livre: a chuva voltou no clima salvo e a barra recebe céu limpo (1) antes de
+            // qualquer outro oferecer. Lendo o código de quem chama, ela iria agora para o Vale.
             org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMillis(br.paulo.tvlauncher.weather.WeatherScene.SEGURA_MS))
             val fim = depois + br.paulo.tvlauncher.weather.WeatherScene.SEGURA_MS
-            prefs.edit().putLong("em", fim).commit()
-            org.junit.Assert.assertEquals("15 min depois o painel troca: Vale", VALE, StripBackground.fotoAgora(app, W, fim))
+            prefs.edit().putInt("codigo", 61).putBoolean("chovendo", true).putLong("em", fim).commit()
+            barra.atualizar(br.paulo.tvlauncher.home.EstadoCeu(fim, 0.0, 0.0, 1, false))
+            org.junit.Assert.assertEquals("entrada única, espera cumprida: o salvo (chuva) manda, Serra", SERRA, barra.fotoMostrada)
+            // A chuva para no clima salvo: quem chamar primeiro troca (a Serra já está há mais de 15 min), e todos veem o Vale.
+            prefs.edit().putInt("codigo", 0).putBoolean("chovendo", false).putLong("em", fim).commit()
+            org.junit.Assert.assertEquals("o painel troca: Vale", VALE, StripBackground.fotoAgora(app, W, fim))
             barra.atualizar(br.paulo.tvlauncher.home.EstadoCeu(fim, 0.0, 0.0, 61, true))
-            org.junit.Assert.assertEquals("e a barra também, qualquer que seja o código de quem chama", VALE, barra.fotoMostrada)
+            org.junit.Assert.assertEquals("e a barra segue a cena guardada", VALE, barra.fotoMostrada)
+        } finally {
+            java.util.TimeZone.setDefault(antes)
+            prefs.edit().clear().commit(); cena.edit().clear().commit()
+        }
+    }
+
+    /**
+     * Revisão do #827: com o descanso no ar a HOME está pausada e não renova o clima salvo. Chuva salva às 08:00 (Serra),
+     * o céu abre e o descanso segue buscando a previsão: passadas as 3 h do salvo, a cena ficava sem dado (UNKNOWN) e a
+     * Serra presa até o pôr do sol. A leitura da previsão do descanso ([StripBackground.saveForecastReading]) entra na
+     * mesma entrada única e a mais nova vale: a foto vai para o Vale, igual para a barra, o vidro e o painel.
+     */
+    @Test fun descansoRenovaAEntradaDaCena() {
+        val app = RuntimeEnvironment.getApplication()
+        val prefs = app.getSharedPreferences(br.paulo.tvlauncher.Prefs.CLIMA, android.content.Context.MODE_PRIVATE)
+        val cena = app.getSharedPreferences(StripBackground.PREFS_SCENE, android.content.Context.MODE_PRIVATE)
+        prefs.edit().clear().commit(); cena.edit().clear().commit()
+        val antes = java.util.TimeZone.getDefault()
+        java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("UTC"))
+        try {
+            val meioDia = java.time.Instant.parse("2026-03-20T12:00:00Z").toEpochMilli()
+            val manha = meioDia - StripBackground.CLIMA_VALE_MS - 60 * 60_000L   // salvo há 4 h: já não vale
+            val segura = br.paulo.tvlauncher.weather.WeatherScene.SEGURA_MS
+            prefs.edit().putInt("codigo", 61).putBoolean("chovendo", true).putLong("em", manha).putFloat("lat", 0f).putFloat("lon", 0f).commit()
+            // A Serra de manhã, há bem mais de 15 min (relógio monotônico).
+            cena.edit().putString("scene", "OVERCAST_DAY").putLong("since_mono", 0L).commit()
+            org.junit.Assert.assertEquals("sem a leitura do descanso o salvo velho não decide e a Serra fica (o caso do achado)",
+                StripBackground.Choice.SERRA, StripBackground.fotoAgora(app, StripBackground.Choice.WEATHER, meioDia, 10 * segura))
+            StripBackground.saveForecastReading(app, 1, false, meioDia - 5 * 60_000L)   // a previsão do descanso: céu limpo
+            org.junit.Assert.assertEquals("com a previsão do descanso a cena anda: Vale",
+                StripBackground.Choice.VALE, StripBackground.fotoAgora(app, StripBackground.Choice.WEATHER, meioDia, 10 * segura + 1_000L))
+            // A HOME volta e salva um clima mais novo (chuva): ele vence a leitura do descanso.
+            prefs.edit().putInt("codigo", 61).putBoolean("chovendo", true).putLong("em", meioDia).commit()
+            org.junit.Assert.assertEquals("a leitura mais nova vale (a da HOME, depois da espera): Serra",
+                StripBackground.Choice.SERRA, StripBackground.fotoAgora(app, StripBackground.Choice.WEATHER, meioDia, 12 * segura))
         } finally {
             java.util.TimeZone.setDefault(antes)
             prefs.edit().clear().commit(); cena.edit().clear().commit()

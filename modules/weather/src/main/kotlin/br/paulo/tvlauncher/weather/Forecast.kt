@@ -40,6 +40,12 @@ class ForecastData(
      */
     var orvalhoAgora: Double? = null
 
+    /** O código do céu como o modelo mandou: [codigo] pode virar o do topo da HOME em [usarTopo], este não. */
+    val codigoModelo: Int = codigo
+
+    /** Quando [Forecast.load] buscou esta previsão (hora do sistema); 0 = não veio da rede (teste de telas). */
+    var buscadaEm: Long = 0L
+
     /** Orvalho para mostrar agora: o da medida do topo, se houver; senão o do modelo na hora de agora. */
     fun orvalho(): Double = orvalhoAgora ?: hOrvalho.getOrElse(i0) { temp }
 
@@ -96,7 +102,7 @@ object Forecast {
             JSONObject(Http.getText("https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${ponto.lat}&longitude=${ponto.lon}&current=us_aqi")
                 ?: "{}").optJSONObject("current")?.optInt("us_aqi", -1)?.takeIf { it >= 0 }
         } catch (e: Exception) { null }
-        return parse(j, ponto, aqi).also { guardada = System.currentTimeMillis() to it }
+        return parse(j, ponto, aqi).also { val agora = System.currentTimeMillis(); it.buscadaEm = agora; guardada = agora to it }
     }
 
     /** A guardada se for recente; senão busca. */
