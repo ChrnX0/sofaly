@@ -4,41 +4,18 @@
 # com a versão anterior (app/src/test/telas/referencia.json): letra que encolheu, texto cortado, texto por cima de
 # outro e foco que sumiu quebram o teste. As fotos ficam no artefato "telas" de cada execução.
 #
-# Para não pesar: só em PR que mexe em tela (Kotlin de telas, Estilo, textos, fontes) e à mão. Leva ~4 min (a maior
+# Roda em todo PR e em todo push na main (01/12/2026; antes só quando o PR mexia em tela). Leva ~4 min (a maior
 # parte é compilar); o Android do Robolectric (~150 MB) fica em cache. O "Build e Release" não roda isto.
 name: Telas
 
 on:
-  # Mesma economia do "Build e Release" (26/11/2026): rascunho não roda; roda ao sair do rascunho, a cada push depois,
-  # no push para a main e com a etiqueta "run-ci" no rascunho. Também à mão (Run workflow) em qualquer branch.
+  # Em todo PR e em todo push na main, sem filtro de caminho (01/12/2026): com a lista de arquivos, a quebra do #874
+  # (Ilha em Rádio/Podcasts/Jogos) passou verde, porque a tela mudou num arquivo fora da lista. A refatoração G move
+  # arquivos o tempo todo e nenhuma lista acompanha. A economia do rascunho continua no "if" do job.
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, labeled]
-    paths:
-      - 'app/src/main/kotlin/**/*Activity.kt'
-      - 'modules/ui/src/main/kotlin/br/paulo/tvlauncher/Estilo.kt'
-      - 'app/src/main/kotlin/**/Home.kt'
-      - 'app/src/main/kotlin/**/DesenhoHome.kt'
-      - 'app/src/main/kotlin/**/home/HomeIsland.kt'   # IlhaCompactaTelaTest (Robolectric)
-      - 'app/src/main/res/**'
-      - '!app/src/main/res/values*/strings_versoes.xml'   # O que mudou / Conferir na TV: não é tela desenhada aqui
-      - 'app/src/test/telas/**'
-      - 'app/src/test/kotlin/br/paulo/tvlauncher/telas/**'
-      - 'modules/ui/src/main/kotlin/br/paulo/tvlauncher/home/AppsEmDisco.kt'   # AppsEmDiscoGravarTest (Robolectric)
-      - '.github/workflows/telas.yml'
   push:
     branches: [main]
-    paths:   # a mesma lista do pull_request
-      - 'app/src/main/kotlin/**/*Activity.kt'
-      - 'modules/ui/src/main/kotlin/br/paulo/tvlauncher/Estilo.kt'
-      - 'app/src/main/kotlin/**/Home.kt'
-      - 'app/src/main/kotlin/**/DesenhoHome.kt'
-      - 'app/src/main/kotlin/**/home/HomeIsland.kt'   # IlhaCompactaTelaTest (Robolectric)
-      - 'app/src/main/res/**'
-      - '!app/src/main/res/values*/strings_versoes.xml'   # O que mudou / Conferir na TV: não é tela desenhada aqui
-      - 'app/src/test/telas/**'
-      - 'app/src/test/kotlin/br/paulo/tvlauncher/telas/**'
-      - 'modules/ui/src/main/kotlin/br/paulo/tvlauncher/home/AppsEmDisco.kt'   # AppsEmDiscoGravarTest (Robolectric)
-      - '.github/workflows/telas.yml'
   workflow_dispatch:
 
 permissions:
@@ -56,7 +33,9 @@ jobs:
     # No job (não no workflow): execução pulada não entra no grupo, então não cancela uma de verdade.
     concurrency:
       group: telas-${{ github.ref }}
-      cancel-in-progress: true   # push novo no mesmo PR (ou na main): a execução antiga não vale mais
+      # Push novo no mesmo PR: a execução antiga não vale mais. Na main não cancela: cada merge precisa da sua foto,
+      # senão um merge rápido em cima do outro esconde quem quebrou.
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
