@@ -12,4 +12,6 @@
     <string name="browser_favs">즐겨찾기</string>
     <string name="browser_fav_save">이 페이지 저장</string>
     <string name="browser_fav_remove">삭제</string>
+    <string name="browser_reader">읽기 모드</string>
+    <string name="browser_reader_empty">이 페이지에는 읽을 텍스트가 없습니다</string>
 </resources>

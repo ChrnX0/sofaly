@@ -24,6 +24,7 @@ import android.widget.TextView
 import br.paulo.tvlauncher.browser.CursorView
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.web.BrowserFavorites
+import br.paulo.tvlauncher.web.BrowserReader
 import br.paulo.tvlauncher.web.BrowserRules
 import br.paulo.tvlauncher.family.Perfil
 import br.paulo.tvlauncher.web.VideoSniffer
@@ -94,6 +95,8 @@ class BrowserActivity : Activity() {
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_home), false).apply { setOnClickListener { web.loadUrl(BrowserRules.HOME) } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_favs), false).apply { setOnClickListener { abrirFavoritos() } },
+                LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
+            addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_reader), false).apply { setOnClickListener { alternarLeitura() } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
             addView(titulo, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(Estilo.E3); marginEnd = dp(Estilo.E2) })
             addView(botaoVideo, LinearLayout.LayoutParams(-2, -2))
@@ -170,6 +173,13 @@ class BrowserActivity : Activity() {
 
     private fun atualizarBotao() {
         botaoVideo.visibility = if (VideoSniffer.find(videos.toList()).isEmpty()) View.GONE else View.VISIBLE
+    }
+
+    /** Liga/desliga o modo leitura (texto grande sobre fundo grafite); se a página não tem texto, avisa. */
+    private fun alternarLeitura() {
+        web.evaluateJavascript(BrowserReader.SCRIPT) { r ->
+            if (r?.contains("empty") == true) android.widget.Toast.makeText(this, R.string.browser_reader_empty, android.widget.Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun tocarNoSofaly() {

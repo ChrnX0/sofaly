@@ -13,4 +13,6 @@
     <string name="browser_favs">Favorites</string>
     <string name="browser_fav_save">Save this page</string>
     <string name="browser_fav_remove">Remove</string>
+    <string name="browser_reader">Reading mode</string>
+    <string name="browser_reader_empty">No readable text on this page</string>
 </resources>

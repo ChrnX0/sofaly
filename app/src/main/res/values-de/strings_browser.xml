@@ -12,4 +12,6 @@
     <string name="browser_favs">Favoriten</string>
     <string name="browser_fav_save">Diese Seite speichern</string>
     <string name="browser_fav_remove">Entfernen</string>
+    <string name="browser_reader">Lesemodus</string>
+    <string name="browser_reader_empty">Auf dieser Seite gibt es keinen lesbaren Text</string>
 </resources>
