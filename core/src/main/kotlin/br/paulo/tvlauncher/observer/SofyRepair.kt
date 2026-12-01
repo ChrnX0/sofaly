@@ -407,7 +407,7 @@ object SofyRepair {
 
     /** Eventos com ok = false que NÃO são defeito consertável (avisos à pessoa, o próprio ciclo de conserto). */
     private val NOT_DEFECTS = setOf(
-        "device.battery_low", "device.key_stuck", "house.panel_pin_wrong", "network.wifi_advice", "network.game_lag",
+        "device.battery_low", "device.key_stuck", "device.remote_stuck", "house.panel_pin_wrong", "network.wifi_advice", "network.game_lag",
         "sofy.app_powerful", "sofy.disk_filling", "sofy.night_skipped", "sofy.access_repair_failed", "sofy.repair_failed",
         "sofy.repair_gave_up", "plugin.disabled", "sofy.app_crashy",
         // Medições (Sala, 25/11/2026: o primeiro caso da Sala foi "audio_route hdmi not_measured"). "Não deu para medir,

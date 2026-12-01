@@ -455,7 +455,9 @@ class PlayerActivity : Activity() {
          * vivo, como a tecla: o selo aparece, play/pause continua de onde parou e a memória solta no teto (revisão do #770).
          */
         override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
-            if (playWhenReady || pausa.pausado) return
+            // Programa de volta (arquivo): a pausa comum do ExoPlayer basta, e a retomada dele não passa pela pausa ao
+            // vivo (o pausaEstourou pararia o programa em até 2 min; revisão do #773). Mesmo filtro da tecla (teclaPausa).
+            if (playWhenReady || pausa.pausado || arquivo != null) return
             if (reason != Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_BECOMING_NOISY &&
                 reason != Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_FOCUS_LOSS) return
             val p = player ?: return

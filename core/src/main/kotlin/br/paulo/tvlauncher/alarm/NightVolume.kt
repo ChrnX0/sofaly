@@ -15,9 +15,15 @@ object NightVolume {
     /** % do volume máximo; 0 = desligado. */
     val DEGRAUS = listOf(0, 20, 30, 40, 50, 60, 70, 80)
 
-    /** O próximo degrau a partir de [atual] (+1 = sobe, -1 = desce, dá a volta). Valor fora da lista vai ao mais próximo. */
+    /**
+     * O próximo degrau a partir de [atual] (+1 = sobe, -1 = desce, dá a volta). Valor fora da lista (a Sofy grava 25, 35,
+     * 45...) vai ao degrau vizinho NA DIREÇÃO pedida: 25 desce a 20 e sobe a 30 (antes 25 descia a 0 e desligava o teto;
+     * revisão do #778).
+     */
     fun proximo(atual: Int, delta: Int): Int {
-        val i = DEGRAUS.indices.minByOrNull { kotlin.math.abs(DEGRAUS[it] - atual) } ?: 0
-        return DEGRAUS[Math.floorMod(i + delta, DEGRAUS.size)]
+        val i = DEGRAUS.indexOf(atual)
+        if (i >= 0) return DEGRAUS[Math.floorMod(i + delta, DEGRAUS.size)]
+        return if (delta > 0) DEGRAUS.firstOrNull { it > atual } ?: DEGRAUS.first()
+        else DEGRAUS.lastOrNull { it < atual } ?: DEGRAUS.last()
     }
 }

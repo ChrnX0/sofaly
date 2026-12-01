@@ -53,4 +53,13 @@ class NetListingCacheTest {
         c.obter("p", lista("a"))
         assertEquals(2, listagens)
     }
+
+    @Test fun esquecerDuranteAListagemNaoGuardaAListaVelha() {
+        val c = NetListingCache<String>({ agora })
+        // A listagem começou; no meio dela o app criou "game.srm" (outra thread esqueceu a pasta).
+        val velha = c.obter("p") { listagens++; c.esquecer("p"); listOf("a") }
+        assertEquals(listOf("a"), velha)
+        assertEquals(listOf("a", "game.srm"), c.obter("p", lista("a", "game.srm")))
+        assertEquals(2, listagens)
+    }
 }

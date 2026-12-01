@@ -177,6 +177,8 @@ class SofyRepairBusAndAiTest {
         assertEquals(null, SofyRepair.fromBus(ev(br.paulo.tvlauncher.observer.SofyBus.Source.PLAYER, "novo_tipo", ok = true)))
         // Aviso à pessoa não é defeito; o próprio ciclo não se realimenta.
         assertEquals(null, SofyRepair.fromBus(ev(br.paulo.tvlauncher.observer.SofyBus.Source.DEVICE, "battery_low")))
+        // Vigia do controle (RemoteWatch, modo sombra): só registra, nunca abre caso de conserto
+        assertEquals(null, SofyRepair.fromBus(ev(br.paulo.tvlauncher.observer.SofyBus.Source.DEVICE, "remote_stuck")))
         assertEquals(null, SofyRepair.fromBus(ev(br.paulo.tvlauncher.observer.SofyBus.Source.SOFY, "repair_failed")))
         // Medição ("não deu para medir, fico no padrão") não é defeito (Sala, 25/11/2026)
         assertEquals(null, SofyRepair.fromBus(ev(br.paulo.tvlauncher.observer.SofyBus.Source.DEVICE, "audio_route")))

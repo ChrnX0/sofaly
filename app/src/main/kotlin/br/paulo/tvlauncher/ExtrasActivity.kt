@@ -104,7 +104,7 @@ class ExtrasActivity : Activity() {
         linhaDormir({ getString(R.string.noite_teto_casa) }, {
             Extras.numero(this, SofyHabitsTv.KEY_NIGHT_CEILING, 0).let { if (it > 0) "$it%" else getString(R.string.al_desligado) }
         }, 1) { d ->
-            Extras.definirNumero(this, SofyHabitsTv.KEY_NIGHT_CEILING, NightVolume.proximo(Extras.numero(this, SofyHabitsTv.KEY_NIGHT_CEILING, 0), d))
+            SofyHabitsTv.setCeilingByHand(this, NightVolume.proximo(Extras.numero(this, SofyHabitsTv.KEY_NIGHT_CEILING, 0), d))
         }
         secao(R.string.tela_titulo) { infoTela() }
         // Tempo de tela por dia (ideia 33): a cota (OK = +30 min; ← →) e "mais 30 min hoje". Mudar pede o PIN com a chave ligada.

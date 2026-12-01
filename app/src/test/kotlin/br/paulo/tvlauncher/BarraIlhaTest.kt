@@ -189,7 +189,7 @@ class BarraIlhaTest {
         // espelhado: o mesmo resultado (só o lado mais curto conta)
         assertEquals(2 * 260 - 100, BarraIlha.larguraFocoCentrada(520, 1220, 960, 100, 80, 900))
         // limites
-        assertEquals(80, BarraIlha.larguraFocoCentrada(940, 980, 960, 100, 80, 900))
+        assertEquals("sem espaço: sem texto, nunca por cima da asa", 0, BarraIlha.larguraFocoCentrada(940, 980, 960, 100, 80, 900))
         assertEquals(900, BarraIlha.larguraFocoCentrada(0, 1920, 960, 100, 80, 900))
     }
 }

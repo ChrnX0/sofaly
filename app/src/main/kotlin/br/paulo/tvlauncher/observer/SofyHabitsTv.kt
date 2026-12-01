@@ -25,6 +25,8 @@ object SofyHabitsTv {
     private const val TAG = "TvLauncher.SofyHabits"
     /** Teto da noite (ideia 21): % do máximo entre 23 h e 6 h; 0 = desligado. Nas preferências do Extras (vai no backup). */
     const val KEY_NIGHT_CEILING = "sofy_night_ceiling"
+    /** 1 = a pessoa desligou o teto da noite em Extras (não sugerir de novo). */
+    const val KEY_NIGHT_CEILING_OFF = "sofy_night_ceiling_off"
     const val NIGHT_FROM = 23
     const val NIGHT_TO = 6
     private const val DAY_MS = 86_400_000L
@@ -81,8 +83,17 @@ object SofyHabitsTv {
 
     /** Ideia 21: o teto da noite a propor para quem está na TV, ou null (já tem teto, ou sem dado). */
     fun nightCeiling(ctx: Context): Int? {
-        if (Extras.numero(ctx, KEY_NIGHT_CEILING, 0) > 0) return null
+        if (Extras.numero(ctx, KEY_NIGHT_CEILING, 0) > 0 || Extras.numero(ctx, KEY_NIGHT_CEILING_OFF, 0) > 0) return null
         return load(ctx)[SofyHabits.profileId(profileKey(ctx))]?.let { SofyHabits.nightCeiling(it) }
+    }
+
+    /**
+     * Teto escolhido à mão (Extras > Hora de dormir). 0 aqui é "desligado de propósito", não "nunca definido": guarda a
+     * marca [KEY_NIGHT_CEILING_OFF] para a Sofy não sugerir de novo o teto que a pessoa acabou de desligar (revisão do #778).
+     */
+    fun setCeilingByHand(ctx: Context, pct: Int) {
+        Extras.definirNumero(ctx, KEY_NIGHT_CEILING, pct)
+        Extras.definirNumero(ctx, KEY_NIGHT_CEILING_OFF, if (pct > 0) 0 else 1)
     }
 
     /** O teto que vale AGORA (hora de dormir das crianças primeiro), em %; null = sem teto. Lido pela tecla de volume. */
