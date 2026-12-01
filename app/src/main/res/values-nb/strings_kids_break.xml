@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pausa no modo infantil (KidsBreak, 01/12/2026): usar X min seguidos, descansar Y. -->
+<resources>
+    <string name="kids_break_title">Pauser i barnemodus</string>
+    <string name="kids_break_watch">Se i</string>
+    <string name="kids_break_rest">Hvil deretter i</string>
+    <string name="kids_break_skip">Avslutt denne pausen nå</string>
+    <string name="kids_break_none">Ingen pause akkurat nå</string>
+    <string name="kids_break_pin">Foreldrenes PIN for å avslutte pausen</string>
+    <string name="kids_break_skipped">Pausen er avsluttet. Kos deg!</string>
+    <string name="kids_break_2min">2 minutter til en pause</string>
+    <string name="kids_break_now">Tid for en pause! Hvil øynene og beveg deg litt. Tilbake om %1$d min.</string>
+    <string name="kids_break_over">Pausen er over. Du kan se igjen.</string>
+    <string name="kids_break_off">Pauser er av</string>
+    <string name="kids_break_no_kids_mode">Barnemodus er av</string>
+    <string name="kids_break_resting">Hviler: %1$d min igjen</string>
+    <string name="kids_break_next">Neste pause om %1$d min</string>
+    <string name="kids_break_body">I barnemodus går TV-en etter denne tiden tilbake til startskjermen for en pause og låser seg opp av seg selv etterpå. Avslått skjerm i hviletiden teller også som en pause.</string>
+    <string name="kids_break_min">%1$d min</string>
+    <string name="kids_break_pin_change">Foreldrenes PIN for å endre pauser</string>
+</resources>

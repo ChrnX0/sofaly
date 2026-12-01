@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pausa no modo infantil (KidsBreak, 01/12/2026): usar X min seguidos, descansar Y. -->
+<resources>
+    <string name="kids_break_title">किड्स मोड में ब्रेक</string>
+    <string name="kids_break_watch">इतनी देर देखें</string>
+    <string name="kids_break_rest">फिर इतनी देर आराम</string>
+    <string name="kids_break_skip">यह ब्रेक अभी खत्म करें</string>
+    <string name="kids_break_none">अभी कोई ब्रेक नहीं</string>
+    <string name="kids_break_pin">ब्रेक खत्म करने के लिए माता-पिता का PIN</string>
+    <string name="kids_break_skipped">ब्रेक खत्म। मज़े करो!</string>
+    <string name="kids_break_2min">ब्रेक में 2 मिनट बाकी</string>
+    <string name="kids_break_now">ब्रेक का समय! आँखों को आराम दो और थोड़ा हिलो-डुलो। %1$d मिनट में वापस।</string>
+    <string name="kids_break_over">ब्रेक खत्म हो गया। अब फिर से देख सकते हो।</string>
+    <string name="kids_break_off">ब्रेक बंद हैं</string>
+    <string name="kids_break_no_kids_mode">किड्स मोड बंद है</string>
+    <string name="kids_break_resting">आराम: %1$d मिनट बाकी</string>
+    <string name="kids_break_next">अगला ब्रेक %1$d मिनट में</string>
+    <string name="kids_break_body">किड्स मोड में इतनी देर देखने के बाद TV आराम के लिए होम स्क्रीन पर लौटता है, फिर अपने-आप खुल जाता है। आराम के समय तक स्क्रीन बंद रहना भी ब्रेक गिना जाता है।</string>
+    <string name="kids_break_min">%1$d मिनट</string>
+    <string name="kids_break_pin_change">ब्रेक बदलने के लिए माता-पिता का PIN</string>
+</resources>

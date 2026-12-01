@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pausa no modo infantil (KidsBreak, 01/12/2026): usar X min seguidos, descansar Y. -->
+<resources>
+    <string name="kids_break_title">Nghỉ giải lao ở chế độ trẻ em</string>
+    <string name="kids_break_watch">Xem trong</string>
+    <string name="kids_break_rest">Sau đó nghỉ</string>
+    <string name="kids_break_skip">Kết thúc lần nghỉ này ngay</string>
+    <string name="kids_break_none">Hiện không có lần nghỉ nào</string>
+    <string name="kids_break_pin">Mã PIN của bố mẹ để kết thúc lần nghỉ</string>
+    <string name="kids_break_skipped">Đã kết thúc lần nghỉ. Xem vui nhé!</string>
+    <string name="kids_break_2min">Còn 2 phút nữa đến giờ nghỉ</string>
+    <string name="kids_break_now">Đến giờ nghỉ rồi! Cho mắt nghỉ ngơi và vận động một chút. Quay lại sau %1$d phút.</string>
+    <string name="kids_break_over">Đã hết giờ nghỉ. Bạn có thể xem tiếp.</string>
+    <string name="kids_break_off">Đã tắt nghỉ giải lao</string>
+    <string name="kids_break_no_kids_mode">Đã tắt chế độ trẻ em</string>
+    <string name="kids_break_resting">Đang nghỉ: còn %1$d phút</string>
+    <string name="kids_break_next">Lần nghỉ tiếp theo sau %1$d phút</string>
+    <string name="kids_break_body">Ở chế độ trẻ em, sau khi xem chừng này thời gian, TV quay về màn hình chính để nghỉ rồi tự mở khóa. Tắt màn hình trong suốt thời gian nghỉ cũng được tính là nghỉ.</string>
+    <string name="kids_break_min">%1$d phút</string>
+    <string name="kids_break_pin_change">Mã PIN của bố mẹ để thay đổi giờ nghỉ</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pausa no modo infantil (KidsBreak, 01/12/2026): usar X min seguidos, descansar Y. -->
+<resources>
+    <string name="kids_break_title">Διαλείμματα στη λειτουργία παιδιών</string>
+    <string name="kids_break_watch">Παρακολούθηση για</string>
+    <string name="kids_break_rest">Μετά ξεκούραση για</string>
+    <string name="kids_break_skip">Τέλος διαλείμματος τώρα</string>
+    <string name="kids_break_none">Κανένα διάλειμμα τώρα</string>
+    <string name="kids_break_pin">PIN γονέων για λήξη του διαλείμματος</string>
+    <string name="kids_break_skipped">Το διάλειμμα έληξε. Καλή διασκέδαση!</string>
+    <string name="kids_break_2min">2 λεπτά ως το διάλειμμα</string>
+    <string name="kids_break_now">Ώρα για διάλειμμα! Ξεκούρασε τα μάτια σου και κουνήσου λίγο. Επιστροφή σε %1$d λεπτά.</string>
+    <string name="kids_break_over">Το διάλειμμα τελείωσε. Μπορείς να δεις ξανά.</string>
+    <string name="kids_break_off">Διαλείμματα απενεργοποιημένα</string>
+    <string name="kids_break_no_kids_mode">Λειτουργία παιδιών απενεργοποιημένη</string>
+    <string name="kids_break_resting">Ξεκούραση: απομένουν %1$d λεπτά</string>
+    <string name="kids_break_next">Επόμενο διάλειμμα σε %1$d λεπτά</string>
+    <string name="kids_break_body">Στη λειτουργία παιδιών, μετά από αυτόν τον χρόνο η τηλεόραση επιστρέφει στην αρχική οθόνη για ξεκούραση και μετά ξεκλειδώνει μόνη της. Η σβηστή οθόνη για τον χρόνο ξεκούρασης μετράει κι αυτή ως διάλειμμα.</string>
+    <string name="kids_break_min">%1$d λεπτά</string>
+    <string name="kids_break_pin_change">PIN γονέων για αλλαγή των διαλειμμάτων</string>
+</resources>

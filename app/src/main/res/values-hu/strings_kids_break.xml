@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pausa no modo infantil (KidsBreak, 01/12/2026): usar X min seguidos, descansar Y. -->
+<resources>
+    <string name="kids_break_title">Szünetek gyerekmódban</string>
+    <string name="kids_break_watch">Nézés ennyi ideig</string>
+    <string name="kids_break_rest">Utána pihenés</string>
+    <string name="kids_break_skip">Szünet befejezése most</string>
+    <string name="kids_break_none">Most nincs szünet</string>
+    <string name="kids_break_pin">Szülői PIN a szünet befejezéséhez</string>
+    <string name="kids_break_skipped">Szünet befejezve. Jó szórakozást!</string>
+    <string name="kids_break_2min">2 perc múlva szünet</string>
+    <string name="kids_break_now">Itt a szünet ideje! Pihentesd a szemed és mozogj egy kicsit. Folytatás %1$d perc múlva.</string>
+    <string name="kids_break_over">Vége a szünetnek. Újra nézhetsz.</string>
+    <string name="kids_break_off">Szünetek kikapcsolva</string>
+    <string name="kids_break_no_kids_mode">Gyerekmód kikapcsolva</string>
+    <string name="kids_break_resting">Pihenés: még %1$d perc</string>
+    <string name="kids_break_next">Következő szünet %1$d perc múlva</string>
+    <string name="kids_break_body">Gyerekmódban ennyi nézés után a TV visszatér a kezdőképernyőre egy szünetre, majd magától feloldódik. A pihenőidő alatt kikapcsolt képernyő is szünetnek számít.</string>
+    <string name="kids_break_min">%1$d perc</string>
+    <string name="kids_break_pin_change">Szülői PIN a szünetek módosításához</string>
+</resources>

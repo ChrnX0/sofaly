@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pausa no modo infantil (KidsBreak, 01/12/2026): usar X min seguidos, descansar Y. -->
+<resources>
+    <string name="kids_break_title">儿童模式休息</string>
+    <string name="kids_break_watch">观看时长</string>
+    <string name="kids_break_rest">然后休息</string>
+    <string name="kids_break_skip">立即结束本次休息</string>
+    <string name="kids_break_none">现在不在休息</string>
+    <string name="kids_break_pin">家长 PIN，用于结束休息</string>
+    <string name="kids_break_skipped">休息已结束，看得开心！</string>
+    <string name="kids_break_2min">还有 2 分钟休息</string>
+    <string name="kids_break_now">该休息啦！让眼睛放松一下，动一动身体。%1$d 分钟后回来。</string>
+    <string name="kids_break_over">休息结束了，可以继续观看。</string>
+    <string name="kids_break_off">休息已关闭</string>
+    <string name="kids_break_no_kids_mode">儿童模式已关闭</string>
+    <string name="kids_break_resting">休息中：还剩 %1$d 分钟</string>
+    <string name="kids_break_next">%1$d 分钟后休息</string>
+    <string name="kids_break_body">在儿童模式下，观看这么久后电视会回到主屏幕休息，然后自动解锁。休息时长内屏幕关闭也算作休息。</string>
+    <string name="kids_break_min">%1$d 分钟</string>
+    <string name="kids_break_pin_change">家长 PIN，用于更改休息设置</string>
+</resources>

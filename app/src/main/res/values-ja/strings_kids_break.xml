@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pausa no modo infantil (KidsBreak, 01/12/2026): usar X min seguidos, descansar Y. -->
+<resources>
+    <string name="kids_break_title">キッズモードの休憩</string>
+    <string name="kids_break_watch">視聴時間</string>
+    <string name="kids_break_rest">その後の休憩</string>
+    <string name="kids_break_skip">この休憩を今すぐ終える</string>
+    <string name="kids_break_none">今は休憩中ではありません</string>
+    <string name="kids_break_pin">休憩を終えるための保護者の PIN</string>
+    <string name="kids_break_skipped">休憩を終えました。楽しんでね！</string>
+    <string name="kids_break_2min">あと 2 分で休憩です</string>
+    <string name="kids_break_now">休憩の時間です！目を休めて、少し体を動かそう。%1$d 分後に戻れます。</string>
+    <string name="kids_break_over">休憩が終わりました。また見られます。</string>
+    <string name="kids_break_off">休憩はオフ</string>
+    <string name="kids_break_no_kids_mode">キッズモードはオフ</string>
+    <string name="kids_break_resting">休憩中：あと %1$d 分</string>
+    <string name="kids_break_next">次の休憩まで %1$d 分</string>
+    <string name="kids_break_body">キッズモードでは、この時間見るとテレビはホーム画面に戻って休憩し、その後自動で解除されます。休憩時間のあいだ画面が消えていても休憩として数えます。</string>
+    <string name="kids_break_min">%1$d 分</string>
+    <string name="kids_break_pin_change">休憩の設定を変えるための保護者の PIN</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pausa no modo infantil (KidsBreak, 01/12/2026): usar X min seguidos, descansar Y. -->
+<resources>
+    <string name="kids_break_title">Çocuk modunda molalar</string>
+    <string name="kids_break_watch">İzleme süresi</string>
+    <string name="kids_break_rest">Sonra dinlenme</string>
+    <string name="kids_break_skip">Bu molayı şimdi bitir</string>
+    <string name="kids_break_none">Şu an mola yok</string>
+    <string name="kids_break_pin">Molayı bitirmek için ebeveyn PIN’i</string>
+    <string name="kids_break_skipped">Mola bitti. İyi seyirler!</string>
+    <string name="kids_break_2min">Molaya 2 dakika kaldı</string>
+    <string name="kids_break_now">Mola zamanı! Gözlerini dinlendir ve biraz hareket et. %1$d dk sonra devam.</string>
+    <string name="kids_break_over">Mola bitti. Tekrar izleyebilirsin.</string>
+    <string name="kids_break_off">Molalar kapalı</string>
+    <string name="kids_break_no_kids_mode">Çocuk modu kapalı</string>
+    <string name="kids_break_resting">Dinlenme: %1$d dk kaldı</string>
+    <string name="kids_break_next">Sonraki mola %1$d dk sonra</string>
+    <string name="kids_break_body">Çocuk modunda bu kadar izledikten sonra TV dinlenmek için ana ekrana döner, sonra kendiliğinden açılır. Dinlenme süresince ekranın kapalı kalması da mola sayılır.</string>
+    <string name="kids_break_min">%1$d dk</string>
+    <string name="kids_break_pin_change">Molaları değiştirmek için ebeveyn PIN’i</string>
+</resources>

@@ -111,9 +111,10 @@ object PerfilCriancaTv {
 
     /**
      * O PIN do painel (o dos pais; o das crianças não vale aqui), com as mesmas tentativas das Configurações
-     * (TentativasPin, preferências "config_pin"): do 5º erro em diante, espera crescente.
+     * (TentativasPin, preferências "config_pin"): do 5º erro em diante, espera crescente. Também pula a pausa do modo
+     * infantil (KidsBreakTv.pular).
      */
-    private fun pedirPinPais(act: Activity, titulo: String, resultado: (Boolean) -> Unit) {
+    fun pedirPinPais(act: Activity, titulo: String, resultado: (Boolean) -> Unit) {
         val p = act.getSharedPreferences(PREFS_PIN, Context.MODE_PRIVATE)
         fun ler() = TentativasPin.Estado(p.getInt("erros", 0), p.getLong("ate", 0), p.getLong("ultimo", 0))
         fun gravar(e: TentativasPin.Estado) = p.edit().putInt("erros", e.erros).putLong("ate", e.bloqueadoAte).putLong("ultimo", e.ultimoErro).apply()
