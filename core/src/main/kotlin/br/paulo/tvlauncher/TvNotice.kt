@@ -4,7 +4,6 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.drawable.Drawable
 import br.paulo.tvlauncher.alarm.NaoPerturbe
-import br.paulo.tvlauncher.weather.AvisoRegras
 
 /**
  * O aviso na tela da TV, visto de fora do app (refatoração G, 28/11/2026). Quem mostra de verdade é o AvisoTv, que mora
@@ -25,7 +24,7 @@ object TvNotice {
     interface Display {
         fun show(
             ctx: Context, title: String, text: String, seconds: Int, sound: Boolean, keepIfScreenOff: Boolean,
-            image: Bitmap?, icon: Drawable?, stay: AvisoRegras.Fica, history: Boolean, priority: NaoPerturbe.Tipo,
+            image: Bitmap?, icon: Drawable?, history: Boolean, priority: NaoPerturbe.Tipo,
             seenId: String?,
         ): Result
 
@@ -37,9 +36,9 @@ object TvNotice {
     /** Mesmos parâmetros e padrões de AvisoTv.mostrar. */
     fun show(
         ctx: Context, title: String, text: String, seconds: Int, sound: Boolean, keepIfScreenOff: Boolean,
-        image: Bitmap? = null, icon: Drawable? = null, stay: AvisoRegras.Fica = AvisoRegras.Fica.PASSAGEIRO,
+        image: Bitmap? = null, icon: Drawable? = null,
         history: Boolean = true, priority: NaoPerturbe.Tipo = NaoPerturbe.Tipo.COMUM, seenId: String? = null,
-    ): Result = display?.show(ctx, title, text, seconds, sound, keepIfScreenOff, image, icon, stay, history, priority, seenId)
+    ): Result = display?.show(ctx, title, text, seconds, sound, keepIfScreenOff, image, icon, history, priority, seenId)
         ?: Result.NO_ACCESSIBILITY
 
     /** Confirmação curta (AvisoTv.rapido). */

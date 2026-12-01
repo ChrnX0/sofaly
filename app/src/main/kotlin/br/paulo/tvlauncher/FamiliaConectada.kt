@@ -18,7 +18,6 @@ import br.paulo.tvlauncher.network.Cenas
 import br.paulo.tvlauncher.network.EntreTvs
 import br.paulo.tvlauncher.panel.QrCodigo
 import br.paulo.tvlauncher.screensaver.FotosProtetor
-import br.paulo.tvlauncher.weather.AvisoRegras
 import java.security.MessageDigest
 
 /**
@@ -115,9 +114,9 @@ object FamiliaConectada {
             val nome = "familia-" + java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.US).format(java.util.Date()) +
                 when (RecadoImagem.tipo(foto)) { RecadoImagem.Tipo.PNG -> ".png"; RecadoImagem.Tipo.WEBP -> ".webp"; else -> ".jpg" }
             FotosProtetor.receber(app, nome, foto.size.toLong(), foto.inputStream())
-            TvNotice.show(app, titulo, t ?: "📷", 60, sound = true, keepIfScreenOff = true, image = bmp, stay = AvisoRegras.Fica.ATENCAO, seenId = vistoId)
+            TvNotice.show(app, titulo, t ?: "📷", 60, sound = true, keepIfScreenOff = true, image = bmp, seenId = vistoId)
         } else {
-            TvNotice.show(app, titulo, t!!, 60, sound = true, keepIfScreenOff = true, stay = AvisoRegras.Fica.ATENCAO, seenId = vistoId)
+            TvNotice.show(app, titulo, t!!, 60, sound = true, keepIfScreenOff = true, seenId = vistoId)
         }
         Gatilhos.disparar(app, Gatilhos.Evento.RECADO_CHEGOU)   // elevação 10.6
         if (t != null) Mural.editar(app) { Mural.adicionar(it, Mural.Lista.RECADOS, "$quem: $t") }

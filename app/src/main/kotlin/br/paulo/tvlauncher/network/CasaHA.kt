@@ -15,7 +15,6 @@ import br.paulo.tvlauncher.family.RecadoImagem
 import br.paulo.tvlauncher.home.IconeCard
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
 import br.paulo.tvlauncher.txt
-import br.paulo.tvlauncher.weather.AvisoRegras
 import java.net.HttpURLConnection
 import java.net.URL
 import org.json.JSONArray
@@ -608,7 +607,7 @@ object CasaHA {
         val camera = texto(ctx, CHAVE_CAMERA)
         val foto = if (camera.isEmpty()) null else try { fotoCamera(ctx, camera) } catch (e: Exception) { null }
         TvNotice.show(ctx, ctx.getString(R.string.casa_campainha), ctx.getString(R.string.casa_alguem_porta), 30, sound = true, keepIfScreenOff = false,
-            image = foto?.let { RecadoImagem.decodificar(it) }, stay = AvisoRegras.Fica.ATENCAO, priority = NaoPerturbe.Tipo.CAMPAINHA)
+            image = foto?.let { RecadoImagem.decodificar(it) }, priority = NaoPerturbe.Tipo.CAMPAINHA)
     }
 
     /** Publica sensor.tv_<nome> no Home Assistant quando muda, e de novo a cada 5 min (o HA esquece ao reiniciar). */

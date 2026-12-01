@@ -12,7 +12,6 @@ import br.paulo.tvlauncher.alarm.FeriadosTv
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.Planos
-import br.paulo.tvlauncher.weather.AvisoRegras
 import java.net.HttpURLConnection
 import java.net.URL
 import java.time.LocalDate
@@ -121,7 +120,7 @@ object HomeCardsTv {
         prefs(ctx).edit().putStringSet(CHAVE_AVISADOS, avisados + novos.map { HomeCards.chaveAviso(h, it) }).apply()
         // Lembrete de verdade: com os bipes, na central de avisos e guardado se a tela estiver apagada (o não perturbe segura).
         AvisoTv.mostrar(ctx, ctx.getString(R.string.hc_lembrete_rotulo), novos.joinToString("\n") { it.texto }, 15,
-            som = true, guardarSeApagada = true, fica = AvisoRegras.Fica.ATENCAO)
+            som = true, guardarSeApagada = true)
     }
 
     // ---------------------------------------------------------------- status do serviço

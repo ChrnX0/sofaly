@@ -10,7 +10,7 @@ import br.paulo.tvlauncher.image.Images
 
 /**
  * Os ícones do clima: PNGs 3D (160 px) em assets/clima3d/ (Fluent Emoji 3D, Microsoft, MIT) e as fases da lua em
- * assets/clima/ (Meteocons de Bas Milius, MIT). Cada ícone vira uma "chave" de texto que começa com [PREFIXO] ("clima:rain"); o resto do app só
+ * assets/clima/ (Meteocons de Bas Milius, MIT). Cada ícone vira uma "chave" de texto que começa com [PREFIXO] ("clima:3d/sun"); o resto do app só
  * passa essa chave adiante, e quem desenha (tela principal, previsão da semana) usa [imagem].
  */
 object IconesClima {

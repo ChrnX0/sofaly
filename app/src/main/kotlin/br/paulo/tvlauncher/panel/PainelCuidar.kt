@@ -9,7 +9,6 @@ import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.NaoPerturbe
 import br.paulo.tvlauncher.family.CuidarDeLonge
 import br.paulo.tvlauncher.family.Recado
-import br.paulo.tvlauncher.weather.AvisoRegras
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -75,8 +74,7 @@ object PainelCuidar {
             post && rota == "/responder" -> {
                 val texto = Recado.limpar(corpo?.optString("texto")) ?: return erro(400, "recado vazio ou longo demais (até ${Recado.MAX_CARACTERES} letras)")
                 val c = CuidarDeLongeTv.config(app)
-                TvNotice.show(app, c.nome.ifEmpty { app.getString(R.string.cuidar_titulo) }, texto, 300, sound = true, keepIfScreenOff = true,
-                    stay = AvisoRegras.Fica.ATENCAO, priority = NaoPerturbe.Tipo.ALERTA_OFICIAL)   // quem cuida de longe respondeu: passa
+                TvNotice.show(app, c.nome.ifEmpty { app.getString(R.string.cuidar_titulo) }, texto, 300, sound = true, keepIfScreenOff = true, priority = NaoPerturbe.Tipo.ALERTA_OFICIAL)   // quem cuida de longe respondeu: passa
                 PainelArmazem.registrar(app, ip, "cuidar de longe: resposta na TV", "ok")
                 ok(app)
             }

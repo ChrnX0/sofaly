@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.Http
 import android.content.Context
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.panel.PainelVizinhos
@@ -113,14 +114,6 @@ object FontesMidia {
         } finally { c.disconnect() }
     }
 
-    private fun ler(i: InputStream, max: Int, cortar: Boolean): String {
-        val saida = java.io.ByteArrayOutputStream()
-        val buf = ByteArray(16 * 1024)
-        while (saida.size() < max) {
-            val n = i.read(buf, 0, minOf(buf.size, max - saida.size())); if (n < 0) break
-            saida.write(buf, 0, n)
-        }
-        if (!cortar && saida.size() >= max && i.read() >= 0) throw java.io.IOException("lista grande demais")
-        return saida.toString("UTF-8")
-    }
+    private fun ler(i: InputStream, max: Int, cortar: Boolean): String =
+        (Http.readLimited(i, max, cortar) ?: throw java.io.IOException("lista grande demais")).toString(Charsets.UTF_8)
 }

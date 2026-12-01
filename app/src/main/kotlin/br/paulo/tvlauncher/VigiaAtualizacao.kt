@@ -10,7 +10,6 @@ import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
 import br.paulo.tvlauncher.panel.PainelArmazem
-import br.paulo.tvlauncher.weather.AvisoRegras
 import java.io.File
 import java.io.RandomAccessFile
 import java.util.Collections
@@ -206,7 +205,7 @@ object VigiaAtualizacao {
         }
         if (!e.avisoPendente) return true
         val r = try {
-            TvNotice.show(ctx, txt(R.string.vig_aviso_titulo), texto, seconds = 20, sound = false, keepIfScreenOff = true, stay = AvisoRegras.Fica.ATENCAO)
+            TvNotice.show(ctx, txt(R.string.vig_aviso_titulo), texto, seconds = 20, sound = false, keepIfScreenOff = true)
         } catch (ex: Exception) { TvNotice.Result.NO_ACCESSIBILITY }
         if (r == TvNotice.Result.SHOWN || r == TvNotice.Result.KEPT) {
             mexer(ctx) { it.copy(avisoPendente = false) to Unit }

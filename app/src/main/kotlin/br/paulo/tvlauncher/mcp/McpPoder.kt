@@ -30,7 +30,6 @@ import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
 import br.paulo.tvlauncher.privilege.PrivilegioDO
 import br.paulo.tvlauncher.txt
-import br.paulo.tvlauncher.weather.AvisoRegras
 import java.io.File
 import java.net.URL
 import java.security.MessageDigest
@@ -311,7 +310,7 @@ object McpPoder {
         val texto = Recado.limpar(a.optString("texto")) ?: throw McpProtocolo.ErroFerramenta("texto vazio ou com mais de ${Recado.MAX_CARACTERES} caracteres")
         val titulo = Recado.limpar(a.optString("titulo"))?.take(40) ?: app.getString(br.paulo.tvlauncher.resources.R.string.pg_recado)
         exigir(app, Confirmacoes.Acao.MCP_ACOES, txt(R.string.cf_aviso, texto.take(60)))
-        val r = TvNotice.show(app, titulo, texto, a.optInt("segundos", 30).coerceIn(5, 300), a.optBoolean("som"), keepIfScreenOff = true, stay = AvisoRegras.Fica.ATENCAO)
+        val r = TvNotice.show(app, titulo, texto, a.optInt("segundos", 30).coerceIn(5, 300), a.optBoolean("som"), keepIfScreenOff = true)
         registrar(app, "aviso (MCP)", texto)
         return when (r) {
             TvNotice.Result.SHOWN -> "aviso na tela"
