@@ -24,4 +24,9 @@ class BrowserReaderTest {
     @Test fun usaOIdDoContrato() {
         assertTrue(BrowserReader.SCRIPT.contains(BrowserReader.ID))
     }
+
+    @Test fun pulaElementoQueContemOutroBloco() {
+        // Lista dentro de lista (Wikipédia): o <li> de fora repetia o texto dos de dentro, tudo emendado num parágrafo.
+        assertTrue(BrowserReader.SCRIPT.contains("e.querySelector('li,p,h1,h2,h3')"))
+    }
 }

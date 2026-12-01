@@ -776,7 +776,13 @@ async function carregarCasa() {
     if (d === 'climate' && a.estado !== 'off' && a.alvo != null) estado = `${a.estado} ${a.alvo}°` + (a.atual != null ? ` (ambiente ${a.atual}°)` : '');
     // 21/11/2026: o estado cru do Home Assistant ("unavailable") vira palavra da casa, num span próprio (o i18n traduz).
     const nome = document.createElement('strong'); nome.textContent = `${a.nome} · `;
-    const est = document.createElement('span'); est.textContent = ESTADO_CASA[estado] || estado; nome.append(est);
+    // Cena e script no Home Assistant têm como estado a data da última vez em que rodaram (ISO crua): vira dia e hora curtos, no idioma do navegador.
+    let textoEstado = ESTADO_CASA[estado] || estado;
+    if (/^\d{4}-\d\d-\d\dT/.test(String(estado))) {
+      const quando = new Date(estado);
+      if (!isNaN(quando)) textoEstado = quando.toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    }
+    const est = document.createElement('span'); est.textContent = textoEstado; nome.append(est);
     if (d === 'sensor' || d === 'binary_sensor') { linha.append(nome); lista.append(linha); continue; }
     const acao = d === 'camera' ? 'ver' : (d === 'scene' || d === 'script') ? 'ligar' : 'alternar';
     const b = document.createElement('button'); b.type = 'button'; b.className = 'botao-secundario';

@@ -20,7 +20,7 @@ object BrowserReader {
         "var d=document.createElement('div');d.id=id;" +
         "d.style.cssText='position:absolute;left:0;top:0;width:100%;box-sizing:border-box;min-height:100vh;" +
         "background:#1E1E1E;color:#F2EDE6;padding:48px 12%;font:32px/1.6 sans-serif;z-index:2147483647';" +
-        "var k=0;c.querySelectorAll('h1,h2,h3,p,li').forEach(function(e){var t=(e.innerText||'').trim();" +
+        "var k=0;c.querySelectorAll('h1,h2,h3,p,li').forEach(function(e){if(e.querySelector('li,p,h1,h2,h3'))return;var t=(e.innerText||'').trim();" +
         "var h=e.tagName.charAt(0)=='H';if(t.length<(h?3:40))return;" +
         "var x=document.createElement(h?'h2':'p');x.textContent=t;x.style.cssText=h?'font-size:40px;margin:40px 0 16px;color:#FFFFFF':'margin:0 0 24px';" +
         "d.appendChild(x);k++});" +

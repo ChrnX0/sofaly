@@ -1647,9 +1647,9 @@ function duracao(ms) {
 
 function desenharNumeros(s, caixa = $('numerosSaude')) {
   caixa.replaceChildren();
-  const item = (rotulo, valor, ruim) => {
+  const item = (rotulo, valor, ruim, largo) => {
     const d = document.createElement('div');
-    d.className = 'numero' + (ruim ? ' ruim' : '');
+    d.className = 'numero' + (ruim ? ' ruim' : '') + (largo ? ' largo' : '');
     const v = document.createElement('strong'); v.textContent = valor;
     const r = document.createElement('span'); r.textContent = rotulo;
     d.append(v, r); caixa.appendChild(d);
@@ -1665,7 +1665,7 @@ function desenharNumeros(s, caixa = $('numerosSaude')) {
   if (s.termico) item('estado térmico', s.termico, !['normal', 'desconhecido'].includes(s.termico));
   if (n(s.ligadaHa)) item('ligada há', duracao(s.ligadaHa), false);
   // Ideia 41: tendência do espaço livre (uma medida por dia).
-  if (n(s.discoDiasAteEncher)) item('o armazenamento enche, nesse ritmo', s.discoDiasAteEncher < 14 ? `em ${s.discoDiasAteEncher} dias` : `em ~${Math.round(s.discoDiasAteEncher / 7)} semanas`, s.discoDiasAteEncher <= 21);
+  if (n(s.discoDiasAteEncher)) item('o armazenamento enche, nesse ritmo', s.discoDiasAteEncher < 14 ? `em ${s.discoDiasAteEncher} dias` : `em ~${Math.round(s.discoDiasAteEncher / 7)} semanas`, s.discoDiasAteEncher <= 21, true);
   else if (n(s.discoMedidas) && s.discoTotal) item('espaço livre, tendência', s.discoMedidas < 5 ? 'medindo…' : 'estável', false);
   if (!caixa.children.length) item('ainda medindo', '…', false);
 }
