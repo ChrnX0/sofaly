@@ -352,7 +352,10 @@ object SofyRepairTv {
             if (step.tool != Tool.REPAIR_SHELL) p.edit().remove("wait:${c.key}").apply()
             val applied = runCatching { runTool(app, c, step.tool) }.onFailure { Log.w(TAG, "${step.tool}: $it") }.getOrNull()
             if (applied == null && step.tool == Tool.REPAIR_SHELL) {   // ainda não é a hora (regras do AutoPairing): tenta depois
-                noteWait(app, c, SofyRepair.Step.Wait(Tool.REPAIR_SHELL, "pareamento: ${AutoPairing.lastWhy}"))
+                // Sem os minutos vivos do AutoPairingRules.why ("próxima em 12 min", "fora há só 3 min"): o texto muda
+                // a cada batida e o noteWait gravaria uma linha por batida (revisão do #769). A contagem fica.
+                val porque = AutoPairing.lastWhy.replace(Regex(" em \\d+ min"), " mais tarde").replace(Regex(" há só \\d+ min"), " há pouco")
+                noteWait(app, c, SofyRepair.Step.Wait(Tool.REPAIR_SHELL, "pareamento: $porque"))
                 continue
             }
             if (step.tool == Tool.REPAIR_SHELL) p.edit().remove("wait:${c.key}").apply()
