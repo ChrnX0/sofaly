@@ -208,16 +208,7 @@ dependencies {
     if (!comPartes) implementation("com.google.mlkit:translate:17.0.3")
     // Player completo (15/11/2026): FFmpeg (LGPL-2.1) e libass compilados por nós (nativo/compilar.sh), com cola própria
     // (nativo/cola + FfNativo.kt). Substitui a NextLib (GPL). As .so prontas ficam em nativo/libs (ver sourceSets abaixo).
-    // Mídias da rede, etapa 2 (07/11/2026): pasta compartilhada SMB 2/3 (Windows, NAS). Apache-2.0. Traz bcprov e slf4j;
-    // o R8 corta o que não é usado.
-    implementation("com.hierynomus:smbj:0.15.0") {
-        // O smbj traz o bcprov-jdk18on; o projeto já tem o bcprov-jdk15to18 (mesmas classes, versão mais nova). Dois = build quebra.
-        exclude(group = "org.bouncycastle")
-    }
-    // "Na rede" com mais protocolos (14/11/2026): FTP/FTPS (Apache Commons Net, Apache-2.0) e SFTP (JSch, fork mantido
-    // por mwiede, licença BSD; sem dependências). NFS é código nosso (Nfs.kt), sem biblioteca.
-    implementation("commons-net:commons-net:3.13.0")
-    implementation("com.github.mwiede:jsch:2.28.8")
+    // SMB, FTP/FTPS e SFTP: declarados no :system (Ftp/Sftp/Smb moram lá desde 01/12/2026) e expostos por api().
 
     // Testes que rodam no computador (gradlew testReleaseUnitTest), sem TV: a parte do painel no navegador que não
     // usa o Android (PainelHttp, PainelSeguranca). Não entra no APK.

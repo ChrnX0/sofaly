@@ -18,7 +18,6 @@ import br.paulo.tvlauncher.network.VolumeLg
 import br.paulo.tvlauncher.observer.Diagnostico
 import br.paulo.tvlauncher.observer.ObserverTv
 import br.paulo.tvlauncher.panel.PainelArmazem
-import br.paulo.tvlauncher.player.item
 import br.paulo.tvlauncher.privilege.Confirmacoes
 import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.SaudeAcesso

@@ -29,7 +29,6 @@ import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.Posicao
 import br.paulo.tvlauncher.player.Programa
 import br.paulo.tvlauncher.player.Vod
-import br.paulo.tvlauncher.player.item
 import br.paulo.tvlauncher.screensaver.PluginCartao
 import br.paulo.tvlauncher.screensaver.WallpaperPluginView
 

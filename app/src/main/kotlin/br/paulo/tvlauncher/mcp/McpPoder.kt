@@ -19,14 +19,12 @@ import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.alarm.Despertador
 import br.paulo.tvlauncher.family.Recado
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.input.DigitarNaTv
 import br.paulo.tvlauncher.input.TextoNaTv
 import br.paulo.tvlauncher.panel.ChecagensPainel
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.panel.PainelArquivos
 import br.paulo.tvlauncher.panel.PainelControle
-import br.paulo.tvlauncher.player.salvar
 import br.paulo.tvlauncher.privilege.Confirmacoes
 import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.JanelaNaFrente

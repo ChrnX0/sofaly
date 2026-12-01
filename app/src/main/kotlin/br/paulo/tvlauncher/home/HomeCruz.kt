@@ -20,7 +20,6 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.resources.R
-import br.paulo.tvlauncher.player.item
 
 /**
  * A tela inicial em cruz (17/11/2026): a linha de categorias e a coluna da categoria em foco. A lógica das teclas é a

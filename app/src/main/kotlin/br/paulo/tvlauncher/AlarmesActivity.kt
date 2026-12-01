@@ -33,8 +33,6 @@ import br.paulo.tvlauncher.network.Cenas
 import br.paulo.tvlauncher.network.LgNetcast
 import br.paulo.tvlauncher.network.VolumeLg
 import br.paulo.tvlauncher.panel.entrar
-import br.paulo.tvlauncher.player.item
-import br.paulo.tvlauncher.player.salvar
 import br.paulo.tvlauncher.settings.Fontes
 import java.util.Calendar
 

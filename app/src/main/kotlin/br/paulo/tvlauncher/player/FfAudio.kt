@@ -17,7 +17,6 @@ import androidx.media3.exoplayer.audio.AudioRendererEventListener
 import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.DecoderAudioRenderer
 import br.paulo.tvlauncher.FfNativo
-import br.paulo.tvlauncher.home.abrir
 
 /** Falha do FFmpeg (áudio ou vídeo). */
 @OptIn(UnstableApi::class)

@@ -2,7 +2,6 @@ package br.paulo.tvlauncher.home
 
 import android.content.Context
 import android.media.tv.TvContract
-import br.paulo.tvlauncher.player.Programa
 import org.json.JSONArray
 import org.json.JSONObject
 

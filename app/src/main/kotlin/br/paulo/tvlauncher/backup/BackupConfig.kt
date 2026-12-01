@@ -9,7 +9,6 @@ import br.paulo.tvlauncher.Rotinas
 import br.paulo.tvlauncher.Timer
 import br.paulo.tvlauncher.alarm.Despertador
 import br.paulo.tvlauncher.panel.ChecagensPainel
-import br.paulo.tvlauncher.player.item
 import java.io.File
 import org.json.JSONArray
 import org.json.JSONObject

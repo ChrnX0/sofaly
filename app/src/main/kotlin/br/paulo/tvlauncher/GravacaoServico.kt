@@ -18,7 +18,6 @@ import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
 import android.util.Log
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.player.Canal
 import br.paulo.tvlauncher.player.CanoAoVivo
 import br.paulo.tvlauncher.player.GravacaoCanal
@@ -28,7 +27,6 @@ import br.paulo.tvlauncher.player.Gravador
 import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.Programa
 import br.paulo.tvlauncher.player.RecordingCloudCopy
-import br.paulo.tvlauncher.player.salvar
 import java.io.File
 import java.io.InputStream
 import java.text.SimpleDateFormat

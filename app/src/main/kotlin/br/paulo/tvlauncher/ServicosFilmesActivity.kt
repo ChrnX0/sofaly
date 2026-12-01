@@ -15,7 +15,6 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.panel.PainelWeb
 import br.paulo.tvlauncher.panel.QrCodigo
 import br.paulo.tvlauncher.panel.entrar

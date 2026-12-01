@@ -34,7 +34,6 @@ import br.paulo.tvlauncher.family.FotoPerfil
 import br.paulo.tvlauncher.family.Perfil
 import br.paulo.tvlauncher.family.Recado
 import br.paulo.tvlauncher.home.MenuApp
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.input.TecladoCelular
 import br.paulo.tvlauncher.mcp.ChaveAcesso
 import br.paulo.tvlauncher.mcp.DesafiosChave

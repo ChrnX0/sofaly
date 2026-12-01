@@ -17,7 +17,6 @@ import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.SaudeAvisoActivity
 import br.paulo.tvlauncher.mcp.McpServidor
 import br.paulo.tvlauncher.mcp.TunelTailscale
-import br.paulo.tvlauncher.player.item
 import org.json.JSONObject
 
 /**

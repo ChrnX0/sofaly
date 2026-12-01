@@ -15,7 +15,6 @@ import br.paulo.tvlauncher.VodActivity.Companion.EXTRA_FONTE
 import br.paulo.tvlauncher.VodActivity.Companion.EXTRA_PROXIMO_EP
 import br.paulo.tvlauncher.VodActivity.Companion.EXTRA_TITULO
 import br.paulo.tvlauncher.VodActivity.Companion.TIPO_EPISODIO
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.input.EfeitosSom
 import br.paulo.tvlauncher.input.SpeechTap
 import br.paulo.tvlauncher.panel.Pastas

@@ -33,4 +33,14 @@ dependencies {
     implementation("androidx.annotation:annotation:1.9.1")
     implementation("com.google.zxing:core:3.5.4")
     implementation("org.bouncycastle:bcprov-jdk15to18:1.81")
+    // Mídias da rede, etapa 2 (07/11/2026): pasta compartilhada SMB 2/3 (Windows, NAS). Apache-2.0. Traz bcprov e slf4j;
+    // o R8 corta o que não é usado.
+    api("com.hierynomus:smbj:0.15.0") {
+        // O smbj traz o bcprov-jdk18on; o projeto já tem o bcprov-jdk15to18 (mesmas classes, versão mais nova). Dois = build quebra.
+        exclude(group = "org.bouncycastle")
+    }
+    // "Na rede" com mais protocolos (14/11/2026): FTP/FTPS (Apache Commons Net, Apache-2.0) e SFTP (JSch, fork mantido
+    // por mwiede, licença BSD; sem dependências). NFS é código nosso (Nfs.kt), sem biblioteca.
+    api("commons-net:commons-net:3.13.0")
+    api("com.github.mwiede:jsch:2.28.8")
 }

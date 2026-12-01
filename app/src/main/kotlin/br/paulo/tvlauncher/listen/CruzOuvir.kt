@@ -21,11 +21,9 @@ import br.paulo.tvlauncher.home.CrossRhythm
 import br.paulo.tvlauncher.home.HomeCruz
 import br.paulo.tvlauncher.home.MolaViews
 import br.paulo.tvlauncher.home.SonsCruz
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.home.prateleira
 import br.paulo.tvlauncher.home.tocandoAgora
 import br.paulo.tvlauncher.player.PlayerLogos
-import br.paulo.tvlauncher.player.item
 
 /**
  * A cruz das telas Rádio e Podcasts (redesenho do Ouvir, 18/11/2026; dono: "a tela de podcast e de rádio está BEM ruim").
