@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.DeviceName
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -11,7 +12,6 @@ import android.os.SystemClock
 import android.util.Log
 import br.paulo.tvlauncher.Desligamento
 import br.paulo.tvlauncher.Fundo
-import br.paulo.tvlauncher.RotinaAcordarActivity
 import br.paulo.tvlauncher.family.Diario
 
 /**
@@ -125,7 +125,7 @@ object AcordarComLg {
         Log.i(TAG, ultimo)
         runCatching { Diario.anotar(ctx, "tv", "LG ligou", "acordei o Chromecast (${e.nome})") }
         try {
-            ctx.startActivity(Intent(ctx, RotinaAcordarActivity::class.java)
+            ctx.startActivity(TvScreens.intent(ctx, TvScreens.WAKE_ROUTINE)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION))
         } catch (x: Exception) { Log.w(TAG, "não consegui acordar: $x") }
     }

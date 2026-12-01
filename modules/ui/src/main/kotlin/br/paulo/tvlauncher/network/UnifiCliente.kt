@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.TvNotice
 import android.content.Context
@@ -9,7 +10,6 @@ import android.net.NetworkCapabilities
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
-import br.paulo.tvlauncher.ConfirmarRoteadorActivity
 import br.paulo.tvlauncher.panel.ChecagensPainel
 import java.net.HttpURLConnection
 import java.net.SocketTimeoutException
@@ -253,7 +253,7 @@ object UnifiCliente {
     /**
      * Pede ao roteador para desconectar a TV do Wi-Fi ("kick-sta"): ela volta sozinha em poucos segundos e, ao voltar,
      * escolhe de novo o ponto de acesso e a banda (sai de um AP distante ou do 2,4 GHz preso). Nada é gravado no
-     * roteador. Só roda depois do OK no controle da TV ([ConfirmarRoteadorActivity]); no máximo 1 vez a cada 2 min.
+     * roteador. Só roda depois do OK no controle da TV (`ConfirmarRoteadorActivity`); no máximo 1 vez a cada 2 min.
      * O MAC é o que o ROTEADOR vê para o IP da TV (o Android esconde o MAC dela dos apps).
      */
     fun reconectarTv(ctx: Context): String {
@@ -285,7 +285,7 @@ object UnifiCliente {
         ultimoPedido = agora
         estadoReconectar = EstadoReconectar.ESPERANDO_TV
         detalheReconectar = null
-        app.startActivity(android.content.Intent(app, ConfirmarRoteadorActivity::class.java)
+        app.startActivity(TvScreens.intent(app, TvScreens.CONFIRM_ROUTER)
             .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
         return null
     }

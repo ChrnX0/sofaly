@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.games
 
+import br.paulo.tvlauncher.TvScreens
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
@@ -7,7 +8,6 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.SystemClock
 import android.view.InputDevice
-import br.paulo.tvlauncher.JogosActivity
 import br.paulo.tvlauncher.network.AcordarPc
 import br.paulo.tvlauncher.network.Ipv4
 import br.paulo.tvlauncher.network.Rede
@@ -183,7 +183,7 @@ object JogosTv {
                 // Só com a chave ligada e a NOSSA HOME na tela: nunca tira a pessoa de um filme ou de um app.
                 if (!Extras.ligado(app, Extras.Chave.CONTROLE_ABRE_JOGOS) || !cardLigado(app)) return
                 if (!ehControle(id) || !JanelaNaFrente.homeNaFrente(app)) return
-                try { app.startActivity(Intent(app, JogosActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {}
+                try { app.startActivity(TvScreens.intent(app, TvScreens.GAMES).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {}
             }
             override fun onInputDeviceRemoved(id: Int) {}
             override fun onInputDeviceChanged(id: Int) {}

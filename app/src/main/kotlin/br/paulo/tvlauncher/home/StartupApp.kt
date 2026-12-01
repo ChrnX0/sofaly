@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.TvScreens
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -9,7 +10,6 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import br.paulo.tvlauncher.EntradasTv
-import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.family.Perfil
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
 import br.paulo.tvlauncher.settings.Extras
@@ -97,7 +97,7 @@ object StartupApp {
         frentePacote?.takeIf { it != nosso && it != LAUNCHERX && it != "com.android.systemui" && it != "android" &&
             !it.startsWith("com.android.tv.settings") }
 
-    private val MAIN = MainActivity::class.java.name
+    private val MAIN = TvScreens.className(TvScreens.MAIN)
 
     // ------------------------------------------------------------------ Android
 

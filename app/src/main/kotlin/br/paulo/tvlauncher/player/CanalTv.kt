@@ -1,10 +1,10 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.TvScreens
 import android.content.Context
 import android.content.Intent
 import android.util.Log
 import android.widget.Toast
-import br.paulo.tvlauncher.PlayerActivity
 import br.paulo.tvlauncher.family.ControleParental
 import br.paulo.tvlauncher.mcp.ComandosIa
 import br.paulo.tvlauncher.mcp.PedidoIa
@@ -45,8 +45,8 @@ object CanalTv {
     /** Abre o player no canal (o player está noutro processo e confere o controle parental de novo). Null = deu certo. */
     fun tocar(app: Context, a: ComandosIa.Acao.TocarCanal): String? {
         if (a.canalId.isEmpty()) return "canal não conferido"
-        app.startActivity(Intent(app, PlayerActivity::class.java)
-            .putExtra(PlayerActivity.EXTRA_CANAL, a.canalId)
+        app.startActivity(TvScreens.intent(app, TvScreens.PLAYER)
+            .putExtra(TvScreens.PLAYER_EXTRA_CHANNEL, a.canalId)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         return null
     }

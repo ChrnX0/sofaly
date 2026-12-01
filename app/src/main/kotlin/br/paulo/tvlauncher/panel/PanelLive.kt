@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.TvAccessibility
 import android.content.Context
 import android.os.Handler
@@ -7,7 +8,6 @@ import android.os.Looper
 import android.provider.Settings
 import android.util.Log
 import android.widget.Toast
-import br.paulo.tvlauncher.BoasVindasActivity
 import br.paulo.tvlauncher.ConfirmacoesTv
 import br.paulo.tvlauncher.PainelApps
 import br.paulo.tvlauncher.resources.R
@@ -394,7 +394,7 @@ internal fun PainelWeb.fazerPoderNaTv(req: Requisicao, ip: String): Resposta {
                 if (!TvAccessibility.on) return erro(409, "ligue antes as teclas do controle (passo 1)")
                 android.os.Handler(android.os.Looper.getMainLooper()).post { PareamentoNaTv.comecar(app) }
             }
-            PrimeiraPoderes.Passo.DONO -> app.startActivity(android.content.Intent(app, BoasVindasActivity::class.java)
+            PrimeiraPoderes.Passo.DONO -> app.startActivity(TvScreens.intent(app, TvScreens.WELCOME)
                 .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
         }
         PainelArmazem.registrar(app, ip, "abrir na TV: ${passo.id}", "ok")

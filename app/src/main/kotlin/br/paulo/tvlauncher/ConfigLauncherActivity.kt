@@ -108,12 +108,12 @@ class ConfigLauncherActivity : Activity() {
          * aberta não muda a janela já montada (revisão do #812, pausa infantil). null = nenhuma abriu neste processo.
          */
         @Volatile var translucidaNaFrente: Boolean? = null
-        const val EXTRA_ABA = "aba"
+        const val EXTRA_ABA = TvScreens.CONFIG_EXTRA_TAB
         /** Termo para abrir já na busca dos ajustes (vem da busca da TV, Brainstorm item 13, 26/11/2026). */
         const val EXTRA_BUSCA = "busca"
         /** Índices das abas que outras telas abrem direto (a ordem mudou em 14/11/2026: use estes, não números). */
-        const val ABA_CONTA = 1
-        const val ABA_REMOTO = 5
+        const val ABA_CONTA = TvScreens.CONFIG_TAB_ACCOUNT
+        const val ABA_REMOTO = TvScreens.CONFIG_TAB_REMOTE
         const val ABA_AVANCADO = 8
         internal const val PIN_VALE_MS = 2 * 60_000L   // depois de acertar o PIN aqui, 2 min sem pedir de novo
         private const val ESTADO_LIBERADO = "hospede_liberado"

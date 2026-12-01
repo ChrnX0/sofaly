@@ -80,7 +80,7 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         // da …" a 3 letras do fim e repetir inteiro no canto ficava pior); passou de 2, termina em "…" e vai inteira para o canto.
         const val ITEM_LINHAS = 2
         const val TEXTO_TOPO = 9        // do topo do ícone ao topo do nome (o nome fica na metade de cima do ícone)
-        const val PONTO = 10            // ponto laranja à esquerda do nome do escolhido (era uma barra embaixo dele)
+        const val PONTO = CrossLook.PONTO   // ponto laranja à esquerda do nome do escolhido
         const val TRACO_L = 4           // régua 22/11/2026: o ponto virou traço vertical de 4 x 14 dp, pontas redondas
         const val TRACO_A = 14
         val CAT_ESQUERDA get() = CrossRhythm.atual.catEsquerda    // centro da categoria logo à esquerda da coluna
@@ -110,15 +110,11 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         const val BARRA_ALFA_CAT = 0.8f   // categoria não escolhida
         // ---- fontes (sp): tabela do estudo 32 / 20 / 16 / 18
         const val FONTE_ESCOLHIDO = 32f // nome do item escolhido (fora da escolha fica 0,6 x = ~19)
-        const val FONTE_ROTULO = 22f    // nome da categoria em foco (estudo da HOME, 18/11/2026: 20 -> 22)
+        const val FONTE_ROTULO = CrossLook.FONTE_ROTULO   // nome da categoria em foco
         const val FONTE_SUB = 18f       // linha de baixo do item escolhido (18 sp = texto padrão do Google para TV; era 16)
         const val FONTE_CATEGORIA = 18f // nome das categorias na linha
-        // ---- transparência dos vizinhos na coluna (posição relativa -> alfa)
-        // Estudo da HOME (18/11/2026): nenhum nome visível abaixo de 0,6, que a 3 m some (era 0,5 em cima e 0,35 no 3º).
-        private val ALFA_NORMAL = mapOf(-1 to 0.6f, 1 to 0.9f, 2 to 0.72f, 3 to 0.6f)
-        // Alto contraste (crítica de design 19/11/2026): nada apagado demais; a distância do foco fica só na escala.
-        private val ALFA_CONTRASTE = mapOf(-1 to 0.9f, 1 to 1f, 2 to 0.95f, 3 to 0.9f)
-        val ALFA_COLUNA: Map<Int, Float> get() = (if (Estilo.altoContraste) ALFA_CONTRASTE else ALFA_NORMAL).filterKeys { it <= CrossRhythm.atual.vizinhos }
+        // ---- transparência dos vizinhos na coluna: a régua mora em CrossLook (o Estilo também usa)
+        val ALFA_COLUNA: Map<Int, Float> get() = CrossLook.alfaColuna(Estilo.altoContraste)
         /** Item escolhido de outra coluna (fora do foco): 75% normal, inteiro no alto contraste. */
         val ALFA_ESCOLHIDO_FORA: Float get() = if (Estilo.altoContraste) 1f else 0.75f
         // ---- movimento (Paulo 18/11/2026: "mais suave e orgânico"): mola em vez de tempo fixo. A mola guarda a velocidade
@@ -151,7 +147,7 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         // tem camada de GPU, e um desenho que muda a cada quadro obrigaria a refazer a camada inteira a cada 33 ms.
         const val ICONE_ESPERA_MS = 450L
         const val COR_CATEGORIA = 0xFFE8E2DA.toInt()
-        const val COR_SUB = 0xFFE2D8CF.toInt()
+        const val COR_SUB = CrossLook.COR_SUB
     }
 
     /** Quanto os ícones se mexem (MovimentoAdaptativo); quem usa decide pelo aparelho e pelos quadros medidos. */

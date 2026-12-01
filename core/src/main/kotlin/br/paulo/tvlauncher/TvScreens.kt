@@ -1,0 +1,47 @@
+package br.paulo.tvlauncher
+
+import android.content.Context
+import android.content.Intent
+
+/**
+ * Abrir uma tela do app de dentro de um módulo (refatoração G, 01/12/2026). As Activities moram no :app e os módulos
+ * de área não as enxergam; por isso aqui a tela vai pelo NOME da classe (o mesmo que o manifesto registra), sem gancho
+ * para ligar: funciona igual em testes e no processo do app. `TvScreensTest` confere que cada nome existe e é uma
+ * Activity declarada no manifesto, então um nome errado quebra o teste, não a TV.
+ */
+object TvScreens {
+    const val MAIN = "MainActivity"
+    const val CONFIG = "ConfigLauncherActivity"
+    const val PLAYER = "PlayerActivity"
+    const val GUEST_WELCOME = "HospedeBoasVindasActivity"
+    const val APP_QUEUE = "FilaAppsActivity"
+    const val PHONE_CAMERA = "PhoneCameraActivity"
+    const val WAKE_ROUTINE = "RotinaAcordarActivity"
+    const val CONFIRM_ROUTER = "ConfirmarRoteadorActivity"
+    const val WELCOME = "BoasVindasActivity"
+    const val MEET_PRO = "ConhecerProActivity"
+    const val WIDGET_LAYOUT = "WidgetLayoutActivity"
+    const val GAMES = "JogosActivity"
+    const val NIGHTLY_BACKUP = "BackupNoturnoActivity"
+    const val ABOUT = "AboutActivity"
+
+    /** Todas as telas acima (para o teste). */
+    val ALL = listOf(
+        MAIN, CONFIG, PLAYER, GUEST_WELCOME, APP_QUEUE, PHONE_CAMERA, WAKE_ROUTINE, CONFIRM_ROUTER, WELCOME, MEET_PRO,
+        WIDGET_LAYOUT, GAMES, NIGHTLY_BACKUP, ABOUT,
+    )
+
+    /** Extra da tela de Configurações: qual aba abre (ConfigLauncherActivity.EXTRA_ABA aponta para cá). */
+    const val CONFIG_EXTRA_TAB = "aba"
+    const val CONFIG_TAB_ACCOUNT = 1
+    const val CONFIG_TAB_REMOTE = 5
+
+    /** Extra do player de TV ao vivo: id do canal (vazio = o último assistido). */
+    const val PLAYER_EXTRA_CHANNEL = "canal"
+
+    /** Nome completo da classe da tela (no pacote do código, que nunca muda). */
+    fun className(screen: String): String = AppIdentity.className(screen)
+
+    /** Intent explícita para a tela [screen] deste app (igual a `Intent(ctx, Tela::class.java)`). */
+    fun intent(ctx: Context, screen: String): Intent = Intent().setClassName(ctx, className(screen))
+}

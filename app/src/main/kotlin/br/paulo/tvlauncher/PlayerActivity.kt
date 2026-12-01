@@ -100,7 +100,7 @@ class PlayerActivity : Activity() {
     companion object {
         /** Elevação 20.4: o cronômetro da instalação só é conferido uma vez por processo (o arquivo decide o resto). */
         @Volatile private var instalacaoConferida = false
-        const val EXTRA_CANAL = "canal"   // id do canal para abrir (vazio = o último assistido)
+        const val EXTRA_CANAL = TvScreens.PLAYER_EXTRA_CHANNEL   // id do canal para abrir (vazio = o último assistido)
         const val EXTRA_CANAL_NOME = "canal_nome"   // nome normalizado (JuntoRegras.normalizarCanal), vindo de outra TV da casa
         private const val ESCONDER_INFO_MS = 5_000L
         private const val ESPERA_NUMERO_MS = 1_500L

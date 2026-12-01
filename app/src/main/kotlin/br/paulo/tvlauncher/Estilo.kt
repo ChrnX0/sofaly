@@ -17,7 +17,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.home.FundoEscuroPronto
-import br.paulo.tvlauncher.home.HomeCruz
+import br.paulo.tvlauncher.home.CrossLook
 import br.paulo.tvlauncher.home.IconeApp
 import br.paulo.tvlauncher.home.IconeLinha
 import br.paulo.tvlauncher.home.SofalySymbol
@@ -1085,7 +1085,7 @@ object Estilo {
      *  - um PAINEL à direita sobre um véu em degradê: o vídeo continua à mostra à esquerda (dá para ver a legenda mudar);
      *  - nome da lista em caixa alta no laranja + "3 de 14" na mesma linha, igual ao nome da categoria na HOME;
      *  - uma COLUNA sem caixas: a linha escolhida grande e branca com o ponto laranja à esquerda; as outras menores e
-     *    mais apagadas quanto mais longe (a mesma escada de opacidade da cruz, [HomeCruz.ALFA_COLUNA]);
+     *    mais apagadas quanto mais longe (a mesma escada de opacidade da cruz, [CrossLook.alfaColuna]);
      *  - a coluna rola para manter a escolhida no meio; marcadas ganham "✓" no acento;
      *  - 2ª passada (Paulo: "dava pra ser melhor"): letra de peso fixo (o texto não pula de largura no foco), linhas entram
      *    em onda ao abrir, o ponto "acende", som de passo da cruz (mudo com som tocando) e as dicas "OK escolher ·
@@ -1108,7 +1108,7 @@ object Estilo {
         val nomeLista = titulo.toString()   // régua: sem maiúsculas
         // Cabeçalho só com o nome da lista (crítica de design 19/11/2026: o "3 de 14" ao lado era ruído; o foco já diz onde se está).
         val cabecalho = TextView(ctx).apply {
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, HomeCruz.FONTE_ROTULO); typeface = fonte(300); setTextColor(HomeCruz.COR_SUB)   // rótulo: cinza (laranja só no mundo da cruz)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, CrossLook.FONTE_ROTULO); typeface = fonte(300); setTextColor(CrossLook.COR_SUB)   // rótulo: cinza (laranja só no mundo da cruz)
             includeFontPadding = false; maxLines = 3; setLineSpacing(dp(ctx, 4).toFloat(), 1f)
             setShadowLayer(dp(ctx, 6).toFloat(), 0f, 0f, sombra)
             text = nomeLista
@@ -1137,7 +1137,7 @@ object Estilo {
         fun arrumar(focada: Int, animar: Boolean) {
             for ((i, l) in vistas.withIndex()) {
                 val dist = kotlin.math.abs(i - focada)
-                val alfa = if (dist == 0) 1f else HomeCruz.ALFA_COLUNA[dist] ?: LISTA_ALFA_LONGE
+                val alfa = if (dist == 0) 1f else CrossLook.alfaColuna(altoContraste)[dist] ?: LISTA_ALFA_LONGE
                 val escala = if (dist == 0) 1f else LISTA_ESCALA
                 val ponto = if (dist == 0) 1f else 0f
                 if (animar) {
@@ -1170,7 +1170,7 @@ object Estilo {
             // como na Apple TV). Numa linha com ✓ ele não aparece: o ✓ já diz tudo.
             val valorV = valores.getOrNull(i)?.takeIf { it.isNotBlank() && i !in marcadas }?.let { v ->
                 TextView(ctx).apply {
-                    text = v; setTextSize(TypedValue.COMPLEX_UNIT_SP, LISTA_FONTE_VALOR); typeface = fonte(600); setTextColor(HomeCruz.COR_SUB)
+                    text = v; setTextSize(TypedValue.COMPLEX_UNIT_SP, LISTA_FONTE_VALOR); typeface = fonte(600); setTextColor(CrossLook.COR_SUB)
                     includeFontPadding = false; maxLines = 1; maxWidth = dp(ctx, 190)
                     setShadowLayer(dp(ctx, 6).toFloat(), 0f, 0f, sombra)
                 }
@@ -1183,7 +1183,7 @@ object Estilo {
                 setPaddingRelative(0, dp(ctx, 10), 0, dp(ctx, 10))
                 isFocusable = true; isClickable = true
                 contentDescription = rotulo.toString().trim() + (valorV?.let { " · " + it.text } ?: "") + if (i in marcadas) " ✓" else ""
-                addView(ponto, LinearLayout.LayoutParams(dp(ctx, HomeCruz.PONTO), dp(ctx, HomeCruz.PONTO)).apply { marginEnd = dp(ctx, 14); topMargin = dp(ctx, 11) })
+                addView(ponto, LinearLayout.LayoutParams(dp(ctx, CrossLook.PONTO), dp(ctx, CrossLook.PONTO)).apply { marginEnd = dp(ctx, 14); topMargin = dp(ctx, 11) })
                 addView(nome, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
                 if (valorV != null) addView(valorV, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
                     .apply { marginStart = dp(ctx, E2); topMargin = dp(ctx, 1) })
@@ -1214,7 +1214,7 @@ object Estilo {
             // [aoVoltar]: sublista (menu do player, 20/11/2026): VOLTAR volta à lista de cima em vez de fechar tudo.
             ctx.getString(R.string.rede_tecla_voltar) to (if (aoVoltar != null) ctx.getString(R.string.lista_dica_voltar)
                 else ctx.getString(R.string.fp_fechar)).lowercase())
-        val recuo = dp(ctx, HomeCruz.PONTO + 14)   // textos do cabeçalho alinhados com o texto das linhas, não com o ponto
+        val recuo = dp(ctx, CrossLook.PONTO + 14)   // textos do cabeçalho alinhados com o texto das linhas, não com o ponto
         val painel = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_VERTICAL
@@ -1224,7 +1224,7 @@ object Estilo {
             // Crédito de quem forneceu os itens (ex.: "Subtitles provided by OpenSubtitles.com"), embaixo do nome da lista:
             // no pé ele sumia quando a lista enchia o painel (a rolagem fica com todo o espaço que sobra).
             if (rodape != null) addView(TextView(ctx).apply {
-                text = rodape; setTextSize(TypedValue.COMPLEX_UNIT_SP, LISTA_FONTE_POSICAO); typeface = media; setTextColor(HomeCruz.COR_SUB)
+                text = rodape; setTextSize(TypedValue.COMPLEX_UNIT_SP, LISTA_FONTE_POSICAO); typeface = media; setTextColor(CrossLook.COR_SUB)
                 alpha = 0.85f; includeFontPadding = false; setShadowLayer(dp(ctx, 6).toFloat(), 0f, 0f, sombra)
             }, LinearLayout.LayoutParams(-1, -2).apply { marginStart = recuo; topMargin = dp(ctx, 8) })
             addView(rolagem, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(ctx, E2) })
@@ -1300,7 +1300,7 @@ object Estilo {
         val ini = sb.length
         sb.append(info)
         sb.setSpan(android.text.style.RelativeSizeSpan(LISTA_FONTE_INFO / LISTA_FONTE), ini, sb.length, 0)
-        sb.setSpan(android.text.style.ForegroundColorSpan(HomeCruz.COR_SUB), ini, sb.length, 0)
+        sb.setSpan(android.text.style.ForegroundColorSpan(CrossLook.COR_SUB), ini, sb.length, 0)
         return sb
     }
 
