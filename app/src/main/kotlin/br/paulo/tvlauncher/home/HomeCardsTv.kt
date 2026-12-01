@@ -3,7 +3,7 @@ package br.paulo.tvlauncher.home
 import br.paulo.tvlauncher.Fundo
 import android.content.Context
 import android.util.Log
-import br.paulo.tvlauncher.AvisoTv
+import br.paulo.tvlauncher.TvNotice
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.CuidarDeLongeTv
 import br.paulo.tvlauncher.resources.R
@@ -119,8 +119,8 @@ object HomeCardsTv {
         if (novos.isEmpty()) return
         prefs(ctx).edit().putStringSet(CHAVE_AVISADOS, avisados + novos.map { HomeCards.chaveAviso(h, it) }).apply()
         // Lembrete de verdade: com os bipes, na central de avisos e guardado se a tela estiver apagada (o não perturbe segura).
-        AvisoTv.mostrar(ctx, ctx.getString(R.string.hc_lembrete_rotulo), novos.joinToString("\n") { it.texto }, 15,
-            som = true, guardarSeApagada = true)
+        TvNotice.show(ctx, ctx.getString(R.string.hc_lembrete_rotulo), novos.joinToString("\n") { it.texto }, 15,
+            sound = true, keepIfScreenOff = true)
     }
 
     // ---------------------------------------------------------------- status do serviço

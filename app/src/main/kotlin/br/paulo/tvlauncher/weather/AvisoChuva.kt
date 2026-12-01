@@ -5,7 +5,6 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
-import br.paulo.tvlauncher.AvisoTv
 import br.paulo.tvlauncher.Avisos
 import br.paulo.tvlauncher.Gatilhos
 import br.paulo.tvlauncher.Http
@@ -17,7 +16,7 @@ import java.util.concurrent.Executors
 import org.json.JSONObject
 
 /**
- * Aviso de chuva (05/11/2026): um cartão por cima de qualquer tela (ver [AvisoTv]) quando a chuva está para chegar,
+ * Aviso de chuva (05/11/2026): um cartão por cima de qualquer tela (ver AvisoTv) quando a chuva está para chegar,
  * ex.: "70% de chance de chuva por volta das 15h". Serve para quem está vendo TV e não está olhando a HOME.
  *
  * Fonte: a MESMA chance de chuva da linha do widget de clima — a mediana dos modelos ECMWF, ICON e GFS da
