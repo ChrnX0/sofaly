@@ -175,7 +175,7 @@ internal fun MainActivity.ilhaNoCanto(): Boolean = cruz != null
 /**
  * Ilha com asas (barra única; Paulo escolheu a opção C em 30/11/2026, maquete https://claude.ai/artifact/TZSgB9oBjxPUPZ68iQc5mB).
  * A ilha fica no centro e não sai dali. A faixa de cima vira duas asas, cada uma numa caixa cheia sem contorno (a das
- * Configurações): à esquerda perfil, busca, voz e clima; à direita câmbio e data. A hora sai da asa (a ilha já mostra).
+ * Configurações): à esquerda perfil, busca e voz; à direita câmbio, clima e data (o clima mudou de asa em 01/12/2026). A hora sai da asa (a ilha já mostra).
  * Ao abrir e fechar, as asas deslizam de trás da ilha para os lados ([asaDeslize]).
  */
 private fun MainActivity.montarAsas(topo: ViewGroup, pilula: View) {
@@ -191,6 +191,14 @@ private fun MainActivity.montarAsas(topo: ViewGroup, pilula: View) {
     direita.getChildAt(0)?.visibility = View.GONE
     (pilulaCotacao.parent as? ViewGroup)?.removeView(pilulaCotacao)
     direita.addView(pilulaCotacao, 0, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO - 16)))
+    // O clima vai para a direita, junto da cotação e da data (Paulo, 01/12/2026): a esquerda fica só com perfil, busca e voz.
+    // O bloco do clima sai da cápsula de origem (que some, vazia) e entra depois da cotação, com os mesmos textos e cliques.
+    (txtTemp.parent as? ViewGroup)?.let { bloco ->
+        val origem = bloco.parent as? ViewGroup
+        origem?.removeView(bloco)
+        origem?.visibility = View.GONE
+        direita.addView(bloco, direita.indexOfChild(pilulaCotacao) + 1, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO - 16)).apply { marginStart = dp(2) })
+    }
     direita.background = Estilo.caixa(this, ALTURA_TOPO / 2)
     direita.setPaddingRelative(dp(6), 0, dp(10), 0)
     (direita.layoutParams as? FrameLayout.LayoutParams)?.let { it.marginEnd = dp(Grade.MARGEM); it.height = dp(ALTURA_TOPO); direita.layoutParams = it }
