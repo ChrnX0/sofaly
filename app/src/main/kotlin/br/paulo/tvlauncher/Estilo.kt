@@ -94,7 +94,10 @@ object Estilo {
     /** O ÚNICO acento: "ligado", valor escolhido, progresso. Foco NÃO usa acento: foco é branco. */
     val ACENTO: Int get() = if (altoContraste) acentoAlto else acentoBase
     /** Acento legível sobre o foco branco. */
-    val ACENTO_NO_FOCO: Int get() = if (!focoBranco) ACENTO else if (altoContraste && acentoBase == DesignTokens.ORANGE) 0xFF8A2900.toInt() else acentoNoFocoBase
+    // No vidro fosco (Véu) o laranja sobre o vidro claro dava 3,8:1 (AuditoriaTelasTest, Placar "✓ on target", 01/12/2026):
+    // o texto em destaque fica creme como o resto, e o ✓ continua dizendo que está escolhido.
+    val ACENTO_NO_FOCO: Int get() = if (br.paulo.tvlauncher.settings.FocusStyle.atual == br.paulo.tvlauncher.settings.FocusStyle.VEIL) TEXTO
+        else if (!focoBranco) ACENTO else if (altoContraste && acentoBase == DesignTokens.ORANGE) 0xFF8A2900.toInt() else acentoNoFocoBase
     /** A cor de destaque escolhida no Ajuste fino (CardStyle.aplicar); laranja da marca de fábrica. */
     @Volatile var acentoBase = DesignTokens.ORANGE
     @Volatile var acentoAlto = DesignTokens.ORANGE_HIGH
