@@ -212,6 +212,14 @@ class VodActivity : Activity() {
                 .putExtra(EXTRA_TIPO, TIPO_FILME).putExtra(EXTRA_URL, url).putExtra(EXTRA_TITULO, titulo))
         }
 
+        /** Vídeo achado no navegador (01/12/2026): leva o Referer e o User-Agent da página, que muitos servidores exigem. */
+        fun abrirUrlComCabecalhos(ctx: Context, url: String, titulo: String, cabecalhos: Map<String, String>) {
+            val b = android.os.Bundle()
+            cabecalhos.filterKeys { AddonsProtocolo.cabecalhoPermitido(it) }.forEach { (k, v) -> b.putString(k, v) }
+            ctx.startActivity(Intent(ctx, VodActivity::class.java)
+                .putExtra(EXTRA_TIPO, TIPO_FILME).putExtra(EXTRA_URL, url).putExtra(EXTRA_TITULO, titulo).putExtra(EXTRA_CABECALHOS, b))
+        }
+
         /**
          * Fonte de um addon (16/11/2026, AddonsActivity): endereço http(s) direto, a posição guardada pelo id do vídeo no
          * addon ([chavePos], ex.: "addon:tt123:1:2"; o endereço muda a cada pedido) e os cabeçalhos que o addon pediu

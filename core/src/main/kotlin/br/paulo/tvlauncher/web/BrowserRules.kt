@@ -46,6 +46,16 @@ object BrowserRules {
     /** Pixels por passo do cursor: começa devagar (precisão) e chega ao máximo se o botão ficar apertado ([repeat] = repetições da tecla). */
     fun cursorStep(repeat: Int): Int = (MIN_STEP + repeat * 2).coerceAtMost(MAX_STEP)
 
+    /** Só a origem da página (https://site.com/), como o navegador faria entre sites: não vaza caminho nem parâmetros. */
+    fun refererOf(page: String?): String? {
+        val u = page?.trim().orEmpty()
+        if (!allowed(u)) return null
+        val i = u.indexOf("://") + 3
+        val fim = u.indexOf('/', i).let { if (it < 0) u.length else it }
+        val host = u.substring(i, fim).substringAfterLast('@')
+        return if (host.isEmpty()) null else u.substring(0, i) + host + "/"
+    }
+
     const val MIN_STEP = 6
     const val MAX_STEP = 40
 }
