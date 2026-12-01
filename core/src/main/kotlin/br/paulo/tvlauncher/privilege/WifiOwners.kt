@@ -1,0 +1,73 @@
+package br.paulo.tvlauncher.privilege
+
+import android.content.Context
+import android.util.Log
+import br.paulo.tvlauncher.TvShell
+
+/**
+ * Quem é "dono" de cada rede Wi-Fi salva, e a trava que vem disso (01/12/2026, estudo do cleanyourtv, ideia C).
+ *
+ * Porquê: o Android apaga as redes salvas de um app quando esse app é desativado. Se a rede da casa pertence a ele, a TV
+ * sai da internet, e com ela vão o nosso shell, o painel e o acesso de fora: não tem volta sem alguém na sala. Visto pela
+ * comunidade (cleanyourtv, listas do Chromecast HD/4K e da Sony Bravia 9 II) e conferido na Sala em 01/12/2026: a rede da
+ * casa tem `cname=com.google.android.tungsten.setupwraith` (a rede foi criada pelo assistente da 1ª configuração).
+ * Para quê: congelar/ocultar nunca derruba o Wi-Fi da casa, seja qual for o app (o setupwraith já está no NUNCA, mas
+ * outros apps de fabricante também criam redes).
+ * Como: lê `dumpsys wifi` (campo `cname=` de cada rede configurada) pelo shell próprio e recusa congelar quem aparece lá.
+ * Liga com: Congelar.kt e PrivilegioDO.ocultar (os dois caminhos de congelar), Debloat e o catálogo de limpeza.
+ *
+ * Não verificado: se o setApplicationHidden do Device Owner também apaga as redes (o relato da comunidade é sobre
+ * `pm disable-user`). A trava vale para os dois, do lado seguro.
+ */
+object WifiOwners {
+    /** O comando do shell: só as linhas que interessam, para não trafegar as ~10 mil linhas do dumpsys inteiro. */
+    const val COMANDO = "dumpsys wifi | grep -o 'cname=[^ ]*'"
+
+    private val CNAME = Regex("""cname=([A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)+)""")
+
+    /**
+     * Os pacotes donos de alguma rede salva. "android.uid.system:1000" (rede criada pelas Configurações) não é pacote
+     * e fica fora: o sistema não é congelável. Saída vazia ou estranha = conjunto vazio.
+     */
+    fun parse(saida: String?): Set<String> =
+        if (saida.isNullOrBlank()) emptySet()
+        else CNAME.findAll(saida).map { it.groupValues[1] }.filterNot { it.startsWith("android.uid.") }.toSet()
+
+    /**
+     * Pode congelar [pacote]? [donos] = null quando não deu para ler (sem shell): aí vale o que era antes (pode), porque
+     * travar tudo sem shell tiraria a limpeza de quem não tem esse risco. Com leitura, quem é dono de rede não pode.
+     */
+    fun podeCongelar(pacote: String, donos: Set<String>?): Boolean = donos == null || pacote !in donos
+
+    /**
+     * Pausa depois da mudança número [feitas] (contando de 1) numa leva de congelamentos: o Android grava o estado em
+     * package-restrictions.xml um pouco depois, e um reinício logo em seguida perde o que acabou de mudar (relato do
+     * cleanyourtv: 19 de 21 voltaram). Lotes de [LOTE] com [PAUSA_MS] entre eles passaram sem perda.
+     */
+    fun pausaApos(feitas: Int, total: Int): Long = if (feitas > 0 && feitas < total && feitas % LOTE == 0) PAUSA_MS else 0L
+
+    /**
+     * Os donos de rede nesta TV, pelo shell próprio (TvShell). null = sem shell ou sem resposta. Guarda por 1 min: uma
+     * leva de congelamentos não roda o dumpsys a cada app. BLOQUEIA até ~20 s: nunca na thread da tela.
+     */
+    @Synchronized fun donos(ctx: Context): Set<String>? {
+        val agora = System.currentTimeMillis()
+        cache?.let { (quando, d) -> if (agora - quando < CACHE_MS) return d }
+        val saida = TvShell.run(ctx, COMANDO) ?: return null
+        return parse(saida).also { cache = agora to it }
+    }
+
+    /** A trava pronta para Congelar/PrivilegioDO: false (e um log) se [pacote] é dono de rede Wi-Fi salva. */
+    fun liberado(ctx: Context, pacote: String): Boolean {
+        val d = runCatching { donos(ctx) }.getOrNull()
+        return podeCongelar(pacote, d).also {
+            if (!it) Log.w("TvLauncher.WifiOwners", "recusado: $pacote é dono de uma rede Wi-Fi salva (congelar apagaria a rede)")
+        }
+    }
+
+    @Volatile private var cache: Pair<Long, Set<String>>? = null
+    private const val CACHE_MS = 60_000L
+
+    const val LOTE = 4
+    const val PAUSA_MS = 20_000L
+}
