@@ -5,7 +5,6 @@ import android.content.Context
 import android.os.SystemClock
 import android.util.Log
 import br.paulo.tvlauncher.Fundo
-import br.paulo.tvlauncher.backup.BackupCompleto
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
@@ -17,7 +16,7 @@ import java.util.concurrent.TimeUnit
  * do Android, como antes.
  *
  * Dados do dono, só nesta TV: prefs "volume_lg" (IP, uuid da TV e o código de pareamento). Fora do backup completo de
- * propósito ([BackupCompleto.FORA_DE_PROPOSITO]): o código vale só para esta LG, e um backup restaurado em outra casa
+ * propósito (`BackupCompleto.FORA_DE_PROPOSITO`): o código vale só para esta LG, e um backup restaurado em outra casa
  * apontaria para uma TV que não é a dela. Parear de novo leva um minuto ("lg_pedir_codigo" + "lg_parear").
  *
  * O IP da LG pode mudar (DHCP): se ela não responde, [reencontrar] procura na mesma rede /24 a TV com o MESMO uuid
