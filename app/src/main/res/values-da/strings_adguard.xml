@@ -8,4 +8,6 @@
     <string name="adg_pin">Forældre-pinkode til at sætte blokering på pause</string>
     <string name="adg_falhou">Kunne ikke ændre tv\'ets DNS</string>
     <string name="adg_volta_falhou">AdGuard svarede ikke, så blokeringen er stadig sat på pause. Tv\'et prøver igen af sig selv.</string>
+    <string name="adg_tentando">Blokeringen er ikke tilbage endnu. Tv\'et bliver ved med at prøve</string>
+    <string name="adg_sem_rede">Intet internet lige nu. Tv\'et prøver igen af sig selv.</string>
 </resources>

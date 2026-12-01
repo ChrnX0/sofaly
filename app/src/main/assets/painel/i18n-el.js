@@ -2305,6 +2305,7 @@ traduzirPainelCom({T:{
 "Salvar o controle dos pais":"Αποθήκευση γονικού ελέγχου",
 "Desligar o AdGuard na TV (o DNS volta ao de antes)":"Απενεργοποίηση του AdGuard στην τηλεόραση (το DNS επιστρέφει όπως πριν)",
 "(nenhuma guardada)":"(κανένα αποθηκευμένο)",
+"O bloqueio ainda não voltou: a TV segue tentando sozinha.":"Ο αποκλεισμός δεν επέστρεψε ακόμα: η τηλεόραση συνεχίζει να προσπαθεί.",
 "Sem chave.":"Δεν υπάρχει κλειδί.",
 "Chave guardada. Falta ligar a TV.":"Το κλειδί αποθηκεύτηκε. Μένει να συνδεθεί η τηλεόραση.",
 "Ligada: o DNS da TV passa pelo AdGuard.":"Συνδεδεμένη: το DNS της τηλεόρασης περνά από το AdGuard.",

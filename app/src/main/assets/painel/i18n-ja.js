@@ -2305,6 +2305,7 @@ traduzirPainelCom({T:{
 "Salvar o controle dos pais":"ペアレンタルコントロールを保存",
 "Desligar o AdGuard na TV (o DNS volta ao de antes)":"テレビの AdGuard をオフにする（DNS は元に戻ります）",
 "(nenhuma guardada)":"（保存なし）",
+"O bloqueio ainda não voltou: a TV segue tentando sozinha.":"ブロックはまだ戻っていません。テレビが自動で再試行しています。",
 "Sem chave.":"キーがありません。",
 "Chave guardada. Falta ligar a TV.":"キーを保存しました。あとはテレビをつなぐだけです。",
 "Ligada: o DNS da TV passa pelo AdGuard.":"接続済み：テレビの DNS は AdGuard を通ります。",

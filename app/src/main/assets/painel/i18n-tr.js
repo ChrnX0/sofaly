@@ -2305,6 +2305,7 @@ traduzirPainelCom({T:{
 "Salvar o controle dos pais":"Ebeveyn denetimini kaydet",
 "Desligar o AdGuard na TV (o DNS volta ao de antes)":"TV'de AdGuard'ı kapat (DNS eskisine döner)",
 "(nenhuma guardada)":"(kayıtlı yok)",
+"O bloqueio ainda não voltou: a TV segue tentando sozinha.":"Engelleme henüz geri gelmedi: TV kendiliğinden denemeye devam ediyor.",
 "Sem chave.":"Anahtar yok.",
 "Chave guardada. Falta ligar a TV.":"Anahtar kaydedildi. TV'nin bağlanması gerekiyor.",
 "Ligada: o DNS da TV passa pelo AdGuard.":"Bağlı: TV'nin DNS'i AdGuard'dan geçiyor.",

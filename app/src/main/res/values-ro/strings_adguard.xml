@@ -8,4 +8,6 @@
     <string name="adg_pin">PIN-ul părinților pentru a pune blocarea pe pauză</string>
     <string name="adg_falhou">Nu am putut schimba DNS-ul televizorului</string>
     <string name="adg_volta_falhou">AdGuard nu a răspuns, așa că blocarea rămâne pe pauză. Televizorul va reîncerca singur.</string>
+    <string name="adg_tentando">Blocarea nu a revenit încă. Televizorul continuă să încerce</string>
+    <string name="adg_sem_rede">Nu există internet acum. Televizorul va reîncerca singur.</string>
 </resources>

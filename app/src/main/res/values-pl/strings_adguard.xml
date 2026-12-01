@@ -8,4 +8,6 @@
     <string name="adg_pin">PIN rodzica, aby wstrzymać blokowanie</string>
     <string name="adg_falhou">Nie udało się zmienić DNS telewizora</string>
     <string name="adg_volta_falhou">AdGuard nie odpowiedział, więc blokowanie nadal jest wstrzymane. Telewizor sam spróbuje ponownie.</string>
+    <string name="adg_tentando">Blokowanie jeszcze nie wróciło. Telewizor dalej próbuje sam</string>
+    <string name="adg_sem_rede">Brak internetu. Telewizor sam spróbuje ponownie.</string>
 </resources>

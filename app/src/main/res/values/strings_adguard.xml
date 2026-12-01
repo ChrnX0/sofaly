@@ -8,4 +8,6 @@
     <string name="adg_pin">Parents\' PIN to pause blocking</string>
     <string name="adg_falhou">Couldn\'t change the TV\'s DNS</string>
     <string name="adg_volta_falhou">AdGuard didn\'t answer, so blocking is still paused. The TV will keep trying on its own.</string>
+    <string name="adg_tentando">Blocking hasn\'t come back yet. The TV keeps trying on its own</string>
+    <string name="adg_sem_rede">No internet right now. The TV will try again on its own.</string>
 </resources>

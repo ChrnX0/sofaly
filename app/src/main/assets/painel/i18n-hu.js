@@ -2305,6 +2305,7 @@ traduzirPainelCom({T:{
 "Salvar o controle dos pais":"Szülői felügyelet mentése",
 "Desligar o AdGuard na TV (o DNS volta ao de antes)":"Az AdGuard kikapcsolása a tévén (a DNS visszaáll a korábbira)",
 "(nenhuma guardada)":"(nincs mentve)",
+"O bloqueio ainda não voltou: a TV segue tentando sozinha.":"A tiltás még nem állt vissza: a tévé tovább próbálkozik.",
 "Sem chave.":"Nincs kulcs.",
 "Chave guardada. Falta ligar a TV.":"Kulcs mentve. Még össze kell kapcsolni a tévét.",
 "Ligada: o DNS da TV passa pelo AdGuard.":"Összekapcsolva: a tévé DNS-e az AdGuardon megy át.",

@@ -8,4 +8,6 @@
     <string name="adg_pin">Rodičovský PIN pro pozastavení blokování</string>
     <string name="adg_falhou">Nepodařilo se změnit DNS televize</string>
     <string name="adg_volta_falhou">AdGuard neodpověděl, blokování je dál pozastavené. Televize to bude zkoušet sama znovu.</string>
+    <string name="adg_tentando">Blokování se ještě nevrátilo. Televize to dál zkouší sama</string>
+    <string name="adg_sem_rede">Teď není internet. Televize to zkusí znovu sama.</string>
 </resources>

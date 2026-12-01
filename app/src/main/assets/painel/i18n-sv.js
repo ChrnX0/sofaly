@@ -2305,6 +2305,7 @@ traduzirPainelCom({T:{
 "Salvar o controle dos pais":"Spara föräldrakontrollen",
 "Desligar o AdGuard na TV (o DNS volta ao de antes)":"Stäng av AdGuard på tv:n (DNS blir som förut)",
 "(nenhuma guardada)":"(ingen sparad)",
+"O bloqueio ainda não voltou: a TV segue tentando sozinha.":"Blockeringen är inte tillbaka än: tv:n fortsätter att försöka.",
 "Sem chave.":"Ingen nyckel.",
 "Chave guardada. Falta ligar a TV.":"Nyckeln sparad. Tv:n behöver anslutas.",
 "Ligada: o DNS da TV passa pelo AdGuard.":"Ansluten: tv:ns DNS går via AdGuard.",

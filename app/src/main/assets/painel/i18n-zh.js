@@ -2305,6 +2305,7 @@ traduzirPainelCom({T:{
 "Salvar o controle dos pais":"保存家长控制",
 "Desligar o AdGuard na TV (o DNS volta ao de antes)":"在电视上关闭 AdGuard（DNS 恢复为之前的设置）",
 "(nenhuma guardada)":"（未保存）",
+"O bloqueio ainda não voltou: a TV segue tentando sozinha.":"拦截尚未恢复：电视会继续自动重试。",
 "Sem chave.":"没有密钥。",
 "Chave guardada. Falta ligar a TV.":"密钥已保存。还需连接电视。",
 "Ligada: o DNS da TV passa pelo AdGuard.":"已连接：电视的 DNS 经过 AdGuard。",

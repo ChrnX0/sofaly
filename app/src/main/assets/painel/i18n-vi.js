@@ -2305,6 +2305,7 @@ traduzirPainelCom({T:{
 "Salvar o controle dos pais":"Lưu kiểm soát của phụ huynh",
 "Desligar o AdGuard na TV (o DNS volta ao de antes)":"Tắt AdGuard trên TV (DNS trở lại như trước)",
 "(nenhuma guardada)":"(chưa lưu khóa nào)",
+"O bloqueio ainda não voltou: a TV segue tentando sozinha.":"Việc chặn chưa quay lại: TV vẫn đang tự thử lại.",
 "Sem chave.":"Chưa có khóa.",
 "Chave guardada. Falta ligar a TV.":"Đã lưu khóa. Còn phải kết nối TV.",
 "Ligada: o DNS da TV passa pelo AdGuard.":"Đã kết nối: DNS của TV đi qua AdGuard.",

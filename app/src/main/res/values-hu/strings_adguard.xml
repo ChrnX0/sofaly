@@ -8,4 +8,6 @@
     <string name="adg_pin">Szülői PIN a blokkolás szüneteltetéséhez</string>
     <string name="adg_falhou">Nem sikerült módosítani a tévé DNS-ét</string>
     <string name="adg_volta_falhou">Az AdGuard nem válaszolt, a tiltás továbbra is szünetel. A tévé magától újra próbálkozik.</string>
+    <string name="adg_tentando">A tiltás még nem állt vissza. A tévé tovább próbálkozik</string>
+    <string name="adg_sem_rede">Most nincs internet. A tévé magától újra próbálkozik.</string>
 </resources>

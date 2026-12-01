@@ -2305,6 +2305,7 @@ traduzirPainelCom({T:{
 "Salvar o controle dos pais":"Salvează controlul parental",
 "Desligar o AdGuard na TV (o DNS volta ao de antes)":"Oprește AdGuard pe televizor (DNS-ul revine la cel dinainte)",
 "(nenhuma guardada)":"(niciuna salvată)",
+"O bloqueio ainda não voltou: a TV segue tentando sozinha.":"Blocarea nu a revenit încă: televizorul continuă să încerce.",
 "Sem chave.":"Nicio cheie.",
 "Chave guardada. Falta ligar a TV.":"Cheie salvată. Mai trebuie conectat televizorul.",
 "Ligada: o DNS da TV passa pelo AdGuard.":"Conectat: DNS-ul televizorului trece prin AdGuard.",

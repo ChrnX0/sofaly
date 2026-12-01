@@ -2305,6 +2305,7 @@ traduzirPainelCom({T:{
 "Salvar o controle dos pais":"Simpan kontrol orang tua",
 "Desligar o AdGuard na TV (o DNS volta ao de antes)":"Matikan AdGuard di TV (DNS kembali seperti sebelumnya)",
 "(nenhuma guardada)":"(tidak ada yang tersimpan)",
+"O bloqueio ainda não voltou: a TV segue tentando sozinha.":"Pemblokiran belum kembali: TV terus mencoba sendiri.",
 "Sem chave.":"Tidak ada kunci.",
 "Chave guardada. Falta ligar a TV.":"Kunci tersimpan. TV belum dihubungkan.",
 "Ligada: o DNS da TV passa pelo AdGuard.":"Terhubung: DNS TV melewati AdGuard.",

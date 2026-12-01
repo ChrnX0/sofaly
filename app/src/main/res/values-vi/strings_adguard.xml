@@ -8,4 +8,6 @@
     <string name="adg_pin">Mã PIN của phụ huynh để tạm dừng chặn</string>
     <string name="adg_falhou">Không đổi được DNS của TV</string>
     <string name="adg_volta_falhou">AdGuard không phản hồi nên việc chặn vẫn đang tạm dừng. TV sẽ tự thử lại.</string>
+    <string name="adg_tentando">Việc chặn chưa quay lại. TV vẫn đang tự thử lại</string>
+    <string name="adg_sem_rede">Hiện không có internet. TV sẽ tự thử lại.</string>
 </resources>

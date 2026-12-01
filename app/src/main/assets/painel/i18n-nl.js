@@ -2305,6 +2305,7 @@ traduzirPainelCom({T:{
 "Salvar o controle dos pais":"Ouderlijk toezicht opslaan",
 "Desligar o AdGuard na TV (o DNS volta ao de antes)":"AdGuard uitzetten op de tv (DNS wordt weer zoals eerst)",
 "(nenhuma guardada)":"(geen opgeslagen)",
+"O bloqueio ainda não voltou: a TV segue tentando sozinha.":"Blokkeren is nog niet terug: de tv blijft het zelf proberen.",
 "Sem chave.":"Geen sleutel.",
 "Chave guardada. Falta ligar a TV.":"Sleutel opgeslagen. De tv moet nog verbonden worden.",
 "Ligada: o DNS da TV passa pelo AdGuard.":"Verbonden: de DNS van de tv loopt via AdGuard.",
