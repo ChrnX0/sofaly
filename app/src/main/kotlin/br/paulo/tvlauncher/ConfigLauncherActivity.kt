@@ -931,8 +931,9 @@ class ConfigLauncherActivity : Activity() {
             startActivity(Intent(this, DnsActivity::class.java))
         }, lp())
         val podeFixar = br.paulo.tvlauncher.PlayPolicy.allowed(br.paulo.tvlauncher.PlayPolicy.Power.HOME_VPN, br.paulo.tvlauncher.BuildConfig.PLAY)
+        // Estado real do sistema (Device Owner), não só a escolha gravada: se a fixação falhou, a linha não mente.
         fun vpnDetalhe(): String {
-            val p = HomeVpn.chosen(this)
+            val p = PrivilegioDO.vpnFixada(this) ?: ""
             if (p.isEmpty()) return getString(R.string.cl_vpn_nao_fixa)
             val nome = try { packageManager.getApplicationLabel(packageManager.getApplicationInfo(p, 0)).toString() } catch (e: Exception) { p }
             return getString(R.string.cl_vpn_sempre_ativa, nome)
@@ -942,10 +943,14 @@ class ConfigLauncherActivity : Activity() {
             if (!podeFixar) return@linha
             val instaladas = HomeVpn.installed(this)
             if (instaladas.isEmpty() && HomeVpn.chosen(this).isEmpty()) return@linha
-            HomeVpn.choose(this, HomeVpn.next(HomeVpn.chosen(this), instaladas))
-            linhaVpn.detalhe(vpnDetalhe())
+            val anterior = HomeVpn.chosen(this)
             val app = applicationContext
-            Fundo.rodar("vpn-casa") { PrivilegioDO.aplicarVpnDaCasa(app) }
+            Fundo.rodar("vpn-casa") {
+                HomeVpn.choose(app, HomeVpn.next(anterior, instaladas))
+                // não fixou (sem Device Owner, app recusou): a escolha volta, para a próxima ida não pular ninguém
+                if (!PrivilegioDO.aplicarVpnDaCasa(app)) HomeVpn.choose(app, anterior)
+                runOnUiThread { if (!isDestroyed) linhaVpn.detalhe(vpnDetalhe()) }
+            }
         }
         c.addView(linhaVpn, lp())
         lateinit var linhaVelocidade: LinhaCfg

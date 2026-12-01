@@ -22,12 +22,17 @@ import android.content.pm.PackageManager
  */
 object HomeVpn {
     private const val PREFS = "home_vpn"
+    /** Fora do backup (BackupCompleto.FORA_DE_PROPOSITO): "nós fixamos" só vale no aparelho que fixou. */
+    private const val PREFS_LOCAL = "home_vpn_local"
     private const val CHAVE = "pacote"
     private const val CHAVE_APLICADA = "aplicada"
     /** Ação que todo serviço de VPN declara no manifesto (developer.android.com/develop/connectivity/vpn). */
     const val ACAO_VPN = "android.net.VpnService"
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    private fun local(ctx: Context) = ctx.getSharedPreferences(PREFS_LOCAL, Context.MODE_PRIVATE)
+    /** Meta-data com que um app de VPN diz que não aguenta "sempre ativa" (developer.android.com, VpnService). */
+    const val META_SEMPRE_ATIVA = "android.net.VpnService.SUPPORTS_ALWAYS_ON"
 
     /** Pacote escolhido ("" = nenhum: o launcher não mexe na VPN). */
     fun chosen(ctx: Context): String = prefs(ctx).getString(CHAVE, "") ?: ""
@@ -35,15 +40,19 @@ object HomeVpn {
     fun choose(ctx: Context, pacote: String) { prefs(ctx).edit().putString(CHAVE, pacote).apply() }
 
     /** O pacote que o launcher fixou da última vez ("" = nenhum). Serve para desfazer só o que é nosso. */
-    fun aplicada(ctx: Context): String = prefs(ctx).getString(CHAVE_APLICADA, "") ?: ""
+    fun aplicada(ctx: Context): String = local(ctx).getString(CHAVE_APLICADA, "") ?: ""
 
-    fun marcarAplicada(ctx: Context, pacote: String) { prefs(ctx).edit().putString(CHAVE_APLICADA, pacote).apply() }
+    fun marcarAplicada(ctx: Context, pacote: String) { local(ctx).edit().putString(CHAVE_APLICADA, pacote).apply() }
 
-    /** Apps instalados que têm serviço de VPN, menos o próprio launcher. Precisa da entrada em <queries> do manifesto. */
+    /**
+     * Apps instalados que têm serviço de VPN e aceitam "sempre ativa", menos o próprio launcher. Precisa da entrada em
+     * <queries> do manifesto. Quem declara SUPPORTS_ALWAYS_ON=false fica de fora: o Android recusaria fixá-lo.
+     */
     fun installed(ctx: Context): List<String> = try {
         @Suppress("DEPRECATION")
         val servicos = ctx.packageManager.queryIntentServices(Intent(ACAO_VPN), PackageManager.GET_META_DATA)
-        vpnPackages(servicos.mapNotNull { it.serviceInfo?.packageName }, ctx.packageName)
+        vpnPackages(servicos.filter { it.serviceInfo?.metaData?.getBoolean(META_SEMPRE_ATIVA, true) != false }
+            .mapNotNull { it.serviceInfo?.packageName }, ctx.packageName)
     } catch (e: Exception) { emptyList() }
 
     /** Lógica pura (HomeVpnTest): sem repetidos, sem o próprio launcher, em ordem estável. */
