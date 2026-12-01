@@ -76,7 +76,7 @@ object Desligamento {
 
     /** O PendingIntent de cada etapa: o mesmo (action igual) a cada chamada, por isso cancelar() acha o agendado. */
     private fun pendente(ctx: Context, acao: String) = PendingIntent.getBroadcast(
-        ctx, acao.hashCode(), Intent(ctx, DesligamentoReceiver::class.java).setAction(acao),
+        ctx, acao.hashCode(), Intent().setClassName(ctx, TvScreens.className(TvScreens.SHUTDOWN_RECEIVER)).setAction(acao),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
 
@@ -158,7 +158,7 @@ object Desligamento {
     private const val DEPOIS_DA_LG_MS = 2_000L
     private const val PRAZO_LG_MS = 25_000L
 
-    internal fun telaAcesa(ctx: Context) = ctx.getSystemService(PowerManager::class.java).isInteractive
+    fun telaAcesa(ctx: Context) = ctx.getSystemService(PowerManager::class.java).isInteractive
 
     /**
      * Apaga a tela pelo 1º caminho que funcionar: a ação de acessibilidade "bloquear tela" (Android 9+) e, se a tela

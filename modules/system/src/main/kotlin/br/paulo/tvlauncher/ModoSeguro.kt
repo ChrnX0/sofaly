@@ -65,7 +65,7 @@ object ModoSeguro {
     fun desviar(a: Activity): Boolean {
         if (!ativo(a)) return false
         try {
-            a.startActivity(Intent(a, HomeSeguraActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP))
+            a.startActivity(TvScreens.intent(a, TvScreens.SAFE_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP))
         } catch (ex: Exception) { Log.w(TAG, "não abriu a HOME mínima: $ex"); return false }
         a.finish()
         return true

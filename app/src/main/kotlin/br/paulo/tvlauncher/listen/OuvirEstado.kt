@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.SystemClock
 import br.paulo.tvlauncher.OuvirComandoReceiver
-import br.paulo.tvlauncher.OuvirServico
 import br.paulo.tvlauncher.alarm.TocandoAgora
 import br.paulo.tvlauncher.player.PlayerArmazem
 import java.io.File
