@@ -106,9 +106,12 @@ object FactoryBaseline {
     @Synchronized fun desfazerRestauracao(ctx: Context, origem: String = "tv"): Resultado? {
         val antes = FactoryBaselineRules.deJson(prefs(ctx).getString(RESTAURACAO, null)) ?: return null
         var ok = 0
-        for (pkg in antes.ocultos.sorted()) {
+        val lista = antes.ocultos.sorted()
+        lista.forEachIndexed { i, pkg ->
             PrivilegioDO.ocultar(ctx, pkg, true)
             if (PrivilegioDO.estaOculto(ctx, pkg)) ok++
+            // Em lotes, com pausa: um reinício logo depois de muitas mudanças perde parte delas (WifiOwners.pausaApos).
+            WifiOwners.pausaApos(i + 1, lista.size).let { if (it > 0) Thread.sleep(it) }
         }
         val dns = aplicarDns(ctx, antes.dnsModo, antes.dnsHost)
         prefs(ctx).edit().remove(RESTAURACAO).commit()

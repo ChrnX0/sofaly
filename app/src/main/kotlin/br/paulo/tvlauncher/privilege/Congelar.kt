@@ -53,6 +53,8 @@ object Congelar {
         // O usuário Android vem do uid do processo: uid = usuário × 100000 + número do app.
         val cmd = comando(pacote, congelar, android.os.Process.myUid() / 100_000) ?: return false
         if (congelado(ctx, pacote) == congelar) return true   // já está como pedido
+        // Dono de rede Wi-Fi salva: o Android apagaria a rede ao desativar o app, e a TV sairia da internet (WifiOwners).
+        if (congelar && !WifiOwners.liberado(ctx, pacote)) return false
         val saida = GuardiaoShizuku.comando(ctx, cmd)
         val ok = congelado(ctx, pacote) == congelar
         Log.i(TAG, "$cmd => ok=$ok saída=${saida?.trim()?.take(200)}")

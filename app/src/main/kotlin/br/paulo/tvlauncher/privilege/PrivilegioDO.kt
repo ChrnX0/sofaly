@@ -143,6 +143,8 @@ object PrivilegioDO {
     fun ocultar(ctx: Context, pacote: String, oculto: Boolean): Boolean = try {
         // Antes da 1ª mudança, a foto de como a TV estava (FactoryBaseline, "Como estava antes da Sofaly").
         if (oculto) runCatching { FactoryBaseline.garantirFoto(ctx) }
+        // Dono de rede Wi-Fi salva não é ocultado/congelado: a rede da casa poderia sumir junto (WifiOwners).
+        if (oculto && !WifiOwners.liberado(ctx, pacote)) return false
         // Sem Device Owner (12/11/2026): congela pelo shell próprio (pm disable-user, ver Congelar.kt). BLOQUEIA até ~20 s.
         if (!somosDonos(ctx)) Congelar.definir(ctx, pacote, oculto)
         else {
