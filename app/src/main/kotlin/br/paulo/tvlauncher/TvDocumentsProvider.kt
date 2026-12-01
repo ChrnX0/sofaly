@@ -325,6 +325,7 @@ class TvDocumentsProvider : DocumentsProvider() {
             val c = conta(ctx, i)?.takeIf { Pastas.gravavel(it) } ?: throw FileNotFoundException("só leitura")
             Pastas.abrir(c).use { (it as PastaGravavel).apagar(caminhoRede(c, i)) }
         }
+        listagensRede.esquecerArvore(i.toString())   // apagou uma pasta: ela e as de dentro não valem mais
         i.pai?.let { avisarMudanca(ctx, it) }
     }
 

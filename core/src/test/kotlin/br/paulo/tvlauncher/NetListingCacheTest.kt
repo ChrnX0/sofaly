@@ -62,4 +62,14 @@ class NetListingCacheTest {
         assertEquals(listOf("a", "game.srm"), c.obter("p", lista("a", "game.srm")))
         assertEquals(2, listagens)
     }
+
+    @Test fun apagarPastaEsqueceElaESubpastas() {
+        val c = NetListingCache<String>({ agora })
+        c.obter("net:pc/saves", lista("velho.srm")); c.obter("net:pc/saves/sub", lista("x")); c.obter("net:pc/savesB", lista("y"))
+        c.esquecerArvore("net:pc/saves")
+        assertEquals(listOf<String>(), c.obter("net:pc/saves", lista()))   // recriada vazia
+        c.obter("net:pc/saves/sub", lista("x"))
+        c.obter("net:pc/savesB", lista("y"))   // vizinha com nome parecido continua guardada
+        assertEquals(5, listagens)
+    }
 }
