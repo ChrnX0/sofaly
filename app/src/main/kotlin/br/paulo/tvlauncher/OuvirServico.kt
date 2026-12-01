@@ -877,6 +877,8 @@ class OuvirServico : Service() {
     }
 
     private fun soltarRuido() {
+        // O timer do ruído é dele (sem o Runnable dormir): não passa para o podcast ou a rádio que vier depois.
+        if (ruidoPlayer != null) { dormirAte = 0L; ui.removeCallbacks(tiqueRuido) }
         ruidoPlayer?.soltar(); ruidoPlayer = null; pausaDoFoco = false
         focoRuido?.let { f -> runCatching { getSystemService(android.media.AudioManager::class.java)?.abandonAudioFocusRequest(f) } }
         focoRuido = null

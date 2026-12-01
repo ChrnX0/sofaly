@@ -42,7 +42,9 @@ class SleepNoisePlayer(val cor: SleepNoise.Cor, fimEm: Long, private val aoAcaba
                     .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
                 .setAudioFormat(AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_FLOAT)
                     .setSampleRate(SleepNoise.TAXA).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
-                .setBufferSizeInBytes(BLOCO * 4 * 2)
+                // 4 blocos (400 ms) e nunca abaixo do mínimo do aparelho: a thread pode atrasar num Chromecast de 32 bits.
+                .setBufferSizeInBytes(maxOf(BLOCO * 4 * 4, AudioTrack.getMinBufferSize(SleepNoise.TAXA,
+                    AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_FLOAT)))
                 .setTransferMode(AudioTrack.MODE_STREAM)
                 .build()
         }.getOrElse { Log.w(TAG, "sem AudioTrack: $it"); return false }
@@ -52,6 +54,7 @@ class SleepNoisePlayer(val cor: SleepNoise.Cor, fimEm: Long, private val aoAcaba
     }
 
     private fun laco(f: AudioTrack) {
+        runCatching { android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_AUDIO) }   // sem engasgo
         val gen = SleepNoise.Gerador(cor, (System.nanoTime() xor 0x5DEECE66DL).toInt())
         val buf = FloatArray(BLOCO)
         var ganhoAntes = 0f
@@ -60,6 +63,9 @@ class SleepNoisePlayer(val cor: SleepNoise.Cor, fimEm: Long, private val aoAcaba
             while (vivo) {
                 if (pausado) {
                     if (tocandoFaixa) { runCatching { f.pause() }; tocandoFaixa = false }
+                    // O timer corre pausado também (relógio do aparelho): chegou ao fim pausado = acabou, não fica esperando.
+                    val fimP = fimEm
+                    if (SleepNoise.acabou(SystemClock.elapsedRealtime() - inicio, if (fimP > 0) fimP - inicio else 0L)) { vivo = false; aoAcabar(); break }
                     Thread.sleep(50); continue
                 }
                 if (!tocandoFaixa) { f.play(); tocandoFaixa = true }

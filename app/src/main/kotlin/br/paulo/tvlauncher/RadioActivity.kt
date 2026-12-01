@@ -82,6 +82,8 @@ class RadioActivity : Activity() {
     private val ruido: SleepNoise.Cor? get() = OuvirServico.instancia?.ruido
     /** Algum som nosso nesta tela (rádio ou ruído). */
     private val algoTocando: Boolean get() = tocando != null || ruido != null
+    /** Saindo pelo "Descansar a tela" (o onStop não para o ruído no jeito antigo). */
+    private var descansando = false
     /** O que a tela mostrou por último (id, música, pausado): só refaz quando muda. */
     private var visto: List<Any?>? = null
     private val mudou: () -> Unit = { aoMudarSom() }
@@ -154,6 +156,7 @@ class RadioActivity : Activity() {
 
     override fun onStart() {
         super.onStart()
+        descansando = false
         OuvirServico.ouvir(mudou)
         aoMudarSom()   // pode ter mudado com a tela atrás (pausado pela HOME, parado pelo protetor)
     }
@@ -167,7 +170,10 @@ class RadioActivity : Activity() {
         window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         resultado = null   // a busca não volta na próxima vez (a tela abre limpa)
         // O jeito antigo, para quem escolheu: sair da tela para o som. Tela que só apagou também conta (o serviço já para).
-        if (!continuarFora(this)) OuvirServico.instancia?.parar()
+        // "Descansar a tela" do ruído para dormir sai desta tela de propósito: o som segue mesmo no jeito antigo.
+        val descansou = descansando && ruido != null
+        descansando = false
+        if (!continuarFora(this) && !descansou) OuvirServico.instancia?.parar()
     }
 
     override fun onDestroy() { ui.removeCallbacksAndMessages(null); OuvirServico.esquecer(mudou); super.onDestroy() }
@@ -536,6 +542,7 @@ class RadioActivity : Activity() {
      * protetor de tela pelo shell (ou o modo ambiente). O protetor mostra o que o Ouvir toca; a tela escurece, não apaga.
      */
     private fun descansarTela() {
+        descansando = true
         runCatching {
             startActivity(android.content.Intent(this, MainActivity::class.java)
                 .putExtra(br.paulo.tvlauncher.home.EXTRA_DESCANSAR, true).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
