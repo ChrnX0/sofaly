@@ -7,7 +7,7 @@ import android.media.AudioManager
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
-import br.paulo.tvlauncher.AlarmeTocandoActivity
+import br.paulo.tvlauncher.AppIdentity
 import br.paulo.tvlauncher.Avisos
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Prefs
@@ -15,7 +15,6 @@ import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.network.LgNetcast
 import br.paulo.tvlauncher.network.VolumeLg
 import br.paulo.tvlauncher.observer.MedidasTv
-import br.paulo.tvlauncher.player.avisar
 import br.paulo.tvlauncher.weather.AvisoRegras
 
 /**
@@ -103,7 +102,7 @@ object AlarmeGarantia {
                 // Se o AlarmManager também entregar, a tela vê que é o mesmo toque (jaTocou) e não toca duas vezes.
                 Log.i(TAG, "toque das ${Despertador.horaTexto(Despertador.Alarme(t.id, t.hora, t.minuto, 0, "", true))} atrasado ${(agora - t.em) / 1000}s: tocando agora")
                 try {
-                    app.startActivity(Intent(app, AlarmeTocandoActivity::class.java)
+                    app.startActivity(Intent().setClassName(app, AppIdentity.className("AlarmeTocandoActivity"))
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
                         .putExtra(Despertador.EXTRA_ID, t.id).putExtra(EXTRA_PREVISTO, t.em).putExtra(EXTRA_JA_CONFERIDO, true))
                 } catch (e: Exception) { Log.w(TAG, "não abri a tela do alarme: $e") }
