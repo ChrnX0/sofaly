@@ -25,12 +25,18 @@ object TvScreens {
     const val NIGHTLY_BACKUP = "BackupNoturnoActivity"
     const val ABOUT = "AboutActivity"
     const val BROWSER = "BrowserActivity"
+    const val SAFE_HOME = "HomeSeguraActivity"
+    const val SIMPLE_MODE = "ModoSimplesActivity"
 
     /** Todas as telas acima (para o teste). */
     val ALL = listOf(
         MAIN, CONFIG, PLAYER, GUEST_WELCOME, APP_QUEUE, PHONE_CAMERA, WAKE_ROUTINE, CONFIRM_ROUTER, WELCOME, MEET_PRO,
-        WIDGET_LAYOUT, GAMES, NIGHTLY_BACKUP, ABOUT, BROWSER,
+        WIDGET_LAYOUT, GAMES, NIGHTLY_BACKUP, ABOUT, BROWSER, SAFE_HOME, SIMPLE_MODE,
     )
+
+    /** Receptores do manifesto, pelo mesmo nome de classe (o teste confere que cada um existe e está declarado). */
+    const val SHUTDOWN_RECEIVER = "DesligamentoReceiver"
+    val RECEIVERS = listOf(SHUTDOWN_RECEIVER)
 
     /** Extra da tela de Configurações: qual aba abre (ConfigLauncherActivity.EXTRA_ABA aponta para cá). */
     const val CONFIG_EXTRA_TAB = "aba"
@@ -45,4 +51,7 @@ object TvScreens {
 
     /** Intent explícita para a tela [screen] deste app (igual a `Intent(ctx, Tela::class.java)`). */
     fun intent(ctx: Context, screen: String): Intent = Intent().setClassName(ctx, className(screen))
+
+    /** [a] é a tela [screen]? (o `a is Tela` de quem não enxerga a classe) */
+    fun isScreen(a: Any, screen: String): Boolean = a.javaClass.name == className(screen)
 }

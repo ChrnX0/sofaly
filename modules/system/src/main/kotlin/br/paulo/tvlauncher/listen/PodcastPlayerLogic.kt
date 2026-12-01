@@ -1,6 +1,5 @@
 package br.paulo.tvlauncher.listen
 
-import br.paulo.tvlauncher.PodcastPlayerActivity
 import br.paulo.tvlauncher.player.Episodio
 import java.util.Locale
 

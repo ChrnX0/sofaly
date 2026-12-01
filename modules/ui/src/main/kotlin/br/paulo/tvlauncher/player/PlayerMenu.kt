@@ -51,7 +51,7 @@ object PlayerMenu {
     private var retorno: Pair<String, String>? = null
 
     /** Onde pôr o foco ao abrir [titulo]: o pedido, senão o item de onde se entrou numa lista de dentro. */
-    internal fun focoAoAbrir(titulo: String, itens: List<Item>, pedido: Int?): Int? {
+    fun focoAoAbrir(titulo: String, itens: List<Item>, pedido: Int?): Int? {
         if (pedido != null) return pedido
         val (t, nome) = retorno ?: return null
         if (t != titulo) return null
@@ -60,7 +60,7 @@ object PlayerMenu {
     }
 
     /** Depois do OK num item: abrir outra lista guarda o caminho de volta; o resto o esquece. */
-    internal fun escolheu(titulo: String, item: Item) {
+    fun escolheu(titulo: String, item: Item) {
         retorno = if (item.tipo == Tipo.ABRE) titulo to item.nome else null
     }
 

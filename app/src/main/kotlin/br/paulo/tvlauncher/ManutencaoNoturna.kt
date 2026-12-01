@@ -308,11 +308,6 @@ object ManutencaoNoturna {
         ManutencaoRegras.deJson(prefs(ctx).getString("ultimo", null))?.let { ManutencaoRegras.paraJson(it) } ?: JSONObject()
 }
 
-/** Recebe o alarme da manutenção (não exportado: só o PendingIntent do próprio launcher chega aqui). */
-class ManutencaoReceiver : BroadcastReceiver() {
-    override fun onReceive(ctx: Context, intent: Intent) = ManutencaoNoturna.aoTocar(ctx)
-}
-
 /** As regras da manutenção, sem Android (teste JVM em ManutencaoNoturnaTest). */
 object ManutencaoRegras {
     enum class Resultado { OK, CONSERTADO, FALHOU, PULADO }
