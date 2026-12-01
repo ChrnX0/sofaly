@@ -160,6 +160,15 @@ class StripHomeTest {
         assertEquals("nenhuma vale: sem dado", -1, B.newestReading(listOf(homeVelha, Reading(-1, false, agora)), agora).codigo)
         assertEquals("do futuro (relógio acertado) não vale", descanso,
             B.newestReading(listOf(descanso, Reading(3, false, agora + B.CLIMA_VALE_MS + 1)), agora))
+        // Relógio adiantado 2 h quando o descanso gravou e depois acertado pelo NTP: a leitura do futuro não ganha da
+        // HOME medida agora (senão a Serra ficava sob céu limpo até o relógio alcançá-la).
+        val doFuturo = Reading(61, true, agora + 3600_000L)
+        val homeAgora = Reading(0, false, agora - 60_000L)
+        assertEquals("do futuro perde para a já medida", homeAgora, B.newestReading(listOf(doFuturo, homeAgora), agora))
+        assertEquals("do futuro perde em qualquer ordem", homeAgora, B.newestReading(listOf(homeAgora, doFuturo), agora))
+        assertEquals("só a do futuro: ainda vale (sem outra)", doFuturo, B.newestReading(listOf(doFuturo, homeVelha), agora))
+        val folga = Reading(2, false, agora + B.FUTURO_FOLGA_MS)
+        assertEquals("dentro da folga conta como medida", folga, B.newestReading(listOf(homeAgora, folga), agora))
     }
 
     /**

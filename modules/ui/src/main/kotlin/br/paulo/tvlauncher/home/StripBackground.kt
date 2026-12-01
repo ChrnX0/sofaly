@@ -101,9 +101,18 @@ object StripBackground {
      * (-1). Revisão do #827: o clima salvo só é renovado pela HOME, que para no onPause; com o descanso no ar ele
      * envelhecia e a foto ficava presa (Serra até o pôr do sol). O descanso grava a previsão dele ([saveForecastReading])
      * e vale a mais nova das duas: todos continuam lendo a mesma entrada ([savedInput]), só que ela não fica velha.
+     * Uma leitura do futuro (mais de [FUTURO_FOLGA_MS] à frente de [agoraMs]: gravada com o relógio adiantado, que o NTP
+     * depois voltou) só vale quando não há nenhuma já medida; senão ela ganharia de todas as novas até o relógio
+     * alcançá-la, e a foto ficaria presa por horas (revisão do #827).
      */
-    fun newestReading(leituras: List<Reading>, agoraMs: Long): Reading =
-        leituras.filter { codigoValido(it.codigo, it.emMs, agoraMs) >= 0 }.maxByOrNull { it.emMs } ?: Reading(-1, false, 0L)
+    fun newestReading(leituras: List<Reading>, agoraMs: Long): Reading {
+        val validas = leituras.filter { codigoValido(it.codigo, it.emMs, agoraMs) >= 0 }
+        val medidas = validas.filter { it.emMs <= agoraMs + FUTURO_FOLGA_MS }
+        return medidas.ifEmpty { validas }.maxByOrNull { it.emMs } ?: Reading(-1, false, 0L)
+    }
+
+    /** Quanto à frente do relógio uma leitura ainda conta como já medida (diferença pequena entre processos e gravações). */
+    const val FUTURO_FOLGA_MS = 5 * 60_000L
 
     /** A foto do tempo a partir do clima salvo, sem cena anterior (pura: teste na JVM). */
     fun photoFromSaved(codigo: Int, chovendo: Boolean, eDia: Boolean, lat: Double, lon: Double, emMs: Long, agoraMs: Long): Choice {
