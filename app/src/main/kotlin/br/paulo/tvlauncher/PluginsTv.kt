@@ -20,7 +20,6 @@ import br.paulo.tvlauncher.screensaver.WallpaperPlugins
 import br.paulo.tvlauncher.screensaver.ExtensionHealth
 import br.paulo.tvlauncher.settings.Planos
 import br.paulo.tvlauncher.settings.Tema
-import java.security.MessageDigest
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import br.paulo.tvlauncher.image.Images
@@ -96,13 +95,7 @@ object PluginsTv {
     }
 
     /** SHA-256 (hex) do certificado que assina [pacote], ou null (app sumiu ou tem mais de um assinante). */
-    fun certificado(ctx: Context, pacote: String): String? = runCatching {
-        val info = ctx.packageManager.getPackageInfo(pacote, PackageManager.GET_SIGNING_CERTIFICATES)
-        val s = info.signingInfo ?: return null
-        if (s.hasMultipleSigners()) return null
-        val cert = s.signingCertificateHistory?.lastOrNull() ?: return null
-        MessageDigest.getInstance("SHA-256").digest(cert.toByteArray()).joinToString("") { "%02x".format(it) }
-    }.getOrNull()
+    fun certificado(ctx: Context, pacote: String): String? = Sha256.signingCert(ctx, pacote)
 
     fun permitidos(ctx: Context): Map<String, String> =
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap()

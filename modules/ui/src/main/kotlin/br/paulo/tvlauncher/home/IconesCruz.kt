@@ -77,7 +77,7 @@ class IconeCruz(val tipo: Tipo, val estilo: Estilo = Estilo.OBJETO) : Drawable()
     }
 
     /** Só para a prévia (teste de telas): desenha sempre nesta fase, sem relógio. */
-    internal var faseFixa: Float? = null
+    var faseFixa: Float? = null
 
     private fun faseAgora(): Float = faseFixa ?: if (!vivo) -1f else faseEm(android.os.SystemClock.uptimeMillis() - desdeMs, DURACAO_MS, descansoMs)
 

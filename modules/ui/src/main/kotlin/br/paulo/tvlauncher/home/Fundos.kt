@@ -57,7 +57,7 @@ interface FundoVivo {
 private fun Context.dpf(v: Float) = v * resources.displayMetrics.density
 
 /** Desenha a lua com a fase de [agoraMs]: fração iluminada e lado (no hemisfério sul a lua crescente acende à esquerda). */
-internal fun desenharLua(c: Canvas, x: Float, y: Float, r: Float, agoraMs: Long, lat: Double, brilho: Paint) {
+fun desenharLua(c: Canvas, x: Float, y: Float, r: Float, agoraMs: Long, lat: Double, brilho: Paint) {
     val idade = Lua.idade(agoraMs)
     val fracao = idade / 29.530588853
     val iluminada = ((1 - cos(2 * PI * fracao)) / 2).toFloat()
@@ -77,7 +77,7 @@ internal fun desenharLua(c: Canvas, x: Float, y: Float, r: Float, agoraMs: Long,
 }
 
 /** Hora decimal (0-24) do instante [ms] no fuso local. */
-internal fun horaDecimal(ms: Long): Double {
+fun horaDecimal(ms: Long): Double {
     val c = Calendar.getInstance().apply { timeInMillis = ms }
     return c.get(Calendar.HOUR_OF_DAY) + c.get(Calendar.MINUTE) / 60.0
 }
@@ -151,7 +151,7 @@ class FundoEscuro(ctx: Context, private val comArco: Boolean = true) : View(ctx)
  * em meia resolução (é um degradê suave: ampliar não perde nada, como no protetor) e cada quadro só copia uma imagem.
  * Guarda uma imagem por proporção (na prática uma: a tela 16:9), ~2 MB.
  */
-internal object FundoEscuroPronto {
+object FundoEscuroPronto {
     private val prontas = HashMap<Long, Bitmap>()
     private val pintar = Paint(Paint.FILTER_BITMAP_FLAG)
     private val destino = android.graphics.RectF()
@@ -180,7 +180,7 @@ internal object FundoEscuroPronto {
  * canto de baixo) + vinheta nas bordas + véu embaixo para os cards. Função solta (não método da classe) só para
  * separar, na leitura, "o fundo fixo" da linha do sol/lua, que a classe FundoEscuro desenha por cima.
  */
-internal fun desenharFundoEscuro(c: Canvas, w: Float, h: Float, p: Paint, brilho: Int = World.NEUTRAL.glow) {
+fun desenharFundoEscuro(c: Canvas, w: Float, h: Float, p: Paint, brilho: Int = World.NEUTRAL.glow) {
     // Grafite neutro (eram 0A0D10/07090B, azulados).
     p.shader = LinearGradient(0f, 0f, 0f, h,
         intArrayOf(0xFF121212.toInt(), 0xFF0D0D0D.toInt(), 0xFF090909.toInt()), floatArrayOf(0f, 0.55f, 1f), Shader.TileMode.CLAMP)

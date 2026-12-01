@@ -3,7 +3,7 @@ package br.paulo.tvlauncher.alarm
 import br.paulo.tvlauncher.AppIdentity
 import br.paulo.tvlauncher.family.Recado
 import br.paulo.tvlauncher.family.Uso
-import br.paulo.tvlauncher.network.Cenas
+import br.paulo.tvlauncher.Sha256
 import java.security.MessageDigest
 import org.json.JSONObject
 
@@ -169,7 +169,7 @@ object RecadoLink {
     /** O token confere com o resumo guardado? Mesmo formato e mesma conta das cenas (SHA-256, tempo constante). */
     fun confere(token: String, resumoGuardado: String): Boolean {
         if (resumoGuardado.isEmpty() || !Regex("^[0-9a-f]{32}$").matches(token)) return false
-        return MessageDigest.isEqual(Cenas.resumo(token).toByteArray(), resumoGuardado.toByteArray())
+        return MessageDigest.isEqual(Sha256.hex(token).toByteArray(), resumoGuardado.toByteArray())
     }
 }
 
