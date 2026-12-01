@@ -137,7 +137,8 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
     init { carregar() }
 
     private fun carregar() {
-        val asset = mostrada?.asset ?: return
+        val pedida = mostrada
+        val asset = pedida?.asset ?: return
         emSegundoPlano {
             val b = runCatching { context.assets.open(asset).use { Images.decodeStream("home/StripBackground", it, null, BitmapFactory.Options().apply { inPreferredConfig = Bitmap.Config.RGB_565 }) } }.getOrNull()
             val pequena = b?.let { runCatching { Images.scaled("home/StripBackground", it, maxOf(1, it.width / 8), maxOf(1, it.height / 8), true) }.getOrNull() }
@@ -149,6 +150,9 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
                 Images.create("home/StripBackground", px, w, h, Bitmap.Config.ARGB_8888)
             }
             post {
+                // Duas leituras podem correr juntas (no descanso o fundo usa várias linhas): uma foto que já não é a
+                // pedida chega e é descartada, senão a de antes podia ficar na tela com [mostrada] dizendo outra.
+                if (pedida != mostrada) return@post
                 borrada = borr; corMedia = media
                 // a primeira entra direto; as outras esmaecem por cima da de antes (600 ms)
                 if (foto == null || b == null) { foto = b; invalidate(); return@post }
