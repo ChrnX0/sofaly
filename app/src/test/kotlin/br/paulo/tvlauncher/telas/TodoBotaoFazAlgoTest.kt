@@ -231,6 +231,9 @@ class TodoBotaoFazAlgoTest {
         val SO_LEITURA = (1..7).map { "placar" to "$it. " } + listOf("planos" to "Leia com o celular",
             // Lista vazia: a única linha é o aviso "nenhum vídeo", que segura o foco para o VOLTAR.
             "RecadoVideoActivity" to "Nenhum vídeo ainda",
+            // Rádio sem favoritas/recentes: o cartão é só o aviso de lista vazia (segura o foco da prateleira). O OK não tem o
+            // que fazer; se a resposta da internet refazia a tela bem nessa hora, passava como "mudou" (main a partir do #814).
+            "radio" to "Rádio, Favoritas, Nenhuma favorita", "radio" to "Rádio, Recentes, Nada por aqui",
             // A linha MARCADA já está em uso: o OK refaz o teste e mostra "Testando…", que aqui já está na tela porque o teste
             // da abertura não termina sem rede. Na TV ele termina em ~1 s e o OK mostra "Testando…" de novo.
             "DnsActivity" to "●")
