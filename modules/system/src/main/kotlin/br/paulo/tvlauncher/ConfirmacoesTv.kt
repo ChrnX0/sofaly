@@ -1,11 +1,8 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.resources.R
-import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.os.Bundle
-import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import br.paulo.tvlauncher.panel.PainelArmazem
@@ -90,7 +87,8 @@ object ConfirmacoesTv {
             aberta = p
         }
         try {
-            app.startActivity(Intent(app, PerguntaTvActivity::class.java)
+            // Pelo nome da classe (a tela mora no :app; esta parte não depende dela e pode ir para o :system).
+            app.startActivity(Intent().setClassName(app, AppIdentity.className("PerguntaTvActivity"))
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
             p.pronto.await(ESPERA_MS + 2_000, TimeUnit.MILLISECONDS)
         } catch (e: Exception) {
@@ -107,10 +105,10 @@ object ConfirmacoesTv {
     }
 
     /** Para a PerguntaTvActivity. O título sai no idioma da TV (os textos de Confirmacoes.kt ficam para a IA). */
-    internal fun atual(): Triple<String, String, String>? = aberta?.let { Triple(it.titulo, it.oQue, it.quem) }
+    fun atual(): Triple<String, String, String>? = aberta?.let { Triple(it.titulo, it.oQue, it.quem) }
 
     /** O número da pergunta aberta: a tela responde só a ELA (uma tela velha não responde pela pergunta seguinte). */
-    internal fun atualId(): Long? = aberta?.id
+    fun atualId(): Long? = aberta?.id
 
     /** Nome, explicação e modo de cada linha das Confirmações, nos recursos de texto (inglês padrão, pt traduzido). */
     fun tituloRes(a: Confirmacoes.Acao): Int = when (a) {
@@ -140,51 +138,10 @@ object ConfirmacoesTv {
         Confirmacoes.Modo.PERMITIR -> R.string.cl_modo_permitir
         Confirmacoes.Modo.BLOQUEAR -> R.string.cl_modo_bloquear
     }
-    internal fun responder(id: Long, sim: Boolean) {
+    fun responder(id: Long, sim: Boolean) {
         val p = aberta ?: return
         if (p.id != id) return
         p.sim = sim
         p.pronto.countDown()
-    }
-}
-
-/**
- * A pergunta na TV (Confirmações). Mesmo jeito da ConfirmarIaActivity: foco começa em
- * "Negar", ◀ ▶ trocam, OK escolhe, VOLTAR nega, 60 s sem resposta nega.
- */
-class PerguntaTvActivity : Activity() {
-    private var respondido = false
-    private var pergunta = 0L
-    private val ui = Handler(Looper.getMainLooper())
-
-    override fun onCreate(estado: Bundle?) {
-        super.onCreate(estado)
-        if (VigiaAtualizacao.fechada(this)) return   // modo seguro: tela que derrubou esta versão (VigiaAtualizacao)
-        val (titulo, oQue, quem) = ConfirmacoesTv.atual() ?: run { respondido = true; finish(); return }
-        pergunta = ConfirmacoesTv.atualId() ?: 0L
-        fun botao(t: String, aoClicar: () -> Unit) = Estilo.botao(this, t).apply { setOnClickListener { aoClicar() } }
-        val negar = botao(getString(R.string.cf_negar)) { responder(false) }
-        val permitir = botao(getString(R.string.cf_permitir)) { responder(true) }
-        // Diálogo único do sistema de design (Estilo.dialogo).
-        setContentView(Estilo.dialogo(this, titulo, oQue,
-            getString(R.string.cf_pedido_por, quem), listOf(negar, permitir)))
-        negar.requestFocus()   // o padrão é o seguro
-        ui.postDelayed({ responder(false) }, ConfirmacoesTv.ESPERA_MS)
-    }
-
-    private fun responder(sim: Boolean) {
-        if (respondido) return
-        respondido = true
-        finish()   // fecha antes: o que a ação abrir fica por cima
-        ConfirmacoesTv.responder(pergunta, sim)
-    }
-
-    @Deprecated("API antiga, mas é a que existe em Activity (sem AndroidX)")
-    override fun onBackPressed() = responder(false)
-
-    override fun onDestroy() {
-        super.onDestroy()
-        ui.removeCallbacksAndMessages(null)
-        if (!respondido) { respondido = true; ConfirmacoesTv.responder(pergunta, false) }
     }
 }
