@@ -12,4 +12,6 @@
     <string name="browser_favs">المفضلة</string>
     <string name="browser_fav_save">حفظ هذه الصفحة</string>
     <string name="browser_fav_remove">إزالة</string>
+    <string name="browser_reader">وضع القراءة</string>
+    <string name="browser_reader_empty">لا يوجد نص قابل للقراءة في هذه الصفحة</string>
 </resources>

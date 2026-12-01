@@ -12,4 +12,6 @@
     <string name="browser_favs">Favorieten</string>
     <string name="browser_fav_save">Deze pagina opslaan</string>
     <string name="browser_fav_remove">Verwijderen</string>
+    <string name="browser_reader">Leesmodus</string>
+    <string name="browser_reader_empty">Deze pagina heeft geen leesbare tekst</string>
 </resources>

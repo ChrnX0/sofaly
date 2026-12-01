@@ -12,4 +12,6 @@
     <string name="browser_favs">Favorit</string>
     <string name="browser_fav_save">Simpan halaman ini</string>
     <string name="browser_fav_remove">Hapus</string>
+    <string name="browser_reader">Mode baca</string>
+    <string name="browser_reader_empty">Halaman ini tidak punya teks untuk dibaca</string>
 </resources>

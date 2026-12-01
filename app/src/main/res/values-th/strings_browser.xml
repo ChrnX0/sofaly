@@ -12,4 +12,6 @@
     <string name="browser_favs">รายการโปรด</string>
     <string name="browser_fav_save">บันทึกหน้านี้</string>
     <string name="browser_fav_remove">ลบ</string>
+    <string name="browser_reader">โหมดอ่าน</string>
+    <string name="browser_reader_empty">หน้านี้ไม่มีข้อความให้อ่าน</string>
 </resources>
