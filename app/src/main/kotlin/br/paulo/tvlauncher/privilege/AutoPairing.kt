@@ -21,7 +21,6 @@ import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.TvScreensaver
 import br.paulo.tvlauncher.input.TecladoCelular
 import br.paulo.tvlauncher.observer.ObserverStore
-import br.paulo.tvlauncher.observer.ObserverTv
 import br.paulo.tvlauncher.observer.SofyBus
 import br.paulo.tvlauncher.observer.SofyBusTv
 import java.net.NetworkInterface

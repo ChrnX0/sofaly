@@ -16,7 +16,7 @@ import kotlin.math.sin
 // Os desenhos da tela Previsão. Ficam no :app (são tela); os dados e os textos da previsão moram no módulo :weather.
 
 /** Escala de 0 a 300+ do índice de qualidade do ar (verde a vinho) com um marcador onde o valor está. */
-internal class BarraAqi(ctx: Context, val aqi: Int) : View(ctx) {
+class BarraAqi(ctx: Context, val aqi: Int) : View(ctx) {
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
     override fun onDraw(c: Canvas) = Rtl.espelhar(this, c) { desenhar(c) }   // 16.8: o tempo anda para a esquerda no árabe
     private fun desenhar(c: Canvas) {
@@ -30,7 +30,7 @@ internal class BarraAqi(ctx: Context, val aqi: Int) : View(ctx) {
 }
 
 /** O arco do sol: tracejado do nascer ao pôr, com o sol (bolinha amarela) na posição de agora ([fracao] 0 = nascer, 1 = pôr). */
-internal class ArcoSol(ctx: Context, val fracao: Float) : View(ctx) {
+class ArcoSol(ctx: Context, val fracao: Float) : View(ctx) {
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
     override fun onDraw(c: Canvas) = Rtl.espelhar(this, c) { desenhar(c) }   // 16.8: o tempo anda para a esquerda no árabe
     private fun desenhar(c: Canvas) {
