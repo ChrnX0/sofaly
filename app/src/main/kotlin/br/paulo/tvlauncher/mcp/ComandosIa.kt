@@ -1,6 +1,5 @@
 package br.paulo.tvlauncher.mcp
 
-import br.paulo.tvlauncher.AvisoTv
 import br.paulo.tvlauncher.Desligamento
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Timer
@@ -99,7 +98,7 @@ object ComandosIa {
         class Casa(val entidade: String, val acao: String) : Acao(tp(R.string.l72_casa, "%1${'$'}s %2${'$'}s (casa)", CASA.getValue(acao).toString(), entidade.substringAfter('.').replace('_', ' ')))
 
         // ---- ideia 2 (14/11/2026): o que já existia na TV por outro caminho (painel, voz), agora no catálogo.
-        /** Recado por cima de qualquer tela ([AvisoTv]), como o do painel. [texto] já passou pelo [Recado.limpar]. */
+        /** Recado por cima de qualquer tela (AvisoTv), como o do painel. [texto] já passou pelo [Recado.limpar]. */
         class Recado(val texto: String, val segundos: Int) : Acao(t(R.string.acao_recado, texto.replace('\n', ' ')))
         /** O timer da cozinha ([br.paulo.tvlauncher.Timer]): um só por vez, um novo substitui o anterior. */
         class Timer(val minutos: Int, val nome: String) :

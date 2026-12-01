@@ -8,7 +8,6 @@ import br.paulo.tvlauncher.backup.DriveRegras
 import br.paulo.tvlauncher.family.FotoPerfil
 import br.paulo.tvlauncher.family.Perfil
 import br.paulo.tvlauncher.mcp.McpAutorizacao
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
@@ -239,7 +238,7 @@ object LoginGoogle {
      *  shell próprio (cada perfil do Google TV é um usuário do Android; o shell enxerga todos). */
     fun contasDaTv(ctx: Context): Set<String> {
         val doApp = Perfil.contas(ctx).map { it.lowercase() }
-        val doShell = GuardiaoShizuku.comando(ctx, "dumpsys account")?.let { contasDoDumpsys(it) } ?: emptySet()
+        val doShell = TvShell.run(ctx, "dumpsys account")?.let { contasDoDumpsys(it) } ?: emptySet()
         return (doApp + doShell).toSet()
     }
 

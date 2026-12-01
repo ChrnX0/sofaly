@@ -43,7 +43,7 @@ object StartupApp {
     private const val KEY_LAST = "startup_last_app" // último app que estava na frente quando a tela apagou
 
     val DELAYS = listOf(0, 5, 15, 30)
-    private const val LAUNCHERX = "com.google.android.apps.tv.launcherx"
+    private const val LAUNCHERX = br.paulo.tvlauncher.observer.GoogleHomeTrim.PACKAGE
 
     // ------------------------------------------------------------------ escolha (por perfil, com herança da TV)
 

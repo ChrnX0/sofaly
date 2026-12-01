@@ -11,7 +11,6 @@ import android.os.PowerManager
 import android.os.SystemClock
 import android.util.Log
 import br.paulo.tvlauncher.alarm.Despertador
-import br.paulo.tvlauncher.home.Home
 import br.paulo.tvlauncher.network.Cenas
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
 import org.json.JSONArray
@@ -197,7 +196,7 @@ object Rotinas {
     fun deveAcordar(acao: Acao, telaAcesa: Boolean, protetorNaTela: Boolean, appNaFrente: String? = null,
                     nossoPacote: String = AppIdentity.NEW_PACKAGE): Boolean {
         if (acao != Acao.LIGAR || !telaAcesa || protetorNaTela) return true
-        val alguemVendo = appNaFrente != null && appNaFrente != nossoPacote && !AppIdentity.ours(appNaFrente) && appNaFrente != Home.LAUNCHERX
+        val alguemVendo = appNaFrente != null && appNaFrente != nossoPacote && !AppIdentity.ours(appNaFrente) && appNaFrente != br.paulo.tvlauncher.observer.GoogleHomeTrim.PACKAGE
         return !alguemVendo
     }
 
@@ -218,7 +217,7 @@ object Rotinas {
         // A tela própria acende a tela (setTurnScreenOn) e então abre o app. Vinda de segundo plano: liberado porque o
         // launcher tem a permissão de sobreposição (como o BootReceiver).
         try {
-            ctx.startActivity(Intent(ctx, RotinaAcordarActivity::class.java)
+            ctx.startActivity(Intent().setClassName(ctx, AppIdentity.className("RotinaAcordarActivity"))
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
                 .putExtra("pacote", pacote))
         } catch (e: Exception) { Log.w(TAG, "não consegui acordar a TV: $e") }
