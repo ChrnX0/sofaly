@@ -8,6 +8,7 @@
     <item name="tag_manter_cor" type="id" />
     <item name="tag_asa_data" type="id" />
     <item name="tingir_no_foco" type="id" />
+    <item name="tingido_no_foco" type="id" />
     <item name="tag_banner_cobre" type="id" />
     <!-- Abertura com a logo (SplashOverlay): marca a camada que já está saindo. -->
     <item name="brand_splash_leaving" type="id" />

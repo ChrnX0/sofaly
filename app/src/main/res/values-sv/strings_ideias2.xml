@@ -62,4 +62,5 @@
     <string name="cr_servico">Android-systemet (tjänst %1$d)</string>
     <string name="cr_nada">Inget mätt än.</string>
     <string name="cr_sem_acesso">Ingen åtkomst till appanvändning. Skalets självreparation beviljar den.</string>
+    <string name="noite_teto_casa">Volymgräns på natten för alla (23–6)</string>
 </resources>

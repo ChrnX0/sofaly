@@ -224,11 +224,11 @@ private fun MainActivity.montarAsas(topo: ViewGroup, pilula: View) {
             android.transition.TransitionManager.beginDelayedTransition(it, android.transition.ChangeBounds()
                 .setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).setInterpolator(Estilo.curva()))
         }
-        // A ilha não pode passar por cima das asas (Sala v480203: "Chuva 53% em 7 h" cobria o "53%" da asa do clima) e
-        // centrada na tela sobravam só ~9 letras (v480256), com ~250 px livres à direita. Com texto, ela vai para o
-        // centro do VÃO entre as asas e usa o vão inteiro; o que nem assim couber rola (marquee). Sem texto, volta ao centro.
-        val desvio = if (mostrar) vaoDoFoco(pilula, esquerda, direita, txt).let { (largura, centro) ->
-            txt.maxWidth = largura; centro } else 0f
+        // A ilha não pode passar por cima das asas (Sala v480203: "Chuva 53% em 7 h" cobria o "53%" da asa do clima).
+        // Ela fica SEMPRE no centro da tela (Paulo, 01/12/2026; antes ia para o centro do vão e andava ~150 px para a
+        // direita): o texto usa o espaço simétrico até a asa mais perto e o que não couber rola (marquee).
+        if (mostrar) txt.maxWidth = larguraDoFoco(pilula, esquerda, direita, txt)
+        val desvio = 0f
         if (mostrar) { txt.ellipsize = TextUtils.TruncateAt.MARQUEE; txt.marqueeRepeatLimit = -1 }
         if (pilula.translationX != desvio) {
             if (capaPronta && !semAnimacoes()) pilula.animate().translationX(desvio)
@@ -350,22 +350,21 @@ internal class CambioGlyph(private val cor: Int) : Drawable() {
 private const val ILHA_FOCO_MAX = 300
 
 /**
- * O vão livre entre as asas para a ilha com o texto do foco: a largura máxima do texto (o vão menos hora, fio e folgas)
- * e quanto a ilha anda do centro da tela até o centro do vão. Posições sem translação (deslize das asas, desvio da ilha).
+ * O espaço para o texto do foco com a ilha parada no centro da tela ([BarraIlha.larguraFocoCentrada]): a largura máxima
+ * do texto, sem passar por cima de nenhuma asa. Posições sem translação (deslize das asas).
  */
-private fun MainActivity.vaoDoFoco(pilula: View, esquerda: View, direita: View, txt: View): Pair<Int, Float> {
+private fun MainActivity.larguraDoFoco(pilula: View, esquerda: View, direita: View, txt: View): Int {
     val maximo = dp(ILHA_FOCO_MAX + 160)
     val palco = pilula.parent as? View
-    if (palco == null || pilula.width == 0 || esquerda.width == 0 || direita.width == 0) return dp(ILHA_FOCO_MAX) to 0f
+    if (palco == null || pilula.width == 0 || esquerda.width == 0 || direita.width == 0) return dp(ILHA_FOCO_MAX)
     fun x(v: View) = IntArray(2).also { v.getLocationOnScreen(it) }[0] - v.translationX.toInt()
     val inicio = x(esquerda) + esquerda.width + dp(12)
     val fim = x(direita) - dp(12)
     val grupo = ilhaEventoGrupo?.takeIf { it.visibility == View.VISIBLE }?.width ?: 0
     val foco = if (txt.visibility == View.VISIBLE) txt.width + dp(29) else 0
     val resto = pilula.width - grupo - foco + dp(29)   // hora + folgas da ilha + o fio que entra
-    val largura = (fim - inicio - resto).coerceIn(dp(80), maximo)
     val centroTela = x(palco) + palco.width / 2
-    return largura to ((inicio + fim) / 2 - centroTela).toFloat()
+    return BarraIlha.larguraFocoCentrada(inicio, fim, centroTela, resto, dp(80), maximo)
 }
 
 /** Quanto [v] (uma peça da faixa de cima) desliza para o centro quando a faixa recolhe: as asas somem atrás da ilha. */

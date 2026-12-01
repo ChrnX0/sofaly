@@ -687,6 +687,24 @@ object Estilo {
         }
     }
 
+    /**
+     * Só a parte do texto de [focarLinha], para telas que trocam o fundo do foco do seu jeito: no foco Quadro (placa
+     * clara) os textos e ícones de linha de dentro de [v] viram a cor escura do foco; nos outros focos ficam como estão
+     * (o azul da chuva, o creme suave). Sem isto o cartão "Agora" da Previsão ficava branco sobre branco no tema
+     * Azulejos (Sala, 30/11/2026). Fora do foco, cada um volta à cor que tinha.
+     */
+    fun tingirNoFoco(v: View, foco: Boolean) {
+        val escurece = foco && focoEscurece(v.context)
+        if (v is ViewGroup) {
+            // Só devolve as cores de quem foi tingido (marca no próprio contêiner): nos outros focos nada é tocado.
+            if (escurece) { v.setTag(R.id.tingido_no_foco, true); tingir(v, TEXTO_NO_FOCO, corIconeNoFoco(v.context)) }
+            else if (v.getTag(R.id.tingido_no_foco) == true) { v.setTag(R.id.tingido_no_foco, null); tingir(v, null) }
+        } else if (v is TextView) {
+            if (escurece) { if (v.getTag(R.id.estilo_cor_normal) == null) v.setTag(R.id.estilo_cor_normal, v.currentTextColor); v.setTextColor(TEXTO_NO_FOCO) }
+            else (v.getTag(R.id.estilo_cor_normal) as? Int)?.let { v.setTextColor(it); v.setTag(R.id.estilo_cor_normal, null) }
+        }
+    }
+
     /** Pinta textos e ícones de dentro de [g] com [cor]; null = volta cada um à cor que tinha. */
     private fun tingir(g: ViewGroup, cor: Int?, icone: Int? = cor) {
         for (i in 0 until g.childCount) when (val f = g.getChildAt(i)) {

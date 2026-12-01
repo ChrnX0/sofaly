@@ -41,3 +41,11 @@ class HomeCruzModoTest {
         org.junit.Assert.assertFalse(l[j + 1], l[j + 1].trim().startsWith("set("))
     }
 }
+
+class TiqueDoMinutoTest {
+    @Test fun tiqueCaiLogoDepoisDaViradaDoMinuto() {
+        assertEquals(60_200L, MainActivity.ateAViradaDoMinuto(120_000L))
+        assertEquals(200L + 1L, MainActivity.ateAViradaDoMinuto(179_999L))
+        assertEquals(46_200L, MainActivity.ateAViradaDoMinuto(14_000L))
+    }
+}

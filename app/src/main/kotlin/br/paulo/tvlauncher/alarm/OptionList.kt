@@ -80,6 +80,7 @@ class OptionList(ctx: Context) : LinearLayout(ctx) {
         for ((i, l) in linhas.withIndex()) {
             val foco = i == escolhido && ativa
             l.raiz.background = if (foco) fundoFoco() else null
+            Estilo.tingirNoFoco(l.raiz, foco)   // foco Quadro: placa clara, letra escura (senão branco sobre branco)
             l.barra.visibility = INVISIBLE   // padrão único (26/11/2026): o foco é a caixa com borda creme, sem a barrinha
             l.valor.typeface = Fontes.nunito(if (foco) 800 else 700)
             l.valor.alpha = if (i == escolhido || ativa) 1f else 0.85f

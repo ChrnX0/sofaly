@@ -62,4 +62,5 @@
     <string name="cr_servico">Android सिस्टम (सेवा %1$d)</string>
     <string name="cr_nada">अभी कुछ नहीं मापा गया।</string>
     <string name="cr_sem_acesso">ऐप उपयोग की पहुँच नहीं। शेल की स्व-मरम्मत इसे देती है।</string>
+    <string name="noite_teto_casa">रात में सबके लिए आवाज़ की सीमा (23 से 6 बजे)</string>
 </resources>

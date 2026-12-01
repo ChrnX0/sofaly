@@ -62,4 +62,5 @@
     <string name="cr_servico">ระบบ Android (บริการ %1$d)</string>
     <string name="cr_nada">ยังไม่ได้วัดอะไร</string>
     <string name="cr_sem_acesso">ไม่มีสิทธิ์เข้าถึงการใช้งานแอป การซ่อมแซมตัวเองของเชลล์จะให้สิทธิ์นี้</string>
+    <string name="noite_teto_casa">จำกัดเสียงตอนกลางคืนสำหรับทุกคน (23–6 น.)</string>
 </resources>
