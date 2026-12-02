@@ -157,6 +157,8 @@ object SofyLessonsTv {
     fun scanStores(ctx: Context) {
         val d = SofyLessons.skipsDetail(StoreSkips.drain())
         if (d.isNotEmpty()) note(ctx, SofyLessons.Lesson.STORE_ITEM_SKIPPED, d)
+        val f = SofyLessons.skipsDetail(HttpFailures.drain())
+        if (f.isNotEmpty()) note(ctx, SofyLessons.Lesson.NETWORK_HOST_FAILING, f)
     }
 
     fun json(ctx: Context): JSONObject = SofyLessons.toJson(read(ctx))

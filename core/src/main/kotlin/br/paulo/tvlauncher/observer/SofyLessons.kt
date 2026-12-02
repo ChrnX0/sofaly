@@ -103,7 +103,18 @@ object SofyLessons {
          * de aba). O detalhe são os números da janela medida. Em sombra.
          */
         FRAMES_WITHOUT_DRAWING(null),
+        /** Um site falhou 5 vezes seguidas com a internet viva (#1003). Detalhe: domínio curto ou "lan". Em sombra. */
+        NETWORK_HOST_FAILING(null),
+        /** O navegador passou de [BROWSER_PSS_MB] MB (#993: só a aba ativa deveria estar viva). Em sombra. */
+        BROWSER_MEMORY_HIGH(null),
+        /** Abriu uma segunda tela do navegador por cima da primeira, e as abas pareceram sumir (#1005). Em sombra. */
+        BROWSER_SECOND_SCREEN(null),
+        /** Uma tela foi recriada por mudança de configuração (#992: o controle desconectou). Detalhe: a tela. Em sombra. */
+        SCREEN_RECREATED(null),
     }
+
+    /** Teto da memória do processo do navegador: uma página viva custa 170 a 290 MB na TV de 32 bits (#993). */
+    const val BROWSER_PSS_MB = 450
 
     /** Códigos do PackageInstaller (copiados para esta parte ser pura; os valores são da API pública e não mudam). */
     const val STATUS_SUCCESS = 0
@@ -195,7 +206,8 @@ object SofyLessons {
     // ---------------------------------------------------------------- avisos simples do barramento
 
     /** Eventos do barramento que já são a lição (vêm de outro processo, que não pode gravar o livro). */
-    val BUS_LESSONS = mapOf("kids_site_loaded" to Lesson.KIDS_SITE_LOADED)
+    val BUS_LESSONS = mapOf("kids_site_loaded" to Lesson.KIDS_SITE_LOADED, "browser_memory_high" to Lesson.BROWSER_MEMORY_HIGH,
+        "browser_second_screen" to Lesson.BROWSER_SECOND_SCREEN)
 
     fun busLessons(events: List<SofyBus.Event>): List<Pair<Long, Lesson>> =
         events.filter { it.source == SofyBus.Source.SOFY }.mapNotNull { e -> BUS_LESSONS[e.kind]?.let { e.at to it } }

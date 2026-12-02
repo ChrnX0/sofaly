@@ -203,4 +203,29 @@ class SofyLessonsTest {
         assertNull("um foco que anda", SofyLessons.frameSpin(20, 15, 3_000))
         assertNull(SofyLessons.frameSpin(180, 0, 0))
     }
+
+    @Test fun siteFalhandoComInternetViva() {
+        // #1003: um serviço que falha sempre, enquanto os outros respondem. Só o domínio curto; a casa vira "lan".
+        val f = br.paulo.tvlauncher.observer.HttpFailures
+        f.drain()
+        assertEquals("met.no", f.key("api.met.no"))
+        assertEquals("lan", f.key("192.168.0.5"))
+        assertEquals("lan", f.key("nas.local"))
+        assertEquals("lan", f.key("plex"))
+        repeat(4) { f.failed("api.met.no", 1_000L + it) }
+        f.ok("api.themoviedb.org", 2_000L)
+        f.failed("api.met.no", 3_000L)
+        assertEquals(mapOf("met.no" to 5), f.drain())
+        f.failed("api.met.no", 4_000L)
+        assertTrue("avisa uma vez por sequência", f.drain().isEmpty())
+        // Internet caída: todos falham, ninguém responde, nada é anotado.
+        repeat(6) { f.failed("a.example.com", 10_000L + it); f.failed("b.example.org", 10_000L + it) }
+        assertTrue(f.drain().isEmpty())
+    }
+
+    @Test fun navegadorAvisaPeloBarramento() {
+        val e = listOf(SofyBus.Event(5L, SofyBus.Source.SOFY, "browser_memory_high", false),
+            SofyBus.Event(6L, SofyBus.Source.SOFY, "browser_second_screen", false))
+        assertEquals(listOf(5L to Lesson.BROWSER_MEMORY_HIGH, 6L to Lesson.BROWSER_SECOND_SCREEN), SofyLessons.busLessons(e))
+    }
 }

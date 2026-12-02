@@ -134,6 +134,15 @@ object Http {
      */
     @Throws(IOException::class)
     fun <T> call(req: Request, use: (Response) -> T): T {
+        val host = runCatching { URL(req.url).host }.getOrNull()
+        val r = try { callOnce(req, use) } catch (e: RedirectRefused) { throw e } catch (e: IOException) {
+            br.paulo.tvlauncher.observer.HttpFailures.failed(host); throw e   // lição da Sofy: falha repetida (#1003)
+        }
+        br.paulo.tvlauncher.observer.HttpFailures.ok(host)
+        return r
+    }
+
+    private fun <T> callOnce(req: Request, use: (Response) -> T): T {
         var url = req.url
         var saltos = 0
         while (true) {
