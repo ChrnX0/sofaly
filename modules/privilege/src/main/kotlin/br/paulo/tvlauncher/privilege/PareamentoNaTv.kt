@@ -261,7 +261,6 @@ object PareamentoNaTv {
     /** Os textos das janelas que NÃO são do launcher (a tela de pareamento das Configurações). */
     private fun textosDaTela(): List<String> {
         val svc = TvAccessibility.service ?: return emptyList()
-        TvAccessibility.forgetCache(svc)   // a tela como está agora, não a do cache (API 33+; ver TvAccessibility.freshRoot)
         val saida = ArrayList<String>()
         fun andar(n: android.view.accessibility.AccessibilityNodeInfo?, prof: Int) {
             if (n == null || prof > 30 || saida.size > 400) return

@@ -94,9 +94,11 @@ class AccessibilityFreshTreeTest {
         val conferencia = CodeSource.file("SofyScreenCheckTv.kt").readText()
         assertTrue(conferencia.contains("TvAccessibility.forgetCache(s)"))
         assertTrue("a conferência das telas relê cada nó abaixo da API 33", conferencia.contains("TvAccessibility.fresh(it, walk)"))
-        // O pareamento lê a tela das Configurações: esquece o cache antes (API 33+).
+        // O pareamento NÃO esquece o cache: ele lê a tela das Configurações a cada 0,5-1,5 s na thread principal, e sem o
+        // cache cada nó viraria uma chamada síncrona ao outro app (revisão 02/12/2026). Ele já assina os eventos de
+        // conteúdo enquanto roda, então o cache dele se atualiza sozinho.
         for (nome in listOf("AutoPairing.kt", "PareamentoNaTv.kt"))
-            assertTrue("$nome deve esquecer o cache antes de ler", CodeSource.file(nome).readText().contains("TvAccessibility.forgetCache(svc)"))
+            assertFalse("$nome não deve limpar o cache a cada leitura", CodeSource.file(nome).readText().contains("TvAccessibility.forgetCache("))
     }
 
     /** Nó de mentira com filhos, texto e um refresh que diz se ele ainda existe no app. */

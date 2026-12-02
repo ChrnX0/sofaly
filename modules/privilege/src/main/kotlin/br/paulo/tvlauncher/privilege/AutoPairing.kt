@@ -245,12 +245,10 @@ object AutoPairing {
         }.onFailure { Log.w(TAG, "eventos da tela: ${it.javaClass.simpleName}") }
     }
 
-    private fun roots(svc: AccessibilityService): List<AccessibilityNodeInfo> {
-        TvAccessibility.forgetCache(svc)   // a tela como está agora, não a do cache (API 33+; ver TvAccessibility.freshRoot)
-        return (runCatching { svc.windows.mapNotNull { it.root } }.getOrNull() ?: emptyList())
+    private fun roots(svc: AccessibilityService): List<AccessibilityNodeInfo> =
+        (runCatching { svc.windows.mapNotNull { it.root } }.getOrNull() ?: emptyList())
             .ifEmpty { listOfNotNull(runCatching { svc.rootInActiveWindow }.getOrNull()) }
             .filter { it.packageName?.toString() != svc.packageName }
-    }
 
     private fun texts(root: AccessibilityNodeInfo): List<String> {
         val out = ArrayList<String>()
