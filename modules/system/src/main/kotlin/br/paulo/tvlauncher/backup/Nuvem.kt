@@ -55,14 +55,20 @@ object Nuvem {
 
     /** Uma página da lista: os itens e o endereço da próxima (null = acabou). */
     fun lerFilhosGraph(json: String): Pair<List<PastaArquivos.Item>, String?> {
-        val o = JSONObject(json)
-        val a = o.optJSONArray("value")
-        val itens = (0 until (a?.length() ?: 0)).mapNotNull { i ->
-            val e = a!!.optJSONObject(i) ?: return@mapNotNull null
-            PastaArquivos.Item(e.optString("name"), e.has("folder"), e.optLong("size"))
+        val o = NuvemJson.raiz(json)
+        val itens = NuvemJson.itens(o, "value", NuvemItem.serializer()).map { (cru, e) ->
+            PastaArquivos.Item(e.name.orEmpty(), "folder" in cru, e.size ?: 0)
         }
-        val prox = o.optString("@odata.nextLink").takeIf { it.startsWith("$GRAPH/") }
+        val prox = NuvemJson.ler(o, NuvemLista.serializer()).nextLink?.takeIf { it.startsWith("$GRAPH/") }
         return itens to prox
+    }
+
+    /** O item pedido para tocar: tamanho e link de download (sem link = BAD_NETWORK_NAME, a pasta mostra "não achei"). */
+    fun lerArquivoGraph(json: String): Pair<Long, String> {
+        val o = NuvemJson.ler(NuvemJson.raiz(json), NuvemArquivo.serializer())
+        val link = o.downloadUrl.orEmpty()
+        if (link.isEmpty()) throw IOException("BAD_NETWORK_NAME")
+        return (o.size ?: 0) to link
     }
 
     // ---------------------------------------------------------------- Dropbox
@@ -82,17 +88,24 @@ object Nuvem {
             "&token_access_type=offline&code_challenge=$desafio&code_challenge_method=S256"
 
     fun lerListaDropbox(json: String): Triple<List<PastaArquivos.Item>, String?, Boolean> {
-        val o = JSONObject(json)
-        val a = o.optJSONArray("entries")
-        val itens = (0 until (a?.length() ?: 0)).mapNotNull { i ->
-            val e = a!!.optJSONObject(i) ?: return@mapNotNull null
-            when (e.optString(".tag")) {
-                "folder" -> PastaArquivos.Item(e.optString("name"), true, 0)
-                "file" -> PastaArquivos.Item(e.optString("name"), false, e.optLong("size"))
+        val o = NuvemJson.raiz(json)
+        val itens = NuvemJson.itens(o, "entries", NuvemItem.serializer()).mapNotNull { (_, e) ->
+            when (e.tag) {
+                "folder" -> PastaArquivos.Item(e.name.orEmpty(), true, 0)
+                "file" -> PastaArquivos.Item(e.name.orEmpty(), false, e.size ?: 0)
                 else -> null   // "deleted"
             }
         }
-        return Triple(itens, o.optString("cursor").ifEmpty { null }, o.optBoolean("has_more"))
+        val l = NuvemJson.ler(o, NuvemLista.serializer())
+        return Triple(itens, l.cursor?.ifEmpty { null }, l.hasMore == true)
+    }
+
+    /** get_temporary_link: o link de 4 h e o tamanho em metadata (sem link = BAD_NETWORK_NAME). */
+    fun lerArquivoDropbox(json: String): Pair<Long, String> {
+        val o = NuvemJson.ler(NuvemJson.raiz(json), NuvemArquivo.serializer())
+        val link = o.link.orEmpty()
+        if (link.isEmpty()) throw IOException("BAD_NETWORK_NAME")
+        return (o.metadata?.size ?: 0L) to link
     }
 
     // ---------------------------------------------------------------- volta do login pelo celular (Box e Drive)
@@ -124,18 +137,16 @@ object Nuvem {
 
     /** Lista de /folders/{id}/items: os itens e o total (para pedir a página seguinte). Links ("web_link") ficam de fora. */
     fun lerListaBox(json: String): Pair<List<ItemComId>, Int> {
-        val o = JSONObject(json)
-        val a = o.optJSONArray("entries")
-        val itens = (0 until (a?.length() ?: 0)).mapNotNull { i ->
-            val e = a!!.optJSONObject(i) ?: return@mapNotNull null
-            val id = e.optString("id").takeIf { it.isNotEmpty() } ?: return@mapNotNull null
-            when (e.optString("type")) {
-                "folder" -> ItemComId(PastaArquivos.Item(e.optString("name"), true, 0), id)
-                "file" -> ItemComId(PastaArquivos.Item(e.optString("name"), false, e.optLong("size")), id)
+        val o = NuvemJson.raiz(json)
+        val itens = NuvemJson.itens(o, "entries", NuvemItem.serializer()).mapNotNull { (_, e) ->
+            val id = e.id?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
+            when (e.type) {
+                "folder" -> ItemComId(PastaArquivos.Item(e.name.orEmpty(), true, 0), id)
+                "file" -> ItemComId(PastaArquivos.Item(e.name.orEmpty(), false, e.size ?: 0), id)
                 else -> null
             }
         }
-        return itens to o.optInt("total_count", itens.size)
+        return itens to (NuvemJson.ler(o, NuvemLista.serializer()).totalCount ?: itens.size)
     }
 
     fun boxItens(idPasta: String, offset: Int) = "$BOX_API/folders/${URLEncoder.encode(idPasta, "UTF-8")}/items?fields=name,size,type&limit=1000&offset=$offset"
@@ -170,19 +181,17 @@ object Nuvem {
 
     /** Lista do Drive. Documentos, planilhas e atalhos do Google (não são arquivos de verdade) ficam de fora. */
     fun lerListaDrive(json: String): Pair<List<ItemComId>, String?> {
-        val o = JSONObject(json)
-        val a = o.optJSONArray("files")
-        val itens = (0 until (a?.length() ?: 0)).mapNotNull { i ->
-            val e = a!!.optJSONObject(i) ?: return@mapNotNull null
-            val id = e.optString("id").takeIf { it.isNotEmpty() } ?: return@mapNotNull null
-            val tipo = e.optString("mimeType")
+        val o = NuvemJson.raiz(json)
+        val itens = NuvemJson.itens(o, "files", DriveItem.serializer()).mapNotNull { (_, e) ->
+            val id = e.id?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
+            val tipo = e.mimeType.orEmpty()
             when {
-                tipo == PASTA_GOOGLE -> ItemComId(PastaArquivos.Item(e.optString("name"), true, 0), id)
+                tipo == PASTA_GOOGLE -> ItemComId(PastaArquivos.Item(e.name.orEmpty(), true, 0), id)
                 tipo.startsWith("application/vnd.google-apps.") -> null
-                else -> ItemComId(PastaArquivos.Item(e.optString("name"), false, e.optString("size").toLongOrNull() ?: 0L), id)
+                else -> ItemComId(PastaArquivos.Item(e.name.orEmpty(), false, e.size?.toLongOrNull() ?: 0L), id)
             }
         }
-        return itens to o.optString("nextPageToken").ifEmpty { null }
+        return itens to NuvemJson.ler(o, NuvemLista.serializer()).nextPageToken?.ifEmpty { null }
     }
 
     fun driveConteudo(idArquivo: String) = "$DRIVE_API/files/${idArquivo.filter { it.isLetterOrDigit() || it == '-' || it == '_' }}?alt=media"
@@ -198,19 +207,19 @@ object Nuvem {
     class Tokens(val acesso: String, val renovacao: String?, val expiraEmS: Long)
 
     fun lerTokens(json: String): Tokens {
-        val o = JSONObject(json)
-        val acesso = o.optString("access_token")
-        if (acesso.isEmpty()) throw IOException("NUVEM_" + o.optString("error", "sem_token"))
-        return Tokens(acesso, o.optString("refresh_token").ifEmpty { null }, o.optLong("expires_in", 3600))
+        val o = NuvemJson.ler(NuvemJson.raiz(json), NuvemToken.serializer())
+        val acesso = o.accessToken.orEmpty()
+        if (acesso.isEmpty()) throw IOException("NUVEM_" + (o.error ?: "sem_token"))
+        return Tokens(acesso, o.refreshToken?.ifEmpty { null }, o.expiresIn ?: 3600)
     }
 
     class CodigoTv(val dispositivo: String, val usuario: String, val pagina: String, val expiraEmS: Int, val intervaloS: Int)
 
     fun lerCodigoTv(json: String): CodigoTv {
-        val o = JSONObject(json)
-        val d = o.optString("device_code"); val u = o.optString("user_code")
-        if (d.isEmpty() || u.isEmpty()) throw IOException("NUVEM_" + o.optString("error", "sem_codigo"))
-        return CodigoTv(d, u, o.optString("verification_uri", MS_PAGINA), o.optInt("expires_in", 900), maxOf(2, o.optInt("interval", 5)))
+        val o = NuvemJson.ler(NuvemJson.raiz(json), NuvemCodigo.serializer())
+        val d = o.deviceCode.orEmpty(); val u = o.userCode.orEmpty()
+        if (d.isEmpty() || u.isEmpty()) throw IOException("NUVEM_" + (o.error ?: "sem_codigo"))
+        return CodigoTv(d, u, o.verificationUri ?: MS_PAGINA, o.expiresIn ?: 900, maxOf(2, o.interval ?: 5))
     }
 
     // ---------------------------------------------------------------- rede
@@ -363,11 +372,9 @@ class PastaOneDrive(private val c: ContaMidia) : PastaArquivos {
 
     private fun item(caminho: String, novo: Boolean = false): Triple<String, Long, String> {
         if (!novo) ultimo?.let { if (it.first == caminho && Nuvem.linkVale(quando, Nuvem.LINK_GRAPH_MS)) return it }
-        val o = JSONObject(Nuvem.conferir(Nuvem.get(Nuvem.graphItem(caminho), Nuvem.acesso(c))))
-        val link = o.optString("@microsoft.graph.downloadUrl")
-        if (link.isEmpty()) throw IOException("BAD_NETWORK_NAME")
+        val (tamanho, link) = Nuvem.lerArquivoGraph(Nuvem.conferir(Nuvem.get(Nuvem.graphItem(caminho), Nuvem.acesso(c))))
         quando = System.currentTimeMillis()
-        return Triple(caminho, o.optLong("size"), link).also { ultimo = it }
+        return Triple(caminho, tamanho, link).also { ultimo = it }
     }
 
     override fun tamanho(caminho: String) = item(caminho).second
@@ -398,12 +405,10 @@ class PastaDropbox(private val c: ContaMidia) : PastaArquivos {
     /** Um pedido só dá o tamanho e um link de 4 horas que aceita Range (o player pula no vídeo sem baixar tudo). */
     private fun item(caminho: String, novo: Boolean = false): Triple<String, Long, String> {
         if (!novo) ultimo?.let { if (it.first == caminho && Nuvem.linkVale(quando, Nuvem.LINK_DROPBOX_MS)) return it }
-        val o = JSONObject(Nuvem.conferir(Nuvem.postarJson("${Nuvem.DBX_API}/2/files/get_temporary_link", Nuvem.acesso(c),
+        val (tamanho, link) = Nuvem.lerArquivoDropbox(Nuvem.conferir(Nuvem.postarJson("${Nuvem.DBX_API}/2/files/get_temporary_link", Nuvem.acesso(c),
             JSONObject().put("path", Nuvem.caminhoDropbox(caminho)).toString())))
-        val link = o.optString("link")
-        if (link.isEmpty()) throw IOException("BAD_NETWORK_NAME")
         quando = System.currentTimeMillis()
-        return Triple(caminho, o.optJSONObject("metadata")?.optLong("size") ?: 0L, link).also { ultimo = it }
+        return Triple(caminho, tamanho, link).also { ultimo = it }
     }
 
     override fun tamanho(caminho: String) = item(caminho).second

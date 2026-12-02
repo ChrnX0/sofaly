@@ -2,6 +2,8 @@ package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.JsonEmFluxo
 import java.net.URLEncoder
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -143,39 +145,43 @@ object Series {
      * lista de listas); os dois formatos são aceitos. Episódio sem id é descartado (não teria como tocar).
      */
     fun lerFicha(json: String): FichaSerie? {
-        val raiz = runCatching { JSONObject(json) }.getOrNull() ?: return null
-        val info = raiz.optJSONObject("info") ?: JSONObject()
-        val listas = ArrayList<Pair<Int?, JSONArray>>()
-        when (val e = raiz.opt("episodes")) {
-            is JSONObject -> e.keys().forEach { k -> e.optJSONArray(k)?.let { listas += k.toIntOrNull() to it } }
-            is JSONArray -> for (i in 0 until e.length()) e.optJSONArray(i)?.let { listas += null to it }
+        val raiz = XtreamJson.raiz(json) ?: return null
+        val info = XtreamJson.info(raiz["info"])
+        val listas = ArrayList<Pair<Int?, JsonArray>>()
+        when (val e = raiz["episodes"]) {
+            is JsonObject -> e.forEach { (k, v) -> (v as? JsonArray)?.let { listas += k.toIntOrNull() to it } }
+            is JsonArray -> e.forEach { v -> (v as? JsonArray)?.let { listas += null to it } }
+            else -> {}
         }
-        if (listas.isEmpty() && !raiz.has("info")) return null
+        if (listas.isEmpty() && "info" !in raiz) return null
         val porTemporada = HashMap<Int, MutableList<Episodio>>()
         var lidos = 0
         for ((tempChave, arr) in listas) {
-            for (i in 0 until arr.length()) {
+            for ((i, item) in arr.withIndex()) {
                 if (lidos >= MAX_EPISODIOS) break
-                val o = arr.optJSONObject(i) ?: continue
-                val id = o.opt("id")?.toString()?.takeIf { it.isNotEmpty() && it != "null" } ?: continue
-                val inf = o.optJSONObject("info") ?: JSONObject()
-                val temporada = numero(o, "season")?.toInt() ?: tempChave ?: 1
-                val num = numero(o, "episode_num")?.toInt() ?: (i + 1)
-                val seg = numero(inf, "duration_secs")
+                val o = item as? JsonObject ?: continue
+                val ep = XtreamJson.episodio(o) ?: continue
+                val id = XtreamJson.id(o["id"])?.takeIf { it.isNotEmpty() && it != "null" } ?: continue
+                val inf = XtreamJson.info(o["info"])
+                val temporada = ep.season?.toInt() ?: tempChave ?: 1
+                val num = ep.episodeNum?.toInt() ?: (i + 1)
+                val seg = inf?.durationSecs
                 lidos++
                 porTemporada.getOrPut(temporada) { ArrayList() } += Episodio(
-                    id, temporada, num, texto(o, "title").take(300).ifEmpty { episodioSemNome(num) }, Vod.extensaoSegura(texto(o, "container_extension")),
-                    texto(inf, "plot").take(800),
-                    (seg?.let { (it / 60).toInt() } ?: Vod.duracaoTexto(texto(inf, "duration")))?.takeIf { it in 1..600 },
+                    id, temporada, num, XtreamJson.txt(ep.title).take(300).ifEmpty { episodioSemNome(num) },
+                    Vod.extensaoSegura(XtreamJson.txt(ep.containerExtension)),
+                    XtreamJson.txt(inf?.plot).take(800),
+                    (seg?.let { (it / 60).toInt() } ?: Vod.duracaoTexto(XtreamJson.txt(inf?.duration)))?.takeIf { it in 1..600 },
                 )
             }
         }
+        fun txt(v: String?) = XtreamJson.txt(v)
         return FichaSerie(
-            trailer = Vod.linkTrailer(texto(info, "youtube_trailer")),
-            sinopse = texto(info, "plot").take(1500), elenco = texto(info, "cast").take(300), genero = texto(info, "genre").take(120),
+            trailer = Vod.linkTrailer(txt(info?.youtubeTrailer)),
+            sinopse = txt(info?.plot).take(1500), elenco = txt(info?.cast).take(300), genero = txt(info?.genre).take(120),
             temporadas = porTemporada.toSortedMap().mapValues { (_, l) -> l.sortedBy { it.numero } },
-            cenas = Vod.cenas(info),
-            tmdb = InfoExterna.tmdbDoXtream(info),
+            cenas = XtreamJson.cenas(info?.backdropPath),
+            tmdb = XtreamJson.tmdb(info),
         )
     }
 

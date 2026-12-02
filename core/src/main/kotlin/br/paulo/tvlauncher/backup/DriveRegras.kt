@@ -82,9 +82,12 @@ object DriveRegras {
      * mudou ou (cliente em modo teste) passaram os 7 dias: só entrando de novo pelo celular.
      */
     enum class Renovacao { OK, ENTRAR_DE_NOVO, TENTAR_DEPOIS }
-    fun renovacao(resposta: JSONObject): Renovacao = when {
-        resposta.optString("access_token").isNotEmpty() -> Renovacao.OK
-        resposta.optString("error") == "invalid_grant" -> Renovacao.ENTRAR_DE_NOVO
+    fun renovacao(resposta: JSONObject): Renovacao = renovacao(resposta.optString("access_token"), resposta.optString("error"))
+
+    /** O mesmo com os campos já lidos (GoogleToken; null = ausente). */
+    fun renovacao(acesso: String?, erro: String?): Renovacao = when {
+        !acesso.isNullOrEmpty() -> Renovacao.OK
+        erro == "invalid_grant" -> Renovacao.ENTRAR_DE_NOVO
         else -> Renovacao.TENTAR_DEPOIS
     }
 }

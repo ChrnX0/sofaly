@@ -1,0 +1,4 @@
+{"movies":[{"id":238,"rank":2,"adult":0,"title":"The Godfather","imdb_id":"tt0068646","tvdb_id":null,"language":"en","mediatype":"movie","release_year":1972,"spoken_language":"en","ids":{"imdb":"tt0068646","tmdb":238}},
+{"id":278,"rank":1,"title":"The Shawshank Redemption","imdb_id":"tt0111161","release_year":1994,"ids":{"tmdb":278}},
+{"rank":3,"title":"Sem ids"}],
+"shows":[{"id":1396,"rank":4,"title":"Breaking Bad","imdb_id":"tt0903747","release_year":"2008","ids":{"tmdb":1396,"tvdb":81189}}]}

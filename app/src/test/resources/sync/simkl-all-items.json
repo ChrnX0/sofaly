@@ -1,0 +1,4 @@
+{"movies":[{"last_watched_at":null,"added_to_watchlist_at":"2026-05-01T10:00:00Z","status":"plantowatch","movie":{"title":"Inception","year":2010,"ids":{"simkl":53536,"slug":"inception","imdb":"tt1375666","tmdb":"27205"}}},
+{"last_watched_at":"2026-04-02T21:00:00Z","status":"completed","movie":{"title":"Up","year":2009,"ids":{"simkl":1,"tmdb":14160}}}],
+"shows":[{"status":"watching","last_watched_at":"2026-05-03T22:10:00Z","show":{"title":"The Boys","year":2019,"ids":{"simkl":967226,"tmdb":76479}}}],
+"anime":[{"status":"completed","last_watched_at":"2020-01-01T00:00:00Z","show":{"title":"One Piece","ids":{"simkl":38636}}}]}

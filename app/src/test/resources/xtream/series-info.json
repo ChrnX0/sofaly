@@ -1,0 +1,8 @@
+{"seasons":[{"air_date":"2008-01-20","episode_count":7,"id":3572,"name":"Temporada 1","season_number":1}],
+"info":{"name":"Breaking Bad","cover":"https://image.tmdb.org/t/p/w600_and_h900_bestv2/s1.jpg","plot":"Um professor de química muda de vida.","cast":"Bryan Cranston, Aaron Paul","director":"Vince Gilligan","genre":"Drama / Crime","releaseDate":"2008-01-20","last_modified":"1700000000","rating":"9","rating_5based":4.5,"backdrop_path":["https://image.tmdb.org/t/p/w1280/d1.jpg"],"youtube_trailer":"https://www.youtube.com/watch?v=HhesaQXLuRY","episode_run_time":"47","category_id":"20","tmdb":"1396"},
+"episodes":{"1":[{"id":"9001","episode_num":1,"title":"Breaking Bad - S01E01 - Piloto","container_extension":"mkv","info":{"movie_image":"https://image.tmdb.org/t/p/w300/e1.jpg","plot":"O começo.","duration_secs":3480,"duration":"00:58:00"},"custom_sid":"","added":"1700000000","season":1,"direct_source":""},
+{"id":9002,"episode_num":"2","title":"Breaking Bad - S01E02","container_extension":"mp4","info":{"duration":"00:48:00"},"season":"1"},
+{"id":"9003","title":"","container_extension":"","info":[]}],
+"2":[{"id":"9101","episode_num":1,"title":"S02E01","container_extension":"mkv","info":{"duration_secs":"2820"},"season":2},
+{"episode_num":2,"title":"sem id"}],
+"x":[{"id":"9201","title":"Especial","season":0,"episode_num":1}]}}

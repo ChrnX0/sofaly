@@ -11,7 +11,6 @@ import br.paulo.tvlauncher.mcp.McpAutorizacao
 import java.net.URLEncoder
 import java.security.SecureRandom
 import java.util.concurrent.ConcurrentHashMap
-import org.json.JSONObject
 
 /**
  * Login do conector (MCP) pela conta Google (09/11/2026, pedido do dono: "a conta Google que coincida com a do perfil
@@ -117,26 +116,25 @@ object LoginGoogle {
         synchronized(fila) {
             if (!cabeNoRitmo(fila, agora)) throw IllegalStateException("muitos logins seguidos; espere um minuto")
         }
-        val r = postar("https://oauth2.googleapis.com/device/code", mapOf("client_id" to id, "scope" to escopos(finalidade)))
+        val r = GoogleJson.codigo(postar("https://oauth2.googleapis.com/device/code", mapOf("client_id" to id, "scope" to escopos(finalidade))))
         val s = Sessao(
             ByteArray(18).also { aleatorio.nextBytes(it) }.joinToString("") { "%02x".format(it) },
-            pedido, r.getString("user_code"), r.optString("verification_url", "https://www.google.com/device"),
-            agora + r.optLong("expires_in", 900).coerceAtMost(1800) * 1000, finalidade,
+            pedido, r.usuario, r.pagina, agora + r.expiraEmS * 1000, finalidade,
         ).also { it.prioritaria = prioritaria && finalidade == Finalidade.CONECTOR }
         // mcp-4: lotado, abre vaga em vez de recusar (antes, 5 GETs anônimos no /authorize travavam o login por 15 min).
         // A sessão "só foto" NÃO entra na lista: assim o /authorize do conector nunca a encontra (ela não pode virar
         // acesso à TV) e não ocupa a vaga de um login de verdade. Quem a acompanha é a tela que a criou.
         if (!s.soFoto) synchronized(sessoes) { abrirVaga(sessoes, agora, novaPrioritaria = s.prioritaria); sessoes[s.id] = s }
-        val deviceCode = r.getString("device_code")
-        var intervalo = r.optLong("interval", 5).coerceIn(2, 30) * 1000
+        val deviceCode = r.aparelho
+        var intervalo = r.intervaloS * 1000
         Fundo.rodar("LoginGoogle") {
             while (s.estado == Estado.ESPERANDO && System.currentTimeMillis() < s.expira) {
                 try { Thread.sleep(intervalo) } catch (_: InterruptedException) { return@rodar }
                 try {
-                    val t = postar("https://oauth2.googleapis.com/token", mapOf(
+                    val t = GoogleJson.token(postar("https://oauth2.googleapis.com/token", mapOf(
                         "client_id" to id, "client_secret" to (segredo(app) ?: ""), "device_code" to deviceCode,
-                        "grant_type" to "urn:ietf:params:oauth:grant-type:device_code"), aceitarErro = true)
-                    when (t.optString("error")) {
+                        "grant_type" to "urn:ietf:params:oauth:grant-type:device_code"), aceitarErro = true))
+                    when (t.error.orEmpty()) {
                         // O device_code já foi trocado: se o concluir falhar (userinfo fora do ar), a próxima volta
                         // mandaria o mesmo código e o Google diria invalid_grant ("Google respondeu", sem explicação).
                         "" -> {
@@ -149,7 +147,7 @@ object LoginGoogle {
                         "authorization_pending" -> {}
                         "slow_down" -> intervalo += 5000
                         "access_denied" -> { s.estado = Estado.RECUSADO; s.mensagem = "o login foi negado no Google"; return@rodar }
-                        else -> { s.estado = Estado.ERRO; s.mensagem = "Google respondeu: ${t.optString("error").take(60)}"; return@rodar }
+                        else -> { s.estado = Estado.ERRO; s.mensagem = "Google respondeu: ${t.error.orEmpty().take(60)}"; return@rodar }
                     }
                 } catch (e: Exception) { Log.w(TAG, "consulta ao Google falhou: ${e.javaClass.simpleName}") }
             }
@@ -185,19 +183,20 @@ object LoginGoogle {
     /** Escopos pedidos ao Google. O Drive só entra no login do backup: o do conector nunca entrega o Drive. Puro. */
     fun escopos(f: Finalidade): String = if (f == Finalidade.DRIVE) DriveRegras.ESCOPOS_LOGIN else "email profile"
 
-    private fun concluir(app: Context, s: Sessao, token: JSONObject) {
-        val u = obter("https://openidconnect.googleapis.com/v1/userinfo", token.getString("access_token"))
-        val email = u.optString("email").lowercase()
+    private fun concluir(app: Context, s: Sessao, token: GoogleToken) {
+        val acesso = token.accessToken ?: throw IllegalStateException("o Google não respondeu agora; tente de novo")
+        val u = GoogleJson.usuario(obter("https://openidconnect.googleapis.com/v1/userinfo", acesso))
+        val email = u.email.orEmpty().lowercase()
         s.email = email
-        if (email.isEmpty() || !u.optBoolean("email_verified", false)) { s.estado = Estado.RECUSADO; s.mensagem = "o Google não confirmou o e-mail"; return }
+        if (email.isEmpty() || u.emailVerified != true) { s.estado = Estado.RECUSADO; s.mensagem = "o Google não confirmou o e-mail"; return }
         val daTv = contasDaTv(app)
         if (email in daTv) {
             // O nome da pessoa vem junto (escopo "profile"): o primeiro nome cabe na bolinha; sem ele, o nome inteiro.
-            Perfil.doLogin(app, email, u.optString("given_name").ifBlank { u.optString("name") })
+            Perfil.doLogin(app, email, u.givenName.orEmpty().ifBlank { u.name.orEmpty() })
             // O Google já manda o endereço da foto junto ("picture", por causa do escopo "profile"): aproveitamos para a
             // bolinha do perfil (FotoPerfil). Na tela "Buscar foto da conta" a foto vem ANTES do OK (a tela espera por
             // ela); no login do conector vem depois, para não atrasar quem está entrando.
-            val foto = u.optString("picture")
+            val foto = u.picture.orEmpty()
             if (s.finalidade == Finalidade.DRIVE) { concluirDrive(app, s, email, token); if (s.estado == Estado.OK) s.fotoGravada = FotoPerfil.doGoogle(app, email, foto, forcar = false) }
             else if (s.soFoto) { s.fotoGravada = FotoPerfil.doGoogle(app, email, foto, forcar = true); s.estado = Estado.OK }
             else { s.estado = Estado.OK; s.fotoGravada = FotoPerfil.doGoogle(app, email, foto, forcar = false) }
@@ -211,10 +210,10 @@ object LoginGoogle {
      * token cifrado (DriveBackup). O Google sempre manda refresh token no login de TV ("refresh tokens are always
      * returned for devices", limited-input-device).
      */
-    private fun concluirDrive(app: Context, s: Sessao, email: String, token: JSONObject) {
-        val refresh = token.optString("refresh_token")
+    private fun concluirDrive(app: Context, s: Sessao, email: String, token: GoogleToken) {
+        val refresh = token.refreshToken.orEmpty()
         when {
-            !DriveRegras.escopoConcedido(token.optString("scope")) -> { s.estado = Estado.RECUSADO; s.mensagem = "a permissão do Google Drive não foi marcada" }
+            !DriveRegras.escopoConcedido(token.scope.orEmpty()) -> { s.estado = Estado.RECUSADO; s.mensagem = "a permissão do Google Drive não foi marcada" }
             refresh.isEmpty() -> { s.estado = Estado.ERRO; s.mensagem = "o Google não mandou a chave de acesso; tente de novo" }
             !DriveBackup.guardarConta(app, email, refresh) -> { s.estado = Estado.ERRO; s.mensagem = "não consegui guardar a conta nesta TV" }
             else -> s.estado = Estado.OK
@@ -222,11 +221,11 @@ object LoginGoogle {
     }
 
     /** Pede um access token novo com o refresh token (DriveBackup). Devolve a resposta inteira (com "error" se falhar). */
-    fun renovar(ctx: Context, refresh: String): JSONObject {
+    fun renovar(ctx: Context, refresh: String): GoogleToken {
         val app = ctx.applicationContext
         val id = clienteId(app) ?: throw IllegalStateException("login Google não configurado")
-        return postar("https://oauth2.googleapis.com/token", mapOf("client_id" to id, "client_secret" to (segredo(app) ?: ""),
-            "refresh_token" to refresh, "grant_type" to "refresh_token"), aceitarErro = true)
+        return GoogleJson.token(postar("https://oauth2.googleapis.com/token", mapOf("client_id" to id, "client_secret" to (segredo(app) ?: ""),
+            "refresh_token" to refresh, "grant_type" to "refresh_token"), aceitarErro = true))
     }
 
     /** Tira o acesso também do lado do Google (Desconectar). */
@@ -246,7 +245,8 @@ object LoginGoogle {
 
     // ---------------------------------------------------------------- HTTP com o Google
 
-    private fun postar(url: String, campos: Map<String, String>, aceitarErro: Boolean = false): JSONObject {
+    /** O corpo da resposta (texto; "{}" sem corpo). */
+    private fun postar(url: String, campos: Map<String, String>, aceitarErro: Boolean = false): String {
         val corpo = campos.entries.joinToString("&") { "${it.key}=${URLEncoder.encode(it.value, "UTF-8")}" }.toByteArray()
         // Sem User-Agent nosso (o do sistema), como sempre foi.
         return Http.call(Http.Request(url, method = "POST", body = corpo, contentType = "application/x-www-form-urlencoded",
@@ -254,15 +254,15 @@ object LoginGoogle {
             val ok = r.code in 200..299
             val texto = r.stream()?.bufferedReader()?.use { it.readText().take(64_000) } ?: "{}"
             if (!ok && !aceitarErro) throw IllegalStateException("o Google recusou (${r.code}): confira o id e o segredo do cliente")
-            JSONObject(texto)
+            texto
         }
     }
 
-    private fun obter(url: String, acesso: String): JSONObject =
+    private fun obter(url: String, acesso: String): String =
         Http.call(Http.Request(url, headers = mapOf("Authorization" to "Bearer $acesso"), connectMs = 10_000, readMs = 10_000,
             userAgent = null)) { r ->
             if (r.code !in 200..299) throw IllegalStateException("userinfo ${r.code}")
-            JSONObject(r.stream()!!.bufferedReader().use { it.readText().take(64_000) })
+            r.stream()!!.bufferedReader().use { it.readText().take(64_000) }
         }
 
     /** Mensagens em português (vão também para o navegador via McpTextos) -> string do idioma da TV. */

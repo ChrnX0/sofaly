@@ -318,42 +318,35 @@ object AddonsTmdb {
     data class Achado(val tmdb: Int, val serie: Boolean, val item: AddonsProtocolo.Item)
 
     /** O título que o /find achou; [tipo] = "series" prefere tv_results, senão movie_results. */
-    fun lerFind(json: String, imdb: String, tipo: String): Achado? = runCatching {
-        val o = JSONObject(json)
-        val serie = tipo == "series"
-        val ordem = if (serie) listOf("tv_results", "movie_results") else listOf("movie_results", "tv_results")
-        for (k in ordem) {
-            val r = o.optJSONArray(k)?.optJSONObject(0) ?: continue
-            val ehSerie = k == "tv_results"
-            val nome = r.optString(if (ehSerie) "name" else "title")
+    fun lerFind(json: String, imdb: String, tipo: String): Achado? {
+        val o = TmdbJson.top(json, TmdbFind.serializer()) ?: return null
+        val ordem = if (tipo == "series") listOf(true, false) else listOf(false, true)
+        for (ehSerie in ordem) {
+            val r = (if (ehSerie) o.tvResults else o.movieResults)?.getOrNull(0) ?: continue
+            val nome = (if (ehSerie) r.name else r.title).orEmpty()
             if (nome.isBlank()) continue
-            val data = r.optString(if (ehSerie) "first_air_date" else "release_date")
-            return@runCatching Achado(r.optInt("id"), ehSerie, AddonsProtocolo.Item(imdb, if (ehSerie) "series" else "movie", nome,
-                imagem(r.optString("poster_path"), "w342"), imagem(r.optString("backdrop_path"), "w780"), data.take(4),
-                r.optString("overview"), "", emptyList()))
+            val data = (if (ehSerie) r.firstAirDate else r.releaseDate).orEmpty()
+            return Achado(r.id ?: 0, ehSerie, AddonsProtocolo.Item(imdb, if (ehSerie) "series" else "movie", nome,
+                imagem(r.posterPath, "w342"), imagem(r.backdropPath, "w780"), data.take(4), r.overview.orEmpty(), "", emptyList()))
         }
-        null
-    }.getOrNull()
+        return null
+    }
 
     fun urlSerie(chave: String, id: Int, idioma: String) = InfoExterna.tmdbUrl("/tv/$id", chave, linkedMapOf("language" to idioma))
     fun urlTemporada(chave: String, id: Int, temporada: Int, idioma: String) =
         InfoExterna.tmdbUrl("/tv/$id/season/$temporada", chave, linkedMapOf("language" to idioma))
 
     /** Números das temporadas (a 0, de especiais, vai para o fim). */
-    fun lerTemporadas(json: String): List<Int> = runCatching {
-        val a = JSONObject(json).optJSONArray("seasons") ?: return@runCatching emptyList()
-        (0 until a.length()).mapNotNull { a.optJSONObject(it)?.optInt("season_number", -1)?.takeIf { n -> n >= 0 } }
+    fun lerTemporadas(json: String): List<Int> =
+        TmdbJson.top(json, TmdbShowSeasons.serializer())?.seasons.orEmpty().mapNotNull { it?.let { t -> (t.number ?: -1).takeIf { n -> n >= 0 } } }
             .distinct().sortedBy { if (it == 0) Int.MAX_VALUE else it }
-    }.getOrDefault(emptyList())
 
     /** Episódios de uma temporada, com o id de vídeo do Stremio (`tt…:T:E`), que é o que os addons de fonte esperam. */
-    fun lerEpisodios(json: String, imdb: String, temporada: Int): List<AddonsProtocolo.Video> = runCatching {
-        val a = JSONObject(json).optJSONArray("episodes") ?: return@runCatching emptyList()
-        (0 until a.length()).mapNotNull { i ->
-            val e = a.optJSONObject(i) ?: return@mapNotNull null
-            val n = e.optInt("episode_number", -1).takeIf { it > 0 } ?: return@mapNotNull null
-            AddonsProtocolo.Video(AddonsProtocolo.idEpisodio(imdb, temporada, n), e.optString("name"), temporada, n,
-                e.optString("air_date"), e.optString("overview"), imagem(e.optString("still_path"), "w300"))
+    fun lerEpisodios(json: String, imdb: String, temporada: Int): List<AddonsProtocolo.Video> =
+        TmdbJson.top(json, TmdbSeasonEpisodes.serializer())?.episodes.orEmpty().mapNotNull { e ->
+            if (e == null) return@mapNotNull null
+            val n = (e.number ?: -1).takeIf { it > 0 } ?: return@mapNotNull null
+            AddonsProtocolo.Video(AddonsProtocolo.idEpisodio(imdb, temporada, n), e.name.orEmpty(), temporada, n,
+                e.airDate.orEmpty(), e.overview.orEmpty(), imagem(e.stillPath, "w300"))
         }
-    }.getOrDefault(emptyList())
 }

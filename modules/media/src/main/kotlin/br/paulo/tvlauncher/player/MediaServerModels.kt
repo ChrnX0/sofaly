@@ -36,6 +36,22 @@ import kotlinx.serialization.json.JsonElement
 
 object JellyfinItemListSer : TolerantList<JellyfinItem>(JellyfinItem.serializer())
 
+/** A resposta da busca na rede (UDP 7359, "who is JellyfinServer?"). */
+@Serializable class JellyfinDiscovery(@SerialName("Address") val address: TmText = null, @SerialName("Name") val name: TmText = null)
+
+/** /System/Info/Public: o nome que o dono deu ao servidor. */
+@Serializable class JellyfinPublicInfo(@SerialName("ServerName") val serverName: TmText = null)
+
+@Serializable class JellyfinUser(@SerialName("Id") val id: TmText = null)
+
+object JellyfinUserObj : TolerantObject<JellyfinUser>(JellyfinUser.serializer())
+
+/** /Users/AuthenticateByName: o token e o id do usuário. */
+@Serializable class JellyfinAuth(
+    @SerialName("AccessToken") val accessToken: TmText = null,
+    @SerialName("User") @Serializable(with = JellyfinUserObj::class) val user: JellyfinUser? = null,
+)
+
 // ---------------------------------------------------------------- Plex
 
 @Serializable class PlexPart(val key: TmText = null)
