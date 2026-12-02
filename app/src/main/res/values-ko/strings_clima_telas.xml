@@ -13,6 +13,7 @@
     <string name="cl_f_frio">추워집니다: 최저 %1$d°. 따뜻하게 입으세요.</string>
     <string name="cl_f_sol">%1$s부터 %2$s까지 햇볕이 강합니다. 자외선 차단제를 바르세요.</string>
     <string name="cl_f_amanha">오늘은 비 없음. 내일 비 가능성 (%1$s).</string>
+    <string name="cl_f_talvez">오늘 비가 올 수 있음 (최대 %1$s).</string>
     <string name="cl_f_calmo">오늘 비 예보 없음. 최고 %1$d°.</string>
     <string name="cl_d_guarda">우산</string>
     <string name="cl_d_varal">빨래 밖에 널기</string>

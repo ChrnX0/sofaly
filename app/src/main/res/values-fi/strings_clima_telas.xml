@@ -13,6 +13,7 @@
     <string name="cl_f_frio">Kylmää tulossa: jopa %1$d°. Pukeudu lämpimästi.</string>
     <string name="cl_f_sol">Voimakas aurinko klo %1$s–%2$s. Käytä aurinkovoidetta.</string>
     <string name="cl_f_amanha">Ei sadetta tänään. Sade on todennäköinen huomenna (%1$s).</string>
+    <string name="cl_f_talvez">Tänään voi sataa (enintään %1$s).</string>
     <string name="cl_f_calmo">Sadetta ei odoteta tänään. Ylin %1$d°.</string>
     <string name="cl_d_guarda">Sateenvarjo</string>
     <string name="cl_d_varal">Pyykit ulos</string>

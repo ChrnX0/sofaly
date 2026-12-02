@@ -13,6 +13,7 @@
     <string name="cl_f_frio">Έρχεται κρύο: ως %1$d°. Ντυθείτε ζεστά.</string>
     <string name="cl_f_sol">Δυνατός ήλιος από %1$s ως %2$s. Βάλτε αντηλιακό.</string>
     <string name="cl_f_amanha">Χωρίς βροχή σήμερα. Πιθανή βροχή αύριο (%1$s).</string>
+    <string name="cl_f_talvez">Πιθανή βροχή σήμερα (έως %1$s).</string>
     <string name="cl_f_calmo">Δεν αναμένεται βροχή σήμερα. Μέγιστη %1$d°.</string>
     <string name="cl_d_guarda">Ομπρέλα</string>
     <string name="cl_d_varal">Άπλωμα ρούχων έξω</string>

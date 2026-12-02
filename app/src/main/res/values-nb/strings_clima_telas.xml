@@ -13,6 +13,7 @@
     <string name="cl_f_frio">Kulde i vente: ned til %1$d°. Kle deg varmt.</string>
     <string name="cl_f_sol">Sterk sol fra %1$s til %2$s. Bruk solkrem.</string>
     <string name="cl_f_amanha">Ikke regn i dag. Regn er sannsynlig i morgen (%1$s).</string>
+    <string name="cl_f_talvez">Det kan regne i dag (opptil %1$s).</string>
     <string name="cl_f_calmo">Ikke regn ventet i dag. Høyeste %1$d°.</string>
     <string name="cl_d_guarda">Paraply</string>
     <string name="cl_d_varal">Klesvask ute</string>

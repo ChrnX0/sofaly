@@ -26,7 +26,7 @@ object DicasClima {
     /** [horas] começa na hora de agora (índice 0) e vai até 24 horas. [chanceAmanha] = máxima do dia seguinte. */
     data class Entrada(val chovendo: Boolean, val horas: List<Hora>, val maxHoje: Int, val chanceAmanha: Int?)
 
-    enum class TipoFrase { PARA_AS, CHUVA_SEGUE, CHUVA_AGORA, CHUVA_AS, CALOR, FRIO, SOL_FORTE, AMANHA_CHUVA, CALMO }
+    enum class TipoFrase { PARA_AS, CHUVA_SEGUE, CHUVA_AGORA, CHUVA_AS, CALOR, FRIO, SOL_FORTE, TALVEZ, AMANHA_CHUVA, CALMO }
 
     /** [a] e [b]: hora, temperatura ou chance, conforme o tipo (ver cada caso em [frase]). */
     data class Frase(val tipo: TipoFrase, val a: Int = 0, val b: Int = 0)
@@ -88,6 +88,9 @@ object DicasClima {
         if (fria != null && fria.temp <= 10.4) return Frase(TipoFrase.FRIO, Math.round(fria.temp).toInt())
         val sol = hoje.filter { it.dia && it.uv >= 8 }
         if (sol.isNotEmpty()) return Frase(TipoFrase.SOL_FORTE, sol.first().hora, (sol.last().hora + 1) % 24)
+        // "Sem chuva hoje" só quando a janela é seca de verdade (Revisão na Sala, 02/12/2026: a frase dizia "Sem chuva hoje.
+        // Amanhã deve chover" com 45% na hora de agora). De 30% a 49% é "pode chover", como o guarda-chuva diz "talvez".
+        janela.filter { it.chance >= SECO }.maxByOrNull { it.chance }?.let { return Frase(TipoFrase.TALVEZ, it.chance) }
         if ((e.chanceAmanha ?: 0) >= 60) return Frase(TipoFrase.AMANHA_CHUVA, e.chanceAmanha!!)
         return Frase(TipoFrase.CALMO, e.maxHoje)
     }

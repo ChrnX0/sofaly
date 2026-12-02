@@ -13,6 +13,7 @@
     <string name="cl_f_frio">降温：最低%1$d°。注意保暖。</string>
     <string name="cl_f_sol">%1$s到%2$s阳光强烈。请涂防晒霜。</string>
     <string name="cl_f_amanha">今天无雨。明天可能下雨 (%1$s)。</string>
+    <string name="cl_f_talvez">今天可能下雨 (最高 %1$s)。</string>
     <string name="cl_f_calmo">今天预计无雨。最高%1$d°。</string>
     <string name="cl_d_guarda">雨伞</string>
     <string name="cl_d_varal">晾衣服</string>

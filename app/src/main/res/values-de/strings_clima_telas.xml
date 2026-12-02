@@ -13,6 +13,7 @@
     <string name="cl_f_frio">Es wird kalt: bis %1$d°. Ziehen Sie sich warm an.</string>
     <string name="cl_f_sol">Starke Sonne von %1$s bis %2$s. Sonnencreme nutzen.</string>
     <string name="cl_f_amanha">Heute kein Regen. Morgen Regen wahrscheinlich (%1$s).</string>
+    <string name="cl_f_talvez">Heute ist Regen möglich (bis %1$s).</string>
     <string name="cl_f_calmo">Heute kein Regen erwartet. Höchstwert %1$d°.</string>
     <string name="cl_d_guarda">Regenschirm</string>
     <string name="cl_d_varal">Wäsche draußen</string>

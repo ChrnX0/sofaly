@@ -1206,7 +1206,9 @@ object Estilo {
                 minimumHeight = dp(ctx, 50)
                 setPaddingRelative(0, dp(ctx, 10), 0, dp(ctx, 10))
                 isFocusable = true; isClickable = true
-                contentDescription = rotulo.toString().trim() + (valorV?.let { " · " + it.text } ?: "") + if (i in marcadas) " ✓" else ""
+                // Falado sem o "·" e sem a seta "›" (Revisão, TalkBack na Sala, 02/12/2026: lia "Imagem e som · >"): "Legenda, Desligada".
+                val falaValor = valorV?.text?.toString()?.replace("›", "")?.trim()?.takeIf { it.isNotEmpty() }
+                contentDescription = rotulo.toString().trim() + (falaValor?.let { ", $it" } ?: "") + if (i in marcadas) " ✓" else ""
                 addView(ponto, LinearLayout.LayoutParams(dp(ctx, CrossLook.PONTO), dp(ctx, CrossLook.PONTO)).apply { marginEnd = dp(ctx, 14); topMargin = dp(ctx, 11) })
                 addView(nome, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
                 if (valorV != null) addView(valorV, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
