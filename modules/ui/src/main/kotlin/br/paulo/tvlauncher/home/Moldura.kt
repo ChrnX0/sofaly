@@ -183,14 +183,23 @@ object Moldura {
         if (titulo.width == 0 || titulo.text.isNullOrEmpty()) return
         val xy = IntArray(2); titulo.getLocationOnScreen(xy)
         if (xy[0] >= largura / 2) return   // título que já começa depois do meio (árabe) não está sob a pílula
+        // Título mais abaixo, fora da altura da pílula (Entrar pelo celular centraliza a coluna na tela): nada a evitar.
+        // Antes ele ganhava o teto mesmo assim e "Mit dem Handy einrichten" saía cortado no meio da tela vazia
+        // (caça de defeitos 02/12/2026, TelasTest em alemão).
+        if (xy[1] > Estilo.dp(a, PILULA_FUNDO)) return
         val limite = largura / 2 - Estilo.dp(a, PILULA_FOLGA) - xy[0]
         if (limite < Estilo.dp(a, 120)) return
         val cheio = (titulo.getTag(R.id.moldura_titulo_tamanho) as? Float)
             ?: titulo.textSize.also { titulo.setTag(R.id.moldura_titulo_tamanho, it) }
         // Largura do texto no tamanho CHEIO (o pincel pode já estar encolhido por uma passada anterior: medir assim dava
         // um tamanho diferente a cada layout, oscilando em vez de assentar).
-        val medida = titulo.paint.measureText(titulo.text.toString()) * cheio / titulo.textSize
-        val alvo = if (medida <= limite) cheio else maxOf(cheio * 0.7f, cheio * limite / medida)
+        // Medida com um pincel no tamanho cheio: escalar a medida do tamanho atual não é linear (arredondamento das letras)
+        // e, perto do limite, alternava entre cheio e encolhido a cada layout sem parar (AuditoriaTelasTest travou, 02/12/2026).
+        val medida = android.text.TextPaint(titulo.paint).apply { textSize = cheio }.measureText(titulo.text.toString())
+        // O teto (maxWidth) inclui o recuo do texto, e a medida do pincel erra alguns px para o layout: sem a folga de 3%
+        // o título encolhia "na conta exata" e ainda ganhava reticências ("Как дела у этого телевизо…", russo, 02/12/2026).
+        val util = (limite - titulo.totalPaddingLeft - titulo.totalPaddingRight) * 0.97f
+        val alvo = if (medida <= util) cheio else maxOf(cheio * 0.7f, cheio * util / medida)
         // Idempotente: o que já foi aplicado (limite + tamanho) não se aplica de novo, senão cada passada de layout
         // enfileiraria outra troca e o ouvinte de layout giraria sem fim (o teste de telas estourou o tempo).
         val chave = "$limite/${alvo.toInt()}"
@@ -266,6 +275,8 @@ object Moldura {
     private const val NOME_MAX = 60
     /** Meia pílula da hora (a mais larga, "00:00" em negrito) + o vão até ela, em dp: onde o cabeçalho tem de parar. */
     private const val PILULA_FOLGA = 80
+    /** Até onde (dp do alto da tela) vai a pílula da hora: título que começa abaixo disso não divide a linha com ela. */
+    private const val PILULA_FUNDO = 68
     private const val PILULA_HORA_SP = 20f
 
     /**

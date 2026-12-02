@@ -213,6 +213,16 @@ private fun ConfigLauncherActivity.portasEmLista(portas: List<Int>, foco: Int) {
 private fun ConfigLauncherActivity.portasEmCartoes(uso: UsoTv, foco: Int) {
     sairDaBarra()
     larguraCheia(true)
+    // Cabe sem rolar em português e inglês; em francês com alto contraste os nomes de 3 linhas empurravam a explicação
+    // do cartão em foco para fora da tela, cortada pela metade (caça de defeitos 02/12/2026, TelasTest em 26 línguas).
+    // Numa rolagem (a mesma da lista de portas), o cartão em foco rola até aparecer inteiro; quando cabe, nada se move.
+    val grade = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; clipChildren = false; clipToPadding = false }
+    this.grade.addView(android.widget.ScrollView(this).apply {
+        isVerticalScrollBarEnabled = false; clipChildren = false; clipToPadding = false
+        addView(grade)
+        // Corta só embaixo (não passa por cima da barra de dicas); em cima e dos lados deixa o cartão em foco crescer.
+        addOnLayoutChangeListener { v, _, _, _, _, _, _, _, _ -> v.clipBounds = android.graphics.Rect(-dp(16), -dp(12), v.width + dp(16), v.height) }
+    }, LinearLayout.LayoutParams(MATCH, 0, 1f))
     if (guiado) grade.addView(Estilo.cabecaDeFila(this, "modo", getString(R.string.cfg_titulo)),
         LinearLayout.LayoutParams(MATCH, WRAP).apply { bottomMargin = dp(Estilo.E2) })
     val ativo = SettingsGoals.ativo(this)
@@ -221,7 +231,7 @@ private fun ConfigLauncherActivity.portasEmCartoes(uso: UsoTv, foco: Int) {
     atalhos += Estilo.cartao(this, "modo", getString(R.string.cfg3_modo, nomeUso(uso))) {
         UsoTv.escolher(this, UsoTv.proximo(UsoTv.atual(this)))
         mostrarPortas(foco)
-        grade.post { grade.findViewWithTag<View>(TAG_MODO)?.requestFocus() }
+        this.grade.post { this.grade.findViewWithTag<View>(TAG_MODO)?.requestFocus() }   // a grade nova (a interna desta foi trocada)
     }.apply { tag = TAG_MODO }
     for (g in SettingsGoals.Goal.entries) {
         val nome = getString(when (g) {

@@ -88,8 +88,41 @@ class CardsScreen(private val a: Activity, titulo: String, subtitulo: String? = 
 
     /** Título do cartão (o nome do item). */
     fun name(c: LinearLayout, text: CharSequence): TextView = Estilo.texto(a, Estilo.Papel.CORPO, text).apply {
-        typeface = Estilo.fonte(700); maxLines = 2
+        typeface = Estilo.fonte(700); maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END
+        // Nome comprido em alemão, francês ou russo ("Телевизор, который заботится о доме") perdia a 3ª linha calado,
+        // sem reticências (caça de defeitos 02/12/2026, TelasTest nas 26 línguas). Ao saber a largura do cartão: tenta caber
+        // em 2 linhas encolhendo a letra até 18 sp (régua: nada abaixo disso); se nem assim, volta ao tamanho cheio em 3 linhas.
+        val cheio = textSize
+        val piso = maxOf(cheio * 0.9f, android.util.TypedValue.applyDimension(
+            android.util.TypedValue.COMPLEX_UNIT_SP, 18f, a.resources.displayMetrics))
+        addOnLayoutChangeListener { v, l, _, r, _, antesL, _, antesR, _ ->
+            if (r - l == antesR - antesL) return@addOnLayoutChangeListener
+            val tv = v as TextView
+            val largura = r - l - tv.totalPaddingLeft - tv.totalPaddingRight
+            if (largura <= 0) return@addOnLayoutChangeListener
+            val (px, linhas) = caberNome(tv, largura, cheio, piso)
+            if (px != tv.textSize || linhas != tv.maxLines) tv.post {
+                tv.maxLines = linhas; tv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, px)
+            }
+        }
         c.addView(this)
+    }
+
+    /** Maior letra entre [cheio] e [piso] que põe o nome em 2 linhas sem partir palavra; senão [cheio] em 3 linhas. */
+    private fun caberNome(tv: TextView, largura: Int, cheio: Float, piso: Float): Pair<Float, Int> {
+        val texto = tv.text
+        val paint = android.text.TextPaint(tv.paint)
+        fun cabe(px: Float): Boolean {
+            paint.textSize = px
+            // Palavra sozinha mais larga que o cartão seria partida no meio: não conta como caber.
+            if (texto.split(' ').any { paint.measureText(it) > largura }) return false
+            return android.text.StaticLayout.Builder.obtain(texto, 0, texto.length, paint, largura)
+                .setIncludePad(tv.includeFontPadding).setBreakStrategy(tv.breakStrategy)
+                .setHyphenationFrequency(tv.hyphenationFrequency).build().lineCount <= 2
+        }
+        var px = cheio
+        while (px >= piso) { if (cabe(px)) return px to 2; px -= 1f }
+        return cheio to 3
     }
 
     /** O número grande do cartão ("0,6 s", "12 de 12"). */

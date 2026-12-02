@@ -421,7 +421,8 @@ class ConfigLauncherActivity : Activity() {
         Estilo.aplicar(this, Estilo.Papel.CORPO)
         setPaddingRelative(dp(20), dp(11), dp(20), dp(11))
         // 2 linhas (23/11/2026): com o azulejo antes do nome, "Home and automations" não cabia numa linha em inglês.
-        maxLines = 2; ellipsize = TextUtils.TruncateAt.END
+        // 3 linhas (02/12/2026): na fileira dividida em indonésio, "Akses jarak jauh" saía "Akses / jarak ja…" (TelasTest).
+        maxLines = 3; ellipsize = TextUtils.TruncateAt.END
         isFocusable = true; isClickable = true
         // Azulejo da aba (23/11/2026, caminho B; antes um ponto da cor da área): o mesmo quadrado colorido da cruz, com
         // o desenho do assunto. A cor continua sendo a da área (a mesma do painel web); aba técnica fica no cinza quente.
