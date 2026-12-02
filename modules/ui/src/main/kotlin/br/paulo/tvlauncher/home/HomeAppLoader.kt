@@ -2,7 +2,6 @@ package br.paulo.tvlauncher.home
 
 import android.content.Context
 import android.content.Intent
-import android.content.pm.ApplicationInfo
 import android.graphics.drawable.Drawable
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.EntradasTv
@@ -44,8 +43,6 @@ object HomeAppLoader {
     fun load(ctx: Context): Loaded {
         val pm = ctx.packageManager
         val res = ctx.resources
-        // "Quais apps aparecem no menu de uma TV?" = os que declaram a categoria LEANBACK_LAUNCHER.
-        val consulta = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
         val itens = LinkedHashMap<String, Item>()
         val jogos = HashSet<String>()   // pacotes de jogo com ícone na TV, de sistema também (a conta da tela Jogos)
         val velhos = HashSet<String>()
@@ -54,16 +51,16 @@ object HomeAppLoader {
         // Ele continua achado pelo próprio serviço em WallpaperPlugins.
         val plugins = runCatching { pm.queryIntentServices(Intent(WallpaperPluginContract.ACTION), 0).map { it.serviceInfo.packageName }.toSet() }
             .getOrDefault(emptySet())
-        for (ri in pm.queryIntentActivities(consulta, 0)) {
+        // "Quais apps aparecem no menu de uma TV?" = os que declaram a categoria LEANBACK_LAUNCHER (regra em HomeApps).
+        for (ri in HomeApps.launcherActivities(ctx)) {
             val pkg = ri.activityInfo.packageName
-            if (pkg == ctx.packageName || pkg == Config.PACOTE_CONFIG || pkg in itens || pkg in plugins) continue
+            if (HomeApps.isOurs(ctx, pkg) || pkg in itens || pkg in plugins) continue
             // Jogos contam ANTES do filtro de sistema (17/11/2026): a tela Jogos (JogosTv.listar) mostra também os de
             // sistema, como o Play Games; contar só os instalados por você dava "5 jogos" na cruz e "Todos · 6" no hub.
             JogosTv.primar(ctx, pkg, ri.activityInfo.applicationInfo.category)
             if (JogosTv.ehJogo(ctx, pkg)) jogos += pkg
-            // FLAG_SYSTEM == 0 significa "instalado por você". Os de sistema só entram se estiverem em SEMPRE_MOSTRAR.
-            val instaladoPorVoce = (ri.activityInfo.applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM) == 0
-            if (!instaladoPorVoce && pkg !in Config.SEMPRE_MOSTRAR) continue
+            // Instalado por você, ou de sistema em SEMPRE_MOSTRAR (HomeApps.shows).
+            if (!HomeApps.shows(ri)) continue
             // Cache por APK (04/11/2026): isto roda a cada volta à HOME (medido 107-260 ms quando rodava na thread da
             // tela). O caminho do APK muda quando o app é atualizado, então serve de chave: app igual = reaproveita nome e
             // ícone já carregados. Pacote de ícones (PacoteIcones.kt, desligado de fábrica) entra na chave: trocar redesenha.

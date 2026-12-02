@@ -21,8 +21,7 @@ object NightSkyTv {
     fun hoje(ctx: Context, agora: Long = System.currentTimeMillis()): NightSky.Event? {
         guardado?.let { (em, e) -> if (agora - em < GUARDAR_MS) return e?.takeIf { it.end > agora } }
         val c = ctx.getSharedPreferences(Prefs.CLIMA, Context.MODE_PRIVATE)
-        val lat = c.getFloat("lat", WeatherConfig.LATITUDE.toFloat()).toDouble()
-        val lon = c.getFloat("lon", WeatherConfig.LONGITUDE.toFloat()).toDouble()
+        val (lat, lon) = SavedWeather.place(ctx)
         val horas = WidgetsTempo.lerHoras(c.getString("horas", "").orEmpty())
         // Sem previsão não há como saber se o céu está limpo: nem baixa a órbita.
         val e = if (horas.isEmpty()) null else runCatching {

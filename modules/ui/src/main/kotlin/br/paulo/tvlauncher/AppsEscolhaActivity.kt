@@ -2,8 +2,6 @@ package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
-import android.content.Intent
-import android.content.pm.ApplicationInfo
 import android.os.Bundle
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -58,16 +56,16 @@ class AppsEscolhaActivity : Activity() {
         }
     }
 
-    /** Os mesmos apps que a HOME mostra (HomeAppLoader.load): os do usuário e os de sistema em SEMPRE_MOSTRAR. */
+    /** Os mesmos apps que a HOME mostra (regra em HomeApps): os do usuário e os de sistema em SEMPRE_MOSTRAR. */
     private fun carregar(): List<Pair<String, String>> = try {
         val pm = packageManager
-        pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER), 0)
+        br.paulo.tvlauncher.home.HomeApps.launcherActivities(this)
             .filter {
                 val pkg = it.activityInfo.packageName
-                pkg != packageName && pkg != Config.PACOTE_CONFIG &&
-                    ((it.activityInfo.applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM) == 0 ||
-                        // Hóspede (degrau 3): apps de fábrica também (a Netflix vem de fábrica), menos os protegidos.
-                        (if (modo == MODO_HOSPEDE) pkg !in HospedeRegras.PROTEGIDOS else pkg in Config.SEMPRE_MOSTRAR))
+                !br.paulo.tvlauncher.home.HomeApps.isOurs(this, pkg) &&
+                    // Hóspede (degrau 3): apps de fábrica também (a Netflix vem de fábrica), menos os protegidos.
+                    (if (modo == MODO_HOSPEDE) br.paulo.tvlauncher.home.HomeApps.installedByUser(it) || pkg !in HospedeRegras.PROTEGIDOS
+                     else br.paulo.tvlauncher.home.HomeApps.shows(it))
             }
             .map { it.activityInfo.packageName to it.loadLabel(pm).toString() }
             .distinctBy { it.first }
