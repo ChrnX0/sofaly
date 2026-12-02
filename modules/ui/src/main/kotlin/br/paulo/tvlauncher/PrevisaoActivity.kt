@@ -328,6 +328,7 @@ class PrevisaoActivity : Activity() {
         val entradaData = SimpleDateFormat("yyyy-MM-dd", Locale.US)
         val nomeDia = SimpleDateFormat("EEE", Locale.getDefault())
         val descricao = StringBuilder()
+        val letraGrande = resources.configuration.fontScale > 1.1f
         for (i in d.dData.indices) {
             val nome = if (i == 0) getString(R.string.pv_hoje)
                 else nomeDia.format(entradaData.parse(d.dData[i])!!).trimEnd('.').replaceFirstChar { it.uppercase() }
@@ -340,8 +341,19 @@ class PrevisaoActivity : Activity() {
                     isFallbackLineSpacing = false })
                 addView(IconesClima.imagem(this@PrevisaoActivity, IconesClima.chave(d.dCodigo[i], true, false)),
                     LinearLayout.LayoutParams(dp(40), dp(40)).apply { topMargin = dp(2) })
-                addView(texto(22f, Estilo.TEXTO, fonteMedia).apply { text = "$mx°"; gravity = Gravity.CENTER })
-                addView(texto(18f, textoSuave).apply { text = "$mn°"; gravity = Gravity.CENTER })
+                if (letraGrande) {
+                    // Letra do sistema grande (130%, auditoria 02/12/2026): máxima e mínima numa linha só ("31° 19°", a mínima
+                    // menor e suave). Em duas linhas a chance de chuva saía espremida a 4 dp no pé do cartão.
+                    val linha = android.text.SpannableString("$mx° $mn°").apply {
+                        val ini = "$mx° ".length
+                        setSpan(android.text.style.RelativeSizeSpan(18f / 22f), ini, length, 0)
+                        setSpan(android.text.style.ForegroundColorSpan(textoSuave), ini, length, 0)
+                    }
+                    addView(texto(22f, Estilo.TEXTO, fonteMedia).apply { text = linha; gravity = Gravity.CENTER; maxLines = 1 })
+                } else {
+                    addView(texto(22f, Estilo.TEXTO, fonteMedia).apply { text = "$mx°"; gravity = Gravity.CENTER })
+                    addView(texto(18f, textoSuave).apply { text = "$mn°"; gravity = Gravity.CENTER })
+                }
                 addView(texto(18f, azulChuva).apply { text = RainChance.texto(this@PrevisaoActivity, d.dChuva[i], modoChance); gravity = Gravity.CENTER; maxLines = 1
                     IconesClima.gotaAntes(this, dp(16), dp(3)) })
             }, LinearLayout.LayoutParams(0, -2, 1f))
