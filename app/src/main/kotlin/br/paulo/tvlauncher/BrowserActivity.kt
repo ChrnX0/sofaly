@@ -53,6 +53,9 @@ import java.util.concurrent.CopyOnWriteArrayList
  * a entrada na tela inicial vem em outro PR.
  */
 class BrowserActivity : Activity() {
+    // Roda no :browser: as preferências vão pelo dono, o processo principal (CrossProcessPrefs, revisão 02/12/2026).
+    override fun attachBaseContext(base: android.content.Context) = super.attachBaseContext(CrossProcessPrefs.wrap(base))
+
     private lateinit var raiz: FrameLayout
     private lateinit var web: WebView
     private lateinit var barra: LinearLayout
