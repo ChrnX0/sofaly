@@ -30,8 +30,18 @@ function storage() {
   const cursor = (rows) => ({ toArray: () => rows, one: () => rows[0] });
   const tables = () => db.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE type = 'table'").get().n;
   return {
-    ctx: { storage: { sql, getAlarm: async () => alarm, setAlarm: async (t) => { alarm = t; } }, getWebSockets: () => [] },
-    tables,
+    ctx: {
+      storage: {
+        sql, getAlarm: async () => alarm, setAlarm: async (t) => { alarm = t; },
+        // Como o da Cloudflare num objeto com SQLite: apaga as tabelas e o alarme.
+        deleteAll: async () => {
+          for (const { name } of db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all()) db.exec(`DROP TABLE "${name}"`);
+          alarm = null;
+        },
+      },
+      getWebSockets: () => [],
+    },
+    tables, alarm: () => alarm,
   };
 }
 
@@ -64,9 +74,10 @@ test('valor inválido é recusado sem criar tabela', () => {
   assert.equal(s.tables(), 0);
 });
 
-test('entregar, listar e confirmar envelope numa caixa nova', async () => {
+test('entregar, listar e confirmar envelope numa caixa que o dono já usou', async () => {
   const s = storage();
   const box = new Mailbox(s.ctx, {});
+  box.claim();
   const r = await box.deliver('b'.repeat(20), new Uint8Array([1, 2, 3]).buffer);
   assert.ok(r.id);
   const p = box.pending();
@@ -82,4 +93,76 @@ test('lista de conhecidos numa caixa nova', async () => {
   const box = new Mailbox(s.ctx, {});
   box.setAllowed(['c'.repeat(20)]);
   assert.ok((await box.deliver('c'.repeat(20), new Uint8Array([9]).buffer)).id);
+});
+
+const B = 'b'.repeat(20);
+const ENV = () => new Uint8Array([1, 2, 3]).buffer;
+
+test('1B: envelope para caixa que o dono nunca usou volta 404 e não grava nada', async () => {
+  const s = storage();
+  const box = new Mailbox(s.ctx, {});
+  assert.deepEqual(await box.deliver(B, ENV()), { error: 'unknown inbox', status: 404 });
+  assert.deepEqual(box.readTxt(), []);
+  assert.equal(s.tables(), 0);
+  assert.equal(s.alarm(), null);
+});
+
+test('1B: cada uso do dono marca a caixa, e a marca fica para a próxima instância', async () => {
+  const usos = {
+    conectar: (b) => b.pending(), confirmar: (b) => b.ack([]), conhecidos: (b) => b.setAllowed([]),
+    desafio: (b) => b.setTxt(VALUE), apagarDesafio: (b) => b.deleteTxt(), codigo: (b) => b.claim(),
+  };
+  for (const [nome, usar] of Object.entries(usos)) {
+    const s = storage();
+    usar(new Mailbox(s.ctx, {}));
+    const depois = new Mailbox(s.ctx, {});   // a Cloudflare desligou e religou o objeto
+    assert.ok(depois.isOwned(), nome);
+    assert.ok((await depois.deliver(B, ENV())).id, nome);
+  }
+});
+
+test('1B: setTxt inválido não marca dono', async () => {
+  const s = storage();
+  const box = new Mailbox(s.ctx, {});
+  box.setTxt('curto');
+  assert.equal(box.isOwned(), false);
+  assert.equal((await box.deliver(B, ENV())).status, 404);
+});
+
+// Caixa gravada antes da marca de dono existir: tabelas, envelopes de alguém, sem 'owner'.
+function caixaAntiga(s, envelopes) {
+  const box = new Mailbox(s.ctx, {});
+  box.schema();
+  for (let i = 0; i < envelopes; i++) {
+    s.ctx.storage.sql.exec('INSERT INTO envelopes VALUES (?, ?, ?, ?, ?)', `e${i}`, B, 1, 1, new Uint8Array([1]));
+  }
+  return new Mailbox(s.ctx, {});
+}
+
+test('1B: caixa antiga sem dono recusa até o dono conectar', async () => {
+  const s = storage();
+  const box = caixaAntiga(s, 0);
+  assert.equal((await box.deliver(B, ENV())).status, 404);
+  box.pending();
+  assert.ok((await box.deliver(B, ENV())).id);
+});
+
+test('1B: alarme apaga caixa antiga sem dono e vazia', async () => {
+  const s = storage();
+  const box = caixaAntiga(s, 2);   // envelopes vencidos (expires = 1): o alarme apaga e a caixa fica vazia
+  await box.alarm();
+  assert.equal(s.tables(), 0);
+  assert.equal(s.alarm(), null);
+  assert.deepEqual(box.readTxt(), []);
+  assert.equal(s.tables(), 0);
+});
+
+test('1B: alarme não apaga caixa com dono, mesmo vazia', async () => {
+  const s = storage();
+  const box = new Mailbox(s.ctx, {});
+  box.setAllowed([B]);
+  await box.alarm();
+  assert.ok(s.tables() > 0);
+  assert.ok(new Mailbox(s.ctx, {}).isOwned());
+  assert.ok((await new Mailbox(s.ctx, {}).deliver(B, ENV())).id);
 });
