@@ -1,12 +1,12 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.AppIdentity
 import br.paulo.tvlauncher.BrowserActivity
 import br.paulo.tvlauncher.LiveTvActivity
 import android.content.Context
 import android.content.Intent
 import br.paulo.tvlauncher.Atualizador
-import br.paulo.tvlauncher.AutorizaShizukuService
 import br.paulo.tvlauncher.AvisoTv
 import br.paulo.tvlauncher.CalibracaoActivity
 import br.paulo.tvlauncher.CompatibilidadeTv
@@ -258,10 +258,11 @@ object ComandosExtras {
         // Home que vai escurecendo × descanso de tela (28/11/2026): EXTRAS --es o parada [--es modo dim|saver]
         "parada" -> {
             when (i.getStringExtra("modo")?.lowercase()) {
-                br.paulo.tvlauncher.home.HomeDimmer.DIM -> br.paulo.tvlauncher.home.HomeDimmer.set(ctx, true)
-                br.paulo.tvlauncher.home.HomeDimmer.SAVER -> br.paulo.tvlauncher.home.HomeDimmer.set(ctx, false)
+                // HomeDimmer fica no :app: os mesmos valores (DIM = "dim", SAVER = "saver") pelo SettingsHost.
+                "dim" -> SettingsHost.setHomeDims(ctx, true)
+                "saver" -> SettingsHost.setHomeDims(ctx, false)
             }
-            "parada modo=" + (if (br.paulo.tvlauncher.home.HomeDimmer.on(ctx)) "dim" else "saver") +
+            "parada modo=" + (if (SettingsHost.homeDims(ctx)) "dim" else "saver") +
                 " ambiente_ms=" + br.paulo.tvlauncher.home.CruzOnda3.ambienteMs(ctx) + " descanso_ms=" + br.paulo.tvlauncher.privilege.PrivilegioDO.tempoDescanso(ctx)
         }
         // Jeito dos widgets do descanso: EXTRAS --es o descanso_look [--es hora ring] [--es cartao card] [--es lugar top_end]
@@ -505,7 +506,9 @@ object ComandosExtras {
 
     /** Tecla falsa (63): agenda o plano na thread principal, onde o sistema entrega as teclas de verdade. */
     private fun teclaFalsa(i: Intent): String {
-        val servico = AutorizaShizukuService.instancia ?: return "acessibilidade desligada: o funil das teclas não está rodando"
+        // O serviço e o funil ficam no :app (AutorizaShizukuService.instancia e .tecla); chegam pelo TvAccessibility.
+        val servico = TvAccessibility.service ?: return "acessibilidade desligada: o funil das teclas não está rodando"
+        val funil = TvAccessibility.keyFunnel ?: return "funil das teclas não ligado (CoreHooks)"
         val nome = i.getStringExtra("tecla")?.trim().orEmpty()
         val codigo = nome.toIntOrNull() ?: android.view.KeyEvent.keyCodeFromString("KEYCODE_" + nome.uppercase().removePrefix("KEYCODE_"))
         if (codigo <= 0) return "tecla desconhecida: $nome"
@@ -515,7 +518,7 @@ object ComandosExtras {
         for (ev in TeclaFalsa.plano(ms)) principal.postAtTime({
             val agora = android.os.SystemClock.uptimeMillis()
             val acao = if (ev.desce) android.view.KeyEvent.ACTION_DOWN else android.view.KeyEvent.ACTION_UP
-            try { servico.tecla(android.view.KeyEvent(inicio, agora, acao, codigo, ev.repeticao)) }
+            try { funil(servico, android.view.KeyEvent(inicio, agora, acao, codigo, ev.repeticao)) }
             catch (e: Exception) { android.util.Log.w("TvLauncher.Tecla", "tecla falsa falhou: $e") }
         }, inicio + ev.emMs)
         return "${android.view.KeyEvent.keyCodeToString(codigo)} por $ms ms"

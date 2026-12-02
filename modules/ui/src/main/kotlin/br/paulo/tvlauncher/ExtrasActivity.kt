@@ -33,7 +33,7 @@ import br.paulo.tvlauncher.settings.FiltroNoturno
  * Configurações em 14/11/2026 (ideia 46, [ExtrasAbas]).
  *
  * Linhas de número (início e fim do filtro noturno, força): OK avança, ◀ ▶ ajustam para trás e para a frente.
- * Abre pelo adb (`--es o extras`, ver ComandosExtras, no :app) e, depois da costura final, por uma entrada nas Configurações.
+ * Abre pelo adb (`--es o extras`, ver ComandosExtras, no :privilege) e, depois da costura final, por uma entrada nas Configurações.
  */
 class ExtrasActivity : Activity() {
     companion object {

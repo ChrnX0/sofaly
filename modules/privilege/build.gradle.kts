@@ -1,7 +1,8 @@
 // Módulo :privilege (refatoração G, 02/12/2026, passo 4 do plano do privilégio): o Device Owner em processo
 // (PrivilegioDO: esconder apps, dar permissões, HOME persistente, VPN sempre ligada, reiniciar) e, desde o passo 5, o
 // guardião do shell próprio (GuardiaoShizuku, fila única com autocura), o pareamento sem PC (AutoPairing,
-// PareamentoNaTv, PareamentoReceiver, TecladoCelular) e a compilação AOT (CompilarAot). Fica logo abaixo do
+// PareamentoNaTv, PareamentoReceiver, TecladoCelular), a compilação AOT (CompilarAot), a migração de pacote
+// (PackageMigration, MigrationProvider) e os comandos do adb (ControleShizukuReceiver, ComandosExtras). Fica logo abaixo do
 // :app e enxerga tudo o que o :app enxerga, menos as classes do próprio :app (MainActivity vai pelo nome, TvScreens).
 // Mesmo pacote e nome de classe: nada muda na TV. AdminReceiver e as declarações do manifesto continuam no :app.
 plugins {
@@ -27,6 +28,9 @@ kotlin {
 dependencies {
     implementation(project(":core"))
     implementation(project(":resources"))
+    implementation(project(":weather"))
+    implementation(project(":media"))
+    implementation(project(":listen"))
     implementation(project(":system"))
     implementation(project(":ui"))
     implementation(project(":adb"))
