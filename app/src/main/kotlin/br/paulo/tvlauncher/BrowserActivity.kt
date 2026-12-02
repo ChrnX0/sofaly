@@ -381,6 +381,9 @@ class BrowserActivity : Activity() {
             raiz.removeView(web); web.removeAllViews(); web.destroy()
         }
         super.onDestroy()
+        // A tela roda no processo ":browser": ao fechar de verdade, o processo termina e o Chromium devolve tudo.
+        // (Girar a tela não passa por aqui: configChanges já cobre.)
+        if (isFinishing) android.os.Process.killProcess(android.os.Process.myPid())
     }
 
     companion object {

@@ -276,8 +276,11 @@
             android:exported="false"
             android:label="@string/brand_about" />
         <!-- Navegador com player (cleanyourtv, item 7): WebView do sistema com cursor; o vídeo da página vai para o nosso player. -->
+        <!-- Processo PRÓPRIO (02/12/2026): o WebView não devolvia memória ao sair (launcher 131 MB -> 231 MB depois de 8 páginas,
+             medido na Sala). Ao fechar a tela o processo termina (BrowserActivity.onDestroy) e a memória volta inteira. -->
         <activity
             android:name=".BrowserActivity"
+            android:process=":browser"
             android:exported="false"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:label="@string/browser_address" />
