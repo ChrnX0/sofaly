@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ao_titulo">Säävaroitus · %s</string>
+    <string name="ao_corpo">%1$s · %2$s, %3$s asti</string>
+    <string name="ao_nivel_minor">Tiedote</string>
+    <string name="ao_nivel_moderate">Keltainen varoitus</string>
+    <string name="ao_nivel_severe">Oranssi varoitus</string>
+    <string name="ao_nivel_extreme">Punainen varoitus</string>
+    <string name="ao_cfg">Viralliset säävaroitukset</string>
+    <string name="ao_cfg_det">Kortti minkä tahansa sovelluksen päälle, kun kansallinen sääpalvelu varoittaa myrskystä, rankkasateesta tai tuulesta alueellasi</string>
+</resources>

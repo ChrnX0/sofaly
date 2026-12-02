@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ao_titulo">Προειδοποίηση καιρού · %s</string>
+    <string name="ao_corpo">%1$s · %2$s, έως %3$s</string>
+    <string name="ao_nivel_minor">Ενημέρωση</string>
+    <string name="ao_nivel_moderate">Κίτρινη προειδοποίηση</string>
+    <string name="ao_nivel_severe">Πορτοκαλί προειδοποίηση</string>
+    <string name="ao_nivel_extreme">Κόκκινη προειδοποίηση</string>
+    <string name="ao_cfg">Επίσημες προειδοποιήσεις καιρού</string>
+    <string name="ao_cfg_det">Μια κάρτα πάνω από κάθε εφαρμογή όταν η εθνική μετεωρολογική υπηρεσία προειδοποιεί για καταιγίδα, δυνατή βροχή ή άνεμο στην περιοχή σας</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ao_titulo">Alerta de tempo · %s</string>
+    <string name="ao_corpo">%1$s · %2$s, até %3$s</string>
+    <string name="ao_nivel_minor">Aviso</string>
+    <string name="ao_nivel_moderate">Alerta amarelo</string>
+    <string name="ao_nivel_severe">Alerta laranja</string>
+    <string name="ao_nivel_extreme">Alerta vermelho</string>
+    <string name="ao_cfg">Alertas oficiais de tempo</string>
+    <string name="ao_cfg_det">Um cartão por cima de qualquer app quando o serviço meteorológico do país avisa de tempestade, chuva forte ou vento na sua região</string>
+</resources>

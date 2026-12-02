@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ao_titulo">Alerta meteorológica · %s</string>
+    <string name="ao_corpo">%1$s · %2$s, hasta las %3$s</string>
+    <string name="ao_nivel_minor">Aviso</string>
+    <string name="ao_nivel_moderate">Alerta amarilla</string>
+    <string name="ao_nivel_severe">Alerta naranja</string>
+    <string name="ao_nivel_extreme">Alerta roja</string>
+    <string name="ao_cfg">Alertas meteorológicas oficiales</string>
+    <string name="ao_cfg_det">Una tarjeta sobre cualquier app cuando el servicio meteorológico nacional avisa de tormenta, lluvia fuerte o viento en tu zona</string>
+</resources>

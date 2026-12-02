@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ao_titulo">تنبيه الطقس · %s</string>
+    <string name="ao_corpo">%1$s · %2$s، حتى %3$s</string>
+    <string name="ao_nivel_minor">إشعار</string>
+    <string name="ao_nivel_moderate">تنبيه أصفر</string>
+    <string name="ao_nivel_severe">تنبيه برتقالي</string>
+    <string name="ao_nivel_extreme">تنبيه أحمر</string>
+    <string name="ao_cfg">تنبيهات الطقس الرسمية</string>
+    <string name="ao_cfg_det">بطاقة فوق أي تطبيق عندما تحذّر هيئة الأرصاد الوطنية من عاصفة أو مطر غزير أو رياح في منطقتك</string>
+</resources>

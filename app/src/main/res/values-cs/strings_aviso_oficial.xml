@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ao_titulo">Výstraha před počasím · %s</string>
+    <string name="ao_corpo">%1$s · %2$s, do %3$s</string>
+    <string name="ao_nivel_minor">Upozornění</string>
+    <string name="ao_nivel_moderate">Žlutá výstraha</string>
+    <string name="ao_nivel_severe">Oranžová výstraha</string>
+    <string name="ao_nivel_extreme">Červená výstraha</string>
+    <string name="ao_cfg">Oficiální výstrahy před počasím</string>
+    <string name="ao_cfg_det">Karta nad každou aplikací, když národní meteorologická služba varuje před bouřkou, silným deštěm nebo větrem ve vašem okolí</string>
+</resources>

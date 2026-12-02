@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ao_titulo">Cảnh báo thời tiết · %s</string>
+    <string name="ao_corpo">%1$s · %2$s, đến %3$s</string>
+    <string name="ao_nivel_minor">Thông báo</string>
+    <string name="ao_nivel_moderate">Cảnh báo vàng</string>
+    <string name="ao_nivel_severe">Cảnh báo cam</string>
+    <string name="ao_nivel_extreme">Cảnh báo đỏ</string>
+    <string name="ao_cfg">Cảnh báo thời tiết chính thức</string>
+    <string name="ao_cfg_det">Một thẻ phía trên mọi ứng dụng khi cơ quan khí tượng quốc gia cảnh báo bão, mưa lớn hoặc gió ở khu vực của bạn</string>
+</resources>

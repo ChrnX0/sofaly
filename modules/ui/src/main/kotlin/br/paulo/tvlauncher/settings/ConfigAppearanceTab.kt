@@ -23,6 +23,7 @@ import br.paulo.tvlauncher.home.PacoteIconesRegras
 import br.paulo.tvlauncher.home.SonsCruz
 import br.paulo.tvlauncher.weather.RainChance
 import br.paulo.tvlauncher.weather.AvisoChuva
+import br.paulo.tvlauncher.weather.AvisoOficial
 import br.paulo.tvlauncher.weather.AvisoTemperatura
 import br.paulo.tvlauncher.weather.LocalClima
 
@@ -224,6 +225,13 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
         linhaTemp.ligado(AvisoTemperatura.ligado(this))
     }
     c.addView(linhaTemp, lp())
+    // Aviso OFICIAL de tempo severo (AvisoOficial.kt, INMET): tempestade, chuva forte e vento da defesa civil.
+    lateinit var linhaOficial: LinhaCfg
+    linhaOficial = linha(getString(R.string.ao_cfg), getString(R.string.ao_cfg_det), chave = AvisoOficial.ligado(this)) {
+        AvisoOficial.definirLigado(this, !AvisoOficial.ligado(this))
+        linhaOficial.ligado(AvisoOficial.ligado(this))
+    }
+    c.addView(linhaOficial, lp())
     // Como a chance de chuva aparece: número, palavra ou os dois (RainChance, 24/11/2026). OK anda em roda.
     lateinit var linhaChance: LinhaCfg
     linhaChance = linha(getString(R.string.rc_titulo), RainChance.nomeModo(this, RainChance.modo(this)), seta = true) {

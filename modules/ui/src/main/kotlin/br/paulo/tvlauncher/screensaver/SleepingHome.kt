@@ -586,6 +586,9 @@ class SleepingHome(private val ctx: Context) {
     }
 
     private fun linhaAr(f: ForecastData): View = linhaBase().apply {
+        // Topo, não centro: só "Qualidade do ar" tem a 3ª linha (a nota), e centrada ela empurrava Pressão e Visibilidade
+        // meia linha para baixo (rótulos fora da mesma altura; varredura de design 02/12/2026, foto descanso-en-7).
+        gravity = Gravity.TOP
         val lp = { LinearLayout.LayoutParams(0, -2, 1f) }
         f.aqi?.let { a -> val (rot, cor) = ForecastText.aqi(ctx, a); addView(celula(ctx.getString(R.string.pv_ar), "$a", rot, cor), lp()) }
         addView(celula(ctx.getString(R.string.pv_pressao), "${Math.round(f.pressao).toInt()} hPa", null), lp())

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ao_titulo">Peringatan cuaca · %s</string>
+    <string name="ao_corpo">%1$s · %2$s, hingga %3$s</string>
+    <string name="ao_nivel_minor">Pemberitahuan</string>
+    <string name="ao_nivel_moderate">Peringatan kuning</string>
+    <string name="ao_nivel_severe">Peringatan oranye</string>
+    <string name="ao_nivel_extreme">Peringatan merah</string>
+    <string name="ao_cfg">Peringatan cuaca resmi</string>
+    <string name="ao_cfg_det">Kartu di atas aplikasi apa pun saat layanan cuaca nasional memperingatkan badai, hujan lebat, atau angin di wilayah Anda</string>
+</resources>

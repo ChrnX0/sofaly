@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ao_titulo">Vejrvarsel · %s</string>
+    <string name="ao_corpo">%1$s · %2$s, til %3$s</string>
+    <string name="ao_nivel_minor">Besked</string>
+    <string name="ao_nivel_moderate">Gult varsel</string>
+    <string name="ao_nivel_severe">Orange varsel</string>
+    <string name="ao_nivel_extreme">Rødt varsel</string>
+    <string name="ao_cfg">Officielle vejrvarsler</string>
+    <string name="ao_cfg_det">Et kort over alle apps, når den nationale vejrtjeneste advarer om uvejr, kraftig regn eller vind i dit område</string>
+</resources>
