@@ -541,6 +541,7 @@ object ObserverTv {
         runCatching { SofyRecipesTv.daily(app, now) }.onFailure { Log.w(TAG, "receitas: $it") }   // rede de Sofys, passo 4 (sombra)
         runCatching { SofyNormsTv.daily(app, now) }.onFailure { Log.w(TAG, "padrões da casa: $it") }   // plano D, passo 2
         SofyLessonsTv.scanExits(app)   // lições da caça: travou sem foco, processo que não subiu, auxiliar morto por memória
+        SofyLessonsTv.scanBus(app)     // lições da caça: contador do PIN que volta para trás (#936)
     }
 
     /** A parte do autoexame que mexe no estado do ObserverTv. false = ainda não era hora. */

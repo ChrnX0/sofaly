@@ -165,6 +165,7 @@ internal fun ConfigLauncherActivity.lerTentativas() = TentativasPin.Estado(prefs
 
 internal fun ConfigLauncherActivity.gravarTentativas(e: TentativasPin.Estado) =
     prefsPin.edit().putInt("erros", e.erros).putLong("ate", e.bloqueadoAte).putLong("ultimo", e.ultimoErro).apply()
+        .also { br.paulo.tvlauncher.family.PinTrail.saved(this, br.paulo.tvlauncher.Prefs.CONFIG_PIN, e) }   // a Sofy confere se o contador volta
 
 internal fun ConfigLauncherActivity.pedirPinParental(titulo: String = getString(R.string.cl_pin_parental), acao: () -> Unit) {
     if (!PainelArmazem.temPin(this)) { acao(); return }

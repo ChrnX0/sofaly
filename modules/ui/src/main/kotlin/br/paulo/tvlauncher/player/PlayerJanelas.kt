@@ -26,6 +26,7 @@ class PlayerJanelas(private val act: Activity) {
     private fun lerTentativas() = TentativasPin.Estado(prefsPin.getInt("erros", 0), prefsPin.getLong("ate", 0), prefsPin.getLong("ultimo", 0))
     private fun gravarTentativas(e: TentativasPin.Estado) =
         prefsPin.edit().putInt("erros", e.erros).putLong("ate", e.bloqueadoAte).putLong("ultimo", e.ultimoErro).apply()
+            .also { br.paulo.tvlauncher.family.PinTrail.saved(act, "player_pin", e) }   // a Sofy confere se o contador volta para trás
 
     /** Pede o termo de busca. `aoBuscar` recebe o texto já sem espaços nas pontas (vazio = desistiu). */
     fun buscar(ultimo: String, aoBuscar: (String) -> Unit) {

@@ -138,6 +138,7 @@ object PerfilCriancaTv {
         val p = act.getSharedPreferences(PREFS_PIN, Context.MODE_PRIVATE)
         fun ler() = TentativasPin.Estado(p.getInt("erros", 0), p.getLong("ate", 0), p.getLong("ultimo", 0))
         fun gravar(e: TentativasPin.Estado) = p.edit().putInt("erros", e.erros).putLong("ate", e.bloqueadoAte).putLong("ultimo", e.ultimoErro).apply()
+            .also { PinTrail.saved(act, PREFS_PIN, e) }   // a Sofy confere se o contador volta para trás
         val espera = TentativasPin.espera(ler(), System.currentTimeMillis())
         if (espera > 0) {
             TvNotice.quick(act, titulo, act.getString(R.string.player_pin_espere, TentativasPin.minutos(espera)), 5)

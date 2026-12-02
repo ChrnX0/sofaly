@@ -47,6 +47,11 @@ object SofyScreenCheckTv {
         "ajuda" to br.paulo.tvlauncher.AjudaActivity::class.java.name,
         "sobre" to br.paulo.tvlauncher.AboutActivity::class.java.name,
     )
+    /**
+     * A HOME entra em TODA rodada, antes das outras (lição da caça, 02/12/2026: a hora da ilha por cima de "Rede" só foi
+     * vista por uma pessoa). O que achar nela fica em sombra ([SofyLessons.Lesson.HOME_SCREEN_DEFECT]), sem caso nem issue.
+     */
+    private val HOME: Pair<String, Class<*>> = "home" to br.paulo.tvlauncher.MainActivity::class.java
     private const val ESPERA_MS = 2_500L
     /** Quanto esperar uma tela aberta (ou a nossa HOME) aparecer na frente. */
     private const val FRENTE_MS = 6_000L
@@ -75,7 +80,7 @@ object SofyScreenCheckTv {
         if (p.getString("telas_dia", "") == hoje) return false
         p.edit().putString("telas_dia", hoje).apply()
         val i = p.getInt("telas_i", 0)
-        val lista = (0 until POR_NOITE).map { TELAS[(i + it) % TELAS.size] }
+        val lista = listOf(HOME) + (0 until POR_NOITE).map { TELAS[(i + it) % TELAS.size] }
         p.edit().putInt("telas_i", i + POR_NOITE).apply()
         Fundo.rodar("sofy-telas") { rodada(app, s, lista) }
         return true
@@ -90,8 +95,8 @@ object SofyScreenCheckTv {
         val app = ctx.applicationContext
         val s = TvAccessibility.service ?: return "sem acessibilidade"
         if (!paradaDeVerdade(app)) return "a TV está em uso: só com a tela apagada ou o protetor"
-        val lista = TELAS.filter { nomes.isEmpty() || it.first in nomes }
-        if (lista.isEmpty()) return "telas: " + TELAS.joinToString(",") { it.first }
+        val lista = (listOf(HOME) + TELAS).filter { nomes.isEmpty() || it.first in nomes }
+        if (lista.isEmpty()) return "telas: " + (listOf(HOME) + TELAS).joinToString(",") { it.first }
         Fundo.rodar("sofy-telas-agora") { rodada(app, s, lista) }
         return "conferindo ${lista.size} telas: " + lista.joinToString(",") { it.first }
     }
@@ -276,6 +281,14 @@ object SofyScreenCheckTv {
 
     private fun analisar(app: Context, tela: SofyScreenCheck.Tela) {
         val nome = tela.nome
+        if (nome == HOME.first) {
+            // Em sombra: só a lição, com os tipos de defeito (sem o texto: a HOME mostra nomes da casa), sem IA e sem caso.
+            val achados = SofyScreenCheck.conferir(tela)
+            if (achados.isEmpty()) { Log.i(TAG, "home: ok (${tela.caixas.size} textos)"); return }
+            Log.w(TAG, SofyScreenCheck.resumo(nome, achados))
+            SofyLessonsTv.note(app, SofyLessons.Lesson.HOME_SCREEN_DEFECT, SofyLessons.screenDetail(achados.map { it.defeito.name }))
+            return
+        }
         // Revisor noturno (plano D, passo 3): regras aprendidas + IA do dono olhando o que a tela DIZ.
         runCatching { SofyRulesTv.onScreen(app, nome, tela.caixas.map { it.texto }) }.onFailure { Log.w(TAG, "revisor: $it") }
         // O que a Revisão ensinou (#502): o SENTIDO do que a tela diz (feriado de fora, evento repetido, "498783 h", 140%).

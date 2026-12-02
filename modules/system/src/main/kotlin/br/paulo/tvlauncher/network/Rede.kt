@@ -28,8 +28,9 @@ object Rede {
 
     @Suppress("DEPRECATION")
     fun medir(contexto: Context): Resultado {
-        val wifi = contexto.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
-        val info = wifi.connectionInfo
+        // as?: aparelho só com cabo (sem Wi-Fi no hardware) devolve null aqui (caça 02/12).
+        val wifi = contexto.applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager
+        val info = wifi?.connectionInfo
         val dbm = info?.rssi ?: -127
         val mbps = info?.linkSpeed ?: 0
         val ms = latenciaMs()

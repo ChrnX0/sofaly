@@ -74,6 +74,53 @@ class SofyLessonsTest {
         assertTrue(SofyLessons.report(b2).contains("aposta em sombra reboot (acertos 1"))
     }
 
+    private fun ev(at: Long, kind: String, detail: String) = SofyBus.Event(at, SofyBus.Source.SOFY, kind, ok = true, detail = detail)
+
+    @Test fun contadorDoPinQueVoltaParaTras() {
+        // #936: o principal contou 5 e 6; o :browser, com a cópia velha, gravou 1 por cima.
+        val voltou = SofyLessons.pinWentBack(listOf(
+            ev(1_000, "pin_wrong", "config_pin:5"), ev(2_000, "pin_wrong", "config_pin:6"), ev(3_000, "pin_wrong", "config_pin:1")))
+        assertEquals(listOf(SofyLessons.PinBack(3_000, "config_pin", 6, 1)), voltou)
+    }
+
+    @Test fun contadorDoPinNormalNaoAcusa() {
+        val h = 60 * 60_000L
+        val normal = listOf(
+            ev(1, "pin_wrong", "config_pin:1"), ev(2, "pin_wrong", "config_pin:2"),
+            ev(3, "pin_ok", "config_pin"), ev(4, "pin_wrong", "config_pin:1"),   // acertou no meio: voltar a 1 é certo
+            ev(5, "pin_wrong", "player_pin:1"),                                   // outra área conta sozinha
+            ev(6, "pin_wrong", "config_pin:2"),
+            ev(6 + 25 * h, "pin_wrong", "config_pin:1"))                          // um dia sem errar: esqueceu sozinho
+        assertTrue(SofyLessons.pinWentBack(normal).isEmpty())
+    }
+
+    @Test fun homeGuardaSoOTipoDoDefeito() {
+        assertEquals("cortado 1, sobreposto 2", SofyLessons.screenDetail(listOf("SOBREPOSTO", "CORTADO", "SOBREPOSTO")))
+    }
+
+    @Test fun painelMudandoSemPin() {
+        // #931: "descongelar" pediu o PIN uma vez (403 precisaPin) e depois passou para uma sessão sem PIN.
+        val r = SofyLessons.panelRoute("POST", "/api/apps/descongelar")!!
+        var (l, acusou) = SofyLessons.panelSaw(emptySet(), r, 403, pinRefused = true, elevated = false, bodyHasPin = false)
+        assertTrue(!acusou && r in l)
+        acusou = SofyLessons.panelSaw(l, r, 200, pinRefused = false, elevated = false, bodyHasPin = false).second
+        assertTrue("passou sem PIN", acusou)
+        assertEquals("POST /api/apps", SofyLessons.panelFamily(r))
+    }
+
+    @Test fun painelComPinNaoAcusa() {
+        val r = SofyLessons.panelRoute("POST", "/api/apps/descongelar")!!
+        val l = setOf(r)
+        assertTrue("sessão elevada", !SofyLessons.panelSaw(l, r, 200, false, elevated = true, bodyHasPin = false).second)
+        assertTrue("PIN no próprio pedido", !SofyLessons.panelSaw(l, r, 200, false, elevated = false, bodyHasPin = true).second)
+        assertTrue("rota nunca recusada", !SofyLessons.panelSaw(emptySet(), r, 200, false, false, false).second)
+        assertTrue("recusou de novo", !SofyLessons.panelSaw(l, r, 403, true, false, false).second)
+        assertNull("ideias dependem do corpo", SofyLessons.panelRoute("POST", "/api/ideias/x"))
+        assertNull("cena tem token próprio", SofyLessons.panelRoute("GET", "/cena/abc"))
+        // O detalhe nunca leva nome de arquivo do caminho.
+        assertEquals("GET /api/arquivos", SofyLessons.panelFamily(SofyLessons.panelRoute("GET", "/api/arquivos/fotos/ferias.jpg")!!))
+    }
+
     @Test fun licaoNaoAbreCasoDeConserto() {
         // Sombra de verdade: o evento do barramento não vira caso no SofyRepair (nenhuma ferramenta roda).
         val e = SofyBus.Event(1L, SofyBus.Source.SOFY, "lesson_install_system_memory", ok = false, detail = "x")

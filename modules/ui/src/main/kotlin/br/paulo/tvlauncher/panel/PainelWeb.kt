@@ -595,7 +595,12 @@ object PainelWeb {
                     req.caminho !in ROTAS_FLUXO && !req.caminho.startsWith("/cena/") && req.corpo.isNotEmpty() &&
                         !ChecagensPainel.jsonRaso(req.corpoTexto()) -> erro(400, "JSON inválido")
                     else -> try {
-                        rotear(req, ip, https)
+                        // Sofy (lição do #931): rota que já pediu o PIN não pode dar certo depois sem ele. Só observa.
+                        val elevada = sessoes.elevada(PainelHttp.cookie(req.cabecalho("cookie"), COOKIE))
+                        rotear(req, ip, https).also { r ->
+                            runCatching { br.paulo.tvlauncher.observer.SofyLessonsTv.panelSaw(app, req.metodo, req.caminho, r.codigo, r.corpo, elevada) {
+                                if (req.caminho in ROTAS_FLUXO) null else req.corpoTexto() } }
+                        }
                     } catch (e: StackOverflowError) {
                         // Defesa em profundidade: um leitor recursivo (JSON) que escapou do jsonRaso. É Error, não
                         // Exception: sem este catch subiria até o tratador do Android e fecharia o launcher inteiro.
