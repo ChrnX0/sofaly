@@ -1794,7 +1794,7 @@ object PainelWeb {
                 if (r == TvNotice.Result.SHOWN || r == TvNotice.Result.KEPT) json(200, JSONObject().put("ok", true).put("feito", "recado"))
                 else erro(409, "a acessibilidade do launcher está desligada na TV: sem ela o recado não aparece")
             }
-            else -> PainelControle.abrirLink(app, d.valor)?.let { erro(409, it) }
+            else -> (if (d.tipo == Compartilhar.Tipo.LINK) PainelControle.abrirNoNavegador(app, d.valor) else PainelControle.abrirLink(app, d.valor))?.let { erro(409, it) }
                 ?: json(200, JSONObject().put("ok", true).put("feito", if (d.tipo == Compartilhar.Tipo.YOUTUBE) "youtube" else "link"))
         }
     }

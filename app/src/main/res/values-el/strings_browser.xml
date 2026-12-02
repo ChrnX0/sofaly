@@ -25,4 +25,8 @@
     <string name="browser_kids_pin">PIN γονέων για να επιτραπεί ο ιστότοπος</string>
     <string name="browser_insecure">Μη ασφαλές · %1$s</string>
     <string name="browser_ssl_error">%1$s: μη έγκυρο πιστοποιητικό, η σελίδα αποκλείστηκε</string>
+    <string name="browser_send_phone">Αποστολή στο κινητό</string>
+    <string name="browser_send_phone_msg">Στρέψτε την κάμερα του κινητού στον κωδικό για να ανοίξει εκεί το %1$s.</string>
+    <string name="browser_send_phone_none">Ανοίξτε πρώτα μια ιστοσελίδα</string>
+    <string name="browser_send_phone_long">Η διεύθυνση είναι πολύ μεγάλη για κωδικό</string>
 </resources>

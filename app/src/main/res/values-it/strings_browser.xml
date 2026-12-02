@@ -25,4 +25,8 @@
     <string name="browser_kids_pin">PIN dei genitori per consentire questo sito</string>
     <string name="browser_insecure">Non sicuro · %1$s</string>
     <string name="browser_ssl_error">%1$s: certificato non valido, pagina bloccata</string>
+    <string name="browser_send_phone">Invia al telefono</string>
+    <string name="browser_send_phone_msg">Inquadra il codice con la fotocamera del telefono per aprire %1$s lì.</string>
+    <string name="browser_send_phone_none">Apri prima una pagina web</string>
+    <string name="browser_send_phone_long">Questo indirizzo è troppo lungo per un codice</string>
 </resources>

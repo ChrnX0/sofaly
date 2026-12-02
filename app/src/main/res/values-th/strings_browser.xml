@@ -25,4 +25,8 @@
     <string name="browser_kids_pin">PIN ผู้ปกครองเพื่ออนุญาตเว็บไซต์นี้</string>
     <string name="browser_insecure">ไม่ปลอดภัย · %1$s</string>
     <string name="browser_ssl_error">%1$s: ใบรับรองไม่ถูกต้อง บล็อกหน้านี้แล้ว</string>
+    <string name="browser_send_phone">ส่งไปที่โทรศัพท์</string>
+    <string name="browser_send_phone_msg">เล็งกล้องโทรศัพท์ไปที่โค้ดเพื่อเปิด %1$s บนโทรศัพท์</string>
+    <string name="browser_send_phone_none">เปิดหน้าเว็บก่อน</string>
+    <string name="browser_send_phone_long">ที่อยู่นี้ยาวเกินกว่าจะทำเป็นโค้ด</string>
 </resources>

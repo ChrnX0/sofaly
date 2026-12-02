@@ -25,4 +25,8 @@
     <string name="browser_kids_pin">Ouder-pincode om deze site toe te staan</string>
     <string name="browser_insecure">Niet veilig · %1$s</string>
     <string name="browser_ssl_error">%1$s: ongeldig certificaat, pagina geblokkeerd</string>
+    <string name="browser_send_phone">Naar telefoon sturen</string>
+    <string name="browser_send_phone_msg">Richt de camera van je telefoon op de code om %1$s daar te openen.</string>
+    <string name="browser_send_phone_none">Open eerst een webpagina</string>
+    <string name="browser_send_phone_long">Dit adres is te lang voor een code</string>
 </resources>

@@ -172,6 +172,21 @@ object PainelControle {
         catch (e: Exception) { "o Android não deixou abrir (${e.javaClass.simpleName})" }
     }
 
+    /**
+     * Abre um link http(s) no navegador do Sofaly (item 4 da fila do navegador, 02/12/2026): o link que veio do "compartilhar"
+     * do celular cai no navegador com cursor, cadeado, modo infantil e botão de vídeo, em vez de depender de qual app da TV
+     * se registrou para links. null = abriu; senão o motivo.
+     */
+    fun abrirNoNavegador(ctx: Context, link: String): String? {
+        if (!McpPoderRegras.linkValido(link)) return "link inválido"
+        AutoDesligar.atividade()
+        return try {
+            ctx.startActivity(android.content.Intent(ctx, br.paulo.tvlauncher.BrowserActivity::class.java)
+                .putExtra(br.paulo.tvlauncher.BrowserActivity.EXTRA_URL, link)
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)); null
+        } catch (e: Exception) { "o Android não deixou abrir (${e.javaClass.simpleName})" }
+    }
+
     // ---------------------------------------------------------------- apps: abrir, parar, limpar dados
 
     fun abrir(ctx: Context, pacote: String): String? {

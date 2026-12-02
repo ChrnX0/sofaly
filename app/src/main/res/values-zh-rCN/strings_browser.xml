@@ -25,4 +25,8 @@
     <string name="browser_kids_pin">允许此网站需要家长 PIN</string>
     <string name="browser_insecure">不安全 · %1$s</string>
     <string name="browser_ssl_error">%1$s：证书无效，页面已被拦截</string>
+    <string name="browser_send_phone">发送到手机</string>
+    <string name="browser_send_phone_msg">用手机相机对准二维码，即可在手机上打开 %1$s。</string>
+    <string name="browser_send_phone_none">请先打开一个网页</string>
+    <string name="browser_send_phone_long">此地址太长，无法生成二维码</string>
 </resources>

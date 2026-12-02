@@ -25,4 +25,8 @@
     <string name="browser_kids_pin">Vanhempien PIN sivuston sallimiseen</string>
     <string name="browser_insecure">Ei suojattu · %1$s</string>
     <string name="browser_ssl_error">%1$s: virheellinen varmenne, sivu estetty</string>
+    <string name="browser_send_phone">Lähetä puhelimeen</string>
+    <string name="browser_send_phone_msg">Osoita puhelimen kamera koodiin avataksesi %1$s siellä.</string>
+    <string name="browser_send_phone_none">Avaa ensin verkkosivu</string>
+    <string name="browser_send_phone_long">Osoite on liian pitkä koodiksi</string>
 </resources>
