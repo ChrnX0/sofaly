@@ -12,11 +12,11 @@ import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.drawable.Drawable
 import android.media.tv.TvContract
-import android.util.LruCache
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.settings.Extras
+import br.paulo.tvlauncher.image.ImageCache
 import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.image.SampleSize
 
@@ -107,19 +107,13 @@ object AppChannels {
 
     // ------------------------------------------------------------------ capas
 
-    /** Capas já baixadas, reduzidas (~4 MB no total: a TV é de 32 bits e a HOME é medida). */
-    private val cache = object : LruCache<String, Bitmap>(4 * 1024 * 1024) { override fun sizeOf(k: String, v: Bitmap) = v.byteCount }
+    // Capas já baixadas, reduzidas, na memória única de imagens (ImageCache, refatoração G 02/12/2026; antes um cache
+    // próprio de 4 MB). A referência fraca do #1041 (capa que saiu do teto mas ainda está num cartão na tela volta sem
+    // decodificar de novo) agora é do ImageCache e vale para todas as imagens.
     private val pedidas = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap<String, Boolean>())
+    private fun chave(uri: String) = "channel|$uri"
 
-    /**
-     * As capas que saíram do cache mas ainda estão num cartão na tela (referência fraca). Sem isto, com mais cartões do
-     * que cabem nos 4 MB, um cartão novo da mesma capa (a coluna é refeita a cada troca de mundo) decodificava de novo
-     * e a mesma capa ficava duas vezes na memória (leveza da v483178: 26 capas, 14,8 MB; Revisão, 02/12/2026).
-     */
-    private val vivas = java.util.concurrent.ConcurrentHashMap<String, java.lang.ref.WeakReference<Bitmap>>()
-
-    fun capaPronta(uri: String): Bitmap? = cache.get(uri)
-        ?: vivas[uri]?.get()?.takeIf { !it.isRecycled }?.also { cache.put(uri, it) }
+    fun capaPronta(uri: String): Bitmap? = ImageCache.get(chave(uri))
 
     /** Busca a capa fora da tela (content://, android.resource:// ou https) e avisa em [pronta] (na thread de fundo). */
     fun pedirCapa(ctx: Context, uri: String, larguraPx: Int, pronta: (Bitmap) -> Unit) {
@@ -130,26 +124,19 @@ object AppChannels {
             try {
                 val bytes = if (uri.startsWith("http")) {
                     if (!uri.startsWith("https://")) return@rodar   // nada de http aberto
-                    Http.call(Http.Request(uri, connectMs = 6000, readMs = 8000)) { r ->
-                        if (r.code != 200) null else r.bytes(3_000_000, cut = false)
-                    }
+                    ImageCache.download(Http.Request(uri, connectMs = 6000, readMs = 8000), 3_000_000)
                 } else app.contentResolver.openInputStream(android.net.Uri.parse(uri))?.use { Http.readLimited(it, 3_000_000, false) }
                 val b = bytes ?: return@rodar
                 // Largura em potência de 2 e depois exatamente [larguraPx] (exactTarget): a capa fica do tamanho do cartão.
                 val bmp = Images.decodeSized("home/AppChannels", b, SampleSize.Mode.WIDTH_HALF, larguraPx, exactTarget = true) { w, _ -> w > 0 }
                     ?: return@rodar
-                cache.put(uri, bmp)
-                if (vivas.size > 200) vivas.entries.removeIf { it.value.get() == null }   // as que já morreram
-                vivas[uri] = java.lang.ref.WeakReference(bmp)
+                ImageCache.put(chave(uri), bmp)
                 pronta(bmp)
             } catch (e: Exception) {
                 android.util.Log.w("TvLauncher.Canais", "capa não veio: ${e.javaClass.simpleName}")
             } finally { pedidas.remove(uri) }
         }
     }
-
-    /** Pouca memória: solta as capas. */
-    fun soltar() = cache.evictAll()
 }
 
 /**
