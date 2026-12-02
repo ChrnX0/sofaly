@@ -342,8 +342,8 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
                 val atraso = StripHome.ESCALONA_MS * (col - ini)
                 if (visivel) {
                     k.raiz.animate().translationY(ty).alpha(1f).setStartDelay(atraso)
-                        .setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo).withLayer().withEndAction { k.raiz.animate().setStartDelay(0) }.start()   // withLayer: o card anda como textura (a troca de mundo ficou cara com todos juntos, #926)
-                    k.fora?.let { f -> f.animate().translationY(fy).alpha(1f).setStartDelay(atraso).setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo).withLayer()
+                        .setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo).withEndAction { k.raiz.animate().setStartDelay(0) }.start()   // withLayer: o card anda como textura (a troca de mundo ficou cara com todos juntos, #926)
+                    k.fora?.let { f -> f.animate().translationY(fy).alpha(1f).setStartDelay(atraso).setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo)
                         .withEndAction { f.animate().setStartDelay(0) }.start() }
                 } else k.raiz.translationY = ty
             }
