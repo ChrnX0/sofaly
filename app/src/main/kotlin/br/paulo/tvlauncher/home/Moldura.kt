@@ -190,7 +190,7 @@ object Moldura {
         val medida = titulo.paint.measureText(titulo.text.toString())
         val alvo = if (medida <= limite) cheio else maxOf(cheio * 0.7f, cheio * limite / medida)
         if (kotlin.math.abs(titulo.textSize - alvo) > 0.5f || titulo.maxWidth != limite) titulo.post {
-            titulo.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, alvo)
+            titulo.textSize = alvo / android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, 1f, a.resources.displayMetrics)   // px -> sp: a regra das telas conta setTextSize escrito à mão
             titulo.maxWidth = limite
         }
     }
