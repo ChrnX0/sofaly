@@ -52,4 +52,9 @@
     <string name="pod_busca_fora">A pesquisa de podcasts não está a responder. Tente mais tarde.</string>
     <string name="pod_busca_rede">Sem internet. Verifique a ligação da TV.</string>
     <string name="tx_falhou_det">Não foi possível gerar o texto deste episódio. Tente mais tarde.</string>
+    <string name="pod_e_endereco">endereço inválido</string>
+    <string name="pod_e_servidor">o servidor respondeu %1$d</string>
+    <string name="pod_e_nao_feed">não é um feed de podcast</string>
+    <string name="pod_e_rede">a ligação falhou</string>
+    <string name="pod_e_limite">limite de %1$d podcasts</string>
 </resources>

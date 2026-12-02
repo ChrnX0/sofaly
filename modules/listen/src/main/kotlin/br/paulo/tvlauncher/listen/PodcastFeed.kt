@@ -295,7 +295,8 @@ object PodcastFeed {
         if (s.isEmpty()) return 0
         val partes = s.split(':')
         if (partes.size > 3 || partes.any { it.isEmpty() || !it.all(Char::isDigit) || it.length > 6 }) return 0
-        return partes.fold(0) { acc, p -> acc * 60 + p.toInt() }.coerceAtMost(48 * 3600)
+        // Em Long e com piso: "999999:00:00" passava do Int e virava duração negativa (caça 02/12/2026)
+        return partes.fold(0L) { acc, p -> acc * 60 + p.toLong() }.coerceIn(0L, 48L * 3600).toInt()
     }
 
     private val FORMATOS = listOf("EEE, dd MMM yyyy HH:mm:ss Z", "EEE, dd MMM yyyy HH:mm:ss zzz", "dd MMM yyyy HH:mm:ss Z",

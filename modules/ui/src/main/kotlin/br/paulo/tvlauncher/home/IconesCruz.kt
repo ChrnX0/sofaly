@@ -910,8 +910,10 @@ class IconeCruz(val tipo: Tipo, val estilo: Estilo = Estilo.OBJETO) : Drawable()
             Tipo.AJUDA, Tipo.NAVEGADOR -> 0xFFD9CFC2.toInt()   // cinza quente (técnico, como as Configurações)
         }
 
-        /** Tipos ainda sem arte pronta nos conjuntos (Vintage, Joia...): desenham o traço da Linha (IconSetsTest). */
-        val SEM_ARTE = setOf(Tipo.FERRAMENTAS, Tipo.DESPERTADOR, Tipo.CASA, Tipo.CLIMA, Tipo.AJUSTE, Tipo.CONFIG, Tipo.PAINEL, Tipo.AJUDA, Tipo.NAVEGADOR)
+        /** Tipos ainda sem arte pronta em cada conjunto (Vintage, Foto...): desenham o traço da Linha (IconSetsTest). A Joia já tem os nove das Ferramentas (02/12/2026). */
+        fun semArte(pasta: String): Set<Tipo> =
+            if (pasta == "jewel") emptySet()
+            else setOf(Tipo.FERRAMENTAS, Tipo.DESPERTADOR, Tipo.CASA, Tipo.CLIMA, Tipo.AJUSTE, Tipo.CONFIG, Tipo.PAINEL, Tipo.AJUDA, Tipo.NAVEGADOR)
 
         /** A cor clara do traço (Símbolo/Duotom), também nos ícones de app do pacote embutido. */
         const val COR_TRACO = 0xFFFFF3E6.toInt()

@@ -42,6 +42,7 @@ import br.paulo.tvlauncher.settings.Fontes
 class AlarmeTocandoActivity : Activity() {
     companion object {
         const val EXTRA_TIMER = Timer.EXTRA_TIMER
+        private const val CHAVE_FILA = "filaDeToques"
     }
     private var timer = false
     private var nomeTimer = ""
@@ -100,12 +101,15 @@ class AlarmeTocandoActivity : Activity() {
     /**
      * Toques que chegaram enquanto esta tela já tocava (ex.: o timer acaba durante o alarme). A tela é "singleInstance":
      * o Android entrega o pedido novo em onNewIntent, na MESMA tela, e antes ele era ignorado (o timer se perdia).
-     * Agora fica na fila e abre logo depois que esta fechar.
+     * Agora fica na fila e abre logo depois que esta fechar. A fila atravessa a recriação da tela (a TV ligando pelo
+     * HDMI-CEC muda a configuração): antes ela se perdia ali e o timer que chegou durante o alarme não tocava (caça
+     * 02/12/2026, ângulo memória).
      */
     private val fila = ArrayList<Intent>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        restaurarFila(savedInstanceState)
         // Acende a tela mesmo com o Chromecast em standby e não deixa apagar enquanto toca.
         AcenderTela.em(this)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -146,7 +150,18 @@ class AlarmeTocandoActivity : Activity() {
     }
 
     // Recriada (TV ligando pelo HDMI-CEC): o nome do timer já saiu da lista em Timer.tocou, então vem daqui.
-    override fun onSaveInstanceState(out: Bundle) { super.onSaveInstanceState(out); out.putString("nomeTimer", nomeTimer) }
+    override fun onSaveInstanceState(out: Bundle) {
+        super.onSaveInstanceState(out); out.putString("nomeTimer", nomeTimer)
+        out.putParcelableArrayList(CHAVE_FILA, ArrayList(fila))
+    }
+
+    private fun restaurarFila(salvo: Bundle?) {
+        val l = salvo?.let {
+            if (android.os.Build.VERSION.SDK_INT >= 33) it.getParcelableArrayList(CHAVE_FILA, Intent::class.java)
+            else @Suppress("DEPRECATION") it.getParcelableArrayList<Intent>(CHAVE_FILA)
+        } ?: return
+        fila.clear(); fila.addAll(l)
+    }
 
     private fun montar(): View {
         val alarme = Despertador.listar(this).firstOrNull { it.id == id }

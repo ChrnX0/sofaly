@@ -40,4 +40,11 @@
     <string name="aa_unfreezing">Tinar %1$s…</string>
     <string name="aa_unfreeze_failed">Kunde inte tina %1$s: %2$s</string>
     <string name="aa_move_auto">Automatiskt</string>
+    <string name="mo_nao_encontrado">appen hittades inte</string>
+    <string name="mo_protegido">systemet eller launchern är beroende av den</string>
+    <string name="mo_wifi">den skapade hemmets sparade wifi-nätverk, att dölja den skulle radera nätverket</string>
+    <string name="mo_sem_dono">launchern är inte TV:ns ägare (Device Owner)</string>
+    <string name="mo_sem_dono_shell">kräver Device Owner eller launcherns egna parkopplade skal</string>
+    <string name="mo_sem_resposta">Android svarade inte</string>
+    <string name="mo_recusou">Android vägrade</string>
 </resources>

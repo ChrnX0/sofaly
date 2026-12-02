@@ -1,5 +1,10 @@
 // Painel em id (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Backup noturno ligado.":"Cadangan malam aktif.",
+"Backup noturno desligado.":"Cadangan malam nonaktif.",
+"Filtro salvo.":"Filter disimpan.",
+"Salvo. A TV procura no guia em alguns segundos; abra esta aba de novo para ver os lembretes.":"Disimpan. TV mencari di panduan dalam beberapa detik; buka tab ini lagi untuk melihat pengingat.",
+"leitor de QR não carregou":"pembaca QR tidak termuat",
 "esse aparelho já não tem acesso":"perangkat ini tidak punya akses lagi",
 "noite da casa":"malam di rumah",
 "celular pareado para usar de fora de casa":"ponsel dipasangkan untuk dipakai di luar rumah",
@@ -2349,6 +2354,8 @@ traduzirPainelCom({T:{
 "não consegui criar o perfil":"tidak bisa membuat profil",
 "não consegui apagar o perfil":"tidak bisa menghapus profil",
 },P:[
+["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 file terkirim."],
+["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 akan bisa melakukan di TV apa yang dilakukan adb."],
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","Berlaku sampai $1. Sidik jari (cocokkan dengan yang ada di panel pada perangkat lain):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","Tersisa $1 hari sebelum kedaluwarsa. Buat yang baru di panel (Akses jarak jauh, kartu \"Pasang sebagai aplikasi (https)\") lalu pasang lagi."],
 ["^Se\\ o\\ nome\\ (.+?)\\ não\\ abrir,\\ o\\ roteador\\ não\\ conhece\\ esse\\ nome\\.\\ Use\\ este\\ endereço:$","Jika nama $1 tidak terbuka, router tidak mengenal nama itu. Gunakan alamat ini:"],

@@ -540,8 +540,7 @@
     <string name="rede_smb_titulo">साझा फ़ोल्डर</string>
     <string name="rede_smb_explica">Windows जैसा पता: \\\\server\\folder (जैसे \\\\192.168.0.10\\Movies)। ख़ाली यूज़रनेम और पासवर्ड = मेहमान।</string>
     <string name="rede_smb_endereco">\\\\server\\folder</string>
-    <string name="rede_smb_endereco_erro">सर्वर या फ़ोल्डर नहीं है (जैसे \\\
-AS\\Movies)।</string>
+    <string name="rede_smb_endereco_erro">सर्वर या फ़ोल्डर नहीं है (जैसे \\\\NAS\\Movies)।</string>
     <string name="rede_smb_usuario">यूज़रनेम (वैकल्पिक)</string>
     <string name="rede_smb_senha">पासवर्ड (वैकल्पिक)</string>
     <string name="rede_jf_explica">%1$s सर्वर का पता (जैसे 192.168.0.10 या nas:8096), यूज़रनेम और पासवर्ड। पासवर्ड TV पर सेव नहीं होता।</string>

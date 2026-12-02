@@ -52,4 +52,9 @@
     <string name="pod_busca_fora">Wyszukiwanie podcastów nie odpowiada. Spróbuj później.</string>
     <string name="pod_busca_rede">Brak internetu. Sprawdź połączenie telewizora.</string>
     <string name="tx_falhou_det">Nie udało się utworzyć tekstu tego odcinka. Spróbuj później.</string>
+    <string name="pod_e_endereco">nieprawidłowy adres</string>
+    <string name="pod_e_servidor">serwer odpowiedział %1$d</string>
+    <string name="pod_e_nao_feed">to nie jest kanał podcastu</string>
+    <string name="pod_e_rede">połączenie nie powiodło się</string>
+    <string name="pod_e_limite">limit %1$d podcastów</string>
 </resources>

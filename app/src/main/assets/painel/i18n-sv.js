@@ -1,5 +1,10 @@
 // Painel em sv (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Backup noturno ligado.":"Nattlig säkerhetskopia på.",
+"Backup noturno desligado.":"Nattlig säkerhetskopia av.",
+"Filtro salvo.":"Filter sparat.",
+"Salvo. A TV procura no guia em alguns segundos; abra esta aba de novo para ver os lembretes.":"Sparat. TV:n söker i guiden om några sekunder; öppna fliken igen för att se påminnelserna.",
+"leitor de QR não carregou":"QR-läsaren laddades inte",
 "esse aparelho já não tem acesso":"den här enheten har inte längre åtkomst",
 "noite da casa":"natt hemma",
 "celular pareado para usar de fora de casa":"telefon parkopplad för användning hemifrån",
@@ -2349,6 +2354,8 @@ traduzirPainelCom({T:{
 "não consegui criar o perfil":"kunde inte skapa profilen",
 "não consegui apagar o perfil":"kunde inte radera profilen",
 },P:[
+["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 fil(er) skickade."],
+["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 kommer att kunna göra på TV:n det som adb gör."],
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","Giltigt till $1. Fingeravtryck (jämför med det i panelen på en annan enhet):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","$1 dagar kvar innan det går ut. Skapa ett nytt i panelen (Fjärråtkomst, kortet \"Installera som app (https)\") och installera det igen."],
 ["^Se\\ o\\ nome\\ (.+?)\\ não\\ abrir,\\ o\\ roteador\\ não\\ conhece\\ esse\\ nome\\.\\ Use\\ este\\ endereço:$","Om namnet $1 inte öppnas känner routern inte till det namnet. Använd den här adressen:"],
@@ -2546,7 +2553,7 @@ traduzirPainelCom({T:{
 ["^em\\ (.+?)\\ dias$","om $1 dagar"],
 ["^fora\\ há\\ (.+?)$","nere sedan $1"],
 ["^Túnel:\\ (.+?)$","Tunnel: $1"],
-["^([\\d.]+(?:\\ [KMGT]?B)?)\\ de\\ ([\\d.]+(?:\\ [KMGT]?B)?)$","$1 av $2"],
+["^([\\d.,]+(?:\\ [KMGT]?B)?)\\ de\\ ([\\d.,]+(?:\\ [KMGT]?B)?)$","$1 av $2"],
 ["^TV: (.+)$","TV: $1"],
 ["^Usado há (\\d+) min\\.$","Använd för $1 min sedan."],
 ["^Usado há (\\d+) h\\.$","Använd för $1 tim sedan."],

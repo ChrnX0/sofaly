@@ -170,6 +170,9 @@ object ClimaMet {
         val local = SimpleDateFormat("yyyy-MM-dd'T'HH:mm", Locale.US).apply { timeZone = fuso }
         val soDia = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { timeZone = fuso }
         fun t(c: Double) = if (fahrenheit) c * 9 / 5 + 32 else c
+        // Valor que faltou (NaN) vai como null: JSONArray.put(NaN) lança, e um só passo sem air_temperature derrubava a
+        // previsão inteira (caça 02/12/2026). O Forecast.parse lê com optDouble, que devolve NaN para null.
+        fun num(c: Double): Any = if (c.isNaN()) org.json.JSONObject.NULL else t(c)
 
         val serie = met.properties.timeseries
         val passos = serie.mapNotNull { o ->
@@ -207,6 +210,7 @@ object ClimaMet {
         val chances = suavizar(brutas)
         var ms = meiaNoite
         var idx = 0
+        var ultimaTemp = Double.NaN
         while (porDia.size <= dias && ms < ultimoMs) {
             val p = passoEm(ms)
             val cod = codigoWmo(p.simbolo)
@@ -215,6 +219,7 @@ object ClimaMet {
             val dataLocal = soDia.format(java.util.Date(ms))
             val temp = p.inst.airTemperature ?: Double.NaN
             val a = porDia.getOrPut(dataLocal) { Acum() }
+            if (!temp.isNaN()) ultimaTemp = temp
             if (porDia.size > dias) break
             if (!temp.isNaN()) { a.max = if (a.max.isNaN()) temp else maxOf(a.max, temp); a.min = if (a.min.isNaN()) temp else minOf(a.min, temp) }
             a.chances += chance
@@ -223,10 +228,11 @@ object ClimaMet {
             if (hora in 6..20) a.codigo = maxOf(a.codigo, cod)   // o tempo "do dia": o pior entre 6 h e 20 h
             if (ms >= inicio && hTempo.length() < total) {
                 hTempo.put(local.format(java.util.Date(ms)))
-                hTemp.put(t(temp)); hChance.put(chance); hCod.put(cod)
+                // passo sem temperatura: repete a anterior (as telas arredondam NaN para 0°); sem nenhuma, null
+                hTemp.put(num(ultimaTemp)); hChance.put(chance); hCod.put(cod)
                 hVento.put((p.inst.windSpeed ?: 0.0) * 3.6)   // m/s -> km/h (a unidade da Open-Meteo)
                 hVis.put(visibilidade(p.inst.fogAreaFraction ?: Double.NaN))
-                hOrv.put(t(p.inst.dewPointTemperature ?: temp))
+                hOrv.put(num(p.inst.dewPointTemperature ?: ultimaTemp))
                 hUv.put(p.inst.ultravioletIndexClearSky ?: 0.0)
             }
             ms += 3_600_000L
@@ -244,7 +250,8 @@ object ClimaMet {
         val dNascer = JSONArray(); val dPor = JSONArray(); val dMm = JSONArray()
         for ((data, a) in porDia.entries.take(dias)) {
             if (a.max.isNaN()) continue
-            dTempo.put(data); dMax.put(t(a.max)); dMin.put(t(a.min))
+            // só a máxima chegou (bloco de 6 h sem a mínima): o dia fica com uma temperatura só, sem NaN
+            dTempo.put(data); dMax.put(t(a.max)); dMin.put(t(if (a.min.isNaN()) a.max else a.min))
             dCod.put(if (a.codigo >= 0) a.codigo else 3)
             // Meio-termo entre o pico e a média, a mesma régua de FaixaDias.chanceDoDia.
             val pico = a.chances.maxOrNull() ?: 0; val media = if (a.chances.isEmpty()) 0 else a.chances.sum() / a.chances.size

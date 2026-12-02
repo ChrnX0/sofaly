@@ -27,6 +27,17 @@ class ClimaMetTest {
         }
     }
 
+    /** Caça 02/12/2026: um passo sem air_temperature lançava em JSONArray.put(NaN) e a TV ficava sem previsão nenhuma. */
+    @Test fun passoSemTemperaturaNaoDerrubaAPrevisao() {
+        val bruto = JSONObject(javaClass.getResource("/clima/met-brasilia.json")!!.readText())
+        val serie = bruto.getJSONObject("properties").getJSONArray("timeseries")
+        for (i in 3..6) serie.getJSONObject(i).getJSONObject("data").getJSONObject("instant").getJSONObject("details").remove("air_temperature")
+        val j = ClimaMet.converter(MetJson.parse(bruto.toString()), agora, fuso, -15.79, -47.88, FaixaDias.DIAS, desdeAgora = false, fahrenheit = false)
+        val h = j.getJSONObject("hourly").getJSONArray("temperature_2m")
+        assertTrue(h.length() > 24)
+        for (k in 0 until h.length()) assertTrue("hora $k sem temperatura", !h.isNull(k) && !h.getDouble(k).isNaN())
+    }
+
     @Test fun simbolosViramCodigosWmo() {
         assertEquals(0, ClimaMet.codigoWmo("clearsky_day"))
         assertEquals(1, ClimaMet.codigoWmo("fair_night"))

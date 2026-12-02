@@ -40,4 +40,11 @@
     <string name="aa_unfreezing">Sulatetaan %1$s…</string>
     <string name="aa_unfreeze_failed">%1$s:n sulattaminen epäonnistui: %2$s</string>
     <string name="aa_move_auto">Automaattinen</string>
+    <string name="mo_nao_encontrado">sovellusta ei löytynyt</string>
+    <string name="mo_protegido">järjestelmä tai launcher tarvitsee sitä</string>
+    <string name="mo_wifi">se loi kodin tallennetun Wi-Fi-verkon, ja sen piilottaminen poistaisi verkon</string>
+    <string name="mo_sem_dono">launcher ei ole television omistaja (Device Owner)</string>
+    <string name="mo_sem_dono_shell">vaatii Device Ownerin tai launcherin oman paritetun shellin</string>
+    <string name="mo_sem_resposta">Android ei vastannut</string>
+    <string name="mo_recusou">Android kieltäytyi</string>
 </resources>

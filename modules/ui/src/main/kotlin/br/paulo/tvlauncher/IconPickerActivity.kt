@@ -32,7 +32,18 @@ import java.util.concurrent.Executors
  */
 class IconPickerActivity : Activity() {
     private val leitor = Executors.newSingleThreadExecutor { r -> Thread(r, "IconPicker").apply { isDaemon = true } }
-    private val cache = LruCache<String, Drawable>(160)
+    /**
+     * Medido em KB, não em quantidade: o ícone de pacote pode vir em 512x512 (1 MB cada), e 160 deles passavam de
+     * 150 MB na TV de 32 bits (caça 02/12/2026, ângulo memória). 12 MB cabem ~100 ícones de 192 px.
+     */
+    private val cache = object : LruCache<String, Drawable>(12 * 1024) {
+        override fun sizeOf(key: String, value: Drawable): Int {
+            val bmp = (value as? android.graphics.drawable.BitmapDrawable)?.bitmap
+            val bytes = bmp?.allocationByteCount?.toLong()
+                ?: value.intrinsicWidth.coerceAtLeast(1).toLong() * value.intrinsicHeight.coerceAtLeast(1) * 4
+            return (bytes / 1024).coerceIn(1, Int.MAX_VALUE.toLong()).toInt()
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

@@ -13,8 +13,8 @@ object Config {
     //     BuildConfig que o Gradle gera. Sem o arquivo: sem cidade, coordenadas 0/0, Celsius, estação automática.
     //     Para mudar: edite o pessoal.properties (modelo em pessoal.properties.exemplo) e recompile.
     //     Desde a refatoração G (27/11/2026) estes valores moram no módulo :weather (WeatherConfig); aqui só apontam para lá.
-    val LATITUDE: Double = WeatherConfig.LATITUDE
-    val LONGITUDE: Double = WeatherConfig.LONGITUDE
+    val LATITUDE: Double get() = WeatherConfig.LATITUDE   // getter: a reserva muda quando o clima acha o ponto
+    val LONGITUDE: Double get() = WeatherConfig.LONGITUDE
     val USAR_FAHRENHEIT: Boolean = WeatherConfig.USAR_FAHRENHEIT
     // A localização de verdade vem da própria TV (Wi-Fi do Android, depois IP; ver Localizacao.kt). LATITUDE/LONGITUDE
     // acima só valem se as duas falharem. A estação de medição (aeroporto) é escolhida sozinha: a mais perto.

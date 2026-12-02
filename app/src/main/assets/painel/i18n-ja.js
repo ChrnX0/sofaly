@@ -1,5 +1,10 @@
 // Painel em ja (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Backup noturno ligado.":"夜間バックアップ オン。",
+"Backup noturno desligado.":"夜間バックアップ オフ。",
+"Filtro salvo.":"フィルターを保存しました。",
+"Salvo. A TV procura no guia em alguns segundos; abra esta aba de novo para ver os lembretes.":"保存しました。数秒後にテレビが番組表を検索します。リマインダーを見るにはこのタブをもう一度開いてください。",
+"leitor de QR não carregou":"QR リーダーを読み込めませんでした",
 "esse aparelho já não tem acesso":"このデバイスはもうアクセスできません",
 "noite da casa":"家の夜",
 "celular pareado para usar de fora de casa":"外出先で使うためにペアリングしたスマホ",
@@ -2349,6 +2354,8 @@ traduzirPainelCom({T:{
 "não consegui criar o perfil":"プロフィールを作成できませんでした",
 "não consegui apagar o perfil":"プロフィールを削除できませんでした",
 },P:[
+["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 個のファイルを送信しました。"],
+["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 はテレビ上で adb と同じことができるようになります。"],
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","有効期限 $1。フィンガープリント（別のデバイスのパネルに表示されるものと照合してください）:"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","期限切れまであと $1 日です。パネルで新しく作成し（リモートアクセス、「アプリとしてインストール(https)」カード）、もう一度インストールしてください。"],
 ["^Se\\ o\\ nome\\ (.+?)\\ não\\ abrir,\\ o\\ roteador\\ não\\ conhece\\ esse\\ nome\\.\\ Use\\ este\\ endereço:$","名前 $1 で開けない場合、ルーターがその名前を知りません。このアドレスを使ってください:"],

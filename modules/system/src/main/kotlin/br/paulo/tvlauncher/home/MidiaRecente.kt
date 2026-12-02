@@ -176,8 +176,8 @@ object MidiaRecente {
                         val destino = arqCapa(app, pacote, perfil)
                         if (capa != null) {
                             val tmp = File(destino.path + ".tmp")
-                            tmp.outputStream().use { capa.compress(Bitmap.CompressFormat.JPEG, 85, it) }
-                            if (!tmp.renameTo(destino)) { tmp.delete(); destino.delete() }
+                            val gravou = tmp.outputStream().use { capa.compress(Bitmap.CompressFormat.JPEG, 85, it) }
+                            if (!gravou || tmp.length() == 0L || !tmp.renameTo(destino)) { tmp.delete(); destino.delete() }
                         } else destino.delete()
                     }
                     PlayerCarga.gravarAtomico(arquivo(app), paraJson(juntar(ler(app), r)))

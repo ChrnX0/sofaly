@@ -14,13 +14,24 @@ import org.json.JSONArray
 object BrowserKids {
     const val MAX = 100
 
-    /** O site de um endereço (minúsculo, sem "www."), ou null se não for http/https com site. */
+    /**
+     * O site de um endereço (minúsculo, sem "www."), ou null se não for http/https com site. Lê o endereço como o
+     * Chromium: a barra invertida também fecha o site e vale o ÚLTIMO "@" (revisão 02/12/2026: "evil.com\.youtube.com"
+     * passava como youtube.com e abria evil.com). Site com qualquer letra fora de a-z, 0-9, "." e "-" (acento, "%",
+     * espaço) vira null, o lado seguro: o site de verdade chega em punycode e passa.
+     */
     fun host(url: String): String? {
         val u = url.trim()
         if (!BrowserRules.allowed(u)) return null
-        val h = BrowserRules.siteName(u).lowercase().trimEnd('.')
-        return h.takeIf { it.isNotEmpty() && '.' in it && it != u.lowercase() }
+        val depois = u.substringAfter("://", "")
+        val fim = depois.indexOfFirst { it == '/' || it == '\\' || it == '?' || it == '#' }
+        val autoridade = if (fim < 0) depois else depois.substring(0, fim)
+        val semUsuario = autoridade.substringAfterLast('@')
+        val h = (if (semUsuario.startsWith("[")) "" else semUsuario.substringBefore(':')).lowercase().trimEnd('.').removePrefix("www.")
+        return h.takeIf { it.isNotEmpty() && '.' in it && SITE.matches(it) }
     }
+
+    private val SITE = Regex("[a-z0-9-]+(\\.[a-z0-9-]+)+")
 
     /** O endereço está liberado? Vale o site igual ou um subdomínio dele. */
     fun allows(sites: Set<String>, url: String): Boolean {

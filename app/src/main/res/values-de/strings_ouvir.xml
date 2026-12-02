@@ -52,4 +52,9 @@
     <string name="pod_busca_fora">Die Podcast-Suche antwortet nicht. Später erneut versuchen.</string>
     <string name="pod_busca_rede">Kein Internet. Prüfe die Verbindung des Fernsehers.</string>
     <string name="tx_falhou_det">Der Text dieser Folge konnte nicht erstellt werden. Später erneut versuchen.</string>
+    <string name="pod_e_endereco">ungültige Adresse</string>
+    <string name="pod_e_servidor">der Server antwortete %1$d</string>
+    <string name="pod_e_nao_feed">das ist kein Podcast-Feed</string>
+    <string name="pod_e_rede">die Verbindung ist fehlgeschlagen</string>
+    <string name="pod_e_limite">Grenze von %1$d Podcasts</string>
 </resources>

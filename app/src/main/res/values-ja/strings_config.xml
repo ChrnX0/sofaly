@@ -125,6 +125,8 @@
     <string name="cl_carregando_apps">アプリを読み込み中…</string>
     <string name="cl_vpn_nao_fixa">ランチャーは VPN を固定しません</string>
     <string name="cl_vpn_sempre_ativa">%1$s(常時オン)</string>
+    <string name="cl_vpn_precisa_dono">ランチャーがテレビの所有者（Device Owner）である必要があります</string>
+    <string name="cl_vpn_recusou">%1$s は常時オンを拒否しました</string>
     <string name="cl_painel_navegador">ブラウザのパネル</string>
     <string name="cl_painel_defina">オンにするには下で PIN を設定してください</string>
     <string name="cl_painel_desligou">PIN の入力ミスが多すぎたため自動でオフになりました</string>

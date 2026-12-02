@@ -226,6 +226,9 @@ class PodcastFeedTest {
         assertEquals(0, PodcastFeed.duracao(""))
         assertEquals(0, PodcastFeed.duracao("1:2:3:4"))
         assertEquals(48 * 3600, PodcastFeed.duracao("999999"))
+        // caça 02/12/2026: passava do Int e virava negativa
+        assertEquals(48 * 3600, PodcastFeed.duracao("999999:00:00"))
+        assertEquals(48 * 3600, PodcastFeed.duracao("600000:00:00"))
     }
 
     @Test

@@ -540,8 +540,7 @@
     <string name="rede_smb_titulo">Carpeta compartida</string>
     <string name="rede_smb_explica">Dirección como en Windows: \\\\servidor\\carpeta (ej. \\\\192.168.0.10\\Peliculas). Usuario y contraseña vacíos = invitado.</string>
     <string name="rede_smb_endereco">\\\\servidor\\carpeta</string>
-    <string name="rede_smb_endereco_erro">Falta el servidor o la carpeta (ej. \\\
-AS\\Peliculas).</string>
+    <string name="rede_smb_endereco_erro">Falta el servidor o la carpeta (ej. \\\\NAS\\Peliculas).</string>
     <string name="rede_smb_usuario">Usuario (opcional)</string>
     <string name="rede_smb_senha">Contraseña (opcional)</string>
     <string name="rede_jf_explica">Dirección del servidor %1$s (ej. 192.168.0.10 o nas:8096), usuario y contraseña. La contraseña no se guarda en la TV.</string>

@@ -265,7 +265,7 @@ let botoesCena = null; // [[pacote, nome]] dos botões de outros apps já ligado
 async function listaApps() {
   if (!appsCena) {
     const r = await chamar('GET', '/api/apps');
-    appsCena = r.apps.map((a) => [a.pacote, a.nome]).sort((a, b) => a[1].localeCompare(b[1], 'pt-BR'));
+    appsCena = r.apps.map((a) => [a.pacote, a.nome]).sort((a, b) => a[1].localeCompare(b[1], localPainel()));
   }
   return appsCena;
 }
@@ -689,7 +689,7 @@ $('btnDiario').addEventListener('click', async () => {
     for (const c of $('origensWebhook').querySelectorAll('input')) c.checked = d.origens.includes(c.value);
     if (d.webhook && d.ultimo) mostrar($('statusWebhook'), 'Última chamada do link: ' + d.ultimo);
     const linhas = d.itens.map((i) => {
-      const quando = new Date(i.quando).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+      const quando = new Date(i.quando).toLocaleString(localPainel(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
       return `${quando}  ${NOMES_ORIGEM[i.origem] || i.origem}  ${i.acao}${i.resultado ? ' → ' + i.resultado : ''}`;
     });
     mostrar($('saidaDiario'), linhas.length ? linhas.join('\n') : 'Nada no diário ainda.');
