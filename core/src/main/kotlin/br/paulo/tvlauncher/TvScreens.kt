@@ -33,12 +33,14 @@ object TvScreens {
     const val HOUSES = "CasasActivity"
     /** A tela do Cuidar de longe (consentimento, ajuda, lembrete, "estou bem"): o CuidarDeLongeTv abre pelo nome. */
     const val CARE_SCREEN = "CuidarTelaActivity"
+    /** "Começa em 2 min: … Assistir?" e o "Troque sozinho na hora" dos lembretes da grade (LembretesTv.avisar abre pelo nome). */
+    const val REMINDER_SCREEN = "LembreteActivity"
 
     /** Todas as telas acima (para o teste). */
     val ALL = listOf(
         MAIN, CONFIG, PLAYER, GUEST_WELCOME, APP_QUEUE, PHONE_CAMERA, WAKE_ROUTINE, CONFIRM_ROUTER, WELCOME, MEET_PRO,
         WIDGET_LAYOUT, GAMES, NIGHTLY_BACKUP, ABOUT, BROWSER, SAFE_HOME, SIMPLE_MODE, ALARM_RINGING, ALARMS, HOUSES,
-        CARE_SCREEN,
+        CARE_SCREEN, REMINDER_SCREEN,
     )
 
     /** Receptores do manifesto, pelo mesmo nome de classe (o teste confere que cada um existe e está declarado). */
@@ -59,8 +61,10 @@ object TvScreens {
     const val RECORDING_RECEIVER = "GravacaoReceiver"
     /** Cuidar de longe: o alarme do próximo lembrete, prazo ou "não ligou" (CuidarDeLongeTv.agendar). */
     const val CARE_RECEIVER = "CuidarReceiver"
+    /** Lembretes da grade: o alarme 2 min antes do programa e o pedido de varredura vindo do ":player" (LembretesTv). */
+    const val REMINDER_RECEIVER = "LembreteReceiver"
     val RECEIVERS = listOf(SHUTDOWN_RECEIVER, LISTEN_COMMAND_RECEIVER, ADGUARD_PAUSE_RECEIVER, RETROSPECTIVE_RECEIVER, TRIGGER_RECEIVER,
-        PROFILE_SCHEDULE_RECEIVER, ROUTINE_RECEIVER, RECORDING_RECEIVER, CARE_RECEIVER)
+        PROFILE_SCHEDULE_RECEIVER, ROUTINE_RECEIVER, RECORDING_RECEIVER, CARE_RECEIVER, REMINDER_RECEIVER)
 
     /** Serviços do manifesto, pelo mesmo nome de classe. O ouvinte de notificações (TvNotifications.component). */
     const val NOTIFICATION_LISTENER = "OuvinteNotificacoes"
