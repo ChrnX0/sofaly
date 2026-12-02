@@ -197,7 +197,10 @@ jobs:
       - name: Testes JVM
         run: |
           chmod +x gradlew
-          ./gradlew :app:testReleaseUnitTest :core:testReleaseUnitTest --no-daemon --stacktrace   # :core = refatoração G
+          # Plugin/dependência não resolvida tenta de novo com --refresh-dependencies (scripts/gradle-retry.sh, 02/12/2026);
+          # num "commit=" antigo sem o script, o gradlew direto.
+          G=./gradlew; [ -f scripts/gradle-retry.sh ] && G="bash scripts/gradle-retry.sh"
+          $G :app:testReleaseUnitTest :core:testReleaseUnitTest --no-daemon --stacktrace   # :core = refatoração G
 
       - name: Compilar o release
         env:
@@ -216,6 +219,7 @@ jobs:
           PONTE: ${{ github.event_name == 'workflow_dispatch' && inputs.bridge || false }}
         run: |
           chmod +x gradlew
+          G=./gradlew; [ -f scripts/gradle-retry.sh ] && G="bash scripts/gradle-retry.sh"   # ver o passo "Testes JVM"
           # Ideia 101: o app de celular sai junto (mesma chave). Num "commit=" antigo sem a pasta celular/, só o launcher.
           if [ -d celular ]; then CEL=":celular:testReleaseUnitTest :celular:assembleRelease"; else CEL=""; fi
           # Um versionCode só para o app e a ponte (19/11/2026): a ponte reconhece o app novo do MESMO Release pela tag.
@@ -226,12 +230,12 @@ jobs:
           # Ponte (pacote antigo br.paulo.tvlauncher), só com bridge=true: passa o Device Owner e os ajustes da TV para o
           # app novo (PackageMigration.kt). Compila antes, porque o app novo usa a mesma pasta de saída.
           if [ "$PONTE" = "true" ]; then
-            ./gradlew :app:assembleRelease -Plegacy -PversionCode=$CODIGO --no-daemon --stacktrace
+            $G :app:assembleRelease -Plegacy -PversionCode=$CODIGO --no-daemon --stacktrace
             cp "$SAIDA/app-armeabi-v7a-release.apk" publicar/one-tv-launcher.apk
             cp "$SAIDA/app-arm64-v8a-release.apk" publicar/one-tv-launcher-arm64.apk
           fi
           # O app: tv.sofaly.launcher (decisão do Paulo, 19/11/2026: nenhum pacote público com o nome dele).
-          ./gradlew :app:assembleRelease $CEL -PversionCode=$CODIGO --no-daemon --stacktrace
+          $G :app:assembleRelease $CEL -PversionCode=$CODIGO --no-daemon --stacktrace
           cp "$SAIDA/app-armeabi-v7a-release.apk" publicar/sofaly-launcher.apk
           cp "$SAIDA/app-arm64-v8a-release.apk" publicar/sofaly-launcher-arm64.apk
           # Refatoração G (27/11/2026): o mesmo app como base + partes sob demanda (tradutor e túnel), com o MESMO
@@ -239,7 +243,7 @@ jobs:
           # no canal de teste atualizam por partes (PartsInstall.enabled); as outras e o site seguem no APK cheio.
           # Num "commit=" anterior às partes (sem features/), pula.
           if [ -d features ]; then
-            ./gradlew :app:buildPartApks -Psplits -PversionCode=$CODIGO --no-daemon --stacktrace
+            $G :app:buildPartApks -Psplits -PversionCode=$CODIGO --no-daemon --stacktrace
             python3 scripts/check-parts.py app/build/outputs/parts "$CODIGO"
             python3 scripts/parts-publish.py app/build/outputs/parts "$CODIGO" publicar
           fi
