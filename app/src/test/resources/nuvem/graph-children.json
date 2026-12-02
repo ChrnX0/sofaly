@@ -1,0 +1,7 @@
+{"@odata.context":"https://graph.microsoft.com/v1.0/$metadata#users('x')/drive/root/children(name,size,folder)","value":[
+{"@odata.etag":"\"{1}\"","name":"Filmes","size":0,"folder":{"childCount":3}},
+{"name":"Viagem.mp4","size":1048576000},
+{"name":"Pasta vazia","size":0,"folder":null},
+"lixo",
+{"name":"Grande.mkv","size":"5368709120"}],
+"@odata.nextLink":"https://graph.microsoft.com/v1.0/me/drive/root/children?$top=500&$skiptoken=abc"}
