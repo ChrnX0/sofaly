@@ -110,14 +110,12 @@ class BrowserActivity : Activity() {
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_back), false).apply { setOnClickListener { onBackPressed() } })
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_address), false).apply { setOnClickListener { pedirEndereco() } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
-            addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_home), false).apply { setOnClickListener { irPara(BrowserRules.HOME) } },
-                LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_favs), false).apply { setOnClickListener { abrirFavoritos() } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
             addView(botaoAbas, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
-            addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_reader), false).apply { setOnClickListener { alternarLeitura() } },
-                LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
-            addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_clean), false).apply { setOnClickListener { limparPagina() } },
+            // "Mais" (02/12/2026, achado da varredura): 7 botões em fila passavam dos 960 dp ("Reading mode" saía cortado e "Clean page" nem
+            // aparecia). Página inicial, modo leitura e limpar página moram nesta janela; o título (erro de SSL) e o botão de vídeo ficam à vista.
+            addView(Estilo.botao(this@BrowserActivity, getString(R.string.ad_mais), false).apply { setOnClickListener { abrirMais() } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
             addView(titulo, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(Estilo.E3); marginEnd = dp(Estilo.E2) })
             addView(botaoVideo, LinearLayout.LayoutParams(-2, -2))
@@ -138,6 +136,8 @@ class BrowserActivity : Activity() {
         val inicio = intent.getStringExtra(EXTRA_URL)?.let { BrowserRules.toUrl(it) } ?: BrowserRules.HOME
         abas = BrowserTabs.start(inicio)
         irPara(inicio)
+        // Lição da Sofy (#1005): uma segunda tela do navegador por cima da primeira escondia as abas.
+        if (vivas++ > 0) br.paulo.tvlauncher.observer.SofyBusTv.emit(applicationContext, br.paulo.tvlauncher.observer.SofyBus.Source.SOFY, "browser_second_screen", ok = false)
     }
 
     private var uaPadrao: String = ""
@@ -189,9 +189,15 @@ class BrowserActivity : Activity() {
 
     /** Relatório para o adb (`browser_estado`): cada evento da página entra aqui e a linha vai para o cacheDir. */
     private val relatorio = br.paulo.tvlauncher.web.BrowserReport()
+    private var avisouMemoria = false
     private fun gravarRelatorio() {
         val pss = runCatching { android.os.Debug.MemoryInfo().also { android.os.Debug.getMemoryInfo(it) }.totalPss.toLong() }.getOrDefault(-1L)
         relatorio.tabs(abas.tabs.size)
+        // Lição da Sofy (#993): só a aba ativa vive; o processo passando do teto é aba morta segurando memória.
+        if (!avisouMemoria && pss > br.paulo.tvlauncher.observer.SofyLessons.BROWSER_PSS_MB * 1024L) {
+            avisouMemoria = true
+            br.paulo.tvlauncher.observer.SofyBusTv.emit(applicationContext, br.paulo.tvlauncher.observer.SofyBus.Source.SOFY, "browser_memory_high", ok = false)
+        }
         runCatching { java.io.File(cacheDir, br.paulo.tvlauncher.web.BrowserReport.ARQUIVO).writeText(relatorio.line(System.currentTimeMillis(), pss)) }
     }
 
@@ -500,6 +506,23 @@ class BrowserActivity : Activity() {
         CaixaTv(this).setTitle(getString(R.string.browser_send_phone)).setView(coluna).setNegativeButton(android.R.string.ok, null).create().show()
     }
 
+    /** Janela "Mais": o que não cabe na barra de cima (página inicial, modo leitura, limpar página). */
+    private fun abrirMais() {
+        var janela: CaixaTv.Janela? = null
+        val coluna = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPaddingRelative(Estilo.dp(this@BrowserActivity, 20), Estilo.dp(this@BrowserActivity, 8), Estilo.dp(this@BrowserActivity, 20), 0)
+        }
+        listOf(R.string.browser_home to { irPara(BrowserRules.HOME) }, R.string.browser_reader to { alternarLeitura() },
+            R.string.browser_clean to { limparPagina() }).forEachIndexed { i, (rotulo, acao) ->
+            coluna.addView(Estilo.botao(this, getString(rotulo)).apply { setOnClickListener { janela?.dismiss(); acao() } },
+                LinearLayout.LayoutParams(-1, -2).apply { if (i > 0) topMargin = Estilo.dp(this@BrowserActivity, Estilo.E1) })
+        }
+        val d = CaixaTv(this).setTitle(getString(R.string.ad_mais)).setView(coluna).setNegativeButton(android.R.string.cancel, null).create()
+        janela = d
+        d.show()
+    }
+
     private fun abrirFavoritos() {
         val atual = web.url?.takeIf { BrowserRules.allowed(it) }
         val coluna = LinearLayout(this).apply {
@@ -657,6 +680,7 @@ class BrowserActivity : Activity() {
     override fun onResume() { super.onResume(); if (::web.isInitialized) web.onResume() }
 
     override fun onDestroy() {
+        vivas = (vivas - 1).coerceAtLeast(0)
         if (telaCheia != null) runCatching { web.webChromeClient?.onHideCustomView() }   // sair em tela cheia não deixa o callback pendurado
         if (::web.isInitialized) {
             // Solta o que a página segurou antes de destruir: a Revisão mediu o launcher em 270 MB depois de 6 páginas
@@ -671,6 +695,8 @@ class BrowserActivity : Activity() {
     }
 
     companion object {
+        /** Telas do navegador vivas neste processo (lição #1005). */
+        private var vivas = 0
         /** Endereço ou busca para abrir (passa por [BrowserRules.toUrl]). */
         const val EXTRA_URL = "url"
         private const val MAX_VIDEOS = 20

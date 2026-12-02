@@ -113,9 +113,14 @@ class CicloDeVidaTelaTest {
                 if (!focoVolta(c.get())) problemas += "$nome: sem foco depois de recriar com o estado salvo"
                 etapa = "voltar"
                 val a = c.get()
-                a.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_BACK))
-                a.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_BACK))
-                esperar(500)
+                // Telas de colunas com mais de uma seção: o 1º VOLTAR leva o foco das linhas às abas (ColumnsScreen.back), o
+                // 2º fecha. Até 3 toques, como na TV (com o currentFocus de verdade, FocoRealShadow, 02/12/2026).
+                for (vez in 0 until (if (nome == "home") 1 else 3)) {
+                    if (a.isFinishing) break
+                    a.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_BACK))
+                    a.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_BACK))
+                    esperar(500)
+                }
                 if (nome == "home" && a.isFinishing) problemas += "home: VOLTAR fechou a HOME"
                 if (nome != "home" && !a.isFinishing) problemas += "$nome: VOLTAR não fechou a tela"
             } catch (e: Throwable) {

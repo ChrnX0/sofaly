@@ -32,7 +32,12 @@ object FrameSpinWatch {
             override fun onActivityStarted(a: Activity) {}
             override fun onActivityStopped(a: Activity) {}
             override fun onActivitySaveInstanceState(a: Activity, s: Bundle) {}
-            override fun onActivityDestroyed(a: Activity) {}
+            // Outra lição da caça (#992): tela recriada por mudança de configuração (controle que desconecta, por exemplo).
+            override fun onActivityDestroyed(a: Activity) {
+                if (!a.isChangingConfigurations) return
+                val nome = a.javaClass.simpleName; val app = a.applicationContext
+                Fundo.rodar("sofy-recriada") { SofyLessonsTv.note(app, SofyLessons.Lesson.SCREEN_RECREATED, nome) }
+            }
         })
     }
 
