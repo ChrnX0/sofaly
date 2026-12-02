@@ -137,7 +137,10 @@ class MidiaRedeActivity : Activity() {
     private val fichaTitulo get() = quadro.fichaTitulo
     private val fichaTexto get() = quadro.fichaTexto
     private val capas = Executors.newSingleThreadExecutor()
-    private val cacheCapas = android.util.LruCache<String, Bitmap>(12)
+    // Medido em KB, não em itens (caça 02/12): 12 pôsteres de até ~800x1200 ARGB passavam de 40 MB numa TV de 32 bits.
+    private val cacheCapas = object : android.util.LruCache<String, Bitmap>(CAPAS_KB) {
+        override fun sizeOf(key: String, value: Bitmap) = (value.allocationByteCount / 1024).coerceAtLeast(1)
+    }
     private var capaPedida: String? = null
     private val fichasPasta = HashMap<String, FichaPasta?>()
     /** O que está tocando a partir desta tela: posição na lista do nível e o tipo (vídeo ou música). */
@@ -1473,6 +1476,8 @@ class MidiaRedeActivity : Activity() {
         /** Elevação 3.11: aberta pela busca da HOME; procura este termo no primeiro Jellyfin/Emby/Plex guardado. */
         const val EXTRA_BUSCA = TvScreens.SEARCH_EXTRA
         private const val CODIGO_TOCAR = 29
+        /** Teto do cache de capas em KB (~8 pôsteres de 500x750 ARGB). */
+        private const val CAPAS_KB = 12 * 1024
         /** ContaMidia.pasta de um LINK que é lista M3U (OK abre a lista em vez de tocar). */
         private const val LISTA = "lista"
     }
