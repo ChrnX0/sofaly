@@ -313,8 +313,15 @@ object SofyScreenCheckTv {
             pais = br.paulo.tvlauncher.alarm.FeriadosTv.pais(),
             eventos = br.paulo.tvlauncher.alarm.Agenda.eventos(app, contas, agora - 86_400_000L, agora + 14 * 86_400_000L, cru = true),
             agendas = br.paulo.tvlauncher.alarm.Agenda.agendasAssinadas(app, contas),
+            relogio24h = br.paulo.tvlauncher.settings.ClockStyle.pattern(app).startsWith("HH"),
         )
-        val achados = SofyContentCheck.conferir(listOf(tela), retrato)
+        val todos = SofyContentCheck.conferir(listOf(tela), retrato)
+        // Lições da caça de 02/12 (algarismos misturados, hora fora do formato): só anotam, em sombra, sem o texto.
+        for (d in todos.map { it.defeito }.filter { it in SofyContentCheck.soSombra }.distinct()) {
+            val l = if (d == SofyContentCheck.Defeito.DIGITOS_MISTURADOS) SofyLessons.Lesson.SCREEN_DIGITS_MIXED else SofyLessons.Lesson.SCREEN_CLOCK_FORMAT
+            SofyLessonsTv.note(app, l, tela.nome)
+        }
+        val achados = todos.filter { it.defeito !in SofyContentCheck.soSombra }
         if (achados.isEmpty()) return
         val resumo = SofyContentCheck.resumo(achados)
         Log.w(TAG, "${tela.nome}: $resumo")
