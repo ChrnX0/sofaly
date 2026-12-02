@@ -165,6 +165,9 @@ object SofyLessonsTv {
         // #1061: tipo de evento que só falha (31 de 31 em 24 h) = marcação errada do evento.
         runCatching { SofyLessons.alwaysFailing(br.paulo.tvlauncher.observer.SofyBusTv.events(ctx), System.currentTimeMillis() - 86_400_000L) }
             .getOrNull()?.let { note(ctx, SofyLessons.Lesson.EVENT_ALWAYS_FAILS, it) }
+        // #1069: descansos com vídeo na lista e nenhum tocado em 7 dias = vídeo enviado e nunca visto.
+        runCatching { SofyLessons.videoNeverPlayed(br.paulo.tvlauncher.observer.SofyBusTv.events(ctx), System.currentTimeMillis() - 7 * 86_400_000L) }
+            .getOrNull()?.let { note(ctx, SofyLessons.Lesson.SLEEP_VIDEO_NEVER_PLAYED, it) }
         // #1053: com o protetor aberto o processo devia ficar abaixo de ~200 MB. Só mede (Debug.getMemoryInfo é caro) se ele está aberto.
         if (br.paulo.tvlauncher.TvScreensaver.isOpen()) {
             val pssMb = runCatching { android.os.Debug.MemoryInfo().also { android.os.Debug.getMemoryInfo(it) }.totalPss / 1024 }.getOrDefault(0)

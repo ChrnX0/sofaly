@@ -279,6 +279,16 @@ class SofyLessonsTest {
         assertNull(SofyLessons.alwaysFailing(ev(d, "audio_route", false, 12), 5_000L))
     }
 
+    @Test fun videoEnviadoENuncaTocado() {
+        fun e(kind: String, d: String = "", at: Long = 1_000L) = SofyBus.Event(at, SofyBus.Source.HOUSE, kind, true, d)
+        val tres = listOf(e("sleep_stage", "videos=2"), e("sleep_stage", "videos=2"), e("sleep_stage", "videos=2"))
+        assertEquals("3 descansos com vídeo, 0 tocados", SofyLessons.videoNeverPlayed(tres, 0))
+        assertNull(SofyLessons.videoNeverPlayed(tres + e("sleep_video"), 0))          // tocou um: a lista funciona
+        assertNull(SofyLessons.videoNeverPlayed(tres.take(2), 0))                     // poucos descansos para concluir
+        assertNull(SofyLessons.videoNeverPlayed(List(5) { e("sleep_stage", "videos=0") }, 0))   // sem vídeo na lista, nada a tocar
+        assertNull(SofyLessons.videoNeverPlayed(tres, 5_000L))                        // fora da janela
+    }
+
     @Test fun navegadorAvisaPeloBarramento() {
         val e = listOf(SofyBus.Event(5L, SofyBus.Source.SOFY, "browser_memory_high", false),
             SofyBus.Event(6L, SofyBus.Source.SOFY, "browser_second_screen", false))

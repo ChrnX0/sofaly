@@ -132,6 +132,27 @@ object SofyLessons {
          * marcação do evento que está errada, não a TV. Detalhe: o tipo (código) e a contagem. Em sombra.
          */
         EVENT_ALWAYS_FAILS(null),
+
+        /**
+         * #1069: o painel envia vídeos para o descanso e a ordem do palco põe um vídeo primeiro, então todo descanso que
+         * monta o palco com vídeo devia tocar pelo menos um. Vários descansos com vídeo na lista e nenhum tocado = vídeo
+         * enviado e nunca visto (formato que o decodificador recusa, arquivo ilegível, palco que pula vídeo). Em sombra.
+         */
+        SLEEP_VIDEO_NEVER_PLAYED(null),
+    }
+
+    /** Descansos com vídeo na lista, sem nenhum vídeo tocado, para virar a lição SLEEP_VIDEO_NEVER_PLAYED. */
+    const val VIDEO_STAGES_MIN = 3
+
+    /**
+     * Detalhe da lição SLEEP_VIDEO_NEVER_PLAYED, ou null. O descanso emite HOUSE `sleep_stage` (detalhe "videos=M", M = vídeos
+     * na lista) ao montar o palco e HOUSE `sleep_video` a cada vídeo que entra na tela.
+     */
+    fun videoNeverPlayed(events: List<SofyBus.Event>, since: Long): String? {
+        val mine = events.filter { it.at >= since && it.source == SofyBus.Source.HOUSE }
+        val stages = mine.count { it.kind == "sleep_stage" && (it.detail.removePrefix("videos=").toIntOrNull() ?: 0) > 0 }
+        val played = mine.count { it.kind == "sleep_video" }
+        return if (stages < VIDEO_STAGES_MIN || played > 0) null else "$stages descansos com vídeo, 0 tocados"
     }
 
     /** Quantas falhas, todas sem sucesso, para um tipo de evento virar a lição EVENT_ALWAYS_FAILS. */

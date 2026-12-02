@@ -737,6 +737,7 @@ class SleepingHome(private val ctx: Context) {
             val (clipes, imagens) = todas.partition { br.paulo.tvlauncher.home.FundoMeuRegras.tipo(it.name) == br.paulo.tvlauncher.home.FundoMeuRegras.Tipo.VIDEO }
             val l = br.paulo.tvlauncher.home.FundoMeuRegras.ordemDoPalco(imagens, clipes)
             android.util.Log.i("TvLauncher.Descanso", "palco: ${imagens.size} fotos, ${clipes.size} vídeos")
+            runCatching { br.paulo.tvlauncher.observer.SofyBusTv.emit(ctx, br.paulo.tvlauncher.observer.SofyBus.Source.HOUSE, "sleep_stage", detail = "videos=${clipes.size}") }
             ui.post { if (!solto && palco != null) { midias = l; ui.post(trocarMidia) } }
         }
     }
@@ -774,6 +775,7 @@ class SleepingHome(private val ctx: Context) {
         val f = midias[indiceMidia]
         android.util.Log.i("TvLauncher.Descanso", "passa ${f.name}" + if (antiga != null) " (fusão)" else "")
         val entra = FundoMeu(ctx, { bloco -> Fundo.rodar("descanso-midia") { bloco() } }, f).apply { alpha = 0f }
+        if (entra.temVideo) runCatching { br.paulo.tvlauncher.observer.SofyBusTv.emit(ctx, br.paulo.tvlauncher.observer.SofyBus.Source.HOUSE, "sleep_video") }
         p.addView(entra, FrameLayout.LayoutParams(-1, -1))
         naTela = entra
         var clareou = false
