@@ -59,7 +59,7 @@ object VirarDono {
             act.runOnUiThread {
                 if (act.isDestroyed) return@runOnUiThread
                 if (extras == null) { aviso(act.getString(R.string.dono_sem_shell)); return@runOnUiThread }
-                val texto = act.getString(R.string.dono_texto) +
+                val texto = act.getString(R.string.dono_texto) + "\n\n" + act.getString(R.string.dono_desfazer) +
                     if (extras.isEmpty()) "" else "\n\n" + act.getString(R.string.dono_usuarios, extras.joinToString())
                 CaixaTv(act).setTitle(R.string.dono_titulo).setMessage(texto)
                     .setNegativeButton(android.R.string.cancel, null)

@@ -60,7 +60,7 @@ object BotoesControle {
 
     /** Chamado para cada tecla. true = a tecla é nossa (o sistema não a vê). */
     fun tratar(ctx: Context, e: KeyEvent): Boolean {
-        if (e.keyCode == KeyEvent.KEYCODE_HOME && Home.launcherxAtivo(ctx)) return tratarHome(ctx, e)
+        if (e.keyCode == KeyEvent.KEYCODE_HOME && Home.segurarHome(ctx)) return tratarHome(ctx, e)
         if (e.keyCode == KeyEvent.KEYCODE_BACK) return tratarVoltar(ctx, e)
         // Remap (ideia 6): só teclas livres; coloridas e números só com a nossa HOME na frente (RemapTeclas).
         if (RemapTeclas.livre(e.keyCode)) {

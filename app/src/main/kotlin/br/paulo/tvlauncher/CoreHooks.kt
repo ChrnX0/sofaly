@@ -109,6 +109,8 @@ object CoreHooks {
             override fun applyPolicies(ctx: Context) = PrivilegioDO.aplicar(ctx)
             override fun reinforceVpn(ctx: Context) = PrivilegioDO.reforcarVpn(ctx)
             override fun applyHomeVpn(ctx: Context) = PrivilegioDO.aplicarVpnDaCasa(ctx)
+            override fun releaseHome(ctx: Context) = PrivilegioDO.soltarHome(ctx)
+            override fun holdHome(ctx: Context) = PrivilegioDO.reterHome(ctx)
         }
         // Efeitos do catálogo da IA que moram no :ui (TvActions, no :core): o pedido da IA não precisa enxergá-los.
         TvActions.actions = object : TvActions.Actions {

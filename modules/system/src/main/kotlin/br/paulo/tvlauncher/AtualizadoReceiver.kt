@@ -24,7 +24,7 @@ import br.paulo.tvlauncher.home.HomeDesvio
 class AtualizadoReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
         if (intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
-        if (!Home.launcherxAtivo(ctx)) return   // sem o launcherx a HOME do sistema já é a nossa
+        if (!Home.segurarHome(ctx)) return   // sem o launcherx a HOME do sistema já é a nossa; devolvida, é a do Google
         val app = ctx.applicationContext
         val acesa = app.getSystemService(PowerManager::class.java)?.isInteractive ?: true
         Log.i(TAG, "versão nova instalada (tela ${if (acesa) "acesa: confere quem está na frente" else "apagada: nossa HOME de volta ao topo"})")
