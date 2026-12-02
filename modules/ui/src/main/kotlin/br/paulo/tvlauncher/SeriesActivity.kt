@@ -377,7 +377,6 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
         val ordemS = ordem; val chaveS = chave; val marcoS = marcoNovos; val ultimaS = ultimaSalva; val naoVistasS = soNaoVistas
         val listasS = listasFora
         val ocultasTodas = ocultas
-        val rotulo = { id: Int -> getString(id) }
         val antesSel = grade.selectedItemPosition
         calculo.pedir(
             calcular = {
@@ -392,47 +391,15 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
                 val cont = Series.continuar(vis, ultS, progS)
                 val ints = Vod.interesses(vis, intS) { it.chave }
                 val vistas = Series.assistidos(vis, ultS, posS, progS)
-                fun L(c: String, n: String, q: Int, i: Any?, nv: Int, d: Boolean, det: String, et: String = "") =
-                    ColunaCategorias.Linha(c, n, q, i, nv, d, det, et)
-                // Buscar e Filtro viram botões redondos ao lado do título (pedido do Paulo: mais espaço na lista).
-                // No modo simples fica só Buscar.
-                val botoes = listOfNotNull(
-                    L(BUSCAR, rotulo(R.string.player_acao_buscar), -1, IconeMidia.Tipo.LUPA, 0, false, ""),
-                    if (simples) null else L(FILTRO, rotulo(R.string.coluna_filtro), -1, IconePlayer.Tipo.FILTROS, 0, naoVistasS || mostrar, ""),
-                )
-                // Bloco fixo (esboço aprovado): sempre as mesmas três linhas.
-                val acoes = listOf(
-                    L(INTERESSES, rotulo(R.string.filmes_interesses), ints.size, IconePlayer.Tipo.ESTRELA, 0, false, ""),
-                    L(CONTINUAR, rotulo(R.string.filmes_continuar), cont.size, IconePlayer.Tipo.PLAY, 0, false, ""),
-                    L(ASSISTIDOS, rotulo(R.string.filmes_assistidos), vistas.size, IconePlayer.Tipo.VISTO, 0, false, ""),
-                )
-                    // Modo simples (HOME no modo simples): só Interesses e Continuar no bloco fixo.
-                    .let { a -> if (simples) PlayerAcessivel.blocoSimples(a, { it.chave }, setOf(INTERESSES, CONTINUAR)) else a }
-                val fixas = ArrayList<ColunaCategorias.Linha>()
-                if (termoS.isNotEmpty()) fixas += L(BUSCA, getString(R.string.player_cat_busca, termoS), res.size, IconeMidia.Tipo.LUPA, 0, false, "")
-                // Todos é botão ao lado de "LISTAS", como na TV (pedido do Paulo, 21/11/2026), não mais uma linha fixa.
-                val botoesListas = listOf(L(TODOS, rotulo(R.string.player_cat_todos), vis.size, IconePlayer.Tipo.TODOS, 0, false, ""))
-                // Listas de fora, na parte que rola, em ordem alfabética com as categorias: só as séries que a lista de IPTV tem, na ordem da lista.
-                val fora = HashMap<String, Pair<List<String>, Int>>()
-                // 19/11/2026 (Paulo: "o MDBList não roda com a lista"): as listas de fora iam nas FIXAS e, com várias,
-                // ocupavam a coluna e espremiam as categorias. Agora abrem a parte que ROLA, antes das categorias de A a Z.
-                val linhasFora = ArrayList<ColunaCategorias.Linha>()
-                if (listasS.isNotEmpty()) {
-                    val cat = titulosDoCatalogo(vis)
-                    for ((l, itensL) in listasS) {
-                        val (chs, casaram) = SincronizarFilmes.cruzar(itensL, cat, SincronizarFilmes.Tipo.SERIE)
-                        if (chs.isEmpty()) continue
-                        fora["x:${l.chave}"] = chs to itensL.count { it.tipo == SincronizarFilmes.Tipo.SERIE }
-                        linhasFora += L("x:${l.chave}", l.nome, casaram, null, 0, false, "", if (l.servico == "trakt") "Trakt" else "MDBList")
-                    }
-                }
                 val grupos = cacheGrupos?.takeIf { it.first === vis }?.second ?: Series.grupos(vis).also { cacheGrupos = vis to it }
                 val novos = cacheNovos?.takeIf { it.first === vis && it.second == marcoS }?.third
                     ?: ColunaRegras.novosPorGrupo(vis, marcoS, { it.grupo }, { it.atualizada }).also { cacheNovos = Triple(vis, marcoS, it) }
-                val rola = ColunaRegras.intercalarAZ(grupos.filter { it.second > 0 }.map { (g, n) ->
-                    L("g:$g", PlayerLista.nomeExibido(g).ifEmpty { rotulo(R.string.player_cat_outros) }, n,
-                        if (mostrar && g in ocultasTodas) IconePlayer.Tipo.CADEADO else null, novos[g] ?: 0, false, "")
-                }, linhasFora) { if (it.chave.startsWith("g:")) it.chave.removePrefix("g:") else it.nome }   // categoria: o grupo cru (como ordenarAZ)
+                val partes = montarColuna(vis, ints.size, cont.size, vistas.size, naoVistasS || mostrar, mostrar, listasS,
+                    SincronizarFilmes.Tipo.SERIE, grupos, novos, ocultasTodas)
+                val botoes = partes.botoes; val acoes = partes.acoes; val botoesListas = partes.botoesListas; val rola = partes.rola
+                val fora = partes.fora
+                val fixas = ArrayList<ColunaCategorias.Linha>()
+                if (termoS.isNotEmpty()) fixas += linha(BUSCA, getString(R.string.player_cat_busca, termoS), res.size, IconeMidia.Tipo.LUPA, 0, false, "")
                 val todasChaves = (acoes + fixas + rola + botoesListas).mapTo(HashSet()) { it.chave }
                 val ch0 = if (inicial && simples) PlayerAcessivel.entradaSimples(listOf(CONTINUAR to cont.size, INTERESSES to ints.size), TODOS)
                     else if (inicial && chaveS != BUSCA) ColunaRegras.categoriaInicial(ultimaS?.takeIf { it != BUSCA }, todasChaves,
