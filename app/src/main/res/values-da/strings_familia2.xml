@@ -36,7 +36,7 @@
     <string name="ra_buscar_det">Enhver station i verden</string>
     <string name="ra_generos">Genrer</string>
     <string name="ra_perto">I nærheden</string>
-    <string name="ra_mundo">Mest lyttede i verden</string>
+    <string name="ra_mundo">Fra hele verden</string>
     <string name="ra_resultado">Søg: %s</string>
     <string name="ra_favoritada">Tilføjet til favoritter</string>
     <string name="ra_desfavoritada">Fjernet fra favoritter</string>

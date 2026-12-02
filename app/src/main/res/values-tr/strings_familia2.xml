@@ -32,7 +32,7 @@
     <string name="ra_buscar_det">Dünyadaki herhangi bir istasyon</string>
     <string name="ra_generos">Türler</string>
     <string name="ra_perto">Yakında</string>
-    <string name="ra_mundo">Dünyada en çok dinlenenler</string>
+    <string name="ra_mundo">Dünyadan</string>
     <string name="ra_resultado">Arama: %s</string>
     <string name="ra_favoritada">Favorilere eklendi</string>
     <string name="ra_desfavoritada">Favorilerden çıkarıldı</string>

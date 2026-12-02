@@ -283,7 +283,7 @@ class PrevisaoActivity : Activity() {
             dicaTile("sun", getString(R.string.cl_d_sair), textoDica(DicasClima.sair(entrada))),
         )
         dicas.forEachIndexed { i, t ->
-            linhaDicas.addView(t, LinearLayout.LayoutParams(0, -2, 1f).apply {
+            linhaDicas.addView(t, LinearLayout.LayoutParams(0, -1, 1f).apply {
                 if (i > 0) marginStart = dp(Grade.VAO / 2); if (i < dicas.size - 1) marginEnd = dp(Grade.VAO / 2) })
         }
         p1.addView(linhaDicas, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(22); marginEnd = dp(28) })
@@ -307,7 +307,9 @@ class PrevisaoActivity : Activity() {
                 contentDescription = "$hora, $tempH°, ${RainChance.texto(this@PrevisaoActivity, d.hChuva[i], modoChance)}"
                 setOnFocusChangeListener { v, f -> v.background = itemFoco(f); Estilo.tingirNoFoco(v, f) }
             }
-            item.addView(texto(18f, textoSuave).apply { text = hora; gravity = Gravity.CENTER; maxLines = 1 })
+            // Sem a altura de linha da fonte de reserva CJK (caça 02/12/2026: em japonês "12時"/"今日" alongavam as linhas e
+            // a chance de chuva dos dias ficava espremida no pé do cartão); o desenho do kanji cabe na linha do Roboto.
+            item.addView(texto(18f, textoSuave).apply { text = hora; gravity = Gravity.CENTER; maxLines = 1; isFallbackLineSpacing = false })
             item.addView(IconesClima.imagem(this, if (i == i0) iconeAgora else IconesClima.chave(d.hCodigo[i], eDiaNaHora(i), false)),
                 LinearLayout.LayoutParams(dp(40), dp(40)).apply { topMargin = dp(2); bottomMargin = dp(2) })
             item.addView(texto(22f, Estilo.TEXTO, fonteMedia).apply { text = "$tempH°"; gravity = Gravity.CENTER })
@@ -331,7 +333,8 @@ class PrevisaoActivity : Activity() {
             descricao.append("$nome $mx° $mn° ${RainChance.texto(this, d.dChuva[i], modoChance)}. ")
             linhaDias.addView(LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL
-                addView(texto(18f, if (i == 0) Estilo.TEXTO else textoSuave, fonteMedia).apply { text = nome; maxLines = 1; gravity = Gravity.CENTER })
+                addView(texto(18f, if (i == 0) Estilo.TEXTO else textoSuave, fonteMedia).apply { text = nome; maxLines = 1; gravity = Gravity.CENTER
+                    isFallbackLineSpacing = false })
                 addView(IconesClima.imagem(this@PrevisaoActivity, IconesClima.chave(d.dCodigo[i], true, false)),
                     LinearLayout.LayoutParams(dp(40), dp(40)).apply { topMargin = dp(2) })
                 addView(texto(22f, Estilo.TEXTO, fonteMedia).apply { text = "$mx°"; gravity = Gravity.CENTER })
@@ -470,7 +473,9 @@ class PrevisaoActivity : Activity() {
         addView(LinearLayout(this@PrevisaoActivity).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
             addView(IconesClima.imagem(this@PrevisaoActivity, IconesClima.PREFIXO + "3d/" + icone), LinearLayout.LayoutParams(dp(30), dp(30)))
-            addView(texto(18f, textoSuave).apply { text = rotulo; maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END; setPaddingRelative(dp(8), 0, 0, 0) })
+            // Até 2 linhas (caça 02/12/2026: "Время выйти из до…", "Gute Zeit zum Raus…"); a fileira iguala a altura dos três.
+            addView(texto(18f, textoSuave).apply { text = rotulo; maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END; setPaddingRelative(dp(8), 0, 0, 0) },
+                LinearLayout.LayoutParams(0, -2, 1f))
         })
         // A resposta encolhe até 22 sp se não couber (línguas com palavras longas), em vez de cortar.
         addView(texto(30f, Estilo.TEXTO, Estilo.fonte(700)).apply { text = valor; maxLines = 1; gravity = Gravity.CENTER_VERTICAL

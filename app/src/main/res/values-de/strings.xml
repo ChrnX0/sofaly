@@ -568,7 +568,7 @@
     <string name="pr_sem_notificacoes">Keine Benachrichtigungen</string>
     <string name="pr_notificacoes_desligadas">Zugriff auf Benachrichtigungen wird eingeschaltet …</string>
     <string name="pr_perfis">Profile</string>
-    <string name="pr_protetor">Bildschirmschoner</string>
+    <string name="pr_protetor">Bildschirm&#173;schoner</string>
     <string name="pr_timer">Timer</string>
     <string name="pr_timer_as">Bis %1$s</string>
     <string name="pr_audio_arc">Receiver (HDMI ARC)</string>

@@ -36,7 +36,7 @@
     <string name="ra_buscar_det">Οποιοσδήποτε σταθμός στον κόσμο</string>
     <string name="ra_generos">Είδη</string>
     <string name="ra_perto">Κοντινοί</string>
-    <string name="ra_mundo">Οι πιο ακουσμένοι στον κόσμο</string>
+    <string name="ra_mundo">Ανά τον κόσμο</string>
     <string name="ra_resultado">Αναζήτηση: %s</string>
     <string name="ra_favoritada">Προστέθηκε στα αγαπημένα</string>
     <string name="ra_desfavoritada">Αφαιρέθηκε από τα αγαπημένα</string>

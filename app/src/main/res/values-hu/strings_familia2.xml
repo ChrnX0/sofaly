@@ -36,7 +36,7 @@
     <string name="ra_buscar_det">Bármely állomás a világon</string>
     <string name="ra_generos">Műfajok</string>
     <string name="ra_perto">A közelben</string>
-    <string name="ra_mundo">A legtöbbet hallgatott a világon</string>
+    <string name="ra_mundo">Nagyvilág</string>
     <string name="ra_resultado">Keresés: %s</string>
     <string name="ra_favoritada">Hozzáadva a kedvencekhez</string>
     <string name="ra_desfavoritada">Eltávolítva a kedvencek közül</string>

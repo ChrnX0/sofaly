@@ -32,7 +32,7 @@
     <string name="ra_buscar_det">Cualquier emisora del mundo</string>
     <string name="ra_generos">Géneros</string>
     <string name="ra_perto">Cerca</string>
-    <string name="ra_mundo">Las más escuchadas del mundo</string>
+    <string name="ra_mundo">Por el mundo</string>
     <string name="ra_resultado">Búsqueda: %s</string>
     <string name="ra_favoritada">Agregada a favoritas</string>
     <string name="ra_desfavoritada">Quitada de favoritas</string>

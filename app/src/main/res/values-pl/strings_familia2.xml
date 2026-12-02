@@ -32,7 +32,7 @@
     <string name="ra_buscar_det">Dowolna stacja na świecie</string>
     <string name="ra_generos">Gatunki</string>
     <string name="ra_perto">W pobliżu</string>
-    <string name="ra_mundo">Najczęściej słuchane na świecie</string>
+    <string name="ra_mundo">Ze świata</string>
     <string name="ra_resultado">Wyszukiwanie: %s</string>
     <string name="ra_favoritada">Dodano do ulubionych</string>
     <string name="ra_desfavoritada">Usunięto z ulubionych</string>

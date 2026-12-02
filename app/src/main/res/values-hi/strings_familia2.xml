@@ -32,7 +32,7 @@
     <string name="ra_buscar_det">दुनिया का कोई भी स्टेशन</string>
     <string name="ra_generos">शैलियाँ</string>
     <string name="ra_perto">पास में</string>
-    <string name="ra_mundo">दुनिया में सबसे ज़्यादा सुने गए</string>
+    <string name="ra_mundo">दुनिया भर से</string>
     <string name="ra_resultado">खोज: %s</string>
     <string name="ra_favoritada">पसंदीदा में जोड़ा</string>
     <string name="ra_desfavoritada">पसंदीदा से हटाया</string>

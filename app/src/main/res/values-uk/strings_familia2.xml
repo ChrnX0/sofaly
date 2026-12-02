@@ -38,7 +38,7 @@
     <string name="ra_buscar_det">Будь-яка станція у світі</string>
     <string name="ra_generos">Жанри</string>
     <string name="ra_perto">Поблизу</string>
-    <string name="ra_mundo">Найпопулярніші у світі</string>
+    <string name="ra_mundo">З усього світу</string>
     <string name="ra_resultado">Пошук: %s</string>
     <string name="ra_favoritada">Додано до улюблених</string>
     <string name="ra_desfavoritada">Вилучено з улюблених</string>
