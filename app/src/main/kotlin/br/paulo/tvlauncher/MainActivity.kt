@@ -227,11 +227,11 @@ class MainActivity : Activity() {
     private val ouvinteTimer = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
         ui.post { ui.removeCallbacks(tarefaTimer); ui.post(tarefaTimer) }
     }
-    private lateinit var fotoPerfil: ImageView        // a bolinha do perfil, no canto superior direito
+    internal lateinit var fotoPerfil: ImageView        // a bolinha do perfil, no canto superior direito
     internal var bolinhaPerfil: View? = null            // o botão em volta da foto (o que recebe o foco)
     // Abriu o popup do perfil: ao voltar de uma tela aberta por ele (Configurações, Wi-Fi...), o foco volta para a bolinha,
     // e não para o 1º app (visto na Sala em 07/11/2026). Apaga quando outra coisa da HOME ganha o foco.
-    private var voltarAoPerfil = false
+    internal var voltarAoPerfil = false
     // Passada na TV (12/11/2026): voltar da previsão (pílula do clima) ou do calendário (data) jogava o foco no 1º app ou no
     // último. Quem abriu uma tela pelo topo recebe o foco de volta, como a bolinha do perfil já fazia.
     internal var topoRaiz: View? = null
@@ -288,98 +288,19 @@ class MainActivity : Activity() {
 
     // Portao de rede: no boot, a TV demora a conectar e o primeiro buscarClima() falha calado -> o widget ficaria
     // ate 5 min mostrando nada/velho. Este observador dispara uma busca ASSIM QUE a rede sobe, se o clima estiver velho.
-    private var vigiaRede: android.net.ConnectivityManager.NetworkCallback? = null
-
-    private fun vigiarRedeParaClima() {
-        if (vigiaRede != null) return
-        val cm = getSystemService(android.net.ConnectivityManager::class.java) ?: return
-        vigiaRede = object : android.net.ConnectivityManager.NetworkCallback() {
-            override fun onAvailable(rede: android.net.Network) {
-                // Clima fresco (< 2 min)? Entao nao precisa; senao, busca agora, fora da fila dos 5 min.
-                val em = br.paulo.tvlauncher.weather.SavedWeather.savedAt(this@MainActivity)
-                if (System.currentTimeMillis() - em > 2 * 60_000L) ui.post { buscarClima() }
-                ui.post { avaliarSemInternet() }
-            }
-            // Ideia 88: a internet caiu ou voltou (validação do Android) -> a pílula "Sem internet" aparece ou some.
-            override fun onLost(rede: android.net.Network) { ui.post { avaliarSemInternet() } }
-            override fun onCapabilitiesChanged(rede: android.net.Network, caps: android.net.NetworkCapabilities) { ui.post { avaliarSemInternet() } }
-        }
-        try { cm.registerDefaultNetworkCallback(vigiaRede!!) } catch (e: Exception) { vigiaRede = null }
-    }
+    internal var vigiaRede: android.net.ConnectivityManager.NetworkCallback? = null
 
     // ---- Ideia 88 (14/11/2026): sem internet, a HOME diz em uma linha o que continua funcionando (SemInternet.kt).
     internal lateinit var pilulaSemInternet: LinearLayout
+    internal val semInternetPronta get() = ::pilulaSemInternet.isInitialized
     internal lateinit var txtSemInternet: TextView
-    private var semInternetDesde = 0L
+    internal var semInternetDesde = 0L
     /** Sem internet confirmada (a pílula está à vista): na cruz, o que depende dela diz "Precisa de internet". */
     internal var semInternetCruz = false
-    private val tarefaSemInternet = Runnable { avaliarSemInternet() }
-
-    /**
-     * (internet, rede local). Olha TODAS as redes, não só a padrão: com a VPN sempre ligada a padrão é o túnel, e a
-     * validação dele nem sempre reflete a internet de baixo. Internet = alguma rede validada pelo Android.
-     */
-    private fun estadoInternet(): Pair<Boolean, Boolean> {
-        val cm = getSystemService(android.net.ConnectivityManager::class.java) ?: return true to true
-        val caps = runCatching { @Suppress("DEPRECATION") cm.allNetworks.mapNotNull { cm.getNetworkCapabilities(it) } }.getOrNull() ?: return true to true
-        val internet = caps.any { it.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED) }
-        val local = caps.any { it.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) || it.hasTransport(android.net.NetworkCapabilities.TRANSPORT_ETHERNET) }
-        return internet to local
-    }
+    internal val tarefaSemInternet = Runnable { avaliarSemInternet() }
 
     /** Uma pílula do topo vai sumir com o foco nela: o foco vai para a cruz (não pode ficar num texto invisível). */
     internal fun focoPadrao() { cruz?.requestFocus() }
-
-    private fun avaliarSemInternet() {
-        ui.removeCallbacks(tarefaSemInternet)
-        if (isDestroyed || !::pilulaSemInternet.isInitialized) return
-        val (internet, local) = estadoInternet()
-        if (internet) {
-            semInternetDesde = 0L
-            if (semInternetCruz) { semInternetCruz = false; atualizarCruz() }
-            if (pilulaSemInternet.visibility != View.GONE) {
-                if (pilulaSemInternet.hasFocus()) focoPadrao()
-                pilulaSemInternet.visibility = View.GONE
-                atualizarAvisos()
-            }
-            return
-        }
-        // Espera um pouco: no boot e na troca de Wi-Fi o Android leva alguns segundos para validar a internet.
-        val agora = android.os.SystemClock.elapsedRealtime()
-        if (semInternetDesde == 0L) semInternetDesde = agora
-        val falta = semInternetDesde + SemInternet.ESPERA_MS - agora
-        if (falta > 0) { ui.postDelayed(tarefaSemInternet, falta); return }
-        val app = applicationContext
-        Fundo.rodar {
-            // Fora da thread da tela: as contas de Na rede são decifradas do disco.
-            val pendrive = runCatching { GravacaoDestino.pendrive(app) != null }.getOrDefault(false)
-            val servidores = runCatching { MidiaArmazem.contas(app).map { it.servidor } }.getOrDefault(emptyList())
-            val destino = when {
-                pendrive -> "pendrive"
-                runCatching { GravacaoDestino.pastaRede(app) }.getOrDefault("").isNotEmpty() -> "rede"
-                else -> null
-            }
-            val itens = SemInternet.itens(SemInternet.Estado(local, pendrive, servidores, destino))
-            val frase = SemInternet.frase(itens, getString(R.string.si_sem_internet), { getString(R.string.si_funcionam, it) },
-                mapOf(SemInternet.Item.PENDRIVE to getString(R.string.si_pendrive),
-                    SemInternet.Item.NA_REDE to getString(R.string.home_card_rede),
-                    SemInternet.Item.GRAVACOES to getString(R.string.grv_tela)))
-            ui.post {
-                if (isDestroyed || estadoInternet().first) return@post
-                txtSemInternet.text = frase
-                pilulaSemInternet.visibility = View.VISIBLE
-                if (!semInternetCruz) { semInternetCruz = true; atualizarCruz() }
-                atualizarAvisos()
-            }
-        }
-        ui.postDelayed(tarefaSemInternet, 60_000L)   // pendrive ligado ou tirado muda a frase
-    }
-
-    private fun pararVigiaRede() {
-        val cm = getSystemService(android.net.ConnectivityManager::class.java)
-        vigiaRede?.let { try { cm?.unregisterNetworkCallback(it) } catch (e: Exception) {} }
-        vigiaRede = null
-    }
 
     // ---------------------------------------------------------------- ciclo de vida
 
@@ -1175,34 +1096,6 @@ class MainActivity : Activity() {
         (fundo as? FundoVivo)?.atualizar(EstadoCeu(System.currentTimeMillis(), lat, lon, ultimoCodigo, ultimoChovendo))
     }
 
-    /** A bolinha do perfil, no canto superior direito: mostra a foto/inicial da conta ativa e abre o popup (OK). */
-    private fun botaoPerfil(): View {
-        fotoPerfil = ImageView(this).apply {
-            setImageBitmap(avatarDaBolinha())
-            scaleType = ImageView.ScaleType.CENTER_CROP
-            clipToOutline = true
-            outlineProvider = object : ViewOutlineProvider() {
-                override fun getOutline(view: View, outline: Outline) {
-                    outline.setOval(0, 0, view.width, view.height)   // recorte redondo
-                }
-            }
-        }
-        return FrameLayout(this).apply {
-            contentDescription = getString(R.string.home_perfil)
-            isFocusable = true
-            isClickable = true
-            setPaddingRelative(dp(3), dp(3), dp(3), dp(3))
-            background = anel(false)
-            addView(fotoPerfil, FrameLayout.LayoutParams(MATCH, MATCH))   // ocupa a bolinha toda (40 dp no topo Palco)
-            setOnClickListener { abrirPopup() }
-            setOnFocusChangeListener { v, temFoco ->
-                v.background = anel(temFoco)
-                val escala = if (temFoco) 1.12f else 1f
-                v.animate().scaleX(escala).scaleY(escala).setDuration(br.paulo.tvlauncher.DesignTokens.MS_QUICK).start()
-            }
-        }
-    }
-
     internal lateinit var txtAlarme: TextView          // "⏰ amanhã 6:30" na pílula do despertador
     internal lateinit var pilulaAlarme: LinearLayout
     @Volatile internal var gravandoTv: String? = null   // "Globo até 22:05" enquanto grava (Gravacoes.resumoParaHome)
@@ -1235,15 +1128,6 @@ class MainActivity : Activity() {
         }
     }
 
-    /** Redesenha a bolinha: a conta ativa mudou, ou chegou uma foto nova. */
-    internal fun atualizarFotoPerfil() {
-        fotoPerfil.setImageBitmap(avatarDaBolinha())
-    }
-
-    /** A foto da conta ativa; no modo visita, o boneco genérico (conta = null), para não mostrar quem é o dono. */
-    private fun avatarDaBolinha() =
-        if (ModoVisita.ativo(this)) PerfilAvatar.avatar(this, dp(44), conta = null) else PerfilAvatar.avatar(this, dp(44))
-
     internal var ultimaTemp: Int? = null   // a temperatura mostrada no topo (para a linha "Hoje" da previsao bater com ela)
 
     /** Abre a tela da previsao (ver PrevisaoActivity.kt); leva a temperatura do topo para as duas telas baterem. */
@@ -1275,39 +1159,6 @@ class MainActivity : Activity() {
         if (!ilhaCimaDaCruz) return false
         if (!ilhaCentralAberta) { ilhaCentralAberta = true; abrirPopup() }
         return true
-    }
-
-    /** Abre o painel rápido (perfis, Wi-Fi, timer, notificações...): ver PainelRapidoActivity.kt. */
-    private fun abrirPopup() {
-        // No modo visita o painel (perfis, Configurações, Wi-Fi) não abre: só a pergunta para sair do modo.
-        if (ModoVisita.ativo(this)) { perguntarSairDaVisita(); return }
-        voltarAoPerfil = true
-        PainelRapidoActivity.abrir(this)
-    }
-
-    /** Modo visita: o OK na bolinha pergunta se é para sair. O foco começa em "Continuar", para não sair sem querer. */
-    private fun perguntarSairDaVisita() {
-        val dialogo = CaixaTv(this)
-            .setTitle(getString(R.string.home_visita_titulo))
-            .setMessage(getString(R.string.home_visita_msg))
-            .setNegativeButton(getString(R.string.home_continuar), null)
-            .setPositiveButton(getString(R.string.home_sair)) { _, _ ->
-                val voltar = { atualizarFotoPerfil(); reorganizar() }   // os apps já estão carregados: só refaz a linha
-                // Modo hóspede (degrau 2): sair pede o PIN do painel.
-                if (ModoHospede.ativo(this)) ModoHospede.desligarComPin(this) { voltar() }
-                else { ModoVisita.definir(this, false); voltar() }
-            }
-            .show()
-        dialogo.getButton(AlertDialog.BUTTON_NEGATIVE)?.requestFocus()
-        menuAberto = dialogo
-    }
-
-    /** Anel ao redor da foto: quase invisível normalmente, branco quando o botão está focado. */
-    private fun anel(focado: Boolean): GradientDrawable = GradientDrawable().apply {
-        shape = GradientDrawable.OVAL
-        // Foco do sistema (26/11/2026): borda creme cheia de ANEL_DP. A branca a 85% quase sumia sobre a foto (Sala 30/11).
-        setColor(Color.TRANSPARENT)
-        if (focado) setStroke(dp(Estilo.ANEL_DP), Estilo.TEXTO) else setStroke(dp(3), 0x33FFFFFF)
     }
 
     // ---------------------------------------------------------------- apps, pilhas e ocultos
