@@ -472,8 +472,11 @@ class VodActivity : Activity() {
             background = GradientDrawable().apply { setColor(Color.BLACK); setStroke(dp(2), coral) }
             setPaddingRelative(dp(2), dp(2), dp(2), dp(2))
         }
+        // Em árabe START é a direita: com margem de início e deslocamento sempre positivo, a miniatura saía da tela andando
+        // para a direita (caça 02/12/2026, ângulo idiomas). Agora sem margem lateral; [pedirMiniatura] conta o ponto a partir
+        // da borda esquerda e desconta onde START põe a miniatura em cada direção.
         raiz.addView(miniatura, FrameLayout.LayoutParams(dp(tamMiniatura.first), dp(tamMiniatura.second), Gravity.BOTTOM or Gravity.START)
-            .apply { setMargins(dp(32), 0, 0, dp(176)) })
+            .apply { setMargins(0, 0, 0, dp(176)) })
         // Ideia 8: quadro técnico, em cima à esquerda.
         infoTec = TextView(this).apply {
             textSize = Estilo.Leitura.DICA; setTextColor(papel); visibility = View.GONE; typeface = Typeface.MONOSPACE
@@ -671,8 +674,15 @@ class VodActivity : Activity() {
         val s = sonda ?: return
         if (alvo < 0 || dur <= 0) { miniatura.visibility = View.GONE; return }
         val larguraBarra = progresso.width.takeIf { it > 0 } ?: return
-        val x = dp(20) + (larguraBarra.toLong() * alvo / dur).toInt() - dp(tamMiniatura.first) / 2
-        miniatura.translationX = x.coerceIn(0, (barra.width - dp(tamMiniatura.first)).coerceAtLeast(0)).toFloat()
+        val pai = miniatura.parent as? View ?: return
+        val noPai = IntArray(2).also { pai.getLocationInWindow(it) }[0]
+        val esqProgresso = IntArray(2).also { progresso.getLocationInWindow(it) }[0] - noPai
+        val esqBarra = IntArray(2).also { barra.getLocationInWindow(it) }[0] - noPai
+        val x = br.paulo.tvlauncher.player.PlayerSeekThumb.left(esqProgresso, larguraBarra, alvo, dur, dp(tamMiniatura.first), esqBarra, barra.width,
+            progresso.layoutDirection == View.LAYOUT_DIRECTION_RTL)
+        // Com START, a miniatura parada fica na borda esquerda (LTR) ou encostada na direita (RTL).
+        val parada = if (pai.layoutDirection == View.LAYOUT_DIRECTION_RTL) pai.width - dp(tamMiniatura.first) else 0
+        miniatura.translationX = (x - parada).toFloat()
         if (kotlin.math.abs(alvo - miniaturaPedida) < 2_000) return
         miniaturaPedida = alvo
         val (l, a) = tamMiniatura

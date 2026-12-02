@@ -177,8 +177,9 @@ object NuvensSatelite {
         val pronta = Images.create("weather/CeuDeVerdade", px, bw, bh, Bitmap.Config.ARGB_8888)
         try {
             val tmp = File(arq.path + ".tmp")
-            tmp.outputStream().use { pronta.compress(Bitmap.CompressFormat.PNG, 100, it) }
-            tmp.renameTo(arq); chave.writeText(pedido)
+            val gravou = tmp.outputStream().use { pronta.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            // disco cheio: PNG pela metade não entra no cache (caça 02/12/2026)
+            if (gravou && tmp.length() > 0L && tmp.renameTo(arq)) chave.writeText(pedido) else tmp.delete()
         } catch (e: Exception) { Log.w(TAG, "cache nuvens: $e") }
         return pronta
     }

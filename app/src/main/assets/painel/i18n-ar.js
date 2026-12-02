@@ -1,5 +1,10 @@
 // Painel em ar (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Backup noturno ligado.":"النسخ الاحتياطي الليلي مفعّل.",
+"Backup noturno desligado.":"النسخ الاحتياطي الليلي متوقف.",
+"Filtro salvo.":"تم حفظ الفلتر.",
+"Salvo. A TV procura no guia em alguns segundos; abra esta aba de novo para ver os lembretes.":"تم الحفظ. يبحث التلفزيون في الدليل خلال ثوانٍ؛ افتح هذا التبويب مرة أخرى لرؤية التذكيرات.",
+"leitor de QR não carregou":"لم يتم تحميل قارئ QR",
 "esse aparelho já não tem acesso":"لم يعد لهذا الجهاز وصول",
 "noite da casa":"ليل المنزل",
 "celular pareado para usar de fora de casa":"هاتف مقترن للاستخدام خارج المنزل",
@@ -2349,6 +2354,8 @@ traduzirPainelCom({T:{
 "não consegui criar o perfil":"تعذّر إنشاء الملف الشخصي",
 "não consegui apagar o perfil":"تعذّر حذف الملف الشخصي",
 },P:[
+["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","تم إرسال $1 ملف."],
+["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","سيتمكن $1 من فعل ما يفعله adb على التلفزيون."],
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","صالحة حتى $1. البصمة (قارنها ببصمة اللوحة على جهاز آخر):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","بقي $1 يومًا على انتهاء الصلاحية. أنشئ شهادة جديدة من اللوحة (الوصول عن بُعد، بطاقة \"التثبيت كتطبيق (https)\") وثبّتها من جديد."],
 ["^Se\\ o\\ nome\\ (.+?)\\ não\\ abrir,\\ o\\ roteador\\ não\\ conhece\\ esse\\ nome\\.\\ Use\\ este\\ endereço:$","إذا لم يفتح الاسم $1 فالموجّه لا يعرف هذا الاسم. استخدم هذا العنوان:"],

@@ -52,4 +52,9 @@
     <string name="pod_busca_fora">La ricerca dei podcast non risponde. Riprova più tardi.</string>
     <string name="pod_busca_rede">Niente internet. Controlla la connessione della TV.</string>
     <string name="tx_falhou_det">Impossibile generare il testo di questo episodio. Riprova più tardi.</string>
+    <string name="pod_e_endereco">indirizzo non valido</string>
+    <string name="pod_e_servidor">il server ha risposto %1$d</string>
+    <string name="pod_e_nao_feed">non è un feed di podcast</string>
+    <string name="pod_e_rede">la connessione non è riuscita</string>
+    <string name="pod_e_limite">limite di %1$d podcast</string>
 </resources>

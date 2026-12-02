@@ -433,6 +433,8 @@ object Atualizador {
                 if (c > 0) p.edit().putLong(FALHOU_CODIGO, c).putInt(FALHOU_N, if (p.getLong(FALHOU_CODIGO, 0L) == c) p.getInt(FALHOU_N, 0) + 1 else 1).apply()
                 // Falhou por partes: a próxima tentativa deste código vai pelo APK cheio (atualizarPorPartes devolve null).
                 if (c > 0 && p.getBoolean(POR_PARTES, false)) p.edit().putLong(PARTES_FALHOU, c).apply()
+                // A Sofy aprende a causa (lição da caça de 01/12: system_server sem memória para abrir o APK).
+                br.paulo.tvlauncher.observer.SofyLessonsTv.installFailed(ctx, status, msg)
             }
             anotar(ctx, if (status == PackageInstaller.STATUS_SUCCESS) txt(R.string.atu_ok) else txt(R.string.atu_falhou, status, msg.toString()))
             // Troca de pacote: o app novo acabou de entrar (este processo não foi trocado: é outro pacote). Agora a

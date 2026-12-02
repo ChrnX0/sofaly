@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_title">공식 라이브 TV</string>
+    <string name="live_tv_sub">방송사가 직접 공개하는 방송</string>
+    <string name="live_now">지금 라이브</string>
+    <string name="live_off">지금 방송 안 함</string>
+    <string name="live_checking">확인 중…</string>
+    <string name="live_via_youtube">YouTube 공식 라이브</string>
+    <string name="live_via_direct">공식 신호</string>
+</resources>

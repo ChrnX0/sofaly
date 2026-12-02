@@ -40,4 +40,11 @@
     <string name="aa_unfreezing">Tiner opp %1$s…</string>
     <string name="aa_unfreeze_failed">Kunne ikke tine opp %1$s: %2$s</string>
     <string name="aa_move_auto">Automatisk</string>
+    <string name="mo_nao_encontrado">fant ikke appen</string>
+    <string name="mo_protegido">systemet eller launcheren er avhengig av den</string>
+    <string name="mo_wifi">den opprettet hjemmets lagrede wifi-nettverk, og å skjule den ville slette nettverket</string>
+    <string name="mo_sem_dono">launcheren er ikke TV-ens eier (Device Owner)</string>
+    <string name="mo_sem_dono_shell">krever Device Owner eller launcherens egen parede shell</string>
+    <string name="mo_sem_resposta">Android svarte ikke</string>
+    <string name="mo_recusou">Android avslo</string>
 </resources>

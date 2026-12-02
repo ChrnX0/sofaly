@@ -76,21 +76,34 @@ object SonsCruz {
         pool?.release(); pool = null; ids.clear(); prontos.clear()
     }
 
-    private fun preparar(app: Context): SoundPool? = runCatching {
+    private fun preparar(app: Context): SoundPool? {
+        var criado: SoundPool? = null
+        return runCatching {
         val p = SoundPool.Builder().setMaxStreams(3).setAudioAttributes(
             AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
         ).build()
+        criado = p
         p.setOnLoadCompleteListener { _, id, status -> if (status == 0) prontos += id }
         val pasta = File(app.cacheDir, "sons-cruz").apply { mkdirs() }
         for (s in Som.entries) {
             val f = File(pasta, "${s.name.lowercase()}-v1.wav")
-            if (!f.exists()) f.writeBytes(wav(amostras(s)))
+            // Ao lado e troca de uma vez (caça 02/12/2026, disco cheio): writeBytes direto deixava um WAV pela metade que
+            // o exists() aceitava para sempre (som mudo até limpar o cache).
+            val bytes = wav(amostras(s))
+            if (f.length() != bytes.size.toLong()) {
+                val tmp = File(pasta, f.name + ".tmp")
+                try { tmp.writeBytes(bytes); if (!tmp.renameTo(f)) error("sem troca") } finally { tmp.delete() }
+            }
             ids[s] = p.load(f.path, 1)
         }
         pool = p
         p
+    }.onFailure {
+        // sem isto, cada tecla da cruz criava outro SoundPool (pool seguia null) e o velho só saía no finalizador
+        criado?.release(); ids.clear(); prontos.clear()
     }.getOrNull()
+    }
 
     /**
      * O desenho de cada som (puro, testável): ANDAR = toque curto e macio (1,5 kHz, 45 ms); GRUPO = dois tons subindo

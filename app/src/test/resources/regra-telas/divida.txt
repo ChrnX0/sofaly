@@ -170,3 +170,5 @@ SleepingClock.kt caixa 1
 SleepingHome.kt caixa 2
 StripLayer.kt caixa 5
 VodActivity.kt caixa 1
+# Exceção que fica (02/12/2026): a TV ao vivo é só o player do YouTube; os termos do YouTube proíbem qualquer elemento por cima dele, então não há título.
+LiveTvActivity.kt titulo 1

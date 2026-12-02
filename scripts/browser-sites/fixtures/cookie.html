@@ -1,0 +1,14 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><title>Banner de cookies</title>
+<style>
+ body{margin:0;font:16px sans-serif;overflow:hidden}              /* o site trava a rolagem enquanto o banner está aberto */
+ #nav{position:fixed;top:0;left:0;width:100%;height:50px;background:#eee}   /* barra pequena: NÃO pode sumir */
+ #faixa{position:fixed;left:0;bottom:0;width:100%;height:45vh;background:#222;color:#fff}      /* camada grande, sem a palavra cookie: só o TAMANHO pega */
+ #cookie-banner{position:fixed;left:0;top:60px;width:300px;height:60px;background:#444;color:#fff} /* pequeno, mas se chama cookie: só o NOME pega */
+ #chat{position:fixed;right:8px;bottom:8px;width:60px;height:60px;background:#06c}   /* botãozinho de chat: fica */
+</style></head><body>
+<div id="nav">menu</div>
+<main><p>Texto da página por trás do banner, comprido o bastante para valer como parágrafo de verdade.</p></main>
+<div id="faixa">Entre para continuar</div>
+<div id="cookie-banner">Usamos cookies. <button>Aceitar</button></div>
+<div id="chat">chat</div>
+</body></html>

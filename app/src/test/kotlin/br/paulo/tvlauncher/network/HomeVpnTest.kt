@@ -22,6 +22,10 @@ class HomeVpnTest {
         // escolhida e depois desinstalada: volta para "nenhuma" em vez de travar
         assertEquals("", HomeVpn.next("sumiu.vpn", emptyList()))
         assertEquals("a.vpn", HomeVpn.next("sumiu.vpn", vpns))
+        // B recusou: partindo dela o OK chega a C e depois a "nenhuma" (antes voltava para A e caía em B sempre)
+        val tres = listOf("a.vpn", "b.vpn", "c.vpn")
+        assertEquals("c.vpn", HomeVpn.next("b.vpn", tres))
+        assertEquals("", HomeVpn.next("c.vpn", tres))
     }
 
     @Test fun planoSoMexeNoQueENosso() {
@@ -49,8 +53,12 @@ class HomeVpnTest {
         // (TvOwner.pinnedVpn = PrivilegioDO.vpnFixada pelo CoreHooks; limpeza G, 02/12/2026: a tela usa o gancho)
         assertTrue(tela.contains("val p = TvOwner.pinnedVpn(this) ?: \"\""))
         // (limpeza G, 02/12/2026: aplicar também vai pelo gancho, TvOwner.applyHomeVpn = PrivilegioDO.aplicarVpnDaCasa)
-        assertTrue(tela.contains("if (!TvOwner.applyHomeVpn(app)) HomeVpn.choose(app, anterior)"))
+        assertTrue(tela.contains("val fixou = TvOwner.applyHomeVpn(app)"))
+        assertTrue(tela.contains("if (!fixou) HomeVpn.choose(app, anterior)"))
         assertTrue(CodeSource.file("CoreHooks.kt").readText().contains("override fun applyHomeVpn(ctx: Context) = PrivilegioDO.aplicarVpnDaCasa(ctx)"))
+        // caça 02/12/2026: o OK seguinte parte da VPN que recusou, e sem Device Owner a linha diz o porquê
+        assertTrue(tela.contains("HomeVpn.next(vpnRecusada.ifEmpty { anterior }, instaladas)"))
+        assertTrue(tela.contains("if (!TvOwner.isOwner(this)) { linhaVpn.detalhe(getString(R.string.cl_vpn_precisa_dono))"))
         assertTrue(CodeSource.file("HomeVpn.kt").readText().contains("getBoolean(META_SEMPRE_ATIVA, true) != false"))
         // 2) a trava de parar/limpar acompanha a troca, sem esperar o boot
         val doDono = CodeSource.file("PrivilegioDO.kt").readText()

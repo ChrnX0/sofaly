@@ -52,4 +52,9 @@
     <string name="pod_busca_fora">Tìm kiếm podcast không phản hồi. Hãy thử lại sau.</string>
     <string name="pod_busca_rede">Không có internet. Kiểm tra kết nối của TV.</string>
     <string name="tx_falhou_det">Không tạo được văn bản của tập này. Hãy thử lại sau.</string>
+    <string name="pod_e_endereco">địa chỉ không hợp lệ</string>
+    <string name="pod_e_servidor">máy chủ trả lời %1$d</string>
+    <string name="pod_e_nao_feed">đây không phải nguồn podcast</string>
+    <string name="pod_e_rede">kết nối thất bại</string>
+    <string name="pod_e_limite">giới hạn %1$d podcast</string>
 </resources>
