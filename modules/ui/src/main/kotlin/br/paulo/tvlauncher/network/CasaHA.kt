@@ -432,10 +432,10 @@ object CasaHA {
     val CHAVES_DO_KEYSTORE = setOf("token_cifrado", "token_iv")
 
     /** O token em claro, só para o backup completo (que vai trancado com a senha do dono). */
-    internal fun tokenParaBackup(ctx: Context): String? = token(ctx)
+    fun tokenParaBackup(ctx: Context): String? = token(ctx)
 
     /** Cifra [token] com o Keystore DESTA instalação (restaurar backup). Devolve false se o Keystore falhar. */
-    internal fun definirToken(ctx: Context, token: String): Boolean = try {
+    fun definirToken(ctx: Context, token: String): Boolean = try {
         val s = KeystoreAes.cifrar(APELIDO, token.trim().toByteArray())
         prefs(ctx).edit().putString("token_cifrado", s.dadosB64).putString("token_iv", s.ivB64).commit()
     } catch (ex: Exception) { Log.w(TAG, "Keystore: ${ex.javaClass.simpleName}"); false }

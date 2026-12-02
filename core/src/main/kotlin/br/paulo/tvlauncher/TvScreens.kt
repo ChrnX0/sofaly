@@ -48,7 +48,10 @@ object TvScreens {
     const val RETROSPECTIVE_RECEIVER = "RetrospectivaReceiver"
     /** Gatilhos de mídia: o player (processo ":player") avisa que um filme começou ou pausou (Gatilhos.avisarDoPlayer). */
     const val TRIGGER_RECEIVER = "GatilhoReceiver"
-    val RECEIVERS = listOf(SHUTDOWN_RECEIVER, LISTEN_COMMAND_RECEIVER, ADGUARD_PAUSE_RECEIVER, RETROSPECTIVE_RECEIVER, TRIGGER_RECEIVER)
+    /** Agenda de perfis: o alarme que troca o perfil na hora marcada (AgendaPerfisTv.agendar). */
+    const val PROFILE_SCHEDULE_RECEIVER = "AgendaPerfisReceiver"
+    val RECEIVERS = listOf(SHUTDOWN_RECEIVER, LISTEN_COMMAND_RECEIVER, ADGUARD_PAUSE_RECEIVER, RETROSPECTIVE_RECEIVER, TRIGGER_RECEIVER,
+        PROFILE_SCHEDULE_RECEIVER)
 
     /** Serviços do manifesto, pelo mesmo nome de classe. O ouvinte de notificações (TvNotifications.component). */
     const val NOTIFICATION_LISTENER = "OuvinteNotificacoes"
