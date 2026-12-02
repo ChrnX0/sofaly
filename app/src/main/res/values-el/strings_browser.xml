@@ -14,4 +14,6 @@
     <string name="browser_fav_remove">Αφαίρεση</string>
     <string name="browser_reader">Λειτουργία ανάγνωσης</string>
     <string name="browser_reader_empty">Δεν υπάρχει κείμενο για ανάγνωση σε αυτή τη σελίδα</string>
+    <string name="browser_clean">Καθαρισμός σελίδας</string>
+    <string name="browser_clean_none">Δεν υπάρχει τίποτα για καθαρισμό σε αυτή τη σελίδα</string>
 </resources>

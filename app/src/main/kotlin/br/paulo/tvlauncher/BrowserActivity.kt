@@ -24,6 +24,7 @@ import android.widget.TextView
 import br.paulo.tvlauncher.browser.CursorView
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.web.BrowserFavorites
+import br.paulo.tvlauncher.web.BrowserCleaner
 import br.paulo.tvlauncher.web.BrowserReader
 import br.paulo.tvlauncher.web.BrowserRules
 import br.paulo.tvlauncher.family.Perfil
@@ -98,6 +99,8 @@ class BrowserActivity : Activity() {
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_favs), false).apply { setOnClickListener { abrirFavoritos() } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_reader), false).apply { setOnClickListener { alternarLeitura() } },
+                LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
+            addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_clean), false).apply { setOnClickListener { limparPagina() } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
             addView(titulo, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(Estilo.E3); marginEnd = dp(Estilo.E2) })
             addView(botaoVideo, LinearLayout.LayoutParams(-2, -2))
@@ -188,6 +191,13 @@ class BrowserActivity : Activity() {
     private fun alternarLeitura() {
         web.evaluateJavascript(BrowserReader.SCRIPT) { r ->
             if (r?.contains("empty") == true) android.widget.Toast.makeText(this, R.string.browser_reader_empty, android.widget.Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    /** Esconde banners de cookie, pop-ups e camadas que cobrem a página; se não achou nada, avisa. */
+    private fun limparPagina() {
+        web.evaluateJavascript(BrowserCleaner.SCRIPT) { r ->
+            if (r?.trim('"') == "0") android.widget.Toast.makeText(this, R.string.browser_clean_none, android.widget.Toast.LENGTH_SHORT).show()
         }
     }
 

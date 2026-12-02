@@ -14,4 +14,6 @@
     <string name="browser_fav_remove">Ta bort</string>
     <string name="browser_reader">Läsläge</string>
     <string name="browser_reader_empty">Det finns ingen text att läsa på sidan</string>
+    <string name="browser_clean">Rensa sidan</string>
+    <string name="browser_clean_none">Inget att rensa på den här sidan</string>
 </resources>

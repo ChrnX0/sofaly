@@ -14,4 +14,6 @@
     <string name="browser_fav_remove">إزالة</string>
     <string name="browser_reader">وضع القراءة</string>
     <string name="browser_reader_empty">لا يوجد نص قابل للقراءة في هذه الصفحة</string>
+    <string name="browser_clean">تنظيف الصفحة</string>
+    <string name="browser_clean_none">لا يوجد ما يمكن تنظيفه في هذه الصفحة</string>
 </resources>

@@ -14,4 +14,6 @@
     <string name="browser_fav_remove">Poista</string>
     <string name="browser_reader">Lukutila</string>
     <string name="browser_reader_empty">Sivulla ei ole luettavaa tekstiä</string>
+    <string name="browser_clean">Siivoa sivu</string>
+    <string name="browser_clean_none">Tällä sivulla ei ole mitään siivottavaa</string>
 </resources>

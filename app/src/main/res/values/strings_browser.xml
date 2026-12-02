@@ -15,4 +15,6 @@
     <string name="browser_fav_remove">Remove</string>
     <string name="browser_reader">Reading mode</string>
     <string name="browser_reader_empty">No readable text on this page</string>
+    <string name="browser_clean">Clean page</string>
+    <string name="browser_clean_none">Nothing to clean on this page</string>
 </resources>

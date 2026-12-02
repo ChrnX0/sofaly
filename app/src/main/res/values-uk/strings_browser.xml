@@ -14,4 +14,6 @@
     <string name="browser_fav_remove">Видалити</string>
     <string name="browser_reader">Режим читання</string>
     <string name="browser_reader_empty">На цій сторінці немає тексту для читання</string>
+    <string name="browser_clean">Очистити сторінку</string>
+    <string name="browser_clean_none">На цій сторінці нічого очищати</string>
 </resources>
