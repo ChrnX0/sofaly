@@ -245,6 +245,8 @@ class AlarmesActivity : Activity() {
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 
+    companion object { @JvmField var variante: Char = ' ' }   // descartável (comparação A/B/C)
+
     private fun lp(larg: Int, alt: Int, x: Int, y: Int) = FrameLayout.LayoutParams(larg, alt, Gravity.TOP or Gravity.START).apply {
         marginStart = dp(x); topMargin = dp(y)
     }
@@ -279,10 +281,26 @@ class AlarmesActivity : Activity() {
 
         init {
             conteudo.addView(cab, lp(-2, -2, 48, 36))
-            conteudo.addView(coluna, lp(dp(520), dp(384), 48, 92))
+            val dy = if (variante == 'A') 36 else 0   // A: bloco desce e fica centrado na vertical
+            conteudo.addView(coluna, lp(dp(520), dp(384), 48, 92 + dy))
             coluna.topo = dp(72).toFloat()
             // O próximo alarme, em pilha (rótulo, hora grande, dia): um embaixo do outro, nunca por cima.
-            conteudo.addView(prox, lp(dp(300), -2, 620, 184))
+            conteudo.addView(prox, lp(dp(300), -2, 620, 184 + dy))
+            if (variante == 'B') {
+                val atalhos = LinearLayout(this@AlarmesActivity).apply { orientation = LinearLayout.VERTICAL }
+                listOf("Acordar 7:00", "Soneca 30 min", "Dormir 23:00").forEach { t ->
+                    atalhos.addView(texto(22f, Estilo.TEXTO, 600).apply {
+                        text = t; setPadding(dp(18), dp(10), dp(18), dp(10))
+                        background = android.graphics.drawable.GradientDrawable().apply { cornerRadius = dp(14).toFloat(); setColor(0x22FFFFFF) }
+                    }, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(10) })
+                }
+                conteudo.addView(atalhos, lp(dp(300), -2, 620, 330))
+            }
+            if (variante == 'C') {
+                prox.background = android.graphics.drawable.GradientDrawable().apply { cornerRadius = dp(20).toFloat(); setColor(0x30FFFFFF) }
+                prox.setPadding(dp(24), dp(20), dp(24), dp(24))
+                proxRotulo.setTextColor(Estilo.TEXTO); proxDia.setTextColor(Estilo.TEXTO)
+            }
             conteudo.addView(CrossColumn.dicas(this@AlarmesActivity,
                 getString(R.string.grv_dica_ok) to getString(R.string.al_dica_editar),
                 getString(R.string.grv_dica_segurar) to getString(R.string.al_dica_ligar),
