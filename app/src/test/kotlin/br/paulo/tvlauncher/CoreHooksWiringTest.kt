@@ -25,7 +25,9 @@ class CoreHooksWiringTest {
             // Relay: o controle de fora de casa e o que chega de outra casa (continuar, Sessão junto).
             "RelayTv.remoteKey =", "RelayTv.remoteText =", "RelayCasas.onContinue =", "RelayCasas.onTogether =",
             // Loja curada: instala pelo mesmo caminho do painel.
-            "LojaCurada.install =")
+            "LojaCurada.install =",
+            // Registro de casos da Sofy: caso novo vira foto da rede de Sofys.
+            "SofyRepairTv.onNewCase =")
         for (g in ganchos) assertTrue("CoreHooks liga $g", hooks.contains(g))
     }
 

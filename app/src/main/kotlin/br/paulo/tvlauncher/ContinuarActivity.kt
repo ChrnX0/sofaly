@@ -25,8 +25,9 @@ class ContinuarActivity : Activity() {
             setOnClickListener {
                 ContinuarOutraTv.esquecer()
                 try {
+                    val url = c.url   // local: o Kotlin não faz smart cast em propriedade de outro módulo (JuntoRegras mora no :system)
                     when {
-                        c.url != null -> VodActivity.abrirUrlEm(this@ContinuarActivity, c.url, c.titulo, c.posMs)
+                        url != null -> VodActivity.abrirUrlEm(this@ContinuarActivity, url, c.titulo, c.posMs)
                         tipo == JuntoRegras.Tipo.CANAL -> startActivity(Intent(this@ContinuarActivity, PlayerActivity::class.java)
                             .putExtra(PlayerActivity.EXTRA_CANAL_NOME, c.chave.removePrefix("canal:")))
                         else -> startActivity(Intent(this@ContinuarActivity, BuscaActivity::class.java))

@@ -1,12 +1,11 @@
 package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.Prefs
-import br.paulo.tvlauncher.input.EfeitosSom
 
 /**
  * Player para quem enxerga e ouve pior (14/11/2026, aprovado pelo Paulo): legenda fácil de ler, volume parecido entre
  * canais e filmes, voz mais clara e o modo simples no player. Aqui só as regras puras (PlayerAcessivelTest); quem aplica
- * o som é [EfeitosSom], quem desenha a legenda é a VodActivity.
+ * o som é EfeitosSom, quem desenha a legenda é a VodActivity.
  *
  * As chaves ficam nas prefs "player" (as mesmas do tamanho da legenda). Tudo começa DESLIGADO: a TV só muda quando o
  * dono escolhe no menu ▼ do player ou nas Configurações.

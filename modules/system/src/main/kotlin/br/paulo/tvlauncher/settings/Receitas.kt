@@ -1,6 +1,5 @@
 package br.paulo.tvlauncher.settings
 
-import br.paulo.tvlauncher.ReceitasTv
 
 /**
  * Receitas prontas (degrau 4, 17/11/2026): "Para quem é esta TV?" com 4 cartões (TV da vó, das crianças, do gamer, de
@@ -8,7 +7,7 @@ import br.paulo.tvlauncher.ReceitasTv
  * dormir, hóspede, tamanho do texto, ler o foco, card Jogos...). Um OK aplica; o "Desfazer" devolve exatamente o
  * estado de antes, a partir da foto dos ajustes tirada antes de aplicar.
  *
- * Só lógica pura (sem Android), testada em ReceitasTest. Quem lê e grava os ajustes é o [ReceitasTv].
+ * Só lógica pura (sem Android), testada em ReceitasTest. Quem lê e grava os ajustes é o ReceitasTv.
  *
  * Regras (aceite da especificação):
  *  - desfazer devolve a foto (aplicar duas receitas seguidas guarda a foto da PRIMEIRA: desfazer volta ao começo);

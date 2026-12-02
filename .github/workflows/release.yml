@@ -101,6 +101,9 @@ concurrency:
   # pulada (rascunho, etiqueta que não é run-ci) nunca cancela uma de verdade.
   group: ${{ github.event_name == 'workflow_dispatch' && format('release-{0}', github.ref) || format('ci-run-{0}', github.run_id) }}
   cancel-in-progress: false
+  # O padrão (queue: single) guarda só uma execução pendente por grupo: um 3º "Build e Release" pedido enquanto um roda e
+  # outro espera cancelava o que esperava. Com max, todos esperam a vez.
+  queue: max
 
 jobs:
   build:
