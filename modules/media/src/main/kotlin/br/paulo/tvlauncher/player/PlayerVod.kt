@@ -179,38 +179,29 @@ object Vod {
         return saida
     }
 
+    /** get_vod_info: {info:{plot, cast, director, ...}, movie_data:{...}} ([XtreamInfo]). null sem o "info". */
     fun lerFicha(json: String): FichaFilme? {
-        val raiz = runCatching { JSONObject(json) }.getOrNull() ?: return null
-        val info = raiz.optJSONObject("info") ?: return null
-        fun txt(k: String) = info.optString(k, "").trim().takeIf { it != "null" }.orEmpty()
-        val cenas = cenas(info)
+        val raiz = XtreamJson.raiz(json) ?: return null
+        val info = XtreamJson.info(raiz["info"]) ?: return null
+        fun txt(v: String?) = XtreamJson.txt(v)
+        val cenas = XtreamJson.cenas(info.backdropPath)
         val fundo = cenas.firstOrNull().orEmpty()
-        val segundos = numero(info, "duration_secs")
-        val minutos = segundos?.let { (it / 60).toInt() } ?: txt("duration").let { duracaoTexto(it) }
+        val minutos = info.durationSecs?.let { (it / 60).toInt() } ?: duracaoTexto(txt(info.duration))
         return FichaFilme(
-            sinopse = (txt("plot").ifEmpty { txt("description") }).take(1500),
-            elenco = txt("cast").ifEmpty { txt("actors") }.take(300),
-            diretor = txt("director").take(120),
-            trailer = linkTrailer(txt("youtube_trailer")),
-            genero = txt("genre").take(120),
+            sinopse = (txt(info.plot).ifEmpty { txt(info.description) }).take(1500),
+            elenco = txt(info.cast).ifEmpty { txt(info.actors) }.take(300),
+            diretor = txt(info.director).take(120),
+            trailer = linkTrailer(txt(info.youtubeTrailer)),
+            genero = txt(info.genre).take(120),
             duracaoMin = minutos?.takeIf { it in 1..1000 },
-            lancamento = txt("releasedate").ifEmpty { txt("release_date") }.take(20),
+            lancamento = txt(info.releasedate).ifEmpty { txt(info.releaseDate) }.take(20),
             fundo = fundo,
             cenas = cenas,
-            tmdb = InfoExterna.tmdbDoXtream(info) ?: raiz.optJSONObject("movie_data")?.let { InfoExterna.tmdbDoXtream(it) },
+            tmdb = XtreamJson.tmdb(info) ?: XtreamJson.tmdb(XtreamJson.info(raiz["movie_data"])),
         )
     }
 
-    /**
-     * As imagens de cena de um filme ou série ("backdrop_path" do Xtream, que vem do TMDB): lista ou texto solto. São
-     * quadros do próprio filme, e a HOME as passa no fundo do card (CapaAtalho). No máximo [MAX_CENAS].
-     */
-    fun cenas(info: JSONObject): List<String> = when (val b = info.opt("backdrop_path")) {
-        is JSONArray -> (0 until b.length()).map { b.optString(it).trim() }
-        is String -> listOf(b.trim())
-        else -> emptyList()
-    }.filter { M3u.urlAceita(it) }.distinct().take(MAX_CENAS)
-
+    /** Imagens de cena no máximo (backdrop_path, [XtreamJson.cenas]); a HOME as passa no fundo do card (CapaAtalho). */
     const val MAX_CENAS = 4
 
     /** "01:52:30", "1:52" (h:mm), "1h 52min" ou "112 min" -> minutos. */
