@@ -68,7 +68,8 @@ class PedidoShizukuActivity : Activity() {
         largura = 640, folgaBotao = 28, entreBotoes = 16)
 
     /** "Permitir sempre": só com o PIN do painel certo (PinNaTela). */
-    private fun conferirPinEPermitir() = PinNaTela.pedir(this, getString(R.string.emp_pin_titulo)) { if (!respondido) responder(true) }
+    // Só o OK de um controle de verdade confirma (lending-F1, 02/12/2026): um app com o shell emprestado injeta teclas.
+    private fun conferirPinEPermitir() = PinNaTela.pedir(this, getString(R.string.emp_pin_titulo), soControle = true) { if (!respondido) responder(true) }
 
     private fun responder(permitido: Boolean) {
         if (respondido) return

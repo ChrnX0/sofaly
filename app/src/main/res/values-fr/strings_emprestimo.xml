@@ -23,4 +23,7 @@
     <string name="emd_pedido_texto">Avec « Autoriser », l’app peut masquer et bloquer des apps et modifier les autorisations et règles de la TV, mais jamais retirer le launcher comme propriétaire ni effacer la TV. « Pouvoir total » laisse l’app tourner comme le launcher et lire ses données : seulement pour des apps en qui vous avez toute confiance. Vous pouvez révoquer l’accès dans le panneau web. Avec « Pouvoir total », l’app peut faire tout ce que fait le launcher, même effacer la TV.</string>
     <string name="emd_total">Pouvoir total</string>
     <string name="emd_pin_total">POUVOIR TOTAL : l’app peut faire tout ce que fait le launcher, même effacer la TV. PIN du panneau</string>
+    <string name="emp_so_controle">Seule une touche de la télécommande de la TV peut confirmer ceci.</string>
+    <string name="emp_adb_pin_titulo">Remplacer le PIN du panneau ?</string>
+    <string name="emp_adb_pin_texto">Une commande envoyée par adb veut remplacer le PIN du panneau. N’autorisez que si vous l’avez envoyée vous-même.</string>
 </resources>

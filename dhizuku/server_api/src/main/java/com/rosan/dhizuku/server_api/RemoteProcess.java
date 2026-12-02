@@ -83,6 +83,53 @@ public class RemoteProcess extends IDhizukuRemoteProcess.Stub {
         try { if (android.os.Build.VERSION.SDK_INT >= 26) mProcess.destroyForcibly(); else mProcess.destroy(); } catch (Throwable ignored) { }
     }
 
+    /** Variável de ambiente com o uid do cliente que abriu o processo (launcher, 02/12/2026; ver encerrarMarcados). */
+    public static final String MARCA_CLIENTE = "DHIZUKU_CLIENTE_UID";
+
+    /**
+     * Revogar (lending-F3, 02/12/2026): mata todo processo do NOSSO uid que tem a marca do cliente [uid] no ambiente,
+     * inclusive os que saíram da árvore (setsid/nohup, filhos do init). Só lê /proc/<pid>/environ: processo de outro uid
+     * não abre (e o sinal também não chegaria). O próprio launcher nunca tem a marca. Melhor esforço: um app de poder
+     * total que limpa o ambiente (env -i) escapa; contra ele a barreira é o PIN que deu o poder total.
+     */
+    static void encerrarMarcados(int uid) {
+        byte[] marca = (MARCA_CLIENTE + "=" + uid).getBytes(java.nio.charset.Charset.forName("UTF-8"));
+        java.io.File[] dirs = new java.io.File("/proc").listFiles();
+        if (dirs == null) return;
+        int eu = android.os.Process.myPid();
+        for (java.io.File d : dirs) {
+            int pid;
+            try { pid = Integer.parseInt(d.getName()); } catch (NumberFormatException e) { continue; }
+            if (pid == eu) continue;
+            byte[] amb;
+            try (java.io.InputStream in = new java.io.FileInputStream(new java.io.File(d, "environ"))) {
+                java.io.ByteArrayOutputStream bs = new java.io.ByteArrayOutputStream();
+                byte[] buf = new byte[4096];
+                for (int n; (n = in.read(buf)) > 0; ) bs.write(buf, 0, n);
+                amb = bs.toByteArray();
+            } catch (Throwable e) { continue; }
+            if (temEntrada(amb, marca)) {
+                try { android.os.Process.sendSignal(pid, android.os.Process.SIGNAL_KILL); } catch (Throwable ignored) { }
+            }
+        }
+    }
+
+    /** [amb] = entradas "CHAVE=valor" separadas por \0; acha [entrada] inteira (não um prefixo de outro uid). */
+    static boolean temEntrada(byte[] amb, byte[] entrada) {
+        int inicio = 0;
+        for (int i = 0; i <= amb.length; i++) {
+            if (i == amb.length || amb[i] == 0) {
+                if (i - inicio == entrada.length) {
+                    boolean igual = true;
+                    for (int j = 0; j < entrada.length; j++) if (amb[inicio + j] != entrada[j]) { igual = false; break; }
+                    if (igual) return true;
+                }
+                inicio = i + 1;
+            }
+        }
+        return false;
+    }
+
     private static int pid(Process p) {
         for (String campo : new String[]{"pid", "handle"}) {
             try {

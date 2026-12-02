@@ -67,6 +67,15 @@ class RegrasDonoTest {
         assertEquals(Veredito.PASSA, RegrasDono.transacao(dpm, "addUserRestriction", null, nosso, true, restricao))
     }
 
+    /** lending-F4 (02/12/2026): sem poder total, nada que tire a TV do Wi-Fi de casa (e com ele o shell, o painel e o túnel). */
+    @Test fun politicaDeRedeSoComPoderTotal() {
+        for (m in listOf("setWifiSsidPolicy", "setMinimumRequiredWifiSecurityLevel", "setGlobalPrivateDns", "setGlobalProxy",
+                "setRecommendedGlobalProxy", "setConfiguredNetworksLockdownState", "setPreferentialNetworkServiceConfigs")) {
+            assertEquals(m, Veredito.BLOQUEIA, RegrasDono.transacao(dpm, m, listOf("a.b"), nosso, false, emptyList()))
+            assertEquals(m, Veredito.PASSA, RegrasDono.transacao(dpm, m, listOf("a.b"), nosso, true, emptyList()))
+        }
+    }
+
     @Test fun semMapaNega() {
         assertEquals(Veredito.BLOQUEIA_SEM_MAPA, RegrasDono.transacao(dpm, null, null, nosso, false))
         assertEquals(Veredito.BLOQUEIA_SEM_MAPA, RegrasDono.transacao(dpm, "setApplicationHidden", null, nosso, false))

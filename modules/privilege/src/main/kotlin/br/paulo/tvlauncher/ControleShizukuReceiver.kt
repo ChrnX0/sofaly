@@ -19,6 +19,7 @@ import br.paulo.tvlauncher.privilege.Debloat
 import br.paulo.tvlauncher.privilege.DonoEmprestado
 import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.PrivilegioDO
+import br.paulo.tvlauncher.privilege.RegrasEmprestimo
 import br.paulo.tvlauncher.privilege.ServidorShizuku
 import br.paulo.tvlauncher.privilege.ShizukuEmbutido
 import br.paulo.tvlauncher.settings.ComandosExtras
@@ -70,6 +71,13 @@ open class ControleShizukuReceiver : BroadcastReceiver() {
         fun ligar(ctx: Context) = GuardiaoShizuku.garantir(ctx, "INICIAR", mesmoSemFalta = true)
     }
 
+    /** Grava o PIN do painel e liga o painel (PBKDF2: fora da thread principal). */
+    private fun definirPinDoPainel(ctx: Context, pin: String) {
+        PainelArmazem.definirPin(ctx, pin)
+        PainelArmazem.definirLigado(ctx, true)
+        PainelWeb.pinTrocado(ctx)
+    }
+
     override fun onReceive(recebido: Context, intent: Intent) {
         val ctx = recebido.applicationContext
         ServidorShizuku.anotar(ctx, "[controle] ${intent.action}")
@@ -95,20 +103,35 @@ open class ControleShizukuReceiver : BroadcastReceiver() {
             // Só pelo adb: define o PIN do painel no navegador e o liga, sem precisar do controle remoto (testes).
             // Ex.: am broadcast -a br.paulo.tvlauncher.PAINEL_PIN --es pin 123456 -n br.paulo.tvlauncher/.ControleShizukuAdbReceiver
             // O "is" barra o receiver dos apps do Shizuku: um intent EXPLÍCITO ignora o filtro de ação do manifest.
+            // Revisão 02/12/2026 (lending-F1): com o shell emprestado, um app autorizado chega aqui como o adb e trocava o
+            // PIN para se aprovar sozinho. Agora (RegrasEmprestimo.pinPeloAdb): empréstimo do shell ligado = recusa; PIN já
+            // definido = pergunta na TV e só o OK de um controle de verdade troca; sem PIN = define na hora (testes).
             PAINEL_PIN -> if (this is ControleShizukuAdbReceiver) {
                 val pin = intent.getStringExtra("pin")
                 if (pin == null || !PinSeguro.valido(pin)) {
                     resultData = "pin inválido (6 a 12 dígitos)"
-                } else {
-                    val pendente = goAsync()   // PBKDF2 demora: fora da thread principal, segurando o broadcast
-                    Fundo.rodar {
-                        try {
-                            PainelArmazem.definirPin(ctx, pin)
-                            PainelArmazem.definirLigado(ctx, true)
-                            PainelWeb.pinTrocado(ctx)
-                            Thread.sleep(500)   // a porta abre numa thread à parte
-                            pendente.resultData = "ok ligado=${PainelWeb.ligado()} endereco=${PainelWeb.endereco()}"
-                        } finally { pendente.finish() }
+                } else when (RegrasEmprestimo.pinPeloAdb(ShizukuEmbutido.adbSoDoDono(ctx), PainelArmazem.temPin(ctx))) {
+                    RegrasEmprestimo.PinPeloAdb.RECUSA ->
+                        resultData = "recusado: com o empréstimo do shell ligado o adb não troca o PIN (Configurações da TV)"
+                    RegrasEmprestimo.PinPeloAdb.PERGUNTA_NA_TV -> {
+                        // A pergunta espera até 60 s: não segura o broadcast (o prazo dele é menor); o resultado vai ao log.
+                        Fundo.rodar("pin-adb") {
+                            val sim = ConfirmacoesTv.perguntarSempre(ctx, ctx.getString(R.string.emp_adb_pin_titulo),
+                                ctx.getString(R.string.emp_adb_pin_texto), "adb", soControle = true)
+                            if (sim) definirPinDoPainel(ctx, pin)
+                            ServidorShizuku.anotar(ctx, "[controle] PAINEL_PIN: ${if (sim) "trocado com o controle" else "negado na TV"}")
+                        }
+                        resultData = "o PIN já existe: confirme com o controle da TV em até 60 s (ver: ESTADO / registro)"
+                    }
+                    RegrasEmprestimo.PinPeloAdb.DEFINE -> {
+                        val pendente = goAsync()   // PBKDF2 demora: fora da thread principal, segurando o broadcast
+                        Fundo.rodar {
+                            try {
+                                definirPinDoPainel(ctx, pin)
+                                Thread.sleep(500)   // a porta abre numa thread à parte
+                                pendente.resultData = "ok ligado=${PainelWeb.ligado()} endereco=${PainelWeb.endereco()}"
+                            } finally { pendente.finish() }
+                        }
                     }
                 }
             }
@@ -281,6 +304,13 @@ open class ControleShizukuReceiver : BroadcastReceiver() {
             // Só pelo adb (05/11/2026): para testar candidatos da limpeza (Debloat.kt) antes de liberá-los na TV.
             DEBLOAT -> resultData = Debloat.relatorio(ctx)
             EXTRAS -> if (this is ControleShizukuAdbReceiver) {
+                // lending-F1: o que mexe no dono (migração) ou passa por cima do PIN não vale pelo adb com o shell emprestado.
+                val o = intent.getStringExtra("o")
+                if (!RegrasEmprestimo.extraPermitido(o, ShizukuEmbutido.adbSoDoDono(ctx))) {
+                    ServidorShizuku.anotar(ctx, "[controle] EXTRAS $o recusado: empréstimo do shell ligado")
+                    resultData = "recusado: com o empréstimo do shell ligado, \"$o\" não vale pelo adb (desligue o empréstimo antes)"
+                    return
+                }
                 val pendente = goAsync()   // alguns comandos fazem rede ou disco: fora da thread principal
                 Fundo.rodar { try { pendente.resultData = ComandosExtras.tratar(ctx, intent) } finally { pendente.finish() } }
             }

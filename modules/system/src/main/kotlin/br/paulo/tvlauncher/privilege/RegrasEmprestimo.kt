@@ -28,6 +28,35 @@ object RegrasEmprestimo {
         else -> Parado.NAO
     }
 
+    /**
+     * Revisão 02/12/2026 (lending-F1): o uid 2000 ainda é só de quem está no computador? Com o shell emprestado podendo
+     * rodar (modo ligado ou servidor de pé), qualquer app autorizado roda comandos como o adb, com a permissão DUMP, e
+     * chega ao ControleShizukuAdbReceiver. Daí trocava o PIN do painel e se aprovava sozinho. Então, com o empréstimo
+     * ligado, o adb deixa de valer como prova de dono para o que mexe no PIN e no dono ([EXTRAS_SO_DO_DONO]).
+     * O app Shizuku oficial (que também empresta o shell) fica de fora: quem o instalou já confiou o shell a esses
+     * apps; mesmo assim, trocar um PIN que já existe pede tecla física na TV ([pinPeloAdb]).
+     */
+    fun adbSoDoDono(modo: Modo, rodando: Boolean): Boolean = modo == Modo.DESLIGADO && !rodando
+
+    enum class PinPeloAdb { DEFINE, PERGUNTA_NA_TV, RECUSA }
+
+    /**
+     * O que fazer com um PAINEL_PIN que chegou pelo adb. Com o shell emprestado: recusa (o PIN se troca nas
+     * Configurações da TV). Sem PIN ainda: define na hora (testes por adb numa TV nova continuam só pelo adb). Com PIN:
+     * pergunta na TV e só uma tecla física do controle confirma (o shell injeta tecla, mas não tecla de aparelho real).
+     */
+    fun pinPeloAdb(adbSoDoDono: Boolean, temPin: Boolean): PinPeloAdb = when {
+        !adbSoDoDono -> PinPeloAdb.RECUSA
+        temPin -> PinPeloAdb.PERGUNTA_NA_TV
+        else -> PinPeloAdb.DEFINE
+    }
+
+    /** Comandos EXTRAS que mexem no dono ou passam por cima do PIN: recusados pelo adb com o shell emprestado. */
+    val EXTRAS_SO_DO_DONO = setOf("migration_start", "migration_rollback", "migration_remove_legacy", "migration_auto",
+        "hospede_desligar")
+
+    fun extraPermitido(comando: String?, adbSoDoDono: Boolean): Boolean = adbSoDoDono || comando !in EXTRAS_SO_DO_DONO
+
     /** Lido das preferências: texto desconhecido (versão futura, arquivo mexido) = desligado. */
     fun modoDe(texto: String?): Modo = Modo.values().firstOrNull { it.name == texto } ?: Modo.DESLIGADO
 

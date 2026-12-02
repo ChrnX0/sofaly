@@ -24,4 +24,7 @@
     <string name="emd_pedido_texto">Com “Permitir”, o app pode esconder e bloquear apps e mudar permissões e regras da TV, mas nunca tirar o dono do launcher nem apagar a TV. “Poder total” deixa o app rodar como o launcher e ler os dados dele: só para apps em que você confia muito. Dá para revogar no painel web. Com “Poder total” o app pode fazer tudo o que o launcher faz, até apagar a TV.</string>
     <string name="emd_total">Poder total</string>
     <string name="emd_pin_total">PODER TOTAL: o app pode fazer tudo o que o launcher faz, até apagar a TV. PIN do painel</string>
+    <string name="emp_so_controle">Só uma tecla do controle da TV confirma isto.</string>
+    <string name="emp_adb_pin_titulo">Trocar o PIN do painel?</string>
+    <string name="emp_adb_pin_texto">Um comando enviado pelo adb quer trocar o PIN do painel. Permita só se foi você quem mandou.</string>
 </resources>

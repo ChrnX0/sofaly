@@ -57,7 +57,13 @@ object RegrasDono {
         // callerPackage. Então só com poder total (falha segura: sem ele, a chamada é negada).
         "setUserControlDisabledPackages", "setPermittedInputMethods", "setPermittedAccessibilityServices",
         "setKeepUninstalledPackages", "setLockTaskPackages", "setMeteredDataDisabledPackages", "setAlwaysOnVpnPackage",
-        "addPersistentPreferredActivity", "clearPackagePersistentPreferredActivities")
+        "addPersistentPreferredActivity", "clearPackagePersistentPreferredActivities",
+        // Revisão 02/12/2026 (lending-F4): política de rede. Uma lista de SSIDs sem a rede de casa ou um nível mínimo de
+        // segurança que ela não tem derruba o Wi-Fi, e com ele o shell próprio, o painel e o túnel: só alguém na frente
+        // da TV desfaz. Proxy, DNS privado e travas das redes configuradas vão junto (cortam a internet do mesmo jeito).
+        "setWifiSsidPolicy", "setMinimumRequiredWifiSecurityLevel", "setGlobalPrivateDns", "setGlobalProxy",
+        "setRecommendedGlobalProxy", "setConfiguredNetworksLockdownState", "setPreferentialNetworkServiceConfigs",
+        "setPreferentialNetworkServiceEnabled", "setNetworkLoggingEnabled")
 
     /**
      * Configurações e restrições que derrubariam o shell próprio do launcher (depuração sem fio): com estes nomes nos

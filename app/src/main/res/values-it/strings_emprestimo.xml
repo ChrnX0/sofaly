@@ -23,4 +23,7 @@
     <string name="emd_pedido_texto">Con “Consenti”, l’app può nascondere e bloccare app e cambiare permessi e regole della TV, ma mai rimuovere il launcher come proprietario o cancellare la TV. “Potere totale” fa girare l’app come il launcher e le fa leggere i suoi dati: solo per app di cui ti fidi del tutto. Puoi revocarlo nel pannello web. Con “Potere totale” l’app può fare tutto ciò che fa il launcher, persino cancellare la TV.</string>
     <string name="emd_total">Potere totale</string>
     <string name="emd_pin_total">POTERE TOTALE: l’app può fare tutto ciò che fa il launcher, persino cancellare la TV. PIN del pannello</string>
+    <string name="emp_so_controle">Solo un tasto del telecomando della TV può confermarlo.</string>
+    <string name="emp_adb_pin_titulo">Sostituire il PIN del pannello?</string>
+    <string name="emp_adb_pin_texto">Un comando inviato tramite adb vuole sostituire il PIN del pannello. Consenti solo se l’hai inviato tu.</string>
 </resources>

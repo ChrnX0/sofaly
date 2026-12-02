@@ -24,4 +24,7 @@
     <string name="emd_pedido_texto">S „Povolit“ může aplikace skrývat a blokovat aplikace a měnit oprávnění a pravidla televizoru, ale nikdy neodebrat launcher jako vlastníka ani vymazat televizor. „Plná moc“ nechá aplikaci běžet jako launcher a číst jeho data: jen pro aplikace, kterým plně důvěřujete. Můžete to odvolat ve webovém panelu. S „Plnou mocí“ může aplikace dělat vše, co launcher, i vymazat televizor.</string>
     <string name="emd_total">Plná moc</string>
     <string name="emd_pin_total">PLNÁ MOC: aplikace může dělat vše, co launcher, i vymazat televizor. PIN panelu</string>
+    <string name="emp_so_controle">Potvrdit to může jen tlačítko ovladače televizoru.</string>
+    <string name="emp_adb_pin_titulo">Nahradit PIN panelu?</string>
+    <string name="emp_adb_pin_texto">Příkaz odeslaný přes adb chce nahradit PIN panelu. Povolte to jen v případě, že jste ho odeslali sami.</string>
 </resources>

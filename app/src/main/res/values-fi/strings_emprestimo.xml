@@ -24,4 +24,7 @@
     <string name="emd_pedido_texto">”Salli”-valinnalla sovellus voi piilottaa ja estää sovelluksia ja muuttaa TV:n käyttöoikeuksia ja sääntöjä, mutta ei koskaan poistaa launcheria omistajana tai tyhjentää TV:tä. ”Täysi valta” antaa sovelluksen toimia launcherina ja lukea sen tietoja: vain sovelluksille, joihin luotat täysin. Voit perua sen verkkopaneelissa. ”Täydellä vallalla” sovellus voi tehdä kaiken, minkä launcher voi, jopa tyhjentää TV:n.</string>
     <string name="emd_total">Täysi valta</string>
     <string name="emd_pin_total">TÄYSI VALTA: sovellus voi tehdä kaiken, minkä launcher voi, jopa tyhjentää TV:n. Paneelin PIN</string>
+    <string name="emp_so_controle">Vain TV:n kaukosäätimen näppäin voi vahvistaa tämän.</string>
+    <string name="emp_adb_pin_titulo">Korvataanko paneelin PIN?</string>
+    <string name="emp_adb_pin_texto">adb:n kautta lähetetty komento haluaa korvata paneelin PIN-koodin. Salli vain, jos lähetit sen itse.</string>
 </resources>
