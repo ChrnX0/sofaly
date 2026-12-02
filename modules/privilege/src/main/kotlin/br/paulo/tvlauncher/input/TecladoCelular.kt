@@ -1,9 +1,9 @@
 package br.paulo.tvlauncher.input
 
+import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Context
 import android.view.accessibility.AccessibilityEvent
-import br.paulo.tvlauncher.AutorizaShizukuService
 import br.paulo.tvlauncher.Avisos
 import br.paulo.tvlauncher.resources.R
 
@@ -23,8 +23,8 @@ object TecladoCelular {
     fun ativo(ctx: Context): Boolean =
         Avisos.ligado(ctx, Avisos.Tipo.DIGITAR) && Avisos.inscricoes(ctx).isNotEmpty()
 
-    /** Liga ou desliga o evento de foco no serviço de acessibilidade, conforme [ativo]. */
-    fun ajustar(s: AutorizaShizukuService) {
+    /** Liga ou desliga o evento de foco no serviço de acessibilidade (o AutorizaShizukuService, no :app), conforme [ativo]. */
+    fun ajustar(s: AccessibilityService) {
         runCatching {
             val info: AccessibilityServiceInfo = s.serviceInfo ?: return
             // Durante o pareamento sozinho o foco fica assinado (AutoPairing.watchScreen devolve ao terminar).
