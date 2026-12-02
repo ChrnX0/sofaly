@@ -308,9 +308,10 @@ class PainelSegurancaTest {
     // ---------------------------------------------------------------- fase 2: caminhos de arquivo
 
     @Test fun nomesDeArquivo() {
-        for (ok in listOf("filme.mp4", "Férias 2026.jpg", ".escondido", "a..b", "x".repeat(200)))
+        for (ok in listOf("filme.mp4", "Férias 2026.jpg", ".escondido", "a..b", "x".repeat(200), "festa \uD83C\uDF89.jpg", "a\uFFFDb"))
             assertTrue(ok, ChecagensPainel.nomeArquivoValido(ok))
-        for (ruim in listOf(null, "", ".", "..", "a/b", "a\\b", "   ", "x".repeat(201), "a\u0000b", "a\nb", "a\u007fb"))
+        for (ruim in listOf(null, "", ".", "..", "a/b", "a\\b", "   ", "x".repeat(201), "a\u0000b", "a\nb", "a\u007fb",
+            "a\uFFFF.mp4", "a\uFFFE.mp4", "meia\uD83C.txt", "\uDF89solta"))   // fora do XML 1.0: quebrava a listagem WebDAV
             assertFalse(ruim.toString(), ChecagensPainel.nomeArquivoValido(ruim))
     }
 

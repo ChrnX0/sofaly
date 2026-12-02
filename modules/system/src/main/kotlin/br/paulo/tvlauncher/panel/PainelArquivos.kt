@@ -165,6 +165,13 @@ object PainelArquivos {
         if (!nova.mkdir()) throw Erro(500, "o Android não deixou criar a pasta")
     }
 
+    /**
+     * [base] é a memória interna? Só nela as pastas padrão do topo (Download, DCIM...) são do Android e de apps que
+     * contam com elas (02/12/2026): num pendrive pela unidade de rede, "Movies" na raiz é uma pasta como outra qualquer.
+     */
+    private fun naMemoriaInterna(base: File): Boolean =
+        try { base.canonicalPath == raiz().canonicalPath } catch (_: Exception) { base.absolutePath == raiz().absolutePath }
+
     /** Apaga um arquivo ou uma pasta com tudo dentro. Não deixa apagar a raiz nem as pastas padrão do topo. */
     fun apagar(ctx: Context, rel: String?): Int = apagar(rel, { avisarGaleria(ctx, it) })
 
@@ -173,7 +180,7 @@ object PainelArquivos {
         val f = resolver(rel, base = base)
         val r = relativo(f, base)
         if (r.isEmpty()) throw Erro(400, "a raiz não se apaga")
-        if (!r.contains('/') && f.isDirectory && ChecagensPainel.pastaPadraoTopo(r)) throw Erro(400, "a pasta \"$r\" é do sistema: apague o que tem dentro dela")
+        if (!r.contains('/') && f.isDirectory && ChecagensPainel.pastaPadraoTopo(r) && naMemoriaInterna(base)) throw Erro(400, "a pasta \"$r\" é do sistema: apague o que tem dentro dela")
         val n = apagarTudo(f)
         if (f.exists()) throw Erro(500, "apaguei $n item(ns), mas sobrou algo que o Android não deixou apagar")
         avisar(f)
@@ -194,7 +201,7 @@ object PainelArquivos {
         val origem = resolver(rel, base = base)
         val r = relativo(origem, base)
         if (r.isEmpty()) throw Erro(400, "a raiz não se move")
-        if (!r.contains('/') && origem.isDirectory && ChecagensPainel.pastaPadraoTopo(r)) throw Erro(400, "a pasta \"$r\" é do sistema e fica onde está")
+        if (!r.contains('/') && origem.isDirectory && ChecagensPainel.pastaPadraoTopo(r) && naMemoriaInterna(base)) throw Erro(400, "a pasta \"$r\" é do sistema e fica onde está")
         val destino = resolver(pastaDestino, base = base)
         if (!destino.isDirectory) throw Erro(400, "o destino não é uma pasta")
         // Pasta para dentro dela mesma (ou de uma subpasta dela) sumiria do mapa: o rename falharia ou faria um laço.

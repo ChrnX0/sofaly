@@ -377,11 +377,26 @@ class MtpLoja(private val fonte: () -> List<MtpArmazem> = { listOf(MtpArmazem.in
     companion object {
         /** Teto de objetos numa resposta só (pasta gigante ou "liste tudo"): protege a memória da TV. */
         const val MAX_OBJETOS = 20_000
+        /**
+         * Teto de handles guardados (02/12/2026). Cada caminho já listado ficava nas tabelas enquanto a unidade de rede
+         * estava ligada: um pendrive com centenas de milhares de arquivos varrido pelo Windows ("Pesquisar", "Copiar
+         * pasta") passava de 100 MB e derrubava o launcher por falta de memória. Passando do teto sai o usado há mais
+         * tempo; se o computador pedir aquele handle, recebe HANDLE_INVALIDO e lista a pasta de novo.
+         */
+        const val MAX_HANDLES = 200_000
     }
 
     // A "chave" de um objeto é "<número do armazenamento em hexa>|<caminho relativo dentro dele>" ("10001|Download/a.txt").
-    private val porCaminho = HashMap<String, Int>()
     private val porHandle = HashMap<Int, String>()
+    // Ordem de uso (accessOrder): o mais antigo é o que ninguém pediu há mais tempo.
+    private val porCaminho = object : LinkedHashMap<String, Int>(16, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Int>?): Boolean {
+            if (size <= MAX_HANDLES || eldest == null) return false
+            porHandle.remove(eldest.value)
+            return true
+        }
+    }
+    // Nunca volta para 1 (nem em [recomecar]): um handle velho guardado pelo computador dá HANDLE_INVALIDO, não outro arquivo.
     private var proximo = 1
 
     class Pendente(val handle: Int, val pasta: File, val nome: String, val tamanho: Long, val modificado: Long?, val armazem: MtpArmazem)
@@ -398,7 +413,15 @@ class MtpLoja(private val fonte: () -> List<MtpArmazem> = { listOf(MtpArmazem.in
     private fun armazemDa(chave: String): MtpArmazem? = armazem(chave.substring(0, chave.indexOf('|')).toInt(16))
 
     @Synchronized private fun handleDe(chave: String): Int = porCaminho.getOrPut(chave) { val h = proximo++; porHandle[h] = chave; h }
-    @Synchronized private fun chaveDe(h: Int): String? = porHandle[h]
+    // Consultar pelo handle também conta como uso (porCaminho[...] renova a posição na ordem de uso).
+    @Synchronized private fun chaveDe(h: Int): String? = porHandle[h]?.also { porCaminho[it] }
+    /** Quantos handles estão guardados agora (para os testes). */
+    @Synchronized fun handlesGuardados(): Int = porCaminho.size
+    /**
+     * A última sessão fechou: esquece todos os handles (no MTP eles só precisam valer dentro de uma sessão). Sem isto as
+     * tabelas só cresciam com cada caminho listado enquanto a unidade de rede ficava ligada.
+     */
+    @Synchronized fun recomecar() { porCaminho.clear(); porHandle.clear() }
     @Synchronized private fun esquecer(chave: String) {
         val alvo = porCaminho.keys.filter { it == chave || it.startsWith("$chave/") }
         for (r in alvo) porCaminho.remove(r)?.let { porHandle.remove(it) }
@@ -1100,7 +1123,8 @@ class MtpServico(
                     registro("entrou: $nome ($ip)")
                     sessao.rodar()
                 } finally {
-                    sessoes.remove(n)
+                    // Junto com a entrada de uma sessão nova (mesma trava): sem ninguém conectado, os handles recomeçam.
+                    synchronized(sessoes) { sessoes.remove(n); if (sessoes.isEmpty()) loja.recomecar() }
                     // A conexão de eventos só vive junto com a de comandos: o computador saiu, ela fecha também.
                     aberta.evento.get()?.let { try { it.close() } catch (_: IOException) {} }
                     registro("saiu: $nome ($ip)")

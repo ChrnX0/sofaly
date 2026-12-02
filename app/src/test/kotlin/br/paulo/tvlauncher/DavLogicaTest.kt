@@ -143,4 +143,19 @@ class DavLogicaTest {
         for (s in listOf("zz\r\nab\r\n0\r\n\r\n", "5\r\nab", "2\r\nabXY0\r\n\r\n", "", "-1\r\n", "fffffffffffff\r\n"))
             try { chunked(s); throw AssertionError("aceitou: $s") } catch (e: IOException) { /* esperado */ }
     }
+
+    @Test fun nomeForaDoXmlNaoQuebraAListagem() {
+        // U+FFFF/U+FFFE e metade solta de par substituto não existem no XML 1.0: o Windows recusava o 207 inteiro.
+        val x = DavLogica.multistatus(listOf(DavLogica.Item("", true, 0, 0), DavLogica.Item("Download/a\uFFFF\uFFFEb\uD83C.mp4", false, 5, 0),
+            DavLogica.Item("Download/festa \uD83C\uDF89 <1>.jpg", false, 5, 0)), 100, 50)
+        assertTrue(x, x.contains("<D:displayname>a\uFFFD\uFFFDb\uFFFD.mp4</D:displayname>"))
+        assertTrue(x, x.contains("<D:displayname>festa \uD83C\uDF89 &lt;1&gt;.jpg</D:displayname>"))   // emoji (par inteiro) fica
+        assertTrue(x.codePoints().allMatch { DavLogica.xmlAceita(it) })
+        // o href segue com o nome exato, em %XX
+        assertTrue(x, x.contains("a%EF%BF%BF%EF%BF%BEb"))
+        assertEquals("a&amp;b", DavLogica.textoXml("a&b"))
+        assertEquals("tab\tok", DavLogica.textoXml("tab\tok"))
+        assertEquals("x\uFFFDy", DavLogica.textoXml("x\u0001y"))
+        assertTrue(DavLogica.lockXml("opaquelocktoken:1", "a", false, "eu\uFFFF", 60).contains("<D:owner>eu\uFFFD</D:owner>"))
+    }
 }

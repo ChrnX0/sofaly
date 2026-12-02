@@ -189,13 +189,28 @@ object DavLogica {
      * Finder, davfs2 e os apps de Android usam), qualquer que seja a pergunta; a RFC 4918 permite. [livre] e [usado]
      * vão no primeiro item (a pasta pedida): é por elas que o Windows mostra o espaço livre da "unidade".
      */
+    /**
+     * Texto que vai dentro do XML (02/12/2026): o que o XML 1.0 não aceita (U+FFFE, U+FFFF, metade solta de par
+     * substituto, controles) vira U+FFFD, e o resto é escapado. Um arquivo com U+FFFF no nome fazia o Windows, o Finder e
+     * o davfs2 recusarem a resposta inteira, e a pasta aparecia vazia. O href não precisa: vai em %XX.
+     */
+    fun textoXml(s: String): String {
+        if (s.all { xmlAceita(it.code) && !it.isSurrogate() }) return Markup.escape(s)
+        val sb = StringBuilder(s.length)
+        s.codePoints().forEach { c -> if (xmlAceita(c)) sb.appendCodePoint(c) else sb.append('\uFFFD') }
+        return Markup.escape(sb.toString())
+    }
+
+    /** O código cabe na regra Char do XML 1.0? (#x9 | #xA | #xD | #x20-#xD7FF | #xE000-#xFFFD | #x10000-#x10FFFF) */
+    fun xmlAceita(c: Int): Boolean = c == 0x9 || c == 0xA || c == 0xD || c in 0x20..0xD7FF || c in 0xE000..0xFFFD || c in 0x10000..0x10FFFF
+
     fun multistatus(itens: List<Item>, livre: Long?, usado: Long?): String {
         val sb = StringBuilder(256 + itens.size * 600)
         sb.append("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<D:multistatus xmlns:D=\"DAV:\">\n")
         itens.forEachIndexed { n, i ->
             val nome = i.rel.substringAfterLast('/')
             sb.append("<D:response><D:href>").append(Markup.escape(href(i.rel, i.pasta))).append("</D:href><D:propstat><D:prop>")
-            sb.append("<D:displayname>").append(Markup.escape(if (i.rel.isEmpty()) "TV" else nome)).append("</D:displayname>")
+            sb.append("<D:displayname>").append(textoXml(if (i.rel.isEmpty()) "TV" else nome)).append("</D:displayname>")
             if (i.pasta) sb.append("<D:resourcetype><D:collection/></D:resourcetype>")
             else {
                 sb.append("<D:resourcetype/>")
@@ -232,7 +247,7 @@ object DavLogica {
     fun lockXml(token: String, rel: String, pasta: Boolean, dono: String?, segundos: Int): String =
         "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<D:prop xmlns:D=\"DAV:\"><D:lockdiscovery><D:activelock>" +
             "<D:locktype><D:write/></D:locktype><D:lockscope><D:exclusive/></D:lockscope><D:depth>0</D:depth>" +
-            (if (dono != null) "<D:owner>${Markup.escape(dono)}</D:owner>" else "") +
+            (if (dono != null) "<D:owner>${textoXml(dono)}</D:owner>" else "") +
             "<D:timeout>Second-$segundos</D:timeout><D:locktoken><D:href>${Markup.escape(token)}</D:href></D:locktoken>" +
             "<D:lockroot><D:href>${Markup.escape(href(rel, pasta))}</D:href></D:lockroot>" +
             "</D:activelock></D:lockdiscovery></D:prop>\n"

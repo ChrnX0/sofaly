@@ -390,7 +390,10 @@ object ChecagensPainel {
     fun nomeArquivoValido(nome: String?): Boolean {
         if (nome.isNullOrEmpty() || nome.length > 200 || nome == "." || nome == "..") return false
         if (nome.trim().isEmpty()) return false
-        return nome.none { it == '/' || it == '\\' || it.code < 0x20 || it.code == 0x7f }
+        if (nome.any { it == '/' || it == '\\' || it.code < 0x20 || it.code == 0x7f }) return false
+        // O que o XML 1.0 não aceita (U+FFFE, U+FFFF, metade solta de par substituto) quebrava a listagem inteira da
+        // pasta na unidade de rede (WebDAV, 02/12/2026): nem cria, nem lista.
+        return nome.codePoints().allMatch { DavLogica.xmlAceita(it) }
     }
 
     /**

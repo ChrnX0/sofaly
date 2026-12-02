@@ -147,9 +147,11 @@ object AnuncioUpnp {
             var ultimo = System.currentTimeMillis()
             var conferiuIp = ultimo
             val buf = ByteArray(2048)
-            // Uma resposta por origem a cada segundo: uma busca de ~100 B rendia 6 respostas de ~250 B, e com a origem
-            // forjada a TV virava refletor contra outro aparelho da casa. O Windows repete a busca: nada se perde.
-            val respondido = HashMap<String, Long>()
+            // Uma resposta por IP de origem a cada segundo, com teto geral por segundo: uma busca de ~100 B rendia 6
+            // respostas de ~250 B, e com a origem forjada a TV virava refletor contra outro aparelho da casa. A chave é
+            // só o IP (02/12/2026): com ip:porta, uma porta nova a cada pacote furava o limite. O Windows repete a
+            // busca: nada se perde.
+            val limite = Ssdp.Limite()
             while (thread === eu) {
                 if (s == null) {
                     Thread.sleep(CONFERE_IP_MS)
@@ -160,14 +162,11 @@ object AnuncioUpnp {
                         val texto = String(p.data, 0, p.length, Charsets.US_ASCII)
                         // Só buscas IPv4: o socket de envio está preso ao IP v4 da TV e uma busca vinda por IPv6
                         // (o Windows também procura por ff02::c) dava EAFNOSUPPORT no sendto (visto na Sala, 14/11/2026).
+                        // Nem o endereço da rede, nem o broadcast, nem a própria TV (Ssdp.origemAceita).
                         val daCasa = p.address is java.net.Inet4Address && p.port != 0 &&
-                            ChecagensPainel.mesmaRede(minha.address, p.address.address, prefixo)
+                            Ssdp.origemAceita(minha.address, p.address.address, prefixo)
                         val r = if (daCasa) aparelhos.flatMap { (u, l, t) -> Ssdp.respostas(texto, u, l, t) } else emptyList()
-                        val chave = p.address.hostAddress + ":" + p.port
-                        val agora = System.currentTimeMillis()
-                        if (r.isNotEmpty() && agora - (respondido[chave] ?: 0L) >= 1000) {
-                            if (respondido.size > 256) respondido.clear()
-                            respondido[chave] = agora
+                        if (r.isNotEmpty() && limite.pode(p.address.hostAddress ?: "", System.currentTimeMillis())) {
                             mandar(r, p.address, p.port)
                         }
                     } catch (_: java.net.SocketTimeoutException) {}
