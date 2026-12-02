@@ -78,4 +78,9 @@
     <string name="cel_ctrl_esquerda">Sol</string>
     <string name="cel_ctrl_direita">Sağ</string>
     <string name="cel_ctrl_selecionar">Seç</string>
+    <string name="cel_ctrl_apps">Uygulamalar</string>
+    <string name="cel_apps_buscar">Uygulama ara</string>
+    <string name="cel_apps_carregando">Yükleniyor…</string>
+    <string name="cel_apps_vazio">Açılacak uygulama yok</string>
+    <string name="cel_apps_so_em_casa">Yalnızca evdeki Wi-Fi ile çalışır</string>
 </resources>

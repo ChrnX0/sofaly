@@ -78,4 +78,9 @@
     <string name="cel_ctrl_esquerda">왼쪽</string>
     <string name="cel_ctrl_direita">오른쪽</string>
     <string name="cel_ctrl_selecionar">선택</string>
+    <string name="cel_ctrl_apps">앱</string>
+    <string name="cel_apps_buscar">앱 검색</string>
+    <string name="cel_apps_carregando">불러오는 중…</string>
+    <string name="cel_apps_vazio">열 수 있는 앱이 없습니다</string>
+    <string name="cel_apps_so_em_casa">집 Wi-Fi에서만 작동합니다</string>
 </resources>
