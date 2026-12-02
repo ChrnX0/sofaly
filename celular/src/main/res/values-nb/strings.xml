@@ -27,6 +27,8 @@
     <string name="cel_ctrl_voltar">Tilbake</string>
     <string name="cel_ctrl_inicio">Hjem</string>
     <string name="cel_ctrl_play">Spill av/pause</string>
+    <string name="cel_ctrl_retroceder">Spol tilbake</string>
+    <string name="cel_ctrl_avancar">Spol fremover</string>
     <string name="cel_ctrl_vol_menos">Volum −</string>
     <string name="cel_ctrl_vol_mais">Volum +</string>
     <string name="cel_ctrl_mudo">Demp</string>

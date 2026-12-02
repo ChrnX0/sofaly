@@ -28,6 +28,8 @@
     <string name="cel_ctrl_voltar">رجوع</string>
     <string name="cel_ctrl_inicio">الرئيسية</string>
     <string name="cel_ctrl_play">تشغيل/إيقاف مؤقت</string>
+    <string name="cel_ctrl_retroceder">إرجاع</string>
+    <string name="cel_ctrl_avancar">تقديم سريع</string>
     <string name="cel_ctrl_vol_menos">Vol −</string>
     <string name="cel_ctrl_vol_mais">Vol +</string>
     <string name="cel_ctrl_mudo">كتم</string>

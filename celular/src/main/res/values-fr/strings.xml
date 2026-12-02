@@ -28,6 +28,8 @@
     <string name="cel_ctrl_voltar">Retour</string>
     <string name="cel_ctrl_inicio">Accueil</string>
     <string name="cel_ctrl_play">Lecture/pause</string>
+    <string name="cel_ctrl_retroceder">Retour rapide</string>
+    <string name="cel_ctrl_avancar">Avance rapide</string>
     <string name="cel_ctrl_vol_menos">Vol −</string>
     <string name="cel_ctrl_vol_mais">Vol +</string>
     <string name="cel_ctrl_mudo">Muet</string>
