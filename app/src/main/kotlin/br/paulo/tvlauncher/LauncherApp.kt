@@ -43,6 +43,7 @@ class LauncherApp : Application() {
         if (Memoria.soltarCaches(level)) {
             PlayerLogos.soltarMemoria()
             br.paulo.tvlauncher.home.IconSetArt.soltar()   // arte dos conjuntos de ícones: volta do disco no próximo desenho
+            br.paulo.tvlauncher.home.AppChannels.soltar()   // capas dos canais dos apps (4 MB): existia e ninguém chamava (caça 02/12/2026)
             android.util.Log.i("TvLauncher.Memoria", "onTrimMemory($level): caches soltos")
         }
     }
