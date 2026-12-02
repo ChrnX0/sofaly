@@ -21,7 +21,7 @@ import br.paulo.tvlauncher.MainActivity.Companion.DIAS_PARADO
 import br.paulo.tvlauncher.MainActivity.Companion.PREFS_CRUZ_APPS
 import br.paulo.tvlauncher.MainActivity.Companion.fichasHome
 import br.paulo.tvlauncher.MainActivity.DadosTodos
-import br.paulo.tvlauncher.MainActivity.Item
+import br.paulo.tvlauncher.home.HomeAppLoader.Item
 import br.paulo.tvlauncher.MainActivity.Opcao
 import br.paulo.tvlauncher.AppFailureReason
 import br.paulo.tvlauncher.PainelApps

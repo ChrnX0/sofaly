@@ -17,7 +17,7 @@ import org.xmlpull.v1.XmlPullParser
  * chave "pacote" vazia = ícones dos próprios apps.
  *
  * Custo: o appfilter é lido uma vez por pacote escolhido e fica em memória ([mapa]); cada ícone é 1 getDrawable no
- * pacote. A HOME já guarda o ícone pronto por APK (cacheApps na MainActivity), então isto só roda quando um app muda
+ * pacote. A HOME já guarda o ícone pronto por APK (HomeAppLoader.cache), então isto só roda quando um app muda
  * ou o pacote de ícones troca (a [versao] entra na chave do cache).
  */
 object PacoteIcones {
