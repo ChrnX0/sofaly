@@ -12,8 +12,6 @@ import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.PinNaTela
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.panel.PainelControle
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
-import br.paulo.tvlauncher.privilege.PrivilegioDO
 import java.util.TimeZone
 
 /**
@@ -172,14 +170,14 @@ object ModoHospede {
      */
     @Synchronized fun encerrarEstadia(ctx: Context): String {
         val app = ctx.applicationContext
-        val dono = PrivilegioDO.somosDonos(app)
+        val dono = TvOwner.isOwner(app)
         val falhas = ArrayList<String>()
         var ok = 0
         for (p in paraLimpar(app)) {
             // Com dono, os apps de fábrica (YouTube, Netflix) também: antes o limparDados os recusava e o próximo
             // hóspede achava a conta do anterior. Se o Android recusar, tenta o pm clear pelo shell.
             val erro = (if (dono) PainelControle.limparDados(app, p, deSistemaTambem = true) else "sem dono")
-                ?.let { e -> if (GuardiaoShizuku.comando(app, "pm clear $p", 30_000)?.contains("Success") == true) null else if (dono) e else "shell" }
+                ?.let { e -> if (TvShell.run(app, "pm clear $p", 30_000)?.contains("Success") == true) null else if (dono) e else "shell" }
             if (erro == null) ok++ else falhas += "$p ($erro)"
         }
         val resumo = if (falhas.isEmpty()) app.getString(R.string.hos_limpou, ok) else app.getString(R.string.hos_limpou_falhas, ok, falhas.joinToString(", "))

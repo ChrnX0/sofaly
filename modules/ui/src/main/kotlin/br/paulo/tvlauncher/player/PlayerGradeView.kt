@@ -15,6 +15,7 @@ import br.paulo.tvlauncher.Gravacoes
 import br.paulo.tvlauncher.LembretesTv
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Rtl
+import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.alarm.Lembretes
 import br.paulo.tvlauncher.settings.Fontes
 import java.text.SimpleDateFormat
@@ -112,9 +113,9 @@ class PlayerGradeView(
                 invalidate()
                 val (titulo, texto) = when (modo) {
                     Lembretes.MODO_AVISAR -> app.getString(R.string.bu_lembrete_sim) to
-                        app.getString(R.string.pg_aviso_as, LembretesTv.hora(p.inicio - Lembretes.ANTECEDENCIA_MS), p.titulo)
+                        app.getString(R.string.pg_aviso_as, TimeText.clock(p.inicio - Lembretes.ANTECEDENCIA_MS), p.titulo)
                     Lembretes.MODO_TROCAR -> app.getString(R.string.lb_troca_marcada) to
-                        app.getString(R.string.lb_troca_marcada_det, canal.nome, LembretesTv.hora(p.inicio))
+                        app.getString(R.string.lb_troca_marcada_det, canal.nome, TimeText.clock(p.inicio))
                     else -> app.getString(R.string.bu_lembrete_nao) to p.titulo
                 }
                 TvNotice.quick(app, titulo, texto)
@@ -140,11 +141,11 @@ class PlayerGradeView(
                 val marcadas = when (modo) { Lembretes.MODO_AVISAR -> listOf(0); Lembretes.MODO_TROCAR -> listOf(1); else -> emptyList() }
                 if (ag != null) itens += app.getString(R.string.grv_cancelar_agendada) to { cancelarGravacao(ag) }
                 else {
-                    itens += app.getString(R.string.grv_agendar, Gravacoes.hora(p.inicio - GravacaoRegras.FOLGA_ANTES_MS),
-                        Gravacoes.hora(p.fim + GravacaoRegras.FOLGA_DEPOIS_MS)) to { agendarGravacao(canal, p, false) }
+                    itens += app.getString(R.string.grv_agendar, TimeText.clock(p.inicio - GravacaoRegras.FOLGA_ANTES_MS),
+                        TimeText.clock(p.fim + GravacaoRegras.FOLGA_DEPOIS_MS)) to { agendarGravacao(canal, p, false) }
                     itens += app.getString(R.string.grv_agendar_semana) to { agendarGravacao(canal, p, true) }
                 }
-                Estilo.lista(context, "${p.titulo} · ${canal.nome} ${Gravacoes.hora(p.inicio)}", itens.map { it.first }, marcadas) { i -> itens[i].second() }
+                Estilo.lista(context, "${p.titulo} · ${canal.nome} ${TimeText.clock(p.inicio)}", itens.map { it.first }, marcadas) { i -> itens[i].second() }
             }
         }
     }
@@ -161,7 +162,7 @@ class PlayerGradeView(
                 val (titulo, texto) = when {
                     r == null -> app.getString(R.string.grv_nao_agendou) to app.getString(R.string.grv_lista_cheia)
                     r.isNotEmpty() -> app.getString(R.string.grv_nao_agendou) to app.getString(R.string.grv_conflito_agenda,
-                        r.first().programa.ifEmpty { r.first().canalNome }, r.first().canalNome, Gravacoes.hora(r.first().inicio))
+                        r.first().programa.ifEmpty { r.first().canalNome }, r.first().canalNome, TimeText.clock(r.first().inicio))
                     else -> app.getString(R.string.grv_agendada) to (p.titulo + " · " +
                         (onde?.let { app.getString(R.string.grv_em, it) } ?: app.getString(R.string.grv_sem_destino_ainda)))
                 }

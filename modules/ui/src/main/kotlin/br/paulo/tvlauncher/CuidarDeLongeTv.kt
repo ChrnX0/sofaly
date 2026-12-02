@@ -345,7 +345,7 @@ object CuidarDeLongeTv {
             is CuidarDeLonge.Acao.AvisarNaoLigou -> if (permitido && (BuildConfig.CUIDAR_FAMILIA || pedidoDoExtras)) {
                 val costume = CuidarDeLonge.horaCostume(c, estado(app).ligadas, a.dia) ?: 0
                 val r = Avisos.enviarPara(app, c.aparelhos, "TV_NAO_LIGOU", app.getString(R.string.cuidar_push_nao_ligou_titulo),
-                    app.getString(R.string.cuidar_push_nao_ligou, nomeTv(app), "%02d:%02d".format(costume / 60, costume % 60)))
+                    app.getString(R.string.cuidar_push_nao_ligou, nomeTv(app), TimeText.minuteOfDay(costume)))
                 mudarEstado(app) { CuidarDeLonge.anotarEnvio(it, a.chave, r.first, System.currentTimeMillis()) }
                 PainelArmazem.registrar(app, "tv", "cuidar de longe: TV não ligada até a hora", "${r.first} de ${r.second} aceitos")
             }

@@ -30,7 +30,6 @@ import br.paulo.tvlauncher.network.TvWakeRetry
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.PlayerEngine
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.screensaver.RelogioTela
 import br.paulo.tvlauncher.settings.Fontes
 
@@ -84,7 +83,7 @@ class AlarmeTocandoActivity : Activity() {
             val n = tentativasTv
             Fundo.rodar("alarme-cec") {
                 // Fila do nosso shell (uid 2000): o app sozinho não tem a permissão HDMI_CEC.
-                val r = GuardiaoShizuku.comando(app, TvWakeRetry.COMANDO, 15_000)
+                val r = TvShell.run(app, TvWakeRetry.COMANDO, 15_000)
                 Log.i("TvLauncher.Alarme", "ligar a TV pelo CEC, tentativa $n: ${if (r == null) "sem shell" else "pedido"}")
                 // LG de olho (Sofy, ideia 29): na última tentativa, com ninguém tendo mexido, a LG pareada está na rede?
                 // Só com a LG pareada (sem ela não dá para saber se a tela acendeu: não inventamos o resultado).
@@ -116,7 +115,7 @@ class AlarmeTocandoActivity : Activity() {
         // Ideia 15 (estudo global 20/11): avisa no celular de quem cuida, se o aviso estiver ligado no painel (desligado de fábrica).
         if (!timer && savedInstanceState == null) Avisos.enviar(applicationContext, Avisos.Tipo.ALARME_TOCOU,
             getString(R.string.aviso_alarme_tocou_titulo), getString(R.string.aviso_alarme_tocou_texto,
-                java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault()).format(java.util.Date())))
+                TimeText.clock(System.currentTimeMillis())))
         // savedInstanceState != null = a MESMA tela sendo recriada (mudança de configuração quando a TV liga pelo HDMI-CEC,
         // ou o Android refazendo a tela): o toque já foi conferido e marcado na 1ª vez, e precisa continuar tocando.
         if (!timer && savedInstanceState == null) {

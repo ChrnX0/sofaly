@@ -1,7 +1,6 @@
 package br.paulo.tvlauncher.panel
 
 import br.paulo.tvlauncher.TvScreens
-import br.paulo.tvlauncher.TvAccessibility
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
@@ -10,6 +9,8 @@ import android.util.Log
 import android.widget.Toast
 import br.paulo.tvlauncher.ConfirmacoesTv
 import br.paulo.tvlauncher.PainelApps
+import br.paulo.tvlauncher.TvAccessibility
+import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.mcp.ChaveAcesso
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
@@ -19,7 +20,6 @@ import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.privilege.Confirmacoes
 import br.paulo.tvlauncher.privilege.PareamentoNaTv
 import br.paulo.tvlauncher.privilege.PrimeiraPoderes
-import br.paulo.tvlauncher.privilege.PrivilegioDO
 import br.paulo.tvlauncher.privilege.SaudeAcesso
 import br.paulo.tvlauncher.txt
 import br.paulo.tvlauncher.weather.LocalClima
@@ -376,7 +376,7 @@ internal fun PainelWeb.estadoPoderes() = PrimeiraPoderes.Estado(
     teclas = TvAccessibility.on,
     dev = Settings.Global.getInt(app.contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1,
     shell = SaudeAcesso.shellEsperado(app),
-    dono = PrivilegioDO.somosDonos(app))
+    dono = TvOwner.isOwner(app))
 
 /**
  * Abre NA TV a tela do passo pedido (só abre telas: quem confirma é a pessoa, com o controle). O dono do aparelho

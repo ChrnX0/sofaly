@@ -15,7 +15,6 @@ import br.paulo.tvlauncher.observer.MedidasTv
 import br.paulo.tvlauncher.observer.Recursos
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.privilege.PareamentoNaTv
-import br.paulo.tvlauncher.privilege.PrivilegioDO
 import br.paulo.tvlauncher.privilege.SaudeAcesso
 import br.paulo.tvlauncher.privilege.VirarDono
 import br.paulo.tvlauncher.settings.Extras
@@ -39,7 +38,7 @@ class BoasVindasActivity : Activity() {
         fun talvezMostrar(ctx: Context) {
             val prefs = ctx.getSharedPreferences(Prefs.LAUNCHER, Context.MODE_PRIVATE)
             if (prefs.getBoolean(CHAVE, false)) return
-            if (PrivilegioDO.somosDonos(ctx)) { prefs.edit().putBoolean(CHAVE, true).apply(); return }
+            if (TvOwner.isOwner(ctx)) { prefs.edit().putBoolean(CHAVE, true).apply(); return }
             ctx.startActivity(Intent(ctx, BoasVindasActivity::class.java))
         }
 
@@ -133,7 +132,7 @@ class BoasVindasActivity : Activity() {
         })
         if (faltam.isNotEmpty()) lista.addView(linha(getString(R.string.bv_perm),
             getString(R.string.bv_perm_det)) { requestPermissions(faltam, PEDIDO) })
-        if (AutorizaShizukuService.instancia == null) lista.addView(linha(getString(R.string.bv_teclas),
+        if (!TvAccessibility.on) lista.addView(linha(getString(R.string.bv_teclas),
             getString(R.string.bv_teclas_det)) { abrir(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) })
         // Passo a passo do "modo completo" (13/11/2026): teclas (acessibilidade) → opções do desenvolvedor → parear o shell
         // → dono do aparelho. Cada linha só aparece quando a de antes está feita, para a pessoa seguir sem pensar.
@@ -146,14 +145,14 @@ class BoasVindasActivity : Activity() {
                 Extras.definir(this, Extras.Chave.MODO_SIMPLES, true); montar()
             })
         }
-        if (UsoTv.ofereceTecnico(uso) && AutorizaShizukuService.instancia != null && !SaudeAcesso.shellEsperado(this)) {
+        if (UsoTv.ofereceTecnico(uso) && TvAccessibility.on && !SaudeAcesso.shellEsperado(this)) {
             if (!opcoesDevLigadas()) lista.addView(linha(getString(R.string.bv_dev), getString(R.string.bv_dev_det)) {
                 abrir(Intent(Settings.ACTION_DEVICE_INFO_SETTINGS))
             }) else lista.addView(linha(getString(R.string.bv_parear), getString(R.string.bv_parear_det)) {
                 PareamentoNaTv.comecar(this)
             })
         }
-        if (UsoTv.ofereceTecnico(uso) && SaudeAcesso.shellEsperado(this) && !PrivilegioDO.somosDonos(this))
+        if (UsoTv.ofereceTecnico(uso) && SaudeAcesso.shellEsperado(this) && !TvOwner.isOwner(this))
             lista.addView(linha(getString(R.string.bv_dono), getString(R.string.bv_dono_det)) {
                 VirarDono.perguntar(this, { t -> AvisoTv.rapido(this, getString(R.string.bv_titulo), t, 4) }) { if (!isFinishing && !isDestroyed) montar() }
             })

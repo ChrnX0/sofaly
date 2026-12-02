@@ -18,8 +18,7 @@ import android.widget.TextView
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Rtl
-import java.text.SimpleDateFormat
-import java.util.Date
+import br.paulo.tvlauncher.TimeText
 import java.util.Locale
 
 /**
@@ -87,7 +86,7 @@ object BarraTempo {
         anexar(sb, ctx.getString(modeloFaltam(d)), d)
         terminaEm?.let {
             sb.append(" · ")
-            anexar(sb, ctx.getString(R.string.tempo_termina_as), SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(it)))
+            anexar(sb, ctx.getString(R.string.tempo_termina_as), TimeText.clock(it))
         }
         return sb
     }

@@ -1,7 +1,6 @@
 package br.paulo.tvlauncher.panel
 
 import br.paulo.tvlauncher.AppIdentity
-import br.paulo.tvlauncher.TvAccessibility
 import android.accessibilityservice.AccessibilityService
 import android.app.admin.DevicePolicyManager
 import android.app.usage.StorageStatsManager
@@ -18,6 +17,9 @@ import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.PainelApps
 import br.paulo.tvlauncher.PlayPolicy
+import br.paulo.tvlauncher.TvAccessibility
+import br.paulo.tvlauncher.TvOwner
+import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.home.Home
@@ -26,8 +28,6 @@ import br.paulo.tvlauncher.input.TextoNaTv
 import br.paulo.tvlauncher.mcp.McpPoderRegras
 import br.paulo.tvlauncher.network.LgNetcast
 import br.paulo.tvlauncher.network.VolumeLg
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
-import br.paulo.tvlauncher.privilege.PrivilegioDO
 import java.io.ByteArrayOutputStream
 import java.util.Calendar
 import java.util.concurrent.CountDownLatch
@@ -134,7 +134,7 @@ object PainelControle {
 
     /** Roda um comando montado aqui no nosso shell. null = rodou; senão o motivo (sem resposta do shell). */
     private fun shell(ctx: Context, cmd: String): String? =
-        if (GuardiaoShizuku.comando(ctx, cmd) == null) "o shell do launcher não respondeu (a depuração sem fio está ligada?)" else null
+        if (TvShell.run(ctx, cmd) == null) "o shell do launcher não respondeu (a depuração sem fio está ligada?)" else null
 
     /** Texto aceito: o ASCII de ChecagensPainel.textoTvValido ou, com acento, TextoNaTv.validoPainel (ideia 56). */
     fun textoValido(t: String) = ChecagensPainel.textoTvValido(t) || TextoNaTv.validoPainel(t)
@@ -201,7 +201,7 @@ object PainelControle {
         // o painel continua recusando. PainelApps.protegido acima segura os essenciais nos dois casos.
         if (!deSistemaTambem && ai.flags and android.content.pm.ApplicationInfo.FLAG_SYSTEM != 0) return "app do sistema: limpe pelas Configurações da TV"
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return "Android antigo demais"
-        if (!PrivilegioDO.somosDonos(ctx)) return "o launcher não é mais o dono do aparelho (Device Owner)"
+        if (!TvOwner.isOwner(ctx)) return "o launcher não é mais o dono do aparelho (Device Owner)"
         val pronto = CountDownLatch(1)
         var ok = false
         try {

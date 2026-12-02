@@ -240,7 +240,7 @@ class AlarmesActivity : Activity() {
             1L -> getString(R.string.al_amanha)
             else -> java.text.SimpleDateFormat("EEE, d", java.util.Locale.getDefault()).format(c.time)
         }
-        return getString(R.string.al_dia_as, dia, "%02d:%02d".format(c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE)))
+        return getString(R.string.al_dia_as, dia, TimeText.hourMinute(c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE)))
     }
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
@@ -335,7 +335,7 @@ class AlarmesActivity : Activity() {
             } else {
                 val c = Calendar.getInstance().apply { timeInMillis = prox.second }
                 proxDia.visibility = View.VISIBLE
-                proxHora.text = "%02d:%02d".format(c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE)); proxHora.alpha = 1f
+                proxHora.text = TimeText.hourMinute(c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE)); proxHora.alpha = 1f
                 val dia = when (Datas.diasAte(prox.second, System.currentTimeMillis())) {
                     0L -> getString(R.string.al_hoje)
                     1L -> getString(R.string.al_amanha)

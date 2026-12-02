@@ -10,7 +10,6 @@ import br.paulo.tvlauncher.alarm.AcenderTela
 import br.paulo.tvlauncher.mcp.ComandosIa
 import br.paulo.tvlauncher.network.TvWakeRetry
 import br.paulo.tvlauncher.player.CanalTv
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 
 /**
  * "Começa em 2 min: Palmeiras x Santos, no SporTV. Assistir?" Foco em Assistir (quem marcou quer ver); sem resposta em
@@ -31,7 +30,7 @@ class LembreteActivity : Activity() {
             val app = applicationContext
             val n = tentativasTv
             Fundo.rodar("lembrete-cec") {
-                val r = GuardiaoShizuku.comando(app, TvWakeRetry.COMANDO, 15_000)
+                val r = TvShell.run(app, TvWakeRetry.COMANDO, 15_000)
                 Log.i("TvLauncher.Lembrete", "ligar a TV pelo CEC, tentativa $n: ${if (r == null) "sem shell" else "pedido"}")
             }
             TvWakeRetry.proxima(tentativasTv)?.let { ui.postDelayed(this, it) }
@@ -63,7 +62,7 @@ class LembreteActivity : Activity() {
         }
         if (intent.getBooleanExtra("trocar", false)) { montarTroca(canal, nome, titulo); return }
         val fechar = Estilo.botao(this, getString(R.string.lb_agora_nao), primario = false).apply { setOnClickListener { finish() } }
-        val quando = if (inicio <= System.currentTimeMillis()) getString(R.string.lb_comecou) else getString(R.string.lb_comeca_as, LembretesTv.hora(inicio))
+        val quando = if (inicio <= System.currentTimeMillis()) getString(R.string.lb_comecou) else getString(R.string.lb_comeca_as, TimeText.clock(inicio))
         setContentView(Estilo.dialogo(this, getString(R.string.lb_lembrete), titulo, getString(R.string.lb_quando_em, quando, nome), listOf(fechar, assistir)))
         assistir.requestFocus()
         ui.postDelayed({ if (!isFinishing) finish() }, 90_000L)

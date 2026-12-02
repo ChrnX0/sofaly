@@ -58,7 +58,7 @@ class BackupNoturnoActivity : Activity() {
         linha(getString(R.string.bkn_senha), { getString(if (BackupNoturno.temSenha(this)) R.string.bkn_senha_ok else R.string.bkn_senha_falta) }) {
             comPin { pedirSenha() }
         }
-        val horario = linha(getString(R.string.bkn_horario), { "‹  " + BackupNoturnoRegras.hhmm(BackupNoturno.minutoDoDia(this)) + "  ›" }) {
+        val horario = linha(getString(R.string.bkn_horario), { "‹  " + TimeText.minuteOfDay(BackupNoturno.minutoDoDia(this)) + "  ›" }) {
             comPin { mudarHorario(30) }
         }
         horario.setOnKeyListener { _, code, e ->

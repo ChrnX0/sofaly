@@ -72,7 +72,7 @@ class BluetoothAudioActivity : Activity() {
     private fun garantirPermissao(doBotao: Boolean = false) {
         if (BluetoothAudioTv.permitido(this)) return
         val p = android.Manifest.permission.BLUETOOTH_CONNECT
-        br.paulo.tvlauncher.privilege.PrivilegioDO.conceder(this, packageName, p)
+        TvOwner.grant(this, packageName, p)
         if (BluetoothAudioTv.permitido(this)) return
         val explicacao = shouldShowRequestPermissionRationale(p)
         if (explicacao) lembrarQueNegou()

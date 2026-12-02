@@ -48,9 +48,6 @@ import br.paulo.tvlauncher.search.BuscaUnica
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.Manual
 import br.paulo.tvlauncher.settings.TamanhoTexto
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 /**
  * Busca única (12/11/2026, ideia 2), aberta pelo card "Buscar" da HOME. Uma caixa procura em canais, programas do guia,
@@ -394,14 +391,14 @@ class BuscaActivity : Activity() {
 
     private fun itemPrograma(c: Lembretes.Candidato, agora: Long, motivo: String? = null): Item {
         val p = c.programa
-        val quando = if (p.inicio <= agora) getString(R.string.bu_agora) else hora(p.inicio)
+        val quando = if (p.inicio <= agora) getString(R.string.bu_agora) else TimeText.clock(p.inicio)
         val sub = listOfNotNull(quando, "${c.canalNome} (${c.numero})", motivo).joinToString(" · ")
         return Item(p.titulo, sub) {
             if (p.inicio <= System.currentTimeMillis()) tocar(c.canalId, c.canalNome)
             else Fundo.rodar("busca-lembrete") {
                 val canal = dados?.canais?.firstOrNull { it.id == c.canalId } ?: return@rodar
                 val sim = LembretesTv.alternar(applicationContext, canal, p)
-                ui.post { AvisoTv.rapido(applicationContext, getString(if (sim) R.string.bu_lembrete_sim else R.string.bu_lembrete_nao), "${p.titulo}, ${hora(p.inicio)}") }
+                ui.post { AvisoTv.rapido(applicationContext, getString(if (sim) R.string.bu_lembrete_sim else R.string.bu_lembrete_nao), "${p.titulo}, ${TimeText.clock(p.inicio)}") }
             }
         }
     }
@@ -572,7 +569,6 @@ class BuscaActivity : Activity() {
         if (!br.paulo.tvlauncher.search.OtherAppSearch.open(this, p)) abrirApp(p.destino.pacote)
     }
 
-    private fun hora(ms: Long) = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(ms))
 
     companion object {
         private const val PEDIDO_VOZ = 41

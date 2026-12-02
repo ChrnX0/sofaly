@@ -53,7 +53,6 @@ class CuidarDeLongeActivity : Activity() {
     private fun secao(nome: String) { lista = tela!!.section(nome) }
 
     private fun sim(b: Boolean) = getString(if (b) R.string.cuidar_sim else R.string.cuidar_nao)
-    private fun hhmm(min: Int) = "%02d:%02d".format(min / 60, min % 60)
 
     private fun montar() {
         val foco = currentFocus?.let { f -> linhas.indexOfFirst { it === f } } ?: -1
@@ -126,13 +125,13 @@ class CuidarDeLongeActivity : Activity() {
         val costume = CuidarDeLonge.horaCostume(c, e.ligadas, hoje)
         val amostras = e.ligadas.keys.count { it < hoje }
         val valorCostume = when {
-            c.horaFixa >= 0 -> hhmm(c.horaFixa)
-            costume != null -> getString(R.string.cuidar_aprendida, hhmm(costume))
+            c.horaFixa >= 0 -> TimeText.minuteOfDay(c.horaFixa)
+            costume != null -> getString(R.string.cuidar_aprendida, TimeText.minuteOfDay(costume))
             else -> getString(R.string.cuidar_aprendendo, amostras, CuidarDeLonge.MIN_AMOSTRAS)
         }
         linha(getString(R.string.cuidar_costume), getString(R.string.cuidar_costume_det), valorCostume) {
             val horas = (5 * 60..14 * 60 step 30).toList()
-            val itens = listOf(getString(R.string.cuidar_aprender)) + horas.map { hhmm(it) }
+            val itens = listOf(getString(R.string.cuidar_aprender)) + horas.map { TimeText.minuteOfDay(it) }
             val marcada = if (c.horaFixa < 0) 0 else horas.indexOf(c.horaFixa).let { if (it < 0) 0 else it + 1 }
             Estilo.lista(this, getString(R.string.cuidar_costume), itens, listOf(marcada)) { i ->
                 CuidarDeLongeTv.mudar(this) { it.copy(horaFixa = if (i == 0) -1 else horas[i - 1]) }; montar()
