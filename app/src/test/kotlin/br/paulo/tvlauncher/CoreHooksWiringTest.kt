@@ -25,12 +25,14 @@ class CoreHooksWiringTest {
             // Relay: o controle de fora de casa e o que chega de outra casa (continuar, Sessão junto).
             "RelayTv.remoteKey =", "RelayTv.remoteText =", "RelayCasas.onContinue =", "RelayCasas.onTogether =",
             // Loja curada: instala pelo mesmo caminho do painel.
-            "LojaCurada.install =")
+            "LojaCurada.install =",
+            // Efeitos do catálogo da IA que moram no :ui (timer de sono, película, Casa, botão de plugin).
+            "TvActions.actions =")
         for (g in ganchos) assertTrue("CoreHooks liga $g", hooks.contains(g))
     }
 
     @Test fun ganchosMoramNoNucleoSemOApp() {
-        for (f in listOf("TvShell.kt", "TvAccessibility.kt", "TvOwner.kt")) {
+        for (f in listOf("TvShell.kt", "TvAccessibility.kt", "TvOwner.kt", "TvActions.kt")) {
             val arq = CodeSource.file(f)
             assertTrue("$f mora no :core", arq.path.replace('\\', '/').contains("/core/src/main/"))
             val codigo = arq.readText().lines().map { it.trim() }.filterNot { it.startsWith("*") || it.startsWith("/*") || it.startsWith("//") }

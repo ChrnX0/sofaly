@@ -12,9 +12,8 @@ import android.util.Log
 import android.view.KeyEvent
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.ConfirmacoesTv
-import br.paulo.tvlauncher.Desligamento
 import br.paulo.tvlauncher.Fundo
-import br.paulo.tvlauncher.PluginTilesTv
+import br.paulo.tvlauncher.TvActions
 import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.TvScreensaver
 import br.paulo.tvlauncher.resources.R
@@ -23,7 +22,6 @@ import br.paulo.tvlauncher.alarm.Despertador
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.Mural
 import br.paulo.tvlauncher.family.Recado
-import br.paulo.tvlauncher.network.CasaHA
 import br.paulo.tvlauncher.network.Cenas
 import br.paulo.tvlauncher.network.LgNetcast
 import br.paulo.tvlauncher.network.VolumeLg
@@ -31,8 +29,6 @@ import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.player.CanalTv
 import br.paulo.tvlauncher.player.VodTv
 import br.paulo.tvlauncher.privilege.Confirmacoes
-import br.paulo.tvlauncher.settings.FiltroNoturno
-import br.paulo.tvlauncher.settings.Planos
 import java.security.SecureRandom
 import java.util.concurrent.Executors
 import org.json.JSONArray
@@ -277,9 +273,9 @@ object PedidoIa {
             // Casa (11/11/2026): o mesmo caminho do casa_acionar do MCP. Esta função roda na thread da tela, e o Home
             // Assistant pode levar até 15 s: o pedido vai numa fila própria, em ordem, e a falha fica no registro do painel.
             is ComandosIa.Acao.Casa -> {
-                if (!CasaHA.configurado(app)) return "a casa não está configurada (painel > Extras > Casa)"
+                if (!TvActions.homeReady(app)) return "a casa não está configurada (painel > Extras > Casa)"
                 filaCasa.execute {
-                    val r = try { CasaHA.acionar(app, a.entidade, a.acao); "ok" } catch (e: Exception) { e.message ?: e.javaClass.simpleName }
+                    val r = try { TvActions.homeAction(app, a.entidade, a.acao); "ok" } catch (e: Exception) { e.message ?: e.javaClass.simpleName }
                     try { PainelArmazem.registrar(app, "cena/ia", "casa: ${a.entidade} ${a.acao}", r) } catch (_: Exception) {}
                 }
             }
@@ -290,8 +286,9 @@ object PedidoIa {
                 if (r == TvNotice.Result.NO_ACCESSIBILITY) return "sem o serviço de acessibilidade"
             }
             is ComandosIa.Acao.Timer -> Timer.iniciar(app, a.minutos * 60, a.nome)
-            is ComandosIa.Acao.DesligarEm -> if (a.minutos == 0) Desligamento.cancelar(app) else Desligamento.agendar(app, a.minutos)
-            is ComandosIa.Acao.FiltroNoturno -> return FiltroNoturno.forcar(app, a.ligado)
+            // Timer de sono e película moram no :ui: vão pelo gancho TvActions (sem ligação, o motivo; nunca o null de feito).
+            is ComandosIa.Acao.DesligarEm -> return TvActions.sleepTimer(app, a.minutos)
+            is ComandosIa.Acao.FiltroNoturno -> return TvActions.nightFilter(app, a.ligado)
             // Cena por nome: um pedido novo, com a mesma conferência. Cena não contém cena (Cenas.criar recusa).
             is ComandosIa.Acao.RodarCena -> {
                 if (Cenas.lista(app).none { it.nome == a.cena }) return ComandosIa.t(R.string.acao_cena_nao_existe, a.cena)
@@ -309,13 +306,9 @@ object PedidoIa {
                 Fundo.rodar("tirar-continuar") { VodTv.tirarDoContinuar(app, alvo) }
             }
             // Botão de outro app: só o que o dono ligou (OK + certificado) e com o plano que permite plugins. O app de
-            // terceiro responde fora da thread da tela, com prazo e placar de saúde (PluginTilesTv.clicar).
-            is ComandosIa.Acao.PluginButton -> {
-                val p = PluginTilesTv.instalados(app).firstOrNull { it.pacote == a.pacote }
-                if (p == null || !PluginTilesTv.permitido(app, p.pacote) || !Planos.permite(app, Planos.Recurso.PLUGINS))
-                    return app.getString(R.string.acao_plugin_button_off)
-                Fundo.rodar("plugin-button") { PluginTilesTv.clicar(app, p) }
-            }
+            // terceiro responde fora da thread da tela, com prazo e placar de saúde (PluginTilesTv.clicar, ligado no CoreHooks).
+            is ComandosIa.Acao.PluginButton ->
+                if (!TvActions.pluginButton(app, a.pacote)) return app.getString(R.string.acao_plugin_button_off)
         }
         return null
     }
