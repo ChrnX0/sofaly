@@ -54,7 +54,7 @@ object Moldura {
             override fun onActivityStarted(a: Activity) = colocar(a)
             override fun onActivityResumed(a: Activity) = colocar(a)
             override fun onActivityCreated(a: Activity, salvo: Bundle?) {}
-            override fun onActivityPaused(a: Activity) {}
+            override fun onActivityPaused(a: Activity) { pararTocando(a) }
             override fun onActivityStopped(a: Activity) {}
             override fun onActivitySaveInstanceState(a: Activity, s: Bundle) {}
             override fun onActivityDestroyed(a: Activity) {}
@@ -63,6 +63,8 @@ object Moldura {
 
     private fun colocar(a: Activity) {
         if (a.javaClass.simpleName !in TELAS || a.isFinishing) return
+        // Depois do return do painel/guiado abaixo não: lá a pílula também não existe. Aqui só retoma a conferência.
+        a.findViewById<ViewGroup>(android.R.id.content)?.findViewWithTag<android.widget.TextView>(MARCA_TOCANDO)?.let { retomarTocando(it) }
         // Painel ao lado: a HOME de verdade fica à vista atrás, com a hora dela; a moldura no painel seria repetição.
         // Guiado: a coluna da esquerda já diz onde se está e a lista sobe até o alto; a hora em cima só atrapalharia.
         if (a.javaClass.simpleName == "ConfigLauncherActivity" && (ScreenStyle.panel(a) || ScreenStyle.guided(a))) return
@@ -73,6 +75,96 @@ object Moldura {
         // Barra única: a pílula da hora no alto, no centro, como na barra (coerência das telas, 24/11/2026).
         conteudo.addView(pilula(a), FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Estilo.dp(a, PILULA_ALTURA),
             Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply { topMargin = Estilo.dp(a, TOPO) })
+        // "Tocando agora" sob a pílula (opcional, desligado por padrão): a ilha da HOME levada às telas de lista.
+        if (tocandoLigado(a)) conteudo.addView(legendaTocando(a, conteudo), FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply { topMargin = Estilo.dp(a, TOPO + PILULA_ALTURA + 6) })
+    }
+
+    /** Prefs "launcher" (entra no backup): "Tocando agora" sob a pílula das telas de lista. Desligado por padrão. */
+    const val KEY_TOCANDO = "screens_now_playing"
+    /** De quanto em quanto a legenda confere o que toca (consulta o sistema, fora da thread da tela). */
+    private const val TOCANDO_MS = 20_000L
+    private const val MARCA_TOCANDO = "moldura-tocando"
+    private fun prefs(c: android.content.Context) = c.getSharedPreferences(br.paulo.tvlauncher.Prefs.LAUNCHER, android.content.Context.MODE_PRIVATE)
+    fun tocandoLigado(c: android.content.Context): Boolean = prefs(c).getBoolean(KEY_TOCANDO, false)
+    fun definirTocando(c: android.content.Context, v: Boolean) = prefs(c).edit().putBoolean(KEY_TOCANDO, v).apply()
+
+    /**
+     * A legenda "♪ Música · Artista" (02/12/2026, pedido do Paulo: a inteligência da ilha em outras telas, discreta e opcional).
+     * Mesma regra do descanso ([br.paulo.tvlauncher.alarm.TocandoAgora.linhaDescanso]): só tocando de verdade. Nunca por
+     * cima do conteúdo: se algum texto, imagem ou item da tela cai no mesmo lugar ([sobrepoe]), ela fica escondida, e a
+     * conta se refaz ao rolar e ao trocar o foco. Só desenho: sem foco, fora do leitor de tela (como a pílula).
+     */
+    private fun legendaTocando(a: Activity, conteudo: FrameLayout) = Estilo.texto(a, Estilo.Papel.LEGENDA).apply {
+        tag = MARCA_TOCANDO
+        isFocusable = false
+        importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END; maxWidth = Estilo.dp(a, 360)
+        setShadowLayer(Estilo.dp(a, 8).toFloat(), 0f, Estilo.dp(a, 1).toFloat(), 0x66000000)
+        visibility = android.view.View.GONE
+        val legenda = this
+        val conferirLugar = { if (legenda.text.isNotEmpty()) legenda.post { mostrarSeCouber(conteudo, legenda) } }
+        conteudo.viewTreeObserver.addOnScrollChangedListener { conferirLugar() }
+        conteudo.viewTreeObserver.addOnGlobalFocusChangeListener { _, _ -> conferirLugar() }
+        retomarTocando(this)
+    }
+
+    private fun retomarTocando(legenda: android.widget.TextView) {
+        val r = (legenda.getTag(R.id.moldura_tocando_r) as? Runnable) ?: object : Runnable {
+            override fun run() {
+                val a = legenda.context as? Activity ?: return
+                if (a.isFinishing || a.isDestroyed) return
+                br.paulo.tvlauncher.Fundo.rodar("moldura-tocando") {
+                    val p = runCatching { br.paulo.tvlauncher.TocandoAgoraTv.paraHome(a.applicationContext) }.getOrNull()
+                    val linha = br.paulo.tvlauncher.alarm.TocandoAgora.linhaDescanso(true, p?.titulo.orEmpty(), p?.subtitulo.orEmpty(), p?.tocando == true)
+                    legenda.post {
+                        legenda.text = linha.orEmpty()
+                        val conteudo = legenda.parent as? ViewGroup
+                        if (linha == null || conteudo == null) legenda.visibility = android.view.View.GONE
+                        else mostrarSeCouber(conteudo, legenda)
+                    }
+                }
+                legenda.postDelayed(this, TOCANDO_MS)
+            }
+        }.also { legenda.setTag(R.id.moldura_tocando_r, it) }
+        legenda.removeCallbacks(r)
+        legenda.post(r)
+    }
+
+    private fun pararTocando(a: Activity) {
+        val legenda = a.findViewById<ViewGroup>(android.R.id.content)?.findViewWithTag<android.view.View>(MARCA_TOCANDO) ?: return
+        (legenda.getTag(R.id.moldura_tocando_r) as? Runnable)?.let { legenda.removeCallbacks(it) }
+    }
+
+    /** Mede a legenda no lugar dela e só a deixa à vista se nada da tela estiver ali. */
+    private fun mostrarSeCouber(conteudo: ViewGroup, legenda: android.widget.TextView) {
+        if (legenda.text.isEmpty()) return
+        // INVISIBLE (e não GONE) enquanto mede: a legenda guarda o tamanho e a posição para a conta.
+        if (legenda.visibility == android.view.View.GONE) { legenda.visibility = android.view.View.INVISIBLE; legenda.post { mostrarSeCouber(conteudo, legenda) }; return }
+        val r = android.graphics.Rect()
+        if (legenda.width == 0 || !legenda.getGlobalVisibleRect(r)) return
+        val pilula = conteudo.findViewWithTag<android.view.View>(MARCA)
+        legenda.visibility = if (sobrepoe(conteudo, r, setOfNotNull(legenda, pilula))) android.view.View.INVISIBLE else android.view.View.VISIBLE
+    }
+
+    /**
+     * Algum texto, imagem ou item focável à vista (fora de [ignorar]) cruza [alvo] (coordenadas da janela)? Só folhas
+     * contam: o fundo das telas e as caixas que só agrupam ocupam a tela inteira e não são conteúdo. Pura de Android
+     * (ScreenStyleScreenTest).
+     */
+    fun sobrepoe(raiz: android.view.View, alvo: android.graphics.Rect, ignorar: Set<android.view.View>): Boolean {
+        val r = android.graphics.Rect()
+        fun andar(v: android.view.View): Boolean {
+            if (v in ignorar || v.visibility != android.view.View.VISIBLE || v.alpha <= 0f) return false
+            if (v is ViewGroup && v.childCount > 0) {
+                // Caixa com filhos não conta por si (a ScrollView é focável e cobre a tela inteira): contam os filhos.
+                for (k in 0 until v.childCount) if (andar(v.getChildAt(k))) return true
+                return false
+            }
+            val conta = v is android.widget.TextView || v is android.widget.ImageView || v.isFocusable
+            return conta && v.getGlobalVisibleRect(r) && android.graphics.Rect.intersects(r, alvo)
+        }
+        return andar(raiz)
     }
 
     /**

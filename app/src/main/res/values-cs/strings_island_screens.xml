@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="isl_tocando_telas">Právě hraje na dalších obrazovkách</string>
+    <string name="isl_tocando_telas_det">Na obrazovkách se seznamy ukazuje malým písmem pod pilulkou s časem skladbu nebo rádio, které hraje. Objeví se jen během přehrávání a nikdy přes obsah.</string>
+</resources>
