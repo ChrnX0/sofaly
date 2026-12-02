@@ -21,13 +21,14 @@ object ImageCache {
         usable = { b -> !b.isRecycled })
 
     init {
-        // Na régua (EXTRAS --es o leveza): quanto a memória única ocupa agora.
-        ImageLedger.registerCache("ImageCache", this) { c -> ImageLedger.sizeOf(c.values()) }
+        // Na régua (EXTRAS --es o leveza): quanto a memória única ocupa agora. O dono é a [memory], não o object: o R8
+        // tira o campo INSTANCE (os métodos viram estáticos) e o object ficava só na referência FRACA da régua, que o GC
+        // limpava; a linha ImageCache sumia da leveza na Sala (Revisão, 02/12/2026; mapping.txt sem INSTANCE).
+        ImageLedger.registerCache("ImageCache", memory) { m -> ImageLedger.sizeOf(m.values()) }
     }
 
     fun get(key: String): Bitmap? = memory.get(key)
     fun put(key: String, bmp: Bitmap) = memory.put(key, bmp)
-    private fun values(): List<Bitmap> = memory.values()
 
     /** Memória apertada (LauncherApp.onTrimMemory): esquece as referências, sem reciclar; o disco continua com elas. */
     fun trim() = memory.clear()
