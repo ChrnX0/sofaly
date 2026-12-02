@@ -8,7 +8,6 @@ import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.ConfirmacoesTv
 import br.paulo.tvlauncher.CuidarDeLongeTv
 import br.paulo.tvlauncher.PlayPolicy
-import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.Agenda
 import br.paulo.tvlauncher.home.BarraIlha
@@ -95,16 +94,15 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
 
     /** O que a HOME mostrou por último (ela grava em "clima" a cada atualização). */
     private fun clima(): JSONObject {
-        val c = app.getSharedPreferences(Prefs.CLIMA, Context.MODE_PRIVATE)
-        if (!c.contains("em")) throw McpProtocolo.ErroFerramenta("a TV ainda não buscou o clima")
+        val c = br.paulo.tvlauncher.weather.SavedWeather.now(app) ?: throw McpProtocolo.ErroFerramenta("a TV ainda não buscou o clima")
         return JSONObject()
-            .put("temperatura_c", c.getInt("temp", 0))
-            .put("chovendo", c.getBoolean("chovendo", false))
-            .put("codigo_wmo", c.getInt("codigo", -1))
-            .put("dia", c.getBoolean("eDia", true))
-            .put("umidade_pct", c.getInt("umidade", -1).takeIf { it >= 0 } ?: JSONObject.NULL)
-            .put("chance_chuva_pct", c.getInt("chuva", 0))
-            .put("atualizado_ha_min", (System.currentTimeMillis() - c.getLong("em", 0)) / 60_000)
+            .put("temperatura_c", c.temp ?: 0)
+            .put("chovendo", c.chovendo)
+            .put("codigo_wmo", c.codigo)
+            .put("dia", c.eDia)
+            .put("umidade_pct", c.umidade.takeIf { it >= 0 } ?: JSONObject.NULL)
+            .put("chance_chuva_pct", c.chuvaHoje)
+            .put("atualizado_ha_min", (System.currentTimeMillis() - c.em) / 60_000)
     }
 
     private fun diagnostico(): JSONObject {
