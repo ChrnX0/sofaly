@@ -62,11 +62,6 @@ class_name = "Reports"
 name = "FLEET"
 class_name = "Fleet"
 
-# Envios de emissoras para o catálogo oficial da TV ao vivo, guardados em particular (src/stations.js).
-[[durable_objects.bindings]]
-name = "STATIONS"
-class_name = "Stations"
-
 # SQLite nos Durable Objects: único tipo aceito no plano grátis.
 [[migrations]]
 tag = "v1"
@@ -83,10 +78,6 @@ new_sqlite_classes = ["Quota", "Reports"]
 [[migrations]]
 tag = "v4"
 new_sqlite_classes = ["Fleet"]
-
-[[migrations]]
-tag = "v5"
-new_sqlite_classes = ["Stations"]
 
 # Limites da previsão do tempo (src/weather.js). Rate Limiting dos Workers: contadores por borda, period 10 ou 60 s.
 # Por IP: uma TV pede no máximo umas poucas vezes por hora; 30/min sobra para uma casa com várias TVs atrás do mesmo IP.

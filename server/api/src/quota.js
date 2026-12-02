@@ -19,7 +19,6 @@ export const DAILY = {
   summary: 40,         // resumos de episódio (Workers AI)
   community: 4,        // fichas comunitárias (a TV manda 1x por dia)
   report: 5,           // relatos de problema (src/reports.js)
-  station: 1,          // envio de emissora ao catálogo oficial (src/stations.js; pública, só a rede conta: 10 por dia)
   fleet: 4,            // pacote do dia da rede de Sofys (src/fleet.js; a TV manda 1x por dia)
 };
 export const NET_FACTOR = 10;

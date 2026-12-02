@@ -28,8 +28,6 @@
 //   GET    /v1/updates/hold        pública: versões que as TVs não devem instalar (src/updates.js, variável UPDATES_HOLD)
 //   POST   /v1/report              assinada: relato de problema, guardado em particular (src/reports.js)
 //   GET    /v1/reports             só com o REPORTS_TOKEN: a fila de relatos, para a Sofy virar issue sem dado pessoal
-//   POST   /v1/stations/submit     pública: emissora envia o sinal oficial para o catálogo da TV ao vivo (src/stations.js)
-//   GET    /v1/stations/queue      só com o REPORTS_TOKEN: a fila de envios, para conferir um a um
 // As rotas públicas aceitam a assinatura sem exigir: com ela, a cota do dia é por aparelho (src/quota.js).
 import { verifySignature, ID_RE, CODE_RE, newCode, parseJson, allowList, LIMITS } from './rules.js';
 import { recommendedBody } from './addons.js';
@@ -45,7 +43,6 @@ import { handleHold } from './updates.js';
 import { healthBody } from './health.js';
 import { identify, quotaFor } from './quota.js';
 import { handleReportPost, handleReportList } from './reports.js';
-import { handleStationSubmit, handleStationQueue } from './stations.js';
 import { BASE_PATH as PD_BASE, handlePublicDomain } from './publicdomain.js';
 export { Mailbox } from './mailbox.js';
 export { Pairing } from './pairing.js';
@@ -53,7 +50,6 @@ export { Community } from './communityStore.js';
 export { Fleet } from './fleetStore.js';
 export { Quota } from './quotaStore.js';
 export { Reports } from './reportsStore.js';
-export { Stations } from './stationsStore.js';
 
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
   status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
@@ -130,8 +126,6 @@ export default {
     if (path === '/v1/weather' && req.method === 'GET') return handleWeather(url, env, { ip, take: await quota() });
 
     if (path === '/v1/reports' && req.method === 'GET') return handleReportList(req, url, env);
-    if (path === '/v1/stations/submit' && req.method === 'POST') return handleStationSubmit(req, env, quotaFor(env, undefined, ip));
-    if (path === '/v1/stations/queue' && req.method === 'GET') return handleStationQueue(req, url, env);
 
     const publicTxt = path.match(/^\/v1\/dns\/txt\/([a-z2-7]{20})$/);
     if (publicTxt && req.method === 'GET') {
