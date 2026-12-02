@@ -168,7 +168,7 @@ dependencies {
     implementation("com.github.MuntashirAkon:sun-security-android:1.1")
     // Relay do api.sofaly.tv (26/11/2026): Ed25519/X25519/HKDF (relay/RelayCrypto.kt). Já vinha no APK pela libadb, mas
     // como "runtime" (fora do classpath de compilação); declarado aqui na MESMA versão, para não entrar uma segunda.
-    implementation("org.bouncycastle:bcprov-jdk15to18:1.81")
+    implementation("org.bouncycastle:bcprov-jdk15to18:1.87")
 
     // Empréstimo de shell (15/11/2026, "poder máximo"): o servidor do Shizuku EMBUTIDO. As classes do servidor
     // precisam estar no APK do launcher, porque o processo shizuku_server é iniciado com
@@ -298,7 +298,7 @@ tasks.named("preBuild") { dependsOn(compilarTunel) }
 // arquitetura, em build/outputs/parts/<abi>/: base-master.apk + base-<abi>.apk (o app) e translate-*/tunnel-* (as partes).
 // Assina com a chave do Release (ASSINATURA_*) quando existe, senão com a chave debug desta máquina, como o resto do build.
 val bundletool by configurations.creating
-dependencies { bundletool("com.android.tools.build:bundletool:1.18.1") }
+dependencies { bundletool("com.android.tools.build:bundletool:1.18.3") }
 if (comPartes) {
     val pastaPartes = layout.buildDirectory.dir("outputs/parts")
     val conjunto = layout.buildDirectory.file("outputs/parts/all.apks")
