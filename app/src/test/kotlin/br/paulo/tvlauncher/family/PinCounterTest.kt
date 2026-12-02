@@ -25,15 +25,15 @@ class PinCounterTest {
     @Test fun pinDaFamiliaNaoFazASofyAcusar() {
         repeat(3) { PinCounter.checked(ctx, area, parents = false, family = false) }
         val antes = PinCounter.read(ctx, area)
-        assertEquals(3, PinCounter.checked(ctx, area, parents = false, family = true).erros)
+        assertEquals(3, PinCounter.checked(ctx, area, parents = false, family = true)!!.erros)
         val depois = PinCounter.read(ctx, area)
         assertEquals(antes.copy(vistoParede = 0, vistoElapsed = 0), depois.copy(vistoParede = 0, vistoElapsed = 0))
-        assertEquals(4, PinCounter.checked(ctx, area, parents = false, family = false).erros)
+        assertEquals(4, PinCounter.checked(ctx, area, parents = false, family = false)!!.erros)
         val ev = SofyBusTv.events(ctx)
         assertEquals(listOf("$area:1", "$area:2", "$area:3", "$area:4"), ev.filter { it.kind == "pin_wrong" }.map { it.detail })
         assertTrue(SofyLessons.pinWentBack(ev).isEmpty())
         // O dos pais zera, com rastro de acerto.
-        assertEquals(0, PinCounter.checked(ctx, area, parents = true, family = false).erros)
+        assertEquals(0, PinCounter.checked(ctx, area, parents = true, family = false)!!.erros)
         assertEquals(listOf(area), SofyBusTv.events(ctx).filter { it.kind == "pin_ok" }.map { it.detail })
     }
 
@@ -69,7 +69,7 @@ class PinCounterTest {
             .putInt("erros", 11).putLong("ate", agora - 20 * 24 * 3_600_000L).putLong("ultimo", agora - 21 * 24 * 3_600_000L).commit()
         assertEquals(0L, PinCounter.waitMs(ctx, area))
         assertEquals(0, PinCounter.read(ctx, area).erros)
-        assertEquals(1, PinCounter.checked(ctx, area, parents = false, family = false).erros)
+        assertEquals(1, PinCounter.checked(ctx, area, parents = false, family = false)!!.erros)
     }
 
     /**
@@ -96,6 +96,52 @@ class PinCounterTest {
         assertTrue(chaves.containsAll(listOf("erros", "elapsed", "espera", "boot", "visto", "visto_elapsed")))
         assertEquals(depois, PinCounter.read(ctx, area))
         assertEquals(4, depois.boot)
+    }
+
+    /**
+     * Revisão de 02/12/2026: voltar para uma versão anterior e errar lá. Ela grava só "erros", "ate" e "ultimo" e deixa
+     * "elapsed", "visto_elapsed" e "credito" velhos; "ultimo" deixa de bater com "ultimo_v2" e o estado vale como antigo
+     * (conservador: a espera dos erros novos recomeça inteira), em vez de os erros novos herdarem o relógio velho.
+     */
+    @Test fun voltarDeVersaoEErrarLaValeComoAntigo() {
+        repeat(4) { PinCounter.checked(ctx, area, parents = false, family = false) }
+        val gravado = PinCounter.read(ctx, area)
+        assertTrue(gravado.elapsedErro != TentativasPin.SEM_ELAPSED)
+        assertEquals(gravado.ultimoErro, ctx.getSharedPreferences(area, Context.MODE_PRIVATE).getLong("ultimo_v2", -1))
+        // A versão anterior errou mais uma vez, sem tocar nas chaves novas.
+        val agora = System.currentTimeMillis()
+        ctx.getSharedPreferences(area, Context.MODE_PRIVATE).edit()
+            .putInt("erros", 5).putLong("ate", agora + 240_000L).putLong("ultimo", agora + 1).commit()
+        val lido = PinCounter.read(ctx, area)
+        assertEquals(TentativasPin.SEM_ELAPSED, lido.elapsedErro)
+        assertEquals(0L, lido.credito)
+        // A primeira leitura converte: 5 erros, a espera deles inteira a partir de agora, e grava o formato novo.
+        assertEquals(TentativasPin.esperaDe(5), PinCounter.waitMs(ctx, area))
+        val convertido = PinCounter.read(ctx, area)
+        assertEquals(5, convertido.erros)
+        assertTrue(convertido.elapsedErro != TentativasPin.SEM_ELAPSED)
+        // Sem "ultimo_v2" (gravado antes desta revisão) também vale como antigo.
+        ctx.getSharedPreferences(area, Context.MODE_PRIVATE).edit().remove("ultimo_v2").commit()
+        assertEquals(TentativasPin.SEM_ELAPSED, PinCounter.read(ctx, area).elapsedErro)
+    }
+
+    /**
+     * Revisão de 02/12/2026: uma caixa aberta antes de a espera começar (outra caixa errou o 5º PIN no meio) não confere
+     * nada enquanto a espera corre: nem o PIN dos pais libera, nem o errado conta mais um erro ou manda rastro.
+     */
+    @Test fun duranteAEsperaNenhumPinVale() {
+        repeat(TentativasPin.ERROS_LIVRES) { PinCounter.checked(ctx, area, parents = false, family = false) }
+        assertTrue(PinCounter.waitMs(ctx, area) > 0L)
+        val antes = SofyBusTv.events(ctx).count { it.kind.startsWith("pin_") }
+        assertEquals(null, PinCounter.checked(ctx, area, parents = true, family = false))
+        assertEquals(null, PinCounter.checked(ctx, area, parents = false, family = true))
+        assertEquals(null, PinCounter.checked(ctx, area, parents = false, family = false))
+        assertEquals(TentativasPin.ERROS_LIVRES, PinCounter.read(ctx, area).erros)
+        assertEquals(antes, SofyBusTv.events(ctx).count { it.kind.startsWith("pin_") })
+        // Sem espera (4 erros), o PIN dos pais vale.
+        ctx.getSharedPreferences(area, Context.MODE_PRIVATE).edit().clear().commit()
+        repeat(TentativasPin.ERROS_LIVRES - 1) { PinCounter.checked(ctx, area, parents = false, family = false) }
+        assertEquals(0, PinCounter.checked(ctx, area, parents = true, family = false)!!.erros)
     }
 
     /** Contexto que anota as chaves postas em cada gravação das preferências. */

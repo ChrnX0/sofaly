@@ -100,11 +100,12 @@ class PlayerJanelas(private val act: Activity) {
                 // pais sem fim (revisão de 02/12/2026).
                 val dosPais = PainelArmazem.conferirPin(act, pin)
                 val daFamilia = !dosPais && PainelArmazem.temPinFamilia(act) && PainelArmazem.conferirPinFamilia(act, pin)
-                // Grava antes de voltar à tela: fechar o player logo depois de errar não pode apagar o erro.
-                PinCounter.checked(act, AREA_PIN, dosPais, daFamilia)
+                // Grava antes de voltar à tela: fechar o player logo depois de errar não pode apagar o erro. null = a
+                // espera começou depois que a caixa abriu: nenhum PIN vale (nem o certo), e o aviso diz quanto falta.
+                val aceito = PinCounter.checked(act, AREA_PIN, dosPais, daFamilia) != null
                 act.runOnUiThread {
                     if (act.isDestroyed) return@runOnUiThread
-                    if (dosPais || daFamilia) { aoLiberar(); return@runOnUiThread }
+                    if (aceito && (dosPais || daFamilia)) { aoLiberar(); return@runOnUiThread }
                     val falta = PinCounter.waitMs(act, AREA_PIN)
                     aviso(if (falta > 0) act.getString(R.string.player_pin_espere, TentativasPin.minutos(falta)) else act.getString(R.string.player_pin_errado))
                 }

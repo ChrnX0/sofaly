@@ -169,9 +169,10 @@ internal fun ConfigLauncherActivity.pedirPinParental(titulo: String = getString(
     if (espera > 0) { aviso(getString(R.string.player_pin_espere, TentativasPin.minutos(espera))); return }
     pedirPin(titulo) { pin ->
         trabalho.execute {
-            val certo = PainelArmazem.conferirPin(this, pin)
+            val pinCerto = PainelArmazem.conferirPin(this, pin)
             // Só o PIN dos pais vale aqui. Grava antes de voltar à tela: sair logo depois de errar não apaga o erro.
-            PinCounter.checked(this, br.paulo.tvlauncher.Prefs.CONFIG_PIN, parents = certo, family = false)
+            // null = a espera começou depois que a caixa abriu: nenhum PIN vale (nem o certo), e o aviso diz quanto falta.
+            val certo = PinCounter.checked(this, br.paulo.tvlauncher.Prefs.CONFIG_PIN, parents = pinCerto, family = false) != null && pinCerto
             ui.post {
                 if (isDestroyed) return@post
                 if (certo) { pinValidoAte = System.currentTimeMillis() + PIN_VALE_MS; acao() }

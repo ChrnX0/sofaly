@@ -106,10 +106,108 @@ class TentativasPinTest {
         // 13 h depois de religar (24 h depois do erro): esqueceu, com o estado gravado.
         assertEquals(1, TentativasPin.errou(n, Agora(t0 + 24 * h + 1, 60_000L + 13 * h + 1, 4)).erros)
         assertEquals(7, TentativasPin.errou(n, Agora(t0 + 23 * h, 60_000L + 12 * h, 4)).erros)
-        // Duas noites: visto às 9 h do dia 2, ligada até a meia-noite, religada às 7 h do dia 3 (22 h depois do visto,
-        // vale 16 h): 13 h + 16 h desde o erro, esquece.
+        // Duas noites: visto às 9 h do dia 2, ligada até a meia-noite, religada às 7 h do dia 3 (22 h depois do visto).
+        // O crédito da hora da TV soma no máximo 16 h desde o erro (11 h já foram na primeira noite, sobram 5 h): 13 h +
+        // 5 h, e o resto (6 h) com a TV ligada (revisão de 02/12/2026; antes eram 16 h por reinício e esquecia na hora).
         val nove = TentativasPin.normalizar(n, Agora(t0 + 13 * h, 60_000L + 2 * h, 4))
-        assertEquals(TentativasPin.Estado(), TentativasPin.normalizar(nove, Agora(t0 + 35 * h, 60_000L, 5)))
+        val tres = TentativasPin.normalizar(nove, Agora(t0 + 35 * h, 60_000L, 5))
+        assertEquals(6, tres.erros)
+        assertEquals(TentativasPin.DESLIGADA_MAX_MS, tres.credito)
+        assertEquals(18 * h + 120_000L, 60_000L - tres.elapsedErro)
+        assertEquals(6, TentativasPin.normalizar(tres, Agora(t0 + 41 * h, 6 * h - 60_000L, 5)).erros)
+        assertEquals(TentativasPin.Estado(), TentativasPin.normalizar(tres, Agora(t0 + 41 * h, 6 * h - 60_000L + 1, 5)))
+    }
+
+    /**
+     * Revisão de 02/12/2026 (o buraco da quarta passada): o teto do crédito da hora da TV é por sequência de erros, não
+     * por reinício. Com 4 erros (sem espera) ou 5 (espera de 1 min, cumprida no primeiro boot), N reinícios seguidos,
+     * cada um com a data 16 h à frente e 1 min ligada, não esquecem os erros: o crédito para em 16 h e o resto (8 h
+     * menos o tempo ligado) tem de passar em elapsedRealtime. Antes, dois reinícios somavam 32 h e esqueciam.
+     */
+    @Test fun creditoDaHoraDaTvTemTetoPorSequenciaDeErros() {
+        val h = 3_600_000L
+        val umMin = 60_000L
+        for (erros in listOf(TentativasPin.ERROS_LIVRES - 1, TentativasPin.ERROS_LIVRES)) {
+            for (reinicios in 2..5) {
+                var e = TentativasPin.Estado()
+                repeat(erros) { e = TentativasPin.errou(e, em(0)) }
+                var agora = em(0)
+                for (i in 1..reinicios) {
+                    agora = Agora(t0 + i * 16 * h, umMin, 3 + i)
+                    e = TentativasPin.normalizar(e, agora)
+                    assertEquals("$erros erros, reinício $i", erros, e.erros)
+                    assertTrue(e.credito <= TentativasPin.DESLIGADA_MAX_MS)
+                    assertEquals(erros + 1, TentativasPin.errou(e, agora).erros)
+                }
+                assertEquals(TentativasPin.DESLIGADA_MAX_MS, e.credito)
+                // Do erro até agora: 16 h de crédito mais 1 min ligada por reinício.
+                assertEquals(16 * h + reinicios * umMin, agora.elapsed - e.elapsedErro)
+                // Mais reinícios com a data ainda mais à frente não dão mais nada.
+                val outro = Agora(t0 + 100 * dia, umMin, 3 + reinicios + 1)
+                assertEquals(16 * h + (reinicios + 1) * umMin, outro.elapsed - TentativasPin.normalizar(e, outro).elapsedErro)
+                // No último boot, esquece só quando o tempo ligado completa o dia (8 h menos o que já ficou ligada).
+                val falta = TentativasPin.ESQUECER_MS - TentativasPin.DESLIGADA_MAX_MS - reinicios * umMin
+                val quase = Agora(t0 + 200 * dia, umMin + falta, 3 + reinicios)
+                assertEquals(erros, TentativasPin.normalizar(e, quase).erros)
+                assertEquals(erros + 1, TentativasPin.errou(e, quase).erros)
+                assertEquals(TentativasPin.Estado(), TentativasPin.normalizar(e, quase.copy(elapsed = quase.elapsed + 1)))
+            }
+        }
+    }
+
+    /** Errar de novo zera o crédito: a sequência nova tem as suas 16 h (a TV desligada de noite continua esquecendo). */
+    @Test fun errarDeNovoZeraOCredito() {
+        val h = 3_600_000L
+        var e = TentativasPin.Estado()
+        repeat(4) { e = TentativasPin.errou(e, em(0)) }
+        e = TentativasPin.normalizar(e, Agora(t0 + 16 * h, 60_000L, 4))
+        assertEquals(16 * h - 60_000L, e.credito)
+        e = TentativasPin.errou(e, Agora(t0 + 16 * h, 60_000L, 4))
+        assertEquals(0L, e.credito)
+        // Desligada 12 h depois do erro: as 12 h contam inteiras.
+        val manha = Agora(t0 + 28 * h, 60_000L, 5)
+        val n = TentativasPin.normalizar(e, manha)
+        assertEquals(12 * h, 60_000L - n.elapsedErro)
+        // O crédito gravado nunca passa do teto, nem vindo estragado da preferência.
+        assertEquals(TentativasPin.DESLIGADA_MAX_MS,
+            TentativasPin.normalizar(e.copy(credito = Long.MAX_VALUE), manha).credito)
+        assertEquals(12 * h, 60_000L - TentativasPin.normalizar(e.copy(credito = -5 * h), manha).elapsedErro)
+    }
+
+    /**
+     * Revisão de 02/12/2026: quantos PINs dá para chutar por dia sem Device Owner, reiniciando e adiantando a data 16 h
+     * (1 min por reinício, 5 s por chute), em 7 dias de tempo de verdade. Rajadas de k chutes e depois esperar esquecer
+     * (com um reinício ou um por minuto), ou chutar sempre que a espera deixa. Antes do teto por sequência eram umas
+     * 1700 por dia (dois reinícios esqueciam os erros); agora o teto é o das esperas (1 h) mais 5 livres por rodada.
+     */
+    @Test fun ataqueComReiniciosTemTeto() {
+        val dias = 7
+        var pior = 0
+        for (k in listOf(1, 2, 3, 4, 5, 6, 8, 10, 11, 12, 15, 20, Int.MAX_VALUE))
+            for (reiniciarSempre in listOf(false, true)) pior = maxOf(pior, ataque(k, reiniciarSempre, dias * dia))
+        val porDia = pior.toDouble() / dias
+        assertTrue("chutes por dia: $porDia", porDia <= 35.0)
+    }
+
+    /** Chuta até [k] vezes quando a espera deixa; depois espera esquecer os erros, reiniciando com a data 16 h à frente. */
+    private fun ataque(k: Int, reiniciarSempre: Boolean, fim: Long): Int {
+        val h = 3_600_000L
+        var real = 0L; var inicioBoot = -500_000L; var boot = 3; var data = 0L
+        fun agora() = Agora(t0 + real + data, real - inicioBoot, boot)
+        fun reiniciar() { inicioBoot = real; real += 60_000L; boot++; data += 16 * h }
+        var e = TentativasPin.Estado()
+        var chutes = 0; var rajada = 0; var reiniciou = false
+        while (real < fim) {
+            e = TentativasPin.normalizar(e, agora())   // uma caixa de PIN aberta: o estado normalizado fica gravado
+            if (rajada < k) {
+                if (TentativasPin.espera(e, agora()) == 0L) { e = TentativasPin.errou(e, agora()); chutes++; rajada++; real += 5_000L }
+                else if (reiniciarSempre) reiniciar() else real += 60_000L
+                continue
+            }
+            if (e.erros == 0) { rajada = 0; reiniciou = false; continue }
+            if (!reiniciou || reiniciarSempre) { reiniciar(); reiniciou = true } else real += 60_000L
+        }
+        return chutes
     }
 
     /** Depois de reiniciar, a hora da TV nunca encurta a espera ativa, e a hora para trás não conta tempo desligada. */

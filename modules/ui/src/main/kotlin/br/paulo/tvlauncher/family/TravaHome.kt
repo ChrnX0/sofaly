@@ -75,9 +75,9 @@ object PinTv {
                 // não pode zerar a espera que também protege o PIN dos pais (revisão de 02/12/2026).
                 val dosPais = PainelArmazem.conferirPin(act, pin)
                 val daFamilia = !dosPais && familia && PainelArmazem.temPinFamilia(act) && PainelArmazem.conferirPinFamilia(act, pin)
-                val certo = dosPais || daFamilia
-                // Grava antes de voltar à tela: fechar a tela logo depois de errar não pode apagar o erro.
-                PinCounter.checked(act, Prefs.CONFIG_PIN, dosPais, daFamilia)
+                // Grava antes de voltar à tela: fechar a tela logo depois de errar não pode apagar o erro. null = a espera
+                // começou depois que a caixa abriu: nenhum PIN vale (nem o certo), e o aviso diz quanto falta.
+                val certo = PinCounter.checked(act, Prefs.CONFIG_PIN, dosPais, daFamilia) != null && (dosPais || daFamilia)
                 act.runOnUiThread {
                     if (act.isDestroyed) return@runOnUiThread
                     resultado(certo)

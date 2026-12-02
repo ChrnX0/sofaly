@@ -33,9 +33,10 @@ object PinNaTela {
             hint = tela.getString(R.string.player_pin_titulo)
         }
         fun conferir(pin: String) = Fundo.rodar("pin-na-tela") {
-            val certo = PainelArmazem.conferirPin(tela, pin)
+            val pinCerto = PainelArmazem.conferirPin(tela, pin)
             // Só o PIN dos pais vale aqui. Grava antes de voltar à tela: fechar logo depois de errar não apaga o erro.
-            PinCounter.checked(tela, Prefs.CONFIG_PIN, parents = certo, family = false)
+            // null = a espera começou depois que a caixa abriu: nenhum PIN vale (nem o certo), e o aviso diz quanto falta.
+            val certo = PinCounter.checked(tela, Prefs.CONFIG_PIN, parents = pinCerto, family = false) != null && pinCerto
             tela.runOnUiThread {
                 if (tela.isDestroyed || tela.isFinishing) return@runOnUiThread
                 if (certo) { acertou = true; aoAcertar() }
