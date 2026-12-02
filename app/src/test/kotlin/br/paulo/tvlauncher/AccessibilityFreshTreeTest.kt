@@ -86,9 +86,80 @@ class AccessibilityFreshTreeTest {
             val src = CodeSource.file(nome).readText()
             assertFalse("$nome ainda lê rootInActiveWindow direto (cache velho)", src.contains("rootInActiveWindow"))
             assertTrue("$nome deve usar TvAccessibility.freshRoot()", src.contains("TvAccessibility.freshRoot()"))
-            assertTrue("$nome deve reler cada nó (TvAccessibility.fresh) abaixo da API 33", src.contains("TvAccessibility.fresh("))
+            // Abaixo da API 33 cada nó é relido (com teto de tempo e pulando o que sumiu): o percurso é o walkFresh.
+            assertTrue("$nome deve percorrer com TvAccessibility.walkFresh (relê cada nó abaixo da API 33)",
+                src.contains("TvAccessibility.walkFresh("))
+            assertFalse("$nome tem um percurso próprio (ArrayDeque) em vez do walkFresh", src.contains("ArrayDeque<AccessibilityNodeInfo>"))
         }
-        assertTrue(CodeSource.file("SofyScreenCheckTv.kt").readText().contains("TvAccessibility.forgetCache(s)"))
+        val conferencia = CodeSource.file("SofyScreenCheckTv.kt").readText()
+        assertTrue(conferencia.contains("TvAccessibility.forgetCache(s)"))
+        assertTrue("a conferência das telas relê cada nó abaixo da API 33", conferencia.contains("TvAccessibility.fresh(it, walk)"))
+        // O pareamento lê a tela das Configurações: esquece o cache antes (API 33+).
+        for (nome in listOf("AutoPairing.kt", "PareamentoNaTv.kt"))
+            assertTrue("$nome deve esquecer o cache antes de ler", CodeSource.file(nome).readText().contains("TvAccessibility.forgetCache(svc)"))
+    }
+
+    /** Nó de mentira com filhos, texto e um refresh que diz se ele ainda existe no app. */
+    private class TreeNode(
+        val name: String, val kids: List<TreeNode> = emptyList(), val alive: Boolean = true, val onRefresh: () -> Unit = {},
+    ) : AccessibilityNodeInfo() {
+        var refreshes = 0
+        override fun refresh(): Boolean { refreshes++; onRefresh(); return alive }
+        override fun getChildCount(): Int = kids.size
+        override fun getChild(index: Int): AccessibilityNodeInfo = kids[index]
+        override fun getText(): CharSequence = name
+        fun all(): List<TreeNode> = listOf(this) + kids.flatMap { it.all() }
+    }
+
+    private fun names(root: TreeNode, walk: TvAccessibility.Walk, max: Int = 100, visit: (AccessibilityNodeInfo) -> Boolean = { true }): List<String> {
+        val out = ArrayList<String>()
+        TvAccessibility.walkFresh(root, max, walk) { out += it.text.toString(); visit(it) }
+        return out
+    }
+
+    @Test fun belowApi33AVanishedNodeIsSkippedWithItsChildren() {
+        val gone = TreeNode("b", listOf(TreeNode("b1"), TreeNode("b2")), alive = false)
+        val root = TreeNode("raiz", listOf(TreeNode("a", listOf(TreeNode("a1"))), gone, TreeNode("c")))
+        assertEquals(listOf("raiz", "a", "c", "a1"), names(root, TvAccessibility.Walk(sdk = 32)))
+        // Cada nó lido foi relido uma vez; os filhos do que sumiu nem foram pedidos ao app.
+        assertEquals(1, gone.refreshes)
+        assertEquals(0, gone.kids.sumOf { it.refreshes })
+        assertEquals(null, TvAccessibility.fresh(TreeNode("x", alive = false), sdk = 32))
+    }
+
+    @Test fun api33AndUpNeverRefreshes() {
+        val root = TreeNode("raiz", listOf(TreeNode("a", alive = false), TreeNode("b")))
+        // Com o cache esquecido (clearCache), o nó já vem novo: nenhuma ida ao app, e nada é pulado por refresh.
+        assertEquals(listOf("raiz", "a", "b"), names(root, TvAccessibility.Walk(sdk = 34)))
+        assertEquals(0, root.all().sumOf { it.refreshes })
+    }
+
+    @Test fun visitFalseDoesNotGoDownAndMaxNodesStops() {
+        val root = TreeNode("raiz", listOf(TreeNode("senha", listOf(TreeNode("dentro"))), TreeNode("c", listOf(TreeNode("c1")))))
+        assertEquals(listOf("raiz", "senha", "c", "c1"), names(root, TvAccessibility.Walk(sdk = 32)) { it.text != "senha" })
+        assertEquals(listOf("raiz", "senha"), names(root, TvAccessibility.Walk(sdk = 32), max = 2))
+    }
+
+    @Test fun afterTheTimeBudgetTheRestComesFromTheCache() {
+        // Um app travado: cada refresh "leva" 1 s no relógio de mentira. Com 3 s de teto, só os 3 primeiros nós são
+        // relidos; os outros ainda entram (do cache, sem ida ao app), inclusive um que no app já teria sumido.
+        var agora = 0L
+        var avisos = 0
+        val budget = RefreshBudget(3_000L, clock = { agora }, onExhausted = { avisos++ })
+        val kids = List(6) { TreeNode("n$it", alive = it != 4, onRefresh = { agora += 1_000 }) }
+        val root = TreeNode("raiz", kids, onRefresh = { agora += 1_000 })
+        val out = names(root, TvAccessibility.Walk(sdk = 32, budget = budget))
+        assertEquals(listOf("raiz", "n0", "n1", "n2", "n3", "n4", "n5"), out)
+        // raiz (1 s) + n0 (2 s) + n1 (3 s): dali em diante o teto estourou e ninguém mais foi relido.
+        assertEquals(1, root.refreshes)
+        assertEquals(listOf(1, 1, 0, 0, 0, 0), kids.map { it.refreshes })
+        assertTrue(budget.exhausted)
+        assertEquals("o log do teto sai uma vez só", 1, avisos)
+    }
+
+    @Test fun aRefreshErrorKeepsTheCachedNode() {
+        val n = object : AccessibilityNodeInfo() { override fun refresh(): Boolean = throw IllegalStateException("app morreu") }
+        assertTrue(TvAccessibility.Walk(sdk = 32).node(n) === n)
     }
 
     @Test fun crossAnnouncesFocusOnEveryStep() {

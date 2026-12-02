@@ -2,6 +2,7 @@ package br.paulo.tvlauncher
 
 import android.accessibilityservice.AccessibilityService
 import android.os.Build
+import android.util.Log
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
@@ -63,11 +64,47 @@ object TvAccessibility {
         sdk >= Build.VERSION_CODES.TIRAMISU && runCatching { s.clearCache() }.getOrDefault(false)
 
     /**
-     * O nó [n] como está agora. Com o cache esquecido ([forgetCache], API 33+) os nós já vêm novos e nada é feito;
-     * abaixo da 33 relê o nó no app (refresh, sem cache). Chame em cada nó antes de ler texto, foco ou filhos.
+     * Uma leitura da árvore (crie uma por percurso). Com o cache esquecido ([forgetCache], API 33+) os nós já vêm novos
+     * e [node] não faz nada. Abaixo da 33 relê cada nó no app (refresh, sem cache), que é uma ida síncrona por nó: num app
+     * travado cada uma pode levar 5 s. Por isso o [budget] (3 s por percurso): passado, os nós seguintes ficam com o que o
+     * cache tem (velho talvez, mas a leitura termina), e o log avisa uma vez.
      */
-    fun fresh(n: AccessibilityNodeInfo, sdk: Int = Build.VERSION.SDK_INT): AccessibilityNodeInfo {
-        if (sdk < Build.VERSION_CODES.TIRAMISU) runCatching { n.refresh() }
-        return n
+    class Walk(
+        private val sdk: Int = Build.VERSION.SDK_INT,
+        private val budget: RefreshBudget = RefreshBudget(onExhausted = { ms ->
+            runCatching { Log.w(TAG, "leitura da árvore: ${ms} ms relendo nós; o resto sai do cache") }
+        }),
+    ) {
+        /**
+         * O nó [n] como está agora, ou null quando ele sumiu do app (refresh false: a view saiu da tela). Quem percorre
+         * pula esse nó e os filhos dele. Erro ao reler ou tempo estourado: fica o nó do cache.
+         */
+        fun node(n: AccessibilityNodeInfo): AccessibilityNodeInfo? {
+            if (sdk >= Build.VERSION_CODES.TIRAMISU || !budget.allows()) return n
+            val vivo = runCatching { n.refresh() }.getOrElse { return n }
+            return if (vivo) n else null
+        }
     }
+
+    /** O nó [n] lido com o percurso [walk] (ver [Walk.node]). null = sumiu: pule ele e os filhos. */
+    fun fresh(n: AccessibilityNodeInfo, walk: Walk): AccessibilityNodeInfo? = walk.node(n)
+
+    /** Um nó só, com um percurso só dele (ver [Walk.node]). */
+    fun fresh(n: AccessibilityNodeInfo, sdk: Int = Build.VERSION.SDK_INT): AccessibilityNodeInfo? = Walk(sdk).node(n)
+
+    /**
+     * Percorre a árvore a partir de [root] (largura primeiro, até [maxNodes] nós lidos), cada nó como está agora ([walk]).
+     * Nó que sumiu fica de fora com os filhos; [visit] devolve false para não descer nos filhos daquele nó.
+     */
+    fun walkFresh(root: AccessibilityNodeInfo, maxNodes: Int, walk: Walk = Walk(), visit: (AccessibilityNodeInfo) -> Boolean) {
+        val fila = ArrayDeque<AccessibilityNodeInfo>().apply { add(root) }
+        var vistos = 0
+        while (fila.isNotEmpty() && vistos < maxNodes) {
+            val n = fresh(fila.removeFirst(), walk); vistos++
+            if (n == null || !visit(n)) continue
+            for (k in 0 until n.childCount) runCatching { n.getChild(k) }.getOrNull()?.let { fila.add(it) }
+        }
+    }
+
+    private const val TAG = "TvLauncher.A11y"
 }

@@ -131,14 +131,12 @@ object McpPoder2 {
     private fun nos(): List<AccessibilityNodeInfo> {
         val raiz = TvAccessibility.freshRoot() ?: return emptyList()
         val saida = ArrayList<AccessibilityNodeInfo>()
-        val fila = ArrayDeque<AccessibilityNodeInfo>().apply { add(raiz) }
-        var vistos = 0
-        while (fila.isNotEmpty() && vistos < 800) {
-            val n = TvAccessibility.fresh(fila.removeFirst()); vistos++
-            if (!n.isVisibleToUser) continue
+        // Abaixo da API 33 cada nó é relido no app, com teto de tempo; nó que sumiu fica de fora (TvAccessibility.Walk).
+        TvAccessibility.walkFresh(raiz, 800) { n ->
+            if (!n.isVisibleToUser) return@walkFresh false
             val util = !n.text.isNullOrBlank() || !n.contentDescription.isNullOrBlank() || n.isClickable || n.isFocusable || n.isEditable
             if (util) saida += n
-            for (k in 0 until n.childCount) n.getChild(k)?.let { fila.add(it) }
+            true
         }
         return saida
     }
