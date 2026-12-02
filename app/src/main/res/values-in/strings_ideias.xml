@@ -38,9 +38,9 @@
     <string name="dono_andando">Menjadikan launcher owner… (hingga 1 menit)</string>
     <string name="dono_sem_shell">Shell sendiri tidak menjawab. Pasangkan di Setelan › Sistem › Lanjutan › Shell launcher.</string>
     <string name="bv_dev">Aktifkan opsi developer</string>
-    <string name="bv_dev_det">Di Tentang, turun ke "Android TV OS build" dan tekan OK 7 kali. Lalu kembali ke sini.</string>
+    <string name="bv_dev_det">Di Tentang, turun ke \"Android TV OS build\" dan tekan OK 7 kali. Lalu kembali ke sini.</string>
     <string name="bv_parear">Pasangkan launcher dengan TV</string>
-    <string name="bv_parear_det">Membuka Opsi developer: aktifkan "Wireless debugging" dan buka "Pair device with pairing code". Launcher membaca kodenya sendiri.</string>
+    <string name="bv_parear_det">Membuka Opsi developer: aktifkan \"Wireless debugging\" dan buka \"Pair device with pairing code\". Launcher membaca kodenya sendiri.</string>
     <string name="bv_dono">Jadikan launcher device owner</string>
     <string name="bv_dono_det">Menyembunyikan aplikasi, mengunci HOME, dan memblokir hentikan atau hapus data. Google mati selama beberapa detik; akun tetap ada.</string>
     <string name="extras_DIARIO_DNS">Buku harian DNS per aplikasi (hanya disimpan di TV, 7 hari)</string>

@@ -540,8 +540,7 @@
     <string name="rede_smb_titulo">مجلد مشترك</string>
     <string name="rede_smb_explica">العنوان كما في Windows: \\\\server\\folder (مثل \\\\192.168.0.10\\Movies). اسم المستخدم وكلمة المرور فارغان = ضيف.</string>
     <string name="rede_smb_endereco">\\\\server\\folder</string>
-    <string name="rede_smb_endereco_erro">الخادم أو المجلد ناقص (مثل \\\
-AS\\Movies).</string>
+    <string name="rede_smb_endereco_erro">الخادم أو المجلد ناقص (مثل \\\\NAS\\Movies).</string>
     <string name="rede_smb_usuario">اسم المستخدم (اختياري)</string>
     <string name="rede_smb_senha">كلمة المرور (اختيارية)</string>
     <string name="rede_jf_explica">عنوان خادم %1$s (مثل 192.168.0.10 أو nas:8096) واسم المستخدم وكلمة المرور. كلمة المرور لا تُحفظ على التلفزيون.</string>

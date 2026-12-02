@@ -2546,7 +2546,7 @@ traduzirPainelCom({T:{
 ["^em\\ (.+?)\\ dias$","în $1 zile"],
 ["^fora\\ há\\ (.+?)$","căzut timp de $1"],
 ["^Túnel:\\ (.+?)$","Tunel: $1"],
-["^([\\d.]+(?:\\ [KMGT]?B)?)\\ de\\ ([\\d.]+(?:\\ [KMGT]?B)?)$","$1 din $2"],
+["^([\\d.,]+(?:\\ [KMGT]?B)?)\\ de\\ ([\\d.,]+(?:\\ [KMGT]?B)?)$","$1 din $2"],
 ["^TV: (.+)$","TV: $1"],
 ["^Usado há (\\d+) min\\.$","Folosită acum $1 min."],
 ["^Usado há (\\d+) h\\.$","Folosită acum $1 h."],

@@ -2546,7 +2546,7 @@ traduzirPainelCom({T:{
 ["^em\\ (.+?)\\ dias$","za $1 dní"],
 ["^fora\\ há\\ (.+?)$","nefunkční $1"],
 ["^Túnel:\\ (.+?)$","Tunel: $1"],
-["^([\\d.]+(?:\\ [KMGT]?B)?)\\ de\\ ([\\d.]+(?:\\ [KMGT]?B)?)$","$1 z $2"],
+["^([\\d.,]+(?:\\ [KMGT]?B)?)\\ de\\ ([\\d.,]+(?:\\ [KMGT]?B)?)$","$1 z $2"],
 ["^TV: (.+)$","TV: $1"],
 ["^Usado há (\\d+) min\\.$","Použit před $1 min."],
 ["^Usado há (\\d+) h\\.$","Použit před $1 h."],

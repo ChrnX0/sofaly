@@ -2546,7 +2546,7 @@ traduzirPainelCom({T:{
 ["^em\\ (.+?)\\ dias$","trong $1 ngày"],
 ["^fora\\ há\\ (.+?)$","ngừng trong $1"],
 ["^Túnel:\\ (.+?)$","Đường hầm: $1"],
-["^([\\d.]+(?:\\ [KMGT]?B)?)\\ de\\ ([\\d.]+(?:\\ [KMGT]?B)?)$","$1 trên $2"],
+["^([\\d.,]+(?:\\ [KMGT]?B)?)\\ de\\ ([\\d.,]+(?:\\ [KMGT]?B)?)$","$1 trên $2"],
 ["^TV: (.+)$","TV: $1"],
 ["^Usado há (\\d+) min\\.$","Đã dùng $1 phút trước."],
 ["^Usado há (\\d+) h\\.$","Đã dùng $1 giờ trước."],

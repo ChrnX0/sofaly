@@ -2546,7 +2546,7 @@ traduzirPainelCom({T:{
 ["^em\\ (.+?)\\ dias$","$1 nap múlva"],
 ["^fora\\ há\\ (.+?)$","leállás időtartama: $1"],
 ["^Túnel:\\ (.+?)$","Alagút: $1"],
-["^([\\d.]+(?:\\ [KMGT]?B)?)\\ de\\ ([\\d.]+(?:\\ [KMGT]?B)?)$","$1 / $2"],
+["^([\\d.,]+(?:\\ [KMGT]?B)?)\\ de\\ ([\\d.,]+(?:\\ [KMGT]?B)?)$","$1 / $2"],
 ["^TV: (.+)$","TV: $1"],
 ["^Usado há (\\d+) min\\.$","$1 perce használták."],
 ["^Usado há (\\d+) h\\.$","$1 órája használták."],

@@ -2546,7 +2546,7 @@ traduzirPainelCom({T:{
 ["^em\\ (.+?)\\ dias$","over $1 dagen"],
 ["^fora\\ há\\ (.+?)$","weg sinds $1"],
 ["^Túnel:\\ (.+?)$","Tunnel: $1"],
-["^([\\d.]+(?:\\ [KMGT]?B)?)\\ de\\ ([\\d.]+(?:\\ [KMGT]?B)?)$","$1 van $2"],
+["^([\\d.,]+(?:\\ [KMGT]?B)?)\\ de\\ ([\\d.,]+(?:\\ [KMGT]?B)?)$","$1 van $2"],
 ["^TV: (.+)$","Tv: $1"],
 ["^Usado há (\\d+) min\\.$","$1 min geleden gebruikt."],
 ["^Usado há (\\d+) h\\.$","$1 uur geleden gebruikt."],

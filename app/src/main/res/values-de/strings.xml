@@ -540,8 +540,7 @@
     <string name="rede_smb_titulo">Freigegebener Ordner</string>
     <string name="rede_smb_explica">Adresse wie in Windows: \\\\server\\ordner (z. B. \\\\192.168.0.10\\Filme). Leerer Benutzername und leeres Passwort = Gast.</string>
     <string name="rede_smb_endereco">\\\\server\\ordner</string>
-    <string name="rede_smb_endereco_erro">Server oder Ordner fehlt (z. B. \\\
-AS\\Filme).</string>
+    <string name="rede_smb_endereco_erro">Server oder Ordner fehlt (z. B. \\\\NAS\\Filme).</string>
     <string name="rede_smb_usuario">Benutzername (optional)</string>
     <string name="rede_smb_senha">Passwort (optional)</string>
     <string name="rede_jf_explica">Adresse des %1$s-Servers (z. B. 192.168.0.10 oder nas:8096), Benutzername und Passwort. Das Passwort wird nicht auf dem Fernseher gespeichert.</string>

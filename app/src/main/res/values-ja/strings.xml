@@ -540,8 +540,7 @@
     <string name="rede_smb_titulo">共有フォルダ</string>
     <string name="rede_smb_explica">Windows と同じ形式のアドレス: \\\\server\\folder（例: \\\\192.168.0.10\\Movies）。ユーザー名とパスワードが空 = ゲスト。</string>
     <string name="rede_smb_endereco">\\\\server\\folder</string>
-    <string name="rede_smb_endereco_erro">サーバーまたはフォルダがありません（例: \\\
-AS\\Movies）。</string>
+    <string name="rede_smb_endereco_erro">サーバーまたはフォルダがありません（例: \\\\NAS\\Movies）。</string>
     <string name="rede_smb_usuario">ユーザー名（任意）</string>
     <string name="rede_smb_senha">パスワード（任意）</string>
     <string name="rede_jf_explica">%1$s サーバーのアドレス（例: 192.168.0.10 または nas:8096）、ユーザー名、パスワード。パスワードは TV に保存されません。</string>

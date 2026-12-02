@@ -2546,7 +2546,7 @@ traduzirPainelCom({T:{
 ["^em\\ (.+?)\\ dias$","$1 päivässä"],
 ["^fora\\ há\\ (.+?)$","alhaalla $1"],
 ["^Túnel:\\ (.+?)$","Tunneli: $1"],
-["^([\\d.]+(?:\\ [KMGT]?B)?)\\ de\\ ([\\d.]+(?:\\ [KMGT]?B)?)$","$1/$2"],
+["^([\\d.,]+(?:\\ [KMGT]?B)?)\\ de\\ ([\\d.,]+(?:\\ [KMGT]?B)?)$","$1/$2"],
 ["^TV: (.+)$","TV: $1"],
 ["^Usado há (\\d+) min\\.$","Käytetty $1 min sitten."],
 ["^Usado há (\\d+) h\\.$","Käytetty $1 h sitten."],

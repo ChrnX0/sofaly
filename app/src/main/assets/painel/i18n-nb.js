@@ -2546,7 +2546,7 @@ traduzirPainelCom({T:{
 ["^em\\ (.+?)\\ dias$","om $1 dager"],
 ["^fora\\ há\\ (.+?)$","nede i $1"],
 ["^Túnel:\\ (.+?)$","Tunnel: $1"],
-["^([\\d.]+(?:\\ [KMGT]?B)?)\\ de\\ ([\\d.]+(?:\\ [KMGT]?B)?)$","$1 av $2"],
+["^([\\d.,]+(?:\\ [KMGT]?B)?)\\ de\\ ([\\d.,]+(?:\\ [KMGT]?B)?)$","$1 av $2"],
 ["^TV: (.+)$","TV: $1"],
 ["^Usado há (\\d+) min\\.$","Brukt for $1 min siden."],
 ["^Usado há (\\d+) h\\.$","Brukt for $1 t siden."],
