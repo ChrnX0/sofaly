@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.ScreenOn
 import br.paulo.tvlauncher.TvAccessibility
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -55,19 +56,13 @@ object SaudeAcesso {
     @Volatile private var tunel = SaudeRegras.Item()
     @Volatile private var ultimoOkShell = 0L          // elapsedRealtime do último comando que respondeu
     @Volatile private var ultimaSonda = 0L            // elapsedRealtime da última sonda (respondeu ou não)
-    /**
-     * Quando a tela acendeu pela última vez (elapsedRealtime); Long.MAX_VALUE = apagada. Revisão 10/11/2026: o relógio
-     * desde o boot conta o sono, então uma queda vista às 23h virava "fora há 8 h" ao ligar a TV de manhã, antes de
-     * qualquer observação nova. Agora o tempo fora só conta a partir de quando a tela acendeu ([SaudeRegras.precisaAvisar]).
-     */
-    @Volatile private var acordouEm = SystemClock.elapsedRealtime()
     /** Classe da última janela que apareceu (o pacote vem de JanelaNaFrente.pacote). */
     @Volatile private var classeNaFrente: String? = null
 
-    private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    // A hora em que a tela acendeu (ScreenOn) começa a contar quando este objeto nasce, como quando o campo morava aqui.
+    init { ScreenOn.since }
 
-    /** Quando a tela acendeu (elapsedRealtime); Long.MAX_VALUE = apagada. HomeAoAcordar usa. */
-    fun acordouEm(): Long = acordouEm
+    private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     /** Liga o vigia. Uma vez por processo; chamado pelo serviço de acessibilidade (que segura o processo vivo). */
     fun vigiar(ctx: Context) {
@@ -78,7 +73,8 @@ object SaudeAcesso {
         try {
             app.registerReceiver(object : BroadcastReceiver() {
                 override fun onReceive(c: Context, i: Intent) {
-                    acordouEm = if (i.action == Intent.ACTION_SCREEN_ON) SystemClock.elapsedRealtime() else Long.MAX_VALUE
+                    // Quando a tela acendeu (ScreenOn, no :core): o tempo fora só conta daí ([SaudeRegras.precisaAvisar]).
+                    ScreenOn.since = if (i.action == Intent.ACTION_SCREEN_ON) SystemClock.elapsedRealtime() else Long.MAX_VALUE
                 }
             }, IntentFilter().apply { addAction(Intent.ACTION_SCREEN_ON); addAction(Intent.ACTION_SCREEN_OFF) })
         } catch (e: Exception) { Log.w(TAG, "sem receiver da tela: $e") }
@@ -203,12 +199,12 @@ object SaudeAcesso {
         val parede = System.currentTimeMillis()
         if (!telaAcesa(app) || !naHome(app)) return
         // A tela está acesa mas o SCREEN_ON ainda não chegou (corrida com a janela da HOME): conta como "acabou de acordar".
-        if (acordouEm == Long.MAX_VALUE) acordouEm = agora
+        if (ScreenOn.since == Long.MAX_VALUE) ScreenOn.since = agora
         val p = prefs(app)
         // Enquanto a Sofy ainda pode religar sozinha, não explica nada (Paulo, 25/11/2026: "só identificar e corrigir").
         val avisarShell = !AutoPairing.stillTrying(app) &&
-            SaudeRegras.precisaAvisar(shell, agora, LIMITE_SHELL_MS, p.getLong("aviso_shell", 0), parede, INTERVALO_AVISO_MS, acordouEm)
-        val avisarTunel = SaudeRegras.precisaAvisar(tunel, agora, LIMITE_TUNEL_MS, p.getLong("aviso_tunel", 0), parede, INTERVALO_AVISO_MS, acordouEm)
+            SaudeRegras.precisaAvisar(shell, agora, LIMITE_SHELL_MS, p.getLong("aviso_shell", 0), parede, INTERVALO_AVISO_MS, ScreenOn.since)
+        val avisarTunel = SaudeRegras.precisaAvisar(tunel, agora, LIMITE_TUNEL_MS, p.getLong("aviso_tunel", 0), parede, INTERVALO_AVISO_MS, ScreenOn.since)
         if (!avisarShell && !avisarTunel) return
         val ctxTela: Context = TvAccessibility.service ?: app   // o serviço pode abrir tela vindo de segundo plano
         try {

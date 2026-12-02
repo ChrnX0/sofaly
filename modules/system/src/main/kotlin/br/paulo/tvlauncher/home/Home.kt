@@ -10,9 +10,9 @@ import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
 import android.view.accessibility.AccessibilityNodeInfo
-import br.paulo.tvlauncher.AvisoTv
-import br.paulo.tvlauncher.MainActivity
-import br.paulo.tvlauncher.PainelRapidoActivity
+import br.paulo.tvlauncher.ScreenOn
+import br.paulo.tvlauncher.TvNotice
+import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
@@ -54,7 +54,7 @@ object Home {
     fun irParaHome(ctx: Context) {
         try {
             ctx.startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
-                .setClass(ctx, MainActivity::class.java)
+                .setClassName(ctx, TvScreens.className(TvScreens.MAIN))
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED))
         } catch (e: Exception) { Log.w(TAG, "não abriu a nossa HOME: $e") }
     }
@@ -109,7 +109,7 @@ object Home {
             Log.i(TAG, "painel do Google sem o tile Google Home (conta sem casa?)")
             tocarCasaAte = 0L
             marcarGoogleHome(servico, false)
-            AvisoTv.rapido(servico, servico.getString(R.string.casa_google_home), servico.getString(R.string.casa_google_home_vazio), 6)
+            TvNotice.quick(servico, servico.getString(R.string.casa_google_home), servico.getString(R.string.casa_google_home_vazio), 6)
         }
     }
 
@@ -127,7 +127,7 @@ object Home {
      */
     fun janelaApareceu(ctx: Context, pacote: CharSequence?, classe: CharSequence?) {
         if (pacote?.toString() != LAUNCHERX) return
-        if (HomeAoAcordar.desviar(classe?.toString(), SystemClock.elapsedRealtime(), br.paulo.tvlauncher.privilege.SaudeAcesso.acordouEm(),
+        if (HomeAoAcordar.desviar(classe?.toString(), SystemClock.elapsedRealtime(), ScreenOn.since,
                 br.paulo.tvlauncher.Rotinas.teclaEm())) {
             Log.i(TAG, "seletor de conta do Google logo ao acordar, sem tecla: trazendo a nossa HOME (#5)")
             irParaHome(ctx.applicationContext); return
@@ -184,7 +184,7 @@ object Home {
         ultimoDesvioPainel = agora
         Log.i(TAG, "o painel do Google apareceu: trocando pelo nosso")
         TvAccessibility.service?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
-        PainelRapidoActivity.abrir(ctx)
+        TvScreens.openQuickPanel(ctx)
     }
 }
 

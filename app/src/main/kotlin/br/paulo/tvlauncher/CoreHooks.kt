@@ -44,6 +44,8 @@ object CoreHooks {
                 lastBackupOk = runCatching { BackupNoturno.ultimoOkEm(c) }.getOrDefault(0L),
                 backupSince = runCatching { BackupNoturno.ligadoDesde(c) }.getOrDefault(0L))
         }
+        // Minutos com o shell fora (ShellHealth, no :system) para o aviso que o painel rápido (no :ui) abre.
+        br.paulo.tvlauncher.privilege.ShellHealth.minutesDown = { br.paulo.tvlauncher.privilege.SaudeAcesso.minutosForaShell(it) }
         // Anúncio UPnP e unidade de rede (no :system): o painel no ar e o túnel que confere o IP de casa.
         br.paulo.tvlauncher.panel.AnuncioUpnp.panelOn = { br.paulo.tvlauncher.panel.PainelWeb.ligado() }
         br.paulo.tvlauncher.panel.AnuncioUpnp.onHomeIpChanged = { br.paulo.tvlauncher.mcp.TunelTailscale.conferirIp(it) }

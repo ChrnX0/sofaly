@@ -115,7 +115,7 @@ class ConfigLauncherActivity : Activity() {
     companion object {
         const val EXTRA_ABA = TvScreens.CONFIG_EXTRA_TAB
         /** Termo para abrir já na busca dos ajustes (vem da busca da TV, Brainstorm item 13, 26/11/2026). */
-        const val EXTRA_BUSCA = "busca"
+        const val EXTRA_BUSCA = TvScreens.SEARCH_EXTRA
         /** Índices das abas que outras telas abrem direto (a ordem mudou em 14/11/2026: use estes, não números). */
         const val ABA_CONTA = TvScreens.CONFIG_TAB_ACCOUNT
         const val ABA_REMOTO = TvScreens.CONFIG_TAB_REMOTE
