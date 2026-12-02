@@ -70,4 +70,45 @@ class ProfileFocusUndoTest {
         assertFalse(Extras.prefs(ctx).contains(chave))
         assertEquals(FocusStyle.RING, FocusStyle.ler(ctx))
     }
+
+    @Test fun visualAtualSegueOFocoDoPerfil() {
+        HomeLooks.aplicar(ctx, HomeLooks.Look.MINIMAL)
+        Extras.definirNumero(ctx, FocusStyle.KEY, FocusStyle.BOX.ordinal)   // todos com quadro
+        Extras.definirNumero(ctx, chave, FocusStyle.LINE.ordinal)   // a Ana com o Fio do Mínimo
+        assertEquals(HomeLooks.Look.MINIMAL, HomeLooks.atual(ctx))
+        java.io.File(ctx.filesDir, PerfilDados.ARQUIVO_ATIVO).writeText("")
+        assertEquals(null, HomeLooks.atual(ctx))
+    }
+
+    /** Foto tirada no perfil da Ana, troca para a Bia, outro visual: o "Como estava" devolve o foco da Bia também. */
+    @Test fun comoEstavaDevolveOFocoDoPerfilTrocadoNoMeio() {
+        val bia = FocusStyle.chaveDoPerfil("bia")
+        Extras.definirNumero(ctx, bia, FocusStyle.VEIL.ordinal)
+        var foto = HomeLooks.fotoAntesDe(ctx, null)
+        HomeLooks.aplicar(ctx, HomeLooks.Look.EASY)
+        java.io.File(ctx.filesDir, PerfilDados.ARQUIVO_ATIVO).writeText("bia")
+        foto = HomeLooks.fotoAntesDe(ctx, foto)
+        HomeLooks.aplicar(ctx, HomeLooks.Look.MINIMAL)
+        assertFalse(Extras.prefs(ctx).contains(bia))
+        HomeLooks.voltar(ctx, foto)
+        assertEquals(FocusStyle.VEIL.ordinal, Extras.numero(ctx, bia, -1))
+        assertEquals(FocusStyle.LINE.ordinal, Extras.numero(ctx, chave, -1))
+        assertEquals(FocusStyle.RING.ordinal, Extras.numero(ctx, FocusStyle.KEY, -1))
+        assertEquals(FocusStyle.VEIL, FocusStyle.ler(ctx))
+    }
+
+    /** O mesmo pelo painel web (PainelConfig guarda a foto entre pedidos). */
+    @Test fun painelVoltaOFocoDoPerfilTrocadoNoMeio() {
+        val bia = FocusStyle.chaveDoPerfil("bia")
+        Extras.definirNumero(ctx, bia, FocusStyle.VEIL.ordinal)
+        fun mudar(v: String) = br.paulo.tvlauncher.panel.PainelConfig.mudar(ctx,
+            org.json.JSONObject().put("campo", "visualPronto").put("valor", v), false) {}
+        mudar("easy")
+        java.io.File(ctx.filesDir, PerfilDados.ARQUIVO_ATIVO).writeText("bia")
+        mudar("minimal")
+        assertEquals("minimal", br.paulo.tvlauncher.panel.PainelConfig.estado(ctx).optString("visualPronto"))
+        mudar("voltar")
+        assertEquals(FocusStyle.VEIL.ordinal, Extras.numero(ctx, bia, -1))
+        assertEquals(FocusStyle.LINE.ordinal, Extras.numero(ctx, chave, -1))
+    }
 }

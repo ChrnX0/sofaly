@@ -114,7 +114,7 @@ object PainelConfig {
                     HomeLooks.voltar(app, f); fotoVisual = null; registrar("visual: como estava")
                 } else {
                     val l = HomeLooks.Look.entries.firstOrNull { it.name.equals(v as? String, ignoreCase = true) } ?: return Resultado.Erro("visual desconhecido")
-                    if (fotoVisual == null) fotoVisual = HomeLooks.foto(app)
+                    fotoVisual = HomeLooks.fotoAntesDe(app, fotoVisual)   // perfil trocado no meio: o foco dele entra na foto
                     HomeLooks.aplicar(app, l); registrar("visual pronto: ${l.name.lowercase()}")
                 }
             }
