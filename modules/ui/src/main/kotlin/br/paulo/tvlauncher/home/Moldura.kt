@@ -189,7 +189,12 @@ object Moldura {
             ?: titulo.textSize.also { titulo.setTag(R.id.moldura_titulo_tamanho, it) }
         val medida = titulo.paint.measureText(titulo.text.toString())
         val alvo = if (medida <= limite) cheio else maxOf(cheio * 0.7f, cheio * limite / medida)
-        if (kotlin.math.abs(titulo.textSize - alvo) > 0.5f || titulo.maxWidth != limite) titulo.post {
+        // Idempotente: o que já foi aplicado (limite + tamanho) não se aplica de novo, senão cada passada de layout
+        // enfileiraria outra troca e o ouvinte de layout giraria sem fim (o teste de telas estourou o tempo).
+        val chave = "$limite/${alvo.toInt()}"
+        if (titulo.getTag(R.id.moldura_titulo_chave) == chave) return
+        titulo.setTag(R.id.moldura_titulo_chave, chave)
+        titulo.post {
             titulo.textSize = alvo / android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, 1f, a.resources.displayMetrics)   // px -> sp: a regra das telas conta setTextSize escrito à mão
             titulo.maxWidth = limite
         }
