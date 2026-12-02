@@ -33,7 +33,7 @@ import br.paulo.tvlauncher.input.AvancoSegurado
 import br.paulo.tvlauncher.input.EfeitosSom
 import br.paulo.tvlauncher.input.SpeechTap
 import br.paulo.tvlauncher.listen.SomNoFone
-import br.paulo.tvlauncher.network.EntreTvs
+import br.paulo.tvlauncher.network.BetweenTvs
 import br.paulo.tvlauncher.observer.MedidasTv
 import br.paulo.tvlauncher.observer.Placar
 import br.paulo.tvlauncher.player.AberturaProntaTv
@@ -133,10 +133,11 @@ class VodActivity : Activity() {
     companion object {
         /** Códigos ISO 639-2 que não dizem idioma: indefinido, vários, sem fala, outros. */
         private val SEM_IDIOMA = setOf("und", "mul", "zxx", "mis")
-        internal const val EXTRA_FONTE = TvScreens.VOD_EXTRA_SOURCE
+        // Públicos (não internal): o TvScreensTest, no :app, confere que batem com os do TvScreens.
+        const val EXTRA_FONTE = TvScreens.VOD_EXTRA_SOURCE
         private const val EXTRA_ID = TvScreens.VOD_EXTRA_ID
         private const val EXTRA_EXT = TvScreens.VOD_EXTRA_EXT
-        internal const val EXTRA_TITULO = TvScreens.VOD_EXTRA_TITLE
+        const val EXTRA_TITULO = TvScreens.VOD_EXTRA_TITLE
         private const val EXTRA_TIPO = TvScreens.VOD_EXTRA_TYPE
         private const val EXTRA_URL = "url"
         private const val EXTRA_CHAVE_POS = "chave_pos"     // addons: a posição guardada por esta chave, não pelo endereço
@@ -1241,11 +1242,11 @@ class VodActivity : Activity() {
             itens += PlayerMenu.acao(getString(R.string.abertura_marcar_fim, agora)) { marcarAbertura(inicio = false) }
             if (abertura != null) itens += PlayerMenu.acao(getString(R.string.abertura_apagar)) { apagarAbertura() }
         }
-        if (EntreTvs.ligado(this) && p != null) {
+        if (BetweenTvs.on(this) && p != null) {
             val titulo = intent.getStringExtra(EXTRA_TITULO).orEmpty()
-            itens += PlayerMenu.acao(getString(R.string.junto_menu)) { junto?.menu(titulo, JuntoTvsProvider.junto(this)) }
+            itens += PlayerMenu.acao(getString(R.string.junto_menu)) { junto?.menu(titulo, BetweenTvs.forTogether(this)) }
             itens += PlayerMenu.acao(getString(R.string.cont_menu)) {
-                junto?.enviarPara(titulo, JuntoTvsProvider.junto(this), p.currentPosition, intent.getStringExtra(EXTRA_URL))
+                junto?.enviarPara(titulo, BetweenTvs.forTogether(this), p.currentPosition, intent.getStringExtra(EXTRA_URL))
             }
         }
         itens

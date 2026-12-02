@@ -1229,9 +1229,14 @@ object PainelWeb {
                     ?.let { json(200, it) } ?: erro(404, "app não encontrado")
                 "abrir" -> if (req.metodo == "POST") return acaoApp(ip, "abrir", pacote) { PainelControle.abrir(app, pacote) }
                 // Estudo do painel (PR 5): a prateleira Congelados dos Apps e a aba Sofy desfazem um congelamento.
-                // Descongelar só devolve o app como estava (Congelar.kt: pm enable, dados guardados), então não pede PIN.
-                "descongelar" -> if (req.metodo == "POST") return acaoApp(ip, "descongelar", pacote) {
-                    if (Congelar.definir(app, pacote, false)) null else "a TV não conseguiu descongelar (o shell próprio está ligado?)"
+                // Descongelar devolve o app como estava (Congelar.kt: pm enable, dados guardados). Pede o PIN como "mostrar
+                // de novo" no ocultar: sem Device Owner, esconder É congelar (PrivilegioDO.ocultar), e uma sessão do QR
+                // (talvez uma criança) desfazia sem PIN o que o dono escondeu (revisão de segurança 02/12/2026).
+                "descongelar" -> if (req.metodo == "POST") {
+                    if (!sessoes.elevada(token)) return precisaPin()
+                    return acaoApp(ip, "descongelar", pacote) {
+                        if (Congelar.definir(app, pacote, false)) null else "a TV não conseguiu descongelar (o shell próprio está ligado?)"
+                    }
                 }
                 "parar" -> if (req.metodo == "POST") {
                     confirmarNaTv(Confirmacoes.Acao.REMOVER, txt(R.string.cf_parar_app, pacote), ip)?.let { return it }
@@ -1509,7 +1514,7 @@ object PainelWeb {
         val r = PainelApps.instalar(app, req.fluxoCorpo(), req.tamanho)
         val quem = r.pacote?.let { "${r.nome} ($it ${r.versao})" } ?: (req.consulta["nome"]?.take(80) ?: "APK")
         PainelArmazem.registrar(app, ip, "instalar $quem", r.motivo ?: "ok")
-        if (r.motivo != null) return erro(409, r.motivo)
+        r.motivo?.let { return erro(409, it) }
         return json(200, JSONObject().put("ok", true).put("pacote", r.pacote).put("nome", r.nome).put("versao", r.versao))
     }
 

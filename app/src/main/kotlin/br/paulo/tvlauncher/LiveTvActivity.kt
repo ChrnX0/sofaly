@@ -27,6 +27,9 @@ import br.paulo.tvlauncher.web.LiveChannels
  * Roda no processo ":browser" (como o navegador): o WebView não devolve memória, e ao fechar o processo termina.
  */
 class LiveTvActivity : Activity() {
+    // Roda no :browser: as preferências vão pelo dono, o processo principal (CrossProcessPrefs, revisão 02/12/2026).
+    override fun attachBaseContext(base: android.content.Context) = super.attachBaseContext(CrossProcessPrefs.wrap(base))
+
     private var web: WebView? = null
     private var canal: LiveChannels.Channel? = null
 

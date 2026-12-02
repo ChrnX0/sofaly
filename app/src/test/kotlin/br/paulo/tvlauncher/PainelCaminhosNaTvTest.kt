@@ -61,7 +61,7 @@ class PainelCaminhosNaTvTest {
 
     private val fontes = listOf("app/src/main/assets/painel/index.html", "app/src/main/assets/painel/app.js",
         "app/src/main/kotlin/br/paulo/tvlauncher/panel/PanelLive.kt", "modules/system/src/main/kotlin/br/paulo/tvlauncher/mcp/PedidoIa.kt",
-        "app/src/main/kotlin/br/paulo/tvlauncher/PainelApps.kt", "modules/system/src/main/kotlin/br/paulo/tvlauncher/mcp/McpTextos.kt")
+        "modules/ui/src/main/kotlin/br/paulo/tvlauncher/PainelApps.kt", "modules/system/src/main/kotlin/br/paulo/tvlauncher/mcp/McpTextos.kt")
 
     @Test fun asFrasesEstaoNoPainelComOCaminhoDaTv() {
         val tudo = fontes.joinToString("\n") { File(raiz, it).readText() }.replace(Regex("""\s+"""), " ")
@@ -106,7 +106,10 @@ class PainelCaminhosNaTvTest {
     /** Caminhos que mudaram com as portas e não podem voltar em nenhum texto (painel, servidor, ferramentas da IA). */
     @Test fun nenhumCaminhoVelhoNasFontes() {
         val velhos = listOf("Configurações › Sistema › Confirmações", "Configurações › Sistema › Shell)", "Configurações do launcher >")
-        val achados = listOf(File(raiz, "app/src/main/kotlin"), File(raiz, "modules/system/src/main/kotlin"), painel).flatMap { d -> d.walkTopDown().filter { it.isFile && it.extension in setOf("kt", "js", "html") && !it.name.startsWith("i18n-") }.toList() }
+        // O código de todos os módulos (a Refatoração G move telas e servidores para :core e modules/*), não só :app e :system.
+        val codigo = listOf(File(raiz, "app/src/main/kotlin"), File(raiz, "core/src/main/kotlin")) +
+            File(raiz, "modules").listFiles().orEmpty().map { File(it, "src/main/kotlin") }.filter { it.isDirectory }
+        val achados = (codigo + painel).flatMap { d -> d.walkTopDown().filter { it.isFile && it.extension in setOf("kt", "js", "html") && !it.name.startsWith("i18n-") }.toList() }
             .flatMap { f -> f.readLines().withIndex().filter { (_, l) -> velhos.any { it in l } && !l.trimStart().startsWith("//") && !l.trimStart().startsWith("*") }.map { "${f.name}:${it.index + 1}" } }
         assertEquals("caminho velho na TV", emptyList<String>(), achados)
     }

@@ -12,4 +12,10 @@ object ShellHealth {
     const val KEY_WORKED = "shell_ja_funcionou"
 
     fun expected(ctx: Context): Boolean = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_WORKED, false)
+
+    /**
+     * Minutos desde que o shell caiu (mínimo 1), para o aviso aberto por quem dependia dele agora (o tile Protetor do
+     * painel rápido). Quem sabe é o vigia (SaudeAcesso.minutosForaShell, no :app), ligado aqui pelo CoreHooks; sem ele, 1.
+     */
+    @Volatile var minutesDown: (Context) -> Int = { 1 }
 }

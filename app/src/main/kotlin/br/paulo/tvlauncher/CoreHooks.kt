@@ -33,6 +33,19 @@ object CoreHooks {
         // A batida do Observador é cada amostra do histórico da rede (HistoricoRede, no :system).
         br.paulo.tvlauncher.observer.ObserverStore.onNetworkSample =
             { c, internet, latMs, dbm -> br.paulo.tvlauncher.observer.ObserverTv.fromNetworkSample(c, internet, latMs, dbm) }
+        // Catálogo de falhas (FalhasTv, no :ui): shell, túnel e backup noturno moram no app. Um runCatching por campo,
+        // como antes: um sinal que falha não apaga os outros.
+        br.paulo.tvlauncher.observer.FalhasTv.appSignals = { c ->
+            val saude = br.paulo.tvlauncher.privilege.SaudeAcesso
+            br.paulo.tvlauncher.observer.FalhasTv.AppSignals(
+                shellOk = runCatching { if (saude.shellEsperado(c)) saude.shellOk() else null }.getOrNull(),
+                tunnelNeedsLogin = runCatching { saude.tunelFaltaLogin(c) }.getOrDefault(false),
+                backupOn = runCatching { BackupNoturno.ligado(c) }.getOrDefault(false),
+                lastBackupOk = runCatching { BackupNoturno.ultimoOkEm(c) }.getOrDefault(0L),
+                backupSince = runCatching { BackupNoturno.ligadoDesde(c) }.getOrDefault(0L))
+        }
+        // Minutos com o shell fora (ShellHealth, no :system) para o aviso que o painel rápido (no :ui) abre.
+        br.paulo.tvlauncher.privilege.ShellHealth.minutesDown = { br.paulo.tvlauncher.privilege.SaudeAcesso.minutosForaShell(it) }
         // Anúncio UPnP e unidade de rede (no :system): o painel no ar e o túnel que confere o IP de casa.
         br.paulo.tvlauncher.panel.AnuncioUpnp.panelOn = { br.paulo.tvlauncher.panel.PainelWeb.ligado() }
         br.paulo.tvlauncher.panel.AnuncioUpnp.onHomeIpChanged = { br.paulo.tvlauncher.mcp.TunelTailscale.conferirIp(it) }

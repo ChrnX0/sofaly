@@ -143,7 +143,8 @@ object PainelControle {
      * até o papel convidado apertava ▶ OK e aprovava o próprio PC no MTP. Liga, desliga e volume não respondem nada.
      */
     private val TECLAS_SEM_PERGUNTA = setOf("ligar", "apagar", "volume+", "volume-", "mudo")
-    internal fun perguntaNaTela(): String? =
+    // Público (não internal): o teste PerguntaTravaTesteTest, no :app, chama.
+    fun perguntaNaTela(): String? =
         if (br.paulo.tvlauncher.ConfirmacoesTv.atual() != null) "há uma pergunta na TV esperando a resposta de quem está na frente dela" else null
 
     fun digitar(ctx: Context, texto: String): String? {

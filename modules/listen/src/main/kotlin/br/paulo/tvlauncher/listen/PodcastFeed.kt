@@ -198,6 +198,12 @@ object PodcastFeed {
         private var casou = 0
         var estourou = false; private set
         var recusou = false; private set
+        /**
+         * A conexão caiu no meio (tempo de leitura estourado, conexão desfeita): o parser engole o erro e acha que o
+         * feed acabou ali. Quem chama trata como erro, senão o feed cortado era gravado como completo e, com o ETag
+         * dele, ficava cortado até o podcast publicar outro episódio (caça de defeitos 02/12/2026).
+         */
+        var falhou = false; private set
 
         private fun conferir() {
             val agora = relogio()
@@ -229,13 +235,14 @@ object PodcastFeed {
         override fun read(): Int {
             conferir()
             if (resta <= 0) return -1
-            return super.read().also { if (it >= 0) { resta--; olhar(it) } }
+            val c = try { super.read() } catch (e: java.io.IOException) { falhou = true; throw e }
+            return c.also { if (it >= 0) { resta--; olhar(it) } }
         }
 
         override fun read(b: ByteArray, off: Int, len: Int): Int {
             conferir()
             if (resta <= 0) return -1
-            val n = super.read(b, off, minOf(len.toLong(), resta).toInt())
+            val n = try { super.read(b, off, minOf(len.toLong(), resta).toInt()) } catch (e: java.io.IOException) { falhou = true; throw e }
             if (n > 0) { resta -= n; for (i in off until off + n) olhar(b[i].toInt() and 0xFF) }
             if (recusou) throw java.io.IOException("feed com entidades no DTD")
             return n

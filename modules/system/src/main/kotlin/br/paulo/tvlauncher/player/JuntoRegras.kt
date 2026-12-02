@@ -27,6 +27,17 @@ object JuntoRegras {
 
     enum class Tipo { FILME, SERIE, CANAL, ARQUIVO }
 
+    // ---------------------------------------------------------------- ponte entre os processos
+
+    /** Player -> principal (JuntoReceiver): convidar, evento local, reação, sair, consultar. Nunca exportado. */
+    const val ACAO_LOCAL = "br.paulo.tvlauncher.JUNTO_LOCAL"
+    /** Principal -> player (JuntoNoPlayer): o estado da sessão e o evento que chegou da outra TV. */
+    const val ACAO_REMOTO = "br.paulo.tvlauncher.JUNTO_REMOTO"
+    /** Player -> principal (JuntoReceiver): "Enviar para outra TV" (ContinuarOutraTv). */
+    const val ACAO_ENVIAR = "br.paulo.tvlauncher.CONTINUAR_ENVIAR"
+    /** O receptor do processo principal (mora no :app): o player o chama pelo nome da classe (AppIdentity.className). */
+    const val RECEPTOR = "JuntoReceiver"
+
     // ---------------------------------------------------------------- endereços
 
     private val HOST = Regex("^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$")

@@ -88,11 +88,8 @@ class DocumentPickerActivity : Activity() {
         val lugares = TvDocumentsProvider.lugares(this)
         montar(null) { c ->
             for (l in lugares) {
-                val expl = when {
-                    l.resumo != null -> l.resumo
-                    l.livre != null -> getString(R.string.dp_livre, Formatter.formatShortFileSize(this, l.livre))
-                    else -> null
-                }
+                // Smart cast não cruza módulo (Lugar mora no :system): ?.let em vez de "!= null".
+                val expl = l.resumo ?: l.livre?.let { getString(R.string.dp_livre, Formatter.formatShortFileSize(this, it)) }
                 linha(c, l.titulo, expl, true) { abrir(l.raiz) }
             }
             if (lugares.isEmpty()) legenda(c, getString(R.string.dp_erro))
