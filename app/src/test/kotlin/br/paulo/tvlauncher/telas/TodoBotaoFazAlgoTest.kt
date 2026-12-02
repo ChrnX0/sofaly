@@ -184,6 +184,9 @@ class TodoBotaoFazAlgoTest {
                     v.requestFocus(); esperar(100)
                 }
                 if (!v.isFocused && !v.isAttachedToWindow) { runCatching { ctl.pause().stop().destroy() }; continue }   // sumiu de vez
+                // A pílula da Ilha só é focável com algum item vivo e a gaveta fechada ([atualizarFocoDaIlha], a cada tique): sem
+                // item (ou no meio de abrir/fechar) ela deixa de ser focável de propósito. Não é botão mudo: some da lista como um item que sumiu.
+                if (!v.isFocused && v === (a as? br.paulo.tvlauncher.MainActivity)?.ilhaPilula && !v.isFocusable) { runCatching { ctl.pause().stop().destroy() }; continue }
                 if (!v.isFocused) { mudos += "$tela › $alvo (não pega o foco)"; runCatching { ctl.pause().stop().destroy() }; continue }
                 val antes = retrato(a.window.decorView)
                 val dialogoAntes = ShadowDialog.getLatestDialog()
