@@ -52,4 +52,9 @@
     <string name="pod_busca_fora">การค้นหาพอดแคสต์ไม่ตอบสนอง ลองใหม่ภายหลัง</string>
     <string name="pod_busca_rede">ไม่มีอินเทอร์เน็ต ตรวจสอบการเชื่อมต่อของทีวี</string>
     <string name="tx_falhou_det">สร้างข้อความของตอนนี้ไม่ได้ ลองใหม่ภายหลัง</string>
+    <string name="pod_e_endereco">ที่อยู่ไม่ถูกต้อง</string>
+    <string name="pod_e_servidor">เซิร์ฟเวอร์ตอบกลับ %1$d</string>
+    <string name="pod_e_nao_feed">นี่ไม่ใช่ฟีดพอดแคสต์</string>
+    <string name="pod_e_rede">การเชื่อมต่อล้มเหลว</string>
+    <string name="pod_e_limite">จำกัด %1$d พอดแคสต์</string>
 </resources>

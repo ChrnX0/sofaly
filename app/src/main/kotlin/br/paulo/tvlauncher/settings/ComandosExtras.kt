@@ -151,6 +151,8 @@ object ComandosExtras {
             "aberto"
         }
         // TV ao vivo oficial (02/12/2026): --es canal <id de LiveChannels.ALL, ex.: record-news>. Sem canal, não abre.
+        // Estado do player da live ("canal tocando|pausado|carregando|erro-N instante"), para provar sem olhar a tela.
+        "live_estado" -> runCatching { java.io.File(ctx.cacheDir, LiveTvActivity.ESTADO_ARQ).readText() }.getOrDefault("sem estado")
         "live" -> {
             val c = br.paulo.tvlauncher.web.LiveChannels.byId(i.getStringExtra("canal"))
             if (c == null) "canal inválido: " + br.paulo.tvlauncher.web.LiveChannels.ALL.joinToString(",") { it.id }
@@ -342,6 +344,8 @@ object ComandosExtras {
         // A Sofy conserta sozinha (25/11/2026): `repair` = os casos e o que ela aprendeu; `repair_signal --es type ERROR
         // --es subject data:teste` injeta um sinal (teste); `repair_tick` roda uma batida agora.
         "repair" -> br.paulo.tvlauncher.observer.SofyRepairTv.reportJson(ctx).toString()
+        // Lições da caça de defeitos (02/12/2026): o que voltou a acontecer nesta TV e o placar das apostas em sombra.
+        "lessons" -> br.paulo.tvlauncher.observer.SofyLessonsTv.report(ctx)
         "repair_tick" -> { br.paulo.tvlauncher.observer.SofyRepairBeat.tick(ctx); "batida pedida" }
         "repair_signal" -> {
             val t = br.paulo.tvlauncher.observer.SofyRepair.Type.entries.firstOrNull { it.name == i.getStringExtra("type") }

@@ -64,7 +64,9 @@ object FotosRede {
             Fundo.rodar { synchronized(this) { listOf(pasta(app), interno(app)).forEach { d -> d.listFiles()?.forEach { it.delete() } } } }
             return
         }
-        arquivoOrigem(app).writeText(paraJson(o))
+        // Troca atômica (caça 02/12/2026): writeText direto deixava o arquivo vazio com o disco cheio ou o processo
+        // morto no meio (a pasta escolhida sumia) e, aqui na thread da tela, a IOException derrubava o :player.
+        br.paulo.tvlauncher.player.PlayerCarga.gravarAtomico(arquivoOrigem(app), paraJson(o))
         Fundo.rodar { sincronizar(app) }
     }
 
@@ -123,15 +125,17 @@ object FotosRede {
                 // Nome único: o player (escolher) e o protetor (talvezSincronizar) podem copiar ao mesmo tempo, em
                 // processos diferentes; com o mesmo .tmp um renomeava a foto pela metade do outro.
                 val tmp = File(dir, ".baixando.${android.os.Process.myPid()}.${Thread.currentThread().id}.tmp")
-                tmp.outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, 85, it) }
+                // compress() devolve false com o disco cheio e deixa o JPEG pela metade; a decodificação aceita o pedaço e
+                // o plano achava que a foto já existia, então ela nunca vinha inteira (caça 02/12/2026, disco cheio).
+                val gravou = runCatching { tmp.outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, 85, it) } }.getOrDefault(false)
                 bmp.recycle()
-                if (!tmp.renameTo(File(dir, nomeLocal(caminho)))) tmp.delete()
+                if (!gravou || tmp.length() == 0L || !tmp.renameTo(File(dir, nomeLocal(caminho)))) { tmp.delete(); continue }
                 ok++
             } catch (e: Throwable) { Log.w(TAG, "foto: $e") }   // OutOfMemoryError incluso: pula essa foto
         }
         // Só grava a data se a pasta escolhida ainda é esta: senão a cópia longa trazia de volta a pasta antiga
         // (ou religava uma que a pessoa mandou parar).
-        if (origem(ctx) == o) arquivoOrigem(ctx).writeText(paraJson(o, System.currentTimeMillis()))
+        if (origem(ctx) == o) br.paulo.tvlauncher.player.PlayerCarga.gravarAtomico(arquivoOrigem(ctx), paraJson(o, System.currentTimeMillis()))
         Log.i(TAG, "pasta sincronizada: ${fotos.size} fotos, $ok novas, ${apagar.size} apagadas")
     }
 

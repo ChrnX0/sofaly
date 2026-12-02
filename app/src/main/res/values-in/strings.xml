@@ -540,8 +540,7 @@
     <string name="rede_smb_titulo">Folder bersama</string>
     <string name="rede_smb_explica">Alamat seperti di Windows: \\\\server\\folder (mis. \\\\192.168.0.10\\Film). Nama pengguna dan kata sandi kosong = tamu.</string>
     <string name="rede_smb_endereco">\\\\server\\folder</string>
-    <string name="rede_smb_endereco_erro">Server atau folder tidak ada (mis. \\\
-AS\\Film).</string>
+    <string name="rede_smb_endereco_erro">Server atau folder tidak ada (mis. \\\\NAS\\Film).</string>
     <string name="rede_smb_usuario">Nama pengguna (opsional)</string>
     <string name="rede_smb_senha">Kata sandi (opsional)</string>
     <string name="rede_jf_explica">Alamat server %1$s (mis. 192.168.0.10 atau nas:8096), nama pengguna, dan kata sandi. Kata sandi tidak disimpan di TV.</string>

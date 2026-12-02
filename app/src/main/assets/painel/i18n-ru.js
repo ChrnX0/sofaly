@@ -1,5 +1,10 @@
 // Painel em ru (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Backup noturno ligado.":"Ночное резервное копирование включено.",
+"Backup noturno desligado.":"Ночное резервное копирование выключено.",
+"Filtro salvo.":"Фильтр сохранён.",
+"Salvo. A TV procura no guia em alguns segundos; abra esta aba de novo para ver os lembretes.":"Сохранено. Телевизор поищет в программе через несколько секунд; откройте эту вкладку снова, чтобы увидеть напоминания.",
+"leitor de QR não carregou":"считыватель QR не загрузился",
 "esse aparelho já não tem acesso":"у этого устройства больше нет доступа",
 "noite da casa":"ночь дома",
 "celular pareado para usar de fora de casa":"телефон подключён для использования вне дома",
@@ -2349,6 +2354,8 @@ traduzirPainelCom({T:{
 "não consegui criar o perfil":"не удалось создать профиль",
 "não consegui apagar o perfil":"не удалось удалить профиль",
 },P:[
+["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","Отправлено файлов: $1."],
+["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 сможет делать на телевизоре то же, что и adb."],
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","Действителен до $1. Отпечаток (сверьте его с отпечатком в панели на другом устройстве):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","До окончания срока осталось дней: $1. Создайте новый в панели (Удалённый доступ, карточка «Установить как приложение (https)») и установите заново."],
 ["^Se\\ o\\ nome\\ (.+?)\\ não\\ abrir,\\ o\\ roteador\\ não\\ conhece\\ esse\\ nome\\.\\ Use\\ este\\ endereço:$","Если имя $1 не открывается, роутер не знает это имя. Используйте этот адрес:"],

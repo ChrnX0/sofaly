@@ -1,5 +1,10 @@
 // Painel em ko (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Backup noturno ligado.":"야간 백업 켜짐.",
+"Backup noturno desligado.":"야간 백업 꺼짐.",
+"Filtro salvo.":"필터를 저장했습니다.",
+"Salvo. A TV procura no guia em alguns segundos; abra esta aba de novo para ver os lembretes.":"저장했습니다. TV가 몇 초 후 편성표를 검색합니다. 알림을 보려면 이 탭을 다시 여세요.",
+"leitor de QR não carregou":"QR 리더를 불러오지 못했습니다",
 "esse aparelho já não tem acesso":"이 기기는 더 이상 접근할 수 없어요",
 "noite da casa":"집의 밤",
 "celular pareado para usar de fora de casa":"외출 중 사용을 위해 페어링한 휴대폰",
@@ -2349,6 +2354,8 @@ traduzirPainelCom({T:{
 "não consegui criar o perfil":"프로필을 만들지 못했습니다",
 "não consegui apagar o perfil":"프로필을 삭제하지 못했습니다",
 },P:[
+["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","파일 $1개를 보냈습니다."],
+["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1이(가) TV에서 adb가 하는 일을 할 수 있게 됩니다."],
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","$1까지 유효. 지문(다른 기기의 패널에 표시된 것과 비교하세요):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","만료까지 $1일 남았습니다. 패널에서 새로 만들고(원격 액세스, \"앱으로 설치(https)\" 카드) 다시 설치하세요."],
 ["^Se\\ o\\ nome\\ (.+?)\\ não\\ abrir,\\ o\\ roteador\\ não\\ conhece\\ esse\\ nome\\.\\ Use\\ este\\ endereço:$","이름 $1(으)로 열리지 않으면 공유기가 그 이름을 모르는 것입니다. 이 주소를 사용하세요:"],

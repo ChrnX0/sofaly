@@ -177,7 +177,9 @@ class AssRenderer(ctx: Context, private val saida: TextOutput, looperSaida: Loop
 
     private fun garantirLib(): Boolean {
         if (lib != 0L) return true
-        val (conf, padrao) = configurarFontes(appCtx)
+        // Disco cheio: gravar o fonts.conf falhava aqui dentro do onStreamChanged e o ExoPlayer parava o VÍDEO inteiro,
+        // não só a legenda (caça 02/12/2026). Sem o arquivo, fica sem libass e o filme segue.
+        val (conf, padrao) = runCatching { configurarFontes(appCtx) }.getOrElse { Log.w(TAG, "fonts.conf: $it"); return false }
         lib = FfNativo.assAbrir(conf, padrao)
         if (lib == 0L) Log.w(TAG, "libass não abriu")
         return lib != 0L

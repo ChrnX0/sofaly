@@ -125,6 +125,8 @@
     <string name="cl_carregando_apps">Memuat aplikasi…</string>
     <string name="cl_vpn_nao_fixa">launcher tidak mengunci VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, selalu aktif</string>
+    <string name="cl_vpn_precisa_dono">memerlukan launcher sebagai pemilik TV (Device Owner)</string>
+    <string name="cl_vpn_recusou">%1$s menolak selalu aktif</string>
     <string name="cl_painel_navegador">Panel browser</string>
     <string name="cl_painel_defina">atur PIN di bawah untuk mengaktifkannya</string>
     <string name="cl_painel_desligou">mati sendiri: terlalu banyak PIN salah</string>

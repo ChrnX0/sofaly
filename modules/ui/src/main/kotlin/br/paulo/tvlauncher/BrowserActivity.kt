@@ -53,6 +53,9 @@ import java.util.concurrent.CopyOnWriteArrayList
  * a entrada na tela inicial vem em outro PR.
  */
 class BrowserActivity : Activity() {
+    // Roda no :browser: as preferências vão pelo dono, o processo principal (CrossProcessPrefs, revisão 02/12/2026).
+    override fun attachBaseContext(base: android.content.Context) = super.attachBaseContext(CrossProcessPrefs.wrap(base))
+
     private lateinit var raiz: FrameLayout
     private lateinit var web: WebView
     private lateinit var barra: LinearLayout
@@ -198,6 +201,15 @@ class BrowserActivity : Activity() {
         }
 
         override fun onPageStarted(v: WebView, url: String, favicon: android.graphics.Bitmap?) {
+            // Modo infantil também aqui (revisão 02/12/2026): o shouldOverrideUrlLoading não é chamado para POST (o
+            // formulário de um site liberado que envia para outro site abria sem pergunta). about:blank e outros
+            // esquemas não passam por aqui como site, senão o próprio about:blank de volta entraria em laço.
+            if (BrowserRules.allowed(url) && bloqueadoParaCrianca(url)) {
+                v.stopLoading()
+                if (v.canGoBack()) v.goBack() else v.loadUrl("about:blank")
+                avisarSiteNaoLiberado(url)
+                return
+            }
             videos.clear(); atualizarBotao()
             mostrarSite(url)
         }
@@ -209,7 +221,10 @@ class BrowserActivity : Activity() {
             titulo.setTextColor(Estilo.ERRO)
         }
 
-        override fun onPageFinished(v: WebView, url: String) { procurarVideoNaPagina(v); guardarNoHistorico(url, v.title.orEmpty()) }
+        override fun onPageFinished(v: WebView, url: String) {
+            if (BrowserRules.allowed(url) && bloqueadoParaCrianca(url)) return   // a página parada acima não entra no histórico
+            procurarVideoNaPagina(v); guardarNoHistorico(url, v.title.orEmpty())
+        }
         
     }
 

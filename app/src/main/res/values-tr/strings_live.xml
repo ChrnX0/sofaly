@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_title">Resmî canlı TV</string>
+    <string name="live_tv_sub">Kanalların kendi yayımladığı yayınlar</string>
+    <string name="live_now">Şimdi canlı</string>
+    <string name="live_off">Şu an yayında değil</string>
+    <string name="live_checking">Kontrol ediliyor…</string>
+    <string name="live_via_youtube">YouTube\'da resmî canlı yayın</string>
+    <string name="live_via_direct">Resmî sinyal</string>
+</resources>

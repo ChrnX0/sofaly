@@ -40,4 +40,11 @@
     <string name="aa_unfreezing">正在解冻 %1$s…</string>
     <string name="aa_unfreeze_failed">无法解冻 %1$s：%2$s</string>
     <string name="aa_move_auto">自动</string>
+    <string name="mo_nao_encontrado">未找到应用</string>
+    <string name="mo_protegido">系统或启动器依赖它</string>
+    <string name="mo_wifi">它创建了家中已保存的 Wi-Fi 网络，隐藏它会删除该网络</string>
+    <string name="mo_sem_dono">启动器不是电视的所有者 (Device Owner)</string>
+    <string name="mo_sem_dono_shell">需要 Device Owner 或启动器自己配对的 shell</string>
+    <string name="mo_sem_resposta">Android 没有响应</string>
+    <string name="mo_recusou">Android 拒绝了</string>
 </resources>

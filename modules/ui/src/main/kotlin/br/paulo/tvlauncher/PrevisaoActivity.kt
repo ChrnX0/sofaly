@@ -211,8 +211,11 @@ class PrevisaoActivity : Activity() {
 
     // ---------------------------------------------------------------- dados
 
-    /** A busca mora em [Forecast] (dividida com a home que adormece). */
-    private fun carregar(): ForecastData? = Forecast.load(this)
+    /**
+     * A busca mora em [Forecast] (dividida com a home que adormece). Sem rede, a previsão guardada há menos de 30 min
+     * (a mesma que a barra de cima ainda mostra) em vez de "sem previsão" (caça de defeitos 02/12/2026), como o descanso.
+     */
+    private fun carregar(): ForecastData? = (try { Forecast.load(this) } catch (e: Exception) { null }) ?: Forecast.recente()
 
     // ---------------------------------------------------------------- tela
 

@@ -125,6 +125,8 @@
     <string name="cl_carregando_apps">Загрузка приложений…</string>
     <string name="cl_vpn_nao_fixa">лаунчер не закрепляет VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, всегда включена</string>
+    <string name="cl_vpn_precisa_dono">нужен лаунчер как владелец телевизора (Device Owner)</string>
+    <string name="cl_vpn_recusou">%1$s отказалась работать постоянно</string>
     <string name="cl_painel_navegador">Панель в браузере</string>
     <string name="cl_painel_defina">задайте PIN ниже, чтобы включить</string>
     <string name="cl_painel_desligou">выключилась сама: слишком много неверных PIN</string>

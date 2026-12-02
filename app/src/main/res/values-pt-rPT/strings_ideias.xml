@@ -38,9 +38,9 @@
     <string name="dono_andando">A tornar o launcher dono… (até 1 minuto)</string>
     <string name="dono_sem_shell">O shell próprio não respondeu. Pareie em Definições › Sistema › Avançado › Shell do launcher.</string>
     <string name="bv_dev">Ativar as opções do desenvolvedor</string>
-    <string name="bv_dev_det">Em Sobre, desça até "Build do Android TV" (ou "Build do SO") e prima OK 7 vezes. Depois volte aqui.</string>
+    <string name="bv_dev_det">Em Sobre, desça até \"Build do Android TV\" (ou \"Build do SO\") e prima OK 7 vezes. Depois volte aqui.</string>
     <string name="bv_parear">Parear o launcher com a TV</string>
-    <string name="bv_parear_det">Abre as Opções do desenvolvedor: ligue "Depuração sem fio" e entre em "Parear dispositivo com código". O launcher lê o código sozinho.</string>
+    <string name="bv_parear_det">Abre as Opções do desenvolvedor: ligue \"Depuração sem fio\" e entre em \"Parear dispositivo com código\". O launcher lê o código sozinho.</string>
     <string name="bv_dono">Tornar o launcher dono do aparelho</string>
     <string name="bv_dono_det">Esconde apps, fixa a HOME e trava parar ou limpar. O Google desliga por uns segundos; a conta fica.</string>
     <string name="extras_DIARIO_DNS">Diário de DNS por app (fica só na TV, 7 dias)</string>

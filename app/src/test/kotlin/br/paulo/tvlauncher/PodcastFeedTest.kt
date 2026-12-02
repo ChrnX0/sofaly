@@ -136,6 +136,22 @@ class PodcastFeedTest {
         ok.readBytes(); assertFalse(ok.recusou)
     }
 
+    /** Caça de defeitos 02/12/2026: a conexão que cai no meio fica marcada, para o feed cortado não ser gravado como completo. */
+    @Test
+    fun entradaMarcaConexaoQueCaiuNoMeio() {
+        val bytes = feed.toByteArray()
+        val cai = object : java.io.InputStream() {
+            var i = 0
+            override fun read(): Int { if (i >= bytes.size / 2) throw java.net.SocketTimeoutException("lento"); return bytes[i++].toInt() and 0xFF }
+        }
+        val en = PodcastFeed.Entrada(cai, PodcastFeed.MAX_BYTES)
+        PodcastFeed.ler(KXmlParser().apply { setInput(en, "UTF-8") })   // o parser engole o erro e devolve o que leu
+        assertTrue(en.falhou)
+        val ok = PodcastFeed.Entrada(feed.byteInputStream(), PodcastFeed.MAX_BYTES)
+        PodcastFeed.ler(KXmlParser().apply { setInput(ok, "UTF-8") })
+        assertFalse(ok.falhou)
+    }
+
     @Test
     fun datasComFormatosGuardados() {
         val a = PodcastFeed.data("Wed, 18 Nov 2026 06:00:00 +0000")
@@ -210,6 +226,9 @@ class PodcastFeedTest {
         assertEquals(0, PodcastFeed.duracao(""))
         assertEquals(0, PodcastFeed.duracao("1:2:3:4"))
         assertEquals(48 * 3600, PodcastFeed.duracao("999999"))
+        // caça 02/12/2026: passava do Int e virava negativa
+        assertEquals(48 * 3600, PodcastFeed.duracao("999999:00:00"))
+        assertEquals(48 * 3600, PodcastFeed.duracao("600000:00:00"))
     }
 
     @Test

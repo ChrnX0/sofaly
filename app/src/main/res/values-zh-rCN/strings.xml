@@ -540,8 +540,7 @@
     <string name="rede_smb_titulo">共享文件夹</string>
     <string name="rede_smb_explica">地址格式同 Windows：\\\\server\\folder（例如 \\\\192.168.0.10\\Movies）。用户名和密码留空 = 访客。</string>
     <string name="rede_smb_endereco">\\\\server\\folder</string>
-    <string name="rede_smb_endereco_erro">缺少服务器或文件夹（例如 \\\
-AS\\Movies）。</string>
+    <string name="rede_smb_endereco_erro">缺少服务器或文件夹（例如 \\\\NAS\\Movies）。</string>
     <string name="rede_smb_usuario">用户名（可选）</string>
     <string name="rede_smb_senha">密码（可选）</string>
     <string name="rede_jf_explica">%1$s 服务器地址（例如 192.168.0.10 或 nas:8096）、用户名和密码。密码不会保存在电视上。</string>

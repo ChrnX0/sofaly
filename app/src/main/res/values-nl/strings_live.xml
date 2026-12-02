@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_title">Officiële live-tv</string>
+    <string name="live_tv_sub">Uitzendingen die de zenders zelf publiceren</string>
+    <string name="live_now">Nu live</string>
+    <string name="live_off">Nu niet in de lucht</string>
+    <string name="live_checking">Controleren…</string>
+    <string name="live_via_youtube">Officiële livestream op YouTube</string>
+    <string name="live_via_direct">Officieel signaal</string>
+</resources>

@@ -52,4 +52,9 @@
     <string name="pod_busca_fora">A podcastkeresés nem válaszol. Próbálja később.</string>
     <string name="pod_busca_rede">Nincs internet. Ellenőrizze a TV kapcsolatát.</string>
     <string name="tx_falhou_det">Nem sikerült elkészíteni az epizód szövegét. Próbálja később.</string>
+    <string name="pod_e_endereco">érvénytelen cím</string>
+    <string name="pod_e_servidor">a szerver válasza: %1$d</string>
+    <string name="pod_e_nao_feed">ez nem podcastcsatorna</string>
+    <string name="pod_e_rede">a kapcsolat megszakadt</string>
+    <string name="pod_e_limite">legfeljebb %1$d podcast</string>
 </resources>
