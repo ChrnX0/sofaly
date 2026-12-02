@@ -105,7 +105,7 @@ object HistoricoRede {
         val vpn = caps?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true
         val validado = caps?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true
         @Suppress("DEPRECATION")
-        val dbm = (app.getSystemService(Context.WIFI_SERVICE) as WifiManager).connectionInfo?.rssi ?: -127
+        val dbm = (app.getSystemService(Context.WIFI_SERVICE) as? WifiManager)?.connectionInfo?.rssi ?: -127   // null: sem Wi-Fi no hardware
         val wifi = dbm in -126..-1
 
         // Internet sem DNS: conexão TCP até a Cloudflare. O tempo dela é a latência (ida e volta + aperto de mão).
@@ -198,7 +198,7 @@ object HistoricoRede {
      */
     @Suppress("DEPRECATION")
     private fun cuidarDoWifi(app: Context, a: ResumoRede.Amostra) {
-        val wm = app.getSystemService(Context.WIFI_SERVICE) as WifiManager
+        val wm = app.getSystemService(Context.WIFI_SERVICE) as? WifiManager ?: return   // aparelho só com cabo: nada a religar
         if (religando && !wm.isWifiEnabled) { wm.setWifiEnabled(true); return }
         religando = false
         val cm = app.getSystemService(ConnectivityManager::class.java)

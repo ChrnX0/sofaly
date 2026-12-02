@@ -137,7 +137,10 @@ class MidiaRedeActivity : Activity() {
     private val fichaTitulo get() = quadro.fichaTitulo
     private val fichaTexto get() = quadro.fichaTexto
     private val capas = Executors.newSingleThreadExecutor()
-    private val cacheCapas = android.util.LruCache<String, Bitmap>(12)
+    // Medido em KB, não em itens (caça 02/12): 12 pôsteres de até ~800x1200 ARGB passavam de 40 MB numa TV de 32 bits.
+    private val cacheCapas = object : android.util.LruCache<String, Bitmap>(CAPAS_KB) {
+        override fun sizeOf(key: String, value: Bitmap) = (value.allocationByteCount / 1024).coerceAtLeast(1)
+    }
     private var capaPedida: String? = null
     private val fichasPasta = HashMap<String, FichaPasta?>()
     /** O que está tocando a partir desta tela: posição na lista do nível e o tipo (vídeo ou música). */
@@ -259,9 +262,10 @@ class MidiaRedeActivity : Activity() {
         if (pilha.size == 1) desenharRaiz()
         Fundo.rodar("midia-procurar") {
             // O Android descarta pacotes de grupo (multicast) no Wi-Fi para poupar bateria: o "lock" libera enquanto procura.
-            val wifi = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
-            val trava = wifi.createMulticastLock("tvlauncher-midia").apply { setReferenceCounted(false) }
-            runCatching { trava.acquire() }
+            // as?: aparelho só com cabo não tem WifiManager (caça 02/12); aí a busca segue sem a trava.
+            val wifi = applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager
+            val trava = wifi?.createMulticastLock("tvlauncher-midia")?.apply { setReferenceCounted(false) }
+            runCatching { trava?.acquire() }
             var d: List<Upnp.Servidor> = emptyList(); var j: List<Jellyfin.Achado> = emptyList()
             var p: List<Plex.Achado> = emptyList(); var m: List<Descoberta.Maquina> = emptyList()
             // Os quatro jeitos de achar ao mesmo tempo: a busca inteira leva o tempo do mais lento (~3 s), não a soma.
@@ -271,7 +275,7 @@ class MidiaRedeActivity : Activity() {
                 { p = Plex.procurar() },
                 { m = Descoberta.pastas(applicationContext) },
             )
-            runCatching { trava.release() }
+            runCatching { trava?.release() }
             tela.post {
                 procurando = false
                 if (isDestroyed) return@post
@@ -1473,6 +1477,8 @@ class MidiaRedeActivity : Activity() {
         /** Elevação 3.11: aberta pela busca da HOME; procura este termo no primeiro Jellyfin/Emby/Plex guardado. */
         const val EXTRA_BUSCA = TvScreens.SEARCH_EXTRA
         private const val CODIGO_TOCAR = 29
+        /** Teto do cache de capas em KB (~8 pôsteres de 500x750 ARGB). */
+        private const val CAPAS_KB = 12 * 1024
         /** ContaMidia.pasta de um LINK que é lista M3U (OK abre a lista em vez de tocar). */
         private const val LISTA = "lista"
     }
