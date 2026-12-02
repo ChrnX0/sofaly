@@ -76,6 +76,10 @@ class LiveTvActivity : Activity() {
         return super.dispatchKeyEvent(event)
     }
 
+    /** Foi para a HOME ou outra tela: o WebView para (senão o som da live continua com a tela fora). */
+    override fun onPause() { web?.onPause(); super.onPause() }
+    override fun onResume() { super.onResume(); web?.onResume() }
+
     /** A página avisa o código de erro do player; só os de "não pode embutir" levam ao app do YouTube. */
     private inner class Ponte {
         @JavascriptInterface fun estado(codigo: Int) = anotarEstado(LiveChannels.stateName(codigo))
