@@ -178,14 +178,21 @@ object Pareamento {
 
     /**
      * Com várias casas o QR lido não acha a entrada antiga pelo IP, e a tela pergunta a casa. Escolhida a [casa], a mesma
-     * TV é a ÚNICA salva nela naquele [ip] sem id e sem nome no Tailscale (pareada antes de a TV mandar o id), com o mesmo
-     * certificado [fp] ou nenhum salvo: ela vai como antiga para [guardar] e não fica duplicada (revisor 02/12/2026). Com
-     * id/ts, ou outro certificado, é outra TV (ou outro pareamento) e nada se junta; duas TVs no mesmo IP em casas
-     * diferentes continuam duas. Pura.
+     * TV é a ÚNICA salva nela naquele [ip] sem id e sem nome no Tailscale (pareada antes de a TV mandar o id), qualquer
+     * que seja o certificado: quem decide se ela é herdada ou esquecida é [certificadoMudou] (revisor 02/12/2026). Senão
+     * o QR lido de novo, agora com id, duplicava a TV, e com certificado novo a velha ficava presa ao certificado morto.
+     * Com id/ts é outra TV (ou outro pareamento); duas sem id no mesmo IP da casa nunca são adivinhadas; duas TVs no
+     * mesmo IP em casas diferentes continuam duas. Pura.
      */
-    fun antigaNaCasa(salvas: List<Tv>, ip: String, fp: String, casa: String): Tv? =
-        salvas.filter { it.casa == casa && it.ip == ip && it.id.isEmpty() && it.ts.isEmpty() }
-            .singleOrNull()?.takeIf { it.fp.isEmpty() || it.fp == fp }
+    fun semIdNaCasa(salvas: List<Tv>, ip: String, casa: String): Tv? =
+        salvas.filter { it.casa == casa && it.ip == ip && it.id.isEmpty() && it.ts.isEmpty() }.singleOrNull()
+
+    /**
+     * O QR lido traz outro certificado que o fixado na [salva] (TV renovou, ou um QR que não veio da TV)? Então nada
+     * dela passa para a nova: a entrada é esquecida (chave de aparelho e relay vão embora, nada se move) e a nova entra
+     * sem herdar id, nome no Tailscale nem chaves. Sem certificado de um dos lados não há o que comparar. Pura.
+     */
+    fun certificadoMudou(salva: Tv, fp: String): Boolean = salva.fp.isNotEmpty() && fp.isNotEmpty() && fp != salva.fp
 
     /**
      * As chaves antigas (de [chave]) cujas prefs da TV (chave de aparelho, relay, última TV) passam para a chave de

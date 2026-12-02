@@ -242,14 +242,19 @@ class TvsActivity : Activity() {
         // Certificado diferente do que o app conhecia (TV renovou, ou um QR que não veio da TV): nada da TV antiga passa
         // para a nova. Esquece a entrada com a chave de aparelho e as do relay (senão a chave ia, sem PIN, para quem tem o
         // certificado novo) e não herda o nome no Tailscale (revisão de segurança 02/12/2026). O PIN é pedido de novo.
-        val certificadoNovo = antiga != null && antiga.fp.isNotEmpty() && lido.fp.isNotEmpty() && lido.fp != antiga.fp
+        val certificadoNovo = antiga != null && Pareamento.certificadoMudou(antiga, lido.fp)
         if (certificadoNovo) Tvs.esquecer(this, antiga!!)
         val herda = if (certificadoNovo) null else antiga
         fun salvar(casa: String) {
             // Várias casas e a TV não achada antes: na casa escolhida, a salva sem id naquele IP é ela (senão o QR lido
-            // de novo, agora com id, duplicava a TV; revisor 02/12/2026).
-            val h = herda ?: if (antiga == null) Pareamento.antigaNaCasa(salvas, lido.ip, lido.fp, casa) else null
-            val nome = achadas[lido.ip]?.first ?: h?.nome ?: "TV"
+            // de novo, agora com id, duplicava a TV; revisor 02/12/2026). Com outro certificado vale o mesmo que acima:
+            // ela é esquecida (chaves vão embora, nada se move) e a nova entra sem herdar nada.
+            val achada = if (antiga == null) Pareamento.semIdNaCasa(salvas, lido.ip, casa) else null
+            val trocou = achada != null && Pareamento.certificadoMudou(achada, lido.fp)
+            if (trocou) Tvs.esquecer(this, achada!!)
+            val h = herda ?: achada?.takeIf { !trocou }
+            // O nome mostrado é inofensivo e fica; só id, nome no Tailscale e chaves não passam num certificado novo.
+            val nome = achadas[lido.ip]?.first ?: h?.nome ?: antiga?.nome ?: achada?.nome ?: "TV"
             // Lido na tela da TV: este é o certificado em que o app passa a confiar (e só nele).
             val tv = Pareamento.Tv(nome, lido.ip, lido.fp.ifEmpty { h?.fp.orEmpty() }, lido.ts.ifEmpty { h?.ts.orEmpty() },
                 lido.id.ifEmpty { h?.id.orEmpty() }, casa)

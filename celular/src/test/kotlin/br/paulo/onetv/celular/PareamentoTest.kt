@@ -124,25 +124,51 @@ class PareamentoTest {
         val sala = Pareamento.Tv("Sala", "192.168.1.50", fp = f)
         val praia = Pareamento.Tv("Praia", "192.168.1.50", fp = "e".repeat(64), casa = "Praia")
         val salvas = listOf(sala, praia)
-        val antiga = Pareamento.antigaNaCasa(salvas, "192.168.1.50", f, "")
+        val antiga = Pareamento.semIdNaCasa(salvas, "192.168.1.50", "")
         assertEquals(sala, antiga)
+        assertFalse(Pareamento.certificadoMudou(antiga!!, f))
         val nova = sala.copy(id = "1a2b3c4d", ts = "onetv-sala.tail1.ts.net")
         val l = Pareamento.guardar(salvas, nova, antiga)
         assertEquals("sem duplicar, e a TV da outra casa fica", listOf(nova, praia), l)
         assertEquals(listOf("ip:|192.168.1.50"), Pareamento.chavesParaMover(salvas, nova, antiga))
-        // Sem certificado salvo: é ela, mas nenhuma chave passa.
+        // Sem certificado salvo: é ela (nada a comparar), mas nenhuma chave passa.
         val semFp = sala.copy(fp = "")
-        assertEquals(semFp, Pareamento.antigaNaCasa(listOf(semFp, praia), "192.168.1.50", f, ""))
+        assertEquals(semFp, Pareamento.semIdNaCasa(listOf(semFp, praia), "192.168.1.50", ""))
+        assertFalse(Pareamento.certificadoMudou(semFp, f))
         assertEquals(emptyList<String>(), Pareamento.chavesParaMover(listOf(semFp, praia), nova, semFp))
-        // A outra casa, no mesmo IP, não é a mesma TV (o certificado também não bate).
-        assertNull(Pareamento.antigaNaCasa(salvas, "192.168.1.50", f, "Praia"))
-        assertNull(Pareamento.antigaNaCasa(salvas, "192.168.1.50", f, "Casa da mãe"))
-        // Outro certificado, já com id, ou duas sem id no mesmo IP: nada se junta.
-        assertNull(Pareamento.antigaNaCasa(salvas, "192.168.1.50", "d".repeat(64), ""))
-        assertNull(Pareamento.antigaNaCasa(listOf(sala.copy(id = "99999999"), praia), "192.168.1.50", f, ""))
-        assertNull(Pareamento.antigaNaCasa(listOf(sala, sala.copy(nome = "Quarto", fp = ""), praia), "192.168.1.50", f, ""))
+        // Cada casa tem a sua: a escolhida decide, e uma casa sem TV naquele IP não acha nada.
+        assertEquals(praia, Pareamento.semIdNaCasa(salvas, "192.168.1.50", "Praia"))
+        assertNull(Pareamento.semIdNaCasa(salvas, "192.168.1.50", "Casa da mãe"))
+        // Já com id, ou duas sem id no mesmo IP da casa: nunca adivinha.
+        assertNull(Pareamento.semIdNaCasa(listOf(sala.copy(id = "99999999"), praia), "192.168.1.50", ""))
+        assertNull(Pareamento.semIdNaCasa(listOf(sala.copy(ts = "onetv-sala.tail1.ts.net"), praia), "192.168.1.50", ""))
+        assertNull(Pareamento.semIdNaCasa(listOf(sala, sala.copy(nome = "Quarto", fp = ""), praia), "192.168.1.50", ""))
         // Sem a antiga (o defeito): a mesma TV ficava duas vezes.
         assertEquals(3, Pareamento.guardar(salvas, nova).size)
+    }
+
+    // Revisor 02/12/2026: mesma casa e IP, mas a TV renovou o certificado. A velha (presa ao certificado morto) é
+    // esquecida, não herdada, e a lista fica só com a nova; antes ficavam duas entradas da mesma TV.
+    @Test fun `QR de novo com certificado novo esquece a TV sem id e nao duplica`() {
+        val a = "a".repeat(64); val b = "b".repeat(64)
+        val sala = Pareamento.Tv("Sala", "192.168.1.50", fp = a)
+        val praia = Pareamento.Tv("Praia", "192.168.1.50", fp = "e".repeat(64), casa = "Praia")
+        val salvas = listOf(sala, praia)
+        val achada = Pareamento.semIdNaCasa(salvas, "192.168.1.50", "")
+        assertEquals("achada mesmo com outro certificado", sala, achada)
+        assertTrue(Pareamento.certificadoMudou(achada!!, b))
+        // O que Tvs.esquecer faz com a lista, e depois Tvs.guardar sem antiga (nada herdado: nem id, nem ts, nem chaves).
+        val semElas = salvas.filter { !Pareamento.mesma(it, achada) }
+        assertEquals(listOf(praia), semElas)
+        val nova = Pareamento.Tv(achada.nome, "192.168.1.50", fp = b, id = "1a2b3c4d")
+        assertEquals("só a nova, e a TV da outra casa fica", listOf(nova, praia), Pareamento.guardar(semElas, nova, null))
+        assertEquals(emptyList<String>(), Pareamento.chavesParaMover(semElas, nova, null))
+        // Sem esquecer (o defeito): a mesma TV ficava duas vezes, a velha com o certificado morto.
+        assertEquals(3, Pareamento.guardar(salvas, nova, null).size)
+        // Mesmo certificado, ou um dos lados sem certificado: não é troca.
+        assertFalse(Pareamento.certificadoMudou(achada, a))
+        assertFalse(Pareamento.certificadoMudou(achada, ""))
+        assertFalse(Pareamento.certificadoMudou(achada.copy(fp = ""), b))
     }
 
     // Caça 02/12/2026: a TV nova da rede sumia da lista quando outra casa tinha uma TV naquele IP.
