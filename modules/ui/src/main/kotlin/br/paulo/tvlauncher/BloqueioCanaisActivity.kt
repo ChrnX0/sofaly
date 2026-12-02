@@ -53,7 +53,6 @@ class BloqueioCanaisActivity : Activity() {
     private val apagado = Estilo.TEXTO_3
     private val coral = Estilo.ERRO
     private val verde = Estilo.ACENTO
-    private val fonteLeve = Fontes.nunito(200)
     private val fonteMedia = Fontes.nunito(500)
 
     private var regras = ControleParental.Regras()
@@ -72,9 +71,11 @@ class BloqueioCanaisActivity : Activity() {
         val raiz = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = Estilo.fundoTela(context)   // o grafite da HOME (sistema de design)
-            setPaddingRelative(dp(72), dp(40), dp(72), dp(24))
+            // A margem e o título de todas as telas (varredura de design 02/12/2026: esta tinha 72/40 dp e título próprio,
+            // então começava mais para dentro que as outras e ficava sem a linha do foco ao lado da hora).
+            setPaddingRelative(dp(Estilo.MARGEM_LATERAL), dp(Estilo.MARGEM_VERTICAL), dp(Estilo.MARGEM_LATERAL), dp(24))
         }
-        raiz.addView(TextView(this).apply { text = if (modoInfantis) getString(R.string.infantil_titulo) else getString(R.string.lbl_canais_bloqueados); textSize = 32f; typeface = fonteLeve; setTextColor(papel) })
+        raiz.addView(Estilo.tituloTela(this, if (modoInfantis) getString(R.string.infantil_titulo) else getString(R.string.lbl_canais_bloqueados)))
         subtitulo = TextView(this).apply { textSize = 18f; setTextColor(suave); text = if (modoInfantis) getString(R.string.infantil_carregando) else getString(R.string.bc_carregando) }
         raiz.addView(subtitulo)
         val colunas = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }

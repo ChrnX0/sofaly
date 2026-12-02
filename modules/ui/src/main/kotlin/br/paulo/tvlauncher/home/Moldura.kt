@@ -37,6 +37,7 @@ object Moldura {
         "AddonsActivity", "AgendaFamiliaActivity", "BluetoothAudioActivity", "BloqueioCanaisActivity", "ConferirTvActivity",
         "VindoDoProjectivyActivity", "PainelBlocosActivity", "RecadoVideoActivity",
         "RadioActivity", "PodcastsActivity", "JogosActivity",
+        "LiveTvListActivity", "AppsEscolhaActivity",   // varredura das telas internas (02/12): títulos curtos, sem a hora
     )
     private const val MARCA = "moldura-relogio"
 
@@ -162,7 +163,9 @@ object Moldura {
             // Parágrafo (Ajuda, textos longos) não é nome de item: repetir no alto só daria um texto cortado.
             // Nome que a tela já mostra fora do item (a fileira da Barra nas Configurações tem o próprio rótulo, "TV e
             // filmes" acima dos cards; Sala, 25/11/2026): repetir no alto seria eco.
-            if (n.isNullOrBlank() || n == titulo.text.toString() || n.length > NOME_MAX || jaVisivel(conteudo, n, novo, linha)) {
+            // Botão de ação (Estilo.botao: texto centrado, sem explicação) não é lugar: "Foto da conta | Fechar" só ecoava o
+            // botão em foco (varredura de design 02/12/2026, foto auditoria/en-FotoPerfilActivity).
+            if (n.isNullOrBlank() || n == titulo.text.toString() || n.length > NOME_MAX || ehBotao(novo) || jaVisivel(conteudo, n, novo, linha)) {
                 linha.visibility = android.view.View.INVISIBLE; return
             }
             nome.text = n; desc.text = d.orEmpty()
@@ -244,6 +247,10 @@ object Moldura {
     }
 
     /** Os dois primeiros textos visíveis do item focado (nome e explicação), ou a descrição dele. */
+    /** O foco está num botão de ação (o TextView centrado do [Estilo.botao]), não num item de lista? */
+    internal fun ehBotao(v: android.view.View?): Boolean = v is android.widget.TextView &&
+        (v.gravity and Gravity.HORIZONTAL_GRAVITY_MASK) == Gravity.CENTER_HORIZONTAL
+
     internal fun textosDoFoco(v: android.view.View?): Pair<String, String?>? {
         if (v == null) return null
         val achados = ArrayList<String>(2)
