@@ -23,4 +23,6 @@
     <string name="browser_kids_msg">%1$s não está na lista que os pais autorizaram.</string>
     <string name="browser_kids_allow">Autorizar (pais)</string>
     <string name="browser_kids_pin">PIN dos pais para autorizar este site</string>
+    <string name="browser_insecure">Não seguro · %1$s</string>
+    <string name="browser_ssl_error">%1$s: certificado inválido, página bloqueada</string>
 </resources>

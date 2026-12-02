@@ -128,6 +128,16 @@ class BrowserActivity : Activity() {
 
     private var uaPadrao: String = ""
 
+    /** Nome do site na barra; página http (sem cadeado) ganha "Não seguro" em vermelho. */
+    private fun mostrarSite(url: String) {
+        val site = BrowserRules.siteName(url)
+        if (BrowserRules.semCadeado(url)) {
+            titulo.text = getString(R.string.browser_insecure, site); titulo.setTextColor(Estilo.ERRO)
+        } else {
+            titulo.text = site; titulo.setTextColor(Estilo.TEXTO_3)
+        }
+    }
+
     // Modo infantil (BrowserKids): lido uma vez ao abrir; o navegador roda em processo próprio e fecha ao sair, então vale a regra de agora.
     private var infantil = false
     private var sitesLiberados: Set<String> = emptySet()
@@ -187,11 +197,18 @@ class BrowserActivity : Activity() {
 
         override fun onPageStarted(v: WebView, url: String, favicon: android.graphics.Bitmap?) {
             videos.clear(); atualizarBotao()
-            titulo.text = BrowserRules.siteName(url)
+            mostrarSite(url)
+        }
+
+        // Certificado inválido: o padrão do WebView é recusar a página; aqui continua recusando (nunca "continuar assim mesmo") e a barra diz o porquê.
+        override fun onReceivedSslError(v: WebView, handler: android.webkit.SslErrorHandler, error: android.net.http.SslError) {
+            handler.cancel()
+            titulo.text = getString(R.string.browser_ssl_error, BrowserRules.siteName(error.url.orEmpty()))
+            titulo.setTextColor(Estilo.ERRO)
         }
 
         override fun onPageFinished(v: WebView, url: String) { procurarVideoNaPagina(v); guardarNoHistorico(url, v.title.orEmpty()) }
-        // onReceivedSslError não é sobrescrito de propósito: o padrão recusa o certificado inválido.
+        
     }
 
     private fun clienteDeTela() = object : WebChromeClient() {

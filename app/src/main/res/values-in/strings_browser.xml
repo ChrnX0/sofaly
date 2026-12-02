@@ -23,4 +23,6 @@
     <string name="browser_kids_msg">%1$s tidak ada dalam daftar yang diizinkan orang tua.</string>
     <string name="browser_kids_allow">Izinkan (orang tua)</string>
     <string name="browser_kids_pin">PIN orang tua untuk mengizinkan situs ini</string>
+    <string name="browser_insecure">Tidak aman · %1$s</string>
+    <string name="browser_ssl_error">%1$s: sertifikat tidak valid, halaman diblokir</string>
 </resources>

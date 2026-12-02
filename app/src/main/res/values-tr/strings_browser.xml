@@ -23,4 +23,6 @@
     <string name="browser_kids_msg">%1$s, ebeveynlerin izin verdiği listede değil.</string>
     <string name="browser_kids_allow">İzin ver (ebeveyn)</string>
     <string name="browser_kids_pin">Bu siteye izin vermek için ebeveyn PIN\'i</string>
+    <string name="browser_insecure">Güvenli değil · %1$s</string>
+    <string name="browser_ssl_error">%1$s: geçersiz sertifika, sayfa engellendi</string>
 </resources>

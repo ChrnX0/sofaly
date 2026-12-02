@@ -23,4 +23,6 @@
     <string name="browser_kids_msg">%1$s finns inte på listan som föräldrarna tillåtit.</string>
     <string name="browser_kids_allow">Tillåt (föräldrar)</string>
     <string name="browser_kids_pin">Föräldrars PIN för att tillåta webbplatsen</string>
+    <string name="browser_insecure">Inte säker · %1$s</string>
+    <string name="browser_ssl_error">%1$s: ogiltigt certifikat, sidan blockerad</string>
 </resources>

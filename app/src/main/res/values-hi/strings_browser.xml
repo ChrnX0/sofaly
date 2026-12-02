@@ -23,4 +23,6 @@
     <string name="browser_kids_msg">%1$s उस सूची में नहीं है जिसे माता-पिता ने अनुमति दी है।</string>
     <string name="browser_kids_allow">अनुमति दें (माता-पिता)</string>
     <string name="browser_kids_pin">इस साइट की अनुमति के लिए माता-पिता का PIN</string>
+    <string name="browser_insecure">सुरक्षित नहीं · %1$s</string>
+    <string name="browser_ssl_error">%1$s: अमान्य प्रमाणपत्र, पेज ब्लॉक किया गया</string>
 </resources>

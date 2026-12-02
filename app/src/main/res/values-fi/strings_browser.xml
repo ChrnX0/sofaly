@@ -23,4 +23,6 @@
     <string name="browser_kids_msg">%1$s ei ole vanhempien sallimalla listalla.</string>
     <string name="browser_kids_allow">Salli (vanhemmat)</string>
     <string name="browser_kids_pin">Vanhempien PIN sivuston sallimiseen</string>
+    <string name="browser_insecure">Ei suojattu · %1$s</string>
+    <string name="browser_ssl_error">%1$s: virheellinen varmenne, sivu estetty</string>
 </resources>

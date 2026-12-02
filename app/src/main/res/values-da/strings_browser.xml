@@ -23,4 +23,6 @@
     <string name="browser_kids_msg">%1$s står ikke på listen, som forældrene har tilladt.</string>
     <string name="browser_kids_allow">Tillad (forældre)</string>
     <string name="browser_kids_pin">Forældre-pinkode til at tillade webstedet</string>
+    <string name="browser_insecure">Ikke sikker · %1$s</string>
+    <string name="browser_ssl_error">%1$s: ugyldigt certifikat, siden er blokeret</string>
 </resources>

@@ -23,4 +23,6 @@
     <string name="browser_kids_msg">%1$s non è nell\'elenco consentito dai genitori.</string>
     <string name="browser_kids_allow">Consenti (genitori)</string>
     <string name="browser_kids_pin">PIN dei genitori per consentire questo sito</string>
+    <string name="browser_insecure">Non sicuro · %1$s</string>
+    <string name="browser_ssl_error">%1$s: certificato non valido, pagina bloccata</string>
 </resources>

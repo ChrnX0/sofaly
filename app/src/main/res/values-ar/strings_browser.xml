@@ -23,4 +23,6 @@
     <string name="browser_kids_msg">%1$s غير موجود في القائمة التي سمح بها الوالدان.</string>
     <string name="browser_kids_allow">السماح (الوالدان)</string>
     <string name="browser_kids_pin">رمز PIN للوالدين للسماح بهذا الموقع</string>
+    <string name="browser_insecure">غير آمن · %1$s</string>
+    <string name="browser_ssl_error">%1$s: شهادة غير صالحة، تم حظر الصفحة</string>
 </resources>

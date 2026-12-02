@@ -74,4 +74,13 @@ class BrowserRulesTest {
         assertEquals(100, BrowserRules.textZoomFor("https://www.youtube.com/tv"))
         assertEquals(125, BrowserRules.textZoomFor("https://g1.globo.com/"))
     }
+
+    @Test fun avisoDeSemCadeado() {
+        assertTrue(BrowserRules.semCadeado("http://exemplo.com/login"))
+        assertTrue(BrowserRules.semCadeado(" HTTP://exemplo.com"))
+        assertFalse(BrowserRules.semCadeado("https://exemplo.com"))
+        assertFalse(BrowserRules.semCadeado("https://exemplo.com/?next=http://x.com"))
+        assertFalse(BrowserRules.semCadeado(null))
+        assertFalse(BrowserRules.semCadeado("javascript:alert(1)"))
+    }
 }
