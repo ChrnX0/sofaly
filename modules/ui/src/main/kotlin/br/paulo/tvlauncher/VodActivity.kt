@@ -591,8 +591,10 @@ class VodActivity : Activity() {
     internal fun tocar() {
         val u = url ?: return
         if (!visivel) return
-        // Player novo (primeira vez ou de volta depois do onStop): as 3 tentativas valem inteiras de novo.
+        // Player novo (primeira vez ou de volta depois do onStop): as 3 tentativas valem inteiras de novo, e a 1ª carga é
+        // julgada como abertura (um link que venceu enquanto a pessoa estava fora dá 404 na hora, não 30 s de tentativas).
         tentativas = 0
+        jaTocou = false
         // Motor único (PlayerEngine): o mesmo da TV ao vivo. Fontes (FontesPlayer): ASS crua para o libass; PGS/VobSub/DVB
         // com o Media3; AVI/WMV/RMVB/FLV antigo pelo libavformat.
         val dados = PlayerEngine.data(this, headers = cabecalhos)

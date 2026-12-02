@@ -198,5 +198,6 @@ class PlaybackFailureTest {
         // cada player novo (a volta do onStop) começa com as 3 tentativas inteiras
         val tocar = src.substringAfter("internal fun tocar() {").substringBefore("p.prepare()")
         assertTrue(Regex("\\btentativas = 0\\b").containsMatchIn(tocar))
+        assertTrue("player novo julga a 1ª carga como abertura", Regex("\\bjaTocou = false\\b").containsMatchIn(tocar))
     }
 }
