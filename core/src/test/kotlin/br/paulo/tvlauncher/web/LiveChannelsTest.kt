@@ -62,4 +62,9 @@ class LiveChannelsTest {
         assertEquals("tocando", LiveChannels.stateName(1)); assertEquals("pausado", LiveChannels.stateName(2))
         assertEquals("estado-9", LiveChannels.stateName(9))
     }
+
+    @Test fun soCnnESbtNewsAbremDiretoNoAppPorqueBloqueiamOEmbutido() {
+        assertEquals(listOf("cnn-brasil", "sbt-news"), LiveChannels.ALL.filter { !it.embeds }.map { it.id })
+        assertTrue(LiveChannels.ALL.filter { it.hls != null }.all { it.embeds })
+    }
 }

@@ -24,7 +24,7 @@ class LiveTvListActivity : Activity() {
         val (raiz, coluna) = Estilo.telaLista(this, getString(R.string.live_tv_title), getString(R.string.live_tv_sub))
         val estados = ArrayList<Pair<LiveChannels.Channel, TextView>>()
         for (c in LiveChannels.ALL) {
-            val origem = getString(if (c.hls != null) R.string.live_via_direct else R.string.live_via_youtube)
+            val origem = getString(when { c.hls != null -> R.string.live_via_direct; !c.embeds -> R.string.live_via_youtube_app; else -> R.string.live_via_youtube })
             val estado = Estilo.texto(this, Estilo.Papel.CORPO, rotulo(LiveStatus.cached(c)))
             coluna.addView(Estilo.linhaOpcao(this, c.name, origem, estado).apply {
                 setOnClickListener {
