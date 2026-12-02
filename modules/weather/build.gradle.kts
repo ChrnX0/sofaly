@@ -30,6 +30,6 @@ dependencies {
     implementation(project(":core"))
     implementation(project(":resources"))   // R (textos, ícones) e BuildConfig (coordenadas padrão, PLAY)
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
-    implementation("androidx.annotation:annotation:1.9.1")
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")   // JSON tipado (MetModels; refatoração G)
+    implementation("androidx.annotation:annotation:1.11.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")   // JSON tipado (MetModels; refatoração G)
 }

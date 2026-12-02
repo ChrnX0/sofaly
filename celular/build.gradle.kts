@@ -65,7 +65,7 @@ dependencies {
     // da TV" (NoClassDefFoundError; v475825, Paulo 27/11/2026). ZxingDependenciaTest confere que ela continua aqui.
     implementation("androidx.core:core:1.16.0")
     // Relay do api.sofaly.tv (26/11/2026): Ed25519/X25519/HKDF da relay-core (mesma versão do app da TV).
-    implementation("org.bouncycastle:bcprov-jdk15to18:1.81")
+    implementation("org.bouncycastle:bcprov-jdk15to18:1.87")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20260814")
 }

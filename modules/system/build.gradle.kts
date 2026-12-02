@@ -30,11 +30,11 @@ dependencies {
     implementation(project(":listen"))
     // Mesmas versões do :app (nada novo entra no APK).
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
-    implementation("androidx.annotation:annotation:1.9.1")
+    implementation("androidx.annotation:annotation:1.11.0")
     implementation("com.google.zxing:core:3.5.4")
     // GpuTrim (02/12/2026, veio do :app): solta a memória de GPU da HOME por uma API escondida. Mesma versão do :app.
     implementation("org.lsposed.hiddenapibypass:hiddenapibypass:6.2")
-    implementation("org.bouncycastle:bcprov-jdk15to18:1.81")
+    implementation("org.bouncycastle:bcprov-jdk15to18:1.87")
     // Mídias da rede, etapa 2 (07/11/2026): pasta compartilhada SMB 2/3 (Windows, NAS). Apache-2.0. Traz bcprov e slf4j;
     // o R8 corta o que não é usado.
     api("com.hierynomus:smbj:0.15.0") {
