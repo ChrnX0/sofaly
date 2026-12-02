@@ -2353,6 +2353,11 @@ traduzirPainelCom({T:{
 "a TV já tem o máximo de perfis":"tv:n har redan maximalt antal profiler",
 "não consegui criar o perfil":"kunde inte skapa profilen",
 "não consegui apagar o perfil":"kunde inte radera profilen",
+"Vídeos do protetor de tela":"Skärmsläckarens videor",
+"Os vídeos passam em laço, sem som, por trás do relógio quando o protetor está em modo de fotos e vídeos. Ficam só na TV (no pen drive, se houver). MP4, WebM ou MKV, até 600 MB cada.":"Videorna spelas i en slinga, utan ljud, bakom klockan när skärmsläckaren är inställd på foton och videor. De finns bara på tv:n (på USB-minnet, om det finns). MP4, WebM eller MKV, upp till 600 MB per fil.",
+"Enviar vídeos…":"Skicka videor…",
+"Nenhum vídeo ainda.":"Inga videor än.",
+"esse vídeo não existe":"den videon finns inte",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 fil(er) skickade."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 kommer att kunna göra på TV:n det som adb gör."],
@@ -2570,4 +2575,6 @@ traduzirPainelCom({T:{
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 blockerade)"],
 ["^Bloqueio pausado até (.+)\\.$","Blockeringen pausad till $1."],
 ["^Apagar o perfil “(.+)”\\?$","Radera profilen ”$1”?"],
+["^(.+?)\\ vídeo\\(s\\)\\ na\\ TV\\.$","$1 video(r) på tv:n."],
+["^(.+?)\\ de\\ (.+?)\\ vídeo\\(s\\)\\ enviado\\(s\\)\\.$","$1 av $2 video(r) skickade."],
 ]});

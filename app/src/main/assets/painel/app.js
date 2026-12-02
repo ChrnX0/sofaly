@@ -277,7 +277,7 @@ const AO_ABRIR = {
   clima: () => carregarClima(),
   desligar: () => carregarAutoDesligar(),
   saude: () => carregarSaude(),
-  fotos: () => { carregarFotos(); carregarPerfis(); },
+  fotos: () => { carregarFotos(); carregarVideos(); carregarPerfis(); },
   rede: () => carregarRede(),
   claude: () => carregarMcp(),
   roteador: () => { carregarRoteador(); carregarAdGuard(); },
@@ -1951,6 +1951,52 @@ $('arquivoFotos').addEventListener('change', async (ev) => {
   }
   await carregarFotos();
   if (arquivos.length) mostrar($('statusFotos'), `${ok} de ${arquivos.length} foto(s) enviada(s).`);
+});
+
+// ---------- vídeos do protetor (VideosProtetor.kt) ----------
+
+/** Nome que a TV aceita: troca o que não for letra/número/espaço/.-_ por "_" e garante a extensão de vídeo. */
+function nomeDeVideo(nome) {
+  const ext = (/\.(mp4|m4v|mov|webm|mkv)$/i.exec(nome) || ['.mp4'])[0].toLowerCase();
+  let base = nome.replace(/\.[^.]*$/, '').replace(/[^\p{L}\p{N} ._-]/gu, '_').replace(/^\.+/, '').slice(0, 90);
+  if (base.length < 1) base = 'video';
+  return base + ext;
+}
+
+async function carregarVideos() {
+  const lista = $('listaVideos');
+  lista.replaceChildren();
+  let r;
+  try { r = await chamar('GET', '/api/videos'); } catch (e) { mostrar($('statusVideos'), textoErro(e)); return; }
+  if (!r.videos.length) { mostrar($('statusVideos'), 'Nenhum vídeo ainda.'); return; }
+  mostrar($('statusVideos'), `${r.videos.length} vídeo(s) na TV.`);
+  for (const v of r.videos) {
+    const linha = document.createElement('p');
+    linha.className = 'aviso';
+    const apagar = document.createElement('button');
+    apagar.type = 'button'; apagar.className = 'link'; apagar.textContent = 'apagar';
+    apagar.addEventListener('click', async () => {
+      try { await chamar('POST', `/api/videos/apagar?nome=${encodeURIComponent(v.nome)}`); carregarVideos(); }
+      catch (e) { mostrar($('statusVideos'), textoErro(e)); }
+    });
+    linha.append(v.nome, ' · ', tamanhoLegivel(v.tamanho), ' · ', apagar);
+    lista.appendChild(linha);
+  }
+}
+
+$('arquivoVideos').addEventListener('change', async (ev) => {
+  const arquivos = [...ev.target.files];
+  ev.target.value = '';
+  let ok = 0;
+  for (const [i, a] of arquivos.entries()) {
+    try {
+      await enviarComProgresso(`/api/videos/enviar?nome=${encodeURIComponent(nomeDeVideo(a.name))}`, a, (p) =>
+        mostrar($('statusVideos'), `Enviando ${i + 1} de ${arquivos.length}… ${Math.round(p * 100)}%`));
+      ok++;
+    } catch (e) { mostrar($('statusVideos'), `${a.name}: ${textoErro(e)}`); await new Promise((r) => setTimeout(r, 1500)); }
+  }
+  await carregarVideos();
+  if (arquivos.length) mostrar($('statusVideos'), `${ok} de ${arquivos.length} vídeo(s) enviado(s).`);
 });
 
 // ---------- perfis e foto do perfil (FotoPerfil.kt; perfis sem conta Google desde 01/12/2026) ----------

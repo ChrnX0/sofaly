@@ -18,4 +18,8 @@ class ExtrasPartesTest {
     @Test fun doisPontosDentroDosParenteses() = assertEquals(
         "Lembretes da casa no alto da tela inicial no dia" to "Ex.: dia do lixo reciclável, com aviso na hora marcada",
         Extras.titleAndDetail("Lembretes da casa no alto da tela inicial no dia (ex.: dia do lixo reciclável), com aviso na hora marcada"))
+
+    /** Japonês: parêntese largo sem espaço antes (TelasTest em japonês, 02/12/2026). */
+    @Test fun parentesesLargos() = assertEquals("1 日の視聴時間" to "使い切ると許可したアプリだけが開きます",
+        Extras.titleAndDetail("1 日の視聴時間（使い切ると許可したアプリだけが開きます）"))
 }

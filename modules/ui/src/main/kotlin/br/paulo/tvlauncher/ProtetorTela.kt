@@ -10,6 +10,7 @@ import br.paulo.tvlauncher.home.FundoMeu
 import br.paulo.tvlauncher.home.FundoMeuDados
 import br.paulo.tvlauncher.panel.FotosRede
 import br.paulo.tvlauncher.screensaver.FotosProtetor
+import br.paulo.tvlauncher.screensaver.VideosProtetor
 import br.paulo.tvlauncher.screensaver.SleepingHome
 
 /**
@@ -44,7 +45,7 @@ class ProtetorTela : DreamService() {
             raiz.addView(p, 1, FrameLayout.LayoutParams(-1, -1))
             palco = p
             Fundo.rodar("descanso-midias") {
-                val l = (FotosProtetor.listar(this) + FotosRede.listar(this) + FundoMeuDados.candidatos()).distinctBy { it.path }.shuffled()
+                val l = (FotosProtetor.listar(this) + VideosProtetor.listar(this) + FotosRede.listar(this) + FundoMeuDados.candidatos()).distinctBy { it.path }.shuffled()
                 ui.post { if (palco != null) { midias = l; ui.post(trocar) } }
             }
         }

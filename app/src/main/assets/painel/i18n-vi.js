@@ -2353,6 +2353,11 @@ traduzirPainelCom({T:{
 "a TV já tem o máximo de perfis":"TV đã có số hồ sơ tối đa",
 "não consegui criar o perfil":"không tạo được hồ sơ",
 "não consegui apagar o perfil":"không xóa được hồ sơ",
+"Vídeos do protetor de tela":"Video trình bảo vệ màn hình",
+"Os vídeos passam em laço, sem som, por trás do relógio quando o protetor está em modo de fotos e vídeos. Ficam só na TV (no pen drive, se houver). MP4, WebM ou MKV, até 600 MB cada.":"Video phát lặp lại, không có tiếng, phía sau đồng hồ khi trình bảo vệ màn hình đặt ở chế độ ảnh và video. Video chỉ nằm trên TV (trên ổ USB nếu có). MP4, WebM hoặc MKV, tối đa 600 MB mỗi video.",
+"Enviar vídeos…":"Gửi video…",
+"Nenhum vídeo ainda.":"Chưa có video nào.",
+"esse vídeo não existe":"video đó không tồn tại",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","Đã gửi $1 tệp."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 sẽ có thể làm trên TV những gì adb làm."],
@@ -2570,4 +2575,6 @@ traduzirPainelCom({T:{
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 bị chặn)"],
 ["^Bloqueio pausado até (.+)\\.$","Đã tạm dừng chặn đến $1."],
 ["^Apagar o perfil “(.+)”\\?$","Xóa hồ sơ “$1”?"],
+["^(.+?)\\ vídeo\\(s\\)\\ na\\ TV\\.$","$1 video trên TV."],
+["^(.+?)\\ de\\ (.+?)\\ vídeo\\(s\\)\\ enviado\\(s\\)\\.$","Đã gửi $1/$2 video."],
 ]});

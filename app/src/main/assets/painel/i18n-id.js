@@ -2353,6 +2353,11 @@ traduzirPainelCom({T:{
 "a TV já tem o máximo de perfis":"TV sudah memiliki jumlah profil maksimum",
 "não consegui criar o perfil":"tidak bisa membuat profil",
 "não consegui apagar o perfil":"tidak bisa menghapus profil",
+"Vídeos do protetor de tela":"Video screensaver",
+"Os vídeos passam em laço, sem som, por trás do relógio quando o protetor está em modo de fotos e vídeos. Ficam só na TV (no pen drive, se houver). MP4, WebM ou MKV, até 600 MB cada.":"Video diputar berulang tanpa suara di belakang jam saat screensaver diatur ke foto dan video. Video hanya tersimpan di TV (di flash drive USB, jika ada). MP4, WebM, atau MKV, maksimal 600 MB per video.",
+"Enviar vídeos…":"Kirim video…",
+"Nenhum vídeo ainda.":"Belum ada video.",
+"esse vídeo não existe":"video itu tidak ada",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 file terkirim."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 akan bisa melakukan di TV apa yang dilakukan adb."],
@@ -2570,4 +2575,6 @@ traduzirPainelCom({T:{
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 diblokir)"],
 ["^Bloqueio pausado até (.+)\\.$","Pemblokiran dijeda sampai $1."],
 ["^Apagar o perfil “(.+)”\\?$","Hapus profil “$1”?"],
+["^(.+?)\\ vídeo\\(s\\)\\ na\\ TV\\.$","$1 video di TV."],
+["^(.+?)\\ de\\ (.+?)\\ vídeo\\(s\\)\\ enviado\\(s\\)\\.$","$1 dari $2 video terkirim."],
 ]});

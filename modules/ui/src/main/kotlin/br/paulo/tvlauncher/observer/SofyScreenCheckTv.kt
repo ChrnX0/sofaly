@@ -281,6 +281,8 @@ object SofyScreenCheckTv {
 
     private fun analisar(app: Context, tela: SofyScreenCheck.Tela) {
         val nome = tela.nome
+        // Lição da acessibilidade (#1035): focável sem nome para o TalkBack. Só anota, em sombra, com o nome da tela e a conta.
+        SofyLessons.unnamedFocus(nome, tela.semNome)?.let { SofyLessonsTv.note(app, SofyLessons.Lesson.SCREEN_FOCUS_UNNAMED, it) }
         if (nome == HOME.first) {
             // Em sombra: só a lição, com os tipos de defeito (sem o texto: a HOME mostra nomes da casa), sem IA e sem caso.
             val achados = SofyScreenCheck.conferir(tela)
@@ -385,13 +387,21 @@ object SofyScreenCheckTv {
         val caixas = ArrayList<SofyScreenCheck.Caixa>()
         var foco = false
         var nos = 0
+        var semNome = 0
+        // Tem o que o TalkBack leria: texto, descrição, ou um filho (até 6 níveis) que tenha.
+        fun comNome(n: AccessibilityNodeInfo?, nivel: Int): Boolean {
+            if (n == null || nivel > 6) return false
+            if (!(n.text ?: n.contentDescription).isNullOrBlank()) return true
+            for (k in 0 until n.childCount) if (comNome(runCatching { n.getChild(k) }.getOrNull(), nivel + 1)) return true
+            return false
+        }
         fun andar(n: AccessibilityNodeInfo?, nivel: Int) {
             if (n == null || nivel > 25) return
             nos++
             // Fora da vista (item rolado para fora de uma lista) não conta: a caixa dele vem com tamanho zero e virava
             // INVISIVEL ("DNS automático" no Diagnóstico, #518). O que a pessoa não vê também não se encavala.
             if (!n.isVisibleToUser) return
-            if (n.isFocusable) foco = true
+            if (n.isFocusable) { foco = true; if (!comNome(n, 0)) semNome++ }
             val t = (n.text ?: n.contentDescription)?.toString()
             // Só o nó folha: um ViewGroup repete o texto dos filhos e sobreporia tudo.
             if (!t.isNullOrBlank() && n.childCount == 0) {
@@ -405,6 +415,6 @@ object SofyScreenCheckTv {
         // foco (o Despertador) aponta para a janela errada lida, não para a tela.
         val titulo = runCatching { raiz.window?.title?.toString() }.getOrNull().orEmpty().substringAfterLast('/').substringAfterLast('.')
         val janela = listOf(curto(raiz.className?.toString()), titulo).filter { it.isNotEmpty() && it != "nada" }.distinct().joinToString(" ") + " · $nos nós"
-        return SofyScreenCheck.Tela(nome, tudo.width(), tudo.height(), caixas, foco, janela = janela)
+        return SofyScreenCheck.Tela(nome, tudo.width(), tudo.height(), caixas, foco, janela = janela, semNome = semNome)
     }
 }

@@ -2353,6 +2353,11 @@ traduzirPainelCom({T:{
 "a TV já tem o máximo de perfis":"televize už má maximální počet profilů",
 "não consegui criar o perfil":"profil se nepodařilo vytvořit",
 "não consegui apagar o perfil":"profil se nepodařilo smazat",
+"Vídeos do protetor de tela":"Videa spořiče obrazovky",
+"Os vídeos passam em laço, sem som, por trás do relógio quando o protetor está em modo de fotos e vídeos. Ficam só na TV (no pen drive, se houver). MP4, WebM ou MKV, até 600 MB cada.":"Videa se přehrávají ve smyčce, bez zvuku, za hodinami, když je spořič nastaven na fotky a videa. Zůstávají jen v televizi (na USB disku, pokud je). MP4, WebM nebo MKV, každé až 600 MB.",
+"Enviar vídeos…":"Odeslat videa…",
+"Nenhum vídeo ainda.":"Zatím žádná videa.",
+"esse vídeo não existe":"toto video neexistuje",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","Odesláno souborů: $1."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 bude moci na televizi dělat to, co dělá adb."],
@@ -2570,4 +2575,6 @@ traduzirPainelCom({T:{
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 blokováno)"],
 ["^Bloqueio pausado até (.+)\\.$","Blokování pozastaveno do $1."],
 ["^Apagar o perfil “(.+)”\\?$","Smazat profil „$1“?"],
+["^(.+?)\\ vídeo\\(s\\)\\ na\\ TV\\.$","Videa v televizi: $1."],
+["^(.+?)\\ de\\ (.+?)\\ vídeo\\(s\\)\\ enviado\\(s\\)\\.$","Odesláno videí: $1 z $2."],
 ]});

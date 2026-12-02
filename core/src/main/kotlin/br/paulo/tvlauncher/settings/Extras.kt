@@ -183,12 +183,17 @@ object Extras {
         // ": " dentro de um "(…)" não corta ("…no dia (ex.: dia do lixo)…" virava título "…no dia (ex.", Sala 24/11/2026).
         val dentroDeParenteses = doisPontos >= 0 && t.lastIndexOf('(', doisPontos) > t.lastIndexOf(')', doisPontos)
         if (doisPontos in 3..60 && !dentroDeParenteses) return t.substring(0, doisPontos).trim() to maiuscula(t.substring(doisPontos + 2))
-        val abre = t.indexOf(" (")
-        if (t.length > 32 && abre in 3..60 && t.endsWith(")")) return t.substring(0, abre).trim() to maiuscula(t.substring(abre + 2, t.length - 1))
+        // Japonês e chinês escrevem o parêntese largo "（…）", sem espaço antes, e cabem o dobro em cada letra: "1 日の視聴時間
+        // （使い切ると…）" ficava inteiro no título e saía cortado (caça de defeitos 02/12/2026, TelasTest em japonês).
+        val largo = t.indexOf('（')
+        val abre = if (largo >= 0) largo else t.indexOf(" (")
+        val pulo = if (largo >= 0) 1 else 2
+        val longo = t.length > (if (largo >= 0) 16 else 32)
+        if (longo && abre in 3..60 && (t.endsWith(")") || t.endsWith("）"))) return t.substring(0, abre).trim() to maiuscula(t.substring(abre + pulo, t.length - 1))
         // "(…)" no meio: título até ele, o resto vira a explicação sem os parênteses.
-        val fecha = if (abre >= 0) t.indexOf(')', abre) else -1
-        if (t.length > 32 && abre in 3..60 && fecha > abre) return t.substring(0, abre).trim() to
-            maiuscula((t.substring(abre + 2, fecha) + t.substring(fecha + 1)).trim())
+        val fecha = if (abre >= 0) t.indexOf(if (largo >= 0) '）' else ')', abre) else -1
+        if (longo && abre in 3..60 && fecha > abre) return t.substring(0, abre).trim() to
+            maiuscula((t.substring(abre + pulo, fecha) + t.substring(fecha + 1)).trim())
         return t to ""
     }
 

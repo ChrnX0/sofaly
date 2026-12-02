@@ -2353,6 +2353,11 @@ traduzirPainelCom({T:{
 "a TV já tem o máximo de perfis":"ทีวีมีโปรไฟล์ครบจำนวนสูงสุดแล้ว",
 "não consegui criar o perfil":"สร้างโปรไฟล์ไม่ได้",
 "não consegui apagar o perfil":"ลบโปรไฟล์ไม่ได้",
+"Vídeos do protetor de tela":"วิดีโอสกรีนเซฟเวอร์",
+"Os vídeos passam em laço, sem som, por trás do relógio quando o protetor está em modo de fotos e vídeos. Ficam só na TV (no pen drive, se houver). MP4, WebM ou MKV, até 600 MB cada.":"วิดีโอจะเล่นวนซ้ำแบบไม่มีเสียงอยู่หลังนาฬิกาเมื่อสกรีนเซฟเวอร์ตั้งเป็นรูปภาพและวิดีโอ วิดีโอจะอยู่บนทีวีเท่านั้น (ในไดรฟ์ USB หากมี) MP4, WebM หรือ MKV ไม่เกิน 600 MB ต่อไฟล์",
+"Enviar vídeos…":"ส่งวิดีโอ…",
+"Nenhum vídeo ainda.":"ยังไม่มีวิดีโอ",
+"esse vídeo não existe":"ไม่มีวิดีโอนั้น",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","ส่งแล้ว $1 ไฟล์"],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 จะทำบนทีวีได้เหมือนที่ adb ทำ"],
@@ -2570,4 +2575,6 @@ traduzirPainelCom({T:{
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 (ถูกบล็อก $3)"],
 ["^Bloqueio pausado até (.+)\\.$","หยุดการบล็อกชั่วคราวถึง $1"],
 ["^Apagar o perfil “(.+)”\\?$","ลบโปรไฟล์ “$1” หรือไม่"],
+["^(.+?)\\ vídeo\\(s\\)\\ na\\ TV\\.$","วิดีโอบนทีวี $1 รายการ"],
+["^(.+?)\\ de\\ (.+?)\\ vídeo\\(s\\)\\ enviado\\(s\\)\\.$","ส่งวิดีโอแล้ว $1 จาก $2 รายการ"],
 ]});
