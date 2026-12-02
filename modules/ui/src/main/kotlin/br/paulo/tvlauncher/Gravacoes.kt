@@ -17,9 +17,6 @@ import br.paulo.tvlauncher.player.Programa
 import br.paulo.tvlauncher.player.RecordingCloudCopy
 import java.io.File
 import java.io.InputStream
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
 import org.json.JSONObject
@@ -186,8 +183,7 @@ object Gravacoes {
         val o = runCatching { JSONObject(f.readText()) }.getOrNull() ?: return null
         val fim = o.optLong("fim")
         if (fim < System.currentTimeMillis()) return null   // o processo morreu sem apagar
-        return txt(R.string.grv_ate, o.optString("canal"), hora(fim))
+        return txt(R.string.grv_ate, o.optString("canal"), TimeText.clock(fim))
     }
 
-    fun hora(ms: Long): String = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(ms))
 }

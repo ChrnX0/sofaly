@@ -29,7 +29,6 @@ class AgendaFamiliaActivity : Activity() {
         else -> R.string.agf_alguns
     })
 
-    private fun hora(min: Int) = "%02d:%02d".format(min / 60, min % 60)
 
     private fun montar() {
         val t = ColumnsScreen(this, getString(R.string.agf_titulo), getString(R.string.agf_sub))
@@ -41,11 +40,11 @@ class AgendaFamiliaActivity : Activity() {
         t.describe(add) { ColumnsScreen.Info(null, getString(R.string.agf_adicionar), getString(R.string.agf_adicionar_det)) }
         coluna.addView(add, t.lpRow())
         for (e in l) {
-            coluna.addView(Estilo.linhaOpcao(this, "${hora(e.minuto)} · ${Perfil.nome(this, e.conta)}", null,
+            coluna.addView(Estilo.linhaOpcao(this, "${TimeText.minuteOfDay(e.minuto)} · ${Perfil.nome(this, e.conta)}", null,
                 Estilo.valor(this, nomeDias(e.dias), seta = false)).apply {
                 setOnClickListener {
                     CaixaTv(this@AgendaFamiliaActivity).setTitle(getString(R.string.agf_apagar))
-                        .setMessage("${hora(e.minuto)} · ${Perfil.nome(this@AgendaFamiliaActivity, e.conta)} · ${nomeDias(e.dias)}")
+                        .setMessage("${TimeText.minuteOfDay(e.minuto)} · ${Perfil.nome(this@AgendaFamiliaActivity, e.conta)} · ${nomeDias(e.dias)}")
                         .setNegativeButton(getString(R.string.cl_cancelar), null)
                         .setPositiveButton(getString(R.string.agf_apagar_sim)) { _, _ ->
                             AgendaPerfisTv.gravar(this@AgendaFamiliaActivity, AgendaPerfisTv.lista(this@AgendaFamiliaActivity) - e); montar()
@@ -84,7 +83,7 @@ class AgendaFamiliaActivity : Activity() {
 
     private fun escolherHora(conta: String, dias: Int) {
         val h = AgendaPerfis.HORARIOS
-        escolher(getString(R.string.agf_hora), h.map(::hora), inicial = h.indexOf(14 * 60)) { i ->
+        escolher(getString(R.string.agf_hora), h.map(TimeText::minuteOfDay), inicial = h.indexOf(14 * 60)) { i ->
             AgendaPerfisTv.gravar(this, AgendaPerfisTv.lista(this) + AgendaPerfis.Entrada(conta, dias, h[i]))
             montar()
         }

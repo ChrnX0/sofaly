@@ -19,6 +19,7 @@ import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.PainelApps
 import br.paulo.tvlauncher.PlayPolicy
+import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.alarm.Despertador
@@ -333,7 +334,7 @@ object McpPoder {
             val arr = a.optJSONArray("dias") ?: JSONArray()
             val dias = McpPoderRegras.dias((0 until arr.length()).map { arr.optString(it) })
                 ?: throw McpProtocolo.ErroFerramenta("dia desconhecido: use dom, seg, ter, qua, qui, sex, sab, uteis, fim de semana ou todos")
-            exigir(app, Confirmacoes.Acao.MCP_ACOES, txt(R.string.cf_criar_despertador, "%02d:%02d".format(h, m)))
+            exigir(app, Confirmacoes.Acao.MCP_ACOES, txt(R.string.cf_criar_despertador, TimeText.hourMinute(h, m)))
             val novo = Despertador.salvar(app, Despertador.Alarme(0, h, m, dias, a.optString("nome").take(40), true))
             registrar(app, "despertador (MCP)", "criado ${Despertador.horaTexto(novo)}")
             return alarmeJson(app, novo).toString()

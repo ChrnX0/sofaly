@@ -7,6 +7,7 @@ import android.content.Intent
 import android.util.Log
 import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.Prefs
+import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.resources.R
 import org.json.JSONArray
 import org.json.JSONObject
@@ -160,7 +161,7 @@ object Despertador {
     }
 
     /** "07:00" */
-    fun horaTexto(a: Alarme) = "%02d:%02d".format(a.hora, a.minuto)
+    fun horaTexto(a: Alarme) = TimeText.hourMinute(a.hora, a.minuto)
 
     /** "Todo dia", "Seg a sex", "Só uma vez", ou os dias marcados ("S T Q"). */
     fun diasTexto(ctx: Context, dias: Int): String = when (dias) {

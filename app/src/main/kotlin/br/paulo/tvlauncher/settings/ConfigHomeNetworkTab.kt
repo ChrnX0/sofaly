@@ -4,6 +4,7 @@ import br.paulo.tvlauncher.*
 import android.content.Intent
 import android.widget.LinearLayout
 import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
+import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.network.CasaHA
 import br.paulo.tvlauncher.network.Dns
 import br.paulo.tvlauncher.network.HomeVpn
@@ -55,7 +56,7 @@ internal fun ConfigLauncherActivity.abaRede(c: LinearLayout) {
     val podeFixar = br.paulo.tvlauncher.PlayPolicy.allowed(br.paulo.tvlauncher.PlayPolicy.Power.HOME_VPN, br.paulo.tvlauncher.BuildConfig.PLAY)
     // Estado real do sistema (Device Owner), não só a escolha gravada: se a fixação falhou, a linha não mente.
     fun vpnDetalhe(): String {
-        val p = PrivilegioDO.vpnFixada(this) ?: ""
+        val p = TvOwner.pinnedVpn(this) ?: ""
         if (p.isEmpty()) return getString(R.string.cl_vpn_nao_fixa)
         val nome = try { packageManager.getApplicationLabel(packageManager.getApplicationInfo(p, 0)).toString() } catch (e: Exception) { p }
         return getString(R.string.cl_vpn_sempre_ativa, nome)

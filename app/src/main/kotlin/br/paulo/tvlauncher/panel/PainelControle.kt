@@ -1,9 +1,6 @@
 package br.paulo.tvlauncher.panel
 
-import br.paulo.tvlauncher.AppIdentity
-import br.paulo.tvlauncher.TvAccessibility
 import android.accessibilityservice.AccessibilityService
-import android.app.admin.DevicePolicyManager
 import android.app.usage.StorageStatsManager
 import android.app.usage.UsageStatsManager
 import android.content.Context
@@ -18,6 +15,9 @@ import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.PainelApps
 import br.paulo.tvlauncher.PlayPolicy
+import br.paulo.tvlauncher.TvAccessibility
+import br.paulo.tvlauncher.TvOwner
+import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.home.Home
@@ -26,8 +26,6 @@ import br.paulo.tvlauncher.input.TextoNaTv
 import br.paulo.tvlauncher.mcp.McpPoderRegras
 import br.paulo.tvlauncher.network.LgNetcast
 import br.paulo.tvlauncher.network.VolumeLg
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
-import br.paulo.tvlauncher.privilege.PrivilegioDO
 import java.io.ByteArrayOutputStream
 import java.util.Calendar
 import java.util.concurrent.CountDownLatch
@@ -134,7 +132,7 @@ object PainelControle {
 
     /** Roda um comando montado aqui no nosso shell. null = rodou; senão o motivo (sem resposta do shell). */
     private fun shell(ctx: Context, cmd: String): String? =
-        if (GuardiaoShizuku.comando(ctx, cmd) == null) "o shell do launcher não respondeu (a depuração sem fio está ligada?)" else null
+        if (TvShell.run(ctx, cmd) == null) "o shell do launcher não respondeu (a depuração sem fio está ligada?)" else null
 
     /** Texto aceito: o ASCII de ChecagensPainel.textoTvValido ou, com acento, TextoNaTv.validoPainel (ideia 56). */
     fun textoValido(t: String) = ChecagensPainel.textoTvValido(t) || TextoNaTv.validoPainel(t)
@@ -191,26 +189,6 @@ object PainelControle {
         if (PainelApps.protegido(ctx, pacote)) return "este app não se para pelo painel (o sistema ou o launcher dependem dele)"
         if (!ChecagensPainel.pacoteValido(pacote)) return "pacote inválido"
         return shell(ctx, "am force-stop $pacote")
-    }
-
-    /** Apaga os dados do app (login, configurações, downloads dele), como "Limpar dados". Sem volta. Só app instalado. */
-    fun limparDados(ctx: Context, pacote: String, deSistemaTambem: Boolean = false): String? {
-        if (PainelApps.protegido(ctx, pacote)) return "este app é protegido"
-        val ai = try { ctx.packageManager.getApplicationInfo(pacote, 0) } catch (e: Exception) { return "app não encontrado" }
-        // [deSistemaTambem]: a saída do hóspede limpa YouTube/Netflix de fábrica (são apps de sistema no Google TV);
-        // o painel continua recusando. PainelApps.protegido acima segura os essenciais nos dois casos.
-        if (!deSistemaTambem && ai.flags and android.content.pm.ApplicationInfo.FLAG_SYSTEM != 0) return "app do sistema: limpe pelas Configurações da TV"
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return "Android antigo demais"
-        if (!PrivilegioDO.somosDonos(ctx)) return "o launcher não é mais o dono do aparelho (Device Owner)"
-        val pronto = CountDownLatch(1)
-        var ok = false
-        try {
-            ctx.getSystemService(DevicePolicyManager::class.java).clearApplicationUserData(
-                AppIdentity.admin(ctx), pacote, executor
-            ) { _, sucesso -> ok = sucesso; pronto.countDown() }
-        } catch (e: Exception) { return "o Android recusou: ${e.javaClass.simpleName}" }
-        if (!pronto.await(30, TimeUnit.SECONDS)) return "o Android não respondeu em 30 s"
-        return if (ok) null else "o Android recusou"
     }
 
     // ---------------------------------------------------------------- uso e espaço

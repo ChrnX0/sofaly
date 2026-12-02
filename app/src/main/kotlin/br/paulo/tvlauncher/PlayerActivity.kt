@@ -862,7 +862,7 @@ class PlayerActivity : Activity() {
     /** Mostra o selo fixo só no ao vivo do canal que está gravando (no vídeo do passado ou noutro canal, some). */
     private fun atualizarSelo() {
         val g = Gravacoes.atual?.takeIf { arquivo == null && it.canalId == atual?.id && !it.parar.get() }
-        seloGravando.text = g?.let { "● " + getString(R.string.grv_selo, Gravacoes.hora(it.fim)) }.orEmpty()
+        seloGravando.text = g?.let { "● " + getString(R.string.grv_selo, TimeText.clock(it.fim)) }.orEmpty()
         seloGravando.visibility = if (g != null) View.VISIBLE else View.GONE
     }
 
@@ -922,7 +922,7 @@ class PlayerActivity : Activity() {
         vivo.text = "● " + getString(R.string.player_ao_vivo)
         vivo.setTextColor(Estilo.ERRO)
         if (previa != null) { vivo.text = getString(R.string.elv_zap_solte); vivo.setTextColor(Estilo.ACENTO); infoTeclas.visibility = View.GONE }
-        Gravacoes.atual?.takeIf { it.canalId == c.id }?.let { vivo.text = "● " + getString(R.string.grv_selo, Gravacoes.hora(it.fim)) }
+        Gravacoes.atual?.takeIf { it.canalId == c.id }?.let { vivo.text = "● " + getString(R.string.grv_selo, TimeText.clock(it.fim)) }
         if (previa == null && pausa.ativa) {   // pausado ou atrasado: âmbar, como o passado do TV de volta
             vivo.text = if (pausa.pausado) getString(R.string.pausa_selo)
                 else PausaAoVivo.textoAtraso(pausa.atrasoMs, getString(R.string.pausa_atrasado_min), getString(R.string.pausa_atrasado_seg))
@@ -1052,13 +1052,13 @@ class PlayerActivity : Activity() {
         val g = Gravacoes.atual
         val agora = System.currentTimeMillis()
         if (g?.canalId == c.id) {
-            itens += getString(R.string.grv_parar_ate, Gravacoes.hora(g.fim)) to { Gravacoes.parar(this) }
-            itens += getString(R.string.grv_mais_1h) to { Gravacoes.gravarAgora(this, emCurso(c), g.programa, g.fim + 60 * 60_000L); mostrarAvisoBreve(getString(R.string.grv_ate, g.canalNome, Gravacoes.hora(g.fim + 60 * 60_000L))) }
+            itens += getString(R.string.grv_parar_ate, TimeText.clock(g.fim)) to { Gravacoes.parar(this) }
+            itens += getString(R.string.grv_mais_1h) to { Gravacoes.gravarAgora(this, emCurso(c), g.programa, g.fim + 60 * 60_000L); mostrarAvisoBreve(getString(R.string.grv_ate, g.canalNome, TimeText.clock(g.fim + 60 * 60_000L))) }
             return
         }
         if (g != null) return
         val p = c.guiaId.takeIf { it.isNotEmpty() }?.let { guia.agora(it, agora) }
-        if (p != null && p.fim > agora) itens += getString(R.string.grv_programa, p.titulo, Gravacoes.hora(p.fim)) to {
+        if (p != null && p.fim > agora) itens += getString(R.string.grv_programa, p.titulo, TimeText.clock(p.fim)) to {
             gravar(c, p.titulo, p.fim + GravacaoRegras.FOLGA_DEPOIS_MS)
         }
         itens += getString(R.string.grv_1h) to { gravar(c, "", agora + 60 * 60_000L) }
@@ -1097,7 +1097,7 @@ class PlayerActivity : Activity() {
             mostrarAviso(getString(R.string.player_carregando_canal))
             Gravacoes.parar(this)
         }
-        Estilo.lista(this, getString(R.string.grv_conflito, g.canalNome, Gravacoes.hora(g.fim)), itens.map { it.first }) { i -> itens[i].second() }
+        Estilo.lista(this, getString(R.string.grv_conflito, g.canalNome, TimeText.clock(g.fim)), itens.map { it.first }) { i -> itens[i].second() }
     }
 
     private fun escolherImagem() = PlayerImagem.escolher(this, modoImagem, voltar = { opcoes() }) { m ->
@@ -1127,7 +1127,7 @@ class PlayerActivity : Activity() {
         if (lista.isEmpty()) { mostrarAvisoBreve(getString(R.string.tvv_vazio)); return }
         val rotulos = lista.map { p ->
             if (TvDeVolta.passandoAgora(p, agora)) getString(R.string.tvv_do_inicio, p.titulo)
-            else "${diaCurto(p.inicio)}  ${SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(p.inicio))}   ${p.titulo}"
+            else "${diaCurto(p.inicio)}  ${TimeText.clock(p.inicio)}   ${p.titulo}"
         }
         Estilo.lista(this, getString(R.string.tvv_titulo, c.nome), rotulos) { i -> tocarArquivo(lista[i], 0) }
     }

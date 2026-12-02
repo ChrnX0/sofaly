@@ -18,6 +18,7 @@ import br.paulo.tvlauncher.OuvinteNotificacoes
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Rotinas
 import br.paulo.tvlauncher.TocandoAgoraTv
+import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.alarm.Despertador
 import br.paulo.tvlauncher.network.Automacoes
@@ -287,7 +288,7 @@ object McpPoder2 {
             val pacote = a.optString("pacote").trim()
             if (tipo == Rotinas.Acao.ABRIR && !ChecagensPainel.pacoteValido(pacote)) erro("tipo=abrir precisa de um pacote válido")
             val ocioso = a.optInt("ocioso", 0).let { o -> Rotinas.OCIOSO_OPCOES.minByOrNull { kotlin.math.abs(it - o) } ?: 0 }
-            exigir(app, Confirmacoes.Acao.MCP_ACOES, txt(R.string.cf_criar_rotina, "%02d:%02d".format(h, m), tipo.name.lowercase()))
+            exigir(app, Confirmacoes.Acao.MCP_ACOES, txt(R.string.cf_criar_rotina, TimeText.hourMinute(h, m), tipo.name.lowercase()))
             val nova = Rotinas.salvar(app, Rotinas.Rotina(0, h, m, dias, tipo, if (tipo == Rotinas.Acao.ABRIR) pacote else "",
                 if (tipo == Rotinas.Acao.DESLIGAR) ocioso else 0, true, if (tipo == Rotinas.Acao.CENA) cena else ""))
             PainelArmazem.registrar(app, "internet", "rotina (MCP)", "criada ${Rotinas.descricao(app, nova)}")
@@ -295,7 +296,7 @@ object McpPoder2 {
         }
         val id = a.optInt("id", -1)
         val alvo = Rotinas.listar(app).firstOrNull { it.id == id } ?: erro("rotina $id não existe (veja com acao=listar)")
-        exigir(app, Confirmacoes.Acao.MCP_ACOES, txt(R.string.cf_rotina, "%02d:%02d".format(alvo.hora, alvo.minuto), acao))
+        exigir(app, Confirmacoes.Acao.MCP_ACOES, txt(R.string.cf_rotina, TimeText.hourMinute(alvo.hora, alvo.minuto), acao))
         when (acao) {
             "ligar", "desligar" -> Rotinas.salvar(app, alvo.copy(ativa = acao == "ligar"))
             "apagar" -> Rotinas.apagar(app, id)

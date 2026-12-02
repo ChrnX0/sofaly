@@ -124,7 +124,7 @@ class GravacaoServico : Service() {
         Gravacoes.avisarOuvintes()
         travar()
         atualizarNotificacao(s)
-        Log.i(TAG, "começou: ${s.canalNome} até ${Gravacoes.hora(fim)} em ${destino.nome}")
+        Log.i(TAG, "começou: ${s.canalNome} até ${TimeText.clock(fim)} em ${destino.nome}")
         val g = Gravador(
             abrirCanal = { GravacaoCanal.abrir(c.url, c.agenteUsuario).also { s.canal = it } },
             abrirPedaco = { parte ->
@@ -227,7 +227,7 @@ class GravacaoServico : Service() {
     // ---------------------------------------------------------------- notificação
 
     private fun atualizarNotificacao(s: Gravacoes.Sessao) =
-        mostrarNotificacao(getString(R.string.grv_notif, s.canalNome, Gravacoes.hora(s.fim)))
+        mostrarNotificacao(getString(R.string.grv_notif, s.canalNome, TimeText.clock(s.fim)))
 
     private fun mostrarNotificacao(texto: String) {
         val nm = getSystemService(NotificationManager::class.java)

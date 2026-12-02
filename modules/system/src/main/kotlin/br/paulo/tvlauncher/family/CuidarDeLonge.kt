@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.family
 
 import br.paulo.tvlauncher.Avisos
 import br.paulo.tvlauncher.Config
+import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.alarm.Lembretes
 import br.paulo.tvlauncher.alarm.ProximoAlarme
 import br.paulo.tvlauncher.home.HomeCards
@@ -124,7 +125,7 @@ object CuidarDeLonge {
     data class Lembrete(val id: Int, val hora: Int, val minuto: Int, val dias: Int = TODO_DIA, val texto: String,
                         val feito: Boolean = true) {
         val diaTodo: Boolean get() = hora < 0
-        val hhmm: String get() = if (diaTodo) "" else "%02d:%02d".format(hora, minuto)
+        val hhmm: String get() = if (diaTodo) "" else TimeText.hourMinute(hora, minuto)
     }
 
     data class Config(
@@ -509,5 +510,5 @@ object CuidarDeLonge {
     }
 
     /** "20:00" para o aviso da família (o texto do lembrete não vai). */
-    fun textoHora(momento: Long, fuso: TimeZone): String = minutoDoDia(momento, fuso).let { "%02d:%02d".format(it / 60, it % 60) }
+    fun textoHora(momento: Long, fuso: TimeZone): String = TimeText.minuteOfDay(minutoDoDia(momento, fuso))
 }

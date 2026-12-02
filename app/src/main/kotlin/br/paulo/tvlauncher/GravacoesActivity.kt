@@ -101,7 +101,7 @@ class GravacoesActivity : Activity() {
             else getString(R.string.grv_onde, destino, gb(livre), GravacaoRegras.horasQueCabem(livre))
         Gravacoes.atual?.let { g ->
             linha("agora", "● " + getString(R.string.grv_agora_titulo, g.canalNome),
-                listOfNotNull(g.programa.ifEmpty { null }, getString(R.string.grv_ate_hora, Gravacoes.hora(g.fim)), gb(g.bytes)).joinToString(" · "),
+                listOfNotNull(g.programa.ifEmpty { null }, getString(R.string.grv_ate_hora, TimeText.clock(g.fim)), gb(g.bytes)).joinToString(" · "),
                 getString(R.string.grv_assistir), cor = Estilo.ERRO,
                 ok = { startActivity(Intent(this, PlayerActivity::class.java).putExtra(PlayerActivity.EXTRA_CANAL, g.canalId)) },
                 segurar = { confirmar(getString(R.string.grv_parar_pergunta, g.canalNome), getString(R.string.grv_parar)) { Gravacoes.parar(this) } })
@@ -109,7 +109,7 @@ class GravacoesActivity : Activity() {
         if (agendadas.isNotEmpty()) {
             coluna.addView(Estilo.secao(this, getString(R.string.grv_agendadas)))
             for (a in agendadas) linha("ag:" + a.id, a.programa.ifEmpty { a.canalNome },
-                "${dia(a.inicio)} ${Gravacoes.hora(a.inicio)} – ${Gravacoes.hora(a.fim)} · ${a.canalNome}",
+                "${dia(a.inicio)} ${TimeText.clock(a.inicio)} – ${TimeText.clock(a.fim)} · ${a.canalNome}",
                 getString(if (a.semanal) R.string.grv_toda_semana else R.string.grv_agendada_selo),
                 ok = { confirmar(getString(R.string.grv_cancelar_pergunta, a.programa), getString(R.string.grv_cancelar_agendada)) { cancelar(a) } },
                 segurar = { confirmar(getString(R.string.grv_cancelar_pergunta, a.programa), getString(R.string.grv_cancelar_agendada)) { cancelar(a) } })
@@ -120,7 +120,7 @@ class GravacoesActivity : Activity() {
         for (g in gravadas) {
             val partes = if (g.partes.size > 1) " · " + getString(R.string.grv_partes, g.partes.size) else ""
             linha("gr:" + g.destino + "|" + g.partes.first(), g.titulo,
-                listOfNotNull(g.inicio?.let { "${dia(it)} ${Gravacoes.hora(it)}" }, gb(g.bytes), g.onde.ifEmpty { null }).joinToString(" · ") + partes,
+                listOfNotNull(g.inicio?.let { "${dia(it)} ${TimeText.clock(it)}" }, gb(g.bytes), g.onde.ifEmpty { null }).joinToString(" · ") + partes,
                 null, ok = { tocar(g.partes.map { "${g.destino}|$it" }, 0) },
                 segurar = { confirmar(getString(R.string.grv_apagar_pergunta, g.titulo), getString(R.string.grv_apagar)) { apagar(g) } })
         }
