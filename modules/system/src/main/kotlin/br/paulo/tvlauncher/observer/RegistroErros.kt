@@ -69,6 +69,21 @@ object RegistroErros {
         Log.e(TAG, "erro gravado em ${dir.path}", e)
     }
 
+    /**
+     * Grava um texto já montado (no formato de [montarTexto]) com o horário [quando] no nome: o mesmo horário dá o mesmo
+     * arquivo, então gravar duas vezes a mesma saída (PlayerExits nos dois processos) só sobrescreve.
+     */
+    fun gravarTexto(ctx: Context, quando: Long, texto: String) {
+        val dir = pasta(ctx)
+        dir.mkdirs()
+        val f = File(dir, nomeArquivo(quando))
+        f.writeText(texto)
+        // A data do arquivo é a da saída, não a da gravação: a [Entrada.quando] (as 24 h do relatório de compatibilidade)
+        // sai dela, e na primeira leitura (3 dias para trás) uma saída de anteontem contava como de agora.
+        f.setLastModified(quando)
+        podar(dir, MAXIMO)
+    }
+
     /** Texto do arquivo: cabeçalho legível e a pilha completa (com as causas). Separado para o teste unitário. */
     fun montarTexto(quando: Long, versao: String, aparelho: String, thread: String, e: Throwable, telas: String = ""): String {
         val sw = StringWriter()
@@ -106,6 +121,8 @@ object RegistroErros {
     class Entrada(val arquivo: File, val quando: Long, val resumo: String, val texto: String) {
         /** O erro foi gravado por esta versão ([codigo] = versionCode)? */
         fun daVersao(codigo: Long) = daVersao(texto, codigo)
+        /** Conta como queda da versão (compatibilidade, Relatar)? Saída do :player por memória ou sinal não (PlayerExitRules). */
+        val queda: Boolean get() = PlayerExitRules.contaComoQueda(resumo)
     }
 
     /**

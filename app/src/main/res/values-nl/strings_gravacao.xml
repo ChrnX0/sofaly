@@ -31,6 +31,7 @@
     <string name="grv_mais_1h">Nog 1 uur opnemen</string>
     <string name="grv_parar_ate">Opname stoppen (tot %1$s)</string>
     <string name="grv_comecando">Opname starten…</string>
+    <string name="grv_comecou">Opname tot %1$s.</string>
     <string name="grv_nao_comecou">De opname is niet gestart. Controleer de usb-stick of de netwerkmap.</string>
     <string name="grv_agendar">Opnemen (%1$s – %2$s)</string>
     <string name="grv_agendar_semana">Elke week opnemen</string>

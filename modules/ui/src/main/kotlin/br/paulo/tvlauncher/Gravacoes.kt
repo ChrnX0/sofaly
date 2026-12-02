@@ -11,6 +11,7 @@ import android.os.Looper
 import android.util.Log
 import br.paulo.tvlauncher.player.Canal
 import br.paulo.tvlauncher.player.CanoAoVivo
+import br.paulo.tvlauncher.player.GravacaoInicio
 import br.paulo.tvlauncher.player.GravacaoRegras
 import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.Programa
@@ -78,6 +79,33 @@ object Gravacoes {
 
     fun gravando(canalId: String) = atual?.let { it.canalId == canalId && !it.parar.get() } == true
 
+    /**
+     * O canal que o player pediu para gravar, com o endereço da variante que está tocando (caça 02/12/2026). O player e
+     * o serviço moram no mesmo processo (":player"): o canal passa pela memória, sem o endereço (com usuário e senha da
+     * lista) num Intent e sem o serviço reler o cache inteiro de canais (ver GravacaoInicio).
+     */
+    private class Pedido(val canal: Canal, val em: Long)
+    private val pedidos = java.util.concurrent.ConcurrentHashMap<String, Pedido>()
+    /** Pedido com mais de 30 s (GravacaoInicio.pedidoValido) não serve: o serviço lê o canal pelo caminho normal. */
+    fun tirarPedido(canalId: String): Canal? =
+        pedidos.remove(canalId)?.takeIf { GravacaoInicio.pedidoValido(it.em, System.currentTimeMillis()) }?.canal
+    /** O player desistiu de esperar (20 s): o canal, com usuário e senha no endereço, não fica na memória. */
+    fun esquecerPedido(canalId: String) { pedidos.remove(canalId) }
+
+    /** A lista que o player aberto já tem (agendada que começa com ele aberto): o PlayerActivity liga e desliga. */
+    @Volatile var canaisNaTela: (() -> List<Canal>)? = null
+
+    /** O canal [canalId] para gravar, sem ler o cache em disco se a memória já tem. Lê disco: fora da thread da tela. */
+    fun canalParaGravar(ctx: Context, canalId: String, pedido: Canal?): Canal? =
+        GravacaoInicio.achar(canalId, pedido, canaisNaTela) { PlayerCarga.canaisDoCache(ctx) }
+
+    /**
+     * A última gravação que não começou: (canal, motivo para a tela). O player que pediu avisa na hora e volta ao canal
+     * direto, em vez de ficar parado esperando os 20 s (ou, antes, de cair junto com o processo).
+     */
+    @Volatile var naoComecou: Pair<String, String>? = null
+    fun avisarQueNaoComecou(canalId: String, motivo: String) { naoComecou = canalId to motivo; avisarOuvintes() }
+
     // ---------------------------------------------------------------- comandos (qualquer tela)
 
     /** "Gravar agora": até [fim] (o fim do programa + folga, ou 1 h / 2 h). */
@@ -85,18 +113,20 @@ object Gravacoes {
         val i = TvScreens.intent(ctx, TvScreens.RECORDING_SERVICE).setAction(ACAO_AGORA)
             .putExtra("canal", c.id).putExtra("nome", c.nome).putExtra("programa", programa).putExtra("fim", fim)
             .putExtra("destino", destino)
-        iniciar(ctx, i)
+        val agora = System.currentTimeMillis()
+        pedidos.values.removeIf { !GravacaoInicio.pedidoValido(it.em, agora) }   // os que o serviço nunca pegou
+        pedidos[c.id] = Pedido(c, agora)
+        if (!iniciar(ctx, i)) { pedidos.remove(c.id); avisarQueNaoComecou(c.id, txt(R.string.grv_nao_comecou)) }
     }
 
     fun parar(ctx: Context) {
         atual?.let { it.parar.set(true); runCatching { it.canal?.close() } }
     }
 
-    private fun iniciar(ctx: Context, i: Intent) {
-        try {
-            if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(i) else ctx.startService(i)
-        } catch (e: Exception) { Log.w(TAG, "não iniciei o serviço: $e") }
-    }
+    private fun iniciar(ctx: Context, i: Intent): Boolean = try {
+        if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(i) else ctx.startService(i)
+        true
+    } catch (e: Exception) { Log.w(TAG, "não iniciei o serviço: $e"); false }
 
     // ---------------------------------------------------------------- agendamentos
 

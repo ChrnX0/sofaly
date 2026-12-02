@@ -31,6 +31,7 @@
     <string name="grv_mais_1h">Még 1 óra felvétele</string>
     <string name="grv_parar_ate">Felvétel leállítása (eddig: %1$s)</string>
     <string name="grv_comecando">A felvétel indul…</string>
+    <string name="grv_comecou">Felvétel eddig: %1$s.</string>
     <string name="grv_nao_comecou">A felvétel nem indult el. Ellenőrizze az USB-meghajtót vagy a hálózati mappát.</string>
     <string name="grv_agendar">Felvétel (%1$s – %2$s)</string>
     <string name="grv_agendar_semana">Felvétel minden héten</string>

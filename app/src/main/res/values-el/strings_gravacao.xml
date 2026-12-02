@@ -31,6 +31,7 @@
     <string name="grv_mais_1h">Εγγραφή 1 ώρας ακόμα</string>
     <string name="grv_parar_ate">Διακοπή εγγραφής (ως τις %1$s)</string>
     <string name="grv_comecando">Έναρξη εγγραφής…</string>
+    <string name="grv_comecou">Εγγραφή ως τις %1$s.</string>
     <string name="grv_nao_comecou">Η εγγραφή δεν ξεκίνησε. Ελέγξτε το USB στικ ή τον φάκελο δικτύου.</string>
     <string name="grv_agendar">Εγγραφή (%1$s – %2$s)</string>
     <string name="grv_agendar_semana">Εγγραφή κάθε εβδομάδα</string>

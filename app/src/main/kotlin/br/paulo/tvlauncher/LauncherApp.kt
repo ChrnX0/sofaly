@@ -91,6 +91,9 @@ class LauncherApp : Application() {
         // deixa abrir a tela que derrubou uma versão ruim. Logo depois do RegistroErros: uma queda já conta.
         VigiaAtualizacao.aoIniciar(this)
         VigiaAtualizacao.vigiarTelas(this)
+        // Saídas anormais do ":player" que o Android guardou (queda nativa, lmkd, travada) vão para o registro de erros
+        // (caça 02/12/2026: "Gravar 1 hora" fechava o player sem erro registrado). Principal e :player, fora da tela.
+        br.paulo.tvlauncher.observer.PlayerExits.aoIniciar(this)
         br.paulo.tvlauncher.home.GpuTrim.vigiar(this)   // etapa 4b da G: tela apagada há 30 s = GPU da HOME solta
         br.paulo.tvlauncher.parts.PartsInstall.install(this)   // refatoração G: parte que falta é pedida quando a função precisa
         Moldura.instalar(this)   // a hora da HOME no mesmo lugar nas telas de lista (Moldura.kt)

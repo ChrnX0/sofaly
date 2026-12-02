@@ -31,6 +31,7 @@
     <string name="grv_mais_1h">再录制 1 小时</string>
     <string name="grv_parar_ate">停止录制（至 %1$s）</string>
     <string name="grv_comecando">正在开始录制…</string>
+    <string name="grv_comecou">录制至 %1$s。</string>
     <string name="grv_nao_comecou">录制未开始。请检查 U 盘或网络文件夹。</string>
     <string name="grv_agendar">录制（%1$s – %2$s）</string>
     <string name="grv_agendar_semana">每周录制</string>

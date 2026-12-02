@@ -97,6 +97,7 @@ class PlayerActivity : Activity() {
         const val EXTRA_CANAL_NOME = "canal_nome"   // nome normalizado (JuntoRegras.normalizarCanal), vindo de outra TV da casa
         private const val ESCONDER_INFO_MS = 5_000L
         private const val ESPERA_NUMERO_MS = 1_500L
+        private const val AVISO_GRAVACAO_MS = 6_000L   // "Gravando até 22:05." (sem dica de tecla: SemDicaDeTeclaTest)
         private const val SEGURAR_FAVORITO_MS = 2_000L   // segurar OK este tempo põe/tira dos favoritos
     }
 
@@ -225,6 +226,7 @@ class PlayerActivity : Activity() {
         raiz.viewTreeObserver.addOnGlobalLayoutListener { posicionarAviso() }
         setContentView(raiz)
         Gravacoes.ouvir(mudouGravacao)
+        Gravacoes.canaisNaTela = canaisDaTela   // a gravação acha o canal aqui, sem reler o cache neste processo
         carregar()
     }
 
@@ -295,6 +297,10 @@ class PlayerActivity : Activity() {
         junto?.desligar()
         runCatching { medidor.removeEventListener(ouvirBanda) }
         Gravacoes.esquecer(mudouGravacao)
+        if (Gravacoes.canaisNaTela === canaisDaTela) Gravacoes.canaisNaTela = null   // não prende esta tela fechada
+        // A linha abaixo cancela também a rede de segurança dos 20 s, que soltava o canal entregue ao serviço: um pedido
+        // que ele ainda não pegou (o endereço tem usuário e senha da lista) não fica na memória do :player.
+        gravacaoPedida?.let { Gravacoes.esquecerPedido(it) }
         tela.removeCallbacksAndMessages(null)
         disco.shutdown()   // não "Now": deixa terminar a última gravação (canal, recentes)
         super.onDestroy()
@@ -961,6 +967,11 @@ class PlayerActivity : Activity() {
     internal var junto: JuntoNoPlayer? = null   // sessão junto (degrau 4)
     internal var juntoPendente: String? = null   // canal pedido pela outra TV antes da lista carregar
     private var deGravacao = false   // o vídeo de agora vem da gravação (gravando://), não do canal direto
+    /** Canal cuja gravação esta tela pediu e que ainda não começou nem falhou (aviso de começo ou de falha, uma vez). */
+    internal var gravacaoPedida: String? = null
+    /** Conta os pedidos de gravação desta tela: a rede de segurança de um pedido velho não mexe num pedido novo. */
+    internal var gravacaoPedidaVez = 0
+    private val canaisDaTela: () -> List<Canal> = { canais }
     internal var depoisDeParar: Canal? = null   // "Parar gravação e ver X": sintoniza X quando a gravação soltar a conexão
     internal val avanco = AvancoSegurado()   // ◀ ▶ segurados no passado: posição escolhida enquanto a tecla está apertada
 
@@ -969,6 +980,24 @@ class PlayerActivity : Activity() {
         if (isDestroyed) return@mudou
         depoisDeParar?.let { alvo -> if (Gravacoes.atual == null) { depoisDeParar = null; sintonizar(alvo) }; return@mudou }
         val c = atual ?: return@mudou
+        if (gravacaoPedida == c.id) {
+            val g = Gravacoes.atual?.takeIf { it.canalId == c.id && !it.parar.get() }
+            val falha = Gravacoes.naoComecou?.takeIf { it.first == c.id }
+            if (g != null) {
+                // Começou (caça 02/12/2026): diz até quando e como parar, legível mesmo depois que a imagem volta.
+                gravacaoPedida = null
+                avisoReservaAte = android.os.SystemClock.elapsedRealtime() + AVISO_GRAVACAO_MS
+                mostrarAvisoBreve(getString(R.string.grv_comecou, TimeText.clock(g.fim)), AVISO_GRAVACAO_MS)
+            } else if (falha != null) {
+                // Não começou: volta ao canal direto JÁ e diz o motivo (antes ficava parado até 20 s).
+                gravacaoPedida = null; Gravacoes.naoComecou = null
+                if (visivel && arquivo == null) tocar(emCurso(c))
+                avisoReservaAte = android.os.SystemClock.elapsedRealtime() + 10_000
+                mostrarAvisoBreve(falha.second, 10_000)
+                atualizarInfo()
+                return@mudou
+            }
+        }
         if (visivel && arquivo == null && Gravacoes.gravando(c.id) != deGravacao) tocar(emCurso(c))
         atualizarInfo()
     }

@@ -16,6 +16,8 @@ class RelatarProblemaTest {
     @Test fun soOTipoDoErro() {
         assertEquals("IllegalStateException", RelatarProblema.tipoDoErro(d.ultimoErro!!))
         assertEquals("?", RelatarProblema.tipoDoErro("algo sem tipo"))
+        // Saída do :player (PlayerExits): o motivo, sem a descrição do Android.
+        assertEquals("ProcessExit_CRASH_NATIVE", RelatarProblema.tipoDoErro("ProcessExit_CRASH_NATIVE: crash /data/x"))
         val c = RelatarProblema.corpo(d)
         assertFalse(c.contains("Ana")); assertFalse(c.contains("/storage"))
         assertTrue(c.contains("460100")); assertTrue(c.contains("1/0"))
