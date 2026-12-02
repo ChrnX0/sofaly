@@ -35,6 +35,30 @@ object ScreenTrail {
     @androidx.annotation.VisibleForTesting
     fun limpar() = passos.clear()
 
+    // Telas destruídas que ainda estão na memória (02/12/2026, #1084: PlayerActivity, o host de widgets e o SomNoFone
+    // seguravam a tela fechada por semanas). Só uma WeakReference por tela destruída: custo de uns bytes, nada de gc() forçado.
+    private class Destruida(val nome: String, val em: Long, val ref: java.lang.ref.WeakReference<Any>)
+    private val destruidas = ArrayDeque<Destruida>()
+    const val MAX_DESTRUIDAS = 64
+    const val IDADE_MIN_MS = 10 * 60_000L
+
+    @Synchronized
+    fun destruida(tela: Any, agora: Long = SystemClock.uptimeMillis()) {
+        destruidas.addLast(Destruida(limpo(tela.javaClass.simpleName), agora, java.lang.ref.WeakReference(tela)))
+        while (destruidas.size > MAX_DESTRUIDAS) destruidas.removeFirst()
+    }
+
+    /** Nome da tela -> quantas telas destruídas há mais de [IDADE_MIN_MS] ainda não foram liberadas. Solta as já liberadas. */
+    @Synchronized
+    fun presas(agora: Long = SystemClock.uptimeMillis()): Map<String, Int> {
+        destruidas.removeAll { it.ref.get() == null }
+        return destruidas.filter { agora - it.em >= IDADE_MIN_MS }.groupingBy { it.nome }.eachCount()
+    }
+
+    @Synchronized
+    @androidx.annotation.VisibleForTesting
+    fun limparDestruidas() = destruidas.clear()
+
     fun instalar(app: Application) {
         app.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
             override fun onActivityCreated(a: Activity, s: Bundle?) = marcar(if (s == null) "created" else "recreated", a.javaClass.simpleName)
@@ -43,7 +67,10 @@ object ScreenTrail {
             override fun onActivityPaused(a: Activity) = marcar("paused", a.javaClass.simpleName)
             override fun onActivityStopped(a: Activity) {}
             override fun onActivitySaveInstanceState(a: Activity, s: Bundle) {}
-            override fun onActivityDestroyed(a: Activity) = marcar(if (a.isChangingConfigurations) "destroyed_cfg" else "destroyed", a.javaClass.simpleName)
+            override fun onActivityDestroyed(a: Activity) {
+                marcar(if (a.isChangingConfigurations) "destroyed_cfg" else "destroyed", a.javaClass.simpleName)
+                destruida(a)
+            }
         })
     }
 }
