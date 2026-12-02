@@ -15,6 +15,8 @@ class AppFoldersReadTest {
     @Test fun itemEstragadoNaoApagaAsOutras() {
         val boa = Folder("f1", "Filmes", listOf("a.b"))
         val t = AppFolders.Rules.write(listOf(boa)).removeSuffix("]") + ",\"lixo\",{\"id\":\"f2\"}]"
+        br.paulo.tvlauncher.observer.StoreSkips.drain()
         assertEquals(listOf(boa), AppFolders.Rules.read(t))
+        assertEquals("a Sofy fica sabendo", mapOf("app_folders" to 2), br.paulo.tvlauncher.observer.StoreSkips.drain())
     }
 }
