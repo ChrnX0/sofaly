@@ -330,7 +330,7 @@ object ComandosExtras {
         // A Sofy conserta sozinha (25/11/2026): `repair` = os casos e o que ela aprendeu; `repair_signal --es type ERROR
         // --es subject data:teste` injeta um sinal (teste); `repair_tick` roda uma batida agora.
         "repair" -> br.paulo.tvlauncher.observer.SofyRepairTv.reportJson(ctx).toString()
-        "repair_tick" -> { br.paulo.tvlauncher.observer.SofyRepairTv.tick(ctx); "batida pedida" }
+        "repair_tick" -> { br.paulo.tvlauncher.observer.SofyRepairBeat.tick(ctx); "batida pedida" }
         "repair_signal" -> {
             val t = br.paulo.tvlauncher.observer.SofyRepair.Type.entries.firstOrNull { it.name == i.getStringExtra("type") }
             val sub = i.getStringExtra("subject")

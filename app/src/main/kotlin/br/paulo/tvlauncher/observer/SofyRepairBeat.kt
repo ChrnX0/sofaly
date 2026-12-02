@@ -31,70 +31,23 @@ import java.util.Calendar
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * A parte Android de [SofyRepair]: de onde vêm os sinais, como cada ferramenta é aplicada e onde o estado fica.
+ * A batida de [SofyRepair] (parte Android que age): de onde vêm os sinais das sondas e do barramento e como cada
+ * ferramenta é aplicada. O registro de casos (sinal direto, "ação sem efeito", casos guardados, relatório) mora no
+ * :system, em [SofyRepairTv] (refatoração G, 01/12/2026); a batida lê e grava os casos por lá, nas mesmas prefs.
  *
  * Sinais (três portas, todas genéricas):
  *  1. SONDAS baratas a cada batida ([tick], ~2 min): acesso interno, acessibilidade, depuração sem fio, permissões, túnel.
- *  2. O BARRAMENTO: todo evento que qualquer parte do Sofaly emitir com ok = false vira sinal ([fromBus]). Uma parte
+ *  2. O BARRAMENTO: todo evento que qualquer parte do Sofaly emitir com ok = false vira sinal (SofyRepair.fromBus). Uma parte
  *     nova que conte "deu errado" já entra no ciclo, sem ninguém escrever receita.
- *  3. [signal]/[expect]: um botão ou tela diz "isto devia ter mudado e não mudou" (ação sem efeito).
+ *  3. SofyRepairTv.signal/expect: um botão ou tela diz "isto devia ter mudado e não mudou" (ação sem efeito).
  * Não mostra nada na tela (Paulo, 25/11/2026): diário da Sofy, barramento e relatório (painel/MCP).
  */
-object SofyRepairTv {
+object SofyRepairBeat {
     private const val TAG = "TvLauncher.SofyRepair"
-    private const val PREFS = "sofy_repair"
     /** Caso sem sonda (veio do barramento ou de um botão): "consertado" = meia hora sem o sinal voltar. */
     private const val QUIET_MS = 30 * 60_000L
     private val main = Handler(Looper.getMainLooper())
     @Volatile private var working = false
-
-    private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-
-    // ---------------------------------------------------------------- registros (B: cada parte declara)
-
-    /** Como reler um dado ("data:<nome>") do zero. Quem tem cache registra aqui. */
-    val refreshers = ConcurrentHashMap<String, (Context) -> Unit>()
-    /** Como desligar uma função que quebrou ("feature:<nome>" / "tile:<id>"). Devolve true se desligou. */
-    val switches = ConcurrentHashMap<String, (Context) -> Boolean>()
-
-    // ---------------------------------------------------------------- porta 3: sinal direto e ação sem efeito
-
-    fun signal(ctx: Context, type: Type, subject: String, detail: String = "", needs: Set<Need> = emptySet()) {
-        val app = ctx.applicationContext
-        Fundo.rodar("sofy-sinal") { runCatching { add(app, Signal(type, subject, System.currentTimeMillis(), detail.take(120), needs)) } }
-    }
-
-    /**
-     * Ação sem efeito: quem dispara uma ação diz o que devia ser verdade [afterMs] depois. Se [worked] der false, vira
-     * sinal NO_EFFECT com as dependências declaradas, e o conserto vai direto na causa.
-     */
-    fun expect(ctx: Context, subject: String, needs: Set<Need> = emptySet(), afterMs: Long = 4_000, worked: () -> Boolean) {
-        val app = ctx.applicationContext
-        main.postDelayed({
-            Fundo.rodar("sofy-efeito") {
-                val ok = runCatching { worked() }.getOrDefault(true)
-                if (!ok) add(app, Signal(Type.NO_EFFECT, subject, System.currentTimeMillis(), needs = needs))
-            }
-        }, afterMs)
-    }
-
-    /**
-     * Abri o app [pkg]: em [afterMs] ele tem que ter aparecido. Só confere com a acessibilidade ligada (é ela que vê a
-     * tela; sem ela não há como saber e é melhor não acusar). Assunto "app:<pacote>" (as ferramentas de app entram).
-     */
-    fun expectApp(ctx: Context, pkg: String, afterMs: Long = 8_000) {
-        if (pkg.isBlank() || TvAccessibility.service == null) return
-        val at = System.currentTimeMillis()
-        expect(ctx, "app:$pkg", emptySet(), afterMs) { TvAccessibility.service == null || (JanelaNaFrente.vistoEm[pkg] ?: 0L) >= at - 500 }
-    }
-
-    /** Abri uma tela (nossa ou do sistema) pelo [intent]: em [afterMs] o pacote dela tem que ter aparecido. */
-    fun expectScreen(ctx: Context, subject: String, intent: android.content.Intent, needs: Set<Need> = emptySet(), afterMs: Long = 6_000) {
-        if (TvAccessibility.service == null) return
-        val pkg = intent.component?.packageName ?: runCatching { ctx.packageManager.resolveActivity(intent, 0)?.activityInfo?.packageName }.getOrNull() ?: return
-        val at = System.currentTimeMillis()
-        expect(ctx, subject, needs, afterMs) { TvAccessibility.service == null || (JanelaNaFrente.vistoEm[pkg] ?: 0L) >= at - 500 }
-    }
 
     // ---------------------------------------------------------------- porta 1: sondas
 
@@ -131,8 +84,8 @@ object SofyRepairTv {
 
     init {
         // Como "reler do zero" cada função testada acima (REFRESH_DATA): pedir para ela se ajustar de novo.
-        refreshers["feature:panel"] = { br.paulo.tvlauncher.panel.PainelWeb.ajustar(it) }
-        refreshers["feature:mcp"] = { br.paulo.tvlauncher.mcp.McpServidor.ajustar(it) }
+        SofyRepairTv.refreshers["feature:panel"] = { br.paulo.tvlauncher.panel.PainelWeb.ajustar(it) }
+        SofyRepairTv.refreshers["feature:mcp"] = { br.paulo.tvlauncher.mcp.McpServidor.ajustar(it) }
     }
     private const val SHELL_DOWN_MS = 20 * 60_000L
 
@@ -140,63 +93,8 @@ object SofyRepairTv {
 
     // A regra (o que é defeito e que sinal vira) é pura: [SofyRepair.fromBus].
 
-    // ---------------------------------------------------------------- estado
-
-    @Synchronized private fun add(app: Context, s: Signal) {
-        val ev = SofyBusTv.events(app)
-        val antes = SofyBus.around(ev, s.at - 10 * 60_000L, s.at).filter { it.ok }.takeLast(6).map { "${it.key}${if (it.detail.isEmpty()) "" else "(${it.detail})"}" }
-        val before = loadCases(app)
-        val novo = before.none { it.key == SofyRepair.key(s.type, s.subject) && it.state == SofyRepair.State.OPEN }
-        saveCases(app, SofyRepair.onSignal(before, s, antes))
-        if (novo) {
-            Log.i(TAG, "caso: ${s.type} ${s.subject} ${s.detail}")
-            ObserverStore.logShadow(app, "repair_case", "${s.type.name} ${s.subject} ${s.detail}".trim())
-            runCatching { SofyFleetTv.snapshot(app, SofyRepair.key(s.type, s.subject)) }   // rede de Sofys: estado em faixas
-        }
-    }
-
-    /** Os casos guardados (para a rede de Sofys, [SofyFleetTv]). */
-    fun cases(ctx: Context): List<SofyRepair.Case> = loadCases(ctx)
-
-    private fun loadCases(ctx: Context): List<SofyRepair.Case> = runCatching {
-        val a = JSONArray(prefs(ctx).getString("cases", "[]"))
-        (0 until a.length()).mapNotNull { i -> caseOf(a.getJSONObject(i)) }
-    }.getOrDefault(emptyList())
-
-    private fun saveCases(ctx: Context, cs: List<SofyRepair.Case>) =
-        prefs(ctx).edit().putString("cases", JSONArray().apply { cs.takeLast(60).forEach { put(json(it)) } }.toString()).apply()
-
-    fun json(c: SofyRepair.Case): JSONObject = JSONObject()
-        .put("type", c.type.name).put("subject", c.subject).put("first", c.firstAt).put("last", c.lastAt).put("count", c.count)
-        .put("state", c.state.name).put("detail", c.detail)
-        .put("needs", JSONArray(c.needs.map { it.name })).put("context", JSONArray(c.context)).put("ai", JSONArray(c.aiPlan.map { it.name }))
-        .put("banned", JSONObject().apply { c.banned.forEach { (t, at) -> put(t.name, at) } })
-        .put("tried", JSONArray().apply { c.tried.forEach { put(JSONObject().put("tool", it.tool.name).put("at", it.at).put("result", it.result.name)) } })
-
-    fun caseOf(o: JSONObject): SofyRepair.Case? {
-        val type = Type.entries.firstOrNull { it.name == o.optString("type") } ?: return null
-        val subject = o.optString("subject").ifEmpty { return null }
-        fun strings(k: String) = o.optJSONArray(k)?.let { a -> (0 until a.length()).map { a.optString(it) } }.orEmpty()
-        val tried = o.optJSONArray("tried")?.let { a ->
-            (0 until a.length()).mapNotNull { i ->
-                val t = a.getJSONObject(i)
-                val tool = Tool.entries.firstOrNull { it.name == t.optString("tool") } ?: return@mapNotNull null
-                val r = SofyRepair.Result.entries.firstOrNull { it.name == t.optString("result") } ?: SofyRepair.Result.FAILED
-                SofyRepair.Attempt(tool, t.optLong("at"), r)
-            }
-        }.orEmpty()
-        return SofyRepair.Case(
-            SofyRepair.key(type, subject), type, subject,
-            strings("needs").mapNotNull { n -> Need.entries.firstOrNull { it.name == n } }.toSet(),
-            o.optLong("first"), o.optLong("last"), o.optInt("count", 1), tried,
-            SofyRepair.State.entries.firstOrNull { it.name == o.optString("state") } ?: SofyRepair.State.OPEN,
-            strings("context"), strings("ai").mapNotNull { n -> Tool.entries.firstOrNull { it.name == n } }, o.optString("detail"),
-            o.optJSONObject("banned")?.let { b -> b.keys().asSequence().mapNotNull { k -> Tool.entries.firstOrNull { it.name == k }?.let { it to b.optLong(k) } }.toMap() }.orEmpty(),
-        )
-    }
-
     private fun loadLearned(ctx: Context): SofyLearned = runCatching {
-        val o = JSONObject(prefs(ctx).getString("learned", "{}"))
+        val o = JSONObject(SofyRepairTv.prefs(ctx).getString("learned", "{}"))
         o.keys().asSequence().associateWith { f ->
             val m = o.getJSONObject(f)
             m.keys().asSequence().mapNotNull { t ->
@@ -210,15 +108,8 @@ object SofyRepairTv {
     private fun saveLearned(ctx: Context, l: SofyLearned) {
         val o = JSONObject()
         l.forEach { (f, m) -> o.put(f, JSONObject().apply { m.forEach { (t, s) -> put(t.name, JSONObject().put("ok", s.ok).put("fail", s.fail)) } }) }
-        prefs(ctx).edit().putString("learned", o.toString()).apply()
+        SofyRepairTv.prefs(ctx).edit().putString("learned", o.toString()).apply()
     }
-
-    /** Para o relatório (painel e MCP): os casos e o que ela aprendeu. */
-    fun reportJson(ctx: Context): JSONObject = JSONObject()
-        .put("cases", JSONArray().apply { loadCases(ctx).forEach { put(json(it)) } })
-        .put("learned", JSONObject(prefs(ctx).getString("learned", "{}") ?: "{}"))
-        .put("ai", runCatching { SofyAi.json(ctx) }.getOrNull() ?: JSONObject())
-        .put("waiting", JSONObject().apply { prefs(ctx).all.forEach { (k, v) -> if (k.startsWith("wait:")) put(k.removePrefix("wait:"), v.toString()) } })   // sem a chave (SofyAi.json não a põe)
 
     // ---------------------------------------------------------------- a batida
 
@@ -235,7 +126,7 @@ object SofyRepairTv {
         val pm = app.getSystemService(PowerManager::class.java)
         val idle = pm?.isInteractive == false || TvScreensaver.isOpen()
         val cal = Calendar.getInstance().apply { timeInMillis = now }
-        val p = prefs(app)
+        val p = SofyRepairTv.prefs(app)
         val runs = p.getString("runs", "").orEmpty().split(',').mapNotNull { it.toLongOrNull() }.filter { now - it < SofyRepair.HOUR }
         val indisponiveis = HashSet<Tool>()
         if (!SofyAi.configured(app)) indisponiveis += Tool.ASK_AI
@@ -243,7 +134,7 @@ object SofyRepairTv {
         return SofyRepair.Env(
             now, idle, NaoPerturbe.madrugada(cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE)),
             aiAvailable = SofyAi.configured(app), toolsLastHour = runs.size,
-            failsLastHour = loadCases(app).sumOf { c -> c.tried.count { now - it.at < SofyRepair.HOUR && it.tool != Tool.REPORT && it.tool != Tool.ASK_AI &&
+            failsLastHour = SofyRepairTv.loadCases(app).sumOf { c -> c.tried.count { now - it.at < SofyRepair.HOUR && it.tool != Tool.REPORT && it.tool != Tool.ASK_AI &&
                 (it.result == SofyRepair.Result.NOT_FIXED || it.result == SofyRepair.Result.FAILED) } },
             lastRunAt = runs.maxOrNull() ?: 0L,
             lastLauncherRestart = p.getLong("launcher_restart", 0L), lastReboot = p.getLong("reboot", 0L),
@@ -255,16 +146,16 @@ object SofyRepairTv {
         val now = System.currentTimeMillis()
         // 1. sondas
         val ruins = probes.filter { runCatching { it.bad(app) }.getOrDefault(false) }
-        for (pr in ruins) add(app, Signal(pr.type, pr.subject, now))
+        for (pr in ruins) SofyRepairTv.add(app, Signal(pr.type, pr.subject, now))
         // 2. barramento (só o que ainda não foi lido)
-        val p = prefs(app)
+        val p = SofyRepairTv.prefs(app)
         val lidoAte = p.getLong("bus_read", now - SofyRepair.HOUR)
-        SofyBusTv.events(app).filter { it.at > lidoAte && it.at <= now }.mapNotNull { SofyRepair.fromBus(it) }.forEach { add(app, it) }
+        SofyBusTv.events(app).filter { it.at > lidoAte && it.at <= now }.mapNotNull { SofyRepair.fromBus(it) }.forEach { SofyRepairTv.add(app, it) }
         p.edit().putLong("bus_read", now).apply()
 
         var learned = loadLearned(app)
         // Casos falsos (SofyRepair.phantom): saem antes da poda, levando o aprendizado que fizeram e os avisos de espera.
-        val (semFalsos, aprendidoLimpo) = SofyRepair.cleanPhantoms(loadCases(app), learned)
+        val (semFalsos, aprendidoLimpo) = SofyRepair.cleanPhantoms(SofyRepairTv.loadCases(app), learned)
         if (aprendidoLimpo !== learned) { learned = aprendidoLimpo; saveLearned(app, learned); Log.i(TAG, "casos falsos limpos") }
         p.all.keys.filter { it.startsWith("wait:") && SofyRepair.phantomKey(it.removePrefix("wait:")) }
             .takeIf { it.isNotEmpty() }?.let { ks -> p.edit().apply { ks.forEach { remove(it) } }.apply() }
@@ -309,7 +200,7 @@ object SofyRepairTv {
             SofyRepair.onLoop(c, t, now)
         }
         saveLearned(app, learned)
-        saveCases(app, cases)
+        SofyRepairTv.saveCases(app, cases)
 
         // 3b. de madrugada, com a TV parada: confere uma tela nossa (parte C). Não gasta a batida: é noite, não há fila.
         runCatching { SofyScreenCheckTv.talvez(app) }.onFailure { Log.w(TAG, "telas: $it") }
@@ -331,8 +222,8 @@ object SofyRepairTv {
             // Ferramenta sem alvo neste assunto (nenhum leitor de dado/chave registrado) não entra: falharia sempre e
             // viraria laço, que reabre a IA, que sugere a mesma ferramenta (Sala 25/11: norm:ai_drill2 x14 perguntas).
             val semAlvo = buildSet {
-                if (!refreshers.containsKey(c.subject)) add(Tool.REFRESH_DATA)
-                if (!switches.containsKey(c.subject)) add(Tool.DISABLE_FEATURE)
+                if (!SofyRepairTv.refreshers.containsKey(c.subject)) add(Tool.REFRESH_DATA)
+                if (!SofyRepairTv.switches.containsKey(c.subject)) add(Tool.DISABLE_FEATURE)
             }
             val passo = SofyRepair.next(c, learned, e.copy(unavailable = e.unavailable + semAlvo))
             if (passo is SofyRepair.Step.Wait) { noteWait(app, c, passo); continue }
@@ -361,7 +252,7 @@ object SofyRepairTv {
             if (applied == true && (step.tool == Tool.RESTART_LAUNCHER || step.tool == Tool.REBOOT)) break
             var novo = SofyRepair.onRun(c, step.tool, now, applied == true)
             if (step.tool == Tool.ASK_AI) novo = SofyRepair.withAiPlan(novo, aiPlan)
-            saveCases(app, loadCases(app).map { if (it.key == c.key) novo else it })
+            SofyRepairTv.saveCases(app, SofyRepairTv.loadCases(app).map { if (it.key == c.key) novo else it })
             // Só ferramenta de verdade conta no ritmo (registrar e perguntar à IA não mexem na TV).
             if (step.tool != Tool.REPORT && step.tool != Tool.ASK_AI) {
                 val runs = (p.getString("runs", "").orEmpty().split(',').mapNotNull { it.toLongOrNull() }.filter { now - it < SofyRepair.HOUR } + now)
@@ -380,7 +271,7 @@ object SofyRepairTv {
     private fun noteWait(app: Context, c: SofyRepair.Case, w: SofyRepair.Step.Wait) {
         val ate = if (w.until > 0) " (até " + java.text.SimpleDateFormat("HH:mm", java.util.Locale.ROOT).format(java.util.Date(w.until)) + ")" else ""
         val txt = "${w.tool.name.lowercase()}: ${w.why}$ate"
-        val p = prefs(app)
+        val p = SofyRepairTv.prefs(app)
         if (p.getString("wait:${c.key}", null) == txt) return
         p.edit().putString("wait:${c.key}", txt).apply()
         Log.i(TAG, "${c.subject} esperando ($txt)")
@@ -392,8 +283,8 @@ object SofyRepairTv {
     /** Só o que interrompe passa pelo freio: reiniciar o launcher, a TV ou fechar um app. */
     private fun brakeFor(app: Context, c: SofyRepair.Case, tool: Tool): String? {
         val last = when (tool) {
-            Tool.RESTART_LAUNCHER -> prefs(app).getLong("launcher_restart", 0L)
-            Tool.REBOOT -> prefs(app).getLong("reboot", 0L)
+            Tool.RESTART_LAUNCHER -> SofyRepairTv.prefs(app).getLong("launcher_restart", 0L)
+            Tool.REBOOT -> SofyRepairTv.prefs(app).getLong("reboot", 0L)
             // Todo app: um de música tocando por trás do protetor também é "quem assiste" (revisão do #759).
             Tool.RESTART_APP -> 0L
             else -> return null
@@ -414,23 +305,23 @@ object SofyRepairTv {
             Tool.RELIGHT_WIRELESS_DEBUG -> { Privilegio.religarDepuracaoSemFio(app); true }
             Tool.RECONNECT_SHELL -> { TvShell.ensure(app, "Sofy", evenIfFine = true); TvShell.run(app, "echo ok", 30_000)?.contains("ok") == true }
             Tool.REPAIR_SHELL -> if (AutoPairing.maybe(app, SaudeAcesso.shellDownMs(app))) true else null
-            Tool.RESTART_TUNNEL -> { prefs(app).edit().putLong("tunnel_restart", System.currentTimeMillis()).apply(); TunelTailscale.reiniciar(); true }
-            Tool.REFRESH_DATA -> refreshers[c.subject]?.let { it(app); true } ?: false
+            Tool.RESTART_TUNNEL -> { SofyRepairTv.prefs(app).edit().putLong("tunnel_restart", System.currentTimeMillis()).apply(); TunelTailscale.reiniciar(); true }
+            Tool.REFRESH_DATA -> SofyRepairTv.refreshers[c.subject]?.let { it(app); true } ?: false
             Tool.FREE_MEMORY -> PainelSaude.liberar(app) != null
             Tool.RESTART_APP -> pkg != null && pkg != app.packageName && (JanelaNaFrente.pacote != pkg || env(app, System.currentTimeMillis()).idle) &&
                 TvShell.run(app, "am force-stop $pkg", 15_000) != null
             Tool.CLEAR_APP_CACHE -> pkg != null && pkg != app.packageName &&
                 TvShell.run(app, "pm clear --cache-only $pkg", 20_000)?.contains("Success") == true
-            Tool.DISABLE_FEATURE -> switches[c.subject]?.invoke(app) ?: false
+            Tool.DISABLE_FEATURE -> SofyRepairTv.switches[c.subject]?.invoke(app) ?: false
             Tool.RESTART_LAUNCHER -> {
-                prefs(app).edit().putLong("launcher_restart", System.currentTimeMillis()).commit()   // commit: o processo morre abaixo
+                SofyRepairTv.prefs(app).edit().putLong("launcher_restart", System.currentTimeMillis()).commit()   // commit: o processo morre abaixo
                 // Marca a tentativa antes de morrer (o processo novo confere se o sinal sumiu).
                 saveCasesNow(app, c, tool)
                 main.postDelayed({ android.os.Process.killProcess(android.os.Process.myPid()) }, 500)
                 true
             }
             Tool.REBOOT -> {
-                prefs(app).edit().putLong("reboot", System.currentTimeMillis()).commit()
+                SofyRepairTv.prefs(app).edit().putLong("reboot", System.currentTimeMillis()).commit()
                 saveCasesNow(app, c, tool)
                 TvOwner.reboot(app) == null
             }
@@ -453,6 +344,6 @@ object SofyRepairTv {
     /** Antes de matar o processo: grava a tentativa já, senão ela se perde com ele. */
     private fun saveCasesNow(app: Context, c: SofyRepair.Case, tool: Tool) {
         val novo = SofyRepair.onRun(c, tool, System.currentTimeMillis(), true)
-        prefs(app).edit().putString("cases", JSONArray().apply { loadCases(app).map { if (it.key == c.key) novo else it }.forEach { put(json(it)) } }.toString()).commit()
+        SofyRepairTv.prefs(app).edit().putString("cases", JSONArray().apply { SofyRepairTv.loadCases(app).map { if (it.key == c.key) novo else it }.forEach { put(SofyRepairTv.json(it)) } }.toString()).commit()
     }
 }

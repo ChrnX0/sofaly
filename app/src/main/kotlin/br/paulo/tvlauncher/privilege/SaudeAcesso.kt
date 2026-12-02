@@ -193,7 +193,7 @@ object SaudeAcesso {
             }
         }
         // A Sofy percebe e conserta sozinha (SofyRepairTv, 25/11/2026): sondas baratas aqui; o trabalho vai para fora da tela.
-        br.paulo.tvlauncher.observer.SofyRepairTv.tick(app)
+        br.paulo.tvlauncher.observer.SofyRepairBeat.tick(app)
         talvezAvisar(app)
     }
 
