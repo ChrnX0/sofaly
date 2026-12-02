@@ -1,5 +1,8 @@
 package br.paulo.tvlauncher.web
 
+import org.json.JSONArray
+import org.json.JSONObject
+
 /**
  * Abas do navegador (02/12/2026). Porquê: ler uma notícia e abrir o vídeo dela, ou comparar dois sites, obriga a perder a
  * página de antes; BrowseHere e TV Bro têm abas. Para quê: ter até [MAX] páginas abertas e voltar a cada uma onde parou.
@@ -36,6 +39,38 @@ object BrowserTabs {
 
     /** Troca a ativa; id que não existe não muda nada. */
     fun select(s: State, id: Int): State = if (s.tabs.any { it.id == id }) s.copy(activeId = id) else s
+
+    /**
+     * As abas em texto, para o Android guardar quando recria a tela (revisão 02/12/2026, achado F4: o processo :browser
+     * morria por falta de memória com o vídeo no player e, na volta, todas as abas sumiam). Só endereço e título; o
+     * histórico de cada uma vai à parte, no Bundle do WebView.
+     */
+    fun toJson(s: State): String = JSONObject()
+        .put("active", s.activeId).put("next", s.nextId)
+        .put("tabs", JSONArray().apply { s.tabs.forEach { put(JSONObject().put("id", it.id).put("url", it.url).put("title", it.title)) } })
+        .toString()
+
+    /**
+     * Volta do texto de [toJson]. Texto estragado, sem abas, com endereço que não é http/https, ids repetidos ou ativa que
+     * não existe = null (a tela começa do zero, como antes). Mais de [MAX] abas fica nas primeiras [MAX].
+     */
+    fun fromJson(json: String?): State? {
+        if (json.isNullOrBlank()) return null
+        return runCatching {
+            val o = JSONObject(json)
+            val a = o.getJSONArray("tabs")
+            val tabs = (0 until minOf(a.length(), MAX)).map {
+                val t = a.getJSONObject(it)
+                Tab(t.getInt("id"), t.getString("url"), t.optString("title").ifEmpty { BrowserRules.siteName(t.getString("url")) })
+            }
+            if (tabs.isEmpty() || tabs.any { it.id <= 0 || !BrowserRules.allowed(it.url) }) return null
+            if (tabs.map { it.id }.toSet().size != tabs.size) return null
+            val ativa = o.getInt("active")
+            if (tabs.none { it.id == ativa }) return null
+            val proximo = maxOf(o.optInt("next", 0), tabs.maxOf { it.id } + 1)
+            State(tabs, ativa, proximo)
+        }.getOrNull()
+    }
 
     /**
      * Fecha uma aba. A última não fecha (o navegador sempre tem uma página). Fechando a ativa, a vizinha da direita

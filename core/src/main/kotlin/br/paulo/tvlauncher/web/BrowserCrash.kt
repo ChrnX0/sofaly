@@ -1,17 +1,34 @@
 package br.paulo.tvlauncher.web
 
 /**
- * Página que derruba o motor do navegador (02/12/2026). Porquê: numa TV de 32 bits com pouca memória o Android mata
- * o processo de desenho da página; sem tratamento o WebView derruba o navegador inteiro e o usuário volta à tela inicial sem
- * saber o que houve (queixa repetida dos rivais: "o site fecha o navegador"). Para quê: o navegador se refaz sozinho na
- * mesma página. Como: [reabrir] diz o endereço para reabrir; se a mesma tela já caiu há menos de [JANELA_MS], volta à página
- * inicial em vez de entrar em ciclo de quedas. Só lógica, sem Android: BrowserCrashTest confere.
+ * Queda do renderizador do WebView (02/12/2026, achado F2; junta as duas versões feitas no mesmo dia). Porquê: numa TV
+ * de 2 GB (ou de 32 bits) uma página pesada estoura a memória e o Android mata o processo de desenho da página; sem tratar
+ * onRenderProcessGone, o WebView derruba o processo :browser inteiro (todas as abas), o usuário volta à tela inicial sem
+ * saber o que houve ("o site fecha o navegador", queixa repetida dos rivais) e a queda nativa ainda conta para marcar a
+ * versão do launcher como ruim. Para quê: a tela troca o WebView morto por um novo e reabre a mesma página; se ela cai de
+ * novo em seguida, para de recarregar (sem laço): vai uma vez à página inicial e, se até ela cair, fica em branco com o
+ * aviso. Lógica pura, testada em BrowserCrashTest.
  */
 object BrowserCrash {
-    const val JANELA_MS = 30_000L
+    /** Janela em que as quedas contam juntas. */
+    const val WINDOW_MS = 60_000L
+    /** Quedas na janela que ainda recarregam a página; a seguinte vai à página inicial, e as outras só mostram o aviso. */
+    const val MAX_RELOADS = 2
 
-    /** [ultimaQuedaMs] = instante da queda anterior (0 = nenhuma). */
-    fun reabrir(ultimaQuedaMs: Long, agoraMs: Long, urlAtual: String, inicio: String): String =
-        if (ultimaQuedaMs > 0 && agoraMs - ultimaQuedaMs in 0 until JANELA_MS) inicio
-        else urlAtual.ifBlank { inicio }
+    /** As quedas ainda na janela, já com a de agora ([now]); relógio que voltou atrás descarta as antigas. */
+    fun record(times: List<Long>, now: Long): List<Long> = times.filter { now - it in 0 until WINDOW_MS } + now
+
+    /** Recarrega a página depois desta queda? [times] é o que [record] devolveu. */
+    fun reload(times: List<Long>): Boolean = times.size <= MAX_RELOADS
+
+    /**
+     * O endereço a abrir depois desta queda ([times] é o que [record] devolveu): a mesma página ([current]) enquanto
+     * [reload] deixa (sem endereço, a página inicial [start]); esgotadas as recargas, a página inicial uma vez; depois
+     * disso null (nada a abrir: fica em branco com o aviso, para a própria página inicial que cai não virar um laço).
+     */
+    fun reopen(times: List<Long>, current: String, start: String): String? = when {
+        reload(times) -> current.ifBlank { start }
+        times.size == MAX_RELOADS + 1 -> start
+        else -> null
+    }
 }

@@ -27,4 +27,5 @@
     <string name="tm_crono_comecou">Секундомер запущен: он виден на главном экране</string>
     <string name="tm_crono_marcou">Секундомер остановлен на %1$s</string>
     <string name="som_canal">Последний канал ТВ</string>
+    <string name="tela_relogio_sem_dono">Без Device Owner часы телевизора не заблокированы: изменив дату или время, это можно обойти</string>
 </resources>

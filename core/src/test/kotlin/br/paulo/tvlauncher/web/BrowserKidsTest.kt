@@ -56,4 +56,68 @@ class BrowserKidsTest {
         assertTrue(BrowserKids.parse(null).isEmpty())
         assertEquals(setOf("a.com"), BrowserKids.parse("""["www.A.com","semponto",""]"""))
     }
+
+    // ---- quadros de dentro (iframe), achado F7
+
+    private val html = mapOf("Accept" to "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
+
+    @Test fun quadroDeSiteForaDaListaNoModoInfantilEhBloqueado() {
+        assertTrue(BrowserKids.blocksSubframe(true, lista, "https://jogos-gratis.net/embed", false, html))
+        assertTrue(BrowserKids.blocksSubframe(true, lista, "https://jogos-gratis.net/", false, mapOf("sec-fetch-dest" to "iframe")))
+    }
+
+    @Test fun quadroDoSiteLiberadoOuSubdominioCarrega() {
+        assertFalse(BrowserKids.blocksSubframe(true, lista, "https://www.youtube.com/embed/abc", false, html))
+        assertFalse(BrowserKids.blocksSubframe(true, lista, "https://jogos.turmadamonica.com.br/x", false, html))
+    }
+
+    @Test fun semModoInfantilOuPaginaPrincipalNuncaBloqueiaAqui() {
+        assertFalse(BrowserKids.blocksSubframe(false, lista, "https://jogos-gratis.net/", false, html))
+        // A página principal tem o aviso com PIN (shouldOverrideUrlLoading); aqui não pode virar página vazia muda.
+        assertFalse(BrowserKids.blocksSubframe(true, lista, "https://jogos-gratis.net/", true, html))
+    }
+
+    @Test fun imagemScriptEVideoDeOutroSiteSeguem() {
+        assertFalse(BrowserKids.blocksSubframe(true, lista, "https://cdn.outro.net/a.js", false, mapOf("Accept" to "*/*")))
+        assertFalse(BrowserKids.blocksSubframe(true, lista, "https://cdn.outro.net/a.png", false, mapOf("Accept" to "image/avif,image/webp,*/*")))
+        assertFalse(BrowserKids.blocksSubframe(true, lista, "https://cdn.outro.net/v.m3u8", false, null))
+        assertFalse(BrowserKids.blocksSubframe(true, lista, "https://cdn.outro.net/v.mp4", false, emptyMap()))
+    }
+
+    @Test fun esquemaQueNaoEhHttpNaoPassaPorAqui() {
+        assertFalse(BrowserKids.blocksSubframe(true, lista, "about:blank", false, html))
+        assertFalse(BrowserKids.blocksSubframe(true, lista, "data:text/html,oi", false, html))
+    }
+
+    @Test fun documentoPeloAcceptOuPeloSecFetchDest() {
+        assertTrue(BrowserKids.isDocument(mapOf("ACCEPT" to "application/xhtml+xml")))
+        assertTrue(BrowserKids.isDocument(mapOf("Sec-Fetch-Dest" to "document")))
+        assertFalse(BrowserKids.isDocument(mapOf("Sec-Fetch-Dest" to "image")))
+        assertFalse(BrowserKids.isDocument(mapOf("Accept" to "application/json")))
+    }
+
+    // Revisão 02/12/2026 (achado F1): o modo infantil que liga com o navegador na frente.
+    @Test fun mudancaDoModoInfantil() {
+        assertEquals(BrowserKids.Change.JUST_ON, BrowserKids.change(before = false, now = true))
+        assertEquals(BrowserKids.Change.STILL_ON, BrowserKids.change(before = true, now = true))
+        assertEquals(BrowserKids.Change.OFF, BrowserKids.change(before = true, now = false))
+        assertEquals(BrowserKids.Change.OFF, BrowserKids.change(before = false, now = false))
+    }
+
+    @Test fun soOArquivoDasRegrasAcordaATela() {
+        assertTrue(BrowserKids.isRulesFile("parental.json"))
+        assertFalse(BrowserKids.isRulesFile("parental.json.123456.tmp"))   // o temporário antes de renomear
+        assertFalse(BrowserKids.isRulesFile("favoritos.json"))
+        assertFalse(BrowserKids.isRulesFile(null))
+    }
+
+    // Revisão 02/12/2026: o :browser morto e recriado já no modo infantil não traz o histórico dos pais.
+    @Test fun historicoGuardadoSoVoltaSeOModoInfantilNaoMudou() {
+        assertTrue(BrowserKids.keepSavedHistories(savedKids = false, kidsNow = false))
+        assertTrue(BrowserKids.keepSavedHistories(savedKids = true, kidsNow = true))
+        assertTrue(BrowserKids.keepSavedHistories(savedKids = true, kidsNow = false))
+        assertFalse(BrowserKids.keepSavedHistories(savedKids = false, kidsNow = true))
+        assertFalse(BrowserKids.keepSavedHistories(savedKids = null, kidsNow = true))
+        assertTrue(BrowserKids.keepSavedHistories(savedKids = null, kidsNow = false))
+    }
 }

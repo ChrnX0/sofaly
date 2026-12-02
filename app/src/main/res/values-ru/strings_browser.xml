@@ -25,6 +25,7 @@
     <string name="browser_kids_pin">Родительский PIN, чтобы разрешить этот сайт</string>
     <string name="browser_insecure">Не защищено · %1$s</string>
     <string name="browser_ssl_error">%1$s: недействительный сертификат, страница заблокирована</string>
+    <string name="browser_page_crashed">%1$s перестала работать (слишком тяжёлая для телевизора)</string>
     <string name="browser_send_phone">Отправить на телефон</string>
     <string name="browser_send_phone_msg">Наведите камеру телефона на код, чтобы открыть %1$s на нём.</string>
     <string name="browser_send_phone_none">Сначала откройте страницу</string>

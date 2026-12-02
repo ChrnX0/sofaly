@@ -27,4 +27,5 @@
     <string name="tm_crono_comecou">เริ่มนาฬิกาจับเวลาแล้ว: แสดงบนหน้าจอหลัก</string>
     <string name="tm_crono_marcou">นาฬิกาจับเวลาหยุดที่ %1$s</string>
     <string name="som_canal">ช่องทีวีสดล่าสุด</string>
+    <string name="tela_relogio_sem_dono">หากไม่มี Device Owner นาฬิกาของทีวีจะไม่ถูกล็อก: การเปลี่ยนวันที่หรือเวลาอาจหลบเลี่ยงได้</string>
 </resources>

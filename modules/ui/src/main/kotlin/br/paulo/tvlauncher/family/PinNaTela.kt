@@ -1,7 +1,6 @@
 package br.paulo.tvlauncher.family
 
 import android.app.Activity
-import android.content.Context
 import android.util.TypedValue
 import android.widget.Toast
 import br.paulo.tvlauncher.CaixaTv
@@ -23,18 +22,12 @@ import br.paulo.tvlauncher.panel.PinSeguro
  * acessibilidade não confirmam. O "Concluído" do teclado na tela não dá para provar de onde veio: ele só leva o foco ao OK.
  */
 object PinNaTela {
-    private fun prefs(ctx: Context) = ctx.getSharedPreferences(Prefs.CONFIG_PIN, Context.MODE_PRIVATE)
-    private fun ler(ctx: Context) = prefs(ctx).let { TentativasPin.Estado(it.getInt("erros", 0), it.getLong("ate", 0), it.getLong("ultimo", 0)) }
-    private fun gravar(ctx: Context, e: TentativasPin.Estado) =
-        prefs(ctx).edit().putInt("erros", e.erros).putLong("ate", e.bloqueadoAte).putLong("ultimo", e.ultimoErro).apply()
-            .also { PinTrail.saved(ctx, Prefs.CONFIG_PIN, e) }   // a Sofy confere se o contador volta para trás
-
     /** [aoCancelar]: o diálogo fechou sem acertar (Cancelar, BACK, PIN errado ou sem PIN definido). */
     fun pedir(tela: Activity, titulo: String, aoCancelar: (() -> Unit)? = null, soControle: Boolean = false, aoAcertar: () -> Unit) {
         var acertou = false
         fun aviso(t: String) = Toast.makeText(tela, t, Toast.LENGTH_LONG).show()
         if (!PainelArmazem.temPin(tela)) { aviso(tela.getString(R.string.emp_sem_pin)); aoCancelar?.invoke(); return }
-        val espera = TentativasPin.espera(ler(tela), System.currentTimeMillis())
+        val espera = PinCounter.waitMs(tela, Prefs.CONFIG_PIN)
         if (espera > 0) { aviso(tela.getString(R.string.player_pin_espere, TentativasPin.minutos(espera))); aoCancelar?.invoke(); return }
         val dp = { v: Int -> TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), tela.resources.displayMetrics).toInt() }
         val campo = android.widget.EditText(tela).apply {
@@ -46,14 +39,15 @@ object PinNaTela {
             contentDescription = hint   // PIN não é lido: o leitor de tela diz o nome do campo
         }
         fun conferir(pin: String) = Fundo.rodar("pin-na-tela") {
-            val certo = PainelArmazem.conferirPin(tela, pin)
+            val pinCerto = PainelArmazem.conferirPin(tela, pin)
+            // Só o PIN dos pais vale aqui. Grava antes de voltar à tela: fechar logo depois de errar não apaga o erro.
+            // null = a espera começou depois que a caixa abriu: nenhum PIN vale (nem o certo), e o aviso diz quanto falta.
+            val certo = PinCounter.checked(tela, Prefs.CONFIG_PIN, parents = pinCerto, family = false) != null && pinCerto
             tela.runOnUiThread {
                 if (tela.isDestroyed || tela.isFinishing) return@runOnUiThread
-                if (certo) { acertou = true; gravar(tela, TentativasPin.acertou()); aoAcertar() }
+                if (certo) { acertou = true; aoAcertar() }
                 else {
-                    val e = TentativasPin.errou(ler(tela), System.currentTimeMillis())
-                    gravar(tela, e)
-                    val falta = TentativasPin.espera(e, System.currentTimeMillis())
+                    val falta = PinCounter.waitMs(tela, Prefs.CONFIG_PIN)
                     aviso(if (falta > 0) tela.getString(R.string.player_pin_espere, TentativasPin.minutos(falta)) else tela.getString(R.string.player_pin_errado))
                     aoCancelar?.invoke()
                 }

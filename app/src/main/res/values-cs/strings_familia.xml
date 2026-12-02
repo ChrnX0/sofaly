@@ -27,4 +27,5 @@
     <string name="tm_crono_comecou">Stopky spuštěny: zobrazují se na domovské obrazovce</string>
     <string name="tm_crono_marcou">Stopky zastaveny na %1$s</string>
     <string name="som_canal">Poslední kanál Živé TV</string>
+    <string name="tela_relogio_sem_dono">Bez Device Owner nejsou hodiny televize zamčené: změnou data nebo času to lze obejít</string>
 </resources>

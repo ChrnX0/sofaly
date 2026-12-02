@@ -310,7 +310,13 @@ class SleepingHome(private val ctx: Context) {
     private var resumos: List<Triple<String, String, String>> = emptyList()
     private fun lerResumos(): List<Triple<String, String, String>> = listOfNotNull(
         runCatching { br.paulo.tvlauncher.Retrospectiva.cartao(ctx) }.getOrNull(),
-        runCatching { br.paulo.tvlauncher.family.RetrospectivaAno.cartao(ctx) }.getOrNull())
+        runCatching { br.paulo.tvlauncher.family.RetrospectivaAno.cartao(ctx) }.getOrNull(),
+        // Os mesmos dois avisos passivos da Ilha da home (Ideias 93 e 12), que a doc prometia "para a HOME e o protetor":
+        // aniversário de hoje/amanhã e o próximo jogo do "Meu time" (só com o cartão de placar ligado).
+        runCatching { br.paulo.tvlauncher.alarm.Aniversarios.resumo(br.paulo.tvlauncher.alarm.Aniversarios.textos(ctx)) }.getOrNull()
+            ?.let { Triple(ctx.getString(R.string.an_rotulo), it, "") },
+        runCatching { if (br.paulo.tvlauncher.settings.Extras.ligado(ctx, br.paulo.tvlauncher.settings.Extras.Chave.CARTAO_PLACAR)) br.paulo.tvlauncher.LembretesTv.proximoJogo(ctx) else null }.getOrNull()
+            ?.let { Triple(ctx.getString(R.string.cpr_jogo), it, "") })
 
     /**
      * Recados da família não lidos (Brainstorm item 10, 26/11/2026): o README promete o mural no descanso e ele não

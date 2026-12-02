@@ -25,6 +25,7 @@
     <string name="browser_kids_pin">PIN-ul părinților pentru a permite acest site</string>
     <string name="browser_insecure">Nesigur · %1$s</string>
     <string name="browser_ssl_error">%1$s: certificat nevalid, pagină blocată</string>
+    <string name="browser_page_crashed">%1$s a încetat să funcționeze (prea grea pentru televizor)</string>
     <string name="browser_send_phone">Trimite pe telefon</string>
     <string name="browser_send_phone_msg">Îndreaptă camera telefonului spre cod ca să deschizi %1$s acolo.</string>
     <string name="browser_send_phone_none">Deschide mai întâi o pagină web</string>

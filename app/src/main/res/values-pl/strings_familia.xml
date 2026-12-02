@@ -27,4 +27,5 @@
     <string name="tm_crono_comecou">Stoper uruchomiony: widać go na ekranie głównym</string>
     <string name="tm_crono_marcou">Stoper zatrzymany na %1$s</string>
     <string name="som_canal">Ostatni kanał telewizji na żywo</string>
+    <string name="tela_relogio_sem_dono">Bez Device Owner zegar telewizora nie jest zablokowany: zmiana daty lub godziny pozwala to obejść</string>
 </resources>

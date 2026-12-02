@@ -109,6 +109,11 @@ object SofyLessons {
         BROWSER_MEMORY_HIGH(null),
         /** Abriu uma segunda tela do navegador por cima da primeira, e as abas pareceram sumir (#1005). Em sombra. */
         BROWSER_SECOND_SCREEN(null),
+        /**
+         * O renderizador de uma página do navegador morreu (página pesada estourou a memória, ou o sistema o matou) e a tela
+         * trocou o WebView em vez de cair o :browser inteiro (revisão 02/12/2026, achado F2). Vem pelo barramento. Em sombra.
+         */
+        BROWSER_RENDERER_GONE(null),
         /** Uma tela foi recriada por mudança de configuração (#992: o controle desconectou). Detalhe: a tela. Em sombra. */
         SCREEN_RECREATED(null),
         /**
@@ -329,7 +334,7 @@ object SofyLessons {
 
     /** Eventos do barramento que já são a lição (vêm de outro processo, que não pode gravar o livro). */
     val BUS_LESSONS = mapOf("kids_site_loaded" to Lesson.KIDS_SITE_LOADED, "browser_memory_high" to Lesson.BROWSER_MEMORY_HIGH,
-        "browser_second_screen" to Lesson.BROWSER_SECOND_SCREEN)
+        "browser_second_screen" to Lesson.BROWSER_SECOND_SCREEN, "browser_renderer_gone" to Lesson.BROWSER_RENDERER_GONE)
 
     fun busLessons(events: List<SofyBus.Event>): List<Pair<Long, Lesson>> =
         events.filter { it.source == SofyBus.Source.SOFY }.mapNotNull { e -> BUS_LESSONS[e.kind]?.let { e.at to it } }

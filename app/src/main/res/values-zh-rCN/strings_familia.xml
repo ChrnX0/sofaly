@@ -27,4 +27,5 @@
     <string name="tm_crono_comecou">秒表已开始：显示在主屏幕上</string>
     <string name="tm_crono_marcou">秒表停在 %1$s</string>
     <string name="som_canal">上次看的直播频道</string>
+    <string name="tela_relogio_sem_dono">没有 Device Owner 时电视的时钟不会被锁定：更改日期或时间就能绕过</string>
 </resources>

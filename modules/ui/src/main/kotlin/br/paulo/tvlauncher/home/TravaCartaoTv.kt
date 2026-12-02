@@ -48,7 +48,9 @@ object TravaCartaoTv {
     fun janela(servico: AccessibilityService, pacote: CharSequence?, classe: CharSequence?) {
         val p = pacote?.toString() ?: return
         if (p == servico.packageName) {
-            if (classe?.toString() in INICIAIS) liberados.clear()
+            // A tela inicial voltou para a frente: a próxima janela do app travado é uma abertura nova, não a 2ª janela
+            // da mesma (caça 02/12/2026: abrir de novo em menos de 2 s caía no "repetida" e o app abria sem PIN).
+            if (classe?.toString() in INICIAIS) { liberados.clear(); ultimoPacote = null }
             return
         }
         if (!barrar(p, CardMenu.locked(servico), liberados.toSet())) return
