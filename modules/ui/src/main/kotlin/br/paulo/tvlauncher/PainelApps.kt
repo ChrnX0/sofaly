@@ -152,7 +152,7 @@ object PainelApps {
         icones.get(etiqueta)?.let { return it to etiqueta }
         val pm = ctx.packageManager
         // O ícone do app; se o Android não conseguir carregar, o ícone genérico.
-        val d = try { ai.loadIcon(pm) } catch (e: Exception) { pm.defaultActivityIcon }
+        val d = try { Images.systemIcon("PainelApps", pm, ai) } catch (e: Exception) { Images.systemDefaultIcon("PainelApps", pm) }
         val bmp = Images.create("PainelApps", ICONE_PX, ICONE_PX, Bitmap.Config.ARGB_8888)
         d.setBounds(0, 0, ICONE_PX, ICONE_PX)
         d.draw(Canvas(bmp))

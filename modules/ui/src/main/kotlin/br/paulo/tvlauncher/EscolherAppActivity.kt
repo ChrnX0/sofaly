@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.content.Intent
@@ -46,7 +47,7 @@ class EscolherAppActivity : Activity() {
                 gravity = Gravity.CENTER_VERTICAL
                 setPaddingRelative(dp(16), dp(10), dp(16), dp(10))
                 isFocusable = true
-                addView(ImageView(this@EscolherAppActivity).apply { setImageDrawable(app.loadIcon(pm)) },
+                addView(ImageView(this@EscolherAppActivity).apply { setImageDrawable(Images.systemIcon("EscolherAppActivity", pm, app)) },
                     LinearLayout.LayoutParams(dp(40), dp(40)).apply { marginEnd = dp(16) })
                 addView(nome)
                 Estilo.focoLinha(this, nome to Estilo.Papel.CORPO)

@@ -454,6 +454,16 @@ object GlassBackground {
         return GlassDrawable(bmp)
     }
 
+    /**
+     * Memória apertada (LauncherApp.onTrimMemory, refatoração G etapa 5, 02/12/2026): esquece as fotos guardadas. Só solta
+     * a referência, NUNCA recycle(): o [GlassDrawable] de uma tela aberta segura o bitmap dele e continua desenhando; a
+     * próxima tela lê do asset de novo ([of]/[nitida] refazem quando falta).
+     */
+    fun soltar() {
+        synchronized(cache) { cache.clear() }
+        synchronized(nitidas) { nitidas.clear() }
+    }
+
     /** Desfoque de caixa separável, [PASSADAS] vezes, num bitmap pequeno. Devolve um bitmap novo (o original é solto). */
     private fun borrar(b: Bitmap): Bitmap {
         val w = b.width; val h = b.height

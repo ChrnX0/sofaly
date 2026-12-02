@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.content.Context
@@ -634,7 +635,7 @@ class PainelRapidoActivity : Activity() {
         txtMidiaTitulo.text = if (artista.isNotBlank()) "${m.optString("titulo")} — $artista" else m.optString("titulo")
         if (imgMidiaApp.tag != m.optString("pacote")) {
             imgMidiaApp.tag = m.optString("pacote")
-            imgMidiaApp.setImageDrawable(try { packageManager.getApplicationIcon(m.optString("pacote")) } catch (_: Exception) { null })
+            imgMidiaApp.setImageDrawable(try { Images.systemIcon("PainelRapidoActivity", packageManager, m.optString("pacote")) } catch (_: Exception) { null })
         }
         val novo = if (tocando) "pausar" else "tocar"
         if (iconeTocar.tag != novo) {
@@ -1044,7 +1045,7 @@ class PainelRapidoActivity : Activity() {
     ): View {
         val quando = NotificacoesTv.haQuanto(a.quando, agora, getString(R.string.pr_ontem), getString(R.string.pr_agora))
         val icone = ImageView(this).apply {
-            setImageDrawable(try { packageManager.getApplicationIcon(a.pacote) } catch (_: Exception) { null })
+            setImageDrawable(try { Images.systemIcon("PainelRapidoActivity", packageManager, a.pacote) } catch (_: Exception) { null })
             clipToOutline = true
             outlineProvider = circulo()
         }

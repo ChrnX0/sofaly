@@ -17,6 +17,13 @@ object Memoria {
     fun soltarCapasDaHome(nivel: Int, homeNaFrente: Boolean): Boolean = !homeNaFrente && soltarCaches(nivel)
 
     /**
+     * Fundos das telas (grafite pronto, foto borrada; etapa 5 da G, 02/12/2026): só sem nenhuma tela nossa aberta. Com
+     * uma aberta, o grafite se refaria no quadro seguinte (2 MB novos com o velho ainda no quadro gravado) e a foto
+     * ficaria em dobro (a tela segura a dela, a próxima leria outra do disco): soltar gastaria mais do que devolve.
+     */
+    fun soltarFundos(nivel: Int, telasAbertas: Int): Boolean = telasAbertas <= 0 && soltarCaches(nivel)
+
+    /**
      * GPU da HOME (refatoração G, etapa 4b, 27/11/2026). A acessibilidade deixa o processo em primeiro plano
      * (procstate 6) o tempo todo, e o Android só manda TRIM_MEMORY_UI_HIDDEN a um processo que saiu dele: a HOME nunca
      * recebia o aviso, nem com outro app na frente nem com a tela apagada (o próprio `am send-trim-memory` recusa:

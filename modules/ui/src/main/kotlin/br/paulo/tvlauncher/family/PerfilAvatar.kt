@@ -53,6 +53,12 @@ object PerfilAvatar {
         return cacheAvatar.getOrPut("inicial|$inicial|$lado") { desenharInicial(inicial, lado) }
     }
 
+    /**
+     * Memória apertada (LauncherApp.onTrimMemory, etapa 5 da G, 02/12/2026): esquece os avatares. Só a referência, nunca
+     * recycle(): o botão da HOME segura o dele e continua desenhando; o próximo [avatar] lê a foto (ou a inicial) de novo.
+     */
+    @Synchronized fun soltar() = cacheAvatar.clear()
+
     private fun acharFoto(contexto: Context, conta: String, primeira: Boolean): File? {
         val pasta = contexto.getExternalFilesDir(null) ?: return null
         val base = "perfil-" + Perfil.usuario(conta).lowercase()
