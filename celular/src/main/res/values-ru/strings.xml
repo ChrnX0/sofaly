@@ -69,4 +69,13 @@
     <string name="cel_camera_negada">Камера нужна приложению только чтобы прочитать код на экране телевизора.</string>
     <string name="cel_camera_bloqueada">Камера заблокирована для этого приложения. Откройте настройки приложения и разрешите камеру.</string>
     <string name="cel_abrir_ajustes">Открыть настройки</string>
+    <string name="cel_ctrl_ligar">Включить</string>
+    <string name="cel_ctrl_dormir">Спящий режим</string>
+    <string name="cel_ctrl_setas">Стрелки</string>
+    <string name="cel_ctrl_deslizar">Свайп</string>
+    <string name="cel_ctrl_cima">Вверх</string>
+    <string name="cel_ctrl_baixo">Вниз</string>
+    <string name="cel_ctrl_esquerda">Влево</string>
+    <string name="cel_ctrl_direita">Вправо</string>
+    <string name="cel_ctrl_selecionar">Выбрать</string>
 </resources>

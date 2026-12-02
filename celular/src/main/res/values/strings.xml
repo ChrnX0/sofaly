@@ -74,4 +74,13 @@
     <string name="cel_camera_negada">The app needs the camera only to read the code on the TV screen.</string>
     <string name="cel_camera_bloqueada">The camera is blocked for this app. Open the app settings and allow the camera.</string>
     <string name="cel_abrir_ajustes">Open settings</string>
+    <string name="cel_ctrl_ligar">Turn on</string>
+    <string name="cel_ctrl_dormir">Sleep</string>
+    <string name="cel_ctrl_setas">Arrows</string>
+    <string name="cel_ctrl_deslizar">Swipe</string>
+    <string name="cel_ctrl_cima">Up</string>
+    <string name="cel_ctrl_baixo">Down</string>
+    <string name="cel_ctrl_esquerda">Left</string>
+    <string name="cel_ctrl_direita">Right</string>
+    <string name="cel_ctrl_selecionar">Select</string>
 </resources>

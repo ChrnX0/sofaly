@@ -69,4 +69,13 @@
     <string name="cel_camera_negada">Aplikasi memerlukan kamera hanya untuk membaca kode di layar TV.</string>
     <string name="cel_camera_bloqueada">Kamera diblokir untuk aplikasi ini. Buka setelan aplikasi dan izinkan kamera.</string>
     <string name="cel_abrir_ajustes">Buka setelan</string>
+    <string name="cel_ctrl_ligar">Nyalakan</string>
+    <string name="cel_ctrl_dormir">Tidur</string>
+    <string name="cel_ctrl_setas">Panah</string>
+    <string name="cel_ctrl_deslizar">Geser</string>
+    <string name="cel_ctrl_cima">Atas</string>
+    <string name="cel_ctrl_baixo">Bawah</string>
+    <string name="cel_ctrl_esquerda">Kiri</string>
+    <string name="cel_ctrl_direita">Kanan</string>
+    <string name="cel_ctrl_selecionar">Pilih</string>
 </resources>

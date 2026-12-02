@@ -95,7 +95,8 @@ class ControleActivity : Activity() {
             isClickable = true; setOnClickListener { perguntarFora() }
         }
         addView(fora)
-        addView(areaDeslizar(), LinearLayout.LayoutParams(-1, 0, 1f))
+        centro = FrameLayout(context)
+        addView(centro, LinearLayout.LayoutParams(-1, 0, 1f))
         campo = EditText(context).apply {
             // A TV descarta texto acima de 500 caracteres (RelayPairing.comando): o campo nem deixa passar disso.
             filters = arrayOf(android.text.InputFilter.LengthFilter(500))
@@ -125,6 +126,51 @@ class ControleActivity : Activity() {
             addView(Visual.botao(context, getString(R.string.cel_ctrl_mudo), primario = false) { tecla("mudo") }, lp())
             addView(Visual.botao(context, getString(R.string.cel_ctrl_vol_mais), primario = false) { tecla("volume+") }, LinearLayout.LayoutParams(0, -2, 1f))
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        // Ligar e dormir a TV (os dois rivais têm) e o botão que troca entre deslizar e setas (ControleModo).
+        addView(LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            fun lp() = LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(8) }
+            addView(Visual.botao(context, getString(R.string.cel_ctrl_ligar), primario = false) { tecla(ControleTeclas.LIGAR) }, lp())
+            addView(Visual.botao(context, getString(R.string.cel_ctrl_dormir), primario = false) { tecla(ControleTeclas.DORMIR) }, lp())
+            botaoModo = Visual.botao(context, "", primario = false) { trocarModo() }
+            addView(botaoModo, LinearLayout.LayoutParams(0, -2, 1f))
+        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        mostrarModo()   // por último: precisa do botaoModo já criado
+    }
+
+    private lateinit var centro: FrameLayout
+    private lateinit var botaoModo: TextView
+    private var modo = ControleModo.DESLIZAR
+
+    private fun trocarModo() {
+        modo = modo.outro()
+        getSharedPreferences("controle", MODE_PRIVATE).edit().putString("modo", modo.name).apply()
+        mostrarModo()
+    }
+
+    /** Põe no meio a área de deslizar ou a cruz de setas, e no botão o nome do OUTRO modo (o que o toque vai trazer). */
+    private fun mostrarModo() {
+        if (!modoLido) { modo = ControleModo.ler(getSharedPreferences("controle", MODE_PRIVATE).getString("modo", null)); modoLido = true }
+        centro.removeAllViews()
+        centro.addView(if (modo == ControleModo.DESLIZAR) areaDeslizar() else cruzDeSetas(), FrameLayout.LayoutParams(-1, -1))
+        botaoModo.text = getString(if (modo == ControleModo.DESLIZAR) R.string.cel_ctrl_setas else R.string.cel_ctrl_deslizar)
+    }
+    private var modoLido = false
+
+    /** A cruz: grandes, um toque por seta (a tecla repete se a pessoa tocar de novo), OK no meio. */
+    private fun cruzDeSetas(): View = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL; background = Visual.cartao(context); setPadding(dp(12), dp(12), dp(12), dp(12))
+        fun botao(simbolo: String, descricao: Int, nome: String, principal: Boolean = false) =
+            Visual.botao(context, simbolo, primario = principal) { tecla(nome) }
+                .apply { contentDescription = getString(descricao); textSize = 28f }
+        fun linha(a: View?, b: View?, c: View?) = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            for (v in listOf(a, b, c)) addView(v ?: View(context), LinearLayout.LayoutParams(0, -1, 1f).apply { setMargins(dp(4), dp(4), dp(4), dp(4)) })
+        }
+        addView(linha(null, botao("▲", R.string.cel_ctrl_cima, "cima"), null), LinearLayout.LayoutParams(-1, 0, 1f))
+        addView(linha(botao("◀", R.string.cel_ctrl_esquerda, "esquerda"), botao("●", R.string.cel_ctrl_selecionar, "ok", true),
+            botao("▶", R.string.cel_ctrl_direita, "direita")), LinearLayout.LayoutParams(-1, 0, 1f))
+        addView(linha(null, botao("▼", R.string.cel_ctrl_baixo, "baixo"), null), LinearLayout.LayoutParams(-1, 0, 1f))
     }
 
     /** A área de deslizar: um cartão grande. Deslizar para um lado = a seta daquele lado; tocar = OK; segurar = Menu. */
