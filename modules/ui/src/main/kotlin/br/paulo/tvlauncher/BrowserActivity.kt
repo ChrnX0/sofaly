@@ -187,6 +187,14 @@ class BrowserActivity : Activity() {
         web.loadUrl(destino)
     }
 
+    /** Relatório para o adb (`browser_estado`): cada evento da página entra aqui e a linha vai para o cacheDir. */
+    private val relatorio = br.paulo.tvlauncher.web.BrowserReport()
+    private fun gravarRelatorio() {
+        val pss = runCatching { android.os.Debug.MemoryInfo().also { android.os.Debug.getMemoryInfo(it) }.totalPss.toLong() }.getOrDefault(-1L)
+        relatorio.tabs(abas.tabs.size)
+        runCatching { java.io.File(cacheDir, br.paulo.tvlauncher.web.BrowserReport.ARQUIVO).writeText(relatorio.line(System.currentTimeMillis(), pss)) }
+    }
+
     private fun clienteDaPagina() = object : WebViewClient() {
         // Só http/https navegam: "intent:", "file:", "javascript:" e outros esquemas não abrem nada.
         // Link para um site com versão de TV (youtube.com) é trocado pela versão de TV; a página original nem chega ao histórico.
@@ -226,6 +234,15 @@ class BrowserActivity : Activity() {
             videos.clear(); atualizarBotao()
             mostrarSite(url)
             abas = BrowserTabs.update(abas, url, "")
+            relatorio.pageStarted(url, System.currentTimeMillis()); gravarRelatorio()
+        }
+
+        override fun onReceivedError(v: WebView, r: WebResourceRequest, e: android.webkit.WebResourceError) {
+            relatorio.networkError(e.errorCode, e.description?.toString().orEmpty(), r.isForMainFrame); if (r.isForMainFrame) gravarRelatorio()
+        }
+
+        override fun onReceivedHttpError(v: WebView, r: WebResourceRequest, e: WebResourceResponse) {
+            relatorio.httpError(e.statusCode, r.isForMainFrame); if (r.isForMainFrame) gravarRelatorio()
         }
 
         // Certificado inválido: o padrão do WebView é recusar a página; aqui continua recusando (nunca "continuar assim mesmo") e a barra diz o porquê.
@@ -245,8 +262,8 @@ class BrowserActivity : Activity() {
             }
             procurarVideoNaPagina(v); guardarNoHistorico(url, v.title.orEmpty())
             abas = BrowserTabs.update(abas, url, v.title.orEmpty())
+            relatorio.pageFinished(url, v.title.orEmpty(), System.currentTimeMillis()); relatorio.videos(videos.toList()); gravarRelatorio()
         }
-        
     }
 
     private fun clienteDeTela() = object : WebChromeClient() {
@@ -254,6 +271,7 @@ class BrowserActivity : Activity() {
             telaCheia = view; aoSairDaTelaCheia = cb
             raiz.addView(view, ViewGroup.LayoutParams(-1, -1))
             barra.visibility = View.GONE; cursor.visibility = View.GONE
+            relatorio.fullscreen(true); gravarRelatorio()
         }
 
         override fun onHideCustomView() {
@@ -261,14 +279,19 @@ class BrowserActivity : Activity() {
             telaCheia = null
             aoSairDaTelaCheia?.onCustomViewHidden(); aoSairDaTelaCheia = null
             barra.visibility = View.VISIBLE; cursor.visibility = View.VISIBLE
+            relatorio.fullscreen(false); gravarRelatorio()
         }
+
+        override fun onProgressChanged(v: WebView, p: Int) { relatorio.progress(p) }
 
         // Vídeo com proteção (Netflix, Prime...): só esse pedido é aceito, e só de página https; câmera, microfone e o resto
         // seguem negados. Sem isso o WebView recusa o Widevine em silêncio e o site fica no esqueleto.
         override fun onPermissionRequest(request: android.webkit.PermissionRequest) {
             val drm = android.webkit.PermissionRequest.RESOURCE_PROTECTED_MEDIA_ID
             val https = request.origin.scheme.equals("https", true)
-            if (https && request.resources.size == 1 && request.resources[0] == drm) request.grant(arrayOf(drm)) else request.deny()
+            val libera = https && request.resources.size == 1 && request.resources[0] == drm
+            if (libera) request.grant(arrayOf(drm)) else request.deny()
+            relatorio.drm(libera); gravarRelatorio()
         }
 
         // Janelas "alert/confirm/prompt" da página (golpe e propaganda) são fechadas sem mostrar.
