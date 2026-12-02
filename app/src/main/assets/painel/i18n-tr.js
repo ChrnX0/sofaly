@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"TV'de reddedildi veya 60 sn içinde kimse yanıt vermedi",
 "nenhum app da TV abre este link":"bu bağlantıyı hiçbir TV uygulaması açmıyor",
 "nenhum campo de texto em foco na TV":"TV'de odakta metin alanı yok",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"parola alanında zaten metin var: alanı temizleyip parolanın tamamını tek seferde gönderin",
 "nome do perfil":"profil adı",
 "nome ou endereço inválidos":"geçersiz ad veya adres",
 "não achei essa cidade":"bu şehri bulamadım",

@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"テレビで拒否されたか、60 秒以内に誰も答えませんでした",
 "nenhum app da TV abre este link":"このリンクを開けるテレビのアプリがありません",
 "nenhum campo de texto em foco na TV":"テレビで選ばれている文字入力欄がありません",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"パスワード欄にすでに文字があります: 欄を空にしてから、パスワード全体を一度に送ってください",
 "nome do perfil":"プロフィール名",
 "nome ou endereço inválidos":"名前またはアドレスが正しくありません",
 "não achei essa cidade":"その都市が見つかりません",

@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"在电视上被拒绝，或 60 秒内无人回应",
 "nenhum app da TV abre este link":"电视上没有应用能打开此链接",
 "nenhum campo de texto em foco na TV":"电视上没有获得焦点的文本框",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"密码框里已经有文字：请清空后一次发送完整的密码",
 "nome do perfil":"个人资料名称",
 "nome ou endereço inválidos":"名称或地址无效",
 "não achei essa cidade":"找不到这个城市",

@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"negato sulla TV, o nessuno ha risposto entro 60 s",
 "nenhum app da TV abre este link":"nessuna app della TV apre questo link",
 "nenhum campo de texto em foco na TV":"nessun campo di testo attivo sulla TV",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"il campo della password contiene già del testo: svuota il campo e invia la password intera in una volta",
 "nome do perfil":"nome del profilo",
 "nome ou endereço inválidos":"nome o indirizzo non validi",
 "não achei essa cidade":"non ho trovato questa città",
