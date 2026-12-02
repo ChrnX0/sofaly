@@ -39,7 +39,8 @@ class ConhecerProActivity : Activity() {
                 setPaddingRelative(dp(16), dp(14), dp(16), dp(14))
                 background = Estilo.fundo(context, if (plano == atual) 0x33FFFFFF else 0x1AFFFFFF, Estilo.RAIO, Estilo.VIDRO_BORDA)
                 addView(Estilo.texto(context, Estilo.Papel.TITULO, getString(nome)).apply { textSize = 22f })
-                addView(Estilo.texto(context, Estilo.Papel.CORPO, getString(itens)).apply {
+                addView(Estilo.texto(context, Estilo.Papel.CORPO).apply {
+                    Estilo.marcadores(this, getString(itens))
                     // Era 1.3 para todos: em japonês e russo a lista do Pro passava do cartão (24/11/2026). A fonte das escritas
                     // altas (japonês, chinês…) já traz o espaço entre linhas.
                     setLineSpacing(0f, if (br.paulo.tvlauncher.home.EscritaAlta.tem(text)) 1.0f else 1.15f) },
@@ -79,6 +80,13 @@ class ConhecerProActivity : Activity() {
                 LinearLayout.LayoutParams(dp(200), -2).apply { topMargin = dp(8) })
         }, LinearLayout.LayoutParams(-2, -2))
         raiz.addView(linha, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(20) })
+        // Os três cartões ficam do tamanho do maior. Altura -1 cortava o texto (o cartão ficava na altura da coluna do QR),
+        // então iguala depois de medir: o mínimo de cada um passa a ser a maior altura.
+        linha.post {
+            val cartoes = (0 until linha.childCount).map { linha.getChildAt(it) }.filter { it.isFocusable.not() || it.background != null }.filter { it is LinearLayout && it.background != null }
+            val h = cartoes.maxOfOrNull { it.height } ?: 0
+            if (h > 0) cartoes.forEach { it.minimumHeight = h }
+        }
         // A promessa (Paulo, 01/12/2026): o que é grátis continua grátis. Nada do Básico passa para um plano pago
         // (PlanosTest.promessaDoBasico). A página dos planos do site recebe a mesma frase quando o Paulo aprovar as fotos.
         raiz.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.pl_promessa)),
