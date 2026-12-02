@@ -8,10 +8,19 @@ package br.paulo.tvlauncher.family
  *
  * O tempo (revisão de 02/12/2026): a espera e o "dia sem errar" andam pelo elapsedRealtime, com a conta de boots do
  * Android, nunca pela hora da TV. Antes era a hora da TV: sem Device Owner, a criança adiantava a data e o bloqueio
- * acabava (ou os erros eram esquecidos) na hora. Depois de reiniciar a TV não se sabe quanto ela ficou desligada:
- * conservador, a espera ativa recomeça inteira do boot, e o dia sem errar volta a contar do boot.
+ * acabava (ou os erros eram esquecidos) na hora. Depois de reiniciar a TV não se sabe ao certo quanto ela ficou
+ * desligada: a espera ativa recomeça do boot com o que faltava quando o contador foi visto por último (nunca menos por
+ * causa da hora da TV). Para o dia sem errar, o tempo desde a última vez visto conta pela hora da TV quando ela não
+ * voltou (a regra do TempoTela.refAoSubir), até [DESLIGADA_MAX_MS]; hora para trás = conta só o tempo desde o boot.
+ * Diferente do TempoTela (que grava a cada minuto), o contador só é visto quando uma caixa de PIN abre: o "visto" pode
+ * ser de muitas horas antes de desligar, então um salto maior que 16 h vale 16 h em vez de nada (não dá à criança mais
+ * do que adiantar a data exatamente 16 h já daria). Sem isso, uma TV desligada da tomada toda noite nunca esquecia os
+ * erros, e o bloqueio crescia até 1 h até para quem só errou o PIN da família. Risco aceito, como no TempoTela: sem
+ * Device Owner a hora da TV não fica travada, e adiantar a data logo depois de religar adianta o esquecimento em até
+ * 16 h por reinício (nunca encurta uma espera ativa).
  *
- * Só lógica pura (sem Android), testada em TentativasPinTest; quem lê e grava as preferências é o [PinCounter].
+ * Só lógica pura (sem Android), testada em TentativasPinTest; quem lê e grava as preferências é o [PinCounter], que
+ * grava de volta o estado normalizado ([normalizar]) a cada leitura que o muda.
  */
 object TentativasPin {
     const val ERROS_LIVRES = 5
@@ -19,48 +28,84 @@ object TentativasPin {
     const val ESPERA_MAX_MS = 60 * 60_000L
     const val ESQUECER_MS = 24 * 60 * 60_000L
 
+    /** O máximo que a hora da TV soma ao tempo desde o erro num reinício (o mesmo valor do TempoTela.DESLIGADA_MAX_MS). */
+    const val DESLIGADA_MAX_MS = 16 * 60 * 60_000L
+
+    /** [Estado.elapsedErro] de um estado gravado por uma versão anterior (só a hora da TV, sem a chave "elapsed"). */
+    const val SEM_ELAPSED = Long.MIN_VALUE
+
     /**
-     * O agora nos três relógios: a hora da TV ([parede], só para guardar e para o estado antigo), o elapsedRealtime
-     * ([elapsed], não anda para trás nem pula com a data) e a conta de boots ([boot]; 0 = o sistema não informa).
+     * O agora nos três relógios: a hora da TV ([parede], só para guardar e para medir o tempo desligada), o
+     * elapsedRealtime ([elapsed], não anda para trás nem pula com a data) e a conta de boots ([boot]; 0 = o sistema não
+     * informa).
      */
     data class Agora(val parede: Long, val elapsed: Long, val boot: Int)
 
     /**
-     * Erros seguidos e o momento do último erro ([elapsedErro] no boot [boot]), com a espera ([esperaMs]) contada a
-     * partir dele. [bloqueadoAte] e [ultimoErro] são a hora da TV, gravados como antes (chaves "ate" e "ultimo"): uma
-     * versão anterior do app lê o mesmo contador. [elapsedErro] < 0 = estado gravado por uma versão anterior (só hora
-     * da TV); vale como antes até o próximo erro ou acerto, que já grava o formato novo.
+     * Erros seguidos e o momento do último erro ([elapsedErro], no relógio do boot [boot]; fica negativo quando o erro
+     * foi antes deste boot), com a espera ([esperaMs]) contada a partir dele. [bloqueadoAte] e [ultimoErro] são a hora
+     * da TV, gravados como antes (chaves "ate" e "ultimo"): uma versão anterior do app lê o mesmo contador.
+     * [vistoParede]/[vistoElapsed]: a última vez que o contador foi lido ou gravado (hora da TV e elapsedRealtime), de
+     * onde se mede o tempo desligada depois de reiniciar. [elapsedErro] = [SEM_ELAPSED]: estado de uma versão anterior
+     * (só hora da TV); a primeira leitura o converte ([normalizar]).
      */
     data class Estado(
         val erros: Int = 0,
         val bloqueadoAte: Long = 0,
         val ultimoErro: Long = 0,
-        val elapsedErro: Long = -1,
+        val elapsedErro: Long = SEM_ELAPSED,
         val esperaMs: Long = 0,
         val boot: Int = 0,
+        val vistoParede: Long = 0,
+        val vistoElapsed: Long = 0,
     )
+
+    /** A espera depois de [n] erros seguidos: nenhuma até o 5º, então 1 min, 2, 4... até 1 h. */
+    fun esperaDe(n: Int): Long = if (n < ERROS_LIVRES) 0L
+        else (ESPERA_BASE_MS shl (n - ERROS_LIVRES).coerceAtMost(10)).coerceAtMost(ESPERA_MAX_MS)
 
     /** A TV reiniciou desde [e]? A conta de boots mudou, ou o elapsedRealtime recomeçou (voltou para trás). */
     private fun reiniciou(e: Estado, agora: Agora): Boolean =
-        (e.boot > 0 && agora.boot > 0 && e.boot != agora.boot) || agora.elapsed < e.elapsedErro
+        (e.boot > 0 && agora.boot > 0 && e.boot != agora.boot) || agora.elapsed < e.vistoElapsed
 
     /**
-     * O estado de agora, no boot de agora: esquece os erros velhos (24 h de elapsedRealtime sem errar) e, depois de
-     * reiniciar, põe o último erro no boot (elapsed 0): a espera recomeça inteira e o dia sem errar volta a contar.
+     * O estado de agora, no boot de agora, visto agora:
+     * - estado de uma versão anterior (só a hora da TV): conservador, como se o último erro fosse agora, neste boot (a
+     *   hora da TV não faz esquecer nem encurta a espera, que recomeça inteira);
+     * - depois de reiniciar: a espera recomeça do boot com o que faltava quando foi visto por último; o tempo desde o
+     *   erro ganha o tempo desde a última vez visto, pela hora da TV quando ela não voltou, até 16 h (ver o KDoc do
+     *   objeto);
+     * - 24 h de elapsedRealtime (mais o tempo desligada) sem errar esquecem os erros.
      */
     fun normalizar(e: Estado, agora: Agora): Estado {
         if (e.erros <= 0) return Estado()
-        if (e.elapsedErro < 0) {
-            // Estado antigo (hora da TV): como era antes, com o teto de 1 h para um relógio que voltou.
-            if (agora.parede - e.ultimoErro > ESQUECER_MS) return Estado()
-            val falta = (e.bloqueadoAte - agora.parede).coerceIn(0L, ESPERA_MAX_MS)
-            return Estado(e.erros, agora.parede + falta, agora.parede, agora.elapsed, falta, agora.boot)
+        if (e.elapsedErro == SEM_ELAPSED) {
+            val ms = esperaDe(e.erros)
+            return Estado(e.erros, if (ms > 0) agora.parede + ms else 0L, agora.parede, agora.elapsed, ms, agora.boot,
+                agora.parede, agora.elapsed)
         }
-        val espera = e.esperaMs.coerceIn(0L, ESPERA_MAX_MS)
-        val base = if (reiniciou(e, agora)) e.copy(elapsedErro = 0L, esperaMs = espera, boot = agora.boot)
-            else if (espera == e.esperaMs) e else e.copy(esperaMs = espera)
-        return if (agora.elapsed - base.elapsedErro > ESQUECER_MS) Estado() else base
+        if (e.elapsedErro < -ESQUECER_MS) return Estado()   // o erro foi mais de um dia antes deste boot
+        // Teto da espera: 1 h a partir do erro, ou do boot quando o erro foi antes dele (elapsedErro negativo).
+        val teto = ESPERA_MAX_MS + (-e.elapsedErro).coerceAtLeast(0L)
+        val base = e.copy(esperaMs = e.esperaMs.coerceIn(0L, teto), vistoElapsed = e.vistoElapsed.coerceAtLeast(e.elapsedErro))
+        val n = if (reiniciou(base, agora)) {
+            // Tempo do erro até a última vez visto (exato, mesmo boot) mais o de lá até agora: pela hora da TV quando
+            // ela não voltou, até 16 h; nunca menos que o tempo desde o boot.
+            val desdeVisto = agora.parede - base.vistoParede
+            val depois = if (desdeVisto >= 0L) maxOf(desdeVisto.coerceAtMost(DESLIGADA_MAX_MS), agora.elapsed) else agora.elapsed
+            val decorrido = (base.vistoElapsed - base.elapsedErro) + depois
+            val elapsedErro = agora.elapsed - decorrido   // <= 0: o erro foi antes deste boot
+            // O que faltava da espera quando visto por último recomeça do boot (elapsed 0), nunca menos.
+            val faltava = (base.elapsedErro + base.esperaMs - base.vistoElapsed).coerceIn(0L, ESPERA_MAX_MS)
+            base.copy(elapsedErro = elapsedErro, esperaMs = if (faltava > 0) faltava - elapsedErro else 0L,
+                bloqueadoAte = if (faltava > 0) agora.parede - agora.elapsed + faltava else 0L, boot = agora.boot)
+        } else base
+        if (agora.elapsed - n.elapsedErro > ESQUECER_MS) return Estado()
+        return n.copy(vistoParede = agora.parede, vistoElapsed = agora.elapsed)
     }
+
+    /** O estado que vale guardar depois de ler: o normalizado, ou null quando não mudou (nada a gravar). */
+    fun aGravar(lido: Estado, agora: Agora): Estado? = normalizar(lido, agora).takeIf { it != lido }
 
     /** Quanto falta para poder tentar de novo (0 = pode tentar já). */
     fun espera(e: Estado, agora: Agora): Long {
@@ -72,9 +117,8 @@ object TentativasPin {
     /** Registra um erro. Do 5º erro em diante, bloqueia por 1 min, 2, 4... até 1 h. */
     fun errou(e: Estado, agora: Agora): Estado {
         val n = normalizar(e, agora).erros + 1
-        val ms = if (n < ERROS_LIVRES) 0L
-            else (ESPERA_BASE_MS shl (n - ERROS_LIVRES).coerceAtMost(10)).coerceAtMost(ESPERA_MAX_MS)
-        return Estado(n, if (ms > 0) agora.parede + ms else 0L, agora.parede, agora.elapsed, ms, agora.boot)
+        val ms = esperaDe(n)
+        return Estado(n, if (ms > 0) agora.parede + ms else 0L, agora.parede, agora.elapsed, ms, agora.boot, agora.parede, agora.elapsed)
     }
 
     /** Acertou: zera tudo. */

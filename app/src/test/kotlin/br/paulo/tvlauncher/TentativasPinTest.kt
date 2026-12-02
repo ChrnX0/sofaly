@@ -87,18 +87,77 @@ class TentativasPinTest {
         assertEquals(240_000L, TentativasPin.espera(novo, logoDepois))
     }
 
-    /** Preferência gravada por uma versão anterior (só a hora da TV): ainda vale, como antes. */
-    @Test fun estadoAntigoAindaVale() {
+    /**
+     * Revisão de 02/12/2026: TV desligada da tomada toda noite. O tempo desligada conta para esquecer (pela hora da TV,
+     * plausível), e o estado normalizado gravado (PinCounter.current) leva isso adiante: antes o dia sem errar recomeçava
+     * do boot a cada noite e os erros nunca eram esquecidos.
+     */
+    @Test fun desligadaDeNoiteContaParaEsquecer() {
+        val h = 3_600_000L
+        var e = TentativasPin.Estado()
+        repeat(TentativasPin.ERROS_LIVRES + 1) { e = TentativasPin.errou(e, em(0)) }   // 20 h do dia 1, boot 3
+        // Religou 11 h depois (07 h do dia 2), boot 4: as 11 h contam.
+        val manha = Agora(t0 + 11 * h, 60_000L, 4)
+        val n = TentativasPin.aGravar(e, manha)!!
+        assertEquals(4, n.boot)
+        assertEquals(60_000L - 11 * h, n.elapsedErro)
+        // A espera de 2 min ainda ativa quando foi visto por último (no erro) recomeça do boot.
+        assertEquals(60_000L, TentativasPin.espera(n, manha))
+        // 13 h depois de religar (24 h depois do erro): esqueceu, com o estado gravado.
+        assertEquals(1, TentativasPin.errou(n, Agora(t0 + 24 * h + 1, 60_000L + 13 * h + 1, 4)).erros)
+        assertEquals(7, TentativasPin.errou(n, Agora(t0 + 23 * h, 60_000L + 12 * h, 4)).erros)
+        // Duas noites: visto às 9 h do dia 2, ligada até a meia-noite, religada às 7 h do dia 3 (22 h depois do visto,
+        // vale 16 h): 13 h + 16 h desde o erro, esquece.
+        val nove = TentativasPin.normalizar(n, Agora(t0 + 13 * h, 60_000L + 2 * h, 4))
+        assertEquals(TentativasPin.Estado(), TentativasPin.normalizar(nove, Agora(t0 + 35 * h, 60_000L, 5)))
+    }
+
+    /** Depois de reiniciar, a hora da TV nunca encurta a espera ativa, e a hora para trás não conta tempo desligada. */
+    @Test fun horaDaTvNaoEncurtaEsperaDepoisDeReiniciar() {
+        val h = 3_600_000L
+        var e = TentativasPin.Estado()
+        repeat(TentativasPin.ERROS_LIVRES + 5) { e = TentativasPin.errou(e, em(0)) }   // 32 min
+        // Religou com a data 10 h à frente: a espera recomeça do boot com o que faltava (32 min), não acaba.
+        val depois = Agora(t0 + 10 * h, 5_000L, 4)
+        val n = TentativasPin.normalizar(e, depois)
+        assertEquals(32 * 60_000L - 5_000L, TentativasPin.espera(n, depois))
+        assertEquals(32 * 60_000L - 5_000L, TentativasPin.espera(e, depois))
+        // Visto 10 min depois do erro, no mesmo boot: faltavam 22 min, e é isso que recomeça do boot.
+        val visto = TentativasPin.normalizar(e, em(10 * 60_000L))
+        assertEquals(22 * 60_000L - 5_000L, TentativasPin.espera(visto, Agora(t0 + 10 * h, 5_000L, 4)))
+        // Hora para trás: conta só o tempo desde o boot.
+        val atras = TentativasPin.normalizar(e, Agora(t0 - 5 * h, 5_000L, 4))
+        assertEquals(0L, atras.elapsedErro)
+        // Reiniciou de novo sem a conta de boots (elapsedRealtime voltou): o que já contava continua contando.
+        val n2 = TentativasPin.normalizar(n, Agora(t0 + 10 * h + 10_000L, 15_000L, 4))
+        val outra = TentativasPin.normalizar(n2, Agora(t0 + 11 * h, 1_000L, 0))
+        assertEquals(11 * h, 1_000L - outra.elapsedErro)   // erro às t0, agora t0 + 11 h
+        // Faltavam 32 min menos os 15 s do boot 4 quando visto por último: isso recomeça do boot novo.
+        assertEquals(32 * 60_000L - 15_000L - 1_000L, TentativasPin.espera(outra, Agora(t0 + 11 * h, 1_000L, 0)))
+    }
+
+    /**
+     * Preferência gravada por uma versão anterior (só a hora da TV): revisão de 02/12/2026, conservador, como se o
+     * último erro fosse agora (a hora da TV não faz esquecer nem encurta a espera). PinCounter grava a conversão.
+     */
+    @Test fun estadoAntigoViraFormatoNovo() {
         val antigo = TentativasPin.Estado(erros = 6, bloqueadoAte = t0 + 120_000L, ultimoErro = t0)
-        assertEquals(-1L, antigo.elapsedErro)
+        assertEquals(TentativasPin.SEM_ELAPSED, antigo.elapsedErro)
         assertEquals(120_000L, TentativasPin.espera(antigo, em(0)))
-        assertEquals(60_000L, TentativasPin.espera(antigo, em(60_000)))
-        assertEquals(TentativasPin.ESPERA_MAX_MS, TentativasPin.espera(antigo.copy(bloqueadoAte = t0 + 10 * dia), em(0)))
+        assertEquals(120_000L, TentativasPin.espera(antigo.copy(bloqueadoAte = t0 + 10 * dia), em(0)))
+        assertEquals(120_000L, TentativasPin.espera(antigo.copy(bloqueadoAte = t0 - dia), em(0)))   // a data não encurta
         assertEquals(7, TentativasPin.errou(antigo, em(1_000)).erros)
-        assertEquals(1, TentativasPin.errou(antigo, em(TentativasPin.ESQUECER_MS + 1)).erros)
+        assertEquals(7, TentativasPin.errou(antigo, em(TentativasPin.ESQUECER_MS + 1)).erros)   // nem esquece
+        val conv = TentativasPin.aGravar(antigo, em(0))!!
+        assertEquals(500_000L, conv.elapsedErro)
+        assertEquals(3, conv.boot)
+        assertEquals(60_000L, TentativasPin.espera(conv, em(60_000)))
+        assertEquals(1, TentativasPin.errou(conv, em(TentativasPin.ESQUECER_MS + 1)).erros)
         // O erro seguinte já grava o formato novo (elapsedRealtime e boot).
         val novo = TentativasPin.errou(antigo, em(1_000))
         assertEquals(501_000L, novo.elapsedErro)
         assertEquals(3, novo.boot)
+        // Nada a gravar quando não há erros.
+        assertEquals(null, TentativasPin.aGravar(TentativasPin.Estado(), em(0)))
     }
 }

@@ -65,6 +65,18 @@ do leitor e jogava fora o guia inteiro. Corrigido no mesmo commit (vale como arq
   leitura trata isso (próxima rodada do fuzz).
 - Teste de invasão feito por gente de fora: ver abaixo.
 
+## Riscos aceitos
+
+- **Hora da TV depois de reiniciar, sem Device Owner (revisão de 02/12/2026).** A cota do tempo de tela
+  (`TempoTela.refAoSubir`, em `Familia.kt`) e o esquecimento dos erros de PIN (`TentativasPin.normalizar`) contam o
+  tempo com a TV desligada pela hora do sistema, até 16 h por reinício (hora para trás não conta). Sem o dono o relógio
+  não fica travado (`TravaRelogio` só com Device Owner; o aviso `tela_relogio_sem_dono` nos Extras das Configurações diz isso, ao lado de hora de dormir e tempo de tela):
+  uma criança que religa a TV e adianta a hora manual ganha até 16 h por reinício (pode virar o dia da cota ou esquecer
+  os erros de PIN antes). A espera ativa do PIN nunca encurta por causa da hora (recomeça do boot com o que faltava).
+  Sem essa janela, uma TV desligada da tomada toda noite atrasava a cota em horas e nunca esquecia os erros de PIN,
+  com o bloqueio chegando a 1 h até para quem só errou o PIN da família. Com o dono, a hora automática travada fecha
+  isso.
+
 ## Teste de invasão profissional (decisão do Paulo)
 
 Escopo sugerido: APK (Android TV) + painel web (8080/8444) + WebDAV + MTP + MCP/túnel + providers Dhizuku/plugins,

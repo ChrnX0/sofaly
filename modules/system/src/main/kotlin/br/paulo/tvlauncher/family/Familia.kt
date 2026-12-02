@@ -110,6 +110,14 @@ object TempoTela {
      * - fora dessa janela (hora para trás, ou longe demais para frente: a data pode ter sido mudada) não se sabe quanto
      *   a TV ficou desligada. Conservador: conta como se tivesse religado logo depois do último tique (a guardada mais o
      *   tempo desde o boot). Só vira o dia se isso passar da meia-noite; a hora automática de volta acerta tudo.
+     *
+     * Risco aceito (revisão de 02/12/2026): a janela de [DESLIGADA_MAX_MS] confia na hora do sistema, e sem Device Owner
+     * o relógio não fica travado (TravaRelogio só existe com o dono; o aviso "tela_relogio_sem_dono" nos Extras das
+     * Configurações diz isso). Quem religa a TV e adianta a hora manual antes do primeiro tique ganha até 16 h por
+     * reinício (pode virar o dia da cota). Sem a janela, cada noite desligada da tomada atrasava a conta em horas, o que
+     * erra para todo mundo.
+     * O mesmo vale para o esquecimento dos erros de PIN (TentativasPin), que nunca encurta uma espera ativa.
+     * Ver docs/modelo-de-ameacas.md, "Riscos aceitos".
      */
     fun refAoSubir(guardada: Ref?, automatica: Boolean, parede: Long, elapsed: Long, boot: Int): Ref {
         if (automatica || guardada == null) return Ref(parede, elapsed, boot)
