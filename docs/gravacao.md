@@ -54,14 +54,17 @@ Memória do projeto: a lista do dono permite **1 conexão** por vez. Duas conseq
    A saída: **o player toca a partir da gravação**. O gravador é quem baixa o canal; o player lê o arquivo que está
    crescendo (ou um servidor local na TV, 127.0.0.1, que entrega o mesmo fluxo). Uma conexão só.
 
-Gravador e player moram no mesmo processo (":player", heap curto). Caça 02/12/2026 ("Gravar 1 hora" fechava o player e
-voltava para a HOME sem erro registrado): o serviço relia o cache inteiro de canais para achar um canal que o player já
-tinha. Causa mais provável (falta de memória ao reler o cache: o Error escaparia do `catch (e: Exception)` e derrubaria
-o processo), **não confirmada na TV**. Outras que dão o mesmo sintoma e que esta troca não resolve: queda nativa
-(FfExtrator/libavformat ou o decoder lendo `gravando://`) e o lmkd matando o `:player` por memória (LOW_MEMORY). Para
-confirmar da próxima vez: `adb shell dumpsys activity exit-info tv.sofaly.launcher` (com a TV parada), ou o registro de
-erros, que agora recebe o motivo que o Android guardou de cada saída anormal do `:player` (`PlayerExits`, lido quando o
-launcher ou o player abre; aparece em `ERROS` e no Diagnóstico). Agora o canal vai pela
+Gravador e player moram no mesmo processo (":player", heap curto). Caça 02/12/2026: na revisão (v483661) o player
+fechou logo depois de "Gravar 1 hora" e de um MENU. Conferido na Sala depois: NÃO foi queda. O exit-info não tem saída do
+`:player` (a gravação seguiu no mesmo processo), e o `logcat -b events` mostra `wm_finish_activity PlayerActivity,
+app-request`, um `finish()` nosso, seguido da HOME e do YouTube aberto por ela 5 s depois. Repetido na v483706 (Gravar 1
+hora, MENU, 10 s): o player ficou na frente. O mais provável (não provado) é um VOLTAR no controle físico de quem sentou
+na TV naquela hora. Mesmo assim o começo da gravação ficou mais seguro: o serviço relia o cache inteiro de canais para
+achar um canal que o player já tinha (lista de dezenas de MB no heap curto do `:player`) e gravava a URL do canal
+representante, não da variante na tela. Se o player sumir de novo, o motivo que o Android guarda de cada saída anormal
+do `:player` vai para o registro de erros (`PlayerExits`, lido quando o launcher ou o player abre; `ERROS` e Diagnóstico),
+e `adb shell dumpsys activity exit-info tv.sofaly.launcher` + `logcat -b events` (wm_finish_activity traz o motivo)
+separam queda de `finish()`. Agora o canal vai pela
 memória (`Gravacoes.gravarAgora` -> `GravacaoInicio.achar`: pedido do player, lista da tela, e só depois o cache), o
 começo roda em `GravacaoInicio.protegido` (nenhuma falha sobe) e a tela diz na hora "Gravando até 22:05. Para parar:
 ▶▶ › Parar gravação", ou volta ao canal com o motivo se não começou. Sem confirmação antes de gravar: dá para parar no

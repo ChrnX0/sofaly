@@ -1,22 +1,19 @@
 package br.paulo.tvlauncher.player
 
 /**
- * Como a gravação acha o canal e começa sem derrubar o player (caça 02/12/2026: "Gravar 1 hora" fechava o player e a TV
- * voltava para a HOME, sem erro nenhum no Diagnóstico; revisão na TV, v483661).
+ * Como a gravação acha o canal e começa sem derrubar o player (caça 02/12/2026, revisão na TV, v483661).
  *
  * O GravacaoServico roda no ":player", o MESMO processo do PlayerActivity. Antes ele relia o cache de canais inteiro
  * (PlayerCarga.canaisDoCache: o texto da lista, que chega a dezenas de MB, e a árvore do org.json por cima) só para achar
- * UM canal que a tela já tinha na memória. No heap curto do :player (sem largeHeap, ver PausaAoVivo) isso se somava à
- * lista que o player já guarda e aos 16 MB do CanoAoVivo.
+ * UM canal que a tela já tinha na memória, e gravava a URL do canal representante, não a da variante na tela. No heap
+ * curto do :player (sem largeHeap, ver PausaAoVivo) isso se somava à lista que o player já guarda e aos 16 MB do
+ * CanoAoVivo. Um Error ali (não é Exception) passaria pelo `catch (e: Exception)` e fecharia o processo com o player.
  *
- * Causa MAIS PROVÁVEL (falta de memória ao reler o cache), NÃO confirmada na TV: o OutOfMemoryError não é Exception e
- * passaria pelo `catch (e: Exception)` do serviço e pelo do Fundo, derrubando o processo com o player junto. Mas o
- * "nenhum erro" não fecha bem com isso: quando o tratador de quedas roda a pilha já foi desfeita (a memória do cache pode
- * ter voltado) e o próprio Android ainda anota FATAL EXCEPTION/data_app_crash. Outras causas que dão o mesmo sintoma e
- * que esta troca NÃO resolve: queda nativa (FfExtrator/libavformat ou o decoder quando o player passa a ler
- * gravando://) e o lmkd matando o :player por memória (LOW_MEMORY; aqui só ajuda gastar menos). Para a próxima vez, o
- * motivo real que o Android guarda (ApplicationExitInfo) de cada saída do :player vai para o registro de erros
- * (observer/PlayerExits.kt; `ERROS`/Diagnóstico).
+ * O fechamento visto na revisão NÃO foi isso: o events log da Sala mostrou `wm_finish_activity PlayerActivity,
+ * app-request` (um finish() nosso, provavelmente um VOLTAR no controle) e nenhuma saída do :player; repetido na
+ * v483706, gravar + MENU não fecha o player. A troca fica pelo risco de memória e pela variante errada. Se o player sumir
+ * de novo, o motivo que o Android guarda (ApplicationExitInfo) de cada saída anormal do :player vai para o registro de
+ * erros (observer/PlayerExits.kt; `ERROS`/Diagnóstico).
  *
  * Puro (sem Android), com teste JVM (GravacaoInicioTest).
  */

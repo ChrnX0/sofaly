@@ -10,11 +10,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * "Gravar 1 hora" fechava o player e voltava para a HOME sem erro registrado (caça 02/12/2026, v483661): o serviço de
- * gravação, no mesmo processo do player, relia o cache inteiro de canais. Causa mais provável (falta de memória ao reler
- * o cache, um Error que escaparia e derrubaria o ":player"), não confirmada na TV; queda nativa (FfExtrator/decoder em
- * gravando://) e o lmkd (LOW_MEMORY) também dão o mesmo sintoma, e o PlayerExits passa a registrar o motivo real.
- * Aqui: o canal vem da memória sem tocar no cache, e nenhuma falha do começo sobe.
+ * Começo da gravação (caça 02/12/2026, v483661): o serviço, no mesmo processo do player, relia o cache inteiro de canais
+ * e gravava a URL do canal representante. Aqui: o canal (a variante na tela) vem da memória sem tocar no cache, e nenhuma
+ * falha do começo sobe. O player fechado na revisão foi um finish() (events log da Sala), não esta parte; ver GravacaoInicio.
  */
 class GravacaoInicioTest {
     private fun canal(id: String, url: String = "http://lista.exemplo/live/u/s/$id.ts") = Canal(id, "Canal $id", 1, url = url)
@@ -79,7 +77,7 @@ class GravacaoInicioTest {
         val s = CodeSource.file("GravacaoServico.kt").readText()
         assertTrue("o começo da gravação tem de passar pelo GravacaoInicio.protegido", "GravacaoInicio.protegido(" in s)
         assertTrue("o canal vem de Gravacoes.canalParaGravar (memória antes do cache)", "Gravacoes.canalParaGravar(" in s)
-        assertFalse("reler o cache inteiro direto no serviço poderia estourar o heap do :player (causa provável, não confirmada)", "canaisDoCache" in s)
+        assertFalse("reler o cache inteiro direto no serviço pesa no heap curto do :player", "canaisDoCache" in s)
     }
     @Test fun saidasCedoDoComecoAvisamATela() {
         // Revisão 02/12/2026: fim no passado, outra gravação começando ou outro canal gravando saíam sem avisar, e a tela

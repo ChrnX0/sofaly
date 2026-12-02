@@ -115,12 +115,11 @@ class GravacaoServico : Service() {
         val motivoFalha = getString(R.string.grv_nao_comecou)
         val principal = Handler(Looper.getMainLooper())
         Fundo.rodar("gravacao") {
-            // Caça 02/12/2026: antes era `catch (e: Exception)`. Um Error (falta de memória, a causa mais provável, não
-            // confirmada na TV) passaria reto por aqui e pelo Fundo e fecharia o ":player" inteiro, com o player junto.
-            // Ver GravacaoInicio.
+            // Caça 02/12/2026: antes era `catch (e: Exception)`. Um Error (falta de memória, por exemplo) passaria reto
+            // por aqui e pelo Fundo e fecharia o ":player" inteiro, com o player junto. Ver GravacaoInicio.
             GravacaoInicio.protegido(inicio@{
-                // O canal pela memória (o player já tem): reler o cache inteiro neste processo é o que provavelmente
-                // estourava o heap (não confirmado na TV; ver GravacaoInicio).
+                // O canal pela memória (o player já tem): reler o cache inteiro neste processo pesa no heap curto do
+                // :player (ver GravacaoInicio).
                 val canal = Gravacoes.canalParaGravar(app, canalId, pedido)
                 val destino = runCatching { GravacaoDestino.abrir(app, destinoId) }.getOrNull()
                 if (canal == null || destino == null) {
