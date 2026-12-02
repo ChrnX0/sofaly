@@ -37,7 +37,9 @@ class IconeLinha(private val tipo: Tipo, private val fracaoLua: Double = 0.0, pr
         /** Protetor que reage ao tempo (17/11/2026): sol (UV), folha (ar). O céu da noite usa [NightSkyGlyph] (24/11/2026). */
         SOL, FOLHA,
         /** Trilho de estado da Ilha (19/11/2026): fone ligado, modo visita (pessoa) e gravação (ponto cheio). */
-        FONE, PESSOA, GRAVAR }
+        FONE, PESSOA, GRAVAR,
+        /** Próximas horas do descanso (02/12/2026): relógio sem sinos, porque a faixa é a previsão hora a hora, não um alarme. */
+        RELOGIO }
 
     private val traco = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE; strokeWidth = 1.6f; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND; color = cor
@@ -96,6 +98,10 @@ class IconeLinha(private val tipo: Tipo, private val fracaoLua: Double = 0.0, pr
                 c.drawLine(12f, 13f, 12f, 9.5f, traco); c.drawLine(12f, 13f, 14.5f, 14.5f, traco)
                 c.drawLine(4f, 6f, 6.5f, 3.5f, traco); c.drawLine(20f, 6f, 17.5f, 3.5f, traco)
                 c.drawLine(7.5f, 19.5f, 6f, 21f, traco); c.drawLine(16.5f, 19.5f, 18f, 21f, traco)
+            }
+            Tipo.RELOGIO -> {
+                c.drawCircle(12f, 12f, 8.5f, traco)
+                c.drawLine(12f, 12f, 12f, 7f, traco); c.drawLine(12f, 12f, 15.5f, 14f, traco)
             }
             Tipo.SOL -> {
                 c.drawCircle(12f, 12f, 4.5f, traco)

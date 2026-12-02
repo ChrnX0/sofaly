@@ -423,7 +423,7 @@ class SleepingHome(private val ctx: Context) {
             else -> SofyPolicy.Expression.HAPPY
         }))
         if (f != null && tempAgora != null && entrada != null) {
-            l += Linha(ctx.getString(R.string.sh_horas), comSelo(br.paulo.tvlauncher.home.IconeLinha.Tipo.DESPERTADOR, linhaHoras(f, tempAgora)))
+            l += Linha(ctx.getString(R.string.sh_horas), comSelo(br.paulo.tvlauncher.home.IconeLinha.Tipo.RELOGIO, linhaHoras(f, tempAgora)))
             l += Linha(ctx.getString(R.string.sh_dias), comSelo(br.paulo.tvlauncher.home.IconeLinha.Tipo.CALENDARIO, linhaDias(f, tempAgora)))
             l += Linha(ctx.getString(R.string.sh_dicas), comSelo(br.paulo.tvlauncher.home.IconeLinha.Tipo.CHUVA, linhaDicas(entrada)))
             l += Linha(ctx.getString(R.string.pv_agora), comSelo(br.paulo.tvlauncher.home.IconeLinha.Tipo.SOL, linhaAgora(f, tempAgora)))
@@ -556,7 +556,7 @@ class SleepingHome(private val ctx: Context) {
 
     private fun linhaDicas(e: DicasClima.Entrada): View = linhaBase().apply {
         listOf(
-            Triple("cloud_with_rain", R.string.cl_d_guarda, DicasClima.guardaChuva(e)),
+            // Sem o guarda-chuva: ele já fica sempre embaixo da data (dicaTopo), e aqui repetia a mesma frase (02/12/2026).
             Triple("wind_face", R.string.cl_d_varal, DicasClima.varal(e)),
             Triple("sun", R.string.cl_d_sair, DicasClima.sair(e)),
         ).forEach { (ic, rot, dica) -> addView(item(ic, ctx.getString(rot), ForecastText.dica(ctx, dica)), LinearLayout.LayoutParams(0, -2, 1f)) }
