@@ -193,7 +193,7 @@ which references shaped the result.
 
 ## Build, test, measure
 
-- JDK 21, Android SDK 36, Gradle wrapper 8.14, AGP 8.11, Kotlin 2.2. `./gradlew assembleRelease`;
+- JDK 21, Android SDK 36, Gradle wrapper 8.14, AGP 8.11, Kotlin 2.4 (2.4.21, 02/12/2026). `./gradlew assembleRelease`;
   JVM tests: `./gradlew testReleaseUnitTest` (the reference; they use Android's own org.json, vendored from AOSP android14 in the
   test-only `test-support/android-json` module, not Maven's, which parses `[1,]`, escapes `/` and handles nulls differently from the TV). `scripts/testes-puros.sh <Test>` compiles one pure
   test with kotlinc and a hand-kept file list per test; 24 of those lists were already stale on 30/11/2026, so a FALHOU there
