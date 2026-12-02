@@ -91,6 +91,7 @@ object BackupCompleto {
         "sofy_fleet",   // rede de Sofys (27/11/2026): quando mandou e o estado de cada caso, desta TV só (o segredo fica em noBackupFilesDir)
         "extension_health", "plugin_catalog", "plugin_widgets",   // 24/11/2026: placar de saúde dos plugins e vitrine baixada (refaz sozinho)
         "icon_pack_frozen",   // pacotes que NÓS congelamos nesta TV (na outra o pacote nem está congelado)
+        "home_handover",   // HOME devolvida ao Google (HomeHandoverRules, 02/12/2026): vale só nesta TV; restaurar não pode reabrir nem desfazer a devolução
         "wifi_owners",   // donos de rede Wi-Fi salva DESTA TV (WifiOwners, 01/12/2026): na outra são outros (relê sozinho)
           // degrau 3: o link da família não viaja no backup (restaurar = link novo)
         "emprestimo_shell", "emprestimo_dono",   // empréstimos: restaurar não pode ligar poder emprestado sem o PIN (e o uid de cada app muda entre aparelhos)
