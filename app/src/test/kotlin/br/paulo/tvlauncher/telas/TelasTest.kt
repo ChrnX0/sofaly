@@ -90,6 +90,7 @@ class TelasTest {
         "busca" to br.paulo.tvlauncher.BuscaActivity::class.java,
         "diagnostico" to br.paulo.tvlauncher.DiagnosticoActivity::class.java,
         "radio" to br.paulo.tvlauncher.RadioActivity::class.java,
+        "navegador" to br.paulo.tvlauncher.BrowserActivity::class.java,   // a barra de cima já passou dos 960 dp sem ninguém ver (02/12/2026)
         // Elevação 19.7: TV nova em 2 min (o QR para receber e a fila dos apps).
         "mudar-tv" to br.paulo.tvlauncher.ReceberTvActivity::class.java,
         "fila-apps" to br.paulo.tvlauncher.FilaAppsActivity::class.java,
