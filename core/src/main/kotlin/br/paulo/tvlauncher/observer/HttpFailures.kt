@@ -40,4 +40,7 @@ object HttpFailures {
 
     /** Devolve os sites que entraram em falha repetida desde a última leitura e zera. */
     @Synchronized fun drain(): Map<String, Int> = HashMap(found).also { found.clear() }
+
+    /** Só para testes: outros testes do mesmo processo chamam Http.call de verdade e deixam rastro aqui. */
+    @Synchronized fun reset() { streaks.clear(); okAt.clear(); found.clear() }
 }

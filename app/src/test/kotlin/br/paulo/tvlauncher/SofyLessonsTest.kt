@@ -207,7 +207,7 @@ class SofyLessonsTest {
     @Test fun siteFalhandoComInternetViva() {
         // #1003: um serviço que falha sempre, enquanto os outros respondem. Só o domínio curto; a casa vira "lan".
         val f = br.paulo.tvlauncher.observer.HttpFailures
-        f.drain()
+        f.reset()
         assertEquals("met.no", f.key("api.met.no"))
         assertEquals("lan", f.key("192.168.0.5"))
         assertEquals("lan", f.key("nas.local"))
