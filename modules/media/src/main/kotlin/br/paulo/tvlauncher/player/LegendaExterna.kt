@@ -133,16 +133,16 @@ object LegendaExterna {
      */
     fun lerBusca(json: String, idioma: String = "pt"): List<Candidata> {
         val preferida = idiomasBusca(idioma).substringBefore(',')
-        val dados = runCatching { JSONObject(json).optJSONArray("data") }.getOrNull() ?: return emptyList()
+        val dados = TmdbJson.top(json, OsSearch.serializer())?.data ?: return emptyList()
         val saida = ArrayList<Candidata>()
-        for (i in 0 until dados.length()) {
-            val a = dados.optJSONObject(i)?.optJSONObject("attributes") ?: continue
-            val arquivos = a.optJSONArray("files") ?: continue
-            val f = arquivos.optJSONObject(0) ?: continue
-            val id = f.optLong("file_id", -1).takeIf { it > 0 } ?: continue
-            val nome = (a.optString("release").takeIf { it.isNotBlank() && it != "null" } ?: f.optString("file_name")).trim().take(120)
-            saida += Candidata(id, a.optString("language").lowercase(), nome, a.optInt("download_count", 0), a.optBoolean("hearing_impaired", false),
-                a.optBoolean("moviehash_match", false))
+        for (item in dados) {
+            val a = item?.attributes ?: continue
+            val arquivos = a.files ?: continue
+            val f = arquivos.firstOrNull() ?: continue   // só o 1º arquivo, como antes (se ele não é objeto, a legenda sai)
+            val id = f.fileId?.takeIf { it > 0 } ?: continue
+            val nome = (a.release?.takeIf { it.isNotBlank() && it != "null" } ?: f.fileName.orEmpty()).trim().take(120)
+            saida += Candidata(id, a.language.orEmpty().lowercase(), nome, a.downloadCount ?: 0, a.hearingImpaired ?: false,
+                a.moviehashMatch ?: false)
         }
         return saida.sortedWith(compareBy<Candidata>({ !it.bateHash }, { it.idioma != preferida }, { it.surdos }, { -it.baixadas })).take(MAX_RESULTADOS)
     }
@@ -175,7 +175,7 @@ object LegendaExterna {
     fun corpoDownload(arquivo: Long): String = JSONObject().put("file_id", arquivo).put("sub_format", "srt").toString()
 
     /** O link temporário do arquivo, só https (é o que a API devolve; outra coisa é recusada). */
-    fun lerDownload(json: String): String? = runCatching { JSONObject(json).optString("link") }.getOrNull()
+    fun lerDownload(json: String): String? = TmdbJson.top(json, OsReply.serializer())?.link
         ?.takeIf { it.startsWith("https://") }
 
     /** O download foi recusado porque acabou a cota do dia? (HTTP 406, ou a mensagem "You have downloaded your allowed ..."). */
@@ -184,10 +184,10 @@ object LegendaExterna {
 
     fun corpoLogin(usuario: String, senha: String): String = JSONObject().put("username", usuario).put("password", senha).toString()
 
-    fun lerToken(json: String): String? = runCatching { JSONObject(json).optString("token") }.getOrNull()?.takeIf { it.isNotBlank() }
+    fun lerToken(json: String): String? = TmdbJson.top(json, OsReply.serializer())?.token?.takeIf { it.isNotBlank() }
 
     /** A mensagem que a API manda no erro (ex.: "You have downloaded your allowed 5 subtitles for 24h"), curta. */
-    fun lerErro(json: String?): String? = runCatching { JSONObject(json ?: return null).optString("message") }.getOrNull()
+    fun lerErro(json: String?): String? = json?.let { TmdbJson.top(it, OsReply.serializer()) }?.message
         ?.takeIf { it.isNotBlank() }?.take(160)
 
     // ---------------------------------------------------------------- arquivo .srt
