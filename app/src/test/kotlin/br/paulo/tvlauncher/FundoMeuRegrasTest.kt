@@ -88,14 +88,16 @@ class FundoMeuRegrasTest {
         assertTrue(FundoMeuRegras.ordemDoPalco(emptyList(), emptyList()).isEmpty())
     }
 
-    /** A foto do descanso segue em 1920x1080 (nitidez) e nunca há duas na memória: a de antes é solta ANTES de decodificar a próxima. */
-    @Test fun umaFotoPorVezNoDescanso() {
+    /** A foto do descanso segue em 1920x1080 (nitidez); foto para foto é fusão direta, sem preto, e a antiga é solta depois da fusão. */
+    @Test fun fusaoDiretaEntreFotos() {
         assertEquals(1920, FundoMeuRegras.alvo(3840))
         assertEquals(1080, FundoMeuRegras.alvoAlt(2160))
         val src = CodeSource.file("SleepingHome.kt").readText()
-        val sai = src.indexOf("p.removeView(sai); (sai as? br.paulo.tvlauncher.home.FundoVivo)?.soltar()")
-        val entra = src.indexOf("entrarMidia(p)", sai)
-        assertTrue("solta a anterior e só depois entra a próxima", sai > 0 && entra > sai)
-        assertTrue("sem esmaecer cruzado: o item que sai some antes", !src.contains("p.addView(entra, FrameLayout.LayoutParams(-1, -1))\n            // Vídeo (SurfaceView) não esmaece por alpha do pai: entra inteiro e o próprio VideoLayer clareia do preto.\n            if (entra.temVideo) entra.alpha = 1f else entra.animate().alpha(1f).setDuration(2000)"))
+        val pronta = src.indexOf("entra.aoPronto = { clarear() }")
+        val fusao = src.indexOf("entra.animate().alpha(1f).setDuration(1500).withEndAction")
+        val solta = src.indexOf("p.removeView(antiga); (antiga as? br.paulo.tvlauncher.home.FundoVivo)?.soltar()", fusao)
+        assertTrue("a nova só clareia quando pronta", pronta > 0)
+        assertTrue("a antiga é solta no fim da fusão", fusao > 0 && solta > fusao)
+        assertTrue("com vídeo na troca, a atual sai antes (SurfaceView não esmaece)", src.contains("val comVideo ="))
     }
 }
