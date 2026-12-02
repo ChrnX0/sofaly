@@ -14,6 +14,7 @@
 // Rotas: POST /v1/community/cases (pública, opt-in na TV)   GET /v1/community/cases/summary (Bearer REPORTS_TOKEN)
 
 import { sameToken } from './reports.js';
+import { readTextCapped } from './body.js';
 
 export const VERSION = 1;
 export const MAX_BODY = 16 * 1024;
@@ -206,9 +207,8 @@ export async function handleFleetPost(req, env, { ip, take = async () => true })
     const { success } = await env.COMMUNITY_IP_LIMITER.limit({ key: ip || 'none' });
     if (!success) return json({ error: 'slow down' }, 429);
   }
-  if (Number(req.headers.get('content-length') || 0) > MAX_BODY) return json({ error: 'too large' }, 413);
-  const text = await req.text();
-  if (text.length > MAX_BODY) return json({ error: 'too large' }, 413);
+  const text = await readTextCapped(req, MAX_BODY);
+  if (text === null) return json({ error: 'too large' }, 413);
   let o; try { o = JSON.parse(text); } catch { return json({ error: 'json' }, 400); }
   const p = cleanPacket(o);
   if (!p) return json({ error: 'packet' }, 400);
