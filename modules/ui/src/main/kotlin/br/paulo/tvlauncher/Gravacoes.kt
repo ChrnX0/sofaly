@@ -37,6 +37,17 @@ object Gravacoes {
     private const val ARQUIVO = "gravacoes_agendadas.json"
     private const val ESTADO = "gravando.json"   // lido pela HOME (outro processo) para o "● Gravando" no card TV
 
+    /**
+     * Ações do GravacaoServico e do GravacaoReceiver (refatoração G, 02/12/2026: eram constantes deles). Os dois moram no
+     * :app (manifesto) e este objeto no :ui (a cópia para a nuvem e o destino, que ele usa, moram lá), então aqui vão pelo
+     * nome ([TvScreens.RECORDING_SERVICE] e [TvScreens.RECORDING_RECEIVER]). Mesmos textos de antes: alarmes já armados
+     * na TV continuam valendo.
+     */
+    const val ACAO_AGORA = "br.paulo.tvlauncher.gravacao.AGORA"
+    const val ACAO_AGENDADA = "br.paulo.tvlauncher.gravacao.AGENDADA"
+    const val ACAO_COPIAR = "br.paulo.tvlauncher.gravacao.COPIAR"
+    const val ACAO_HORA = "br.paulo.tvlauncher.gravacao.HORA"
+
     /** A gravação em andamento (neste processo). */
     class Sessao(
         val canalId: String, val canalNome: String, val programa: String, val inicio: Long, @Volatile var fim: Long,
@@ -48,22 +59,22 @@ object Gravacoes {
         @Volatile var bytes = 0L
     }
 
-    @Volatile var atual: Sessao? = null; internal set
+    @Volatile var atual: Sessao? = null
     /**
      * Entre o pedido e o [atual] existir (ler o cache de canais e abrir o destino leva segundos, numa thread de fundo):
      * sem esta marca, um segundo ▶ Gravar ou o alarme de uma agendada nesse intervalo abria OUTRA gravação (duas
      * conexões, o mesmo arquivo, e o fim da primeira soltava as travas da segunda).
      */
-    internal val iniciando = java.util.concurrent.atomic.AtomicBoolean(false)
+    val iniciando = java.util.concurrent.atomic.AtomicBoolean(false)
     /** Copiando gravações para a nuvem (RecordingCloudCopy): o serviço fica de pé até terminar. */
-    internal val copiando = java.util.concurrent.atomic.AtomicBoolean(false)
+    val copiando = java.util.concurrent.atomic.AtomicBoolean(false)
     fun ocupado() = atual != null || iniciando.get()
     private val ouvintes = ArrayList<() -> Unit>()
     private val principal = Handler(Looper.getMainLooper())
 
     fun ouvir(f: () -> Unit) = synchronized(ouvintes) { ouvintes += f }
     fun esquecer(f: () -> Unit) = synchronized(ouvintes) { ouvintes -= f }
-    internal fun avisarOuvintes() {
+    fun avisarOuvintes() {
         val l = synchronized(ouvintes) { ouvintes.toList() }
         principal.post { l.forEach { runCatching { it() } } }
     }
@@ -74,7 +85,7 @@ object Gravacoes {
 
     /** "Gravar agora": até [fim] (o fim do programa + folga, ou 1 h / 2 h). */
     fun gravarAgora(ctx: Context, c: Canal, programa: String, fim: Long, destino: String = "") {
-        val i = Intent(ctx, GravacaoServico::class.java).setAction(GravacaoServico.ACAO_AGORA)
+        val i = TvScreens.intent(ctx, TvScreens.RECORDING_SERVICE).setAction(ACAO_AGORA)
             .putExtra("canal", c.id).putExtra("nome", c.nome).putExtra("programa", programa).putExtra("fim", fim)
             .putExtra("destino", destino)
         iniciar(ctx, i)
@@ -122,7 +133,7 @@ object Gravacoes {
     }
 
     /** Depois de gravar: "toda semana" vai para a próxima; as outras saem da lista. */
-    internal fun concluir(ctx: Context, id: String) = synchronized(this) {
+    fun concluir(ctx: Context, id: String) = synchronized(this) {
         salvar(ctx, agendadas(ctx).mapNotNull { a ->
             when {
                 a.id != id -> a
@@ -134,7 +145,7 @@ object Gravacoes {
     }
 
     private fun pendente(ctx: Context) = PendingIntent.getBroadcast(ctx, 47,
-        Intent(ctx, GravacaoReceiver::class.java).setAction(GravacaoReceiver.ACAO_HORA),
+        TvScreens.intent(ctx, TvScreens.RECORDING_RECEIVER).setAction(ACAO_HORA),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
     /**
@@ -149,11 +160,11 @@ object Gravacoes {
         if (lista != antes) salvar(app, lista)
         val am = app.getSystemService(AlarmManager::class.java) ?: return
         GravacaoRegras.gravandoAgora(lista, agora)?.let { a ->
-            if (!ocupado()) iniciar(app, Intent(app, GravacaoServico::class.java).setAction(GravacaoServico.ACAO_AGENDADA).putExtra("id", a.id))
+            if (!ocupado()) iniciar(app, TvScreens.intent(app, TvScreens.RECORDING_SERVICE).setAction(ACAO_AGENDADA).putExtra("id", a.id))
         }
         // Cópias para a nuvem que ficaram para depois (a TV desligou no meio, a internet caiu): tenta de novo.
         if (!ocupado() && !copiando.get() && runCatching { RecordingCloudCopy.fila(app).isNotEmpty() }.getOrDefault(false))
-            iniciar(app, Intent(app, GravacaoServico::class.java).setAction(GravacaoServico.ACAO_COPIAR))
+            iniciar(app, TvScreens.intent(app, TvScreens.RECORDING_SERVICE).setAction(ACAO_COPIAR))
         val prox = GravacaoRegras.proximaAComecar(lista, agora)
         if (prox == null) { am.cancel(pendente(app)); return }
         try { am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, prox.comecaEm, pendente(app)) }
@@ -162,7 +173,7 @@ object Gravacoes {
 
     // ---------------------------------------------------------------- estado para a HOME (outro processo)
 
-    internal fun escreverEstado(ctx: Context, s: Sessao?) {
+    fun escreverEstado(ctx: Context, s: Sessao?) {
         val f = File(ctx.applicationContext.filesDir, ESTADO)
         if (s == null) { f.delete(); return }
         runCatching { PlayerCarga.gravarAtomico(f, JSONObject().put("canal", s.canalNome).put("fim", s.fim).toString()) }

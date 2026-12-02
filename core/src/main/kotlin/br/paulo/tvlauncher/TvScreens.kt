@@ -52,14 +52,18 @@ object TvScreens {
     const val PROFILE_SCHEDULE_RECEIVER = "AgendaPerfisReceiver"
     /** Rotinas por horário: o alarme da próxima rotina (Rotinas.agendar). */
     const val ROUTINE_RECEIVER = "RotinaReceiver"
+    /** Gravação da TV ao vivo: o alarme de uma gravação agendada (Gravacoes.armar). Roda no ":player". */
+    const val RECORDING_RECEIVER = "GravacaoReceiver"
     val RECEIVERS = listOf(SHUTDOWN_RECEIVER, LISTEN_COMMAND_RECEIVER, ADGUARD_PAUSE_RECEIVER, RETROSPECTIVE_RECEIVER, TRIGGER_RECEIVER,
-        PROFILE_SCHEDULE_RECEIVER, ROUTINE_RECEIVER)
+        PROFILE_SCHEDULE_RECEIVER, ROUTINE_RECEIVER, RECORDING_RECEIVER)
 
     /** Serviços do manifesto, pelo mesmo nome de classe. O ouvinte de notificações (TvNotifications.component). */
     const val NOTIFICATION_LISTENER = "OuvinteNotificacoes"
     /** O serviço de acessibilidade (teclas do controle, HOME, vigia de janelas). */
     const val ACCESSIBILITY_SERVICE = "AutorizaShizukuService"
-    val SERVICES = listOf(NOTIFICATION_LISTENER, ACCESSIBILITY_SERVICE)
+    /** O serviço que grava a TV ao vivo em primeiro plano (Gravacoes manda gravar agora, a agendada e a cópia para a nuvem). */
+    const val RECORDING_SERVICE = "GravacaoServico"
+    val SERVICES = listOf(NOTIFICATION_LISTENER, ACCESSIBILITY_SERVICE, RECORDING_SERVICE)
 
     /** Extra da tela de Configurações: qual aba abre (ConfigLauncherActivity.EXTRA_ABA aponta para cá). */
     const val CONFIG_EXTRA_TAB = "aba"
