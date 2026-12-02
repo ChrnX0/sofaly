@@ -237,8 +237,9 @@ open class ControleShizukuReceiver : BroadcastReceiver() {
                 TesteHome.fundo = intent.getBooleanExtra("fundo", TesteHome.fundo)
                 TesteHome.capaAnima = intent.getBooleanExtra("capaAnima", TesteHome.capaAnima)
                 TesteHome.capaCamada = intent.getBooleanExtra("capaCamada", TesteHome.capaCamada)
+                TesteHome.barraCamada = intent.getBooleanExtra("barraCamada", TesteHome.barraCamada)
                 TesteHome.aplicar?.invoke()
-                resultData = TesteHome.run { "capa=$capa fundo=$fundo capaAnima=$capaAnima capaCamada=$capaCamada" }
+                resultData = TesteHome.run { "capa=$capa fundo=$fundo capaAnima=$capaAnima capaCamada=$capaCamada barraCamada=$barraCamada" }
             }
             UNIFI -> if (this is ControleShizukuAdbReceiver) {
                 val pendente = goAsync()   // HTTP: fora da thread principal

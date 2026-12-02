@@ -16,4 +16,17 @@
     <string name="browser_reader_empty">На цій сторінці немає тексту для читання</string>
     <string name="browser_clean">Очистити сторінку</string>
     <string name="browser_clean_none">На цій сторінці нічого очищати</string>
+    <string name="browser_history">Історія</string>
+    <string name="browser_history_clear">Очистити історію</string>
+    <string name="browser_history_empty">Ще немає відвіданих сторінок</string>
+    <string name="browser_kids_title">Сайт не дозволено</string>
+    <string name="browser_kids_msg">%1$s немає у списку, який дозволили батьки.</string>
+    <string name="browser_kids_allow">Дозволити (батьки)</string>
+    <string name="browser_kids_pin">Батьківський PIN, щоб дозволити цей сайт</string>
+    <string name="browser_insecure">Незахищено · %1$s</string>
+    <string name="browser_ssl_error">%1$s: недійсний сертифікат, сторінку заблоковано</string>
+    <string name="browser_send_phone">Надіслати на телефон</string>
+    <string name="browser_send_phone_msg">Наведіть камеру телефона на код, щоб відкрити %1$s на ньому.</string>
+    <string name="browser_send_phone_none">Спершу відкрийте вебсторінку</string>
+    <string name="browser_send_phone_long">Ця адреса надто довга для коду</string>
 </resources>

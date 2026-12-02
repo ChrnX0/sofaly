@@ -16,4 +16,17 @@
     <string name="browser_reader_empty">इस पेज पर पढ़ने लायक कोई टेक्स्ट नहीं है</string>
     <string name="browser_clean">पेज साफ़ करें</string>
     <string name="browser_clean_none">इस पेज पर साफ़ करने के लिए कुछ नहीं है</string>
+    <string name="browser_history">इतिहास</string>
+    <string name="browser_history_clear">इतिहास साफ़ करें</string>
+    <string name="browser_history_empty">अभी तक कोई पेज नहीं खोला गया</string>
+    <string name="browser_kids_title">साइट की अनुमति नहीं</string>
+    <string name="browser_kids_msg">%1$s उस सूची में नहीं है जिसे माता-पिता ने अनुमति दी है।</string>
+    <string name="browser_kids_allow">अनुमति दें (माता-पिता)</string>
+    <string name="browser_kids_pin">इस साइट की अनुमति के लिए माता-पिता का PIN</string>
+    <string name="browser_insecure">सुरक्षित नहीं · %1$s</string>
+    <string name="browser_ssl_error">%1$s: अमान्य प्रमाणपत्र, पेज ब्लॉक किया गया</string>
+    <string name="browser_send_phone">फ़ोन पर भेजें</string>
+    <string name="browser_send_phone_msg">%1$s को फ़ोन पर खोलने के लिए फ़ोन का कैमरा कोड की ओर करें।</string>
+    <string name="browser_send_phone_none">पहले कोई वेब पेज खोलें</string>
+    <string name="browser_send_phone_long">यह पता कोड के लिए बहुत लंबा है</string>
 </resources>
