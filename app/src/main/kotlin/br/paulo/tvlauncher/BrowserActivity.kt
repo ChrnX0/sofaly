@@ -74,7 +74,7 @@ class BrowserActivity : Activity() {
                 allowContentAccess = false
                 setSupportMultipleWindows(false)
                 javaScriptCanOpenWindowsAutomatically = false
-                textZoom = 125   // letra maior para quem vê de longe
+                textZoom = BrowserRules.TEXT_ZOOM   // letra maior para quem vê de longe (a versão de TV de um site usa 100)
             }
             webViewClient = clienteDaPagina()
             webChromeClient = clienteDeTela()
@@ -94,7 +94,7 @@ class BrowserActivity : Activity() {
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_back), false).apply { setOnClickListener { onBackPressed() } })
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_address), false).apply { setOnClickListener { pedirEndereco() } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
-            addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_home), false).apply { setOnClickListener { web.loadUrl(BrowserRules.HOME) } },
+            addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_home), false).apply { setOnClickListener { irPara(BrowserRules.HOME) } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_favs), false).apply { setOnClickListener { abrirFavoritos() } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
@@ -115,13 +115,34 @@ class BrowserActivity : Activity() {
             cursor.mover(cx, cy)
         }
 
+        uaPadrao = web.settings.userAgentString
         val inicio = intent.getStringExtra(EXTRA_URL)?.let { BrowserRules.toUrl(it) } ?: BrowserRules.HOME
-        web.loadUrl(inicio)
+        irPara(inicio)
+    }
+
+    private var uaPadrao: String = ""
+
+    /** Letra e identificação certas para a página que vai abrir; usa a versão de TV do site quando ele tem uma. */
+    private fun irPara(url: String) {
+        val destino = BrowserRules.tvVersion(url) ?: url
+        web.settings.userAgentString = BrowserRules.userAgentFor(destino) ?: uaPadrao
+        web.settings.textZoom = BrowserRules.textZoomFor(destino)
+        web.loadUrl(destino)
     }
 
     private fun clienteDaPagina() = object : WebViewClient() {
         // Só http/https navegam: "intent:", "file:", "javascript:" e outros esquemas não abrem nada.
-        override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest): Boolean = !BrowserRules.allowed(r.url.toString())
+        // Link para um site com versão de TV (youtube.com) é trocado pela versão de TV; a página original nem chega ao histórico.
+        override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest): Boolean {
+            val u = r.url.toString()
+            if (!BrowserRules.allowed(u)) return true
+            if (r.isForMainFrame && BrowserRules.tvVersion(u) != null) { irPara(u); return true }
+            if (r.isForMainFrame) {
+                v.settings.userAgentString = BrowserRules.userAgentFor(u) ?: uaPadrao
+                v.settings.textZoom = BrowserRules.textZoomFor(u)
+            }
+            return false
+        }
 
         // Roda em outra thread: só anota o endereço que a página pediu se for vídeo (m3u8, mpd, mp4, webm).
         override fun shouldInterceptRequest(v: WebView, r: WebResourceRequest): WebResourceResponse? {
@@ -218,7 +239,7 @@ class BrowserActivity : Activity() {
             addView(campo)
         }
         val d = CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert).setTitle(getString(R.string.browser_open_title)).setView(moldura)
-            .setPositiveButton(android.R.string.ok) { _, _ -> BrowserRules.toUrl(campo.text.toString())?.let { web.loadUrl(it) } }
+            .setPositiveButton(android.R.string.ok) { _, _ -> BrowserRules.toUrl(campo.text.toString())?.let { irPara(it) } }
             .setNegativeButton(android.R.string.cancel, null).create()
         CampoTv.enterConfirma(campo, d)
         d.show()
@@ -255,7 +276,7 @@ class BrowserActivity : Activity() {
                 val linha = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
                 linha.addView(Estilo.botao(this, f.title, false).apply {
                     maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END; gravity = Gravity.START or Gravity.CENTER_VERTICAL
-                    setOnClickListener { janela?.dismiss(); web.loadUrl(f.url) }
+                    setOnClickListener { janela?.dismiss(); irPara(f.url) }
                 }, LinearLayout.LayoutParams(0, -2, 1f))
                 linha.addView(Estilo.botao(this, "✕", false).apply {
                     contentDescription = getString(R.string.browser_fav_remove)
