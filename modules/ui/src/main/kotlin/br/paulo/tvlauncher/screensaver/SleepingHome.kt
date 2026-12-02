@@ -742,10 +742,12 @@ class SleepingHome(private val ctx: Context) {
     }
 
     /**
-     * Passa para o próximo item (foto, GIF ou vídeo sem som, pelo [FundoMeu]). Um item de cada vez na memória: o atual
-     * esmaece até o preto em 1 s, é solto, e SÓ ENTÃO o próximo é decodificado e entra em 1,5 s. Antes os dois ficavam
-     * juntos no esmaecer cruzado e duas fotos 1920x1200 passavam de 200 MB (Sala 02/12/2026); a foto continua em
-     * 1920x1080, sem perder nitidez. O preto entre uma e outra é o de uma TV de verdade (cinema), não um corte.
+     * Passa para o próximo item (foto, GIF ou vídeo sem som, pelo [FundoMeu]).
+     *  - Foto para foto: a próxima é decodificada POR CIMA da atual (invisível, alpha 0) e só quando está pronta faz a
+     *    fusão direta de 1,5 s, como a Apple TV e a Google TV; nunca fica preto parado esperando a decodificação. A antiga
+     *    é solta logo depois da fusão. São ~8 MB a mais por ~2 s (a foto fica em 1920x1080, sem perder nitidez).
+     *  - Com vídeo na troca (SurfaceView não esmaece por alpha de outra view): a atual esmaece até o preto em 1 s, é solta,
+     *    e SÓ ENTÃO o próximo entra, como antes (preto de cinema, um item por vez na memória).
      */
     private val trocarMidia = object : Runnable {
         override fun run() {
@@ -753,24 +755,42 @@ class SleepingHome(private val ctx: Context) {
             if (solto || midias.isEmpty()) return
             ui.postDelayed(this, FotosProtetor.TROCA_MS)
             val sai = naTela
-            if (sai == null) { entrarMidia(p); return }
+            if (sai == null) { entrarMidia(p, null); return }
+            val proxima = midias[(indiceMidia + 1) % midias.size]
+            val comVideo = (sai as? FundoMeu)?.temVideo == true ||
+                br.paulo.tvlauncher.home.FundoMeuRegras.tipo(proxima.name) == br.paulo.tvlauncher.home.FundoMeuRegras.Tipo.VIDEO
+            if (!comVideo) { entrarMidia(p, sai); return }
             naTela = null
             sai.animate().alpha(0f).setDuration(1000).withEndAction {
                 p.removeView(sai); (sai as? br.paulo.tvlauncher.home.FundoVivo)?.soltar()
-                if (!solto && palco === p) entrarMidia(p)
+                if (!solto && palco === p) entrarMidia(p, null)
             }.start()
         }
     }
 
-    private fun entrarMidia(p: FrameLayout) {
+    /** [antiga] != null: fusão direta (a nova vem por cima e a antiga sai quando a fusão acaba). */
+    private fun entrarMidia(p: FrameLayout, antiga: View?) {
         indiceMidia = (indiceMidia + 1) % midias.size
         val f = midias[indiceMidia]
-        android.util.Log.i("TvLauncher.Descanso", "passa ${f.name}")
+        android.util.Log.i("TvLauncher.Descanso", "passa ${f.name}" + if (antiga != null) " (fusão)" else "")
         val entra = FundoMeu(ctx, { bloco -> Fundo.rodar("descanso-midia") { bloco() } }, f).apply { alpha = 0f }
         p.addView(entra, FrameLayout.LayoutParams(-1, -1))
-        // Vídeo (SurfaceView) não esmaece por alpha do pai: entra inteiro e o próprio VideoLayer clareia do preto.
-        if (entra.temVideo) entra.alpha = 1f else entra.animate().alpha(1f).setDuration(1500).start()
         naTela = entra
+        var clareou = false
+        fun clarear() {
+            if (clareou || solto || palco !== p) return
+            clareou = true
+            // Vídeo (SurfaceView) não esmaece por alpha do pai: entra inteiro e o próprio VideoLayer clareia do preto.
+            if (entra.temVideo) entra.alpha = 1f
+            else entra.animate().alpha(1f).setDuration(1500).withEndAction {
+                if (antiga != null && palco === p) { p.removeView(antiga); (antiga as? br.paulo.tvlauncher.home.FundoVivo)?.soltar() }
+            }.start()
+            if (entra.temVideo && antiga != null) { p.removeView(antiga); (antiga as? br.paulo.tvlauncher.home.FundoVivo)?.soltar() }
+        }
+        if (entra.temVideo) clarear() else {
+            entra.aoPronto = { clarear() }
+            ui.postDelayed({ clarear() }, 10_000)   // decodificação travada: não deixa a foto de antes parada para sempre
+        }
         if (indiceMidia == 0 && fundoVivo != null) ui.postDelayed({ soltarFundoDeBaixo() }, 2500)
     }
 

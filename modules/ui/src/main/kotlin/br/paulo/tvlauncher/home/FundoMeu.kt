@@ -43,6 +43,9 @@ class FundoMeu(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Unit, e
     private var animada: AnimatedImageDrawable? = null
     private var video: VideoLayer? = null
 
+    /** Chamado uma vez, na thread da tela, quando a imagem já está desenhável (ou falhou): o descanso só começa a fusão depois disso. */
+    var aoPronto: (() -> Unit)? = null
+
     /** Filtro de brilho/contraste: o criarFundo usa como pintura da camada de hardware (null = sem filtro). */
     val pintura: Paint? = if (escolhido != null) null else FundoMeuRegras.matriz(FundoMeuDados.brilho(ctx), FundoMeuDados.contraste(ctx))?.let {
         Paint().apply { colorFilter = ColorMatrixColorFilter(ColorMatrix(it)) }
@@ -85,10 +88,13 @@ class FundoMeu(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Unit, e
                     if (guardaCor) bmp?.let { runCatching { CorDoFundo.guardar(app, it) } }
                     bmp?.let { android.graphics.drawable.BitmapDrawable(resources, it) }
                 }
-            }.getOrNull() ?: return@emSegundoPlano
+            }.getOrNull()
             post {
-                iv.setImageDrawable(d)
-                (d as? AnimatedImageDrawable)?.let { a -> animada = a; if (windowVisibility == View.VISIBLE) a.start() }
+                if (d != null) {
+                    iv.setImageDrawable(d)
+                    (d as? AnimatedImageDrawable)?.let { a -> animada = a; if (windowVisibility == View.VISIBLE) a.start() }
+                }
+                aoPronto?.invoke(); aoPronto = null
             }
         }
     }
