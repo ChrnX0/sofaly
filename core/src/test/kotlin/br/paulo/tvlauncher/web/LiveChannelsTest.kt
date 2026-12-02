@@ -64,7 +64,7 @@ class LiveChannelsTest {
     }
 
     @Test fun soOsSeisComErro150NaSalaAbremDiretoNoApp() {
-        assertEquals(listOf("cnn-brasil", "sbt-news", "jovem-pan-news", "canal-gov", "sky-news", "nasa"), LiveChannels.ALL.filter { !it.embeds }.map { it.id })
+        assertEquals(listOf("cnn-brasil", "sbt-news", "jovem-pan-news", "sky-news", "nasa"), LiveChannels.ALL.filter { !it.embeds }.map { it.id })
         assertTrue(LiveChannels.ALL.filter { it.hls != null }.all { it.embeds })
     }
 }
