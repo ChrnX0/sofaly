@@ -63,8 +63,8 @@ class LiveChannelsTest {
         assertEquals("estado-9", LiveChannels.stateName(9))
     }
 
-    @Test fun soCnnESbtNewsAbremDiretoNoAppPorqueBloqueiamOEmbutido() {
-        assertEquals(listOf("cnn-brasil", "sbt-news"), LiveChannels.ALL.filter { !it.embeds }.map { it.id })
+    @Test fun soOsSeisComErro150NaSalaAbremDiretoNoApp() {
+        assertEquals(listOf("cnn-brasil", "sbt-news", "jovem-pan-news", "canal-gov", "sky-news", "nasa"), LiveChannels.ALL.filter { !it.embeds }.map { it.id })
         assertTrue(LiveChannels.ALL.filter { it.hls != null }.all { it.embeds })
     }
 }
