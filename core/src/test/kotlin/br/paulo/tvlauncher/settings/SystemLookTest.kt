@@ -25,6 +25,18 @@ class SystemLookTest {
         assertEquals(SystemLook.PADRAO, SystemLook.escolher(global = 2, doPerfil = 99))   // número velho de perfil: o de fábrica
     }
 
+    /** Foco por perfil (caça 02/12/2026): trocar o tema num perfil não apaga o foco escolhido pelos outros. */
+    @Test fun focoPorPerfil() {
+        assertEquals("focus_style@ana", FocusStyle.chaveDoPerfil("ana"))
+        assertEquals("focus_style", FocusStyle.chaveDoPerfil(""))   // sem perfil: a chave de todos
+        // o perfil que escolheu manda; o que nunca escolheu herda o de todos; ninguém escolheu: o do tema
+        assertEquals(FocusStyle.BOX, FocusStyle.escolher(global = FocusStyle.LINE.ordinal, doPerfil = FocusStyle.BOX.ordinal, tema = SystemLook.COZY))
+        assertEquals(FocusStyle.LINE, FocusStyle.escolher(global = FocusStyle.LINE.ordinal, doPerfil = -1, tema = SystemLook.GLASS))
+        assertEquals(FocusStyle.RING, FocusStyle.escolher(global = -1, doPerfil = -1, tema = SystemLook.TILES))
+        // o perfil trocou o tema: vale o foco do tema dele, mesmo com um foco escolhido para todos
+        assertEquals(FocusStyle.LINE, FocusStyle.escolher(global = FocusStyle.BOX.ordinal, doPerfil = FocusStyle.DO_TEMA, tema = SystemLook.COZY))
+    }
+
     @Test fun nomesDoComandoAdb() {
         assertEquals(SystemLook.GLASS, SystemLook.deNome("vidro"))
         assertEquals(SystemLook.TILES, SystemLook.deNome(" Tiles "))

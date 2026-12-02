@@ -45,4 +45,40 @@ class HomeLooksTest {
         val f = HomeLooks.Rules.foto { gravado[it] }
         assertEquals(1, f[StripHome.KEY_OWN]); assertNull(f[StripBackground.KEY]); assertEquals(HomeLooks.CHAVES, f.keys)
     }
+
+    /** Com perfil ativo, a foto guarda também o foco próprio dele, para o "Como estava" devolver (caça 02/12/2026). */
+    @Test fun fotoGuardaOFocoDoPerfil() {
+        val gravado = mapOf(FocusStyle.chaveDoPerfil("ana") to FocusStyle.LINE.ordinal)
+        val f = HomeLooks.Rules.foto("ana") { gravado[it] }
+        assertEquals(HomeLooks.CHAVES + "focus_style@ana", f.keys)
+        assertEquals(FocusStyle.LINE.ordinal, f["focus_style@ana"])
+        assertNull(HomeLooks.Rules.foto("bia") { gravado[it] }["focus_style@bia"])   // nunca escolheu: o desfazer apaga
+    }
+
+    /** No perfil com foco próprio, o visual atual é o do foco que vale nele, não o da chave de todos (caça 02/12/2026). */
+    @Test fun atualUsaOFocoDoPerfil() {
+        val ana = FocusStyle.chaveDoPerfil("ana")
+        // Todos no Fácil (quadro); a Ana escolheu o Fio, que é o foco do Mínimo.
+        val gravado = Look.MINIMAL.valores + (FocusStyle.KEY to FocusStyle.BOX.ordinal) + (ana to FocusStyle.LINE.ordinal)
+        assertEquals(Look.MINIMAL, HomeLooks.Rules.atual("ana") { gravado[it] })
+        assertNull(HomeLooks.Rules.atual { gravado[it] })   // sem perfil vale o quadro de todos: nenhum visual
+        // -1 ou sem chave = herda o de todos.
+        val herda = Look.EASY.valores + (ana to -1)
+        assertEquals(Look.EASY, HomeLooks.Rules.atual("ana") { herda[it] })
+        assertEquals(Look.EASY, HomeLooks.Rules.atual("bia") { herda[it] })
+        // "O do tema" (DO_TEMA) não é escolha de visual nenhum.
+        assertNull(HomeLooks.Rules.atual("ana") { (Look.EASY.valores + (ana to FocusStyle.DO_TEMA))[it] })
+    }
+
+    /** Perfil trocado depois da 1ª foto: o foco do perfil novo entra com o valor de agora; o que já estava não muda. */
+    @Test fun completarFotoJuntaOFocoDoPerfilNovo() {
+        val foto = HomeLooks.Rules.foto("ana") { if (it == "focus_style@ana") FocusStyle.LINE.ordinal else null }
+        val agora = mapOf("focus_style@bia" to FocusStyle.BOX.ordinal, "focus_style@ana" to FocusStyle.RING.ordinal)
+        val f = HomeLooks.Rules.completarFoto(foto, "bia") { agora[it] }
+        assertEquals(FocusStyle.BOX.ordinal, f["focus_style@bia"])
+        assertEquals(FocusStyle.LINE.ordinal, f["focus_style@ana"])   // a da Ana fica como estava na 1ª foto
+        val semChave = HomeLooks.Rules.completarFoto(foto, "caio") { null }
+        assertEquals(true, "focus_style@caio" in semChave); assertNull(semChave["focus_style@caio"])   // o desfazer apaga
+        assertEquals(foto, HomeLooks.Rules.completarFoto(foto, "") { agora[it] })
+    }
 }

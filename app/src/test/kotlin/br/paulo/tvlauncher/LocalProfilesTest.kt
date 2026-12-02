@@ -191,7 +191,7 @@ class LocalProfilesTest {
         assertEquals(listOf("perfil-$id.jpg", "perfil-$id.png"), arquivos(LocalProfiles.Place.PHOTOS))
         assertEquals(setOf("ordem@$id"), chaves(LocalProfiles.LAUNCHER_PREFS))
         assertEquals(setOf("marco_filmes_$id", "ultima_series_$id"), chaves(LocalProfiles.PLAYER_PREFS))
-        assertEquals(setOf("startup_app@$id", "system_look@$id"), chaves(LocalProfiles.EXTRAS_PREFS))
+        assertEquals(setOf("startup_app@$id", "system_look@$id", "focus_style@$id"), chaves(LocalProfiles.EXTRAS_PREFS))
         assertEquals(setOf(id, "manual|$id"), chaves(LocalProfiles.NAMES_PREFS))
         assertEquals(setOf("manual|$id"), chaves(LocalProfiles.PHOTO_PREFS))
         assertEquals(listOf(LocalProfiles.Target.RemoveFromSet(LocalProfiles.LAUNCHER_PREFS, "perfis_crianca", id)),
