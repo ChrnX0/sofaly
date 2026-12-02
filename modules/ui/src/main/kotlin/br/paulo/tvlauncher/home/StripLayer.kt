@@ -266,6 +266,8 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         escreverDesc(c)
         if (trocouMundo && anima && antigo >= 0) {
             // o ícone sai do vão do trilho (mesma altura) e cresce até o lugar dele; os textos entram logo atrás
+            // Lição da Sofy (#926/#982): os quadros desta troca contam à parte (voo + escada dos cards + folga).
+            br.paulo.tvlauncher.observer.DesempenhoTv.trocouMundo(maxOf(StripHome.MS_VOO, StripHome.MS + StripHome.ESCALONA_MS * 8) + 100)
             linha.animate().cancel(); linha.alpha = 1f; linha.translationY = dp(topoLinha)
             icone.animate().cancel()
             icone.translationX = voo; icone.scaleX = 1f / zoom; icone.scaleY = 1f / zoom

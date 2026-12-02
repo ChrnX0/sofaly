@@ -34,6 +34,8 @@ object SofyContentCheck {
         DIGITOS_MISTURADOS,
         /** Hora fora do formato da TV: "15:40" com a TV em 12 h, ou "3:40 PM" em 24 h (caça de 02/12/2026, #968/#973). Em sombra. */
         HORA_FORA_DO_FORMATO,
+        /** Em 12 h, duas horas ou mais na mesma tela sem AM/PM (#968: fora da barra, "7:00" não diz se é manhã ou noite). */
+        HORA_12H_SEM_AMPM,
     }
 
     data class Achado(val defeito: Defeito, val tela: String, val onde: String)
@@ -61,7 +63,7 @@ object SofyContentCheck {
     val deDado = setOf(Defeito.CHUVA_DESENCONTRADA, Defeito.DURACAO_ABSURDA, Defeito.PORCENTO_FORA_DE_FAIXA)
 
     /** Defeitos novos que só anotam (lição da Sofy), sem caso de conserto nem relato: ainda medindo o falso alarme. */
-    val soSombra = setOf(Defeito.DIGITOS_MISTURADOS, Defeito.HORA_FORA_DO_FORMATO)
+    val soSombra = setOf(Defeito.DIGITOS_MISTURADOS, Defeito.HORA_FORA_DO_FORMATO, Defeito.HORA_12H_SEM_AMPM)
 
     private val LATINO = Regex("[0-9]")
     private val ARABE = Regex("[\u0660-\u0669\u06F0-\u06F9]")
@@ -76,6 +78,14 @@ object SofyContentCheck {
         if (horas.isEmpty()) return false
         return if (h24) AM_PM.containsMatchIn(texto) else !AM_PM.containsMatchIn(texto) && horas.any { it in 13..23 }
     }
+
+    /**
+     * Em 12 h, textos com hora sem AM/PM (#968). Só conta a partir de DOIS: o relógio da barra e o grande do descanso
+     * podem ficar sem AM/PM (é a hora de agora), uma lista de alarmes ou o guia, não. [h24] = a TV está em 24 h. Pura.
+     */
+    fun horas12hSemAmPm(textos: List<String>, h24: Boolean): Boolean = !h24 && textos.count { x ->
+        '/' !in x && !AM_PM.containsMatchIn(x) && HORA.findAll(x).any { it.groupValues[1].toInt() in 1..12 }
+    } >= 2
 
     fun digitosMisturados(texto: String): Boolean = LATINO.containsMatchIn(texto) && ARABE.containsMatchIn(texto)
 
@@ -103,6 +113,7 @@ object SofyContentCheck {
                 PORCENTO.findAll(x).firstOrNull { it.groupValues[1].toInt() > 100 }
                     ?.let { achados += Achado(Defeito.PORCENTO_FORA_DE_FAIXA, t.nome, x.take(40)) }
             }
+            if (r.relogio24h != null && horas12hSemAmPm(textos, r.relogio24h)) achados += Achado(Defeito.HORA_12H_SEM_AMPM, t.nome, "")
             r.tempAgora?.let { agora -> hojeNaFaixa(t, r.rotulosHoje)?.let { (mx, mn) ->
                 if (mx < agora || mn > agora) achados += Achado(Defeito.HOJE_NAO_CONTA_AGORA, t.nome, "$mx° $mn° com $agora° agora")
             } }

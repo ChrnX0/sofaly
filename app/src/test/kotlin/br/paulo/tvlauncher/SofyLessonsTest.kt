@@ -181,4 +181,17 @@ class SofyLessonsTest {
         val e = SofyBus.Event(1L, SofyBus.Source.SOFY, "lesson_install_system_memory", ok = false, detail = "x")
         assertNull(SofyRepair.fromBus(e))
     }
+
+    @Test fun trocaDeMundoEngasgando() {
+        // #926/#966: a Sala media 3-4% de quadros lentos nas trocas; com o #926 foi a 19-23%.
+        var b = SofyLessons.Book()
+        for (p in listOf(3, 4, 3, 4, 3)) { val (nb, d) = SofyLessons.switchRound(b, p); assertNull(d); b = nb }
+        val (b2, d) = SofyLessons.switchRound(b, 21)
+        assertEquals("troca lentos 21% (base 3%)", d)
+        assertEquals(6, b2.switchHistory.size)
+        assertNull("pouco acima não avisa", SofyLessons.switchRound(b, 9).second)
+        val volta = SofyLessons.fromJson(SofyLessons.toJson(b2))
+        assertEquals(b2.switchHistory, volta.switchHistory)
+        assertTrue("a HOME geral não mistura", volta.jankHistory.isEmpty())
+    }
 }
