@@ -31,14 +31,14 @@ class CrossColumn(ctx: Context) : FrameLayout(ctx) {
 
     companion object {
         const val FONTE_NOME = 26f
-        const val FONTE_INFO = HomeCruz.FONTE_SUB   // 18 sp, o texto padrão do Google para TV
+        const val FONTE_INFO = CrossMeasures.FONTE_SUB   // 18 sp, o texto padrão do Google para TV
         /** Vizinho = 72% do escolhido: 26 sp viram ~19 sp (o mínimo da casa para quem lê de longe). */
         const val ESCALA = 0.72f
         const val VAO = 12                          // dp entre itens
         /** Opacidade pela distância: embaixo segue a escada da cruz; em cima apaga mais (o que já passou). */
         fun alfa(dist: Int): Float = when {
             dist == 0 -> 1f
-            dist > 0 -> HomeCruz.ALFA_COLUNA[dist] ?: 0.45f
+            dist > 0 -> CrossMeasures.ALFA_COLUNA[dist] ?: 0.45f
             dist == -1 -> 0.6f
             dist == -2 -> 0.4f
             else -> 0.25f
@@ -59,7 +59,7 @@ class CrossColumn(ctx: Context) : FrameLayout(ctx) {
     private var itens: List<Item> = emptyList()
     private val rtl = ctx.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
     private val info = TextView(ctx).apply {
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, FONTE_INFO); typeface = Fontes.nunito(500); setTextColor(HomeCruz.COR_SUB)
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, FONTE_INFO); typeface = Fontes.nunito(500); setTextColor(CrossMeasures.COR_SUB)
         includeFontPadding = false; setLineSpacing(dp(4f), 1f)
         setPaddingRelative(dpi(CAIXA_X), 0, 0, 0)   // alinhado ao texto de dentro da caixa
         alpha = 0f
@@ -130,7 +130,7 @@ class CrossColumn(ctx: Context) : FrameLayout(ctx) {
             // Padrão único (Paulo, 26/11/2026: "padroniza tudo"): a linha é uma caixa; a escolhida ganha a caixa clara com
             // a borda creme ([Estilo.fundoFocado]), no lugar do ponto laranja da cruz antiga.
             ponto.visibility = View.GONE
-            addView(ponto, LinearLayout.LayoutParams(dpi(HomeCruz.PONTO), dpi(HomeCruz.PONTO)).apply { marginEnd = dpi(14) })
+            addView(ponto, LinearLayout.LayoutParams(dpi(CrossMeasures.PONTO), dpi(CrossMeasures.PONTO)).apply { marginEnd = dpi(14) })
             addView(nome, LinearLayout.LayoutParams(0, -2, 1f))
             setPaddingRelative(dpi(CAIXA_X), dpi(CAIXA_Y), dpi(CAIXA_X), dpi(CAIXA_Y))
             background = Estilo.caixa(context)
@@ -147,7 +147,7 @@ class CrossColumn(ctx: Context) : FrameLayout(ctx) {
         l.nome.setTextColor(if (it.apagado) COR_APAGADO else Estilo.TEXTO)
         // ponto na altura do meio da 1ª linha do nome
         (l.ponto.layoutParams as LinearLayout.LayoutParams).topMargin =
-            ((l.nome.paint.fontMetrics.let { m -> m.descent - m.ascent } - dp(HomeCruz.PONTO.toFloat())) / 2).toInt().coerceAtLeast(0)
+            ((l.nome.paint.fontMetrics.let { m -> m.descent - m.ascent } - dp(CrossMeasures.PONTO.toFloat())) / 2).toInt().coerceAtLeast(0)
         l.raiz.contentDescription = it.nome.toString() + if (it.info.isNotEmpty()) ". " + it.info else ""
     }
 
@@ -182,7 +182,7 @@ class CrossColumn(ctx: Context) : FrameLayout(ctx) {
             // só aparece quem cabe inteiro na coluna: linha cortada pela borda (embaixo, as dicas) parece defeito
             val alto = l.raiz.measuredHeight * (if (dist == 0) 1f else ESCALA)
             if (ys[k] < 0f || ys[k] + alto > height) a = 0f
-            val atraso = (kotlin.math.abs(dist) * HomeCruz.ONDA_MS).coerceAtMost(HomeCruz.ONDA_MAX_MS)
+            val atraso = (kotlin.math.abs(dist) * CrossMeasures.ONDA_MS).coerceAtMost(CrossMeasures.ONDA_MAX_MS)
             mola.mover(l.raiz, 0f, ys[k], a, if (dist == 0) 1f else ESCALA, animar, if (animar) atraso else 0L)
             val foco = dist == 0 && ativa
             if (l.raiz.tag != foco) {

@@ -18,7 +18,7 @@ import android.widget.TextView
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.home.CrossRhythm
-import br.paulo.tvlauncher.home.HomeCruz
+import br.paulo.tvlauncher.home.CrossMeasures
 import br.paulo.tvlauncher.home.MolaViews
 import br.paulo.tvlauncher.home.SonsCruz
 import br.paulo.tvlauncher.player.PlayerLogos
@@ -33,7 +33,7 @@ import br.paulo.tvlauncher.player.PlayerLogos
  *  - movimento em mola ([MolaViews]), com a "onda" dos vizinhos; ícones Linha, cada um na sua cor ([IconeOuvir]).
  * Diferente da HOME: cada item tem CAPA (logo da rádio, capa do podcast, ou as iniciais sobre a cor dele), e o canto de
  * cima à direita mostra o que está TOCANDO AGORA (capa grande, nome, informação e progresso), com a arte desfocada no
- * fundo da tela. Medidas e fontes são as da HomeCruz (constantes públicas de lá), para as duas telas baterem.
+ * fundo da tela. Medidas e fontes são as da HomeCruz, repetidas no CrossMeasures (no :ui), para as duas telas baterem.
  *
  * Desempenho: as views de uma prateleira só são criadas quando ela ganha o foco pela 1ª vez; quem não aparece fica GONE
  * (não mede nem desenha); cada tecla só anima translação, alfa e escala. A posição da música ([tempo]) muda só o texto
@@ -64,31 +64,31 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
         /** O [Item.abrir] de quem só informa ("nenhuma recente ainda"). */
         val NADA: () -> Unit = {}
         // Geometria da HomeCruz (dp numa tela de 960 x 540): o mesmo lugar da linha, da coluna e das prateleiras.
-        private val LINHA get() = HomeCruz.LINHA
-        private val COLUNA get() = HomeCruz.COLUNA
-        private val CAPA get() = HomeCruz.ICONE_A          // capa quadrada de 94 dp no item escolhido
-        private val CAT get() = HomeCruz.CAT_A             // ícone da prateleira na linha (70 dp)
-        private val ESCALA_PEQUENO get() = HomeCruz.ESCALA_PEQUENO
-        private val PASSO_COLUNA get() = HomeCruz.PASSO_COLUNA
-        private val VAO_ESCOLHIDO get() = HomeCruz.VAO_ESCOLHIDO
-        private val VAO_CIMA get() = HomeCruz.VAO_CIMA
-        private val CAT_ESQUERDA get() = HomeCruz.CAT_ESQUERDA
-        private val CAT_DIREITA get() = HomeCruz.CAT_DIREITA
-        private val PASSO_CATS get() = HomeCruz.PASSO_CATS
-        private val ROTULO_Y get() = HomeCruz.ROTULO_Y
+        private val LINHA get() = CrossMeasures.LINHA
+        private val COLUNA get() = CrossMeasures.COLUNA
+        private val CAPA get() = CrossMeasures.ICONE_A          // capa quadrada de 94 dp no item escolhido
+        private val CAT get() = CrossMeasures.CAT_A             // ícone da prateleira na linha (70 dp)
+        private val ESCALA_PEQUENO get() = CrossMeasures.ESCALA_PEQUENO
+        private val PASSO_COLUNA get() = CrossMeasures.PASSO_COLUNA
+        private val VAO_ESCOLHIDO get() = CrossMeasures.VAO_ESCOLHIDO
+        private val VAO_CIMA get() = CrossMeasures.VAO_CIMA
+        private val CAT_ESQUERDA get() = CrossMeasures.CAT_ESQUERDA
+        private val CAT_DIREITA get() = CrossMeasures.CAT_DIREITA
+        private val PASSO_CATS get() = CrossMeasures.PASSO_CATS
+        private val ROTULO_Y get() = CrossMeasures.ROTULO_Y
         private const val ROTULO_VAO = 40f   // do topo do item escolhido ao topo do nome da prateleira, quando nada há acima
-        private val TEXTO_MAX get() = HomeCruz.TEXTO_MAX
-        private val SUB_LINHAS get() = HomeCruz.SUB_LINHAS
-        private val SUB_SOBRA get() = HomeCruz.SUB_SOBRA
-        private val TELA_L get() = HomeCruz.TELA_L
-        private val PONTO get() = HomeCruz.PONTO
-        private val LARGURA_ITEM get() = HomeCruz.LARGURA_ITEM
+        private val TEXTO_MAX get() = CrossMeasures.TEXTO_MAX
+        private val SUB_LINHAS get() = CrossMeasures.SUB_LINHAS
+        private val SUB_SOBRA get() = CrossMeasures.SUB_SOBRA
+        private val TELA_L get() = CrossMeasures.TELA_L
+        private val PONTO get() = CrossMeasures.PONTO
+        private val LARGURA_ITEM get() = CrossMeasures.LARGURA_ITEM
         /** O nome do escolhido em até 2 linhas, e a sobra embaixo para a 2ª (dp). */
         const val NOME_LINHAS = 2
         /** Largura do nome de uma prateleira de lado: o vão entre dois ícones vizinhos, menos uma folga. */
         val ROTULO_CAT get() = (PASSO_CATS - 8).toInt()
         const val NOME_SOBRA = 44
-        private val ALFA_COLUNA get() = HomeCruz.ALFA_COLUNA
+        private val ALFA_COLUNA get() = CrossMeasures.ALFA_COLUNA
 
         // Cartão "Tocando agora" (canto de cima à direita, acima da linha das prateleiras: termina antes de y = 200).
         const val CARTAO_X = 556f      // 02/12: a pílula da hora da ilha (centro, até ~546 dp) cobria o rótulo do cartão em Jogos; o cartão sai dela e perde largura de texto, a borda direita é a mesma
@@ -98,10 +98,10 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
         const val FONTE_CARTAO_TITULO = 21f
         const val FONTE_CARTAO = 18f
         const val FONTE_TITULO = 32f     // nome da tela ("Rádio"); era 26 e perdia para o rótulo laranja (crítica 19/11/2026)
-        const val ONDA_MS = HomeCruz.ONDA_MS
-        const val ONDA_MAX_MS = HomeCruz.ONDA_MAX_MS
-        const val APERTO = HomeCruz.APERTO
-        const val APERTO_MS = HomeCruz.APERTO_MS
+        const val ONDA_MS = CrossMeasures.ONDA_MS
+        const val ONDA_MAX_MS = CrossMeasures.ONDA_MAX_MS
+        const val APERTO = CrossMeasures.APERTO
+        const val APERTO_MS = CrossMeasures.APERTO_MS
         /** Arte do fundo: baixada bem pequena (32 px) e esticada; o próprio esticar já desfoca, sem custo de GPU. */
         const val ARTE_LADO = 32
         const val ARTE_ALFA = 0.24f
@@ -219,7 +219,7 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
 
         rotulo = TextView(ctx).apply {
             // Régua de estilo (22/11/2026), igual à cruz da HOME: nome do grupo em creme 72%, leve, sem maiúsculas.
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, HomeCruz.FONTE_ROTULO); setTextColor(Estilo.TEXTO_2); typeface = fonteForte
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, CrossMeasures.FONTE_ROTULO); setTextColor(Estilo.TEXTO_2); typeface = fonteForte
             includeFontPadding = false; maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END
             // No lugar fixo de cima o nome fica na altura do cartão da direita: não passa do começo dele.
             maxWidth = dpi((CARTAO_X - 16f - (COLUNA - CAPA / 2f)).toInt())
@@ -227,7 +227,7 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }
         posicao = TextView(ctx).apply {
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, HomeCruz.FONTE_POSICAO); setTextColor(HomeCruz.COR_SUB); typeface = fonte
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, CrossMeasures.FONTE_POSICAO); setTextColor(CrossMeasures.COR_SUB); typeface = fonte
             includeFontPadding = false; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             setShadowLayer(dp(6f), 0f, 0f, 0x99000000.toInt())
             visibility = View.GONE   // régua 22/11/2026: o "5 de 6" sai da tela (o TalkBack continua lendo)
@@ -251,13 +251,13 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
             setShadowLayer(dp(6f), 0f, 0f, 0x99000000.toInt())
         }
         cartaoLinhas = TextView(ctx).apply {
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, FONTE_CARTAO); setTextColor(HomeCruz.COR_SUB); typeface = fonte
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, FONTE_CARTAO); setTextColor(CrossMeasures.COR_SUB); typeface = fonte
             maxLines = 2; includeFontPadding = false; setLineSpacing(dp(2f), 1f)
             setShadowLayer(dp(6f), 0f, 0f, 0x99000000.toInt())
         }
         cartaoBarra = Barra(ctx)
         cartaoTempo = TextView(ctx).apply {
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, FONTE_CARTAO); setTextColor(HomeCruz.COR_SUB); typeface = fonte
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, FONTE_CARTAO); setTextColor(CrossMeasures.COR_SUB); typeface = fonte
             maxLines = 1; includeFontPadding = false
         }
         val textoCartao = LinearLayout(ctx).apply {
@@ -398,7 +398,7 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
             return
         }
         cartaoRotulo.text = t.aoVivo ?: context.getString(if (t.pausado) R.string.ouv_pausado else R.string.ouv_tocando_agora)   // régua: sem maiúsculas
-        cartaoRotulo.setTextColor(if (t.pausado) HomeCruz.COR_SUB else Estilo.ACENTO)
+        cartaoRotulo.setTextColor(if (t.pausado) CrossMeasures.COR_SUB else Estilo.ACENTO)
         val titulo = caber(t.titulo, cartaoTitulo, dpi(CARTAO_TEXTO), 2)
         if (cartaoTitulo.text.toString() != titulo) cartaoTitulo.text = titulo
         val linhas = caber(t.linhas, cartaoLinhas, dpi(CARTAO_TEXTO), 2)
@@ -507,7 +507,7 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
     private fun andarPrateleira(d: Int) {
         val n = cat + d
         if (n !in prats.indices) { if (repeticao == 0) aoSom?.invoke(SonsCruz.Som.BORDA); return }
-        if (repeticao < HomeCruz.REPETICAO_RAPIDA || repeticao % HomeCruz.SOM_A_CADA == 0) aoSom?.invoke(SonsCruz.Som.GRUPO)
+        if (repeticao < CrossMeasures.REPETICAO_RAPIDA || repeticao % CrossMeasures.SOM_A_CADA == 0) aoSom?.invoke(SonsCruz.Som.GRUPO)
         cat = n
         amortece = MolaViews.AMORTECE_SALTO
         posicionar(animar = true); avisarMudanca()
@@ -517,7 +517,7 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
         val p = prats.getOrNull(cat) ?: return
         val n = indiceSel(p) + d
         if (n !in p.itens.indices) { if (repeticao == 0) aoSom?.invoke(SonsCruz.Som.BORDA); return }
-        if (repeticao < HomeCruz.REPETICAO_RAPIDA || repeticao % HomeCruz.SOM_A_CADA == 0) aoSom?.invoke(SonsCruz.Som.ANDAR)
+        if (repeticao < CrossMeasures.REPETICAO_RAPIDA || repeticao % CrossMeasures.SOM_A_CADA == 0) aoSom?.invoke(SonsCruz.Som.ANDAR)
         sel[p.id] = p.itens[n].id
         amortece = MolaViews.AMORTECE
         posicionar(animar = true); avisarMudanca()
@@ -570,7 +570,7 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
     /** Nome de prateleira de lado: quebra entre palavras; uma palavra que não cabe na largura diminui a letra (até 15 sp). */
     private fun caberPalavra(tv: TextView, nome: String) {
         tv.text = nome
-        var sp = HomeCruz.FONTE_CATEGORIA
+        var sp = CrossMeasures.FONTE_CATEGORIA
         tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
         fun maior() = nome.split(' ', '\n').maxOfOrNull { tv.paint.measureText(it) } ?: 0f
         while (sp > 15f && maior() > dpi(ROTULO_CAT)) {
@@ -589,8 +589,8 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
         addView(ImageView(context).apply { setImageDrawable(IconeOuvir(p.icone)) }, LinearLayout.LayoutParams(dpi(CAT), dpi(CAT)))
         addView(TextView(context).apply {
             text = p.nome
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, HomeCruz.FONTE_CATEGORIA)
-            setTextColor(HomeCruz.COR_CATEGORIA)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, CrossMeasures.FONTE_CATEGORIA)
+            setTextColor(CrossMeasures.COR_CATEGORIA)
             typeface = fonteForte
             maxLines = 2
             includeFontPadding = false
@@ -625,7 +625,7 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
     private fun criarItem(): ItemView {
         val capa = CapaOuvir(context).apply { fonte(fonteForte) }
         val nome = TextView(context).apply {
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, HomeCruz.FONTE_ESCOLHIDO)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, CrossMeasures.FONTE_ESCOLHIDO)
             setTextColor(Estilo.TEXTO)
             typeface = fonteForte
             // Até 2 linhas (título de episódio é longo; na HOME o nome cabe em uma). A 2ª empurra os vizinhos de baixo.
@@ -637,8 +637,8 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
         }
         val ponto = View(context).apply { background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(Estilo.ACENTO) } }
         val sub = TextView(context).apply {
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, HomeCruz.FONTE_SUB)
-            setTextColor(HomeCruz.COR_SUB)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, CrossMeasures.FONTE_SUB)
+            setTextColor(CrossMeasures.COR_SUB)
             typeface = fonte
             maxLines = SUB_LINHAS
             includeFontPadding = false
@@ -655,7 +655,7 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
         val textos = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.TOP
-            setPaddingRelative(0, dpi(HomeCruz.TEXTO_TOPO), 0, 0)
+            setPaddingRelative(0, dpi(CrossMeasures.TEXTO_TOPO), 0, 0)
             addView(linhaNome, LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
             addView(sub, LinearLayout.LayoutParams(dpi(TEXTO_MAX), LayoutParams.WRAP_CONTENT).apply { topMargin = dpi(8); marginStart = dpi(PONTO + 10) })
         }
@@ -729,7 +729,7 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
         // Ritmos novos (teste 100%, 24/11/2026): ROTULO_Y caía em cima do vizinho de cima ("Jogados por último" sobre
         // "Play Games"). Igual à tela inicial (HomeCruz.posicionarRotulo): lugar FIXO, 12 dp acima do lugar do vizinho.
         val yRotulo = if (CrossRhythm.atual == CrossRhythm.BEFORE) dp(if (semCima) LINHA - CAPA / 2f - ROTULO_VAO else ROTULO_Y)
-            else dp(LINHA - VAO_CIMA - CAPA * ESCALA_PEQUENO / 2f - HomeCruz.ROTULO_VAO) - (if (cabecalho.height > 0) cabecalho.height.toFloat() else dp(30f))
+            else dp(LINHA - VAO_CIMA - CAPA * ESCALA_PEQUENO / 2f - CrossMeasures.ROTULO_VAO) - (if (cabecalho.height > 0) cabecalho.height.toFloat() else dp(30f))
         mola.mover(cabecalho, dp(COLUNA - CAPA / 2f), yRotulo, 1f, 1f, animar, amortece = amortece)
         mostrarCartao(animar)
         for ((j, v) in viewsCat.withIndex()) {
@@ -765,7 +765,7 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
                     rel < 0 -> LINHA - VAO_CIMA + (rel + 1) * PASSO_COLUNA
                     else -> LINHA + VAO_ESCOLHIDO + extra + (rel - 1) * PASSO_COLUNA
                 }
-                val alfa = if (rel == 0) (if (focada) 1f else HomeCruz.ALFA_ESCOLHIDO_FORA) else ALFA_COLUNA[rel] ?: 0f
+                val alfa = if (rel == 0) (if (focada) 1f else CrossMeasures.ALFA_ESCOLHIDO_FORA) else ALFA_COLUNA[rel] ?: 0f
                 val escala = if (rel == 0) 1f else ESCALA_PEQUENO
                 val x = if (rel == 0) COLUNA - CAPA / 2f else COLUNA - CAPA * ESCALA_PEQUENO / 2f
                 if (alfa == 0f) { esconder(iv, dp(x), dp(cy - CAPA / 2f), animar, onda(kotlin.math.abs(rel)), escala); ic?.animar(false); continue }
@@ -797,7 +797,7 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
             val sub = atual?.sub?.replace("\n", " ·\u00A0").orEmpty()
             t.text = sub; t.visibility = if (sub.isEmpty()) View.GONE else View.VISIBLE
         }
-        barraBloco?.alpha = if (focada) 1f else HomeCruz.ALFA_ESCOLHIDO_FORA
+        barraBloco?.alpha = if (focada) 1f else CrossMeasures.ALFA_ESCOLHIDO_FORA
         val passo = CAPA * BARRA_ESCALA + BARRA_VAO
         for ((j, pr) in prats.withIndex()) {
             val lista = viewsItem[pr.id] ?: continue
@@ -815,7 +815,7 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
                 val escala = if (rel == 0) 1f else BARRA_ESCALA
                 val visivel = k == 0 && rel >= 0 && x < TELA_L
                 if (!visivel) { esconder(iv, dp(x), dp(y), animar, onda(kotlin.math.abs(rel)), escala); ic?.animar(false); continue }
-                val alfa = if (rel == 0) (if (focada) 1f else HomeCruz.ALFA_ESCOLHIDO_FORA) else BARRA_ALFA
+                val alfa = if (rel == 0) (if (focada) 1f else CrossMeasures.ALFA_ESCOLHIDO_FORA) else BARRA_ALFA
                 mola.mover(iv.raiz, dp(x), dp(y), alfa, escala, animar, onda(rel), amortece = amortece)
                 iv.ponto.alpha = 0f
                 ic?.animar(rel == 0 && focada && !semMovimento)

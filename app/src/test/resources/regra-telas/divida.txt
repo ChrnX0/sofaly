@@ -38,6 +38,8 @@ CasasActivity.kt dicas 1
 CenasActivity.kt dicas 1
 CeuDeVerdade.kt cor 4
 CrossLook.kt cor 1
+# CrossMeasures (refatoração G, 02/12/2026): o mesmo COR_CATEGORIA da HomeCruz, igual por teste (CrossMeasuresTest); sai quando a HomeCruz ler do CrossMeasures.
+CrossMeasures.kt cor 1
 ColunaCategorias.kt cor 2
 ConectarClaudeActivity.kt letra 1
 ConfigDoors.kt letra 1

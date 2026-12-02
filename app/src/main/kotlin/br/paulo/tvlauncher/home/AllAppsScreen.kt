@@ -102,9 +102,9 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
         val titulo = TextView(ctx).apply {
             // Régua de estilo (22/11/2026): título leve em creme, sem maiúsculas (o laranja é só detalhe).
             text = ctx.getString(R.string.cruz_todos_apps); includeFontPadding = false
-            setTextColor(Estilo.TEXTO_2); typeface = forte; sp(this, HomeCruz.FONTE_ROTULO)
+            setTextColor(Estilo.TEXTO_2); typeface = forte; sp(this, CrossMeasures.FONTE_ROTULO)
         }
-        conta = TextView(ctx).apply { includeFontPadding = false; setTextColor(HomeCruz.COR_SUB); typeface = medio; sp(this, HomeCruz.FONTE_POSICAO) }
+        conta = TextView(ctx).apply { includeFontPadding = false; setTextColor(CrossMeasures.COR_SUB); typeface = medio; sp(this, CrossMeasures.FONTE_POSICAO) }
         addView(LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.BOTTOM
             addView(titulo)
@@ -151,14 +151,14 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
             typeface = medio; sp(this, 20f); maxLines = 1; ellipsize = TextUtils.TruncateAt.END
             setPaddingRelative(dp(18), dp(10), dp(8), dp(10))
             val marcado = f == current
-            setTextColor(if (marcado) Estilo.TEXTO else HomeCruz.COR_SUB)
+            setTextColor(if (marcado) Estilo.TEXTO else CrossMeasures.COR_SUB)
             val fio = GradientDrawable().apply { cornerRadius = dp(2).toFloat(); setColor(DesignTokens.FOCUS) }
             fun pintar(foco: Boolean) {
                 background = if (foco) GradientDrawable().apply { cornerRadius = dp(DesignTokens.RADIUS_SMALL).toFloat(); setColor(0x22FFFFFF) } else null
                 foreground = if (marcado || foco) android.graphics.drawable.InsetDrawable(fio, 0, dp(12), 0, dp(12)).let {
                     android.graphics.drawable.LayerDrawable(arrayOf(it)).apply { setLayerSize(0, dp(4), 0); setLayerGravity(0, Gravity.START or Gravity.CENTER_VERTICAL) }
                 } else null
-                setTextColor(if (marcado || foco) Estilo.TEXTO else HomeCruz.COR_SUB)
+                setTextColor(if (marcado || foco) Estilo.TEXTO else CrossMeasures.COR_SUB)
             }
             pintar(false)
             setOnFocusChangeListener { _, tem -> pintar(tem) }
@@ -254,7 +254,7 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
             background = GradientDrawable().apply { cornerRadius = dp(3).toFloat(); setColor(s.color) }
         }, LinearLayout.LayoutParams(dp(12), dp(12)).apply { marginEnd = dp(10) })
         addView(TextView(context).apply {
-            text = s.title; setTextColor(HomeCruz.COR_CATEGORIA); typeface = forte; sp(this, 19f); includeFontPadding = false
+            text = s.title; setTextColor(CrossMeasures.COR_CATEGORIA); typeface = forte; sp(this, 19f); includeFontPadding = false
         })
     }
 

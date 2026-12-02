@@ -23,7 +23,7 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import br.paulo.tvlauncher.home.HomeCruz
+import br.paulo.tvlauncher.home.CrossMeasures
 import br.paulo.tvlauncher.listen.CapaOuvir
 import br.paulo.tvlauncher.listen.Capitulos
 import br.paulo.tvlauncher.listen.CruzOuvir
@@ -228,12 +228,12 @@ class PodcastPlayerActivity : Activity() {
         raiz.addView(capa, FrameLayout.LayoutParams(dpi(CAPA), dpi(CAPA)).apply { marginStart = dpi(MARGEM); topMargin = dpi(TOPO) })
 
         rotulo = texto(18f, Estilo.TEXTO_2, forte = true)
-        podcast = texto(FONTE_PODCAST, HomeCruz.COR_SUB, forte = true)
+        podcast = texto(FONTE_PODCAST, CrossMeasures.COR_SUB, forte = true)
         titulo = texto(FONTE_TITULO, Estilo.TEXTO, forte = true, linhas = 2).apply { setLineSpacing(dp(3f), 1f) }
-        info = texto(FONTE_INFO, HomeCruz.COR_SUB)
+        info = texto(FONTE_INFO, CrossMeasures.COR_SUB)
         barra = BarraTempo(this)
         passou = texto(FONTE_TEMPO, Estilo.TEXTO)
-        termina = texto(FONTE_TEMPO, HomeCruz.COR_SUB).apply { gravity = Gravity.CENTER_HORIZONTAL }
+        termina = texto(FONTE_TEMPO, CrossMeasures.COR_SUB).apply { gravity = Gravity.CENTER_HORIZONTAL }
         falta = texto(FONTE_TEMPO, Estilo.TEXTO).apply { gravity = Gravity.END }
         val tempos = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -263,7 +263,7 @@ class PodcastPlayerActivity : Activity() {
         raiz.addView(coluna, FrameLayout.LayoutParams(dpi(TEXTO_L), -2).apply { marginStart = dpi(TEXTO_X); topMargin = dpi(TOPO) })
 
         // Pé: "▼ A seguir: <próximo>" enquanto a fila está fechada.
-        dica = texto(FONTE_INFO, HomeCruz.COR_SUB)
+        dica = texto(FONTE_INFO, CrossMeasures.COR_SUB)
         raiz.addView(dica, FrameLayout.LayoutParams(dpi(960 - 2 * MARGEM), -2, Gravity.BOTTOM or Gravity.START).apply { marginStart = dpi(MARGEM); bottomMargin = dpi(28) })
 
         // A fila "A seguir": sobe do pé com ▼.
@@ -406,7 +406,7 @@ class PodcastPlayerActivity : Activity() {
     }
 
     @androidx.annotation.VisibleForTesting
-    internal fun mostrarFila(l: List<PodcastFeed.Episodio>) {
+    fun mostrarFila(l: List<PodcastFeed.Episodio>) {
         aSeguir = l
         naFila = naFila.coerceIn(0, maxOf(0, l.size - 1))
         fila.removeAllViews()
@@ -426,7 +426,7 @@ class PodcastPlayerActivity : Activity() {
         }
         addView(c, LinearLayout.LayoutParams(dpi(SEGUIR_CAPA), dpi(SEGUIR_CAPA)))
         val t = texto(18f, Estilo.TEXTO, forte = true, linhas = 2)
-        val d = texto(18f, HomeCruz.COR_SUB)
+        val d = texto(18f, CrossMeasures.COR_SUB)
         addView(LinearLayout(this@PodcastPlayerActivity).apply {
             orientation = LinearLayout.VERTICAL
             addView(t, LinearLayout.LayoutParams(-1, -2))
@@ -624,13 +624,13 @@ class PodcastPlayerActivity : Activity() {
             linhasPalco.clear()
             // 0 = anterior, 1 = agora, 2 e 3 = próximas.
             for (i in 0..3) {
-                val tv = texto(if (i == 1) 38f else 26f, if (i == 1) Estilo.TEXTO else HomeCruz.COR_SUB, forte = i == 1, linhas = if (i == 1) 3 else 2)
+                val tv = texto(if (i == 1) 38f else 26f, if (i == 1) Estilo.TEXTO else CrossMeasures.COR_SUB, forte = i == 1, linhas = if (i == 1) 3 else 2)
                     .apply { alpha = if (i == 1) 1f else if (i == 0) 0.4f else 0.6f; setLineSpacing(dp(4f), 1f) }
                 linhasPalco += tv
                 col.addView(tv, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dpi(if (i == 1 || i == 2) 22 else 12) })
             }
             addView(col, FrameLayout.LayoutParams(dpi(960 - 2 * MARGEM - 60), -1).apply { marginStart = dpi(MARGEM) })
-            val pe = texto(FONTE_INFO, HomeCruz.COR_SUB).apply { tag = "pe" }
+            val pe = texto(FONTE_INFO, CrossMeasures.COR_SUB).apply { tag = "pe" }
             addView(pe, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.START).apply { marginStart = dpi(MARGEM); bottomMargin = dpi(28) })
             (window.decorView.findViewById<ViewGroup>(android.R.id.content)).addView(this, FrameLayout.LayoutParams(-1, -1))
             palco = this

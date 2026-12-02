@@ -24,7 +24,7 @@ import br.paulo.tvlauncher.alarm.Despertador
 import br.paulo.tvlauncher.alarm.SomAlarme
 import br.paulo.tvlauncher.alarm.VolumeAlarme
 import br.paulo.tvlauncher.home.CrossColumn
-import br.paulo.tvlauncher.home.HomeCruz
+import br.paulo.tvlauncher.home.CrossMeasures
 import br.paulo.tvlauncher.home.MolaViews
 import br.paulo.tvlauncher.home.SonsCruz
 import br.paulo.tvlauncher.home.TimeWheel
@@ -266,7 +266,7 @@ class AlarmesActivity : Activity() {
         val coluna = CrossColumn(this@AlarmesActivity)
         val proxRotulo = texto(18f, Estilo.TEXTO_3, 600)   // rótulo de seção: cinza, sem espaçar as letras (régua 22/11)
         val proxHora = texto(72f, Estilo.TEXTO, 700)
-        val proxDia = texto(22f, HomeCruz.COR_SUB, 600).apply { setLineSpacing(dp(4).toFloat(), 1f) }
+        val proxDia = texto(22f, CrossMeasures.COR_SUB, 600).apply { setLineSpacing(dp(4).toFloat(), 1f) }
         val lg = VolumeLg.configurado(this@AlarmesActivity) && VolumeLg.alarmeLigado(this@AlarmesActivity)
         val iNovo = alarmes.size
         val prox = LinearLayout(this@AlarmesActivity).apply {

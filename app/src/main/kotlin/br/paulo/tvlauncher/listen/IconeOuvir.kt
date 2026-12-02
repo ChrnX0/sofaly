@@ -59,7 +59,7 @@ class IconeOuvir(val tipo: Tipo) : Drawable() {
          * vezes por segundo e Jogos ~16 na Sala (30/11/2026), cada quadro com a tela inteira.
          */
         const val DESCANSO_MS = br.paulo.tvlauncher.home.WorldMotion.Motion.DESCANSO_MS
-        internal fun descanso(@Suppress("UNUSED_PARAMETER") t: Tipo) = DESCANSO_MS
+        fun descanso(@Suppress("UNUSED_PARAMETER") t: Tipo) = DESCANSO_MS
         private val COM_GESTO = setOf(Tipo.TOCANDO, Tipo.RECENTES, Tipo.PERTO, Tipo.GENEROS, Tipo.BUSCAR, Tipo.PAIS, Tipo.FAVORITAS, Tipo.NOVOS, Tipo.CONTROLE, Tipo.REDE)
     }
 
@@ -78,7 +78,7 @@ class IconeOuvir(val tipo: Tipo) : Drawable() {
     private var desdeMs = 0L
     private val tique = Runnable { invalidateSelf() }
     /** Só para a prévia (teste de telas): desenha sempre nesta fase, sem relógio. */
-    internal var faseFixa: Float? = null
+    var faseFixa: Float? = null
 
     /** Liga ou desliga o gesto (só os ícones que têm um). [atraso]: quando começa a primeira passada. */
     fun animar(liga: Boolean, atraso: Long = 0L) {
