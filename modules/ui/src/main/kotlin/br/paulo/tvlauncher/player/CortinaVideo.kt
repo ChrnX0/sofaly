@@ -70,11 +70,17 @@ object CortinaVideo {
             // Acima da barra do player (que aparece junto ao abrir e ocupa ~170 dp embaixo): conferido na Sala 20/11.
             setMargins(dp(Estilo.MARGEM_LATERAL), 0, dp(Estilo.MARGEM_LATERAL), dp(210))
         })
-        ObjectAnimator.ofFloat(corre, View.TRANSLATION_X, -dp(72).toFloat(), dp(280).toFloat()).apply {
+        val vai = ObjectAnimator.ofFloat(corre, View.TRANSLATION_X, -dp(72).toFloat(), dp(280).toFloat()).apply {
             duration = 1_100; repeatCount = ValueAnimator.INFINITE; interpolator = LinearInterpolator()
             raiz.tag = this
             start()
         }
+        // Saiu da tela sem [tirar] (VOLTAR durante o carregamento, player fechado): a linha que corre para junto. Antes
+        // ela seguia pedindo quadro a cada vsync até o coletor levar a cortina (caça 02/12/2026).
+        raiz.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+            override fun onViewAttachedToWindow(v: View) {}
+            override fun onViewDetachedFromWindow(v: View) { vai.cancel() }
+        })
         return raiz
     }
 
