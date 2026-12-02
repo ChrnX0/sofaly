@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.privilege
 
 import br.paulo.tvlauncher.ScreenOn
 import br.paulo.tvlauncher.TvAccessibility
+import br.paulo.tvlauncher.TvShell
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -181,7 +182,7 @@ object SaudeAcesso {
             // O comando espera até 35 s (conexão + resposta): fora da thread da tela.
             Fundo.rodar("Saude-sonda") {
                 try {
-                    val r = GuardiaoShizuku.comando(app, "echo ok", 15_000)
+                    val r = TvShell.run(app, "echo ok", 15_000)
                     registrarShell(app, r?.contains("ok") == true)
                 } finally { sondando = false }
                 principal.post { talvezAvisar(app) }
@@ -202,7 +203,7 @@ object SaudeAcesso {
         if (ScreenOn.since == Long.MAX_VALUE) ScreenOn.since = agora
         val p = prefs(app)
         // Enquanto a Sofy ainda pode religar sozinha, não explica nada (Paulo, 25/11/2026: "só identificar e corrigir").
-        val avisarShell = !AutoPairing.stillTrying(app) &&
+        val avisarShell = !TvShell.autoPairStillTrying(app) &&
             SaudeRegras.precisaAvisar(shell, agora, LIMITE_SHELL_MS, p.getLong("aviso_shell", 0), parede, INTERVALO_AVISO_MS, ScreenOn.since)
         val avisarTunel = SaudeRegras.precisaAvisar(tunel, agora, LIMITE_TUNEL_MS, p.getLong("aviso_tunel", 0), parede, INTERVALO_AVISO_MS, ScreenOn.since)
         if (!avisarShell && !avisarTunel) return

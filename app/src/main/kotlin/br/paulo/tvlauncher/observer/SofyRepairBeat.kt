@@ -17,7 +17,6 @@ import br.paulo.tvlauncher.TvScreensaver
 import br.paulo.tvlauncher.alarm.NaoPerturbe
 import br.paulo.tvlauncher.mcp.TunelTailscale
 import br.paulo.tvlauncher.panel.PainelSaude
-import br.paulo.tvlauncher.privilege.AutoPairing
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
 import br.paulo.tvlauncher.privilege.Privilegio
 import br.paulo.tvlauncher.privilege.SaudeAcesso
@@ -241,8 +240,8 @@ object SofyRepairBeat {
                 // Sem os minutos vivos do AutoPairingRules.why ("próxima em 12 min", "fora há só 3 min"): o texto muda
                 // a cada batida e o noteWait gravaria uma linha por batida (revisão do #769). A contagem fica, e a hora
                 // em que volta a tentar vai em "until" (o noteWait mostra "(até HH:mm)", estável entre batidas).
-                val porque = AutoPairing.lastWhy.replace(Regex(" em \\d+ min"), " mais tarde").replace(Regex(" há só \\d+ min"), " há pouco")
-                noteWait(app, c, SofyRepair.Step.Wait(Tool.REPAIR_SHELL, "pareamento: $porque", AutoPairing.lastUntil))
+                val porque = TvShell.autoPairLastWhy.replace(Regex(" em \\d+ min"), " mais tarde").replace(Regex(" há só \\d+ min"), " há pouco")
+                noteWait(app, c, SofyRepair.Step.Wait(Tool.REPAIR_SHELL, "pareamento: $porque", TvShell.autoPairLastUntil))
                 continue
             }
             if (step.tool == Tool.REPAIR_SHELL) p.edit().remove("wait:${c.key}").apply()
@@ -304,7 +303,7 @@ object SofyRepairBeat {
             Tool.RELIGHT_ACCESSIBILITY -> { Privilegio.religarAcessibilidade(app); true }
             Tool.RELIGHT_WIRELESS_DEBUG -> { Privilegio.religarDepuracaoSemFio(app); true }
             Tool.RECONNECT_SHELL -> { TvShell.ensure(app, "Sofy", evenIfFine = true); TvShell.run(app, "echo ok", 30_000)?.contains("ok") == true }
-            Tool.REPAIR_SHELL -> if (AutoPairing.maybe(app, SaudeAcesso.shellDownMs(app))) true else null
+            Tool.REPAIR_SHELL -> if (TvShell.autoPairMaybe(app, SaudeAcesso.shellDownMs(app))) true else null
             Tool.RESTART_TUNNEL -> { SofyRepairTv.prefs(app).edit().putLong("tunnel_restart", System.currentTimeMillis()).apply(); TunelTailscale.reiniciar(); true }
             Tool.REFRESH_DATA -> SofyRepairTv.refreshers[c.subject]?.let { it(app); true } ?: false
             Tool.FREE_MEMORY -> PainelSaude.liberar(app) != null

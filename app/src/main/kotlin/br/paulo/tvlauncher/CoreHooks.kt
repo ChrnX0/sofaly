@@ -79,6 +79,13 @@ object CoreHooks {
         // Pelo shell próprio (GuardiaoShizuku e libadb, no :app): a tela ao vivo do painel e o pareamento pela TV.
         TvShell.screenStream = { c, saida, parar -> br.paulo.tvlauncher.player.VideoAoVivo.transmitir(c, saida, parar) }
         TvShell.pairing = { br.paulo.tvlauncher.privilege.PareamentoNaTv.comecar(it) }
+        // Parear de novo sozinho quando o shell cai (AutoPairing), para o vigia do acesso e o conserto da Sofy.
+        TvShell.autoPair = object : TvShell.AutoPair {
+            override fun stillTrying(ctx: Context) = br.paulo.tvlauncher.privilege.AutoPairing.stillTrying(ctx)
+            override fun maybe(ctx: Context, shellDownForMs: Long?) = br.paulo.tvlauncher.privilege.AutoPairing.maybe(ctx, shellDownForMs)
+            override fun lastWhy() = br.paulo.tvlauncher.privilege.AutoPairing.lastWhy
+            override fun lastUntil() = br.paulo.tvlauncher.privilege.AutoPairing.lastUntil
+        }
         // Painel web (no :ui): os cartões do shell e do dono emprestados (bibliotecas do Shizuku e do Dhizuku).
         br.paulo.tvlauncher.panel.PanelHost.host = object : br.paulo.tvlauncher.panel.PanelHost.Host {
             override fun shellLending(ctx: Context) = PainelShizuku.estado(ctx)

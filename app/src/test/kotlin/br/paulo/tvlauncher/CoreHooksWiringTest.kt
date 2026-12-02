@@ -40,7 +40,9 @@ class CoreHooksWiringTest {
             // Configurações no :ui: os empréstimos do shell e do dono e a HOME parada.
             "SettingsHost.host =",
             // Painel web no :ui: a tela ao vivo e o pareamento pelo shell; os cartões dos empréstimos.
-            "TvShell.screenStream =", "TvShell.pairing =", "PanelHost.host =")
+            "TvShell.screenStream =", "TvShell.pairing =", "PanelHost.host =",
+            // Vigia do acesso e conserto da Sofy no :ui: o re-pareamento automático (AutoPairing).
+            "TvShell.autoPair =")
         for (g in ganchos) assertTrue("CoreHooks liga $g", hooks.contains(g))
     }
 

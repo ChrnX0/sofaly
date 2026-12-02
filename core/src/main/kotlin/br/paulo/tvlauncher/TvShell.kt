@@ -47,4 +47,26 @@ object TvShell {
 
     /** Começa o pareamento; false = sem o serviço de acessibilidade (ou sem o app ligado). */
     fun startPairing(ctx: Context): Boolean = pairing?.invoke(ctx) ?: false
+
+    /**
+     * Parear de novo sozinho quando o shell cai (AutoPairing, no :app), para o vigia do acesso e a batida de conserto da
+     * Sofy. Ligado no CoreHooks; sem ele (testes JVM): não está tentando, não tenta e não há motivo a mostrar.
+     */
+    interface AutoPair {
+        /** O aviso de "acesso caiu" espera enquanto ainda dá para consertar sozinho. */
+        fun stillTrying(ctx: Context): Boolean
+        /** Tenta agora, se a regra deixar; true = começou uma tentativa. */
+        fun maybe(ctx: Context, shellDownForMs: Long?): Boolean
+        /** O último motivo de não tentar. */
+        fun lastWhy(): String
+        /** Quando o motivo de [lastWhy] passa (relógio de parede; 0 = não depende da hora). */
+        fun lastUntil(): Long
+    }
+
+    @Volatile var autoPair: AutoPair? = null
+
+    fun autoPairStillTrying(ctx: Context): Boolean = autoPair?.stillTrying(ctx) ?: false
+    fun autoPairMaybe(ctx: Context, shellDownForMs: Long?): Boolean = autoPair?.maybe(ctx, shellDownForMs) ?: false
+    val autoPairLastWhy: String get() = autoPair?.lastWhy() ?: ""
+    val autoPairLastUntil: Long get() = autoPair?.lastUntil() ?: 0L
 }
