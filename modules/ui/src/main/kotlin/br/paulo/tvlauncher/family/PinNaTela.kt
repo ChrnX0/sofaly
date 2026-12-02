@@ -38,6 +38,7 @@ object PinNaTela {
             setSingleLine()
             // O título é o que vai ser liberado (ex.: o nome do add-on); a dica diz o que digitar (visto na Sala em 19/11/2026).
             hint = tela.getString(R.string.player_pin_titulo)
+            contentDescription = hint   // PIN não é lido: o leitor de tela diz o nome do campo
         }
         fun conferir(pin: String) = Fundo.rodar("pin-na-tela") {
             val certo = PainelArmazem.conferirPin(tela, pin)

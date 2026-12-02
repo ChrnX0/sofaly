@@ -53,6 +53,7 @@ object PinTv {
         val campo = EditText(act).apply {
             inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
             isSingleLine = true
+            contentDescription = titulo   // PIN não é lido: o leitor de tela diz o que se pede
         }
         val conferir = {
             val pin = campo.text.toString()
