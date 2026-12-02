@@ -677,7 +677,7 @@ class VodActivity : Activity() {
         val noPai = IntArray(2).also { pai.getLocationInWindow(it) }[0]
         val esqProgresso = IntArray(2).also { progresso.getLocationInWindow(it) }[0] - noPai
         val esqBarra = IntArray(2).also { barra.getLocationInWindow(it) }[0] - noPai
-        val x = PlayerSeekThumb.left(esqProgresso, larguraBarra, alvo, dur, dp(tamMiniatura.first), esqBarra, barra.width,
+        val x = br.paulo.tvlauncher.player.PlayerSeekThumb.left(esqProgresso, larguraBarra, alvo, dur, dp(tamMiniatura.first), esqBarra, barra.width,
             progresso.layoutDirection == View.LAYOUT_DIRECTION_RTL)
         miniatura.translationX = x.toFloat()
         if (kotlin.math.abs(alvo - miniaturaPedida) < 2_000) return
