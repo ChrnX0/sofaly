@@ -1770,7 +1770,6 @@ class MainActivity : Activity() {
         capa.visibility = if (TesteHome.capa) View.VISIBLE else View.GONE
         fundo?.visibility = if (TesteHome.fundo) View.VISIBLE else View.INVISIBLE
         capa.setLayerType(if (TesteHome.capaCamada) View.LAYER_TYPE_HARDWARE else View.LAYER_TYPE_NONE, null)
-        cruz?.camadaDeTeste(TesteHome.barraCamada)
     }
 
     /** "T1 E2" (como fica gravado) vira "Temporada 1, episódio 2": sigla é jargão (crítica de design 19/11/2026). */
