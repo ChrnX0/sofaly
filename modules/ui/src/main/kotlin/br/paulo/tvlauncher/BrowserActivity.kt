@@ -2,6 +2,7 @@ package br.paulo.tvlauncher
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.os.SystemClock
 import android.text.InputType
@@ -394,6 +395,21 @@ class BrowserActivity : Activity() {
     private fun trocarAba(id: Int) {
         if (id == abas.activeId) return
         guardarAbaAtual(); abas = BrowserTabs.select(abas, id); mostrarAba()
+    }
+
+    /**
+     * Abrir de fora (adb, atalho, "mandar para a TV") com o navegador já aberto: o endereço vai numa ABA NOVA e as outras ficam
+     * (revisão 02/12/2026: antes subia uma segunda tela só com a página nova e as abas pareciam ter sumido). Sem endereço, só volta
+     * para a tela. launchMode singleTask no manifesto garante uma única instância.
+     */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        val pedido = intent.getStringExtra(EXTRA_URL)?.takeIf { it.isNotBlank() }?.let { BrowserRules.toUrl(it) } ?: return
+        val nova = BrowserTabs.open(abas, pedido)
+        if (nova == null) { irPara(pedido); return }   // no limite de abas, a página atual troca de endereço
+        guardarAbaAtual(); abas = nova
+        irPara(pedido); atualizarBotaoAbas()
     }
 
     private fun novaAba() {
