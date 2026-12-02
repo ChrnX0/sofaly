@@ -252,6 +252,20 @@ class SofyLessonsTest {
         assertEquals("245 MB no descanso (teto 200)", SofyLessons.sleepMemory(245, true))
     }
 
+    @Test fun eventoQueSoFalha() {
+        fun ev(src: SofyBus.Source, kind: String, ok: Boolean, n: Int) = (1..n).map { SofyBus.Event(1_000L + it, src, kind, ok) }
+        val d = SofyBus.Source.DEVICE
+        // 12 falhas sem sucesso: lição. Com um sucesso no meio: não (a TV falha de verdade só às vezes).
+        assertEquals("device.audio_route x12", SofyLessons.alwaysFailing(ev(d, "audio_route", false, 12), 0))
+        assertNull(SofyLessons.alwaysFailing(ev(d, "audio_route", false, 12) + ev(d, "audio_route", true, 1), 0))
+        assertNull(SofyLessons.alwaysFailing(ev(d, "audio_route", false, 9), 0))
+        // As lições da Sofy, as quedas e a rede falham por natureza.
+        assertNull(SofyLessons.alwaysFailing(ev(SofyBus.Source.SOFY, "found_slow_home", false, 20) +
+            ev(SofyBus.Source.CRASH, "home", false, 20) + ev(SofyBus.Source.NETWORK, "x", false, 20), 0))
+        // Fora da janela de 24 h não conta.
+        assertNull(SofyLessons.alwaysFailing(ev(d, "audio_route", false, 12), 5_000L))
+    }
+
     @Test fun navegadorAvisaPeloBarramento() {
         val e = listOf(SofyBus.Event(5L, SofyBus.Source.SOFY, "browser_memory_high", false),
             SofyBus.Event(6L, SofyBus.Source.SOFY, "browser_second_screen", false))
