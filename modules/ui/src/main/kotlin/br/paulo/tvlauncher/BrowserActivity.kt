@@ -26,6 +26,7 @@ import br.paulo.tvlauncher.browser.CursorView
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.web.BrowserFavorites
 import br.paulo.tvlauncher.web.BrowserHistory
+import br.paulo.tvlauncher.web.BrowserZoom
 import br.paulo.tvlauncher.web.BrowserKids
 import br.paulo.tvlauncher.web.BrowserShare
 import br.paulo.tvlauncher.web.BrowserTabs
@@ -185,7 +186,7 @@ class BrowserActivity : Activity() {
         val destino = BrowserRules.tvVersion(url) ?: url
         if (bloqueadoParaCrianca(destino)) { avisarSiteNaoLiberado(destino); return }
         web.settings.userAgentString = BrowserRules.userAgentFor(destino) ?: uaPadrao
-        web.settings.textZoom = BrowserRules.textZoomFor(destino)
+        web.settings.textZoom = zoomDe(destino)
         web.loadUrl(destino)
     }
 
@@ -213,7 +214,7 @@ class BrowserActivity : Activity() {
             if (r.isForMainFrame && BrowserRules.tvVersion(u) != null) { irPara(u); return true }
             if (r.isForMainFrame) {
                 v.settings.userAgentString = BrowserRules.userAgentFor(u) ?: uaPadrao
-                v.settings.textZoom = BrowserRules.textZoomFor(u)
+                v.settings.textZoom = zoomDe(u)
             }
             return false
         }
@@ -362,6 +363,34 @@ class BrowserActivity : Activity() {
         d.show()
     }
 
+    // ---------------------------------------------------------------- tamanho da letra
+
+    // De cada perfil (mesma chave dos favoritos); um valor por site (BrowserZoom).
+    private fun prefsZoom() = getSharedPreferences("browser_zoom", MODE_PRIVATE)
+    private fun chaveZoom() = "zoom:" + Perfil.chaveDados(this)
+    private fun zoomSalvo(): Map<String, Int> = BrowserZoom.parse(prefsZoom().getString(chaveZoom(), ""))
+    private fun zoomDe(url: String): Int = BrowserZoom.para(zoomSalvo(), url)
+
+    /** "A−  Tamanho da letra 125%  A+": muda a página aberta na hora e o site lembra a escolha (só http/https). */
+    private fun linhaTamanhoDaLetra(): View {
+        val url = web.url.orEmpty()
+        val linha = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        if (!BrowserRules.allowed(url)) return linha
+        val rotulo = Estilo.texto(this, Estilo.Papel.LEGENDA, "").apply { gravity = Gravity.CENTER }
+        fun mostrar() { rotulo.text = getString(R.string.browser_text_size, web.settings.textZoom) }
+        fun mudar(maior: Boolean) {
+            val novo = BrowserZoom.passo(web.settings.textZoom, maior)
+            prefsZoom().edit().putString(chaveZoom(), BrowserZoom.toJson(BrowserZoom.guardar(zoomSalvo(), url, novo))).apply()
+            web.settings.textZoom = novo
+            mostrar()
+        }
+        linha.addView(Estilo.botao(this, "A−", false).apply { setOnClickListener { mudar(false) } }, LinearLayout.LayoutParams(-2, -2))
+        linha.addView(rotulo, LinearLayout.LayoutParams(0, -2, 1f))
+        linha.addView(Estilo.botao(this, "A+", false).apply { setOnClickListener { mudar(true) } }, LinearLayout.LayoutParams(-2, -2))
+        mostrar()
+        return linha
+    }
+
     // ---------------------------------------------------------------- favoritos
 
     // De cada perfil (Perfil.chaveDados: "" = compartilhado), como os favoritos de TV e filmes.
@@ -417,7 +446,7 @@ class BrowserActivity : Activity() {
     private fun mostrarAba() {
         val t = abas.active
         web.settings.userAgentString = BrowserRules.userAgentFor(t.url) ?: uaPadrao
-        web.settings.textZoom = BrowserRules.textZoomFor(t.url)
+        web.settings.textZoom = zoomDe(t.url)
         val guardado = estadosDasAbas.remove(t.id)
         if (guardado == null || web.restoreState(guardado) == null) irPara(t.url)
         atualizarBotaoAbas()
@@ -520,6 +549,7 @@ class BrowserActivity : Activity() {
             coluna.addView(Estilo.botao(this, getString(rotulo)).apply { setOnClickListener { janela?.dismiss(); acao() } },
                 LinearLayout.LayoutParams(-1, -2).apply { if (i > 0) topMargin = Estilo.dp(this@BrowserActivity, Estilo.E1) })
         }
+        coluna.addView(linhaTamanhoDaLetra(), LinearLayout.LayoutParams(-1, -2).apply { topMargin = Estilo.dp(this@BrowserActivity, Estilo.E1) })
         val d = CaixaTv(this).setTitle(getString(R.string.ad_mais)).setView(coluna).setNegativeButton(android.R.string.cancel, null).create()
         janela = d
         d.show()
