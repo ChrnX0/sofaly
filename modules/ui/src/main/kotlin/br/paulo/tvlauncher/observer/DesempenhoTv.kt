@@ -62,9 +62,34 @@ object DesempenhoTv {
     @Volatile var ultimaRodada: String = ""
         private set
 
+    // ---- Trocas de mundo da barra (lição da caça #926/#966/#982): só os quadros DENTRO da animação da troca.
+    /** Até quando (uptime) os quadros contam como troca de mundo; posto pela barra a cada troca animada. */
+    @Volatile private var trocaAte = 0L
+    private var trocaQuadros = 0
+    private var trocaLentos = 0
+    private var trocaInicio = 0L
+    /** Quadros por rodada de trocas: ~25 trocas de ~0,5 s a 60 quadros por segundo. */
+    private const val TROCA_RODADA = 720
+
+    /** A barra começou a animar uma troca de mundo que dura [ms]. */
+    fun trocouMundo(ms: Long) { trocaAte = SystemClock.uptimeMillis() + ms }
+
+    private fun contarTroca(ms: Double, agora: Long, app: Context) {
+        if (agora > trocaAte) return
+        if (trocaQuadros == 0) trocaInicio = agora
+        trocaQuadros++
+        if (ms > limiteMs) trocaLentos++
+        if (trocaQuadros < TROCA_RODADA) return
+        val pct = (trocaLentos * 100L / trocaQuadros).toInt()
+        val aquecendo = Desempenho.aquecendo(trocaInicio, android.os.Process.getStartUptimeMillis())
+        trocaQuadros = 0; trocaLentos = 0
+        if (!aquecendo) Fundo.rodar("sofy-trocas") { SofyLessonsTv.switchRound(app, pct) }
+    }
+
     private fun julgar(ms: Double, issueUs: Int, app: Context) {
         if (SystemClock.uptimeMillis() < contarDesde) return   // montar a tela não conta
         val agora = SystemClock.uptimeMillis()
+        contarTroca(ms, agora, app)
         if (obsQuadros == 0) obsInicio = agora
         if (obsTrechoDesde == 0L) obsTrechoDesde = agora
         obsUltimoQuadro = agora

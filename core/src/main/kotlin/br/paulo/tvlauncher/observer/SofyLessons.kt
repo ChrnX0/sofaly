@@ -89,6 +89,13 @@ object SofyLessons {
          * salvava vazia). O detalhe é o nome da lista e quantos itens. Em sombra.
          */
         STORE_ITEM_SKIPPED(null),
+        /** Em 12 h, uma tela com duas horas ou mais sem AM/PM (#968). O detalhe é o nome da tela. Em sombra. */
+        SCREEN_CLOCK_NO_AMPM(null),
+        /**
+         * A troca de mundo da barra engasgou: a parte de quadros lentos DURANTE as trocas dobrou em relação às rodadas
+         * anteriores desta TV (#926/#966: de 3-4% a 19-23% na Sala; #982/#986 voltaram). Em sombra.
+         */
+        WORLD_SWITCH_JANK_UP(null),
     }
 
     /** Códigos do PackageInstaller (copiados para esta parte ser pura; os valores são da API pública e não mudam). */
@@ -262,6 +269,14 @@ object SofyLessons {
         return nb to if (rose) "lentos $nowPct% (base $base%)" else null
     }
 
+    /** Rodada de trocas de mundo: mesma regra dos quadros lentos ([jankRose]), com o histórico próprio das trocas. */
+    fun switchRound(b: Book, nowPct: Int): Pair<Book, String?> {
+        val rose = jankRose(b.switchHistory, nowPct)
+        val base = if (b.switchHistory.isEmpty()) 0 else b.switchHistory.sorted()[b.switchHistory.size / 2]
+        val nb = b.copy(switchHistory = (b.switchHistory + nowPct.coerceIn(0, 100)).takeLast(DRAW_HISTORY))
+        return nb to if (rose) "troca lentos $nowPct% (base $base%)" else null
+    }
+
     private fun ms1(us: Int) = "${us / 1000}.${(us % 1000) / 100}"
 
     // ---------------------------------------------------------------- a aposta em sombra da instalação
@@ -295,6 +310,8 @@ object SofyLessons {
         val drawHistory: List<Int> = emptyList(),
         /** As últimas rodadas da HOME: porcentagem de quadros lentos (mais antiga primeiro). */
         val jankHistory: List<Int> = emptyList(),
+        /** As últimas rodadas de trocas de mundo: porcentagem de quadros lentos durante as trocas. */
+        val switchHistory: List<Int> = emptyList(),
     )
 
     const val MAX_DETAIL = 60
@@ -322,6 +339,7 @@ object SofyLessons {
         .put("pending_install_at", b.pendingInstallAt).put("exits_seen_until", b.exitsSeenUntil).put("bus_seen_until", b.busSeenUntil)
         .put("draw_history", org.json.JSONArray(b.drawHistory))
         .put("jank_history", org.json.JSONArray(b.jankHistory))
+        .put("switch_history", org.json.JSONArray(b.switchHistory))
 
     fun fromJson(o: JSONObject?): Book {
         if (o == null) return Book()
@@ -340,6 +358,7 @@ object SofyLessons {
             busSeenUntil = o.optLong("bus_seen_until"),
             drawHistory = o.optJSONArray("draw_history")?.let { a -> (0 until a.length()).map { a.optInt(it) } }.orEmpty().takeLast(DRAW_HISTORY),
             jankHistory = o.optJSONArray("jank_history")?.let { a -> (0 until a.length()).map { a.optInt(it) } }.orEmpty().takeLast(DRAW_HISTORY),
+            switchHistory = o.optJSONArray("switch_history")?.let { a -> (0 until a.length()).map { a.optInt(it) } }.orEmpty().takeLast(DRAW_HISTORY),
         )
     }
 

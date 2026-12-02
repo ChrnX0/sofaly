@@ -133,6 +133,16 @@ object SofyLessonsTv {
         }.onFailure { Log.w(TAG, "quadros: $it") }
     }
 
+    /** Uma rodada de trocas de mundo da barra (porcentagem de quadros lentos durante as trocas). */
+    @Synchronized fun switchRound(ctx: Context, slowPct: Int) {
+        runCatching {
+            val app = ctx.applicationContext
+            val (b, detalhe) = SofyLessons.switchRound(read(app), slowPct)
+            write(app, b)
+            if (detalhe != null) note(app, SofyLessons.Lesson.WORLD_SWITCH_JANK_UP, detalhe)
+        }.onFailure { Log.w(TAG, "trocas: $it") }
+    }
+
     private var vpnRefused = ""
     private var vpnRefusedAt = 0L
 

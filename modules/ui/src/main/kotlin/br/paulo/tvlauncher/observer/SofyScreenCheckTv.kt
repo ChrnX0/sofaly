@@ -318,7 +318,11 @@ object SofyScreenCheckTv {
         val todos = SofyContentCheck.conferir(listOf(tela), retrato)
         // Lições da caça de 02/12 (algarismos misturados, hora fora do formato): só anotam, em sombra, sem o texto.
         for (d in todos.map { it.defeito }.filter { it in SofyContentCheck.soSombra }.distinct()) {
-            val l = if (d == SofyContentCheck.Defeito.DIGITOS_MISTURADOS) SofyLessons.Lesson.SCREEN_DIGITS_MIXED else SofyLessons.Lesson.SCREEN_CLOCK_FORMAT
+            val l = when (d) {
+                SofyContentCheck.Defeito.DIGITOS_MISTURADOS -> SofyLessons.Lesson.SCREEN_DIGITS_MIXED
+                SofyContentCheck.Defeito.HORA_12H_SEM_AMPM -> SofyLessons.Lesson.SCREEN_CLOCK_NO_AMPM
+                else -> SofyLessons.Lesson.SCREEN_CLOCK_FORMAT
+            }
             SofyLessonsTv.note(app, l, tela.nome)
         }
         val achados = todos.filter { it.defeito !in SofyContentCheck.soSombra }
