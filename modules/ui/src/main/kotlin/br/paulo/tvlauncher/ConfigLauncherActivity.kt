@@ -51,6 +51,7 @@ import br.paulo.tvlauncher.network.WifiVisita
 import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.panel.MtpNaRede
 import br.paulo.tvlauncher.panel.PainelArmazem
+import br.paulo.tvlauncher.panel.PainelWeb
 import br.paulo.tvlauncher.panel.PinSeguro
 import br.paulo.tvlauncher.panel.QrCodigo
 import br.paulo.tvlauncher.player.ContaIptv
@@ -65,7 +66,6 @@ import br.paulo.tvlauncher.settings.BuscaAjustes
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.home.IconeCruz
 import br.paulo.tvlauncher.settings.ExtrasAbas
-import br.paulo.tvlauncher.settings.SettingsHost
 import br.paulo.tvlauncher.settings.Fontes
 import br.paulo.tvlauncher.settings.Manual
 import br.paulo.tvlauncher.settings.VisualCodigoTv
@@ -698,7 +698,7 @@ class ConfigLauncherActivity : Activity() {
                     ui.post {
                         if (isDestroyed) return@post
                         PainelArmazem.definirLigado(this, true)
-                        SettingsHost.panelPinChanged(this)
+                        PainelWeb.pinTrocado(this)
                         pinValidoAte = System.currentTimeMillis() + PIN_VALE_MS
                         avisar(getString(R.string.cl_pin_definido))
                         aoGravar()

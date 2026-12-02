@@ -27,6 +27,7 @@ import br.paulo.tvlauncher.StorageActivity
 import br.paulo.tvlauncher.TelaMudancas
 import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.VigiaAtualizacao
+import br.paulo.tvlauncher.backup.MudarDeTv
 import br.paulo.tvlauncher.family.UsoLocal
 import br.paulo.tvlauncher.family.UsoTv
 import br.paulo.tvlauncher.home.SplashOverlay
@@ -141,7 +142,7 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
         reconstruirAoVoltar = true
         startActivity(TvScreens.intent(this, TvScreens.RECEIVE_TV))
     }, lp())
-    SettingsHost.appsMissingFromMove(this).takeIf { it > 0 }?.let { n ->
+    MudarDeTv.faltam(this).takeIf { it > 0 }?.let { n ->
         c.addView(linha(getString(R.string.mtv_fila_titulo), getString(R.string.mtv_fila_cfg_det, n), seta = true) {
             reconstruirAoVoltar = true
             startActivity(TvScreens.intent(this, TvScreens.APP_QUEUE))

@@ -23,10 +23,10 @@ object ObserverStore {
     /** Monitor compartilhado com o ObserverTv (ver o topo). */
     @Volatile var lock: Any = this
 
-    /** Recado grave ou "agi e você vai sentir": avisa o celular (SofyTv.phone, no :app). Ligado no CoreHooks. */
+    /** Recado grave ou "agi e você vai sentir": avisa o celular (SofyTv.phone, no :ui). Ligado no CoreHooks. */
     @Volatile var onUrgentNote: (Context) -> Unit = {}
 
-    /** A Sofy decide onde contar um recado novo (SofyTv.present, no :app: na hora, na Ilha ou no resumo). Ligado no CoreHooks. */
+    /** A Sofy decide onde contar um recado novo (SofyTv.present, no :ui: na hora, na Ilha ou no resumo). Ligado no CoreHooks. */
     @Volatile var onPresent: (Context) -> Unit = {}
 
     /**

@@ -5,20 +5,14 @@ import br.paulo.tvlauncher.privilege.RegrasDono
 import br.paulo.tvlauncher.privilege.RegrasEmprestimo
 
 /**
- * O que as Configurações pedem ao que mora no :app (refatoração G, fase C, 02/12/2026): o servidor do painel web
- * (PainelWeb), o shell e o Device Owner emprestados (ShizukuEmbutido e DonoEmprestado, presos às bibliotecas do Shizuku
- * e do Dhizuku), o jeito da HOME parada (HomeDimmer) e os apps que faltam do "Trazer de outra TV". Ligado no
- * CoreHooks; sem ligar (testes JVM), responde como uma TV com tudo isso desligado. O pareamento pela TV é o
- * TvShell.startPairing.
+ * O que as Configurações pedem ao que mora no :app (refatoração G, fase C, 02/12/2026): o shell e o Device Owner
+ * emprestados (ShizukuEmbutido e DonoEmprestado, presos às bibliotecas do Shizuku e do Dhizuku) e o jeito da HOME
+ * parada (HomeDimmer). Ligado no CoreHooks; sem ligar (testes JVM), responde como uma TV com tudo isso desligado.
+ * O painel web (PainelWeb) e o "Trazer de outra TV" (MudarDeTv) moram no :ui e as Configurações chamam direto; o
+ * pareamento pela TV é o TvShell.startPairing.
  */
 object SettingsHost {
     interface Host {
-        fun panelOn(): Boolean
-        fun applyPanel(ctx: Context)
-        fun restartPanel(ctx: Context)
-        fun panelPinChanged(ctx: Context)
-        fun networkDriveChanged(ctx: Context)
-        fun networkDriveAddress(ctx: Context): String?
         fun shellLendingMode(ctx: Context): RegrasEmprestimo.Modo
         fun setShellLendingMode(ctx: Context, mode: RegrasEmprestimo.Modo)
         fun shellLendingStopped(ctx: Context): RegrasEmprestimo.Parado
@@ -27,23 +21,10 @@ object SettingsHost {
         fun ownerLendingStopped(ctx: Context): RegrasDono.Parado
         fun homeDims(ctx: Context): Boolean
         fun setHomeDims(ctx: Context, dim: Boolean)
-        fun appsMissingFromMove(ctx: Context): Int
     }
 
     @Volatile var host: Host? = null
 
-    /** O servidor do painel está no ar? */
-    fun panelOn(): Boolean = host?.panelOn() ?: false
-    /** Liga ou desliga o painel conforme as preferências (PainelWeb.ajustar). */
-    fun applyPanel(ctx: Context) { host?.applyPanel(ctx) }
-    /** Painel religado: derruba as sessões e zera os erros (PainelWeb.recomecar). */
-    fun restartPanel(ctx: Context) { host?.restartPanel(ctx) }
-    /** PIN trocado na TV: recomeça o painel e tira o acesso dos celulares pareados (PainelWeb.pinTrocado). */
-    fun panelPinChanged(ctx: Context) { host?.panelPinChanged(ctx) }
-    /** A chave "Unidade de rede" mudou: liga ou desliga o anúncio na rede (PainelWeb.unidadeRedeMudou). */
-    fun networkDriveChanged(ctx: Context) { host?.networkDriveChanged(ctx) }
-    /** O endereço https da unidade de rede, ou null com o https fechado (PainelWeb.enderecoUnidade). */
-    fun networkDriveAddress(ctx: Context): String? = host?.networkDriveAddress(ctx)
     /** Emprestar o shell (Shizuku embutido): o modo, mudar o modo e por que está parado. */
     fun shellLendingMode(ctx: Context): RegrasEmprestimo.Modo = host?.shellLendingMode(ctx) ?: RegrasEmprestimo.Modo.DESLIGADO
     fun setShellLendingMode(ctx: Context, mode: RegrasEmprestimo.Modo) { host?.setShellLendingMode(ctx, mode) }
@@ -55,6 +36,4 @@ object SettingsHost {
     /** A HOME parada vai escurecendo (true, o padrão) ou abre o descanso de tela de antes (HomeDimmer.on e set). */
     fun homeDims(ctx: Context): Boolean = host?.homeDims(ctx) ?: true
     fun setHomeDims(ctx: Context, dim: Boolean) { host?.setHomeDims(ctx, dim) }
-    /** Apps da outra TV que ainda faltam instalar (MudarDeTv.faltam). */
-    fun appsMissingFromMove(ctx: Context): Int = host?.appsMissingFromMove(ctx) ?: 0
 }
