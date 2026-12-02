@@ -81,7 +81,8 @@ object AparelhosPareados {
 
     fun ler(t: String?): List<Aparelho> = runCatching {
         val a = JSONArray(t ?: return emptyList())
-        (0 until a.length()).map { i -> a.getJSONObject(i).let { Aparelho(it.getString("id"), it.getString("h"), it.optString("n"), it.optLong("c"), it.optLong("u")) } }
+        // Item estragado é pulado sozinho (caça 02/12/2026): antes um só desfazia o pareamento de todos os aparelhos.
+        (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.let { runCatching { Aparelho(it.getString("id"), it.getString("h"), it.optString("n"), it.optLong("c"), it.optLong("u")) }.getOrNull() } }
     }.getOrDefault(emptyList())
 
     private fun hash(chave: String): String =

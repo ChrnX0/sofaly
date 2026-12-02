@@ -44,4 +44,10 @@ class NaoPerturbeTest {
         val f = listOf(NaoPerturbe.Guardado("velho", "", agora - 13 * 3_600_000L), NaoPerturbe.Guardado("novo", "", agora - 60_000))
         assertEquals(listOf("novo"), NaoPerturbe.validos(f, agora).map { it.titulo })
     }
+
+    @Test fun itemEstragadoNaoApagaOsOutros() {
+        val bom = NaoPerturbe.Guardado("Aviso", "x", 5)
+        val t = NaoPerturbe.texto(listOf(bom)).removeSuffix("]") + ",{\"x\":\"sem titulo\"},\"lixo\"]"
+        assertEquals(listOf(bom), NaoPerturbe.ler(t))
+    }
 }

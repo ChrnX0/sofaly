@@ -94,4 +94,10 @@ class AparelhosPareadosTest {
         assertTrue(s.getBoolean("fora")); assertFalse(s.has("uso"))
         assertEquals("Celular", l.getJSONObject(2).getString("nome"))
     }
+
+    @Test fun itemEstragadoNaoDesfazOsOutros() {
+        val bom = AparelhosPareados.Aparelho("a1", "h1", "Pixel", 1, 2)
+        val t = A.texto(listOf(bom)).removeSuffix("]") + ",{\"n\":\"sem id\"},7]"
+        assertEquals(listOf(bom), A.ler(t))
+    }
 }
