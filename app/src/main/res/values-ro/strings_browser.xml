@@ -19,4 +19,8 @@
     <string name="browser_history">Istoric</string>
     <string name="browser_history_clear">Șterge istoricul</string>
     <string name="browser_history_empty">Nicio pagină vizitată încă</string>
+    <string name="browser_kids_title">Site nepermis</string>
+    <string name="browser_kids_msg">%1$s nu se află pe lista permisă de părinți.</string>
+    <string name="browser_kids_allow">Permite (părinți)</string>
+    <string name="browser_kids_pin">PIN-ul părinților pentru a permite acest site</string>
 </resources>

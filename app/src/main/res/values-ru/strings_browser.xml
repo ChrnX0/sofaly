@@ -19,4 +19,8 @@
     <string name="browser_history">История</string>
     <string name="browser_history_clear">Очистить историю</string>
     <string name="browser_history_empty">Пока нет посещённых страниц</string>
+    <string name="browser_kids_title">Сайт не разрешён</string>
+    <string name="browser_kids_msg">Сайта %1$s нет в списке, разрешённом родителями.</string>
+    <string name="browser_kids_allow">Разрешить (родители)</string>
+    <string name="browser_kids_pin">Родительский PIN, чтобы разрешить этот сайт</string>
 </resources>

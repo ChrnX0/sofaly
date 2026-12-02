@@ -19,4 +19,8 @@
     <string name="browser_history">Riwayat</string>
     <string name="browser_history_clear">Hapus riwayat</string>
     <string name="browser_history_empty">Belum ada halaman yang dikunjungi</string>
+    <string name="browser_kids_title">Situs tidak diizinkan</string>
+    <string name="browser_kids_msg">%1$s tidak ada dalam daftar yang diizinkan orang tua.</string>
+    <string name="browser_kids_allow">Izinkan (orang tua)</string>
+    <string name="browser_kids_pin">PIN orang tua untuk mengizinkan situs ini</string>
 </resources>
