@@ -146,6 +146,34 @@ object SofyLessons {
          * limpou) em 2 ou mais cópias da mesma classe = vazamento. Detalhe: classe e contagem. Em sombra.
          */
         SCREEN_LEAKED(null),
+
+        /**
+         * #1092, Sala 02/12/2026: o espaço interno caiu 243 MB em ~1 h (downloads de 45 MB repetidos sem espaço) e chegou a
+         * ~222 MB. A tendência por dia (DiskTrend) só avisa em dias; esta pega a queda de horas. Detalhe: quanto caiu, em
+         * quanto tempo e o que sobrou. Em sombra (a causa conhecida, o Atualizador, tem conserto próprio).
+         */
+        DISK_FALLING_FAST(null),
+    }
+
+    /** Queda (MB) dentro da janela e livre (MB) abaixo do qual a queda vira a lição DISK_FALLING_FAST. */
+    const val DISK_DROP_MB = 150
+    const val DISK_LOW_MB = 1024
+    const val DISK_WINDOW_MS = 12 * 3_600_000L
+
+    /**
+     * Detalhe da lição DISK_FALLING_FAST, ou null. As medidas são os eventos DEVICE `disk_free` (detalhe = MB livres), uma a
+     * cada 30 min. Conta a queda do maior valor da janela até a última medida; com bastante espaço livre não é urgente.
+     */
+    fun diskFalling(events: List<SofyBus.Event>, now: Long): String? {
+        val m = events.filter { it.source == SofyBus.Source.DEVICE && it.kind == "disk_free" && now - it.at <= DISK_WINDOW_MS }
+            .mapNotNull { e -> e.detail.toLongOrNull()?.let { e.at to it } }.sortedBy { it.first }
+        if (m.size < 2) return null
+        val (lastAt, last) = m.last()
+        val peak = m.dropLast(1).maxByOrNull { it.second } ?: return null
+        val drop = peak.second - last
+        if (drop < DISK_DROP_MB || last >= DISK_LOW_MB) return null
+        val min = ((lastAt - peak.first) / 60_000L).coerceAtLeast(1)
+        return "$drop MB em ${if (min >= 90) "${min / 60} h" else "$min min"} (livre $last MB)"
     }
 
     /** Cópias da mesma tela destruída e ainda na memória para virar a lição SCREEN_LEAKED (1 pode ser só o GC atrasado). */

@@ -295,6 +295,19 @@ class SofyLessonsTest {
         assertEquals("PlayerActivity x3, SeriesActivity x2", SofyLessons.screenLeak(mapOf("SeriesActivity" to 2, "PlayerActivity" to 3, "X" to 1)))
     }
 
+    @Test fun discoCaindoRapido() {
+        val h = 3_600_000L
+        fun d(horas: Double, mb: Long) = SofyBus.Event((horas * h).toLong() + 20 * h, SofyBus.Source.DEVICE, "disk_free", true, mb.toString())
+        val agora = 22 * h
+        // Sala 02/12: 465 -> 222 MB em ~1 h.
+        assertEquals("243 MB em 60 min (livre 222 MB)", SofyLessons.diskFalling(listOf(d(0.0, 465), d(0.5, 330), d(1.0, 222)), agora))
+        assertNull(SofyLessons.diskFalling(listOf(d(0.0, 465), d(1.0, 400)), agora))        // caiu pouco
+        assertNull(SofyLessons.diskFalling(listOf(d(0.0, 9000), d(1.0, 8000)), agora))      // caiu, mas sobra espaço
+        assertNull(SofyLessons.diskFalling(listOf(d(1.0, 222)), agora))                      // uma medida só
+        assertNull(SofyLessons.diskFalling(listOf(d(0.0, 465), d(1.0, 222)), 40 * h))        // fora da janela de 12 h
+        assertNull(SofyLessons.diskFalling(listOf(d(0.0, 222), d(1.0, 465)), agora))        // subindo
+    }
+
     @Test fun navegadorAvisaPeloBarramento() {
         val e = listOf(SofyBus.Event(5L, SofyBus.Source.SOFY, "browser_memory_high", false),
             SofyBus.Event(6L, SofyBus.Source.SOFY, "browser_second_screen", false))
