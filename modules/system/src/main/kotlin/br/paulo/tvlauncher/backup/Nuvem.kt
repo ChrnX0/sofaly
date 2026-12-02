@@ -217,45 +217,34 @@ object Nuvem {
 
     class Resposta(val codigo: Int, val corpo: String)
 
-    private fun conexao(url: String, metodo: String, cabecalhos: Map<String, String>): HttpURLConnection =
-        (URL(url).openConnection() as HttpURLConnection).apply {
-            requestMethod = metodo; connectTimeout = 10_000; readTimeout = 20_000; useCaches = false
-            instanceFollowRedirects = false   // o token nunca segue para outro endereço
-            setRequestProperty("User-Agent", Http.USER_AGENT)
-            cabecalhos.forEach { (k, v) -> setRequestProperty(k, v) }
-        }
+    /** Todo pedido da nuvem: 10 s para conectar, 20 s para ler, sem cache, e o token nunca segue para outro endereço. */
+    /** [fixo]: corpo em tamanho fixo (o envio do backup, grande); os formulários pequenos seguem guardados pelo sistema. */
+    private fun pedido(url: String, metodo: String, cabecalhos: Map<String, String>, corpo: ByteArray? = null, fixo: Boolean = false) =
+        Http.Request(url, method = metodo, body = corpo, headers = cabecalhos, connectMs = 10_000, readMs = 20_000,
+            redirects = Http.Redirects.None, useCaches = false, fixedLength = fixo)
 
-    private fun ler(c: HttpURLConnection): Resposta {
-        val cod = c.responseCode
-        val corpo = (if (cod in 200..299) c.inputStream else c.errorStream)?.use { s ->
-            // Teto na leitura (antes lia tudo e só depois conferia o tamanho: o teto não protegia a memória).
-            (Http.readLimited(s, 8 * 1024 * 1024, cut = false) ?: throw IOException("resposta grande demais")).toString(Charsets.UTF_8)
-        }.orEmpty()
-        c.disconnect()
-        return Resposta(cod, corpo)
-    }
+    private fun pedir(url: String, metodo: String, cabecalhos: Map<String, String>, corpo: ByteArray? = null, fixo: Boolean = false): Resposta =
+        Http.call(pedido(url, metodo, cabecalhos, corpo, fixo)) { r ->
+            val corpoResp = r.stream()?.use { s ->
+                // Teto na leitura (antes lia tudo e só depois conferia o tamanho: o teto não protegia a memória).
+                (Http.readLimited(s, 8 * 1024 * 1024, cut = false) ?: throw IOException("resposta grande demais")).toString(Charsets.UTF_8)
+            }.orEmpty()
+            Resposta(r.code, corpoResp)
+        }
 
     fun postarForm(url: String, campos: Map<String, String>): Resposta {
         val corpo = campos.entries.joinToString("&") { (k, v) -> k + "=" + URLEncoder.encode(v, "UTF-8") }.toByteArray()
-        val c = conexao(url, "POST", mapOf("Content-Type" to "application/x-www-form-urlencoded"))
-        c.doOutput = true; c.outputStream.use { it.write(corpo) }
-        return ler(c)
+        return pedir(url, "POST", mapOf("Content-Type" to "application/x-www-form-urlencoded"), corpo)
     }
 
-    fun get(url: String, token: String): Resposta = ler(conexao(url, "GET", mapOf("Authorization" to "Bearer $token")))
+    fun get(url: String, token: String): Resposta = pedir(url, "GET", mapOf("Authorization" to "Bearer $token"))
 
     /** Pedido com corpo qualquer (envio do backup, ideia 98). [extras]: cabeçalhos a mais (ex. Dropbox-API-Arg). */
-    fun enviar(url: String, metodo: String, token: String, corpo: ByteArray?, tipo: String?, extras: Map<String, String> = emptyMap()): Resposta {
-        val c = conexao(url, metodo, mapOf("Authorization" to "Bearer $token") + (tipo?.let { mapOf("Content-Type" to it) } ?: emptyMap()) + extras)
-        if (corpo != null) { c.doOutput = true; c.setFixedLengthStreamingMode(corpo.size); c.outputStream.use { it.write(corpo) } }
-        return ler(c)
-    }
+    fun enviar(url: String, metodo: String, token: String, corpo: ByteArray?, tipo: String?, extras: Map<String, String> = emptyMap()): Resposta =
+        pedir(url, metodo, mapOf("Authorization" to "Bearer $token") + (tipo?.let { mapOf("Content-Type" to it) } ?: emptyMap()) + extras, corpo, fixo = true)
 
-    fun postarJson(url: String, token: String, json: String): Resposta {
-        val c = conexao(url, "POST", mapOf("Authorization" to "Bearer $token", "Content-Type" to "application/json"))
-        c.doOutput = true; c.outputStream.use { it.write(json.toByteArray(Charsets.UTF_8)) }
-        return ler(c)
-    }
+    fun postarJson(url: String, token: String, json: String): Resposta =
+        pedir(url, "POST", mapOf("Authorization" to "Bearer $token", "Content-Type" to "application/json"), json.toByteArray(Charsets.UTF_8))
 
     /** Erro HTTP para o resto do app: 401 = sem permissão (mensagem de senha), 404 = pasta sumiu. */
     fun conferir(r: Resposta): String {
@@ -295,13 +284,14 @@ object Nuvem {
      * para o token não ir junto ao outro servidor; o endereço já leva a autorização dentro.
      */
     fun linkBox(idArquivo: String, token: String): String {
-        val c = conexao("$BOX_API/files/${URLEncoder.encode(idArquivo, "UTF-8")}/content", "GET", mapOf("Authorization" to "Bearer $token"))
-        try {
-            val cod = c.responseCode
-            if (cod == 302 || cod == 301 || cod == 303 || cod == 307) return c.getHeaderField("Location") ?: throw IOException("sem endereço")
-            conferir(Resposta(cod, ""))
-            throw IOException("HTTP $cod")   // 202 = o Box ainda está preparando o arquivo
-        } finally { c.disconnect() }
+        return Http.call(pedido("$BOX_API/files/${URLEncoder.encode(idArquivo, "UTF-8")}/content", "GET", mapOf("Authorization" to "Bearer $token"))) { r ->
+            val cod = r.code
+            if (cod == 302 || cod == 301 || cod == 303 || cod == 307) r.header("Location") ?: throw IOException("sem endereço")
+            else {
+                conferir(Resposta(cod, ""))
+                throw IOException("HTTP $cod")   // 202 = o Box ainda está preparando o arquivo
+            }
+        }
     }
 
     /** Quanto tempo um link de download guardado é reusado: bem antes de vencer (Graph ~1 h, Dropbox 4 h). */

@@ -1,8 +1,7 @@
 package br.paulo.tvlauncher.weather
 
 import android.util.Log
-import java.net.HttpURLConnection
-import java.net.URL
+import br.paulo.tvlauncher.Http
 
 /**
  * Um pedido de previsão ao NOSSO servidor (api.sofaly.tv), com guarda curta e pausa (enxugamento da G, 01/12/2026).
@@ -40,23 +39,23 @@ class SofalyWeatherCall(private val urlBase: String, private val tag: String) {
         val chave = ClimaMet.coord(lat) + "," + ClimaMet.coord(lon)
         val agora = System.currentTimeMillis()
         guardado?.takeIf { it.chave == chave && agora - it.em < GUARDA_MS }?.let { return it.corpo }
-        val c = URL("$urlBase?lat=${ClimaMet.coord(lat)}&lon=${ClimaMet.coord(lon)}").openConnection() as HttpURLConnection
         return try {
-            c.connectTimeout = 8000; c.readTimeout = 8000
-            c.setRequestProperty("User-Agent", ClimaMet.AGENTE)
-            br.paulo.tvlauncher.RelaySign.sign(c)   // cota do dia por TV (item 23)
-            if (c.responseCode == 200) {
-                c.inputStream.bufferedReader().use { it.readText() }.also { guardado = Guardado(chave, it, agora) }
-            } else {
-                val pausa = pausaPara(c.responseCode)
-                Log.i(tag, "servidor respondeu ${c.responseCode}: MET Norway por ${pausa / 60_000} min")
-                pausaAte = agora + pausa
-                null
+            Http.call(Http.Request("$urlBase?lat=${ClimaMet.coord(lat)}&lon=${ClimaMet.coord(lon)}",
+                connectMs = 8000, readMs = 8000, userAgent = ClimaMet.AGENTE,
+                signRelay = true)) { r ->   // cota do dia por TV (item 23)
+                if (r.code == 200) {
+                    r.stream()!!.bufferedReader().use { it.readText() }.also { guardado = Guardado(chave, it, agora) }
+                } else {
+                    val pausa = pausaPara(r.code)
+                    Log.i(tag, "servidor respondeu ${r.code}: MET Norway por ${pausa / 60_000} min")
+                    pausaAte = agora + pausa
+                    null
+                }
             }
         } catch (e: Exception) {
             Log.w(tag, "falhou: ${e.javaClass.simpleName}")
             pausaAte = agora + PAUSA_CURTA_MS   // sem rede: tenta de novo logo
             null
-        } finally { c.disconnect() }
+        }
     }
 }

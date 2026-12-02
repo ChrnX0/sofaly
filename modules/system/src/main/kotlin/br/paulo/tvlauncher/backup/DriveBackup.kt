@@ -5,8 +5,6 @@ import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.LoginGoogle
 import br.paulo.tvlauncher.player.PlayerArmazem
-import java.net.HttpURLConnection
-import java.net.URL
 import java.net.URLEncoder
 import java.security.SecureRandom
 
@@ -22,7 +20,7 @@ import java.security.SecureRandom
  *  3. Toda noite o backup (já trancado com a senha do dono pelo CofreBackup) sobe para a pasta "OneTV-backup" do Drive,
  *     com a mesma regra de 7 cópias da TV, do NAS e do pendrive. O Google só guarda o arquivo cifrado.
  *
- * HTTP puro (HttpURLConnection), sem biblioteca do Google: as 5 chamadas do Drive cabem aqui.
+ * HTTP puro (Http.call), sem biblioteca do Google: as 5 chamadas do Drive cabem aqui.
  * O cliente OAuth (id e segredo) é o que o dono cadastrou no painel, aba Claude; nunca vem no código.
  */
 object DriveBackup {
@@ -159,18 +157,12 @@ object DriveBackup {
     /** Uma chamada HTTPS ao Drive. Devolve (código, corpo). O token nunca vai para o log. */
     private fun pedir(metodo: String, url: String, token: String, corpo: ByteArray? = null, tipo: String? = null,
                       limite: Int = 256 * 1024): Pair<Int, String> {
-        val c = (URL(url).openConnection() as HttpURLConnection).apply {
-            requestMethod = metodo; connectTimeout = 15_000; readTimeout = 60_000
-            setRequestProperty("Authorization", "Bearer $token")
-            if (corpo != null) { doOutput = true; setRequestProperty("Content-Type", tipo ?: "application/octet-stream"); setFixedLengthStreamingMode(corpo.size) }
+        // Sem User-Agent nosso; o Content-Type só vai com corpo.
+        return Http.call(Http.Request(url, method = metodo, body = corpo, fixedLength = true,
+            contentType = if (corpo != null) tipo ?: "application/octet-stream" else null,
+            headers = mapOf("Authorization" to "Bearer $token"), connectMs = 15_000, readMs = 60_000, userAgent = null)) { r ->
+            r.code to (r.stream()?.use { ler(it, limite) } ?: "")
         }
-        try {
-            if (corpo != null) c.outputStream.use { it.write(corpo) }
-            val codigo = c.responseCode
-            val fluxo = if (codigo in 200..299) c.inputStream else c.errorStream
-            val texto = fluxo?.use { ler(it, limite) } ?: ""
-            return codigo to texto
-        } finally { c.disconnect() }
     }
 
     /** Lê no máximo [limite] bytes: uma resposta maior que isso é recusada (nada de encher a memória da TV). */

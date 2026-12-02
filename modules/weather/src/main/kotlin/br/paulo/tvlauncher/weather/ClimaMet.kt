@@ -3,8 +3,6 @@ package br.paulo.tvlauncher.weather
 import android.util.Log
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.alarm.FaixaDias
-import java.net.HttpURLConnection
-import java.net.URL
 import java.text.SimpleDateFormat
 import java.util.Locale
 import java.util.TimeZone
@@ -66,28 +64,27 @@ object ClimaMet {
         val g = guardado
         val agora = System.currentTimeMillis()
         if (g != null && g.chave == chave && agora < g.expiraMs) return g.corpo
-        val c = URL("https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=${coord(lat)}&lon=${coord(lon)}")
-            .openConnection() as HttpURLConnection
+        val url = "https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=${coord(lat)}&lon=${coord(lon)}"
+        val condicional = if (g != null && g.chave == chave && g.modificado != null) mapOf("If-Modified-Since" to g.modificado) else emptyMap()
         return try {
-            c.connectTimeout = 8000; c.readTimeout = 8000
-            c.setRequestProperty("User-Agent", AGENTE)
-            if (g != null && g.chave == chave && g.modificado != null) c.setRequestProperty("If-Modified-Since", g.modificado)
-            when (c.responseCode) {
-                200 -> {
-                    val corpo = c.inputStream.bufferedReader().use { it.readText() }
-                    // Expires vem em geral ~30 min à frente; sem ele, 15 min. Nunca menos de 5 min (o relógio do clima roda a cada 5).
-                    val expira = c.getHeaderFieldDate("Expires", 0L).takeIf { it > agora } ?: (agora + 15 * 60_000L)
-                    guardado = Guardado(chave, corpo, maxOf(expira, agora + 5 * 60_000L), c.getHeaderField("Last-Modified"))
-                    corpo
+            Http.call(Http.Request(url, headers = condicional, connectMs = 8000, readMs = 8000, userAgent = AGENTE)) { r ->
+                when (r.code) {
+                    200 -> {
+                        val corpo = r.stream()!!.bufferedReader().use { it.readText() }
+                        // Expires vem em geral ~30 min à frente; sem ele, 15 min. Nunca menos de 5 min (o relógio do clima roda a cada 5).
+                        val expira = r.headerDate("Expires", 0L).takeIf { it > agora } ?: (agora + 15 * 60_000L)
+                        guardado = Guardado(chave, corpo, maxOf(expira, agora + 5 * 60_000L), r.header("Last-Modified"))
+                        corpo
+                    }
+                    304 -> g!!.corpo.also { guardado = Guardado(chave, it, agora + 10 * 60_000L, g.modificado) }
+                    203 -> { Log.w(TAG, "MET avisa API obsoleta (203)"); r.stream()!!.bufferedReader().use { it.readText() } }
+                    else -> { Log.w(TAG, "MET respondeu ${r.code}"); g?.takeIf { it.chave == chave }?.corpo }
                 }
-                304 -> g!!.corpo.also { guardado = Guardado(chave, it, agora + 10 * 60_000L, g.modificado) }
-                203 -> { Log.w(TAG, "MET avisa API obsoleta (203)"); c.inputStream.bufferedReader().use { it.readText() } }
-                else -> { Log.w(TAG, "MET respondeu ${c.responseCode}"); g?.takeIf { it.chave == chave }?.corpo }
             }
         } catch (e: Exception) {
             Log.w(TAG, "MET falhou: ${e.javaClass.simpleName}")
             g?.takeIf { it.chave == chave }?.corpo   // sem rede: a última boa do mesmo lugar
-        } finally { c.disconnect() }
+        }
     }
 
     // ---------------------------------------------------------------- lógica pura (testada em ClimaMetTest)

@@ -122,11 +122,9 @@ object AppChannels {
             try {
                 val bytes = if (uri.startsWith("http")) {
                     if (!uri.startsWith("https://")) return@rodar   // nada de http aberto
-                    val c = java.net.URL(uri).openConnection() as java.net.HttpURLConnection
-                    try {
-                        c.connectTimeout = 6000; c.readTimeout = 8000; c.setRequestProperty("User-Agent", Http.USER_AGENT)
-                        if (c.responseCode != 200) null else c.inputStream.use { Http.readLimited(it, 3_000_000, false) }
-                    } finally { c.disconnect() }
+                    Http.call(Http.Request(uri, connectMs = 6000, readMs = 8000)) { r ->
+                        if (r.code != 200) null else r.bytes(3_000_000, cut = false)
+                    }
                 } else app.contentResolver.openInputStream(android.net.Uri.parse(uri))?.use { Http.readLimited(it, 3_000_000, false) }
                 val b = bytes ?: return@rodar
                 val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }

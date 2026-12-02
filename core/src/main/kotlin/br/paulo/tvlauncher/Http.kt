@@ -15,8 +15,8 @@ import java.net.URL
  * - Teto de bytes: uma resposta que não acaba (um link que é o próprio áudio, um servidor quebrado) não enche a memória.
  *   [cut] = true corta no teto e segue com o que leu; false devolve null quando passa do teto.
  * - Só 200 vale. Outro código devolve null; erro de rede vira IOException, para quem chama decidir (ver [getTextOrNull]).
- * Quem precisa de cabeçalhos de API, POST ou de seguir redirecionamento conferindo o destino (AddonsTv, PlayerLogos,
- * Nuvem) continua com a própria conexão: são regras de segurança de cada um, não cópia.
+ * Cabeçalhos de API, POST, PUT e redirecionamento conferido salto a salto passam por [call] (cliente HTTP único da
+ * refatoração G, 02/12/2026): cada um diz no [Request] as regras dele (destino aceito, teto, tempos), sem copiar o laço.
  */
 object Http {
     /** O nome do app para os servidores. Agentes exigidos por um serviço (OpenSubtitles, Trakt, listas IPTV) ficam lá. */
@@ -37,16 +37,9 @@ object Http {
         followRedirects: Boolean = true,
         userAgent: String = USER_AGENT,
         headers: Map<String, String> = emptyMap(),
-    ): String? {
-        val c = URL(url).openConnection() as HttpURLConnection
-        try {
-            c.connectTimeout = connectMs; c.readTimeout = readMs
-            c.instanceFollowRedirects = followRedirects
-            c.setRequestProperty("User-Agent", userAgent)
-            for ((k, v) in headers) c.setRequestProperty(k, v)
-            if (c.responseCode != 200) return null
-            return c.inputStream.use { readLimited(it, maxBytes, cut) }?.toString(Charsets.UTF_8)
-        } finally { c.disconnect() }
+    ): String? = call(Request(url, headers = headers, connectMs = connectMs, readMs = readMs, userAgent = userAgent,
+        redirects = if (followRedirects) Redirects.Follow else Redirects.None)) { r ->
+        if (r.code != 200) null else r.text(maxBytes, cut)
     }
 
     /** O mesmo [getText], mas erro de rede também vira null (para quem só quer "tem ou não tem"). */
@@ -72,23 +65,108 @@ object Http {
         readMs: Int,
         headers: Map<String, String> = emptyMap(),
         maxBytes: Int = 64 * 1024,
-    ): Pair<Int, String?> {
-        val c = URL(url).openConnection() as HttpURLConnection
-        try {
-            c.connectTimeout = connectMs; c.readTimeout = readMs; c.instanceFollowRedirects = false; c.useCaches = false
-            c.setRequestProperty("Accept", "application/json")
-            if (body != null) {
-                c.requestMethod = "POST"; c.doOutput = true
-                for ((k, v) in headers) c.setRequestProperty(k, v)
-                c.setRequestProperty("Content-Type", "application/json; charset=utf-8")
-                val b = body.toByteArray()
-                c.setFixedLengthStreamingMode(b.size)
-                c.outputStream.use { it.write(b) }
-            }
-            val code = c.responseCode
-            val text = (if (code in 200..299) c.inputStream else c.errorStream)?.use { readLimited(it, maxBytes, cut = true) }
-            return code to text?.toString(Charsets.UTF_8)
-        } finally { c.disconnect() }
+    ): Pair<Int, String?> = call(Request(url, method = if (body != null) "POST" else "GET", body = body?.toByteArray(),
+        contentType = if (body != null) "application/json; charset=utf-8" else null,
+        // Como antes: os cabeçalhos extras só valem no POST (o GET entre TVs não leva token).
+        headers = mapOf("Accept" to "application/json") + (if (body != null) headers else emptyMap()),
+        connectMs = connectMs, readMs = readMs, userAgent = null, redirects = Redirects.None, useCaches = false, fixedLength = true)) { r ->
+        r.code to r.bytes(maxBytes, cut = true)?.toString(Charsets.UTF_8)
+    }
+
+    /** Como seguir um 3xx (304 não é redirecionamento: volta para quem chamou). */
+    sealed class Redirects {
+        /** O HttpURLConnection segue sozinho (só dentro do mesmo protocolo). */
+        object Follow : Redirects()
+        /** O 3xx volta para quem chamou (destino já conferido antes: um 302 levaria a outro host, ex.: 127.0.0.1). */
+        object None : Redirects()
+        /**
+         * Segue à mão até [hops] saltos, e cada destino (absoluto) passa por [accept] antes de ser pedido; recusado vira
+         * [RedirectRefused]. Mais saltos que [hops] vira IOException. Era o laço copiado em PlayerLogos, WallpaperLink etc.
+         */
+        class Checked(val hops: Int, val accept: (String) -> Boolean) : Redirects()
+    }
+
+    class RedirectRefused(val target: String) : IOException("redirecionamento recusado")
+
+    /**
+     * Um pedido. [userAgent] null = sem User-Agent nosso (o do sistema). [signRelay] = assina com [RelaySign] (rotas abertas
+     * do api.sofaly.tv), sobre o método, o caminho e o [body] deste pedido.
+     */
+    class Request(
+        val url: String,
+        val method: String = "GET",
+        val body: ByteArray? = null,
+        val contentType: String? = null,
+        val headers: Map<String, String> = emptyMap(),
+        val connectMs: Int = 8_000,
+        val readMs: Int = 8_000,
+        val userAgent: String? = USER_AGENT,
+        val redirects: Redirects = Redirects.Follow,
+        val useCaches: Boolean = true,
+        val signRelay: Boolean = false,
+        /**
+         * true = corpo em modo de tamanho fixo (setFixedLengthStreamingMode: não guarda cópia, mas um POST que cai numa
+         * conexão reaproveitada morta não é repetido). false = o sistema guarda o corpo e repete sozinho nesse caso;
+         * era o padrão de quem não chamava setFixedLengthStreamingMode, e continua sendo.
+         */
+        val fixedLength: Boolean = false,
+    )
+
+    /** A resposta, válida só dentro do bloco de [call] (a conexão fecha na saída). */
+    class Response internal constructor(private val c: HttpURLConnection) {
+        val code: Int = c.responseCode
+        /** O endereço que respondeu (depois dos saltos). */
+        val url: String get() = c.url.toString()
+        val contentLength: Long get() = c.contentLengthLong
+        fun header(name: String): String? = c.getHeaderField(name)
+        fun headerDate(name: String, default: Long): Long = c.getHeaderFieldDate(name, default)
+        /** O corpo: de 2xx pelo inputStream, de outro código pelo errorStream (pode ser null). */
+        fun stream(): InputStream? = if (code in 200..299) c.inputStream else c.errorStream
+        /** Até [max] bytes do corpo ([readLimited]); null sem corpo ou, sem [cut], acima do teto. */
+        fun bytes(max: Int = MAX_BYTES, cut: Boolean = false): ByteArray? = stream()?.use { readLimited(it, max, cut) }
+        fun text(max: Int = MAX_BYTES, cut: Boolean = false): String? = bytes(max, cut)?.toString(Charsets.UTF_8)
+    }
+
+    /**
+     * Faz o pedido e entrega a resposta a [use]; a conexão sempre fecha na saída. Erro de rede vira IOException (quem chama
+     * decide). É o cliente HTTP único da refatoração G: quem ainda abre a própria conexão migra para cá aos lotes;
+     * fluxos sem fim (rádio, gravação) ficam de fora até haver um jeito de cancelar de outra thread.
+     */
+    @Throws(IOException::class)
+    fun <T> call(req: Request, use: (Response) -> T): T {
+        var url = req.url
+        var saltos = 0
+        while (true) {
+            val c = URL(url).openConnection() as HttpURLConnection
+            try {
+                c.connectTimeout = req.connectMs; c.readTimeout = req.readMs
+                c.instanceFollowRedirects = req.redirects === Redirects.Follow
+                if (!req.useCaches) c.useCaches = false
+                if (req.method != "GET") c.requestMethod = req.method
+                req.userAgent?.let { c.setRequestProperty("User-Agent", it) }
+                for ((k, v) in req.headers) c.setRequestProperty(k, v)
+                req.contentType?.let { c.setRequestProperty("Content-Type", it) }
+                if (req.signRelay) for ((k, v) in RelaySign.headers(req.method, c.url.path, req.body ?: ByteArray(0))) c.setRequestProperty(k, v)
+                if (req.body != null) {
+                    c.doOutput = true
+                    if (req.fixedLength) c.setFixedLengthStreamingMode(req.body.size)
+                    c.outputStream.use { it.write(req.body) }
+                }
+                val code = c.responseCode
+                val checked = req.redirects as? Redirects.Checked
+                if (checked != null && code in 300..399 && code != 304) {
+                    val destino = c.getHeaderField("Location")
+                    if (destino != null) {
+                        if (++saltos > checked.hops) throw IOException("redirecionamentos demais")
+                        val prox = URL(URL(url), destino).toString()
+                        if (!checked.accept(prox)) throw RedirectRefused(prox)
+                        url = prox
+                        continue
+                    }
+                }
+                return use(Response(c))
+            } finally { c.disconnect() }
+        }
     }
 
     /** Lê até [max] bytes. Passou do teto: corta ([cut]) ou devolve null. Puro (HttpTest). */

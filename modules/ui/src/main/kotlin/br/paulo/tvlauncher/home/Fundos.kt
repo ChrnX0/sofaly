@@ -31,8 +31,6 @@ import br.paulo.tvlauncher.weather.Astronomia
 import br.paulo.tvlauncher.weather.FundoCeu
 import br.paulo.tvlauncher.weather.Lua
 import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -364,13 +362,11 @@ class FundoGaleria(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Uni
         val meta = JSONObject(ler("https://collectionapi.metmuseum.org/public/collection/v1/objects/${o.id}"))
         val url = meta.optString("primaryImage").ifEmpty { meta.optString("primaryImageSmall") }
         val bruto = File(context.cacheDir, "galeria-bruto.jpg")
-        (URL(url).openConnection() as HttpURLConnection).run {
-            connectTimeout = 15000; readTimeout = 60000
-            // Item 31 da revisão: confere o 200 (uma página de erro virava "imagem" corrompida) e fecha no finally.
-            try {
-                if (responseCode != 200) throw java.io.IOException("HTTP $responseCode na imagem")
-                inputStream.use { entrada -> bruto.outputStream().use { entrada.copyTo(it) } }
-            } finally { disconnect() }
+        // Sem User-Agent nosso, como sempre foi (o do sistema).
+        Http.call(Http.Request(url, connectMs = 15000, readMs = 60000, userAgent = null)) { r ->
+            // Item 31 da revisão: confere o 200 (uma página de erro virava "imagem" corrompida); Http.call fecha na saída.
+            if (r.code != 200) throw java.io.IOException("HTTP ${r.code} na imagem")
+            r.stream()!!.use { entrada -> bruto.outputStream().use { entrada.copyTo(it) } }
         }
         // Lê só o tamanho, escolhe a redução (potência de 2) que ainda deixa >= 1920 de largura, e lê de verdade.
         val limites = BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -394,13 +390,9 @@ class FundoGaleria(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Uni
         null
     }
 
-    private fun ler(u: String): String = (URL(u).openConnection() as HttpURLConnection).run {
-        connectTimeout = 15000; readTimeout = 20000
-        setRequestProperty("User-Agent", Http.USER_AGENT)
-        try {
-            if (responseCode != 200) throw java.io.IOException("HTTP $responseCode em $u")
-            inputStream.bufferedReader().use { it.readText() }
-        } finally { disconnect() }
+    private fun ler(u: String): String = Http.call(Http.Request(u, connectMs = 15000, readMs = 20000)) { r ->
+        if (r.code != 200) throw java.io.IOException("HTTP ${r.code} em $u")
+        r.stream()!!.bufferedReader().use { it.readText() }
     }
 }
 

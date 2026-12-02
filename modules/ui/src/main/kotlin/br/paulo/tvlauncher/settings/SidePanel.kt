@@ -165,12 +165,15 @@ object SidePanel {
             val fio = v.javaClass == View::class.java
             val atraso = (if (fio) (n - 1).coerceAtLeast(0) else n) * ESCALONAR_MS
             v.alpha = 0f; v.translationY = sobe
-            // ObjectAnimator e não v.animate(): o atraso e o ritmo do ViewPropertyAnimator ficam grudados na linha, e a
-            // animação do foco dela (que usa animate()) passaria a esperar os mesmos 40 ms.
-            android.animation.AnimatorSet().apply {
-                playTogether(android.animation.ObjectAnimator.ofFloat(v, View.ALPHA, 0f, 1f),
-                    android.animation.ObjectAnimator.ofFloat(v, View.TRANSLATION_Y, sobe, 0f))
+            // ValueAnimator próprio e não v.animate(): o atraso e o ritmo do ViewPropertyAnimator ficam grudados na linha,
+            // e a animação do foco dela (que usa animate()) passaria a esperar os mesmos 40 ms.
+            // Nem AnimatorSet de ObjectAnimator (caça 02/12/2026): o ObjectAnimator guarda a linha por referência fraca;
+            // trocar de aba no meio da entrada tira a linha, o coletor a leva, o filho se cancela sozinho e o conjunto
+            // fica esperando por ele para sempre, pedindo um quadro a cada vsync enquanto o processo viver (o teste de
+            // telas travou 21 min assim). Aqui a animação segura a linha só pelos 250 ms e sempre termina.
+            android.animation.ValueAnimator.ofFloat(0f, 1f).apply {
                 startDelay = atraso; duration = ABRIR_MS; interpolator = Estilo.curva()
+                addUpdateListener { val f = it.animatedValue as Float; v.alpha = f; v.translationY = sobe * (1f - f) }
                 start()
             }
             if (!fio) n++

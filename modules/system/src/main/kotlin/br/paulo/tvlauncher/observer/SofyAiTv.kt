@@ -5,8 +5,6 @@ import android.util.Log
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.KeystoreAes
 import org.json.JSONObject
-import java.net.HttpURLConnection
-import java.net.URL
 
 /**
  * A parte Android de [SofyAiRules]: onde ficam o provedor e a chave do dono, e o pedido à IA.
@@ -84,17 +82,12 @@ object SofyAi {
         }
     }
 
-    private fun get(s: SofyAiRules.Settings, url: String): JSONObject? {
-        val c = URL(url).openConnection() as HttpURLConnection
-        try {
-            c.connectTimeout = 10_000; c.readTimeout = 20_000
-            c.setRequestProperty("User-Agent", Http.USER_AGENT)
-            SofyAiRules.headers(s).forEach { (k, v) -> c.setRequestProperty(k, v) }
-            if (c.responseCode !in 200..299) { Log.w(TAG, "lista de modelos: HTTP ${c.responseCode}"); return null }
-            val raw = Http.readLimited(c.inputStream, 512 * 1024, cut = false) ?: return null
-            return JSONObject(String(raw))
-        } finally { c.disconnect() }
-    }
+    private fun get(s: SofyAiRules.Settings, url: String): JSONObject? =
+        Http.call(Http.Request(url, headers = SofyAiRules.headers(s), connectMs = 10_000, readMs = 20_000)) { r ->
+            if (r.code !in 200..299) { Log.w(TAG, "lista de modelos: HTTP ${r.code}"); return@call null }
+            val raw = r.bytes(512 * 1024, cut = false) ?: return@call null
+            JSONObject(String(raw))
+        }
 
     /**
      * Grava a escolha do dono (painel). [key] null = mantém a que está; "" = apaga. [modelReview] null = mantém.
@@ -267,19 +260,12 @@ object SofyAi {
 
     @Volatile private var lastHttp = 0
 
-    private fun post(s: SofyAiRules.Settings, body: String): JSONObject? {
-        val bytes = body.toByteArray()
-        val c = URL(SofyAiRules.url(s)).openConnection() as HttpURLConnection
-        try {
-            c.connectTimeout = 10_000; c.readTimeout = 45_000; c.requestMethod = "POST"; c.doOutput = true
-            c.setRequestProperty("User-Agent", Http.USER_AGENT)
-            SofyAiRules.headers(s).forEach { (k, v) -> c.setRequestProperty(k, v) }
-            c.setFixedLengthStreamingMode(bytes.size)
-            c.outputStream.use { it.write(bytes) }
-            lastHttp = c.responseCode
-            if (c.responseCode !in 200..299) { Log.w(TAG, "a IA respondeu ${c.responseCode}"); return null }
-            val raw = Http.readLimited(c.inputStream, 256 * 1024, cut = false) ?: return null
-            return JSONObject(String(raw))
-        } finally { c.disconnect() }
-    }
+    private fun post(s: SofyAiRules.Settings, body: String): JSONObject? =
+        Http.call(Http.Request(SofyAiRules.url(s), method = "POST", body = body.toByteArray(), fixedLength = true, headers = SofyAiRules.headers(s),
+            connectMs = 10_000, readMs = 45_000)) { r ->
+            lastHttp = r.code
+            if (r.code !in 200..299) { Log.w(TAG, "a IA respondeu ${r.code}"); return@call null }
+            val raw = r.bytes(256 * 1024, cut = false) ?: return@call null
+            JSONObject(String(raw))
+        }
 }

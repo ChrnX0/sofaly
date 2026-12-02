@@ -9,11 +9,9 @@ import android.os.SystemClock
 import android.util.LruCache
 import android.widget.ImageView
 import br.paulo.tvlauncher.Config
-import java.io.ByteArrayOutputStream
+import br.paulo.tvlauncher.Http
 import java.io.File
 import java.io.IOException
-import java.net.HttpURLConnection
-import java.net.URL
 import java.security.MessageDigest
 import br.paulo.tvlauncher.image.Images
 
@@ -198,38 +196,22 @@ object PlayerLogos {
         return r
     }
 
-    /** Baixa seguindo até 4 redirecionamentos (de http para https o HttpURLConnection não segue sozinho). TLS padrão. */
+    /**
+     * Baixa seguindo até 4 redirecionamentos (de http para https o HttpURLConnection não segue sozinho), cada destino
+     * conferido por [M3u.urlAceita] antes de ser pedido. TLS padrão.
+     */
     private fun baixar(endereco: String): ByteArray {
-        var url = endereco
-        repeat(5) {
-            if (!M3u.urlAceita(url)) throw IOException("endereço recusado")
-            val c = URL(url).openConnection() as HttpURLConnection
-            c.connectTimeout = 8_000
-            c.readTimeout = 10_000
-            c.instanceFollowRedirects = false
-            c.setRequestProperty("User-Agent", "TvLauncher-Player/1.0")
-            try {
-                val codigo = c.responseCode
-                if (codigo in 300..399) {
-                    url = URL(URL(url), c.getHeaderField("Location") ?: throw IOException("sem destino")).toString()
-                    return@repeat
-                }
-                if (codigo != 200) throw IOException("HTTP $codigo")
-                if (c.contentLengthLong > MAX_BYTES) throw IOException("grande demais")
-                c.inputStream.use { entrada ->
-                    val saida = ByteArrayOutputStream()
-                    val buf = ByteArray(16 * 1024)
-                    while (true) {
-                        val n = entrada.read(buf)
-                        if (n < 0) break
-                        saida.write(buf, 0, n)
-                        if (saida.size() > MAX_BYTES) throw IOException("grande demais")
-                    }
-                    return saida.toByteArray()
-                }
-            } finally { c.disconnect() }
-        }
-        throw IOException("redirecionamentos demais")
+        if (!M3u.urlAceita(endereco)) throw IOException("endereço recusado")
+        return try {
+            Http.call(Http.Request(endereco, connectMs = 8_000, readMs = 10_000, userAgent = "TvLauncher-Player/1.0",
+                redirects = Http.Redirects.Checked(4) { M3u.urlAceita(it) })) { r ->
+                // 3xx sem destino (e o 304, que o Checked devolve): antes também era "sem destino".
+                if (r.code in 300..399) throw IOException("sem destino")
+                if (r.code != 200) throw IOException("HTTP ${r.code}")
+                if (r.contentLength > MAX_BYTES) throw IOException("grande demais")
+                r.bytes(MAX_BYTES.toInt()) ?: throw IOException("grande demais")
+            }
+        } catch (e: Http.RedirectRefused) { throw IOException("endereço recusado") }
     }
 
     private fun hash(s: String): String =

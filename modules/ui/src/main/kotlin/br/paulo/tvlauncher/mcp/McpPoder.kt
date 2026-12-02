@@ -39,7 +39,6 @@ import java.net.URL
 import java.security.MessageDigest
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
-import javax.net.ssl.HttpsURLConnection
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -236,40 +235,37 @@ object McpPoder {
 
     /** Baixa [url] para [destino] (segue redirecionamento só para https) e devolve o sha256. TLS com a verificação normal. */
     internal fun baixar(url: String, destino: File): String {
-        var atual = URL(url)
-        repeat(5) {
-            val c = atual.openConnection() as? HttpsURLConnection ?: throw McpProtocolo.ErroFerramenta("só https://")
-            c.instanceFollowRedirects = false
-            c.connectTimeout = 15_000; c.readTimeout = 30_000
-            c.setRequestProperty("User-Agent", Http.USER_AGENT)
-            try {
-                val codigo = c.responseCode
-                if (codigo in 300..399) {
-                    val prox = c.getHeaderField("Location") ?: throw McpProtocolo.ErroFerramenta("redirecionamento sem destino")
-                    atual = URL(atual, prox)
-                    if (atual.protocol != "https") throw McpProtocolo.ErroFerramenta("o link redireciona para fora do https")
-                    return@repeat
-                }
-                if (codigo != 200) throw McpProtocolo.ErroFerramenta("o servidor respondeu $codigo")
-                val tamanho = c.contentLengthLong
-                if (tamanho > PainelApps.LIMITE_APK) throw McpProtocolo.ErroFerramenta("arquivo grande demais (máx. 1 GB)")
-                if (tamanho > 0 && app0(destino).usableSpace < tamanho * 2 + (200L shl 20)) throw McpProtocolo.ErroFerramenta("falta espaço na TV")
-                val md = MessageDigest.getInstance("SHA-256")
-                var total = 0L
-                c.inputStream.use { ent -> destino.outputStream().use { sai ->
-                    val buf = ByteArray(64 * 1024)
-                    while (true) {
-                        val n = ent.read(buf); if (n < 0) break
-                        total += n
-                        if (total > PainelApps.LIMITE_APK) throw McpProtocolo.ErroFerramenta("arquivo grande demais (máx. 1 GB)")
-                        md.update(buf, 0, n); sai.write(buf, 0, n)
-                    }
-                } }
-                if (tamanho > 0 && total != tamanho) throw McpProtocolo.ErroFerramenta("o download veio incompleto")
-                return md.digest().joinToString("") { "%02x".format(it) }
-            } finally { c.disconnect() }
+        if (URL(url).protocol != "https") throw McpProtocolo.ErroFerramenta("só https://")
+        // Até 4 redirecionamentos, todos para https. A contagem fica aqui (e não só no Checked) para manter a ordem de antes:
+        // um 5º salto para http responde "fora do https", um 5º para https "redirecionamentos demais".
+        var saltos = 0
+        val aceita = { prox: String ->
+            if (URL(prox).protocol != "https") throw McpProtocolo.ErroFerramenta("o link redireciona para fora do https")
+            if (++saltos > 4) throw McpProtocolo.ErroFerramenta("redirecionamentos demais")
+            true
         }
-        throw McpProtocolo.ErroFerramenta("redirecionamentos demais")
+        return Http.call(Http.Request(url, connectMs = 15_000, readMs = 30_000, redirects = Http.Redirects.Checked(5, aceita))) { r ->
+            val codigo = r.code
+            // 3xx sem destino (e o 304, que o Checked devolve): antes também era "sem destino".
+            if (codigo in 300..399) throw McpProtocolo.ErroFerramenta("redirecionamento sem destino")
+            if (codigo != 200) throw McpProtocolo.ErroFerramenta("o servidor respondeu $codigo")
+            val tamanho = r.contentLength
+            if (tamanho > PainelApps.LIMITE_APK) throw McpProtocolo.ErroFerramenta("arquivo grande demais (máx. 1 GB)")
+            if (tamanho > 0 && app0(destino).usableSpace < tamanho * 2 + (200L shl 20)) throw McpProtocolo.ErroFerramenta("falta espaço na TV")
+            val md = MessageDigest.getInstance("SHA-256")
+            var total = 0L
+            r.stream()!!.use { ent -> destino.outputStream().use { sai ->
+                val buf = ByteArray(64 * 1024)
+                while (true) {
+                    val n = ent.read(buf); if (n < 0) break
+                    total += n
+                    if (total > PainelApps.LIMITE_APK) throw McpProtocolo.ErroFerramenta("arquivo grande demais (máx. 1 GB)")
+                    md.update(buf, 0, n); sai.write(buf, 0, n)
+                }
+            } }
+            if (tamanho > 0 && total != tamanho) throw McpProtocolo.ErroFerramenta("o download veio incompleto")
+            md.digest().joinToString("") { "%02x".format(it) }
+        }
     }
 
     private fun app0(f: File): File = f.parentFile ?: f

@@ -194,4 +194,13 @@ class SofyLessonsTest {
         assertEquals(b2.switchHistory, volta.switchHistory)
         assertTrue("a HOME geral não mistura", volta.jankHistory.isEmpty())
     }
+
+    @Test fun quadrosSemDesenhar() {
+        // #996: depois de trocar de aba nas Configurações, um quadro pedido a cada vsync sem nada mudar.
+        assertEquals("vsync 60/s, desenhos 0", SofyLessons.frameSpin(180, 0, 3_000))
+        assertNull("tela animando de verdade", SofyLessons.frameSpin(180, 170, 3_000))
+        assertNull("parado de verdade", SofyLessons.frameSpin(2, 0, 3_000))
+        assertNull("um foco que anda", SofyLessons.frameSpin(20, 15, 3_000))
+        assertNull(SofyLessons.frameSpin(180, 0, 0))
+    }
 }
