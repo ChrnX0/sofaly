@@ -56,7 +56,12 @@ Memória do projeto: a lista do dono permite **1 conexão** por vez. Duas conseq
 
 Gravador e player moram no mesmo processo (":player", heap curto). Caça 02/12/2026 ("Gravar 1 hora" fechava o player e
 voltava para a HOME sem erro registrado): o serviço relia o cache inteiro de canais para achar um canal que o player já
-tinha, e a falta de memória (Error) escapava do `catch (e: Exception)` e derrubava o processo. Agora o canal vai pela
+tinha. Causa mais provável (falta de memória ao reler o cache: o Error escaparia do `catch (e: Exception)` e derrubaria
+o processo), **não confirmada na TV**. Outras que dão o mesmo sintoma e que esta troca não resolve: queda nativa
+(FfExtrator/libavformat ou o decoder lendo `gravando://`) e o lmkd matando o `:player` por memória (LOW_MEMORY). Para
+confirmar da próxima vez: `adb shell dumpsys activity exit-info tv.sofaly.launcher` (com a TV parada), ou o registro de
+erros, que agora recebe o motivo que o Android guardou de cada saída anormal do `:player` (`PlayerExits`, lido quando o
+launcher ou o player abre; aparece em `ERROS` e no Diagnóstico). Agora o canal vai pela
 memória (`Gravacoes.gravarAgora` -> `GravacaoInicio.achar`: pedido do player, lista da tela, e só depois o cache), o
 começo roda em `GravacaoInicio.protegido` (nenhuma falha sobe) e a tela diz na hora "Gravando até 22:05. Para parar:
 ▶▶ › Parar gravação", ou volta ao canal com o motivo se não começou. Sem confirmação antes de gravar: dá para parar no

@@ -139,6 +139,7 @@ internal fun PlayerActivity.gravarEm(c: Canal, programa: String, fim: Long, dest
     mostrarAviso(getString(R.string.grv_comecando))
     // Rede de segurança: o serviço não respondeu nada em 20 s. Volta ao canal direto e avisa.
     tela.postDelayed({
+        Gravacoes.esquecerPedido(c.id)   // o serviço já pegou ou não vai pegar: o canal (com a senha da lista) sai da memória
         if (!isDestroyed && visivel && gravacaoPedida == c.id && atual?.id == c.id && arquivo == null && Gravacoes.atual == null) {
             gravacaoPedida = null
             tocar(emCurso(c)); mostrarAvisoBreve(getString(R.string.grv_nao_comecou))

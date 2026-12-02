@@ -11,8 +11,10 @@ import org.junit.Test
 
 /**
  * "Gravar 1 hora" fechava o player e voltava para a HOME sem erro registrado (caça 02/12/2026, v483661): o serviço de
- * gravação, no mesmo processo do player, relia o cache inteiro de canais, e a falta de memória (Error, não Exception)
- * escapava e derrubava o ":player". Aqui: o canal vem da memória sem tocar no cache, e nenhuma falha do começo sobe.
+ * gravação, no mesmo processo do player, relia o cache inteiro de canais. Causa mais provável (falta de memória ao reler
+ * o cache, um Error que escaparia e derrubaria o ":player"), não confirmada na TV; queda nativa (FfExtrator/decoder em
+ * gravando://) e o lmkd (LOW_MEMORY) também dão o mesmo sintoma, e o PlayerExits passa a registrar o motivo real.
+ * Aqui: o canal vem da memória sem tocar no cache, e nenhuma falha do começo sobe.
  */
 class GravacaoInicioTest {
     private fun canal(id: String, url: String = "http://lista.exemplo/live/u/s/$id.ts") = Canal(id, "Canal $id", 1, url = url)
@@ -50,6 +52,27 @@ class GravacaoInicioTest {
         assertTrue(falha is OutOfMemoryError)
         // E um erro no próprio aviso também não sobe.
         GravacaoInicio.protegido({ throw IllegalStateException("x") }) { throw OutOfMemoryError("de novo") }
+    }
+
+    @Test fun pedidoVelhoNaoServe() {
+        assertTrue(GravacaoInicio.pedidoValido(1_000L, 1_000L))
+        assertTrue(GravacaoInicio.pedidoValido(1_000L, 1_000L + GravacaoInicio.PEDIDO_VALE_MS))
+        assertFalse("o serviço nunca pegou: o endereço com a senha não fica na memória",
+            GravacaoInicio.pedidoValido(1_000L, 1_001L + GravacaoInicio.PEDIDO_VALE_MS))
+        assertFalse("relógio que voltou não deixa o pedido valer para sempre", GravacaoInicio.pedidoValido(5_000L, 1_000L))
+    }
+
+    @Test fun falhaDepoisDoComecoSoltaASessao() {
+        val s = CodeSource.file("GravacaoServico.kt").readText()
+        val gravar = s.substring(s.indexOf("private fun gravar("))
+        // O try tem de começar logo depois de "atual = s": antes, uma falha na trava/notificação/Gravador deixava a sessão presa.
+        val depois = gravar.substring(gravar.indexOf("Gravacoes.atual = s"), gravar.indexOf("val r = try {"))
+        assertFalse("nada que possa falhar entre 'atual = s' e o try", "travar()" in depois || "Gravador(" in depois ||
+            "atualizarNotificacao" in depois || "escreverEstado" in depois)
+        // E a limpeza da falha não depende de ler texto (alocar) antes de pedir o encerrar().
+        val falha = s.substring(s.indexOf("}) { e ->"), s.indexOf("falhou: ${'$'}{e.javaClass"))
+        assertFalse("getString na limpeza pode falhar sem memória", "getString(" in falha)
+        assertTrue(falha.indexOf("encerrar()") < falha.indexOf("avisarQueNaoComecou"))
     }
 
     @Test fun oServicoUsaOComecoProtegidoEOCanalDaMemoria() {

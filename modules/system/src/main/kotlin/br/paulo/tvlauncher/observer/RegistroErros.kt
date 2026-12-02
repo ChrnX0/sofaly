@@ -69,6 +69,17 @@ object RegistroErros {
         Log.e(TAG, "erro gravado em ${dir.path}", e)
     }
 
+    /**
+     * Grava um texto já montado (no formato de [montarTexto]) com o horário [quando] no nome: o mesmo horário dá o mesmo
+     * arquivo, então gravar duas vezes a mesma saída (PlayerExits nos dois processos) só sobrescreve.
+     */
+    fun gravarTexto(ctx: Context, quando: Long, texto: String) {
+        val dir = pasta(ctx)
+        dir.mkdirs()
+        File(dir, nomeArquivo(quando)).writeText(texto)
+        podar(dir, MAXIMO)
+    }
+
     /** Texto do arquivo: cabeçalho legível e a pilha completa (com as causas). Separado para o teste unitário. */
     fun montarTexto(quando: Long, versao: String, aparelho: String, thread: String, e: Throwable, telas: String = ""): String {
         val sw = StringWriter()

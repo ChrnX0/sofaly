@@ -84,8 +84,13 @@ object Gravacoes {
      * o serviço moram no mesmo processo (":player"): o canal passa pela memória, sem o endereço (com usuário e senha da
      * lista) num Intent e sem o serviço reler o cache inteiro de canais (ver GravacaoInicio).
      */
-    private val pedidos = java.util.concurrent.ConcurrentHashMap<String, Canal>()
-    fun tirarPedido(canalId: String): Canal? = pedidos.remove(canalId)
+    private class Pedido(val canal: Canal, val em: Long)
+    private val pedidos = java.util.concurrent.ConcurrentHashMap<String, Pedido>()
+    /** Pedido com mais de 30 s (GravacaoInicio.pedidoValido) não serve: o serviço lê o canal pelo caminho normal. */
+    fun tirarPedido(canalId: String): Canal? =
+        pedidos.remove(canalId)?.takeIf { GravacaoInicio.pedidoValido(it.em, System.currentTimeMillis()) }?.canal
+    /** O player desistiu de esperar (20 s): o canal, com usuário e senha no endereço, não fica na memória. */
+    fun esquecerPedido(canalId: String) { pedidos.remove(canalId) }
 
     /** A lista que o player aberto já tem (agendada que começa com ele aberto): o PlayerActivity liga e desliga. */
     @Volatile var canaisNaTela: (() -> List<Canal>)? = null
@@ -108,7 +113,9 @@ object Gravacoes {
         val i = TvScreens.intent(ctx, TvScreens.RECORDING_SERVICE).setAction(ACAO_AGORA)
             .putExtra("canal", c.id).putExtra("nome", c.nome).putExtra("programa", programa).putExtra("fim", fim)
             .putExtra("destino", destino)
-        pedidos[c.id] = c
+        val agora = System.currentTimeMillis()
+        pedidos.values.removeIf { !GravacaoInicio.pedidoValido(it.em, agora) }   // os que o serviço nunca pegou
+        pedidos[c.id] = Pedido(c, agora)
         if (!iniciar(ctx, i)) { pedidos.remove(c.id); avisarQueNaoComecou(c.id, txt(R.string.grv_nao_comecou)) }
     }
 

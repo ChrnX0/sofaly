@@ -93,9 +93,13 @@ class GravacaoServico : Service() {
         if (fim <= System.currentTimeMillis()) { encerrar(); return }
         if (!Gravacoes.iniciando.compareAndSet(false, true)) { Log.w(TAG, "outra gravação está começando: ignorei $nome"); return }
         val app = applicationContext
+        // Lidos aqui, antes da parte arriscada: a limpeza de uma falha (abaixo) não pode depender de alocar memória.
+        val motivoFalha = getString(R.string.grv_nao_comecou)
+        val principal = Handler(Looper.getMainLooper())
         Fundo.rodar("gravacao") {
-            // Caça 02/12/2026: antes era `catch (e: Exception)`. Falta de memória (Error) passava reto por aqui e pelo
-            // Fundo e fechava o ":player" inteiro, com o player junto (a TV voltava para a HOME). Ver GravacaoInicio.
+            // Caça 02/12/2026: antes era `catch (e: Exception)`. Um Error (falta de memória, a causa mais provável, não
+            // confirmada na TV) passaria reto por aqui e pelo Fundo e fecharia o ":player" inteiro, com o player junto.
+            // Ver GravacaoInicio.
             GravacaoInicio.protegido(inicio@{
                 // O canal pela memória (o player já tem): reler o cache inteiro neste processo era o que estourava o heap.
                 val canal = Gravacoes.canalParaGravar(app, canalId, pedido)
@@ -113,12 +117,15 @@ class GravacaoServico : Service() {
                 }
                 gravar(canal, nome, programa, fim, agendadaId, destino)
             }) { e ->
-                Log.w(TAG, "gravação de $nome falhou: ${e.javaClass.simpleName}")
+                // Primeiro o que não aloca nada novo: soltar o "começando" (o encerrar() não fecha nada enquanto há
+                // gravação começando) e pedir o encerrar(), sem o qual a notificação "Preparando" ficava para sempre.
+                // Se a falha veio depois do começo, o gravar() já soltou a sessão (Gravacoes.atual) antes de chegar aqui.
                 Gravacoes.iniciando.set(false)
+                principal.post { encerrar() }
                 // A tela que pediu e ainda espera o começo volta ao canal direto e diz por quê (antes esperava 20 s parada).
-                // Se já tinha começado, ela não espera mais nada e ignora; o gravar() já soltou a sessão e avisou.
-                Gravacoes.avisarQueNaoComecou(canalId, getString(R.string.grv_nao_comecou))
-                Handler(Looper.getMainLooper()).post { encerrar() }   // sem isso a notificação "preparando" ficava para sempre
+                // Se já tinha começado, ela não espera mais nada e ignora.
+                Gravacoes.avisarQueNaoComecou(canalId, motivoFalha)
+                Log.w(TAG, "gravação de $nome falhou: ${e.javaClass.simpleName}")
             }
             Gravacoes.iniciando.set(false)
         }
@@ -131,41 +138,47 @@ class GravacaoServico : Service() {
         val nomes = ArrayList<String>()   // as partes gravadas (para a cópia na nuvem)
         Gravacoes.atual = s
         Gravacoes.iniciando.set(false)   // daqui em diante quem barra uma segunda gravação é o [atual]
-        Gravacoes.escreverEstado(app, s)
-        Gravacoes.avisarOuvintes()
-        travar()
-        atualizarNotificacao(s)
-        Log.i(TAG, "começou: ${s.canalNome} até ${TimeText.clock(fim)} em ${destino.nome}")
-        val g = Gravador(
-            abrirCanal = { GravacaoCanal.abrir(c.url, c.agenteUsuario).also { s.canal = it } },
-            abrirPedaco = { parte ->
-                val n = GravacaoRegras.nomeArquivo(inicio, s.canalNome, programa.ifEmpty { null }, parte)
-                nomes += n
-                destino.abrir(n)
-            },
-            livre = { destino.livre() },
-            relogio = { System.currentTimeMillis() },
-            fimMs = Long.MAX_VALUE,   // o fim pode esticar: o laço abaixo confere s.fim
-            parar = s.parar,
-            aoGravar = { b, n -> s.cano.escrever(b, n); s.bytes += n },
-        )
-        // O Gravador lê fimMs uma vez; o fim desta sessão pode esticar ("gravar 1 h a mais"): um vigia para no horário.
-        val vigia = Thread {
-            while (!s.parar.get()) {
-                if (System.currentTimeMillis() >= s.fim) { s.parar.set(true); runCatching { s.canal?.close() }; break }
-                try { Thread.sleep(1000) } catch (_: InterruptedException) { break }
-            }
-        }.apply { isDaemon = true; start() }
-        val r = try { g.rodar() } catch (e: Throwable) {
-            // Sem isto, "atual" ficava preso: ocupado() = true, o serviço nunca encerrava (trava e Wi-Fi presos) e
-            // nenhuma gravação nova começava neste processo.
-            Gravacoes.atual = null
-            Gravacoes.escreverEstado(app, null)
+        var vigia: Thread? = null
+        // O try começa logo depois de "atual = s" (revisão 02/12/2026): uma falha na trava, na notificação, no Gravador ou
+        // no vigia, antes do rodar(), deixava "atual" preso para sempre: ocupado() = true, a tela lendo gravando:// de um
+        // cano que ninguém escreve, "Parar gravação" sem efeito e o serviço sem nunca encerrar.
+        val r = try {
+            Gravacoes.escreverEstado(app, s)
             Gravacoes.avisarOuvintes()
+            travar()
+            atualizarNotificacao(s)
+            Log.i(TAG, "começou: ${s.canalNome} até ${TimeText.clock(fim)} em ${destino.nome}")
+            val g = Gravador(
+                abrirCanal = { GravacaoCanal.abrir(c.url, c.agenteUsuario).also { s.canal = it } },
+                abrirPedaco = { parte ->
+                    val n = GravacaoRegras.nomeArquivo(inicio, s.canalNome, programa.ifEmpty { null }, parte)
+                    nomes += n
+                    destino.abrir(n)
+                },
+                livre = { destino.livre() },
+                relogio = { System.currentTimeMillis() },
+                fimMs = Long.MAX_VALUE,   // o fim pode esticar: o laço abaixo confere s.fim
+                parar = s.parar,
+                aoGravar = { b, n -> s.cano.escrever(b, n); s.bytes += n },
+            )
+            // O Gravador lê fimMs uma vez; o fim desta sessão pode esticar ("gravar 1 h a mais"): um vigia para no horário.
+            vigia = Thread {
+                while (!s.parar.get()) {
+                    if (System.currentTimeMillis() >= s.fim) { s.parar.set(true); runCatching { s.canal?.close() }; break }
+                    try { Thread.sleep(1000) } catch (_: InterruptedException) { break }
+                }
+            }.apply { isDaemon = true; start() }
+            g.rodar()
+        } catch (e: Throwable) {
+            // Sem isto, "atual" ficava preso: ocupado() = true, o serviço nunca encerrava (trava e Wi-Fi presos) e
+            // nenhuma gravação nova começava neste processo. Cada passo isolado: sem memória, um não impede o outro.
+            Gravacoes.atual = null
+            runCatching { Gravacoes.escreverEstado(app, null) }
+            runCatching { Gravacoes.avisarOuvintes() }
             throw e
         } finally {
-            vigia.interrupt()
-            s.cano.fechar()
+            vigia?.interrupt()
+            runCatching { s.cano.fechar() }   // quem lê gravando:// vê o fim, em vez de esperar um cano que ninguém escreve
             runCatching { destino.close() }
         }
         val porHorario = System.currentTimeMillis() >= s.fim - 2000
