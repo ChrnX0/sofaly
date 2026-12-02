@@ -46,4 +46,24 @@ class SavedWeatherTest {
         val c = ctx.getSharedPreferences(Prefs.CLIMA, Context.MODE_PRIVATE)
         assertEquals(-1, c.getInt("chance", 0)); assertEquals(-1, c.getInt("umidade", 0))
     }
+
+    @Test fun recentLeDeVoltaOQueSaveGravou() {
+        val r = ClimaFontes.Resultado(Localizacao.Ponto(-10.5, -40.25, "teste"), temp = 27, umidade = 61, max = 31, min = 19,
+            amanha = null, codigo = 2, chovendo = false, eDia = false, picoChuva = 35, linha = "Sol", icone = "sol", chuvaAgora = true)
+        SavedWeather.save(ctx, r, "pt-BR", agora = 10_000L)
+        val c = SavedWeather.recent(ctx, "pt-BR", maxIdadeMs = 5_000L, agora = 14_000L)!!
+        assertEquals(listOf(27, 31, 19, 2, 35), listOf(c.temp, c.max, c.min, c.codigo, c.chance))
+        assertEquals(listOf(false, true, false), listOf(c.chovendo, c.chuvaAgora, c.eDia))
+        assertEquals("Sol", c.linha); assertEquals(-10.5, c.lat, 1e-6); assertEquals(-40.25, c.lon, 1e-6)
+        assertEquals(null, SavedWeather.recent(ctx, "en", 5_000L, agora = 14_000L)!!.linha)   // outro idioma: sem a linha
+        assertEquals(null, SavedWeather.recent(ctx, "pt-BR", 5_000L, agora = 16_000L))   // velho demais
+        assertEquals(10_000L, SavedWeather.savedAt(ctx)); assertEquals("pt-BR", SavedWeather.language(ctx)); assertEquals(61, SavedWeather.humidity(ctx))
+        SavedWeather.rememberDay(ctx, true)
+        assertEquals(true, SavedWeather.recent(ctx, "pt-BR", 5_000L, agora = 14_000L)!!.eDia)
+    }
+
+    @Test fun semNadaGuardado() {
+        assertEquals(null, SavedWeather.recent(ctx, "pt-BR", Long.MAX_VALUE))
+        assertEquals(0L, SavedWeather.savedAt(ctx)); assertEquals(-1, SavedWeather.humidity(ctx))
+    }
 }

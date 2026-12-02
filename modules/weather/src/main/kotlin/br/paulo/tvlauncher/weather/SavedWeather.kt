@@ -26,4 +26,40 @@ object SavedWeather {
             .putString("idioma", idioma)
             .putLong("em", agora).apply()
     }
+
+    private fun prefs(ctx: Context) = ctx.getSharedPreferences(Prefs.CLIMA, Context.MODE_PRIVATE)
+
+    /** Quando o clima guardado foi buscado (ms; 0 = nunca). */
+    fun savedAt(ctx: Context): Long = prefs(ctx).getLong("em", 0)
+
+    /** A língua da linha guardada (null = nada guardado). */
+    fun language(ctx: Context): String? = prefs(ctx).getString("idioma", null)
+
+    /** Umidade guardada (%; -1 = a fonte não deu). */
+    fun humidity(ctx: Context): Int = prefs(ctx).getInt("umidade", -1)
+
+    /** O lugar da última busca; sem busca, a reserva de [WeatherConfig] (o lugar do build ou o achado depois). */
+    fun place(ctx: Context): Pair<Double, Double> {
+        val c = prefs(ctx)
+        return c.getFloat("lat", WeatherConfig.LATITUDE.toFloat()).toDouble() to c.getFloat("lon", WeatherConfig.LONGITUDE.toFloat()).toDouble()
+    }
+
+    /** Dia ou noite recalculado com o relógio (a HOME grava; o protetor e a previsão leem). */
+    fun rememberDay(ctx: Context, eDia: Boolean) { prefs(ctx).edit().putBoolean("eDia", eDia).apply() }
+
+    /** O que a HOME mostra na hora ao abrir, antes da rede. [linha] = null se está em outro idioma que [idioma]. */
+    class Snapshot(val temp: Int, val max: Int, val min: Int, val codigo: Int, val chovendo: Boolean, val chuvaAgora: Boolean,
+                   val eDia: Boolean, val lat: Double, val lon: Double, val linha: String?, val chance: Int)
+
+    /** O clima guardado se tem até [maxIdadeMs], com linha e código; senão null. */
+    fun recent(ctx: Context, idioma: String, maxIdadeMs: Long, agora: Long = System.currentTimeMillis()): Snapshot? {
+        val c = prefs(ctx)
+        if (!c.contains("linha") || agora - c.getLong("em", 0) > maxIdadeMs) return null
+        val codigo = c.getInt("codigo", -1).takeIf { it >= 0 } ?: return null
+        val temp = c.getInt("temp", 0)
+        val (lat, lon) = place(ctx)
+        val linha = if (c.getString("idioma", null) == idioma) c.getString("linha", "") else null
+        return Snapshot(temp, c.getInt("max", temp), c.getInt("min", temp), codigo, c.getBoolean("chovendo", false),
+            c.getBoolean("chuva_agora", false), c.getBoolean("eDia", true), lat, lon, linha, c.getInt("chance", -1))
+    }
 }

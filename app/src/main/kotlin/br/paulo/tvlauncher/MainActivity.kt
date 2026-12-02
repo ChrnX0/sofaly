@@ -269,10 +269,9 @@ class MainActivity : Activity() {
             // Clima instantâneo (auditoria 10/11/2026): o salvo já está na tela (mostrarClimaSalvo, no onResume). Só busca
             // se ele tem mais de CLIMA_A_CADA_MIN; senão espera o que falta. Antes buscava a cada volta à HOME.
             val ciclo = Config.CLIMA_A_CADA_MIN * 60_000L
-            val prefs = getSharedPreferences(Prefs.CLIMA, MODE_PRIVATE)
-            val idade = System.currentTimeMillis() - prefs.getLong("em", 0)
+            val idade = System.currentTimeMillis() - br.paulo.tvlauncher.weather.SavedWeather.savedAt(this@MainActivity)
             // A linha salva vem pronta no idioma da busca: trocou o idioma, busca já (senão ficava no antigo até o ciclo).
-            if (idade in 0 until ciclo && prefs.getString("idioma", null) == idiomaAtual()) { ui.postDelayed(this, ciclo - idade); return }
+            if (idade in 0 until ciclo && br.paulo.tvlauncher.weather.SavedWeather.language(this@MainActivity) == idiomaAtual()) { ui.postDelayed(this, ciclo - idade); return }
             buscarClima()
             ui.postDelayed(this, ciclo)
         }
@@ -296,7 +295,7 @@ class MainActivity : Activity() {
         vigiaRede = object : android.net.ConnectivityManager.NetworkCallback() {
             override fun onAvailable(rede: android.net.Network) {
                 // Clima fresco (< 2 min)? Entao nao precisa; senao, busca agora, fora da fila dos 5 min.
-                val em = getSharedPreferences(Prefs.CLIMA, MODE_PRIVATE).getLong("em", 0)
+                val em = br.paulo.tvlauncher.weather.SavedWeather.savedAt(this@MainActivity)
                 if (System.currentTimeMillis() - em > 2 * 60_000L) ui.post { buscarClima() }
                 ui.post { avaliarSemInternet() }
             }
@@ -1168,10 +1167,8 @@ class MainActivity : Activity() {
         val p = pontoAtual
         // Antes da primeira busca, o lugar salvo com o clima (como recalcularDiaNoite): sem ele o fundo calculava o sol
         // em 0°/0° e "Com o tempo" trocava para a Noite numa tarde de sol (revisão do #825).
-        val c = if (p == null) getSharedPreferences(Prefs.CLIMA, MODE_PRIVATE) else null
-        (fundo as? FundoVivo)?.atualizar(EstadoCeu(System.currentTimeMillis(),
-            p?.lat ?: c!!.getFloat("lat", Config.LATITUDE.toFloat()).toDouble(),
-            p?.lon ?: c!!.getFloat("lon", Config.LONGITUDE.toFloat()).toDouble(), ultimoCodigo, ultimoChovendo))
+        val (lat, lon) = if (p != null) p.lat to p.lon else br.paulo.tvlauncher.weather.SavedWeather.place(this)
+        (fundo as? FundoVivo)?.atualizar(EstadoCeu(System.currentTimeMillis(), lat, lon, ultimoCodigo, ultimoChovendo))
     }
 
     /** A bolinha do perfil, no canto superior direito: mostra a foto/inicial da conta ativa e abre o popup (OK). */
@@ -1253,7 +1250,7 @@ class MainActivity : Activity() {
             .putExtra(PrevisaoActivity.EXTRA_TEMP, ultimaTemp ?: Int.MIN_VALUE)
             .putExtra(PrevisaoActivity.EXTRA_CHOVENDO, ultimoChovendo)
             .putExtra(PrevisaoActivity.EXTRA_CODIGO, ultimoCodigo)
-            .putExtra(PrevisaoActivity.EXTRA_UMIDADE, getSharedPreferences(Prefs.CLIMA, MODE_PRIVATE).getInt("umidade", -1)))
+            .putExtra(PrevisaoActivity.EXTRA_UMIDADE, br.paulo.tvlauncher.weather.SavedWeather.humidity(this)))
     }
 
     /** ▲ que saiu da cruz para a barra (Ilha); se ele for SEGURADO, abre a Central em vez de ficar na barra. */
@@ -2816,28 +2813,21 @@ class MainActivity : Activity() {
      */
     private fun mostrarClimaSalvo() {
         if (ultimaTemp != null) return   // a tela já mostra um clima desta Activity
-        val c = getSharedPreferences(Prefs.CLIMA, MODE_PRIVATE)
-        val em = c.getLong("em", 0)
-        if (!c.contains("linha") || System.currentTimeMillis() - em > 3 * 3600_000L) return
-        val codigo = c.getInt("codigo", -1).takeIf { it >= 0 } ?: return
-        val chovendo = c.getBoolean("chovendo", false)
-        val lat = c.getFloat("lat", Config.LATITUDE.toFloat()).toDouble()
-        val lon = c.getFloat("lon", Config.LONGITUDE.toFloat()).toDouble()
-        val eDia = Astronomia.eDia(System.currentTimeMillis(), lat, lon, c.getBoolean("eDia", true))
-        val temp = c.getInt("temp", 0)
-        ultimoCodigo = codigo
-        ultimoChovendo = chovendo
-        ultimoChuvaAgora = c.getBoolean("chuva_agora", false)
+        val c = br.paulo.tvlauncher.weather.SavedWeather.recent(this, idiomaAtual(), 3 * 3600_000L) ?: return
+        val eDia = Astronomia.eDia(System.currentTimeMillis(), c.lat, c.lon, c.eDia)
+        ultimoCodigo = c.codigo
+        ultimoChovendo = c.chovendo
+        ultimoChuvaAgora = c.chuvaAgora
         ultimoEDia = eDia
-        ceuCoberto = codigo > 2 || chovendo
-        iconeClima = ClimaFontes.iconeDoClima(codigo, eDia, chovendo || ultimoChuvaAgora, lat)
-        txtTemp.text = "$temp°"
-        ultimaTemp = temp
-        txtMax.text = "↑ ${c.getInt("max", temp)}°"
-        txtMin.text = "↓ ${c.getInt("min", temp)}°"
+        ceuCoberto = c.codigo > 2 || c.chovendo
+        iconeClima = ClimaFontes.iconeDoClima(c.codigo, eDia, c.chovendo || ultimoChuvaAgora, c.lat)
+        txtTemp.text = "${c.temp}°"
+        ultimaTemp = c.temp
+        txtMax.text = "↑ ${c.max}°"
+        txtMin.text = "↓ ${c.min}°"
         // Linha salva em outro idioma (a pessoa trocou): não mostra texto no idioma errado; a busca já vem.
-        txtChuva.text = if (c.getString("idioma", null) == idiomaAtual()) c.getString("linha", "") else ""
-        mostrarChance(if (txtChuva.text.isNullOrBlank()) -1 else c.getInt("chance", -1))
+        txtChuva.text = c.linha ?: ""
+        mostrarChance(if (txtChuva.text.isNullOrBlank()) -1 else c.chance)
         atualizarEclipse()
     }
 
@@ -2865,14 +2855,13 @@ class MainActivity : Activity() {
     private var ultimoEDia: Boolean? = null
     private fun recalcularDiaNoite() {
         if (ultimoCodigo < 0) return
-        val c = getSharedPreferences(Prefs.CLIMA, MODE_PRIVATE)
-        val lat = pontoAtual?.lat ?: c.getFloat("lat", Config.LATITUDE.toFloat()).toDouble()
-        val lon = pontoAtual?.lon ?: c.getFloat("lon", Config.LONGITUDE.toFloat()).toDouble()
+        val p = pontoAtual
+        val (lat, lon) = if (p != null) p.lat to p.lon else br.paulo.tvlauncher.weather.SavedWeather.place(this)
         val eDia = Astronomia.eDia(System.currentTimeMillis(), lat, lon, ultimoEDia ?: true)
         if (eDia == ultimoEDia) return
         ultimoEDia = eDia
         iconeClima = ClimaFontes.iconeDoClima(ultimoCodigo, eDia, ultimoChovendo || ultimoChuvaAgora, lat)
-        c.edit().putBoolean("eDia", eDia).apply()   // o protetor e a previsão leem daqui
+        br.paulo.tvlauncher.weather.SavedWeather.rememberDay(this, eDia)   // o protetor e a previsão leem daqui
     }
 
     /**
