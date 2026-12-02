@@ -98,11 +98,13 @@ class PlacarActivity : Activity() {
             if (l.numero == null) tela.caption(c, getString(R.string.elv_nao_medido))
             else {
                 tela.number(c, numero(l.numero!!))
-                l.alvo?.let { tela.caption(c, getString(R.string.elv_alvo, numero(it))) }
-                l.medidoEm?.let {
-                    tela.caption(c, if (agora - it < DateUtils.MINUTE_IN_MILLIS) getString(R.string.elv_agora)
-                        else DateUtils.getRelativeTimeSpanString(it, agora, DateUtils.MINUTE_IN_MILLIS).toString())
+                // Meta e "há quanto tempo" numa linha só: um cartão a menos de altura, e os 7 cabem na tela sem rolar (02/12/2026).
+                val meta = l.alvo?.let { getString(R.string.elv_alvo, numero(it)) }
+                val quando = l.medidoEm?.let {
+                    if (agora - it < DateUtils.MINUTE_IN_MILLIS) getString(R.string.elv_agora)
+                    else DateUtils.getRelativeTimeSpanString(it, agora, DateUtils.MINUTE_IN_MILLIS).toString()
                 }
+                listOfNotNull(meta, quando).takeIf { it.isNotEmpty() }?.let { tela.caption(c, it.joinToString("  ·  ")) }
             }
             if (l.pilar == Placar.Pilar.LIGA && quedas != null) {
                 val n = quedas.quedas + quedas.travadas
