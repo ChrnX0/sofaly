@@ -11,4 +11,10 @@
     <string name="vod_fail_network_cause">Periksa koneksi internet TV, lalu coba lagi.</string>
     <string name="vod_fail_unplayable_title">Video ini tidak dapat diputar</string>
     <string name="vod_fail_unplayable_cause">File mungkin rusak atau dalam format yang tidak dapat diputar TV ini.</string>
+    <!-- Fonte do próprio dono (pendrive, pasta da rede, FTP, WebDAV): sem provedor nem conta (PlaybackFailure.localSource). -->
+    <string name="vod_fail_gone_title_local">File ini sudah tidak ada di sana</string>
+    <string name="vod_fail_gone_cause_local">File mungkin dipindahkan, diganti namanya, atau dihapus, atau drive atau komputer tempatnya berada sudah tidak terhubung.</string>
+    <string name="vod_fail_refused_cause_local">TV tidak diizinkan membuka file ini. Periksa izin berbagi atau sandi folder.</string>
+    <string name="vod_fail_server_cause_local">Komputer atau server yang membagikan folder ini melaporkan kesalahan. Coba lagi dalam beberapa menit.</string>
+    <string name="vod_fail_network_cause_local">Pastikan komputer atau drive yang membagikan folder ini menyala dan berada di jaringan yang sama dengan TV.</string>
 </resources>

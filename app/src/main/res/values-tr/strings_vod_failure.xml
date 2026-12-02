@@ -11,4 +11,10 @@
     <string name="vod_fail_network_cause">Televizyonun internet bağlantısını kontrol et ve yeniden dene.</string>
     <string name="vod_fail_unplayable_title">Bu video oynatılamadı</string>
     <string name="vod_fail_unplayable_cause">Dosya bozuk olabilir ya da bu televizyonun oynatamadığı bir biçimde olabilir.</string>
+    <!-- Fonte do próprio dono (pendrive, pasta da rede, FTP, WebDAV): sem provedor nem conta (PlaybackFailure.localSource). -->
+    <string name="vod_fail_gone_title_local">Bu dosya artık orada değil</string>
+    <string name="vod_fail_gone_cause_local">Taşınmış, yeniden adlandırılmış veya silinmiş olabilir ya da bulunduğu disk veya bilgisayar artık bağlı değil.</string>
+    <string name="vod_fail_refused_cause_local">Televizyonun bu dosyayı açma izni yok. Klasörün paylaşım izinlerini veya şifresini kontrol et.</string>
+    <string name="vod_fail_server_cause_local">Bu klasörü paylaşan bilgisayar veya sunucu bir hata bildirdi. Birkaç dakika sonra yeniden dene.</string>
+    <string name="vod_fail_network_cause_local">Bu klasörü paylaşan bilgisayarın veya diskin açık olduğunu ve televizyonla aynı ağda bulunduğunu kontrol et.</string>
 </resources>

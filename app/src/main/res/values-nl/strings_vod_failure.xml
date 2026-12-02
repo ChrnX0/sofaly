@@ -11,4 +11,10 @@
     <string name="vod_fail_network_cause">Controleer de internetverbinding van de tv en probeer het opnieuw.</string>
     <string name="vod_fail_unplayable_title">Deze video kon niet worden afgespeeld</string>
     <string name="vod_fail_unplayable_cause">Het bestand is misschien beschadigd of in een formaat dat deze tv niet afspeelt.</string>
+    <!-- Fonte do próprio dono (pendrive, pasta da rede, FTP, WebDAV): sem provedor nem conta (PlaybackFailure.localSource). -->
+    <string name="vod_fail_gone_title_local">Dit bestand is er niet meer</string>
+    <string name="vod_fail_gone_cause_local">Het is misschien verplaatst, hernoemd of verwijderd, of de schijf of computer waarop het stond is niet meer verbonden.</string>
+    <string name="vod_fail_refused_cause_local">De tv mag dit bestand niet openen. Controleer de deelrechten of het wachtwoord van de map.</string>
+    <string name="vod_fail_server_cause_local">De computer of server die deze map deelt, meldde een fout. Probeer het over een paar minuten opnieuw.</string>
+    <string name="vod_fail_network_cause_local">Controleer of de computer of schijf die deze map deelt aan staat en op hetzelfde netwerk zit als de tv.</string>
 </resources>

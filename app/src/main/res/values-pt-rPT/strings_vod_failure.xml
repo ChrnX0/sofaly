@@ -11,4 +11,10 @@
     <string name="vod_fail_network_cause">Verifique a ligação à internet da TV e tente novamente.</string>
     <string name="vod_fail_unplayable_title">Não foi possível reproduzir este vídeo</string>
     <string name="vod_fail_unplayable_cause">O ficheiro pode estar danificado ou num formato que esta TV não reproduz.</string>
+    <!-- Fonte do próprio dono (pendrive, pasta da rede, FTP, WebDAV): sem provedor nem conta (PlaybackFailure.localSource). -->
+    <string name="vod_fail_gone_title_local">Este ficheiro já não está lá</string>
+    <string name="vod_fail_gone_cause_local">Pode ter sido movido, mudado de nome ou apagado, ou o disco ou computador onde estava já não está ligado.</string>
+    <string name="vod_fail_refused_cause_local">A TV não tem permissão para abrir este ficheiro. Verifique as permissões de partilha ou a palavra-passe da pasta.</string>
+    <string name="vod_fail_server_cause_local">O computador ou servidor que partilha esta pasta deu um erro. Tente novamente daqui a alguns minutos.</string>
+    <string name="vod_fail_network_cause_local">Verifique se o computador ou disco que partilha esta pasta está ligado e na mesma rede da TV.</string>
 </resources>

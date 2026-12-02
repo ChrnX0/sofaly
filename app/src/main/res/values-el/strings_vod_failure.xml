@@ -11,4 +11,10 @@
     <string name="vod_fail_network_cause">Ελέγξτε τη σύνδεση της τηλεόρασης στο διαδίκτυο και δοκιμάστε ξανά.</string>
     <string name="vod_fail_unplayable_title">Δεν ήταν δυνατή η αναπαραγωγή αυτού του βίντεο</string>
     <string name="vod_fail_unplayable_cause">Το αρχείο ίσως είναι κατεστραμμένο ή σε μορφή που αυτή η τηλεόραση δεν παίζει.</string>
+    <!-- Fonte do próprio dono (pendrive, pasta da rede, FTP, WebDAV): sem provedor nem conta (PlaybackFailure.localSource). -->
+    <string name="vod_fail_gone_title_local">Αυτό το αρχείο δεν υπάρχει πια εκεί</string>
+    <string name="vod_fail_gone_cause_local">Ίσως μετακινήθηκε, μετονομάστηκε ή διαγράφηκε, ή ο δίσκος ή ο υπολογιστής όπου βρισκόταν δεν είναι πια συνδεδεμένος.</string>
+    <string name="vod_fail_refused_cause_local">Η τηλεόραση δεν έχει άδεια να ανοίξει αυτό το αρχείο. Ελέγξτε τα δικαιώματα κοινής χρήσης ή τον κωδικό του φακέλου.</string>
+    <string name="vod_fail_server_cause_local">Ο υπολογιστής ή ο διακομιστής που μοιράζεται αυτόν τον φάκελο ανέφερε σφάλμα. Δοκιμάστε ξανά σε λίγα λεπτά.</string>
+    <string name="vod_fail_network_cause_local">Ελέγξτε ότι ο υπολογιστής ή ο δίσκος που μοιράζεται αυτόν τον φάκελο είναι αναμμένος και στο ίδιο δίκτυο με την τηλεόραση.</string>
 </resources>

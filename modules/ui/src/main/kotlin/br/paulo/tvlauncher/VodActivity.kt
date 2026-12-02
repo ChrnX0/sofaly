@@ -305,8 +305,13 @@ class VodActivity : Activity() {
     // Ideia 19: tecla apertada neste vídeo, e "desligar quando este acabar" (vale só para este vídeo, nada fica salvo).
     internal var apertouTecla = false
     internal var desligarAoFim = false
-    // Ideia 20: novas tentativas depois de erro de rede (zera quando o vídeo volta a tocar).
+    // Ideia 20: novas tentativas depois de erro de rede (zera quando o vídeo volta a tocar e a cada player novo).
     internal var tentativas = 0
+    // O vídeo já tocou (1º STATE_READY): daí em diante um 404 é de um pedaço do HLS e merece as tentativas
+    // (PlaybackFailure, VodLoadPolicy, que lê isto na thread de carga do Media3).
+    @Volatile internal var jaTocou = false
+    // Pendrive, pasta da rede, FTP, WebDAV (PlaybackFailure.localSource): a caixa de falha não fala de provedor nem de conta.
+    private var fonteLocal = false
     internal var tamLegendaSp = FimDoVideo.LEGENDA_PADRAO   // ideia 21
     internal val efeitos = EfeitosSom()                      // volume parecido e voz mais clara (PlayerAcessivel)
     internal val assAjustes = AssAjustes()                   // legenda ASS (libass): área do vídeo, tamanho, fontes do MKV
@@ -391,6 +396,7 @@ class VodActivity : Activity() {
         proximoContagem = if (serie && intent.hasExtra(EXTRA_PROXIMO_CONTAGEM)) intent.getIntExtra(EXTRA_PROXIMO_CONTAGEM, -1) else -1
         ligarJunto(direto)
         podeSondar = direto != null
+        fonteLocal = PlaybackFailure.localSource(direto)
 
         val raiz = FrameLayout(this).apply { setBackgroundColor(Color.BLACK) }
         video = SurfaceView(this)
@@ -585,11 +591,13 @@ class VodActivity : Activity() {
     internal fun tocar() {
         val u = url ?: return
         if (!visivel) return
+        // Player novo (primeira vez ou de volta depois do onStop): as 3 tentativas valem inteiras de novo.
+        tentativas = 0
         // Motor único (PlayerEngine): o mesmo da TV ao vivo. Fontes (FontesPlayer): ASS crua para o libass; PGS/VobSub/DVB
         // com o Media3; AVI/WMV/RMVB/FLV antigo pelo libavformat.
         val dados = PlayerEngine.data(this, headers = cabecalhos)
-        // 404/410 não é pedido de novo pelo Media3 (VodLoadPolicy): a caixa de "não está mais no servidor" vem na hora.
-        val fontes = FontesPlayer.fabrica(dados).setLoadErrorHandlingPolicy(VodLoadPolicy())
+        // 404/410 antes de tocar, 401 e 512 não são pedidos de novo pelo Media3 (VodLoadPolicy): a caixa vem na hora.
+        val fontes = FontesPlayer.fabrica(dados).setLoadErrorHandlingPolicy(VodLoadPolicy { jaTocou })
         val sel = SegundaLegenda.Seletor(this, segunda).also { seletor = it }
         val saida2 = androidx.media3.exoplayer.text.TextOutput { cg -> mostrarSegunda(cg) }
         val p = PlayerEngine.build(this, EfeitosSom.fabrica(this, assAjustes, segunda to saida2)) {
@@ -791,6 +799,7 @@ class VodActivity : Activity() {
                     esconderAviso()
                     medida.pronto()
                     tentativas = 0
+                    jaTocou = true
                     if (!avisouInicio) {
                         avisouInicio = true; avisar(FontesMidia.Momento.COMECOU, player?.currentPosition ?: 0)
                         continuarDeFora()
@@ -819,9 +828,9 @@ class VodActivity : Activity() {
             val p = player ?: return
             if (tunel.onError(p, erro.errorCode, erro.errorCodeName)) return   // era o túnel: já seguiu no modo comum
             val http = VodLoadPolicy.httpStatus(erro)
-            val decisao = PlaybackFailure.decide(erro.errorCode, http, tentativas + 1)
+            val decisao = PlaybackFailure.decide(erro.errorCode, http, tentativas + 1, started = jaTocou)
             // Sem o endereço no registro: no Xtream ele leva usuário e senha.
-            android.util.Log.w("TvLauncher.Vod", "erro ${erro.errorCodeName} http=$http tentativa=${tentativas + 1} -> ${decisao.kind}" +
+            android.util.Log.w("TvLauncher.Vod", "erro ${erro.errorCodeName} http=$http tocou=$jaTocou tentativa=${tentativas + 1} -> ${decisao.kind}" +
                 (if (decisao.fatal) " (para)" else " (de novo em ${decisao.retryInMs} ms)"))
             val espera = decisao.retryInMs
             if (espera == null) { falhou(decisao.kind); return }
@@ -1177,12 +1186,19 @@ class VodActivity : Activity() {
             .show()
     }
 
-    /** A frase e a causa de cada falha (os nomes seguem PlaybackFailure.messageKey; o PlaybackFailureTest confere as línguas). */
+    /**
+     * A frase e a causa de cada falha (os nomes seguem PlaybackFailure.messageKey; o PlaybackFailureTest confere as
+     * línguas). Fonte do próprio dono ([fonteLocal]): as versões _local, sem provedor nem conta vencida.
+     */
     private fun textosFalha(k: PlaybackFailure.Kind): Pair<String, String> = when (k) {
-        PlaybackFailure.Kind.GONE -> R.string.vod_fail_gone_title to R.string.vod_fail_gone_cause
-        PlaybackFailure.Kind.REFUSED -> R.string.vod_fail_refused_title to R.string.vod_fail_refused_cause
-        PlaybackFailure.Kind.SERVER -> R.string.vod_fail_server_title to R.string.vod_fail_server_cause
-        PlaybackFailure.Kind.NETWORK -> R.string.vod_fail_network_title to R.string.vod_fail_network_cause
+        PlaybackFailure.Kind.GONE -> if (fonteLocal) R.string.vod_fail_gone_title_local to R.string.vod_fail_gone_cause_local
+            else R.string.vod_fail_gone_title to R.string.vod_fail_gone_cause
+        PlaybackFailure.Kind.REFUSED -> R.string.vod_fail_refused_title to
+            if (fonteLocal) R.string.vod_fail_refused_cause_local else R.string.vod_fail_refused_cause
+        PlaybackFailure.Kind.SERVER -> R.string.vod_fail_server_title to
+            if (fonteLocal) R.string.vod_fail_server_cause_local else R.string.vod_fail_server_cause
+        PlaybackFailure.Kind.NETWORK -> R.string.vod_fail_network_title to
+            if (fonteLocal) R.string.vod_fail_network_cause_local else R.string.vod_fail_network_cause
         PlaybackFailure.Kind.UNPLAYABLE -> R.string.vod_fail_unplayable_title to R.string.vod_fail_unplayable_cause
     }.let { (a, b) -> getString(a) to getString(b) }
 

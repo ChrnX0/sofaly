@@ -11,4 +11,10 @@
     <string name="vod_fail_network_cause">Zkontrolujte připojení televize k internetu a zkuste to znovu.</string>
     <string name="vod_fail_unplayable_title">Toto video nešlo přehrát</string>
     <string name="vod_fail_unplayable_cause">Soubor může být poškozený nebo ve formátu, který tato televize nepřehraje.</string>
+    <!-- Fonte do próprio dono (pendrive, pasta da rede, FTP, WebDAV): sem provedor nem conta (PlaybackFailure.localSource). -->
+    <string name="vod_fail_gone_title_local">Tento soubor už tam není</string>
+    <string name="vod_fail_gone_cause_local">Mohl být přesunut, přejmenován nebo smazán, nebo disk či počítač, na kterém byl, už není připojený.</string>
+    <string name="vod_fail_refused_cause_local">Televize nemá oprávnění tento soubor otevřít. Zkontrolujte oprávnění ke sdílení nebo heslo složky.</string>
+    <string name="vod_fail_server_cause_local">Počítač nebo server, který tuto složku sdílí, nahlásil chybu. Zkuste to znovu za pár minut.</string>
+    <string name="vod_fail_network_cause_local">Zkontrolujte, že počítač nebo disk, který tuto složku sdílí, je zapnutý a ve stejné síti jako televize.</string>
 </resources>

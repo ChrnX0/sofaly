@@ -11,4 +11,10 @@
     <string name="vod_fail_network_cause">Перевірте підключення телевізора до інтернету та спробуйте ще раз.</string>
     <string name="vod_fail_unplayable_title">Не вдалося відтворити це відео</string>
     <string name="vod_fail_unplayable_cause">Файл може бути пошкоджений або у форматі, який цей телевізор не відтворює.</string>
+    <!-- Fonte do próprio dono (pendrive, pasta da rede, FTP, WebDAV): sem provedor nem conta (PlaybackFailure.localSource). -->
+    <string name="vod_fail_gone_title_local">Цього файлу там більше немає</string>
+    <string name="vod_fail_gone_cause_local">Можливо, його перемістили, перейменували або видалили, або диск чи комп’ютер, на якому він був, більше не підключений.</string>
+    <string name="vod_fail_refused_cause_local">Телевізор не має дозволу відкрити цей файл. Перевірте дозволи спільного доступу або пароль папки.</string>
+    <string name="vod_fail_server_cause_local">Комп’ютер або сервер, що надає доступ до цієї папки, повідомив про помилку. Спробуйте ще раз за кілька хвилин.</string>
+    <string name="vod_fail_network_cause_local">Перевірте, що комп’ютер або диск зі спільною папкою увімкнений і в тій самій мережі, що й телевізор.</string>
 </resources>

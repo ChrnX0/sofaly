@@ -11,4 +11,10 @@
     <string name="vod_fail_network_cause">Tjek tv\'ets internetforbindelse, og prøv igen.</string>
     <string name="vod_fail_unplayable_title">Denne video kunne ikke afspilles</string>
     <string name="vod_fail_unplayable_cause">Filen er måske beskadiget eller i et format, som dette tv ikke kan afspille.</string>
+    <!-- Fonte do próprio dono (pendrive, pasta da rede, FTP, WebDAV): sem provedor nem conta (PlaybackFailure.localSource). -->
+    <string name="vod_fail_gone_title_local">Denne fil er der ikke længere</string>
+    <string name="vod_fail_gone_cause_local">Den kan være flyttet, omdøbt eller slettet, eller drevet eller computeren, den lå på, er ikke længere forbundet.</string>
+    <string name="vod_fail_refused_cause_local">Tv\'et har ikke tilladelse til at åbne filen. Tjek mappens delingstilladelser eller adgangskode.</string>
+    <string name="vod_fail_server_cause_local">Computeren eller serveren, der deler mappen, meldte en fejl. Prøv igen om et par minutter.</string>
+    <string name="vod_fail_network_cause_local">Tjek, at computeren eller drevet, der deler mappen, er tændt og på samme netværk som tv\'et.</string>
 </resources>

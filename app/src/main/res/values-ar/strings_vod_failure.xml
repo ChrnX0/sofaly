@@ -11,4 +11,10 @@
     <string name="vod_fail_network_cause">تحقّق من اتصال التلفزيون بالإنترنت، ثم حاول مرة أخرى.</string>
     <string name="vod_fail_unplayable_title">تعذّر تشغيل هذا الفيديو</string>
     <string name="vod_fail_unplayable_cause">قد يكون الملف تالفًا أو بتنسيق لا يشغّله هذا التلفزيون.</string>
+    <!-- Fonte do próprio dono (pendrive, pasta da rede, FTP, WebDAV): sem provedor nem conta (PlaybackFailure.localSource). -->
+    <string name="vod_fail_gone_title_local">لم يعد هذا الملف موجودًا هناك</string>
+    <string name="vod_fail_gone_cause_local">ربما نُقل أو أُعيدت تسميته أو حُذف، أو لم يعد القرص أو الكمبيوتر الذي كان عليه متصلًا.</string>
+    <string name="vod_fail_refused_cause_local">لا يملك التلفزيون إذنًا لفتح هذا الملف. تحقّق من أذونات المشاركة أو كلمة مرور المجلد.</string>
+    <string name="vod_fail_server_cause_local">أبلغ الكمبيوتر أو الخادم الذي يشارك هذا المجلد عن خطأ. حاول مرة أخرى بعد بضع دقائق.</string>
+    <string name="vod_fail_network_cause_local">تحقّق من أن الكمبيوتر أو القرص الذي يشارك هذا المجلد يعمل وعلى الشبكة نفسها مع التلفزيون.</string>
 </resources>

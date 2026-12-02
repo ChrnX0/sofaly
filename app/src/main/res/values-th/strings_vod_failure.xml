@@ -11,4 +11,10 @@
     <string name="vod_fail_network_cause">ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตของทีวี แล้วลองอีกครั้ง</string>
     <string name="vod_fail_unplayable_title">เล่นวิดีโอนี้ไม่ได้</string>
     <string name="vod_fail_unplayable_cause">ไฟล์อาจเสียหายหรือเป็นรูปแบบที่ทีวีเครื่องนี้เล่นไม่ได้</string>
+    <!-- Fonte do próprio dono (pendrive, pasta da rede, FTP, WebDAV): sem provedor nem conta (PlaybackFailure.localSource). -->
+    <string name="vod_fail_gone_title_local">ไฟล์นี้ไม่อยู่ที่เดิมแล้ว</string>
+    <string name="vod_fail_gone_cause_local">ไฟล์อาจถูกย้าย เปลี่ยนชื่อ หรือลบไปแล้ว หรือไดรฟ์หรือคอมพิวเตอร์ที่เก็บไฟล์ไม่ได้เชื่อมต่ออยู่แล้ว</string>
+    <string name="vod_fail_refused_cause_local">ทีวีไม่มีสิทธิ์เปิดไฟล์นี้ ตรวจสอบสิทธิ์การแชร์หรือรหัสผ่านของโฟลเดอร์</string>
+    <string name="vod_fail_server_cause_local">คอมพิวเตอร์หรือเซิร์ฟเวอร์ที่แชร์โฟลเดอร์นี้แจ้งข้อผิดพลาด ลองอีกครั้งในอีกไม่กี่นาที</string>
+    <string name="vod_fail_network_cause_local">ตรวจสอบว่าคอมพิวเตอร์หรือไดรฟ์ที่แชร์โฟลเดอร์นี้เปิดอยู่และอยู่ในเครือข่ายเดียวกับทีวี</string>
 </resources>

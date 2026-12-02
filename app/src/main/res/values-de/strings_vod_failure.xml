@@ -11,4 +11,10 @@
     <string name="vod_fail_network_cause">Prüfe die Internetverbindung des Fernsehers und versuche es dann erneut.</string>
     <string name="vod_fail_unplayable_title">Dieses Video konnte nicht abgespielt werden</string>
     <string name="vod_fail_unplayable_cause">Die Datei ist vielleicht beschädigt oder in einem Format, das dieser Fernseher nicht abspielt.</string>
+    <!-- Fonte do próprio dono (pendrive, pasta da rede, FTP, WebDAV): sem provedor nem conta (PlaybackFailure.localSource). -->
+    <string name="vod_fail_gone_title_local">Diese Datei ist nicht mehr da</string>
+    <string name="vod_fail_gone_cause_local">Sie wurde vielleicht verschoben, umbenannt oder gelöscht, oder das Laufwerk oder der Computer, auf dem sie lag, ist nicht mehr verbunden.</string>
+    <string name="vod_fail_refused_cause_local">Der Fernseher darf diese Datei nicht öffnen. Prüfe die Freigabeberechtigungen oder das Passwort des Ordners.</string>
+    <string name="vod_fail_server_cause_local">Der Computer oder Server, der diesen Ordner freigibt, hat einen Fehler gemeldet. Versuche es in ein paar Minuten erneut.</string>
+    <string name="vod_fail_network_cause_local">Prüfe, ob der Computer oder das Laufwerk, das diesen Ordner freigibt, eingeschaltet und im selben Netzwerk wie der Fernseher ist.</string>
 </resources>

@@ -11,4 +11,10 @@
     <string name="vod_fail_network_cause">Kontrollera tv:ns internetanslutning och försök igen.</string>
     <string name="vod_fail_unplayable_title">Den här videon kunde inte spelas upp</string>
     <string name="vod_fail_unplayable_cause">Filen kan vara skadad eller i ett format som den här tv:n inte kan spela upp.</string>
+    <!-- Fonte do próprio dono (pendrive, pasta da rede, FTP, WebDAV): sem provedor nem conta (PlaybackFailure.localSource). -->
+    <string name="vod_fail_gone_title_local">Den här filen finns inte kvar</string>
+    <string name="vod_fail_gone_cause_local">Den kan ha flyttats, bytt namn eller raderats, eller så är enheten eller datorn den låg på inte längre ansluten.</string>
+    <string name="vod_fail_refused_cause_local">Tv:n har inte behörighet att öppna filen. Kontrollera mappens delningsbehörigheter eller lösenord.</string>
+    <string name="vod_fail_server_cause_local">Datorn eller servern som delar mappen rapporterade ett fel. Försök igen om några minuter.</string>
+    <string name="vod_fail_network_cause_local">Kontrollera att datorn eller enheten som delar mappen är på och i samma nätverk som tv:n.</string>
 </resources>

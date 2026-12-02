@@ -11,4 +11,10 @@
     <string name="vod_fail_network_cause">Verifică conexiunea la internet a televizorului, apoi încearcă din nou.</string>
     <string name="vod_fail_unplayable_title">Acest videoclip nu a putut fi redat</string>
     <string name="vod_fail_unplayable_cause">Fișierul poate fi deteriorat sau într-un format pe care acest televizor nu îl redă.</string>
+    <!-- Fonte do próprio dono (pendrive, pasta da rede, FTP, WebDAV): sem provedor nem conta (PlaybackFailure.localSource). -->
+    <string name="vod_fail_gone_title_local">Acest fișier nu mai este acolo</string>
+    <string name="vod_fail_gone_cause_local">Poate a fost mutat, redenumit sau șters, ori discul sau computerul pe care era nu mai este conectat.</string>
+    <string name="vod_fail_refused_cause_local">Televizorul nu are permisiunea să deschidă acest fișier. Verifică permisiunile de partajare sau parola folderului.</string>
+    <string name="vod_fail_server_cause_local">Computerul sau serverul care partajează acest folder a raportat o eroare. Încearcă din nou peste câteva minute.</string>
+    <string name="vod_fail_network_cause_local">Verifică dacă computerul sau discul care partajează acest folder este pornit și în aceeași rețea cu televizorul.</string>
 </resources>
