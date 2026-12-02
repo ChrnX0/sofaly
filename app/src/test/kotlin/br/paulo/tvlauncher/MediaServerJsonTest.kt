@@ -24,6 +24,22 @@ class MediaServerJsonTest {
 
     /** Os leitores de antes, sem mudar uma linha (Jellyfin.kt e Plex.kt até 02/12/2026). */
     private object Antigo {
+        fun jellyfinAchado(texto: String, emby: Boolean = false): Jellyfin.Achado? = runCatching {
+            val o = JSONObject(texto)
+            val end = o.optString("Address").trimEnd('/')
+            if (!end.startsWith("http://") && !end.startsWith("https://")) null else Jellyfin.Achado(o.optString("Name").ifEmpty { end }, end, emby)
+        }.getOrNull()
+
+        fun jellyfinNome(texto: String): String? = runCatching { JSONObject(texto).optString("ServerName").trim().ifEmpty { null } }.getOrNull()
+
+        fun jellyfinLogin(texto: String): Pair<String, String> {
+            val o = JSONObject(texto)
+            val token = o.optString("AccessToken")
+            val uid = o.optJSONObject("User")?.optString("Id").orEmpty()
+            require(token.isNotEmpty() && uid.isNotEmpty()) { "login sem token" }
+            return token to uid
+        }
+
         fun jellyItens(texto: String, c: ContaMidia, comSerie: Boolean = false): List<Upnp.Entrada> {
             val itens: JSONArray = runCatching { JSONObject(texto).optJSONArray("Items") }.getOrNull() ?: return emptyList()
             val lista = (0 until itens.length()).mapNotNull { i ->
@@ -179,7 +195,8 @@ class MediaServerJsonTest {
 
     /** Campos de texto: o null deles é a diferença de propósito (fica fora daqui, no teste dela). */
     private val textos = setOf("Id", "Name", "Type", "MediaType", "Overview", "SeriesName", "title", "type", "key", "ratingKey", "thumb",
-        "summary", "grandparentTitle", "parentTitle", "name", "provides", "accessToken", "clientIdentifier", "uri", "address")
+        "summary", "grandparentTitle", "parentTitle", "name", "provides", "accessToken", "clientIdentifier", "uri", "address", "Address",
+        "ServerName", "AccessToken")
 
     private fun trocar(raiz: Any, caminho: List<String>, v: Any) {
         val passo = caminho.first(); val resto = caminho.drop(1)
@@ -253,6 +270,30 @@ class MediaServerJsonTest {
             assertEquals(t, Antigo.plexBibliotecas(t), Plex.lerBibliotecas(t))
             assertEquals(t, Antigo.plexServidores(t), Plex.lerServidores(t))
         }
+    }
+
+    /** Entrar no Jellyfin/Emby: busca na rede, nome do servidor e login (o login lança quando falta token ou id). */
+    private fun mesmoLogin(caso: String, json: String) {
+        for (emby in listOf(false, true)) assertEquals(caso, Antigo.jellyfinAchado(json, emby), Jellyfin.lerAchado(json, emby))
+        assertEquals(caso, Antigo.jellyfinNome(json), Jellyfin.lerNomeServidor(json))
+        assertEquals(caso, runCatching { Antigo.jellyfinLogin(json) }.getOrNull(), runCatching { Jellyfin.lerLogin(json) }.getOrNull())
+    }
+
+    @Test fun jellyfinEntrarDaAMesmaSaida() {
+        val achado = """{"Address":"http://192.0.2.7:8096/","Id":"0f3a","Name":"Servidor de exemplo","EndpointAddress":null}"""
+        val info = """{"LocalAddress":"http://192.0.2.7:8096","ServerName":" Casa ","Version":"10.11.0","ProductName":"Jellyfin Server","Id":"0f3a"}"""
+        val login = """{"User":{"Name":"exemplo","ServerId":"0f3a","Id":"u42","HasPassword":true},"SessionInfo":{"Id":"s1"},"AccessToken":"tok123","ServerId":"0f3a"}"""
+        assertEquals(Jellyfin.Achado("Servidor de exemplo", "http://192.0.2.7:8096", false), Jellyfin.lerAchado(achado))
+        assertEquals("Casa", Jellyfin.lerNomeServidor(info)); assertEquals("tok123" to "u42", Jellyfin.lerLogin(login))
+        var n = 0
+        for ((json, caminhos) in listOf(achado to listOf("Address", "Name"), info to listOf("ServerName"), login to listOf("AccessToken", "User", "User.Id")))
+            for ((caso, v) in variantes(json, caminhos)) { mesmoLogin(caso, v); n++ }
+        assertTrue("só $n variações", n > 200)
+        for (t in listOf("", "{", "[]", "null", "7", "{}", """{"User":[]}""", """{"User":"u","AccessToken":"t"}""")) mesmoLogin(t, t)
+        // Diferença de propósito: null no nome, endereço ou token conta como ausente (antes "null" virava nome ou token).
+        assertEquals("http://192.0.2.7:8096", Jellyfin.lerAchado("""{"Address":"http://192.0.2.7:8096","Name":null}""")!!.nome)
+        assertEquals(null, Jellyfin.lerNomeServidor("""{"ServerName":null}"""))
+        assertTrue(runCatching { Jellyfin.lerLogin("""{"AccessToken":null,"User":{"Id":"u"}}""") }.isFailure)
     }
 
     @Test fun nullDeTextoViraVazioDePropósito() {
