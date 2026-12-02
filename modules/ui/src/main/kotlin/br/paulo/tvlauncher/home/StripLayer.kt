@@ -203,7 +203,26 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
      * Põe tudo no lugar do estado: mundo [cat] de [cats], app [sel] dele. [direcao] = de onde o mundo veio (-1 de cima,
      * +1 de baixo, 0 = mesmo mundo); [animar] = false põe direto no lugar.
      */
+    /**
+     * Banco de prova da troca de mundo (02/12/2026, para achar o que o #926 custava): `settings put global sofaly_mundo_ms voo,texto,cards,escada`
+     * (ms; ex.: `420,680,250,40`) muda o tempo de cada parte sem novo build. Sem o ajuste vale o padrão (StripHome). Sai depois da medição.
+     */
+    private var ajusteEm = 0L
+    private var ajusteVal: LongArray? = null
+    private fun ajusteMundo(): LongArray {
+        val agora = android.os.SystemClock.uptimeMillis()
+        if (ajusteVal == null || agora - ajusteEm > 2000L) { ajusteVal = lerAjusteMundo(); ajusteEm = agora }   // no máximo 1 leitura a cada 2 s
+        return ajusteVal!!
+    }
+    private fun lerAjusteMundo(): LongArray {
+        val padrao = longArrayOf(StripHome.MS_VOO, StripHome.MS_VOO, StripHome.MS, StripHome.ESCALONA_MS)
+        val v = runCatching { android.provider.Settings.Global.getString(context.contentResolver, "sofaly_mundo_ms") }.getOrNull()
+            ?.split(',')?.map { it.trim().toLongOrNull() } ?: return padrao
+        return if (v.size == 4 && v.all { it != null && it in 0L..2000L }) LongArray(4) { v[it]!! } else padrao
+    }
+
     fun mostrar(cats: List<HomeCruz.Categoria>, cat: Int, sel: Int, focada: Boolean, animar: Boolean, direcao: Int) {
+        val (vooMs, textoMs, cardsMs, escadaMs) = ajusteMundo()
         ultimo = { mostrar(cats, cat, sel, focada, false, 0) }
         selDesc = sel; focadaDesc = focada
         val c = cats.getOrNull(cat) ?: return
@@ -231,7 +250,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
                 // volta do lugar grande para o vão, encolhendo
                 v.translationX = -voo; v.scaleX = zoom; v.scaleY = zoom; v.alpha = 1f
                 v.animate().translationX(0f).scaleX(TRILHO_OUTROS).scaleY(TRILHO_OUTROS).alpha(0.38f)
-                    .setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo).start()
+                    .setDuration(vooMs).setInterpolator(curvaVoo).start()
             } else { v.translationX = 0f; v.scaleX = TRILHO_OUTROS; v.scaleY = TRILHO_OUTROS; v.alpha = 0.38f }
         }
         // Cards grandes (ou com placa, ou a grade de 2 linhas) não encostam no pé da tela nem na linha do mundo: sobem o que
@@ -246,7 +265,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         val trilhoY = dp(topoLinha + StripHome.LINHA_A / 2f - (cat * (TRILHO_ICONE + TRILHO_VAO) + TRILHO_ICONE / 2f))
         trilho.translationX = dp(StripHome.TRILHO_X + 2f - TRILHO_ICONE / 2f)
         trilho.animate().cancel()
-        if (anima && antigo >= 0 && antigo != cat) trilho.animate().translationY(trilhoY).setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo).start()
+        if (anima && antigo >= 0 && antigo != cat) trilho.animate().translationY(trilhoY).setDuration(vooMs).setInterpolator(curvaVoo).start()
         else trilho.translationY = trilhoY
         trilho.visibility = if (cats.size > 1) View.VISIBLE else View.INVISIBLE
         linha.translationX = dp(StripHome.MARGEM)
@@ -267,14 +286,14 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         if (trocouMundo && anima && antigo >= 0) {
             // o ícone sai do vão do trilho (mesma altura) e cresce até o lugar dele; os textos entram logo atrás
             // Lição da Sofy (#926/#982): os quadros desta troca contam à parte (voo + escada dos cards + folga).
-            br.paulo.tvlauncher.observer.DesempenhoTv.trocouMundo(maxOf(StripHome.MS_VOO, StripHome.MS + StripHome.ESCALONA_MS * 8) + 100)
+            br.paulo.tvlauncher.observer.DesempenhoTv.trocouMundo(maxOf(vooMs, textoMs, cardsMs + escadaMs * 8) + 100)
             linha.animate().cancel(); linha.alpha = 1f; linha.translationY = dp(topoLinha)
             icone.animate().cancel()
             icone.translationX = voo; icone.scaleX = 1f / zoom; icone.scaleY = 1f / zoom
-            icone.animate().translationX(0f).scaleX(1f).scaleY(1f).setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo).start()
+            icone.animate().translationX(0f).scaleX(1f).scaleY(1f).setDuration(vooMs).setInterpolator(curvaVoo).start()
             for (t in listOf(nome, barrinha, desc)) {
                 t.animate().cancel(); t.alpha = 0f; t.translationY = dp(6f * direcao)
-                t.animate().alpha(1f).translationY(0f).setStartDelay(StripHome.MS_VOO / 2).setDuration(StripHome.MS_VOO / 2 + 80).setInterpolator(curvaVoo)
+                t.animate().alpha(1f).translationY(0f).setStartDelay(textoMs / 2).setDuration(textoMs / 2 + 80).setInterpolator(curvaVoo)
                     .withEndAction { t.animate().setStartDelay(0) }.start()
             }
         } else if (!linhaAnimando) {
@@ -344,11 +363,11 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
                 k.raiz.animate().cancel()
                 k.raiz.translationX = dp(xs[col]); k.raiz.translationY = ty + dp(10f); k.raiz.alpha = 0f; k.raiz.scaleX = escala; k.raiz.scaleY = escala
                 k.fora?.apply { animate().cancel(); translationX = fx; translationY = fy + dp(10f); alpha = 0f }
-                val atraso = StripHome.ESCALONA_MS * (col - ini)
+                val atraso = escadaMs * (col - ini)
                 if (visivel) {
                     k.raiz.animate().translationY(ty).alpha(1f).setStartDelay(atraso)
-                        .setDuration(StripHome.MS).setInterpolator(curva).withEndAction { k.raiz.animate().setStartDelay(0) }.start()   // cards a 250 ms e curva antiga: com 420 ms a troca de mundo media 12% de quadros lentos (Y: 4%)
-                    k.fora?.let { f -> f.animate().translationY(fy).alpha(1f).setStartDelay(atraso).setDuration(StripHome.MS).setInterpolator(curva)
+                        .setDuration(cardsMs).setInterpolator(curva).withEndAction { k.raiz.animate().setStartDelay(0) }.start()   // cards a 250 ms e curva antiga: com 420 ms a troca de mundo media 12% de quadros lentos (Y: 4%)
+                    k.fora?.let { f -> f.animate().translationY(fy).alpha(1f).setStartDelay(atraso).setDuration(cardsMs).setInterpolator(curva)
                         .withEndAction { f.animate().setStartDelay(0) }.start() }
                 } else k.raiz.translationY = ty
             }
@@ -370,7 +389,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             anel.animate().cancel()
             if (anima && !mundoNovo) anel.animate().translationX(ax).translationY(ay).alpha(ligado).setDuration(StripHome.MS).setInterpolator(curva).start()
             else { anel.translationX = ax; anel.translationY = ay; anel.alpha = if (anima && mundoNovo) 0f else ligado
-                if (anima && mundoNovo && ligado > 0f) anel.animate().alpha(1f).setStartDelay(StripHome.ESCALONA_MS * (sCol - ini)).setDuration(StripHome.MS)
+                if (anima && mundoNovo && ligado > 0f) anel.animate().alpha(1f).setStartDelay(escadaMs * (sCol - ini)).setDuration(cardsMs)
                     .withEndAction { anel.animate().setStartDelay(0) }.start() }
         }
         // placa de vidro atrás dos visíveis
