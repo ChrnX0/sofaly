@@ -1,5 +1,13 @@
 package br.paulo.tvlauncher.panel
 
+import android.content.Context
+import android.util.Log
+import br.paulo.tvlauncher.Config
+import br.paulo.tvlauncher.network.HomeLan
+import br.paulo.tvlauncher.resources.R
+import java.io.File
+import java.io.IOException
+
 /**
  * O atalho "Abrir o painel da TV.url" (18/11/2026, pedido do dono: "o usuário só clica e abre o painel"). Aparece
  * sozinho na raiz da memória interna, tanto na TV em "Este Computador" (MTP, MtpLoja) quanto na unidade de rede
@@ -7,7 +15,7 @@ package br.paulo.tvlauncher.panel
  * continua certo quando o roteador dá outro IP à TV. Se o dono criar um arquivo de verdade com o mesmo nome, vale o dele.
  *
  * O formato é o "Internet Shortcut" do Windows (um .ini de duas linhas); o duplo clique abre o navegador padrão.
- * Aqui só a parte pura (testes JVM em PanelShortcutTest); quem grava o arquivo é PainelWeb.atalhoPainel.
+ * A parte pura tem testes JVM (PanelShortcutTest); [file] grava o arquivo no cache do app.
  */
 object PanelShortcut {
     const val EXTENSION = ".url"
@@ -42,4 +50,27 @@ object PanelShortcut {
 
     /** [rel] (caminho relativo à raiz da memória interna) é o atalho de nome [name]? Só na raiz, nome exato. */
     fun isShortcut(rel: String, name: String?): Boolean = name != null && rel == name
+
+    /**
+     * O atalho com o IP de agora, para o MTP e o WebDAV mostrarem na raiz (era o PainelWeb.atalhoPainel até a
+     * Refatoração G, 02/12/2026). Fica no cache do app (não na memória que o computador vê) e só é regravado quando o
+     * IP ou o idioma mudam. null sem rede.
+     */
+    fun file(ctx: Context): File? {
+        val ip = HomeLan.ips().minOrNull() ?: return null
+        val nome = fileName(ctx.getString(R.string.ur_atalho_nome)) ?: return null
+        val bytes = content(ip, Config.PAINEL_PORTA)
+        synchronized(lock) {
+            val pasta = File(ctx.applicationContext.cacheDir, "panel-shortcut")
+            if (!pasta.isDirectory && !pasta.mkdirs()) return null
+            pasta.listFiles()?.forEach { if (it.name != nome) it.delete() }   // o de outro idioma
+            val f = File(pasta, nome)
+            if (!f.isFile || f.length() != bytes.size.toLong() || !f.readBytes().contentEquals(bytes)) {
+                try { f.writeBytes(bytes) } catch (e: IOException) { Log.w(TAG, "atalho do painel: $e"); return null }
+            }
+            return f
+        }
+    }
+    private val lock = Any()
+    private const val TAG = "TvLauncher.Painel"
 }

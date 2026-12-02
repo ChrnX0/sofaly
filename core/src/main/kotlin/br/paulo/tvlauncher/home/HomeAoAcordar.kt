@@ -8,7 +8,7 @@ package br.paulo.tvlauncher.home
  * é ela que pediu. Outros apps retomados ao acordar ficam como estão (um Cast acorda a TV e abre o app dele).
  */
 object HomeAoAcordar {
-    private const val LAUNCHERX = Home.LAUNCHERX
+    private const val LAUNCHERX = br.paulo.tvlauncher.observer.GoogleHomeTrim.PACKAGE   // o mesmo Home.LAUNCHERX
     /** Telas do seletor de conta do Google (dumpsys package launcherx, Sala, 24/11/2026). */
     val SELETORES = setOf(
         "$LAUNCHERX.profile.chooser.ProfileChooserActivity",

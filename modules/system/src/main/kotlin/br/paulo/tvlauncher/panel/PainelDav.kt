@@ -67,7 +67,7 @@ object PainelDav {
         override fun acesso() = PainelArquivos.garantirAcesso(app)
         override fun registrar(ip: String, acao: String) = PainelArmazem.registrar(app, ip, acao, "ok")
         override fun avisar(f: File) = PainelArquivos.avisarGaleria(app, f)
-        override fun atalho(): File? = PainelWeb.atalhoPainel(app)
+        override fun atalho(): File? = PanelShortcut.file(app)
     }
 
     /** Recusa da senha: código HTTP e texto. */

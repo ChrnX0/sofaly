@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.wifi.WifiManager
 import android.util.Log
 import br.paulo.tvlauncher.Config
+import br.paulo.tvlauncher.network.HomeLan
 import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.InetAddress
@@ -34,6 +35,18 @@ object AnuncioUpnp {
     /** O MTP acabou de sair do anúncio: o próximo anúncio manda o "saí" dele (só uma vez). */
     @Volatile private var tirarMtp = false
 
+    /**
+     * O painel está no ar (PainelWeb.ligado, no :app; ligado no CoreHooks). Sem ligação (testes JVM): false, como uma TV
+     * sem o painel, e nada é anunciado.
+     */
+    @Volatile var panelOn: () -> Boolean = { false }
+
+    /**
+     * A rede de casa apareceu ou o IP mudou: o túnel do MCP confere o endereço (TunelTailscale.conferirIp, ligado no
+     * CoreHooks). Sem ligação: nada, como uma TV sem o MCP.
+     */
+    @Volatile var onHomeIpChanged: (Context) -> Unit = {}
+
     @Synchronized fun ligar(ctx: Context) {
         val app = ctx.applicationContext
         contexto = app
@@ -54,7 +67,7 @@ object AnuncioUpnp {
         tirarMtp = !sim
         val app = contexto ?: return
         if (thread != null) desligar()
-        if (PainelWeb.ligado()) ligar(app)
+        if (panelOn()) ligar(app)
     }
 
     @Synchronized fun desligar() {
@@ -67,14 +80,14 @@ object AnuncioUpnp {
     private fun rodar(app: Context) {
         val eu = Thread.currentThread()
         // O painel pode ligar antes do Wi-Fi (TV acordando): espera a rede em vez de desistir de anunciar.
-        var ipAchado = PainelWeb.ipsDaRede().minOrNull()
+        var ipAchado = HomeLan.ips().minOrNull()
         while (ipAchado == null) {
             try { Thread.sleep(CONFERE_IP_MS) } catch (_: InterruptedException) { synchronized(this) { if (thread === eu) thread = null }; return }
             if (thread !== eu) return
-            ipAchado = PainelWeb.ipsDaRede().minOrNull()
+            ipAchado = HomeLan.ips().minOrNull()
         }
         val ip: String = ipAchado
-        runCatching { br.paulo.tvlauncher.mcp.TunelTailscale.conferirIp(app) }   // TV que ligou antes do Wi-Fi
+        runCatching { onHomeIpChanged(app) }   // TV que ligou antes do Wi-Fi
         var trocouIp = false
         // Até dois aparelhos: o atalho para o painel (Basic, sempre) e a TV como dispositivo portátil (MTP pela rede,
         // só com a unidade de rede ligada).
@@ -163,7 +176,7 @@ object AnuncioUpnp {
                 if (System.currentTimeMillis() - conferiuIp >= CONFERE_IP_MS) {
                     conferiuIp = System.currentTimeMillis()
                     // O roteador deu outro IP à TV (ou a rede caiu): o endereço anunciado deixou de valer.
-                    if (PainelWeb.ipsDaRede().minOrNull() != ip) { trocouIp = true; break }
+                    if (HomeLan.ips().minOrNull() != ip) { trocouIp = true; break }
                 }
             }
         } catch (_: InterruptedException) {
@@ -179,7 +192,7 @@ object AnuncioUpnp {
             synchronized(this) { if (thread === eu) thread = null }
         }
         // Recomeça com o IP novo (o "saí" acima foi com o endereço velho, que o Windows ainda tem guardado).
-        if (trocouIp) runCatching { br.paulo.tvlauncher.mcp.TunelTailscale.conferirIp(app) }
-        if (trocouIp && PainelWeb.ligado()) { Log.i(TAG, "IP mudou: anunciando de novo"); ligar(app) }
+        if (trocouIp) runCatching { onHomeIpChanged(app) }
+        if (trocouIp && panelOn()) { Log.i(TAG, "IP mudou: anunciando de novo"); ligar(app) }
     }
 }
