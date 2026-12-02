@@ -62,6 +62,7 @@ class WorldMenuScreenTest {
             cruz.requestFocus()
             fun tecla(k: Int) { cruz.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, k)); cruz.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, k)); esperar() }
             repeat(8) { tecla(KeyEvent.KEYCODE_DPAD_UP) }   // barra única: ▲ sobe de mundo até o 1º
+            cruz.requestFocus()   // ▲ no 1º mundo leva o foco ao Perfil, no topo (como na TV, FocoRealShadow): volta à barra
             var achou = 0
             while (true) {
                 val c = cruz.categoriaAtual() ?: break
