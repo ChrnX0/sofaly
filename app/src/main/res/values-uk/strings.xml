@@ -459,7 +459,7 @@
     <string name="filmes_ficha_carregando">Завантаження подробиць…</string>
     <string name="filmes_direcao">Режисер</string>
     <string name="filmes_elenco">Актори</string>
-    <string name="filmes_interesses">Переглянути пізніше</string>
+    <string name="filmes_interesses">Подивитися</string>
     <string name="filmes_assistidos">Переглянуто</string>
     <string name="filmes_interesse_pos">★ %1$s додано до «Переглянути пізніше»</string>
     <string name="filmes_interesse_tirou">%1$s вилучено з «Переглянути пізніше»</string>
