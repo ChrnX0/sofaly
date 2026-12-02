@@ -14,6 +14,17 @@ class SystemLookTest {
         assertEquals(SystemLook.GLASS, SystemLook.deNumero(0))
     }
 
+    @Test fun temaPorPerfil() {
+        assertEquals("system_look@ana", SystemLook.chaveDoPerfil("ana"))
+        assertEquals("system_look", SystemLook.chaveDoPerfil(""))   // sem perfil: a chave de todos
+        // o perfil que já escolheu manda; o que nunca escolheu herda o de todos; ninguém escolheu: o de fábrica
+        assertEquals(SystemLook.TILES, SystemLook.escolher(global = 2, doPerfil = 1))
+        assertEquals(SystemLook.COZY, SystemLook.escolher(global = 2, doPerfil = -1))
+        assertEquals(SystemLook.GLASS, SystemLook.escolher(global = 2, doPerfil = 0))
+        assertEquals(SystemLook.PADRAO, SystemLook.escolher(global = -1, doPerfil = -1))
+        assertEquals(SystemLook.PADRAO, SystemLook.escolher(global = 2, doPerfil = 99))   // número velho de perfil: o de fábrica
+    }
+
     @Test fun nomesDoComandoAdb() {
         assertEquals(SystemLook.GLASS, SystemLook.deNome("vidro"))
         assertEquals(SystemLook.TILES, SystemLook.deNome(" Tiles "))

@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.settings
 
 import android.content.Context
+import br.paulo.tvlauncher.family.PerfilDados
 
 /**
  * O tema do sistema inteiro (Paulo, 28/11/2026: escolheu 3 das 5 propostas, https://claude.ai/artifact/XkMACepiukLeNbxjoruycF).
@@ -59,12 +60,30 @@ enum class SystemLook(
         /** A última escolha lida, para quem pinta sem Context (as cores do Estilo). */
         @Volatile var atual: SystemLook = PADRAO
 
-        fun ler(ctx: Context): SystemLook = deNumero(Extras.numero(ctx, KEY, -1)).also { atual = it }
+        /** A chave do tema de um perfil ("system_look@ana"); perfil "" (compartilhado, visita, sem conta) = a chave de todos. */
+        fun chaveDoPerfil(perfil: String): String = PerfilDados.chavePrefs(KEY, perfil)
 
-        /** Grava o tema e devolve o foco ao do tema (o foco escolhido antes era do tema velho). */
+        /**
+         * Puro: o tema do perfil se ele já escolheu um (número >= 0), senão o de todos ([global]). Perfil novo herda o
+         * que já estava na TV, como os outros dados por perfil (PerfilDados: leitura cai no compartilhado).
+         */
+        fun escolher(global: Int, doPerfil: Int): SystemLook = deNumero(if (doPerfil >= 0) doPerfil else global)
+
+        /** Lê o tema do perfil ativo (PerfilDados.chaveAtiva) e guarda em [atual]. A troca de perfil chama isto de novo. */
+        fun ler(ctx: Context): SystemLook {
+            val perfil = PerfilDados.chaveAtiva(ctx)
+            val doPerfil = if (perfil.isEmpty()) -1 else Extras.numero(ctx, chaveDoPerfil(perfil), -1)
+            return escolher(Extras.numero(ctx, KEY, -1), doPerfil).also { atual = it }
+        }
+
+        /**
+         * Grava o tema e devolve o foco ao do tema (o foco escolhido antes era do tema velho). Com um perfil ativo o tema
+         * vale só para ele (Paulo 02/12/2026: "os temas valem por perfil"); sem perfil, para todos como sempre.
+         */
         fun gravar(ctx: Context, l: SystemLook) {
             atual = l
-            Extras.definirNumero(ctx, KEY, l.ordinal)
+            val perfil = PerfilDados.chaveAtiva(ctx)
+            Extras.definirNumero(ctx, if (perfil.isEmpty()) KEY else chaveDoPerfil(perfil), l.ordinal)
             FocusStyle.voltarAoTema(ctx)
         }
     }
