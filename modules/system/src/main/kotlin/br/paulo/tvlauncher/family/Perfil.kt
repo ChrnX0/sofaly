@@ -121,6 +121,8 @@ object Perfil {
             tmp.writeText(chave)
             if (tmp.renameTo(File(pasta, PerfilDados.ARQUIVO_ATIVO))) chaveGravada = chave
             Log.i(TAG, "perfil dos dados: " + chave.ifEmpty { "(compartilhado)" })
+            // O tema do sistema é por perfil: quem entra vê o seu (e o foco do tema, se ninguém escolheu outro).
+            br.paulo.tvlauncher.settings.FocusStyle.ler(contexto)
         }.onFailure { Log.w(TAG, "não gravou o perfil dos dados: ${it.javaClass.simpleName}") }
     }
 
