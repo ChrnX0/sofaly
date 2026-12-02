@@ -38,4 +38,9 @@
     <string name="al_resumo">Soi %1$s</string>
     <string name="al_op_hora">Tunti</string>
     <string name="al_op_minuto">Minuutti</string>
+    <string name="al_atalho_acordar">Herätys %1$s</string>
+    <string name="al_atalho_dormir">Nukkumaan %1$s</string>
+    <string name="al_atalho_em_30">Herätys 30 min päästä</string>
+    <string name="al_atalho_dormir_ok">Tv sammuu kello %1$s</string>
+    <string name="al_atalho_em_ok">Herätys %1$d min päästä</string>
 </resources>

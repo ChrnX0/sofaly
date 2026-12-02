@@ -38,4 +38,9 @@
     <string name="al_resumo">%1$s 响铃</string>
     <string name="al_op_hora">小时</string>
     <string name="al_op_minuto">分钟</string>
+    <string name="al_atalho_acordar">%1$s 起床</string>
+    <string name="al_atalho_dormir">%1$s 睡觉</string>
+    <string name="al_atalho_em_30">30 分钟后闹钟</string>
+    <string name="al_atalho_dormir_ok">电视将在 %1$s 关闭</string>
+    <string name="al_atalho_em_ok">已设置 %1$d 分钟后的闹钟</string>
 </resources>

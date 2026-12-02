@@ -38,4 +38,9 @@
     <string name="al_resumo">Toca %1$s</string>
     <string name="al_op_hora">Hora</string>
     <string name="al_op_minuto">Minuto</string>
+    <string name="al_atalho_acordar">Acordar %1$s</string>
+    <string name="al_atalho_dormir">Dormir %1$s</string>
+    <string name="al_atalho_em_30">Alarme em 30 min</string>
+    <string name="al_atalho_dormir_ok">A TV desliga às %1$s</string>
+    <string name="al_atalho_em_ok">Alarme daqui a %1$d min</string>
 </resources>

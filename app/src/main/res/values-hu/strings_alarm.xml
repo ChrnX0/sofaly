@@ -38,4 +38,9 @@
     <string name="al_resumo">Csörög: %1$s</string>
     <string name="al_op_hora">Óra</string>
     <string name="al_op_minuto">Perc</string>
+    <string name="al_atalho_acordar">Ébresztés %1$s</string>
+    <string name="al_atalho_dormir">Alvás %1$s</string>
+    <string name="al_atalho_em_30">Ébresztő 30 perc múlva</string>
+    <string name="al_atalho_dormir_ok">A tévé %1$s-kor kikapcsol</string>
+    <string name="al_atalho_em_ok">Ébresztő %1$d perc múlva</string>
 </resources>

@@ -38,4 +38,9 @@
     <string name="al_resumo">Ringer %1$s</string>
     <string name="al_op_hora">Time</string>
     <string name="al_op_minuto">Minut</string>
+    <string name="al_atalho_acordar">Vågn %1$s</string>
+    <string name="al_atalho_dormir">Sov %1$s</string>
+    <string name="al_atalho_em_30">Alarm om 30 min</string>
+    <string name="al_atalho_dormir_ok">Tv\'et slukker kl. %1$s</string>
+    <string name="al_atalho_em_ok">Alarm sat om %1$d min</string>
 </resources>
