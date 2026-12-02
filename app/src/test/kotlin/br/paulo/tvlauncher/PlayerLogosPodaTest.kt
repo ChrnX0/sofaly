@@ -1,6 +1,6 @@
 package br.paulo.tvlauncher
 
-import br.paulo.tvlauncher.player.DiskCachePrune
+import br.paulo.tvlauncher.image.DiskCachePrune
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

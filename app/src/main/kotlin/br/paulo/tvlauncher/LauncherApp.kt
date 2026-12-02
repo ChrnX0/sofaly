@@ -12,7 +12,6 @@ import br.paulo.tvlauncher.observer.ObserverCore
 import br.paulo.tvlauncher.observer.ObserverTv
 import br.paulo.tvlauncher.observer.RegistroErros
 import br.paulo.tvlauncher.observer.VitaisTv
-import br.paulo.tvlauncher.player.PlayerLogos
 import br.paulo.tvlauncher.privilege.CompilarAot
 import br.paulo.tvlauncher.settings.AltoContraste
 import br.paulo.tvlauncher.settings.CobrancaPlay
@@ -44,9 +43,8 @@ class LauncherApp : Application() {
         super.onTrimMemory(level)
         ObserverTv.publish(ObserverCore.Signal.MEMORY_PRESSURE, level.toLong())   // o Observador anota o aperto (só no processo principal)
         if (Memoria.soltarCaches(level)) {
-            PlayerLogos.soltarMemoria()
+            br.paulo.tvlauncher.image.ImageCache.trim()   // memória única de imagens: logos, pôsteres e capas dos canais (o disco fica)
             br.paulo.tvlauncher.home.IconSetArt.soltar()   // arte dos conjuntos de ícones: volta do disco no próximo desenho
-            br.paulo.tvlauncher.home.AppChannels.soltar()   // capas dos canais dos apps (4 MB): existia e ninguém chamava (caça 02/12/2026)
             // Refatoração G, etapa 5 (02/12/2026): os caches sem teto que ninguém soltava. Só esquecem a referência (sem
             // recycle: o que está na tela continua desenhando) e se refazem sozinhos no próximo uso.
             if (Memoria.soltarFundos(level, telasAbertas)) {   // com tela nossa aberta, soltar refaria tudo em dobro

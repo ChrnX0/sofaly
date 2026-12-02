@@ -135,10 +135,10 @@ class MidiaRedeActivity : Activity() {
     private val fichaTitulo get() = quadro.fichaTitulo
     private val fichaTexto get() = quadro.fichaTexto
     private val capas = Executors.newSingleThreadExecutor()
-    // Medido em KB, não em itens (caça 02/12): 12 pôsteres de até ~800x1200 ARGB passavam de 40 MB numa TV de 32 bits.
-    private val cacheCapas = object : android.util.LruCache<String, Bitmap>(CAPAS_KB) {
-        override fun sizeOf(key: String, value: Bitmap) = (value.allocationByteCount / 1024).coerceAtLeast(1)
-    }
+    // Pôsteres na memória única de imagens do processo (ImageCache, medida em bytes; refatoração G 02/12/2026). Antes um
+    // cache próprio de 12 MB que se somava aos 20 do PlayerLogos no mesmo processo.
+    private fun capaGuardada(chave: String): Bitmap? = br.paulo.tvlauncher.image.ImageCache.get("network-cover|$chave")
+    private fun guardarCapa(chave: String, bmp: Bitmap) = br.paulo.tvlauncher.image.ImageCache.put("network-cover|$chave", bmp)
     private var capaPedida: String? = null
     private val fichasPasta = HashMap<String, FichaPasta?>()
     /** O que está tocando a partir desta tela: posição na lista do nível e o tipo (vídeo ou música). */
@@ -437,8 +437,8 @@ class MidiaRedeActivity : Activity() {
                 val texto = listOfNotNull(ep?.first?.takeIf { it.isNotBlank() }, ep?.second ?: d.sinopse.takeIf { it.isNotBlank() }, temporadas).joinToString("\n\n")
                 FichaPasta(rotulo(lido), texto, d.poster)
             }.getOrNull()
-            if (f != null && f.poster.isNotEmpty() && cacheCapas.get(f.poster) == null)
-                runCatching { baixarCapa(null, f.poster) }.getOrNull()?.let { bmp -> tela.post { cacheCapas.put(f.poster, bmp); if (capaPedida == chave) mostrarFichaPasta(f) } }
+            if (f != null && f.poster.isNotEmpty() && capaGuardada(f.poster) == null)
+                runCatching { baixarCapa(null, f.poster) }.getOrNull()?.let { bmp -> tela.post { guardarCapa(f.poster, bmp); if (capaPedida == chave) mostrarFichaPasta(f) } }
             tela.post {
                 if (isDestroyed) return@post
                 fichasPasta[chave] = f
@@ -450,7 +450,7 @@ class MidiaRedeActivity : Activity() {
     private fun mostrarFichaPasta(f: FichaPasta?) {
         fichaTexto.visibility = View.VISIBLE
         fichaTexto.text = f?.texto?.ifBlank { null } ?: getString(R.string.elv_cat_nada)
-        val bmp = f?.poster?.takeIf { it.isNotEmpty() }?.let { cacheCapas.get(it) }
+        val bmp = f?.poster?.takeIf { it.isNotEmpty() }?.let { capaGuardada(it) }
         fichaCapa.visibility = if (bmp == null) View.GONE else View.VISIBLE
         if (bmp != null) fichaCapa.setImageBitmap(bmp) else fichaCapa.setImageDrawable(null)
     }
@@ -548,7 +548,7 @@ class MidiaRedeActivity : Activity() {
         fichaCapa.visibility = if (chave == null) View.GONE else View.VISIBLE
         if (chave == null) return
         val capa = e.capa ?: return   // cópia local: Upnp.Entrada mora no módulo :media (sem smart cast entre módulos)
-        cacheCapas.get(chave)?.let { fichaCapa.setImageBitmap(it); return }
+        capaGuardada(chave)?.let { fichaCapa.setImageBitmap(it); return }
         fichaCapa.setImageDrawable(null)
         val origem = nivel.origem
         if (capas.isShutdown) return
@@ -557,7 +557,7 @@ class MidiaRedeActivity : Activity() {
             val bmp = runCatching { baixarCapa(origem, capa) }.getOrNull()
             tela.post {
                 if (isDestroyed || bmp == null) return@post
-                cacheCapas.put(chave, bmp)
+                guardarCapa(chave, bmp)
                 if (capaPedida == chave) fichaCapa.setImageBitmap(bmp)
             }
         }
@@ -1356,9 +1356,8 @@ class MidiaRedeActivity : Activity() {
      * Lê a foto com teto de 30 MB (o mesmo do SMB) e só se a resposta for 2xx. Antes lia tudo sem limite: um servidor
      * da rede mandando um arquivo enorme derrubava o launcher por falta de memória (auditoria 10/11/2026, player-10).
      */
-    private fun lerFotoComTeto(req: Http.Request, max: Int = 30 * 1024 * 1024): ByteArray? = Http.call(req) { r ->
-        if (r.code !in 200..299 || r.contentLength > max) null else r.bytes(max, cut = false)
-    }
+    private fun lerFotoComTeto(req: Http.Request, max: Int = 30 * 1024 * 1024): ByteArray? =
+        br.paulo.tvlauncher.image.ImageCache.download(req, max)   // o caminho de rede único das imagens
 
     private fun mostrarFoto(origem: Origem?, e: Upnp.Entrada) {
         aviso.text = getString(R.string.rede_abrindo)
@@ -1446,8 +1445,6 @@ class MidiaRedeActivity : Activity() {
         /** Elevação 3.11: aberta pela busca da HOME; procura este termo no primeiro Jellyfin/Emby/Plex guardado. */
         const val EXTRA_BUSCA = TvScreens.SEARCH_EXTRA
         private const val CODIGO_TOCAR = 29
-        /** Teto do cache de capas em KB (~8 pôsteres de 500x750 ARGB). */
-        private const val CAPAS_KB = 12 * 1024
         /** ContaMidia.pasta de um LINK que é lista M3U (OK abre a lista em vez de tocar). */
         private const val LISTA = "lista"
     }

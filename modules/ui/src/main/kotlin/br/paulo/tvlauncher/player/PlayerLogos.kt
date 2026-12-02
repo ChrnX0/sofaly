@@ -5,22 +5,21 @@ import android.graphics.Bitmap
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
-import android.util.LruCache
 import android.widget.ImageView
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.Http
 import java.io.File
-import java.io.IOException
-import java.security.MessageDigest
+import br.paulo.tvlauncher.image.ImageCache
+import br.paulo.tvlauncher.image.ImageDisk
 import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.image.SampleSize
 
 /**
  * Player universal, lista completa (06/11/2026): os logotipos dos canais (tvg-logo / stream_icon).
  *
- * Feito à mão em vez de uma biblioteca (Glide, Coil): são ~150 linhas contra ~1 MB de APK, e aqui só precisa de três
- * coisas: memória (LruCache), disco (cacheDir/logos, que o Android pode limpar quando faltar espaço) e 3 downloads ao
- * mesmo tempo. A imagem é reduzida ao tamanho do card ANTES de ir para a memória (inSampleSize): um PNG de 1000 px
+ * Feito à mão em vez de uma biblioteca (Glide, Coil): ~1 MB de APK por três coisas que já temos. A memória, o disco
+ * (logos/, com poda) e o caminho de rede são os do carregador único ([ImageCache], [ImageDisk]; refatoração G,
+ * 02/12/2026); aqui ficam a fila de 3 downloads, a espera junto e o tamanho de cada pedido. A imagem é reduzida ao tamanho do card ANTES de ir para a memória (inSampleSize): um PNG de 1000 px
  * viraria 4 MB por logo.
  *
  * Só na thread da tela: carregar(). Download e decodificação rodam no grupo de 3 threads.
@@ -56,13 +55,8 @@ object PlayerLogos {
 
     private fun pular(url: String) = TentativaLogo.pular(falhou[url], SystemClock.elapsedRealtime())
 
-    // Teto de 20 MB de bitmaps (o processo :player é só do vídeo; a HOME não carrega isto). ~150 pôsteres ou ~1000 logos.
-    private val memoria = object : LruCache<String, Bitmap>(20 * 1024 * 1024) {
-        override fun sizeOf(key: String, value: Bitmap) = value.byteCount
-    }
-
-    /** Memória apertada (LauncherApp.onTrimMemory): solta os bitmaps; o disco continua com eles. */
-    fun soltarMemoria() = memoria.evictAll()
+    /** A chave na memória única: o mesmo endereço pode ser logo pequeno e pôster grande. */
+    private fun chave(lado: Int, url: String) = "logo|$lado|$url"
 
     /**
      * Mostra o logo em `alvo`. A View de uma linha de lista é reaproveitada para outro canal enquanto o download corre:
@@ -73,8 +67,8 @@ object PlayerLogos {
         alvo.tag = url
         alvo.setImageDrawable(null)
         if (url.isEmpty() || !M3u.urlAceita(url) || pular(url)) return
-        val k = "$lado|$url"   // o mesmo endereço pode ser logo pequeno e pôster grande
-        memoria.get(k)?.let { alvo.setImageBitmap(it); return }
+        val k = chave(lado, url)
+        ImageCache.get(k)?.let { alvo.setImageBitmap(it); return }
         pedidoDaView[alvo] = k
         querem.merge(k, 1, Int::plus)
         esperando[k]?.let { it += alvo; return }   // já está a caminho: só espera junto
@@ -97,7 +91,7 @@ object PlayerLogos {
                 }
                 if (bmp == null) { falhou[url] = SystemClock.elapsedRealtime(); return@post }
                 falhou -= url
-                memoria.put(k, bmp)
+                ImageCache.put(k, bmp)
                 alvos.forEach { if (it.tag == url) it.setImageBitmap(bmp) }
             }
         }
@@ -111,13 +105,13 @@ object PlayerLogos {
      */
     fun emMemoria(ctx: Context, url: String, aoChegar: () -> Unit): Bitmap? {
         if (url.isEmpty() || !M3u.urlAceita(url) || pular(url)) return null
-        memoria.get("$LADO_PX|$url")?.let { return it }
+        ImageCache.get(chave(LADO_PX, url))?.let { return it }
         if (!pedidos.add(url)) return null
         trabalho.execute {
             val bmp = runCatching { obter(pastaLogos(ctx), url, LADO_PX) }.getOrNull()
             tela.post {
                 pedidos -= url
-                if (bmp == null) falhou[url] = SystemClock.elapsedRealtime() else { falhou -= url; memoria.put("$LADO_PX|$url", bmp); aoChegar() }
+                if (bmp == null) falhou[url] = SystemClock.elapsedRealtime() else { falhou -= url; ImageCache.put(chave(LADO_PX, url), bmp); aoChegar() }
             }
         }
         return null
@@ -136,37 +130,16 @@ object PlayerLogos {
     private fun pastaLogos(ctx: Context) = br.paulo.tvlauncher.ExternalStore.cache(ctx, "logos", File(ctx.cacheDir, "logos"))
 
     private fun obter(dir: File, url: String, lado: Int, opaco: Boolean = lado > LADO_PX): Bitmap? {
-        val arquivo = File(dir, hash(url))
-        val doDisco = arquivo.exists()
-        // lido agora: a data vira "último uso", e a poda apaga primeiro o que ninguém abre há mais tempo
-        if (doDisco) arquivo.setLastModified(System.currentTimeMillis())
-        val bytes = if (doDisco) arquivo.readBytes() else baixar(url).also {
-            // Temporário de nome único: a HOME e o processo do player escrevem no mesmo cache, e com nome fixo um
-            // truncava o do outro e o rename publicava um arquivo cortado.
-            runCatching {
-                dir.mkdirs()
-                val tmp = File.createTempFile(arquivo.name, ".tmp", dir)
-                try { tmp.writeBytes(it); tmp.renameTo(arquivo) } finally { tmp.delete() }
-                if (gravados.incrementAndGet() % PODAR_A_CADA == 1) podar(dir)
-            }
-        }
+        val lido = ImageDisk.read(dir, url, MAX_DISCO_BYTES) { baixar(it) } ?: return null
         // Do disco e não abre: estava estragado (ficava em branco para sempre). Apaga para baixar de novo.
-        return decodificar(bytes, lado, opaco).also { if (it == null && doDisco) arquivo.delete() }
+        return decodificar(lido.bytes, lado, opaco).also { if (it == null && lido.fromDisk) lido.file.delete() }
     }
 
     /**
      * Teto do cache de logos e pôsteres no disco (caça 02/12/2026, ângulo disco cheio). Nada apagava esta pasta: cada
      * pôster aberto em Filmes e Séries ficava para sempre e, com catálogo IPTV grande, ela passava de centenas de MB.
-     * O Android só limpa cache de app quando o aparelho já está sem espaço, a hora em que as atualizações começam a falhar.
      */
     const val MAX_DISCO_BYTES = 64L * 1024 * 1024
-    private const val PODAR_A_CADA = 40
-    private val gravados = java.util.concurrent.atomic.AtomicInteger()
-
-    private fun podar(dir: File) {
-        val arquivos = dir.listFiles { f -> f.isFile && !f.name.endsWith(".tmp") }.orEmpty()
-        for (i in DiskCachePrune.toDelete(arquivos.map { it.length() to it.lastModified() }, MAX_DISCO_BYTES)) arquivos[i].delete()
-    }
 
     private fun decodificar(bytes: ByteArray, lado: Int, opaco: Boolean): Bitmap? {
         // Pôster não tem transparência: RGB_565 gasta metade da memória. Logo pode ter (fundo transparente): ARGB.
@@ -191,45 +164,17 @@ object PlayerLogos {
 
     /**
      * Baixa seguindo até 4 redirecionamentos (de http para https o HttpURLConnection não segue sozinho), cada destino
-     * conferido por [M3u.urlAceita] antes de ser pedido. TLS padrão.
+     * conferido por [M3u.urlAceita] antes de ser pedido. TLS padrão. null: recusado, outro código ou maior que 2 MB.
      */
-    private fun baixar(endereco: String): ByteArray {
-        if (!M3u.urlAceita(endereco)) throw IOException("endereço recusado")
-        return try {
-            Http.call(Http.Request(endereco, connectMs = 8_000, readMs = 10_000, userAgent = "TvLauncher-Player/1.0",
-                redirects = Http.Redirects.Checked(4) { M3u.urlAceita(it) })) { r ->
-                // 3xx sem destino (e o 304, que o Checked devolve): antes também era "sem destino".
-                if (r.code in 300..399) throw IOException("sem destino")
-                if (r.code != 200) throw IOException("HTTP ${r.code}")
-                if (r.contentLength > MAX_BYTES) throw IOException("grande demais")
-                r.bytes(MAX_BYTES.toInt()) ?: throw IOException("grande demais")
-            }
-        } catch (e: Http.RedirectRefused) { throw IOException("endereço recusado") }
+    private fun baixar(endereco: String): ByteArray? {
+        if (!M3u.urlAceita(endereco)) return null
+        return ImageCache.download(Http.Request(endereco, connectMs = 8_000, readMs = 10_000, userAgent = "TvLauncher-Player/1.0",
+            redirects = Http.Redirects.Checked(4) { M3u.urlAceita(it) }), MAX_BYTES.toInt())
     }
-
-    private fun hash(s: String): String =
-        MessageDigest.getInstance("SHA-1").digest(s.toByteArray()).joinToString("") { "%02x".format(it) }
 }
 
 /** Regra de nova tentativa dos logos, à parte (sem Android) para o teste JVM: falhou há menos de 5 min = não tenta. */
 object TentativaLogo {
     const val ESPERA_MS = 5 * 60_000L
     fun pular(falhaEm: Long?, agora: Long): Boolean = falhaEm != null && agora - falhaEm < ESPERA_MS
-}
-
-/**
- * Puro (PlayerLogosPodaTest): índices a apagar, do uso mais antigo para o mais novo, até caber em [max]. Fora do
- * [PlayerLogos] porque aquele objeto cria Handler e LruCache ao carregar (não roda em teste de JVM).
- */
-object DiskCachePrune {
-    fun toDelete(itens: List<Pair<Long, Long>>, max: Long): List<Int> {
-        var total = itens.sumOf { it.first }
-        if (total <= max) return emptyList()
-        val r = ArrayList<Int>()
-        for (i in itens.indices.sortedBy { itens[it].second }) {
-            if (total <= max) break
-            r += i; total -= itens[i].first
-        }
-        return r
-    }
 }
