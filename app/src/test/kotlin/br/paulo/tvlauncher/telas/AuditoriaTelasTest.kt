@@ -88,13 +88,13 @@ class AuditoriaTelasTest {
      * TEXTO CORTADO reprova (auditoria-pt-letra130.md): o resto (escala, margem) muda de propósito com a letra maior.
      */
     @Config(qualifiers = "pt-w960dp-h540dp-land-television-xhdpi")
+    @Test fun letraGrande() { RuntimeEnvironment.setFontScale(1.3f); auditar("pt", rotulo = "pt-letra130", so = listOf("TEXTO CORTADO ")) }
+
     /** Alemão (palavras longas, o texto que mais estoura) e árabe (direita para a esquerda): só TEXTO CORTADO reprova. */
     @Config(qualifiers = "de-w960dp-h540dp-land-television-xhdpi")
     @Test fun alemao() = auditar("de", so = listOf("TEXTO CORTADO "))
     @Config(qualifiers = "ar-w960dp-h540dp-land-television-xhdpi")
     @Test fun arabe() = auditar("ar", so = listOf("TEXTO CORTADO "))
-
-    @Test fun letraGrande() { RuntimeEnvironment.setFontScale(1.3f); auditar("pt", rotulo = "pt-letra130", so = listOf("TEXTO CORTADO ")) }
 
     private fun auditar(idioma0: String, tema: br.paulo.tvlauncher.settings.SystemLook? = null, rotulo: String? = null,
                         so: List<String> = REPROVAM) {
