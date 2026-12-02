@@ -31,4 +31,17 @@ class SleepingIslandTest {
         assertEquals(listOf(BarraIlha.Tipo.CAMPAINHA, BarraIlha.Tipo.TOCANDO, BarraIlha.Tipo.ANIVERSARIO), f.map { it.tipo })
         assertEquals("Hey Jude" to "The Beatles", BarraIlha.tituloEDetalhe(f[1].texto))
     }
+
+    /** A chance de chuva ao lado da temperatura: a maior das próximas horas; sem chuva por vir, nada (só o tempo agora). */
+    @Test fun chanceDeChuva() {
+        fun e(chovendo: Boolean, vararg c: Int) = DicasClima.Entrada(chovendo,
+            c.mapIndexed { i, x -> DicasClima.Hora(14 + i, 25.0, x, 3.0, true, true) }, 28, null)
+        assertEquals(60, SleepingIsland.chanceDeChuva(e(false, 10, 20, 60, 40)))
+        assertEquals(DicasClima.SECO, SleepingIsland.chanceDeChuva(e(false, 0, DicasClima.SECO)))
+        assertNull(SleepingIsland.chanceDeChuva(e(false, 0, 10, DicasClima.SECO - 1)))
+        assertEquals(5, SleepingIsland.chanceDeChuva(e(true, 5, 0)))   // chovendo agora: mostra mesmo com chance baixa
+        assertNull(SleepingIsland.chanceDeChuva(e(false)))
+        // Só a janela das próximas 12 horas conta: uma chuva daqui a 13 h não acende o guarda-chuva.
+        assertNull(SleepingIsland.chanceDeChuva(e(false, *IntArray(12), 90)))
+    }
 }

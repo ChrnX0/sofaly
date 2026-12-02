@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slk_ilha">Stil des Bildschirmschoners</string>
+    <string name="slk_ilha_det">Klassisch oder ein einziges smartes Element wie die Insel: Uhrzeit, Wetter und was gerade zählt</string>
+    <string name="slk_i_classic">Klassisch</string>
+    <string name="slk_i_corner">Insel in der Ecke</string>
+    <string name="slk_i_center">Insel in der Mitte</string>
+    <string name="slk_i_capsule">Kapsel</string>
+    <string name="slk_i_card_below">Karte unter der Uhr</string>
+    <string name="slk_i_card_beside">Karte neben der Uhr</string>
+</resources>

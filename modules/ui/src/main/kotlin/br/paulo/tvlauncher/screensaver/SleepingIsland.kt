@@ -87,6 +87,16 @@ object SleepingIsland {
         return "$rotulo · $primeiro" + if (textos.size > 1) "  +${textos.size - 1}" else ""
     }
 
+    /**
+     * A chance de chuva que o descanso mostra ao lado da temperatura (Paulo, 02/12/2026: "o tempo agora e possibilidade de
+     * chuva"): a maior das próximas horas ([DicasClima.proximas], a mesma janela do guarda-chuva). Null quando não há chuva
+     * por vir (abaixo de [DicasClima.SECO] e sem chover): aí só o tempo agora. Pura (SleepingIslandTest).
+     */
+    fun chanceDeChuva(e: br.paulo.tvlauncher.DicasClima.Entrada): Int? {
+        val m = br.paulo.tvlauncher.DicasClima.proximas(e).maxOfOrNull { it.chance } ?: return null
+        return if (e.chovendo || m >= br.paulo.tvlauncher.DicasClima.SECO) m else null
+    }
+
     /** "hoje 18:30" / "amanhã 6:30" / "sáb 7:00", como a pílula do despertador da HOME. */
     private fun quando(ctx: Context, agora: Long, ms: Long): String {
         val z = java.util.TimeZone.getDefault().toZoneId()

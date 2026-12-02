@@ -26,6 +26,7 @@ import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.Agenda
 import br.paulo.tvlauncher.alarm.Despertador
 import br.paulo.tvlauncher.alarm.TocandoAgora
+import br.paulo.tvlauncher.home.BarraIlha
 import br.paulo.tvlauncher.home.MovimentoAdaptativo
 import br.paulo.tvlauncher.image.BakedGradient
 import br.paulo.tvlauncher.home.FundoMeu
@@ -265,7 +266,13 @@ class SleepingHome(private val ctx: Context) {
         } else {
             coluna.addView(faixa, lpFaixa); coluna.addView(meio, LinearLayout.LayoutParams(-1, 0, 1f)); coluna.addView(topo, lpTopo)
         }
-        camadaInfo.addView(coluna, FrameLayout.LayoutParams(-1, -1))
+        // O descanso "igual à ilha" (02/12/2026): um dos cinco jeitos no lugar da hora, do tempo e da faixa de baixo. As peças
+        // do Clássico continuam montadas (sem ir para a tela) para o preencher e as teclas seguirem iguais.
+        val estiloIlha = SleepingLook.island(ctx)
+        if (estiloIlha != SleepingLook.Island.CLASSIC) {
+            val il = SleepingIslandLayout(ctx, estiloIlha, fina, leve, !semMovimento()).also { ilha = it }
+            camadaInfo.addView(il.view, FrameLayout.LayoutParams(-1, -1))
+        } else camadaInfo.addView(coluna, FrameLayout.LayoutParams(-1, -1))
         raiz.addView(camadaInfo, FrameLayout.LayoutParams(-1, -1))
         raiz.addView(escuro, FrameLayout.LayoutParams(-1, -1))
 
@@ -282,7 +289,8 @@ class SleepingHome(private val ctx: Context) {
         ui.postDelayed(escurecer, ESCURECER_MS)
         ui.postDelayed(deslocar, DESLOCAR_MS)
         ui.postDelayed(atualizar, ATUALIZAR_MS)
-        if (nowPlaying(ctx)) ui.post(conferirTocando)
+        if (ilha != null) { ui.post(lerIlha); ui.postDelayed(girarIlha, BarraIlha.RODIZIO_MS) }
+        else if (nowPlaying(ctx)) ui.post(conferirTocando)
         if (fundoVivo is br.paulo.tvlauncher.home.FundoVivo) ui.postDelayed(ceuAnda, CEU_ANDA_MS)
         return raiz
     }
@@ -393,6 +401,10 @@ class SleepingHome(private val ctx: Context) {
         // Embaixo da data, a dica que mais pesa no dia (Paulo: "tipo se vai chover?"): a do guarda-chuva, em creme (a paleta é grafite, creme e laranja; o azul só nos números de chuva).
         val dicaTopo = entrada?.let { "${ctx.getString(R.string.cl_d_guarda)}: ${ForecastText.dica(ctx, DicasClima.guardaChuva(it)).replaceFirstChar { c -> c.lowercase(ctx.resources.configuration.locales[0]) }}" }
         lugar.text = dicaTopo ?: ""; lugar.visibility = if (dicaTopo == null) View.GONE else View.VISIBLE
+        ilha?.clima(
+            if (tempAgora != null && codigo != null) IconesClima.imagem(ctx, IconesClima.comFaseDaLua(IconesClima.chave(codigo, eDia, chovendo || fr?.tipo == DicasClima.TipoFrase.CHUVA_AGORA), lat)) else null,
+            tempAgora?.let { "$it°" },
+            entrada?.let { SleepingIsland.chanceDeChuva(it) }?.let { RainChance.texto(ctx, it) })
         if (tempAgora != null) {
             if (codigo != null) topoDireita.addView(IconesClima.imagem(ctx, IconesClima.comFaseDaLua(IconesClima.chave(codigo, eDia, chovendo || fr?.tipo == DicasClima.TipoFrase.CHUVA_AGORA), lat)),
                 LinearLayout.LayoutParams(dp(44), dp(44)))
@@ -706,6 +718,32 @@ class SleepingHome(private val ctx: Context) {
             val dy = intArrayOf(-1, -1, 0, 1, 1, 1, 0, -1)[passo] * dp(6)
             camadaInfo.animate().translationX(dx.toFloat()).translationY(dy.toFloat()).setDuration(2000).withLayer().start()
             ui.postDelayed(this, DESLOCAR_MS)
+        }
+    }
+
+    /** O descanso "igual à ilha" ([SleepingLook.Island]); null no Clássico. */
+    private var ilha: SleepingIslandLayout? = null
+    /** Para o teste de tela pôr uma fila conhecida (campainha, música) sem depender das fontes. */
+    val ilhaNaTela: SleepingIslandLayout? get() = ilha
+
+    /** Lê a fila da ilha (fora da thread da tela) a cada [TOCANDO_MS]: campainha, despertador, lembrete, tocando... */
+    private val lerIlha = object : Runnable {
+        override fun run() {
+            if (solto) return
+            Fundo.rodar("descanso-ilha") {
+                val l = runCatching { SleepingIsland.ler(ctx) }.getOrNull()
+                if (l != null) ui.post { if (!solto) ilha?.fila(l) }
+            }
+            ui.postDelayed(this, TOCANDO_MS)
+        }
+    }
+
+    /** O rodízio da ilha, no ritmo da HOME. */
+    private val girarIlha = object : Runnable {
+        override fun run() {
+            if (solto) return
+            ilha?.girar()
+            ui.postDelayed(this, BarraIlha.RODIZIO_MS)
         }
     }
 
