@@ -300,6 +300,7 @@ object Podcasts {
                 }
                 if (entrada?.estourou == true) return Leitura.Erro("o servidor demorou demais")
                 if (entrada?.recusou == true) return Leitura.Erro("não é um feed de podcast")
+                if (entrada?.falhou == true) return Leitura.Erro("a conexão caiu no meio do feed")
                 f ?: return Leitura.Erro("não é um feed de podcast")
                 return Leitura.Nova(f, c.getHeaderField("ETag").orEmpty().take(300), c.getHeaderField("Last-Modified").orEmpty().take(100))
             } catch (e: Exception) {

@@ -540,8 +540,7 @@
     <string name="rede_smb_titulo">Pasta compartilhada</string>
     <string name="rede_smb_explica">Endereço como no Windows: \\\\servidor\\pasta (ex.: \\\\192.168.0.10\\Filmes). Utilizador e senha vazios = convidado.</string>
     <string name="rede_smb_endereco">\\\\servidor\\pasta</string>
-    <string name="rede_smb_endereco_erro">Falta o servidor ou a pasta (ex.: \\\
-AS\\Filmes).</string>
+    <string name="rede_smb_endereco_erro">Falta o servidor ou a pasta (ex.: \\\\NAS\\Filmes).</string>
     <string name="rede_smb_usuario">Utilizador (opcional)</string>
     <string name="rede_smb_senha">Senha (opcional)</string>
     <string name="rede_jf_explica">Endereço do servidor %1$s (ex.: 192.168.0.10 ou nas:8096), utilizador e senha. A senha não fica guardada na TV.</string>

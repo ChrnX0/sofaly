@@ -159,8 +159,9 @@ object Dns {
 
     /**
      * Se o DNS fixo parou de funcionar, volta para o Automático — numa TV da família, "DNS fora do ar" = "internet
-     * quebrada", e o Android não volta sozinho (ver [testarResolucao]). Só age quando as TRÊS coisas valem: modo é
-     * servidor fixo, a rede Wi-Fi perdeu a validação, e um teste real de resolução falhou (por ~9 s). Guarda qual
+     * quebrada", e o Android não volta sozinho (ver [testarResolucao]). Só age quando as QUATRO coisas valem: modo é
+     * servidor fixo, a rede Wi-Fi perdeu a validação, um teste real de resolução falhou (por ~9 s) e a internet responde
+     * por IP ([internetPorIp]; sem isso é queda da internet, não do DNS). Guarda qual
      * servidor caiu ([servidorQueCaiu]) para a tela de Configurações avisar e para dar para voltar a ele.
      * Chamar fora da thread da tela. Devolve true se trocou.
      */
@@ -178,10 +179,27 @@ object Dns {
         if (caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED)) return false
         // E o que os apps sentem: resolução na rede ativa (pela VPN, se houver). Se ainda resolve, não mexe.
         if (testarResolucao(ctx) != null) return false
+        // Sem internet nenhuma (provedor fora, roteador reiniciando) o DNS fixo também "falha": não é ele o quebrado. Sem
+        // esta conta, toda queda de internet da casa trocava o DNS escolhido (o filtro da família, por ex.) pelo automático
+        // e nada voltava (caça de defeitos 02/12/2026). Só troca se a internet responde por IP, sem DNS.
+        if (!internetPorIp(wifi)) return false
         val trocou = aplicar(ctx, Modo.AUTOMATICO)
         android.util.Log.w("TvLauncher.Dns", "DNS fixo ${e.host} sem resposta; voltei para o automatico (gravou=$trocou)")
         if (trocou) prefs(ctx).edit().putString(CHAVE_CAIU, e.host).apply()
         return trocou
+    }
+
+    /** Endereços públicos conhecidos (IP, sem DNS) e as portas: um responder basta para dizer "a internet está de pé". */
+    private val SEM_DNS = listOf(byteArrayOf(1, 1, 1, 1) to 443, byteArrayOf(8, 8, 8, 8) to 53, byteArrayOf(9, 9, 9, 9) to 443)
+
+    /** A internet responde pela [rede] sem passar pelo DNS? Abre (e fecha) uma conexão TCP com um IP público. Faz rede. */
+    private fun internetPorIp(rede: android.net.Network): Boolean = SEM_DNS.any { (ip, porta) ->
+        runCatching {
+            rede.socketFactory.createSocket().use { s ->
+                s.connect(java.net.InetSocketAddress(java.net.InetAddress.getByAddress(ip), porta), 3_000)
+                true
+            }
+        }.getOrDefault(false)
     }
 
     /** O servidor fixo que falhou e foi trocado pelo automático (null = nenhum). Some quando se escolhe outro DNS. */

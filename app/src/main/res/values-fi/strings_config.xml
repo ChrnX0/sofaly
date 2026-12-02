@@ -125,6 +125,8 @@
     <string name="cl_carregando_apps">Ladataan sovelluksia…</string>
     <string name="cl_vpn_nao_fixa">launcher ei kiinnitä VPN:ää</string>
     <string name="cl_vpn_sempre_ativa">%1$s, aina päällä</string>
+    <string name="cl_vpn_precisa_dono">vaatii, että käynnistin on television omistaja (Device Owner)</string>
+    <string name="cl_vpn_recusou">%1$s ei suostunut olemaan aina päällä</string>
     <string name="cl_painel_navegador">Selainpaneeli</string>
     <string name="cl_painel_defina">aseta alla PIN kytkeäksesi sen päälle</string>
     <string name="cl_painel_desligou">sammui itsestään: liian monta väärää PIN-koodia</string>

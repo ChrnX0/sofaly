@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_title">TV in diretta ufficiale</string>
+    <string name="live_tv_sub">Trasmissioni pubblicate dalle emittenti stesse</string>
+    <string name="live_now">In diretta ora</string>
+    <string name="live_off">Non in onda ora</string>
+    <string name="live_checking">Controllo…</string>
+    <string name="live_via_youtube">Diretta ufficiale su YouTube</string>
+    <string name="live_via_direct">Segnale ufficiale</string>
+</resources>

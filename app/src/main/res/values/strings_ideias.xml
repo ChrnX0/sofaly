@@ -37,9 +37,9 @@
     <string name="dono_andando">Making the launcher the owner… (up to 1 minute)</string>
     <string name="dono_sem_shell">The own shell did not answer. Pair it in Settings › System › Advanced › Launcher shell.</string>
     <string name="bv_dev">Turn on developer options</string>
-    <string name="bv_dev_det">In About, go down to "Android TV OS build" and press OK 7 times. Then come back here.</string>
+    <string name="bv_dev_det">In About, go down to \"Android TV OS build\" and press OK 7 times. Then come back here.</string>
     <string name="bv_parear">Pair the launcher with the TV</string>
-    <string name="bv_parear_det">Opens Developer options: turn on "Wireless debugging" and open "Pair device with pairing code". The launcher reads the code by itself.</string>
+    <string name="bv_parear_det">Opens Developer options: turn on \"Wireless debugging\" and open \"Pair device with pairing code\". The launcher reads the code by itself.</string>
     <string name="bv_dono">Make the launcher the device owner</string>
     <string name="bv_dono_det">Hides apps, pins HOME and blocks stop or clear. Google turns off for a few seconds; the account stays.</string>
     <string name="extras_DIARIO_DNS">DNS diary per app (kept on the TV only, 7 days)</string>
