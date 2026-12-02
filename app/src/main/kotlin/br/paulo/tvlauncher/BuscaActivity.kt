@@ -3,7 +3,6 @@ package br.paulo.tvlauncher
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.observer.SofyAnswersTv
 import android.app.Activity
-import android.app.SearchManager
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
@@ -570,7 +569,7 @@ class BuscaActivity : Activity() {
      * busca: abre o app, e o termo fica para a pessoa digitar lá.
      */
     private fun procurarEm(p: BuscaOutrosApps.Pedido) {
-        if (!procurarEm(this, p)) abrirApp(p.destino.pacote)
+        if (!br.paulo.tvlauncher.search.OtherAppSearch.open(this, p)) abrirApp(p.destino.pacote)
     }
 
     private fun hora(ms: Long) = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(ms))
@@ -584,13 +583,5 @@ class BuscaActivity : Activity() {
         fun comGoogleTv(ctx: android.content.Context, apps: Set<String>): Set<String> =
             if (br.paulo.tvlauncher.search.GoogleTvSearch.installed(ctx)) apps + BuscaOutrosApps.PACOTE_GOOGLE_TV else apps
 
-        /** Abre a busca do app do [p] (ação e extra do pedido, pacote fixo). false se o app não atende. */
-        fun procurarEm(ctx: android.content.Context, p: BuscaOutrosApps.Pedido): Boolean {
-            check(BuscaOutrosApps.ACAO == Intent.ACTION_SEARCH && BuscaOutrosApps.ACAO_GLOBAL == SearchManager.INTENT_ACTION_GLOBAL_SEARCH &&
-                BuscaOutrosApps.EXTRA_TERMO == SearchManager.QUERY)
-            val i = Intent(p.acao).setPackage(p.destino.pacote).putExtra(p.extra, p.termo).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            if (i.resolveActivity(ctx.packageManager) == null) { Log.i(TAG, "sem ${p.acao} em ${p.destino.pacote}"); return false }
-            return try { ctx.startActivity(i); true } catch (e: Exception) { Log.w(TAG, "busca em ${p.destino.pacote}: ${e.javaClass.simpleName}"); false }
-        }
     }
 }

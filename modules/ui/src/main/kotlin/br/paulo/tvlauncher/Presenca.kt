@@ -4,13 +4,11 @@ import br.paulo.tvlauncher.resources.R
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
-import android.content.Intent
 import android.os.PowerManager
 import android.util.Log
 import br.paulo.tvlauncher.network.CasaHA
 import br.paulo.tvlauncher.network.UnifiCliente
 import br.paulo.tvlauncher.panel.PainelArmazem
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.settings.Extras
 import org.json.JSONArray
 import org.json.JSONObject
@@ -108,7 +106,7 @@ object Presenca {
     fun definirEscolhidos(ctx: Context, macs: Collection<String>) =
         Extras.definirTexto(ctx, CHAVE_MACS, lerMacs(macs.joinToString(",")).joinToString(","))
 
-    private fun pendente(ctx: Context) = PendingIntent.getBroadcast(ctx, 43, Intent(ctx, PresencaReceiver::class.java),
+    private fun pendente(ctx: Context) = PendingIntent.getBroadcast(ctx, 43, TvScreens.intent(ctx, TvScreens.PRESENCE_RECEIVER),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
     /** Liga (ou desliga) a conferência periódica conforme a chave. Idempotente. */
@@ -140,7 +138,7 @@ object Presenca {
         } catch (e: Exception) { Log.w(TAG, "home assistant: ${e.message}"); null }
         val listaIps = ips(app)
         val rede: Boolean? = if (listaIps.isEmpty()) null
-            else GuardiaoShizuku.comando(app, comandoIps(listaIps), 15_000)?.let { algumVizinho(it) }
+            else TvShell.run(app, comandoIps(listaIps), 15_000)?.let { algumVizinho(it) }
         val antes = p.getLong("ausente_desde", 0L).takeIf { it > 0 }
         val junto = juntar(listOf(unifi, ha, rede))
         // Elevação 10.5/10.6: o último "alguém em casa" fica para o "só se", e quem chega vira gatilho.

@@ -35,12 +35,16 @@ object TvScreens {
     const val CARE_SCREEN = "CuidarTelaActivity"
     /** "Começa em 2 min: … Assistir?" e o "Troque sozinho na hora" dos lembretes da grade (LembretesTv.avisar abre pelo nome). */
     const val REMINDER_SCREEN = "LembreteActivity"
+    /** Serviços de filmes e séries (Trakt, Simkl, MDBList...): o convite da ficha abre já entrando num serviço. */
+    const val MOVIE_SERVICES = "ServicosFilmesActivity"
+    /** Extra do [MOVIE_SERVICES]: o id do serviço em que já entra (Trakt/Simkl: o código grande + QR). */
+    const val MOVIE_SERVICES_EXTRA_SIGN_IN = "entrar"
 
     /** Todas as telas acima (para o teste). */
     val ALL = listOf(
         MAIN, CONFIG, PLAYER, GUEST_WELCOME, APP_QUEUE, PHONE_CAMERA, WAKE_ROUTINE, CONFIRM_ROUTER, WELCOME, MEET_PRO,
         WIDGET_LAYOUT, GAMES, NIGHTLY_BACKUP, ABOUT, BROWSER, SAFE_HOME, SIMPLE_MODE, ALARM_RINGING, ALARMS, HOUSES,
-        CARE_SCREEN, REMINDER_SCREEN,
+        CARE_SCREEN, REMINDER_SCREEN, MOVIE_SERVICES,
     )
 
     /** Receptores do manifesto, pelo mesmo nome de classe (o teste confere que cada um existe e está declarado). */
@@ -63,8 +67,10 @@ object TvScreens {
     const val CARE_RECEIVER = "CuidarReceiver"
     /** Lembretes da grade: o alarme 2 min antes do programa e o pedido de varredura vindo do ":player" (LembretesTv). */
     const val REMINDER_RECEIVER = "LembreteReceiver"
+    /** Presença (quem está em casa): o alarme periódico da Presenca.agendar. */
+    const val PRESENCE_RECEIVER = "PresencaReceiver"
     val RECEIVERS = listOf(SHUTDOWN_RECEIVER, LISTEN_COMMAND_RECEIVER, ADGUARD_PAUSE_RECEIVER, RETROSPECTIVE_RECEIVER, TRIGGER_RECEIVER,
-        PROFILE_SCHEDULE_RECEIVER, ROUTINE_RECEIVER, RECORDING_RECEIVER, CARE_RECEIVER, REMINDER_RECEIVER)
+        PROFILE_SCHEDULE_RECEIVER, ROUTINE_RECEIVER, RECORDING_RECEIVER, CARE_RECEIVER, REMINDER_RECEIVER, PRESENCE_RECEIVER)
 
     /** Serviços do manifesto, pelo mesmo nome de classe. O ouvinte de notificações (TvNotifications.component). */
     const val NOTIFICATION_LISTENER = "OuvinteNotificacoes"
