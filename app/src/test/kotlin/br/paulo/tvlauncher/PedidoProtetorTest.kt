@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.mcp.AiOrigins
 import br.paulo.tvlauncher.player.CanalTv
 import br.paulo.tvlauncher.privilege.Confirmacoes
 import br.paulo.tvlauncher.privilege.Confirmacoes.Modo
@@ -22,5 +23,11 @@ class PedidoProtetorTest {
     @Test fun bloqueadoContinuaBloqueadoESemAbrirNadaNaoMuda() {
         assertEquals(Modo.BLOQUEAR, Confirmacoes.comProtetor(Modo.BLOQUEAR, true, "mcp", true))
         assertEquals(Modo.PERMITIR, Confirmacoes.comProtetor(Modo.PERMITIR, true, "mcp", abreAlgo = false))
+    }
+
+    /** A busca e a voz da HOME rodam na hora (naFrente): o texto da origem não pode mudar sem o PedidoIa saber. */
+    @Test fun origemDaBuscaNaoMuda() {
+        assertEquals("busca", AiOrigins.SEARCH)
+        assertEquals(AiOrigins.SEARCH, BuscaActivity.ORIGEM)
     }
 }

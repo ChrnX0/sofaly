@@ -3,8 +3,8 @@ package br.paulo.tvlauncher.player
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.resources.R
-import br.paulo.tvlauncher.VodActivity
 import br.paulo.tvlauncher.mcp.ComandosIa
 
 /**
@@ -66,7 +66,7 @@ object VodTv {
                 UltimoEpisodio(ep.id, ep.temporada, ep.numero, ep.titulo, ep.extensao, System.currentTimeMillis()))
             PlayerArmazem.definirUltimosEpisodios(app, u)
         }
-        VodActivity.abrir(app, alvo.tipo, alvo.fonteId, alvo.id, alvo.extensao, alvo.titulo, alvo.doComeco)
+        app.startActivity(TvScreens.vodIntent(app, alvo.tipo, alvo.fonteId, alvo.id, alvo.extensao, alvo.titulo, alvo.doComeco))
         return null
     }
 }
