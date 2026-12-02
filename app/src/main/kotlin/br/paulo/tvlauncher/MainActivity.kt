@@ -2373,46 +2373,22 @@ class MainActivity : Activity() {
 
     // ------------------------------------------------------------------ Continuar e Jogar da cruz (18/11/2026)
 
-    /** Uma entrada de app de mídia no Continuar, com a capa já pronta (lida fora da tela). */
-    internal class MidiaCruz(val registro: MidiaRecente.Registro, val capa: Drawable?)
     @Volatile internal var radioCruz: Pair<Radios.Radio, Long>? = null
     @Volatile internal var podcastCruz: Podcasts.Posicao? = null
-    @Volatile internal var midiaCruz: List<MidiaCruz> = emptyList()
+    @Volatile internal var midiaCruz: List<br.paulo.tvlauncher.home.HomeContinue.Media> = emptyList()
     /** O último título de cada app de mídia (para a linha de baixo do app na cruz) e quantos podcasts você segue. */
     @Volatile private var midiaPorApp: Map<String, MidiaRecente.Registro> = emptyMap()
     @Volatile internal var assinadosCruz = 0
 
-    /** Lê, na fila dos apps, o que o Continuar da cruz mostra além de TV/série/filme. */
+    /** Lê, na fila dos apps, o que o Continuar da cruz mostra além de TV/série/filme (HomeContinue, HOME passo 5). */
     private fun lerContinuarCruz() {
-        // Os canais dos apps também alimentam o painel de "Todos os apps" na forma Pastas e canais (B, 22/11/2026).
-        // Barra única (24/11/2026, Paulo: "sim" aos cards com o conteúdo dos apps, como no Projectivy): lê sempre.
-        cartoesApps = br.paulo.tvlauncher.home.AppChannels.ler(this)
-        radioCruz = runCatching { Radios.ultima(this) }.getOrNull()
-        val perfilDados = runCatching { br.paulo.tvlauncher.family.Perfil.chaveDados(this) }.getOrDefault("")
-        midiaPorApp = runCatching { MidiaRecente.validos(MidiaRecente.ler(this), System.currentTimeMillis(), perfilDados).associateBy { it.pacote } }.getOrDefault(emptyMap())
-        assinadosCruz = runCatching { Podcasts.assinaturas(this).size }.getOrDefault(0)
-        podcastCruz = runCatching {
-            Podcasts.continuar(Podcasts.posicoes(this), Podcasts.assinaturas(this).map { it.url }.toSet(), max = 1).firstOrNull()
-        }.getOrNull()
-        val pm = packageManager
-        midiaCruz = runCatching {
-            MidiaRecente.validos(MidiaRecente.ler(this), System.currentTimeMillis(), perfilDados)
-                .filter { r -> pm.getLeanbackLaunchIntentForPackage(r.pacote) != null || pm.getLaunchIntentForPackage(r.pacote) != null }
-                .take(MIDIA_NO_CONTINUAR)
-                .map { r -> MidiaCruz(r, MidiaRecente.capa(this, r.pacote, r.perfil)?.let { capaArredondada(it) }) }
-        }.getOrDefault(emptyList())
-    }
-
-    /** A capa da música/episódio com cantos arredondados (como os ícones), num bitmap nosso. */
-    private fun capaArredondada(b: android.graphics.Bitmap): Drawable {
-        val out = Images.create("MainActivity", b.width, b.height, android.graphics.Bitmap.Config.ARGB_8888)
-        val c = android.graphics.Canvas(out)
-        val raio = minOf(b.width, b.height) * 0.12f
-        val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
-        p.shader = android.graphics.BitmapShader(b, android.graphics.Shader.TileMode.CLAMP, android.graphics.Shader.TileMode.CLAMP)
-        c.drawRoundRect(android.graphics.RectF(0f, 0f, b.width.toFloat(), b.height.toFloat()), raio, raio, p)
-        b.recycle()
-        return android.graphics.drawable.BitmapDrawable(resources, out)
+        val l = br.paulo.tvlauncher.home.HomeContinue.load(this, MIDIA_NO_CONTINUAR)
+        cartoesApps = l.appCards
+        radioCruz = l.radio
+        midiaPorApp = l.mediaByApp
+        assinadosCruz = l.followedPodcasts
+        podcastCruz = l.podcast
+        midiaCruz = l.media
     }
 
     /** Os jogos visíveis na TV (instalados por você ou sempre mostrados), sem os ocultos e os da visita. */
