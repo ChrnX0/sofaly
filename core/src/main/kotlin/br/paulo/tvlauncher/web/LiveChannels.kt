@@ -61,6 +61,8 @@ object LiveChannels {
         Channel("cbs-news", "CBS News 24/7", "UC8p1vwvWtl6T73JiExfWs1g", "CBSNews"),
         Channel("nbc-news-now", "NBC News NOW", "UCeY0bbntWzzVIaj2z3QigXg", "NBCNews"),
         Channel("bloomberg", "Bloomberg Television", "UCIALMKvObZNtJ6AmdCLP7Lg", "markets"),
+        Channel("rtve-noticias", "RTVE Noticias (Espanha)", "UC7QZIf0dta-XPXsp9Hv4dTw", "RTVEnoticias"),
+        Channel("tv5monde", "TV5MONDE", "UCJsZHPR1jqKu-soDmKNMBFg", "tv5monde"),
         Channel("africanews", "Africanews", "UC1_E8NeF5QHY2dtdLRBCCLA", "africanews"),
         Channel("nasa", "NASA", "UCLA_DiR1FfKNvjuUpBHmylQ", "nasa", embeds = false),
         // TV Câmara: a Câmara dos Deputados libera a retransmissão ao vivo do sinal dela sob CC BY 4.0 (camara.leg.br/tv/562840-t),
