@@ -65,6 +65,16 @@ object SofyLessons {
          * nem a área: é ele que a Sofy acompanha. Em sombra; o conserto é no desenho.
          */
         HOME_DRAW_COST_UP(null),
+        /**
+         * Modo infantil do navegador: um site fora da lista terminou de carregar sem o navegador ter parado (#935: o envio
+         * de formulário, POST, não passava pelo filtro). Vem do processo :browser pelo barramento, sem o endereço.
+         */
+        KIDS_SITE_LOADED(null),
+        /**
+         * VPN da casa: o mesmo app recusou o "sempre ativa" duas vezes seguidas (#933: a escolha voltava e o OK caía no
+         * mesmo app, sem chegar aos outros nem a "nenhuma"). Em sombra.
+         */
+        VPN_SAME_REFUSAL(null),
     }
 
     /** Códigos do PackageInstaller (copiados para esta parte ser pura; os valores são da API pública e não mudam). */
@@ -153,6 +163,22 @@ object SofyLessons {
     /** O resumo da HOME para o detalhe: só os tipos de defeito e quantos (o texto da HOME tem nomes da casa). */
     fun screenDetail(defects: List<String>): String =
         defects.groupingBy { it }.eachCount().entries.sortedBy { it.key }.joinToString(", ") { "${it.key.lowercase()} ${it.value}" }
+
+    // ---------------------------------------------------------------- avisos simples do barramento
+
+    /** Eventos do barramento que já são a lição (vêm de outro processo, que não pode gravar o livro). */
+    val BUS_LESSONS = mapOf("kids_site_loaded" to Lesson.KIDS_SITE_LOADED)
+
+    fun busLessons(events: List<SofyBus.Event>): List<Pair<Long, Lesson>> =
+        events.filter { it.source == SofyBus.Source.SOFY }.mapNotNull { e -> BUS_LESSONS[e.kind]?.let { e.at to it } }
+
+    // ---------------------------------------------------------------- VPN: o mesmo app recusando de novo (#933)
+
+    const val VPN_REPEAT_MS = 10 * 60_000L
+
+    /** A tentativa nova repete a última recusa (mesmo app, recusou, dentro de 10 min)? */
+    fun vpnStuck(lastRefused: String, lastAt: Long, pkg: String, pinned: Boolean, now: Long): Boolean =
+        !pinned && pkg.isNotEmpty() && pkg == lastRefused && now - lastAt in 0 until VPN_REPEAT_MS
 
     // ---------------------------------------------------------------- painel: mudança sem PIN (#931)
 

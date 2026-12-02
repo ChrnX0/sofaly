@@ -149,6 +149,9 @@ class BrowserActivity : Activity() {
     private fun prefsKids() = getSharedPreferences("browser_kids", MODE_PRIVATE)
 
     /** No modo infantil, só abre site da lista dos pais; os outros mostram o aviso e os pais liberam com o PIN. */
+    /** O último endereço que o modo infantil parou no começo (o onPageFinished dele não é furo). */
+    private var paradoEm = ""
+
     private fun bloqueadoParaCrianca(url: String): Boolean = infantil && !BrowserKids.allows(sitesLiberados, url)
 
     private fun avisarSiteNaoLiberado(url: String) {
@@ -205,6 +208,7 @@ class BrowserActivity : Activity() {
             // formulário de um site liberado que envia para outro site abria sem pergunta). about:blank e outros
             // esquemas não passam por aqui como site, senão o próprio about:blank de volta entraria em laço.
             if (BrowserRules.allowed(url) && bloqueadoParaCrianca(url)) {
+                paradoEm = url
                 v.stopLoading()
                 if (v.canGoBack()) v.goBack() else v.loadUrl("about:blank")
                 avisarSiteNaoLiberado(url)
@@ -222,7 +226,13 @@ class BrowserActivity : Activity() {
         }
 
         override fun onPageFinished(v: WebView, url: String) {
-            if (BrowserRules.allowed(url) && bloqueadoParaCrianca(url)) return   // a página parada acima não entra no histórico
+            if (BrowserRules.allowed(url) && bloqueadoParaCrianca(url)) {
+                // Sofy (lição do #935): site fora da lista que terminou sem ter sido parado é o filtro furado. Vai pelo
+                // barramento (este é o processo :browser, que não grava o livro da Sofy), sem o endereço.
+                if (url != paradoEm) br.paulo.tvlauncher.observer.SofyBusTv.emit(applicationContext,
+                    br.paulo.tvlauncher.observer.SofyBus.Source.SOFY, "kids_site_loaded", ok = false)
+                return   // a página parada acima não entra no histórico
+            }
             procurarVideoNaPagina(v); guardarNoHistorico(url, v.title.orEmpty())
         }
         
