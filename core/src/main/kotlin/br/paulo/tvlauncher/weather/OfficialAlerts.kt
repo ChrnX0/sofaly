@@ -189,17 +189,20 @@ object NwsAlerts : AlertSource {
     private fun aviso(f: JSONObject): OfficialAlert? {
         val p = f.getJSONObject("properties")
         if (p.optString("status") != "Actual" || p.optString("messageType") == "Cancel") return null
-        val inicio = hora(p.optString("onset", "").ifEmpty { p.optString("effective", "") }) ?: return null
-        val fim = hora(p.optString("ends", "").ifEmpty { p.optString("expires", "") }) ?: return null
+        val inicio = hora(txt(p, "onset").ifEmpty { txt(p, "effective") }) ?: return null
+        val fim = hora(txt(p, "ends").ifEmpty { txt(p, "expires") }) ?: return null
         val areas = GeoAreas.fromGeometry(f.optJSONObject("geometry"))
         return OfficialAlert(
             source = name, id = p.getString("id"), title = p.getString("event").trim(), level = nivel(p.optString("severity")),
             startMs = inicio, endMs = fim,
-            risks = listOf(p.optString("description", "").trim()).filter { it.isNotEmpty() },
-            instructions = listOf(p.optString("instruction", "").trim()).filter { it.isNotEmpty() },
+            risks = listOf(txt(p, "description").trim()).filter { it.isNotEmpty() },
+            instructions = listOf(txt(p, "instruction").trim()).filter { it.isNotEmpty() },
             areas = areas, preFiltered = areas.isEmpty(),
         )
     }
+
+    /** `"ends": null` na NWS é comum; o org.json do Android devolve o TEXTO "null" em optString, então confere antes. */
+    private fun txt(o: JSONObject, k: String) = if (o.isNull(k)) "" else o.optString(k, "")
 
     internal fun nivel(s: String) = when (s) {
         "Extreme" -> AlertLevel.EXTREME
