@@ -143,6 +143,12 @@ object SofyLessonsTv {
         if (pinned) { vpnRefused = ""; vpnRefusedAt = 0L } else { vpnRefused = pkg; vpnRefusedAt = now }
     }
 
+    /** As listas guardadas que pularam itens desde a última vez ([StoreSkips]); chamar no autoexame. */
+    fun scanStores(ctx: Context) {
+        val d = SofyLessons.skipsDetail(StoreSkips.drain())
+        if (d.isNotEmpty()) note(ctx, SofyLessons.Lesson.STORE_ITEM_SKIPPED, d)
+    }
+
     fun json(ctx: Context): JSONObject = SofyLessons.toJson(read(ctx))
     fun report(ctx: Context): String = SofyLessons.report(read(ctx))
 }
