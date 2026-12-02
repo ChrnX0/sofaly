@@ -6,6 +6,7 @@ import br.paulo.tvlauncher.mcp.McpSchema.s
 import br.paulo.tvlauncher.TvNotice
 import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.TvOwner
+import br.paulo.tvlauncher.TvShell
 import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
@@ -31,7 +32,6 @@ import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.panel.PainelArquivos
 import br.paulo.tvlauncher.panel.PainelControle
 import br.paulo.tvlauncher.privilege.Confirmacoes
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
 import br.paulo.tvlauncher.txt
 import java.io.File
@@ -193,7 +193,7 @@ object McpPoder {
         } else texto
         if (ascii != null) {
             val arg = McpPoderRegras.textoParaInput(ascii) ?: throw McpProtocolo.ErroFerramenta("nada para digitar sem acento")
-            GuardiaoShizuku.comando(app, "input text '$arg'") ?: throw McpProtocolo.ErroFerramenta("o shell do launcher não respondeu")
+            TvShell.run(app, "input text '$arg'") ?: throw McpProtocolo.ErroFerramenta("o shell do launcher não respondeu")
         }
         if (a.optBoolean("enviar")) PainelControle.tecla(app, "entrar", pelaIa = true)
         return "ok$aviso"
