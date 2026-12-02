@@ -59,6 +59,7 @@ import br.paulo.tvlauncher.home.FundoVivo
 import br.paulo.tvlauncher.home.Grade
 import br.paulo.tvlauncher.home.HomeCardsTv
 import br.paulo.tvlauncher.home.HomeCruz
+import br.paulo.tvlauncher.home.HomeAppArt
 import br.paulo.tvlauncher.home.HomeAppLoader
 import br.paulo.tvlauncher.home.HomeAppLoader.Item
 import br.paulo.tvlauncher.home.IconeApp
@@ -1739,12 +1740,8 @@ class MainActivity : Activity() {
     }
 
     /** Lê o banner (ou a cor do ícone) de um app. Roda em qualquer thread; o resultado vai para [capas]. */
-    private fun lerCapa(pacote: String, icone: Drawable?): Pair<Bitmap?, IntArray> {
-        val b = CapaFoco.banner(packageManager, pacote)?.let { runCatching { CapaFoco.bitmapReduzido(it) }.getOrNull() }
-        val ic = icone ?: runCatching { Images.systemIcon("MainActivity", packageManager, pacote) }.getOrNull()
-        val cores = ic?.let { runCatching { CapaFoco.corDoIcone(it) }.getOrNull() } ?: intArrayOf(0xFF2C2C29.toInt(), Estilo.FUNDO)
-        return (b to cores).also { capas[pacote] = it }
-    }
+    private fun lerCapa(pacote: String, icone: Drawable?): Pair<Bitmap?, IntArray> =
+        HomeAppArt.cover(this, pacote, icone).also { capas[pacote] = it }   // HomeAppArt (HOME passo 2)
 
     internal fun mostrarCapaDoApp(pacote: String, icone: Drawable?) {
         capaPedida = pacote
@@ -2110,65 +2107,11 @@ class MainActivity : Activity() {
      */
     private fun prepararIconeCruz(item: Item) {
         if (cruz == null || iconeCruzApp[item.pacote]?.first == estiloAppCruz) return
-        val d = resources.displayMetrics.density
-        val l = (HomeCruz.ICONE_L * d).toInt()
-        val bmp: Bitmap? = runCatching {
-            when (estiloAppCruz) {
-                LayoutHome.IconeAppCruz.BANNER -> {
-                    val a = l * 9 / 16
-                    val out = Images.create("MainActivity", l, a, Bitmap.Config.ARGB_8888)
-                    val c = android.graphics.Canvas(out)
-                    val raio = 10f * d
-                    val forma = android.graphics.Path().apply { addRoundRect(android.graphics.RectF(0f, 0f, l.toFloat(), a.toFloat()), raio, raio, android.graphics.Path.Direction.CW) }
-                    c.clipPath(forma)
-                    val capa = capas[item.pacote]
-                    // Ícone de pacote (ou trocado à mão): vence o banner do app, numa placa da moldura da cruz.
-                    val doPacote = if (item.pacote in iconeDePacote) CustomIcons.icone(this, item.pacote, null) else null
-                    val banner = capa?.first
-                    if (doPacote != null) {
-                        c.drawColor(0xFF1C1C1A.toInt())
-                        val brilho = android.graphics.Paint().apply {
-                            shader = android.graphics.LinearGradient(0f, 0f, 0f, a.toFloat(), 0x1FFFFFFF, 0x00FFFFFF, android.graphics.Shader.TileMode.CLAMP)
-                        }
-                        c.drawRect(0f, 0f, l.toFloat(), a.toFloat(), brilho)
-                        val t = (a * 0.68f).toInt()
-                        doPacote.setBounds((l - t) / 2, (a - t) / 2, (l + t) / 2, (a + t) / 2)
-                        doPacote.draw(c)
-                    } else if (banner != null && !banner.isRecycled) {
-                        // corte central, como a capa grande (CapaFoco): preenche o 16:9 sem deformar
-                        val esc = maxOf(l.toFloat() / banner.width, a.toFloat() / banner.height)
-                        val w = banner.width * esc; val h = banner.height * esc
-                        c.drawBitmap(banner, null, android.graphics.RectF((l - w) / 2, (a - h) / 2, (l + w) / 2, (a + h) / 2),
-                            android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG))
-                    } else {
-                        val cores = capa?.second ?: intArrayOf(0xFF2C2C29.toInt(), Estilo.FUNDO)
-                        c.drawColor(cores[0])
-                        val t = (a * 0.72f).toInt()
-                        val ic = redondo(item.icone, t)
-                        c.drawBitmap(ic, (l - t) / 2f, (a - t) / 2f, null)
-                        ic.recycle()
-                    }
-                    out
-                }
-                LayoutHome.IconeAppCruz.REDONDO -> redondo(item.icone, (HomeCruz.ICONE_A * d).toInt())
-                LayoutHome.IconeAppCruz.SOLTO -> {
-                    val traco = DesenhoHome.iconeTraco(resources, item.icone, duotom = false)
-                    val t = (HomeCruz.ICONE_A * d).toInt()
-                    if (traco == null) redondo(item.icone, t)
-                    else Images.create("MainActivity", t, t, Bitmap.Config.ARGB_8888).also { traco.setBounds(0, 0, t, t); traco.draw(android.graphics.Canvas(it)) }
-                }
-            }
-        }.getOrNull()
+        // Ícone de pacote (ou trocado à mão): só o banner usa (vence a arte do app); HomeAppArt desenha (HOME passo 2).
+        val doPacote = if (estiloAppCruz == LayoutHome.IconeAppCruz.BANNER && item.pacote in iconeDePacote)
+            CustomIcons.icone(this, item.pacote, null) else null
+        val bmp = HomeAppArt.crossIcon(this, item, estiloAppCruz, capas[item.pacote], doPacote)
         if (bmp != null) iconeCruzApp[item.pacote] = estiloAppCruz to bmp
-    }
-
-    /** O ícone (já do tamanho cheio, DesenhoHome.iconeRedondo) recortado em círculo de [t] px. */
-    private fun redondo(icone: Drawable, t: Int): Bitmap {
-        val out = Images.create("MainActivity", t, t, Bitmap.Config.ARGB_8888)
-        val c = android.graphics.Canvas(out)
-        c.clipPath(android.graphics.Path().apply { addCircle(t / 2f, t / 2f, t / 2f, android.graphics.Path.Direction.CW) })
-        icone.constantState?.newDrawable(resources)?.let { it.setBounds(0, 0, t, t); it.draw(c) }
-        return out
     }
 
     private fun montarCruz(raiz: FrameLayout) {
