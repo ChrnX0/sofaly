@@ -574,7 +574,7 @@ class BuscaActivity : Activity() {
         private const val PEDIDO_VOZ = 41
         private const val TAG = "TvLauncher.Busca"
         /** Origem dos pedidos que a busca faz (3.11), como "painel" na caixa do celular. */
-        const val ORIGEM = "busca"
+        const val ORIGEM = br.paulo.tvlauncher.mcp.AiOrigins.SEARCH
 
         fun comGoogleTv(ctx: android.content.Context, apps: Set<String>): Set<String> =
             if (br.paulo.tvlauncher.search.GoogleTvSearch.installed(ctx)) apps + BuscaOutrosApps.PACOTE_GOOGLE_TV else apps

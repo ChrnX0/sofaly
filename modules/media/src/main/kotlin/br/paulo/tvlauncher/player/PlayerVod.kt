@@ -46,6 +46,9 @@ data class FichaFilme(
 data class Posicao(val ms: Long, val duracao: Long, val quando: Long)
 
 object Vod {
+    /** Tipo do vídeo no player (extra "tipo" da VodActivity e parte da chave das posições, VodActivity.chave): nunca mudar. */
+    const val TYPE_MOVIE = "filme"
+    const val TYPE_EPISODE = "episodio"
     const val MAX_FILMES = 30_000
     const val MAX_POSICOES = 1000             // filmes + episódios; ~60 KB de JSON (era 300; subiu para os "assistidos" durarem)
     const val MAX_INTERESSES = 500

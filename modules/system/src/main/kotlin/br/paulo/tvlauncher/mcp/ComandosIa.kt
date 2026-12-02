@@ -1,17 +1,15 @@
 package br.paulo.tvlauncher.mcp
 
-import br.paulo.tvlauncher.Desligamento
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Timer
 import br.paulo.tvlauncher.alarm.Despertador
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.Mural
 import br.paulo.tvlauncher.family.Recado
-import br.paulo.tvlauncher.network.CasaHA
-import br.paulo.tvlauncher.network.Cenas
+import br.paulo.tvlauncher.network.HomeAssistantRules
+import br.paulo.tvlauncher.network.SceneNames
 import br.paulo.tvlauncher.player.CanalBusca
 import br.paulo.tvlauncher.player.VodBusca
-import br.paulo.tvlauncher.settings.FiltroNoturno
 import br.paulo.tvlauncher.txt
 import org.json.JSONArray
 import org.json.JSONObject
@@ -50,7 +48,7 @@ object ComandosIa {
         "descer" to Texto("Diminuir o volume", R.string.l72_vol_descer), "mudo" to Texto("Ligar/desligar o mudo", R.string.l72_vol_mudo))
     val MIDIA = mapOf("pausar" to Texto("Pausar", R.string.l72_midia_pausar), "tocar" to Texto("Continuar tocando", R.string.l72_midia_tocar),
         "proxima" to Texto("Próximo", R.string.l72_midia_proxima), "anterior" to Texto("Anterior", R.string.l72_midia_anterior))
-    /** Casa (11/11/2026, ideia grande 1): o mesmo catálogo fechado do [CasaHA.servico] (luz, tomada, cortina, cena...). */
+    /** Casa (11/11/2026, ideia grande 1): o mesmo catálogo fechado do [HomeAssistantRules.service] (luz, tomada, cortina, cena...). */
     val CASA = mapOf("ligar" to Texto("Ligar", R.string.l72_casa_ligar), "desligar" to Texto("Desligar", R.string.l72_casa_desligar),
         "alternar" to Texto("Alternar", R.string.l72_casa_alternar))
     const val MAX_TIMER_MIN = 240
@@ -71,7 +69,7 @@ object ComandosIa {
      * Texto visível das ações novas (strings_acoes.xml em values e values-pt, no idioma da TV). Nos testes do computador não há
      * Context: devolve "#id", e os testes conferem o tipo da ação, não a frase.
      */
-    internal fun t(id: Int, vararg a: Any): String = try { txt(id, *a) } catch (e: Throwable) { "#$id" }
+    fun t(id: Int, vararg a: Any): String = try { txt(id, *a) } catch (e: Throwable) { "#$id" }
 
     /** Como [t], mas sem Context (testes do computador) devolve o português [pt] já formatado, e não "#id". */
     internal fun tp(id: Int, pt: String, vararg a: Any): String = try { txt(id, *a) } catch (e: Throwable) { pt.format(*a) }
@@ -94,7 +92,7 @@ object ComandosIa {
                 else tp(R.string.l72_canal, "Colocar no canal %1${'$'}d (%2${'$'}s)", numero, nomeCanal))
         /** [texto] = a resposta do guia ("X agora: ... Depois: ..."), preenchida pelo CanalBusca.resolver. */
         class OQuePassa(val pedido: String, val texto: String = "") : Acao(texto.ifEmpty { tp(R.string.l72_o_que_passa, "Ver o que passa em %1${'$'}s", pedido) })
-        /** Um aparelho do Home Assistant ([CasaHA]): junta a casa às cenas ("Cinema" apaga a luz e abre o app). */
+        /** Um aparelho do Home Assistant (CasaHA): junta a casa às cenas ("Cinema" apaga a luz e abre o app). */
         class Casa(val entidade: String, val acao: String) : Acao(tp(R.string.l72_casa, "%1${'$'}s %2${'$'}s (casa)", CASA.getValue(acao).toString(), entidade.substringAfter('.').replace('_', ' ')))
 
         // ---- ideia 2 (14/11/2026): o que já existia na TV por outro caminho (painel, voz), agora no catálogo.
@@ -103,13 +101,13 @@ object ComandosIa {
         /** O timer da cozinha ([br.paulo.tvlauncher.Timer]): um só por vez, um novo substitui o anterior. */
         class Timer(val minutos: Int, val nome: String) :
             Acao(if (nome.isEmpty()) t(R.string.acao_timer, minutos) else t(R.string.acao_timer_nome, minutos, nome))
-        /** Timer de sono ([Desligamento]). [minutos] = 0 cancela o que estiver marcado. */
+        /** Timer de sono (Desligamento). [minutos] = 0 cancela o que estiver marcado. */
         class DesligarEm(val minutos: Int) :
             Acao(if (minutos == 0) t(R.string.acao_desligar_cancelar) else t(R.string.acao_desligar_em, minutos))
         /** Película âmbar AGORA, até a próxima virada do horário ([br.paulo.tvlauncher.settings.FiltroNoturno.forcar]). */
         class FiltroNoturno(val ligado: Boolean) :
             Acao(t(if (ligado) R.string.acao_filtro_ligar else R.string.acao_filtro_desligar))
-        /** Roda outra cena pelo nome. Uma cena não pode conter esta ação ([Cenas.criar] recusa): nada de cena em cadeia. */
+        /** Roda outra cena pelo nome. Uma cena não pode conter esta ação (Cenas.criar recusa): nada de cena em cadeia. */
         class RodarCena(val cena: String) : Acao(t(R.string.acao_rodar_cena, cena))
         /** Um item no mural do protetor ([Mural]): lista de compras ou recado fixo. */
         class Mural(val lista: br.paulo.tvlauncher.family.Mural.Lista, val texto: String) :
@@ -277,10 +275,10 @@ object ComandosIa {
                 else if (tipo == "tocar_canal") Acao.TocarCanal(c) else Acao.OQuePassa(c)
             }
             "casa" -> {
-                // Só os domínios e serviços do CasaHA.servico (o mesmo catálogo de casa_acionar). Nada de serviço livre.
+                // Só os domínios e serviços do HomeAssistantRules.service (o mesmo catálogo de casa_acionar). Nada de serviço livre.
                 val e = o.optString("entidade").trim(); val a = o.optString("acao")
                 if (a !in CASA) return "casa: ação \"${a.take(20)}\" não existe"
-                if (CasaHA.servico(e, a) == null) "casa: \"${e.take(60)}\" não é aparelho aceito, ou a ação não vale para ele" else Acao.Casa(e, a)
+                if (HomeAssistantRules.service(e, a) == null) "casa: \"${e.take(60)}\" não é aparelho aceito, ou a ação não vale para ele" else Acao.Casa(e, a)
             }
             "recado" -> {
                 val txt = br.paulo.tvlauncher.family.Recado.limpar(o.optString("texto")) ?: return "recado: texto vazio ou longo demais"
@@ -300,7 +298,7 @@ object ComandosIa {
             }
             "rodar_cena" -> {
                 val c = o.optString("cena").trim()
-                if (Cenas.nomeValido(c)) Acao.RodarCena(c) else "rodar_cena: nome de cena inválido"
+                if (SceneNames.valid(c)) Acao.RodarCena(c) else "rodar_cena: nome de cena inválido"
             }
             "mural" -> {
                 val l = br.paulo.tvlauncher.family.Mural.lista(o.optString("lista")) ?: return "mural: lista compras ou recados"

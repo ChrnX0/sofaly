@@ -1,6 +1,5 @@
 package br.paulo.tvlauncher.player
 
-import br.paulo.tvlauncher.VodActivity
 import br.paulo.tvlauncher.mcp.ComandosIa
 
 /**
@@ -14,7 +13,7 @@ import br.paulo.tvlauncher.mcp.ComandosIa
 object VodBusca {
     const val MAX_RECENTES = 5
 
-    /** O que abrir no player ([VodActivity]). [episodio] e [serieChave] só nas séries (para gravar o último aberto). */
+    /** O que abrir no player (VodActivity). [episodio] e [serieChave] só nas séries (para gravar o último aberto). */
     class Alvo(
         val tipo: String, val fonteId: String, val id: String, val extensao: String, val titulo: String,
         val doComeco: Boolean, val serieChave: String = "", val episodio: Episodio? = null,
@@ -62,10 +61,10 @@ object VodBusca {
     }
 
     fun alvoFilme(f: Filme): Alvo =
-        Alvo(VodActivity.TIPO_FILME, f.fonteId, f.id, f.extensao, Vod.nomeLimpo(f.nome), doComeco = false)
+        Alvo(Vod.TYPE_MOVIE, f.fonteId, f.id, f.extensao, Vod.nomeLimpo(f.nome), doComeco = false)
 
     fun alvoEpisodio(s: Serie, ep: Episodio, doComeco: Boolean): Alvo =
-        Alvo(VodActivity.TIPO_EPISODIO, s.fonteId, ep.id, ep.extensao, "${Vod.nomeLimpo(s.nome)} · ${ep.rotulo}", doComeco, s.chave, ep)
+        Alvo(Vod.TYPE_EPISODE, s.fonteId, ep.id, ep.extensao, "${Vod.nomeLimpo(s.nome)} · ${ep.rotulo}", doComeco, s.chave, ep)
 
     /**
      * Troca as ações de Filmes e Séries do plano pelas resolvidas (com [Alvo]) ou as recusa com o motivo. [frase] monta

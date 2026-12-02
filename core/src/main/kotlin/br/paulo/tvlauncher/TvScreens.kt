@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 
@@ -39,12 +40,27 @@ object TvScreens {
     const val MOVIE_SERVICES = "ServicosFilmesActivity"
     /** Extra do [MOVIE_SERVICES]: o id do serviço em que já entra (Trakt/Simkl: o código grande + QR). */
     const val MOVIE_SERVICES_EXTRA_SIGN_IN = "entrar"
+    /** Telas que o catálogo da IA abre (abrir_tela: previsao, agenda; o resto já está acima). */
+    const val FORECAST = "PrevisaoActivity"
+    const val CALENDAR = "CalendarioActivity"
+    /** A confirmação na TV de um pedido da IA (PedidoIa.mostrar e a notificação do PedidoPendente). */
+    const val CONFIRM_AI = "ConfirmarIaActivity"
+    /** Extra do [CONFIRM_AI]: o id do pedido que espera o OK (ConfirmarIaActivity.EXTRA_ID aponta para cá). */
+    const val CONFIRM_AI_EXTRA_ID = "pedido_ia"
+    /** O player de Filmes e Séries (o catálogo da IA toca um título pelo nome: VodTv.tocar). Extras em [vodIntent]. */
+    const val VOD = "VodActivity"
+    const val VOD_EXTRA_TYPE = "tipo"
+    const val VOD_EXTRA_SOURCE = "fonte"
+    const val VOD_EXTRA_ID = "id"
+    const val VOD_EXTRA_EXT = "ext"
+    const val VOD_EXTRA_TITLE = "titulo"
+    const val VOD_EXTRA_FROM_START = "do_comeco"
 
     /** Todas as telas acima (para o teste). */
     val ALL = listOf(
         MAIN, CONFIG, PLAYER, GUEST_WELCOME, APP_QUEUE, PHONE_CAMERA, WAKE_ROUTINE, CONFIRM_ROUTER, WELCOME, MEET_PRO,
         WIDGET_LAYOUT, GAMES, NIGHTLY_BACKUP, ABOUT, BROWSER, SAFE_HOME, SIMPLE_MODE, ALARM_RINGING, ALARMS, HOUSES,
-        CARE_SCREEN, REMINDER_SCREEN, MOVIE_SERVICES,
+        CARE_SCREEN, REMINDER_SCREEN, MOVIE_SERVICES, FORECAST, CALENDAR, CONFIRM_AI, VOD,
     )
 
     /** Receptores do manifesto, pelo mesmo nome de classe (o teste confere que cada um existe e está declarado). */
@@ -96,6 +112,17 @@ object TvScreens {
 
     /** Intent explícita para a tela [screen] deste app (igual a `Intent(ctx, Tela::class.java)`). */
     fun intent(ctx: Context, screen: String): Intent = Intent().setClassName(ctx, className(screen))
+
+    /**
+     * O pedido do player de Filmes e Séries para um título (era o VodActivity.intent; a VodActivity usa este também,
+     * então um extra novo não falta a quem abre pelo nome). Aberto de fora de uma tela (pedido do catálogo de ações,
+     * 14/11/2026), o Android exige tarefa nova.
+     */
+    fun vodIntent(ctx: Context, type: String, sourceId: String, id: String, ext: String, title: String, fromStart: Boolean): Intent =
+        intent(ctx, VOD)
+            .putExtra(VOD_EXTRA_TYPE, type).putExtra(VOD_EXTRA_SOURCE, sourceId).putExtra(VOD_EXTRA_ID, id)
+            .putExtra(VOD_EXTRA_EXT, ext).putExtra(VOD_EXTRA_TITLE, title).putExtra(VOD_EXTRA_FROM_START, fromStart)
+            .apply { if (ctx !is Activity) addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
 
     /** [a] é a tela [screen]? (o `a is Tela` de quem não enxerga a classe) */
     fun isScreen(a: Any, screen: String): Boolean = a.javaClass.name == className(screen)

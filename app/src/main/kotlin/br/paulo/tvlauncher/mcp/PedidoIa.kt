@@ -10,18 +10,12 @@ import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
 import android.view.KeyEvent
-import br.paulo.tvlauncher.AlarmesActivity
-import br.paulo.tvlauncher.BuscaActivity
-import br.paulo.tvlauncher.CalendarioActivity
 import br.paulo.tvlauncher.Config
-import br.paulo.tvlauncher.ConfigLauncherActivity
 import br.paulo.tvlauncher.ConfirmacoesTv
-import br.paulo.tvlauncher.ConfirmarIaActivity
 import br.paulo.tvlauncher.Desligamento
 import br.paulo.tvlauncher.Fundo
-import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.PluginTilesTv
-import br.paulo.tvlauncher.PrevisaoActivity
+import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.TvScreensaver
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Timer
@@ -100,7 +94,7 @@ object PedidoIa {
      * se não deu para começar). Com "Permitir" nas Confirmações (o padrão da Sala) roda na hora.
      */
     /** Quem pediu está na frente da TV (voz, busca da HOME): o "não fiz" aparece na tela, ninguém lê o ver_pedido. */
-    private fun naFrente(origem: String) = origem == CanalTv.ORIGEM_VOZ || origem == BuscaActivity.ORIGEM
+    private fun naFrente(origem: String) = origem == CanalTv.ORIGEM_VOZ || origem == AiOrigins.SEARCH
 
     fun propor(ctx: Context, fraseCrua: String?, origem: String, acoesJson: String): Pedido {
         val app = ctx.applicationContext
@@ -144,7 +138,7 @@ object PedidoIa {
                     else {
                         responder(app, p.id, true)
                         TvNotice.quick(app, if (origem == CanalTv.ORIGEM_VOZ) app.getString(R.string.pi_pedido_voz)
-                            else if (origem == CaixaComandoTv.ORIGEM || origem == BuscaActivity.ORIGEM) app.getString(R.string.cc_aviso_titulo) else "Claude",plano.acoes.joinToString(", ") { it.descricao })
+                            else if (origem == CaixaComandoTv.ORIGEM || origem == AiOrigins.SEARCH) app.getString(R.string.cc_aviso_titulo) else "Claude",plano.acoes.joinToString(", ") { it.descricao })
                     }
                 }
             } catch (e: Exception) {
@@ -181,8 +175,8 @@ object PedidoIa {
             // A pergunta precisa aparecer: atrás do protetor ninguém veria. Fechar o protetor aqui só mostra a pergunta;
             // nada roda sem o OK (e sem resposta em 3 min, vira notificação).
             TvScreensaver.closeIfOpen()
-            app.startActivity(Intent(app, ConfirmarIaActivity::class.java)
-                .putExtra(ConfirmarIaActivity.EXTRA_ID, p.id)
+            app.startActivity(TvScreens.intent(app, TvScreens.CONFIRM_AI)
+                .putExtra(TvScreens.CONFIRM_AI_EXTRA_ID, p.id)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
         } catch (e: Exception) {
             p.situacao = Situacao.ERRO; p.mensagem = "não consegui abrir a confirmação na TV"
@@ -243,15 +237,15 @@ object PedidoIa {
                 app.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             }
             is ComandosIa.Acao.AbrirTela -> {
-                val classe = when (a.tela) {
-                    "previsao" -> PrevisaoActivity::class.java
-                    "agenda" -> CalendarioActivity::class.java
-                    "despertador" -> AlarmesActivity::class.java
-                    "configuracoes" -> ConfigLauncherActivity::class.java
-                    else -> MainActivity::class.java
+                val tela = when (a.tela) {
+                    "previsao" -> TvScreens.FORECAST
+                    "agenda" -> TvScreens.CALENDAR
+                    "despertador" -> TvScreens.ALARMS
+                    "configuracoes" -> TvScreens.CONFIG
+                    else -> TvScreens.MAIN
                 }
                 TvScreensaver.closeIfOpen()
-                app.startActivity(Intent(app, classe).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                app.startActivity(TvScreens.intent(app, tela).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             }
             is ComandosIa.Acao.Despertador -> {
                 Despertador.salvar(app, Despertador.Alarme(0, a.hora, a.minuto, a.dias, a.nome, true))

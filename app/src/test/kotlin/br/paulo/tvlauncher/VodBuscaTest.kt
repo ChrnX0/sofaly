@@ -7,6 +7,7 @@ import br.paulo.tvlauncher.player.Filme
 import br.paulo.tvlauncher.player.Posicao
 import br.paulo.tvlauncher.player.Serie
 import br.paulo.tvlauncher.player.UltimoEpisodio
+import br.paulo.tvlauncher.player.Vod
 import br.paulo.tvlauncher.player.VodBusca
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -101,5 +102,11 @@ class VodBuscaTest {
     @Test fun outrasAcoesPassamIntactas() {
         val p = resolver("""{"tipo":"timer","minutos":5},{"tipo":"tocar_titulo","titulo":"duna"}""", dados())
         assertEquals(2, p.acoes.size); assertTrue(p.acoes[0] is ComandosIa.Acao.Timer)
+    }
+
+    /** O tipo vai no extra da VodActivity e na chave das posições salvas: mudar o texto perde onde cada um parou. */
+    @Test fun tiposDeVideoNuncaMudam() {
+        assertEquals("filme", Vod.TYPE_MOVIE); assertEquals("episodio", Vod.TYPE_EPISODE)
+        assertEquals(Vod.TYPE_MOVIE, VodActivity.TIPO_FILME); assertEquals(Vod.TYPE_EPISODE, VodActivity.TIPO_EPISODIO)
     }
 }
