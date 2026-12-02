@@ -757,6 +757,7 @@ class MainActivity : Activity() {
 
     override fun onDestroy() {
         if (TesteHome.aplicar === aplicarTesteHome) TesteHome.aplicar = null
+        br.paulo.tvlauncher.home.PluginWidgetsTv.esquecer()
         desligarPrevia()
         br.paulo.tvlauncher.settings.Extras.parar(this, ouvinteAjuste)
         br.paulo.tvlauncher.settings.BackgroundStyle.proximoFundo = null

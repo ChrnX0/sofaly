@@ -8,6 +8,7 @@ import android.content.Context
 import android.os.SystemClock
 import android.util.Log
 import android.view.Gravity
+import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -243,8 +244,14 @@ object SomNoFone {
             fechar.post { fechar.requestFocus() }
         }
         atualizar()
-        aoMudar = { ouvindoTxt.post { atualizar() } }
-        d.setOnDismissListener { aoMudar = null }
+        val gancho: () -> Unit = { ouvindoTxt.post { atualizar() } }
+        aoMudar = gancho
+        d.setOnDismissListener { if (aoMudar === gancho) aoMudar = null }
+        // O player pode fechar com a janela aberta (sem dismiss): o gancho segurava a tela fechada (caça 02/12/2026).
+        ouvindoTxt.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+            override fun onViewAttachedToWindow(v: View) {}
+            override fun onViewDetachedFromWindow(v: View) { if (aoMudar === gancho) aoMudar = null }
+        })
         d.setContentView(col)
         d.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(0))
         d.show()
