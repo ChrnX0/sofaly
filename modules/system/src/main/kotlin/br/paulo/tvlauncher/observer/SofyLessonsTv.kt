@@ -52,6 +52,7 @@ object SofyLessonsTv {
             }
         }.onFailure { Log.w(TAG, "versão: $it") }
         scanExits(ctx)
+        scanBus(ctx)
     }
 
     /** Lê as saídas de processo novas deste pacote (Android 11+) e anota as que são lição. Barato; chamar fora da tela. */
@@ -74,6 +75,70 @@ object SofyLessonsTv {
             val ate = novas.maxOfOrNull { it.timestamp } ?: b0.exitsSeenUntil
             if (b != b0 || ate != b0.exitsSeenUntil) write(app, b.copy(exitsSeenUntil = maxOf(ate, b0.exitsSeenUntil)))
         }.onFailure { Log.w(TAG, "saídas: $it") }
+    }
+
+    /** Lê o rastro do PIN no barramento desde a última leitura e anota o contador que voltou para trás. */
+    @Synchronized fun scanBus(ctx: Context) {
+        runCatching {
+            val app = ctx.applicationContext
+            val b0 = read(app)
+            val ev = SofyBusTv.events(app)
+            val ate = ev.maxOfOrNull { it.at } ?: return
+            if (ate <= b0.busSeenUntil) return
+            // Relê a janela inteira do esquecimento (o erro anterior pode ser de antes da última leitura); só conta o novo.
+            var b = b0
+            for (pb in SofyLessons.pinWentBack(ev.filter { it.at > b0.busSeenUntil - SofyLessons.PIN_FORGET_MS })) {
+                if (pb.at <= b0.busSeenUntil) continue
+                val d = "${pb.area} ${pb.before}->${pb.now}"
+                b = SofyLessons.note(b, SofyLessons.Lesson.PIN_COUNTER_WENT_BACK, pb.at, d)
+                SofyBusTv.emit(app, SofyBus.Source.SOFY, "lesson_pin_counter_went_back", ok = false, detail = d)
+                ObserverStore.logShadow(app, "lesson", "pin_counter_went_back $d")
+            }
+            for ((at, l) in SofyLessons.busLessons(ev.filter { it.at > b0.busSeenUntil })) {
+                b = SofyLessons.note(b, l, at)
+                SofyBusTv.emit(app, SofyBus.Source.SOFY, "lesson_${l.name.lowercase()}", ok = false)
+                ObserverStore.logShadow(app, "lesson", l.name.lowercase())
+            }
+            write(app, b.copy(busSeenUntil = ate))
+        }.onFailure { Log.w(TAG, "barramento: $it") }
+    }
+
+    /** As rotas do painel que já pediram o PIN, só na memória (volta vazio a cada início: aprende de novo). */
+    @Volatile private var panelLearned: Set<String> = emptySet()
+
+    /**
+     * Cada resposta do painel (PainelWeb.atender). Barato: só olha o corpo das recusas 403. Nunca guarda o corpo, o
+     * caminho inteiro nem quem pediu; o detalhe é método + família da rota.
+     */
+    fun panelSaw(ctx: Context, method: String, path: String, code: Int, body: ByteArray?, elevated: Boolean, requestBody: () -> String?) {
+        val route = SofyLessons.panelRoute(method, path) ?: return
+        val refused = code == 403 && body != null && body.size < 4096 && String(body, Charsets.UTF_8).contains("\"precisaPin\":true")
+        if (!refused && (code !in 200..299 || elevated || route !in panelLearned)) return
+        val hasPin = runCatching { requestBody() }.getOrNull()?.contains("\"pin\"") == true
+        val (_, acusou) = synchronized(this) {
+            SofyLessons.panelSaw(panelLearned, route, code, refused, elevated, hasPin).also { panelLearned = it.first }
+        }
+        if (acusou) note(ctx, SofyLessons.Lesson.PANEL_CHANGE_WITHOUT_PIN, SofyLessons.panelFamily(route))
+    }
+
+    /** Uma rodada da HOME fechou (DesempenhoTv): mediana do issue draw em microssegundos. Chamar fora da tela. */
+    @Synchronized fun drawRound(ctx: Context, issueUs: Int) {
+        runCatching {
+            val app = ctx.applicationContext
+            val (b, detalhe) = SofyLessons.drawRound(read(app), issueUs)
+            write(app, b)
+            if (detalhe != null) note(app, SofyLessons.Lesson.HOME_DRAW_COST_UP, detalhe)
+        }.onFailure { Log.w(TAG, "quadros: $it") }
+    }
+
+    private var vpnRefused = ""
+    private var vpnRefusedAt = 0L
+
+    /** Cada OK na linha da VPN (Configurações > Rede): qual app tentou fixar e se o Android aceitou. */
+    @Synchronized fun vpnTried(ctx: Context, pkg: String, pinned: Boolean) {
+        val now = System.currentTimeMillis()
+        if (SofyLessons.vpnStuck(vpnRefused, vpnRefusedAt, pkg, pinned, now)) note(ctx, SofyLessons.Lesson.VPN_SAME_REFUSAL, "recusou de novo")
+        if (pinned) { vpnRefused = ""; vpnRefusedAt = 0L } else { vpnRefused = pkg; vpnRefusedAt = now }
     }
 
     fun json(ctx: Context): JSONObject = SofyLessons.toJson(read(ctx))

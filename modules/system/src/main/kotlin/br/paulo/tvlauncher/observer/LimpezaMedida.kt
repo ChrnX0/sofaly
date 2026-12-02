@@ -1,13 +1,12 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.TvShell
 import android.app.ActivityManager
 import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.AntesDepois
-import br.paulo.tvlauncher.ConfigLauncherActivity
-import br.paulo.tvlauncher.PlacarActivity
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.privilege.Debloat
 
@@ -76,10 +75,10 @@ object LimpezaMedida {
     }
 
     private fun voltarParaConfig(app: Context) {
-        val comp = "${app.packageName}/${ConfigLauncherActivity::class.java.name}"
+        val comp = "${app.packageName}/${TvScreens.className(TvScreens.CONFIG)}"
         if (TvShell.run(app, "am start -f 0x20000 -n $comp", 5_000) != null) return
         try {
-            app.startActivity(android.content.Intent(app, ConfigLauncherActivity::class.java)
+            app.startActivity(TvScreens.intent(app, TvScreens.CONFIG)
                 .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
         } catch (e: Exception) { Log.w(TAG, "não voltou para as Configurações: $e") }
     }
@@ -99,7 +98,7 @@ object LimpezaMedida {
         val frase = AntesDepois.frase(dif, nomes,
             ctx.getString(R.string.elv_lp_mais_livre), ctx.getString(R.string.elv_lp_menos_livre),
             ctx.getString(R.string.elv_lp_mais_rapido), ctx.getString(R.string.elv_lp_mais_lento),
-            ctx.getString(R.string.elv_lp_igual)) { Placar.tempoTexto(it, PlacarActivity.decimal()) }
+            ctx.getString(R.string.elv_lp_igual)) { Placar.tempoTexto(it, Placar.decimal()) }
         MedidasTv.gravarTexto(ctx, FRASE, frase)
         MedidasTv.anotarAgora(ctx, Placar.Chave.LIMPEZA, dif.memoriaMb)
         Log.i(TAG, "antes/depois: $frase")

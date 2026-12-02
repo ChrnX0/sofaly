@@ -98,12 +98,12 @@ class BoasVindasActivity : Activity() {
         lista.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.bv_ja_usava)),
             LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(20); bottomMargin = dp(4); marginStart = dp(8) })
         lista.addView(linha(getString(R.string.mtv_titulo), getString(R.string.mtv_cfg_det)) {
-            abrir(Intent(this, ReceberTvActivity::class.java))
+            abrir(TvScreens.intent(this, TvScreens.RECEIVE_TV))
         })
         // Só com o login do Google configurado (revisor 26/11): numa TV zerada o id OAuth ainda não existe, e a linha
         // levava a uma tela que só dizia "precisa da conta". Aí sobra "Trazer de outra TV" (ou restaurar pelo painel).
         if (LoginGoogle.configurado(this)) lista.addView(linha(getString(R.string.drv_restaurar), getString(R.string.bv_backup_det)) {
-            abrir(Intent(this, BackupNoturnoActivity::class.java))
+            abrir(TvScreens.intent(this, TvScreens.NIGHTLY_BACKUP))
         })
         setContentView(raiz)
         lista.getChildAt(0)?.requestFocus()
@@ -128,7 +128,7 @@ class BoasVindasActivity : Activity() {
         val comecar = linha(getString(R.string.bv_comecar), getString(R.string.bv_comecar_det)) { HelpOtherHomesActivity.askOnce(this); finish() }
         // Ideia 97 (14/11/2026): sem PIN, a primeira linha (e a que já vem com o foco) é configurar tudo pelo celular.
         if (!PainelArmazem.temPin(this)) lista.addView(linha(getString(R.string.pc_titulo), getString(R.string.pc_linha_det)) {
-            abrir(Intent(this, EntrarPeloQrActivity::class.java))
+            abrir(TvScreens.intent(this, TvScreens.PANEL_QR))
         })
         if (faltam.isNotEmpty()) lista.addView(linha(getString(R.string.bv_perm),
             getString(R.string.bv_perm_det)) { requestPermissions(faltam, PEDIDO) })
@@ -139,7 +139,7 @@ class BoasVindasActivity : Activity() {
         // Para quem cuida (UsoTv.CUIDA): o acesso de longe e a tela fácil para quem mora lá, logo depois do celular.
         if (uso == UsoTv.CUIDA) {
             lista.addView(linha(getString(R.string.uso_cuidar_longe), getString(R.string.uso_cuidar_longe_det)) {
-                abrir(Intent(this, CuidarDeLongeActivity::class.java))
+                abrir(TvScreens.intent(this, TvScreens.CARE_FROM_AFAR))
             })
             if (!ModoSimples.ligado(this)) lista.addView(linha(getString(R.string.uso_cartoes), getString(R.string.uso_cartoes_det)) {
                 Extras.definir(this, Extras.Chave.MODO_SIMPLES, true); montar()
@@ -158,7 +158,7 @@ class BoasVindasActivity : Activity() {
             })
         // As receitas já vêm da pergunta única (T3); trocar de receita fica em Configurações e em "Para quem é esta TV?" abaixo.
         if (uso != UsoTv.SIMPLES) lista.addView(linha(getString(R.string.bv_claude), getString(R.string.bv_claude_det)) {
-            abrir(Intent(this, ConectarClaudeActivity::class.java))
+            abrir(TvScreens.intent(this, TvScreens.CONNECT_CLAUDE))
         })
         // Voltar à pergunta (escolheu errado): a mesma troca também fica em Configurações > Sistema.
         lista.addView(linha(getString(R.string.rec_titulo), getString(R.string.uso_trocar_det, nomeUso(uso))) {

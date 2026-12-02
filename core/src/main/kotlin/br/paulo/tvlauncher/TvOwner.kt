@@ -2,6 +2,7 @@ package br.paulo.tvlauncher
 
 import android.app.admin.DevicePolicyManager
 import android.content.Context
+import android.provider.Settings
 import android.util.Log
 
 /**
@@ -25,6 +26,8 @@ object TvOwner {
         fun applyPolicies(ctx: Context)
         /** Põe a VPN da casa de pé de novo se ela caiu (PrivilegioDO.reforcarVpn). */
         fun reinforceVpn(ctx: Context)
+        /** Aplica a VPN que a família escolheu (HomeVpn) como "sempre ativa" (PrivilegioDO.aplicarVpnDaCasa). true = ficou. */
+        fun applyHomeVpn(ctx: Context): Boolean
     }
 
     @Volatile var owner: Owner? = null
@@ -40,6 +43,37 @@ object TvOwner {
         owner?.setPermission(ctx, pkg, permission, state) ?: false
     fun applyPolicies(ctx: Context) { owner?.applyPolicies(ctx) }
     fun reinforceVpn(ctx: Context) { owner?.reinforceVpn(ctx) }
+    /** Sem o app ligado (testes JVM): false, como um aparelho sem dono. */
+    fun applyHomeVpn(ctx: Context): Boolean = owner?.applyHomeVpn(ctx) ?: false
+
+    /**
+     * Quanto tempo parada a TV leva para entrar no descanso de tela, em ms; Int.MAX_VALUE = nunca. Com
+     * screensaver_activate_on_sleep=1 (fixado pelo dono), o descanso entra quando o sistema "iria dormir", então este
+     * tempo é o SCREEN_OFF_TIMEOUT (testado na TV: baixando para 15 s, o ProtetorTela entrou sozinho). Ler não precisa
+     * do dono. Era o PrivilegioDO.tempoDescanso (02/12/2026), que passa a chamar este.
+     */
+    fun screenTimeout(ctx: Context): Int =
+        Settings.System.getInt(ctx.contentResolver, Settings.System.SCREEN_OFF_TIMEOUT, 600_000)
+
+    /**
+     * Grava o tempo do descanso pelo dono (DevicePolicyManager.setSystemSetting: SCREEN_OFF_TIMEOUT é uma das chaves
+     * que o Device Owner muda sem a permissão WRITE_SETTINGS, que a TV nem tem tela para conceder). Devolve se gravou.
+     * Como o [reboot], a chamada é do próprio Android; só a pergunta "somos donos?" vem do app. Era o
+     * PrivilegioDO.definirTempoDescanso, que passa a chamar este (mesmo registro, TvLauncher.DO).
+     */
+    fun setScreenTimeout(ctx: Context, ms: Int): Boolean = try {
+        if (!isOwner(ctx)) false
+        else {
+            ctx.getSystemService(DevicePolicyManager::class.java)
+                .setSystemSetting(AppIdentity.admin(ctx), Settings.System.SCREEN_OFF_TIMEOUT, ms.toString())
+            Log.i(TAG_DONO, "tempo do descanso de tela => $ms ms")
+            screenTimeout(ctx) == ms
+        }
+    } catch (e: Exception) {
+        Log.w(TAG_DONO, "definirTempoDescanso falhou: $e"); false
+    }
+
+    private const val TAG_DONO = "TvLauncher.DO"
 
     /**
      * Reinicia a TV (API do Device Owner, 01/12/2026: era o PainelControle.reiniciarTv, no :app). null = o Android

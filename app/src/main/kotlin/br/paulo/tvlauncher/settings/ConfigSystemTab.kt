@@ -8,7 +8,6 @@ import br.paulo.tvlauncher.AboutActivity
 import br.paulo.tvlauncher.AjudaActivity
 import br.paulo.tvlauncher.Atualizador
 import br.paulo.tvlauncher.BackupNoturno
-import br.paulo.tvlauncher.BackupNoturnoActivity
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.ConferirTvActivity
 import br.paulo.tvlauncher.Config
@@ -18,17 +17,15 @@ import br.paulo.tvlauncher.Desfazer
 import br.paulo.tvlauncher.DesfazerRegras
 import br.paulo.tvlauncher.DiagnosticoActivity
 import br.paulo.tvlauncher.ExtrasActivity
-import br.paulo.tvlauncher.FilaAppsActivity
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.LicencasActivity
-import br.paulo.tvlauncher.PlacarActivity
 import br.paulo.tvlauncher.resources.R
-import br.paulo.tvlauncher.ReceberTvActivity
 import br.paulo.tvlauncher.ReceitasActivity
 import br.paulo.tvlauncher.RelatarProblemaActivity
 import br.paulo.tvlauncher.StorageActivity
 import br.paulo.tvlauncher.TelaMudancas
+import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.VigiaAtualizacao
 import br.paulo.tvlauncher.backup.MudarDeTv
 import br.paulo.tvlauncher.family.UsoLocal
@@ -74,7 +71,7 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
     }, lp())
     // Placar de promessas (elevação 2.1): os 7 pilares com número medido nesta TV, alvo e data.
     c.addView(linha(getString(R.string.elv_placar_titulo), getString(R.string.elv_placar_det), seta = true) {
-        startActivity(Intent(this, PlacarActivity::class.java))
+        startActivity(TvScreens.intent(this, TvScreens.SCOREBOARD))
     }, lp())
     // Diagnóstico de 1 botão (04/11/2026): o 1º da aba, para ser o OK mais rápido quando "o app parou".
     c.addView(linha(getString(R.string.cfg_diag), getString(R.string.cfg_diag_det), seta = true) {
@@ -91,12 +88,12 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
     }, lp())
     // O que a Sofy sabe, com Esquecer (Brainstorm item 28).
     c.addView(linha(getString(R.string.smem_titulo), getString(R.string.smem_linha_det), seta = true) {
-        startActivity(Intent(this, br.paulo.tvlauncher.SofyMemoryActivity::class.java))
+        startActivity(TvScreens.intent(this, TvScreens.SOFY_MEMORY))
     }, lp())
     // Backup noturno cifrado (BackupNoturno.kt): as opções ficam numa tela própria; ao voltar, o resumo se atualiza.
     c.addView(linha(getString(R.string.bkn_titulo), BackupNoturno.resumo(this), seta = true) {
         reconstruirAoVoltar = true
-        startActivity(Intent(this, BackupNoturnoActivity::class.java))
+        startActivity(TvScreens.intent(this, TvScreens.NIGHTLY_BACKUP))
     }, lp())
 
     // Pen drive e armazenamento (20/11/2026, StorageActivity): comum, misto ou memória da TV, e quais apps vão para ele.
@@ -142,12 +139,12 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
     // Elevação 19.7: TV nova em 2 min (esta TV recebe tudo de outra) e, depois, a fila dos apps que faltam.
     c.addView(linha(getString(R.string.mtv_titulo), getString(R.string.mtv_cfg_det), seta = true) {
         reconstruirAoVoltar = true
-        startActivity(Intent(this, ReceberTvActivity::class.java))
+        startActivity(TvScreens.intent(this, TvScreens.RECEIVE_TV))
     }, lp())
     MudarDeTv.faltam(this).takeIf { it > 0 }?.let { n ->
         c.addView(linha(getString(R.string.mtv_fila_titulo), getString(R.string.mtv_fila_cfg_det, n), seta = true) {
             reconstruirAoVoltar = true
-            startActivity(Intent(this, FilaAppsActivity::class.java))
+            startActivity(TvScreens.intent(this, TvScreens.APP_QUEUE))
         }, lp())
     }
     val idsRoteiro = ConferirTvActivity.ids(this)

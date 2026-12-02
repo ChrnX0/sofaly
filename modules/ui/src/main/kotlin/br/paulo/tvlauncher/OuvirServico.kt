@@ -1084,7 +1084,8 @@ class OuvirServico : Service() {
             sessao = nova
         }
         runCatching {
-            s.setSessionActivity(PendingIntent.getActivity(this, 0, Intent(this, if (episodio != null) PodcastsActivity::class.java else RadioActivity::class.java)
+            // A tela pelo nome (TvScreens): o mesmo componente de antes, sem o serviço enxergar as telas do :app.
+            s.setSessionActivity(PendingIntent.getActivity(this, 0, TvScreens.intent(this, if (episodio != null) TvScreens.PODCASTS else TvScreens.RADIO)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
             s.isActive = true
         }

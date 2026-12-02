@@ -43,10 +43,14 @@ object SugestoesTv {
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(Prefs.EXTRAS, Context.MODE_PRIVATE)
 
-    fun aoRetomarHome(a: Activity) {
+    /**
+     * A HOME voltou à frente. [aoTrocarPerfil] refaz a HOME depois que a pessoa aceita a troca de perfil sugerida (a
+     * MainActivity mora no :app e este arquivo no :ui; quem chama, o LauncherApp, passa o que ela faz).
+     */
+    fun aoRetomarHome(a: Activity, aoTrocarPerfil: () -> Unit = {}) {
         val p = prefs(a)
         val agora = System.currentTimeMillis()
-        talvezTrocarPerfil(a, agora)
+        talvezTrocarPerfil(a, agora, aoTrocarPerfil)
         if (agora - p.getLong(CONFERIDO, 0) < DIA_MS) return   // leitura barata antes de qualquer consulta
         if (ModoVisita.ativo(a) || Extras.ligado(a, Extras.Chave.MODO_SIMPLES)) return
         p.edit().putLong(CONFERIDO, agora).apply()
@@ -170,7 +174,7 @@ object SugestoesTv {
      * troca (com o PIN dos pais quando sai de um perfil de criança, como a troca à mão). No máximo a cada 4 h, pelo
      * mesmo freio de uma voz só; "Não sugerir mais" cala para sempre.
      */
-    private fun talvezTrocarPerfil(a: Activity, agora: Long) {
+    private fun talvezTrocarPerfil(a: Activity, agora: Long, aoTrocarPerfil: () -> Unit) {
         val p = prefs(a)
         if (agora - p.getLong(PERFIL_EM, 0) < PERFIL_GAP_MS) return
         if (ModoVisita.ativo(a) || Extras.ligado(a, Extras.Chave.MODO_SIMPLES)) return
@@ -193,8 +197,7 @@ object SugestoesTv {
                     .setPositiveButton(a.getString(R.string.sofy_sug_trocar)) { _, _ ->
                         resp(SofyScore.Outcome.HIT)
                         PerfilCriancaTv.trocar(a, Perfil.ativa(a), conta) { trocou ->
-                            val m = a as? br.paulo.tvlauncher.MainActivity
-                            if (trocou && m != null && !m.isDestroyed) { m.atualizarFotoPerfil(); m.reorganizar(); m.preencherContinuar() }
+                            if (trocou && !a.isDestroyed) aoTrocarPerfil()
                         }
                     }
                     .setNegativeButton(a.getString(R.string.sug_agora_nao)) { _, _ -> resp(SofyScore.Outcome.MISS) }

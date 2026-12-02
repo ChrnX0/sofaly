@@ -51,6 +51,8 @@ object DesempenhoTv {
     private var obsInicio = 0L
     private var obsMuitoLentos = 0
     private var obsPior = 0.0
+    // Custo fixo de cada quadro na RenderThread ("issue draw commands", #714): a rodada guarda o de cada quadro (µs).
+    private val obsIssue = IntArray(OBS_RODADA)
     // Tempo só DENTRO da HOME (revisão do #761): a rodada soma visitas, e o tempo fora (2 h de Netflix) não pode entrar na
     // duração que separa animação longa de aperto de memória. Trecho = do 1º ao último quadro de uma visita.
     private var obsTempoFechado = 0L
@@ -60,12 +62,13 @@ object DesempenhoTv {
     @Volatile var ultimaRodada: String = ""
         private set
 
-    private fun julgar(ms: Double) {
+    private fun julgar(ms: Double, issueUs: Int, app: Context) {
         if (SystemClock.uptimeMillis() < contarDesde) return   // montar a tela não conta
         val agora = SystemClock.uptimeMillis()
         if (obsQuadros == 0) obsInicio = agora
         if (obsTrechoDesde == 0L) obsTrechoDesde = agora
         obsUltimoQuadro = agora
+        if (obsQuadros < OBS_RODADA) obsIssue[obsQuadros] = issueUs
         obsQuadros++
         if (ms > limiteMs) obsLentos++
         if (ms > 2 * limiteMs) obsMuitoLentos++
@@ -77,6 +80,9 @@ object DesempenhoTv {
             else {
                 ultimaRodada = resumo
                 ObserverStore.onPublish(ObserverCore.Signal.SLOW_FRAMES_PCT, obsLentos * 100L / obsQuadros)
+                // Lição da caça (#714): a mediana do custo fixo da rodada vai para a Sofy comparar com as anteriores.
+                val mediana = obsIssue.copyOf(obsQuadros.coerceAtMost(OBS_RODADA)).sorted().let { it[it.size / 2] }
+                Fundo.rodar("sofy-quadros") { SofyLessonsTv.drawRound(app, mediana) }
             }
             zerarRodadaObs()
         }
@@ -108,7 +114,7 @@ object DesempenhoTv {
             CompatibilidadeTv.quadroDaHome(app)   // relatório de compatibilidade: 1º quadro depois da tela acender
             val ms = m.getMetric(FrameMetrics.TOTAL_DURATION) / 1_000_000.0
             val abriu = abriuEm
-            julgar(ms)
+            julgar(ms, (m.getMetric(FrameMetrics.COMMAND_ISSUE_DURATION) / 1_000).toInt().coerceAtLeast(0), app)
             synchronized(trava) {
                 parcial.quadro(ms)
                 if (abriu != 0L) {
