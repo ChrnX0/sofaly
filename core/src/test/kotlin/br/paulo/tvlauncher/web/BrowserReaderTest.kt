@@ -29,4 +29,13 @@ class BrowserReaderTest {
         // Lista dentro de lista (Wikipédia): o <li> de fora repetia o texto dos de dentro, tudo emendado num parágrafo.
         assertTrue(BrowserReader.SCRIPT.contains("e.querySelector('li,p,h1,h2,h3')"))
     }
+
+    @Test fun mostraTituloEImagensGrandesSemCopiarHtml() {
+        val s = BrowserReader.SCRIPT
+        assertTrue(s.contains("document.title"))
+        assertTrue(s.contains("createElement('img')"))
+        assertTrue(s.contains("w<300"))          // ícones e rastreadores não entram
+        assertFalse(s.contains("innerHTML"))
+        assertFalse(s.contains("outerHTML"))
+    }
 }
