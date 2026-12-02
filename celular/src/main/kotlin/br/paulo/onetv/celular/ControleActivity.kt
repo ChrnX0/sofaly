@@ -117,11 +117,14 @@ class ControleActivity : Activity() {
         addView(LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             fun lp() = LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(8) }
-            addView(Visual.botao(context, getString(R.string.cel_ctrl_voltar), primario = false) { tecla("voltar") }, lp())
-            addView(Visual.botao(context, getString(R.string.cel_ctrl_inicio), primario = false) { tecla("inicio") }, lp())
+            // Quatro botões numa fila: o recuo padrão (20 dp de cada lado) quebrava "Voltar" em duas linhas e cortava a
+            // segunda num celular de 411 dp (teste de telas do celular, 02/12/2026). Recuo menor e sempre uma linha só.
+            fun TextView.fila() = apply { setPadding(dp(4), 0, dp(4), 0); maxLines = 1 } // isSingleLine NÃO: ele troca o minHeight de 56 dp por 1 linha
+            addView(Visual.botao(context, getString(R.string.cel_ctrl_voltar), primario = false) { tecla("voltar") }.fila(), lp())
+            addView(Visual.botao(context, getString(R.string.cel_ctrl_inicio), primario = false) { tecla("inicio") }.fila(), lp())
             // Símbolos sem texto: o leitor de tela precisa do nome (revisor 26/11).
-            addView(Visual.botao(context, "⏯") { tecla("play") }.apply { contentDescription = getString(R.string.cel_ctrl_play) }, lp())
-            addView(Visual.botao(context, "⌨", primario = false) { mostrarTeclado(!tecladoAberto) }
+            addView(Visual.botao(context, "⏯") { tecla("play") }.fila().apply { contentDescription = getString(R.string.cel_ctrl_play) }, lp())
+            addView(Visual.botao(context, "⌨", primario = false) { mostrarTeclado(!tecladoAberto) }.fila()
                 .apply { contentDescription = getString(R.string.cel_ctrl_digite) },
                 LinearLayout.LayoutParams(0, -2, 1f))
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
