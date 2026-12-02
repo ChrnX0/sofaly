@@ -31,11 +31,14 @@ object TvScreens {
     const val ALARMS = "AlarmesActivity"
     /** As casas pareadas (Sessão junto, ajudar de longe): o RelayCasas abre quando chega um pedido de parear. */
     const val HOUSES = "CasasActivity"
+    /** A tela do Cuidar de longe (consentimento, ajuda, lembrete, "estou bem"): o CuidarDeLongeTv abre pelo nome. */
+    const val CARE_SCREEN = "CuidarTelaActivity"
 
     /** Todas as telas acima (para o teste). */
     val ALL = listOf(
         MAIN, CONFIG, PLAYER, GUEST_WELCOME, APP_QUEUE, PHONE_CAMERA, WAKE_ROUTINE, CONFIRM_ROUTER, WELCOME, MEET_PRO,
         WIDGET_LAYOUT, GAMES, NIGHTLY_BACKUP, ABOUT, BROWSER, SAFE_HOME, SIMPLE_MODE, ALARM_RINGING, ALARMS, HOUSES,
+        CARE_SCREEN,
     )
 
     /** Receptores do manifesto, pelo mesmo nome de classe (o teste confere que cada um existe e está declarado). */
@@ -54,8 +57,10 @@ object TvScreens {
     const val ROUTINE_RECEIVER = "RotinaReceiver"
     /** Gravação da TV ao vivo: o alarme de uma gravação agendada (Gravacoes.armar). Roda no ":player". */
     const val RECORDING_RECEIVER = "GravacaoReceiver"
+    /** Cuidar de longe: o alarme do próximo lembrete, prazo ou "não ligou" (CuidarDeLongeTv.agendar). */
+    const val CARE_RECEIVER = "CuidarReceiver"
     val RECEIVERS = listOf(SHUTDOWN_RECEIVER, LISTEN_COMMAND_RECEIVER, ADGUARD_PAUSE_RECEIVER, RETROSPECTIVE_RECEIVER, TRIGGER_RECEIVER,
-        PROFILE_SCHEDULE_RECEIVER, ROUTINE_RECEIVER, RECORDING_RECEIVER)
+        PROFILE_SCHEDULE_RECEIVER, ROUTINE_RECEIVER, RECORDING_RECEIVER, CARE_RECEIVER)
 
     /** Serviços do manifesto, pelo mesmo nome de classe. O ouvinte de notificações (TvNotifications.component). */
     const val NOTIFICATION_LISTENER = "OuvinteNotificacoes"
