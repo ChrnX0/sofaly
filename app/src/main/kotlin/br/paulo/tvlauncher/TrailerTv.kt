@@ -11,7 +11,6 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
 
 
@@ -89,7 +88,7 @@ object VigiaTrailer {
         Log.i(TAG, "trailer encerrado (trazer=$trazer)")
         Fundo.rodar("trailer-fechar") {
             // Com o nosso shell: force-stop. Visto na Sala: a ficha (por baixo) aparece na hora e o YouTube sai da memória.
-            val feito = GuardiaoShizuku.comando(app, "am force-stop ${TrailerLink.YOUTUBE_TV}", 8_000) != null
+            val feito = TvShell.run(app, "am force-stop ${TrailerLink.YOUTUBE_TV}", 8_000) != null
             if (feito) return@rodar
             // Sem shell (aparelho sem o pareamento): traz a ficha por cima e mata o YouTube já em segundo plano.
             if (trazer) principal.post { trazerOrigem(app, s.origem) }

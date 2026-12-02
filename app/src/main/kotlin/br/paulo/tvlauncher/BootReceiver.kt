@@ -47,7 +47,7 @@ class BootReceiver : BroadcastReceiver() {
         ManutencaoNoturna.agendar(context)   // idem para a manutenção de madrugada (ManutencaoNoturna.kt)
         // Shell próprio: reconecta sozinho (espera o Wi-Fi e a depuração sem fio) se faltar algo, e fica vigiando.
         GuardiaoShizuku.vigiar(context)
-        GuardiaoShizuku.garantir(context, "boot")
+        TvShell.ensure(context, "boot")
         McpServidor.ajustar(context); TunelTailscale.ajustar(context)   // MCP pela internet (se ligado)
         PainelWeb.ajustar(context)   // painel no navegador (se ligado): já de pé antes de alguém abrir a HOME
         br.paulo.tvlauncher.relay.RelayTv.ajustar(context)   // relay: escuta os comandos de fora de casa (só com celular pareado)

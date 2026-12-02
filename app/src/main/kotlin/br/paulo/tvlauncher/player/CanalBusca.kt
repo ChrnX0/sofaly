@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.resources.R
+import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.mcp.ComandosIa
 import java.io.Reader
 import java.util.Calendar
@@ -185,7 +186,7 @@ object CanalBusca {
 
     private fun hora(ms: Long, fuso: TimeZone): String = Calendar.getInstance(fuso).run {
         timeInMillis = ms
-        "%02d:%02d".format(get(Calendar.HOUR_OF_DAY), get(Calendar.MINUTE))
+        TimeText.hourMinute(get(Calendar.HOUR_OF_DAY), get(Calendar.MINUTE))
     }
 
     /** "TV Globo HD agora: Jornal Nacional (até 21:30). Depois: Novela (21:30)." Sem guia: diz isso. */

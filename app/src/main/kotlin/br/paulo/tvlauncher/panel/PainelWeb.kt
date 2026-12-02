@@ -1297,7 +1297,7 @@ object PainelWeb {
                 "limpar" -> if (req.metodo == "POST") {
                     if (!sessoes.elevada(token)) return precisaPin()
                     confirmarNaTv(Confirmacoes.Acao.REMOVER, txt(R.string.cf_limpar_app, pacote), ip)?.let { return it }
-                    return acaoApp(ip, "limpar dados de", pacote) { PainelControle.limparDados(app, pacote) }
+                    return acaoApp(ip, "limpar dados de", pacote) { br.paulo.tvlauncher.privilege.AppDataClear.clear(app, pacote) }
                 }
                 "permissoes" -> if (req.metodo == "GET") return PainelPermissoes.listar(app, pacote)?.let { json(200, it) } ?: erro(404, "app não encontrado")
                 "permissao" -> if (req.metodo == "POST") return mudarPermissao(req, pacote, token, ip)

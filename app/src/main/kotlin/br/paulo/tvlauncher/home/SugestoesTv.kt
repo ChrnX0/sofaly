@@ -16,6 +16,7 @@ import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Rotinas
+import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.alarm.Despertador
 import br.paulo.tvlauncher.family.Perfil
@@ -109,7 +110,6 @@ object SugestoesTv {
         }
     }
 
-    private fun hhmm(min: Int) = "%02d:%02d".format(min / 60, min % 60)
 
     private fun perguntar(a: Activity, tipo: Sugestoes.Tipo, s: Sugestoes.Sinais, sofy: Sofy) {
         val (titulo, texto) = when (tipo) {
@@ -120,12 +120,12 @@ object SugestoesTv {
             Sugestoes.Tipo.ALARME_MAIS_TARDE -> {
                 val (al, min) = sofy.alarme!!
                 val de = al.hora * 60 + al.minuto
-                a.getString(R.string.sofy_sug_alarme_titulo) to a.getString(R.string.sofy_sug_alarme, hhmm(de), min, hhmm(de + min))
+                a.getString(R.string.sofy_sug_alarme_titulo) to a.getString(R.string.sofy_sug_alarme, TimeText.minuteOfDay(de), min, TimeText.minuteOfDay(de + min))
             }
             Sugestoes.Tipo.ROTINA -> {
                 val r = sofy.rotina!!
                 a.getString(R.string.sofy_sug_rotina_titulo) to
-                    a.getString(R.string.sofy_sug_rotina, Rotinas.rotuloApp(a, r.pkg) ?: r.pkg, hhmm(r.minuteOfDay), r.days)
+                    a.getString(R.string.sofy_sug_rotina, Rotinas.rotuloApp(a, r.pkg) ?: r.pkg, TimeText.minuteOfDay(r.minuteOfDay), r.days)
             }
             Sugestoes.Tipo.TETO_NOITE -> a.getString(R.string.sofy_sug_teto_titulo) to a.getString(R.string.sofy_sug_teto, sofy.teto ?: 0, br.paulo.tvlauncher.observer.SofyHabitsTv.nightRange(a))
         }

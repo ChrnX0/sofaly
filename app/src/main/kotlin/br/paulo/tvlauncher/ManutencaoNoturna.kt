@@ -23,8 +23,6 @@ import br.paulo.tvlauncher.observer.ObserverTv
 import br.paulo.tvlauncher.player.IdadesTmdb
 import br.paulo.tvlauncher.player.InfoExternaCache
 import br.paulo.tvlauncher.player.ServicosContas
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
-import br.paulo.tvlauncher.privilege.PrivilegioDO
 import br.paulo.tvlauncher.privilege.SaudeAcesso
 import java.io.File
 import java.util.Calendar
@@ -198,15 +196,15 @@ object ManutencaoNoturna {
     private fun acesso(app: Context): Pair<ManutencaoRegras.Resultado, String> {
         // Shell nunca pareado (ex.: logo depois de um reset) é configuração por fazer, não queda: não vira "Não consegui".
         if (!SaudeAcesso.shellEsperado(app)) return ManutencaoRegras.Resultado.PULADO to "shell nunca pareado"
-        val curou = GuardiaoShizuku.verificarECurar(app) ?: return ManutencaoRegras.Resultado.FALHOU to "shell sem resposta"
+        val curou = TvShell.checkAndHeal(app) ?: return ManutencaoRegras.Resultado.FALHOU to "shell sem resposta"
         return if (curou.isEmpty()) ManutencaoRegras.Resultado.OK to "" else ManutencaoRegras.Resultado.CONSERTADO to curou.joinToString()
     }
 
     private fun permissoes(app: Context): Pair<ManutencaoRegras.Resultado, String> {
-        if (!PrivilegioDO.somosDonos(app)) return ManutencaoRegras.Resultado.PULADO to "não é Device Owner"
+        if (!TvOwner.isOwner(app)) return ManutencaoRegras.Resultado.PULADO to "não é Device Owner"
         val faltando = Config.PERMISSOES_FIXAS.filter { app.checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
         if (faltando.isEmpty()) return ManutencaoRegras.Resultado.OK to ""
-        val falhou = faltando.filterNot { PrivilegioDO.conceder(app, app.packageName, it) }
+        val falhou = faltando.filterNot { TvOwner.grant(app, app.packageName, it) }
         val nomes = { l: List<String> -> l.joinToString { it.substringAfterLast('.') } }
         return if (falhou.isEmpty()) ManutencaoRegras.Resultado.CONSERTADO to nomes(faltando)
         else ManutencaoRegras.Resultado.FALHOU to nomes(falhou)

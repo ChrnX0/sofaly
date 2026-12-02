@@ -375,5 +375,5 @@ object BackupNoturno {
     /** Resumo da linha nas Configurações: "desligado" ou "ligado · 03:30 · NAS (Casa)". */
     fun resumo(ctx: Context): String =
         if (!ligado(ctx)) ctx.getString(if (temSenha(ctx)) R.string.bkn_desligado else R.string.bkn_sem_senha)
-        else ctx.getString(R.string.bkn_ligado) + " · " + BackupNoturnoRegras.hhmm(minutoDoDia(ctx)) + " · " + rotuloDestino(ctx, destino(ctx))
+        else ctx.getString(R.string.bkn_ligado) + " · " + TimeText.minuteOfDay(minutoDoDia(ctx)) + " · " + rotuloDestino(ctx, destino(ctx))
 }

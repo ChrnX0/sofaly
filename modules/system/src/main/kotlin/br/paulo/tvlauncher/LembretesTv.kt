@@ -19,9 +19,6 @@ import br.paulo.tvlauncher.player.Programa
 import br.paulo.tvlauncher.settings.Extras
 import java.io.File
 import java.io.RandomAccessFile
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 /**
  * Lembretes da grade na TV (12/11/2026, ideia 1). A regra fica em [Lembretes]; aqui o que mexe no Android:
@@ -195,9 +192,9 @@ object LembretesTv {
             else if (acesa || primeiro.manual) abrirPergunta(app, primeiro, acordar = !acesa)
             else Log.i(TAG, "tela apagada: ${primeiro.titulo} (automático) não acorda a TV")
             devidos.filter { it !== primeiro }.forEach {
-                if (acesa) TvNotice.quick(app, txt(R.string.lb_comeca_as, hora(it.inicio)), "${it.titulo} · ${it.canalNome}", 12)
+                if (acesa) TvNotice.quick(app, txt(R.string.lb_comeca_as, TimeText.clock(it.inicio)), "${it.titulo} · ${it.canalNome}", 12)
             }
-            if (!primeiro.trocar) Avisos.enviar(app, Avisos.Tipo.LEMBRETE, txt(R.string.lb_comeca_as, hora(primeiro.inicio)), "${primeiro.titulo} · ${primeiro.canalNome}")
+            if (!primeiro.trocar) Avisos.enviar(app, Avisos.Tipo.LEMBRETE, txt(R.string.lb_comeca_as, TimeText.clock(primeiro.inicio)), "${primeiro.titulo} · ${primeiro.canalNome}")
         }
         agendar(app)
     }
@@ -210,11 +207,10 @@ object LembretesTv {
                 .putExtra("inicio", l.inicio).putExtra("acordar", acordar).putExtra("trocar", l.trocar))
         } catch (e: Exception) {
             Log.w(TAG, "não abri a pergunta: $e")
-            TvNotice.quick(app, txt(R.string.lb_comeca_as, hora(l.inicio)), "${l.titulo} · ${l.canalNome}", 15)
+            TvNotice.quick(app, txt(R.string.lb_comeca_as, TimeText.clock(l.inicio)), "${l.titulo} · ${l.canalNome}", 15)
         }
     }
 
-    fun hora(ms: Long): String = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(ms))
 
     /**
      * Ideia 12: o próximo jogo do "Meu time" nas próximas 24 h, já curto ("Flamengo × Palmeiras · 21:30"), para a cápsula
@@ -234,6 +230,6 @@ object LembretesTv {
         .put("lembretes", org.json.JSONArray().apply {
             for (l in Lembretes.limpar(listar(ctx), System.currentTimeMillis())) put(org.json.JSONObject()
                 .put("chave", l.chave).put("canal", l.canalNome).put("titulo", l.titulo).put("inicio", l.inicio)
-                .put("hora", hora(l.inicio)).put("palavra", l.palavra).put("avisado", l.avisado))
+                .put("hora", TimeText.clock(l.inicio)).put("palavra", l.palavra).put("avisado", l.avisado))
         })
 }

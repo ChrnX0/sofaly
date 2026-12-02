@@ -41,9 +41,9 @@ import br.paulo.tvlauncher.privilege.DebloatCatalog
 import br.paulo.tvlauncher.privilege.FactoryBaseline
 import br.paulo.tvlauncher.privilege.FactoryBaselineRules
 import br.paulo.tvlauncher.privilege.PareamentoNaTv
-import br.paulo.tvlauncher.privilege.PrivilegioDO
 import br.paulo.tvlauncher.privilege.SaudeAcesso
 import br.paulo.tvlauncher.PEDIDO_RECURSOS
+import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.privilege.ShellProprio
 import br.paulo.tvlauncher.privilege.VirarDono
 
@@ -240,14 +240,14 @@ internal fun ConfigLauncherActivity.abaAvancado(c: LinearLayout) {
             lateinit var linhaApp: LinhaCfg
             // O detalhe acompanha a chave: dizia "visível na TV" também com o app escondido (Sala, 17/11/2026).
             fun detalheApp(visivel: Boolean) = getString(if (visivel) R.string.cl_visivel else R.string.cl_escondido)
-            val visivelAgora = !PrivilegioDO.estaOculto(this, pacote)
+            val visivelAgora = !TvOwner.isHidden(this, pacote)
             linhaApp = linha(rotulo, detalheApp(visivelAgora), chave = visivelAgora) {
                 // Fora da thread da tela: sem Device Owner o ocultar passa pelo shell e pode demorar (Congelar.kt).
                 val app = applicationContext
                 Fundo.rodar {
-                    val ocultoAntes = PrivilegioDO.estaOculto(app, pacote)
-                    val mudou = PrivilegioDO.ocultar(app, pacote, !ocultoAntes)
-                    val ocultoAgora = PrivilegioDO.estaOculto(app, pacote)
+                    val ocultoAntes = TvOwner.isHidden(app, pacote)
+                    val mudou = TvOwner.hide(app, pacote, !ocultoAntes)
+                    val ocultoAgora = TvOwner.isHidden(app, pacote)
                     runOnUiThread {
                         if (isDestroyed) return@runOnUiThread
                         if (mudou) { linhaApp.ligado(!ocultoAgora); linhaApp.detalhe(detalheApp(!ocultoAgora)) } else linhaApp.detalhe(getString(R.string.cfg_nao_mudou_do))
@@ -266,12 +266,12 @@ internal fun ConfigLauncherActivity.abaAvancado(c: LinearLayout) {
     if (limpaveis.isEmpty() && sugeridas.isEmpty()) c.addView(info(getString(R.string.cl_nenhum_liberado), getString(R.string.cl_nenhum_liberado_det)), lp())
     limpaveis.forEach { item ->
         lateinit var linhaApp: LinhaCfg
-        linhaApp = linha(nomeDebloat(item), getString(R.string.cl_ocultar_perde, perdeDebloat(item)), chave = !PrivilegioDO.estaOculto(this, item.pacote)) {
+        linhaApp = linha(nomeDebloat(item), getString(R.string.cl_ocultar_perde, perdeDebloat(item)), chave = !TvOwner.isHidden(this, item.pacote)) {
             val app = applicationContext
             Fundo.rodar {   // fora da thread da tela (sem Device Owner vai pelo shell, ver Congelar.kt)
-                val ocultar = !PrivilegioDO.estaOculto(app, item.pacote)
+                val ocultar = !TvOwner.isHidden(app, item.pacote)
                 val mudou = Debloat.definir(app, item.pacote, ocultar)
-                val ocultoAgora = PrivilegioDO.estaOculto(app, item.pacote)
+                val ocultoAgora = TvOwner.isHidden(app, item.pacote)
                 // Elevação 2.11: a limpeza desfaz pela ação contrária (mostrar o que ocultou e vice-versa).
                 if (mudou) Desfazer.registrarLimpeza(app, item.pacote, nomeDebloat(item), ocultar)
                 runOnUiThread {
@@ -302,12 +302,12 @@ internal fun ConfigLauncherActivity.abaAvancado(c: LinearLayout) {
             val det = (if (ingles) sug.entry.note else null)
                 ?: getString(if (sug.sameBrand) R.string.cl_sug_marca else R.string.cl_sug_listas, tipo, sug.entry.lists)
             lateinit var linhaSug: LinhaCfg
-            linhaSug = linha(nome, det, chave = !PrivilegioDO.estaOculto(this, sug.pkg)) {
+            linhaSug = linha(nome, det, chave = !TvOwner.isHidden(this, sug.pkg)) {
                 val app = applicationContext
                 Fundo.rodar {
-                    val ocultar = !PrivilegioDO.estaOculto(app, sug.pkg)
+                    val ocultar = !TvOwner.isHidden(app, sug.pkg)
                     val mudou = Debloat.definir(app, sug.pkg, ocultar)
-                    val ocultoAgora = PrivilegioDO.estaOculto(app, sug.pkg)
+                    val ocultoAgora = TvOwner.isHidden(app, sug.pkg)
                     if (mudou) Desfazer.registrarLimpeza(app, sug.pkg, nome, ocultar)
                     runOnUiThread {
                         if (isDestroyed) return@runOnUiThread
@@ -347,7 +347,7 @@ internal fun ConfigLauncherActivity.abaAvancado(c: LinearLayout) {
             Fundo.rodar {
                 val antes = Debloat.ocultosPorAqui(app)
                 val n = Debloat.desfazerTudo(app)
-                val voltaram = antes.filter { !PrivilegioDO.estaOculto(app, it) }
+                val voltaram = antes.filter { !TvOwner.isHidden(app, it) }
                 Desfazer.registrar(app, DesfazerRegras.Categoria.LIMPEZA, getString(R.string.cl_mostrar_todos),
                     emptyList(), voltaram.map { DesfazerRegras.reversoDe(it, ocultou = false) })
                 runOnUiThread {
@@ -428,7 +428,7 @@ internal fun ConfigLauncherActivity.abaAvancado(c: LinearLayout) {
         c.addView(if (r.ativo || r.pedir == null) info((if (r.ativo) "✓ " else "✗ ") + r.nome, detalhe)
             else linha("✗ " + r.nome, detalhe, seta = true) { ligarRecurso(r) }, lp())
     }
-    if (PrivilegioDO.somosDonos(this))
+    if (TvOwner.isOwner(this))
         c.addView(info(getString(R.string.cfg_perm_fixas), Config.PERMISSOES_FIXAS.joinToString { it.substringAfterLast('.') }), lp())
 
     // Shell próprio (cliente ADB Wi-Fi embutido). Até 12/11/2026 esta seção era o "Shizuku do launcher" (servidor do

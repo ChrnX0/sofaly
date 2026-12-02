@@ -43,7 +43,6 @@ import br.paulo.tvlauncher.network.Rede
 import br.paulo.tvlauncher.network.WifiVisita
 import br.paulo.tvlauncher.panel.PainelBlocos
 import br.paulo.tvlauncher.panel.PainelBlocosTv
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.FiltroNoturno
 import br.paulo.tvlauncher.weather.Astronomia
@@ -116,7 +115,7 @@ class PainelRapidoActivity : Activity() {
          * serviço errado) volta como ffffff.. com a mensagem. Puro.
          */
         /** O shell próprio; o teste troca por uma resposta fixa (TodoTileFazAlgoTest: shell fora = null). */
-        @Volatile internal var shell: (android.content.Context, String, Long) -> String? = { c, cmd, ms -> GuardiaoShizuku.comando(c, cmd, ms) }
+        @Volatile internal var shell: (android.content.Context, String, Long) -> String? = { c, cmd, ms -> TvShell.run(c, cmd, ms) }
 
         fun chamadaRespondeu(saida: String?): Boolean =
             saida != null && Regex("""Result: Parcel\(\s*(0x[0-9a-f]+:\s*)?00000000\b""").containsMatchIn(saida)
@@ -875,9 +874,8 @@ class PainelRapidoActivity : Activity() {
     private fun mostrarFiltro() {
         val ligado = Extras.ligado(this, Extras.Chave.FILTRO_NOTURNO)
         tFiltro.ligado = ligado
-        fun hhmm(m: Int) = "%02d:%02d".format(m / 60, m % 60)
-        tFiltro.detalhe(if (!ligado) "" else hhmm(FiltroNoturno.inicio(this)) +
-            "–" + hhmm(FiltroNoturno.fim(this)))
+        tFiltro.detalhe(if (!ligado) "" else TimeText.minuteOfDay(FiltroNoturno.inicio(this)) +
+            "–" + TimeText.minuteOfDay(FiltroNoturno.fim(this)))
     }
 
     private fun mostrarVisita() {
@@ -924,7 +922,7 @@ class PainelRapidoActivity : Activity() {
 
     /** Tile que precisa do shell e ele está fora: diz isso e oferece parear de novo, em vez de não fazer nada. */
     private fun avisarSemShell(app: android.content.Context) {
-        val ctx: android.content.Context = AutorizaShizukuService.instancia ?: app   // abre tela vindo de segundo plano
+        val ctx: android.content.Context = TvAccessibility.service ?: app   // abre tela vindo de segundo plano
         try {
             ctx.startActivity(Intent(ctx, SaudeAvisoActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 .putExtra(SaudeAvisoActivity.EXTRA_SHELL, true)

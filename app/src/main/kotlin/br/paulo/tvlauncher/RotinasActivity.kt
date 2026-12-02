@@ -106,7 +106,7 @@ class RotinasActivity : Activity() {
         lateinit var lApp: TextView; lateinit var lOcioso: TextView; lateinit var lAtiva: TextView; lateinit var lCena: TextView
         val cenas = Cenas.lista(this).map { it.nome }
         fun redesenhar() {
-            lHora.titulo(getString(R.string.rot_hora, "%02d:%02d".format(r.hora, r.minuto)))
+            lHora.titulo(getString(R.string.rot_hora, TimeText.hourMinute(r.hora, r.minuto)))
             lDias.titulo(getString(R.string.rot_dias, Despertador.diasTexto(this, r.dias)))
             lAcao.titulo(getString(R.string.rot_acao, getString(r.acao.rotulo)))
             lApp.titulo(getString(R.string.rot_app, Rotinas.rotuloApp(this, r.pacote) ?: getString(R.string.rot_nenhum)))
