@@ -13,6 +13,7 @@ plugins {
 android {
     namespace = "br.paulo.onetv.celular"
     compileSdk = 36
+    testOptions { unitTests.isIncludeAndroidResources = true }   // o Robolectric precisa dos textos e cores (telas/)
 
     defaultConfig {
         // Família tv.sofaly.* (a TV é tv.sofaly.launcher). Paulo, 19/11 e 23/11/2026: pacote público sem o nome dele. O
@@ -68,6 +69,18 @@ dependencies {
     implementation("org.bouncycastle:bcprov-jdk15to18:1.87")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20260814")
+    // Teste de telas do celular (02/12/2026): o Robolectric desenha as telas (gráficos nativos), como no app da TV.
+    testImplementation("org.robolectric:robolectric:4.18.1") { exclude(group = "org.conscrypt") }
+}
+
+// As telas (pasta telas/) só rodam com -Ptelas (workflow telas.yml), como no app da TV: baixam o Android do Robolectric.
+tasks.withType<Test>().configureEach {
+    if (!project.hasProperty("telas")) exclude("br/paulo/onetv/celular/telas/**")
+    else {
+        filter { includeTestsMatching("br.paulo.onetv.celular.telas.*") }
+        maxHeapSize = "2g"
+        testLogging { events("failed"); exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
+    }
 }
 
 // Relay (26/11/2026): a mesma parte pura que o app da TV usa (relay-core/), compilada aqui também.
