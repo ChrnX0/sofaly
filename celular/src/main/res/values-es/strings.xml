@@ -28,6 +28,8 @@
     <string name="cel_ctrl_voltar">Atrás</string>
     <string name="cel_ctrl_inicio">Inicio</string>
     <string name="cel_ctrl_play">Reproducir/pausar</string>
+    <string name="cel_ctrl_retroceder">Retroceder</string>
+    <string name="cel_ctrl_avancar">Avanzar</string>
     <string name="cel_ctrl_vol_menos">Vol −</string>
     <string name="cel_ctrl_vol_mais">Vol +</string>
     <string name="cel_ctrl_mudo">Silencio</string>

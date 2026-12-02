@@ -28,6 +28,8 @@
     <string name="cel_ctrl_voltar">Назад</string>
     <string name="cel_ctrl_inicio">Домой</string>
     <string name="cel_ctrl_play">Пуск/пауза</string>
+    <string name="cel_ctrl_retroceder">Перемотка назад</string>
+    <string name="cel_ctrl_avancar">Перемотка вперёд</string>
     <string name="cel_ctrl_vol_menos">Vol −</string>
     <string name="cel_ctrl_vol_mais">Vol +</string>
     <string name="cel_ctrl_mudo">Без звука</string>

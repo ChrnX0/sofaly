@@ -28,6 +28,8 @@
     <string name="cel_ctrl_voltar">Geri</string>
     <string name="cel_ctrl_inicio">Ana ekran</string>
     <string name="cel_ctrl_play">Oynat/duraklat</string>
+    <string name="cel_ctrl_retroceder">Geri sar</string>
+    <string name="cel_ctrl_avancar">İleri sar</string>
     <string name="cel_ctrl_vol_menos">Vol −</string>
     <string name="cel_ctrl_vol_mais">Vol +</string>
     <string name="cel_ctrl_mudo">Sessiz</string>

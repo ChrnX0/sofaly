@@ -28,6 +28,8 @@
     <string name="cel_ctrl_voltar">Zurück</string>
     <string name="cel_ctrl_inicio">Start</string>
     <string name="cel_ctrl_play">Abspielen/Pause</string>
+    <string name="cel_ctrl_retroceder">Zurückspulen</string>
+    <string name="cel_ctrl_avancar">Vorspulen</string>
     <string name="cel_ctrl_vol_menos">Vol −</string>
     <string name="cel_ctrl_vol_mais">Vol +</string>
     <string name="cel_ctrl_mudo">Stumm</string>
