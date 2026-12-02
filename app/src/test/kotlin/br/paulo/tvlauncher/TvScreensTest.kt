@@ -78,6 +78,8 @@ class TvScreensTest {
         assertEquals(EntrarPeloQrActivity.EXTRA_DESTINO, TvScreens.PANEL_QR_EXTRA_TARGET)
         assertEquals(EntrarPeloQrActivity.EXTRA_TITULO, TvScreens.PANEL_QR_EXTRA_TITLE)
         assertEquals(listOf("destino", "titulo"), listOf(TvScreens.PANEL_QR_EXTRA_TARGET, TvScreens.PANEL_QR_EXTRA_TITLE))
+        assertEquals(RecadoVideoActivity.EXTRA_ARQUIVO, TvScreens.VIDEO_MESSAGE_EXTRA_FILE)
+        assertEquals("arquivo", TvScreens.VIDEO_MESSAGE_EXTRA_FILE)
         assertEquals(PlayerActivity.EXTRA_CANAL, TvScreens.PLAYER_EXTRA_CHANNEL)
         assertEquals(ConfirmarIaActivity.EXTRA_ID, TvScreens.CONFIRM_AI_EXTRA_ID)
         assertEquals("pedido_ia", TvScreens.CONFIRM_AI_EXTRA_ID)   // vai em notificações já postadas: nunca mudar

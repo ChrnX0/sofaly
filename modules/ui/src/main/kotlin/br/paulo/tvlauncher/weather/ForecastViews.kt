@@ -13,7 +13,7 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-// Os desenhos da tela Previsão. Ficam no :app (são tela); os dados e os textos da previsão moram no módulo :weather.
+// Os desenhos da tela Previsão. Ficam no :ui (são tela); os dados e os textos da previsão moram no módulo :weather.
 
 /** Escala de 0 a 300+ do índice de qualidade do ar (verde a vinho) com um marcador onde o valor está. */
 class BarraAqi(ctx: Context, val aqi: Int) : View(ctx) {

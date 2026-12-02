@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher
 
 import android.accessibilityservice.AccessibilityService
+import android.view.accessibility.AccessibilityWindowInfo
 
 /**
  * O serviço de acessibilidade do launcher (AutorizaShizukuService, no :app) visto de fora do app (refatoração G,
@@ -13,4 +14,13 @@ object TvAccessibility {
     val service: AccessibilityService? get() = source?.invoke()
 
     val on: Boolean get() = service != null
+
+    /**
+     * O teclado da TV está na tela agora? Lido na hora, pelas janelas que o serviço já enxerga
+     * (flagRetrieveInteractiveWindows): não precisa de evento a mais nem de inscrição. Sem o serviço, false. Era o
+     * TecladoCelular.tecladoNaTela (refatoração G, 02/12/2026).
+     */
+    val keyboardOnScreen: Boolean get() = runCatching {
+        service?.windows?.any { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD } == true
+    }.getOrDefault(false)
 }

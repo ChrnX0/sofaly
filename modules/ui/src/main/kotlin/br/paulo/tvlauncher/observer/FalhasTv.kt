@@ -9,9 +9,11 @@ import android.content.Context
 import android.content.Intent
 import android.provider.Settings
 import android.util.Log
+import br.paulo.tvlauncher.BackupNoturno
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.player.PlayerArmazem
+import br.paulo.tvlauncher.privilege.SaudeAcesso
 import java.net.HttpURLConnection
 import java.net.URL
 
@@ -23,32 +25,23 @@ import java.net.URL
 object FalhasTv {
     private const val TAG = "TvLauncher.Falhas"
 
-    /**
-     * Os sinais que só o :app conhece (shell, túnel, backup noturno; SaudeAcesso e BackupNoturno), ligados no CoreHooks
-     * com um runCatching por campo. Sem ligação (testes JVM): nada a avisar, como uma TV sem shell, túnel nem backup.
-     */
-    class AppSignals(val shellOk: Boolean? = null, val tunnelNeedsLogin: Boolean = false, val backupOn: Boolean = false,
-                     val lastBackupOk: Long = 0L, val backupSince: Long = 0L)
-
-    @Volatile var appSignals: (Context) -> AppSignals = { AppSignals() }
-
     /** Lê os sinais. [comRede] = pergunta a hora à internet (até ~5 s): fora da thread da tela. */
     fun sinais(ctx: Context, comRede: Boolean): Falhas.Sinais {
         val app = ctx.applicationContext
         val agora = System.currentTimeMillis()
         val (hora, certErrado) = if (comRede) horaDaInternet() else null to false
         val vencidas = runCatching { PlayerArmazem.vencimentos(app).count { it.second * 1000 < agora } }.getOrDefault(0)
-        val doApp = runCatching { appSignals(app) }.getOrDefault(AppSignals())
         return Falhas.Sinais(
             agora = agora,
             livreMb = runCatching { app.filesDir.usableSpace / 1_048_576 }.getOrNull(),
             horaDaInternet = hora, certificadoForaDaData = certErrado,
             listasVencidas = vencidas,
-            shellOk = doApp.shellOk,
-            tunelFaltaLogin = doApp.tunnelNeedsLogin,
-            backupLigado = doApp.backupOn,
-            ultimoBackupOk = doApp.lastBackupOk,
-            backupDesde = doApp.backupSince,
+            // Shell e túnel pelo vigia do acesso, um runCatching por campo: um sinal que falha não apaga os outros.
+            shellOk = runCatching { if (SaudeAcesso.shellEsperado(app)) SaudeAcesso.shellOk() else null }.getOrNull(),
+            tunelFaltaLogin = runCatching { SaudeAcesso.tunelFaltaLogin(app) }.getOrDefault(false),
+            backupLigado = runCatching { BackupNoturno.ligado(app) }.getOrDefault(false),
+            ultimoBackupOk = runCatching { BackupNoturno.ultimoOkEm(app) }.getOrDefault(0L),
+            backupDesde = runCatching { BackupNoturno.ligadoDesde(app) }.getOrDefault(0L),
         )
     }
 

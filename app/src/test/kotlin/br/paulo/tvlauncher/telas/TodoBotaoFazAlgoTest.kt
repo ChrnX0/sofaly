@@ -203,8 +203,17 @@ class TodoBotaoFazAlgoTest {
                     // O que se vê na hora da falha (caça 02/12/2026: "home › Buscar" e "› Falar com o Gemini" falharam uma vez no CI e não
                     // repetiram): sem isso a causa não aparece no log. Quem está com o foco, se o botão ainda pode tê-lo e se a tela se refez.
                     val foco = a.currentFocus?.let { f -> "${f.javaClass.simpleName}:${f.contentDescription ?: nome(f)}" }
+                    // 3ª vez no CI com "foco agora=null" (caça 02/12/2026, #968): ninguém com o foco. Mais pistas: a janela tem foco?
+                    // o requestFocus de agora aceita? algum pai bloqueia os filhos ou está invisível?
+                    val aceita = v.requestFocus(); esperar(100)
+                    val pais = generateSequence(v.parent as? View) { it.parent as? View }.mapNotNull { p ->
+                        val g = p as? ViewGroup
+                        val bloqueia = g?.descendantFocusability == ViewGroup.FOCUS_BLOCK_DESCENDANTS
+                        if (bloqueia || p.visibility != View.VISIBLE) "${p.javaClass.simpleName}(bloqueia=$bloqueia vis=${p.visibility})" else null
+                    }.toList()
                     mudos += "$tela › $alvo (não pega o foco; focável=${v.isFocusable} visível=${v.isShown} naJanela=${v.isAttachedToWindow} " +
-                        "foco agora=$foco focoInicialNaTv=${(a as? br.paulo.tvlauncher.MainActivity)?.focoInicialNaTv})"
+                        "foco agora=$foco focoInicialNaTv=${(a as? br.paulo.tvlauncher.MainActivity)?.focoInicialNaTv} " +
+                        "janelaComFoco=${a.hasWindowFocus()} pedirDeNovo=$aceita/${v.isFocused} paisQueBarram=$pais modoToque=${v.isInTouchMode})"
                     runCatching { ctl.pause().stop().destroy() }; continue
                 }
                 val antes = retrato(a.window.decorView)

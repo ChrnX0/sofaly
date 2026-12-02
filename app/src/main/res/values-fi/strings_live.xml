@@ -7,4 +7,5 @@
     <string name="live_checking">Tarkistetaan…</string>
     <string name="live_via_youtube">Virallinen live YouTubessa</string>
     <string name="live_via_direct">Virallinen signaali</string>
+    <string name="live_via_youtube_app">Opens in the YouTube app</string>
 </resources>

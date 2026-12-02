@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.family.Diario
+import org.json.JSONObject
 
 /**
  * O que os pedaços da Sofy leem e gravam do Observador (refatoração G, 01/12/2026): as prefs "observer", a caixa-preta
@@ -22,10 +23,10 @@ object ObserverStore {
     /** Monitor compartilhado com o ObserverTv (ver o topo). */
     @Volatile var lock: Any = this
 
-    /** Recado grave ou "agi e você vai sentir": avisa o celular (SofyTv.phone, no :app). Ligado no CoreHooks. */
+    /** Recado grave ou "agi e você vai sentir": avisa o celular (SofyTv.phone, no :ui). Ligado no CoreHooks. */
     @Volatile var onUrgentNote: (Context) -> Unit = {}
 
-    /** A Sofy decide onde contar um recado novo (SofyTv.present, no :app: na hora, na Ilha ou no resumo). Ligado no CoreHooks. */
+    /** A Sofy decide onde contar um recado novo (SofyTv.present, no :ui: na hora, na Ilha ou no resumo). Ligado no CoreHooks. */
     @Volatile var onPresent: (Context) -> Unit = {}
 
     /**
@@ -38,6 +39,9 @@ object ObserverStore {
 
     /** Começa o período de teste do app congelado, comparando com a foto de antes (ObserverTv.startTrial). */
     @Volatile var onStartTrial: (ctx: Context, pkg: String, before: Map<ObserverTrial.Check, Boolean>) -> Unit = { _, _, _ -> }
+
+    /** O relatório do Observador (ObserverTv.reportJson, no :app) para a ferramenta observer do MCP. Sem ligar, null. */
+    @Volatile var reportJson: (ctx: Context, lines: Int) -> JSONObject? = { _, _ -> null }
 
     /** Pede à Sofy para contar o que estiver na fila ([onPresent]). Chamar fora de travas e da thread da tela. */
     fun present(ctx: Context) = onPresent(ctx)

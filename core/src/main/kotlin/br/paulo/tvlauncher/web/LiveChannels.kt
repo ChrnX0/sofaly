@@ -17,9 +17,10 @@ object LiveChannels {
     /**
      * Um canal: [id] é o nome curto (extra da tela), [youtubeId] o canal do YouTube (UC...), [handle] o @nome da página
      * (null = só o id do canal), [hls] o fluxo oficial quando o próprio órgão publica um e a licença deixa tocar direto
-     * (TV Câmara, CC BY 4.0): então toca no nosso player em vez do player do YouTube.
+     * (TV Câmara, CC BY 4.0): então toca no nosso player em vez do player do YouTube. [embeds] = false quando o dono bloqueia o player embutido
+     * (erro 150 conferido na Sala): o canal abre direto no app do YouTube, sem passar pelo erro.
      */
-    data class Channel(val id: String, val name: String, val youtubeId: String, val handle: String?, val hls: String? = null) {
+    data class Channel(val id: String, val name: String, val youtubeId: String, val handle: String?, val hls: String? = null, val embeds: Boolean = true) {
         /** Caminho do canal no youtube.com: "@handle" ou "channel/UC...". */
         val youtubePath: String get() = handle?.let { "@$it" } ?: "channel/$youtubeId"
     }
@@ -28,8 +29,8 @@ object LiveChannels {
     val ALL = listOf(
         Channel("sbt", "SBT", "UCR3TOnFWDeAlT-Ho6LueDmg", "sbt"),
         Channel("record-news", "Record News", "UCuiLR4p6wQ3xLEm15pEn1Xw", "recordnews"),
-        Channel("cnn-brasil", "CNN Brasil", "UCvdwhh_fDyWccR42-rReZLw", "CNNbrasil"),
-        Channel("sbt-news", "SBT News", "UC376n347Ob5Lwzq2WGzF1AA", "SBTNews"),
+        Channel("cnn-brasil", "CNN Brasil", "UCvdwhh_fDyWccR42-rReZLw", "CNNbrasil", embeds = false),
+        Channel("sbt-news", "SBT News", "UC376n347Ob5Lwzq2WGzF1AA", "SBTNews", embeds = false),
         Channel("jovem-pan-news", "Jovem Pan News", "UCP391YRAjSOdM_bwievgaZA", "jovempannews"),
         Channel("tv-aparecida", "TV Aparecida", "UCfYrK5JU5EznsnK3wQE7iIg", "TVAparecida"),
         Channel("canal-gov", "Canal Gov", "UCjaWLFTNqLkq3ZY2BJ4NYRg", "CanalGov"),

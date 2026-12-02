@@ -12,6 +12,8 @@ import android.content.Intent
  */
 object TvScreens {
     const val MAIN = "MainActivity"
+    /** Extra da HOME: abre o descanso da tela já (o "Descansar a tela" do ruído para dormir, no Rádio). */
+    const val MAIN_EXTRA_REST = "descansar"
     const val CONFIG = "ConfigLauncherActivity"
     const val PLAYER = "PlayerActivity"
     const val GUEST_WELCOME = "HospedeBoasVindasActivity"
@@ -87,9 +89,15 @@ object TvScreens {
     const val PANEL_QR_EXTRA_TITLE = "titulo"
     /** O Ajuste fino: abre por cima da HOME com [openFineTune]. */
     const val FINE_TUNE = "FineTuneActivity"
+    /** O cartão "Continuar daqui?" de um vídeo que outra TV da conta mandou (ContinuarOutraTv o abre). */
+    const val CONTINUE_SCREEN = "ContinuarActivity"
+    /** Recado em vídeo da família: com [VIDEO_MESSAGE_EXTRA_FILE], o cartão de um vídeo; sem, a lista (RecadoVideo abre). */
+    const val VIDEO_MESSAGE = "RecadoVideoActivity"
+    const val VIDEO_MESSAGE_EXTRA_FILE = "arquivo"
 
     /** Todas as telas acima (para o teste). */
     val ALL = listOf(
+        CONTINUE_SCREEN, VIDEO_MESSAGE,
         RECEIVE_TV, SOFY_MEMORY, CONNECT_CLAUDE, CARE_FROM_AFAR, CONNECTED_FAMILY, SCOREBOARD, PANEL_QR, FINE_TUNE,
         MAIN, CONFIG, PLAYER, GUEST_WELCOME, APP_QUEUE, PHONE_CAMERA, WAKE_ROUTINE, CONFIRM_ROUTER, WELCOME, MEET_PRO,
         LIVE_TV_LIST,
@@ -122,9 +130,11 @@ object TvScreens {
     const val PRESENCE_RECEIVER = "PresencaReceiver"
     /** Modo hóspede: o alarme da hora da saída (ModoHospede.agendar), que limpa os apps e encerra a estadia. */
     const val GUEST_RECEIVER = "HospedeReceiver"
+    /** Resposta do PackageInstaller a uma parte instalada sob demanda (PartsInstall.commitInherit). */
+    const val PART_INSTALL_RECEIVER = "PartInstallResult"
     val RECEIVERS = listOf(SHUTDOWN_RECEIVER, LISTEN_COMMAND_RECEIVER, ADGUARD_PAUSE_RECEIVER, RETROSPECTIVE_RECEIVER, TRIGGER_RECEIVER,
         PROFILE_SCHEDULE_RECEIVER, ROUTINE_RECEIVER, RECORDING_RECEIVER, CARE_RECEIVER, REMINDER_RECEIVER, PRESENCE_RECEIVER,
-        GUEST_RECEIVER)
+        GUEST_RECEIVER, PART_INSTALL_RECEIVER)
 
     /** Serviços do manifesto, pelo mesmo nome de classe. O ouvinte de notificações (TvNotifications.component). */
     const val NOTIFICATION_LISTENER = "OuvinteNotificacoes"
