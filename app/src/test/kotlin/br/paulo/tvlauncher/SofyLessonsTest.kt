@@ -121,6 +121,23 @@ class SofyLessonsTest {
         assertEquals("GET /api/arquivos", SofyLessons.panelFamily(SofyLessons.panelRoute("GET", "/api/arquivos/fotos/ferias.jpg")!!))
     }
 
+    @Test fun custoPorQuadroDaHome() {
+        // Sala, 01/12: ~7 ms de issue draw por quadro. Rodadas normais oscilam; só acusa subida clara.
+        val base = listOf(6_900, 7_100, 7_000, 6_800, 7_200)
+        assertTrue("poucas rodadas ainda", !SofyLessons.drawCostRose(base.take(4), 20_000))
+        assertTrue("oscilação normal", !SofyLessons.drawCostRose(base, 8_500))
+        assertTrue("subiu 3 ms", SofyLessons.drawCostRose(base, 10_000))
+        var b = SofyLessons.Book()
+        for (u in base) b = SofyLessons.drawRound(b, u).first
+        val (b2, detalhe) = SofyLessons.drawRound(b, 10_000)
+        assertEquals("issue 10.0 ms (base 7.0)", detalhe)
+        assertEquals(6, b2.drawHistory.size)
+        assertEquals(b2, SofyLessons.fromJson(SofyLessons.toJson(b2)))
+        var cheio = b2
+        repeat(20) { cheio = SofyLessons.drawRound(cheio, 7_000).first }
+        assertEquals(SofyLessons.DRAW_HISTORY, cheio.drawHistory.size)
+    }
+
     @Test fun licaoNaoAbreCasoDeConserto() {
         // Sombra de verdade: o evento do barramento não vira caso no SofyRepair (nenhuma ferramenta roda).
         val e = SofyBus.Event(1L, SofyBus.Source.SOFY, "lesson_install_system_memory", ok = false, detail = "x")

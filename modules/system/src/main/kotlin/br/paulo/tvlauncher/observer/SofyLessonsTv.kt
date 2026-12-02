@@ -116,6 +116,16 @@ object SofyLessonsTv {
         if (acusou) note(ctx, SofyLessons.Lesson.PANEL_CHANGE_WITHOUT_PIN, SofyLessons.panelFamily(route))
     }
 
+    /** Uma rodada da HOME fechou (DesempenhoTv): mediana do issue draw em microssegundos. Chamar fora da tela. */
+    @Synchronized fun drawRound(ctx: Context, issueUs: Int) {
+        runCatching {
+            val app = ctx.applicationContext
+            val (b, detalhe) = SofyLessons.drawRound(read(app), issueUs)
+            write(app, b)
+            if (detalhe != null) note(app, SofyLessons.Lesson.HOME_DRAW_COST_UP, detalhe)
+        }.onFailure { Log.w(TAG, "quadros: $it") }
+    }
+
     fun json(ctx: Context): JSONObject = SofyLessons.toJson(read(ctx))
     fun report(ctx: Context): String = SofyLessons.report(read(ctx))
 }
