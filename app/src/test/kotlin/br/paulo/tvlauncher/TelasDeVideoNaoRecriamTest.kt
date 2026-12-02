@@ -36,4 +36,14 @@ class TelasDeVideoNaoRecriamTest {
         val tela = (0 until nos.length).map { nos.item(it) as Element }.first { it.getAttributeNS(android, "name") == ".BrowserActivity" }
         assertTrue("BrowserActivity precisa de launchMode singleTask", tela.getAttributeNS(android, "launchMode") == "singleTask")
     }
+
+    /** A Play só oferece o launcher a TV (leanback obrigatório), sem exigir tela de toque. */
+    @Test fun soAparelhoDeTvNaPlay() {
+        val f = DocumentBuilderFactory.newInstance().apply { isNamespaceAware = true }
+        val nos = f.newDocumentBuilder().parse(manifesto()).getElementsByTagName("uses-feature")
+        val req = (0 until nos.length).map { nos.item(it) as Element }
+            .associate { it.getAttributeNS(android, "name") to it.getAttributeNS(android, "required") }
+        assertTrue("leanback precisa ser required=true", req["android.software.leanback"] == "true")
+        assertTrue("touchscreen precisa continuar required=false (TV não tem toque)", req["android.hardware.touchscreen"] == "false")
+    }
 }
