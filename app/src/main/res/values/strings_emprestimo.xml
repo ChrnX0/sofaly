@@ -24,4 +24,8 @@
     <string name="emd_pedido_texto">With “Allow”, the app can hide and block apps and change the TV\'s permissions and rules, but never remove the launcher as owner or wipe the TV. “Full power” lets the app run as the launcher and read its data: only for apps you fully trust. You can revoke it in the web panel. With “Full power” the app can do anything the launcher can, even wipe the TV.</string>
     <string name="emd_total">Full power</string>
     <string name="emd_pin_total">FULL POWER: the app can do anything the launcher can, even wipe the TV. Panel PIN</string>
+    <!-- 02/12/2026 (lending-F1): só tecla física confirma poder emprestado e troca do PIN pelo adb. -->
+    <string name="emp_so_controle">Only a key on the TV remote can confirm this.</string>
+    <string name="emp_adb_pin_titulo">Replace the panel PIN?</string>
+    <string name="emp_adb_pin_texto">A command sent over adb wants to replace the panel PIN. Allow it only if you sent it yourself.</string>
 </resources>

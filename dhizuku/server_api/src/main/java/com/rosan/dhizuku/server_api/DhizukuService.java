@@ -52,6 +52,9 @@ public abstract class DhizukuService extends IDhizuku.Stub {
         if (lista != null) for (RemoteProcess p : lista) {
             try { p.encerrarTudo(); } catch (Throwable ignored) { }
         }
+        // Revisão 02/12/2026 (lending-F3): um "setsid nohup ... &" sai da árvore (vira filho do init) e o encerrarTudo
+        // não o achava. Todo processo remoto nasce com a marca do uid do cliente no ambiente, que os filhos herdam.
+        try { RemoteProcess.encerrarMarcados(uid); } catch (Throwable ignored) { }
         UserServiceConnections.pararDoUid(uid);
     }
 
@@ -161,11 +164,14 @@ public abstract class DhizukuService extends IDhizuku.Stub {
                 environment.put(envstring.substring(0, sign),
                         envstring.substring(sign + 1));
         }
+        int uid = Binder.getCallingUid();
+        int pid = Binder.getCallingPid();
+        // Launcher (02/12/2026, lending-F3): a marca do cliente vai por último (o cliente não a troca) e passa aos filhos.
+        environment.put(RemoteProcess.MARCA_CLIENTE, String.valueOf(uid));
         RemoteProcess process = new RemoteProcess(DhizukuProcess.get().remoteProcess(Arrays.asList(cmd), environment, dir));
         synchronized (mProcesses) {
             mProcesses.add(process);
         }
-        int uid = Binder.getCallingUid();
         synchronized (PROCESSOS_POR_UID) {
             List<RemoteProcess> l = PROCESSOS_POR_UID.get(uid);
             if (l == null) { l = new ArrayList<>(); PROCESSOS_POR_UID.put(uid, l); }
@@ -174,6 +180,16 @@ public abstract class DhizukuService extends IDhizuku.Stub {
                 try { if (!it.next().alive()) it.remove(); } catch (Throwable e) { it.remove(); }
             }
             l.add(process);
+        }
+        // Corrida (lending-F3): revogado entre o enforce lá em cima e o registro aqui, o encerrarDoUid já tinha passado
+        // e este processo ficava de fora. Confere de novo DEPOIS de registrar: se não pode mais, encerra na hora.
+        if (uid != android.os.Process.myUid() && !checkCallingPermission("remote_process", uid, pid)) {
+            synchronized (PROCESSOS_POR_UID) {
+                List<RemoteProcess> l = PROCESSOS_POR_UID.get(uid);
+                if (l != null) l.remove(process);
+            }
+            try { process.encerrarTudo(); } catch (Throwable ignored) { }
+            throw new SecurityException("Permission Denial: remote_process revoked for uid=" + uid);
         }
         return process;
     }

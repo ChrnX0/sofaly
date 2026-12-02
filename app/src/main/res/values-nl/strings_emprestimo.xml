@@ -24,4 +24,7 @@
     <string name="emd_pedido_texto">Met “Toestaan” kan de app apps verbergen en blokkeren en de rechten en regels van de tv wijzigen, maar nooit de launcher als eigenaar verwijderen of de tv wissen. “Volledige macht” laat de app draaien als de launcher en zijn gegevens lezen: alleen voor apps die je volledig vertrouwt. Je kunt het intrekken in het webpaneel. Met “Volledige macht” kan de app alles wat de launcher kan, zelfs de tv wissen.</string>
     <string name="emd_total">Volledige macht</string>
     <string name="emd_pin_total">VOLLEDIGE MACHT: de app kan alles wat de launcher kan, zelfs de tv wissen. Pincode van het paneel</string>
+    <string name="emp_so_controle">Alleen een toets op de afstandsbediening van de tv kan dit bevestigen.</string>
+    <string name="emp_adb_pin_titulo">Pincode van het paneel vervangen?</string>
+    <string name="emp_adb_pin_texto">Een opdracht via adb wil de pincode van het paneel vervangen. Sta het alleen toe als je die zelf hebt gestuurd.</string>
 </resources>

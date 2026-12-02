@@ -23,4 +23,7 @@
     <string name="emd_pedido_texto">Dengan “Izinkan”, aplikasi bisa menyembunyikan dan memblokir aplikasi serta mengubah izin dan aturan TV, tetapi tidak pernah mencopot launcher sebagai pemilik atau menghapus TV. “Kuasa penuh” membuat aplikasi berjalan sebagai launcher dan membaca datanya: hanya untuk aplikasi yang sepenuhnya Anda percaya. Anda bisa mencabutnya di panel web. Dengan “Kuasa penuh” aplikasi bisa melakukan apa pun yang bisa dilakukan launcher, bahkan menghapus TV.</string>
     <string name="emd_total">Kuasa penuh</string>
     <string name="emd_pin_total">KUASA PENUH: aplikasi bisa melakukan apa pun yang bisa dilakukan launcher, bahkan menghapus TV. PIN panel</string>
+    <string name="emp_so_controle">Hanya tombol di remote TV yang bisa mengonfirmasi ini.</string>
+    <string name="emp_adb_pin_titulo">Ganti PIN panel?</string>
+    <string name="emp_adb_pin_texto">Perintah yang dikirim lewat adb ingin mengganti PIN panel. Izinkan hanya jika Anda sendiri yang mengirimnya.</string>
 </resources>

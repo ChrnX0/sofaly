@@ -23,4 +23,7 @@
     <string name="emd_pedido_texto">“허용”하면 앱이 앱을 숨기거나 차단하고 TV의 권한과 규칙을 바꿀 수 있지만, 런처를 소유자에서 제거하거나 TV를 초기화할 수는 없습니다. “전체 권한”은 앱이 런처로 실행되어 데이터를 읽게 합니다. 완전히 신뢰하는 앱에만 사용하세요. 웹 패널에서 취소할 수 있습니다. “전체 권한” 앱은 런처가 할 수 있는 모든 일을 할 수 있으며 TV 초기화도 가능합니다.</string>
     <string name="emd_total">전체 권한</string>
     <string name="emd_pin_total">전체 권한: 앱이 런처가 할 수 있는 모든 일을 할 수 있으며 TV 초기화도 가능합니다. 패널 PIN</string>
+    <string name="emp_so_controle">TV 리모컨의 버튼으로만 확인할 수 있습니다.</string>
+    <string name="emp_adb_pin_titulo">패널 PIN을 바꿀까요?</string>
+    <string name="emp_adb_pin_texto">adb로 보낸 명령이 패널 PIN을 바꾸려고 합니다. 직접 보낸 경우에만 허용하세요.</string>
 </resources>

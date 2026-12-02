@@ -331,6 +331,9 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         List<String> packages = new ArrayList<>();
         if (records.isEmpty()) {
             LOGGER.w("dispatchPermissionConfirmationResult: no client for uid %d was found", requestUid);
+            // tv-launcher (02/12/2026): o app morreu enquanto o PIN era digitado. Sem pacotes, a entrada ficava com a
+            // lista vazia e a próxima subida do servidor apagava a autorização (mesma correção do updateFlagsForUid).
+            packages.addAll(PackageManagerApis.getPackagesForUidNoThrow(requestUid));
         } else {
             for (ClientRecord record : records) {
                 packages.add(record.packageName);
