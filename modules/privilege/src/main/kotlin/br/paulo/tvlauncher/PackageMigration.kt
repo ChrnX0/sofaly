@@ -56,7 +56,9 @@ object PackageMigration {
     const val METHOD_SECRETS = "secrets"
     const val DATA_FILE = "data.zip"
     private const val MIN_FREE_BYTES = 200L * 1024 * 1024
-    private const val ADMIN_CLASS = "${AppIdentity.NAMESPACE}.AdminReceiver"
+    // AdminReceiver, MainActivity e AutorizaShizukuService ficam no :app: aqui vão pelo nome (o mesmo de antes;
+    // PrivilegeGuardsTest.nomesFixosBatemComAsClasses confere que os nomes batem com as classes).
+    private const val ADMIN_CLASS = AppIdentity.ADMIN_CLASS
 
     enum class Role { SOURCE, TARGET, NONE }
 
@@ -115,7 +117,7 @@ object PackageMigration {
         val quando = p.getLong(AT, 0L).takeIf { it > 0 }?.let { java.text.SimpleDateFormat("dd/MM HH:mm", java.util.Locale.ROOT).format(java.util.Date(it)) }
         return "role=${role(ctx)} package=${ctx.packageName} owner=$dono step=${step(ctx)}" +
             (quando?.let { " at=$it" } ?: "") + " message=${p.getString(MESSAGE, "")}" +
-            (outro?.let { " other=$it installed=${installed(ctx, it)} hidden=${runCatching { dono && dpm(ctx).isApplicationHidden(ComponentName(ctx, AdminReceiver::class.java), it) }.getOrDefault(false)}" } ?: "") +
+            (outro?.let { " other=$it installed=${installed(ctx, it)} hidden=${runCatching { dono && dpm(ctx).isApplicationHidden(ComponentName(ctx, ADMIN_CLASS), it) }.getOrDefault(false)}" } ?: "") +
             " files=${p.getInt(FILES, 0)} bytes=${p.getLong(BYTES, 0L)} paused=${p.getBoolean(PAUSED, false)} auto=${p.getBoolean(AUTO, false)}"
     }
 
@@ -158,7 +160,7 @@ object PackageMigration {
         mark(app, Step.IMPORTED, "copied ${r.getInt("files")} files (${r.getLong("bytes") / 1024} KB)")
 
         // 4. Transferência. A HOME persistente é do pacote que a pôs: sai antes, o novo põe a dele ao receber o dono.
-        val nossoAdmin = ComponentName(app, AdminReceiver::class.java)
+        val nossoAdmin = ComponentName(app, ADMIN_CLASS)
         runCatching { dpm(app).clearPackagePersistentPreferredActivities(nossoAdmin, app.packageName) }
         try {
             val extras = PersistableBundle().apply { putString("from", app.packageName); putLong("at", System.currentTimeMillis()) }
@@ -325,7 +327,7 @@ object PackageMigration {
         // o outro app já fora das portas.
         runCatching {
             app.startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
-                .setComponent(ComponentName(app, MainActivity::class.java)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                .setComponent(ComponentName(app, TvScreens.className(TvScreens.MAIN))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }.onFailure { Log.w(TAG, "home: $it") }
         // Fora da thread da tela (o shell espera até 20 s): o papel de HOME e o outro app fora de cena.
         Thread({ leaveStage(app, outro) }, "migration-hide").start()
@@ -372,7 +374,7 @@ object PackageMigration {
     private fun swapAccessibility(app: Context, de: String) {
         try {
             val cr = app.contentResolver
-            val meu = ComponentName(app, AutorizaShizukuService::class.java).flattenToString()
+            val meu = ComponentName(app, TvScreens.className(TvScreens.ACCESSIBILITY_SERVICE)).flattenToString()
             val atual = Settings.Secure.getString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
             Settings.Secure.putString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
                 PackageMigrationRules.swapAccessibility(atual, de, meu))
@@ -394,7 +396,7 @@ object PackageMigration {
         PrivilegioDO.ocultar(app, antigo, false)
         GuardiaoShizuku.comando(app, "dpm set-active-admin --user ${Process.myUid() / 100_000} $antigo/$ADMIN_CLASS")
         if (!dpm(app).isAdminActive(admin(antigo))) return "could not make $antigo an active admin (shell off?)"
-        val nossoAdmin = ComponentName(app, AdminReceiver::class.java)
+        val nossoAdmin = ComponentName(app, ADMIN_CLASS)
         runCatching { dpm(app).clearPackagePersistentPreferredActivities(nossoAdmin, app.packageName) }
         try {
             dpm(app).transferOwnership(nossoAdmin, admin(antigo),
