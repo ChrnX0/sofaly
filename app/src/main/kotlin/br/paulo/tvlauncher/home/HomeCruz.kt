@@ -131,6 +131,13 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
     var aoMudarBase: ((Float) -> Unit)?
         get() = strip.aoMudarBase
         set(v) { strip.aoMudarBase = v }
+
+    /** Protótipo da #714 (só pelo HOME_TESTE do adb): a barra inteira numa camada de hardware, para medir se o custo
+     *  fixo de cada quadro cai quando só um ícone muda. */
+    fun camadaDeTeste(liga: Boolean) {
+        val tipo = if (liga) View.LAYER_TYPE_HARDWARE else View.LAYER_TYPE_NONE
+        if (strip.layerType != tipo) strip.setLayerType(tipo, null)
+    }
     /** De onde o mundo veio no último passo (-1 de cima, +1 de baixo): a linha do mundo entra por esse lado. */
     private var direcaoFaixa = 0
 
