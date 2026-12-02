@@ -112,11 +112,10 @@ object ServicosFilmes {
         JSONObject().put("token", token).put("client_id", clienteId).segredo(segredo).toString()
 
     /** Resposta de POST /oauth/device/code. */
-    fun traktLerCodigo(json: String): Codigo? = runCatching {
-        val o = JSONObject(json)
-        Codigo(o.getString("user_code"), o.optString("verification_url", "https://trakt.tv/activate"), o.getString("device_code"),
-            o.optInt("expires_in", 600), o.optInt("interval", 5).coerceIn(1, 60))
-    }.getOrNull()?.takeIf { it.codigoUsuario.isNotBlank() && it.codigoAparelho.isNotBlank() && it.url.startsWith("https://") }
+    fun traktLerCodigo(json: String): Codigo? = TmdbJson.top(json, DeviceCodeReply.serializer())?.let { o ->
+        Codigo(o.userCode.orEmpty(), o.verificationUrl ?: "https://trakt.tv/activate", o.deviceCode.orEmpty(),
+            o.expiresIn ?: 600, (o.interval ?: 5).coerceIn(1, 60))
+    }?.takeIf { it.codigoUsuario.isNotBlank() && it.codigoAparelho.isNotBlank() && it.url.startsWith("https://") }
 
     /**
      * Resposta de POST /oauth/device/token, pelo código HTTP (é assim que o Trakt avisa): 200 entrou; 400 ainda não;
@@ -134,19 +133,17 @@ object ServicosFilmes {
     }
 
     /** Token OAuth comum (Trakt): access_token, refresh_token, expires_in (s) e created_at (s, opcional). */
-    fun lerToken(json: String, agoraMs: Long): Espera.Token? = runCatching {
-        val o = JSONObject(json)
-        val acesso = o.getString("access_token").takeIf { it.isNotBlank() } ?: return null
-        val exp = o.optLong("expires_in", 0).takeIf { it > 0 }
-        val criado = o.optLong("created_at", 0).takeIf { it > 0 }?.times(1000) ?: agoraMs
-        Espera.Token(acesso, o.optString("refresh_token").takeIf { it.isNotBlank() && it != "null" }, exp?.let { criado + it * 1000 })
-    }.getOrNull()
+    fun lerToken(json: String, agoraMs: Long): Espera.Token? {
+        val o = TmdbJson.top(json, TokenReply.serializer()) ?: return null
+        val acesso = o.accessToken?.takeIf { it.isNotBlank() } ?: return null
+        val exp = o.expiresIn?.takeIf { it > 0 }
+        val criado = o.createdAt?.takeIf { it > 0 }?.times(1000) ?: agoraMs
+        return Espera.Token(acesso, o.refreshToken?.takeIf { it.isNotBlank() && it != "null" }, exp?.let { criado + it * 1000 })
+    }
 
     /** Nome da conta em GET /users/settings do Trakt: user.username (ou user.name). */
-    fun traktLerUsuario(json: String): String? = runCatching {
-        val u = JSONObject(json).getJSONObject("user")
-        u.optString("username").ifBlank { u.optString("name") }
-    }.getOrNull()?.takeIf { it.isNotBlank() }?.take(60)
+    fun traktLerUsuario(json: String): String? = TmdbJson.top(json, AccountReply.serializer())?.user
+        ?.let { u -> u.username.orEmpty().ifBlank { u.name.orEmpty() } }?.takeIf { it.isNotBlank() }?.take(60)
 
     // ---------------------------------------------------------------- Simkl (AUTH V2, api.simkl.org/api-reference/oauth2-device)
     // O login por PIN antigo (AUTH V1, /oauth/pin) não serve para apps novos e sai do ar por volta de abril de 2027
@@ -204,12 +201,11 @@ object ServicosFilmes {
      * Resposta de POST /oauth2/device: device_code, user_code ("BDWP-HQPK"), verification_uri (simkl.com/pin),
      * verification_uri_complete (já com o código: é o do QR), expires_in 900, interval 5.
      */
-    fun simklLerCodigo(json: String): Codigo? = runCatching {
-        val o = JSONObject(json)
-        val url = o.optString("verification_uri").ifBlank { "https://simkl.com/pin" }
-        val completa = o.optString("verification_uri_complete").takeIf { it.startsWith("https://") }
-        Codigo(o.getString("user_code"), url, o.getString("device_code"), o.optInt("expires_in", 900), o.optInt("interval", 5).coerceIn(1, 60), completa)
-    }.getOrNull()?.takeIf { it.codigoUsuario.isNotBlank() && it.codigoAparelho.isNotBlank() && it.url.startsWith("https://") }
+    fun simklLerCodigo(json: String): Codigo? = TmdbJson.top(json, DeviceCodeReply.serializer())?.let { o ->
+        val url = o.verificationUri.orEmpty().ifBlank { "https://simkl.com/pin" }
+        val completa = o.verificationUriComplete?.takeIf { it.startsWith("https://") }
+        Codigo(o.userCode.orEmpty(), url, o.deviceCode.orEmpty(), o.expiresIn ?: 900, (o.interval ?: 5).coerceIn(1, 60), completa)
+    }?.takeIf { it.codigoUsuario.isNotBlank() && it.codigoAparelho.isNotBlank() && it.url.startsWith("https://") }
 
     /**
      * Resposta de POST /oauth2/token: 200 = tokens; 400 com error authorization_pending (ainda não; também quando a pessoa
@@ -220,7 +216,7 @@ object ServicosFilmes {
         if (http in 200..299) return lerToken(json, agoraMs) ?: Espera.Fim(Motivo.ERRO)
         if (http == 429) return Espera.MaisDevagar
         if (http == 401) return Espera.Fim(Motivo.INVALIDO)
-        val erro = runCatching { JSONObject(json).optString("error") }.getOrNull().orEmpty()
+        val erro = TmdbJson.top(json, TokenReply.serializer())?.error.orEmpty()
         return when (erro) {
             "authorization_pending" -> Espera.Pendente
             "slow_down" -> Espera.MaisDevagar
@@ -232,8 +228,8 @@ object ServicosFilmes {
     }
 
     /** Nome em users/settings do Simkl: user.name. */
-    fun simklLerUsuario(json: String): String? = runCatching { JSONObject(json).getJSONObject("user").optString("name") }
-        .getOrNull()?.takeIf { it.isNotBlank() && it != "null" }?.take(60)
+    fun simklLerUsuario(json: String): String? = TmdbJson.top(json, AccountReply.serializer())?.user?.name.orEmpty()
+        .takeIf { it.isNotBlank() && it != "null" }?.take(60)
 
     // ---------------------------------------------------------------- MDBList (api.mdblist.com/docs)
 
@@ -246,10 +242,9 @@ object ServicosFilmes {
     fun mdblistUrlUsuario(chave: String): String = "$MDBLIST_API/user?apikey=${cod(chave.trim())}"
 
     /** GET /user: o nome vem em "name" ou "username" (lido com folga: a doc não fixa). */
-    fun mdblistLerUsuario(json: String): String? = runCatching {
-        val o = JSONObject(json)
-        listOf("name", "username", "user_name").map { o.optString(it) }.firstOrNull { it.isNotBlank() && it != "null" }
-    }.getOrNull()?.take(60)
+    fun mdblistLerUsuario(json: String): String? = TmdbJson.top(json, AccountReply.serializer())?.let { o ->
+        listOf(o.name, o.username, o.userName).map { it.orEmpty() }.firstOrNull { it.isNotBlank() && it != "null" }
+    }?.take(60)
 
     // ================================================================ renovação (Trakt)
 
