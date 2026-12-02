@@ -150,6 +150,9 @@ object ComandosExtras {
                 .putExtra(BrowserActivity.EXTRA_URL, i.getStringExtra("url").orEmpty()))
             "aberto"
         }
+        // Relatório do navegador (02/12/2026, BrowserReport): url, título, ms até carregar, erro de rede/http, vídeos achados por tipo,
+        // DRM concedido/negado, tela cheia entrou/saiu, abas e memória. Abra um site com `navegador --es url ...` e leia aqui.
+        "browser_estado" -> runCatching { java.io.File(ctx.cacheDir, br.paulo.tvlauncher.web.BrowserReport.ARQUIVO).readText() }.getOrDefault("sem estado")
         // TV ao vivo oficial (02/12/2026): --es canal <id de LiveChannels.ALL, ex.: record-news>. Sem canal, não abre.
         // Estado do player da live ("canal tocando|pausado|carregando|erro-N instante"), para provar sem olhar a tela.
         "live_estado" -> runCatching { java.io.File(ctx.cacheDir, LiveTvActivity.ESTADO_ARQ).readText() }.getOrDefault("sem estado")

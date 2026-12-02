@@ -281,6 +281,7 @@
         <activity
             android:name=".BrowserActivity"
             android:process=":browser"
+            android:launchMode="singleTask"
             android:exported="false"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|uiMode|density|locale|layoutDirection"
             android:label="@string/browser_address" />
