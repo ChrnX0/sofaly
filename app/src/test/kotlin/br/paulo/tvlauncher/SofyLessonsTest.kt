@@ -166,6 +166,16 @@ class SofyLessonsTest {
         assertEquals(b2, SofyLessons.fromJson(SofyLessons.toJson(b2)))
     }
 
+    @Test fun listaQuePulouItens() {
+        // #974: uma regra de tipo desconhecido zerava todas; agora só ela é pulada, e a Sofy fica sabendo.
+        br.paulo.tvlauncher.observer.StoreSkips.drain()
+        br.paulo.tvlauncher.observer.StoreSkips.skipped("sofy_rules", 2)
+        br.paulo.tvlauncher.observer.StoreSkips.skipped("sofy_norms")
+        br.paulo.tvlauncher.observer.StoreSkips.skipped("vazia", 0)
+        assertEquals("sofy_norms 1, sofy_rules 2", SofyLessons.skipsDetail(br.paulo.tvlauncher.observer.StoreSkips.drain()))
+        assertTrue("zera depois de ler", br.paulo.tvlauncher.observer.StoreSkips.drain().isEmpty())
+    }
+
     @Test fun licaoNaoAbreCasoDeConserto() {
         // Sombra de verdade: o evento do barramento não vira caso no SofyRepair (nenhuma ferramenta roda).
         val e = SofyBus.Event(1L, SofyBus.Source.SOFY, "lesson_install_system_memory", ok = false, detail = "x")

@@ -234,10 +234,11 @@ object SofyRules {
      */
     fun fromJson(s: String?): List<Rule> {
         val a = runCatching { JSONArray(s ?: "[]") }.getOrNull() ?: return emptyList()
+        var pulou = 0
         return (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.let { o -> runCatching {
             Rule(o.getString("id"), Kind.valueOf(o.getString("kind")), o.optString("screen", "*"), o.getString("pattern"),
                 o.optDouble("min", 0.0), o.optDouble("max", 0.0), o.optString("why"), State.valueOf(o.optString("state", "SHADOW")),
                 o.optInt("nights"), o.optString("example"), o.optLong("at"))
-        }.getOrNull() } }
+        }.getOrNull().also { if (it == null) pulou++ } } }.also { StoreSkips.skipped("sofy_rules", pulou) }
     }
 }

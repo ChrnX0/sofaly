@@ -84,6 +84,11 @@ object SofyLessons {
          * troca de mundo nova levou de 3% a 24% de quadros lentos na Sala). Em sombra.
          */
         HOME_JANK_UP(null),
+        /**
+         * Uma lista guardada pulou itens ao ler (#974/#975: antes um item estragado zerava a lista e a gravação seguinte
+         * salvava vazia). O detalhe é o nome da lista e quantos itens. Em sombra.
+         */
+        STORE_ITEM_SKIPPED(null),
     }
 
     /** Códigos do PackageInstaller (copiados para esta parte ser pura; os valores são da API pública e não mudam). */
@@ -180,6 +185,9 @@ object SofyLessons {
 
     fun busLessons(events: List<SofyBus.Event>): List<Pair<Long, Lesson>> =
         events.filter { it.source == SofyBus.Source.SOFY }.mapNotNull { e -> BUS_LESSONS[e.kind]?.let { e.at to it } }
+
+    /** O detalhe das listas que pularam itens: "sofy_rules 2, sofy_norms 1" (ordem alfabética). */
+    fun skipsDetail(skips: Map<String, Int>): String = skips.filterValues { it > 0 }.entries.sortedBy { it.key }.joinToString(", ") { "${it.key} ${it.value}" }
 
     // ---------------------------------------------------------------- VPN: o mesmo app recusando de novo (#933)
 

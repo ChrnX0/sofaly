@@ -137,7 +137,7 @@ object SofyNorms {
             days = (0 until days.length()).mapNotNull { i -> days.optJSONObject(i)?.let { d -> runCatching {
                 val v = d.optJSONObject("v") ?: JSONObject()
                 Day(d.getInt("d"), v.keys().asSequence().mapNotNull { k -> v.optDouble(k).takeUnless { it.isNaN() }?.let { k to it } }.toMap())
-            }.getOrNull() } },
+            }.getOrNull().also { if (it == null) StoreSkips.skipped("sofy_norms") } } },
             streak = o.optJSONObject("streak")?.let { st -> st.keys().asSequence().mapNotNull { k -> runCatching {
                 st.getJSONArray(k).let { k to (it.getInt(0) to it.getInt(1)) } }.getOrNull() }.toMap() }.orEmpty(),
             accepted = o.optJSONObject("accepted")?.let { a -> a.keys().asSequence().mapNotNull { k ->
