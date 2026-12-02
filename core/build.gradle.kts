@@ -30,5 +30,7 @@ dependencies {
     implementation("androidx.annotation:annotation:1.9.1")   // @VisibleForTesting
     testImplementation("junit:junit:4.13.2")
     // O org.json do android.jar é só casca nos testes do computador ("Stub!"): estes testes usam o de verdade.
-    testImplementation("org.json:json:20260814")
+    // É o org.json do próprio Android (libcore, Apache-2.0), não o da Maven: os dois diferem ("[1,]", "/" escapado,
+    // optString de null), e o teste tem de ver o que a TV roda (refatoração G, 02/12/2026).
+    testImplementation(project(":android-json"))
 }

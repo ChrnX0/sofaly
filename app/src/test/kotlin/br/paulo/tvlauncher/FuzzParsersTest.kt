@@ -304,8 +304,9 @@ class FuzzParsersTest {
 
     /** Profundidade do que o org.json montou (para conferir que nunca passa do teto que o JsonSeguro prometeu). */
     private fun profundidade(v: Any?): Int = when (v) {
-        is JSONObject -> 1 + (v.keys().asSequence().maxOfOrNull { profundidade(v.get(it)) } ?: 0)
-        is JSONArray -> 1 + ((0 until v.length()).maxOfOrNull { profundidade(v.get(it)) } ?: 0)
+        // opt, não get: no org.json do Android "[1,]" vira [1, null] e get(1) lança (o que roda na TV).
+        is JSONObject -> 1 + (v.keys().asSequence().maxOfOrNull { profundidade(v.opt(it)) } ?: 0)
+        is JSONArray -> 1 + ((0 until v.length()).maxOfOrNull { profundidade(v.opt(it)) } ?: 0)
         else -> 0
     }
 
