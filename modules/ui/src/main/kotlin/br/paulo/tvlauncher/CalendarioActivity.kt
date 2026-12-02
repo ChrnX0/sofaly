@@ -172,7 +172,7 @@ class CalendarioActivity : Activity() {
         }
         var diaAnterior = ""
         val fmtDia = SimpleDateFormat(getString(R.string.fmt_data_longa), pt)
-        val fmtHora = SimpleDateFormat("HH:mm", pt)
+        val fmtHora = SimpleDateFormat(TimeText.pattern(), pt)
         proximos.forEach { e ->
             val dia = fmtDia.format(e.inicio).replaceFirstChar { it.uppercase() }
             if (dia != diaAnterior) {

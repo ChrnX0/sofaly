@@ -1726,7 +1726,7 @@ class MainActivity : Activity() {
         val hoje = java.util.Calendar.getInstance()
         val dias = ((java.time.LocalDate.of(quando.get(java.util.Calendar.YEAR), quando.get(java.util.Calendar.MONTH) + 1, quando.get(java.util.Calendar.DAY_OF_MONTH)).toEpochDay()) -
             java.time.LocalDate.of(hoje.get(java.util.Calendar.YEAR), hoje.get(java.util.Calendar.MONTH) + 1, hoje.get(java.util.Calendar.DAY_OF_MONTH)).toEpochDay())
-        val hora = java.text.SimpleDateFormat("H:mm", java.util.Locale.getDefault()).format(java.util.Date(prox.second))
+        val hora = TimeText.clock(prox.second)   // segue o 12/24 h do relógio (caça 02/12)
         val dia = when (dias) {
             0L -> getString(R.string.home_alarme_hoje)
             1L -> getString(R.string.home_alarme_amanha)

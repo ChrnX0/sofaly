@@ -48,7 +48,7 @@ class PlayerGradeView(
     private var janela = 0L        // começo da janela de 3 h
 
     private val d = resources.displayMetrics.density
-    private val hora = SimpleDateFormat("HH:mm", Locale.getDefault())
+    private val hora = SimpleDateFormat(br.paulo.tvlauncher.TimeText.pattern(), Locale.getDefault())
     private val papel = Estilo.TEXTO       // cores do sistema de design (Estilo), como na lista de canais (ideia 17)
     private val suave = Estilo.TEXTO_2
     private val ambar = Estilo.ATENCAO
