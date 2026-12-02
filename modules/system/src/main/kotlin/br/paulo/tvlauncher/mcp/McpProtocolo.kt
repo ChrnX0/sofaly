@@ -64,7 +64,7 @@ object McpProtocolo {
             "tools/list" -> ok(id, JSONObject().put("tools", ferramentas.lista()))
             "tools/call" -> {
                 val nome = params.optString("name")
-                val args = params.optJSONObject("arguments") ?: JSONObject()
+                val args = semNulos(params.optJSONObject("arguments"))
                 val lista = ferramentas.lista()   // monta a lista UMA vez (antes era montada de novo a cada item)
                 val conhecida = (0 until lista.length()).any { lista.getJSONObject(it).optString("name") == nome }
                 if (!conhecida) return erro(id, -32602, "ferramenta desconhecida: ${nome.take(40)}")
@@ -80,7 +80,7 @@ object McpProtocolo {
             "prompts/list" -> ok(id, JSONObject().put("prompts", JSONArray().apply { PROMPTS.forEach { put(it.json()) } }))
             "prompts/get" -> {
                 val p = PROMPTS.firstOrNull { it.nome == params.optString("name") } ?: return erro(id, -32602, "prompt desconhecido")
-                val args = params.optJSONObject("arguments") ?: JSONObject()
+                val args = semNulos(params.optJSONObject("arguments"))
                 val faltando = p.argumentos.filter { it.third && args.optString(it.first).isBlank() }.map { it.first }
                 if (faltando.isNotEmpty()) return erro(id, -32602, "falta o argumento: ${faltando.joinToString()}")
                 ok(id, JSONObject().put("description", p.descricao).put("messages", JSONArray().put(JSONObject().put("role", "user")
@@ -172,6 +172,15 @@ object McpProtocolo {
     fun navegacao(play: Boolean): String =
         if (PlayPolicy.mcpToolAllowed("tocar_elemento", play)) "elementos_na_tela + tocar_elemento (e controle_remoto quando o app não expõe elementos)"
         else "controle_remoto (setas e OK), conferindo com ver_tela"
+
+    /** Argumento opcional mandado como JSON null = ausente. Sem isto, optString devolvia o texto "null" (o org.json do
+     *  Android faz String.valueOf(NULL)) e a ferramenta usava "null" como título, pacote, caminho... (caça 02/12/2026). */
+    fun semNulos(a: JSONObject?): JSONObject {
+        if (a == null) return JSONObject()
+        val nulos = a.keys().asSequence().filter { a.isNull(it) }.toList()
+        nulos.forEach { a.remove(it) }
+        return a
+    }
 
     private fun resultado(texto: String, erro: Boolean) = JSONObject()
         .put("content", JSONArray().put(JSONObject().put("type", "text").put("text", texto)))

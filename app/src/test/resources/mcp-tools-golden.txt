@@ -5,7 +5,7 @@ aparelhos_rede sala+play d36c47808b3865b4
 aparelhos_tailscale sala+play d03cf1a4e1412799
 apps sala+play 5c25d2bc574f8132
 apps_instalados sala+play d3b440b9dd48272a
-arquivos sala+play 99363b761d796895
+arquivos sala+play 4f0db3d50d583ad5
 atualizar_launcher sala+play c77d6b7085ef583e
 aviso_na_tv sala+play 3d93e14a9f057eb5
 baixar_arquivo sala+play 5f6d1be27aa7165e
