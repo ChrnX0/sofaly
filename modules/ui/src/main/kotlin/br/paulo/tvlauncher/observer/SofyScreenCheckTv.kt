@@ -273,6 +273,8 @@ object SofyScreenCheckTv {
      * (flagRetrieveInteractiveWindows) tem a janela do app. Fica a ativa se ela já for nossa.
      */
     private fun raizDoApp(s: AccessibilityService, pacote: String): AccessibilityNodeInfo? {
+        // A tela como está agora, não a do cache do serviço (ver TvAccessibility.freshRoot; API 33+).
+        TvAccessibility.forgetCache(s)
         runCatching { s.rootInActiveWindow }.getOrNull()?.let { if (it.packageName?.toString() == pacote) return it }
         val janelas = runCatching { s.windows }.getOrNull() ?: return null
         val app = janelas.firstOrNull { it.type == android.view.accessibility.AccessibilityWindowInfo.TYPE_APPLICATION } ?: return null

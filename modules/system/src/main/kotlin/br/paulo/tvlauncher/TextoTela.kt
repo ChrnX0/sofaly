@@ -30,12 +30,13 @@ object TextoTela {
 
     /** Os textos da janela ativa. Vazio se a acessibilidade estiver desligada ou sem permissão de ler a tela. */
     fun ler(): List<String> {
-        val raiz = TvAccessibility.service?.rootInActiveWindow ?: return emptyList()
+        // Lida agora, sem o cache do serviço (TvAccessibility.freshRoot: o cache ficava velho por segundos).
+        val raiz = TvAccessibility.freshRoot() ?: return emptyList()
         val brutos = ArrayList<String>()
         val fila = ArrayDeque<AccessibilityNodeInfo>().apply { add(raiz) }
         var vistos = 0
         while (fila.isNotEmpty() && vistos < MAX_NOS) {
-            val n = fila.removeFirst(); vistos++
+            val n = TvAccessibility.fresh(fila.removeFirst()); vistos++
             if (n.isPassword) continue   // campo de senha: nunca
             n.text?.let { brutos += it.toString() }
             n.contentDescription?.let { brutos += it.toString() }
