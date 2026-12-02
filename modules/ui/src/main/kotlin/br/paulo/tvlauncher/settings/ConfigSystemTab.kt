@@ -7,6 +7,7 @@ import android.widget.TextView
 import br.paulo.tvlauncher.AboutActivity
 import br.paulo.tvlauncher.AjudaActivity
 import br.paulo.tvlauncher.Atualizador
+import br.paulo.tvlauncher.BackupNoturno
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.ConferirTvActivity
 import br.paulo.tvlauncher.Config
@@ -89,7 +90,7 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
         startActivity(TvScreens.intent(this, TvScreens.SOFY_MEMORY))
     }, lp())
     // Backup noturno cifrado (BackupNoturno.kt): as opções ficam numa tela própria; ao voltar, o resumo se atualiza.
-    c.addView(linha(getString(R.string.bkn_titulo), SettingsHost.nightlyBackupSummary(this), seta = true) {
+    c.addView(linha(getString(R.string.bkn_titulo), BackupNoturno.resumo(this), seta = true) {
         reconstruirAoVoltar = true
         startActivity(TvScreens.intent(this, TvScreens.NIGHTLY_BACKUP))
     }, lp())

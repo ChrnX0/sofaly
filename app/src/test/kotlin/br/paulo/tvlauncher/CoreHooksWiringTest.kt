@@ -34,10 +34,10 @@ class CoreHooksWiringTest {
             "FalhasTv.appSignals =",
             // Minutos com o shell fora, para o aviso que o painel rápido (no :ui) abre.
             "ShellHealth.minutesDown =",
-            // MCP e túnel: Sessão junto, relatório do Observador, vigia do acesso e a troca de pacote do Atualizador.
-            "McpServidor.together =", "ObserverStore.reportJson =", "ShellHealth.report =", "ShellHealth.homeInFront =",
+            // MCP e túnel: relatório do Observador, vigia do acesso e a troca de pacote do Atualizador.
+            "ObserverStore.reportJson =", "ShellHealth.report =", "ShellHealth.homeInFront =",
             "Atualizador.migration =",
-            // Configurações no :ui: painel web, empréstimos, pareamento, HOME parada, backup noturno e mudar de TV.
+            // Configurações no :ui: painel web, empréstimos, pareamento, HOME parada e mudar de TV.
             "SettingsHost.host =")
         for (g in ganchos) assertTrue("CoreHooks liga $g", hooks.contains(g))
     }

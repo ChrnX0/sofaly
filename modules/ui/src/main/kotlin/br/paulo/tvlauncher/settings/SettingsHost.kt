@@ -7,9 +7,8 @@ import br.paulo.tvlauncher.privilege.RegrasEmprestimo
 /**
  * O que as Configurações pedem ao que mora no :app (refatoração G, fase C, 02/12/2026): o servidor do painel web
  * (PainelWeb), o shell e o Device Owner emprestados (ShizukuEmbutido e DonoEmprestado, presos às bibliotecas do Shizuku
- * e do Dhizuku), o pareamento pela TV (PareamentoNaTv), o jeito da HOME parada (HomeDimmer), o resumo do backup noturno
- * e os apps que faltam do "Trazer de outra TV". Ligado no CoreHooks; sem ligar (testes JVM), responde como uma TV com
- * tudo isso desligado.
+ * e do Dhizuku), o pareamento pela TV (PareamentoNaTv), o jeito da HOME parada (HomeDimmer) e os apps que faltam do
+ * "Trazer de outra TV". Ligado no CoreHooks; sem ligar (testes JVM), responde como uma TV com tudo isso desligado.
  */
 object SettingsHost {
     interface Host {
@@ -28,7 +27,6 @@ object SettingsHost {
         fun startPairing(ctx: Context): Boolean
         fun homeDims(ctx: Context): Boolean
         fun setHomeDims(ctx: Context, dim: Boolean)
-        fun nightlyBackupSummary(ctx: Context): String
         fun appsMissingFromMove(ctx: Context): Int
     }
 
@@ -59,8 +57,6 @@ object SettingsHost {
     /** A HOME parada vai escurecendo (true, o padrão) ou abre o descanso de tela de antes (HomeDimmer.on e set). */
     fun homeDims(ctx: Context): Boolean = host?.homeDims(ctx) ?: true
     fun setHomeDims(ctx: Context, dim: Boolean) { host?.setHomeDims(ctx, dim) }
-    /** A linha do backup noturno nas Configurações (BackupNoturno.resumo). */
-    fun nightlyBackupSummary(ctx: Context): String = host?.nightlyBackupSummary(ctx) ?: ""
     /** Apps da outra TV que ainda faltam instalar (MudarDeTv.faltam). */
     fun appsMissingFromMove(ctx: Context): Int = host?.appsMissingFromMove(ctx) ?: 0
 }

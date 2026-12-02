@@ -72,14 +72,7 @@ object CoreHooks {
         br.paulo.tvlauncher.relay.RelayTv.remoteText = { c, texto -> br.paulo.tvlauncher.panel.PainelControle.digitar(c, texto) }
         br.paulo.tvlauncher.relay.RelayCasas.onContinue = { c, corpo, de -> br.paulo.tvlauncher.ContinuarOutraTv.receber(c, corpo, de) }
         br.paulo.tvlauncher.relay.RelayCasas.onTogether = { c, de, caminho, corpo -> br.paulo.tvlauncher.SessaoJunto.doRelay(c, de, caminho, corpo) }
-        // MCP e túnel: a Sessão junto, o relatório do Observador e o vigia do acesso moram no app.
-        br.paulo.tvlauncher.mcp.McpServidor.together = object : br.paulo.tvlauncher.mcp.McpServidor.Together {
-            override fun invite(ctx: Context, body: org.json.JSONObject?) = SessaoJunto.receberConvite(ctx, body)
-            override fun state(token: String) = SessaoJunto.estado(token)
-            // Sem "de": pelo túnel ele fica null (o relay passa a casa de origem por RelayCasas.onTogether).
-            override fun event(ctx: Context, token: String, action: String, body: org.json.JSONObject?) =
-                SessaoJunto.receberEvento(ctx, token, action, body)
-        }
+        // MCP e túnel: o relatório do Observador e o vigia do acesso moram no app.
         br.paulo.tvlauncher.observer.ObserverStore.reportJson = { c, linhas -> br.paulo.tvlauncher.observer.ObserverTv.reportJson(c, linhas) }
         br.paulo.tvlauncher.privilege.ShellHealth.report = { br.paulo.tvlauncher.privilege.SaudeAcesso.json(it) }
         br.paulo.tvlauncher.privilege.ShellHealth.homeInFront = { br.paulo.tvlauncher.privilege.SaudeAcesso.naHome(it) }
@@ -90,7 +83,7 @@ object CoreHooks {
             override fun installNewApk(ctx: Context, apk: java.io.File, sender: android.content.IntentSender) =
                 PackageMigration.installNewApk(ctx, apk, sender)
         }
-        // Configurações (no :ui): painel web, shell e dono emprestados, pareamento, HOME parada, backup e mudar de TV.
+        // Configurações (no :ui): painel web, shell e dono emprestados, pareamento, HOME parada e mudar de TV.
         br.paulo.tvlauncher.settings.SettingsHost.host = object : br.paulo.tvlauncher.settings.SettingsHost.Host {
             override fun panelOn() = br.paulo.tvlauncher.panel.PainelWeb.ligado()
             override fun applyPanel(ctx: Context) = br.paulo.tvlauncher.panel.PainelWeb.ajustar(ctx)
@@ -108,7 +101,6 @@ object CoreHooks {
             override fun startPairing(ctx: Context) = br.paulo.tvlauncher.privilege.PareamentoNaTv.comecar(ctx)
             override fun homeDims(ctx: Context) = br.paulo.tvlauncher.home.HomeDimmer.on(ctx)
             override fun setHomeDims(ctx: Context, dim: Boolean) = br.paulo.tvlauncher.home.HomeDimmer.set(ctx, dim)
-            override fun nightlyBackupSummary(ctx: Context) = BackupNoturno.resumo(ctx)
             override fun appsMissingFromMove(ctx: Context) = br.paulo.tvlauncher.backup.MudarDeTv.faltam(ctx)
         }
         // Desempenho (no :system) publica no Observador (ObserverTv.publish: caixa-preta e a batida da Sofy).

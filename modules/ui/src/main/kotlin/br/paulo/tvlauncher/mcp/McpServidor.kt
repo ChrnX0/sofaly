@@ -12,6 +12,7 @@ import br.paulo.tvlauncher.JsonSeguro
 import br.paulo.tvlauncher.LoginGoogle
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.RecadoVideo
+import br.paulo.tvlauncher.SessaoJunto
 import br.paulo.tvlauncher.network.EntreTvs
 import br.paulo.tvlauncher.panel.ControleTentativas
 import br.paulo.tvlauncher.panel.ErroHttp
@@ -59,17 +60,6 @@ object McpServidor {
     private const val TEMPO_LEITURA_MS = 20_000
     /** Prazo TOTAL para o pedido inteiro (cabeçalhos + corpo) chegar, contado do 1º byte (ver [EntradaComPrazo]). */
     const val PRAZO_PEDIDO_MS = 30_000L
-
-    /**
-     * A Sessão junto pelo túnel (SessaoJunto, no :app; ligada pelo CoreHooks): o convite, a conferência do convite e
-     * os eventos da outra TV. Sem ligar, a TV responde como com as TVs da família desligadas.
-     */
-    interface Together {
-        fun invite(ctx: Context, body: JSONObject?): Pair<Int, JSONObject>
-        fun state(token: String): Pair<Int, JSONObject>
-        fun event(ctx: Context, token: String, action: String, body: JSONObject?): Pair<Int, JSONObject>
-    }
-    @Volatile var together: Together? = null
 
     @Volatile private var servidor: ServerSocket? = null
     @Volatile private var auth: McpAutorizacao? = null
@@ -246,14 +236,15 @@ object McpServidor {
             if (base(req) == null) return json(421, JSONObject().put("erro", "nome desconhecido"))
             val o = if (req.metodo == "POST") JsonSeguro.objeto(req.corpoTexto()) else null
             val (cod, r) = when {
-                acao == "convite" && req.metodo == "POST" -> together?.invite(app, o) ?: desligado()
+                acao == "convite" && req.metodo == "POST" -> SessaoJunto.receberConvite(app, o)
                 acao == "continuar" && req.metodo == "POST" -> ContinuarOutraTv.receber(app, o)
                 acao == "licoes" && req.metodo == "POST" -> br.paulo.tvlauncher.observer.SofyShareTv.receive(app, o)
                 acao == "conferir" && req.metodo == "GET" -> br.paulo.tvlauncher.observer.SofyShareTv.confirm(app, token)
                 acao == "continuar_estado" && req.metodo == "GET" -> if (EntreTvs.ligado(app)) ContinuarOutraTv.estado(token) else desligado()
-                acao == "estado" && req.metodo == "GET" -> if (EntreTvs.ligado(app)) together?.state(token) ?: desligado() else desligado()
+                acao == "estado" && req.metodo == "GET" -> if (EntreTvs.ligado(app)) SessaoJunto.estado(token) else desligado()
                 (acao == "evento" || acao == "sair") && req.metodo == "POST" ->
-                    if (EntreTvs.ligado(app)) together?.event(app, token, acao, o) ?: desligado() else desligado()
+                    // Sem "de": pelo túnel ele fica null (o relay passa a casa de origem por RelayCasas.onTogether).
+                    if (EntreTvs.ligado(app)) SessaoJunto.receberEvento(app, token, acao, o) else desligado()
                 else -> 405 to JSONObject().put("erro", "método")
             }
             return json(cod, r, CABECALHOS_FAMILIA)
@@ -345,7 +336,7 @@ object McpServidor {
     /** Corpo x-www-form-urlencoded. Null se mal formado ("%" sem dois dígitos hex: o URLDecoder lança) -> 400, não 500. */
     private fun form(texto: String) = lerFormulario(texto)
 
-    /** Resposta das rotas entre TVs com o recurso desligado (ou a Sessão junto sem ligar, nos testes JVM). */
+    /** Resposta das rotas entre TVs com o recurso desligado. */
     private fun desligado() = 403 to JSONObject().put("erro", "desligado")
 
     /** Puro (McpServidorTest). */
