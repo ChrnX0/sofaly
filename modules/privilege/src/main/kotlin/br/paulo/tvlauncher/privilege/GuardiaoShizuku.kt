@@ -15,6 +15,7 @@ import br.paulo.tvlauncher.Atualizador
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.alarm.Despertador
+import br.paulo.tvlauncher.Rotinas
 import br.paulo.tvlauncher.network.Dns
 import br.paulo.tvlauncher.observer.Diagnostico
 import br.paulo.tvlauncher.observer.EsperaCrescente
@@ -281,7 +282,7 @@ object GuardiaoShizuku {
             app.getSystemService(android.app.AlarmManager::class.java)?.canScheduleExactAlarms() == false) {
             ServidorShizuku.executar(app, m, "appops set $p SCHEDULE_EXACT_ALARM allow")
             if (app.getSystemService(android.app.AlarmManager::class.java)?.canScheduleExactAlarms() == true) {
-                feito += "SCHEDULE_EXACT_ALARM"; Despertador.agendar(app)
+                feito += "SCHEDULE_EXACT_ALARM"; Despertador.agendar(app); Rotinas.agendar(app)   // as rotinas armadas no inexato voltam ao exato
             }
         }
         for (perm in Diagnostico.PERMISSOES_SHELL)
