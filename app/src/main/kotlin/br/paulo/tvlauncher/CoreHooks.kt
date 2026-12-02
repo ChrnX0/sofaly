@@ -41,8 +41,8 @@ object CoreHooks {
         // Ligar uma chave dos Extras pela TV (Extras.alternar, no :core): o efeito de cada uma mora no app.
         br.paulo.tvlauncher.settings.Extras.onToggled = { app, c -> br.paulo.tvlauncher.settings.ExtrasTv.efeitos(app, c) }
         br.paulo.tvlauncher.Gatilhos.aoLembretesCasa = { br.paulo.tvlauncher.home.HomeCardsTv.avisarLembretes(it) }
-        // Gatilhos (no :system): a cena de cada evento e o "ligou hoje" do Cuidar de longe moram no app.
-        br.paulo.tvlauncher.Gatilhos.runScene = { c, nome, origem -> br.paulo.tvlauncher.network.Cenas.rodar(c, nome, origem) }
+        // Cenas (no :app) para os gatilhos e as rotinas (no :system); o "ligou hoje" do Cuidar de longe mora no app.
+        br.paulo.tvlauncher.network.SceneRunner.run = { c, nome, origem -> br.paulo.tvlauncher.network.Cenas.rodar(c, nome, origem) }
         br.paulo.tvlauncher.Gatilhos.onTvOn = { br.paulo.tvlauncher.CuidarDeLongeTv.tvLigou(it) }
         // Registro de casos da Sofy (no :system): caso novo vira foto da rede de Sofys (SofyFleetTv, no :app).
         br.paulo.tvlauncher.observer.SofyRepairTv.onNewCase = { c, chave -> br.paulo.tvlauncher.observer.SofyFleetTv.snapshot(c, chave) }

@@ -50,8 +50,10 @@ object TvScreens {
     const val TRIGGER_RECEIVER = "GatilhoReceiver"
     /** Agenda de perfis: o alarme que troca o perfil na hora marcada (AgendaPerfisTv.agendar). */
     const val PROFILE_SCHEDULE_RECEIVER = "AgendaPerfisReceiver"
+    /** Rotinas por horário: o alarme da próxima rotina (Rotinas.agendar). */
+    const val ROUTINE_RECEIVER = "RotinaReceiver"
     val RECEIVERS = listOf(SHUTDOWN_RECEIVER, LISTEN_COMMAND_RECEIVER, ADGUARD_PAUSE_RECEIVER, RETROSPECTIVE_RECEIVER, TRIGGER_RECEIVER,
-        PROFILE_SCHEDULE_RECEIVER)
+        PROFILE_SCHEDULE_RECEIVER, ROUTINE_RECEIVER)
 
     /** Serviços do manifesto, pelo mesmo nome de classe. O ouvinte de notificações (TvNotifications.component). */
     const val NOTIFICATION_LISTENER = "OuvinteNotificacoes"

@@ -21,7 +21,7 @@ class CoreHooksWiringTest {
             // Congelar sob demanda (foto e período de teste do Observador) e o modo jogo avisando o filtro noturno.
             "ObserverStore.onBeforeFreeze =", "ObserverStore.onStartTrial =", "JogosTv.onGameModeChanged =",
             // Gatilhos (cena de cada evento, "ligou hoje" do Cuidar de longe) e o desempenho publicando no Observador.
-            "Gatilhos.runScene =", "Gatilhos.onTvOn =", "ObserverStore.onPublish =",
+            "SceneRunner.run =", "Gatilhos.onTvOn =", "ObserverStore.onPublish =",
             // Relay: o controle de fora de casa e o que chega de outra casa (continuar, Sessão junto).
             "RelayTv.remoteKey =", "RelayTv.remoteText =", "RelayCasas.onContinue =", "RelayCasas.onTogether =",
             // Loja curada: instala pelo mesmo caminho do painel.
