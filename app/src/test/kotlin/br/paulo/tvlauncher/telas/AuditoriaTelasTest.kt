@@ -84,15 +84,14 @@ class AuditoriaTelasTest {
     @Test fun temaAconchego() = auditar("pt", br.paulo.tvlauncher.settings.SystemLook.COZY)
 
     /**
-     * Letra grande do sistema (130%): algumas TVs deixam aumentar o texto nas configurações de acessibilidade. Por
-     * enquanto só RELATA (auditoria-pt-letra130.md): letra maior sai da escala de propósito; o que importa aqui é
-     * TEXTO CORTADO e o que sai da tela.
+     * Letra grande do sistema (130%): algumas TVs deixam aumentar o texto nas configurações de acessibilidade. Aqui só
+     * TEXTO CORTADO reprova (auditoria-pt-letra130.md): o resto (escala, margem) muda de propósito com a letra maior.
      */
     @Config(qualifiers = "pt-w960dp-h540dp-land-television-xhdpi")
-    @Test fun letraGrande() { RuntimeEnvironment.setFontScale(1.3f); auditar("pt", rotulo = "pt-letra130", reprovar = false) }
+    @Test fun letraGrande() { RuntimeEnvironment.setFontScale(1.3f); auditar("pt", rotulo = "pt-letra130", so = listOf("TEXTO CORTADO ")) }
 
     private fun auditar(idioma0: String, tema: br.paulo.tvlauncher.settings.SystemLook? = null, rotulo: String? = null,
-                        reprovar: Boolean = true) {
+                        so: List<String> = REPROVAM) {
         assumeTrue(System.getProperty("telas.auditoria") == "true")
         InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
         saida.mkdirs()
@@ -128,7 +127,7 @@ class AuditoriaTelasTest {
             md.append('\n')
             for (i in 0 until achados.length()) {
                 val linha = "$idioma/$curto: " + achados.getString(i)
-                if (REPROVAM.any { linha.contains(": $it") } && excecoes.none { it.containsMatchIn(linha) })
+                if (so.any { linha.contains(": $it") } && excecoes.none { it.containsMatchIn(linha) })
                     reprovados += linha
             }
         }
@@ -136,9 +135,9 @@ class AuditoriaTelasTest {
         for (n in naoAbriu) md.append("- ").append(n).append('\n')
         File(saida, "auditoria-$idioma.json").writeText(tudo.toString(1))
         File(saida, "auditoria-$idioma.md").writeText(md.toString())
-        org.junit.Assert.assertTrue("Fora do padrão visual (contraste WCAG AA, letra < 14 sp, foco invisível ou sem nome para o TalkBack). Corrija a tela ou, se for de " +
+        org.junit.Assert.assertTrue("Fora do padrão visual (contraste WCAG AA, letra < 14 sp, texto cortado, foco invisível ou sem nome para o TalkBack). Corrija a tela ou, se for de " +
             "propósito, ponha uma regex com o motivo em app/src/test/telas/padrao-excecoes.txt:\n" + reprovados.joinToString("\n"),
-            !reprovar || reprovados.isEmpty())
+            reprovados.isEmpty())
     }
 
     private fun medir(cls: Class<out Activity>, arquivo: String): JSONObject {
@@ -393,7 +392,7 @@ class AuditoriaTelasTest {
         fun excecoes(): List<Regex> = File("src/test/telas/padrao-excecoes.txt").takeIf { it.exists() }?.readLines().orEmpty()
             .map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("#") }.map { Regex(it) }
 
-        val REPROVAM = listOf("CONTRASTE ", "LETRA PEQUENA ", "FOCO INVISÍVEL ", "SEM NOME PARA O TALKBACK ")
+        val REPROVAM = listOf("CONTRASTE ", "LETRA PEQUENA ", "FOCO INVISÍVEL ", "SEM NOME PARA O TALKBACK ", "TEXTO CORTADO ")
         /** Quantos focáveis de cada tela recebem o foco na medida (o resto da lista usa o mesmo desenho). */
         private const val MAX_FOCO = 10
         /** Menos pontos que isso mudando com o foco = invisível (2x: 150 pontos são ~37 dp², um risco de 1 dp por 37 dp). */
