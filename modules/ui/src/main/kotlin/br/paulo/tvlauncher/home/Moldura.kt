@@ -30,14 +30,16 @@ object Moldura {
         "MidiaRedeActivity",   // parte 2: Na rede já usa a margem e o título do sistema
         // A ilha nunca some (Paulo, 01/12/2026): as outras telas de lista com título curto no alto, onde a pílula cabe sem
         // cobrir o título (a varredura de design achou estas sem a hora). Rádio, Podcasts e Jogos entraram depois (a Revisão
-        // não viu a hora na Sala, 01/12). Catálogos, player e "Serviços de filmes e séries" (título longo, passaria da
-        // pílula) seguem de fora.
+        // não viu a hora na Sala, 01/12). Catálogos e player seguem de fora.
         "GravacoesActivity", "FamiliaConectadaActivity", "ConhecerProActivity", "PlacarActivity", "PluginsActivity",
         "RelatarProblemaActivity", "SofyMemoryActivity", "StorageActivity", "ReceitasActivity", "CuidarDeLongeActivity",
         "AddonsActivity", "AgendaFamiliaActivity", "BluetoothAudioActivity", "BloqueioCanaisActivity", "ConferirTvActivity",
         "VindoDoProjectivyActivity", "PainelBlocosActivity", "RecadoVideoActivity",
         "RadioActivity", "PodcastsActivity", "JogosActivity",
         "LiveTvListActivity", "AppsEscolhaActivity",   // varredura das telas internas (02/12): títulos curtos, sem a hora
+        // "Serviços de filmes e séries" (02/12): o título termina antes da metade da tela mesmo com letra 130% (foto
+        // auditoria pt-letra130), então a hora cabe; antes ficava de fora por medo de título longo.
+        "ServicosFilmesActivity",
     )
     private const val MARCA = "moldura-relogio"
 
