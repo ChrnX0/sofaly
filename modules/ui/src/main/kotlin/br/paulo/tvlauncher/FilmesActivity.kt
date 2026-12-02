@@ -82,6 +82,8 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
     override val ordemRecentes = R.string.filmes_ordem_recentes
     override fun groupOf(t: Filme) = t.grupo
     override fun nameOf(t: Filme) = t.nome
+    override fun keyOf(t: Filme) = t.chave
+    override fun redesenharFicha() { ficha?.let { desenharFicha(it, fichaInfo, manterFoco = true) } }
     override fun tmdbOf(t: Filme) = tmdbDe(t)
     override fun addedOf(t: Filme) = t.adicionado
     override fun lembrarCategoria(k: String) = k != BUSCA && k != COLECAO
@@ -407,18 +409,6 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
             aoSegurar = { naGrade.getOrNull(grade.selectedItemPosition)?.let { menuPoster(it) } })
     }
 
-    private fun alternarInteresse(f: Filme) {
-        val antes = interesses
-        interesses = Vod.alternarInteresse(interesses, f.chave)
-        if (interesses === antes) { avisoBreve(getString(R.string.filmes_interesses_cheio)); return }
-        val virou = f.chave in interesses
-        val copia = interesses
-        Fundo.rodar { PlayerArmazem.definirInteresses(this, series = false, copia) }   // disco fora da thread da tela
-        adaptadorGrade.notifyDataSetChanged()
-        recalcular(if (chave == INTERESSES) ModoGrade.MANTER_LUGAR else ModoGrade.IGUAL)
-        avisoBreve(getString(if (virou) R.string.filmes_interesse_pos else R.string.filmes_interesse_tirou, Vod.nomeLimpo(f.nome)))
-    }
-
     /**
      * OK segurado no pôster (14/11/2026): pôr/tirar dos Interesses, marcar como assistido ou não, tirar do Continuar.
      * É como se corrige quando a régua do "concluído" errar.
@@ -684,12 +674,9 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
     /** Os dados que chegam juntos (servidor, coleção, TMDB) viram um desenho só da ficha, mantendo o foco (15/11/2026). */
     // Cada desenho refaz a ficha inteira (16-27 ms de tela na TV da Sala, atrace de 16/11/2026): servidor e TMDB chegando
     // 40-50 ms um do outro eram dois desenhos e um tranco a mais. [espera]: adia o desenho; um pedido novo substitui.
-    private var desenhoMarcado = false
-    private val desenhoPendente = Runnable { desenhoMarcado = false; ficha?.takeIf { !isDestroyed }?.let { desenharFicha(it, fichaInfo, manterFoco = true) } }
-    private fun pedirDesenho(espera: Long = 0) { desenhoMarcado = true; tela.removeCallbacks(desenhoPendente); tela.postDelayed(desenhoPendente, espera) }
 
     private fun fecharFicha() {
-        tela.removeCallbacks(desenhoPendente); desenhoMarcado = false
+        cancelarDesenho()
         ficha = null; painelFicha.visibility = View.GONE; painelFicha.removeAllViews()
         telaDeTras.visibility = View.VISIBLE
         if (naGrade.isNotEmpty()) grade.requestFocus() else coluna.focar()

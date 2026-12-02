@@ -110,6 +110,10 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     protected abstract val ordemRecentes: Int
     protected abstract fun groupOf(t: T): String
     protected abstract fun nameOf(t: T): String
+    /** A chave guardada (Interesses, posições). */
+    protected abstract fun keyOf(t: T): String
+    /** Redesenha a ficha aberta (o [pedirDesenho] chegou); sem ficha aberta, nada. */
+    protected abstract fun redesenharFicha()
     protected abstract fun tmdbOf(t: T): Int?
     /** A data que conta para os "novos" (filme adicionado, série atualizada). */
     protected abstract fun addedOf(t: T): Long
@@ -176,6 +180,25 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
                 if (mostrar && g in comCadeado) IconePlayer.Tipo.CADEADO else null, novos[g] ?: 0, false, "")
         }, linhasFora) { if (it.chave.startsWith("g:")) it.chave.removePrefix("g:") else it.nome }   // categoria: o grupo cru (como ordenarAZ)
         return PartesColuna(botoes, acoes, botoesListas, rola, fora)
+    }
+
+    // Desenho da ficha juntado: vários dados chegando em sequência (servidor, fora, coleção) viram um desenho só.
+    protected var desenhoMarcado = false
+    private val desenhoPendente = Runnable { desenhoMarcado = false; if (!isDestroyed) redesenharFicha() }
+    protected fun pedirDesenho(espera: Long = 0) { desenhoMarcado = true; tela.removeCallbacks(desenhoPendente); tela.postDelayed(desenhoPendente, espera) }
+    protected fun cancelarDesenho() { tela.removeCallbacks(desenhoPendente); desenhoMarcado = false }
+
+    /** Põe ou tira dos Interesses (OK segurado no pôster); o disco fica fora da thread da tela. */
+    protected fun alternarInteresse(t: T) {
+        val antes = interesses
+        interesses = Vod.alternarInteresse(interesses, keyOf(t))
+        if (interesses === antes) { avisoBreve(getString(R.string.filmes_interesses_cheio)); return }
+        val virou = keyOf(t) in interesses
+        val copia = interesses
+        Fundo.rodar { PlayerArmazem.definirInteresses(this, series = isSeries, copia) }
+        adaptadorGrade.notifyDataSetChanged()
+        recalcular(if (chave == INTERESSES) ModoGrade.MANTER_LUGAR else ModoGrade.IGUAL)
+        avisoBreve(getString(if (virou) R.string.filmes_interesse_pos else R.string.filmes_interesse_tirou, Vod.nomeLimpo(nameOf(t))))
     }
 
     override fun onDestroy() {

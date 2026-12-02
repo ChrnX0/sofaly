@@ -87,6 +87,8 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
     override val ordemRecentes = R.string.series_ordem_recentes
     override fun groupOf(t: Serie) = t.grupo
     override fun nameOf(t: Serie) = t.nome
+    override fun keyOf(t: Serie) = t.chave
+    override fun redesenharFicha() { if (aberta != null) desenharFicha() }
     override fun tmdbOf(t: Serie) = tmdbDaSerie(t)
     override fun addedOf(t: Serie) = t.atualizada
 
@@ -678,12 +680,9 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
      * Cada desenho refaz a ficha inteira (16-27 ms de tela na TV da Sala, medido em 16/11/2026 com atrace): servidor e
      * TMDB chegando 40-50 ms um do outro eram dois desenhos e um tranco a mais.
      */
-    private var desenhoMarcado = false
-    private val desenhoPendente = Runnable { desenhoMarcado = false; if (aberta != null && !isDestroyed) desenharFicha() }
-    private fun pedirDesenho(espera: Long = 0) { desenhoMarcado = true; tela.removeCallbacks(desenhoPendente); tela.postDelayed(desenhoPendente, espera) }
 
     private fun fecharFicha() {
-        tela.removeCallbacks(desenhoPendente); desenhoMarcado = false
+        cancelarDesenho()
         aberta = null; fichaAberta = null; verEpisodios = false; painel.visibility = View.GONE; painel.removeAllViews()
         telaDeTras.visibility = View.VISIBLE
         if (naGrade.isNotEmpty()) grade.requestFocus() else coluna.focar()
@@ -725,18 +724,6 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
             avisoBreve(getString(R.string.coluna_tirado_continuar, Vod.nomeLimpo(s.nome)))
         }
         Estilo.lista(this, Vod.nomeLimpo(s.nome), opcoes.map { it.first }) { i -> opcoes[i].second() }
-    }
-
-    private fun alternarInteresse(s: Serie) {
-        val antes = interesses
-        interesses = Vod.alternarInteresse(interesses, s.chave)
-        if (interesses === antes) { avisoBreve(getString(R.string.filmes_interesses_cheio)); return }
-        val virou = s.chave in interesses
-        val copia = interesses
-        Fundo.rodar { PlayerArmazem.definirInteresses(this, series = true, copia) }
-        adaptadorGrade.notifyDataSetChanged()
-        recalcular(if (chave == INTERESSES) ModoGrade.MANTER_LUGAR else ModoGrade.IGUAL)
-        avisoBreve(getString(if (virou) R.string.filmes_interesse_pos else R.string.filmes_interesse_tirou, Vod.nomeLimpo(s.nome)))
     }
 
     private var verEpisodios = false     // ficha C: a direita mostra a lista de episódios em vez das informações
