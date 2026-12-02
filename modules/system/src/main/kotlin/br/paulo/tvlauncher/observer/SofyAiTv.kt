@@ -101,9 +101,16 @@ object SofyAi {
      * Devolve se ficou utilizável.
      */
     fun save(ctx: Context, provider: String?, base: String?, model: String?, key: String?, slot: String = "", modelReview: String? = null): Boolean {
-        val e = prefs(ctx).edit().putString(slot + "provider", SofyAiRules.Provider.of(provider)?.code).putString(slot + "base", base?.trim())
+        val p = prefs(ctx)
+        val novoProvedor = SofyAiRules.Provider.of(provider)?.code
+        // Trocou de provedor ou de endereço sem mandar chave nova: a chave guardada NÃO segue junto. Sem isto, uma sessão
+        // do painel apontava "base" para um servidor dela e a TV entregava a chave do dono lá (revisão de segurança 02/12/2026).
+        val trocouDestino = (p.getString(slot + "provider", null) ?: "") != (novoProvedor ?: "") ||
+            (p.getString(slot + "base", null) ?: "").trim() != (base?.trim() ?: "")
+        val e = p.edit().putString(slot + "provider", novoProvedor).putString(slot + "base", base?.trim())
             .putString(slot + "model", model?.trim())
         if (modelReview != null) e.putString(slot + "model_review", modelReview.trim())
+        if (key == null && trocouDestino) e.remove(slot + "key").remove(slot + "iv")
         if (key != null) {
             if (key.isBlank()) e.remove(slot + "key").remove(slot + "iv")
             else runCatching {

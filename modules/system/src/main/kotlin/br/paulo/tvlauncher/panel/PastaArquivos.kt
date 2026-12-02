@@ -54,7 +54,9 @@ class PastaLocal(private val raiz: File) : PastaArquivos {
         require(Pastas.caminhoValido(caminho)) { "caminho inválido" }
         val f = if (caminho.isEmpty()) raiz else File(raiz, caminho)
         // canonicalPath resolve links simbólicos: um link no pendrive apontando para fora não passa.
-        if (!f.canonicalPath.startsWith(raiz.canonicalPath)) throw IOException("fora da pasta")
+        // Compara com a barra no fim: "/storage/AB12" não pode aceitar um link para a vizinha "/storage/AB12-copia".
+        val r = raiz.canonicalPath; val c = f.canonicalPath
+        if (c != r && !c.startsWith(r.trimEnd('/') + "/")) throw IOException("fora da pasta")
         return f
     }
 
