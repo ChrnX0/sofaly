@@ -10,7 +10,7 @@ import android.os.PowerManager
 import android.os.SystemClock
 import android.util.Log
 import br.paulo.tvlauncher.alarm.Despertador
-import br.paulo.tvlauncher.network.SceneRunner
+import br.paulo.tvlauncher.network.Cenas
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
 import org.json.JSONArray
 import org.json.JSONObject
@@ -175,7 +175,7 @@ object Rotinas {
             Acao.DESLIGAR -> if (podeDesligar(r.ocioso, minutosSemTecla(), TvAccessibility.on)) desligar(ctx)
                 else Log.i(TAG, "não desliguei: alguém mexeu no controle há ${minutosSemTecla()} min (limite ${r.ocioso})")
             // Não acende a tela por conta própria: a cena decide (ex.: "Noite" só apaga a luz).
-            Acao.CENA -> Log.i(TAG, SceneRunner.run(ctx, r.cena, "rotina"))
+            Acao.CENA -> Log.i(TAG, Cenas.rodar(ctx, r.cena, "rotina"))
         }
     }
 
