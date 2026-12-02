@@ -82,7 +82,8 @@ object DesempenhoTv {
                 ObserverStore.onPublish(ObserverCore.Signal.SLOW_FRAMES_PCT, obsLentos * 100L / obsQuadros)
                 // Lição da caça (#714): a mediana do custo fixo da rodada vai para a Sofy comparar com as anteriores.
                 val mediana = obsIssue.copyOf(obsQuadros.coerceAtMost(OBS_RODADA)).sorted().let { it[it.size / 2] }
-                Fundo.rodar("sofy-quadros") { SofyLessonsTv.drawRound(app, mediana) }
+                val lentosPct = (obsLentos * 100L / obsQuadros).toInt()
+                Fundo.rodar("sofy-quadros") { SofyLessonsTv.drawRound(app, mediana, lentosPct) }
             }
             zerarRodadaObs()
         }

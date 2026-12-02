@@ -914,7 +914,7 @@ class PlayerActivity : Activity() {
     private fun atualizarInfo(previa: Canal? = null) {
         atualizarSelo()
         val c = previa ?: atual ?: return
-        val hora = SimpleDateFormat("HH:mm", Locale.getDefault())
+        val hora = SimpleDateFormat(TimeText.pattern(), Locale.getDefault())
         // Pausado, a linha dizia "OK lista de canais", mas o OK continua (visto na Sala, 17/11/2026).
         // No passado (TV de volta) as teclas já vão na linha de baixo (tvv_teclas): a linha fixa some.
         infoTeclas.visibility = View.GONE   // Paulo, 26/11/2026: dicas de teclas saem dos players

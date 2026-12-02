@@ -67,8 +67,10 @@ class AlarmeTelaTest {
         // 19/11/2026; era 12); o resto desta tela, 16 ou mais.
         val desta = problemas.filterNot { "(${Estilo.Papel.LEGENDA.sp}sp)" in it && ("feira" in it || "janeiro" in it || "Thursday" in it || "January" in it) }
         assertTrue(desta.joinToString("\n"), desta.isEmpty())
-        val horas = Despertador.listar(app).map { Despertador.horaTexto(it) }.sorted()
-        assertEquals(listOf("07:30", "09:00", "21:15"), horas)
+        // Ordem do dia, não do texto; a hora segue o 12/24 h da TV (caça 02/12/2026): o Android do Robolectric em inglês
+        // dos EUA é 12 h, em português é 24 h.
+        val horas = Despertador.listar(app).sortedBy { it.hora * 60 + it.minuto }.map { Despertador.horaTexto(it) }
+        assertEquals(if (lingua == "en") listOf("7:30 AM", "9:00 AM", "9:15 PM") else listOf("07:30", "09:00", "21:15"), horas)
         MedirTela.medir(a, "$lingua/fim", "despertador-$lingua-6-lista-salvo", 16f, cartao = false)
         // Novo alarme aberto e fechado sem mexer: não cria nada
         tecla(KeyEvent.KEYCODE_DPAD_DOWN); tecla(KeyEvent.KEYCODE_DPAD_DOWN); tecla(KeyEvent.KEYCODE_DPAD_DOWN)

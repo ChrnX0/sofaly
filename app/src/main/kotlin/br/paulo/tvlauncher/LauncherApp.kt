@@ -56,6 +56,8 @@ class LauncherApp : Application() {
         RelaySign.headers = { m, p, b -> br.paulo.tvlauncher.relay.RelayTv.assinatura(m, p, b) }
         // Módulos de área: o aviso na tela (TvNotice, no :core) é desenhado pelo AvisoTv, que mora no app.
         TvNotice.display = AvisoTv.comoTvNotice
+        // Todas as horas em texto (TimeText, no :core) seguem o 12/24 h do relógio (ClockStyle, no :ui). Caça 02/12/2026.
+        TimeText.patternSource = { br.paulo.tvlauncher.settings.ClockStyle.shortPattern(this) }
         // Módulos de área: shell, acessibilidade e Device Owner (ganchos do :core) moram no app.
         CoreHooks.connect()
         // Módulo :weather: a fonte pelo plano mora no app.

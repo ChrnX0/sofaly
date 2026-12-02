@@ -87,7 +87,7 @@ class RotinasActivity : Activity() {
         val nova = linha(getString(R.string.rot_nova_mais), getString(R.string.rot_nova_det)) { mostrarEditor(null) }
         adicionar(lista, nova)
         for (r in Rotinas.listar(this)) {
-            adicionar(lista, linha("%02d:%02d  ·  %s".format(r.hora, r.minuto, Rotinas.descricao(this, r)),
+            adicionar(lista, linha(TimeText.hourMinute(r.hora, r.minuto) + "  ·  " + Rotinas.descricao(this, r),
                 Despertador.diasTexto(this, r.dias) + if (r.ativa) "" else getString(R.string.rot_desligada_sufixo)) { mostrarEditor(r) })
         }
         setContentView(raiz)

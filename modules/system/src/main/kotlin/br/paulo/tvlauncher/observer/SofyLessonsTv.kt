@@ -122,12 +122,14 @@ object SofyLessonsTv {
     }
 
     /** Uma rodada da HOME fechou (DesempenhoTv): mediana do issue draw em microssegundos. Chamar fora da tela. */
-    @Synchronized fun drawRound(ctx: Context, issueUs: Int) {
+    @Synchronized fun drawRound(ctx: Context, issueUs: Int, slowPct: Int = -1) {
         runCatching {
             val app = ctx.applicationContext
             val (b, detalhe) = SofyLessons.drawRound(read(app), issueUs)
-            write(app, b)
+            val (b2, lentos) = if (slowPct < 0) b to null else SofyLessons.jankRound(b, slowPct)
+            write(app, b2)
             if (detalhe != null) note(app, SofyLessons.Lesson.HOME_DRAW_COST_UP, detalhe)
+            if (lentos != null) note(app, SofyLessons.Lesson.HOME_JANK_UP, lentos)
         }.onFailure { Log.w(TAG, "quadros: $it") }
     }
 

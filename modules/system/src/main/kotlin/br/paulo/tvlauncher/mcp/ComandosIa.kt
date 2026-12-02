@@ -79,7 +79,7 @@ object ComandosIa {
         class AbrirApp(val pacote: String, nome: String) : Acao(tp(R.string.l72_abrir, "Abrir %1${'$'}s", nome))
         class AbrirTela(val tela: String) : Acao(tp(R.string.l72_abrir, "Abrir %1${'$'}s", TELAS.getValue(tela).toString()))
         class Despertador(val hora: Int, val minuto: Int, val dias: Int, val nome: String) :
-            Acao(tp(R.string.l72_despertador, "Criar despertador às %1${'$'}s (%2${'$'}s)", "%02d:%02d".format(hora, minuto), textoDias(dias)) +
+            Acao(tp(R.string.l72_despertador, "Criar despertador às %1${'$'}s (%2${'$'}s)", br.paulo.tvlauncher.TimeText.hourMinute(hora, minuto), textoDias(dias)) +
                 (if (nome.isNotEmpty()) " \"$nome\"" else ""))
         class Volume(val acao: String, val vezes: Int) : Acao(VOLUME.getValue(acao).toString() +
             if (acao != "mudo" && vezes > 1) " " + tp(R.string.l72_vezes, "(%1${'$'}d vezes)", vezes) else "")

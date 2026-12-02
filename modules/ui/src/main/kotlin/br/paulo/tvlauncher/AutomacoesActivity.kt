@@ -57,7 +57,7 @@ class AutomacoesActivity : Activity() {
         }
         for (r in Rotinas.listar(this)) {
             val dias = Despertador.diasTexto(this, r.dias) + if (r.ativa) "" else getString(R.string.rot_desligada_sufixo)
-            linha(t, hora, "rotina:${r.id}", "%02d:%02d  ·  %s".format(r.hora, r.minuto, Rotinas.descricao(this, r)), dias, null) {
+            linha(t, hora, "rotina:${r.id}", TimeText.hourMinute(r.hora, r.minuto) + "  ·  " + Rotinas.descricao(this, r), dias, null) {
                 startActivity(Intent(this, RotinasActivity::class.java).putExtra(RotinasActivity.EXTRA_ROTINA, r.id))
             }
         }
