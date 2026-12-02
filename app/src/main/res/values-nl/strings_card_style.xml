@@ -36,4 +36,6 @@
     <string name="bg_campainha">Deurbelcamera als achtergrond</string>
     <string name="bg_nenhuma">Geen</string>
     <string name="bg_ligado">Aan</string>
+    <string name="bg_camera_sem_ha">Heeft Home Assistant nodig (opent de installatie)</string>
+    <string name="bg_camera_vazia">Home Assistant heeft geen camera’s</string>
 </resources>

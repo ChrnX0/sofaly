@@ -2,6 +2,7 @@ package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.view.Gravity
 import android.view.KeyEvent
@@ -10,6 +11,8 @@ import android.view.animation.PathInterpolator
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
+import android.widget.Toast
+import br.paulo.tvlauncher.network.CasaHA
 import br.paulo.tvlauncher.settings.BackgroundStyle
 import br.paulo.tvlauncher.settings.CardStyle
 import br.paulo.tvlauncher.settings.ClockStyle
@@ -159,9 +162,15 @@ class FineTuneActivity : Activity() {
         Ajuste(R.string.bg_novo, { "OK" }) { _ ->
             getString(if (BackgroundStyle.proximoFundo?.invoke() == true) R.string.bg_trocado else R.string.bg_nao_troca)
         },
-    ) + (if (br.paulo.tvlauncher.network.CasaHA.configurado(this)) listOf(
-        // Câmera da casa (Home Assistant) no fundo, e a da campainha quando ela toca (CameraBackground).
-        Ajuste(R.string.bg_camera, { nomeCamera }) { _ -> escolherCamera(); nomeCamera },
+    ) + listOf(
+        // Câmera da casa (Home Assistant) no fundo, e a da campainha quando ela toca (CameraBackground). A linha aparece
+        // sempre (02/12/2026, comparação com os rivais: quem não sabe que dá, não procura): sem o Home Assistant ligado,
+        // OK abre a tela da Casa, onde ele se liga, e a linha diz o que falta.
+        Ajuste(R.string.bg_camera, { if (CasaHA.configurado(this)) nomeCamera else getString(R.string.bg_camera_sem_ha) }) { _ ->
+            if (CasaHA.configurado(this)) { escolherCamera(); nomeCamera }
+            else { startActivity(Intent(this, CasaActivity::class.java)); getString(R.string.bg_camera_sem_ha) }
+        },
+    ) + (if (CasaHA.configurado(this)) listOf(
         Ajuste(R.string.bg_campainha, { getString(if (BackgroundStyle.doorbell(this)) R.string.bg_ligado else R.string.cs_sem) }) { _ ->
             BackgroundStyle.setDoorbell(this, !BackgroundStyle.doorbell(this))
             getString(if (BackgroundStyle.doorbell(this)) R.string.bg_ligado else R.string.cs_sem)
@@ -230,6 +239,7 @@ class FineTuneActivity : Activity() {
             val cams = runCatching { br.paulo.tvlauncher.network.CasaHA.listar(applicationContext).filter { it.camera } }.getOrDefault(emptyList())
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread
+                if (cams.isEmpty()) { Toast.makeText(this, R.string.bg_camera_vazia, Toast.LENGTH_LONG).show(); return@runOnUiThread }
                 val ids = listOf("") + cams.map { it.id }
                 val nomes = listOf(getString(R.string.bg_nenhuma)) + cams.map { it.nome }
                 Estilo.lista(this, getString(R.string.bg_camera), nomes, marcadas = listOf(ids.indexOf(BackgroundStyle.camera(this)).coerceAtLeast(0))) { i ->

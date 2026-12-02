@@ -36,4 +36,6 @@
     <string name="bg_campainha">Cámara del timbre de fondo</string>
     <string name="bg_nenhuma">Ninguna</string>
     <string name="bg_ligado">Activado</string>
+    <string name="bg_camera_sem_ha">Necesita Home Assistant (abre su configuración)</string>
+    <string name="bg_camera_vazia">Home Assistant no tiene cámaras</string>
 </resources>

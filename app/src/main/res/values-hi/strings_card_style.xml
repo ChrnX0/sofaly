@@ -36,4 +36,6 @@
     <string name="bg_campainha">डोरबेल कैमरा बैकग्राउंड में</string>
     <string name="bg_nenhuma">कोई नहीं</string>
     <string name="bg_ligado">चालू</string>
+    <string name="bg_camera_sem_ha">Home Assistant चाहिए (उसका सेटअप खुलता है)</string>
+    <string name="bg_camera_vazia">Home Assistant में कोई कैमरा नहीं है</string>
 </resources>
