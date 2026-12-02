@@ -309,13 +309,16 @@ class PrevisaoActivity : Activity() {
             }
             // Sem a altura de linha da fonte de reserva CJK (caça 02/12/2026: em japonês "12時"/"今日" alongavam as linhas e
             // a chance de chuva dos dias ficava espremida no pé do cartão); o desenho do kanji cabe na linha do Roboto.
-            item.addView(texto(18f, textoSuave).apply { text = hora; gravity = Gravity.CENTER; maxLines = 1; isFallbackLineSpacing = false })
+            val rotuloHora = texto(18f, textoSuave).apply { text = hora; gravity = Gravity.CENTER; maxLines = 1; isFallbackLineSpacing = false }
+            item.addView(rotuloHora)
             item.addView(IconesClima.imagem(this, if (i == i0) iconeAgora else IconesClima.chave(d.hCodigo[i], eDiaNaHora(i), false)),
                 LinearLayout.LayoutParams(dp(40), dp(40)).apply { topMargin = dp(2); bottomMargin = dp(2) })
             item.addView(texto(22f, Estilo.TEXTO, fonteMedia).apply { text = "$tempH°"; gravity = Gravity.CENTER })
             item.addView(texto(18f, azulChuva).apply { text = RainChance.texto(this@PrevisaoActivity, d.hChuva[i], modoChance); gravity = Gravity.CENTER; maxLines = 1
                 IconesClima.gotaAntes(this, dp(16), dp(3)) })
-            faixa.addView(item, LinearLayout.LayoutParams(dp(larguraHora), ViewGroup.LayoutParams.WRAP_CONTENT))
+            // A célula alarga para o rótulo inteiro (caça 02/12/2026: o "Agora" em francês, "Maintenant", saía "Mainten").
+            val larguraRotulo = Math.ceil(rotuloHora.paint.measureText(hora).toDouble()).toInt() + dp(8) + dp(2)
+            faixa.addView(item, LinearLayout.LayoutParams(maxOf(dp(larguraHora), larguraRotulo), ViewGroup.LayoutParams.WRAP_CONTENT))
         }
         horas.addView(android.widget.HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(faixa) })
         p2.addView(horas, LinearLayout.LayoutParams(-1, -2))
