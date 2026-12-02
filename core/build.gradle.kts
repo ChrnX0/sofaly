@@ -27,7 +27,7 @@ kotlin {
 
 dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
-    implementation("androidx.annotation:annotation:1.9.1")   // @VisibleForTesting
+    implementation("androidx.annotation:annotation:1.11.0")   // @VisibleForTesting
     testImplementation("junit:junit:4.13.2")
     // O org.json do android.jar é só casca nos testes do computador ("Stub!"): estes testes usam o de verdade.
     // É o org.json do próprio Android (libcore, Apache-2.0), não o da Maven: os dois diferem ("[1,]", "/" escapado,
