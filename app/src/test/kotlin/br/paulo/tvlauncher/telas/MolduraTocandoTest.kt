@@ -14,6 +14,7 @@ import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.ConscryptMode
 import org.robolectric.shadows.ShadowLooper
 
 /**
@@ -21,6 +22,7 @@ import org.robolectric.shadows.ShadowLooper
  * Confere a conta [Moldura.sobrepoe]: texto no lugar esconde; a ScrollView (focável, tela inteira) e a caixa vazia não.
  */
 @RunWith(RobolectricTestRunner::class)
+@ConscryptMode(ConscryptMode.Mode.OFF)
 @Config(sdk = [34], qualifiers = "pt-w960dp-h540dp-land-television-mdpi")
 class MolduraTocandoTest {
     @Test fun soConteudoDeVerdadeEsconde() {
