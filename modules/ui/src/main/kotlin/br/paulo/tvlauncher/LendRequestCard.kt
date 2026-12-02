@@ -10,6 +10,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.settings.Fontes
 import br.paulo.tvlauncher.settings.Tema
 
@@ -45,7 +46,7 @@ object LendRequestCard {
             gravity = Gravity.CENTER_HORIZONTAL
             setPaddingRelative(dp(32), dp(28), dp(32), dp(24))
             background = GradientDrawable().apply { cornerRadius = dp(Estilo.RAIO).toFloat(); setColor(0xF01E1E1E.toInt()) }
-            addView(ImageView(a).apply { setImageDrawable(ai.loadIcon(a.packageManager)) },
+            addView(ImageView(a).apply { setImageDrawable(Images.systemIcon("LendRequestCard", a.packageManager, ai)) },
                 LinearLayout.LayoutParams(dp(64), dp(64)).apply { bottomMargin = dp(14) })
             addView(TextView(a).apply {
                 text = titulo

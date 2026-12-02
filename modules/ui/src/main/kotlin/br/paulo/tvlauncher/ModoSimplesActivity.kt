@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.content.Intent
@@ -177,7 +178,7 @@ class ModoSimplesActivity : Activity() {
         background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(Estilo.matiz(cor, 0.6f), Estilo.matiz(cor, 0.35f)))
             .apply { cornerRadius = dp(Estilo.RAIO).toFloat() }
         if (pacote != null) {
-            val icone = try { packageManager.getApplicationBanner(pacote) ?: packageManager.getApplicationIcon(pacote) } catch (_: Exception) { null }
+            val icone = try { Images.systemBanner("ModoSimplesActivity", packageManager, pacote) ?: Images.systemIcon("ModoSimplesActivity", packageManager, pacote) } catch (_: Exception) { null }
             if (icone != null) addView(ImageView(context).apply { setImageDrawable(icone); scaleType = ImageView.ScaleType.FIT_CENTER },
                 FrameLayout.LayoutParams(-1, -1).apply { setMargins(dp(24), dp(16), dp(24), dp(48)) })
         }
