@@ -119,4 +119,15 @@ class SofyContentCheckTest {
         assertEquals(listOf(Defeito.HORA_FORA_DO_FORMATO), defeitos(listOf(tela("guia", "Jornal 15:40")), r))
         assertTrue("sem formato no retrato não confere", defeitos(listOf(tela("guia", "15:40")), SofyContentCheck.Retrato()).isEmpty())
     }
+
+    @Test fun horas12hSemAmPm() {
+        // #968: em 12 h os alarmes diziam "7:00" sem dizer manhã ou noite; o relógio da barra sozinho pode.
+        assertTrue(SofyContentCheck.horas12hSemAmPm(listOf("Alarme 7:00", "Lembrete 9:30"), h24 = false))
+        assertFalse("só o relógio da barra", SofyContentCheck.horas12hSemAmPm(listOf("3:40", "Netflix"), h24 = false))
+        assertFalse("com AM/PM", SofyContentCheck.horas12hSemAmPm(listOf("7:00 AM", "9:30 PM", "3:40"), h24 = false))
+        assertFalse("em 24 h não confere", SofyContentCheck.horas12hSemAmPm(listOf("07:00", "09:30"), h24 = true))
+        assertFalse("posição de vídeo", SofyContentCheck.horas12hSemAmPm(listOf("3:40 / 42:10", "1:00 / 2:00"), h24 = false))
+        val r = SofyContentCheck.Retrato(relogio24h = false)
+        assertEquals(listOf(Defeito.HORA_12H_SEM_AMPM), defeitos(listOf(tela("alarmes", "7:00", "9:30")), r))
+    }
 }
