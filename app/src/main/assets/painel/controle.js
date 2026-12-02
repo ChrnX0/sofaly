@@ -146,11 +146,13 @@ $('touchpad').addEventListener('pointercancel', () => { toque = null; $('touchpa
 $('touchpad').addEventListener('contextmenu', (ev) => ev.preventDefault());   // toque longo no celular não abre menu
 
 // ---------- teclado do computador como controle ----------
-// Na aba Controle, fora de um campo de texto: setas, Enter (OK), Esc/Backspace (voltar), espaço (play), +/- (volume).
+// Na aba Controle, fora de um campo de texto: setas, Enter (OK), Esc/Backspace (voltar), espaço ou k (play), j/l (voltar e adiantar), +/- (volume).
 
 const ATALHOS_TECLADO = {
   ArrowUp: 'cima', ArrowDown: 'baixo', ArrowLeft: 'esquerda', ArrowRight: 'direita', Enter: 'ok',
   Escape: 'voltar', Backspace: 'voltar', ' ': 'play', '+': 'volume+', '=': 'volume+', '-': 'volume-', m: 'mudo', h: 'inicio',
+  // Como no YouTube e no Plex: j volta, l adianta, k toca/pausa (os botões ⏪ ⏩ ⏯ da aba já existiam, só sem tecla).
+  j: 'retroceder', l: 'avancar', k: 'play',
 };
 
 document.addEventListener('keydown', (ev) => {

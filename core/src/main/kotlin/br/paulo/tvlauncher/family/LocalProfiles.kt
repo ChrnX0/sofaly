@@ -228,6 +228,7 @@ object LocalProfiles {
         val catalogo = Regex("[a-z0-9]+_[a-z0-9]+_" + Regex.escape(chave))   // "${nome}_${kind}_<chave>" da CatalogActivity
         conhecidos.playerKeys.filter { catalogo.matches(it) }.sorted().forEach { alvos += Target.RemoveKey(PLAYER_PREFS, it) }
         alvos += Target.RemoveKey(EXTRAS_PREFS, "startup_app@$id")
+        alvos += Target.RemoveKey(EXTRAS_PREFS, br.paulo.tvlauncher.settings.SystemLook.chaveDoPerfil(chave))   // o tema do perfil
         alvos += Target.RemoveFromSet(LAUNCHER_PREFS, "perfis_crianca", chave)
         alvos += Target.RemoveKey(NAMES_PREFS, id)
         alvos += Target.RemoveKey(NAMES_PREFS, "manual|$id")

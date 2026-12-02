@@ -86,10 +86,15 @@ object DesempenhoTv {
         if (!aquecendo) Fundo.rodar("sofy-trocas") { if (contaParaSofy(app)) SofyLessonsTv.switchRound(app, pct) }
     }
 
-    /** Versão recém-instalada ainda sem AOT não entra nas lições de lentidão (SofyLessons.roundCounts). Roda em Fundo. */
+    /**
+     * Versão recém-instalada ainda sem AOT, e os primeiros minutos depois de a TV ligar, não entram nas lições de lentidão
+     * (SofyLessons.roundCounts). Roda em Fundo.
+     */
     private fun contaParaSofy(app: Context): Boolean = runCatching {
-        val desde = System.currentTimeMillis() - app.packageManager.getPackageInfo(app.packageName, 0).lastUpdateTime
-        SofyLessons.roundCounts(ObserverTv.aotState(app), desde)
+        val agora = System.currentTimeMillis()
+        val desde = agora - app.packageManager.getPackageInfo(app.packageName, 0).lastUpdateTime
+        val ligou = runCatching { SofyLessons.sinceTvOn(SofyBusTv.events(app), agora) }.getOrDefault(Long.MAX_VALUE)
+        SofyLessons.roundCounts(ObserverTv.aotState(app), desde, ligou)
     }.getOrDefault(true)
 
     private fun julgar(ms: Double, issueUs: Int, app: Context) {

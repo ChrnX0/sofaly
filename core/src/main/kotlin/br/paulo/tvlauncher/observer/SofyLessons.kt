@@ -126,6 +126,27 @@ object SofyLessons {
          * descanso devia soltar o fundo de baixo e decodificar a foto em 1920x1080). Detalhe: o valor e o teto. Em sombra.
          */
         SLEEP_MEMORY_HIGH(null),
+        /**
+         * Um tipo de evento do barramento que só falhou, [ALWAYS_FAILS_MIN] vezes ou mais em 24 h, sem um único sucesso (#1061:
+         * `device.audio_route` falhou 31 de 31 vezes na Sala porque "não medido" era marcado como erro). Quase sempre é a
+         * marcação do evento que está errada, não a TV. Detalhe: o tipo (código) e a contagem. Em sombra.
+         */
+        EVENT_ALWAYS_FAILS(null),
+    }
+
+    /** Quantas falhas, todas sem sucesso, para um tipo de evento virar a lição EVENT_ALWAYS_FAILS. */
+    const val ALWAYS_FAILS_MIN = 10
+
+    /**
+     * Detalhe da lição EVENT_ALWAYS_FAILS, ou null. Fora da conta o que falha por natureza: as lições da própria Sofy, as quedas
+     * (CRASH) e a rede (NETWORK, que já tem a lição NETWORK_HOST_FAILING). Só os 3 piores, para o texto não crescer.
+     */
+    fun alwaysFailing(events: List<SofyBus.Event>, since: Long): String? {
+        val skip = setOf(SofyBus.Source.SOFY, SofyBus.Source.CRASH, SofyBus.Source.NETWORK)
+        val worst = events.filter { it.at >= since && it.source !in skip }.groupBy { it.key }
+            .filter { (_, v) -> v.size >= ALWAYS_FAILS_MIN && v.none { it.ok } }
+            .map { (k, v) -> k to v.size }.sortedByDescending { it.second }.take(3)
+        return if (worst.isEmpty()) null else worst.joinToString(", ") { "${it.first} x${it.second}" }
     }
 
     /** Teto do processo com o protetor aberto (meta do #1053, medida na Sala com `EXTRAS --es o leveza`). */
@@ -330,8 +351,20 @@ object SofyLessons {
      * sumiram depois da compilação. Essas rodadas medem a versão ainda crua, não a HOME, e sujariam a base. Depois de 24 h
      * valem de qualquer jeito (TV sem shell nunca compila do nosso jeito; o Android compila na manutenção dele).
      */
-    fun roundCounts(aot: String, sinceUpdateMs: Long): Boolean =
-        aot == "running" || aot == "unknown" || sinceUpdateMs >= FRESH_INSTALL_MS
+    fun roundCounts(aot: String, sinceUpdateMs: Long, sinceTvOnMs: Long = Long.MAX_VALUE): Boolean =
+        sinceTvOnMs >= TV_WAKE_QUIET_MS && (aot == "running" || aot == "unknown" || sinceUpdateMs >= FRESH_INSTALL_MS)
+
+    /**
+     * A TV que acabou de ligar está com a memória e o disco frios: a HOME desenha lenta nos primeiros minutos mesmo sem defeito
+     * (Sala 02/12: 24% e 32% de quadros lentos 42 s e 78 s depois do `tv_ligou`, e as trocas de mundo 9 min depois; 3 lições
+     * falsas com o AOT já rodando). As rodadas desse começo não entram nas lições de lentidão.
+     */
+    const val TV_WAKE_QUIET_MS = 15 * 60_000L
+
+    /** Há quanto tempo a TV ligou, pelo último `tv_ligou` do barramento; sem registro, Long.MAX_VALUE (conta). */
+    fun sinceTvOn(events: List<SofyBus.Event>, now: Long): Long =
+        events.filter { it.source == SofyBus.Source.HOUSE && it.kind == "tv_ligou" && it.at <= now }
+            .minOfOrNull { now - it.at } ?: Long.MAX_VALUE
 
     const val FRESH_INSTALL_MS = 24 * 3_600_000L
 
