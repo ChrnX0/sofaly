@@ -19,4 +19,8 @@
     <string name="browser_history">इतिहास</string>
     <string name="browser_history_clear">इतिहास साफ़ करें</string>
     <string name="browser_history_empty">अभी तक कोई पेज नहीं खोला गया</string>
+    <string name="browser_kids_title">साइट की अनुमति नहीं</string>
+    <string name="browser_kids_msg">%1$s उस सूची में नहीं है जिसे माता-पिता ने अनुमति दी है।</string>
+    <string name="browser_kids_allow">अनुमति दें (माता-पिता)</string>
+    <string name="browser_kids_pin">इस साइट की अनुमति के लिए माता-पिता का PIN</string>
 </resources>

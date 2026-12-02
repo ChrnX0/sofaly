@@ -25,6 +25,9 @@ import br.paulo.tvlauncher.browser.CursorView
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.web.BrowserFavorites
 import br.paulo.tvlauncher.web.BrowserHistory
+import br.paulo.tvlauncher.web.BrowserKids
+import br.paulo.tvlauncher.family.PinNaTela
+import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.web.BrowserCleaner
 import br.paulo.tvlauncher.web.BrowserReader
 import br.paulo.tvlauncher.web.BrowserRules
@@ -117,15 +120,41 @@ class BrowserActivity : Activity() {
         }
 
         uaPadrao = web.settings.userAgentString
+        infantil = PlayerArmazem.parental(this).infantil
+        sitesLiberados = BrowserKids.parse(prefsKids().getString("sites", ""))
         val inicio = intent.getStringExtra(EXTRA_URL)?.let { BrowserRules.toUrl(it) } ?: BrowserRules.HOME
         irPara(inicio)
     }
 
     private var uaPadrao: String = ""
 
+    // Modo infantil (BrowserKids): lido uma vez ao abrir; o navegador roda em processo próprio e fecha ao sair, então vale a regra de agora.
+    private var infantil = false
+    private var sitesLiberados: Set<String> = emptySet()
+    private fun prefsKids() = getSharedPreferences("browser_kids", MODE_PRIVATE)
+
+    /** No modo infantil, só abre site da lista dos pais; os outros mostram o aviso e os pais liberam com o PIN. */
+    private fun bloqueadoParaCrianca(url: String): Boolean = infantil && !BrowserKids.allows(sitesLiberados, url)
+
+    private fun avisarSiteNaoLiberado(url: String) {
+        val site = BrowserKids.host(url) ?: BrowserRules.siteName(url)
+        val d = CaixaTv(this).setTitle(getString(R.string.browser_kids_title))
+            .setMessage(getString(R.string.browser_kids_msg, site))
+            .setPositiveButton(getString(R.string.browser_kids_allow)) { _, _ ->
+                PinNaTela.pedir(this, getString(R.string.browser_kids_pin)) {
+                    sitesLiberados = BrowserKids.add(sitesLiberados, url)
+                    prefsKids().edit().putString("sites", BrowserKids.toJson(sitesLiberados)).apply()
+                    irPara(url)
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null).create()
+        d.show()
+    }
+
     /** Letra e identificação certas para a página que vai abrir; usa a versão de TV do site quando ele tem uma. */
     private fun irPara(url: String) {
         val destino = BrowserRules.tvVersion(url) ?: url
+        if (bloqueadoParaCrianca(destino)) { avisarSiteNaoLiberado(destino); return }
         web.settings.userAgentString = BrowserRules.userAgentFor(destino) ?: uaPadrao
         web.settings.textZoom = BrowserRules.textZoomFor(destino)
         web.loadUrl(destino)
@@ -137,6 +166,7 @@ class BrowserActivity : Activity() {
         override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest): Boolean {
             val u = r.url.toString()
             if (!BrowserRules.allowed(u)) return true
+            if (r.isForMainFrame && bloqueadoParaCrianca(u)) { avisarSiteNaoLiberado(u); return true }
             if (r.isForMainFrame && BrowserRules.tvVersion(u) != null) { irPara(u); return true }
             if (r.isForMainFrame) {
                 v.settings.userAgentString = BrowserRules.userAgentFor(u) ?: uaPadrao

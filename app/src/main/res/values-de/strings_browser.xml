@@ -19,4 +19,8 @@
     <string name="browser_history">Verlauf</string>
     <string name="browser_history_clear">Verlauf löschen</string>
     <string name="browser_history_empty">Noch keine Seite besucht</string>
+    <string name="browser_kids_title">Website nicht freigegeben</string>
+    <string name="browser_kids_msg">%1$s steht nicht auf der Liste, die die Eltern freigegeben haben.</string>
+    <string name="browser_kids_allow">Freigeben (Eltern)</string>
+    <string name="browser_kids_pin">Eltern-PIN zum Freigeben dieser Website</string>
 </resources>

@@ -19,4 +19,8 @@
     <string name="browser_history">Cronologia</string>
     <string name="browser_history_clear">Cancella la cronologia</string>
     <string name="browser_history_empty">Nessuna pagina visitata finora</string>
+    <string name="browser_kids_title">Sito non consentito</string>
+    <string name="browser_kids_msg">%1$s non è nell\'elenco consentito dai genitori.</string>
+    <string name="browser_kids_allow">Consenti (genitori)</string>
+    <string name="browser_kids_pin">PIN dei genitori per consentire questo sito</string>
 </resources>

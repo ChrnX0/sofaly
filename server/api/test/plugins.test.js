@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { PLUGINS, BLOCKED, pluginsBody } from '../src/plugins.js';
 
-const kt = readFileSync(new URL('../../../app/src/main/kotlin/br/paulo/tvlauncher/screensaver/PluginCatalog.kt', import.meta.url), 'utf8');
+const kt = readFileSync(new URL('../../../modules/ui/src/main/kotlin/br/paulo/tvlauncher/screensaver/PluginCatalog.kt', import.meta.url), 'utf8');
 const noApp = [...kt.matchAll(/Entrada\("([a-z0-9-]+)", Tipo\./g)].map((m) => m[1]);
 
 test('vitrine: ids únicos no formato que a TV aceita, no máximo 40', () => {

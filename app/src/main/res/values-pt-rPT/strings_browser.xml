@@ -19,4 +19,8 @@
     <string name="browser_history">Histórico</string>
     <string name="browser_history_clear">Limpar histórico</string>
     <string name="browser_history_empty">Ainda não visitou nenhuma página</string>
+    <string name="browser_kids_title">Site não autorizado</string>
+    <string name="browser_kids_msg">%1$s não está na lista que os pais autorizaram.</string>
+    <string name="browser_kids_allow">Autorizar (pais)</string>
+    <string name="browser_kids_pin">PIN dos pais para autorizar este site</string>
 </resources>
