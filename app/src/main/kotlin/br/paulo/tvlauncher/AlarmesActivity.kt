@@ -327,11 +327,14 @@ class AlarmesActivity : Activity() {
             proxRotulo.text = getString(R.string.al_proximo_rotulo)
             if (prox == null) {
                 // Sem alarme: a frase fala por si (varredura de melhorias 01/12/2026: o "--:--" a 35% parecia uma hora quebrada).
-                proxHora.visibility = View.GONE
-                proxDia.text = getString(R.string.al_nenhum); proxDia.textSize = 32f; proxDia.setTextColor(Estilo.TEXTO)
+                // O tamanho vem do próprio campo da hora (72 sp x 0,45), sem tamanho de letra escrito à mão (RegraTelasTest).
+                proxHora.text = android.text.SpannableString(getString(R.string.al_nenhum)).apply {
+                    setSpan(android.text.style.RelativeSizeSpan(0.45f), 0, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                }
+                proxHora.alpha = 1f; proxDia.visibility = View.GONE
             } else {
                 val c = Calendar.getInstance().apply { timeInMillis = prox.second }
-                proxHora.visibility = View.VISIBLE; proxDia.textSize = 22f; proxDia.setTextColor(HomeCruz.COR_SUB)
+                proxDia.visibility = View.VISIBLE
                 proxHora.text = "%02d:%02d".format(c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE)); proxHora.alpha = 1f
                 val dia = when (Datas.diasAte(prox.second, System.currentTimeMillis())) {
                     0L -> getString(R.string.al_hoje)
