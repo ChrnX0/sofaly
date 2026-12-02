@@ -70,7 +70,7 @@ $('btnPararVideoControle').addEventListener('click', () => { pararVideo(); mostr
  * vão pela acessibilidade, direto no campo da TV.
  */
 function paraTv(t) {
-  return t.normalize('NFC').replace(/[\p{C}  \u{10000}-\u{10FFFF}]/gu, '');
+  return t.normalize('NFC').replace(/[\p{C}\u2028\u2029\u{10000}-\u{10FFFF}]/gu, '');
 }
 
 let textoAnterior = '';
