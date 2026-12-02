@@ -233,6 +233,14 @@ class SofyLessonsTest {
         assertTrue("TV sem shell: depois de um dia vale", SofyLessons.roundCounts("not_yet", SofyLessons.FRESH_INSTALL_MS))
     }
 
+    @Test fun imagensVivasDemais() {
+        fun linha(o: String, mb: Int) = br.paulo.tvlauncher.image.ImageTally.Line(o, 3, mb * 1_048_576L, 100, 100)
+        assertNull(SofyLessons.imageMemory(listOf(linha("home/Fundos", 60), linha("home/Icones", 40))))
+        assertNull(SofyLessons.imageMemory(emptyList()))
+        assertEquals("170 MB vivos; maior home/Fundos 110 MB",
+            SofyLessons.imageMemory(listOf(linha("home/Icones", 60), linha("home/Fundos", 110))))
+    }
+
     @Test fun navegadorAvisaPeloBarramento() {
         val e = listOf(SofyBus.Event(5L, SofyBus.Source.SOFY, "browser_memory_high", false),
             SofyBus.Event(6L, SofyBus.Source.SOFY, "browser_second_screen", false))
