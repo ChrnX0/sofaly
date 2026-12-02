@@ -47,11 +47,6 @@ internal fun MainActivity.opcoesDeOrdem(pacote: String): List<MainActivity.Opcao
     )
 }
 
-/** Os nomes dos jeitos de card ([StripHome.Format], na mesma ordem): Ajuste fino e o menu de cada mundo. */
-internal fun nomesDosFormatos(ctx: android.content.Context): List<String> = listOf("16:9", "4:3",
-    ctx.getString(R.string.st_quadrado), ctx.getString(R.string.st_logo_solto), ctx.getString(R.string.st_grade2),
-    ctx.getString(R.string.st_redondo), ctx.getString(R.string.st_so_escolhido))
-
 /**
  * Jeito dos cards só deste mundo (24/11/2026, Paulo: "Jeito dos cards" por mundo, como o Projectivy deixa cada fileira com
  * o seu): a 1ª linha volta a seguir o Ajuste fino; as outras fixam um jeito aqui.

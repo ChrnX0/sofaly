@@ -228,8 +228,17 @@ object SofyRules {
         .put("screen", r.screen).put("pattern", r.pattern).put("min", r.min).put("max", r.max).put("why", r.why)
         .put("state", r.state.name).put("nights", r.nights).put("example", r.example).put("at", r.at)) } }.toString()
 
-    fun fromJson(s: String?): List<Rule> = runCatching { val a = JSONArray(s ?: "[]"); (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.let { o ->
-        Rule(o.getString("id"), Kind.valueOf(o.getString("kind")), o.optString("screen", "*"), o.getString("pattern"),
-            o.optDouble("min", 0.0), o.optDouble("max", 0.0), o.optString("why"), State.valueOf(o.optString("state", "SHADOW")),
-            o.optInt("nights"), o.optString("example"), o.optLong("at")) } } }.getOrDefault(emptyList())
+    /**
+     * Uma regra estragada ou de tipo desconhecido (backup de versão mais nova, tipo que saiu) é pulada SOZINHA: antes
+     * ela zerava a lista inteira, e a próxima regra aprendida gravava a lista vazia por cima (caça 02/12/2026).
+     */
+    fun fromJson(s: String?): List<Rule> {
+        val a = runCatching { JSONArray(s ?: "[]") }.getOrNull() ?: return emptyList()
+        var pulou = 0
+        return (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.let { o -> runCatching {
+            Rule(o.getString("id"), Kind.valueOf(o.getString("kind")), o.optString("screen", "*"), o.getString("pattern"),
+                o.optDouble("min", 0.0), o.optDouble("max", 0.0), o.optString("why"), State.valueOf(o.optString("state", "SHADOW")),
+                o.optInt("nights"), o.optString("example"), o.optLong("at"))
+        }.getOrNull().also { if (it == null) pulou++ } } }.also { StoreSkips.skipped("sofy_rules", pulou) }
+    }
 }

@@ -17,9 +17,10 @@ object LiveChannels {
     /**
      * Um canal: [id] é o nome curto (extra da tela), [youtubeId] o canal do YouTube (UC...), [handle] o @nome da página
      * (null = só o id do canal), [hls] o fluxo oficial quando o próprio órgão publica um e a licença deixa tocar direto
-     * (TV Câmara, CC BY 4.0): então toca no nosso player em vez do player do YouTube.
+     * (TV Câmara, CC BY 4.0): então toca no nosso player em vez do player do YouTube. [embeds] = false quando o dono bloqueia o player embutido
+     * (erro 150 conferido na Sala): o canal abre direto no app do YouTube, sem passar pelo erro.
      */
-    data class Channel(val id: String, val name: String, val youtubeId: String, val handle: String?, val hls: String? = null) {
+    data class Channel(val id: String, val name: String, val youtubeId: String, val handle: String?, val hls: String? = null, val embeds: Boolean = true) {
         /** Caminho do canal no youtube.com: "@handle" ou "channel/UC...". */
         val youtubePath: String get() = handle?.let { "@$it" } ?: "channel/$youtubeId"
     }
@@ -28,8 +29,8 @@ object LiveChannels {
     val ALL = listOf(
         Channel("sbt", "SBT", "UCR3TOnFWDeAlT-Ho6LueDmg", "sbt"),
         Channel("record-news", "Record News", "UCuiLR4p6wQ3xLEm15pEn1Xw", "recordnews"),
-        Channel("cnn-brasil", "CNN Brasil", "UCvdwhh_fDyWccR42-rReZLw", "CNNbrasil"),
-        Channel("sbt-news", "SBT News", "UC376n347Ob5Lwzq2WGzF1AA", "SBTNews"),
+        Channel("cnn-brasil", "CNN Brasil", "UCvdwhh_fDyWccR42-rReZLw", "CNNbrasil", embeds = false),
+        Channel("sbt-news", "SBT News", "UC376n347Ob5Lwzq2WGzF1AA", "SBTNews", embeds = false),
         Channel("jovem-pan-news", "Jovem Pan News", "UCP391YRAjSOdM_bwievgaZA", "jovempannews"),
         Channel("tv-aparecida", "TV Aparecida", "UCfYrK5JU5EznsnK3wQE7iIg", "TVAparecida"),
         Channel("canal-gov", "Canal Gov", "UCjaWLFTNqLkq3ZY2BJ4NYRg", "CanalGov"),
@@ -38,6 +39,17 @@ object LiveChannels {
         Channel("al-jazeera", "Al Jazeera English", "UCNye-wNBqNL5ZzHSJj3l8Bg", "aljazeeraenglish"),
         Channel("france-24", "France 24 English", "UCCCPCZNChQdGa9EkATeye4g", "france24"),
         Channel("euronews", "Euronews English", "UCSrZ3UV4jOidv8ppoVuvW9Q", "euronews"),
+        // Mais países (02/12/2026): a página /live de cada um mostrou, no próprio player, o nome do canal, "assistindo agora" e o mesmo
+        // channelId daqui. São emissoras públicas ou jornalísticas que publicam o sinal delas no YouTube; se o dono bloquear o player
+        // embutido, a tela cai no app do YouTube sozinha.
+        Channel("dw-news", "DW News", "UCknLrEdhRCp1aegoMqRaCZg", "dwnews"),
+        Channel("euronews-pt", "Euronews Português", "UCUmEPYxmnyQDeRUcFkslmQw", "euronewspt"),
+        Channel("france-24-es", "France 24 Español", "UCUdOoVWuWmgo1wByzcsyKDQ", "france24_es"),
+        Channel("nhk-world", "NHK World-Japan", "UCSPEjw8F2nQDtmUKPFNF7_A", "NHKWORLDJAPAN"),
+        Channel("abc-australia", "ABC News Australia", "UCVgO39Bk5sMo66-6o6Spn6Q", "abcnewsaustralia"),
+        Channel("sky-news", "Sky News", "UCoMdktPbSTixAyNGwb-UYkQ", "skynews"),
+        Channel("africanews", "Africanews", "UC1_E8NeF5QHY2dtdLRBCCLA", "africanews"),
+        Channel("nasa", "NASA", "UCLA_DiR1FfKNvjuUpBHmylQ", "nasa"),
         // TV Câmara: a Câmara dos Deputados libera a retransmissão ao vivo do sinal dela sob CC BY 4.0 (camara.leg.br/tv/562840-t),
         // com a marca d'água dela, que vai gravada no vídeo (canto superior direito) e NÃO pode ser coberta, cortada nem retirada.
         // O fluxo é o do próprio portal (HLS 1080p, conferido em 02/12/2026).

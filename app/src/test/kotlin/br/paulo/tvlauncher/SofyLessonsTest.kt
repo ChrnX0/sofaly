@@ -153,6 +153,29 @@ class SofyLessonsTest {
         assertTrue("nenhuma", !SofyLessons.vpnStuck("", 0, "", pinned = false, now = m))
     }
 
+    @Test fun homeEngasgando() {
+        // #926: a troca de mundo nova levou a HOME de ~3% a ~24% de quadros lentos na Sala.
+        val base = listOf(3, 4, 3, 2, 4)
+        assertTrue(SofyLessons.jankRose(base, 24))
+        assertTrue("ruído comum", !SofyLessons.jankRose(base, 9))
+        assertTrue("poucas rodadas", !SofyLessons.jankRose(base.take(3), 40))
+        var b = SofyLessons.Book()
+        for (p in base) b = SofyLessons.jankRound(b, p).first
+        val (b2, d) = SofyLessons.jankRound(b, 24)
+        assertEquals("lentos 24% (base 3%)", d)
+        assertEquals(b2, SofyLessons.fromJson(SofyLessons.toJson(b2)))
+    }
+
+    @Test fun listaQuePulouItens() {
+        // #974: uma regra de tipo desconhecido zerava todas; agora só ela é pulada, e a Sofy fica sabendo.
+        br.paulo.tvlauncher.observer.StoreSkips.drain()
+        br.paulo.tvlauncher.observer.StoreSkips.skipped("sofy_rules", 2)
+        br.paulo.tvlauncher.observer.StoreSkips.skipped("sofy_norms")
+        br.paulo.tvlauncher.observer.StoreSkips.skipped("vazia", 0)
+        assertEquals("sofy_norms 1, sofy_rules 2", SofyLessons.skipsDetail(br.paulo.tvlauncher.observer.StoreSkips.drain()))
+        assertTrue("zera depois de ler", br.paulo.tvlauncher.observer.StoreSkips.drain().isEmpty())
+    }
+
     @Test fun licaoNaoAbreCasoDeConserto() {
         // Sombra de verdade: o evento do barramento não vira caso no SofyRepair (nenhuma ferramenta roda).
         val e = SofyBus.Event(1L, SofyBus.Source.SOFY, "lesson_install_system_memory", ok = false, detail = "x")

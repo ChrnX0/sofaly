@@ -133,12 +133,15 @@ object SofyNorms {
         val o = JSONObject(s ?: return Book())
         val days = o.optJSONArray("days") ?: JSONArray()
         Book(
-            days = (0 until days.length()).mapNotNull { i -> days.optJSONObject(i)?.let { d ->
+            // Um dia, uma sequência ou um aceite estragado é pulado sozinho: antes zerava a história toda (caça 02/12/2026).
+            days = (0 until days.length()).mapNotNull { i -> days.optJSONObject(i)?.let { d -> runCatching {
                 val v = d.optJSONObject("v") ?: JSONObject()
-                Day(d.getInt("d"), v.keys().asSequence().associateWith { v.getDouble(it) }) } },
-            streak = o.optJSONObject("streak")?.let { st -> st.keys().asSequence().associateWith { k ->
-                st.getJSONArray(k).let { it.getInt(0) to it.getInt(1) } } }.orEmpty(),
-            accepted = o.optJSONObject("accepted")?.let { a -> a.keys().asSequence().associateWith { a.getInt(it) } }.orEmpty(),
+                Day(d.getInt("d"), v.keys().asSequence().mapNotNull { k -> v.optDouble(k).takeUnless { it.isNaN() }?.let { k to it } }.toMap())
+            }.getOrNull().also { if (it == null) StoreSkips.skipped("sofy_norms") } } },
+            streak = o.optJSONObject("streak")?.let { st -> st.keys().asSequence().mapNotNull { k -> runCatching {
+                st.getJSONArray(k).let { k to (it.getInt(0) to it.getInt(1)) } }.getOrNull() }.toMap() }.orEmpty(),
+            accepted = o.optJSONObject("accepted")?.let { a -> a.keys().asSequence().mapNotNull { k ->
+                runCatching { k to a.getInt(k) }.getOrNull() }.toMap() }.orEmpty(),
         )
     }.getOrDefault(Book())
 }

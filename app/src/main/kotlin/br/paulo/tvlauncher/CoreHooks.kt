@@ -7,6 +7,8 @@ import br.paulo.tvlauncher.privilege.PrivilegioDO
 /**
  * Liga os ganchos do :core ao que mora no :app (refatoração G, 30/11/2026): shell (GuardiaoShizuku), acessibilidade
  * (AutorizaShizukuService), Device Owner (PrivilegioDO) e protetor de tela (ProtetorTela). Chamado uma vez no LauncherApp.onCreate.
+ * Roda em todo processo, também no :migration, que não pode ler preferências antes da cópia: quem guarda um gancho
+ * não lê prefs nem sobe thread na inicialização da classe.
  */
 object CoreHooks {
     fun connect() {
@@ -14,6 +16,7 @@ object CoreHooks {
             override fun run(ctx: Context, cmd: String, timeoutMs: Long) = GuardiaoShizuku.comando(ctx, cmd, timeoutMs)
             override fun ensure(ctx: Context, reason: String, evenIfFine: Boolean) = GuardiaoShizuku.garantir(ctx, reason, evenIfFine)
             override fun checkAndHeal(ctx: Context, timeoutMs: Long) = GuardiaoShizuku.verificarECurar(ctx, timeoutMs)
+            override fun watch(ctx: Context) = GuardiaoShizuku.vigiar(ctx)
         }
         TvAccessibility.source = { AutorizaShizukuService.instancia }
         Avisos.digitarMudou = {
@@ -33,19 +36,6 @@ object CoreHooks {
         // A batida do Observador é cada amostra do histórico da rede (HistoricoRede, no :system).
         br.paulo.tvlauncher.observer.ObserverStore.onNetworkSample =
             { c, internet, latMs, dbm -> br.paulo.tvlauncher.observer.ObserverTv.fromNetworkSample(c, internet, latMs, dbm) }
-        // Catálogo de falhas (FalhasTv, no :ui): shell, túnel e backup noturno moram no app. Um runCatching por campo,
-        // como antes: um sinal que falha não apaga os outros.
-        br.paulo.tvlauncher.observer.FalhasTv.appSignals = { c ->
-            val saude = br.paulo.tvlauncher.privilege.SaudeAcesso
-            br.paulo.tvlauncher.observer.FalhasTv.AppSignals(
-                shellOk = runCatching { if (saude.shellEsperado(c)) saude.shellOk() else null }.getOrNull(),
-                tunnelNeedsLogin = runCatching { saude.tunelFaltaLogin(c) }.getOrDefault(false),
-                backupOn = runCatching { BackupNoturno.ligado(c) }.getOrDefault(false),
-                lastBackupOk = runCatching { BackupNoturno.ultimoOkEm(c) }.getOrDefault(0L),
-                backupSince = runCatching { BackupNoturno.ligadoDesde(c) }.getOrDefault(0L))
-        }
-        // Minutos com o shell fora (ShellHealth, no :system) para o aviso que o painel rápido (no :ui) abre.
-        br.paulo.tvlauncher.privilege.ShellHealth.minutesDown = { br.paulo.tvlauncher.privilege.SaudeAcesso.minutosForaShell(it) }
         // Anúncio UPnP e unidade de rede (no :system): o painel no ar e o túnel que confere o IP de casa.
         br.paulo.tvlauncher.panel.AnuncioUpnp.panelOn = { br.paulo.tvlauncher.panel.PainelWeb.ligado() }
         br.paulo.tvlauncher.panel.AnuncioUpnp.onHomeIpChanged = { br.paulo.tvlauncher.mcp.TunelTailscale.conferirIp(it) }
@@ -59,17 +49,51 @@ object CoreHooks {
         br.paulo.tvlauncher.Gatilhos.aoLembretesCasa = { br.paulo.tvlauncher.home.HomeCardsTv.avisarLembretes(it) }
         // O "ligou hoje" do Cuidar de longe (no :ui) para os gatilhos (no :system).
         br.paulo.tvlauncher.Gatilhos.onTvOn = { br.paulo.tvlauncher.CuidarDeLongeTv.tvLigou(it) }
-        // Cuidar de longe (no :ui): a foto da tela para o pedido de ajuda vem do controle do painel.
-        br.paulo.tvlauncher.CuidarDeLongeTv.screenPhoto = { br.paulo.tvlauncher.panel.PainelControle.foto().first }
-        // Loja curada (no :ui) instala pelo mesmo caminho do painel (PainelApps.instalar: dono, shell ou regra da Play).
-        br.paulo.tvlauncher.player.LojaCurada.install = { c, entrada, tamanho ->
-            br.paulo.tvlauncher.PainelApps.instalar(c, entrada, tamanho).let { br.paulo.tvlauncher.player.LojaCurada.Installed(it.versao, it.motivo) }
-        }
         // Relay (no :system): o controle remoto de fora de casa e o que chega de outra casa moram no app.
         br.paulo.tvlauncher.relay.RelayTv.remoteKey = { c, nome -> br.paulo.tvlauncher.panel.PainelControle.tecla(c, nome) }
         br.paulo.tvlauncher.relay.RelayTv.remoteText = { c, texto -> br.paulo.tvlauncher.panel.PainelControle.digitar(c, texto) }
         br.paulo.tvlauncher.relay.RelayCasas.onContinue = { c, corpo, de -> br.paulo.tvlauncher.ContinuarOutraTv.receber(c, corpo, de) }
         br.paulo.tvlauncher.relay.RelayCasas.onTogether = { c, de, caminho, corpo -> br.paulo.tvlauncher.SessaoJunto.doRelay(c, de, caminho, corpo) }
+        // MCP (no :ui) e túnel: o relatório do Observador pelo ObserverStore (no :system).
+        br.paulo.tvlauncher.observer.ObserverStore.reportJson = { c, linhas -> br.paulo.tvlauncher.observer.ObserverTv.reportJson(c, linhas) }
+        // O estado da compilação AOT (CompilarAot, preso à biblioteca profileinstaller) no contexto da HOME lenta.
+        br.paulo.tvlauncher.observer.ObserverTv.aotState = { br.paulo.tvlauncher.privilege.CompilarAot.estado(it) }
+        // Troca de pacote (PackageMigration) para o Atualizador.
+        Atualizador.migration = object : Atualizador.Migration {
+            override fun allowed(ctx: Context, alone: Boolean) = PackageMigration.allowed(ctx, sozinho = alone)
+            override fun start(ctx: Context) = PackageMigration.start(ctx)
+            override fun installNewApk(ctx: Context, apk: java.io.File, sender: android.content.IntentSender) =
+                PackageMigration.installNewApk(ctx, apk, sender)
+        }
+        // Pelo shell próprio (GuardiaoShizuku e libadb, no :app): a tela ao vivo do painel e o pareamento pela TV.
+        TvShell.screenStream = { c, saida, parar -> br.paulo.tvlauncher.player.VideoAoVivo.transmitir(c, saida, parar) }
+        TvShell.pairing = { br.paulo.tvlauncher.privilege.PareamentoNaTv.comecar(it) }
+        // Parear de novo sozinho quando o shell cai (AutoPairing), para o vigia do acesso e o conserto da Sofy.
+        TvShell.autoPair = object : TvShell.AutoPair {
+            override fun stillTrying(ctx: Context) = br.paulo.tvlauncher.privilege.AutoPairing.stillTrying(ctx)
+            override fun maybe(ctx: Context, shellDownForMs: Long?) = br.paulo.tvlauncher.privilege.AutoPairing.maybe(ctx, shellDownForMs)
+            override fun lastWhy() = br.paulo.tvlauncher.privilege.AutoPairing.lastWhy
+            override fun lastUntil() = br.paulo.tvlauncher.privilege.AutoPairing.lastUntil
+        }
+        // Painel web (no :ui): os cartões do shell e do dono emprestados (bibliotecas do Shizuku e do Dhizuku).
+        br.paulo.tvlauncher.panel.PanelHost.host = object : br.paulo.tvlauncher.panel.PanelHost.Host {
+            override fun shellLending(ctx: Context) = PainelShizuku.estado(ctx)
+            override fun setShellLending(ctx: Context, pkg: String, allow: Boolean) = PainelShizuku.mudar(ctx, pkg, allow)
+            override fun ownerLending(ctx: Context) = PainelDono.estado(ctx)
+            override fun setOwnerLending(ctx: Context, pkg: String, action: String) = PainelDono.mudar(ctx, pkg, action)
+        }
+        // Configurações (no :ui): shell e dono emprestados e a HOME parada.
+        br.paulo.tvlauncher.settings.SettingsHost.host = object : br.paulo.tvlauncher.settings.SettingsHost.Host {
+            override fun shellLendingMode(ctx: Context) = br.paulo.tvlauncher.privilege.ShizukuEmbutido.modo(ctx)
+            override fun setShellLendingMode(ctx: Context, mode: br.paulo.tvlauncher.privilege.RegrasEmprestimo.Modo) =
+                br.paulo.tvlauncher.privilege.ShizukuEmbutido.definirModo(ctx, mode)
+            override fun shellLendingStopped(ctx: Context) = br.paulo.tvlauncher.privilege.ShizukuEmbutido.parado(ctx)
+            override fun ownerLendingOn(ctx: Context) = br.paulo.tvlauncher.privilege.DonoEmprestado.ligado(ctx)
+            override fun setOwnerLending(ctx: Context, on: Boolean) = br.paulo.tvlauncher.privilege.DonoEmprestado.definirLigado(ctx, on)
+            override fun ownerLendingStopped(ctx: Context) = br.paulo.tvlauncher.privilege.DonoEmprestado.parado(ctx)
+            override fun homeDims(ctx: Context) = br.paulo.tvlauncher.home.HomeDimmer.on(ctx)
+            override fun setHomeDims(ctx: Context, dim: Boolean) = br.paulo.tvlauncher.home.HomeDimmer.set(ctx, dim)
+        }
         // Desempenho (no :system) publica no Observador (ObserverTv.publish: caixa-preta e a batida da Sofy).
         br.paulo.tvlauncher.observer.ObserverStore.onPublish = { sinal, valor -> br.paulo.tvlauncher.observer.ObserverTv.publish(sinal, valor) }
         TvOwner.owner = object : TvOwner.Owner {

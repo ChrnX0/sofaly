@@ -38,4 +38,9 @@
     <string name="al_resumo">Suona %1$s</string>
     <string name="al_op_hora">Ora</string>
     <string name="al_op_minuto">Minuto</string>
+    <string name="al_atalho_acordar">Sveglia %1$s</string>
+    <string name="al_atalho_dormir">Dormi %1$s</string>
+    <string name="al_atalho_em_30">Sveglia tra 30 min</string>
+    <string name="al_atalho_dormir_ok">La TV si spegne alle %1$s</string>
+    <string name="al_atalho_em_ok">Sveglia tra %1$d min</string>
 </resources>

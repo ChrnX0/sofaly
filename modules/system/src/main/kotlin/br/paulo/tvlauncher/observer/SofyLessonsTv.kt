@@ -122,12 +122,14 @@ object SofyLessonsTv {
     }
 
     /** Uma rodada da HOME fechou (DesempenhoTv): mediana do issue draw em microssegundos. Chamar fora da tela. */
-    @Synchronized fun drawRound(ctx: Context, issueUs: Int) {
+    @Synchronized fun drawRound(ctx: Context, issueUs: Int, slowPct: Int = -1) {
         runCatching {
             val app = ctx.applicationContext
             val (b, detalhe) = SofyLessons.drawRound(read(app), issueUs)
-            write(app, b)
+            val (b2, lentos) = if (slowPct < 0) b to null else SofyLessons.jankRound(b, slowPct)
+            write(app, b2)
             if (detalhe != null) note(app, SofyLessons.Lesson.HOME_DRAW_COST_UP, detalhe)
+            if (lentos != null) note(app, SofyLessons.Lesson.HOME_JANK_UP, lentos)
         }.onFailure { Log.w(TAG, "quadros: $it") }
     }
 
@@ -139,6 +141,12 @@ object SofyLessonsTv {
         val now = System.currentTimeMillis()
         if (SofyLessons.vpnStuck(vpnRefused, vpnRefusedAt, pkg, pinned, now)) note(ctx, SofyLessons.Lesson.VPN_SAME_REFUSAL, "recusou de novo")
         if (pinned) { vpnRefused = ""; vpnRefusedAt = 0L } else { vpnRefused = pkg; vpnRefusedAt = now }
+    }
+
+    /** As listas guardadas que pularam itens desde a última vez ([StoreSkips]); chamar no autoexame. */
+    fun scanStores(ctx: Context) {
+        val d = SofyLessons.skipsDetail(StoreSkips.drain())
+        if (d.isNotEmpty()) note(ctx, SofyLessons.Lesson.STORE_ITEM_SKIPPED, d)
     }
 
     fun json(ctx: Context): JSONObject = SofyLessons.toJson(read(ctx))

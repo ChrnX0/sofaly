@@ -38,4 +38,9 @@
     <string name="al_resumo">%1$s çalar</string>
     <string name="al_op_hora">Saat</string>
     <string name="al_op_minuto">Dakika</string>
+    <string name="al_atalho_acordar">Uyan %1$s</string>
+    <string name="al_atalho_dormir">Uyku %1$s</string>
+    <string name="al_atalho_em_30">30 dk sonra alarm</string>
+    <string name="al_atalho_dormir_ok">TV saat %1$s\'de kapanacak</string>
+    <string name="al_atalho_em_ok">Alarm %1$d dk sonraya kuruldu</string>
 </resources>

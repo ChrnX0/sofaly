@@ -75,6 +75,20 @@ object SofyLessons {
          * mesmo app, sem chegar aos outros nem a "nenhuma"). Em sombra.
          */
         VPN_SAME_REFUSAL(null),
+        /** Algarismos latinos e árabes no mesmo texto de uma tela (#967). O detalhe é o nome da tela. */
+        SCREEN_DIGITS_MIXED(null),
+        /** Hora escrita fora do 12/24 h da TV numa tela (#968, #973). O detalhe é o nome da tela. */
+        SCREEN_CLOCK_FORMAT(null),
+        /**
+         * HOME engasgando: a parte de quadros lentos de uma rodada dobrou em relação às anteriores desta TV (#926: a
+         * troca de mundo nova levou de 3% a 24% de quadros lentos na Sala). Em sombra.
+         */
+        HOME_JANK_UP(null),
+        /**
+         * Uma lista guardada pulou itens ao ler (#974/#975: antes um item estragado zerava a lista e a gravação seguinte
+         * salvava vazia). O detalhe é o nome da lista e quantos itens. Em sombra.
+         */
+        STORE_ITEM_SKIPPED(null),
     }
 
     /** Códigos do PackageInstaller (copiados para esta parte ser pura; os valores são da API pública e não mudam). */
@@ -172,6 +186,9 @@ object SofyLessons {
     fun busLessons(events: List<SofyBus.Event>): List<Pair<Long, Lesson>> =
         events.filter { it.source == SofyBus.Source.SOFY }.mapNotNull { e -> BUS_LESSONS[e.kind]?.let { e.at to it } }
 
+    /** O detalhe das listas que pularam itens: "sofy_rules 2, sofy_norms 1" (ordem alfabética). */
+    fun skipsDetail(skips: Map<String, Int>): String = skips.filterValues { it > 0 }.entries.sortedBy { it.key }.joinToString(", ") { "${it.key} ${it.value}" }
+
     // ---------------------------------------------------------------- VPN: o mesmo app recusando de novo (#933)
 
     const val VPN_REPEAT_MS = 10 * 60_000L
@@ -231,6 +248,20 @@ object SofyLessons {
         return nb to if (rose) "issue ${ms1(nowUs)} ms (base ${ms1(base)})" else null
     }
 
+    /** Quadros lentos: a rodada nova (porcentagem) é o dobro da mediana das anteriores e pelo menos 10 pontos acima. */
+    fun jankRose(history: List<Int>, nowPct: Int): Boolean {
+        if (history.size < DRAW_MIN_HISTORY) return false
+        val base = history.sorted()[history.size / 2]
+        return nowPct >= 2 * base && nowPct - base >= 10
+    }
+
+    fun jankRound(b: Book, nowPct: Int): Pair<Book, String?> {
+        val rose = jankRose(b.jankHistory, nowPct)
+        val base = if (b.jankHistory.isEmpty()) 0 else b.jankHistory.sorted()[b.jankHistory.size / 2]
+        val nb = b.copy(jankHistory = (b.jankHistory + nowPct.coerceIn(0, 100)).takeLast(DRAW_HISTORY))
+        return nb to if (rose) "lentos $nowPct% (base $base%)" else null
+    }
+
     private fun ms1(us: Int) = "${us / 1000}.${(us % 1000) / 100}"
 
     // ---------------------------------------------------------------- a aposta em sombra da instalação
@@ -262,6 +293,8 @@ object SofyLessons {
         val busSeenUntil: Long = 0L,
         /** As últimas rodadas da HOME: mediana do issue draw em microssegundos (mais antiga primeiro). */
         val drawHistory: List<Int> = emptyList(),
+        /** As últimas rodadas da HOME: porcentagem de quadros lentos (mais antiga primeiro). */
+        val jankHistory: List<Int> = emptyList(),
     )
 
     const val MAX_DETAIL = 60
@@ -288,6 +321,7 @@ object SofyLessons {
         .put("cures", JSONObject().apply { b.cures.forEach { (l, s) -> put(l.name, JSONObject().put("hit", s.hit).put("miss", s.miss)) } })
         .put("pending_install_at", b.pendingInstallAt).put("exits_seen_until", b.exitsSeenUntil).put("bus_seen_until", b.busSeenUntil)
         .put("draw_history", org.json.JSONArray(b.drawHistory))
+        .put("jank_history", org.json.JSONArray(b.jankHistory))
 
     fun fromJson(o: JSONObject?): Book {
         if (o == null) return Book()
@@ -305,6 +339,7 @@ object SofyLessons {
             pendingInstallAt = o.optLong("pending_install_at"), exitsSeenUntil = o.optLong("exits_seen_until"),
             busSeenUntil = o.optLong("bus_seen_until"),
             drawHistory = o.optJSONArray("draw_history")?.let { a -> (0 until a.length()).map { a.optInt(it) } }.orEmpty().takeLast(DRAW_HISTORY),
+            jankHistory = o.optJSONArray("jank_history")?.let { a -> (0 until a.length()).map { a.optInt(it) } }.orEmpty().takeLast(DRAW_HISTORY),
         )
     }
 

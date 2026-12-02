@@ -1,7 +1,7 @@
 package br.paulo.tvlauncher
 
 /**
- * O nosso protetor de tela (ProtetorTela, um DreamService no :app) visto de fora do app (refatoração G, 01/12/2026). O
+ * O nosso protetor de tela (ProtetorTela, um DreamService no :ui) visto de fora do app (refatoração G, 01/12/2026). O
  * LauncherApp liga o [screensaver] na partida (CoreHooks). Sem ele (testes JVM): é como se o protetor estivesse fechado.
  */
 object TvScreensaver {

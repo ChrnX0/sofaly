@@ -20,21 +20,28 @@ class CoreHooksWiringTest {
             "ObserverStore.lock =", "ObserverStore.onUrgentNote =", "ObserverStore.onPresent =", "ObserverStore.onNetworkSample =",
             // Congelar sob demanda (foto e período de teste do Observador) e o modo jogo avisando o filtro noturno.
             "ObserverStore.onBeforeFreeze =", "ObserverStore.onStartTrial =", "JogosTv.onGameModeChanged =",
-            // O "ligou hoje" e a foto da ajuda do Cuidar de longe, e o desempenho no Observador.
-            "Gatilhos.onTvOn =", "CuidarDeLongeTv.screenPhoto =", "ObserverStore.onPublish =",
+            // O "ligou hoje" do Cuidar de longe e o desempenho no Observador.
+            "Gatilhos.onTvOn =", "ObserverStore.onPublish =",
             // Relay: o controle de fora de casa e o que chega de outra casa (continuar, Sessão junto).
             "RelayTv.remoteKey =", "RelayTv.remoteText =", "RelayCasas.onContinue =", "RelayCasas.onTogether =",
-            // Loja curada: instala pelo mesmo caminho do painel.
-            "LojaCurada.install =",
             // Efeitos do catálogo da IA que moram no :ui (timer de sono, película, Casa, botão de plugin).
             "TvActions.actions =",
             // Anúncio UPnP e unidade de rede no :system: o painel no ar e o túnel do MCP quando o IP de casa muda.
             "AnuncioUpnp.panelOn =", "AnuncioUpnp.onHomeIpChanged =",
-            // Catálogo de falhas no :ui: os sinais de shell, túnel e backup noturno.
-            "FalhasTv.appSignals =",
-            // Minutos com o shell fora, para o aviso que o painel rápido (no :ui) abre.
-            "ShellHealth.minutesDown =")
+            // MCP e túnel: relatório do Observador e a troca de pacote do Atualizador.
+            "ObserverStore.reportJson =",
+            // O estado da compilação AOT (biblioteca profileinstaller, só no :app) para o Observador.
+            "ObserverTv.aotState =",
+            "Atualizador.migration =",
+            // Configurações no :ui: os empréstimos do shell e do dono e a HOME parada.
+            "SettingsHost.host =",
+            // Painel web no :ui: a tela ao vivo e o pareamento pelo shell; os cartões dos empréstimos.
+            "TvShell.screenStream =", "TvShell.pairing =", "PanelHost.host =",
+            // Vigia do acesso e conserto da Sofy no :ui: o re-pareamento automático (AutoPairing).
+            "TvShell.autoPair =")
         for (g in ganchos) assertTrue("CoreHooks liga $g", hooks.contains(g))
+        // O vigia do shell que o BootReceiver liga na partida da TV (TvShell.watch).
+        assertTrue("TvShell.watch chama o GuardiaoShizuku.vigiar", hooks.contains("override fun watch(ctx: Context) = GuardiaoShizuku.vigiar(ctx)"))
     }
 
     @Test fun ganchosMoramNoNucleoSemOApp() {

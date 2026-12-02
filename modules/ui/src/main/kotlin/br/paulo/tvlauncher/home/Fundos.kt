@@ -124,7 +124,7 @@ class FundoEscuro(ctx: Context, private val comArco: Boolean = true) : View(ctx)
 
         val np = Astronomia.nascerEPor(est.agoraMs, est.lat, est.lon)
         if (np != null) {
-            val fmt = SimpleDateFormat("HH:mm", Locale.US)
+            val fmt = SimpleDateFormat(br.paulo.tvlauncher.TimeText.pattern(), Locale.getDefault())
             c.drawText(context.getString(R.string.fd_nascer, fmt.format(np.first)), x0 - context.dpf(30f), hor + context.dpf(16f), texto)
             c.drawText(context.getString(R.string.fd_por, fmt.format(np.second)), x1 - context.dpf(20f), hor + context.dpf(16f), texto)
             val nasc = horaDecimal(np.first); val por = horaDecimal(np.second); val agora = horaDecimal(est.agoraMs)

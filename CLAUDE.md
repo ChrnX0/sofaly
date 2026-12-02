@@ -28,13 +28,19 @@ MUST use the hooks; new or touched code in `:app` uses them too (one path, so a 
 `PrivilegioDO`/`AutorizaShizukuService`/`GuardiaoShizuku` are called directly only for what the hooks don't cover (the
 service's own internals, owner-only APIs beyond hide/VPN). Files move there when they compile without `:app` (no Views). Fifth: `:ui` (`modules/ui`, 30/11/2026): screen pieces that compile
 without `:app` (DesignTokens, written by `scripts/design-tokens.py`; app-list and card helpers of `home/`; subtitle and media helpers of the
-player; since 01/12/2026 also `Estilo`, `Tema`/`Fontes`, `Fundos`, `SidePanel`, `CardStyle` and the icon sets). `HomeCruz` still lives in `:app`; the cross measures `Estilo` uses are in `CrossLook` (`:ui`). Typed JSON (G, 27/11/2026): new parsers of external APIs use
+player; since 01/12/2026 also `Estilo`, `Tema`/`Fontes`, `Fundos`, `SidePanel`, `CardStyle` and the icon sets). `HomeCruz` and `StripLayer` moved to `:ui` on 02/12/2026; the `MainActivity` extensions (`HomeMotion`, `HomeAmbient`, `HomeWorldMenu`, `HomeIsland`, `HomeAllApps`) stay in `:app`; the cross measures `Estilo` uses are in `CrossLook` (`:ui`). Typed JSON (G, 27/11/2026): new parsers of external APIs use
 `@Serializable` models with kotlinx.serialization (first: `MetModels.kt`/`MetJson` for MET Norway in `:weather`); convert an
 old `JSONObject` parser only with a golden test that proves the same output (`ClimaMetTest.mesmaSaidaDoConversorAntigo`). Don't make module classes `internal` if `:app` or its
 tests use them (after moving a file out of `:app`, compile its tests with `:app:compileReleaseUnitTestKotlin --rerun
 -Pkotlin.incremental=false`: the incremental build can skip them and miss an `internal` they can no longer reach, 02/12/2026). Tests
 that read sources find files with `CodeSource.file(name)`. Background work goes through `Fundo.rodar`/`Fundo.juntos`
 (coroutines); only endless loops (servers, watchers) keep their own Thread.
+Sixth module: `:adb` (`modules/adb`, 02/12/2026, step 2 of `refatoracao-g/privilegio-plano-2026-12-02.md` in the project files): the own-shell
+transport (`AdbConnectionManager`, `ServidorShizuku`, `VideoAoVivo`), seeing only `:core`. Seventh: `:lending` (`modules/lending`, step 3): lending
+the shell (`ShizukuEmbutido`, `AutorizacoesShizuku`, `ProvedorShizuku`, `PedidoShizukuActivity`) and the owner (`DonoEmprestado`, `FiltroDpm`,
+`ProvedorDhizuku`, `PedidoDhizukuActivity`) plus `PainelShizuku`; it sees `:ui` and `:adb` but never `PrivilegioDO`/`GuardiaoShizuku` (direct
+`DevicePolicyManager` call, `TvShell` hook). The guardian, pairing and Device Owner stay in `:app` for now, pinned by `PrivilegeGuardsTest`
+(manifest, component names, no `:core` hooks on paths that run before `CoreHooks.connect()`).
 Every bitmap is created through `br.paulo.tvlauncher.image.Images` (in `:core`; origin = area/file), never `BitmapFactory`/
 `Bitmap.createBitmap` directly (`ImagesGateTest`); `EXTRAS --es o leveza` shows the live ones by origin under `imagens`.
 

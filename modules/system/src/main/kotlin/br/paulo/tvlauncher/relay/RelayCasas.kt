@@ -18,9 +18,9 @@ import org.json.JSONObject
  * Estado em memória de propósito: um pareamento que o launcher perdeu no meio (reinício) só recomeça com código novo.
  */
 object RelayCasas {
-    /** "Continuar na outra TV" chegou de outra casa (ContinuarOutraTv.receber, no :app; ligado no CoreHooks). */
+    /** "Continuar na outra TV" chegou de outra casa (ContinuarOutraTv.receber, no :ui; ligado no CoreHooks). */
     @Volatile var onContinue: (ctx: Context, body: JSONObject?, from: String) -> Unit = { _, _, _ -> }
-    /** Uma chamada da Sessão junto chegou de outra casa (SessaoJunto.doRelay, no :app; ligado no CoreHooks). */
+    /** Uma chamada da Sessão junto chegou de outra casa (SessaoJunto.doRelay, no :ui; ligado no CoreHooks). */
     @Volatile var onTogether: (ctx: Context, from: String, path: String, body: JSONObject) -> Unit = { _, _, _, _ -> }
 
     private const val TAG = "TvLauncher.Casas"

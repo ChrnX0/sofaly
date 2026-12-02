@@ -86,11 +86,22 @@ class PlayerTvTelaTest {
         fun andar(v: View) { if (v.visibility != View.VISIBLE) return; if (v is TextView) textos += v; if (v is ViewGroup) for (i in 0 until v.childCount) andar(v.getChildAt(i)) }
         andar(raiz)
         // "DEPOIS": linhas em ordem de horário, nenhuma cortada.
-        val horas = textos.map { it.text.toString() }.mapNotNull { Regex("^(\\p{Nd}\\p{Nd}:\\p{Nd}\\p{Nd})\\s{3}").find(it)?.groupValues?.get(1) }
+        // A hora segue o 12/24 h da TV (TimeText, caça 02/12/2026: "7:30 PM" em inglês, "19:30" em português): lida de volta
+        // com o mesmo padrão em vez de um regex de "HH:mm".
+        val fmt = java.text.SimpleDateFormat(br.paulo.tvlauncher.TimeText.pattern(), java.util.Locale.getDefault())
+        fun minutoDoDia(h: String): Int? {
+            val pos = java.text.ParsePosition(0)
+            val d = fmt.parse(h, pos) ?: return null
+            if (pos.index != h.length) return null
+            val c = (fmt.calendar.clone() as java.util.Calendar).apply { time = d }
+            return c.get(java.util.Calendar.HOUR_OF_DAY) * 60 + c.get(java.util.Calendar.MINUTE)
+        }
+        val lidas = textos.map { it.text.toString() }.mapNotNull { t -> t.substringBefore("   ", "").takeIf { it.isNotEmpty() }?.let { h -> minutoDoDia(h)?.let { h to it } } }
+        val horas = lidas.map { it.first }
         // Em minutos do dia; passar da meia-noite (23:44 → 00:24) conta como dia seguinte. O guia usa o relógio de verdade,
         // e o teste comparava textos: falhava se rodasse entre ~21:36 e 22:56 (revisor, 24/11/2026).
         var dia = 0; var antes = -1
-        val minutos = horas.map { h -> val m = h.substring(0, 2).toInt() * 60 + h.substring(3, 5).toInt()
+        val minutos = lidas.map { (_, m) ->
             if (antes >= 0 && m < antes - 12 * 60) dia += 24 * 60; antes = m; m + dia }
         if (minutos != minutos.sorted()) problemas += "$arquivo: DEPOIS fora de ordem: $horas"
         if (horas.isEmpty()) problemas += "$arquivo: DEPOIS sem nenhum programa (o espaço não deu nem para uma linha)"

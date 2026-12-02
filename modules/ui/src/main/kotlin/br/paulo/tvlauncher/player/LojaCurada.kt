@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.util.Log
 import br.paulo.tvlauncher.Http
+import br.paulo.tvlauncher.PainelApps
 import br.paulo.tvlauncher.screensaver.PluginCatalog
 import java.io.File
 import java.security.MessageDigest
@@ -29,16 +30,6 @@ import org.json.JSONObject
  * aceita os padrões mais comuns: armeabi-v7a, universal, ou um APK só). A TV é 32 bits: APK só arm64 é recusado.
  */
 object LojaCurada {
-    /** O que a instalação devolveu: a versão instalada e, se o Android ou a regra recusou, o motivo. */
-    data class Installed(val version: String?, val reason: String?)
-
-    /**
-     * Instala o APK baixado pelo mesmo caminho do painel (PainelApps.instalar, no :app; ligado no CoreHooks): dono,
-     * shell próprio ou a regra da versão da Play. Sem ele: recusa.
-     */
-    @Volatile var install: (ctx: Context, input: java.io.InputStream, size: Long) -> Installed =
-        { _, _, _ -> Installed(null, "sem instalador") }
-
     private const val TAG = "TvLauncher.Loja"
     private const val PREFS = "loja_curada"
     const val LIMITE = 300L shl 20   // 300 MB
@@ -197,11 +188,12 @@ object LojaCurada {
                 ?: return "erro: o arquivo baixado não é um APK válido"
             val ass = info.signingInfo?.apkContentsSigners?.map { sha256(it.toByteArray()) }?.toSet() ?: emptySet()
             conferir(info.packageName, ass, guardado(ctx, item.id))?.let { return "erro: $it" }
-            val r = tmp.inputStream().use { install(ctx, it, tmp.length()) }
-            if (r.reason != null) return "erro: ${r.reason}"
+            // Pelo mesmo caminho do painel (PainelApps.instalar): dono, shell próprio ou a regra da versão da Play.
+            val r = tmp.inputStream().use { PainelApps.instalar(ctx, it, tmp.length()) }
+            if (r.motivo != null) return "erro: ${r.motivo}"
             guardar(ctx, item.id, info.packageName, ass)
-            Log.i(TAG, "${item.nome} ${r.version} instalado (${info.packageName})")
-            return "instalado: ${item.nome} ${r.version ?: ""}".trim()
+            Log.i(TAG, "${item.nome} ${r.versao} instalado (${info.packageName})")
+            return "instalado: ${item.nome} ${r.versao ?: ""}".trim()
         } catch (e: Exception) {
             Log.w(TAG, "instalar $id falhou: $e")
             return "erro: ${e.javaClass.simpleName}"

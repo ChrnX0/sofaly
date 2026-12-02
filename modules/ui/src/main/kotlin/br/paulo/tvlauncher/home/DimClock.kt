@@ -48,7 +48,9 @@ class DimClock(private val ctx: Context) : LinearLayout(ctx) {
     private fun fio() = View(ctx).apply { setBackgroundColor(FIO) }
 
     private val hora = TextClock(ctx).apply {
-        format12Hour = "HH:mm"; format24Hour = "HH:mm"
+        // 12 ou 24 h pela escolha em Aparência (caça 02/12/2026: era sempre 24 h), sem segundos nem AM/PM na hora grande.
+        val f = if (br.paulo.tvlauncher.settings.ClockStyle.uses24(ctx)) "HH:mm" else "h:mm"
+        format12Hour = f; format24Hour = f
         Estilo.aplicar(this, Estilo.Papel.DISPLAY)
         textSize = Estilo.Papel.DISPLAY.sp * ESCALA_HORA   // a hora do C: a do DISPLAY, maior, lida do sofá
         typeface = fina; setTextColor(Estilo.TEXTO); includeFontPadding = false; letterSpacing = -0.03f

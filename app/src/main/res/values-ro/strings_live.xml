@@ -7,4 +7,5 @@
     <string name="live_checking">Se verifică…</string>
     <string name="live_via_youtube">Live oficial pe YouTube</string>
     <string name="live_via_direct">Semnal oficial</string>
+    <string name="live_via_youtube_app">Opens in the YouTube app</string>
 </resources>

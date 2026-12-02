@@ -30,6 +30,10 @@ object SofyContentCheck {
         PORCENTO_FORA_DE_FAIXA,
         /** OK num item com foco e nada mudou: nem janela, nem foco, nem texto (TodoBotaoFazAlgoTest, na TV). */
         BOTAO_MUDO,
+        /** Algarismos latinos e árabes no mesmo texto ("3:٠٥", caça de 02/12/2026, #967). Em sombra. */
+        DIGITOS_MISTURADOS,
+        /** Hora fora do formato da TV: "15:40" com a TV em 12 h, ou "3:40 PM" em 24 h (caça de 02/12/2026, #968/#973). Em sombra. */
+        HORA_FORA_DO_FORMATO,
     }
 
     data class Achado(val defeito: Defeito, val tela: String, val onde: String)
@@ -49,10 +53,31 @@ object SofyContentCheck {
         val icones: Map<String, String> = emptyMap(),
         val tempAgora: Int? = null,
         val rotulosHoje: Set<String> = setOf("Hoje", "Today"),
+        /** A hora da TV está em 24 h (ClockStyle)? null = não confere o formato. */
+        val relogio24h: Boolean? = null,
     )
 
     /** Defeitos que um REFRESH_DATA pode resolver (o dado ficou velho); os outros são de código. */
     val deDado = setOf(Defeito.CHUVA_DESENCONTRADA, Defeito.DURACAO_ABSURDA, Defeito.PORCENTO_FORA_DE_FAIXA)
+
+    /** Defeitos novos que só anotam (lição da Sofy), sem caso de conserto nem relato: ainda medindo o falso alarme. */
+    val soSombra = setOf(Defeito.DIGITOS_MISTURADOS, Defeito.HORA_FORA_DO_FORMATO)
+
+    private val LATINO = Regex("[0-9]")
+    private val ARABE = Regex("[\u0660-\u0669\u06F0-\u06F9]")
+    /** Hora sozinha (não "1:23:45", não "12:30/45:00" de vídeo). */
+    private val HORA = Regex("""(?<![\d:/])(\d{1,2}):([0-5]\d)(?![\d:/])""")
+    private val AM_PM = Regex("""(?i)\b(am|pm|a\.\s?m\.|p\.\s?m\.)(?![a-z0-9])""")
+
+    /** O texto mostra hora fora do formato da TV? [h24] = a TV está em 24 h. Pura. */
+    fun horaForaDoFormato(texto: String, h24: Boolean): Boolean {
+        if ('/' in texto) return false   // posição de vídeo, fração
+        val horas = HORA.findAll(texto).map { it.groupValues[1].toInt() }.toList()
+        if (horas.isEmpty()) return false
+        return if (h24) AM_PM.containsMatchIn(texto) else !AM_PM.containsMatchIn(texto) && horas.any { it in 13..23 }
+    }
+
+    fun digitosMisturados(texto: String): Boolean = LATINO.containsMatchIn(texto) && ARABE.containsMatchIn(texto)
 
     private val HORAS = Regex("""(?<![\d.,])(\d{4,})\s?h\b""")
     private val PORCENTO = Regex("""(?<![\d.,])(\d{1,4})\s?%""")
@@ -72,6 +97,8 @@ object SofyContentCheck {
                 .filter { (nome, l) -> nome.length >= 3 && l.size > 1 }
                 .forEach { (_, l) -> achados += Achado(Defeito.REPETIDO, t.nome, l.joinToString(" / ")) }
             for (x in textos) {
+                if (digitosMisturados(x)) achados += Achado(Defeito.DIGITOS_MISTURADOS, t.nome, "")
+                if (r.relogio24h != null && horaForaDoFormato(x, r.relogio24h)) achados += Achado(Defeito.HORA_FORA_DO_FORMATO, t.nome, "")
                 HORAS.find(x)?.let { achados += Achado(Defeito.DURACAO_ABSURDA, t.nome, x.take(40)) }
                 PORCENTO.findAll(x).firstOrNull { it.groupValues[1].toInt() > 100 }
                     ?.let { achados += Achado(Defeito.PORCENTO_FORA_DE_FAIXA, t.nome, x.take(40)) }

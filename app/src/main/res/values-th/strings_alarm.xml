@@ -38,4 +38,9 @@
     <string name="al_resumo">ดัง %1$s</string>
     <string name="al_op_hora">ชั่วโมง</string>
     <string name="al_op_minuto">นาที</string>
+    <string name="al_atalho_acordar">ตื่น %1$s</string>
+    <string name="al_atalho_dormir">นอน %1$s</string>
+    <string name="al_atalho_em_30">ปลุกใน 30 นาที</string>
+    <string name="al_atalho_dormir_ok">ทีวีจะปิดเวลา %1$s</string>
+    <string name="al_atalho_em_ok">ตั้งปลุกอีก %1$d นาที</string>
 </resources>

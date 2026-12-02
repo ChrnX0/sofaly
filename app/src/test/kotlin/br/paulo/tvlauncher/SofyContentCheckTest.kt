@@ -92,4 +92,31 @@ class SofyContentCheckTest {
         val s = SofyContentCheck.resumo(listOf(SofyContentCheck.Achado(Defeito.FERIADO_DE_FORA, "protetor", "Black Friday")))
         assertEquals("FERIADO_DE_FORA x1 (protetor: Black Friday)", s)
     }
+
+    @Test fun algarismosMisturados() {
+        // #967: a contagem do QR saía "3:٠٥" em árabe.
+        assertTrue(SofyContentCheck.digitosMisturados("3:٠٥"))
+        assertFalse(SofyContentCheck.digitosMisturados("٣:٠٥"))
+        assertFalse(SofyContentCheck.digitosMisturados("3:05"))
+        val a = SofyContentCheck.conferir(listOf(tela("qr", "3:٠٥")), SofyContentCheck.Retrato())
+        assertEquals(listOf(Defeito.DIGITOS_MISTURADOS), a.map { it.defeito })
+        assertEquals("sem o texto da tela", "", a.first().onde)
+        assertTrue(Defeito.DIGITOS_MISTURADOS in SofyContentCheck.soSombra)
+    }
+
+    @Test fun horaForaDoFormatoDaTv() {
+        // #968: em 12 h a barra dizia "3:40" e o guia "15:40".
+        assertTrue(SofyContentCheck.horaForaDoFormato("Agora 15:40", h24 = false))
+        assertFalse(SofyContentCheck.horaForaDoFormato("3:40 PM", h24 = false))
+        assertFalse("de manhã é igual nos dois", SofyContentCheck.horaForaDoFormato("9:15", h24 = false))
+        assertTrue(SofyContentCheck.horaForaDoFormato("3:40 PM", h24 = true))
+        assertTrue(SofyContentCheck.horaForaDoFormato("7:00 a. m.", h24 = true))
+        assertFalse(SofyContentCheck.horaForaDoFormato("15:40", h24 = true))
+        assertFalse("posição do vídeo", SofyContentCheck.horaForaDoFormato("15:40 / 42:10", h24 = false))
+        assertFalse("duração longa", SofyContentCheck.horaForaDoFormato("1:15:40", h24 = false))
+        assertFalse("PM2.5 não é tarde", SofyContentCheck.horaForaDoFormato("PM2.5 às 9:00", h24 = true))
+        val r = SofyContentCheck.Retrato(relogio24h = false)
+        assertEquals(listOf(Defeito.HORA_FORA_DO_FORMATO), defeitos(listOf(tela("guia", "Jornal 15:40")), r))
+        assertTrue("sem formato no retrato não confere", defeitos(listOf(tela("guia", "15:40")), SofyContentCheck.Retrato()).isEmpty())
+    }
 }

@@ -38,4 +38,9 @@
     <string name="al_resumo">Rings %1$s</string>
     <string name="al_op_hora">Hour</string>
     <string name="al_op_minuto">Minute</string>
+    <string name="al_atalho_acordar">Wake up %1$s</string>
+    <string name="al_atalho_dormir">Sleep %1$s</string>
+    <string name="al_atalho_em_30">Alarm in 30 min</string>
+    <string name="al_atalho_dormir_ok">The TV turns off at %1$s</string>
+    <string name="al_atalho_em_ok">Alarm set for %1$d min from now</string>
 </resources>

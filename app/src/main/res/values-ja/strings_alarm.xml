@@ -38,4 +38,9 @@
     <string name="al_resumo">%1$s に鳴ります</string>
     <string name="al_op_hora">時</string>
     <string name="al_op_minuto">分</string>
+    <string name="al_atalho_acordar">%1$s に起床</string>
+    <string name="al_atalho_dormir">%1$s に就寝</string>
+    <string name="al_atalho_em_30">30分後にアラーム</string>
+    <string name="al_atalho_dormir_ok">テレビは %1$s に消えます</string>
+    <string name="al_atalho_em_ok">%1$d分後にアラームをセット</string>
 </resources>

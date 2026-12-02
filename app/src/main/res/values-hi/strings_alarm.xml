@@ -38,4 +38,9 @@
     <string name="al_resumo">%1$s बजेगा</string>
     <string name="al_op_hora">घंटा</string>
     <string name="al_op_minuto">मिनट</string>
+    <string name="al_atalho_acordar">जागना %1$s</string>
+    <string name="al_atalho_dormir">सोना %1$s</string>
+    <string name="al_atalho_em_30">30 मिनट में अलार्म</string>
+    <string name="al_atalho_dormir_ok">टीवी %1$s पर बंद होगा</string>
+    <string name="al_atalho_em_ok">%1$d मिनट में अलार्म सेट</string>
 </resources>

@@ -7,4 +7,5 @@
     <string name="live_checking">Ellenőrzés…</string>
     <string name="live_via_youtube">Hivatalos élő adás a YouTube-on</string>
     <string name="live_via_direct">Hivatalos jel</string>
+    <string name="live_via_youtube_app">Opens in the YouTube app</string>
 </resources>

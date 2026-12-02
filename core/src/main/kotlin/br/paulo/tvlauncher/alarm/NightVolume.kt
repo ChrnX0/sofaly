@@ -36,5 +36,5 @@ object NightVolume {
         if (inicio <= fim) minuto in inicio until fim else minuto >= inicio || minuto < fim
 
     /** "23:00–07:00", o horário mostrado na linha de Extras e na sugestão da Sofy. */
-    fun faixa(inicio: Int, fim: Int): String = "%02d:%02d–%02d:%02d".format(inicio / 60, inicio % 60, fim / 60, fim % 60)
+    fun faixa(inicio: Int, fim: Int): String = br.paulo.tvlauncher.TimeText.minuteOfDay(inicio) + "–" + br.paulo.tvlauncher.TimeText.minuteOfDay(fim)
 }

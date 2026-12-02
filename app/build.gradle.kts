@@ -160,6 +160,8 @@ dependencies {
     implementation(project(":listen"))    // refatoração G, etapa 7: dados do Ouvir (rádios, podcasts, transcrição)
     implementation(project(":system"))    // refatoração G, 30/11/2026: camada de sistema sem tela (config, privilégios, regras)
     implementation(project(":ui"))        // refatoração G, 30/11/2026: base visual (Estilo, tokens, peças da home e das configurações)
+    implementation(project(":adb"))       // refatoração G, 02/12/2026: transporte do shell próprio (cliente adb, executor, vídeo da tela)
+    implementation(project(":lending"))   // refatoração G, 02/12/2026: empréstimo do shell (Shizuku) e do dono (Dhizuku) a outros apps
     // Shell proprio MARCO 2: cliente ADB embutido (pareamento + TLS + shell). Licenca Apache-2.0 (opcao da dupla).
     implementation("com.github.MuntashirAkon:libadb-android:3.1.1")
     implementation("com.github.MuntashirAkon:sun-security-android:1.1")
@@ -191,9 +193,6 @@ dependencies {
     // Corrotinas (21/11/2026, refatoração C): o trabalho de fundo (Fundo.kt) roda nelas. Já vinham no APK por tabela
     // (media3/mlkit puxam a 1.7.3); declarar a MESMA versão deixa explícito sem crescer o APK.
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
-    // Cobrança da Play (16/11/2026, CobrancaPlay.kt): só é usada no build -Pplay; no APK do site o cliente nunca liga.
-    // A Play exige a versão 8 ou mais nova da biblioteca nos apps novos.
-    implementation("com.android.billingclient:billing:8.3.0")
     // QR code (login do Tailscale e endereço do MCP na tela da TV e no painel). Só o núcleo, sem câmera.
     implementation("com.google.zxing:core:3.5.4")
 

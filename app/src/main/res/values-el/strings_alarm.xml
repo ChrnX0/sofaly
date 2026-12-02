@@ -38,4 +38,9 @@
     <string name="al_resumo">Χτυπά %1$s</string>
     <string name="al_op_hora">Ώρα</string>
     <string name="al_op_minuto">Λεπτό</string>
+    <string name="al_atalho_acordar">Ξύπνημα %1$s</string>
+    <string name="al_atalho_dormir">Ύπνος %1$s</string>
+    <string name="al_atalho_em_30">Ξυπνητήρι σε 30 λεπτά</string>
+    <string name="al_atalho_dormir_ok">Η τηλεόραση κλείνει στις %1$s</string>
+    <string name="al_atalho_em_ok">Ξυπνητήρι σε %1$d λεπτά</string>
 </resources>

@@ -7,4 +7,5 @@
     <string name="live_checking">Перевіряємо…</string>
     <string name="live_via_youtube">Офіційний ефір на YouTube</string>
     <string name="live_via_direct">Офіційний сигнал</string>
+    <string name="live_via_youtube_app">Opens in the YouTube app</string>
 </resources>

@@ -6,7 +6,7 @@ import org.json.JSONArray
 
 /**
  * A parte de "entre TVs" que o processo do player também usa (Refatoração G, 02/12/2026): o opt-in "TVs da família" e a
- * lista de quem pode assistir junto. O resto (túnel, chamadas para a outra TV, sessão) fica no EntreTvs, no :app.
+ * lista de quem pode assistir junto. O resto (túnel, chamadas para a outra TV, sessão) fica no EntreTvs, no :ui.
  */
 object BetweenTvs {
     private const val PREFS = "entre_tvs"

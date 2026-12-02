@@ -38,4 +38,9 @@
     <string name="al_resumo">Reo %1$s</string>
     <string name="al_op_hora">Giờ</string>
     <string name="al_op_minuto">Phút</string>
+    <string name="al_atalho_acordar">Thức dậy %1$s</string>
+    <string name="al_atalho_dormir">Đi ngủ %1$s</string>
+    <string name="al_atalho_em_30">Báo thức sau 30 phút</string>
+    <string name="al_atalho_dormir_ok">TV tắt lúc %1$s</string>
+    <string name="al_atalho_em_ok">Đã đặt báo thức sau %1$d phút</string>
 </resources>

@@ -6,7 +6,7 @@ package br.paulo.tvlauncher.family
  * Porquê: a cota por dia (TempoTela) sozinha deixa a criança ver 2 h seguidas; os pais pedem intervalos.
  * Para quê: depois de X minutos de uso seguido no modo infantil, a TV volta para a HOME e só os apps liberados abrem
  * por Y minutos (descanso dos olhos e do corpo); depois libera sozinha. O PIN dos pais pula a pausa.
- * Como: um relógio de 1 min (KidsBreakTv, no :app, igual ao do TempoTelaTv) chama [tique] com o tempo que passou no
+ * Como: um relógio de 1 min (KidsBreakTv, no :ui, igual ao do TempoTelaTv) chama [tique] com o tempo que passou no
  * elapsedRealtime (não volta e não muda quando alguém mexe no relógio da TV). Uso = tela acesa, modo infantil e um app
  * que conta na frente ([TempoTela.conta]: a HOME, os essenciais e os apps liberados da hora de dormir não contam e
  * também não zeram). Tela apagada (ou a TV dormindo: um intervalo maior que [MAX_PASSO_MS] entre dois tiques) por Y

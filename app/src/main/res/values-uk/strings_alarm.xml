@@ -38,4 +38,9 @@
     <string name="al_resumo">Дзвонить %1$s</string>
     <string name="al_op_hora">Година</string>
     <string name="al_op_minuto">Хвилина</string>
+    <string name="al_atalho_acordar">Підйом %1$s</string>
+    <string name="al_atalho_dormir">Сон %1$s</string>
+    <string name="al_atalho_em_30">Будильник за 30 хв</string>
+    <string name="al_atalho_dormir_ok">ТБ вимкнеться о %1$s</string>
+    <string name="al_atalho_em_ok">Будильник за %1$d хв</string>
 </resources>
