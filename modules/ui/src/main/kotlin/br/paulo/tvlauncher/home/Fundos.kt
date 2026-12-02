@@ -50,6 +50,8 @@ interface FundoVivo {
     fun atualizar(e: EstadoCeu)
     /** "Novo fundo agora" (BackgroundStyle): troca a imagem se este fundo souber; false = este fundo não troca. */
     fun proximo(): Boolean = false
+    /** O fundo saiu da tela para sempre (o descanso passou a mostrar fotos e vídeos): solta os bitmaps na hora, sem esperar o GC. */
+    fun soltar() {}
 }
 
 private fun Context.dpf(v: Float) = v * resources.displayMetrics.density

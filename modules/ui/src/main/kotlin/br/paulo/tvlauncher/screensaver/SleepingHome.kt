@@ -732,28 +732,66 @@ class SleepingHome(private val ctx: Context) {
         raiz.addView(p, 1, FrameLayout.LayoutParams(-1, -1))
         palco = p
         Fundo.rodar("descanso-midias") {
-            val l = (FotosProtetor.listar(ctx) + VideosProtetor.listar(ctx) + br.paulo.tvlauncher.panel.FotosRede.listar(ctx) +
-                br.paulo.tvlauncher.home.FundoMeuDados.candidatos()).distinctBy { it.path }.shuffled()
+            val todas = (FotosProtetor.listar(ctx) + VideosProtetor.listar(ctx) + br.paulo.tvlauncher.panel.FotosRede.listar(ctx) +
+                br.paulo.tvlauncher.home.FundoMeuDados.candidatos()).distinctBy { it.path }
+            val (clipes, imagens) = todas.partition { br.paulo.tvlauncher.home.FundoMeuRegras.tipo(it.name) == br.paulo.tvlauncher.home.FundoMeuRegras.Tipo.VIDEO }
+            val l = br.paulo.tvlauncher.home.FundoMeuRegras.ordemDoPalco(imagens, clipes)
+            android.util.Log.i("TvLauncher.Descanso", "palco: ${imagens.size} fotos, ${clipes.size} vídeos")
             ui.post { if (!solto && palco != null) { midias = l; ui.post(trocarMidia) } }
         }
     }
 
-    /** Põe o próximo item (foto, GIF ou vídeo sem som, pelo [FundoMeu]) e esmaece do atual para ele em 2 s. */
+    /**
+     * Passa para o próximo item (foto, GIF ou vídeo sem som, pelo [FundoMeu]).
+     *  - Foto para foto: a próxima é decodificada POR CIMA da atual (invisível, alpha 0) e só quando está pronta faz a
+     *    fusão direta de 1,5 s, como a Apple TV e a Google TV; nunca fica preto parado esperando a decodificação. A antiga
+     *    é solta logo depois da fusão. São ~8 MB a mais por ~2 s (a foto fica em 1920x1080, sem perder nitidez).
+     *  - Com vídeo na troca (SurfaceView não esmaece por alpha de outra view): a atual esmaece até o preto em 1 s, é solta,
+     *    e SÓ ENTÃO o próximo entra, como antes (preto de cinema, um item por vez na memória).
+     */
     private val trocarMidia = object : Runnable {
         override fun run() {
             val p = palco ?: return
             if (solto || midias.isEmpty()) return
-            indiceMidia = (indiceMidia + 1) % midias.size
-            val entra = FundoMeu(ctx, { bloco -> Fundo.rodar("descanso-midia") { bloco() } }, midias[indiceMidia]).apply { alpha = 0f }
-            p.addView(entra, FrameLayout.LayoutParams(-1, -1))
-            // Vídeo (SurfaceView) não esmaece por alpha do pai: entra inteiro e o próprio VideoLayer clareia do preto.
-            if (entra.temVideo) entra.alpha = 1f else entra.animate().alpha(1f).setDuration(2000).start()
-            val sai = naTela
-            sai?.animate()?.alpha(0f)?.setDuration(2000)?.withEndAction { p.removeView(sai) }?.start()   // solta imagem e vídeo
-            naTela = entra
-            if (sai == null) ui.postDelayed({ soltarFundoDeBaixo() }, 2500)
             ui.postDelayed(this, FotosProtetor.TROCA_MS)
+            val sai = naTela
+            if (sai == null) { entrarMidia(p, null); return }
+            val proxima = midias[(indiceMidia + 1) % midias.size]
+            val comVideo = (sai as? FundoMeu)?.temVideo == true ||
+                br.paulo.tvlauncher.home.FundoMeuRegras.tipo(proxima.name) == br.paulo.tvlauncher.home.FundoMeuRegras.Tipo.VIDEO
+            if (!comVideo) { entrarMidia(p, sai); return }
+            naTela = null
+            sai.animate().alpha(0f).setDuration(1000).withEndAction {
+                p.removeView(sai); (sai as? br.paulo.tvlauncher.home.FundoVivo)?.soltar()
+                if (!solto && palco === p) entrarMidia(p, null)
+            }.start()
         }
+    }
+
+    /** [antiga] != null: fusão direta (a nova vem por cima e a antiga sai quando a fusão acaba). */
+    private fun entrarMidia(p: FrameLayout, antiga: View?) {
+        indiceMidia = (indiceMidia + 1) % midias.size
+        val f = midias[indiceMidia]
+        android.util.Log.i("TvLauncher.Descanso", "passa ${f.name}" + if (antiga != null) " (fusão)" else "")
+        val entra = FundoMeu(ctx, { bloco -> Fundo.rodar("descanso-midia") { bloco() } }, f).apply { alpha = 0f }
+        p.addView(entra, FrameLayout.LayoutParams(-1, -1))
+        naTela = entra
+        var clareou = false
+        fun clarear() {
+            if (clareou || solto || palco !== p) return
+            clareou = true
+            // Vídeo (SurfaceView) não esmaece por alpha do pai: entra inteiro e o próprio VideoLayer clareia do preto.
+            if (entra.temVideo) entra.alpha = 1f
+            else entra.animate().alpha(1f).setDuration(1500).withEndAction {
+                if (antiga != null && palco === p) { p.removeView(antiga); (antiga as? br.paulo.tvlauncher.home.FundoVivo)?.soltar() }
+            }.start()
+            if (entra.temVideo && antiga != null) { p.removeView(antiga); (antiga as? br.paulo.tvlauncher.home.FundoVivo)?.soltar() }
+        }
+        if (entra.temVideo) clarear() else {
+            entra.aoPronto = { clarear() }
+            ui.postDelayed({ clarear() }, 10_000)   // decodificação travada: não deixa a foto de antes parada para sempre
+        }
+        if (indiceMidia == 0 && fundoVivo != null) ui.postDelayed({ soltarFundoDeBaixo() }, 2500)
     }
 
     /**
@@ -767,6 +805,7 @@ class SleepingHome(private val ctx: Context) {
         fundoVivo = null
         ui.removeCallbacks(ceuAnda)
         raiz.removeView(f)
+        (f as? br.paulo.tvlauncher.home.FundoVivo)?.soltar()   // a foto da barra (8 MB) não espera o GC
         raiz.setBackgroundColor(Color.BLACK)
         br.paulo.tvlauncher.home.GlassBackground.soltar()
     }
@@ -774,7 +813,8 @@ class SleepingHome(private val ctx: Context) {
     fun soltar() {
         solto = true
         ui.removeCallbacksAndMessages(null)
-        palco?.removeAllViews(); palco = null; naTela = null
+        palco?.let { p -> for (i in 0 until p.childCount) (p.getChildAt(i) as? br.paulo.tvlauncher.home.FundoVivo)?.soltar(); p.removeAllViews() }
+        palco = null; naTela = null
         relogio?.parar()
         sofy?.stop(); ceuMov?.stop()
     }
