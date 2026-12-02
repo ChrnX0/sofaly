@@ -269,7 +269,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             icone.animate().translationX(0f).scaleX(1f).scaleY(1f).setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo).start()
             for (t in listOf(nome, barrinha, desc)) {
                 t.animate().cancel(); t.alpha = 0f; t.translationY = dp(6f * direcao)
-                t.animate().alpha(1f).translationY(0f).setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo)
+                t.animate().alpha(1f).translationY(0f).setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo).withLayer()   // camada: o alfa não redesenha o texto a cada quadro
                     .withEndAction { t.animate().setStartDelay(0) }.start()
             }
         } else if (!linhaAnimando) {
@@ -342,8 +342,8 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
                 val atraso = StripHome.ESCALONA_MS * (col - ini)
                 if (visivel) {
                     k.raiz.animate().translationY(ty).alpha(1f).setStartDelay(atraso)
-                        .setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo).withEndAction { k.raiz.animate().setStartDelay(0) }.start()
-                    k.fora?.let { f -> f.animate().translationY(fy).alpha(1f).setStartDelay(atraso).setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo)
+                        .setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo).withLayer().withEndAction { k.raiz.animate().setStartDelay(0) }.start()   // withLayer: o card anda como textura (a troca de mundo ficou cara com todos juntos, #926)
+                    k.fora?.let { f -> f.animate().translationY(fy).alpha(1f).setStartDelay(atraso).setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo).withLayer()
                         .withEndAction { f.animate().setStartDelay(0) }.start() }
                 } else k.raiz.translationY = ty
             }
