@@ -1,31 +1,21 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.resources.R
-import android.app.Activity
 import android.app.AlarmManager
 import android.app.PendingIntent
-import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.os.PowerManager
 import android.util.Log
-import br.paulo.tvlauncher.alarm.AcenderTela
 import br.paulo.tvlauncher.alarm.Lembretes
 import br.paulo.tvlauncher.family.ControleParental
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.games.MeuTimeAdiante
 import br.paulo.tvlauncher.games.ProximoJogo
-import br.paulo.tvlauncher.mcp.ComandosIa
-import br.paulo.tvlauncher.network.TvWakeRetry
 import br.paulo.tvlauncher.player.Canal
-import br.paulo.tvlauncher.player.CanalTv
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.Programa
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.settings.Extras
 import java.io.File
 import java.io.RandomAccessFile
@@ -37,9 +27,11 @@ import java.util.Locale
  * Lembretes da grade na TV (12/11/2026, ideia 1). A regra fica em [Lembretes]; aqui o que mexe no Android:
  *  - a lista mora num arquivo (files/lembretes.json), e não em SharedPreferences, porque o guia em grade roda no processo
  *    ":player" e a HOME no principal: os dois escrevem, e cada escrita tranca o arquivo ([editar], trava entre processos);
- *  - um alarme do Android acorda o [LembreteReceiver] 2 min antes do próximo programa;
- *  - na hora: com a tela acesa, a [LembreteActivity] pergunta "Assistir?". Com a tela apagada, só o lembrete marcado
+ *  - um alarme do Android acorda o LembreteReceiver 2 min antes do próximo programa;
+ *  - na hora: com a tela acesa, a LembreteActivity pergunta "Assistir?". Com a tela apagada, só o lembrete marcado
  *    À MÃO acorda a TV (quem marcou quer ver); o do "Meu time" não acende a TV de madrugada sozinho.
+ * Os dois moram no :app (manifesto) e são chamados pelo nome ([TvScreens.REMINDER_RECEIVER], [TvScreens.REMINDER_SCREEN];
+ * refatoração G, 02/12/2026): mesmo componente e mesmo código 41 do alarme, então o alarme já armado na TV segue valendo.
  */
 object LembretesTv {
     private const val TAG = "TvLauncher.Lembrete"
@@ -127,7 +119,7 @@ object LembretesTv {
      */
     fun varrerDepois(ctx: Context) {
         runCatching {
-            ctx.sendBroadcast(Intent(ctx, LembreteReceiver::class.java).setAction(ACAO_VARRER))
+            ctx.sendBroadcast(TvScreens.intent(ctx, TvScreens.REMINDER_RECEIVER).setAction(ACAO_VARRER))
         }
     }
 
@@ -168,7 +160,7 @@ object LembretesTv {
     }
 
     private fun pendente(ctx: Context) = PendingIntent.getBroadcast(
-        ctx, 41, Intent(ctx, LembreteReceiver::class.java).setAction(ACAO_AVISAR),
+        ctx, 41, TvScreens.intent(ctx, TvScreens.REMINDER_RECEIVER).setAction(ACAO_AVISAR),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
 
@@ -212,7 +204,7 @@ object LembretesTv {
 
     private fun abrirPergunta(app: Context, l: Lembretes.Lembrete, acordar: Boolean) {
         try {
-            app.startActivity(Intent(app, LembreteActivity::class.java)
+            app.startActivity(TvScreens.intent(app, TvScreens.REMINDER_SCREEN)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
                 .putExtra("canal", l.canalId).putExtra("nome", l.canalNome).putExtra("titulo", l.titulo)
                 .putExtra("inicio", l.inicio).putExtra("acordar", acordar).putExtra("trocar", l.trocar))
@@ -244,109 +236,4 @@ object LembretesTv {
                 .put("chave", l.chave).put("canal", l.canalNome).put("titulo", l.titulo).put("inicio", l.inicio)
                 .put("hora", hora(l.inicio)).put("palavra", l.palavra).put("avisado", l.avisado))
         })
-}
-
-/** Alarme dos lembretes e o pedido de varredura vindo do ":player". Não exportado. */
-class LembreteReceiver : BroadcastReceiver() {
-    override fun onReceive(ctx: Context, intent: Intent) {
-        val app = ctx.applicationContext
-        val r = goAsync()
-        Fundo.rodar("lembrete") {
-            try {
-                when (intent.action) {
-                    LembretesTv.ACAO_AVISAR -> LembretesTv.avisar(app)
-                    LembretesTv.ACAO_VARRER -> LembretesTv.varrer(app)
-                }
-            } catch (e: Exception) {
-                Log.w("TvLauncher.Lembrete", "falhou: $e")
-            } finally { r.finish() }
-        }
-    }
-}
-
-/**
- * "Começa em 2 min: Palmeiras x Santos, no SporTV. Assistir?" Foco em Assistir (quem marcou quer ver); sem resposta em
- * 90 s fecha sozinha. Com [acordar], acende a tela como o despertador.
- */
-class LembreteActivity : Activity() {
-    private val ui = Handler(Looper.getMainLooper())
-
-    // Players, proposta C, B8 (20/11/2026): com a TV apagada, o lembrete insiste em ligar a TV pelo HDMI-CEC como o
-    // despertador (TvWakeRetry): o Android pede uma vez só e a LG às vezes não ouve. Para quando alguém aperta uma tecla.
-    @Volatile private var aberta = false
-    @Volatile private var alguemMexeu = false
-    private var tentativasTv = 0
-    private val ligarTv = object : Runnable {
-        override fun run() {
-            if (!TvWakeRetry.tentar(aberta, alguemMexeu)) return
-            tentativasTv++
-            val app = applicationContext
-            val n = tentativasTv
-            Fundo.rodar("lembrete-cec") {
-                val r = GuardiaoShizuku.comando(app, TvWakeRetry.COMANDO, 15_000)
-                Log.i("TvLauncher.Lembrete", "ligar a TV pelo CEC, tentativa $n: ${if (r == null) "sem shell" else "pedido"}")
-            }
-            TvWakeRetry.proxima(tentativasTv)?.let { ui.postDelayed(this, it) }
-        }
-    }
-
-    override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
-        alguemMexeu = true
-        return super.dispatchKeyEvent(event)
-    }
-
-    override fun onCreate(estado: Bundle?) {
-        super.onCreate(estado)
-        if (VigiaAtualizacao.fechada(this)) return
-        if (intent.getBooleanExtra("acordar", false)) {
-            AcenderTela.em(this)
-            aberta = true
-            TvWakeRetry.proxima(0)?.let { ui.postDelayed(ligarTv, it) }
-        }
-        val canal = intent.getStringExtra("canal").orEmpty()
-        val titulo = intent.getStringExtra("titulo").orEmpty()
-        val nome = intent.getStringExtra("nome").orEmpty()
-        val inicio = intent.getLongExtra("inicio", 0L)
-        val assistir = Estilo.botao(this, getString(R.string.lb_assistir)).apply {
-            setOnClickListener {
-                CanalTv.tocar(applicationContext, ComandosIa.Acao.TocarCanal(nome, canalId = canal, nomeCanal = nome))
-                finish()
-            }
-        }
-        if (intent.getBooleanExtra("trocar", false)) { montarTroca(canal, nome, titulo); return }
-        val fechar = Estilo.botao(this, getString(R.string.lb_agora_nao), primario = false).apply { setOnClickListener { finish() } }
-        val quando = if (inicio <= System.currentTimeMillis()) getString(R.string.lb_comecou) else getString(R.string.lb_comeca_as, LembretesTv.hora(inicio))
-        setContentView(Estilo.dialogo(this, getString(R.string.lb_lembrete), titulo, getString(R.string.lb_quando_em, quando, nome), listOf(fechar, assistir)))
-        assistir.requestFocus()
-        ui.postDelayed({ if (!isFinishing) finish() }, 90_000L)
-    }
-
-    /**
-     * "Troque sozinho na hora" (ideia 85): conta 10 s e muda para o canal. O foco começa em "Não trocar": OK ou VOLTAR
-     * desistem; "Trocar agora" não espera.
-     */
-    private fun montarTroca(canal: String, nome: String, titulo: String) {
-        var falta = 10
-        fun trocar() {
-            if (isFinishing) return
-            CanalTv.tocar(applicationContext, ComandosIa.Acao.TocarCanal(nome, canalId = canal, nomeCanal = nome))
-            finish()
-        }
-        val agora = Estilo.botao(this, getString(R.string.lb_trocar_agora, falta)).apply { setOnClickListener { trocar() } }
-        val nao = Estilo.botao(this, getString(R.string.lb_nao_trocar), primario = false).apply { setOnClickListener { finish() } }
-        setContentView(Estilo.dialogo(this, getString(R.string.lb_troca_sobre), titulo, getString(R.string.lb_troca_em, nome), listOf(nao, agora)))
-        nao.requestFocus()
-        val tique = object : Runnable {
-            override fun run() {
-                if (isFinishing) return
-                falta--
-                if (falta <= 0) { trocar(); return }
-                agora.text = getString(R.string.lb_trocar_agora, falta)
-                ui.postDelayed(this, 1_000)
-            }
-        }
-        ui.postDelayed(tique, 1_000)
-    }
-
-    override fun onDestroy() { super.onDestroy(); aberta = false; ui.removeCallbacksAndMessages(null) }
 }

@@ -338,7 +338,7 @@ object BackupCompleto {
             }
         } catch (e: Exception) {
             Log.w(TAG, "restaurar falhou no meio, voltando ao retrato de antes: $e")
-            if (!desfazer(app, prefsAntes, arquivosAntes, if (trocaTunel) tunelAntigo else null)) throw DesfazerIncompleto(e)
+            if (!desfazer(app, prefsAntes, arquivosAntes, if (trocaTunel) tunelAntigo else null)) throw BackupConfig.DesfazerIncompleto(e)
             throw e
         }
         // Daqui em diante a restauração já valeu: o túnel de antes só é apagado agora, e os agendamentos ficam FORA do
@@ -405,9 +405,6 @@ object BackupCompleto {
         is java.io.IOException -> ctx.getString(br.paulo.tvlauncher.resources.R.string.bk_motivo_ler)
         else -> e.javaClass.simpleName
     }
-
-    /** A restauração falhou e o desfazer também não voltou tudo: o painel não pode dizer "nada mudou". */
-    class DesfazerIncompleto(causa: Exception) : IllegalStateException("desfazer incompleto", causa)
 
     /** true = voltou tudo como estava. false = algum arquivo não voltou (quem chama não pode dizer "nada mudou"). */
     private fun desfazer(app: Context, prefsAntes: JSONObject, arquivosAntes: Map<File, ByteArray?>, tunelAntigo: File?): Boolean {

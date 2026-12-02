@@ -20,6 +20,7 @@ import br.paulo.tvlauncher.player.ServicosFilmes
 import br.paulo.tvlauncher.player.ServicosSync
 import br.paulo.tvlauncher.player.Vod
 import br.paulo.tvlauncher.search.BuscaOutrosApps
+import br.paulo.tvlauncher.search.OtherAppSearch
 import br.paulo.tvlauncher.settings.Fontes
 import br.paulo.tvlauncher.weather.DataSources
 
@@ -55,7 +56,7 @@ object FichaAcoes {
      */
     fun ondeAssistir(ctx: Context, acoes: LinearLayout, nome: String, ano: Int?, temGoogleTv: Boolean) {
         val p = BuscaOutrosApps.ondeAssistir(Vod.nomeLimpo(nome), ano, if (temGoogleTv) setOf(BuscaOutrosApps.PACOTE_GOOGLE_TV) else emptySet()) ?: return
-        adicionar(acoes, acao(ctx, ctx.getString(R.string.onde_assistir_botao), marca = "onde") { BuscaActivity.procurarEm(ctx, p) })
+        adicionar(acoes, acao(ctx, ctx.getString(R.string.onde_assistir_botao), marca = "onde") { OtherAppSearch.open(ctx, p) })
     }
 
     /**
@@ -76,7 +77,8 @@ object FichaAcoes {
         if (vezes >= 5) return
         p.edit().putString("dia", hoje).putInt("vezes", vezes + 1).apply()
         adicionar(acoes, acao(ctx, ctx.getString(R.string.sv_simkl_convite), ctx.getString(R.string.sv_simkl_convite_det), marca = "simkl") {
-            ServicosFilmesActivity.abrirEntrar(ctx, s)
+            // Abre Serviços de filmes e séries já entrando no Simkl (o código grande + QR), pelo nome da tela.
+            ctx.startActivity(TvScreens.intent(ctx, TvScreens.MOVIE_SERVICES).putExtra(TvScreens.MOVIE_SERVICES_EXTRA_SIGN_IN, s.id))
         })
     }
 

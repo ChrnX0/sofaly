@@ -8,7 +8,7 @@ import android.util.Log
 import br.paulo.tvlauncher.family.Diario
 import br.paulo.tvlauncher.family.Perfil
 import br.paulo.tvlauncher.player.OnDemandTv
-import br.paulo.tvlauncher.privilege.SaudeAcesso
+import br.paulo.tvlauncher.privilege.ShellHealth
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -104,7 +104,8 @@ object AppProfileTv {
         val pm = ctx.packageManager
         val cards = HashMap(s.cards)
         for ((pkg, c) in s.cards) {
-            val ver = runCatching { androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(pm.getPackageInfo(pkg, 0)) }.getOrDefault(0L)
+            // longVersionCode direto (API 28; o mínimo é 29): é o que o PackageInfoCompat devolvia, sem o androidx.core no :system
+            val ver = runCatching { pm.getPackageInfo(pkg, 0).longVersionCode }.getOrDefault(0L)
             val n = AppProfile.noteVersion(c, ver, System.currentTimeMillis())
             if (c.ver != 0L && n.ver != c.ver) SofyBusTv.emit(ctx, SofyBus.Source.SOFY, "app_updated")
             cards[pkg] = n
@@ -127,7 +128,7 @@ object AppProfileTv {
      */
     internal fun freeOthers(ctx: Context, keep: String, front: String?, cards: Collection<AppProfile.Card>): Int {
         if (ctx.getSystemService(android.media.AudioManager::class.java)?.isMusicActive == true) return 0
-        if (!runCatching { SaudeAcesso.shellEsperado(ctx) }.getOrDefault(false)) return 0
+        if (!runCatching { ShellHealth.expected(ctx) }.getOrDefault(false)) return 0
         val alvos = cards.map { it.pkg }.filter { it != keep && it != front && it != ctx.packageName }.take(12)
         if (alvos.isEmpty()) return 0
         runCatching { TvShell.run(ctx, alvos.joinToString("; ") { "am kill $it" }, 15_000) }
@@ -198,7 +199,7 @@ object AppProfileTv {
      */
     private fun withCrashes(ctx: Context, dev: android.content.SharedPreferences, s: AppProfile.State, now: Long): AppProfile.State? {
         if (now - dev.getLong("apps_crashes_at", 0L) < CRASHES_GAP_MS) return null
-        if (!runCatching { SaudeAcesso.shellEsperado(ctx) }.getOrDefault(false)) return null
+        if (!runCatching { ShellHealth.expected(ctx) }.getOrDefault(false)) return null
         dev.edit().putLong("apps_crashes_at", now).apply()
         val out = runCatching {
             TvShell.run(ctx, "dumpsys dropbox --print data_app_crash data_app_anr | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2} |^Process:'", 20_000)
@@ -333,7 +334,7 @@ object AppProfileTv {
         val t = tips(app, s, now)
         val feito = ArrayList<String>()
         val cards = HashMap(s.cards)
-        if (runCatching { SaudeAcesso.shellEsperado(app) }.getOrDefault(false)) {
+        if (runCatching { ShellHealth.expected(app) }.getOrDefault(false)) {
             for (tip in t.filter { it.advice == AppProfile.Advice.RECOMPILE }.take(2)) {
                 val out = runCatching { TvShell.run(app, "cmd package compile -m speed-profile -f ${tip.pkg}", 180_000) }.getOrNull()
                 val ok = out?.contains("Success") == true
@@ -451,7 +452,7 @@ object AppProfileTv {
     private fun withStarts(ctx: Context, dev: android.content.SharedPreferences, s: AppProfile.State): AppProfile.State {
         val now = System.currentTimeMillis()
         if (now - dev.getLong("apps_starts_tried", 0L) < STARTS_GAP_MS) return s
-        if (!runCatching { SaudeAcesso.shellEsperado(ctx) }.getOrDefault(false)) return s
+        if (!runCatching { ShellHealth.expected(ctx) }.getOrDefault(false)) return s
         // Tentativas e o resultado da última: a Sofy se acusa se o tempo de abrir nunca chega (SofySelfCheck, ideia 38).
         dev.edit().putLong("apps_starts_tried", now).putInt("apps_starts_tries", dev.getInt("apps_starts_tries", 0) + 1).apply()
         val out = runCatching {

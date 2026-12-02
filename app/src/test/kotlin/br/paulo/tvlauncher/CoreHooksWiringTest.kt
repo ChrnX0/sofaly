@@ -20,14 +20,12 @@ class CoreHooksWiringTest {
             "ObserverStore.lock =", "ObserverStore.onUrgentNote =", "ObserverStore.onPresent =", "ObserverStore.onNetworkSample =",
             // Congelar sob demanda (foto e período de teste do Observador) e o modo jogo avisando o filtro noturno.
             "ObserverStore.onBeforeFreeze =", "ObserverStore.onStartTrial =", "JogosTv.onGameModeChanged =",
-            // Gatilhos (cena de cada evento, "ligou hoje" do Cuidar de longe) e o desempenho publicando no Observador.
-            "Gatilhos.runScene =", "Gatilhos.onTvOn =", "ObserverStore.onPublish =",
+            // Cenas (gatilhos e rotinas), o "ligou hoje" e a foto da ajuda do Cuidar de longe, e o desempenho no Observador.
+            "SceneRunner.run =", "Gatilhos.onTvOn =", "CuidarDeLongeTv.screenPhoto =", "ObserverStore.onPublish =",
             // Relay: o controle de fora de casa e o que chega de outra casa (continuar, Sessão junto).
             "RelayTv.remoteKey =", "RelayTv.remoteText =", "RelayCasas.onContinue =", "RelayCasas.onTogether =",
             // Loja curada: instala pelo mesmo caminho do painel.
-            "LojaCurada.install =",
-            // Registro de casos da Sofy: caso novo vira foto da rede de Sofys.
-            "SofyRepairTv.onNewCase =")
+            "LojaCurada.install =")
         for (g in ganchos) assertTrue("CoreHooks liga $g", hooks.contains(g))
     }
 

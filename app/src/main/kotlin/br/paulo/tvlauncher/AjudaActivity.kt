@@ -100,7 +100,7 @@ class AjudaActivity : Activity() {
         val id = Manual.TOPICOS[atual]
         tTitulo.text = texto(this, id, Manual.Parte.TITULO)
         tResumo.text = getString(R.string.aj_posicao, atual + 1, Manual.TOPICOS.size) + "  ·  " + texto(this, id, Manual.Parte.RESUMO)
-        tCorpo.text = texto(this, id, Manual.Parte.TEXTO)
+        Estilo.marcadores(tCorpo, texto(this, id, Manual.Parte.TEXTO))
         qr.setImageBitmap(QrCodigo.bitmap(AjudaQr.link(this, id), Estilo.dp(this, 104)))
         rolagem.scrollTo(0, 0)
         UsoLocal.contar(this, "ajuda:$id")   // ideia 67: que assuntos são lidos (só nesta TV)

@@ -8,8 +8,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.provider.Settings
 import br.paulo.tvlauncher.resources.R
-import br.paulo.tvlauncher.privilege.PrivilegioDO
-import br.paulo.tvlauncher.privilege.SaudeAcesso
+import br.paulo.tvlauncher.privilege.ShellHealth
 
 /**
  * Modo sem Device Owner (05/11/2026, fila longa do brainstorm). Quem instala o launcher sem o passo do `dpm` (que exige
@@ -35,7 +34,7 @@ object Recursos {
     fun listar(ctx: Context): List<Recurso> {
         val dono = TvOwner.isOwner(ctx)
         return listOf(
-            Recurso("Device Owner", dono, ctx.getString(R.string.rec_do_sem), if (SaudeAcesso.shellEsperado(ctx)) VIRAR_DONO else null),
+            Recurso("Device Owner", dono, ctx.getString(R.string.rec_do_sem), if (ShellHealth.expected(ctx)) VIRAR_DONO else null),
             Recurso(ctx.getString(R.string.rec_agenda), tem(ctx, Manifest.permission.READ_CALENDAR), ctx.getString(R.string.rec_agenda_sem), PEDIR_PERMISSAO),
             Recurso(ctx.getString(R.string.rec_local), tem(ctx, Manifest.permission.ACCESS_FINE_LOCATION), ctx.getString(R.string.rec_local_sem), PEDIR_PERMISSAO),
             Recurso(ctx.getString(R.string.rec_contas), tem(ctx, Manifest.permission.GET_ACCOUNTS), ctx.getString(R.string.rec_contas_sem), PEDIR_PERMISSAO),

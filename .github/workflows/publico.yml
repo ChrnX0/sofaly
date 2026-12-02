@@ -39,9 +39,15 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "$TOKEN" ]; then echo "::error::falta o segredo PUBLICO_TOKEN"; exit 1; fi
-          # Clona o público (vazio na primeira vez: aí começa um main novo).
-          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${PUBLICO}.git" pub 2>/dev/null \
-            || { mkdir pub; git -C pub init -q -b main; git -C pub remote add origin "https://x-access-token:${TOKEN}@github.com/${PUBLICO}.git"; }
+          # Clona o público (vazio na primeira vez: aí começa um main novo). O ls-remote separa "repo vazio" de "falhou"
+          # (rede, token vencido): antes, qualquer falha do clone virava um repo novo e o erro só aparecia no push.
+          URL="https://x-access-token:${TOKEN}@github.com/${PUBLICO}.git"
+          HEADS=$(git ls-remote --heads "$URL")
+          if [ -n "$HEADS" ]; then
+            git clone -q --depth 1 "$URL" pub
+          else
+            mkdir pub; git -C pub init -q -b main; git -C pub remote add origin "$URL"
+          fi
           # Espelha só as pastas públicas (apaga lá o que saiu daqui), sem tocar no .git.
           mkdir -p pub/docs
           rsync -a --delete site/ pub/site/

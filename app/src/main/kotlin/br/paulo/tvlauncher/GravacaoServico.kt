@@ -27,10 +27,9 @@ import br.paulo.tvlauncher.player.RecordingCloudCopy
 
 /** O alarme de uma gravação agendada. Roda no ":player" (manifest). */
 class GravacaoReceiver : BroadcastReceiver() {
-    companion object { const val ACAO_HORA = "br.paulo.tvlauncher.gravacao.HORA" }
     override fun onReceive(raw: Context, intent: Intent) {
         val ctx = CrossProcessPrefs.wrap(raw)   // :player: ajustes pelo dono (CrossProcessPrefs.kt)
-        if (intent.action == ACAO_HORA) Gravacoes.armar(ctx)
+        if (intent.action == Gravacoes.ACAO_HORA) Gravacoes.armar(ctx)
     }
 }
 
@@ -38,10 +37,8 @@ class GravacaoServico : Service() {
     /** No :player, ajustes pelo dono do processo principal (CrossProcessPrefs.kt). */
     override fun attachBaseContext(base: android.content.Context) = super.attachBaseContext(CrossProcessPrefs.wrap(base))
     companion object {
-        const val ACAO_AGORA = "br.paulo.tvlauncher.gravacao.AGORA"
-        const val ACAO_AGENDADA = "br.paulo.tvlauncher.gravacao.AGENDADA"
+        // AGORA, AGENDADA e COPIAR moram no Gravacoes (quem pede); PARAR só este serviço usa.
         const val ACAO_PARAR = "br.paulo.tvlauncher.gravacao.PARAR"
-        const val ACAO_COPIAR = "br.paulo.tvlauncher.gravacao.COPIAR"
         private const val TAG = "TvLauncher.Gravacao"
         private const val CANAL_NOTIF = "gravacao"
         private const val ID_NOTIF = 4701
@@ -57,13 +54,13 @@ class GravacaoServico : Service() {
         mostrarNotificacao(getString(R.string.grv_preparando))
         when (i?.action) {
             ACAO_PARAR -> { Gravacoes.parar(this); if (Gravacoes.atual == null) encerrar() }
-            ACAO_AGORA -> comecar(i.getStringExtra("canal").orEmpty(), i.getStringExtra("nome").orEmpty(),
+            Gravacoes.ACAO_AGORA -> comecar(i.getStringExtra("canal").orEmpty(), i.getStringExtra("nome").orEmpty(),
                 i.getStringExtra("programa").orEmpty(), i.getLongExtra("fim", 0L), null, i.getStringExtra("destino").orEmpty())
-            ACAO_AGENDADA -> {
+            Gravacoes.ACAO_AGENDADA -> {
                 val a = Gravacoes.agendadas(this).firstOrNull { it.id == i.getStringExtra("id") }
                 if (a == null) { if (!Gravacoes.ocupado()) encerrar() } else comecar(a.canal, a.canalNome, a.programa, a.terminaEm, a.id, a.destino)
             }
-            ACAO_COPIAR -> copiarParaNuvem()
+            Gravacoes.ACAO_COPIAR -> copiarParaNuvem()
             else -> if (!Gravacoes.ocupado()) encerrar()
         }
         // Um pedido que não começou nada (outro canal, já começando) deixava "Preparando" por cima da gravação em curso.
@@ -179,7 +176,7 @@ class GravacaoServico : Service() {
         Handler(Looper.getMainLooper()).post { encerrar() }
     }
 
-    /** ACAO_COPIAR (fila que ficou de antes): numa thread de fundo, e o serviço encerra no fim. */
+    /** Gravacoes.ACAO_COPIAR (fila que ficou de antes): numa thread de fundo, e o serviço encerra no fim. */
     private fun copiarParaNuvem() {
         if (Gravacoes.copiando.get()) return
         Fundo.rodar("gravacao-nuvem") { copiarAgora(); Handler(Looper.getMainLooper()).post { encerrar() } }
