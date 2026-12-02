@@ -36,4 +36,6 @@
     <string name="bg_campainha">كاميرا الجرس كخلفية</string>
     <string name="bg_nenhuma">لا شيء</string>
     <string name="bg_ligado">مفعّل</string>
+    <string name="bg_camera_sem_ha">يحتاج إلى Home Assistant (يفتح إعداده)</string>
+    <string name="bg_camera_vazia">لا توجد كاميرات في Home Assistant</string>
 </resources>

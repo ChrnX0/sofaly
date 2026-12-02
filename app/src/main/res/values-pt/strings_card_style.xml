@@ -36,4 +36,6 @@
     <string name="bg_campainha">Câmera da campainha no fundo</string>
     <string name="bg_nenhuma">Nenhuma</string>
     <string name="bg_ligado">Ligado</string>
+    <string name="bg_camera_sem_ha">Precisa do Home Assistant (abre a configuração dele)</string>
+    <string name="bg_camera_vazia">O Home Assistant não tem câmeras</string>
 </resources>

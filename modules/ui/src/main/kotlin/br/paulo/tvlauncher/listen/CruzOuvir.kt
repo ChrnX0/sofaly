@@ -573,9 +573,15 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
         var sp = CrossMeasures.FONTE_CATEGORIA
         tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
         fun maior() = nome.split(' ', '\n').maxOfOrNull { tv.paint.measureText(it) } ?: 0f
-        while (sp > 15f && maior() > dpi(ROTULO_CAT)) {
+        // Também cabe nas linhas que o rótulo tem (caça 02/12/2026: "Mais ouvidas no mundo" quebrava em 3 linhas com
+        // maxLines 2 e o "mundo" sumia sem reticências, no Rádio em pt e en). Mesma quebra do TextView.
+        fun linhas() = android.text.StaticLayout.Builder.obtain(nome, 0, nome.length, tv.paint, dpi(ROTULO_CAT))
+            .setIncludePad(false).setBreakStrategy(tv.breakStrategy).setHyphenationFrequency(tv.hyphenationFrequency)
+            .build().lineCount
+        while (sp > 15f && (maior() > dpi(ROTULO_CAT) || linhas() > tv.maxLines)) {
             sp -= 0.5f; tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
         }
+        tv.ellipsize = TextUtils.TruncateAt.END   // nem no menor tamanho coube: corta com reticências, não some calado
     }
 
     // Ícone e nome lado a lado, sem se cobrir: a transparência vai em cada desenho, sem camada fora da tela (saveLayer)

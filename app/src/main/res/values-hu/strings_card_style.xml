@@ -36,4 +36,6 @@
     <string name="bg_campainha">Kapucsengő kamerája háttérként</string>
     <string name="bg_nenhuma">Nincs</string>
     <string name="bg_ligado">Be</string>
+    <string name="bg_camera_sem_ha">Home Assistant kell hozzá (megnyitja a beállítását)</string>
+    <string name="bg_camera_vazia">A Home Assistantban nincs kamera</string>
 </resources>

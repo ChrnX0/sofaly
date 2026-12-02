@@ -36,4 +36,6 @@
     <string name="bg_campainha">Videocamera del campanello come sfondo</string>
     <string name="bg_nenhuma">Nessuna</string>
     <string name="bg_ligado">Attivo</string>
+    <string name="bg_camera_sem_ha">Serve Home Assistant (apre la sua configurazione)</string>
+    <string name="bg_camera_vazia">Home Assistant non ha telecamere</string>
 </resources>

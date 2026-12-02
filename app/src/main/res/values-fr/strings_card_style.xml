@@ -36,4 +36,6 @@
     <string name="bg_campainha">Caméra de la sonnette en fond</string>
     <string name="bg_nenhuma">Aucune</string>
     <string name="bg_ligado">Activé</string>
+    <string name="bg_camera_sem_ha">Nécessite Home Assistant (ouvre sa configuration)</string>
+    <string name="bg_camera_vazia">Home Assistant n’a aucune caméra</string>
 </resources>

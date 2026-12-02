@@ -36,4 +36,6 @@
     <string name="bg_campainha">Kapı zili kamerası arka planda</string>
     <string name="bg_nenhuma">Yok</string>
     <string name="bg_ligado">Açık</string>
+    <string name="bg_camera_sem_ha">Home Assistant gerekir (kurulumunu açar)</string>
+    <string name="bg_camera_vazia">Home Assistant’ta kamera yok</string>
 </resources>

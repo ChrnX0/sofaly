@@ -36,4 +36,6 @@
     <string name="bg_campainha">초인종 카메라를 배경으로</string>
     <string name="bg_nenhuma">없음</string>
     <string name="bg_ligado">켜짐</string>
+    <string name="bg_camera_sem_ha">Home Assistant가 필요합니다 (설정이 열립니다)</string>
+    <string name="bg_camera_vazia">Home Assistant에 카메라가 없습니다</string>
 </resources>

@@ -36,4 +36,6 @@
     <string name="bg_campainha">Dørklokkekamera som bakgrunn</string>
     <string name="bg_nenhuma">Ingen</string>
     <string name="bg_ligado">På</string>
+    <string name="bg_camera_sem_ha">Krever Home Assistant (åpner oppsettet)</string>
+    <string name="bg_camera_vazia">Home Assistant har ingen kameraer</string>
 </resources>
