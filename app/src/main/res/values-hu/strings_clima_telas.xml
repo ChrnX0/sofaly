@@ -13,6 +13,7 @@
     <string name="cl_f_frio">Hideg jön: akár %1$d°-ig. Öltözzön melegen.</string>
     <string name="cl_f_sol">Erős napsütés %1$s és %2$s között. Használjon naptejet.</string>
     <string name="cl_f_amanha">Ma nem lesz eső. Holnap valószínű az eső (%1$s).</string>
+    <string name="cl_f_talvez">Ma eshet az eső (legfeljebb %1$s).</string>
     <string name="cl_f_calmo">Ma nem várható eső. Legmagasabb: %1$d°.</string>
     <string name="cl_d_guarda">Esernyő</string>
     <string name="cl_d_varal">Ruhaszárítás kint</string>

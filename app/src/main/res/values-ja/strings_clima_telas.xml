@@ -13,6 +13,7 @@
     <string name="cl_f_frio">冷え込み: 最低%1$d°。暖かくしてください。</string>
     <string name="cl_f_sol">%1$sから%2$sまで日差しが強い。日焼け止めを。</string>
     <string name="cl_f_amanha">今日は雨なし。明日は雨の可能性 (%1$s)。</string>
+    <string name="cl_f_talvez">今日は雨の可能性あり (最大 %1$s)。</string>
     <string name="cl_f_calmo">今日は雨の予報なし。最高%1$d°。</string>
     <string name="cl_d_guarda">傘</string>
     <string name="cl_d_varal">洗濯物の外干し</string>

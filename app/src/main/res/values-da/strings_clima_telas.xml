@@ -13,6 +13,7 @@
     <string name="cl_f_frio">Kulde på vej: ned til %1$d°. Klæd dig varmt på.</string>
     <string name="cl_f_sol">Stærk sol fra %1$s til %2$s. Brug solcreme.</string>
     <string name="cl_f_amanha">Ingen regn i dag. Regn er sandsynligt i morgen (%1$s).</string>
+    <string name="cl_f_talvez">Det kan regne i dag (op til %1$s).</string>
     <string name="cl_f_calmo">Ingen regn ventet i dag. Højst %1$d°.</string>
     <string name="cl_d_guarda">Paraply</string>
     <string name="cl_d_varal">Vasketøj udenfor</string>

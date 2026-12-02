@@ -13,6 +13,7 @@
     <string name="cl_f_frio">Cold ahead: down to %1$d°. Wrap up warm.</string>
     <string name="cl_f_sol">Strong sun from %1$s to %2$s. Use sunscreen.</string>
     <string name="cl_f_amanha">No rain today. Rain is likely tomorrow (%1$s).</string>
+    <string name="cl_f_talvez">Some chance of rain today (up to %1$s).</string>
     <string name="cl_f_calmo">No rain expected today. High of %1$d°.</string>
     <string name="cl_d_guarda">Umbrella</string>
     <string name="cl_d_varal">Laundry outside</string>

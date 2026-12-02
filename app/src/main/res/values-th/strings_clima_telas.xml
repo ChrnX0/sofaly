@@ -13,6 +13,7 @@
     <string name="cl_f_frio">อากาศจะหนาว: ต่ำสุด %1$d° แต่งตัวให้อบอุ่น</string>
     <string name="cl_f_sol">แดดแรงตั้งแต่ %1$s ถึง %2$s ทาครีมกันแดด</string>
     <string name="cl_f_amanha">วันนี้ไม่มีฝน พรุ่งนี้ฝนน่าจะตก (%1$s)</string>
+    <string name="cl_f_talvez">วันนี้อาจมีฝน (สูงสุด %1$s)</string>
     <string name="cl_f_calmo">วันนี้ไม่คาดว่าจะมีฝน สูงสุด %1$d°</string>
     <string name="cl_d_guarda">ร่ม</string>
     <string name="cl_d_varal">ตากผ้านอกบ้าน</string>

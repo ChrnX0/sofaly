@@ -13,6 +13,7 @@
     <string name="cl_f_frio">Frio a caminho: até %1$d°. Agasalhe-se.</string>
     <string name="cl_f_sol">Sol forte das %1$s às %2$s. Use protetor solar.</string>
     <string name="cl_f_amanha">Sem chuva hoje. Amanhã deve chover (%1$s).</string>
+    <string name="cl_f_talvez">Pode chover hoje (até %1$s).</string>
     <string name="cl_f_calmo">Sem chuva prevista hoje. Máxima de %1$d°.</string>
     <string name="cl_d_guarda">Guarda-chuva</string>
     <string name="cl_d_varal">Roupa no estendal</string>

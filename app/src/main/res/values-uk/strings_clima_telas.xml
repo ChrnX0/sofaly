@@ -13,6 +13,7 @@
     <string name="cl_f_frio">Похолодання: до %1$d°. Одягайтеся тепло.</string>
     <string name="cl_f_sol">Сильне сонце з %1$s до %2$s. Користуйтеся сонцезахисним кремом.</string>
     <string name="cl_f_amanha">Сьогодні без дощу. Завтра ймовірний дощ (%1$s).</string>
+    <string name="cl_f_talvez">Сьогодні можливий дощ (до %1$s).</string>
     <string name="cl_f_calmo">Сьогодні дощу не очікується. Максимум %1$d°.</string>
     <string name="cl_d_guarda">Парасолька</string>
     <string name="cl_d_varal">Білизна надворі</string>

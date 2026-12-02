@@ -13,6 +13,7 @@
     <string name="cl_f_frio">Soğuk geliyor: %1$d° kadar. Sıkı giyinin.</string>
     <string name="cl_f_sol">%1$s ile %2$s arası güneş güçlü. Güneş kremi sürün.</string>
     <string name="cl_f_amanha">Bugün yağmur yok. Yarın yağmur olası (%1$s).</string>
+    <string name="cl_f_talvez">Bugün yağmur yağabilir (en fazla %1$s).</string>
     <string name="cl_f_calmo">Bugün yağmur beklenmiyor. En yüksek %1$d°.</string>
     <string name="cl_d_guarda">Şemsiye</string>
     <string name="cl_d_varal">Dışarıda çamaşır</string>

@@ -13,6 +13,7 @@
     <string name="cl_f_frio">Arriva il freddo: fino a %1$d°. Copriti bene.</string>
     <string name="cl_f_sol">Sole forte dalle %1$s alle %2$s. Usa la crema solare.</string>
     <string name="cl_f_amanha">Niente pioggia oggi. Domani probabile pioggia (%1$s).</string>
+    <string name="cl_f_talvez">Oggi può piovere (fino a %1$s).</string>
     <string name="cl_f_calmo">Nessuna pioggia prevista oggi. Massima %1$d°.</string>
     <string name="cl_d_guarda">Ombrello</string>
     <string name="cl_d_varal">Bucato fuori</string>

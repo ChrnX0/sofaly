@@ -64,6 +64,13 @@ class DicasClimaTest {
         assertEquals(Frase(TipoFrase.SOL_FORTE, 10, 15), DicasClima.frase(e(h)))
     }
 
+    @Test fun chanceMediaNaoDizSemChuva() {
+        // 45% agora e 88% amanhã: antes saía "Sem chuva hoje. Amanhã deve chover" (Revisão, Sala, 02/12/2026).
+        val h = horas(14, chance = { if (it in 14..17) 45 else 10 })
+        assertEquals(Frase(TipoFrase.TALVEZ, 45), DicasClima.frase(e(h, amanha = 88)))
+        assertEquals(Dica(Resposta.TALVEZ), DicasClima.guardaChuva(e(h, amanha = 88)))
+    }
+
     @Test fun deNoiteOVaralEOPasseioFicamParaAmanha() {
         val h = horas(21)
         assertEquals(Dica(Resposta.AMANHA_SIM), DicasClima.varal(e(h, amanha = 20)))

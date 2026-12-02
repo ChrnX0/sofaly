@@ -132,6 +132,43 @@ object SofyLessons {
          * marcação do evento que está errada, não a TV. Detalhe: o tipo (código) e a contagem. Em sombra.
          */
         EVENT_ALWAYS_FAILS(null),
+
+        /**
+         * #1069: o painel envia vídeos para o descanso e a ordem do palco põe um vídeo primeiro, então todo descanso que
+         * monta o palco com vídeo devia tocar pelo menos um. Vários descansos com vídeo na lista e nenhum tocado = vídeo
+         * enviado e nunca visto (formato que o decodificador recusa, arquivo ilegível, palco que pula vídeo). Em sombra.
+         */
+        SLEEP_VIDEO_NEVER_PLAYED(null),
+
+        /**
+         * #1084: três telas (player, host de widgets, SomNoFone) ficavam presas na memória depois de fechadas; numa TV que
+         * roda por semanas isso enche o processo. Tela destruída há mais de 10 min e ainda alcançável (WeakReference não
+         * limpou) em 2 ou mais cópias da mesma classe = vazamento. Detalhe: classe e contagem. Em sombra.
+         */
+        SCREEN_LEAKED(null),
+    }
+
+    /** Cópias da mesma tela destruída e ainda na memória para virar a lição SCREEN_LEAKED (1 pode ser só o GC atrasado). */
+    const val SCREEN_LEAK_MIN = 2
+
+    /** Detalhe da lição SCREEN_LEAKED, ou null. Só as 3 piores classes. */
+    fun screenLeak(stuck: Map<String, Int>): String? {
+        val worst = stuck.filter { it.value >= SCREEN_LEAK_MIN }.entries.sortedByDescending { it.value }.take(3)
+        return if (worst.isEmpty()) null else worst.joinToString(", ") { "${it.key} x${it.value}" }
+    }
+
+    /** Descansos com vídeo na lista, sem nenhum vídeo tocado, para virar a lição SLEEP_VIDEO_NEVER_PLAYED. */
+    const val VIDEO_STAGES_MIN = 3
+
+    /**
+     * Detalhe da lição SLEEP_VIDEO_NEVER_PLAYED, ou null. O descanso emite HOUSE `sleep_stage` (detalhe "videos=M", M = vídeos
+     * na lista) ao montar o palco e HOUSE `sleep_video` a cada vídeo que entra na tela.
+     */
+    fun videoNeverPlayed(events: List<SofyBus.Event>, since: Long): String? {
+        val mine = events.filter { it.at >= since && it.source == SofyBus.Source.HOUSE }
+        val stages = mine.count { it.kind == "sleep_stage" && (it.detail.removePrefix("videos=").toIntOrNull() ?: 0) > 0 }
+        val played = mine.count { it.kind == "sleep_video" }
+        return if (stages < VIDEO_STAGES_MIN || played > 0) null else "$stages descansos com vídeo, 0 tocados"
     }
 
     /** Quantas falhas, todas sem sucesso, para um tipo de evento virar a lição EVENT_ALWAYS_FAILS. */

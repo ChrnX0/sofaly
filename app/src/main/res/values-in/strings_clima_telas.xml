@@ -13,6 +13,7 @@
     <string name="cl_f_frio">Dingin datang: hingga %1$d°. Pakai baju hangat.</string>
     <string name="cl_f_sol">Matahari terik %1$s sampai %2$s. Pakai tabir surya.</string>
     <string name="cl_f_amanha">Tidak hujan hari ini. Besok kemungkinan hujan (%1$s).</string>
+    <string name="cl_f_talvez">Mungkin hujan hari ini (hingga %1$s).</string>
     <string name="cl_f_calmo">Tidak ada hujan hari ini. Tertinggi %1$d°.</string>
     <string name="cl_d_guarda">Payung</string>
     <string name="cl_d_varal">Jemuran di luar</string>
