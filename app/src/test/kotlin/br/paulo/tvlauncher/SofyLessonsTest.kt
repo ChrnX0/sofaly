@@ -5,6 +5,7 @@ import br.paulo.tvlauncher.observer.SofyLessons
 import br.paulo.tvlauncher.observer.SofyLessons.Lesson
 import br.paulo.tvlauncher.observer.SofyRepair
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -221,6 +222,15 @@ class SofyLessonsTest {
         // Internet caída: todos falham, ninguém responde, nada é anotado.
         repeat(6) { f.failed("a.example.com", 10_000L + it); f.failed("b.example.org", 10_000L + it) }
         assertTrue(f.drain().isEmpty())
+    }
+
+    @Test fun versaoSemAotNaoEnsinaLentidao() {
+        // Sala 02/12: os 78%/72% vieram com aot "not_yet", logo depois de instalar.
+        assertFalse(SofyLessons.roundCounts("not_yet", 5 * 60_000L))
+        assertFalse(SofyLessons.roundCounts("pending_restart", 60_000L))
+        assertTrue(SofyLessons.roundCounts("running", 60_000L))
+        assertTrue("sem como saber, conta", SofyLessons.roundCounts("unknown", 0L))
+        assertTrue("TV sem shell: depois de um dia vale", SofyLessons.roundCounts("not_yet", SofyLessons.FRESH_INSTALL_MS))
     }
 
     @Test fun navegadorAvisaPeloBarramento() {

@@ -288,6 +288,17 @@ object SofyLessons {
         return nb to if (rose) "lentos $nowPct% (base $base%)" else null
     }
 
+    /**
+     * A rodada de quadros vale para as lições de lentidão (02/12/2026)? Logo depois de instalar, antes da nossa compilação AOT,
+     * o código roda interpretado: na Sala, HOME_JANK_UP 78% e WORLD_SWITCH_JANK_UP 72% vieram todos com aot "not_yet" e
+     * sumiram depois da compilação. Essas rodadas medem a versão ainda crua, não a HOME, e sujariam a base. Depois de 24 h
+     * valem de qualquer jeito (TV sem shell nunca compila do nosso jeito; o Android compila na manutenção dele).
+     */
+    fun roundCounts(aot: String, sinceUpdateMs: Long): Boolean =
+        aot == "running" || aot == "unknown" || sinceUpdateMs >= FRESH_INSTALL_MS
+
+    const val FRESH_INSTALL_MS = 24 * 3_600_000L
+
     /** Rodada de trocas de mundo: mesma regra dos quadros lentos ([jankRose]), com o histórico próprio das trocas. */
     fun switchRound(b: Book, nowPct: Int): Pair<Book, String?> {
         val rose = jankRose(b.switchHistory, nowPct)
