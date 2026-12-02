@@ -193,8 +193,8 @@ class CuidarDeLongeActivity : Activity() {
         if (!PainelArmazem.podeLigar(this) || !PainelWeb.ligado()) {
             AvisoTv.rapido(this, getString(R.string.cuidar_titulo), getString(R.string.cl_ligue_painel)); return
         }
-        startActivity(Intent(this, EntrarPeloQrActivity::class.java)
-            .putExtra(EntrarPeloQrActivity.EXTRA_DESTINO, DestinoPainel.CUIDAR.name)
-            .putExtra(EntrarPeloQrActivity.EXTRA_TITULO, getString(R.string.cuidar_titulo)))
+        startActivity(TvScreens.intent(this, TvScreens.PANEL_QR)
+            .putExtra(TvScreens.PANEL_QR_EXTRA_TARGET, DestinoPainel.CUIDAR.name)
+            .putExtra(TvScreens.PANEL_QR_EXTRA_TITLE, getString(R.string.cuidar_titulo)))
     }
 }

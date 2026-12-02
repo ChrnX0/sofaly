@@ -14,6 +14,6 @@ import br.paulo.tvlauncher.resources.R
  */
 internal fun ConfigLauncherActivity.linhasAjusteFino(c: LinearLayout) {
     c.addView(linha(getString(R.string.ft_abrir), getString(R.string.ft_abrir_det), seta = true) {
-        br.paulo.tvlauncher.FineTuneActivity.abrir(this)
+        br.paulo.tvlauncher.TvScreens.openFineTune(this)
     }, lp())
 }
