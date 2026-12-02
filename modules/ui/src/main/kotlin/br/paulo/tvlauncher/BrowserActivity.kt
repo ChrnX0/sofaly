@@ -136,6 +136,8 @@ class BrowserActivity : Activity() {
         val inicio = intent.getStringExtra(EXTRA_URL)?.let { BrowserRules.toUrl(it) } ?: BrowserRules.HOME
         abas = BrowserTabs.start(inicio)
         irPara(inicio)
+        // Lição da Sofy (#1005): uma segunda tela do navegador por cima da primeira escondia as abas.
+        if (vivas++ > 0) br.paulo.tvlauncher.observer.SofyBusTv.emit(applicationContext, br.paulo.tvlauncher.observer.SofyBus.Source.SOFY, "browser_second_screen", ok = false)
     }
 
     private var uaPadrao: String = ""
@@ -187,9 +189,15 @@ class BrowserActivity : Activity() {
 
     /** Relatório para o adb (`browser_estado`): cada evento da página entra aqui e a linha vai para o cacheDir. */
     private val relatorio = br.paulo.tvlauncher.web.BrowserReport()
+    private var avisouMemoria = false
     private fun gravarRelatorio() {
         val pss = runCatching { android.os.Debug.MemoryInfo().also { android.os.Debug.getMemoryInfo(it) }.totalPss.toLong() }.getOrDefault(-1L)
         relatorio.tabs(abas.tabs.size)
+        // Lição da Sofy (#993): só a aba ativa vive; o processo passando do teto é aba morta segurando memória.
+        if (!avisouMemoria && pss > br.paulo.tvlauncher.observer.SofyLessons.BROWSER_PSS_MB * 1024L) {
+            avisouMemoria = true
+            br.paulo.tvlauncher.observer.SofyBusTv.emit(applicationContext, br.paulo.tvlauncher.observer.SofyBus.Source.SOFY, "browser_memory_high", ok = false)
+        }
         runCatching { java.io.File(cacheDir, br.paulo.tvlauncher.web.BrowserReport.ARQUIVO).writeText(relatorio.line(System.currentTimeMillis(), pss)) }
     }
 
@@ -672,6 +680,7 @@ class BrowserActivity : Activity() {
     override fun onResume() { super.onResume(); if (::web.isInitialized) web.onResume() }
 
     override fun onDestroy() {
+        vivas = (vivas - 1).coerceAtLeast(0)
         if (telaCheia != null) runCatching { web.webChromeClient?.onHideCustomView() }   // sair em tela cheia não deixa o callback pendurado
         if (::web.isInitialized) {
             // Solta o que a página segurou antes de destruir: a Revisão mediu o launcher em 270 MB depois de 6 páginas
@@ -686,6 +695,8 @@ class BrowserActivity : Activity() {
     }
 
     companion object {
+        /** Telas do navegador vivas neste processo (lição #1005). */
+        private var vivas = 0
         /** Endereço ou busca para abrir (passa por [BrowserRules.toUrl]). */
         const val EXTRA_URL = "url"
         private const val MAX_VIDEOS = 20
