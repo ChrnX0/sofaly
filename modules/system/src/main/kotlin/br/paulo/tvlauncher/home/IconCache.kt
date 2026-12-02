@@ -37,9 +37,10 @@ object IconCache {
             d.mutate().setBounds(0, 0, SIDE, SIDE); d.draw(Canvas(bmp))
             val f = file(ctx, pkg, name).apply { parentFile?.mkdirs() }
             val tmp = File(f.path + ".part")
-            tmp.outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            val gravou = tmp.outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
             bmp.recycle()
-            tmp.renameTo(f)
+            // disco cheio: compress() devolve false com o PNG pela metade, e o ícone cortado ficava para sempre (caça 02/12/2026)
+            if (!gravou || tmp.length() == 0L || !tmp.renameTo(f)) tmp.delete()
         }
     }
 
