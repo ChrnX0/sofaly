@@ -22,6 +22,7 @@ object PinNaTela {
     private fun ler(ctx: Context) = prefs(ctx).let { TentativasPin.Estado(it.getInt("erros", 0), it.getLong("ate", 0), it.getLong("ultimo", 0)) }
     private fun gravar(ctx: Context, e: TentativasPin.Estado) =
         prefs(ctx).edit().putInt("erros", e.erros).putLong("ate", e.bloqueadoAte).putLong("ultimo", e.ultimoErro).apply()
+            .also { PinTrail.saved(ctx, Prefs.CONFIG_PIN, e) }   // a Sofy confere se o contador volta para trás
 
     /** [aoCancelar]: o diálogo fechou sem acertar (Cancelar, BACK, PIN errado ou sem PIN definido). */
     fun pedir(tela: Activity, titulo: String, aoCancelar: (() -> Unit)? = null, aoAcertar: () -> Unit) {
