@@ -1,0 +1,1 @@
+{"id":"org.exemplo.p2p","version":"1.0.0","name":"Torrents","resources":["stream"],"types":["movie"],"catalogs":[],"behaviorHints":{"p2p":true,"adult":"false"}}

@@ -2,6 +2,9 @@ package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.PlayPolicy
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -101,48 +104,47 @@ object AddonsProtocolo {
 
     // ---------------------------------------------------------------- manifesto
 
-    private fun lista(a: JSONArray?): List<String> = if (a == null) emptyList() else (0 until a.length()).mapNotNull { a.optString(it).takeIf { s -> s.isNotBlank() } }
+    /** Os textos não vazios de uma lista (null e "" saem). */
+    private fun lista(a: List<String?>?): List<String> = a.orEmpty().mapNotNull { it?.takeIf { s -> s.isNotBlank() } }
 
     fun lerManifesto(texto: String): Leitura {
-        val o = runCatching { JSONObject(texto) }.getOrNull() ?: return Leitura.Recusado(Motivo.INVALIDO)
-        val id = o.optString("id"); val nome = o.optString("name")
+        val o = TmdbJson.top(texto, AddonManifest.serializer()) ?: return Leitura.Recusado(Motivo.INVALIDO)
+        val id = o.id.orEmpty(); val nome = o.name.orEmpty()
         if (id.isBlank() || nome.isBlank()) return Leitura.Recusado(Motivo.INVALIDO)
-        val bh = o.optJSONObject("behaviorHints")
-        if (bh?.optBoolean("p2p") == true) return Leitura.Recusado(Motivo.P2P)
-        if (bh?.optBoolean("adult") == true) return Leitura.Recusado(Motivo.ADULTO)
-        if (bh?.optBoolean("configurationRequired") == true) return Leitura.Recusado(Motivo.PRECISA_CONFIGURAR)
-        val tipos = lista(o.optJSONArray("types"))
-        val prefixos = o.optJSONArray("idPrefixes")?.let { lista(it) }
-        val rs = o.optJSONArray("resources") ?: JSONArray()
-        val recursos = (0 until rs.length()).mapNotNull { i ->
-            when (val r = rs.opt(i)) {
-                is String -> Recurso(r, null, null)
-                is JSONObject -> r.optString("name").takeIf { it.isNotBlank() }?.let {
-                    Recurso(it, r.optJSONArray("types")?.let(::lista), r.optJSONArray("idPrefixes")?.let(::lista))
+        val bh = o.behaviorHints
+        if (bh?.p2p == true) return Leitura.Recusado(Motivo.P2P)
+        if (bh?.adult == true) return Leitura.Recusado(Motivo.ADULTO)
+        if (bh?.configurationRequired == true) return Leitura.Recusado(Motivo.PRECISA_CONFIGURAR)
+        val tipos = lista(o.types)
+        val prefixos = o.idPrefixes?.let { lista(it) }
+        val rs = o.resources as? JsonArray ?: emptyList()
+        val recursos = rs.mapNotNull { r ->
+            when {
+                r is JsonPrimitive && r.isString -> Recurso(r.content, null, null)
+                r is JsonObject -> AddonJson.objeto(r, AddonResource.serializer())?.let { res ->
+                    res.name.orEmpty().takeIf { it.isNotBlank() }?.let { Recurso(it, res.types?.let(::lista), res.idPrefixes?.let(::lista)) }
                 }
                 else -> null
             }
         }
-        val cs = o.optJSONArray("catalogs") ?: JSONArray()
-        val catalogos = (0 until cs.length()).mapNotNull { i ->
-            val c = cs.optJSONObject(i) ?: return@mapNotNull null
-            val t = c.optString("type"); val cid = c.optString("id")
+        val catalogos = o.catalogs.orEmpty().mapNotNull { c ->
+            c ?: return@mapNotNull null
+            val t = c.type.orEmpty(); val cid = c.id.orEmpty()
             if (t.isBlank() || cid.isBlank()) return@mapNotNull null
-            val ex = c.optJSONArray("extra")
             val nomesEx = ArrayList<String>(); val obrig = ArrayList<String>(); var generos = emptyList<String>()
-            if (ex != null) for (j in 0 until ex.length()) {
-                val e = ex.optJSONObject(j) ?: continue
-                val n = e.optString("name").takeIf { it.isNotBlank() } ?: continue
+            for (e in c.extra.orEmpty()) {
+                e ?: continue
+                val n = e.name.orEmpty().takeIf { it.isNotBlank() } ?: continue
                 nomesEx += n
-                if (e.optBoolean("isRequired")) obrig += n
-                if (n == "genre") generos = lista(e.optJSONArray("options"))
+                if (e.isRequired == true) obrig += n
+                if (n == "genre") generos = lista(e.options)
             }
             // Formato antigo: extraSupported / extraRequired.
-            nomesEx += lista(c.optJSONArray("extraSupported")).filter { it !in nomesEx }
-            obrig += lista(c.optJSONArray("extraRequired")).filter { it !in obrig }
-            CatalogoDecl(t, cid, c.optString("name").ifBlank { cid }, nomesEx, obrig, generos)
+            nomesEx += lista(c.extraSupported).filter { it !in nomesEx }
+            obrig += lista(c.extraRequired).filter { it !in obrig }
+            CatalogoDecl(t, cid, c.name.orEmpty().ifBlank { cid }, nomesEx, obrig, generos)
         }
-        val m = Manifesto(id, o.optString("version"), nome, o.optString("description"), o.optString("logo"), tipos, prefixos,
+        val m = Manifesto(id, o.version.orEmpty(), nome, o.description.orEmpty(), o.logo.orEmpty(), tipos, prefixos,
             recursos, catalogos, p2p = false, adulto = false, configuracaoObrigatoria = false)
         // Só eventos (player/library) ou nada que a Sofaly use: não instala.
         // Na versão da Play (PlayPolicy.Power.ADDON_STREAMS) um add-on só de `stream` também não tem o que fazer.
@@ -160,34 +162,31 @@ object AddonsProtocolo {
 
     data class Ficha(val item: Item, val videos: List<Video>, val duracao: String)
 
-    private fun item(o: JSONObject, tipoPadrao: String): Item? {
-        val id = o.optString("id").takeIf { it.isNotBlank() } ?: return null
-        val nome = o.optString("name").takeIf { it.isNotBlank() } ?: return null
-        return Item(id, o.optString("type").ifBlank { tipoPadrao }, nome, httpOuVazio(o.optString("poster")),
-            httpOuVazio(o.optString("background")), o.optString("releaseInfo").ifBlank { o.opt("year")?.toString().orEmpty() },
-            o.optString("description"), o.optString("imdbRating").takeIf { it != "null" }.orEmpty(), lista(o.optJSONArray("genres")))
+    private fun item(o: AddonMeta, tipoPadrao: String): Item? {
+        val id = o.id?.takeIf { it.isNotBlank() } ?: return null
+        val nome = o.name?.takeIf { it.isNotBlank() } ?: return null
+        return Item(id, o.type.orEmpty().ifBlank { tipoPadrao }, nome, httpOuVazio(o.poster),
+            httpOuVazio(o.background), o.releaseInfo.orEmpty().ifBlank { o.year.orEmpty() },
+            o.description.orEmpty(), o.imdbRating?.takeIf { it != "null" }.orEmpty(), lista(o.genres))
     }
 
     private fun httpOuVazio(u: String?): String = u?.takeIf { it.startsWith("https://") || it.startsWith("http://") }.orEmpty()
 
     fun lerCatalogo(texto: String, tipo: String): List<Item> {
-        val a = runCatching { JSONObject(texto).optJSONArray("metas") }.getOrNull() ?: return emptyList()
-        return (0 until minOf(a.length(), MAX_ITENS_CATALOGO)).mapNotNull { a.optJSONObject(it)?.let { o -> item(o, tipo) } }
-            .distinctBy { it.id }
+        val a = TmdbJson.top(texto, AddonCatalogReply.serializer())?.metas ?: return emptyList()
+        return a.take(MAX_ITENS_CATALOGO).mapNotNull { it?.let { o -> item(o, tipo) } }.distinctBy { it.id }
     }
 
     fun lerFicha(texto: String, tipo: String): Ficha? {
-        val o = runCatching { JSONObject(texto).optJSONObject("meta") }.getOrNull() ?: return null
+        val o = TmdbJson.top(texto, AddonMetaReply.serializer())?.meta ?: return null
         val it = item(o, tipo) ?: return null
-        val vs = o.optJSONArray("videos")
-        val videos = if (vs == null) emptyList() else (0 until vs.length()).mapNotNull { i ->
-            val v = vs.optJSONObject(i) ?: return@mapNotNull null
-            val vid = v.optString("id").takeIf { s -> s.isNotBlank() } ?: return@mapNotNull null
-            Video(vid, v.optString("title").ifBlank { v.optString("name") }, v.optInt("season", v.optInt("seasonNumber", 0)),
-                v.optInt("episode", v.optInt("number", 0)), v.optString("released"), v.optString("overview"),
-                httpOuVazio(v.optString("thumbnail")))
+        val videos = o.videos.orEmpty().mapNotNull { v ->
+            v ?: return@mapNotNull null
+            val vid = v.id?.takeIf { s -> s.isNotBlank() } ?: return@mapNotNull null
+            Video(vid, v.title.orEmpty().ifBlank { v.name.orEmpty() }, v.season ?: v.seasonNumber ?: 0,
+                v.episode ?: v.number ?: 0, v.released.orEmpty(), v.overview.orEmpty(), httpOuVazio(v.thumbnail))
         }.sortedWith(compareBy({ if (it.temporada == 0) Int.MAX_VALUE else it.temporada }, { it.episodio }))
-        return Ficha(it, videos, o.optString("runtime"))
+        return Ficha(it, videos, o.runtime.orEmpty())
     }
 
     /** O episódio depois de [id] na ordem da ficha (temporadas em ordem, especiais no fim). Null = era o último. */
@@ -214,20 +213,21 @@ object AddonsProtocolo {
      * cabeçalhos de `behaviorHints.proxyHeaders.request` seguem (alguns servidores pedem User-Agent).
      */
     fun lerFontes(texto: String): List<Fonte> {
-        val a = runCatching { JSONObject(texto).optJSONArray("streams") }.getOrNull() ?: return emptyList()
+        val a = TmdbJson.top(texto, AddonStreamsReply.serializer())?.streams as? JsonArray ?: return emptyList()
         val saida = ArrayList<Fonte>()
-        for (i in 0 until a.length()) {
-            val s = a.optJSONObject(i) ?: continue
-            if (s.has("infoHash") || s.has("nzbUrl")) continue
-            val u = s.optString("url")
+        for (cru in a) {
+            val obj = AddonJson.eObjeto(cru) ?: continue
+            if ("infoHash" in obj || "nzbUrl" in obj) continue   // presente, até null: é torrent/usenet
+            val s = AddonJson.objeto(obj, AddonStream.serializer()) ?: continue
+            val u = s.url.orEmpty()
             if (!(u.startsWith("https://") || u.startsWith("http://"))) continue
-            val bh = s.optJSONObject("behaviorHints")
-            val req = bh?.optJSONObject("proxyHeaders")?.optJSONObject("request")
+            val bh = s.behaviorHints
+            val req = AddonJson.eObjeto(bh?.proxyHeaders?.request)
             val cab = HashMap<String, String>()
-            req?.keys()?.forEach { k -> req.optString(k).takeIf { it.isNotEmpty() && cabecalhoPermitido(k) }?.let { cab[k] = it } }
-            saida += Fonte(u, s.optString("name").ifBlank { s.optString("title").lineSequence().firstOrNull().orEmpty() },
-                s.optString("description").ifBlank { s.optString("title") }, cab, bh?.optString("bingeGroup").orEmpty(),
-                bh?.optString("filename").orEmpty())
+            req?.forEach { (k, v) -> AddonJson.texto(v)?.takeIf { it.isNotEmpty() && cabecalhoPermitido(k) }?.let { cab[k] = it } }
+            val titulo = s.title.orEmpty()
+            saida += Fonte(u, s.name.orEmpty().ifBlank { titulo.lineSequence().firstOrNull().orEmpty() },
+                s.description.orEmpty().ifBlank { titulo }, cab, bh?.bingeGroup.orEmpty(), bh?.filename.orEmpty())
             if (saida.size >= MAX_FONTES) break
         }
         return saida.distinctBy { it.url }
@@ -237,11 +237,11 @@ object AddonsProtocolo {
     fun cabecalhoPermitido(nome: String): Boolean = nome.lowercase() in setOf("user-agent", "referer", "origin", "accept-language")
 
     fun lerLegendas(texto: String): List<Legenda> {
-        val a = runCatching { JSONObject(texto).optJSONArray("subtitles") }.getOrNull() ?: return emptyList()
-        return (0 until a.length()).mapNotNull { i ->
-            val s = a.optJSONObject(i) ?: return@mapNotNull null
-            val u = s.optString("url").takeIf { it.startsWith("https://") || it.startsWith("http://") } ?: return@mapNotNull null
-            Legenda(u, s.optString("lang"), s.optString("id"))
+        val a = TmdbJson.top(texto, AddonSubtitlesReply.serializer())?.subtitles ?: return emptyList()
+        return a.mapNotNull { s ->
+            s ?: return@mapNotNull null
+            val u = s.url?.takeIf { it.startsWith("https://") || it.startsWith("http://") } ?: return@mapNotNull null
+            Legenda(u, s.lang.orEmpty(), s.id.orEmpty())
         }.distinctBy { it.url }
     }
 
