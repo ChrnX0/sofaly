@@ -36,8 +36,11 @@ tests use them (after moving a file out of `:app`, compile its tests with `:app:
 that read sources find files with `CodeSource.file(name)`. Background work goes through `Fundo.rodar`/`Fundo.juntos`
 (coroutines); only endless loops (servers, watchers) keep their own Thread.
 Sixth module: `:adb` (`modules/adb`, 02/12/2026, step 2 of `refatoracao-g/privilegio-plano-2026-12-02.md` in the project files): the own-shell
-transport (`AdbConnectionManager`, `ServidorShizuku`, `VideoAoVivo`), seeing only `:core`; the guardian, pairing, Device Owner and lending stay in `:app`
-for now, pinned by `PrivilegeGuardsTest` (manifest, component names, no `:core` hooks on paths that run before `CoreHooks.connect()`).
+transport (`AdbConnectionManager`, `ServidorShizuku`, `VideoAoVivo`), seeing only `:core`. Seventh: `:lending` (`modules/lending`, step 3): lending
+the shell (`ShizukuEmbutido`, `AutorizacoesShizuku`, `ProvedorShizuku`, `PedidoShizukuActivity`) and the owner (`DonoEmprestado`, `FiltroDpm`,
+`ProvedorDhizuku`, `PedidoDhizukuActivity`) plus `PainelShizuku`; it sees `:ui` and `:adb` but never `PrivilegioDO`/`GuardiaoShizuku` (direct
+`DevicePolicyManager` call, `TvShell` hook). The guardian, pairing and Device Owner stay in `:app` for now, pinned by `PrivilegeGuardsTest`
+(manifest, component names, no `:core` hooks on paths that run before `CoreHooks.connect()`).
 Every bitmap is created through `br.paulo.tvlauncher.image.Images` (in `:core`; origin = area/file), never `BitmapFactory`/
 `Bitmap.createBitmap` directly (`ImagesGateTest`); `EXTRAS --es o leveza` shows the live ones by origin under `imagens`.
 
