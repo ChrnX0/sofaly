@@ -46,13 +46,14 @@ export function cleanReport(o) {
   if (!o || typeof o !== 'object' || !KINDS.has(o.kind)) return null;
   const errors = Array.isArray(o.errors) ? o.errors.slice(0, MAX_ERRORS).map((e) => ({
     type: /^[A-Za-z_$][\w$]*$/.test(e?.type ?? '') ? String(e.type).slice(0, 80) : 'error',
-    day: /^\d{4}-\d{2}-\d{2}$/.test(e?.day ?? '') ? e.day : '',
+    // typeof antes do regex: um array passava pelo test() e era guardado como array (caça 02/12/2026)
+    day: typeof e?.day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(e.day) ? e.day : '',
     version: int(e?.version),
     stack: (Array.isArray(e?.stack) ? e.stack : []).slice(0, MAX_FRAMES).map(cleanFrame).filter(Boolean),
   })) : [];
   return {
     kind: o.kind,
-    version: /^[\w.+-]{1,40}$/.test(o.version ?? '') ? o.version : '',
+    version: typeof o.version === 'string' && /^[\w.+-]{1,40}$/.test(o.version) ? o.version : '',
     code: int(o.code),
     android: str(o.android, 20),
     model: str(o.model, 60),

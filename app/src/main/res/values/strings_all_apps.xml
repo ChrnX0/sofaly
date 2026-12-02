@@ -40,4 +40,11 @@
     <string name="aa_unfreezing">Unfreezing %1$s…</string>
     <string name="aa_unfreeze_failed">Could not unfreeze %1$s: %2$s</string>
     <string name="aa_move_auto">Automatic</string>
+    <string name="mo_nao_encontrado">app not found</string>
+    <string name="mo_protegido">the system or the launcher depends on it</string>
+    <string name="mo_wifi">it created the home\'s saved Wi-Fi network, and hiding it would delete the network</string>
+    <string name="mo_sem_dono">the launcher isn\'t the TV\'s owner (Device Owner)</string>
+    <string name="mo_sem_dono_shell">needs Device Owner or the launcher\'s own paired shell</string>
+    <string name="mo_sem_resposta">Android didn\'t answer</string>
+    <string name="mo_recusou">Android refused</string>
 </resources>

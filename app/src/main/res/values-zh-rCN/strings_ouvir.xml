@@ -52,4 +52,9 @@
     <string name="pod_busca_fora">播客搜索没有响应，请稍后再试。</string>
     <string name="pod_busca_rede">没有网络，请检查电视的连接。</string>
     <string name="tx_falhou_det">无法生成本集的文字，请稍后再试。</string>
+    <string name="pod_e_endereco">地址无效</string>
+    <string name="pod_e_servidor">服务器返回 %1$d</string>
+    <string name="pod_e_nao_feed">这不是播客订阅源</string>
+    <string name="pod_e_rede">连接失败</string>
+    <string name="pod_e_limite">最多 %1$d 个播客</string>
 </resources>

@@ -40,4 +40,11 @@
     <string name="aa_unfreezing">Đang bỏ đóng băng %1$s…</string>
     <string name="aa_unfreeze_failed">Không bỏ đóng băng được %1$s: %2$s</string>
     <string name="aa_move_auto">Tự động</string>
+    <string name="mo_nao_encontrado">không tìm thấy ứng dụng</string>
+    <string name="mo_protegido">hệ thống hoặc launcher phụ thuộc vào nó</string>
+    <string name="mo_wifi">nó đã tạo mạng Wi-Fi đã lưu của nhà, ẩn nó sẽ xóa mạng</string>
+    <string name="mo_sem_dono">launcher không phải chủ sở hữu TV (Device Owner)</string>
+    <string name="mo_sem_dono_shell">cần Device Owner hoặc shell riêng đã ghép nối của launcher</string>
+    <string name="mo_sem_resposta">Android không phản hồi</string>
+    <string name="mo_recusou">Android từ chối</string>
 </resources>

@@ -18,4 +18,13 @@ class AppChannelsTest {
         val l = listOf(c(1, "prime"), c(2, "yt"), c(3, "prime"))
         assertEquals(listOf(1L, 3L), AppChannels.doApp(l, "prime").map { it.id })
     }
+
+    /** Caça 02/12/2026: "Desligado" não desligava nada desde a barra única; o valor gravado antigo vira "na coluna". */
+    @Test fun desligadoAntigoViraNaColuna() {
+        assertEquals(AppChannels.Mode.COLUMN, AppChannels.fromStored(0))
+        assertEquals(AppChannels.Mode.COLUMN, AppChannels.fromStored(1))
+        assertEquals(AppChannels.Mode.SHOWCASE, AppChannels.fromStored(2))
+        assertEquals(AppChannels.Mode.COLUMN, AppChannels.fromStored(9))
+        assertEquals(listOf(AppChannels.Mode.COLUMN, AppChannels.Mode.SHOWCASE), AppChannels.CHOICES)
+    }
 }

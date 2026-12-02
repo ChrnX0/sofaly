@@ -107,6 +107,15 @@ class PlayerBaseTest {
         assertNull(Xtream.lerSituacao("""{"outra":1}"""))
     }
 
+    @Test fun xtreamValidadeEstranha() {
+        fun exp(v: String) = Xtream.lerSituacao("""{"user_info":{"auth":1,"status":"Active","exp_date":$v}}""")!!.expiraEm
+        assertEquals(1798761600L, exp("1798761600000"))        // em milissegundos
+        assertEquals(1798761600L, exp("\"1798761600.0\""))   // texto com casa decimal
+        assertNull(exp("1e20"))                                  // "infinita": sem validade, não estoura
+        assertNull(exp("\"99999999999999999999\""))
+        assertNull(exp("-5"))
+    }
+
     @Test fun xtreamCanais() {
         val cats = Xtream.lerCategorias("""[{"category_id":"5","category_name":" Esportes "},{"category_name":"sem id"}]""")
         assertEquals(listOf(Xtream.Categoria("5", "Esportes")), cats)

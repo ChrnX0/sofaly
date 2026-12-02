@@ -140,6 +140,8 @@ object PlayerLogos {
     private fun obter(dir: File, url: String, lado: Int, opaco: Boolean = lado > LADO_PX): Bitmap? {
         val arquivo = File(dir, hash(url))
         val doDisco = arquivo.exists()
+        // lido agora: a data vira "último uso", e a poda apaga primeiro o que ninguém abre há mais tempo
+        if (doDisco) arquivo.setLastModified(System.currentTimeMillis())
         val bytes = if (doDisco) arquivo.readBytes() else baixar(url).also {
             // Temporário de nome único: a HOME e o processo do player escrevem no mesmo cache, e com nome fixo um
             // truncava o do outro e o rename publicava um arquivo cortado.
@@ -147,10 +149,25 @@ object PlayerLogos {
                 dir.mkdirs()
                 val tmp = File.createTempFile(arquivo.name, ".tmp", dir)
                 try { tmp.writeBytes(it); tmp.renameTo(arquivo) } finally { tmp.delete() }
+                if (gravados.incrementAndGet() % PODAR_A_CADA == 1) podar(dir)
             }
         }
         // Do disco e não abre: estava estragado (ficava em branco para sempre). Apaga para baixar de novo.
         return decodificar(bytes, lado, opaco).also { if (it == null && doDisco) arquivo.delete() }
+    }
+
+    /**
+     * Teto do cache de logos e pôsteres no disco (caça 02/12/2026, ângulo disco cheio). Nada apagava esta pasta: cada
+     * pôster aberto em Filmes e Séries ficava para sempre e, com catálogo IPTV grande, ela passava de centenas de MB.
+     * O Android só limpa cache de app quando o aparelho já está sem espaço, a hora em que as atualizações começam a falhar.
+     */
+    const val MAX_DISCO_BYTES = 64L * 1024 * 1024
+    private const val PODAR_A_CADA = 40
+    private val gravados = java.util.concurrent.atomic.AtomicInteger()
+
+    private fun podar(dir: File) {
+        val arquivos = dir.listFiles { f -> f.isFile && !f.name.endsWith(".tmp") }.orEmpty()
+        for (i in DiskCachePrune.toDelete(arquivos.map { it.length() to it.lastModified() }, MAX_DISCO_BYTES)) arquivos[i].delete()
     }
 
     private fun decodificar(bytes: ByteArray, lado: Int, opaco: Boolean): Bitmap? {
@@ -223,4 +240,21 @@ object PlayerLogos {
 object TentativaLogo {
     const val ESPERA_MS = 5 * 60_000L
     fun pular(falhaEm: Long?, agora: Long): Boolean = falhaEm != null && agora - falhaEm < ESPERA_MS
+}
+
+/**
+ * Puro (PlayerLogosPodaTest): índices a apagar, do uso mais antigo para o mais novo, até caber em [max]. Fora do
+ * [PlayerLogos] porque aquele objeto cria Handler e LruCache ao carregar (não roda em teste de JVM).
+ */
+object DiskCachePrune {
+    fun toDelete(itens: List<Pair<Long, Long>>, max: Long): List<Int> {
+        var total = itens.sumOf { it.first }
+        if (total <= max) return emptyList()
+        val r = ArrayList<Int>()
+        for (i in itens.indices.sortedBy { itens[it].second }) {
+            if (total <= max) break
+            r += i; total -= itens[i].first
+        }
+        return r
+    }
 }
