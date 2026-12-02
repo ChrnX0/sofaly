@@ -8,8 +8,6 @@ import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.player.ServicosFilmes.Espera
 import br.paulo.tvlauncher.player.ServicosFilmes.Servico
 import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
 import org.json.JSONObject
 
 /**
@@ -285,20 +283,13 @@ object ServicosContas {
     fun pedir(url: String, cabecalhos: Map<String, String>, corpo: String? = null, maxBytes: Int = 2_000_000): Resposta {
         require(url.startsWith("https://"))
         if (url.startsWith(ServicosFilmes.SIMKL_API)) espacarSimkl()
-        val c = URL(url).openConnection() as HttpURLConnection
-        try {
-            c.connectTimeout = 10_000; c.readTimeout = 20_000
-            c.instanceFollowRedirects = false
-            for ((k, v) in cabecalhos) c.setRequestProperty(k, v)
-            if (corpo != null) {
-                c.requestMethod = "POST"; c.doOutput = true
-                c.outputStream.use { it.write(corpo.toByteArray()) }
-            }
-            val codigo = c.responseCode
-            val fluxo = if (codigo in 200..299) c.inputStream else c.errorStream
-            val texto = fluxo?.use { String(lerAte(it, maxBytes)) }.orEmpty()
-            return Resposta(codigo, texto, c.getHeaderField("Location"))
-        } finally { c.disconnect() }
+        // Sem User-Agent nosso: o agente, quando há, vem nos cabeçalhos de quem chama.
+        return Http.call(Http.Request(url, method = if (corpo != null) "POST" else "GET", body = corpo?.toByteArray(),
+            headers = cabecalhos, connectMs = 10_000, readMs = 20_000, userAgent = null, redirects = Http.Redirects.None)) { r ->
+            // Corpo de 2xx ou de erro, cortado no teto.
+            val texto = r.bytes(maxBytes, cut = true)?.let { String(it) }.orEmpty()
+            Resposta(r.code, texto, r.header("Location"))
+        }
     }
 
     private val travaSimkl = Any()
@@ -319,7 +310,4 @@ object ServicosContas {
     }
 
     private const val ESPACO_SIMKL_MS = 600L
-
-    /** Lê até [max] bytes (readNBytes só existe no Android 13+). */
-    private fun lerAte(e: java.io.InputStream, max: Int): ByteArray = Http.readLimited(e, max, cut = true)!!
 }

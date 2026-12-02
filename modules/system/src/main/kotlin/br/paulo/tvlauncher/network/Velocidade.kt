@@ -1,9 +1,8 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.txt
-import java.net.HttpURLConnection
-import java.net.URL
 
 /**
  * Teste de velocidade da internet (download): baixa 25 MB do servidor de teste da Cloudflare e mede o tempo.
@@ -18,14 +17,15 @@ object Velocidade {
     /** Mede (até 15 s); null se a rede falhou. */
     fun medir(): Medida? = try {
         val bytesPedidos = 25_000_000
-        val conexao = URL("https://speed.cloudflare.com/__down?bytes=$bytesPedidos").openConnection() as HttpURLConnection
-        conexao.connectTimeout = 8000
-        conexao.readTimeout = 20000
+        // O relógio começa antes de conectar, como antes: a medida inclui a conexão e o TLS.
         val inicio = System.nanoTime()
         var total = 0L
-        // try/finally (item 31 da revisão): antes um erro no meio do download pulava o disconnect().
-        try {
-            conexao.inputStream.use { entrada ->
+        // Http.call desconecta na saída, também quando um erro no meio do download sai do bloco (item 31 da revisão).
+        val baixou = Http.call(Http.Request("https://speed.cloudflare.com/__down?bytes=$bytesPedidos",
+            connectMs = 8000, readMs = 20000, userAgent = null)) { r ->
+            // Código de erro = falha (antes o inputStream lançava): o corpo do erro não vira medida.
+            val corpo = if (r.code in 200..299) r.stream() else null
+            corpo?.use { entrada ->
                 val buffer = ByteArray(64 * 1024)
                 // Limite de 15 s no total (auditoria 10/11): numa rede lenta os 25 MB levavam minutos e seguravam a tela de
                 // Configurações; a velocidade sai do que chegou até ali.
@@ -34,10 +34,13 @@ object Velocidade {
                     if (n < 0) break
                     total += n
                 }
-            }
-        } finally { conexao.disconnect() }
-        val segundos = (System.nanoTime() - inicio) / 1e9
-        Medida(mbps = total * 8 / segundos / 1e6, megabytes = total / 1e6, segundos = segundos)
+                true
+            } ?: false
+        }
+        if (!baixou) null else {
+            val segundos = (System.nanoTime() - inicio) / 1e9
+            Medida(mbps = total * 8 / segundos / 1e6, megabytes = total / 1e6, segundos = segundos)
+        }
     } catch (e: Exception) {
         null
     }

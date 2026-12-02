@@ -4,8 +4,7 @@ import android.content.Context
 import android.graphics.BitmapFactory
 import br.paulo.tvlauncher.Http
 import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
+import java.io.IOException
 import java.security.MessageDigest
 import br.paulo.tvlauncher.image.Images
 
@@ -35,41 +34,42 @@ object WallpaperLink {
         val ext = extensao(link)
         val nome = MessageDigest.getInstance("SHA-256").digest(link.toByteArray()).take(8).joinToString("") { "%02x".format(it) }
         val destino = File(pasta, "$nome.$ext"); val parcial = File(pasta, "$nome.part")
-        var u = link
+        // Até 3 redirecionamentos, todos para https. A contagem fica aqui (e não só no Checked) para manter a ordem de antes:
+        // um 4º salto para http responde "o link saiu do https", um 4º para https "redirecionamentos demais".
+        var saltos = 0
+        val aceita = { prox: String ->
+            if (!prox.startsWith("https://")) false
+            else if (++saltos > 3) throw IOException("redirecionamentos demais")
+            else true
+        }
         try {
-            repeat(4) {
-                val c = URL(u).openConnection() as HttpURLConnection
-                try {
-                    c.connectTimeout = TEMPO_MS; c.readTimeout = TEMPO_MS; c.instanceFollowRedirects = false
-                    c.setRequestProperty("User-Agent", Http.USER_AGENT)
-                    val codigo = c.responseCode
-                    if (codigo in 300..399) {
-                        val prox = URL(URL(u), c.getHeaderField("Location") ?: return "redirecionamento sem destino").toString()
-                        if (!prox.startsWith("https://")) return "o link saiu do https"
-                        u = prox; return@repeat
+            return Http.call(Http.Request(link, connectMs = TEMPO_MS, readMs = TEMPO_MS,
+                redirects = Http.Redirects.Checked(4, aceita))) { r ->
+                val codigo = r.code
+                // 3xx sem destino (e o 304, que o Checked devolve): antes também era "sem destino".
+                if (codigo in 300..399) return@call "redirecionamento sem destino"
+                if (codigo != 200) return@call "o site respondeu $codigo"
+                if (r.contentLength > MAX_BYTES) return@call "foto grande demais"
+                var total = 0L
+                r.stream()!!.use { ent -> parcial.outputStream().use { sai ->
+                    val buf = ByteArray(64 * 1024)
+                    while (true) {
+                        val n = ent.read(buf); if (n < 0) break
+                        total += n; if (total > MAX_BYTES) return@call "foto grande demais"
+                        sai.write(buf, 0, n)
                     }
-                    if (codigo != 200) return "o site respondeu $codigo"
-                    if (c.contentLengthLong > MAX_BYTES) return "foto grande demais"
-                    var total = 0L
-                    c.inputStream.use { ent -> parcial.outputStream().use { sai ->
-                        val buf = ByteArray(64 * 1024)
-                        while (true) {
-                            val n = ent.read(buf); if (n < 0) break
-                            total += n; if (total > MAX_BYTES) return "foto grande demais"
-                            sai.write(buf, 0, n)
-                        }
-                    } }
-                    val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-                    Images.decodeFile("home/WallpaperLink", parcial.path, o)
-                    if (o.outWidth <= 0 || o.outHeight <= 0) return "o link não é uma foto"
-                    // O fundo anterior só sai DEPOIS do novo estar guardado (o Meu fundo ainda pode usá-lo).
-                    if (!parcial.renameTo(destino)) return "não consegui guardar"
-                    pasta.listFiles()?.forEach { if (it != destino) it.delete() }
-                    FundoMeuDados.definirDoLink(ctx, destino, link)
-                    return null
-                } finally { c.disconnect() }
+                } }
+                val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                Images.decodeFile("home/WallpaperLink", parcial.path, o)
+                if (o.outWidth <= 0 || o.outHeight <= 0) return@call "o link não é uma foto"
+                // O fundo anterior só sai DEPOIS do novo estar guardado (o Meu fundo ainda pode usá-lo).
+                if (!parcial.renameTo(destino)) return@call "não consegui guardar"
+                pasta.listFiles()?.forEach { if (it != destino) it.delete() }
+                FundoMeuDados.definirDoLink(ctx, destino, link)
+                null
             }
-            return "redirecionamentos demais"
+        } catch (e: Http.RedirectRefused) {
+            return "o link saiu do https"
         } catch (e: Exception) {
             return e.message ?: e.javaClass.simpleName
         } finally {

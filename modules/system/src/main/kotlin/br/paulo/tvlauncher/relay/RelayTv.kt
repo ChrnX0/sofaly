@@ -5,7 +5,6 @@ import android.util.Log
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.KeystoreAes
 import java.io.IOException
-import java.net.HttpURLConnection
 import java.net.URL
 import org.json.JSONArray
 import org.json.JSONObject
@@ -152,46 +151,29 @@ object RelayTv {
         RelayCrypto.cabecalhos(eu.ed, metodo, caminho, System.currentTimeMillis() / 1000, corpo)
     }.getOrDefault(emptyMap())
 
-    /** O mesmo, para uma conexão já aberta (o caminho sai da própria URL). */
-    fun assinar(c: HttpURLConnection, corpo: ByteArray = ByteArray(0)) {
-        for ((k, v) in assinatura(c.requestMethod, c.url.path, corpo)) c.setRequestProperty(k, v)
-    }
-
     /**
-     * POST de JSON assinado com [assinar] (a cota do dia por TV). Devolve o código HTTP, ou 0 se a rede falhou. Um só
+     * POST de JSON assinado com [assinatura] (a cota do dia por TV). Devolve o código HTTP, ou 0 se a rede falhou. Um só
      * lugar para os envios da Sofy (comunidade e frota; revisão 30/11/2026, item 60): assinatura, tempo e cabeçalhos.
      */
     fun postJson(url: String, corpo: ByteArray): Int {
-        val c = URL(url).openConnection() as HttpURLConnection
+        val caminho = URL(url).path   // endereço inválido estoura aqui, fora do try (como antes)
         return try {
-            c.connectTimeout = 8_000; c.readTimeout = 8_000; c.requestMethod = "POST"; c.doOutput = true
-            c.setRequestProperty("User-Agent", Http.USER_AGENT); c.setRequestProperty("Content-Type", "application/json")
-            assinar(c, corpo)
-            c.setFixedLengthStreamingMode(corpo.size)
-            c.outputStream.use { it.write(corpo) }
-            c.responseCode
-        } catch (e: Exception) { 0 } finally { c.disconnect() }
+            Http.call(Http.Request(url, method = "POST", body = corpo, fixedLength = true, contentType = "application/json",
+                headers = assinatura("POST", caminho, corpo), connectMs = 8_000, readMs = 8_000)) { r -> r.code }
+        } catch (e: Exception) { 0 }
     }
 
     /** Pedido assinado ao api.sofaly.tv. Erro de rede vira IOException. */
     @Throws(IOException::class)
     fun pedir(ctx: Context, metodo: String, caminho: String, corpo: ByteArray = ByteArray(0)): Resposta {
         val eu = identidade(ctx) ?: throw IOException("sem identidade (Keystore)")
-        val c = URL(SERVIDOR + caminho).openConnection() as HttpURLConnection
-        try {
-            c.requestMethod = metodo; c.connectTimeout = 8_000; c.readTimeout = 15_000; c.instanceFollowRedirects = false
-            c.setRequestProperty("User-Agent", Http.USER_AGENT)
-            for ((k, v) in RelayCrypto.cabecalhos(eu.ed, metodo, caminho, System.currentTimeMillis() / 1000, corpo)) c.setRequestProperty(k, v)
-            if (corpo.isNotEmpty()) {
-                c.doOutput = true
-                c.setRequestProperty("Content-Type", "application/octet-stream")
-                c.setFixedLengthStreamingMode(corpo.size)
-                c.outputStream.use { it.write(corpo) }
-            }
-            val code = c.responseCode
-            val s = (if (code in 200..299) c.inputStream else c.errorStream)?.use { Http.readLimited(it, 2_000_000, cut = false) }
-            return Resposta(code, s?.toString(Charsets.UTF_8) ?: "")
-        } finally { c.disconnect() }
+        val comCorpo = corpo.isNotEmpty()
+        return Http.call(Http.Request(SERVIDOR + caminho, method = metodo, body = if (comCorpo) corpo else null, fixedLength = true,
+            contentType = if (comCorpo) "application/octet-stream" else null,
+            headers = RelayCrypto.cabecalhos(eu.ed, metodo, caminho, System.currentTimeMillis() / 1000, corpo),
+            connectMs = 8_000, readMs = 15_000, redirects = Http.Redirects.None)) { r ->
+            Resposta(r.code, r.bytes(2_000_000, cut = false)?.toString(Charsets.UTF_8) ?: "")
+        }
     }
 
     /** Manda [m] fechado para um aparelho pareado. true = o servidor guardou. */

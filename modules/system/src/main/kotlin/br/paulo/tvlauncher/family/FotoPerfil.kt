@@ -4,12 +4,11 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.util.Log
+import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.LoginGoogle
 import java.io.File
 import java.io.InputStream
-import java.net.HttpURLConnection
 import java.net.URI
-import java.net.URL
 import br.paulo.tvlauncher.image.Images
 
 /**
@@ -220,19 +219,19 @@ object FotoPerfil {
     fun doGoogle(ctx: Context, conta: String, url: String, forcar: Boolean): Boolean {
         if (url.isBlank() || !urlDoGoogle(url)) return false
         if (!forcar && manual(ctx, conta)) return false
-        var c: HttpURLConnection? = null
         return try {
-            c = (URL(urlNoTamanho(url)).openConnection() as HttpURLConnection).apply {
-                connectTimeout = 8_000; readTimeout = 8_000
-                instanceFollowRedirects = false   // um redirecionamento poderia levar a outro endereço: não seguimos
+            // Sem User-Agent nosso, como sempre foi (o do sistema). Um redirecionamento poderia levar a outro endereço:
+            // não seguimos.
+            Http.call(Http.Request(urlNoTamanho(url), connectMs = 8_000, readMs = 8_000, userAgent = null,
+                redirects = Http.Redirects.None)) { r ->
+                if (r.code != 200) { Log.w(TAG, "foto do Google: HTTP ${r.code}"); return@call false }
+                val motivo = r.stream()!!.use { receber(ctx, conta, r.contentLength.coerceAtLeast(0), it, manual = false) }
+                if (motivo != null) Log.w(TAG, "foto do Google recusada: $motivo")
+                motivo == null
             }
-            if (c.responseCode != 200) { Log.w(TAG, "foto do Google: HTTP ${c.responseCode}"); return false }
-            val motivo = c.inputStream.use { receber(ctx, conta, c.contentLengthLong.coerceAtLeast(0), it, manual = false) }
-            if (motivo != null) Log.w(TAG, "foto do Google recusada: $motivo")
-            motivo == null
         } catch (e: Exception) {
             Log.w(TAG, "foto do Google falhou: ${e.javaClass.simpleName}")
             false
-        } finally { c?.disconnect() }
+        }
     }
 }

@@ -54,8 +54,6 @@ import br.paulo.tvlauncher.player.Jellyfin
 import br.paulo.tvlauncher.player.MidiaArmazem
 import br.paulo.tvlauncher.player.MidiaContas
 import br.paulo.tvlauncher.player.Plex
-import java.net.HttpURLConnection
-import java.net.URL
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 import br.paulo.tvlauncher.image.Images
@@ -567,16 +565,14 @@ class MidiaRedeActivity : Activity() {
 
     private fun baixarCapa(origem: Origem?, capa: String): Bitmap? {
         // Pôster do TMDB (8.2): só o endereço montado por InfoExterna.urlPoster (https, image.tmdb.org).
-        val c = if (capa.startsWith("https://image.tmdb.org/t/p/")) URL(capa).openConnection() as HttpURLConnection else when (origem) {
-            is Origem.Jelly -> (URL(origem.c.servidor + capa).openConnection() as HttpURLConnection).apply {
-                setRequestProperty("Authorization", Jellyfin.cabecalho(aparelho(), origem.c.token)) }
-            is Origem.PlexO -> (URL(origem.c.servidor + capa).openConnection() as HttpURLConnection).apply {
-                Plex.cabecalhos(aparelho(), origem.c.token).forEach { (k, v) -> setRequestProperty(k, v) } }
-            is Origem.Dlna -> if (capa.startsWith("http://") || capa.startsWith("https://")) URL(capa).openConnection() as HttpURLConnection else null
+        val (url, cabecalhos) = if (capa.startsWith("https://image.tmdb.org/t/p/")) capa to emptyMap<String, String>() else when (origem) {
+            is Origem.Jelly -> origem.c.servidor + capa to mapOf("Authorization" to Jellyfin.cabecalho(aparelho(), origem.c.token))
+            is Origem.PlexO -> origem.c.servidor + capa to Plex.cabecalhos(aparelho(), origem.c.token)
+            is Origem.Dlna -> if (capa.startsWith("http://") || capa.startsWith("https://")) capa to emptyMap<String, String>() else null
             else -> null
         } ?: return null
-        c.connectTimeout = 4000; c.readTimeout = 10000; c.instanceFollowRedirects = false
-        val bytes = lerFotoComTeto(c, 5 * 1024 * 1024) ?: return null
+        val bytes = lerFotoComTeto(Http.Request(url, headers = cabecalhos, connectMs = 4000, readMs = 10000, userAgent = null,
+            redirects = Http.Redirects.None), 5 * 1024 * 1024) ?: return null
         val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         Images.decodeByteArray("MidiaRedeActivity", bytes, 0, bytes.size, o)
         var amostra = 1
@@ -1362,22 +1358,8 @@ class MidiaRedeActivity : Activity() {
      * Lê a foto com teto de 30 MB (o mesmo do SMB) e só se a resposta for 2xx. Antes lia tudo sem limite: um servidor
      * da rede mandando um arquivo enorme derrubava o launcher por falta de memória (auditoria 10/11/2026, player-10).
      */
-    private fun lerFotoComTeto(c: HttpURLConnection, max: Int = 30 * 1024 * 1024): ByteArray? {
-        try {
-            if (c.responseCode !in 200..299) return null
-            if (c.contentLengthLong > max) return null
-            c.inputStream.use { ent ->
-                val saida = java.io.ByteArrayOutputStream()
-                val buf = ByteArray(64 * 1024)
-                while (true) {
-                    val n = ent.read(buf)
-                    if (n < 0) break
-                    if (saida.size() + n > max) return null
-                    saida.write(buf, 0, n)
-                }
-                return saida.toByteArray()
-            }
-        } finally { c.disconnect() }
+    private fun lerFotoComTeto(req: Http.Request, max: Int = 30 * 1024 * 1024): ByteArray? = Http.call(req) { r ->
+        if (r.code !in 200..299 || r.contentLength > max) null else r.bytes(max, cut = false)
     }
 
     private fun mostrarFoto(origem: Origem?, e: Upnp.Entrada) {
@@ -1387,19 +1369,14 @@ class MidiaRedeActivity : Activity() {
                 val bytes = when (origem) {
                     is Origem.Pasta -> Pastas.lerTudo(origem.c, e.id)
                     is Origem.Local -> PastaLocal(origem.raiz).use { Pastas.lerTudo(it, e.id) }
-                    is Origem.Jelly -> (URL("${origem.c.servidor}/Items/${e.id}/Images/Primary?maxWidth=1920").openConnection() as HttpURLConnection).run {
-                        connectTimeout = 4000; readTimeout = 15000
-                        setRequestProperty("Authorization", Jellyfin.cabecalho(aparelho(), origem.c.token))
-                        lerFotoComTeto(this)
-                    }
+                    is Origem.Jelly -> lerFotoComTeto(Http.Request("${origem.c.servidor}/Items/${e.id}/Images/Primary?maxWidth=1920",
+                        headers = mapOf("Authorization" to Jellyfin.cabecalho(aparelho(), origem.c.token)),
+                        connectMs = 4000, readMs = 15000, userAgent = null))
                     else -> {
                         // Plex e WebDAV: o endereço de verdade (com token ou senha no cabeçalho) sai do FontesMidia.
                         val t = FontesMidia.resolver(this, e.url ?: return@runCatching null) ?: return@runCatching null
-                        (URL(t.url).openConnection() as HttpURLConnection).run {
-                            connectTimeout = 4000; readTimeout = 15000; instanceFollowRedirects = t.cabecalhos.isEmpty()
-                            t.cabecalhos.forEach { (k, v) -> setRequestProperty(k, v) }
-                            lerFotoComTeto(this)
-                        }
+                        lerFotoComTeto(Http.Request(t.url, headers = t.cabecalhos, connectMs = 4000, readMs = 15000, userAgent = null,
+                            redirects = if (t.cabecalhos.isEmpty()) Http.Redirects.Follow else Http.Redirects.None))
                     }
                 }
                 reduzir(bytes ?: return@runCatching null)

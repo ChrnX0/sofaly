@@ -5,8 +5,6 @@ import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Log
 import br.paulo.tvlauncher.panel.WebPush
-import java.net.HttpURLConnection
-import java.net.URL
 import java.security.KeyPairGenerator
 import java.security.KeyStore
 import java.security.PrivateKey
@@ -199,15 +197,11 @@ object Avisos {
         val auth = WebPush.autorizacao(i.endpoint, WebPush.cru(publica), System.currentTimeMillis() / 1000, CONTATO) { dado ->
             Signature.getInstance("SHA256withECDSA").apply { initSign(privada); update(dado) }.sign()
         }
-        val c = URL(i.endpoint).openConnection() as HttpURLConnection
-        c.connectTimeout = 10_000; c.readTimeout = 15_000; c.requestMethod = "POST"; c.doOutput = true
-        c.instanceFollowRedirects = false
-        c.setRequestProperty("Content-Type", "application/octet-stream")
-        c.setRequestProperty("Content-Encoding", "aes128gcm")
-        c.setRequestProperty("TTL", ttl.toString())
-        c.setRequestProperty("Urgency", if (urgente) "high" else "normal")
-        c.setRequestProperty("Authorization", auth)
-        val codigo = try { c.outputStream.use { it.write(corpo) }; c.responseCode } finally { c.disconnect() }
+        // Sem User-Agent nosso e sem seguir 3xx; o corpo cifrado tem tamanho conhecido.
+        val codigo = Http.call(Http.Request(i.endpoint, method = "POST", body = corpo, contentType = "application/octet-stream",
+            headers = mapOf("Content-Encoding" to "aes128gcm", "TTL" to ttl.toString(),
+                "Urgency" to (if (urgente) "high" else "normal"), "Authorization" to auth),
+            connectMs = 10_000, readMs = 15_000, userAgent = null, redirects = Http.Redirects.None)) { r -> r.code }
         if (codigo == 404 || codigo == 410) remover(app, i.endpoint)
         Log.i(TAG, "$tipoNome -> ${WebPush.audiencia(i.endpoint)}: $codigo")
         codigo

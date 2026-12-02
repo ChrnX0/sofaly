@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.observer
 
 import br.paulo.tvlauncher.TvScreens
+import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.HttpDate
 import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.TvNotice
@@ -14,8 +15,6 @@ import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.privilege.SaudeAcesso
-import java.net.HttpURLConnection
-import java.net.URL
 
 /**
  * A parte Android do catálogo de falhas (elevação 2.3; regras em Falhas.kt): junta os sinais da TV, dá os textos no
@@ -52,12 +51,8 @@ object FalhasTv {
      * certificado "ainda não vale" ou "já venceu", é o relógio da TV que está fora (nunca desligamos a verificação).
      */
     private fun horaDaInternet(): Pair<Long?, Boolean> = try {
-        val c = URL("https://www.google.com/generate_204").openConnection() as HttpURLConnection
-        try {
-            c.connectTimeout = 5000; c.readTimeout = 5000; c.requestMethod = "HEAD"
-            c.responseCode
-            HttpDate.parse(c.getHeaderField("Date")) to false
-        } finally { c.disconnect() }
+        Http.call(Http.Request("https://www.google.com/generate_204", method = "HEAD", connectMs = 5000, readMs = 5000,
+            userAgent = null)) { r -> HttpDate.parse(r.header("Date")) to false }
     } catch (e: Exception) {
         var x: Throwable? = e
         var cert = false

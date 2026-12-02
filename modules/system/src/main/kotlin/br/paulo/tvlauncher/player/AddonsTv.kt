@@ -5,8 +5,6 @@ import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.resources.R
-import java.net.HttpURLConnection
-import java.net.URL
 
 /**
  * A parte Android dos addons (16/11/2026; regras e protocolo em [AddonsProtocolo]): onde a lista mora, como se fala com
@@ -65,29 +63,26 @@ object AddonsTv {
      * mas nunca de https para http. Sem cookie, sem senha. Null = falhou.
      */
     fun baixar(url: String): String? {
-        var u = url
-        repeat(4) {
-            if (!(u.startsWith("https://") || u.startsWith("http://"))) return null
-            val c = runCatching { URL(u).openConnection() as HttpURLConnection }.getOrNull() ?: return null
-            try {
-                c.connectTimeout = TEMPO_MS; c.readTimeout = TEMPO_MS; c.instanceFollowRedirects = false
-                c.setRequestProperty("User-Agent", Http.USER_AGENT); c.setRequestProperty("Accept", "application/json")
-                val codigo = runCatching { c.responseCode }.getOrNull() ?: return null
-                if (codigo in 300..399) {
-                    val prox = c.getHeaderField("Location") ?: return null
-                    val abs = runCatching { URL(URL(u), prox).toString() }.getOrNull() ?: return null
-                    if (u.startsWith("https://") && !abs.startsWith("https://")) return null
-                    u = abs; return@repeat
-                }
-                if (codigo !in 200..299) return null
-                return c.inputStream.use { e ->
+        fun aceita(u: String) = u.startsWith("https://") || u.startsWith("http://")
+        if (!aceita(url)) return null
+        var atual = url
+        return try {
+            Http.call(Http.Request(url, headers = mapOf("Accept" to "application/json"), connectMs = TEMPO_MS, readMs = TEMPO_MS,
+                redirects = Http.Redirects.Checked(3) { prox ->
+                    // Nunca de https para http (conferido contra o salto anterior, como antes).
+                    val ok = aceita(prox) && !(atual.startsWith("https://") && !prox.startsWith("https://"))
+                    if (ok) atual = prox
+                    ok
+                })) { r ->
+                // 3xx sem destino (e o 304, que o Checked devolve) caem aqui: null, como antes.
+                if (r.code !in 200..299) return@call null
+                r.stream()?.use { e ->
                     val saida = java.io.ByteArrayOutputStream(); val buf = ByteArray(16_384)
                     while (saida.size() < MAX_BYTES) { val n = e.read(buf); if (n < 0) break; saida.write(buf, 0, n) }
                     saida.toString("UTF-8")
                 }
-            } catch (_: Exception) { return null } finally { c.disconnect() }
-        }
-        return null
+            }
+        } catch (_: Exception) { null }
     }
 
     // ---------------------------------------------------------------- lista curada (18/11/2026, RecommendedAddons)

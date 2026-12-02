@@ -1,8 +1,7 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.Http
 import java.io.IOException
-import java.net.HttpURLConnection
-import java.net.URL
 import java.net.URLEncoder
 import org.json.JSONArray
 import org.json.JSONObject
@@ -238,23 +237,14 @@ object AdGuardDns {
 
     object HttpTransporte : Transporte {
         override fun pedir(metodo: String, url: String, chave: String, corpo: String?): Resposta {
-            val c = URL(url).openConnection() as HttpURLConnection
-            try {
-                c.requestMethod = metodo; c.connectTimeout = 8_000; c.readTimeout = 15_000
-                c.instanceFollowRedirects = false   // um redirecionamento levaria a chave para outro host
-                c.setRequestProperty("Authorization", "ApiKey $chave")
-                c.setRequestProperty("Accept", "application/json")
-                c.setRequestProperty("User-Agent", br.paulo.tvlauncher.Http.USER_AGENT)
-                if (corpo != null) {
-                    c.doOutput = true
-                    c.setRequestProperty("Content-Type", "application/json")
-                    c.outputStream.use { it.write(corpo.toByteArray(Charsets.UTF_8)) }
-                }
-                val cod = c.responseCode
-                val s = (if (cod in 200..299) c.inputStream else c.errorStream)
-                val txt = s?.use { br.paulo.tvlauncher.Http.readLimited(it, 2_000_000, cut = false) }?.toString(Charsets.UTF_8).orEmpty()
-                return Resposta(cod, txt)
-            } finally { c.disconnect() }
+            return Http.call(Http.Request(url, method = metodo, body = corpo?.toByteArray(Charsets.UTF_8),
+                contentType = if (corpo != null) "application/json" else null,
+                headers = mapOf("Authorization" to "ApiKey $chave", "Accept" to "application/json"),
+                connectMs = 8_000, readMs = 15_000,
+                redirects = Http.Redirects.None)) { r ->   // um redirecionamento levaria a chave para outro host
+                // Corpo de 2xx ou de erro (o código da AdGuard vem nele), até 2 MB; acima disso fica vazio.
+                Resposta(r.code, r.text(2_000_000, cut = false).orEmpty())
+            }
         }
     }
 
