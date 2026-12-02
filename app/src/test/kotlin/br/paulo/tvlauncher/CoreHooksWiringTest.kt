@@ -29,7 +29,9 @@ class CoreHooksWiringTest {
             // Efeitos do catálogo da IA que moram no :ui (timer de sono, película, Casa, botão de plugin).
             "TvActions.actions =",
             // Anúncio UPnP e unidade de rede no :system: o painel no ar e o túnel do MCP quando o IP de casa muda.
-            "AnuncioUpnp.panelOn =", "AnuncioUpnp.onHomeIpChanged =")
+            "AnuncioUpnp.panelOn =", "AnuncioUpnp.onHomeIpChanged =",
+            // Catálogo de falhas no :ui: os sinais de shell, túnel e backup noturno.
+            "FalhasTv.appSignals =")
         for (g in ganchos) assertTrue("CoreHooks liga $g", hooks.contains(g))
     }
 

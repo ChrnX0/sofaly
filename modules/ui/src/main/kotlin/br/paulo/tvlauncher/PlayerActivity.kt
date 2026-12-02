@@ -32,7 +32,7 @@ import br.paulo.tvlauncher.family.RetrospectivaAno
 import br.paulo.tvlauncher.input.AvancoSegurado
 import br.paulo.tvlauncher.input.EfeitosSom
 import br.paulo.tvlauncher.listen.SomNoFone
-import br.paulo.tvlauncher.network.EntreTvs
+import br.paulo.tvlauncher.network.BetweenTvs
 import br.paulo.tvlauncher.observer.Falhas
 import br.paulo.tvlauncher.observer.FalhasTv
 import br.paulo.tvlauncher.observer.MedidasTv
@@ -992,9 +992,9 @@ class PlayerActivity : Activity() {
                 menu += PlayerMenu.chave(this, getString(R.string.acess_voz), EfeitosSom.vozClara(this)) { alternarSom(c, PlayerAcessivel.VOZ_CLARA) }
             }
             menu += PlayerMenu.abre(getString(R.string.fone_menu), getString(if (SomNoFone.ligado) R.string.pm_ligado else R.string.pm_desligado)) { SomNoFone.janela(this) }
-            if (EntreTvs.ligado(this)) {
-                menu += PlayerMenu.acao(getString(R.string.junto_menu)) { junto?.menu(c.nome, JuntoTvsProvider.junto(this)) }
-                menu += PlayerMenu.acao(getString(R.string.cont_menu)) { junto?.enviarPara(c.nome, JuntoTvsProvider.junto(this), 0L, null) }
+            if (BetweenTvs.on(this)) {
+                menu += PlayerMenu.acao(getString(R.string.junto_menu)) { junto?.menu(c.nome, BetweenTvs.forTogether(this)) }
+                menu += PlayerMenu.acao(getString(R.string.cont_menu)) { junto?.enviarPara(c.nome, BetweenTvs.forTogether(this), 0L, null) }
             }
             menu
         }
