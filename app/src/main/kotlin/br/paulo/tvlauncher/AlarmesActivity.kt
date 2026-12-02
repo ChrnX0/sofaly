@@ -148,6 +148,7 @@ class AlarmesActivity : Activity() {
     }
 
     companion object {
+        @JvmField var variante: Char = ' '   // descartável (comparação A/B/C)
         /** Quem cria alarme direto, sem confirmação: o Assistente da TV ("Ok Google, me acorda às 7") e o sistema. */
         private val CONFIAVEIS = setOf("com.google.android.katniss", "com.google.android.googlequicksearchbox", "android")
         /** OK segurado por este tempo = a ação de segurar (o mesmo da cruz). */
@@ -245,7 +246,6 @@ class AlarmesActivity : Activity() {
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 
-    companion object { @JvmField var variante: Char = ' ' }   // descartável (comparação A/B/C)
 
     private fun lp(larg: Int, alt: Int, x: Int, y: Int) = FrameLayout.LayoutParams(larg, alt, Gravity.TOP or Gravity.START).apply {
         marginStart = dp(x); topMargin = dp(y)
