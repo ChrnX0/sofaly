@@ -34,4 +34,16 @@ class SleepingHomeAgendaTest {
         assertEquals(1, s.diasAte(ms(23, 23, 59), ms(24, 0, 1), sp))
         assertEquals(2, s.diasAte(ms(23, 8, 0), ms(25, 7, 0), sp))
     }
+
+    /** Evento de vários dias que começou ontem e segue hoje: "hoje", não o dia da semana de ontem. */
+    @Test fun eventoEmAndamentoEhHoje() {
+        val app = RuntimeEnvironment.getApplication()
+        val s = SleepingHome(app)
+        val sp = java.util.TimeZone.getTimeZone("America/Sao_Paulo")
+        fun ms(d: Int, h: Int, m: Int) = java.util.Calendar.getInstance(sp).apply { clear(); set(2026, 11, d, h, m) }.timeInMillis
+        val hoje = app.getString(br.paulo.tvlauncher.resources.R.string.pv_hoje)
+        assertEquals(hoje, s.quando(ms(1, 0, 0), true, agora = ms(2, 9, 0), fuso = sp))     // dia inteiro, começou ontem
+        assertEquals(hoje, s.quando(ms(1, 18, 0), false, agora = ms(2, 9, 0), fuso = sp))   // com hora, começou ontem: sem hora
+        assertEquals(app.getString(br.paulo.tvlauncher.resources.R.string.pr_amanha), s.quando(ms(3, 0, 0), true, agora = ms(2, 9, 0), fuso = sp))
+    }
 }
