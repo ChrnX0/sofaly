@@ -27,4 +27,5 @@
     <string name="tm_crono_comecou">Cronómetro iniciado: aparece en la pantalla de inicio</string>
     <string name="tm_crono_marcou">Cronómetro detenido en %1$s</string>
     <string name="som_canal">Último canal de TV en vivo</string>
+    <string name="tela_relogio_sem_dono">Sin Device Owner el reloj de la TV no queda bloqueado: cambiar la fecha o la hora puede saltárselo</string>
 </resources>

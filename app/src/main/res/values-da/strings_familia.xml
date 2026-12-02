@@ -27,4 +27,5 @@
     <string name="tm_crono_comecou">Stopuret startet: det vises på startskærmen</string>
     <string name="tm_crono_marcou">Stopuret stoppet ved %1$s</string>
     <string name="som_canal">Seneste live-tv-kanal</string>
+    <string name="tela_relogio_sem_dono">Uden Device Owner er tv\'ets ur ikke låst: ændrer man dato eller klokkeslæt, kan det omgås</string>
 </resources>

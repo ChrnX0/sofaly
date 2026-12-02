@@ -663,7 +663,12 @@ class ConfigLauncherActivity : Activity() {
         if (comSecao) secao(c, getString(R.string.cfg_extras_secao))
         for (k in chaves) {
             lateinit var l: LinhaCfg
-            val (tituloK, detalheK) = Extras.titleAndDetail(Extras.label(this, k))
+            val (tituloK, detalheK0) = Extras.titleAndDetail(Extras.label(this, k))
+            // Hora de dormir e tempo de tela travam o relógio só com o Device Owner (TravaRelogio): sem ele, avisa que
+            // mudar a data ou a hora da TV ainda dá a volta (revisão de 02/12/2026).
+            val detalheK = if ((k == Extras.Chave.HORA_DORMIR || k == Extras.Chave.TEMPO_TELA) && !TvOwner.isOwner(this))
+                listOf(detalheK0, getString(R.string.tela_relogio_sem_dono)).filter { it.isNotBlank() }.joinToString(". ")
+            else detalheK0
             l = linha(tituloK, detalheK, chave = Extras.ligado(this, k)) {
                 val mudar = { Extras.alternar(this, k); l.ligado(Extras.ligado(this, k)) }
                 val titulo = getString(if (k == Extras.Chave.HORA_DORMIR) R.string.dormir_pin else R.string.player_pin_titulo)

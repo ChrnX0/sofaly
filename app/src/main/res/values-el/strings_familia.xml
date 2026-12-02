@@ -27,4 +27,5 @@
     <string name="tm_crono_comecou">Η χρονομέτρηση ξεκίνησε: εμφανίζεται στην αρχική οθόνη</string>
     <string name="tm_crono_marcou">Η χρονομέτρηση σταμάτησε στο %1$s</string>
     <string name="som_canal">Τελευταίο κανάλι ζωντανής TV</string>
+    <string name="tela_relogio_sem_dono">Χωρίς Device Owner το ρολόι της τηλεόρασης δεν κλειδώνει: η αλλαγή ημερομηνίας ή ώρας μπορεί να το παρακάμψει</string>
 </resources>

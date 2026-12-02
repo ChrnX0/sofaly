@@ -2,7 +2,9 @@ package br.paulo.tvlauncher.family
 
 import br.paulo.tvlauncher.CodeSource
 import br.paulo.tvlauncher.alarm.HoraDormir
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -71,6 +73,16 @@ class KidsBreakTelasTest {
         assertFalse(TempoTela.conta("com.android.tv.settings", emptySet(), null))
     }
 
+    /** Relógio mudou na hora de dormir (TravaRelogio.aoMudarHora): a classe da frente só vale se for do pacote da janela. */
+    @Test fun classeDaFrenteSoDoMesmoPacote() {
+        val nosso = "tv.sofaly.launcher"
+        val player = "br.paulo.tvlauncher.PlayerActivity"
+        assertTrue(ViewingFront.classeDe(nosso, nosso to player) == player)
+        assertTrue(HoraDormir.barra(nosso, ViewingFront.classeDe(nosso, nosso to player), emptySet()))
+        assertTrue(ViewingFront.classeDe(nosso, "com.netflix.ninja" to "Main") == null)   // frente velha de outro app
+        assertTrue(ViewingFront.classeDe(null, nosso to player) == null)
+    }
+
     @Test fun horaManualNaoViraODia() {
         val dia = 86_400_000L
         // Hora automática: vale a do sistema.
@@ -79,5 +91,34 @@ class KidsBreakTelasTest {
         assertTrue(TempoTela.horaDaConta(false, 9 * dia, 61_000L, 5 * dia, 1_000L) == 5 * dia + 60_000L)
         // Sem referência ainda (processo novo): a do sistema.
         assertTrue(TempoTela.horaDaConta(false, 9 * dia, 1_000L, 0L, 0L) == 9 * dia)
+    }
+
+    /** Revisão de 02/12/2026: a referência da hora manual fica guardada; reiniciar o launcher ou a TV não vira o dia. */
+    @Test fun horaManualGuardadaSobreviveAoReinicio() {
+        val dia = 86_400_000L
+        val noite = 5 * dia + 22 * 3_600_000L   // 22 h do dia 5 (UTC, só a conta)
+        val guardada = TempoTela.Ref(noite, 3_600_000L, 7)
+        assertEquals(guardada, TempoTela.lerRef(TempoTela.escreverRef(guardada)))
+        assertNull(TempoTela.lerRef("estragado"))
+        assertNull(TempoTela.lerRef(""))
+        assertEquals(0, TempoTela.lerRef("$noite;10")!!.boot)   // texto sem a conta de boots
+        // Hora automática: a do sistema de agora, guardada ou não.
+        assertEquals(TempoTela.Ref(9 * dia, 5_000L, 8), TempoTela.refAoSubir(guardada, true, 9 * dia, 5_000L, 8))
+        // Nada guardado: a do sistema (como antes).
+        assertEquals(TempoTela.Ref(9 * dia, 5_000L, 7), TempoTela.refAoSubir(null, false, 9 * dia, 5_000L, 7))
+        // Mesmo boot (launcher reiniciado), data adiantada à mão: continua da guardada pelo elapsedRealtime.
+        val mesmoBoot = TempoTela.refAoSubir(guardada, false, 9 * dia, 3_600_000L + 60_000L, 7)
+        assertEquals(guardada, mesmoBoot)
+        assertEquals(noite + 60_000L, TempoTela.horaDaConta(false, 9 * dia, 3_600_000L + 60_000L, mesmoBoot.parede, mesmoBoot.elapsed))
+        // A TV reiniciou (conta de boots mudou, ou o elapsedRealtime voltou): a guardada mais o tempo desde o boot.
+        for (r in listOf(TempoTela.refAoSubir(guardada, false, 9 * dia, 120_000L, 8),
+                         TempoTela.refAoSubir(guardada, false, 9 * dia, 120_000L, 0))) {
+            val t = TempoTela.horaDaConta(false, 9 * dia, 120_000L, r.parede, r.elapsed)
+            assertEquals(noite + 120_000L, t)
+            assertEquals(5L, t / dia)   // ainda o dia 5: a data mudada à mão não vale
+        }
+        // Só a meia-noite pelo tempo que passou de verdade vira o dia.
+        val r = TempoTela.refAoSubir(guardada, false, 9 * dia, 3 * 3_600_000L, 8)
+        assertEquals(6L, TempoTela.horaDaConta(false, 9 * dia, 3 * 3_600_000L, r.parede, r.elapsed) / dia)
     }
 }

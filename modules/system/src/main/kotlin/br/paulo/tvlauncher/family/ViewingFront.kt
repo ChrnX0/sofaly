@@ -21,4 +21,12 @@ object ViewingFront {
 
     /** A frente de agora; antes da 1ª janela vista neste processo, a do [JanelaNaFrente]. */
     fun atual(): Pair<String?, String?> = frente ?: (JanelaNaFrente.pacote to JanelaNaFrente.classe)
+
+    /**
+     * A classe da frente, só se ela for do [pacote] dado (a janela de verdade agora); senão null. Para quem só tem o
+     * pacote (TravaRelogio.aoMudarHora): sem a classe, as nossas telas de assistir (player, Filmes, Séries, TV ao vivo)
+     * passavam como HOME e ficavam abertas na hora de dormir (revisão de 02/12/2026).
+     */
+    fun classeDe(pacote: CharSequence?, frente: Pair<String?, String?> = atual()): String? =
+        if (pacote != null && frente.first == pacote.toString()) frente.second else null
 }

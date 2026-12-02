@@ -28,23 +28,42 @@ object TempoTelaTv {
     @Volatile private var ultimoTique = 0L
     @Volatile private var ultimoAviso = 0L
 
-    /** A hora do sistema e o elapsedRealtime da última vez que valeram ([TempoTela.horaDaConta]). 0 = ainda não viu. */
-    @Volatile private var refParede = 0L
-    @Volatile private var refElapsed = 0L
+    /**
+     * A hora do sistema e o elapsedRealtime da última vez que valeram ([TempoTela.horaDaConta]). null = este processo
+     * ainda não leu: vem da guardada ([TempoTela.CHAVE_REF], gravada a cada tique; [TempoTela.refAoSubir]).
+     */
+    @Volatile private var ref: TempoTela.Ref? = null
+    private var bootCache: Int? = null
+
+    /** Quantos boots o Android já contou (0 = não informa). Não muda enquanto o processo vive. */
+    private fun contaBoot(ctx: Context): Int = bootCache ?: runCatching {
+        android.provider.Settings.Global.getInt(ctx.contentResolver, android.provider.Settings.Global.BOOT_COUNT, 0)
+    }.getOrDefault(0).also { bootCache = it }
 
     /**
-     * O dia da conta (AAAAMMDD). Com a hora manual, mudar a data na TV não vira o dia (caça 02/12/2026: zerava o "usado
-     * hoje"); a meia-noite de verdade, pelo elapsedRealtime, vira.
+     * A hora que decide o dia da conta. Com a hora manual, mudar a data na TV não vira o dia (caça 02/12/2026: zerava o
+     * "usado hoje"), nem depois de reiniciar o launcher ou a TV (revisão de 02/12/2026); a meia-noite de verdade, pelo
+     * elapsedRealtime, vira.
      */
-    private fun hoje(ctx: Context): Int {
+    private fun horaDaConta(ctx: Context): Long {
         val parede = System.currentTimeMillis()
         val elapsed = SystemClock.elapsedRealtime()
         val automatica = horaAutomatica(ctx)
-        if (automatica || refParede == 0L) { refParede = parede; refElapsed = elapsed }
-        val t = TempoTela.horaDaConta(automatica, parede, elapsed, refParede, refElapsed)
-        return Calendar.getInstance().apply { timeInMillis = t }
-            .let { it.get(Calendar.YEAR) * 10000 + (it.get(Calendar.MONTH) + 1) * 100 + it.get(Calendar.DAY_OF_MONTH) }
+        val r = if (automatica) TempoTela.Ref(parede, elapsed, contaBoot(ctx))
+            else ref ?: TempoTela.refAoSubir(TempoTela.lerRef(Extras.texto(ctx, TempoTela.CHAVE_REF)), false, parede, elapsed, contaBoot(ctx))
+        ref = r
+        return TempoTela.horaDaConta(automatica, parede, elapsed, r.parede, r.elapsed)
     }
+
+    private fun dia(t: Long): Int = Calendar.getInstance().apply { timeInMillis = t }
+        .let { it.get(Calendar.YEAR) * 10000 + (it.get(Calendar.MONTH) + 1) * 100 + it.get(Calendar.DAY_OF_MONTH) }
+
+    /** O dia da conta (AAAAMMDD). */
+    private fun hoje(ctx: Context): Int = dia(horaDaConta(ctx))
+
+    /** Guarda a hora da conta de agora com o elapsedRealtime e a conta de boots (para o processo novo continuar dela). */
+    private fun guardarRef(ctx: Context, t: Long) =
+        Extras.definirTexto(ctx, TempoTela.CHAVE_REF, TempoTela.escreverRef(TempoTela.Ref(t, SystemClock.elapsedRealtime(), contaBoot(ctx))))
 
     /** A hora do sistema vem da rede (ou o dono a travou assim, TravaRelogio)? Lida das Configurações, sem dono. */
     private fun horaAutomatica(ctx: Context): Boolean = runCatching {
@@ -116,11 +135,13 @@ object TempoTelaTv {
         val agora = SystemClock.elapsedRealtime()
         val passo = agora - ultimoTique
         ultimoTique = agora
+        val t = horaDaConta(app)
+        guardarRef(app, t)   // a cada tique, contando ou não: reiniciar continua da hora da conta de agora
         val acesa = app.getSystemService(PowerManager::class.java)?.isInteractive ?: false
         val (pacote, classe) = ViewingFront.atual()
         if (!acesa || !TempoTela.conta(pacote, HoraDormirTv.permitidos(app), classe)) return
         val antes = estado(app)
-        val dia = hoje(app)
+        val dia = dia(t)
         val restAntes = TempoTela.restanteMs(antes, dia, cota(app))
         val depois = TempoTela.somar(antes, dia, passo)
         gravar(app, depois)

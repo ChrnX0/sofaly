@@ -27,4 +27,5 @@
     <string name="tm_crono_comecou">Đã bắt đầu bấm giờ: hiện trên màn hình chính</string>
     <string name="tm_crono_marcou">Đã dừng bấm giờ ở %1$s</string>
     <string name="som_canal">Kênh TV trực tiếp gần nhất</string>
+    <string name="tela_relogio_sem_dono">Không có Device Owner thì đồng hồ TV không bị khóa: đổi ngày hoặc giờ có thể lách được</string>
 </resources>

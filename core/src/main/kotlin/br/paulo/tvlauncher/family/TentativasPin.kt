@@ -39,6 +39,18 @@ object TentativasPin {
     /** Acertou: zera tudo. */
     fun acertou(): Estado = Estado()
 
+    /**
+     * Depois de conferir um PIN digitado na TV, num contador que também guarda o PIN dos pais (prefs "config_pin";
+     * revisão de 02/12/2026). Só o PIN dos pais zera. O das crianças passa mas deixa os erros como estão: senão uma
+     * criança que sabe o PIN da família zerava a espera entre uma tentativa e outra e ia chutando o dos pais sem fim.
+     * Nenhum dos dois = mais um erro.
+     */
+    fun conferido(e: Estado, agora: Long, pinDosPais: Boolean, pinDaFamilia: Boolean): Estado = when {
+        pinDosPais -> acertou()
+        pinDaFamilia -> e
+        else -> errou(e, agora)
+    }
+
     /** Minutos para mostrar na tela (arredonda para cima: 10 s de espera aparece como "1 min"). */
     fun minutos(esperaMs: Long): Int = ((esperaMs + 59_999) / 60_000).toInt().coerceAtLeast(1)
 }

@@ -47,7 +47,7 @@ object TravaHome {
  * Confere fora da thread da tela: o PBKDF2 passa de 1 s na TV.
  * Conta os erros com a espera crescente das Configurações (TentativasPin, prefs "config_pin"; caça 02/12/2026): antes
  * dava para tentar PINs sem fim nas chaves da família (hora de dormir, tempo de tela, trava da HOME). Um contador só
- * para todos que chamam, com o PIN dos pais ou o da família.
+ * para todos que chamam, com o PIN dos pais ou o da família; só o dos pais zera (o da família passa sem zerar).
  */
 object PinTv {
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(Prefs.CONFIG_PIN, Context.MODE_PRIVATE)
@@ -77,9 +77,13 @@ object PinTv {
         val conferir = {
             val pin = campo.text.toString()
             Fundo.rodar {
-                val certo = if (familia) PainelArmazem.conferirPinNaTv(act, pin) else PainelArmazem.conferirPin(act, pin)
+                // O dos pais primeiro: só ele zera o contador (TentativasPin.conferido). O das crianças vale aqui, mas
+                // não pode zerar a espera que também protege o PIN dos pais (revisão de 02/12/2026).
+                val dosPais = PainelArmazem.conferirPin(act, pin)
+                val daFamilia = !dosPais && familia && PainelArmazem.temPinFamilia(act) && PainelArmazem.conferirPinFamilia(act, pin)
+                val certo = dosPais || daFamilia
                 // Grava antes de voltar à tela: fechar a tela logo depois de errar não pode apagar o erro.
-                val e = if (certo) TentativasPin.acertou() else TentativasPin.errou(ler(act), System.currentTimeMillis())
+                val e = TentativasPin.conferido(ler(act), System.currentTimeMillis(), dosPais, daFamilia)
                 gravar(act, e)
                 act.runOnUiThread {
                     if (act.isDestroyed) return@runOnUiThread

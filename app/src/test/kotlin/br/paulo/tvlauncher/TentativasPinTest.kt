@@ -35,4 +35,17 @@ class TentativasPinTest {
         assertEquals(1, TentativasPin.minutos(10_000))
         assertEquals(2, TentativasPin.minutos(61_000))
     }
+
+    /** Revisão de 02/12/2026: o PIN da família passa, mas não zera os erros feitos contra o PIN dos pais. */
+    @Test fun pinDaFamiliaNaoZeraOsErrosDoPinDosPais() {
+        var e = TentativasPin.Estado()
+        repeat(4) { e = TentativasPin.conferido(e, t0, pinDosPais = false, pinDaFamilia = false) }
+        val antes = e
+        e = TentativasPin.conferido(e, t0 + 1_000, pinDosPais = false, pinDaFamilia = true)
+        assertEquals(antes, e)
+        e = TentativasPin.conferido(e, t0 + 2_000, pinDosPais = false, pinDaFamilia = false)
+        assertEquals(5, e.erros)
+        assertEquals(60_000L, TentativasPin.espera(e, t0 + 2_000))   // o 5º erro bloqueia mesmo com o acerto da família no meio
+        assertEquals(TentativasPin.Estado(), TentativasPin.conferido(e, t0 + 70_000, pinDosPais = true, pinDaFamilia = false))
+    }
 }

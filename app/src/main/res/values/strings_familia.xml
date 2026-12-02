@@ -27,4 +27,5 @@
     <string name="tm_crono_comecou">Stopwatch started: it shows on the Home screen</string>
     <string name="tm_crono_marcou">Stopwatch stopped at %1$s</string>
     <string name="som_canal">Last live TV channel</string>
+    <string name="tela_relogio_sem_dono">Without Device Owner the TV clock is not locked: changing the date or time can get around it</string>
 </resources>
