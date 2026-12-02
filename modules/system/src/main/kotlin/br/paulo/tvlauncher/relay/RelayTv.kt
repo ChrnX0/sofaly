@@ -21,6 +21,13 @@ import org.json.JSONObject
  * - [receber]: busca os pendentes, abre, descarta repetidos e confirma TODOS (inclusive lixo), para a caixa não encher.
  */
 object RelayTv {
+    /**
+     * O controle remoto de fora de casa: tecla e texto vão para o mesmo caminho do painel (PainelControle.tecla e
+     * digitar, no :app; ligados no CoreHooks). Devolvem o motivo de não ter feito, ou null. Sem eles: não faz nada.
+     */
+    @Volatile var remoteKey: (ctx: Context, name: String) -> String? = { _, _ -> "sem controle" }
+    @Volatile var remoteText: (ctx: Context, text: String) -> String? = { _, _ -> "sem controle" }
+
     private const val TAG = "TvLauncher.Relay"
     const val SERVIDOR = "https://api.sofaly.tv"
     private const val APELIDO = "relay_identity"
@@ -65,9 +72,9 @@ object RelayTv {
      * app), que a tranca com o Keystore dele. Sem isso a cópia das prefs trazia a versão trancada pelo Keystore do
      * antigo, que não abre no novo, e o relay (controle de fora, Assistir junto, cota assinada) morria de vez.
      */
-    internal fun paraMigracao(ctx: Context): String? = identidade(ctx)?.let { RelayCrypto.b64(it.ed + it.x) }
+    fun paraMigracao(ctx: Context): String? = identidade(ctx)?.let { RelayCrypto.b64(it.ed + it.x) }
 
-    @Synchronized internal fun deMigracao(ctx: Context, b64: String): Boolean {
+    @Synchronized fun deMigracao(ctx: Context, b64: String): Boolean {
         val b = runCatching { RelayCrypto.deB64(b64) }.getOrNull()?.takeIf { it.size == 64 } ?: return false
         val s = KeystoreAes.cifrar(APELIDO, b)
         val ok = prefs(ctx).edit().putString("chaves", RelayCrypto.b64(s.dados)).putString("chaves_iv", RelayCrypto.b64(s.iv)).commit()
@@ -141,7 +148,7 @@ object RelayTv {
      * segue sem assinatura e conta só na cota da rede.
      */
     fun assinatura(metodo: String, caminho: String, corpo: ByteArray = ByteArray(0)): Map<String, String> = runCatching {
-        val eu = identidade(br.paulo.tvlauncher.LauncherApp.instancia) ?: return emptyMap()
+        val eu = identidade(br.paulo.tvlauncher.AppContext.app) ?: return emptyMap()
         RelayCrypto.cabecalhos(eu.ed, metodo, caminho, System.currentTimeMillis() / 1000, corpo)
     }.getOrDefault(emptyMap())
 
@@ -253,8 +260,8 @@ object RelayTv {
             return
         }
         val motivo = when (c) {
-            is RelayPairing.Comando.Tecla -> br.paulo.tvlauncher.panel.PainelControle.tecla(ctx, c.nome)
-            is RelayPairing.Comando.Texto -> br.paulo.tvlauncher.panel.PainelControle.digitar(ctx, c.texto)
+            is RelayPairing.Comando.Tecla -> remoteKey(ctx, c.nome)
+            is RelayPairing.Comando.Texto -> remoteText(ctx, c.texto)
             null -> "fora da lista (${a.mensagem.tipo.take(20)})"
         }
         // O texto em si não vai para o registro (pode ser uma senha), igual ao painel.

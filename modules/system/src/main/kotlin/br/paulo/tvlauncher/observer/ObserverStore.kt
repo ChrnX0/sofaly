@@ -33,6 +33,9 @@ object ObserverStore {
      * CoreHooks). Sem ele (testes JVM) não há foto e nenhum período de teste começa.
      */
     @Volatile var onBeforeFreeze: (Context) -> Map<ObserverTrial.Check, Boolean>? = { null }
+    /** Publica uma medida no Observador (ObserverTv.publish, ligado no CoreHooks): o desempenho da HOME, por exemplo. */
+    @Volatile var onPublish: (signal: ObserverCore.Signal, value: Long) -> Unit = { _, _ -> }
+
     /** Começa o período de teste do app congelado, comparando com a foto de antes (ObserverTv.startTrial). */
     @Volatile var onStartTrial: (ctx: Context, pkg: String, before: Map<ObserverTrial.Check, Boolean>) -> Unit = { _, _, _ -> }
 
