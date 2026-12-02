@@ -39,12 +39,19 @@ object TvScreens {
     const val MOVIE_SERVICES = "ServicosFilmesActivity"
     /** Extra do [MOVIE_SERVICES]: o id do serviço em que já entra (Trakt/Simkl: o código grande + QR). */
     const val MOVIE_SERVICES_EXTRA_SIGN_IN = "entrar"
+    /** Telas que o catálogo da IA abre (abrir_tela: previsao, agenda; o resto já está acima). */
+    const val FORECAST = "PrevisaoActivity"
+    const val CALENDAR = "CalendarioActivity"
+    /** A confirmação na TV de um pedido da IA (PedidoIa.mostrar e a notificação do PedidoPendente). */
+    const val CONFIRM_AI = "ConfirmarIaActivity"
+    /** Extra do [CONFIRM_AI]: o id do pedido que espera o OK (ConfirmarIaActivity.EXTRA_ID aponta para cá). */
+    const val CONFIRM_AI_EXTRA_ID = "pedido_ia"
 
     /** Todas as telas acima (para o teste). */
     val ALL = listOf(
         MAIN, CONFIG, PLAYER, GUEST_WELCOME, APP_QUEUE, PHONE_CAMERA, WAKE_ROUTINE, CONFIRM_ROUTER, WELCOME, MEET_PRO,
         WIDGET_LAYOUT, GAMES, NIGHTLY_BACKUP, ABOUT, BROWSER, SAFE_HOME, SIMPLE_MODE, ALARM_RINGING, ALARMS, HOUSES,
-        CARE_SCREEN, REMINDER_SCREEN, MOVIE_SERVICES,
+        CARE_SCREEN, REMINDER_SCREEN, MOVIE_SERVICES, FORECAST, CALENDAR, CONFIRM_AI,
     )
 
     /** Receptores do manifesto, pelo mesmo nome de classe (o teste confere que cada um existe e está declarado). */

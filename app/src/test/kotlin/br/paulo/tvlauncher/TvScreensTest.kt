@@ -74,5 +74,7 @@ class TvScreensTest {
         assertEquals(ConfigLauncherActivity.ABA_CONTA, TvScreens.CONFIG_TAB_ACCOUNT)
         assertEquals(ConfigLauncherActivity.ABA_REMOTO, TvScreens.CONFIG_TAB_REMOTE)
         assertEquals(PlayerActivity.EXTRA_CANAL, TvScreens.PLAYER_EXTRA_CHANNEL)
+        assertEquals(ConfirmarIaActivity.EXTRA_ID, TvScreens.CONFIRM_AI_EXTRA_ID)
+        assertEquals("pedido_ia", TvScreens.CONFIRM_AI_EXTRA_ID)   // vai em notificações já postadas: nunca mudar
     }
 }
