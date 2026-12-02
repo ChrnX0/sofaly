@@ -51,6 +51,8 @@ include(":adb")   // 02/12/2026: transporte do shell próprio (cliente adb), pla
 project(":adb").projectDir = file("modules/adb")
 include(":lending")   // passo 3 do privilégio (02/12/2026): empréstimo do shell e do dono a outros apps
 project(":lending").projectDir = file("modules/lending")
+include(":privilege")   // passo 4 do privilégio (02/12/2026): Device Owner em processo, logo abaixo do :app
+project(":privilege").projectDir = file("modules/privilege")
 include(":celular")   // ideia 101: app de celular (casca fina do painel)
 include(":extras")    // plugin Sofaly Extras (16/11/2026): app separado do site, ver extras/build.gradle.kts
 // Refatoração G (27/11/2026): partes baixadas sob demanda. Só no build com partes (-Psplits); no build de sempre o app

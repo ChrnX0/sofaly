@@ -13,7 +13,7 @@ import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.network.HomeVpn
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.DocumentPickerActivity
-import br.paulo.tvlauncher.MainActivity
+import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.ProtetorTela
 import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.Fundo
@@ -67,7 +67,7 @@ object PrivilegioDO {
                 addCategory(android.content.Intent.CATEGORY_HOME)
                 addCategory(android.content.Intent.CATEGORY_DEFAULT)
             }
-            val nossa = ComponentName(ctx, MainActivity::class.java)
+            val nossa = ComponentName(ctx, TvScreens.className(TvScreens.MAIN))   // a MainActivity fica no :app
             dpm(ctx).addPersistentPreferredActivity(admin(ctx), filtro, nossa)
             val resolvida = ctx.packageManager.resolveActivity(
                 android.content.Intent(android.content.Intent.ACTION_MAIN).addCategory(android.content.Intent.CATEGORY_HOME), 0
