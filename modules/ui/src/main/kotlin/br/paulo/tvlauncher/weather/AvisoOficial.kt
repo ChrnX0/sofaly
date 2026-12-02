@@ -12,7 +12,7 @@ import java.util.Date
 /**
  * Aviso OFICIAL de tempo severo (02/12/2026): o mesmo cartão por cima de qualquer tela do [AvisoChuva], mas com o
  * aviso do serviço meteorológico do país ("Tempestade · Alerta laranja, até 23:59"), só para quem está dentro da área
- * do aviso. Hoje o INMET (Brasil, [InmetAlerts]); NWS e MeteoAlarm entram como outra [AlertSource] em [fontes].
+ * do aviso. Hoje o INMET (Brasil, [InmetAlerts]) e a NWS (EUA, [NwsAlerts]); MeteoAlarm só com cadastro de reutilizador (ver [OfficialAlerts]).
  *
  * Porquê: tempestade e chuva forte são o aviso que mais protege quem está em casa, e o órgão oficial sabe o que
  * modelo nenhum nosso sabe. Para quê: a casa fica sabendo na hora, sem abrir o Clima. Como: roda no relógio do
@@ -32,9 +32,17 @@ object AvisoOficial {
     }
 
     /** Uma fonte: de onde baixar, de qual região vale, e como entender a resposta. */
-    private class Fonte(val parser: AlertSource, val url: String, val vale: (Double, Double) -> Boolean)
+    private class Fonte(
+        val parser: AlertSource, val url: (Double, Double) -> String, val vale: (Double, Double) -> Boolean,
+        val userAgent: String = Http.USER_AGENT, val cabecalhos: Map<String, String> = emptyMap(),
+    )
 
-    private val fontes = listOf(Fonte(InmetAlerts, INMET_URL, OfficialAlerts::inBrazil))
+    private val fontes = listOf(
+        Fonte(InmetAlerts, { _, _ -> INMET_URL }, OfficialAlerts::inBrazil),
+        // A NWS exige um User-Agent que identifique o app: o padrão do Http ("Sofaly/1.0 (+https://sofaly.tv)", sem contato pessoal) serve.
+        Fonte(NwsAlerts, { la, lo -> "https://api.weather.gov/alerts/active?point=${"%.4f".format(java.util.Locale.US, la)},${"%.4f".format(java.util.Locale.US, lo)}" },
+            OfficialAlerts::inUnitedStates, cabecalhos = mapOf("Accept" to "application/geo+json")),
+    )
 
     /** Chamado pelo relógio do aviso de chuva, fora da thread da tela. Devolve o que fez (log e comando adb). */
     fun verificar(ctx: Context): String {
@@ -43,7 +51,7 @@ object AvisoOficial {
         if (app.getSystemService(android.os.PowerManager::class.java)?.isInteractive == false) return "tela apagada"
         val ponto = Localizacao.atual(app) { Http.getText(it) } ?: return "sem localização"
         val fonte = fontes.firstOrNull { it.vale(ponto.lat, ponto.lon) } ?: return "sem fonte oficial para esta região"
-        val json = try { Http.getText(fonte.url, readMs = 20_000, maxBytes = 8_000_000) } catch (e: Exception) { return "falhou: ${e.javaClass.simpleName}" }
+        val json = try { Http.getText(fonte.url(ponto.lat, ponto.lon), readMs = 20_000, maxBytes = 8_000_000, userAgent = fonte.userAgent, headers = fonte.cabecalhos) } catch (e: Exception) { return "falhou: ${e.javaClass.simpleName}" }
             ?: return "sem resposta"
         val agora = System.currentTimeMillis()
         val ativos = OfficialAlerts.relevant(fonte.parser.parse(json), ponto.lat, ponto.lon, agora)

@@ -46,8 +46,10 @@ class OfficialAlert(
     val risks: List<String>,
     val instructions: List<String>,
     val areas: List<AlertPolygon>,
+    /** A fonte já filtrou pelo ponto da casa (NWS `?point=`) e não mandou o desenho da área: vale sem conferir polígono. */
+    val preFiltered: Boolean = false,
 ) {
-    fun covers(lat: Double, lon: Double): Boolean = areas.any { it.contains(lat, lon) }
+    fun covers(lat: Double, lon: Double): Boolean = preFiltered && areas.isEmpty() || areas.any { it.contains(lat, lon) }
 }
 
 /** Entende a resposta de um órgão oficial. Um aviso quebrado é pulado; o resto da lista segue. */
@@ -79,6 +81,9 @@ object OfficialAlerts {
 
     /** O INMET só cobre o Brasil: fora dessa caixa nem vale baixar a lista (cada resposta tem centenas de KB). */
     fun inBrazil(lat: Double, lon: Double) = lat in -34.0..6.0 && lon in -74.5..-33.5
+
+    /** NWS: estados, Alasca e Havaí (caixa folgada; fora dos EUA a NWS responde vazio ou erro, sem custo). */
+    fun inUnitedStates(lat: Double, lon: Double) = lat in 17.5..72.0 && lon in -170.0..-64.0
 }
 
 /**
@@ -139,8 +144,14 @@ object InmetAlerts : AlertSource {
     private fun textos(a: JSONArray?): List<String> =
         if (a == null) emptyList() else (0 until a.length()).map { a.optString(it).trim() }.filter { it.isNotEmpty() }
 
-    private fun areas(geojson: String): List<AlertPolygon> {
-        val g = runCatching { JSONObject(geojson) }.getOrNull() ?: return emptyList()
+    private fun areas(geojson: String): List<AlertPolygon> =
+        GeoAreas.fromGeometry(runCatching { JSONObject(geojson) }.getOrNull())
+}
+
+/** GeoJSON `Polygon` e `MultiPolygon` (o desenho da área do aviso) para [AlertPolygon]; qualquer outra coisa = vazio. */
+object GeoAreas {
+    fun fromGeometry(g: JSONObject?): List<AlertPolygon> {
+        if (g == null) return emptyList()
         val c = g.optJSONArray("coordinates") ?: return emptyList()
         return when (g.optString("type")) {
             "Polygon" -> listOfNotNull(poligono(c))
@@ -158,4 +169,47 @@ object InmetAlerts : AlertSource {
         val pts = (0 until a.length()).mapNotNull { i -> a.optJSONArray(i)?.let { p -> if (p.length() >= 2) doubleArrayOf(p.getDouble(0), p.getDouble(1)) else null } }
         return if (pts.size >= 3) pts else null
     }
+}
+
+/**
+ * NWS (EUA): https://api.weather.gov/alerts/active?point=<lat>,<lon>, GeoJSON (conferido em resposta real de
+ * 02/12/2026). Dados abertos, "livres para qualquer uso" segundo a documentação da NWS; exige um User-Agent que
+ * identifique o app (sem chave). Campos: id, event, severity (Minor/Moderate/Severe/Extreme/Unknown), status,
+ * messageType, onset ou effective, ends (pode ser null: vale expires), instruction, description. O desenho da área
+ * pode faltar (geometry null, áreas por zona): com `?point=` a própria NWS já filtrou, então vale sem polígono.
+ */
+object NwsAlerts : AlertSource {
+    override val name = "NWS"
+
+    override fun parse(json: String): List<OfficialAlert> {
+        val lista = runCatching { JSONObject(json).optJSONArray("features") }.getOrNull() ?: return emptyList()
+        return (0 until lista.length()).mapNotNull { i -> lista.optJSONObject(i)?.let { runCatching { aviso(it) }.getOrNull() } }
+    }
+
+    private fun aviso(f: JSONObject): OfficialAlert? {
+        val p = f.getJSONObject("properties")
+        if (p.optString("status") != "Actual" || p.optString("messageType") == "Cancel") return null
+        val inicio = hora(txt(p, "onset").ifEmpty { txt(p, "effective") }) ?: return null
+        val fim = hora(txt(p, "ends").ifEmpty { txt(p, "expires") }) ?: return null
+        val areas = GeoAreas.fromGeometry(f.optJSONObject("geometry"))
+        return OfficialAlert(
+            source = name, id = p.getString("id"), title = p.getString("event").trim(), level = nivel(p.optString("severity")),
+            startMs = inicio, endMs = fim,
+            risks = listOf(txt(p, "description").trim()).filter { it.isNotEmpty() },
+            instructions = listOf(txt(p, "instruction").trim()).filter { it.isNotEmpty() },
+            areas = areas, preFiltered = areas.isEmpty(),
+        )
+    }
+
+    /** `"ends": null` na NWS é comum; o org.json do Android devolve o TEXTO "null" em optString, então confere antes. */
+    private fun txt(o: JSONObject, k: String) = if (o.isNull(k)) "" else o.optString(k, "")
+
+    internal fun nivel(s: String) = when (s) {
+        "Extreme" -> AlertLevel.EXTREME
+        "Severe" -> AlertLevel.SEVERE
+        "Moderate" -> AlertLevel.MODERATE
+        else -> AlertLevel.MINOR
+    }
+
+    private fun hora(s: String): Long? = runCatching { java.time.OffsetDateTime.parse(s).toInstant().toEpochMilli() }.getOrNull()
 }
