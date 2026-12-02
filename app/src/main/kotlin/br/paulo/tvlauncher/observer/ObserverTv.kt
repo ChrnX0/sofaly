@@ -48,6 +48,8 @@ object ObserverTv {
         val a = ctx.applicationContext
         app = a
         Fundo.rodar("observer-boot") { runCatching { checkBoot(a) }.onFailure { Log.w(TAG, "boot: $it") } }
+        // Lições da caça (02/12/2026): a versão mudou? confere a aposta da instalação; e lê as saídas de processo novas.
+        Fundo.rodar("sofy-lessons") { SofyLessonsTv.onStart(a, br.paulo.tvlauncher.BuildConfig.VERSION_CODE.toLong()) }
     }
 
     /**
@@ -532,6 +534,7 @@ object ObserverTv {
         runCatching { SofyFleetTv.daily(app, now) }.onFailure { Log.w(TAG, "rede de Sofys: $it") }   // B+, 27/11/2026
         runCatching { SofyRecipesTv.daily(app, now) }.onFailure { Log.w(TAG, "receitas: $it") }   // rede de Sofys, passo 4 (sombra)
         runCatching { SofyNormsTv.daily(app, now) }.onFailure { Log.w(TAG, "padrões da casa: $it") }   // plano D, passo 2
+        SofyLessonsTv.scanExits(app)   // lições da caça: travou sem foco, processo que não subiu, auxiliar morto por memória
     }
 
     /** A parte do autoexame que mexe no estado do ObserverTv. false = ainda não era hora. */
@@ -670,6 +673,7 @@ object ObserverTv {
             .put("habits", runCatching { SofyHabitsTv.json(ctx) }.getOrNull() ?: org.json.JSONObject.NULL)
             .put("today", runCatching { SofyAnswersTv.todayJson(ctx) }.getOrNull() ?: org.json.JSONArray())
             .put("repair", runCatching { SofyRepairTv.reportJson(ctx) }.getOrNull() ?: org.json.JSONObject())
+            .put("lessons", runCatching { SofyLessonsTv.json(ctx) }.getOrNull() ?: org.json.JSONObject())
             .put("version_guard", runCatching { JSONObject(ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE).getString("version_guard", null)!!) }.getOrNull() ?: org.json.JSONObject.NULL)
             .put("events", runCatching { SofyBusTv.json(ctx) }.getOrNull() ?: org.json.JSONObject.NULL)
             .put("last_drop", runCatching { org.json.JSONObject(ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE).getString("last_drop", null)!!) }.getOrNull() ?: org.json.JSONObject.NULL)

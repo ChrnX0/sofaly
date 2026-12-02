@@ -1,0 +1,82 @@
+package br.paulo.tvlauncher
+
+import br.paulo.tvlauncher.observer.SofyBus
+import br.paulo.tvlauncher.observer.SofyLessons
+import br.paulo.tvlauncher.observer.SofyLessons.Lesson
+import br.paulo.tvlauncher.observer.SofyRepair
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** As lições da caça de defeitos (02/12/2026): cada defeito consertado vira algo que a TV reconhece sozinha. */
+class SofyLessonsTest {
+    private val pkg = "tv.sofaly.launcher"
+
+    @Test fun instalacaoSemMemoriaDoSistema() {
+        // Sala, 01/12: o APK íntegro voltou como "não é APK"; no logcat, mmap do resources.arsc falhou.
+        val msg = "INSTALL_PARSE_FAILED_NOT_APK: Failed to parse /data/app/vmdl1234.tmp/base.apk"
+        assertEquals(Lesson.INSTALL_SYSTEM_MEMORY, SofyLessons.installCause(1, msg))
+        assertEquals(Lesson.INSTALL_SYSTEM_MEMORY, SofyLessons.installCause(1, "Failed to mmap file 'resources.arsc'"))
+        assertEquals(SofyRepair.Tool.REBOOT, Lesson.INSTALL_SYSTEM_MEMORY.cure)
+    }
+
+    @Test fun outrasCausasDeInstalacao() {
+        assertEquals(Lesson.INSTALL_NO_STORAGE, SofyLessons.installCause(6, null))
+        assertEquals(Lesson.INSTALL_NO_STORAGE, SofyLessons.installCause(1, "INSTALL_FAILED_INSUFFICIENT_STORAGE"))
+        assertEquals(Lesson.INSTALL_SIGNATURE, SofyLessons.installCause(5, "INSTALL_FAILED_UPDATE_INCOMPATIBLE: x"))
+        assertEquals(Lesson.INSTALL_OTHER, SofyLessons.installCause(1, "INSTALL_FAILED_ABORTED"))
+        assertNull("sucesso não é lição", SofyLessons.installCause(0, null))
+        assertNull("esperando o usuário não é lição", SofyLessons.installCause(-1, null))
+    }
+
+    @Test fun soOCodigoDoErroFicaGuardado() {
+        // A mensagem traz caminho de arquivo; o detalhe guarda só o código.
+        assertEquals("INSTALL_PARSE_FAILED_NOT_APK", SofyLessons.installCode("INSTALL_PARSE_FAILED_NOT_APK: Failed to parse /data/app/x/base.apk"))
+        assertEquals("", SofyLessons.installCode(null))
+    }
+
+    @Test fun saidasQueSaoLicao() {
+        assertEquals(Lesson.ANR_NO_FOCUS, SofyLessons.exitCause(6,
+            "Input dispatching timed out (Application does not have a focused window)", pkg, pkg))
+        assertEquals(Lesson.ANR_OTHER, SofyLessons.exitCause(6, "Broadcast of Intent", pkg, pkg))
+        assertEquals(Lesson.PROCESS_START_TIMEOUT, SofyLessons.exitCause(7, "start timeout", "$pkg:player", pkg))
+        assertEquals(Lesson.PROCESS_START_TIMEOUT, SofyLessons.exitCause(13, "start timeout", "$pkg:player", pkg))
+        assertEquals(Lesson.AUX_KILLED_LOW_MEMORY, SofyLessons.exitCause(3, null, "$pkg:browser", pkg))
+        assertNull("o principal fechado por memória já vai às Vitais", SofyLessons.exitCause(3, null, pkg, pkg))
+        assertNull("queda comum não é lição", SofyLessons.exitCause(4, "crash", pkg, pkg))
+        assertEquals("player", SofyLessons.exitDetail("$pkg:player", pkg))
+        assertEquals("main", SofyLessons.exitDetail(pkg, pkg))
+    }
+
+    @Test fun apostaDoReinicioEmSombra() {
+        // Falhou às 10, a TV reiniciou às 11 e a versão entrou às 12: o reinício resolveu.
+        assertEquals(SofyLessons.Verdict.HIT, SofyLessons.judgeInstallCure(10, 11, 12))
+        // Entrou sem reiniciar: a aposta errou.
+        assertEquals(SofyLessons.Verdict.MISS, SofyLessons.judgeInstallCure(10, 5, 12))
+        assertNull("sem falha pendente não confere", SofyLessons.judgeInstallCure(0, 11, 12))
+        assertNull("sucesso antes da falha não conta", SofyLessons.judgeInstallCure(10, 5, 9))
+    }
+
+    @Test fun livroContaEConfere() {
+        var b = SofyLessons.note(SofyLessons.Book(), Lesson.INSTALL_SYSTEM_MEMORY, 100, "INSTALL_PARSE_FAILED_NOT_APK")
+        b = SofyLessons.note(b, Lesson.INSTALL_SYSTEM_MEMORY, 200)
+        assertEquals(2, b.counts[Lesson.INSTALL_SYSTEM_MEMORY]!!.n)
+        assertEquals(100L, b.counts[Lesson.INSTALL_SYSTEM_MEMORY]!!.first)
+        assertEquals("detalhe vazio mantém o anterior", "INSTALL_PARSE_FAILED_NOT_APK", b.counts[Lesson.INSTALL_SYSTEM_MEMORY]!!.detail)
+        assertEquals("a aposta conta da primeira falha", 100L, b.pendingInstallAt)
+        val (b2, v) = SofyLessons.installed(b, bootAt = 150, now = 300)
+        assertEquals(SofyLessons.Verdict.HIT, v)
+        assertEquals(1, b2.cures[Lesson.INSTALL_SYSTEM_MEMORY]!!.hit)
+        assertEquals(0L, b2.pendingInstallAt)
+        // Ida e volta pelo JSON.
+        assertEquals(b2, SofyLessons.fromJson(SofyLessons.toJson(b2)))
+        assertTrue(SofyLessons.report(b2).contains("aposta em sombra reboot (acertos 1"))
+    }
+
+    @Test fun licaoNaoAbreCasoDeConserto() {
+        // Sombra de verdade: o evento do barramento não vira caso no SofyRepair (nenhuma ferramenta roda).
+        val e = SofyBus.Event(1L, SofyBus.Source.SOFY, "lesson_install_system_memory", ok = false, detail = "x")
+        assertNull(SofyRepair.fromBus(e))
+    }
+}
