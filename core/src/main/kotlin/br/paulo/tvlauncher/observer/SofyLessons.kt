@@ -121,7 +121,19 @@ object SofyLessons {
          * nem filho com texto. Detalhe: o nome da tela (código) e quantos. Em sombra; o conserto é a contentDescription.
          */
         SCREEN_FOCUS_UNNAMED(null),
+        /**
+         * O processo da HOME passou de [SLEEP_PSS_MB] MB com o protetor de tela aberto (#1053: a Sala media 245 a 279 MB; o
+         * descanso devia soltar o fundo de baixo e decodificar a foto em 1920x1080). Detalhe: o valor e o teto. Em sombra.
+         */
+        SLEEP_MEMORY_HIGH(null),
     }
+
+    /** Teto do processo com o protetor aberto (meta do #1053, medida na Sala com `EXTRAS --es o leveza`). */
+    const val SLEEP_PSS_MB = 200
+
+    /** Detalhe da lição SLEEP_MEMORY_HIGH, ou null se não há protetor aberto ou a memória cabe no teto. */
+    fun sleepMemory(pssMb: Int, sleeping: Boolean): String? =
+        if (!sleeping || pssMb < SLEEP_PSS_MB) null else "$pssMb MB no descanso (teto $SLEEP_PSS_MB)"
 
     /** Detalhe da lição SCREEN_FOCUS_UNNAMED, ou null se todos os focáveis da tela têm nome. */
     fun unnamedFocus(screen: String, count: Int): String? = if (count <= 0) null else "$screen: $count sem nome"
