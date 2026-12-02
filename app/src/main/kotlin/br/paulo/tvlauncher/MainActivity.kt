@@ -666,7 +666,8 @@ class MainActivity : Activity() {
     /** HOME escondida e memória apertada: solta as capas dos apps (são refeitas na volta, fora da thread da tela). */
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
-        if (Memoria.soltarCapasDaHome(level, hasWindowFocus())) { capas.clear(); arteAtalho.clear() }
+        // Banners da lista de apps e ícones prontos também soltam (caça 02/12): só cresciam, um por app já visto.
+        if (Memoria.soltarCapasDaHome(level, hasWindowFocus())) { capas.clear(); arteAtalho.clear(); bannersTodos.clear(); iconeCruzApp.clear() }
     }
 
     /**
