@@ -16,4 +16,11 @@
     <string name="browser_reader_empty">Na této stránce není žádný text ke čtení</string>
     <string name="browser_clean">Vyčistit stránku</string>
     <string name="browser_clean_none">Na této stránce není co čistit</string>
+    <string name="browser_history">Historie</string>
+    <string name="browser_history_clear">Vymazat historii</string>
+    <string name="browser_history_empty">Zatím žádné navštívené stránky</string>
+    <string name="browser_kids_title">Web není povolen</string>
+    <string name="browser_kids_msg">%1$s není na seznamu, který rodiče povolili.</string>
+    <string name="browser_kids_allow">Povolit (rodiče)</string>
+    <string name="browser_kids_pin">Rodičovský PIN pro povolení tohoto webu</string>
 </resources>

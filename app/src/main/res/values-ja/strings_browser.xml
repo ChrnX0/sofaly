@@ -16,4 +16,11 @@
     <string name="browser_reader_empty">このページには読めるテキストがありません</string>
     <string name="browser_clean">ページを整理</string>
     <string name="browser_clean_none">このページに整理するものはありません</string>
+    <string name="browser_history">履歴</string>
+    <string name="browser_history_clear">履歴を消去</string>
+    <string name="browser_history_empty">まだ閲覧したページはありません</string>
+    <string name="browser_kids_title">許可されていないサイト</string>
+    <string name="browser_kids_msg">%1$s は保護者が許可したリストにありません。</string>
+    <string name="browser_kids_allow">許可する（保護者）</string>
+    <string name="browser_kids_pin">このサイトを許可する保護者 PIN</string>
 </resources>

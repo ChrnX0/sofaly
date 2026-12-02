@@ -16,4 +16,11 @@
     <string name="browser_reader_empty">Esta página não tem texto para ler</string>
     <string name="browser_clean">Limpar página</string>
     <string name="browser_clean_none">Nada para limpar nesta página</string>
+    <string name="browser_history">Histórico</string>
+    <string name="browser_history_clear">Limpar histórico</string>
+    <string name="browser_history_empty">Nenhuma página visitada ainda</string>
+    <string name="browser_kids_title">Site não liberado</string>
+    <string name="browser_kids_msg">%1$s não está na lista que os pais liberaram.</string>
+    <string name="browser_kids_allow">Liberar (pais)</string>
+    <string name="browser_kids_pin">PIN dos pais para liberar este site</string>
 </resources>

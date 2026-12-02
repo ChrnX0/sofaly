@@ -16,4 +16,11 @@
     <string name="browser_reader_empty">Na tej stronie nie ma tekstu do czytania</string>
     <string name="browser_clean">Wyczyść stronę</string>
     <string name="browser_clean_none">Na tej stronie nie ma nic do wyczyszczenia</string>
+    <string name="browser_history">Historia</string>
+    <string name="browser_history_clear">Wyczyść historię</string>
+    <string name="browser_history_empty">Nie odwiedzono jeszcze żadnej strony</string>
+    <string name="browser_kids_title">Strona niedozwolona</string>
+    <string name="browser_kids_msg">%1$s nie ma na liście dozwolonej przez rodziców.</string>
+    <string name="browser_kids_allow">Zezwól (rodzic)</string>
+    <string name="browser_kids_pin">PIN rodzica, aby zezwolić na tę stronę</string>
 </resources>

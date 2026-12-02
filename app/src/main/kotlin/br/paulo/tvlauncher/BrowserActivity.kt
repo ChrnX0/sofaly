@@ -24,6 +24,10 @@ import android.widget.TextView
 import br.paulo.tvlauncher.browser.CursorView
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.web.BrowserFavorites
+import br.paulo.tvlauncher.web.BrowserHistory
+import br.paulo.tvlauncher.web.BrowserKids
+import br.paulo.tvlauncher.family.PinNaTela
+import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.web.BrowserCleaner
 import br.paulo.tvlauncher.web.BrowserReader
 import br.paulo.tvlauncher.web.BrowserRules
@@ -116,15 +120,41 @@ class BrowserActivity : Activity() {
         }
 
         uaPadrao = web.settings.userAgentString
+        infantil = PlayerArmazem.parental(this).infantil
+        sitesLiberados = BrowserKids.parse(prefsKids().getString("sites", ""))
         val inicio = intent.getStringExtra(EXTRA_URL)?.let { BrowserRules.toUrl(it) } ?: BrowserRules.HOME
         irPara(inicio)
     }
 
     private var uaPadrao: String = ""
 
+    // Modo infantil (BrowserKids): lido uma vez ao abrir; o navegador roda em processo próprio e fecha ao sair, então vale a regra de agora.
+    private var infantil = false
+    private var sitesLiberados: Set<String> = emptySet()
+    private fun prefsKids() = getSharedPreferences("browser_kids", MODE_PRIVATE)
+
+    /** No modo infantil, só abre site da lista dos pais; os outros mostram o aviso e os pais liberam com o PIN. */
+    private fun bloqueadoParaCrianca(url: String): Boolean = infantil && !BrowserKids.allows(sitesLiberados, url)
+
+    private fun avisarSiteNaoLiberado(url: String) {
+        val site = BrowserKids.host(url) ?: BrowserRules.siteName(url)
+        val d = CaixaTv(this).setTitle(getString(R.string.browser_kids_title))
+            .setMessage(getString(R.string.browser_kids_msg, site))
+            .setPositiveButton(getString(R.string.browser_kids_allow)) { _, _ ->
+                PinNaTela.pedir(this, getString(R.string.browser_kids_pin)) {
+                    sitesLiberados = BrowserKids.add(sitesLiberados, url)
+                    prefsKids().edit().putString("sites", BrowserKids.toJson(sitesLiberados)).apply()
+                    irPara(url)
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null).create()
+        d.show()
+    }
+
     /** Letra e identificação certas para a página que vai abrir; usa a versão de TV do site quando ele tem uma. */
     private fun irPara(url: String) {
         val destino = BrowserRules.tvVersion(url) ?: url
+        if (bloqueadoParaCrianca(destino)) { avisarSiteNaoLiberado(destino); return }
         web.settings.userAgentString = BrowserRules.userAgentFor(destino) ?: uaPadrao
         web.settings.textZoom = BrowserRules.textZoomFor(destino)
         web.loadUrl(destino)
@@ -136,6 +166,7 @@ class BrowserActivity : Activity() {
         override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest): Boolean {
             val u = r.url.toString()
             if (!BrowserRules.allowed(u)) return true
+            if (r.isForMainFrame && bloqueadoParaCrianca(u)) { avisarSiteNaoLiberado(u); return true }
             if (r.isForMainFrame && BrowserRules.tvVersion(u) != null) { irPara(u); return true }
             if (r.isForMainFrame) {
                 v.settings.userAgentString = BrowserRules.userAgentFor(u) ?: uaPadrao
@@ -159,7 +190,7 @@ class BrowserActivity : Activity() {
             titulo.text = BrowserRules.siteName(url)
         }
 
-        override fun onPageFinished(v: WebView, url: String) { procurarVideoNaPagina(v) }
+        override fun onPageFinished(v: WebView, url: String) { procurarVideoNaPagina(v); guardarNoHistorico(url, v.title.orEmpty()) }
         // onReceivedSslError não é sobrescrito de propósito: o padrão recusa o certificado inválido.
     }
 
@@ -253,6 +284,42 @@ class BrowserActivity : Activity() {
     private fun favoritos(): List<BrowserFavorites.Fav> = BrowserFavorites.parse(prefsFav().getString(chaveFav(), ""))
     private fun guardarFavoritos(l: List<BrowserFavorites.Fav>) { prefsFav().edit().putString(chaveFav(), BrowserFavorites.toJson(l)).apply() }
 
+    // Histórico do perfil (BrowserHistory): mesma chave de perfil dos favoritos, outro arquivo de preferências.
+    private fun prefsHist() = getSharedPreferences("browser_hist", MODE_PRIVATE)
+    private fun chaveHist() = "hist:" + Perfil.chaveDados(this)
+    private fun historico(): List<BrowserHistory.Item> = BrowserHistory.parse(prefsHist().getString(chaveHist(), ""))
+    private fun guardarNoHistorico(url: String, titulo: String) {
+        if (url == "about:blank") return
+        val nova = BrowserHistory.add(historico(), url, titulo)
+        prefsHist().edit().putString(chaveHist(), BrowserHistory.toJson(nova)).apply()
+    }
+
+    private fun abrirHistorico() {
+        val coluna = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPaddingRelative(Estilo.dp(this@BrowserActivity, 20), Estilo.dp(this@BrowserActivity, 8), Estilo.dp(this@BrowserActivity, 20), 0)
+        }
+        var janela: CaixaTv.Janela? = null
+        val lista = historico()
+        if (lista.isEmpty()) {
+            coluna.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.browser_history_empty)))
+        } else {
+            coluna.addView(Estilo.botao(this, getString(R.string.browser_history_clear)).apply {
+                setOnClickListener { prefsHist().edit().remove(chaveHist()).apply(); janela?.dismiss() }
+            }, LinearLayout.LayoutParams(-1, -2))
+            lista.forEach { h ->
+                coluna.addView(Estilo.botao(this, h.title, false).apply {
+                    maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END; gravity = Gravity.START or Gravity.CENTER_VERTICAL
+                    setOnClickListener { janela?.dismiss(); irPara(h.url) }
+                }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = Estilo.dp(this@BrowserActivity, Estilo.E1) })
+            }
+        }
+        val d = CaixaTv(this).setTitle(getString(R.string.browser_history)).setView(android.widget.ScrollView(this).apply { addView(coluna) })
+            .setNegativeButton(android.R.string.cancel, null).create()
+        janela = d
+        d.show()
+    }
+
     private fun abrirFavoritos() {
         val atual = web.url?.takeIf { BrowserRules.allowed(it) }
         val coluna = LinearLayout(this).apply {
@@ -262,6 +329,9 @@ class BrowserActivity : Activity() {
         var janela: CaixaTv.Janela? = null
         fun montar() {
             coluna.removeAllViews()
+            coluna.addView(Estilo.botao(this, getString(R.string.browser_history)).apply {
+                setOnClickListener { janela?.dismiss(); abrirHistorico() }
+            }, LinearLayout.LayoutParams(-1, -2))
             val lista = favoritos()
             if (atual != null) {
                 val ja = BrowserFavorites.has(lista, atual)

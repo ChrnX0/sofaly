@@ -16,4 +16,11 @@
     <string name="browser_reader_empty">Sivulla ei ole luettavaa tekstiä</string>
     <string name="browser_clean">Siivoa sivu</string>
     <string name="browser_clean_none">Tällä sivulla ei ole mitään siivottavaa</string>
+    <string name="browser_history">Historia</string>
+    <string name="browser_history_clear">Tyhjennä historia</string>
+    <string name="browser_history_empty">Ei vielä käytyjä sivuja</string>
+    <string name="browser_kids_title">Sivusto ei ole sallittu</string>
+    <string name="browser_kids_msg">%1$s ei ole vanhempien sallimalla listalla.</string>
+    <string name="browser_kids_allow">Salli (vanhemmat)</string>
+    <string name="browser_kids_pin">Vanhempien PIN sivuston sallimiseen</string>
 </resources>

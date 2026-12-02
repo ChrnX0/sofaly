@@ -16,4 +16,11 @@
     <string name="browser_reader_empty">Auf dieser Seite gibt es keinen lesbaren Text</string>
     <string name="browser_clean">Seite aufräumen</string>
     <string name="browser_clean_none">Auf dieser Seite gibt es nichts aufzuräumen</string>
+    <string name="browser_history">Verlauf</string>
+    <string name="browser_history_clear">Verlauf löschen</string>
+    <string name="browser_history_empty">Noch keine Seite besucht</string>
+    <string name="browser_kids_title">Website nicht freigegeben</string>
+    <string name="browser_kids_msg">%1$s steht nicht auf der Liste, die die Eltern freigegeben haben.</string>
+    <string name="browser_kids_allow">Freigeben (Eltern)</string>
+    <string name="browser_kids_pin">Eltern-PIN zum Freigeben dieser Website</string>
 </resources>

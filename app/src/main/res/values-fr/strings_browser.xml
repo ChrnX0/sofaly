@@ -16,4 +16,11 @@
     <string name="browser_reader_empty">Aucun texte à lire sur cette page</string>
     <string name="browser_clean">Nettoyer la page</string>
     <string name="browser_clean_none">Rien à nettoyer sur cette page</string>
+    <string name="browser_history">Historique</string>
+    <string name="browser_history_clear">Effacer l\'historique</string>
+    <string name="browser_history_empty">Aucune page visitée pour l\'instant</string>
+    <string name="browser_kids_title">Site non autorisé</string>
+    <string name="browser_kids_msg">%1$s ne figure pas dans la liste autorisée par les parents.</string>
+    <string name="browser_kids_allow">Autoriser (parents)</string>
+    <string name="browser_kids_pin">Code parental pour autoriser ce site</string>
 </resources>

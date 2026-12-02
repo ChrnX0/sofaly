@@ -16,4 +16,11 @@
     <string name="browser_reader_empty">Deze pagina heeft geen leesbare tekst</string>
     <string name="browser_clean">Pagina opruimen</string>
     <string name="browser_clean_none">Niets op te ruimen op deze pagina</string>
+    <string name="browser_history">Geschiedenis</string>
+    <string name="browser_history_clear">Geschiedenis wissen</string>
+    <string name="browser_history_empty">Nog geen pagina\'s bezocht</string>
+    <string name="browser_kids_title">Site niet toegestaan</string>
+    <string name="browser_kids_msg">%1$s staat niet op de lijst die de ouders hebben toegestaan.</string>
+    <string name="browser_kids_allow">Toestaan (ouders)</string>
+    <string name="browser_kids_pin">Ouder-pincode om deze site toe te staan</string>
 </resources>

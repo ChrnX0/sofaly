@@ -16,4 +16,11 @@
     <string name="browser_reader_empty">Trang này không có văn bản để đọc</string>
     <string name="browser_clean">Dọn trang</string>
     <string name="browser_clean_none">Không có gì để dọn trên trang này</string>
+    <string name="browser_history">Lịch sử</string>
+    <string name="browser_history_clear">Xóa lịch sử</string>
+    <string name="browser_history_empty">Chưa truy cập trang nào</string>
+    <string name="browser_kids_title">Trang web chưa được cho phép</string>
+    <string name="browser_kids_msg">%1$s không có trong danh sách phụ huynh đã cho phép.</string>
+    <string name="browser_kids_allow">Cho phép (phụ huynh)</string>
+    <string name="browser_kids_pin">Mã PIN của phụ huynh để cho phép trang này</string>
 </resources>

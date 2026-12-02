@@ -16,4 +16,11 @@
     <string name="browser_reader_empty">لا يوجد نص قابل للقراءة في هذه الصفحة</string>
     <string name="browser_clean">تنظيف الصفحة</string>
     <string name="browser_clean_none">لا يوجد ما يمكن تنظيفه في هذه الصفحة</string>
+    <string name="browser_history">السجل</string>
+    <string name="browser_history_clear">مسح السجل</string>
+    <string name="browser_history_empty">لم تتم زيارة أي صفحة بعد</string>
+    <string name="browser_kids_title">الموقع غير مسموح</string>
+    <string name="browser_kids_msg">%1$s غير موجود في القائمة التي سمح بها الوالدان.</string>
+    <string name="browser_kids_allow">السماح (الوالدان)</string>
+    <string name="browser_kids_pin">رمز PIN للوالدين للسماح بهذا الموقع</string>
 </resources>
