@@ -5,13 +5,12 @@ import android.app.Activity
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
-import android.content.Intent
 import android.util.Log
 import br.paulo.tvlauncher.family.HospedeRegras
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.PinNaTela
 import br.paulo.tvlauncher.panel.PainelArmazem
-import br.paulo.tvlauncher.panel.PainelControle
+import br.paulo.tvlauncher.privilege.AppDataClear
 import java.util.TimeZone
 
 /**
@@ -22,7 +21,7 @@ import java.util.TimeZone
  * Tudo nas prefs "modo_visita" (vão só no backup completo cifrado, como a senha do Wi-Fi das visitas).
  *
  * A limpeza ([encerrarEstadia]) apaga os dados dos apps de streaming: com Device Owner pelo DevicePolicyManager
- * (PainelControle.limparDados), sem ele pelo shell próprio (`pm clear`). Roda na hora da saída marcada (alarme) ou
+ * (AppDataClear.clear), sem ele pelo shell próprio (`pm clear`). Roda na hora da saída marcada (alarme) ou
  * pelo botão "Encerrar estadia agora". Depois, o próximo hóspede vê as boas-vindas na primeira HOME.
  */
 object ModoHospede {
@@ -109,7 +108,7 @@ object ModoHospede {
     }
 
     private fun pendente(ctx: Context) = PendingIntent.getBroadcast(ctx, 7301,
-        Intent(ctx, HospedeReceiver::class.java).setAction(ACAO_SAIDA),
+        TvScreens.intent(ctx, TvScreens.GUEST_RECEIVER).setAction(ACAO_SAIDA),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
     /** Agenda (ou cancela) o alarme da saída. Chamado ao mudar algo e a cada processo novo (atualizar apaga alarmes). */
@@ -176,7 +175,7 @@ object ModoHospede {
         for (p in paraLimpar(app)) {
             // Com dono, os apps de fábrica (YouTube, Netflix) também: antes o limparDados os recusava e o próximo
             // hóspede achava a conta do anterior. Se o Android recusar, tenta o pm clear pelo shell.
-            val erro = (if (dono) PainelControle.limparDados(app, p, deSistemaTambem = true) else "sem dono")
+            val erro = (if (dono) AppDataClear.clear(app, p, deSistemaTambem = true) else "sem dono")
                 ?.let { e -> if (TvShell.run(app, "pm clear $p", 30_000)?.contains("Success") == true) null else if (dono) e else "shell" }
             if (erro == null) ok++ else falhas += "$p ($erro)"
         }

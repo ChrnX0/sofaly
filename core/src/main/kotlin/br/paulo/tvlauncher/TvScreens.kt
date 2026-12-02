@@ -69,8 +69,11 @@ object TvScreens {
     const val REMINDER_RECEIVER = "LembreteReceiver"
     /** Presença (quem está em casa): o alarme periódico da Presenca.agendar. */
     const val PRESENCE_RECEIVER = "PresencaReceiver"
+    /** Modo hóspede: o alarme da hora da saída (ModoHospede.agendar), que limpa os apps e encerra a estadia. */
+    const val GUEST_RECEIVER = "HospedeReceiver"
     val RECEIVERS = listOf(SHUTDOWN_RECEIVER, LISTEN_COMMAND_RECEIVER, ADGUARD_PAUSE_RECEIVER, RETROSPECTIVE_RECEIVER, TRIGGER_RECEIVER,
-        PROFILE_SCHEDULE_RECEIVER, ROUTINE_RECEIVER, RECORDING_RECEIVER, CARE_RECEIVER, REMINDER_RECEIVER, PRESENCE_RECEIVER)
+        PROFILE_SCHEDULE_RECEIVER, ROUTINE_RECEIVER, RECORDING_RECEIVER, CARE_RECEIVER, REMINDER_RECEIVER, PRESENCE_RECEIVER,
+        GUEST_RECEIVER)
 
     /** Serviços do manifesto, pelo mesmo nome de classe. O ouvinte de notificações (TvNotifications.component). */
     const val NOTIFICATION_LISTENER = "OuvinteNotificacoes"

@@ -1,8 +1,6 @@
 package br.paulo.tvlauncher.panel
 
-import br.paulo.tvlauncher.AppIdentity
 import android.accessibilityservice.AccessibilityService
-import android.app.admin.DevicePolicyManager
 import android.app.usage.StorageStatsManager
 import android.app.usage.UsageStatsManager
 import android.content.Context
@@ -191,26 +189,6 @@ object PainelControle {
         if (PainelApps.protegido(ctx, pacote)) return "este app não se para pelo painel (o sistema ou o launcher dependem dele)"
         if (!ChecagensPainel.pacoteValido(pacote)) return "pacote inválido"
         return shell(ctx, "am force-stop $pacote")
-    }
-
-    /** Apaga os dados do app (login, configurações, downloads dele), como "Limpar dados". Sem volta. Só app instalado. */
-    fun limparDados(ctx: Context, pacote: String, deSistemaTambem: Boolean = false): String? {
-        if (PainelApps.protegido(ctx, pacote)) return "este app é protegido"
-        val ai = try { ctx.packageManager.getApplicationInfo(pacote, 0) } catch (e: Exception) { return "app não encontrado" }
-        // [deSistemaTambem]: a saída do hóspede limpa YouTube/Netflix de fábrica (são apps de sistema no Google TV);
-        // o painel continua recusando. PainelApps.protegido acima segura os essenciais nos dois casos.
-        if (!deSistemaTambem && ai.flags and android.content.pm.ApplicationInfo.FLAG_SYSTEM != 0) return "app do sistema: limpe pelas Configurações da TV"
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return "Android antigo demais"
-        if (!TvOwner.isOwner(ctx)) return "o launcher não é mais o dono do aparelho (Device Owner)"
-        val pronto = CountDownLatch(1)
-        var ok = false
-        try {
-            ctx.getSystemService(DevicePolicyManager::class.java).clearApplicationUserData(
-                AppIdentity.admin(ctx), pacote, executor
-            ) { _, sucesso -> ok = sucesso; pronto.countDown() }
-        } catch (e: Exception) { return "o Android recusou: ${e.javaClass.simpleName}" }
-        if (!pronto.await(30, TimeUnit.SECONDS)) return "o Android não respondeu em 30 s"
-        return if (ok) null else "o Android recusou"
     }
 
     // ---------------------------------------------------------------- uso e espaço
