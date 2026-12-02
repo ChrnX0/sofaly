@@ -16,5 +16,6 @@ class TravaCartaoTvTest {
         assertTrue(TravaCartaoTv.repetida("a", "a", 1_500, 0))
         assertFalse(TravaCartaoTv.repetida("a", "a", 2_500, 0))
         assertFalse(TravaCartaoTv.repetida("b", "a", 100, 0))
+        assertFalse(TravaCartaoTv.repetida("a", null, 100, 0))   // a tela inicial voltou no meio: abertura nova (caça 02/12/2026)
     }
 }

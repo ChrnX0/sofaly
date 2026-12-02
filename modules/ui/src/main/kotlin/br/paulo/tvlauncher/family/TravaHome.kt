@@ -2,12 +2,14 @@ package br.paulo.tvlauncher.family
 
 import br.paulo.tvlauncher.TvNotice
 import android.app.Activity
+import android.content.Context
 import android.text.InputType
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.FrameLayout
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.settings.Extras
@@ -41,24 +43,48 @@ object TravaHome {
 
 /**
  * Caixa de PIN reutilizável. [familia] = true para o que se destrava na frente da criança: aí vale também o PIN das
- * crianças (ideia 34, [PainelArmazem.conferirPinNaTv]); false = só o do painel (o que administra a TV).
+ * crianças (ideia 34, [PainelArmazem.conferirPinFamilia]); false = só o do painel (o que administra a TV).
  * Confere fora da thread da tela: o PBKDF2 passa de 1 s na TV.
+ * Conta os erros com a espera crescente das Configurações (TentativasPin, prefs "config_pin"; caça 02/12/2026): antes
+ * dava para tentar PINs sem fim nas chaves da família (hora de dormir, tempo de tela, trava da HOME). Um contador só
+ * para todos que chamam, com o PIN dos pais ou o da família; só o dos pais zera (o da família passa sem zerar).
  */
 object PinTv {
+    /** Quanto falta para poder tentar o PIN de novo (0 = pode já). */
+    fun esperaMs(ctx: Context): Long = PinCounter.waitMs(ctx, Prefs.CONFIG_PIN)
+
+    private fun avisarEspera(act: Activity, titulo: String, ms: Long) =
+        TvNotice.quick(act, titulo, act.getString(R.string.player_pin_espere, TentativasPin.minutos(ms)), 5)
+
     /**
      * [aoCancelar]: chamado quando a pessoa sai sem digitar (Cancelar ou VOLTAR), para quem esperava a resposta não
-     * ficar preso em "Verificando…" (revisão de 01/12/2026). [resultado] só vem quando houve um PIN para conferir.
+     * ficar preso em "Verificando…" (revisão de 01/12/2026), e também quando ainda falta esperar depois de errar
+     * demais (avisa e nem abre a caixa). [resultado] só vem quando houve um PIN para conferir.
      */
     fun pedir(act: Activity, titulo: String, familia: Boolean = false, aoCancelar: (() -> Unit)? = null, resultado: (Boolean) -> Unit) {
+        val espera = esperaMs(act)
+        if (espera > 0) { avisarEspera(act, titulo, espera); aoCancelar?.invoke(); return }
         val campo = EditText(act).apply {
             inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
             isSingleLine = true
+            contentDescription = titulo   // PIN não é lido: o leitor de tela diz o que se pede
         }
         val conferir = {
             val pin = campo.text.toString()
             Fundo.rodar {
-                val certo = if (familia) PainelArmazem.conferirPinNaTv(act, pin) else PainelArmazem.conferirPin(act, pin)
-                act.runOnUiThread { if (!act.isDestroyed) resultado(certo) }
+                // O dos pais primeiro: só ele zera o contador (TentativasPin.conferido). O das crianças vale aqui, mas
+                // não pode zerar a espera que também protege o PIN dos pais (revisão de 02/12/2026).
+                val dosPais = PainelArmazem.conferirPin(act, pin)
+                val daFamilia = !dosPais && familia && PainelArmazem.temPinFamilia(act) && PainelArmazem.conferirPinFamilia(act, pin)
+                // Grava antes de voltar à tela: fechar a tela logo depois de errar não pode apagar o erro. null = a espera
+                // começou depois que a caixa abriu: nenhum PIN vale (nem o certo), e o aviso diz quanto falta.
+                val certo = PinCounter.checked(act, Prefs.CONFIG_PIN, dosPais, daFamilia) != null && (dosPais || daFamilia)
+                act.runOnUiThread {
+                    if (act.isDestroyed) return@runOnUiThread
+                    resultado(certo)
+                    val falta = esperaMs(act)
+                    if (!certo && falta > 0) avisarEspera(act, titulo, falta)   // depois do aviso de quem chamou: fica este
+                }
             }
         }
         val moldura = FrameLayout(act).apply {

@@ -10,6 +10,7 @@ import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.resources.R
+import br.paulo.tvlauncher.family.PinCounter
 import br.paulo.tvlauncher.family.TentativasPin
 import br.paulo.tvlauncher.panel.PainelArmazem
 
@@ -19,14 +20,9 @@ import br.paulo.tvlauncher.panel.PainelArmazem
  */
 class PlayerJanelas(private val act: Activity) {
     private val tema = android.R.style.Theme_DeviceDefault_Dialog_Alert
-    // Erros do PIN guardados em preferência (player-11): reabrir a janela ou o player não zera mais. Preferência basta:
-    // todas as telas que usam esta janela (player, Filmes, Séries) rodam no mesmo processo (":player").
-    private val prefsPin by lazy { act.getSharedPreferences("player_pin", Activity.MODE_PRIVATE) }
-
-    private fun lerTentativas() = TentativasPin.Estado(prefsPin.getInt("erros", 0), prefsPin.getLong("ate", 0), prefsPin.getLong("ultimo", 0))
-    private fun gravarTentativas(e: TentativasPin.Estado) =
-        prefsPin.edit().putInt("erros", e.erros).putLong("ate", e.bloqueadoAte).putLong("ultimo", e.ultimoErro).apply()
-            .also { br.paulo.tvlauncher.family.PinTrail.saved(act, "player_pin", e) }   // a Sofy confere se o contador volta para trás
+    // Erros do PIN guardados em preferência (player-11, PinCounter): reabrir a janela ou o player não zera mais.
+    // Preferência basta: todas as telas que usam esta janela (player, Filmes, Séries) rodam no mesmo processo (":player").
+    private companion object { const val AREA_PIN = "player_pin" }
 
     /** Pede o termo de busca. `aoBuscar` recebe o texto já sem espaços nas pontas (vazio = desistiu). */
     fun buscar(ultimo: String, aoBuscar: (String) -> Unit) {
@@ -88,24 +84,30 @@ class PlayerJanelas(private val act: Activity) {
      */
     fun pedirPin(aoLiberar: () -> Unit, aviso: (String) -> Unit) {
         if (!PainelArmazem.temPin(act)) { aviso(act.getString(R.string.player_pin_sem)); aoLiberar(); return }
-        val espera = TentativasPin.espera(lerTentativas(), System.currentTimeMillis())
+        val espera = PinCounter.waitMs(act, AREA_PIN)
         if (espera > 0) { aviso(act.getString(R.string.player_pin_espere, TentativasPin.minutos(espera))); return }
         val campo = EditText(act).apply {
             hint = act.getString(R.string.player_pin_dica)
             inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
             isSingleLine = true
+            contentDescription = hint   // PIN não é lido: o leitor de tela diz o nome do campo
         }
         val conferir = {
             // PBKDF2 com 100 mil voltas: pode passar de 1 s nesta TV, então roda fora da thread da tela.
             val pin = campo.text.toString()
             Fundo.rodar {
-                val certo = PainelArmazem.conferirPinNaTv(act, pin)
+                // O dos pais primeiro: só ele zera o contador (TentativasPin.conferido, como no PinTv). O das crianças
+                // libera, mas não zera: senão a criança que sabe o PIN da família zerava a espera e ia chutando o dos
+                // pais sem fim (revisão de 02/12/2026).
+                val dosPais = PainelArmazem.conferirPin(act, pin)
+                val daFamilia = !dosPais && PainelArmazem.temPinFamilia(act) && PainelArmazem.conferirPinFamilia(act, pin)
+                // Grava antes de voltar à tela: fechar o player logo depois de errar não pode apagar o erro. null = a
+                // espera começou depois que a caixa abriu: nenhum PIN vale (nem o certo), e o aviso diz quanto falta.
+                val aceito = PinCounter.checked(act, AREA_PIN, dosPais, daFamilia) != null
                 act.runOnUiThread {
                     if (act.isDestroyed) return@runOnUiThread
-                    if (certo) { gravarTentativas(TentativasPin.acertou()); aoLiberar(); return@runOnUiThread }
-                    val e = TentativasPin.errou(lerTentativas(), System.currentTimeMillis())
-                    gravarTentativas(e)
-                    val falta = TentativasPin.espera(e, System.currentTimeMillis())
+                    if (aceito && (dosPais || daFamilia)) { aoLiberar(); return@runOnUiThread }
+                    val falta = PinCounter.waitMs(act, AREA_PIN)
                     aviso(if (falta > 0) act.getString(R.string.player_pin_espere, TentativasPin.minutos(falta)) else act.getString(R.string.player_pin_errado))
                 }
             }

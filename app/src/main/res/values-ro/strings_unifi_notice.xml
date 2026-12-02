@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unifi_new_device">Dispozitiv nou în rețea</string>
+    <plurals name="unifi_new_devices">
+        <item quantity="one">%1$d dispozitiv nou în rețea</item>
+        <item quantity="few">%1$d dispozitive noi în rețea</item>
+        <item quantity="other">%1$d de dispozitive noi în rețea</item>
+    </plurals>
+    <string name="unifi_and_more">și încă %1$d</string>
+</resources>

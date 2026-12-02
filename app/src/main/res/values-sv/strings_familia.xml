@@ -27,4 +27,5 @@
     <string name="tm_crono_comecou">Tidtagaruret startat: det visas på startskärmen</string>
     <string name="tm_crono_marcou">Tidtagaruret stoppat vid %1$s</string>
     <string name="som_canal">Senaste direkt-tv-kanalen</string>
+    <string name="tela_relogio_sem_dono">Utan Device Owner är tv:ns klocka inte låst: ändrar man datum eller tid kan det kringgås</string>
 </resources>

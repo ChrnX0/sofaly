@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unifi_new_device">网络中有新设备</string>
+    <plurals name="unifi_new_devices">
+        <item quantity="other">网络中有 %1$d 台新设备</item>
+    </plurals>
+    <string name="unifi_and_more">还有 %1$d 台</string>
+</resources>

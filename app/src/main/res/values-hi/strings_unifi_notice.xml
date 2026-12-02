@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unifi_new_device">नेटवर्क पर नया डिवाइस</string>
+    <plurals name="unifi_new_devices">
+        <item quantity="one">नेटवर्क पर %1$d नया डिवाइस</item>
+        <item quantity="other">नेटवर्क पर %1$d नए डिवाइस</item>
+    </plurals>
+    <string name="unifi_and_more">और %1$d</string>
+</resources>

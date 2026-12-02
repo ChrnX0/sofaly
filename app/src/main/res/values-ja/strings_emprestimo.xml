@@ -23,4 +23,7 @@
     <string name="emd_pedido_texto">「許可」すると、アプリはアプリの非表示やブロック、TV の権限やルールの変更ができますが、ランチャーを所有者から外したり TV を初期化したりはできません。「フル権限」はアプリをランチャーとして動かし、そのデータを読めるようにします: 完全に信頼できるアプリだけにしてください。ウェブパネルから取り消せます。「フル権限」のアプリはランチャーにできることは何でもでき、TV の初期化もできます。</string>
     <string name="emd_total">フル権限</string>
     <string name="emd_pin_total">フル権限: アプリはランチャーにできることは何でもでき、TV の初期化もできます。パネル PIN</string>
+    <string name="emp_so_controle">これを確定できるのは TV のリモコンのボタンだけです。</string>
+    <string name="emp_adb_pin_titulo">パネル PIN を置き換えますか？</string>
+    <string name="emp_adb_pin_texto">adb から送られたコマンドがパネル PIN を置き換えようとしています。自分で送った場合のみ許可してください。</string>
 </resources>

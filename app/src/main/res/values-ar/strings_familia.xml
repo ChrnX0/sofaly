@@ -27,4 +27,5 @@
     <string name="tm_crono_comecou">بدأت ساعة الإيقاف: تظهر في الشاشة الرئيسية</string>
     <string name="tm_crono_marcou">توقفت ساعة الإيقاف عند %1$s</string>
     <string name="som_canal">آخر قناة في التلفزيون المباشر</string>
+    <string name="tela_relogio_sem_dono">بدون مالك الجهاز (Device Owner) لا تُقفل ساعة التلفزيون: تغيير التاريخ أو الوقت قد يتجاوز هذا القيد</string>
 </resources>

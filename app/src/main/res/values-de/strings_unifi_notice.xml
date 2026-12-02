@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unifi_new_device">Neues Gerät im Netzwerk</string>
+    <plurals name="unifi_new_devices">
+        <item quantity="one">%1$d neues Gerät im Netzwerk</item>
+        <item quantity="other">%1$d neue Geräte im Netzwerk</item>
+    </plurals>
+    <string name="unifi_and_more">und %1$d weitere</string>
+</resources>

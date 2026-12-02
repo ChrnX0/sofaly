@@ -55,19 +55,34 @@ object Compartilhar {
     }
 
     /**
-     * Nome que a TV aceita (ChecagensPainel.nomeArquivoValido): sem barra, sem caractere de controle, até 200 letras.
-     * Sem extensão, ganha a do tipo do arquivo. Nada sobrando vira "arquivo".
+     * Nome que a TV aceita (ChecagensPainel.nomeArquivoValido): sem barra, sem caractere de controle, só o que o XML 1.0
+     * aceita (a TV recusa U+FFFE, U+FFFF e metade solta de par substituto desde 02/12/2026) e até 200 letras (contadas
+     * em UTF-16, como a TV conta). Sem extensão, ganha a do tipo do arquivo. Nada sobrando vira "arquivo".
      */
     fun nomeSeguro(nome: String?, mime: String?): String {
-        var n = (nome ?: "").map { if (it == '/' || it == '\\' || it.code < 0x20 || it.code == 0x7f) '_' else it }
-            .joinToString("").trim().trimStart('.')
+        val sb = StringBuilder()
+        // Por código (não por Char): um emoji é um par substituto e passa inteiro; a metade solta vira "_".
+        (nome ?: "").codePoints().forEach { c -> sb.appendCodePoint(if (c == '/'.code || c == '\\'.code || !xmlAceita(c)) '_'.code else c) }
+        var n = sb.toString().trim().trimStart('.')
         if (n.isEmpty()) n = "arquivo"
         if (!n.contains('.')) EXT_DO_MIME[mime?.lowercase()]?.let { n = "$n.$it" }
         if (n.length > 200) {
-            val ext = n.substringAfterLast('.', "").take(10)
-            n = if (ext.isEmpty()) n.take(200) else n.take(199 - ext.length) + "." + ext
+            val ext = cortar(n.substringAfterLast('.', ""), 10)
+            n = if (ext.isEmpty()) cortar(n, 200) else cortar(n, 199 - ext.length) + "." + ext
         }
         return n
+    }
+
+    /** O código cabe na regra Char do XML 1.0, sem controles nem DEL (a mesma conta da TV, DavLogica.xmlAceita + nomeArquivoValido)? */
+    private fun xmlAceita(c: Int): Boolean =
+        c in 0x20..0xD7FF && c != 0x7f || c in 0xE000..0xFFFD || c in 0x10000..0x10FFFF
+
+    /** Os primeiros [max] Chars de [s] sem partir um par substituto (a metade alta sozinha no fim a TV recusaria). */
+    private fun cortar(s: String, max: Int): String {
+        if (s.length <= max) return s
+        var k = max
+        if (k > 0 && s[k - 1].isHighSurrogate()) k--
+        return s.substring(0, k)
     }
 
     /** "foto.jpg" → "foto (2).jpg", "foto (3).jpg"... para não apagar o que já está na TV (o envio dá 409). */

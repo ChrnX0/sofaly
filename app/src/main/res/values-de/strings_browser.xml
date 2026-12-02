@@ -25,6 +25,7 @@
     <string name="browser_kids_pin">Eltern-PIN zum Freigeben dieser Website</string>
     <string name="browser_insecure">Nicht sicher · %1$s</string>
     <string name="browser_ssl_error">%1$s: Zertifikat ungültig, Seite blockiert</string>
+    <string name="browser_page_crashed">%1$s funktioniert nicht mehr (zu schwer für den Fernseher)</string>
     <string name="browser_send_phone">Ans Handy senden</string>
     <string name="browser_send_phone_msg">Richte die Handykamera auf den Code, um %1$s dort zu öffnen.</string>
     <string name="browser_send_phone_none">Öffne zuerst eine Webseite</string>

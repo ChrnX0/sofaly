@@ -22,9 +22,6 @@ object PerfilCriancaTv {
     private const val PREFS = Prefs.LAUNCHER
     private const val CHAVE_CRIANCAS = "perfis_crianca"
     private const val CHAVE_ANTES = "crianca_antes"
-    /** As mesmas tentativas do PIN das Configurações (TentativasPin): errar aqui também conta lá, e vice-versa. */
-    private const val PREFS_PIN = Prefs.CONFIG_PIN
-
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     fun criancas(ctx: Context): Set<String> = HashSet(prefs(ctx).getStringSet(CHAVE_CRIANCAS, emptySet()) ?: emptySet())
@@ -132,24 +129,18 @@ object PerfilCriancaTv {
     /**
      * O PIN do painel (o dos pais; o das crianças não vale aqui), com as mesmas tentativas das Configurações
      * (TentativasPin, preferências "config_pin"): do 5º erro em diante, espera crescente. Também pula a pausa do modo
-     * infantil (KidsBreakTv.pular).
+     * infantil (KidsBreakTv.pular). Quem conta os erros é o [PinTv.pedir] (caça 02/12/2026: um contador só para toda
+     * caixa de PIN); aqui fica o "espere" antes de abrir, porque quem chama espera a resposta (false).
      */
     fun pedirPinPais(act: Activity, titulo: String, resultado: (Boolean) -> Unit) {
-        val p = act.getSharedPreferences(PREFS_PIN, Context.MODE_PRIVATE)
-        fun ler() = TentativasPin.Estado(p.getInt("erros", 0), p.getLong("ate", 0), p.getLong("ultimo", 0))
-        fun gravar(e: TentativasPin.Estado) = p.edit().putInt("erros", e.erros).putLong("ate", e.bloqueadoAte).putLong("ultimo", e.ultimoErro).apply()
-            .also { PinTrail.saved(act, PREFS_PIN, e) }   // a Sofy confere se o contador volta para trás
-        val espera = TentativasPin.espera(ler(), System.currentTimeMillis())
+        val espera = PinTv.esperaMs(act)
         if (espera > 0) {
             TvNotice.quick(act, titulo, act.getString(R.string.player_pin_espere, TentativasPin.minutos(espera)), 5)
             resultado(false); return
         }
         PinTv.pedir(act, titulo, familia = false) { certo ->
-            if (certo) gravar(TentativasPin.acertou())
-            else {
-                gravar(TentativasPin.errou(ler(), System.currentTimeMillis()))
-                TvNotice.quick(act, titulo, act.getString(R.string.player_pin_errado), 4)
-            }
+            // Errou e entrou na espera: o PinTv já avisa quanto falta.
+            if (!certo && PinTv.esperaMs(act) == 0L) TvNotice.quick(act, titulo, act.getString(R.string.player_pin_errado), 4)
             resultado(certo)
         }
     }

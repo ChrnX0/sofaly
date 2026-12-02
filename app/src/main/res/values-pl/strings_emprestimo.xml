@@ -23,4 +23,7 @@
     <string name="emd_pedido_texto">Z „Zezwól” aplikacja może ukrywać i blokować aplikacje oraz zmieniać uprawnienia i reguły telewizora, ale nigdy nie odbierze launcherowi roli właściciela ani nie wyczyści telewizora. „Pełna moc” pozwala aplikacji działać jako launcher i czytać jego dane: tylko dla aplikacji, którym w pełni ufasz. Możesz to cofnąć w panelu WWW. Z „Pełną mocą” aplikacja może wszystko, co launcher, nawet wyczyścić telewizor.</string>
     <string name="emd_total">Pełna moc</string>
     <string name="emd_pin_total">PEŁNA MOC: aplikacja może wszystko, co launcher, nawet wyczyścić telewizor. PIN panelu</string>
+    <string name="emp_so_controle">Potwierdzić to może tylko przycisk pilota telewizora.</string>
+    <string name="emp_adb_pin_titulo">Zastąpić PIN panelu?</string>
+    <string name="emp_adb_pin_texto">Polecenie wysłane przez adb chce zastąpić PIN panelu. Zezwól tylko, jeśli wysłałeś je sam.</string>
 </resources>

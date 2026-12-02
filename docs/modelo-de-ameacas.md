@@ -65,6 +65,37 @@ do leitor e jogava fora o guia inteiro. Corrigido no mesmo commit (vale como arq
   leitura trata isso (próxima rodada do fuzz).
 - Teste de invasão feito por gente de fora: ver abaixo.
 
+## Riscos aceitos
+
+- **Hora da TV depois de reiniciar, sem Device Owner (revisão de 02/12/2026).** A cota do tempo de tela
+  (`TempoTela.refAoSubir`, em `Familia.kt`) e o esquecimento dos erros de PIN (`TentativasPin.normalizar`) contam o
+  tempo com a TV desligada pela hora do sistema, até 16 h por reinício (hora para trás não conta). Sem o dono o relógio
+  não fica travado (`TravaRelogio` só com Device Owner; o aviso `tela_relogio_sem_dono` nos Extras das Configurações diz isso, ao lado de hora de dormir e tempo de tela):
+  uma criança que religa a TV e adianta a hora manual ganha até 16 h por reinício na cota (pode virar o dia dela). Nos
+  erros de PIN o crédito da hora tem teto por sequência de erros, não por reinício: somando todos os reinícios desde o
+  último erro, a hora da TV dá no máximo 16 h (`TentativasPin.Estado.credito`, zera ao errar de novo, esquecer ou
+  acertar). Esquecer os erros pede então pelo menos 8 h de `elapsedRealtime` depois do último erro, com quantos
+  reinícios forem (`creditoDaHoraDaTvTemTetoPorSequenciaDeErros`). Antes o teto era por reinício e só valia com espera
+  ativa: com 4 erros, ou logo depois de cumprir a espera, dois reinícios com a data 16 h à frente esqueciam os erros e
+  dava para chutar o PIN sem fim (umas 1700 vezes por dia, simulado). A espera ativa nunca encurta nem some por causa
+  da hora: recomeça do boot com o que faltava (`reiniciosSeguidosComDataAdiantadaNaoZeramAEspera`), e enquanto ela
+  corre nenhum PIN vale, nem numa caixa aberta antes de ela começar (`PinCounter.checked` devolve null sem contar).
+  O que sobra: adiantar a data esquece os erros depois de 8 h de TV ligada em vez de 24 h, e cada rodada dá 5
+  tentativas livres de novo. Simulado (`ataqueComReiniciosTemTeto`, 7 dias, rajadas de 1 a 20 chutes e reinícios com a
+  data 16 h à frente): no máximo umas 30 tentativas por dia, contra umas 25 só esperando o bloqueio de 1 h. Custo para
+  quem é honesto: o tempo ligada num boot anterior depois da última caixa de PIN aberta conta só dentro das mesmas 16 h,
+  então depois de duas noites seguidas com pouco uso os erros podem ser esquecidos algumas horas mais tarde.
+  Não corrigido: o player ("player_pin") e as Configurações/caixas de PIN da TV ("config_pin") têm contadores
+  separados, mas conferem o mesmo PIN dos pais; somando os dois, a criança tem o dobro das tentativas (umas 60 por dia
+  no pior caso). Juntar os dois mexe no rastro da Sofy e nas preferências de TVs instaladas: fica para outra revisão.
+  Voltar para uma versão anterior e errar lá não estraga o contador: só esta versão grava a cópia "ultimo_v2", e
+  quando ela não bate com "ultimo" o estado é lido como antigo (conservador, a espera recomeça inteira). Estado gravado
+  por uma versão anterior (só a hora da TV) com o último erro mais de um dia antes é esquecido na conversão (a criança
+  não cria esse formato).
+  Sem essa janela, uma TV desligada da tomada toda noite atrasava a cota em horas e nunca esquecia os erros de PIN,
+  com o bloqueio chegando a 1 h até para quem só errou o PIN da família. Com o dono, a hora automática travada fecha
+  isso.
+
 ## Teste de invasão profissional (decisão do Paulo)
 
 Escopo sugerido: APK (Android TV) + painel web (8080/8444) + WebDAV + MTP + MCP/túnel + providers Dhizuku/plugins,

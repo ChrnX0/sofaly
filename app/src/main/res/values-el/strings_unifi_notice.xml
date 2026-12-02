@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unifi_new_device">Νέα συσκευή στο δίκτυο</string>
+    <plurals name="unifi_new_devices">
+        <item quantity="one">%1$d νέα συσκευή στο δίκτυο</item>
+        <item quantity="other">%1$d νέες συσκευές στο δίκτυο</item>
+    </plurals>
+    <string name="unifi_and_more">και %1$d ακόμη</string>
+</resources>

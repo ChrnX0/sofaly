@@ -42,6 +42,35 @@ class CompartilharTest {
         assertEquals(200, longo.length); assertTrue(longo.endsWith(".mp4"))
     }
 
+    /** O que o XML 1.0 não aceita a TV recusa (400, 02/12/2026): o celular troca por "_" antes de mandar. */
+    @Test fun nomeSeguroForaDoXml() {
+        assertEquals("a_b.mp4", Compartilhar.nomeSeguro("a\uFFFFb.mp4", null))
+        assertEquals("a_b.mp4", Compartilhar.nomeSeguro("a\uFFFEb.mp4", null))
+        assertEquals("meia_.txt", Compartilhar.nomeSeguro("meia\uD83C.txt", null))
+        assertEquals("_solta.txt", Compartilhar.nomeSeguro("\uDF89solta.txt", null))
+        assertEquals("a_b.txt", Compartilhar.nomeSeguro("a\tb.txt", null))
+        assertEquals("festa \uD83C\uDF89.jpg", Compartilhar.nomeSeguro("festa \uD83C\uDF89.jpg", null))   // emoji inteiro passa
+        assertEquals("a\uFFFDb.jpg", Compartilhar.nomeSeguro("a\uFFFDb.jpg", null))
+    }
+
+    /** O corte nos 200 não parte um emoji ao meio (a metade alta sozinha no fim a TV recusaria). */
+    @Test fun nomeSeguroCorteNaoPartePar() {
+        val emoji = "\uD83C\uDF89"
+        // sem extensão: o 200º Char seria a metade alta do emoji
+        val semExt = Compartilhar.nomeSeguro("a".repeat(199) + emoji + "b".repeat(50), null)
+        assertEquals("a".repeat(199), semExt)
+        // com extensão: corte em 199 - 3 = 196 cai no meio do emoji
+        val comExt = Compartilhar.nomeSeguro("a".repeat(195) + emoji + "b".repeat(50) + ".mp4", null)
+        assertEquals("a".repeat(195) + ".mp4", comExt)
+        for (n in listOf(semExt, comExt)) {
+            assertTrue(n.length <= 200)
+            assertTrue(n.codePoints().noneMatch { it in 0xD800..0xDFFF })
+        }
+        // emoji que cabe inteiro fica
+        val cabe = Compartilhar.nomeSeguro("a".repeat(194) + emoji + "b".repeat(50) + ".mp4", null)
+        assertEquals("a".repeat(194) + emoji + ".mp4", cabe)
+    }
+
     @Test fun nomeLivreNaoApagaOQueJaEsta() {
         assertEquals("foto.jpg", Compartilhar.nomeLivre("foto.jpg", setOf("outra.jpg")))
         assertEquals("foto (2).jpg", Compartilhar.nomeLivre("foto.jpg", setOf("foto.jpg")))

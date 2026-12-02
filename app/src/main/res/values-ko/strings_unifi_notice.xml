@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unifi_new_device">네트워크에 새 기기</string>
+    <plurals name="unifi_new_devices">
+        <item quantity="other">네트워크에 새 기기 %1$d대</item>
+    </plurals>
+    <string name="unifi_and_more">외 %1$d대</string>
+</resources>

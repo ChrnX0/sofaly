@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unifi_new_device">Новий пристрій у мережі</string>
+    <plurals name="unifi_new_devices">
+        <item quantity="one">%1$d новий пристрій у мережі</item>
+        <item quantity="few">%1$d нові пристрої у мережі</item>
+        <item quantity="many">%1$d нових пристроїв у мережі</item>
+        <item quantity="other">%1$d нового пристрою у мережі</item>
+    </plurals>
+    <string name="unifi_and_more">і ще %1$d</string>
+</resources>

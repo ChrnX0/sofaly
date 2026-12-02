@@ -27,4 +27,5 @@
     <string name="tm_crono_comecou">स्टॉपवॉच शुरू: होम स्क्रीन पर दिखती है</string>
     <string name="tm_crono_marcou">स्टॉपवॉच %1$s पर रुकी</string>
     <string name="som_canal">आख़िरी लाइव TV चैनल</string>
+    <string name="tela_relogio_sem_dono">Device Owner के बिना टीवी की घड़ी लॉक नहीं होती: तारीख़ या समय बदलकर इसे टाला जा सकता है</string>
 </resources>

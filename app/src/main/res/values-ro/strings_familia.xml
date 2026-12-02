@@ -27,4 +27,5 @@
     <string name="tm_crono_comecou">Cronometru pornit: apare pe ecranul principal</string>
     <string name="tm_crono_marcou">Cronometru oprit la %1$s</string>
     <string name="som_canal">Ultimul canal TV live</string>
+    <string name="tela_relogio_sem_dono">Fără Device Owner ceasul televizorului nu este blocat: schimbarea datei sau a orei îl poate ocoli</string>
 </resources>

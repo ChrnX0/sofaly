@@ -25,6 +25,7 @@
     <string name="browser_kids_pin">PIN dos pais para liberar este site</string>
     <string name="browser_insecure">Não seguro · %1$s</string>
     <string name="browser_ssl_error">%1$s: certificado inválido, página bloqueada</string>
+    <string name="browser_page_crashed">%1$s parou de funcionar (pesada demais para a TV)</string>
     <string name="browser_send_phone">Mandar para o celular</string>
     <string name="browser_send_phone_msg">Aponte a câmera do celular para o código para abrir %1$s lá.</string>
     <string name="browser_send_phone_none">Abra uma página primeiro</string>

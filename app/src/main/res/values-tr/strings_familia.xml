@@ -27,4 +27,5 @@
     <string name="tm_crono_comecou">Kronometre başladı: Ana ekranda görünür</string>
     <string name="tm_crono_marcou">Kronometre %1$s’de durdu</string>
     <string name="som_canal">Son canlı TV kanalı</string>
+    <string name="tela_relogio_sem_dono">Device Owner olmadan TV\'nin saati kilitlenmez: tarihi veya saati değiştirerek bu aşılabilir</string>
 </resources>

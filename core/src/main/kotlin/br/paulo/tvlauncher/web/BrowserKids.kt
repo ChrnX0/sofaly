@@ -39,6 +39,64 @@ object BrowserKids {
         return sites.any { h == it || h.endsWith(".$it") }
     }
 
+    /**
+     * Quadro de dentro (iframe) de site fora da lista, no modo infantil (revisão 02/12/2026, achado F7). Porquê: o filtro só
+     * olhava a página principal; um site liberado que embute um portal de jogos ou vídeo de outro site abria esse quadro, a
+     * criança navegava dentro dele e o vídeo dele ia para o "Tocar no Sofaly". Para quê: o quadro de outro site não carrega
+     * (a tela devolve resposta vazia). Como: só pedido de documento ([isDocument]: o que o Chromium pede ao abrir um quadro)
+     * e só http/https; imagem, script e vídeo do próprio site liberado seguem (costumam vir de CDN com outro nome).
+     * Modo infantil desligado ou página principal: nunca (a principal tem o aviso com PIN no shouldOverrideUrlLoading).
+     */
+    fun blocksSubframe(kidsOn: Boolean, sites: Set<String>, url: String, isMainFrame: Boolean, headers: Map<String, String>?): Boolean {
+        if (!kidsOn || isMainFrame || !BrowserRules.allowed(url)) return false
+        if (!isDocument(headers)) return false
+        return !allows(sites, url)
+    }
+
+    /**
+     * O pedido é de uma página (documento HTML), não de imagem, script ou dados? Vale o "Accept" com text/html ou xhtml
+     * (o do Chromium ao abrir um quadro) ou o "Sec-Fetch-Dest" de quadro/documento; o nome do cabeçalho não diferencia
+     * maiúscula. Sem nenhum dos dois: não é página (bloquear aí quebraria imagens e scripts do site liberado).
+     */
+    fun isDocument(headers: Map<String, String>?): Boolean {
+        if (headers.isNullOrEmpty()) return false
+        fun valor(nome: String) = headers.entries.firstOrNull { it.key.equals(nome, true) }?.value?.lowercase().orEmpty()
+        val accept = valor("Accept")
+        if ("text/html" in accept || "application/xhtml+xml" in accept) return true
+        return valor("Sec-Fetch-Dest").trim() in setOf("iframe", "frame", "document")
+    }
+
+    // ---------------------------------------------------------------- modo infantil que muda com a tela aberta
+
+    /**
+     * O arquivo das regras dos pais (files/player/parental.json, o do ControleParental). Porquê (revisão 02/12/2026,
+     * achado F1): a rotina "hora das crianças", o painel no celular e o perfil da criança ligam o modo infantil no processo
+     * principal com o navegador aberto na frente, e o :browser só relia ao voltar à tela. O arquivo é trocado de uma vez
+     * (temporário + renomear), então a tela vigia a pasta e reage só a este nome (o temporário tem outro).
+     */
+    const val RULES_FILE = "parental.json"
+
+    /** O evento da pasta é o arquivo das regras (e não o temporário "parental.json.123.tmp" nem outro arquivo do player)? */
+    fun isRulesFile(name: String?): Boolean = name == RULES_FILE
+
+    /** O que fazer ao reler o modo infantil: [OFF] nada; [JUST_ON] limpar o histórico dos pais; [STILL_ON] só conferir a página. */
+    enum class Change { OFF, JUST_ON, STILL_ON }
+
+    fun change(before: Boolean, now: Boolean): Change = when {
+        !now -> Change.OFF
+        !before -> Change.JUST_ON
+        else -> Change.STILL_ON
+    }
+
+    /**
+     * O histórico das abas guardado quando o :browser morreu pode voltar? (revisão 02/12/2026) Porquê: o modo infantil pode
+     * ligar com o processo morto (o sistema o matou com o vídeo no player); ao recriar, a tela já nasce com ele ligado e o
+     * "acabou de ligar" nunca acontece, então o VOLTAR da criança andava pelas páginas dos pais. Volta só se o modo infantil
+     * está desligado agora ou já estava ligado quando o histórico foi guardado. Estado sem a marca ([savedKids] null, de uma
+     * versão anterior): no modo infantil não volta, o lado seguro.
+     */
+    fun keepSavedHistories(savedKids: Boolean?, kidsNow: Boolean): Boolean = !kidsNow || savedKids == true
+
     /** Libera o site do endereço (sem repetir, no máximo [MAX]); endereço sem site válido não muda nada. */
     fun add(sites: Set<String>, url: String): Set<String> {
         val h = host(url) ?: return sites

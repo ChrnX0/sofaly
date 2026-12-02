@@ -212,6 +212,7 @@ class BackupNoturnoActivity : Activity() {
         val campo = EditText(this).apply {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             isSingleLine = true
+            contentDescription = titulo   // senha não é lida: o leitor de tela diz o que se pede
         }
         val moldura = FrameLayout(this).apply { setPaddingRelative(dp(20), dp(8), dp(20), 0); addView(campo) }
         val d = CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert).setTitle(titulo).setView(moldura)

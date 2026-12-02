@@ -21,6 +21,9 @@ class LiveTvListActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         if (VigiaAtualizacao.fechada(this)) return
+        // Modo infantil: as lives são de emissoras de notícia, fora das categorias que os pais marcaram (caça
+        // 02/12/2026). O card some da HOME; quem chega por outro caminho (busca, voz) volta.
+        if (runCatching { br.paulo.tvlauncher.player.PlayerArmazem.parental(this).infantil }.getOrDefault(false)) { finish(); return }
         val (raiz, coluna) = Estilo.telaLista(this, getString(R.string.live_tv_title), getString(R.string.live_tv_sub))
         val estados = ArrayList<Pair<LiveChannels.Channel, TextView>>()
         for (c in LiveChannels.ALL) {

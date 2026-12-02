@@ -146,6 +146,7 @@ class ServicosFilmesActivity : Activity() {
                 hint = dica; setSingleLine(); textSize = Estilo.Leitura.ITEM
                 inputType = InputType.TYPE_CLASS_TEXT or if (senha) InputType.TYPE_TEXT_VARIATION_PASSWORD else InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
                 filters = arrayOf(android.text.InputFilter.LengthFilter(100))
+                if (senha) contentDescription = dica   // senha não é lida: o leitor de tela diz o nome do campo
             }
         }
         val caixa = LinearLayout(this).apply {

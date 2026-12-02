@@ -25,6 +25,7 @@
     <string name="browser_kids_pin">Rodičovský PIN pro povolení tohoto webu</string>
     <string name="browser_insecure">Nezabezpečeno · %1$s</string>
     <string name="browser_ssl_error">%1$s: neplatný certifikát, stránka zablokována</string>
+    <string name="browser_page_crashed">%1$s přestala fungovat (na televizi je příliš náročná)</string>
     <string name="browser_send_phone">Poslat do telefonu</string>
     <string name="browser_send_phone_msg">Namiřte fotoaparát telefonu na kód a otevřete tam %1$s.</string>
     <string name="browser_send_phone_none">Nejdřív otevřete webovou stránku</string>

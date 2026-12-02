@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unifi_new_device">Ny enhet på nettverket</string>
+    <plurals name="unifi_new_devices">
+        <item quantity="one">%1$d ny enhet på nettverket</item>
+        <item quantity="other">%1$d nye enheter på nettverket</item>
+    </plurals>
+    <string name="unifi_and_more">og %1$d til</string>
+</resources>

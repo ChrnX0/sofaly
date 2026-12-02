@@ -39,8 +39,9 @@ class PedidoDhizukuActivity : Activity() {
         if (pacote == null || pacote == packageName || DonoEmprestado.parado(this) != RegrasDono.Parado.NAO) return responder(false)
         if (DonoEmprestado.porUid(this, uid) != null) return responder(true)   // já autorizado: sem tela
         val ai = try { packageManager.getApplicationInfo(pacote, 0) } catch (_: Exception) { return responder(false) }
+        // Só o OK de um controle de verdade confirma (lending-F1, 02/12/2026): um app com o shell emprestado injeta teclas.
         fun permitir(total: Boolean) = PinNaTela.pedir(this,
-            getString(if (total) R.string.emd_pin_total else R.string.emp_pin_titulo)) {
+            getString(if (total) R.string.emd_pin_total else R.string.emp_pin_titulo), soControle = true) {
             if (respondido) return@pedir
             DonoEmprestado.autorizar(this, pacote, uid, total)
             responder(true)

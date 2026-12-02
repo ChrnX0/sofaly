@@ -27,4 +27,5 @@
     <string name="tm_crono_comecou">Stoppuhr gestartet: sie erscheint auf dem Startbildschirm</string>
     <string name="tm_crono_marcou">Stoppuhr angehalten bei %1$s</string>
     <string name="som_canal">Letzter Live-TV-Sender</string>
+    <string name="tela_relogio_sem_dono">Ohne Device Owner ist die Uhr des Fernsehers nicht gesperrt: Wer Datum oder Uhrzeit ändert, kann es umgehen</string>
 </resources>

@@ -47,6 +47,26 @@ object IdadesTmdb {
         return Filtro(r.idadeMax, r.infantis, duras, idades(ctx, serie))
     }
 
+    /**
+     * Os filmes que o modo infantil com idade máxima deixa ver, pela mesma regra da tela Filmes
+     * ([Classificacao.visivel]); null = o filtro por idade não está valendo (aí valem as categorias, VodFiltro).
+     * Caça 02/12/2026: a voz, a IA e a busca só tiravam as categorias e tocavam filme acima da idade numa categoria infantil.
+     */
+    fun filmesVisiveis(ctx: Context, filmes: List<Filme>): List<Filme>? {
+        val fi = filtro(ctx, filmes.map { it.grupo }, serie = false) ?: return null
+        return filmes.filter { f ->
+            Classificacao.visivel(f.grupo, InfoExternaCache.tmdbSemRede(ctx, f.chave, f.tmdb)?.let(fi.idades::get), fi.max, fi.infantis, fi.duras)
+        }
+    }
+
+    /** As séries, como [filmesVisiveis] (o id do TMDB como a tela Séries o acha). */
+    fun seriesVisiveis(ctx: Context, series: List<Serie>): List<Serie>? {
+        val fi = filtro(ctx, series.map { it.grupo }, serie = true) ?: return null
+        return series.filter { s ->
+            Classificacao.visivel(s.grupo, (s.tmdb ?: InfoExternaCache.guardado(ctx, s.chave)?.tmdb)?.let(fi.idades::get), fi.max, fi.infantis, fi.duras)
+        }
+    }
+
     // ---------------------------------------------------------------- catálogo inteiro de madrugada (16/11/2026)
     // Só pela abertura de Filmes (300 por vez), 21 mil filmes levavam ~70 aberturas: o "Até 12 anos" da Sala mostrava
     // 1 filme. Agora a manutenção da madrugada classifica tudo aos poucos. O TMDB limita a VELOCIDADE (~40 pedidos/s,

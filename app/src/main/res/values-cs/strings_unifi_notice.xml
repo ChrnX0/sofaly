@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unifi_new_device">Nové zařízení v síti</string>
+    <plurals name="unifi_new_devices">
+        <item quantity="one">%1$d nové zařízení v síti</item>
+        <item quantity="few">%1$d nová zařízení v síti</item>
+        <item quantity="many">%1$d nového zařízení v síti</item>
+        <item quantity="other">%1$d nových zařízení v síti</item>
+    </plurals>
+    <string name="unifi_and_more">a %1$d dalších</string>
+</resources>

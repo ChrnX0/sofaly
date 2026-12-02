@@ -24,4 +24,7 @@
     <string name="emd_pedido_texto">Với “Cho phép”, ứng dụng có thể ẩn và chặn ứng dụng, đổi quyền và quy tắc của TV, nhưng không bao giờ gỡ launcher khỏi vai trò chủ sở hữu hay xóa sạch TV. “Toàn quyền” cho ứng dụng chạy như launcher và đọc dữ liệu của nó: chỉ dành cho ứng dụng bạn hoàn toàn tin tưởng. Bạn có thể thu hồi trong bảng điều khiển web. Với “Toàn quyền”, ứng dụng làm được mọi điều launcher làm được, kể cả xóa sạch TV.</string>
     <string name="emd_total">Toàn quyền</string>
     <string name="emd_pin_total">TOÀN QUYỀN: ứng dụng làm được mọi điều launcher làm được, kể cả xóa sạch TV. PIN bảng điều khiển</string>
+    <string name="emp_so_controle">Chỉ một phím trên điều khiển TV mới xác nhận được việc này.</string>
+    <string name="emp_adb_pin_titulo">Thay PIN bảng điều khiển?</string>
+    <string name="emp_adb_pin_texto">Một lệnh gửi qua adb muốn thay PIN bảng điều khiển. Chỉ cho phép nếu chính bạn đã gửi lệnh đó.</string>
 </resources>

@@ -83,4 +83,36 @@ class SsdpTest {
         assertEquals("Sofaly da sala", Ssdp.nomeNaUnidade("Sofaly da sala"))   // sem marca repetida
         assertTrue(Ssdp.nomeNaUnidade("x".repeat(200)).length <= 60)
     }
+
+    private fun ip(s: String) = java.net.InetAddress.getByName(s).address
+
+    @Test fun origemDaBuscaSoDaRedeDeCasaSemBroadcast() {
+        val tv = ip("192.168.1.50")
+        assertTrue(Ssdp.origemAceita(tv, ip("192.168.1.20"), 24))
+        assertFalse(Ssdp.origemAceita(tv, ip("192.168.2.20"), 24))    // outra rede
+        assertFalse(Ssdp.origemAceita(tv, ip("192.168.1.255"), 24))   // broadcast: iria para a casa inteira
+        assertFalse(Ssdp.origemAceita(tv, ip("192.168.1.0"), 24))     // endereço da rede
+        assertFalse(Ssdp.origemAceita(tv, ip("192.168.1.50"), 24))    // a própria TV
+        assertFalse(Ssdp.origemAceita(tv, ip("192.168.3.255"), 22))
+        assertTrue(Ssdp.origemAceita(tv, ip("192.168.2.255"), 22))     // no /22 este é um aparelho comum
+        assertTrue(Ssdp.origemAceita(ip("10.0.0.0"), ip("10.0.0.1"), 31))
+        assertFalse(Ssdp.origemAceita(tv, ByteArray(16), 24))
+        assertFalse(Ssdp.origemAceita(tv, ip("192.168.1.20"), 0))
+    }
+
+    @Test fun limitePorIpNaoSeFuraTrocandoAPorta() {
+        val l = Ssdp.Limite(porIpMs = 1000, porSegundo = 3, maxIps = 4)
+        assertTrue(l.pode("192.168.1.20", 10_000))
+        // a mesma origem (qualquer porta: a chave é só o IP) dentro de 1 s não leva outra rajada
+        assertFalse(l.pode("192.168.1.20", 10_100))
+        assertTrue(l.pode("192.168.1.21", 10_100))
+        assertTrue(l.pode("192.168.1.22", 10_200))
+        // teto geral: 3 rajadas por segundo, com qualquer IP
+        assertFalse(l.pode("192.168.1.23", 10_300))
+        // passou o segundo: libera
+        assertTrue(l.pode("192.168.1.20", 11_100))
+        // mapa cheio: sai o mais antigo, não o mapa inteiro (os recentes continuam limitados)
+        assertTrue(l.pode("192.168.1.30", 12_200)); assertTrue(l.pode("192.168.1.31", 12_300)); assertTrue(l.pode("192.168.1.32", 12_400))
+        assertTrue(l.pode("192.168.1.33", 13_500)); assertFalse(l.pode("192.168.1.33", 13_600))
+    }
 }
