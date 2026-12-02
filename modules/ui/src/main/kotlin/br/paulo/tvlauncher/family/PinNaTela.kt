@@ -79,7 +79,7 @@ object PinNaTela {
         campo.setOnEditorActionListener { v, acao, _ ->
             if (acao == android.view.inputmethod.EditorInfo.IME_ACTION_DONE || acao == android.view.inputmethod.EditorInfo.IME_ACTION_GO) {
                 if (controle != null) {
-                    (tela.getSystemService(Context.INPUT_METHOD_SERVICE) as? android.view.inputmethod.InputMethodManager)
+                    (tela.getSystemService(android.content.Context.INPUT_METHOD_SERVICE) as? android.view.inputmethod.InputMethodManager)
                         ?.hideSoftInputFromWindow(v.windowToken, 0)
                     ok?.requestFocus()
                 } else { d.dismiss(); conferir(campo.text.toString()) }
