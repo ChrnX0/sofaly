@@ -165,6 +165,19 @@ object ComandosExtras {
                 "aberto " + c.name
             }
         }
+        // Som para dormir (02/12/2026, SleepNoise/SleepSoundTv): --es tipo chuva|branco|rosa|marrom --ei minutos N (1..480, padrão 30)
+        // [--ez tv false para só tocar, sem desligar a TV no fim]. ruido_parar / ruido_estado.
+        "ruido" -> {
+            val k = br.paulo.tvlauncher.alarm.SleepNoise.parse(i.getStringExtra("tipo"))
+            val min = i.getIntExtra("minutos", 30)
+            when {
+                k == null -> "tipo inválido: chuva, branco, rosa, marrom"
+                min !in 1..480 -> "minutos de 1 a 480"
+                else -> { br.paulo.tvlauncher.alarm.SleepSoundTv.iniciar(ctx, k, min, i.getBooleanExtra("tv", true)); "ok ${k.name.lowercase()} $min min" }
+            }
+        }
+        "ruido_parar" -> { br.paulo.tvlauncher.alarm.SleepSoundTv.parar(ctx); "parado" }
+        "ruido_estado" -> br.paulo.tvlauncher.alarm.SleepSoundTv.estado()
         // Nível do Widevine desta TV (L1 toca Netflix/Globoplay em HD; L3 só em baixa; sem Widevine, nada com DRM).
         "drm" -> widevine()
         "sofy" -> previaSofy(ctx, i)
