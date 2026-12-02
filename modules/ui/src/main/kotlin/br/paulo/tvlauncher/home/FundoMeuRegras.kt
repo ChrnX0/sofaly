@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.image.SampleSize
 import br.paulo.tvlauncher.settings.Tema
 
 /**
@@ -46,9 +47,5 @@ object FundoMeuRegras {
     }
 
     /** Fator de redução (potência de 2) para decodificar uma imagem [w]x[h] perto de [alvoW]x[alvoH] sem estourar memória. */
-    fun amostragem(w: Int, h: Int, alvoW: Int, alvoH: Int): Int {
-        var s = 1
-        while (w / (s * 2) >= alvoW && h / (s * 2) >= alvoH) s *= 2
-        return s
-    }
+    fun amostragem(w: Int, h: Int, alvoW: Int, alvoH: Int): Int = SampleSize.of(w, h, alvoW, alvoH, SampleSize.Mode.BOTH_SIDES_HALF)
 }

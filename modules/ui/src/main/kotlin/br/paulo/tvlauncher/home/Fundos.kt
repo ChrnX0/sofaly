@@ -3,7 +3,6 @@ package br.paulo.tvlauncher.home
 import br.paulo.tvlauncher.Fundo
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.DashPathEffect
 import android.graphics.LinearGradient
@@ -40,6 +39,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 import org.json.JSONObject
 import br.paulo.tvlauncher.image.Images
+import br.paulo.tvlauncher.image.SampleSize
 import br.paulo.tvlauncher.image.BakedGradient
 
 /** O que os fundos vivos precisam saber do mundo. [codigo] = código WMO do clima (-1 = ainda não chegou). */
@@ -369,11 +369,7 @@ class FundoGaleria(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Uni
             r.stream()!!.use { entrada -> bruto.outputStream().use { entrada.copyTo(it) } }
         }
         // Lê só o tamanho, escolhe a redução (potência de 2) que ainda deixa >= 1920 de largura, e lê de verdade.
-        val limites = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        Images.decodeFile("home/Fundos", bruto.path, limites)
-        var amostra = 1
-        while (limites.outWidth / (amostra * 2) >= 1920) amostra *= 2
-        val lido = Images.decodeFile("home/Fundos", bruto.path, BitmapFactory.Options().apply { inSampleSize = amostra })!!
+        val lido = Images.decodeSized("home/Fundos", bruto.path, SampleSize.Mode.WIDTH_HALF, 1920)!!
         // A amostra em potência de 2 ainda deixava até ~3839 px de largura (~29 MB de bitmap num aparelho 32 bits com
         // pouca RAM — revisão de 04/11/2026). Reduz para exatamente 1920 de largura (a tela é 1920x1080).
         val bmp = if (lido.width > 1920) Images.scaled("home/Fundos", lido, 1920, lido.height * 1920 / lido.width, true).also { lido.recycle() } else lido

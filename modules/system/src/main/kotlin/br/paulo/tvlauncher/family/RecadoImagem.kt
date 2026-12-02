@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.image.Images
+import br.paulo.tvlauncher.image.SampleSize
 
 /**
  * Recado com foto (10/11/2026, ideia M; li no PiPup, https://github.com/rogro82/pipup: "Exposes an HTTP endpoint to
@@ -32,11 +33,8 @@ object RecadoImagem {
     }
 
     /** Fator de redução (potência de 2) para o lado maior caber em [MAX_LADO]. Puro. */
-    fun amostra(largura: Int, altura: Int, maxLado: Int = MAX_LADO): Int {
-        var a = 1
-        while (maxOf(largura, altura) / a > maxLado) a *= 2
-        return a
-    }
+    fun amostra(largura: Int, altura: Int, maxLado: Int = MAX_LADO): Int =
+        SampleSize.of(largura, altura, maxLado, SampleSize.Mode.LONG_SIDE_AT_MOST)
 
     /** Bytes -> imagem pronta para a tela, ou null se não serve. Fora da thread da tela. */
     fun decodificar(b: ByteArray): Bitmap? {
