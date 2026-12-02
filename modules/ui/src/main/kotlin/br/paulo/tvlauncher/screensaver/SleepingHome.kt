@@ -158,9 +158,8 @@ class SleepingHome(private val ctx: Context) {
     }
     /** "Tocando agora": mesma letra e sombra da dica sob a data; some (GONE) quando a opção está desligada ou nada toca. */
     private val tocando = TextView(ctx).apply {
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f); setTextColor(br.paulo.tvlauncher.home.COR_DICA_DESCANSO); typeface = leve
-        visibility = View.GONE; maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END; maxWidth = (360 * ctx.resources.displayMetrics.density).toInt()
-        setShadowLayer(10 * ctx.resources.displayMetrics.density, 0f, ctx.resources.displayMetrics.density, 0x59000000)
+        tamanho(this, 20f); setTextColor(br.paulo.tvlauncher.home.COR_DICA_DESCANSO); typeface = leve; sombra(this)
+        visibility = View.GONE; maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END; maxWidth = (360 * d).toInt()
     }
     private val faixa = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
     private val janela = FrameLayout(ctx).apply { clipChildren = true; tag = TAG_JANELA }
