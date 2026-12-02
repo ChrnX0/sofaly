@@ -152,6 +152,7 @@ object Moldura {
                 val inicio = maxOf(largura / 2 + Estilo.dp(a, PILULA_FOLGA) - origem, titulo.width + Estilo.dp(a, Estilo.E2))
                 // setLayoutParams: só trocar a margem num LayoutParams já resolvido não move nada (foto da Sala, 25/11/2026).
                 if (lpLinha.marginStart != inicio) v.post { lpLinha.marginStart = inicio; linha.layoutParams = lpLinha }
+                couberNaPilula(a, titulo, largura)
             }
         }
         pai.addView(faixa, i, LinearLayout.LayoutParams(lp).apply { width = ViewGroup.LayoutParams.MATCH_PARENT })
@@ -171,6 +172,27 @@ object Moldura {
         }
         // post: roda depois dos outros ouvintes de foco (o rótulo da fileira da Barra já trocou de texto).
         conteudo.viewTreeObserver.addOnGlobalFocusChangeListener { _, novo -> conteudo.post { linhaDoFoco(novo) } }
+    }
+
+    /**
+     * O título não passa por baixo da pílula da hora (Revisão, 02/12/2026: "Pendrive e armazenamento" era coberto pela
+     * hora no meio da palavra "armazenamento"). O título para onde a pílula começa (centro da tela menos [PILULA_FOLGA]):
+     * se não cabe, a letra encolhe até 70% do tamanho de título e, passando disso, o texto termina em "…" (maxWidth).
+     */
+    private fun couberNaPilula(a: Activity, titulo: android.widget.TextView, largura: Int) {
+        if (titulo.width == 0 || titulo.text.isNullOrEmpty()) return
+        val xy = IntArray(2); titulo.getLocationOnScreen(xy)
+        if (xy[0] >= largura / 2) return   // título que já começa depois do meio (árabe) não está sob a pílula
+        val limite = largura / 2 - Estilo.dp(a, PILULA_FOLGA) - xy[0]
+        if (limite < Estilo.dp(a, 120)) return
+        val cheio = (titulo.getTag(R.id.moldura_titulo_tamanho) as? Float)
+            ?: titulo.textSize.also { titulo.setTag(R.id.moldura_titulo_tamanho, it) }
+        val medida = titulo.paint.measureText(titulo.text.toString())
+        val alvo = if (medida <= limite) cheio else maxOf(cheio * 0.7f, cheio * limite / medida)
+        if (kotlin.math.abs(titulo.textSize - alvo) > 0.5f || titulo.maxWidth != limite) titulo.post {
+            titulo.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, alvo)
+            titulo.maxWidth = limite
+        }
     }
 
     /**
