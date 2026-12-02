@@ -43,10 +43,19 @@ class RegrasEmprestimoTest {
 
     /** lending-F1 (02/12/2026): com o shell emprestado, o adb (uid 2000) não é mais prova de dono. */
     @Test fun adbSoDoDonoComEmprestimoDesligado() {
-        assertTrue(RegrasEmprestimo.adbSoDoDono(Modo.DESLIGADO, rodando = false))
-        assertFalse(RegrasEmprestimo.adbSoDoDono(Modo.SOB_DEMANDA, rodando = false))   // sobe quando um app aparece
-        assertFalse(RegrasEmprestimo.adbSoDoDono(Modo.SEMPRE, rodando = true))
-        assertFalse(RegrasEmprestimo.adbSoDoDono(Modo.DESLIGADO, rodando = true))      // ainda descendo
+        assertTrue(RegrasEmprestimo.adbSoDoDono(Parado.DESLIGADO, rodando = false))
+        assertFalse(RegrasEmprestimo.adbSoDoDono(Parado.NAO, rodando = false))        // sob demanda: sobe quando um app aparece
+        assertFalse(RegrasEmprestimo.adbSoDoDono(Parado.NAO, rodando = true))
+        assertFalse(RegrasEmprestimo.adbSoDoDono(Parado.DESLIGADO, rodando = true))   // ainda descendo
+        assertFalse(RegrasEmprestimo.adbSoDoDono(Parado.SHIZUKU_OFICIAL, rodando = false))   // o dono ligou; há shell emprestado
+    }
+
+    /** Sem empréstimo possível (plano sem o recurso, versão da Play): uma preferência de modo velha não recusa o adb. */
+    @Test fun semEmprestimoPossivelModoVelhoNaoRecusa() {
+        val play = RegrasEmprestimo.parado(Modo.SEMPRE, planoPermite = false, oficialInstalado = false)
+        assertEquals(Parado.PLANO, play)
+        assertTrue(RegrasEmprestimo.adbSoDoDono(play, rodando = false))
+        assertFalse(RegrasEmprestimo.adbSoDoDono(play, rodando = true))   // servidor ainda de pé depois de o plano cair
     }
 
     @Test fun pinPeloAdb() {
@@ -57,21 +66,59 @@ class RegrasEmprestimoTest {
     }
 
     @Test fun extrasDoDonoSoSemEmprestimo() {
-        for (o in listOf("migration_rollback", "migration_remove_legacy", "migration_start", "hospede_desligar")) {
+        for (o in listOf("migration_rollback", "migration_remove_legacy", "migration_start", "migration_auto", "hospede_desligar",
+                "receitas_aplicar", "receitas_desfazer", "dormir_apps", "home_devolver", "baseline_restore", "modo_seguro_testar")) {
             assertFalse(o, RegrasEmprestimo.extraPermitido(o, adbSoDoDono = false))
             assertTrue(o, RegrasEmprestimo.extraPermitido(o, adbSoDoDono = true))
         }
         assertTrue(RegrasEmprestimo.extraPermitido("migration", adbSoDoDono = false))   // só leitura
         assertTrue(RegrasEmprestimo.extraPermitido("saude", adbSoDoDono = false))
+        assertTrue(RegrasEmprestimo.extraPermitido("baseline", adbSoDoDono = false))
+        assertTrue(RegrasEmprestimo.extraPermitido("home_retomar", adbSoDoDono = false))   // a direção segura
     }
 
-    /** As telas que liberam poder emprestado só aceitam o OK de um controle de verdade; o receiver usa as regras. */
+    /** "chave": o que na tela pede o PIN (Extras.precisaPinNaTv) não vale pelo shell emprestado. */
+    @Test fun chavesComPinSoDoDono() {
+        fun pode(chave: String, ligado: Boolean, dono: Boolean = false) =
+            RegrasEmprestimo.extraPermitido("chave", dono, chave = chave, ligado = ligado)
+        assertFalse(pode("HORA_DORMIR", ligado = false))     // desligar a hora de dormir pede o PIN
+        assertTrue(pode("HORA_DORMIR", ligado = true))       // ligar é a direção segura
+        assertFalse(pode("PIN_HOME", ligado = false))
+        assertFalse(pode("PIN_HOME", ligado = true))
+        assertFalse(pode("TRAVAR_CRITICOS", ligado = false))
+        assertFalse(pode("VER_TELA", ligado = true))         // privacidade: qualquer direção
+        assertTrue(pode("FILTRO_NOTURNO", ligado = false))   // sem PIN na tela
+        assertTrue(pode("NAO_EXISTE", ligado = false))       // o comando responde "chave desconhecida"
+        assertTrue(pode("PIN_HOME", ligado = false, dono = true))
+        for (c in br.paulo.tvlauncher.settings.Extras.CHAVES_COM_PIN)
+            assertFalse(c.name, pode(c.name, ligado = false))
+    }
+
+    @Test fun canalSoLerComEmprestimo() {
+        assertTrue(RegrasEmprestimo.extraPermitido("canal", adbSoDoDono = false))   // só mostra o canal
+        assertFalse(RegrasEmprestimo.extraPermitido("canal", adbSoDoDono = false, canal = "teste"))
+        assertFalse(RegrasEmprestimo.extraPermitido("canal", adbSoDoDono = false, canal = "normal"))
+        assertTrue(RegrasEmprestimo.extraPermitido("canal", adbSoDoDono = true, canal = "teste"))
+    }
+
+    @Test fun ocultarSoDoDono() {
+        assertTrue(RegrasEmprestimo.acaoSoDoDono("br.paulo.tvlauncher.OCULTAR"))
+        assertFalse(RegrasEmprestimo.acaoSoDoDono("br.paulo.tvlauncher.ESTADO"))
+        assertFalse(RegrasEmprestimo.acaoSoDoDono(null))
+    }
+
+    /**
+     * As telas que liberam poder emprestado só aceitam o OK de um controle de verdade; o receiver usa as regras.
+     * O comportamento (clique sem tecla física recusado) está em PinSoControleTest.
+     */
     @Test fun aprovacaoSoComControleFisico() {
         for (f in listOf("PedidoDhizukuActivity.kt", "PedidoShizukuActivity.kt"))
             assertTrue(f, CodeSource.file(f).readText().contains("soControle = true"))
         val receiver = CodeSource.file("ControleShizukuReceiver.kt").readText()
         assertTrue(receiver.contains("RegrasEmprestimo.pinPeloAdb("))
-        assertTrue(receiver.contains("RegrasEmprestimo.extraPermitido("))
+        assertTrue(receiver.contains("RegrasEmprestimo.extraSoDoDono("))
+        assertTrue(receiver.contains("RegrasEmprestimo.acaoSoDoDono(intent.action)"))
+        assertTrue(CodeSource.file("ShizukuEmbutido.kt").readText().contains("RegrasEmprestimo.adbSoDoDono(parado(ctx), rodando())"))
         assertTrue(receiver.contains("soControle = true"))
         val pin = CodeSource.file("PinNaTela.kt").readText()
         assertTrue(pin.contains("controle.okFisico(e)"))

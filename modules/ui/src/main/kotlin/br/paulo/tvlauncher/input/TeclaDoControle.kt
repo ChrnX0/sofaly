@@ -12,6 +12,11 @@ import br.paulo.tvlauncher.family.CuidarDeLonge
  * CuidarDeLonge.aparelhoDeAntes (teclado falso criado pelo shell DEPOIS de a tela abrir não passa).
  * Crie ao ABRIR a tela: os aparelhos de entrada são lidos uma vez, aqui.
  * Resíduo (o mesmo de lá): um aparelho falso criado ANTES de a tela abrir passa.
+ * Resíduo maior (revisão 02/12/2026): um cliente com o shell emprestado (uid 2000, INJECT_EVENTS) pode chamar o
+ * IInputManager.injectInputEvent direto com um KeyEvent montado à mão, com deviceId VIRTUAL_KEYBOARD e fonte
+ * SOURCE_HDMI, e ele passa por aqui como o OK do CEC. Então esta checagem é defesa em profundidade, não a barreira: a
+ * barreira de verdade é recusar a troca do PIN (e o que passa por cima dele) enquanto o empréstimo do shell pode rodar
+ * (RegrasEmprestimo.adbSoDoDono / pinPeloAdb / extraSoDoDono), para que o cliente nunca saiba o PIN a digitar.
  */
 class TeclaDoControle {
     private val antes: Set<Int>? = runCatching { InputDevice.getDeviceIds().toSet() }.getOrNull()

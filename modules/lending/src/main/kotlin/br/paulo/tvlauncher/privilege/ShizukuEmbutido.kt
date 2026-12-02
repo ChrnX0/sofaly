@@ -72,7 +72,7 @@ object ShizukuEmbutido {
     fun rodando(): Boolean = try { Shizuku.pingBinder() } catch (_: Throwable) { false }
 
     /** O adb ainda é só do dono (nenhum app recebe o shell agora nem pode receber)? Ver RegrasEmprestimo.adbSoDoDono. */
-    fun adbSoDoDono(ctx: Context): Boolean = RegrasEmprestimo.adbSoDoDono(modo(ctx), rodando())
+    fun adbSoDoDono(ctx: Context): Boolean = RegrasEmprestimo.adbSoDoDono(parado(ctx), rodando())
 
     /** Texto curto para o adb (ESTADO) e o painel. */
     fun estado(ctx: Context): String = when {

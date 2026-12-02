@@ -67,10 +67,16 @@ class RegrasDonoTest {
         assertEquals(Veredito.PASSA, RegrasDono.transacao(dpm, "addUserRestriction", null, nosso, true, restricao))
     }
 
-    /** lending-F4 (02/12/2026): sem poder total, nada que tire a TV do Wi-Fi de casa (e com ele o shell, o painel e o túnel). */
+    /** lending-F4 (02/12/2026): sem poder total, nada que tire a TV do Wi-Fi de casa (e com ele o shell, o painel e o túnel),
+     * mexa no relógio ou nos certificados. */
     @Test fun politicaDeRedeSoComPoderTotal() {
         for (m in listOf("setWifiSsidPolicy", "setMinimumRequiredWifiSecurityLevel", "setGlobalPrivateDns", "setGlobalProxy",
-                "setRecommendedGlobalProxy", "setConfiguredNetworksLockdownState", "setPreferentialNetworkServiceConfigs")) {
+                "setRecommendedGlobalProxy", "setConfiguredNetworksLockdownState", "setPreferentialNetworkServiceConfigs",
+                "setPreferentialNetworkServiceEnabled", "setNetworkLoggingEnabled",
+                // 2ª leva: relógio (hora errada derruba o TLS) e certificados (CA de usuário lê o tráfego dos outros).
+                "setTime", "setTimeZone", "setAutoTimeEnabled", "setAutoTimeRequired", "setAutoTimeZoneEnabled",
+                "installCaCert", "uninstallCaCert", "uninstallAllUserCaCerts", "installKeyPair", "removeKeyPair")) {
+            assertTrue(m, m in RegrasDono.SO_PODER_TOTAL)
             assertEquals(m, Veredito.BLOQUEIA, RegrasDono.transacao(dpm, m, listOf("a.b"), nosso, false, emptyList()))
             assertEquals(m, Veredito.PASSA, RegrasDono.transacao(dpm, m, listOf("a.b"), nosso, true, emptyList()))
         }

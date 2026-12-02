@@ -87,6 +87,13 @@ open class ControleShizukuReceiver : BroadcastReceiver() {
             ServidorShizuku.anotar(ctx, "[controle] recusado (só pelo adb): ${intent.action}")
             return
         }
+        // Revisão 02/12/2026 (lending-F1, 2ª leva): com o shell emprestado, um app autorizado chega aqui como o adb; o que
+        // na tela pede o PIN (ocultar/mostrar app pelo dono) não vale por este caminho (RegrasEmprestimo.ACOES_SO_DO_DONO).
+        if (RegrasEmprestimo.acaoSoDoDono(intent.action) && !ShizukuEmbutido.adbSoDoDono(ctx)) {
+            ServidorShizuku.anotar(ctx, "[controle] ${intent.action} recusado: empréstimo do shell ligado")
+            resultData = "recusado: com o empréstimo do shell ligado, esta ação não vale pelo adb (desligue o empréstimo antes)"
+            return
+        }
         // Ideia 58: o que chegou pelo adb entra no diário da TV (só a ação; os extras podem ter texto pessoal).
         if (this is ControleShizukuAdbReceiver && intent.action != ESTADO)
             runCatching { Diario.anotar(ctx, "adb", intent.action.orEmpty().substringAfterLast('.'), "") }
@@ -304,9 +311,11 @@ open class ControleShizukuReceiver : BroadcastReceiver() {
             // Só pelo adb (05/11/2026): para testar candidatos da limpeza (Debloat.kt) antes de liberá-los na TV.
             DEBLOAT -> resultData = Debloat.relatorio(ctx)
             EXTRAS -> if (this is ControleShizukuAdbReceiver) {
-                // lending-F1: o que mexe no dono (migração) ou passa por cima do PIN não vale pelo adb com o shell emprestado.
+                // lending-F1: o que mexe no dono (migração) ou passa por cima do PIN não vale pelo adb com o shell emprestado
+                // (RegrasEmprestimo.extraSoDoDono: lista fixa, chaves com PIN na direção protegida, troca de canal).
                 val o = intent.getStringExtra("o")
-                if (!RegrasEmprestimo.extraPermitido(o, ShizukuEmbutido.adbSoDoDono(ctx))) {
+                if (RegrasEmprestimo.extraSoDoDono(o, intent.getStringExtra("nome"), intent.getBooleanExtra("ligado", false),
+                        intent.getStringExtra("canal")) && !ShizukuEmbutido.adbSoDoDono(ctx)) {
                     ServidorShizuku.anotar(ctx, "[controle] EXTRAS $o recusado: empréstimo do shell ligado")
                     resultData = "recusado: com o empréstimo do shell ligado, \"$o\" não vale pelo adb (desligue o empréstimo antes)"
                     return
