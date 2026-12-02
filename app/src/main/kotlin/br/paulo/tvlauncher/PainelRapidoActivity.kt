@@ -109,8 +109,8 @@ class PainelRapidoActivity : Activity() {
          * `service call` deu certo? A 1ª palavra da resposta é o código de erro: 00000000 = ok; uma exceção (sem permissão,
          * serviço errado) volta como ffffff.. com a mensagem. Puro.
          */
-        /** O shell próprio; o teste troca por uma resposta fixa (TodoTileFazAlgoTest: shell fora = null). */
-        @Volatile internal var shell: (android.content.Context, String, Long) -> String? = { c, cmd, ms -> TvShell.run(c, cmd, ms) }
+        /** O shell próprio; o teste troca por uma resposta fixa (TodoTileFazAlgoTest, no :app: shell fora = null). */
+        @Volatile var shell: (android.content.Context, String, Long) -> String? = { c, cmd, ms -> TvShell.run(c, cmd, ms) }
 
         fun chamadaRespondeu(saida: String?): Boolean =
             saida != null && Regex("""Result: Parcel\(\s*(0x[0-9a-f]+:\s*)?00000000\b""").containsMatchIn(saida)
@@ -343,7 +343,7 @@ class PainelRapidoActivity : Activity() {
         // Dois botões de configurações ao lado do perfil (12/11/2026, dono): o ícone do launcher abre as nossas
         // Configurações; a engrenagem abre as do Android (o app de Configurações fica fora da linha de apps).
         val configLauncher = botaoRedondo(IconeCard(this, "launcher"), getString(R.string.pr_configuracoes)) {
-            abrirEFechar(Intent(this, ConfigLauncherActivity::class.java))
+            abrirEFechar(TvScreens.intent(this, TvScreens.CONFIG))
         }
         val configTv = botaoRedondo(IconeCard(this, "sistema"), getString(R.string.pr_config_tv)) {
             abrirEFechar(Intent(Settings.ACTION_SETTINGS))
@@ -676,7 +676,7 @@ class PainelRapidoActivity : Activity() {
             catch (_: Exception) { abrirEFechar(Intent(Settings.ACTION_SOUND_SETTINGS)) }
         }
         tDespertador = tile("despertador", getString(R.string.pr_despertador)) {
-            abrirEFechar(Intent(this, AlarmesActivity::class.java))
+            abrirEFechar(TvScreens.intent(this, TvScreens.ALARMS))
         }
         tVisita = tile("visita", getString(R.string.pr_visita)) {
             // Modo hóspede (degrau 2): a visita só sai com o PIN, e sai junto com o hóspede.
@@ -919,9 +919,9 @@ class PainelRapidoActivity : Activity() {
     private fun avisarSemShell(app: android.content.Context) {
         val ctx: android.content.Context = TvAccessibility.service ?: app   // abre tela vindo de segundo plano
         try {
-            ctx.startActivity(Intent(ctx, SaudeAvisoActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                .putExtra(SaudeAvisoActivity.EXTRA_SHELL, true)
-                .putExtra(SaudeAvisoActivity.EXTRA_MINUTOS, br.paulo.tvlauncher.privilege.SaudeAcesso.minutosForaShell(app)))
+            ctx.startActivity(TvScreens.intent(ctx, TvScreens.HEALTH_WARNING).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                .putExtra(TvScreens.HEALTH_WARNING_EXTRA_SHELL, true)
+                .putExtra(TvScreens.HEALTH_WARNING_EXTRA_MINUTES, br.paulo.tvlauncher.privilege.ShellHealth.minutesDown(app)))
         } catch (e: Exception) { android.util.Log.w("TvLauncher.Painel", "sem shell e sem aviso: $e") }
     }
 

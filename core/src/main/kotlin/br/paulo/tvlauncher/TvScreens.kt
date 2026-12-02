@@ -57,6 +57,12 @@ object TvScreens {
     const val VOD_EXTRA_FROM_START = "do_comeco"
     /** O painel rápido (HOME ou VOLTAR segurado, e no lugar do painel do Google): [openQuickPanel]. */
     const val QUICK_PANEL = "PainelRapidoActivity"
+    /** O aviso "Acesso remoto parado" (SaudeAvisoActivity): o painel rápido abre quando um tile precisava do shell. */
+    const val HEALTH_WARNING = "SaudeAvisoActivity"
+    /** Extras do [HEALTH_WARNING] (os EXTRA_* da SaudeAvisoActivity apontam para cá). */
+    const val HEALTH_WARNING_EXTRA_SHELL = "shell"
+    const val HEALTH_WARNING_EXTRA_TUNNEL = "tunel"
+    const val HEALTH_WARNING_EXTRA_MINUTES = "minutos"
     /** Telas que a busca (BuscaActivity) abre com a resposta: rádio, podcasts e mídia da rede de casa. */
     const val RADIO = "RadioActivity"
     const val PODCASTS = "PodcastsActivity"
@@ -71,7 +77,7 @@ object TvScreens {
         MAIN, CONFIG, PLAYER, GUEST_WELCOME, APP_QUEUE, PHONE_CAMERA, WAKE_ROUTINE, CONFIRM_ROUTER, WELCOME, MEET_PRO,
         WIDGET_LAYOUT, GAMES, NIGHTLY_BACKUP, ABOUT, BROWSER, SAFE_HOME, SIMPLE_MODE, ALARM_RINGING, ALARMS, HOUSES,
         CARE_SCREEN, REMINDER_SCREEN, MOVIE_SERVICES, FORECAST, CALENDAR, CONFIRM_AI, VOD, RADIO, PODCASTS, NETWORK_MEDIA,
-        QUICK_PANEL,
+        QUICK_PANEL, HEALTH_WARNING,
     )
 
     /** Receptores do manifesto, pelo mesmo nome de classe (o teste confere que cada um existe e está declarado). */
