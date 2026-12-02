@@ -1,0 +1,14 @@
+{
+  "_nota": "Os sites da lista fixa de 10 (docs do estudo do navegador, seção 8) que abrem sem conta nem DRM. Netflix (9) e o login do Globoplay (10) só se medem na TV.",
+  "sites": [
+    { "n": 1, "nome": "g1", "url": "https://g1.globo.com/" },
+    { "n": 2, "nome": "wikipedia-brasil", "url": "https://pt.wikipedia.org/wiki/Brasil" },
+    { "n": 3, "nome": "bbc-news", "url": "https://www.bbc.com/news" },
+    { "n": 4, "nome": "archive-video", "url": "https://archive.org/details/BigBuckBunny_124" },
+    { "n": 5, "nome": "youtube-tv", "url": "https://www.youtube.com/tv", "tv": true },
+    { "n": 6, "nome": "twitch", "url": "https://www.twitch.tv/" },
+    { "n": 7, "nome": "dailymotion", "url": "https://www.dailymotion.com/" },
+    { "n": 8, "nome": "pluto", "url": "https://pluto.tv/" },
+    { "n": 10, "nome": "globoplay", "url": "https://globoplay.globo.com/" }
+  ]
+}
