@@ -173,7 +173,10 @@ object FotoPerfil {
             // se a TV desligar no meio, a foto antiga continua inteira.
             val pronto = File.createTempFile(".perfil", ".jpg.tmp", pasta)
             try {
-                pronto.outputStream().use { foto.compress(Bitmap.CompressFormat.JPEG, 90, it) }
+                // disco cheio: compress() devolve false com o JPEG pela metade; antes a foto cortada virava a do perfil
+                // e o painel ouvia "deu certo" (caça 02/12/2026)
+                if (!pronto.outputStream().use { foto.compress(Bitmap.CompressFormat.JPEG, 90, it) } || pronto.length() == 0L)
+                    return "não consegui gravar a foto na TV"
                 synchronized(this) {
                     val destino = File(pasta, nome)
                     if (!pronto.renameTo(destino)) return "não consegui gravar a foto na TV"
