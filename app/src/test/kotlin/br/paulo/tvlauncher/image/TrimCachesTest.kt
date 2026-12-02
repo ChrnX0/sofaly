@@ -30,6 +30,14 @@ class TrimCachesTest {
     @Test fun soltaNosMesmosNiveisQueOsOutrosCaches() {
         val bloco = blocoDoTrim()
         for (c in soltos) assertTrue("$c fora do bloco de Memoria.soltarCaches", c in bloco)
+        // Os fundos só com nenhuma tela nossa aberta (Memoria.soltarFundos): com uma aberta, soltar refaria tudo em dobro.
+        val ini = bloco.indexOf("if (Memoria.soltarFundos(level, telasAbertas)) {")
+        assertTrue("os fundos perderam o portão Memoria.soltarFundos", ini >= 0)
+        var nivel = 0; var fim = -1
+        for (i in bloco.indexOf('{', ini) until bloco.length) { when (bloco[i]) { '{' -> nivel++; '}' -> if (--nivel == 0) { fim = i; break } } }
+        val fundos = bloco.substring(ini, fim)
+        for (c in listOf("GlassBackground.soltar()", "FundoEscuroPronto.soltar()")) assertTrue("$c fora do portão dos fundos", c in fundos)
+        for (c in listOf("PerfilAvatar.soltar()", "IconSetArt.soltar()")) assertFalse("$c não depende de tela aberta", c in fundos)
     }
 
     /** O corpo da função `soltar()` do objeto [objeto] em [arquivo] (uma linha com `=` ou um bloco). */
