@@ -34,7 +34,8 @@ jobs:
         run: |
           # Só o que este push trouxe e ainda não está na main: as branches das threads são longas e guardam commits
           # antigos já mesclados por squash (com marca, de antes desta checagem), que não voltam para a main.
-          git fetch -q origin main
+          # Sem "git fetch" aqui: o fetch-depth 0 já trouxe a origin/main, e com persist-credentials false um fetch
+          # falharia (sem credencial) quando o repo do código for privado.
           if [ "$ACAO" = "synchronize" ] && [ -n "$ANTES" ] && git cat-file -e "$ANTES^{commit}" 2>/dev/null; then
             scripts/no-ai-marks.sh "$CABECA" --not "$ANTES" origin/main
           else

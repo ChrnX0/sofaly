@@ -7,7 +7,10 @@ set -euo pipefail
 [ $# -ge 1 ] || { echo "uso: no-ai-marks.sh <intervalo git>"; exit 2; }
 intervalo=("$@")   # aceita "a..b" ou "b --not a c"
 ruins=0
-for c in $(git rev-list "${intervalo[@]}"); do
+# A lista vai numa variável antes do laço: dentro do "for c in $(...)" o set -e não pega um intervalo inválido
+# (ex.: ANTES que sumiu depois de um force-push), e o script saía 0 dizendo "Sem marca de IA em  commit(s)".
+lista=$(git rev-list "${intervalo[@]}")
+for c in $lista; do
   quem=$(git log -1 --format='%an <%ae> / %cn <%ce>' "$c")
   texto=$(git log -1 --format='%B' "$c")
   motivo=""
@@ -23,4 +26,5 @@ if [ "$ruins" -gt 0 ]; then
   echo "$ruins commit(s) com marca de IA. Faça commit com autor Paulo Eduardo e, no squash, passe título e mensagem explícitos."
   exit 1
 fi
-echo "Sem marca de IA em $(git rev-list --count "${intervalo[@]}") commit(s)."
+total=$(printf '%s' "$lista" | grep -c . || true)
+echo "Sem marca de IA em $total commit(s)."

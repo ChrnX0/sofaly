@@ -37,7 +37,8 @@ on:
   # (ready_for_review), em cada push depois disso, e no push para a main (o merge confere a main de verdade; não publica).
   # Rascunho que precisa do teste pesado: etiqueta "run-ci" no PR (roda a cada push enquanto ela estiver lá) ou
   # Actions > "Build e Release" > Run workflow na branch (fora da main só compila e testa; nunca publica).
-  # Mudança só de texto (docs/, *.md, website/) não roda. res/values*.xml é código: roda.
+  # Mudança só de texto (docs/, *.md, website/) não roda, salvo os arquivos que algum teste lê (lista abaixo).
+  # res/values*.xml é código: roda.
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, labeled]
     paths:
@@ -57,6 +58,14 @@ on:
       - 'website/content/en.json'
       - 'website/content/home/en.json'
       - 'website/home/build_home.py'
+      # ...e os testes JVM que conferem o app contra estes arquivos também (SofyFleetTest/PrivacyMatchesCodeTest leem
+      # server/api/src, BrandIconColorsTest lê website/assets, BrandNamesTest lê README.md e website/*.html|json).
+      # Sem eles, uma mudança só aí entrava verde e o teste ficava vermelho no próximo Release (02/12/2026).
+      - 'server/api/src/**'
+      - 'website/assets/**'
+      - 'website/**/*.html'
+      - 'website/**/*.json'
+      - 'README.md'
   push:
     branches: [main]
     paths:   # a mesma lista do pull_request
@@ -75,6 +84,11 @@ on:
       - 'website/content/en.json'
       - 'website/content/home/en.json'
       - 'website/home/build_home.py'
+      - 'server/api/src/**'
+      - 'website/assets/**'
+      - 'website/**/*.html'
+      - 'website/**/*.json'
+      - 'README.md'
   workflow_dispatch:   # publicar: rodar à mão na main (ver o topo)
     inputs:
       canal:
