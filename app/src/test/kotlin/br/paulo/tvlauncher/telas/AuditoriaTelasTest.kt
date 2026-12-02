@@ -114,7 +114,7 @@ class AuditoriaTelasTest {
             tudo.put(curto, r)
             val achados = r.getJSONArray("achados")
             md.append("## $curto\n")
-            md.append("textos ${r.getInt("textos")}, focáveis ${r.getInt("focaveis")}, tamanhos de letra ${r.getJSONArray("tamanhos")}, foco ao abrir: ${r.getBoolean("foco")}\n\n")
+            md.append("textos ${r.getInt("textos")}, focáveis ${r.getInt("focaveis")}, tamanhos de letra ${r.getJSONArray("tamanhos")}, foco ao abrir: ${r.getBoolean("foco")}, foco medido em ${r.getInt("focoMedido")}, tema ${r.getString("tema")}\n\n")
             if (achados.length() == 0) md.append("- nada fora das regras\n")
             for (i in 0 until achados.length()) md.append("- ").append(achados.getString(i)).append('\n')
             md.append('\n')
@@ -154,7 +154,9 @@ class AuditoriaTelasTest {
             val vis = Rect()
             val aparece = v.width > 0 && v.height > 0 && v.getGlobalVisibleRect(vis)
             if (aparece && v is TextView && v.text.isNotBlank()) areaDoTexto(v)?.let { textos += v to it }
-            if (aparece && v.isFocusable && v !is ViewGroup || aparece && v.isFocusable && v is ViewGroup && v.descendantFocusability == ViewGroup.FOCUS_BLOCK_DESCENDANTS) focaveis += v to vis
+            // Linha de lista focável (ViewGroup com texto e ícone dentro) também conta, desde que nenhum filho pegue o foco
+            // no lugar dela (antes só contava View solta: as listas ficavam de fora da medida, 02/12/2026).
+            if (aparece && v.isFocusable && (v !is ViewGroup || v.descendantFocusability == ViewGroup.FOCUS_BLOCK_DESCENDANTS || !temFocavelDentro(v))) focaveis += v to vis
             if (v is ViewGroup) for (i in 0 until v.childCount) andar(v.getChildAt(i))
         }
         andar(raiz)
@@ -222,16 +224,28 @@ class AuditoriaTelasTest {
         // TalkBack: o que o leitor de tela fala ao chegar em cada focável.
         for ((v, r) in focaveis) if (nomeFalado(v).isBlank())
             achados += "SEM NOME PARA O TALKBACK ${v.javaClass.simpleName} em ${caixa(r, dp)} (sem texto nem contentDescription)"
-        achados += focoInvisivel(raiz, focaveis.map { it.first }, dp)
+        val medidos = IntArray(1)
+        achados += focoInvisivel(raiz, focaveis.map { it.first }, dp, medidos)
         a.finish()
         return JSONObject().put("textos", textos.size).put("focaveis", focaveis.size).put("foco", foco)
+            .put("focoMedido", medidos[0]).put("tema", br.paulo.tvlauncher.settings.SystemLook.atual.name)
             .put("tamanhos", JSONArray(tamanhos.toList())).put("achados", JSONArray(achados))
+    }
+
+    private fun temFocavelDentro(g: ViewGroup): Boolean {
+        for (i in 0 until g.childCount) {
+            val f = g.getChildAt(i)
+            if (f.visibility == View.VISIBLE && (f.isFocusable || f is ViewGroup && temFocavelDentro(f))) return true
+        }
+        return false
     }
 
     /** O que o TalkBack fala num focável: a descrição, o texto, ou o texto dos filhos (ele lê o grupo inteiro). */
     private fun nomeFalado(v: View): String {
         v.contentDescription?.takeIf { it.isNotBlank() }?.let { return it.toString() }
         (v as? TextView)?.text?.takeIf { it.isNotBlank() }?.let { return it.toString() }
+        // Campo vazio: o TalkBack lê a dica (hint).
+        (v as? TextView)?.hint?.takeIf { it.isNotBlank() }?.let { return it.toString() }
         if (v is ViewGroup) for (i in 0 until v.childCount) {
             val f = v.getChildAt(i)
             if (f.visibility == View.VISIBLE) nomeFalado(f).takeIf { it.isNotBlank() }?.let { return it }
@@ -244,7 +258,7 @@ class AuditoriaTelasTest {
      * de fora) mudam entre "sem foco" e "com foco". Menos de [MIN_PONTOS_FOCO] pontos = foco invisível. Se a lista
      * rolou ao trocar o foco, a área mudou de lugar e aquele item não é medido.
      */
-    private fun focoInvisivel(raiz: View, focaveis: List<View>, dp: Float): List<String> {
+    private fun focoInvisivel(raiz: View, focaveis: List<View>, dp: Float, medidos: IntArray): List<String> {
         val alvos = focaveis.filter { it.isFocusable && it.isEnabled }.take(MAX_FOCO)
         if (alvos.size < 2) return emptyList()
         fun foto(): Bitmap {
@@ -274,6 +288,7 @@ class AuditoriaTelasTest {
                         if (d > 24) mudou++
                     }
                 }
+                medidos[0]++
                 if (mudou < MIN_PONTOS_FOCO) {
                     val nome = nomeFalado(v).replace('\n', ' ').take(30).ifBlank { v.javaClass.simpleName }
                     achados += "FOCO INVISÍVEL \"$nome\" em ${caixa(antes, dp)}: $mudou pontos mudam com o foco"
