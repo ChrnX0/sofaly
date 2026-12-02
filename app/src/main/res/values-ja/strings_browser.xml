@@ -23,4 +23,10 @@
     <string name="browser_kids_msg">%1$s は保護者が許可したリストにありません。</string>
     <string name="browser_kids_allow">許可する（保護者）</string>
     <string name="browser_kids_pin">このサイトを許可する保護者 PIN</string>
+    <string name="browser_insecure">保護されていません · %1$s</string>
+    <string name="browser_ssl_error">%1$s：証明書が無効なためページをブロックしました</string>
+    <string name="browser_send_phone">スマホに送る</string>
+    <string name="browser_send_phone_msg">スマホのカメラでコードを読み取ると、%1$s がスマホで開きます。</string>
+    <string name="browser_send_phone_none">先にウェブページを開いてください</string>
+    <string name="browser_send_phone_long">このアドレスはコードにするには長すぎます</string>
 </resources>

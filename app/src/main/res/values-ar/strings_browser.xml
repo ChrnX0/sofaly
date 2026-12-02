@@ -23,4 +23,10 @@
     <string name="browser_kids_msg">%1$s غير موجود في القائمة التي سمح بها الوالدان.</string>
     <string name="browser_kids_allow">السماح (الوالدان)</string>
     <string name="browser_kids_pin">رمز PIN للوالدين للسماح بهذا الموقع</string>
+    <string name="browser_insecure">غير آمن · %1$s</string>
+    <string name="browser_ssl_error">%1$s: شهادة غير صالحة، تم حظر الصفحة</string>
+    <string name="browser_send_phone">إرسال إلى الهاتف</string>
+    <string name="browser_send_phone_msg">وجّه كاميرا هاتفك إلى الرمز لفتح %1$s هناك.</string>
+    <string name="browser_send_phone_none">افتح صفحة ويب أولًا</string>
+    <string name="browser_send_phone_long">هذا العنوان أطول من أن يُحوَّل إلى رمز</string>
 </resources>

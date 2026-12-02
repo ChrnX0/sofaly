@@ -24,4 +24,10 @@
     <string name="browser_kids_msg">%1$s isn\'t on the list your parents allowed.</string>
     <string name="browser_kids_allow">Allow (parents)</string>
     <string name="browser_kids_pin">Parents\' PIN to allow this site</string>
+    <string name="browser_insecure">Not secure · %1$s</string>
+    <string name="browser_ssl_error">%1$s: invalid certificate, page blocked</string>
+    <string name="browser_send_phone">Send to phone</string>
+    <string name="browser_send_phone_msg">Point your phone\'s camera at the code to open %1$s there.</string>
+    <string name="browser_send_phone_none">Open a web page first</string>
+    <string name="browser_send_phone_long">This address is too long for a code</string>
 </resources>

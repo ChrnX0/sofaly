@@ -79,6 +79,7 @@ import br.paulo.tvlauncher.home.aplicarIlha
 import br.paulo.tvlauncher.home.arteDoItem
 import br.paulo.tvlauncher.home.vitrineDoItem
 import br.paulo.tvlauncher.home.atualizarCruz
+import br.paulo.tvlauncher.home.conferirDormirNaCruz
 import br.paulo.tvlauncher.home.atualizarIlha
 import br.paulo.tvlauncher.home.focarBotaoDaIlha
 import br.paulo.tvlauncher.home.naGaveta
@@ -472,6 +473,7 @@ class MainActivity : Activity() {
             }
         }
         SonsCruz.naFrente = true
+        conferirDormirNaCruz()   // o timer de sono pode ter mudado no painel rápido
         // A campainha entra na Ilha na hora e, se pedido no Ajuste fino, a câmera dela vira o fundo por 2 min.
         CasaHA.aoTocarCampainha = { ui.post { if (ilhaPilula != null) atualizarIlha(); fundoDaCampainha() } }
         if (ilhaPilula != null) {
@@ -1768,6 +1770,7 @@ class MainActivity : Activity() {
         capa.visibility = if (TesteHome.capa) View.VISIBLE else View.GONE
         fundo?.visibility = if (TesteHome.fundo) View.VISIBLE else View.INVISIBLE
         capa.setLayerType(if (TesteHome.capaCamada) View.LAYER_TYPE_HARDWARE else View.LAYER_TYPE_NONE, null)
+        cruz?.camadaDeTeste(TesteHome.barraCamada)
     }
 
     /** "T1 E2" (como fica gravado) vira "Temporada 1, episódio 2": sigla é jargão (crítica de design 19/11/2026). */
@@ -2448,6 +2451,7 @@ class MainActivity : Activity() {
     internal val tarefaIlhaTique = object : Runnable {
         override fun run() {
             if (!homeNaFrente || ilhaPilula == null) return
+            conferirDormirNaCruz()
             filaApps.execute { runCatching { lerFontesIlha() }; ui.post { atualizarIlha() } }
             // Cartões (visto na Sala 19/11/2026): o serviço só era testado ao voltar à HOME, então com a TV parada na
             // tela inicial o "fora do ar" nunca aparecia. Aqui ele e a cotação seguem o próprio intervalo (5 min e 3 h).

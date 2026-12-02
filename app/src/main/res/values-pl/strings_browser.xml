@@ -23,4 +23,10 @@
     <string name="browser_kids_msg">%1$s nie ma na liście dozwolonej przez rodziców.</string>
     <string name="browser_kids_allow">Zezwól (rodzic)</string>
     <string name="browser_kids_pin">PIN rodzica, aby zezwolić na tę stronę</string>
+    <string name="browser_insecure">Niezabezpieczona · %1$s</string>
+    <string name="browser_ssl_error">%1$s: nieprawidłowy certyfikat, strona zablokowana</string>
+    <string name="browser_send_phone">Wyślij na telefon</string>
+    <string name="browser_send_phone_msg">Skieruj aparat telefonu na kod, aby otworzyć tam %1$s.</string>
+    <string name="browser_send_phone_none">Najpierw otwórz stronę</string>
+    <string name="browser_send_phone_long">Ten adres jest za długi na kod</string>
 </resources>

@@ -23,4 +23,10 @@
     <string name="browser_kids_msg">%1$s står ikke på listen foreldrene har tillatt.</string>
     <string name="browser_kids_allow">Tillat (foreldre)</string>
     <string name="browser_kids_pin">Foreldre-PIN for å tillate nettstedet</string>
+    <string name="browser_insecure">Ikke sikker · %1$s</string>
+    <string name="browser_ssl_error">%1$s: ugyldig sertifikat, siden er blokkert</string>
+    <string name="browser_send_phone">Send til telefonen</string>
+    <string name="browser_send_phone_msg">Rett kameraet på telefonen mot koden for å åpne %1$s der.</string>
+    <string name="browser_send_phone_none">Åpne en nettside først</string>
+    <string name="browser_send_phone_long">Adressen er for lang for en kode</string>
 </resources>
