@@ -47,6 +47,10 @@ the shell (`ShizukuEmbutido`, `AutorizacoesShizuku`, `ProvedorShizuku`, `PedidoS
 (manifest, component names, no `:core` hooks on paths that run before `CoreHooks.connect()`).
 Every bitmap is created through `br.paulo.tvlauncher.image.Images` (in `:core`; origin = area/file), never `BitmapFactory`/
 `Bitmap.createBitmap` directly (`ImagesGateTest`); `EXTRAS --es o leveza` shows the live ones by origin under `imagens`.
+Every HTTP request goes through `Http.call(Http.Request(...))` (`:core`, single HTTP client, 02/12/2026): method, body, headers, timeouts,
+`userAgent` (null = none), `redirects` (`Follow`/`None`/`Checked(hops, accept)` per hop), `signRelay` (api.sofaly.tv signature) and
+`fixedLength` (only where the body was already fixed-length; buffered bodies let the system retry a POST on a dead pooled connection).
+No own `openConnection()` outside the exceptions listed with their reason in `HttpGateTest` (endless streams, own TLS, ACME).
 
 ## Rules that protect installed TVs (do not break)
 
