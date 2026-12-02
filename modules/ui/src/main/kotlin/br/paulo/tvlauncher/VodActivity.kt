@@ -472,9 +472,10 @@ class VodActivity : Activity() {
             background = GradientDrawable().apply { setColor(Color.BLACK); setStroke(dp(2), coral) }
             setPaddingRelative(dp(2), dp(2), dp(2), dp(2))
         }
-        // Gravity.LEFT (não START) e translationX contado da borda esquerda: em árabe START é a direita e a miniatura saía
-        // da tela andando para a direita (caça 02/12/2026, ângulo idiomas). [pedirMiniatura] espelha o ponto da barra.
-        raiz.addView(miniatura, FrameLayout.LayoutParams(dp(tamMiniatura.first), dp(tamMiniatura.second), Gravity.BOTTOM or Gravity.LEFT)
+        // Em árabe START é a direita: com margem de início e deslocamento sempre positivo, a miniatura saía da tela andando
+        // para a direita (caça 02/12/2026, ângulo idiomas). Agora sem margem lateral; [pedirMiniatura] conta o ponto a partir
+        // da borda esquerda e desconta onde START põe a miniatura em cada direção.
+        raiz.addView(miniatura, FrameLayout.LayoutParams(dp(tamMiniatura.first), dp(tamMiniatura.second), Gravity.BOTTOM or Gravity.START)
             .apply { setMargins(0, 0, 0, dp(176)) })
         // Ideia 8: quadro técnico, em cima à esquerda.
         infoTec = TextView(this).apply {
@@ -679,7 +680,9 @@ class VodActivity : Activity() {
         val esqBarra = IntArray(2).also { barra.getLocationInWindow(it) }[0] - noPai
         val x = br.paulo.tvlauncher.player.PlayerSeekThumb.left(esqProgresso, larguraBarra, alvo, dur, dp(tamMiniatura.first), esqBarra, barra.width,
             progresso.layoutDirection == View.LAYOUT_DIRECTION_RTL)
-        miniatura.translationX = x.toFloat()
+        // Com START, a miniatura parada fica na borda esquerda (LTR) ou encostada na direita (RTL).
+        val parada = if (pai.layoutDirection == View.LAYOUT_DIRECTION_RTL) pai.width - dp(tamMiniatura.first) else 0
+        miniatura.translationX = (x - parada).toFloat()
         if (kotlin.math.abs(alvo - miniaturaPedida) < 2_000) return
         miniaturaPedida = alvo
         val (l, a) = tamMiniatura
