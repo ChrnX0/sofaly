@@ -22,6 +22,17 @@ class ScreenTrailTest {
         ScreenTrail.limpar()
     }
 
+    @Test fun telaDestruidaPresaAparecePassadosDezMinutos() {
+        ScreenTrail.limparDestruidas()
+        val presa = StringBuilder("tela")   // referência forte: simula a tela que algo ainda segura
+        ScreenTrail.destruida(presa, agora = 1_000)
+        assertTrue("recém destruída ainda não conta", ScreenTrail.presas(agora = 2_000).isEmpty())
+        assertEquals(mapOf("StringBuilder" to 1), ScreenTrail.presas(agora = 1_000 + ScreenTrail.IDADE_MIN_MS))
+        repeat(ScreenTrail.MAX_DESTRUIDAS + 10) { ScreenTrail.destruida(presa, agora = 2_000) }
+        assertEquals("guarda só as últimas", ScreenTrail.MAX_DESTRUIDAS, ScreenTrail.presas(agora = 9_999_999).values.sum())
+        ScreenTrail.limparDestruidas()
+    }
+
     @Test fun nomeSoComLetrasENumeros() {
         assertEquals("MainActivity", ScreenTrail.limpo("Main.Activity/../"))
         assertEquals("Sala192168150", ScreenTrail.limpo("Sala 192.168.1.50"))

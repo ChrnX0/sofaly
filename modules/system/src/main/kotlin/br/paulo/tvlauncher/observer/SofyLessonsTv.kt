@@ -168,6 +168,8 @@ object SofyLessonsTv {
         // #1069: descansos com vídeo na lista e nenhum tocado em 7 dias = vídeo enviado e nunca visto.
         runCatching { SofyLessons.videoNeverPlayed(br.paulo.tvlauncher.observer.SofyBusTv.events(ctx), System.currentTimeMillis() - 7 * 86_400_000L) }
             .getOrNull()?.let { note(ctx, SofyLessons.Lesson.SLEEP_VIDEO_NEVER_PLAYED, it) }
+        // #1084: telas fechadas que continuam na memória.
+        SofyLessons.screenLeak(ScreenTrail.presas())?.let { note(ctx, SofyLessons.Lesson.SCREEN_LEAKED, it) }
         // #1053: com o protetor aberto o processo devia ficar abaixo de ~200 MB. Só mede (Debug.getMemoryInfo é caro) se ele está aberto.
         if (br.paulo.tvlauncher.TvScreensaver.isOpen()) {
             val pssMb = runCatching { android.os.Debug.MemoryInfo().also { android.os.Debug.getMemoryInfo(it) }.totalPss / 1024 }.getOrDefault(0)

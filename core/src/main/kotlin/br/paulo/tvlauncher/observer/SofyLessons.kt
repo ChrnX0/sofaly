@@ -139,6 +139,22 @@ object SofyLessons {
          * enviado e nunca visto (formato que o decodificador recusa, arquivo ilegível, palco que pula vídeo). Em sombra.
          */
         SLEEP_VIDEO_NEVER_PLAYED(null),
+
+        /**
+         * #1084: três telas (player, host de widgets, SomNoFone) ficavam presas na memória depois de fechadas; numa TV que
+         * roda por semanas isso enche o processo. Tela destruída há mais de 10 min e ainda alcançável (WeakReference não
+         * limpou) em 2 ou mais cópias da mesma classe = vazamento. Detalhe: classe e contagem. Em sombra.
+         */
+        SCREEN_LEAKED(null),
+    }
+
+    /** Cópias da mesma tela destruída e ainda na memória para virar a lição SCREEN_LEAKED (1 pode ser só o GC atrasado). */
+    const val SCREEN_LEAK_MIN = 2
+
+    /** Detalhe da lição SCREEN_LEAKED, ou null. Só as 3 piores classes. */
+    fun screenLeak(stuck: Map<String, Int>): String? {
+        val worst = stuck.filter { it.value >= SCREEN_LEAK_MIN }.entries.sortedByDescending { it.value }.take(3)
+        return if (worst.isEmpty()) null else worst.joinToString(", ") { "${it.key} x${it.value}" }
     }
 
     /** Descansos com vídeo na lista, sem nenhum vídeo tocado, para virar a lição SLEEP_VIDEO_NEVER_PLAYED. */

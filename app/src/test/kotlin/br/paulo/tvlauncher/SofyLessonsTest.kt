@@ -289,6 +289,12 @@ class SofyLessonsTest {
         assertNull(SofyLessons.videoNeverPlayed(tres, 5_000L))                        // fora da janela
     }
 
+    @Test fun telaFechadaQueFicouNaMemoria() {
+        assertNull(SofyLessons.screenLeak(emptyMap()))
+        assertNull(SofyLessons.screenLeak(mapOf("PlayerActivity" to 1)))   // uma só pode ser o GC ainda não passou
+        assertEquals("PlayerActivity x3, SeriesActivity x2", SofyLessons.screenLeak(mapOf("SeriesActivity" to 2, "PlayerActivity" to 3, "X" to 1)))
+    }
+
     @Test fun navegadorAvisaPeloBarramento() {
         val e = listOf(SofyBus.Event(5L, SofyBus.Source.SOFY, "browser_memory_high", false),
             SofyBus.Event(6L, SofyBus.Source.SOFY, "browser_second_screen", false))
