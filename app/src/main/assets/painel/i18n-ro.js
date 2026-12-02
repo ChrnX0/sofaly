@@ -2353,6 +2353,11 @@ traduzirPainelCom({T:{
 "a TV já tem o máximo de perfis":"televizorul are deja numărul maxim de profiluri",
 "não consegui criar o perfil":"nu am putut crea profilul",
 "não consegui apagar o perfil":"nu am putut șterge profilul",
+"Vídeos do protetor de tela":"Videoclipuri pentru protectorul de ecran",
+"Os vídeos passam em laço, sem som, por trás do relógio quando o protetor está em modo de fotos e vídeos. Ficam só na TV (no pen drive, se houver). MP4, WebM ou MKV, até 600 MB cada.":"Videoclipurile rulează în buclă, fără sunet, în spatele ceasului când protectorul de ecran este setat pe fotografii și videoclipuri. Rămân doar pe televizor (pe stick-ul USB, dacă există). MP4, WebM sau MKV, până la 600 MB fiecare.",
+"Enviar vídeos…":"Trimite videoclipuri…",
+"Nenhum vídeo ainda.":"Niciun videoclip încă.",
+"esse vídeo não existe":"acel videoclip nu există",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 fișier(e) trimis(e)."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 va putea face pe televizor ce face adb."],
@@ -2570,4 +2575,6 @@ traduzirPainelCom({T:{
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 blocate)"],
 ["^Bloqueio pausado até (.+)\\.$","Blocare pe pauză până la $1."],
 ["^Apagar o perfil “(.+)”\\?$","Ștergi profilul „$1”?"],
+["^(.+?)\\ vídeo\\(s\\)\\ na\\ TV\\.$","$1 videoclip(uri) pe televizor."],
+["^(.+?)\\ de\\ (.+?)\\ vídeo\\(s\\)\\ enviado\\(s\\)\\.$","$1 din $2 videoclip(uri) trimise."],
 ]});

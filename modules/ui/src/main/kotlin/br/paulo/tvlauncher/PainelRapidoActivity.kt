@@ -383,20 +383,19 @@ class PainelRapidoActivity : Activity() {
 
     /** O clima que a HOME guardou (prefs "clima"): ícone, temperatura e condição. Velho (> 3 h) some. */
     private fun mostrarClima() {
-        val c = getSharedPreferences(Prefs.CLIMA, MODE_PRIVATE)
-        val codigo = c.getInt("codigo", -1)
-        if (codigo < 0 || System.currentTimeMillis() - c.getLong("em", 0) > 3 * 3600_000L) {
+        val c = br.paulo.tvlauncher.weather.SavedWeather.now(this)
+        val codigo = c?.codigo ?: -1
+        if (c == null || codigo < 0 || System.currentTimeMillis() - c.em > 3 * 3600_000L) {
             sepClima.visibility = View.GONE; imgClima.visibility = View.GONE; txtClima.visibility = View.GONE; return
         }
-        val chovendo = c.getBoolean("chovendo", false)
-        val lat = c.getFloat("lat", Config.LATITUDE.toFloat()).toDouble()
-        val lon = c.getFloat("lon", Config.LONGITUDE.toFloat()).toDouble()
-        val eDia = Astronomia.eDia(System.currentTimeMillis(), lat, lon, c.getBoolean("eDia", true))
-        val chave = IconesClima.comFaseDaLua(IconesClima.chave(codigo, eDia, chovendo || c.getBoolean("chuva_agora", false)), lat)   // A+C, 25/11/2026; lua de hoje (item 20)
+        val chovendo = c.chovendo
+        val (lat, lon) = br.paulo.tvlauncher.weather.SavedWeather.place(this)
+        val eDia = Astronomia.eDia(System.currentTimeMillis(), lat, lon, c.eDia)
+        val chave = IconesClima.comFaseDaLua(IconesClima.chave(codigo, eDia, chovendo || c.chuvaAgora), lat)   // A+C, 25/11/2026; lua de hoje (item 20)
         val bmp = IconesClima.bitmap(this, chave)
         imgClima.visibility = if (bmp != null) View.VISIBLE else View.GONE
         if (bmp != null) imgClima.setImageBitmap(bmp)
-        val temp = "${c.getInt("temp", 0)}°"
+        val temp = "${c.temp ?: 0}°"
         txtClima.text = "$temp ${IconesClima.texto(codigo, chovendo)}"
         txtClima.visibility = View.VISIBLE
         // Sem "25° Pou...": se a condição não cabe inteira ao lado da data, fica só a temperatura (o ícone já diz o tempo).

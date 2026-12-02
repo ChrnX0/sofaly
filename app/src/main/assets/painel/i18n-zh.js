@@ -2353,6 +2353,11 @@ traduzirPainelCom({T:{
 "a TV já tem o máximo de perfis":"电视的个人资料已达上限",
 "não consegui criar o perfil":"无法创建个人资料",
 "não consegui apagar o perfil":"无法删除个人资料",
+"Vídeos do protetor de tela":"屏保视频",
+"Os vídeos passam em laço, sem som, por trás do relógio quando o protetor está em modo de fotos e vídeos. Ficam só na TV (no pen drive, se houver). MP4, WebM ou MKV, até 600 MB cada.":"当屏保设置为照片和视频时,视频会在时钟后面静音循环播放。视频只保存在电视上(有 U 盘时存在 U 盘里)。支持 MP4、WebM 或 MKV,每个最大 600 MB。",
+"Enviar vídeos…":"发送视频…",
+"Nenhum vídeo ainda.":"还没有视频。",
+"esse vídeo não existe":"该视频不存在",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","已发送 $1 个文件。"],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 将能在电视上执行 adb 能做的操作。"],
@@ -2570,4 +2575,6 @@ traduzirPainelCom({T:{
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1：$2（$3 次被拦截）"],
 ["^Bloqueio pausado até (.+)\\.$","拦截已暂停至 $1。"],
 ["^Apagar o perfil “(.+)”\\?$","删除个人资料“$1”？"],
+["^(.+?)\\ vídeo\\(s\\)\\ na\\ TV\\.$","电视上有 $1 个视频。"],
+["^(.+?)\\ de\\ (.+?)\\ vídeo\\(s\\)\\ enviado\\(s\\)\\.$","已发送 $1/$2 个视频。"],
 ]});

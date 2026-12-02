@@ -3,7 +3,6 @@ package br.paulo.tvlauncher.weather
 import android.content.Context
 import br.paulo.tvlauncher.DicasClima
 import br.paulo.tvlauncher.Http
-import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.FaixaDias
 import org.json.JSONObject
@@ -140,11 +139,8 @@ object Forecast {
     class Topo(val temp: Int?, val chovendo: Boolean, val codigo: Int?, val umidade: Int?)
 
     fun topo(ctx: Context): Topo {
-        val g = ctx.getSharedPreferences(Prefs.CLIMA, Context.MODE_PRIVATE)
-        val recente = System.currentTimeMillis() - g.getLong("em", 0) < 90 * 60_000L
-        if (!recente) return Topo(null, false, null, null)
-        return Topo(if (g.contains("temp")) g.getInt("temp", 0) else null, g.getBoolean("chovendo", false),
-            g.getInt("codigo", -1).takeIf { it >= 0 }, g.getInt("umidade", -1).takeIf { it >= 0 })
+        val g = SavedWeather.now(ctx)?.takeIf { System.currentTimeMillis() - it.em < 90 * 60_000L } ?: return Topo(null, false, null, null)
+        return Topo(g.temp, g.chovendo, g.codigo.takeIf { it >= 0 }, g.umidade.takeIf { it >= 0 })
     }
 
     /** "2026-11-02T16:15" -> minutos desde a meia-noite (só a hora do lugar; sem fuso, de propósito). */

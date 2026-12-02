@@ -152,18 +152,14 @@ class PrevisaoActivity : Activity() {
             }
         }
         // A medida do topo vem no Intent (OK no clima) ou, aberta por voz, do que a tela inicial guardou (se tiver até 90 min).
-        val guardado = getSharedPreferences(Prefs.CLIMA, MODE_PRIVATE)
-        val recente = System.currentTimeMillis() - guardado.getLong("em", 0) < 90 * 60_000L
-        val tempTopo = intent.getIntExtra(EXTRA_TEMP, Int.MIN_VALUE).takeIf { it != Int.MIN_VALUE }
-            ?: if (recente && guardado.contains("temp")) guardado.getInt("temp", 0) else null
-        val chovendo = if (intent.hasExtra(EXTRA_CHOVENDO)) intent.getBooleanExtra(EXTRA_CHOVENDO, false)
-            else recente && guardado.getBoolean("chovendo", false)
+        // (a regra dos 90 min é a do Forecast.topo, a mesma do descanso e do esmaecer)
+        val guardado = Forecast.topo(this)
+        val tempTopo = intent.getIntExtra(EXTRA_TEMP, Int.MIN_VALUE).takeIf { it != Int.MIN_VALUE } ?: guardado.temp
+        val chovendo = if (intent.hasExtra(EXTRA_CHOVENDO)) intent.getBooleanExtra(EXTRA_CHOVENDO, false) else guardado.chovendo
         // O céu e a umidade de agora também vêm do topo (aeroporto): antes a HOME dizia "Poucas nuvens" e esta tela,
         // com o modelo, "Garoa forte" e outra umidade para o mesmo instante (teste na TV, 15/11/2026).
-        val codigoTopo = intent.getIntExtra(EXTRA_CODIGO, -1).takeIf { it >= 0 }
-            ?: if (recente) guardado.getInt("codigo", -1).takeIf { it >= 0 } else null
-        val umidadeTopo = intent.getIntExtra(EXTRA_UMIDADE, -1).takeIf { it >= 0 }
-            ?: if (recente) guardado.getInt("umidade", -1).takeIf { it >= 0 } else null
+        val codigoTopo = intent.getIntExtra(EXTRA_CODIGO, -1).takeIf { it >= 0 } ?: guardado.codigo
+        val umidadeTopo = intent.getIntExtra(EXTRA_UMIDADE, -1).takeIf { it >= 0 } ?: guardado.umidade
         Fundo.rodar {
             val dados = try { carregar() } catch (e: Exception) { null }
             dados?.usarTopo(tempTopo, umidadeTopo, codigoTopo)

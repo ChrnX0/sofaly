@@ -111,11 +111,19 @@ object AppChannels {
     private val cache = object : LruCache<String, Bitmap>(4 * 1024 * 1024) { override fun sizeOf(k: String, v: Bitmap) = v.byteCount }
     private val pedidas = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap<String, Boolean>())
 
+    /**
+     * As capas que saíram do cache mas ainda estão num cartão na tela (referência fraca). Sem isto, com mais cartões do
+     * que cabem nos 4 MB, um cartão novo da mesma capa (a coluna é refeita a cada troca de mundo) decodificava de novo
+     * e a mesma capa ficava duas vezes na memória (leveza da v483178: 26 capas, 14,8 MB; Revisão, 02/12/2026).
+     */
+    private val vivas = java.util.concurrent.ConcurrentHashMap<String, java.lang.ref.WeakReference<Bitmap>>()
+
     fun capaPronta(uri: String): Bitmap? = cache.get(uri)
+        ?: vivas[uri]?.get()?.takeIf { !it.isRecycled }?.also { cache.put(uri, it) }
 
     /** Busca a capa fora da tela (content://, android.resource:// ou https) e avisa em [pronta] (na thread de fundo). */
     fun pedirCapa(ctx: Context, uri: String, larguraPx: Int, pronta: (Bitmap) -> Unit) {
-        cache.get(uri)?.let { pronta(it); return }
+        capaPronta(uri)?.let { pronta(it); return }
         if (!pedidas.add(uri)) return
         val app = ctx.applicationContext
         Fundo.rodar("capa-canal") {
@@ -131,6 +139,8 @@ object AppChannels {
                 val bmp = Images.decodeSized("home/AppChannels", b, SampleSize.Mode.WIDTH_HALF, larguraPx, exactTarget = true) { w, _ -> w > 0 }
                     ?: return@rodar
                 cache.put(uri, bmp)
+                if (vivas.size > 200) vivas.entries.removeIf { it.value.get() == null }   // as que já morreram
+                vivas[uri] = java.lang.ref.WeakReference(bmp)
                 pronta(bmp)
             } catch (e: Exception) {
                 android.util.Log.w("TvLauncher.Canais", "capa não veio: ${e.javaClass.simpleName}")

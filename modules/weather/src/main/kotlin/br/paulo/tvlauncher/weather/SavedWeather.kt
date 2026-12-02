@@ -6,7 +6,7 @@ import br.paulo.tvlauncher.Prefs
 /**
  * O clima que a HOME guarda a cada busca (refatoração G, HOME passo 3, 02/12/2026: saiu da MainActivity sem mudar
  * nada). A previsão aberta por voz ("Boletim do Tempo"), o protetor de tela, o descanso, o fundo "Com o tempo", o
- * painel e o MCP não buscam: leem estas chaves das prefs "clima" ([Prefs.CLIMA]; o que é cache e o que é escolha da
+ * painel e o MCP não buscam: leem estas chaves (por aqui, desde 02/12/2026; ninguém mais abre as prefs para ler o clima) das prefs "clima" ([Prefs.CLIMA]; o que é cache e o que é escolha da
  * pessoa: [WeatherPrefs]).
  */
 object SavedWeather {
@@ -42,6 +42,27 @@ object SavedWeather {
     fun place(ctx: Context): Pair<Double, Double> {
         val c = prefs(ctx)
         return c.getFloat("lat", WeatherConfig.LATITUDE.toFloat()).toDouble() to c.getFloat("lon", WeatherConfig.LONGITUDE.toFloat()).toDouble()
+    }
+
+    /** O lugar da última busca, sem reserva: null se nunca buscou (o painel mostra "usado" só quando houve busca). */
+    fun savedPlace(ctx: Context): Pair<Double, Double>? {
+        val c = prefs(ctx)
+        if (!c.contains("lat")) return null
+        return c.getFloat("lat", 0f).toDouble() to c.getFloat("lon", 0f).toDouble()
+    }
+
+    /**
+     * A medida de agora como foi gravada (sem regra de idade: cada leitor tem a sua). [codigo] e [umidade] ficam crus
+     * (-1 = a fonte não deu), [temp] é null só se a chave nem existe. null = a HOME nunca buscou ("em" ausente).
+     */
+    class Now(val em: Long, val temp: Int?, val chovendo: Boolean, val chuvaAgora: Boolean, val codigo: Int, val eDia: Boolean,
+              val umidade: Int, val chuvaHoje: Int)
+
+    fun now(ctx: Context): Now? {
+        val c = prefs(ctx)
+        if (!c.contains("em")) return null
+        return Now(c.getLong("em", 0), if (c.contains("temp")) c.getInt("temp", 0) else null, c.getBoolean("chovendo", false),
+            c.getBoolean("chuva_agora", false), c.getInt("codigo", -1), c.getBoolean("eDia", true), c.getInt("umidade", -1), c.getInt("chuva", 0))
     }
 
     /** Dia ou noite recalculado com o relógio (a HOME grava; o protetor e a previsão leem). */

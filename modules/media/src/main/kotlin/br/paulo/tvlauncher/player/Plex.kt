@@ -10,8 +10,8 @@ import java.net.InetAddress
 import java.net.SocketTimeoutException
 import java.net.URLDecoder
 import java.net.URLEncoder
-import org.json.JSONArray
 import org.json.JSONObject
+import kotlinx.serialization.json.JsonArray
 
 /**
  * Plex (10/11/2026, dono: "o que falta cobrir? Plex?"). O servidor de mídia mais comum em casa.
@@ -123,26 +123,23 @@ object Plex {
 
     /** Só o que "provides" server e tem token. Endereços locais primeiro; relay (lento, limitado) por último. */
     fun lerServidores(texto: String): List<Servidor> {
-        val a = runCatching { JSONArray(texto) }.getOrNull() ?: return emptyList()
-        return (0 until a.length()).mapNotNull { i ->
-            val o = a.optJSONObject(i) ?: return@mapNotNull null
-            if (!o.optString("provides").split(',').contains("server")) return@mapNotNull null
-            val token = o.optString("accessToken").takeIf { it.isNotBlank() && it != "null" } ?: return@mapNotNull null
-            val id = o.optString("clientIdentifier").takeIf { idValido(it) } ?: return@mapNotNull null
-            val cons = o.optJSONArray("connections") ?: JSONArray()
+        val a = RatingJson.raiz(texto) as? JsonArray ?: return emptyList()
+        return RatingJson.objetos(a, PlexResource.serializer()).mapNotNull { o ->
+            if (!o.provides.orEmpty().split(',').contains("server")) return@mapNotNull null
+            val token = o.accessToken.orEmpty().takeIf { it.isNotBlank() && it != "null" } ?: return@mapNotNull null
+            val id = o.clientIdentifier.orEmpty().takeIf { idValido(it) } ?: return@mapNotNull null
             val ends = ArrayList<Endereco>()
-            for (j in 0 until cons.length()) {
-                val c = cons.optJSONObject(j) ?: continue
-                val local = c.optBoolean("local"); val relay = c.optBoolean("relay")
-                val uri = c.optString("uri").trimEnd('/')
+            for (c in o.connections.orEmpty().filterNotNull()) {
+                val local = c.local == true; val relay = c.relay == true
+                val uri = c.uri.orEmpty().trimEnd('/')
                 if (uri.startsWith("https://") || uri.startsWith("http://")) ends += Endereco(uri, local, relay)
                 // O endereço https *.plex.direct depende do DNS da casa resolver esse nome (alguns roteadores bloqueiam).
                 // Na rede local, o http://ip:porta direto também serve (Plex com "conexões seguras: preferidas").
-                val ip = c.optString("address"); val porta = c.optInt("port", 0)
+                val ip = c.address.orEmpty(); val porta = c.port ?: 0
                 if (local && !relay && MidiaContas.servidorValido(ip) && porta in 1..65535) ends += Endereco("http://$ip:$porta", true, false)
             }
             val ordem = ends.distinctBy { it.uri }.sortedWith(compareBy({ it.relay }, { !it.local }, { !it.uri.startsWith("https") }))
-            Servidor(o.optString("name").ifBlank { "Plex" }.take(60), id, token, ordem)
+            Servidor(o.name.orEmpty().ifBlank { "Plex" }.take(60), id, token, ordem)
         }
     }
 
@@ -181,63 +178,59 @@ object Plex {
             p.none { it.isWhitespace() || it.code < 32 }
 
     fun lerBibliotecas(texto: String): List<Upnp.Entrada> {
-        val dirs = runCatching { JSONObject(texto).optJSONObject("MediaContainer")?.optJSONArray("Directory") }.getOrNull() ?: return emptyList()
-        return (0 until dirs.length()).mapNotNull { i ->
-            val o = dirs.optJSONObject(i) ?: return@mapNotNull null
-            val chave = o.optString("key").takeIf { k -> k.isNotEmpty() && k.all { it.isDigit() } } ?: return@mapNotNull null
-            Upnp.Entrada("/library/sections/$chave/all", o.optString("title").ifBlank { "?" }, true, null, Upnp.Tipo.PASTA, null)
+        val dirs = TmdbJson.top(texto, PlexRoot.serializer())?.container?.directories ?: return emptyList()
+        return dirs.filterNotNull().mapNotNull { o ->
+            val chave = o.key.orEmpty().takeIf { k -> k.isNotEmpty() && k.all { it.isDigit() } } ?: return@mapNotNull null
+            Upnp.Entrada("/library/sections/$chave/all", o.title.orEmpty().ifBlank { "?" }, true, null, Upnp.Tipo.PASTA, null)
         }
     }
 
     /** Itens do Plex. Com arquivo (Media > Part) = tocável; sem = pasta (série, temporada, álbum), aberta pelo "key". */
     fun lerItens(texto: String, c: ContaMidia, comSerie: Boolean = false): List<Upnp.Entrada> {
-        val mc = runCatching { JSONObject(texto).optJSONObject("MediaContainer") }.getOrNull() ?: return emptyList()
-        val itens = mc.optJSONArray("Metadata") ?: JSONArray()
+        val mc = TmdbJson.top(texto, PlexRoot.serializer())?.container ?: return emptyList()
         val lista = ArrayList<Upnp.Entrada>()
-        for (i in 0 until itens.length()) {
-            val o = itens.optJSONObject(i) ?: continue
+        for (o in mc.metadata.orEmpty().filterNotNull()) {
             val nome = nomeExibido(o, comSerie)
-            val parte = o.optJSONArray("Media")?.optJSONObject(0)?.optJSONArray("Part")?.optJSONObject(0)?.optString("key").orEmpty()
-            val rk = o.optString("ratingKey").takeIf { k -> k.isNotEmpty() && k.all { it.isDigit() } }
+            // Só o primeiro arquivo do primeiro Media (como antes: um item que não é objeto ali = sem arquivo).
+            val parte = o.media?.firstOrNull()?.parts?.firstOrNull()?.key.orEmpty()
+            val rk = o.ratingKey.orEmpty().takeIf { k -> k.isNotEmpty() && k.all { it.isDigit() } }
             // Ideia 29: pôster (caminho /library/... do próprio servidor; o token vai no cabeçalho de quem baixa) e resumo.
-            val capa = o.optString("thumb").takeIf { caminhoValido(it) }
-            val sinopse = o.optString("summary").trim().take(700).ifEmpty { null }
+            val capa = o.thumb.orEmpty().takeIf { caminhoValido(it) }
+            val sinopse = o.summary.orEmpty().trim().take(700).ifEmpty { null }
             if (parte.isNotEmpty() && rk != null) {
                 if (!parteValida(parte)) continue
-                val tipo = when (o.optString("type")) {
+                val tipo = when (o.type) {
                     "track" -> Upnp.Tipo.AUDIO
                     "photo" -> Upnp.Tipo.FOTO
                     else -> Upnp.Tipo.VIDEO
                 }
                 lista += Upnp.Entrada(rk, nome, false, uri(c.id, rk, parte), tipo, capa, sinopse)
             } else {
-                val chave = o.optString("key")
+                val chave = o.key.orEmpty()
                 if (caminhoValido(chave)) lista += Upnp.Entrada(chave, nome, true, null, Upnp.Tipo.PASTA, capa, sinopse)
             }
         }
         // Pastas também podem vir como "Directory" (navegação por pasta do disco).
-        val dirs = mc.optJSONArray("Directory") ?: JSONArray()
-        for (i in 0 until dirs.length()) {
-            val o = dirs.optJSONObject(i) ?: continue
-            val chave = o.optString("key").let { k -> if (k.startsWith("/")) k else null } ?: continue
-            if (caminhoValido(chave)) lista += Upnp.Entrada(chave, o.optString("title").ifBlank { "?" }, true, null, Upnp.Tipo.PASTA, null)
+        for (o in mc.directories.orEmpty().filterNotNull()) {
+            val chave = o.key.orEmpty().let { k -> if (k.startsWith("/")) k else null } ?: continue
+            if (caminhoValido(chave)) lista += Upnp.Entrada(chave, o.title.orEmpty().ifBlank { "?" }, true, null, Upnp.Tipo.PASTA, null)
         }
         return lista.filter { it.pasta } + lista.filter { !it.pasta }
     }
 
     /** "T2E5 · Episódio" (com a série na frente no Continuar), "Filme (2021)", "Álbum" etc. */
-    fun nomeExibido(o: JSONObject, comSerie: Boolean = false): String {
-        val nome = o.optString("title").ifBlank { "?" }
-        return when (o.optString("type")) {
+    fun nomeExibido(o: PlexMetadata, comSerie: Boolean = false): String {
+        val nome = o.title.orEmpty().ifBlank { "?" }
+        return when (o.type) {
             "episode" -> {
-                val t = o.optInt("parentIndex", -1); val e = o.optInt("index", -1)
-                val serie = o.optString("grandparentTitle")
+                val t = o.parentIndex ?: -1; val e = o.index ?: -1
+                val serie = o.grandparentTitle.orEmpty()
                 val marca = if (t >= 0 && e >= 0) "T${t}E$e · " else ""
                 if (comSerie && serie.isNotEmpty()) "$serie · $marca$nome" else "$marca$nome"
             }
-            "movie" -> o.optInt("year", 0).let { if (it > 0) "$nome ($it)" else nome }
-            "season" -> if (comSerie && o.optString("parentTitle").isNotEmpty()) "${o.optString("parentTitle")} · $nome" else nome
-            "track" -> o.optInt("index", 0).let { if (it > 0) "$it. $nome" else nome }
+            "movie" -> (o.year ?: 0).let { if (it > 0) "$nome ($it)" else nome }
+            "season" -> if (comSerie && o.parentTitle.orEmpty().isNotEmpty()) "${o.parentTitle} · $nome" else nome
+            "track" -> (o.index ?: 0).let { if (it > 0) "$it. $nome" else nome }
             else -> nome
         }
     }

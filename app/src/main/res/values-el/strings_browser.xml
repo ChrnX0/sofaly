@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="browser_back">Πίσω</string>
-    <string name="browser_address">Διεύθυνση ή αναζήτηση</string>
+    <string name="browser_address">Διεύθυνση</string>
     <string name="browser_home">Αρχική σελίδα</string>
     <string name="browser_play">Αναπαραγωγή στο Sofaly</string>
     <string name="browser_open_title">Άνοιγμα διεύθυνσης ή αναζήτηση</string>

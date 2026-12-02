@@ -2353,6 +2353,11 @@ traduzirPainelCom({T:{
 "a TV já tem o máximo de perfis":"la TV a déjà le nombre maximal de profils",
 "não consegui criar o perfil":"impossible de créer le profil",
 "não consegui apagar o perfil":"impossible de supprimer le profil",
+"Vídeos do protetor de tela":"Vidéos de l’économiseur d’écran",
+"Os vídeos passam em laço, sem som, por trás do relógio quando o protetor está em modo de fotos e vídeos. Ficam só na TV (no pen drive, se houver). MP4, WebM ou MKV, até 600 MB cada.":"Les vidéos passent en boucle, sans son, derrière l’horloge quand l’économiseur est réglé sur photos et vidéos. Elles restent uniquement sur la télé (sur la clé USB, s’il y en a une). MP4, WebM ou MKV, jusqu’à 600 Mo chacune.",
+"Enviar vídeos…":"Envoyer des vidéos…",
+"Nenhum vídeo ainda.":"Aucune vidéo pour l’instant.",
+"esse vídeo não existe":"cette vidéo n’existe pas",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 fichier(s) envoyé(s)."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 pourra faire sur la TV ce que fait adb."],
@@ -2570,4 +2575,6 @@ traduzirPainelCom({T:{
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1 : $2 ($3 bloquées)"],
 ["^Bloqueio pausado até (.+)\\.$","Blocage suspendu jusqu'à $1."],
 ["^Apagar o perfil “(.+)”\\?$","Supprimer le profil « $1 » ?"],
+["^(.+?)\\ vídeo\\(s\\)\\ na\\ TV\\.$","$1 vidéo(s) sur la télé."],
+["^(.+?)\\ de\\ (.+?)\\ vídeo\\(s\\)\\ enviado\\(s\\)\\.$","$1 sur $2 vidéo(s) envoyée(s)."],
 ]});

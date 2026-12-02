@@ -105,6 +105,8 @@ class BrowserActivity : Activity() {
         botaoAbas = Estilo.botao(this, getString(R.string.browser_tabs, 1), false).apply { setOnClickListener { abrirAbas() } }
         barra = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+            // O botão em foco cresce um pouco: sem isto a borda esquerda do "Voltar" saía cortada na margem (TelasTest, 02/12/2026).
+            clipChildren = false; clipToPadding = false
             // Margem segura da TV (varredura de design, 01/12/2026): os botões ficavam a 9 dp do topo e a 24 dp dos lados.
             setPaddingRelative(dp(Estilo.MARGEM_LATERAL), dp(Estilo.MARGEM_VERTICAL), dp(Estilo.MARGEM_LATERAL), dp(8))
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_back), false).apply { setOnClickListener { onBackPressed() } })

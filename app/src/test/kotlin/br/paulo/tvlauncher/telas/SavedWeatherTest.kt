@@ -66,4 +66,22 @@ class SavedWeatherTest {
         assertEquals(null, SavedWeather.recent(ctx, "pt-BR", Long.MAX_VALUE))
         assertEquals(0L, SavedWeather.savedAt(ctx)); assertEquals(-1, SavedWeather.humidity(ctx))
     }
+
+    @Test fun nowEOLugarSalvoLeemOQueSaveGravou() {
+        assertEquals(null, SavedWeather.now(ctx)); assertEquals(null, SavedWeather.savedPlace(ctx))
+        val r = ClimaFontes.Resultado(Localizacao.Ponto(-10.5, -40.25, "teste"), temp = 27, umidade = null, max = 31, min = 19,
+            amanha = null, codigo = 2, chovendo = true, eDia = false, picoChuva = 35, linha = "Sol", icone = "sol", chuvaHoje = 70, chuvaAgora = true)
+        SavedWeather.save(ctx, r, "pt-BR", agora = 5_000L)
+        val n = SavedWeather.now(ctx)!!
+        assertEquals(listOf<Any?>(5_000L, 27, true, true, 2, false, -1, 70), listOf(n.em, n.temp, n.chovendo, n.chuvaAgora, n.codigo, n.eDia, n.umidade, n.chuvaHoje))
+        val (la, lo) = SavedWeather.savedPlace(ctx)!!
+        assertEquals(-10.5, la, 1e-6); assertEquals(-40.25, lo, 1e-6)
+        // Forecast.topo (previsão, descanso, esmaecer): a medida só vale por 90 min.
+        SavedWeather.save(ctx, r, "pt-BR")
+        val t = br.paulo.tvlauncher.weather.Forecast.topo(ctx)
+        assertEquals(listOf<Any?>(27, true, 2, null), listOf(t.temp, t.chovendo, t.codigo, t.umidade))
+        SavedWeather.save(ctx, r, "pt-BR", agora = System.currentTimeMillis() - 91 * 60_000L)
+        val v = br.paulo.tvlauncher.weather.Forecast.topo(ctx)
+        assertEquals(listOf<Any?>(null, false, null, null), listOf(v.temp, v.chovendo, v.codigo, v.umidade))
+    }
 }

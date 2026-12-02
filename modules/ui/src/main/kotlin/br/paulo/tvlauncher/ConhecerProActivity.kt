@@ -74,10 +74,14 @@ class ConhecerProActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
             isFocusable = true   // a tela precisa de um foco para o VOLTAR e o controle andarem
-            addView(ImageView(context).apply { setImageBitmap(runCatching { QrCodigo.bitmap(Planos.PAGINA, dp(180)) }.getOrNull()) },
-                LinearLayout.LayoutParams(dp(180), dp(180)))
+            // 160 dp (era 180): com a promessa embaixo, a coluna passava da altura da tela em japonês (TelasTest, 02/12/2026).
+            addView(ImageView(context).apply { setImageBitmap(runCatching { QrCodigo.bitmap(Planos.PAGINA, dp(160)) }.getOrNull()) },
+                LinearLayout.LayoutParams(dp(160), dp(160)))
             addView(Estilo.texto(context, Estilo.Papel.LEGENDA, getString(R.string.pl_qr)).apply { gravity = Gravity.CENTER },
                 LinearLayout.LayoutParams(dp(200), -2).apply { topMargin = dp(8) })
+            // A promessa mora aqui, ao lado dos preços: embaixo dos cartões ela era espremida a 0 px em russo, grego e
+            // japonês, onde a lista do Pro ocupa a altura toda (caça de defeitos 02/12/2026, TelasTest nas 26 línguas).
+            addView(promessa().apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(dp(200), -2).apply { topMargin = dp(12) })
         }, LinearLayout.LayoutParams(-2, -2))
         raiz.addView(linha, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(20) })
         // Os três cartões ficam do tamanho do maior. Altura -1 cortava o texto (o cartão ficava na altura da coluna do QR),
@@ -89,11 +93,12 @@ class ConhecerProActivity : Activity() {
         }
         // A promessa (Paulo, 01/12/2026): o que é grátis continua grátis. Nada do Básico passa para um plano pago
         // (PlanosTest.promessaDoBasico). A página dos planos do site recebe a mesma frase quando o Paulo aprovar as fotos.
-        raiz.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.pl_promessa)),
-            LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(16) })
+        if (Planos.VENDA_ATIVA) raiz.addView(promessa(), LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(16) })
         setContentView(raiz)
         (linha.getChildAt(3) ?: linha.getChildAt(1))?.requestFocus()
     }
+
+    private fun promessa() = Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.pl_promessa))
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 }

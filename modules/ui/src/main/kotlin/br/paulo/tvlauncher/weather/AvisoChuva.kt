@@ -8,7 +8,6 @@ import android.util.Log
 import br.paulo.tvlauncher.Avisos
 import br.paulo.tvlauncher.Gatilhos
 import br.paulo.tvlauncher.Http
-import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.home.IconeLinha
 import java.util.Calendar
@@ -88,8 +87,7 @@ object AvisoChuva {
         val ultimo = p.getLong("ultimo_aviso", 0)
         if (System.currentTimeMillis() - ultimo < SILENCIO_H * 3_600_000L) return "já avisou há menos de $SILENCIO_H h"
         // Já chovendo pelo aeroporto (o que a HOME viu nos últimos 40 min): não há o que avisar.
-        val clima = app.getSharedPreferences(Prefs.CLIMA, Context.MODE_PRIVATE)
-        if (clima.getBoolean("chovendo", false) && System.currentTimeMillis() - clima.getLong("em", 0) < 40 * 60_000L)
+        if (SavedWeather.now(app)?.let { it.chovendo && System.currentTimeMillis() - it.em < 40 * 60_000L } == true)
             return "já está chovendo"
 
         val previsao = try { buscar(app, agora) } catch (e: Exception) {
