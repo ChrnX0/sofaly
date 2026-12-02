@@ -92,6 +92,43 @@ class PareamentoTest {
         assertEquals("Praia", Pareamento.deJson(Pareamento.paraJson(listOf(praia)))[0].casa)
     }
 
+    // Caça 02/12/2026: a TV que seguia para um IP novo apagava a outra TV, sem id, que tinha usado aquele IP.
+    @Test fun `TV com id nao apaga a TV sem id que usava o mesmo IP`() {
+        val velha = Pareamento.Tv("Quarto", "192.168.1.77")
+        val sala = Pareamento.Tv("Sala", "192.168.1.77", fp = "f".repeat(64), id = "1a2b3c4d")
+        assertFalse(Pareamento.mesma(velha, sala))
+        assertEquals(2, Pareamento.guardar(listOf(velha), sala).size)
+        assertTrue(Pareamento.mesma(velha, velha.copy(nome = "Outro")))   // as duas sem id: pelo IP na casa
+    }
+
+    // Caça 02/12/2026: o QR lido de novo traz id e nome no Tailscale para uma TV salva só pelo IP.
+    @Test fun `QR novo substitui a entrada antiga e leva as chaves dela`() {
+        val velha = Pareamento.Tv("Sala", "192.168.1.50", fp = "f".repeat(64))
+        val outra = Pareamento.Tv("Quarto", "192.168.1.60", fp = "e".repeat(64))
+        val nova = velha.copy(ts = "onetv-sala.tail1.ts.net", id = "1a2b3c4d")
+        val l = Pareamento.guardar(listOf(velha, outra), nova, antiga = velha)
+        assertEquals(listOf(nova, outra), l)
+        assertEquals(listOf("ip:|192.168.1.50"), Pareamento.chavesParaMover(listOf(velha, outra), nova, velha))
+        // Pareada com id, depois ligou o túnel: "id:" vira "ts:" pela própria Pareamento.mesma.
+        val comId = velha.copy(id = "1a2b3c4d")
+        assertEquals(listOf("id:1a2b3c4d"), Pareamento.chavesParaMover(listOf(comId), nova))
+        // Outro certificado: nada passa (a chave de aparelho nunca vai para quem tem outro certificado).
+        assertEquals(emptyList<String>(), Pareamento.chavesParaMover(listOf(comId), nova.copy(fp = "d".repeat(64))))
+        // Mesma chave: nada a mover.
+        assertEquals(emptyList<String>(), Pareamento.chavesParaMover(listOf(nova), nova.copy(ip = "192.168.1.9")))
+    }
+
+    // Caça 02/12/2026: a TV nova da rede sumia da lista quando outra casa tinha uma TV naquele IP.
+    @Test fun `TV anunciada ja salva pelo id, nao pelo IP de outra casa`() {
+        val praia = Pareamento.Tv("Praia", "192.168.1.50", fp = "f".repeat(64), id = "99999999", casa = "Praia")
+        val sala = Pareamento.Tv("Sala", "192.168.0.10", id = "1a2b3c4d")
+        assertFalse(Pareamento.jaSalva(listOf(praia, sala), "192.168.1.50", "12345678"))
+        assertTrue(Pareamento.jaSalva(listOf(praia, sala), "192.168.1.51", "99999999"))
+        assertTrue("anúncio sem id: pelo IP", Pareamento.jaSalva(listOf(praia, sala), "192.168.1.50", ""))
+        // Uma casa só e a salva sem id (pareada antes do id): o IP basta.
+        assertTrue(Pareamento.jaSalva(listOf(Pareamento.Tv("Sala", "192.168.1.50")), "192.168.1.50", "12345678"))
+    }
+
     @Test fun `volume do celular vira tecla da TV`() {
         assertEquals("volume+", Pareamento.teclaDoVolume(true)); assertEquals("volume-", Pareamento.teclaDoVolume(false))
     }

@@ -2,6 +2,7 @@ package br.paulo.onetv.celular
 
 import java.io.File
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -16,6 +17,13 @@ class ControleModoTest {
         assertEquals(ControleModo.DESLIZAR, ControleModo.ler(""))
         assertEquals(ControleModo.DESLIZAR, ControleModo.ler("outra"))
         assertEquals(ControleModo.SETAS, ControleModo.ler("SETAS"))
+    }
+
+    // Caça 02/12/2026: segurar o volume do celular enfileirava ~20 teclas por segundo para a TV.
+    @Test fun volumeSeguradoSoRepeteQuandoOAnteriorChegou() {
+        assertTrue("toque novo vai sempre", ControleTeclas.mandaVolume(0, 3))
+        assertTrue(ControleTeclas.mandaVolume(5, 0))
+        assertFalse("repetição com outro a caminho: descarta", ControleTeclas.mandaVolume(5, 1))
     }
 
     /** Cada tecla nova do app precisa existir na lista que a TV aceita, senão o botão apanha 400 sem ninguém ver. */

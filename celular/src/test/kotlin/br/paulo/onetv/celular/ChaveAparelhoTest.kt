@@ -43,4 +43,23 @@ class ChaveAparelhoTest {
         assertFalse("403 sem precisaPin: desiste nesta sessão", ApiTv.esperaPin(403, false))
         assertFalse(ApiTv.esperaPin(404, false))
     }
+
+    // Caça 02/12/2026: o /api/estado responde 200 com "logado: false" quando a sessão caiu. Pedir a chave ali dava 401, e
+    // o 401 marcava a TV como "recusou" até o app fechar (nem o PIN digitado depois trazia a chave de volta).
+    @Test fun logadoFalsoNaoContaComoSessaoViva() {
+        assertTrue(ApiTv.semSessao(200, org.json.JSONObject().put("logado", false)))
+        assertFalse(ApiTv.semSessao(200, org.json.JSONObject().put("logado", true)))
+        assertFalse("sem o campo (tecla, texto): resposta normal", ApiTv.semSessao(200, org.json.JSONObject().put("ok", true)))
+        assertFalse(ApiTv.semSessao(200, null))
+        assertFalse(ApiTv.semSessao(202, org.json.JSONObject().put("logado", false)))
+    }
+
+    @Test fun sessaoVencidaNaoEhRecusaDeVez() {
+        assertFalse("401 = sessão caiu: tenta depois", ApiTv.recusaDeVez(401, false))
+        assertFalse(ApiTv.recusaDeVez(0, false))
+        assertFalse(ApiTv.recusaDeVez(ApiTv.DEMOROU, false))
+        assertFalse(ApiTv.recusaDeVez(403, true))
+        assertTrue("403 sem precisaPin: desiste nesta sessão", ApiTv.recusaDeVez(403, false))
+        assertTrue("TV antiga sem a rota", ApiTv.recusaDeVez(404, false))
+    }
 }

@@ -166,15 +166,48 @@ object Pareamento {
 
     // ---------------------------------------------------------------- lista de TVs
 
-    /** Junta a TV lida à lista: a mesma TV (mesmo IP) é atualizada no lugar; a mais recente vai para o topo. */
-    fun guardar(lista: List<Tv>, nova: Tv): List<Tv> =
-        (listOf(nova) + lista.filter { !mesma(it, nova) }).take(MAX_TVS)
+    /**
+     * Junta a TV lida à lista: a mesma TV é atualizada no lugar; a mais recente vai para o topo. [antiga] = a entrada que
+     * o QR lido substitui (escolhida pela tela), mesmo que [mesma] não a reconheça: a TV salva só com o IP que agora
+     * manda id e nome no Tailscale.
+     */
+    fun guardar(lista: List<Tv>, nova: Tv, antiga: Tv? = null): List<Tv> =
+        (listOf(nova) + lista.filter { !substitui(it, nova, antiga) }).take(MAX_TVS)
 
-    /** Mesma TV: mesmo nome no Tailscale, mesmo id, ou (sem eles) mesmo IP NA MESMA CASA. */
+    private fun substitui(t: Tv, nova: Tv, antiga: Tv?) = mesma(t, nova) || (antiga != null && chave(t) == chave(antiga))
+
+    /**
+     * As chaves antigas (de [chave]) cujas prefs da TV (chave de aparelho, relay, última TV) passam para a chave de
+     * [nova] ao guardar: a TV pareada sem nome no Tailscale que depois ligou o túnel virava "ts:..." e perdia a chave de
+     * aparelho e as do relay (caça 02/12/2026). Só do mesmo certificado: a chave de aparelho nunca vai para outro. Pura.
+     */
+    fun chavesParaMover(lista: List<Tv>, nova: Tv, antiga: Tv? = null): List<String> {
+        val k = chave(nova)
+        return lista.filter { substitui(it, nova, antiga) && it.fp.isNotEmpty() && it.fp == nova.fp }
+            .map { chave(it) }.filter { it != k }.distinct()
+    }
+
+    /**
+     * Mesma TV: mesmo nome no Tailscale, mesmo id, ou (os dois sem nenhum deles) mesmo IP NA MESMA CASA. Uma com id e
+     * outra sem não é "a mesma" pelo IP (caça 02/12/2026): a TV que seguia para um IP novo apagava da lista a outra TV,
+     * sem id, que tinha usado aquele IP. O QR lido de novo indica a entrada antiga por [guardar] (antiga).
+     */
     fun mesma(a: Tv, b: Tv): Boolean = when {
         a.ts.isNotEmpty() && b.ts.isNotEmpty() -> a.ts == b.ts
         a.id.isNotEmpty() && b.id.isNotEmpty() -> a.id == b.id
-        else -> a.ip == b.ip && a.casa == b.casa
+        a.ts.isEmpty() && b.ts.isEmpty() && a.id.isEmpty() && b.id.isEmpty() -> a.ip == b.ip && a.casa == b.casa
+        else -> false
+    }
+
+    /**
+     * A TV anunciada no mDNS já está salva? Com id, pelo id; numa casa só, também a salva sem id no mesmo IP (pareada
+     * antes de a TV mandar o id). Sem id no anúncio, pelo IP. Antes era só o IP, de qualquer casa, e a TV nova da rede
+     * sumia quando outra casa tinha uma TV naquele IP (caça 02/12/2026). Pura.
+     */
+    fun jaSalva(salvas: List<Tv>, ip: String, id: String): Boolean {
+        if (id.isEmpty()) return salvas.any { it.ip == ip }
+        if (salvas.any { it.id == id }) return true
+        return casas(salvas).size <= 1 && salvas.any { it.id.isEmpty() && it.ip == ip }
     }
 
     fun paraJson(l: List<Tv>): String = JSONArray().apply {

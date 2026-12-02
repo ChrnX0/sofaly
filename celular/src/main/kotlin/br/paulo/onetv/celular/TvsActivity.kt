@@ -31,11 +31,13 @@ class TvsActivity : Activity() {
         private const val PEDIDO_CAMERA = 8
         /** Serviço que o launcher anuncia (PainelVizinhos.TIPO). */
         private const val TIPO_MDNS = "_tvlauncher._tcp."
+        /** O "Compartilhar" que abriu esta tela já foi usado (a tela recriada não manda de novo). */
+        private const val USOU_COMPARTILHADO = "usou_compartilhado"
     }
 
     private val ui = Handler(Looper.getMainLooper())
     private lateinit var lista: LinearLayout
-    private val achadas = linkedMapOf<String, String>()   // ip -> nome anunciado
+    private val achadas = linkedMapOf<String, Pair<String, String>>()   // ip -> (nome anunciado, id; "" = TV sem id)
     private var nsd: NsdManager? = null
     private var busca: NsdManager.DiscoveryListener? = null
     private var compartilhado: Intent? = null
@@ -47,7 +49,10 @@ class TvsActivity : Activity() {
         // Ícones escuros na barra de cima quando o fundo é claro (senão somem).
         if (Visual.claro) window.decorView.systemUiVisibility = android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
         window.navigationBarColor = Visual.FUNDO
-        if (intent?.action == Intent.ACTION_SEND || intent?.action == Intent.ACTION_SEND_MULTIPLE) compartilhado = intent
+        // Recriada (girou, tema, processo voltou) depois de usar o "Compartilhar": a Intent ainda é o ACTION_SEND e armava
+        // o mesmo envio de novo (caça 02/12/2026). O estado salvo diz se ele já foi.
+        if ((intent?.action == Intent.ACTION_SEND || intent?.action == Intent.ACTION_SEND_MULTIPLE)
+            && savedInstanceState?.getBoolean(USOU_COMPARTILHADO) != true) compartilhado = intent
         val raiz = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; setBackgroundColor(Visual.FUNDO)
             setPadding(dp(20), dp(28), dp(20), dp(20))
@@ -63,6 +68,10 @@ class TvsActivity : Activity() {
     }
 
     override fun onResume() { super.onResume(); desenhar(); procurar() }
+    override fun onSaveInstanceState(estado: Bundle) {
+        super.onSaveInstanceState(estado)
+        estado.putBoolean(USOU_COMPARTILHADO, compartilhado == null)
+    }
     override fun onPause() { parar(); super.onPause() }
 
     private fun dp(v: Int) = Visual.dp(this, v)
@@ -83,10 +92,12 @@ class TvsActivity : Activity() {
         val comRelay = salvas.filter { RelayCelular.tv(this, it) != null }
         if (comRelay.size >= 2) lista.addView(Visual.botao(this, getString(R.string.cel_juntar_tvs), primario = false) { juntarTvs(comRelay) },
             LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8); bottomMargin = dp(10) })
-        val novas = achadas.filterKeys { ip -> salvas.none { it.ip == ip } }
+        // Pelo id anunciado, não só pelo IP: o IP de casa se repete entre casas (caça 02/12/2026, Pareamento.jaSalva).
+        val novas = achadas.filter { (ip, a) -> !Pareamento.jaSalva(salvas, ip, a.second) }
         if (novas.isNotEmpty()) {
             lista.addView(Visual.texto(this, getString(R.string.cel_na_rede), 15f, Visual.TEXTO_2).apply { setPadding(0, dp(18), 0, dp(6)) })
-            for ((ip, nome) in novas) lista.addView(linha(nome, getString(R.string.cel_achada, ip), {
+            for ((ip, a) in novas) lista.addView(linha(a.first, getString(R.string.cel_achada, ip), {
+                val nome = a.first
                 // Achada sem parear: abre o painel por http (entra com o PIN). Para o https fixado, ler o QR.
                 AlertDialog.Builder(this).setTitle(nome).setMessage(R.string.cel_achada_explica)
                     .setPositiveButton(R.string.cel_ler_qr) { _, _ -> lerQr() }
@@ -228,7 +239,7 @@ class TvsActivity : Activity() {
         val antiga = salvas.firstOrNull { lido.ts.isNotEmpty() && it.ts == lido.ts }
             ?: salvas.firstOrNull { lido.id.isNotEmpty() && it.id == lido.id }
             ?: salvas.filter { it.ip == lido.ip }.takeIf { it.size == 1 && Pareamento.casas(salvas).size <= 1 }?.first()
-        val nome = achadas[lido.ip] ?: antiga?.nome ?: "TV"
+        val nome = achadas[lido.ip]?.first ?: antiga?.nome ?: "TV"
         // Certificado diferente do que o app conhecia (TV renovou, ou um QR que não veio da TV): nada da TV antiga passa
         // para a nova. Esquece a entrada com a chave de aparelho e as do relay (senão a chave ia, sem PIN, para quem tem o
         // certificado novo) e não herda o nome no Tailscale (revisão de segurança 02/12/2026). O PIN é pedido de novo.
@@ -239,7 +250,7 @@ class TvsActivity : Activity() {
             // Lido na tela da TV: este é o certificado em que o app passa a confiar (e só nele).
             val tv = Pareamento.Tv(nome, lido.ip, lido.fp.ifEmpty { herda?.fp.orEmpty() }, lido.ts.ifEmpty { herda?.ts.orEmpty() },
                 lido.id.ifEmpty { herda?.id.orEmpty() }, casa)
-            Tvs.guardar(this, tv)
+            Tvs.guardar(this, tv, herda)
             abrir(tv, lido)
         }
         // TV conhecida, ou a primeira TV do app: sem pergunta. TV nova com outras já salvas: "Em qual casa fica?"
@@ -315,7 +326,7 @@ class TvsActivity : Activity() {
                             Pareamento.seguir(Tvs.lista(this@TvsActivity), id, ip)?.let { Tvs.guardar(this@TvsActivity, it) }
                             // Caça 27/11: a salva com o mesmo id passa a ter o nome que a TV anuncia (não fica "TV").
                             Tvs.lista(this@TvsActivity).firstOrNull { id.isNotEmpty() && it.id == id }?.let { Tvs.renomear(this@TvsActivity, it, nome) }
-                            if (id.isEmpty() || Tvs.lista(this@TvsActivity).none { it.id == id }) achadas[ip] = nome.ifEmpty { ip }
+                            if (id.isEmpty() || Tvs.lista(this@TvsActivity).none { it.id == id }) achadas[ip] = nome.ifEmpty { ip } to id
                             desenhar()
                         }
                     }

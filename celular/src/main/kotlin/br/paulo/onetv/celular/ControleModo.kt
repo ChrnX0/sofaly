@@ -27,4 +27,11 @@ object ControleTeclas {
     const val RETROCEDER = "retroceder"
     const val AVANCAR = "avancar"
     val TODAS = SETAS + listOf(LIGAR, DORMIR, RETROCEDER, AVANCAR)
+
+    /**
+     * Botão de volume do celular segurado: o Android repete a tecla ~20 vezes por segundo e cada uma virava um pedido na
+     * fila (a TV leva ~1 s por tecla), então o volume seguia subindo muito depois de soltar (caça 02/12/2026). Cada
+     * toque novo vai; a repetição só vai quando não há volume ainda a caminho da TV. Pura (ControleModoTest).
+     */
+    fun mandaVolume(repeticao: Int, pedidosNoAr: Int): Boolean = repeticao == 0 || pedidosNoAr == 0
 }
