@@ -111,6 +111,22 @@ object SofyLessons {
         BROWSER_SECOND_SCREEN(null),
         /** Uma tela foi recriada por mudança de configuração (#992: o controle desconectou). Detalhe: a tela. Em sombra. */
         SCREEN_RECREATED(null),
+        /**
+         * Bitmaps vivos do processo acima de [IMAGE_LIVE_MB] MB no livro de imagens (#1023: agora com os ícones do sistema;
+         * a HOME de 32 bits perde para o low memory killer). Detalhe: total e a origem (área/arquivo) que mais pesa. Em sombra.
+         */
+        IMAGE_MEMORY_HIGH(null),
+    }
+
+    /** Teto dos bitmaps vivos no livro de imagens (chute inicial, a calibrar com `EXTRAS --es o leveza` na Sala). */
+    const val IMAGE_LIVE_MB = 150
+
+    /** Detalhe da lição IMAGE_MEMORY_HIGH, ou null se o total vivo cabe no teto. Só origens (código), nunca nomes de apps. */
+    fun imageMemory(lines: List<br.paulo.tvlauncher.image.ImageTally.Line>): String? {
+        val total = lines.sumOf { it.bytes }
+        if (total < IMAGE_LIVE_MB * 1_048_576L) return null
+        val top = lines.maxByOrNull { it.bytes } ?: return null
+        return "${total / 1_048_576} MB vivos; maior ${top.origin} ${top.bytes / 1_048_576} MB"
     }
 
     /** Teto da memória do processo do navegador: uma página viva custa 170 a 290 MB na TV de 32 bits (#993). */
