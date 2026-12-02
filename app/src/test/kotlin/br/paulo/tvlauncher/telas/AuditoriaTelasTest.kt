@@ -232,6 +232,14 @@ class AuditoriaTelasTest {
             .put("tamanhos", JSONArray(tamanhos.toList())).put("achados", JSONArray(achados))
     }
 
+    /** O lugar de layout (sem escala nem translação de animação) na janela, descontando a rolagem dos pais. */
+    private fun lugar(v: View): Pair<Int, Int> {
+        var x = v.left; var y = v.top
+        var p = v.parent
+        while (p is View) { x += p.left - p.scrollX; y += p.top - p.scrollY; p = p.parent }
+        return x to y
+    }
+
     private fun temFocavelDentro(g: ViewGroup): Boolean {
         for (i in 0 until g.childCount) {
             val f = g.getChildAt(i)
@@ -260,10 +268,25 @@ class AuditoriaTelasTest {
      */
     private fun focoInvisivel(raiz: View, focaveis: List<View>, dp: Float, medidos: IntArray): List<String> {
         val alvos = focaveis.filter { it.isFocusable && it.isEnabled }.take(MAX_FOCO)
-        if (alvos.size < 2) return emptyList()
         fun foto(): Bitmap {
             org.robolectric.shadows.ShadowLooper.idleMainLooper(500, java.util.concurrent.TimeUnit.MILLISECONDS)
             return Bitmap.createBitmap(raiz.width, raiz.height, Bitmap.Config.ARGB_8888).also { raiz.draw(Canvas(it)) }
+        }
+        if (alvos.size < 2) {
+            // Lista desenhada à mão num só focável (Alarmes, Ajuda, a HOME): aperta ↓ e vê se algo na tela mudou. Só no
+            // relatório: uma lista de um item só não tem para onde andar.
+            if (raiz.findFocus() == null) return emptyList()
+            val a = foto()
+            for (acao in intArrayOf(android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.ACTION_UP))
+                raiz.dispatchKeyEvent(android.view.KeyEvent(acao, android.view.KeyEvent.KEYCODE_DPAD_DOWN))
+            val b = foto()
+            var mudou = 0
+            val n = a.width * a.height
+            val pa = IntArray(n).also { a.getPixels(it, 0, a.width, 0, 0, a.width, a.height) }
+            val pb = IntArray(n).also { b.getPixels(it, 0, b.width, 0, 0, b.width, b.height) }
+            for (i in 0 until n) if (pa[i] != pb[i]) mudou++
+            a.recycle(); b.recycle()
+            return if (mudou < MIN_PONTOS_FOCO) listOf("FOCO NÃO ANDA COM ↓ (num focável só): $mudou pontos mudam") else emptyList()
         }
         val folga = (6 * dp).roundToInt()
         val achados = mutableListOf<String>()
@@ -271,11 +294,14 @@ class AuditoriaTelasTest {
         var anterior = foto()
         for (v in alvos) {
             val antes = Rect(); if (!v.getGlobalVisibleRect(antes)) continue
+            val lugarAntes = lugar(v)
             if (!v.requestFocus() || !v.isFocused) continue
             val agora = foto()
             val depois = Rect(); v.getGlobalVisibleRect(depois)
-            if (antes == depois) {
-                val area = Rect(antes.left - folga, antes.top - folga, antes.right + folga, antes.bottom + folga)
+            // A lista rolou (o lugar de layout mudou) = não dá para comparar. O cartão que cresce com o foco (escala) muda
+            // só o retângulo visto, não o lugar: esse é medido na união dos dois retângulos.
+            if (lugar(v) == lugarAntes) {
+                val area = Rect(antes).apply { union(depois); inset(-folga, -folga) }
                 area.intersect(0, 0, agora.width, agora.height)
                 var mudou = 0
                 if (area.width() > 0 && area.height() > 0) {

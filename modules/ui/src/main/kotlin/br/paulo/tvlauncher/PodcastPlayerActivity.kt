@@ -217,6 +217,7 @@ class PodcastPlayerActivity : Activity() {
             isFocusable = true; isFocusableInTouchMode = true; descendantFocusability = android.view.ViewGroup.FOCUS_BLOCK_DESCENDANTS
         }
         raizFoco = raiz
+        raiz.contentDescription = getString(R.string.pod_titulo)   // até o episódio chegar (depois o desenharFoco fala o botão)
         raiz.post { raiz.requestFocus() }
 
         arte = ImageView(this).apply {
