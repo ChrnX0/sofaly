@@ -183,6 +183,7 @@
     <!-- CalendarioActivity.kt -->
     <string name="cal_sem_conta">không có tài khoản Google</string>
     <string name="cal_30">30 ngày tới</string>
+    <string name="cal_tem_evento">có sự kiện</string>
     <string name="cal_nenhuma_conta">Không có tài khoản Google trên TV</string>
     <string name="cal_nada">Không có lịch hẹn (hoặc lịch vẫn đang đồng bộ)</string>
     <string name="fmt_mes_ano">MMMM yyyy</string>

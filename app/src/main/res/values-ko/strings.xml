@@ -162,6 +162,7 @@
     <string name="pp_conectar">연결</string>
     <string name="cal_sem_conta">Google 계정 없음</string>
     <string name="cal_30">앞으로 30일</string>
+    <string name="cal_tem_evento">일정 있음</string>
     <string name="cal_nenhuma_conta">TV에 Google 계정이 없음</string>
     <string name="cal_nada">예정된 일정 없음(또는 캘린더 동기화 중)</string>
     <string name="fmt_mes_ano">yyyy년 M월</string>

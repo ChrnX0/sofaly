@@ -183,6 +183,7 @@
     <!-- CalendarioActivity.kt -->
     <string name="cal_sem_conta">немає облікового запису Google</string>
     <string name="cal_30">Наступні 30 днів</string>
+    <string name="cal_tem_evento">є події</string>
     <string name="cal_nenhuma_conta">На телевізорі немає облікового запису Google</string>
     <string name="cal_nada">Нічого не заплановано (або календар ще синхронізується)</string>
     <string name="fmt_mes_ano">LLLL yyyy</string>

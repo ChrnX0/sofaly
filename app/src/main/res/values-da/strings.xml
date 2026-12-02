@@ -183,6 +183,7 @@
     <!-- CalendarioActivity.kt -->
     <string name="cal_sem_conta">ingen Google-konto</string>
     <string name="cal_30">De næste 30 dage</string>
+    <string name="cal_tem_evento">har begivenheder</string>
     <string name="cal_nenhuma_conta">Ingen Google-konto på tv\'et</string>
     <string name="cal_nada">Intet planlagt (eller kalenderen synkroniserer stadig)</string>
     <string name="fmt_mes_ano">MMMM yyyy</string>

@@ -47,4 +47,5 @@
     <string name="app_language_same_as_tv">HaSta Hol</string>   <!-- Same as the TV -->
     <string name="app_language_detail">Sofaly HaSta Hol</string>   <!-- The language of the Sofaly screens -->
     <string name="app_language_klingon_unlocked">Qapla\'! tlhIngan Hol DaH Dalo\'laH.</string>   <!-- Qapla'! Klingon unlocked: tlhIngan Hol is now at the end of the list. -->
+    <string name="cal_tem_evento">wanI\' tu\'lu\'</string>
 </resources>

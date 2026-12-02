@@ -162,6 +162,7 @@
     <string name="pp_conectar">Verbinden</string>
     <string name="cal_sem_conta">kein Google-Konto</string>
     <string name="cal_30">Nächste 30 Tage</string>
+    <string name="cal_tem_evento">mit Terminen</string>
     <string name="cal_nenhuma_conta">Kein Google-Konto auf dem Fernseher</string>
     <string name="cal_nada">Nichts geplant (oder der Kalender wird noch synchronisiert)</string>
     <string name="fmt_mes_ano">MMMM yyyy</string>

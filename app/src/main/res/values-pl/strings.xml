@@ -162,6 +162,7 @@
     <string name="pp_conectar">Połącz</string>
     <string name="cal_sem_conta">brak konta Google</string>
     <string name="cal_30">Najbliższe 30 dni</string>
+    <string name="cal_tem_evento">są wydarzenia</string>
     <string name="cal_nenhuma_conta">Brak konta Google na telewizorze</string>
     <string name="cal_nada">Nic nie zaplanowano (lub kalendarz jeszcze się synchronizuje)</string>
     <string name="fmt_mes_ano">LLLL yyyy</string>

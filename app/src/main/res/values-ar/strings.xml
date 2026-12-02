@@ -162,6 +162,7 @@
     <string name="pp_conectar">اتصال</string>
     <string name="cal_sem_conta">لا يوجد حساب Google</string>
     <string name="cal_30">الأيام الـ30 القادمة</string>
+    <string name="cal_tem_evento">فيه أحداث</string>
     <string name="cal_nenhuma_conta">لا يوجد حساب Google على التلفزيون</string>
     <string name="cal_nada">لا شيء مجدول (أو التقويم ما زال يُزامن)</string>
     <string name="fmt_mes_ano">MMMM yyyy</string>

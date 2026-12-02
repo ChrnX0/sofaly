@@ -185,6 +185,7 @@
     <!-- CalendarioActivity.kt -->
     <string name="cal_sem_conta">sem conta Google</string>
     <string name="cal_30">Próximos 30 dias</string>
+    <string name="cal_tem_evento">tem evento</string>
     <string name="cal_nenhuma_conta">Nenhuma conta Google na TV</string>
     <string name="cal_nada">Nada marcado (ou a agenda ainda está sincronizando)</string>
     <string name="fmt_mes_ano">MMMM \'de\' yyyy</string>
