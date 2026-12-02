@@ -58,7 +58,7 @@ class AppsEscolhaActivity : Activity() {
         }
     }
 
-    /** Os mesmos apps que a HOME mostra (MainActivity.carregarApps): os do usuário e os de sistema em SEMPRE_MOSTRAR. */
+    /** Os mesmos apps que a HOME mostra (HomeAppLoader.load): os do usuário e os de sistema em SEMPRE_MOSTRAR. */
     private fun carregar(): List<Pair<String, String>> = try {
         val pm = packageManager
         pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER), 0)

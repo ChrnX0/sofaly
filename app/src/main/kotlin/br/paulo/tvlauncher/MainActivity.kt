@@ -59,6 +59,8 @@ import br.paulo.tvlauncher.home.FundoVivo
 import br.paulo.tvlauncher.home.Grade
 import br.paulo.tvlauncher.home.HomeCardsTv
 import br.paulo.tvlauncher.home.HomeCruz
+import br.paulo.tvlauncher.home.HomeAppLoader
+import br.paulo.tvlauncher.home.HomeAppLoader.Item
 import br.paulo.tvlauncher.home.IconeApp
 import br.paulo.tvlauncher.home.IconeCruz
 import br.paulo.tvlauncher.home.IconeLinha
@@ -130,7 +132,6 @@ import br.paulo.tvlauncher.player.BarraTempo
 import br.paulo.tvlauncher.player.ContaIptv
 import br.paulo.tvlauncher.player.GravacaoDestino
 import br.paulo.tvlauncher.player.MidiaArmazem
-import br.paulo.tvlauncher.player.OnDemandTv
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.PlayerFiltro
@@ -142,7 +143,6 @@ import br.paulo.tvlauncher.privilege.PrivilegioDO
 import br.paulo.tvlauncher.privilege.ShellProprio
 import br.paulo.tvlauncher.screensaver.PluginCartao
 import br.paulo.tvlauncher.screensaver.RelogioTela
-import br.paulo.tvlauncher.screensaver.WallpaperPluginContract
 import br.paulo.tvlauncher.screensaver.WallpaperPlugins
 import br.paulo.tvlauncher.settings.AltoContraste
 import br.paulo.tvlauncher.settings.Extras
@@ -174,7 +174,6 @@ private const val ICONE_ECLIPSE = "eclipse"  // no lugar de um emoji: sol cobert
 class MainActivity : Activity() {
 
     /** Um app instalado: pacote (identificador), nome e o ícone redondo. */
-    internal class Item(val pacote: String, val nome: String, val icone: Drawable)
 
     internal val ui = Handler(Looper.getMainLooper())          // roda código na thread da tela
     private val rede = Executors.newSingleThreadExecutor()    // roda chamadas de internet fora da thread da tela
@@ -258,7 +257,7 @@ class MainActivity : Activity() {
     @Volatile internal var posicoesHome: Map<String, Posicao> = emptyMap()
     internal var capaPedida: String? = null   // o pacote cuja capa a tela espera (se o foco andar, a que chegar atrasada não aparece)
     internal var instalados: List<Item> = emptyList()          // todos os apps de TV instalados (inclui os ocultos)
-    internal var visiveis: List<Item> = emptyList()            // os que a cruz mostra, em ordem (appsVisiveis)
+    internal var visiveis: List<Item> = emptyList()            // os que a cruz mostra, em ordem (HomeAppLoader.visible)
     private var iconeClima: String? = null        // icone que o CLIMA mandou na ultima busca (o eclipse so o substitui enquanto dura)
     private var ceuCoberto = false                // nuvens ou chuva (codigo > 2): o eclipse nao seria visto, entao fica o icone do clima
     private var eclipseAgora: Eclipse.Estado? = null   // null = nao ha eclipse neste minuto
@@ -1331,9 +1330,9 @@ class MainActivity : Activity() {
         @Volatile private var liberadoMemo: Pair<String, Boolean>? = null
         // Concorrente: cada MainActivity tem a sua filaApps, e depois de um recriar() a fila da velha ainda termina a
         // carga em curso enquanto a da nova já lê/grava aqui (caçada 27/11/2026).
-        internal val cacheApps = java.util.concurrent.ConcurrentHashMap<String, Pair<String, Item>>()
+        internal val cacheApps get() = HomeAppLoader.cache   // HomeAppLoader (HOME passo 1 da G)
         /** Apps cujo ícone veio de um pacote de ícones (ou foi trocado à mão): no modo banner da cruz, o ícone vence o banner. */
-        val iconeDePacote: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+        val iconeDePacote: MutableSet<String> get() = HomeAppLoader.fromIconPack
         // Topo C3 (12/11/2026): cápsulas de 52 dp em 24 (até 76). Ordem pedida pelo dono (12/11 tarde): nome do card em foco
         // (36 sp) e a descrição na mesma linha em 222 (até ~266), "ASSISTIR" em 290 e os cards (do tamanho dos apps) em 316
         // (até 379), "APPS" em 397 e os apps em 429 (até 492): embaixo sobra a mesma margem das laterais (48 dp).
@@ -1377,101 +1376,8 @@ class MainActivity : Activity() {
         const val DIAS_PARADO = 60                      // dica do Observador: sem abrir há 60 dias
     }
 
-    /** Todos os apps de TV instalados, sem ordem e sem tirar os ocultos (quem organiza é appsVisiveis). */
-    private fun carregarApps(): List<Item> {
-        val pm = packageManager
-        // "Quais apps aparecem no menu de uma TV?" = os que declaram a categoria LEANBACK_LAUNCHER.
-        val consulta = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
-        val itens = LinkedHashMap<String, Item>()
-        val jogos = HashSet<String>()   // pacotes de jogo com ícone na TV, de sistema também (a conta da tela Jogos)
-        val pacoteIcones = PacoteIcones.versao(this)
-        // Plugin (fundo animado no formato do Projectivy) não é app de abrir: some da grade e da conta (Paulo, 19/11/2026).
-        // Ele continua achado pelo próprio serviço em WallpaperPlugins.
-        val plugins = runCatching { pm.queryIntentServices(Intent(WallpaperPluginContract.ACTION), 0).map { it.serviceInfo.packageName }.toSet() }
-            .getOrDefault(emptySet())
-        for (ri in pm.queryIntentActivities(consulta, 0)) {
-            val pkg = ri.activityInfo.packageName
-            if (pkg == packageName || pkg == Config.PACOTE_CONFIG || pkg in itens || pkg in plugins) continue
-            // Jogos contam ANTES do filtro de sistema (17/11/2026): a tela Jogos (JogosTv.listar) mostra também os de
-            // sistema, como o Play Games; contar só os instalados por você dava "5 jogos" na cruz e "Todos · 6" no hub.
-            JogosTv.primar(this, pkg, ri.activityInfo.applicationInfo.category)
-            if (JogosTv.ehJogo(this, pkg)) jogos += pkg
-            // FLAG_SYSTEM == 0 significa "instalado por você". Os de sistema só entram se estiverem em SEMPRE_MOSTRAR.
-            val instaladoPorVoce = (ri.activityInfo.applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM) == 0
-            if (!instaladoPorVoce && pkg !in Config.SEMPRE_MOSTRAR) continue
-            // Cache por APK (04/11/2026): isto roda na thread da tela a cada volta à HOME, e o serviço de teclas do
-            // controle divide essa thread — medido 107-260 ms só aqui. O caminho do APK muda quando o app é
-            // atualizado, então serve de chave: app igual = reaproveita nome e ícone já carregados.
-            // (Antes também carregava o banner, que nada usava, e o ícone duas vezes.)
-            // Pacote de ícones (PacoteIcones.kt, desligado de fábrica) entra na chave: trocar de pacote redesenha.
-            val chave = ri.activityInfo.applicationInfo.sourceDir + "|" + ri.activityInfo.name + "|" + pacoteIcones
-            // A categoria já vem no ResolveInfo: sem IPC na thread da tela depois (home-9).
-            categorias[pkg] = ri.activityInfo.applicationInfo.category
-            // APK novo (atualizado): a capa guardada pode ser a arte antiga; lê de novo (home-6).
-            if (cacheApps[pkg]?.first != null && cacheApps[pkg]?.first != chave) { capas.remove(pkg); iconeCruzApp.remove(pkg) }
-            itens[pkg] = cacheApps[pkg]?.takeIf { it.first == chave }?.second ?: run {
-                // Só o ícone redondo fica guardado: o original (loadIcon) vira lixo logo depois de desenhado.
-                // Ícone trocado à mão ou do pacote de ícones (CustomIcons; pacote de outro desenvolvedor = plano Pro).
-                val doPacote = CustomIcons.icone(this, pkg, ri.activityInfo.name)
-                if (doPacote != null) iconeDePacote += pkg else iconeDePacote -= pkg
-                val original = doPacote ?: Images.systemIcon("MainActivity", pm, ri)
-                // Pacote embutido (Símbolo/Duotom, 18/11/2026): o traço do app no estilo da cruz; sem traço legível, o de sempre.
-                val icone = PacoteIcones.embutido(this)?.let { DesenhoHome.iconeTraco(resources, original, it == PacoteIcones.Embutido.DUOTOM) }
-                    ?: DesenhoHome.iconeRedondo(resources, original)
-                Item(pkg, ri.loadLabel(pm).toString(), icone).also { cacheApps[pkg] = chave to it }
-            }
-        }
-        // Congelados sob demanda (OnDemandTv): congelado some da consulta acima; entra com o nome e o ícone guardados.
-        // App de sistema marcado (ficha "seguro") entra também, mesmo fora de SEMPRE_MOSTRAR: foi o dono que pediu.
-        for (e in OnDemandTv.entries(this)) {
-            if (e.pkg in itens || e.pkg == packageName || !OnDemandTv.installed(this, e.pkg)) continue
-            val chave = "sob-demanda|" + pacoteIcones
-            itens[e.pkg] = cacheApps[e.pkg]?.takeIf { it.first == chave }?.second ?: run {
-                val original = OnDemandTv.icon(this, e.pkg) ?: Images.systemDefaultIcon("MainActivity", pm)
-                Item(e.pkg, e.label, DesenhoHome.iconeRedondo(resources, original)).also { cacheApps[e.pkg] = chave to it }
-            }
-        }
-        // Entradas HDMI/AV (EntradasTv, degrau 1): só em TV com entrada; chave "entrada:<id>", ícone redondo como os apps.
-        for (e in EntradasTv.listar(this)) itens[e.chave] = cacheApps[e.chave]?.second ?: Item(e.chave, e.nome,
-            DesenhoHome.iconeRedondo(resources, e.icone ?: IconeApp(IconeApp.Tipo.TV))).also { cacheApps[e.chave] = "" to it }
-        cacheApps.keys.retainAll(itens.keys)   // app desinstalado sai do cache
-        capas.keys.retainAll(itens.keys)       // e a capa dele também (home-6)
-        jogosNaTv = jogos.size   // a frase do card Jogos (resumoJogos) e da coluna Jogar
-        return itens.values.toList()
-    }
-
-    /** Categoria que o app declara (ApplicationInfo.category; -1 = nenhuma). Guardada: não muda enquanto o app existir. */
-    private val categorias = java.util.concurrent.ConcurrentHashMap<String, Int>()   // preenchida em carregarApps (home-9)
-    internal fun categoria(pacote: String): Int = categorias.getOrPut(pacote) {
-        try { packageManager.getApplicationInfo(pacote, 0).category } catch (e: Exception) { -1 }
-    }
-
-    /**
-     * Os apps que a cruz mostra, na ordem de sempre (manual, fixos, uso recente, Config.ORDEM, nome): sem os ocultos, sem
-     * os do modo visita e, com o card Jogos ligado, sem os jogos (eles moram em Jogar). A cruz reordena por categoria
-     * (CruzLogica.ordenarApps) e usa esta ordem para desempatar.
-     */
-    private fun appsVisiveis(todos: List<Item>): List<Item> {
-        val ocultos = Organizacao.ocultos(this)
-        val daVisita = if (ModoVisita.ativo(this)) ModoVisita.apps(this) else emptySet()
-        val semJogos = JogosTv.cardLigado(this)
-        val usados = ultimoUso   // lido fora da tela por preencherApps (o UsageStats de 14 dias é caro)
-        val manual = Organizacao.ordem(this).withIndex().associate { it.value to it.index }
-        return todos.filter { it.pacote !in ocultos && it.pacote !in daVisita && !(semJogos && JogosTv.ehJogo(this, it.pacote)) }
-            .sortedWith(compareBy<Item>({ manual[it.pacote] ?: Int.MAX_VALUE }, { fixo(it.pacote) }, { -(usados[it.pacote] ?: 0L) },
-                { posicao(it.pacote) }, { it.nome.lowercase() }))
-    }
-
-    private fun fixo(pacote: String): Int {
-        val i = Config.FIXOS.indexOf(pacote)
-        return if (i >= 0) i else Int.MAX_VALUE
-    }
-
-    private fun posicao(pacote: String): Int {
-        val i = Config.ORDEM.indexOf(pacote)
-        return if (i >= 0) i else Int.MAX_VALUE
-    }
-
+    /** Categoria que o app declara (-1 = nenhuma): HomeAppLoader guarda (home-9). */
+    internal fun categoria(pacote: String): Int = HomeAppLoader.category(this, pacote)
     internal fun preencherApps() {
         // Carregar os apps (PackageManager + ícone redondo de cada um) roda FORA da thread da tela (04/11/2026: um ANR de
         // 5 s tinha iconeRedondo na pilha da thread principal, no 1º onResume do processo). Só o desenho volta para ela.
@@ -1479,7 +1385,12 @@ class MainActivity : Activity() {
         filaApps.execute {
             // Abertura a frio (item 27, Brainstorm 26/11): desenha já com a lista guardada em disco e troca depois.
             if (cacheApps.isEmpty()) runCatching { desenharDoDisco(t0) }
-            val todos = carregarApps()   // cacheApps é compartilhado com a fila de uma HOME recriada: ConcurrentHashMap
+            val carga = HomeAppLoader.load(this)   // cacheApps é compartilhado com a fila de uma HOME recriada: ConcurrentHashMap
+            val todos = carga.apps
+            // APK novo: a capa e o ícone da cruz guardados podem ser a arte antiga (home-6); app desinstalado sai também.
+            for (p in carga.staleArt) { capas.remove(p); iconeCruzApp.remove(p) }
+            capas.keys.retainAll(todos.map { it.pacote }.toSet())
+            jogosNaTv = carga.gamesOnTv   // a frase do card Jogos (resumoJogos) e da coluna Jogar
             val doJogos = todos.filter { JogosTv.ehJogo(this, it.pacote) }
             // Uso recente também aqui fora (04/11/2026): antes rodava na thread da tela.
             val uso = if (Config.ORDENAR_POR_USO_RECENTE) Uso.ultimoUso(this) else emptyMap()
@@ -1499,7 +1410,7 @@ class MainActivity : Activity() {
                 if (isDestroyed) return@post
                 instalados = todos
                 ultimoUso = uso   // reorganizar() reaproveita este mapa até a próxima volta à HOME
-                visiveis = appsVisiveis(instalados)
+                visiveis = HomeAppLoader.visible(this, instalados, ultimoUso)
                 atualizarCruz()
                 // Medir para não deixar crescer: a thread da tela também atende as teclas do controle.
                 val desenhou = android.os.SystemClock.elapsedRealtime() - t1
@@ -1519,7 +1430,7 @@ class MainActivity : Activity() {
     }
     /**
      * Item 27 (Brainstorm 26/11): na 1ª volta à HOME do processo, desenha com a lista do disco (AppsEmDisco) e semeia
-     * os caches com ela; o carregarApps logo depois reaproveita cada app cuja chave (APK) não mudou.
+     * os caches com ela; o HomeAppLoader.load logo depois reaproveita cada app cuja chave (APK) não mudou.
      */
     private fun desenharDoDisco(t0: Long) {
         val (estilo, lidos) = AppsEmDisco.ler(this) ?: return
@@ -1527,7 +1438,7 @@ class MainActivity : Activity() {
         val mesmoEstilo = estilo == estiloAppCruz.name
         val itens = lidos.map { l ->
             val r = l.registro
-            categorias[r.pacote] = r.categoria
+            HomeAppLoader.rememberCategory(r.pacote, r.categoria)
             if (!r.pacote.startsWith("entrada:")) JogosTv.primar(this, r.pacote, r.categoria)
             if (r.doPacote) iconeDePacote += r.pacote
             if (mesmoEstilo && l.cruz != null) iconeCruzApp[r.pacote] = estiloAppCruz to l.cruz!!
@@ -1539,7 +1450,7 @@ class MainActivity : Activity() {
             if (isDestroyed || instalados.isNotEmpty()) return@post   // o carregamento de verdade já chegou
             instalados = itens
             ultimoUso = uso
-            visiveis = appsVisiveis(instalados)
+            visiveis = HomeAppLoader.visible(this, instalados, ultimoUso)
             atualizarCruz()
             android.util.Log.i("TvLauncher.Apps", "preencherApps: do disco=${t1 - t0} ms (${itens.size} apps), desenhar=${android.os.SystemClock.elapsedRealtime() - t1} ms")
         }
@@ -1551,7 +1462,7 @@ class MainActivity : Activity() {
     private fun guardarNoDisco(todos: List<Item>, uso: Map<String, Long>) {
         val regs = todos.mapNotNull { item ->
             val chave = cacheApps[item.pacote]?.first ?: return@mapNotNull null
-            Triple(AppsEmDisco.Registro(item.pacote, item.nome, chave, categorias[item.pacote] ?: -1, item.pacote in iconeDePacote,
+            Triple(AppsEmDisco.Registro(item.pacote, item.nome, chave, HomeAppLoader.knownCategory(item.pacote) ?: -1, item.pacote in iconeDePacote,
                 uso[item.pacote] ?: 0L), item.icone, iconeCruzApp[item.pacote]?.takeIf { it.first == estiloAppCruz }?.second)
         }
         val ass = AppsEmDisco.assinatura(regs.map { it.first }, estiloAppCruz.name, regs.filter { it.third != null }.map { it.first.pacote }.toSet())
@@ -1566,7 +1477,7 @@ class MainActivity : Activity() {
 
     /** Só reorganiza (ordem, ocultos) com os apps já carregados: síncrono, quem chama lê [visiveis] em seguida. */
     internal fun reorganizar() {
-        visiveis = appsVisiveis(instalados)
+        visiveis = HomeAppLoader.visible(this, instalados, ultimoUso)
         atualizarCruz()
     }
 

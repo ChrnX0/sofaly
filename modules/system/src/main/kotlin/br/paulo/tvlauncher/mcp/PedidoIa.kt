@@ -314,7 +314,7 @@ object PedidoIa {
     }
 
     /**
-     * Pacote -> nome dos apps que a HOME mostra (os mesmos critérios de MainActivity.carregarApps e do modo visita):
+     * Pacote -> nome dos apps que a HOME mostra (os mesmos critérios de HomeAppLoader.load e do modo visita):
      * instalados pelo usuário e os de sistema em Config.SEMPRE_MOSTRAR. Só estes podem ser abertos por um pedido.
      */
     fun appsDaHome(app: Context): Map<String, String> {
