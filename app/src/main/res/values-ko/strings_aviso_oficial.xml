@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ao_titulo">기상 경보 · %s</string>
+    <string name="ao_corpo">%1$s · %2$s, %3$s까지</string>
+    <string name="ao_nivel_minor">안내</string>
+    <string name="ao_nivel_moderate">황색 경보</string>
+    <string name="ao_nivel_severe">주황색 경보</string>
+    <string name="ao_nivel_extreme">적색 경보</string>
+    <string name="ao_cfg">공식 기상 경보</string>
+    <string name="ao_cfg_det">국가 기상청이 내 지역의 폭풍, 폭우, 강풍을 경고하면 어떤 앱 위에서든 카드를 표시합니다</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ao_titulo">気象警報 · %s</string>
+    <string name="ao_corpo">%1$s · %2$s、%3$sまで</string>
+    <string name="ao_nivel_minor">お知らせ</string>
+    <string name="ao_nivel_moderate">黄色の警戒</string>
+    <string name="ao_nivel_severe">オレンジの警戒</string>
+    <string name="ao_nivel_extreme">赤の警戒</string>
+    <string name="ao_cfg">公式の気象警報</string>
+    <string name="ao_cfg_det">国の気象機関が地域の嵐・大雨・強風を警告したとき、どのアプリの上にもカードを表示します</string>
+</resources>

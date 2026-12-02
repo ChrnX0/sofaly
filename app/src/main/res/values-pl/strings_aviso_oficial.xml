@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ao_titulo">Ostrzeżenie pogodowe · %s</string>
+    <string name="ao_corpo">%1$s · %2$s, do %3$s</string>
+    <string name="ao_nivel_minor">Komunikat</string>
+    <string name="ao_nivel_moderate">Żółte ostrzeżenie</string>
+    <string name="ao_nivel_severe">Pomarańczowe ostrzeżenie</string>
+    <string name="ao_nivel_extreme">Czerwone ostrzeżenie</string>
+    <string name="ao_cfg">Oficjalne ostrzeżenia pogodowe</string>
+    <string name="ao_cfg_det">Karta nad każdą aplikacją, gdy krajowa służba meteorologiczna ostrzega przed burzą, ulewą lub wiatrem w Twojej okolicy</string>
+</resources>

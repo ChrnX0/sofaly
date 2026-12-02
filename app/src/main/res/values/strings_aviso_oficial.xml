@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ao_titulo">Weather alert · %s</string>
+    <string name="ao_corpo">%1$s · %2$s, until %3$s</string>
+    <string name="ao_nivel_minor">Notice</string>
+    <string name="ao_nivel_moderate">Yellow alert</string>
+    <string name="ao_nivel_severe">Orange alert</string>
+    <string name="ao_nivel_extreme">Red alert</string>
+    <string name="ao_cfg">Official weather alerts</string>
+    <string name="ao_cfg_det">A card over any app when the national weather service warns of storms, heavy rain or wind in your area</string>
+</resources>

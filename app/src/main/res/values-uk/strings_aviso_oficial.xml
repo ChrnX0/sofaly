@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ao_titulo">Попередження про погоду · %s</string>
+    <string name="ao_corpo">%1$s · %2$s, до %3$s</string>
+    <string name="ao_nivel_minor">Повідомлення</string>
+    <string name="ao_nivel_moderate">Жовтий рівень</string>
+    <string name="ao_nivel_severe">Помаранчевий рівень</string>
+    <string name="ao_nivel_extreme">Червоний рівень</string>
+    <string name="ao_cfg">Офіційні попередження про погоду</string>
+    <string name="ao_cfg_det">Картка поверх будь-якого застосунку, коли національна метеослужба попереджає про грозу, сильний дощ або вітер у вашому районі</string>
+</resources>

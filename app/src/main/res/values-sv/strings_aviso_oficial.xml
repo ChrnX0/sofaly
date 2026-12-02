@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ao_titulo">Vädervarning · %s</string>
+    <string name="ao_corpo">%1$s · %2$s, till %3$s</string>
+    <string name="ao_nivel_minor">Information</string>
+    <string name="ao_nivel_moderate">Gul varning</string>
+    <string name="ao_nivel_severe">Orange varning</string>
+    <string name="ao_nivel_extreme">Röd varning</string>
+    <string name="ao_cfg">Officiella vädervarningar</string>
+    <string name="ao_cfg_det">Ett kort över alla appar när den nationella vädertjänsten varnar för oväder, kraftigt regn eller vind i ditt område</string>
+</resources>

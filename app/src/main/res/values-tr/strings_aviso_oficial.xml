@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ao_titulo">Hava uyarısı · %s</string>
+    <string name="ao_corpo">%1$s · %2$s, %3$s saatine kadar</string>
+    <string name="ao_nivel_minor">Bilgi</string>
+    <string name="ao_nivel_moderate">Sarı uyarı</string>
+    <string name="ao_nivel_severe">Turuncu uyarı</string>
+    <string name="ao_nivel_extreme">Kırmızı uyarı</string>
+    <string name="ao_cfg">Resmi hava uyarıları</string>
+    <string name="ao_cfg_det">Ulusal meteoroloji servisi bölgenizde fırtına, şiddetli yağmur veya rüzgar konusunda uyardığında her uygulamanın üstünde bir kart</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ao_titulo">मौसम चेतावनी · %s</string>
+    <string name="ao_corpo">%1$s · %2$s, %3$s तक</string>
+    <string name="ao_nivel_minor">सूचना</string>
+    <string name="ao_nivel_moderate">पीली चेतावनी</string>
+    <string name="ao_nivel_severe">नारंगी चेतावनी</string>
+    <string name="ao_nivel_extreme">लाल चेतावनी</string>
+    <string name="ao_cfg">आधिकारिक मौसम चेतावनियाँ</string>
+    <string name="ao_cfg_det">जब राष्ट्रीय मौसम सेवा आपके इलाके में तूफ़ान, भारी बारिश या हवा की चेतावनी दे, तो किसी भी ऐप के ऊपर एक कार्ड</string>
+</resources>
