@@ -78,14 +78,19 @@ object HomeLooks {
             l.valores.all { (k, v) -> (ler(k) ?: Look.SOFALY.valores.getValue(k)) == v }
         }
 
-        /** A foto de como está agora (null = a chave nunca foi gravada), para o "Como estava" devolver igualzinho. */
-        fun foto(ler: (String) -> Int?): Map<String, Int?> = CHAVES.associateWith { ler(it) }
+        /**
+         * A foto de como está agora (null = a chave nunca foi gravada), para o "Como estava" devolver igualzinho. Com
+         * [perfil], também o foco próprio dele ("focus_style@ana"): o visual o apaga e o desfazer devolve a escolha do perfil
+         * (caça 02/12/2026; antes o "Como estava" apagava o foco que o perfil tinha escolhido).
+         */
+        fun foto(perfil: String = "", ler: (String) -> Int?): Map<String, Int?> =
+            (if (perfil.isEmpty()) CHAVES else CHAVES + FocusStyle.chaveDoPerfil(perfil)).associateWith { ler(it) }
     }
 
     private fun ler(ctx: Context): (String) -> Int? = { k -> Extras.numero(ctx, k, Int.MIN_VALUE).takeIf { it != Int.MIN_VALUE } }
 
     fun atual(ctx: Context): Look? = Rules.atual(ler(ctx))
-    fun foto(ctx: Context): Map<String, Int?> = Rules.foto(ler(ctx))
+    fun foto(ctx: Context): Map<String, Int?> = Rules.foto(br.paulo.tvlauncher.family.PerfilDados.chaveAtiva(ctx), ler(ctx))
 
     fun aplicar(ctx: Context, l: Look) {
         for ((k, v) in l.valores) Extras.definirNumero(ctx, k, v)
@@ -93,10 +98,12 @@ object HomeLooks {
         FocusStyle.ler(ctx)   // as cores "no foco" do Estilo leem a escolha guardada em memória
     }
 
-    /** Volta à [foto]: chave que não existia volta a não existir (vale o padrão de fábrica de novo). */
+    /**
+     * Volta à [foto]: chave que não existia volta a não existir (vale o padrão de fábrica de novo). O foco do perfil volta
+     * pela própria foto (só é apagado se não existia), nunca por [FocusStyle.herdarNoPerfil].
+     */
     fun voltar(ctx: Context, foto: Map<String, Int?>) {
         for ((k, v) in foto) if (v == null) Extras.apagar(ctx, k) else Extras.definirNumero(ctx, k, v)
-        FocusStyle.herdarNoPerfil(ctx)
         FocusStyle.ler(ctx)
     }
 }

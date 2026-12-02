@@ -45,4 +45,13 @@ class HomeLooksTest {
         val f = HomeLooks.Rules.foto { gravado[it] }
         assertEquals(1, f[StripHome.KEY_OWN]); assertNull(f[StripBackground.KEY]); assertEquals(HomeLooks.CHAVES, f.keys)
     }
+
+    /** Com perfil ativo, a foto guarda também o foco próprio dele, para o "Como estava" devolver (caça 02/12/2026). */
+    @Test fun fotoGuardaOFocoDoPerfil() {
+        val gravado = mapOf(FocusStyle.chaveDoPerfil("ana") to FocusStyle.LINE.ordinal)
+        val f = HomeLooks.Rules.foto("ana") { gravado[it] }
+        assertEquals(HomeLooks.CHAVES + "focus_style@ana", f.keys)
+        assertEquals(FocusStyle.LINE.ordinal, f["focus_style@ana"])
+        assertNull(HomeLooks.Rules.foto("bia") { gravado[it] }["focus_style@bia"])   // nunca escolheu: o desfazer apaga
+    }
 }

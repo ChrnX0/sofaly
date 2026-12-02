@@ -24,4 +24,15 @@ class SettingsGoalsTest {
     }
 
     @Test fun criancasNaoMexeAquiAbreAReceita() = assertTrue(SettingsGoals.Goal.KIDS.valores.isEmpty())
+
+    /** Ler melhor mexe no foco: com perfil ativo, a foto guarda o foco dele e o desfazer o devolve (caça 02/12/2026). */
+    @Test fun fotoGuardaOFocoDoPerfil() {
+        val antes = mapOf(FocusStyle.chaveDoPerfil("ana") to FocusStyle.DO_TEMA)
+        val volta = SettingsGoals.Rules.desfazer(SettingsGoals.Rules.foto(SettingsGoals.Goal.READ, "ana") { antes[it] })
+        assertEquals(SettingsGoals.Goal.READ.valores.keys + "focus_style@ana", volta.keys)
+        assertEquals(FocusStyle.DO_TEMA, volta["focus_style@ana"])
+        // objetivo que não mexe no foco não guarda o do perfil
+        assertEquals(SettingsGoals.Goal.ENERGY.valores.keys, SettingsGoals.Rules.chaves(SettingsGoals.Goal.ENERGY, "ana"))
+        assertEquals(SettingsGoals.Goal.READ.valores.keys, SettingsGoals.Rules.chaves(SettingsGoals.Goal.READ, ""))
+    }
 }
