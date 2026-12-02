@@ -89,12 +89,14 @@ object HomeLooks {
 
     fun aplicar(ctx: Context, l: Look) {
         for ((k, v) in l.valores) Extras.definirNumero(ctx, k, v)
+        FocusStyle.herdarNoPerfil(ctx)   // o foco do visual vale também no perfil ativo (caça 02/12/2026)
         FocusStyle.ler(ctx)   // as cores "no foco" do Estilo leem a escolha guardada em memória
     }
 
     /** Volta à [foto]: chave que não existia volta a não existir (vale o padrão de fábrica de novo). */
     fun voltar(ctx: Context, foto: Map<String, Int?>) {
         for ((k, v) in foto) if (v == null) Extras.apagar(ctx, k) else Extras.definirNumero(ctx, k, v)
+        FocusStyle.herdarNoPerfil(ctx)
         FocusStyle.ler(ctx)
     }
 }

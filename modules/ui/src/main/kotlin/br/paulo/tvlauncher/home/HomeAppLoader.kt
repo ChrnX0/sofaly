@@ -47,6 +47,9 @@ object HomeAppLoader {
         val jogos = HashSet<String>()   // pacotes de jogo com ícone na TV, de sistema também (a conta da tela Jogos)
         val velhos = HashSet<String>()
         val pacoteIcones = PacoteIcones.versao(ctx)
+        // O idioma da TV entra nas chaves (caça 02/12/2026): o nome guardado (aqui e no AppsEmDisco) é o do idioma em que
+        // foi lido; sem ele, trocar o idioma deixava os nomes dos apps no idioma velho, até depois de reiniciar.
+        val idioma = res.configuration.locales.toLanguageTags()
         // Plugin (fundo animado no formato do Projectivy) não é app de abrir: some da grade e da conta (Paulo, 19/11/2026).
         // Ele continua achado pelo próprio serviço em WallpaperPlugins.
         val plugins = runCatching { pm.queryIntentServices(Intent(WallpaperPluginContract.ACTION), 0).map { it.serviceInfo.packageName }.toSet() }
@@ -64,7 +67,7 @@ object HomeAppLoader {
             // Cache por APK (04/11/2026): isto roda a cada volta à HOME (medido 107-260 ms quando rodava na thread da
             // tela). O caminho do APK muda quando o app é atualizado, então serve de chave: app igual = reaproveita nome e
             // ícone já carregados. Pacote de ícones (PacoteIcones.kt, desligado de fábrica) entra na chave: trocar redesenha.
-            val chave = ri.activityInfo.applicationInfo.sourceDir + "|" + ri.activityInfo.name + "|" + pacoteIcones
+            val chave = ri.activityInfo.applicationInfo.sourceDir + "|" + ri.activityInfo.name + "|" + pacoteIcones + "|" + idioma
             // A categoria já vem no ResolveInfo: sem IPC na thread da tela depois (home-9).
             categories[pkg] = ri.activityInfo.applicationInfo.category
             // APK novo (atualizado): a capa guardada pode ser a arte antiga; a MainActivity lê de novo (home-6).
@@ -85,18 +88,27 @@ object HomeAppLoader {
         // App de sistema marcado (ficha "seguro") entra também, mesmo fora de SEMPRE_MOSTRAR: foi o dono que pediu.
         for (e in OnDemandTv.entries(ctx)) {
             if (e.pkg in itens || e.pkg == ctx.packageName || !OnDemandTv.installed(ctx, e.pkg)) continue
-            val chave = "sob-demanda|" + pacoteIcones
+            val chave = "sob-demanda|" + pacoteIcones + "|" + idioma
             itens[e.pkg] = cache[e.pkg]?.takeIf { it.first == chave }?.second ?: run {
                 val original = OnDemandTv.icon(ctx, e.pkg) ?: Images.systemDefaultIcon("home/HomeAppLoader", pm)
                 Item(e.pkg, e.label, DesenhoHome.iconeRedondo(res, original)).also { cache[e.pkg] = chave to it }
             }
         }
         // Entradas HDMI/AV (EntradasTv, degrau 1): só em TV com entrada; chave "entrada:<id>", ícone redondo como os apps.
-        for (e in EntradasTv.listar(ctx)) itens[e.chave] = cache[e.chave]?.second ?: Item(e.chave, e.nome,
-            DesenhoHome.iconeRedondo(res, e.icone ?: IconeApp(IconeApp.Tipo.TV))).also { cache[e.chave] = "" to it }
+        // Reaproveita só se o nome (renomeada na TV), o pacote de ícones e o idioma são os mesmos: antes o item guardado
+        // valia para sempre, até no disco (caça 02/12/2026).
+        for (e in EntradasTv.listar(ctx)) {
+            val chave = entryKey(e.nome, pacoteIcones, idioma)
+            if (cache[e.chave]?.first != null && cache[e.chave]?.first != chave) velhos += e.chave
+            itens[e.chave] = cache[e.chave]?.takeIf { it.first == chave }?.second ?: Item(e.chave, e.nome,
+                DesenhoHome.iconeRedondo(res, e.icone ?: IconeApp(IconeApp.Tipo.TV))).also { cache[e.chave] = chave to it }
+        }
         cache.keys.retainAll(itens.keys)   // app desinstalado sai do cache
         return Loaded(itens.values.toList(), jogos.size, velhos)
     }
+
+    /** A chave de cache de uma entrada HDMI/AV: muda quando o nome, o pacote de ícones ou o idioma mudam (caça 02/12/2026). */
+    fun entryKey(nome: String, pacoteIcones: String, idioma: String): String = "entrada|$nome|$pacoteIcones|$idioma"
 
     /** Guarda a categoria de um app lido do disco (AppsEmDisco), sem perguntar ao PackageManager. */
     fun rememberCategory(pacote: String, categoria: Int) { categories[pacote] = categoria }
