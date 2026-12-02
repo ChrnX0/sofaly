@@ -154,6 +154,8 @@ class AlarmesActivity : Activity() {
         private const val SEGURAR_MS = 500L
         /** A prévia do som toca este tanto. */
         private const val PREVIA_MS = 4000L
+        private const val ATALHO_ACORDAR = 7
+        private const val ATALHO_DORMIR = 23
     }
 
     // ---------------------------------------------------------------- teclas
@@ -191,7 +193,7 @@ class AlarmesActivity : Activity() {
 
     /** O nome da tela para o leitor de tela = o que está escolhido agora (e a tela fica com o foco). */
     private fun nomear() {
-        conteudo.contentDescription = lista?.coluna?.descricao() ?: editor?.descricao()
+        conteudo.contentDescription = lista?.descricaoAtual() ?: editor?.descricao()
         if (!conteudo.hasFocus()) conteudo.requestFocus()
     }
 
@@ -277,12 +279,61 @@ class AlarmesActivity : Activity() {
         }
         val iVolume = alarmes.size + 1
 
+        /** Três atalhos sob o próximo alarme (variante E, Paulo 02/12/2026): cada um faz numa tecla o que levaria um editor. */
+        private inner class Atalho(val rotulo: String, val toque: () -> Unit) {
+            val rot = texto(Estilo.Papel.CORPO.sp, Estilo.TEXTO_2, 600).apply { text = rotulo }
+            val pilula = Estilo.pilula(this@AlarmesActivity, focavel = false).apply { addView(rot) }
+        }
+        val atalhos = listOf(
+            Atalho(getString(R.string.al_atalho_acordar, TimeText.hourMinute(ATALHO_ACORDAR, 0))) { mostrarEditor(null, ATALHO_ACORDAR to 0) },
+            Atalho(getString(R.string.al_atalho_dormir, TimeText.hourMinute(ATALHO_DORMIR, 0))) { dormirAte(ATALHO_DORMIR) },
+            Atalho(getString(R.string.al_atalho_em_30)) { alarmeEm(30) })
+        /** Atalho escolhido (-1 = a foco está na lista da esquerda). */
+        var noAtalho = -1
+        val colunaAtalhos = LinearLayout(this@AlarmesActivity).apply {
+            orientation = LinearLayout.VERTICAL
+            atalhos.forEachIndexed { i, a -> addView(a.pilula, LinearLayout.LayoutParams(-2, -2).apply { if (i > 0) topMargin = dp(8) }) }
+        }
+
+        fun descricaoAtual(): CharSequence? = if (noAtalho >= 0) atalhos[noAtalho].rotulo else coluna.descricao()
+
+        fun pintarAtalhos() {
+            atalhos.forEachIndexed { i, a ->
+                val foco = i == noAtalho
+                a.pilula.background = if (foco) Estilo.fundoFocado(this@AlarmesActivity, Estilo.RAIO, Estilo.caixa(this@AlarmesActivity))
+                    else Estilo.caixa(this@AlarmesActivity)
+                a.rot.setTextColor(if (!foco) Estilo.TEXTO_2 else if (Estilo.focoEscurece(this@AlarmesActivity)) Estilo.TEXTO_NO_FOCO else Estilo.TEXTO)
+            }
+            coluna.alpha = if (noAtalho >= 0) 0.55f else 1f
+        }
+
+        /** A TV desliga na próxima [hora]:00 (hoje, ou amanhã se já passou). */
+        fun dormirAte(hora: Int) {
+            val alvo = Calendar.getInstance().apply {
+                set(Calendar.HOUR_OF_DAY, hora); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+                if (timeInMillis <= System.currentTimeMillis()) add(Calendar.DAY_OF_YEAR, 1)
+            }
+            Desligamento.agendar(this@AlarmesActivity, maxOf(1, ((alvo.timeInMillis - System.currentTimeMillis()) / 60_000L).toInt()))
+            Toast.makeText(this@AlarmesActivity, getString(R.string.al_atalho_dormir_ok, TimeText.hourMinute(hora, 0)), Toast.LENGTH_SHORT).show()
+        }
+
+        /** Alarme de uma vez só daqui a [min] minutos. */
+        fun alarmeEm(min: Int) {
+            val c = Calendar.getInstance().apply { add(Calendar.MINUTE, min) }
+            val novo = Despertador.salvar(this@AlarmesActivity,
+                Despertador.Alarme(0, c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE), 0, "", true, 0, 0, true, ""))
+            Toast.makeText(this@AlarmesActivity, getString(R.string.al_atalho_em_ok, min), Toast.LENGTH_SHORT).show()
+            mostrarLista(focarId = novo.id)
+        }
+
         init {
             conteudo.addView(cab, lp(-2, -2, 48, 36))
             conteudo.addView(coluna, lp(dp(520), dp(384), 48, 92))
             coluna.topo = dp(72).toFloat()
             // O próximo alarme, em pilha (rótulo, hora grande, dia): um embaixo do outro, nunca por cima.
-            conteudo.addView(prox, lp(dp(300), -2, 620, 184))
+            conteudo.addView(prox, lp(dp(300), -2, 620, 132))
+            conteudo.addView(colunaAtalhos, lp(-2, -2, 620, 318))
+            pintarAtalhos()
             conteudo.addView(CrossColumn.dicas(this@AlarmesActivity,
                 getString(R.string.grv_dica_ok) to getString(R.string.al_dica_editar),
                 getString(R.string.grv_dica_segurar) to getString(R.string.al_dica_ligar),
@@ -347,6 +398,15 @@ class AlarmesActivity : Activity() {
 
         fun seta(k: Int) {
             val d = when (k) { KeyEvent.KEYCODE_DPAD_UP -> -1; KeyEvent.KEYCODE_DPAD_DOWN -> 1; else -> 0 }
+            if (noAtalho >= 0) {   // na coluna dos atalhos: ▲▼ entre eles, ◀ volta para a lista
+                when {
+                    k == KeyEvent.KEYCODE_DPAD_LEFT -> { noAtalho = -1; pintarAtalhos(); som(SonsCruz.Som.ANDAR) }
+                    d != 0 && noAtalho + d in atalhos.indices -> { noAtalho += d; pintarAtalhos(); som(SonsCruz.Som.ANDAR) }
+                    else -> som(SonsCruz.Som.BORDA)
+                }
+                return
+            }
+            if (k == KeyEvent.KEYCODE_DPAD_RIGHT) { noAtalho = 0; pintarAtalhos(); som(SonsCruz.Som.ANDAR); return }
             if (d == 0) { som(SonsCruz.Som.BORDA); return }
             if (coluna.mover(d)) { som(SonsCruz.Som.ANDAR); cab.text = cabecalho(getString(R.string.al_titulo), coluna.escolhido, coluna.tamanho) }
             else som(SonsCruz.Som.BORDA)
@@ -355,6 +415,7 @@ class AlarmesActivity : Activity() {
         fun ok() {
             val i = coluna.escolhido
             som(SonsCruz.Som.ABRIR)
+            if (noAtalho >= 0) { atalhos[noAtalho].toque(); return }
             when {
                 i < alarmes.size -> mostrarEditor(alarmes[i])
                 i == iNovo -> mostrarEditor(null)
@@ -364,6 +425,7 @@ class AlarmesActivity : Activity() {
 
         /** OK segurado num alarme: liga ou desliga ali mesmo (a coisa mais feita nesta tela, sem abrir o editor). */
         fun segurar() {
+            if (noAtalho >= 0) { ok(); return }
             val a = alarmes.getOrNull(coluna.escolhido) ?: run { ok(); return }
             val novo = Despertador.salvar(this@AlarmesActivity, a.copy(ativo = !a.ativo))
             som(SonsCruz.Som.ABRIR)
@@ -390,11 +452,11 @@ class AlarmesActivity : Activity() {
 
     // ---------------------------------------------------------------- editor
 
-    private fun mostrarEditor(a: Despertador.Alarme?) {
+    private fun mostrarEditor(a: Despertador.Alarme?, previa: Pair<Int, Int>? = null) {
         pararPrevia()
         lista = null
         conteudo.removeAllViews()
-        editor = Editor(a)
+        editor = Editor(a, previa)
         nomear()
     }
 
@@ -402,10 +464,10 @@ class AlarmesActivity : Activity() {
     private enum class Op { LIGADO, REPETIR, SOM, RAMPA, BOM_DIA, CENA, NOME, SALVAR, APAGAR, SAIR }
 
     /** Editor de um alarme ([orig] null = novo). Zona 0 = rolete da hora, 1 = do minuto, 2 = coluna de opções. */
-    private inner class Editor(val orig: Despertador.Alarme?) {
+    private inner class Editor(val orig: Despertador.Alarme?, previa: Pair<Int, Int>? = null) {
         val agora: Calendar = Calendar.getInstance()
         var v = AlarmScreenLogic.Valores(
-            orig?.hora ?: agora.get(Calendar.HOUR_OF_DAY), orig?.minuto ?: 0, orig?.dias ?: 0b0111110, orig?.nome.orEmpty(),
+            orig?.hora ?: previa?.first ?: agora.get(Calendar.HOUR_OF_DAY), orig?.minuto ?: previa?.second ?: 0, orig?.dias ?: 0b0111110, orig?.nome.orEmpty(),
             orig?.ativo ?: true, orig?.som ?: 0, orig?.rampa ?: 0, orig?.bomDia ?: true, orig?.cena ?: "")
         val inicio = v
         val cenas = Cenas.lista(this@AlarmesActivity).map { it.nome }
