@@ -66,6 +66,37 @@ object BrowserKids {
         return valor("Sec-Fetch-Dest").trim() in setOf("iframe", "frame", "document")
     }
 
+    // ---------------------------------------------------------------- modo infantil que muda com a tela aberta
+
+    /**
+     * O arquivo das regras dos pais (files/player/parental.json, o do ControleParental). Porquê (revisão 02/12/2026,
+     * achado F1): a rotina "hora das crianças", o painel no celular e o perfil da criança ligam o modo infantil no processo
+     * principal com o navegador aberto na frente, e o :browser só relia ao voltar à tela. O arquivo é trocado de uma vez
+     * (temporário + renomear), então a tela vigia a pasta e reage só a este nome (o temporário tem outro).
+     */
+    const val RULES_FILE = "parental.json"
+
+    /** O evento da pasta é o arquivo das regras (e não o temporário "parental.json.123.tmp" nem outro arquivo do player)? */
+    fun isRulesFile(name: String?): Boolean = name == RULES_FILE
+
+    /** O que fazer ao reler o modo infantil: [OFF] nada; [JUST_ON] limpar o histórico dos pais; [STILL_ON] só conferir a página. */
+    enum class Change { OFF, JUST_ON, STILL_ON }
+
+    fun change(before: Boolean, now: Boolean): Change = when {
+        !now -> Change.OFF
+        !before -> Change.JUST_ON
+        else -> Change.STILL_ON
+    }
+
+    /**
+     * O histórico das abas guardado quando o :browser morreu pode voltar? (revisão 02/12/2026) Porquê: o modo infantil pode
+     * ligar com o processo morto (o sistema o matou com o vídeo no player); ao recriar, a tela já nasce com ele ligado e o
+     * "acabou de ligar" nunca acontece, então o VOLTAR da criança andava pelas páginas dos pais. Volta só se o modo infantil
+     * está desligado agora ou já estava ligado quando o histórico foi guardado. Estado sem a marca ([savedKids] null, de uma
+     * versão anterior): no modo infantil não volta, o lado seguro.
+     */
+    fun keepSavedHistories(savedKids: Boolean?, kidsNow: Boolean): Boolean = !kidsNow || savedKids == true
+
     /** Libera o site do endereço (sem repetir, no máximo [MAX]); endereço sem site válido não muda nada. */
     fun add(sites: Set<String>, url: String): Set<String> {
         val h = host(url) ?: return sites

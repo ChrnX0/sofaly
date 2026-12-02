@@ -16,6 +16,7 @@ import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import br.paulo.tvlauncher.web.BrowserCrash
 import br.paulo.tvlauncher.web.LiveChannels
+import br.paulo.tvlauncher.web.NoClientNavigation
 
 /**
  * TV ao vivo oficial dentro do app (02/12/2026): toca a live que a PRÓPRIA emissora publica no YouTube.
@@ -88,14 +89,21 @@ class LiveTvActivity : Activity() {
     private fun cliente() = object : WebViewClient() {
         /**
          * Antes desta tela ter cliente, o WebView mandava a navegação da página para fora (o "Assistir no YouTube" do player
-         * abria o app do YouTube). Mantém isso como o WebView fazia: só com toque do usuário (ou redirecionamento dele), e o
-         * endereço vira um Intent só para atividades BROWSABLE, sem componente fixo.
+         * abria o app do YouTube). Mantém isso como o WebView fazia ([NoClientNavigation]): sem toque do usuário e sem
+         * redirecionamento a navegação é RECUSADA (revisão 02/12/2026: carregava, e um script da página trocava a live por
+         * outra página); "about:" fica no WebView; o resto vira um Intent só para atividades BROWSABLE, sem componente fixo.
          */
         override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest): Boolean {
-            if (!r.hasGesture() && !r.isRedirect) return false
-            val i = runCatching { Intent.parseUri(r.url.toString(), Intent.URI_INTENT_SCHEME) }.getOrNull() ?: return false
+            val url = r.url.toString()
+            when (NoClientNavigation.decide(url, r.hasGesture(), r.isRedirect)) {
+                NoClientNavigation.Decision.DENY -> return true
+                NoClientNavigation.Decision.LOAD -> return false
+                NoClientNavigation.Decision.INTENT -> Unit
+            }
+            val i = runCatching { Intent.parseUri(url, Intent.URI_INTENT_SCHEME) }.getOrNull() ?: return false
             i.addCategory(Intent.CATEGORY_BROWSABLE); i.component = null
             i.selector?.let { it.addCategory(Intent.CATEGORY_BROWSABLE); it.component = null }
+            i.putExtra(android.provider.Browser.EXTRA_APPLICATION_ID, packageName)
             return runCatching { startActivity(i); true }.getOrDefault(false)
         }
 

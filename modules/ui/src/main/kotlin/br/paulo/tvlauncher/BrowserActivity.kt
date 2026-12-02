@@ -132,7 +132,9 @@ class BrowserActivity : Activity() {
         val salvas = savedInstanceState?.let { BrowserTabs.fromJson(it.getString(ESTADO_ABAS)) }
         if (salvas != null) {
             abas = salvas
-            val historicos = savedInstanceState?.getBundle(ESTADO_HISTORICOS)
+            // Modo infantil ligado com o :browser morto: o histórico dos pais não volta (revisão 02/12/2026).
+            val salvoInfantil = savedInstanceState?.takeIf { it.containsKey(ESTADO_INFANTIL) }?.getBoolean(ESTADO_INFANTIL)
+            val historicos = savedInstanceState?.getBundle(ESTADO_HISTORICOS)?.takeIf { BrowserKids.keepSavedHistories(salvoInfantil, infantil) }
             historicos?.keySet()?.forEach { k ->
                 val id = k.toIntOrNull() ?: return@forEach
                 val b = historicos.getBundle(k) ?: return@forEach
@@ -144,6 +146,7 @@ class BrowserActivity : Activity() {
             abas = BrowserTabs.start(inicio)
             irPara(inicio)
         }
+        vigiarModoInfantil()
         // Lição da Sofy (#1005): uma segunda tela do navegador por cima da primeira escondia as abas.
         if (vivas++ > 0) br.paulo.tvlauncher.observer.SofyBusTv.emit(applicationContext, br.paulo.tvlauncher.observer.SofyBus.Source.SOFY, "browser_second_screen", ok = false)
     }
@@ -223,8 +226,9 @@ class BrowserActivity : Activity() {
         }
     }
 
-    // Modo infantil (BrowserKids): lido ao abrir e de novo a cada volta à tela e a cada endereço vindo de fora
-    // (achado F1, 02/12/2026: o navegador fica vivo atrás da HOME e do player, e os pais podem ligar o modo nesse meio-tempo).
+    // Modo infantil (BrowserKids): lido ao abrir e de novo a cada volta à tela, a cada endereço vindo de fora, a cada navegação
+    // e troca de aba, e quando o arquivo das regras muda com a tela na frente (achado F1, 02/12/2026: o navegador fica vivo
+    // atrás da HOME e do player, e a rotina, o painel ou o perfil da criança ligam o modo nesse meio-tempo ou com ele aberto).
     // @Volatile: o shouldInterceptRequest (quadros de outros sites, achado F7) lê os dois em outra thread.
     @Volatile private var infantil = false
     @Volatile private var sitesLiberados: Set<String> = emptySet()
@@ -238,29 +242,66 @@ class BrowserActivity : Activity() {
 
     /**
      * Relê o modo infantil e a lista de sites (achado F1). Acabou de ligar: o WebView é trocado por um novo (nada do histórico
-     * de voltar dos pais fica para trás), as abas guardadas perdem o histórico e a página atual só fica se estiver na lista.
-     * Já estava ligado: a página atual que saiu da lista é parada na hora.
+     * de voltar dos pais fica para trás), as abas guardadas perdem o histórico e só abre [destino] (a navegação que pedia
+     * agora) ou a página atual se estiver na lista. Já estava ligado: a página atual que saiu da lista é parada na hora
+     * (com [destino], quem chamou confere o destino). Devolve true quando acabou de ligar (o WebView já é outro).
      */
-    private fun atualizarModoInfantil() {
-        if (!::web.isInitialized) return
+    private fun atualizarModoInfantil(destino: String? = null): Boolean {
+        if (!::web.isInitialized || isDestroyed) return false
         val antes = infantil
-        infantil = runCatching { PlayerArmazem.parental(this).infantil }.getOrDefault(infantil)
+        infantil = infantilNoArquivo()
         sitesLiberados = BrowserKids.parse(prefsKids().getString("sites", ""))
-        if (!infantil) return
+        val mudou = BrowserKids.change(antes, infantil)
+        if (mudou == BrowserKids.Change.OFF) return false
         val atual = web.url.orEmpty()
-        val site = BrowserRules.allowed(atual)
-        if (!antes) {
+        if (mudou == BrowserKids.Change.JUST_ON) {
             estadosDasAbas.clear()
             trocarWebView()
-            if (site && !bloqueadoParaCrianca(atual)) irPara(atual)
-            else { web.loadUrl("about:blank"); if (site) { paradoEm = atual; avisarSiteNaoLiberado(atual) } }
-            return
+            val alvo = destino?.takeIf { BrowserRules.allowed(it) } ?: atual
+            val site = BrowserRules.allowed(alvo)
+            if (site && !bloqueadoParaCrianca(alvo)) irPara(alvo)
+            else { web.loadUrl("about:blank"); if (site) { paradoEm = alvo; avisarSiteNaoLiberado(alvo) } }
+            return true
         }
-        if (site && atual != paradoEm && bloqueadoParaCrianca(atual)) {
+        if (destino == null && BrowserRules.allowed(atual) && atual != paradoEm && bloqueadoParaCrianca(atual)) {
             paradoEm = atual
             web.stopLoading(); web.loadUrl("about:blank")
             avisarSiteNaoLiberado(atual)
         }
+        return false
+    }
+
+    /** O modo infantil como está no arquivo agora (lido do disco a cada vez: o processo principal é quem grava). */
+    private fun infantilNoArquivo(): Boolean = runCatching { PlayerArmazem.parental(this).infantil }.getOrDefault(infantil)
+
+    /**
+     * Nos retornos de navegação do WebView (revisão 02/12/2026, achado F1): o modo infantil ligou e a tela ainda não viu?
+     * A troca do WebView não pode acontecer dentro do retorno dele: fica para logo depois, já com o [destino], e quem chamou
+     * cancela esta navegação.
+     */
+    private fun ligouSemATelaVer(destino: String): Boolean {
+        if (infantil || !infantilNoArquivo()) return false
+        raiz.post { atualizarModoInfantil(destino) }
+        return true
+    }
+
+    /**
+     * Vigia da pasta do player (revisão 02/12/2026, achado F1): a rotina, o painel no celular ou o perfil da criança ligam
+     * o modo infantil no processo principal com o navegador na frente, sem passar por onResume. O arquivo é trocado por
+     * renomeação, e o inotify do sistema avisa este processo também; o aviso chega numa linha própria e vai para a tela.
+     * Guardado num campo: um FileObserver sem referência para de vigiar quando o coletor o recolhe.
+     */
+    private var vigiaParental: android.os.FileObserver? = null
+
+    private fun vigiarModoInfantil() {
+        val pasta = runCatching { PlayerArmazem.pasta(this) }.getOrNull() ?: return
+        val mascara = android.os.FileObserver.CLOSE_WRITE or android.os.FileObserver.MOVED_TO or android.os.FileObserver.DELETE
+        vigiaParental = object : android.os.FileObserver(pasta, mascara) {
+            override fun onEvent(event: Int, path: String?) {
+                if (!BrowserKids.isRulesFile(path)) return
+                runOnUiThread { atualizarModoInfantil() }
+            }
+        }.also { runCatching { it.startWatching() } }
     }
 
     private fun avisarSiteNaoLiberado(url: String) {
@@ -308,6 +349,7 @@ class BrowserActivity : Activity() {
             if (!BrowserRules.allowed(u)) return true
             // Quadro de dentro de site fora da lista, no modo infantil: não abre, e sem janela (achado F7).
             if (!r.isForMainFrame) return bloqueadoParaCrianca(u)
+            if (v === web && ligouSemATelaVer(u)) return true   // modo infantil ligado agora: a tela troca e confere o destino
             if (bloqueadoParaCrianca(u)) { avisarSiteNaoLiberado(u); return true }
             if (BrowserRules.tvVersion(u) != null) { irPara(u); return true }
             if (v === web) ajustarPara(u)
@@ -351,6 +393,9 @@ class BrowserActivity : Activity() {
 
         override fun onPageStarted(v: WebView, url: String, favicon: android.graphics.Bitmap?) {
             if (v !== web) return   // WebView que já saiu da tela (troca de aba)
+            // POST, voltar/avançar e redirecionamento não passam pelo shouldOverrideUrlLoading: o modo infantil que ligou
+            // agora também é visto aqui (achado F1).
+            if (BrowserRules.allowed(url) && ligouSemATelaVer(url)) { v.stopLoading(); return }
             // Modo infantil também aqui (revisão 02/12/2026): o shouldOverrideUrlLoading não é chamado para POST (o
             // formulário de um site liberado que envia para outro site abria sem pergunta). about:blank e outros
             // esquemas não passam por aqui como site, senão o próprio about:blank de volta entraria em laço.
@@ -604,7 +649,9 @@ class BrowserActivity : Activity() {
 
     private fun trocarAba(id: Int) {
         if (id == abas.activeId) return
-        guardarAbaAtual(); abas = BrowserTabs.select(abas, id); mostrarAba()
+        // Modo infantil ligado agora (achado F1): o histórico da aba de agora não é guardado (já foi limpo).
+        if (!atualizarModoInfantil()) guardarAbaAtual()
+        abas = BrowserTabs.select(abas, id); mostrarAba()
     }
 
     /**
@@ -627,7 +674,8 @@ class BrowserActivity : Activity() {
     private fun novaAba() {
         val nova = BrowserTabs.open(abas, BrowserRules.HOME)
         if (nova == null) { android.widget.Toast.makeText(this, getString(R.string.browser_tabs_max, BrowserTabs.MAX), android.widget.Toast.LENGTH_LONG).show(); return }
-        guardarAbaAtual(); abas = nova
+        if (!atualizarModoInfantil()) guardarAbaAtual()
+        abas = nova
         trocarWebView()
         irPara(BrowserRules.HOME); atualizarBotaoAbas()
     }
@@ -938,6 +986,7 @@ class BrowserActivity : Activity() {
         super.onSaveInstanceState(out)
         if (!::web.isInitialized) return
         out.putString(ESTADO_ABAS, BrowserTabs.toJson(abas))
+        out.putBoolean(ESTADO_INFANTIL, infantil)
         val atual = Bundle().also { b -> runCatching { web.saveState(b) } }
         val historicos = Bundle()
         var total = 0
@@ -955,6 +1004,7 @@ class BrowserActivity : Activity() {
 
     override fun onDestroy() {
         vivas = (vivas - 1).coerceAtLeast(0)
+        runCatching { vigiaParental?.stopWatching() }; vigiaParental = null
         if (telaCheia != null) runCatching { web.webChromeClient?.onHideCustomView() }   // sair em tela cheia não deixa o callback pendurado
         if (::web.isInitialized) {
             // Solta o que a página segurou antes de destruir: a Revisão mediu o launcher em 270 MB depois de 6 páginas
@@ -978,6 +1028,8 @@ class BrowserActivity : Activity() {
         private const val ALTURA_BARRA = Estilo.MARGEM_VERTICAL + 56
         private const val ESTADO_ABAS = "browser_abas"
         private const val ESTADO_HISTORICOS = "browser_historicos"
+        /** O modo infantil estava ligado quando o estado foi guardado? ([BrowserKids.keepSavedHistories]) */
+        private const val ESTADO_INFANTIL = "browser_infantil"
         /** Teto do histórico das abas no estado salvo (o Binder recusa a transação inteira acima de ~1 MB). */
         private const val TETO_ESTADO = 256 * 1024
     }
