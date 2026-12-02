@@ -98,6 +98,8 @@ class AparelhosPareadosTest {
     @Test fun itemEstragadoNaoDesfazOsOutros() {
         val bom = AparelhosPareados.Aparelho("a1", "h1", "Pixel", 1, 2)
         val t = A.texto(listOf(bom)).removeSuffix("]") + ",{\"n\":\"sem id\"},7]"
+        br.paulo.tvlauncher.observer.StoreSkips.drain()
         assertEquals(listOf(bom), A.ler(t))
+        assertEquals("a Sofy fica sabendo", mapOf("paired_devices" to 2), br.paulo.tvlauncher.observer.StoreSkips.drain())
     }
 }

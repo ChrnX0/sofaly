@@ -321,6 +321,7 @@ object SofyScreenCheckTv {
             val l = when (d) {
                 SofyContentCheck.Defeito.DIGITOS_MISTURADOS -> SofyLessons.Lesson.SCREEN_DIGITS_MIXED
                 SofyContentCheck.Defeito.HORA_12H_SEM_AMPM -> SofyLessons.Lesson.SCREEN_CLOCK_NO_AMPM
+                SofyContentCheck.Defeito.FRASE_COM_BURACO -> SofyLessons.Lesson.SCREEN_EMPTY_SLOT
                 else -> SofyLessons.Lesson.SCREEN_CLOCK_FORMAT
             }
             SofyLessonsTv.note(app, l, tela.nome)
