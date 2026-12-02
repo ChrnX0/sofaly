@@ -55,6 +55,12 @@ object LiveChannels {
         Channel("euronews-fr", "Euronews Français", "UCW2QcKZiU8aUGg4yxCIditg", "euronewsfr"),
         Channel("euronews-de", "Euronews Deutsch", "UCACdxU3VrJIJc7ujxtHWs1w", "euronewsde"),
         Channel("abc-news-live", "ABC News Live (EUA)", "UCBi2mrWuNuyYy4gbM6fU18Q", "ABCNews"),
+        // Mais quatro (02/12/2026, mesma prova): WION (Índia, privado), CBS News 24/7, NBC News NOW e Bloomberg Television (EUA). Fora de propósito:
+        // canais controlados por governo sem independência editorial (TRT World, RT, CGTN, Press TV), decisão do coordenador.
+        Channel("wion", "WION", "UC_gUM8rL-Lrg6O3adPW9K1g", "WION"),
+        Channel("cbs-news", "CBS News 24/7", "UC8p1vwvWtl6T73JiExfWs1g", "CBSNews"),
+        Channel("nbc-news-now", "NBC News NOW", "UCeY0bbntWzzVIaj2z3QigXg", "NBCNews"),
+        Channel("bloomberg", "Bloomberg Television", "UCIALMKvObZNtJ6AmdCLP7Lg", "markets"),
         Channel("africanews", "Africanews", "UC1_E8NeF5QHY2dtdLRBCCLA", "africanews"),
         Channel("nasa", "NASA", "UCLA_DiR1FfKNvjuUpBHmylQ", "nasa", embeds = false),
         // TV Câmara: a Câmara dos Deputados libera a retransmissão ao vivo do sinal dela sob CC BY 4.0 (camara.leg.br/tv/562840-t),
