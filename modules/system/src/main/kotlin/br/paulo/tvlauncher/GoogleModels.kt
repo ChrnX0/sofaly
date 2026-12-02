@@ -51,14 +51,14 @@ object GoogleJson {
     /** O código de TV pedido ao Google, já com os limites de sempre (validade até 30 min, intervalo de 2 a 30 s). */
     class Codigo(val usuario: String, val pagina: String, val expiraEmS: Long, val aparelho: String, val intervaloS: Long)
 
-    /** Lança IllegalStateException (texto vai para a página) sem user_code ou device_code; JSONException se não é objeto. */
+    /** Lança IllegalStateException (texto já traduzido na TV, LoginGoogle.NA_TV) sem user_code ou device_code; JSONException se não é objeto. */
     fun codigo(texto: String): Codigo {
         val r = NuvemJson.ler(NuvemJson.raiz(texto), GoogleDeviceCode.serializer())
         return Codigo(
-            r.userCode ?: throw IllegalStateException("o Google não mandou o código"),
+            r.userCode ?: throw IllegalStateException("o Google não respondeu agora; tente de novo"),
             r.verificationUrl ?: "https://www.google.com/device",
             (r.expiresIn ?: 900).coerceAtMost(1800),
-            r.deviceCode ?: throw IllegalStateException("o Google não mandou o código"),
+            r.deviceCode ?: throw IllegalStateException("o Google não respondeu agora; tente de novo"),
             (r.interval ?: 5).coerceIn(2, 30),
         )
     }

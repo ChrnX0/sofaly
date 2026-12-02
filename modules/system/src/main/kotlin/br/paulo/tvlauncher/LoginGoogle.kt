@@ -184,7 +184,7 @@ object LoginGoogle {
     fun escopos(f: Finalidade): String = if (f == Finalidade.DRIVE) DriveRegras.ESCOPOS_LOGIN else "email profile"
 
     private fun concluir(app: Context, s: Sessao, token: GoogleToken) {
-        val acesso = token.accessToken ?: throw IllegalStateException("o Google não mandou o token")
+        val acesso = token.accessToken ?: throw IllegalStateException("o Google não respondeu agora; tente de novo")
         val u = GoogleJson.usuario(obter("https://openidconnect.googleapis.com/v1/userinfo", acesso))
         val email = u.email.orEmpty().lowercase()
         s.email = email
