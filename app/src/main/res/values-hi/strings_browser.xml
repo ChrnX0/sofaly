@@ -14,4 +14,6 @@
     <string name="browser_fav_remove">हटाएं</string>
     <string name="browser_reader">पढ़ने का मोड</string>
     <string name="browser_reader_empty">इस पेज पर पढ़ने लायक कोई टेक्स्ट नहीं है</string>
+    <string name="browser_clean">पेज साफ़ करें</string>
+    <string name="browser_clean_none">इस पेज पर साफ़ करने के लिए कुछ नहीं है</string>
 </resources>

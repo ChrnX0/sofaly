@@ -14,4 +14,6 @@
     <string name="browser_fav_remove">削除</string>
     <string name="browser_reader">リーダーモード</string>
     <string name="browser_reader_empty">このページには読めるテキストがありません</string>
+    <string name="browser_clean">ページを整理</string>
+    <string name="browser_clean_none">このページに整理するものはありません</string>
 </resources>

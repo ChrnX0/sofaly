@@ -14,4 +14,6 @@
     <string name="browser_fav_remove">Elimină</string>
     <string name="browser_reader">Mod citire</string>
     <string name="browser_reader_empty">Această pagină nu are text de citit</string>
+    <string name="browser_clean">Curăță pagina</string>
+    <string name="browser_clean_none">Nu e nimic de curățat pe această pagină</string>
 </resources>

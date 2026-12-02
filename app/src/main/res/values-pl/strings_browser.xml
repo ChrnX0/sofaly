@@ -14,4 +14,6 @@
     <string name="browser_fav_remove">Usuń</string>
     <string name="browser_reader">Tryb czytania</string>
     <string name="browser_reader_empty">Na tej stronie nie ma tekstu do czytania</string>
+    <string name="browser_clean">Wyczyść stronę</string>
+    <string name="browser_clean_none">Na tej stronie nie ma nic do wyczyszczenia</string>
 </resources>
