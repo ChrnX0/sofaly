@@ -3,7 +3,6 @@ package br.paulo.tvlauncher.player
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.privilege.AdbConnectionManager
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import java.io.ByteArrayOutputStream
 import java.io.OutputStream
 import java.util.concurrent.atomic.AtomicBoolean
@@ -23,7 +22,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  *  - um espectador por vez ([ocupado]): cada fluxo custa CPU do codificador da TV.
  *
  * Não verificado na TV: se o adbd aceita um segundo fluxo aberto ao mesmo tempo que os comandos do guardião (o adb
- * multiplexa fluxos numa conexão, mas a fila do [GuardiaoShizuku] existe por cautela), quanto de CPU custa, e se o
+ * multiplexa fluxos numa conexão, mas a fila do GuardiaoShizuku existe por cautela), quanto de CPU custa, e se o
  * codificador do Chromecast embaralha 1280x720 como embaralhava 720x400 (no ws-scrcpy 1280x720 saía certo). Conteúdo com
  * DRM (Netflix etc.) sai preto: é proteção do Android, não defeito.
  */
