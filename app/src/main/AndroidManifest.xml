@@ -282,14 +282,14 @@
             android:name=".BrowserActivity"
             android:process=":browser"
             android:exported="false"
-            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|uiMode|density|locale|layoutDirection"
             android:label="@string/browser_address" />
         <!-- TV ao vivo oficial (02/12/2026): a live que a própria emissora publica, no player embutido do YouTube; nada por cima do vídeo. -->
         <activity
             android:name=".LiveTvActivity"
             android:process=":browser"
             android:exported="false"
-            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|uiMode|density|locale|layoutDirection"
             android:label="@string/app_nome" />
         <activity
             android:name=".LiveTvListActivity"

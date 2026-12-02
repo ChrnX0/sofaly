@@ -29,4 +29,9 @@
     <string name="browser_send_phone_msg">Rett kameraet på telefonen mot koden for å åpne %1$s der.</string>
     <string name="browser_send_phone_none">Åpne en nettside først</string>
     <string name="browser_send_phone_long">Adressen er for lang for en kode</string>
+    <string name="browser_tabs">Tabs (%1$d)</string>
+    <string name="browser_tabs_title">Tabs</string>
+    <string name="browser_tabs_new">New tab</string>
+    <string name="browser_tabs_close">Close tab</string>
+    <string name="browser_tabs_max">Up to %1$d tabs. Close one to open another.</string>
 </resources>

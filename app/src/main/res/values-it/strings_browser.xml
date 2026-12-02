@@ -29,4 +29,9 @@
     <string name="browser_send_phone_msg">Inquadra il codice con la fotocamera del telefono per aprire %1$s lì.</string>
     <string name="browser_send_phone_none">Apri prima una pagina web</string>
     <string name="browser_send_phone_long">Questo indirizzo è troppo lungo per un codice</string>
+    <string name="browser_tabs">Tabs (%1$d)</string>
+    <string name="browser_tabs_title">Tabs</string>
+    <string name="browser_tabs_new">New tab</string>
+    <string name="browser_tabs_close">Close tab</string>
+    <string name="browser_tabs_max">Up to %1$d tabs. Close one to open another.</string>
 </resources>

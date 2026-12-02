@@ -96,6 +96,8 @@ object SofyLessons {
          * anteriores desta TV (#926/#966: de 3-4% a 19-23% na Sala; #982/#986 voltaram). Em sombra.
          */
         WORLD_SWITCH_JANK_UP(null),
+        /** Uma tela com frase de buraco, onde um valor veio vazio ("Começou agora, em .", #984). Detalhe = a tela. Em sombra. */
+        SCREEN_EMPTY_SLOT(null),
     }
 
     /** Códigos do PackageInstaller (copiados para esta parte ser pura; os valores são da API pública e não mudam). */

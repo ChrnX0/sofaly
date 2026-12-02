@@ -27,6 +27,7 @@ import br.paulo.tvlauncher.web.BrowserFavorites
 import br.paulo.tvlauncher.web.BrowserHistory
 import br.paulo.tvlauncher.web.BrowserKids
 import br.paulo.tvlauncher.web.BrowserShare
+import br.paulo.tvlauncher.web.BrowserTabs
 import br.paulo.tvlauncher.panel.QrCodigo
 import br.paulo.tvlauncher.family.PinNaTela
 import br.paulo.tvlauncher.player.PlayerArmazem
@@ -65,6 +66,10 @@ class BrowserActivity : Activity() {
     private val videos = CopyOnWriteArrayList<String>()
     private var telaCheia: View? = null
     private var aoSairDaTelaCheia: WebChromeClient.CustomViewCallback? = null
+    // Abas (BrowserTabs): só a página da aba ativa fica viva no WebView; as outras guardam o estado aqui, em memória.
+    private var abas = BrowserTabs.start(BrowserRules.HOME)
+    private val estadosDasAbas = HashMap<Int, Bundle>()
+    private lateinit var botaoAbas: TextView
     private var cx = 0f
     private var cy = 0f
 
@@ -96,6 +101,7 @@ class BrowserActivity : Activity() {
             visibility = View.GONE
             setOnClickListener { tocarNoSofaly() }
         }
+        botaoAbas = Estilo.botao(this, getString(R.string.browser_tabs, 1), false).apply { setOnClickListener { abrirAbas() } }
         barra = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
             // Margem segura da TV (varredura de design, 01/12/2026): os botões ficavam a 9 dp do topo e a 24 dp dos lados.
@@ -107,6 +113,7 @@ class BrowserActivity : Activity() {
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_favs), false).apply { setOnClickListener { abrirFavoritos() } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
+            addView(botaoAbas, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_reader), false).apply { setOnClickListener { alternarLeitura() } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_clean), false).apply { setOnClickListener { limparPagina() } },
@@ -128,6 +135,7 @@ class BrowserActivity : Activity() {
         infantil = PlayerArmazem.parental(this).infantil
         sitesLiberados = BrowserKids.parse(prefsKids().getString("sites", ""))
         val inicio = intent.getStringExtra(EXTRA_URL)?.let { BrowserRules.toUrl(it) } ?: BrowserRules.HOME
+        abas = BrowserTabs.start(inicio)
         irPara(inicio)
     }
 
@@ -216,6 +224,7 @@ class BrowserActivity : Activity() {
             }
             videos.clear(); atualizarBotao()
             mostrarSite(url)
+            abas = BrowserTabs.update(abas, url, "")
         }
 
         // Certificado inválido: o padrão do WebView é recusar a página; aqui continua recusando (nunca "continuar assim mesmo") e a barra diz o porquê.
@@ -234,6 +243,7 @@ class BrowserActivity : Activity() {
                 return   // a página parada acima não entra no histórico
             }
             procurarVideoNaPagina(v); guardarNoHistorico(url, v.title.orEmpty())
+            abas = BrowserTabs.update(abas, url, v.title.orEmpty())
         }
         
     }
@@ -359,6 +369,73 @@ class BrowserActivity : Activity() {
             }
         }
         val d = CaixaTv(this).setTitle(getString(R.string.browser_history)).setView(android.widget.ScrollView(this).apply { addView(coluna) })
+            .setNegativeButton(android.R.string.cancel, null).create()
+        janela = d
+        d.show()
+    }
+
+    // ---------------------------------------------------------------- abas
+
+    private fun atualizarBotaoAbas() { botaoAbas.text = getString(R.string.browser_tabs, abas.tabs.size) }
+
+    /** Guarda o estado (histórico de voltar) da página viva antes de ela dar lugar à de outra aba. */
+    private fun guardarAbaAtual() { val b = Bundle(); web.saveState(b); estadosDasAbas[abas.activeId] = b }
+
+    /** Põe na tela a aba ativa: restaura o estado guardado; sem ele (ou se o WebView recusar), abre o endereço dela. */
+    private fun mostrarAba() {
+        val t = abas.active
+        web.settings.userAgentString = BrowserRules.userAgentFor(t.url) ?: uaPadrao
+        web.settings.textZoom = BrowserRules.textZoomFor(t.url)
+        val guardado = estadosDasAbas.remove(t.id)
+        if (guardado == null || web.restoreState(guardado) == null) irPara(t.url)
+        atualizarBotaoAbas()
+    }
+
+    private fun trocarAba(id: Int) {
+        if (id == abas.activeId) return
+        guardarAbaAtual(); abas = BrowserTabs.select(abas, id); mostrarAba()
+    }
+
+    private fun novaAba() {
+        val nova = BrowserTabs.open(abas, BrowserRules.HOME)
+        if (nova == null) { android.widget.Toast.makeText(this, getString(R.string.browser_tabs_max, BrowserTabs.MAX), android.widget.Toast.LENGTH_LONG).show(); return }
+        guardarAbaAtual(); abas = nova
+        irPara(BrowserRules.HOME); atualizarBotaoAbas()
+    }
+
+    private fun fecharAba(id: Int) {
+        val eraAtiva = id == abas.activeId
+        estadosDasAbas.remove(id)
+        abas = BrowserTabs.close(abas, id)
+        if (eraAtiva) mostrarAba() else atualizarBotaoAbas()
+    }
+
+    private fun abrirAbas() {
+        val coluna = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPaddingRelative(Estilo.dp(this@BrowserActivity, 20), Estilo.dp(this@BrowserActivity, 8), Estilo.dp(this@BrowserActivity, 20), 0)
+        }
+        var janela: CaixaTv.Janela? = null
+        fun montar() {
+            coluna.removeAllViews()
+            coluna.addView(Estilo.botao(this, getString(R.string.browser_tabs_new)).apply {
+                setOnClickListener { janela?.dismiss(); novaAba() }
+            }, LinearLayout.LayoutParams(-1, -2))
+            abas.tabs.forEach { t ->
+                val linha = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+                linha.addView(Estilo.botao(this, (if (t.id == abas.activeId) "● " else "") + t.title, false).apply {
+                    maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END; gravity = Gravity.START or Gravity.CENTER_VERTICAL
+                    setOnClickListener { janela?.dismiss(); trocarAba(t.id) }
+                }, LinearLayout.LayoutParams(0, -2, 1f))
+                if (abas.tabs.size > 1) linha.addView(Estilo.botao(this, "✕", false).apply {
+                    contentDescription = getString(R.string.browser_tabs_close)
+                    setOnClickListener { fecharAba(t.id); montar() }
+                }, LinearLayout.LayoutParams(-2, -2).apply { marginStart = Estilo.dp(this@BrowserActivity, Estilo.E2) })
+                coluna.addView(linha, LinearLayout.LayoutParams(-1, -2).apply { topMargin = Estilo.dp(this@BrowserActivity, Estilo.E1) })
+            }
+        }
+        montar()
+        val d = CaixaTv(this).setTitle(getString(R.string.browser_tabs_title)).setView(android.widget.ScrollView(this).apply { addView(coluna) })
             .setNegativeButton(android.R.string.cancel, null).create()
         janela = d
         d.show()
