@@ -78,4 +78,9 @@
     <string name="cel_ctrl_esquerda">W lewo</string>
     <string name="cel_ctrl_direita">W prawo</string>
     <string name="cel_ctrl_selecionar">Wybierz</string>
+    <string name="cel_ctrl_apps">Aplikacje</string>
+    <string name="cel_apps_buscar">Szukaj aplikacji</string>
+    <string name="cel_apps_carregando">Ładowanie…</string>
+    <string name="cel_apps_vazio">Brak aplikacji do otwarcia</string>
+    <string name="cel_apps_so_em_casa">Działa tylko w domowej sieci Wi-Fi</string>
 </resources>

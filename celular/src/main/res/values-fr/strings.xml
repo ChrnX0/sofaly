@@ -78,4 +78,9 @@
     <string name="cel_ctrl_esquerda">Gauche</string>
     <string name="cel_ctrl_direita">Droite</string>
     <string name="cel_ctrl_selecionar">Sélectionner</string>
+    <string name="cel_ctrl_apps">Applis</string>
+    <string name="cel_apps_buscar">Rechercher une appli</string>
+    <string name="cel_apps_carregando">Chargement…</string>
+    <string name="cel_apps_vazio">Aucune appli à ouvrir</string>
+    <string name="cel_apps_so_em_casa">Fonctionne uniquement avec le Wi-Fi de la maison</string>
 </resources>

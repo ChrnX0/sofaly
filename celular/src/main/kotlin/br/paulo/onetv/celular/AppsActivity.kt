@@ -1,0 +1,90 @@
+package br.paulo.onetv.celular
+
+import android.app.Activity
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.text.Editable
+import android.text.TextWatcher
+import android.view.View
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+
+/** Os apps da TV para abrir do celular (regras em [AppsRegras]). Só em casa: precisa do IP da TV. */
+class AppsActivity : Activity() {
+    companion object { const val EXTRA_CHAVE = "chave" }
+
+    private val ui = Handler(Looper.getMainLooper())
+    private lateinit var tv: Pareamento.Tv
+    private lateinit var situacao: TextView
+    private lateinit var corpo: LinearLayout
+    private var todos: List<AppsRegras.App> = emptyList()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        Visual.atualizar(this)
+        tv = Tvs.porChave(this, intent.getStringExtra(EXTRA_CHAVE)) ?: ApiTv.ultima(this) ?: run { finish(); return }
+        window.statusBarColor = Visual.FUNDO; window.navigationBarColor = Visual.FUNDO
+        if (Visual.claro) window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+        val raiz = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL; setBackgroundColor(Visual.FUNDO)
+            setPadding(Visual.dp(this@AppsActivity, 20), Visual.dp(this@AppsActivity, 24), Visual.dp(this@AppsActivity, 20), Visual.dp(this@AppsActivity, 20))
+        }
+        raiz.addView(Visual.texto(this, getString(R.string.cel_ctrl_apps), 24f, negrito = true))
+        val busca = EditText(this).apply {
+            hint = getString(R.string.cel_apps_buscar); setSingleLine()
+            setTextColor(Visual.TEXTO); setHintTextColor(Visual.TEXTO_2); textSize = 18f
+            background = Visual.cartao(this@AppsActivity)
+            val p = Visual.dp(this@AppsActivity, 14); setPadding(p, p, p, p)
+            addTextChangedListener(object : TextWatcher {
+                override fun afterTextChanged(s: Editable?) { mostrar(s?.toString().orEmpty()) }
+                override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+                override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            })
+        }
+        raiz.addView(busca, LinearLayout.LayoutParams(-1, -2).apply { topMargin = Visual.dp(this@AppsActivity, 12) })
+        situacao = Visual.texto(this, getString(R.string.cel_apps_carregando), 15f, Visual.TEXTO_2)
+            .apply { setPadding(0, Visual.dp(this@AppsActivity, 8), 0, Visual.dp(this@AppsActivity, 8)) }
+        raiz.addView(situacao)
+        corpo = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        raiz.addView(ScrollView(this).apply { addView(corpo) }, LinearLayout.LayoutParams(-1, 0, 1f))
+        setContentView(raiz)
+        carregar()
+    }
+
+    private fun carregar() = ApiTv.emOrdem {
+        val r = ApiTv.chamar(tv, "GET", "/api/apps")
+        val lista = if (r.codigo == 200) AppsRegras.lista(r.json) else emptyList()
+        ui.post {
+            if (isDestroyed) return@post
+            todos = lista
+            situacao.text = when {
+                r.codigo == 200 && lista.isNotEmpty() -> ""
+                r.codigo == 200 -> getString(R.string.cel_apps_vazio)
+                else -> getString(R.string.cel_apps_so_em_casa)
+            }
+            mostrar("")
+        }
+    }
+
+    private fun mostrar(texto: String) {
+        corpo.removeAllViews()
+        for (app in AppsRegras.buscar(todos, texto)) {
+            corpo.addView(Visual.botao(this, app.nome, primario = false) { abrir(app) }.apply { gravity = android.view.Gravity.CENTER_VERTICAL },
+                LinearLayout.LayoutParams(-1, -2).apply { topMargin = Visual.dp(this@AppsActivity, 6) })
+        }
+    }
+
+    private fun abrir(app: AppsRegras.App) {
+        situacao.text = ""
+        ApiTv.emOrdem {
+            val r = ApiTv.chamar(tv, "POST", "/api/apps/${app.pacote}/abrir")
+            ui.post {
+                if (isDestroyed) return@post
+                if (r.codigo in 200..299) finish() else situacao.text = getString(R.string.cel_ctrl_recusou)
+            }
+        }
+    }
+}
