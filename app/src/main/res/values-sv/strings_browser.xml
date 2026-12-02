@@ -16,4 +16,7 @@
     <string name="browser_reader_empty">Det finns ingen text att läsa på sidan</string>
     <string name="browser_clean">Rensa sidan</string>
     <string name="browser_clean_none">Inget att rensa på den här sidan</string>
+    <string name="browser_history">Historik</string>
+    <string name="browser_history_clear">Rensa historik</string>
+    <string name="browser_history_empty">Inga sidor besökta än</string>
 </resources>

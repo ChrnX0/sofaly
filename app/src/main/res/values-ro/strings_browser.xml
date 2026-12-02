@@ -16,4 +16,7 @@
     <string name="browser_reader_empty">Această pagină nu are text de citit</string>
     <string name="browser_clean">Curăță pagina</string>
     <string name="browser_clean_none">Nu e nimic de curățat pe această pagină</string>
+    <string name="browser_history">Istoric</string>
+    <string name="browser_history_clear">Șterge istoricul</string>
+    <string name="browser_history_empty">Nicio pagină vizitată încă</string>
 </resources>

@@ -16,4 +16,7 @@
     <string name="browser_reader_empty">Ezen az oldalon nincs olvasható szöveg</string>
     <string name="browser_clean">Oldal tisztítása</string>
     <string name="browser_clean_none">Ezen az oldalon nincs mit tisztítani</string>
+    <string name="browser_history">Előzmények</string>
+    <string name="browser_history_clear">Előzmények törlése</string>
+    <string name="browser_history_empty">Még nincs meglátogatott oldal</string>
 </resources>

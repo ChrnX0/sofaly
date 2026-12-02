@@ -16,4 +16,7 @@
     <string name="browser_reader_empty">Bu sayfada okunacak metin yok</string>
     <string name="browser_clean">Sayfayı temizle</string>
     <string name="browser_clean_none">Bu sayfada temizlenecek bir şey yok</string>
+    <string name="browser_history">Geçmiş</string>
+    <string name="browser_history_clear">Geçmişi temizle</string>
+    <string name="browser_history_empty">Henüz ziyaret edilen sayfa yok</string>
 </resources>

@@ -16,4 +16,7 @@
     <string name="browser_reader_empty">Esta página no tiene texto para leer</string>
     <string name="browser_clean">Limpiar página</string>
     <string name="browser_clean_none">No hay nada que limpiar en esta página</string>
+    <string name="browser_history">Historial</string>
+    <string name="browser_history_clear">Borrar historial</string>
+    <string name="browser_history_empty">Aún no se ha visitado ninguna página</string>
 </resources>

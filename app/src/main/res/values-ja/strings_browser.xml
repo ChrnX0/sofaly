@@ -16,4 +16,7 @@
     <string name="browser_reader_empty">このページには読めるテキストがありません</string>
     <string name="browser_clean">ページを整理</string>
     <string name="browser_clean_none">このページに整理するものはありません</string>
+    <string name="browser_history">履歴</string>
+    <string name="browser_history_clear">履歴を消去</string>
+    <string name="browser_history_empty">まだ閲覧したページはありません</string>
 </resources>
