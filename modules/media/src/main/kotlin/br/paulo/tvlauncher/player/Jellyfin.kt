@@ -9,8 +9,8 @@ import java.net.DatagramSocket
 import java.net.InetAddress
 import java.net.SocketTimeoutException
 import java.net.URLEncoder
-import org.json.JSONArray
 import org.json.JSONObject
+import kotlinx.serialization.json.JsonObject
 
 /**
  * Jellyfin, etapa 3 das mídias da rede (07/11/2026). Servidor de mídia livre (GPL), comum em NAS de quem monta em casa.
@@ -131,18 +131,17 @@ object Jellyfin {
 
     /** Itens do JSON do Jellyfin viram entradas da lista. Pastas (biblioteca, série, temporada) primeiro. */
     fun lerItens(texto: String, c: ContaMidia, comSerie: Boolean = false): List<Upnp.Entrada> {
-        val itens: JSONArray = runCatching { JSONObject(texto).optJSONArray("Items") }.getOrNull() ?: return emptyList()
-        val lista = (0 until itens.length()).mapNotNull { i ->
-            val o = itens.optJSONObject(i) ?: return@mapNotNull null
-            val id = o.optString("Id").ifEmpty { return@mapNotNull null }
+        val itens = TmdbJson.top(texto, JellyfinItems.serializer())?.items ?: return emptyList()
+        val lista = itens.filterNotNull().mapNotNull { o ->
+            val id = o.id.orEmpty().ifEmpty { return@mapNotNull null }
             val nome = nomeExibido(o, comSerie)
             // Pôster: caminho no servidor (sem o endereço nem o token; quem baixa junta os dois). Só id seguro.
-            val capa = if (o.optJSONObject("ImageTags")?.has("Primary") == true && id.all { it.isLetterOrDigit() || it == '-' })
+            val capa = if ((o.imageTags as? JsonObject)?.containsKey("Primary") == true && id.all { it.isLetterOrDigit() || it == '-' })
                 "/Items/$id/Images/Primary?maxHeight=450" else null
-            val sinopse = o.optString("Overview").trim().take(700).ifEmpty { null }
-            if (o.optBoolean("IsFolder")) Upnp.Entrada(id, nome, true, null, Upnp.Tipo.PASTA, capa, sinopse)
+            val sinopse = o.overview.orEmpty().trim().take(700).ifEmpty { null }
+            if (o.isFolder == true) Upnp.Entrada(id, nome, true, null, Upnp.Tipo.PASTA, capa, sinopse)
             else {
-                val tipo = when (o.optString("MediaType")) {
+                val tipo = when (o.mediaType) {
                     "Video" -> Upnp.Tipo.VIDEO
                     "Audio" -> Upnp.Tipo.AUDIO
                     "Photo" -> Upnp.Tipo.FOTO
@@ -156,16 +155,16 @@ object Jellyfin {
     }
 
     /** "T2E5 · Nome do episódio" (com o nome da série na frente em "Continuar"); "Nome (2021)" para filme. */
-    fun nomeExibido(o: JSONObject, comSerie: Boolean = false): String {
-        val nome = o.optString("Name").ifEmpty { "?" }
-        return when (o.optString("Type")) {
+    fun nomeExibido(o: JellyfinItem, comSerie: Boolean = false): String {
+        val nome = o.name.orEmpty().ifEmpty { "?" }
+        return when (o.type) {
             "Episode" -> {
-                val t = o.optInt("ParentIndexNumber", -1); val e = o.optInt("IndexNumber", -1)
-                val serie = o.optString("SeriesName")
+                val t = o.season ?: -1; val e = o.index ?: -1
+                val serie = o.seriesName.orEmpty()
                 val marca = if (t >= 0 && e >= 0) "T${t}E$e · " else ""
                 if (comSerie && serie.isNotEmpty()) "$serie · $marca$nome" else "$marca$nome"
             }
-            "Movie" -> o.optInt("ProductionYear", 0).let { if (it > 0) "$nome ($it)" else nome }
+            "Movie" -> (o.year ?: 0).let { if (it > 0) "$nome ($it)" else nome }
             else -> nome
         }
     }
