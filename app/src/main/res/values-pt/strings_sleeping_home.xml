@@ -33,4 +33,6 @@
     <string name="sh_modo_det">Sem ninguém mexer no controle, os itens da home somem, um relógio com data e clima aparece no canto e a tela escurece devagar até ficar bem escura. Ou entra o descanso de tela.</string>
     <string name="sh_modo_escurecer">A home vai escurecendo</string>
     <string name="sh_modo_descanso">Descanso de tela</string>
+    <string name="sh_tocando">Tocando agora no descanso</string>
+    <string name="sh_tocando_det">Mostra a música ou a rádio que está tocando, em letra pequena sob a hora. Só aparece enquanto algo toca.</string>
 </resources>

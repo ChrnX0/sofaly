@@ -37,6 +37,7 @@ class ControleActivity : Activity() {
     companion object {
         const val EXTRA_CHAVE = "chave"
         private const val PERGUNTAR_MS = 2_000L
+        private const val TECLADO_ABERTO = "teclado_aberto"
     }
 
     private val ui = Handler(Looper.getMainLooper())
@@ -57,6 +58,8 @@ class ControleActivity : Activity() {
         window.statusBarColor = Visual.FUNDO; window.navigationBarColor = Visual.FUNDO
         if (Visual.claro) window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
         setContentView(montar())
+        // Recriada com o teclado aberto: volta aberto (o texto do campo o Android devolve pelo id).
+        if (savedInstanceState?.getBoolean(TECLADO_ABERTO) == true) { tecladoAberto = true; campo.visibility = View.VISIBLE }
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 7)
     }
@@ -104,6 +107,7 @@ class ControleActivity : Activity() {
         centro = FrameLayout(context)
         addView(centro, LinearLayout.LayoutParams(-1, 0, 1f))
         campo = EditText(context).apply {
+            id = R.id.controle_campo   // sem id o texto digitado se perdia ao recriar a tela (caça 02/12/2026)
             // A TV descarta texto acima de 500 caracteres (RelayPairing.comando): o campo nem deixa passar disso.
             filters = arrayOf(android.text.InputFilter.LengthFilter(500))
             visibility = View.GONE; hint = getString(R.string.cel_ctrl_digite); setSingleLine()
@@ -236,10 +240,10 @@ class ControleActivity : Activity() {
     }
 
     /** Uma tecla: vibra na hora (resposta do dedo) e manda em segundo plano; erro aparece na linha de situação. */
-    private fun tecla(nome: String, origem: View? = null) {
+    private fun tecla(nome: String, origem: View? = null, depois: (() -> Unit)? = null) {
         (origem ?: window.decorView).performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
         ApiTv.emOrdem {
-            val r = ApiTv.tecla(tv, nome)
+            val r = try { ApiTv.tecla(tv, nome) } finally { depois?.invoke() }
             ui.post { tratar(r.codigo) }
         }
     }
@@ -324,14 +328,26 @@ class ControleActivity : Activity() {
         }
     }
 
+    /** Teclas de volume já na fila ou a caminho da TV. */
+    private val volumeNoAr = java.util.concurrent.atomic.AtomicInteger(0)
+
     /** Botões de volume do celular = volume da TV (como no painel). */
     override fun dispatchKeyEvent(e: KeyEvent): Boolean {
         val sobe = e.keyCode == KeyEvent.KEYCODE_VOLUME_UP
         if (sobe || e.keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
-            if (e.action == KeyEvent.ACTION_DOWN) tecla(Pareamento.teclaDoVolume(sobe))
+            // Segurado: só repete quando o volume anterior já chegou (ControleTeclas.mandaVolume, caça 02/12/2026).
+            if (e.action == KeyEvent.ACTION_DOWN && ControleTeclas.mandaVolume(e.repeatCount, volumeNoAr.get())) {
+                volumeNoAr.incrementAndGet()
+                tecla(Pareamento.teclaDoVolume(sobe), depois = { volumeNoAr.decrementAndGet() })
+            }
             return true
         }
         return super.dispatchKeyEvent(e)
+    }
+
+    override fun onSaveInstanceState(estado: Bundle) {
+        super.onSaveInstanceState(estado)
+        estado.putBoolean(TECLADO_ABERTO, tecladoAberto)
     }
 
     override fun onDestroy() { ui.removeCallbacksAndMessages(null); super.onDestroy() }

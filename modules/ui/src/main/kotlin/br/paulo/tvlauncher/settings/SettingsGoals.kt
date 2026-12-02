@@ -36,9 +36,16 @@ object SettingsGoals {
     private const val MOVIMENTO = "~movimento"
 
     object Rules {
+        /**
+         * As chaves que o objetivo grava. Se ele mexe no foco e há [perfil] ativo, também o foco próprio dele
+         * ("focus_style@ana"): o objetivo o apaga para valer o foco do objetivo (caça 02/12/2026).
+         */
+        fun chaves(g: Goal, perfil: String = ""): Set<String> =
+            if (perfil.isNotEmpty() && FocusStyle.KEY in g.valores) g.valores.keys + FocusStyle.chaveDoPerfil(perfil) else g.valores.keys
+
         /** A foto do que o objetivo vai mudar (null = a chave nunca foi gravada), em JSON para guardar. */
-        fun foto(g: Goal, ler: (String) -> Int?): String =
-            JSONObject().apply { for (k in g.valores.keys) put(k, ler(k) ?: JSONObject.NULL) }.toString()
+        fun foto(g: Goal, perfil: String = "", ler: (String) -> Int?): String =
+            JSONObject().apply { for (k in chaves(g, perfil)) put(k, ler(k) ?: JSONObject.NULL) }.toString()
 
         /** O que gravar para desfazer: chave -> número, ou null para apagar a chave. Foto ilegível = nada. */
         fun desfazer(foto: String?): Map<String, Int?> {
@@ -54,7 +61,8 @@ object SettingsGoals {
         if (g == Goal.KIDS) return
         ativo(ctx)?.let { desfazer(ctx) }
         val ler: (String) -> Int? = { k -> Extras.numero(ctx, k, Int.MIN_VALUE).takeIf { it != Int.MIN_VALUE } }
-        val foto = JSONObject(Rules.foto(g, ler))
+        val perfil = br.paulo.tvlauncher.family.PerfilDados.chaveAtiva(ctx)
+        val foto = JSONObject(Rules.foto(g, perfil, ler))
         if (g == Goal.ENERGY) {
             foto.put(MOVIMENTO, ctx.getSharedPreferences("movimento", Context.MODE_PRIVATE).getString("forcado", "") ?: "")
             br.paulo.tvlauncher.home.MovimentoAdaptativo.comando(ctx, "economico")
@@ -62,6 +70,8 @@ object SettingsGoals {
         Extras.definirTexto(ctx, KEY_FOTO, foto.toString())
         Extras.definirTexto(ctx, KEY_ATIVO, g.name)
         for ((k, v) in g.valores) Extras.definirNumero(ctx, k, v)
+        // o foco do objetivo (Ler melhor = quadro) vale também no perfil que tinha o seu; a foto guarda o dele para desfazer
+        if (FocusStyle.KEY in g.valores) FocusStyle.herdarNoPerfil(ctx)
         FocusStyle.ler(ctx)
     }
 

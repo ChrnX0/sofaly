@@ -16,6 +16,16 @@ class AppsEmDiscoTest {
         Registro("entrada:hdmi1", "HDMI 1", "", -1, true, 0L),
     )
 
+    /** Entrada HDMI renomeada, outro pacote de ícones ou outro idioma: a chave muda e o item guardado não vale (caça 02/12/2026). */
+    @Test fun chaveDaEntradaSegueNomeIconesEIdioma() {
+        val k = br.paulo.tvlauncher.home.HomeAppLoader.entryKey("HDMI 1", "|0|false", "pt-BR")
+        assertEquals(k, br.paulo.tvlauncher.home.HomeAppLoader.entryKey("HDMI 1", "|0|false", "pt-BR"))
+        assertNotEquals(k, br.paulo.tvlauncher.home.HomeAppLoader.entryKey("PlayStation", "|0|false", "pt-BR"))
+        assertNotEquals(k, br.paulo.tvlauncher.home.HomeAppLoader.entryKey("HDMI 1", "duo|0|false", "pt-BR"))
+        assertNotEquals(k, br.paulo.tvlauncher.home.HomeAppLoader.entryKey("HDMI 1", "|0|false", "en-US"))
+        assertNotEquals("", k)   // a chave velha do disco ("") nunca casa: a entrada é relida uma vez
+    }
+
     @Test fun idaEVolta() {
         val t = AppsEmDisco.indice(regs, "BANNER", 474999, 2f)
         val i = AppsEmDisco.lerIndice(t, 474999, 2f)!!

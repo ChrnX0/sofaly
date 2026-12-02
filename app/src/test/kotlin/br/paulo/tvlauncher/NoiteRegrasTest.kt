@@ -227,4 +227,13 @@ class NoiteRegrasTest {
             HoraDormir.lerDias("abc;1440-10;60-120"))
         assertEquals(HoraDormir.Janela(5, 6), HoraDormir.doDia(-1, List(6) { null } + HoraDormir.Janela(5, 6), padrao))   // -1 = sábado
     }
+
+    @Test fun linhaDoDescansoSoQuandoLigadaETocando() {
+        assertNull(TocandoAgora.linhaDescanso(false, "Hey Jude", "Beatles", true))     // opção desligada (padrão)
+        assertNull(TocandoAgora.linhaDescanso(true, "Hey Jude", "Beatles", false))     // pausada: a tela calma fica calma
+        assertNull(TocandoAgora.linhaDescanso(true, "  ", "Beatles", true))            // sem título
+        assertEquals("♪ Hey Jude · Beatles", TocandoAgora.linhaDescanso(true, "Hey Jude", "Beatles", true))
+        assertEquals("♪ Rádio X", TocandoAgora.linhaDescanso(true, "Rádio X", "rádio x", true))   // subtítulo igual ao título some
+        assertEquals("♪ Rádio X", TocandoAgora.linhaDescanso(true, "Rádio X", "", true))
+    }
 }

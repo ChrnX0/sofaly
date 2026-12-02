@@ -91,6 +91,12 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
         SleepingHome.setGlass(this, !SleepingHome.glass(this)); linhaVidro.ligado(SleepingHome.glass(this))
     }
     c.addView(linhaVidro, lp())
+    // "Tocando agora" sob a hora do descanso: desligado por padrão, só aparece enquanto toca algo.
+    lateinit var linhaTocando: LinhaCfg
+    linhaTocando = linha(getString(R.string.sh_tocando), getString(R.string.sh_tocando_det), chave = SleepingHome.nowPlaying(this)) {
+        SleepingHome.setNowPlaying(this, !SleepingHome.nowPlaying(this)); linhaTocando.ligado(SleepingHome.nowPlaying(this))
+    }
+    c.addView(linhaTocando, lp())
     // Jeito dos widgets do descanso (25/11/2026): a hora (7 jeitos), o que passa embaixo e o canto (SleepingLook).
     fun linhaLook(titulo: Int, det: Int, chave: String, nomes: List<Int>, atual: () -> Int, valores: List<String>) {
         lateinit var l: LinhaCfg

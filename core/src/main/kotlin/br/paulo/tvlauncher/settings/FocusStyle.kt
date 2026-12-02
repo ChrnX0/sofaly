@@ -39,11 +39,45 @@ enum class FocusStyle {
         // VEIL = o foco do tema de fábrica (Vidro colorido; era BOX até 01/12/2026). Não ler SystemLook aqui: os dois enums se citam e o início em ciclo dá NPE.
         @Volatile var atual: FocusStyle = VEIL
 
-        fun ler(ctx: Context): FocusStyle = deNumero(Extras.numero(ctx, KEY, -1), SystemLook.ler(ctx)).also { atual = it }
+        /**
+         * Foco por perfil, como o tema (caça 02/12/2026): o tema virou por perfil (#1067) e trocá-lo num perfil apagava o
+         * foco escolhido de TODOS. "focus_style@ana"; perfil "" (sem conta, visita) = a chave de todos, como sempre.
+         */
+        fun chaveDoPerfil(perfil: String): String = br.paulo.tvlauncher.family.PerfilDados.chavePrefs(KEY, perfil)
 
-        /** Esquece o foco escolhido: passa a valer o do tema (chamado quando o tema muda). */
-        fun voltarAoTema(ctx: Context) { Extras.definirNumero(ctx, KEY, -1); atual = SystemLook.atual.focoPadrao }
+        /** No perfil: "o do tema" (o perfil trocou o tema), diferente de -1 = nunca escolheu, que herda o de todos. */
+        const val DO_TEMA = -2
 
-        fun gravar(ctx: Context, f: FocusStyle) { atual = f; Extras.definirNumero(ctx, KEY, f.ordinal) }
+        /** Puro: o número do perfil se ele tem um (escolha ou [DO_TEMA]), senão o de todos ([global]); depois [deNumero]. */
+        fun escolher(global: Int, doPerfil: Int, tema: SystemLook): FocusStyle = deNumero(if (doPerfil != -1) doPerfil else global, tema)
+
+        fun ler(ctx: Context): FocusStyle {
+            val tema = SystemLook.ler(ctx)
+            val perfil = br.paulo.tvlauncher.family.PerfilDados.chaveAtiva(ctx)
+            val doPerfil = if (perfil.isEmpty()) -1 else Extras.numero(ctx, chaveDoPerfil(perfil), -1)
+            return escolher(Extras.numero(ctx, KEY, -1), doPerfil, tema).also { atual = it }
+        }
+
+        /** Esquece o foco escolhido: passa a valer o do tema (chamado quando o tema muda); com perfil, só o dele. */
+        fun voltarAoTema(ctx: Context) {
+            val perfil = br.paulo.tvlauncher.family.PerfilDados.chaveAtiva(ctx)
+            if (perfil.isEmpty()) Extras.definirNumero(ctx, KEY, -1) else Extras.definirNumero(ctx, chaveDoPerfil(perfil), DO_TEMA)
+            atual = SystemLook.atual.focoPadrao
+        }
+
+        fun gravar(ctx: Context, f: FocusStyle) {
+            atual = f
+            val perfil = br.paulo.tvlauncher.family.PerfilDados.chaveAtiva(ctx)
+            Extras.definirNumero(ctx, if (perfil.isEmpty()) KEY else chaveDoPerfil(perfil), f.ordinal)
+        }
+
+        /**
+         * Um visual da HOME (HomeLooks) grava o foco na chave de todos: o perfil ativo larga o seu e passa a herdar,
+         * senão o foco do visual não aparecia nele (caça 02/12/2026).
+         */
+        fun herdarNoPerfil(ctx: Context) {
+            val perfil = br.paulo.tvlauncher.family.PerfilDados.chaveAtiva(ctx)
+            if (perfil.isNotEmpty()) Extras.apagar(ctx, chaveDoPerfil(perfil))
+        }
     }
 }

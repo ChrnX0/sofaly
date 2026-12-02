@@ -373,21 +373,27 @@ class BrowserActivity : Activity() {
         /**
          * O renderizador da página morreu (página pesada estourou a memória, ou o sistema o matou). Sem isto o padrão do
          * WebView derruba o processo :browser inteiro, com todas as abas (achado F2). Aqui o WebView morto sai, entra um novo
-         * e a página da aba recarrega; caindo de novo logo em seguida ([BrowserCrash]), fica em branco com o aviso na barra.
-         * Devolver true é obrigatório: diz ao WebView que a tela cuidou da queda.
+         * (as outras abas e a tela ficam como estão) e a página da aba reabre; caindo de novo logo em seguida
+         * ([BrowserCrash]), vai uma vez à página inicial com o aviso e, se até ela cair, fica em branco com o aviso na barra.
+         * O relatório `browser_estado` registra render_crash/render_killed. Devolver true é obrigatório: diz ao WebView que
+         * a tela cuidou da queda.
          */
         override fun onRenderProcessGone(v: WebView, detail: RenderProcessGoneDetail): Boolean {
             if (v !== web) { destruirWebView(v); return true }
             quedas = BrowserCrash.record(quedas, SystemClock.elapsedRealtime())
             val url = abas.active.url
+            relatorio.networkError(-99, if (detail.didCrash()) "render_crash" else "render_killed", true); gravarRelatorio()
             br.paulo.tvlauncher.observer.SofyBusTv.emit(applicationContext, br.paulo.tvlauncher.observer.SofyBus.Source.SOFY,
                 "browser_renderer_gone", ok = false)
             trocarWebView()
-            if (BrowserCrash.reload(quedas)) irPara(url)
-            else {
-                titulo.text = getString(R.string.browser_page_crashed, BrowserRules.siteName(url))
-                titulo.setTextColor(Estilo.ERRO)
+            val destino = BrowserCrash.reopen(quedas, url, BrowserRules.HOME)
+            val aviso = getString(R.string.browser_page_crashed, BrowserRules.siteName(url))
+            if (destino == null) { titulo.text = aviso; titulo.setTextColor(Estilo.ERRO); return true }
+            if (!BrowserCrash.reload(quedas)) {
+                // A página inicial troca o nome na barra: o aviso vai num balão que fica na tela por um tempo.
+                android.widget.Toast.makeText(this@BrowserActivity, aviso, android.widget.Toast.LENGTH_LONG).show()
             }
+            irPara(destino)
             return true
         }
 

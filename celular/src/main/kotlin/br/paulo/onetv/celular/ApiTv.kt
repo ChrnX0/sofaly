@@ -72,6 +72,15 @@ object ApiTv {
     fun devePedirChave(codigo: Int, temChave: Boolean, caminho: String, jaRecusou: Boolean): Boolean =
         codigo in 200..299 && !temChave && !jaRecusou && !caminho.startsWith("/api/aparelho")
 
+    /** 200 com "logado: false" (o /api/estado não dá 401): a sessão caiu, mesmo com o código de sucesso. Pura. */
+    fun semSessao(codigo: Int, json: JSONObject?): Boolean = codigo == 200 && json?.optBoolean("logado", true) == false
+
+    /**
+     * Recusa que vale até o app fechar? 401 é sessão vencida (o PIN ou a chave trazem de volta), 0 e negativos são rede,
+     * 403 com "precisaPin" espera o PIN: tudo isso tenta de novo depois (caça 02/12/2026). Pura (ChaveAparelhoTest).
+     */
+    fun recusaDeVez(codigo: Int, precisaPin: Boolean): Boolean = codigo > 0 && codigo != 401 && !esperaPin(codigo, precisaPin)
+
     /**
      * A TV respondeu com OUTRO certificado (Brainstorm 26/11, item 18): renovado no painel, ou outro aparelho no IP.
      * Diferente de "não respondeu": a pessoa precisa ler o QR da TV de novo, e o app diz isso.
@@ -98,6 +107,9 @@ object ApiTv {
         if (deveReentrar(r.codigo, chave != null, caminho)) {
             return if (entrarComChave(ctx, tv, chave!!)) chamarUmaVez(tv, metodo, caminho, corpo) else r
         }
+        // "logado: false" num 200 não é sessão viva: pedir a chave e as do relay só dava 401 e marcava a TV como recusada
+        // até o app fechar (caça 02/12/2026).
+        if (semSessao(r.codigo, r.json)) return r
         if (devePedirChave(r.codigo, chave != null, caminho, Pareamento.chave(tv) in semChave)) pedirChave(ctx, tv)
         if (deveParearRelay(r.codigo, RelayCelular.tv(ctx, tv) != null, caminho, recusouRelay(tv))) parearRelay(ctx, tv)
         return r
@@ -120,7 +132,7 @@ object ApiTv {
         // revogar lá corta o acesso de fora também.
         val r = chamarUmaVez(tv, "POST", "/api/relay/parear", pedido, ChaveAparelho.ler(ctx, tv)?.let { mapOf("X-Aparelho" to it) } ?: emptyMap())
         if (r.codigo != 200 || !RelayCelular.guardar(ctx, tv, r.json))
-            semRelay[Pareamento.chave(tv)] = if (r.codigo <= 0 || esperaPin(r.codigo, r.json?.optBoolean("precisaPin") == true)) System.currentTimeMillis() + ESPERA_PIN_MS else Long.MAX_VALUE
+            semRelay[Pareamento.chave(tv)] = if (r.codigo == 200 || recusaDeVez(r.codigo, r.json?.optBoolean("precisaPin") == true)) Long.MAX_VALUE else System.currentTimeMillis() + ESPERA_PIN_MS
     }
 
     /**
@@ -223,8 +235,8 @@ object ApiTv {
             RelayCelular.esquecer(ctx, tv)
             return
         }
-        // Código 0 (rede caiu no meio) = tenta depois, não é recusa.
-        if (r.codigo > 0 && !esperaPin(r.codigo, r.json?.optBoolean("precisaPin") == true)) semChave += k
+        // Código 0 (rede caiu no meio) ou 401 (sessão caiu) = tenta depois, não é recusa.
+        if (recusaDeVez(r.codigo, r.json?.optBoolean("precisaPin") == true)) semChave += k
     }
 
     /**
