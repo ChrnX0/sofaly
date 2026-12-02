@@ -44,6 +44,7 @@ import { healthBody } from './health.js';
 import { identify, quotaFor } from './quota.js';
 import { handleReportPost, handleReportList } from './reports.js';
 import { BASE_PATH as PD_BASE, handlePublicDomain } from './publicdomain.js';
+import { readCapped } from './body.js';
 export { Mailbox } from './mailbox.js';
 export { Pairing } from './pairing.js';
 export { Community } from './communityStore.js';
@@ -133,8 +134,8 @@ export default {
     }
 
     // Daqui para baixo, só quem assinou. O corpo é lido inteiro porque entra na assinatura (máx. 64 KiB + folga).
-    const body = new Uint8Array(await req.arrayBuffer());
-    if (body.byteLength > 70 * 1024) return json({ error: 'too large' }, 413);
+    const body = await readCapped(req, 70 * 1024);
+    if (body === null) return json({ error: 'too large' }, 413);
     const who = await verifySignature({
       method: req.method, path, headers: req.headers, body, nowSec: Math.floor(Date.now() / 1000),
     });

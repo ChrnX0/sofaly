@@ -97,7 +97,7 @@ object McpPoder {
                 .put("nome", s("opcional")),
             listOf("acao")),
         ferramenta("arquivos", "Arquivos da memória interna da TV (Download, Movies, Music...; a pasta Android fica de fora). " +
-            "listar uma pasta, ler um arquivo de texto (até 256 KB), escrever texto (até 1 MB), criar_pasta ou apagar.",
+            "listar uma pasta, ler um arquivo de texto (até 256 KB), escrever texto (até 48 KB), criar_pasta ou apagar.",
             JSONObject().put("acao", enumS("listar", "ler", "escrever", "criar_pasta", "apagar"))
                 .put("caminho", s("relativo à memória interna, ex.: Download/notas.txt; vazio = raiz"))
                 .put("conteudo", s("texto para escrever")),
@@ -364,7 +364,7 @@ object McpPoder {
                 }
                 "escrever" -> {
                     val bytes = a.optString("conteudo").toByteArray(Charsets.UTF_8)
-                    if (bytes.size > McpPoderRegras.MAX_ESCREVER_BYTES) throw McpProtocolo.ErroFerramenta("conteúdo maior que 1 MB")
+                    if (bytes.size > McpPoderRegras.MAX_ESCREVER_BYTES) throw McpProtocolo.ErroFerramenta("conteúdo maior que 48 KB")
                     val pasta = caminho.substringBeforeLast('/', "")
                     val nome = caminho.substringAfterLast('/')
                     exigir(app, Confirmacoes.Acao.MCP_SHELL, txt(R.string.cf_gravar, caminho))

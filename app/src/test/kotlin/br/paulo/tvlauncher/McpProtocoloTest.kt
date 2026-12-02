@@ -42,6 +42,12 @@ class McpProtocoloTest {
         assertNull(tratar("""{"jsonrpc":"2.0","method":"notifications/initialized"}"""))
     }
 
+    @Test fun argumentoNuloEAusente() {
+        // JSON null num argumento opcional = ausente; antes chegava à ferramenta como o texto "null".
+        val c = tratar("""{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"eco","arguments":{"x":null}}}""")!!
+        assertEquals("", c.getJSONObject("result").getJSONArray("content").getJSONObject(0).getString("text"))
+    }
+
     @Test fun listaEChama() {
         val l = tratar("""{"jsonrpc":"2.0","id":"a","method":"tools/list"}""")!!
         assertEquals(2, l.getJSONObject("result").getJSONArray("tools").length())

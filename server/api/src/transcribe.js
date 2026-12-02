@@ -10,6 +10,8 @@
 // gastaria isso. Assim o corpo passa direto para o modelo.
 // Privacidade: só áudio de podcast público e o texto dele; nada da casa. Workers AI não guarda o pedido (zero retention).
 
+import { readTextCapped } from './body.js';
+
 export const MAX_B64 = 2_800_000;   // ~2 MB de MP3
 export const MAX_TEXT = 24_000;
 const WHISPER = '@cf/openai/whisper-large-v3-turbo';
@@ -74,14 +76,16 @@ const quotaError = (e) => /quota|limit|neuron|429|capacity/i.test(String(e?.mess
 export async function handleTranscribe(kind, req, url, env, { ip, take = async () => true }) {
   if (!env.AI) return reply({ error: 'unavailable' }, 503);
   if (!(await allowed(env.TRANSCRIBE_IP_LIMITER, `ip:${ip}`))) return reply({ error: 'rate limited' }, 429);
-  if (!(await take(kind))) return reply({ error: 'quota' }, 429);   // cota do dia por aparelho e por rede (src/quota.js)
   const lang = cleanLang(url.searchParams.get('lang'));
-  const size = Number(req.headers.get('content-length') ?? 0);
+  // A cota do dia (por aparelho e por rede, src/quota.js) só conta pedido válido, logo antes da IA: antes, resumo curto
+  // demais, Base64 ruim ou corpo grande gastava 1 dos 40 resumos do dia e ainda voltava 400/413 (caça 02/12/2026).
   if (kind === 'transcribe') {
-    if (size > MAX_B64) return reply({ error: 'too large' }, 413);
-    const audio = (await req.text()).trim();
+    const raw = await readTextCapped(req, MAX_B64 + 1024);   // folga para espaços e quebras que o trim tira
+    if (raw === null) return reply({ error: 'too large' }, 413);
+    const audio = raw.trim();
     if (audio.length > MAX_B64) return reply({ error: 'too large' }, 413);
     if (!looksBase64(audio)) return reply({ error: 'bad audio' }, 400);
+    if (!(await take(kind))) return reply({ error: 'quota' }, 429);
     try {
       const res = await env.AI.run(WHISPER, { audio, task: 'transcribe', vad_filter: true, ...(lang ? { language: lang } : {}) });
       return reply({ segments: cleanSegments(res) });
@@ -90,13 +94,15 @@ export async function handleTranscribe(kind, req, url, env, { ip, take = async (
     }
   }
   // summary
-  if (size > MAX_TEXT * 4 + 2048) return reply({ error: 'too large' }, 413);
+  const raw = await readTextCapped(req, MAX_TEXT * 4 + 2048);
+  if (raw === null) return reply({ error: 'too large' }, 413);
   let body = {};
-  try { body = await req.json(); } catch { return reply({ error: 'bad json' }, 400); }
+  try { body = JSON.parse(raw); } catch { return reply({ error: 'bad json' }, 400); }
   // JSON válido que não é objeto ("null", "3", "[]"): body.text quebrava com 500 (caça de defeitos 02/12/2026).
   if (!body || typeof body !== 'object' || Array.isArray(body)) return reply({ error: 'bad json' }, 400);
   const text = String(body.text ?? '').slice(0, MAX_TEXT);
   if (text.length < 200) return reply({ error: 'too short' }, 400);
+  if (!(await take(kind))) return reply({ error: 'quota' }, 429);
   try {
     const res = await env.AI.run(LLM, { messages: summaryPrompt(String(body.title ?? '').slice(0, 200), text, lang || 'en'), max_tokens: 500 });
     return reply(parseSummary(res));

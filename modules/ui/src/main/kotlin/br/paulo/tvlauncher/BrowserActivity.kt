@@ -35,6 +35,7 @@ import br.paulo.tvlauncher.panel.QrCodigo
 import br.paulo.tvlauncher.family.PinNaTela
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.web.BrowserCleaner
+import br.paulo.tvlauncher.web.BrowserCrash
 import br.paulo.tvlauncher.web.BrowserReader
 import br.paulo.tvlauncher.web.BrowserRules
 import br.paulo.tvlauncher.family.Perfil
@@ -245,6 +246,18 @@ class BrowserActivity : Activity() {
             mostrarSite(url)
             abas = BrowserTabs.update(abas, url, "")
             relatorio.pageStarted(url, System.currentTimeMillis()); gravarRelatorio()
+        }
+
+        // O Android matou (ou o motor derrubou) o processo de desenho da página: sem tratar, o app inteiro cai. Devolver true
+        // mantém o app vivo; a tela se refaz na mesma página (ou no início se cair de novo em 30 s) com um WebView novo.
+        override fun onRenderProcessGone(v: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean {
+            val agora = System.currentTimeMillis()
+            val destino = BrowserRules.toUrl(BrowserCrash.reabrir(ultimaQueda, agora, abas.active.url, BrowserRules.HOME))
+            ultimaQueda = agora
+            relatorio.networkError(-99, if (detail.didCrash()) "render_crash" else "render_killed", true); gravarRelatorio()
+            intent.putExtra(EXTRA_URL, destino)
+            recreateOnce()
+            return true
         }
 
         override fun onReceivedError(v: WebView, r: WebResourceRequest, e: android.webkit.WebResourceError) {
@@ -749,6 +762,8 @@ class BrowserActivity : Activity() {
     companion object {
         /** Telas do navegador vivas neste processo (lição #1005). */
         private var vivas = 0
+        /** Instante da última queda do motor da página (BrowserCrash): vale para o processo, sobrevive ao recreate(). */
+        private var ultimaQueda = 0L
         /** Endereço ou busca para abrir (passa por [BrowserRules.toUrl]). */
         const val EXTRA_URL = "url"
         private const val MAX_VIDEOS = 20

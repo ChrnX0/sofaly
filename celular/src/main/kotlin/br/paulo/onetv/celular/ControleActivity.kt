@@ -147,9 +147,12 @@ class ControleActivity : Activity() {
         addView(LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             fun lp() = LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(8) }
-            addView(Visual.botao(context, getString(R.string.cel_ctrl_ligar), primario = false) { tecla(ControleTeclas.LIGAR) }, lp())
-            addView(Visual.botao(context, getString(R.string.cel_ctrl_dormir), primario = false) { tecla(ControleTeclas.DORMIR) }, lp())
-            botaoModo = Visual.botao(context, "", primario = false) { trocarModo() }
+            // Uma linha e recuo curto, como a fila de 4 (teste de telas em alemão, 02/12/2026: "Einschalten" quebrava em
+            // "Einschalt/en" e a 2ª linha saía cortada no pé da tela).
+            fun TextView.fila() = apply { setPadding(dp(4), 0, dp(4), 0); maxLines = 1 }
+            addView(Visual.botao(context, getString(R.string.cel_ctrl_ligar), primario = false) { tecla(ControleTeclas.LIGAR) }.fila(), lp())
+            addView(Visual.botao(context, getString(R.string.cel_ctrl_dormir), primario = false) { tecla(ControleTeclas.DORMIR) }.fila(), lp())
+            botaoModo = Visual.botao(context, "", primario = false) { trocarModo() }.fila()
             addView(botaoModo, LinearLayout.LayoutParams(0, -2, 1f))
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
         mostrarModo()   // por último: precisa do botaoModo já criado

@@ -167,7 +167,14 @@ class PrevisaoActivity : Activity() {
         }
     }
 
+    // A fala só vale com a tela na frente: antes ela seguia (ou começava, quando a previsão chegava depois) com a pessoa
+    // já em outro app, e só parava no onDestroy (caça 02/12/2026).
+    private var naFrente = false
+    override fun onStart() { super.onStart(); naFrente = true }
+    override fun onStop() { naFrente = false; falaPendente = null; voz?.stop(); super.onStop() }
+
     private fun falar(frase: String) {
+        if (!naFrente) return
         if (!vozPronta) { falaPendente = frase; return }
         falaPendente = null
         voz?.speak(frase, TextToSpeech.QUEUE_FLUSH, null, "previsao")

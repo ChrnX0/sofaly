@@ -48,3 +48,18 @@ test('resumo: corpo que não é objeto é 400, não 500', async () => {
   }
   assert.equal((await handleTranscribe('summary', req('{"text":"curto"}'), url, ok, { ip: '1' })).status, 400);
 });
+
+// Caça 02/12/2026: a cota do dia só conta pedido válido; antes, resumo curto ou Base64 ruim gastava 1 unidade.
+test('cota só gasta com pedido válido', async () => {
+  const url = new URL('https://api.sofaly.tv/v1/summary?lang=pt');
+  const req = (body) => new Request(url, { method: 'POST', body });
+  const ok = { AI: { run: async () => ({ response: '{"summary":"ok","ads":[]}' }) } };
+  let gastos = 0;
+  const take = async () => { gastos++; return true; };
+  assert.equal((await handleTranscribe('summary', req('{"text":"curto"}'), url, ok, { ip: '1', take })).status, 400);
+  assert.equal((await handleTranscribe('transcribe', req('nao e base64!'), url, ok, { ip: '1', take })).status, 400);
+  assert.equal((await handleTranscribe('summary', req('lixo'), url, ok, { ip: '1', take })).status, 400);
+  assert.equal(gastos, 0);
+  assert.equal((await handleTranscribe('summary', req(JSON.stringify({ text: 'a'.repeat(300) })), url, ok, { ip: '1', take })).status, 200);
+  assert.equal(gastos, 1);
+});
