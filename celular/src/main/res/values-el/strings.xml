@@ -27,6 +27,8 @@
     <string name="cel_ctrl_voltar">Πίσω</string>
     <string name="cel_ctrl_inicio">Αρχική</string>
     <string name="cel_ctrl_play">Αναπαραγωγή/παύση</string>
+    <string name="cel_ctrl_retroceder">Αναπαραγωγή προς τα πίσω</string>
+    <string name="cel_ctrl_avancar">Γρήγορη προώθηση</string>
     <string name="cel_ctrl_vol_menos">Ένταση −</string>
     <string name="cel_ctrl_vol_mais">Ένταση +</string>
     <string name="cel_ctrl_mudo">Σίγαση</string>

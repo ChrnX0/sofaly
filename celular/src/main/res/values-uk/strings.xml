@@ -27,6 +27,8 @@
     <string name="cel_ctrl_voltar">Назад</string>
     <string name="cel_ctrl_inicio">Головна</string>
     <string name="cel_ctrl_play">Відтворити/пауза</string>
+    <string name="cel_ctrl_retroceder">Перемотати назад</string>
+    <string name="cel_ctrl_avancar">Перемотати вперед</string>
     <string name="cel_ctrl_vol_menos">Гучн. −</string>
     <string name="cel_ctrl_vol_mais">Гучн. +</string>
     <string name="cel_ctrl_mudo">Вимкнути звук</string>

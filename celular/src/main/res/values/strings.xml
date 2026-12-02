@@ -28,6 +28,8 @@
     <string name="cel_ctrl_voltar">Back</string>
     <string name="cel_ctrl_inicio">Home</string>
     <string name="cel_ctrl_play">Play/pause</string>
+    <string name="cel_ctrl_retroceder">Rewind</string>
+    <string name="cel_ctrl_avancar">Fast-forward</string>
     <string name="cel_ctrl_vol_menos">Vol −</string>
     <string name="cel_ctrl_vol_mais">Vol +</string>
     <string name="cel_ctrl_mudo">Mute</string>

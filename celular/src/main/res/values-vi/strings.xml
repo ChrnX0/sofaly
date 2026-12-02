@@ -27,6 +27,8 @@
     <string name="cel_ctrl_voltar">Quay lại</string>
     <string name="cel_ctrl_inicio">Màn hình chính</string>
     <string name="cel_ctrl_play">Phát/tạm dừng</string>
+    <string name="cel_ctrl_retroceder">Tua lại</string>
+    <string name="cel_ctrl_avancar">Tua nhanh</string>
     <string name="cel_ctrl_vol_menos">Âm lượng −</string>
     <string name="cel_ctrl_vol_mais">Âm lượng +</string>
     <string name="cel_ctrl_mudo">Tắt tiếng</string>

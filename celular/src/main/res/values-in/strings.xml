@@ -28,6 +28,8 @@
     <string name="cel_ctrl_voltar">Kembali</string>
     <string name="cel_ctrl_inicio">Beranda</string>
     <string name="cel_ctrl_play">Putar/jeda</string>
+    <string name="cel_ctrl_retroceder">Mundur</string>
+    <string name="cel_ctrl_avancar">Maju cepat</string>
     <string name="cel_ctrl_vol_menos">Vol −</string>
     <string name="cel_ctrl_vol_mais">Vol +</string>
     <string name="cel_ctrl_mudo">Bisu</string>

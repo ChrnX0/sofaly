@@ -27,6 +27,8 @@
     <string name="cel_ctrl_voltar">Înapoi</string>
     <string name="cel_ctrl_inicio">Acasă</string>
     <string name="cel_ctrl_play">Redare/pauză</string>
+    <string name="cel_ctrl_retroceder">Derulare înapoi</string>
+    <string name="cel_ctrl_avancar">Derulare rapidă înainte</string>
     <string name="cel_ctrl_vol_menos">Vol −</string>
     <string name="cel_ctrl_vol_mais">Vol +</string>
     <string name="cel_ctrl_mudo">Fără sunet</string>

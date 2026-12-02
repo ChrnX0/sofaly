@@ -125,6 +125,14 @@ class ControleActivity : Activity() {
                 .apply { contentDescription = getString(R.string.cel_ctrl_digite) },
                 LinearLayout.LayoutParams(0, -2, 1f))
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
+        // Voltar e adiantar o vídeo (a TV já aceita; o painel web tem): quem assiste do sofá não acha o controle de verdade.
+        addView(LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            addView(Visual.botao(context, "⏪", primario = false) { tecla(ControleTeclas.RETROCEDER) }
+                .apply { contentDescription = getString(R.string.cel_ctrl_retroceder) }, LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(8) })
+            addView(Visual.botao(context, "⏩", primario = false) { tecla(ControleTeclas.AVANCAR) }
+                .apply { contentDescription = getString(R.string.cel_ctrl_avancar) }, LinearLayout.LayoutParams(0, -2, 1f))
+        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
         addView(LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             fun lp() = LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(8) }

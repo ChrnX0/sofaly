@@ -27,6 +27,8 @@
     <string name="cel_ctrl_voltar">Vissza</string>
     <string name="cel_ctrl_inicio">Kezdőlap</string>
     <string name="cel_ctrl_play">Lejátszás/szünet</string>
+    <string name="cel_ctrl_retroceder">Visszatekerés</string>
+    <string name="cel_ctrl_avancar">Előretekerés</string>
     <string name="cel_ctrl_vol_menos">Hang −</string>
     <string name="cel_ctrl_vol_mais">Hang +</string>
     <string name="cel_ctrl_mudo">Némítás</string>
