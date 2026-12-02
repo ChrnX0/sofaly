@@ -93,7 +93,8 @@ JogosActivity.kt cor 19
 JogosActivity.kt letra 3
 JogosActivity.kt titulo 1
 LembreteActivity.kt titulo 1
-MainActivity.kt cor 7
+HomeAppArt.kt cor 2
+MainActivity.kt cor 3
 MainActivity.kt letra 5
 MainActivity.kt titulo 1
 MidiaRedeActivity.kt letra 11
