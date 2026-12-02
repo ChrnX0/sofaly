@@ -1,5 +1,10 @@
 // Painel em en (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Backup noturno ligado.":"Nightly backup on.",
+"Backup noturno desligado.":"Nightly backup off.",
+"Filtro salvo.":"Filter saved.",
+"Salvo. A TV procura no guia em alguns segundos; abra esta aba de novo para ver os lembretes.":"Saved. The TV searches the guide in a few seconds; open this tab again to see the reminders.",
+"leitor de QR não carregou":"QR reader didn't load",
 "esse aparelho já não tem acesso":"this device no longer has access",
 "noite da casa":"home night",
 "celular pareado para usar de fora de casa":"phone paired for use away from home",
@@ -2349,6 +2354,8 @@ traduzirPainelCom({T:{
 "não consegui criar o perfil":"couldn't create the profile",
 "não consegui apagar o perfil":"couldn't delete the profile",
 },P:[
+["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 file(s) sent."],
+["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 will be able to do on the TV what adb does."],
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","Valid until $1. Fingerprint (check it against the one in the panel on another device):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","$1 days left before it expires. Make a new one in the panel (Remote access, \"Install as app (https)\" card) and install it again."],
 ["^Se\\ o\\ nome\\ (.+?)\\ não\\ abrir,\\ o\\ roteador\\ não\\ conhece\\ esse\\ nome\\.\\ Use\\ este\\ endereço:$","If the name $1 doesn't open, the router doesn't know that name. Use this address:"],

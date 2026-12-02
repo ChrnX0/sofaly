@@ -46,6 +46,14 @@ object BrowserRules {
     /** Pixels por passo do cursor: começa devagar (precisão) e chega ao máximo se o botão ficar apertado ([repeat] = repetições da tecla). */
     fun cursorStep(repeat: Int): Int = (MIN_STEP + repeat * 3).coerceAtMost(MAX_STEP)
 
+    /**
+     * Aviso de site sem cadeado (item 3 da fila do navegador, 02/12/2026). Porquê: na TV não há barra de endereço com
+     * cadeado, e quem digita uma senha numa página http a manda aberta pela rede. Para quê: a barra do navegador mostra
+     * "Não seguro" em vermelho quando a página é http. Como: só o esquema decide (https = ok); endereço que não é
+     * http/https nem chega a navegar ([allowed]), então vira false aqui.
+     */
+    fun semCadeado(url: String?): Boolean = url?.trim()?.startsWith("http://", true) == true
+
     /** Só a origem da página (https://site.com/), como o navegador faria entre sites: não vaza caminho nem parâmetros. */
     fun refererOf(page: String?): String? {
         val u = page?.trim().orEmpty()

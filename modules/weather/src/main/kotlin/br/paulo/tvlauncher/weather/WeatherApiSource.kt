@@ -135,7 +135,9 @@ object WeatherApiSource {
         val soDia = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { timeZone = fuso }
         val horaAgora = local.format(java.util.Date(agoraMs)).take(13) + ":00"
         val hoje = soDia.format(java.util.Date(agoraMs))
-        fun temp(o: JSONObject, base: String) = o.optDouble(if (fahrenheit) "${base}_f" else "${base}_c")
+        // Chave que faltou: null em vez de NaN (JSONArray.put(NaN) lança e a previsão inteira caía; caça 02/12/2026)
+        fun tempD(o: JSONObject, base: String) = o.optDouble(if (fahrenheit) "${base}_f" else "${base}_c")
+        fun temp(o: JSONObject, base: String): Any = tempD(o, base).let { if (it.isNaN()) JSONObject.NULL else it }
 
         val cur = wa.getJSONObject("current")
         val diasA = wa.getJSONObject("forecast").getJSONArray("forecastday")
@@ -152,7 +154,7 @@ object WeatherApiSource {
             if (data < hoje || usados >= dias) continue
             usados++
             val day = fd.getJSONObject("day")
-            dTempo.put(data); dMax.put(temp(day, "maxtemp")); dMin.put(temp(day, "mintemp"))
+            dTempo.put(data); dMax.put(tempD(day, "maxtemp")); dMin.put(tempD(day, "mintemp"))
             dCod.put(codigoWmo(day.optJSONObject("condition")?.optInt("code") ?: 0))
             dChance.put(day.optInt("daily_chance_of_rain", 0)); dMm.put(day.optDouble("totalprecip_mm", 0.0))
             val meioDia = soDia.parse(data)!!.time + 12 * 3_600_000L
@@ -173,8 +175,8 @@ object WeatherApiSource {
 
         val current = JSONObject()
             .put("time", horaAgora)
-            .put("temperature_2m", temp(cur, "temp"))
-            .put("apparent_temperature", temp(cur, "feelslike").takeIf { !it.isNaN() } ?: temp(cur, "temp"))
+            .put("temperature_2m", tempD(cur, "temp"))
+            .put("apparent_temperature", tempD(cur, "feelslike").takeIf { !it.isNaN() } ?: tempD(cur, "temp"))
             .put("relative_humidity_2m", cur.optInt("humidity", 0))
             .put("weather_code", codigoWmo(cur.optJSONObject("condition")?.optInt("code") ?: 0))
             .put("precipitation", cur.optDouble("precip_mm", 0.0))

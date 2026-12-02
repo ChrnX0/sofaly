@@ -187,6 +187,18 @@ class TodoBotaoFazAlgoTest {
                 // A pílula da Ilha só é focável com algum item vivo e a gaveta fechada ([atualizarFocoDaIlha], a cada tique): sem
                 // item (ou no meio de abrir/fechar) ela deixa de ser focável de propósito. Não é botão mudo: some da lista como um item que sumiu.
                 if (!v.isFocused && v === (a as? br.paulo.tvlauncher.MainActivity)?.ilhaPilula && !v.isFocusable) { runCatching { ctl.pause().stop().destroy() }; continue }
+                // A ilha troca o focável a cada tique (pílula só com item vivo e gaveta fechada; chip só com a gaveta aberta) e a
+                // pílula entrega o foco ao 1º chip de propósito ([abrirGaveta]). Um tique entre o requestFocus e a conferência
+                // fechava a gaveta e devolvia o focável à pílula: falha que ia e voltava no CI ("home › X", "home › Quinta-feira
+                // / 1 de janeiro / 1", caça 02/12/2026). Tenta de novo; foco dentro da ilha é o comportamento certo.
+                val home = a as? br.paulo.tvlauncher.MainActivity
+                val naIlha = home != null && (v === home.ilhaPilula || generateSequence(v.parent) { it.parent }.any { it === home.ilhaGaveta })
+                if (!v.isFocused && naIlha) {
+                    var tentativas = 0
+                    while (!v.isFocused && v.isFocusable && tentativas++ < 3) { v.requestFocus(); esperar(150) }
+                    val ilhaComFoco = home!!.ilhaPilula?.hasFocus() == true || home.ilhaGaveta?.hasFocus() == true
+                    if (!v.isFocused && (ilhaComFoco || !v.isFocusable || !v.isShown)) { runCatching { ctl.pause().stop().destroy() }; continue }
+                }
                 if (!v.isFocused) { mudos += "$tela › $alvo (não pega o foco)"; runCatching { ctl.pause().stop().destroy() }; continue }
                 val antes = retrato(a.window.decorView)
                 val dialogoAntes = ShadowDialog.getLatestDialog()

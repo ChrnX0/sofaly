@@ -540,8 +540,7 @@
     <string name="rede_smb_titulo">Cartella condivisa</string>
     <string name="rede_smb_explica">Indirizzo come in Windows: \\\\server\\cartella (es. \\\\192.168.0.10\\Film). Nome utente e password vuoti = ospite.</string>
     <string name="rede_smb_endereco">\\\\server\\cartella</string>
-    <string name="rede_smb_endereco_erro">Manca il server o la cartella (es. \\\
-AS\\Film).</string>
+    <string name="rede_smb_endereco_erro">Manca il server o la cartella (es. \\\\NAS\\Film).</string>
     <string name="rede_smb_usuario">Nome utente (facoltativo)</string>
     <string name="rede_smb_senha">Password (facoltativa)</string>
     <string name="rede_jf_explica">Indirizzo del server %1$s (es. 192.168.0.10 o nas:8096), nome utente e password. La password non viene salvata sulla TV.</string>

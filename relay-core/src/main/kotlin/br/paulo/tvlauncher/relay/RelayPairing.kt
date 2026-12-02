@@ -35,11 +35,19 @@ object RelayPairing {
      */
     const val ATRASO_MAX_MS = 60_000L
     /**
+     * Folga para o relógio de quem mandou ([RelayEnvelope.Mensagem.t], dentro da parte cifrada): o "created" vem do
+     * servidor, que não é de confiança. Sem esta segunda trava, um servidor comprometido podia segurar uma tecla ou um
+     * texto por até 7 dias e entregar com "created" novo (revisão de segurança 02/12/2026).
+     */
+    const val FOLGA_RELOGIO_MS = 10 * 60_000L
+    /**
      * [chegouSeg] = a hora (s) em que o SERVIDOR pôs o envelope na caixa (campo "created"). Com ela a conta não depende
      * do relógio do celular (revisor 26/11: celular 2 min atrasado tinha toda tecla descartada). Sem ela, a do celular.
+     * Em qualquer caso, a hora do celular precisa estar a até [FOLGA_RELOGIO_MS] de agora (para trás ou para a frente).
      */
     fun naHora(m: RelayEnvelope.Mensagem, agora: Long, chegouSeg: Long = 0L): Boolean =
-        agora - (if (chegouSeg > 0) chegouSeg * 1000 else m.t) <= ATRASO_MAX_MS
+        agora - (if (chegouSeg > 0) chegouSeg * 1000 else m.t) <= ATRASO_MAX_MS &&
+            kotlin.math.abs(agora - m.t) <= FOLGA_RELOGIO_MS
 
     fun resposta(tvId: String, tvX: ByteArray): JSONObject = JSONObject().put("id", tvId).put("x", RelayCrypto.b64url(tvX))
 

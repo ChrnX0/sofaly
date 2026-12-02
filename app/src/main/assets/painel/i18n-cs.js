@@ -1,5 +1,10 @@
 // Painel em cs (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Backup noturno ligado.":"Noční záloha zapnuta.",
+"Backup noturno desligado.":"Noční záloha vypnuta.",
+"Filtro salvo.":"Filtr uložen.",
+"Salvo. A TV procura no guia em alguns segundos; abra esta aba de novo para ver os lembretes.":"Uloženo. Televize za pár sekund prohledá průvodce; otevřete tuto kartu znovu a uvidíte připomínky.",
+"leitor de QR não carregou":"čtečka QR se nenačetla",
 "esse aparelho já não tem acesso":"toto zařízení už nemá přístup",
 "noite da casa":"noc doma",
 "celular pareado para usar de fora de casa":"telefon spárovaný pro použití mimo domov",
@@ -2349,6 +2354,8 @@ traduzirPainelCom({T:{
 "não consegui criar o perfil":"profil se nepodařilo vytvořit",
 "não consegui apagar o perfil":"profil se nepodařilo smazat",
 },P:[
+["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","Odesláno souborů: $1."],
+["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 bude moci na televizi dělat to, co dělá adb."],
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","Platný do $1. Otisk (porovnejte s otiskem v panelu na jiném zařízení):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","Do vypršení zbývá $1 dní. Vytvořte nový v panelu (Vzdálený přístup, karta „Instalovat jako aplikaci (https)“) a nainstalujte ho znovu."],
 ["^Se\\ o\\ nome\\ (.+?)\\ não\\ abrir,\\ o\\ roteador\\ não\\ conhece\\ esse\\ nome\\.\\ Use\\ este\\ endereço:$","Pokud se název $1 neotevře, router tento název nezná. Použijte tuto adresu:"],
@@ -2546,7 +2553,7 @@ traduzirPainelCom({T:{
 ["^em\\ (.+?)\\ dias$","za $1 dní"],
 ["^fora\\ há\\ (.+?)$","nefunkční $1"],
 ["^Túnel:\\ (.+?)$","Tunel: $1"],
-["^([\\d.]+(?:\\ [KMGT]?B)?)\\ de\\ ([\\d.]+(?:\\ [KMGT]?B)?)$","$1 z $2"],
+["^([\\d.,]+(?:\\ [KMGT]?B)?)\\ de\\ ([\\d.,]+(?:\\ [KMGT]?B)?)$","$1 z $2"],
 ["^TV: (.+)$","TV: $1"],
 ["^Usado há (\\d+) min\\.$","Použit před $1 min."],
 ["^Usado há (\\d+) h\\.$","Použit před $1 h."],

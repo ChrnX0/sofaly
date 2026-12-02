@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_title">Oficiální živá TV</string>
+    <string name="live_tv_sub">Vysílání, která stanice zveřejňují samy</string>
+    <string name="live_now">Živě teď</string>
+    <string name="live_off">Teď nevysílá</string>
+    <string name="live_checking">Ověřuji…</string>
+    <string name="live_via_youtube">Oficiální živě na YouTube</string>
+    <string name="live_via_direct">Oficiální signál</string>
+</resources>

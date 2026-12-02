@@ -125,6 +125,8 @@
     <string name="cl_carregando_apps">Alkalmazások betöltése…</string>
     <string name="cl_vpn_nao_fixa">a launcher nem rögzít VPN-t</string>
     <string name="cl_vpn_sempre_ativa">%1$s, mindig bekapcsolva</string>
+    <string name="cl_vpn_precisa_dono">a launchernek a tévé tulajdonosának kell lennie (Device Owner)</string>
+    <string name="cl_vpn_recusou">%1$s nem vállalta a mindig bekapcsolt módot</string>
     <string name="cl_painel_navegador">Böngészőpanel</string>
     <string name="cl_painel_defina">a bekapcsoláshoz állítson be PIN-t lent</string>
     <string name="cl_painel_desligou">magától kikapcsolt: túl sok hibás PIN</string>

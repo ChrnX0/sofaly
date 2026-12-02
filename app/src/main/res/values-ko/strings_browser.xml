@@ -16,4 +16,17 @@
     <string name="browser_reader_empty">이 페이지에는 읽을 텍스트가 없습니다</string>
     <string name="browser_clean">페이지 정리</string>
     <string name="browser_clean_none">이 페이지에는 정리할 항목이 없습니다</string>
+    <string name="browser_history">방문 기록</string>
+    <string name="browser_history_clear">방문 기록 삭제</string>
+    <string name="browser_history_empty">아직 방문한 페이지가 없습니다</string>
+    <string name="browser_kids_title">허용되지 않은 사이트</string>
+    <string name="browser_kids_msg">%1$s은(는) 보호자가 허용한 목록에 없습니다.</string>
+    <string name="browser_kids_allow">허용(보호자)</string>
+    <string name="browser_kids_pin">이 사이트를 허용하는 보호자 PIN</string>
+    <string name="browser_insecure">안전하지 않음 · %1$s</string>
+    <string name="browser_ssl_error">%1$s: 인증서가 유효하지 않아 페이지를 차단했습니다</string>
+    <string name="browser_send_phone">휴대폰으로 보내기</string>
+    <string name="browser_send_phone_msg">휴대폰 카메라로 코드를 비추면 %1$s이(가) 휴대폰에서 열립니다.</string>
+    <string name="browser_send_phone_none">먼저 웹 페이지를 여세요</string>
+    <string name="browser_send_phone_long">이 주소는 코드로 만들기에 너무 깁니다</string>
 </resources>

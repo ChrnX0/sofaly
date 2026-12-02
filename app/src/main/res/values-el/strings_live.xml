@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_title">Επίσημη ζωντανή τηλεόραση</string>
+    <string name="live_tv_sub">Μεταδόσεις που δημοσιεύουν οι ίδιοι οι σταθμοί</string>
+    <string name="live_now">Ζωντανά τώρα</string>
+    <string name="live_off">Εκτός αέρα τώρα</string>
+    <string name="live_checking">Έλεγχος…</string>
+    <string name="live_via_youtube">Επίσημη μετάδοση στο YouTube</string>
+    <string name="live_via_direct">Επίσημο σήμα</string>
+</resources>

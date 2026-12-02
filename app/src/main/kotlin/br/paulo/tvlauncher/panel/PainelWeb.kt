@@ -1229,9 +1229,14 @@ object PainelWeb {
                     ?.let { json(200, it) } ?: erro(404, "app não encontrado")
                 "abrir" -> if (req.metodo == "POST") return acaoApp(ip, "abrir", pacote) { PainelControle.abrir(app, pacote) }
                 // Estudo do painel (PR 5): a prateleira Congelados dos Apps e a aba Sofy desfazem um congelamento.
-                // Descongelar só devolve o app como estava (Congelar.kt: pm enable, dados guardados), então não pede PIN.
-                "descongelar" -> if (req.metodo == "POST") return acaoApp(ip, "descongelar", pacote) {
-                    if (Congelar.definir(app, pacote, false)) null else "a TV não conseguiu descongelar (o shell próprio está ligado?)"
+                // Descongelar devolve o app como estava (Congelar.kt: pm enable, dados guardados). Pede o PIN como "mostrar
+                // de novo" no ocultar: sem Device Owner, esconder É congelar (PrivilegioDO.ocultar), e uma sessão do QR
+                // (talvez uma criança) desfazia sem PIN o que o dono escondeu (revisão de segurança 02/12/2026).
+                "descongelar" -> if (req.metodo == "POST") {
+                    if (!sessoes.elevada(token)) return precisaPin()
+                    return acaoApp(ip, "descongelar", pacote) {
+                        if (Congelar.definir(app, pacote, false)) null else "a TV não conseguiu descongelar (o shell próprio está ligado?)"
+                    }
                 }
                 "parar" -> if (req.metodo == "POST") {
                     confirmarNaTv(Confirmacoes.Acao.REMOVER, txt(R.string.cf_parar_app, pacote), ip)?.let { return it }
@@ -1737,7 +1742,7 @@ object PainelWeb {
                 if (r == TvNotice.Result.SHOWN || r == TvNotice.Result.KEPT) json(200, JSONObject().put("ok", true).put("feito", "recado"))
                 else erro(409, "a acessibilidade do launcher está desligada na TV: sem ela o recado não aparece")
             }
-            else -> PainelControle.abrirLink(app, d.valor)?.let { erro(409, it) }
+            else -> (if (d.tipo == Compartilhar.Tipo.LINK) PainelControle.abrirNoNavegador(app, d.valor) else PainelControle.abrirLink(app, d.valor))?.let { erro(409, it) }
                 ?: json(200, JSONObject().put("ok", true).put("feito", if (d.tipo == Compartilhar.Tipo.YOUTUBE) "youtube" else "link"))
         }
     }

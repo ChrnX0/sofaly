@@ -47,6 +47,7 @@ object BackupCompleto {
     /** Preferências que vão inteiras, além das do backup comum (BackupConfig.ARQUIVOS). */
     val PREFS_EXTRAS = listOf("player", "painel_seguro", "mcp_seguro", "unifi_seguro", "tunel_seguro",
         "adguard_seguro",   // conta AdGuard DNS (27/11/2026): ids do servidor/aparelho da TV e a Família no DNS
+        "browser_kids",   // sites que os pais liberaram no navegador do modo infantil (02/12/2026): é regra da casa, viaja junto
         "browser_favs",   // favoritos do navegador (01/12/2026): os sites de cada perfil viajam junto
         "extras", "cenas", "casa_ha", "modo_visita", "aviso_chuva", "aviso_temperatura", "clima",
         "home_vpn",   // VPN da casa (HomeVpn, 01/12/2026): o app de VPN que a família escolheu ("home_vpn_local" fica)
@@ -78,12 +79,14 @@ object BackupCompleto {
      * "atualizador", "aviso_tv" e "loja_curada" (estado passageiro ou cache baixado de novo).
      */
     val FORA_DE_PROPOSITO = setOf("confirmacoes",
+        "browser_hist",   // histórico do navegador por perfil (02/12/2026): o que cada pessoa visitou é privado e não viaja no backup
         "home_vpn_local",   // "nós fixamos esta VPN" só vale no aparelho que fixou (HomeVpn.aplicada)
         "familia_link", "familia_vistos", "plugins",   // vistos: passageiros, números dos celulares
           // plugins: o OK vale para o certificado desta TV
         "wallpaper_plugins",   // plugins de fundo (18/11/2026): o OK também é por certificado desta TV
         "plugin_tiles",   // botões de outros apps (24/11/2026): OK por certificado desta TV, como "plugins"
         "sofy_recipes",   // receitas da rede de Sofys (27/11/2026): lista baixada e placar da sombra desta TV (refaz sozinho)
+        "sofy_lessons",   // lições da caça (02/12/2026): a história desta TV (instalações, saídas, PIN), não da casa
         "sofy_fleet",   // rede de Sofys (27/11/2026): quando mandou e o estado de cada caso, desta TV só (o segredo fica em noBackupFilesDir)
         "extension_health", "plugin_catalog", "plugin_widgets",   // 24/11/2026: placar de saúde dos plugins e vitrine baixada (refaz sozinho)
         "icon_pack_frozen",   // pacotes que NÓS congelamos nesta TV (na outra o pacote nem está congelado)

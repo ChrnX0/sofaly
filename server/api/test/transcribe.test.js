@@ -37,3 +37,14 @@ test('rota: sem IA, grande demais, base64 ruim, cota', async () => {
   const limitado = { ...ok, TRANSCRIBE_IP_LIMITER: { limit: async () => ({ success: false }) } };
   assert.equal((await handleTranscribe('transcribe', req('SUQzBAAA'), url, limitado, { ip: '1' })).status, 429);
 });
+
+// Caça de defeitos 02/12/2026: JSON válido que não é objeto respondia 500 (body.text com body = null).
+test('resumo: corpo que não é objeto é 400, não 500', async () => {
+  const url = new URL('https://api.sofaly.tv/v1/summary?lang=pt');
+  const req = (body) => new Request(url, { method: 'POST', body });
+  const ok = { AI: { run: async () => ({ response: '{}' }) } };
+  for (const b of ['null', '3', '"texto"', '[]']) {
+    assert.equal((await handleTranscribe('summary', req(b), url, ok, { ip: '1' })).status, 400, b);
+  }
+  assert.equal((await handleTranscribe('summary', req('{"text":"curto"}'), url, ok, { ip: '1' })).status, 400);
+});

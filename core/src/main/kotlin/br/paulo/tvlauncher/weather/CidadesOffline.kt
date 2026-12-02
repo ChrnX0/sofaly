@@ -70,6 +70,30 @@ object CidadesOffline {
     /** A maior cidade do fuso da TV ("America/Sao_Paulo" -> São Paulo): o palpite de lugar sem Wi-Fi e sem cadastro. */
     fun doFuso(lista: List<Cidade>, fuso: String): Cidade? = lista.firstOrNull { it.fuso == fuso }
 
+    /**
+     * O mesmo palpite sem carregar a lista inteira: lê o arquivo só até a primeira cidade do fuso (a mais populosa vem
+     * antes) e não guarda nada. Para a reserva de coordenadas do céu (WeatherConfig), que não deve prender ~37 mil
+     * cidades na memória de uma TV pequena. Fora da thread da tela.
+     */
+    fun doFusoSemGuardar(ctx: Context, fuso: String): Cidade? {
+        cache?.let { return doFuso(it, fuso) }
+        return try {
+            ctx.assets.open("cidades.tsv.gz").use { entrada -> doFusoEm(entrada, fuso) }
+        } catch (e: Exception) { null }
+    }
+
+    /** Puro (CidadesOfflineTest): a primeira linha válida do fuso, parando de ler ali. */
+    fun doFusoEm(entrada: InputStream, fuso: String): Cidade? =
+        GZIPInputStream(entrada).bufferedReader(Charsets.UTF_8).useLines { linhas ->
+            linhas.mapNotNull { l ->
+                val f = l.split('\t')
+                if (f.size < 8 || f[7] != fuso) return@mapNotNull null
+                Cidade(f[0], f[1].split(';').filter { it.isNotBlank() }, f[2], f[3],
+                    f[4].toDoubleOrNull() ?: return@mapNotNull null, f[5].toDoubleOrNull() ?: return@mapNotNull null,
+                    f[6].toLongOrNull() ?: 0, f[7])
+            }.firstOrNull()
+        }
+
     /** "Campinas, São Paulo, Brasil" no idioma da TV (o mesmo jeito da busca antiga). */
     fun rotulo(c: Cidade, idioma: Locale = Locale.getDefault()): String =
         listOf(c.nome, c.estado.takeIf { it.isNotEmpty() && it != c.nome }, Locale("", c.pais).getDisplayCountry(idioma).takeIf { it.isNotEmpty() })

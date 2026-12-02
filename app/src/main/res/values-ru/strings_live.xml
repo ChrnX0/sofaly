@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_title">Официальное прямое ТВ</string>
+    <string name="live_tv_sub">Трансляции, которые публикуют сами каналы</string>
+    <string name="live_now">Сейчас в эфире</string>
+    <string name="live_off">Сейчас не в эфире</string>
+    <string name="live_checking">Проверяем…</string>
+    <string name="live_via_youtube">Официальный эфир на YouTube</string>
+    <string name="live_via_direct">Официальный сигнал</string>
+</resources>

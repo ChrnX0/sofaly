@@ -540,8 +540,7 @@
     <string name="rede_smb_titulo">공유 폴더</string>
     <string name="rede_smb_explica">Windows와 같은 주소: \\\\server\\folder(예: \\\\192.168.0.10\\Movies). 사용자 이름과 비밀번호를 비우면 게스트.</string>
     <string name="rede_smb_endereco">\\\\server\\folder</string>
-    <string name="rede_smb_endereco_erro">서버 또는 폴더가 없습니다(예: \\\
-AS\\Movies).</string>
+    <string name="rede_smb_endereco_erro">서버 또는 폴더가 없습니다(예: \\\\NAS\\Movies).</string>
     <string name="rede_smb_usuario">사용자 이름(선택 사항)</string>
     <string name="rede_smb_senha">비밀번호(선택 사항)</string>
     <string name="rede_jf_explica">%1$s 서버 주소(예: 192.168.0.10 또는 nas:8096), 사용자 이름, 비밀번호. 비밀번호는 TV에 저장되지 않습니다.</string>

@@ -38,9 +38,9 @@
     <string name="dono_andando">جارٍ جعل المشغّل مالكًا… (حتى دقيقة)</string>
     <string name="dono_sem_shell">الصدفة الخاصة لم تستجب. أقرنها في الإعدادات › النظام › متقدم › صدفة المشغّل.</string>
     <string name="bv_dev">تفعيل خيارات المطوّر</string>
-    <string name="bv_dev_det">في حول، انزل إلى "Android TV OS build" واضغط OK سبع مرات. ثم عد إلى هنا.</string>
+    <string name="bv_dev_det">في حول، انزل إلى \"Android TV OS build\" واضغط OK سبع مرات. ثم عد إلى هنا.</string>
     <string name="bv_parear">إقران المشغّل بالتلفزيون</string>
-    <string name="bv_parear_det">يفتح خيارات المطوّر: فعّل "Wireless debugging" وافتح "Pair device with pairing code". يقرأ المشغّل الرمز وحده.</string>
+    <string name="bv_parear_det">يفتح خيارات المطوّر: فعّل \"Wireless debugging\" وافتح \"Pair device with pairing code\". يقرأ المشغّل الرمز وحده.</string>
     <string name="bv_dono">جعل المشغّل مالك الجهاز</string>
     <string name="bv_dono_det">يخفي التطبيقات ويثبّت HOME ويحظر الإيقاف أو المسح. يتوقف Google لبضع ثوانٍ؛ ويبقى الحساب.</string>
     <string name="extras_DIARIO_DNS">يوميات DNS لكل تطبيق (تُحفظ على التلفزيون فقط، 7 أيام)</string>

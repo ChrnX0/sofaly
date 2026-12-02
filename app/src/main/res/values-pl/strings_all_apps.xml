@@ -40,4 +40,11 @@
     <string name="aa_unfreezing">Odmrażanie: %1$s…</string>
     <string name="aa_unfreeze_failed">Nie udało się odmrozić %1$s: %2$s</string>
     <string name="aa_move_auto">Automatycznie</string>
+    <string name="mo_nao_encontrado">nie znaleziono aplikacji</string>
+    <string name="mo_protegido">system lub launcher od niej zależy</string>
+    <string name="mo_wifi">utworzyła zapisaną sieć Wi-Fi domu, ukrycie jej usunęłoby sieć</string>
+    <string name="mo_sem_dono">launcher nie jest właścicielem telewizora (Device Owner)</string>
+    <string name="mo_sem_dono_shell">wymaga Device Owner lub sparowanej powłoki launchera</string>
+    <string name="mo_sem_resposta">Android nie odpowiedział</string>
+    <string name="mo_recusou">Android odmówił</string>
 </resources>

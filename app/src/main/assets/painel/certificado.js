@@ -2,7 +2,7 @@
 // o passo a passo fica na página /certificado, montada no servidor.
 
 function dataCurta(ms) {
-  return new Date(ms).toLocaleDateString('pt-BR');
+  return new Date(ms).toLocaleDateString(localPainel());
 }
 
 function desenharCertificado(c) {
