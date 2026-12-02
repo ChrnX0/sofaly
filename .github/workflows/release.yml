@@ -101,6 +101,9 @@ concurrency:
   # pulada (rascunho, etiqueta que não é run-ci) nunca cancela uma de verdade.
   group: ${{ github.event_name == 'workflow_dispatch' && format('release-{0}', github.ref) || format('ci-run-{0}', github.run_id) }}
   cancel-in-progress: false
+  # O padrão (queue: single) guarda só uma execução pendente por grupo: um 3º "Build e Release" pedido enquanto um roda e
+  # outro espera cancelava o que esperava. Com max, todos esperam a vez.
+  queue: max
 
 jobs:
   build:
@@ -178,7 +181,10 @@ jobs:
             echo "ASSINATURA_ARQUIVO=$RUNNER_TEMP/assinatura.keystore" >> "$GITHUB_ENV"
             echo "tem_chave=1" >> "$GITHUB_OUTPUT"
           else
-            echo "::warning::Sem o segredo ASSINATURA_KEYSTORE_B64: compila, mas não publica Release."
+            # Erro e não aviso (01/12/2026): esta execução só existe para publicar, e um aviso deixava a execução verde
+            # sem Release nenhum, parecendo que tinha saído.
+            echo "::error::Sem o segredo ASSINATURA_KEYSTORE_B64: nada a publicar. Confira o segredo e rode de novo."
+            exit 1
           fi
 
       # Página do GitHub em dia (20/11/2026, Paulo: "o repositório tem que receber as atualizações"): README, notas e

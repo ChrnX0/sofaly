@@ -1,0 +1,213 @@
+package br.paulo.tvlauncher.observer
+
+import android.app.Activity
+import android.content.Context
+import android.os.Handler
+import android.os.HandlerThread
+import android.os.SystemClock
+import android.view.FrameMetrics
+import android.view.Window
+import br.paulo.tvlauncher.Avisos
+import br.paulo.tvlauncher.BuildConfig
+import br.paulo.tvlauncher.CompatibilidadeTv
+import br.paulo.tvlauncher.resources.R
+import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.home.MovimentoAdaptativo
+import org.json.JSONObject
+
+/**
+ * A parte do Android da guarda de desempenho ([Desempenho]). A HOME liga o contador no onResume e desliga no onPause;
+ * a cada pausa o que juntou vai para as prefs "desempenho" (versão atual e a anterior).
+ *
+ * O FrameMetrics entrega os números numa thread própria ([fio]), nunca na da tela: medir não pode deixar a HOME lenta.
+ */
+object DesempenhoTv {
+    private const val PREFS = "desempenho"
+    private val fio by lazy { HandlerThread("quadros").apply { start() } }
+    private val trava = Any()
+    private var parcial = Desempenho.Medida()
+    private var ouvinte: Window.OnFrameMetricsAvailableListener? = null
+    /** Instante (uptime) do onCreate de uma HOME nova; o 1º quadro depois dele dá o tempo de abertura. */
+    @Volatile private var abriuEm = 0L
+
+    fun criou() { abriuEm = SystemClock.uptimeMillis() }
+
+    // ---- juiz do movimento (MovimentoAdaptativo, 18/11/2026): rodadas de quadros; pesada = a HOME desce um degrau.
+    /** O que fazer quando uma rodada sai pesada (roda NESTA thread de quadros: quem põe aqui manda para a tela). */
+    @Volatile var aoPesado: (() -> Unit)? = null
+    /** Acima disto (ms) o quadro conta como lento: duas batidas da tela perdidas (ver MovimentoAdaptativo.limiteQuadroMs). */
+    @Volatile var limiteMs = MovimentoAdaptativo.limiteQuadroMs(60f)
+    @Volatile private var contarDesde = 0L
+    private var rodada = 0
+    /** Quadros por rodada do Observador: ~10 s de HOME animando a 60 quadros por segundo. */
+    private const val OBS_RODADA = 600
+    private var lentos = 0
+
+    // ---- Observador: a mesma contagem, sempre (o juiz do movimento acima só conta enquanto pode descer um degrau).
+    private var obsQuadros = 0
+    private var obsLentos = 0
+    // Como foi a rodada (#714, 30/11/2026): na Sala, testes de 5 jeitos davam ~1% de quadros acima do limite e o uso real
+    // ~27%. Duração, os muito lentos e o pior quadro dizem se foi animação longa, aperto de memória ou um tranco.
+    private var obsInicio = 0L
+    private var obsMuitoLentos = 0
+    private var obsPior = 0.0
+    // Tempo só DENTRO da HOME (revisão do #761): a rodada soma visitas, e o tempo fora (2 h de Netflix) não pode entrar na
+    // duração que separa animação longa de aperto de memória. Trecho = do 1º ao último quadro de uma visita.
+    private var obsTempoFechado = 0L
+    private var obsTrechoDesde = 0L
+    private var obsUltimoQuadro = 0L
+    /** A última rodada que virou sinal, em texto curto (vai no contexto do SLOW_HOME). */
+    @Volatile var ultimaRodada: String = ""
+        private set
+
+    private fun julgar(ms: Double) {
+        if (SystemClock.uptimeMillis() < contarDesde) return   // montar a tela não conta
+        val agora = SystemClock.uptimeMillis()
+        if (obsQuadros == 0) obsInicio = agora
+        if (obsTrechoDesde == 0L) obsTrechoDesde = agora
+        obsUltimoQuadro = agora
+        obsQuadros++
+        if (ms > limiteMs) obsLentos++
+        if (ms > 2 * limiteMs) obsMuitoLentos++
+        if (ms > obsPior) obsPior = ms
+        if (obsQuadros >= OBS_RODADA) {
+            val resumo = Desempenho.resumoRodada(obsQuadros, obsLentos, obsMuitoLentos, obsPior, obsTempoFechado + agora - obsTrechoDesde)
+            // Arranque do processo (versão nova, reinício): não vira sinal (Desempenho.aquecendo, #714).
+            if (Desempenho.aquecendo(obsInicio, android.os.Process.getStartUptimeMillis())) ultimaRodada = "aquecimento: $resumo"
+            else {
+                ultimaRodada = resumo
+                ObserverStore.onPublish(ObserverCore.Signal.SLOW_FRAMES_PCT, obsLentos * 100L / obsQuadros)
+            }
+            zerarRodadaObs()
+        }
+        val acao = aoPesado ?: return
+        rodada++
+        if (ms > limiteMs) lentos++
+        if (rodada < MovimentoAdaptativo.AMOSTRA) return
+        val pesada = MovimentoAdaptativo.pesado(lentos, rodada)
+        rodada = 0; lentos = 0
+        if (pesada) acao()
+    }
+
+    private fun zerarRodadaObs() {
+        obsQuadros = 0; obsLentos = 0; obsMuitoLentos = 0; obsPior = 0.0
+        obsTempoFechado = 0L; obsTrechoDesde = 0L; obsUltimoQuadro = 0L
+    }
+
+    /** Saiu da HOME: o trecho desta visita entra no tempo da rodada (até o último quadro) e o relógio para. */
+    private fun fecharTrechoObs() {
+        if (obsTrechoDesde != 0L) obsTempoFechado += obsUltimoQuadro - obsTrechoDesde
+        obsTrechoDesde = 0L
+    }
+
+    fun ligar(a: Activity) {
+        if (ouvinte != null) return
+        val app = a.applicationContext
+        contarDesde = SystemClock.uptimeMillis() + MovimentoAdaptativo.IGNORAR_INICIO_MS
+        val o = Window.OnFrameMetricsAvailableListener { _, m, _ ->
+            CompatibilidadeTv.quadroDaHome(app)   // relatório de compatibilidade: 1º quadro depois da tela acender
+            val ms = m.getMetric(FrameMetrics.TOTAL_DURATION) / 1_000_000.0
+            val abriu = abriuEm
+            julgar(ms)
+            synchronized(trava) {
+                parcial.quadro(ms)
+                if (abriu != 0L) {
+                    abriuEm = 0L
+                    val abertura = (SystemClock.uptimeMillis() - abriu).toInt()
+                    parcial.abertura(abertura)
+                    // Experimento noturno da Sofy (ideia 36): cada abertura da HOME mede a noite que passou.
+                    Fundo.rodar("sofy-experiment") { runCatching { SofyLearnTv.homeOpened(app, abertura) } }
+                }
+            }
+        }
+        try { a.window.addOnFrameMetricsAvailableListener(o, Handler(fio.looper)); ouvinte = o } catch (_: Exception) {}
+    }
+
+    fun desligar(a: Activity) {
+        val o = ouvinte ?: return
+        ouvinte = null
+        // Quadro de antes da saída (a animação de abrir o app) pode chegar à thread dos quadros DEPOIS do fecharTrechoObs()
+        // e reabrir o trecho: a próxima visita somaria o tempo fora da HOME (revisão do #764). Fechado, nada conta até o
+        // próximo ligar(), que volta a marcar o início.
+        contarDesde = Long.MAX_VALUE
+        try { a.window.removeOnFrameMetricsAvailableListener(o) } catch (_: Exception) {}
+        // Rodada começada no aquecimento do processo e não fechada: sem zerar, ela terminaria horas depois e seria jogada
+        // fora como aquecimento. Só essa é zerada: as outras seguem somando visitas curtas à HOME (uma ida de 5-10 s
+        // nunca chega a 600 quadros sozinha; revisão 30/11/2026). Na thread dos quadros, a mesma do julgar().
+        Handler(fio.looper).post {
+            if (obsQuadros > 0 && Desempenho.aquecendo(obsInicio, android.os.Process.getStartUptimeMillis())) zerarRodadaObs()
+            else fecharTrechoObs()
+        }
+        val juntou = synchronized(trava) { parcial.also { parcial = Desempenho.Medida() } }
+        if (juntou.total == 0 && juntou.aberturas.isEmpty()) return
+        val app = a.applicationContext
+        Fundo.rodar("desempenho") { runCatching { guardar(app, juntou) } }
+    }
+
+    private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    @Synchronized
+    private fun guardar(ctx: Context, juntou: Desempenho.Medida) {
+        val p = prefs(ctx)
+        val versao = BuildConfig.VERSION_CODE.toLong()
+        val atual = Desempenho.deJson(p.getString("atual", null)?.let { runCatching { JSONObject(it) }.getOrNull() })
+        val versaoGuardada = p.getLong("versao_atual", 0L)
+        val e = p.edit()
+        val medida = if (versaoGuardada == versao) atual else {
+            // Versão nova: a atual vira a "anterior" (se tinha quadros de verdade) e a contagem recomeça.
+            if (versaoGuardada != 0L && atual.total >= Desempenho.MIN_QUADROS) {
+                e.putString("anterior", Desempenho.paraJson(atual).toString()).putLong("versao_anterior", versaoGuardada)
+            }
+            e.putLong("versao_atual", versao).putBoolean("alertou", false)
+            Desempenho.Medida()
+        }
+        medida.somar(juntou)
+        e.putString("atual", Desempenho.paraJson(medida).toString()).apply()
+        conferir(ctx)
+    }
+
+    /** Compara e, se piorou, avisa uma vez por versão (painel > Saúde e celular). */
+    private fun conferir(ctx: Context) {
+        val p = prefs(ctx)
+        if (p.getBoolean("alertou", false)) return
+        val c = comparacao(ctx) ?: return
+        if (!c.piorou) return
+        p.edit().putBoolean("alertou", true).apply()
+        Avisos.enviar(ctx, Avisos.Tipo.DESEMPENHO, ctx.getString(R.string.ds_lento_titulo),
+            ctx.getString(R.string.ds_lento_texto, p.getLong("versao_atual", 0), c.p90Agora, c.p90Antes, c.porcento))
+    }
+
+    private fun medidas(ctx: Context): Pair<Desempenho.Medida, Desempenho.Medida> {
+        val p = prefs(ctx)
+        fun ler(k: String) = Desempenho.deJson(p.getString(k, null)?.let { runCatching { JSONObject(it) }.getOrNull() })
+        return ler("anterior") to ler("atual")
+    }
+
+    /** As aberturas da HOME (ms) por versão: a anterior e a atual (guarda de cada versão da Sofy, ideia 5). */
+    fun aberturasPorVersao(ctx: Context): List<Pair<Long, List<Int>>> {
+        val p = prefs(ctx)
+        val (a, b) = medidas(ctx)
+        return listOf(p.getLong("versao_anterior", 0L) to a.aberturas.toList(), p.getLong("versao_atual", 0L) to b.aberturas.toList())
+    }
+
+    /** Mediana do tempo de abertura da HOME na versão atual (relatório de compatibilidade). Null sem medida. */
+    fun aberturaMediana(ctx: Context): Int? = Desempenho.mediana(medidas(ctx).second.aberturas)
+
+    fun comparacao(ctx: Context): Desempenho.Comparacao? = medidas(ctx).let { (a, b) -> Desempenho.comparar(a, b) }
+
+    /** Para o painel (Extras) e o MCP. */
+    fun json(ctx: Context): JSONObject {
+        val p = prefs(ctx)
+        val (ant, atu) = medidas(ctx)
+        val c = Desempenho.comparar(ant, atu)
+        return JSONObject()
+            .put("atual", Desempenho.resumo(p.getLong("versao_atual", 0), atu))
+            .put("anterior", if (ant.total > 0) Desempenho.resumo(p.getLong("versao_anterior", 0), ant) else JSONObject.NULL)
+            .put("piorou", c?.piorou ?: false)
+            .put("situacao", when {
+                c == null -> "medindo (precisa de ${Desempenho.MIN_QUADROS} quadros em cada versão)"
+                c.piorou -> "mais lenta: quadro lento ${c.p90Agora} ms, era ${c.p90Antes} ms"
+                else -> "igual ou mais rápida: quadro lento ${c.p90Agora} ms, era ${c.p90Antes} ms"
+            })
+    }
+}

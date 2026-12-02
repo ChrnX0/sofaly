@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 
@@ -29,18 +30,74 @@ object TvScreens {
     const val SIMPLE_MODE = "ModoSimplesActivity"
     const val ALARM_RINGING = "AlarmeTocandoActivity"
     const val ALARMS = "AlarmesActivity"
+    /** As casas pareadas (Sessão junto, ajudar de longe): o RelayCasas abre quando chega um pedido de parear. */
+    const val HOUSES = "CasasActivity"
+    /** A tela do Cuidar de longe (consentimento, ajuda, lembrete, "estou bem"): o CuidarDeLongeTv abre pelo nome. */
+    const val CARE_SCREEN = "CuidarTelaActivity"
+    /** "Começa em 2 min: … Assistir?" e o "Troque sozinho na hora" dos lembretes da grade (LembretesTv.avisar abre pelo nome). */
+    const val REMINDER_SCREEN = "LembreteActivity"
+    /** Serviços de filmes e séries (Trakt, Simkl, MDBList...): o convite da ficha abre já entrando num serviço. */
+    const val MOVIE_SERVICES = "ServicosFilmesActivity"
+    /** Extra do [MOVIE_SERVICES]: o id do serviço em que já entra (Trakt/Simkl: o código grande + QR). */
+    const val MOVIE_SERVICES_EXTRA_SIGN_IN = "entrar"
+    /** Telas que o catálogo da IA abre (abrir_tela: previsao, agenda; o resto já está acima). */
+    const val FORECAST = "PrevisaoActivity"
+    const val CALENDAR = "CalendarioActivity"
+    /** A confirmação na TV de um pedido da IA (PedidoIa.mostrar e a notificação do PedidoPendente). */
+    const val CONFIRM_AI = "ConfirmarIaActivity"
+    /** Extra do [CONFIRM_AI]: o id do pedido que espera o OK (ConfirmarIaActivity.EXTRA_ID aponta para cá). */
+    const val CONFIRM_AI_EXTRA_ID = "pedido_ia"
+    /** O player de Filmes e Séries (o catálogo da IA toca um título pelo nome: VodTv.tocar). Extras em [vodIntent]. */
+    const val VOD = "VodActivity"
+    const val VOD_EXTRA_TYPE = "tipo"
+    const val VOD_EXTRA_SOURCE = "fonte"
+    const val VOD_EXTRA_ID = "id"
+    const val VOD_EXTRA_EXT = "ext"
+    const val VOD_EXTRA_TITLE = "titulo"
+    const val VOD_EXTRA_FROM_START = "do_comeco"
 
     /** Todas as telas acima (para o teste). */
     val ALL = listOf(
         MAIN, CONFIG, PLAYER, GUEST_WELCOME, APP_QUEUE, PHONE_CAMERA, WAKE_ROUTINE, CONFIRM_ROUTER, WELCOME, MEET_PRO,
-        WIDGET_LAYOUT, GAMES, NIGHTLY_BACKUP, ABOUT, BROWSER, SAFE_HOME, SIMPLE_MODE, ALARM_RINGING, ALARMS,
+        WIDGET_LAYOUT, GAMES, NIGHTLY_BACKUP, ABOUT, BROWSER, SAFE_HOME, SIMPLE_MODE, ALARM_RINGING, ALARMS, HOUSES,
+        CARE_SCREEN, REMINDER_SCREEN, MOVIE_SERVICES, FORECAST, CALENDAR, CONFIRM_AI, VOD,
     )
 
     /** Receptores do manifesto, pelo mesmo nome de classe (o teste confere que cada um existe e está declarado). */
     const val SHUTDOWN_RECEIVER = "DesligamentoReceiver"
     /** Comandos do Ouvir para o player (roda no ":player"; OuvirEstado manda por aqui). */
     const val LISTEN_COMMAND_RECEIVER = "OuvirComandoReceiver"
-    val RECEIVERS = listOf(SHUTDOWN_RECEIVER, LISTEN_COMMAND_RECEIVER)
+    /** Fim da pausa de 5 minutos do AdGuard DNS (AdGuardTv agenda o alarme por aqui). */
+    const val ADGUARD_PAUSE_RECEIVER = "AdGuardPauseReceiver"
+    /** A Retrospectiva da semana (o alarme de domingo à noite monta o resumo). */
+    const val RETROSPECTIVE_RECEIVER = "RetrospectivaReceiver"
+    /** Gatilhos de mídia: o player (processo ":player") avisa que um filme começou ou pausou (Gatilhos.avisarDoPlayer). */
+    const val TRIGGER_RECEIVER = "GatilhoReceiver"
+    /** Agenda de perfis: o alarme que troca o perfil na hora marcada (AgendaPerfisTv.agendar). */
+    const val PROFILE_SCHEDULE_RECEIVER = "AgendaPerfisReceiver"
+    /** Rotinas por horário: o alarme da próxima rotina (Rotinas.agendar). */
+    const val ROUTINE_RECEIVER = "RotinaReceiver"
+    /** Gravação da TV ao vivo: o alarme de uma gravação agendada (Gravacoes.armar). Roda no ":player". */
+    const val RECORDING_RECEIVER = "GravacaoReceiver"
+    /** Cuidar de longe: o alarme do próximo lembrete, prazo ou "não ligou" (CuidarDeLongeTv.agendar). */
+    const val CARE_RECEIVER = "CuidarReceiver"
+    /** Lembretes da grade: o alarme 2 min antes do programa e o pedido de varredura vindo do ":player" (LembretesTv). */
+    const val REMINDER_RECEIVER = "LembreteReceiver"
+    /** Presença (quem está em casa): o alarme periódico da Presenca.agendar. */
+    const val PRESENCE_RECEIVER = "PresencaReceiver"
+    /** Modo hóspede: o alarme da hora da saída (ModoHospede.agendar), que limpa os apps e encerra a estadia. */
+    const val GUEST_RECEIVER = "HospedeReceiver"
+    val RECEIVERS = listOf(SHUTDOWN_RECEIVER, LISTEN_COMMAND_RECEIVER, ADGUARD_PAUSE_RECEIVER, RETROSPECTIVE_RECEIVER, TRIGGER_RECEIVER,
+        PROFILE_SCHEDULE_RECEIVER, ROUTINE_RECEIVER, RECORDING_RECEIVER, CARE_RECEIVER, REMINDER_RECEIVER, PRESENCE_RECEIVER,
+        GUEST_RECEIVER)
+
+    /** Serviços do manifesto, pelo mesmo nome de classe. O ouvinte de notificações (TvNotifications.component). */
+    const val NOTIFICATION_LISTENER = "OuvinteNotificacoes"
+    /** O serviço de acessibilidade (teclas do controle, HOME, vigia de janelas). */
+    const val ACCESSIBILITY_SERVICE = "AutorizaShizukuService"
+    /** O serviço que grava a TV ao vivo em primeiro plano (Gravacoes manda gravar agora, a agendada e a cópia para a nuvem). */
+    const val RECORDING_SERVICE = "GravacaoServico"
+    val SERVICES = listOf(NOTIFICATION_LISTENER, ACCESSIBILITY_SERVICE, RECORDING_SERVICE)
 
     /** Extra da tela de Configurações: qual aba abre (ConfigLauncherActivity.EXTRA_ABA aponta para cá). */
     const val CONFIG_EXTRA_TAB = "aba"
@@ -55,6 +112,17 @@ object TvScreens {
 
     /** Intent explícita para a tela [screen] deste app (igual a `Intent(ctx, Tela::class.java)`). */
     fun intent(ctx: Context, screen: String): Intent = Intent().setClassName(ctx, className(screen))
+
+    /**
+     * O pedido do player de Filmes e Séries para um título (era o VodActivity.intent; a VodActivity usa este também,
+     * então um extra novo não falta a quem abre pelo nome). Aberto de fora de uma tela (pedido do catálogo de ações,
+     * 14/11/2026), o Android exige tarefa nova.
+     */
+    fun vodIntent(ctx: Context, type: String, sourceId: String, id: String, ext: String, title: String, fromStart: Boolean): Intent =
+        intent(ctx, VOD)
+            .putExtra(VOD_EXTRA_TYPE, type).putExtra(VOD_EXTRA_SOURCE, sourceId).putExtra(VOD_EXTRA_ID, id)
+            .putExtra(VOD_EXTRA_EXT, ext).putExtra(VOD_EXTRA_TITLE, title).putExtra(VOD_EXTRA_FROM_START, fromStart)
+            .apply { if (ctx !is Activity) addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
 
     /** [a] é a tela [screen]? (o `a is Tela` de quem não enxerga a classe) */
     fun isScreen(a: Any, screen: String): Boolean = a.javaClass.name == className(screen)

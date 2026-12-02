@@ -27,6 +27,7 @@ import br.paulo.tvlauncher.ReceitasTv
 import br.paulo.tvlauncher.SessaoJunto
 import br.paulo.tvlauncher.TesteTeclasActivity
 import br.paulo.tvlauncher.TocandoAgoraTv
+import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.alarm.HoraDormir
 import br.paulo.tvlauncher.family.LocalProfileStore
 import br.paulo.tvlauncher.family.LocalProfiles
@@ -330,7 +331,7 @@ object ComandosExtras {
         // A Sofy conserta sozinha (25/11/2026): `repair` = os casos e o que ela aprendeu; `repair_signal --es type ERROR
         // --es subject data:teste` injeta um sinal (teste); `repair_tick` roda uma batida agora.
         "repair" -> br.paulo.tvlauncher.observer.SofyRepairTv.reportJson(ctx).toString()
-        "repair_tick" -> { br.paulo.tvlauncher.observer.SofyRepairTv.tick(ctx); "batida pedida" }
+        "repair_tick" -> { br.paulo.tvlauncher.observer.SofyRepairBeat.tick(ctx); "batida pedida" }
         "repair_signal" -> {
             val t = br.paulo.tvlauncher.observer.SofyRepair.Type.entries.firstOrNull { it.name == i.getStringExtra("type") }
             val sub = i.getStringExtra("subject")
@@ -372,7 +373,7 @@ object ComandosExtras {
         "freeze_trial" -> i.getStringExtra("pacote")?.let { p ->
             if (PainelApps.protegido(ctx, p)) "protegido" else {
                 val antes = ObserverTv.beforeFreeze(ctx)
-                if (PrivilegioDO.ocultar(ctx, p, true)) { ObserverTv.startTrial(ctx, p, antes); "congelado; prova aberta: $antes" } else "não congelou"
+                if (TvOwner.hide(ctx, p, true)) { ObserverTv.startTrial(ctx, p, antes); "congelado; prova aberta: $antes" } else "não congelou"
             }
         } ?: "falta --es pacote"   // Observador: sinais, o que está fora do normal, recados e registro
         "vazamentos" -> LeakWatch.relatorio()   // telas fechadas que continuam na memória (LeakWatch.kt)

@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import br.paulo.tvlauncher.mcp.AiOrigins
 import br.paulo.tvlauncher.mcp.PedidoIa
 import br.paulo.tvlauncher.mcp.PedidoPendente
 
@@ -19,20 +20,10 @@ import br.paulo.tvlauncher.mcp.PedidoPendente
  */
 class ConfirmarIaActivity : Activity() {
     companion object {
-        const val EXTRA_ID = "pedido_ia"
+        const val EXTRA_ID = TvScreens.CONFIRM_AI_EXTRA_ID
 
-        /**
-         * De onde veio o pedido, em palavras da família ("Pedido de Claude", "Pedido de painel"). Antes o título dizia
-         * "Pedido pelo painel (mcp)" para qualquer origem (teste na Sala, 15/11/2026).
-         */
-        fun nomeOrigem(ctx: android.content.Context, origem: String): String = when (origem) {
-            "mcp", "claude" -> ctx.getString(R.string.ci_origem_claude)
-            "painel" -> ctx.getString(R.string.ci_origem_painel)
-            "link", "cena" -> ctx.getString(R.string.ci_origem_link)
-            "celular", "app" -> ctx.getString(R.string.ci_origem_celular)
-            "rotina" -> ctx.getString(R.string.ci_origem_rotina)
-            else -> origem
-        }
+        /** De onde veio o pedido, em palavras da família (a regra mora no :system, AiOrigins). */
+        fun nomeOrigem(ctx: android.content.Context, origem: String): String = AiOrigins.label(ctx, origem)
     }
 
     private var id: String? = null

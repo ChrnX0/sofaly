@@ -3,6 +3,7 @@ package br.paulo.tvlauncher.panel
 import br.paulo.tvlauncher.Markup
 import br.paulo.tvlauncher.DeviceName
 import br.paulo.tvlauncher.TvNotice
+import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.Fundo
 import android.content.Context
 import android.os.Handler
@@ -1296,7 +1297,7 @@ object PainelWeb {
                 "limpar" -> if (req.metodo == "POST") {
                     if (!sessoes.elevada(token)) return precisaPin()
                     confirmarNaTv(Confirmacoes.Acao.REMOVER, txt(R.string.cf_limpar_app, pacote), ip)?.let { return it }
-                    return acaoApp(ip, "limpar dados de", pacote) { PainelControle.limparDados(app, pacote) }
+                    return acaoApp(ip, "limpar dados de", pacote) { br.paulo.tvlauncher.privilege.AppDataClear.clear(app, pacote) }
                 }
                 "permissoes" -> if (req.metodo == "GET") return PainelPermissoes.listar(app, pacote)?.let { json(200, it) } ?: erro(404, "app não encontrado")
                 "permissao" -> if (req.metodo == "POST") return mudarPermissao(req, pacote, token, ip)
@@ -1793,7 +1794,7 @@ object PainelWeb {
                 if (r == TvNotice.Result.SHOWN || r == TvNotice.Result.KEPT) json(200, JSONObject().put("ok", true).put("feito", "recado"))
                 else erro(409, "a acessibilidade do launcher está desligada na TV: sem ela o recado não aparece")
             }
-            else -> PainelControle.abrirLink(app, d.valor)?.let { erro(409, it) }
+            else -> (if (d.tipo == Compartilhar.Tipo.LINK) PainelControle.abrirNoNavegador(app, d.valor) else PainelControle.abrirLink(app, d.valor))?.let { erro(409, it) }
                 ?: json(200, JSONObject().put("ok", true).put("feito", if (d.tipo == Compartilhar.Tipo.YOUTUBE) "youtube" else "link"))
         }
     }
@@ -1856,7 +1857,7 @@ object PainelWeb {
         if (!sessoes.elevada(token)) return precisaPin()
         PainelArmazem.registrar(app, ip, "reiniciar a TV", "pedido")
         // Depois da resposta sair: senão o navegador fica sem saber se deu certo.
-        Handler(Looper.getMainLooper()).postDelayed({ PainelControle.reiniciarTv(app) }, 1500)
+        Handler(Looper.getMainLooper()).postDelayed({ TvOwner.reboot(app) }, 1500)
         return json(200, JSONObject().put("ok", true))
     }
 

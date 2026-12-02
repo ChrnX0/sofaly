@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.alarm
 
 import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.TvAccessibility
+import br.paulo.tvlauncher.TvIdle
 import android.accessibilityservice.AccessibilityService
 import android.app.admin.DevicePolicyManager
 import android.content.BroadcastReceiver
@@ -52,15 +53,17 @@ import br.paulo.tvlauncher.txt
  */
 object AutoDesligar {
     private const val TAG = "TvLauncher.AutoDesl"
-    const val CHAVE = "auto_desligar_min"
-    /** Opções oferecidas na TV e no painel. 0 = nunca. */
-    val OPCOES = listOf(0, 30, 60, 90, 120, 180, 240)
+    /** O ajuste (chave, opções, padrão) mora no [AutoOffSetting], no :system: os hábitos da Sofy leem sem esta tela. */
+    const val CHAVE = AutoOffSetting.KEY
+    val OPCOES = AutoOffSetting.OPTIONS
     const val AVISO_S = 60
-    /** Sem escolha gravada: 3 h sem tecla. Uma TV esquecida ligada à noite apaga sozinha. */
-    const val PADRAO_MIN = 180
+    const val PADRAO_MIN = AutoOffSetting.DEFAULT_MIN
 
     private val principal = Handler(Looper.getMainLooper())
-    @Volatile private var ultima = SystemClock.elapsedRealtime()
+    /** A hora da última tecla mora no [TvIdle] (no :core), que o reparo do Wi-Fi lê sem passar por aqui. */
+    private var ultima: Long
+        get() = TvIdle.lastKeyAt
+        set(v) { TvIdle.lastKeyAt = v }
     /** Última vez que se viu som tocando (0 = nunca). Atualizada pelo aviso de mudança de reprodução e em [verificar]. */
     @Volatile private var ultimaMidia = 0L
     private var app: Context? = null
@@ -71,7 +74,7 @@ object AutoDesligar {
     private var engolirSubida = -1
     @Volatile var ultimoDesligamento = 0L; private set
 
-    fun minutos(ctx: Context): Int = ctx.getSharedPreferences(Prefs.LAUNCHER, Context.MODE_PRIVATE).getInt(CHAVE, PADRAO_MIN)
+    fun minutos(ctx: Context): Int = AutoOffSetting.minutes(ctx)
 
     fun definir(ctx: Context, min: Int): Boolean {
         if (min !in OPCOES) return false
@@ -112,8 +115,8 @@ object AutoDesligar {
     /** O aviso de "vai desligar" está na tela agora. */
     fun avisoNaTela() = janela != null
 
-    /** Há quanto tempo ninguém aperta tecla (controle, painel, MCP). Usado também pelo reparo do Wi-Fi. */
-    fun semTeclaMs(): Long = SystemClock.elapsedRealtime() - ultima
+    /** Há quanto tempo ninguém aperta tecla (controle, painel, MCP). O mesmo que [TvIdle.ms] (que o reparo do Wi-Fi usa). */
+    fun semTeclaMs(): Long = TvIdle.ms()
 
     /** Até quando a TV não pode desligar sozinha (elapsedRealtime): a Sofy conferindo as telas (SofyScreenCheckTv). */
     @Volatile private var seguradaAte = 0L

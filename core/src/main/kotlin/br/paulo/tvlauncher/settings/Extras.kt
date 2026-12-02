@@ -131,6 +131,22 @@ object Extras {
     fun ligado(ctx: Context, c: Chave): Boolean = prefs(ctx).getBoolean(c.name, c.padrao)
     fun definir(ctx: Context, c: Chave, sim: Boolean) { prefs(ctx).edit().putBoolean(c.name, sim).apply() }
 
+    /**
+     * O efeito de mudar uma chave pela TV (filtro noturno, regras do Device Owner, o painel...). Mora no app
+     * (ExtrasTv.efeitos) e é ligado no CoreHooks; sem ele (testes JVM) a chave só muda de valor.
+     */
+    @Volatile var onToggled: (Context, Chave) -> Unit = { _, _ -> }
+
+    /**
+     * Liga ou desliga [c] pela TV, com o efeito de cada chave ([onToggled]). Um ponto só: tela Extras, Configurações,
+     * painel rápido, perfis, receitas e sugestões (era o ExtrasTv.alternar; desceu na refatoração G, 01/12/2026).
+     */
+    fun alternar(ctx: Context, c: Chave) {
+        val app = ctx.applicationContext
+        definir(app, c, !ligado(app, c))
+        onToggled(app, c)
+    }
+
     fun texto(ctx: Context, chave: String, padrao: String = ""): String = prefs(ctx).getString(chave, padrao) ?: padrao
     fun definirTexto(ctx: Context, chave: String, valor: String) { prefs(ctx).edit().putString(chave, valor).apply() }
     /**
@@ -138,6 +154,13 @@ object Extras {
      * (CrossProcessPrefs.kt): antes a cópia daquele processo não via o que a HOME mudou (jeito das telas, barra, foco)
      * até o processo morrer (Sala, 25/11/2026: Podcasts igual nos 3 jeitos).
      */
+    /**
+     * Watts da TV + Chromecast e tarifa (centavos por kWh), para a energia da Retrospectiva e da Sofy (ideia 30).
+     * 0 = não informado. adb: EXTRAS --es o energy --ei watts 120 --ei centavos 95. Desceram do SofyHouseTv (G, 01/12/2026).
+     */
+    const val KEY_ENERGY_WATTS = "energy_watts"
+    const val KEY_ENERGY_CENTS_KWH = "energy_cents_kwh"
+
     fun numero(ctx: Context, chave: String, padrao: Int): Int = prefs(ctx).getInt(chave, padrao)
     fun definirNumero(ctx: Context, chave: String, valor: Int) { prefs(ctx).edit().putInt(chave, valor).apply() }
     /** Tira a chave (volta a valer o padrão de quem lê). */

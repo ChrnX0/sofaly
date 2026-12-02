@@ -14,4 +14,19 @@
     <string name="browser_fav_remove">Verwijderen</string>
     <string name="browser_reader">Leesmodus</string>
     <string name="browser_reader_empty">Deze pagina heeft geen leesbare tekst</string>
+    <string name="browser_clean">Pagina opruimen</string>
+    <string name="browser_clean_none">Niets op te ruimen op deze pagina</string>
+    <string name="browser_history">Geschiedenis</string>
+    <string name="browser_history_clear">Geschiedenis wissen</string>
+    <string name="browser_history_empty">Nog geen pagina\'s bezocht</string>
+    <string name="browser_kids_title">Site niet toegestaan</string>
+    <string name="browser_kids_msg">%1$s staat niet op de lijst die de ouders hebben toegestaan.</string>
+    <string name="browser_kids_allow">Toestaan (ouders)</string>
+    <string name="browser_kids_pin">Ouder-pincode om deze site toe te staan</string>
+    <string name="browser_insecure">Niet veilig · %1$s</string>
+    <string name="browser_ssl_error">%1$s: ongeldig certificaat, pagina geblokkeerd</string>
+    <string name="browser_send_phone">Naar telefoon sturen</string>
+    <string name="browser_send_phone_msg">Richt de camera van je telefoon op de code om %1$s daar te openen.</string>
+    <string name="browser_send_phone_none">Open eerst een webpagina</string>
+    <string name="browser_send_phone_long">Dit adres is te lang voor een code</string>
 </resources>

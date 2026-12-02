@@ -343,7 +343,7 @@ class AddonsActivity : Activity() {
         when (val a = linha.alvo) {
             Buscar -> pedirBusca()
             Adicionar -> AddonInstallDialog.mostrar(this) { desenharRaiz() }
-            is Onde -> BuscaActivity.procurarEm(this, a.p)
+            is Onde -> br.paulo.tvlauncher.search.OtherAppSearch.open(this, a.p)
             is AddonsTv.Sugerido -> AddonInstallDialog.instalarSugerido(this, a) { desenharRaiz() }
             is AddonsTv.Linha -> abrirCatalogo(a)
             is Mais -> abrirCatalogo(a.linha, a.skip, a.busca)

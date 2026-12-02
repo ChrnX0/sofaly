@@ -14,4 +14,19 @@
     <string name="browser_fav_remove">Remover</string>
     <string name="browser_reader">Modo de leitura</string>
     <string name="browser_reader_empty">Esta página não tem texto para ler</string>
+    <string name="browser_clean">Limpar página</string>
+    <string name="browser_clean_none">Nada para limpar nesta página</string>
+    <string name="browser_history">Histórico</string>
+    <string name="browser_history_clear">Limpar histórico</string>
+    <string name="browser_history_empty">Ainda não visitou nenhuma página</string>
+    <string name="browser_kids_title">Site não autorizado</string>
+    <string name="browser_kids_msg">%1$s não está na lista que os pais autorizaram.</string>
+    <string name="browser_kids_allow">Autorizar (pais)</string>
+    <string name="browser_kids_pin">PIN dos pais para autorizar este site</string>
+    <string name="browser_insecure">Não seguro · %1$s</string>
+    <string name="browser_ssl_error">%1$s: certificado inválido, página bloqueada</string>
+    <string name="browser_send_phone">Enviar para o telemóvel</string>
+    <string name="browser_send_phone_msg">Aponte a câmara do telemóvel ao código para abrir %1$s lá.</string>
+    <string name="browser_send_phone_none">Abra primeiro uma página</string>
+    <string name="browser_send_phone_long">Este endereço é demasiado longo para um código</string>
 </resources>

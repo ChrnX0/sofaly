@@ -15,4 +15,19 @@
     <string name="browser_fav_remove">Remove</string>
     <string name="browser_reader">Reading mode</string>
     <string name="browser_reader_empty">No readable text on this page</string>
+    <string name="browser_clean">Clean page</string>
+    <string name="browser_clean_none">Nothing to clean on this page</string>
+    <string name="browser_history">History</string>
+    <string name="browser_history_clear">Clear history</string>
+    <string name="browser_history_empty">No pages visited yet</string>
+    <string name="browser_kids_title">Site not allowed</string>
+    <string name="browser_kids_msg">%1$s isn\'t on the list your parents allowed.</string>
+    <string name="browser_kids_allow">Allow (parents)</string>
+    <string name="browser_kids_pin">Parents\' PIN to allow this site</string>
+    <string name="browser_insecure">Not secure · %1$s</string>
+    <string name="browser_ssl_error">%1$s: invalid certificate, page blocked</string>
+    <string name="browser_send_phone">Send to phone</string>
+    <string name="browser_send_phone_msg">Point your phone\'s camera at the code to open %1$s there.</string>
+    <string name="browser_send_phone_none">Open a web page first</string>
+    <string name="browser_send_phone_long">This address is too long for a code</string>
 </resources>

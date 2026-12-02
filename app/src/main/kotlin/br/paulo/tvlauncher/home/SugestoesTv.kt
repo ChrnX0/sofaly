@@ -16,13 +16,13 @@ import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Rotinas
+import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.alarm.Despertador
 import br.paulo.tvlauncher.family.Perfil
 import br.paulo.tvlauncher.family.PerfilCriancaTv
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.settings.Extras
-import br.paulo.tvlauncher.settings.ExtrasTv
 import java.util.TimeZone
 
 /**
@@ -110,7 +110,6 @@ object SugestoesTv {
         }
     }
 
-    private fun hhmm(min: Int) = "%02d:%02d".format(min / 60, min % 60)
 
     private fun perguntar(a: Activity, tipo: Sugestoes.Tipo, s: Sugestoes.Sinais, sofy: Sofy) {
         val (titulo, texto) = when (tipo) {
@@ -121,12 +120,12 @@ object SugestoesTv {
             Sugestoes.Tipo.ALARME_MAIS_TARDE -> {
                 val (al, min) = sofy.alarme!!
                 val de = al.hora * 60 + al.minuto
-                a.getString(R.string.sofy_sug_alarme_titulo) to a.getString(R.string.sofy_sug_alarme, hhmm(de), min, hhmm(de + min))
+                a.getString(R.string.sofy_sug_alarme_titulo) to a.getString(R.string.sofy_sug_alarme, TimeText.minuteOfDay(de), min, TimeText.minuteOfDay(de + min))
             }
             Sugestoes.Tipo.ROTINA -> {
                 val r = sofy.rotina!!
                 a.getString(R.string.sofy_sug_rotina_titulo) to
-                    a.getString(R.string.sofy_sug_rotina, Rotinas.rotuloApp(a, r.pkg) ?: r.pkg, hhmm(r.minuteOfDay), r.days)
+                    a.getString(R.string.sofy_sug_rotina, Rotinas.rotuloApp(a, r.pkg) ?: r.pkg, TimeText.minuteOfDay(r.minuteOfDay), r.days)
             }
             Sugestoes.Tipo.TETO_NOITE -> a.getString(R.string.sofy_sug_teto_titulo) to a.getString(R.string.sofy_sug_teto, sofy.teto ?: 0, br.paulo.tvlauncher.observer.SofyHabitsTv.nightRange(a))
         }
@@ -145,7 +144,7 @@ object SugestoesTv {
         val app = a.applicationContext
         when (tipo) {
             Sugestoes.Tipo.DESLIGAR_SOZINHA -> AutoDesligar.definir(a, 120)   // 2 h sem ninguém apertar o controle
-            Sugestoes.Tipo.FILTRO_NOTURNO -> if (!Extras.ligado(a, Extras.Chave.FILTRO_NOTURNO)) ExtrasTv.alternar(a, Extras.Chave.FILTRO_NOTURNO)
+            Sugestoes.Tipo.FILTRO_NOTURNO -> if (!Extras.ligado(a, Extras.Chave.FILTRO_NOTURNO)) Extras.alternar(a, Extras.Chave.FILTRO_NOTURNO)
             Sugestoes.Tipo.DESLIGAR_MAIS_CEDO -> sofy.dormiu.second?.let { AutoDesligar.definir(a, it) }
             Sugestoes.Tipo.ALARME_MAIS_TARDE -> sofy.alarme?.let { (al, min) ->
                 val novo = al.hora * 60 + al.minuto + min

@@ -151,7 +151,8 @@ object SessaoJunto {
         val e = JuntoRegras.eventoDeJson(corpo) ?: return 400 to JSONObject().put("erro", "evento")
         if (!JuntoRegras.novoEvento(s.seqRecebido, e.seq)) return 200 to JSONObject().put("ok", true)   // atrasado: ignora
         s.seqRecebido = e.seq; s.ultimo = System.currentTimeMillis()
-        if (e.chave != null && e.chave != s.chave && JuntoRegras.valeNaSessao(s.chave, e.chave)) s.chave = e.chave
+        val chave = e.chave   // local: sem smart cast em propriedade de outro módulo (JuntoRegras mora no :system)
+        if (chave != null && chave != s.chave && JuntoRegras.valeNaSessao(s.chave, chave)) s.chave = chave
         if (!s.aceita) {
             s.aceita = true
             TvNotice.quick(app, app.getString(R.string.junto_titulo), app.getString(R.string.junto_entrou, EntreTvs.nome(app, s.par)))

@@ -10,6 +10,7 @@ import br.paulo.tvlauncher.ComunidadeApps
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Rotinas
+import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.family.Diario
 import br.paulo.tvlauncher.player.OnDemand
 import br.paulo.tvlauncher.player.OnDemandTv
@@ -78,7 +79,7 @@ object ObserverTv {
         // Quem reiniciou foi o reparo do Wi-Fi: a Sofy conta (de madrugada, no resumo da manhã).
         if (reparo > 0 && bootAt - reparo in 0..ObserverCore.WIFI_REPAIR_WINDOW_MS) {
             val fora = ctx.getSharedPreferences(HistoricoRede.PREFS_REPARO, Context.MODE_PRIVATE).getLong("reinicio_min", 0L)
-            runCatching { acted(ctx, ObserverCore.Kind.TV_RESTARTED, fora, why) }
+            runCatching { ObserverStore.acted(ctx, ObserverCore.Kind.TV_RESTARTED, fora, why) }
         }
         Log.i(TAG, why)
     }
@@ -259,24 +260,6 @@ object ObserverTv {
     }
 
     // ---------------------------------------------------------------- o que a Sofy aprende da casa (24/11/2026)
-
-    /**
-     * A Sofy agiu sozinha fora do juiz (o reparo do Wi-Fi do HistoricoRede): vai ao registro como "acted", ao Diário e à
-     * fila de recados, e a Sofy decide onde contar ([SofyTv.present]: na hora, na Ilha ou no resumo da manhã).
-     */
-    fun acted(ctx: Context, kind: ObserverCore.Kind, minutes: Long, why: String) {
-        val app = ctx.applicationContext
-        val agora = System.currentTimeMillis()
-        synchronized(this) {
-            val p = app.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE)
-            val log = ObserverCore.appendLog(p.getString("log", null), ObserverCore.logEntry(agora, "acted", kind, ObserverCore.Severity.WARNING, why, ObserverStore.blackBox.snapshot()), agora)
-            val notes = ObserverCore.enqueue(p.getString("notes", null), ObserverCore.actedNote(kind, agora, minutes), agora)
-            p.edit().putString("log", log).putString("notes", notes).commit()   // commit: o próximo passo pode ser reiniciar
-        }
-        runCatching { Diario.anotar(app, "tv", "Sofy: ${kind.name}", why) }
-        SofyBusTv.emit(app, SofyBus.Source.SOFY, "acted_${kind.name.lowercase()}", detail = "$minutes min")
-        Fundo.rodar { runCatching { SofyTv.present(app) } }
-    }
 
     /** A manutenção da madrugada (e a sonda) não rodou nesta noite: fica no registro e no Diário, com o porquê. */
     fun nightSkipped(ctx: Context, why: String) {
@@ -692,7 +675,7 @@ object ObserverTv {
             .put("last_drop", runCatching { org.json.JSONObject(ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE).getString("last_drop", null)!!) }.getOrNull() ?: org.json.JSONObject.NULL)
             .put("controllers", runCatching { ControllerBatteryTv.json() }.getOrNull() ?: org.json.JSONArray())
             .put("night_plan", runCatching { org.json.JSONArray(SofyNight.plan(ObserverStore.quietStart(ctx), br.paulo.tvlauncher.BackupNoturno.horarioEscolhido(ctx)).map {
-                org.json.JSONObject().put("task", it.task.name).put("at", "%02d:%02d".format(it.minuteOfDay / 60, it.minuteOfDay % 60)).put("learned", it.learned) }) }.getOrNull() ?: org.json.JSONArray())
+                org.json.JSONObject().put("task", it.task.name).put("at", TimeText.minuteOfDay(it.minuteOfDay)).put("learned", it.learned) }) }.getOrNull() ?: org.json.JSONArray())
             .put("log_total", log.length()).put("log", logNovo)
     }
 

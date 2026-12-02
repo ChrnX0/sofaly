@@ -42,11 +42,12 @@ import org.json.JSONObject
  */
 object BackupCompleto {
     private const val TAG = "TvLauncher.BackupCompleto"
-    const val LIMITE_BYTES = 3 * 1024 * 1024        // o texto aberto; um backup real tem dezenas de KB
+    const val LIMITE_BYTES = CofreBackup.LIMITE_BYTES        // o texto aberto; um backup real tem dezenas de KB
 
     /** Preferências que vão inteiras, além das do backup comum (BackupConfig.ARQUIVOS). */
     internal val PREFS_EXTRAS = listOf("player", "painel_seguro", "mcp_seguro", "unifi_seguro", "tunel_seguro",
         "adguard_seguro",   // conta AdGuard DNS (27/11/2026): ids do servidor/aparelho da TV e a Família no DNS
+        "browser_kids",   // sites que os pais liberaram no navegador do modo infantil (02/12/2026): é regra da casa, viaja junto
         "browser_favs",   // favoritos do navegador (01/12/2026): os sites de cada perfil viajam junto
         "extras", "cenas", "casa_ha", "modo_visita", "aviso_chuva", "aviso_temperatura", "clima",
         "home_vpn",   // VPN da casa (HomeVpn, 01/12/2026): o app de VPN que a família escolheu ("home_vpn_local" fica)
@@ -78,6 +79,7 @@ object BackupCompleto {
      * "atualizador", "aviso_tv" e "loja_curada" (estado passageiro ou cache baixado de novo).
      */
     internal val FORA_DE_PROPOSITO = setOf("confirmacoes",
+        "browser_hist",   // histórico do navegador por perfil (02/12/2026): o que cada pessoa visitou é privado e não viaja no backup
         "home_vpn_local",   // "nós fixamos esta VPN" só vale no aparelho que fixou (HomeVpn.aplicada)
         "familia_link", "familia_vistos", "plugins",   // vistos: passageiros, números dos celulares
           // plugins: o OK vale para o certificado desta TV
@@ -337,7 +339,7 @@ object BackupCompleto {
             }
         } catch (e: Exception) {
             Log.w(TAG, "restaurar falhou no meio, voltando ao retrato de antes: $e")
-            if (!desfazer(app, prefsAntes, arquivosAntes, if (trocaTunel) tunelAntigo else null)) throw DesfazerIncompleto(e)
+            if (!desfazer(app, prefsAntes, arquivosAntes, if (trocaTunel) tunelAntigo else null)) throw BackupConfig.DesfazerIncompleto(e)
             throw e
         }
         // Daqui em diante a restauração já valeu: o túnel de antes só é apagado agora, e os agendamentos ficam FORA do
@@ -404,9 +406,6 @@ object BackupCompleto {
         is java.io.IOException -> ctx.getString(br.paulo.tvlauncher.resources.R.string.bk_motivo_ler)
         else -> e.javaClass.simpleName
     }
-
-    /** A restauração falhou e o desfazer também não voltou tudo: o painel não pode dizer "nada mudou". */
-    class DesfazerIncompleto(causa: Exception) : IllegalStateException("desfazer incompleto", causa)
 
     /** true = voltou tudo como estava. false = algum arquivo não voltou (quem chama não pode dizer "nada mudou"). */
     private fun desfazer(app: Context, prefsAntes: JSONObject, arquivosAntes: Map<File, ByteArray?>, tunelAntigo: File?): Boolean {

@@ -36,6 +36,9 @@ jobs:
       # Push novo no mesmo PR: a execução antiga não vale mais. Na main não cancela: cada merge precisa da sua foto,
       # senão um merge rápido em cima do outro esconde quem quebrou.
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+      # Sem isto a promessa acima não valia: o GitHub guarda só UMA execução pendente por grupo e cancela a anterior
+      # (queue: single, o padrão). Com 3 merges seguidos na main, o do meio ficava sem foto (visto em 02/12/2026).
+      queue: ${{ github.event_name == 'pull_request' && 'single' || 'max' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:

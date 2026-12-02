@@ -14,4 +14,19 @@
     <string name="browser_fav_remove">Entfernen</string>
     <string name="browser_reader">Lesemodus</string>
     <string name="browser_reader_empty">Auf dieser Seite gibt es keinen lesbaren Text</string>
+    <string name="browser_clean">Seite aufräumen</string>
+    <string name="browser_clean_none">Auf dieser Seite gibt es nichts aufzuräumen</string>
+    <string name="browser_history">Verlauf</string>
+    <string name="browser_history_clear">Verlauf löschen</string>
+    <string name="browser_history_empty">Noch keine Seite besucht</string>
+    <string name="browser_kids_title">Website nicht freigegeben</string>
+    <string name="browser_kids_msg">%1$s steht nicht auf der Liste, die die Eltern freigegeben haben.</string>
+    <string name="browser_kids_allow">Freigeben (Eltern)</string>
+    <string name="browser_kids_pin">Eltern-PIN zum Freigeben dieser Website</string>
+    <string name="browser_insecure">Nicht sicher · %1$s</string>
+    <string name="browser_ssl_error">%1$s: Zertifikat ungültig, Seite blockiert</string>
+    <string name="browser_send_phone">Ans Handy senden</string>
+    <string name="browser_send_phone_msg">Richte die Handykamera auf den Code, um %1$s dort zu öffnen.</string>
+    <string name="browser_send_phone_none">Öffne zuerst eine Webseite</string>
+    <string name="browser_send_phone_long">Diese Adresse ist zu lang für einen Code</string>
 </resources>

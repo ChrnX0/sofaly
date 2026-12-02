@@ -14,4 +14,19 @@
     <string name="browser_fav_remove">Xóa</string>
     <string name="browser_reader">Chế độ đọc</string>
     <string name="browser_reader_empty">Trang này không có văn bản để đọc</string>
+    <string name="browser_clean">Dọn trang</string>
+    <string name="browser_clean_none">Không có gì để dọn trên trang này</string>
+    <string name="browser_history">Lịch sử</string>
+    <string name="browser_history_clear">Xóa lịch sử</string>
+    <string name="browser_history_empty">Chưa truy cập trang nào</string>
+    <string name="browser_kids_title">Trang web chưa được cho phép</string>
+    <string name="browser_kids_msg">%1$s không có trong danh sách phụ huynh đã cho phép.</string>
+    <string name="browser_kids_allow">Cho phép (phụ huynh)</string>
+    <string name="browser_kids_pin">Mã PIN của phụ huynh để cho phép trang này</string>
+    <string name="browser_insecure">Không an toàn · %1$s</string>
+    <string name="browser_ssl_error">%1$s: chứng chỉ không hợp lệ, trang đã bị chặn</string>
+    <string name="browser_send_phone">Gửi sang điện thoại</string>
+    <string name="browser_send_phone_msg">Hướng camera điện thoại vào mã để mở %1$s trên đó.</string>
+    <string name="browser_send_phone_none">Hãy mở một trang web trước</string>
+    <string name="browser_send_phone_long">Địa chỉ này quá dài để tạo mã</string>
 </resources>

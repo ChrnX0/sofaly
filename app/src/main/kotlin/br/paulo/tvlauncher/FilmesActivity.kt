@@ -53,6 +53,7 @@ import br.paulo.tvlauncher.player.Vod
 import br.paulo.tvlauncher.player.VodFiltro
 import br.paulo.tvlauncher.player.vazioDoCatalogo
 import br.paulo.tvlauncher.search.BuscaUnica
+import br.paulo.tvlauncher.search.GoogleTvSearch
 import java.util.Locale
 
 /**
@@ -734,7 +735,7 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
      * Os dados chegam aos poucos (servidor, coleção, TMDB) e cada um redesenha: o foco fica na mesma ação.
      */
     /** Tem a busca do Google TV? (botão "Onde assistir" da ficha; conferido uma vez por tela.) */
-    private val googleTv by lazy { BuscaActivity.temGoogleTv(this) }
+    private val googleTv by lazy { GoogleTvSearch.installed(this) }
 
     private fun desenharFicha(f: Filme, info: FichaFilme?, manterFoco: Boolean) {
         val focoAntes = if (manterFoco) (painelFicha.findFocus()?.tag as? String) else null

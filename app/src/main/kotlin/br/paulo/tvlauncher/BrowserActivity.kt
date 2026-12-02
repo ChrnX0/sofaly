@@ -24,6 +24,13 @@ import android.widget.TextView
 import br.paulo.tvlauncher.browser.CursorView
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.web.BrowserFavorites
+import br.paulo.tvlauncher.web.BrowserHistory
+import br.paulo.tvlauncher.web.BrowserKids
+import br.paulo.tvlauncher.web.BrowserShare
+import br.paulo.tvlauncher.panel.QrCodigo
+import br.paulo.tvlauncher.family.PinNaTela
+import br.paulo.tvlauncher.player.PlayerArmazem
+import br.paulo.tvlauncher.web.BrowserCleaner
 import br.paulo.tvlauncher.web.BrowserReader
 import br.paulo.tvlauncher.web.BrowserRules
 import br.paulo.tvlauncher.family.Perfil
@@ -73,7 +80,7 @@ class BrowserActivity : Activity() {
                 allowContentAccess = false
                 setSupportMultipleWindows(false)
                 javaScriptCanOpenWindowsAutomatically = false
-                textZoom = 125   // letra maior para quem vê de longe
+                textZoom = BrowserRules.TEXT_ZOOM   // letra maior para quem vê de longe (a versão de TV de um site usa 100)
             }
             webViewClient = clienteDaPagina()
             webChromeClient = clienteDeTela()
@@ -93,11 +100,13 @@ class BrowserActivity : Activity() {
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_back), false).apply { setOnClickListener { onBackPressed() } })
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_address), false).apply { setOnClickListener { pedirEndereco() } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
-            addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_home), false).apply { setOnClickListener { web.loadUrl(BrowserRules.HOME) } },
+            addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_home), false).apply { setOnClickListener { irPara(BrowserRules.HOME) } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_favs), false).apply { setOnClickListener { abrirFavoritos() } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_reader), false).apply { setOnClickListener { alternarLeitura() } },
+                LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
+            addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_clean), false).apply { setOnClickListener { limparPagina() } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
             addView(titulo, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(Estilo.E3); marginEnd = dp(Estilo.E2) })
             addView(botaoVideo, LinearLayout.LayoutParams(-2, -2))
@@ -112,13 +121,71 @@ class BrowserActivity : Activity() {
             cursor.mover(cx, cy)
         }
 
+        uaPadrao = web.settings.userAgentString
+        infantil = PlayerArmazem.parental(this).infantil
+        sitesLiberados = BrowserKids.parse(prefsKids().getString("sites", ""))
         val inicio = intent.getStringExtra(EXTRA_URL)?.let { BrowserRules.toUrl(it) } ?: BrowserRules.HOME
-        web.loadUrl(inicio)
+        irPara(inicio)
+    }
+
+    private var uaPadrao: String = ""
+
+    /** Nome do site na barra; página http (sem cadeado) ganha "Não seguro" em vermelho. */
+    private fun mostrarSite(url: String) {
+        val site = BrowserRules.siteName(url)
+        if (BrowserRules.semCadeado(url)) {
+            titulo.text = getString(R.string.browser_insecure, site); titulo.setTextColor(Estilo.ERRO)
+        } else {
+            titulo.text = site; titulo.setTextColor(Estilo.TEXTO_3)
+        }
+    }
+
+    // Modo infantil (BrowserKids): lido uma vez ao abrir; o navegador roda em processo próprio e fecha ao sair, então vale a regra de agora.
+    private var infantil = false
+    private var sitesLiberados: Set<String> = emptySet()
+    private fun prefsKids() = getSharedPreferences("browser_kids", MODE_PRIVATE)
+
+    /** No modo infantil, só abre site da lista dos pais; os outros mostram o aviso e os pais liberam com o PIN. */
+    private fun bloqueadoParaCrianca(url: String): Boolean = infantil && !BrowserKids.allows(sitesLiberados, url)
+
+    private fun avisarSiteNaoLiberado(url: String) {
+        val site = BrowserKids.host(url) ?: BrowserRules.siteName(url)
+        val d = CaixaTv(this).setTitle(getString(R.string.browser_kids_title))
+            .setMessage(getString(R.string.browser_kids_msg, site))
+            .setPositiveButton(getString(R.string.browser_kids_allow)) { _, _ ->
+                PinNaTela.pedir(this, getString(R.string.browser_kids_pin)) {
+                    sitesLiberados = BrowserKids.add(sitesLiberados, url)
+                    prefsKids().edit().putString("sites", BrowserKids.toJson(sitesLiberados)).apply()
+                    irPara(url)
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null).create()
+        d.show()
+    }
+
+    /** Letra e identificação certas para a página que vai abrir; usa a versão de TV do site quando ele tem uma. */
+    private fun irPara(url: String) {
+        val destino = BrowserRules.tvVersion(url) ?: url
+        if (bloqueadoParaCrianca(destino)) { avisarSiteNaoLiberado(destino); return }
+        web.settings.userAgentString = BrowserRules.userAgentFor(destino) ?: uaPadrao
+        web.settings.textZoom = BrowserRules.textZoomFor(destino)
+        web.loadUrl(destino)
     }
 
     private fun clienteDaPagina() = object : WebViewClient() {
         // Só http/https navegam: "intent:", "file:", "javascript:" e outros esquemas não abrem nada.
-        override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest): Boolean = !BrowserRules.allowed(r.url.toString())
+        // Link para um site com versão de TV (youtube.com) é trocado pela versão de TV; a página original nem chega ao histórico.
+        override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest): Boolean {
+            val u = r.url.toString()
+            if (!BrowserRules.allowed(u)) return true
+            if (r.isForMainFrame && bloqueadoParaCrianca(u)) { avisarSiteNaoLiberado(u); return true }
+            if (r.isForMainFrame && BrowserRules.tvVersion(u) != null) { irPara(u); return true }
+            if (r.isForMainFrame) {
+                v.settings.userAgentString = BrowserRules.userAgentFor(u) ?: uaPadrao
+                v.settings.textZoom = BrowserRules.textZoomFor(u)
+            }
+            return false
+        }
 
         // Roda em outra thread: só anota o endereço que a página pediu se for vídeo (m3u8, mpd, mp4, webm).
         override fun shouldInterceptRequest(v: WebView, r: WebResourceRequest): WebResourceResponse? {
@@ -132,11 +199,18 @@ class BrowserActivity : Activity() {
 
         override fun onPageStarted(v: WebView, url: String, favicon: android.graphics.Bitmap?) {
             videos.clear(); atualizarBotao()
-            titulo.text = BrowserRules.siteName(url)
+            mostrarSite(url)
         }
 
-        override fun onPageFinished(v: WebView, url: String) { procurarVideoNaPagina(v) }
-        // onReceivedSslError não é sobrescrito de propósito: o padrão recusa o certificado inválido.
+        // Certificado inválido: o padrão do WebView é recusar a página; aqui continua recusando (nunca "continuar assim mesmo") e a barra diz o porquê.
+        override fun onReceivedSslError(v: WebView, handler: android.webkit.SslErrorHandler, error: android.net.http.SslError) {
+            handler.cancel()
+            titulo.text = getString(R.string.browser_ssl_error, BrowserRules.siteName(error.url.orEmpty()))
+            titulo.setTextColor(Estilo.ERRO)
+        }
+
+        override fun onPageFinished(v: WebView, url: String) { procurarVideoNaPagina(v); guardarNoHistorico(url, v.title.orEmpty()) }
+        
     }
 
     private fun clienteDeTela() = object : WebChromeClient() {
@@ -191,6 +265,13 @@ class BrowserActivity : Activity() {
         }
     }
 
+    /** Esconde banners de cookie, pop-ups e camadas que cobrem a página; se não achou nada, avisa. */
+    private fun limparPagina() {
+        web.evaluateJavascript(BrowserCleaner.SCRIPT) { r ->
+            if (r?.trim('"') == "0") android.widget.Toast.makeText(this, R.string.browser_clean_none, android.widget.Toast.LENGTH_SHORT).show()
+        }
+    }
+
     private fun tocarNoSofaly() {
         val v = VideoSniffer.find(videos.toList()).firstOrNull() ?: return
         val site = BrowserRules.siteName(web.url ?: v.url)
@@ -208,7 +289,7 @@ class BrowserActivity : Activity() {
             addView(campo)
         }
         val d = CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert).setTitle(getString(R.string.browser_open_title)).setView(moldura)
-            .setPositiveButton(android.R.string.ok) { _, _ -> BrowserRules.toUrl(campo.text.toString())?.let { web.loadUrl(it) } }
+            .setPositiveButton(android.R.string.ok) { _, _ -> BrowserRules.toUrl(campo.text.toString())?.let { irPara(it) } }
             .setNegativeButton(android.R.string.cancel, null).create()
         CampoTv.enterConfirma(campo, d)
         d.show()
@@ -222,6 +303,62 @@ class BrowserActivity : Activity() {
     private fun favoritos(): List<BrowserFavorites.Fav> = BrowserFavorites.parse(prefsFav().getString(chaveFav(), ""))
     private fun guardarFavoritos(l: List<BrowserFavorites.Fav>) { prefsFav().edit().putString(chaveFav(), BrowserFavorites.toJson(l)).apply() }
 
+    // Histórico do perfil (BrowserHistory): mesma chave de perfil dos favoritos, outro arquivo de preferências.
+    private fun prefsHist() = getSharedPreferences("browser_hist", MODE_PRIVATE)
+    private fun chaveHist() = "hist:" + Perfil.chaveDados(this)
+    private fun historico(): List<BrowserHistory.Item> = BrowserHistory.parse(prefsHist().getString(chaveHist(), ""))
+    private fun guardarNoHistorico(url: String, titulo: String) {
+        if (url == "about:blank") return
+        val nova = BrowserHistory.add(historico(), url, titulo)
+        prefsHist().edit().putString(chaveHist(), BrowserHistory.toJson(nova)).apply()
+    }
+
+    private fun abrirHistorico() {
+        val coluna = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPaddingRelative(Estilo.dp(this@BrowserActivity, 20), Estilo.dp(this@BrowserActivity, 8), Estilo.dp(this@BrowserActivity, 20), 0)
+        }
+        var janela: CaixaTv.Janela? = null
+        val lista = historico()
+        if (lista.isEmpty()) {
+            coluna.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.browser_history_empty)))
+        } else {
+            coluna.addView(Estilo.botao(this, getString(R.string.browser_history_clear)).apply {
+                setOnClickListener { prefsHist().edit().remove(chaveHist()).apply(); janela?.dismiss() }
+            }, LinearLayout.LayoutParams(-1, -2))
+            lista.forEach { h ->
+                coluna.addView(Estilo.botao(this, h.title, false).apply {
+                    maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END; gravity = Gravity.START or Gravity.CENTER_VERTICAL
+                    setOnClickListener { janela?.dismiss(); irPara(h.url) }
+                }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = Estilo.dp(this@BrowserActivity, Estilo.E1) })
+            }
+        }
+        val d = CaixaTv(this).setTitle(getString(R.string.browser_history)).setView(android.widget.ScrollView(this).apply { addView(coluna) })
+            .setNegativeButton(android.R.string.cancel, null).create()
+        janela = d
+        d.show()
+    }
+
+    /** O QR da página aberta: a câmera do celular abre a mesma página lá. O código é desenhado aqui, nada sai da TV. */
+    private fun mandarParaCelular() {
+        val texto = BrowserShare.qrText(web.url)
+        if (texto == null) {
+            android.widget.Toast.makeText(this, if (web.url.isNullOrBlank() || !BrowserRules.allowed(web.url.orEmpty())) R.string.browser_send_phone_none else R.string.browser_send_phone_long, android.widget.Toast.LENGTH_LONG).show()
+            return
+        }
+        val lado = Estilo.dp(this, 260)
+        val coluna = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL
+            setPaddingRelative(Estilo.dp(this@BrowserActivity, 20), Estilo.dp(this@BrowserActivity, 8), Estilo.dp(this@BrowserActivity, 20), 0)
+            addView(android.widget.ImageView(this@BrowserActivity).apply {
+                setImageBitmap(runCatching { QrCodigo.bitmap(texto, lado) }.getOrNull())
+            }, LinearLayout.LayoutParams(lado, lado))
+            addView(Estilo.texto(this@BrowserActivity, Estilo.Papel.LEGENDA, getString(R.string.browser_send_phone_msg, BrowserRules.siteName(texto))),
+                LinearLayout.LayoutParams(-1, -2).apply { topMargin = Estilo.dp(this@BrowserActivity, Estilo.E2) })
+        }
+        CaixaTv(this).setTitle(getString(R.string.browser_send_phone)).setView(coluna).setNegativeButton(android.R.string.ok, null).create().show()
+    }
+
     private fun abrirFavoritos() {
         val atual = web.url?.takeIf { BrowserRules.allowed(it) }
         val coluna = LinearLayout(this).apply {
@@ -231,6 +368,12 @@ class BrowserActivity : Activity() {
         var janela: CaixaTv.Janela? = null
         fun montar() {
             coluna.removeAllViews()
+            coluna.addView(Estilo.botao(this, getString(R.string.browser_history)).apply {
+                setOnClickListener { janela?.dismiss(); abrirHistorico() }
+            }, LinearLayout.LayoutParams(-1, -2))
+            coluna.addView(Estilo.botao(this, getString(R.string.browser_send_phone)).apply {
+                setOnClickListener { janela?.dismiss(); mandarParaCelular() }
+            }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = Estilo.dp(this@BrowserActivity, Estilo.E1) })
             val lista = favoritos()
             if (atual != null) {
                 val ja = BrowserFavorites.has(lista, atual)
@@ -245,7 +388,7 @@ class BrowserActivity : Activity() {
                 val linha = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
                 linha.addView(Estilo.botao(this, f.title, false).apply {
                     maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END; gravity = Gravity.START or Gravity.CENTER_VERTICAL
-                    setOnClickListener { janela?.dismiss(); web.loadUrl(f.url) }
+                    setOnClickListener { janela?.dismiss(); irPara(f.url) }
                 }, LinearLayout.LayoutParams(0, -2, 1f))
                 linha.addView(Estilo.botao(this, "✕", false).apply {
                     contentDescription = getString(R.string.browser_fav_remove)
@@ -381,6 +524,9 @@ class BrowserActivity : Activity() {
             raiz.removeView(web); web.removeAllViews(); web.destroy()
         }
         super.onDestroy()
+        // A tela roda no processo ":browser": ao fechar de verdade, o processo termina e o Chromium devolve tudo.
+        // (Girar a tela não passa por aqui: configChanges já cobre.)
+        if (isFinishing) android.os.Process.killProcess(android.os.Process.myPid())
     }
 
     companion object {

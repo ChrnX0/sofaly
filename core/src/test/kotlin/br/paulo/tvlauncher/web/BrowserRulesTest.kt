@@ -55,4 +55,32 @@ class BrowserRulesTest {
         assertEquals(null, BrowserRules.refererOf(null))
         assertEquals(null, BrowserRules.refererOf("https:///x"))
     }
+
+    @Test fun versaoDeTvDoYoutube() {
+        assertEquals("https://www.youtube.com/tv", BrowserRules.tvVersion("https://www.youtube.com/"))
+        assertEquals("https://www.youtube.com/tv", BrowserRules.tvVersion("https://m.youtube.com/feed/trending"))
+        assertEquals("https://www.youtube.com/tv#/watch?v=dQw4w9WgXcQ", BrowserRules.tvVersion("https://www.youtube.com/watch?feature=x&v=dQw4w9WgXcQ"))
+        assertNull(BrowserRules.tvVersion("https://www.youtube.com/tv"))          // sem laço
+        assertNull(BrowserRules.tvVersion("https://www.youtube.com/tv#/watch?v=abcdefg"))
+        assertNull(BrowserRules.tvVersion("https://g1.globo.com/"))               // site sem versão de TV
+        assertNull(BrowserRules.tvVersion("https://youtube.com.evil.com/"))       // host parecido não vale
+        assertNull(BrowserRules.tvVersion("javascript:alert(1)"))
+    }
+
+    @Test fun letraEUserAgentPorPagina() {
+        assertEquals(BrowserRules.TV_USER_AGENT, BrowserRules.userAgentFor("https://www.youtube.com/tv"))
+        assertNull(BrowserRules.userAgentFor("https://www.youtube.com/watch?v=abcdefg"))
+        assertNull(BrowserRules.userAgentFor("https://g1.globo.com/"))
+        assertEquals(100, BrowserRules.textZoomFor("https://www.youtube.com/tv"))
+        assertEquals(125, BrowserRules.textZoomFor("https://g1.globo.com/"))
+    }
+
+    @Test fun avisoDeSemCadeado() {
+        assertTrue(BrowserRules.semCadeado("http://exemplo.com/login"))
+        assertTrue(BrowserRules.semCadeado(" HTTP://exemplo.com"))
+        assertFalse(BrowserRules.semCadeado("https://exemplo.com"))
+        assertFalse(BrowserRules.semCadeado("https://exemplo.com/?next=http://x.com"))
+        assertFalse(BrowserRules.semCadeado(null))
+        assertFalse(BrowserRules.semCadeado("javascript:alert(1)"))
+    }
 }

@@ -14,4 +14,19 @@
     <string name="browser_fav_remove">Kaldır</string>
     <string name="browser_reader">Okuma modu</string>
     <string name="browser_reader_empty">Bu sayfada okunacak metin yok</string>
+    <string name="browser_clean">Sayfayı temizle</string>
+    <string name="browser_clean_none">Bu sayfada temizlenecek bir şey yok</string>
+    <string name="browser_history">Geçmiş</string>
+    <string name="browser_history_clear">Geçmişi temizle</string>
+    <string name="browser_history_empty">Henüz ziyaret edilen sayfa yok</string>
+    <string name="browser_kids_title">Siteye izin verilmedi</string>
+    <string name="browser_kids_msg">%1$s, ebeveynlerin izin verdiği listede değil.</string>
+    <string name="browser_kids_allow">İzin ver (ebeveyn)</string>
+    <string name="browser_kids_pin">Bu siteye izin vermek için ebeveyn PIN\'i</string>
+    <string name="browser_insecure">Güvenli değil · %1$s</string>
+    <string name="browser_ssl_error">%1$s: geçersiz sertifika, sayfa engellendi</string>
+    <string name="browser_send_phone">Telefona gönder</string>
+    <string name="browser_send_phone_msg">%1$s sayfasını telefonda açmak için telefon kamerasını koda doğrultun.</string>
+    <string name="browser_send_phone_none">Önce bir web sayfası açın</string>
+    <string name="browser_send_phone_long">Bu adres bir kod için çok uzun</string>
 </resources>

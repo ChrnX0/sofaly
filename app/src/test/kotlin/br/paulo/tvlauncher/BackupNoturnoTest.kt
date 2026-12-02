@@ -93,7 +93,7 @@ class BackupNoturnoTest {
     @Test fun horarioDaAVolta() {
         assertEquals(0, Rg.mudarHorario(23 * 60 + 30, 30))
         assertEquals(23 * 60 + 30, Rg.mudarHorario(0, -30))
-        assertEquals("03:30", Rg.hhmm(210))
+        assertEquals("03:30", TimeText.minuteOfDay(210))   // o texto do horário (era Rg.hhmm; limpeza G: TimeText)
     }
 
     // ---------------------------------------------------------------- nomes, rotação e destino

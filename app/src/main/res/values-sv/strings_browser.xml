@@ -14,4 +14,19 @@
     <string name="browser_fav_remove">Ta bort</string>
     <string name="browser_reader">Läsläge</string>
     <string name="browser_reader_empty">Det finns ingen text att läsa på sidan</string>
+    <string name="browser_clean">Rensa sidan</string>
+    <string name="browser_clean_none">Inget att rensa på den här sidan</string>
+    <string name="browser_history">Historik</string>
+    <string name="browser_history_clear">Rensa historik</string>
+    <string name="browser_history_empty">Inga sidor besökta än</string>
+    <string name="browser_kids_title">Webbplatsen är inte tillåten</string>
+    <string name="browser_kids_msg">%1$s finns inte på listan som föräldrarna tillåtit.</string>
+    <string name="browser_kids_allow">Tillåt (föräldrar)</string>
+    <string name="browser_kids_pin">Föräldrars PIN för att tillåta webbplatsen</string>
+    <string name="browser_insecure">Inte säker · %1$s</string>
+    <string name="browser_ssl_error">%1$s: ogiltigt certifikat, sidan blockerad</string>
+    <string name="browser_send_phone">Skicka till mobilen</string>
+    <string name="browser_send_phone_msg">Rikta mobilens kamera mot koden för att öppna %1$s där.</string>
+    <string name="browser_send_phone_none">Öppna en webbsida först</string>
+    <string name="browser_send_phone_long">Adressen är för lång för en kod</string>
 </resources>

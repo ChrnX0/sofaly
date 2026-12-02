@@ -92,8 +92,8 @@ class ExtrasActivity : Activity() {
         linhaDormir({ getString(R.string.dormir_dia) }, { textoDia() }, 1, protegida = false) { delta ->
             diaSel = Math.floorMod(diaSel + 1 + delta, 8) - 1   // -1 (todos), 0 (dom) .. 6 (sáb)
         }
-        linhaDormir({ getString(R.string.dormir_inicio) }, { hhmm(janelaSel().inicio) }, 30) { d -> mudarJanela(d, 0) }
-        linhaDormir({ getString(R.string.dormir_fim) }, { hhmm(janelaSel().fim) }, 30) { d -> mudarJanela(0, d) }
+        linhaDormir({ getString(R.string.dormir_inicio) }, { TimeText.minuteOfDay(janelaSel().inicio) }, 30) { d -> mudarJanela(d, 0) }
+        linhaDormir({ getString(R.string.dormir_fim) }, { TimeText.minuteOfDay(janelaSel().fim) }, 30) { d -> mudarJanela(0, d) }
         linhaDormir({ getString(R.string.dormir_voltar_padrao) }, { null }, 0) { _ ->
             if (diaSel >= 0) HoraDormirTv.definirDias(this, HoraDormirTv.dias(this).toMutableList().also { it[diaSel] = null })
             // Com "todos" já é o padrão: diz isso em vez de não fazer nada (TodoBotaoFazAlgoTest, 25/11/2026).
@@ -174,8 +174,9 @@ class ExtrasActivity : Activity() {
     private fun infoNoite(): ColumnsScreen.Info {
         val ini = NoiteCasa.inicio(this); val fim = NoiteCasa.fim(this)
         val filtroSegue = FiltroNoturno.inicio(this) == ini && FiltroNoturno.fim(this) == fim
-        return ColumnsScreen.Info(getString(R.string.noite_casa_titulo), "${hhmm(ini)} – ${hhmm(fim)}",
-            getString(if (filtroSegue) R.string.noite_casa_corpo else R.string.noite_casa_corpo_filtro_proprio))
+        // Só o texto que explica: o título e as horas já estão na lista e nas duas linhas ao lado (varredura de melhorias
+        // 01/12/2026: o mesmo "23:00 – 07:00" aparecia três vezes).
+        return ColumnsScreen.Info(body = getString(if (filtroSegue) R.string.noite_casa_corpo else R.string.noite_casa_corpo_filtro_proprio))
     }
 
     /** Coluna da direita do filtro noturno: ligado agora, ou a que horas liga; e o que ele faz. */
@@ -186,9 +187,9 @@ class ExtrasActivity : Activity() {
         val agora = when {
             !Extras.ligado(this, Extras.Chave.FILTRO_NOTURNO) -> getString(R.string.col_filter_off)
             FiltroNoturno.dentro(agoraMin(), ini, fim) -> getString(R.string.col_filter_on)
-            else -> getString(R.string.col_filter_at, hhmm(ini))
+            else -> getString(R.string.col_filter_at, TimeText.minuteOfDay(ini))
         }
-        return ColumnsScreen.Info(getString(R.string.col_now), agora, getString(R.string.col_filter_body, hhmm(ini), hhmm(fim), forca))
+        return ColumnsScreen.Info(getString(R.string.col_now), agora, getString(R.string.col_filter_body, TimeText.minuteOfDay(ini), TimeText.minuteOfDay(fim), forca))
     }
 
     /** Hora de dormir: o estado de hoje e o que vale na janela do dia em edição. */
@@ -197,11 +198,11 @@ class ExtrasActivity : Activity() {
         val agora = when {
             !Extras.ligado(this, Extras.Chave.HORA_DORMIR) -> getString(R.string.col_sleep_off)
             HoraDormir.dentro(agoraMin(), hoje.inicio, hoje.fim) -> getString(R.string.col_sleep_now)
-            else -> getString(R.string.col_sleep_at, hhmm(hoje.inicio))
+            else -> getString(R.string.col_sleep_at, TimeText.minuteOfDay(hoje.inicio))
         }
         val j = janelaSel()
         val teto = Extras.numero(this, HoraDormir.CHAVE_TETO, HoraDormir.PADRAO_TETO)
-        return ColumnsScreen.Info(getString(R.string.col_now), agora, getString(R.string.col_sleep_body, hhmm(j.inicio), hhmm(j.fim), teto))
+        return ColumnsScreen.Info(getString(R.string.col_now), agora, getString(R.string.col_sleep_body, TimeText.minuteOfDay(j.inicio), TimeText.minuteOfDay(j.fim), teto))
     }
 
     /** Tempo de tela: quanto falta hoje e o que acontece quando acaba. */
@@ -235,7 +236,7 @@ class ExtrasActivity : Activity() {
             FiltroNoturno.avaliar()
             atualizarTextos()
         }
-        val t = linha({ getString(rotulo) }, { if (hora) hhmm(valor()) else "${valor()}%" }) { mudar(passo) }
+        val t = linha({ getString(rotulo) }, { if (hora) TimeText.minuteOfDay(valor()) else "${valor()}%" }) { mudar(passo) }
         t.setOnKeyListener { _, code, e ->
             if (e.action != KeyEvent.ACTION_DOWN) return@setOnKeyListener false
             when (code) {
@@ -352,7 +353,6 @@ class ExtrasActivity : Activity() {
         }
     }
 
-    private fun hhmm(min: Int) = "%02d:%02d".format(min / 60, min % 60)
 
 
     private fun acordarPc() {

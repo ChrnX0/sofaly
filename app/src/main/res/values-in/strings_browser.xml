@@ -14,4 +14,19 @@
     <string name="browser_fav_remove">Hapus</string>
     <string name="browser_reader">Mode baca</string>
     <string name="browser_reader_empty">Halaman ini tidak punya teks untuk dibaca</string>
+    <string name="browser_clean">Bersihkan halaman</string>
+    <string name="browser_clean_none">Tidak ada yang perlu dibersihkan di halaman ini</string>
+    <string name="browser_history">Riwayat</string>
+    <string name="browser_history_clear">Hapus riwayat</string>
+    <string name="browser_history_empty">Belum ada halaman yang dikunjungi</string>
+    <string name="browser_kids_title">Situs tidak diizinkan</string>
+    <string name="browser_kids_msg">%1$s tidak ada dalam daftar yang diizinkan orang tua.</string>
+    <string name="browser_kids_allow">Izinkan (orang tua)</string>
+    <string name="browser_kids_pin">PIN orang tua untuk mengizinkan situs ini</string>
+    <string name="browser_insecure">Tidak aman · %1$s</string>
+    <string name="browser_ssl_error">%1$s: sertifikat tidak valid, halaman diblokir</string>
+    <string name="browser_send_phone">Kirim ke ponsel</string>
+    <string name="browser_send_phone_msg">Arahkan kamera ponsel ke kode untuk membuka %1$s di sana.</string>
+    <string name="browser_send_phone_none">Buka halaman web terlebih dahulu</string>
+    <string name="browser_send_phone_long">Alamat ini terlalu panjang untuk kode</string>
 </resources>

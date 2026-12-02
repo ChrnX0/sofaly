@@ -14,6 +14,13 @@ import android.util.Log
  * Tenta duas fontes: o resumo agregado e, se vier vazio, a lista de eventos "app foi para o primeiro plano".
  */
 object Uso {
+    /** O "acesso ao uso" está liberado para o launcher? Sem ele as listas vêm vazias (era o Recursos.usoLiberado). */
+    fun liberado(ctx: Context): Boolean = try {
+        val ops = ctx.getSystemService(android.app.AppOpsManager::class.java)
+        ops.unsafeCheckOpNoThrow(android.app.AppOpsManager.OPSTR_GET_USAGE_STATS, android.os.Process.myUid(), ctx.packageName) ==
+            android.app.AppOpsManager.MODE_ALLOWED
+    } catch (e: Exception) { false }
+
     private const val TAG = "TvLauncher.Uso"
     private const val QUATORZE_DIAS = 14L * 24 * 3600 * 1000
 

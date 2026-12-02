@@ -519,7 +519,7 @@ class RadioActivity : Activity() {
         val fim = NoiteCasa.fim(this)
         val itens = ops.map { o ->
             when (o) {
-                SleepNoise.ATE_FIM_DA_NOITE -> getString(R.string.sn_until_night_end, "%02d:%02d".format(fim / 60, fim % 60))
+                SleepNoise.ATE_FIM_DA_NOITE -> getString(R.string.sn_until_night_end, TimeText.minuteOfDay(fim))
                 SleepNoise.SEM_TIMER -> getString(R.string.sn_no_timer)
                 else -> getString(R.string.pl_dormir_min, o)
             } as CharSequence

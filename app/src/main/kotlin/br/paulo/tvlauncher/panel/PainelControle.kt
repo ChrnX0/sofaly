@@ -1,9 +1,6 @@
 package br.paulo.tvlauncher.panel
 
-import br.paulo.tvlauncher.AppIdentity
-import br.paulo.tvlauncher.TvAccessibility
 import android.accessibilityservice.AccessibilityService
-import android.app.admin.DevicePolicyManager
 import android.app.usage.StorageStatsManager
 import android.app.usage.UsageStatsManager
 import android.content.Context
@@ -18,6 +15,9 @@ import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.PainelApps
 import br.paulo.tvlauncher.PlayPolicy
+import br.paulo.tvlauncher.TvAccessibility
+import br.paulo.tvlauncher.TvOwner
+import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.home.Home
@@ -26,8 +26,6 @@ import br.paulo.tvlauncher.input.TextoNaTv
 import br.paulo.tvlauncher.mcp.McpPoderRegras
 import br.paulo.tvlauncher.network.LgNetcast
 import br.paulo.tvlauncher.network.VolumeLg
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
-import br.paulo.tvlauncher.privilege.PrivilegioDO
 import java.io.ByteArrayOutputStream
 import java.util.Calendar
 import java.util.concurrent.CountDownLatch
@@ -134,7 +132,7 @@ object PainelControle {
 
     /** Roda um comando montado aqui no nosso shell. null = rodou; senão o motivo (sem resposta do shell). */
     private fun shell(ctx: Context, cmd: String): String? =
-        if (GuardiaoShizuku.comando(ctx, cmd) == null) "o shell do launcher não respondeu (a depuração sem fio está ligada?)" else null
+        if (TvShell.run(ctx, cmd) == null) "o shell do launcher não respondeu (a depuração sem fio está ligada?)" else null
 
     /** Texto aceito: o ASCII de ChecagensPainel.textoTvValido ou, com acento, TextoNaTv.validoPainel (ideia 56). */
     fun textoValido(t: String) = ChecagensPainel.textoTvValido(t) || TextoNaTv.validoPainel(t)
@@ -174,6 +172,21 @@ object PainelControle {
         catch (e: Exception) { "o Android não deixou abrir (${e.javaClass.simpleName})" }
     }
 
+    /**
+     * Abre um link http(s) no navegador do Sofaly (item 4 da fila do navegador, 02/12/2026): o link que veio do "compartilhar"
+     * do celular cai no navegador com cursor, cadeado, modo infantil e botão de vídeo, em vez de depender de qual app da TV
+     * se registrou para links. null = abriu; senão o motivo.
+     */
+    fun abrirNoNavegador(ctx: Context, link: String): String? {
+        if (!McpPoderRegras.linkValido(link)) return "link inválido"
+        AutoDesligar.atividade()
+        return try {
+            ctx.startActivity(android.content.Intent(ctx, br.paulo.tvlauncher.BrowserActivity::class.java)
+                .putExtra(br.paulo.tvlauncher.BrowserActivity.EXTRA_URL, link)
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)); null
+        } catch (e: Exception) { "o Android não deixou abrir (${e.javaClass.simpleName})" }
+    }
+
     // ---------------------------------------------------------------- apps: abrir, parar, limpar dados
 
     fun abrir(ctx: Context, pacote: String): String? {
@@ -191,36 +204,6 @@ object PainelControle {
         if (PainelApps.protegido(ctx, pacote)) return "este app não se para pelo painel (o sistema ou o launcher dependem dele)"
         if (!ChecagensPainel.pacoteValido(pacote)) return "pacote inválido"
         return shell(ctx, "am force-stop $pacote")
-    }
-
-    /** Apaga os dados do app (login, configurações, downloads dele), como "Limpar dados". Sem volta. Só app instalado. */
-    fun limparDados(ctx: Context, pacote: String, deSistemaTambem: Boolean = false): String? {
-        if (PainelApps.protegido(ctx, pacote)) return "este app é protegido"
-        val ai = try { ctx.packageManager.getApplicationInfo(pacote, 0) } catch (e: Exception) { return "app não encontrado" }
-        // [deSistemaTambem]: a saída do hóspede limpa YouTube/Netflix de fábrica (são apps de sistema no Google TV);
-        // o painel continua recusando. PainelApps.protegido acima segura os essenciais nos dois casos.
-        if (!deSistemaTambem && ai.flags and android.content.pm.ApplicationInfo.FLAG_SYSTEM != 0) return "app do sistema: limpe pelas Configurações da TV"
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return "Android antigo demais"
-        if (!PrivilegioDO.somosDonos(ctx)) return "o launcher não é mais o dono do aparelho (Device Owner)"
-        val pronto = CountDownLatch(1)
-        var ok = false
-        try {
-            ctx.getSystemService(DevicePolicyManager::class.java).clearApplicationUserData(
-                AppIdentity.admin(ctx), pacote, executor
-            ) { _, sucesso -> ok = sucesso; pronto.countDown() }
-        } catch (e: Exception) { return "o Android recusou: ${e.javaClass.simpleName}" }
-        if (!pronto.await(30, TimeUnit.SECONDS)) return "o Android não respondeu em 30 s"
-        return if (ok) null else "o Android recusou"
-    }
-
-    // ---------------------------------------------------------------- a TV inteira
-
-    /** Reinicia a TV (Device Owner). O painel volta sozinho depois do boot, se estiver ligado. */
-    fun reiniciarTv(ctx: Context): String? {
-        if (!PrivilegioDO.somosDonos(ctx)) return "o launcher não é mais o dono do aparelho (Device Owner)"
-        return try {
-            ctx.getSystemService(DevicePolicyManager::class.java).reboot(AppIdentity.admin(ctx)); null
-        } catch (e: Exception) { Log.w(TAG, "reboot: $e"); "o Android recusou: ${e.javaClass.simpleName}" }
     }
 
     // ---------------------------------------------------------------- uso e espaço

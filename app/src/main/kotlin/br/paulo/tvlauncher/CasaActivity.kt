@@ -359,9 +359,10 @@ class CasaActivity : Activity() {
         val c = cartoes[id] ?: return
         val estado = estadoDe(e)
         if (estado == "unavailable" || estado == "unknown") return
-        ajusteClima = e.clima
-        if (e.clima != null) {   // ideia 51: ◀ ▶ muda a temperatura pedida
-            ajusteTemp = e.clima.alvo ?: e.clima.atual?.let { Math.round(it).toDouble() } ?: 24.0
+        val clima = e.clima   // local: o Kotlin não faz smart cast em propriedade de outro módulo (CasaHA mora no :ui)
+        ajusteClima = clima
+        if (clima != null) {   // ideia 51: ◀ ▶ muda a temperatura pedida
+            ajusteTemp = clima.alvo ?: clima.atual?.let { Math.round(it).toDouble() } ?: 24.0
             ajuste = c; ajusteCores = emptyList(); ajusteCor = -1; ignorarSoltarOk = true
             c.mostrarTexto(getString(R.string.casa_temp_ajuste, formatarGraus(ajusteTemp)))
             return

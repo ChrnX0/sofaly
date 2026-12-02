@@ -96,8 +96,6 @@ object BackupNoturnoRegras {
     fun diaDoNome(nome: String): String =
         Regex("""(\d{4})(\d{2})(\d{2})""").find(nome)?.destructured?.let { (a, m, d) -> "$d/$m/$a" } ?: nome
 
-    /** "03:30" */
-    fun hhmm(minutoDoDia: Int): String = "%02d:%02d".format(minutoDoDia / 60, minutoDoDia % 60)
 
     /** Anda o horário em [delta] minutos, dando a volta no relógio. */
     fun mudarHorario(minutoDoDia: Int, delta: Int): Int = Math.floorMod(minutoDoDia + delta, 24 * 60)
