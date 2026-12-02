@@ -334,7 +334,7 @@ class AlarmesActivity : Activity() {
             coluna.topo = dp(72).toFloat()
             // O próximo alarme, em pilha (rótulo, hora grande, dia): um embaixo do outro, nunca por cima.
             conteudo.addView(prox, lp(dp(300), -2, 620, 132))
-            conteudo.addView(colunaAtalhos, lp(-2, -2, 620, 352))
+            conteudo.addView(colunaAtalhos, lp(-2, -2, 620, 376))
             pintarAtalhos()
             conteudo.addView(CrossColumn.dicas(this@AlarmesActivity,
                 getString(R.string.grv_dica_ok) to getString(R.string.al_dica_editar),
