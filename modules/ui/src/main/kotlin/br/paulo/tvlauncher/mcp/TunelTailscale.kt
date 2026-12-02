@@ -297,7 +297,7 @@ object TunelTailscale {
         } catch (e: Exception) { Log.w(TAG, "não cifrou a chave: ${e.javaClass.simpleName}"); false }
     }
 
-    internal fun chave(ctx: Context): String? {
+    fun chave(ctx: Context): String? {
         val p = prefs(ctx)
         val cifrada = p.getString("chave_cifrada", null) ?: return null
         val iv = p.getString("chave_iv", null) ?: return null
