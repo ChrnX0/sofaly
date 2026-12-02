@@ -274,7 +274,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             icone.animate().translationX(0f).scaleX(1f).scaleY(1f).setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo).start()
             for (t in listOf(nome, barrinha, desc)) {
                 t.animate().cancel(); t.alpha = 0f; t.translationY = dp(6f * direcao)
-                t.animate().alpha(1f).translationY(0f).setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo).withLayer()   // camada: o alfa não redesenha o texto a cada quadro
+                t.animate().alpha(1f).translationY(0f).setStartDelay(StripHome.MS_VOO / 2).setDuration(StripHome.MS_VOO / 2 + 80).setInterpolator(curvaVoo)
                     .withEndAction { t.animate().setStartDelay(0) }.start()
             }
         } else if (!linhaAnimando) {
