@@ -278,13 +278,15 @@
             android:label="@string/brand_about" />
         <!-- Navegador com player (cleanyourtv, item 7): WebView do sistema com cursor; o vídeo da página vai para o nosso player. -->
         <!-- Processo PRÓPRIO (02/12/2026): o WebView não devolvia memória ao sair (launcher 131 MB -> 231 MB depois de 8 páginas,
-             medido na Sala). Ao fechar a tela o processo termina (BrowserActivity.onDestroy) e a memória volta inteira. -->
+             medido na Sala). Ao fechar a tela o processo termina (BrowserActivity.onDestroy) e a memória volta inteira.
+             screenLayout/smallestScreenSize (achado F4): a troca de resolução da TV não recria a tela; o que ainda recria
+             (fonte do sistema) volta às abas pelo onSaveInstanceState. -->
         <activity
             android:name=".BrowserActivity"
             android:process=":browser"
             android:launchMode="singleTask"
             android:exported="false"
-            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|uiMode|density|locale|layoutDirection"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|smallestScreenSize|screenLayout|uiMode|density|locale|layoutDirection"
             android:label="@string/browser_address" />
         <!-- TV ao vivo oficial (02/12/2026): a live que a própria emissora publica, no player embutido do YouTube; nada por cima do vídeo. -->
         <activity

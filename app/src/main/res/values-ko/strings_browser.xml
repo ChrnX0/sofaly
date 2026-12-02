@@ -25,6 +25,7 @@
     <string name="browser_kids_pin">이 사이트를 허용하는 보호자 PIN</string>
     <string name="browser_insecure">안전하지 않음 · %1$s</string>
     <string name="browser_ssl_error">%1$s: 인증서가 유효하지 않아 페이지를 차단했습니다</string>
+    <string name="browser_page_crashed">%1$s 페이지가 멈췄습니다(TV에서 열기에 너무 무거움)</string>
     <string name="browser_send_phone">휴대폰으로 보내기</string>
     <string name="browser_send_phone_msg">휴대폰 카메라로 코드를 비추면 %1$s이(가) 휴대폰에서 열립니다.</string>
     <string name="browser_send_phone_none">먼저 웹 페이지를 여세요</string>

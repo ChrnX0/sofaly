@@ -39,6 +39,33 @@ object BrowserKids {
         return sites.any { h == it || h.endsWith(".$it") }
     }
 
+    /**
+     * Quadro de dentro (iframe) de site fora da lista, no modo infantil (revisão 02/12/2026, achado F7). Porquê: o filtro só
+     * olhava a página principal; um site liberado que embute um portal de jogos ou vídeo de outro site abria esse quadro, a
+     * criança navegava dentro dele e o vídeo dele ia para o "Tocar no Sofaly". Para quê: o quadro de outro site não carrega
+     * (a tela devolve resposta vazia). Como: só pedido de documento ([isDocument]: o que o Chromium pede ao abrir um quadro)
+     * e só http/https; imagem, script e vídeo do próprio site liberado seguem (costumam vir de CDN com outro nome).
+     * Modo infantil desligado ou página principal: nunca (a principal tem o aviso com PIN no shouldOverrideUrlLoading).
+     */
+    fun blocksSubframe(kidsOn: Boolean, sites: Set<String>, url: String, isMainFrame: Boolean, headers: Map<String, String>?): Boolean {
+        if (!kidsOn || isMainFrame || !BrowserRules.allowed(url)) return false
+        if (!isDocument(headers)) return false
+        return !allows(sites, url)
+    }
+
+    /**
+     * O pedido é de uma página (documento HTML), não de imagem, script ou dados? Vale o "Accept" com text/html ou xhtml
+     * (o do Chromium ao abrir um quadro) ou o "Sec-Fetch-Dest" de quadro/documento; o nome do cabeçalho não diferencia
+     * maiúscula. Sem nenhum dos dois: não é página (bloquear aí quebraria imagens e scripts do site liberado).
+     */
+    fun isDocument(headers: Map<String, String>?): Boolean {
+        if (headers.isNullOrEmpty()) return false
+        fun valor(nome: String) = headers.entries.firstOrNull { it.key.equals(nome, true) }?.value?.lowercase().orEmpty()
+        val accept = valor("Accept")
+        if ("text/html" in accept || "application/xhtml+xml" in accept) return true
+        return valor("Sec-Fetch-Dest").trim() in setOf("iframe", "frame", "document")
+    }
+
     /** Libera o site do endereço (sem repetir, no máximo [MAX]); endereço sem site válido não muda nada. */
     fun add(sites: Set<String>, url: String): Set<String> {
         val h = host(url) ?: return sites

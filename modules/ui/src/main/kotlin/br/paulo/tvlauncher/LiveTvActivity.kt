@@ -9,8 +9,12 @@ import android.os.Bundle
 import android.view.KeyEvent
 import android.webkit.CookieManager
 import android.webkit.JavascriptInterface
+import android.webkit.RenderProcessGoneDetail
+import android.webkit.WebResourceRequest
 import android.webkit.WebView
+import android.webkit.WebViewClient
 import android.widget.FrameLayout
+import br.paulo.tvlauncher.web.BrowserCrash
 import br.paulo.tvlauncher.web.LiveChannels
 
 /**
@@ -32,8 +36,10 @@ class LiveTvActivity : Activity() {
 
     private var web: WebView? = null
     private var canal: LiveChannels.Channel? = null
+    private var raiz: FrameLayout? = null
+    /** Quedas recentes do renderizador (BrowserCrash): o player caindo sem parar vai para o app do YouTube, sem laço. */
+    private var quedas: List<Long> = emptyList()
 
-    @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (VigiaAtualizacao.fechada(this)) return   // modo seguro: tela que derrubou esta versão (VigiaAtualizacao)
@@ -44,6 +50,14 @@ class LiveTvActivity : Activity() {
         c.hls?.let { VodActivity.abrirUrl(this, it, c.name); finish(); return }
         // Dono bloqueia o player embutido (erro 150 conferido na Sala): vai direto ao app do YouTube, sem tela de erro no meio.
         if (!c.embeds) { abrirNoYoutube(); return }
+        raiz = FrameLayout(this).apply { setBackgroundColor(Color.BLACK) }
+        setContentView(raiz)
+        montar(c)
+    }
+
+    /** O WebView com o player embutido do canal; chamado de novo quando o renderizador cai ([cliente]). */
+    @SuppressLint("SetJavaScriptEnabled")
+    private fun montar(c: LiveChannels.Channel) {
         val w = WebView(this).apply {
             setBackgroundColor(Color.BLACK)
             settings.apply {
@@ -57,11 +71,45 @@ class LiveTvActivity : Activity() {
             // O player do YouTube guarda preferência e idade do espectador em cookie do próprio youtube.com.
             CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
             addJavascriptInterface(Ponte(), "SofalyLive")
+            webViewClient = cliente()
             isFocusable = true
         }
         web = w
-        setContentView(FrameLayout(this).apply { setBackgroundColor(Color.BLACK); addView(w, FrameLayout.LayoutParams(-1, -1)) })
+        raiz?.addView(w, FrameLayout.LayoutParams(-1, -1))
         w.loadDataWithBaseURL(LiveChannels.ORIGIN, LiveChannels.embedHtml(c), "text/html", "utf-8", null)
+        w.requestFocus()
+    }
+
+    /**
+     * Revisão 02/12/2026 (achado F2): sem um WebViewClient com onRenderProcessGone, o renderizador que cai (memória da TV
+     * de 2 GB) derruba o processo :browser inteiro, com o navegador junto. Aqui o WebView morto sai e o player volta; caindo
+     * de novo logo em seguida ([BrowserCrash]), a live abre no app do YouTube.
+     */
+    private fun cliente() = object : WebViewClient() {
+        /**
+         * Antes desta tela ter cliente, o WebView mandava a navegação da página para fora (o "Assistir no YouTube" do player
+         * abria o app do YouTube). Mantém isso como o WebView fazia: só com toque do usuário (ou redirecionamento dele), e o
+         * endereço vira um Intent só para atividades BROWSABLE, sem componente fixo.
+         */
+        override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest): Boolean {
+            if (!r.hasGesture() && !r.isRedirect) return false
+            val i = runCatching { Intent.parseUri(r.url.toString(), Intent.URI_INTENT_SCHEME) }.getOrNull() ?: return false
+            i.addCategory(Intent.CATEGORY_BROWSABLE); i.component = null
+            i.selector?.let { it.addCategory(Intent.CATEGORY_BROWSABLE); it.component = null }
+            return runCatching { startActivity(i); true }.getOrDefault(false)
+        }
+
+        override fun onRenderProcessGone(v: WebView, detail: RenderProcessGoneDetail): Boolean {
+            raiz?.removeView(v)
+            runCatching { v.destroy() }
+            if (v !== web) return true
+            web = null
+            quedas = BrowserCrash.record(quedas, android.os.SystemClock.elapsedRealtime())
+            anotarEstado("renderizador-caiu")
+            val c = canal
+            if (c != null && BrowserCrash.reload(quedas) && !isFinishing) montar(c) else abrirNoYoutube()
+            return true
+        }
     }
 
     /**

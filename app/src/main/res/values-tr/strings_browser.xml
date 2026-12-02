@@ -25,6 +25,7 @@
     <string name="browser_kids_pin">Bu siteye izin vermek için ebeveyn PIN\'i</string>
     <string name="browser_insecure">Güvenli değil · %1$s</string>
     <string name="browser_ssl_error">%1$s: geçersiz sertifika, sayfa engellendi</string>
+    <string name="browser_page_crashed">%1$s çalışmayı durdurdu (TV için fazla ağır)</string>
     <string name="browser_send_phone">Telefona gönder</string>
     <string name="browser_send_phone_msg">%1$s sayfasını telefonda açmak için telefon kamerasını koda doğrultun.</string>
     <string name="browser_send_phone_none">Önce bir web sayfası açın</string>
