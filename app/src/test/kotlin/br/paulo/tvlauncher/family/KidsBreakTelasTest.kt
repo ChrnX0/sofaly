@@ -121,4 +121,52 @@ class KidsBreakTelasTest {
         val r = TempoTela.refAoSubir(guardada, false, 9 * dia, 3 * 3_600_000L, 8)
         assertEquals(6L, TempoTela.horaDaConta(false, 9 * dia, 3 * 3_600_000L, r.parede, r.elapsed) / dia)
     }
+
+    /**
+     * Revisão de 02/12/2026: com a hora manual, a TV desligada da tomada à noite. A hora do sistema até 16 h depois da
+     * do último tique mede o tempo desligada; antes cada reinício o perdia e a hora da conta atrasava horas por noite.
+     */
+    @Test fun horaManualDuasNoitesSeguidasNaoAtrasam() {
+        val h = 3_600_000L
+        val dia = 24 * h
+        val noite1 = 5 * dia + 23 * h                       // 23 h do dia 5: último tique, e a TV sai da tomada
+        var guardada = TempoTela.Ref(noite1, 10 * h, 7, noite1)
+        assertEquals(guardada, TempoTela.lerRef(TempoTela.escreverRef(guardada)))
+        // Liga às 7 h do dia 6 (8 h depois), 2 min depois do boot: a conta é 7 h do dia 6, não 23 h do dia 5.
+        val manha1 = 6 * dia + 7 * h
+        var r = TempoTela.refAoSubir(guardada, false, manha1, 120_000L, 8)
+        assertEquals(manha1, TempoTela.horaDaConta(false, manha1, 120_000L, r.parede, r.elapsed))
+        // Fica ligada até 23 h do dia 6 (tique guardado), sai da tomada de novo e volta às 7 h do dia 7.
+        val noite2 = 6 * dia + 23 * h
+        val el2 = 120_000L + 16 * h
+        assertEquals(noite2, TempoTela.horaDaConta(false, noite2, el2, r.parede, r.elapsed))
+        guardada = TempoTela.Ref(noite2, el2, 8, noite2)
+        val manha2 = 7 * dia + 7 * h
+        r = TempoTela.refAoSubir(guardada, false, manha2, 90_000L, 9)
+        val t = TempoTela.horaDaConta(false, manha2, 90_000L, r.parede, r.elapsed)
+        assertEquals(manha2, t)
+        assertEquals(7L, t / dia)                           // o dia 7 conta, nenhum dia pulado
+    }
+
+    /** A data adiantada à mão continua não valendo depois de reiniciar, seja antes ou depois do boot. */
+    @Test fun horaManualDataAdiantadaEReiniciar() {
+        val h = 3_600_000L
+        val dia = 24 * h
+        val noite = 5 * dia + 20 * h
+        // Adiantou a data 3 dias com a TV ligada: a hora da conta ficou em 20 h do dia 5, a do sistema 3 dias à frente.
+        val guardada = TempoTela.Ref(noite, 10 * h, 7, noite + 3 * dia)
+        // Reiniciou logo: a hora do sistema perto da guardada vale só pelo que andou (1 min), não pelos 3 dias.
+        var r = TempoTela.refAoSubir(guardada, false, noite + 3 * dia + 60_000L, 30_000L, 8)
+        assertEquals(noite + 60_000L, TempoTela.horaDaConta(false, noite + 3 * dia + 60_000L, 30_000L, r.parede, r.elapsed))
+        // Adiantou de novo durante o boot (mais 2 dias, longe demais): conservador, a guardada mais o tempo desde o boot.
+        r = TempoTela.refAoSubir(guardada, false, noite + 5 * dia, 30_000L, 8)
+        val t = TempoTela.horaDaConta(false, noite + 5 * dia, 30_000L, r.parede, r.elapsed)
+        assertEquals(noite + 30_000L, t)
+        assertEquals(5L, t / dia)
+        // Hora para trás depois do boot: também não se confia nela.
+        r = TempoTela.refAoSubir(TempoTela.Ref(noite, 10 * h, 7), false, noite - h, 30_000L, 8)
+        assertEquals(noite + 30_000L, TempoTela.horaDaConta(false, noite - h, 30_000L, r.parede, r.elapsed))
+        // Texto antigo (sem a hora do sistema): vale a da conta.
+        assertEquals(noite, TempoTela.lerRef("$noite;${10 * h};7")!!.sistema)
+    }
 }

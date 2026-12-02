@@ -72,37 +72,52 @@ object TempoTela {
     fun horaDaConta(automatica: Boolean, parede: Long, elapsed: Long, refParede: Long, refElapsed: Long): Long =
         if (automatica || refParede <= 0L) parede else refParede + (elapsed - refElapsed).coerceAtLeast(0L)
 
-    const val CHAVE_REF = "tela_ref"   // "parede;elapsed;boot" do último tique (revisão de 02/12/2026)
+    const val CHAVE_REF = "tela_ref"   // "parede;elapsed;boot;sistema" do último tique (revisão de 02/12/2026)
 
     /**
      * A referência da hora da conta, guardada a cada tique: a hora da conta ([parede]), o elapsedRealtime e a conta de
-     * boots do Android (0 = não informa) daquele momento. Antes só ficava na memória: com a hora manual, mudar a data e
-     * reiniciar o launcher (ou a TV) começava outro dia de cota.
+     * boots do Android (0 = não informa) daquele momento, e a hora do SISTEMA nesse mesmo momento ([sistema]; pode ser
+     * outra que a da conta, quando a data foi mudada à mão). Antes só ficava na memória: com a hora manual, mudar a data
+     * e reiniciar o launcher (ou a TV) começava outro dia de cota. Texto antigo, sem [sistema]: vale a [parede].
      */
-    data class Ref(val parede: Long, val elapsed: Long, val boot: Int)
+    data class Ref(val parede: Long, val elapsed: Long, val boot: Int, val sistema: Long = parede)
 
     fun lerRef(texto: String?): Ref? {
         val p = texto.orEmpty().split(';')
         val parede = p.getOrNull(0)?.toLongOrNull() ?: return null
         val elapsed = p.getOrNull(1)?.toLongOrNull() ?: return null
         if (parede <= 0L || elapsed < 0L) return null
-        return Ref(parede, elapsed, (p.getOrNull(2)?.toIntOrNull() ?: 0).coerceAtLeast(0))
+        val sistema = p.getOrNull(3)?.toLongOrNull()?.takeIf { it > 0L } ?: parede
+        return Ref(parede, elapsed, (p.getOrNull(2)?.toIntOrNull() ?: 0).coerceAtLeast(0), sistema)
     }
 
-    fun escreverRef(r: Ref): String = "${r.parede};${r.elapsed};${r.boot}"
+    fun escreverRef(r: Ref): String = "${r.parede};${r.elapsed};${r.boot};${r.sistema}"
+
+    /**
+     * Quanto a TV pode ter ficado desligada para a hora do sistema ainda valer como medida disso depois de reiniciar
+     * com a hora manual (uma noite inteira com folga). Mais que isso, ou a hora andou para trás: não se confia nela.
+     */
+    const val DESLIGADA_MAX_MS = 16 * 60 * 60_000L
 
     /**
      * A referência quando o processo sobe (ou ainda não tem uma), para [horaDaConta]:
      * - hora automática ou nada guardado: a hora do sistema de agora (como antes);
      * - hora manual, mesmo boot (elapsedRealtime não voltou e a conta de boots não mudou): a guardada, exata;
-     * - hora manual depois de reiniciar a TV: a hora do sistema não vale (pode ter sido mudada) e não se sabe quanto a
-     *   TV ficou desligada. Conservador: conta como se tivesse religado logo depois do último tique (a guardada mais o
+     * - hora manual depois de reiniciar a TV, com a hora do sistema de agora até [DESLIGADA_MAX_MS] depois da do sistema
+     *   no último tique ([Ref.sistema]): esse intervalo é o tempo desligada e entra na conta. Antes não entrava, e cada
+     *   noite com a TV desligada da tomada atrasava a hora da conta em horas (e pulava dias da cota). A diferença entre
+     *   a hora do sistema e a da conta (uma data adiantada à mão enquanto a TV estava ligada) continua de fora;
+     * - fora dessa janela (hora para trás, ou longe demais para frente: a data pode ter sido mudada) não se sabe quanto
+     *   a TV ficou desligada. Conservador: conta como se tivesse religado logo depois do último tique (a guardada mais o
      *   tempo desde o boot). Só vira o dia se isso passar da meia-noite; a hora automática de volta acerta tudo.
      */
-    fun refAoSubir(guardada: Ref?, automatica: Boolean, parede: Long, elapsed: Long, boot: Int): Ref = when {
-        automatica || guardada == null -> Ref(parede, elapsed, boot)
-        elapsed >= guardada.elapsed && !(guardada.boot > 0 && boot > 0 && guardada.boot != boot) -> guardada
-        else -> Ref(guardada.parede, 0L, boot)
+    fun refAoSubir(guardada: Ref?, automatica: Boolean, parede: Long, elapsed: Long, boot: Int): Ref {
+        if (automatica || guardada == null) return Ref(parede, elapsed, boot)
+        val mesmoBoot = elapsed >= guardada.elapsed && !(guardada.boot > 0 && boot > 0 && guardada.boot != boot)
+        if (mesmoBoot) return guardada
+        val desligada = parede - guardada.sistema
+        if (desligada in 0L..DESLIGADA_MAX_MS) return Ref(guardada.parede + desligada, elapsed, boot, parede)
+        return Ref(guardada.parede, 0L, boot, parede)
     }
 
     /** A contagem acabou de cruzar os 5 min finais? (avisa uma vez só) */

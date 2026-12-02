@@ -61,9 +61,12 @@ object TempoTelaTv {
     /** O dia da conta (AAAAMMDD). */
     private fun hoje(ctx: Context): Int = dia(horaDaConta(ctx))
 
-    /** Guarda a hora da conta de agora com o elapsedRealtime e a conta de boots (para o processo novo continuar dela). */
-    private fun guardarRef(ctx: Context, t: Long) =
-        Extras.definirTexto(ctx, TempoTela.CHAVE_REF, TempoTela.escreverRef(TempoTela.Ref(t, SystemClock.elapsedRealtime(), contaBoot(ctx))))
+    /**
+     * Guarda a hora da conta de agora com o elapsedRealtime, a conta de boots e a hora do sistema (para o processo novo
+     * continuar dela e, depois de reiniciar, medir o tempo desligada: [TempoTela.refAoSubir]).
+     */
+    private fun guardarRef(ctx: Context, t: Long) = Extras.definirTexto(ctx, TempoTela.CHAVE_REF,
+        TempoTela.escreverRef(TempoTela.Ref(t, SystemClock.elapsedRealtime(), contaBoot(ctx), System.currentTimeMillis())))
 
     /** A hora do sistema vem da rede (ou o dono a travou assim, TravaRelogio)? Lida das Configurações, sem dono. */
     private fun horaAutomatica(ctx: Context): Boolean = runCatching {

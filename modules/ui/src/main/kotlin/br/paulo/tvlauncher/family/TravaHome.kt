@@ -43,21 +43,15 @@ object TravaHome {
 
 /**
  * Caixa de PIN reutilizável. [familia] = true para o que se destrava na frente da criança: aí vale também o PIN das
- * crianças (ideia 34, [PainelArmazem.conferirPinNaTv]); false = só o do painel (o que administra a TV).
+ * crianças (ideia 34, [PainelArmazem.conferirPinFamilia]); false = só o do painel (o que administra a TV).
  * Confere fora da thread da tela: o PBKDF2 passa de 1 s na TV.
  * Conta os erros com a espera crescente das Configurações (TentativasPin, prefs "config_pin"; caça 02/12/2026): antes
  * dava para tentar PINs sem fim nas chaves da família (hora de dormir, tempo de tela, trava da HOME). Um contador só
  * para todos que chamam, com o PIN dos pais ou o da família; só o dos pais zera (o da família passa sem zerar).
  */
 object PinTv {
-    private fun prefs(ctx: Context) = ctx.getSharedPreferences(Prefs.CONFIG_PIN, Context.MODE_PRIVATE)
-    private fun ler(ctx: Context) = prefs(ctx).let { TentativasPin.Estado(it.getInt("erros", 0), it.getLong("ate", 0), it.getLong("ultimo", 0)) }
-    private fun gravar(ctx: Context, e: TentativasPin.Estado) =
-        prefs(ctx).edit().putInt("erros", e.erros).putLong("ate", e.bloqueadoAte).putLong("ultimo", e.ultimoErro).apply()
-            .also { PinTrail.saved(ctx, Prefs.CONFIG_PIN, e) }   // a Sofy confere se o contador volta para trás
-
     /** Quanto falta para poder tentar o PIN de novo (0 = pode já). */
-    fun esperaMs(ctx: Context): Long = TentativasPin.espera(ler(ctx), System.currentTimeMillis())
+    fun esperaMs(ctx: Context): Long = PinCounter.waitMs(ctx, Prefs.CONFIG_PIN)
 
     private fun avisarEspera(act: Activity, titulo: String, ms: Long) =
         TvNotice.quick(act, titulo, act.getString(R.string.player_pin_espere, TentativasPin.minutos(ms)), 5)
@@ -83,12 +77,11 @@ object PinTv {
                 val daFamilia = !dosPais && familia && PainelArmazem.temPinFamilia(act) && PainelArmazem.conferirPinFamilia(act, pin)
                 val certo = dosPais || daFamilia
                 // Grava antes de voltar à tela: fechar a tela logo depois de errar não pode apagar o erro.
-                val e = TentativasPin.conferido(ler(act), System.currentTimeMillis(), dosPais, daFamilia)
-                gravar(act, e)
+                PinCounter.checked(act, Prefs.CONFIG_PIN, dosPais, daFamilia)
                 act.runOnUiThread {
                     if (act.isDestroyed) return@runOnUiThread
                     resultado(certo)
-                    val falta = TentativasPin.espera(e, System.currentTimeMillis())
+                    val falta = esperaMs(act)
                     if (!certo && falta > 0) avisarEspera(act, titulo, falta)   // depois do aviso de quem chamou: fica este
                 }
             }
