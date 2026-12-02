@@ -15,6 +15,7 @@ import br.paulo.tvlauncher.family.CuidarDeLonge
 import br.paulo.tvlauncher.home.HomeCards
 import br.paulo.tvlauncher.home.HomeCardsTv
 import br.paulo.tvlauncher.panel.PainelArmazem
+import br.paulo.tvlauncher.panel.PainelControle
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.Planos
 import java.io.File
@@ -53,9 +54,6 @@ object CuidarDeLongeTv {
     const val MODO_AJUDA = "ajuda"
     const val MODO_LEMBRETE = "lembrete"
     const val MODO_ESTOU_BEM = "estou_bem"
-
-    /** A foto da tela para o pedido de ajuda (PainelControle.foto, no :app). Ligado no CoreHooks; null = sem foto. */
-    @Volatile var screenPhoto: () -> ByteArray? = { null }
 
     private val principal = Handler(Looper.getMainLooper())
     private fun prefs(ctx: Context) = ctx.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -232,7 +230,7 @@ object CuidarDeLongeTv {
     private fun disparar(app: Context) {
         Log.i(TAG, "tecla de ajuda segurada")
         Fundo.rodar("cuidar-foto") {
-            fotoPendente = try { screenPhoto() } catch (e: Exception) { null }
+            fotoPendente = try { PainelControle.foto().first } catch (e: Exception) { null }
             principal.post { abrir(app, MODO_AJUDA) }
         }
     }

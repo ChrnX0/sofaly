@@ -15,7 +15,7 @@ import java.util.TimeZone
 /**
  * Agenda da família (degrau 2): a parte do Android. Regras em AgendaPerfis.kt. Prefs "agenda_perfis" (entram no backup).
  *  - [agendar]: um alarme para a próxima troca (refeito a cada mudança, a cada processo novo e depois de cada troca);
- *  - o alarme (AgendaPerfisReceiver, no :app; aberto pelo nome em TvScreens) e a HOME ao voltar ([conferir]) aplicam a troca que vale agora.
+ *  - o alarme (AgendaPerfisReceiver, no :ui; aberto pelo nome em TvScreens) e a HOME ao voltar ([conferir]) aplicam a troca que vale agora.
  * A troca automática não pede PIN (quem marcou foi o adulto, atrás do PIN), mas liga/desliga as regras de criança
  * como a troca à mão (PerfilCriancaTv.trocarSemPin).
  */

@@ -31,6 +31,6 @@ class PrimeiraPerguntaTest {
             .filter { it.isFile && (it.extension == "xml" || it.extension == "js" || it.extension == "html") && !it.name.startsWith("strings_versoes") }
             .filter { ruins.containsMatchIn(it.readText()) }.map { it.path }.toList()
         assertTrue("nome antigo em: $achados", achados.isEmpty())
-        assertFalse(File("src/main/kotlin/br/paulo/tvlauncher/BoasVindasActivity.kt").readText().contains("uso_pergunta"))
+        assertFalse(CodeSource.file("BoasVindasActivity.kt").readText().contains("uso_pergunta"))
     }
 }

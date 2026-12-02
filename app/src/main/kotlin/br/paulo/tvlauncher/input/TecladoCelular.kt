@@ -1,6 +1,5 @@
 package br.paulo.tvlauncher.input
 
-import br.paulo.tvlauncher.TvAccessibility
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Context
 import android.view.accessibility.AccessibilityEvent
@@ -20,14 +19,6 @@ import br.paulo.tvlauncher.resources.R
 object TecladoCelular {
     @Volatile private var ultimo = 0L
     @Volatile private var ultimoPacote = ""
-
-    /**
-     * O teclado da TV está na tela agora? Lido na hora, pelas janelas que o serviço de acessibilidade já enxerga
-     * (flagRetrieveInteractiveWindows): não precisa de evento a mais nem de inscrição. Sem o serviço, false.
-     */
-    fun tecladoNaTela(): Boolean = runCatching {
-        TvAccessibility.service?.windows?.any { it.type == android.view.accessibility.AccessibilityWindowInfo.TYPE_INPUT_METHOD } == true
-    }.getOrDefault(false)
 
     fun ativo(ctx: Context): Boolean =
         Avisos.ligado(ctx, Avisos.Tipo.DIGITAR) && Avisos.inscricoes(ctx).isNotEmpty()

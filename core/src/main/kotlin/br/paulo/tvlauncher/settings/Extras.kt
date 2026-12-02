@@ -165,4 +165,32 @@ object Extras {
     fun definirNumero(ctx: Context, chave: String, valor: Int) { prefs(ctx).edit().putInt(chave, valor).apply() }
     /** Tira a chave (volta a valer o padrão de quem lê). */
     fun apagar(ctx: Context, chave: String) { prefs(ctx).edit().remove(chave).apply() }
+
+    /** O rótulo de cada chave vem de "extras_<NOME>" nas strings (pt e en). Era o ExtrasTv.rotulo (G, 02/12/2026). */
+    fun label(ctx: Context, c: Chave): String {
+        val id = ctx.resources.getIdentifier("extras_${c.name}", "string", ctx.packageName)
+        return if (id != 0) ctx.getString(id) else c.name
+    }
+
+    /**
+     * O rótulo longo em título + explicação, como as outras linhas das Configurações (teste 100%, 23/11/2026: "Pular
+     * abertura (IntroDB): nos episódios…" cortava com "…" numa linha só). Corta no primeiro ": "; sem ele, num "(…)" no
+     * fim. Curto, fica inteiro no título. Era o ExtrasTv.partes.
+     */
+    fun titleAndDetail(label: String): Pair<String, String> {
+        val t = label.trim()
+        val doisPontos = t.indexOf(": ")
+        // ": " dentro de um "(…)" não corta ("…no dia (ex.: dia do lixo)…" virava título "…no dia (ex.", Sala 24/11/2026).
+        val dentroDeParenteses = doisPontos >= 0 && t.lastIndexOf('(', doisPontos) > t.lastIndexOf(')', doisPontos)
+        if (doisPontos in 3..60 && !dentroDeParenteses) return t.substring(0, doisPontos).trim() to maiuscula(t.substring(doisPontos + 2))
+        val abre = t.indexOf(" (")
+        if (t.length > 32 && abre in 3..60 && t.endsWith(")")) return t.substring(0, abre).trim() to maiuscula(t.substring(abre + 2, t.length - 1))
+        // "(…)" no meio: título até ele, o resto vira a explicação sem os parênteses.
+        val fecha = if (abre >= 0) t.indexOf(')', abre) else -1
+        if (t.length > 32 && abre in 3..60 && fecha > abre) return t.substring(0, abre).trim() to
+            maiuscula((t.substring(abre + 2, fecha) + t.substring(fecha + 1)).trim())
+        return t to ""
+    }
+
+    private fun maiuscula(s: String) = s.trim().replaceFirstChar { it.uppercase() }
 }

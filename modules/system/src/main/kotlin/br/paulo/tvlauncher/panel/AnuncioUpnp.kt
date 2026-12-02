@@ -36,7 +36,7 @@ object AnuncioUpnp {
     @Volatile private var tirarMtp = false
 
     /**
-     * O painel está no ar (PainelWeb.ligado, no :app; ligado no CoreHooks). Sem ligação (testes JVM): false, como uma TV
+     * O painel está no ar (PainelWeb.ligado, no :ui; ligado no CoreHooks). Sem ligação (testes JVM): false, como uma TV
      * sem o painel, e nada é anunciado.
      */
     @Volatile var panelOn: () -> Boolean = { false }
