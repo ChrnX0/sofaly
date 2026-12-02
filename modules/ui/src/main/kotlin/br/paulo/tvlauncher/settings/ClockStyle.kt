@@ -47,4 +47,17 @@ object ClockStyle {
     }
 
     fun shortPattern(ctx: Context) = shortPattern(format(ctx), android.text.format.DateFormat.is24HourFormat(ctx))
+
+    /**
+     * A hora GRANDE do descanso e do esmaecer (caça 02/12/2026): só 12 ou 24 h, sem segundos nem AM/PM (a de agora, em
+     * letra enorme, não deixa dúvida e o "PM" ocuparia metade da largura). Antes ela seguia só o Android e ignorava a
+     * escolha do dono em Aparência. Puro (ClockStyleBigTest).
+     */
+    fun uses24(f: Format, sistema24: Boolean): Boolean = when (f) {
+        Format.H24 -> true
+        Format.H12, Format.H12_AMPM -> false
+        Format.AUTO, Format.SECONDS -> sistema24
+    }
+
+    fun uses24(ctx: Context) = uses24(format(ctx), android.text.format.DateFormat.is24HourFormat(ctx))
 }

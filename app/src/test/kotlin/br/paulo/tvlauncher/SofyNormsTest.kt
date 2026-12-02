@@ -76,4 +76,13 @@ class SofyNormsTest {
         val c = SofyRepair.onSignal(emptyList(), SofyRepair.Signal(SofyRepair.Type.INCOHERENT, "norm:count.player.open.fail", 1)).single()
         assertEquals(listOf(SofyRepair.Tool.ASK_AI, SofyRepair.Tool.REPORT), SofyRepair.candidates(c))
     }
+
+    @Test fun diaEstragadoNaoApagaAHistoria() {
+        val texto = """{"days":[{"d":1,"v":{"count.a":2}},{"v":{"count.a":3}},{"d":3,"v":{"count.a":"x","count.b":1}}],""" +
+            """"streak":{"k1":[2,5],"k2":"lixo"},"accepted":{"k1":7,"k2":"lixo"}}"""
+        val b = SofyNorms.fromJson(texto)
+        assertEquals(listOf(Day(1, mapOf("count.a" to 2.0)), Day(3, mapOf("count.b" to 1.0))), b.days)
+        assertEquals(mapOf("k1" to (2 to 5)), b.streak)
+        assertEquals(mapOf("k1" to 7), b.accepted)
+    }
 }

@@ -318,7 +318,9 @@ class PainelRapidoActivity : Activity() {
     private fun cabecalho(): View {
         // Hora num peso só (o desenho forte/fino da HOME fica estranho pequeno). TextClock: atualiza sozinho.
         txtHora = android.widget.TextClock(this).apply {
-            format12Hour = "HH:mm"; format24Hour = "HH:mm"
+            // O mesmo formato da hora da barra (Aparência > ClockStyle; caça 02/12/2026: era sempre 24 h).
+            val f = br.paulo.tvlauncher.settings.ClockStyle.pattern(this@PainelRapidoActivity)
+            format12Hour = f; format24Hour = f
             textSize = HORA_SP
             typeface = Estilo.fonte(600)
             setTextColor(Estilo.TEXTO)
