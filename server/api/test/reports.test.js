@@ -76,3 +76,9 @@ test('relato inválido não gasta a cota', async () => {
   assert.equal(r.status, 400);
   assert.equal(gastou, 0);
 });
+
+test('versão e dia que chegam como array viram vazio (caça 02/12/2026)', () => {
+  const r = cleanReport({ kind: 'errors', version: ['1.0'], errors: [{ type: 'X', day: ['2026-12-02'] }] });
+  assert.equal(r.version, '');
+  assert.equal(r.errors[0].day, '');
+});

@@ -93,3 +93,10 @@ test('resumo: aparelho raro vira "other" abaixo de k casas', () => {
   assert.equal(g.devices.other, 1);
   assert.ok(!JSON.stringify(g).includes('Rara'));
 });
+
+test('texto que chega como array é recusado (caça 02/12/2026: o SQL quebrava com 500)', () => {
+  assert.equal(cleanPacket(pacote({ code: ['0123456789abcdef'] })), null);
+  assert.equal(cleanPacket(pacote({ device: { ...device, maker: ['Google'] } })), null);
+  assert.equal(cleanPacket(pacote({ device: { ...device, model: ['Chromecast HD'] } })), null);
+  assert.notEqual(cleanPacket(pacote()), null);
+});
