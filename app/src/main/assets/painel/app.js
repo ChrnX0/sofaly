@@ -3126,7 +3126,9 @@ async function atualizarFoto() {
       $('semFoto').hidden = true;
       if (fotoUrl) URL.revokeObjectURL(fotoUrl);
       fotoUrl = url;
-      $('statusTela').textContent = (Date.now() < fotoRapidaAte ? 'Atualizando rápido' : 'Foto a cada 2 s') + ' · ' + new Date().toLocaleTimeString(localPainel());
+      // Dois nós de texto: o rótulo sozinho casa com a tabela de traduções (i18n.js); grudado na hora, ficava em português.
+      $('statusTela').replaceChildren(Date.now() < fotoRapidaAte ? 'Atualizando rápido' : 'Foto a cada 2 s',
+        ' · ' + new Date().toLocaleTimeString(localPainel()));
     } catch (e) {
       // Sem foto (TV em espera, por exemplo): troca a imagem pelo motivo, em vez de mostrar uma imagem quebrada.
       $('fotoTela').hidden = true;
