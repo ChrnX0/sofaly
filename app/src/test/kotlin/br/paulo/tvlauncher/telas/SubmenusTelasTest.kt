@@ -61,6 +61,52 @@ class SubmenusTelasTest {
     @Test fun finlandes() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("fi") }
     @Config(qualifiers = "ru-w960dp-h540dp-land-television-xhdpi")
     @Test fun russo() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("ru") }
+    @Config(qualifiers = "es-w960dp-h540dp-land-television-xhdpi")
+    @Test fun espanhol() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("es") }
+    @Config(qualifiers = "fr-w960dp-h540dp-land-television-xhdpi")
+    @Test fun frances() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("fr") }
+    @Config(qualifiers = "it-w960dp-h540dp-land-television-xhdpi")
+    @Test fun italiano() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("it") }
+    @Config(qualifiers = "nl-w960dp-h540dp-land-television-xhdpi")
+    @Test fun holandes() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("nl") }
+    @Config(qualifiers = "pl-w960dp-h540dp-land-television-xhdpi")
+    @Test fun polones() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("pl") }
+    @Config(qualifiers = "cs-w960dp-h540dp-land-television-xhdpi")
+    @Test fun tcheco() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("cs") }
+    @Config(qualifiers = "hu-w960dp-h540dp-land-television-xhdpi")
+    @Test fun hungaro() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("hu") }
+    @Config(qualifiers = "ro-w960dp-h540dp-land-television-xhdpi")
+    @Test fun romeno() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("ro") }
+    @Config(qualifiers = "el-w960dp-h540dp-land-television-xhdpi")
+    @Test fun grego() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("el") }
+    @Config(qualifiers = "uk-w960dp-h540dp-land-television-xhdpi")
+    @Test fun ucraniano() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("uk") }
+    @Config(qualifiers = "tr-w960dp-h540dp-land-television-xhdpi")
+    @Test fun turco() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("tr") }
+    @Config(qualifiers = "sv-w960dp-h540dp-land-television-xhdpi")
+    @Test fun sueco() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("sv") }
+    @Config(qualifiers = "da-w960dp-h540dp-land-television-xhdpi")
+    @Test fun dinamarques() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("da") }
+    @Config(qualifiers = "nb-w960dp-h540dp-land-television-xhdpi")
+    @Test fun noruegues() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("nb") }
+    @Config(qualifiers = "ar-w960dp-h540dp-land-television-xhdpi")
+    @Test fun arabe() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("ar") }
+    @Config(qualifiers = "hi-w960dp-h540dp-land-television-xhdpi")
+    @Test fun hindi() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("hi") }
+    @Config(qualifiers = "th-w960dp-h540dp-land-television-xhdpi")
+    @Test fun tailandes() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("th") }
+    @Config(qualifiers = "vi-w960dp-h540dp-land-television-xhdpi")
+    @Test fun vietnamita() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("vi") }
+    @Config(qualifiers = "in-w960dp-h540dp-land-television-xhdpi")
+    @Test fun indonesio() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("in") }
+    @Config(qualifiers = "ja-w960dp-h540dp-land-television-xhdpi")
+    @Test fun japones() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("ja") }
+    @Config(qualifiers = "ko-w960dp-h540dp-land-television-xhdpi")
+    @Test fun coreano() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("ko") }
+    @Config(qualifiers = "zh-rCN-w960dp-h540dp-land-television-xhdpi")
+    @Test fun chines() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("zh-rCN") }
+    @Config(qualifiers = "pt-rPT-w960dp-h540dp-land-television-xhdpi")
+    @Test fun portuguesPortugal() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("pt-rPT") }
 
     private fun andar(idioma: String) {
         assumeTrue(System.getProperty("telas.submenus") == "true")
