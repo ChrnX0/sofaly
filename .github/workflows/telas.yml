@@ -42,7 +42,7 @@ jobs:
       # crie um branch em cada commit entre a última verde e a vermelha e rode este workflow à mão nele (workflow_dispatch).
       queue: single
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35   # 02/12/2026: + telas do celular
     steps:
       - uses: actions/checkout@v7
         with:
@@ -87,7 +87,7 @@ jobs:
             done ) > app/build/telas/pilha-travada.txt 2>&1 &
           vigia=$!
           set +e
-          ./gradlew :app:testReleaseUnitTest -Ptelas -Pauditoria -PcomDados --no-daemon   # -Pauditoria: contraste e letra de TODAS as telas (27/11/2026); -PcomDados: a mesma régua de acessibilidade nas telas com dados falsos (02/12/2026)
+          ./gradlew :app:testReleaseUnitTest :celular:testReleaseUnitTest -Ptelas -Pauditoria -PcomDados --no-daemon --continue   # -Pauditoria: contraste e letra de TODAS as telas (27/11/2026); -PcomDados: a mesma régua de acessibilidade nas telas com dados falsos (02/12/2026)
           rc=$?
           kill "$vigia" 2>/dev/null; pkill -P "$vigia" 2>/dev/null
           [ -s app/build/telas/pilha-travada.txt ] || rm -f app/build/telas/pilha-travada.txt
@@ -110,5 +110,7 @@ jobs:
         if: always()
         with:
           name: telas
-          path: app/build/telas/
+          path: |
+            app/build/telas/
+            celular/build/telas/
           retention-days: 14
