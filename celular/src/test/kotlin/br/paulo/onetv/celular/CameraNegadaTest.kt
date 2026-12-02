@@ -47,7 +47,7 @@ class CameraNegadaTest {
     @Test fun textosEmTodasAsLinguas() {
         val f = DocumentBuilderFactory.newInstance()
         val pastas = File(raiz, "celular/src/main/res").listFiles { d -> File(d, "strings.xml").isFile }.orEmpty()
-        assertTrue("achei poucas línguas: ${pastas.map { it.name }}", pastas.size >= 16)
+        assertTrue("achei poucas línguas: ${pastas.map { it.name }}", pastas.size >= 28)
         fun textos(p: File): Map<String, String> {
             val nos = f.newDocumentBuilder().parse(File(p, "strings.xml")).getElementsByTagName("string")
             return (0 until nos.length).map { nos.item(it) }

@@ -109,6 +109,7 @@ class CalendarioActivity : Activity() {
         listaEventos = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         colunaEventos.addView(ScrollView(this).apply {
             isFocusable = true   // recebe o foco: ▲▼ rolam a lista
+            contentDescription = getString(R.string.cal_30)   // o leitor de tela diz a lista (vazia ela ficava muda, 02/12/2026)
             addView(listaEventos)
         }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(400)).apply { topMargin = dp(12) })
         raiz.addView(colunaEventos, LinearLayout.LayoutParams(dp(Grade.largura(6)), ViewGroup.LayoutParams.WRAP_CONTENT).apply {
