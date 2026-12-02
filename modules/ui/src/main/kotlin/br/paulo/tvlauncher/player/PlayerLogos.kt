@@ -167,19 +167,7 @@ object PlayerLogos {
 
     private fun podar(dir: File) {
         val arquivos = dir.listFiles { f -> f.isFile && !f.name.endsWith(".tmp") }.orEmpty()
-        for (i in aApagar(arquivos.map { it.length() to it.lastModified() }, MAX_DISCO_BYTES)) arquivos[i].delete()
-    }
-
-    /** Puro (PlayerLogosPodaTest): índices a apagar, do uso mais antigo para o mais novo, até caber em [max]. */
-    fun aApagar(itens: List<Pair<Long, Long>>, max: Long): List<Int> {
-        var total = itens.sumOf { it.first }
-        if (total <= max) return emptyList()
-        val r = ArrayList<Int>()
-        for (i in itens.indices.sortedBy { itens[it].second }) {
-            if (total <= max) break
-            r += i; total -= itens[i].first
-        }
-        return r
+        for (i in DiskCachePrune.toDelete(arquivos.map { it.length() to it.lastModified() }, MAX_DISCO_BYTES)) arquivos[i].delete()
     }
 
     private fun decodificar(bytes: ByteArray, lado: Int, opaco: Boolean): Bitmap? {
@@ -252,4 +240,21 @@ object PlayerLogos {
 object TentativaLogo {
     const val ESPERA_MS = 5 * 60_000L
     fun pular(falhaEm: Long?, agora: Long): Boolean = falhaEm != null && agora - falhaEm < ESPERA_MS
+}
+
+/**
+ * Puro (PlayerLogosPodaTest): índices a apagar, do uso mais antigo para o mais novo, até caber em [max]. Fora do
+ * [PlayerLogos] porque aquele objeto cria Handler e LruCache ao carregar (não roda em teste de JVM).
+ */
+object DiskCachePrune {
+    fun toDelete(itens: List<Pair<Long, Long>>, max: Long): List<Int> {
+        var total = itens.sumOf { it.first }
+        if (total <= max) return emptyList()
+        val r = ArrayList<Int>()
+        for (i in itens.indices.sortedBy { itens[it].second }) {
+            if (total <= max) break
+            r += i; total -= itens[i].first
+        }
+        return r
+    }
 }
