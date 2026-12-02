@@ -18,8 +18,8 @@ import br.paulo.tvlauncher.alarm.Aniversarios
 import br.paulo.tvlauncher.alarm.FiltroRede
 import br.paulo.tvlauncher.alarm.RelogioGatilhos
 import br.paulo.tvlauncher.home.MidiaRecente
+import br.paulo.tvlauncher.network.Cenas
 import br.paulo.tvlauncher.network.SceneNames
-import br.paulo.tvlauncher.network.SceneRunner
 import br.paulo.tvlauncher.settings.Extras
 import org.json.JSONObject
 
@@ -85,7 +85,7 @@ object Gatilhos {
         Fundo.rodar {
             val cond = soSe(app)[e].orEmpty()
             if (cond.isNotEmpty() && !SoSe.todas(cond, SoSeTv.estado(app))) { Log.i(TAG, "${e.chave}: só se ${cond.map { it.chave.substringBefore(':') }} não vale agora"); return@rodar }
-            Log.i(TAG, "${e.chave}: ${SceneRunner.run(app, cena, "evento")}")
+            Log.i(TAG, "${e.chave}: ${Cenas.rodar(app, cena, "evento")}")
         }
     }
 

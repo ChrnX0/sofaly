@@ -41,8 +41,7 @@ object CoreHooks {
         // Ligar uma chave dos Extras pela TV (Extras.alternar, no :core): o efeito de cada uma mora no app.
         br.paulo.tvlauncher.settings.Extras.onToggled = { app, c -> br.paulo.tvlauncher.settings.ExtrasTv.efeitos(app, c) }
         br.paulo.tvlauncher.Gatilhos.aoLembretesCasa = { br.paulo.tvlauncher.home.HomeCardsTv.avisarLembretes(it) }
-        // Cenas (no :app) para os gatilhos e as rotinas (no :system); o "ligou hoje" do Cuidar de longe mora no app.
-        br.paulo.tvlauncher.network.SceneRunner.run = { c, nome, origem -> br.paulo.tvlauncher.network.Cenas.rodar(c, nome, origem) }
+        // O "ligou hoje" do Cuidar de longe (no :ui) para os gatilhos (no :system).
         br.paulo.tvlauncher.Gatilhos.onTvOn = { br.paulo.tvlauncher.CuidarDeLongeTv.tvLigou(it) }
         // Cuidar de longe (no :ui): a foto da tela para o pedido de ajuda vem do controle do painel.
         br.paulo.tvlauncher.CuidarDeLongeTv.screenPhoto = { br.paulo.tvlauncher.panel.PainelControle.foto().first }
