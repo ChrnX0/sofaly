@@ -444,12 +444,15 @@ object ServicosSync {
             baseNova = SincronizarFilmes.baseAposEnvio(m, addOk.mapNotNull { it.ids.tmdb }.toSet(), tirarOk.mapNotNull { it.ids.tmdb }.toSet())
         }
         // Os Interesses daqui: tira os que saíram, põe os novos (o mais novo primeiro, como quando se marca na TV).
-        val atuais = PlayerArmazem.interesses(ctx, tipo == Tipo.SERIE)
         val tirar = (local.keys - m.local).mapNotNull { local[it] }.toSet()
-        val por = (m.local - local.keys).mapNotNull { ind.porId[it] }.filter { it !in atuais }
-        val novos = LinkedHashSet<String>().apply { addAll(por); addAll(atuais - tirar) }
-        val mudou = novos != atuais
-        if (mudou) PlayerArmazem.definirInteresses(ctx, tipo == Tipo.SERIE, LinkedHashSet(novos.take(Vod.MAX_INTERESSES)))
+        var mudou = false
+        // Lê e grava sob a trava do PlayerArmazem: uma marcação feita na tela durante a sincronia não se perde.
+        PlayerArmazem.mudarInteresses(ctx, tipo == Tipo.SERIE) { atuais ->
+            val por = (m.local - local.keys).mapNotNull { ind.porId[it] }.filter { it !in atuais }
+            val novos = LinkedHashSet<String>().apply { addAll(por); addAll(atuais - tirar) }
+            mudou = novos != atuais
+            if (mudou) LinkedHashSet(novos.take(Vod.MAX_INTERESSES)) else atuais
+        }
         val finais = idsLocaisInteresses(ctx, tipo, ind).keys
         mudarEstado(ctx) { it.put(chaveBase, arranjo(baseNova)).put("local_${s.id}_${tipo.name}", arranjo(finais)) }
         return mudou
@@ -472,7 +475,8 @@ object ServicosSync {
             if (id !in trazer) continue
             val ch = ind.porId[id] ?: continue
             if (Vod.finalizado(pos[ch])) continue
-            PlayerArmazem.definirPosicoes(ctx, Vod.marcarAssistido(PlayerArmazem.posicoes(ctx), ch, v.quandoMs.takeIf { it > 0 } ?: System.currentTimeMillis()))
+            val quando = v.quandoMs.takeIf { it > 0 } ?: System.currentTimeMillis()
+            PlayerArmazem.mudarPosicoes(ctx) { Vod.marcarAssistido(it, ch, quando) }
             mudou = true
         }
         if (podeContar(ctx, s)) {

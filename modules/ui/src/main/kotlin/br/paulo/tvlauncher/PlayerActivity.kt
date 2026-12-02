@@ -290,6 +290,8 @@ class PlayerActivity : Activity() {
     }
 
     override fun onDestroy() {
+        // O Guia vive no cache do processo :player; o gancho dele apontava para esta tela já fechada.
+        if (guia.aoCarregar === aoCarregarGuia) { guia.aoCarregar = null; guia.naTela = { false } }
         junto?.desligar()
         runCatching { medidor.removeEventListener(ouvirBanda) }
         Gravacoes.esquecer(mudouGravacao)
@@ -369,9 +371,11 @@ class PlayerActivity : Activity() {
     // Revisão de 10/11/2026: canal fora do cache não vai ao disco na thread da tela. O Guia lê em bloco em segundo plano
     // e avisa; o redesenho espera 100 ms para juntar vários avisos (rolar rápido a lista) num só.
     private val redesenharGuia = Runnable { if (!isDestroyed) { atualizarInfo(); lista.atualizarGuia(guia); grade.atualizarGuia(guia) } }
+    /** Um só gancho por tela: o Guia fica em cache no processo e, sem soltar no onDestroy, segurava esta tela (caça 02/12/2026). */
+    private val aoCarregarGuia: () -> Unit = { tela.removeCallbacks(redesenharGuia); tela.postDelayed(redesenharGuia, 100L) }
     private fun usarGuia(g: Guia) {
         g.naTela = { Looper.myLooper() === Looper.getMainLooper() }
-        g.aoCarregar = { tela.removeCallbacks(redesenharGuia); tela.postDelayed(redesenharGuia, 100L) }
+        g.aoCarregar = aoCarregarGuia
         guia = g; atualizarInfo(); lista.atualizarGuia(g); grade.atualizarGuia(g)
     }
 

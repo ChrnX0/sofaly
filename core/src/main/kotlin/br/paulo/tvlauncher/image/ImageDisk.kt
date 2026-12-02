@@ -26,9 +26,11 @@ object ImageDisk {
      */
     fun read(dir: File, url: String, maxBytes: Long, download: (String) -> ByteArray?): Read? {
         val arquivo = file(dir, url)
-        if (arquivo.exists()) {
+        // Sem conferir exists() antes (caça 02/12/2026): a poda de outra thread ou processo podia apagar o arquivo entre
+        // as duas coisas, e o readBytes lançava. Arquivo que sumiu = não estava no disco: baixa de novo.
+        runCatching { arquivo.readBytes() }.getOrNull()?.let {
             arquivo.setLastModified(System.currentTimeMillis())   // lido agora: vira o "último uso"
-            return Read(arquivo.readBytes(), arquivo, true)
+            return Read(it, arquivo, true)
         }
         val bytes = download(url) ?: return null
         runCatching {

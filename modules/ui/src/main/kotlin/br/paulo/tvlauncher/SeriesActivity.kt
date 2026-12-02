@@ -308,9 +308,11 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
                     novas[k] = Posicao(d, d, agora); mudou = true
                 }
                 if (!mudou) return@post
+                val antes = posicoes
                 posicoes = novas
                 val copia = novas
-                Fundo.rodar { PlayerArmazem.definirPosicoes(this, copia) }
+                // Só o que mudou, sobre o disco de agora: o player (outro processo) pode ter gravado depois da última leitura.
+                Fundo.rodar { PlayerArmazem.aplicarMudancas(this, antes, copia) }
                 atualizarProgresso(s, f)
                 desenharFicha()
             }
@@ -910,10 +912,11 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
             listOfNotNull(getString(R.string.anteriormente_ligar).takeIf { semResumo })
         Estilo.lista(this, "${ep.rotulo} · ${Series.tituloCurto(s.nome, ep.titulo)}", opcoes) { i ->
             if (i == 2) { prefsPlayer().edit().putBoolean(ANTERIORMENTE_OFF, false).apply(); return@lista }
+            val antes = posicoes
             posicoes = if (i == 0) Series.marcarVistosAte(f, s.fonteId, ep, posicoes, System.currentTimeMillis())
                 else Series.desmarcar(s.fonteId, ep, posicoes)
             val copia = posicoes
-            Fundo.rodar { PlayerArmazem.definirPosicoes(this, copia) }
+            Fundo.rodar { PlayerArmazem.aplicarMudancas(this, antes, copia) }
             atualizarProgresso(s, f)
             desenharFicha(focarEpisodio = posicao)
         }
