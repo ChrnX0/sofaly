@@ -7,7 +7,6 @@ import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.FaixaDias
-import org.json.JSONArray
 import org.json.JSONObject
 
 /**
@@ -26,7 +25,7 @@ object ClimaFontes {
         /** Chuva provável na hora de agora (a mesma regra da frase "Pode chover a qualquer momento"): o ícone vira chuva. */
         val chuvaAgora: Boolean = false)
 
-    @Volatile private var ultimaMedida: Medida? = null   // a última leitura boa do aeroporto
+    @Volatile private var ultimaMedida: MetarReading? = null   // a última leitura boa do aeroporto
     @Volatile private var ultimaMedidaMs = 0L
 
     /** null = sem lugar ou sem resposta da Open-Meteo (a HOME mantém o que mostra). Erro de formato sobe como exceção. */
@@ -229,41 +228,20 @@ object ClimaFontes {
      * e o eixo "time" e compartilhado. null se a chamada falhar (quem chama cai no best_match). Nao verifiquei todos
      * os casos de borda da API; por isso o try e o fallback.
      */
-    /** Chance de chuva pela mediana dos 3 modelos: [chuva] hora a hora (24 h, alinhada com [horas]) e [chuvaDias] por dia. */
-    private class ChuvaModelos(val horas: List<String>, val chuva: List<Int>, val chuvaDias: List<Int>?)
-
-    private fun chuvaMediana(ponto: Localizacao.Ponto): ChuvaModelos? = try {
+    /** Chance de chuva pela mediana dos 3 modelos ([MultiModelRain]); null se a chamada ou a leitura falhar. */
+    private fun chuvaMediana(ponto: Localizacao.Ponto): MultiModelRain.Result? = try {
         val modelos = listOf("ecmwf_ifs025", "icon_global", "gfs_seamless")
         // Na mesma chamada, a chance máxima de cada dia (para a faixa de 9 dias): o mesmo exagero do ECMWF vale por dia.
         val url = "https://api.open-meteo.com/v1/forecast?latitude=${ponto.lat}&longitude=${ponto.lon}" +
             "&hourly=precipitation_probability&forecast_hours=24" +
             "&daily=precipitation_probability_max,precipitation_probability_mean&forecast_days=${FaixaDias.DIAS}" +
             "&timezone=auto&models=${modelos.joinToString(",")}"
-        val json = JSONObject(Http.getText(url) ?: throw IllegalStateException("sem resposta"))
-        val h = json.getJSONObject("hourly")
-        val tempo = h.getJSONArray("time")
-        val arrays = modelos.mapNotNull { h.optJSONArray("precipitation_probability_$it") }
-        if (arrays.isEmpty()) throw IllegalStateException("sem modelos")
-        val datas = (0 until tempo.length()).map { tempo.getString(it) }
-        fun valores(a: org.json.JSONArray, n: Int) = (0 until n).map { i -> if (i < a.length() && !a.isNull(i)) a.optInt(i, -1).takeIf { it >= 0 } else null }
-        // A mesma conta do aviso de chuva (WeatherSource.mediana), para a HOME e o aviso nunca discordarem.
-        val porModelo = arrays.map { valores(it, tempo.length()) }
-        val d = json.optJSONObject("daily")
-        fun porDia(campo: String) = d?.let { dj -> modelos.mapNotNull { dj.optJSONArray("${campo}_$it") }.map { valores(it, it.length()) } }
-            ?.takeIf { it.isNotEmpty() }?.let { WeatherSource.mediana(it) }
-        ChuvaModelos(datas, WeatherSource.mediana(porModelo),
-            FaixaDias.chanceDoDia(porDia("precipitation_probability_max"), porDia("precipitation_probability_mean")))
+        MultiModelRain.ler(Http.getText(url) ?: throw IllegalStateException("sem resposta"), modelos)
+            ?: throw IllegalStateException("sem modelos")
     } catch (e: Exception) {
         Log.w("TvLauncher.Local", "chuva multi-modelo falhou: ${e.javaClass.simpleName}")
         null
     }
-
-    /**
-     * O que o aeroporto mediu: temperatura (ja na unidade do Config), umidade relativa em % (null se faltar o orvalho),
-     * [fenomeno] = codigo WMO do tempo observado (95 trovoada, 80 pancada, 61 chuva, 51 garoa, 45 neblina; null = nada) e
-     * [nuvens] = codigo WMO da nebulosidade (1 poucas, 2 parcial, 3 nublado).
-     */
-    private class Medida(val temp: Int, val umidade: Int?, val fenomeno: Int?, val nuvens: Int)
 
     /**
      * Ultimo boletim METAR (todo aeroporto publica, em geral a cada hora) da estacao MAIS PERTO de [ponto] num raio
@@ -271,45 +249,19 @@ object ClimaFontes {
      * quase todo aeroporto; estacoes meteorologicas automaticas nem sempre). WeatherConfig.ESTACAO_METAR fixa uma estacao.
      * null se nao houver estacao valida ou a busca falhar: ai fica o modelo. Chamar fora da thread da tela.
      */
-    private fun medidaAeroporto(ponto: Localizacao.Ponto): Medida? {
+    private fun medidaAeroporto(ponto: Localizacao.Ponto): MetarReading? {
         return try {
             val filtro = if (WeatherConfig.ESTACAO_METAR.isNotEmpty()) "ids=${WeatherConfig.ESTACAO_METAR}"
                 // A API recusa (erro 400) coordenadas com muitas casas decimais: vao com 2 (~1 km, sobra para uma caixa de 130 km).
                 else "bbox=" + listOf(ponto.lat - 0.6, ponto.lon - 0.6, ponto.lat + 0.6, ponto.lon + 0.6)
                     .joinToString(",") { String.format(java.util.Locale.US, "%.2f", it) }
-            val lista = JSONArray(Http.getText("https://aviationweather.gov/api/data/metar?$filtro&format=json") ?: return null)
-            val agoraS = System.currentTimeMillis() / 1000
-            val boletim = (0 until lista.length()).mapNotNull { lista.optJSONObject(it) }
-                .filter { it.has("temp") && (agoraS - it.optLong("obsTime")) / 60 <= 90 }
-                .minByOrNull { Localizacao.km(ponto.lat, ponto.lon, it.optDouble("lat"), it.optDouble("lon")) }
-                ?: return null
-            Log.i("TvLauncher.Local", "estacao a " +   // sem o código ICAO: ele diz a cidade
-                "${Localizacao.km(ponto.lat, ponto.lon, boletim.optDouble("lat"), boletim.optDouble("lon")).toInt()} km")
-            val celsius = boletim.getDouble("temp")
-            // Umidade relativa pela formula de Magnus: compara a pressao de vapor no ponto de orvalho com a da temperatura.
-            val umidade = if (boletim.has("dewp")) {
-                val orvalho = boletim.getDouble("dewp")
-                val vapor = { t: Double -> Math.exp(17.625 * t / (243.04 + t)) }
-                Math.round(100 * vapor(orvalho) / vapor(celsius)).toInt().coerceIn(0, 100)
-            } else null
-            val temp = Math.round(if (WeatherConfig.USAR_FAHRENHEIT) celsius * 9 / 5 + 32 else celsius).toInt()
-            // Tempo presente do METAR (ex.: "-RA" chuva fraca, "SHRA" pancada, "TSRA" trovoada, "DZ" garoa, "BR"/"FG" nevoa).
-            val fenomeno = Metar.fenomeno(boletim.optString("wxString", ""))   // sem os grupos "VC" (vizinhança): ver Metar.kt
-            // Nebulosidade: a camada mais cheia. CAVOK/sem camadas = nada abaixo de 1500 m; nuvens altas podem existir,
-            // por isso vira "poucas nuvens" e nao "ceu limpo".
-            val camadas = boletim.optJSONArray("clouds")
-            var nuvens = 1
-            if (camadas != null) for (i in 0 until camadas.length()) {
-                nuvens = maxOf(nuvens, when (camadas.optJSONObject(i)?.optString("cover")) {
-                    "SCT" -> 2
-                    "BKN", "OVC" -> 3
-                    else -> 1
-                })
-            }
-            Medida(temp, umidade, fenomeno, nuvens)
+            val texto = Http.getText("https://aviationweather.gov/api/data/metar?$filtro&format=json") ?: return null
+            // Leitura tipada em MetarJson (MetarModels.kt): a estação mais perto com boletim de até 90 min.
+            MetarJson.ler(texto, ponto.lat, ponto.lon, System.currentTimeMillis() / 1000, WeatherConfig.USAR_FAHRENHEIT)
+                ?.also { Log.i("TvLauncher.Local", "estacao a ${it.km.toInt()} km") }   // sem o código ICAO: ele diz a cidade
         } catch (e: Exception) {
             Log.w("TvLauncher.Local", "METAR falhou: ${e.javaClass.simpleName}")
-            null   // formato mudou, sem internet etc.: fica o modelo
+            null   // sem internet etc.: fica o modelo
         }
     }
 
