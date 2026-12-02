@@ -70,9 +70,14 @@ object Rotinas {
     }.toString()
 
     private fun gravar(ctx: Context, lista: List<Rotina>, reagendar: Boolean = true) {
-        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("lista", paraJson(lista)).apply()
+        // Mudou a lista (a pessoa editou, ligou de novo uma "uma vez"): o alarme anotado não vale mais para o [perdida].
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("lista", paraJson(lista))
+            .remove(ARMADA_ID).remove(ARMADA_EM).apply()
         if (reagendar) agendar(ctx)
     }
+
+    private const val ARMADA_ID = "armada_id"
+    private const val ARMADA_EM = "armada_em"
 
     fun salvar(ctx: Context, r: Rotina): Rotina {
         val lista = listar(ctx).toMutableList()
@@ -101,13 +106,37 @@ object Rotinas {
     /** [desde]: a conta começa aí (padrão: agora). O rodar passa a hora da rotina que acabou de rodar (ver lá). */
     fun agendar(ctx: Context, desde: Long = System.currentTimeMillis()) {
         val am = ctx.getSystemService(AlarmManager::class.java) ?: return
+        val sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        // "Uma vez" que perdeu a hora (TV desligada da tomada, sem alarme naquele minuto): desliga em vez de rodar amanhã
+        // (caça 02/12/2026; o Despertador já fazia isso no AlarmePerdido).
+        perdida(sp.getInt(ARMADA_ID, 0), sp.getLong(ARMADA_EM, 0), System.currentTimeMillis(), listar(ctx))?.let { id ->
+            Log.w(TAG, "rotina $id (uma vez) perdeu a hora: desligada")
+            gravar(ctx, listar(ctx).map { if (it.id == id) it.copy(ativa = false) else it }, reagendar = false)
+        }
         val prox = proxima(ctx, desde)
-        if (prox == null) { am.cancel(pendente(ctx, 0)); return }
+        if (prox == null) { am.cancel(pendente(ctx, 0)); sp.edit().remove(ARMADA_ID).remove(ARMADA_EM).apply(); return }
+        val pi = pendente(ctx, prox.first.id)
         try {
-            am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, prox.second, pendente(ctx, prox.first.id))
-            Log.i(TAG, "próxima: ${Despertador.horaTexto(Despertador.Alarme(0, prox.first.hora, prox.first.minuto, 0, "", true))} " +
-                "${prox.first.acao} (id ${prox.first.id}) em ${(prox.second - System.currentTimeMillis()) / 60000} min")
-        } catch (e: SecurityException) { Log.w(TAG, "sem permissão de alarme exato: $e") }
+            // Sem alarme exato (build da Play no Android 14 antes do shell próprio liberar): o inexato, com minutos de
+            // folga, em vez de nenhum (antes só ia para o log e a rotina nunca rodava; caça 02/12/2026).
+            if (android.os.Build.VERSION.SDK_INT >= 31 && !am.canScheduleExactAlarms()) am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, prox.second, pi)
+            else am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, prox.second, pi)
+        } catch (e: SecurityException) {
+            Log.w(TAG, "sem alarme exato, vai inexato: $e")
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, prox.second, pi)
+        }
+        sp.edit().putInt(ARMADA_ID, prox.first.id).putLong(ARMADA_EM, prox.second).apply()
+        Log.i(TAG, "próxima: ${Despertador.horaTexto(Despertador.Alarme(0, prox.first.hora, prox.first.minuto, 0, "", true))} " +
+            "${prox.first.acao} (id ${prox.first.id}) em ${(prox.second - System.currentTimeMillis()) / 60000} min")
+    }
+
+    /**
+     * A rotina "uma vez" ([Rotina.dias] == 0) que estava armada para [em] e cuja hora passou há mais de 15 min sem rodar
+     * (quem roda desliga a "uma vez" antes de reagendar). Null se não há. Puro.
+     */
+    fun perdida(id: Int, em: Long, agora: Long, todas: List<Rotina>): Int? {
+        if (id == 0 || em == 0L || agora - em <= 15 * 60_000L) return null
+        return todas.firstOrNull { it.id == id && it.ativa && it.dias == 0 }?.id
     }
 
     // ---------------------------------------------------------------- rodar
@@ -134,6 +163,13 @@ object Rotinas {
         // disparou na hora): não roda (desligava a TV às 15h com gente vendo). Reagenda a próxima.
         if (peloAlarme && atrasada(r, agora)) {
             Log.w(TAG, "rotina $id fora da hora: pulada")
+            // A "uma vez" cuja hora já passou perdeu a vez: desliga (antes ficava ligada e rodava amanhã; caça 02/12/2026).
+            // Alarme ADIANTADO (relógio voltou) não conta: a hora dela ainda vem.
+            val p = proximaVez(r.copy(ativa = true), agora - 2 * 3600_000L)
+            if (p != null && p <= agora) {
+                val perdidas = (listOf(r) + mesmoHorario(todas, r, p)).filter { it.dias == 0 }.map { it.id }.toSet()
+                if (perdidas.isNotEmpty()) gravar(ctx, listar(ctx).map { if (it.id in perdidas) it.copy(ativa = false) else it }, reagendar = false)
+            }
             agendar(ctx)
             return
         }

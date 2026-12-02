@@ -134,7 +134,7 @@ object Gravacoes {
         salvar(ctx, agendadas(ctx).mapNotNull { a ->
             when {
                 a.id != id -> a
-                a.semanal -> a.copy(inicio = a.inicio + GravacaoRegras.SEMANA_MS, fim = a.fim + GravacaoRegras.SEMANA_MS)
+                a.semanal -> a.copy(inicio = GravacaoRegras.maisSemanas(a.inicio, 1), fim = GravacaoRegras.maisSemanas(a.fim, 1))
                 else -> null
             }
         })

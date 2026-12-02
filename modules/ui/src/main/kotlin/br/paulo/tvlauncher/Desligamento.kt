@@ -50,15 +50,23 @@ object Desligamento {
         val em = System.currentTimeMillis() + minutos * 60_000L
         prefs(ctx).edit().putLong(CHAVE, em).putInt(CHAVE_MIN, minutos).apply()
         val am = ctx.getSystemService(AlarmManager::class.java)
-        // setExactAndAllowWhileIdle: na hora exata mesmo com o aparelho em repouso (o app tem USE_EXACT_ALARM).
-        if (minutos >= 2) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, em - AVISO_MS, pendente(ctx, ACAO_AVISO))
+        // Exato quando pode (USE_EXACT_ALARM no build do site; na Play só SCHEDULE_EXACT_ALARM, que o Android 14 nega
+        // até o shell próprio liberar). Sem ele, [armar] cai no inexato em vez de derrubar o app (caça 02/12/2026).
+        if (minutos >= 2) armar(am, em - AVISO_MS, pendente(ctx, ACAO_AVISO))
         // Desligar suave: a descida começa 5 min antes (ou já, se o timer é mais curto que isso).
         SonoSuave.parar(ctx)
         if (minutos * 60_000L > SonoSuave.DURACAO_MS)
-            am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, em - SonoSuave.DURACAO_MS, pendente(ctx, ACAO_SUAVE))
+            armar(am, em - SonoSuave.DURACAO_MS, pendente(ctx, ACAO_SUAVE))
         else SonoSuave.comecar(ctx, em)
-        am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, em, pendente(ctx, ACAO_DESLIGAR))
+        armar(am, em, pendente(ctx, ACAO_DESLIGAR))
         Log.i(TAG, "a TV desliga em $minutos min")
+    }
+
+    /** Alarme exato se o sistema deixa; senão o inexato (minutos de folga, mas a TV desliga). Nunca lança. */
+    private fun armar(am: AlarmManager, em: Long, pi: PendingIntent) {
+        if (android.os.Build.VERSION.SDK_INT >= 31 && !am.canScheduleExactAlarms()) { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, em, pi); return }
+        try { am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, em, pi) }
+        catch (e: SecurityException) { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, em, pi) }
     }
 
     /** Desmarca. Devolve true se havia algo marcado. */

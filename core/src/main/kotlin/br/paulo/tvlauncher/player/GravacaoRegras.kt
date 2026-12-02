@@ -117,8 +117,15 @@ object GravacaoRegras {
         if (a.terminaEm > agora) return a
         if (!a.semanal) return null
         val semanas = (agora - a.terminaEm) / SEMANA_MS + 1
-        return a.copy(inicio = a.inicio + semanas * SEMANA_MS, fim = a.fim + semanas * SEMANA_MS)
+        return a.copy(inicio = maisSemanas(a.inicio, semanas), fim = maisSemanas(a.fim, semanas))
     }
+
+    /**
+     * [ms] mais [n] semanas no relógio da parede (caça 02/12/2026): somar 7x24 h em ms andava 1 h depois de uma troca de
+     * horário de verão, e o programa das 21h passava a ser gravado das 22h (ou das 20h) para sempre.
+     */
+    fun maisSemanas(ms: Long, n: Long, fuso: java.util.TimeZone = java.util.TimeZone.getDefault()): Long =
+        java.util.Calendar.getInstance(fuso).apply { timeInMillis = ms; add(java.util.Calendar.WEEK_OF_YEAR, n.toInt()) }.timeInMillis
 
     /** A que deve estar gravando agora (a de início mais antigo, se houver mais de uma por engano). */
     fun gravandoAgora(lista: List<Agendada>, agora: Long): Agendada? =
