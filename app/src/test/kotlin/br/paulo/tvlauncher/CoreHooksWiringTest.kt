@@ -40,6 +40,8 @@ class CoreHooksWiringTest {
             // Vigia do acesso e conserto da Sofy no :ui: o re-pareamento automático (AutoPairing).
             "TvShell.autoPair =")
         for (g in ganchos) assertTrue("CoreHooks liga $g", hooks.contains(g))
+        // O vigia do shell que o BootReceiver liga na partida da TV (TvShell.watch).
+        assertTrue("TvShell.watch chama o GuardiaoShizuku.vigiar", hooks.contains("override fun watch(ctx: Context) = GuardiaoShizuku.vigiar(ctx)"))
     }
 
     @Test fun ganchosMoramNoNucleoSemOApp() {

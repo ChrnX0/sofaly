@@ -16,6 +16,7 @@ object CoreHooks {
             override fun run(ctx: Context, cmd: String, timeoutMs: Long) = GuardiaoShizuku.comando(ctx, cmd, timeoutMs)
             override fun ensure(ctx: Context, reason: String, evenIfFine: Boolean) = GuardiaoShizuku.garantir(ctx, reason, evenIfFine)
             override fun checkAndHeal(ctx: Context, timeoutMs: Long) = GuardiaoShizuku.verificarECurar(ctx, timeoutMs)
+            override fun watch(ctx: Context) = GuardiaoShizuku.vigiar(ctx)
         }
         TvAccessibility.source = { AutorizaShizukuService.instancia }
         Avisos.digitarMudou = {

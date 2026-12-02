@@ -14,7 +14,6 @@ import br.paulo.tvlauncher.network.AcordarComLg
 import br.paulo.tvlauncher.network.HistoricoRede
 import br.paulo.tvlauncher.panel.PainelWeb
 import br.paulo.tvlauncher.privilege.DebloatPosOta
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.Privilegio
 
 /**
@@ -46,7 +45,7 @@ class BootReceiver : BroadcastReceiver() {
         Gravacoes.armar(context)   // gravações agendadas (14/11/2026); se a TV religou no meio de uma, retoma
         ManutencaoNoturna.agendar(context)   // idem para a manutenção de madrugada (ManutencaoNoturna.kt)
         // Shell próprio: reconecta sozinho (espera o Wi-Fi e a depuração sem fio) se faltar algo, e fica vigiando.
-        GuardiaoShizuku.vigiar(context)
+        TvShell.watch(context)
         TvShell.ensure(context, "boot")
         McpServidor.ajustar(context); TunelTailscale.ajustar(context)   // MCP pela internet (se ligado)
         PainelWeb.ajustar(context)   // painel no navegador (se ligado): já de pé antes de alguém abrir a HOME

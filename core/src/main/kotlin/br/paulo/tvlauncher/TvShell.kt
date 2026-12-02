@@ -14,6 +14,8 @@ object TvShell {
         fun run(ctx: Context, cmd: String, timeoutMs: Long): String?
         fun ensure(ctx: Context, reason: String, evenIfFine: Boolean)
         fun checkAndHeal(ctx: Context, timeoutMs: Long): List<String>?
+        /** Começa a vigiar o shell (Wi-Fi que volta, relógio a cada 10 min). Padrão: nada, como numa TV sem shell. */
+        fun watch(ctx: Context) {}
     }
 
     @Volatile var runner: Runner? = null
@@ -26,6 +28,9 @@ object TvShell {
 
     /** Confere o shell e cura o que faltar; devolve o que foi consertado, ou null se o shell não respondeu. */
     fun checkAndHeal(ctx: Context, timeoutMs: Long = 90_000): List<String>? = runner?.checkAndHeal(ctx, timeoutMs)
+
+    /** Liga o vigia do shell (GuardiaoShizuku.vigiar): reconecta sozinho quando o Wi-Fi volta e confere de tempos em tempos. */
+    fun watch(ctx: Context) { runner?.watch(ctx) }
 
     /**
      * A tela ao vivo pelo adb (VideoAoVivo, no :app: o screenrecord em H.264, quadro a quadro). Ligado no CoreHooks.
