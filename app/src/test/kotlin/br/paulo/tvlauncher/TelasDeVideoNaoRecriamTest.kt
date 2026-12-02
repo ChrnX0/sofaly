@@ -28,4 +28,12 @@ class TelasDeVideoNaoRecriamTest {
             for (c in exigidos) assertTrue("$tela não declara $c em configChanges: a tela recria quando o controle desconecta", c in tem)
         }
     }
+
+    /** Abrir o navegador de fora com ele já aberto não pode subir uma segunda tela e esconder as abas: uma instância só (onNewIntent abre aba nova). */
+    @Test fun navegadorTemUmaInstanciaSo() {
+        val f = DocumentBuilderFactory.newInstance().apply { isNamespaceAware = true }
+        val nos = f.newDocumentBuilder().parse(manifesto()).getElementsByTagName("activity")
+        val tela = (0 until nos.length).map { nos.item(it) as Element }.first { it.getAttributeNS(android, "name") == ".BrowserActivity" }
+        assertTrue("BrowserActivity precisa de launchMode singleTask", tela.getAttributeNS(android, "launchMode") == "singleTask")
+    }
 }
