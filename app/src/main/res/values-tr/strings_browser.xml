@@ -14,4 +14,6 @@
     <string name="browser_fav_remove">Kaldır</string>
     <string name="browser_reader">Okuma modu</string>
     <string name="browser_reader_empty">Bu sayfada okunacak metin yok</string>
+    <string name="browser_clean">Sayfayı temizle</string>
+    <string name="browser_clean_none">Bu sayfada temizlenecek bir şey yok</string>
 </resources>

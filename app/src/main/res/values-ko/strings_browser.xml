@@ -14,4 +14,6 @@
     <string name="browser_fav_remove">삭제</string>
     <string name="browser_reader">읽기 모드</string>
     <string name="browser_reader_empty">이 페이지에는 읽을 텍스트가 없습니다</string>
+    <string name="browser_clean">페이지 정리</string>
+    <string name="browser_clean_none">이 페이지에는 정리할 항목이 없습니다</string>
 </resources>

@@ -14,4 +14,6 @@
     <string name="browser_fav_remove">Fjern</string>
     <string name="browser_reader">Lesemodus</string>
     <string name="browser_reader_empty">Det er ingen tekst å lese på denne siden</string>
+    <string name="browser_clean">Rydd siden</string>
+    <string name="browser_clean_none">Ingenting å rydde på denne siden</string>
 </resources>

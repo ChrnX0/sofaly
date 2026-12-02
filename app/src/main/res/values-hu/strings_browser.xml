@@ -14,4 +14,6 @@
     <string name="browser_fav_remove">Eltávolítás</string>
     <string name="browser_reader">Olvasónézet</string>
     <string name="browser_reader_empty">Ezen az oldalon nincs olvasható szöveg</string>
+    <string name="browser_clean">Oldal tisztítása</string>
+    <string name="browser_clean_none">Ezen az oldalon nincs mit tisztítani</string>
 </resources>

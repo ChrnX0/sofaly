@@ -14,4 +14,6 @@
     <string name="browser_fav_remove">Verwijderen</string>
     <string name="browser_reader">Leesmodus</string>
     <string name="browser_reader_empty">Deze pagina heeft geen leesbare tekst</string>
+    <string name="browser_clean">Pagina opruimen</string>
+    <string name="browser_clean_none">Niets op te ruimen op deze pagina</string>
 </resources>

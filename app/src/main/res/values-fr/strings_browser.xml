@@ -14,4 +14,6 @@
     <string name="browser_fav_remove">Retirer</string>
     <string name="browser_reader">Mode lecture</string>
     <string name="browser_reader_empty">Aucun texte à lire sur cette page</string>
+    <string name="browser_clean">Nettoyer la page</string>
+    <string name="browser_clean_none">Rien à nettoyer sur cette page</string>
 </resources>

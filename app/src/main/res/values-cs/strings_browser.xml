@@ -14,4 +14,6 @@
     <string name="browser_fav_remove">Odebrat</string>
     <string name="browser_reader">Režim čtení</string>
     <string name="browser_reader_empty">Na této stránce není žádný text ke čtení</string>
+    <string name="browser_clean">Vyčistit stránku</string>
+    <string name="browser_clean_none">Na této stránce není co čistit</string>
 </resources>
