@@ -40,4 +40,11 @@
     <string name="aa_unfreezing">Descongelando %1$s…</string>
     <string name="aa_unfreeze_failed">Não deu para descongelar %1$s: %2$s</string>
     <string name="aa_move_auto">Automático</string>
+    <string name="mo_nao_encontrado">app não encontrado</string>
+    <string name="mo_protegido">o sistema ou o launcher depende dele</string>
+    <string name="mo_wifi">ele criou a rede Wi-Fi salva da casa, e ocultá-lo apagaria a rede</string>
+    <string name="mo_sem_dono">o launcher não é o dono da TV (Device Owner)</string>
+    <string name="mo_sem_dono_shell">precisa do Device Owner ou do shell próprio do launcher pareado</string>
+    <string name="mo_sem_resposta">o Android não respondeu</string>
+    <string name="mo_recusou">o Android recusou</string>
 </resources>

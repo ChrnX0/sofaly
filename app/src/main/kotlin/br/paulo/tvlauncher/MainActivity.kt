@@ -2032,7 +2032,7 @@ class MainActivity : Activity() {
                             // do app desinstalado ficava na tela até a próxima volta à HOME (visto na Sala, 05/11/2026).
                             preencherApps()
                         } else {
-                            mostrarAviso(getString(R.string.home_desinstalar_falhou, nome, motivo))
+                            mostrarAviso(getString(R.string.home_desinstalar_falhou, nome, AppFailureReason.onTv(this, motivo)))
                         }
                     }
                 }

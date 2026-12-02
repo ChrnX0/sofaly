@@ -23,6 +23,7 @@ import br.paulo.tvlauncher.MainActivity.Companion.fichasHome
 import br.paulo.tvlauncher.MainActivity.DadosTodos
 import br.paulo.tvlauncher.MainActivity.Item
 import br.paulo.tvlauncher.MainActivity.Opcao
+import br.paulo.tvlauncher.AppFailureReason
 import br.paulo.tvlauncher.PainelApps
 import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.resources.R
@@ -337,7 +338,7 @@ internal fun MainActivity.congelarTodos(p: String) {
                     Log.i("TvLauncher.Apps", "congelar $p pela tela Todos os apps => ${motivo ?: "ok"}")
                     ui.post {
                         if (isDestroyed) return@post
-                        mostrarAviso(if (motivo == null) getString(R.string.aa_frozen_done, nome) else getString(R.string.aa_freeze_failed, nome, motivo))
+                        mostrarAviso(if (motivo == null) getString(R.string.aa_frozen_done, nome) else getString(R.string.aa_freeze_failed, nome, AppFailureReason.onTv(this, motivo)))
                         preencherApps(); lerDadosTodos(null)
                     }
                 }
@@ -358,7 +359,7 @@ internal fun MainActivity.abrirCongelado(card: AllAppsScreen.Card) {
                 Log.i("TvLauncher.Apps", "descongelar ${card.pkg} pela tela Todos os apps => ${motivo ?: "ok"}")
                 ui.post {
                     if (isDestroyed) return@post
-                    if (motivo != null) { mostrarAviso(getString(R.string.aa_unfreeze_failed, card.name, motivo)); return@post }
+                    if (motivo != null) { mostrarAviso(getString(R.string.aa_unfreeze_failed, card.name, AppFailureReason.onTv(this, motivo))); return@post }
                     if (i == 1) prefsApps().edit().putStringSet("recongelar", (prefsApps().getStringSet("recongelar", null).orEmpty() + card.pkg)).apply()
                     preencherApps(); lerDadosTodos(card.pkg)
                     abrir(card.pkg)

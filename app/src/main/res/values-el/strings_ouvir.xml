@@ -52,4 +52,9 @@
     <string name="pod_busca_fora">Η αναζήτηση podcast δεν απαντά. Δοκιμάστε αργότερα.</string>
     <string name="pod_busca_rede">Χωρίς internet. Ελέγξτε τη σύνδεση της τηλεόρασης.</string>
     <string name="tx_falhou_det">Δεν ήταν δυνατή η δημιουργία του κειμένου. Δοκιμάστε αργότερα.</string>
+    <string name="pod_e_endereco">μη έγκυρη διεύθυνση</string>
+    <string name="pod_e_servidor">ο διακομιστής απάντησε %1$d</string>
+    <string name="pod_e_nao_feed">δεν είναι ροή podcast</string>
+    <string name="pod_e_rede">η σύνδεση απέτυχε</string>
+    <string name="pod_e_limite">όριο %1$d podcast</string>
 </resources>

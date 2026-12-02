@@ -52,4 +52,9 @@
     <string name="pod_busca_fora">البحث عن البودكاست لا يستجيب. حاول لاحقًا.</string>
     <string name="pod_busca_rede">لا يوجد إنترنت. تحقق من اتصال التلفاز.</string>
     <string name="tx_falhou_det">تعذّر إنشاء نص هذه الحلقة. حاول لاحقًا.</string>
+    <string name="pod_e_endereco">عنوان غير صالح</string>
+    <string name="pod_e_servidor">ردّ الخادم بـ %1$d</string>
+    <string name="pod_e_nao_feed">هذه ليست خلاصة بودكاست</string>
+    <string name="pod_e_rede">فشل الاتصال</string>
+    <string name="pod_e_limite">الحد الأقصى %1$d بودكاست</string>
 </resources>

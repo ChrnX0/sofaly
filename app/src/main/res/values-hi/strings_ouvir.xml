@@ -52,4 +52,9 @@
     <string name="pod_busca_fora">पॉडकास्ट खोज जवाब नहीं दे रही। बाद में कोशिश करें।</string>
     <string name="pod_busca_rede">इंटरनेट नहीं है। टीवी का कनेक्शन जाँचें।</string>
     <string name="tx_falhou_det">इस एपिसोड का टेक्स्ट नहीं बन सका। बाद में कोशिश करें।</string>
+    <string name="pod_e_endereco">अमान्य पता</string>
+    <string name="pod_e_servidor">सर्वर ने %1$d जवाब दिया</string>
+    <string name="pod_e_nao_feed">यह पॉडकास्ट फ़ीड नहीं है</string>
+    <string name="pod_e_rede">कनेक्शन विफल रहा</string>
+    <string name="pod_e_limite">%1$d पॉडकास्ट की सीमा</string>
 </resources>
