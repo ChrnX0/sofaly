@@ -4,6 +4,7 @@ import br.paulo.tvlauncher.home.FundoMeuRegras
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class FundoMeuRegrasTest {
@@ -39,5 +40,28 @@ class FundoMeuRegrasTest {
         assertEquals(2, FundoMeuRegras.amostragem(4000, 3000, 1920, 1080))
         assertEquals(1, FundoMeuRegras.amostragem(1920, 1080, 1920, 1080))
         assertEquals(4, FundoMeuRegras.amostragem(8000, 6000, 1920, 1080))
+    }
+
+    @Test fun alvoNaoPassaDe1080p() {
+        assertEquals(1920, FundoMeuRegras.alvo(3840)); assertEquals(1080, FundoMeuRegras.alvoAlt(2160))
+        assertEquals(1280, FundoMeuRegras.alvo(1280)); assertEquals(720, FundoMeuRegras.alvoAlt(720))
+        assertEquals(1, FundoMeuRegras.alvo(0))
+    }
+
+    /** A foto 2560x1440 da Sala (14,1 MB): a metade dela não cobre 1920x1080, então a amostragem sozinha deixava inteira. */
+    @Test fun fotoDe1440pEncolheParaATela() {
+        val s = FundoMeuRegras.amostragem(2560, 1440, FundoMeuRegras.alvo(1920), FundoMeuRegras.alvoAlt(1080))
+        assertEquals(1, s)
+        val escala = br.paulo.tvlauncher.image.SampleSize.exactScale(2560, 1440, 1920, 1080, br.paulo.tvlauncher.image.SampleSize.Mode.BOTH_SIDES_HALF, s)
+        assertEquals(2560 to 1920, escala)   // (de, para): a largura 2560 vira 1920 (14,7 MB -> 8,3 MB)
+        // 1920x1080 de origem não encolhe nada.
+        assertNull(br.paulo.tvlauncher.image.SampleSize.exactScale(1920, 1080, 1920, 1080, br.paulo.tvlauncher.image.SampleSize.Mode.BOTH_SIDES_HALF, 1))
+    }
+
+    /** Vídeo do descanso nunca toca som: volume 0 E faixa de áudio desligada (o teste de áudio real é na TV, pela Revisão). */
+    @Test fun videoDoDescansoFicaMudo() {
+        val src = CodeSource.file("VideoLayer.kt").readText()
+        assertTrue(src.contains("volume = 0f"))
+        assertTrue(src.contains("setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, true)"))
     }
 }

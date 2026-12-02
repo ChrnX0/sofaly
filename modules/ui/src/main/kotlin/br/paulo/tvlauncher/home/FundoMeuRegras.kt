@@ -46,6 +46,12 @@ object FundoMeuRegras {
         )
     }
 
+    /** Teto do fundo na memória: 1920x1080, mesmo numa tela maior (a TV escala; 4K inteiro não cabe numa de 32 bits). */
+    const val TETO_LARGURA = 1920
+    const val TETO_ALTURA = 1080
+    fun alvo(larguraTela: Int): Int = larguraTela.coerceIn(1, TETO_LARGURA)
+    fun alvoAlt(alturaTela: Int): Int = alturaTela.coerceIn(1, TETO_ALTURA)
+
     /** Fator de redução (potência de 2) para decodificar uma imagem [w]x[h] perto de [alvoW]x[alvoH] sem estourar memória. */
     fun amostragem(w: Int, h: Int, alvoW: Int, alvoH: Int): Int = SampleSize.of(w, h, alvoW, alvoH, SampleSize.Mode.BOTH_SIDES_HALF)
 }
