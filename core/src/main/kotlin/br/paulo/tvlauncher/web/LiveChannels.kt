@@ -1,0 +1,64 @@
+package br.paulo.tvlauncher.web
+
+/**
+ * TV ao vivo oficial (02/12/2026): o catálogo e as regras puras da tela que toca a live que a PRÓPRIA emissora publica
+ * no YouTube.
+ *
+ * Porquê: pôr o sinal de uma emissora no app exige autorização dela, e o Paulo não tem advogado para pedir. Para quê: a
+ * pessoa assiste a live oficial dentro do Sofaly sem que o Sofaly extraia ou repasse o sinal: quem toca é o player
+ * embutido oficial do YouTube (IFrame Player API), com a marca e os anúncios do YouTube. Como: [ALL] guarda só canais
+ * conferidos com a live no ar (curl simples nas páginas /live, 02/12/2026); [embedHtml] monta a página do player (o
+ * endereço de origem vai pelo baseUrl, que o YouTube exige: erro 153 sem ele); [fallsBack] diz quando o canal não deixa
+ * tocar embutido (erros 101/150/153) e a tela passa para o app do YouTube ([youtubeAppUri]). Termos lidos em
+ * developers.google.com/youtube/terms/required-minimum-functionality: nada por cima do player, viewport de pelo menos
+ * 200x200 e sem mudar o que a documentação não descreve. Só lógica (sem Android), testada em LiveChannelsTest.
+ */
+object LiveChannels {
+    /** Um canal: [id] é o nome curto (extra da tela), [youtubeId] o canal do YouTube (UC...), [handle] o @nome da página. */
+    data class Channel(val id: String, val name: String, val youtubeId: String, val handle: String)
+
+    /** Só canais conferidos (02/12/2026) com live no ar naquele dia. TV Brasil, TV Senado, Canção Nova e RedeTV só tinham evento agendado: ficam de fora até terem live contínua. */
+    val ALL = listOf(
+        Channel("record-news", "Record News", "UCuiLR4p6wQ3xLEm15pEn1Xw", "recordnews"),
+        Channel("cnn-brasil", "CNN Brasil", "UCvdwhh_fDyWccR42-rReZLw", "CNNbrasil"),
+        Channel("sbt-news", "SBT News", "UC376n347Ob5Lwzq2WGzF1AA", "SBTNews"),
+        Channel("jovem-pan-news", "Jovem Pan News", "UCP391YRAjSOdM_bwievgaZA", "jovempannews"),
+        Channel("tv-aparecida", "TV Aparecida", "UCfYrK5JU5EznsnK3wQE7iIg", "TVAparecida"),
+        Channel("canal-gov", "Canal Gov", "UCjaWLFTNqLkq3ZY2BJ4NYRg", "CanalGov"),
+    )
+
+    fun byId(id: String?): Channel? = ALL.firstOrNull { it.id == id?.trim() }
+
+    /** Origem que o YouTube vê como "quem está embutindo" (Referer do baseUrl da página). */
+    const val ORIGIN = "https://sofaly.tv/"
+
+    /** O endereço da live do canal no player embutido (a live em andamento, sem precisar saber o id do vídeo). */
+    fun embedUrl(c: Channel): String =
+        "https://www.youtube.com/embed/live_stream?channel=${c.youtubeId}&autoplay=1&enablejsapi=1&playsinline=1&rel=0&origin=https://sofaly.tv"
+
+    /** O mesmo endereço que a página /live do canal usa no app do YouTube da TV (aparece nos metadados da página: al:android:url). */
+    fun youtubeAppUri(c: Channel): String = "vnd.youtube://www.youtube.com/@${c.handle}/live?feature=applinks"
+
+    /**
+     * Erros do player: 101 e 150 = o dono não deixa tocar embutido; 153 = faltou o Referer (nosso). Nos três a tela
+     * abre o app do YouTube. Os outros (2, 5, 100...) são falha do vídeo naquele momento: só avisa.
+     */
+    fun fallsBack(code: Int): Boolean = code == 101 || code == 150 || code == 153
+
+    /**
+     * A página que a tela carrega com `loadDataWithBaseURL(ORIGIN, html, ...)`. Preta, o player ocupa tudo e NADA fica por
+     * cima (regra do YouTube). O JS avisa a tela dos erros por `SofalyLive.erro(codigo)` e deixa OK/Play chamarem `alternar()`.
+     */
+    fun embedHtml(c: Channel): String = """
+        <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+        <style>html,body{margin:0;height:100%;background:#000;overflow:hidden}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style></head>
+        <body><iframe id="p" src="${embedUrl(c)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+        <script>
+        var player;
+        function onYouTubeIframeAPIReady(){player=new YT.Player('p',{events:{
+          onReady:function(e){e.target.playVideo();},
+          onError:function(e){if(window.SofalyLive)SofalyLive.erro(e.data);}}});}
+        function alternar(){if(!player)return;player.getPlayerState()==1?player.pauseVideo():player.playVideo();}
+        </script><script src="https://www.youtube.com/iframe_api"></script></body></html>
+    """.trimIndent()
+}
