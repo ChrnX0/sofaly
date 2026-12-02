@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_title">ทีวีสดอย่างเป็นทางการ</string>
+    <string name="live_tv_sub">การถ่ายทอดที่ช่องเผยแพร่เอง</string>
+    <string name="live_now">ถ่ายทอดสดอยู่</string>
+    <string name="live_off">ไม่ได้ออกอากาศตอนนี้</string>
+    <string name="live_checking">กำลังตรวจสอบ…</string>
+    <string name="live_via_youtube">ถ่ายทอดสดทางการบน YouTube</string>
+    <string name="live_via_direct">สัญญาณทางการ</string>
+</resources>

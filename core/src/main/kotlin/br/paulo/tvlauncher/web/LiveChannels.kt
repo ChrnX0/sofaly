@@ -26,6 +26,7 @@ object LiveChannels {
 
     /** Só canais conferidos (02/12/2026) com live no ar naquele dia. TV Brasil, TV Senado, Canção Nova e RedeTV só tinham evento agendado: ficam de fora até terem live contínua. */
     val ALL = listOf(
+        Channel("sbt", "SBT", "UCR3TOnFWDeAlT-Ho6LueDmg", "sbt"),
         Channel("record-news", "Record News", "UCuiLR4p6wQ3xLEm15pEn1Xw", "recordnews"),
         Channel("cnn-brasil", "CNN Brasil", "UCvdwhh_fDyWccR42-rReZLw", "CNNbrasil"),
         Channel("sbt-news", "SBT News", "UC376n347Ob5Lwzq2WGzF1AA", "SBTNews"),

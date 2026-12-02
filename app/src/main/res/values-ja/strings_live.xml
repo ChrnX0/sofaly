@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_title">公式ライブTV</string>
+    <string name="live_tv_sub">放送局自身が公開している配信</string>
+    <string name="live_now">ライブ中</string>
+    <string name="live_off">現在放送なし</string>
+    <string name="live_checking">確認中…</string>
+    <string name="live_via_youtube">YouTube公式ライブ</string>
+    <string name="live_via_direct">公式信号</string>
+</resources>
