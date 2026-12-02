@@ -169,6 +169,7 @@ object Atualizador {
     }
 
     private fun verificarAgora(app: Context, instalar: Boolean, soComTelaApagada: Boolean): String {
+        limparSobras(app)
         // Canal de teste (62c): lê a lista e aceita pré-lançamento; o normal pede só o /latest (CanalAtualizacao).
         val json = CanalAtualizacao.escolher(GitHubFiles.text(CanalAtualizacao.url(Config.ATUALIZACAO_REPO, canalTeste(app))))
             ?: return txt(R.string.atu_sem_tag)
@@ -223,8 +224,13 @@ object Atualizador {
         val urlApk = links.getValue(nomeApk)
         val urlSha = links.getValue("$nomeApk.sha256")
 
+        // Espaço ANTES de baixar (caça 02/12/2026): sem isto a Sala baixava 45 MB para a instalação falhar por falta de
+        // espaço. O download vai para o pen drive quando há um (economiza uma cópia no interno).
+        val pasta = pastaDownload(app)
+        val tamanhoApk = tamanhos(json)[nomeApk] ?: 0L
+        semEspaco(app, codigo, tamanhoApk, pasta)?.let { return it }
         val esperado = GitHubFiles.text(urlSha).trim().split(Regex("\\s+")).first().lowercase()
-        val arquivo = File(app.cacheDir, "atualizacao.apk")
+        val arquivo = File(pasta, "atualizacao.apk")
         try {
             // Dentro do try (auditoria 10/11/2026): se a rede cair no meio, o finally apaga o APK pela metade.
             GitHubFiles.download(urlApk, arquivo)
@@ -234,6 +240,11 @@ object Atualizador {
             // instalada (lida de novo: o PC pode ter instalado outra durante o download), mesma chave, não marcada ruim.
             conferir(app, arquivo, codigo)?.let { return it }
             return instalarSeDer(app, listOf(arquivo), codigo, meu, instalar, soComTelaApagada)
+        } catch (e: java.io.IOException) {
+            // Disco cheio no download ou na cópia para a sessão: conta como falha deste código (para de tentar depois de
+            // [MAX_FALHAS]) e volta em 6 h, não em 30 min como erro de rede. Antes repetia o download a cada 30 min.
+            if (UpdateSpace.isNoSpace(e)) return falhouSemEspaco(app, codigo, tamanhoApk, pasta)
+            throw e
         } finally {
             // Sempre: a sessão já copiou os bytes antes do commit. Antes ficava no cache depois do sucesso (o processo
             // morre antes do Resultado), e o Resultado podia apagar o download de uma verificação seguinte no meio.
@@ -299,7 +310,10 @@ object Atualizador {
         val partes = PartsPlan.keep(instaladas, PartsInstall.inUse(app))
         val plano = PartsPlan.files(indice, PartsPlan.abi(android.os.Process.is64Bit()), partes) ?: return null
         if (plano.any { links[it.name] == null }) return null
-        val pasta = File(app.cacheDir, "partes-atualizacao").apply { deleteRecursively(); mkdirs() }
+        val raiz = pastaDownload(app)
+        val total = plano.sumOf { it.size }
+        semEspaco(app, codigo, total, raiz)?.let { return it }
+        val pasta = File(raiz, "partes").apply { deleteRecursively(); mkdirs() }
         try {
             val arquivos = plano.map { f ->
                 File(pasta, f.name).also { destino ->
@@ -310,6 +324,9 @@ object Atualizador {
             conferir(app, arquivos.first(), codigo)?.let { return it }
             Log.i(TAG, "v$codigo por partes: ${plano.joinToString { it.name }}")
             return instalarSeDer(app, arquivos, codigo, meu, instalar, soComTelaApagada, porPartes = true)
+        } catch (e: java.io.IOException) {
+            if (UpdateSpace.isNoSpace(e)) return falhouSemEspaco(app, codigo, total, raiz)
+            throw e
         } finally {
             pasta.deleteRecursively()   // a sessão já copiou os bytes antes do commit
         }
@@ -319,6 +336,59 @@ object Atualizador {
     fun links(release: JSONObject): Map<String, String> {
         val assets = release.optJSONArray("assets") ?: return emptyMap()
         return (0 until assets.length()).associate { i -> assets.getJSONObject(i).let { it.optString("name") to it.optString("browser_download_url") } }
+    }
+
+    /** Release do GitHub -> mapa nome do arquivo -> tamanho em bytes (0 quando o GitHub não diz). */
+    fun tamanhos(release: JSONObject): Map<String, Long> {
+        val assets = release.optJSONArray("assets") ?: return emptyMap()
+        return (0 until assets.length()).associate { i -> assets.getJSONObject(i).let { it.optString("name") to it.optLong("size", 0L) } }
+    }
+
+    /** Onde o download vai: a pasta de cache do app no pen drive quando há um (ExternalStore), senão o cache interno. */
+    private fun pastaDownload(app: Context): File = ExternalStore.cache(app, "update", File(app.cacheDir, "update"))
+
+    private fun noPen(app: Context, pasta: File) = !pasta.absolutePath.startsWith(app.cacheDir.absolutePath)
+
+    /** O que o Android aceita alocar no interno para instalar (getAllocatableBytes já desconta a reserva do sistema). */
+    private fun livreParaInstalar(app: Context): Long = runCatching {
+        val sm = app.getSystemService(android.os.storage.StorageManager::class.java)!!
+        sm.getAllocatableBytes(android.os.storage.StorageManager.UUID_DEFAULT)
+    }.getOrElse { android.os.Environment.getDataDirectory().usableSpace }
+
+    private fun tamanho(app: Context, bytes: Long) = android.text.format.Formatter.formatShortFileSize(app, bytes)
+
+    /** Null = cabe; senão o motivo, e nada é baixado. Volta a conferir na próxima verificação (6 h). */
+    private fun semEspaco(app: Context, codigo: Long, apkBytes: Long, pasta: File): String? {
+        val pen = noPen(app, pasta)
+        val livre = livreParaInstalar(app)
+        if (UpdateSpace.fits(apkBytes, pen, livre)) return null
+        Log.i(TAG, "v$codigo sem espaço: precisa ${UpdateSpace.needed(apkBytes, pen)}, alocável $livre, pen=$pen")
+        return txt(R.string.atu_sem_espaco, codigo, tamanho(app, UpdateSpace.needed(apkBytes, pen)), tamanho(app, livre))
+    }
+
+    /** O disco encheu no meio (download ou cópia): conta a falha deste código, como o Resultado faz. */
+    private fun falhouSemEspaco(app: Context, codigo: Long, apkBytes: Long, pasta: File): String {
+        val p = prefs(app)
+        val n = if (p.getLong(FALHOU_CODIGO, 0L) == codigo) p.getInt(FALHOU_N, 0) + 1 else 1
+        p.edit().putLong(FALHOU_CODIGO, codigo).putInt(FALHOU_N, n).apply()
+        val pen = noPen(app, pasta)
+        return txt(R.string.atu_sem_espaco, codigo, tamanho(app, UpdateSpace.needed(apkBytes, pen)), tamanho(app, livreParaInstalar(app)))
+    }
+
+    /**
+     * Sobras de tentativas anteriores: APK do cache interno de versões antigas (que baixavam direto ali), downloads
+     * pela metade de um processo morto e sessões do PackageInstaller abertas e não confirmadas. Roda antes de cada
+     * verificação (uma por vez: [ocupado]).
+     */
+    private fun limparSobras(app: Context) {
+        for (nome in listOf("atualizacao.apk", "sofaly.apk")) File(app.cacheDir, nome).delete()
+        File(app.cacheDir, "partes-atualizacao").deleteRecursively()
+        runCatching { pastaDownload(app).listFiles()?.forEach { it.deleteRecursively() } }
+        val instalador = app.packageManager.packageInstaller
+        for (s in instalador.mySessions) {
+            if (android.os.Build.VERSION.SDK_INT >= 29 && s.isCommitted) continue   // instalando agora: não mexe
+            runCatching { instalador.abandonSession(s.sessionId) }
+        }
     }
 
     /**
@@ -335,8 +405,10 @@ object Atualizador {
             return migration?.start(app) ?: SEM_MIGRACAO
         }
         val links = links(json)
+        val pasta = pastaDownload(app)
+        semEspaco(app, codigo, tamanhos(json)[nomeApk] ?: 0L, pasta)?.let { return it }
         val esperado = GitHubFiles.text(links.getValue("$nomeApk.sha256")).trim().split(Regex("\\s+")).first().lowercase()
-        val arquivo = File(app.cacheDir, "sofaly.apk")
+        val arquivo = File(pasta, "sofaly.apk")
         try {
             GitHubFiles.download(links.getValue(nomeApk), arquivo)
             if (sha256(arquivo) != esperado) return txt(R.string.atu_sha, codigo)
@@ -428,7 +500,8 @@ object Atualizador {
                 ctx.startActivity(confirmar.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 return
             }
-            File(ctx.cacheDir, "atualizacao.apk").delete()
+            File(ctx.cacheDir, "atualizacao.apk").delete()   // versões antigas baixavam aqui
+            runCatching { File(pastaDownload(ctx.applicationContext), "atualizacao.apk").delete() }
             val msg = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)
             if (status != PackageInstaller.STATUS_SUCCESS) {
                 // Conta as falhas do código que estava instalando ([MAX_FALHAS] = para de tentar este código).
