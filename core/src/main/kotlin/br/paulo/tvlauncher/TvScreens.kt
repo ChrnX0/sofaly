@@ -55,6 +55,8 @@ object TvScreens {
     const val VOD_EXTRA_EXT = "ext"
     const val VOD_EXTRA_TITLE = "titulo"
     const val VOD_EXTRA_FROM_START = "do_comeco"
+    /** O painel rápido (HOME ou VOLTAR segurado, e no lugar do painel do Google): [openQuickPanel]. */
+    const val QUICK_PANEL = "PainelRapidoActivity"
     /** Telas que a busca (BuscaActivity) abre com a resposta: rádio, podcasts e mídia da rede de casa. */
     const val RADIO = "RadioActivity"
     const val PODCASTS = "PodcastsActivity"
@@ -69,6 +71,7 @@ object TvScreens {
         MAIN, CONFIG, PLAYER, GUEST_WELCOME, APP_QUEUE, PHONE_CAMERA, WAKE_ROUTINE, CONFIRM_ROUTER, WELCOME, MEET_PRO,
         WIDGET_LAYOUT, GAMES, NIGHTLY_BACKUP, ABOUT, BROWSER, SAFE_HOME, SIMPLE_MODE, ALARM_RINGING, ALARMS, HOUSES,
         CARE_SCREEN, REMINDER_SCREEN, MOVIE_SERVICES, FORECAST, CALENDAR, CONFIRM_AI, VOD, RADIO, PODCASTS, NETWORK_MEDIA,
+        QUICK_PANEL,
     )
 
     /** Receptores do manifesto, pelo mesmo nome de classe (o teste confere que cada um existe e está declarado). */
@@ -131,6 +134,11 @@ object TvScreens {
             .putExtra(VOD_EXTRA_TYPE, type).putExtra(VOD_EXTRA_SOURCE, sourceId).putExtra(VOD_EXTRA_ID, id)
             .putExtra(VOD_EXTRA_EXT, ext).putExtra(VOD_EXTRA_TITLE, title).putExtra(VOD_EXTRA_FROM_START, fromStart)
             .apply { if (ctx !is Activity) addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
+
+    /** Abre o painel rápido por cima de tudo (era o PainelRapidoActivity.abrir, que passa a chamar este). */
+    fun openQuickPanel(ctx: Context) {
+        try { ctx.startActivity(intent(ctx, QUICK_PANEL).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)) } catch (_: Exception) {}
+    }
 
     /** [a] é a tela [screen]? (o `a is Tela` de quem não enxerga a classe) */
     fun isScreen(a: Any, screen: String): Boolean = a.javaClass.name == className(screen)

@@ -72,12 +72,7 @@ import java.util.concurrent.Executors
  */
 class PainelRapidoActivity : Activity() {
     companion object {
-        fun abrir(ctx: Context) {
-            try {
-                ctx.startActivity(Intent(ctx, PainelRapidoActivity::class.java)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP))
-            } catch (_: Exception) {}
-        }
+        fun abrir(ctx: Context) = TvScreens.openQuickPanel(ctx)
 
         /** Opções do timer de suspensão, em minutos: cada OK passa para a próxima; depois da última, desliga. */
         val OPCOES_TIMER = listOf(15, 30, 60, 90, 120)
