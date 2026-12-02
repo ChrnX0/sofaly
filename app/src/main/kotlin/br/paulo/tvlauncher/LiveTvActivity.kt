@@ -59,14 +59,18 @@ class LiveTvActivity : Activity() {
         w.loadDataWithBaseURL(LiveChannels.ORIGIN, LiveChannels.embedHtml(c), "text/html", "utf-8", null)
     }
 
-    /** OK e Play/Pause do controle pausam e retomam a live pelo player do YouTube. */
-    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
-        if (event.repeatCount == 0 && (keyCode == KeyEvent.KEYCODE_DPAD_CENTER || keyCode == KeyEvent.KEYCODE_ENTER ||
-                keyCode == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE || keyCode == KeyEvent.KEYCODE_MEDIA_PLAY || keyCode == KeyEvent.KEYCODE_MEDIA_PAUSE)) {
-            web?.evaluateJavascript("alternar()", null)
+    /**
+     * OK e Play/Pause do controle pausam e retomam a live pelo player do YouTube. Fica em dispatchKeyEvent (antes do WebView):
+     * em onKeyDown o WebView focado já tinha consumido a tecla e o pause nunca rodava (Revisão, Sala, 02/12/2026).
+     */
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        val k = event.keyCode
+        if (k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER || k == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE ||
+            k == KeyEvent.KEYCODE_MEDIA_PLAY || k == KeyEvent.KEYCODE_MEDIA_PAUSE) {
+            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) web?.evaluateJavascript("alternar()", null)
             return true
         }
-        return super.onKeyDown(keyCode, event)
+        return super.dispatchKeyEvent(event)
     }
 
     /** A página avisa o código de erro do player; só os de "não pode embutir" levam ao app do YouTube. */
