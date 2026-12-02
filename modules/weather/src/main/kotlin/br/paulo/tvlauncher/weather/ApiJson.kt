@@ -12,10 +12,14 @@ import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonDecoder
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.doubleOrNull
+import org.json.JSONArray
+import org.json.JSONObject
+import org.json.JSONTokener
 
 /**
  * O leitor de JSON das APIs de fora (refatoração G, 02/12/2026): era o `Json` privado do [MetJson]; agora o MET e a
@@ -24,6 +28,60 @@ import kotlinx.serialization.json.doubleOrNull
  */
 object ApiJson {
     val json = Json { ignoreUnknownKeys = true; isLenient = true }
+
+    /**
+     * O texto inteiro de uma resposta como árvore JSON, aceitando tudo o que o JSONObject(texto)/JSONArray(texto) de antes
+     * aceitava. Toda leitura tipada que começa do texto passa por aqui (nunca [json].parseToJsonElement/decodeFromString
+     * direto).
+     * Por quê (rodada 25, 02/12/2026): o kotlinx recusa o que o leitor do Android engolia, e a conversão para JSON tipado
+     * fez respostas boas virarem "sem dados": BOM no começo (painéis Xtream em PHP; o [JsonEmFluxo] já pula), lixo depois
+     * do valor (`{...} <!-- -->`, um segundo objeto, NUL), escapes como \' e \x, separador `;` ou `=>`, comentários.
+     * Como: tira o BOM (como o JSONTokener) e lê com o kotlinx; se ele recusar, lê com o JSONTokener do Android (o mesmo
+     * nextValue do JSONObject(texto), que ignora o que vem depois do valor) e converte. O kotlinx continua primeiro, então
+     * o que ele já lia sai igual (os testes golden não mudam). Pela volta só passa objeto ou lista na raiz, como antes;
+     * o resto (HTML, texto solto) lança a recusa do kotlinx.
+     * Lança se nenhum dos dois ler (quem chama já trata, como tratava o JSONException).
+     * Fora daqui de propósito: MET e WeatherAPI ([MetJson], [WeatherApiJson]) leem o texto direto e recusam JSON fora da
+     * norma (#1018, WeatherApiSourceTest.jsonForaDaNormaRecusado); o JsonGateTest lista essas exceções.
+     */
+    fun parse(texto: String): JsonElement {
+        val limpo = texto.removePrefix("\uFEFF")
+        val erro = try {
+            return json.parseToJsonElement(limpo)
+        } catch (e: Exception) {
+            e
+        } catch (_: StackOverflowError) {
+            // Aninhamento absurdo estoura a pilha do kotlinx também: vira exceção comum, que quem chama já pega.
+            throw IllegalArgumentException("JSON fundo demais")
+        }
+        val v = try {
+            JSONTokener(limpo).nextValue()
+        } catch (_: Exception) {
+            throw erro
+        } catch (_: StackOverflowError) {
+            throw erro   // aninhamento absurdo: o kotlinx já recusou, não derruba o app aqui
+        }
+        if (v !is JSONObject && v !is JSONArray) throw erro
+        return try {
+            arvore(v)
+        } catch (_: StackOverflowError) {
+            throw erro
+        }
+    }
+
+    /** Um valor do org.json como o kotlinx o teria lido: número inteiro exato, Double como o Android escreve (12.0). */
+    private fun arvore(v: Any?): JsonElement = when (v) {
+        null, JSONObject.NULL -> JsonNull
+        is JSONObject -> JsonObject(LinkedHashMap<String, JsonElement>().also { m ->
+            for (k in v.keys()) m[k] = arvore(v.opt(k))
+        })
+        is JSONArray -> JsonArray((0 until v.length()).map { arvore(v.opt(it)) })
+        is Boolean -> JsonPrimitive(v)
+        is Int -> JsonPrimitive(v.toLong())
+        is Long -> JsonPrimitive(v)
+        is Number -> JsonPrimitive(v.toDouble())
+        else -> JsonPrimitive(v.toString())
+    }
 }
 
 /**

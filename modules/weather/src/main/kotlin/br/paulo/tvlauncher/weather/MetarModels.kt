@@ -38,7 +38,7 @@ object MetarJson {
      * antes: o getDouble lançava e o boletim inteiro era descartado; a escolha vem antes da conferência).
      */
     fun ler(texto: String, lat: Double, lon: Double, agoraS: Long, fahrenheit: Boolean): MetarReading? {
-        val lista = runCatching { ApiJson.json.parseToJsonElement(texto) }.getOrNull() as? JsonArray ?: return null
+        val lista = runCatching { ApiJson.parse(texto) }.getOrNull() as? JsonArray ?: return null
         class Item(val raw: JsonObject, val r: MetarReport, val km: Double)
         val escolhido = lista.mapNotNull { e ->
             val o = e as? JsonObject ?: return@mapNotNull null
