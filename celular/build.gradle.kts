@@ -70,7 +70,8 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20260814")
     // Teste de telas do celular (02/12/2026): o Robolectric desenha as telas (gráficos nativos), como no app da TV.
-    testImplementation("org.robolectric:robolectric:4.18.1") { exclude(group = "org.conscrypt") }
+    // Com o conscrypt do Robolectric: o celular não tem a ponte org/conscrypt do app, e sem ele o Robolectric não sobe.
+    testImplementation("org.robolectric:robolectric:4.18.1")
 }
 
 // As telas (pasta telas/) só rodam com -Ptelas (workflow telas.yml), como no app da TV: baixam o Android do Robolectric.
