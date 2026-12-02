@@ -43,6 +43,9 @@ class FundoMeu(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Unit, e
     private var animada: AnimatedImageDrawable? = null
     private var video: VideoLayer? = null
 
+    /** Chamado uma vez, na thread da tela, quando a imagem já está desenhável (ou falhou): o descanso só começa a fusão depois disso. */
+    var aoPronto: (() -> Unit)? = null
+
     /** Filtro de brilho/contraste: o criarFundo usa como pintura da camada de hardware (null = sem filtro). */
     val pintura: Paint? = if (escolhido != null) null else FundoMeuRegras.matriz(FundoMeuDados.brilho(ctx), FundoMeuDados.contraste(ctx))?.let {
         Paint().apply { colorFilter = ColorMatrixColorFilter(ColorMatrix(it)) }
@@ -85,10 +88,13 @@ class FundoMeu(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Unit, e
                     if (guardaCor) bmp?.let { runCatching { CorDoFundo.guardar(app, it) } }
                     bmp?.let { android.graphics.drawable.BitmapDrawable(resources, it) }
                 }
-            }.getOrNull() ?: return@emSegundoPlano
+            }.getOrNull()
             post {
-                iv.setImageDrawable(d)
-                (d as? AnimatedImageDrawable)?.let { a -> animada = a; if (windowVisibility == View.VISIBLE) a.start() }
+                if (d != null) {
+                    iv.setImageDrawable(d)
+                    (d as? AnimatedImageDrawable)?.let { a -> animada = a; if (windowVisibility == View.VISIBLE) a.start() }
+                }
+                aoPronto?.invoke(); aoPronto = null
             }
         }
     }
@@ -127,6 +133,18 @@ class FundoMeu(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Unit, e
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
         animada?.stop()
+    }
+
+    /**
+     * A foto saiu da tela de vez (o descanso trocou de item): larga o bitmap na hora. Sem isto a foto de antes ficava
+     * na memória até o GC passar, e na troca duas fotos 1920x1200 somavam um pico acima de 200 MB (Sala 02/12/2026).
+     * Só depois de tirar a view da tela: nada mais desenha este bitmap.
+     */
+    override fun soltar() {
+        animada?.stop(); animada = null
+        val d = imagem?.drawable
+        imagem?.setImageDrawable(null)
+        (d as? android.graphics.drawable.BitmapDrawable)?.bitmap?.let { if (!it.isRecycled) it.recycle() }
     }
 }
 

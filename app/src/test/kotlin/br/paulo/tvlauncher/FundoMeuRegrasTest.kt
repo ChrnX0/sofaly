@@ -64,4 +64,40 @@ class FundoMeuRegrasTest {
         assertTrue(src.contains("volume = 0f"))
         assertTrue(src.contains("setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, true)"))
     }
+
+    private fun arq(vararg n: String) = n.map { java.io.File(it) }
+
+    /** O vídeo que a pessoa mandou tem de passar cedo: o primeiro item é vídeo e depois vem um a cada 3 (Sala 02/12/2026: nunca apareceu). */
+    @Test fun videoEntraCedoNoPalco() {
+        val fotos = arq(*Array(40) { "f$it.jpg" })
+        val ordem = FundoMeuRegras.ordemDoPalco(fotos, arq("meu.mp4"), java.util.Random(7))
+        assertEquals("meu.mp4", ordem[0].name)
+        assertEquals(41, ordem.size)
+        assertEquals(fotos.map { it.name }.toSet(), ordem.drop(1).map { it.name }.toSet())   // nenhuma foto some nem repete
+    }
+
+    @Test fun variosVideosFicamEspalhados() {
+        val ordem = FundoMeuRegras.ordemDoPalco(arq(*Array(9) { "f$it.jpg" }), arq("a.mp4", "b.mp4", "c.mp4"), java.util.Random(1))
+        assertEquals(listOf(0, 3, 6), ordem.withIndex().filter { it.value.name.endsWith(".mp4") }.map { it.index })
+        assertEquals(12, ordem.size)
+    }
+
+    @Test fun semVideoOuSemFotoNadaQuebra() {
+        assertEquals(5, FundoMeuRegras.ordemDoPalco(arq(*Array(5) { "f$it.jpg" }), emptyList()).size)
+        assertEquals(listOf("a.mp4", "b.mp4"), FundoMeuRegras.ordemDoPalco(emptyList(), arq("a.mp4", "b.mp4"), java.util.Random(3)).map { it.name }.sorted())
+        assertTrue(FundoMeuRegras.ordemDoPalco(emptyList(), emptyList()).isEmpty())
+    }
+
+    /** A foto do descanso segue em 1920x1080 (nitidez); foto para foto é fusão direta, sem preto, e a antiga é solta depois da fusão. */
+    @Test fun fusaoDiretaEntreFotos() {
+        assertEquals(1920, FundoMeuRegras.alvo(3840))
+        assertEquals(1080, FundoMeuRegras.alvoAlt(2160))
+        val src = CodeSource.file("SleepingHome.kt").readText()
+        val pronta = src.indexOf("entra.aoPronto = { clarear() }")
+        val fusao = src.indexOf("entra.animate().alpha(1f).setDuration(1500).withEndAction")
+        val solta = src.indexOf("p.removeView(antiga); (antiga as? br.paulo.tvlauncher.home.FundoVivo)?.soltar()", fusao)
+        assertTrue("a nova só clareia quando pronta", pronta > 0)
+        assertTrue("a antiga é solta no fim da fusão", fusao > 0 && solta > fusao)
+        assertTrue("com vídeo na troca, a atual sai antes (SurfaceView não esmaece)", src.contains("val comVideo ="))
+    }
 }

@@ -94,7 +94,9 @@ class ConhecerProActivity : Activity() {
         // A promessa (Paulo, 01/12/2026): o que é grátis continua grátis. Nada do Básico passa para um plano pago
         // (PlanosTest.promessaDoBasico). A página dos planos do site recebe a mesma frase quando o Paulo aprovar as fotos.
         if (Planos.VENDA_ATIVA) raiz.addView(promessa(), LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(16) })
-        setContentView(raiz)
+        // Rola quando não cabe: com a letra do sistema a 130% a lista do Pro passava do cartão e cortava "Todos os temas,
+        // backup..." (auditoria letra130, 02/12/2026). Sem foco nos cartões (APK do site), o ↓ rola a própria ScrollView.
+        setContentView(android.widget.ScrollView(this).apply { isFillViewport = true; addView(raiz) })
         (linha.getChildAt(3) ?: linha.getChildAt(1))?.requestFocus()
     }
 

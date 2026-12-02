@@ -278,6 +278,27 @@ private fun MainActivity.asasSoIcones(esquerda: ViewGroup, direita: LinearLayout
             setTextColor(textoClaro); typeface = fonteUi; includeFontPadding = false
         })
         data.setTag(R.id.tag_asa_data, true)
+        // TalkBack: na asa só aparece o número do dia ("2"); o leitor diz a data inteira (Revisão na Sala, 02/12/2026).
+        falaNaHora(data) { android.text.format.DateUtils.formatDateTime(this, System.currentTimeMillis(),
+            android.text.format.DateUtils.FORMAT_SHOW_DATE or android.text.format.DateUtils.FORMAT_SHOW_WEEKDAY) }
+    }
+    // TalkBack: o clima na asa é só "27°"; o leitor diz "Clima: 27° · Chuva 65% em 13 h" (a frase escondida da asa).
+    (txtTemp.parent as? View)?.let { clima -> falaNaHora(clima) {
+        listOf(txtTemp.text, txtChuva.text).map { it?.toString().orEmpty() }.filter { it.isNotBlank() && it != "…" }
+            .joinToString(" · ").let { if (it.isEmpty()) getString(R.string.cl_clima) else "${getString(R.string.cl_clima)}: $it" }
+    } }
+}
+
+/**
+ * O que o leitor de tela diz em [v], calculado na hora em que ele pergunta (não fica velho como uma contentDescription
+ * gravada: a hora e o clima mudam sozinhos). Acessibilidade, 02/12/2026.
+ */
+internal fun falaNaHora(v: View, texto: () -> String) {
+    v.accessibilityDelegate = object : View.AccessibilityDelegate() {
+        override fun onInitializeAccessibilityNodeInfo(host: View, info: android.view.accessibility.AccessibilityNodeInfo) {
+            super.onInitializeAccessibilityNodeInfo(host, info)
+            info.contentDescription = texto()
+        }
     }
 }
 
@@ -733,8 +754,12 @@ internal fun MainActivity.atualizarIlha() {
         ilhaFila = fila
         // Sem a hora quando há fila: a descrição só muda quando a fila muda, e a hora nela ficava velha (visto na Sala,
         // v464530: "11 : 17" às 11:20). O leitor de tela anuncia a fila; a hora ele lê quando a fila está vazia.
-        val desc = if (fila.isEmpty()) ilhaHora?.text?.toString().orEmpty() else BarraIlha.descricao("", fila).removePrefix(". ")
+        // A hora: o texto da ilha é "14 : 50" (com espaços, o leitor podia ler pela metade, Revisão 02/12/2026). Fila vazia
+        // = a hora formatada na hora em que o TalkBack pergunta.
+        val desc = if (fila.isEmpty()) null else BarraIlha.descricao("", fila).removePrefix(". ")
         pilula.contentDescription = desc
+        if (desc == null) falaNaHora(pilula) { android.text.format.DateFormat.getTimeFormat(this).format(java.util.Date()) }
+        else pilula.accessibilityDelegate = null
         BarraIlha.agora = BarraIlha.paraMcp(fila)
         (ilhaPontoView?.background as? GradientDrawable)?.setColor(when (BarraIlha.ponto(fila)) {
             BarraIlha.Ponto.ALERTA -> ILHA_VERMELHO

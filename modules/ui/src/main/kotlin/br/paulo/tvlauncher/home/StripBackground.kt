@@ -268,6 +268,9 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
     /** A foto de antes, que some aos poucos quando a nova chega (troca com esmaecer, bloco 5). */
     private var anterior: Bitmap? = null
     private var mistura = 1f
+
+    /** Larga a foto e a anterior (a view já saiu da tela): 8 MB que o descanso não precisa segurar atrás da mídia. */
+    override fun soltar() { foto = null; anterior = null; mistura = 1f }
     private val pinta = Paint(Paint.FILTER_BITMAP_FLAG)
     private val pintaNova = Paint(Paint.FILTER_BITMAP_FLAG)
     private val veu = Paint()

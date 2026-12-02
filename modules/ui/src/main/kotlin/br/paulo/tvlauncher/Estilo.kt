@@ -526,6 +526,26 @@ object Estilo {
      * assim a maior palavra não couber na largura do texto, a letra diminui até [minFator] do tamanho original. Vale
      * para o texto de agora e para os que vierem depois (setText).
      */
+    /**
+     * Os pedaços que o Android não parte ao quebrar a linha (02/12/2026). Antes era "o texto entre espaços", e em japonês,
+     * chinês e tailandês (sem espaço entre palavras) o nome inteiro virava uma "palavra": a letra caía para 80% em todo
+     * cartão ("すっきりした画面", "หน้าจอและพลังงาน" a 13 sp no teste de submenus) mesmo cabendo em 2 linhas. O
+     * BreakIterator de linha segue as mesmas regras do sistema (espaço, depois do hífen, entre ideogramas, dicionário
+     * do tailandês).
+     */
+    fun pedacosSemQuebra(t: String, local: java.util.Locale): List<String> {
+        val bi = java.text.BreakIterator.getLineInstance(local).apply { setText(t) }
+        val out = ArrayList<String>()
+        var ini = bi.first()
+        var fim = bi.next()
+        while (fim != java.text.BreakIterator.DONE) {
+            val pedaco = t.substring(ini, fim).trim().removeSuffix("\u200B").removeSuffix("-")
+            if (pedaco.isNotEmpty()) out += pedaco
+            ini = fim; fim = bi.next()
+        }
+        return out
+    }
+
     fun semPartirPalavra(tv: TextView, minFator: Float = 0.8f) {
         val base = tv.textSize
         var ajustando = false
@@ -537,7 +557,7 @@ object Estilo {
             val t = tv.text?.toString().orEmpty()
             if (t.contains('-') && !t.contains('\u200B')) tv.text = t.replace("-", "-\u200B")
             val p = android.text.TextPaint(tv.paint).apply { textSize = base }
-            val maior = t.split(' ', '\n', '\u200B', '-').maxOfOrNull { p.measureText(it + "-") } ?: 0f
+            val maior = pedacosSemQuebra(t, tv.textLocale).maxOfOrNull { p.measureText(it + "-") } ?: 0f
             val alvo = if (maior > w) (base * w / maior).coerceAtLeast(base * minFator) else base
             if (kotlin.math.abs(tv.textSize - alvo) > 0.5f) tv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, alvo)
             ajustando = false

@@ -162,6 +162,7 @@
     <string name="pp_conectar">Conectar</string>
     <string name="cal_sem_conta">sin cuenta de Google</string>
     <string name="cal_30">Próximos 30 días</string>
+    <string name="cal_tem_evento">con eventos</string>
     <string name="cal_nenhuma_conta">No hay cuenta de Google en la TV</string>
     <string name="cal_nada">Nada programado (o el calendario aún se está sincronizando)</string>
     <string name="fmt_mes_ano">MMMM \'de\' yyyy</string>

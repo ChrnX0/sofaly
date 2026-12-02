@@ -162,6 +162,7 @@
     <string name="pp_conectar">Bağlan</string>
     <string name="cal_sem_conta">Google hesabı yok</string>
     <string name="cal_30">Önümüzdeki 30 gün</string>
+    <string name="cal_tem_evento">etkinlik var</string>
     <string name="cal_nenhuma_conta">TV’de Google hesabı yok</string>
     <string name="cal_nada">Planlanmış bir şey yok (veya takvim hâlâ eşitleniyor)</string>
     <string name="fmt_mes_ano">LLLL yyyy</string>

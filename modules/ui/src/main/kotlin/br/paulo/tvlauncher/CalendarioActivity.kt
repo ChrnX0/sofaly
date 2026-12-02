@@ -206,7 +206,9 @@ class CalendarioActivity : Activity() {
         tituloMes.text = SimpleDateFormat(getString(R.string.fmt_mes_ano), pt).format(mes.time).replaceFirstChar { it.uppercase() }
         grade.removeAllViews()
         val lado = dp(Grade.largura(5)) / 7
-        Despertador.NOMES_DIAS.forEach { grade.addView(celula(it, textoSuave, false, false, lado)) }
+        // TalkBack: "D S T Q Q S S" em letras soltas era ambíguo (Revisão na Sala, 02/12/2026): o leitor diz o nome inteiro.
+        val nomesInteiros = java.text.DateFormatSymbols.getInstance(pt).weekdays   // [1] = domingo, como NOMES_DIAS
+        Despertador.NOMES_DIAS.forEachIndexed { i, n -> grade.addView(celula(n, textoSuave, false, false, lado, nomesInteiros.getOrNull(i + 1))) }
         val c = (mes.clone() as Calendar).apply { set(Calendar.DAY_OF_MONTH, 1) }
         repeat(c.get(Calendar.DAY_OF_WEEK) - 1) { grade.addView(celula("", textoSuave, false, false, lado)) }   // vazios antes do dia 1
         val hoje = Calendar.getInstance()
@@ -220,15 +222,23 @@ class CalendarioActivity : Activity() {
         }
         for (d in 1..c.getActualMaximum(Calendar.DAY_OF_MONTH)) {
             val eHoje = hoje.get(Calendar.YEAR) == c.get(Calendar.YEAR) && hoje.get(Calendar.DAY_OF_YEAR) == c.get(Calendar.DAY_OF_YEAR)
-            grade.addView(celula(d.toString(), if (eHoje) DesignTokens.NIGHT else textoClaro, eHoje, d in diasComEvento, lado))   // grafite no laranja: 6,9:1 (o creme dava 2,6:1)
+            // TalkBack: "terça-feira, 2 de dezembro, hoje, tem evento" no lugar de "2".
+            val fala = listOfNotNull(
+                android.text.format.DateUtils.formatDateTime(this, c.timeInMillis,
+                    android.text.format.DateUtils.FORMAT_SHOW_DATE or android.text.format.DateUtils.FORMAT_SHOW_WEEKDAY),
+                getString(R.string.al_hoje).takeIf { eHoje },
+                getString(R.string.cal_tem_evento).takeIf { d in diasComEvento }).joinToString(", ")
+            grade.addView(celula(d.toString(), if (eHoje) DesignTokens.NIGHT else textoClaro, eHoje, d in diasComEvento, lado, fala))   // grafite no laranja: 6,9:1 (o creme dava 2,6:1)
             c.add(Calendar.DAY_OF_MONTH, 1)
         }
     }
 
-    private fun celula(rotulo: String, cor: Int, hoje: Boolean, comEvento: Boolean, lado: Int) = FrameLayout(this).apply {
+    private fun celula(rotulo: String, cor: Int, hoje: Boolean, comEvento: Boolean, lado: Int, fala: String? = null) = FrameLayout(this).apply {
         layoutParams = GridLayout.LayoutParams().apply { width = lado; height = lado }
+        if (fala != null) contentDescription = fala
         addView(texto(18f, cor, if (hoje) fonteMedia else null).apply {
             text = rotulo
+            if (fala != null) importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO
             gravity = Gravity.CENTER
             if (hoje) background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(destaque) }
         }, FrameLayout.LayoutParams(lado - dp(10), lado - dp(10), Gravity.CENTER))

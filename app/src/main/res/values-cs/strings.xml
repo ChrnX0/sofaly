@@ -183,6 +183,7 @@
     <!-- CalendarioActivity.kt -->
     <string name="cal_sem_conta">žádný účet Google</string>
     <string name="cal_30">Příštích 30 dní</string>
+    <string name="cal_tem_evento">má události</string>
     <string name="cal_nenhuma_conta">Na televizoru není žádný účet Google</string>
     <string name="cal_nada">Nic naplánováno (nebo se kalendář ještě synchronizuje)</string>
     <string name="fmt_mes_ano">LLLL yyyy</string>

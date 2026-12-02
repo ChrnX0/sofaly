@@ -83,14 +83,22 @@ class AuditoriaTelasTest {
     @Config(qualifiers = "pt-w960dp-h540dp-land-television-xhdpi")
     @Test fun temaAconchego() = auditar("pt", br.paulo.tvlauncher.settings.SystemLook.COZY)
 
-    private fun auditar(idioma0: String, tema: br.paulo.tvlauncher.settings.SystemLook? = null) {
+    /**
+     * Letra grande do sistema (130%): algumas TVs deixam aumentar o texto nas configurações de acessibilidade. Aqui só
+     * TEXTO CORTADO reprova (auditoria-pt-letra130.md): o resto (escala, margem) muda de propósito com a letra maior.
+     */
+    @Config(qualifiers = "pt-w960dp-h540dp-land-television-xhdpi")
+    @Test fun letraGrande() { RuntimeEnvironment.setFontScale(1.3f); auditar("pt", rotulo = "pt-letra130", so = listOf("TEXTO CORTADO ")) }
+
+    private fun auditar(idioma0: String, tema: br.paulo.tvlauncher.settings.SystemLook? = null, rotulo: String? = null,
+                        so: List<String> = REPROVAM) {
         assumeTrue(System.getProperty("telas.auditoria") == "true")
         InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
         saida.mkdirs()
         val app = RuntimeEnvironment.getApplication()
         if (tema != null) br.paulo.tvlauncher.settings.SystemLook.gravar(app, tema)
         // O nome do tema entra no "idioma" do relatório e da exceção (pt-TILES/Tela: ...).
-        val idioma = if (tema == null) idioma0 else "$idioma0-${tema.name}"
+        val idioma = rotulo ?: if (tema == null) idioma0 else "$idioma0-${tema.name}"
         br.paulo.tvlauncher.home.SplashOverlay.setEnabled(app, false)
         val pm = app.packageManager
         val atividades = pm.getPackageInfo(app.packageName, PackageManager.GET_ACTIVITIES).activities.orEmpty()
@@ -119,7 +127,7 @@ class AuditoriaTelasTest {
             md.append('\n')
             for (i in 0 until achados.length()) {
                 val linha = "$idioma/$curto: " + achados.getString(i)
-                if (REPROVAM.any { linha.contains(": $it") } && excecoes.none { it.containsMatchIn(linha) })
+                if (so.any { linha.contains(": $it") } && excecoes.none { it.containsMatchIn(linha) })
                     reprovados += linha
             }
         }
@@ -127,7 +135,7 @@ class AuditoriaTelasTest {
         for (n in naoAbriu) md.append("- ").append(n).append('\n')
         File(saida, "auditoria-$idioma.json").writeText(tudo.toString(1))
         File(saida, "auditoria-$idioma.md").writeText(md.toString())
-        org.junit.Assert.assertTrue("Fora do padrão visual (contraste WCAG AA, letra < 14 sp, foco invisível ou sem nome para o TalkBack). Corrija a tela ou, se for de " +
+        org.junit.Assert.assertTrue("Fora do padrão visual (contraste WCAG AA, letra < 14 sp, texto cortado, foco invisível ou sem nome para o TalkBack). Corrija a tela ou, se for de " +
             "propósito, ponha uma regex com o motivo em app/src/test/telas/padrao-excecoes.txt:\n" + reprovados.joinToString("\n"),
             reprovados.isEmpty())
     }
@@ -194,6 +202,10 @@ class AuditoriaTelasTest {
                 val minimo = if (grande) 3.0 else 4.5
                 if (c < minimo) achados += "CONTRASTE ${"%.2f".format(c)}:1 (mínimo $minimo) em ${rot(t)}: letra ${hex(fg)} sobre ${hex(bg)}, ${tam}sp"
             }
+            // Texto que não cabe na própria caixa: quebrou de linha e a última saiu cortada (o celular tinha "Volta/r", 02/12/2026).
+            val lay = t.layout
+            if (lay != null && t.maxLines > 0 && lay.height > t.height - t.compoundPaddingTop - t.compoundPaddingBottom + 2)
+                achados += "TEXTO CORTADO em ${rot(t)}: ${lay.lineCount} linha(s) não cabem em ${(t.height / dp).roundToInt()} dp"
             if (tam < 14f) achados += "LETRA PEQUENA ${tam}sp em ${rot(t)} (mínimo 14 sp para ler a 3 m)"
             if (tam !in ESCALA) achados += "FORA DA ESCALA ${tam}sp em ${rot(t)} (escala: ${ESCALA.joinToString()})"
             if (r.left < 48 * dp || r.right > w - 48 * dp || r.top < 27 * dp || r.bottom > h - 27 * dp)
@@ -380,7 +392,7 @@ class AuditoriaTelasTest {
         fun excecoes(): List<Regex> = File("src/test/telas/padrao-excecoes.txt").takeIf { it.exists() }?.readLines().orEmpty()
             .map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("#") }.map { Regex(it) }
 
-        val REPROVAM = listOf("CONTRASTE ", "LETRA PEQUENA ", "FOCO INVISÍVEL ", "SEM NOME PARA O TALKBACK ")
+        val REPROVAM = listOf("CONTRASTE ", "LETRA PEQUENA ", "FOCO INVISÍVEL ", "SEM NOME PARA O TALKBACK ", "TEXTO CORTADO ")
         /** Quantos focáveis de cada tela recebem o foco na medida (o resto da lista usa o mesmo desenho). */
         private const val MAX_FOCO = 10
         /** Menos pontos que isso mudando com o foco = invisível (2x: 150 pontos são ~37 dp², um risco de 1 dp por 37 dp). */

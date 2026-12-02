@@ -162,6 +162,7 @@
     <string name="pp_conectar">连接</string>
     <string name="cal_sem_conta">无 Google 账号</string>
     <string name="cal_30">未来 30 天</string>
+    <string name="cal_tem_evento">有日程</string>
     <string name="cal_nenhuma_conta">电视上没有 Google 账号</string>
     <string name="cal_nada">没有日程（或日历仍在同步）</string>
     <string name="fmt_mes_ano">yyyy年M月</string>

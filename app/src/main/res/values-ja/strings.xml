@@ -162,6 +162,7 @@
     <string name="pp_conectar">接続</string>
     <string name="cal_sem_conta">Google アカウントなし</string>
     <string name="cal_30">今後 30 日間</string>
+    <string name="cal_tem_evento">予定あり</string>
     <string name="cal_nenhuma_conta">TV に Google アカウントがありません</string>
     <string name="cal_nada">予定はありません（またはカレンダーを同期中）</string>
     <string name="fmt_mes_ano">yyyy年M月</string>

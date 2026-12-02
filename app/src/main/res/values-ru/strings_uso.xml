@@ -5,7 +5,7 @@
     <string name="uso_det">«Основное» скрывает технические вкладки (Дом и автоматизация, Удалённый доступ, Расширенные). Ничего не отключается.</string>
     <string name="uso_simples">Основное</string>
     <string name="uso_completo">Полный</string>
-    <string name="uso_cuida">Для близкого, о котором я забочусь</string>
+    <string name="uso_cuida">Для близких</string>
     <string name="uso_pergunta">Как будет использоваться этот телевизор?</string>
     <string name="uso_simples_det">Только главное: приложения, время и погода. Меньше настроек.</string>
     <string name="uso_completo_det">Всё: управление с телефона, устройства дома, сетевой диск и дополнительные настройки.</string>
