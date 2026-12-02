@@ -18,7 +18,7 @@ object LiveChannels {
      * Um canal: [id] é o nome curto (extra da tela), [youtubeId] o canal do YouTube (UC...), [handle] o @nome da página
      * (null = só o id do canal), [hls] o fluxo oficial quando o próprio órgão publica um e a licença deixa tocar direto
      * (TV Câmara, CC BY 4.0): então toca no nosso player em vez do player do YouTube. [embeds] = false quando o dono bloqueia o player embutido
-     * (erro 150 conferido na Sala em 02/12: CNN Brasil, SBT News, Jovem Pan News, Canal Gov, Sky News, NASA): o canal abre direto no app do YouTube, sem passar pelo erro.
+     * (erro 150 conferido na Sala em 02/12: CNN Brasil, SBT News, Jovem Pan News, Sky News, NASA): o canal abre direto no app do YouTube, sem passar pelo erro.
      */
     data class Channel(val id: String, val name: String, val youtubeId: String, val handle: String?, val hls: String? = null, val embeds: Boolean = true) {
         /** Caminho do canal no youtube.com: "@handle" ou "channel/UC...". */
@@ -33,7 +33,6 @@ object LiveChannels {
         Channel("sbt-news", "SBT News", "UC376n347Ob5Lwzq2WGzF1AA", "SBTNews", embeds = false),
         Channel("jovem-pan-news", "Jovem Pan News", "UCP391YRAjSOdM_bwievgaZA", "jovempannews", embeds = false),
         Channel("tv-aparecida", "TV Aparecida", "UCfYrK5JU5EznsnK3wQE7iIg", "TVAparecida"),
-        Channel("canal-gov", "Canal Gov", "UCjaWLFTNqLkq3ZY2BJ4NYRg", "CanalGov", embeds = false),
         Channel("canal-rural", "Canal Rural", "UCPumJ2ayrr-JDsA9JDCUDDQ", "canalrural"),
         // Internacionais (em inglês), conferidos no ar em 02/12/2026 pela página /live de cada canal.
         Channel("al-jazeera", "Al Jazeera English", "UCNye-wNBqNL5ZzHSJj3l8Bg", "aljazeeraenglish"),
