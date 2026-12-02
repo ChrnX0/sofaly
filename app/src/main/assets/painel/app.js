@@ -3163,7 +3163,7 @@ $('formTexto').addEventListener('submit', async (ev) => {
   ev.preventDefault();
   if ($('aoVivo').checked) return;   // ao vivo cada letra já foi (controle.js)
   const t = paraTv($('campoTexto').value);   // ideia 56: acento vai junto (pela acessibilidade da TV)
-  if (!t) { mostrar($('statusControle'), 'A TV só digita letras, números, espaço e . , @ _ -'); return; }
+  if (!t) { mostrar($('statusControle'), 'texto inválido (até 100 caracteres, sem emoji nem quebra de linha)'); return; }
   try {
     await chamar('POST', '/api/tela/texto', { texto: t });
     $('campoTexto').value = '';

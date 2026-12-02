@@ -2186,6 +2186,7 @@ traduzirPainelCom({T:{
 "sem pen drive":"немає USB-накопичувача",
 "sem shell":"немає оболонки",
 "só letras, números, espaço e . , @ _ - (até 100)":"лише літери, цифри, пробіл і . , @ _ - (до 100)",
+"texto inválido (até 100 caracteres, sem emoji nem quebra de linha)":"недійсний текст (до 100 символів, без емодзі та розривів рядка)",
 "só vídeo ou música tocam na TV; foto vai como recado":"на телевізорі відтворюються лише відео й музика; фото надсилається як нотатка",
 "tamanho de APK inválido":"неправильний розмір APK",
 "testador de teclas armado por 2 min":"тест кнопок увімкнено на 2 хв",

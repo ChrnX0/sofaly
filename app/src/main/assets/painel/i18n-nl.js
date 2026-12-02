@@ -2186,6 +2186,7 @@ traduzirPainelCom({T:{
 "sem pen drive":"geen USB-stick",
 "sem shell":"geen shell",
 "só letras, números, espaço e . , @ _ - (até 100)":"alleen letters, cijfers, spatie en . , @ _ - (tot 100)",
+"texto inválido (até 100 caracteres, sem emoji nem quebra de linha)":"ongeldige tekst (maximaal 100 tekens, zonder emoji of regeleinden)",
 "só vídeo ou música tocam na TV; foto vai como recado":"alleen video of muziek speelt af op de tv; een foto gaat als berichtje",
 "tamanho de APK inválido":"ongeldige APK-grootte",
 "testador de teclas armado por 2 min":"knoppentester 2 min klaargezet",

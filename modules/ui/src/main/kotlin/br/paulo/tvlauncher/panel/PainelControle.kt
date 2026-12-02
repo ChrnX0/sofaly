@@ -150,7 +150,12 @@ object PainelControle {
     fun digitar(ctx: Context, texto: String): String? {
         perguntaNaTela()?.let { return it }
         AutoDesligar.atividade()
-        if (!textoValido(texto)) return "só letras, números, espaço e . , @ _ - (até 100)"
+        // Símbolos (senha com # $ % & ! ...): só pela acessibilidade, que escreve no campo sem passar por shell.
+        // Sem campo em foco não há plano B (o `input text` não pode receber esses caracteres).
+        if (!textoValido(texto)) {
+            if (!TextoNaTv.validoSimbolos(texto)) return "texto inválido (até 100 caracteres, sem emoji nem quebra de linha)"
+            return if (DigitarNaTv.escrever(texto)) null else "nenhum campo de texto em foco na TV"
+        }
         // Ideia 56: com acento, escreve pela acessibilidade no campo em foco. Sem campo ou sem o serviço, cai no
         // `input text` sem acento ("ação" -> "acao"), como era antes.
         val ascii = if (TextoNaTv.precisaAcessibilidade(texto)) {
