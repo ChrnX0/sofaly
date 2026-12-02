@@ -27,6 +27,8 @@
     <string name="cel_ctrl_voltar">Tillbaka</string>
     <string name="cel_ctrl_inicio">Hem</string>
     <string name="cel_ctrl_play">Spela/pausa</string>
+    <string name="cel_ctrl_retroceder">Spola bakåt</string>
+    <string name="cel_ctrl_avancar">Spola framåt</string>
     <string name="cel_ctrl_vol_menos">Vol −</string>
     <string name="cel_ctrl_vol_mais">Vol +</string>
     <string name="cel_ctrl_mudo">Ljud av</string>

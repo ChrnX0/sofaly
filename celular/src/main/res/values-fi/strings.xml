@@ -27,6 +27,8 @@
     <string name="cel_ctrl_voltar">Takaisin</string>
     <string name="cel_ctrl_inicio">Koti</string>
     <string name="cel_ctrl_play">Toista/tauko</string>
+    <string name="cel_ctrl_retroceder">Kelaa taaksepäin</string>
+    <string name="cel_ctrl_avancar">Kelaa eteenpäin</string>
     <string name="cel_ctrl_vol_menos">Ääni −</string>
     <string name="cel_ctrl_vol_mais">Ääni +</string>
     <string name="cel_ctrl_mudo">Mykistä</string>

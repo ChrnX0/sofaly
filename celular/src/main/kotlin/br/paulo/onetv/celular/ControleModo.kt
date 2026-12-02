@@ -24,5 +24,7 @@ object ControleTeclas {
     const val LIGAR = "ligar"
     const val DORMIR = "apagar"
     val SETAS = listOf("cima", "baixo", "esquerda", "direita", "ok")
-    val TODAS = SETAS + listOf(LIGAR, DORMIR)
+    const val RETROCEDER = "retroceder"
+    const val AVANCAR = "avancar"
+    val TODAS = SETAS + listOf(LIGAR, DORMIR, RETROCEDER, AVANCAR)
 }

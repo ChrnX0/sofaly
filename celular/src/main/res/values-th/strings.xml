@@ -27,6 +27,8 @@
     <string name="cel_ctrl_voltar">ย้อนกลับ</string>
     <string name="cel_ctrl_inicio">หน้าหลัก</string>
     <string name="cel_ctrl_play">เล่น/หยุดชั่วคราว</string>
+    <string name="cel_ctrl_retroceder">กรอกลับ</string>
+    <string name="cel_ctrl_avancar">กรอไปข้างหน้า</string>
     <string name="cel_ctrl_vol_menos">เสียง −</string>
     <string name="cel_ctrl_vol_mais">เสียง +</string>
     <string name="cel_ctrl_mudo">ปิดเสียง</string>

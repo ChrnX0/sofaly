@@ -27,6 +27,8 @@
     <string name="cel_ctrl_voltar">Terug</string>
     <string name="cel_ctrl_inicio">Start</string>
     <string name="cel_ctrl_play">Afspelen/pauzeren</string>
+    <string name="cel_ctrl_retroceder">Terugspoelen</string>
+    <string name="cel_ctrl_avancar">Vooruitspoelen</string>
     <string name="cel_ctrl_vol_menos">Vol −</string>
     <string name="cel_ctrl_vol_mais">Vol +</string>
     <string name="cel_ctrl_mudo">Dempen</string>

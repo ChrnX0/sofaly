@@ -153,7 +153,7 @@ object PainelControle {
         // Símbolos (senha com # $ % & ! ...): só pela acessibilidade, que escreve no campo sem passar por shell.
         // Sem campo em foco não há plano B (o `input text` não pode receber esses caracteres).
         if (!textoValido(texto)) {
-            if (!TextoNaTv.validoSimbolos(texto)) return "texto inválido (até 100 caracteres, sem emoji nem quebra de linha)"
+            if (!TextoNaTv.validoSimbolos(texto, TextoNaTv.MAX_ACESSIBILIDADE)) return "texto inválido (até 500 caracteres, sem emoji nem quebra de linha)"
             return if (DigitarNaTv.escrever(texto)) null else "nenhum campo de texto em foco na TV"
         }
         // Ideia 56: com acento, escreve pela acessibilidade no campo em foco. Sem campo ou sem o serviço, cai no

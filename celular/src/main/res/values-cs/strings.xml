@@ -27,6 +27,8 @@
     <string name="cel_ctrl_voltar">Zpět</string>
     <string name="cel_ctrl_inicio">Domů</string>
     <string name="cel_ctrl_play">Přehrát/pozastavit</string>
+    <string name="cel_ctrl_retroceder">Přetočit zpět</string>
+    <string name="cel_ctrl_avancar">Přetočit vpřed</string>
     <string name="cel_ctrl_vol_menos">Hlas −</string>
     <string name="cel_ctrl_vol_mais">Hlas +</string>
     <string name="cel_ctrl_mudo">Ztlumit</string>

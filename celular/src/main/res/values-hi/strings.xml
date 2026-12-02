@@ -28,6 +28,8 @@
     <string name="cel_ctrl_voltar">वापस</string>
     <string name="cel_ctrl_inicio">होम</string>
     <string name="cel_ctrl_play">चलाएँ/रोकें</string>
+    <string name="cel_ctrl_retroceder">पीछे करें</string>
+    <string name="cel_ctrl_avancar">आगे करें</string>
     <string name="cel_ctrl_vol_menos">Vol −</string>
     <string name="cel_ctrl_vol_mais">Vol +</string>
     <string name="cel_ctrl_mudo">म्यूट</string>

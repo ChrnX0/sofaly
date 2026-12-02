@@ -25,6 +25,9 @@ object TextoNaTv {
      * então não há o que escapar): qualquer caractere imprimível da língua, até [max]. Fora: controle, quebra de linha,
      * emoji (par substituto) e separadores de linha/parágrafo. NUNCA entra no `input text`.
      */
+    /** Teto do que vai pela acessibilidade: o mesmo que o campo do celular e o relay aceitam (500). O `input text` continua em 100. */
+    const val MAX_ACESSIBILIDADE = 500
+
     fun validoSimbolos(t: String?, max: Int = 100): Boolean =
         t != null && t.length in 1..max && t.none {
             Character.isISOControl(it) || Character.isSurrogate(it) || it == '\u2028' || it == '\u2029'
