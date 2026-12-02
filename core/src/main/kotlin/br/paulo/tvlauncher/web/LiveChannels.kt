@@ -48,6 +48,13 @@ object LiveChannels {
         Channel("nhk-world", "NHK World-Japan", "UCSPEjw8F2nQDtmUKPFNF7_A", "NHKWORLDJAPAN"),
         Channel("abc-australia", "ABC News Australia", "UCVgO39Bk5sMo66-6o6Spn6Q", "abcnewsaustralia"),
         Channel("sky-news", "Sky News", "UCoMdktPbSTixAyNGwb-UYkQ", "skynews", embeds = false),
+        // Idiomas para quem mora no Brasil (02/12/2026): a página /live mostrou o nome do canal no player, a contagem de quem assiste e o mesmo channelId daqui.
+        Channel("dw-es", "DW Español", "UCT4Jg8h03dD0iN3Pb5L0PMA", "DWEspanol"),
+        Channel("euronews-es", "Euronews Español", "UCyoGb3SMlTlB8CLGVH4c8Rw", "euronewses"),
+        Channel("euronews-it", "Euronews Italiano", "UC1mX9vuLOYf8fhaXS_KcDRg", "euronewsit"),
+        Channel("euronews-fr", "Euronews Français", "UCW2QcKZiU8aUGg4yxCIditg", "euronewsfr"),
+        Channel("euronews-de", "Euronews Deutsch", "UCACdxU3VrJIJc7ujxtHWs1w", "euronewsde"),
+        Channel("abc-news-live", "ABC News Live (EUA)", "UCBi2mrWuNuyYy4gbM6fU18Q", "ABCNews"),
         Channel("africanews", "Africanews", "UC1_E8NeF5QHY2dtdLRBCCLA", "africanews"),
         Channel("nasa", "NASA", "UCLA_DiR1FfKNvjuUpBHmylQ", "nasa", embeds = false),
         // TV Câmara: a Câmara dos Deputados libera a retransmissão ao vivo do sinal dela sob CC BY 4.0 (camara.leg.br/tv/562840-t),
