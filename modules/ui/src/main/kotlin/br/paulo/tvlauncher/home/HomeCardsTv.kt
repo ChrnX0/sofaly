@@ -108,7 +108,9 @@ object HomeCardsTv {
     }
 
     /** Mostra na tela os lembretes com hora que chegaram agora (uma vez por dia cada). Chamado na volta à HOME e a cada minuto do relógio. */
-    fun avisarLembretes(ctx: Context) {
+    // @Synchronized (caça 02/12/2026): a volta à HOME e o tique do relógio chamam juntos em segundo plano; os dois liam
+    // "ainda não avisado" antes de qualquer um gravar, e o mesmo lembrete aparecia duas vezes.
+    @Synchronized fun avisarLembretes(ctx: Context) {
         if (!ligado(ctx, Extras.Chave.CARTAO_LEMBRETE_CASA)) return
         val h = hoje()
         val agora = LocalTime.now().let { it.hour * 60 + it.minute }

@@ -196,12 +196,42 @@ object PlayerArmazem {
     }
 
     /**
+     * Muda as posições sobre uma leitura NOVA, com a mesma trava do [definirPosicao] (caça 02/12/2026): a sincronia
+     * com Trakt/Simkl e a ficha de série gravavam um mapa lido antes e apagavam o que outro caminho gravou no meio.
+     */
+    @Synchronized
+    fun mudarPosicoes(ctx: Context, f: (Map<String, Posicao>) -> Map<String, Posicao>) {
+        val m = posicoes(ctx)
+        val n = f(m)
+        if (n != m) definirPosicoes(ctx, n)
+    }
+
+    /** Grava só o que a tela mudou (de [antes] para [depois]) sobre o que está no disco agora. */
+    fun aplicarMudancas(ctx: Context, antes: Map<String, Posicao>, depois: Map<String, Posicao>) {
+        val mudadas = (antes.keys + depois.keys).filter { antes[it] != depois[it] }
+        if (mudadas.isEmpty()) return
+        mudarPosicoes(ctx) { m -> HashMap(m).apply { for (k in mudadas) { val p = depois[k]; if (p == null) remove(k) else put(k, p) } } }
+    }
+
+    /**
      * Filmes ou séries marcados como "interesse" (OK segurado 2 s na grade). Só as chaves, na ordem em que entraram.
      * Um arquivo para cada tela: assim uma tela aberta por trás nunca grava por cima do que a outra mudou.
      */
     fun interesses(ctx: Context, series: Boolean): Set<String> =
         PlayerLista.idsDeJson(lerDoPerfil(ctx, arquivoInteresses(series)), Vod.MAX_INTERESSES).toCollection(LinkedHashSet())
     fun definirInteresses(ctx: Context, series: Boolean, chaves: Set<String>) = gravarNoPerfil(ctx, arquivoInteresses(series), PlayerLista.idsParaJson(chaves))
+
+    /**
+     * Lê, muda e grava os Interesses numa vez só, com a trava do objeto (caça 02/12/2026): a tela gravava a cópia que
+     * tinha na memória e apagava o que a sincronia acabara de trazer (e a sincronia seguinte tirava do serviço também).
+     */
+    @Synchronized
+    fun mudarInteresses(ctx: Context, series: Boolean, f: (Set<String>) -> Set<String>): Set<String> {
+        val atuais = interesses(ctx, series)
+        val novos = f(atuais)
+        if (novos != atuais) definirInteresses(ctx, series, novos)
+        return novos
+    }
     private fun arquivoInteresses(series: Boolean) = if (series) "interesses_series.json" else "interesses_filmes.json"
 
     /** Último episódio aberto em cada série (chave = Serie.chave). */

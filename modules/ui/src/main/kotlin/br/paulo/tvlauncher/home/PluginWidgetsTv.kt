@@ -32,7 +32,10 @@ import br.paulo.tvlauncher.settings.Planos
  */
 object PluginWidgetsTv {
     private const val PREFS = "plugin_widgets"
-    private var host: AppWidgetHost? = null
+    private var host: Host? = null
+
+    /** clearViews() é protegido: só uma subclasse solta as views que o host guarda (uma por widget, com o Context da tela). */
+    private class Host(ctx: Context, id: Int) : AppWidgetHost(ctx, id) { fun esquecerViews() = clearViews() }
 
     enum class Resultado { OK, LIMITE, SEM_PERMISSAO, BLOQUEADO, CHEIO, FALHOU }
 
@@ -66,7 +69,13 @@ object PluginWidgetsTv {
         return if (w == null) app else "$app · $w"
     }
 
-    private fun host(ctx: Context): AppWidgetHost = host ?: AppWidgetHost(ctx.applicationContext, PluginWidget.HOST_ID).also { host = it }
+    private fun host(ctx: Context): AppWidgetHost = host ?: Host(ctx.applicationContext, PluginWidget.HOST_ID).also { host = it }
+
+    /**
+     * A tela inicial fechou (troca de tema, recriar): o host é do processo e guardava as views dela, e com elas a tela
+     * inteira, até um widget novo tomar o lugar (caça 02/12/2026). A próxima tela recria as suas no [Camada.atualizar].
+     */
+    fun esquecer() { runCatching { host?.esquecerViews() } }
 
     /** Widget com tela de ajustes própria (a de quando entra e a de "Ajustes do widget"). */
     fun temAjuste(info: AppWidgetProviderInfo?): Boolean = info?.configure != null

@@ -95,14 +95,31 @@ object AppChannels {
     fun doApp(cards: List<Card>, pacote: String): List<Card> = cards.filter { it.pacote == pacote }
 
     /** Abre o cartão como o app pediu; sem intent (ou intent inválido), abre o app. */
-    fun abrir(ctx: Context, card: Card): Boolean {
+    fun abrir(ctx: Context, card: Card): Boolean = runCatching {
+        val doApp = ctx.packageManager.getLeanbackLaunchIntentForPackage(card.pacote) ?: ctx.packageManager.getLaunchIntentForPackage(card.pacote)
         val i = card.intent?.let { runCatching { Intent.parseUri(it, Intent.URI_INTENT_SCHEME) }.getOrNull() }
-            ?: ctx.packageManager.getLeanbackLaunchIntentForPackage(card.pacote) ?: ctx.packageManager.getLaunchIntentForPackage(card.pacote)
-            ?: return false
-        // O cartão é de outro app: o intent fica preso ao pacote dele (um cartão não abre um terceiro app).
-        if (i.`package` == null && i.component == null) i.`package` = card.pacote
+            ?.let { preso(it, card.pacote) } ?: doApp ?: return@runCatching false
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        return runCatching { ctx.startActivity(i); true }.getOrDefault(false)
+        ctx.startActivity(i); true
+    }.getOrDefault(false)
+
+    /**
+     * O intent que outro app gravou no cartão, preso ao pacote dele (caça 02/12/2026). Qualquer app publica cartões, e
+     * quem abre é a tela inicial, com o nosso uid: um `intent:` apontando para uma tela NOSSA não exportada (consentimento
+     * do Cuidar de longe, lembrete falso, player com outro endereço) abria do mesmo jeito. Um seletor (`SEL;`) sem pacote
+     * derrubava a HOME no OK (setPackage com seletor lança). Agora: sem seletor, sem clipData e sem dar acesso a URI; um
+     * componente de outro pacote = o intent não vale (abre o app). Devolve null quando não serve.
+     */
+    fun preso(i: Intent, pacote: String): Intent? {
+        i.selector = null
+        i.clipData = null
+        i.flags = i.flags and (Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION or
+            Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION or Intent.FLAG_GRANT_PREFIX_URI_PERMISSION).inv()
+        val comp = i.component
+        if (comp != null && comp.packageName != pacote) return null
+        if (i.`package` != null && i.`package` != pacote) return null
+        if (comp == null) i.`package` = pacote
+        return i
     }
 
     // ------------------------------------------------------------------ capas

@@ -18,6 +18,9 @@ import br.paulo.tvlauncher.family.PinNaTela
  */
 object TravaCartaoTv {
     const val EXTRA_PACOTE = "trava_cartao_pacote"
+    private const val EXTRA_SENHA = "trava_cartao_senha"
+    /** Muda a cada processo; o serviço de acessibilidade e a tela inicial vivem no mesmo (o principal). */
+    private val senha: String = java.util.UUID.randomUUID().toString()
     private const val JANELA_REPETIDA_MS = 2_000L   // o app abre a tela de entrada e logo a principal: 2 eventos
     private const val PEDINDO_MAX_MS = 60_000L
 
@@ -56,7 +59,7 @@ object TravaCartaoTv {
         val destino = if (ModoSimples.ligado(servico)) TvScreens.SIMPLE_MODE else TvScreens.MAIN
         servico.startActivity(TvScreens.intent(servico, destino)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            .putExtra(EXTRA_PACOTE, p))
+            .putExtra(EXTRA_PACOTE, p).putExtra(EXTRA_SENHA, senha))
     }
 
     /**
@@ -75,7 +78,14 @@ object TravaCartaoTv {
     }
 
     /** O pedido que veio no Intent (onCreate ou onNewIntent da tela inicial). Tira o extra para não repetir. */
-    fun doIntent(i: Intent?): String? = i?.getStringExtra(EXTRA_PACOTE)?.also { i.removeExtra(EXTRA_PACOTE) }
+    fun doIntent(i: Intent?): String? {
+        val p = i?.getStringExtra(EXTRA_PACOTE) ?: return null
+        val s = i.getStringExtra(EXTRA_SENHA)
+        i.removeExtra(EXTRA_PACOTE); i.removeExtra(EXTRA_SENHA)
+        // Só o pedido que o [janela] montou (caça 02/12/2026): a tela inicial é exportada, e qualquer app que mandasse
+        // este extra fazia a HOME desocultar (Device Owner) e abrir um app "só quando eu abrir" ou trocar a entrada HDMI.
+        return p.takeIf { s == senha }
+    }
 
     fun travado(ctx: Context, pacote: String) = CardMenu.isLocked(ctx, pacote)
 }

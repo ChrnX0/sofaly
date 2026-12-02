@@ -193,9 +193,19 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
         val antes = interesses
         interesses = Vod.alternarInteresse(interesses, keyOf(t))
         if (interesses === antes) { avisoBreve(getString(R.string.filmes_interesses_cheio)); return }
-        val virou = keyOf(t) in interesses
-        val copia = interesses
-        Fundo.rodar { PlayerArmazem.definirInteresses(this, series = isSeries, copia) }
+        val chaveT = keyOf(t)
+        val virou = chaveT in interesses
+        // No disco, a mesma troca sobre a lista de AGORA (a sincronia pode ter mudado o arquivo desde que a tela leu).
+        Fundo.rodar {
+            val r = PlayerArmazem.mudarInteresses(this, series = isSeries) { atuais ->
+                when {
+                    !virou -> atuais - chaveT
+                    chaveT in atuais || atuais.size >= Vod.MAX_INTERESSES -> atuais
+                    else -> LinkedHashSet(atuais).apply { add(chaveT) }
+                }
+            }
+            tela.post { if (!isDestroyed && r != interesses) { interesses = r; adaptadorGrade.notifyDataSetChanged() } }
+        }
         adaptadorGrade.notifyDataSetChanged()
         recalcular(if (chave == INTERESSES) ModoGrade.MANTER_LUGAR else ModoGrade.IGUAL)
         avisoBreve(getString(if (virou) R.string.filmes_interesse_pos else R.string.filmes_interesse_tirou, Vod.nomeLimpo(nameOf(t))))
