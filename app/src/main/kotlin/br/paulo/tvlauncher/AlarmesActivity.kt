@@ -285,8 +285,8 @@ class AlarmesActivity : Activity() {
             conteudo.addView(coluna, lp(dp(520), dp(384), 48, 92 + dy))
             coluna.topo = dp(72).toFloat()
             // O próximo alarme, em pilha (rótulo, hora grande, dia): um embaixo do outro, nunca por cima.
-            conteudo.addView(prox, lp(dp(300), -2, 620, if (variante == 'D') 96 else 184 + dy))
-            if (variante == 'B') {
+            conteudo.addView(prox, lp(dp(300), -2, 620, if (variante == 'D') 96 else if (variante == 'E') 132 else 184 + dy))
+            if (variante == 'B' || variante == 'E') {
                 val atalhos = LinearLayout(this@AlarmesActivity).apply { orientation = LinearLayout.VERTICAL }
                 listOf("Acordar 7:00", "Soneca 30 min", "Dormir 23:00").forEach { t ->
                     atalhos.addView(texto(22f, Estilo.TEXTO, 600).apply {
@@ -294,7 +294,7 @@ class AlarmesActivity : Activity() {
                         background = android.graphics.drawable.GradientDrawable().apply { cornerRadius = dp(14).toFloat(); setColor(0x22FFFFFF) }
                     }, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(10) })
                 }
-                conteudo.addView(atalhos, lp(dp(300), -2, 620, 330))
+                conteudo.addView(atalhos, lp(dp(300), -2, 620, if (variante == 'E') 318 else 330))
             }
             if (variante == 'D') {   // B + C: cartão de vidro que cresce com os atalhos dentro (nunca sobrepõe)
                 prox.background = android.graphics.drawable.GradientDrawable().apply { cornerRadius = dp(20).toFloat(); setColor(0x30FFFFFF) }

@@ -23,7 +23,7 @@ class VazioAbcTest {
     @Test fun fotos() {
         InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
         val app = RuntimeEnvironment.getApplication()
-        for (v in listOf('D')) for (cheio in listOf(true, false)) {
+        for (v in listOf('E')) for (cheio in listOf(true, false)) {
             AlarmesActivity.variante = v
             Despertador.listar(app).forEach { Despertador.apagar(app, it.id) }
             if (cheio) {
