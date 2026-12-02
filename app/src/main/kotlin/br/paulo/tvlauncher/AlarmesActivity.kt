@@ -285,7 +285,7 @@ class AlarmesActivity : Activity() {
             conteudo.addView(coluna, lp(dp(520), dp(384), 48, 92 + dy))
             coluna.topo = dp(72).toFloat()
             // O próximo alarme, em pilha (rótulo, hora grande, dia): um embaixo do outro, nunca por cima.
-            conteudo.addView(prox, lp(dp(300), -2, 620, 184 + dy))
+            conteudo.addView(prox, lp(dp(300), -2, 620, if (variante == 'D') 96 else 184 + dy))
             if (variante == 'B') {
                 val atalhos = LinearLayout(this@AlarmesActivity).apply { orientation = LinearLayout.VERTICAL }
                 listOf("Acordar 7:00", "Soneca 30 min", "Dormir 23:00").forEach { t ->
@@ -295,6 +295,17 @@ class AlarmesActivity : Activity() {
                     }, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(10) })
                 }
                 conteudo.addView(atalhos, lp(dp(300), -2, 620, 330))
+            }
+            if (variante == 'D') {   // B + C: cartão de vidro que cresce com os atalhos dentro (nunca sobrepõe)
+                prox.background = android.graphics.drawable.GradientDrawable().apply { cornerRadius = dp(20).toFloat(); setColor(0x30FFFFFF) }
+                prox.setPadding(dp(24), dp(20), dp(24), dp(20))
+                proxRotulo.setTextColor(Estilo.TEXTO); proxDia.setTextColor(Estilo.TEXTO)
+                listOf("Acordar 7:00", "Soneca 30 min", "Dormir 23:00").forEachIndexed { n, t ->
+                    prox.addView(texto(20f, Estilo.TEXTO, 600).apply {
+                        text = t; setPadding(dp(16), dp(8), dp(16), dp(8))
+                        background = android.graphics.drawable.GradientDrawable().apply { cornerRadius = dp(12).toFloat(); setColor(0x22FFFFFF) }
+                    }, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(if (n == 0) 20 else 8) })
+                }
             }
             if (variante == 'C') {
                 prox.background = android.graphics.drawable.GradientDrawable().apply { cornerRadius = dp(20).toFloat(); setColor(0x30FFFFFF) }
