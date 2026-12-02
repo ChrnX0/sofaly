@@ -5,10 +5,8 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.SystemClock
-import br.paulo.tvlauncher.HomeSeguraActivity
-import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.ModoSimples
-import br.paulo.tvlauncher.ModoSimplesActivity
+import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.PinNaTela
 
@@ -29,7 +27,7 @@ object TravaCartaoTv {
     @Volatile private var pedindoDesde = 0L
 
     /** As nossas telas iniciais: com uma delas na frente, a liberação acaba. */
-    private val INICIAIS = setOf(MainActivity::class.java.name, ModoSimplesActivity::class.java.name, HomeSeguraActivity::class.java.name)
+    private val INICIAIS = setOf(TvScreens.MAIN, TvScreens.SIMPLE_MODE, TvScreens.SAFE_HOME).map { TvScreens.className(it) }.toSet()
 
     /** Decisão pura (TravaCartaoTvTest): o app da frente precisa do PIN agora? */
     fun barrar(pacote: String, travados: Set<String>, liberados: Set<String>): Boolean =
@@ -55,8 +53,8 @@ object TravaCartaoTv {
         if (repetida(p, ultimoPacote, agora, ultimoEm)) return
         ultimoPacote = p; ultimoEm = agora
         servico.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME)
-        val destino = if (ModoSimples.ligado(servico)) ModoSimplesActivity::class.java else MainActivity::class.java
-        servico.startActivity(Intent(servico, destino)
+        val destino = if (ModoSimples.ligado(servico)) TvScreens.SIMPLE_MODE else TvScreens.MAIN
+        servico.startActivity(TvScreens.intent(servico, destino)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             .putExtra(EXTRA_PACOTE, p))
     }
