@@ -33,7 +33,7 @@ import org.robolectric.shadows.ShadowLooper
  * as fotos em celular/build/telas/ e REPROVA o que foge do padrão de acessibilidade:
  *  - CONTRASTE (WCAG 2.1 AA): letra contra o fundo de verdade atrás dela (segunda foto com as letras transparentes);
  *    letra grande (24 sp, ou 18,7 sp em negrito) pede 3:1, o resto 4,5:1;
- *  - LETRA: menor que 12 sp;
+ *  - LETRA: menor que 12 sp; TEXTO CORTADO: o texto não cabe na própria caixa;
  *  - ALVO DE TOQUE: o que se toca com menos de 48x48 dp (Android e WCAG 2.5.5);
  *  - SEM NOME PARA O TALKBACK: o que se toca sem texto, descrição nem filho com texto.
  * A TV de teste aponta para 127.0.0.1 (porta fechada): as perguntas à TV falham na hora e a tela mostra o estado sem TV.
@@ -77,8 +77,8 @@ class TelasCelularTest {
             a.finish()
         }
         File(saida, "celular-$nome.md").writeText(md.toString())
-        assertTrue("Telas do celular fora do padrão (contraste WCAG AA, letra < 12 sp, alvo < 48 dp, sem nome para o " +
-            "TalkBack):\n" + achados.joinToString("\n"), achados.isEmpty())
+        assertTrue("Telas do celular fora do padrão (contraste WCAG AA, letra < 12 sp, texto cortado, alvo < 48 dp, sem nome " +
+            "para o TalkBack):\n" + achados.joinToString("\n"), achados.isEmpty())
     }
 
     @Suppress("UNCHECKED_CAST")
@@ -118,6 +118,10 @@ class TelasCelularTest {
             val minimo = if (tam >= 24f || (negrito && tam >= 18.6f)) 3.0 else 4.5
             if (c < minimo) achados += "CONTRASTE ${"%.2f".format(java.util.Locale.ROOT, c)}:1 (mínimo $minimo) em ${rot(t.text)}: ${hex(fg)} sobre ${hex(bg)}, ${tam}sp"
             if (tam < 12f) achados += "LETRA PEQUENA ${tam}sp em ${rot(t.text)}"
+            // Texto que não cabe na própria caixa (quebrou de linha e a última ficou cortada, como "Volta/r" no controle).
+            val l = t.layout
+            if (l != null && l.height > t.height - t.compoundPaddingTop - t.compoundPaddingBottom + 2)
+                achados += "TEXTO CORTADO em ${rot(t.text)}: ${l.lineCount} linha(s) não cabem em ${(t.height / dp).roundToInt()} dp"
         }
         for ((v, r) in tocaveis) {
             val nome = nomeFalado(v)
