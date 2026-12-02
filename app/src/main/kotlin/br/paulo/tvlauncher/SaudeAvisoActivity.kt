@@ -36,11 +36,11 @@ class SaudeAvisoActivity : Activity() {
         }
         val primeiro = if (shell) botao(getString(R.string.saude_parear)) {
             // Sem o serviço de acessibilidade a janela do pareamento não abre: leva para a aba Sistema, onde está o resto.
-            if (!PareamentoNaTv.comecar(this)) startActivity(Intent(this, ConfigLauncherActivity::class.java).putExtra(ConfigLauncherActivity.EXTRA_ABA, ConfigLauncherActivity.ABA_AVANCADO))   // o shell fica no Avançado
+            if (!PareamentoNaTv.comecar(this)) startActivity(TvScreens.intent(this, TvScreens.CONFIG).putExtra(TvScreens.CONFIG_EXTRA_TAB, TvScreens.CONFIG_TAB_ADVANCED))   // o shell fica no Avançado
             finish()
         } else null
         val conectar = if (tunel) botao(getString(R.string.saude_conectar)) {
-            startActivity(Intent(this, ConectarClaudeActivity::class.java)); finish()
+            startActivity(TvScreens.intent(this, TvScreens.CONNECT_CLAUDE)); finish()
         } else null
         val depois = botao(getString(R.string.saude_depois)) { finish() }
         // Diálogo único do sistema de design (Estilo.dialogo); o conserto vem primeiro e ganha o foco.

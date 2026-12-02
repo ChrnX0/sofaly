@@ -5,7 +5,6 @@ import android.widget.LinearLayout
 import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
 import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.panel.DestinoPainel
-import br.paulo.tvlauncher.privilege.PrivilegioDO
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.screensaver.SleepingHome
 import br.paulo.tvlauncher.screensaver.SleepingLook
@@ -21,11 +20,11 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
     fun rotuloTempo(ms: Int) = if (ms == Int.MAX_VALUE) getString(R.string.cfg_nunca) else getString(R.string.cfg_min, ms / 60_000)
     lateinit var linhaDescanso: LinhaCfg
     linhaDescanso = linha(getString(R.string.cl_protetor), getString(R.string.cl_protetor_det),
-        valor = rotuloTempo(PrivilegioDO.tempoDescanso(this))) {
-        val atual = PrivilegioDO.tempoDescanso(this)
+        valor = rotuloTempo(TvOwner.screenTimeout(this))) {
+        val atual = TvOwner.screenTimeout(this)
         // Próxima opção depois da atual; se o valor atual não estiver na lista (mudado por fora), começa da primeira.
         val proximo = opcoes[(opcoes.indexOf(atual) + 1) % opcoes.size]
-        if (PrivilegioDO.definirTempoDescanso(this, proximo)) linhaDescanso.valor(rotuloTempo(proximo))
+        if (TvOwner.setScreenTimeout(this, proximo)) linhaDescanso.valor(rotuloTempo(proximo))
         else linhaDescanso.detalhe(getString(R.string.cfg_nao_gravou_do))
     }
     c.addView(linhaDescanso, lp())

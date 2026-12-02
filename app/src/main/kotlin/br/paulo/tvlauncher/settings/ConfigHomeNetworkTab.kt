@@ -10,7 +10,6 @@ import br.paulo.tvlauncher.network.Dns
 import br.paulo.tvlauncher.network.HomeVpn
 import br.paulo.tvlauncher.network.Velocidade
 import br.paulo.tvlauncher.panel.DestinoPainel
-import br.paulo.tvlauncher.privilege.PrivilegioDO
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.ExtrasAbas
@@ -38,7 +37,7 @@ internal fun ConfigLauncherActivity.abaCasa(c: LinearLayout) {
 }
 
 // VPN da casa (01/12/2026, HomeVpn): OK passa por "nenhuma" e cada app de VPN instalado (Rethink, WireGuard, o do
-// provedor); o escolhido vira "VPN sempre ativa" pelo Device Owner (PrivilegioDO.aplicarVpnDaCasa), sem lockdown.
+// provedor); o escolhido vira "VPN sempre ativa" pelo Device Owner (TvOwner.applyHomeVpn), sem lockdown.
 // Antes era o AdGuard VPN fixo no código (Config.VPN_FIXA), retirado. Na versão da Play a linha só mostra o estado.
 internal fun ConfigLauncherActivity.vpnAtiva(): Boolean = try {
     val cm = getSystemService(android.net.ConnectivityManager::class.java)
@@ -71,7 +70,7 @@ internal fun ConfigLauncherActivity.abaRede(c: LinearLayout) {
         Fundo.rodar("vpn-casa") {
             HomeVpn.choose(app, HomeVpn.next(anterior, instaladas))
             // não fixou (sem Device Owner, app recusou): a escolha volta, para a próxima ida não pular ninguém
-            if (!PrivilegioDO.aplicarVpnDaCasa(app)) HomeVpn.choose(app, anterior)
+            if (!TvOwner.applyHomeVpn(app)) HomeVpn.choose(app, anterior)
             runOnUiThread { if (!isDestroyed) linhaVpn.detalhe(vpnDetalhe()) }
         }
     }

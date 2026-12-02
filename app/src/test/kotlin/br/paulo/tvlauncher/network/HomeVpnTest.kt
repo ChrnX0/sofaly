@@ -48,7 +48,9 @@ class HomeVpnTest {
         val tela = CodeSource.file("ConfigHomeNetworkTab.kt").readText()  // aba Casa e Rede (saiu da ConfigLauncherActivity no #867)
         // (TvOwner.pinnedVpn = PrivilegioDO.vpnFixada pelo CoreHooks; limpeza G, 02/12/2026: a tela usa o gancho)
         assertTrue(tela.contains("val p = TvOwner.pinnedVpn(this) ?: \"\""))
-        assertTrue(tela.contains("if (!PrivilegioDO.aplicarVpnDaCasa(app)) HomeVpn.choose(app, anterior)"))
+        // (limpeza G, 02/12/2026: aplicar também vai pelo gancho, TvOwner.applyHomeVpn = PrivilegioDO.aplicarVpnDaCasa)
+        assertTrue(tela.contains("if (!TvOwner.applyHomeVpn(app)) HomeVpn.choose(app, anterior)"))
+        assertTrue(CodeSource.file("CoreHooks.kt").readText().contains("override fun applyHomeVpn(ctx: Context) = PrivilegioDO.aplicarVpnDaCasa(ctx)"))
         assertTrue(CodeSource.file("HomeVpn.kt").readText().contains("getBoolean(META_SEMPRE_ATIVA, true) != false"))
         // 2) a trava de parar/limpar acompanha a troca, sem esperar o boot
         val doDono = CodeSource.file("PrivilegioDO.kt").readText()

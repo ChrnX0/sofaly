@@ -71,9 +71,23 @@ object TvScreens {
     const val SEARCH_EXTRA = "busca"
     /** Extra do [PODCASTS]: o feed que abre direto (PodcastsActivity.EXTRA_FEED aponta para cá). */
     const val PODCASTS_EXTRA_FEED = "feed"
+    /** Telas que as Configurações, as boas-vindas e os avisos abrem pelo nome (02/12/2026): ainda moram no :app. */
+    const val RECEIVE_TV = "ReceberTvActivity"
+    const val SOFY_MEMORY = "SofyMemoryActivity"
+    const val CONNECT_CLAUDE = "ConectarClaudeActivity"
+    const val CARE_FROM_AFAR = "CuidarDeLongeActivity"
+    const val CONNECTED_FAMILY = "FamiliaConectadaActivity"
+    const val SCOREBOARD = "PlacarActivity"
+    /** O QR que entra no painel pelo celular. Extras: a página em que o celular já entra (nome de um DestinoPainel) e o título. */
+    const val PANEL_QR = "EntrarPeloQrActivity"
+    const val PANEL_QR_EXTRA_TARGET = "destino"
+    const val PANEL_QR_EXTRA_TITLE = "titulo"
+    /** O Ajuste fino: abre por cima da HOME com [openFineTune]. */
+    const val FINE_TUNE = "FineTuneActivity"
 
     /** Todas as telas acima (para o teste). */
     val ALL = listOf(
+        RECEIVE_TV, SOFY_MEMORY, CONNECT_CLAUDE, CARE_FROM_AFAR, CONNECTED_FAMILY, SCOREBOARD, PANEL_QR, FINE_TUNE,
         MAIN, CONFIG, PLAYER, GUEST_WELCOME, APP_QUEUE, PHONE_CAMERA, WAKE_ROUTINE, CONFIRM_ROUTER, WELCOME, MEET_PRO,
         WIDGET_LAYOUT, GAMES, NIGHTLY_BACKUP, ABOUT, BROWSER, SAFE_HOME, SIMPLE_MODE, ALARM_RINGING, ALARMS, HOUSES,
         CARE_SCREEN, REMINDER_SCREEN, MOVIE_SERVICES, FORECAST, CALENDAR, CONFIRM_AI, VOD, RADIO, PODCASTS, NETWORK_MEDIA,
@@ -120,6 +134,7 @@ object TvScreens {
     const val CONFIG_EXTRA_TAB = "aba"
     const val CONFIG_TAB_ACCOUNT = 1
     const val CONFIG_TAB_REMOTE = 5
+    const val CONFIG_TAB_ADVANCED = 8
 
     /** Extra do player de TV ao vivo: id do canal (vazio = o último assistido). */
     const val PLAYER_EXTRA_CHANNEL = "canal"
@@ -144,6 +159,15 @@ object TvScreens {
     /** Abre o painel rápido por cima de tudo (era o PainelRapidoActivity.abrir, que passa a chamar este). */
     fun openQuickPanel(ctx: Context) {
         try { ctx.startActivity(intent(ctx, QUICK_PANEL).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)) } catch (_: Exception) {}
+    }
+
+    /**
+     * Abre o Ajuste fino por cima da HOME (era o FineTuneActivity.abrir, que passa a chamar este): a HOME vai junto,
+     * por baixo, e o VOLTAR do ajuste cai nela.
+     */
+    fun openFineTune(a: Activity) {
+        val home = intent(a, MAIN).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        a.startActivities(arrayOf(home, intent(a, FINE_TUNE)))
     }
 
     /** [a] é a tela [screen]? (o `a is Tela` de quem não enxerga a classe) */

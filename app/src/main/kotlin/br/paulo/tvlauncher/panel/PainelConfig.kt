@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.panel
 
 import android.content.Context
 import br.paulo.tvlauncher.ConfirmacoesTv
+import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.family.Classificacao
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.PinFamilia
@@ -10,7 +11,6 @@ import br.paulo.tvlauncher.player.IdiomaPlayer
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.TaxaQuadros
 import br.paulo.tvlauncher.privilege.Confirmacoes
-import br.paulo.tvlauncher.privilege.PrivilegioDO
 import br.paulo.tvlauncher.home.HomeLooks
 import br.paulo.tvlauncher.settings.AltoContraste
 import br.paulo.tvlauncher.settings.SettingsGoals
@@ -65,7 +65,7 @@ object PainelConfig {
             .put("taxaQuadros", TaxaQuadros.ligada(app))
             .put("avisoTemperatura", AvisoTemperatura.ligado(app))
             .put("audio", if (IdiomaPlayer.prefs(app).padrao == Idioma.Pref.ORIGINAL) "original" else "dublado")
-            .put("protetorMs", PrivilegioDO.tempoDescanso(app).toLong())
+            .put("protetorMs", TvOwner.screenTimeout(app).toLong())
             .put("vidroDescanso", br.paulo.tvlauncher.screensaver.SleepingHome.glass(app))
             // Jeito dos widgets do descanso (a mesma chave das Configurações › Tela e energia).
             .put("horaDescanso", br.paulo.tvlauncher.screensaver.SleepingLook.clock(app).name.lowercase())
@@ -154,7 +154,7 @@ object PainelConfig {
             }
             "protetorMs" -> {
                 val ms = (v as? Number)?.toLong()?.takeIf { l -> TEMPOS_PROTETOR.any { it.toLong() == l } }?.toInt() ?: return Resultado.Erro("tempo inválido")
-                if (!PrivilegioDO.definirTempoDescanso(app, ms)) return Resultado.Erro("não consegui gravar (Device Owner inativo?)")
+                if (!TvOwner.setScreenTimeout(app, ms)) return Resultado.Erro("não consegui gravar (Device Owner inativo?)")
                 registrar("protetor de tela: " + if (ms == Int.MAX_VALUE) "nunca" else "${ms / 60_000} min")
             }
             // Vidro atrás da faixa de baixo do descanso (a mesma chave das Configurações › Tela e energia). O antigo

@@ -33,7 +33,7 @@ internal fun ConfigLauncherActivity.abaFamilia(c: LinearLayout) {
         if (!FamiliaConectada.ligado(this) && !PlanosTv.pedir(this, Planos.Recurso.FAMILIA_LINK)) return@linha
         pedirPinParental {
             reconstruirAoVoltar = true
-            startActivity(Intent(this, FamiliaConectadaActivity::class.java))
+            startActivity(TvScreens.intent(this, TvScreens.CONNECTED_FAMILY))
         }
     }, lp())
     // Outras casas (26/11/2026, CasasActivity): ligar a TV de um parente por código de 8 letras para Assistir junto, sem
@@ -49,7 +49,7 @@ internal fun ConfigLauncherActivity.abaFamilia(c: LinearLayout) {
     c.addView(linha(getString(R.string.cuidar_titulo), getString(
         if (CuidarDeLonge.consentido(CuidarDeLongeTv.config(this))) R.string.cuidar_cfg_ligado else R.string.cuidar_cfg_det), seta = true) {
         reconstruirAoVoltar = true
-        startActivity(Intent(this, CuidarDeLongeActivity::class.java))
+        startActivity(TvScreens.intent(this, TvScreens.CARE_FROM_AFAR))
     }, lp())
     secao(c, getString(R.string.cfg2_sec_visitas))
     // Modo visita (ModoVisita.kt): esconde perfil, agenda e os apps marcados, até desligar. Na HOME, com o modo

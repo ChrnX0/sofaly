@@ -340,11 +340,7 @@ class FineTuneActivity : Activity() {
         const val FECHAR_MS = 350L    // panel close = --duration-medium
 
         /** Abre a HOME e o painel por cima dela (a prévia é da tela inicial, não da tela de onde veio). */
-        fun abrir(a: Activity) {
-            val home = android.content.Intent(a, MainActivity::class.java)
-                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP)
-            a.startActivities(arrayOf(home, android.content.Intent(a, FineTuneActivity::class.java)))
-        }
+        fun abrir(a: Activity) = TvScreens.openFineTune(a)
 
         fun Activity.nomeDestaque(k: CardStyle.Accent) = getString(when (k) {
             CardStyle.Accent.ORANGE -> R.string.ck_laranja
