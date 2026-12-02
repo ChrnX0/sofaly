@@ -39,6 +39,17 @@ object LiveChannels {
         Channel("al-jazeera", "Al Jazeera English", "UCNye-wNBqNL5ZzHSJj3l8Bg", "aljazeeraenglish"),
         Channel("france-24", "France 24 English", "UCCCPCZNChQdGa9EkATeye4g", "france24"),
         Channel("euronews", "Euronews English", "UCSrZ3UV4jOidv8ppoVuvW9Q", "euronews"),
+        // Mais países (02/12/2026): a página /live de cada um mostrou, no próprio player, o nome do canal, "assistindo agora" e o mesmo
+        // channelId daqui. São emissoras públicas ou jornalísticas que publicam o sinal delas no YouTube; se o dono bloquear o player
+        // embutido, a tela cai no app do YouTube sozinha.
+        Channel("dw-news", "DW News", "UCknLrEdhRCp1aegoMqRaCZg", "dwnews"),
+        Channel("euronews-pt", "Euronews Português", "UCUmEPYxmnyQDeRUcFkslmQw", "euronewspt"),
+        Channel("france-24-es", "France 24 Español", "UCUdOoVWuWmgo1wByzcsyKDQ", "france24_es"),
+        Channel("nhk-world", "NHK World-Japan", "UCSPEjw8F2nQDtmUKPFNF7_A", "NHKWORLDJAPAN"),
+        Channel("abc-australia", "ABC News Australia", "UCVgO39Bk5sMo66-6o6Spn6Q", "abcnewsaustralia"),
+        Channel("sky-news", "Sky News", "UCoMdktPbSTixAyNGwb-UYkQ", "skynews"),
+        Channel("africanews", "Africanews", "UC1_E8NeF5QHY2dtdLRBCCLA", "africanews"),
+        Channel("nasa", "NASA", "UCLA_DiR1FfKNvjuUpBHmylQ", "nasa"),
         // TV Câmara: a Câmara dos Deputados libera a retransmissão ao vivo do sinal dela sob CC BY 4.0 (camara.leg.br/tv/562840-t),
         // com a marca d'água dela, que vai gravada no vídeo (canto superior direito) e NÃO pode ser coberta, cortada nem retirada.
         // O fluxo é o do próprio portal (HLS 1080p, conferido em 02/12/2026).
