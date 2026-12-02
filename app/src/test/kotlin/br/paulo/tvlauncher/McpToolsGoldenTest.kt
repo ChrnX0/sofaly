@@ -15,13 +15,38 @@ import org.junit.Test
  * texto novo: ele vai para app/src/test/resources/mcp-tools-golden.txt.
  */
 class McpToolsGoldenTest {
-    /** JSON com as chaves em ordem: a ordem interna do JSONObject (HashMap) nunca muda o resultado. */
+    /**
+     * JSON com as chaves em ordem: a ordem interna do JSONObject (HashMap) nunca muda o resultado. As aspas são feitas
+     * aqui ([aspas]), não pelo JSONObject.quote: o org.json do Android escapa "/" e o da Maven não, e o ouro não pode
+     * depender de qual dos dois roda o teste.
+     */
     private fun canon(v: Any?): String = when (v) {
-        is JSONObject -> v.keys().asSequence().sorted().joinToString(",", "{", "}") { JSONObject.quote(it) + ":" + canon(v.get(it)) }
-        is JSONArray -> (0 until v.length()).joinToString(",", "[", "]") { canon(v.get(it)) }
-        is String -> JSONObject.quote(v)
+        is JSONObject -> v.keys().asSequence().sorted().joinToString(",", "{", "}") { aspas(it) + ":" + canon(v.opt(it)) }
+        is JSONArray -> (0 until v.length()).joinToString(",", "[", "]") { canon(v.opt(it)) }
+        is String -> aspas(v)
         null, JSONObject.NULL -> "null"
         else -> v.toString()
+    }
+
+    /** As mesmas regras do JSONObject.quote do org.json da Maven (com que o ouro foi gravado em 02/12/2026). */
+    private fun aspas(s: String): String {
+        val sb = StringBuilder("\"")
+        var anterior = 0.toChar()
+        for (c in s) {
+            when {
+                c == '\\' || c == '"' -> sb.append('\\').append(c)
+                c == '/' -> { if (anterior == '<') sb.append('\\'); sb.append(c) }
+                c == '\b' -> sb.append("\\b")
+                c == '\t' -> sb.append("\\t")
+                c == '\n' -> sb.append("\\n")
+                c == '\u000c' -> sb.append("\\f")
+                c == '\r' -> sb.append("\\r")
+                c < ' ' || c in '\u0080'..'\u009f' || c in '\u2000'..'\u20ff' -> sb.append("\\u%04x".format(c.code))
+                else -> sb.append(c)
+            }
+            anterior = c
+        }
+        return sb.append('"').toString()
     }
 
     private fun hash(t: JSONObject): String =
