@@ -464,6 +464,10 @@ object ComandosExtras {
         "baseline_restore" -> { val app = ctx.applicationContext; Fundo.rodar("baseline-adb") { br.paulo.tvlauncher.privilege.FactoryBaseline.restaurar(app, "adb") }; "started (see: baseline)" }
         "baseline_undo" -> { val app = ctx.applicationContext; Fundo.rodar("baseline-adb") { br.paulo.tvlauncher.privilege.FactoryBaseline.desfazerRestauracao(app, "adb") }; "started (see: baseline)" }
         "debloat_catalog" -> br.paulo.tvlauncher.privilege.Debloat.relatorio(ctx)
+        // HOME devolvida ao Google (HomeHandoverRules): "home_estado", "home_devolver" (solta a fixa do dono), "home_retomar".
+        "home_estado" -> br.paulo.tvlauncher.home.Home.estadoDaHome(ctx)
+        "home_devolver" -> br.paulo.tvlauncher.home.Home.devolver(ctx)
+        "home_retomar" -> br.paulo.tvlauncher.home.Home.retomar(ctx)
         "migration" -> PackageMigration.status(ctx)
         "migration_start" -> { val app = ctx.applicationContext; Fundo.rodar("migracao") { PackageMigration.note(app, PackageMigration.start(app, manual = true, forcar = i.getBooleanExtra("forcar", false))) }; "started (see: migration)" }
         "migration_rollback" -> { val app = ctx.applicationContext; Fundo.rodar("migracao-volta") { PackageMigration.note(app, PackageMigration.rollback(app)) }; "started (see: migration)" }

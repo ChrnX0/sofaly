@@ -45,7 +45,7 @@ object PrivilegioDO {
                 // Autoconcede as nossas proprias permissoes perigosas, de forma FIXA: o usuario (ou um reset de permissoes)
                 // nao consegue revogar. E o "nunca perder privilegios", pelo caminho permanente — nao depende de adb nem Shizuku.
                 Config.PERMISSOES_FIXAS.forEach { conceder(ctx, ctx.packageName, it) }
-                fixarHome(ctx)
+                if (br.paulo.tvlauncher.home.HomeHandoverRules.fixaHomeDoDono(br.paulo.tvlauncher.home.Home.devolvida(ctx))) fixarHome(ctx)
                 fixarSeletor(ctx)
                 if (Config.OTIMIZAR_MEMORIA) Config.APPS_OCULTAR.forEach { ocultar(ctx, it, true) }
                 aplicarVpnDaCasa(ctx)   // a VPN que a família escolheu nas Configurações (HomeVpn), se houver
@@ -76,6 +76,27 @@ object PrivilegioDO {
         } catch (e: Exception) {
             Log.w(TAG, "fixarHome falhou: $e")
         }
+    }
+
+    /**
+     * Devolve a HOME ao Google (02/12/2026): tira as preferências persistentes do dono (a HOME e o seletor, que vêm no mesmo pacote) e
+     * repõe só o seletor. O Device Owner continua; o que sai é a HOME fixa. Desfaz: [reterHome]. Só como dono.
+     */
+    fun soltarHome(ctx: Context): Boolean {
+        if (!somosDonos(ctx)) return false
+        return try {
+            dpm(ctx).clearPackagePersistentPreferredActivities(admin(ctx), ctx.packageName)
+            fixarSeletor(ctx)
+            Log.i(TAG, "HOME devolvida ao Google (seletor de documentos mantido)")
+            true
+        } catch (e: Exception) { Log.w(TAG, "soltarHome falhou: $e"); false }
+    }
+
+    /** Põe a HOME fixa do dono de novo (depois de [soltarHome]). */
+    fun reterHome(ctx: Context): Boolean {
+        if (!somosDonos(ctx)) return false
+        fixarHome(ctx)
+        return true
     }
 
     /**

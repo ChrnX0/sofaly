@@ -429,6 +429,19 @@ internal fun ConfigLauncherActivity.abaAvancado(c: LinearLayout) {
     if (TvOwner.isOwner(this))
         c.addView(info(getString(R.string.cfg_perm_fixas), Config.PERMISSOES_FIXAS.joinToString { it.substringAfterLast('.') }), lp())
 
+    // Devolver a tela inicial ao Google e voltar (HomeHandoverRules): o dono continua, só a fixa da HOME sai. Sem Google, sem botão.
+    if (br.paulo.tvlauncher.home.Home.devolvida(this) || br.paulo.tvlauncher.home.Home.launcherxAtivo(this)) {
+        lateinit var linhaHome: LinhaCfg
+        val devolvida = br.paulo.tvlauncher.home.Home.devolvida(this)
+        linhaHome = linha(getString(if (devolvida) R.string.home_retomar else R.string.home_devolver),
+            getString(R.string.home_devolver_det), seta = true) {
+            if (br.paulo.tvlauncher.home.Home.devolvida(this)) br.paulo.tvlauncher.home.Home.retomar(this)
+            else br.paulo.tvlauncher.home.Home.devolver(this)
+            ui.postDelayed({ if (!isDestroyed) recarregarAba() }, 500)
+        }
+        c.addView(linhaHome, lp())
+    }
+
     // Shell próprio (cliente ADB Wi-Fi embutido). Até 12/11/2026 esta seção era o "Shizuku do launcher" (servidor do
     // Shizuku embutido para outros apps); o servidor saiu e ficou só o shell que o próprio launcher usa.
     secao(c, getString(R.string.cfg_sec_shizuku))

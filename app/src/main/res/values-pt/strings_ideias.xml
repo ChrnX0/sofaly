@@ -53,4 +53,8 @@
     <string name="noite_casa_fim">A noite acaba</string>
     <string name="noite_casa_corpo">O Não perturbe e o filtro noturno seguem este horário. A hora de dormir das crianças tem o dela.</string>
     <string name="noite_casa_corpo_filtro_proprio">O Não perturbe segue este horário. O filtro noturno tem horário próprio; ponha as mesmas horas para ele voltar a seguir a noite da casa.</string>
+    <string name="home_devolver">Devolver a tela inicial ao Google</string>
+    <string name="home_retomar">Usar o Sofaly como tela inicial</string>
+    <string name="home_devolver_det">O Sofaly continua instalado, nada é apagado. Abra o ícone dele na tela inicial do Google para trazê-lo de volta.</string>
+    <string name="dono_desfazer">O que muda: o Sofaly vira a tela inicial e pode esconder apps. Como desfazer: Configurações > Sistema > "Devolver a tela inicial ao Google" (o Sofaly continua instalado e a tela do Google volta na hora).</string>
 </resources>
