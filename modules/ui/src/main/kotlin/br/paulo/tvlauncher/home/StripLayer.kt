@@ -25,6 +25,9 @@ import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Fontes
 import br.paulo.tvlauncher.image.Images
 
+/** Id do item "Continuar" no topo de cada mundo: este prefixo + o id do que ele retoma (não repete o id da coluna). */
+const val PREFIXO_CONTINUAR = "cont:"
+
 /**
  * O desenho da barra única ([StripHome]): a linha do mundo (ícone de traço, nome e descrição numa linha só, Manrope) e a
  * linha de cards dos apps embaixo. A [HomeCruz] cuida das teclas e do estado e chama [mostrar] a cada passo.
@@ -59,7 +62,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
 
     private val trilho = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER }
     private var trilhoDe: List<CruzLogica.Categoria> = emptyList()
-    internal companion object {
+    companion object {
         const val TRILHO_ICONE = 16f; const val TRILHO_VAO = 6f; const val TRILHO_OUTROS = 0.75f
         const val ROTULO_SP = 11f          // nome dentro do card
         const val ICONE_SO = 0.5f          // card nosso com a pele do tema: só o ícone, como o das Fileiras (RowsLayer: cardH * 0.5)
@@ -823,7 +826,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     }.getOrDefault(false)
 
     /** Para o teste de tela. */
-    internal fun linhaDoMundo(): View = linha
-    internal fun descricao(): TextView = desc
-    internal fun cardsVisiveis(): List<View> = cards.map { it.raiz }.filter { it.alpha > 0.5f }
+    fun linhaDoMundo(): View = linha
+    fun descricao(): TextView = desc
+    fun cardsVisiveis(): List<View> = cards.map { it.raiz }.filter { it.alpha > 0.5f }
 }
