@@ -17,7 +17,7 @@ class RotinaAcordarActivity : Activity() {
         AcenderTela.em(this)
         val pacote = intent.getStringExtra("pacote")
         val abrir = pacote?.let { packageManager.getLeanbackLaunchIntentForPackage(it) ?: packageManager.getLaunchIntentForPackage(it) }
-            ?: Intent(this, MainActivity::class.java)
+            ?: TvScreens.intent(this, TvScreens.MAIN)
         // Um instante para a TV terminar de acordar antes de trocar de tela (sem isso, o app às vezes abre "atrás").
         window.decorView.postDelayed({
             try { startActivity(abrir.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { Log.w("TvLauncher.Rotinas", "abrir $pacote: $e") }

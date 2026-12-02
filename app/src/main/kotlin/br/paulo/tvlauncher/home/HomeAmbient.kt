@@ -10,6 +10,7 @@ import br.paulo.tvlauncher.Desligamento
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.MainActivity.Item
+import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.Perfil
@@ -198,8 +199,9 @@ internal fun MainActivity.voltarDuplo(e: KeyEvent): Boolean {
     return true
 }
 
-/** Extra do Intent para a MainActivity: abre o descanso da tela já (o "Descansar a tela" do ruído para dormir). */
-const val EXTRA_DESCANSAR = "descansar"
+/** Extra do Intent para a MainActivity: abre o descanso da tela já (o "Descansar a tela" do ruído para dormir). O nome
+ * mora no TvScreens (:core) porque o Rádio, que o manda, está no :ui. */
+const val EXTRA_DESCANSAR = TvScreens.MAIN_EXTRA_REST
 
 /**
  * Descansa a tela agora: o protetor de tela do sistema (o nosso ProtetorTela, que mostra o que o Ouvir toca) pelo shell

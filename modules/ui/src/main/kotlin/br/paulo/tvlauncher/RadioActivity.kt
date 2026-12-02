@@ -547,7 +547,7 @@ class RadioActivity : Activity() {
         descansando = true
         runCatching {
             startActivity(TvScreens.intent(this, TvScreens.MAIN)
-                .putExtra(br.paulo.tvlauncher.home.EXTRA_DESCANSAR, true).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                .putExtra(TvScreens.MAIN_EXTRA_REST, true).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
         }
     }
 

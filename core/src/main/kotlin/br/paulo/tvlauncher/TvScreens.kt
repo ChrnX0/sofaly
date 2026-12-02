@@ -12,6 +12,8 @@ import android.content.Intent
  */
 object TvScreens {
     const val MAIN = "MainActivity"
+    /** Extra da HOME: abre o descanso da tela já (o "Descansar a tela" do ruído para dormir, no Rádio). */
+    const val MAIN_EXTRA_REST = "descansar"
     const val CONFIG = "ConfigLauncherActivity"
     const val PLAYER = "PlayerActivity"
     const val GUEST_WELCOME = "HospedeBoasVindasActivity"
