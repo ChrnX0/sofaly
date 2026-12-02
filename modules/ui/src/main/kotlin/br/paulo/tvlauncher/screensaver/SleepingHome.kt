@@ -352,9 +352,7 @@ class SleepingHome(private val ctx: Context) {
         ultimaPrevisao = f
         val topo = Forecast.topo(ctx)
         f?.usarTopo(topo.temp, topo.umidade, topo.codigo)
-        val clima = ctx.getSharedPreferences(Prefs.CLIMA, Context.MODE_PRIVATE)
-        val lat = f?.ponto?.lat ?: clima.getFloat("lat", br.paulo.tvlauncher.Config.LATITUDE.toFloat()).toDouble()
-        val lon = f?.ponto?.lon ?: clima.getFloat("lon", br.paulo.tvlauncher.Config.LONGITUDE.toFloat()).toDouble()
+        val (lat, lon) = f?.ponto?.let { it.lat to it.lon } ?: br.paulo.tvlauncher.weather.SavedWeather.place(ctx)
         val chovendo = topo.chovendo
         val tempAgora = topo.temp ?: f?.let { Math.round(it.temp).toInt() }
         val codigo = f?.codigo ?: topo.codigo
