@@ -1,15 +1,14 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.TvOwner
 import android.content.Context
 import br.paulo.tvlauncher.resources.R
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.SystemClock
-import java.net.HttpURLConnection
 import java.net.InetSocketAddress
 import java.net.Socket
-import java.net.URL
 import java.util.concurrent.Callable
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
@@ -151,9 +150,10 @@ object DiagnosticoInternet {
     private fun http(): Pair<Int?, Long?> {
         val ini = SystemClock.elapsedRealtime()
         return try {
-            val c = URL("https://connectivitycheck.gstatic.com/generate_204").openConnection() as HttpURLConnection
-            c.connectTimeout = 4000; c.readTimeout = 4000; c.useCaches = false; c.instanceFollowRedirects = false
-            try { c.responseCode to (SystemClock.elapsedRealtime() - ini) } finally { c.disconnect() }
+            Http.call(Http.Request("https://connectivitycheck.gstatic.com/generate_204", connectMs = 4000, readMs = 4000,
+                userAgent = null, redirects = Http.Redirects.None, useCaches = false)) { r ->
+                r.code to (SystemClock.elapsedRealtime() - ini)
+            }
         } catch (_: Exception) { null to null }
     }
 

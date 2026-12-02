@@ -5,8 +5,6 @@ import android.content.Context
 import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.resources.R
 import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
 import org.json.JSONObject
 
 /**
@@ -73,29 +71,24 @@ object LegendaBaixar {
     private class Resposta(val codigo: Int, val corpo: String)
 
     private fun pedir(url: String, conta: Conta, corpo: String? = null, comToken: Boolean = false, saltos: Int = 1): Resposta {
-        val c = URL(url).openConnection() as HttpURLConnection
-        try {
-            c.connectTimeout = 10_000; c.readTimeout = 20_000
-            c.instanceFollowRedirects = false
-            c.setRequestProperty("Api-Key", conta.chaveApi)
-            c.setRequestProperty("User-Agent", LegendaExterna.AGENTE)
-            c.setRequestProperty("Accept", "application/json")
-            if (comToken) token?.let { c.setRequestProperty("Authorization", "Bearer $it") }
-            if (corpo != null) {
-                c.requestMethod = "POST"; c.doOutput = true
-                c.setRequestProperty("Content-Type", "application/json")
-                c.outputStream.use { it.write(corpo.toByteArray()) }
-            }
-            val codigo = c.responseCode
+        val cabecalhos = buildMap {
+            put("Api-Key", conta.chaveApi)
+            put("Accept", "application/json")
+            if (comToken) token?.let { put("Authorization", "Bearer $it") }
+        }
+        var proximo: String? = null
+        val resposta = Http.call(Http.Request(url, method = if (corpo != null) "POST" else "GET", body = corpo?.toByteArray(),
+            contentType = if (corpo != null) "application/json" else null, headers = cabecalhos,
+            connectMs = 10_000, readMs = 20_000, userAgent = LegendaExterna.AGENTE, redirects = Http.Redirects.None)) { r ->
             // A API redireciona (301) quando não gosta da ordem/forma dos parâmetros, e o login pode mandar para o
             // servidor VIP: seguimos UMA vez, só para o próprio OpenSubtitles em https (antes virava "erro" na tela).
-            if (codigo in 300..399 && saltos > 0) {
-                LegendaExterna.redirecionamentoSeguro(c.getHeaderField("Location"))?.let { return pedir(it, conta, corpo, comToken, saltos - 1) }
-            }
-            val fluxo = if (codigo in 200..299) c.inputStream else c.errorStream
-            val texto = fluxo?.use { String(ler(it, 1_000_000)) }.orEmpty()
-            return Resposta(codigo, texto)
-        } finally { c.disconnect() }
+            // O salto é aqui (não Redirects.Checked): o Location relativo vai sempre para api.opensubtitles.com, e o
+            // recusado volta como resposta (com o código), não como exceção.
+            if (r.code in 300..399 && saltos > 0) proximo = LegendaExterna.redirecionamentoSeguro(r.header("Location"))
+            if (proximo != null) null else Resposta(r.code, r.text(1_000_000, cut = true).orEmpty())
+        }
+        proximo?.let { return pedir(it, conta, corpo, comToken, saltos - 1) }
+        return resposta!!
     }
 
     /** Entra com a conta (se houver usuário): com conta o limite diário de downloads é maior. Falha aqui não impede baixar. */
@@ -151,20 +144,14 @@ object LegendaBaixar {
         if (LegendaExterna.acabouLimite(r.codigo, r.corpo)) throw Falha(ctx.getString(R.string.sv_limite_dia))
         if (r.codigo !in 200..299) throw Falha(mensagem(ctx, r.codigo, r.corpo))
         val link = LegendaExterna.lerDownload(r.corpo) ?: error("resposta sem link")
-        val conexao = URL(link).openConnection() as HttpURLConnection
-        val bytes = try {
-            conexao.connectTimeout = 10_000; conexao.readTimeout = 20_000
-            conexao.setRequestProperty("User-Agent", LegendaExterna.AGENTE)
-            if (conexao.responseCode !in 200..299) error("erro ${conexao.responseCode}")
-            conexao.inputStream.use { ler(it, LegendaExterna.MAX_SRT + 1) }
-        } finally { conexao.disconnect() }
+        val bytes = Http.call(Http.Request(link, connectMs = 10_000, readMs = 20_000, userAgent = LegendaExterna.AGENTE)) { r ->
+            if (r.code !in 200..299) error("erro ${r.code}")
+            r.bytes(LegendaExterna.MAX_SRT + 1, cut = true)!!
+        }
         val texto = LegendaExterna.decodificar(bytes)
         if (!LegendaExterna.pareceSrt(texto)) throw Falha(ctx.getString(R.string.legenda_invalida))
         synchronized(TRAVA) { antesDeGravar(); gravar(ctx, chaveVideo, texto, original = true) }
     }
-
-    /** Lê até [max] bytes (o servidor podia mandar um arquivo enorme; legenda de verdade é pequena). */
-    private fun ler(e: java.io.InputStream, max: Int): ByteArray = Http.readLimited(e, max, cut = true)!!
 
     // ---------------------------------------------------------------- disco
 
@@ -218,14 +205,13 @@ object LegendaBaixar {
 
     /** Um pedaço do vídeo com Range: (bytes, tamanho total). Nulo se o servidor não aceita Range (respondeu 200 ou erro). */
     private fun pedaco(url: String, de: Long, ate: Long): Pair<ByteArray, Long?>? {
-        val c = URL(url).openConnection() as HttpURLConnection
         return try {
-            c.connectTimeout = 8_000; c.readTimeout = 12_000
-            c.setRequestProperty("Range", "bytes=$de-$ate")
-            c.setRequestProperty("User-Agent", LegendaExterna.AGENTE)
-            if (c.responseCode != 206) null
-            else c.inputStream.use { ler(it, LegendaExterna.BLOCO_HASH) } to LegendaExterna.tamanhoDoRange(c.getHeaderField("Content-Range"))
-        } catch (_: Exception) { null } finally { c.disconnect() }
+            Http.call(Http.Request(url, headers = mapOf("Range" to "bytes=$de-$ate"), connectMs = 8_000, readMs = 12_000,
+                userAgent = LegendaExterna.AGENTE)) { r ->
+                if (r.code != 206) null
+                else r.bytes(LegendaExterna.BLOCO_HASH, cut = true)!! to LegendaExterna.tamanhoDoRange(r.header("Content-Range"))
+            }
+        } catch (_: Exception) { null }
     }
 
     /**

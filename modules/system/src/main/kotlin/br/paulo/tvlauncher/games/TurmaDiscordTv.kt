@@ -3,8 +3,6 @@ package br.paulo.tvlauncher.games
 import br.paulo.tvlauncher.DeviceName
 import android.content.Context
 import br.paulo.tvlauncher.Http
-import java.net.HttpURLConnection
-import java.net.URL
 
 /**
  * A parte Android de "Sua turma" (regra pura em [TurmaDiscord]): guarda o ID do servidor e o webhook nas prefs "jogos"
@@ -62,17 +60,12 @@ object TurmaDiscordTv {
         if (id.isEmpty()) return Estado.SemServidor
         ultimo?.let { (quando, e) -> if (System.currentTimeMillis() - quando < INTERVALO_MS) return e }
         val e = try {
-            val c = (URL(TurmaDiscord.urlWidget(id)).openConnection() as HttpURLConnection).apply {
-                connectTimeout = 6000; readTimeout = 8000
-                setRequestProperty("User-Agent", Http.USER_AGENT)
-                setRequestProperty("Accept", "application/json")
-            }
-            try {
+            Http.call(Http.Request(TurmaDiscord.urlWidget(id), headers = mapOf("Accept" to "application/json"),
+                connectMs = 6000, readMs = 8000)) { r ->
                 // 403 com código 50004 = widget desligado; o corpo de erro também é JSON.
-                val corpo = (if (c.responseCode in 200..299) c.inputStream else c.errorStream)
-                    ?.use { e -> lerAte(e, 512 * 1024) } ?: ""   // teto na leitura (antes lia tudo e cortava depois)
+                val corpo = r.text(512 * 1024, cut = true) ?: ""   // teto na leitura (antes lia tudo e cortava depois)
                 Estado.Pronta(TurmaDiscord.ler(corpo))
-            } finally { c.disconnect() }
+            }
         } catch (_: TurmaDiscord.WidgetDesligado) {
             Estado.Desligado
         } catch (_: Exception) {
@@ -97,24 +90,11 @@ object TurmaDiscordTv {
         if (agora - ultimoChamado < ESPERA_CHAMADO_MS) return Chamado.ESPERE
         val nomeTv = DeviceName.of(ctx) ?: ""
         return try {
-            val c = (URL(url.trim()).openConnection() as HttpURLConnection).apply {
-                requestMethod = "POST"; doOutput = true
-                connectTimeout = 6000; readTimeout = 8000
-                instanceFollowRedirects = false   // o POST vai só ao endereço validado
-                setRequestProperty("Content-Type", "application/json; charset=utf-8")
-                setRequestProperty("User-Agent", Http.USER_AGENT)
+            Http.call(Http.Request(url.trim(), method = "POST", body = TurmaDiscord.corpoChamado(texto, nomeTv).toByteArray(),
+                contentType = "application/json; charset=utf-8", connectMs = 6000, readMs = 8000,
+                redirects = Http.Redirects.None)) { r ->   // o POST vai só ao endereço validado
+                if (r.code in 200..299) { ultimoChamado = agora; Chamado.ENVIADO } else Chamado.FALHOU
             }
-            try {
-                c.outputStream.use { it.write(TurmaDiscord.corpoChamado(texto, nomeTv).toByteArray()) }
-                if (c.responseCode in 200..299) { ultimoChamado = agora; Chamado.ENVIADO } else Chamado.FALHOU
-            } finally { c.disconnect() }
         } catch (_: Exception) { Chamado.FALHOU }
-    }
-
-    /** Lê no máximo [teto] bytes (readNBytes é do Android 13; o mínimo aqui é o 10). */
-    private fun lerAte(e: java.io.InputStream, teto: Int): String {
-        val b = java.io.ByteArrayOutputStream(); val buf = ByteArray(8192)
-        while (b.size() < teto) { val n = e.read(buf, 0, minOf(buf.size, teto - b.size())); if (n < 0) break; b.write(buf, 0, n) }
-        return b.toString("UTF-8")
     }
 }

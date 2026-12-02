@@ -7,7 +7,6 @@ import br.paulo.tvlauncher.player.PlayerArmazem
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
-import java.net.HttpURLConnection
 import java.net.InetAddress
 import java.net.URL
 import java.security.MessageDigest
@@ -117,61 +116,53 @@ object TranscricaoNuvem {
 
     // ---------------------------------------------------------------- rede (fora da thread da tela)
 
-    /** Abre [url] seguindo até 5 redirecionamentos, conferindo cada destino (nunca a própria TV ou a rede da casa). */
-    private fun abrir(url: String, range: String?): HttpURLConnection? {
+    /**
+     * Pede [url] seguindo até 5 redirecionamentos, conferindo cada destino (nunca a própria TV ou a rede da casa), e entrega
+     * a resposta final (não 3xx) a [ler]. Um salto por pedido (Redirects.None, não Checked): destino recusado, sem
+     * Location ou saltos demais devolvem null, não exceção.
+     */
+    private fun <T> abrir(url: String, range: String?, ler: (Http.Response) -> T?): T? {
         var u = url
         repeat(6) {
             val host = URL(u).host
             val ips = runCatching { InetAddress.getAllByName(host).toList() }.getOrNull()
             if (ips.isNullOrEmpty() || ips.any { Radios.destinoDeFeedProibido(it) }) return null
-            val c = URL(u).openConnection() as HttpURLConnection
-            c.instanceFollowRedirects = false; c.connectTimeout = 10_000; c.readTimeout = 20_000
-            c.setRequestProperty("User-Agent", Http.USER_AGENT)
-            range?.let { c.setRequestProperty("Range", it) }
-            val cod = c.responseCode
-            if (cod in 300..399) {
-                val prox = c.getHeaderField("Location"); c.disconnect()
-                if (prox.isNullOrEmpty()) return null
-                u = URL(URL(u), prox).toString()
-                if (!u.startsWith("https://") && !u.startsWith("http://")) return null
-            } else return c
+            var saltou = false
+            var destino: String? = null
+            val v = Http.call(Http.Request(u, headers = range?.let { mapOf("Range" to it) } ?: emptyMap(),
+                connectMs = 10_000, readMs = 20_000, redirects = Http.Redirects.None)) { r ->
+                if (r.code in 300..399) { saltou = true; destino = r.header("Location"); null } else ler(r)
+            }
+            if (!saltou) return v
+            val prox = destino
+            if (prox.isNullOrEmpty()) return null
+            u = URL(URL(u), prox).toString()
+            if (!u.startsWith("https://") && !u.startsWith("http://")) return null
         }
         return null
     }
 
     /** Tamanho do arquivo (pelo Content-Range de um pedido de 1 byte), ou -1. */
-    fun tamanho(url: String): Long {
-        val c = abrir(url, "bytes=0-0") ?: return -1
-        try {
-            if (c.responseCode != 206) return -1
-            return c.getHeaderField("Content-Range")?.substringAfterLast('/')?.trim()?.toLongOrNull() ?: -1
-        } finally { c.disconnect() }
-    }
+    fun tamanho(url: String): Long = abrir(url, "bytes=0-0") { r ->
+        if (r.code != 206) -1L
+        else r.header("Content-Range")?.substringAfterLast('/')?.trim()?.toLongOrNull() ?: -1L
+    } ?: -1L
 
     /** Os bytes [de] até [ate] (inclusive), ou null. */
-    fun baixar(url: String, de: Long, ate: Long): ByteArray? {
-        val c = abrir(url, "bytes=$de-$ate") ?: return null
-        try {
-            if (c.responseCode != 206) return null
-            return c.inputStream.use { Http.readLimited(it, (ate - de + 1).toInt(), cut = true) }
-        } finally { c.disconnect() }
+    fun baixar(url: String, de: Long, ate: Long): ByteArray? = abrir(url, "bytes=$de-$ate") { r ->
+        if (r.code != 206) null else r.bytes((ate - de + 1).toInt(), cut = true)
     }
 
     /** Pede o resumo da Sofy e as propagandas do texto (uma chamada só, só quando alguém pede). */
     fun resumir(titulo: String, trechos: List<Transcricao.Trecho>, idioma: String): Pair<String, List<LongRange>>? {
         val corpo = JSONObject().put("title", titulo.take(200)).put("text", textoParaResumo(trechos)).toString().toByteArray()
-        val c = URL("$SERVIDOR/v1/summary?lang=$idioma").openConnection() as HttpURLConnection
-        try {
-            c.requestMethod = "POST"; c.doOutput = true; c.connectTimeout = 10_000; c.readTimeout = 60_000
-            c.setRequestProperty("User-Agent", Http.USER_AGENT)
-            c.setRequestProperty("Content-Type", "application/json")
-            br.paulo.tvlauncher.RelaySign.sign(c, corpo)   // cota do dia por TV (item 23)
-            c.setFixedLengthStreamingMode(corpo.size)
-            c.outputStream.use { it.write(corpo) }
-            if (c.responseCode == 429) throw SemCota()
-            if (c.responseCode != 200) return null
-            return lerResumo(c.inputStream.use { Http.readLimited(it, 100_000, cut = false) }?.toString(Charsets.UTF_8))
-        } finally { c.disconnect() }
+        return Http.call(Http.Request("$SERVIDOR/v1/summary?lang=$idioma", method = "POST", body = corpo, fixedLength = true,
+            contentType = "application/json", connectMs = 10_000, readMs = 60_000,
+            signRelay = true)) { r ->   // cota do dia por TV (item 23)
+            if (r.code == 429) throw SemCota()
+            if (r.code != 200) null
+            else lerResumo(r.text(100_000, cut = false))
+        }
     }
 
     /** Erro de cota: o servidor respondeu 429 (a da casa ou a de todos acabou por hoje). */
@@ -180,20 +171,15 @@ object TranscricaoNuvem {
     /** Manda um pedaço ao servidor e devolve o JSON da resposta. */
     fun transcrever(ctx: Context, bytes: ByteArray, segundos: Float, idioma: String): String? {
         if (restanteHoje(ctx) < segundos / 60f) throw SemCota()
-        val c = URL("$SERVIDOR/v1/transcribe?lang=$idioma").openConnection() as HttpURLConnection
-        try {
-            c.requestMethod = "POST"; c.doOutput = true; c.connectTimeout = 10_000; c.readTimeout = 90_000
-            c.setRequestProperty("User-Agent", Http.USER_AGENT)
-            c.setRequestProperty("Content-Type", "text/plain")
-            val corpo = Base64.encode(bytes, Base64.NO_WRAP)
-            br.paulo.tvlauncher.RelaySign.sign(c, corpo)   // cota do dia por TV (item 23)
-            c.setFixedLengthStreamingMode(corpo.size)
-            c.outputStream.use { it.write(corpo) }
-            when (c.responseCode) {
-                200 -> { gastar(ctx, segundos / 60f); return c.inputStream.use { Http.readLimited(it, 1_000_000, cut = false) }?.toString(Charsets.UTF_8) }
+        val corpo = Base64.encode(bytes, Base64.NO_WRAP)
+        return Http.call(Http.Request("$SERVIDOR/v1/transcribe?lang=$idioma", method = "POST", body = corpo, fixedLength = true,
+            contentType = "text/plain", connectMs = 10_000, readMs = 90_000,
+            signRelay = true)) { r ->   // cota do dia por TV (item 23)
+            when (r.code) {
+                200 -> { gastar(ctx, segundos / 60f); r.text(1_000_000, cut = false) }
                 429 -> throw SemCota()
-                else -> return null
+                else -> null
             }
-        } finally { c.disconnect() }
+        }
     }
 }

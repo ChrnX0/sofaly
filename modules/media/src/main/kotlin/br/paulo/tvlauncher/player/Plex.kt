@@ -6,10 +6,8 @@ import br.paulo.tvlauncher.panel.Upnp
 import java.io.InputStream
 import java.net.DatagramPacket
 import java.net.DatagramSocket
-import java.net.HttpURLConnection
 import java.net.InetAddress
 import java.net.SocketTimeoutException
-import java.net.URL
 import java.net.URLDecoder
 import java.net.URLEncoder
 import org.json.JSONArray
@@ -285,17 +283,14 @@ object Plex {
     private fun enc(s: String) = URLEncoder.encode(s, "UTF-8").replace("+", "%20")
 
     private fun pedir(url: String, cab: Map<String, String>, post: Boolean = false, conectarMs: Int = 6000, lerMs: Int = 20000): String {
-        val c = URL(url).openConnection() as HttpURLConnection
-        c.connectTimeout = conectarMs; c.readTimeout = lerMs
-        c.instanceFollowRedirects = false   // redirecionamento levaria o token junto para outro lugar
-        cab.forEach { (k, v) -> c.setRequestProperty(k, v) }
-        if (post) { c.requestMethod = "POST"; c.doOutput = true; c.setFixedLengthStreamingMode(0); c.outputStream.close() }
-        try {
-            val codigo = c.responseCode
-            if (codigo == 401) throw SecurityException("401")
-            if (codigo !in 200..299) throw java.io.IOException("http $codigo")
-            return c.inputStream.use { limitado(it) }
-        } finally { c.disconnect() }
+        // POST sem corpo (o pedido de código do plex.tv): corpo vazio, Content-Length 0.
+        return Http.call(Http.Request(url, method = if (post) "POST" else "GET", body = if (post) ByteArray(0) else null, fixedLength = true,
+            headers = cab, connectMs = conectarMs, readMs = lerMs, userAgent = null,
+            redirects = Http.Redirects.None)) { r ->   // redirecionamento levaria o token junto para outro lugar
+            if (r.code == 401) throw SecurityException("401")
+            if (r.code !in 200..299) throw java.io.IOException("http ${r.code}")
+            r.stream()!!.use { limitado(it) }
+        }
     }
 
     private fun limitado(i: InputStream): String =

@@ -8,8 +8,6 @@ import br.paulo.tvlauncher.backup.DriveRegras
 import br.paulo.tvlauncher.family.FotoPerfil
 import br.paulo.tvlauncher.family.Perfil
 import br.paulo.tvlauncher.mcp.McpAutorizacao
-import java.net.HttpURLConnection
-import java.net.URL
 import java.net.URLEncoder
 import java.security.SecureRandom
 import java.util.concurrent.ConcurrentHashMap
@@ -250,28 +248,22 @@ object LoginGoogle {
 
     private fun postar(url: String, campos: Map<String, String>, aceitarErro: Boolean = false): JSONObject {
         val corpo = campos.entries.joinToString("&") { "${it.key}=${URLEncoder.encode(it.value, "UTF-8")}" }.toByteArray()
-        val c = (URL(url).openConnection() as HttpURLConnection).apply {
-            requestMethod = "POST"; connectTimeout = 10_000; readTimeout = 10_000; doOutput = true
-            setRequestProperty("Content-Type", "application/x-www-form-urlencoded")
+        // Sem User-Agent nosso (o do sistema), como sempre foi.
+        return Http.call(Http.Request(url, method = "POST", body = corpo, contentType = "application/x-www-form-urlencoded",
+            connectMs = 10_000, readMs = 10_000, userAgent = null)) { r ->
+            val ok = r.code in 200..299
+            val texto = r.stream()?.bufferedReader()?.use { it.readText().take(64_000) } ?: "{}"
+            if (!ok && !aceitarErro) throw IllegalStateException("o Google recusou (${r.code}): confira o id e o segredo do cliente")
+            JSONObject(texto)
         }
-        try {
-            c.outputStream.use { it.write(corpo) }
-            val ok = c.responseCode in 200..299
-            val texto = (if (ok) c.inputStream else c.errorStream)?.bufferedReader()?.use { it.readText().take(64_000) } ?: "{}"
-            if (!ok && !aceitarErro) throw IllegalStateException("o Google recusou (${c.responseCode}): confira o id e o segredo do cliente")
-            return JSONObject(texto)
-        } finally { c.disconnect() }
     }
 
-    private fun obter(url: String, acesso: String): JSONObject {
-        val c = (URL(url).openConnection() as HttpURLConnection).apply {
-            connectTimeout = 10_000; readTimeout = 10_000; setRequestProperty("Authorization", "Bearer $acesso")
+    private fun obter(url: String, acesso: String): JSONObject =
+        Http.call(Http.Request(url, headers = mapOf("Authorization" to "Bearer $acesso"), connectMs = 10_000, readMs = 10_000,
+            userAgent = null)) { r ->
+            if (r.code !in 200..299) throw IllegalStateException("userinfo ${r.code}")
+            JSONObject(r.stream()!!.bufferedReader().use { it.readText().take(64_000) })
         }
-        try {
-            if (c.responseCode !in 200..299) throw IllegalStateException("userinfo ${c.responseCode}")
-            return JSONObject(c.inputStream.bufferedReader().use { it.readText().take(64_000) })
-        } finally { c.disconnect() }
-    }
 
     /** Mensagens em português (vão também para o navegador via McpTextos) -> string do idioma da TV. */
     private val NA_TV = mapOf(

@@ -4,12 +4,11 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.util.Log
 import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.player.ContaMidia
 import br.paulo.tvlauncher.player.MidiaArmazem
 import br.paulo.tvlauncher.screensaver.FotosProtetor
 import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
 import org.json.JSONObject
 
 /**
@@ -141,22 +140,11 @@ object FotosRede {
 
     private fun baixarDav(c: ContaMidia, caminho: String): ByteArray? {
         val url = WebDav.urlTocar(c, caminho) ?: return null
-        val h = URL(url).openConnection() as HttpURLConnection
-        h.connectTimeout = 6000; h.readTimeout = 20000; h.instanceFollowRedirects = false   // a senha não segue redirecionamento
-        WebDav.cabecalhoAuth(c).forEach { (k, v) -> h.setRequestProperty(k, v) }
-        try {
-            if (h.responseCode !in 200..299 || h.contentLengthLong > MAX_BYTES) return null
-            h.inputStream.use { ent ->
-                val saida = java.io.ByteArrayOutputStream()
-                val buf = ByteArray(64 * 1024)
-                while (true) {
-                    val n = ent.read(buf); if (n < 0) break
-                    if (saida.size() + n > MAX_BYTES) return null
-                    saida.write(buf, 0, n)
-                }
-                return saida.toByteArray()
-            }
-        } finally { h.disconnect() }
+        return Http.call(Http.Request(url, headers = WebDav.cabecalhoAuth(c), connectMs = 6000, readMs = 20000, userAgent = null,
+            redirects = Http.Redirects.None)) { r ->   // a senha não segue redirecionamento
+            // Passou do teto (pelo Content-Length ou lendo): null, sem guardar a foto pela metade.
+            if (r.code !in 200..299 || r.contentLength > MAX_BYTES) null else r.bytes(MAX_BYTES, cut = false)
+        }
     }
 
     /** Reduz para a tela (o mesmo cálculo do FotosProtetor) e gira pelo EXIF (lido de um arquivo temporário). */

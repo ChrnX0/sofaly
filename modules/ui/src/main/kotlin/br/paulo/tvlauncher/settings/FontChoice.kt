@@ -8,9 +8,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.Http
 import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
 
 /**
  * Fonte do launcher (21/11/2026, item 1 do plano para passar o Projectivy: "Ajuste fino").
@@ -95,28 +94,17 @@ object FontChoice {
     }
 
     private fun baixar(ctx: Context, f: Font): Boolean {
-        val c = URL(BASE + f.path).openConnection() as HttpURLConnection
-        c.connectTimeout = 15_000; c.readTimeout = 30_000
-        try {
-            if (c.responseCode != 200) return false
-            // Lê no máximo MAX_BYTES + 1 (para saber que passou do limite). Não readNBytes: ele só existe do Android 13
-            // em diante e no 10-12 derrubava a troca de fonte com NoSuchMethodError (lint, 24/11/2026).
-            val bytes = c.inputStream.use { ent ->
-                val saida = java.io.ByteArrayOutputStream()
-                val buf = ByteArray(16 * 1024)
-                while (saida.size() <= MAX_BYTES) {
-                    val n = ent.read(buf, 0, minOf(buf.size, MAX_BYTES + 1 - saida.size()))
-                    if (n < 0) break
-                    saida.write(buf, 0, n)
-                }
-                saida.toByteArray()
-            }
-            if (bytes.size > MAX_BYTES || !looksLikeFont(bytes)) return false
-            val destino = file(ctx, f)
-            val tmp = File(destino.path + ".tmp")
-            tmp.writeBytes(bytes)
-            return tmp.renameTo(destino)
-        } finally { c.disconnect() }
+        // Sem User-Agent nosso, como sempre foi (o do sistema).
+        val bytes = Http.call(Http.Request(BASE + f.path, connectMs = 15_000, readMs = 30_000, userAgent = null)) { r ->
+            // Lê no máximo MAX_BYTES + 1 (para saber que passou do limite): passou, vem null. Não readNBytes: ele só
+            // existe do Android 13 em diante e no 10-12 derrubava a troca de fonte com NoSuchMethodError (lint, 24/11/2026).
+            if (r.code != 200) null else r.bytes(MAX_BYTES, cut = false)
+        } ?: return false
+        if (!looksLikeFont(bytes)) return false
+        val destino = file(ctx, f)
+        val tmp = File(destino.path + ".tmp")
+        tmp.writeBytes(bytes)
+        return tmp.renameTo(destino)
     }
 
     private val cache = HashMap<String, Typeface>()

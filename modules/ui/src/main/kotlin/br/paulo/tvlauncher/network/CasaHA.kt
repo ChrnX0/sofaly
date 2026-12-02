@@ -17,7 +17,6 @@ import br.paulo.tvlauncher.family.RecadoImagem
 import br.paulo.tvlauncher.home.IconeCard
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
 import br.paulo.tvlauncher.txt
-import java.net.HttpURLConnection
 import java.net.URL
 import org.json.JSONArray
 import org.json.JSONObject
@@ -467,22 +466,21 @@ object CasaHA {
     }
 
     private fun pedirEm(e: String, t: String, metodo: String, caminho: String, corpo: String?, limite: Int): ByteArray {
-        val c = (URL(e + caminho).openConnection() as HttpURLConnection).apply {
-            requestMethod = metodo; connectTimeout = 5_000; readTimeout = 10_000; instanceFollowRedirects = false
-            setRequestProperty("Authorization", "Bearer $t")
-            if (corpo != null) { doOutput = true; setRequestProperty("Content-Type", "application/json") }
-        }
+        URL(e + caminho)   // endereço malformado sobe como antes (fora do try), sem virar "não consegui falar"
         try {
-            corpo?.let { b -> c.outputStream.use { it.write(b.toByteArray()) } }
-            if (c.responseCode == 401) throw Erro("o Home Assistant recusou o token")
-            if (c.responseCode !in 200..299) throw Erro("o Home Assistant respondeu ${c.responseCode}")
-            return c.inputStream.use { ent -> Http.readLimited(ent, limite, cut = false) ?: throw Erro("resposta grande demais") }
+            return Http.call(Http.Request(e + caminho, method = metodo, body = corpo?.toByteArray(),
+                contentType = if (corpo != null) "application/json" else null, headers = mapOf("Authorization" to "Bearer $t"),
+                connectMs = 5_000, readMs = 10_000, userAgent = null, redirects = Http.Redirects.None)) { r ->
+                if (r.code == 401) throw Erro("o Home Assistant recusou o token")
+                if (r.code !in 200..299) throw Erro("o Home Assistant respondeu ${r.code}")
+                r.bytes(limite, cut = false) ?: throw Erro("resposta grande demais")
+            }
         } catch (ex: Erro) { throw ex
         } catch (ex: java.net.ConnectException) { throw SemConexao("não consegui falar com o Home Assistant: ${ex.javaClass.simpleName}")
         } catch (ex: java.net.SocketTimeoutException) { throw SemConexao("não consegui falar com o Home Assistant: ${ex.javaClass.simpleName}")
         } catch (ex: java.net.NoRouteToHostException) { throw SemConexao("não consegui falar com o Home Assistant: ${ex.javaClass.simpleName}")
         } catch (ex: Exception) { throw Erro("não consegui falar com o Home Assistant: ${ex.javaClass.simpleName}")
-        } finally { c.disconnect() }
+        }
     }
 
     /** Estado de UMA entidade de qualquer domínio (ex.: person.ana = "home"), para a presença (ideia 40). Null se falhar. */

@@ -8,8 +8,6 @@ import br.paulo.tvlauncher.panel.Pastas
 import br.paulo.tvlauncher.panel.Upnp
 import br.paulo.tvlauncher.panel.WebDav
 import java.io.InputStream
-import java.net.HttpURLConnection
-import java.net.URL
 
 /**
  * O ponto único entre as fontes de mídia da rede e o player (10/11/2026).
@@ -106,12 +104,11 @@ object FontesMidia {
     }
 
     private fun baixarTexto(url: String, max: Int, cortar: Boolean): String {
-        val c = URL(url).openConnection() as HttpURLConnection
-        c.connectTimeout = 6000; c.readTimeout = 10000
-        try {
-            if (c.responseCode !in 200..299) throw java.io.IOException("http ${c.responseCode}")
-            return c.inputStream.use { ler(it, max, cortar) }
-        } finally { c.disconnect() }
+        // Sem User-Agent nosso, como sempre foi (o do sistema).
+        return Http.call(Http.Request(url, connectMs = 6000, readMs = 10000, userAgent = null)) { r ->
+            if (r.code !in 200..299) throw java.io.IOException("http ${r.code}")
+            r.stream()!!.use { ler(it, max, cortar) }
+        }
     }
 
     private fun ler(i: InputStream, max: Int, cortar: Boolean): String =

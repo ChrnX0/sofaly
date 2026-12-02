@@ -66,15 +66,10 @@ object PodcastBusca {
     fun falhaDe(codigo: Int): Falha = when (codigo) { 200 -> Falha.NENHUMA; 429 -> Falha.COTA; else -> Falha.FORA }
 
     // Assinado pela TV (item 23 do Brainstorm 26/11): a cota do dia no servidor é desta TV, não da rede toda.
-    private fun get(u: String): String? {
-        val c = try { java.net.URL(u).openConnection() as java.net.HttpURLConnection } catch (e: Exception) { ultimaFalha = Falha.REDE; return null }
-        return try {
-            c.connectTimeout = 8_000; c.readTimeout = 12_000
-            c.setRequestProperty("User-Agent", Http.USER_AGENT)
-            br.paulo.tvlauncher.RelaySign.sign(c)   // requestMethod padrão = GET
-            ultimaFalha = falhaDe(c.responseCode)
-            if (ultimaFalha != Falha.NENHUMA) null
-            else c.inputStream.use { Http.readLimited(it, 1_000_000, true) }?.toString(Charsets.UTF_8)
-        } catch (e: java.io.IOException) { ultimaFalha = Falha.REDE; null } finally { c.disconnect() }
-    }
+    private fun get(u: String): String? = try {
+        Http.call(Http.Request(u, connectMs = 8_000, readMs = 12_000, signRelay = true)) { r ->
+            ultimaFalha = falhaDe(r.code)
+            if (ultimaFalha != Falha.NENHUMA) null else r.text(1_000_000, cut = true)
+        }
+    } catch (e: java.io.IOException) { ultimaFalha = Falha.REDE; null }
 }

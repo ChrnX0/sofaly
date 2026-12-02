@@ -4,7 +4,7 @@ import android.content.Context
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.util.Log
-import java.net.HttpURLConnection
+import br.paulo.tvlauncher.Http
 import java.net.InetSocketAddress
 import java.net.Socket
 import java.net.URL
@@ -105,17 +105,15 @@ object HomeAssistantFinder {
     }
 
     private fun get(url: String, token: String?): Pair<Int, String>? = try {
-        val c = (URL(url).openConnection() as HttpURLConnection).apply {
-            connectTimeout = 1_500; readTimeout = 2_000; instanceFollowRedirects = false
-            if (token != null) setRequestProperty("Authorization", "Bearer $token")
-        }
-        try {
-            val codigo = c.responseCode
-            val corpo = (if (codigo in 200..299) c.inputStream else c.errorStream)?.use { ent ->
+        // Sem User-Agent nosso e sem seguir 3xx (o destino foi conferido antes); a chave só vai no cabeçalho.
+        Http.call(Http.Request(url, headers = if (token != null) mapOf("Authorization" to "Bearer $token") else emptyMap(),
+            connectMs = 1_500, readMs = 2_000, userAgent = null, redirects = Http.Redirects.None)) { r ->
+            // Um read só, até 8 KB: basta para as duas respostas curtas do HA.
+            val corpo = r.stream()?.use { ent ->
                 val b = ByteArray(8 * 1024); val n = ent.read(b); if (n > 0) String(b, 0, n) else ""
             }.orEmpty()
-            codigo to corpo
-        } finally { c.disconnect() }
+            r.code to corpo
+        }
     } catch (e: Exception) { null }
 
     /** Quem responde na porta 8123, em paralelo (254 endereços em ~2 s). */

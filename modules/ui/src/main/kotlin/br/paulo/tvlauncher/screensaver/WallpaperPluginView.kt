@@ -29,6 +29,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.home.EstadoCeu
 import br.paulo.tvlauncher.home.FundoMeuRegras
 import br.paulo.tvlauncher.home.FundoVivo
@@ -36,8 +37,6 @@ import br.paulo.tvlauncher.settings.CorDoFundo
 import br.paulo.tvlauncher.settings.Fontes
 import br.paulo.tvlauncher.settings.Tema
 import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
 import java.security.MessageDigest
 import kotlin.random.Random
 import br.paulo.tvlauncher.image.Images
@@ -349,13 +348,15 @@ class WallpaperPluginView(ctx: Context, @Suppress("UNUSED_PARAMETER") filaDaHome
         if (f.isFile && f.length() > 0) { f.setLastModified(System.currentTimeMillis()); return f }
         val tmp = File(pasta, "$nome.part")
         val ok = runCatching {
-            val entrada = if (uri.startsWith("http", true)) {
-                val c = (URL(uri).openConnection() as HttpURLConnection).apply { connectTimeout = 15_000; readTimeout = 30_000; instanceFollowRedirects = true }
-                if (c.responseCode !in 200..299) { c.disconnect(); return null }
-                if (c.contentLengthLong > MAX_BYTES) { c.disconnect(); return null }
-                c.inputStream
-            } else app.contentResolver.openInputStream(Uri.parse(uri)) ?: return null
-            entrada.use { i -> tmp.outputStream().use { o -> copiarComTeto(i, o) } }
+            if (uri.startsWith("http", true)) {
+                // Sem User-Agent nosso, como sempre foi (o do sistema). Código fora de 2xx ou tamanho anunciado acima do
+                // teto: null, e sai sem baixar nada. Http.call fecha a conexão na saída.
+                Http.call(Http.Request(uri, connectMs = 15_000, readMs = 30_000, userAgent = null)) { r ->
+                    if (r.code !in 200..299 || r.contentLength > MAX_BYTES) null
+                    else r.stream()!!.use { i -> tmp.outputStream().use { o -> copiarComTeto(i, o) } }
+                } ?: return null
+            } else (app.contentResolver.openInputStream(Uri.parse(uri)) ?: return null)
+                .use { i -> tmp.outputStream().use { o -> copiarComTeto(i, o) } }
         }.getOrDefault(false)
         if (!ok || !tmp.renameTo(f)) { tmp.delete(); return null }
         // Guarda só os mais recentes: o cache do sistema pode crescer, mas não por nossa causa.

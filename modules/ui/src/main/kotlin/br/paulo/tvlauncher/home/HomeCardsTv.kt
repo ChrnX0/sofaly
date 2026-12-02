@@ -12,8 +12,6 @@ import br.paulo.tvlauncher.alarm.FeriadosTv
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.Planos
-import java.net.HttpURLConnection
-import java.net.URL
 import java.time.LocalDate
 import java.time.LocalTime
 import java.util.Calendar
@@ -163,14 +161,8 @@ object HomeCardsTv {
 
     /** O código HTTP do endereço, ou null (sem resposta, certificado recusado, tempo esgotado). Nunca afrouxa o TLS. */
     private fun codigoHttp(url: String): Int? = runCatching {
-        val c = URL(url).openConnection() as HttpURLConnection
-        try {
-            c.connectTimeout = 4_000; c.readTimeout = 4_000
-            c.instanceFollowRedirects = false
-            c.requestMethod = "GET"
-            c.setRequestProperty("User-Agent", Http.USER_AGENT)
-            c.responseCode
-        } finally { c.disconnect() }
+        // Sem seguir 3xx: o código do próprio endereço é o que conta. O corpo nem é lido.
+        Http.call(Http.Request(url, connectMs = 4_000, readMs = 4_000, redirects = Http.Redirects.None)) { it.code }
     }.onFailure { Log.i(TAG, "serviço sem resposta: ${it.javaClass.simpleName}") }.getOrNull()
 
     // ---------------------------------------------------------------- cotação
@@ -206,12 +198,11 @@ object HomeCardsTv {
         p.edit().putLong(CHAVE_COTACOES_EM, agora).apply()   // falhou também espera: nada de martelar a fonte sem rede
         val casa = moedaDaCasa()
         val json = runCatching {
-            val c = URL("https://api.frankfurter.dev/v2/rates?base=$casa&quotes=${moedas(ctx).joinToString(",")}").openConnection() as HttpURLConnection
-            try {
-                c.connectTimeout = 4_000; c.readTimeout = 4_000
-                c.setRequestProperty("User-Agent", Http.USER_AGENT)
-                if (c.responseCode != 200) null else c.inputStream.use { it.readBytes().toString(Charsets.UTF_8) }
-            } finally { c.disconnect() }
+            Http.call(Http.Request("https://api.frankfurter.dev/v2/rates?base=$casa&quotes=${moedas(ctx).joinToString(",")}",
+                connectMs = 4_000, readMs = 4_000)) { r ->
+                // Lê o corpo inteiro, sem teto, como antes.
+                if (r.code != 200) null else r.stream()!!.use { it.readBytes().toString(Charsets.UTF_8) }
+            }
         }.onFailure { Log.i(TAG, "cotação falhou: ${it.javaClass.simpleName}") }.getOrNull()
         val l = HomeCards.lerCotacoes(json, casa)
         if (l.isEmpty()) return false
