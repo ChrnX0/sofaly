@@ -97,7 +97,8 @@ HomeAppArt.kt cor 2
 MainActivity.kt cor 3
 MainActivity.kt letra 5
 MainActivity.kt titulo 1
-MidiaRedeActivity.kt letra 11
+MidiaRedeActivity.kt letra 3
+NetworkMediaAccounts.kt letra 8
 LendRequestCard.kt letra 3
 ListWithSheet.kt letra 1
 ModoSimples.kt cor 2
