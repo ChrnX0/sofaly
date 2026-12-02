@@ -409,7 +409,6 @@
     <string name="filmes_assistido">Visto</string>
     <string name="filmes_selo_leg">SUB</string>
     <string name="vod_sem_conta">L’account di questo video non esiste più.</string>
-    <string name="vod_erro">Impossibile riprodurre questo video. INDIETRO per uscire.</string>
     <string name="vod_faixa">Traccia</string>
     <string name="vod_audio">Audio</string>
     <string name="vod_legenda">Sottotitoli</string>

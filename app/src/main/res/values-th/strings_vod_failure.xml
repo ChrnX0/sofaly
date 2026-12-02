@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O vídeo não abre (caça 02/12/2026): frase e causa de cada PlaybackFailure.Kind, mostradas pela VodActivity. -->
+<resources>
+    <string name="vod_fail_gone_title">วิดีโอนี้ไม่มีบนเซิร์ฟเวอร์แล้ว</string>
+    <string name="vod_fail_gone_cause">ผู้ให้บริการลบหรือย้ายไฟล์นี้ไปแล้ว รายการอาจยังแสดงอยู่จนกว่าผู้ให้บริการจะอัปเดต</string>
+    <string name="vod_fail_refused_title">เซิร์ฟเวอร์ปฏิเสธวิดีโอนี้</string>
+    <string name="vod_fail_refused_cause">บัญชีอาจหมดอายุหรือดูพร้อมกันครบจำนวนหน้าจอที่กำหนดแล้ว</string>
+    <string name="vod_fail_server_title">เซิร์ฟเวอร์วิดีโอมีปัญหา</string>
+    <string name="vod_fail_server_cause">ปัญหาอยู่ที่ฝั่งผู้ให้บริการ ลองอีกครั้งในอีกไม่กี่นาที</string>
+    <string name="vod_fail_network_title">ติดต่อเซิร์ฟเวอร์วิดีโอไม่ได้</string>
+    <string name="vod_fail_network_cause">ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตของทีวี แล้วลองอีกครั้ง</string>
+    <string name="vod_fail_unplayable_title">เล่นวิดีโอนี้ไม่ได้</string>
+    <string name="vod_fail_unplayable_cause">ไฟล์อาจเสียหายหรือเป็นรูปแบบที่ทีวีเครื่องนี้เล่นไม่ได้</string>
+</resources>

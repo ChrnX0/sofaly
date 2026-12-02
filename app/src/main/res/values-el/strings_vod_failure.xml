@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O vídeo não abre (caça 02/12/2026): frase e causa de cada PlaybackFailure.Kind, mostradas pela VodActivity. -->
+<resources>
+    <string name="vod_fail_gone_title">Αυτό το βίντεο δεν υπάρχει πια στον διακομιστή</string>
+    <string name="vod_fail_gone_cause">Ο πάροχος αφαίρεσε ή μετακίνησε το αρχείο. Η λίστα μπορεί να το δείχνει μέχρι να ενημερωθεί από τον πάροχο.</string>
+    <string name="vod_fail_refused_title">Ο διακομιστής αρνήθηκε αυτό το βίντεο</string>
+    <string name="vod_fail_refused_cause">Ο λογαριασμός ίσως έληξε ή έφτασε το όριο οθονών ταυτόχρονα.</string>
+    <string name="vod_fail_server_title">Ο διακομιστής βίντεο έχει πρόβλημα</string>
+    <string name="vod_fail_server_cause">Το πρόβλημα είναι στον πάροχο. Δοκιμάστε ξανά σε λίγα λεπτά.</string>
+    <string name="vod_fail_network_title">Δεν ήταν δυνατή η σύνδεση με τον διακομιστή βίντεο</string>
+    <string name="vod_fail_network_cause">Ελέγξτε τη σύνδεση της τηλεόρασης στο διαδίκτυο και δοκιμάστε ξανά.</string>
+    <string name="vod_fail_unplayable_title">Δεν ήταν δυνατή η αναπαραγωγή αυτού του βίντεο</string>
+    <string name="vod_fail_unplayable_cause">Το αρχείο ίσως είναι κατεστραμμένο ή σε μορφή που αυτή η τηλεόραση δεν παίζει.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O vídeo não abre (caça 02/12/2026): frase e causa de cada PlaybackFailure.Kind, mostradas pela VodActivity. -->
+<resources>
+    <string name="vod_fail_gone_title">Este vídeo não está mais no servidor</string>
+    <string name="vod_fail_gone_cause">O provedor tirou ou mudou este arquivo de lugar. A lista pode continuar mostrando o título até o provedor atualizar.</string>
+    <string name="vod_fail_refused_title">O servidor recusou este vídeo</string>
+    <string name="vod_fail_refused_cause">A conta pode ter vencido ou chegado ao limite de telas ao mesmo tempo.</string>
+    <string name="vod_fail_server_title">O servidor de vídeo está com problema</string>
+    <string name="vod_fail_server_cause">O problema é do lado do provedor. Tente de novo daqui a alguns minutos.</string>
+    <string name="vod_fail_network_title">Não consegui falar com o servidor de vídeo</string>
+    <string name="vod_fail_network_cause">Confira a internet da TV e tente de novo.</string>
+    <string name="vod_fail_unplayable_title">Não deu para tocar este vídeo</string>
+    <string name="vod_fail_unplayable_cause">O arquivo pode estar estragado ou num formato que esta TV não toca.</string>
+</resources>

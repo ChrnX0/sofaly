@@ -409,7 +409,6 @@
     <string name="filmes_assistido">視聴済み</string>
     <string name="filmes_selo_leg">字幕</string>
     <string name="vod_sem_conta">この動画のアカウントはもう存在しません。</string>
-    <string name="vod_erro">この動画を再生できませんでした。戻るで終了します。</string>
     <string name="vod_faixa">トラック</string>
     <string name="vod_audio">音声</string>
     <string name="vod_legenda">字幕</string>

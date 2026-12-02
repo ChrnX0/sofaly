@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O vídeo não abre (caça 02/12/2026): frase e causa de cada PlaybackFailure.Kind, mostradas pela VodActivity. -->
+<resources>
+    <string name="vod_fail_gone_title">이 동영상은 더 이상 서버에 없습니다</string>
+    <string name="vod_fail_gone_cause">제공업체가 이 파일을 삭제하거나 옮겼습니다. 제공업체가 목록을 업데이트할 때까지 계속 표시될 수 있습니다.</string>
+    <string name="vod_fail_refused_title">서버가 이 동영상을 거부했습니다</string>
+    <string name="vod_fail_refused_cause">계정이 만료되었거나 동시 시청 화면 수 한도에 도달했을 수 있습니다.</string>
+    <string name="vod_fail_server_title">동영상 서버에 문제가 있습니다</string>
+    <string name="vod_fail_server_cause">제공업체 쪽 문제입니다. 몇 분 후에 다시 시도하세요.</string>
+    <string name="vod_fail_network_title">동영상 서버에 연결할 수 없습니다</string>
+    <string name="vod_fail_network_cause">TV의 인터넷 연결을 확인한 후 다시 시도하세요.</string>
+    <string name="vod_fail_unplayable_title">이 동영상을 재생할 수 없습니다</string>
+    <string name="vod_fail_unplayable_cause">파일이 손상되었거나 이 TV에서 재생할 수 없는 형식일 수 있습니다.</string>
+</resources>

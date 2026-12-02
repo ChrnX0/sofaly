@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O vídeo não abre (caça 02/12/2026): frase e causa de cada PlaybackFailure.Kind, mostradas pela VodActivity. -->
+<resources>
+    <string name="vod_fail_gone_title">لم يعد هذا الفيديو موجودًا على الخادم</string>
+    <string name="vod_fail_gone_cause">أزال المزوّد هذا الملف أو نقله. قد تظل القائمة تعرضه حتى يحدّثها المزوّد.</string>
+    <string name="vod_fail_refused_title">رفض الخادم هذا الفيديو</string>
+    <string name="vod_fail_refused_cause">ربما انتهت صلاحية الحساب أو وصل إلى الحد الأقصى للشاشات في الوقت نفسه.</string>
+    <string name="vod_fail_server_title">خادم الفيديو يواجه مشكلة</string>
+    <string name="vod_fail_server_cause">المشكلة من جهة المزوّد. حاول مرة أخرى بعد بضع دقائق.</string>
+    <string name="vod_fail_network_title">تعذّر الوصول إلى خادم الفيديو</string>
+    <string name="vod_fail_network_cause">تحقّق من اتصال التلفزيون بالإنترنت، ثم حاول مرة أخرى.</string>
+    <string name="vod_fail_unplayable_title">تعذّر تشغيل هذا الفيديو</string>
+    <string name="vod_fail_unplayable_cause">قد يكون الملف تالفًا أو بتنسيق لا يشغّله هذا التلفزيون.</string>
+</resources>

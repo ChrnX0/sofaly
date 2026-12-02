@@ -409,7 +409,6 @@
     <string name="filmes_assistido">已看过</string>
     <string name="filmes_selo_leg">字幕</string>
     <string name="vod_sem_conta">此视频的账号已不存在。</string>
-    <string name="vod_erro">无法播放此视频。按返回键退出。</string>
     <string name="vod_faixa">音轨</string>
     <string name="vod_audio">音频</string>
     <string name="vod_legenda">字幕</string>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O vídeo não abre (caça 02/12/2026): frase e causa de cada PlaybackFailure.Kind, mostradas pela VodActivity. -->
+<resources>
+    <string name="vod_fail_gone_title">Toto video už na serveru není</string>
+    <string name="vod_fail_gone_cause">Poskytovatel soubor odstranil nebo přesunul. Seznam ho může ukazovat, dokud ho poskytovatel neaktualizuje.</string>
+    <string name="vod_fail_refused_title">Server toto video odmítl</string>
+    <string name="vod_fail_refused_cause">Účet mohl vypršet nebo dosáhnout limitu současně sledujících obrazovek.</string>
+    <string name="vod_fail_server_title">Videoserver má potíže</string>
+    <string name="vod_fail_server_cause">Problém je na straně poskytovatele. Zkuste to znovu za pár minut.</string>
+    <string name="vod_fail_network_title">Nepodařilo se spojit s videoserverem</string>
+    <string name="vod_fail_network_cause">Zkontrolujte připojení televize k internetu a zkuste to znovu.</string>
+    <string name="vod_fail_unplayable_title">Toto video nešlo přehrát</string>
+    <string name="vod_fail_unplayable_cause">Soubor může být poškozený nebo ve formátu, který tato televize nepřehraje.</string>
+</resources>

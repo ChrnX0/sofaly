@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O vídeo não abre (caça 02/12/2026): frase e causa de cada PlaybackFailure.Kind, mostradas pela VodActivity. -->
+<resources>
+    <string name="vod_fail_gone_title">Этого видео больше нет на сервере</string>
+    <string name="vod_fail_gone_cause">Провайдер удалил или переместил файл. Список может показывать его, пока провайдер его не обновит.</string>
+    <string name="vod_fail_refused_title">Сервер отказал в этом видео</string>
+    <string name="vod_fail_refused_cause">Возможно, срок действия аккаунта истёк или достигнут лимит одновременных экранов.</string>
+    <string name="vod_fail_server_title">У видеосервера проблема</string>
+    <string name="vod_fail_server_cause">Проблема на стороне провайдера. Попробуйте ещё раз через несколько минут.</string>
+    <string name="vod_fail_network_title">Не удалось связаться с видеосервером</string>
+    <string name="vod_fail_network_cause">Проверьте подключение телевизора к интернету и попробуйте ещё раз.</string>
+    <string name="vod_fail_unplayable_title">Не удалось воспроизвести это видео</string>
+    <string name="vod_fail_unplayable_cause">Файл может быть повреждён или в формате, который этот телевизор не воспроизводит.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O vídeo não abre (caça 02/12/2026): frase e causa de cada PlaybackFailure.Kind, mostradas pela VodActivity. -->
+<resources>
+    <string name="vod_fail_gone_title">Video ini sudah tidak ada di server</string>
+    <string name="vod_fail_gone_cause">Penyedia menghapus atau memindahkan file ini. Daftar mungkin masih menampilkannya sampai penyedia memperbaruinya.</string>
+    <string name="vod_fail_refused_title">Server menolak video ini</string>
+    <string name="vod_fail_refused_cause">Akun mungkin sudah kedaluwarsa atau mencapai batas layar yang menonton bersamaan.</string>
+    <string name="vod_fail_server_title">Server video sedang bermasalah</string>
+    <string name="vod_fail_server_cause">Masalahnya ada di pihak penyedia. Coba lagi dalam beberapa menit.</string>
+    <string name="vod_fail_network_title">Tidak dapat menghubungi server video</string>
+    <string name="vod_fail_network_cause">Periksa koneksi internet TV, lalu coba lagi.</string>
+    <string name="vod_fail_unplayable_title">Video ini tidak dapat diputar</string>
+    <string name="vod_fail_unplayable_cause">File mungkin rusak atau dalam format yang tidak dapat diputar TV ini.</string>
+</resources>

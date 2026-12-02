@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O vídeo não abre (caça 02/12/2026): frase e causa de cada PlaybackFailure.Kind, mostradas pela VodActivity. -->
+<resources>
+    <string name="vod_fail_gone_title">Bu video artık sunucuda yok</string>
+    <string name="vod_fail_gone_cause">Sağlayıcı bu dosyayı kaldırdı veya taşıdı. Liste, sağlayıcı güncelleyene kadar onu göstermeye devam edebilir.</string>
+    <string name="vod_fail_refused_title">Sunucu bu videoyu reddetti</string>
+    <string name="vod_fail_refused_cause">Hesabın süresi dolmuş ya da aynı anda izlenebilecek ekran sınırına ulaşılmış olabilir.</string>
+    <string name="vod_fail_server_title">Video sunucusunda bir sorun var</string>
+    <string name="vod_fail_server_cause">Sorun sağlayıcı tarafında. Birkaç dakika sonra yeniden dene.</string>
+    <string name="vod_fail_network_title">Video sunucusuna ulaşılamadı</string>
+    <string name="vod_fail_network_cause">Televizyonun internet bağlantısını kontrol et ve yeniden dene.</string>
+    <string name="vod_fail_unplayable_title">Bu video oynatılamadı</string>
+    <string name="vod_fail_unplayable_cause">Dosya bozuk olabilir ya da bu televizyonun oynatamadığı bir biçimde olabilir.</string>
+</resources>

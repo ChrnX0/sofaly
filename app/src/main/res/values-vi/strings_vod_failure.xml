@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O vídeo não abre (caça 02/12/2026): frase e causa de cada PlaybackFailure.Kind, mostradas pela VodActivity. -->
+<resources>
+    <string name="vod_fail_gone_title">Video này không còn trên máy chủ</string>
+    <string name="vod_fail_gone_cause">Nhà cung cấp đã xóa hoặc chuyển tệp này. Danh sách có thể vẫn hiện nó cho đến khi nhà cung cấp cập nhật.</string>
+    <string name="vod_fail_refused_title">Máy chủ đã từ chối video này</string>
+    <string name="vod_fail_refused_cause">Tài khoản có thể đã hết hạn hoặc đạt giới hạn số màn hình xem cùng lúc.</string>
+    <string name="vod_fail_server_title">Máy chủ video đang gặp sự cố</string>
+    <string name="vod_fail_server_cause">Sự cố nằm ở phía nhà cung cấp. Hãy thử lại sau vài phút.</string>
+    <string name="vod_fail_network_title">Không kết nối được máy chủ video</string>
+    <string name="vod_fail_network_cause">Hãy kiểm tra kết nối internet của TV rồi thử lại.</string>
+    <string name="vod_fail_unplayable_title">Không phát được video này</string>
+    <string name="vod_fail_unplayable_cause">Tệp có thể bị hỏng hoặc ở định dạng mà TV này không phát được.</string>
+</resources>
