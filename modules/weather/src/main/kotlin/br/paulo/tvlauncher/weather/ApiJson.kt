@@ -47,8 +47,9 @@ object TolerantDouble : KSerializer<Double?> {
 
 /**
  * Inteiro tolerante, perto do optInt: um número com casas (1003.0, "1003") vira o inteiro (truncado); o resto, null
- * (quem lê põe o padrão). Diferença de propósito: o optInt dava 0 para o texto "NaN" e Int.MAX_VALUE para "Infinity"
- * (não lançava); aqui os dois são null, ou seja, o padrão do campo.
+ * (quem lê põe o padrão). Diferenças de propósito: o optInt dava 0 para o texto "NaN" e Int.MAX_VALUE para "Infinity"
+ * (não lançava); aqui os dois são null, ou seja, o padrão do campo. Inteiro fora do Int (9007199254740993) fica no
+ * limite do Int; o optInt dava o resto da divisão (1), um número sem sentido.
  */
 object TolerantInt : KSerializer<Int?> {
     override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("TolerantInt", PrimitiveKind.INT).nullable
@@ -57,6 +58,26 @@ object TolerantInt : KSerializer<Int?> {
 
     override fun serialize(encoder: Encoder, value: Int?) {
         if (value == null) encoder.encodeNull() else encoder.encodeInt(value)
+    }
+}
+
+/**
+ * Inteiro longo tolerante, como o optLong do Android: número inteiro vale exato (ids grandes não passam por Double);
+ * número com casas é truncado; texto numérico passa por Double, como no Android ("12" = 12); o resto, null.
+ */
+object TolerantLong : KSerializer<Long?> {
+    override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("TolerantLong", PrimitiveKind.LONG).nullable
+
+    override fun deserialize(decoder: Decoder): Long? {
+        val e = (decoder as? JsonDecoder)?.decodeJsonElement() ?: return decoder.decodeLong()
+        val p = e as? JsonPrimitive ?: return null
+        if (p is JsonNull) return null
+        if (!p.isString) p.content.toLongOrNull()?.let { return it }
+        return p.doubleOrNull?.takeIf { it.isFinite() }?.toLong()
+    }
+
+    override fun serialize(encoder: Encoder, value: Long?) {
+        if (value == null) encoder.encodeNull() else encoder.encodeLong(value)
     }
 }
 
