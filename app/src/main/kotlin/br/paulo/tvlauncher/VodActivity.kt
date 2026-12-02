@@ -133,11 +133,11 @@ class VodActivity : Activity() {
     companion object {
         /** Códigos ISO 639-2 que não dizem idioma: indefinido, vários, sem fala, outros. */
         private val SEM_IDIOMA = setOf("und", "mul", "zxx", "mis")
-        internal const val EXTRA_FONTE = "fonte"
-        private const val EXTRA_ID = "id"
-        private const val EXTRA_EXT = "ext"
-        internal const val EXTRA_TITULO = "titulo"
-        private const val EXTRA_TIPO = "tipo"
+        internal const val EXTRA_FONTE = TvScreens.VOD_EXTRA_SOURCE
+        private const val EXTRA_ID = TvScreens.VOD_EXTRA_ID
+        private const val EXTRA_EXT = TvScreens.VOD_EXTRA_EXT
+        internal const val EXTRA_TITULO = TvScreens.VOD_EXTRA_TITLE
+        private const val EXTRA_TIPO = TvScreens.VOD_EXTRA_TYPE
         private const val EXTRA_URL = "url"
         private const val EXTRA_CHAVE_POS = "chave_pos"     // addons: a posição guardada por esta chave, não pelo endereço
         private const val EXTRA_CABECALHOS = "cabecalhos"   // addons: User-Agent/Referer que o addon pediu
@@ -253,12 +253,9 @@ class VodActivity : Activity() {
             act.startActivityForResult(extra(comBusca(intent(act, tipo, fonteId, id, extensao, titulo, doComeco).putExtra(EXTRA_IDIOMA, chaveIdioma), busca)), codigo)
         }
 
+        /** Um construtor só para o pedido do título (TvScreens.vodIntent): o VodTv, no :system, abre pelo mesmo. */
         private fun intent(ctx: Context, tipo: String, fonteId: String, id: String, extensao: String, titulo: String, doComeco: Boolean) =
-            Intent(ctx, VodActivity::class.java)
-                .putExtra(EXTRA_TIPO, tipo).putExtra(EXTRA_FONTE, fonteId).putExtra(EXTRA_ID, id)
-                .putExtra(EXTRA_EXT, extensao).putExtra(EXTRA_TITULO, titulo).putExtra("do_comeco", doComeco)
-                // Aberto de fora de uma tela (pedido do catálogo de ações, 14/11/2026): o Android exige tarefa nova.
-                .apply { if (ctx !is Activity) addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
+            TvScreens.vodIntent(ctx, tipo, fonteId, id, extensao, titulo, doComeco)
 
         /**
          * Trailer no app do YouTube (11/11/2026; 18/11/2026: TrailerTv). Aceita qualquer forma de link do YouTube
@@ -518,7 +515,7 @@ class VodActivity : Activity() {
             // Ideia 21: tamanho da legenda escolhido no ▼ (vale para todos os vídeos).
             val tamLeg = FimDoVideo.tamanhoLegenda(getSharedPreferences(Prefs.PLAYER, MODE_PRIVATE).getInt("legenda_sp", FimDoVideo.LEGENDA_PADRAO))
             val pos = intent.getLongExtra("inicio_ms", -1L).takeIf { it >= 0 }
-                ?: if (intent.getBooleanExtra("do_comeco", false)) 0L else Vod.inicio(PlayerArmazem.posicoes(this)[chave], episodio = tipo == TIPO_EPISODIO)
+                ?: if (intent.getBooleanExtra(TvScreens.VOD_EXTRA_FROM_START, false)) 0L else Vod.inicio(PlayerArmazem.posicoes(this)[chave], episodio = tipo == TIPO_EPISODIO)
             val ab = if (serie) AberturaSerie.deTexto(getSharedPreferences(Prefs.PLAYER, MODE_PRIVATE)
                 .getString(AberturaSerie.chave(chaveIdioma), null)) else null
             tela.post {
@@ -1292,7 +1289,7 @@ class VodActivity : Activity() {
             .putExtra(EXTRA_EXT, intent.getStringExtra(EXTRA_ALT_EXT).orEmpty())
             .putExtra(EXTRA_TITULO, intent.getStringExtra(EXTRA_ALT_TITULO).orEmpty())
             .putExtra(EXTRA_LEG_VERSAO, v.name)
-            .putExtra("inicio_ms", pos).putExtra("do_comeco", false)
+            .putExtra("inicio_ms", pos).putExtra(TvScreens.VOD_EXTRA_FROM_START, false)
             .putExtra(EXTRA_ALT_FONTE, intent.getStringExtra(EXTRA_FONTE).orEmpty()).putExtra(EXTRA_ALT_ID, intent.getStringExtra(EXTRA_ID).orEmpty())
             .putExtra(EXTRA_ALT_EXT, intent.getStringExtra(EXTRA_EXT).orEmpty())
             .putExtra(EXTRA_ALT_TITULO, intent.getStringExtra(EXTRA_TITULO).orEmpty()).putExtra(EXTRA_ALT_VERSAO, atual.name)

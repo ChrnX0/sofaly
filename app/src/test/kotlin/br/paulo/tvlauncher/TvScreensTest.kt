@@ -76,5 +76,10 @@ class TvScreensTest {
         assertEquals(PlayerActivity.EXTRA_CANAL, TvScreens.PLAYER_EXTRA_CHANNEL)
         assertEquals(ConfirmarIaActivity.EXTRA_ID, TvScreens.CONFIRM_AI_EXTRA_ID)
         assertEquals("pedido_ia", TvScreens.CONFIRM_AI_EXTRA_ID)   // vai em notificações já postadas: nunca mudar
+        assertEquals(VodActivity.EXTRA_FONTE, TvScreens.VOD_EXTRA_SOURCE)
+        assertEquals(VodActivity.EXTRA_TITULO, TvScreens.VOD_EXTRA_TITLE)
+        // Os nomes dos extras do player vão em atalhos e notificações: nunca mudar.
+        assertEquals(listOf("tipo", "fonte", "id", "ext", "titulo", "do_comeco"), listOf(TvScreens.VOD_EXTRA_TYPE,
+            TvScreens.VOD_EXTRA_SOURCE, TvScreens.VOD_EXTRA_ID, TvScreens.VOD_EXTRA_EXT, TvScreens.VOD_EXTRA_TITLE, TvScreens.VOD_EXTRA_FROM_START))
     }
 }
