@@ -191,6 +191,9 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         setTextColor(cor)
         maxLines = 1
         includeFontPadding = false
+        // A linha tem 32 dp fixos: com a fonte reserva do japonês/coreano a linha media 71 px numa caixa de 64 e a TextView
+        // cortava o próprio desenho (TelasTest em ja/ko, 02/12/2026). A altura da linha passa a ser a da fonte do app.
+        isFallbackLineSpacing = false
         setShadowLayer(dp(10f), 0f, dp(1f), 0x8C000000.toInt())
     }
 

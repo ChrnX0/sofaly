@@ -12,7 +12,7 @@
     <string name="extras_desligado">pois</string>
     <string name="extras_JANELA_OTA">Järjestelmäpäivitykset vain yöllä (klo 3–5)</string>
     <string name="extras_TRAVAR_CRITICOS">Estä \"Pakota lopetus\" ja \"Tyhjennä tiedot\" launcherilta ja VPN:ltä</string>
-    <string name="extras_PIN_HOME">Kysy PIN-koodia HOME-sovelluksen vaihtamiseen</string>
+    <string name="extras_PIN_HOME">PIN HOME-sovelluksen vaihtoon</string>
     <string name="extras_FILTRO_NOTURNO">Yösuodatin (lämpimämpi näyttö)</string>
     <string name="extras_COR_DO_FUNDO">Korostusväri taustakuvasta (Galleria-teema)</string>
     <string name="extras_DEBLOAT_POS_OTA">Tee sovellusten siivous uudelleen järjestelmäpäivityksen jälkeen</string>
