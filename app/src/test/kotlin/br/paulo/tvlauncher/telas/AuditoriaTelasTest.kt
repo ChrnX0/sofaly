@@ -42,9 +42,15 @@ import org.robolectric.annotation.GraphicsMode
  *  - GRADE DE 4 dp: margens e paddings que não são múltiplos de 4 dp.
  *  - QUASE ALINHADO: dois textos cujas bordas esquerdas ficam a 1-3 dp uma da outra (parece erro, não intenção).
  *  - FOCO: elemento com foco menor que 32 dp de altura (alvo difícil de ver), e se alguém tem o foco ao abrir.
+ *  - FOCO INVISÍVEL (acessibilidade, 02/12/2026): passa o foco por até [MAX_FOCO] focáveis de cada tela e compara a foto
+ *    da área de cada um com e sem foco; quase nenhum ponto mudou = quem usa o controle não vê onde está.
+ *  - SEM NOME PARA O TALKBACK (02/12/2026): focável sem texto, sem descrição e sem filho com texto. O leitor de tela
+ *    diz só "botão" (ou nada).
+ *  - TEMAS (02/12/2026): o mesmo pente nos 4 temas do sistema ([SystemLook]): o português roda no tema de fábrica (Vidro
+ *    colorido) e os testes tema* rodam Vidro, Azulejos e Aconchego, porque a caixa e o foco mudam de cor com o tema.
  *
  * Grava app/build/telas/auditoria-<idioma>.json e .md. Roda só com -Ptelas -Pauditoria (o CI das telas passa os dois).
- * REPROVA (auditoria 27/11/2026, padrão visual do Paulo) só CONTRASTE e LETRA PEQUENA, menos o que estiver em
+ * REPROVA (auditoria 27/11/2026, padrão visual do Paulo) CONTRASTE, LETRA PEQUENA, FOCO INVISÍVEL e SEM NOME (02/12/2026), menos o que estiver em
  * app/src/test/telas/padrao-excecoes.txt com o motivo. As outras regras continuam só no relatório. O painel e o site
  * têm a mesma checagem no navegador (scripts/padrao-visual.mjs).
  */
@@ -55,17 +61,36 @@ import org.robolectric.annotation.GraphicsMode
 class AuditoriaTelasTest {
     private val saida = File("build/telas/auditoria")
 
+    /** O tema fica em variáveis estáticas: o próximo teste da mesma caixa de areia começa no de fábrica. */
+    @org.junit.After fun voltarTema() {
+        br.paulo.tvlauncher.settings.SystemLook.atual = br.paulo.tvlauncher.settings.SystemLook.PADRAO
+        br.paulo.tvlauncher.settings.FocusStyle.atual = br.paulo.tvlauncher.settings.SystemLook.PADRAO.focoPadrao
+    }
+
     @Config(qualifiers = "pt-w960dp-h540dp-land-television-xhdpi")
     @Test fun portugues() = auditar("pt")
 
     @Config(qualifiers = "en-w960dp-h540dp-land-television-xhdpi")
     @Test fun ingles() = auditar("en")
 
-    private fun auditar(idioma: String) {
+    // Os outros 3 temas do sistema (o português acima roda o de fábrica, Vidro colorido).
+    @Config(qualifiers = "pt-w960dp-h540dp-land-television-xhdpi")
+    @Test fun temaVidro() = auditar("pt", br.paulo.tvlauncher.settings.SystemLook.GLASS)
+
+    @Config(qualifiers = "pt-w960dp-h540dp-land-television-xhdpi")
+    @Test fun temaAzulejos() = auditar("pt", br.paulo.tvlauncher.settings.SystemLook.TILES)
+
+    @Config(qualifiers = "pt-w960dp-h540dp-land-television-xhdpi")
+    @Test fun temaAconchego() = auditar("pt", br.paulo.tvlauncher.settings.SystemLook.COZY)
+
+    private fun auditar(idioma0: String, tema: br.paulo.tvlauncher.settings.SystemLook? = null) {
         assumeTrue(System.getProperty("telas.auditoria") == "true")
         InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
         saida.mkdirs()
         val app = RuntimeEnvironment.getApplication()
+        if (tema != null) br.paulo.tvlauncher.settings.SystemLook.gravar(app, tema)
+        // O nome do tema entra no "idioma" do relatório e da exceção (pt-TILES/Tela: ...).
+        val idioma = if (tema == null) idioma0 else "$idioma0-${tema.name}"
         br.paulo.tvlauncher.home.SplashOverlay.setEnabled(app, false)
         val pm = app.packageManager
         val atividades = pm.getPackageInfo(app.packageName, PackageManager.GET_ACTIVITIES).activities.orEmpty()
@@ -95,7 +120,7 @@ class AuditoriaTelasTest {
             md.append('\n')
             for (i in 0 until achados.length()) {
                 val linha = "$idioma/$curto: " + achados.getString(i)
-                if ((linha.contains(": CONTRASTE ") || linha.contains(": LETRA PEQUENA ")) && excecoes.none { it.containsMatchIn(linha) })
+                if (REPROVAM.any { linha.contains(": $it") } && excecoes.none { it.containsMatchIn(linha) })
                     reprovados += linha
             }
         }
@@ -103,7 +128,7 @@ class AuditoriaTelasTest {
         for (n in naoAbriu) md.append("- ").append(n).append('\n')
         File(saida, "auditoria-$idioma.json").writeText(tudo.toString(1))
         File(saida, "auditoria-$idioma.md").writeText(md.toString())
-        org.junit.Assert.assertTrue("Fora do padrão visual (contraste WCAG AA ou letra < 14 sp). Corrija a tela ou, se for de " +
+        org.junit.Assert.assertTrue("Fora do padrão visual (contraste WCAG AA, letra < 14 sp, foco invisível ou sem nome para o TalkBack). Corrija a tela ou, se for de " +
             "propósito, ponha uma regex com o motivo em app/src/test/telas/padrao-excecoes.txt:\n" + reprovados.joinToString("\n"),
             reprovados.isEmpty())
     }
@@ -194,9 +219,70 @@ class AuditoriaTelasTest {
         }
         if (raiz.findFocus() == null && focaveis.isNotEmpty()) achados += "SEM FOCO AO ABRIR: o controle não sabe onde começa"
         val foco = raiz.findFocus() != null
+        // TalkBack: o que o leitor de tela fala ao chegar em cada focável.
+        for ((v, r) in focaveis) if (nomeFalado(v).isBlank())
+            achados += "SEM NOME PARA O TALKBACK ${v.javaClass.simpleName} em ${caixa(r, dp)} (sem texto nem contentDescription)"
+        achados += focoInvisivel(raiz, focaveis.map { it.first }, dp)
         a.finish()
         return JSONObject().put("textos", textos.size).put("focaveis", focaveis.size).put("foco", foco)
             .put("tamanhos", JSONArray(tamanhos.toList())).put("achados", JSONArray(achados))
+    }
+
+    /** O que o TalkBack fala num focável: a descrição, o texto, ou o texto dos filhos (ele lê o grupo inteiro). */
+    private fun nomeFalado(v: View): String {
+        v.contentDescription?.takeIf { it.isNotBlank() }?.let { return it.toString() }
+        (v as? TextView)?.text?.takeIf { it.isNotBlank() }?.let { return it.toString() }
+        if (v is ViewGroup) for (i in 0 until v.childCount) {
+            val f = v.getChildAt(i)
+            if (f.visibility == View.VISIBLE) nomeFalado(f).takeIf { it.isNotBlank() }?.let { return it }
+        }
+        return ""
+    }
+
+    /**
+     * Passa o foco por até [MAX_FOCO] focáveis e conta quantos pontos da área de cada um (com folga de 6 dp para o anel
+     * de fora) mudam entre "sem foco" e "com foco". Menos de [MIN_PONTOS_FOCO] pontos = foco invisível. Se a lista
+     * rolou ao trocar o foco, a área mudou de lugar e aquele item não é medido.
+     */
+    private fun focoInvisivel(raiz: View, focaveis: List<View>, dp: Float): List<String> {
+        val alvos = focaveis.filter { it.isFocusable && it.isEnabled }.take(MAX_FOCO)
+        if (alvos.size < 2) return emptyList()
+        fun foto(): Bitmap {
+            org.robolectric.shadows.ShadowLooper.idleMainLooper(500, java.util.concurrent.TimeUnit.MILLISECONDS)
+            return Bitmap.createBitmap(raiz.width, raiz.height, Bitmap.Config.ARGB_8888).also { raiz.draw(Canvas(it)) }
+        }
+        val folga = (6 * dp).roundToInt()
+        val achados = mutableListOf<String>()
+        alvos[1].requestFocus()
+        var anterior = foto()
+        for (v in alvos) {
+            val antes = Rect(); if (!v.getGlobalVisibleRect(antes)) continue
+            if (!v.requestFocus() || !v.isFocused) continue
+            val agora = foto()
+            val depois = Rect(); v.getGlobalVisibleRect(depois)
+            if (antes == depois) {
+                val area = Rect(antes.left - folga, antes.top - folga, antes.right + folga, antes.bottom + folga)
+                area.intersect(0, 0, agora.width, agora.height)
+                var mudou = 0
+                if (area.width() > 0 && area.height() > 0) {
+                    val n = area.width() * area.height()
+                    val pa = IntArray(n).also { agora.getPixels(it, 0, area.width(), area.left, area.top, area.width(), area.height()) }
+                    val pb = IntArray(n).also { anterior.getPixels(it, 0, area.width(), area.left, area.top, area.width(), area.height()) }
+                    for (i in 0 until n) {
+                        val p = pa[i]; val q = pb[i]
+                        val d = maxOf(abs(Color.red(p) - Color.red(q)), abs(Color.green(p) - Color.green(q)), abs(Color.blue(p) - Color.blue(q)))
+                        if (d > 24) mudou++
+                    }
+                }
+                if (mudou < MIN_PONTOS_FOCO) {
+                    val nome = nomeFalado(v).replace('\n', ' ').take(30).ifBlank { v.javaClass.simpleName }
+                    achados += "FOCO INVISÍVEL \"$nome\" em ${caixa(antes, dp)}: $mudou pontos mudam com o foco"
+                }
+            }
+            anterior.recycle(); anterior = agora
+        }
+        anterior.recycle()
+        return achados
     }
 
     private fun caixa(r: Rect, dp: Float) = "(${(r.left / dp).roundToInt()},${(r.top / dp).roundToInt()})-(${(r.right / dp).roundToInt()},${(r.bottom / dp).roundToInt()}) dp"
@@ -242,6 +328,13 @@ class AuditoriaTelasTest {
     }
 
     companion object {
+        /** Os achados que reprovam o teste (o resto fica só no relatório). */
+        private val REPROVAM = listOf("CONTRASTE ", "LETRA PEQUENA ", "FOCO INVISÍVEL ", "SEM NOME PARA O TALKBACK ")
+        /** Quantos focáveis de cada tela recebem o foco na medida (o resto da lista usa o mesmo desenho). */
+        private const val MAX_FOCO = 10
+        /** Menos pontos que isso mudando com o foco = invisível (2x: 150 pontos são ~37 dp², um risco de 1 dp por 37 dp). */
+        private const val MIN_PONTOS_FOCO = 150
+
         /**
          * O tamanho que a tela mostra: onde o texto usa AbsoluteSizeSpan (título e detalhe na mesma linha, como Cenas,
          * Rotinas, Teclas e Diagnóstico), vale o menor span; o tamanho base do TextView (14 sp, nunca definido) não
