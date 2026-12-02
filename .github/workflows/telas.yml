@@ -68,9 +68,30 @@ jobs:
           restore-keys: robolectric-
 
       - name: Desenhar e conferir as telas
+        # 02/12/2026: dois runs travaram calados até os 25 min do job e o log não dizia em qual teste. Este passo para aos
+        # 21 min (sobra tempo para os passos "always" abaixo) e, aos 17 min, um vigia grava a pilha das threads dos
+        # executores de teste (jstack) em app/build/telas/pilha-travada.txt, que vai para o log e para o artefato.
+        timeout-minutes: 21
         run: |
           chmod +x gradlew
+          mkdir -p app/build/telas
+          ( sleep 1020
+            for p in $(jps -l | awk '/GradleWorkerMain|worker.org.gradle.process/ {print $1}'); do
+              echo "=== jstack $p ($(date -u +%H:%M:%S))"; jstack "$p"
+            done ) > app/build/telas/pilha-travada.txt 2>&1 &
+          vigia=$!
+          set +e
           ./gradlew :app:testReleaseUnitTest -Ptelas -Pauditoria --no-daemon   # -Pauditoria: contraste e letra de TODAS as telas (27/11/2026)
+          rc=$?
+          kill "$vigia" 2>/dev/null; pkill -P "$vigia" 2>/dev/null
+          [ -s app/build/telas/pilha-travada.txt ] || rm -f app/build/telas/pilha-travada.txt
+          exit $rc
+
+      - name: Pilha dos testes (se travou)
+        if: always()
+        run: |
+          f=app/build/telas/pilha-travada.txt
+          if [ -s "$f" ]; then grep -n -B2 -A40 '"Test worker"\|Test worker' "$f" | head -400; else echo "Sem pilha: o teste não passou de 17 min."; fi
 
       - name: Resumo
         if: always()

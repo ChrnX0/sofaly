@@ -1,6 +1,8 @@
 package br.paulo.tvlauncher.privilege
 
 import br.paulo.tvlauncher.AppIdentity
+import br.paulo.tvlauncher.TvOwner
+import br.paulo.tvlauncher.TvShell
 import android.app.admin.DevicePolicyManager
 import android.app.admin.SystemUpdatePolicy
 import android.content.Context
@@ -13,7 +15,8 @@ import br.paulo.tvlauncher.settings.Extras
 
 /**
  * Poderes do Device Owner que o launcher ainda não usava (pesquisa de 10/11/2026, ideias D e O). Chamado por
- * [PrivilegioDO.aplicar], fora da thread da tela. Cada um é idempotente e respeita a chave em [Extras].
+ * PrivilegioDO.aplicar, fora da thread da tela. Cada um é idempotente e respeita a chave em [Extras]. Dono e shell
+ * pelos ganchos do :core (TvOwner, TvShell), com o PrivilegioDO e o GuardiaoShizuku por trás (refatoração G, 02/12/2026).
  *
  * - Janela de atualização: li em https://developer.android.com/work/dpc/system-updates. Com a política "windowed",
  *   o sistema só instala atualização dentro da janela (aqui 3h às 5h). NÃO usamos "adiar 30 dias": atrasaria correção
@@ -31,9 +34,9 @@ object ExtrasDO {
     private fun admin(ctx: Context) = AppIdentity.admin(ctx)
 
     fun aplicar(ctx: Context) {
-        if (!PrivilegioDO.somosDonos(ctx)) {
+        if (!TvOwner.isOwner(ctx)) {
             // Sem dono, a trava vai pelo shell próprio (TravaSemDono): pede ao guardião para agir já, sem esperar 10 min.
-            if (TravaSemDono.falta(ctx)) GuardiaoShizuku.garantir(ctx, "trava sem dono")
+            if (TravaSemDono.falta(ctx)) TvShell.ensure(ctx, "trava sem dono")
             return
         }
         janelaOta(ctx, Extras.ligado(ctx, Extras.Chave.JANELA_OTA))
@@ -61,7 +64,7 @@ object ExtrasDO {
 
     /** Há atualização do sistema esperando a janela? (null = não, ou não deu para saber). Usado na tela de extras. */
     fun atualizacaoPendente(ctx: Context): Long? = try {
-        if (!PrivilegioDO.somosDonos(ctx)) null else dpm(ctx).getPendingSystemUpdate(admin(ctx))?.receivedTime
+        if (!TvOwner.isOwner(ctx)) null else dpm(ctx).getPendingSystemUpdate(admin(ctx))?.receivedTime
     } catch (e: Exception) { null }
 
     /** Pacotes que não podem ser parados nem limpos pelas Configurações: o launcher e a VPN fixa, se houver. */
@@ -71,7 +74,7 @@ object ExtrasDO {
     fun travarCriticos(ctx: Context, ligar: Boolean) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
         try {
-            val lista = if (ligar) pacotesCriticos(ctx.packageName, PrivilegioDO.vpnFixada(ctx)) else emptyList()
+            val lista = if (ligar) pacotesCriticos(ctx.packageName, TvOwner.pinnedVpn(ctx)) else emptyList()
             if (dpm(ctx).getUserControlDisabledPackages(admin(ctx)).toSet() != lista.toSet()) {
                 dpm(ctx).setUserControlDisabledPackages(admin(ctx), lista)
                 Log.i(TAG, "apps travados contra parar/limpar: $lista")
