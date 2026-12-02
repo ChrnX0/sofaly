@@ -351,8 +351,20 @@ object SofyLessons {
      * sumiram depois da compilação. Essas rodadas medem a versão ainda crua, não a HOME, e sujariam a base. Depois de 24 h
      * valem de qualquer jeito (TV sem shell nunca compila do nosso jeito; o Android compila na manutenção dele).
      */
-    fun roundCounts(aot: String, sinceUpdateMs: Long): Boolean =
-        aot == "running" || aot == "unknown" || sinceUpdateMs >= FRESH_INSTALL_MS
+    fun roundCounts(aot: String, sinceUpdateMs: Long, sinceTvOnMs: Long = Long.MAX_VALUE): Boolean =
+        sinceTvOnMs >= TV_WAKE_QUIET_MS && (aot == "running" || aot == "unknown" || sinceUpdateMs >= FRESH_INSTALL_MS)
+
+    /**
+     * A TV que acabou de ligar está com a memória e o disco frios: a HOME desenha lenta nos primeiros minutos mesmo sem defeito
+     * (Sala 02/12: 24% e 32% de quadros lentos 42 s e 78 s depois do `tv_ligou`, e as trocas de mundo 9 min depois; 3 lições
+     * falsas com o AOT já rodando). As rodadas desse começo não entram nas lições de lentidão.
+     */
+    const val TV_WAKE_QUIET_MS = 15 * 60_000L
+
+    /** Há quanto tempo a TV ligou, pelo último `tv_ligou` do barramento; sem registro, Long.MAX_VALUE (conta). */
+    fun sinceTvOn(events: List<SofyBus.Event>, now: Long): Long =
+        events.filter { it.source == SofyBus.Source.HOUSE && it.kind == "tv_ligou" && it.at <= now }
+            .minOfOrNull { now - it.at } ?: Long.MAX_VALUE
 
     const val FRESH_INSTALL_MS = 24 * 3_600_000L
 
