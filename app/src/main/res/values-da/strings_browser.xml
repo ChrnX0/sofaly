@@ -25,6 +25,7 @@
     <string name="browser_kids_pin">Forældre-pinkode til at tillade webstedet</string>
     <string name="browser_insecure">Ikke sikker · %1$s</string>
     <string name="browser_ssl_error">%1$s: ugyldigt certifikat, siden er blokeret</string>
+    <string name="browser_page_crashed">%1$s holdt op med at virke (for tung til tv\'et)</string>
     <string name="browser_send_phone">Send til telefonen</string>
     <string name="browser_send_phone_msg">Ret telefonens kamera mod koden for at åbne %1$s der.</string>
     <string name="browser_send_phone_none">Åbn en webside først</string>

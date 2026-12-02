@@ -25,6 +25,7 @@
     <string name="browser_kids_pin">Föräldrars PIN för att tillåta webbplatsen</string>
     <string name="browser_insecure">Inte säker · %1$s</string>
     <string name="browser_ssl_error">%1$s: ogiltigt certifikat, sidan blockerad</string>
+    <string name="browser_page_crashed">%1$s slutade fungera (för tung för tv:n)</string>
     <string name="browser_send_phone">Skicka till mobilen</string>
     <string name="browser_send_phone_msg">Rikta mobilens kamera mot koden för att öppna %1$s där.</string>
     <string name="browser_send_phone_none">Öppna en webbsida först</string>

@@ -70,4 +70,39 @@ class BrowserTabsTest {
         s = BrowserTabs.open(s, b)!!
         assertTrue(s.tabs.map { it.id }.toSet().size == s.tabs.size); assertEquals(3, s.activeId)
     }
+
+    // ---- guardar e voltar (onSaveInstanceState), achado F4
+
+    @Test fun jsonIdaEVoltaMantemAbasAtivaEProximoId() {
+        var s = BrowserTabs.open(BrowserTabs.start(a), b)!!
+        s = BrowserTabs.update(s, b, "Brasil – Wikipédia")
+        s = BrowserTabs.select(s, 1)
+        s = BrowserTabs.close(BrowserTabs.open(s, a)!!, 3)
+        val volta = BrowserTabs.fromJson(BrowserTabs.toJson(s))
+        assertEquals(s, volta)
+        assertEquals(4, volta!!.nextId)   // id fechado não volta depois de recriar a tela
+    }
+
+    @Test fun jsonEstragadoOuIncoerenteViraNull() {
+        assertNull(BrowserTabs.fromJson(null))
+        assertNull(BrowserTabs.fromJson(""))
+        assertNull(BrowserTabs.fromJson("{oi"))
+        assertNull(BrowserTabs.fromJson("""{"active":1,"next":2,"tabs":[]}"""))
+        assertNull(BrowserTabs.fromJson("""{"active":9,"next":2,"tabs":[{"id":1,"url":"$a","title":"g1"}]}"""))
+        assertNull(BrowserTabs.fromJson("""{"active":1,"next":3,"tabs":[{"id":1,"url":"$a"},{"id":1,"url":"$b"}]}"""))
+        assertNull(BrowserTabs.fromJson("""{"active":1,"next":2,"tabs":[{"id":1,"url":"javascript:alert(1)","title":"x"}]}"""))
+    }
+
+    @Test fun jsonSemProximoOuComProximoBaixoCorrige() {
+        val s = BrowserTabs.fromJson("""{"active":5,"next":1,"tabs":[{"id":5,"url":"$a","title":""}]}""")!!
+        assertEquals(6, s.nextId)
+        assertEquals("g1.globo.com", s.active.title)   // título vazio vira o nome do site
+    }
+
+    @Test fun jsonComMaisQueOMaximoFicaNasPrimeiras() {
+        val abas = (1..BrowserTabs.MAX + 2).joinToString(",") { """{"id":$it,"url":"$a","title":"t$it"}""" }
+        val s = BrowserTabs.fromJson("""{"active":1,"next":99,"tabs":[$abas]}""")!!
+        assertEquals(BrowserTabs.MAX, s.tabs.size)
+        assertTrue(s.tabs.all { it.id <= BrowserTabs.MAX })
+    }
 }

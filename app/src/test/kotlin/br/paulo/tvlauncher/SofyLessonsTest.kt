@@ -310,7 +310,17 @@ class SofyLessonsTest {
 
     @Test fun navegadorAvisaPeloBarramento() {
         val e = listOf(SofyBus.Event(5L, SofyBus.Source.SOFY, "browser_memory_high", false),
-            SofyBus.Event(6L, SofyBus.Source.SOFY, "browser_second_screen", false))
-        assertEquals(listOf(5L to Lesson.BROWSER_MEMORY_HIGH, 6L to Lesson.BROWSER_SECOND_SCREEN), SofyLessons.busLessons(e))
+            SofyBus.Event(6L, SofyBus.Source.SOFY, "browser_second_screen", false),
+            SofyBus.Event(7L, SofyBus.Source.SOFY, "browser_renderer_gone", false))
+        assertEquals(listOf(5L to Lesson.BROWSER_MEMORY_HIGH, 6L to Lesson.BROWSER_SECOND_SCREEN, 7L to Lesson.BROWSER_RENDERER_GONE),
+            SofyLessons.busLessons(e))
+    }
+
+    @Test fun quedaDoRenderizadorViraLicao() {
+        // Revisão 02/12/2026: o :browser avisava "browser_renderer_gone" e nada virava lição.
+        assertEquals(Lesson.BROWSER_RENDERER_GONE, SofyLessons.BUS_LESSONS["browser_renderer_gone"])
+        // Só vale vindo da Sofy: o mesmo nome vindo do aparelho não é lição.
+        assertEquals(emptyList<Pair<Long, Lesson>>(),
+            SofyLessons.busLessons(listOf(SofyBus.Event(1L, SofyBus.Source.DEVICE, "browser_renderer_gone", false))))
     }
 }
