@@ -25,7 +25,8 @@ import org.robolectric.shadows.ShadowLooper
 /**
  * O player de podcast em tela cheia (18/11/2026): abre com um episódio pela metade (a posição guardada já aparece na
  * barra), anda pelos três andares com as setas e tira foto de cada um (app/build/telas/podcast-player-*.png).
- * Confere letra mínima, nada cortado, nada por cima de outro texto e o foco na tela ([MedirTela]).
+ * Confere letra mínima, nada cortado, nada por cima de outro texto e o foco na tela ([MedirTela]), e a régua de
+ * acessibilidade da [AuditoriaTelasTest] com o episódio tocando: contraste sobre a capa e o que o TalkBack fala (02/12/2026).
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -68,14 +69,26 @@ class PodcastPlayerScreenTest {
         assertFalse("a tela não pode sair sozinha", a.isFinishing)
 
         val problemas = mutableListOf<String>()
+        val falas = mutableListOf<String>()
+        fun acessivel(nome: String) {
+            val r = AuditoriaTelasTest.medirAberta(a, null, moverFoco = false).getJSONArray("achados")
+            for (k in 0 until r.length()) r.getString(k).takeIf { f -> AuditoriaTelasTest.REPROVAM.any { f.startsWith(it) } }?.let { problemas += "$nome: $it" }
+            falas += a.window.decorView.findFocus()?.contentDescription?.toString().orEmpty()
+        }
         problemas += MedirTela.medir(a, "player-tocando", "podcast-player-$lingua-1-tocando", 14f, cartao = true)
+        acessivel("player-tocando")
         repeat(4) { tecla(a, KeyEvent.KEYCODE_DPAD_RIGHT) }   // −15 s, ⏯, +30 s, velocidade, silêncio → timer
         problemas += MedirTela.medir(a, "player-timer", "podcast-player-$lingua-2-timer", 14f, cartao = true)
+        acessivel("player-timer")
         tecla(a, KeyEvent.KEYCODE_DPAD_UP)
         problemas += MedirTela.medir(a, "player-barra", "podcast-player-$lingua-3-barra", 14f, cartao = true)
+        acessivel("player-barra")
         tecla(a, KeyEvent.KEYCODE_DPAD_DOWN); tecla(a, KeyEvent.KEYCODE_DPAD_DOWN)
         tecla(a, KeyEvent.KEYCODE_DPAD_RIGHT)
         problemas += MedirTela.medir(a, "player-a-seguir", "podcast-player-$lingua-4-a-seguir", 14f, cartao = true)
+        acessivel("player-a-seguir")
+        // O leitor de tela fala o título do episódio em cada andar (a raiz guarda o foco e diz o que está escolhido).
+        assertTrue("o TalkBack precisa dizer o episódio em cada andar: $falas", falas.all { it.contains(titulo.take(20)) })
         // VOLTAR fecha a fila sem sair do player
         tecla(a, KeyEvent.KEYCODE_BACK)
         assertFalse("VOLTAR com a fila aberta só fecha a fila", a.isFinishing)
