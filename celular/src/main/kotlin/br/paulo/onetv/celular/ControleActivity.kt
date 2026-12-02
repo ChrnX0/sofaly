@@ -131,9 +131,21 @@ class ControleActivity : Activity() {
     private fun areaDeslizar(): View = FrameLayout(this).apply {
         background = Visual.cartao(context)
         contentDescription = getString(R.string.cel_ctrl_area)
-        addView(TextView(context).apply {
-            text = getString(R.string.cel_ctrl_area); setTextColor(Visual.TEXTO_2); textSize = 16f; gravity = Gravity.CENTER
-        }, FrameLayout.LayoutParams(-1, -1))
+        // Sem texto no meio ("deslize ou toque aqui" era dica de gesto, e dicas saíram de tudo: Paulo, 26/11/2026). No lugar,
+        // como o trackpad do controle da Apple TV e do Google TV: um círculo claro aparece sob o dedo e some, e é ele que
+        // mostra que a área responde. O nome continua para o leitor de tela (contentDescription acima).
+        val marca = View(context).apply {
+            background = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.OVAL; setColor(Visual.TEXTO)
+            }
+            alpha = 0f; isClickable = false; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }
+        addView(marca, FrameLayout.LayoutParams(dp(56), dp(56)))
+        fun mostrarMarca(x: Float, y: Float, ate: Float) {
+            marca.animate().cancel()
+            marca.x = x - dp(28); marca.y = y - dp(28)
+            marca.alpha = ate; marca.scaleX = 1f; marca.scaleY = 1f
+        }
         val gestos = GestureDetector(context, object : GestureDetector.SimpleOnGestureListener() {
             override fun onDown(e: MotionEvent) = true
             override fun onSingleTapUp(e: MotionEvent): Boolean { tecla("ok", this@apply); return true }
@@ -145,7 +157,16 @@ class ControleActivity : Activity() {
                 return true
             }
         })
-        setOnTouchListener { v, e -> if (e.action == MotionEvent.ACTION_UP) v.performClick(); gestos.onTouchEvent(e) }
+        setOnTouchListener { v, e ->
+            when (e.actionMasked) {
+                MotionEvent.ACTION_DOWN -> mostrarMarca(e.x, e.y, 0.18f)
+                MotionEvent.ACTION_MOVE -> { marca.x = e.x - dp(28); marca.y = e.y - dp(28) }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL ->
+                    marca.animate().alpha(0f).scaleX(1.4f).scaleY(1.4f).setDuration(220).start()
+            }
+            if (e.action == MotionEvent.ACTION_UP) v.performClick()
+            gestos.onTouchEvent(e)
+        }
     }
 
     /** Uma tecla: vibra na hora (resposta do dedo) e manda em segundo plano; erro aparece na linha de situação. */
