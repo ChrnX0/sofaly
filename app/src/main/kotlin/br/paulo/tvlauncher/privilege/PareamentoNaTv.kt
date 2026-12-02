@@ -324,12 +324,3 @@ object PareamentoNaTv {
     }
 }
 
-/**
- * Um código de pareamento entre os textos da tela: exatamente 6 dígitos (o Android pode separá-los com espaço). Só devolve
- * se houver UM candidato: com dois diferentes, melhor deixar a pessoa digitar do que parear com o errado. Fora do
- * PareamentoNaTv (que cria um Handler ao nascer) para o teste rodar no PC: CodigoPareamentoTest.
- */
-object CodigoPareamento {
-    fun achar(textos: List<String>): String? =
-        textos.map { it.replace(Regex("\\s"), "") }.filter { it.length == 6 && it.all(Char::isDigit) }.distinct().singleOrNull()
-}

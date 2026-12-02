@@ -46,6 +46,12 @@ object TvScreens {
     const val RETROSPECTIVE_RECEIVER = "RetrospectivaReceiver"
     val RECEIVERS = listOf(SHUTDOWN_RECEIVER, LISTEN_COMMAND_RECEIVER, ADGUARD_PAUSE_RECEIVER, RETROSPECTIVE_RECEIVER)
 
+    /** Serviços do manifesto, pelo mesmo nome de classe. O ouvinte de notificações (TvNotifications.component). */
+    const val NOTIFICATION_LISTENER = "OuvinteNotificacoes"
+    /** O serviço de acessibilidade (teclas do controle, HOME, vigia de janelas). */
+    const val ACCESSIBILITY_SERVICE = "AutorizaShizukuService"
+    val SERVICES = listOf(NOTIFICATION_LISTENER, ACCESSIBILITY_SERVICE)
+
     /** Extra da tela de Configurações: qual aba abre (ConfigLauncherActivity.EXTRA_ABA aponta para cá). */
     const val CONFIG_EXTRA_TAB = "aba"
     const val CONFIG_TAB_ACCOUNT = 1

@@ -11,10 +11,9 @@ import android.os.storage.StorageManager
 import android.util.Log
 import br.paulo.tvlauncher.AppIdentity
 import br.paulo.tvlauncher.Fundo
-import br.paulo.tvlauncher.PainelApps
+import br.paulo.tvlauncher.ProtectedApps
 import br.paulo.tvlauncher.home.AppStorage
 import br.paulo.tvlauncher.home.AppStorageRules
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 
 /**
  * Estado e ações da tela "Pen drive e armazenamento" (StorageActivity). A regra pura fica em StorageModeRules.kt.
@@ -138,7 +137,7 @@ object StorageMode {
         val ssm = ctx.getSystemService(StorageStatsManager::class.java)
         return pm.getInstalledApplications(0).mapNotNull { ai ->
             val pode = AppStorageRules.podeMover(ai.packageName, ctx.packageName, ai.flags and ApplicationInfo.FLAG_SYSTEM != 0,
-                PainelApps.protegido(ctx, ai.packageName) || AppIdentity.ours(ai.packageName))
+                ProtectedApps.isProtected(ctx, ai.packageName) || AppIdentity.ours(ai.packageName))
             if (!pode) return@mapNotNull null
             val bytes = try {
                 val s = ssm.queryStatsForPackage(ai.storageUuid, ai.packageName, Process.myUserHandle())

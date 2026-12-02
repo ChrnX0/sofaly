@@ -6,9 +6,9 @@ import android.content.Context
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.content.pm.PermissionInfo
-import br.paulo.tvlauncher.PainelApps
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
-import br.paulo.tvlauncher.privilege.PrivilegioDO
+import br.paulo.tvlauncher.ProtectedApps
+import br.paulo.tvlauncher.TvOwner
+import br.paulo.tvlauncher.TvShell
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -63,7 +63,7 @@ object PainelPermissoes {
             if (ESPECIAIS.any { it.permissao == nome }) { especiaisPedidas.add(nome); continue }
             val concedida = i < flags.size && flags[i] and PackageInfo.REQUESTED_PERMISSION_GRANTED != 0
             if (pi != null && perigosa(pi)) {
-                val politica = when (PrivilegioDO.estadoPermissao(ctx, pacote, nome)) {
+                val politica = when (TvOwner.permissionState(ctx, pacote, nome)) {
                     DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED -> "conceder"
                     DevicePolicyManager.PERMISSION_GRANT_STATE_DENIED -> "negar"
                     else -> "padrao"
@@ -83,7 +83,7 @@ object PainelPermissoes {
         }
         return JSONObject()
             .put("pacote", pacote)
-            .put("podeMudar", !PainelApps.protegido(ctx, pacote))
+            .put("podeMudar", !ProtectedApps.isProtected(ctx, pacote))
             .put("perigosas", perigosas)
             .put("especiais", especiais)
             .put("outras", outras)
@@ -109,7 +109,7 @@ object PainelPermissoes {
 
     /** Troca uma permissão perigosa. [acao] = conceder | negar | padrao. Devolve null se deu certo, ou o motivo. */
     fun mudar(ctx: Context, pacote: String, permissao: String, acao: String): String? {
-        if (PainelApps.protegido(ctx, pacote)) return "as permissões deste app não se mexem pelo painel (o sistema ou o launcher dependem dele)"
+        if (ProtectedApps.isProtected(ctx, pacote)) return "as permissões deste app não se mexem pelo painel (o sistema ou o launcher dependem dele)"
         val p = info(ctx, pacote) ?: return "app não encontrado"
         if (permissao !in (p.requestedPermissions ?: emptyArray())) return "o app não pede essa permissão"
         val pi = try { ctx.packageManager.getPermissionInfo(permissao, 0) } catch (e: PackageManager.NameNotFoundException) { null }
@@ -120,8 +120,8 @@ object PainelPermissoes {
             "padrao" -> DevicePolicyManager.PERMISSION_GRANT_STATE_DEFAULT
             else -> return "ação inválida"
         }
-        if (!PrivilegioDO.somosDonos(ctx)) return "o launcher não é mais o dono do aparelho (Device Owner)"
-        if (!PrivilegioDO.definirPermissao(ctx, pacote, permissao, estado))
+        if (!TvOwner.isOwner(ctx)) return "o launcher não é mais o dono do aparelho (Device Owner)"
+        if (!TvOwner.setPermission(ctx, pacote, permissao, estado))
             // Medido em outros aparelhos: o Android 12+ pode recusar conceder câmera/microfone/localização pelo admin.
             return "o Android recusou (algumas, como câmera e microfone, ele só deixa a pessoa conceder na TV)"
         return null
@@ -129,14 +129,14 @@ object PainelPermissoes {
 
     /** Troca um acesso especial pelo shell. [acao] = permitir | negar | padrao. Bloqueia até ~40 s. */
     fun mudarEspecial(ctx: Context, pacote: String, op: String, acao: String): String? {
-        if (PainelApps.protegido(ctx, pacote)) return "os acessos deste app não se mexem pelo painel (o sistema ou o launcher dependem dele)"
+        if (ProtectedApps.isProtected(ctx, pacote)) return "os acessos deste app não se mexem pelo painel (o sistema ou o launcher dependem dele)"
         if (!ChecagensPainel.pacoteValido(pacote)) return "pacote inválido"
         val e = ESPECIAIS.firstOrNull { it.opShell == op } ?: return "acesso desconhecido"
         val p = info(ctx, pacote) ?: return "app não encontrado"
         if (e.permissao !in (p.requestedPermissions ?: emptyArray())) return "o app não pede esse acesso"
         val modo = when (acao) { "permitir" -> "allow"; "negar" -> "ignore"; "padrao" -> "default"; else -> return "ação inválida" }
         // Tudo aqui veio de tabela fixa ou foi validado (pacote): o comando não tem nenhum texto livre do navegador.
-        GuardiaoShizuku.comando(ctx, "appops set --uid $pacote ${e.opShell} $modo")
+        TvShell.run(ctx, "appops set --uid $pacote ${e.opShell} $modo")
             ?: return "o shell do launcher não respondeu (a depuração sem fio está ligada?)"
         // Confere lendo de volta, em vez de confiar na saída do comando.
         val o = JSONObject()
@@ -151,7 +151,7 @@ object PainelPermissoes {
      * (MANAGE_EXTERNAL_STORAGE), que inclui os pen drives comuns. true = o app pede esse acesso e ainda não tem.
      */
     fun arquivosBloqueados(ctx: Context, pacote: String): Boolean {
-        if (PainelApps.protegido(ctx, pacote)) return false
+        if (ProtectedApps.isProtected(ctx, pacote)) return false
         val p = info(ctx, pacote) ?: return false
         if (ARQUIVOS !in (p.requestedPermissions ?: emptyArray())) return false
         val e = ESPECIAIS.first { it.permissao == ARQUIVOS }
@@ -163,7 +163,7 @@ object PainelPermissoes {
     /** Libera "todos os arquivos" (shell) e, se o app pede, a leitura comum (Device Owner, apps antigos). Bloqueia ~40 s. */
     fun liberarArquivos(ctx: Context, pacote: String): String? {
         val p = info(ctx, pacote) ?: return "app não encontrado"
-        if (LEITURA in (p.requestedPermissions ?: emptyArray()) && PrivilegioDO.somosDonos(ctx))
+        if (LEITURA in (p.requestedPermissions ?: emptyArray()) && TvOwner.isOwner(ctx))
             mudar(ctx, pacote, LEITURA, "conceder")   // melhor esforço: no Android 13+ ela nem vale mais
         return mudarEspecial(ctx, pacote, "MANAGE_EXTERNAL_STORAGE", "permitir")
     }

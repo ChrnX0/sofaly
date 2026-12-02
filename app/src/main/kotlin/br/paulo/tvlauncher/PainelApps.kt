@@ -47,15 +47,7 @@ object PainelApps {
      * o launcher do Google (o Gemini, a página de filme e o painel do Google dependem dele, ver Config.APPS_OCULTAR)
      * e os serviços do Google. Mais dois que mudam em tempo de execução: o teclado ativo e o app da VPN sempre ativa (a da casa, HomeVpn, ou outra).
      */
-    private val PROTEGIDOS_FIXOS = MenuApp.PROTEGIDOS_FIXOS   // a lista mora no MenuApp para os testes alcançarem
-
-    fun protegido(ctx: Context, pacote: String): Boolean {
-        if (pacote in PROTEGIDOS_FIXOS || pacote == ctx.packageName) return true
-        if (pacote == br.paulo.tvlauncher.privilege.PrivilegioDO.vpnFixada(ctx)) return true   // a VPN sempre ativa de fato
-        // Teclado ativo: "pacote/.Classe". Ocultar o teclado deixaria a TV sem como digitar.
-        val teclado = Settings.Secure.getString(ctx.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
-        return teclado != null && teclado.substringBefore('/') == pacote
-    }
+    fun protegido(ctx: Context, pacote: String): Boolean = ProtectedApps.isProtected(ctx, pacote)   // regra e lista no :system (G, 01/12/2026)
 
     // ---------------------------------------------------------------- lista
 
@@ -83,7 +75,7 @@ object PainelApps {
         return saida
     }
 
-    private fun sistema(ai: ApplicationInfo) = ai.flags and ApplicationInfo.FLAG_SYSTEM != 0
+    private fun sistema(ai: ApplicationInfo) = AppFacts.isSystem(ai)
 
     /**
      * Pode ocultar? Só app de usuário, ou de sistema que tem tela de abrir (YouTube, Play Store...). Um app de sistema
@@ -95,7 +87,7 @@ object PainelApps {
     private fun podeOcultar(ctx: Context, ai: ApplicationInfo, abrivel: Boolean) = !protegido(ctx, ai.packageName)
 
     /** O risco do pacote pela ficha (o mesmo da lista). Null se não existe. */
-    fun risco(ctx: Context, pacote: String): String? = infoApp(ctx, pacote)?.let { PainelFicha.risco(ctx, it, PainelFicha.papeis(ctx)) }
+    fun risco(ctx: Context, pacote: String): String? = AppFacts.risk(ctx, pacote)
 
     /** Desinstalar: só app instalado pelo usuário (sem FLAG_SYSTEM). App de sistema só se oculta. */
     private fun podeDesinstalar(ctx: Context, ai: ApplicationInfo) =
@@ -105,7 +97,7 @@ object PainelApps {
     fun podeDesinstalar(ctx: Context, pacote: String): Boolean = infoApp(ctx, pacote)?.let { podeDesinstalar(ctx, it) } ?: false
 
     /** True se é app de fábrica (não sai com desinstalar). */
-    fun eSistema(ctx: Context, pacote: String): Boolean = infoApp(ctx, pacote)?.let { sistema(it) } ?: false
+    fun eSistema(ctx: Context, pacote: String): Boolean = AppFacts.isSystem(ctx, pacote)
 
     fun listar(ctx: Context): JSONArray {
         val pm = ctx.packageManager
@@ -146,9 +138,7 @@ object PainelApps {
         return saida
     }
 
-    private fun infoApp(ctx: Context, pacote: String): ApplicationInfo? = try {
-        ctx.packageManager.getApplicationInfo(pacote, flagsTodos())
-    } catch (e: PackageManager.NameNotFoundException) { null }
+    private fun infoApp(ctx: Context, pacote: String): ApplicationInfo? = AppFacts.info(ctx, pacote)   // mesmas flags de flagsTodos()
 
     // ---------------------------------------------------------------- ícone
 

@@ -17,7 +17,9 @@ class CoreHooksWiringTest {
         val ganchos = listOf("TvShell.runner =", "TvAccessibility.source =", "TvOwner.owner =", "TvScreensaver.screensaver =",
             "Avisos.digitarMudou =", "Gatilhos.aoLembretesCasa =", "Extras.onToggled =",
             // Observador (ObserverStore, no :system): trava, recado grave, onde contar e a batida de cada amostra da rede.
-            "ObserverStore.lock =", "ObserverStore.onUrgentNote =", "ObserverStore.onPresent =", "ObserverStore.onNetworkSample =")
+            "ObserverStore.lock =", "ObserverStore.onUrgentNote =", "ObserverStore.onPresent =", "ObserverStore.onNetworkSample =",
+            // Congelar sob demanda (foto e período de teste do Observador) e o modo jogo avisando o filtro noturno.
+            "ObserverStore.onBeforeFreeze =", "ObserverStore.onStartTrial =", "JogosTv.onGameModeChanged =")
         for (g in ganchos) assertTrue("CoreHooks liga $g", hooks.contains(g))
     }
 
