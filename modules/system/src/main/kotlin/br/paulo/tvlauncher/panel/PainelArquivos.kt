@@ -60,6 +60,9 @@ object PainelArquivos {
     fun resolver(rel: String?, deveExistir: Boolean = true, base: File = raiz()): File {
         val limpo = (rel ?: "").trim('/')
         if (!ChecagensPainel.caminhoRelativoValido(limpo)) throw Erro(400, "caminho inválido")
+        // Para criar (WebDAV PUT, MKCOL, LOCK, destino de MOVE/COPY), o nome novo segue a regra estrita (sem U+FFFF etc.).
+        if (!deveExistir && limpo.isNotEmpty() && !ChecagensPainel.nomeArquivoValido(limpo.substringAfterLast('/')))
+            throw Erro(400, "nome de arquivo inválido")
         val raiz = base.canonicalFile   // [base]: a memória interna ou, na unidade de rede, um pendrive (MtpArmazem)
         val f = if (limpo.isEmpty()) raiz else File(raiz, limpo)
         // canonicalPath resolve links simbólicos: um link dentro de Download apontando para fora não passa.
@@ -80,7 +83,8 @@ object PainelArquivos {
         val naRaiz = relativo(pasta).isEmpty()
         val itens = (pasta.listFiles() ?: throw Erro(403, "o Android não deixou ler esta pasta"))
             .filter { !(naRaiz && it.name.lowercase() in ChecagensPainel.PASTAS_FECHADAS) }
-            .filter { ChecagensPainel.nomeArquivoValido(it.name) }
+            // Nome antigo estranho (U+FFFF...) aparece para poder ser apagado; metade solta de par não volta igual em UTF-8.
+            .filter { ChecagensPainel.nomeExistenteValido(it.name) && !ChecagensPainel.metadeSolta(it.name) }
             .sortedWith(compareBy<File>({ !it.isDirectory }, { it.name.lowercase() }))
         val lista = JSONArray()
         for (f in itens.take(MAX_ITENS)) {
@@ -197,8 +201,10 @@ object PainelArquivos {
         mover(rel, pastaDestino, novoNome, { avisarGaleria(ctx, it) })
 
     fun mover(rel: String?, pastaDestino: String?, novoNome: String?, avisar: (File) -> Unit, base: File = raiz()): String {
-        if (!ChecagensPainel.nomeArquivoValido(novoNome)) throw Erro(400, "nome inválido")
+        if (!ChecagensPainel.nomeExistenteValido(novoNome)) throw Erro(400, "nome inválido")
         val origem = resolver(rel, base = base)
+        // Nome novo: regra estrita. Só mudar de pasta mantendo o nome antigo (que pode ter U+FFFF) continua valendo.
+        if (novoNome != origem.name && !ChecagensPainel.nomeArquivoValido(novoNome)) throw Erro(400, "nome inválido")
         val r = relativo(origem, base)
         if (r.isEmpty()) throw Erro(400, "a raiz não se move")
         if (!r.contains('/') && origem.isDirectory && ChecagensPainel.pastaPadraoTopo(r) && naMemoriaInterna(base)) throw Erro(400, "a pasta \"$r\" é do sistema e fica onde está")

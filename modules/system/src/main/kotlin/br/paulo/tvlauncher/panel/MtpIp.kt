@@ -481,7 +481,8 @@ class MtpLoja(private val fonte: () -> List<MtpArmazem> = { listOf(MtpArmazem.in
         val naRaiz = relDa(chave).isEmpty()
         val lista = (pasta.listFiles() ?: emptyArray()).filter {
             !(naRaiz && it.name.lowercase() in ChecagensPainel.PASTAS_FECHADAS) &&
-                ChecagensPainel.nomeArquivoValido(it.name) && !DavLogica.escondido(it.name)
+                // regra de quem já existe: o MTP fala UTF-16 e pede pelo número, então até nome com U+FFFF aparece e se apaga
+                ChecagensPainel.nomeExistenteValido(it.name) && !DavLogica.escondido(it.name)
         }.sortedWith(compareBy<File>({ !it.isDirectory }, { it.name.lowercase() }))
             .map { filho(chave, it.name) to it }
         // o atalho do painel, no fim da raiz da memória interna (os arquivos de verdade vêm antes)

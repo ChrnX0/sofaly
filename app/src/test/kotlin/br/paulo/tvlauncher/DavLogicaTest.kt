@@ -24,6 +24,8 @@ class DavLogicaTest {
         // UTF-8 cru (sem %xx), como a linha do pedido chega lida em ISO-8859-1: o mesmo nome.
         val cru = String("/dav/Férias".toByteArray(Charsets.UTF_8), Charsets.ISO_8859_1)
         assertEquals("Férias", DavLogica.relativo(cru))
+        // arquivo antigo com U+FFFF no nome: o caminho vale (abrir, apagar); criar é que confere o nome novo
+        assertEquals("Download/a\uFFFF.txt", DavLogica.relativo("/dav/Download/a%EF%BF%BF.txt"))
     }
 
     @Test fun caminhoQueSaiDaRaizOuEstranhoEhRecusado() {

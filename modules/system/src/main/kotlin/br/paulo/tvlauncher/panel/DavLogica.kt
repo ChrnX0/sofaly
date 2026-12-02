@@ -185,11 +185,6 @@ object DavLogica {
     fun tipo(nome: String): String = PainelHttp.tipoPrevia(nome)?.substringBefore(';') ?: "application/octet-stream"
 
     /**
-     * A resposta 207 do PROPFIND: as propriedades de cada item. Devolvemos sempre o mesmo conjunto (o que Windows,
-     * Finder, davfs2 e os apps de Android usam), qualquer que seja a pergunta; a RFC 4918 permite. [livre] e [usado]
-     * vão no primeiro item (a pasta pedida): é por elas que o Windows mostra o espaço livre da "unidade".
-     */
-    /**
      * Texto que vai dentro do XML (02/12/2026): o que o XML 1.0 não aceita (U+FFFE, U+FFFF, metade solta de par
      * substituto, controles) vira U+FFFD, e o resto é escapado. Um arquivo com U+FFFF no nome fazia o Windows, o Finder e
      * o davfs2 recusarem a resposta inteira, e a pasta aparecia vazia. O href não precisa: vai em %XX.
@@ -204,6 +199,11 @@ object DavLogica {
     /** O código cabe na regra Char do XML 1.0? (#x9 | #xA | #xD | #x20-#xD7FF | #xE000-#xFFFD | #x10000-#x10FFFF) */
     fun xmlAceita(c: Int): Boolean = c == 0x9 || c == 0xA || c == 0xD || c in 0x20..0xD7FF || c in 0xE000..0xFFFD || c in 0x10000..0x10FFFF
 
+    /**
+     * A resposta 207 do PROPFIND: as propriedades de cada item. Devolvemos sempre o mesmo conjunto (o que Windows,
+     * Finder, davfs2 e os apps de Android usam), qualquer que seja a pergunta; a RFC 4918 permite. [livre] e [usado]
+     * vão no primeiro item (a pasta pedida): é por elas que o Windows mostra o espaço livre da "unidade".
+     */
     fun multistatus(itens: List<Item>, livre: Long?, usado: Long?): String {
         val sb = StringBuilder(256 + itens.size * 600)
         sb.append("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<D:multistatus xmlns:D=\"DAV:\">\n")

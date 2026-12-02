@@ -313,10 +313,17 @@ class PainelSegurancaTest {
         for (ruim in listOf(null, "", ".", "..", "a/b", "a\\b", "   ", "x".repeat(201), "a\u0000b", "a\nb", "a\u007fb",
             "a\uFFFF.mp4", "a\uFFFE.mp4", "meia\uD83C.txt", "\uDF89solta"))   // fora do XML 1.0: quebrava a listagem WebDAV
             assertFalse(ruim.toString(), ChecagensPainel.nomeArquivoValido(ruim))
+        // quem já está no disco com nome fora do XML continua alcançável (listar, abrir, apagar); só não se cria
+        for (antigo in listOf("a\uFFFF.mp4", "a\uFFFE.mp4", "meia\uD83C.txt", "\uDF89solta"))
+            assertTrue(antigo, ChecagensPainel.nomeExistenteValido(antigo))
+        for (ruim in listOf(null, "", ".", "..", "a/b", "a\\b", "   ", "x".repeat(201), "a\u0000b", "a\nb", "a\u007fb"))
+            assertFalse(ruim.toString(), ChecagensPainel.nomeExistenteValido(ruim))
+        assertTrue(ChecagensPainel.metadeSolta("meia\uD83C.txt")); assertTrue(ChecagensPainel.metadeSolta("\uDF89solta"))
+        assertFalse(ChecagensPainel.metadeSolta("festa \uD83C\uDF89.jpg")); assertFalse(ChecagensPainel.metadeSolta("a\uFFFF.mp4"))
     }
 
     @Test fun caminhosRelativos() {
-        for (ok in listOf("", "Download", "Download/Filmes", "Movies/Férias 2026"))
+        for (ok in listOf("", "Download", "Download/Filmes", "Movies/Férias 2026", "Download/antigo\uFFFF.txt"))
             assertTrue(ok, ChecagensPainel.caminhoRelativoValido(ok))
         for (ruim in listOf(null, "..", "Download/..", "../etc", "Download//x", "/Download", "Download/", "Android",
                 "android/data", "ANDROID/obb", "Download/./x", "a".repeat(1001)))

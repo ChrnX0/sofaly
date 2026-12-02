@@ -325,6 +325,31 @@ class MtpIpTest {
         assertFalse(File(raiz, "Download").list()!!.any { it.endsWith(".parcial") && it != ".oculto.parcial" })
     }
 
+    /**
+     * Nome fora do XML 1.0 (U+FFFF) que JÁ está no disco (outro app, pendrive): o MTP mostra, move e apaga (revisor
+     * 02/12/2026: sumia de tudo e só saía pela própria TV). Criar ou renomear PARA um nome assim continua recusado.
+     */
+    @Test fun nomeAntigoForaDoXmlApareceEApaga() {
+        val nome = "antigo\uFFFF.txt"
+        val f = File(raiz, "Download/$nome")
+        runCatching { f.writeText("x") }
+        org.junit.Assume.assumeTrue("o sistema de arquivos daqui não guarda U+FFFF", File(raiz, "Download").list()!!.contains(nome))
+        val pc = Pc(); pc.entrar(); pc.op(Mtp.OP_ABRIR_SESSAO, 1)
+        val d = pc.achar(Mtp.TODOS, "Download")
+        val h = pc.achar(d, nome)
+        // não cria nem renomeia para nome fora do XML
+        assertEquals(Mtp.NEGADO, pc.op(Mtp.OP_MANDAR_INFO, Mtp.ARMAZEM, d, mandar = infoPara("novo\uFFFF.txt", 1)).first)
+        assertEquals(Mtp.NEGADO, pc.op(Mtp.OP_MUDAR_PROP, pc.achar(d, "ola.txt"), Mtp.P_ARQUIVO, mandar = Mtp.Escritor().texto("ola\uFFFE.txt").bytes()).first)
+        // mudar de pasta com o mesmo nome vale
+        val movies = pc.achar(Mtp.TODOS, "Movies")
+        assertEquals(Mtp.OK, pc.op(Mtp.OP_MOVER, h, Mtp.ARMAZEM, movies).first)
+        assertTrue(File(raiz, "Movies/$nome").isFile)
+        // e apagar
+        assertEquals(Mtp.OK, pc.op(Mtp.OP_APAGAR, pc.achar(movies, nome)).first)
+        assertFalse(File(raiz, "Movies/$nome").exists())
+        pc.fechar()
+    }
+
     @Test fun linkSimbolicoParaForaNaoAparece() {
         val fora = Files.createTempDirectory("fora").toFile().apply { File(this, "segredo.txt").writeText("x") }
         try {
