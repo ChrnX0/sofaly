@@ -7,4 +7,5 @@
     <string name="live_checking">Đang kiểm tra…</string>
     <string name="live_via_youtube">Trực tiếp chính thức trên YouTube</string>
     <string name="live_via_direct">Tín hiệu chính thức</string>
+    <string name="live_via_youtube_app">Opens in the YouTube app</string>
 </resources>

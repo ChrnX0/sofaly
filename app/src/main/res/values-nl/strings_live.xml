@@ -7,4 +7,5 @@
     <string name="live_checking">Controleren…</string>
     <string name="live_via_youtube">Officiële livestream op YouTube</string>
     <string name="live_via_direct">Officieel signaal</string>
+    <string name="live_via_youtube_app">Opens in the YouTube app</string>
 </resources>
