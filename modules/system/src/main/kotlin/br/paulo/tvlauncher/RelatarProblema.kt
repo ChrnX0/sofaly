@@ -52,10 +52,12 @@ object RelatarProblema {
 
     /**
      * Do resumo de um erro guardado (RegistroErros), só o TIPO (ex.: "IllegalStateException"): a mensagem do erro pode
-     * trazer nome de arquivo, endereço ou texto digitado, então não vai.
+     * trazer nome de arquivo, endereço ou texto digitado, então não vai. Saída do :player (PlayerExits): o motivo
+     * ("ProcessExit_CRASH_NATIVE"), sem a descrição do Android.
      */
     fun tipoDoErro(resumo: String): String =
-        Regex("""([A-Za-z_$][\w$]*(?:Exception|Error))""").find(resumo)?.groupValues?.get(1) ?: "?"
+        Regex("""^ProcessExit_[A-Z_]+""").find(resumo)?.value
+            ?: Regex("""([A-Za-z_$][\w$]*(?:Exception|Error))""").find(resumo)?.groupValues?.get(1) ?: "?"
 
     private fun c(t: String) = URLEncoder.encode(t, "UTF-8").replace("+", "%20")
 
@@ -125,6 +127,6 @@ object RelatarProblema {
         return Dados(BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE.toLong(), Build.VERSION.RELEASE ?: "?", Build.MODEL ?: "?",
             ctx.getString(when (UsoTv.atual(ctx)) {
                 UsoTv.SIMPLES -> R.string.uso_simples; UsoTv.COMPLETO -> R.string.uso_completo; UsoTv.CUIDA -> R.string.uso_cuida
-            }), v.quedas, v.travadas, RegistroErros.listar(ctx).firstOrNull { it.daVersao(BuildConfig.VERSION_CODE.toLong()) }?.resumo)
+            }), v.quedas, v.travadas, RegistroErros.listar(ctx).firstOrNull { it.queda && it.daVersao(BuildConfig.VERSION_CODE.toLong()) }?.resumo)
     }
 }

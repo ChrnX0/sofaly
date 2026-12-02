@@ -79,6 +79,26 @@ class GravacaoInicioTest {
         val s = CodeSource.file("GravacaoServico.kt").readText()
         assertTrue("o começo da gravação tem de passar pelo GravacaoInicio.protegido", "GravacaoInicio.protegido(" in s)
         assertTrue("o canal vem de Gravacoes.canalParaGravar (memória antes do cache)", "Gravacoes.canalParaGravar(" in s)
-        assertFalse("reler o cache inteiro direto no serviço estourava o heap do :player", "canaisDoCache" in s)
+        assertFalse("reler o cache inteiro direto no serviço poderia estourar o heap do :player (causa provável, não confirmada)", "canaisDoCache" in s)
+    }
+    @Test fun saidasCedoDoComecoAvisamATela() {
+        // Revisão 02/12/2026: fim no passado, outra gravação começando ou outro canal gravando saíam sem avisar, e a tela
+        // esperava os 20 s parada (com outro canal gravando, a rede de segurança nem a soltava).
+        val s = CodeSource.file("GravacaoServico.kt").readText()
+        val comecar = s.substring(s.indexOf("private fun comecar("), s.indexOf("Fundo.rodar(\"gravacao\")"))
+        val ja = comecar.substring(comecar.indexOf("if (ja != null)"), comecar.indexOf("if (fim <= "))
+        assertTrue("outro canal gravando", "avisarQueNaoComecou(canalId, getString(R.string.grv_ocupado" in ja)
+        val passado = comecar.substring(comecar.indexOf("if (fim <= "), comecar.indexOf("compareAndSet"))
+        assertTrue("fim no passado", "avisarQueNaoComecou(canalId" in passado)
+        val ocupado = comecar.substring(comecar.indexOf("compareAndSet"), comecar.indexOf("comecando = canalId"))
+        assertTrue("outra gravação começando", "avisarQueNaoComecou(canalId" in ocupado)
+    }
+
+    @Test fun aTelaFechadaSoltaOCanalEntregue() {
+        // onDestroy cancela a rede de segurança dos 20 s (removeCallbacksAndMessages): o pedido sai antes dela.
+        val s = CodeSource.file("PlayerActivity.kt").readText()
+        val destroy = s.substring(s.indexOf("override fun onDestroy()"))
+        val esquece = destroy.indexOf("Gravacoes.esquecerPedido(")
+        assertTrue(esquece in 0 until destroy.indexOf("tela.removeCallbacksAndMessages(null)"))
     }
 }

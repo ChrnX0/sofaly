@@ -76,7 +76,11 @@ object RegistroErros {
     fun gravarTexto(ctx: Context, quando: Long, texto: String) {
         val dir = pasta(ctx)
         dir.mkdirs()
-        File(dir, nomeArquivo(quando)).writeText(texto)
+        val f = File(dir, nomeArquivo(quando))
+        f.writeText(texto)
+        // A data do arquivo é a da saída, não a da gravação: a [Entrada.quando] (as 24 h do relatório de compatibilidade)
+        // sai dela, e na primeira leitura (3 dias para trás) uma saída de anteontem contava como de agora.
+        f.setLastModified(quando)
         podar(dir, MAXIMO)
     }
 
@@ -117,6 +121,8 @@ object RegistroErros {
     class Entrada(val arquivo: File, val quando: Long, val resumo: String, val texto: String) {
         /** O erro foi gravado por esta versão ([codigo] = versionCode)? */
         fun daVersao(codigo: Long) = daVersao(texto, codigo)
+        /** Conta como queda da versão (compatibilidade, Relatar)? Saída do :player por memória ou sinal não (PlayerExitRules). */
+        val queda: Boolean get() = PlayerExitRules.contaComoQueda(resumo)
     }
 
     /**

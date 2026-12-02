@@ -85,6 +85,22 @@ class PlayerExitRulesTest {
         assertFalse(semNada.contains("Descrição:"))
     }
 
+    @Test fun soQuedaETravadaContamComoQueda() {
+        // O resumo é o que o RegistroErros tira da linha "Erro:" (Entrada.resumo, que CompatibilidadeTv e Relatar contam).
+        fun resumo(motivo: Int) = PlayerExitRules.texto(saida(agora, motivo, descricao = "desc"), "1.0 (1)", "a")
+            .lineSequence().first { it.startsWith("Erro: ") }.removePrefix("Erro: ")
+        for (m in listOf(PlayerExitRules.CRASH, PlayerExitRules.CRASH_NATIVE, PlayerExitRules.ANR))
+            assertTrue(PlayerExitRules.nomeDoMotivo(m), PlayerExitRules.contaComoQueda(resumo(m)))
+        // lmkd e sinal (inclusive o killProcess da migração de pacote) não marcam a versão como instável.
+        for (m in listOf(PlayerExitRules.LOW_MEMORY, PlayerExitRules.SIGNALED, PlayerExitRules.EXCESSIVE_RESOURCE_USAGE,
+                PlayerExitRules.INITIALIZATION_FAILURE))
+            assertFalse(PlayerExitRules.nomeDoMotivo(m), PlayerExitRules.contaComoQueda(resumo(m)))
+        assertFalse(PlayerExitRules.contaComoQueda("ProcessExit_LOW_MEMORY"))
+        // Exceção Java (do tratador ou um erro tratado) continua contando, como antes.
+        assertTrue(PlayerExitRules.contaComoQueda("OutOfMemoryError: Failed to allocate"))
+        assertTrue(PlayerExitRules.contaComoQueda("?"))
+    }
+
     @Test fun nomesDosMotivos() {
         assertEquals("LOW_MEMORY", PlayerExitRules.nomeDoMotivo(3))
         assertEquals("REASON_99", PlayerExitRules.nomeDoMotivo(99))

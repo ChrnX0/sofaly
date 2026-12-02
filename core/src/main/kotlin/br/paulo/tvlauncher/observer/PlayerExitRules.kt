@@ -108,6 +108,23 @@ object PlayerExitRules {
             .toList()
     }
 
+    /** O começo do tipo na linha "Erro:" das entradas que vêm daqui (ProcessExit_CRASH_NATIVE...). */
+    const val PREFIXO = "ProcessExit_"
+
+    /**
+     * A entrada do registro de erros (pelo [resumo], o texto depois de "Erro: ") conta como queda da versão? É o que o
+     * relatório de compatibilidade ("estável") e o "Relatar um problema" contam. Exceção Java (qualquer resumo que não
+     * venha daqui) sim. Das saídas do :player, só queda e travada: CRASH (sem a entrada Java do tratador, que o [novas]
+     * já não duplica), CRASH_NATIVE e ANR, que nada mais conta nesse relatório. Memória (lmkd), sinal (inclusive o
+     * killProcess da migração de pacote), excesso de recurso e falha ao abrir ficam no registro para o Diagnóstico, mas
+     * não marcam a versão como instável.
+     */
+    fun contaComoQueda(resumo: String): Boolean {
+        if (!resumo.startsWith(PREFIXO)) return true
+        val nome = resumo.removePrefix(PREFIXO).substringBefore(':').trim()
+        return nome == nomeDoMotivo(CRASH) || nome == nomeDoMotivo(CRASH_NATIVE) || nome == nomeDoMotivo(ANR)
+    }
+
     /** A marca para guardar depois desta leitura: a saída mais nova vista (qualquer motivo), nunca para trás. */
     fun marca(saidas: List<Saida>, ultimaVista: Long): Long = maxOf(ultimaVista, saidas.maxOfOrNull { it.quando } ?: 0L)
 
@@ -123,7 +140,7 @@ object PlayerExitRules {
         append("Aparelho: ").append(aparelho).append('\n')
         append("Thread: ").append(s.processo).append(" (saída registrada pelo Android)\n")
         val desc = s.descricao?.lineSequence()?.firstOrNull()?.trim()?.take(160)
-        append("Erro: ProcessExit_").append(nome).append(if (desc.isNullOrEmpty()) "" else ": $desc").append("\n\n")
+        append("Erro: ").append(PREFIXO).append(nome).append(if (desc.isNullOrEmpty()) "" else ": $desc").append("\n\n")
         append("Motivo: ").append(nome).append(" (").append(s.motivo).append(')')
         if (s.motivo == CRASH_NATIVE || s.motivo == SIGNALED) append(" · sinal ").append(s.status)
         else append(" · status ").append(s.status)

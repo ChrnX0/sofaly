@@ -81,17 +81,35 @@ class GravacaoServico : Service() {
         stopSelf()
     }
 
+    /** O canal da gravação que está começando (vale enquanto Gravacoes.iniciando; só a thread da tela mexe). */
+    private var comecando: String? = null
+
     private fun comecar(canalId: String, nome: String, programa: String, fim: Long, agendadaId: String?, destinoId: String) {
         val pedido = Gravacoes.tirarPedido(canalId)   // o canal que o player pediu (a variante que toca), se veio dele
         val ja = Gravacoes.atual
         if (ja != null) {
             // Já grava: o mesmo canal só estica o fim; outro canal fica de fora (1 conexão).
             if (ja.canalId == canalId) { ja.fim = maxOf(ja.fim, fim); Gravacoes.escreverEstado(this, ja); atualizarNotificacao(ja); Gravacoes.avisarOuvintes() }
-            else Log.w(TAG, "já gravando ${ja.canalNome}: ignorei $nome")
+            else {
+                Log.w(TAG, "já gravando ${ja.canalNome}: ignorei $nome")
+                // A tela que pediu volta ao canal direto já e diz por quê. Antes ela esperava os 20 s parada, e a rede
+                // de segurança (que exige nenhuma gravação em curso) nem a soltava.
+                Gravacoes.avisarQueNaoComecou(canalId, getString(R.string.grv_ocupado, ja.canalNome))
+            }
             return
         }
-        if (fim <= System.currentTimeMillis()) { encerrar(); return }
-        if (!Gravacoes.iniciando.compareAndSet(false, true)) { Log.w(TAG, "outra gravação está começando: ignorei $nome"); return }
+        if (fim <= System.currentTimeMillis()) {
+            Gravacoes.avisarQueNaoComecou(canalId, getString(R.string.grv_nao_comecou))
+            encerrar(); return
+        }
+        if (!Gravacoes.iniciando.compareAndSet(false, true)) {
+            Log.w(TAG, "outra gravação está começando: ignorei $nome")
+            // O mesmo canal já começando (pedido repetido) não é falha: avisar faria a tela voltar ao canal direto e
+            // abrir uma segunda conexão com a lista enquanto o gravador abre a dele.
+            if (comecando != canalId) Gravacoes.avisarQueNaoComecou(canalId, getString(R.string.grv_nao_comecou))
+            return
+        }
+        comecando = canalId
         val app = applicationContext
         // Lidos aqui, antes da parte arriscada: a limpeza de uma falha (abaixo) não pode depender de alocar memória.
         val motivoFalha = getString(R.string.grv_nao_comecou)
@@ -101,7 +119,8 @@ class GravacaoServico : Service() {
             // confirmada na TV) passaria reto por aqui e pelo Fundo e fecharia o ":player" inteiro, com o player junto.
             // Ver GravacaoInicio.
             GravacaoInicio.protegido(inicio@{
-                // O canal pela memória (o player já tem): reler o cache inteiro neste processo era o que estourava o heap.
+                // O canal pela memória (o player já tem): reler o cache inteiro neste processo é o que provavelmente
+                // estourava o heap (não confirmado na TV; ver GravacaoInicio).
                 val canal = Gravacoes.canalParaGravar(app, canalId, pedido)
                 val destino = runCatching { GravacaoDestino.abrir(app, destinoId) }.getOrNull()
                 if (canal == null || destino == null) {

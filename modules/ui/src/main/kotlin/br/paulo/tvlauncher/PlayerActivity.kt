@@ -298,6 +298,9 @@ class PlayerActivity : Activity() {
         runCatching { medidor.removeEventListener(ouvirBanda) }
         Gravacoes.esquecer(mudouGravacao)
         if (Gravacoes.canaisNaTela === canaisDaTela) Gravacoes.canaisNaTela = null   // não prende esta tela fechada
+        // A linha abaixo cancela também a rede de segurança dos 20 s, que soltava o canal entregue ao serviço: um pedido
+        // que ele ainda não pegou (o endereço tem usuário e senha da lista) não fica na memória do :player.
+        gravacaoPedida?.let { Gravacoes.esquecerPedido(it) }
         tela.removeCallbacksAndMessages(null)
         disco.shutdown()   // não "Now": deixa terminar a última gravação (canal, recentes)
         super.onDestroy()
@@ -966,6 +969,8 @@ class PlayerActivity : Activity() {
     private var deGravacao = false   // o vídeo de agora vem da gravação (gravando://), não do canal direto
     /** Canal cuja gravação esta tela pediu e que ainda não começou nem falhou (aviso de começo ou de falha, uma vez). */
     internal var gravacaoPedida: String? = null
+    /** Conta os pedidos de gravação desta tela: a rede de segurança de um pedido velho não mexe num pedido novo. */
+    internal var gravacaoPedidaVez = 0
     private val canaisDaTela: () -> List<Canal> = { canais }
     internal var depoisDeParar: Canal? = null   // "Parar gravação e ver X": sintoniza X quando a gravação soltar a conexão
     internal val avanco = AvancoSegurado()   // ◀ ▶ segurados no passado: posição escolhida enquanto a tecla está apertada
