@@ -119,7 +119,7 @@ class ControleActivity : Activity() {
             fun lp() = LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(8) }
             // Quatro botões numa fila: o recuo padrão (20 dp de cada lado) quebrava "Voltar" em duas linhas e cortava a
             // segunda num celular de 411 dp (teste de telas do celular, 02/12/2026). Recuo menor e sempre uma linha só.
-            fun TextView.fila() = apply { setPadding(dp(4), 0, dp(4), 0); maxLines = 1; isSingleLine = true }
+            fun TextView.fila() = apply { setPadding(dp(4), 0, dp(4), 0); maxLines = 1 } // isSingleLine NÃO: ele troca o minHeight de 56 dp por 1 linha
             addView(Visual.botao(context, getString(R.string.cel_ctrl_voltar), primario = false) { tecla("voltar") }.fila(), lp())
             addView(Visual.botao(context, getString(R.string.cel_ctrl_inicio), primario = false) { tecla("inicio") }.fila(), lp())
             // Símbolos sem texto: o leitor de tela precisa do nome (revisor 26/11).
