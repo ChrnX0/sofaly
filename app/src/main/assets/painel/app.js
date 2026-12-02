@@ -2827,7 +2827,14 @@ function desenharArquivos(r) {
     nome.addEventListener('click', () => {
       if (it.pasta) abrirPasta(juntar(pastaAtual, it.nome));
       else if (tp) abrirPrevia(it);
-      else location.href = '/api/arquivos/baixar?caminho=' + encodeURIComponent(juntar(pastaAtual, it.nome));
+      else {
+        // Link com download, como o botão "Baixar": se a TV responder com erro, a página do painel fica (com
+        // location.href o navegador trocava o painel pelo JSON do erro).
+        const a = document.createElement('a');
+        a.href = '/api/arquivos/baixar?caminho=' + encodeURIComponent(juntar(pastaAtual, it.nome));
+        a.setAttribute('download', it.nome);
+        a.click();
+      }
     });
     const det = document.createElement('span');
     det.className = 'pacote';
