@@ -78,4 +78,9 @@
     <string name="cel_ctrl_esquerda">左</string>
     <string name="cel_ctrl_direita">右</string>
     <string name="cel_ctrl_selecionar">选择</string>
+    <string name="cel_ctrl_apps">应用</string>
+    <string name="cel_apps_buscar">搜索应用</string>
+    <string name="cel_apps_carregando">正在加载…</string>
+    <string name="cel_apps_vazio">没有可打开的应用</string>
+    <string name="cel_apps_so_em_casa">仅在家中 Wi-Fi 下可用</string>
 </resources>

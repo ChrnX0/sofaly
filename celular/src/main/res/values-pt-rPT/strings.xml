@@ -78,4 +78,9 @@
     <string name="cel_ctrl_esquerda">Esquerda</string>
     <string name="cel_ctrl_direita">Direita</string>
     <string name="cel_ctrl_selecionar">Selecionar</string>
+    <string name="cel_ctrl_apps">Apps</string>
+    <string name="cel_apps_buscar">Pesquisar apps</string>
+    <string name="cel_apps_carregando">A carregar…</string>
+    <string name="cel_apps_vazio">Nenhuma app para abrir</string>
+    <string name="cel_apps_so_em_casa">Só funciona na Wi-Fi de casa</string>
 </resources>
