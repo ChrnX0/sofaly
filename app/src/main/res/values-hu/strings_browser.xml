@@ -16,4 +16,17 @@
     <string name="browser_reader_empty">Ezen az oldalon nincs olvasható szöveg</string>
     <string name="browser_clean">Oldal tisztítása</string>
     <string name="browser_clean_none">Ezen az oldalon nincs mit tisztítani</string>
+    <string name="browser_history">Előzmények</string>
+    <string name="browser_history_clear">Előzmények törlése</string>
+    <string name="browser_history_empty">Még nincs meglátogatott oldal</string>
+    <string name="browser_kids_title">Az oldal nem engedélyezett</string>
+    <string name="browser_kids_msg">A(z) %1$s nincs rajta a szülők által engedélyezett listán.</string>
+    <string name="browser_kids_allow">Engedélyezés (szülők)</string>
+    <string name="browser_kids_pin">Szülői PIN az oldal engedélyezéséhez</string>
+    <string name="browser_insecure">Nem biztonságos · %1$s</string>
+    <string name="browser_ssl_error">%1$s: érvénytelen tanúsítvány, az oldal letiltva</string>
+    <string name="browser_send_phone">Küldés a telefonra</string>
+    <string name="browser_send_phone_msg">Irányítsd a telefon kameráját a kódra, hogy ott megnyisd: %1$s.</string>
+    <string name="browser_send_phone_none">Először nyiss meg egy weboldalt</string>
+    <string name="browser_send_phone_long">Ez a cím túl hosszú egy kódhoz</string>
 </resources>

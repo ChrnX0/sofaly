@@ -1,0 +1,60 @@
+# Teste do navegador que roda SEM a TV (item 5 da fila do navegador, 02/12/2026).
+#
+# Porquê: a lista fixa de 10 sites e os scripts "Modo leitura" e "Limpar página" só eram conferidos à mão, na Sala.
+# Para quê: a cada versão publicada, a cada mudança nesses scripts e toda segunda, o que dá para provar sem TV é provado
+# sozinho. Como: um Chromium sem tela (Playwright) executa os MESMOS scripts que o Kotlin injeta.
+#   - "scripts": páginas locais com resultado conhecido. É determinístico: QUEBRA o job se o contrato mudar.
+#   - "sites": os sites reais da lista (scripts/browser-sites/sites.json). Só RELATA no resumo da execução: site muda e
+#     rede cai, então nunca reprova. A comparação entre versões é ler o resumo de uma execução contra o da anterior.
+# Limites: Chromium não é o WebView da TV; não faz DRM (Netflix, login do Globoplay), nem mede memória, nem usa o cursor.
+# Isso continua na Sala (Revisão). Nada aqui publica nem assina nada.
+name: Navegador
+
+on:
+  pull_request:
+    paths:
+      - 'core/src/main/kotlin/br/paulo/tvlauncher/web/**'
+      - 'scripts/browser-sites/**'
+      - '.github/workflows/navegador-sites.yml'
+  # Depois de cada "Build e Release" (a cada versão publicada).
+  workflow_run:
+    workflows: ['Build e Release']
+    types: [completed]
+  schedule:
+    - cron: '17 9 * * 1'   # segunda, 09:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Playwright e Chromium
+        run: npm install --no-save --no-audit --no-fund playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Scripts do navegador em páginas de teste
+        run: node scripts/browser-sites/run.mjs fixtures
+
+  sites:
+    needs: scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true   # só relata: nunca reprova uma versão por causa de um site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Playwright e Chromium
+        run: npm install --no-save --no-audit --no-fund playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Lista fixa de sites
+        run: node scripts/browser-sites/run.mjs sites
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: navegador-sites
+          path: browser-sites-out/
