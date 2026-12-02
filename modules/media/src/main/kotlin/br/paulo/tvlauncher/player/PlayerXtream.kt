@@ -90,6 +90,19 @@ object Xtream {
     }
 
     /** Lê a resposta do login. null = não é uma resposta Xtream (servidor errado, página de erro em HTML...). */
+    /**
+     * Data do painel em segundos desde 1970, ou null. Caça 02/12/2026 (casos extremos): há painel que manda em
+     * milissegundos e há "validade infinita" com número gigante; multiplicado por 1000 na tela, ele estourava o Long e a
+     * área Conta dizia "venceu há 106 mil dias". Milissegundos viram segundos; acima do ano 5000, sem validade.
+     */
+    fun segundosDeData(v: Long): Long? = when {
+        v <= 0 -> null
+        v < LIMITE_SEGUNDOS -> v
+        v / 1000 < LIMITE_SEGUNDOS -> v / 1000
+        else -> null
+    }
+    private const val LIMITE_SEGUNDOS = 95_617_584_000L   // 01/01/5000
+
     fun lerSituacao(json: String): Situacao? {
         val raiz = runCatching { JSONObject(json) }.getOrNull() ?: return null
         val u = raiz.optJSONObject("user_info") ?: return null
@@ -97,7 +110,7 @@ object Xtream {
         // Alguns servidores mandam número como texto ("1735689600"), outros como número, outros null.
         fun numero(chave: String): Long? = when (val v = u.opt(chave)) {
             is Number -> v.toLong()
-            is String -> v.trim().toLongOrNull()
+            is String -> v.trim().let { t -> t.toLongOrNull() ?: t.toDoubleOrNull()?.takeIf { it.isFinite() }?.toLong() }
             else -> null
         }
         // auth 1 = usuário e senha certos; mesmo assim a conta pode estar vencida ("Expired"), por isso olha os dois.
@@ -105,11 +118,11 @@ object Xtream {
         return Situacao(
             ativa = autenticou && (status.isEmpty() || status.equals("Active", ignoreCase = true)),
             status = status,
-            expiraEm = numero("exp_date")?.takeIf { it > 0 },
+            expiraEm = numero("exp_date")?.let(::segundosDeData),
             telasMax = numero("max_connections")?.toInt(),
             telasEmUso = numero("active_cons")?.toInt(),
             usuario = u.optString("username", "").let { if (it == "null") "" else it.trim() }.take(80),
-            criadaEm = numero("created_at")?.takeIf { it > 0 },
+            criadaEm = numero("created_at")?.let(::segundosDeData),
             teste = u.optString("is_trial", "0").trim() == "1",
             mensagem = u.optString("message", "").let { if (it == "null") "" else it.trim() }.take(200),
         )
