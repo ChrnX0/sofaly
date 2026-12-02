@@ -66,6 +66,19 @@ object OfficialAlerts {
     fun relevant(all: List<OfficialAlert>, lat: Double, lon: Double, nowMs: Long, aheadMs: Long = AHEAD_MS): List<OfficialAlert> =
         all.filter { it.endMs >= nowMs && it.startMs <= nowMs + aheadMs && it.covers(lat, lon) }
             .sortedWith(compareByDescending<OfficialAlert> { it.level }.thenBy { it.startMs })
+
+    /** Aviso que já saiu na tela não sai de novo: a chave muda se o órgão reeditar o prazo. */
+    fun key(a: OfficialAlert) = "${a.source}:${a.id}:${a.endMs}"
+
+    /**
+     * O que mostrar agora no cartão: o mais grave, ainda não mostrado, de nível amarelo ou mais (o "aviso" simples,
+     * [AlertLevel.MINOR], fica só na tela do Clima: cartão por cima do app é para o que protege). null = nada.
+     */
+    fun next(relevant: List<OfficialAlert>, shown: Set<String>): OfficialAlert? =
+        relevant.firstOrNull { it.level >= AlertLevel.MODERATE && key(it) !in shown }
+
+    /** O INMET só cobre o Brasil: fora dessa caixa nem vale baixar a lista (cada resposta tem centenas de KB). */
+    fun inBrazil(lat: Double, lon: Double) = lat in -34.0..6.0 && lon in -74.5..-33.5
 }
 
 /**

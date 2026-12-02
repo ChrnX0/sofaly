@@ -95,4 +95,23 @@ class OfficialAlertsTest {
         assertFalse(p.contains(5.0, 5.0))
         assertFalse(p.contains(20.0, 5.0))
     }
+
+    @Test fun cartaoPegaOMaisGraveAindaNaoMostradoEIgnoraAvisoSimples() {
+        val ativos = OfficialAlerts.relevant(InmetAlerts.parse(real), sp.first, sp.second, ms(2026, 12, 2, 20))
+        val primeiro = OfficialAlerts.next(ativos, emptySet())!!
+        assertEquals(AlertLevel.SEVERE, primeiro.level)
+        val segundo = OfficialAlerts.next(ativos, setOf(OfficialAlerts.key(primeiro)))!!
+        assertEquals(AlertLevel.MODERATE, segundo.level)
+        val todos = ativos.map { OfficialAlerts.key(it) }.toSet()
+        assertEquals(null, OfficialAlerts.next(ativos, todos))
+        val simples = OfficialAlert("X", "1", "Aviso", AlertLevel.MINOR, 0, Long.MAX_VALUE, emptyList(), emptyList(), emptyList())
+        assertEquals(null, OfficialAlerts.next(listOf(simples), emptySet()))
+    }
+
+    @Test fun caixaDoBrasil() {
+        assertTrue(OfficialAlerts.inBrazil(sp.first, sp.second))
+        assertTrue(OfficialAlerts.inBrazil(-3.1, -60.0))
+        assertFalse(OfficialAlerts.inBrazil(lisboa.first, lisboa.second))
+        assertFalse(OfficialAlerts.inBrazil(40.7, -74.0))
+    }
 }

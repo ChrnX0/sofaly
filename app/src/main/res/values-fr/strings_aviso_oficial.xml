@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ao_titulo">Alerte météo · %s</string>
+    <string name="ao_corpo">%1$s · %2$s, jusqu’à %3$s</string>
+    <string name="ao_nivel_minor">Avis</string>
+    <string name="ao_nivel_moderate">Alerte jaune</string>
+    <string name="ao_nivel_severe">Alerte orange</string>
+    <string name="ao_nivel_extreme">Alerte rouge</string>
+    <string name="ao_cfg">Alertes météo officielles</string>
+    <string name="ao_cfg_det">Une carte par-dessus toutes les applis quand le service météo national signale orage, forte pluie ou vent dans votre région</string>
+</resources>

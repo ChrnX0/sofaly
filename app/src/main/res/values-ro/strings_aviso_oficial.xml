@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ao_titulo">Avertizare meteo · %s</string>
+    <string name="ao_corpo">%1$s · %2$s, până la %3$s</string>
+    <string name="ao_nivel_minor">Informare</string>
+    <string name="ao_nivel_moderate">Cod galben</string>
+    <string name="ao_nivel_severe">Cod portocaliu</string>
+    <string name="ao_nivel_extreme">Cod roșu</string>
+    <string name="ao_cfg">Avertizări meteo oficiale</string>
+    <string name="ao_cfg_det">Un card peste orice aplicație când serviciul meteorologic național avertizează asupra furtunii, ploii puternice sau vântului în zona ta</string>
+</resources>

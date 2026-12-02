@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ao_titulo">Allerta meteo · %s</string>
+    <string name="ao_corpo">%1$s · %2$s, fino alle %3$s</string>
+    <string name="ao_nivel_minor">Avviso</string>
+    <string name="ao_nivel_moderate">Allerta gialla</string>
+    <string name="ao_nivel_severe">Allerta arancione</string>
+    <string name="ao_nivel_extreme">Allerta rossa</string>
+    <string name="ao_cfg">Allerte meteo ufficiali</string>
+    <string name="ao_cfg_det">Una scheda sopra qualsiasi app quando il servizio meteorologico nazionale segnala temporali, forte pioggia o vento nella tua zona</string>
+</resources>

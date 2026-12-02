@@ -66,6 +66,7 @@ object AvisoChuva {
                     verificar(app)
                     // Ideia 94: calor/frio forte no mesmo relógio (só busca a previsão na hora de avisar).
                     runCatching { AvisoTemperatura.verificar(app) }.onFailure { Log.w(TAG, "temperatura: $it") }
+                    runCatching { AvisoOficial.verificar(app) }.onFailure { Log.w(TAG, "oficial: $it") }   // INMET (02/12/2026)
                 }
                 principal.postDelayed(this, INTERVALO_MIN * 60_000L)
             }
