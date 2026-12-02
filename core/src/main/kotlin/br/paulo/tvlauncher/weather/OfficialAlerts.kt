@@ -281,7 +281,8 @@ object NwsAlerts : AlertSource {
             risks = listOf(txt(p, "description").trim()).filter { it.isNotEmpty() },
             instructions = listOf(txt(p, "instruction").trim()).filter { it.isNotEmpty() },
             areas = areas, preFiltered = areas.isEmpty(), endKnown = fimDoPerigo != null,
-            thread = evento(p) ?: referenciaMaisVelha(p)?.let { "$titulo|$it" } ?: id,
+            // Sem VTEC: a 1ª mensagem (sem references) e as reedições usam a mesma forma, título|id da mensagem original.
+            thread = evento(p) ?: "$titulo|${referenciaMaisVelha(p) ?: id}",
         )
     }
 

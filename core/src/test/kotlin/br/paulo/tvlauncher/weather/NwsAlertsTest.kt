@@ -75,6 +75,16 @@ class NwsAlertsTest {
     private fun feature(geometry: String, extra: String = "", status: String = "Actual", tipo: String = "Alert") =
         """{"features":[{"geometry":$geometry,"properties":{"id":"urn:x","event":"Tornado Warning","severity":"Extreme","status":"$status","messageType":"$tipo","onset":"2026-12-02T10:00:00-06:00","ends":"2026-12-02T11:00:00-06:00","description":"d","instruction":"i"$extra}}]}"""
 
+    /** Revisão r25: sem VTEC, a mensagem nova (sem references) e a sua reedição têm de dar a mesma chave. */
+    @Test fun reedicaoSemVtecTemAMesmaChave() {
+        val nova = NwsAlerts.parse(feature("null")).single()
+        val reedicao = NwsAlerts.parse(feature("null", ""","references":[{"identifier":"urn:x","sent":"2026-12-02T09:55:00-06:00"}]""",
+            tipo = "Update").replace("\"id\":\"urn:x\"", "\"id\":\"urn:y\"")).single()
+        assertEquals("urn:y", reedicao.id)
+        assertEquals("Tornado Warning|urn:x", nova.thread)
+        assertEquals(nova.thread, reedicao.thread)
+    }
+
     @Test fun semDesenhoDaAreaConfiaNoFiltroPorPonto() {
         val a = NwsAlerts.parse(feature("null")).single()
         assertTrue(a.preFiltered)
