@@ -22,13 +22,12 @@ import org.json.JSONObject
  */
 object EntreTvs {
     private const val TAG = "TvLauncher.EntreTvs"
-    private const val PREFS = "entre_tvs"
 
-    private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-    fun ligado(ctx: Context) = prefs(ctx).getBoolean("ligado", false)
+    /** O opt-in mora no [BetweenTvs] (:system), que o processo do player também lê. */
+    fun ligado(ctx: Context) = BetweenTvs.on(ctx)
 
     fun definir(ctx: Context, sim: Boolean) {
-        prefs(ctx).edit().putBoolean("ligado", sim).commit()
+        BetweenTvs.save(ctx, sim)
         Fundo.rodar("entre-tvs") { McpServidor.ajustar(ctx); TunelTailscale.reiniciar(); TunelTailscale.ajustar(ctx) }
     }
 
