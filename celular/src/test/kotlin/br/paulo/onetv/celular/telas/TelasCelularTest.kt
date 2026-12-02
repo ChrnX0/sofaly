@@ -44,9 +44,9 @@ import org.robolectric.shadows.ShadowLooper
 class TelasCelularTest {
     private val saida = File("build/telas")
 
-    @Config(qualifiers = "pt-w411dp-h891dp-port-xxhdpi-notnight") @Test fun ptClaro() = conferir("pt-claro")
-    @Config(qualifiers = "pt-w411dp-h891dp-port-xxhdpi-night") @Test fun ptEscuro() = conferir("pt-escuro")
-    @Config(qualifiers = "en-w411dp-h891dp-port-xxhdpi-night") @Test fun enEscuro() = conferir("en-escuro")
+    @Config(qualifiers = "pt-w411dp-h891dp-port-notnight-xxhdpi") @Test fun ptClaro() = conferir("pt-claro")
+    @Config(qualifiers = "pt-w411dp-h891dp-port-night-xxhdpi") @Test fun ptEscuro() = conferir("pt-escuro")
+    @Config(qualifiers = "en-w411dp-h891dp-port-night-xxhdpi") @Test fun enEscuro() = conferir("en-escuro")
 
     private val tv = Pareamento.Tv("Sala de estar", "127.0.0.1", fp = "AA:BB", id = "tv-teste")
 
