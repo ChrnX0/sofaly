@@ -57,8 +57,10 @@ async function fixtures() {
     // Modo leitura: liga ('on'), mostra só o texto (lista de dentro sem repetir a de fora, texto de HTML como texto), desliga ('off').
     p = await abrir('artigo.html')
     confere(await p.evaluate(reader) === 'on', 'leitura: esperava "on" no artigo')
-    const textos = await p.$$eval(`#${ID} > *`, els => els.map(e => e.textContent))
-    confere(textos.length === 7, `leitura: esperava 7 blocos (h1, p, h2, 3 li folha... ), vieram ${textos.length}: ${JSON.stringify(textos.map(t => t.slice(0, 20)))}`)
+    const textos = await p.$$eval(`#${ID} > *:not(img)`, els => els.map(e => e.textContent))
+    confere(textos.length === 8, `leitura: esperava 8 blocos de texto (título da página, h1, p, h2, 3 li folha... ), vieram ${textos.length}: ${JSON.stringify(textos.map(t => t.slice(0, 20)))}`)
+    confere(textos[0] === 'Artigo', 'leitura: o título da página devia ser o primeiro bloco')
+    confere(await p.$$eval(`#${ID} > img`, els => els.length) === 1, 'leitura: esperava só a imagem grande (a de 16 px é rastreador e fica de fora)')
     confere(!textos.some(t => t.includes('Amazonas') && t.includes('Sul do país')), 'leitura: o item de fora repetiu o texto dos de dentro')
     confere(textos.some(t => t.startsWith('<img src=x')), 'leitura: o texto com "<img" tem de aparecer como texto')
     confere(await p.evaluate(() => window.__xss) === undefined, 'leitura: HTML da página virou código (XSS)')
