@@ -1,0 +1,161 @@
+package br.paulo.tvlauncher
+
+import br.paulo.tvlauncher.resources.R
+import android.graphics.drawable.Drawable
+import android.view.View
+import android.widget.LinearLayout
+import android.widget.TextView
+import br.paulo.tvlauncher.alarm.Aniversarios
+import br.paulo.tvlauncher.alarm.Despertador
+import br.paulo.tvlauncher.home.HomeCardsTv
+import br.paulo.tvlauncher.home.atualizarCruz
+import br.paulo.tvlauncher.home.atualizarIlha
+import br.paulo.tvlauncher.player.ContaIptv
+import br.paulo.tvlauncher.player.PlayerArmazem
+import br.paulo.tvlauncher.settings.Extras
+import java.util.Locale
+
+/*
+ * As pílulas da HOME (avisos, vencimento, cartões, tocando agora, aniversário, jogo, alarme) que saíram da MainActivity
+ * (Refatoração G, frente A, passo 2, 02/12/2026). As views e o estado continuam na activity.
+ */
+
+/** Pílula de vidro do topo: o componente padrão do sistema de design (Estilo.pilula), com o foco padrão. */
+internal fun MainActivity.pilula(icone: android.graphics.drawable.Drawable? = null, vidro: Boolean = true): LinearLayout =
+    Estilo.pilula(this, icone, vidro = vidro)
+
+/** A cápsula dos avisos só aparece com pelo menos um deles (vazia, sobrava uma bolha de vidro sem nada). */
+internal fun MainActivity.atualizarAvisos() {
+    val algum = (0 until avisos.childCount).any { avisos.getChildAt(it).visibility == View.VISIBLE }
+    avisos.visibility = if (algum) View.VISIBLE else View.GONE
+}
+
+/** Lê o vencimento das listas fora da tela (decifra as contas) e mostra/esconde a pílula. */
+internal fun MainActivity.atualizarPilulaVencimento() {
+    if (!PlayerArmazem.temContas(this)) { pilulaVencimento.visibility = View.GONE; atualizarAvisos(); return }
+    Fundo.rodar {
+        val texto = runCatching { ContaIptv.avisoVencimento(PlayerArmazem.vencimentos(this), System.currentTimeMillis(),
+            t = ContaIptv.Textos(venceHoje = getString(R.string.cl_ci_vence_hoje), venceuCurto = getString(R.string.ci_venceu),
+                venceAmanha = getString(R.string.ci_vence_amanha), venceEmDias = { d -> getString(R.string.ci_vence_em, d) })) }.getOrNull()
+        ui.post {
+            if (isDestroyed) return@post
+            if (texto == null) { if (pilulaVencimento.hasFocus()) focoPadrao(); pilulaVencimento.visibility = View.GONE }
+            else { txtVencimento.text = texto; pilulaVencimento.visibility = View.VISIBLE }
+            atualizarAvisos()
+        }
+    }
+}
+
+/**
+ * As pílulas dos cartões próprios: lê o guardado (rápido) e mostra; depois, fora da tela, busca a cotação e testa os
+ * serviços (cada um tem o seu intervalo) e, se algo mudou, mostra de novo.
+ */
+internal fun MainActivity.atualizarPilulasCartoes(buscar: Boolean = false) {
+    Fundo.rodar("cartoes") {
+        if (buscar) {
+            val mudou = runCatching { HomeCardsTv.atualizarCotacoes(this) }.getOrDefault(false) or
+                runCatching { HomeCardsTv.testarServicos(this) }.getOrDefault(false)
+            if (mudou) ui.post { if (!isDestroyed) atualizarPilulasCartoes() }
+            runCatching { HomeCardsTv.avisarLembretes(this) }
+        }
+        val cotacao = runCatching { HomeCardsTv.textoCotacao(this) }.getOrNull()
+        val lembretes = runCatching { HomeCardsTv.textosLembretes(this) }.getOrDefault(emptyList())
+        val contagem = runCatching { HomeCardsTv.textoContagem(this) }.getOrNull()
+        val servico = runCatching { HomeCardsTv.textoServicoFora(this) }.getOrNull()
+        val jogo = runCatching { if (Extras.ligado(this, Extras.Chave.CARTAO_PLACAR)) LembretesTv.proximoJogo(this) else null }.getOrNull()
+        ui.post {
+            if (isDestroyed) return@post
+            cortadas.clear()   // de novo com todos; o ajuste da barra (esquerda) corta o que não couber
+            fun mostrar(p: LinearLayout, t: TextView, texto: String?) {
+                if (texto == null) { if (p.hasFocus()) focoPadrao(); p.visibility = View.GONE }
+                else { t.text = texto; p.visibility = View.VISIBLE }
+            }
+            mostrar(pilulaCotacao, txtCotacao, cotacao)
+            mostrar(pilulaLembreteCasa, txtLembreteCasa, lembretes.firstOrNull()?.let { it + if (lembretes.size > 1) "  +${lembretes.size - 1}" else "" })
+            mostrar(pilulaContagem, txtContagem, contagem)
+            mostrar(pilulaServico, txtServico, servico)
+            atualizarAvisos()
+            atualizarIlha()
+            if (jogo != jogoCruz) { jogoCruz = jogo; atualizarCruz() }
+        }
+    }
+}
+
+internal fun MainActivity.mostrarTocando(p: TocandoAgoraTv.Pilula?, icone: android.graphics.drawable.Drawable?) {
+    ui.removeCallbacks(tarefaTocando)
+    // Plugin de fundo que pediu "tocando agora" (24/11/2026): título e artista, nada mais (nem o pacote).
+    (fundo as? br.paulo.tvlauncher.screensaver.WallpaperPluginView)?.tocando(p?.tocando == true, p?.titulo, p?.subtitulo)
+    val ouvindo = p?.takeIf { it.nosso && it.tocando }?.let { it.tipoNosso.ifEmpty { "radio" } to it.titulo }
+    if (ouvindo != ouvindoCruz) { ouvindoCruz = ouvindo; atualizarCruz() }
+    if (p == null) {
+        if (pilulaTocando.hasFocus()) focoPadrao()   // o foco não pode ficar numa pílula invisível
+        capsulaTocando.visibility = View.GONE
+        barrasTocando.tocando = false
+        pacoteTocando = null; capaTocandoDe = null; capaTocando.setImageDrawable(null); tocandoNosso = false
+        return
+    }
+    pacoteTocando = p.pacote
+    tocandoNosso = p.nosso; tipoNosso = p.tipoNosso
+    txtTocandoTitulo.text = p.titulo
+    txtTocandoSub.text = p.subtitulo
+    barrasTocando.tocando = p.tocando
+    val de = p.pacote + "\u0000" + p.titulo + (if (p.capa != null) "" else "\u0000icone")
+    if (de != capaTocandoDe) {
+        capaTocandoDe = de
+        if (p.capa != null) capaTocando.setImageBitmap(p.capa) else capaTocando.setImageDrawable(icone)
+    }
+    pilulaTocando.contentDescription = getString(R.string.l75_pilula, p.titulo, p.subtitulo)
+    capsulaTocando.visibility = View.VISIBLE
+    // Pausada: some sozinha depois do prazo. A nossa rádio: confere também tocando (se o ":player" cair, não há aviso).
+    if (!p.tocando || p.nosso) ui.postDelayed(tarefaTocando, 60_000)
+    atualizarIlha()   // pausar/continuar não muda o tamanho de nada: a Ilha não veria pela arrumação da tela
+}
+
+/** Ideia 93: aniversário hoje ou amanhã (lista da TV). Mais de um: o primeiro e "+N". */
+internal fun MainActivity.atualizarPilulaAniversario() {
+    Fundo.rodar {
+        val textos = runCatching { Aniversarios.textos(this) }.getOrDefault(emptyList())
+        ui.post {
+            if (isDestroyed) return@post
+            if (textos.isEmpty()) { if (pilulaAniversario.hasFocus()) focoPadrao(); pilulaAniversario.visibility = View.GONE }
+            else {
+                txtAniversario.text = "\uD83C\uDF82 " + textos.first() + if (textos.size > 1) "  +${textos.size - 1}" else ""
+                pilulaAniversario.visibility = View.VISIBLE
+            }
+            atualizarAvisos()
+        }
+    }
+}
+
+/** Ideia 12: lê os lembretes fora da tela e mostra/esconde a pílula do próximo jogo do "Meu time" (LembretesTv). */
+internal fun MainActivity.atualizarPilulaJogo() {
+    Fundo.rodar {
+        val texto = runCatching { LembretesTv.proximoJogo(this) }.getOrNull()
+        ui.post {
+            if (isDestroyed) return@post
+            if (texto == null) { if (pilulaJogo.hasFocus()) focoPadrao(); pilulaJogo.visibility = View.GONE }
+            else { txtJogo.text = texto; pilulaJogo.visibility = View.VISIBLE }
+            atualizarAvisos()
+        }
+    }
+}
+
+/** O próximo despertador na pílula: "hoje 18:30", "amanhã 6:30" ou "sáb 7:00". Sem alarme, a pílula some. */
+internal fun MainActivity.atualizarPilulaAlarme() {
+    val prox = runCatching { Despertador.proximo(this) }.getOrNull()
+    if (prox == null) { alarmeEm = null; if (pilulaAlarme.hasFocus()) focoPadrao(); pilulaAlarme.visibility = View.GONE; atualizarAvisos(); return }
+    val quando = java.util.Calendar.getInstance().apply { timeInMillis = prox.second }
+    val hoje = java.util.Calendar.getInstance()
+    val dias = ((java.time.LocalDate.of(quando.get(java.util.Calendar.YEAR), quando.get(java.util.Calendar.MONTH) + 1, quando.get(java.util.Calendar.DAY_OF_MONTH)).toEpochDay()) -
+        java.time.LocalDate.of(hoje.get(java.util.Calendar.YEAR), hoje.get(java.util.Calendar.MONTH) + 1, hoje.get(java.util.Calendar.DAY_OF_MONTH)).toEpochDay())
+    val hora = TimeText.clock(prox.second)   // segue o 12/24 h do relógio (caça 02/12)
+    val dia = when (dias) {
+        0L -> getString(R.string.home_alarme_hoje)
+        1L -> getString(R.string.home_alarme_amanha)
+        else -> java.text.SimpleDateFormat("EEE", java.util.Locale.getDefault()).format(java.util.Date(prox.second)).trimEnd('.')
+    }
+    alarmeEm = prox.second
+    txtAlarme.text = "$dia $hora"
+    pilulaAlarme.visibility = View.VISIBLE
+    atualizarAvisos()
+}

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.mostrarChance
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
