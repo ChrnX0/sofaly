@@ -54,23 +54,32 @@ object SincronizarFilmes {
         else -> null
     }
 
+    /** Os ids de um item salvo na nossa cópia da biblioteca ([simklBibliotecaParaJson]); as respostas de fora usam [ids]. */
     fun lerIds(o: JSONObject?): Ids {
         if (o == null) return Ids()
         val imdb = o.optString("imdb").trim().takeIf { InfoExterna.idImdbValido(it) }
         return Ids(inteiro(o, "tmdb"), imdb, inteiro(o, "trakt"), inteiro(o, "simkl") ?: inteiro(o, "simkl_id"))
     }
 
-    fun lerItem(o: JSONObject?, tipo: Tipo): Item? {
+    /** Os ids de uma resposta do Trakt, Simkl ou MDBList ([SyncModels]). */
+    private fun ids(o: SyncIds?): Ids {
+        if (o == null) return Ids()
+        val imdb = o.imdb.orEmpty().trim().takeIf { InfoExterna.idImdbValido(it) }
+        return Ids(o.tmdb, imdb, o.trakt, o.simkl ?: o.simklId)
+    }
+
+    private fun lerItem(o: SyncMedia?, tipo: Tipo): Item? {
         if (o == null) return null
-        val ids = lerIds(o.optJSONObject("ids"))
+        val ids = ids(o.ids)
         if (ids.vazio) return null
-        return Item(tipo, ids, o.optString("title").takeIf { it != "null" }.orEmpty(), inteiro(o, "year"))
+        return Item(tipo, ids, o.title?.takeIf { it != "null" }.orEmpty(), o.year)
     }
 
     /** Data ISO do Trakt/Simkl ("2014-11-20T07:01:32.000Z") em ms; null se não vier. */
     fun lerData(s: String?): Long? = s?.takeIf { it.isNotBlank() && it != "null" }?.let { runCatching { Instant.parse(it).toEpochMilli() }.getOrNull() }
 
-    private fun arranjo(json: String): JSONArray? = runCatching { JSONArray(json) }.getOrNull()
+    /** Uma data de atividade guardada como veio; vazia, "null" ou ausente = fora. */
+    private fun data(s: String?): String? = s?.takeIf { it.isNotBlank() && it != "null" }
 
     // ================================================================ Trakt
 
@@ -80,62 +89,57 @@ object SincronizarFilmes {
      */
     fun traktLerItens(json: String): List<Item>? {
         // Corpo ilegível (ou cortado no limite de 2 MB) = null, nunca "lista vazia": vazia apagaria os Interesses daqui.
-        val a = arranjo(json) ?: return null
-        return (0 until a.length()).mapNotNull { i ->
-            val o = a.optJSONObject(i) ?: return@mapNotNull null
-            when (o.optString("type")) {
-                "movie" -> lerItem(o.optJSONObject("movie"), Tipo.FILME)
-                "show" -> lerItem(o.optJSONObject("show"), Tipo.SERIE)
-                else -> o.optJSONObject("movie")?.let { lerItem(it, Tipo.FILME) } ?: o.optJSONObject("show")?.let { lerItem(it, Tipo.SERIE) }
+        val a = SyncJson.lista(json, SyncEntry.serializer()) ?: return null
+        return a.mapNotNull { o ->
+            if (o == null) return@mapNotNull null
+            when (o.type) {
+                "movie" -> lerItem(o.movie, Tipo.FILME)
+                "show" -> lerItem(o.show, Tipo.SERIE)
+                else -> o.movie?.let { lerItem(it, Tipo.FILME) } ?: o.show?.let { lerItem(it, Tipo.SERIE) }
             }
         }
     }
 
     /** GET /sync/watched/{movies|shows}: [{plays, last_watched_at, movie|show, seasons:[{number, episodes:[{number}]}]}]. */
     fun traktLerVistos(json: String, tipo: Tipo): List<Visto>? {
-        val a = arranjo(json) ?: return null
-        return (0 until a.length()).mapNotNull { i ->
-            val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val item = lerItem(o.optJSONObject(if (tipo == Tipo.FILME) "movie" else "show"), tipo) ?: return@mapNotNull null
-            val reset = lerData(o.optString("reset_at"))
+        val a = SyncJson.lista(json, SyncEntry.serializer()) ?: return null
+        return a.mapNotNull { o ->
+            if (o == null) return@mapNotNull null
+            val item = lerItem(if (tipo == Tipo.FILME) o.movie else o.show, tipo) ?: return@mapNotNull null
+            val reset = lerData(o.resetAt)
             val eps = HashSet<Ep>()
-            o.optJSONArray("seasons")?.let { ts ->
-                for (j in 0 until ts.length()) {
-                    val t = ts.optJSONObject(j) ?: continue
-                    val n = t.optInt("number", -1).takeIf { it >= 0 } ?: continue
-                    val es = t.optJSONArray("episodes") ?: continue
-                    for (k in 0 until es.length()) {
-                        val e = es.optJSONObject(k) ?: continue
-                        // Reassistindo (reset_at): o que foi visto antes do recomeço não conta.
-                        if (reset != null && (lerData(e.optString("last_watched_at")) ?: Long.MAX_VALUE) < reset) continue
-                        e.optInt("number", -1).takeIf { it >= 0 }?.let { eps += Ep(n, it) }
-                    }
+            for (t in o.seasons.orEmpty()) {
+                if (t == null) continue
+                val n = (t.number ?: -1).takeIf { it >= 0 } ?: continue
+                for (e in t.episodes ?: continue) {
+                    if (e == null) continue
+                    // Reassistindo (reset_at): o que foi visto antes do recomeço não conta.
+                    if (reset != null && (lerData(e.lastWatchedAt) ?: Long.MAX_VALUE) < reset) continue
+                    (e.number ?: -1).takeIf { it >= 0 }?.let { eps += Ep(n, it) }
                 }
             }
-            Visto(item, lerData(o.optString("last_watched_at")) ?: 0, eps)
+            Visto(item, lerData(o.lastWatchedAt) ?: 0, eps)
         }
     }
 
     /** GET /sync/playback: [{progress, paused_at, id, type:"movie"|"episode", movie | episode+show}]. */
-    fun traktLerPausas(json: String): List<Pausa> {
-        val a = arranjo(json) ?: return emptyList()
-        return (0 until a.length()).mapNotNull { i -> lerPausa(a.optJSONObject(i)) }
-    }
+    fun traktLerPausas(json: String): List<Pausa> =
+        SyncJson.lista(json, SyncEntry.serializer())?.mapNotNull { lerPausa(it) }.orEmpty()
 
     /** Uma pausa no formato do Trakt (o Simkl usa o mesmo desenho em /sync/playback). */
-    fun lerPausa(o: JSONObject?): Pausa? {
+    private fun lerPausa(o: SyncEntry?): Pausa? {
         if (o == null) return null
-        val prog = o.optDouble("progress", -1.0).toFloat().takeIf { it in 0f..100f } ?: return null
-        val quando = lerData(o.optString("paused_at")) ?: 0
-        val id = o.optLong("id", 0)
-        val ep = o.optJSONObject("episode")
-        return if (ep != null || o.optString("type") == "episode") {
-            val s = lerItem(o.optJSONObject("show"), Tipo.SERIE) ?: return null
-            val t = ep?.optInt("season", -1) ?: -1; val n = ep?.optInt("number", -1) ?: -1
+        val prog = (o.progress ?: -1.0).toFloat().takeIf { it in 0f..100f } ?: return null
+        val quando = lerData(o.pausedAt) ?: 0
+        val id = o.id ?: 0
+        val ep = o.episode
+        return if (ep != null || o.type == "episode") {
+            val s = lerItem(o.show, Tipo.SERIE) ?: return null
+            val t = ep?.season ?: -1; val n = ep?.number ?: -1
             if (t < 0 || n < 0) return null
             Pausa(s, Ep(t, n), prog, quando, id)
         } else {
-            Pausa(lerItem(o.optJSONObject("movie"), Tipo.FILME) ?: return null, null, prog, quando, id)
+            Pausa(lerItem(o.movie, Tipo.FILME) ?: return null, null, prog, quando, id)
         }
     }
 
@@ -143,15 +147,17 @@ object SincronizarFilmes {
      * GET /sync/last_activities: as datas que dizem o que mudou. Guardamos só as que pedem uma leitura: comparar com as
      * da última vez e buscar só o que mudou ([mudou]).
      */
-    fun traktLerAtividades(json: String): Map<String, String> = runCatching {
-        val o = JSONObject(json)
+    fun traktLerAtividades(json: String): Map<String, String> {
+        val o = TmdbJson.top(json, SyncActivities.serializer()) ?: return emptyMap()
         val m = HashMap<String, String>()
-        fun pega(grupo: String, campo: String) { o.optJSONObject(grupo)?.optString(campo)?.takeIf { it.isNotBlank() && it != "null" }?.let { m["$grupo.$campo"] = it } }
-        pega("movies", "watched_at"); pega("movies", "paused_at"); pega("episodes", "watched_at"); pega("episodes", "paused_at")
-        pega("watchlist", "updated_at"); pega("movies", "watchlisted_at"); pega("shows", "watchlisted_at"); pega("lists", "updated_at")
-        o.optString("all").takeIf { it.isNotBlank() && it != "null" }?.let { m["all"] = it }
-        m
-    }.getOrDefault(emptyMap())
+        fun pega(chave: String, v: String?) { data(v)?.let { m[chave] = it } }
+        pega("movies.watched_at", o.movies?.watchedAt); pega("movies.paused_at", o.movies?.pausedAt)
+        pega("episodes.watched_at", o.episodes?.watchedAt); pega("episodes.paused_at", o.episodes?.pausedAt)
+        pega("watchlist.updated_at", o.watchlist?.updatedAt); pega("movies.watchlisted_at", o.movies?.watchlistedAt)
+        pega("shows.watchlisted_at", o.shows?.watchlistedAt); pega("lists.updated_at", o.lists?.updatedAt)
+        pega("all", o.all)
+        return m
+    }
 
     /** Alguma das [campos] mudou desde [antes]? (Sem a foto de antes, tudo mudou.) */
     fun mudou(antes: Map<String, String>?, agora: Map<String, String>, vararg campos: String): Boolean =
@@ -169,26 +175,21 @@ object SincronizarFilmes {
     }
 
     /** GET /users/me/lists: [{name, item_count, ids:{trakt, slug}}]. */
-    fun traktLerListas(json: String): List<ListaFora> {
-        val a = arranjo(json) ?: return emptyList()
-        return (0 until a.length()).mapNotNull { i -> lerListaTrakt(a.optJSONObject(i), "") }
-    }
+    fun traktLerListas(json: String): List<ListaFora> =
+        SyncJson.lista(json, TraktListInfo.serializer())?.mapNotNull { lerListaTrakt(it, "") }.orEmpty()
 
     /** GET /users/me/likes/lists: [{liked_at, type:"list", list:{..., user:{ids:{slug}}}}]. */
-    fun traktLerCurtidas(json: String): List<ListaFora> {
-        val a = arranjo(json) ?: return emptyList()
-        return (0 until a.length()).mapNotNull { i ->
-            val l = a.optJSONObject(i)?.optJSONObject("list") ?: return@mapNotNull null
-            val dono = l.optJSONObject("user")?.optJSONObject("ids")?.optString("slug").orEmpty()
-            lerListaTrakt(l, dono)
-        }
-    }
+    fun traktLerCurtidas(json: String): List<ListaFora> =
+        SyncJson.lista(json, TraktLike.serializer())?.mapNotNull { c ->
+            val l = c?.list ?: return@mapNotNull null
+            lerListaTrakt(l, l.user?.ids?.slug.orEmpty())
+        }.orEmpty()
 
-    private fun lerListaTrakt(o: JSONObject?, dono: String): ListaFora? {
+    private fun lerListaTrakt(o: TraktListInfo?, dono: String): ListaFora? {
         if (o == null) return null
-        val id = o.optJSONObject("ids")?.let { inteiro(it, "trakt") } ?: return null
-        val nome = o.optString("name").trim().takeIf { it.isNotEmpty() } ?: return null
-        return ListaFora("trakt", id.toString(), nome.take(80), o.optInt("item_count", 0), dono)
+        val id = o.ids?.trakt ?: return null
+        val nome = o.name?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+        return ListaFora("trakt", id.toString(), nome.take(80), o.itemCount ?: 0, dono)
     }
 
     // ================================================================ Simkl
@@ -196,55 +197,54 @@ object SincronizarFilmes {
     /** Um item de /sync/all-items com o status em que está na lista do Simkl. */
     data class EntradaSimkl(val item: Item, val status: String, val quandoMs: Long)
 
+    /** As três listas de /sync/all-items, com o campo do título e o tipo de cada uma (anime conta como série). */
+    private fun SimklLibrary.grupos() = listOf(Triple(movies, false, Tipo.FILME), Triple(shows, true, Tipo.SERIE), Triple(anime, true, Tipo.SERIE))
+
     /**
      * GET /sync/all-items: {"movies":[{"movie":{...},"status":"plantowatch","last_watched_at":...}],
      * "shows":[{"show":{...},"status":"watching"}], "anime":[{"show":{...},...}]}. Anime conta como série.
      */
-    fun simklLerTodos(json: String): List<EntradaSimkl>? = runCatching {
-        val o = JSONObject(json)
+    fun simklLerTodos(json: String): List<EntradaSimkl>? {
+        // Ilegível ou cortado: null (a sincronização pula; lista vazia apagaria tudo).
+        val o = TmdbJson.top(json, SimklLibrary.serializer()) ?: return null
         val r = ArrayList<EntradaSimkl>()
-        for ((grupo, campo, tipo) in listOf(Triple("movies", "movie", Tipo.FILME), Triple("shows", "show", Tipo.SERIE), Triple("anime", "show", Tipo.SERIE))) {
-            val a = o.optJSONArray(grupo) ?: continue
-            for (i in 0 until a.length()) {
-                val e = a.optJSONObject(i) ?: continue
-                val item = lerItem(e.optJSONObject(campo), tipo) ?: continue
-                r += EntradaSimkl(item, e.optString("status"), lerData(e.optString("last_watched_at")) ?: lerData(e.optString("added_to_watchlist_at")) ?: 0)
-            }
+        for ((a, serie, tipo) in o.grupos()) for (e in a ?: continue) {
+            if (e == null) continue
+            val item = lerItem(if (serie) e.show else e.movie, tipo) ?: continue
+            r += EntradaSimkl(item, e.status.orEmpty(), lerData(e.lastWatchedAt) ?: lerData(e.addedToWatchlistAt) ?: 0)
         }
-        r as List<EntradaSimkl>
-    }.getOrNull()   // ilegível ou cortado: null (a sincronização pula; lista vazia apagaria tudo)
+        return r
+    }
 
     /** GET /sync/activities: o "all" (se não mudou, nada mudou: a doc manda parar aí). */
-    fun simklLerAtividades(json: String): Map<String, String> = runCatching {
-        val o = JSONObject(json)
+    fun simklLerAtividades(json: String): Map<String, String> {
+        val o = TmdbJson.top(json, SyncActivities.serializer()) ?: return emptyMap()
         val m = HashMap<String, String>()
-        o.optString("all").takeIf { it.isNotBlank() && it != "null" }?.let { m["all"] = it }
-        for (g in listOf("movies", "tv_shows", "anime")) {
-            val x = o.optJSONObject(g) ?: continue
-            for (c in listOf("plantowatch", "completed", "watching", "playback", "removed_from_list")) {
-                x.optString(c).takeIf { it.isNotBlank() && it != "null" }?.let { m["$g.$c"] = it }
-            }
+        data(o.all)?.let { m["all"] = it }
+        for ((g, x) in listOf("movies" to o.movies, "tv_shows" to o.tvShows, "anime" to o.anime)) {
+            if (x == null) continue
+            for ((c, v) in listOf("plantowatch" to x.plantowatch, "completed" to x.completed, "watching" to x.watching,
+                    "playback" to x.playback, "removed_from_list" to x.removedFromList)) data(v)?.let { m["$g.$c"] = it }
         }
-        m
-    }.getOrDefault(emptyMap())
+        return m
+    }
 
     /**
      * GET /sync/all-items?extended=simkl_ids_only: só o ids.simkl de cada item da biblioteca (até 60 mil). Serve para
      * achar o que a pessoa tirou lá fora (o date_from só traz o que entrou ou mudou). null = resposta ilegível.
      */
-    fun simklLerIds(json: String): Set<Int>? = runCatching {
-        val o = JSONObject(json)
+    fun simklLerIds(json: String): Set<Int>? {
+        val o = TmdbJson.top(json, SimklLibrary.serializer()) ?: return null
         val r = HashSet<Int>()
-        for ((grupo, campo) in listOf("movies" to "movie", "shows" to "show", "anime" to "show")) {
-            val a = o.optJSONArray(grupo) ?: continue
-            for (i in 0 until a.length()) {
-                val e = a.optJSONObject(i) ?: continue
-                val ids = (e.optJSONObject(campo) ?: e).optJSONObject("ids") ?: continue
-                inteiro(ids, "simkl")?.let { r += it }
-            }
+        for ((a, serie, _) in o.grupos()) for (e in a ?: continue) {
+            if (e == null) continue
+            // Os ids no título ({movie|show:{ids}}) ou soltos no item.
+            val m = if (serie) e.show else e.movie
+            val ids = (if (m != null) m.ids else e.ids) ?: continue
+            ids.simkl?.let { r += it }
         }
-        r as Set<Int>
-    }.getOrNull()
+        return r
+    }
 
     /**
      * Chave de um item na cópia local da biblioteca do Simkl: "s<id simkl>"; um item que nós mesmos mandamos e ainda
@@ -347,30 +347,28 @@ object SincronizarFilmes {
 
     /** GET /lists/user ([{id, name, slug, items}]), /lists/top e /lists/search (o mesmo desenho) e /lists/liked ({lists:[...]}). */
     fun mdblistLerListas(json: String): List<ListaFora> {
-        val a = arranjo(json) ?: runCatching { JSONObject(json).optJSONArray("lists") }.getOrNull() ?: return emptyList()
-        return (0 until a.length()).mapNotNull { i ->
-            val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val id = inteiro(o, "id") ?: return@mapNotNull null
-            val nome = o.optString("name").trim().takeIf { it.isNotEmpty() && it != "null" } ?: return@mapNotNull null
-            ListaFora("mdblist", id.toString(), nome.take(80), o.optInt("items", 0), o.optString("user_name").takeIf { it != "null" }.orEmpty())
+        val a = SyncJson.lista(json, MdblistListInfo.serializer()) ?: TmdbJson.top(json, MdblistLiked.serializer())?.lists
+            ?: return emptyList()
+        return a.mapNotNull { o ->
+            if (o == null) return@mapNotNull null
+            val id = o.id ?: return@mapNotNull null
+            val nome = o.name?.trim()?.takeIf { it.isNotEmpty() && it != "null" } ?: return@mapNotNull null
+            ListaFora("mdblist", id.toString(), nome.take(80), o.items ?: 0, o.userName?.takeIf { it != "null" }.orEmpty())
         }
     }
 
     /** GET /lists/{id}/items: {"movies":[{rank, title, release_year, ids:{imdb, tmdb}}], "shows":[...]} na ordem do rank. */
-    fun mdblistLerItens(json: String): List<Item> = runCatching {
-        val o = JSONObject(json)
+    fun mdblistLerItens(json: String): List<Item> {
+        val o = TmdbJson.top(json, MdblistItems.serializer()) ?: return emptyList()
         val r = ArrayList<Pair<Int, Item>>()
-        for ((g, tipo) in listOf("movies" to Tipo.FILME, "shows" to Tipo.SERIE)) {
-            val a = o.optJSONArray(g) ?: continue
-            for (i in 0 until a.length()) {
-                val e = a.optJSONObject(i) ?: continue
-                val ids = lerIds(e.optJSONObject("ids")).let { if (it.imdb == null) it.copy(imdb = e.optString("imdb_id").takeIf { s -> InfoExterna.idImdbValido(s) }) else it }
-                if (ids.vazio) continue
-                r += e.optInt("rank", Int.MAX_VALUE) to Item(tipo, ids, e.optString("title").takeIf { it != "null" }.orEmpty(), inteiro(e, "release_year"))
-            }
+        for ((a, tipo) in listOf(o.movies to Tipo.FILME, o.shows to Tipo.SERIE)) for (e in a ?: continue) {
+            if (e == null) continue
+            val ids = ids(e.ids).let { if (it.imdb == null) it.copy(imdb = e.imdbId?.takeIf { s -> InfoExterna.idImdbValido(s) }) else it }
+            if (ids.vazio) continue
+            r += (e.rank ?: Int.MAX_VALUE) to Item(tipo, ids, e.title?.takeIf { it != "null" }.orEmpty(), e.releaseYear)
         }
-        r.sortedBy { it.first }.map { it.second }
-    }.getOrDefault(emptyList())
+        return r.sortedBy { it.first }.map { it.second }
+    }
 
     // ================================================================ corpos (o que vai para fora)
 
