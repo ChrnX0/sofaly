@@ -33,6 +33,6 @@ dependencies {
     implementation(project(":api"))
     implementation(project(":provider"))
     // Teste do Dhizuku embutido (15/11/2026): cliente igual aos apps feitos para o Dhizuku.
-    implementation("io.github.iamr0s:Dhizuku-API:2.7.0")
+    implementation("io.github.iamr0s:Dhizuku-API:2.8.0")
     implementation("org.lsposed.hiddenapibypass:hiddenapibypass:6.2")
 }
