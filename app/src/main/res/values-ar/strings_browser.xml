@@ -16,4 +16,7 @@
     <string name="browser_reader_empty">لا يوجد نص قابل للقراءة في هذه الصفحة</string>
     <string name="browser_clean">تنظيف الصفحة</string>
     <string name="browser_clean_none">لا يوجد ما يمكن تنظيفه في هذه الصفحة</string>
+    <string name="browser_history">السجل</string>
+    <string name="browser_history_clear">مسح السجل</string>
+    <string name="browser_history_empty">لم تتم زيارة أي صفحة بعد</string>
 </resources>

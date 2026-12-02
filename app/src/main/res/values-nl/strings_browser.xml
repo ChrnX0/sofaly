@@ -16,4 +16,7 @@
     <string name="browser_reader_empty">Deze pagina heeft geen leesbare tekst</string>
     <string name="browser_clean">Pagina opruimen</string>
     <string name="browser_clean_none">Niets op te ruimen op deze pagina</string>
+    <string name="browser_history">Geschiedenis</string>
+    <string name="browser_history_clear">Geschiedenis wissen</string>
+    <string name="browser_history_empty">Nog geen pagina\'s bezocht</string>
 </resources>

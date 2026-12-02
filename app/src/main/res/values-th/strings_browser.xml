@@ -16,4 +16,7 @@
     <string name="browser_reader_empty">หน้านี้ไม่มีข้อความให้อ่าน</string>
     <string name="browser_clean">ล้างหน้า</string>
     <string name="browser_clean_none">ไม่มีอะไรให้ล้างในหน้านี้</string>
+    <string name="browser_history">ประวัติ</string>
+    <string name="browser_history_clear">ล้างประวัติ</string>
+    <string name="browser_history_empty">ยังไม่มีหน้าที่เคยเข้าชม</string>
 </resources>
