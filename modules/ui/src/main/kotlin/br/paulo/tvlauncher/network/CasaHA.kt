@@ -160,7 +160,9 @@ object CasaHA {
     /** "23.456" + "°C" -> "23,5 °C" (no máximo 1 casa, vírgula ou ponto conforme o idioma). Não numérico: null. Pura. */
     fun valorSensor(estado: String, unidade: String?, local: java.util.Locale = java.util.Locale.getDefault()): String? {
         val v = estado.toDoubleOrNull()?.takeIf { it.isFinite() } ?: return null
-        val n = java.text.NumberFormat.getNumberInstance(local).apply { maximumFractionDigits = 1; minimumFractionDigits = 0 }.format(v)
+        // Arredonda antes de formatar: -0,04 virava "-0 °C" (caça 02/12/2026).
+        val r = Math.round(v * 10) / 10.0
+        val n = java.text.NumberFormat.getNumberInstance(local).apply { maximumFractionDigits = 1; minimumFractionDigits = 0 }.format(if (r == 0.0) 0.0 else r)
         val u = unidade?.trim()?.take(8).orEmpty()
         return if (u.isEmpty()) n else if (u == "%") "$n%" else "$n $u"
     }

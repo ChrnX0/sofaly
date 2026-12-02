@@ -68,7 +68,7 @@ class ForecastData(
         return DicasClima.Entrada(chovendo,
             (i0 until fim).map { i -> DicasClima.Hora(hTempo[i].substring(11, 13).toInt(), if (i == i0) tempAgora.toDouble() else hTemp[i],
                 hChuva[i], hUv.getOrElse(i) { 0.0 }, if (i == i0) eDia else eDiaNaHora(i), hTempo[i].startsWith(hoje)) },
-            maxHoje, dChuva.getOrNull(1))
+            maxHoje, dChuva.getOrNull(1), fahrenheit = WeatherConfig.USAR_FAHRENHEIT)
     }
 }
 

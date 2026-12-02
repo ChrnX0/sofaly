@@ -46,9 +46,14 @@ object AvisoTemperatura {
     }
 
     /** Com a previsão em mãos: avisa ou não. [maxHoje] = máxima de hoje; [minAmanha] = mínima de amanhã (madrugada). */
-    fun decidir(tipo: Tipo, maxHoje: Double?, minAmanha: Double?): Int? = when (tipo) {
-        Tipo.CALOR -> maxHoje?.takeIf { it >= CALOR }?.let { Math.round(it).toInt() }
-        Tipo.FRIO -> minAmanha?.takeIf { it <= FRIO }?.let { Math.round(it).toInt() }
+    // [fahrenheit]: os valores vêm em °F (e saem em °F no aviso); CALOR/FRIO são em °C (caça 02/12/2026: em °F, 70 °F
+    // passava de CALOR e o aviso de calor saía todo dia).
+    fun decidir(tipo: Tipo, maxHoje: Double?, minAmanha: Double?, fahrenheit: Boolean = false): Int? {
+        fun c(v: Double) = if (fahrenheit) (v - 32) * 5 / 9 else v
+        return when (tipo) {
+            Tipo.CALOR -> maxHoje?.takeIf { c(it) >= CALOR }?.let { Math.round(it).toInt() }
+            Tipo.FRIO -> minAmanha?.takeIf { c(it) <= FRIO }?.let { Math.round(it).toInt() }
+        }
     }
 
     /** "2026-11-14": a chave do dia, para um aviso de cada tipo por dia. */
@@ -68,7 +73,7 @@ object AvisoTemperatura {
         val dia = chaveDia(agora)
         if (p.getString("dia_" + tipo.name, "") == dia) return "já avisou hoje"
         val (max, min) = try { buscar(app) } catch (e: Exception) { return "previsão falhou: ${e.javaClass.simpleName}" }
-        val graus = decidir(tipo, max, min) ?: return "sem ${tipo.name.lowercase()} forte"
+        val graus = decidir(tipo, max, min, WeatherConfig.USAR_FAHRENHEIT) ?: return "sem ${tipo.name.lowercase()} forte"
         val r = mostrar(app, tipo, graus)
         if (r == TvNotice.Result.SHOWN) p.edit().putString("dia_" + tipo.name, dia).apply()
         Log.i(TAG, "${tipo.name} $graus°: ${r.word}")
@@ -87,7 +92,8 @@ object AvisoTemperatura {
     private fun buscar(app: Context): Pair<Double?, Double?> {
         val ponto = Localizacao.atual(app) { Http.getText(it) } ?: throw IllegalStateException("sem localização")
         val url = "https://api.open-meteo.com/v1/forecast?latitude=${ponto.lat}&longitude=${ponto.lon}" +
-            "&daily=temperature_2m_max,temperature_2m_min&forecast_days=2&timezone=auto"
+            "&daily=temperature_2m_max,temperature_2m_min&forecast_days=2&timezone=auto" +
+            (if (WeatherConfig.USAR_FAHRENHEIT) "&temperature_unit=fahrenheit" else "")   // a mesma unidade das outras fontes
         val d = (if (DataSources.weather(app) != WeatherSource.Kind.OPEN_METEO) DataSources.forecast(app, ponto.lat, ponto.lon, desdeAgora = true, dias = 2)
             else Http.getText(url)?.let { JSONObject(it) })?.getJSONObject("daily") ?: throw IllegalStateException("sem resposta")
         fun valor(k: String, i: Int) = d.optJSONArray(k)?.let { if (it.isNull(i)) null else it.optDouble(i).takeIf { v -> !v.isNaN() } }
