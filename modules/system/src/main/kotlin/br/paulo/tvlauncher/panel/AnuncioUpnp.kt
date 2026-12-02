@@ -35,6 +35,18 @@ object AnuncioUpnp {
     /** O MTP acabou de sair do anúncio: o próximo anúncio manda o "saí" dele (só uma vez). */
     @Volatile private var tirarMtp = false
 
+    /**
+     * O painel está no ar (PainelWeb.ligado, no :app; ligado no CoreHooks). Sem ligação (testes JVM): false, como uma TV
+     * sem o painel, e nada é anunciado.
+     */
+    @Volatile var panelOn: () -> Boolean = { false }
+
+    /**
+     * A rede de casa apareceu ou o IP mudou: o túnel do MCP confere o endereço (TunelTailscale.conferirIp, ligado no
+     * CoreHooks). Sem ligação: nada, como uma TV sem o MCP.
+     */
+    @Volatile var onHomeIpChanged: (Context) -> Unit = {}
+
     @Synchronized fun ligar(ctx: Context) {
         val app = ctx.applicationContext
         contexto = app
@@ -55,7 +67,7 @@ object AnuncioUpnp {
         tirarMtp = !sim
         val app = contexto ?: return
         if (thread != null) desligar()
-        if (PainelWeb.ligado()) ligar(app)
+        if (panelOn()) ligar(app)
     }
 
     @Synchronized fun desligar() {
@@ -75,7 +87,7 @@ object AnuncioUpnp {
             ipAchado = HomeLan.ips().minOrNull()
         }
         val ip: String = ipAchado
-        runCatching { br.paulo.tvlauncher.mcp.TunelTailscale.conferirIp(app) }   // TV que ligou antes do Wi-Fi
+        runCatching { onHomeIpChanged(app) }   // TV que ligou antes do Wi-Fi
         var trocouIp = false
         // Até dois aparelhos: o atalho para o painel (Basic, sempre) e a TV como dispositivo portátil (MTP pela rede,
         // só com a unidade de rede ligada).
@@ -180,7 +192,7 @@ object AnuncioUpnp {
             synchronized(this) { if (thread === eu) thread = null }
         }
         // Recomeça com o IP novo (o "saí" acima foi com o endereço velho, que o Windows ainda tem guardado).
-        if (trocouIp) runCatching { br.paulo.tvlauncher.mcp.TunelTailscale.conferirIp(app) }
-        if (trocouIp && PainelWeb.ligado()) { Log.i(TAG, "IP mudou: anunciando de novo"); ligar(app) }
+        if (trocouIp) runCatching { onHomeIpChanged(app) }
+        if (trocouIp && panelOn()) { Log.i(TAG, "IP mudou: anunciando de novo"); ligar(app) }
     }
 }

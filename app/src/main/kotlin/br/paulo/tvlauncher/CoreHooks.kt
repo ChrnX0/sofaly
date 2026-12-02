@@ -33,6 +33,9 @@ object CoreHooks {
         // A batida do Observador é cada amostra do histórico da rede (HistoricoRede, no :system).
         br.paulo.tvlauncher.observer.ObserverStore.onNetworkSample =
             { c, internet, latMs, dbm -> br.paulo.tvlauncher.observer.ObserverTv.fromNetworkSample(c, internet, latMs, dbm) }
+        // Anúncio UPnP e unidade de rede (no :system): o painel no ar e o túnel que confere o IP de casa.
+        br.paulo.tvlauncher.panel.AnuncioUpnp.panelOn = { br.paulo.tvlauncher.panel.PainelWeb.ligado() }
+        br.paulo.tvlauncher.panel.AnuncioUpnp.onHomeIpChanged = { br.paulo.tvlauncher.mcp.TunelTailscale.conferirIp(it) }
         TvScreensaver.screensaver = object : TvScreensaver.Screensaver {
             override fun isOpen() = ProtetorTela.aberto()
             override fun closeIfOpen() = ProtetorTela.fecharSeAberto()
