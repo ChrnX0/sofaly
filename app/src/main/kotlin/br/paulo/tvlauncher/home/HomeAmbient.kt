@@ -150,9 +150,23 @@ internal fun MainActivity.talvezPerguntarQuemVe() {
     }
 }
 
+/** O horário do timer de sono que o cartão mostra agora (null = sem timer): [conferirDormirNaCruz] compara com o real. */
+private var dormirMostradoNaCruz: Long? = null
+
+/**
+ * O timer de sono muda fora da HOME (o painel rápido cicla 15 > 30 > 60 > 90 > desligado, a voz, o Claude) e o cartão só era
+ * refeito por outros motivos: ficava "Desliga às 22:17" com o timer já desligado (Sala, 02/12/2026). Chamada ao voltar à HOME
+ * e a cada tique da Ilha; refaz a cruz só quando o horário mudou.
+ */
+internal fun MainActivity.conferirDormirNaCruz() {
+    if (isDestroyed || cruz == null) return
+    if (Desligamento.marcado(this) != dormirMostradoNaCruz) atualizarCruz()
+}
+
 /** "Dormir em 30 min" nas Ferramentas, o dia todo (21/11/2026); com um timer marcado vira "Desliga às H" (cancela). */
 internal fun MainActivity.itemDormir(): HomeCruz.Item {
     val marcado = Desligamento.marcado(this)
+    dormirMostradoNaCruz = marcado
     val ic = icCruz("c:dormir", IconeCruz.Tipo.DORMIR)
     return if (marcado != null) HomeCruz.Item("c:dormir",
         getString(R.string.cruz_desliga_as, android.text.format.DateFormat.getTimeFormat(this).format(java.util.Date(marcado))),
