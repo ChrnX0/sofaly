@@ -7,4 +7,5 @@
     <string name="live_checking">Έλεγχος…</string>
     <string name="live_via_youtube">Επίσημη μετάδοση στο YouTube</string>
     <string name="live_via_direct">Επίσημο σήμα</string>
+    <string name="live_via_youtube_app">Opens in the YouTube app</string>
 </resources>

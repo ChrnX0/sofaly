@@ -7,4 +7,5 @@
     <string name="live_checking">जाँच रहे हैं…</string>
     <string name="live_via_youtube">YouTube पर आधिकारिक लाइव</string>
     <string name="live_via_direct">आधिकारिक सिग्नल</string>
+    <string name="live_via_youtube_app">Opens in the YouTube app</string>
 </resources>

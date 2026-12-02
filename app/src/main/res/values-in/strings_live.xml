@@ -7,4 +7,5 @@
     <string name="live_checking">Memeriksa…</string>
     <string name="live_via_youtube">Siaran langsung resmi di YouTube</string>
     <string name="live_via_direct">Sinyal resmi</string>
+    <string name="live_via_youtube_app">Opens in the YouTube app</string>
 </resources>

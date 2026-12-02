@@ -42,6 +42,8 @@ class LiveTvActivity : Activity() {
         canal = c
         // Canal com fluxo oficial liberado (TV Câmara, CC BY 4.0): toca no nosso player, inteiro e sem nada sobre o canto da marca d'água.
         c.hls?.let { VodActivity.abrirUrl(this, it, c.name); finish(); return }
+        // Dono bloqueia o player embutido (erro 150 conferido na Sala): vai direto ao app do YouTube, sem tela de erro no meio.
+        if (!c.embeds) { abrirNoYoutube(); return }
         val w = WebView(this).apply {
             setBackgroundColor(Color.BLACK)
             settings.apply {
