@@ -1,5 +1,10 @@
 // Painel em el (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Backup noturno ligado.":"Νυχτερινό αντίγραφο ενεργό.",
+"Backup noturno desligado.":"Νυχτερινό αντίγραφο ανενεργό.",
+"Filtro salvo.":"Το φίλτρο αποθηκεύτηκε.",
+"Salvo. A TV procura no guia em alguns segundos; abra esta aba de novo para ver os lembretes.":"Αποθηκεύτηκε. Η τηλεόραση ψάχνει στον οδηγό σε λίγα δευτερόλεπτα· ανοίξτε ξανά αυτή την καρτέλα για να δείτε τις υπενθυμίσεις.",
+"leitor de QR não carregou":"ο αναγνώστης QR δεν φορτώθηκε",
 "esse aparelho já não tem acesso":"αυτή η συσκευή δεν έχει πλέον πρόσβαση",
 "noite da casa":"νύχτα στο σπίτι",
 "celular pareado para usar de fora de casa":"κινητό συζευγμένο για χρήση εκτός σπιτιού",
@@ -2349,6 +2354,8 @@ traduzirPainelCom({T:{
 "não consegui criar o perfil":"δεν μπόρεσα να δημιουργήσω το προφίλ",
 "não consegui apagar o perfil":"δεν μπόρεσα να διαγράψω το προφίλ",
 },P:[
+["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","Στάλθηκαν $1 αρχεία."],
+["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","Το $1 θα μπορεί να κάνει στην τηλεόραση ό,τι κάνει το adb."],
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","Ισχύει έως $1. Αποτύπωμα (συγκρίνετέ το με αυτό του πίνακα σε άλλη συσκευή):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","Απομένουν $1 ημέρες πριν λήξει. Δημιουργήστε νέο στον πίνακα (Απομακρυσμένη πρόσβαση, κάρτα «Εγκατάσταση ως εφαρμογή (https)») και εγκαταστήστε το ξανά."],
 ["^Se\\ o\\ nome\\ (.+?)\\ não\\ abrir,\\ o\\ roteador\\ não\\ conhece\\ esse\\ nome\\.\\ Use\\ este\\ endereço:$","Αν το όνομα $1 δεν ανοίγει, το router δεν γνωρίζει αυτό το όνομα. Χρησιμοποιήστε αυτή τη διεύθυνση:"],

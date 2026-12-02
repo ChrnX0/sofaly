@@ -1,5 +1,10 @@
 // Painel em hi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Backup noturno ligado.":"रात का बैकअप चालू।",
+"Backup noturno desligado.":"रात का बैकअप बंद।",
+"Filtro salvo.":"फ़िल्टर सहेजा गया।",
+"Salvo. A TV procura no guia em alguns segundos; abra esta aba de novo para ver os lembretes.":"सहेजा गया। टीवी कुछ सेकंड में गाइड में खोजेगा; रिमाइंडर देखने के लिए यह टैब फिर खोलें।",
+"leitor de QR não carregou":"QR रीडर लोड नहीं हुआ",
 "esse aparelho já não tem acesso":"इस डिवाइस के पास अब पहुँच नहीं है",
 "noite da casa":"घर की रात",
 "celular pareado para usar de fora de casa":"घर से बाहर इस्तेमाल के लिए जोड़ा गया फ़ोन",
@@ -2349,6 +2354,8 @@ traduzirPainelCom({T:{
 "não consegui criar o perfil":"प्रोफ़ाइल नहीं बना सका",
 "não consegui apagar o perfil":"प्रोफ़ाइल नहीं मिटा सका",
 },P:[
+["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 फ़ाइल भेजी गईं।"],
+["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 टीवी पर वह सब कर सकेगा जो adb करता है।"],
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","$1 तक मान्य। फ़िंगरप्रिंट (किसी दूसरे डिवाइस पर पैनल वाले से मिलाएँ):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","समाप्त होने में $1 दिन बाकी हैं। पैनल में नया बनाएँ (रिमोट एक्सेस, \"ऐप के रूप में इंस्टॉल करें (https)\" कार्ड) और फिर से इंस्टॉल करें।"],
 ["^Se\\ o\\ nome\\ (.+?)\\ não\\ abrir,\\ o\\ roteador\\ não\\ conhece\\ esse\\ nome\\.\\ Use\\ este\\ endereço:$","अगर नाम $1 नहीं खुलता, तो राउटर यह नाम नहीं जानता। यह पता इस्तेमाल करें:"],

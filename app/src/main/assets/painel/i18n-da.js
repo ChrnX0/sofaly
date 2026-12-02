@@ -1,5 +1,10 @@
 // Painel em da (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Backup noturno ligado.":"Natlig sikkerhedskopi til.",
+"Backup noturno desligado.":"Natlig sikkerhedskopi fra.",
+"Filtro salvo.":"Filter gemt.",
+"Salvo. A TV procura no guia em alguns segundos; abra esta aba de novo para ver os lembretes.":"Gemt. Tv'et søger i guiden om få sekunder; åbn fanen igen for at se påmindelserne.",
+"leitor de QR não carregou":"QR-læseren blev ikke indlæst",
 "esse aparelho já não tem acesso":"denne enhed har ikke længere adgang",
 "noite da casa":"nat i hjemmet",
 "celular pareado para usar de fora de casa":"telefon parret til brug uden for hjemmet",
@@ -2349,6 +2354,8 @@ traduzirPainelCom({T:{
 "não consegui criar o perfil":"kunne ikke oprette profilen",
 "não consegui apagar o perfil":"kunne ikke slette profilen",
 },P:[
+["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 fil(er) sendt."],
+["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 vil kunne gøre på tv'et, hvad adb gør."],
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","Gyldigt til $1. Fingeraftryk (sammenlign med det i panelet på en anden enhed):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","$1 dage tilbage, før det udløber. Lav et nyt i panelet (Fjernadgang, kortet „Installer som app (https)“), og installer det igen."],
 ["^Se\\ o\\ nome\\ (.+?)\\ não\\ abrir,\\ o\\ roteador\\ não\\ conhece\\ esse\\ nome\\.\\ Use\\ este\\ endereço:$","Hvis navnet $1 ikke åbner, kender routeren ikke det navn. Brug denne adresse:"],

@@ -1,5 +1,10 @@
 // Painel em vi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Backup noturno ligado.":"Sao lưu ban đêm bật.",
+"Backup noturno desligado.":"Sao lưu ban đêm tắt.",
+"Filtro salvo.":"Đã lưu bộ lọc.",
+"Salvo. A TV procura no guia em alguns segundos; abra esta aba de novo para ver os lembretes.":"Đã lưu. TV sẽ tìm trong lịch phát sóng sau vài giây; mở lại thẻ này để xem lời nhắc.",
+"leitor de QR não carregou":"trình đọc QR không tải được",
 "esse aparelho já não tem acesso":"thiết bị này không còn quyền truy cập",
 "noite da casa":"đêm trong nhà",
 "celular pareado para usar de fora de casa":"điện thoại đã ghép để dùng khi ra ngoài",
@@ -2349,6 +2354,8 @@ traduzirPainelCom({T:{
 "não consegui criar o perfil":"không tạo được hồ sơ",
 "não consegui apagar o perfil":"không xóa được hồ sơ",
 },P:[
+["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","Đã gửi $1 tệp."],
+["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 sẽ có thể làm trên TV những gì adb làm."],
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","Có hiệu lực đến $1. Dấu vân tay (so với dấu vân tay trong bảng điều khiển trên thiết bị khác):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","Còn $1 ngày trước khi hết hạn. Tạo chứng chỉ mới trong bảng điều khiển (Truy cập từ xa, thẻ \"Cài như ứng dụng (https)\") và cài lại."],
 ["^Se\\ o\\ nome\\ (.+?)\\ não\\ abrir,\\ o\\ roteador\\ não\\ conhece\\ esse\\ nome\\.\\ Use\\ este\\ endereço:$","Nếu tên $1 không mở được, router không biết tên đó. Hãy dùng địa chỉ này:"],

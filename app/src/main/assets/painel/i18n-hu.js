@@ -1,5 +1,10 @@
 // Painel em hu (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Backup noturno ligado.":"Éjszakai mentés bekapcsolva.",
+"Backup noturno desligado.":"Éjszakai mentés kikapcsolva.",
+"Filtro salvo.":"Szűrő mentve.",
+"Salvo. A TV procura no guia em alguns segundos; abra esta aba de novo para ver os lembretes.":"Mentve. A tévé néhány másodperc múlva keres a műsorújságban; nyisd meg újra ezt a lapot az emlékeztetőkhöz.",
+"leitor de QR não carregou":"a QR-olvasó nem töltődött be",
 "esse aparelho já não tem acesso":"ennek az eszköznek már nincs hozzáférése",
 "noite da casa":"otthoni éjszaka",
 "celular pareado para usar de fora de casa":"telefon párosítva otthonon kívüli használatra",
@@ -2349,6 +2354,8 @@ traduzirPainelCom({T:{
 "não consegui criar o perfil":"nem sikerült létrehozni a profilt",
 "não consegui apagar o perfil":"nem sikerült törölni a profilt",
 },P:[
+["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 fájl elküldve."],
+["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 ugyanazt teheti a tévén, amit az adb."],
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","Érvényes eddig: $1. Ujjlenyomat (vesse össze egy másik eszközön lévő panelével):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","$1 nap van hátra a lejáratig. Hozzon létre újat a panelen (Távoli hozzáférés, „Telepítés alkalmazásként (https)” kártya), és telepítse újra."],
 ["^Se\\ o\\ nome\\ (.+?)\\ não\\ abrir,\\ o\\ roteador\\ não\\ conhece\\ esse\\ nome\\.\\ Use\\ este\\ endereço:$","Ha a(z) $1 név nem nyílik meg, a router nem ismeri ezt a nevet. Használja ezt a címet:"],

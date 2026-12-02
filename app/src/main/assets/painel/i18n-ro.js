@@ -1,5 +1,10 @@
 // Painel em ro (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Backup noturno ligado.":"Backup de noapte pornit.",
+"Backup noturno desligado.":"Backup de noapte oprit.",
+"Filtro salvo.":"Filtru salvat.",
+"Salvo. A TV procura no guia em alguns segundos; abra esta aba de novo para ver os lembretes.":"Salvat. Televizorul caută în ghid în câteva secunde; deschide din nou această filă ca să vezi mementourile.",
+"leitor de QR não carregou":"cititorul de QR nu s-a încărcat",
 "esse aparelho já não tem acesso":"acest dispozitiv nu mai are acces",
 "noite da casa":"noaptea în casă",
 "celular pareado para usar de fora de casa":"telefon asociat pentru folosire în afara casei",
@@ -2349,6 +2354,8 @@ traduzirPainelCom({T:{
 "não consegui criar o perfil":"nu am putut crea profilul",
 "não consegui apagar o perfil":"nu am putut șterge profilul",
 },P:[
+["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 fișier(e) trimis(e)."],
+["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 va putea face pe televizor ce face adb."],
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","Valabil până la $1. Amprentă (comparați-o cu cea din panou pe alt dispozitiv):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","Mai sunt $1 zile până expiră. Generați unul nou în panou (Acces de la distanță, cardul „Instalați ca aplicație (https)”) și instalați-l din nou."],
 ["^Se\\ o\\ nome\\ (.+?)\\ não\\ abrir,\\ o\\ roteador\\ não\\ conhece\\ esse\\ nome\\.\\ Use\\ este\\ endereço:$","Dacă numele $1 nu se deschide, routerul nu cunoaște acest nume. Folosiți această adresă:"],

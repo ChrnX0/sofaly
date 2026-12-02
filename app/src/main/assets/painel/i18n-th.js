@@ -1,5 +1,10 @@
 // Painel em th (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Backup noturno ligado.":"สำรองข้อมูลตอนกลางคืนเปิดอยู่",
+"Backup noturno desligado.":"สำรองข้อมูลตอนกลางคืนปิดอยู่",
+"Filtro salvo.":"บันทึกตัวกรองแล้ว",
+"Salvo. A TV procura no guia em alguns segundos; abra esta aba de novo para ver os lembretes.":"บันทึกแล้ว ทีวีจะค้นหาในผังรายการในไม่กี่วินาที เปิดแท็บนี้อีกครั้งเพื่อดูการแจ้งเตือน",
+"leitor de QR não carregou":"ตัวอ่าน QR โหลดไม่สำเร็จ",
 "esse aparelho já não tem acesso":"อุปกรณ์นี้ไม่มีสิทธิ์เข้าถึงแล้ว",
 "noite da casa":"กลางคืนในบ้าน",
 "celular pareado para usar de fora de casa":"จับคู่โทรศัพท์ไว้ใช้นอกบ้าน",
@@ -2349,6 +2354,8 @@ traduzirPainelCom({T:{
 "não consegui criar o perfil":"สร้างโปรไฟล์ไม่ได้",
 "não consegui apagar o perfil":"ลบโปรไฟล์ไม่ได้",
 },P:[
+["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","ส่งแล้ว $1 ไฟล์"],
+["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 จะทำบนทีวีได้เหมือนที่ adb ทำ"],
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","ใช้ได้ถึง $1 ลายนิ้วมือ (เทียบกับที่แสดงในแผงควบคุมบนอุปกรณ์อื่น):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","เหลือ $1 วันก่อนหมดอายุ สร้างใหม่ในแผงควบคุม (การเข้าถึงระยะไกล การ์ด \"ติดตั้งเป็นแอป (https)\") แล้วติดตั้งอีกครั้ง"],
 ["^Se\\ o\\ nome\\ (.+?)\\ não\\ abrir,\\ o\\ roteador\\ não\\ conhece\\ esse\\ nome\\.\\ Use\\ este\\ endereço:$","หากชื่อ $1 เปิดไม่ได้ แสดงว่าเราเตอร์ไม่รู้จักชื่อนั้น ใช้ที่อยู่นี้:"],

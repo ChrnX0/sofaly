@@ -1,5 +1,10 @@
 // Painel em tr (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Backup noturno ligado.":"Gece yedeklemesi açık.",
+"Backup noturno desligado.":"Gece yedeklemesi kapalı.",
+"Filtro salvo.":"Filtre kaydedildi.",
+"Salvo. A TV procura no guia em alguns segundos; abra esta aba de novo para ver os lembretes.":"Kaydedildi. TV birkaç saniye içinde rehberde arar; hatırlatıcıları görmek için bu sekmeyi yeniden açın.",
+"leitor de QR não carregou":"QR okuyucu yüklenmedi",
 "esse aparelho já não tem acesso":"bu cihazın artık erişimi yok",
 "noite da casa":"evde gece",
 "celular pareado para usar de fora de casa":"ev dışında kullanmak için eşlenen telefon",
@@ -2349,6 +2354,8 @@ traduzirPainelCom({T:{
 "não consegui criar o perfil":"profil oluşturulamadı",
 "não consegui apagar o perfil":"profil silinemedi",
 },P:[
+["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 dosya gönderildi."],
+["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1, TV'de adb'nin yaptığını yapabilecek."],
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","$1 tarihine kadar geçerli. Parmak izi (başka bir cihazdaki paneldekiyle karşılaştırın):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","Süresinin dolmasına $1 gün kaldı. Panelde yenisini oluşturun (Uzaktan erişim, \"Uygulama olarak kur (https)\" kartı) ve yeniden yükleyin."],
 ["^Se\\ o\\ nome\\ (.+?)\\ não\\ abrir,\\ o\\ roteador\\ não\\ conhece\\ esse\\ nome\\.\\ Use\\ este\\ endereço:$","$1 adı açılmazsa yönlendirici bu adı tanımıyordur. Bu adresi kullanın:"],
