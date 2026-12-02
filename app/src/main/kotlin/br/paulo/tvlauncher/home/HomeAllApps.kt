@@ -1,5 +1,13 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.confirmarDesinstalar
+import br.paulo.tvlauncher.mostrarAviso
+import br.paulo.tvlauncher.liberarArquivos
+import br.paulo.tvlauncher.mudarArmazenamento
+import br.paulo.tvlauncher.atualizarAposMudanca
+import br.paulo.tvlauncher.nomeDe
+import br.paulo.tvlauncher.trocarIconeCruz
+import br.paulo.tvlauncher.moverAppCruz
 import android.content.Intent
 import android.graphics.drawable.Drawable
 import android.text.format.Formatter
