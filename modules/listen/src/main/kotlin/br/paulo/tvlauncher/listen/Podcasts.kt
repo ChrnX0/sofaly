@@ -9,7 +9,6 @@ import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.Posicao
 import java.io.File
-import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
 import org.json.JSONArray
@@ -289,42 +288,45 @@ object Podcasts {
             val u = runCatching { URL(atual) }.getOrElse { return Leitura.Erro("endereço inválido") }
             val ips = runCatching { java.net.InetAddress.getAllByName(u.host).toList() }.getOrElse { return Leitura.Erro("endereço não existe") }
             if (ips.any { Radios.destinoProibido(it) }) return Leitura.Erro("endereço da própria TV não é aceito")
-            val c = u.openConnection() as HttpURLConnection
-            try {
-                c.instanceFollowRedirects = false
-                c.connectTimeout = 10_000; c.readTimeout = 20_000
-                c.setRequestProperty("User-Agent", Http.USER_AGENT)
-                c.setRequestProperty("Accept", "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.5")
-                if (etag.isNotEmpty() && atual == url) c.setRequestProperty("If-None-Match", etag)
-                if (modificado.isNotEmpty() && atual == url) c.setRequestProperty("If-Modified-Since", modificado)
-                val cod = c.responseCode
-                when {
-                    cod == 304 -> return Leitura.SemMudanca
-                    cod in 300..399 -> {
-                        val dest = c.getHeaderField("Location") ?: return Leitura.Erro("redirecionamento sem destino")
-                        atual = URL(u, dest).toString()
-                        if (!PodcastFeed.urlValida(atual)) return Leitura.Erro("redirecionamento inválido")
-                        return@repeat
+            // Um salto por pedido (Redirects.None, não Checked): cada destino passa pela conferência de endereço acima, e o
+            // "nada novo" (ETag/Last-Modified) só vai para o endereço assinado, não para o destino de um redirecionamento.
+            val cabecalhos = buildMap {
+                put("Accept", "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.5")
+                if (etag.isNotEmpty() && atual == url) put("If-None-Match", etag)
+                if (modificado.isNotEmpty() && atual == url) put("If-Modified-Since", modificado)
+            }
+            val lida: Leitura? = try {
+                Http.call<Leitura?>(Http.Request(atual, headers = cabecalhos, connectMs = 10_000, readMs = 20_000,
+                    redirects = Http.Redirects.None)) { r ->
+                    val cod = r.code
+                    when {
+                        cod == 304 -> return@call Leitura.SemMudanca
+                        cod in 300..399 -> {
+                            val dest = r.header("Location") ?: return@call Leitura.Erro("redirecionamento sem destino")
+                            atual = URL(u, dest).toString()
+                            return@call if (!PodcastFeed.urlValida(atual)) Leitura.Erro("redirecionamento inválido") else null
+                        }
+                        cod != 200 -> return@call Leitura.Erro("o servidor respondeu $cod")
                     }
-                    cod != 200 -> return Leitura.Erro("o servidor respondeu $cod")
+                    // Feed maior que o limite: lê só o começo (o mais novo vem primeiro); PodcastFeed.ler aceita o corte.
+                    // Prazo estourado ou DTD com entidades: erro (não vale como corte).
+                    var entrada: PodcastFeed.Entrada? = null
+                    val f = r.stream()!!.use { e ->
+                        val p = android.util.Xml.newPullParser()
+                        val en = PodcastFeed.Entrada(e, PodcastFeed.MAX_BYTES).also { entrada = it }
+                        p.setInput(en, null)
+                        runCatching { PodcastFeed.ler(p) }.onFailure { Log.w(TAG, "feed: $it") }.getOrNull()
+                    }
+                    if (entrada?.estourou == true) return@call Leitura.Erro("o servidor demorou demais")
+                    if (entrada?.recusou == true) return@call Leitura.Erro("não é um feed de podcast")
+                    if (entrada?.falhou == true) return@call Leitura.Erro("a conexão caiu no meio do feed")
+                    f ?: return@call Leitura.Erro("não é um feed de podcast")
+                    Leitura.Nova(f, r.header("ETag").orEmpty().take(300), r.header("Last-Modified").orEmpty().take(100))
                 }
-                // Feed maior que o limite: lê só o começo (o mais novo vem primeiro); PodcastFeed.ler aceita o corte.
-                // Prazo estourado ou DTD com entidades: erro (não vale como corte).
-                var entrada: PodcastFeed.Entrada? = null
-                val f = c.inputStream.use { e ->
-                    val p = android.util.Xml.newPullParser()
-                    val en = PodcastFeed.Entrada(e, PodcastFeed.MAX_BYTES).also { entrada = it }
-                    p.setInput(en, null)
-                    runCatching { PodcastFeed.ler(p) }.onFailure { Log.w(TAG, "feed: $it") }.getOrNull()
-                }
-                if (entrada?.estourou == true) return Leitura.Erro("o servidor demorou demais")
-                if (entrada?.recusou == true) return Leitura.Erro("não é um feed de podcast")
-                if (entrada?.falhou == true) return Leitura.Erro("a conexão caiu no meio do feed")
-                f ?: return Leitura.Erro("não é um feed de podcast")
-                return Leitura.Nova(f, c.getHeaderField("ETag").orEmpty().take(300), c.getHeaderField("Last-Modified").orEmpty().take(100))
             } catch (e: Exception) {
-                return Leitura.Erro(e.javaClass.simpleName)
-            } finally { c.disconnect() }
+                Leitura.Erro(e.javaClass.simpleName)
+            }
+            if (lida != null) return lida   // null = redirecionamento aceito: o próximo salto
         }
         return Leitura.Erro("redirecionamentos demais")
     }

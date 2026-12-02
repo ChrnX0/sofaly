@@ -4,8 +4,6 @@ import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Http
-import java.net.HttpURLConnection
-import java.net.URL
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -56,13 +54,9 @@ object Diario {
         val corpo = JSONObject(item.toString()).put("tv", android.os.Build.MODEL).toString().toByteArray(Charsets.UTF_8)
         Fundo.rodar("webhook") {
             try {
-                val c = URL(url).openConnection() as HttpURLConnection   // https: a verificação de TLS padrão do Android
-                c.connectTimeout = 5000; c.readTimeout = 5000; c.requestMethod = "POST"; c.doOutput = true
-                c.instanceFollowRedirects = false
-                c.setRequestProperty("Content-Type", "application/json"); c.setRequestProperty("User-Agent", Http.USER_AGENT)
-                c.outputStream.use { it.write(corpo) }
-                val codigo = c.responseCode
-                c.disconnect()
+                // https: a verificação de TLS padrão do Android. Sem seguir 3xx: o POST vai só ao endereço validado.
+                val codigo = Http.call(Http.Request(url, method = "POST", body = corpo, contentType = "application/json",
+                    connectMs = 5000, readMs = 5000, redirects = Http.Redirects.None)) { r -> r.code }
                 prefs(app).edit().putString("webhook_ultimo", "$codigo").apply()
             } catch (e: Exception) {
                 Log.w(TAG, "webhook falhou: ${e.javaClass.simpleName}")

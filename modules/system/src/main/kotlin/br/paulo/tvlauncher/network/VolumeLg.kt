@@ -5,8 +5,6 @@ import android.content.Context
 import android.os.SystemClock
 import android.util.Log
 import br.paulo.tvlauncher.Fundo
-import java.net.HttpURLConnection
-import java.net.URL
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
@@ -309,25 +307,17 @@ object VolumeLg {
     /** HTTP simples na porta da LG. null = sem conexão; senão (código HTTP, corpo). */
     private fun pedir(ip: String, caminho: String, corpo: String?, tempoMs: Int = TEMPO_MS): Pair<Int, String>? {
         if (!LgNetcast.ipLocal(ip)) return null
-        var c: HttpURLConnection? = null
         return try {
-            c = (URL("http://$ip:${LgNetcast.PORTA}$caminho").openConnection() as HttpURLConnection).apply {
-                connectTimeout = tempoMs; readTimeout = tempoMs; useCaches = false
-                instanceFollowRedirects = false
+            Http.call(Http.Request("http://$ip:${LgNetcast.PORTA}$caminho",
+                method = if (corpo != null) "POST" else "GET", body = corpo?.toByteArray(),
+                contentType = if (corpo != null) "${LgNetcast.TIPO}; charset=utf-8" else null,
+                connectMs = tempoMs, readMs = tempoMs,
                 // O cabeçalho "UDAP/2.0" só vale no caminho UDAP: no ROAP a LG responde 400 (verificado na Sala, 14/11/2026).
-                if (LgNetcast.agenteUdap(caminho)) setRequestProperty("User-Agent", "UDAP/2.0")
-                if (corpo != null) {
-                    requestMethod = "POST"; doOutput = true
-                    setRequestProperty("Content-Type", "${LgNetcast.TIPO}; charset=utf-8")
-                    outputStream.use { it.write(corpo.toByteArray()) }
-                }
-            }
-            val codigo = c.responseCode
-            val texto = (if (codigo in 200..299) c.inputStream else c.errorStream)?.use { s ->
+                userAgent = if (LgNetcast.agenteUdap(caminho)) "UDAP/2.0" else null,
+                redirects = Http.Redirects.None, useCaches = false)) { r ->
                 // Lê no máximo 16 KB: a varredura bate na 8080 de 254 aparelhos, e uma câmera que manda vídeo enchia a memória.
-                Http.readLimited(s, 16 * 1024, cut = true)!!.toString(Charsets.UTF_8)
-            }.orEmpty()
-            codigo to texto
-        } catch (_: Exception) { null } finally { c?.disconnect() }
+                r.code to r.text(16 * 1024, cut = true).orEmpty()
+            }
+        } catch (_: Exception) { null }
     }
 }

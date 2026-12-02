@@ -69,7 +69,7 @@ object Http {
         contentType = if (body != null) "application/json; charset=utf-8" else null,
         // Como antes: os cabeçalhos extras só valem no POST (o GET entre TVs não leva token).
         headers = mapOf("Accept" to "application/json") + (if (body != null) headers else emptyMap()),
-        connectMs = connectMs, readMs = readMs, userAgent = null, redirects = Redirects.None, useCaches = false)) { r ->
+        connectMs = connectMs, readMs = readMs, userAgent = null, redirects = Redirects.None, useCaches = false, fixedLength = true)) { r ->
         r.code to r.bytes(maxBytes, cut = true)?.toString(Charsets.UTF_8)
     }
 
@@ -104,6 +104,12 @@ object Http {
         val redirects: Redirects = Redirects.Follow,
         val useCaches: Boolean = true,
         val signRelay: Boolean = false,
+        /**
+         * true = corpo em modo de tamanho fixo (setFixedLengthStreamingMode: não guarda cópia, mas um POST que cai numa
+         * conexão reaproveitada morta não é repetido). false = o sistema guarda o corpo e repete sozinho nesse caso;
+         * era o padrão de quem não chamava setFixedLengthStreamingMode, e continua sendo.
+         */
+        val fixedLength: Boolean = false,
     )
 
     /** A resposta, válida só dentro do bloco de [call] (a conexão fecha na saída). */
@@ -143,7 +149,7 @@ object Http {
                 if (req.signRelay) for ((k, v) in RelaySign.headers(req.method, c.url.path, req.body ?: ByteArray(0))) c.setRequestProperty(k, v)
                 if (req.body != null) {
                     c.doOutput = true
-                    c.setFixedLengthStreamingMode(req.body.size)
+                    if (req.fixedLength) c.setFixedLengthStreamingMode(req.body.size)
                     c.outputStream.use { it.write(req.body) }
                 }
                 val code = c.responseCode

@@ -12,8 +12,6 @@ import br.paulo.tvlauncher.backup.NuvemBackup
 import br.paulo.tvlauncher.backup.RetornoNuvem
 import java.io.IOException
 import java.io.InputStream
-import java.net.HttpURLConnection
-import java.net.URL
 import java.net.URLEncoder
 import java.security.MessageDigest
 import org.json.JSONArray
@@ -207,27 +205,31 @@ object RecordingCloudCopy {
 
     // ---------------------------------------------------------------- HTTP
 
-    private class Resp(val codigo: Int, val corpo: String, val cabecalhos: Map<String, List<String>>) {
-        fun cab(n: String) = cabecalhos.entries.firstOrNull { it.key.equals(n, true) }?.value?.firstOrNull()
+    /** A resposta já lida (a conexão fecha na saída do Http.call); dos cabeçalhos, só os de [CABECALHOS_LIDOS]. */
+    private class Resp(val codigo: Int, val corpo: String, private val cabecalhos: Map<String, String?>) {
+        fun cab(n: String): String? {
+            require(n in cabecalhos) { "cabeçalho $n não guardado" }
+            return cabecalhos[n]
+        }
     }
 
+    /** Os cabeçalhos de resposta que o envio lê: Location (Drive), Range (Drive, 308) e Retry-After (Box). */
+    private val CABECALHOS_LIDOS = listOf("Location", "Range", "Retry-After")
+
     private fun http(url: String, metodo: String, cab: Map<String, String>, corpo: ByteArray?, tam: Int = corpo?.size ?: 0): Resp {
-        val c = (URL(url).openConnection() as HttpURLConnection).apply {
-            requestMethod = metodo; connectTimeout = 15_000; readTimeout = 120_000; useCaches = false
-            instanceFollowRedirects = false
-            setRequestProperty("User-Agent", Http.USER_AGENT)
-            cab.forEach { (k, v) -> setRequestProperty(k, v) }
-            if (corpo != null) { doOutput = true; setFixedLengthStreamingMode(tam) }
-            else if (metodo == "POST" || metodo == "PUT") { doOutput = true; setFixedLengthStreamingMode(0) }
+        // Só [tam] bytes de [corpo] vão (o último pedaço é menor que o buffer). POST/PUT sem corpo vai com tamanho 0.
+        val envio = when {
+            corpo != null -> if (tam == corpo.size) corpo else corpo.copyOfRange(0, tam)
+            metodo == "POST" || metodo == "PUT" -> ByteArray(0)
+            else -> null
         }
-        try {
-            if (corpo != null) c.outputStream.use { it.write(corpo, 0, tam) } else if (c.doOutput) c.outputStream.close()
-            val cod = c.responseCode
-            val texto = (if (cod in 200..299) c.inputStream else c.errorStream)?.use { s ->
+        return Http.call(Http.Request(url, method = metodo, body = envio, headers = cab, connectMs = 15_000, readMs = 120_000, fixedLength = true,
+            redirects = Http.Redirects.None, useCaches = false)) { r ->
+            val texto = r.stream()?.use { s ->
                 val b = s.readBytes(); if (b.size > 1024 * 1024) "" else String(b, Charsets.UTF_8)
             }.orEmpty()
-            return Resp(cod, texto, c.headerFields.filterKeys { it != null })
-        } finally { c.disconnect() }
+            Resp(r.code, texto, CABECALHOS_LIDOS.associateWith { r.header(it) })
+        }
     }
 
     /** Lê o próximo pedaço inteiro (ou o que sobrar no fim). */

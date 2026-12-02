@@ -6,10 +6,8 @@ import br.paulo.tvlauncher.panel.Upnp
 import java.io.InputStream
 import java.net.DatagramPacket
 import java.net.DatagramSocket
-import java.net.HttpURLConnection
 import java.net.InetAddress
 import java.net.SocketTimeoutException
-import java.net.URL
 import java.net.URLEncoder
 import org.json.JSONArray
 import org.json.JSONObject
@@ -215,24 +213,18 @@ object Jellyfin {
     private fun enc(s: String) = URLEncoder.encode(s, "UTF-8")
 
     private fun pedir(url: String, auth: String, corpoJson: String? = null): String {
-        val c = URL(url).openConnection() as HttpURLConnection
-        c.connectTimeout = 6000; c.readTimeout = 20000
-        c.setRequestProperty("Authorization", auth)
-        c.setRequestProperty("X-Emby-Authorization", auth)   // servidores antigos só leem este
-        c.setRequestProperty("Accept", "application/json")
-        if (corpoJson != null) {
-            c.requestMethod = "POST"; c.doOutput = true
-            c.setRequestProperty("Content-Type", "application/json")
-            c.outputStream.use { it.write(corpoJson.toByteArray(Charsets.UTF_8)) }
+        // Http.call fecha a conexão também no 401/erro (antes um token vencido vazava uma por aviso de reprodução).
+        return Http.call(Http.Request(url, method = if (corpoJson != null) "POST" else "GET",
+            body = corpoJson?.toByteArray(Charsets.UTF_8), contentType = if (corpoJson != null) "application/json" else null,
+            headers = mapOf(
+                "Authorization" to auth,
+                "X-Emby-Authorization" to auth,   // servidores antigos só leem este
+                "Accept" to "application/json",
+            ), connectMs = 6000, readMs = 20000, userAgent = null)) { r ->
+            if (r.code == 401) throw SecurityException("401")
+            if (r.code !in 200..299) throw java.io.IOException("http ${r.code}")
+            if (r.code == 204) "" else r.stream()!!.use { limitado(it) }   // os avisos de reprodução respondem sem corpo
         }
-        // finally: no 401/erro a conexão ficava aberta (um token vencido vazava uma por aviso de reprodução).
-        try {
-            val codigo = c.responseCode
-            if (codigo == 401) throw SecurityException("401")
-            if (codigo !in 200..299) throw java.io.IOException("http $codigo")
-            if (codigo == 204) return ""   // os avisos de reprodução respondem sem corpo
-            return c.inputStream.use { limitado(it) }
-        } finally { c.disconnect() }
     }
 
     private fun limitado(i: InputStream): String =

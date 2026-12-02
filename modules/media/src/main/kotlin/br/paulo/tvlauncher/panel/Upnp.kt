@@ -3,10 +3,9 @@ package br.paulo.tvlauncher.panel
 import br.paulo.tvlauncher.Markup
 import br.paulo.tvlauncher.Http
 import java.io.ByteArrayInputStream
-import java.io.InputStream
+import java.io.IOException
 import java.net.DatagramPacket
 import java.net.DatagramSocket
-import java.net.HttpURLConnection
 import java.net.InetAddress
 import java.net.SocketTimeoutException
 import java.net.URL
@@ -275,26 +274,21 @@ object Upnp {
     }
 
 
-    private fun baixar(url: String): ByteArray {
-        val c = URL(url).openConnection() as HttpURLConnection
-        c.connectTimeout = 4000; c.readTimeout = 8000
-        c.instanceFollowRedirects = false   // um redirecionamento levaria a outro host (ver localDaResposta)
-        try { return c.inputStream.use { limitado(it) } } finally { c.disconnect() }
-    }
+    // Sem User-Agent nosso e sem seguir 3xx: um redirecionamento levaria a outro host (ver localDaResposta).
+    private fun baixar(url: String): ByteArray =
+        Http.call(Http.Request(url, connectMs = 4000, readMs = 8000, userAgent = null, redirects = Http.Redirects.None)) { r ->
+            limitado(r)
+        }
 
-    private fun soap(url: String, corpo: String): ByteArray {
-        val c = URL(url).openConnection() as HttpURLConnection
-        c.connectTimeout = 4000; c.readTimeout = 15000
-        c.requestMethod = "POST"; c.doOutput = true
-        c.setRequestProperty("Content-Type", "text/xml; charset=\"utf-8\"")
-        c.setRequestProperty("SOAPACTION", "\"$ST_PASTAS#Browse\"")
-        c.instanceFollowRedirects = false
-        try {
-            c.outputStream.use { it.write(corpo.toByteArray(Charsets.UTF_8)) }
-            return c.inputStream.use { limitado(it) }
-        } finally { c.disconnect() }
-    }
+    private fun soap(url: String, corpo: String): ByteArray =
+        Http.call(Http.Request(url, method = "POST", body = corpo.toByteArray(Charsets.UTF_8),
+            contentType = "text/xml; charset=\"utf-8\"", headers = mapOf("SOAPACTION" to "\"$ST_PASTAS#Browse\""),
+            connectMs = 4000, readMs = 15000, userAgent = null, redirects = Http.Redirects.None)) { r -> limitado(r) }
 
-    private fun limitado(i: InputStream): ByteArray =
-        Http.readLimited(i, MAX_BYTES, cut = false) ?: throw IllegalArgumentException("resposta grande demais")
+    /** Só o corpo de 2xx vale (antes o inputStream lançava num código de erro); passou do teto = recusa. */
+    private fun limitado(r: Http.Response): ByteArray {
+        if (r.code !in 200..299) throw IOException("HTTP ${r.code}")
+        val i = r.stream() ?: throw IOException("sem corpo")
+        return i.use { Http.readLimited(it, MAX_BYTES, cut = false) } ?: throw IllegalArgumentException("resposta grande demais")
+    }
 }
