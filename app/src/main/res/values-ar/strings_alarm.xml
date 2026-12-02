@@ -38,4 +38,9 @@
     <string name="al_resumo">يرن %1$s</string>
     <string name="al_op_hora">الساعة</string>
     <string name="al_op_minuto">الدقيقة</string>
+    <string name="al_atalho_acordar">استيقاظ %1$s</string>
+    <string name="al_atalho_dormir">نوم %1$s</string>
+    <string name="al_atalho_em_30">منبه بعد 30 دقيقة</string>
+    <string name="al_atalho_dormir_ok">سيُطفأ التلفاز في %1$s</string>
+    <string name="al_atalho_em_ok">تم ضبط المنبه بعد %1$d دقيقة</string>
 </resources>

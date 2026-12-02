@@ -38,4 +38,9 @@
     <string name="al_resumo">Zadzwoni %1$s</string>
     <string name="al_op_hora">Godzina</string>
     <string name="al_op_minuto">Minuta</string>
+    <string name="al_atalho_acordar">Pobudka %1$s</string>
+    <string name="al_atalho_dormir">Spanie %1$s</string>
+    <string name="al_atalho_em_30">Budzik za 30 min</string>
+    <string name="al_atalho_dormir_ok">Telewizor wyłączy się o %1$s</string>
+    <string name="al_atalho_em_ok">Budzik za %1$d min</string>
 </resources>

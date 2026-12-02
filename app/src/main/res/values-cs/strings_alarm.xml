@@ -38,4 +38,9 @@
     <string name="al_resumo">Zvoní %1$s</string>
     <string name="al_op_hora">Hodina</string>
     <string name="al_op_minuto">Minuta</string>
+    <string name="al_atalho_acordar">Vstát v %1$s</string>
+    <string name="al_atalho_dormir">Spát v %1$s</string>
+    <string name="al_atalho_em_30">Budík za 30 min</string>
+    <string name="al_atalho_dormir_ok">Televize se vypne v %1$s</string>
+    <string name="al_atalho_em_ok">Budík nastaven za %1$d min</string>
 </resources>

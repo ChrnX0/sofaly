@@ -38,4 +38,9 @@
     <string name="al_resumo">Gaat af %1$s</string>
     <string name="al_op_hora">Uur</string>
     <string name="al_op_minuto">Minuut</string>
+    <string name="al_atalho_acordar">Wekken %1$s</string>
+    <string name="al_atalho_dormir">Slapen %1$s</string>
+    <string name="al_atalho_em_30">Wekker over 30 min</string>
+    <string name="al_atalho_dormir_ok">De tv gaat uit om %1$s</string>
+    <string name="al_atalho_em_ok">Wekker over %1$d min</string>
 </resources>
