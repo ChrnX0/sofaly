@@ -67,7 +67,7 @@ class PlayerListaTela(
     private val suave = Estilo.TEXTO_2
     private val ambar = Estilo.ATENCAO
     private val fonteMedia = Fontes.nunito(500)
-    private val hora = SimpleDateFormat("HH:mm", Locale.getDefault())
+    private val hora = SimpleDateFormat(br.paulo.tvlauncher.TimeText.pattern(), Locale.getDefault())
 
     private var canais: List<Canal> = emptyList()
     private var guia = Guia(emptyList())

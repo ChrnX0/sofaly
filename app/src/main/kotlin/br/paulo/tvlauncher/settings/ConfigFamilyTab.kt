@@ -95,9 +95,9 @@ internal fun ConfigLauncherActivity.secaoHospede(c: LinearLayout) {
     }
     c.addView(linhaSaida, lp())
     lateinit var linhaHora: LinhaCfg
-    linhaHora = linha(getString(R.string.hos_hora), "", valor = "%02d:00".format(ModoHospede.hora(this))) {
+    linhaHora = linha(getString(R.string.hos_hora), "", valor = br.paulo.tvlauncher.TimeText.hourMinute(ModoHospede.hora(this), 0)) {
         ModoHospede.proximaHora(this)
-        linhaHora.valor("%02d:00".format(ModoHospede.hora(this))); linhaSaida.valor(ModoHospede.textoSaida(this))
+        linhaHora.valor(br.paulo.tvlauncher.TimeText.hourMinute(ModoHospede.hora(this), 0)); linhaSaida.valor(ModoHospede.textoSaida(this))
     }
     c.addView(linhaHora, lp())
     c.addView(linha(getString(R.string.hos_regras), ModoHospede.regras(this).ifBlank { getString(R.string.hos_regras_vazio) }, seta = true) {

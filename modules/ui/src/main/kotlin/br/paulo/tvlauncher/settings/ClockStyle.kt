@@ -34,4 +34,17 @@ object ClockStyle {
     }
 
     fun pattern(ctx: Context) = pattern(format(ctx), android.text.format.DateFormat.is24HourFormat(ctx))
+
+    /**
+     * A hora fora da barra (guia, alarmes, gravações, lembretes; caça 02/12/2026). Segue o 12/24 h escolhido, sem
+     * segundos, e em 12 h SEMPRE com AM/PM: "o alarme toca às 7:00" sem dizer se é manhã ou noite não serve, mesmo
+     * para quem tirou o AM/PM do relógio da barra (lá a hora é a de agora, não há dúvida). Puro (ClockStyleTest).
+     */
+    fun shortPattern(f: Format, sistema24: Boolean): String = when (f) {
+        Format.H24 -> "HH:mm"
+        Format.H12, Format.H12_AMPM -> "h:mm a"
+        Format.AUTO, Format.SECONDS -> if (sistema24) "HH:mm" else "h:mm a"
+    }
+
+    fun shortPattern(ctx: Context) = shortPattern(format(ctx), android.text.format.DateFormat.is24HourFormat(ctx))
 }
