@@ -1,16 +1,19 @@
 package br.paulo.onetv.celular.telas
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Rect
+import android.net.Uri
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import br.paulo.onetv.celular.AppsActivity
 import br.paulo.onetv.celular.ControleActivity
+import br.paulo.onetv.celular.EnviarActivity
 import br.paulo.onetv.celular.Pareamento
 import br.paulo.onetv.celular.Tvs
 import br.paulo.onetv.celular.TvsActivity
@@ -29,7 +32,7 @@ import org.robolectric.shadows.ShadowLooper
 
 /**
  * Teste de telas do celular (02/12/2026, varredura de design: o app do celular nunca tinha sido desenhado no CI).
- * Desenha as telas nativas (lista de TVs, controle, apps) num celular de 411x891 dp, claro e escuro, em pt e en, salva
+ * Desenha as telas nativas (lista de TVs vazia e cheia, controle nos 2 modos, apps, enviar arquivo) num celular de 411x891 dp, claro e escuro, em pt e en, salva
  * as fotos em celular/build/telas/ e REPROVA o que foge do padrão de acessibilidade:
  *  - CONTRASTE (WCAG 2.1 AA): letra contra o fundo de verdade atrás dela (segunda foto com as letras transparentes);
  *    letra grande (24 sp, ou 18,7 sp em negrito) pede 3:1, o resto 4,5:1;
@@ -47,38 +50,55 @@ class TelasCelularTest {
     @Config(qualifiers = "pt-w411dp-h891dp-port-notnight-xxhdpi") @Test fun ptClaro() = conferir("pt-claro")
     @Config(qualifiers = "pt-w411dp-h891dp-port-night-xxhdpi") @Test fun ptEscuro() = conferir("pt-escuro")
     @Config(qualifiers = "en-w411dp-h891dp-port-night-xxhdpi") @Test fun enEscuro() = conferir("en-escuro")
+    // Letra grande do sistema (130%, o "Grande" do Android): nada pode cortar nem sair da tela.
+    @Config(qualifiers = "pt-w411dp-h891dp-port-night-xxhdpi") @Test fun ptLetraGrande() {
+        RuntimeEnvironment.setFontScale(1.3f); conferir("pt-letra-grande")
+    }
 
     private val tv = Pareamento.Tv("Sala de estar", "127.0.0.1", fp = "AA:BB", id = "tv-teste")
 
     private fun conferir(nome: String) {
         saida.mkdirs()
         val app = RuntimeEnvironment.getApplication()
+        val md = StringBuilder("# Telas do celular ($nome)\n\n")
+        val achados = mutableListOf<String>()
+        // Primeiro sem TV nenhuma (estado vazio da lista), depois com duas.
+        abrirEMedir("tvs-vazia", Intent(app, TvsActivity::class.java), nome, md, achados)
         Tvs.guardar(app, tv)
         Tvs.guardar(app, Pareamento.Tv("Quarto", "127.0.0.2", fp = "CC:DD", id = "tv-quarto"))
         val chave = Pareamento.chave(tv)
-        val achados = mutableListOf<String>()
+        // Um arquivo de verdade para a tela de enviar (ela fecha sem arquivo); a TV não responde, então ela mostra o erro.
+        val arq = File(app.cacheDir, "foto-teste.jpg").apply { writeBytes(ByteArray(2048)) }
         val telas = listOf(
             "tvs" to Intent(app, TvsActivity::class.java),
             "controle" to Intent(app, ControleActivity::class.java).putExtra("chave", chave),
             "apps" to Intent(app, AppsActivity::class.java).putExtra("chave", chave),
+            "enviar" to Intent(app, EnviarActivity::class.java).putExtra(EnviarActivity.EXTRA_CHAVE, chave)
+                .putParcelableArrayListExtra(EnviarActivity.EXTRA_ARQUIVOS, arrayListOf(Uri.fromFile(arq))),
         )
-        val md = StringBuilder("# Telas do celular ($nome)\n\n")
-        for ((tela, intent) in telas) {
-            val a = try { Robolectric.buildActivity(classe(intent), intent).setup().get() } catch (e: Throwable) {
-                md.append("## $tela\n- NÃO ABRIU: ${e.javaClass.simpleName}: ${e.message?.lineSequence()?.firstOrNull()}\n\n"); continue
-            }
-            ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
-            if (a.isFinishing) { md.append("## $tela\n- fechou sozinha (faltou a TV?)\n\n"); continue }
-            val r = medir(a, File(saida, "$nome-$tela.png"))
-            md.append("## $tela\n")
-            if (r.isEmpty()) md.append("- nada fora do padrão\n")
-            r.forEach { md.append("- ").append(it).append('\n'); achados += "$nome/$tela: $it" }
-            md.append('\n')
-            a.finish()
-        }
+        for ((tela, intent) in telas) abrirEMedir(tela, intent, nome, md, achados)
+        // O controle no outro modo (cruz de setas no lugar da área de deslizar).
+        app.getSharedPreferences("controle", Context.MODE_PRIVATE).edit().putString("modo", "SETAS").commit()
+        abrirEMedir("controle-setas", Intent(app, ControleActivity::class.java).putExtra("chave", chave), nome, md, achados)
+        app.getSharedPreferences("controle", Context.MODE_PRIVATE).edit().clear().commit()
         File(saida, "celular-$nome.md").writeText(md.toString())
         assertTrue("Telas do celular fora do padrão (contraste WCAG AA, letra < 12 sp, texto cortado, alvo < 48 dp, sem nome " +
             "para o TalkBack):\n" + achados.joinToString("\n"), achados.isEmpty())
+    }
+
+    private fun abrirEMedir(tela: String, intent: Intent, nome: String, md: StringBuilder, achados: MutableList<String>) {
+        val a = try { Robolectric.buildActivity(classe(intent), intent).setup().get() } catch (e: Throwable) {
+            md.append("## $tela\n- NÃO ABRIU: ${e.javaClass.simpleName}: ${e.message?.lineSequence()?.firstOrNull()}\n\n")
+            achados += "$nome/$tela: NÃO ABRIU (${e.javaClass.simpleName})"; return
+        }
+        ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
+        if (a.isFinishing) { md.append("## $tela\n- fechou sozinha\n\n"); achados += "$nome/$tela: fechou sozinha"; return }
+        val r = medir(a, File(saida, "$nome-$tela.png"))
+        md.append("## $tela\n")
+        if (r.isEmpty()) md.append("- nada fora do padrão\n")
+        r.forEach { md.append("- ").append(it).append('\n'); achados += "$nome/$tela: $it" }
+        md.append('\n')
+        a.finish()
     }
 
     @Suppress("UNCHECKED_CAST")
