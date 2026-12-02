@@ -319,6 +319,35 @@ class TelasComDadosTest {
     }
 
     /**
+     * Abre a tela (setup). Com -Precriar, logo depois a refaz do estado guardado e solta memória ([recriar]): o resto do
+     * caso segue na tela refeita, como a pessoa a veria depois de o Android matar o processo.
+     */
+    private fun <T : Activity> abrir(cls: Class<T>, i: Intent? = null): T {
+        val app = RuntimeEnvironment.getApplication()
+        val intent = i ?: Intent(app, cls)
+        val controle = Robolectric.buildActivity(cls, intent).setup()
+        if (System.getProperty("telas.recriar") != "true") return controle.get()
+        relatorio.append("## ${"%02d".format(n)}-${cls.simpleName} (recriada e com pouca memória)\n")
+        val estado = android.os.Bundle()
+        controle.pause().saveInstanceState(estado).stop().destroy()
+        val nova = try {
+            Robolectric.buildActivity(cls, intent).create(estado).start().restoreInstanceState(estado).postCreate(estado).resume().visible()
+        } catch (e: Throwable) {
+            relatorio.append("- RECRIAR QUEBROU: ${e.javaClass.simpleName}: ${e.message?.take(200)}\n\n"); throw e
+        }
+        try {
+            esperar(500)
+            app.onTrimMemory(android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL)
+            nova.get().onTrimMemory(android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL)
+            esperar(500)
+            relatorio.append("- voltou depois de recriada e de soltar memória\n\n")
+        } catch (e: Throwable) {
+            relatorio.append("- POUCA MEMÓRIA QUEBROU: ${e.javaClass.simpleName}: ${e.message?.take(200)}\n\n"); throw e
+        }
+        return nova.get()
+    }
+
+    /**
      * Pouca memória (-Precriar, caça 02/12/2026): o Android mata o processo com a tela aberta e a refaz do estado guardado
      * (create com o Bundle), e com a tela na frente manda soltar memória (onTrimMemory RUNNING_CRITICAL no app e na tela).
      * A tela tem de voltar e continuar desenhando; o que quebrar vai para o relatório.
@@ -355,7 +384,7 @@ class TelasComDadosTest {
             .putExtra(PedidoPendente.EXTRA_ORIGEM, "claude")
             .putExtra(PedidoPendente.EXTRA_ACOES, "{\"acoes\":[]}")
             .putExtra(PedidoPendente.EXTRA_DESCRICOES, arrayOf(t("Abrir o app Vídeos", "Open the Videos app"), t("Volume em 20", "Volume to 20")))
-        val a = Robolectric.buildActivity(ConfirmarIaActivity::class.java, i).setup().get()
+        val a = abrir(ConfirmarIaActivity::class.java, i)
         esperar(); foto(a, "confirmar-ia"); a.finish()
     }
 
@@ -363,7 +392,7 @@ class TelasComDadosTest {
         val f = UnifiCliente::class.java.getDeclaredField("estadoReconectar").apply { isAccessible = true }
         f.set(null, UnifiCliente.EstadoReconectar.ESPERANDO_TV)
         try {
-            val a = Robolectric.buildActivity(ConfirmarRoteadorActivity::class.java).setup().get()
+            val a = abrir(ConfirmarRoteadorActivity::class.java)
             esperar(); foto(a, "confirmar-roteador")
             // Fecha sem responder pelo UnifiCliente (que tentaria o roteador): só some.
             f.set(null, UnifiCliente.EstadoReconectar.NADA)
@@ -379,7 +408,7 @@ class TelasComDadosTest {
                 t("Instalar \"Receitas\" (12 MB) nesta TV", "Install \"Recipes\" (12 MB) on this TV"), t("Celular da Ana", "Ana's phone"))
         }.apply { isDaemon = true; start() }
         repeat(30) { if (ConfirmacoesTv.atual() == null) Thread.sleep(100) }
-        val a = Robolectric.buildActivity(PerguntaTvActivity::class.java).setup().get()
+        val a = abrir(PerguntaTvActivity::class.java)
         esperar(); foto(a, "pergunta-na-tv")
         tecla(a, KeyEvent.KEYCODE_BACK)   // nega: solta a thread
         th.join(3_000)
@@ -392,7 +421,7 @@ class TelasComDadosTest {
             BtItem("B", t("Caixa da sala", "Living room speaker"), BtKind.SPEAKER, BtState.DISCONNECTED),
             BtItem("C", "JBL Flip 5", BtKind.SPEAKER, BtState.DISCONNECTED))
         try {
-            val a = Robolectric.buildActivity(br.paulo.tvlauncher.BluetoothAudioActivity::class.java).setup().get()
+            val a = abrir(br.paulo.tvlauncher.BluetoothAudioActivity::class.java)
             esperar(); foto(a, "fones-e-caixas")
             tecla(a, KeyEvent.KEYCODE_DPAD_DOWN); esperar(); foto(a, "fones-e-caixas", "-caixa")
             a.window.decorView.findFocus()?.performClick(); ShadowLooper.idleMainLooper(100, TimeUnit.MILLISECONDS)
@@ -410,7 +439,7 @@ class TelasComDadosTest {
         val app = RuntimeEnvironment.getApplication()
         DadosDeTeste.preparar(app, "PainelRapidoActivity", lingua)
         try {
-            val a = Robolectric.buildActivity(br.paulo.tvlauncher.PainelRapidoActivity::class.java).setup().get()
+            val a = abrir(br.paulo.tvlauncher.PainelRapidoActivity::class.java)
             esperar(1500)
             // A linha de perfis começa fechada (abre pelo botão do perfil no topo): aqui, aberta à mão.
             val linha = br.paulo.tvlauncher.PainelRapidoActivity::class.java.getDeclaredField("linhaPerfis")
@@ -436,7 +465,7 @@ class TelasComDadosTest {
     }
 
     private fun guardarDados() {
-        val a = Robolectric.buildActivity(GuardarDadosActivity::class.java).setup().get()
+        val a = abrir(GuardarDadosActivity::class.java)
         esperar(); foto(a, "guardar-dados")
         ShadowDialog.getLatestDialog()?.dismiss()
     }
@@ -445,14 +474,14 @@ class TelasComDadosTest {
         val app = RuntimeEnvironment.getApplication()
         val i = Intent(app, SaudeAvisoActivity::class.java).putExtra(SaudeAvisoActivity.EXTRA_SHELL, true)
             .putExtra(SaudeAvisoActivity.EXTRA_TUNEL, true).putExtra(SaudeAvisoActivity.EXTRA_MINUTOS, 25)
-        val a = Robolectric.buildActivity(SaudeAvisoActivity::class.java, i).setup().get()
+        val a = abrir(SaudeAvisoActivity::class.java, i)
         esperar(); foto(a, "aviso-de-saude"); a.finish()
     }
 
     private fun avisoDeSaudeShell() {
         val app = RuntimeEnvironment.getApplication()
         val i = Intent(app, SaudeAvisoActivity::class.java).putExtra(SaudeAvisoActivity.EXTRA_SHELL, true).putExtra(SaudeAvisoActivity.EXTRA_MINUTOS, 3)
-        val a = Robolectric.buildActivity(SaudeAvisoActivity::class.java, i).setup().get()
+        val a = abrir(SaudeAvisoActivity::class.java, i)
         esperar(); foto(a, "aviso-de-saude-so-shell"); a.finish()
     }
 
@@ -466,7 +495,7 @@ class TelasComDadosTest {
         p.color = 0xFFE9E1D3.toInt(); c.drawRect(460f, 140f, 820f, 400f, p)
         p.color = 0xFF3A3A3A.toInt(); c.drawRect(632f, 140f, 648f, 400f, p); c.drawRect(460f, 262f, 820f, 278f, p)
         camera(b, System.currentTimeMillis())
-        val a = Robolectric.buildActivity(PhoneCameraActivity::class.java).setup().get()
+        val a = abrir(PhoneCameraActivity::class.java)
         a.runOnUiThread { }
         // A imagem chega pelo ouvinte; chama o mesmo caminho.
         PhoneCameraActivity::class.java.getDeclaredMethod("mostrar").apply { isAccessible = true }.invoke(a)
@@ -490,7 +519,7 @@ class TelasComDadosTest {
     private fun escolherApp() {
         val app = RuntimeEnvironment.getApplication()
         val i = Intent(app, EscolherAppActivity::class.java).putExtra(EscolherAppActivity.EXTRA_TECLA, KeyEvent.KEYCODE_BUTTON_3)
-        val a = Robolectric.buildActivity(EscolherAppActivity::class.java, i).setup().get()
+        val a = abrir(EscolherAppActivity::class.java, i)
         esperar(); foto(a, "escolher-app")
         tecla(a, KeyEvent.KEYCODE_DPAD_DOWN); tecla(a, KeyEvent.KEYCODE_DPAD_DOWN)
         foto(a, "escolher-app", "-foco-3o"); a.finish()
@@ -500,17 +529,17 @@ class TelasComDadosTest {
         val app = RuntimeEnvironment.getApplication()
         val i = Intent(app, IconPickerActivity::class.java).putExtra(IconPickerActivity.EXTRA_APP, "com.exemplo.videos")
             .putExtra(IconPickerActivity.EXTRA_PACOTE, "com.exemplo.icones").putExtra(IconPickerActivity.EXTRA_NOME, t("Vídeos", "Videos"))
-        val a = Robolectric.buildActivity(IconPickerActivity::class.java, i).setup().get()
+        val a = abrir(IconPickerActivity::class.java, i)
         esperar(1500); foto(a, "escolher-icone"); a.finish()
     }
 
     private fun escolherPasta() {
         val app = RuntimeEnvironment.getApplication()
         val i = Intent(app, DocumentPickerActivity::class.java).setAction(Intent.ACTION_OPEN_DOCUMENT_TREE)
-        val a = Robolectric.buildActivity(DocumentPickerActivity::class.java, i).setup().get()
+        val a = abrir(DocumentPickerActivity::class.java, i)
         esperar(1500); foto(a, "escolher-pasta")
         val j = Intent(app, DocumentPickerActivity::class.java).setAction(Intent.ACTION_OPEN_DOCUMENT).setType("*/*")
-        val b = Robolectric.buildActivity(DocumentPickerActivity::class.java, j).setup().get()
+        val b = abrir(DocumentPickerActivity::class.java, j)
         esperar(1500); foto(b, "escolher-pasta", "-arquivo"); a.finish(); b.finish()
     }
 
@@ -520,7 +549,7 @@ class TelasComDadosTest {
         ModoSimples.definirEscolhidos(app, listOf("com.exemplo.videos", "com.exemplo.noticias", "com.exemplo.musica", "com.exemplo.fotos"))
         PrevisaoActivity.dadosDeTeste = ClimaTelaTest().previsao()
         try {
-            val a = Robolectric.buildActivity(ModoSimplesActivity::class.java).setup().get()
+            val a = abrir(ModoSimplesActivity::class.java)
             esperar(2500); foto(a, "modo-simples")
             tecla(a, KeyEvent.KEYCODE_DPAD_RIGHT)
             foto(a, "modo-simples", "-foco-2o"); a.finish()
@@ -550,7 +579,7 @@ class TelasComDadosTest {
         val app = RuntimeEnvironment.getApplication()
         val i = Intent(app, ElencoActivity::class.java).putExtra("tmdb", id).putExtra("serie", false)
             .putExtra("nome", t("O Senhor dos Anéis: A Sociedade do Anel", "The Lord of the Rings: The Fellowship of the Ring"))
-        val a = Robolectric.buildActivity(ElencoActivity::class.java, i).setup().get()
+        val a = abrir(ElencoActivity::class.java, i)
         esperar(2000); foto(a, "elenco")
         tecla(a, KeyEvent.KEYCODE_DPAD_RIGHT); esperar(800)
         foto(a, "elenco", "-foco-2o"); a.finish()
@@ -562,7 +591,7 @@ class TelasComDadosTest {
         val i = Intent(app, VodActivity::class.java).putExtra("url", "http://192.168.0.20:8096/videos/ferias-2025.mkv")
             .putExtra("titulo", t("Férias em família 2025", "Family vacation 2025"))
             .putExtra(VodActivity.EXTRA_CORTINA_LINHA, t("Vídeos da casa · 1 h 12 min", "Home videos · 1 h 12 min"))
-        val a = Robolectric.buildActivity(VodActivity::class.java, i).setup().get()
+        val a = abrir(VodActivity::class.java, i)
         esperar(1500); foto(a, "video-vod")
         tecla(a, KeyEvent.KEYCODE_DPAD_CENTER); esperar(800)
         foto(a, "video-vod", "-barra"); a.finish()
