@@ -125,7 +125,7 @@ class ReceberTvActivity : Activity() {
                     return
                 }
                 val falta = MudarDeTv.tempoRestanteMs() / 1000
-                texto.text = getString(R.string.mtv_instrucoes, "${falta / 60}:${"%02d".format(falta % 60)}")
+                texto.text = getString(R.string.mtv_instrucoes, "%d:%02d".format(falta / 60, falta % 60))
             }
         }
     }
