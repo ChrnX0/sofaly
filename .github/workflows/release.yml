@@ -110,11 +110,18 @@ jobs:
     # Rascunho não roda (ver "on:"), salvo com a etiqueta run-ci. Etiqueta qualquer outra não dispara nada.
     # Repo PÚBLICO (Actions grátis): roda tudo, sem trava (Paulo, 25/11/2026). A trava do rascunho só liga sozinha
     # quando o repo fica privado (Actions cobrado).
+    # Mesmo commit duas vezes = minutos jogados fora (02/12/2026, ~900 min em 2 dias só aqui): "ready_for_review" e
+    # "labeled" não trazem código novo. Público: o rascunho já rodou em cada push, então os dois são pulados. Privado:
+    # "ready_for_review" só roda se o rascunho NÃO tinha run-ci (senão já rodou); "labeled" só com run-ci. Execução
+    # pulada não gasta minuto e conta como verde no PR.
     if: >-
       github.event_name != 'pull_request' ||
-      !github.event.repository.private ||
-      (github.event.action != 'labeled' || github.event.label.name == 'run-ci') &&
-      (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'run-ci'))
+      (!github.event.repository.private &&
+        github.event.action != 'ready_for_review' && github.event.action != 'labeled') ||
+      (github.event.repository.private &&
+        (github.event.action != 'labeled' || github.event.label.name == 'run-ci') &&
+        (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'run-ci')) &&
+        (github.event.action != 'ready_for_review' || !contains(github.event.pull_request.labels.*.name, 'run-ci')))
     concurrency:
       group: ${{ github.event_name == 'workflow_dispatch' && format('build-{0}', github.run_id) || format('ci-{0}', github.ref) }}
       cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
