@@ -125,6 +125,8 @@
     <string name="cl_carregando_apps">Ładowanie aplikacji…</string>
     <string name="cl_vpn_nao_fixa">launcher nie przypina VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, zawsze włączona</string>
+    <string name="cl_vpn_precisa_dono">wymaga, aby launcher był właścicielem telewizora (Device Owner)</string>
+    <string name="cl_vpn_recusou">%1$s odmówiła stałego działania</string>
     <string name="cl_painel_navegador">Panel w przeglądarce</string>
     <string name="cl_painel_defina">ustaw PIN poniżej, aby go włączyć</string>
     <string name="cl_painel_desligou">wyłączył się: zbyt wiele błędnych PIN-ów</string>

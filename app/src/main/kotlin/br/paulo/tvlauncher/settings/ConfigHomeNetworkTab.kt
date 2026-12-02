@@ -55,24 +55,36 @@ internal fun ConfigLauncherActivity.abaRede(c: LinearLayout) {
     }, lp())
     val podeFixar = br.paulo.tvlauncher.PlayPolicy.allowed(br.paulo.tvlauncher.PlayPolicy.Power.HOME_VPN, br.paulo.tvlauncher.BuildConfig.PLAY)
     // Estado real do sistema (Device Owner), não só a escolha gravada: se a fixação falhou, a linha não mente.
+    fun nomeDoApp(p: String) = try { packageManager.getApplicationLabel(packageManager.getApplicationInfo(p, 0)).toString() } catch (e: Exception) { p }
     fun vpnDetalhe(): String {
         val p = TvOwner.pinnedVpn(this) ?: ""
         if (p.isEmpty()) return getString(R.string.cl_vpn_nao_fixa)
-        val nome = try { packageManager.getApplicationLabel(packageManager.getApplicationInfo(p, 0)).toString() } catch (e: Exception) { p }
-        return getString(R.string.cl_vpn_sempre_ativa, nome)
+        return getString(R.string.cl_vpn_sempre_ativa, nomeDoApp(p))
     }
+    // A VPN que recusou o "sempre ativa" nesta visita à tela. O próximo OK parte dela, não da escolha gravada: antes,
+    // com [A, B, C] e B recusando, a escolha voltava para A e o OK caía em B de novo, sem nunca chegar a C nem a
+    // "nenhuma" (caça de 02/12/2026, ângulo primeira instalação).
+    var vpnRecusada = ""
     lateinit var linhaVpn: LinhaCfg
     linhaVpn = linha("VPN", vpnDetalhe(), valor = if (vpnAtiva()) getString(R.string.cfg_vpn_conectada) else getString(R.string.cfg_vpn_desconectada)) {
         if (!podeFixar) return@linha
+        // Sem Device Owner o Android não deixa fixar VPN: diz isso em vez de o OK não fazer nada (TV recém-instalada).
+        if (!TvOwner.isOwner(this)) { linhaVpn.detalhe(getString(R.string.cl_vpn_precisa_dono)); return@linha }
         val instaladas = HomeVpn.installed(this)
         if (instaladas.isEmpty() && HomeVpn.chosen(this).isEmpty()) return@linha
         val anterior = HomeVpn.chosen(this)
+        val proxima = HomeVpn.next(vpnRecusada.ifEmpty { anterior }, instaladas)
         val app = applicationContext
         Fundo.rodar("vpn-casa") {
-            HomeVpn.choose(app, HomeVpn.next(anterior, instaladas))
-            // não fixou (sem Device Owner, app recusou): a escolha volta, para a próxima ida não pular ninguém
-            if (!PrivilegioDO.aplicarVpnDaCasa(app)) HomeVpn.choose(app, anterior)
-            runOnUiThread { if (!isDestroyed) linhaVpn.detalhe(vpnDetalhe()) }
+            HomeVpn.choose(app, proxima)
+            // não fixou (app recusou): a escolha gravada volta à anterior, e a tela lembra quem recusou
+            val fixou = PrivilegioDO.aplicarVpnDaCasa(app)
+            if (!fixou) HomeVpn.choose(app, anterior)
+            runOnUiThread {
+                if (isDestroyed) return@runOnUiThread
+                vpnRecusada = if (fixou) "" else proxima
+                linhaVpn.detalhe(if (!fixou && proxima.isNotEmpty()) getString(R.string.cl_vpn_recusou, nomeDoApp(proxima)) else vpnDetalhe())
+            }
         }
     }
     c.addView(linhaVpn, lp())

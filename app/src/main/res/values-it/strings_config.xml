@@ -125,6 +125,8 @@
     <string name="cl_carregando_apps">Caricamento delle app…</string>
     <string name="cl_vpn_nao_fixa">il launcher non fissa alcuna VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, sempre attiva</string>
+    <string name="cl_vpn_precisa_dono">richiede il launcher come proprietario della TV (Device Owner)</string>
+    <string name="cl_vpn_recusou">%1$s ha rifiutato di restare sempre attiva</string>
     <string name="cl_painel_navegador">Pannello nel browser</string>
     <string name="cl_painel_defina">imposta un PIN qui sotto per attivarlo</string>
     <string name="cl_painel_desligou">si è spento da solo: troppi PIN errati</string>
