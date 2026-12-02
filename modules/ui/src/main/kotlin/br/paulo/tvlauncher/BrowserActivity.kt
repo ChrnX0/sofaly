@@ -26,6 +26,7 @@ import br.paulo.tvlauncher.browser.CursorView
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.web.BrowserFavorites
 import br.paulo.tvlauncher.web.BrowserHistory
+import br.paulo.tvlauncher.web.BrowserSuggest
 import br.paulo.tvlauncher.web.BrowserZoom
 import br.paulo.tvlauncher.web.BrowserKids
 import br.paulo.tvlauncher.web.BrowserShare
@@ -352,13 +353,32 @@ class BrowserActivity : Activity() {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI; isSingleLine = true
             hint = getString(R.string.browser_open_hint)
         }
-        val moldura = FrameLayout(this).apply {
+        // Sugestões do perfil (favoritos e histórico) enquanto digita: com o controle, cada letra custa (BrowserSuggest).
+        val sugestoes = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val moldura = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
             setPaddingRelative(Estilo.dp(this@BrowserActivity, 20), Estilo.dp(this@BrowserActivity, 8), Estilo.dp(this@BrowserActivity, 20), 0)
-            addView(campo)
+            addView(campo, LinearLayout.LayoutParams(-1, -2))
+            addView(sugestoes, LinearLayout.LayoutParams(-1, -2))
         }
+        var janela: CaixaTv.Janela? = null
+        campo.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun afterTextChanged(s: android.text.Editable?) {
+                sugestoes.removeAllViews()
+                BrowserSuggest.sugerir(s?.toString().orEmpty(), favoritos(), historico()).forEach { g ->
+                    sugestoes.addView(Estilo.botao(this@BrowserActivity, g.title, false).apply {
+                        maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END; gravity = Gravity.START or Gravity.CENTER_VERTICAL
+                        setOnClickListener { janela?.dismiss(); irPara(g.url) }
+                    }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = Estilo.dp(this@BrowserActivity, Estilo.E1) })
+                }
+            }
+        })
         val d = CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert).setTitle(getString(R.string.browser_open_title)).setView(moldura)
             .setPositiveButton(android.R.string.ok) { _, _ -> BrowserRules.toUrl(campo.text.toString())?.let { irPara(it) } }
             .setNegativeButton(android.R.string.cancel, null).create()
+        janela = d
         CampoTv.enterConfirma(campo, d)
         d.show()
     }
