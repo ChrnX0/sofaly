@@ -21,7 +21,6 @@ import br.paulo.tvlauncher.Gatilhos
 import br.paulo.tvlauncher.LoginGoogle
 import br.paulo.tvlauncher.PainelApps
 import br.paulo.tvlauncher.PlayPolicy
-import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.network.HomeLan
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.VodActivity
@@ -1775,10 +1774,9 @@ object PainelWeb {
     /** O endereço do clima (ou null) e o ponto que a última busca usou. */
     private fun estadoClima(): JSONObject {
         val fixo = LocalClima.ler(app)
-        val c = app.getSharedPreferences(Prefs.CLIMA, Context.MODE_PRIVATE)
         return JSONObject()
             .put("fixo", fixo?.let { JSONObject().put("nome", it.nome).put("cep", it.cep).put("numero", it.numero).put("descricao", LocalClima.descrever(it)) } ?: JSONObject.NULL)
-            .put("usado", if (c.contains("lat")) JSONObject().put("lat", c.getFloat("lat", 0f).toDouble()).put("lon", c.getFloat("lon", 0f).toDouble()) else JSONObject.NULL)
+            .put("usado", br.paulo.tvlauncher.weather.SavedWeather.savedPlace(app)?.let { (la, lo) -> JSONObject().put("lat", la).put("lon", lo) } ?: JSONObject.NULL)
     }
 
     /** {"cep","numero"} cadastra o endereço; {"cidade"} cadastra uma cidade de qualquer país (ideia 40); {"automatico":true} apaga. */
