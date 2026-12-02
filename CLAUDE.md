@@ -21,8 +21,9 @@ Jellyfin catalogs, cache loading, guide, external info and subtitles, service ac
 no media3), with `MediaHost` for what lives in the app (TMDB/Simkl plan gates, "Meu time" guide words, Simkl library). Third: `:listen` (`modules/listen`: radios,
 podcast feeds/search/topics, "Meu jornal", transcription; players, the media3 radio delay and the screens stay in `:app`). Fourth: `:system` (`modules/system`, 30/11/2026): the TV's system layer with no screens (Config, panel/MCP protocol
 logic, rules); it sees `:core`, `:resources` and the data modules, never `:app`. What only exists in the app reaches it through the
-`:core` hooks `TvShell` (adb shell queue), `TvAccessibility` (the accessibility service), `TvOwner` (Device Owner) and `TvNotice`
-(notice on screen), all wired in `CoreHooks.connect()`. A module opens an app screen with `TvScreens.intent(ctx, TvScreens.X)` (by class name, no hook; `TvScreensTest` checks each name is a declared Activity). Which path to use (30/11/2026): code in `:core` and the modules
+`:core` hooks `TvShell` (adb shell queue), `TvAccessibility` (the accessibility service), `TvOwner` (Device Owner), `TvNotice`
+(notice on screen) and `TvActions` (the AI catalog's effects that live in `:ui`: sleep timer, night filter, Home Assistant,
+plugin button), all wired in `CoreHooks.connect()`. A module opens an app screen with `TvScreens.intent(ctx, TvScreens.X)` (by class name, no hook; `TvScreensTest` checks each name is a declared Activity). Which path to use (30/11/2026): code in `:core` and the modules
 MUST use the hooks; new or touched code in `:app` uses them too (one path, so a file can move without edits);
 `PrivilegioDO`/`AutorizaShizukuService`/`GuardiaoShizuku` are called directly only for what the hooks don't cover (the
 service's own internals, owner-only APIs beyond hide/VPN). Files move there when they compile without `:app` (no Views). Fifth: `:ui` (`modules/ui`, 30/11/2026): screen pieces that compile

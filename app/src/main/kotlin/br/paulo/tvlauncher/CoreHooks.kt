@@ -41,8 +41,7 @@ object CoreHooks {
         // Ligar uma chave dos Extras pela TV (Extras.alternar, no :core): o efeito de cada uma mora no app.
         br.paulo.tvlauncher.settings.Extras.onToggled = { app, c -> br.paulo.tvlauncher.settings.ExtrasTv.efeitos(app, c) }
         br.paulo.tvlauncher.Gatilhos.aoLembretesCasa = { br.paulo.tvlauncher.home.HomeCardsTv.avisarLembretes(it) }
-        // Cenas (no :app) para os gatilhos e as rotinas (no :system); o "ligou hoje" do Cuidar de longe mora no app.
-        br.paulo.tvlauncher.network.SceneRunner.run = { c, nome, origem -> br.paulo.tvlauncher.network.Cenas.rodar(c, nome, origem) }
+        // O "ligou hoje" do Cuidar de longe (no :ui) para os gatilhos (no :system).
         br.paulo.tvlauncher.Gatilhos.onTvOn = { br.paulo.tvlauncher.CuidarDeLongeTv.tvLigou(it) }
         // Cuidar de longe (no :ui): a foto da tela para o pedido de ajuda vem do controle do painel.
         br.paulo.tvlauncher.CuidarDeLongeTv.screenPhoto = { br.paulo.tvlauncher.panel.PainelControle.foto().first }
@@ -68,6 +67,25 @@ object CoreHooks {
                 PrivilegioDO.definirPermissao(ctx, pkg, permission, state)
             override fun applyPolicies(ctx: Context) = PrivilegioDO.aplicar(ctx)
             override fun reinforceVpn(ctx: Context) = PrivilegioDO.reforcarVpn(ctx)
+        }
+        // Efeitos do catálogo da IA que moram no :ui (TvActions, no :core): o pedido da IA não precisa enxergá-los.
+        TvActions.actions = object : TvActions.Actions {
+            override fun sleepTimer(ctx: Context, minutes: Int): String? {
+                if (minutes == 0) Desligamento.cancelar(ctx) else Desligamento.agendar(ctx, minutes)
+                return null
+            }
+            override fun nightFilter(ctx: Context, on: Boolean) = br.paulo.tvlauncher.settings.FiltroNoturno.forcar(ctx, on)
+            override fun homeReady(ctx: Context) = br.paulo.tvlauncher.network.CasaHA.configurado(ctx)
+            override fun homeAction(ctx: Context, entity: String, action: String) =
+                br.paulo.tvlauncher.network.CasaHA.acionar(ctx, entity, action)
+            // Só o que o dono ligou (OK + certificado) e com o plano que permite plugins; o clique roda fora da tela.
+            override fun pluginButton(ctx: Context, pkg: String): Boolean {
+                val p = PluginTilesTv.instalados(ctx).firstOrNull { it.pacote == pkg }
+                if (p == null || !PluginTilesTv.permitido(ctx, p.pacote) ||
+                    !br.paulo.tvlauncher.settings.Planos.permite(ctx, br.paulo.tvlauncher.settings.Planos.Recurso.PLUGINS)) return false
+                Fundo.rodar("plugin-button") { PluginTilesTv.clicar(ctx, p) }
+                return true
+            }
         }
     }
 }
