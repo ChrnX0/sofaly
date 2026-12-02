@@ -4,7 +4,6 @@ import br.paulo.tvlauncher.mcp.McpSchema.enumS
 import br.paulo.tvlauncher.mcp.McpSchema.i
 import br.paulo.tvlauncher.mcp.McpSchema.s
 import br.paulo.tvlauncher.TvAccessibility
-import android.content.ComponentName
 import android.content.Context
 import android.graphics.Rect
 import android.media.MediaMetadata
@@ -14,7 +13,7 @@ import android.media.session.PlaybackState
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
 import br.paulo.tvlauncher.ConfirmacoesTv
-import br.paulo.tvlauncher.OuvinteNotificacoes
+import br.paulo.tvlauncher.TvNotifications
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Rotinas
 import br.paulo.tvlauncher.TocandoAgoraTv
@@ -205,7 +204,7 @@ object McpPoder2 {
     // ---------------------------------------------------------------- mídia
 
     private fun sessoes(app: Context): List<MediaController> {
-        val comp = ComponentName(app, OuvinteNotificacoes::class.java)
+        val comp = TvNotifications.component(app)
         fun ler() = app.getSystemService(MediaSessionManager::class.java)?.getActiveSessions(comp).orEmpty()
         return try { ler() } catch (e: SecurityException) {
             // Sem acesso de ouvinte de notificações: o launcher se concede pelo shell próprio (uma vez) e tenta de novo.

@@ -1,7 +1,6 @@
 package br.paulo.tvlauncher
 
 import android.app.ActivityManager
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.media.session.MediaController
@@ -99,7 +98,7 @@ object VigiaTrailer {
     }
 
     private fun trazerOrigem(ctx: Context, origem: String?) {
-        val i = if (origem != null) Intent().setClassName(ctx, origem) else Intent(ctx, MainActivity::class.java)
+        val i = if (origem != null) Intent().setClassName(ctx, origem) else TvScreens.intent(ctx, TvScreens.MAIN)
         runCatching { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)) }
             .onFailure { Log.w(TAG, "não trouxe a ficha: $it") }
     }
@@ -133,7 +132,7 @@ object VigiaTrailer {
 
     private fun controlador(ctx: Context): MediaController? = try {
         ctx.getSystemService(MediaSessionManager::class.java)
-            ?.getActiveSessions(ComponentName(ctx, OuvinteNotificacoes::class.java))
+            ?.getActiveSessions(TvNotifications.component(ctx))
             ?.firstOrNull { it.packageName == TrailerLink.YOUTUBE_TV }
     } catch (_: SecurityException) { null } catch (_: Exception) { null }
 }

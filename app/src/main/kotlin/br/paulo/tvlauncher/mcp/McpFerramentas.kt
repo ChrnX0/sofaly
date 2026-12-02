@@ -3,6 +3,7 @@ package br.paulo.tvlauncher.mcp
 import android.content.Context
 import android.media.AudioManager
 import android.os.PowerManager
+import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.ConfirmacoesTv
 import br.paulo.tvlauncher.CuidarDeLongeTv
@@ -19,7 +20,6 @@ import br.paulo.tvlauncher.observer.Diagnostico
 import br.paulo.tvlauncher.observer.ObserverTv
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.privilege.Confirmacoes
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.SaudeAcesso
 import br.paulo.tvlauncher.txt
 import org.json.JSONArray
@@ -147,7 +147,7 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
                     "o shell pela IA está bloqueado nas Confirmações da TV (Configurações › Sistema › Avançado › Confirmações)"
                 else "a TV negou o comando, ou ninguém respondeu em 60 s")
         PainelArmazem.registrar(app, "internet", "shell MCP", cmd.take(300))
-        val saida = GuardiaoShizuku.comando(app, cmd, limite)
+        val saida = TvShell.run(app, cmd, limite)
             ?: throw McpProtocolo.ErroFerramenta("o shell da TV não respondeu (adb próprio desconectado ou passou do tempo)")
         // Saída grande demais derruba a resposta: corta e avisa.
         return if (saida.length <= 60_000) saida else saida.take(60_000) + "\n[... cortado: ${saida.length} caracteres no total]"
