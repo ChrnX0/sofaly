@@ -33,12 +33,14 @@ jobs:
     # No job (não no workflow): execução pulada não entra no grupo, então não cancela uma de verdade.
     concurrency:
       group: telas-${{ github.ref }}
-      # Push novo no mesmo PR: a execução antiga não vale mais. Na main não cancela: cada merge precisa da sua foto,
-      # senão um merge rápido em cima do outro esconde quem quebrou.
+      # Push novo no mesmo PR: a execução antiga não vale mais. Na main a que está rodando termina (senão, com merges a
+      # cada poucos minutos, nenhuma chegaria ao fim).
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-      # Sem isto a promessa acima não valia: o GitHub guarda só UMA execução pendente por grupo e cancela a anterior
-      # (queue: single, o padrão). Com 3 merges seguidos na main, o do meio ficava sem foto (visto em 02/12/2026).
-      queue: ${{ github.event_name == 'pull_request' && 'single' || 'max' }}
+      # Só UMA pendente por grupo (queue: single, o padrão do GitHub): um merge novo na main substitui a que esperava.
+      # Antes era "max" (uma foto por merge) e a fila passou de 50 execuções, com o resultado da main chegando ~5 h
+      # depois do merge (02/12/2026, decisão do coordenador). Cada PR já roda as telas antes do merge; se a main falhar,
+      # crie um branch em cada commit entre a última verde e a vermelha e rode este workflow à mão nele (workflow_dispatch).
+      queue: single
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
