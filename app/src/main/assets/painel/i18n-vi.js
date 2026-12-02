@@ -2359,6 +2359,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"Gửi video…",
 "Nenhum vídeo ainda.":"Chưa có video nào.",
 "esse vídeo não existe":"video đó không tồn tại",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"Trên TV, “Khi TV đứng yên ở màn hình chính” đang là “Màn hình chính tối dần”, chế độ này không hiện ảnh hay video. Để xem chúng, hãy chuyển sang “Trình bảo vệ màn hình” trong Cài đặt › Màn hình và nguồn.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","Đã gửi $1 tệp."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 sẽ có thể làm trên TV những gì adb làm."],

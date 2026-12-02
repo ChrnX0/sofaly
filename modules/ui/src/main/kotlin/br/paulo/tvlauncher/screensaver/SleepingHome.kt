@@ -73,8 +73,6 @@ class SleepingHome(private val ctx: Context) {
         const val KEY_GLASS = "sleeping_glass"
         /** "Tocando agora" sob a hora (desligado por padrão): só aparece enquanto toca algo ([TocandoAgora.linhaDescanso]). */
         const val KEY_NOW_PLAYING = "sleeping_now_playing"
-        /** De quanto em quanto a linha confere o que toca (consulta o sistema, fora da thread da tela). */
-        const val TOCANDO_MS = 20_000L
         val ROTATE_OPTIONS = listOf(15, 30, 60, 0)
         const val ESCURECER_MS = 10 * 60_000L
         const val ESCURECER_ANIM_MS = 6_000L
@@ -208,8 +206,10 @@ class SleepingHome(private val ctx: Context) {
         }
         fundoVivo = fundo
         raiz.addView(fundo, FrameLayout.LayoutParams(-1, -1))
-        // Fotos e vídeos passando: um palco por cima do fundo e por baixo do véu e do texto. Vale no descanso de tela E na
-        // "home que vai escurecendo" (03/12/2026: antes só o ProtetorTela montava o palco; na home a opção não fazia nada).
+        // Fotos e vídeos passando: um palco por cima do fundo e por baixo do véu e do texto. Só no descanso de tela: o
+        // SleepingHome só é montado pelo ProtetorTela (o DreamService). A "home que vai escurecendo" não passa por aqui (ela
+        // segura a tela acesa e o descanso não entra), por isso a linha do fundo some das Configurações nesse modo e o
+        // painel avisa como trocar (PanelScreensaver, caça r25).
         if (v == BG_PHOTOS) montarPalco()
         // Véu: só luz, não caixa. Escurece um pouco em cima e embaixo, onde mora o texto, para ler em qualquer fundo.
         raiz.addView(View(ctx).apply {
@@ -282,7 +282,8 @@ class SleepingHome(private val ctx: Context) {
         ui.postDelayed(escurecer, ESCURECER_MS)
         ui.postDelayed(deslocar, DESLOCAR_MS)
         ui.postDelayed(atualizar, ATUALIZAR_MS)
-        if (nowPlaying(ctx)) ui.post(conferirTocando)
+        // Sem perguntar a cada 20 s (cada pergunta trazia a capa inteira pelo binder): o Vigia avisa quando o que toca muda.
+        if (nowPlaying(ctx)) vigiaTocando = br.paulo.tvlauncher.TocandoAgoraTv.Vigia(ctx, exigeChave = false) { conferirTocando() }.also { it.ligar() }
         if (fundoVivo is br.paulo.tvlauncher.home.FundoVivo) ui.postDelayed(ceuAnda, CEU_ANDA_MS)
         return raiz
     }
@@ -709,16 +710,19 @@ class SleepingHome(private val ctx: Context) {
         }
     }
 
-    /** Pergunta ao sistema o que toca (fora da thread da tela) e mostra ou esconde a linha. Só roda com a opção ligada. */
-    private val conferirTocando = object : Runnable {
-        override fun run() {
-            if (solto) return
-            Fundo.rodar("descanso-tocando") {
-                val p = runCatching { br.paulo.tvlauncher.TocandoAgoraTv.paraHome(ctx) }.getOrNull()
-                val linha = TocandoAgora.linhaDescanso(true, p?.titulo.orEmpty(), p?.subtitulo.orEmpty(), p?.tocando == true)
-                ui.post { if (!solto) { tocando.text = linha ?: ""; tocando.visibility = if (linha == null) View.GONE else View.VISIBLE } }
-            }
-            ui.postDelayed(this, TOCANDO_MS)
+    /** Avisa quando o que toca muda (sessão nova, play/pausa, outro título). Só existe com a opção ligada. */
+    private var vigiaTocando: br.paulo.tvlauncher.TocandoAgoraTv.Vigia? = null
+
+    /**
+     * Pergunta ao sistema o que toca (fora da thread da tela) e mostra ou esconde a linha. Pelo [TocandoAgoraTv.paraDescanso]:
+     * vale sem a chave da pílula da HOME e não traz a capa.
+     */
+    private fun conferirTocando() {
+        if (solto) return
+        Fundo.rodar("descanso-tocando") {
+            val p = runCatching { br.paulo.tvlauncher.TocandoAgoraTv.paraDescanso(ctx) }.getOrNull()
+            val linha = TocandoAgora.linhaDescanso(true, p?.titulo.orEmpty(), p?.subtitulo.orEmpty(), p?.tocando == true)
+            ui.post { if (!solto) { tocando.text = linha ?: ""; tocando.visibility = if (linha == null) View.GONE else View.VISIBLE } }
         }
     }
 
@@ -842,6 +846,7 @@ class SleepingHome(private val ctx: Context) {
     fun soltar() {
         solto = true
         ui.removeCallbacksAndMessages(null)
+        vigiaTocando?.desligar(); vigiaTocando = null
         palco?.let { p -> for (i in 0 until p.childCount) (p.getChildAt(i) as? br.paulo.tvlauncher.home.FundoVivo)?.soltar(); p.removeAllViews() }
         palco = null; naTela = null
         relogio?.parar()

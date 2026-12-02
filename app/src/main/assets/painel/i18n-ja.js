@@ -2359,6 +2359,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"動画を送信…",
 "Nenhum vídeo ainda.":"動画はまだありません。",
 "esse vídeo não existe":"その動画はありません",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"テレビの「ホーム画面のまま置いたとき」が「ホームがゆっくり暗くなる」になっていて、このモードでは写真も動画も表示されません。表示するには、設定 › 画面と電源 で「スクリーンセーバー」に切り替えてください。",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 個のファイルを送信しました。"],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 はテレビ上で adb と同じことができるようになります。"],

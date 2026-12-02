@@ -2359,6 +2359,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"Odeslat videa…",
 "Nenhum vídeo ainda.":"Zatím žádná videa.",
 "esse vídeo não existe":"toto video neexistuje",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"Na TV je „Když TV zůstane na domovské obrazovce“ nastaveno na „Domovská obrazovka tmavne“, což neukazuje fotky ani videa. Chcete-li je vidět, přepněte na „Spořič obrazovky“ v Nastavení › Obrazovka a napájení.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","Odesláno souborů: $1."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 bude moci na televizi dělat to, co dělá adb."],

@@ -2359,6 +2359,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"Αποστολή βίντεο…",
 "Nenhum vídeo ainda.":"Δεν υπάρχουν βίντεο ακόμα.",
 "esse vídeo não existe":"αυτό το βίντεο δεν υπάρχει",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"Στην τηλεόραση, το «Όταν η TV μένει στην αρχική οθόνη» είναι ρυθμισμένο σε «Η αρχική σκουραίνει», που δεν δείχνει φωτογραφίες ή βίντεο. Για να τα δείτε, αλλάξτε το σε «Προφύλαξη οθόνης» στις Ρυθμίσεις › Οθόνη και ενέργεια.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","Στάλθηκαν $1 αρχεία."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","Το $1 θα μπορεί να κάνει στην τηλεόραση ό,τι κάνει το adb."],

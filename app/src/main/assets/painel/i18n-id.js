@@ -2359,6 +2359,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"Kirim video…",
 "Nenhum vídeo ainda.":"Belum ada video.",
 "esse vídeo não existe":"video itu tidak ada",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"Di TV, “Saat TV diam di layar utama” diatur ke “Layar utama meredup”, yang tidak menampilkan foto atau video. Untuk melihatnya, ganti ke “Screensaver” di Setelan › Layar dan daya.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 file terkirim."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 akan bisa melakukan di TV apa yang dilakukan adb."],

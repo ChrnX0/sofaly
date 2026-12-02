@@ -72,9 +72,10 @@ class FundoMeu(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Unit, e
             val d = runCatching {
                 if (tipo == FundoMeuRegras.Tipo.ANIMADA) {
                     // Cor do foco: o 1º quadro, já pequeno (antes o GIF não guardava cor e a borda ficava com a da Galeria).
-                    runCatching {
+                    // Só no "Meu fundo" da home: no descanso o quadro era decodificado e jogado fora.
+                    if (guardaCor) runCatching {
                         Images.decodeFile("home/FundoMeu", f.path, BitmapFactory.Options().apply { inSampleSize = 8 })
-                            ?.let { if (guardaCor) CorDoFundo.guardar(app, it); it.recycle() }
+                            ?.let { CorDoFundo.guardar(app, it); it.recycle() }
                     }
                     // Reduzido ao tamanho da tela, como a foto: um GIF 4K inteiro não cabe na HOME de uma TV de 32 bits.
                     Images.decodeDrawable("home/FundoMeu", ImageDecoder.createSource(f)) { dec, info, _ ->
@@ -102,13 +103,15 @@ class FundoMeu(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Unit, e
     private fun montarVideo() {
         val f = arquivo ?: return
         val app = context.applicationContext
-        // Cor do fundo: o quadro do meio do vídeo, uma vez, fora da thread da tela.
-        emSegundoPlano {
+        // Cor do fundo: o quadro do meio do vídeo, uma vez, fora da thread da tela. Só no "Meu fundo" da home ([guardaCor]):
+        // num vídeo do descanso o quadro era decodificado (decodificador de hardware) e jogado fora, bem na hora em que o
+        // VideoLayer abria o dele para o mesmo arquivo (caça r25).
+        if (guardaCor) emSegundoPlano {
             runCatching {
                 // Quadro já pequeno (a cor usa 24x24): o frameAtTime inteiro de um vídeo 4K ocupava ~33 MB.
                 MediaMetadataRetriever().use { r ->
                     r.setDataSource(f.path)
-                    r.getScaledFrameAtTime(-1, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, 320, 180)?.let { if (guardaCor) CorDoFundo.guardar(app, it); it.recycle() }
+                    r.getScaledFrameAtTime(-1, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, 320, 180)?.let { CorDoFundo.guardar(app, it); it.recycle() }
                 }
             }
         }

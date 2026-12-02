@@ -2359,6 +2359,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"Send videoer…",
 "Nenhum vídeo ainda.":"Ingen videoer ennå.",
 "esse vídeo não existe":"den videoen finnes ikke",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"På TV-en står «Når TV-en står på startskjermen» på «Startskjermen blir mørkere», som ikke viser bilder eller videoer. Bytt til «Skjermsparer» under Innstillinger › Skjerm og strøm for å se dem.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 fil(er) sendt."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 vil kunne gjøre på TV-en det adb gjør."],

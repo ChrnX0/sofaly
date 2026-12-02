@@ -2359,6 +2359,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"वीडियो भेजें…",
 "Nenhum vídeo ainda.":"अभी कोई वीडियो नहीं।",
 "esse vídeo não existe":"वह वीडियो मौजूद नहीं है",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"टीवी पर “जब टीवी होम पर रुका रहे” “होम धीरे-धीरे गहरा होता है” पर सेट है, जो फ़ोटो या वीडियो नहीं दिखाता। उन्हें देखने के लिए सेटिंग्स › स्क्रीन और पावर में इसे “स्क्रीनसेवर” पर बदलें।",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 फ़ाइल भेजी गईं।"],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 टीवी पर वह सब कर सकेगा जो adb करता है।"],

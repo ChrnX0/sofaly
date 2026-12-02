@@ -2359,6 +2359,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"ส่งวิดีโอ…",
 "Nenhum vídeo ainda.":"ยังไม่มีวิดีโอ",
 "esse vídeo não existe":"ไม่มีวิดีโอนั้น",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"บนทีวี “เมื่อทีวีค้างอยู่ที่หน้าหลัก” ตั้งเป็น “หน้าหลักค่อยๆ มืดลง” ซึ่งไม่แสดงรูปภาพหรือวิดีโอ หากต้องการดู ให้เปลี่ยนเป็น “โปรแกรมรักษาหน้าจอ” ใน การตั้งค่า › หน้าจอและพลังงาน",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","ส่งแล้ว $1 ไฟล์"],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 จะทำบนทีวีได้เหมือนที่ adb ทำ"],

@@ -2359,6 +2359,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"Invia video…",
 "Nenhum vídeo ainda.":"Ancora nessun video.",
 "esse vídeo não existe":"quel video non esiste",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"Sulla TV, “Quando la TV resta sulla home” è su “La home si scurisce”, che non mostra foto né video. Per vederli, passa a “Salvaschermo” in Impostazioni › Schermo ed energia.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 file inviati."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 potrà fare sulla TV ciò che fa adb."],

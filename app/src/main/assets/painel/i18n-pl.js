@@ -2359,6 +2359,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"Wyślij filmy…",
 "Nenhum vídeo ainda.":"Brak filmów.",
 "esse vídeo não existe":"ten film nie istnieje",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"Na telewizorze „Gdy telewizor stoi na ekranie głównym” ma ustawione „Ekran główny ciemnieje”, a ten tryb nie pokazuje zdjęć ani filmów. Aby je zobaczyć, zmień na „Wygaszacz ekranu” w Ustawienia › Ekran i zasilanie.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","Wysłano plików: $1."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 będzie mógł robić na telewizorze to, co robi adb."],

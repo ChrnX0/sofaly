@@ -2359,6 +2359,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"Send videos…",
 "Nenhum vídeo ainda.":"No videos yet.",
 "esse vídeo não existe":"that video doesn't exist",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"On the TV, “When the TV sits on the home” is set to “Home dims slowly”, which doesn't show photos or videos. To see them, switch it to “Screensaver” in Settings › Screen and power.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 file(s) sent."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 will be able to do on the TV what adb does."],

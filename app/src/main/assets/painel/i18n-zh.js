@@ -2359,6 +2359,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"发送视频…",
 "Nenhum vídeo ainda.":"还没有视频。",
 "esse vídeo não existe":"该视频不存在",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"电视上的“电视停留在主屏幕时”设为“主屏幕慢慢变暗”，这种模式不显示照片和视频。要显示它们，请在 设置 › 屏幕和电源 中改为“屏幕保护程序”。",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","已发送 $1 个文件。"],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 将能在电视上执行 adb 能做的操作。"],

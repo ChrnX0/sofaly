@@ -2359,6 +2359,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"Videos senden…",
 "Nenhum vídeo ainda.":"Noch keine Videos.",
 "esse vídeo não existe":"dieses Video gibt es nicht",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"Am Fernseher steht „Wenn der Fernseher auf dem Startbildschirm bleibt“ auf „Startbildschirm wird dunkler“, und das zeigt keine Fotos oder Videos. Um sie zu sehen, stell es unter Einstellungen › Bildschirm und Energie auf „Bildschirmschoner“.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 Datei(en) gesendet."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 kann auf dem Fernseher tun, was adb tut."],

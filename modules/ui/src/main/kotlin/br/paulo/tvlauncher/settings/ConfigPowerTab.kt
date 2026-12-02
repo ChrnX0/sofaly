@@ -95,6 +95,10 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
     lateinit var linhaTocando: LinhaCfg
     linhaTocando = linha(getString(R.string.sh_tocando), getString(R.string.sh_tocando_det), chave = SleepingHome.nowPlaying(this)) {
         SleepingHome.setNowPlaying(this, !SleepingHome.nowPlaying(this)); linhaTocando.ligado(SleepingHome.nowPlaying(this))
+        // Sem o ouvinte de notificações o Android não mostra as sessões de mídia dos outros apps (Spotify, YouTube Music):
+        // ligar a linha liga o ouvinte também (antes só a chave da pílula da HOME ligava). Desligar não o tira: o painel
+        // rápido e outras opções também o usam (TocandoAgoraTv.ajustar confere quem ainda precisa).
+        if (SleepingHome.nowPlaying(this) && !TvNotifications.connected) { val app = applicationContext; Fundo.rodar { TocandoAgoraTv.ajustar(app, true) } }
     }
     c.addView(linhaTocando, lp())
     // Jeito dos widgets do descanso (25/11/2026): a hora (7 jeitos), o que passa embaixo e o canto (SleepingLook).
