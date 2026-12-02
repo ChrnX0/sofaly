@@ -46,13 +46,18 @@ class SleepingClock(
     /** A Frase esconde a data; os outros mostram. */
     val mostraData: Boolean get() = estilo != SleepingLook.Clock.PHRASE
 
+    // 12 ou 24 h pela escolha do dono em Aparência (ClockStyle), não só pelo Android: os dois formatos recebem o mesmo.
+    // Declarado antes de [relogio], que já o usa ao montar.
+    private val h24 = br.paulo.tvlauncher.settings.ClockStyle.uses24(ctx)
+
     val relogio: View = montarRelogio()
     val extra: View? = montarExtra()
 
     // ------------------------------------------------------------------ hora
 
     private fun relogioTexto(f12: String, f24: String, sp: Float, face: Typeface, alfa: Float = 1f) = TextClock(ctx).apply {
-        format12Hour = f12; format24Hour = f24
+        val f = if (h24) f24 else f12
+        format12Hour = f; format24Hour = f
         Estilo.letraMostrador(this, sp); setTextColor(Estilo.TEXTO); typeface = face; includeFontPadding = false
         setShadowLayer(10 * d, 0f, d, 0x59000000); isSingleLine = true; alpha = alfa
         fontFeatureSettings = "tnum"   // algarismos da mesma largura: a hora não dança quando o minuto vira
