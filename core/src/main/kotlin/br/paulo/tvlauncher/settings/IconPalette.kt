@@ -31,7 +31,7 @@ object IconPalette {
         "audio" to AMARELO, "acessibilidade" to VERDE, "launcher" to LIMA, "protetor" to MENTA, "dormir" to INDIGO,
         "energia" to VERMELHO, "familia" to AREIA, "filtro" to TURQUESA, "chave" to AMBAR, "letra" to AREIA,
         "grade" to CEU, "modo" to VIOLETA, "buscar" to ACO, "camera" to AREIA, "casa" to LIMA, "cena" to VIOLETA,
-        "cortina" to OLIVA, "despertador" to AMBAR, "lua" to INDIGO, "pausar" to ACO, "tocar" to VERDE, "proxima" to ACO,
+        "cortina" to OLIVA, "despertador" to AMBAR, "relogio" to AMBAR, "lua" to INDIGO, "pausar" to ACO, "tocar" to VERDE, "proxima" to ACO,
         "fechar" to VERMELHO, "porta" to OLIVA, "rotina" to CEU, "termometro" to VERMELHO, "timer" to AMARELO,
         "tomada" to AMARELO, "ventilador" to TURQUESA, "ar" to MENTA, "lampada" to AMARELO, "visita" to VERDE,
         // ícones de linha (protetor, clima, Ilha)

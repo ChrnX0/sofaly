@@ -36,4 +36,6 @@
     <string name="bg_campainha">Doorbell camera as background</string>
     <string name="bg_nenhuma">None</string>
     <string name="bg_ligado">On</string>
+    <string name="bg_camera_sem_ha">Needs Home Assistant (opens its setup)</string>
+    <string name="bg_camera_vazia">Home Assistant has no cameras</string>
 </resources>

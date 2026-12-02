@@ -36,4 +36,6 @@
     <string name="bg_campainha">Camera chuông cửa làm hình nền</string>
     <string name="bg_nenhuma">Không có</string>
     <string name="bg_ligado">Bật</string>
+    <string name="bg_camera_sem_ha">Cần Home Assistant (mở phần thiết lập của nó)</string>
+    <string name="bg_camera_vazia">Home Assistant không có camera</string>
 </resources>

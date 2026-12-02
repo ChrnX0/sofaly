@@ -67,7 +67,7 @@ object JogosTv {
         Jogos.ehJogo(pacote, cat, escolhas(ctx))
     }
 
-    /** A HOME já leu a categoria do app (carregarApps): guarda se é jogo sem consultar o PackageManager de novo. */
+    /** A HOME já leu a categoria do app (HomeAppLoader.load): guarda se é jogo sem consultar o PackageManager de novo. */
     fun primar(ctx: Context, pacote: String, categoria: Int) {
         if (!cacheJogo.containsKey(pacote)) cacheJogo[pacote] = Jogos.ehJogo(pacote, categoria == ApplicationInfo.CATEGORY_GAME, escolhas(ctx))
     }

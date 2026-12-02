@@ -1,0 +1,65 @@
+package br.paulo.tvlauncher.weather
+
+import android.content.Context
+import br.paulo.tvlauncher.Prefs
+
+/**
+ * O clima que a HOME guarda a cada busca (refatoração G, HOME passo 3, 02/12/2026: saiu da MainActivity sem mudar
+ * nada). A previsão aberta por voz ("Boletim do Tempo"), o protetor de tela, o descanso, o fundo "Com o tempo", o
+ * painel e o MCP não buscam: leem estas chaves das prefs "clima" ([Prefs.CLIMA]; o que é cache e o que é escolha da
+ * pessoa: [WeatherPrefs]).
+ */
+object SavedWeather {
+    /** Grava [r] com a hora de agora. [idioma] = a língua da linha pronta (`linha` é texto nesse idioma). */
+    fun save(ctx: Context, r: ClimaFontes.Resultado, idioma: String, agora: Long = System.currentTimeMillis()) {
+        ctx.getSharedPreferences(Prefs.CLIMA, Context.MODE_PRIVATE).edit()
+            .putInt("temp", r.temp).putBoolean("chovendo", r.chovendo).putBoolean("chuva_agora", r.chuvaAgora)
+            .putInt("codigo", r.codigo).putBoolean("eDia", r.eDia)
+            .putInt("umidade", r.umidade ?: -1).putInt("chuva", r.chuvaHoje)
+            .putInt("max", r.max).putInt("min", r.min)   // máxima e mínima de hoje: a barra do protetor mostra
+            .apply { r.amanha?.let { (aMax, aMin, aCod, aChuva) ->   // previsão de amanhã: a barra do protetor
+                putInt("amanha_max", aMax).putInt("amanha_min", aMin).putInt("amanha_codigo", aCod).putInt("amanha_chuva", aChuva) } }
+            .putFloat("lat", r.ponto.lat.toFloat()).putFloat("lon", r.ponto.lon.toFloat())
+            .putString("linha", r.linha)
+            .putInt("chance", if (r.chovendo) -1 else r.picoChuva)   // a chance curta da linha (mostrarChance)
+            .putString("horas", r.horas)   // próximas horas: o céu da noite confere se estará limpo
+            .putString("idioma", idioma)
+            .putLong("em", agora).apply()
+    }
+
+    private fun prefs(ctx: Context) = ctx.getSharedPreferences(Prefs.CLIMA, Context.MODE_PRIVATE)
+
+    /** Quando o clima guardado foi buscado (ms; 0 = nunca). */
+    fun savedAt(ctx: Context): Long = prefs(ctx).getLong("em", 0)
+
+    /** A língua da linha guardada (null = nada guardado). */
+    fun language(ctx: Context): String? = prefs(ctx).getString("idioma", null)
+
+    /** Umidade guardada (%; -1 = a fonte não deu). */
+    fun humidity(ctx: Context): Int = prefs(ctx).getInt("umidade", -1)
+
+    /** O lugar da última busca; sem busca, a reserva de [WeatherConfig] (o lugar do build ou o achado depois). */
+    fun place(ctx: Context): Pair<Double, Double> {
+        val c = prefs(ctx)
+        return c.getFloat("lat", WeatherConfig.LATITUDE.toFloat()).toDouble() to c.getFloat("lon", WeatherConfig.LONGITUDE.toFloat()).toDouble()
+    }
+
+    /** Dia ou noite recalculado com o relógio (a HOME grava; o protetor e a previsão leem). */
+    fun rememberDay(ctx: Context, eDia: Boolean) { prefs(ctx).edit().putBoolean("eDia", eDia).apply() }
+
+    /** O que a HOME mostra na hora ao abrir, antes da rede. [linha] = null se está em outro idioma que [idioma]. */
+    class Snapshot(val temp: Int, val max: Int, val min: Int, val codigo: Int, val chovendo: Boolean, val chuvaAgora: Boolean,
+                   val eDia: Boolean, val lat: Double, val lon: Double, val linha: String?, val chance: Int)
+
+    /** O clima guardado se tem até [maxIdadeMs], com linha e código; senão null. */
+    fun recent(ctx: Context, idioma: String, maxIdadeMs: Long, agora: Long = System.currentTimeMillis()): Snapshot? {
+        val c = prefs(ctx)
+        if (!c.contains("linha") || agora - c.getLong("em", 0) > maxIdadeMs) return null
+        val codigo = c.getInt("codigo", -1).takeIf { it >= 0 } ?: return null
+        val temp = c.getInt("temp", 0)
+        val (lat, lon) = place(ctx)
+        val linha = if (c.getString("idioma", null) == idioma) c.getString("linha", "") else null
+        return Snapshot(temp, c.getInt("max", temp), c.getInt("min", temp), codigo, c.getBoolean("chovendo", false),
+            c.getBoolean("chuva_agora", false), c.getBoolean("eDia", true), lat, lon, linha, c.getInt("chance", -1))
+    }
+}

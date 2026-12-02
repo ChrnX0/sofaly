@@ -159,6 +159,9 @@ object SofyLessonsTv {
         if (d.isNotEmpty()) note(ctx, SofyLessons.Lesson.STORE_ITEM_SKIPPED, d)
         val f = SofyLessons.skipsDetail(HttpFailures.drain())
         if (f.isNotEmpty()) note(ctx, SofyLessons.Lesson.NETWORK_HOST_FAILING, f)
+        // #1023: o livro de imagens agora conta os ícones do sistema; sobe demais = a HOME está perto do low memory killer.
+        val m = runCatching { SofyLessons.imageMemory(br.paulo.tvlauncher.image.ImageTally.group(br.paulo.tvlauncher.image.ImageLedger.live())) }.getOrNull()
+        if (m != null) note(ctx, SofyLessons.Lesson.IMAGE_MEMORY_HIGH, m)
     }
 
     fun json(ctx: Context): JSONObject = SofyLessons.toJson(read(ctx))

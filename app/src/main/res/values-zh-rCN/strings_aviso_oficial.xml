@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ao_titulo">天气预警 · %s</string>
+    <string name="ao_corpo">%1$s · %2$s，至 %3$s</string>
+    <string name="ao_nivel_minor">提示</string>
+    <string name="ao_nivel_moderate">黄色预警</string>
+    <string name="ao_nivel_severe">橙色预警</string>
+    <string name="ao_nivel_extreme">红色预警</string>
+    <string name="ao_cfg">官方天气预警</string>
+    <string name="ao_cfg_det">当国家气象部门针对您所在地区发布风暴、暴雨或大风预警时，在任何应用上方显示卡片</string>
+</resources>

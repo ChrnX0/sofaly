@@ -49,7 +49,7 @@ object BackupCompleto {
         "adguard_seguro",   // conta AdGuard DNS (27/11/2026): ids do servidor/aparelho da TV e a Família no DNS
         "browser_kids",   // sites que os pais liberaram no navegador do modo infantil (02/12/2026): é regra da casa, viaja junto
         "browser_favs",   // favoritos do navegador (01/12/2026): os sites de cada perfil viajam junto
-        "extras", "cenas", "casa_ha", "modo_visita", "aviso_chuva", "aviso_temperatura", "clima",
+        "extras", "cenas", "casa_ha", "modo_visita", "aviso_chuva", "aviso_temperatura", "aviso_oficial", "clima",
         "home_vpn",   // VPN da casa (HomeVpn, 01/12/2026): o app de VPN que a família escolheu ("home_vpn_local" fica)
         "launch_on_boot",   // "Abrir ao ligar" do menu do card (CardMenu, 26/11/2026)
         "card_lock",   // controle parental do menu do card (CardMenu, 26/11/2026): apps que pedem o PIN

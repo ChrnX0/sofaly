@@ -165,6 +165,12 @@ object FundoEscuroPronto {
         return b
     }
 
+    /**
+     * Memória apertada (LauncherApp.onTrimMemory, etapa 5 da G, 02/12/2026): esquece as imagens prontas. Só a referência,
+     * nunca recycle(): um quadro já gravado pode ainda usá-la; o próximo [desenhar] refaz a imagem (um degradê, poucos ms).
+     */
+    @Synchronized fun soltar() = prontas.clear()
+
     /** Desenha o grafite em (0,0)-(w,h), com o brilho do [mundo] ([World]). Só na thread da tela (usa [destino] compartilhado). */
     fun desenhar(c: Canvas, w: Float, h: Float, mundo: World = World.NEUTRAL) {
         if (w < 1f || h < 1f) return

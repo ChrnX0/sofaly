@@ -69,4 +69,18 @@
     <string name="cel_camera_negada">Die App braucht die Kamera nur, um den Code auf dem Fernseher zu lesen.</string>
     <string name="cel_camera_bloqueada">Die Kamera ist für diese App gesperrt. Öffne die App-Einstellungen und erlaube die Kamera.</string>
     <string name="cel_abrir_ajustes">Einstellungen öffnen</string>
+    <string name="cel_ctrl_ligar">Einschalten</string>
+    <string name="cel_ctrl_dormir">Standby</string>
+    <string name="cel_ctrl_setas">Pfeile</string>
+    <string name="cel_ctrl_deslizar">Wischen</string>
+    <string name="cel_ctrl_cima">Hoch</string>
+    <string name="cel_ctrl_baixo">Runter</string>
+    <string name="cel_ctrl_esquerda">Links</string>
+    <string name="cel_ctrl_direita">Rechts</string>
+    <string name="cel_ctrl_selecionar">Auswählen</string>
+    <string name="cel_ctrl_apps">Apps</string>
+    <string name="cel_apps_buscar">Apps suchen</string>
+    <string name="cel_apps_carregando">Wird geladen…</string>
+    <string name="cel_apps_vazio">Keine Apps zum Öffnen</string>
+    <string name="cel_apps_so_em_casa">Funktioniert nur im WLAN zu Hause</string>
 </resources>

@@ -352,9 +352,7 @@ class SleepingHome(private val ctx: Context) {
         ultimaPrevisao = f
         val topo = Forecast.topo(ctx)
         f?.usarTopo(topo.temp, topo.umidade, topo.codigo)
-        val clima = ctx.getSharedPreferences(Prefs.CLIMA, Context.MODE_PRIVATE)
-        val lat = f?.ponto?.lat ?: clima.getFloat("lat", br.paulo.tvlauncher.Config.LATITUDE.toFloat()).toDouble()
-        val lon = f?.ponto?.lon ?: clima.getFloat("lon", br.paulo.tvlauncher.Config.LONGITUDE.toFloat()).toDouble()
+        val (lat, lon) = f?.ponto?.let { it.lat to it.lon } ?: br.paulo.tvlauncher.weather.SavedWeather.place(ctx)
         val chovendo = topo.chovendo
         val tempAgora = topo.temp ?: f?.let { Math.round(it.temp).toInt() }
         val codigo = f?.codigo ?: topo.codigo
@@ -423,7 +421,7 @@ class SleepingHome(private val ctx: Context) {
             else -> SofyPolicy.Expression.HAPPY
         }))
         if (f != null && tempAgora != null && entrada != null) {
-            l += Linha(ctx.getString(R.string.sh_horas), comSelo(br.paulo.tvlauncher.home.IconeLinha.Tipo.DESPERTADOR, linhaHoras(f, tempAgora)))
+            l += Linha(ctx.getString(R.string.sh_horas), comSelo(br.paulo.tvlauncher.home.IconeLinha.Tipo.RELOGIO, linhaHoras(f, tempAgora)))
             l += Linha(ctx.getString(R.string.sh_dias), comSelo(br.paulo.tvlauncher.home.IconeLinha.Tipo.CALENDARIO, linhaDias(f, tempAgora)))
             l += Linha(ctx.getString(R.string.sh_dicas), comSelo(br.paulo.tvlauncher.home.IconeLinha.Tipo.CHUVA, linhaDicas(entrada)))
             l += Linha(ctx.getString(R.string.pv_agora), comSelo(br.paulo.tvlauncher.home.IconeLinha.Tipo.SOL, linhaAgora(f, tempAgora)))
@@ -556,7 +554,7 @@ class SleepingHome(private val ctx: Context) {
 
     private fun linhaDicas(e: DicasClima.Entrada): View = linhaBase().apply {
         listOf(
-            Triple("cloud_with_rain", R.string.cl_d_guarda, DicasClima.guardaChuva(e)),
+            // Sem o guarda-chuva: ele já fica sempre embaixo da data (dicaTopo), e aqui repetia a mesma frase (02/12/2026).
             Triple("wind_face", R.string.cl_d_varal, DicasClima.varal(e)),
             Triple("sun", R.string.cl_d_sair, DicasClima.sair(e)),
         ).forEach { (ic, rot, dica) -> addView(item(ic, ctx.getString(rot), ForecastText.dica(ctx, dica)), LinearLayout.LayoutParams(0, -2, 1f)) }
@@ -586,6 +584,9 @@ class SleepingHome(private val ctx: Context) {
     }
 
     private fun linhaAr(f: ForecastData): View = linhaBase().apply {
+        // Topo, não centro: só "Qualidade do ar" tem a 3ª linha (a nota), e centrada ela empurrava Pressão e Visibilidade
+        // meia linha para baixo (rótulos fora da mesma altura; varredura de design 02/12/2026, foto descanso-en-7).
+        gravity = Gravity.TOP
         val lp = { LinearLayout.LayoutParams(0, -2, 1f) }
         f.aqi?.let { a -> val (rot, cor) = ForecastText.aqi(ctx, a); addView(celula(ctx.getString(R.string.pv_ar), "$a", rot, cor), lp()) }
         addView(celula(ctx.getString(R.string.pv_pressao), "${Math.round(f.pressao).toInt()} hPa", null), lp())

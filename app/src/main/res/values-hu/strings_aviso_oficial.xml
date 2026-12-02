@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ao_titulo">Időjárási figyelmeztetés · %s</string>
+    <string name="ao_corpo">%1$s · %2$s, eddig: %3$s</string>
+    <string name="ao_nivel_minor">Tájékoztatás</string>
+    <string name="ao_nivel_moderate">Sárga figyelmeztetés</string>
+    <string name="ao_nivel_severe">Narancs figyelmeztetés</string>
+    <string name="ao_nivel_extreme">Piros figyelmeztetés</string>
+    <string name="ao_cfg">Hivatalos időjárási figyelmeztetések</string>
+    <string name="ao_cfg_det">Kártya bármely alkalmazás fölött, ha a nemzeti meteorológiai szolgálat vihart, heves esőt vagy szelet jelez a környéken</string>
+</resources>

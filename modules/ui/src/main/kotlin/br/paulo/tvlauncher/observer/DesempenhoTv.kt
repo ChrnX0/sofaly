@@ -83,8 +83,14 @@ object DesempenhoTv {
         val pct = (trocaLentos * 100L / trocaQuadros).toInt()
         val aquecendo = Desempenho.aquecendo(trocaInicio, android.os.Process.getStartUptimeMillis())
         trocaQuadros = 0; trocaLentos = 0
-        if (!aquecendo) Fundo.rodar("sofy-trocas") { SofyLessonsTv.switchRound(app, pct) }
+        if (!aquecendo) Fundo.rodar("sofy-trocas") { if (contaParaSofy(app)) SofyLessonsTv.switchRound(app, pct) }
     }
+
+    /** Versão recém-instalada ainda sem AOT não entra nas lições de lentidão (SofyLessons.roundCounts). Roda em Fundo. */
+    private fun contaParaSofy(app: Context): Boolean = runCatching {
+        val desde = System.currentTimeMillis() - app.packageManager.getPackageInfo(app.packageName, 0).lastUpdateTime
+        SofyLessons.roundCounts(ObserverTv.aotState(app), desde)
+    }.getOrDefault(true)
 
     private fun julgar(ms: Double, issueUs: Int, app: Context) {
         if (SystemClock.uptimeMillis() < contarDesde) return   // montar a tela não conta
@@ -108,7 +114,7 @@ object DesempenhoTv {
                 // Lição da caça (#714): a mediana do custo fixo da rodada vai para a Sofy comparar com as anteriores.
                 val mediana = obsIssue.copyOf(obsQuadros.coerceAtMost(OBS_RODADA)).sorted().let { it[it.size / 2] }
                 val lentosPct = (obsLentos * 100L / obsQuadros).toInt()
-                Fundo.rodar("sofy-quadros") { SofyLessonsTv.drawRound(app, mediana, lentosPct) }
+                Fundo.rodar("sofy-quadros") { if (contaParaSofy(app)) SofyLessonsTv.drawRound(app, mediana, lentosPct) }
             }
             zerarRodadaObs()
         }

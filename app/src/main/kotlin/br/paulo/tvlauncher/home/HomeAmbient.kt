@@ -9,7 +9,7 @@ import android.widget.FrameLayout
 import br.paulo.tvlauncher.Desligamento
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.MainActivity
-import br.paulo.tvlauncher.MainActivity.Item
+import br.paulo.tvlauncher.home.HomeAppLoader.Item
 import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.ModoVisita

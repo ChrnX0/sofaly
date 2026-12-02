@@ -69,4 +69,18 @@
     <string name="cel_camera_negada">يحتاج التطبيق إلى الكاميرا فقط لقراءة الرمز على شاشة التلفزيون.</string>
     <string name="cel_camera_bloqueada">الكاميرا محظورة لهذا التطبيق. افتح إعدادات التطبيق واسمح بالكاميرا.</string>
     <string name="cel_abrir_ajustes">فتح الإعدادات</string>
+    <string name="cel_ctrl_ligar">تشغيل</string>
+    <string name="cel_ctrl_dormir">نوم</string>
+    <string name="cel_ctrl_setas">أسهم</string>
+    <string name="cel_ctrl_deslizar">سحب</string>
+    <string name="cel_ctrl_cima">أعلى</string>
+    <string name="cel_ctrl_baixo">أسفل</string>
+    <string name="cel_ctrl_esquerda">يسار</string>
+    <string name="cel_ctrl_direita">يمين</string>
+    <string name="cel_ctrl_selecionar">اختيار</string>
+    <string name="cel_ctrl_apps">التطبيقات</string>
+    <string name="cel_apps_buscar">ابحث عن تطبيق</string>
+    <string name="cel_apps_carregando">جارٍ التحميل…</string>
+    <string name="cel_apps_vazio">لا توجد تطبيقات للفتح</string>
+    <string name="cel_apps_so_em_casa">يعمل فقط على شبكة Wi-Fi المنزلية</string>
 </resources>

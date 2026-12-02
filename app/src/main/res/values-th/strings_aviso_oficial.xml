@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ao_titulo">เตือนสภาพอากาศ · %s</string>
+    <string name="ao_corpo">%1$s · %2$s ถึง %3$s</string>
+    <string name="ao_nivel_minor">ประกาศ</string>
+    <string name="ao_nivel_moderate">เตือนระดับเหลือง</string>
+    <string name="ao_nivel_severe">เตือนระดับส้ม</string>
+    <string name="ao_nivel_extreme">เตือนระดับแดง</string>
+    <string name="ao_cfg">คำเตือนสภาพอากาศอย่างเป็นทางการ</string>
+    <string name="ao_cfg_det">การ์ดเหนือแอปใดก็ได้เมื่อกรมอุตุนิยมวิทยาแห่งชาติเตือนพายุ ฝนตกหนัก หรือลมแรงในพื้นที่ของคุณ</string>
+</resources>

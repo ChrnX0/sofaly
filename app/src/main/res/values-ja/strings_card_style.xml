@@ -36,4 +36,6 @@
     <string name="bg_campainha">ドアベルのカメラを背景に</string>
     <string name="bg_nenhuma">なし</string>
     <string name="bg_ligado">オン</string>
+    <string name="bg_camera_sem_ha">Home Assistant が必要です（設定を開きます）</string>
+    <string name="bg_camera_vazia">Home Assistant にカメラがありません</string>
 </resources>

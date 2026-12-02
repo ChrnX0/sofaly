@@ -15,7 +15,6 @@ import android.widget.TextView
 import br.paulo.tvlauncher.DicasClima
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.Fundo
-import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.weather.Astronomia
 import br.paulo.tvlauncher.weather.Forecast
@@ -96,9 +95,7 @@ class DimClock(private val ctx: Context) : LinearLayout(ctx) {
     private fun preencher(f: ForecastData?) {
         val topo = Forecast.topo(ctx)
         f?.usarTopo(topo.temp, topo.umidade, topo.codigo)
-        val clima = ctx.getSharedPreferences(Prefs.CLIMA, Context.MODE_PRIVATE)
-        val lat = f?.ponto?.lat ?: clima.getFloat("lat", br.paulo.tvlauncher.Config.LATITUDE.toFloat()).toDouble()
-        val lon = f?.ponto?.lon ?: clima.getFloat("lon", br.paulo.tvlauncher.Config.LONGITUDE.toFloat()).toDouble()
+        val (lat, lon) = f?.ponto?.let { it.lat to it.lon } ?: br.paulo.tvlauncher.weather.SavedWeather.place(ctx)
         val chovendo = topo.chovendo
         val agora = topo.temp ?: f?.let { Math.round(it.temp).toInt() }
         val codigo = f?.codigo ?: topo.codigo

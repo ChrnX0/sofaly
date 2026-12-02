@@ -36,4 +36,6 @@
     <string name="bg_campainha">Camera soneriei ca fundal</string>
     <string name="bg_nenhuma">Niciuna</string>
     <string name="bg_ligado">Activat</string>
+    <string name="bg_camera_sem_ha">Necesită Home Assistant (deschide configurarea lui)</string>
+    <string name="bg_camera_vazia">Home Assistant nu are camere</string>
 </resources>

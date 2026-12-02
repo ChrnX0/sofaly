@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ao_titulo">Weerswaarschuwing · %s</string>
+    <string name="ao_corpo">%1$s · %2$s, tot %3$s</string>
+    <string name="ao_nivel_minor">Bericht</string>
+    <string name="ao_nivel_moderate">Gele waarschuwing</string>
+    <string name="ao_nivel_severe">Oranje waarschuwing</string>
+    <string name="ao_nivel_extreme">Rode waarschuwing</string>
+    <string name="ao_cfg">Officiële weerswaarschuwingen</string>
+    <string name="ao_cfg_det">Een kaart boven elke app als de nationale weerdienst waarschuwt voor onweer, zware regen of wind in jouw regio</string>
+</resources>

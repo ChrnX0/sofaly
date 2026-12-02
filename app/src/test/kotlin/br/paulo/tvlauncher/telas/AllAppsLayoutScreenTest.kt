@@ -67,7 +67,7 @@ class AllAppsLayoutScreenTest {
                 try {
                     esperar(); esperar()
                     val cores = intArrayOf(0xFFC43B2A.toInt(), 0xFF2A6BC4.toInt(), 0xFF2AC46B.toInt(), 0xFF8B2AC4.toInt())
-                    a.instalados = nomes.mapIndexed { i, n -> MainActivity.Item("p$i", n, ColorDrawable(cores[i % cores.size])) }
+                    a.instalados = nomes.mapIndexed { i, n -> br.paulo.tvlauncher.home.HomeAppLoader.Item("p$i", n, ColorDrawable(cores[i % cores.size])) }
                     a.abrirTodos(); esperar(); esperar()
                     val tela = a.telaTodos!!
                     assertEquals(m, tela.mode)

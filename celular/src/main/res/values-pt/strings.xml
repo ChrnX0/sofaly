@@ -73,4 +73,18 @@
     <string name="cel_camera_negada">O app precisa da câmera só para ler o código na tela da TV.</string>
     <string name="cel_camera_bloqueada">A câmera está bloqueada para este app. Abra os ajustes do app e permita a câmera.</string>
     <string name="cel_abrir_ajustes">Abrir ajustes</string>
+    <string name="cel_ctrl_ligar">Ligar</string>
+    <string name="cel_ctrl_dormir">Dormir</string>
+    <string name="cel_ctrl_setas">Setas</string>
+    <string name="cel_ctrl_deslizar">Deslizar</string>
+    <string name="cel_ctrl_cima">Cima</string>
+    <string name="cel_ctrl_baixo">Baixo</string>
+    <string name="cel_ctrl_esquerda">Esquerda</string>
+    <string name="cel_ctrl_direita">Direita</string>
+    <string name="cel_ctrl_selecionar">Selecionar</string>
+    <string name="cel_ctrl_apps">Apps</string>
+    <string name="cel_apps_buscar">Buscar apps</string>
+    <string name="cel_apps_carregando">Carregando…</string>
+    <string name="cel_apps_vazio">Nenhum app para abrir</string>
+    <string name="cel_apps_so_em_casa">Só funciona no Wi-Fi de casa</string>
 </resources>

@@ -3,14 +3,12 @@ package br.paulo.tvlauncher.mcp
 import br.paulo.tvlauncher.TvNotice
 import android.content.Context
 import android.content.Intent
-import android.content.pm.ApplicationInfo
 import android.media.AudioManager
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
 import android.view.KeyEvent
-import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.ConfirmacoesTv
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.TvActions
@@ -314,19 +312,14 @@ object PedidoIa {
     }
 
     /**
-     * Pacote -> nome dos apps que a HOME mostra (os mesmos critérios de MainActivity.carregarApps e do modo visita):
-     * instalados pelo usuário e os de sistema em Config.SEMPRE_MOSTRAR. Só estes podem ser abertos por um pedido.
+     * Pacote -> nome dos apps que a HOME mostra (os mesmos critérios de HomeAppLoader.load e do modo visita):
+     * instalados pelo usuário e os de sistema em Config.SEMPRE_MOSTRAR (regra em HomeApps). Só estes podem ser abertos por um pedido.
      */
     fun appsDaHome(app: Context): Map<String, String> {
         val pm = app.packageManager
-        val consulta = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
         return try {
-            pm.queryIntentActivities(consulta, 0)
-                .filter {
-                    val pkg = it.activityInfo.packageName
-                    pkg != app.packageName && pkg != Config.PACOTE_CONFIG &&
-                        ((it.activityInfo.applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM) == 0 || pkg in Config.SEMPRE_MOSTRAR)
-                }
+            br.paulo.tvlauncher.home.HomeApps.launcherActivities(app)
+                .filter { !br.paulo.tvlauncher.home.HomeApps.isOurs(app, it.activityInfo.packageName) && br.paulo.tvlauncher.home.HomeApps.shows(it) }
                 .associate { it.activityInfo.packageName to it.loadLabel(pm).toString() }
         } catch (e: Exception) { emptyMap() }
     }

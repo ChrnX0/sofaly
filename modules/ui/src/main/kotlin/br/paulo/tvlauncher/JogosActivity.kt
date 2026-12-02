@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.content.Intent
@@ -187,7 +188,7 @@ class JogosActivity : Activity() {
     }
 
     private fun lerVisual(pacote: String): Visual {
-        val icone = runCatching { packageManager.getApplicationIcon(pacote) }.getOrNull() ?: OnDemandTv.icon(this, pacote)
+        val icone = runCatching { Images.systemIcon("JogosActivity", packageManager, pacote) }.getOrNull() ?: OnDemandTv.icon(this, pacote)
         val cor = icone?.let { runCatching { CapaFoco.corDoIcone(it)[0] }.getOrNull() } ?: COR_JOGAR
         return Visual(icone, cor)
     }

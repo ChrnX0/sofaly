@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
 import android.util.Xml
+import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.screensaver.PluginCatalog
 import br.paulo.tvlauncher.settings.Planos
@@ -16,7 +17,7 @@ import org.xmlpull.v1.XmlPullParser
  * chave "pacote" vazia = ícones dos próprios apps.
  *
  * Custo: o appfilter é lido uma vez por pacote escolhido e fica em memória ([mapa]); cada ícone é 1 getDrawable no
- * pacote. A HOME já guarda o ícone pronto por APK (cacheApps na MainActivity), então isto só roda quando um app muda
+ * pacote. A HOME já guarda o ícone pronto por APK (HomeAppLoader.cache), então isto só roda quando um app muda
  * ou o pacote de ícones troca (a [versao] entra na chave do cache).
  */
 object PacoteIcones {
@@ -107,7 +108,7 @@ object PacoteIcones {
             val res = IconPackFreezer.recursos(ctx, pacote) ?: return null
             val id = res.getIdentifier(nome, "drawable", pacote).takeIf { it != 0 }
                 ?: res.getIdentifier(nome, "mipmap", pacote).takeIf { it != 0 } ?: return null
-            res.getDrawable(id, null)?.also { d ->
+            Images.foreignDrawable("home/PacoteIcones", res, id)?.also { d ->
                 if (guardar) IconPackFreezer.guardar(ctx, pacote, nome, d.constantState?.newDrawable(ctx.resources) ?: d)
             }
         }.getOrNull()

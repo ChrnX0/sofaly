@@ -15,6 +15,7 @@ import br.paulo.tvlauncher.ProtectedApps
 import br.paulo.tvlauncher.TvNotifications
 import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.home.IconCache
+import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.observer.ObserverStore
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
 
@@ -70,7 +71,7 @@ object OnDemandTv {
         val ai = runCatching { pm.getApplicationInfo(pkg, 0) }.getOrNull() ?: return "não instalado"
         val nome = runCatching { ai.loadLabel(pm).toString() }.getOrDefault(pkg)
         val launch = pm.getLeanbackLaunchIntentForPackage(pkg) ?: pm.getLaunchIntentForPackage(pkg)
-        val icone = runCatching { launch?.let { pm.getActivityIcon(it) } ?: ai.loadIcon(pm) }.getOrNull()
+        val icone = runCatching { launch?.let { Images.systemIcon("player/OnDemandTv", pm, it) } ?: Images.systemIcon("player/OnDemandTv", pm, ai) }.getOrNull()
         if (icone != null) IconCache.save(app, ICONS, pkg, icone)
         val antes = runCatching { ObserverStore.onBeforeFreeze(app) }.getOrNull()
         if (!TvOwner.hide(app, pkg, true) || !TvOwner.isHidden(app, pkg)) return "o Android não deixou congelar"

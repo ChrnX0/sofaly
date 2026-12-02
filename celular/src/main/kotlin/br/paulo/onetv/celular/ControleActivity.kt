@@ -79,6 +79,12 @@ class ControleActivity : Activity() {
         addView(LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
             addView(Visual.texto(context, tv.nome.ifEmpty { tv.ip }, 24f, negrito = true), LinearLayout.LayoutParams(0, -2, 1f))
+            addView(Visual.texto(context, getString(R.string.cel_ctrl_apps), 16f, Visual.TEXTO_2).apply {
+                paintFlags = paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
+                minHeight = dp(48); gravity = Gravity.CENTER_VERTICAL; setPadding(dp(8), 0, dp(8), 0)
+                isClickable = true
+                setOnClickListener { startActivity(Intent(this@ControleActivity, AppsActivity::class.java).putExtra(AppsActivity.EXTRA_CHAVE, Pareamento.chave(tv))) }
+            })
             addView(Visual.texto(context, getString(R.string.cel_painel_completo), 16f, Visual.TEXTO_2).apply {
                 paintFlags = paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
                 minHeight = dp(48); gravity = Gravity.CENTER_VERTICAL; setPadding(dp(8), 0, 0, 0)
@@ -95,7 +101,8 @@ class ControleActivity : Activity() {
             isClickable = true; setOnClickListener { perguntarFora() }
         }
         addView(fora)
-        addView(areaDeslizar(), LinearLayout.LayoutParams(-1, 0, 1f))
+        centro = FrameLayout(context)
+        addView(centro, LinearLayout.LayoutParams(-1, 0, 1f))
         campo = EditText(context).apply {
             // A TV descarta texto acima de 500 caracteres (RelayPairing.comando): o campo nem deixa passar disso.
             filters = arrayOf(android.text.InputFilter.LengthFilter(500))
@@ -125,15 +132,72 @@ class ControleActivity : Activity() {
             addView(Visual.botao(context, getString(R.string.cel_ctrl_mudo), primario = false) { tecla("mudo") }, lp())
             addView(Visual.botao(context, getString(R.string.cel_ctrl_vol_mais), primario = false) { tecla("volume+") }, LinearLayout.LayoutParams(0, -2, 1f))
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        // Ligar e dormir a TV (os dois rivais têm) e o botão que troca entre deslizar e setas (ControleModo).
+        addView(LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            fun lp() = LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(8) }
+            addView(Visual.botao(context, getString(R.string.cel_ctrl_ligar), primario = false) { tecla(ControleTeclas.LIGAR) }, lp())
+            addView(Visual.botao(context, getString(R.string.cel_ctrl_dormir), primario = false) { tecla(ControleTeclas.DORMIR) }, lp())
+            botaoModo = Visual.botao(context, "", primario = false) { trocarModo() }
+            addView(botaoModo, LinearLayout.LayoutParams(0, -2, 1f))
+        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        mostrarModo()   // por último: precisa do botaoModo já criado
+    }
+
+    private lateinit var centro: FrameLayout
+    private lateinit var botaoModo: TextView
+    private var modo = ControleModo.DESLIZAR
+
+    private fun trocarModo() {
+        modo = modo.outro()
+        getSharedPreferences("controle", MODE_PRIVATE).edit().putString("modo", modo.name).apply()
+        mostrarModo()
+    }
+
+    /** Põe no meio a área de deslizar ou a cruz de setas, e no botão o nome do OUTRO modo (o que o toque vai trazer). */
+    private fun mostrarModo() {
+        if (!modoLido) { modo = ControleModo.ler(getSharedPreferences("controle", MODE_PRIVATE).getString("modo", null)); modoLido = true }
+        centro.removeAllViews()
+        centro.addView(if (modo == ControleModo.DESLIZAR) areaDeslizar() else cruzDeSetas(), FrameLayout.LayoutParams(-1, -1))
+        botaoModo.text = getString(if (modo == ControleModo.DESLIZAR) R.string.cel_ctrl_setas else R.string.cel_ctrl_deslizar)
+    }
+    private var modoLido = false
+
+    /** A cruz: grandes, um toque por seta (a tecla repete se a pessoa tocar de novo), OK no meio. */
+    private fun cruzDeSetas(): View = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL; background = Visual.cartao(context); setPadding(dp(12), dp(12), dp(12), dp(12))
+        fun botao(simbolo: String, descricao: Int, nome: String, principal: Boolean = false) =
+            Visual.botao(context, simbolo, primario = principal) { tecla(nome) }
+                .apply { contentDescription = getString(descricao); textSize = 28f }
+        fun linha(a: View?, b: View?, c: View?) = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            for (v in listOf(a, b, c)) addView(v ?: View(context), LinearLayout.LayoutParams(0, -1, 1f).apply { setMargins(dp(4), dp(4), dp(4), dp(4)) })
+        }
+        addView(linha(null, botao("▲", R.string.cel_ctrl_cima, "cima"), null), LinearLayout.LayoutParams(-1, 0, 1f))
+        addView(linha(botao("◀", R.string.cel_ctrl_esquerda, "esquerda"), botao("●", R.string.cel_ctrl_selecionar, "ok", true),
+            botao("▶", R.string.cel_ctrl_direita, "direita")), LinearLayout.LayoutParams(-1, 0, 1f))
+        addView(linha(null, botao("▼", R.string.cel_ctrl_baixo, "baixo"), null), LinearLayout.LayoutParams(-1, 0, 1f))
     }
 
     /** A área de deslizar: um cartão grande. Deslizar para um lado = a seta daquele lado; tocar = OK; segurar = Menu. */
     private fun areaDeslizar(): View = FrameLayout(this).apply {
         background = Visual.cartao(context)
         contentDescription = getString(R.string.cel_ctrl_area)
-        addView(TextView(context).apply {
-            text = getString(R.string.cel_ctrl_area); setTextColor(Visual.TEXTO_2); textSize = 16f; gravity = Gravity.CENTER
-        }, FrameLayout.LayoutParams(-1, -1))
+        // Sem texto no meio ("deslize ou toque aqui" era dica de gesto, e dicas saíram de tudo: Paulo, 26/11/2026). No lugar,
+        // como o trackpad do controle da Apple TV e do Google TV: um círculo claro aparece sob o dedo e some, e é ele que
+        // mostra que a área responde. O nome continua para o leitor de tela (contentDescription acima).
+        val marca = View(context).apply {
+            background = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.OVAL; setColor(Visual.TEXTO)
+            }
+            alpha = 0f; isClickable = false; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }
+        addView(marca, FrameLayout.LayoutParams(dp(56), dp(56)))
+        fun mostrarMarca(x: Float, y: Float, ate: Float) {
+            marca.animate().cancel()
+            marca.x = x - dp(28); marca.y = y - dp(28)
+            marca.alpha = ate; marca.scaleX = 1f; marca.scaleY = 1f
+        }
         val gestos = GestureDetector(context, object : GestureDetector.SimpleOnGestureListener() {
             override fun onDown(e: MotionEvent) = true
             override fun onSingleTapUp(e: MotionEvent): Boolean { tecla("ok", this@apply); return true }
@@ -145,7 +209,16 @@ class ControleActivity : Activity() {
                 return true
             }
         })
-        setOnTouchListener { v, e -> if (e.action == MotionEvent.ACTION_UP) v.performClick(); gestos.onTouchEvent(e) }
+        setOnTouchListener { v, e ->
+            when (e.actionMasked) {
+                MotionEvent.ACTION_DOWN -> mostrarMarca(e.x, e.y, 0.18f)
+                MotionEvent.ACTION_MOVE -> { marca.x = e.x - dp(28); marca.y = e.y - dp(28) }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL ->
+                    marca.animate().alpha(0f).scaleX(1.4f).scaleY(1.4f).setDuration(220).start()
+            }
+            if (e.action == MotionEvent.ACTION_UP) v.performClick()
+            gestos.onTouchEvent(e)
+        }
     }
 
     /** Uma tecla: vibra na hora (resposta do dedo) e manda em segundo plano; erro aparece na linha de situação. */
