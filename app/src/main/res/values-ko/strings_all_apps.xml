@@ -40,4 +40,11 @@
     <string name="aa_unfreezing">%1$s 동결 해제 중…</string>
     <string name="aa_unfreeze_failed">%1$s 동결을 해제할 수 없음: %2$s</string>
     <string name="aa_move_auto">자동</string>
+    <string name="mo_nao_encontrado">앱을 찾을 수 없음</string>
+    <string name="mo_protegido">시스템이나 런처가 이 앱에 의존합니다</string>
+    <string name="mo_wifi">이 앱이 집의 저장된 Wi-Fi 네트워크를 만들었으며, 숨기면 네트워크가 삭제됩니다</string>
+    <string name="mo_sem_dono">런처가 TV의 소유자(Device Owner)가 아닙니다</string>
+    <string name="mo_sem_dono_shell">Device Owner 또는 런처 자체의 페어링된 셸이 필요합니다</string>
+    <string name="mo_sem_resposta">Android가 응답하지 않았습니다</string>
+    <string name="mo_recusou">Android가 거부했습니다</string>
 </resources>

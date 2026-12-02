@@ -32,6 +32,25 @@ import org.json.JSONObject
 object Podcasts {
     private const val TAG = "TvLauncher.Podcast"
     const val MAX_ASSINATURAS = 200
+
+    /**
+     * Por que não deu para seguir um podcast, para a TV dizer no idioma dela (caça 02/12/2026, ângulo idiomas): os
+     * motivos de [baixar] são em português (o painel traduz do lado dele). Puro (PodcastFeedTest). [numero] = código
+     * HTTP ou o limite de podcasts.
+     */
+    enum class Falha { ENDERECO, SERVIDOR, NAO_E_FEED, LIMITE, REDE }
+
+    fun falha(motivo: String?): Pair<Falha, Int?> {
+        val m = motivo.orEmpty()
+        val n = Regex("\\d+").find(m)?.value?.toIntOrNull()
+        return when {
+            m.startsWith("o servidor respondeu") -> Falha.SERVIDOR to n
+            m.startsWith("limite de") -> Falha.LIMITE to n
+            "não é um feed" in m -> Falha.NAO_E_FEED to null
+            m.startsWith("endereço") || m.startsWith("redirecionamento") -> Falha.ENDERECO to null
+            else -> Falha.REDE to null   // demorou, caiu no meio, exceção de rede, sem resposta
+        }
+    }
     const val MAX_POSICOES = 500
     /** Passou disto do episódio = ouvido (créditos e propaganda do fim não contam). */
     const val FRACAO_OUVIDO = 0.95

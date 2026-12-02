@@ -52,4 +52,9 @@
     <string name="pod_busca_fora">ポッドキャスト検索が応答しません。後でもう一度お試しください。</string>
     <string name="pod_busca_rede">インターネットに接続されていません。テレビの接続を確認してください。</string>
     <string name="tx_falhou_det">このエピソードのテキストを作成できませんでした。後でもう一度お試しください。</string>
+    <string name="pod_e_endereco">無効なアドレス</string>
+    <string name="pod_e_servidor">サーバーの応答: %1$d</string>
+    <string name="pod_e_nao_feed">ポッドキャストのフィードではありません</string>
+    <string name="pod_e_rede">接続に失敗しました</string>
+    <string name="pod_e_limite">ポッドキャストは %1$d 件までです</string>
 </resources>

@@ -52,4 +52,9 @@
     <string name="pod_busca_fora">Podcast-haku ei vastaa. Yritä myöhemmin.</string>
     <string name="pod_busca_rede">Ei internetiä. Tarkista TV:n yhteys.</string>
     <string name="tx_falhou_det">Jakson tekstiä ei voitu luoda. Yritä myöhemmin.</string>
+    <string name="pod_e_endereco">virheellinen osoite</string>
+    <string name="pod_e_servidor">palvelin vastasi %1$d</string>
+    <string name="pod_e_nao_feed">tämä ei ole podcast-syöte</string>
+    <string name="pod_e_rede">yhteys epäonnistui</string>
+    <string name="pod_e_limite">enintään %1$d podcastia</string>
 </resources>
