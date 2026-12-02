@@ -38,4 +38,9 @@
     <string name="al_resumo">Berbunyi %1$s</string>
     <string name="al_op_hora">Jam</string>
     <string name="al_op_minuto">Menit</string>
+    <string name="al_atalho_acordar">Bangun %1$s</string>
+    <string name="al_atalho_dormir">Tidur %1$s</string>
+    <string name="al_atalho_em_30">Alarm 30 mnt lagi</string>
+    <string name="al_atalho_dormir_ok">TV mati pukul %1$s</string>
+    <string name="al_atalho_em_ok">Alarm diatur %1$d mnt lagi</string>
 </resources>

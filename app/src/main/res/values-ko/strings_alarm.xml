@@ -38,4 +38,9 @@
     <string name="al_resumo">%1$s 울림</string>
     <string name="al_op_hora">시</string>
     <string name="al_op_minuto">분</string>
+    <string name="al_atalho_acordar">%1$s 기상</string>
+    <string name="al_atalho_dormir">%1$s 취침</string>
+    <string name="al_atalho_em_30">30분 후 알람</string>
+    <string name="al_atalho_dormir_ok">TV가 %1$s에 꺼집니다</string>
+    <string name="al_atalho_em_ok">%1$d분 후 알람 설정</string>
 </resources>

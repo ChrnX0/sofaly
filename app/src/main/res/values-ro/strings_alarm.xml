@@ -38,4 +38,9 @@
     <string name="al_resumo">Sună %1$s</string>
     <string name="al_op_hora">Ora</string>
     <string name="al_op_minuto">Minutul</string>
+    <string name="al_atalho_acordar">Trezire %1$s</string>
+    <string name="al_atalho_dormir">Somn %1$s</string>
+    <string name="al_atalho_em_30">Alarmă în 30 min</string>
+    <string name="al_atalho_dormir_ok">TV-ul se oprește la %1$s</string>
+    <string name="al_atalho_em_ok">Alarmă setată peste %1$d min</string>
 </resources>
