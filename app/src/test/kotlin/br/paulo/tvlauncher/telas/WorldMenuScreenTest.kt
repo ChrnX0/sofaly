@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.telas
 
+import br.paulo.tvlauncher.atualizarAposMudanca
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.view.KeyEvent

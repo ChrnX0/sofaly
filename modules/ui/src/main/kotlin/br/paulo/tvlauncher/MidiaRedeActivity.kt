@@ -808,6 +808,9 @@ class MidiaRedeActivity : Activity() {
         typeface = Estilo.fonte(Estilo.Papel.CORPO.peso)   // o tipo "senha" troca a fonte por monoespaçada: volta a Nunito
         imeOptions = EditorInfo.IME_ACTION_NEXT or EditorInfo.IME_FLAG_NO_EXTRACT_UI
         hint = f.dica; setText(f.inicial)
+        // Campo de senha não lê o que tem dentro: sem nome próprio o leitor de tela dizia só "campo de edição" (Revisão,
+        // 02/12/2026, Jellyfin e Pasta compartilhada). Nos outros campos o leitor usa a dica e o texto digitado.
+        if (f.senha) contentDescription = f.dica
         setHintTextColor(Estilo.TEXTO_3)
         setPaddingRelative(dp(Estilo.E2), dp(12), dp(Estilo.E2), dp(12))
         val normal = Estilo.fundo(context, Estilo.SUPERFICIE, Estilo.RAIO_PEQUENO + 4)

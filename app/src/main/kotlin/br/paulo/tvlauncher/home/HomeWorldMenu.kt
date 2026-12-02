@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.atualizarAposMudanca
 import android.text.InputType
 import android.widget.EditText
 import android.widget.FrameLayout

@@ -189,6 +189,7 @@ internal fun ConfigLauncherActivity.pedirContaLegenda(erro: String? = null, aoGr
     val chave = campo(getString(R.string.cl_os_chave), T or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS)
     val usuario = campo(getString(R.string.cl_os_usuario), T or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS)
     val senha = campo(getString(R.string.cl_os_senha), T or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD)
+        .apply { contentDescription = hint }   // senha não é lida: o leitor de tela diz o nome do campo
     val caixa = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL; setPaddingRelative(48, 16, 48, 0)
         if (erro != null) addView(Estilo.texto(this@pedirContaLegenda, Estilo.Papel.LEGENDA, erro).apply { setTextColor(coral) })
@@ -343,6 +344,7 @@ internal fun ConfigLauncherActivity.pedirContaTv(tipo: String, antes: List<Strin
     val usuario = campo(getString(R.string.cl_campo_usuario), 200, T or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS, antes?.getOrNull(2))
     // A senha não volta preenchida num erro: digitar de novo é mais seguro que deixá-la na memória da caixa.
     val senha = campo(getString(R.string.cl_campo_senha), 200, T or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD, null)
+        .apply { contentDescription = hint }   // senha não é lida: o leitor de tela diz o nome do campo
     // Outros endereços do mesmo painel (o vendedor costuma mandar 2 ou 3): usados se o principal cair.
     val reservas = campo(getString(R.string.cl_campo_reservas), 600,
         T or android.text.InputType.TYPE_TEXT_VARIATION_URI, antes?.getOrNull(3))

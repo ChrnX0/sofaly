@@ -1,5 +1,20 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.nomeDe
+import br.paulo.tvlauncher.jogosNaCruz
+import br.paulo.tvlauncher.jogosRecentes
+import br.paulo.tvlauncher.quando
+import br.paulo.tvlauncher.metaFicha
+import br.paulo.tvlauncher.faltaSerie
+import br.paulo.tvlauncher.faltaMidia
+import br.paulo.tvlauncher.linhasApp
+import br.paulo.tvlauncher.linhasCentral
+import br.paulo.tvlauncher.pendrivesCruz
+import br.paulo.tvlauncher.faltaPodcast
+import br.paulo.tvlauncher.tocarRadioCruz
+import br.paulo.tvlauncher.retomarPodcastCruz
+import br.paulo.tvlauncher.abrirMidiaCruz
+import br.paulo.tvlauncher.menuMidiaCruz
 import android.content.Intent
 import android.util.Log
 import br.paulo.tvlauncher.AddonsActivity

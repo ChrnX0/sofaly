@@ -144,7 +144,10 @@ class PainelRapidoActivity : Activity() {
     /** Um tile: a casca focável, o ícone, o nome e o detalhe (some quando vazio). [ligado] pinta ícone e detalhe de acento. */
     internal inner class Tile(val casca: LinearLayout, val caixa: View, val icone: IconeCard, val titulo: TextView, val detalhe: TextView) {
         var ligado = false
-            set(v) { field = v; pintar() }
+            set(v) { field = v; pintar(); falar() }
+        /** Bloco de liga/desliga (Visita, Filtro noturno): o leitor de tela diz o estado ("Ligado"/"Desligado"). */
+        var alterna = false
+            set(v) { field = v; falar() }
         fun pintar() {
             val foco = casca.isFocused
             val ctx = this@PainelRapidoActivity
@@ -164,6 +167,23 @@ class PainelRapidoActivity : Activity() {
             detalhe.text = texto
             // INVISIBLE, não GONE: os cartões da mesma fileira ficam da mesma altura.
             detalhe.visibility = if (texto.isEmpty()) View.INVISIBLE else View.VISIBLE
+            falar()
+        }
+        /** Troca o nome (Wi-Fi vira o nome da rede; botão de outro app). */
+        fun nome(texto: CharSequence) {
+            titulo.text = texto
+            falar()
+        }
+        /**
+         * O nome do bloco para o leitor de tela (QuickPanelSpeech): nome e detalhe ("Wi-Fi, Casa, Sinal bom"); num bloco de
+         * liga/desliga, o estado vai à parte (stateDescription) e o detalhe igual ao estado não se repete.
+         */
+        fun falar() {
+            val ctx = this@PainelRapidoActivity
+            val estado = if (alterna) ctx.getString(if (ligado) R.string.pm_ligado else R.string.pm_desligado) else null
+            val det = detalhe.text?.toString().orEmpty().takeIf { detalhe.visibility == View.VISIBLE }
+            casca.contentDescription = QuickPanelSpeech.phrase(titulo.text, det?.takeUnless { estado != null && it == ctx.getString(R.string.pr_ligado) })
+            if (android.os.Build.VERSION.SDK_INT >= 30) casca.stateDescription = estado
         }
     }
 
@@ -329,8 +349,11 @@ class PainelRapidoActivity : Activity() {
         }
         // Data e clima numa linha, embaixo da hora (dono, 13/11: "hora acima da data", para os 3 botões caberem).
         txtData = Estilo.texto(this, Estilo.Papel.LEGENDA).apply { maxLines = 1; typeface = Estilo.fonte(500) }
-        sepClima = Estilo.texto(this, Estilo.Papel.LEGENDA, " · ").apply { typeface = Estilo.fonte(500) }
-        imgClima = ImageView(this)
+        // O "·" e o ícone do tempo são só visuais: o leitor de tela lê a data e o tempo, não "ponto" (Revisão, 02/12/2026).
+        sepClima = Estilo.texto(this, Estilo.Papel.LEGENDA, QuickPanelSpeech.DOT).apply {
+            typeface = Estilo.fonte(500); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }
+        imgClima = ImageView(this).apply { importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }
         txtClima = Estilo.texto(this, Estilo.Papel.LEGENDA).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END; typeface = Estilo.fonte(500) }
         val linhaInfo = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -466,6 +489,7 @@ class PainelRapidoActivity : Activity() {
             gravity = Gravity.CENTER
             typeface = Estilo.fonte(200)
             includeFontPadding = false
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO   // a bolinha diz "Adicionar", não "mais"
         }
         val b = bolinhaPerfil(mais, false) {
             LocalProfileMenu.mais(this, contaGoogle = { abrirEFechar(Intent(Settings.ACTION_SETTINGS)) }) { novo -> refazerPerfis(novo) }
@@ -627,7 +651,9 @@ class PainelRapidoActivity : Activity() {
     private fun mostrarMidia(m: org.json.JSONObject?) {
         if (m == null) { if (!cartaoMidia.hasFocus()) cartaoMidia.visibility = View.GONE; return }
         val tocando = m.optBoolean("tocando")
-        txtMidiaApp.text = "${m.optString("app")} · ${getString(if (tocando) R.string.pr_tocando else R.string.pr_pausado)}"
+        val estadoMidia = getString(if (tocando) R.string.pr_tocando else R.string.pr_pausado)
+        txtMidiaApp.text = m.optString("app") + QuickPanelSpeech.DOT + estadoMidia
+        txtMidiaApp.contentDescription = QuickPanelSpeech.phrase(m.optString("app"), estadoMidia)
         val artista = m.optString("artista")
         txtMidiaTitulo.text = if (artista.isNotBlank()) "${m.optString("titulo")} — $artista" else m.optString("titulo")
         if (imgMidiaApp.tag != m.optString("pacote")) {
@@ -683,6 +709,7 @@ class PainelRapidoActivity : Activity() {
             if (ModoHospede.ativo(this)) ModoHospede.desligarComPin(this) { mostrarVisita() }
             else { ModoVisita.definir(this, !ModoVisita.ativo(this)); mostrarVisita() }
         }
+        tVisita.alterna = true
         mostrarVisita()
         // Casa (13/11/2026): as luzes e cenas do Home Assistant (CasaActivity), no lugar do "Google Home" do painel
         // do Google (a tela da casa do Google não tem intent público; ver Home.abrirGoogleHome).
@@ -695,6 +722,7 @@ class PainelRapidoActivity : Activity() {
             Extras.alternar(this, Extras.Chave.FILTRO_NOTURNO)
             mostrarFiltro()
         }
+        tFiltro.alterna = true
         mostrarFiltro()
         val dns = tile("dns", getString(R.string.pb_dns)) { abrirEFechar(Intent(this, DnsActivity::class.java)) }
         dns.detalhe(Dns.rotulo(this))
@@ -738,7 +766,7 @@ class PainelRapidoActivity : Activity() {
                     val (instalado, b) = par
                     lateinit var t: Tile
                     fun aplicar(n: br.paulo.tvlauncher.screensaver.PluginTile.Botao) {
-                        t.titulo.text = n.titulo
+                        t.nome(n.titulo)
                         t.detalhe(n.detalhe)
                         t.ligado = n.estado == br.paulo.tvlauncher.screensaver.PluginTile.Estado.LIGADO
                     }
@@ -794,16 +822,17 @@ class PainelRapidoActivity : Activity() {
             caixa.animate().scaleX(if (foco) Estilo.ESCALA_CARD else 1f).scaleY(if (foco) Estilo.ESCALA_CARD else 1f).setDuration(Estilo.FOCO_MS).start()
         }
         t.pintar()
+        t.falar()
         return t
     }
 
     private fun mostrarRede(r: Rede.Resultado?) {
         when {
             r == null -> {}
-            !r.conectado -> { tWifi.ligado = false; tWifi.titulo.text = "Wi-Fi"; tWifi.detalhe(getString(R.string.pp_conectar)) }
+            !r.conectado -> { tWifi.ligado = false; tWifi.nome("Wi-Fi"); tWifi.detalhe(getString(R.string.pp_conectar)) }
             else -> {
                 tWifi.ligado = true
-                tWifi.titulo.text = r.nome
+                tWifi.nome(r.nome)
                 val sinal = getString(when (r.nivel) { 0 -> R.string.pr_sinal_bom; 1 -> R.string.pr_sinal_medio; else -> R.string.pr_sinal_fraco })
                 tWifi.detalhe(sinal)   // "Sinal bom", não "433 Mbps" (jargão; crítica de design 19/11/2026)
             }

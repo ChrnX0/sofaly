@@ -138,11 +138,14 @@ object Unifi {
         return r.toList().takeLast(MAX_CONHECIDOS)
     }
 
-    /** Texto do recado na TV: até 3 nomes e "+N". Cabe no limite do [Recado] (200 caracteres, 3 linhas). */
-    fun textoNovos(novos: List<Aparelho>): String {
+    /**
+     * Texto do recado na TV: até 3 nomes e "e mais N". Cabe no limite do [Recado] (200 caracteres, 3 linhas).
+     * [eMais] traduz o fim (02/12/2026: era só em português); o padrão fica para os testes.
+     */
+    fun textoNovos(novos: List<Aparelho>, eMais: (Int) -> String = { " e mais $it" }): String {
         val nomes = novos.take(3).map { a -> a.nome.take(40) + (a.ip?.let { " ($it)" } ?: "") }
         val resto = novos.size - nomes.size
-        return nomes.joinToString("\n") + if (resto > 0) " e mais $resto" else ""
+        return nomes.joinToString("\n") + if (resto > 0) eMais(resto) else ""
     }
 
     // ---------------------------------------------------------------- Wi-Fi da TV (diagnóstico, só leitura)

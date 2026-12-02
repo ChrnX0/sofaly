@@ -94,6 +94,7 @@ class PlayerJanelas(private val act: Activity) {
             hint = act.getString(R.string.player_pin_dica)
             inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
             isSingleLine = true
+            contentDescription = hint   // PIN não é lido: o leitor de tela diz o nome do campo
         }
         val conferir = {
             // PBKDF2 com 100 mil voltas: pode passar de 1 s nesta TV, então roda fora da thread da tela.

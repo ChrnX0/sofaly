@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unifi_new_device">Ağda yeni cihaz</string>
+    <plurals name="unifi_new_devices">
+        <item quantity="one">Ağda %1$d yeni cihaz</item>
+        <item quantity="other">Ağda %1$d yeni cihaz</item>
+    </plurals>
+    <string name="unifi_and_more">ve %1$d tane daha</string>
+</resources>

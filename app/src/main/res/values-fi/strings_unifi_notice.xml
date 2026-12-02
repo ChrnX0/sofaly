@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unifi_new_device">Uusi laite verkossa</string>
+    <plurals name="unifi_new_devices">
+        <item quantity="one">%1$d uusi laite verkossa</item>
+        <item quantity="other">%1$d uutta laitetta verkossa</item>
+    </plurals>
+    <string name="unifi_and_more">ja %1$d muuta</string>
+</resources>

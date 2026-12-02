@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unifi_new_device">Thiết bị mới trong mạng</string>
+    <plurals name="unifi_new_devices">
+        <item quantity="other">%1$d thiết bị mới trong mạng</item>
+    </plurals>
+    <string name="unifi_and_more">và %1$d thiết bị khác</string>
+</resources>
