@@ -3,6 +3,7 @@ package br.paulo.tvlauncher.observer
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.family.Diario
 
 /**
  * O que os pedaços da Sofy leem e gravam do Observador (refatoração G, 01/12/2026): as prefs "observer", a caixa-preta
@@ -23,6 +24,26 @@ object ObserverStore {
 
     /** Recado grave ou "agi e você vai sentir": avisa o celular (SofyTv.phone, no :app). Ligado no CoreHooks. */
     @Volatile var onUrgentNote: (Context) -> Unit = {}
+
+    /** A Sofy decide onde contar um recado novo (SofyTv.present, no :app: na hora, na Ilha ou no resumo). Ligado no CoreHooks. */
+    @Volatile var onPresent: (Context) -> Unit = {}
+
+    /**
+     * Antes de congelar um app (OnDemandTv): a foto das checagens do Observador (ObserverTv.beforeFreeze, ligado no
+     * CoreHooks). Sem ele (testes JVM) não há foto e nenhum período de teste começa.
+     */
+    @Volatile var onBeforeFreeze: (Context) -> Map<ObserverTrial.Check, Boolean>? = { null }
+    /** Começa o período de teste do app congelado, comparando com a foto de antes (ObserverTv.startTrial). */
+    @Volatile var onStartTrial: (ctx: Context, pkg: String, before: Map<ObserverTrial.Check, Boolean>) -> Unit = { _, _, _ -> }
+
+    /** Pede à Sofy para contar o que estiver na fila ([onPresent]). Chamar fora de travas e da thread da tela. */
+    fun present(ctx: Context) = onPresent(ctx)
+
+    /**
+     * Cada amostra do HistoricoRede (no :system) é a batida do Observador, que mora no ObserverTv (no :app, com o juiz).
+     * Ligado no CoreHooks; sem ele (testes JVM) a amostra só vai para o histórico da rede.
+     */
+    @Volatile var onNetworkSample: (ctx: Context, internet: Boolean, latMs: Int, dbm: Int) -> Unit = { _, _, _, _ -> }
 
     /** Hora da semana (0 = domingo 0h) e hora do dia, no fuso da TV. */
     fun hours(at: Long): Pair<Int, Int> {
@@ -113,6 +134,25 @@ object ObserverStore {
     fun markSeen(ctx: Context, id: String) = synchronized(lock) {
         val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         p.edit().putString("notes", ObserverCore.markSeen(p.getString("notes", null), id, System.currentTimeMillis())).apply()
+    }
+
+    /**
+     * A Sofy agiu sozinha fora do juiz (o reparo do Wi-Fi do HistoricoRede): vai ao registro como "acted", ao Diário e à
+     * fila de recados, e a Sofy decide onde contar ([onPresent]: na hora, na Ilha ou no resumo da manhã). Era o
+     * ObserverTv.acted (refatoração G, 01/12/2026); a trava é a mesma ([lock], que o CoreHooks aponta para o ObserverTv).
+     */
+    fun acted(ctx: Context, kind: ObserverCore.Kind, minutes: Long, why: String) {
+        val app = ctx.applicationContext
+        val agora = System.currentTimeMillis()
+        synchronized(lock) {
+            val p = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val log = ObserverCore.appendLog(p.getString("log", null), ObserverCore.logEntry(agora, "acted", kind, ObserverCore.Severity.WARNING, why, blackBox.snapshot()), agora)
+            val notes = ObserverCore.enqueue(p.getString("notes", null), ObserverCore.actedNote(kind, agora, minutes), agora)
+            p.edit().putString("log", log).putString("notes", notes).commit()   // commit: o próximo passo pode ser reiniciar
+        }
+        runCatching { Diario.anotar(app, "tv", "Sofy: ${kind.name}", why) }
+        SofyBusTv.emit(app, SofyBus.Source.SOFY, "acted_${kind.name.lowercase()}", detail = "$minutes min")
+        Fundo.rodar { runCatching { present(app) } }
     }
 
     /** Um recado que não veio do juiz (pilha do controle, ...): entra na fila e a Sofy decide onde contar. */

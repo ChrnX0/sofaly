@@ -8,12 +8,11 @@ import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.settings.Extras
-import br.paulo.tvlauncher.settings.ExtrasTv
 
 /**
  * O lado Android do [PerfilCrianca] (ideia 11): a marca de criança por conta, a troca de perfil com PIN e o liga/volta do
  * modo infantil e da hora de dormir. Usa só as APIs que já existem: PlayerArmazem.parental/definirParental (modo
- * infantil) e ExtrasTv.alternar (hora de dormir, com os mesmos efeitos de ligar pelas Configurações).
+ * infantil) e Extras.alternar (hora de dormir, com os mesmos efeitos de ligar pelas Configurações).
  *
  * Guarda tudo nas preferências "launcher" (vão nos dois backups): "perfis_crianca" = as contas marcadas (chave de
  * [PerfilDados.sanitizar]) e "crianca_antes" = como estavam o modo infantil e a hora de dormir antes de entrar.
@@ -38,7 +37,7 @@ object PerfilCriancaTv {
     private fun aplicar(ctx: Context, e: PerfilCrianca.Estado) {
         val r = PlayerArmazem.parental(ctx)
         if (r.infantil != e.infantil) PlayerArmazem.definirParental(ctx, r.copy(infantil = e.infantil))
-        if (Extras.ligado(ctx, Extras.Chave.HORA_DORMIR) != e.dormir) ExtrasTv.alternar(ctx, Extras.Chave.HORA_DORMIR)
+        if (Extras.ligado(ctx, Extras.Chave.HORA_DORMIR) != e.dormir) Extras.alternar(ctx, Extras.Chave.HORA_DORMIR)
     }
 
     /** Entrou num perfil de criança: guarda o estado de agora (se ainda não guardado) e liga os dois. */

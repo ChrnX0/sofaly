@@ -672,7 +672,7 @@ class ConfigLauncherActivity : Activity() {
             lateinit var l: LinhaCfg
             val (tituloK, detalheK) = ExtrasTv.partes(ExtrasTv.rotulo(this, k))
             l = linha(tituloK, detalheK, chave = Extras.ligado(this, k)) {
-                val mudar = { ExtrasTv.alternar(this, k); l.ligado(Extras.ligado(this, k)) }
+                val mudar = { Extras.alternar(this, k); l.ligado(Extras.ligado(this, k)) }
                 val titulo = getString(if (k == Extras.Chave.HORA_DORMIR) R.string.dormir_pin else R.string.player_pin_titulo)
                 when {
                     !Extras.precisaPinNaTv(k, Extras.ligado(this, k), PainelArmazem.temPin(this)) -> mudar()

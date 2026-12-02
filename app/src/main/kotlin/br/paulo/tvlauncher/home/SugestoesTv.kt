@@ -22,7 +22,6 @@ import br.paulo.tvlauncher.family.Perfil
 import br.paulo.tvlauncher.family.PerfilCriancaTv
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.settings.Extras
-import br.paulo.tvlauncher.settings.ExtrasTv
 import java.util.TimeZone
 
 /**
@@ -145,7 +144,7 @@ object SugestoesTv {
         val app = a.applicationContext
         when (tipo) {
             Sugestoes.Tipo.DESLIGAR_SOZINHA -> AutoDesligar.definir(a, 120)   // 2 h sem ninguém apertar o controle
-            Sugestoes.Tipo.FILTRO_NOTURNO -> if (!Extras.ligado(a, Extras.Chave.FILTRO_NOTURNO)) ExtrasTv.alternar(a, Extras.Chave.FILTRO_NOTURNO)
+            Sugestoes.Tipo.FILTRO_NOTURNO -> if (!Extras.ligado(a, Extras.Chave.FILTRO_NOTURNO)) Extras.alternar(a, Extras.Chave.FILTRO_NOTURNO)
             Sugestoes.Tipo.DESLIGAR_MAIS_CEDO -> sofy.dormiu.second?.let { AutoDesligar.definir(a, it) }
             Sugestoes.Tipo.ALARME_MAIS_TARDE -> sofy.alarme?.let { (al, min) ->
                 val novo = al.hora * 60 + al.minuto + min

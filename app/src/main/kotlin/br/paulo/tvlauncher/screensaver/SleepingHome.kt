@@ -146,7 +146,7 @@ class SleepingHome(private val ctx: Context) {
     private val fina: Typeface = Typeface.create("sans-serif-thin", Typeface.NORMAL)
     private val leve: Typeface = Typeface.create("sans-serif-light", Typeface.NORMAL)
     private val lugar = TextView(ctx).apply {
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f); setTextColor(0xD98EC5FF.toInt()); typeface = leve; visibility = View.GONE; maxLines = 1
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f); setTextColor(br.paulo.tvlauncher.home.COR_DICA_DESCANSO); typeface = leve; visibility = View.GONE; maxLines = 1
         setShadowLayer(10 * ctx.resources.displayMetrics.density, 0f, ctx.resources.displayMetrics.density, 0x59000000)
     }
     private val faixa = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
@@ -332,14 +332,20 @@ class SleepingHome(private val ctx: Context) {
         return java.time.temporal.ChronoUnit.DAYS.between(a, b).toInt()
     }
 
-    /** "hoje, 21:00" / "amanhã, 9:00" / "segunda, 21:00". */
-    private fun quando(ms: Long, diaInteiro: Boolean): String {
-        val dia = when (diasAte(System.currentTimeMillis(), ms)) {
-            0 -> ctx.getString(R.string.pv_hoje)
-            1 -> ctx.getString(R.string.pr_amanha)
-            else -> SimpleDateFormat("EEEE", Locale.getDefault()).format(Date(ms))
+    /**
+     * "hoje, 21:00" / "amanhã, 9:00" / "segunda, 21:00". Evento que começou num dia anterior e ainda não acabou (viagem de
+     * 3 dias, feriado prolongado) é "hoje", sem hora: antes caía no dia da semana do INÍCIO e na terça aparecia
+     * "Viagem · segunda", como se fosse na segunda que vem.
+     */
+    fun quando(ms: Long, diaInteiro: Boolean, agora: Long = System.currentTimeMillis(),
+                        fuso: java.util.TimeZone = java.util.TimeZone.getDefault()): String {
+        val dias = diasAte(agora, ms, fuso)
+        val dia = when {
+            dias <= 0 -> ctx.getString(R.string.pv_hoje)
+            dias == 1 -> ctx.getString(R.string.pr_amanha)
+            else -> SimpleDateFormat("EEEE", Locale.getDefault()).apply { timeZone = fuso }.format(Date(ms))
         }
-        return if (diaInteiro) dia else "$dia, ${android.text.format.DateFormat.getTimeFormat(ctx).format(Date(ms))}"
+        return if (diaInteiro || dias < 0) dia else "$dia, ${android.text.format.DateFormat.getTimeFormat(ctx).format(Date(ms))}"
     }
 
     private fun preencher(f: ForecastData?) {
@@ -369,7 +375,7 @@ class SleepingHome(private val ctx: Context) {
         topoDireita.removeAllViews(); sofy?.stop(); sofy = null; ceuMov?.stop(); ceuMov = null
         val entrada = if (f != null && tempAgora != null) f.entrada(tempAgora, chovendo) else null
         val fr = entrada?.let { DicasClima.frase(it) }
-        // Embaixo da data, a dica que mais pesa no dia (Paulo: "tipo se vai chover?"): a do guarda-chuva, em azul de chuva.
+        // Embaixo da data, a dica que mais pesa no dia (Paulo: "tipo se vai chover?"): a do guarda-chuva, em creme (a paleta é grafite, creme e laranja; o azul só nos números de chuva).
         val dicaTopo = entrada?.let { "${ctx.getString(R.string.cl_d_guarda)}: ${ForecastText.dica(ctx, DicasClima.guardaChuva(it)).replaceFirstChar { c -> c.lowercase(ctx.resources.configuration.locales[0]) }}" }
         lugar.text = dicaTopo ?: ""; lugar.visibility = if (dicaTopo == null) View.GONE else View.VISIBLE
         if (tempAgora != null) {

@@ -11,7 +11,6 @@ import br.paulo.tvlauncher.network.AdGuardTv
  */
 class AdGuardPauseReceiver : BroadcastReceiver() {
     companion object {
-        const val ACAO = "br.paulo.tvlauncher.ADGUARD_RETOMAR"
         /** Bem abaixo dos ~60 s que o Android dá a um broadcast em segundo plano com goAsync. */
         private const val PRAZO_MS = 45_000L
     }
@@ -24,7 +23,7 @@ class AdGuardPauseReceiver : BroadcastReceiver() {
      * do launcher é a HOME e o serviço de acessibilidade, e não morre com o broadcast.
      */
     override fun onReceive(ctx: Context, intent: Intent) {
-        if (intent.action != ACAO) return
+        if (intent.action != AdGuardTv.ACAO_RETOMAR) return
         val pronto = goAsync()
         val devolvido = java.util.concurrent.atomic.AtomicBoolean(false)
         val devolver = { if (devolvido.compareAndSet(false, true)) runCatching { pronto.finish() } }

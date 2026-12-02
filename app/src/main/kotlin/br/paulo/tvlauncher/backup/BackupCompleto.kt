@@ -42,7 +42,7 @@ import org.json.JSONObject
  */
 object BackupCompleto {
     private const val TAG = "TvLauncher.BackupCompleto"
-    const val LIMITE_BYTES = 3 * 1024 * 1024        // o texto aberto; um backup real tem dezenas de KB
+    const val LIMITE_BYTES = CofreBackup.LIMITE_BYTES        // o texto aberto; um backup real tem dezenas de KB
 
     /** Preferências que vão inteiras, além das do backup comum (BackupConfig.ARQUIVOS). */
     internal val PREFS_EXTRAS = listOf("player", "painel_seguro", "mcp_seguro", "unifi_seguro", "tunel_seguro",

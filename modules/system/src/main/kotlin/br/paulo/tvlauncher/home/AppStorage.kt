@@ -6,8 +6,8 @@ import android.os.storage.StorageManager
 import android.util.Log
 import br.paulo.tvlauncher.AppIdentity
 import br.paulo.tvlauncher.Fundo
-import br.paulo.tvlauncher.PainelApps
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
+import br.paulo.tvlauncher.ProtectedApps
+import br.paulo.tvlauncher.TvShell
 
 /**
  * "Instalar no armazenamento externo" / "Instalar no dispositivo" no menu de segurar OK num app (pedido do Paulo,
@@ -51,13 +51,13 @@ object AppStorage {
     fun destino(ctx: Context, pacote: String): AppStorageRules.Destino {
         val ai = info(ctx, pacote) ?: return AppStorageRules.Destino.NENHUM
         val pode = AppStorageRules.podeMover(pacote, ctx.packageName, ai.flags and ApplicationInfo.FLAG_SYSTEM != 0,
-            PainelApps.protegido(ctx, pacote) || AppIdentity.ours(pacote))
+            ProtectedApps.isProtected(ctx, pacote) || AppIdentity.ours(pacote))
         return AppStorageRules.destino(pode, ai.storageUuid != StorageManager.UUID_DEFAULT, uuidGuardado(ctx) != null)
     }
 
     /** Pergunta ao Android quais volumes adotados estão montados e guarda o 1º. Fora da thread da tela. */
     fun atualizar(ctx: Context): String? {
-        val saida = GuardiaoShizuku.comando(ctx, "sm list-volumes private", 10_000) ?: return uuidGuardado(ctx)
+        val saida = TvShell.run(ctx, "sm list-volumes private", 10_000) ?: return uuidGuardado(ctx)
         val uuid = AppStorageRules.adotados(saida).firstOrNull()
         guardarUuid(ctx, uuid)
         // Apps que já estão no pen drive (movidos por aqui, pelo shell ou pelas Configurações do Android) entram na lista
@@ -91,9 +91,9 @@ object AppStorage {
      */
     fun mover(ctx: Context, pacote: String, paraExterno: Boolean): String? {
         val uuid = if (paraExterno) (atualizar(ctx) ?: return "sem_adotado") else null
-        if (paraExterno) GuardiaoShizuku.comando(ctx, "settings put global force_allow_on_external 1", 10_000)
+        if (paraExterno) TvShell.run(ctx, "settings put global force_allow_on_external 1", 10_000)
         val cmd = AppStorageRules.comando(pacote, uuid) ?: return "invalid"
-        val saida = GuardiaoShizuku.comando(ctx, cmd, 15 * 60_000L)
+        val saida = TvShell.run(ctx, cmd, 15 * 60_000L)
         val motivo = AppStorageRules.falha(saida)
         Log.i(TAG, "$cmd => ${motivo ?: "ok"}")
         if (motivo == null) lembrar(ctx, pacote, paraExterno)

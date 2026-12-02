@@ -13,9 +13,10 @@ import android.os.Looper
 import android.os.SystemClock
 import android.provider.Settings
 import android.util.Log
-import br.paulo.tvlauncher.AutorizaShizukuService
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.TvOwner
+import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.network.Dns
 import br.paulo.tvlauncher.observer.EsperaCrescente
 
@@ -44,7 +45,7 @@ object Privilegio {
         if (!Config.SERVICO_TECLAS_SEMPRE_LIGADO) return
         try {
             val cr = ctx.contentResolver
-            val meu = ComponentName(ctx, AutorizaShizukuService::class.java)
+            val meu = ComponentName(ctx.packageName, TvScreens.className(TvScreens.ACCESSIBILITY_SERVICE))
             val atual = Settings.Secure.getString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES).orEmpty()
             // A lista é "pacote/Classe:pacote/Classe". Comparo como ComponentName porque a forma curta (".Classe") também vale.
             val lista = atual.split(':').filter { it.isNotBlank() }
@@ -150,7 +151,7 @@ object Privilegio {
                     // VPN (AdGuard): se no boot ela subiu antes do Wi-Fi e desistiu, empurra de novo (ver PrivilegioDO).
                     // 2 min de espera, não menos: medido em 04/11/2026 que com 20 s o empurrão pegava o AdGuard no meio da
                     // reconexão dele e a CANCELAVA ("UserCanceledVpnProfileCreation"). Só age se ainda não houver VPN.
-                    principal.postDelayed({ Fundo.rodar { PrivilegioDO.reforcarVpn(app) } }, 120_000)
+                    principal.postDelayed({ Fundo.rodar { TvOwner.reinforceVpn(app) } }, 120_000)
                     // DNS fixo fora do ar = sem internet: confere 1 min depois de a rede subir (ver Dns).
                     principal.postDelayed({ Fundo.rodar { Dns.voltarAoAutomaticoSeQuebrado(app) } }, 60_000)
                 }

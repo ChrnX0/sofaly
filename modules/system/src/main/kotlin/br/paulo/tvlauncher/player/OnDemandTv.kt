@@ -10,12 +10,13 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import br.paulo.tvlauncher.Fundo
-import br.paulo.tvlauncher.OuvinteNotificacoes
-import br.paulo.tvlauncher.PainelApps
-import br.paulo.tvlauncher.home.IconPackFreezer
-import br.paulo.tvlauncher.observer.ObserverTv
+import br.paulo.tvlauncher.AppFacts
+import br.paulo.tvlauncher.ProtectedApps
+import br.paulo.tvlauncher.TvNotifications
+import br.paulo.tvlauncher.TvOwner
+import br.paulo.tvlauncher.home.IconCache
+import br.paulo.tvlauncher.observer.ObserverStore
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
-import br.paulo.tvlauncher.privilege.PrivilegioDO
 
 /**
  * O lado Android do congelar sob demanda (regra em [OnDemand]).
@@ -50,14 +51,14 @@ object OnDemandTv {
     fun marked(ctx: Context, pkg: String) = entries(ctx).any { it.pkg == pkg }
 
     /** O ícone guardado (o original, sem arredondar: quem desenha arredonda como os outros). */
-    fun icon(ctx: Context, pkg: String): Drawable? = IconPackFreezer.copia(ctx, ICONS, pkg)
+    fun icon(ctx: Context, pkg: String): Drawable? = IconCache.copy(ctx, ICONS, pkg)
 
     /** Pode ser sob demanda (para o menu da HOME): ver [OnDemand.eligible]. */
     fun eligible(ctx: Context, pkg: String): Boolean {
         val pm = ctx.packageManager
         val tela = runCatching { (pm.getLeanbackLaunchIntentForPackage(pkg) ?: pm.getLaunchIntentForPackage(pkg)) != null }.getOrDefault(false)
-        return OnDemand.eligible(tela || marked(ctx, pkg), PainelApps.protegido(ctx, pkg), pkg == ctx.packageName,
-            PainelApps.eSistema(ctx, pkg), PainelApps.risco(ctx, pkg))
+        return OnDemand.eligible(tela || marked(ctx, pkg), ProtectedApps.isProtected(ctx, pkg), pkg == ctx.packageName,
+            AppFacts.isSystem(ctx, pkg), AppFacts.risk(ctx, pkg))
     }
 
     /** Congela e passa a abrir sob demanda. BLOQUEIA (sem Device Owner o shell leva até ~20 s): fora da thread da tela. Null = ok. */
@@ -70,11 +71,11 @@ object OnDemandTv {
         val nome = runCatching { ai.loadLabel(pm).toString() }.getOrDefault(pkg)
         val launch = pm.getLeanbackLaunchIntentForPackage(pkg) ?: pm.getLaunchIntentForPackage(pkg)
         val icone = runCatching { launch?.let { pm.getActivityIcon(it) } ?: ai.loadIcon(pm) }.getOrNull()
-        if (icone != null) IconPackFreezer.guardar(app, ICONS, pkg, icone)
-        val antes = runCatching { ObserverTv.beforeFreeze(app) }.getOrNull()
-        if (!PrivilegioDO.ocultar(app, pkg, true) || !PrivilegioDO.estaOculto(app, pkg)) return "o Android não deixou congelar"
+        if (icone != null) IconCache.save(app, ICONS, pkg, icone)
+        val antes = runCatching { ObserverStore.onBeforeFreeze(app) }.getOrNull()
+        if (!TvOwner.hide(app, pkg, true) || !TvOwner.isHidden(app, pkg)) return "o Android não deixou congelar"
         save(app, OnDemand.put(entries(app), OnDemand.Entry(pkg, nome)))
-        if (antes != null) runCatching { ObserverTv.startTrial(app, pkg, antes) }
+        if (antes != null) runCatching { ObserverStore.onStartTrial(app, pkg, antes) }
         Log.i(TAG, "sob demanda: $pkg")
         return null
     }
@@ -82,7 +83,7 @@ object OnDemandTv {
     /** Descongela e deixa de ser sob demanda. BLOQUEIA como [mark]. Null = ok. */
     fun unmark(ctx: Context, pkg: String): String? {
         val app = ctx.applicationContext
-        if (PrivilegioDO.estaOculto(app, pkg) && !PrivilegioDO.ocultar(app, pkg, false)) return "o Android não deixou descongelar"
+        if (TvOwner.isHidden(app, pkg) && !TvOwner.hide(app, pkg, false)) return "o Android não deixou descongelar"
         save(app, entries(app).filter { it.pkg != pkg })
         runCatching { java.io.File(app.filesDir, "icon-cache/$ICONS/$pkg.png").delete() }
         return null
@@ -102,7 +103,7 @@ object OnDemandTv {
         Fundo.rodar("sob-demanda-abrir") {
             val pm = app.packageManager
             fun intent() = runCatching { pm.getLeanbackLaunchIntentForPackage(pkg) ?: pm.getLaunchIntentForPackage(pkg) }.getOrNull()
-            if (PrivilegioDO.estaOculto(app, pkg)) PrivilegioDO.ocultar(app, pkg, false)
+            if (TvOwner.isHidden(app, pkg)) TvOwner.hide(app, pkg, false)
             var i = intent()
             val limite = System.currentTimeMillis() + OPEN_WAIT_MS
             while (i == null && System.currentTimeMillis() < limite) { Thread.sleep(100); i = intent() }
@@ -133,7 +134,7 @@ object OnDemandTv {
         Fundo.rodar("sob-demanda-congelar") {
             val vencidos = OnDemand.due(entries(app), JanelaNaFrente.pacote, playing(app), System.currentTimeMillis())
             for (p in vencidos) {
-                val ok = PrivilegioDO.ocultar(app, p, true) && PrivilegioDO.estaOculto(app, p)
+                val ok = TvOwner.hide(app, p, true) && TvOwner.isHidden(app, p)
                 Log.i(TAG, "congelar de novo $p => $ok")
                 if (ok) save(app, OnDemand.update(entries(app), p) { it.copy(thawedAt = 0L, leftAt = 0L) })
             }
@@ -146,7 +147,7 @@ object OnDemandTv {
      */
     private fun playing(ctx: Context): Set<String> = try {
         ctx.getSystemService(MediaSessionManager::class.java)
-            ?.getActiveSessions(ComponentName(ctx, OuvinteNotificacoes::class.java))
+            ?.getActiveSessions(TvNotifications.component(ctx))
             ?.filter { it.playbackState?.state == PlaybackState.STATE_PLAYING }
             ?.map { it.packageName }?.toSet() ?: emptySet()
     } catch (_: Exception) {
@@ -169,7 +170,7 @@ object OnDemandTv {
         if (l.isEmpty()) return "sob demanda: nenhum"
         return "sob demanda (${l.size}):" + l.joinToString("") {
             "\n  ${it.pkg} \"${it.label}\" " + (if (it.thawed) "descongelado" + (if (it.leftAt > 0) ", fora da frente há ${(System.currentTimeMillis() - it.leftAt) / 1000} s" else ", na frente")
-                else "congelado") + " oculto=${PrivilegioDO.estaOculto(ctx, it.pkg)}"
+                else "congelado") + " oculto=${TvOwner.isHidden(ctx, it.pkg)}"
         }
     }
 }

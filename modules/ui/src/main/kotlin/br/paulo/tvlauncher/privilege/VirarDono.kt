@@ -1,6 +1,8 @@
 package br.paulo.tvlauncher.privilege
 
 import br.paulo.tvlauncher.AppIdentity
+import br.paulo.tvlauncher.TvOwner
+import br.paulo.tvlauncher.TvShell
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.CaixaTv
@@ -44,7 +46,7 @@ object VirarDono {
     fun deuCerto(saida: String?): Boolean = saida?.contains("Success") == true
 
     /** Os usuários extras agora (para a tela de confirmação). null = sem shell. */
-    fun usuariosAgora(ctx: Context): List<Int>? = GuardiaoShizuku.comando(ctx, "pm list users")?.let { usuariosExtras(it) }
+    fun usuariosAgora(ctx: Context): List<Int>? = TvShell.run(ctx, "pm list users")?.let { usuariosExtras(it) }
 
     /**
      * A pergunta na tela (Configurações e boas-vindas): mostra quais usuários extras sairiam e, com OK, roda [executar].
@@ -97,13 +99,13 @@ object VirarDono {
 
     private fun executarJa(ctx: Context, confirmados: List<Int>): Resultado {
         val app = ctx.applicationContext
-        if (PrivilegioDO.somosDonos(app)) return Resultado(true, app.getString(R.string.cl_vd_ja_dono))
+        if (TvOwner.isOwner(app)) return Resultado(true, app.getString(R.string.cl_vd_ja_dono))
         val extras = usuariosAgora(app) ?: return Resultado(false, app.getString(R.string.cl_vd_sem_shell))
         if (extras.toSet() != confirmados.toSet())   // obrigatório: nunca apagar perfil que a pessoa não viu
             return Resultado(false, app.getString(R.string.cl_vd_mudou, extras.joinToString().ifEmpty { "-" }))
 
         // 1) Usuários extras saem (a tela já mostrou quais e a pessoa confirmou).
-        for (u in extras) Log.i(TAG, "pm remove-user $u => ${GuardiaoShizuku.comando(app, "pm remove-user $u")?.trim()}")
+        for (u in extras) Log.i(TAG, "pm remove-user $u => ${TvShell.run(app, "pm remove-user $u")?.trim()}")
         val sobraram = usuariosAgora(app).orEmpty()
         if (sobraram.isNotEmpty()) return Resultado(false, app.getString(R.string.cl_vd_usuario, sobraram.joinToString()))
 
@@ -117,7 +119,7 @@ object VirarDono {
                 Thread.sleep(3_000)   // o AccountManager leva um momento para esquecer o autenticador
             }
             val admin = "${app.packageName}/${AppIdentity.ADMIN_CLASS}"
-            saida = GuardiaoShizuku.comando(app, "dpm set-device-owner --user 0 $admin", 30_000)
+            saida = TvShell.run(app, "dpm set-device-owner --user 0 $admin", 30_000)
             Log.i(TAG, "set-device-owner => ${saida?.trim()}")
         } finally {
             if (desativei) {
@@ -127,10 +129,10 @@ object VirarDono {
             }
         }
 
-        if (!deuCerto(saida) || !PrivilegioDO.somosDonos(app))
+        if (!deuCerto(saida) || !TvOwner.isOwner(app))
             return Resultado(false, app.getString(R.string.cl_vd_recusou,
                 saida?.trim()?.lineSequence()?.lastOrNull()?.take(160) ?: app.getString(R.string.cl_vd_sem_resposta)))
-        PrivilegioDO.aplicar(app)   // HOME fixa, permissões fixas, travas: o que o dono faz ao nascer
+        TvOwner.applyPolicies(app)   // HOME fixa, permissões fixas, travas: o que o dono faz ao nascer
         return Resultado(true, app.getString(R.string.cl_vd_pronto) +
             if (Congelar.congelado(app, GOOGLE)) app.getString(R.string.cl_vd_google_voltando) else "")
     }

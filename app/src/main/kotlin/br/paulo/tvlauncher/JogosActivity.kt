@@ -289,7 +289,7 @@ class JogosActivity : Activity() {
         val itens = ArrayList<CruzOuvir.Item>()
         val c = runCatching { JogosTv.controlesComBateria() }.getOrDefault(emptyList()).take(4)
         for ((i, k) in c.withIndex()) {
-            val fraca = k.bateria != null && k.bateria < 20
+            val fraca = (k.bateria ?: 100) < 20   // sem leitura = não avisa (a classe mora no :system: sem smart cast)
             val sub = getString(if (fraca) R.string.jogos_controle_carregar else R.string.jogos_controle_pronto) + (k.bateria?.let { " · $it%" } ?: "")
             itens += CruzOuvir.Item("controle:$i:${k.nome}", k.nome, sub, cor = Estilo.corCapa("jogador${i + 1}"),
                 monograma = "${i + 1}", abrir = { parear() })

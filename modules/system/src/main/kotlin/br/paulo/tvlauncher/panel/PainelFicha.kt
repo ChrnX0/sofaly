@@ -10,7 +10,7 @@ import android.net.Uri
 import android.provider.Settings
 import br.paulo.tvlauncher.ComunidadeApps
 import br.paulo.tvlauncher.Config
-import br.paulo.tvlauncher.PainelApps
+import br.paulo.tvlauncher.ProtectedApps
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -71,7 +71,7 @@ object PainelFicha {
         componentes("enabled_notification_listeners").forEach { por(it, "lê as notificações") }
         componentes("assistant").forEach { por(it, "assistente de voz") }
         componentes("voice_interaction_service").forEach { por(it, "assistente de voz") }
-        por(br.paulo.tvlauncher.privilege.PrivilegioDO.vpnFixada(ctx), "VPN sempre ativa")   // o que está fixado de fato
+        por(br.paulo.tvlauncher.TvOwner.pinnedVpn(ctx), "VPN sempre ativa")   // o que está fixado de fato
         try {
             val dpm = ctx.getSystemService(DevicePolicyManager::class.java)
             dpm.activeAdmins?.forEach { if (it.packageName != ctx.packageName) por(it.packageName, "administrador do aparelho") }
@@ -88,7 +88,7 @@ object PainelFicha {
 
     /** Só o nível de risco, barato o bastante para ir em cada linha da lista de apps. */
     fun risco(ctx: Context, ai: ApplicationInfo, papeis: Map<String, List<String>>): String {
-        if (!papeis[ai.packageName].isNullOrEmpty() || PainelApps.protegido(ctx, ai.packageName)) return ESSENCIAL
+        if (!papeis[ai.packageName].isNullOrEmpty() || ProtectedApps.isProtected(ctx, ai.packageName)) return ESSENCIAL
         tabela(ctx)[ai.packageName]?.let { return it.risco }
         if (overlay(ai)) return ESSENCIAL
         return if (ai.flags and ApplicationInfo.FLAG_SYSTEM == 0) SEGURO else SEM_INFO

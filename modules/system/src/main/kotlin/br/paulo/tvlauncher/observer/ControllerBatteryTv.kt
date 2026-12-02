@@ -53,7 +53,7 @@ object ControllerBatteryTv {
             Log.i(TAG, "pilha no fim: $pct%")
         }
         p.edit().putString("battery_warned", toJson(warned)).apply()
-        if (avisar.isNotEmpty()) Fundo.rodar { runCatching { SofyTv.present(app) } }
+        if (avisar.isNotEmpty()) Fundo.rodar { runCatching { ObserverStore.present(app) } }
     }
 
     private fun parse(s: String?): Map<String, ControllerBattery.Warned> = runCatching {

@@ -12,7 +12,6 @@ import android.graphics.Typeface
 import android.graphics.drawable.Animatable
 import android.graphics.drawable.Drawable
 import android.view.animation.LinearInterpolator
-import br.paulo.tvlauncher.AvisoTv
 import br.paulo.tvlauncher.DesignTokens
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.home.MovimentoAdaptativo
@@ -23,7 +22,7 @@ import br.paulo.tvlauncher.observer.SofyPolicy.Expression
 /**
  * A Sofy desenhada (20/11/2026): a TV-sofá da marca ([SofalyLogo.drawSymbol], mesmas medidas) com cada parte solta para
  * se mexer, e o rosto escrito na tela com símbolos ([Expression]). Um [Drawable] [Animatable]: entra em qualquer
- * ImageView, inclusive na pílula do [AvisoTv], e [start] toca o movimento da expressão uma vez ([SofyMotion]).
+ * ImageView, inclusive na pílula do AvisoTv, e [start] toca o movimento da expressão uma vez ([SofyMotion]).
  *
  * Sem imagem nem biblioteca: só caminhos e texto no Canvas, redesenhados enquanto o movimento dura (até 2,5 s) e
  * depois nunca mais. Com animações desligadas no sistema, alto contraste ou o movimento adaptativo em PARADO, [start]

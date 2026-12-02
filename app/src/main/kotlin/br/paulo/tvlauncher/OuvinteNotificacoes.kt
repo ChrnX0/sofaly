@@ -43,7 +43,10 @@ class OuvinteNotificacoes : NotificationListenerService() {
     }
 
     companion object {
-        @Volatile var conectado = false
+        /** O Android ligou o ouvinte. Mora no :core (TvNotifications.connected), onde os módulos também leem. */
+        var conectado: Boolean
+            get() = TvNotifications.connected
+            set(v) { TvNotifications.connected = v }
         /** O ouvinte ligado agora (o painel rápido abre e dispensa notificações por ele), ou null. */
         @Volatile var instancia: OuvinteNotificacoes? = null
         private const val ADIAR_MS = 24 * 60 * 60 * 1000L

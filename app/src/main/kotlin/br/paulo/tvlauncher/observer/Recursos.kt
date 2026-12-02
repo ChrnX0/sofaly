@@ -3,11 +3,9 @@ package br.paulo.tvlauncher.observer
 import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.TvOwner
 import android.Manifest
-import android.app.AppOpsManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.os.Process
 import android.provider.Settings
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.privilege.PrivilegioDO
@@ -34,11 +32,6 @@ object Recursos {
 
     fun tem(ctx: Context, p: String) = ctx.checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED
 
-    fun usoLiberado(ctx: Context): Boolean = try {
-        val ops = ctx.getSystemService(AppOpsManager::class.java)
-        ops.unsafeCheckOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), ctx.packageName) == AppOpsManager.MODE_ALLOWED
-    } catch (e: Exception) { false }
-
     fun listar(ctx: Context): List<Recurso> {
         val dono = TvOwner.isOwner(ctx)
         return listOf(
@@ -46,7 +39,7 @@ object Recursos {
             Recurso(ctx.getString(R.string.rec_agenda), tem(ctx, Manifest.permission.READ_CALENDAR), ctx.getString(R.string.rec_agenda_sem), PEDIR_PERMISSAO),
             Recurso(ctx.getString(R.string.rec_local), tem(ctx, Manifest.permission.ACCESS_FINE_LOCATION), ctx.getString(R.string.rec_local_sem), PEDIR_PERMISSAO),
             Recurso(ctx.getString(R.string.rec_contas), tem(ctx, Manifest.permission.GET_ACCOUNTS), ctx.getString(R.string.rec_contas_sem), PEDIR_PERMISSAO),
-            Recurso(ctx.getString(R.string.rec_uso), usoLiberado(ctx), ctx.getString(R.string.rec_uso_sem),
+            Recurso(ctx.getString(R.string.rec_uso), br.paulo.tvlauncher.family.Uso.liberado(ctx), ctx.getString(R.string.rec_uso_sem),
                 Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)),
             Recurso(ctx.getString(R.string.rec_sobre), Settings.canDrawOverlays(ctx), ctx.getString(R.string.rec_sobre_sem),
                 Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, android.net.Uri.parse("package:${ctx.packageName}"))),

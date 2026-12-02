@@ -9,14 +9,8 @@ import br.paulo.tvlauncher.AppIdentity
  * 21/11/2026: a lista de ações da HOME antiga (mover, pasta Ocultos, pilhas) saiu com ela.
  */
 object MenuApp {
-    /** Ver PainelApps.protegido: nunca ocultar nem desinstalar (sem eles a TV quebra ou o painel some). */
-    val PROTEGIDOS_FIXOS = setOf(
-        AppIdentity.NEW_PACKAGE, AppIdentity.LEGACY_PACKAGE, "android", "com.android.systemui", "com.android.tv.settings", "com.android.settings",
-        "com.android.packageinstaller", "com.google.android.packageinstaller",
-        "com.android.permissioncontroller", "com.google.android.permissioncontroller",
-        "com.google.android.apps.tv.launcherx", "com.google.android.gms", "com.google.android.gsf",
-        "com.android.providers.settings", "com.android.shell",
-    )
+    /** Nunca ocultar nem desinstalar (sem eles a TV quebra ou o painel some): a lista mora no ProtectedApps (:system). */
+    val PROTEGIDOS_FIXOS: Set<String> = br.paulo.tvlauncher.ProtectedApps.FIXED
 
     /**
      * Congelar à mão qualquer pacote (Paulo, 20/11/2026: "às vezes a gente pode querer manualmente congelar"): o painel
