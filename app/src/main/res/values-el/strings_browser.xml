@@ -16,4 +16,7 @@
     <string name="browser_reader_empty">Δεν υπάρχει κείμενο για ανάγνωση σε αυτή τη σελίδα</string>
     <string name="browser_clean">Καθαρισμός σελίδας</string>
     <string name="browser_clean_none">Δεν υπάρχει τίποτα για καθαρισμό σε αυτή τη σελίδα</string>
+    <string name="browser_history">Ιστορικό</string>
+    <string name="browser_history_clear">Διαγραφή ιστορικού</string>
+    <string name="browser_history_empty">Δεν έχει επισκεφθεί καμία σελίδα ακόμα</string>
 </resources>

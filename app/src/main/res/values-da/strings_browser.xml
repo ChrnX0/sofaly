@@ -16,4 +16,7 @@
     <string name="browser_reader_empty">Ingen tekst at læse på siden</string>
     <string name="browser_clean">Ryd siden</string>
     <string name="browser_clean_none">Intet at rydde på denne side</string>
+    <string name="browser_history">Historik</string>
+    <string name="browser_history_clear">Ryd historik</string>
+    <string name="browser_history_empty">Ingen sider besøgt endnu</string>
 </resources>

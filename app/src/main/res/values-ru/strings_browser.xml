@@ -16,4 +16,7 @@
     <string name="browser_reader_empty">На этой странице нет текста для чтения</string>
     <string name="browser_clean">Очистить страницу</string>
     <string name="browser_clean_none">На этой странице нечего очищать</string>
+    <string name="browser_history">История</string>
+    <string name="browser_history_clear">Очистить историю</string>
+    <string name="browser_history_empty">Пока нет посещённых страниц</string>
 </resources>

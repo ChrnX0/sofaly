@@ -16,4 +16,7 @@
     <string name="browser_reader_empty">Halaman ini tidak punya teks untuk dibaca</string>
     <string name="browser_clean">Bersihkan halaman</string>
     <string name="browser_clean_none">Tidak ada yang perlu dibersihkan di halaman ini</string>
+    <string name="browser_history">Riwayat</string>
+    <string name="browser_history_clear">Hapus riwayat</string>
+    <string name="browser_history_empty">Belum ada halaman yang dikunjungi</string>
 </resources>

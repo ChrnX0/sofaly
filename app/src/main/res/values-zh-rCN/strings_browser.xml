@@ -16,4 +16,7 @@
     <string name="browser_reader_empty">此页面没有可阅读的文字</string>
     <string name="browser_clean">清理页面</string>
     <string name="browser_clean_none">此页面没有需要清理的内容</string>
+    <string name="browser_history">历史记录</string>
+    <string name="browser_history_clear">清除历史记录</string>
+    <string name="browser_history_empty">还没有访问过任何页面</string>
 </resources>

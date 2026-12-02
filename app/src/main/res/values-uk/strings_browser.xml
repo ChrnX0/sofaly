@@ -16,4 +16,7 @@
     <string name="browser_reader_empty">На цій сторінці немає тексту для читання</string>
     <string name="browser_clean">Очистити сторінку</string>
     <string name="browser_clean_none">На цій сторінці нічого очищати</string>
+    <string name="browser_history">Історія</string>
+    <string name="browser_history_clear">Очистити історію</string>
+    <string name="browser_history_empty">Ще немає відвіданих сторінок</string>
 </resources>
