@@ -642,8 +642,15 @@ function linhaApp(a) {
       b.textContent = 'Descongelar';
       b.addEventListener('click', async () => {
         b.disabled = true;
+        const fazer = () => chamar('POST', '/api/apps/' + encodeURIComponent(a.pacote) + '/descongelar', {});
         try {
-          await chamar('POST', '/api/apps/' + encodeURIComponent(a.pacote) + '/descongelar', {});
+          try { await fazer(); }
+          catch (e) {
+            if (!(e instanceof PrecisaPin)) throw e;
+            // Descongelar pede o PIN (o servidor exige): o modal pede e tenta outra vez.
+            const ok = await confirmar('Confirme o PIN', 'Esta opção pede o PIN do painel.', 'Confirmar', fazer, false);
+            if (!ok) { b.disabled = false; return; }
+          }
           a.desativado = false;
           aviso('Descongelado.', 'ok');
           desenharApps();

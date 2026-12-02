@@ -71,8 +71,15 @@ class ClimaTelaTest {
         InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
         PrevisaoActivity.dadosDeTeste = previsao()
         val a = Robolectric.buildActivity(PrevisaoActivity::class.java).setup().get()
-        // A previsão "chega" numa thread (Fundo.rodar), como na TV: espera ela montar as telas.
-        repeat(150) { if (a.window.decorView.findFocus() == null) { Thread.sleep(100); ShadowLooper.idleMainLooper(100, TimeUnit.MILLISECONDS) } }
+        // A previsão "chega" numa thread (Fundo.rodar), como na TV: espera ela montar as telas. O "Carregando" também
+        // fica com o foco (na TV não há tela sem foco), então esperar só "algum foco" saía antes das telas existirem:
+        // na CI lenta o baixo caía no "Carregando" e a página ficava 0 (falhas do #880 e do #910, 01-02/12/2026).
+        val carregandoTexto = a.getString(br.paulo.tvlauncher.resources.R.string.pv_carregando)
+        fun montando(): Boolean {
+            val f = a.window.decorView.findFocus() ?: return true
+            return (f as? android.widget.TextView)?.text?.toString() == carregandoTexto
+        }
+        repeat(150) { if (montando()) { Thread.sleep(100); ShadowLooper.idleMainLooper(100, TimeUnit.MILLISECONDS) } }
         ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
         fun textos(v: android.view.View): List<String> = when (v) {
             is android.widget.TextView -> listOf(v.text.toString())
