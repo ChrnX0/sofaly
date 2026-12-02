@@ -23,8 +23,19 @@ class ClimaMetTest {
         for ((nome, args) in mapOf("agora-c" to Triple(true, false, 9), "meianoite-c" to Triple(false, false, 9), "agora-f" to Triple(true, true, 2))) {
             val ouro = javaClass.getResource("/clima/met-brasilia-ouro-$nome.json")!!.readText()
             val novo = ClimaMet.converter(met, agora, fuso, -15.79, -47.88, args.third, args.first, args.second)
-            assertEquals("saída mudou: $nome", ouro, novo.toString(1))   // mesma ordem de chaves (o conversor monta igual)
+            // Compara chaves e valores, não a ordem das chaves: o arquivo foi gravado com um org.json que embaralha a
+            // ordem (HashMap); o do Android guarda a de inserção, e quem lê a previsão procura cada chave pelo nome.
+            assertEquals("saída mudou: $nome", canon(JSONObject(ouro)), canon(novo))
         }
+    }
+
+    /** O JSON com as chaves em ordem alfabética, em todos os níveis (comparação que não depende da ordem). */
+    private fun canon(v: Any?): String = when (v) {
+        is JSONObject -> v.keys().asSequence().sorted().joinToString(",", "{", "}") { "${JSONObject.quote(it)}:${canon(v.get(it))}" }
+        is org.json.JSONArray -> (0 until v.length()).joinToString(",", "[", "]") { canon(v.get(it)) }
+        is String -> JSONObject.quote(v)
+        is Number -> JSONObject.numberToString(v)   // 26.0 e 26 escrevem igual, como no arquivo
+        else -> v.toString()
     }
 
     /** Caça 02/12/2026: um passo sem air_temperature lançava em JSONArray.put(NaN) e a TV ficava sem previsão nenhuma. */
