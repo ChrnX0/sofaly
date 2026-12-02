@@ -36,6 +36,8 @@ object SofyContentCheck {
         HORA_FORA_DO_FORMATO,
         /** Em 12 h, duas horas ou mais na mesma tela sem AM/PM (#968: fora da barra, "7:00" não diz se é manhã ou noite). */
         HORA_12H_SEM_AMPM,
+        /** Frase com um buraco onde faltou o valor: "Começou agora, em ." (#984), "()", "null", "%s" sem preencher. */
+        FRASE_COM_BURACO,
     }
 
     data class Achado(val defeito: Defeito, val tela: String, val onde: String)
@@ -63,7 +65,7 @@ object SofyContentCheck {
     val deDado = setOf(Defeito.CHUVA_DESENCONTRADA, Defeito.DURACAO_ABSURDA, Defeito.PORCENTO_FORA_DE_FAIXA)
 
     /** Defeitos novos que só anotam (lição da Sofy), sem caso de conserto nem relato: ainda medindo o falso alarme. */
-    val soSombra = setOf(Defeito.DIGITOS_MISTURADOS, Defeito.HORA_FORA_DO_FORMATO, Defeito.HORA_12H_SEM_AMPM)
+    val soSombra = setOf(Defeito.DIGITOS_MISTURADOS, Defeito.HORA_FORA_DO_FORMATO, Defeito.HORA_12H_SEM_AMPM, Defeito.FRASE_COM_BURACO)
 
     private val LATINO = Regex("[0-9]")
     private val ARABE = Regex("[\u0660-\u0669\u06F0-\u06F9]")
@@ -87,6 +89,13 @@ object SofyContentCheck {
         '/' !in x && !AM_PM.containsMatchIn(x) && HORA.findAll(x).any { it.groupValues[1].toInt() in 1..12 }
     } >= 2
 
+    /** Espaço e depois ponto ou vírgula soltos: o valor que vinha antes deles ficou vazio. */
+    private val SOLTO = Regex("""(?<=\S)\s+[.,](?=\s|$)""")
+    private val VAZIOS = listOf(Regex("""\(\s*\)"""), Regex("""\b(null|undefined|NaN)\b"""), Regex("""%(\d\$)?[sdf]\b"""))
+
+    /** O texto tem um buraco onde faltou um valor (#984: "Começou agora, em ."). Pura. */
+    fun fraseComBuraco(texto: String): Boolean = SOLTO.containsMatchIn(texto) || VAZIOS.any { it.containsMatchIn(texto) }
+
     fun digitosMisturados(texto: String): Boolean = LATINO.containsMatchIn(texto) && ARABE.containsMatchIn(texto)
 
     private val HORAS = Regex("""(?<![\d.,])(\d{4,})\s?h\b""")
@@ -108,6 +117,7 @@ object SofyContentCheck {
                 .forEach { (_, l) -> achados += Achado(Defeito.REPETIDO, t.nome, l.joinToString(" / ")) }
             for (x in textos) {
                 if (digitosMisturados(x)) achados += Achado(Defeito.DIGITOS_MISTURADOS, t.nome, "")
+                if (fraseComBuraco(x)) achados += Achado(Defeito.FRASE_COM_BURACO, t.nome, "")
                 if (r.relogio24h != null && horaForaDoFormato(x, r.relogio24h)) achados += Achado(Defeito.HORA_FORA_DO_FORMATO, t.nome, "")
                 HORAS.find(x)?.let { achados += Achado(Defeito.DURACAO_ABSURDA, t.nome, x.take(40)) }
                 PORCENTO.findAll(x).firstOrNull { it.groupValues[1].toInt() > 100 }

@@ -130,4 +130,19 @@ class SofyContentCheckTest {
         val r = SofyContentCheck.Retrato(relogio24h = false)
         assertEquals(listOf(Defeito.HORA_12H_SEM_AMPM), defeitos(listOf(tela("alarmes", "7:00", "9:30")), r))
     }
+
+    @Test fun fraseComBuraco() {
+        // #984: sem o nome do canal, o lembrete dizia "Começou agora, em .".
+        assertTrue(SofyContentCheck.fraseComBuraco("Começou agora, em ."))
+        assertTrue(SofyContentCheck.fraseComBuraco("Canal ()"))
+        assertTrue(SofyContentCheck.fraseComBuraco("Olá, null"))
+        assertTrue(SofyContentCheck.fraseComBuraco("Começa às %s"))
+        assertTrue(SofyContentCheck.fraseComBuraco("Em %1\$s agora"))
+        assertFalse(SofyContentCheck.fraseComBuraco("Começou agora, em Globo."))
+        assertFalse("reticências", SofyContentCheck.fraseComBuraco("Carregando..."))
+        assertFalse("decimal", SofyContentCheck.fraseComBuraco("Volume .5"))
+        assertFalse("porcentagem", SofyContentCheck.fraseComBuraco("Bateria 50%"))
+        assertFalse("nome com null dentro", SofyContentCheck.fraseComBuraco("Nullify"))
+        assertEquals(listOf(Defeito.FRASE_COM_BURACO), defeitos(listOf(tela("lembrete", "Começou agora, em .")), SofyContentCheck.Retrato()))
+    }
 }
