@@ -29,4 +29,9 @@
     <string name="browser_send_phone_msg">%1$s sayfasını telefonda açmak için telefon kamerasını koda doğrultun.</string>
     <string name="browser_send_phone_none">Önce bir web sayfası açın</string>
     <string name="browser_send_phone_long">Bu adres bir kod için çok uzun</string>
+    <string name="browser_tabs">Tabs (%1$d)</string>
+    <string name="browser_tabs_title">Tabs</string>
+    <string name="browser_tabs_new">New tab</string>
+    <string name="browser_tabs_close">Close tab</string>
+    <string name="browser_tabs_max">Up to %1$d tabs. Close one to open another.</string>
 </resources>

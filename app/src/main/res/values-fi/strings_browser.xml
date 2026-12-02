@@ -29,4 +29,9 @@
     <string name="browser_send_phone_msg">Osoita puhelimen kamera koodiin avataksesi %1$s siellä.</string>
     <string name="browser_send_phone_none">Avaa ensin verkkosivu</string>
     <string name="browser_send_phone_long">Osoite on liian pitkä koodiksi</string>
+    <string name="browser_tabs">Tabs (%1$d)</string>
+    <string name="browser_tabs_title">Tabs</string>
+    <string name="browser_tabs_new">New tab</string>
+    <string name="browser_tabs_close">Close tab</string>
+    <string name="browser_tabs_max">Up to %1$d tabs. Close one to open another.</string>
 </resources>

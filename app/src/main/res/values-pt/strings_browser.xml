@@ -29,4 +29,9 @@
     <string name="browser_send_phone_msg">Aponte a câmera do celular para o código para abrir %1$s lá.</string>
     <string name="browser_send_phone_none">Abra uma página primeiro</string>
     <string name="browser_send_phone_long">Este endereço é longo demais para um código</string>
+    <string name="browser_tabs">Abas (%1$d)</string>
+    <string name="browser_tabs_title">Abas</string>
+    <string name="browser_tabs_new">Nova aba</string>
+    <string name="browser_tabs_close">Fechar aba</string>
+    <string name="browser_tabs_max">No máximo %1$d abas. Feche uma para abrir outra.</string>
 </resources>
