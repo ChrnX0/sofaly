@@ -83,13 +83,13 @@ object InfoExterna {
     data class Candidato(val id: Int, val titulo: String, val original: String, val ano: Int?, val popularidade: Double)
 
     fun lerBusca(json: String, serie: Boolean): List<Candidato> {
-        val a = runCatching { JSONObject(json).optJSONArray("results") }.getOrNull() ?: return emptyList()
-        return (0 until a.length()).mapNotNull { i ->
-            val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val id = o.optInt("id").takeIf { it > 0 } ?: return@mapNotNull null
-            val data = o.optString(if (serie) "first_air_date" else "release_date")
-            Candidato(id, o.optString(if (serie) "name" else "title"), o.optString(if (serie) "original_name" else "original_title"),
-                data.take(4).toIntOrNull()?.takeIf { it in 1880..2100 }, o.optDouble("popularity", 0.0))
+        val a = TmdbJson.top(json, TmdbSearch.serializer())?.results ?: return emptyList()   // modelos: TmdbModels.kt
+        return a.mapNotNull { o ->
+            if (o == null) return@mapNotNull null
+            val id = o.id?.takeIf { it > 0 } ?: return@mapNotNull null
+            val data = (if (serie) o.firstAirDate else o.releaseDate).orEmpty()
+            Candidato(id, (if (serie) o.name else o.title).orEmpty(), (if (serie) o.originalName else o.originalTitle).orEmpty(),
+                data.take(4).toIntOrNull()?.takeIf { it in 1880..2100 }, o.popularity ?: 0.0)
         }
     }
 
@@ -146,52 +146,56 @@ object InfoExterna {
      * O trailer de "videos" do TMDB: só YouTube; Trailer antes de Teaser; no idioma da TV antes do inglês; oficial antes
      * do de fã. Só aceita chave de vídeo do YouTube (letras, números, - e _), nunca um endereço vindo de fora.
      */
-    fun escolherTrailer(videos: JSONArray?, idiomaTv: String): String {
+    fun escolherTrailer(videos: JSONArray?, idiomaTv: String): String =
+        if (videos == null) "" else trailerDe(TmdbJson.top("""{"results":$videos}""", TmdbVideos.serializer())?.results, idiomaTv)
+
+    /** [escolherTrailer] sobre a lista já lida (TmdbVideos.results). */
+    fun trailerDe(videos: List<TmdbVideo?>?, idiomaTv: String): String {
         if (videos == null) return ""
         val lingua = idiomaTv.substringBefore('-').lowercase()
         data class V(val chave: String, val tipo: Int, val lingua: Int, val oficial: Boolean)
-        val lista = (0 until videos.length()).mapNotNull { i ->
-            val o = videos.optJSONObject(i) ?: return@mapNotNull null
-            val chave = o.optString("key")
-            if (!o.optString("site").equals("YouTube", true) || !chave.matches(Regex("[A-Za-z0-9_-]{6,20}"))) return@mapNotNull null
-            val tipo = when (o.optString("type")) { "Trailer" -> 0; "Teaser" -> 1; else -> return@mapNotNull null }
-            val l = when (o.optString("iso_639_1").lowercase()) { lingua -> 0; "en" -> 1; else -> 2 }
-            V(chave, tipo, l, o.optBoolean("official"))
+        val lista = videos.mapNotNull { o ->
+            if (o == null) return@mapNotNull null
+            val chave = o.key.orEmpty()
+            if (!o.site.orEmpty().equals("YouTube", true) || !chave.matches(Regex("[A-Za-z0-9_-]{6,20}"))) return@mapNotNull null
+            val tipo = when (o.type.orEmpty()) { "Trailer" -> 0; "Teaser" -> 1; else -> return@mapNotNull null }
+            val l = when (o.language.orEmpty().lowercase()) { lingua -> 0; "en" -> 1; else -> 2 }
+            V(chave, tipo, l, o.official ?: false)
         }
         return lista.sortedWith(compareBy<V>({ it.tipo }, { it.lingua }, { if (it.oficial) 0 else 1 })).firstOrNull()?.chave.orEmpty()
     }
 
     fun lerDetalhe(json: String, serie: Boolean): Detalhe? = runCatching {
         // (o id do IMDb vem em external_ids; quem guarda é o InfoExternaCache, em Guardado.imdb)
-        val o = JSONObject(json)
-        val id = o.optInt("id").takeIf { it > 0 } ?: return null
-        val imdb = (o.optJSONObject("external_ids")?.optString("imdb_id") ?: "").ifBlank { o.optString("imdb_id") }
+        val o = TmdbJson.top(json, TmdbDetail.serializer()) ?: return null   // modelos: TmdbModels.kt
+        val id = o.id?.takeIf { it > 0 } ?: return null
+        val imdb = o.externalIds?.imdbId.orEmpty().ifBlank { o.imdbId.orEmpty() }
             .takeIf { it.matches(Regex("tt\\d{5,10}")) }.orEmpty()
-        val creditos = o.optJSONObject(if (serie) "aggregate_credits" else "credits")?.optJSONArray("cast")
-        val diretor = if (serie) "" else o.optJSONObject("credits")?.optJSONArray("crew")?.let { c ->
-            (0 until c.length()).mapNotNull { c.optJSONObject(it) }.filter { it.optString("job") == "Director" }
-                .mapNotNull { it.optString("name").takeIf { n -> n.isNotBlank() } }.distinct().take(2).joinToString(", ")
+        val creditos = (if (serie) o.aggregateCredits else o.credits)?.cast
+        val diretor = if (serie) "" else o.credits?.crew?.let { c ->
+            c.filterNotNull().filter { it.job.orEmpty() == "Director" }
+                .mapNotNull { it.name.orEmpty().takeIf { n -> n.isNotBlank() } }.distinct().take(2).joinToString(", ")
         }.orEmpty()
-        val elenco = creditos?.let { c -> (0 until minOf(c.length(), 6)).mapNotNull { c.optJSONObject(it)?.optString("name")?.takeIf { n -> n.isNotBlank() } } }.orEmpty()
-        val generos = o.optJSONArray("genres")?.let { g -> (0 until g.length()).mapNotNull { g.optJSONObject(it)?.optString("name")?.takeIf { n -> n.isNotBlank() } } }.orEmpty()
-        val col = o.optJSONObject("belongs_to_collection")?.let { c -> c.optInt("id").takeIf { it > 0 }?.let { Colecao(it, c.optString("name")) } }
-        val prox = o.optJSONObject("next_episode_to_air")?.let { p ->
-            val d = p.optString("air_date")
-            if (d.matches(Regex("\\d{4}-\\d{2}-\\d{2}"))) ProximoEp(d, p.optInt("season_number"), p.optInt("episode_number")) else null
+        val elenco = creditos?.let { c -> c.take(6).mapNotNull { it?.name.orEmpty().takeIf { n -> n.isNotBlank() } } }.orEmpty()
+        val generos = o.genres?.let { g -> g.mapNotNull { it?.name.orEmpty().takeIf { n -> n.isNotBlank() } } }.orEmpty()
+        val col = o.collection?.let { c -> c.id?.takeIf { it > 0 }?.let { Colecao(it, c.name.orEmpty()) } }
+        val prox = o.nextEpisode?.let { p ->
+            val d = p.airDate.orEmpty()
+            if (d.matches(Regex("\\d{4}-\\d{2}-\\d{2}"))) ProximoEp(d, p.season ?: 0, p.episode ?: 0) else null
         }
-        Detalhe(id, imdb, o.optString("overview").trim().take(1500), elenco, generos.take(3), col, prox,
-            noAr = serie && (o.optBoolean("in_production") || prox != null),
-            trailer = escolherTrailer(o.optJSONObject("videos")?.optJSONArray("results"), idiomaTmdb()), diretor = diretor,
-            poster = urlPoster(o.optString("poster_path")), temporadas = if (serie) o.optInt("number_of_seasons").coerceAtLeast(0) else 0)
+        Detalhe(id, imdb, o.overview.orEmpty().trim().take(1500), elenco, generos.take(3), col, prox,
+            noAr = serie && ((o.inProduction ?: false) || prox != null),
+            trailer = trailerDe(o.videos?.results, idiomaTmdb()), diretor = diretor,
+            poster = urlPoster(o.posterPath), temporadas = if (serie) (o.seasons ?: 0).coerceAtLeast(0) else 0)
     }.getOrNull()
 
     /** As partes da coleção: (id TMDB, título, ano), do mais antigo ao mais novo. */
     fun lerColecao(json: String): List<Candidato> {
-        val a = runCatching { JSONObject(json).optJSONArray("parts") }.getOrNull() ?: return emptyList()
-        return (0 until a.length()).mapNotNull { i ->
-            val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val id = o.optInt("id").takeIf { it > 0 } ?: return@mapNotNull null
-            Candidato(id, o.optString("title"), o.optString("original_title"), o.optString("release_date").take(4).toIntOrNull(), 0.0)
+        val a = TmdbJson.top(json, TmdbCollection.serializer())?.parts ?: return emptyList()
+        return a.mapNotNull { o ->
+            if (o == null) return@mapNotNull null
+            val id = o.id?.takeIf { it > 0 } ?: return@mapNotNull null
+            Candidato(id, o.title.orEmpty(), o.originalTitle.orEmpty(), o.releaseDate.orEmpty().take(4).toIntOrNull(), 0.0)
         }.sortedBy { it.ano ?: Int.MAX_VALUE }
     }
 
