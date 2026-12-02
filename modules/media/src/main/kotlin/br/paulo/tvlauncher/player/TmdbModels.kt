@@ -38,7 +38,24 @@ typealias TmBool = @Serializable(with = TolerantBoolean::class) Boolean?
     val popularity: TmNumber = null,
     /** Só em /search/multi e /person/{id}/combined_credits: "movie", "tv" ou "person". */
     @SerialName("media_type") val mediaType: TmText = null,
+    @SerialName("poster_path") val posterPath: TmText = null,
+    @SerialName("backdrop_path") val backdropPath: TmText = null,
+    val overview: TmText = null,
 )
+
+/** /find/{imdb}?external_source=imdb_id ([AddonsTmdb.lerFind]). */
+@Serializable class TmdbFind(
+    @SerialName("movie_results") @Serializable(with = TmdbItemsSer::class) val movieResults: List<TmdbItem?>? = null,
+    @SerialName("tv_results") @Serializable(with = TmdbItemsSer::class) val tvResults: List<TmdbItem?>? = null,
+)
+
+/** Uma temporada em /tv/{id} ([AddonsTmdb.lerTemporadas]). */
+@Serializable class TmdbSeasonRef(@SerialName("season_number") val number: TmInt = null)
+
+@Serializable class TmdbShowSeasons(@Serializable(with = TmdbSeasonRefListSer::class) val seasons: List<TmdbSeasonRef?>? = null)
+
+/** /tv/{id}/season/{s}: os episódios ([AddonsTmdb.lerEpisodios]). */
+@Serializable class TmdbSeasonEpisodes(@Serializable(with = TmdbEpisodeListSer::class) val episodes: List<TmdbEpisode?>? = null)
 
 @Serializable class TmdbSearch(@Serializable(with = TmdbItemsSer::class) val results: List<TmdbItem?>? = null)
 
@@ -87,7 +104,13 @@ typealias TmBool = @Serializable(with = TolerantBoolean::class) Boolean?
 )
 
 /** /tv/{id}/season/{s}/episode/{e} ("Anteriormente", [ElencoTmdb.lerEpisodio]). */
-@Serializable class TmdbEpisode(val name: TmText = null, val overview: TmText = null)
+@Serializable class TmdbEpisode(
+    val name: TmText = null,
+    val overview: TmText = null,
+    @SerialName("episode_number") val number: TmInt = null,
+    @SerialName("air_date") val airDate: TmText = null,
+    @SerialName("still_path") val stillPath: TmText = null,
+)
 
 /** Um papel de série em aggregate_credits (o personagem fica aqui, não no ator). */
 @Serializable class TmdbRole(val character: TmText = null)
@@ -128,6 +151,8 @@ typealias TmBool = @Serializable(with = TolerantBoolean::class) Boolean?
 @Serializable class TmdbProviders(val results: JsonElement? = null)
 
 object TmdbItemsSer : TolerantList<TmdbItem>(TmdbItem.serializer())
+object TmdbSeasonRefListSer : TolerantList<TmdbSeasonRef>(TmdbSeasonRef.serializer())
+object TmdbEpisodeListSer : TolerantList<TmdbEpisode>(TmdbEpisode.serializer())
 object TmdbNamedListSer : TolerantList<TmdbNamed>(TmdbNamed.serializer())
 object TmdbRoleListSer : TolerantList<TmdbRole>(TmdbRole.serializer())
 object TmdbCastListSer : TolerantList<TmdbCastMember>(TmdbCastMember.serializer())
