@@ -50,6 +50,9 @@ class TelasCelularTest {
     @Config(qualifiers = "pt-w411dp-h891dp-port-notnight-xxhdpi") @Test fun ptClaro() = conferir("pt-claro")
     @Config(qualifiers = "pt-w411dp-h891dp-port-night-xxhdpi") @Test fun ptEscuro() = conferir("pt-escuro")
     @Config(qualifiers = "en-w411dp-h891dp-port-night-xxhdpi") @Test fun enEscuro() = conferir("en-escuro")
+    // Alemão (palavras longas: "Zurück", "Fernbedienung" na fila de 4 botões) e árabe (direita para a esquerda), 02/12/2026.
+    @Config(qualifiers = "de-w411dp-h891dp-port-night-xxhdpi") @Test fun deEscuro() = conferir("de-escuro")
+    @Config(qualifiers = "ar-w411dp-h891dp-port-night-xxhdpi") @Test fun arEscuro() = conferir("ar-escuro")
     // Letra grande do sistema (130%, o "Grande" do Android): nada pode cortar nem sair da tela.
     @Config(qualifiers = "pt-w411dp-h891dp-port-night-xxhdpi") @Test fun ptLetraGrande() {
         RuntimeEnvironment.setFontScale(1.3f); conferir("pt-letra-grande")
