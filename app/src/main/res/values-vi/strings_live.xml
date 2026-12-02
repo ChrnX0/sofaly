@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_title">TV trực tiếp chính thức</string>
+    <string name="live_tv_sub">Các luồng do chính đài phát hành</string>
+    <string name="live_now">Đang trực tiếp</string>
+    <string name="live_off">Hiện không phát sóng</string>
+    <string name="live_checking">Đang kiểm tra…</string>
+    <string name="live_via_youtube">Trực tiếp chính thức trên YouTube</string>
+    <string name="live_via_direct">Tín hiệu chính thức</string>
+</resources>

@@ -148,8 +148,8 @@ object StripHome {
     const val SUBIR_FOCO = 4f       // o card em foco sobe 4 dp
     const val PLACA = 8f            // folga da placa de vidro em volta dos cards
     const val MS = 250L             // passo das animações (token "fast" do sistema)
-    const val MS_VOO = 680L         // o ícone do mundo voando do trilho para a linha (e de volta): lento e macio (Paulo 25/11: "mais gentil")
-    const val ESCALONA_MS = 40L     // os cards entram um depois do outro
+    const val MS_VOO = 420L         // a troca de mundo inteira, com UM só tempo e UMA só curva: trilho, ícone, textos e cards (Paulo 02/12: opção B; antes 680 ms, mais nome 340+420 e escada de 40 ms por card)
+    const val ESCALONA_MS = 0L      // os cards entram juntos (era 40 ms por coluna; um relógio só na troca de mundo)
 
     // ---- teclas
 

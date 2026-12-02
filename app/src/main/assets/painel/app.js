@@ -490,7 +490,7 @@ async function carregarApps() {
   try {
     chamar('GET', '/api/uso').then((u) => { usoHoje = u.minutos || {}; desenharApps(); }).catch(() => {});
     const r = await chamar('GET', '/api/apps');
-    apps = r.apps.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+    apps = r.apps.sort((a, b) => a.nome.localeCompare(b.nome, localPainel()));
     desenharApps();
   } catch (e) {
     mostrar($('statusApps'), 'Não consegui listar: ' + textoErro(e));
@@ -642,8 +642,15 @@ function linhaApp(a) {
       b.textContent = 'Descongelar';
       b.addEventListener('click', async () => {
         b.disabled = true;
+        const fazer = () => chamar('POST', '/api/apps/' + encodeURIComponent(a.pacote) + '/descongelar', {});
         try {
-          await chamar('POST', '/api/apps/' + encodeURIComponent(a.pacote) + '/descongelar', {});
+          try { await fazer(); }
+          catch (e) {
+            if (!(e instanceof PrecisaPin)) throw e;
+            // Descongelar pede o PIN (o servidor exige): o modal pede e tenta outra vez.
+            const ok = await confirmar('Confirme o PIN', 'Esta opção pede o PIN do painel.', 'Confirmar', fazer, false);
+            if (!ok) { b.disabled = false; return; }
+          }
           a.desativado = false;
           aviso('Descongelado.', 'ok');
           desenharApps();
@@ -1561,7 +1568,7 @@ function desenharSync(bloco, s, r, botao, agir) {
   if (parado) { const p = document.createElement('p'); p.className = 'aviso'; p.textContent = parado; caixa.append(p); }
   if (s.id !== 'mdblist') {
     const quando = document.createElement('p'); quando.className = 'aviso-curto';
-    quando.textContent = y.ultima ? `Última sincronização: ${new Date(y.ultima).toLocaleString('pt-BR')}.` : 'Ainda não sincronizou.';
+    quando.textContent = y.ultima ? `Última sincronização: ${new Date(y.ultima).toLocaleString(localPainel())}.` : 'Ainda não sincronizou.';
     caixa.append(quando);
     for (const [campo, rotulo, explica] of OPCOES_SYNC) {
       const nomeOp = campo === 'interesses' && s.id === 'simkl' ? 'Interesses (Plan to Watch)' : rotulo;
@@ -1639,8 +1646,12 @@ async function carregarServicos() {
 
 // ---------- saúde (PainelSaude.kt) ----------
 
-function mb(b) { if (!Number.isFinite(b)) return '—'; return `${Math.round(b / 1048576).toLocaleString('pt-BR')} MB`; }
-function gb(b) { return `${(b / 1073741824).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} GB`; }
+// Datas e números no idioma da página (i18n.js troca o lang; em português fica pt-BR). Algarismos sempre 0-9
+// (-u-nu-latn): os padrões de tradução (P nos i18n-*.js) reconhecem números com \d, que não casa com ٠١٢ do árabe.
+// Antes era 'pt-BR' fixo: em inglês aparecia "02/12/2026" (dia/mês) e "1.234 MB" (caça 02/12/2026, ângulo idiomas).
+function localPainel() { return (document.documentElement.lang || 'pt-BR') + '-u-nu-latn'; }
+function mb(b) { if (!Number.isFinite(b)) return '—'; return `${Math.round(b / 1048576).toLocaleString(localPainel())} MB`; }
+function gb(b) { return `${(b / 1073741824).toLocaleString(localPainel(), { maximumFractionDigits: 1 })} GB`; }
 function duracao(ms) {
   const min = Math.floor(ms / 60000), h = Math.floor(min / 60), d = Math.floor(h / 24);
   return d ? `${d} d ${h % 24} h` : h ? `${h} h ${min % 60} min` : `${min} min`;
@@ -1662,7 +1673,7 @@ function desenharNumeros(s, caixa = $('numerosSaude')) {
   if (s.swapTotal) item(`swap livre de ${mb(s.swapTotal)}`, mb(s.swapLivre), s.swapLivre < s.swapTotal * 0.1);
   if (s.discoTotal) item(`espaço livre de ${gb(s.discoTotal)}`, gb(s.discoLivre), s.discoLivre < s.discoTotal * 0.1);
   const maisQuente = (s.temperaturas || []).reduce((a, t) => (!a || t.celsius > a.celsius ? t : a), null);
-  if (maisQuente) item('temperatura', `${maisQuente.celsius.toLocaleString('pt-BR')} °C`, maisQuente.celsius >= 80);
+  if (maisQuente) item('temperatura', `${maisQuente.celsius.toLocaleString(localPainel())} °C`, maisQuente.celsius >= 80);
   if (s.termico) item('estado térmico', s.termico, !['normal', 'desconhecido'].includes(s.termico));
   if (n(s.ligadaHa)) item('ligada há', duracao(s.ligadaHa), false);
   // Ideia 41: tendência do espaço livre (uma medida por dia).
@@ -1694,7 +1705,7 @@ function desenharAcesso(a) {
     a.tunel.estado === 'fora' || !!a.tunel.faltaLogin);
   const m = a.manutencao || {};
   const falhas = (m.passos || []).filter((p) => p.resultado === 'falhou').length;
-  item('manutenção da noite', m.em ? `${new Date(m.em).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}`
+  item('manutenção da noite', m.em ? `${new Date(m.em).toLocaleString(localPainel(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}`
     + (falhas ? ` · ${falhas} falha(s)` : ' · ok') : 'ainda não rodou', falhas > 0);
   // O que fazer (texto da própria TV) e o erro do túnel, se houver.
   mostrar($('acaoAcesso'), [a.acao, a.tunel.erro ? `Túnel: ${a.tunel.erro}` : ''].filter(Boolean).join(' '));
@@ -1771,7 +1782,7 @@ async function carregarObservador() {
     d.append(v, r); caixa.appendChild(d);
   };
   const s = o.signals || {};
-  const num = (x) => x.value.toLocaleString('pt-BR');
+  const num = (x) => x.value.toLocaleString(localPainel());
   if (s.MEMORY_AVAILABLE_MB) item('memória livre', `${num(s.MEMORY_AVAILABLE_MB)} MB`, atuais.has('LOW_MEMORY'));
   if (s.LATENCY_MS) item('latência', `${num(s.LATENCY_MS)} ms`, atuais.has('SLOW_INTERNET'));
   if (s.WIFI_DBM && s.WIFI_DBM.value > -127 && s.WIFI_DBM.value < 0) item('sinal do Wi-Fi', `${s.WIFI_DBM.value} dBm`, atuais.has('WEAK_WIFI'));
@@ -1792,7 +1803,7 @@ async function carregarObservador() {
     const linha = document.createElement('div');
     linha.className = 'linha-registro';
     const q = document.createElement('span'); q.className = 'quando';
-    q.textContent = new Date(l.at).toLocaleString(document.documentElement.lang || 'pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    q.textContent = new Date(l.at).toLocaleString(localPainel(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
     const nome = document.createElement('strong');
     nome.textContent = EVENTOS_OBSERVADOR[l.event] || ACHADOS_OBSERVADOR[l.kind] || l.kind;
     const porque = document.createElement('span'); porque.textContent = l.why;   // na sonda: a hora aprendida ("3h")
@@ -2171,7 +2182,7 @@ function desenharAdGuard(r) {
   $('estadoAdGuard').textContent = !r.chave ? 'Sem chave.'
     : !r.ligada ? 'Chave guardada. Falta ligar a TV.'
     : pausado && r.pausaAte <= Date.now() ? 'O bloqueio ainda não voltou: a TV segue tentando sozinha.'
-    : pausado ? `Bloqueio pausado até ${new Date(r.pausaAte).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}.`
+    : pausado ? `Bloqueio pausado até ${new Date(r.pausaAte).toLocaleTimeString(localPainel(), { hour: '2-digit', minute: '2-digit' })}.`
     : r.dnsAtivo ? 'Ligada: o DNS da TV passa pelo AdGuard.'
     : 'Ligada à conta, mas o DNS da TV não está no AdGuard agora.';
   const f = r.familia;
@@ -2309,7 +2320,7 @@ async function carregarAparelhos(atualizar) {
   try {
     const r = await chamar('GET', '/api/roteador/aparelhos' + (atualizar ? '?atualizar=1' : ''));
     $('estadoRoteador').textContent = `Roteador respondendo em ${r.respostaMs} ms` + (r.versao ? ` · UniFi Network ${r.versao}` : '') +
-      ` · ${r.aparelhos.length} aparelho(s) · lido às ${new Date(r.em).toLocaleTimeString('pt-BR')}`;
+      ` · ${r.aparelhos.length} aparelho(s) · lido às ${new Date(r.em).toLocaleTimeString(localPainel())}`;
     lista.replaceChildren();
     for (const a of r.aparelhos) {
       const linha = document.createElement('div');
@@ -2318,7 +2329,7 @@ async function carregarAparelhos(atualizar) {
       nome.textContent = a.nome;
       const det = document.createElement('span');
       det.className = 'quando';
-      const desde = a.desde ? ' · desde ' + new Date(a.desde).toLocaleString('pt-BR') : '';
+      const desde = a.desde ? ' · desde ' + new Date(a.desde).toLocaleString(localPainel()) : '';
       det.textContent = [a.ip, TIPOS_APARELHO[a.tipo] || a.tipo, a.mac].filter(Boolean).join(' · ') + desde;
       linha.append(nome, det);
       lista.appendChild(linha);
@@ -2414,7 +2425,7 @@ $('btnLerCert').addEventListener('click', async () => {
   try {
     const c = await chamar('POST', '/api/roteador/certificado');
     certLido = c.impressao;
-    $('certNovoTexto').textContent = `SHA-256: ${c.impressao}\nEmitido para: ${c.emitidoPara}\nVálido até: ${new Date(c.validoAte).toLocaleDateString('pt-BR')}`;
+    $('certNovoTexto').textContent = `SHA-256: ${c.impressao}\nEmitido para: ${c.emitidoPara}\nVálido até: ${new Date(c.validoAte).toLocaleDateString(localPainel())}`;
     $('certNovoRoteador').hidden = c.igualAoConfirmado;
     mostrar($('statusRoteador'), c.igualAoConfirmado ? 'É o mesmo certificado já confirmado.' : 'Confira a impressão antes de confiar.');
   } catch (e) { mostrar($('statusRoteador'), textoErro(e)); }
@@ -2565,7 +2576,7 @@ function tamanhoLegivel(b) {
   const u = ['KB', 'MB', 'GB', 'TB'];
   let i = -1;
   do { b /= 1024; i++; } while (b >= 1024 && i < u.length - 1);
-  return b.toLocaleString('pt-BR', { maximumFractionDigits: b < 10 ? 1 : 0 }) + ' ' + u[i];
+  return b.toLocaleString(localPainel(), { maximumFractionDigits: b < 10 ? 1 : 0 }) + ' ' + u[i];
 }
 
 // ---------- instalar APK ----------
@@ -2838,7 +2849,7 @@ function desenharArquivos(r) {
     });
     const det = document.createElement('span');
     det.className = 'pacote';
-    det.textContent = (it.pasta ? 'pasta' : tamanhoLegivel(it.tamanho)) + ' · ' + new Date(it.modificado).toLocaleString('pt-BR');
+    det.textContent = (it.pasta ? 'pasta' : tamanhoLegivel(it.tamanho)) + ' · ' + new Date(it.modificado).toLocaleString(localPainel());
     info.append(nome, det);
     const acoes = document.createElement('div');
     acoes.className = 'acoes';
@@ -3069,7 +3080,7 @@ async function atualizarFoto() {
       $('semFoto').hidden = true;
       if (fotoUrl) URL.revokeObjectURL(fotoUrl);
       fotoUrl = url;
-      $('statusTela').textContent = (Date.now() < fotoRapidaAte ? 'Atualizando rápido' : 'Foto a cada 2 s') + ' · ' + new Date().toLocaleTimeString('pt-BR');
+      $('statusTela').textContent = (Date.now() < fotoRapidaAte ? 'Atualizando rápido' : 'Foto a cada 2 s') + ' · ' + new Date().toLocaleTimeString(localPainel());
     } catch (e) {
       // Sem foto (TV em espera, por exemplo): troca a imagem pelo motivo, em vez de mostrar uma imagem quebrada.
       $('fotoTela').hidden = true;
@@ -3229,7 +3240,7 @@ async function carregarAutoDesligar() {
       sel.appendChild(o);
     }
     $('statusDesligar').textContent = r.ultimoDesligamento
-      ? 'Última vez que desligou sozinha: ' + new Date(r.ultimoDesligamento).toLocaleString('pt-BR') : '';
+      ? 'Última vez que desligou sozinha: ' + new Date(r.ultimoDesligamento).toLocaleString(localPainel()) : '';
   } catch (e) { $('statusDesligar').textContent = textoErro(e); }
 }
 
@@ -3299,8 +3310,8 @@ async function carregarRede() {
   if (!r.quedas.length) vazio(lq, 'Nenhuma queda no período.');
   for (const q of r.quedas.slice().reverse()) {
     const tipo = q.tipo === 'dns' ? 'DNS não resolvia nomes (internet ok)' : 'sem internet';
-    const fim = q.aberta ? 'ainda agora' : new Date(q.fim).toLocaleTimeString('pt-BR');
-    lq.appendChild(linhaSimples(new Date(q.inicio).toLocaleString('pt-BR') + ' até ' + fim,
+    const fim = q.aberta ? 'ainda agora' : new Date(q.fim).toLocaleTimeString(localPainel());
+    lq.appendChild(linhaSimples(new Date(q.inicio).toLocaleString(localPainel()) + ' até ' + fim,
       `${tipo} · ${q.aberta ? 'em andamento' : duracaoLegivel(q.fim - q.inicio)}`));
   }
   // Ideia 37: um resumo por mês, 12 meses (o mês corrente só com os dias já terminados).
@@ -3308,14 +3319,14 @@ async function carregarRede() {
   if (!(r.meses || []).length) vazio(lm, 'O primeiro mês aparece amanhã: a TV fecha um dia de cada vez.');
   for (const m of r.meses || []) {
     const [ano, mes] = m.mes.split('-').map(Number);
-    const nome = new Date(ano, mes - 1, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+    const nome = new Date(ano, mes - 1, 1).toLocaleDateString(localPainel(), { month: 'long', year: 'numeric' });
     const medido = m.coberturaMs ? ` · medido ${duracaoLegivel(m.coberturaMs)} em ${m.dias} dia${m.dias === 1 ? '' : 's'}` : '';
     lm.appendChild(linhaSimples(nome, `${m.quedas} queda${m.quedas === 1 ? '' : 's'} de internet, ${m.foraMs ? duracaoLegivel(m.foraMs) : '0 min'} fora` +
       (m.quedasDns ? `, ${m.quedasDns} só de DNS` : '') + medido));
   }
   const le = $('listaEventosRede'); le.replaceChildren();
   if (!r.eventos.length) vazio(le, 'Nenhum aviso no período.');
-  for (const [t, txt] of r.eventos.slice().reverse().slice(0, 100)) le.appendChild(linhaSimples(new Date(t).toLocaleString('pt-BR'), txt));
+  for (const [t, txt] of r.eventos.slice().reverse().slice(0, 100)) le.appendChild(linhaSimples(new Date(t).toLocaleString(localPainel()), txt));
 }
 
 /** Uma barra por medição: altura = demora até a internet; cor = estado. Buracos (sem medição) ficam cinza. */
@@ -3338,7 +3349,7 @@ function desenharGrafico(r) {
   const primeiro = Math.ceil(r.desde / passo) * passo;
   for (let t = primeiro; t <= r.agora; t += passo) {
     const d = new Date(t);
-    const rot = horasRede > 24 ? d.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit' }) : d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    const rot = horasRede > 24 ? d.toLocaleDateString(localPainel(), { weekday: 'short', day: '2-digit' }) : d.toLocaleTimeString(localPainel(), { hour: '2-digit', minute: '2-digit' });
     g.fillText(rot, Math.min(Math.max(x(t), 20), larg - 20), alt - 2);
   }
   const a = r.amostras;

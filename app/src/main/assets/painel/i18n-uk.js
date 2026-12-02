@@ -1,5 +1,10 @@
 // Painel em uk (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Backup noturno ligado.":"Нічне резервне копіювання увімкнено.",
+"Backup noturno desligado.":"Нічне резервне копіювання вимкнено.",
+"Filtro salvo.":"Фільтр збережено.",
+"Salvo. A TV procura no guia em alguns segundos; abra esta aba de novo para ver os lembretes.":"Збережено. Телевізор пошукає в програмі за кілька секунд; відкрийте цю вкладку знову, щоб побачити нагадування.",
+"leitor de QR não carregou":"зчитувач QR не завантажився",
 "esse aparelho já não tem acesso":"цей пристрій більше не має доступу",
 "noite da casa":"ніч удома",
 "celular pareado para usar de fora de casa":"телефон під'єднано для використання поза домом",
@@ -2349,6 +2354,8 @@ traduzirPainelCom({T:{
 "não consegui criar o perfil":"не вдалося створити профіль",
 "não consegui apagar o perfil":"не вдалося видалити профіль",
 },P:[
+["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","Надіслано файлів: $1."],
+["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 зможе робити на телевізорі те саме, що й adb."],
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","Дійсний до $1. Відбиток (звірте з тим, що в панелі на іншому пристрої):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","До закінчення терміну дії залишилося днів: $1. Створіть новий у панелі (Віддалений доступ, картка «Установити як застосунок (https)») і встановіть знову."],
 ["^Se\\ o\\ nome\\ (.+?)\\ não\\ abrir,\\ o\\ roteador\\ não\\ conhece\\ esse\\ nome\\.\\ Use\\ este\\ endereço:$","Якщо назва $1 не відкривається, роутер не знає цієї назви. Використовуйте цю адресу:"],
@@ -2546,7 +2553,7 @@ traduzirPainelCom({T:{
 ["^em\\ (.+?)\\ dias$","через $1 дн."],
 ["^fora\\ há\\ (.+?)$","не працювало $1"],
 ["^Túnel:\\ (.+?)$","Тунель: $1"],
-["^([\\d.]+(?:\\ [KMGT]?B)?)\\ de\\ ([\\d.]+(?:\\ [KMGT]?B)?)$","$1 з $2"],
+["^([\\d.,]+(?:\\ [KMGT]?B)?)\\ de\\ ([\\d.,]+(?:\\ [KMGT]?B)?)$","$1 з $2"],
 ["^TV: (.+)$","ТБ: $1"],
 ["^Usado há (\\d+) min\\.$","Використовувався $1 хв тому."],
 ["^Usado há (\\d+) h\\.$","Використовувався $1 год тому."],

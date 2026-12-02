@@ -51,6 +51,14 @@ TABLE = {
         'all-apps': ('pulse', ['<circle cx="60" cy="50" r="11"']),
         'sleep': ('twinkle', ['<path d="M30 18 l3 7', '<circle cx="98" cy="24"']),
         'hub': ('wiggle', ['<path d="M34 10 H86 V36', '<path d="M34 16 H22']),
+        'alarm': ('wiggle', ['<circle cx="30" cy="25" r="12"', '<circle cx="90" cy="25" r="12"']),
+        'browser': ('nudge', ['<path d="M72 54 V92 L81 83 L88 98 L95 95 L88 80 L100 80 Z" fill="#FFF3E6" stroke="#1C1714"']),
+        'help': ('pulse', ['<circle cx="60" cy="77" r="4.8"']),
+        'home': ('bob', ['<circle cx="90" cy="10" r="4.5"']),
+        'quick-panel': ('pulse', ['<rect x="62" y="22" width="34"']),
+        # settings and weather: the moving <g> has no attributes to match, so it is marked by hand in the SVG (not in this table)
+        'tools': ('wiggle', ['<g transform="rotate(-40 60 50)"']),
+        'tune': ('nudge', ['<circle cx="78" cy="50" r="12"']),
     },
     'photoreal': {
         'continue': ('nudge', ['<path d="M55 36 V60 L74 48 Z" fill="#000"', '<path d="M55 36 V60 L74 48 Z" fill="#FFF8F2"']),

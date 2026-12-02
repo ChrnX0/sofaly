@@ -229,10 +229,16 @@ class TvsActivity : Activity() {
             ?: salvas.firstOrNull { lido.id.isNotEmpty() && it.id == lido.id }
             ?: salvas.filter { it.ip == lido.ip }.takeIf { it.size == 1 && Pareamento.casas(salvas).size <= 1 }?.first()
         val nome = achadas[lido.ip] ?: antiga?.nome ?: "TV"
+        // Certificado diferente do que o app conhecia (TV renovou, ou um QR que não veio da TV): nada da TV antiga passa
+        // para a nova. Esquece a entrada com a chave de aparelho e as do relay (senão a chave ia, sem PIN, para quem tem o
+        // certificado novo) e não herda o nome no Tailscale (revisão de segurança 02/12/2026). O PIN é pedido de novo.
+        val certificadoNovo = antiga != null && antiga.fp.isNotEmpty() && lido.fp.isNotEmpty() && lido.fp != antiga.fp
+        if (certificadoNovo) Tvs.esquecer(this, antiga!!)
+        val herda = if (certificadoNovo) null else antiga
         fun salvar(casa: String) {
             // Lido na tela da TV: este é o certificado em que o app passa a confiar (e só nele).
-            val tv = Pareamento.Tv(nome, lido.ip, lido.fp.ifEmpty { antiga?.fp.orEmpty() }, lido.ts.ifEmpty { antiga?.ts.orEmpty() },
-                lido.id.ifEmpty { antiga?.id.orEmpty() }, casa)
+            val tv = Pareamento.Tv(nome, lido.ip, lido.fp.ifEmpty { herda?.fp.orEmpty() }, lido.ts.ifEmpty { herda?.ts.orEmpty() },
+                lido.id.ifEmpty { herda?.id.orEmpty() }, casa)
             Tvs.guardar(this, tv)
             abrir(tv, lido)
         }

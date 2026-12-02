@@ -16,4 +16,17 @@
     <string name="browser_reader_empty">Det er ingen tekst å lese på denne siden</string>
     <string name="browser_clean">Rydd siden</string>
     <string name="browser_clean_none">Ingenting å rydde på denne siden</string>
+    <string name="browser_history">Historikk</string>
+    <string name="browser_history_clear">Tøm historikk</string>
+    <string name="browser_history_empty">Ingen sider besøkt ennå</string>
+    <string name="browser_kids_title">Nettstedet er ikke tillatt</string>
+    <string name="browser_kids_msg">%1$s står ikke på listen foreldrene har tillatt.</string>
+    <string name="browser_kids_allow">Tillat (foreldre)</string>
+    <string name="browser_kids_pin">Foreldre-PIN for å tillate nettstedet</string>
+    <string name="browser_insecure">Ikke sikker · %1$s</string>
+    <string name="browser_ssl_error">%1$s: ugyldig sertifikat, siden er blokkert</string>
+    <string name="browser_send_phone">Send til telefonen</string>
+    <string name="browser_send_phone_msg">Rett kameraet på telefonen mot koden for å åpne %1$s der.</string>
+    <string name="browser_send_phone_none">Åpne en nettside først</string>
+    <string name="browser_send_phone_long">Adressen er for lang for en kode</string>
 </resources>

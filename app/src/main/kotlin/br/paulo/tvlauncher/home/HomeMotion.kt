@@ -8,6 +8,7 @@ import br.paulo.tvlauncher.BrowserActivity
 import br.paulo.tvlauncher.CasaActivity
 import br.paulo.tvlauncher.ConfigLauncherActivity
 import br.paulo.tvlauncher.FineTuneActivity
+import br.paulo.tvlauncher.LiveTvListActivity
 import br.paulo.tvlauncher.PainelRapidoActivity
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.FilmesActivity
@@ -340,6 +341,9 @@ internal fun MainActivity.atualizarCruz() {
             CruzLogica.linhas(l.first(), jogoCruz?.let { getString(R.string.hc_seu_time, it) }, *l.drop(1).toTypedArray()) },
         icCruz("tv", IconeCruz.Tipo.TV), { abrirTv() }, progresso = noAr,
         situacao = situacaoTv(programa?.titulo, programa?.let { linhaAgoraTv(it, agora, comPrograma = true) }))
+    // TV ao vivo oficial (02/12/2026): a live que a própria emissora publica, com "ao vivo / fora do ar" (LiveTvListActivity).
+    assistir += HomeCruz.Item("tv-oficial", getString(R.string.live_tv_title), getString(R.string.live_tv_sub),
+        icCruz("tv-oficial", IconeCruz.Tipo.TV), { startActivity(Intent(this, LiveTvListActivity::class.java)) })
     if (cruzTemVod) {
         assistir += HomeCruz.Item("series", getString(R.string.home_card_series),
             precisa ?: fichaSerie?.let { f -> CruzLogica.linhas(f.titulo, CruzLogica.juntar(epLegivel(f.episodio), faltaSerie(f)), metaFicha(f, serie = true), f.genero) }

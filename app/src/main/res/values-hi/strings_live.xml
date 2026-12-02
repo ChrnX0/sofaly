@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_title">आधिकारिक लाइव टीवी</string>
+    <string name="live_tv_sub">चैनल खुद जो प्रसारण प्रकाशित करते हैं</string>
+    <string name="live_now">अभी लाइव</string>
+    <string name="live_off">अभी प्रसारण बंद</string>
+    <string name="live_checking">जाँच रहे हैं…</string>
+    <string name="live_via_youtube">YouTube पर आधिकारिक लाइव</string>
+    <string name="live_via_direct">आधिकारिक सिग्नल</string>
+</resources>

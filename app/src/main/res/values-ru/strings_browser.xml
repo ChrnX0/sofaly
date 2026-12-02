@@ -16,4 +16,17 @@
     <string name="browser_reader_empty">На этой странице нет текста для чтения</string>
     <string name="browser_clean">Очистить страницу</string>
     <string name="browser_clean_none">На этой странице нечего очищать</string>
+    <string name="browser_history">История</string>
+    <string name="browser_history_clear">Очистить историю</string>
+    <string name="browser_history_empty">Пока нет посещённых страниц</string>
+    <string name="browser_kids_title">Сайт не разрешён</string>
+    <string name="browser_kids_msg">Сайта %1$s нет в списке, разрешённом родителями.</string>
+    <string name="browser_kids_allow">Разрешить (родители)</string>
+    <string name="browser_kids_pin">Родительский PIN, чтобы разрешить этот сайт</string>
+    <string name="browser_insecure">Не защищено · %1$s</string>
+    <string name="browser_ssl_error">%1$s: недействительный сертификат, страница заблокирована</string>
+    <string name="browser_send_phone">Отправить на телефон</string>
+    <string name="browser_send_phone_msg">Наведите камеру телефона на код, чтобы открыть %1$s на нём.</string>
+    <string name="browser_send_phone_none">Сначала откройте страницу</string>
+    <string name="browser_send_phone_long">Этот адрес слишком длинный для кода</string>
 </resources>

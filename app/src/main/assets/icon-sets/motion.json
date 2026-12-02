@@ -4,6 +4,11 @@
   "px": 0.457,
   "py": 0.568
  },
+ "jewel/alarm": {
+  "m": "wiggle",
+  "px": 0.499,
+  "py": 0.248
+ },
  "jewel/all-apps": {
   "m": "pulse",
   "px": 0.499,
@@ -14,6 +19,11 @@
   "px": 0.665,
   "py": 0.298
  },
+ "jewel/browser": {
+  "m": "nudge",
+  "px": 0.715,
+  "py": 0.758
+ },
  "jewel/continue": {
   "m": "nudge",
   "px": 0.532,
@@ -23,6 +33,16 @@
   "m": "twinkle",
   "px": 0.499,
   "py": 0.378
+ },
+ "jewel/help": {
+  "m": "pulse",
+  "px": 0.499,
+  "py": 0.768
+ },
+ "jewel/home": {
+  "m": "bob",
+  "px": 0.749,
+  "py": 0.098
  },
  "jewel/hub": {
   "m": "wiggle",
@@ -59,6 +79,11 @@
   "px": 0.499,
   "py": 0.338
  },
+ "jewel/quick-panel": {
+  "m": "pulse",
+  "px": 0.657,
+  "py": 0.348
+ },
  "jewel/radio": {
   "m": "swing",
   "px": 0.474,
@@ -68,6 +93,11 @@
   "m": "bob",
   "px": 0.582,
   "py": 0.388
+ },
+ "jewel/settings": {
+  "m": "spin",
+  "px": 0.499,
+  "py": 0.498
  },
  "jewel/sleep": {
   "m": "twinkle",
@@ -79,6 +109,16 @@
   "px": 0.499,
   "py": 0.448
  },
+ "jewel/tools": {
+  "m": "wiggle",
+  "px": 0.478,
+  "py": 0.473
+ },
+ "jewel/tune": {
+  "m": "nudge",
+  "px": 0.649,
+  "py": 0.498
+ },
  "jewel/tv": {
   "m": "twinkle",
   "px": 0.303,
@@ -88,6 +128,11 @@
   "m": "twinkle",
   "px": 0.303,
   "py": 0.478
+ },
+ "jewel/weather": {
+  "m": "spin",
+  "px": 0.315,
+  "py": 0.338
  },
  "photoreal/addons": {
   "m": "wiggle",

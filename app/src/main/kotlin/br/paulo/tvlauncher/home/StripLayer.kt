@@ -269,7 +269,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             icone.animate().translationX(0f).scaleX(1f).scaleY(1f).setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo).start()
             for (t in listOf(nome, barrinha, desc)) {
                 t.animate().cancel(); t.alpha = 0f; t.translationY = dp(6f * direcao)
-                t.animate().alpha(1f).translationY(0f).setStartDelay(StripHome.MS_VOO / 2).setDuration(StripHome.MS_VOO / 2 + 80).setInterpolator(curvaVoo)
+                t.animate().alpha(1f).translationY(0f).setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo)
                     .withEndAction { t.animate().setStartDelay(0) }.start()
             }
         } else if (!linhaAnimando) {
@@ -342,8 +342,8 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
                 val atraso = StripHome.ESCALONA_MS * (col - ini)
                 if (visivel) {
                     k.raiz.animate().translationY(ty).alpha(1f).setStartDelay(atraso)
-                        .setDuration(StripHome.MS).setInterpolator(curva).withEndAction { k.raiz.animate().setStartDelay(0) }.start()
-                    k.fora?.let { f -> f.animate().translationY(fy).alpha(1f).setStartDelay(atraso).setDuration(StripHome.MS).setInterpolator(curva)
+                        .setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo).withEndAction { k.raiz.animate().setStartDelay(0) }.start()
+                    k.fora?.let { f -> f.animate().translationY(fy).alpha(1f).setStartDelay(atraso).setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo)
                         .withEndAction { f.animate().setStartDelay(0) }.start() }
                 } else k.raiz.translationY = ty
             }
@@ -365,7 +365,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             anel.animate().cancel()
             if (anima && !mundoNovo) anel.animate().translationX(ax).translationY(ay).alpha(ligado).setDuration(StripHome.MS).setInterpolator(curva).start()
             else { anel.translationX = ax; anel.translationY = ay; anel.alpha = if (anima && mundoNovo) 0f else ligado
-                if (anima && mundoNovo && ligado > 0f) anel.animate().alpha(1f).setStartDelay(StripHome.ESCALONA_MS * (sCol - ini)).setDuration(StripHome.MS)
+                if (anima && mundoNovo && ligado > 0f) anel.animate().alpha(1f).setStartDelay(StripHome.ESCALONA_MS * (sCol - ini)).setDuration(StripHome.MS_VOO)
                     .withEndAction { anel.animate().setStartDelay(0) }.start() }
         }
         // placa de vidro atrás dos visíveis

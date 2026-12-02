@@ -52,4 +52,9 @@
     <string name="pod_busca_fora">Hledání podcastů neodpovídá. Zkuste to později.</string>
     <string name="pod_busca_rede">Bez internetu. Zkontrolujte připojení televize.</string>
     <string name="tx_falhou_det">Text této epizody se nepodařilo vytvořit. Zkuste to později.</string>
+    <string name="pod_e_endereco">neplatná adresa</string>
+    <string name="pod_e_servidor">server odpověděl %1$d</string>
+    <string name="pod_e_nao_feed">nejde o kanál podcastu</string>
+    <string name="pod_e_rede">připojení selhalo</string>
+    <string name="pod_e_limite">limit %1$d podcastů</string>
 </resources>

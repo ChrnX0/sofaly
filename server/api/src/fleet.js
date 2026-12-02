@@ -7,6 +7,10 @@
 // cada dia, então não dá para seguir uma casa ao longo dos dias. Linhas cruas apagam em [KEEP_DAYS] dias.
 // O resumo (só com o REPORTS_TOKEN) mostra um grupo apenas quando ele aparece em [minHomes] casas: começa em 1 (só a TV
 // do Paulo testa) e sobe sozinho com a frota, até 5. FLEET_MIN_HOMES (variável) força outro número.
+// Casas = redes (proposta 2A, 02/12/2026): o código é a TV que inventa, então uma pessoa com vários IPv6 virava "5 casas".
+// Agora cada pacote leva o hash da rede (/24 no IPv4, /48 no IPv6) com um sal sorteado por dia e jogado fora no dia
+// seguinte (fleetStore.js): no mesmo dia a rede conta uma casa só e manda no máximo [MAX_CODES_PER_NET] códigos; depois,
+// nem nós voltamos do hash à rede. O IP não fica guardado. Banco cheio apaga o dia mais antigo em vez de recusar.
 // Rotas: POST /v1/community/cases (pública, opt-in na TV)   GET /v1/community/cases/summary (Bearer REPORTS_TOKEN)
 
 import { sameToken } from './reports.js';
@@ -22,6 +26,8 @@ export const DAY_MS = 86_400_000;
 export const MAX_MIN_HOMES = 5;
 /** Uma casa a mais no limiar para cada tantas TVs ativas: 1 TV = 1; 100+ TVs = 5. */
 export const HOMES_PER_STEP = 20;
+/** Códigos (TVs) diferentes aceitos da mesma rede num dia: uma casa com 3 TVs passa; uma fazenda de códigos, não. */
+export const MAX_CODES_PER_NET = 3;
 
 // Listas fechadas. O nome vai no banco: só acrescentar, nunca renomear.
 export const TYPES = new Set(['NO_EFFECT', 'ERROR', 'CRASH', 'SLOW', 'ACCESS_LOST', 'PERMISSION_LOST', 'INCOHERENT', 'SCREEN_BROKEN']);
@@ -55,9 +61,12 @@ const isObj = (o) => o !== null && typeof o === 'object' && !Array.isArray(o);
 /** Só as chaves permitidas; qualquer outra recusa o pacote inteiro (nada "a mais" passa calado). */
 const onlyKeys = (o, allowed) => isObj(o) && Object.keys(o).every((k) => allowed.includes(k));
 const intIn = (v, lo, hi) => Number.isSafeInteger(v) && v >= lo && v <= hi;
+/** Texto ou ausente. RegExp.test converte array em texto: ["abc"] passava e o SQL quebrava com 500 (caça 02/12/2026). */
+const textOrNone = (v) => v === undefined || typeof v === 'string';
 
 function cleanDevice(d) {
   if (!onlyKeys(d, ['maker', 'model', 'platform', 'sdk', 'abi', 'ram', 'disk'])) return null;
+  if (!textOrNone(d.maker) || !textOrNone(d.model)) return null;
   if (!DEVICE_TEXT.test(d.maker ?? '') || !DEVICE_TEXT.test(d.model ?? '')) return null;
   if (!PLATFORM.has(d.platform) || !ABI.has(d.abi)) return null;
   // sdk, ram e disk saíram do pacote da TV (#541: o texto do consentimento não os promete); os pacotes antigos ainda os têm.
@@ -98,13 +107,29 @@ function cleanCase(c) {
 /** O pacote do dia conferido, ou null (400). Puro: fleet.test.js. */
 export function cleanPacket(o) {
   if (!onlyKeys(o, ['v', 'code', 'app', 'device', 'cases'])) return null;
-  if (o.v !== VERSION || !CODE.test(o.code ?? '') || !intIn(o.app, 1, 99_999_999)) return null;
+  if (o.v !== VERSION || typeof o.code !== 'string' || !CODE.test(o.code) || !intIn(o.app, 1, 99_999_999)) return null;
   const device = cleanDevice(o.device);
   if (!device) return null;
   if (!Array.isArray(o.cases) || o.cases.length > MAX_CASES) return null;
   const cases = o.cases.map(cleanCase);
   if (cases.includes(null)) return null;
   return { code: o.code, app: o.app, device, cases };
+}
+
+/**
+ * A rede de um IP para contar casas: IPv4 vira /24, IPv6 vira /48 (um /48 custa bem mais que um /64). IPv4 dentro de
+ * IPv6 (::ffff:1.2.3.4) conta como IPv4. Sem IP: "none". Puro (fleetStore.test.js).
+ */
+export function netPrefix(ip) {
+  if (!ip) return 'none';
+  const v4 = /(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.\d{1,3}$/.exec(ip);
+  if (v4) return `${v4[1]}.${v4[2]}.${v4[3]}.0/24`;
+  if (!ip.includes(':')) return 'none';
+  const [head, tail = ''] = ip.toLowerCase().split('::');
+  const a = head ? head.split(':') : [];
+  const b = tail ? tail.split(':') : [];
+  const full = [...a, ...Array(Math.max(0, 8 - a.length - b.length)).fill('0'), ...b];
+  return full.slice(0, 3).map((x) => (x || '0').replace(/^0+(?=.)/, '')).join(':') + '::/48';
 }
 
 /** O grupo de um caso: o que define "o mesmo problema". */
@@ -123,13 +148,14 @@ export function minHomes(activeHomes, forced) {
 /**
  * O resumo: [rows] = {day, code, device, app, c} (c = caso limpo). Devolve os grupos com [k]+ casas, com o placar de cada
  * ferramenta e os aparelhos onde aconteceu (um aparelho só aparece pelo nome com [k]+ casas; senão vira "other").
- * Casas de um grupo = o maior número de códigos diferentes num mesmo dia (o código troca a cada dia, então somar dias
- * contaria a mesma casa várias vezes; o maior dia nunca conta a mais).
+ * Casas de um grupo = o maior número de redes diferentes num mesmo dia (o hash da rede e o código trocam a cada dia,
+ * então somar dias contaria a mesma casa várias vezes; o maior dia nunca conta a mais). Linha de antes do 2A, sem
+ * [net]: vale o código.
  */
 export function summarize(rows, k) {
   const daily = (list) => {
     const by = new Map();
-    for (const r of list) { if (!by.has(r.day)) by.set(r.day, new Set()); by.get(r.day).add(r.code); }
+    for (const r of list) { if (!by.has(r.day)) by.set(r.day, new Set()); by.get(r.day).add(r.net || r.code); }
     return Math.max(0, ...[...by.values()].map((s) => s.size));
   };
   const groups = new Map();
@@ -187,7 +213,7 @@ export async function handleFleetPost(req, env, { ip, take = async () => true })
   const p = cleanPacket(o);
   if (!p) return json({ error: 'packet' }, 400);
   if (!(await take('fleet'))) return json({ error: 'slow down' }, 429);
-  return json(await store(env).add(p, Date.now()));
+  return json(await store(env).add(p, Date.now(), netPrefix(ip)));
 }
 
 export async function handleFleetSummary(req, env) {

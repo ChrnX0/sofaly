@@ -540,8 +540,7 @@
     <string name="rede_smb_titulo">Folder udostępniony</string>
     <string name="rede_smb_explica">Adres jak w Windows: \\\\serwer\\folder (np. \\\\192.168.0.10\\Filmy). Pusta nazwa użytkownika i hasło = gość.</string>
     <string name="rede_smb_endereco">\\\\serwer\\folder</string>
-    <string name="rede_smb_endereco_erro">Brak serwera lub folderu (np. \\\
-AS\\Filmy).</string>
+    <string name="rede_smb_endereco_erro">Brak serwera lub folderu (np. \\\\NAS\\Filmy).</string>
     <string name="rede_smb_usuario">Nazwa użytkownika (opcjonalnie)</string>
     <string name="rede_smb_senha">Hasło (opcjonalnie)</string>
     <string name="rede_jf_explica">Adres serwera %1$s (np. 192.168.0.10 lub nas:8096), nazwa użytkownika i hasło. Hasło nie jest przechowywane na telewizorze.</string>

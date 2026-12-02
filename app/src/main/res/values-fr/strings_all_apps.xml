@@ -40,4 +40,11 @@
     <string name="aa_unfreezing">Dégel de %1$s…</string>
     <string name="aa_unfreeze_failed">Impossible de dégeler %1$s : %2$s</string>
     <string name="aa_move_auto">Automatique</string>
+    <string name="mo_nao_encontrado">application introuvable</string>
+    <string name="mo_protegido">le système ou le launcher en dépend</string>
+    <string name="mo_wifi">elle a créé le réseau Wi-Fi enregistré de la maison, la masquer supprimerait le réseau</string>
+    <string name="mo_sem_dono">le launcher n\'est pas propriétaire de la TV (Device Owner)</string>
+    <string name="mo_sem_dono_shell">nécessite Device Owner ou le shell du launcher associé</string>
+    <string name="mo_sem_resposta">Android n\'a pas répondu</string>
+    <string name="mo_recusou">Android a refusé</string>
 </resources>

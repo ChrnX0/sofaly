@@ -52,4 +52,9 @@
     <string name="pod_busca_fora">팟캐스트 검색이 응답하지 않습니다. 나중에 다시 시도하세요.</string>
     <string name="pod_busca_rede">인터넷이 없습니다. TV 연결을 확인하세요.</string>
     <string name="tx_falhou_det">이 에피소드의 텍스트를 만들 수 없습니다. 나중에 다시 시도하세요.</string>
+    <string name="pod_e_endereco">잘못된 주소</string>
+    <string name="pod_e_servidor">서버 응답: %1$d</string>
+    <string name="pod_e_nao_feed">팟캐스트 피드가 아닙니다</string>
+    <string name="pod_e_rede">연결에 실패했습니다</string>
+    <string name="pod_e_limite">팟캐스트는 최대 %1$d개입니다</string>
 </resources>
