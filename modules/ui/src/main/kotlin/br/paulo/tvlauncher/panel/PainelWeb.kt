@@ -12,7 +12,6 @@ import android.os.Looper
 import android.os.Process
 import android.util.Log
 import br.paulo.tvlauncher.AvisoTv
-import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.Compartilhar
 import br.paulo.tvlauncher.ConectarClaudeActivity
 import br.paulo.tvlauncher.Config
@@ -20,10 +19,8 @@ import br.paulo.tvlauncher.CuidarDeLongeTv
 import br.paulo.tvlauncher.Gatilhos
 import br.paulo.tvlauncher.LoginGoogle
 import br.paulo.tvlauncher.PainelApps
-import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.network.HomeLan
 import br.paulo.tvlauncher.resources.R
-import br.paulo.tvlauncher.VodActivity
 import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.backup.BackupAutomatico
 import br.paulo.tvlauncher.backup.BackupCompleto
@@ -32,12 +29,10 @@ import br.paulo.tvlauncher.backup.DriveBackup
 import br.paulo.tvlauncher.backup.MudarDeTv
 import br.paulo.tvlauncher.backup.MudarDeTvRegras
 import br.paulo.tvlauncher.family.FotoPerfil
-import br.paulo.tvlauncher.family.LocalProfileCleanup
 import br.paulo.tvlauncher.family.LocalProfileStore
 import br.paulo.tvlauncher.family.LocalProfiles
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.Perfil
-import br.paulo.tvlauncher.family.PerfilCriancaTv
 import br.paulo.tvlauncher.family.Recado
 import br.paulo.tvlauncher.home.MenuApp
 import br.paulo.tvlauncher.mcp.ChaveAcesso
@@ -48,8 +43,6 @@ import br.paulo.tvlauncher.observer.ObserverStore
 import br.paulo.tvlauncher.observer.SofyMotion
 import br.paulo.tvlauncher.observer.SofyTv
 import br.paulo.tvlauncher.observer.SofyVoice
-import br.paulo.tvlauncher.player.PlayerArmazem
-import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.ServicosContas
 import br.paulo.tvlauncher.player.ServicosFilmes
 import br.paulo.tvlauncher.privilege.Confirmacoes
@@ -1536,187 +1529,6 @@ object PainelWeb {
         PainelArmazem.registrar(app, ip, "instalar $quem", r.motivo ?: "ok")
         r.motivo?.let { return erro(409, it) }
         return json(200, JSONObject().put("ok", true).put("pacote", r.pacote).put("nome", r.nome).put("versao", r.versao))
-    }
-
-    // ---------------------------------------------------------------- fase 2: arquivos
-
-    /** Sem o "acesso a todos os arquivos", tenta se conceder pelo shell; se não der, a resposta de erro pronta. */
-    private fun semAcesso(): Resposta? =
-        if (PainelArquivos.garantirAcesso(app)) null
-        else erro(503, "o launcher ainda não tem acesso à memória interna, e o shell dele não respondeu para conceder. " +
-            "Confira se a depuração sem fio está ligada na TV e tente de novo.")
-
-    private fun baixarArquivo(req: Requisicao, ip: String): Resposta {
-        semAcesso()?.let { return it }
-        val f = PainelArquivos.paraBaixar(req.consulta["caminho"])
-        if (req.consulta["ver"] == "1") {
-            // Prévia dentro do painel: só tipos da lista fechada, e com CSP "sandbox" por cima (mesmo que um arquivo
-            // mentisse a extensão, o navegador o trataria como de outra origem, sem cookie nem script).
-            val tipo = PainelHttp.tipoPrevia(f.name) ?: return erro(415, "esse tipo de arquivo não tem prévia: baixe para abrir")
-            // Registra a prévia como um download (é o arquivo saindo da TV), uma vez: os pedaços seguintes de um vídeo
-            // (Range que não começa no 0) não enchem o registro.
-            val range = req.cabecalho("range")
-            if (range == null || range.replace(" ", "").startsWith("bytes=0-")) PainelArmazem.registrar(app, ip, "ver ${f.name.take(80)}", "ok")
-            return Resposta(200, tipo, ByteArray(0), mapOf(
-                "Content-Disposition" to PainelHttp.nomeParaBaixar(f.name).replaceFirst("attachment", "inline"),
-                "Content-Security-Policy" to "sandbox; default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'"),
-                arquivo = f, range = range)
-        }
-        PainelArmazem.registrar(app, ip, "baixar ${f.name.take(80)}", "ok")
-        return Resposta(200, "application/octet-stream", ByteArray(0),
-            mapOf("Content-Disposition" to PainelHttp.nomeParaBaixar(f.name)), arquivo = f)
-    }
-
-    private fun enviarArquivo(req: Requisicao, token: String?, ip: String): Resposta {
-        // Substituir apaga o arquivo antigo: pede o PIN de novo, como apagar (revisão 09/11/2026). Antes de ler o corpo.
-        if (req.consulta["substituir"] == "1" && !sessoes.elevada(token)) return precisaPin()
-        semAcesso()?.let { return it }
-        val nome = req.consulta["nome"]
-        val f = PainelArquivos.receber(app, req.consulta["pasta"], nome, req.tamanho,
-            req.consulta["substituir"] == "1", req.fluxoCorpo())
-        PainelArmazem.registrar(app, ip, "enviar ${f.name.take(80)} (${req.tamanho / 1024} KB)", "ok")
-        return json(200, JSONObject().put("ok", true).put("livre", PainelArquivos.livre()))
-    }
-
-    private fun criarPasta(req: Requisicao, ip: String): Resposta {
-        semAcesso()?.let { return it }
-        val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-        PainelArquivos.criarPasta(o.optString("pasta"), o.optString("nome"))
-        PainelArmazem.registrar(app, ip, "nova pasta ${o.optString("nome").take(80)}", "ok")
-        return json(200, JSONObject().put("ok", true))
-    }
-
-    /**
-     * Ideia 17 (estudo global 20/11): toca na TV um vídeo ou música que está nos arquivos dela (o painel manda logo
-     * depois de enviar o que a pessoa arrastou). Por quê: mostrar o vídeo da viagem era copiar para a TV e procurar o
-     * arquivo com a cruz. Como: só arquivo de vídeo/áudio da lista de prévia, aberto no nosso player (VodActivity),
-     * pelo mesmo caminho file:///storage/ que a TV já aceita para pendrive (Pastas.arquivoLocalPermitido).
-     */
-    private fun tocarArquivo(req: Requisicao, ip: String): Resposta {
-        semAcesso()?.let { return it }
-        val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-        val f = PainelArquivos.paraBaixar(o.optString("caminho"))
-        val tipo = PainelHttp.tipoPrevia(f.name) ?: return erro(415, "esse tipo de arquivo não toca na TV")
-        if (!tipo.startsWith("video/") && !tipo.startsWith("audio/")) return erro(415, "só vídeo ou música tocam na TV; foto vai como recado")
-        val url = android.net.Uri.fromFile(f).toString()
-        if (!Pastas.arquivoLocalPermitido(url)) return erro(403, "esse lugar não pode ser tocado")
-        AutoDesligar.atividade()
-        VodActivity.abrirUrlEm(app, url, f.nameWithoutExtension, -1L)   // -1 = continua de onde parou (revisor 26/11)
-        PainelArmazem.registrar(app, ip, "tocar na TV ${f.name.take(80)}", "ok")
-        return json(200, JSONObject().put("ok", true))
-    }
-
-    /** Renomear e mover são a mesma coisa (um rename): não apagam nada, então não pedem o PIN de novo. */
-    private fun moverArquivo(req: Requisicao, ip: String): Resposta {
-        semAcesso()?.let { return it }
-        val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-        val de = o.optString("caminho")
-        val novo = PainelArquivos.mover(app, de, o.optString("pasta"), o.optString("nome"))
-        PainelArmazem.registrar(app, ip, "mover ${de.take(100)} -> ${novo.take(100)}", "ok")
-        return json(200, JSONObject().put("ok", true).put("caminho", novo))
-    }
-
-    private fun apagarArquivo(req: Requisicao, token: String?, ip: String): Resposta {
-        if (!sessoes.elevada(token)) return precisaPin()
-        semAcesso()?.let { return it }
-        val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-        val caminho = o.optString("caminho")
-        val n = PainelArquivos.apagar(app, caminho)
-        PainelArmazem.registrar(app, ip, "apagar ${caminho.take(120)}", "ok, $n item(ns)")
-        return json(200, JSONObject().put("ok", true).put("apagados", n))
-    }
-
-    // ---------------------------------------------------------------- TV ao vivo (player universal)
-
-    private fun tvContas(): JSONObject {
-        val lista = JSONArray()
-        for (f in PlayerArmazem.fontes(app)) lista.put(JSONObject().put("id", f.id).put("nome", f.nome).put("tipo", f.tipo)
-            .put("servidor", f.servidorVisivel).put("temGuia", f.guia.isNotEmpty()).put("temGuiaExtra", f.guiaExtra.isNotEmpty()).put("reservas", f.reservas.size))
-        // "existe": false na versão da Play enxuta (PlayPolicy.Power.LIVE_TV_LISTS): o painel esconde a seção.
-        return JSONObject().put("contas", lista).put("maximo", 8)
-            .put("existe", PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, BuildConfig.PLAY))
-    }
-
-    private fun tvAdicionar(req: Requisicao, token: String?, ip: String): Resposta {
-        if (!sessoes.elevada(token)) return precisaPin()
-        val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-        val r = PlayerArmazem.adicionar(app, o.optString("nome"), o.optString("tipo"), o.optString("endereco"),
-            o.optString("usuario"), o.optString("senha"), o.optString("guia"), o.optString("reservas").take(600), o.optString("guiaExtra"))
-        val f = r.getOrElse {
-            PainelArmazem.registrar(app, ip, "TV: cadastrar conta", "recusada")
-            return erro(400, it.message ?: "dados inválidos")
-        }
-        // No registro vai só o servidor visível (sem usuário, senha nem caminho do link).
-        PainelArmazem.registrar(app, ip, "TV: cadastrar conta ${f.nome} (${f.servidorVisivel})", "ok")
-        return json(200, JSONObject().put("ok", true).put("id", f.id))
-    }
-
-    /**
-     * Cria um perfil local (pessoa sem conta Google) pelo painel, com as travas da TV (PanelProfiles.pedidoCriarPerfil):
-     * modo visita não cria; perfil de criança ativo ou a HOME trancada (chave PIN_HOME) pedem o PIN de novo. O nome
-     * passa pelo Perfil.limparNome; o id sai do LocalProfileStore (nunca do navegador).
-     */
-    private fun perfilCriar(req: Requisicao, token: String?, ip: String): Resposta {
-        val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-        val gate = LocalProfiles.createGate(
-            visita = ModoVisita.ativo(app),
-            criancaAtiva = PerfilCriancaTv.eCrianca(app, Perfil.ativa(app)),
-            homeTrancada = Extras.ligado(app, Extras.Chave.PIN_HOME),
-            temPin = PainelArmazem.temPin(app))
-        val pedido = PanelProfiles.pedidoCriarPerfil(Perfil.limparNome(o.optString("nome")), gate, sessoes.elevada(token),
-            Perfil.contas(app).size, LocalProfileStore.list(app).size)
-        val nome = when (pedido) {
-            is PanelProfiles.PedidoPerfil.Ok -> pedido.valor
-            is PanelProfiles.PedidoPerfil.Recusa -> return erro(pedido.codigo, pedido.motivo)
-            PanelProfiles.PedidoPerfil.PrecisaPin -> return precisaPin()
-        }
-        val id = LocalProfileStore.add(app, nome) ?: return erro(500, "não consegui criar o perfil")
-        PainelArmazem.registrar(app, ip, "criar perfil", "ok")   // sem o nome no registro
-        return json(200, JSONObject().put("ok", true).put("conta", id).put("nome", Perfil.nome(app, id)))
-    }
-
-    /**
-     * Apaga um perfil local pelo painel: sessão elevada (o PIN de novo, como o [tvApagar]) e só id local desta TV
-     * (PanelProfiles.pedidoApagarPerfil; conta Google nunca). O resto é o mesmo apagar da TV (LocalProfileCleanup: acerta
-     * o perfil ativo e o modo criança, tira do registro e limpa os dados do perfil fora da tela).
-     */
-    private fun perfilApagar(req: Requisicao, token: String?, ip: String): Resposta {
-        if (!sessoes.elevada(token)) return precisaPin()
-        val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-        val id = when (val pedido = PanelProfiles.pedidoApagarPerfil(o.optString("conta"), Perfil.perfis(app), elevada = true)) {
-            is PanelProfiles.PedidoPerfil.Ok -> pedido.valor
-            is PanelProfiles.PedidoPerfil.Recusa -> return erro(pedido.codigo, pedido.motivo)
-            PanelProfiles.PedidoPerfil.PrecisaPin -> return precisaPin()
-        }
-        if (!LocalProfileCleanup.run(app, id)) return erro(500, "não consegui apagar o perfil")
-        PainelArmazem.registrar(app, ip, "apagar perfil", "ok")
-        return json(200, JSONObject().put("ok", true))
-    }
-
-    private fun tvApagar(req: Requisicao, token: String?, ip: String): Resposta {
-        if (!sessoes.elevada(token)) return precisaPin()
-        val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-        val id = o.optString("id")
-        val nome = PlayerArmazem.fontes(app).firstOrNull { it.id == id }?.nome ?: return erro(404, "conta não encontrada")
-        if (!PlayerArmazem.apagar(app, id)) return erro(500, "não consegui apagar")
-        PainelArmazem.registrar(app, ip, "TV: apagar conta $nome", "ok")
-        return json(200, JSONObject().put("ok", true))
-    }
-
-    /** Baixa de novo a lista (e o guia) de todas as contas e conta o que veio: é o teste de que a conta funciona. */
-    private fun tvCarregar(ip: String): Resposta {
-        val inicio = System.currentTimeMillis()
-        val porConta = JSONArray()
-        for (f in PlayerArmazem.fontes(app)) {
-            porConta.put(JSONObject().put("id", f.id).put("canais", PlayerCarga.canaisDaFonte(app, f, forcar = true).size))
-        }
-        val canais = PlayerCarga.canais(app)
-        val guia = PlayerCarga.guia(app, canais, forcar = true)
-        // Uma consulta só ao guia (quais canais têm programa agora) e solta o banco logo: antes era uma consulta por canal.
-        val comGuia = guia.comProgramaAgora(System.currentTimeMillis()).let { no -> canais.count { it.guiaId in no } }.also { guia.fechar() }
-        PainelArmazem.registrar(app, ip, "TV: recarregar contas", "ok")
-        return json(200, JSONObject().put("contas", porConta).put("canais", canais.size).put("comGuia", comGuia)
-            .put("ms", System.currentTimeMillis() - inicio))
     }
 
     // ---------------------------------------------------------------- bloco C: tela, controle, ações de app
