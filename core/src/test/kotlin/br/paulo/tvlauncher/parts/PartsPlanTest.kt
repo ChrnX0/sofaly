@@ -74,24 +74,47 @@ class PartsPlanTest {
         assertNull(PartsPlan.parse(JSONObject().put("versionCode", 1).put("files", JSONArray()).toString()))
     }
 
-    /** Parte de um Release mais novo (ffmpeg): fica de fora e o resto do plano sai igual, para as duas arquiteturas. */
-    @Test fun unknownPartFromANewerReleaseIsSkipped() {
-        val com = full().apply {
-            getJSONArray("files").put(entry("part-ffmpeg.apk", "ffmpeg"))
-                .put(entry("part-ffmpeg-arm64_v8a.apk", "ffmpeg", "arm64-v8a"))
-                .put(entry("part-ffmpeg-armeabi_v7a.apk", "ffmpeg", "armeabi-v7a"))
-        }
-        val novo = PartsPlan.parse(com.toString())!!
+    /** As 3 entradas de uma parte nova (ffmpeg), com a marca de sob demanda que o parts-publish.py escreve (ou sem). */
+    private fun ffmpeg(onDemand: Any?) = listOf(entry("part-ffmpeg.apk", "ffmpeg"), entry("part-ffmpeg-arm64_v8a.apk", "ffmpeg", "arm64-v8a"),
+        entry("part-ffmpeg-armeabi_v7a.apk", "ffmpeg", "armeabi-v7a")).onEach { if (onDemand != null) it.put("onDemand", onDemand) }
+
+    private fun com(extra: List<JSONObject>) = full().apply { extra.forEach { getJSONArray("files").put(it) } }.toString()
+
+    /** Parte sob demanda de um Release mais novo: fica de fora e o resto do plano sai igual, para as duas arquiteturas. */
+    @Test fun unknownOnDemandPartFromANewerReleaseIsSkipped() {
+        val novo = PartsPlan.parse(com(ffmpeg(true)))!!
         val velho = PartsPlan.parse(full().toString())!!
         assertEquals(velho, novo)
         for (abi in PartsPlan.ABIS) for (partes in listOf(emptySet(), setOf("translate"), setOf("tunnel"), setOf("translate", "tunnel")))
             assertEquals(PartsPlan.files(velho, abi, partes), PartsPlan.files(novo, abi, partes))
         assertNull(PartsPlan.files(novo, "arm64-v8a", setOf("ffmpeg")))   // pedir a parte desconhecida continua sem plano
         // A entrada desconhecida ainda passa pelas conferências: nome repetido ou sha estranho derrubam o índice.
-        assertNull(PartsPlan.parse(full().apply { getJSONArray("files").put(entry("part-base.apk", "ffmpeg")) }.toString()))
-        assertNull(PartsPlan.parse(full().apply { getJSONArray("files").put(entry("part-f.apk", "ffmpeg").put("sha256", "zz")) }.toString()))
+        assertNull(PartsPlan.parse(full().apply { getJSONArray("files").put(entry("part-base.apk", "ffmpeg").put("onDemand", true)) }.toString()))
+        assertNull(PartsPlan.parse(full().apply { getJSONArray("files").put(entry("part-f.apk", "ffmpeg").put("sha256", "zz").put("onDemand", true)) }.toString()))
         // Só partes desconhecidas: sem plano (o APK cheio vale).
-        assertNull(PartsPlan.parse(JSONObject().put("versionCode", 1).put("files", JSONArray().put(entry("part-f.apk", "ffmpeg"))).toString()))
+        assertNull(PartsPlan.parse(JSONObject().put("versionCode", 1).put("files", JSONArray(ffmpeg(true))).toString()))
+        // A marca nas partes conhecidas não muda nada.
+        assertEquals(velho, PartsPlan.parse(full().apply { val a = getJSONArray("files"); for (k in 0 until a.length()) a.getJSONObject(k).put("onDemand", false) }.toString()))
+    }
+
+    /**
+     * Parte nova SEM a marca de sob demanda (ou com false, ou marcada só em parte das entradas): a base nova pode
+     * precisar dela para abrir, então nada de partes; a TV leva o APK cheio (que traz tudo).
+     */
+    @Test fun unknownPartWithoutOnDemandMarkMeansFullApk() {
+        assertNull(PartsPlan.parse(com(ffmpeg(null))))
+        assertNull(PartsPlan.parse(com(ffmpeg(false))))
+        assertNull(PartsPlan.parse(com(ffmpeg("true"))))   // só o booleano vale
+        assertNull(PartsPlan.parse(com(ffmpeg(1))))
+        assertNull(PartsPlan.parse(com(ffmpeg(true).take(2) + ffmpeg(null).drop(2))))
+    }
+
+    /** Parte instalada que esta versão não conhece (voltou-se a uma versão velha): o Atualizador leva o APK cheio. */
+    @Test fun unknownInstalledPartIsDetected() {
+        assertEquals(false, PartsPlan.hasUnknown(emptyList()))
+        assertEquals(false, PartsPlan.hasUnknown(listOf("config.arm64_v8a", "translate", "tunnel", "translate.config.arm64_v8a", "tunnel.config.armeabi_v7a")))
+        assertEquals(true, PartsPlan.hasUnknown(listOf("config.arm64_v8a", "ffmpeg")))
+        assertEquals(true, PartsPlan.hasUnknown(listOf("translate", "ffmpeg.config.arm64_v8a")))
     }
 
     @Test fun keepsInstalledPartsAndAddsThoseInUse() {

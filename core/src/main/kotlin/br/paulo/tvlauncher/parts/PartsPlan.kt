@@ -34,24 +34,30 @@ object PartsPlan {
 
     /**
      * Lê o índice; null se qualquer entrada for estranha (nome, nome de parte, arquitetura, sha, tamanho) ou repetida.
-     * Parte que esta versão não conhece (de um Release mais novo, ex.: ffmpeg) é deixada de fora, não derruba o índice:
-     * antes, qualquer parte nova mandava toda TV com o leitor velho de volta ao APK cheio (refatoração G, 02/12/2026).
-     * Por isso toda parte nova precisa ser sob demanda de verdade: o app novo tem de abrir sem ela (como translate e tunnel).
+     * Parte que esta versão não conhece (de um Release mais novo, ex.: ffmpeg) é deixada de fora, sem derrubar o índice,
+     * SÓ quando todas as entradas dela dizem `"onDemand": true` (o parts-publish.py escreve isso a partir do
+     * `<dist:on-demand/>` do manifesto da parte): o app novo abre sem ela. Parte desconhecida sem essa marca (ou com
+     * false) = null, e a TV leva o APK cheio: instalar a base sem uma parte de que ela precisa derrubaria o launcher a
+     * cada abertura. Antes de 02/12/2026 qualquer parte nova mandava toda TV com o leitor velho ao APK cheio.
      */
     fun parse(text: String): Index? = try {
+        var sobDemanda: Set<File> = emptySet()
         val o = JSONObject(text)
         val code = o.getLong("versionCode")
         val arr = o.getJSONArray("files")
         val files = (0 until arr.length()).map { i ->
             val f = arr.getJSONObject(i)
-            File(f.getString("name"), f.getString("split"), f.optString("abi", ""), f.getString("sha256").lowercase(), f.getLong("size"))
-        }
+            val file = File(f.getString("name"), f.getString("split"), f.optString("abi", ""), f.getString("sha256").lowercase(), f.getLong("size"))
+            // Só o valor booleano true marca a parte como sob demanda (o texto "true" ou 1 não valem).
+            file to (f.opt("onDemand") == true)
+        }.let { lidos -> lidos.map { it.first }.also { sobDemanda = lidos.filter { it.second }.map { it.first }.toSet() } }
         val ok = code > 0 && files.isNotEmpty() && files.all {
             NOME.matches(it.name) && PARTE.matches(it.split) && (it.abi.isEmpty() || it.abi in ABIS) && SHA.matches(it.sha256) &&
                 it.size in 1..MAX_SIZE
         } && files.map { it.name }.toSet().size == files.size && files.map { it.split to it.abi }.toSet().size == files.size
+        val desconhecidas = files.filter { it.split !in KNOWN }
         val conhecidas = files.filter { it.split in KNOWN }
-        if (ok && conhecidas.isNotEmpty()) Index(code, conhecidas) else null
+        if (ok && conhecidas.isNotEmpty() && desconhecidas.all { it in sobDemanda }) Index(code, conhecidas) else null
     } catch (_: Exception) { null }
 
     /**
@@ -77,6 +83,15 @@ object PartsPlan {
      */
     fun keep(installedSplits: Collection<String>, inUse: Set<String>): Set<String> =
         (installedSplits.filter { it in KNOWN && it != BASE } + inUse.filter { it in KNOWN && it != BASE }).toSortedSet()
+
+    /**
+     * true se a TV tem instalada uma parte que esta versão não conhece (veio de uma versão mais nova, e alguém voltou a
+     * uma mais velha por `commit=`). [keep] a deixaria de fora e o Android a apagaria na atualização por partes; o
+     * Atualizador leva então o APK cheio, que traz tudo. Split de arquitetura conta pela parte dona: "config.arm64_v8a"
+     * é da base, "translate.config.arm64_v8a" é do translate.
+     */
+    fun hasUnknown(installedSplits: Collection<String>): Boolean =
+        installedSplits.any { !it.startsWith("config.") && it.substringBefore(".config.") !in KNOWN }
 
     /** Arquitetura do processo, no nome que o bundletool usa nas pastas ("armeabi-v7a" / "arm64-v8a"). */
     fun abi(is64: Boolean): String = if (is64) "arm64-v8a" else "armeabi-v7a"

@@ -191,8 +191,8 @@ which references shaped the result.
 ## Build, test, measure
 
 - JDK 21, Android SDK 36, Gradle wrapper 8.14, AGP 8.11, Kotlin 2.2. `./gradlew assembleRelease`;
-  JVM tests: `./gradlew testReleaseUnitTest` (the reference; they use Android's own org.json, `com.vaadin.external.google:android-json`,
-  not Maven's, which parses `[1,]`, escapes `/` and handles nulls differently from the TV). `scripts/testes-puros.sh <Test>` compiles one pure
+  JVM tests: `./gradlew testReleaseUnitTest` (the reference; they use Android's own org.json, vendored from AOSP android14 in the
+  test-only `test-support/android-json` module, not Maven's, which parses `[1,]`, escapes `/` and handles nulls differently from the TV). `scripts/testes-puros.sh <Test>` compiles one pure
   test with kotlinc and a hand-kept file list per test; 24 of those lists were already stale on 30/11/2026, so a FALHOU there
   is not proof of a bug (AcmeClientTest via `scripts/acme-pebble.sh` still uses it).
 - Screen test (idea 96): `./gradlew testReleaseUnitTest -Ptelas` draws the main screens with Robolectric (native

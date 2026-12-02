@@ -32,5 +32,5 @@ dependencies {
     // O org.json do android.jar é só casca nos testes do computador ("Stub!"): estes testes usam o de verdade.
     // É o org.json do próprio Android (libcore, Apache-2.0), não o da Maven: os dois diferem ("[1,]", "/" escapado,
     // optString de null), e o teste tem de ver o que a TV roda (refatoração G, 02/12/2026).
-    testImplementation("com.vaadin.external.google:android-json:0.0.20131108.vaadin1")
+    testImplementation(project(":android-json"))
 }

@@ -293,7 +293,10 @@ object Atualizador {
         if (prefs(app).getLong(PARTES_FALHOU, 0L) == codigo) return null
         val urlIndice = links[PartsPlan.INDEX] ?: return null
         val indice = PartsPlan.parse(GitHubFiles.text(urlIndice))?.takeIf { it.versionCode == codigo } ?: return null
-        val partes = PartsPlan.keep(Parts.splits(app), PartsInstall.inUse(app))
+        val instaladas = Parts.splits(app)
+        // Uma parte que esta versão não conhece (de uma versão mais nova) seria apagada pelo Android: vai o APK cheio.
+        if (PartsPlan.hasUnknown(instaladas)) return null
+        val partes = PartsPlan.keep(instaladas, PartsInstall.inUse(app))
         val plano = PartsPlan.files(indice, PartsPlan.abi(android.os.Process.is64Bit()), partes) ?: return null
         if (plano.any { links[it.name] == null }) return null
         val pasta = File(app.cacheDir, "partes-atualizacao").apply { deleteRecursively(); mkdirs() }
