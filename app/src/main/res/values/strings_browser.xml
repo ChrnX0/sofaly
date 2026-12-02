@@ -30,4 +30,9 @@
     <string name="browser_send_phone_msg">Point your phone\'s camera at the code to open %1$s there.</string>
     <string name="browser_send_phone_none">Open a web page first</string>
     <string name="browser_send_phone_long">This address is too long for a code</string>
+    <string name="browser_tabs">Tabs (%1$d)</string>
+    <string name="browser_tabs_title">Tabs</string>
+    <string name="browser_tabs_new">New tab</string>
+    <string name="browser_tabs_close">Close tab</string>
+    <string name="browser_tabs_max">Up to %1$d tabs. Close one to open another.</string>
 </resources>

@@ -29,4 +29,9 @@
     <string name="browser_send_phone_msg">%1$s को फ़ोन पर खोलने के लिए फ़ोन का कैमरा कोड की ओर करें।</string>
     <string name="browser_send_phone_none">पहले कोई वेब पेज खोलें</string>
     <string name="browser_send_phone_long">यह पता कोड के लिए बहुत लंबा है</string>
+    <string name="browser_tabs">Tabs (%1$d)</string>
+    <string name="browser_tabs_title">Tabs</string>
+    <string name="browser_tabs_new">New tab</string>
+    <string name="browser_tabs_close">Close tab</string>
+    <string name="browser_tabs_max">Up to %1$d tabs. Close one to open another.</string>
 </resources>

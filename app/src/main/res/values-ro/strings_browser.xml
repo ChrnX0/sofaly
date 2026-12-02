@@ -29,4 +29,9 @@
     <string name="browser_send_phone_msg">Îndreaptă camera telefonului spre cod ca să deschizi %1$s acolo.</string>
     <string name="browser_send_phone_none">Deschide mai întâi o pagină web</string>
     <string name="browser_send_phone_long">Adresa este prea lungă pentru un cod</string>
+    <string name="browser_tabs">Tabs (%1$d)</string>
+    <string name="browser_tabs_title">Tabs</string>
+    <string name="browser_tabs_new">New tab</string>
+    <string name="browser_tabs_close">Close tab</string>
+    <string name="browser_tabs_max">Up to %1$d tabs. Close one to open another.</string>
 </resources>

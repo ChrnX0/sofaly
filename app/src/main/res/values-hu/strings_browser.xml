@@ -29,4 +29,9 @@
     <string name="browser_send_phone_msg">Irányítsd a telefon kameráját a kódra, hogy ott megnyisd: %1$s.</string>
     <string name="browser_send_phone_none">Először nyiss meg egy weboldalt</string>
     <string name="browser_send_phone_long">Ez a cím túl hosszú egy kódhoz</string>
+    <string name="browser_tabs">Tabs (%1$d)</string>
+    <string name="browser_tabs_title">Tabs</string>
+    <string name="browser_tabs_new">New tab</string>
+    <string name="browser_tabs_close">Close tab</string>
+    <string name="browser_tabs_max">Up to %1$d tabs. Close one to open another.</string>
 </resources>

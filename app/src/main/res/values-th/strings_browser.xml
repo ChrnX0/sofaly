@@ -29,4 +29,9 @@
     <string name="browser_send_phone_msg">เล็งกล้องโทรศัพท์ไปที่โค้ดเพื่อเปิด %1$s บนโทรศัพท์</string>
     <string name="browser_send_phone_none">เปิดหน้าเว็บก่อน</string>
     <string name="browser_send_phone_long">ที่อยู่นี้ยาวเกินกว่าจะทำเป็นโค้ด</string>
+    <string name="browser_tabs">Tabs (%1$d)</string>
+    <string name="browser_tabs_title">Tabs</string>
+    <string name="browser_tabs_new">New tab</string>
+    <string name="browser_tabs_close">Close tab</string>
+    <string name="browser_tabs_max">Up to %1$d tabs. Close one to open another.</string>
 </resources>
