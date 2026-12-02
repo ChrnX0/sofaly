@@ -35,7 +35,7 @@ function abrirPrevia(it) {
   for (const m of caixa.querySelectorAll('video, audio')) { m.pause(); m.removeAttribute('src'); m.load(); }
   caixa.replaceChildren();
   $('tituloPrevia').textContent = it.nome;
-  $('infoPrevia').textContent = tamanhoLegivel(it.tamanho) + ' · ' + new Date(it.modificado).toLocaleString('pt-BR');
+  $('infoPrevia').textContent = tamanhoLegivel(it.tamanho) + ' · ' + new Date(it.modificado).toLocaleString(localPainel());
   $('baixarPrevia').href = '/api/arquivos/baixar?caminho=' + encodeURIComponent(juntar(pastaAtual, it.nome));
   $('baixarPrevia').setAttribute('download', it.nome);
   const tipo = tipoDoArquivo(it.nome);
