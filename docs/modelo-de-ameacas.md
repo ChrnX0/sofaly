@@ -72,7 +72,13 @@ do leitor e jogava fora o guia inteiro. Corrigido no mesmo commit (vale como arq
   tempo com a TV desligada pela hora do sistema, até 16 h por reinício (hora para trás não conta). Sem o dono o relógio
   não fica travado (`TravaRelogio` só com Device Owner; o aviso `tela_relogio_sem_dono` nos Extras das Configurações diz isso, ao lado de hora de dormir e tempo de tela):
   uma criança que religa a TV e adianta a hora manual ganha até 16 h por reinício (pode virar o dia da cota ou esquecer
-  os erros de PIN antes). A espera ativa do PIN nunca encurta por causa da hora (recomeça do boot com o que faltava).
+  os erros de PIN antes). A espera ativa do PIN nunca encurta nem some por causa da hora: recomeça do boot com o que
+  faltava, e enquanto ela corre o crédito da hora para antes de completar o dia, então reinícios seguidos com a data
+  16 h à frente não zeram o bloqueio nem os erros (`reiniciosSeguidosComDataAdiantadaNaoZeramAEspera`). O que sobra:
+  depois de cumprir a espera com a TV ligada, reinícios com a data adiantada (16 h cada) esquecem os erros e dão 5 tentativas
+  novas em vez de uma (cada rodada ainda custa a espera inteira em tempo de verdade). Estado gravado por uma versão
+  anterior (só a hora da TV) com o último erro mais de um dia antes é esquecido na conversão (a criança não cria esse
+  formato).
   Sem essa janela, uma TV desligada da tomada toda noite atrasava a cota em horas e nunca esquecia os erros de PIN,
   com o bloqueio chegando a 1 h até para quem só errou o PIN da família. Com o dono, a hora automática travada fecha
   isso.

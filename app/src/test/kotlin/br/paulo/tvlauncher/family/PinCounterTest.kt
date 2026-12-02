@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.family
 
 import android.content.Context
+import android.content.SharedPreferences
 import br.paulo.tvlauncher.observer.SofyBusTv
 import br.paulo.tvlauncher.observer.SofyLessons
 import org.junit.Assert.assertEquals
@@ -40,9 +41,9 @@ class PinCounterTest {
     @Test fun estadoAntigoConvertidoNaPrimeiraLeitura() {
         val agora = System.currentTimeMillis()
         ctx.getSharedPreferences(area, Context.MODE_PRIVATE).edit()
-            .putInt("erros", 6).putLong("ate", agora - 1_000L).putLong("ultimo", agora - 3 * 24 * 3_600_000L).commit()
+            .putInt("erros", 6).putLong("ate", agora - 1_000L).putLong("ultimo", agora - 3 * 3_600_000L).commit()
         assertEquals(TentativasPin.SEM_ELAPSED, PinCounter.read(ctx, area).elapsedErro)
-        // Conservador: como se o erro fosse agora; a data velha não esquece nem acaba a espera.
+        // Conservador: como se o erro fosse agora; o "ate" já passado não acaba a espera.
         assertTrue(PinCounter.waitMs(ctx, area) > 0L)
         val gravado = PinCounter.read(ctx, area)
         assertEquals(6, gravado.erros)
@@ -55,9 +56,61 @@ class PinCounterTest {
     /** "elapsed" negativo sem "visto_elapsed": a revisão anterior regravava o estado antigo assim. Vale como antigo. */
     @Test fun elapsedNegativoDaRevisaoAnteriorValeComoAntigo() {
         ctx.getSharedPreferences(area, Context.MODE_PRIVATE).edit()
-            .putInt("erros", 2).putLong("ultimo", 1L).putLong("elapsed", -1L).commit()
+            .putInt("erros", 2).putLong("ultimo", System.currentTimeMillis() - 60_000L).putLong("elapsed", -1L).commit()
         assertEquals(TentativasPin.SEM_ELAPSED, PinCounter.read(ctx, area).elapsedErro)
         PinCounter.waitMs(ctx, area)
         assertEquals(2, PinCounter.read(ctx, area).erros)
+    }
+
+    /** Revisão de 02/12/2026: o estado antigo com o último erro de semanas atrás é esquecido na conversão, não bloqueia. */
+    @Test fun estadoAntigoDeSemanasAtrasEsquecido() {
+        val agora = System.currentTimeMillis()
+        ctx.getSharedPreferences(area, Context.MODE_PRIVATE).edit()
+            .putInt("erros", 11).putLong("ate", agora - 20 * 24 * 3_600_000L).putLong("ultimo", agora - 21 * 24 * 3_600_000L).commit()
+        assertEquals(0L, PinCounter.waitMs(ctx, area))
+        assertEquals(0, PinCounter.read(ctx, area).erros)
+        assertEquals(1, PinCounter.checked(ctx, area, parents = false, family = false).erros)
+    }
+
+    /**
+     * Revisão de 02/12/2026: a leitura comum grava só "visto"/"visto_elapsed" (não regrava erros e espera, que de outro
+     * processo podiam sair de uma cópia velha); o reinício grava o estado inteiro.
+     */
+    @Test fun leituraComumGravaSoOVisto() {
+        val chaves = mutableListOf<String>()
+        val gravador = Gravador(ctx, chaves)
+        val t = 1_000_000_000L
+        var e = TentativasPin.Estado()
+        repeat(6) { e = TentativasPin.errou(e, TentativasPin.Agora(t, 500_000L, 3)) }
+        PinCounter.write(ctx, area, e)
+        val lido = PinCounter.current(gravador, area, TentativasPin.Agora(t + 10_000L, 510_000L, 3))
+        assertEquals(setOf("visto", "visto_elapsed"), chaves.toSet())
+        assertEquals(6, lido.erros)
+        assertEquals(lido, PinCounter.read(ctx, area))
+        // Nada mudou: não grava.
+        chaves.clear()
+        PinCounter.current(gravador, area, TentativasPin.Agora(t + 10_000L, 510_000L, 3))
+        assertTrue(chaves.isEmpty())
+        // Reiniciou: a espera que recomeça e o tempo desligada vão com o estado inteiro.
+        val depois = PinCounter.current(gravador, area, TentativasPin.Agora(t + 3_600_000L, 5_000L, 4))
+        assertTrue(chaves.containsAll(listOf("erros", "elapsed", "espera", "boot", "visto", "visto_elapsed")))
+        assertEquals(depois, PinCounter.read(ctx, area))
+        assertEquals(4, depois.boot)
+    }
+
+    /** Contexto que anota as chaves postas em cada gravação das preferências. */
+    private class Gravador(base: Context, val chaves: MutableList<String>) : android.content.ContextWrapper(base) {
+        override fun getSharedPreferences(name: String?, mode: Int): SharedPreferences {
+            val real = baseContext.getSharedPreferences(name, mode)
+            return object : SharedPreferences by real {
+                override fun edit(): SharedPreferences.Editor {
+                    val ed = real.edit()
+                    return object : SharedPreferences.Editor by ed {
+                        override fun putLong(key: String?, value: Long): SharedPreferences.Editor { chaves += key!!; ed.putLong(key, value); return this }
+                        override fun putInt(key: String?, value: Int): SharedPreferences.Editor { chaves += key!!; ed.putInt(key, value); return this }
+                    }
+                }
+            }
+        }
     }
 }

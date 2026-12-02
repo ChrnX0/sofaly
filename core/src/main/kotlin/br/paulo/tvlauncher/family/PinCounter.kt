@@ -51,12 +51,17 @@ object PinCounter {
      * O contador de agora ([TentativasPin.normalizar]), gravado de volta quando mudou (revisão de 02/12/2026): o estado
      * de uma versão anterior vira o formato novo na primeira leitura, e depois de reiniciar a TV o tempo desligada e a
      * espera que recomeça ficam guardados (antes a normalização valia só na memória e o reinício seguinte recomeçava do
-     * zero). Sem rastro para a Sofy.
+     * zero). Sem rastro para a Sofy. Quando só a última vez visto mudou (a leitura comum, mesmo boot), grava só
+     * "visto"/"visto_elapsed": regravar erros e espera a cada leitura, no `:player` ou no `:browser` com uma cópia
+     * velha, podia pôr um número de erros antigo por cima de um erro recém-gravado (o padrão do #936). O estado inteiro
+     * só vai na conversão do formato antigo, no reinício (espera e tempo desligada) e no esquecimento.
      */
     fun current(ctx: Context, area: String, agora: TentativasPin.Agora = now(ctx)): TentativasPin.Estado {
         val lido = read(ctx, area)
         val novo = TentativasPin.aGravar(lido, agora) ?: return lido
-        store(ctx, area, novo)
+        if (TentativasPin.soVisto(lido, novo)) {
+            prefs(ctx, area).edit().putLong("visto", novo.vistoParede).putLong("visto_elapsed", novo.vistoElapsed).apply()
+        } else store(ctx, area, novo)
         return novo
     }
 

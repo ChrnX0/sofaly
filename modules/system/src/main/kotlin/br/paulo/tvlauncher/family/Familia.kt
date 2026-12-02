@@ -116,7 +116,10 @@ object TempoTela {
      * Configurações diz isso). Quem religa a TV e adianta a hora manual antes do primeiro tique ganha até 16 h por
      * reinício (pode virar o dia da cota). Sem a janela, cada noite desligada da tomada atrasava a conta em horas, o que
      * erra para todo mundo.
-     * O mesmo vale para o esquecimento dos erros de PIN (TentativasPin), que nunca encurta uma espera ativa.
+     * O mesmo vale para o esquecimento dos erros de PIN (TentativasPin), com uma diferença: enquanto há espera ativa,
+     * o crédito da hora da TV para antes de completar o dia, e os erros só podem ser esquecidos depois que a espera
+     * (que recomeça do boot com o que faltava) acaba em tempo de verdade com a TV ligada. Reinícios seguidos com a data
+     * adiantada não encurtam nem apagam um bloqueio que está correndo.
      * Ver docs/modelo-de-ameacas.md, "Riscos aceitos".
      */
     fun refAoSubir(guardada: Ref?, automatica: Boolean, parede: Long, elapsed: Long, boot: Int): Ref {
