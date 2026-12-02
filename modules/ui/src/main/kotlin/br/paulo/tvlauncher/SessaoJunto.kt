@@ -120,7 +120,7 @@ object SessaoJunto {
 
     fun recusar() { convitePendente = null }
     @androidx.annotation.VisibleForTesting
-    internal fun conviteParaTeste(c: JuntoRegras.Convite?) { convitePendente = c }
+    fun conviteParaTeste(c: JuntoRegras.Convite?) { convitePendente = c }
 
     /** GET /junto/<token>/estado: a outra TV conferindo que o convite é nosso. */
     fun estado(token: String): Pair<Int, JSONObject> {

@@ -293,7 +293,7 @@ object BackupNoturno {
         return texto
     }
 
-    internal fun gravarLocal(dir: File, nome: String, bytes: ByteArray) {
+    fun gravarLocal(dir: File, nome: String, bytes: ByteArray) {
         if (!dir.isDirectory && !dir.mkdirs()) throw IllegalStateException("não criei a pasta ${dir.name}")
         val tmp = File(dir, "$nome.tmp")
         tmp.writeBytes(bytes)

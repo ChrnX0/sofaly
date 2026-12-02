@@ -45,7 +45,7 @@ object BackupCompleto {
     const val LIMITE_BYTES = CofreBackup.LIMITE_BYTES        // o texto aberto; um backup real tem dezenas de KB
 
     /** Preferências que vão inteiras, além das do backup comum (BackupConfig.ARQUIVOS). */
-    internal val PREFS_EXTRAS = listOf("player", "painel_seguro", "mcp_seguro", "unifi_seguro", "tunel_seguro",
+    val PREFS_EXTRAS = listOf("player", "painel_seguro", "mcp_seguro", "unifi_seguro", "tunel_seguro",
         "adguard_seguro",   // conta AdGuard DNS (27/11/2026): ids do servidor/aparelho da TV e a Família no DNS
         "browser_favs",   // favoritos do navegador (01/12/2026): os sites de cada perfil viajam junto
         "extras", "cenas", "casa_ha", "modo_visita", "aviso_chuva", "aviso_temperatura", "clima",
@@ -77,7 +77,7 @@ object BackupCompleto {
      * "confirmacoes" (restaurar um backup não pode liberar nada sem o PIN, ver ConfirmacoesTv), "painel_log" (registro),
      * "atualizador", "aviso_tv" e "loja_curada" (estado passageiro ou cache baixado de novo).
      */
-    internal val FORA_DE_PROPOSITO = setOf("confirmacoes",
+    val FORA_DE_PROPOSITO = setOf("confirmacoes",
         "home_vpn_local",   // "nós fixamos esta VPN" só vale no aparelho que fixou (HomeVpn.aplicada)
         "familia_link", "familia_vistos", "plugins",   // vistos: passageiros, números dos celulares
           // plugins: o OK vale para o certificado desta TV
@@ -171,7 +171,7 @@ object BackupCompleto {
         "podcasts.json", "podcast_posicoes.json")   // rodada 2: rádios favoritas, minutos por canal
     private const val ESTADO_TUNEL = "tailscaled.state"
     /** No máximo tantas cópias por perfil vão no backup (8 contas x 5 arquivos já sobra). */
-    internal const val MAX_COPIAS_PERFIL = 64
+    const val MAX_COPIAS_PERFIL = 64
 
     /**
      * Arquivo de files/player que vai no backup: os fixos e, desde a ideia 11 (perfis de verdade), as cópias de cada
@@ -184,7 +184,7 @@ object BackupCompleto {
      * existem na TV agora ([vivos] = chaves curtas), depois as órfãs (de uma conta que saiu); cada grupo em ordem
      * alfabética. Por quê: cortar só por ordem alfabética podia deixar de fora a cópia de um perfil vivo. Pura.
      */
-    internal fun ordenarCopias(copias: List<String>, vivos: Set<String>): List<String> =
+    fun ordenarCopias(copias: List<String>, vivos: Set<String>): List<String> =
         copias.sortedWith(compareBy<String>({ chaveDaCopia(it) !in vivos }, { it }))
 
     /** "favoritos@ana.json" -> "ana". */
@@ -231,7 +231,7 @@ object BackupCompleto {
      * Falha ALTO se o backup passar do que a restauração aceita ([LIMITE_BYTES]). Antes ele saía normalmente e só era
      * recusado na hora de restaurar, quando já é tarde (depois de um reset, por exemplo).
      */
-    internal fun conferirTamanho(claro: String) {
+    fun conferirTamanho(claro: String) {
         if (claro.length > LIMITE_BYTES) throw IllegalStateException("backup grande demais (${claro.length / 1024} KB; o limite é ${LIMITE_BYTES / 1024} KB)")
     }
 
@@ -426,7 +426,7 @@ object BackupCompleto {
      * trazia tudo de volta; e uma cópia sem PIN apagava o PIN de hoje (e com ele o controle parental). Se a TV já tem
      * algum desses, ficam exatamente os dela; o do backup só entra numa TV que não tem nenhum (nova ou zerada).
      */
-    internal val ACESSO_DA_TV = mapOf(
+    val ACESSO_DA_TV = mapOf(
         "painel_seguro" to setOf("pin_resumo", "pin_sal", "pin_iteracoes", "fam_resumo", "fam_sal", "fam_iteracoes", "chaves_acesso"),
         "mcp_seguro" to setOf("estado"))
 
@@ -439,13 +439,13 @@ object BackupCompleto {
     }
 
     /** Puro (BackupAcessoTest): [doBackup] fica com as [chaves] de [hoje] quando [hoje] tem alguma delas. */
-    internal fun mesclarAcesso(doBackup: JSONObject, hoje: JSONObject, chaves: Set<String>) {
+    fun mesclarAcesso(doBackup: JSONObject, hoje: JSONObject, chaves: Set<String>) {
         if (chaves.none { hoje.has(it) }) return
         for (k in chaves) { doBackup.remove(k); hoje.optJSONObject(k)?.let { doBackup.put(k, it) } }
     }
 
     /** Só confere que cada item tem um tipo conhecido e um valor daquele tipo (mesmo formato do BackupConfig). */
-    internal fun conferirTipos(nome: String, p: JSONObject?, atuais: Map<String, *> = emptyMap<String, Any>(),
+    fun conferirTipos(nome: String, p: JSONObject?, atuais: Map<String, *> = emptyMap<String, Any>(),
                                avisar: (String) -> Unit = { Log.w(TAG, it) }): JSONObject {
         p ?: throw IllegalArgumentException("\"$nome\" não é um objeto")
         for (chave in p.keys().asSequence().toList()) {
