@@ -98,6 +98,11 @@ object SofyLessons {
         WORLD_SWITCH_JANK_UP(null),
         /** Uma tela com frase de buraco, onde um valor veio vazio ("Começou agora, em .", #984). Detalhe = a tela. Em sombra. */
         SCREEN_EMPTY_SLOT(null),
+        /**
+         * Quadros pedidos sem desenhar (#996: animação das Configurações presa pedia quadro a cada vsync depois de uma troca
+         * de aba). O detalhe são os números da janela medida. Em sombra.
+         */
+        FRAMES_WITHOUT_DRAWING(null),
     }
 
     /** Códigos do PackageInstaller (copiados para esta parte ser pura; os valores são da API pública e não mudam). */
@@ -277,6 +282,16 @@ object SofyLessons {
         val base = if (b.switchHistory.isEmpty()) 0 else b.switchHistory.sorted()[b.switchHistory.size / 2]
         val nb = b.copy(switchHistory = (b.switchHistory + nowPct.coerceIn(0, 100)).takeLast(DRAW_HISTORY))
         return nb to if (rose) "troca lentos $nowPct% (base $base%)" else null
+    }
+
+    /**
+     * Janela de [windowMs] com [vsyncs] batidas do vsync no fio principal e [draws] desenhos da tela da frente: 30 ou mais
+     * batidas por segundo com no máximo 3 desenhos = alguém pede quadro sem mudar nada. Devolve o detalhe, ou null.
+     */
+    fun frameSpin(vsyncs: Int, draws: Int, windowMs: Long): String? {
+        if (windowMs <= 0) return null
+        val porSegundo = (vsyncs * 1000L / windowMs).toInt()
+        return if (porSegundo >= 30 && draws <= 3) "vsync $porSegundo/s, desenhos $draws" else null
     }
 
     private fun ms1(us: Int) = "${us / 1000}.${(us % 1000) / 100}"
