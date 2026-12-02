@@ -18,10 +18,8 @@ import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.panel.PinSeguro
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.privilege.Confirmacoes
-import br.paulo.tvlauncher.privilege.DonoEmprestado
 import br.paulo.tvlauncher.privilege.RegrasDono
 import br.paulo.tvlauncher.privilege.RegrasEmprestimo
-import br.paulo.tvlauncher.privilege.ShizukuEmbutido
 
 /** Aba Controle parental das Configurações. Saiu da ConfigLauncherActivity na refatoração de 21/11/2026. */
 
@@ -221,7 +219,7 @@ internal fun ConfigLauncherActivity.confirmacoes(c: LinearLayout) {
  */
 internal fun ConfigLauncherActivity.emprestimoShell(c: LinearLayout) {
     secao(c, getString(R.string.emp_secao))
-    val modo = ShizukuEmbutido.modo(this)
+    val modo = SettingsHost.shellLendingMode(this)
     val rotulo = when (modo) {
         RegrasEmprestimo.Modo.DESLIGADO -> getString(R.string.emp_modo_desligado)
         RegrasEmprestimo.Modo.SOB_DEMANDA -> getString(R.string.emp_modo_sob_demanda)
@@ -229,22 +227,22 @@ internal fun ConfigLauncherActivity.emprestimoShell(c: LinearLayout) {
     }
     c.addView(linha(getString(R.string.emp_titulo), getString(R.string.emp_titulo_det), valor = rotulo) {
         val proximo = RegrasEmprestimo.Modo.values()[(modo.ordinal + 1) % RegrasEmprestimo.Modo.values().size]
-        val gravar = { ShizukuEmbutido.definirModo(this, proximo); recarregarAba() }
+        val gravar = { SettingsHost.setShellLendingMode(this, proximo); recarregarAba() }
         if (modo == RegrasEmprestimo.Modo.DESLIGADO) pedirPinParental(getString(R.string.cl_pin_liberar), gravar) else gravar()
     }, lp())
-    when (ShizukuEmbutido.parado(this)) {
+    when (SettingsHost.shellLendingStopped(this)) {
         RegrasEmprestimo.Parado.SHIZUKU_OFICIAL -> c.addView(info(getString(R.string.emp_titulo), getString(R.string.emp_oficial)), lp())
         RegrasEmprestimo.Parado.PLANO -> c.addView(info(getString(R.string.emp_titulo), getString(R.string.emp_plano)), lp())
         else -> {}
     }
     // Device Owner emprestado (Dhizuku, DonoEmprestado.kt). Ligar pede o PIN; desligar vale na hora para todos os apps.
-    val donoLigado = DonoEmprestado.ligado(this)
+    val donoLigado = SettingsHost.ownerLendingOn(this)
     c.addView(linha(getString(R.string.emd_titulo), getString(R.string.emd_titulo_det),
         valor = getString(if (donoLigado) R.string.emd_ligado else R.string.emp_modo_desligado)) {
-        val gravar = { DonoEmprestado.definirLigado(this, !donoLigado); recarregarAba() }
+        val gravar = { SettingsHost.setOwnerLending(this, !donoLigado); recarregarAba() }
         if (!donoLigado) pedirPinParental(getString(R.string.cl_pin_liberar), gravar) else gravar()
     }, lp())
-    if (donoLigado) when (DonoEmprestado.parado(this)) {
+    if (donoLigado) when (SettingsHost.ownerLendingStopped(this)) {
         RegrasDono.Parado.SEM_DONO -> c.addView(info(getString(R.string.emd_titulo), getString(R.string.emd_sem_dono)), lp())
         RegrasDono.Parado.PLANO -> c.addView(info(getString(R.string.emd_titulo), getString(R.string.emp_plano)), lp())
         else -> {}

@@ -6,10 +6,10 @@ import android.widget.LinearLayout
 import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
 import br.paulo.tvlauncher.mcp.McpServidor
 import br.paulo.tvlauncher.mcp.TunelTailscale
+import br.paulo.tvlauncher.network.HomeLan
 import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.panel.MtpNaRede
 import br.paulo.tvlauncher.panel.PainelArmazem
-import br.paulo.tvlauncher.panel.PainelWeb
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Extras
@@ -26,7 +26,7 @@ internal fun ConfigLauncherActivity.abaRemoto(c: LinearLayout) {
     fun detalhePainel(): String = when {
         !PainelArmazem.temPin(this) -> getString(R.string.cl_painel_defina)
         PainelArmazem.desligadoPorErros(this) -> getString(R.string.cl_painel_desligou)
-        PainelArmazem.ligado(this) && PainelWeb.ligado() -> getString(R.string.cl_painel_abra, PainelWeb.endereco() ?: getString(R.string.cl_sem_rede))
+        PainelArmazem.ligado(this) && SettingsHost.panelOn() -> getString(R.string.cl_painel_abra, HomeLan.panelUrl() ?: getString(R.string.cl_sem_rede))
         PainelArmazem.ligado(this) -> getString(R.string.cl_painel_porta, Config.PAINEL_PORTA)
         else -> getString(R.string.cl_painel_det)
     }
@@ -37,11 +37,11 @@ internal fun ConfigLauncherActivity.abaRemoto(c: LinearLayout) {
             PainelArmazem.desligadoPorErros(this) -> {
                 PainelArmazem.definirDesligadoPorErros(this, false)
                 PainelArmazem.definirLigado(this, true)
-                PainelWeb.recomecar(this)
+                SettingsHost.restartPanel(this)
             }
             else -> {
                 PainelArmazem.definirLigado(this, !PainelArmazem.ligado(this))
-                PainelWeb.ajustar(this)
+                SettingsHost.applyPanel(this)
             }
         }
         if (PainelArmazem.temPin(this)) {
@@ -77,11 +77,11 @@ internal fun ConfigLauncherActivity.abaRemoto(c: LinearLayout) {
     fun detalheUnidade(): String = when {
         !PainelArmazem.unidadeRede(this) -> getString(R.string.ur_det)
         !PainelArmazem.podeLigar(this) -> getString(R.string.ur_painel)
-        else -> PainelWeb.enderecoUnidade(this)?.let { getString(R.string.ur_abra, it) } ?: getString(R.string.ur_https)
+        else -> SettingsHost.networkDriveAddress(this)?.let { getString(R.string.ur_abra, it) } ?: getString(R.string.ur_https)
     }
     linhaUnidade = linha(getString(R.string.ur_titulo), detalheUnidade(), chave = PainelArmazem.unidadeRede(this)) {
         PainelArmazem.definirUnidadeRede(this, !PainelArmazem.unidadeRede(this))
-        PainelWeb.unidadeRedeMudou(this)
+        SettingsHost.networkDriveChanged(this)
         linhaUnidade.ligado(PainelArmazem.unidadeRede(this)); linhaUnidade.detalhe(detalheUnidade())
     }
     c.addView(linhaUnidade, lp())
@@ -154,7 +154,7 @@ internal fun ConfigLauncherActivity.abrirQrPainel(destino: DestinoPainel?, titul
             .putExtra(TvScreens.PANEL_QR_EXTRA_TARGET, destino?.name).putExtra(TvScreens.PANEL_QR_EXTRA_TITLE, titulo))
     }
     when {
-        !PainelArmazem.podeLigar(this) || !PainelWeb.ligado() -> aviso(getString(R.string.cl_ligue_painel))
+        !PainelArmazem.podeLigar(this) || !SettingsHost.panelOn() -> aviso(getString(R.string.cl_ligue_painel))
         PlayerArmazem.parental(this).ligado || Extras.ligado(this, Extras.Chave.HORA_DORMIR) ||
             Extras.ligado(this, Extras.Chave.PIN_HOME) -> pedirPinParental(getString(R.string.cl_pin_painel), abrir)
         else -> abrir()

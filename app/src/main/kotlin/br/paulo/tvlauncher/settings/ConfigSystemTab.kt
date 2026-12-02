@@ -7,7 +7,6 @@ import android.widget.TextView
 import br.paulo.tvlauncher.AboutActivity
 import br.paulo.tvlauncher.AjudaActivity
 import br.paulo.tvlauncher.Atualizador
-import br.paulo.tvlauncher.BackupNoturno
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.ConferirTvActivity
 import br.paulo.tvlauncher.Config
@@ -27,7 +26,6 @@ import br.paulo.tvlauncher.StorageActivity
 import br.paulo.tvlauncher.TelaMudancas
 import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.VigiaAtualizacao
-import br.paulo.tvlauncher.backup.MudarDeTv
 import br.paulo.tvlauncher.family.UsoLocal
 import br.paulo.tvlauncher.family.UsoTv
 import br.paulo.tvlauncher.home.SplashOverlay
@@ -37,8 +35,8 @@ import br.paulo.tvlauncher.privilege.Debloat
 import br.paulo.tvlauncher.privilege.DebloatCatalog
 import br.paulo.tvlauncher.privilege.FactoryBaseline
 import br.paulo.tvlauncher.privilege.FactoryBaselineRules
-import br.paulo.tvlauncher.privilege.PareamentoNaTv
-import br.paulo.tvlauncher.privilege.SaudeAcesso
+import br.paulo.tvlauncher.privilege.ShellHealth
+import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.PEDIDO_RECURSOS
 import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.privilege.ShellProprio
@@ -91,7 +89,7 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
         startActivity(TvScreens.intent(this, TvScreens.SOFY_MEMORY))
     }, lp())
     // Backup noturno cifrado (BackupNoturno.kt): as opções ficam numa tela própria; ao voltar, o resumo se atualiza.
-    c.addView(linha(getString(R.string.bkn_titulo), BackupNoturno.resumo(this), seta = true) {
+    c.addView(linha(getString(R.string.bkn_titulo), SettingsHost.nightlyBackupSummary(this), seta = true) {
         reconstruirAoVoltar = true
         startActivity(TvScreens.intent(this, TvScreens.NIGHTLY_BACKUP))
     }, lp())
@@ -141,7 +139,7 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
         reconstruirAoVoltar = true
         startActivity(TvScreens.intent(this, TvScreens.RECEIVE_TV))
     }, lp())
-    MudarDeTv.faltam(this).takeIf { it > 0 }?.let { n ->
+    SettingsHost.appsMissingFromMove(this).takeIf { it > 0 }?.let { n ->
         c.addView(linha(getString(R.string.mtv_fila_titulo), getString(R.string.mtv_fila_cfg_det, n), seta = true) {
             reconstruirAoVoltar = true
             startActivity(TvScreens.intent(this, TvScreens.APP_QUEUE))
@@ -432,12 +430,12 @@ internal fun ConfigLauncherActivity.abaAvancado(c: LinearLayout) {
     // Shizuku embutido para outros apps); o servidor saiu e ficou só o shell que o próprio launcher usa.
     secao(c, getString(R.string.cfg_sec_shizuku))
     c.addView(info(getString(R.string.cfg_shell_estado), getString(
-        if (SaudeAcesso.shellEsperado(this)) R.string.cfg_shell_pareado else R.string.cfg_shell_nunca)), lp())
-    // Parear a depuração sem fio sem PC (ver PareamentoNaTv).
+        if (ShellHealth.expected(this)) R.string.cfg_shell_pareado else R.string.cfg_shell_nunca)), lp())
+    // Parear a depuração sem fio sem PC (PareamentoNaTv, no :app): precisa da acessibilidade, que lê o código na tela.
     lateinit var linhaParear: LinhaCfg
-    linhaParear = linha(getString(R.string.cfg_parear), if (PareamentoNaTv.podeMostrar(this))
+    linhaParear = linha(getString(R.string.cfg_parear), if (TvAccessibility.on)
         getString(R.string.cfg_parear_det) else getString(R.string.cfg_acess_off), seta = true) {
-        if (!PareamentoNaTv.comecar(this)) linhaParear.detalhe(getString(R.string.cfg_acess_off))
+        if (!SettingsHost.startPairing(this)) linhaParear.detalhe(getString(R.string.cfg_acess_off))
     }
     c.addView(linhaParear, lp())
 

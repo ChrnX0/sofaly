@@ -32,9 +32,9 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
     fun rotuloModo(dim: Boolean) = getString(if (dim) R.string.sh_modo_escurecer else R.string.sh_modo_descanso)
     lateinit var linhaModo: LinhaCfg
     linhaModo = linha(getString(R.string.sh_modo), getString(R.string.sh_modo_det),
-        valor = rotuloModo(br.paulo.tvlauncher.home.HomeDimmer.on(this))) {
-        val novo = !br.paulo.tvlauncher.home.HomeDimmer.on(this)
-        br.paulo.tvlauncher.home.HomeDimmer.set(this, novo); linhaModo.valor(rotuloModo(novo))
+        valor = rotuloModo(SettingsHost.homeDims(this))) {
+        val novo = !SettingsHost.homeDims(this)
+        SettingsHost.setHomeDims(this, novo); linhaModo.valor(rotuloModo(novo))
     }
     c.addView(linhaModo, lp())
     // Home que adormece (SleepingHome, 21/11/2026): a faixa de baixo roda sozinha (15 s, 30 s, 1 min ou desligado) e o

@@ -36,7 +36,9 @@ class CoreHooksWiringTest {
             "ShellHealth.minutesDown =",
             // MCP e túnel: Sessão junto, relatório do Observador, vigia do acesso e a troca de pacote do Atualizador.
             "McpServidor.together =", "ObserverStore.reportJson =", "ShellHealth.report =", "ShellHealth.homeInFront =",
-            "Atualizador.migration =")
+            "Atualizador.migration =",
+            // Configurações no :ui: painel web, empréstimos, pareamento, HOME parada, backup noturno e mudar de TV.
+            "SettingsHost.host =")
         for (g in ganchos) assertTrue("CoreHooks liga $g", hooks.contains(g))
     }
 

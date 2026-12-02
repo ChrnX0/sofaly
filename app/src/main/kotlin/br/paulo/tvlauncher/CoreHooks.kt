@@ -90,6 +90,27 @@ object CoreHooks {
             override fun installNewApk(ctx: Context, apk: java.io.File, sender: android.content.IntentSender) =
                 PackageMigration.installNewApk(ctx, apk, sender)
         }
+        // Configurações (no :ui): painel web, shell e dono emprestados, pareamento, HOME parada, backup e mudar de TV.
+        br.paulo.tvlauncher.settings.SettingsHost.host = object : br.paulo.tvlauncher.settings.SettingsHost.Host {
+            override fun panelOn() = br.paulo.tvlauncher.panel.PainelWeb.ligado()
+            override fun applyPanel(ctx: Context) = br.paulo.tvlauncher.panel.PainelWeb.ajustar(ctx)
+            override fun restartPanel(ctx: Context) = br.paulo.tvlauncher.panel.PainelWeb.recomecar(ctx)
+            override fun panelPinChanged(ctx: Context) = br.paulo.tvlauncher.panel.PainelWeb.pinTrocado(ctx)
+            override fun networkDriveChanged(ctx: Context) = br.paulo.tvlauncher.panel.PainelWeb.unidadeRedeMudou(ctx)
+            override fun networkDriveAddress(ctx: Context) = br.paulo.tvlauncher.panel.PainelWeb.enderecoUnidade(ctx)
+            override fun shellLendingMode(ctx: Context) = br.paulo.tvlauncher.privilege.ShizukuEmbutido.modo(ctx)
+            override fun setShellLendingMode(ctx: Context, mode: br.paulo.tvlauncher.privilege.RegrasEmprestimo.Modo) =
+                br.paulo.tvlauncher.privilege.ShizukuEmbutido.definirModo(ctx, mode)
+            override fun shellLendingStopped(ctx: Context) = br.paulo.tvlauncher.privilege.ShizukuEmbutido.parado(ctx)
+            override fun ownerLendingOn(ctx: Context) = br.paulo.tvlauncher.privilege.DonoEmprestado.ligado(ctx)
+            override fun setOwnerLending(ctx: Context, on: Boolean) = br.paulo.tvlauncher.privilege.DonoEmprestado.definirLigado(ctx, on)
+            override fun ownerLendingStopped(ctx: Context) = br.paulo.tvlauncher.privilege.DonoEmprestado.parado(ctx)
+            override fun startPairing(ctx: Context) = br.paulo.tvlauncher.privilege.PareamentoNaTv.comecar(ctx)
+            override fun homeDims(ctx: Context) = br.paulo.tvlauncher.home.HomeDimmer.on(ctx)
+            override fun setHomeDims(ctx: Context, dim: Boolean) = br.paulo.tvlauncher.home.HomeDimmer.set(ctx, dim)
+            override fun nightlyBackupSummary(ctx: Context) = BackupNoturno.resumo(ctx)
+            override fun appsMissingFromMove(ctx: Context) = br.paulo.tvlauncher.backup.MudarDeTv.faltam(ctx)
+        }
         // Desempenho (no :system) publica no Observador (ObserverTv.publish: caixa-preta e a batida da Sofy).
         br.paulo.tvlauncher.observer.ObserverStore.onPublish = { sinal, valor -> br.paulo.tvlauncher.observer.ObserverTv.publish(sinal, valor) }
         TvOwner.owner = object : TvOwner.Owner {
