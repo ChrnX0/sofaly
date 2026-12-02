@@ -16,6 +16,13 @@ on:
 permissions:
   contents: read
 
+# Mesma fila do "Build e Release" rodado à mão na main (release.yml: grupo release-<ref>, sem cancelar, queue max):
+# um Release publicado no meio desta promoção faria o --latest abaixo voltar para a versão mais velha (02/12/2026).
+concurrency:
+  group: ${{ format('release-{0}', github.ref) }}
+  cancel-in-progress: false
+  queue: max
+
 jobs:
   promover:
     if: github.ref == 'refs/heads/main'
@@ -40,5 +47,10 @@ jobs:
           ATUAL=$(gh release view --repo "$DESTINO" --json tagName --jq .tagName 2>/dev/null || true)
           if printf '%s' "$ATUAL" | grep -Eq '^v[0-9]+$' && [ "${TAG#v}" -le "${ATUAL#v}" ]; then
             echo "::error::$TAG é mais antigo que o Release de todos ($ATUAL)"; exit 1; fi
+          # Confere de novo logo antes de editar: um Release de todos que saiu depois da leitura acima (fora da fila,
+          # ex.: criado à mão) não pode ser empurrado para trás.
+          ATUAL=$(gh release view --repo "$DESTINO" --json tagName --jq .tagName 2>/dev/null || true)
+          if printf '%s' "$ATUAL" | grep -Eq '^v[0-9]+$' && [ "${TAG#v}" -le "${ATUAL#v}" ]; then
+            echo "::error::$TAG é mais antigo que o Release de todos ($ATUAL), publicado agora"; exit 1; fi
           gh release edit "$TAG" --repo "$DESTINO" --prerelease=false --latest
           gh release view "$TAG" --repo "$DESTINO" --json tagName,isPrerelease,publishedAt

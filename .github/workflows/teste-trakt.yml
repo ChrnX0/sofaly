@@ -15,10 +15,19 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Testar 20 títulos
+        # shell: bash = bash -eo pipefail: sem o pipefail o passo saía com o código do tee (0) e ficava verde mesmo com o
+        # script caindo ou sem a chave (02/12/2026).
+        shell: bash
         env:
           TRAKT_ID: ${{ secrets.TRAKT_ID }}
-        run: python3 scripts/teste-trakt.py | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          if [ -z "$TRAKT_ID" ]; then
+            echo "::error::TRAKT_ID vazio: o segredo não chega a este job (está só no Environment \"publicar\"?). Nada foi testado."
+            exit 1
+          fi
+          python3 scripts/teste-trakt.py | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with:
           name: trakt-resultado
           path: trakt-resultado.json
+          if-no-files-found: error
