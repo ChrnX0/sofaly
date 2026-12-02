@@ -177,6 +177,17 @@ object Pareamento {
     private fun substitui(t: Tv, nova: Tv, antiga: Tv?) = mesma(t, nova) || (antiga != null && chave(t) == chave(antiga))
 
     /**
+     * Com várias casas o QR lido não acha a entrada antiga pelo IP, e a tela pergunta a casa. Escolhida a [casa], a mesma
+     * TV é a ÚNICA salva nela naquele [ip] sem id e sem nome no Tailscale (pareada antes de a TV mandar o id), com o mesmo
+     * certificado [fp] ou nenhum salvo: ela vai como antiga para [guardar] e não fica duplicada (revisor 02/12/2026). Com
+     * id/ts, ou outro certificado, é outra TV (ou outro pareamento) e nada se junta; duas TVs no mesmo IP em casas
+     * diferentes continuam duas. Pura.
+     */
+    fun antigaNaCasa(salvas: List<Tv>, ip: String, fp: String, casa: String): Tv? =
+        salvas.filter { it.casa == casa && it.ip == ip && it.id.isEmpty() && it.ts.isEmpty() }
+            .singleOrNull()?.takeIf { it.fp.isEmpty() || it.fp == fp }
+
+    /**
      * As chaves antigas (de [chave]) cujas prefs da TV (chave de aparelho, relay, última TV) passam para a chave de
      * [nova] ao guardar: a TV pareada sem nome no Tailscale que depois ligou o túnel virava "ts:..." e perdia a chave de
      * aparelho e as do relay (caça 02/12/2026). Só do mesmo certificado: a chave de aparelho nunca vai para outro. Pura.

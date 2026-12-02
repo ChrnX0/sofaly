@@ -239,7 +239,6 @@ class TvsActivity : Activity() {
         val antiga = salvas.firstOrNull { lido.ts.isNotEmpty() && it.ts == lido.ts }
             ?: salvas.firstOrNull { lido.id.isNotEmpty() && it.id == lido.id }
             ?: salvas.filter { it.ip == lido.ip }.takeIf { it.size == 1 && Pareamento.casas(salvas).size <= 1 }?.first()
-        val nome = achadas[lido.ip]?.first ?: antiga?.nome ?: "TV"
         // Certificado diferente do que o app conhecia (TV renovou, ou um QR que não veio da TV): nada da TV antiga passa
         // para a nova. Esquece a entrada com a chave de aparelho e as do relay (senão a chave ia, sem PIN, para quem tem o
         // certificado novo) e não herda o nome no Tailscale (revisão de segurança 02/12/2026). O PIN é pedido de novo.
@@ -247,10 +246,14 @@ class TvsActivity : Activity() {
         if (certificadoNovo) Tvs.esquecer(this, antiga!!)
         val herda = if (certificadoNovo) null else antiga
         fun salvar(casa: String) {
+            // Várias casas e a TV não achada antes: na casa escolhida, a salva sem id naquele IP é ela (senão o QR lido
+            // de novo, agora com id, duplicava a TV; revisor 02/12/2026).
+            val h = herda ?: if (antiga == null) Pareamento.antigaNaCasa(salvas, lido.ip, lido.fp, casa) else null
+            val nome = achadas[lido.ip]?.first ?: h?.nome ?: "TV"
             // Lido na tela da TV: este é o certificado em que o app passa a confiar (e só nele).
-            val tv = Pareamento.Tv(nome, lido.ip, lido.fp.ifEmpty { herda?.fp.orEmpty() }, lido.ts.ifEmpty { herda?.ts.orEmpty() },
-                lido.id.ifEmpty { herda?.id.orEmpty() }, casa)
-            Tvs.guardar(this, tv, herda)
+            val tv = Pareamento.Tv(nome, lido.ip, lido.fp.ifEmpty { h?.fp.orEmpty() }, lido.ts.ifEmpty { h?.ts.orEmpty() },
+                lido.id.ifEmpty { h?.id.orEmpty() }, casa)
+            Tvs.guardar(this, tv, h)
             abrir(tv, lido)
         }
         // TV conhecida, ou a primeira TV do app: sem pergunta. TV nova com outras já salvas: "Em qual casa fica?"
