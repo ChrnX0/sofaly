@@ -23,4 +23,6 @@
     <string name="browser_kids_msg">%1$s staat niet op de lijst die de ouders hebben toegestaan.</string>
     <string name="browser_kids_allow">Toestaan (ouders)</string>
     <string name="browser_kids_pin">Ouder-pincode om deze site toe te staan</string>
+    <string name="browser_insecure">Niet veilig · %1$s</string>
+    <string name="browser_ssl_error">%1$s: ongeldig certificaat, pagina geblokkeerd</string>
 </resources>

@@ -23,4 +23,6 @@
     <string name="browser_kids_msg">%1$s немає у списку, який дозволили батьки.</string>
     <string name="browser_kids_allow">Дозволити (батьки)</string>
     <string name="browser_kids_pin">Батьківський PIN, щоб дозволити цей сайт</string>
+    <string name="browser_insecure">Незахищено · %1$s</string>
+    <string name="browser_ssl_error">%1$s: недійсний сертифікат, сторінку заблоковано</string>
 </resources>

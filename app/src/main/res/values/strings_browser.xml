@@ -24,4 +24,6 @@
     <string name="browser_kids_msg">%1$s isn\'t on the list your parents allowed.</string>
     <string name="browser_kids_allow">Allow (parents)</string>
     <string name="browser_kids_pin">Parents\' PIN to allow this site</string>
+    <string name="browser_insecure">Not secure · %1$s</string>
+    <string name="browser_ssl_error">%1$s: invalid certificate, page blocked</string>
 </resources>

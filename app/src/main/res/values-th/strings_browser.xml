@@ -23,4 +23,6 @@
     <string name="browser_kids_msg">%1$s ไม่อยู่ในรายการที่ผู้ปกครองอนุญาต</string>
     <string name="browser_kids_allow">อนุญาต (ผู้ปกครอง)</string>
     <string name="browser_kids_pin">PIN ผู้ปกครองเพื่ออนุญาตเว็บไซต์นี้</string>
+    <string name="browser_insecure">ไม่ปลอดภัย · %1$s</string>
+    <string name="browser_ssl_error">%1$s: ใบรับรองไม่ถูกต้อง บล็อกหน้านี้แล้ว</string>
 </resources>

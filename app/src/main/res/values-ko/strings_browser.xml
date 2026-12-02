@@ -23,4 +23,6 @@
     <string name="browser_kids_msg">%1$s은(는) 보호자가 허용한 목록에 없습니다.</string>
     <string name="browser_kids_allow">허용(보호자)</string>
     <string name="browser_kids_pin">이 사이트를 허용하는 보호자 PIN</string>
+    <string name="browser_insecure">안전하지 않음 · %1$s</string>
+    <string name="browser_ssl_error">%1$s: 인증서가 유효하지 않아 페이지를 차단했습니다</string>
 </resources>

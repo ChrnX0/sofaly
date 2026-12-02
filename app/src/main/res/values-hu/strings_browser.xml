@@ -23,4 +23,6 @@
     <string name="browser_kids_msg">A(z) %1$s nincs rajta a szülők által engedélyezett listán.</string>
     <string name="browser_kids_allow">Engedélyezés (szülők)</string>
     <string name="browser_kids_pin">Szülői PIN az oldal engedélyezéséhez</string>
+    <string name="browser_insecure">Nem biztonságos · %1$s</string>
+    <string name="browser_ssl_error">%1$s: érvénytelen tanúsítvány, az oldal letiltva</string>
 </resources>

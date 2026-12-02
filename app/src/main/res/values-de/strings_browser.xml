@@ -23,4 +23,6 @@
     <string name="browser_kids_msg">%1$s steht nicht auf der Liste, die die Eltern freigegeben haben.</string>
     <string name="browser_kids_allow">Freigeben (Eltern)</string>
     <string name="browser_kids_pin">Eltern-PIN zum Freigeben dieser Website</string>
+    <string name="browser_insecure">Nicht sicher · %1$s</string>
+    <string name="browser_ssl_error">%1$s: Zertifikat ungültig, Seite blockiert</string>
 </resources>

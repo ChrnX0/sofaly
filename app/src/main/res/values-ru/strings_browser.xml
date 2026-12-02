@@ -23,4 +23,6 @@
     <string name="browser_kids_msg">Сайта %1$s нет в списке, разрешённом родителями.</string>
     <string name="browser_kids_allow">Разрешить (родители)</string>
     <string name="browser_kids_pin">Родительский PIN, чтобы разрешить этот сайт</string>
+    <string name="browser_insecure">Не защищено · %1$s</string>
+    <string name="browser_ssl_error">%1$s: недействительный сертификат, страница заблокирована</string>
 </resources>

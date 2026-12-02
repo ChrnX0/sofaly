@@ -23,4 +23,6 @@
     <string name="browser_kids_msg">%1$s není na seznamu, který rodiče povolili.</string>
     <string name="browser_kids_allow">Povolit (rodiče)</string>
     <string name="browser_kids_pin">Rodičovský PIN pro povolení tohoto webu</string>
+    <string name="browser_insecure">Nezabezpečeno · %1$s</string>
+    <string name="browser_ssl_error">%1$s: neplatný certifikát, stránka zablokována</string>
 </resources>
