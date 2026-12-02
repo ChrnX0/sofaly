@@ -3,6 +3,7 @@ package br.paulo.tvlauncher.network
 import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.TvNotice
+import br.paulo.tvlauncher.resources.R
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.Network
@@ -426,8 +427,11 @@ object UnifiCliente {
         UnifiArmazem.definirConhecidos(app, Unifi.juntarConhecidos(antigos, leitura.aparelhos))
         if (!semeado) return "primeira leitura: ${leitura.aparelhos.size} aparelho(s) anotados, sem aviso"
         if (novos.isEmpty()) return "nenhum aparelho novo (${leitura.aparelhos.size} conectados)"
-        val titulo = if (novos.size == 1) "📶  Aparelho novo na rede" else "📶  ${novos.size} aparelhos novos na rede"
-        val r = TvNotice.show(app, titulo, Unifi.textoNovos(novos), 30, sound = false, keepIfScreenOff = true)
+        // Sem emoji no título (02/12/2026): o leitor de tela lia "antena" antes do aviso; e o texto agora segue a língua da TV.
+        val titulo = if (novos.size == 1) app.getString(R.string.unifi_new_device)
+            else app.resources.getQuantityString(R.plurals.unifi_new_devices, novos.size, novos.size)
+        val texto = Unifi.textoNovos(novos) { " " + app.getString(R.string.unifi_and_more, it) }
+        val r = TvNotice.show(app, titulo, texto, 30, sound = false, keepIfScreenOff = true)
         Log.i(TAG, "${novos.size} aparelho(s) novo(s): ${r.word}")
         return "avisou ${novos.size} aparelho(s) novo(s) (${r.word})"
     }

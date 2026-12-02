@@ -74,8 +74,8 @@ internal fun PainelRapidoActivity.preencherAvisos() {
     val indiceFocado = linhaFocada?.let { listaAvisos.indexOfChild(it) } ?: -1
     val noX = focado?.tag == PainelRapidoActivity.TAG_X
     listaAvisos.removeAllViews()
-    txtSecao.text = if (avisos.isEmpty()) getString(R.string.pr_notificacoes)
-        else "${getString(R.string.pr_notificacoes)} · ${avisos.size}"
+    if (avisos.isEmpty()) { txtSecao.text = getString(R.string.pr_notificacoes); txtSecao.contentDescription = null }
+    else contarNaSecao(txtSecao, getString(R.string.pr_notificacoes), avisos.size)
     limpar.visibility = if (avisos.isEmpty() && daTv.isEmpty()) View.GONE else View.VISIBLE
     if (avisos.isEmpty()) {
         listaAvisos.addView(Estilo.texto(this, Estilo.Papel.LEGENDA,
@@ -88,7 +88,7 @@ internal fun PainelRapidoActivity.preencherAvisos() {
     // Central de avisos (ideia 35): os últimos avisos do próprio launcher (chuva, recado, manutenção...), que antes
     // sumiam quando o seguinte chegava. OK mostra de novo na tela; o X tira da lista.
     if (daTv.isNotEmpty()) {
-        listaAvisos.addView(Estilo.secao(this, getString(R.string.pr_avisos_tv) + " · ${daTv.size}"))
+        listaAvisos.addView(secaoContada(getString(R.string.pr_avisos_tv), daTv.size))
         val app = "Sofaly"   // nome do produto, não traduz
         for ((i, h) in daTv.withIndex()) {
             val a = NotificacoesTv.Aviso("tv:${h.quando}", packageName, app, h.titulo, h.texto, h.quando)
@@ -104,12 +104,12 @@ internal fun PainelRapidoActivity.preencherAvisos() {
     val compras = mural.compras
     // Ideia 95: os recados fixos, editáveis pela TV: OK marca como lido (sai do protetor), X apaga.
     if (mural.recados.isNotEmpty()) {
-        listaAvisos.addView(Estilo.secao(this, getString(R.string.pg_recado) + " · ${mural.recados.size}"))
+        listaAvisos.addView(secaoContada(getString(R.string.pg_recado), mural.recados.size))
         for ((i, r) in mural.recados.withIndex())
             listaAvisos.addView(linhaRecado(r, mural.lido(r)), LinearLayout.LayoutParams(-1, -2).apply { if (i > 0) topMargin = dp(Estilo.E1) })
     }
     if (compras.isNotEmpty()) {
-        listaAvisos.addView(Estilo.secao(this, getString(R.string.pg_compras) + " · ${compras.size}"))
+        listaAvisos.addView(secaoContada(getString(R.string.pg_compras), compras.size))
         for ((i, item) in compras.withIndex())
             listaAvisos.addView(linhaCompra(item), LinearLayout.LayoutParams(-1, -2).apply { if (i > 0) topMargin = dp(Estilo.E1) })
     }
@@ -120,6 +120,16 @@ internal fun PainelRapidoActivity.preencherAvisos() {
         val v = alvo?.let { l -> (if (noX) l.findViewWithTag<View>(PainelRapidoActivity.TAG_X) else null) ?: focavelDaLinha(l) }
         (v ?: blocosNaTela.lastOrNull() ?: tVisita.casca).requestFocus()
     }
+}
+
+/** Título de seção com contagem: "Recados · 2" na tela, "Recados, 2" no leitor de tela (QuickPanelSpeech). */
+internal fun PainelRapidoActivity.secaoContada(nome: String, n: Int): TextView =
+    Estilo.secao(this, nome).also { contarNaSecao(it, nome, n) }
+
+internal fun contarNaSecao(t: TextView, nome: String, n: Int) {
+    val (visto, falado) = QuickPanelSpeech.counted(nome, n)
+    t.text = visto
+    t.contentDescription = falado
 }
 
 /** O cartão focável de uma linha da lista (a própria linha, se ela é focável; senão o 1º filho). */
@@ -139,7 +149,7 @@ internal fun PainelRapidoActivity.linhaAviso(
     }
     val textos = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        addView(Estilo.texto(this@linhaAviso, Estilo.Papel.LEGENDA, "${a.app} · $quando").apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END })
+        addView(Estilo.texto(this@linhaAviso, Estilo.Papel.LEGENDA, a.app + QuickPanelSpeech.DOT + quando).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END })
         addView(Estilo.texto(this@linhaAviso, Estilo.Papel.CORPO, a.titulo).apply { maxLines = 2; ellipsize = TextUtils.TruncateAt.END })
         if (a.texto.isNotBlank()) addView(Estilo.texto(this@linhaAviso, Estilo.Papel.LEGENDA, a.texto).apply { maxLines = 2; ellipsize = TextUtils.TruncateAt.END })
     }
@@ -150,6 +160,8 @@ internal fun PainelRapidoActivity.linhaAviso(
         isClickable = true
         setPaddingRelative(dp(Estilo.E2 - 4), dp(Estilo.E1 + 4), dp(Estilo.E2 - 4), dp(Estilo.E1 + 4))
         background = Estilo.superficie(this@linhaAviso, false)
+        // Um nome só para o leitor de tela: "YouTube, há 5 min, título, texto", sem o "·" e sem emoji nas pontas.
+        contentDescription = QuickPanelSpeech.phrase(a.app, quando, a.titulo, a.texto)
         addView(icone, LinearLayout.LayoutParams(dp(28), dp(28)).apply { marginEnd = dp(Estilo.E2 - 4) })
         addView(textos, LinearLayout.LayoutParams(0, -2, 1f))
         setOnClickListener { if (aoAbrir()) finish() }

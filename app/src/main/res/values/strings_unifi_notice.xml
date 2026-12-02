@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Aviso de aparelho novo na rede (UnifiCliente), sem emoji no título (02/12/2026). -->
+    <string name="unifi_new_device">New device on the network</string>
+    <plurals name="unifi_new_devices">
+        <item quantity="one">%1$d new device on the network</item>
+        <item quantity="other">%1$d new devices on the network</item>
+    </plurals>
+    <string name="unifi_and_more">and %1$d more</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unifi_new_device">Perangkat baru di jaringan</string>
+    <plurals name="unifi_new_devices">
+        <item quantity="other">%1$d perangkat baru di jaringan</item>
+    </plurals>
+    <string name="unifi_and_more">dan %1$d lainnya</string>
+</resources>

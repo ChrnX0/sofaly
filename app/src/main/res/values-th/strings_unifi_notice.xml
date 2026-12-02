@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unifi_new_device">อุปกรณ์ใหม่ในเครือข่าย</string>
+    <plurals name="unifi_new_devices">
+        <item quantity="other">อุปกรณ์ใหม่ %1$d เครื่องในเครือข่าย</item>
+    </plurals>
+    <string name="unifi_and_more">และอีก %1$d เครื่อง</string>
+</resources>

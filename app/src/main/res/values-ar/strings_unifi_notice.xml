@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unifi_new_device">جهاز جديد على الشبكة</string>
+    <plurals name="unifi_new_devices">
+        <item quantity="zero">%1$d أجهزة جديدة على الشبكة</item>
+        <item quantity="one">%1$d جهاز جديد على الشبكة</item>
+        <item quantity="two">%1$d جهازان جديدان على الشبكة</item>
+        <item quantity="few">%1$d أجهزة جديدة على الشبكة</item>
+        <item quantity="many">%1$d جهازًا جديدًا على الشبكة</item>
+        <item quantity="other">%1$d جهاز جديد على الشبكة</item>
+    </plurals>
+    <string name="unifi_and_more">و%1$d أخرى</string>
+</resources>
