@@ -345,8 +345,8 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
                 val atraso = StripHome.ESCALONA_MS * (col - ini)
                 if (visivel) {
                     k.raiz.animate().translationY(ty).alpha(1f).setStartDelay(atraso)
-                        .setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo).withEndAction { k.raiz.animate().setStartDelay(0) }.start()   // withLayer: o card anda como textura (a troca de mundo ficou cara com todos juntos, #926)
-                    k.fora?.let { f -> f.animate().translationY(fy).alpha(1f).setStartDelay(atraso).setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo)
+                        .setDuration(StripHome.MS).setInterpolator(curva).withEndAction { k.raiz.animate().setStartDelay(0) }.start()   // cards a 250 ms e curva antiga: com 420 ms a troca de mundo media 12% de quadros lentos (Y: 4%)
+                    k.fora?.let { f -> f.animate().translationY(fy).alpha(1f).setStartDelay(atraso).setDuration(StripHome.MS).setInterpolator(curva)
                         .withEndAction { f.animate().setStartDelay(0) }.start() }
                 } else k.raiz.translationY = ty
             }
@@ -368,7 +368,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             anel.animate().cancel()
             if (anima && !mundoNovo) anel.animate().translationX(ax).translationY(ay).alpha(ligado).setDuration(StripHome.MS).setInterpolator(curva).start()
             else { anel.translationX = ax; anel.translationY = ay; anel.alpha = if (anima && mundoNovo) 0f else ligado
-                if (anima && mundoNovo && ligado > 0f) anel.animate().alpha(1f).setStartDelay(StripHome.ESCALONA_MS * (sCol - ini)).setDuration(StripHome.MS_VOO)
+                if (anima && mundoNovo && ligado > 0f) anel.animate().alpha(1f).setStartDelay(StripHome.ESCALONA_MS * (sCol - ini)).setDuration(StripHome.MS)
                     .withEndAction { anel.animate().setStartDelay(0) }.start() }
         }
         // placa de vidro atrás dos visíveis
