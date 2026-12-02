@@ -62,7 +62,7 @@ class PartsPlanTest {
         fun com(e: JSONObject) = PartsPlan.parse(full().apply { getJSONArray("files").put(e) }.toString())
         assertNull(com(entry("../sofaly-launcher.apk", "base", "x")))
         assertNull(com(entry("sofaly-launcher.apk", "base")))         // nome do APK cheio: nunca é parte
-        assertNull(com(entry("part-x.apk", "ffmpeg")))
+        assertNull(com(entry("part-x.apk", "Ffmpeg!")))                // nome de parte fora do alfabeto
         assertNull(com(entry("part-x.apk", "base", "x86_64")))
         assertNull(com(entry("part-x.apk", "base", "", 0)))
         assertNull(com(entry("part-x.apk", "base", "", PartsPlan.MAX_SIZE + 1)))
@@ -72,6 +72,26 @@ class PartsPlanTest {
         assertNull(PartsPlan.parse("{}"))
         assertNull(PartsPlan.parse("lixo"))
         assertNull(PartsPlan.parse(JSONObject().put("versionCode", 1).put("files", JSONArray()).toString()))
+    }
+
+    /** Parte de um Release mais novo (ffmpeg): fica de fora e o resto do plano sai igual, para as duas arquiteturas. */
+    @Test fun unknownPartFromANewerReleaseIsSkipped() {
+        val com = full().apply {
+            getJSONArray("files").put(entry("part-ffmpeg.apk", "ffmpeg"))
+                .put(entry("part-ffmpeg-arm64_v8a.apk", "ffmpeg", "arm64-v8a"))
+                .put(entry("part-ffmpeg-armeabi_v7a.apk", "ffmpeg", "armeabi-v7a"))
+        }
+        val novo = PartsPlan.parse(com.toString())!!
+        val velho = PartsPlan.parse(full().toString())!!
+        assertEquals(velho, novo)
+        for (abi in PartsPlan.ABIS) for (partes in listOf(emptySet(), setOf("translate"), setOf("tunnel"), setOf("translate", "tunnel")))
+            assertEquals(PartsPlan.files(velho, abi, partes), PartsPlan.files(novo, abi, partes))
+        assertNull(PartsPlan.files(novo, "arm64-v8a", setOf("ffmpeg")))   // pedir a parte desconhecida continua sem plano
+        // A entrada desconhecida ainda passa pelas conferências: nome repetido ou sha estranho derrubam o índice.
+        assertNull(PartsPlan.parse(full().apply { getJSONArray("files").put(entry("part-base.apk", "ffmpeg")) }.toString()))
+        assertNull(PartsPlan.parse(full().apply { getJSONArray("files").put(entry("part-f.apk", "ffmpeg").put("sha256", "zz")) }.toString()))
+        // Só partes desconhecidas: sem plano (o APK cheio vale).
+        assertNull(PartsPlan.parse(JSONObject().put("versionCode", 1).put("files", JSONArray().put(entry("part-f.apk", "ffmpeg"))).toString()))
     }
 
     @Test fun keepsInstalledPartsAndAddsThoseInUse() {

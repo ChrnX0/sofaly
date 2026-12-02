@@ -27,10 +27,17 @@ object PartsPlan {
 
     private val NOME = Regex("part-[a-z0-9_-]+\\.apk")
     private val SHA = Regex("[0-9a-f]{64}")
+    /** Nome de parte (conhecida ou de um Release mais novo): o mesmo alfabeto do bundletool. */
+    private val PARTE = Regex("[a-z][a-z0-9_]{0,40}")
     /** Nenhum APK nosso passa disso (a base inteira tem ~24 MB); protege o disco de um índice estranho. */
     const val MAX_SIZE = 96L * 1024 * 1024
 
-    /** Lê o índice; null se qualquer entrada for estranha (nome, parte, arquitetura, sha, tamanho) ou repetida. */
+    /**
+     * Lê o índice; null se qualquer entrada for estranha (nome, nome de parte, arquitetura, sha, tamanho) ou repetida.
+     * Parte que esta versão não conhece (de um Release mais novo, ex.: ffmpeg) é deixada de fora, não derruba o índice:
+     * antes, qualquer parte nova mandava toda TV com o leitor velho de volta ao APK cheio (refatoração G, 02/12/2026).
+     * Por isso toda parte nova precisa ser sob demanda de verdade: o app novo tem de abrir sem ela (como translate e tunnel).
+     */
     fun parse(text: String): Index? = try {
         val o = JSONObject(text)
         val code = o.getLong("versionCode")
@@ -40,10 +47,11 @@ object PartsPlan {
             File(f.getString("name"), f.getString("split"), f.optString("abi", ""), f.getString("sha256").lowercase(), f.getLong("size"))
         }
         val ok = code > 0 && files.isNotEmpty() && files.all {
-            NOME.matches(it.name) && it.split in KNOWN && (it.abi.isEmpty() || it.abi in ABIS) && SHA.matches(it.sha256) &&
+            NOME.matches(it.name) && PARTE.matches(it.split) && (it.abi.isEmpty() || it.abi in ABIS) && SHA.matches(it.sha256) &&
                 it.size in 1..MAX_SIZE
         } && files.map { it.name }.toSet().size == files.size && files.map { it.split to it.abi }.toSet().size == files.size
-        if (ok) Index(code, files) else null
+        val conhecidas = files.filter { it.split in KNOWN }
+        if (ok && conhecidas.isNotEmpty()) Index(code, conhecidas) else null
     } catch (_: Exception) { null }
 
     /**
