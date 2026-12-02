@@ -1,45 +1,27 @@
 package br.paulo.tvlauncher.panel
 
-import br.paulo.tvlauncher.Markup
 import br.paulo.tvlauncher.DeviceName
-import br.paulo.tvlauncher.TvNotice
-import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.Fundo
 import android.content.Context
-import android.os.Handler
-import android.os.Looper
 import android.os.Process
 import android.util.Log
-import br.paulo.tvlauncher.AvisoTv
-import br.paulo.tvlauncher.BuildConfig
-import br.paulo.tvlauncher.Compartilhar
 import br.paulo.tvlauncher.ConectarClaudeActivity
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.CuidarDeLongeTv
-import br.paulo.tvlauncher.Gatilhos
 import br.paulo.tvlauncher.LoginGoogle
 import br.paulo.tvlauncher.PainelApps
-import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.network.HomeLan
 import br.paulo.tvlauncher.resources.R
-import br.paulo.tvlauncher.VodActivity
 import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.backup.BackupAutomatico
 import br.paulo.tvlauncher.backup.BackupCompleto
 import br.paulo.tvlauncher.backup.BackupConfig
-import br.paulo.tvlauncher.backup.DriveBackup
 import br.paulo.tvlauncher.backup.MudarDeTv
 import br.paulo.tvlauncher.backup.MudarDeTvRegras
 import br.paulo.tvlauncher.family.FotoPerfil
-import br.paulo.tvlauncher.family.LocalProfileCleanup
-import br.paulo.tvlauncher.family.LocalProfileStore
-import br.paulo.tvlauncher.family.LocalProfiles
-import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.Perfil
-import br.paulo.tvlauncher.family.PerfilCriancaTv
 import br.paulo.tvlauncher.family.Recado
-import br.paulo.tvlauncher.home.MenuApp
 import br.paulo.tvlauncher.mcp.ChaveAcesso
 import br.paulo.tvlauncher.mcp.DesafiosChave
 import br.paulo.tvlauncher.mcp.TunelTailscale
@@ -47,11 +29,6 @@ import br.paulo.tvlauncher.network.HistoricoRede
 import br.paulo.tvlauncher.observer.ObserverStore
 import br.paulo.tvlauncher.observer.SofyMotion
 import br.paulo.tvlauncher.observer.SofyTv
-import br.paulo.tvlauncher.observer.SofyVoice
-import br.paulo.tvlauncher.player.PlayerArmazem
-import br.paulo.tvlauncher.player.PlayerCarga
-import br.paulo.tvlauncher.player.ServicosContas
-import br.paulo.tvlauncher.player.ServicosFilmes
 import br.paulo.tvlauncher.privilege.Confirmacoes
 import br.paulo.tvlauncher.privilege.Congelar
 import br.paulo.tvlauncher.privilege.PrimeiraPoderes
@@ -61,7 +38,6 @@ import br.paulo.tvlauncher.screensaver.VideosProtetor
 import br.paulo.tvlauncher.settings.AltoContraste
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.txt
-import br.paulo.tvlauncher.weather.LocalClima
 import java.io.File
 import java.io.IOException
 import java.net.InetAddress
@@ -359,7 +335,7 @@ object PainelWeb {
         try { porta.close() } catch (_: IOException) {}
     }
 
-    private fun ligadoTls(): Boolean = servidorTls?.isClosed == false
+    internal fun ligadoTls(): Boolean = servidorTls?.isClosed == false
 
     /**
      * A chave "Unidade de rede" mudou (TV ou painel): liga ou desliga o anúncio na rede. O servidor em si não precisa
@@ -406,67 +382,6 @@ object PainelWeb {
     private fun hostOk(host: String?, https: Boolean): Boolean =
         if (https) ChecagensPainel.viaHttps(host, nomesTls(), PainelTls.PORTA)
         else ChecagensPainel.hostPermitido(host, nomesPermitidos(), Config.PAINEL_PORTA) || ChecagensPainel.viaHttps(host, nomesHttps())
-
-    /** Página do passo a passo (assets/painel/certificado.html), com os dados do certificado já preenchidos. */
-    private fun paginaCertificado(agente: String?, idioma: String?): Resposta {
-        val modelo = app.assets.open("painel/certificado.html").use { it.readBytes() }.toString(Charsets.UTF_8)
-        val html = PainelTls.estado(app, ipsDaRede(), ligadoTls()).let { PaginaCertificado.preencher(modelo, it, it.optString("nome"), agente, idioma) }
-        return Resposta(200, "text/html; charset=utf-8", html.toByteArray())
-    }
-
-    /**
-     * O XML do aparelho UPnP. O duplo clique abre o painel, no mesmo host que o Windows usou para buscar o XML (o IP da
-     * TV). Pelo http de propósito: o https da TV só abre sem aviso de segurança em quem já instalou o certificado dela.
-     */
-    private fun descricaoUpnp(host: String?): Resposta {
-        val pagina = "http://${host ?: (ipsDaRede().minOrNull() + ":" + Config.PAINEL_PORTA)}/"
-        val xml = Ssdp.descricao(Ssdp.nomeVisivel(PainelVizinhos.nomeDaTv(app), app.getString(br.paulo.tvlauncher.resources.R.string.ssdp_painel)), Ssdp.uuid(PainelVizinhos.idDaTv(app)), pagina)
-        return Resposta(200, "text/xml; charset=utf-8", xml.toByteArray())
-    }
-
-    /** A descrição do aparelho MTP (a TV em "Este Computador"); a página dele é o próprio painel. */
-    private fun descricaoMtp(host: String?): Resposta {
-        val pagina = "http://${host ?: (ipsDaRede().minOrNull() + ":" + Config.PAINEL_PORTA)}/"
-        val id = PainelVizinhos.idDaTv(app)
-        val xml = Ssdp.descricaoMtp(Ssdp.nomeNaUnidade(PainelVizinhos.nomeDaTv(app)), Ssdp.uuidMtp(id), pagina, id)
-        return Resposta(200, "text/xml; charset=utf-8", xml.toByteArray())
-    }
-
-    /** Página com o endereço da unidade de rede para mapear (o nome do certificado e, se estiver nele, o IP). */
-    private fun paginaUnidade(): Resposta {
-        val modelo = app.assets.open("painel/unidade.html").use { it.readBytes() }.toString(Charsets.UTF_8)
-        val est = PainelTls.estado(app, ipsDaRede(), ligadoTls())
-        val ip = if (est.isNull("enderecoIp")) "" else est.optString("enderecoIp", "")
-        var html = modelo.replace(Regex("<!--se:comip-->(.*?)<!--fim:comip-->", RegexOption.DOT_MATCHES_ALL)) { if (ip.isNotEmpty()) it.groupValues[1] else "" }
-        html = html.replace("{{ENDERECO}}", Markup.escape("https://${PainelTls.nome(app)}:${PainelTls.PORTA}${DavLogica.PREFIXO}/"))
-            .replace("{{ENDERECO_IP}}", Markup.escape(if (ip.isEmpty()) "" else ip.trimEnd('/') + DavLogica.PREFIXO + "/"))
-        return Resposta(200, "text/html; charset=utf-8", html.toByteArray())
-    }
-
-    /**
-     * O .cmd que deixa o Windows pronto e mapeia a unidade (ConectorWindows). Livre como o certificado: só leva o
-     * endereço e o certificado público. Usa o IP quando ele está no certificado (nome sem ponto nem todo PC resolve).
-     */
-    private fun conectorWindows(idioma: String?): Resposta {
-        val pt = ConectorWindows.portugues(idioma)
-        val pem = PainelTls.pemDaCa() ?: return erro(503, "o certificado ainda não foi gerado; tente em 1 minuto")
-        val host = hostConector()
-        val texto = ConectorWindows.script(host, PainelTls.PORTA, pem, Ssdp.nomeNaUnidade(PainelVizinhos.nomeDaTv(app)), pt) ?: return erro(503, "não consegui montar o conector")
-        return Resposta(200, "application/octet-stream", texto.toByteArray(Charsets.US_ASCII),
-            mapOf("Content-Disposition" to "attachment; filename=\"${ConectorWindows.arquivo(pt)}\"", "Cache-Control" to "no-store"))
-    }
-
-    /** O endereço da TV no conector: o IP quando ele está no certificado (nome sem ponto nem todo PC resolve). */
-    private fun hostConector(): String {
-        val noCert = PainelTls.nomesNoCertificado()
-        return ipsDaRede().firstOrNull { it in noCert } ?: PainelTls.nome(app)
-    }
-
-    private fun arquivoCertificado(): Resposta {
-        val pem = PainelTls.pemDaCa() ?: return erro(503, "o certificado ainda não foi gerado; tente em 1 minuto")
-        return Resposta(200, "application/x-x509-ca-cert", pem.toByteArray(),
-            mapOf("Content-Disposition" to "attachment; filename=\"sofaly-panel.crt\""))
-    }
 
     private fun aceitar(s: ServerSocket, https: Boolean) {
         while (!s.isClosed) {
@@ -873,17 +788,8 @@ object PainelWeb {
             // Estudo do painel (PR 5): "Escondidos" dos Apps só abre com o PIN conferido há pouco, igual à TV.
             "/api/elevada" -> if (req.metodo == "GET") return if (sessoes.elevada(token)) json(200, JSONObject().put("ok", true)) else precisaPin()
             "/api/apps" -> if (req.metodo == "GET") return json(200, JSONObject().put("apps", PainelApps.listar(app)))
-            "/api/backup" -> if (req.metodo == "GET") {
-                PainelArmazem.registrar(app, ip, "baixar backup", "ok")
-                return Resposta(200, "application/json; charset=utf-8", BackupConfig.exportar(app).toByteArray(),
-                    mapOf("Content-Disposition" to "attachment; filename=\"launcher-backup.json\""))
-            }
-            "/api/backup/anterior" -> if (req.metodo == "GET") {
-                val f = BackupConfig.arquivoAnterior(app)
-                if (!f.exists()) return erro(404, "nenhuma restauração feita ainda")
-                return Resposta(200, "application/json; charset=utf-8", f.readBytes(),
-                    mapOf("Content-Disposition" to "attachment; filename=\"launcher-antes-de-restaurar.json\""))
-            }
+            "/api/backup" -> if (req.metodo == "GET") return baixarBackup(ip)
+            "/api/backup/anterior" -> if (req.metodo == "GET") return backupAnterior()
             "/api/backup/restaurar" -> if (req.metodo == "POST") return restaurar(req, token, ip)
             // Backup completo e cifrado (BackupCompleto.kt): leva segredos, então baixar também pede o PIN de novo.
             "/api/backup/completo" -> if (req.metodo == "POST") return backupCompleto(req, token, ip)
@@ -891,17 +797,8 @@ object PainelWeb {
             "/api/mudar/enviar" -> if (req.metodo == "POST") return enviarParaTvNova(req, token, ip)   // elevação 19.7
             "/api/backup/completo/restaurar" -> if (req.metodo == "POST") return restaurarCompleto(req, token, ip)
             // Backup automático (BackupAutomatico.kt): as cópias diárias guardadas na TV.
-            "/api/backup/automaticos" -> if (req.metodo == "GET") return json(200, JSONObject().put("copias",
-                org.json.JSONArray().apply {
-                    for (f in BackupAutomatico.listar(app)) put(JSONObject().put("nome", f.name).put("tamanho", f.length()).put("quando", f.lastModified()))
-                }))
-            "/api/backup/automatico" -> if (req.metodo == "GET") {
-                val nome = req.consulta["nome"] ?: ""
-                val f = BackupAutomatico.arquivo(app, nome) ?: return erro(404, "essa cópia não existe")
-                PainelArmazem.registrar(app, ip, "baixar cópia automática $nome", "ok")
-                return Resposta(200, "application/json; charset=utf-8", f.readBytes(),
-                    mapOf("Content-Disposition" to "attachment; filename=\"launcher-$nome\""))
-            }
+            "/api/backup/automaticos" -> if (req.metodo == "GET") return copiasAutomaticas()
+            "/api/backup/automatico" -> if (req.metodo == "GET") return baixarCopiaAutomatica(req, ip)
             // Backup noturno cifrado (BackupNoturno.kt): o mesmo que a TV configura em Configurações > Backup noturno.
             "/api/backup/noturno" -> if (req.metodo == "GET") return json(200, backupNoturnoEstado())
             "/api/backup/noturno/config" -> if (req.metodo == "POST") return backupNoturnoConfig(req, token, ip)
@@ -910,36 +807,12 @@ object PainelWeb {
             // as mesmas opções). Mesmo login por código da tela da TV (FotoPerfilActivity com EXTRA_DRIVE).
             "/api/backup/drive/conectar" -> if (req.metodo == "POST") return driveConectar(token, ip)
             "/api/backup/drive/login" -> if (req.metodo == "GET") return json(200, driveLoginEstado())
-            "/api/backup/drive/qr" -> if (req.metodo == "GET") {
-                val s = loginDrive?.takeIf { it.estado == LoginGoogle.Estado.ESPERANDO } ?: return erro(404, "sem código agora")
-                return Resposta(200, "image/png", QrCodigo.png(s.urlVerificacao), mapOf("Cache-Control" to "no-store"))
-            }
-            "/api/backup/drive/cancelar" -> if (req.metodo == "POST") {
-                loginDrive?.let { if (it.estado == LoginGoogle.Estado.ESPERANDO) it.estado = LoginGoogle.Estado.ERRO }
-                loginDrive = null
-                return json(200, backupNoturnoEstado())
-            }
-            "/api/backup/drive/desconectar" -> if (req.metodo == "POST") {
-                if (!sessoes.elevada(token)) return precisaPin()
-                DriveBackup.desconectar(app)
-                PainelArmazem.registrar(app, ip, "Google Drive: desconectar", "ok")   // sem o e-mail no registro
-                return json(200, backupNoturnoEstado())
-            }
-            "/api/backup/drive/copias" -> if (req.metodo == "GET") {
-                if (!DriveBackup.conectado(app)) return erro(400, "conecte a conta do Google Drive primeiro")
-                val copias = try { DriveBackup.listar(app) } catch (e: Exception) {
-                    return erro(502, "o Drive não respondeu: ${e.message ?: e.javaClass.simpleName}")
-                }
-                return json(200, JSONObject().put("copias", JSONArray().apply {
-                    for (c in copias) put(JSONObject().put("id", c.id).put("nome", c.nome).put("tamanho", c.tamanho))
-                }))
-            }
+            "/api/backup/drive/qr" -> if (req.metodo == "GET") return driveQr()
+            "/api/backup/drive/cancelar" -> if (req.metodo == "POST") return driveCancelar()
+            "/api/backup/drive/desconectar" -> if (req.metodo == "POST") return driveDesconectar(token, ip)
+            "/api/backup/drive/copias" -> if (req.metodo == "GET") return driveCopias()
             "/api/backup/drive/restaurar" -> if (req.metodo == "POST") return driveRestaurar(req, token, ip)
-            "/api/backup/automatico/restaurar" -> if (req.metodo == "POST") {
-                val nome = req.consulta["nome"] ?: ""
-                val f = BackupAutomatico.arquivo(app, nome) ?: return erro(404, "essa cópia não existe")
-                return restaurarTexto(f.readText(), token, ip, "restaurar cópia automática $nome")
-            }
+            "/api/backup/automatico/restaurar" -> if (req.metodo == "POST") return restaurarCopiaAutomatica(req, token, ip)
             // Aba Saúde (PainelSaude.kt). ?rapido=1 pula o shell (só os números que o app lê sozinho, na hora).
             // "acesso" (lote 10/11/2026): shell próprio, túnel do Claude e a última manutenção da noite (SaudeAcesso).
             // Barato (lê memória e prefs), então vai também no ?rapido=1.
@@ -951,108 +824,30 @@ object PainelWeb {
                 .also { SofyTv.resolveNotes(app, it, req.consulta["lang"]) })
             // Sofy (20/11/2026): os movimentos (mesma fonte da TV, SofyMotion) e a chave "Sofy fala". O POST só liga/desliga a voz.
             "/api/sofy" -> when (req.metodo) {
-                "GET" -> return json(200, SofyMotion.toJson().put("voice_on", SofyVoice.voiceOn(app)).put("screen_reader", SofyVoice.screenReaderOn(app))
-                    .put("community_share", br.paulo.tvlauncher.observer.SofyCommunityTv.sharing(app))
-                    // #541: o "Sim" da tela da TV também manda o relato dos consertos; o painel avisa quando está ligado.
-                    .put("fleet_consent", br.paulo.tvlauncher.observer.SofyCommunityTv.fleetConsent(app)))
-                "POST" -> {
-                    val o = try { JSONObject(req.corpoTexto()) } catch (e: Exception) { return erro(400, "JSON") }
-                    // Ideia 41: "Ajudar outras casas" (manda só pacote, versão e tipo das lições desta TV). Desligar desliga também o
-                    // relato dos consertos e esquece o que foi (#541); ligar por aqui liga só as fichas.
-                    if (o.has("community_share")) {
-                        val sim = o.optBoolean("community_share")
-                        br.paulo.tvlauncher.observer.SofyCommunityTv.setSharing(app, sim)
-                        PainelArmazem.registrar(app, ip, "Ajudar outras casas", if (sim) "ligado" else "desligado")
-                        return json(200, JSONObject().put("ok", true).put("community_share", br.paulo.tvlauncher.observer.SofyCommunityTv.sharing(app))
-                            .put("fleet_consent", br.paulo.tvlauncher.observer.SofyCommunityTv.fleetConsent(app)))
-                    }
-                    val ligar = try { o.getBoolean("voice") } catch (e: Exception) { return erro(400, "falta voice") }
-                    SofyVoice.setVoiceOn(app, ligar)
-                    PainelArmazem.registrar(app, ip, "Sofy fala", if (ligar) "ligada" else "desligada")
-                    return json(200, JSONObject().put("ok", true).put("voice_on", ligar))
-                }
+                "GET" -> return sofyEstado()
+                "POST" -> return sofyMudar(req, ip)
             }
             // A IA do dono (25/11/2026, SofyAi): provedor, endereço e modelo; a chave só entra, nunca volta. Junto, os casos
             // que a Sofy consertou sozinha (SofyRepairTv). {"test":true} = pergunta de teste à IA.
             "/api/sofy/ai" -> when (req.metodo) {
-                "GET" -> return json(200, br.paulo.tvlauncher.observer.SofyAi.json(app)
-                    .put("cases", br.paulo.tvlauncher.observer.SofyRepairTv.reportJson(app).optJSONArray("cases")))
-                "POST" -> {
-                    val o = try { JSONObject(req.corpoTexto()) } catch (e: Exception) { return erro(400, "JSON") }
-                    // {"backup":true,...} = a IA RESERVA (segunda chave; também dá a segunda opinião sobre regra nova).
-                    val slot = if (o.optBoolean("backup")) br.paulo.tvlauncher.observer.SofyAi.BACKUP else ""
-                    if (o.optBoolean("test")) return json(200, JSONObject().put("ok", br.paulo.tvlauncher.observer.SofyAi.test(app, slot)))
-                    val pronto = br.paulo.tvlauncher.observer.SofyAi.save(app, o.optString("provider"), o.optString("base"), o.optString("model"),
-                        if (o.has("key")) o.optString("key") else null, slot, if (o.has("model_review")) o.optString("model_review") else null)
-                    if (o.has("budget_tokens")) br.paulo.tvlauncher.observer.SofyAi.setBudget(app, o.optLong("budget_tokens"))
-                    PainelArmazem.registrar(app, ip, if (slot.isEmpty()) "IA da Sofy" else "IA reserva da Sofy", o.optString("provider").ifEmpty { "nenhuma" })
-                    return json(200, JSONObject().put("ok", true).put("ready", pronto))
-                }
+                "GET" -> return sofyAiEstado()
+                "POST" -> return sofyAiMudar(req, ip)
             }
-            "/api/saude/liberar" -> if (req.metodo == "POST") {
-                val ganho = PainelSaude.liberar(app)
-                PainelArmazem.registrar(app, ip, "liberar memória", if (ganho == null) "sem shell" else "ok, ${ganho / 1048576} MB")
-                return if (ganho == null) erro(503, "o shell do launcher não respondeu (a depuração sem fio está ligada?)")
-                else json(200, JSONObject().put("ok", true).put("ganho", ganho))
-            }
+            "/api/saude/liberar" -> if (req.metodo == "POST") return liberarMemoria(ip)
             // Fotos do protetor de tela (FotosProtetor.kt): pasta privada do launcher, só imagens.
-            "/api/fotos" -> if (req.metodo == "GET") return json(200, JSONObject().put("fotos", org.json.JSONArray().apply {
-                for (f in FotosProtetor.listar(app)) put(JSONObject().put("nome", f.name).put("tamanho", f.length()))
-            }).put("limite", FotosProtetor.MAXIMO_FOTOS))
-            "/api/fotos/ver" -> if (req.metodo == "GET") {
-                val f = FotosProtetor.arquivo(app, req.consulta["nome"] ?: "") ?: return erro(404, "essa foto não existe")
-                val tipo = when (f.extension.lowercase()) { "png" -> "image/png"; "webp" -> "image/webp"; else -> "image/jpeg" }
-                return Resposta(200, tipo, f.readBytes())
-            }
-            "/api/fotos/enviar" -> if (req.metodo == "POST") {
-                val nome = req.consulta["nome"] ?: ""
-                val motivo = FotosProtetor.receber(app, nome, req.tamanho, req.fluxoCorpo())
-                PainelArmazem.registrar(app, ip, "enviar foto do protetor ${nome.take(80)}", motivo ?: "ok")
-                return if (motivo == null) json(200, JSONObject().put("ok", true)) else erro(400, motivo)
-            }
-            "/api/fotos/apagar" -> if (req.metodo == "POST") {
-                val nome = req.consulta["nome"] ?: ""
-                val ok = FotosProtetor.apagar(app, nome)
-                PainelArmazem.registrar(app, ip, "apagar foto do protetor ${nome.take(80)}", if (ok) "ok" else "não existe")
-                return if (ok) json(200, JSONObject().put("ok", true)) else erro(404, "essa foto não existe")
-            }
+            "/api/fotos" -> if (req.metodo == "GET") return fotosProtetor()
+            "/api/fotos/ver" -> if (req.metodo == "GET") return verFotoProtetor(req)
+            "/api/fotos/enviar" -> if (req.metodo == "POST") return enviarFotoProtetor(req, ip)
+            "/api/fotos/apagar" -> if (req.metodo == "POST") return apagarFotoProtetor(req, ip)
             // Vídeos do protetor de tela (VideosProtetor.kt): mesma pasta privada, só o dono do painel (arquivo grande).
-            "/api/videos" -> if (req.metodo == "GET") return json(200, JSONObject().put("videos", org.json.JSONArray().apply {
-                for (f in VideosProtetor.listar(app)) put(JSONObject().put("nome", f.name).put("tamanho", f.length()))
-            }).put("limite", VideosProtetor.MAXIMO_VIDEOS))
-            "/api/videos/enviar" -> if (req.metodo == "POST") {
-                val nome = req.consulta["nome"] ?: ""
-                val motivo = VideosProtetor.receber(app, nome, req.tamanho, req.fluxoCorpo())
-                PainelArmazem.registrar(app, ip, "enviar vídeo do protetor ${nome.take(80)}", motivo ?: "ok")
-                return if (motivo == null) json(200, JSONObject().put("ok", true)) else erro(400, motivo)
-            }
-            "/api/videos/apagar" -> if (req.metodo == "POST") {
-                val nome = req.consulta["nome"] ?: ""
-                val ok = VideosProtetor.apagar(app, nome)
-                PainelArmazem.registrar(app, ip, "apagar vídeo do protetor ${nome.take(80)}", if (ok) "ok" else "não existe")
-                return if (ok) json(200, JSONObject().put("ok", true)) else erro(404, "esse vídeo não existe")
-            }
+            "/api/videos" -> if (req.metodo == "GET") return videosProtetor()
+            "/api/videos/enviar" -> if (req.metodo == "POST") return enviarVideoProtetor(req, ip)
+            "/api/videos/apagar" -> if (req.metodo == "POST") return apagarVideoProtetor(req, ip)
             // Shell emprestado (PainelShizuku.kt, cartão na aba Extras). Permitir dá shell ao app: PIN de novo; revogar não.
             "/api/shizuku" -> if (req.metodo == "GET") return json(200, PanelHost.shellLending(app))
-            "/api/shizuku/app" -> if (req.metodo == "POST") {
-                val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-                val pacote = o.optString("pacote")
-                val permitir = o.optString("acao") == "permitir"
-                if (permitir && !sessoes.elevada(token)) return precisaPin()
-                val motivo = PanelHost.setShellLending(app, pacote, permitir)
-                PainelArmazem.registrar(app, ip, "Shizuku ${if (permitir) "permitir" else "revogar"} ${pacote.take(80)}", motivo ?: "ok")
-                return if (motivo == null) json(200, JSONObject().put("ok", true)) else erro(409, motivo)
-            }
+            "/api/shizuku/app" -> if (req.metodo == "POST") return emprestarShell(req, token, ip)
             "/api/dono" -> if (req.metodo == "GET") return json(200, PanelHost.ownerLending(app))
-            "/api/dono/app" -> if (req.metodo == "POST") {
-                val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-                val pacote = o.optString("pacote")
-                val acao = o.optString("acao")
-                if (acao == "total" && !sessoes.elevada(token)) return precisaPin()
-                val motivo = PanelHost.setOwnerLending(app, pacote, acao)
-                PainelArmazem.registrar(app, ip, "Dono emprestado ${acao.take(10)} ${pacote.take(80)}", motivo ?: "ok")
-                return if (motivo == null) json(200, JSONObject().put("ok", true)) else erro(409, motivo)
-            }
+            "/api/dono/app" -> if (req.metodo == "POST") return emprestarDono(req, token, ip)
             "/api/registro" -> if (req.metodo == "GET") return json(200, JSONObject().put("itens", PainelArmazem.registro(app)))
             "/api/apps/instalar" -> if (req.metodo == "POST") return instalar(req, token, ip)
             "/api/arquivos" -> if (req.metodo == "GET") { semAcesso()?.let { return it }; return json(200, PainelArquivos.listar(req.consulta["caminho"])) }
@@ -1067,15 +862,7 @@ object PainelWeb {
             "/api/tela/texto" -> if (req.metodo == "POST") return texto(req, ip)
             // Decisão A (26/11/2026): o celular pareado troca as chaves do relay aqui, em casa, para controlar a TV de fora.
             // Só o dono (rota fora das listas do PapeisPainel).
-            "/api/relay/parear" -> if (req.metodo == "POST") {
-                // Acesso de fora é permanente: só com o PIN. A chave de aparelho (X-Aparelho) já prova o PIN (emitir pede
-                // sessão elevada); sem ela, a sessão tem que estar elevada (quem só leu o QR não ganha acesso de fora).
-                val aparelho = aparelhoDoCabecalho(req)
-                if (aparelho == null && !sessoes.elevada(token)) return precisaPin()
-                val r = br.paulo.tvlauncher.relay.RelayTv.parearPeloPainel(app, corpoJson(req), aparelho) ?: return erro(400, "chaves inválidas")
-                PainelArmazem.registrar(app, ip, "celular pareado para usar de fora de casa", "ok")
-                return json(200, r)
-            }
+            "/api/relay/parear" -> if (req.metodo == "POST") return parearRelay(req, token, ip)
             "/api/tv/reiniciar" -> if (req.metodo == "POST") return reiniciarTv(token, ip)
             "/api/certificado/renovar" -> if (req.metodo == "POST") return renovarCertificado(req, token, ip)
             "/api/recado" -> if (req.metodo == "POST") return recado(req, ip)
@@ -1086,20 +873,9 @@ object PainelWeb {
             // Serviços de filmes e séries (PainelServicos.kt): os mesmos logins da tela da TV, para quem está no celular.
             "/api/servicos" -> when (req.metodo) {
                 "GET" -> return json(200, PainelServicos.estado(app))
-                "POST" -> {
-                    val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-                    return when (val r = PainelServicos.agir(app, o, sessoes.elevada(token)) { a, res -> PainelArmazem.registrar(app, ip, a, res) }) {
-                        is PainelServicos.Resultado.Ok -> json(200, r.estado)
-                        is PainelServicos.Resultado.Erro -> erro(r.codigo, r.mensagem)
-                        PainelServicos.Resultado.PrecisaPin -> precisaPin()
-                    }
-                }
+                "POST" -> return servicosMudar(req, token, ip)
             }
-            "/api/servicos/qr" -> if (req.metodo == "GET") {
-                val sv = ServicosFilmes.Servico.de(req.consulta["servico"]) ?: return erro(404, "serviço desconhecido")
-                val s = ServicosContas.sessao(sv)?.takeIf { it.estado == ServicosContas.EstadoLogin.ESPERANDO } ?: return erro(404, "sem código agora")
-                return Resposta(200, "image/png", QrCodigo.png(s.codigo.urlQr), mapOf("Cache-Control" to "no-store"))
-            }
+            "/api/servicos/qr" -> if (req.metodo == "GET") return servicosQr(req)
             // Assistente da primeira configuração (ideia 97), depois do PIN criado: o que a TV já tem, e abrir na TV
             // a tela de idioma do Android (o launcher segue o idioma do sistema, nunca um fixo).
             "/api/chave/lista" -> if (req.metodo == "GET") return json(200, chavesEstado(host))
@@ -1155,56 +931,11 @@ object PainelWeb {
             // Google e, desde 01/12/2026, perfis locais: Perfil.perfis): o nome do arquivo sai dele, então nada que venha
             // do navegador vira caminho de arquivo (PanelProfiles.perfilConhecido + FotoPerfil.nomeArquivo com os conhecidos).
             // A chave do JSON continua "conta" (o app.js já lê assim); "local" marca o perfil sem conta Google.
-            "/api/perfil" -> if (req.metodo == "GET") {
-                val perfis = Perfil.perfis(app)
-                val google = Perfil.contas(app).size
-                val locais = LocalProfileStore.list(app).size
-                return json(200, JSONObject().put("google", LoginGoogle.configurado(app))
-                    .put("podeCriar", !ModoVisita.ativo(app) && LocalProfiles.canCreate(google, locais))
-                    .put("visita", ModoVisita.ativo(app))
-                    .put("contas", org.json.JSONArray().apply {
-                        for (c in perfis) put(JSONObject().put("conta", c).put("local", Perfil.ehLocal(c))
-                            .put("foto", FotoPerfil.arquivo(app, c, perfis)?.lastModified() ?: 0L).put("manual", FotoPerfil.manual(app, c))
-                            .put("nome", Perfil.nomeGuardado(app, c) ?: "")
-                            // O nome que a TV mostra (Perfil.nome: o guardado, "Pessoa" num local sem nome, o usuário do
-                            // e-mail numa conta): o painel usa no título do apagar e na inicial, nunca um "“”" vazio.
-                            .put("mostrar", Perfil.nome(app, c)))
-                    }))
-            }
+            "/api/perfil" -> if (req.metodo == "GET") return listarPerfis()
             // Nome do perfil (17/11/2026): o que a TV mostra na bolinha e nos avisos, no lugar do usuário do e-mail.
-            "/api/perfil/nome" -> if (req.metodo == "POST") {
-                val o = corpoJson(req) ?: return erro(400, "corpo inválido")
-                val conta = PanelProfiles.perfilConhecido(o.optString("conta"), Perfil.perfis(app))
-                    ?: return erro(404, "essa conta não está nesta TV")
-                PanelProfiles.recusaNome(conta, Perfil.limparNome(o.optString("nome")))?.let { return erro(400, it) }
-                Perfil.definirNome(app, conta, o.optString("nome"))
-                PainelArmazem.registrar(app, ip, "nome do perfil", "ok")   // sem o e-mail nem o nome no registro
-                return json(200, JSONObject().put("ok", true).put("nome", Perfil.nome(app, conta)))
-            }
-            "/api/perfil/foto" -> {
-                val perfis = Perfil.perfis(app)
-                val conta = PanelProfiles.perfilConhecido(req.consulta["conta"], perfis)
-                    ?: return erro(404, "essa conta não está nesta TV")
-                when (req.metodo) {
-                    "GET" -> {
-                        val f = FotoPerfil.arquivo(app, conta, perfis) ?: return erro(404, "essa conta está sem foto")
-                        return Resposta(200, "image/jpeg", f.readBytes(), mapOf("Cache-Control" to "no-store"))
-                    }
-                    "POST" -> {
-                        val motivo = FotoPerfil.receber(app, conta, req.tamanho, req.fluxoCorpo(), manual = true, conhecidos = perfis)
-                        PainelArmazem.registrar(app, ip, "enviar foto do perfil", motivo ?: "ok")   // sem o e-mail no registro
-                        return if (motivo == null) json(200, JSONObject().put("ok", true)) else erro(400, motivo)
-                    }
-                }
-            }
-            "/api/perfil/foto/apagar" -> if (req.metodo == "POST") {
-                val perfis = Perfil.perfis(app)
-                val conta = PanelProfiles.perfilConhecido(req.consulta["conta"], perfis)
-                    ?: return erro(404, "essa conta não está nesta TV")
-                val ok = FotoPerfil.remover(app, conta, perfis)
-                PainelArmazem.registrar(app, ip, "apagar foto do perfil", if (ok) "ok" else "não existe")
-                return if (ok) json(200, JSONObject().put("ok", true)) else erro(404, "essa conta está sem foto")
-            }
+            "/api/perfil/nome" -> if (req.metodo == "POST") return perfilNome(req, ip)
+            "/api/perfil/foto" -> return perfilFoto(req, ip)
+            "/api/perfil/foto/apagar" -> if (req.metodo == "POST") return perfilFotoApagar(req, ip)
             // Perfis sem conta Google (plano de 01/12/2026, PR 7). Rotas novas em inglês (regra de 18/11/2026).
             "/api/profile/create" -> if (req.metodo == "POST") return perfilCriar(req, token, ip)
             "/api/profile/delete" -> if (req.metodo == "POST") return perfilApagar(req, token, ip)
@@ -1402,447 +1133,24 @@ object PainelWeb {
     // em vez de esperar o ping descobrir que a conexão velha morreu e ocupar uma das [MAX_EVENTOS] vagas até lá.
     internal val eventosDaSessao = java.util.concurrent.ConcurrentHashMap<String, Any>()
 
-
-
-
     /** Senhas da unidade de rede já conferidas (ver DavLogica.CacheSenha): um PBKDF2 a cada 15 min, não a cada pedido. */
     internal val senhasDav = DavLogica.CacheSenha({ System.currentTimeMillis() })
 
-
-
-
-
-
     // ---------------------------------------------------------------- digital do celular (ideia 99)
-
-
-
-
-
-
-
-
-
-
-
 
     // ---------------------------------------------------------------- papéis e convites (elevação 18.1, PapeisPainel)
 
     @Synchronized internal fun convites() = PapeisPainel.validos(PapeisPainel.deJson(prefsPapeis().getString("convites", null)), System.currentTimeMillis())
     @Synchronized internal fun salvarConvites(l: List<PapeisPainel.Convite>) { prefsPapeis().edit().putString("convites", PapeisPainel.paraJson(l)).commit() }
 
-
-
-
-
-    // ---------------------------------------------------------------- apps
-
-    private fun icone(req: Requisicao, pacote: String): Resposta {
-        val (png, etiqueta) = PainelApps.icone(app, pacote) ?: return erro(404, "app não encontrado")
-        // O ícone pode ficar no cache do navegador (privado, 1 dia); a etiqueta muda quando o app atualiza.
-        val extras = mapOf("Cache-Control" to "private, max-age=86400", "ETag" to etiqueta)
-        if (req.cabecalho("if-none-match") == etiqueta) return Resposta(304, null, ByteArray(0), extras)
-        return Resposta(200, "image/png", png, extras)
-    }
-
-    private fun ocultar(req: Requisicao, pacote: String, ip: String, token: String?): Resposta {
-        val oculto = try { JSONObject(req.corpoTexto()).getBoolean("oculto") } catch (e: Exception) { return erro(400, "falta \"oculto\"") }
-        // Reexibir pede o PIN de novo (10/11/2026): uma sessão comum (ex.: entrou pelo QR da TV, talvez uma criança) não
-        // desfaz o que o dono escondeu. Ocultar continua livre: só deixa a TV mais fechada.
-        if (!oculto && !sessoes.elevada(token)) return precisaPin()
-        // Ocultar o que a ficha não diz "seguro" (app de sistema, essencial, sem informação) também pede o PIN (20/11/2026).
-        if (oculto && !sessoes.elevada(token) && MenuApp.ocultarPedePin(PainelApps.risco(app, pacote) ?: "sem informação")) return precisaPin()
-        // Fase 3 do Observador: as conferências de ANTES; 10 min depois ele confere de novo e desfaz se algo parou.
-        val antes = if (oculto) runCatching { ObserverStore.onBeforeFreeze(app) }.getOrNull() else null
-        val motivo = PainelApps.ocultar(app, pacote, oculto)
-        if (motivo == null && antes != null) runCatching { ObserverStore.onStartTrial(app, pacote, antes) }
-        PainelArmazem.registrar(app, ip, (if (oculto) "ocultar " else "reexibir ") + pacote, motivo ?: "ok")
-        return if (motivo == null) json(200, JSONObject().put("ok", true)) else erro(409, motivo)
-    }
-
-    private fun desinstalar(pacote: String, token: String?, ip: String): Resposta {
-        if (!sessoes.elevada(token)) return precisaPin()
-        confirmarNaTv(Confirmacoes.Acao.REMOVER, txt(R.string.cf_desinstalar_app, pacote), ip)?.let { return it }
-        val motivo = PainelApps.desinstalar(app, pacote)
-        PainelArmazem.registrar(app, ip, "desinstalar $pacote", motivo ?: "ok")
-        return if (motivo == null) json(200, JSONObject().put("ok", true)) else erro(409, motivo)
-    }
-
-    // ---------------------------------------------------------------- backup
-
-
-
-
-
-    // ---------------------------------------------------------------- backup noturno (BackupNoturno.kt)
-
-
-
-
-    // ---------------------------------------------------------------- conta do Google Drive (DriveBackup.kt)
+    // ---------------------------------------------------------------- estado que as áreas do painel compartilham
+    // (os tratadores de cada área estão nos arquivos Panel*.kt / Painel*.kt deste pacote, como extensões de PainelWeb)
 
     /** O login do Drive começado pelo painel (um por vez: começar outro encerra este). Fica fora da lista do conector. */
     @Volatile internal var loginDrive: LoginGoogle.Sessao? = null
 
-
-
-
-
-
-
-    // ---------------------------------------------------------------- fase 2: permissões
-
     internal fun corpoJson(req: Requisicao): JSONObject? = try { JSONObject(req.corpoTexto()) } catch (e: Exception) { null }
 
-    private fun mudarPermissao(req: Requisicao, pacote: String, token: String?, ip: String): Resposta {
-        val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-        val permissao = o.optString("permissao")
-        val acao = o.optString("acao")
-        // CONCEDER pede o PIN de novo (revisão 09/11/2026), como o Shizuku: um cookie roubado não pode dar câmera,
-        // microfone ou localização a um app. Negar e voltar ao padrão continuam livres (só tiram poder).
-        if (acao == "conceder" && !sessoes.elevada(token)) return precisaPin()
-        if (permissao.length > 200 || !ChecagensPainel.pacoteValido(permissao)) return erro(400, "permissão inválida")
-        // Tirar permissão nunca pergunta (fica mais seguro); só dar.
-        if (acao == "conceder") confirmarNaTv(Confirmacoes.Acao.PERMISSOES,
-            txt(R.string.cf_dar_permissao, permissao.substringAfterLast('.'), pacote), ip)?.let { return it }
-        val motivo = PainelPermissoes.mudar(app, pacote, permissao, acao)
-        PainelArmazem.registrar(app, ip, "permissão $acao ${permissao.substringAfterLast('.')} em $pacote", motivo ?: "ok")
-        return if (motivo == null) json(200, JSONObject().put("ok", true)) else erro(409, motivo)
-    }
-
-    private fun mudarEspecial(req: Requisicao, pacote: String, token: String?, ip: String): Resposta {
-        val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-        val op = o.optString("op")
-        val acao = o.optString("acao")
-        // PERMITIR pede o PIN de novo (revisão 09/11/2026): "instalar outros apps", "todos os arquivos" e "por cima de
-        // outros apps" são poderes grandes. Negar e padrão continuam livres.
-        if (acao == "permitir" && !sessoes.elevada(token)) return precisaPin()
-        if (acao == "permitir") confirmarNaTv(Confirmacoes.Acao.PERMISSOES, txt(R.string.cf_dar_acesso, op, pacote), ip)?.let { return it }
-        val motivo = PainelPermissoes.mudarEspecial(app, pacote, op, acao)
-        PainelArmazem.registrar(app, ip, "acesso $acao $op em $pacote", motivo ?: "ok")
-        return if (motivo == null) json(200, JSONObject().put("ok", true)) else erro(409, motivo)
-    }
-
-    // ---------------------------------------------------------------- fase 2: instalar APK
-
-    private fun instalar(req: Requisicao, token: String?, ip: String): Resposta {
-        // Instalar é tão sem volta quanto desinstalar (o app novo pode pedir tudo): PIN de novo, ANTES de ler o arquivo.
-        if (!sessoes.elevada(token)) return precisaPin()
-        if (req.tamanho <= 0 || req.tamanho > PainelApps.LIMITE_APK) return erro(413, "APK vazio ou grande demais")
-        // Pergunta antes de ler o arquivo (o nome é o que o navegador mandou; o pacote de verdade vai para o registro).
-        confirmarNaTv(Confirmacoes.Acao.INSTALAR, txt(R.string.cf_instalar, req.consulta["nome"]?.take(80) ?: "APK"), ip)?.let { return it }
-        val r = PainelApps.instalar(app, req.fluxoCorpo(), req.tamanho)
-        val quem = r.pacote?.let { "${r.nome} ($it ${r.versao})" } ?: (req.consulta["nome"]?.take(80) ?: "APK")
-        PainelArmazem.registrar(app, ip, "instalar $quem", r.motivo ?: "ok")
-        r.motivo?.let { return erro(409, it) }
-        return json(200, JSONObject().put("ok", true).put("pacote", r.pacote).put("nome", r.nome).put("versao", r.versao))
-    }
-
-    // ---------------------------------------------------------------- fase 2: arquivos
-
-    /** Sem o "acesso a todos os arquivos", tenta se conceder pelo shell; se não der, a resposta de erro pronta. */
-    private fun semAcesso(): Resposta? =
-        if (PainelArquivos.garantirAcesso(app)) null
-        else erro(503, "o launcher ainda não tem acesso à memória interna, e o shell dele não respondeu para conceder. " +
-            "Confira se a depuração sem fio está ligada na TV e tente de novo.")
-
-    private fun baixarArquivo(req: Requisicao, ip: String): Resposta {
-        semAcesso()?.let { return it }
-        val f = PainelArquivos.paraBaixar(req.consulta["caminho"])
-        if (req.consulta["ver"] == "1") {
-            // Prévia dentro do painel: só tipos da lista fechada, e com CSP "sandbox" por cima (mesmo que um arquivo
-            // mentisse a extensão, o navegador o trataria como de outra origem, sem cookie nem script).
-            val tipo = PainelHttp.tipoPrevia(f.name) ?: return erro(415, "esse tipo de arquivo não tem prévia: baixe para abrir")
-            // Registra a prévia como um download (é o arquivo saindo da TV), uma vez: os pedaços seguintes de um vídeo
-            // (Range que não começa no 0) não enchem o registro.
-            val range = req.cabecalho("range")
-            if (range == null || range.replace(" ", "").startsWith("bytes=0-")) PainelArmazem.registrar(app, ip, "ver ${f.name.take(80)}", "ok")
-            return Resposta(200, tipo, ByteArray(0), mapOf(
-                "Content-Disposition" to PainelHttp.nomeParaBaixar(f.name).replaceFirst("attachment", "inline"),
-                "Content-Security-Policy" to "sandbox; default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'"),
-                arquivo = f, range = range)
-        }
-        PainelArmazem.registrar(app, ip, "baixar ${f.name.take(80)}", "ok")
-        return Resposta(200, "application/octet-stream", ByteArray(0),
-            mapOf("Content-Disposition" to PainelHttp.nomeParaBaixar(f.name)), arquivo = f)
-    }
-
-    private fun enviarArquivo(req: Requisicao, token: String?, ip: String): Resposta {
-        // Substituir apaga o arquivo antigo: pede o PIN de novo, como apagar (revisão 09/11/2026). Antes de ler o corpo.
-        if (req.consulta["substituir"] == "1" && !sessoes.elevada(token)) return precisaPin()
-        semAcesso()?.let { return it }
-        val nome = req.consulta["nome"]
-        val f = PainelArquivos.receber(app, req.consulta["pasta"], nome, req.tamanho,
-            req.consulta["substituir"] == "1", req.fluxoCorpo())
-        PainelArmazem.registrar(app, ip, "enviar ${f.name.take(80)} (${req.tamanho / 1024} KB)", "ok")
-        return json(200, JSONObject().put("ok", true).put("livre", PainelArquivos.livre()))
-    }
-
-    private fun criarPasta(req: Requisicao, ip: String): Resposta {
-        semAcesso()?.let { return it }
-        val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-        PainelArquivos.criarPasta(o.optString("pasta"), o.optString("nome"))
-        PainelArmazem.registrar(app, ip, "nova pasta ${o.optString("nome").take(80)}", "ok")
-        return json(200, JSONObject().put("ok", true))
-    }
-
-    /**
-     * Ideia 17 (estudo global 20/11): toca na TV um vídeo ou música que está nos arquivos dela (o painel manda logo
-     * depois de enviar o que a pessoa arrastou). Por quê: mostrar o vídeo da viagem era copiar para a TV e procurar o
-     * arquivo com a cruz. Como: só arquivo de vídeo/áudio da lista de prévia, aberto no nosso player (VodActivity),
-     * pelo mesmo caminho file:///storage/ que a TV já aceita para pendrive (Pastas.arquivoLocalPermitido).
-     */
-    private fun tocarArquivo(req: Requisicao, ip: String): Resposta {
-        semAcesso()?.let { return it }
-        val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-        val f = PainelArquivos.paraBaixar(o.optString("caminho"))
-        val tipo = PainelHttp.tipoPrevia(f.name) ?: return erro(415, "esse tipo de arquivo não toca na TV")
-        if (!tipo.startsWith("video/") && !tipo.startsWith("audio/")) return erro(415, "só vídeo ou música tocam na TV; foto vai como recado")
-        val url = android.net.Uri.fromFile(f).toString()
-        if (!Pastas.arquivoLocalPermitido(url)) return erro(403, "esse lugar não pode ser tocado")
-        AutoDesligar.atividade()
-        VodActivity.abrirUrlEm(app, url, f.nameWithoutExtension, -1L)   // -1 = continua de onde parou (revisor 26/11)
-        PainelArmazem.registrar(app, ip, "tocar na TV ${f.name.take(80)}", "ok")
-        return json(200, JSONObject().put("ok", true))
-    }
-
-    /** Renomear e mover são a mesma coisa (um rename): não apagam nada, então não pedem o PIN de novo. */
-    private fun moverArquivo(req: Requisicao, ip: String): Resposta {
-        semAcesso()?.let { return it }
-        val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-        val de = o.optString("caminho")
-        val novo = PainelArquivos.mover(app, de, o.optString("pasta"), o.optString("nome"))
-        PainelArmazem.registrar(app, ip, "mover ${de.take(100)} -> ${novo.take(100)}", "ok")
-        return json(200, JSONObject().put("ok", true).put("caminho", novo))
-    }
-
-    private fun apagarArquivo(req: Requisicao, token: String?, ip: String): Resposta {
-        if (!sessoes.elevada(token)) return precisaPin()
-        semAcesso()?.let { return it }
-        val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-        val caminho = o.optString("caminho")
-        val n = PainelArquivos.apagar(app, caminho)
-        PainelArmazem.registrar(app, ip, "apagar ${caminho.take(120)}", "ok, $n item(ns)")
-        return json(200, JSONObject().put("ok", true).put("apagados", n))
-    }
-
-    // ---------------------------------------------------------------- TV ao vivo (player universal)
-
-    private fun tvContas(): JSONObject {
-        val lista = JSONArray()
-        for (f in PlayerArmazem.fontes(app)) lista.put(JSONObject().put("id", f.id).put("nome", f.nome).put("tipo", f.tipo)
-            .put("servidor", f.servidorVisivel).put("temGuia", f.guia.isNotEmpty()).put("temGuiaExtra", f.guiaExtra.isNotEmpty()).put("reservas", f.reservas.size))
-        // "existe": false na versão da Play enxuta (PlayPolicy.Power.LIVE_TV_LISTS): o painel esconde a seção.
-        return JSONObject().put("contas", lista).put("maximo", 8)
-            .put("existe", PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, BuildConfig.PLAY))
-    }
-
-    private fun tvAdicionar(req: Requisicao, token: String?, ip: String): Resposta {
-        if (!sessoes.elevada(token)) return precisaPin()
-        val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-        val r = PlayerArmazem.adicionar(app, o.optString("nome"), o.optString("tipo"), o.optString("endereco"),
-            o.optString("usuario"), o.optString("senha"), o.optString("guia"), o.optString("reservas").take(600), o.optString("guiaExtra"))
-        val f = r.getOrElse {
-            PainelArmazem.registrar(app, ip, "TV: cadastrar conta", "recusada")
-            return erro(400, it.message ?: "dados inválidos")
-        }
-        // No registro vai só o servidor visível (sem usuário, senha nem caminho do link).
-        PainelArmazem.registrar(app, ip, "TV: cadastrar conta ${f.nome} (${f.servidorVisivel})", "ok")
-        return json(200, JSONObject().put("ok", true).put("id", f.id))
-    }
-
-    /**
-     * Cria um perfil local (pessoa sem conta Google) pelo painel, com as travas da TV (PanelProfiles.pedidoCriarPerfil):
-     * modo visita não cria; perfil de criança ativo ou a HOME trancada (chave PIN_HOME) pedem o PIN de novo. O nome
-     * passa pelo Perfil.limparNome; o id sai do LocalProfileStore (nunca do navegador).
-     */
-    private fun perfilCriar(req: Requisicao, token: String?, ip: String): Resposta {
-        val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-        val gate = LocalProfiles.createGate(
-            visita = ModoVisita.ativo(app),
-            criancaAtiva = PerfilCriancaTv.eCrianca(app, Perfil.ativa(app)),
-            homeTrancada = Extras.ligado(app, Extras.Chave.PIN_HOME),
-            temPin = PainelArmazem.temPin(app))
-        val pedido = PanelProfiles.pedidoCriarPerfil(Perfil.limparNome(o.optString("nome")), gate, sessoes.elevada(token),
-            Perfil.contas(app).size, LocalProfileStore.list(app).size)
-        val nome = when (pedido) {
-            is PanelProfiles.PedidoPerfil.Ok -> pedido.valor
-            is PanelProfiles.PedidoPerfil.Recusa -> return erro(pedido.codigo, pedido.motivo)
-            PanelProfiles.PedidoPerfil.PrecisaPin -> return precisaPin()
-        }
-        val id = LocalProfileStore.add(app, nome) ?: return erro(500, "não consegui criar o perfil")
-        PainelArmazem.registrar(app, ip, "criar perfil", "ok")   // sem o nome no registro
-        return json(200, JSONObject().put("ok", true).put("conta", id).put("nome", Perfil.nome(app, id)))
-    }
-
-    /**
-     * Apaga um perfil local pelo painel: sessão elevada (o PIN de novo, como o [tvApagar]) e só id local desta TV
-     * (PanelProfiles.pedidoApagarPerfil; conta Google nunca). O resto é o mesmo apagar da TV (LocalProfileCleanup: acerta
-     * o perfil ativo e o modo criança, tira do registro e limpa os dados do perfil fora da tela).
-     */
-    private fun perfilApagar(req: Requisicao, token: String?, ip: String): Resposta {
-        if (!sessoes.elevada(token)) return precisaPin()
-        val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-        val id = when (val pedido = PanelProfiles.pedidoApagarPerfil(o.optString("conta"), Perfil.perfis(app), elevada = true)) {
-            is PanelProfiles.PedidoPerfil.Ok -> pedido.valor
-            is PanelProfiles.PedidoPerfil.Recusa -> return erro(pedido.codigo, pedido.motivo)
-            PanelProfiles.PedidoPerfil.PrecisaPin -> return precisaPin()
-        }
-        if (!LocalProfileCleanup.run(app, id)) return erro(500, "não consegui apagar o perfil")
-        PainelArmazem.registrar(app, ip, "apagar perfil", "ok")
-        return json(200, JSONObject().put("ok", true))
-    }
-
-    private fun tvApagar(req: Requisicao, token: String?, ip: String): Resposta {
-        if (!sessoes.elevada(token)) return precisaPin()
-        val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-        val id = o.optString("id")
-        val nome = PlayerArmazem.fontes(app).firstOrNull { it.id == id }?.nome ?: return erro(404, "conta não encontrada")
-        if (!PlayerArmazem.apagar(app, id)) return erro(500, "não consegui apagar")
-        PainelArmazem.registrar(app, ip, "TV: apagar conta $nome", "ok")
-        return json(200, JSONObject().put("ok", true))
-    }
-
-    /** Baixa de novo a lista (e o guia) de todas as contas e conta o que veio: é o teste de que a conta funciona. */
-    private fun tvCarregar(ip: String): Resposta {
-        val inicio = System.currentTimeMillis()
-        val porConta = JSONArray()
-        for (f in PlayerArmazem.fontes(app)) {
-            porConta.put(JSONObject().put("id", f.id).put("canais", PlayerCarga.canaisDaFonte(app, f, forcar = true).size))
-        }
-        val canais = PlayerCarga.canais(app)
-        val guia = PlayerCarga.guia(app, canais, forcar = true)
-        // Uma consulta só ao guia (quais canais têm programa agora) e solta o banco logo: antes era uma consulta por canal.
-        val comGuia = guia.comProgramaAgora(System.currentTimeMillis()).let { no -> canais.count { it.guiaId in no } }.also { guia.fechar() }
-        PainelArmazem.registrar(app, ip, "TV: recarregar contas", "ok")
-        return json(200, JSONObject().put("contas", porConta).put("canais", canais.size).put("comGuia", comGuia)
-            .put("ms", System.currentTimeMillis() - inicio))
-    }
-
-    // ---------------------------------------------------------------- bloco C: tela, controle, ações de app
-
-    private fun acaoApp(ip: String, acao: String, pacote: String, fazer: () -> String?): Resposta {
-        val motivo = fazer()
-        PainelArmazem.registrar(app, ip, "$acao $pacote", motivo ?: "ok")
-        return if (motivo == null) json(200, JSONObject().put("ok", true)) else erro(409, motivo)
-    }
-
-    private fun fotoTela(): Resposta {
-        // TV em espera: a tela está apagada e o Android recusa a foto. Responde já, com o motivo claro, sem acordar nada.
-        val pm = app.getSystemService(android.os.PowerManager::class.java)
-        if (pm != null && !pm.isInteractive) return erro(409, "A TV está em espera. Toque em Acordar para ver a tela.")
-        val (jpg, motivo) = PainelControle.foto()
-        return if (jpg != null) Resposta(200, "image/jpeg", jpg) else erro(503, motivo ?: "sem foto")
-    }
-
-    private fun tecla(req: Requisicao): Resposta {
-        val nome = corpoJson(req)?.optString("tecla") ?: return erro(400, "JSON inválido")
-        val motivo = PainelControle.tecla(app, nome)
-        return if (motivo == null) json(200, JSONObject().put("ok", true)) else erro(409, motivo)
-    }
-
-    private fun texto(req: Requisicao, ip: String): Resposta {
-        val t = corpoJson(req)?.optString("texto") ?: return erro(400, "JSON inválido")
-        val motivo = PainelControle.digitar(app, t)
-        // O texto em si não vai para o registro (pode ser uma senha digitada pelo painel).
-        PainelArmazem.registrar(app, ip, "digitar ${t.length} caractere(s)", motivo ?: "ok")
-        return if (motivo == null) json(200, JSONObject().put("ok", true)) else erro(409, motivo)
-    }
-
-    /** Ideia 55: o que veio do "compartilhar" do celular ({titulo, texto, url}); decide em Compartilhar.kt. */
-    private fun compartilhar(req: Requisicao, ip: String): Resposta {
-        val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-        val d = Compartilhar.decidir(o.optString("titulo"), o.optString("texto"), o.optString("url"))
-            ?: return erro(400, "nada para mandar à TV")
-        PainelArmazem.registrar(app, ip, "compartilhado: ${d.tipo.name.lowercase()}", "")
-        return when (d.tipo) {
-            Compartilhar.Tipo.RECADO -> {
-                val r = TvNotice.show(app, app.getString(br.paulo.tvlauncher.resources.R.string.pg_recado), d.valor, 60, sound = true, keepIfScreenOff = true)
-                Gatilhos.disparar(app, Gatilhos.Evento.RECADO_CHEGOU)   // elevação 10.6
-                if (r == TvNotice.Result.SHOWN || r == TvNotice.Result.KEPT) json(200, JSONObject().put("ok", true).put("feito", "recado"))
-                else erro(409, "a acessibilidade do launcher está desligada na TV: sem ela o recado não aparece")
-            }
-            else -> (if (d.tipo == Compartilhar.Tipo.LINK) PainelControle.abrirNoNavegador(app, d.valor) else PainelControle.abrirLink(app, d.valor))?.let { erro(409, it) }
-                ?: json(200, JSONObject().put("ok", true).put("feito", if (d.tipo == Compartilhar.Tipo.YOUTUBE) "youtube" else "link"))
-        }
-    }
-
-    /** Recado na TV (05/11/2026): {texto, segundos, som}. Ver Recado.kt e AvisoTv.kt. */
-    private fun recado(req: Requisicao, ip: String): Resposta {
-        val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-        val texto = Recado.limpar(o.optString("texto"))
-            ?: return erro(400, "escreva o recado (até ${Recado.MAX_CARACTERES} caracteres)")
-        val segundos = Recado.duracao(if (o.has("segundos")) o.optInt("segundos") else null)
-        val r = TvNotice.show(app, app.getString(br.paulo.tvlauncher.resources.R.string.pg_recado), texto, segundos, sound = o.optBoolean("som", true), keepIfScreenOff = true)
-        Gatilhos.disparar(app, Gatilhos.Evento.RECADO_CHEGOU)   // elevação 10.6
-        // O texto não vai para o registro, só o tamanho (mesma regra do "digitar"): o registro é para ver o que mexeu na TV.
-        PainelArmazem.registrar(app, ip, "recado de ${texto.length} caractere(s)", r.word)
-        return when (r) {
-            TvNotice.Result.SHOWN -> json(200, JSONObject().put("ok", true).put("situacao", "na tela"))
-            TvNotice.Result.KEPT -> json(200, JSONObject().put("ok", true).put("situacao", "guardado"))
-            else -> erro(409, "a acessibilidade do launcher está desligada na TV: sem ela o recado não aparece")
-        }
-    }
-    private fun autoDesligar() = json(200, JSONObject()
-        .put("minutos", AutoDesligar.minutos(app))
-        .put("opcoes", org.json.JSONArray(AutoDesligar.OPCOES))
-        .put("ultimoDesligamento", AutoDesligar.ultimoDesligamento))
-
-    /** O endereço do clima (ou null) e o ponto que a última busca usou. */
-    private fun estadoClima(): JSONObject {
-        val fixo = LocalClima.ler(app)
-        return JSONObject()
-            .put("fixo", fixo?.let { JSONObject().put("nome", it.nome).put("cep", it.cep).put("numero", it.numero).put("descricao", LocalClima.descrever(it)) } ?: JSONObject.NULL)
-            .put("usado", br.paulo.tvlauncher.weather.SavedWeather.savedPlace(app)?.let { (la, lo) -> JSONObject().put("lat", la).put("lon", lo) } ?: JSONObject.NULL)
-    }
-
-    /** {"cep","numero"} cadastra o endereço; {"cidade"} cadastra uma cidade de qualquer país (ideia 40); {"automatico":true} apaga. */
-    private fun mudarClima(req: Requisicao, ip: String): Resposta {
-        val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-        when {
-            o.optBoolean("automatico", false) -> {
-                LocalClima.limpar(app)
-                PainelArmazem.registrar(app, ip, "clima: localização automática", "ok")
-            }
-            o.optString("cidade").isNotBlank() && o.optString("cep").isBlank() -> {
-                val lugar = LocalClima.definirPorCidade(app, o.optString("cidade"))
-                    .getOrElse { return erro(400, it.message ?: "não achei essa cidade") }
-                PainelArmazem.registrar(app, ip, "clima: cidade \"${lugar.nome}\"", "ok")
-            }
-            else -> {
-                // CEP + número -> ViaCEP + Nominatim (alguns segundos; esta thread é do pedido, não da tela).
-                val lugar = LocalClima.definirPorCep(app, o.optString("cep"), o.optString("numero"))
-                    .getOrElse { return erro(400, it.message ?: "não achei esse endereço") }
-                // O endereço não vai para o registro (é a casa), só o bairro.
-                PainelArmazem.registrar(app, ip, "clima: endereço em \"${lugar.nome}\"", "ok")
-            }
-        }
-        return json(200, estadoClima().put("ok", true))
-    }
-
-    private fun reiniciarTv(token: String?, ip: String): Resposta {
-        if (!sessoes.elevada(token)) return precisaPin()
-        PainelArmazem.registrar(app, ip, "reiniciar a TV", "pedido")
-        // Depois da resposta sair: senão o navegador fica sem saber se deu certo.
-        Handler(Looper.getMainLooper()).postDelayed({ TvOwner.reboot(app) }, 1500)
-        return json(200, JSONObject().put("ok", true))
-    }
-
-    // ---------------------------------------------------------------- roteador UniFi (só leitura; ver UnifiCliente)
-
-    /** Certificado lido no passo 1 e ainda não confirmado: (endereço, impressão). Só ele pode ser confirmado. */
+    /** Roteador UniFi: certificado lido no passo 1 e ainda não confirmado: (endereço, impressão). Só ele pode ser confirmado. */
     @Volatile internal var certificadoPendente: Pair<String, String>? = null
-
-
-
-
-
-
-
-
-
-
-    // ---------------------------------------------------------------- Claude pela internet (MCP + túnel Tailscale)
-
-
 }

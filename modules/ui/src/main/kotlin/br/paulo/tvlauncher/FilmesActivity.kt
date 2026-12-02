@@ -82,6 +82,8 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
     override val ordemRecentes = R.string.filmes_ordem_recentes
     override fun groupOf(t: Filme) = t.grupo
     override fun nameOf(t: Filme) = t.nome
+    override fun keyOf(t: Filme) = t.chave
+    override fun redesenharFicha() { ficha?.let { desenharFicha(it, fichaInfo, manterFoco = true) } }
     override fun tmdbOf(t: Filme) = tmdbDe(t)
     override fun addedOf(t: Filme) = t.adicionado
     override fun lembrarCategoria(k: String) = k != BUSCA && k != COLECAO
@@ -297,7 +299,6 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
         val termoS = termo; val posS = posicoes; val intS = interesses; val ordemS = ordem; val chaveS = chave; val notasS = notasFora
         val listasS = listasFora
         val filtroS = filtro; val colecaoS = colecao; val marcoS = marcoNovos; val ultimaS = ultimaSalva
-        val rotulo = { id: Int -> getString(id) }
         val antesSel = grade.selectedItemPosition
         calculo.pedir(
             calcular = {
@@ -321,51 +322,18 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
                 val cont = Vod.continuar(vis, posS)
                 val ints = Vod.interesses(vis, intS) { it.chave }
                 val vistos = Vod.assistidos(vis, posS)
-                fun L(c: String, n: String, q: Int, i: Any?, nv: Int, d: Boolean, det: String, et: String = "") =
-                    ColunaCategorias.Linha(c, n, q, i, nv, d, det, et)
-                // Buscar e Filtro viram botões redondos ao lado do título (pedido do Paulo: mais espaço na lista).
-                // No modo simples fica só Buscar.
-                val botoes = listOfNotNull(
-                    L(BUSCAR, rotulo(R.string.player_acao_buscar), -1, IconeMidia.Tipo.LUPA, 0, false, ""),
-                    if (simples) null else L(FILTRO, rotulo(R.string.coluna_filtro), -1, IconePlayer.Tipo.FILTROS, 0, filtroS.ativo || mostrar, ""),
-                )
-                // Bloco fixo (esboço aprovado): sempre as mesmas três linhas, para a mão decorar onde fica cada uma.
-                val acoes = listOf(
-                    L(INTERESSES, rotulo(R.string.filmes_interesses), ints.size, IconePlayer.Tipo.ESTRELA, 0, false, ""),
-                    L(CONTINUAR, rotulo(R.string.filmes_continuar), cont.size, IconePlayer.Tipo.PLAY, 0, false, ""),
-                    L(ASSISTIDOS, rotulo(R.string.filmes_assistidos), vistos.size, IconePlayer.Tipo.VISTO, 0, false, ""),
-                )
-                    // Modo simples (HOME no modo simples): só Interesses e Continuar no bloco fixo.
-                    .let { a -> if (simples) PlayerAcessivel.blocoSimples(a, { it.chave }, setOf(INTERESSES, CONTINUAR)) else a }
-                val fixas = ArrayList<ColunaCategorias.Linha>()
-                if (termoS.isNotEmpty()) fixas += L(BUSCA, getString(R.string.player_cat_busca, termoS), res.size, IconeMidia.Tipo.LUPA, 0, false, "")
-                // A coleção vem da ficha; filme de categoria oculta não entra (o PIN pode ter trancado de novo).
-                val col = colecaoS?.let { (n, fs) -> n to fs.filter { mostrar || it.grupo.trim() !in ocultasS } }?.takeIf { it.second.isNotEmpty() }
-                if (col != null) fixas += L(COLECAO, getString(R.string.filmes_colecao_cat, col.first), col.second.size, null, 0, false, "")
-                // Todos é botão ao lado de "LISTAS", como na TV (pedido do Paulo, 21/11/2026), não mais uma linha fixa.
-                val botoesListas = listOf(L(TODOS, rotulo(R.string.player_cat_todos), vis.size, IconePlayer.Tipo.TODOS, 0, false, ""))
-                // Listas de fora, na parte que rola, em ordem alfabética com as categorias: só os títulos que a lista de IPTV tem, na ordem da lista.
-                val fora = HashMap<String, Pair<List<String>, Int>>()
-                // 19/11/2026 (Paulo: "o MDBList não roda com a lista"): as listas de fora iam nas FIXAS e, com várias,
-                // ocupavam a coluna e espremiam as categorias. Agora abrem a parte que ROLA, antes das categorias de A a Z.
-                val linhasFora = ArrayList<ColunaCategorias.Linha>()
-                if (listasS.isNotEmpty()) {
-                    val cat = titulosDoCatalogo(vis)
-                    for ((l, itens) in listasS) {
-                        val (chs, casaram) = SincronizarFilmes.cruzar(itens, cat, SincronizarFilmes.Tipo.FILME)
-                        if (chs.isEmpty()) continue
-                        fora["x:${l.chave}"] = chs to itens.count { it.tipo == SincronizarFilmes.Tipo.FILME }
-                        linhasFora += L("x:${l.chave}", l.nome, casaram, null, 0, false, "", etiquetaLista(l))
-                    }
-                }
                 val grupos = cacheGrupos?.takeIf { it.first === vis }?.second ?: Vod.grupos(vis).also { cacheGrupos = vis to it }
                 val novos = cacheNovos?.takeIf { it.first === vis && it.second == marcoS }?.third
                     ?: ColunaRegras.novosPorGrupo(vis, marcoS, { it.grupo }, { it.adicionado }).also { cacheNovos = Triple(vis, marcoS, it) }
-                // Categoria vazia não aparece (acréscimo aprovado): os grupos já vêm só dos filmes visíveis.
-                val rola = ColunaRegras.intercalarAZ(grupos.filter { it.second > 0 }.map { (g, n) ->
-                    L("g:$g", PlayerLista.nomeExibido(g).ifEmpty { rotulo(R.string.player_cat_outros) }, n,
-                        if (mostrar && g in ocultas) IconePlayer.Tipo.CADEADO else null, novos[g] ?: 0, false, "")
-                }, linhasFora) { if (it.chave.startsWith("g:")) it.chave.removePrefix("g:") else it.nome }   // categoria: o grupo cru (como ordenarAZ)
+                val partes = montarColuna(vis, ints.size, cont.size, vistos.size, filtroS.ativo || mostrar, mostrar, listasS,
+                    SincronizarFilmes.Tipo.FILME, grupos, novos, ocultas)
+                val botoes = partes.botoes; val acoes = partes.acoes; val botoesListas = partes.botoesListas; val rola = partes.rola
+                val fora = partes.fora
+                val fixas = ArrayList<ColunaCategorias.Linha>()
+                if (termoS.isNotEmpty()) fixas += linha(BUSCA, getString(R.string.player_cat_busca, termoS), res.size, IconeMidia.Tipo.LUPA, 0, false, "")
+                // A coleção vem da ficha; filme de categoria oculta não entra (o PIN pode ter trancado de novo).
+                val col = colecaoS?.let { (n, fs) -> n to fs.filter { mostrar || it.grupo.trim() !in ocultasS } }?.takeIf { it.second.isNotEmpty() }
+                if (col != null) fixas += linha(COLECAO, getString(R.string.filmes_colecao_cat, col.first), col.second.size, null, 0, false, "")
                 val todasChaves = (acoes + fixas + rola + botoesListas).mapTo(HashSet()) { it.chave }
                 // Entrada: a última categoria aberta; sem ela, Continuar (se houver) ou Todos.
                 val ch0 = if (inicial && simples) PlayerAcessivel.entradaSimples(listOf(CONTINUAR to cont.size, INTERESSES to ints.size), TODOS)
@@ -439,18 +407,6 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
         return segurar.tratar(e,
             aoCurto = { naGrade.getOrNull(grade.selectedItemPosition)?.let { abrirFicha(it, trocar = true) } },
             aoSegurar = { naGrade.getOrNull(grade.selectedItemPosition)?.let { menuPoster(it) } })
-    }
-
-    private fun alternarInteresse(f: Filme) {
-        val antes = interesses
-        interesses = Vod.alternarInteresse(interesses, f.chave)
-        if (interesses === antes) { avisoBreve(getString(R.string.filmes_interesses_cheio)); return }
-        val virou = f.chave in interesses
-        val copia = interesses
-        Fundo.rodar { PlayerArmazem.definirInteresses(this, series = false, copia) }   // disco fora da thread da tela
-        adaptadorGrade.notifyDataSetChanged()
-        recalcular(if (chave == INTERESSES) ModoGrade.MANTER_LUGAR else ModoGrade.IGUAL)
-        avisoBreve(getString(if (virou) R.string.filmes_interesse_pos else R.string.filmes_interesse_tirou, Vod.nomeLimpo(f.nome)))
     }
 
     /**
@@ -718,12 +674,9 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
     /** Os dados que chegam juntos (servidor, coleção, TMDB) viram um desenho só da ficha, mantendo o foco (15/11/2026). */
     // Cada desenho refaz a ficha inteira (16-27 ms de tela na TV da Sala, atrace de 16/11/2026): servidor e TMDB chegando
     // 40-50 ms um do outro eram dois desenhos e um tranco a mais. [espera]: adia o desenho; um pedido novo substitui.
-    private var desenhoMarcado = false
-    private val desenhoPendente = Runnable { desenhoMarcado = false; ficha?.takeIf { !isDestroyed }?.let { desenharFicha(it, fichaInfo, manterFoco = true) } }
-    private fun pedirDesenho(espera: Long = 0) { desenhoMarcado = true; tela.removeCallbacks(desenhoPendente); tela.postDelayed(desenhoPendente, espera) }
 
     private fun fecharFicha() {
-        tela.removeCallbacks(desenhoPendente); desenhoMarcado = false
+        cancelarDesenho()
         ficha = null; painelFicha.visibility = View.GONE; painelFicha.removeAllViews()
         telaDeTras.visibility = View.VISIBLE
         if (naGrade.isNotEmpty()) grade.requestFocus() else coluna.focar()
