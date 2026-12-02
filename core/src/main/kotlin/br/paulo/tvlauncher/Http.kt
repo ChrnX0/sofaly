@@ -135,10 +135,11 @@ object Http {
     @Throws(IOException::class)
     fun <T> call(req: Request, use: (Response) -> T): T {
         val host = runCatching { URL(req.url).host }.getOrNull()
-        val r = try { callOnce(req, use) } catch (e: RedirectRefused) { throw e } catch (e: IOException) {
+        var code = 0   // guarda o código para a lição: 5xx sem parar também é site falhando
+        val r = try { callOnce(req) { code = it.code; use(it) } } catch (e: RedirectRefused) { throw e } catch (e: IOException) {
             br.paulo.tvlauncher.observer.HttpFailures.failed(host); throw e   // lição da Sofy: falha repetida (#1003)
         }
-        br.paulo.tvlauncher.observer.HttpFailures.ok(host)
+        if (code >= 500) br.paulo.tvlauncher.observer.HttpFailures.failed(host) else br.paulo.tvlauncher.observer.HttpFailures.ok(host)
         return r
     }
 
