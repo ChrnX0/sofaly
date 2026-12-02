@@ -13,6 +13,7 @@
     <string name="cl_f_frio">Sắp lạnh: xuống đến %1$d°. Hãy mặc ấm.</string>
     <string name="cl_f_sol">Nắng gắt từ %1$s đến %2$s. Hãy dùng kem chống nắng.</string>
     <string name="cl_f_amanha">Hôm nay không mưa. Ngày mai có thể mưa (%1$s).</string>
+    <string name="cl_f_talvez">Hôm nay có thể mưa (tối đa %1$s).</string>
     <string name="cl_f_calmo">Hôm nay không có mưa. Cao nhất %1$d°.</string>
     <string name="cl_d_guarda">Ô dù</string>
     <string name="cl_d_varal">Phơi đồ ngoài trời</string>

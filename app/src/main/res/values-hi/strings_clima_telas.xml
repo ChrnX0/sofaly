@@ -13,6 +13,7 @@
     <string name="cl_f_frio">ठंड आ रही है: %1$d° तक। गर्म कपड़े पहनें।</string>
     <string name="cl_f_sol">%1$s से %2$s तक तेज़ धूप। सनस्क्रीन लगाएँ।</string>
     <string name="cl_f_amanha">आज बारिश नहीं। कल बारिश की संभावना (%1$s)।</string>
+    <string name="cl_f_talvez">आज बारिश हो सकती है (%1$s तक)।</string>
     <string name="cl_f_calmo">आज बारिश की उम्मीद नहीं। अधिकतम %1$d°।</string>
     <string name="cl_d_guarda">छाता</string>
     <string name="cl_d_varal">बाहर कपड़े सुखाना</string>

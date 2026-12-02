@@ -13,6 +13,7 @@
     <string name="cl_f_frio">Vine frigul: până la %1$d°. Îmbrăcați-vă gros.</string>
     <string name="cl_f_sol">Soare puternic de la %1$s la %2$s. Folosiți protecție solară.</string>
     <string name="cl_f_amanha">Fără ploaie azi. Mâine e probabilă ploaia (%1$s).</string>
+    <string name="cl_f_talvez">Azi poate ploua (până la %1$s).</string>
     <string name="cl_f_calmo">Nu se așteaptă ploaie azi. Maxima de %1$d°.</string>
     <string name="cl_d_guarda">Umbrelă</string>
     <string name="cl_d_varal">Rufe afară</string>

@@ -13,6 +13,7 @@
     <string name="cl_f_frio">Blíží se chlad: až %1$d°. Teple se oblečte.</string>
     <string name="cl_f_sol">Silné slunce od %1$s do %2$s. Použijte opalovací krém.</string>
     <string name="cl_f_amanha">Dnes bez deště. Zítra je déšť pravděpodobný (%1$s).</string>
+    <string name="cl_f_talvez">Dnes může pršet (až %1$s).</string>
     <string name="cl_f_calmo">Dnes se déšť neočekává. Maximum %1$d°.</string>
     <string name="cl_d_guarda">Deštník</string>
     <string name="cl_d_varal">Prádlo venku</string>

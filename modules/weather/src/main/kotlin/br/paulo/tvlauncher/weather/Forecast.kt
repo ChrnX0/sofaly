@@ -159,6 +159,7 @@ object ForecastText {
         DicasClima.TipoFrase.CALOR -> ctx.getString(R.string.cl_f_calor, f.a, hora(ctx, f.b))
         DicasClima.TipoFrase.FRIO -> ctx.getString(R.string.cl_f_frio, f.a)
         DicasClima.TipoFrase.SOL_FORTE -> ctx.getString(R.string.cl_f_sol, hora(ctx, f.a), hora(ctx, f.b))
+        DicasClima.TipoFrase.TALVEZ -> ctx.getString(R.string.cl_f_talvez, RainChance.texto(ctx, f.a))
         DicasClima.TipoFrase.AMANHA_CHUVA -> ctx.getString(R.string.cl_f_amanha, RainChance.texto(ctx, f.a))
         DicasClima.TipoFrase.CALMO -> ctx.getString(R.string.cl_f_calmo, f.a)
     }

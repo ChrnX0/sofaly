@@ -13,6 +13,7 @@
     <string name="cl_f_frio">Froid en vue : jusqu\'à %1$d°. Couvrez-vous.</string>
     <string name="cl_f_sol">Soleil fort de %1$s à %2$s. Mettez de la crème solaire.</string>
     <string name="cl_f_amanha">Pas de pluie aujourd\'hui. Pluie probable demain (%1$s).</string>
+    <string name="cl_f_talvez">Risque de pluie aujourd\'hui (jusqu\'à %1$s).</string>
     <string name="cl_f_calmo">Pas de pluie prévue aujourd\'hui. Maximum %1$d°.</string>
     <string name="cl_d_guarda">Parapluie</string>
     <string name="cl_d_varal">Linge dehors</string>

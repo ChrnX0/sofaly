@@ -71,14 +71,15 @@ jobs:
 
       - name: Desenhar e conferir as telas
         # 02/12/2026: dois runs travaram calados até os 25 min do job e o log não dizia em qual teste. Este passo para aos
-        # 21 min (sobra tempo para os passos "always" abaixo) e, aos 17 min, um vigia grava a pilha das threads dos
+        # 28 min (sobra tempo para os passos "always" abaixo; era 21, e as passadas de alemão e árabe da auditoria,
+        # 02/12/2026, levaram a rodada normal a ~20 min) e, aos 24 min, um vigia grava a pilha das threads dos
         # executores de teste (jstack) em app/build/telas/pilha-travada.txt, que vai para o log e para o artefato.
-        timeout-minutes: 21
+        timeout-minutes: 28
         run: |
           chmod +x gradlew
           mkdir -p app/build/telas
           # 5 amostras a 4 s (caça 02/12/2026, #975): uma só caiu dentro do Robolectric e não mostrou qual código nosso gira.
-          ( sleep 1000
+          ( sleep 1440
             for vez in 1 2 3 4 5; do
               for p in $(jps -l | awk '/GradleWorkerMain|worker.org.gradle.process/ {print $1}'); do
                 echo "=== jstack $p amostra $vez ($(date -u +%H:%M:%S))"; jstack "$p"
