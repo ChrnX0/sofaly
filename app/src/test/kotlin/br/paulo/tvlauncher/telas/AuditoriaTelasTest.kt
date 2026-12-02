@@ -102,8 +102,7 @@ class AuditoriaTelasTest {
         val md = StringBuilder("# Auditoria de medidas ($idioma), ${atividades.size} telas no manifesto\n\n")
         val naoAbriu = mutableListOf<String>()
         val reprovados = mutableListOf<String>()
-        val excecoes = File("src/test/telas/padrao-excecoes.txt").takeIf { it.exists() }?.readLines().orEmpty()
-            .map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("#") }.map { Regex(it) }
+        val excecoes = excecoes()
         for (nome in atividades) {
             val curto = nome.substringAfterLast('.')
             @Suppress("UNCHECKED_CAST")
@@ -137,13 +136,22 @@ class AuditoriaTelasTest {
         val a = Robolectric.buildActivity(cls).setup().get()
         if (cls == MainActivity::class.java) repeat(10) { Thread.sleep(100); org.robolectric.shadows.ShadowLooper.idleMainLooper(200, java.util.concurrent.TimeUnit.MILLISECONDS) }
         else org.robolectric.shadows.ShadowLooper.idleMainLooper(300, java.util.concurrent.TimeUnit.MILLISECONDS)
+        return medirAberta(a, File(saida, "$arquivo.png")).also { a.finish() }
+    }
+
+    companion object {
+        /**
+         * Mede uma tela já aberta (com ou sem dados). O TelasComDadosTest usa a mesma régua nas telas que só abrem com
+         * dados falsos (acessibilidade, 02/12/2026). [png] = onde salvar a foto (null = não salva).
+         */
+        fun medirAberta(a: Activity, png: File?, moverFoco: Boolean = true): JSONObject {
         val raiz: View = a.window.decorView
         val dm = a.resources.displayMetrics
         val dp = dm.density
         val sp = dm.scaledDensity
         val foto = Bitmap.createBitmap(raiz.width, raiz.height, Bitmap.Config.ARGB_8888)
         raiz.draw(Canvas(foto))
-        File(saida, "$arquivo.png").outputStream().use { foto.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        png?.outputStream()?.use { foto.compress(Bitmap.CompressFormat.PNG, 100, it) }
 
         val textos = mutableListOf<Pair<TextView, Rect>>()
         val focaveis = mutableListOf<Pair<View, Rect>>()
@@ -225,8 +233,7 @@ class AuditoriaTelasTest {
         for ((v, r) in focaveis) if (nomeFalado(v).isBlank())
             achados += "SEM NOME PARA O TALKBACK ${v.javaClass.simpleName} em ${caixa(r, dp)} (sem texto nem contentDescription)"
         val medidos = IntArray(1)
-        achados += focoInvisivel(raiz, focaveis.map { it.first }, dp, medidos)
-        a.finish()
+        if (moverFoco) achados += focoInvisivel(raiz, focaveis.map { it.first }, dp, medidos)
         return JSONObject().put("textos", textos.size).put("focaveis", focaveis.size).put("foco", foco)
             .put("focoMedido", medidos[0]).put("tema", br.paulo.tvlauncher.settings.SystemLook.atual.name)
             .put("tamanhos", JSONArray(tamanhos.toList())).put("achados", JSONArray(achados))
@@ -368,9 +375,12 @@ class AuditoriaTelasTest {
         return if (r.intersect(visivel)) r else null
     }
 
-    companion object {
         /** Os achados que reprovam o teste (o resto fica só no relatório). */
-        private val REPROVAM = listOf("CONTRASTE ", "LETRA PEQUENA ", "FOCO INVISÍVEL ", "SEM NOME PARA O TALKBACK ")
+        /** As exceções de app/src/test/telas/padrao-excecoes.txt (uma regex por linha, com o motivo em comentário). */
+        fun excecoes(): List<Regex> = File("src/test/telas/padrao-excecoes.txt").takeIf { it.exists() }?.readLines().orEmpty()
+            .map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("#") }.map { Regex(it) }
+
+        val REPROVAM = listOf("CONTRASTE ", "LETRA PEQUENA ", "FOCO INVISÍVEL ", "SEM NOME PARA O TALKBACK ")
         /** Quantos focáveis de cada tela recebem o foco na medida (o resto da lista usa o mesmo desenho). */
         private const val MAX_FOCO = 10
         /** Menos pontos que isso mudando com o foco = invisível (2x: 150 pontos são ~37 dp², um risco de 1 dp por 37 dp). */
