@@ -304,8 +304,10 @@ class TelasComDadosTest {
         val app = RuntimeEnvironment.getApplication()
         DadosDeTeste.preparar(app, cls.simpleName, lingua)
         try {
-            val a = Robolectric.buildActivity(cls, Intent(app, cls).also(extras)).setup().get()
+            val controle = Robolectric.buildActivity(cls, Intent(app, cls).also(extras)).setup()
+            val a = controle.get()
             esperar(3000); foto(a, nome)
+            if (System.getProperty("telas.recriar") == "true") { recriarEApertar(cls, controle, nome, extras); return }
             for ((sufixo, teclas) in passos) {
                 teclas.forEach { tecla(a, it) }
                 esperar(1500); foto(a, nome, sufixo)
@@ -314,6 +316,34 @@ class TelasComDadosTest {
             relatorio.append("## ${"%02d".format(n)}-$nome (foco)\n"); acessibilidade(a, nome, moverFoco = true, soFoco = true); relatorio.append('\n')
             a.finish()
         } finally { DadosDeTeste.limpar() }
+    }
+
+    /**
+     * Pouca memória (-Precriar, caça 02/12/2026): o Android mata o processo com a tela aberta e a refaz do estado guardado
+     * (create com o Bundle), e com a tela na frente manda soltar memória (onTrimMemory RUNNING_CRITICAL no app e na tela).
+     * A tela tem de voltar e continuar desenhando; o que quebrar vai para o relatório.
+     */
+    private fun recriarEApertar(cls: Class<out Activity>, controle: org.robolectric.android.controller.ActivityController<out Activity>,
+                                nome: String, extras: (Intent) -> Unit) {
+        val app = RuntimeEnvironment.getApplication()
+        relatorio.append("## ${"%02d".format(n)}-$nome (recriada e com pouca memória)\n")
+        val estado = android.os.Bundle()
+        controle.pause().saveInstanceState(estado).stop().destroy()
+        val nova = try {
+            Robolectric.buildActivity(cls, Intent(app, cls).also(extras)).create(estado).start().restoreInstanceState(estado)
+                .postCreate(estado).resume().visible()
+        } catch (e: Throwable) {
+            relatorio.append("- RECRIAR QUEBROU: ${e.javaClass.simpleName}: ${e.message?.take(200)}\n"); return
+        }
+        try {
+            esperar(1500); foto(nova.get(), nome, "-recriada")
+            app.onTrimMemory(android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL)
+            nova.get().onTrimMemory(android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL)
+            esperar(1500); foto(nova.get(), nome, "-memoria")
+            relatorio.append("- voltou e desenhou depois de soltar memória\n\n")
+        } catch (e: Throwable) {
+            relatorio.append("- POUCA MEMÓRIA QUEBROU: ${e.javaClass.simpleName}: ${e.message?.take(200)}\n\n")
+        } finally { runCatching { nova.get().finish() } }
     }
 
     // ================================================================ telas
