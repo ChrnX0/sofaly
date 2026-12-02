@@ -10,6 +10,7 @@ import java.io.File
 import java.io.InputStream
 import java.net.URI
 import br.paulo.tvlauncher.image.Images
+import br.paulo.tvlauncher.image.SampleSize
 
 /**
  * De onde vem a foto da bolinha do perfil (13/11/2026, pedido do dono: "por que não aparece a foto da conta, igual
@@ -95,13 +96,10 @@ object FotoPerfil {
     /** Quanto reduzir ao abrir (1, 2, 4, 8...): o menor lado ainda fica com pelo menos 2x o [alvo]. */
     const val MAIOR_LADO_DECODIFICADO = 4096
 
-    fun amostra(largura: Int, altura: Int, alvo: Int = LADO): Int {
-        var a = 1
-        while (minOf(largura, altura) / (a * 2) >= alvo * 2) a *= 2
-        // E o lado MAIOR também: uma panorâmica 12000x1000 ficava com amostra 1 (~48 MB em ARGB) e derrubava a HOME. Com 4096 fica em ~3 MB.
-        while (maxOf(largura, altura) / a > MAIOR_LADO_DECODIFICADO) a *= 2
-        return a
-    }
+    fun amostra(largura: Int, altura: Int, alvo: Int = LADO): Int =
+        // O menor lado (= os dois lados com alvo quadrado) e, depois, o lado MAIOR também: uma panorâmica 12000x1000 ficava
+        // com amostra 1 (~48 MB em ARGB) e derrubava a HOME. Com 4096 fica em ~3 MB.
+        SampleSize.of(largura, altura, alvo * 2, SampleSize.Mode.BOTH_SIDES_HALF, maxLongSide = MAIOR_LADO_DECODIFICADO)
 
     // ------------------------------------------------------------ estado
 

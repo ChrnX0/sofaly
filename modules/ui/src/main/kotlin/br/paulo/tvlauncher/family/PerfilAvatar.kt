@@ -2,13 +2,13 @@ package br.paulo.tvlauncher.family
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.RectF
 import android.util.Log
 import br.paulo.tvlauncher.image.Images
+import br.paulo.tvlauncher.image.SampleSize
 import br.paulo.tvlauncher.settings.Fontes
 import java.io.File
 
@@ -63,15 +63,10 @@ object PerfilAvatar {
 
     private fun carregarFoto(arquivo: File, lado: Int): Bitmap? {
         return try {
-            // 1º lê só o tamanho; 2º decodifica já reduzido (poupa RAM numa foto grande).
-            val limites = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            Images.decodeFile("family/PerfilAvatar", arquivo.path, limites)
-            var amostra = 1
-            while (limites.outWidth / (amostra * 2) >= lado * 2 && limites.outHeight / (amostra * 2) >= lado * 2) {
-                amostra *= 2
-            }
-            val original = Images.decodeFile("family/PerfilAvatar", arquivo.path, BitmapFactory.Options().apply { inSampleSize = amostra })
-                ?: return null
+            // 1º lê só o tamanho; 2º decodifica já reduzido (poupa RAM numa foto grande): cobre 2x o lado (potência de 2)
+            // e o decodificador ajusta ao exato que ainda cobre 2x o lado, antes do recorte.
+            val original = Images.decodeSized("family/PerfilAvatar", arquivo.path, SampleSize.Mode.BOTH_SIDES_HALF, lado * 2,
+                exactTarget = true) ?: return null
             // Recorta o quadrado central e ajusta ao tamanho do botão. O recorte redondo é feito pela View.
             val menor = minOf(original.width, original.height)
             val quadrado = Images.create("family/PerfilAvatar", 

@@ -2,7 +2,6 @@ package br.paulo.tvlauncher.player
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -14,6 +13,7 @@ import java.io.File
 import java.io.IOException
 import java.security.MessageDigest
 import br.paulo.tvlauncher.image.Images
+import br.paulo.tvlauncher.image.SampleSize
 
 /**
  * Player universal, lista completa (06/11/2026): os logotipos dos canais (tvg-logo / stream_icon).
@@ -169,16 +169,9 @@ object PlayerLogos {
     }
 
     private fun decodificar(bytes: ByteArray, lado: Int, opaco: Boolean): Bitmap? {
-        val medidas = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        Images.decodeByteArray("player/PlayerLogos", bytes, 0, bytes.size, medidas)
-        if (medidas.outWidth <= 0 || medidas.outHeight <= 0) return null
-        var amostra = 1
-        while (maxOf(medidas.outWidth, medidas.outHeight) / (amostra * 2) >= lado) amostra *= 2
-        val b = Images.decodeByteArray("player/PlayerLogos", bytes, 0, bytes.size, BitmapFactory.Options().apply {
-            inSampleSize = amostra
-            // Pôster não tem transparência: RGB_565 gasta metade da memória. Logo pode ter (fundo transparente): ARGB.
-            if (opaco) inPreferredConfig = Bitmap.Config.RGB_565
-        }) ?: return null
+        // Pôster não tem transparência: RGB_565 gasta metade da memória. Logo pode ter (fundo transparente): ARGB.
+        val b = Images.decodeSized("player/PlayerLogos", bytes, SampleSize.Mode.ANY_SIDE_HALF, lado,
+            config = if (opaco) Bitmap.Config.RGB_565 else null) { w, h -> w > 0 && h > 0 } ?: return null
         return reduzir(b, lado)
     }
 

@@ -36,6 +36,7 @@ class ImagesGateTest {
 
     @Test fun aPortaEstaEmUso() {
         val usos = arquivos().sumOf { f -> chamada.findAll(f.readText()).count() }
-        assertTrue("só $usos chamadas: o teste está lendo a pasta certa?", usos >= 90)
+        // 80 (era 90): desde 02/12/2026 Images.decodeSized junta a leitura do tamanho e a decodificação numa chamada só.
+        assertTrue("só $usos chamadas: o teste está lendo a pasta certa?", usos >= 80)
     }
 }
