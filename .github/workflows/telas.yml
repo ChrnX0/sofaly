@@ -75,9 +75,13 @@ jobs:
         run: |
           chmod +x gradlew
           mkdir -p app/build/telas
-          ( sleep 1020
-            for p in $(jps -l | awk '/GradleWorkerMain|worker.org.gradle.process/ {print $1}'); do
-              echo "=== jstack $p ($(date -u +%H:%M:%S))"; jstack "$p"
+          # 5 amostras a 4 s (caça 02/12/2026, #975): uma só caiu dentro do Robolectric e não mostrou qual código nosso gira.
+          ( sleep 1000
+            for vez in 1 2 3 4 5; do
+              for p in $(jps -l | awk '/GradleWorkerMain|worker.org.gradle.process/ {print $1}'); do
+                echo "=== jstack $p amostra $vez ($(date -u +%H:%M:%S))"; jstack "$p"
+              done
+              sleep 4
             done ) > app/build/telas/pilha-travada.txt 2>&1 &
           vigia=$!
           set +e
@@ -91,7 +95,10 @@ jobs:
         if: always()
         run: |
           f=app/build/telas/pilha-travada.txt
-          if [ -s "$f" ]; then grep -n -B2 -A40 '"Test worker"\|Test worker' "$f" | head -400; else echo "Sem pilha: o teste não passou de 17 min."; fi
+          if [ -s "$f" ]; then
+            # O teste que travou (o "Main Thread" do Robolectric que está RUNNABLE) e, de cada amostra, as linhas do nosso código.
+            grep -n -A60 'Main Thread.*runnable' "$f" | grep -E 'amostra|Main Thread|br\.paulo|android\.(os|view|widget)\.' | head -300
+          else echo "Sem pilha: o teste não passou de 17 min."; fi
 
       - name: Resumo
         if: always()
