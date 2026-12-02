@@ -2186,6 +2186,7 @@ traduzirPainelCom({T:{
 "sem pen drive":"нет флешки",
 "sem shell":"нет оболочки",
 "só letras, números, espaço e . , @ _ - (até 100)":"только буквы, цифры, пробел и . , @ _ - (до 100)",
+"texto inválido (até 100 caracteres, sem emoji nem quebra de linha)":"недопустимый текст (до 100 символов, без эмодзи и переносов строк)",
 "só vídeo ou música tocam na TV; foto vai como recado":"на телевизоре воспроизводятся только видео и музыка; фото уходит как записка",
 "tamanho de APK inválido":"неверный размер APK",
 "testador de teclas armado por 2 min":"тестер кнопок включён на 2 мин",

@@ -2186,6 +2186,7 @@ traduzirPainelCom({T:{
 "sem pen drive":"χωρίς USB στικ",
 "sem shell":"χωρίς shell",
 "só letras, números, espaço e . , @ _ - (até 100)":"μόνο γράμματα, αριθμοί, κενό και . , @ _ - (έως 100)",
+"texto inválido (até 100 caracteres, sem emoji nem quebra de linha)":"μη έγκυρο κείμενο (έως 100 χαρακτήρες, χωρίς emoji ή αλλαγές γραμμής)",
 "só vídeo ou música tocam na TV; foto vai como recado":"μόνο βίντεο ή μουσική παίζει στην τηλεόραση· μια φωτογραφία πηγαίνει ως σημείωση",
 "tamanho de APK inválido":"μη έγκυρο μέγεθος APK",
 "testador de teclas armado por 2 min":"δοκιμή πλήκτρων σε αναμονή για 2 λεπτά",

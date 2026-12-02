@@ -2186,6 +2186,7 @@ traduzirPainelCom({T:{
 "sem pen drive":"không có ổ USB",
 "sem shell":"không có shell",
 "só letras, números, espaço e . , @ _ - (até 100)":"chỉ chữ, số, dấu cách và . , @ _ - (tối đa 100)",
+"texto inválido (até 100 caracteres, sem emoji nem quebra de linha)":"văn bản không hợp lệ (tối đa 100 ký tự, không có emoji hoặc xuống dòng)",
 "só vídeo ou música tocam na TV; foto vai como recado":"chỉ video hoặc nhạc phát trên TV; ảnh được gửi dưới dạng ghi chú",
 "tamanho de APK inválido":"kích thước APK không hợp lệ",
 "testador de teclas armado por 2 min":"đã bật kiểm tra phím trong 2 phút",

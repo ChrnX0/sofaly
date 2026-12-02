@@ -19,6 +19,17 @@ object TextoNaTv {
         t != null && t.length in 1..max && t.all { it.isLetterOrDigit() || it in " .,@_-" || Character.getType(it).let { ty ->
             ty == Character.NON_SPACING_MARK.toInt() || ty == Character.COMBINING_SPACING_MARK.toInt() } }
 
+    /**
+     * 03/12/2026 (concorrentes): senha com símbolo (P@ss#1!, $, %, &...) não chegava na TV pelo painel; o app Google TV
+     * digita tudo. Este é o texto que SÓ vai pela acessibilidade (ACTION_SET_TEXT escreve no campo, sem shell no meio,
+     * então não há o que escapar): qualquer caractere imprimível da língua, até [max]. Fora: controle, quebra de linha,
+     * emoji (par substituto) e separadores de linha/parágrafo. NUNCA entra no `input text`.
+     */
+    fun validoSimbolos(t: String?, max: Int = 100): Boolean =
+        t != null && t.length in 1..max && t.none {
+            Character.isISOControl(it) || Character.isSurrogate(it) || it == '\u2028' || it == '\u2029'
+        }
+
     /** Para o MCP: qualquer texto imprimível (sem caractere de controle) até [max]. */
     fun validoMcp(t: String?, max: Int): Boolean = t != null && t.length in 1..max && t.none { Character.isISOControl(it) }
 

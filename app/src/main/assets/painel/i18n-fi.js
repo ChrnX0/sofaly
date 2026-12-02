@@ -2186,6 +2186,7 @@ traduzirPainelCom({T:{
 "sem pen drive":"ei USB-asemaa",
 "sem shell":"ei shelliä",
 "só letras, números, espaço e . , @ _ - (até 100)":"vain kirjaimia, numeroita, välilyöntejä ja . , @ _ - (enintään 100)",
+"texto inválido (até 100 caracteres, sem emoji nem quebra de linha)":"virheellinen teksti (enintään 100 merkkiä, ei emojeja eikä rivinvaihtoja)",
 "só vídeo ou música tocam na TV; foto vai como recado":"vain video tai musiikki toistuu TV:ssä; kuva menee muistiinpanona",
 "tamanho de APK inválido":"virheellinen APK:n koko",
 "testador de teclas armado por 2 min":"näppäintestaaja viritetty 2 minuutiksi",

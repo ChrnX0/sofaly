@@ -14,6 +14,16 @@ class TextoNaTvTest {
             assertFalse(ruim.toString(), TextoNaTv.validoPainel(ruim))
     }
 
+    @Test fun simbolosSoPelaAcessibilidade() {
+        for (ok in listOf("P@ss#1!", "a'b", "a;b", "\$(id)", "50% & mais", "a\"b", "a|b", "ação!", "x".repeat(100)))
+            assertTrue(ok, TextoNaTv.validoSimbolos(ok))
+        for (ruim in listOf(null, "", "a\nb", "a\u0000b", "\r", "😀", "a\u2028b", "x".repeat(101)))
+            assertFalse(ruim.toString(), TextoNaTv.validoSimbolos(ruim))
+        // O que o shell aceita continua separado: nenhum texto com símbolo de shell vira `input text`.
+        for (s in listOf("a'b", "a;reboot", "\$(id)", "`id`", "a|b", "a\"b"))
+            assertFalse(s, TextoNaTv.validoPainel(s))
+    }
+
     @Test fun mcpAceitaTudoMenosControle() {
         assertTrue(TextoNaTv.validoMcp("Olá! (teste) 😀", 500))
         assertFalse(TextoNaTv.validoMcp("a\u0000b", 500))
