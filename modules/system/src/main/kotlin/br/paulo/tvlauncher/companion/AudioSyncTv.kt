@@ -161,7 +161,9 @@ object AudioSyncTv {
                 if (r == lastRoute) return@rodar
                 lastRoute = r
                 val medido = forRoute(app, r)
-                CompanionTv.sofy(app, "audio_route", medido != null,
+                // ok = true também sem medida (caça 02/12/2026): "não medido, fica o padrão" é o estado normal até alguém medir
+                // pelo celular, não falha. Com ok = false a Sala contava 31 "falhas" por dia (cada troca de saída do HDMI-CEC).
+                CompanionTv.sofy(app, "audio_route", true,
                     if (medido != null) "${CompanionRules.routeType(r)} delay=$medido applied" else "${CompanionRules.routeType(r)} not_measured default=${SomNoFoneRegras.ATRASO_PADRAO_MS}")
             } }
         }, Handler(Looper.getMainLooper()))
