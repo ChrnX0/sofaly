@@ -53,4 +53,8 @@
     <string name="noite_casa_fim">Noc kończy się</string>
     <string name="noite_casa_corpo">Nie przeszkadzać i filtr nocny trzymają się tych godzin. Pora snu dzieci ma własne.</string>
     <string name="noite_casa_corpo_filtro_proprio">Nie przeszkadzać trzyma się tych godzin. Filtr nocny ma własne godziny; ustaw te same, by znów szedł za nocą w domu.</string>
+    <string name="home_devolver">Oddaj ekran główny Google</string>
+    <string name="home_retomar">Używaj Sofaly jako ekranu głównego</string>
+    <string name="home_devolver_det">Sofaly pozostaje zainstalowane, nic nie jest usuwane. Otwórz jego ikonę na ekranie głównym Google, aby je przywrócić.</string>
+    <string name="dono_desfazer">Co się zmienia: Sofaly staje się ekranem głównym i może ukrywać aplikacje. Jak cofnąć: Ustawienia > System > „Oddaj ekran główny Google” (Sofaly pozostaje zainstalowane, a ekran główny Google wraca od razu).</string>
 </resources>

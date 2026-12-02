@@ -52,4 +52,8 @@
     <string name="noite_casa_fim">กลางคืนสิ้นสุด</string>
     <string name="noite_casa_corpo">ห้ามรบกวนและฟิลเตอร์กลางคืนใช้เวลานี้ เวลานอนของเด็กมีเวลาของตัวเอง</string>
     <string name="noite_casa_corpo_filtro_proprio">ห้ามรบกวนใช้เวลานี้ ฟิลเตอร์กลางคืนมีเวลาของตัวเอง ตั้งเป็นเวลาเดียวกันเพื่อให้กลับมาใช้กลางคืนของบ้าน</string>
+    <string name="home_devolver">คืนหน้าจอหลักให้ Google</string>
+    <string name="home_retomar">ใช้ Sofaly เป็นหน้าจอหลัก</string>
+    <string name="home_devolver_det">Sofaly ยังติดตั้งอยู่และไม่มีอะไรถูกลบ เปิดไอคอนของ Sofaly บนหน้าจอหลักของ Google เพื่อนำกลับมา</string>
+    <string name="dono_desfazer">สิ่งที่เปลี่ยน: Sofaly เป็นหน้าจอหลักและซ่อนแอปได้ วิธียกเลิก: การตั้งค่า > ระบบ > “คืนหน้าจอหลักให้ Google” (Sofaly ยังติดตั้งอยู่ และหน้าจอหลักของ Google กลับมาทันที)</string>
 </resources>

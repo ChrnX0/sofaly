@@ -53,4 +53,8 @@
     <string name="noite_casa_fim">ينتهي الليل</string>
     <string name="noite_casa_corpo">وضع عدم الإزعاج وفلتر الليل يتبعان هذا الوقت. وقت نوم الأطفال له وقته الخاص.</string>
     <string name="noite_casa_corpo_filtro_proprio">وضع عدم الإزعاج يتبع هذا الوقت. لفلتر الليل وقت خاص؛ اضبط الساعات نفسها ليعود إلى اتباع ليل البيت.</string>
+    <string name="home_devolver">إعادة الشاشة الرئيسية إلى Google</string>
+    <string name="home_retomar">استخدام Sofaly كشاشة رئيسية</string>
+    <string name="home_devolver_det">يبقى Sofaly مثبّتًا ولا يُمحى شيء. افتح أيقونته في شاشة Google الرئيسية لإعادته.</string>
+    <string name="dono_desfazer">ما الذي يتغيّر: يصبح Sofaly الشاشة الرئيسية ويمكنه إخفاء التطبيقات. كيف تتراجع: الإعدادات > النظام > «إعادة الشاشة الرئيسية إلى Google» (يبقى Sofaly مثبّتًا وتعود شاشة Google فورًا).</string>
 </resources>

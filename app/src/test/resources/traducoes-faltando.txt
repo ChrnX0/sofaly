@@ -1,56 +1,56 @@
 # Teto de textos sem tradução por língua (TraducoesFaltandoTest). Só pode baixar.
 # Contado em 27/11/2026.
 # Uma linha em branco entre as línguas: assim PRs de línguas vizinhas não entram em conflito.
-values-ar=7
+values-ar=3
 
-values-cs=7
+values-cs=3
 
-values-da=7
+values-da=3
 
-values-de=7
+values-de=3
 
-values-el=7
+values-el=3
 
-values-es=7
+values-es=3
 
-values-fi=7
+values-fi=3
 
-values-fr=7
+values-fr=3
 
-values-hi=7
+values-hi=3
 
-values-hu=7
+values-hu=3
 
-values-in=7
+values-in=3
 
-values-it=7
+values-it=3
 
-values-ja=7
+values-ja=3
 
-values-ko=7
+values-ko=3
 
-values-nb=7
+values-nb=3
 
-values-nl=7
+values-nl=3
 
-values-pl=7
+values-pl=3
 
 values-pt=0
 
-values-pt-rPT=7
+values-pt-rPT=3
 
-values-ro=7
+values-ro=3
 
-values-ru=7
+values-ru=3
 
-values-sv=7
+values-sv=3
 
-values-th=7
+values-th=3
 
-values-tr=7
+values-tr=3
 
-values-uk=7
+values-uk=3
 
-values-vi=7
+values-vi=3
 
-values-zh-rCN=7
+values-zh-rCN=3

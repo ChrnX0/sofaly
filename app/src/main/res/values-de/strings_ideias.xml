@@ -53,4 +53,8 @@
     <string name="noite_casa_fim">Nacht endet</string>
     <string name="noite_casa_corpo">Nicht stören und der Nachtfilter folgen dieser Zeit. Die Schlafenszeit der Kinder hat ihre eigene.</string>
     <string name="noite_casa_corpo_filtro_proprio">Nicht stören folgt dieser Zeit. Der Nachtfilter hat eine eigene Zeit; stelle dieselben Uhrzeiten ein, damit er wieder der Nacht im Haus folgt.</string>
+    <string name="home_devolver">Startbildschirm an Google zurückgeben</string>
+    <string name="home_retomar">Sofaly als Startbildschirm verwenden</string>
+    <string name="home_devolver_det">Sofaly bleibt installiert, nichts wird gelöscht. Öffne sein Symbol auf dem Google-Startbildschirm, um es zurückzuholen.</string>
+    <string name="dono_desfazer">Was sich ändert: Sofaly wird der Startbildschirm und kann Apps ausblenden. So machst du es rückgängig: Einstellungen > System > „Startbildschirm an Google zurückgeben“ (Sofaly bleibt installiert und der Google-Startbildschirm kommt sofort zurück).</string>
 </resources>

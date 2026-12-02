@@ -53,4 +53,8 @@
     <string name="noite_casa_fim">Ночь заканчивается</string>
     <string name="noite_casa_corpo">«Не беспокоить» и ночной фильтр следуют этому времени. У отбоя для детей своё время.</string>
     <string name="noite_casa_corpo_filtro_proprio">«Не беспокоить» следует этому времени. У ночного фильтра своё время; поставьте те же часы, чтобы он снова следовал ночи в доме.</string>
+    <string name="home_devolver">Вернуть главный экран Google</string>
+    <string name="home_retomar">Использовать Sofaly как главный экран</string>
+    <string name="home_devolver_det">Sofaly остаётся установленным, ничего не удаляется. Откройте его значок на главном экране Google, чтобы вернуть его.</string>
+    <string name="dono_desfazer">Что меняется: Sofaly становится главным экраном и может скрывать приложения. Как отменить: Настройки > Система > «Вернуть главный экран Google» (Sofaly остаётся установленным, а главный экран Google сразу возвращается).</string>
 </resources>

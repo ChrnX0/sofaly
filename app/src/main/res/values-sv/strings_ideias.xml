@@ -52,4 +52,8 @@
     <string name="noite_casa_fim">Natten slutar</string>
     <string name="noite_casa_corpo">Stör ej och nattfiltret följer den här tiden. Barnens läggdags har sin egen.</string>
     <string name="noite_casa_corpo_filtro_proprio">Stör ej följer den här tiden. Nattfiltret har en egen tid; välj samma timmar så följer det husets natt igen.</string>
+    <string name="home_devolver">Ge tillbaka startskärmen till Google</string>
+    <string name="home_retomar">Använd Sofaly som startskärm</string>
+    <string name="home_devolver_det">Sofaly förblir installerat, inget raderas. Öppna dess ikon på Googles startskärm för att få tillbaka det.</string>
+    <string name="dono_desfazer">Vad som ändras: Sofaly blir startskärmen och kan dölja appar. Så ångrar du: Inställningar > System > ”Ge tillbaka startskärmen till Google” (Sofaly förblir installerat och Googles startskärm kommer tillbaka direkt).</string>
 </resources>

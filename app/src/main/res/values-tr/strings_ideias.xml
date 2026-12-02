@@ -53,4 +53,8 @@
     <string name="noite_casa_fim">Gece biter</string>
     <string name="noite_casa_corpo">Rahatsız etmeyin ve gece filtresi bu saati izler. Çocukların uyku saati kendi saatini kullanır.</string>
     <string name="noite_casa_corpo_filtro_proprio">Rahatsız etmeyin bu saati izler. Gece filtresinin kendi saati var; yeniden evin gecesini izlemesi için aynı saatleri ayarlayın.</string>
+    <string name="home_devolver">Ana ekranı Google’a geri ver</string>
+    <string name="home_retomar">Sofaly’yi ana ekran olarak kullan</string>
+    <string name="home_devolver_det">Sofaly yüklü kalır, hiçbir şey silinmez. Geri getirmek için Google ana ekranında simgesini açın.</string>
+    <string name="dono_desfazer">Ne değişir: Sofaly ana ekran olur ve uygulamaları gizleyebilir. Nasıl geri alınır: Ayarlar > Sistem > “Ana ekranı Google’a geri ver” (Sofaly yüklü kalır ve Google ana ekranı hemen geri gelir).</string>
 </resources>

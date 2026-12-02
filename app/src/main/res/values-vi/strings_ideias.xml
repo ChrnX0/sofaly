@@ -52,4 +52,8 @@
     <string name="noite_casa_fim">Đêm kết thúc</string>
     <string name="noite_casa_corpo">Không làm phiền và bộ lọc ban đêm theo giờ này. Giờ đi ngủ của trẻ có giờ riêng.</string>
     <string name="noite_casa_corpo_filtro_proprio">Không làm phiền theo giờ này. Bộ lọc ban đêm có giờ riêng; đặt cùng giờ để nó lại theo đêm của nhà.</string>
+    <string name="home_devolver">Trả màn hình chính về cho Google</string>
+    <string name="home_retomar">Dùng Sofaly làm màn hình chính</string>
+    <string name="home_devolver_det">Sofaly vẫn được cài, không có gì bị xóa. Mở biểu tượng của nó trên màn hình chính của Google để đưa nó trở lại.</string>
+    <string name="dono_desfazer">Điều thay đổi: Sofaly trở thành màn hình chính và có thể ẩn ứng dụng. Cách hoàn tác: Cài đặt > Hệ thống > “Trả màn hình chính về cho Google” (Sofaly vẫn được cài và màn hình chính của Google quay lại ngay).</string>
 </resources>
