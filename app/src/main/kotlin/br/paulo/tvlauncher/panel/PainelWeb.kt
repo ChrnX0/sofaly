@@ -23,6 +23,7 @@ import br.paulo.tvlauncher.PainelDono
 import br.paulo.tvlauncher.PainelShizuku
 import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.Prefs
+import br.paulo.tvlauncher.network.HomeLan
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.VodActivity
 import br.paulo.tvlauncher.alarm.AutoDesligar
@@ -65,10 +66,8 @@ import br.paulo.tvlauncher.txt
 import br.paulo.tvlauncher.weather.LocalClima
 import java.io.File
 import java.io.IOException
-import java.net.Inet4Address
 import java.net.InetAddress
 import java.net.InetSocketAddress
-import java.net.NetworkInterface
 import java.net.ServerSocket
 import java.net.Socket
 import java.util.concurrent.ArrayBlockingQueue
@@ -310,7 +309,7 @@ object PainelWeb {
             while (rede == null && tentativas++ < 10) {
                 try { Thread.sleep(30_000) } catch (_: InterruptedException) { return@rodar }
                 if (geracao != minha) return@rodar
-                redeCache = 0L to emptyMap()
+                HomeLan.forget()
                 rede = redes().entries.minByOrNull { it.key }
             }
             val e = PainelTls.garantir(app, rede?.key, rede?.value ?: 24) ?: return@rodar
@@ -493,72 +492,16 @@ object PainelWeb {
 
     // ---------------------------------------------------------------- de onde vem a conexão
 
-    /** IPv4 da TV na rede de casa -> tamanho do prefixo da sub-rede (ex.: "192.168.1.50" -> 24). */
-    @Volatile private var redeCache: Pair<Long, Map<String, Int>> = 0L to emptyMap()
+    /** IPv4 da TV na rede de casa -> tamanho do prefixo da sub-rede (ex.: "192.168.1.50" -> 24); lido em [HomeLan]. */
+    private fun redes(): Map<String, Int> = HomeLan.networks()
 
-    /**
-     * Os IPv4 da TV na rede de casa: interfaces ligadas de Wi-Fi ou cabo (wlan*, eth*), menos túneis de VPN e o
-     * Wi-Fi Direct (p2p). Recalculado no máximo a cada 30 s (o IP só muda se o roteador mudar).
-     */
-    private fun redes(): Map<String, Int> {
-        val (quando, atual) = redeCache
-        if (System.currentTimeMillis() - quando < 30_000 && atual.isNotEmpty()) return atual
-        val novas = HashMap<String, Int>()
-        try {
-            for (ni in NetworkInterface.getNetworkInterfaces() ?: return emptyMap()) {
-                if (!ni.isUp || ni.isLoopback || ni.isVirtual) continue
-                val nome = ni.name.lowercase()
-                if (!nome.startsWith("wlan") && !nome.startsWith("eth")) continue
-                for (ia in ni.interfaceAddresses) {
-                    val a = ia.address
-                    if (a is Inet4Address && a.isSiteLocalAddress) novas[a.hostAddress ?: continue] = ia.networkPrefixLength.toInt()
-                }
-            }
-        } catch (e: Exception) { Log.w(TAG, "redes: $e") }
-        redeCache = System.currentTimeMillis() to novas
-        return novas
-    }
-
-    fun ipsDaRede(): Set<String> = redes().keys
-
-    /**
-     * O atalho "Abrir o painel da TV.url" (PanelShortcut) com o IP de agora, para o MTP e o WebDAV mostrarem na raiz.
-     * Fica no cache do app (não na memória que o computador vê) e só é regravado quando o IP ou o idioma mudam.
-     * null sem rede.
-     */
-    fun atalhoPainel(ctx: Context): File? {
-        val ip = ipsDaRede().minOrNull() ?: return null
-        val nome = PanelShortcut.fileName(ctx.getString(R.string.ur_atalho_nome)) ?: return null
-        val bytes = PanelShortcut.content(ip, Config.PAINEL_PORTA)
-        synchronized(travaAtalho) {
-            val pasta = File(ctx.applicationContext.cacheDir, "panel-shortcut")
-            if (!pasta.isDirectory && !pasta.mkdirs()) return null
-            pasta.listFiles()?.forEach { if (it.name != nome) it.delete() }   // o de outro idioma
-            val f = File(pasta, nome)
-            if (!f.isFile || f.length() != bytes.size.toLong() || !f.readBytes().contentEquals(bytes)) {
-                try { f.writeBytes(bytes) } catch (e: IOException) { Log.w(TAG, "atalho do painel: $e"); return null }
-            }
-            return f
-        }
-    }
-    private val travaAtalho = Any()
+    fun ipsDaRede(): Set<String> = HomeLan.ips()
 
     /** O endereço para digitar no navegador (o primeiro IP da rede), ou null sem rede. */
-    fun endereco(): String? = ipsDaRede().minOrNull()?.let { "http://$it:${Config.PAINEL_PORTA}/" }
+    fun endereco(): String? = HomeLan.panelUrl()
 
-    /**
-     * A conexão chegou num IP nosso de Wi-Fi/cabo (não no da VPN) e veio da MESMA sub-rede (ex.: 192.168.1.x)?
-     * Recusa tudo o que vier pela VPN, de outra VLAN do roteador ou de fora da casa.
-     */
-    /** Para os outros servidores da casa (MtpNaRede): a mesma conferência de rede do painel. */
-    internal fun daRedeDeCasa(c: Socket): Boolean = redeLocal(c)
-
-    private fun redeLocal(c: Socket): Boolean {
-        val local = c.localAddress as? Inet4Address ?: return false
-        val remoto = c.inetAddress as? Inet4Address ?: return false
-        val prefixo = redes()[local.hostAddress] ?: return false
-        return !remoto.isLoopbackAddress && ChecagensPainel.mesmaRede(local.address, remoto.address, prefixo)
-    }
+    /** A conexão veio da rede de casa, na mesma sub-rede (ver [HomeLan.fromHome]). */
+    private fun redeLocal(c: Socket): Boolean = HomeLan.fromHome(c)
 
     private fun nomesPermitidos(): Set<String> = ipsDaRede() + Config.PAINEL_NOMES + nomesTailscale()
 

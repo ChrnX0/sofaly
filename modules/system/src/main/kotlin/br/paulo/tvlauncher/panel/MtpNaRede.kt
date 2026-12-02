@@ -15,6 +15,7 @@ import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.backup.folder
 import br.paulo.tvlauncher.network.CastigoIp
+import br.paulo.tvlauncher.network.HomeLan
 import java.net.ServerSocket
 import java.nio.ByteBuffer
 import java.util.UUID
@@ -122,8 +123,8 @@ object MtpNaRede {
         val icone = try { app.assets.open("upnp/sofaly.ico").use { it.readBytes() } } catch (_: Exception) { null }
         val ap = Mtp.Aparelho(Ssdp.nomeNaUnidade(PainelVizinhos.nomeDaTv(app)), Build.MODEL ?: "Android TV", versao, id, guid, icone)
         armazens = try { lerArmazens(app) } catch (_: Exception) { listOf(MtpArmazem.interno()) }
-        val s = MtpServico(ss, ap, MtpLoja({ armazens }, atalho = { PainelWeb.atalhoPainel(app) }) { PainelArquivos.avisarGaleria(app, it) },
-            aceitaRede = { PainelWeb.daRedeDeCasa(it) },
+        val s = MtpServico(ss, ap, MtpLoja({ armazens }, atalho = { PanelShortcut.file(app) }) { PainelArquivos.avisarGaleria(app, it) },
+            aceitaRede = { HomeLan.fromHome(it) },
             permitir = { pc, nome, ip -> permitir(app, pc, nome, ip) },
             registro = { Log.i(TAG, it) })
         MtpSessao.lenta = { Log.i(TAG, it) }   // só operações demoradas: poucas linhas, sem nomes de arquivo

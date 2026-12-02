@@ -10,6 +10,7 @@ import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.PainelApps
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.Diario
+import br.paulo.tvlauncher.network.HomeLan
 import br.paulo.tvlauncher.panel.PainelVizinhos
 import br.paulo.tvlauncher.panel.PainelWeb
 import java.security.KeyPair
@@ -47,7 +48,7 @@ object MudarDeTv {
 
     /** Abre a porta e devolve o convite (QR). Null sem rede de casa. A chave privada vive só na memória. */
     @Synchronized fun iniciar(ctx: Context): MudarDeTvRegras.Convite? {
-        val ip = PainelWeb.ipsDaRede().filter { MudarDeTvRegras.ipDeCasa(it) }.minOrNull() ?: return null
+        val ip = HomeLan.ips().filter { MudarDeTvRegras.ipDeCasa(it) }.minOrNull() ?: return null
         val p = MudarDeTvRegras.novoPar()
         val r = MudarDeTvRegras.Recepcao(MudarDeTvRegras.novoSegredo(), System.currentTimeMillis())
         par = p; recepcao = r; aceitoEm = 0

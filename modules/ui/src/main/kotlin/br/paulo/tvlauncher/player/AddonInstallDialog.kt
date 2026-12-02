@@ -13,7 +13,7 @@ import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.PinNaTela
-import br.paulo.tvlauncher.panel.PainelWeb
+import br.paulo.tvlauncher.network.HomeLan
 import br.paulo.tvlauncher.panel.QrCodigo
 
 /**
@@ -37,7 +37,7 @@ object AddonInstallDialog {
             textSize = Estilo.Leitura.ITEM_DETALHE; setLineSpacing(0f, 1.15f)
         })
         // Endereço do painel: null quando o painel está desligado ou sem rede; aí só sobra digitar.
-        PainelWeb.endereco()?.let { end ->
+        HomeLan.panelUrl()?.let { end ->
             val qr = runCatching { QrCodigo.bitmap(end + "#addons", dp(200)) }.getOrNull()
             if (qr != null) corpo.addView(ImageView(tela).apply { setImageBitmap(qr) },
                 LinearLayout.LayoutParams(dp(200), dp(200)).apply { topMargin = dp(12) })

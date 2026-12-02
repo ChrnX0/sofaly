@@ -3,7 +3,6 @@ package br.paulo.tvlauncher.home
 import android.content.Context
 import br.paulo.tvlauncher.Avisos
 import br.paulo.tvlauncher.BuildConfig
-import br.paulo.tvlauncher.LauncherApp
 import br.paulo.tvlauncher.LembretesTv
 import br.paulo.tvlauncher.Presenca
 import br.paulo.tvlauncher.resources.R
@@ -36,7 +35,7 @@ object IdeiasInicio {
         val novos = erros.count { it.lastModified() > visto }
         if (visto != 0L && novos > 0)
             Avisos.enviar(app, Avisos.Tipo.ERRO_NOVO, txt(R.string.ii_erro),
-                LauncherApp.instancia.resources.getQuantityString(R.plurals.ii_erros_novos, novos, novos))
+                app.resources.getQuantityString(R.plurals.ii_erros_novos, novos, novos))
         p.edit().putLong("versao", versao)
             .putLong("erro_visto", maxOf(visto, erros.maxOfOrNull { it.lastModified() } ?: 0L, if (visto == 0L) 1L else 0L))
             .apply()
