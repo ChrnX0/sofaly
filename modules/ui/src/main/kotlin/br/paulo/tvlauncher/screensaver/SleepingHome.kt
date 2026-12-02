@@ -196,6 +196,9 @@ class SleepingHome(private val ctx: Context) {
         }
         fundoVivo = fundo
         raiz.addView(fundo, FrameLayout.LayoutParams(-1, -1))
+        // Fotos e vídeos passando: um palco por cima do fundo e por baixo do véu e do texto. Vale no descanso de tela E na
+        // "home que vai escurecendo" (03/12/2026: antes só o ProtetorTela montava o palco; na home a opção não fazia nada).
+        if (v == BG_PHOTOS) montarPalco()
         // Véu: só luz, não caixa. Escurece um pouco em cima e embaixo, onde mora o texto, para ler em qualquer fundo.
         raiz.addView(View(ctx).apply {
             // Fita pronta e esticada (BakedGradient): o descanso fica horas na tela; degradê calculado a cada quadro pesava.
@@ -718,9 +721,60 @@ class SleepingHome(private val ctx: Context) {
         }
     }
 
+    // ------------------------------------------------- fotos e vídeos passando (painel, pasta da rede, pastas da TV)
+    private var palco: FrameLayout? = null
+    private var midias: List<java.io.File> = emptyList()
+    private var naTela: View? = null
+    private var indiceMidia = -1
+
+    private fun montarPalco() {
+        val p = FrameLayout(ctx)
+        raiz.addView(p, 1, FrameLayout.LayoutParams(-1, -1))
+        palco = p
+        Fundo.rodar("descanso-midias") {
+            val l = (FotosProtetor.listar(ctx) + VideosProtetor.listar(ctx) + br.paulo.tvlauncher.panel.FotosRede.listar(ctx) +
+                br.paulo.tvlauncher.home.FundoMeuDados.candidatos()).distinctBy { it.path }.shuffled()
+            ui.post { if (!solto && palco != null) { midias = l; ui.post(trocarMidia) } }
+        }
+    }
+
+    /** Põe o próximo item (foto, GIF ou vídeo sem som, pelo [FundoMeu]) e esmaece do atual para ele em 2 s. */
+    private val trocarMidia = object : Runnable {
+        override fun run() {
+            val p = palco ?: return
+            if (solto || midias.isEmpty()) return
+            indiceMidia = (indiceMidia + 1) % midias.size
+            val entra = FundoMeu(ctx, { bloco -> Fundo.rodar("descanso-midia") { bloco() } }, midias[indiceMidia]).apply { alpha = 0f }
+            p.addView(entra, FrameLayout.LayoutParams(-1, -1))
+            // Vídeo (SurfaceView) não esmaece por alpha do pai: entra inteiro e o próprio VideoLayer clareia do preto.
+            if (entra.temVideo) entra.alpha = 1f else entra.animate().alpha(1f).setDuration(2000).start()
+            val sai = naTela
+            sai?.animate()?.alpha(0f)?.setDuration(2000)?.withEndAction { p.removeView(sai) }?.start()   // solta imagem e vídeo
+            naTela = entra
+            if (sai == null) ui.postDelayed({ soltarFundoDeBaixo() }, 2500)
+            ui.postDelayed(this, FotosProtetor.TROCA_MS)
+        }
+    }
+
+    /**
+     * A mídia já cobre a tela: o fundo de baixo (foto da barra, tema, céu animado) não aparece mais e só ocupava memória
+     * (Sala 02/12/2026: StripBackground 17 MB e gráficos 123 MB no descanso). Tira a camada e solta o que o cache guarda.
+     * Sem mídia nenhuma (pasta vazia) o fundo continua, como antes.
+     */
+    private fun soltarFundoDeBaixo() {
+        if (solto) return
+        val f = fundoVivo ?: return
+        fundoVivo = null
+        ui.removeCallbacks(ceuAnda)
+        raiz.removeView(f)
+        raiz.setBackgroundColor(Color.BLACK)
+        br.paulo.tvlauncher.home.GlassBackground.soltar()
+    }
+
     fun soltar() {
         solto = true
         ui.removeCallbacksAndMessages(null)
+        palco?.removeAllViews(); palco = null; naTela = null
         relogio?.parar()
         sofy?.stop(); ceuMov?.stop()
     }

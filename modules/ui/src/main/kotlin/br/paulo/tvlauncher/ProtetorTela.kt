@@ -6,11 +6,7 @@ import android.service.dreams.DreamService
 import android.view.View
 import android.widget.FrameLayout
 import br.paulo.tvlauncher.games.JogosTv
-import br.paulo.tvlauncher.home.FundoMeu
-import br.paulo.tvlauncher.home.FundoMeuDados
 import br.paulo.tvlauncher.panel.FotosRede
-import br.paulo.tvlauncher.screensaver.FotosProtetor
-import br.paulo.tvlauncher.screensaver.VideosProtetor
 import br.paulo.tvlauncher.screensaver.SleepingHome
 
 /**
@@ -39,16 +35,6 @@ class ProtetorTela : DreamService() {
         FotosRede.talvezSincronizar(this)   // pasta da rede (ideia 27): renova a cópia se tiver mais de 6 h
         val s = SleepingHome(this)
         val raiz = s.montar() as FrameLayout
-        if (SleepingHome.background(this) == SleepingHome.BG_PHOTOS) {
-            // Fotos e vídeos passando: um palco por cima do fundo da home e por baixo do véu e do texto (posição 1).
-            val p = FrameLayout(this)
-            raiz.addView(p, 1, FrameLayout.LayoutParams(-1, -1))
-            palco = p
-            Fundo.rodar("descanso-midias") {
-                val l = (FotosProtetor.listar(this) + VideosProtetor.listar(this) + FotosRede.listar(this) + FundoMeuDados.candidatos()).distinctBy { it.path }.shuffled()
-                ui.post { if (palco != null) { midias = l; ui.post(trocar) } }
-            }
-        }
         setContentView(raiz)
         // No Google TV a janela do protetor nasce com a barra de título do sistema ("Relógio", o rótulo do serviço),
         // mesmo com o tema sem título. Esconde a barra: o descanso ocupa a tela inteira.
@@ -57,29 +43,6 @@ class ProtetorTela : DreamService() {
             t.visibility = View.GONE
         }
         descanso = s
-    }
-
-    // ------------------------------------------------- fotos e vídeos passando (painel, pasta da rede, pastas da TV)
-    private var midias: List<java.io.File> = emptyList()
-    private var palco: FrameLayout? = null
-    private var naTela: View? = null
-    private var indice = -1
-
-    /** Põe o próximo item (foto, GIF ou vídeo sem som, pelo [FundoMeu]) e esmaece do atual para ele em 2 s. */
-    private val trocar = object : Runnable {
-        override fun run() {
-            val p = palco ?: return
-            if (midias.isEmpty()) return
-            indice = (indice + 1) % midias.size
-            val entra = FundoMeu(this@ProtetorTela, { bloco -> Fundo.rodar("descanso-midia") { bloco() } }, midias[indice]).apply { alpha = 0f }
-            p.addView(entra, FrameLayout.LayoutParams(-1, -1))
-            // Vídeo (SurfaceView) não esmaece por alpha do pai: entra inteiro e o próprio VideoLayer clareia do preto.
-            if (entra.temVideo) entra.alpha = 1f else entra.animate().alpha(1f).setDuration(2000).start()
-            val sai = naTela
-            sai?.animate()?.alpha(0f)?.setDuration(2000)?.withEndAction { p.removeView(sai) }?.start()   // solta imagem e vídeo
-            naTela = entra
-            ui.postDelayed(this, FotosProtetor.TROCA_MS)
-        }
     }
 
     override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
@@ -113,9 +76,7 @@ class ProtetorTela : DreamService() {
 
     override fun onDetachedFromWindow() {
         if (atual?.get() === this) atual = null
-        ui.removeCallbacks(trocar)
         descanso?.soltar(); descanso = null
-        palco = null; naTela = null
         super.onDetachedFromWindow()
     }
 

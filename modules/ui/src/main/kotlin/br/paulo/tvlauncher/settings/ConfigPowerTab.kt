@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.settings
 
 import br.paulo.tvlauncher.*
+import android.view.View
 import android.widget.LinearLayout
 import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
 import br.paulo.tvlauncher.alarm.AutoDesligar
@@ -31,10 +32,12 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
     // Home que vai escurecendo (Paulo, 28/11/2026) ou o descanso de tela de antes. OK alterna e grava na hora.
     fun rotuloModo(dim: Boolean) = getString(if (dim) R.string.sh_modo_escurecer else R.string.sh_modo_descanso)
     lateinit var linhaModo: LinhaCfg
+    lateinit var linhaFundo: LinhaCfg   // declarada aqui: o modo (abaixo) mostra ou esconde a linha do fundo
     linhaModo = linha(getString(R.string.sh_modo), getString(R.string.sh_modo_det),
         valor = rotuloModo(SettingsHost.homeDims(this))) {
         val novo = !SettingsHost.homeDims(this)
         SettingsHost.setHomeDims(this, novo); linhaModo.valor(rotuloModo(novo))
+        linhaFundo.visibility = if (novo) View.GONE else View.VISIBLE
     }
     c.addView(linhaModo, lp())
     // Home que adormece (SleepingHome, 21/11/2026): a faixa de baixo roda sozinha (15 s, 30 s, 1 min ou desligado) e o
@@ -54,7 +57,6 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
         SleepingHome.BG_FILE -> SleepingHome.file(this)?.name ?: getString(R.string.sh_fundo_arquivo)
         else -> runCatching { br.paulo.tvlauncher.settings.Tema.valueOf(v).nome }.getOrDefault(v)
     }
-    lateinit var linhaFundo: LinhaCfg
     linhaFundo = linha(getString(R.string.sh_fundo), getString(R.string.sh_fundo_det), valor = rotuloFundo(SleepingHome.background(this))) {
         val opcoes = SleepingHome.backgroundOptions(this)
         val nomes = opcoes.map { if (it == SleepingHome.BG_FILE) getString(R.string.sh_fundo_arquivo) else rotuloFundo(it) }
@@ -79,6 +81,10 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
             }
         }
     }
+    // O fundo do descanso só vale no "Descanso de tela" (o DreamService). Na "home que vai escurecendo" quem desenha é a
+    // própria home, então a escolha não faria nada: a linha some enquanto esse modo está ligado (03/12/2026, Sala: "Fotos
+    // e vídeos passando" não fazia nada nele).
+    linhaFundo.visibility = if (SettingsHost.homeDims(this)) View.GONE else View.VISIBLE
     c.addView(linhaFundo, lp())
     lateinit var linhaVidro: LinhaCfg
     linhaVidro = linha(getString(R.string.sh_vidro), getString(R.string.sh_vidro_det), chave = SleepingHome.glass(this)) {
