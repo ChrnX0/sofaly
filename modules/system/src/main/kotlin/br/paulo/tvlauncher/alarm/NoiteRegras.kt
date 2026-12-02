@@ -111,7 +111,7 @@ object ConsumoRede {
     fun texto(bytes: Long, local: java.util.Locale = java.util.Locale.getDefault()): String = when {
         bytes < 1_000 -> "$bytes B"
         bytes < 1_000_000 -> "${bytes / 1_000} KB"
-        bytes < 1_000_000_000 -> "%.1f MB".format(local, bytes / 1e6)
+        bytes < 999_950_000 -> "%.1f MB".format(local, bytes / 1e6)   // o que arredonda para "1000,0 MB" já é GB
         else -> "%.2f GB".format(local, bytes / 1e9)
     }
 }

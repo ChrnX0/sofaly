@@ -64,6 +64,11 @@ class FamiliaRodada2Test {
         assertNull(AvisoTemperatura.decidir(AvisoTemperatura.Tipo.CALOR, 31.0, 5.0))
         assertEquals(8, AvisoTemperatura.decidir(AvisoTemperatura.Tipo.FRIO, 30.0, 8.2))
         assertNull(AvisoTemperatura.decidir(AvisoTemperatura.Tipo.FRIO, null, null))
+        // Em °F os limites continuam em °C: 75 °F (24 °C) não é calor nem frio; 93 °F é calor; 46 °F é frio.
+        assertNull(AvisoTemperatura.decidir(AvisoTemperatura.Tipo.CALOR, 75.0, null, fahrenheit = true))
+        assertNull(AvisoTemperatura.decidir(AvisoTemperatura.Tipo.FRIO, null, 75.0, fahrenheit = true))
+        assertEquals(93, AvisoTemperatura.decidir(AvisoTemperatura.Tipo.CALOR, 93.2, null, fahrenheit = true))
+        assertEquals(46, AvisoTemperatura.decidir(AvisoTemperatura.Tipo.FRIO, null, 46.4, fahrenheit = true))
         assertEquals("2026-01-05", AvisoTemperatura.chaveDia(dia(2026, 1, 5)))
     }
 

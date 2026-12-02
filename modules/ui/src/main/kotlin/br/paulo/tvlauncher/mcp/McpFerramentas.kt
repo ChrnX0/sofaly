@@ -96,7 +96,8 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
     private fun clima(): JSONObject {
         val c = br.paulo.tvlauncher.weather.SavedWeather.now(app) ?: throw McpProtocolo.ErroFerramenta("a TV ainda não buscou o clima")
         return JSONObject()
-            .put("temperatura_c", c.temp ?: 0)
+            // A chave diz °C: num build em °F o valor guardado vem em °F (caça 02/12/2026).
+            .put("temperatura_c", c.temp?.let { if (br.paulo.tvlauncher.weather.WeatherConfig.USAR_FAHRENHEIT) Math.round((it - 32) * 5 / 9.0).toInt() else it } ?: 0)
             .put("chovendo", c.chovendo)
             .put("codigo_wmo", c.codigo)
             .put("dia", c.eDia)

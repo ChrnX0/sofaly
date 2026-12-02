@@ -246,7 +246,7 @@ class PrevisaoActivity : Activity() {
         val entrada = DicasClima.Entrada(chovendo,
             (i0 until fim).map { i -> DicasClima.Hora(d.hTempo[i].substring(11, 13).toInt(), if (i == i0) tempAgora.toDouble() else d.hTemp[i],
                 d.hChuva[i], d.hUv.getOrElse(i) { 0.0 }, if (i == i0) d.eDia else eDiaNaHora(i), d.hTempo[i].startsWith(hojeData)) },
-            maxHoje, d.dChuva.getOrNull(1))
+            maxHoje, d.dChuva.getOrNull(1), fahrenheit = br.paulo.tvlauncher.weather.WeatherConfig.USAR_FAHRENHEIT)
         val frase = DicasClima.frase(entrada)
         // Chuva provável agora troca o ícone de agora (Paulo, 25/11/2026, A+C): o ícone e a frase dizem a mesma coisa.
         val iconeAgora = IconesClima.comFaseDaLua(IconesClima.chave(d.codigo, d.eDia, chovendo || frase.tipo == DicasClima.TipoFrase.CHUVA_AGORA), d.ponto.lat)

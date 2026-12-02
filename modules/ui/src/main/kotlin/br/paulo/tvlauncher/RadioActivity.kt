@@ -214,7 +214,8 @@ class RadioActivity : Activity() {
             mexeu()
             if (veu.visibility == View.VISIBLE) { veuLigado(false); return true }   // 1ª tecla só acende a tela
             val n = e.keyCode - KeyEvent.KEYCODE_1
-            if (n in 0..8) { favoritas.getOrNull(n)?.let { tocar(it) }; return true }
+            // Segurado: só a 1ª conta (a repetição pausava e voltava a rádio sem parar; caça 02/12/2026).
+            if (n in 0..8) { if (e.repeatCount == 0) favoritas.getOrNull(n)?.let { tocar(it) }; return true }
             when (e.keyCode) {
                 // ⏯ do controle: pausa/continua daqui também (a sessão de mídia já faz isso fora da tela)
                 // ▶ e ⏸ separados (controle da LG pelo HDMI) fazem o que dizem; só ⏯ alterna (debug 20/11/2026).
