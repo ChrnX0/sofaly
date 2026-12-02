@@ -1,12 +1,10 @@
 package br.paulo.tvlauncher.player
 
-import br.paulo.tvlauncher.SessaoJunto
-import br.paulo.tvlauncher.network.EntreTvs
 import org.json.JSONObject
 
 /**
  * Regras puras de "entre TVs" (degrau 4, 17/11/2026): Sessão junto e "Continuar em outra TV". Sem Android, testadas em
- * JuntoRegrasTest. Quem fala com a rede é o [EntreTvs]; quem cuida da sessão é o [SessaoJunto].
+ * JuntoRegrasTest. Quem fala com a rede é o EntreTvs; quem cuida da sessão é o SessaoJunto.
  *
  * Como as TVs se acham: pela lista de aparelhos da conta Tailscale (o túnel já a publica, TunelTailscale.pares) e
  * conversam pelo endereço público do túnel de cada uma (https://sofaly-<nome>.<rede>.ts.net, ou onetv-<nome> nas TVs de antes, o mesmo da família
