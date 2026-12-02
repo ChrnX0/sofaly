@@ -61,9 +61,12 @@ const isObj = (o) => o !== null && typeof o === 'object' && !Array.isArray(o);
 /** Só as chaves permitidas; qualquer outra recusa o pacote inteiro (nada "a mais" passa calado). */
 const onlyKeys = (o, allowed) => isObj(o) && Object.keys(o).every((k) => allowed.includes(k));
 const intIn = (v, lo, hi) => Number.isSafeInteger(v) && v >= lo && v <= hi;
+/** Texto ou ausente. RegExp.test converte array em texto: ["abc"] passava e o SQL quebrava com 500 (caça 02/12/2026). */
+const textOrNone = (v) => v === undefined || typeof v === 'string';
 
 function cleanDevice(d) {
   if (!onlyKeys(d, ['maker', 'model', 'platform', 'sdk', 'abi', 'ram', 'disk'])) return null;
+  if (!textOrNone(d.maker) || !textOrNone(d.model)) return null;
   if (!DEVICE_TEXT.test(d.maker ?? '') || !DEVICE_TEXT.test(d.model ?? '')) return null;
   if (!PLATFORM.has(d.platform) || !ABI.has(d.abi)) return null;
   // sdk, ram e disk saíram do pacote da TV (#541: o texto do consentimento não os promete); os pacotes antigos ainda os têm.
@@ -104,7 +107,7 @@ function cleanCase(c) {
 /** O pacote do dia conferido, ou null (400). Puro: fleet.test.js. */
 export function cleanPacket(o) {
   if (!onlyKeys(o, ['v', 'code', 'app', 'device', 'cases'])) return null;
-  if (o.v !== VERSION || !CODE.test(o.code ?? '') || !intIn(o.app, 1, 99_999_999)) return null;
+  if (o.v !== VERSION || typeof o.code !== 'string' || !CODE.test(o.code) || !intIn(o.app, 1, 99_999_999)) return null;
   const device = cleanDevice(o.device);
   if (!device) return null;
   if (!Array.isArray(o.cases) || o.cases.length > MAX_CASES) return null;

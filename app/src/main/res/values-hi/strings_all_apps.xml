@@ -40,4 +40,11 @@
     <string name="aa_unfreezing">%1$s अनफ़्रीज़ हो रहा है…</string>
     <string name="aa_unfreeze_failed">%1$s अनफ़्रीज़ नहीं हो सका: %2$s</string>
     <string name="aa_move_auto">अपने-आप</string>
+    <string name="mo_nao_encontrado">ऐप नहीं मिला</string>
+    <string name="mo_protegido">सिस्टम या लॉन्चर इस पर निर्भर है</string>
+    <string name="mo_wifi">इसने घर का सहेजा गया वाई-फ़ाई नेटवर्क बनाया था, इसे छिपाने से नेटवर्क मिट जाएगा</string>
+    <string name="mo_sem_dono">लॉन्चर टीवी का मालिक (Device Owner) नहीं है</string>
+    <string name="mo_sem_dono_shell">Device Owner या लॉन्चर का अपना जोड़ा गया शेल चाहिए</string>
+    <string name="mo_sem_resposta">Android ने जवाब नहीं दिया</string>
+    <string name="mo_recusou">Android ने मना कर दिया</string>
 </resources>

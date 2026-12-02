@@ -125,6 +125,8 @@
     <string name="cl_carregando_apps">Laddar appar…</string>
     <string name="cl_vpn_nao_fixa">launchern fäster ingen VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, alltid på</string>
+    <string name="cl_vpn_precisa_dono">kräver att startprogrammet är TV:ns ägare (Device Owner)</string>
+    <string name="cl_vpn_recusou">%1$s vägrade vara alltid på</string>
     <string name="cl_painel_navegador">Webbläsarpanel</string>
     <string name="cl_painel_defina">ange en PIN-kod nedan för att slå på den</string>
     <string name="cl_painel_desligou">stängde av sig själv: för många felaktiga PIN-koder</string>

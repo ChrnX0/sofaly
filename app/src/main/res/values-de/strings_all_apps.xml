@@ -40,4 +40,11 @@
     <string name="aa_unfreezing">%1$s wird aufgetaut…</string>
     <string name="aa_unfreeze_failed">%1$s konnte nicht aufgetaut werden: %2$s</string>
     <string name="aa_move_auto">Automatisch</string>
+    <string name="mo_nao_encontrado">App nicht gefunden</string>
+    <string name="mo_protegido">das System oder der Launcher hängt davon ab</string>
+    <string name="mo_wifi">sie hat das gespeicherte WLAN des Hauses angelegt, Ausblenden würde das Netz löschen</string>
+    <string name="mo_sem_dono">der Launcher ist nicht Eigentümer des Fernsehers (Device Owner)</string>
+    <string name="mo_sem_dono_shell">braucht Device Owner oder die gekoppelte Shell des Launchers</string>
+    <string name="mo_sem_resposta">Android hat nicht geantwortet</string>
+    <string name="mo_recusou">Android hat abgelehnt</string>
 </resources>

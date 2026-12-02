@@ -1,5 +1,10 @@
 // Painel em it (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Backup noturno ligado.":"Backup notturno attivo.",
+"Backup noturno desligado.":"Backup notturno disattivato.",
+"Filtro salvo.":"Filtro salvato.",
+"Salvo. A TV procura no guia em alguns segundos; abra esta aba de novo para ver os lembretes.":"Salvato. La TV cerca nella guida tra pochi secondi; riapri questa scheda per vedere i promemoria.",
+"leitor de QR não carregou":"il lettore QR non si è caricato",
 "esse aparelho já não tem acesso":"questo dispositivo non ha più accesso",
 "noite da casa":"notte in casa",
 "celular pareado para usar de fora de casa":"telefono associato per l'uso fuori casa",
@@ -2349,6 +2354,8 @@ traduzirPainelCom({T:{
 "não consegui criar o perfil":"non sono riuscito a creare il profilo",
 "não consegui apagar o perfil":"non sono riuscito a eliminare il profilo",
 },P:[
+["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 file inviati."],
+["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 potrà fare sulla TV ciò che fa adb."],
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","Valido fino al $1. Impronta digitale (confrontala con quella del pannello su un altro dispositivo):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","Mancano $1 giorni alla scadenza. Generane uno nuovo nel pannello (Accesso remoto, scheda \"Installa come app (https)\") e installalo di nuovo."],
 ["^Se\\ o\\ nome\\ (.+?)\\ não\\ abrir,\\ o\\ roteador\\ não\\ conhece\\ esse\\ nome\\.\\ Use\\ este\\ endereço:$","Se il nome $1 non si apre, il router non conosce quel nome. Usa questo indirizzo:"],

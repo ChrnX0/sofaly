@@ -22,6 +22,17 @@ class BrowserKidsTest {
         assertFalse(BrowserKids.allows(lista, "https://g1.globo.com/"))
     }
 
+    // Revisão 02/12/2026: o Chromium lê "\\" como "/" e vale o último "@"; a lista tem que ler o mesmo site que ele abre.
+    @Test fun enderecoQueOChromiumLeDiferenteNaoLibera() {
+        assertFalse(BrowserKids.allows(lista, "https://evil.com\\.youtube.com"))
+        assertFalse(BrowserKids.allows(lista, "https://evil.com\\@turmadamonica.com.br/"))
+        assertFalse(BrowserKids.allows(lista, "https://a@youtube.com@evil.com/"))
+        assertFalse(BrowserKids.allows(lista, "https://evil.com%2F.youtube.com/"))
+        assertFalse(BrowserKids.allows(lista, "https://[::1]/youtube.com"))
+        assertTrue(BrowserKids.allows(lista, "https://user@www.youtube.com:443/watch?v=1"))
+        assertTrue(BrowserKids.allows(lista, "https://youtube.com\\watch"))
+    }
+
     @Test fun esquemaOuEnderecoEstragadoNuncaLibera() {
         assertFalse(BrowserKids.allows(lista, "javascript:alert(1)"))
         assertFalse(BrowserKids.allows(lista, "file:///sdcard/x"))

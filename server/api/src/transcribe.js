@@ -93,6 +93,8 @@ export async function handleTranscribe(kind, req, url, env, { ip, take = async (
   if (size > MAX_TEXT * 4 + 2048) return reply({ error: 'too large' }, 413);
   let body = {};
   try { body = await req.json(); } catch { return reply({ error: 'bad json' }, 400); }
+  // JSON válido que não é objeto ("null", "3", "[]"): body.text quebrava com 500 (caça de defeitos 02/12/2026).
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return reply({ error: 'bad json' }, 400);
   const text = String(body.text ?? '').slice(0, MAX_TEXT);
   if (text.length < 200) return reply({ error: 'too short' }, 400);
   try {

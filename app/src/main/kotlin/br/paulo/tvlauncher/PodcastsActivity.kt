@@ -50,7 +50,7 @@ class PodcastsActivity : Activity() {
     override fun attachBaseContext(base: android.content.Context) = super.attachBaseContext(CrossProcessPrefs.wrap(base))
     companion object {
         /** URL do feed para abrir direto (a busca da TV acha os podcasts seguidos, Brainstorm item 13, 26/11/2026). */
-        const val EXTRA_FEED = "feed"
+        const val EXTRA_FEED = TvScreens.PODCASTS_EXTRA_FEED
     }
 
     private lateinit var cruz: CruzOuvir
@@ -653,6 +653,18 @@ class PodcastsActivity : Activity() {
         }
     }
 
+    /** O motivo em português de [Podcasts.adicionar] no idioma da TV (caça 02/12/2026). */
+    private fun motivoNaTv(m: String?): String {
+        val (f, n) = Podcasts.falha(m)
+        return when (f) {
+            Podcasts.Falha.SERVIDOR -> getString(R.string.pod_e_servidor, n ?: 0)
+            Podcasts.Falha.LIMITE -> getString(R.string.pod_e_limite, n ?: Podcasts.MAX_ASSINATURAS)
+            Podcasts.Falha.NAO_E_FEED -> getString(R.string.pod_e_nao_feed)
+            Podcasts.Falha.ENDERECO -> getString(R.string.pod_e_endereco)
+            Podcasts.Falha.REDE -> getString(R.string.pod_e_rede)
+        }
+    }
+
     private fun adicionar(url: String) {
         if (url.length < 8) return
         val app = applicationContext
@@ -668,7 +680,7 @@ class PodcastsActivity : Activity() {
                     aberto = Podcasts.normalizar(url); focarDepois = "eps" to null
                     recarregar()
                 }
-                 .onFailure { AvisoTv.rapido(app, getString(R.string.pod_colar), getString(R.string.pod_nao_deu, it.message ?: "?"), 8) }
+                 .onFailure { AvisoTv.rapido(app, getString(R.string.pod_colar), getString(R.string.pod_nao_deu, motivoNaTv(it.message)), 8) }
             }
         }
     }

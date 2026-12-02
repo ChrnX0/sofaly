@@ -540,8 +540,7 @@
     <string name="rede_smb_titulo">Dossier partagé</string>
     <string name="rede_smb_explica">Adresse comme sous Windows : \\\\serveur\\dossier (ex. \\\\192.168.0.10\\Films). Utilisateur et mot de passe vides = invité.</string>
     <string name="rede_smb_endereco">\\\\serveur\\dossier</string>
-    <string name="rede_smb_endereco_erro">Serveur ou dossier manquant (ex. \\\
-AS\\Films).</string>
+    <string name="rede_smb_endereco_erro">Serveur ou dossier manquant (ex. \\\\NAS\\Films).</string>
     <string name="rede_smb_usuario">Nom d’utilisateur (facultatif)</string>
     <string name="rede_smb_senha">Mot de passe (facultatif)</string>
     <string name="rede_jf_explica">Adresse du serveur %1$s (ex. 192.168.0.10 ou nas:8096), utilisateur et mot de passe. Le mot de passe n’est pas stocké sur la TV.</string>

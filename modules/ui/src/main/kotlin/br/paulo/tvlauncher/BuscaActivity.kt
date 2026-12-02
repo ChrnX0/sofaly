@@ -191,7 +191,7 @@ class BuscaActivity : Activity() {
                 BuscaFaz.Local.WIFI_VISITA -> Item(getString(R.string.elv_bf_wifi), 
                     if (WifiVisita.configurado(this)) "" else getString(R.string.elv_bf_wifi_configurar)) {
                     if (WifiVisita.configurado(this)) WifiVisita.mostrarQr(this)
-                    else startActivity(Intent(this, ConfigLauncherActivity::class.java))
+                    else startActivity(TvScreens.intent(this, TvScreens.CONFIG))
                 }
                 BuscaFaz.Local.LETRA_MAIOR, BuscaFaz.Local.LETRA_MENOR -> {
                     val atual = TamanhoTexto.atual(this)
@@ -227,7 +227,7 @@ class BuscaActivity : Activity() {
     }
 
     private fun abrirRadio(termo: String) {
-        try { startActivity(Intent(this, RadioActivity::class.java).putExtra(RadioActivity.EXTRA_BUSCA, termo)) } catch (_: Exception) {}
+        try { startActivity(TvScreens.intent(this, TvScreens.RADIO).putExtra(TvScreens.SEARCH_EXTRA, termo)) } catch (_: Exception) {}
     }
 
     private fun idsDoCatalogo(serie: Boolean): Set<Int> = runCatching {
@@ -340,17 +340,17 @@ class BuscaActivity : Activity() {
         val pods = BuscaUnica.filtrar(d.podcasts, termo, max = 4, tolerante = tol) { it.titulo }
         if (pods.isNotEmpty()) grupos += Grupo(getString(R.string.pod_meus), pods.map { a ->
             Item(a.titulo, a.autor.ifBlank { getString(R.string.pod_titulo) }) {
-                try { startActivity(Intent(this, PodcastsActivity::class.java).putExtra(PodcastsActivity.EXTRA_FEED, a.url)) } catch (_: Exception) {}
+                try { startActivity(TvScreens.intent(this, TvScreens.PODCASTS).putExtra(TvScreens.PODCASTS_EXTRA_FEED, a.url)) } catch (_: Exception) {}
             }
         })
         val maisLonge = ArrayList<Item>()
         // Brainstorm item 13: o termo também procura nos ajustes (abre a busca das Configurações já com ele).
         if (termo.length >= 3) maisLonge += Item(getString(R.string.elv_bf_procurar_ajustes, termo), getString(R.string.elv_bf_procurar_ajustes_det)) {
-            try { startActivity(Intent(this, ConfigLauncherActivity::class.java).putExtra(ConfigLauncherActivity.EXTRA_BUSCA, termo)) } catch (_: Exception) {}
+            try { startActivity(TvScreens.intent(this, TvScreens.CONFIG).putExtra(TvScreens.SEARCH_EXTRA, termo)) } catch (_: Exception) {}
         }
         if (termo.length >= 3) maisLonge += Item(getString(R.string.elv_bf_procurar_radio, termo), getString(R.string.elv_bf_procurar_radio_det)) { abrirRadio(termo) }
         if (termo.length >= 2 && d.temServidorMidia) maisLonge += Item(getString(R.string.elv_bf_procurar_rede, termo), getString(R.string.elv_bf_procurar_rede_det)) {
-            try { startActivity(Intent(this, MidiaRedeActivity::class.java).putExtra(MidiaRedeActivity.EXTRA_BUSCA, termo)) } catch (_: Exception) {}
+            try { startActivity(TvScreens.intent(this, TvScreens.NETWORK_MEDIA).putExtra(TvScreens.SEARCH_EXTRA, termo)) } catch (_: Exception) {}
         }
         if (maisLonge.isNotEmpty()) grupos += Grupo(getString(R.string.elv_bf_procurar), maisLonge)
         // Ideia 14: no fim, continuar a busca no Google TV, YouTube, Netflix e Prime Video (só os instalados). Mesma linha dos apps.
@@ -544,8 +544,8 @@ class BuscaActivity : Activity() {
                 BibliotecaUnica.Origem.LISTA -> catalogo(if (t.serie) SeriesActivity::class.java else FilmesActivity::class.java, f.abrir.ifBlank { t.nome })
                 BibliotecaUnica.Origem.PASTA, BibliotecaUnica.Origem.NUVEM ->
                     if (f.abrir.isNotBlank() && FontesMidia.aceito(f.abrir)) VodActivity.abrirUrl(this, f.abrir, t.nome)
-                    else startActivity(Intent(this, MidiaRedeActivity::class.java))
-                BibliotecaUnica.Origem.SERVIDOR -> startActivity(Intent(this, MidiaRedeActivity::class.java).putExtra(MidiaRedeActivity.EXTRA_BUSCA, f.titulo))
+                    else startActivity(TvScreens.intent(this, TvScreens.NETWORK_MEDIA))
+                BibliotecaUnica.Origem.SERVIDOR -> startActivity(TvScreens.intent(this, TvScreens.NETWORK_MEDIA).putExtra(TvScreens.SEARCH_EXTRA, f.titulo))
                 BibliotecaUnica.Origem.ADDON -> startActivity(Intent(this, AddonsActivity::class.java).putExtra(BibliotecaUnica.EXTRA_BUSCA, f.titulo))
             }
         } catch (e: Exception) { Log.w(TAG, "fonte: ${e.javaClass.simpleName}") }

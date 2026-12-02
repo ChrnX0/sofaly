@@ -216,7 +216,8 @@ object Moldura {
     }
 
     /** Algum texto visível igual a [n] fora do item focado e fora da própria linha do cabeçalho? */
-    internal fun jaVisivel(raiz: android.view.View, n: String, foco: android.view.View?, linha: android.view.View): Boolean {
+    // Público (não internal): o ScreenStyleScreenTest, no :app, chama.
+    fun jaVisivel(raiz: android.view.View, n: String, foco: android.view.View?, linha: android.view.View): Boolean {
         fun dentro(x: android.view.View, de: android.view.View?): Boolean {
             var v: android.view.View? = x
             while (v != null) { if (v === de) return true; v = v.parent as? android.view.View }
@@ -275,7 +276,7 @@ object Moldura {
         }
         setPaddingRelative(Estilo.dp(a, 16), 0, Estilo.dp(a, 18), 0)
         addView(android.view.View(a).apply {
-            background = android.graphics.drawable.GradientDrawable().apply { shape = android.graphics.drawable.GradientDrawable.OVAL; setColor(br.paulo.tvlauncher.MainActivity.ILHA_PONTO_CALMO) }
+            background = android.graphics.drawable.GradientDrawable().apply { shape = android.graphics.drawable.GradientDrawable.OVAL; setColor(IslandColors.CALM_DOT) }
         }, LinearLayout.LayoutParams(Estilo.dp(a, 6), Estilo.dp(a, 6)).apply { marginEnd = Estilo.dp(a, 12) })
         addView(RelogioTela(a, data = false).apply {
             format12Hour = "HH:mm"; format24Hour = "HH:mm"

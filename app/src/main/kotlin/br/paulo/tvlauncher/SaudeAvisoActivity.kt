@@ -15,9 +15,10 @@ import br.paulo.tvlauncher.privilege.PareamentoNaTv
  */
 class SaudeAvisoActivity : Activity() {
     companion object {
-        const val EXTRA_SHELL = "shell"
-        const val EXTRA_TUNEL = "tunel"
-        const val EXTRA_MINUTOS = "minutos"
+        // Os nomes moram no TvScreens: quem não enxerga esta tela (o painel rápido, no :ui) abre pelo nome.
+        const val EXTRA_SHELL = TvScreens.HEALTH_WARNING_EXTRA_SHELL
+        const val EXTRA_TUNEL = TvScreens.HEALTH_WARNING_EXTRA_TUNNEL
+        const val EXTRA_MINUTOS = TvScreens.HEALTH_WARNING_EXTRA_MINUTES
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

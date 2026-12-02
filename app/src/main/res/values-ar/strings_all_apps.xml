@@ -40,4 +40,11 @@
     <string name="aa_unfreezing">جارٍ إلغاء تجميد %1$s…</string>
     <string name="aa_unfreeze_failed">تعذّر إلغاء تجميد %1$s: %2$s</string>
     <string name="aa_move_auto">تلقائي</string>
+    <string name="mo_nao_encontrado">لم يُعثر على التطبيق</string>
+    <string name="mo_protegido">يعتمد عليه النظام أو المشغّل</string>
+    <string name="mo_wifi">أنشأ شبكة Wi-Fi المحفوظة في المنزل، وإخفاؤه سيحذف الشبكة</string>
+    <string name="mo_sem_dono">المشغّل ليس مالك التلفزيون (Device Owner)</string>
+    <string name="mo_sem_dono_shell">يحتاج إلى Device Owner أو الصدفة المقترنة الخاصة بالمشغّل</string>
+    <string name="mo_sem_resposta">لم يستجب Android</string>
+    <string name="mo_recusou">رفض Android</string>
 </resources>

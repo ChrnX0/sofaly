@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_title">Hivatalos élő TV</string>
+    <string name="live_tv_sub">A csatornák saját maguk által közzétett adásai</string>
+    <string name="live_now">Most élő</string>
+    <string name="live_off">Most nincs adásban</string>
+    <string name="live_checking">Ellenőrzés…</string>
+    <string name="live_via_youtube">Hivatalos élő adás a YouTube-on</string>
+    <string name="live_via_direct">Hivatalos jel</string>
+</resources>

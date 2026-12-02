@@ -26,12 +26,18 @@ object LiveChannels {
 
     /** Só canais conferidos (02/12/2026) com live no ar naquele dia. TV Brasil, TV Senado, Canção Nova e RedeTV só tinham evento agendado: ficam de fora até terem live contínua. */
     val ALL = listOf(
+        Channel("sbt", "SBT", "UCR3TOnFWDeAlT-Ho6LueDmg", "sbt"),
         Channel("record-news", "Record News", "UCuiLR4p6wQ3xLEm15pEn1Xw", "recordnews"),
         Channel("cnn-brasil", "CNN Brasil", "UCvdwhh_fDyWccR42-rReZLw", "CNNbrasil"),
         Channel("sbt-news", "SBT News", "UC376n347Ob5Lwzq2WGzF1AA", "SBTNews"),
         Channel("jovem-pan-news", "Jovem Pan News", "UCP391YRAjSOdM_bwievgaZA", "jovempannews"),
         Channel("tv-aparecida", "TV Aparecida", "UCfYrK5JU5EznsnK3wQE7iIg", "TVAparecida"),
         Channel("canal-gov", "Canal Gov", "UCjaWLFTNqLkq3ZY2BJ4NYRg", "CanalGov"),
+        Channel("canal-rural", "Canal Rural", "UCPumJ2ayrr-JDsA9JDCUDDQ", "canalrural"),
+        // Internacionais (em inglês), conferidos no ar em 02/12/2026 pela página /live de cada canal.
+        Channel("al-jazeera", "Al Jazeera English", "UCNye-wNBqNL5ZzHSJj3l8Bg", "aljazeeraenglish"),
+        Channel("france-24", "France 24 English", "UCCCPCZNChQdGa9EkATeye4g", "france24"),
+        Channel("euronews", "Euronews English", "UCSrZ3UV4jOidv8ppoVuvW9Q", "euronews"),
         // TV Câmara: a Câmara dos Deputados libera a retransmissão ao vivo do sinal dela sob CC BY 4.0 (camara.leg.br/tv/562840-t),
         // com a marca d'água dela, que vai gravada no vídeo (canto superior direito) e NÃO pode ser coberta, cortada nem retirada.
         // O fluxo é o do próprio portal (HLS 1080p, conferido em 02/12/2026).
@@ -54,6 +60,11 @@ object LiveChannels {
      * Erros do player: 101 e 150 = o dono não deixa tocar embutido; 153 = faltou o Referer (nosso). Nos três a tela
      * abre o app do YouTube. Os outros (2, 5, 100...) são falha do vídeo naquele momento: só avisa.
      */
+    /** Estado do player do YouTube (onStateChange) em palavras: -1 sem início, 0 acabou, 1 tocando, 2 pausado, 3 carregando, 5 na fila. */
+    fun stateName(code: Int): String = when (code) {
+        -1 -> "sem-inicio"; 0 -> "acabou"; 1 -> "tocando"; 2 -> "pausado"; 3 -> "carregando"; 5 -> "na-fila"; else -> "estado-$code"
+    }
+
     fun fallsBack(code: Int): Boolean = code == 101 || code == 150 || code == 153
 
     /**
@@ -68,6 +79,7 @@ object LiveChannels {
         var player;
         function onYouTubeIframeAPIReady(){player=new YT.Player('p',{events:{
           onReady:function(e){e.target.playVideo();},
+          onStateChange:function(e){if(window.SofalyLive)SofalyLive.estado(e.data);},
           onError:function(e){if(window.SofalyLive)SofalyLive.erro(e.data);}}});}
         function alternar(){if(!player)return;player.getPlayerState()==1?player.pauseVideo():player.playVideo();}
         </script><script src="https://www.youtube.com/iframe_api"></script></body></html>

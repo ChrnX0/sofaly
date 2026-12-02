@@ -1,5 +1,10 @@
 // Painel em fi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Backup noturno ligado.":"Yövarmuuskopio päällä.",
+"Backup noturno desligado.":"Yövarmuuskopio pois.",
+"Filtro salvo.":"Suodatin tallennettu.",
+"Salvo. A TV procura no guia em alguns segundos; abra esta aba de novo para ver os lembretes.":"Tallennettu. Televisio hakee oppaasta muutaman sekunnin kuluttua; avaa tämä välilehti uudelleen nähdäksesi muistutukset.",
+"leitor de QR não carregou":"QR-lukija ei latautunut",
 "esse aparelho já não tem acesso":"tällä laitteella ei ole enää pääsyä",
 "noite da casa":"kodin yö",
 "celular pareado para usar de fora de casa":"puhelin yhdistetty käyttöön kodin ulkopuolelta",
@@ -2349,6 +2354,8 @@ traduzirPainelCom({T:{
 "não consegui criar o perfil":"profiilin luominen ei onnistunut",
 "não consegui apagar o perfil":"profiilin poistaminen ei onnistunut",
 },P:[
+["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 tiedosto(a) lähetetty."],
+["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 voi tehdä televisiossa sen, mitä adb tekee."],
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","Voimassa $1 asti. Sormenjälki (vertaa toisen laitteen paneelissa näkyvään):"],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","$1 päivää vanhenemiseen. Tee uusi paneelissa (Etäkäyttö, kortti \"Asenna sovelluksena (https)\") ja asenna se uudelleen."],
 ["^Se\\ o\\ nome\\ (.+?)\\ não\\ abrir,\\ o\\ roteador\\ não\\ conhece\\ esse\\ nome\\.\\ Use\\ este\\ endereço:$","Jos nimi $1 ei aukea, reititin ei tunne sitä nimeä. Käytä tätä osoitetta:"],
@@ -2546,7 +2553,7 @@ traduzirPainelCom({T:{
 ["^em\\ (.+?)\\ dias$","$1 päivässä"],
 ["^fora\\ há\\ (.+?)$","alhaalla $1"],
 ["^Túnel:\\ (.+?)$","Tunneli: $1"],
-["^([\\d.]+(?:\\ [KMGT]?B)?)\\ de\\ ([\\d.]+(?:\\ [KMGT]?B)?)$","$1/$2"],
+["^([\\d.,]+(?:\\ [KMGT]?B)?)\\ de\\ ([\\d.,]+(?:\\ [KMGT]?B)?)$","$1/$2"],
 ["^TV: (.+)$","TV: $1"],
 ["^Usado há (\\d+) min\\.$","Käytetty $1 min sitten."],
 ["^Usado há (\\d+) h\\.$","Käytetty $1 h sitten."],

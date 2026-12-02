@@ -40,4 +40,11 @@
     <string name="aa_unfreezing">%1$s feloldása…</string>
     <string name="aa_unfreeze_failed">Nem sikerült feloldani: %1$s: %2$s</string>
     <string name="aa_move_auto">Automatikus</string>
+    <string name="mo_nao_encontrado">az alkalmazás nem található</string>
+    <string name="mo_protegido">a rendszer vagy a launcher függ tőle</string>
+    <string name="mo_wifi">ez hozta létre az otthon mentett Wi-Fi-hálózatát, elrejtése törölné a hálózatot</string>
+    <string name="mo_sem_dono">a launcher nem a TV tulajdonosa (Device Owner)</string>
+    <string name="mo_sem_dono_shell">Device Owner vagy a launcher saját párosított shellje kell hozzá</string>
+    <string name="mo_sem_resposta">az Android nem válaszolt</string>
+    <string name="mo_recusou">az Android elutasította</string>
 </resources>

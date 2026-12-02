@@ -31,7 +31,9 @@ class CoreHooksWiringTest {
             // Anúncio UPnP e unidade de rede no :system: o painel no ar e o túnel do MCP quando o IP de casa muda.
             "AnuncioUpnp.panelOn =", "AnuncioUpnp.onHomeIpChanged =",
             // Catálogo de falhas no :ui: os sinais de shell, túnel e backup noturno.
-            "FalhasTv.appSignals =")
+            "FalhasTv.appSignals =",
+            // Minutos com o shell fora, para o aviso que o painel rápido (no :ui) abre.
+            "ShellHealth.minutesDown =")
         for (g in ganchos) assertTrue("CoreHooks liga $g", hooks.contains(g))
     }
 

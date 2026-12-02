@@ -52,4 +52,9 @@
     <string name="pod_busca_fora">Pencarian podcast tidak merespons. Coba lagi nanti.</string>
     <string name="pod_busca_rede">Tidak ada internet. Periksa koneksi TV.</string>
     <string name="tx_falhou_det">Teks episode ini tidak bisa dibuat. Coba lagi nanti.</string>
+    <string name="pod_e_endereco">alamat tidak valid</string>
+    <string name="pod_e_servidor">server menjawab %1$d</string>
+    <string name="pod_e_nao_feed">ini bukan feed podcast</string>
+    <string name="pod_e_rede">koneksi gagal</string>
+    <string name="pod_e_limite">batas %1$d podcast</string>
 </resources>

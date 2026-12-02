@@ -72,7 +72,7 @@ class PrevisaoActivity : Activity() {
         const val EXTRA_BOM_DIA = "bom_dia"      // falar "Bom dia", a hora e a agenda de hoje junto (despertador)
 
         /** Teste de telas (ClimaTelaTest): uma previsão fixa no formato da Open-Meteo, para desenhar as 3 telas sem rede. */
-        internal var dadosDeTeste: JSONObject?
+        var dadosDeTeste: JSONObject?
             get() = Forecast.dadosDeTeste
             set(v) { Forecast.dadosDeTeste = v }
     }
@@ -100,8 +100,8 @@ class PrevisaoActivity : Activity() {
     private var entraSubindo: List<View> = emptyList()
     private var atual = 0
     private var animando = false
-    /** A tela do carrossel que está à mostra (0 = agora e dicas), para o teste de telas. */
-    internal val paginaAtual: Int get() = atual
+    /** A tela do carrossel que está à mostra (0 = agora e dicas), para o teste de telas (ClimaTelaTest, no :app). */
+    val paginaAtual: Int get() = atual
     private lateinit var fundoVivo: View   // o mesmo fundo do launcher (FundoEscuro/FundoGaleria, ver Fundos.kt), para as duas telas ficarem coerentes
 
 
@@ -211,8 +211,11 @@ class PrevisaoActivity : Activity() {
 
     // ---------------------------------------------------------------- dados
 
-    /** A busca mora em [Forecast] (dividida com a home que adormece). */
-    private fun carregar(): ForecastData? = Forecast.load(this)
+    /**
+     * A busca mora em [Forecast] (dividida com a home que adormece). Sem rede, a previsão guardada há menos de 30 min
+     * (a mesma que a barra de cima ainda mostra) em vez de "sem previsão" (caça de defeitos 02/12/2026), como o descanso.
+     */
+    private fun carregar(): ForecastData? = (try { Forecast.load(this) } catch (e: Exception) { null }) ?: Forecast.recente()
 
     // ---------------------------------------------------------------- tela
 
@@ -632,8 +635,8 @@ class PrevisaoActivity : Activity() {
 
 }
 
-/** O que a previsão fala em voz alta. Pura, para testar no computador (PrevisaoFalaTest). */
-internal object FalaBoletim {
+/** O que a previsão fala em voz alta. Pura, para testar no computador (AuditoriaTempoTest, no :app: por isso pública). */
+object FalaBoletim {
     /**
      * [previsao] null = não veio a previsão (sem rede): no lugar dela vai o aviso [semPrevisao]. No "Bom dia", a
      * saudação e a agenda vão junto mesmo assim.

@@ -40,4 +40,11 @@
     <string name="aa_unfreezing">Розморожування %1$s…</string>
     <string name="aa_unfreeze_failed">Не вдалося розморозити %1$s: %2$s</string>
     <string name="aa_move_auto">Автоматично</string>
+    <string name="mo_nao_encontrado">застосунок не знайдено</string>
+    <string name="mo_protegido">від нього залежить система або лаунчер</string>
+    <string name="mo_wifi">він створив збережену мережу Wi-Fi дому, і приховування видалило б мережу</string>
+    <string name="mo_sem_dono">лаунчер не є власником телевізора (Device Owner)</string>
+    <string name="mo_sem_dono_shell">потрібен Device Owner або власна спарена оболонка лаунчера</string>
+    <string name="mo_sem_resposta">Android не відповів</string>
+    <string name="mo_recusou">Android відмовив</string>
 </resources>

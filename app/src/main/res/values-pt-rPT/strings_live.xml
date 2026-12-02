@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_title">TV em direto oficial</string>
+    <string name="live_tv_sub">Emissões que as próprias estações publicam</string>
+    <string name="live_now">Em direto agora</string>
+    <string name="live_off">Fora do ar agora</string>
+    <string name="live_checking">A verificar…</string>
+    <string name="live_via_youtube">Direto oficial no YouTube</string>
+    <string name="live_via_direct">Sinal oficial</string>
+</resources>

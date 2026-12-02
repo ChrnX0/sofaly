@@ -52,4 +52,9 @@
     <string name="pod_busca_fora">Poddsökningen svarar inte. Försök igen senare.</string>
     <string name="pod_busca_rede">Inget internet. Kontrollera tv:ns anslutning.</string>
     <string name="tx_falhou_det">Det gick inte att skapa texten för avsnittet. Försök igen senare.</string>
+    <string name="pod_e_endereco">ogiltig adress</string>
+    <string name="pod_e_servidor">servern svarade %1$d</string>
+    <string name="pod_e_nao_feed">det är inte ett poddflöde</string>
+    <string name="pod_e_rede">anslutningen misslyckades</string>
+    <string name="pod_e_limite">gräns på %1$d poddar</string>
 </resources>

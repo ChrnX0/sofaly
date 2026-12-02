@@ -40,4 +40,11 @@
     <string name="aa_unfreezing">Ξεπάγωμα του %1$s…</string>
     <string name="aa_unfreeze_failed">Δεν ήταν δυνατό το ξεπάγωμα του %1$s: %2$s</string>
     <string name="aa_move_auto">Αυτόματα</string>
+    <string name="mo_nao_encontrado">η εφαρμογή δεν βρέθηκε</string>
+    <string name="mo_protegido">το σύστημα ή ο launcher εξαρτάται από αυτήν</string>
+    <string name="mo_wifi">δημιούργησε το αποθηκευμένο δίκτυο Wi-Fi του σπιτιού, η απόκρυψή της θα διέγραφε το δίκτυο</string>
+    <string name="mo_sem_dono">ο launcher δεν είναι ο κάτοχος της τηλεόρασης (Device Owner)</string>
+    <string name="mo_sem_dono_shell">χρειάζεται Device Owner ή το συζευγμένο shell του launcher</string>
+    <string name="mo_sem_resposta">το Android δεν απάντησε</string>
+    <string name="mo_recusou">το Android αρνήθηκε</string>
 </resources>

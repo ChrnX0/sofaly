@@ -24,7 +24,6 @@ import br.paulo.tvlauncher.network.DiarioDns
 import br.paulo.tvlauncher.observer.Caches
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.privilege.ExtrasDO
-import br.paulo.tvlauncher.settings.ComandosExtras
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.ExtrasAbas
 import br.paulo.tvlauncher.settings.FiltroNoturno
@@ -34,7 +33,7 @@ import br.paulo.tvlauncher.settings.FiltroNoturno
  * Configurações em 14/11/2026 (ideia 46, [ExtrasAbas]).
  *
  * Linhas de número (início e fim do filtro noturno, força): OK avança, ◀ ▶ ajustam para trás e para a frente.
- * Abre pelo adb (`--es o extras`, ver [ComandosExtras]) e, depois da costura final, por uma entrada nas Configurações.
+ * Abre pelo adb (`--es o extras`, ver ComandosExtras, no :app) e, depois da costura final, por uma entrada nas Configurações.
  */
 class ExtrasActivity : Activity() {
     companion object {

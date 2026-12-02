@@ -52,4 +52,9 @@
     <string name="pod_busca_fora">Het zoeken naar podcasts reageert niet. Probeer het later.</string>
     <string name="pod_busca_rede">Geen internet. Controleer de verbinding van de tv.</string>
     <string name="tx_falhou_det">De tekst van deze aflevering kon niet worden gemaakt. Probeer het later.</string>
+    <string name="pod_e_endereco">ongeldig adres</string>
+    <string name="pod_e_servidor">de server antwoordde %1$d</string>
+    <string name="pod_e_nao_feed">dit is geen podcastfeed</string>
+    <string name="pod_e_rede">de verbinding is mislukt</string>
+    <string name="pod_e_limite">limiet van %1$d podcasts</string>
 </resources>

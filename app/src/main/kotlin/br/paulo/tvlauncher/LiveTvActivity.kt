@@ -27,6 +27,9 @@ import br.paulo.tvlauncher.web.LiveChannels
  * Roda no processo ":browser" (como o navegador): o WebView não devolve memória, e ao fechar o processo termina.
  */
 class LiveTvActivity : Activity() {
+    // Roda no :browser: as preferências vão pelo dono, o processo principal (CrossProcessPrefs, revisão 02/12/2026).
+    override fun attachBaseContext(base: android.content.Context) = super.attachBaseContext(CrossProcessPrefs.wrap(base))
+
     private var web: WebView? = null
     private var canal: LiveChannels.Channel? = null
 
@@ -59,22 +62,38 @@ class LiveTvActivity : Activity() {
         w.loadDataWithBaseURL(LiveChannels.ORIGIN, LiveChannels.embedHtml(c), "text/html", "utf-8", null)
     }
 
-    /** OK e Play/Pause do controle pausam e retomam a live pelo player do YouTube. */
-    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
-        if (event.repeatCount == 0 && (keyCode == KeyEvent.KEYCODE_DPAD_CENTER || keyCode == KeyEvent.KEYCODE_ENTER ||
-                keyCode == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE || keyCode == KeyEvent.KEYCODE_MEDIA_PLAY || keyCode == KeyEvent.KEYCODE_MEDIA_PAUSE)) {
-            web?.evaluateJavascript("alternar()", null)
+    /**
+     * OK e Play/Pause do controle pausam e retomam a live pelo player do YouTube. Fica em dispatchKeyEvent (antes do WebView):
+     * em onKeyDown o WebView focado já tinha consumido a tecla e o pause nunca rodava (Revisão, Sala, 02/12/2026).
+     */
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        val k = event.keyCode
+        if (k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER || k == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE ||
+            k == KeyEvent.KEYCODE_MEDIA_PLAY || k == KeyEvent.KEYCODE_MEDIA_PAUSE) {
+            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) web?.evaluateJavascript("alternar()", null)
             return true
         }
-        return super.onKeyDown(keyCode, event)
+        return super.dispatchKeyEvent(event)
     }
+
+    /** Foi para a HOME ou outra tela: o WebView para (senão o som da live continua com a tela fora). */
+    override fun onPause() { web?.onPause(); super.onPause() }
+    override fun onResume() { super.onResume(); web?.onResume() }
 
     /** A página avisa o código de erro do player; só os de "não pode embutir" levam ao app do YouTube. */
     private inner class Ponte {
+        @JavascriptInterface fun estado(codigo: Int) = anotarEstado(LiveChannels.stateName(codigo))
         @JavascriptInterface fun erro(codigo: Int) {
+            anotarEstado("erro-$codigo")
             if (!LiveChannels.fallsBack(codigo)) return
             runOnUiThread { abrirNoYoutube() }
         }
+    }
+
+    /** O que o player diz de si (tocando, pausado...): vai para o log e para um arquivo que o adb lê (`EXTRAS --es o live_estado`), já que a imagem do YouTube sai preta em foto. */
+    private fun anotarEstado(nome: String) {
+        android.util.Log.i("TvLauncher.Live", "canal=${canal?.id} estado=$nome")
+        runCatching { java.io.File(cacheDir, ESTADO_ARQ).writeText("${canal?.id} $nome ${System.currentTimeMillis()}") }
     }
 
     private fun abrirNoYoutube() {
@@ -95,5 +114,7 @@ class LiveTvActivity : Activity() {
     companion object {
         /** Id curto do canal de [LiveChannels.ALL] (ex.: "record-news"). */
         const val EXTRA_CANAL = "canal"
+        /** Arquivo (em cacheDir, lido por todos os processos) com "canal estado instante". */
+        const val ESTADO_ARQ = "live-estado.txt"
     }
 }
