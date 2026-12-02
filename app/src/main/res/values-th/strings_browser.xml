@@ -19,4 +19,8 @@
     <string name="browser_history">ประวัติ</string>
     <string name="browser_history_clear">ล้างประวัติ</string>
     <string name="browser_history_empty">ยังไม่มีหน้าที่เคยเข้าชม</string>
+    <string name="browser_kids_title">ไม่อนุญาตเว็บไซต์นี้</string>
+    <string name="browser_kids_msg">%1$s ไม่อยู่ในรายการที่ผู้ปกครองอนุญาต</string>
+    <string name="browser_kids_allow">อนุญาต (ผู้ปกครอง)</string>
+    <string name="browser_kids_pin">PIN ผู้ปกครองเพื่ออนุญาตเว็บไซต์นี้</string>
 </resources>

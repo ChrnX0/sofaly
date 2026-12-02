@@ -19,4 +19,8 @@
     <string name="browser_history">Historikk</string>
     <string name="browser_history_clear">Tøm historikk</string>
     <string name="browser_history_empty">Ingen sider besøkt ennå</string>
+    <string name="browser_kids_title">Nettstedet er ikke tillatt</string>
+    <string name="browser_kids_msg">%1$s står ikke på listen foreldrene har tillatt.</string>
+    <string name="browser_kids_allow">Tillat (foreldre)</string>
+    <string name="browser_kids_pin">Foreldre-PIN for å tillate nettstedet</string>
 </resources>
