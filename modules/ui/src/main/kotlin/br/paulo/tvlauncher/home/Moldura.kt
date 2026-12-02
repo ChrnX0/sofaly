@@ -187,7 +187,9 @@ object Moldura {
         if (limite < Estilo.dp(a, 120)) return
         val cheio = (titulo.getTag(R.id.moldura_titulo_tamanho) as? Float)
             ?: titulo.textSize.also { titulo.setTag(R.id.moldura_titulo_tamanho, it) }
-        val medida = titulo.paint.measureText(titulo.text.toString())
+        // Largura do texto no tamanho CHEIO (o pincel pode já estar encolhido por uma passada anterior: medir assim dava
+        // um tamanho diferente a cada layout, oscilando em vez de assentar).
+        val medida = titulo.paint.measureText(titulo.text.toString()) * cheio / titulo.textSize
         val alvo = if (medida <= limite) cheio else maxOf(cheio * 0.7f, cheio * limite / medida)
         // Idempotente: o que já foi aplicado (limite + tamanho) não se aplica de novo, senão cada passada de layout
         // enfileiraria outra troca e o ouvinte de layout giraria sem fim (o teste de telas estourou o tempo).
