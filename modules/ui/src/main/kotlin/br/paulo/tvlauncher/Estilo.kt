@@ -63,7 +63,9 @@ object Estilo {
     /** Texto: principal, explicação (70%) e rótulo apagado (48%). Nunca branco puro em bloco grande: cansa a vista. */
     const val TEXTO = DesignTokens.CREAM
     val TEXTO_2: Int get() = if (altoContraste) 0xFFFFF3E6.toInt() else 0xB3FFF3E6.toInt()
-    val TEXTO_3: Int get() = if (altoContraste) 0xD9FFF3E6.toInt() else 0x86FFF3E6.toInt()   // era 0x7A: 4,4:1 nos cartões (pente fino 19/11/2026); 0x86 dá ≥ 4,7:1 em todo fundo da casa
+    // era 0x7A (4,4:1, pente fino 19/11/2026), depois 0x86; a auditoria com dados (02/12/2026) achou 4,0-4,3:1 sobre os
+    // cartões das Configurações e da Previsão em cima da foto: 0x98 dá ≥ 4,7:1 nesses fundos e segue abaixo do TEXTO_2 (0xB3).
+    val TEXTO_3: Int get() = if (altoContraste) 0xD9FFF3E6.toInt() else 0x98FFF3E6.toInt()
     /**
      * Texto em cima do foco. Só o Quadro (foco branco) escurece o texto; no Fio e no Véu o fundo continua escuro,
      * então o texto focado fica creme (régua de estilo, 22/11/2026: no painel rápido ele sumia, escuro sobre escuro).

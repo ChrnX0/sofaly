@@ -2,7 +2,6 @@ package br.paulo.tvlauncher.listen
 
 import br.paulo.tvlauncher.Http
 import java.net.URLEncoder
-import org.json.JSONObject
 
 /**
  * Buscar podcasts e "Em alta no meu país" ("Ouvir" parte 2, 17/11/2026; ligada em 19/11/2026).
@@ -36,17 +35,15 @@ object PodcastBusca {
 
     /** Lê a resposta; ignora feed sem endereço http(s) ou sem nome; sem repetir. */
     fun ler(json: String?): List<Resultado> = runCatching {
-        val a = JSONObject(json ?: return emptyList()).optJSONArray("feeds") ?: return emptyList()
-        (0 until a.length()).mapNotNull { i ->
-            val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val url = o.optString("url").trim()
-            val t = PodcastFeed.limpar(o.optString("title"), 200)
+        val a = PodcastSearchJson.ler(json ?: return emptyList())?.feeds ?: return emptyList()
+        a.filterNotNull().mapNotNull { o ->
+            val url = o.url.orEmpty().trim()
+            val t = PodcastFeed.limpar(o.title.orEmpty(), 200)
             if (!PodcastFeed.urlValida(url) || t.isEmpty()) null
-            else Resultado(url, t, PodcastFeed.limpar(o.optString("author"), 200), o.optString("image").takeIf { PodcastFeed.urlValida(it) }.orEmpty(),
+            else Resultado(url, t, PodcastFeed.limpar(o.author.orEmpty(), 200), o.image.orEmpty().takeIf { PodcastFeed.urlValida(it) }.orEmpty(),
                 // Sem o campo (o "Em alta" do Podcast Index não informa): conta como explícito. Só pesa com o modo
                 // protegido ligado, que antes deixava passar tudo do Em alta (debug 20/11/2026).
-                if (o.has("explicit") && !o.isNull("explicit")) o.optBoolean("explicit") else true,
-                o.optJSONArray("categories")?.let { c -> (0 until c.length()).map { c.optString(it).trim() }.filter { it.isNotEmpty() } }.orEmpty())
+                o.explicito(), o.categorias())
         }.distinctBy { it.url }.take(MAX)
     }.getOrDefault(emptyList())
 

@@ -1,0 +1,8 @@
+[{"name":"Living Room Server","product":"Plex Media Server","productVersion":"1.40.0","platform":"Linux","clientIdentifier":"abc123def456","createdAt":"2024-01-01T00:00:00Z","provides":"server","owned":true,"accessToken":"TOKEN1","publicAddress":"203.0.113.9","httpsRequired":false,"relay":true,
+  "connections":[
+   {"protocol":"https","address":"192.0.2.10","port":32400,"uri":"https://192-0-2-10.0123456789abcdef.plex.direct:32400","local":true,"relay":false,"IPv6":false},
+   {"protocol":"https","address":"203.0.113.9","port":32400,"uri":"https://203-0-113-9.0123456789abcdef.plex.direct:32400/","local":false,"relay":false,"IPv6":false},
+   {"protocol":"https","address":"198.51.100.4","port":8443,"uri":"https://198-51-100-4.0123456789abcdef.plex.direct:8443","local":false,"relay":true,"IPv6":false}]},
+ {"name":"Phone","product":"Plex for Android","clientIdentifier":"phone1","provides":"client,player","accessToken":"T2","connections":[]},
+ {"name":"","clientIdentifier":"srv2","provides":"server,player","accessToken":"TOKEN2","connections":[{"address":"192.0.2.11","port":32400,"uri":"http://192.0.2.11:32400","local":true,"relay":false}]},
+ {"name":"No token","clientIdentifier":"srv3","provides":"server","accessToken":"","connections":[]}]

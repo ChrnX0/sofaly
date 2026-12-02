@@ -1,0 +1,5 @@
+{"MediaContainer":{"size":3,"allowSync":false,"title1":"Plex Library","Directory":[
+ {"allowSync":true,"art":"/:/resources/movie-fanart.jpg","key":"1","type":"movie","title":"Movies","agent":"tv.plex.agents.movie","scanner":"Plex Movie","language":"en-US","uuid":"0a1b","updatedAt":1700000000},
+ {"key":"2","type":"show","title":"TV Shows"},
+ {"key":"x9","type":"artist","title":"Bad key"},
+ {"key":"3","type":"artist","title":""}]}}

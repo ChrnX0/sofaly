@@ -2353,6 +2353,11 @@ traduzirPainelCom({T:{
 "a TV já tem o máximo de perfis":"televisiossa on jo enimmäismäärä profiileja",
 "não consegui criar o perfil":"profiilin luominen ei onnistunut",
 "não consegui apagar o perfil":"profiilin poistaminen ei onnistunut",
+"Vídeos do protetor de tela":"Näytönsäästäjän videot",
+"Os vídeos passam em laço, sem som, por trás do relógio quando o protetor está em modo de fotos e vídeos. Ficam só na TV (no pen drive, se houver). MP4, WebM ou MKV, até 600 MB cada.":"Videot toistuvat silmukassa, ilman ääntä, kellon takana, kun näytönsäästäjä on asetettu kuviin ja videoihin. Ne säilyvät vain televisiossa (USB-tikulla, jos sellainen on). MP4, WebM tai MKV, enintään 600 Mt kukin.",
+"Enviar vídeos…":"Lähetä videoita…",
+"Nenhum vídeo ainda.":"Ei vielä videoita.",
+"esse vídeo não existe":"sitä videota ei ole",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 tiedosto(a) lähetetty."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 voi tehdä televisiossa sen, mitä adb tekee."],
@@ -2570,4 +2575,6 @@ traduzirPainelCom({T:{
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 estetty)"],
 ["^Bloqueio pausado até (.+)\\.$","Esto keskeytetty klo $1 asti."],
 ["^Apagar o perfil “(.+)”\\?$","Poistetaanko profiili ”$1”?"],
+["^(.+?)\\ vídeo\\(s\\)\\ na\\ TV\\.$","$1 video(ta) televisiossa."],
+["^(.+?)\\ de\\ (.+?)\\ vídeo\\(s\\)\\ enviado\\(s\\)\\.$","$1 / $2 video(ta) lähetetty."],
 ]});

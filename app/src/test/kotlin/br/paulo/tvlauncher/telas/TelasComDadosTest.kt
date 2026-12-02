@@ -63,6 +63,10 @@ import org.robolectric.shadows.ShadowLooper
  * achou (letra pequena, texto cortado, sem foco) e com as telas que não deu para montar. NÃO reprova: é o material da
  * revisão visual. Roda só com -Ptelas -PcomDados.
  *
+ * Acessibilidade (02/12/2026): cada foto passa também pela régua da [AuditoriaTelasTest] (contraste, letra, nome para o
+ * TalkBack) e, no fim de cada tela, o foco é passado pelos focáveis (foco invisível). ESSA parte reprova, como na
+ * auditoria das telas vazias, com as mesmas exceções (app/src/test/telas/padrao-excecoes.txt).
+ *
  * Telas da lista que não entram (e por quê) estão em [FORA].
  */
 @RunWith(RobolectricTestRunner::class)
@@ -103,6 +107,7 @@ class TelasComDadosTest {
     private lateinit var lingua: String
     private var n = 0
     private val relatorio = StringBuilder()
+    private val reprovados = mutableListOf<String>()
 
     private fun emPt() = lingua == "pt"
     private fun t(pt: String, en: String) = if (emPt()) pt else en
@@ -166,6 +171,28 @@ class TelasComDadosTest {
             "(PodcastPlayerScreenTest), lista de canais do Player de TV (PlayerTvTelaTest), Sessão junto e Continuar (JuntoTelaTest), " +
             "Cuidar da tela (CuidarTelaTest), abas do Ouvir (OuvirTelaTest), Jogos (JogosTurmaTelaTest)\n")
         File(pastaBase, "com-dados-$lingua.md").writeText(relatorio.toString())
+        org.junit.Assert.assertTrue("Telas com dados fora do padrão de acessibilidade (contraste WCAG AA, letra < 14 sp, foco " +
+            "invisível ou sem nome para o TalkBack). Corrija ou ponha a regex com o motivo em app/src/test/telas/padrao-excecoes.txt:\n" +
+            reprovados.distinct().joinToString("\n"), reprovados.isEmpty())
+    }
+
+    /** A régua de acessibilidade da auditoria nesta tela: vai para o relatório, e o que reprova para [reprovados]. */
+    private fun acessibilidade(a: Activity, nome: String, moverFoco: Boolean, soFoco: Boolean = false) {
+        if (a.isFinishing) return
+        val r = try { AuditoriaTelasTest.medirAberta(a, null, moverFoco) } catch (e: Throwable) {
+            relatorio.append("- acessibilidade não mediu: ${e.javaClass.simpleName}\n"); return
+        }
+        val ex = AuditoriaTelasTest.excecoes()
+        val achados = r.getJSONArray("achados")
+        for (i in 0 until achados.length()) {
+            val achado = achados.getString(i)
+            if (soFoco && !achado.startsWith("FOCO")) continue
+            if (AuditoriaTelasTest.REPROVAM.none { achado.startsWith(it) }) continue
+            relatorio.append("- ACESSIBILIDADE: ").append(achado).append('\n')
+            val linha = "$lingua/$nome: $achado"
+            if (ex.none { it.containsMatchIn(linha) }) reprovados += linha
+        }
+        if (moverFoco) relatorio.append("- foco medido em ${r.getInt("focoMedido")} focáveis\n")
     }
 
     /** Roda um caso sem derrubar os outros: o que falhar vai para o relatório. */
@@ -210,6 +237,7 @@ class TelasComDadosTest {
         relatorio.append("## ${"%02d".format(n)}-$nome$sufixo\n")
         if (problemas.isEmpty()) relatorio.append("- nada fora das regras da MedirTela\n")
         problemas.forEach { relatorio.append("- ").append(it).append('\n') }
+        acessibilidade(a, nome + sufixo, moverFoco = false)
         relatorio.append('\n')
     }
 
@@ -261,6 +289,8 @@ class TelasComDadosTest {
                 teclas.forEach { tecla(a, it) }
                 esperar(1500); foto(a, nome, sufixo)
             }
+            // Por último (mexe no foco): o foco aparece em cada focável desta tela com dados?
+            relatorio.append("## ${"%02d".format(n)}-$nome (foco)\n"); acessibilidade(a, nome, moverFoco = true, soFoco = true); relatorio.append('\n')
             a.finish()
         } finally { DadosDeTeste.limpar() }
     }

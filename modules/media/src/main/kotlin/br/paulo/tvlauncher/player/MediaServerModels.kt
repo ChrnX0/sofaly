@@ -1,0 +1,94 @@
+package br.paulo.tvlauncher.player
+
+import br.paulo.tvlauncher.weather.TolerantList
+import br.paulo.tvlauncher.weather.TolerantObject
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
+
+/**
+ * As listas dos servidores de mídia da casa que lemos (Jellyfin/Emby e Plex), tipadas (refatoração G, 02/12/2026);
+ * antes eram JSONObject campo a campo em [Jellyfin] e [Plex]. Mesmas regras dos [TmdbModels]: nenhum campo derruba a
+ * leitura, objeto ou lista do tipo errado = ausente, item que não é objeto = pulado. Diferença de propósito: null num
+ * campo de texto é vazio (o optString dava o texto "null", que virava título, sinopse ou até o id "null").
+ * Golden: MediaServerJsonTest, contra o leitor antigo.
+ */
+
+// ---------------------------------------------------------------- Jellyfin / Emby
+
+/** Um item de /Users/{id}/Items (ou /Views, /Items/Resume). */
+@Serializable class JellyfinItem(
+    @SerialName("Id") val id: TmText = null,
+    @SerialName("Name") val name: TmText = null,
+    @SerialName("Type") val type: TmText = null,
+    @SerialName("MediaType") val mediaType: TmText = null,
+    @SerialName("IsFolder") val isFolder: TmBool = null,
+    @SerialName("Overview") val overview: TmText = null,
+    @SerialName("SeriesName") val seriesName: TmText = null,
+    @SerialName("ParentIndexNumber") val season: TmInt = null,
+    @SerialName("IndexNumber") val index: TmInt = null,
+    @SerialName("ProductionYear") val year: TmInt = null,
+    /** Só importa se é um objeto com a chave "Primary" (o valor, a etiqueta da imagem, não é usado). */
+    @SerialName("ImageTags") val imageTags: JsonElement? = null,
+)
+
+@Serializable class JellyfinItems(@SerialName("Items") @Serializable(with = JellyfinItemListSer::class) val items: List<JellyfinItem?>? = null)
+
+object JellyfinItemListSer : TolerantList<JellyfinItem>(JellyfinItem.serializer())
+
+// ---------------------------------------------------------------- Plex
+
+@Serializable class PlexPart(val key: TmText = null)
+
+@Serializable class PlexMedia(@SerialName("Part") @Serializable(with = PlexPartListSer::class) val parts: List<PlexPart?>? = null)
+
+/** Um item de MediaContainer.Metadata (filme, episódio, série, temporada, álbum, faixa, foto). */
+@Serializable class PlexMetadata(
+    val title: TmText = null,
+    val type: TmText = null,
+    val key: TmText = null,
+    val ratingKey: TmText = null,
+    val thumb: TmText = null,
+    val summary: TmText = null,
+    val grandparentTitle: TmText = null,
+    val parentTitle: TmText = null,
+    val parentIndex: TmInt = null,
+    val index: TmInt = null,
+    val year: TmInt = null,
+    @SerialName("Media") @Serializable(with = PlexMediaListSer::class) val media: List<PlexMedia?>? = null,
+)
+
+/** Uma pasta: biblioteca em /library/sections ou pasta do disco num MediaContainer. */
+@Serializable class PlexDirectory(val key: TmText = null, val title: TmText = null)
+
+@Serializable class PlexContainer(
+    @SerialName("Metadata") @Serializable(with = PlexMetadataListSer::class) val metadata: List<PlexMetadata?>? = null,
+    @SerialName("Directory") @Serializable(with = PlexDirectoryListSer::class) val directories: List<PlexDirectory?>? = null,
+)
+
+@Serializable class PlexRoot(@SerialName("MediaContainer") @Serializable(with = PlexContainerSer::class) val container: PlexContainer? = null)
+
+/** Um endereço de um servidor em plex.tv/api/v2/resources. */
+@Serializable class PlexConnection(
+    val uri: TmText = null,
+    val address: TmText = null,
+    val port: TmInt = null,
+    val local: TmBool = null,
+    val relay: TmBool = null,
+)
+
+/** Um aparelho da conta em plex.tv/api/v2/resources (só os que "provides" server viram servidor). */
+@Serializable class PlexResource(
+    val name: TmText = null,
+    val provides: TmText = null,
+    val accessToken: TmText = null,
+    val clientIdentifier: TmText = null,
+    @Serializable(with = PlexConnectionListSer::class) val connections: List<PlexConnection?>? = null,
+)
+
+object PlexPartListSer : TolerantList<PlexPart>(PlexPart.serializer())
+object PlexMediaListSer : TolerantList<PlexMedia>(PlexMedia.serializer())
+object PlexMetadataListSer : TolerantList<PlexMetadata>(PlexMetadata.serializer())
+object PlexDirectoryListSer : TolerantList<PlexDirectory>(PlexDirectory.serializer())
+object PlexConnectionListSer : TolerantList<PlexConnection>(PlexConnection.serializer())
+object PlexContainerSer : TolerantObject<PlexContainer>(PlexContainer.serializer())

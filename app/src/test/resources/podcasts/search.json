@@ -1,0 +1,8 @@
+{"status":"true","feeds":[
+ {"id":920666,"podcastGuid":"9b024349-ccf0-5f69-a609-6b82873eab3c","title":"Example News Daily","url":"https://feeds.example.org/news.xml","originalUrl":"https://feeds.example.org/news.xml","link":"https://example.org/","description":"News.","author":"Example Media","ownerName":"Example Media","image":"https://img.example.org/news.jpg","artwork":"https://img.example.org/news.jpg","lastUpdateTime":1764600000,"itunesId":1200361736,"language":"en","explicit":false,"episodeCount":1500,"categories":["News","Politics"]},
+ {"id":75075,"title":"Example <i>Comedy</i> Hour","url":"https://feeds.example.org/comedy.xml","author":"Comedians","image":"ftp://bad/image.jpg","explicit":true,"categories":["Comedy","  ","Improv"]},
+ {"id":3,"title":"Trending Show","url":"https://feeds.example.org/trend.xml","author":"Someone","image":"https://img.example.org/t.png","categories":["Society",7]},
+ {"id":4,"title":"Duplicated","url":"https://feeds.example.org/news.xml"},
+ {"id":5,"title":"No url"},
+ {"id":6,"title":"","url":"https://feeds.example.org/empty.xml"}],
+ "count":6,"query":"example","description":"Found matching feeds"}

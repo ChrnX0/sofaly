@@ -35,12 +35,23 @@ class PhoneCameraActivity : Activity() {
         val m = Estilo.dp(this, Estilo.MARGEM_LATERAL); val v = Estilo.dp(this, Estilo.MARGEM_VERTICAL)
         val titulo = Estilo.tituloTela(this, getString(R.string.phone_camera_title))
         val dicas = Estilo.barraDicas(this, getString(R.string.cuidar_tecla_voltar) to getString(R.string.fp_fechar))
+        // Véu escuro no alto e embaixo (a regra de toda arte): o título creme sobre um céu claro da câmera dava 1,9:1
+        // (auditoria com dados, 02/12/2026). Some junto com o título e as dicas.
+        fun veu(o: android.graphics.drawable.GradientDrawable.Orientation) = android.view.View(this).apply {
+            background = android.graphics.drawable.GradientDrawable(o, intArrayOf(0xD9121212.toInt(), 0x00121212))
+        }
+        val veuAlto = veu(android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM)
+        val veuBaixo = veu(android.graphics.drawable.GradientDrawable.Orientation.BOTTOM_TOP)
         setContentView(FrameLayout(this).apply {
             addView(imagem, FrameLayout.LayoutParams(-1, -1))
+            addView(veuAlto, FrameLayout.LayoutParams(-1, Estilo.dp(this@PhoneCameraActivity, 160), Gravity.TOP))
+            addView(veuBaixo, FrameLayout.LayoutParams(-1, Estilo.dp(this@PhoneCameraActivity, 120), Gravity.BOTTOM))
             addView(titulo, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.START).apply { setMargins(m, v, m, 0) })
             addView(dicas, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.START).apply { setMargins(m, 0, m, v) })
         })
-        ui.postDelayed({ titulo.animate().alpha(0f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_SLOW); dicas.animate().alpha(0f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_SLOW) }, 4_000)
+        ui.postDelayed({
+            for (x in listOf(titulo, dicas, veuAlto, veuBaixo)) x.animate().alpha(0f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_SLOW)
+        }, 4_000)
         PhoneCameraTv.listen(ouvinte)
         ui.postDelayed(vigia, 4_000)
     }

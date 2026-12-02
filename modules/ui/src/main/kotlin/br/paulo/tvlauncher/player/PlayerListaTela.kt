@@ -358,7 +358,9 @@ class PlayerListaTela(
             val agora = System.currentTimeMillis()
             val prog = c.guiaId.takeIf { it.isNotEmpty() }?.let { guia.agora(it, agora) }
             l.numero.text = c.numero.toString()
-            l.numero.setTextColor(if (c.id == atualId) Estilo.ACENTO else papel)   // o canal no ar: o acento único da marca
+            // O canal no ar: o acento da marca. Letra de 18 sp sobre a linha grafite pede 4,5:1 e o laranja #FF6A2B dava 3,9:1
+            // (auditoria com dados, 02/12/2026): o número usa o laranja claro do alto contraste (ORANGE_HIGH, ≥ 5:1).
+            l.numero.setTextColor(if (c.id == atualId) Estilo.acentoAlto else papel)
             l.nome.text = c.nome
             l.sub.text = when {
                 // O número em âmbar já marca o canal atual; "assistindo · " cortava o nome do programa (Sala, 17/11/2026).

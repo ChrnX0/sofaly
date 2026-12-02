@@ -1,0 +1,11 @@
+{"MediaContainer":{"size":5,"allowSync":false,"identifier":"com.plexapp.plugins.library","mediaTagPrefix":"/system/bundle/media/flags/",
+ "Metadata":[
+  {"ratingKey":"30","key":"/library/metadata/30","parentRatingKey":"29","grandparentRatingKey":"28","type":"episode","title":"Pilot","grandparentTitle":"Example Show","parentTitle":"Season 2","summary":" An episode. ","index":5,"parentIndex":2,"year":2020,"thumb":"/library/metadata/30/thumb/1699999999","viewOffset":120000,
+   "Media":[{"id":101,"duration":2580000,"videoCodec":"h264","Part":[{"id":201,"key":"/library/parts/201/1699999999/file.mkv","duration":2580000,"file":"/data/show/s02e05.mkv","size":123456789}]}]},
+  {"ratingKey":"10","key":"/library/metadata/10","type":"movie","title":"Example Movie","year":2021,"summary":"A movie.","thumb":"/library/metadata/10/thumb/1",
+   "Media":[{"Part":[{"key":"/library/parts/55/1699/file.mkv"}]},{"Part":[{"key":"/library/parts/56/1699/other.mkv"}]}]},
+  {"ratingKey":"20","key":"/library/metadata/20/children","type":"show","title":"Example Show","thumb":"http://bad/thumb"},
+  {"ratingKey":"21","key":"/library/metadata/21/children","type":"season","title":"Season 1","parentTitle":"Example Show"},
+  {"ratingKey":"40","key":"/library/metadata/40","type":"track","title":"Song","index":3,"Media":[{"Part":[{"key":"/library/parts/77/1/song.flac"}]}]},
+  {"ratingKey":"50","key":"/library/metadata/50","type":"photo","title":"Photo","Media":[{"Part":[{"key":"/library/parts/88/1/p.jpg"}]}]}],
+ "Directory":[{"key":"/library/sections/1/folder?parent=5","title":"Folder"},{"key":"relative","title":"No"}]}}

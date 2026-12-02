@@ -72,9 +72,10 @@ class FontesRedeTest {
     }
 
     @Test fun plexEpisodioNoContinuar() {
-        val o = org.json.JSONObject("""{"type":"episode","title":"Ep","grandparentTitle":"Série","parentIndex":2,"index":5}""")
-        assertEquals("Série · T2E5 · Ep", Plex.nomeExibido(o, comSerie = true))
-        assertEquals("T2E5 · Ep", Plex.nomeExibido(o))
+        val o = """{"MediaContainer":{"Metadata":[{"type":"episode","title":"Ep","grandparentTitle":"Série","parentIndex":2,"index":5,
+            "key":"/library/metadata/30"}]}}"""
+        assertEquals("Série · T2E5 · Ep", Plex.lerItens(o, plex, comSerie = true).single().titulo)
+        assertEquals("T2E5 · Ep", Plex.lerItens(o, plex).single().titulo)
     }
 
     @Test fun plexCaminhosRecusados() {

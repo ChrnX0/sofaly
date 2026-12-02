@@ -2353,6 +2353,11 @@ traduzirPainelCom({T:{
 "a TV já tem o máximo de perfis":"the TV already has the maximum number of profiles",
 "não consegui criar o perfil":"couldn't create the profile",
 "não consegui apagar o perfil":"couldn't delete the profile",
+"Vídeos do protetor de tela":"Screensaver videos",
+"Os vídeos passam em laço, sem som, por trás do relógio quando o protetor está em modo de fotos e vídeos. Ficam só na TV (no pen drive, se houver). MP4, WebM ou MKV, até 600 MB cada.":"Videos play in a loop, silent, behind the clock when the screensaver is set to photos and videos. They stay only on the TV (on the USB drive, if there is one). MP4, WebM or MKV, up to 600 MB each.",
+"Enviar vídeos…":"Send videos…",
+"Nenhum vídeo ainda.":"No videos yet.",
+"esse vídeo não existe":"that video doesn't exist",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 file(s) sent."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 will be able to do on the TV what adb does."],
@@ -2570,4 +2575,6 @@ traduzirPainelCom({T:{
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 blocked)"],
 ["^Bloqueio pausado até (.+)\\.$","Blocking paused until $1."],
 ["^Apagar o perfil “(.+)”\\?$","Delete the profile “$1”?"],
+["^(.+?)\\ vídeo\\(s\\)\\ na\\ TV\\.$","$1 video(s) on the TV."],
+["^(.+?)\\ de\\ (.+?)\\ vídeo\\(s\\)\\ enviado\\(s\\)\\.$","$1 of $2 video(s) sent."],
 ]});
