@@ -741,23 +741,37 @@ class SleepingHome(private val ctx: Context) {
         }
     }
 
-    /** Põe o próximo item (foto, GIF ou vídeo sem som, pelo [FundoMeu]) e esmaece do atual para ele em 2 s. */
+    /**
+     * Passa para o próximo item (foto, GIF ou vídeo sem som, pelo [FundoMeu]). Um item de cada vez na memória: o atual
+     * esmaece até o preto em 1 s, é solto, e SÓ ENTÃO o próximo é decodificado e entra em 1,5 s. Antes os dois ficavam
+     * juntos no esmaecer cruzado e duas fotos 1920x1200 passavam de 200 MB (Sala 02/12/2026); a foto continua em
+     * 1920x1080, sem perder nitidez. O preto entre uma e outra é o de uma TV de verdade (cinema), não um corte.
+     */
     private val trocarMidia = object : Runnable {
         override fun run() {
             val p = palco ?: return
             if (solto || midias.isEmpty()) return
-            indiceMidia = (indiceMidia + 1) % midias.size
-            val entra = FundoMeu(ctx, { bloco -> Fundo.rodar("descanso-midia") { bloco() } }, midias[indiceMidia], compacto = true).apply { alpha = 0f }
-            android.util.Log.i("TvLauncher.Descanso", "passa ${midias[indiceMidia].name}")
-            p.addView(entra, FrameLayout.LayoutParams(-1, -1))
-            // Vídeo (SurfaceView) não esmaece por alpha do pai: entra inteiro e o próprio VideoLayer clareia do preto.
-            if (entra.temVideo) entra.alpha = 1f else entra.animate().alpha(1f).setDuration(2000).start()
-            val sai = naTela
-            sai?.animate()?.alpha(0f)?.setDuration(2000)?.withEndAction { p.removeView(sai); (sai as? br.paulo.tvlauncher.home.FundoVivo)?.soltar() }?.start()   // solta imagem e vídeo
-            naTela = entra
-            if (sai == null) ui.postDelayed({ soltarFundoDeBaixo() }, 2500)
             ui.postDelayed(this, FotosProtetor.TROCA_MS)
+            val sai = naTela
+            if (sai == null) { entrarMidia(p); return }
+            naTela = null
+            sai.animate().alpha(0f).setDuration(1000).withEndAction {
+                p.removeView(sai); (sai as? br.paulo.tvlauncher.home.FundoVivo)?.soltar()
+                if (!solto && palco === p) entrarMidia(p)
+            }.start()
         }
+    }
+
+    private fun entrarMidia(p: FrameLayout) {
+        indiceMidia = (indiceMidia + 1) % midias.size
+        val f = midias[indiceMidia]
+        android.util.Log.i("TvLauncher.Descanso", "passa ${f.name}")
+        val entra = FundoMeu(ctx, { bloco -> Fundo.rodar("descanso-midia") { bloco() } }, f).apply { alpha = 0f }
+        p.addView(entra, FrameLayout.LayoutParams(-1, -1))
+        // Vídeo (SurfaceView) não esmaece por alpha do pai: entra inteiro e o próprio VideoLayer clareia do preto.
+        if (entra.temVideo) entra.alpha = 1f else entra.animate().alpha(1f).setDuration(1500).start()
+        naTela = entra
+        if (indiceMidia == 0 && fundoVivo != null) ui.postDelayed({ soltarFundoDeBaixo() }, 2500)
     }
 
     /**

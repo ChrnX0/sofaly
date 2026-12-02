@@ -30,7 +30,7 @@ import br.paulo.tvlauncher.image.SampleSize
  *    48 MB num aparelho de 2 GB.
  *  - Arquivo apagado ou ilegível: fica preto e a HOME segue (nada aqui pode derrubar o launcher).
  */
-class FundoMeu(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Unit, escolhido: File? = null, private val compacto: Boolean = false) : FrameLayout(ctx), FundoVivo {
+class FundoMeu(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Unit, escolhido: File? = null) : FrameLayout(ctx), FundoVivo {
     /** [escolhido]: um arquivo que não é o "Meu fundo" da home (o do descanso, ou um item das fotos e vídeos passando). */
     private val arquivo: File? = escolhido ?: FundoMeuDados.arquivo(ctx)
     /**
@@ -38,9 +38,6 @@ class FundoMeu(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Unit, e
      * a gravava, e depois de horas de descanso o foco da HOME ficava com a cor da última foto que passou (caça 01/12).
      */
     private val guardaCor = escolhido == null
-    /** [compacto]: foto do descanso, decodificada em no máximo 1280x720 ([FundoMeuRegras.TETO_DESCANSO_LARGURA]). */
-    private val tetoL = if (compacto) FundoMeuRegras.TETO_DESCANSO_LARGURA else FundoMeuRegras.TETO_LARGURA
-    private val tetoA = if (compacto) FundoMeuRegras.TETO_DESCANSO_ALTURA else FundoMeuRegras.TETO_ALTURA
     private val tipo = arquivo?.let { FundoMeuRegras.tipo(it.name) }
     private var imagem: ImageView? = null
     private var animada: AnimatedImageDrawable? = null
@@ -78,13 +75,13 @@ class FundoMeu(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Unit, e
                     }
                     // Reduzido ao tamanho da tela, como a foto: um GIF 4K inteiro não cabe na HOME de uma TV de 32 bits.
                     Images.decodeDrawable("home/FundoMeu", ImageDecoder.createSource(f)) { dec, info, _ ->
-                        dec.setTargetSampleSize(FundoMeuRegras.amostragem(info.size.width, info.size.height, FundoMeuRegras.alvo(dm.widthPixels, tetoL), FundoMeuRegras.alvoAlt(dm.heightPixels, tetoA)))
+                        dec.setTargetSampleSize(FundoMeuRegras.amostragem(info.size.width, info.size.height, FundoMeuRegras.alvo(dm.widthPixels), FundoMeuRegras.alvoAlt(dm.heightPixels)))
                     }
                 } else {
                     // No máximo 1920x1080, e ENCOLHIDO até esse tamanho (exactTarget): uma foto 2560x1440 ficava inteira na
                     // memória (14 MB, Sala 02/12/2026) porque a metade dela (1280x720) já não cobria a tela.
                     val bmp = Images.decodeSized("home/FundoMeu", f.path, SampleSize.Mode.BOTH_SIDES_HALF,
-                        FundoMeuRegras.alvo(dm.widthPixels, tetoL), FundoMeuRegras.alvoAlt(dm.heightPixels, tetoA), exactTarget = true)
+                        FundoMeuRegras.alvo(dm.widthPixels), FundoMeuRegras.alvoAlt(dm.heightPixels), exactTarget = true)
                     if (guardaCor) bmp?.let { runCatching { CorDoFundo.guardar(app, it) } }
                     bmp?.let { android.graphics.drawable.BitmapDrawable(resources, it) }
                 }

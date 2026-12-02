@@ -49,11 +49,8 @@ object FundoMeuRegras {
     /** Teto do fundo na memória: 1920x1080, mesmo numa tela maior (a TV escala; 4K inteiro não cabe numa de 32 bits). */
     const val TETO_LARGURA = 1920
     const val TETO_ALTURA = 1080
-    /** No descanso a foto passa atrás de um véu escuro e do relógio: 1280x720 basta (4 MB em vez de 8 cada) e a TV escala. */
-    const val TETO_DESCANSO_LARGURA = 1280
-    const val TETO_DESCANSO_ALTURA = 720
-    fun alvo(larguraTela: Int, teto: Int = TETO_LARGURA): Int = larguraTela.coerceIn(1, teto)
-    fun alvoAlt(alturaTela: Int, teto: Int = TETO_ALTURA): Int = alturaTela.coerceIn(1, teto)
+    fun alvo(larguraTela: Int): Int = larguraTela.coerceIn(1, TETO_LARGURA)
+    fun alvoAlt(alturaTela: Int): Int = alturaTela.coerceIn(1, TETO_ALTURA)
 
     /**
      * A ordem das mídias do descanso. Antes era tudo embaralhado junto: com 1 vídeo entre 40 fotos, em 15 min (uma troca

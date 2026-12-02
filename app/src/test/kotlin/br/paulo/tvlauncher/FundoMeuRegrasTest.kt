@@ -88,13 +88,14 @@ class FundoMeuRegrasTest {
         assertTrue(FundoMeuRegras.ordemDoPalco(emptyList(), emptyList()).isEmpty())
     }
 
-    /** No descanso a foto é decodificada em 1280x720 no máximo; a da HOME continua até 1920x1080. */
-    @Test fun descansoDecodificaMenor() {
-        assertEquals(1280, FundoMeuRegras.alvo(1920, FundoMeuRegras.TETO_DESCANSO_LARGURA))
-        assertEquals(720, FundoMeuRegras.alvoAlt(1080, FundoMeuRegras.TETO_DESCANSO_ALTURA))
+    /** A foto do descanso segue em 1920x1080 (nitidez) e nunca há duas na memória: a de antes é solta ANTES de decodificar a próxima. */
+    @Test fun umaFotoPorVezNoDescanso() {
         assertEquals(1920, FundoMeuRegras.alvo(3840))
+        assertEquals(1080, FundoMeuRegras.alvoAlt(2160))
         val src = CodeSource.file("SleepingHome.kt").readText()
-        assertTrue("o palco usa o tamanho compacto", src.contains("compacto = true"))
-        assertTrue("a foto que sai é solta na hora", src.contains("FundoVivo)?.soltar()"))
+        val sai = src.indexOf("p.removeView(sai); (sai as? br.paulo.tvlauncher.home.FundoVivo)?.soltar()")
+        val entra = src.indexOf("entrarMidia(p)", sai)
+        assertTrue("solta a anterior e só depois entra a próxima", sai > 0 && entra > sai)
+        assertTrue("sem esmaecer cruzado: o item que sai some antes", !src.contains("p.addView(entra, FrameLayout.LayoutParams(-1, -1))\n            // Vídeo (SurfaceView) não esmaece por alpha do pai: entra inteiro e o próprio VideoLayer clareia do preto.\n            if (entra.temVideo) entra.alpha = 1f else entra.animate().alpha(1f).setDuration(2000)"))
     }
 }
