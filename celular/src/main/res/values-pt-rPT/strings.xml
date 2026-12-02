@@ -69,4 +69,13 @@
     <string name="cel_camera_negada">A app precisa da câmara só para ler o código no ecrã da TV.</string>
     <string name="cel_camera_bloqueada">A câmara está bloqueada para esta app. Abra as definições da app e permita a câmara.</string>
     <string name="cel_abrir_ajustes">Abrir definições</string>
+    <string name="cel_ctrl_ligar">Ligar</string>
+    <string name="cel_ctrl_dormir">Adormecer</string>
+    <string name="cel_ctrl_setas">Setas</string>
+    <string name="cel_ctrl_deslizar">Deslizar</string>
+    <string name="cel_ctrl_cima">Cima</string>
+    <string name="cel_ctrl_baixo">Baixo</string>
+    <string name="cel_ctrl_esquerda">Esquerda</string>
+    <string name="cel_ctrl_direita">Direita</string>
+    <string name="cel_ctrl_selecionar">Selecionar</string>
 </resources>

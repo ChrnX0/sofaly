@@ -1,0 +1,38 @@
+package br.paulo.onetv.celular
+
+import java.io.File
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class ControleModoTest {
+    @Test fun alternaEntreOsDoisModos() {
+        assertEquals(ControleModo.SETAS, ControleModo.DESLIZAR.outro())
+        assertEquals(ControleModo.DESLIZAR, ControleModo.SETAS.outro())
+    }
+
+    @Test fun lixoOuVazioVoltaParaDeslizar() {
+        assertEquals(ControleModo.DESLIZAR, ControleModo.ler(null))
+        assertEquals(ControleModo.DESLIZAR, ControleModo.ler(""))
+        assertEquals(ControleModo.DESLIZAR, ControleModo.ler("outra"))
+        assertEquals(ControleModo.SETAS, ControleModo.ler("SETAS"))
+    }
+
+    /** Cada tecla nova do app precisa existir na lista que a TV aceita, senão o botão apanha 400 sem ninguém ver. */
+    @Test fun teclasExistemNoPainelDaTv() {
+        val caminho = "modules/ui/src/main/kotlin/br/paulo/tvlauncher/panel/PainelControle.kt"
+        val fonte = listOf(File("../$caminho"), File(caminho)).first { it.isFile }.readText()
+        val bloco = fonte.substringAfter("val TECLAS = mapOf(").substringBefore("\n    )")
+        val nomes = Regex(""""([a-z+_-]+)" to \d+""").findAll(bloco).map { it.groupValues[1] }.toSet()
+        for (t in ControleTeclas.TODAS) assertTrue("a TV não conhece a tecla $t", t in nomes)
+    }
+
+    @Test fun cadaTextoNovoTemTraducaoEmTodasAsLinguasDoApp() {
+        val chaves = listOf("cel_ctrl_ligar", "cel_ctrl_dormir", "cel_ctrl_setas", "cel_ctrl_deslizar", "cel_ctrl_cima",
+            "cel_ctrl_baixo", "cel_ctrl_esquerda", "cel_ctrl_direita", "cel_ctrl_selecionar")
+        val res = listOf(File("src/main/res"), File("celular/src/main/res")).first { it.isDirectory }
+        val pastas = res.listFiles { f -> f.isDirectory && f.name.startsWith("values") && File(f, "strings.xml").isFile }!!
+        assertTrue(pastas.size >= 15)
+        for (p in pastas) { val t = File(p, "strings.xml").readText(); for (c in chaves) assertTrue("${p.name} sem $c", "name=\"$c\"" in t) }
+    }
+}

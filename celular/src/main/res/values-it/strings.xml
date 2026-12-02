@@ -69,4 +69,13 @@
     <string name="cel_camera_negada">L’app usa la fotocamera solo per leggere il codice sullo schermo della TV.</string>
     <string name="cel_camera_bloqueada">La fotocamera è bloccata per questa app. Apri le impostazioni dell’app e consenti la fotocamera.</string>
     <string name="cel_abrir_ajustes">Apri impostazioni</string>
+    <string name="cel_ctrl_ligar">Accendi</string>
+    <string name="cel_ctrl_dormir">Standby</string>
+    <string name="cel_ctrl_setas">Frecce</string>
+    <string name="cel_ctrl_deslizar">Scorri</string>
+    <string name="cel_ctrl_cima">Su</string>
+    <string name="cel_ctrl_baixo">Giù</string>
+    <string name="cel_ctrl_esquerda">Sinistra</string>
+    <string name="cel_ctrl_direita">Destra</string>
+    <string name="cel_ctrl_selecionar">Seleziona</string>
 </resources>

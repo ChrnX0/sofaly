@@ -69,4 +69,13 @@
     <string name="cel_camera_negada">Uygulama kamerayı yalnızca TV ekranındaki kodu okumak için kullanır.</string>
     <string name="cel_camera_bloqueada">Kamera bu uygulama için engelli. Uygulama ayarlarını açın ve kameraya izin verin.</string>
     <string name="cel_abrir_ajustes">Ayarları aç</string>
+    <string name="cel_ctrl_ligar">Aç</string>
+    <string name="cel_ctrl_dormir">Uyku</string>
+    <string name="cel_ctrl_setas">Oklar</string>
+    <string name="cel_ctrl_deslizar">Kaydır</string>
+    <string name="cel_ctrl_cima">Yukarı</string>
+    <string name="cel_ctrl_baixo">Aşağı</string>
+    <string name="cel_ctrl_esquerda">Sol</string>
+    <string name="cel_ctrl_direita">Sağ</string>
+    <string name="cel_ctrl_selecionar">Seç</string>
 </resources>

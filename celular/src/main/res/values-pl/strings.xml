@@ -69,4 +69,13 @@
     <string name="cel_camera_negada">Aplikacja potrzebuje aparatu tylko do odczytania kodu z ekranu telewizora.</string>
     <string name="cel_camera_bloqueada">Aparat jest zablokowany dla tej aplikacji. Otwórz ustawienia aplikacji i zezwól na aparat.</string>
     <string name="cel_abrir_ajustes">Otwórz ustawienia</string>
+    <string name="cel_ctrl_ligar">Włącz</string>
+    <string name="cel_ctrl_dormir">Uśpij</string>
+    <string name="cel_ctrl_setas">Strzałki</string>
+    <string name="cel_ctrl_deslizar">Przesuwanie</string>
+    <string name="cel_ctrl_cima">W górę</string>
+    <string name="cel_ctrl_baixo">W dół</string>
+    <string name="cel_ctrl_esquerda">W lewo</string>
+    <string name="cel_ctrl_direita">W prawo</string>
+    <string name="cel_ctrl_selecionar">Wybierz</string>
 </resources>

@@ -69,4 +69,13 @@
     <string name="cel_camera_negada">カメラはテレビ画面のコードを読み取るためだけに使います。</string>
     <string name="cel_camera_bloqueada">このアプリのカメラがブロックされています。アプリの設定を開いてカメラを許可してください。</string>
     <string name="cel_abrir_ajustes">設定を開く</string>
+    <string name="cel_ctrl_ligar">電源オン</string>
+    <string name="cel_ctrl_dormir">スリープ</string>
+    <string name="cel_ctrl_setas">矢印</string>
+    <string name="cel_ctrl_deslizar">スワイプ</string>
+    <string name="cel_ctrl_cima">上</string>
+    <string name="cel_ctrl_baixo">下</string>
+    <string name="cel_ctrl_esquerda">左</string>
+    <string name="cel_ctrl_direita">右</string>
+    <string name="cel_ctrl_selecionar">決定</string>
 </resources>
