@@ -11,7 +11,7 @@ import android.util.Log
 import br.paulo.tvlauncher.family.Mural
 import br.paulo.tvlauncher.family.Recado
 import br.paulo.tvlauncher.network.Cenas
-import br.paulo.tvlauncher.privilege.SaudeAcesso
+import br.paulo.tvlauncher.privilege.ShellHealth
 import java.io.File
 import java.io.InputStream
 import org.json.JSONArray
@@ -208,9 +208,9 @@ object RecadoVideo {
         Mural.editar(app) { Mural.adicionar(it, Mural.Lista.RECADOS, "$quem: 🎬 " + texto.ifEmpty { app.getString(R.string.vid_mural) }) }
         val hora = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
         val acesa = app.getSystemService(android.os.PowerManager::class.java)?.isInteractive == true
-        if (Regras.podeAbrirCartao(hora, SaudeAcesso.naHome(app), acesa)) {
+        if (Regras.podeAbrirCartao(hora, ShellHealth.homeInFront(app), acesa)) {
             try {
-                app.startActivity(Intent(app, RecadoVideoActivity::class.java).putExtra(RecadoVideoActivity.EXTRA_ARQUIVO, arquivo)
+                app.startActivity(TvScreens.intent(app, TvScreens.VIDEO_MESSAGE).putExtra(TvScreens.VIDEO_MESSAGE_EXTRA_FILE, arquivo)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 return
             } catch (_: Exception) {}

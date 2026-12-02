@@ -7,6 +7,8 @@ import br.paulo.tvlauncher.privilege.PrivilegioDO
 /**
  * Liga os ganchos do :core ao que mora no :app (refatoração G, 30/11/2026): shell (GuardiaoShizuku), acessibilidade
  * (AutorizaShizukuService), Device Owner (PrivilegioDO) e protetor de tela (ProtetorTela). Chamado uma vez no LauncherApp.onCreate.
+ * Roda em todo processo, também no :migration, que não pode ler preferências antes da cópia: quem guarda um gancho
+ * não lê prefs nem sobe thread na inicialização da classe.
  */
 object CoreHooks {
     fun connect() {
@@ -70,6 +72,24 @@ object CoreHooks {
         br.paulo.tvlauncher.relay.RelayTv.remoteText = { c, texto -> br.paulo.tvlauncher.panel.PainelControle.digitar(c, texto) }
         br.paulo.tvlauncher.relay.RelayCasas.onContinue = { c, corpo, de -> br.paulo.tvlauncher.ContinuarOutraTv.receber(c, corpo, de) }
         br.paulo.tvlauncher.relay.RelayCasas.onTogether = { c, de, caminho, corpo -> br.paulo.tvlauncher.SessaoJunto.doRelay(c, de, caminho, corpo) }
+        // MCP e túnel: a Sessão junto, o relatório do Observador e o vigia do acesso moram no app.
+        br.paulo.tvlauncher.mcp.McpServidor.together = object : br.paulo.tvlauncher.mcp.McpServidor.Together {
+            override fun invite(ctx: Context, body: org.json.JSONObject?) = SessaoJunto.receberConvite(ctx, body)
+            override fun state(token: String) = SessaoJunto.estado(token)
+            // Sem "de": pelo túnel ele fica null (o relay passa a casa de origem por RelayCasas.onTogether).
+            override fun event(ctx: Context, token: String, action: String, body: org.json.JSONObject?) =
+                SessaoJunto.receberEvento(ctx, token, action, body)
+        }
+        br.paulo.tvlauncher.observer.ObserverStore.reportJson = { c, linhas -> br.paulo.tvlauncher.observer.ObserverTv.reportJson(c, linhas) }
+        br.paulo.tvlauncher.privilege.ShellHealth.report = { br.paulo.tvlauncher.privilege.SaudeAcesso.json(it) }
+        br.paulo.tvlauncher.privilege.ShellHealth.homeInFront = { br.paulo.tvlauncher.privilege.SaudeAcesso.naHome(it) }
+        // Troca de pacote (PackageMigration) para o Atualizador.
+        Atualizador.migration = object : Atualizador.Migration {
+            override fun allowed(ctx: Context, alone: Boolean) = PackageMigration.allowed(ctx, sozinho = alone)
+            override fun start(ctx: Context) = PackageMigration.start(ctx)
+            override fun installNewApk(ctx: Context, apk: java.io.File, sender: android.content.IntentSender) =
+                PackageMigration.installNewApk(ctx, apk, sender)
+        }
         // Desempenho (no :system) publica no Observador (ObserverTv.publish: caixa-preta e a batida da Sofy).
         br.paulo.tvlauncher.observer.ObserverStore.onPublish = { sinal, valor -> br.paulo.tvlauncher.observer.ObserverTv.publish(sinal, valor) }
         TvOwner.owner = object : TvOwner.Owner {

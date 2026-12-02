@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.privilege
 
 import android.content.Context
+import org.json.JSONObject
 
 /**
  * O shell próprio já funcionou alguma vez nesta TV? (refatoração G, 02/12/2026: era SaudeAcesso.shellEsperado.) Desceu
@@ -18,4 +19,10 @@ object ShellHealth {
      * painel rápido). Quem sabe é o vigia (SaudeAcesso.minutosForaShell, no :app), ligado aqui pelo CoreHooks; sem ele, 1.
      */
     @Volatile var minutesDown: (Context) -> Int = { 1 }
+
+    /** O relatório do vigia (SaudeAcesso.json, no :app) para o estado_tv do MCP. Ligado pelo CoreHooks; sem ele, null. */
+    @Volatile var report: (Context) -> JSONObject? = { null }
+
+    /** A nossa HOME está na frente agora, pelo vigia das janelas (SaudeAcesso.naHome)? Ligado pelo CoreHooks; sem ele, false. */
+    @Volatile var homeInFront: (Context) -> Boolean = { false }
 }

@@ -17,10 +17,10 @@ import br.paulo.tvlauncher.network.HistoricoRede
 import br.paulo.tvlauncher.network.UnifiCliente
 import br.paulo.tvlauncher.network.VolumeLg
 import br.paulo.tvlauncher.observer.Diagnostico
-import br.paulo.tvlauncher.observer.ObserverTv
+import br.paulo.tvlauncher.observer.ObserverStore
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.privilege.Confirmacoes
-import br.paulo.tvlauncher.privilege.SaudeAcesso
+import br.paulo.tvlauncher.privilege.ShellHealth
 import br.paulo.tvlauncher.txt
 import org.json.JSONArray
 import org.json.JSONObject
@@ -38,11 +38,7 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
     private val app = ctx.applicationContext
 
     // Versão da Play: o que a PlayPolicy tira some da lista e é recusado na chamada, como se não existisse.
-    override fun lista(): JSONArray = JSONArray().apply { todas().forEach { if (PlayPolicy.mcpToolAllowed(it.optString("name"), BuildConfig.PLAY)) put(it) } }
-
-    private fun todas(): List<JSONObject> = mutableListOf<JSONObject>().apply {   // + ferramentas das ideias grandes (McpExtras.kt)
-        for (i in 0 until LISTA.length()) add(LISTA.getJSONObject(i)); addAll(McpExtras.LISTA); addAll(McpPoder.LISTA); addAll(McpPoder2.LISTA); addAll(McpIdeias.LISTA); addAll(McpDiario.LISTA); addAll(McpCompanion.LISTA)
-    }
+    override fun lista(): JSONArray = JSONArray().apply { allTools().forEach { if (PlayPolicy.mcpToolAllowed(it.optString("name"), BuildConfig.PLAY)) put(it) } }
 
     override fun conteudo(nome: String, argumentos: JSONObject): JSONArray? =
         if (McpExtras.conhece(nome)) McpExtras.chamar(app, nome, argumentos) else null
@@ -58,7 +54,8 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
         "clima" -> clima().toString()
         "diagnostico_rede" -> diagnostico().toString()
         "historico_rede" -> HistoricoRede.json(app, argumentos.optInt("horas", 24).coerceIn(1, 168)).toString()
-        "observer" -> ObserverTv.reportJson(app, argumentos.optInt("lines", 30).coerceIn(1, 300)).toString()
+        "observer" -> (ObserverStore.reportJson(app, argumentos.optInt("lines", 30).coerceIn(1, 300))
+            ?: throw McpProtocolo.ErroFerramenta("o Observador não está ligado nesta TV")).toString()
         "aparelhos_rede" -> aparelhos().toString()
         "aparelhos_tailscale" -> if (!TunelTailscale.redeLigada(app)) throw McpProtocolo.ErroFerramenta("a opção Rede Tailscale está desligada nas Configurações da TV")
             else TunelTailscale.pares ?: throw McpProtocolo.ErroFerramenta("a lista ainda não chegou (o túnel manda a cada minuto)")
@@ -82,7 +79,7 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
             .put("tela_ligada", pm?.isInteractive ?: JSONObject.NULL)
             .put("app_na_frente", McpPoder.appNaFrente() ?: JSONObject.NULL)
             // Shell próprio e túnel no ar ou fora (e há quanto tempo), com a ação sugerida e a última manutenção da noite.
-            .put("saude", SaudeAcesso.json(app))
+            .put("saude", ShellHealth.report(app) ?: JSONObject.NULL)
             .put("volume", am?.getStreamVolume(AudioManager.STREAM_MUSIC) ?: JSONObject.NULL)
             .put("volume_max", am?.getStreamMaxVolume(AudioManager.STREAM_MUSIC) ?: JSONObject.NULL)
             .put("mudo", am?.isStreamMute(AudioManager.STREAM_MUSIC) ?: JSONObject.NULL)
@@ -162,6 +159,11 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
     }
 
     companion object {
+        /** Todas as ferramentas, antes do filtro da Play (o McpToolsGoldenTest confere nomes, textos e esquemas). */
+        fun allTools(): List<JSONObject> = mutableListOf<JSONObject>().apply {   // + ferramentas das ideias grandes (McpExtras.kt)
+            for (i in 0 until LISTA.length()) add(LISTA.getJSONObject(i)); addAll(McpExtras.LISTA); addAll(McpPoder.LISTA); addAll(McpPoder2.LISTA); addAll(McpIdeias.LISTA); addAll(McpDiario.LISTA); addAll(McpCompanion.LISTA)
+        }
+
         private fun ferramenta(nome: String, descricao: String, props: JSONObject = JSONObject(), obrigatorios: List<String> = emptyList()) =
             McpSchema.tool(nome, descricao, props, obrigatorios, readOnly = nome != "pedir_acoes" && nome != "executar_shell",
                 destructive = if (nome == "executar_shell") true else null)

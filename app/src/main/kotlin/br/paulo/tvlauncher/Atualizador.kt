@@ -5,6 +5,7 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentSender
 import android.content.pm.PackageInfo
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
@@ -68,6 +69,18 @@ object Atualizador {
     /** Uma verificação por vez. AtomicBoolean: o botão das Configurações e o relógio de 10 min podiam passar juntos
      *  pelo antigo `if (ocupado)` + `ocupado = true` e baixar o mesmo APK no mesmo arquivo ao mesmo tempo. */
     private val ocupado = java.util.concurrent.atomic.AtomicBoolean(false)
+
+    /**
+     * A troca de pacote (PackageMigration, no :app: o app antigo passa os dados e o Device Owner para tv.sofaly.launcher),
+     * ligada pelo CoreHooks. Sem ligar não há troca: o Atualizador segue como no app novo.
+     */
+    interface Migration {
+        fun allowed(ctx: Context, alone: Boolean): Boolean
+        fun start(ctx: Context): String
+        fun installNewApk(ctx: Context, apk: File, sender: IntentSender)
+    }
+    @Volatile var migration: Migration? = null
+    private const val SEM_MIGRACAO = "package migration not available"
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -165,7 +178,7 @@ object Atualizador {
         // Troca de pacote (19/11/2026, PackageMigration.kt): no app ANTIGO, um Release com o APK do app novo
         // (sofaly-launcher*.apk) não é atualização, é a mudança para tv.sofaly.launcher. Vem ANTES do "em dia" (na Sala, 20/11/2026, vinha depois e a troca nunca começava pelo MCP): a ponte
         // tem o mesmo versionCode do app novo do mesmo Release.
-        if (PackageMigration.allowed(app, sozinho = soComTelaApagada)) {
+        if (migration?.allowed(app, soComTelaApagada) == true) {
             val nomesRelease = HashSet<String>()
             val lista = json.optJSONArray("assets")
             for (i in 0 until (lista?.length() ?: 0)) nomesRelease += lista!!.getJSONObject(i).optString("name")
@@ -316,7 +329,7 @@ object Atualizador {
         val jaTem = runCatching { app.packageManager.getPackageInfo(novoPacote, PackageManager.GET_SIGNING_CERTIFICATES) }.getOrNull()
         if (jaTem != null && jaTem.longVersionCode >= codigo && mesmaChave(meu, jaTem)) {
             if (!instalar || (soComTelaApagada && telaAcesa(app))) return txt(R.string.atu_migracao_disponivel, codigo)
-            return PackageMigration.start(app)
+            return migration?.start(app) ?: SEM_MIGRACAO
         }
         val links = links(json)
         val esperado = GitHubFiles.text(links.getValue("$nomeApk.sha256")).trim().split(Regex("\\s+")).first().lowercase()
@@ -334,7 +347,7 @@ object Atualizador {
             prefs(app).edit().putLong(INSTALANDO, codigo).apply()
             val aviso = Intent(app, Resultado::class.java).setAction(ACAO_RESULTADO).putExtra(EXTRA_MIGRACAO, true)
             val pi = PendingIntent.getBroadcast(app, 0x5AF, aviso, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE)
-            PackageMigration.installNewApk(app, arquivo, pi.intentSender)
+            migration?.installNewApk(app, arquivo, pi.intentSender)
             return txt(R.string.atu_migracao_instalando, codigo)
         } finally { arquivo.delete() }
     }
@@ -427,7 +440,7 @@ object Atualizador {
             if (status == PackageInstaller.STATUS_SUCCESS && intent.getBooleanExtra(EXTRA_MIGRACAO, false)) {
                 val app = ctx.applicationContext
                 // Sem goAsync: a migração leva mais que o prazo de um broadcast; o processo segue vivo pela acessibilidade.
-                Fundo.rodar("migracao") { anotar(app, PackageMigration.start(app)) }
+                Fundo.rodar("migracao") { anotar(app, migration?.start(app) ?: SEM_MIGRACAO) }
             }
         }
     }

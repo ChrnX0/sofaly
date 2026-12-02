@@ -78,7 +78,7 @@ object ContinuarOutraTv {
         }
         pendente = c to System.currentTimeMillis()
         try {
-            app.startActivity(Intent(app, ContinuarActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            app.startActivity(TvScreens.intent(app, TvScreens.CONTINUE_SCREEN).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (_: Exception) {
             TvNotice.show(app, app.getString(R.string.cont_pergunta), "${c.titulo} · ${JuntoRegras.tempo(c.posMs)}", 30,
                 sound = true, keepIfScreenOff = true)
@@ -101,5 +101,5 @@ object ContinuarOutraTv {
     fun pendente(): JuntoRegras.Continuar? = pendente?.takeIf { System.currentTimeMillis() - it.second < 30 * 60_000L }?.first
     fun esquecer() { pendente = null }
     @androidx.annotation.VisibleForTesting
-    internal fun paraTeste(c: JuntoRegras.Continuar?) { pendente = c?.let { it to System.currentTimeMillis() } }
+    fun paraTeste(c: JuntoRegras.Continuar?) { pendente = c?.let { it to System.currentTimeMillis() } }
 }

@@ -11,8 +11,8 @@ import android.util.Log
 import br.paulo.tvlauncher.Atualizador
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.Fundo
-import br.paulo.tvlauncher.PartInstallResult
 import br.paulo.tvlauncher.Prefs
+import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.mcp.McpServidor
 import br.paulo.tvlauncher.mcp.TunelTailscale
 import br.paulo.tvlauncher.player.SubtitleEngines
@@ -60,7 +60,7 @@ object PartsInstall {
         for (p in Parts.ALL) prefs(ctx).getString("estado_$p", null)?.let { put(p, it) }
     }
 
-    internal fun note(ctx: Context, part: String, text: String) {
+    fun note(ctx: Context, part: String, text: String) {
         Log.i(TAG, "$part: $text")
         prefs(ctx).edit().putString("estado_$part", "${java.text.SimpleDateFormat("dd/MM HH:mm", java.util.Locale.ROOT).format(java.util.Date())} $text").apply()
     }
@@ -112,7 +112,7 @@ object PartsInstall {
 
     /**
      * Acrescenta [arquivos] (os APKs de UMA parte, mesma versão e chave do app instalado; o Android confere) sem mexer no
-     * resto. O resultado chega em [PartInstallResult].
+     * resto. O resultado chega no PartInstallResult (no :app, pelo nome: TvScreens.PART_INSTALL_RECEIVER).
      */
     fun commitInherit(app: Context, part: String, arquivos: List<File>) {
         val instalador = app.packageManager.packageInstaller
@@ -132,7 +132,7 @@ object PartsInstall {
                 try { sessao.abandon() } catch (_: Exception) {}
                 throw e
             }
-            val aviso = Intent(app, PartInstallResult::class.java).setAction(ACTION).putExtra(EXTRA_PART, part)
+            val aviso = TvScreens.intent(app, TvScreens.PART_INSTALL_RECEIVER).setAction(ACTION).putExtra(EXTRA_PART, part)
             val pi = PendingIntent.getBroadcast(app, id, aviso, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE)
             sessao.commit(pi.intentSender)
         }

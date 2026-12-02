@@ -33,7 +33,10 @@ class CoreHooksWiringTest {
             // Catálogo de falhas no :ui: os sinais de shell, túnel e backup noturno.
             "FalhasTv.appSignals =",
             // Minutos com o shell fora, para o aviso que o painel rápido (no :ui) abre.
-            "ShellHealth.minutesDown =")
+            "ShellHealth.minutesDown =",
+            // MCP e túnel: Sessão junto, relatório do Observador, vigia do acesso e a troca de pacote do Atualizador.
+            "McpServidor.together =", "ObserverStore.reportJson =", "ShellHealth.report =", "ShellHealth.homeInFront =",
+            "Atualizador.migration =")
         for (g in ganchos) assertTrue("CoreHooks liga $g", hooks.contains(g))
     }
 

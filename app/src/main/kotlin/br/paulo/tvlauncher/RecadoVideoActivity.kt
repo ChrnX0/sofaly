@@ -9,7 +9,7 @@ import android.os.Bundle
  * assiste no nosso player; na lista, cada linha tem quem mandou, quando e o recado.
  */
 class RecadoVideoActivity : Activity() {
-    companion object { const val EXTRA_ARQUIVO = "arquivo" }
+    companion object { const val EXTRA_ARQUIVO = TvScreens.VIDEO_MESSAGE_EXTRA_FILE }
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
