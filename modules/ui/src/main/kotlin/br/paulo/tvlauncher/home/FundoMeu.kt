@@ -17,6 +17,7 @@ import br.paulo.tvlauncher.settings.CorDoFundo
 import br.paulo.tvlauncher.settings.Tema
 import java.io.File
 import br.paulo.tvlauncher.image.Images
+import br.paulo.tvlauncher.image.SampleSize
 
 /**
  * O fundo do tema "Meu fundo" ([Tema.MEU], [FundoMeuRegras]): foto, GIF ou vídeo escolhido pela pessoa.
@@ -74,14 +75,13 @@ class FundoMeu(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Unit, e
                     }
                     // Reduzido ao tamanho da tela, como a foto: um GIF 4K inteiro não cabe na HOME de uma TV de 32 bits.
                     Images.decodeDrawable("home/FundoMeu", ImageDecoder.createSource(f)) { dec, info, _ ->
-                        dec.setTargetSampleSize(FundoMeuRegras.amostragem(info.size.width, info.size.height, dm.widthPixels, dm.heightPixels))
+                        dec.setTargetSampleSize(FundoMeuRegras.amostragem(info.size.width, info.size.height, FundoMeuRegras.alvo(dm.widthPixels), FundoMeuRegras.alvoAlt(dm.heightPixels)))
                     }
                 } else {
-                    val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-                    Images.decodeFile("home/FundoMeu", f.path, o)
-                    val bmp = Images.decodeFile("home/FundoMeu", f.path, BitmapFactory.Options().apply {
-                        inSampleSize = FundoMeuRegras.amostragem(o.outWidth, o.outHeight, dm.widthPixels, dm.heightPixels)
-                    })
+                    // No máximo 1920x1080, e ENCOLHIDO até esse tamanho (exactTarget): uma foto 2560x1440 ficava inteira na
+                    // memória (14 MB, Sala 02/12/2026) porque a metade dela (1280x720) já não cobria a tela.
+                    val bmp = Images.decodeSized("home/FundoMeu", f.path, SampleSize.Mode.BOTH_SIDES_HALF,
+                        FundoMeuRegras.alvo(dm.widthPixels), FundoMeuRegras.alvoAlt(dm.heightPixels), exactTarget = true)
                     if (guardaCor) bmp?.let { runCatching { CorDoFundo.guardar(app, it) } }
                     bmp?.let { android.graphics.drawable.BitmapDrawable(resources, it) }
                 }
