@@ -152,4 +152,46 @@ object Ssdp {
 
     /** uuid estável para esta TV (o Windows não duplica o ícone a cada religada), derivado do id curto da TV. */
     fun uuid(idTv: String): String = java.util.UUID.nameUUIDFromBytes("onetv-unidade-$idTv".toByteArray()).toString()
+
+    /**
+     * A busca pode ser respondida para esta origem? A resposta vai para o endereço de origem, que pode ser forjado
+     * (02/12/2026): só IPv4 da rede de casa, e nunca o endereço da própria rede, o de broadcast dela nem o IP da
+     * própria TV (com a origem no broadcast as respostas iam para todos os aparelhos da casa).
+     */
+    fun origemAceita(minha: ByteArray, origem: ByteArray, prefixo: Int): Boolean {
+        if (minha.size != 4 || origem.size != 4 || prefixo !in 1..32) return false
+        if (!ChecagensPainel.mesmaRede(minha, origem, prefixo)) return false
+        val a = java.nio.ByteBuffer.wrap(minha).int
+        val b = java.nio.ByteBuffer.wrap(origem).int
+        if (a == b) return false
+        if (prefixo >= 31) return true   // /31 e /32 não têm endereço de rede nem de broadcast
+        val host = (-1L shl (32 - prefixo)).toInt().inv()
+        val parteHost = b and host
+        return parteHost != 0 && parteHost != host
+    }
+
+    /**
+     * Limite das respostas a buscas (02/12/2026). Antes a chave era ip:porta, e uma origem forjada com uma porta nova
+     * a cada pacote contava como origem nova. Agora: uma rajada por IP a cada [porIpMs], no máximo [porSegundo]
+     * rajadas por segundo no total, e quando o mapa enche sai o IP mais antigo (antes o mapa inteiro era zerado).
+     * Sem Android, para os testes JVM (SsdpTest).
+     */
+    class Limite(private val porIpMs: Long = 1000, private val porSegundo: Int = 20, private val maxIps: Int = 256) {
+        private val ultimo = object : LinkedHashMap<String, Long>(16, 0.75f, true) {
+            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Long>?) = size > maxIps
+        }
+        private var janela = 0L
+        private var naJanela = 0
+
+        /** true = pode responder a esta origem agora (e conta a resposta). */
+        fun pode(ip: String, agora: Long): Boolean {
+            val antes = ultimo[ip]
+            if (antes != null && agora - antes in 0 until porIpMs) return false
+            if (agora - janela !in 0 until 1000) { janela = agora; naJanela = 0 }
+            if (naJanela >= porSegundo) return false
+            naJanela++
+            ultimo[ip] = agora
+            return true
+        }
+    }
 }

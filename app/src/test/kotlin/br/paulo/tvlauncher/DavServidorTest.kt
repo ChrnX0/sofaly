@@ -283,6 +283,21 @@ class DavServidorTest {
         fora.deleteRecursively()
     }
 
+    /** Nome fora do XML 1.0 (U+FFFF): não se cria pela unidade de rede, não entra na listagem, mas o antigo ainda se apaga. */
+    @Test fun nomeForaDoXmlNaoSeCriaMasOAntigoSeApaga() {
+        assertEquals(400, pedir("PUT", "/dav/Download/novo%EF%BF%BF.txt", corpo = "x".toByteArray()).codigo)
+        assertEquals(400, pedir("MKCOL", "/dav/Download/pasta%EF%BF%BE").codigo)
+        assertEquals(400, pedir("MOVE", "/dav/Download/ola.txt", mapOf("Destination" to "http://tv:8444/dav/Download/ola%EF%BF%BF.txt")).codigo)
+        assertTrue(File(raiz, "Download/ola.txt").exists())
+        val nome = "antigo\uFFFF.txt"
+        runCatching { File(raiz, "Download/$nome").writeText("x") }
+        org.junit.Assume.assumeTrue("o sistema de arquivos daqui não guarda U+FFFF", File(raiz, "Download").list()!!.contains(nome))
+        val r = pedir("PROPFIND", "/dav/Download/", mapOf("Depth" to "1"))
+        assertEquals(207, r.codigo); assertFalse(r.texto, "antigo" in r.texto)
+        assertEquals(204, pedir("DELETE", "/dav/Download/antigo%EF%BF%BF.txt").codigo)
+        assertFalse(File(raiz, "Download/$nome").exists())
+    }
+
     @Test fun pastasDoSistemaNaoSeApagam() {
         assertEquals(403, pedir("DELETE", "/dav/Download").codigo)
         assertEquals(403, pedir("DELETE", "/dav/").codigo)

@@ -35,6 +35,7 @@ class MtpIpTest {
     private lateinit var raiz: File
     private lateinit var ss: ServerSocket
     private lateinit var servico: MtpServico
+    private lateinit var loja: MtpLoja
     private val pedidos = ArrayList<String>()
     @Volatile private var deixa = true
     private val ap = Mtp.Aparelho("Sala de teste", "One TV", "1", "abc", ByteArray(16) { it.toByte() }, byteArrayOf(0, 0, 1, 0, 9))
@@ -45,7 +46,8 @@ class MtpIpTest {
         raiz = pasta
         PainelArquivos.raizTeste = raiz
         ss = ServerSocket(porta, 16, InetAddress.getLoopbackAddress())
-        servico = MtpServico(ss, ap, MtpLoja({ listOf(MtpArmazem.interno()) + pendrives }) {}, { true }, { id, nome, _ -> synchronized(pedidos) { pedidos.add("$id $nome") }; deixa })
+        loja = MtpLoja({ listOf(MtpArmazem.interno()) + pendrives }) {}
+        servico = MtpServico(ss, ap, loja, { true }, { id, nome, _ -> synchronized(pedidos) { pedidos.add("$id $nome") }; deixa })
         Thread { servico.rodar() }.apply { isDaemon = true }.start()
     }
 
@@ -61,7 +63,7 @@ class MtpIpTest {
     @After fun depois() { servico.parar(); PainelArquivos.raizTeste = null; raiz.deleteRecursively() }
 
     /** O computador de teste: conexão de comandos + de eventos, e uma função por tipo de conversa. */
-    private inner class Pc {
+    private inner class Pc(private val idPc: Byte = 7) {
         val c = Socket(InetAddress.getLoopbackAddress(), ss.localPort)
         val e: InputStream = c.getInputStream()
         val s: OutputStream = c.getOutputStream()
@@ -70,7 +72,7 @@ class MtpIpTest {
         var numero = 0
 
         fun entrar(): Int {
-            val w = Mtp.Escritor().cru(ByteArray(16) { 7 })
+            val w = Mtp.Escritor().cru(ByteArray(16) { idPc })
             "PC de teste".forEach { w.u16(it.code) }
             PtpIp.escrever(s, PtpIp.INICIO_COMANDO, w.u16(0).u32(0x10000).bytes()); s.flush()
             val (t, b) = PtpIp.ler(e)
@@ -192,6 +194,50 @@ class MtpIpTest {
         pc.fechar(); pen.deleteRecursively()
     }
 
+    @Test fun pastasPadraoNoPendriveSeApagamERenomeiam() {
+        // Só na memória interna "Movies", "Download"... são do Android; num pendrive são pastas como outras (02/12/2026).
+        val pen = Files.createTempDirectory("pen").toFile()
+        File(pen, "Movies").mkdir(); File(pen, "Movies/f.mkv").writeText("x"); File(pen, "Download").mkdir()
+        try {
+            val a = MtpArmazem(MtpArmazem.idDoPendrive(1), "Pendrive", "8991-1F25", true) { pen }
+            pendrives.add(a)
+            val pc = Pc(); pc.entrar(); pc.op(Mtp.OP_ABRIR_SESSAO, 1)
+            fun noPen(nome: String) = Mtp.Leitor(pc.op(Mtp.OP_HANDLES, a.id, 0, Mtp.TODOS).third).let { l -> List(l.u32()) { l.u32() } }
+                .first { pc.nome(it) == nome }
+            assertEquals(Mtp.OK, pc.op(Mtp.OP_APAGAR, noPen("Movies")).first)
+            assertFalse(File(pen, "Movies").exists())
+            assertEquals(Mtp.OK, pc.op(Mtp.OP_MUDAR_PROP, noPen("Download"), Mtp.P_ARQUIVO, mandar = Mtp.Escritor().texto("Baixados").bytes()).first)
+            assertTrue(File(pen, "Baixados").isDirectory)
+            // na memória interna continua protegida
+            assertEquals(Mtp.NEGADO, pc.op(Mtp.OP_APAGAR, pc.achar(Mtp.TODOS, "Movies")).first)
+            assertTrue(File(raiz, "Movies").isDirectory)
+            pc.fechar()
+        } finally { pen.deleteRecursively() }
+    }
+
+    @Test fun handlesRecomecamQuandoAUltimaSessaoFecha() {
+        val pc = Pc(); pc.entrar(); pc.op(Mtp.OP_ABRIR_SESSAO, 1)
+        val d = pc.achar(Mtp.TODOS, "Download")
+        pc.handles(d)
+        assertTrue(loja.handlesGuardados() > 0)
+        // dois computadores: um sair não mexe nos handles do outro
+        val outro = Pc(8); outro.entrar(); outro.op(Mtp.OP_ABRIR_SESSAO, 1)
+        outro.fechar()
+        val ate0 = System.currentTimeMillis() + 2000
+        while (System.currentTimeMillis() < ate0 && pedidos.size < 2) Thread.sleep(20)
+        Thread.sleep(200)
+        assertEquals(Mtp.OK, pc.op(Mtp.OP_INFO_OBJETO, d).first)
+        pc.fechar()
+        val ate = System.currentTimeMillis() + 3000
+        while (System.currentTimeMillis() < ate && loja.handlesGuardados() > 0) Thread.sleep(20)
+        assertEquals(0, loja.handlesGuardados())
+        // sessão nova: o handle velho não vale mais (nem aponta para outro arquivo); listar dá números novos
+        val pc2 = Pc(); pc2.entrar(); pc2.op(Mtp.OP_ABRIR_SESSAO, 1)
+        assertEquals(Mtp.HANDLE_INVALIDO, pc2.op(Mtp.OP_INFO_OBJETO, d).first)
+        assertEquals("Download", pc2.nome(pc2.achar(Mtp.TODOS, "Download")))
+        pc2.fechar()
+    }
+
     @Test fun iconeDaMarcaVaiComoPropriedadeDoAparelho() {
         val pc = Pc(); pc.entrar(); pc.op(Mtp.OP_ABRIR_SESSAO, 1)
         val v = pc.op(Mtp.OP_VALOR_PROP_APARELHO, Mtp.PA_ICONE)
@@ -277,6 +323,31 @@ class MtpIpTest {
         Thread.sleep(200)
         assertFalse(File(raiz, "Download/curto.bin").exists())
         assertFalse(File(raiz, "Download").list()!!.any { it.endsWith(".parcial") && it != ".oculto.parcial" })
+    }
+
+    /**
+     * Nome fora do XML 1.0 (U+FFFF) que JÁ está no disco (outro app, pendrive): o MTP mostra, move e apaga (revisor
+     * 02/12/2026: sumia de tudo e só saía pela própria TV). Criar ou renomear PARA um nome assim continua recusado.
+     */
+    @Test fun nomeAntigoForaDoXmlApareceEApaga() {
+        val nome = "antigo\uFFFF.txt"
+        val f = File(raiz, "Download/$nome")
+        runCatching { f.writeText("x") }
+        org.junit.Assume.assumeTrue("o sistema de arquivos daqui não guarda U+FFFF", File(raiz, "Download").list()!!.contains(nome))
+        val pc = Pc(); pc.entrar(); pc.op(Mtp.OP_ABRIR_SESSAO, 1)
+        val d = pc.achar(Mtp.TODOS, "Download")
+        val h = pc.achar(d, nome)
+        // não cria nem renomeia para nome fora do XML
+        assertEquals(Mtp.NEGADO, pc.op(Mtp.OP_MANDAR_INFO, Mtp.ARMAZEM, d, mandar = infoPara("novo\uFFFF.txt", 1)).first)
+        assertEquals(Mtp.NEGADO, pc.op(Mtp.OP_MUDAR_PROP, pc.achar(d, "ola.txt"), Mtp.P_ARQUIVO, mandar = Mtp.Escritor().texto("ola\uFFFE.txt").bytes()).first)
+        // mudar de pasta com o mesmo nome vale
+        val movies = pc.achar(Mtp.TODOS, "Movies")
+        assertEquals(Mtp.OK, pc.op(Mtp.OP_MOVER, h, Mtp.ARMAZEM, movies).first)
+        assertTrue(File(raiz, "Movies/$nome").isFile)
+        // e apagar
+        assertEquals(Mtp.OK, pc.op(Mtp.OP_APAGAR, pc.achar(movies, nome)).first)
+        assertFalse(File(raiz, "Movies/$nome").exists())
+        pc.fechar()
     }
 
     @Test fun linkSimbolicoParaForaNaoAparece() {
