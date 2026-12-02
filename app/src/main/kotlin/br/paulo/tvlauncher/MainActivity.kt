@@ -2791,19 +2791,7 @@ class MainActivity : Activity() {
                     if (mudou) atualizarCruz()
                     // Guarda o que o topo mostra: a previsão aberta por voz ("Boletim do Tempo") e o protetor de tela
                     // (ProtetorTela.kt, sem rede própria) não passam por aqui e leem isto.
-                    getSharedPreferences(Prefs.CLIMA, MODE_PRIVATE).edit()
-                        .putInt("temp", r.temp).putBoolean("chovendo", r.chovendo).putBoolean("chuva_agora", r.chuvaAgora)
-                        .putInt("codigo", r.codigo).putBoolean("eDia", r.eDia)
-                        .putInt("umidade", r.umidade ?: -1).putInt("chuva", r.chuvaHoje)
-                        .putInt("max", r.max).putInt("min", r.min)   // máxima e mínima de hoje: a barra do protetor mostra
-                        .apply { r.amanha?.let { (aMax, aMin, aCod, aChuva) ->   // previsão de amanhã: a barra do protetor
-                            putInt("amanha_max", aMax).putInt("amanha_min", aMin).putInt("amanha_codigo", aCod).putInt("amanha_chuva", aChuva) } }
-                        .putFloat("lat", r.ponto.lat.toFloat()).putFloat("lon", r.ponto.lon.toFloat())
-                        .putInt("max", r.max).putInt("min", r.min).putString("linha", r.linha)
-                        .putInt("chance", if (r.chovendo) -1 else r.picoChuva)   // a chance curta da linha (mostrarChance)
-                        .putString("horas", r.horas)   // próximas horas: o céu da noite confere se estará limpo
-                        .putString("idioma", idiomaAtual())   // a linha é texto pronto nesse idioma
-                        .putLong("em", System.currentTimeMillis()).apply()
+                    br.paulo.tvlauncher.weather.SavedWeather.save(this, r, idiomaAtual())
                     // Depois de salvar: "Com o tempo" lê a cena do clima salvo (StripBackground.savedInput), a entrada
                     // única da HOME, do descanso, do vidro e do painel; antes de salvar ele veria o clima anterior.
                     atualizarFundo()
