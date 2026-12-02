@@ -14,7 +14,7 @@ import br.paulo.tvlauncher.home.SofalyWordmark
 import br.paulo.tvlauncher.observer.MedidasTv
 import br.paulo.tvlauncher.observer.Recursos
 import br.paulo.tvlauncher.panel.PainelArmazem
-import br.paulo.tvlauncher.privilege.SaudeAcesso
+import br.paulo.tvlauncher.privilege.ShellHealth
 import br.paulo.tvlauncher.privilege.VirarDono
 import br.paulo.tvlauncher.settings.Extras
 
@@ -144,14 +144,14 @@ class BoasVindasActivity : Activity() {
                 Extras.definir(this, Extras.Chave.MODO_SIMPLES, true); montar()
             })
         }
-        if (UsoTv.ofereceTecnico(uso) && TvAccessibility.on && !SaudeAcesso.shellEsperado(this)) {
+        if (UsoTv.ofereceTecnico(uso) && TvAccessibility.on && !ShellHealth.expected(this)) {
             if (!opcoesDevLigadas()) lista.addView(linha(getString(R.string.bv_dev), getString(R.string.bv_dev_det)) {
                 abrir(Intent(Settings.ACTION_DEVICE_INFO_SETTINGS))
             }) else lista.addView(linha(getString(R.string.bv_parear), getString(R.string.bv_parear_det)) {
                 TvShell.startPairing(this)
             })
         }
-        if (UsoTv.ofereceTecnico(uso) && SaudeAcesso.shellEsperado(this) && !TvOwner.isOwner(this))
+        if (UsoTv.ofereceTecnico(uso) && ShellHealth.expected(this) && !TvOwner.isOwner(this))
             lista.addView(linha(getString(R.string.bv_dono), getString(R.string.bv_dono_det)) {
                 VirarDono.perguntar(this, { t -> AvisoTv.rapido(this, getString(R.string.bv_titulo), t, 4) }) { if (!isFinishing && !isDestroyed) montar() }
             })

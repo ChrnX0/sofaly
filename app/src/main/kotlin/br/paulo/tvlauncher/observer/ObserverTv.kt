@@ -42,6 +42,12 @@ object ObserverTv {
     private val judging = AtomicBoolean(false)
     private val active = LinkedHashSet<ObserverCore.Kind>()
 
+    /**
+     * Como está a compilação AOT desta versão, para o contexto da HOME lenta (CompilarAot.estado, no :app: a biblioteca
+     * profileinstaller só existe lá). Ligado no CoreHooks; sem ligar (testes JVM): "unknown", como quando a leitura falha.
+     */
+    @Volatile var aotState: (Context) -> String = { "unknown" }
+
     /** LauncherApp, só no processo principal. Idempotente. */
     fun start(ctx: Context) {
         if (app != null) return
@@ -623,7 +629,7 @@ object ObserverTv {
             .put("native_heap_mb", android.os.Debug.getNativeHeapAllocatedSize() / 1_048_576)
             .put("recent_events", org.json.JSONArray(antes.takeLast(10).map { it.key }))
             .put("version", br.paulo.tvlauncher.BuildConfig.VERSION_CODE)
-            .put("aot", runCatching { br.paulo.tvlauncher.privilege.CompilarAot.estado(ctx) }.getOrDefault("unknown"))
+            .put("aot", runCatching { aotState(ctx) }.getOrDefault("unknown"))
             // #714 (30/11/2026): como foi a rodada de 600 quadros e o que esteve na tela antes (mundos e telas, com ms).
             .put("round", DesempenhoTv.ultimaRodada)
             .put("trail", ScreenTrail.texto())

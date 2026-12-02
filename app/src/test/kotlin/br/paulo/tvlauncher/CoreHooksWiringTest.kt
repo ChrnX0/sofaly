@@ -34,6 +34,8 @@ class CoreHooksWiringTest {
             "ShellHealth.minutesDown =",
             // MCP e túnel: relatório do Observador, vigia do acesso e a troca de pacote do Atualizador.
             "ObserverStore.reportJson =", "ShellHealth.report =", "ShellHealth.homeInFront =",
+            // O estado da compilação AOT (biblioteca profileinstaller, só no :app) para o Observador.
+            "ObserverTv.aotState =",
             "Atualizador.migration =",
             // Configurações no :ui: os empréstimos do shell e do dono e a HOME parada.
             "SettingsHost.host =",

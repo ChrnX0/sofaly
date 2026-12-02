@@ -65,6 +65,8 @@ object CoreHooks {
         br.paulo.tvlauncher.relay.RelayCasas.onTogether = { c, de, caminho, corpo -> br.paulo.tvlauncher.SessaoJunto.doRelay(c, de, caminho, corpo) }
         // MCP e túnel: o relatório do Observador e o vigia do acesso moram no app.
         br.paulo.tvlauncher.observer.ObserverStore.reportJson = { c, linhas -> br.paulo.tvlauncher.observer.ObserverTv.reportJson(c, linhas) }
+        // O estado da compilação AOT (CompilarAot, preso à biblioteca profileinstaller) no contexto da HOME lenta.
+        br.paulo.tvlauncher.observer.ObserverTv.aotState = { br.paulo.tvlauncher.privilege.CompilarAot.estado(it) }
         br.paulo.tvlauncher.privilege.ShellHealth.report = { br.paulo.tvlauncher.privilege.SaudeAcesso.json(it) }
         br.paulo.tvlauncher.privilege.ShellHealth.homeInFront = { br.paulo.tvlauncher.privilege.SaudeAcesso.naHome(it) }
         // Troca de pacote (PackageMigration) para o Atualizador.

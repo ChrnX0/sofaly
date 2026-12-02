@@ -8,6 +8,7 @@ import android.graphics.Rect
 import android.util.Log
 import android.view.accessibility.AccessibilityNodeInfo
 import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.TvScreensaver
 import br.paulo.tvlauncher.alarm.NaoPerturbe
 import java.util.Calendar
@@ -29,21 +30,22 @@ object SofyScreenCheckTv {
     private const val PREFS = "sofy_repair"
     /**
      * As telas, na ordem: uma por noite, em uma semana e meia passa por todas e começa de novo. São telas que só leem
-     * (abrir não muda nada na casa): nada que grave, toque som ou mexa em outro app.
+     * (abrir não muda nada na casa): nada que grave, toque som ou mexa em outro app. Cada uma pelo nome da classe (o
+     * mesmo que a janela da frente informa); as que ainda moram no :app (despertador, jogos, podcasts) vêm do TvScreens.
      */
-    private val TELAS: List<Pair<String, Class<*>>> = listOf(
-        "previsao" to br.paulo.tvlauncher.PrevisaoActivity::class.java,
-        "agenda" to br.paulo.tvlauncher.CalendarioActivity::class.java,
-        "despertador" to br.paulo.tvlauncher.AlarmesActivity::class.java,
-        "config" to br.paulo.tvlauncher.ConfigLauncherActivity::class.java,
-        "jogos" to br.paulo.tvlauncher.JogosActivity::class.java,
-        "podcasts" to br.paulo.tvlauncher.PodcastsActivity::class.java,
-        "filmes" to br.paulo.tvlauncher.FilmesActivity::class.java,
-        "series" to br.paulo.tvlauncher.SeriesActivity::class.java,
-        "diagnostico" to br.paulo.tvlauncher.DiagnosticoActivity::class.java,
-        "armazenamento" to br.paulo.tvlauncher.StorageActivity::class.java,
-        "ajuda" to br.paulo.tvlauncher.AjudaActivity::class.java,
-        "sobre" to br.paulo.tvlauncher.AboutActivity::class.java,
+    private val TELAS: List<Pair<String, String>> = listOf(
+        "previsao" to br.paulo.tvlauncher.PrevisaoActivity::class.java.name,
+        "agenda" to br.paulo.tvlauncher.CalendarioActivity::class.java.name,
+        "despertador" to TvScreens.className(TvScreens.ALARMS),
+        "config" to br.paulo.tvlauncher.ConfigLauncherActivity::class.java.name,
+        "jogos" to TvScreens.className(TvScreens.GAMES),
+        "podcasts" to TvScreens.className(TvScreens.PODCASTS),
+        "filmes" to br.paulo.tvlauncher.FilmesActivity::class.java.name,
+        "series" to br.paulo.tvlauncher.SeriesActivity::class.java.name,
+        "diagnostico" to br.paulo.tvlauncher.DiagnosticoActivity::class.java.name,
+        "armazenamento" to br.paulo.tvlauncher.StorageActivity::class.java.name,
+        "ajuda" to br.paulo.tvlauncher.AjudaActivity::class.java.name,
+        "sobre" to br.paulo.tvlauncher.AboutActivity::class.java.name,
     )
     private const val ESPERA_MS = 2_500L
     /** Quanto esperar uma tela aberta (ou a nossa HOME) aparecer na frente. */
@@ -105,12 +107,12 @@ object SofyScreenCheckTv {
     /** Há uma conferência de telas rodando agora (CompilarAot não reinicia o processo no meio dela). */
     fun ocupado() = emRodada.get()
 
-    private fun rodada(app: Context, s: AccessibilityService, lista: List<Pair<String, Class<*>>>) {
+    private fun rodada(app: Context, s: AccessibilityService, lista: List<Pair<String, String>>) {
         if (!emRodada.compareAndSet(false, true)) { Log.w(TAG, "outra conferência já está rodando: pulei"); return }
         try { rodada0(app, s, lista) } finally { emRodada.set(false) }
     }
 
-    private fun rodada0(app: Context, s: AccessibilityService, lista: List<Pair<String, Class<*>>>) {
+    private fun rodada0(app: Context, s: AccessibilityService, lista: List<Pair<String, String>>) {
         val pm = app.getSystemService(android.os.PowerManager::class.java)
         val acendi = pm?.isInteractive == false
         val inicio = android.os.SystemClock.elapsedRealtime()
@@ -186,7 +188,7 @@ object SofyScreenCheckTv {
 
     /** Acende a tela pela tela invisível das rotinas (o mesmo caminho do despertador) e espera ela acender. */
     private fun acender(app: Context, pm: android.os.PowerManager?): Boolean {
-        runCatching { app.startActivity(Intent(app, br.paulo.tvlauncher.RotinaAcordarActivity::class.java)
+        runCatching { app.startActivity(TvScreens.intent(app, TvScreens.WAKE_ROUTINE)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)) }.onFailure { return false }
         val limite = android.os.SystemClock.elapsedRealtime() + ACENDER_MS
         while (android.os.SystemClock.elapsedRealtime() < limite) {
@@ -220,7 +222,7 @@ object SofyScreenCheckTv {
      * demorava a abrir a leitura pegava a barra da HOME (relógio, clima e "Assistir, TV…" lidos como texto encavalado).
      * Lê duas vezes e só fica o defeito que aparece nas duas: tela ainda carregando não é defeito.
      */
-    private fun ler(app: Context, s: AccessibilityService, nome: String, classe: Class<*>,
+    private fun ler(app: Context, s: AccessibilityService, nome: String, classe: String,
                     motivos: MutableList<String>): SofyScreenCheck.Tela? {
         // Espera a tela pedida ficar NA FRENTE antes de contar o tempo de carregar (27/11/2026: a 1ª rodada real leu 2
         // e a 2ª 3 de 10, porque o HOME do Google, que tem prioridade, vinha por cima e a nossa HOME voltava atrás dele).
@@ -241,7 +243,7 @@ object SofyScreenCheckTv {
         return segunda.copy(confirmados = ficam)
     }
 
-    private fun lerAgora(app: Context, s: AccessibilityService, nome: String, classe: Class<*>,
+    private fun lerAgora(app: Context, s: AccessibilityService, nome: String, classe: String,
                          motivos: MutableList<String>): SofyScreenCheck.Tela? {
         // O protetor por cima (abriu no meio da rodada): a árvore seria a dele, não a da tela. Não é defeito da tela.
         if (TvScreensaver.isOpen()) {
@@ -252,7 +254,7 @@ object SofyScreenCheckTv {
         }
         val frente = br.paulo.tvlauncher.privilege.JanelaNaFrente.classe
         val raiz = raizDoApp(s, app.packageName)
-        if (raiz == null || raiz.packageName?.toString() != app.packageName || frente != classe.name) {
+        if (raiz == null || raiz.packageName?.toString() != app.packageName || frente != classe) {
             Log.w(TAG, "$nome: não deu para ler (janela ${raiz?.packageName ?: "nenhuma"}, na frente $frente)")
             motivos += "$nome: janela ${raiz?.packageName ?: "nenhuma"}, na frente ${curto(frente)}"
             return null
@@ -314,13 +316,13 @@ object SofyScreenCheckTv {
      * Abre a tela e espera ela ser a da frente (até [FRENTE_MS]); se outra janela tomou a frente, abre de novo uma vez.
      * Esperar o sinal da frente, e não um tempo fixo, é o que separa "a tela abriu" de "a HOME ainda estava voltando".
      */
-    private fun abrirEsperando(app: Context, classe: Class<*>): Boolean {
+    private fun abrirEsperando(app: Context, classe: String): Boolean {
         repeat(2) {
-            app.startActivity(Intent(app, classe).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            if (esperarFrente(FRENTE_MS) { it == classe.name }) {
+            app.startActivity(Intent().setClassName(app, classe).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            if (esperarFrente(FRENTE_MS) { it == classe }) {
                 // Fica na frente por meio segundo? (a nossa HOME voltando atrasada ainda pode passar por cima)
                 Thread.sleep(500)
-                if (br.paulo.tvlauncher.privilege.JanelaNaFrente.classe == classe.name) return true
+                if (br.paulo.tvlauncher.privilege.JanelaNaFrente.classe == classe) return true
             }
         }
         return false
@@ -342,7 +344,7 @@ object SofyScreenCheckTv {
      * sistema só se o VOLTAR não bastou.
      */
     private fun voltar(s: AccessibilityService) {
-        val home = br.paulo.tvlauncher.MainActivity::class.java.name
+        val home = TvScreens.className(TvScreens.MAIN)
         runCatching { s.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK) }
         if (esperarFrente(VOLTAR_MS) { it == home }) return
         runCatching { s.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME) }
