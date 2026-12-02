@@ -46,8 +46,6 @@ object CoreHooks {
         br.paulo.tvlauncher.Gatilhos.onTvOn = { br.paulo.tvlauncher.CuidarDeLongeTv.tvLigou(it) }
         // Cuidar de longe (no :ui): a foto da tela para o pedido de ajuda vem do controle do painel.
         br.paulo.tvlauncher.CuidarDeLongeTv.screenPhoto = { br.paulo.tvlauncher.panel.PainelControle.foto().first }
-        // Registro de casos da Sofy (no :system): caso novo vira foto da rede de Sofys (SofyFleetTv, no :app).
-        br.paulo.tvlauncher.observer.SofyRepairTv.onNewCase = { c, chave -> br.paulo.tvlauncher.observer.SofyFleetTv.snapshot(c, chave) }
         // Loja curada (no :ui) instala pelo mesmo caminho do painel (PainelApps.instalar: dono, shell ou regra da Play).
         br.paulo.tvlauncher.player.LojaCurada.install = { c, entrada, tamanho ->
             br.paulo.tvlauncher.PainelApps.instalar(c, entrada, tamanho).let { br.paulo.tvlauncher.player.LojaCurada.Installed(it.versao, it.motivo) }

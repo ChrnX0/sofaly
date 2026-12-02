@@ -581,12 +581,8 @@ class BuscaActivity : Activity() {
         /** Origem dos pedidos que a busca faz (3.11), como "painel" na caixa do celular. */
         const val ORIGEM = "busca"
 
-        /** A busca do Google TV (katniss) não é app de tela inicial: entra na lista de instalados à parte. */
-        fun temGoogleTv(ctx: android.content.Context): Boolean =
-            runCatching { ctx.packageManager.getPackageInfo(BuscaOutrosApps.PACOTE_GOOGLE_TV, 0); true }.getOrDefault(false)
-
         fun comGoogleTv(ctx: android.content.Context, apps: Set<String>): Set<String> =
-            if (temGoogleTv(ctx)) apps + BuscaOutrosApps.PACOTE_GOOGLE_TV else apps
+            if (br.paulo.tvlauncher.search.GoogleTvSearch.installed(ctx)) apps + BuscaOutrosApps.PACOTE_GOOGLE_TV else apps
 
         /** Abre a busca do app do [p] (ação e extra do pedido, pacote fixo). false se o app não atende. */
         fun procurarEm(ctx: android.content.Context, p: BuscaOutrosApps.Pedido): Boolean {

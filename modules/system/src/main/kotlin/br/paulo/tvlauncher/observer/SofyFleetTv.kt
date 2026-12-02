@@ -9,12 +9,12 @@ import android.os.Build
 import android.os.Environment
 import android.os.StatFs
 import android.os.SystemClock
-import br.paulo.tvlauncher.BuscaActivity
 import br.paulo.tvlauncher.BuildConfig
 import org.json.JSONObject
 import java.io.File
 import java.security.SecureRandom
 import java.util.Calendar
+import br.paulo.tvlauncher.search.GoogleTvSearch
 
 /**
  * A parte Android da rede de Sofys ([SofyFleet], servidor em server/api/src/fleet.js). Uma vez por dia, só com
@@ -103,7 +103,7 @@ object SofyFleetTv {
     private fun device(app: Context): SofyFleet.Device {
         val mem = ActivityManager.MemoryInfo().also { (app.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(it) }
         val disk = runCatching { StatFs(Environment.getDataDirectory().path).totalBytes }.getOrDefault(0L)
-        return SofyFleet.Device(Build.MANUFACTURER.orEmpty(), Build.MODEL.orEmpty(), BuscaActivity.temGoogleTv(app),
+        return SofyFleet.Device(Build.MANUFACTURER.orEmpty(), Build.MODEL.orEmpty(), GoogleTvSearch.installed(app),
             app.packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK), Build.VERSION.SDK_INT,
             android.os.Process.is64Bit(), mem.totalMem / (1024 * 1024), disk / (1024L * 1024 * 1024))
     }
