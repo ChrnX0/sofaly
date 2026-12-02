@@ -131,11 +131,16 @@ internal fun PlayerActivity.gravar(c: Canal, programa: String, fim: Long) {
 internal fun PlayerActivity.gravarEm(c: Canal, programa: String, fim: Long, destino: String) {
     pausa.descartar()
     player?.stop()   // solta a conexão: daqui em diante quem baixa o canal é o gravador, e o player lê dele
-    Gravacoes.gravarAgora(this, emCurso(c), programa, fim, destino)   // grava a variante que está tocando
+    // Sem confirmação (caça 02/12/2026), como as outras ações do menu do player que dá para desfazer (Parar gravação no
+    // mesmo menu; só apagar, que não volta, pergunta). Em troca, o começo fica claro: o aviso diz até quando e como parar
+    // (mudouGravacao), e a falha volta ao canal na hora dizendo o motivo.
+    gravacaoPedida = c.id; Gravacoes.naoComecou = null
+    Gravacoes.gravarAgora(this, emCurso(c), programa, fim, destino)   // grava a variante que está tocando (vai pela memória)
     mostrarAviso(getString(R.string.grv_comecando))
-    // Não começou (pendrive sem permissão, NAS fora, canal fora do ar): volta ao canal direto e avisa.
+    // Rede de segurança: o serviço não respondeu nada em 20 s. Volta ao canal direto e avisa.
     tela.postDelayed({
-        if (!isDestroyed && visivel && atual?.id == c.id && arquivo == null && Gravacoes.atual == null) {
+        if (!isDestroyed && visivel && gravacaoPedida == c.id && atual?.id == c.id && arquivo == null && Gravacoes.atual == null) {
+            gravacaoPedida = null
             tocar(emCurso(c)); mostrarAvisoBreve(getString(R.string.grv_nao_comecou))
         }
     }, 20_000)

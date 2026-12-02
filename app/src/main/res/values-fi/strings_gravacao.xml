@@ -31,6 +31,7 @@
     <string name="grv_mais_1h">Tallenna 1 tunti lisää</string>
     <string name="grv_parar_ate">Lopeta tallennus (klo %1$s asti)</string>
     <string name="grv_comecando">Aloitetaan tallennus…</string>
+    <string name="grv_comecou">Tallennetaan klo %1$s asti. Lopetus: ▶▶ › Lopeta tallennus</string>
     <string name="grv_nao_comecou">Tallennus ei alkanut. Tarkista USB-asema tai verkkokansio.</string>
     <string name="grv_agendar">Tallenna (%1$s – %2$s)</string>
     <string name="grv_agendar_semana">Tallenna joka viikko</string>

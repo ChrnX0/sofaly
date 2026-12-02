@@ -31,6 +31,7 @@
     <string name="grv_mais_1h">1시간 더 녹화</string>
     <string name="grv_parar_ate">녹화 중지(%1$s까지)</string>
     <string name="grv_comecando">녹화 시작 중…</string>
+    <string name="grv_comecou">%1$s까지 녹화 중. 중지하려면 ▶▶ › 녹화 중지</string>
     <string name="grv_nao_comecou">녹화가 시작되지 않았습니다. USB 드라이브나 네트워크 폴더를 확인하세요.</string>
     <string name="grv_agendar">녹화(%1$s – %2$s)</string>
     <string name="grv_agendar_semana">매주 녹화</string>

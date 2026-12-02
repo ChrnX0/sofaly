@@ -1,0 +1,61 @@
+package br.paulo.tvlauncher
+
+import br.paulo.tvlauncher.player.Canal
+import br.paulo.tvlauncher.player.GravacaoInicio
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * "Gravar 1 hora" fechava o player e voltava para a HOME sem erro registrado (caça 02/12/2026, v483661): o serviço de
+ * gravação, no mesmo processo do player, relia o cache inteiro de canais, e a falta de memória (Error, não Exception)
+ * escapava e derrubava o ":player". Aqui: o canal vem da memória sem tocar no cache, e nenhuma falha do começo sobe.
+ */
+class GravacaoInicioTest {
+    private fun canal(id: String, url: String = "http://lista.exemplo/live/u/s/$id.ts") = Canal(id, "Canal $id", 1, url = url)
+
+    @Test fun canalPedidoPeloPlayerNaoLeOCache() {
+        val variante = canal("x10", "http://lista.exemplo/live/u/s/11.ts")   // a variante HD que estava tocando
+        var leuCache = false
+        val c = GravacaoInicio.achar("x10", variante, { listOf(canal("x10")) }) { leuCache = true; listOf(canal("x10")) }
+        assertSame("grava a variante que está tocando, não a representante", variante, c)
+        assertFalse("o cache inteiro não pode ser relido no :player", leuCache)
+    }
+
+    @Test fun agendadaComOPlayerAbertoUsaAListaDaTela() {
+        var leuCache = false
+        val c = GravacaoInicio.achar("x20", null, { listOf(canal("x10"), canal("x20")) }) { leuCache = true; emptyList() }
+        assertEquals("x20", c?.id)
+        assertFalse(leuCache)
+    }
+
+    @Test fun semPlayerAbertoCaiNoCache() {
+        val c = GravacaoInicio.achar("x30", null, null) { listOf(canal("x30")) }
+        assertEquals("x30", c?.id)
+        assertEquals("x40", GravacaoInicio.achar("x40", null, { emptyList() }) { listOf(canal("x40")) }?.id)
+    }
+
+    @Test fun pedidoDeOutroCanalNaoServe() {
+        val c = GravacaoInicio.achar("x50", canal("x99"), null) { emptyList() }
+        assertNull(c)
+    }
+
+    @Test fun faltaDeMemoriaNoComecoNaoDerrubaOProcesso() {
+        var falha: Throwable? = null
+        // Antes: catch (e: Exception) no serviço e no Fundo; um Error passava pelos dois e fechava o processo do player.
+        GravacaoInicio.protegido({ throw OutOfMemoryError("Failed to allocate") }) { falha = it }
+        assertTrue(falha is OutOfMemoryError)
+        // E um erro no próprio aviso também não sobe.
+        GravacaoInicio.protegido({ throw IllegalStateException("x") }) { throw OutOfMemoryError("de novo") }
+    }
+
+    @Test fun oServicoUsaOComecoProtegidoEOCanalDaMemoria() {
+        val s = CodeSource.file("GravacaoServico.kt").readText()
+        assertTrue("o começo da gravação tem de passar pelo GravacaoInicio.protegido", "GravacaoInicio.protegido(" in s)
+        assertTrue("o canal vem de Gravacoes.canalParaGravar (memória antes do cache)", "Gravacoes.canalParaGravar(" in s)
+        assertFalse("reler o cache inteiro direto no serviço estourava o heap do :player", "canaisDoCache" in s)
+    }
+}

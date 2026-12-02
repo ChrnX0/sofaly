@@ -31,6 +31,7 @@
     <string name="grv_mais_1h">Записать ещё 1 час</string>
     <string name="grv_parar_ate">Остановить запись (до %1$s)</string>
     <string name="grv_comecando">Начинаю запись…</string>
+    <string name="grv_comecou">Запись до %1$s. Чтобы остановить: ▶▶ › Остановить запись</string>
     <string name="grv_nao_comecou">Запись не началась. Проверьте флешку или сетевую папку.</string>
     <string name="grv_agendar">Записать (%1$s – %2$s)</string>
     <string name="grv_agendar_semana">Записывать каждую неделю</string>

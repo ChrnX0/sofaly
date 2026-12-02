@@ -31,6 +31,7 @@
     <string name="grv_mais_1h">Nahrát o 1 hodinu víc</string>
     <string name="grv_parar_ate">Zastavit nahrávání (do %1$s)</string>
     <string name="grv_comecando">Spouští se nahrávání…</string>
+    <string name="grv_comecou">Nahrává se do %1$s. Zastavení: ▶▶ › Zastavit nahrávání</string>
     <string name="grv_nao_comecou">Nahrávání nezačalo. Zkontrolujte USB disk nebo síťovou složku.</string>
     <string name="grv_agendar">Nahrát (%1$s – %2$s)</string>
     <string name="grv_agendar_semana">Nahrávat každý týden</string>

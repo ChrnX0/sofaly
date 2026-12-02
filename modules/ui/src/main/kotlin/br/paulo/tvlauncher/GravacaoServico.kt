@@ -20,9 +20,9 @@ import android.util.Log
 import br.paulo.tvlauncher.player.Canal
 import br.paulo.tvlauncher.player.GravacaoCanal
 import br.paulo.tvlauncher.player.GravacaoDestino
+import br.paulo.tvlauncher.player.GravacaoInicio
 import br.paulo.tvlauncher.player.GravacaoRegras
 import br.paulo.tvlauncher.player.Gravador
-import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.RecordingCloudCopy
 
 /** O alarme de uma gravação agendada. Roda no ":player" (manifest). */
@@ -82,6 +82,7 @@ class GravacaoServico : Service() {
     }
 
     private fun comecar(canalId: String, nome: String, programa: String, fim: Long, agendadaId: String?, destinoId: String) {
+        val pedido = Gravacoes.tirarPedido(canalId)   // o canal que o player pediu (a variante que toca), se veio dele
         val ja = Gravacoes.atual
         if (ja != null) {
             // Já grava: o mesmo canal só estica o fim; outro canal fica de fora (1 conexão).
@@ -92,25 +93,35 @@ class GravacaoServico : Service() {
         if (fim <= System.currentTimeMillis()) { encerrar(); return }
         if (!Gravacoes.iniciando.compareAndSet(false, true)) { Log.w(TAG, "outra gravação está começando: ignorei $nome"); return }
         val app = applicationContext
-        Fundo.rodar("gravacao") { try {
-            val canal = PlayerCarga.canaisDoCache(app).firstOrNull { it.id == canalId }
-            val destino = runCatching { GravacaoDestino.abrir(app, destinoId) }.getOrNull()
-            if (canal == null || destino == null) {
-                val motivo = getString(if (canal == null) R.string.grv_sem_canal else R.string.grv_sem_destino)
-                Log.w(TAG, "não gravei $nome: $motivo")
-                Avisos.enviar(app, Avisos.Tipo.GRAVACAO, getString(R.string.grv_nao_gravou, nome), motivo)
-                agendadaId?.let { Gravacoes.concluir(app, it) }
-                runCatching { destino?.close() }
-                Gravacoes.iniciando.set(false)   // antes do encerrar(), que não fecha nada enquanto há gravação começando
-                Handler(Looper.getMainLooper()).post { encerrar() }
-                return@rodar
+        Fundo.rodar("gravacao") {
+            // Caça 02/12/2026: antes era `catch (e: Exception)`. Falta de memória (Error) passava reto por aqui e pelo
+            // Fundo e fechava o ":player" inteiro, com o player junto (a TV voltava para a HOME). Ver GravacaoInicio.
+            GravacaoInicio.protegido(inicio@{
+                // O canal pela memória (o player já tem): reler o cache inteiro neste processo era o que estourava o heap.
+                val canal = Gravacoes.canalParaGravar(app, canalId, pedido)
+                val destino = runCatching { GravacaoDestino.abrir(app, destinoId) }.getOrNull()
+                if (canal == null || destino == null) {
+                    val motivo = getString(if (canal == null) R.string.grv_sem_canal else R.string.grv_sem_destino)
+                    Log.w(TAG, "não gravei $nome: $motivo")
+                    Avisos.enviar(app, Avisos.Tipo.GRAVACAO, getString(R.string.grv_nao_gravou, nome), motivo)
+                    agendadaId?.let { Gravacoes.concluir(app, it) }
+                    runCatching { destino?.close() }
+                    Gravacoes.iniciando.set(false)   // antes do encerrar(), que não fecha nada enquanto há gravação começando
+                    Gravacoes.avisarQueNaoComecou(canalId, motivo)
+                    Handler(Looper.getMainLooper()).post { encerrar() }
+                    return@inicio
+                }
+                gravar(canal, nome, programa, fim, agendadaId, destino)
+            }) { e ->
+                Log.w(TAG, "gravação de $nome falhou: ${e.javaClass.simpleName}")
+                Gravacoes.iniciando.set(false)
+                // A tela que pediu e ainda espera o começo volta ao canal direto e diz por quê (antes esperava 20 s parada).
+                // Se já tinha começado, ela não espera mais nada e ignora; o gravar() já soltou a sessão e avisou.
+                Gravacoes.avisarQueNaoComecou(canalId, getString(R.string.grv_nao_comecou))
+                Handler(Looper.getMainLooper()).post { encerrar() }   // sem isso a notificação "preparando" ficava para sempre
             }
-            gravar(canal, nome, programa, fim, agendadaId, destino)
-        } catch (e: Exception) {
-            Log.w(TAG, "gravação de $nome falhou ao começar: ${e.javaClass.simpleName}")
             Gravacoes.iniciando.set(false)
-            Handler(Looper.getMainLooper()).post { encerrar() }   // sem isso a notificação "preparando" ficava para sempre
-        } finally { Gravacoes.iniciando.set(false) } }
+        }
     }
 
     private fun gravar(c: Canal, nome: String, programa: String, fim: Long, agendadaId: String?, destino: GravacaoDestino.Destino) {

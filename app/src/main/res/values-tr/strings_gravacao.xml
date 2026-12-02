@@ -31,6 +31,7 @@
     <string name="grv_mais_1h">1 saat daha kaydet</string>
     <string name="grv_parar_ate">Kaydı durdur (%1$s’e kadar)</string>
     <string name="grv_comecando">Kayıt başlıyor…</string>
+    <string name="grv_comecou">%1$s’e kadar kaydediliyor. Durdurmak için: ▶▶ › Kaydı durdur</string>
     <string name="grv_nao_comecou">Kayıt başlamadı. USB belleği veya ağ klasörünü kontrol edin.</string>
     <string name="grv_agendar">Kaydet (%1$s – %2$s)</string>
     <string name="grv_agendar_semana">Her hafta kaydet</string>

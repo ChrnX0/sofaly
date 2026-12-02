@@ -54,6 +54,14 @@ Memória do projeto: a lista do dono permite **1 conexão** por vez. Duas conseq
    A saída: **o player toca a partir da gravação**. O gravador é quem baixa o canal; o player lê o arquivo que está
    crescendo (ou um servidor local na TV, 127.0.0.1, que entrega o mesmo fluxo). Uma conexão só.
 
+Gravador e player moram no mesmo processo (":player", heap curto). Caça 02/12/2026 ("Gravar 1 hora" fechava o player e
+voltava para a HOME sem erro registrado): o serviço relia o cache inteiro de canais para achar um canal que o player já
+tinha, e a falta de memória (Error) escapava do `catch (e: Exception)` e derrubava o processo. Agora o canal vai pela
+memória (`Gravacoes.gravarAgora` -> `GravacaoInicio.achar`: pedido do player, lista da tela, e só depois o cache), o
+começo roda em `GravacaoInicio.protegido` (nenhuma falha sobe) e a tela diz na hora "Gravando até 22:05. Para parar:
+▶▶ › Parar gravação", ou volta ao canal com o motivo se não começou. Sem confirmação antes de gravar: dá para parar no
+mesmo menu, e no player só o que não volta (apagar) pergunta.
+
 Bônus do item 2: com o player lendo da gravação, **pausar e voltar no ao vivo** deixa de ter o limite de 2 minutos da
 memória (`PausaAoVivo`) e passa a ir até o começo da gravação.
 
