@@ -57,7 +57,7 @@ class RadioActivity : Activity() {
     companion object {
         private const val ESCURECER_MS = 3 * 60_000L
         /** Elevação 3.11: aberta pela busca da HOME já procurando este nome. */
-        const val EXTRA_BUSCA = "busca"
+        const val EXTRA_BUSCA = TvScreens.SEARCH_EXTRA
         private const val PREFS = "ouvir"   // no backup completo (BackupCompleto.PREFS_EXTRAS)
         private const val CHAVE_CONTINUAR = "continuar_fora"
         /** A última cor e o último timer do ruído para dormir (a lista do timer abre neles). */

@@ -50,7 +50,7 @@ class PodcastsActivity : Activity() {
     override fun attachBaseContext(base: android.content.Context) = super.attachBaseContext(CrossProcessPrefs.wrap(base))
     companion object {
         /** URL do feed para abrir direto (a busca da TV acha os podcasts seguidos, Brainstorm item 13, 26/11/2026). */
-        const val EXTRA_FEED = "feed"
+        const val EXTRA_FEED = TvScreens.PODCASTS_EXTRA_FEED
     }
 
     private lateinit var cruz: CruzOuvir

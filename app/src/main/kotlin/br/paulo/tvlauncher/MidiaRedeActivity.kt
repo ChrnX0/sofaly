@@ -1471,7 +1471,7 @@ class MidiaRedeActivity : Activity() {
 
     companion object {
         /** Elevação 3.11: aberta pela busca da HOME; procura este termo no primeiro Jellyfin/Emby/Plex guardado. */
-        const val EXTRA_BUSCA = "busca"
+        const val EXTRA_BUSCA = TvScreens.SEARCH_EXTRA
         private const val CODIGO_TOCAR = 29
         /** ContaMidia.pasta de um LINK que é lista M3U (OK abre a lista em vez de tocar). */
         private const val LISTA = "lista"

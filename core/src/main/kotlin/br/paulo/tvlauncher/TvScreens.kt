@@ -55,12 +55,20 @@ object TvScreens {
     const val VOD_EXTRA_EXT = "ext"
     const val VOD_EXTRA_TITLE = "titulo"
     const val VOD_EXTRA_FROM_START = "do_comeco"
+    /** Telas que a busca (BuscaActivity) abre com a resposta: rádio, podcasts e mídia da rede de casa. */
+    const val RADIO = "RadioActivity"
+    const val PODCASTS = "PodcastsActivity"
+    const val NETWORK_MEDIA = "MidiaRedeActivity"
+    /** Extra do termo buscado: [RADIO], [NETWORK_MEDIA] e [CONFIG] abrem já buscando (os EXTRA_BUSCA deles apontam para cá). */
+    const val SEARCH_EXTRA = "busca"
+    /** Extra do [PODCASTS]: o feed que abre direto (PodcastsActivity.EXTRA_FEED aponta para cá). */
+    const val PODCASTS_EXTRA_FEED = "feed"
 
     /** Todas as telas acima (para o teste). */
     val ALL = listOf(
         MAIN, CONFIG, PLAYER, GUEST_WELCOME, APP_QUEUE, PHONE_CAMERA, WAKE_ROUTINE, CONFIRM_ROUTER, WELCOME, MEET_PRO,
         WIDGET_LAYOUT, GAMES, NIGHTLY_BACKUP, ABOUT, BROWSER, SAFE_HOME, SIMPLE_MODE, ALARM_RINGING, ALARMS, HOUSES,
-        CARE_SCREEN, REMINDER_SCREEN, MOVIE_SERVICES, FORECAST, CALENDAR, CONFIRM_AI, VOD,
+        CARE_SCREEN, REMINDER_SCREEN, MOVIE_SERVICES, FORECAST, CALENDAR, CONFIRM_AI, VOD, RADIO, PODCASTS, NETWORK_MEDIA,
     )
 
     /** Receptores do manifesto, pelo mesmo nome de classe (o teste confere que cada um existe e está declarado). */
