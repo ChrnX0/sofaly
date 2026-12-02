@@ -206,6 +206,9 @@ select { padding-right: 36px; cursor: pointer; appearance: none;
 select option { background: var(--flutuante); color: var(--texto); }
 textarea { font: inherit; resize: vertical; }
 input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--acento); cursor: pointer; }
+/* Alvo de toque (caça 02/12/2026, WCAG 2.5.8): o controle deslizante tinha 16 px de altura e o link sozinho numa linha, 21 px. */
+input[type=range] { min-height: 44px; accent-color: var(--acento); cursor: pointer; }
+.aviso-curto > a:only-child { display: inline-block; padding: 12px 0; margin: -12px 0; }
 .marcar { color: var(--texto-fraco); white-space: nowrap; font-size: 17px; display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
 
 /* ---------------------------------------------------------------- cartões */

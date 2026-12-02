@@ -2186,7 +2186,7 @@ traduzirPainelCom({T:{
 "sem pen drive":"USB 메모리 없음",
 "sem shell":"셸 없음",
 "só letras, números, espaço e . , @ _ - (até 100)":"문자, 숫자, 공백 및 . , @ _ - 만(최대 100자)",
-"texto inválido (até 100 caracteres, sem emoji nem quebra de linha)":"올바르지 않은 텍스트(최대 100자, 이모지와 줄바꿈 제외)",
+"texto inválido (até 500 caracteres, sem emoji nem quebra de linha)":"올바르지 않은 텍스트(최대 500자, 이모지와 줄바꿈 제외)",
 "só vídeo ou música tocam na TV; foto vai como recado":"TV에서는 동영상이나 음악만 재생됩니다. 사진은 메모로 갑니다",
 "tamanho de APK inválido":"잘못된 APK 크기",
 "testador de teclas armado por 2 min":"키 테스터 2분간 활성화",

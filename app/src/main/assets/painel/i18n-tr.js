@@ -2186,7 +2186,7 @@ traduzirPainelCom({T:{
 "sem pen drive":"USB bellek yok",
 "sem shell":"kabuk yok",
 "só letras, números, espaço e . , @ _ - (até 100)":"yalnızca harf, rakam, boşluk ve . , @ _ - (en fazla 100)",
-"texto inválido (até 100 caracteres, sem emoji nem quebra de linha)":"geçersiz metin (en fazla 100 karakter, emoji ve satır sonu olmadan)",
+"texto inválido (até 500 caracteres, sem emoji nem quebra de linha)":"geçersiz metin (en fazla 500 karakter, emoji ve satır sonu olmadan)",
 "só vídeo ou música tocam na TV; foto vai como recado":"TV'de yalnızca video veya müzik oynar; fotoğraf not olarak gider",
 "tamanho de APK inválido":"geçersiz APK boyutu",
 "testador de teclas armado por 2 min":"tuş test aracı 2 dk için kuruldu",

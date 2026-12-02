@@ -2186,7 +2186,7 @@ traduzirPainelCom({T:{
 "sem pen drive":"USB メモリがありません",
 "sem shell":"シェルがありません",
 "só letras, números, espaço e . , @ _ - (até 100)":"文字、数字、スペース、. , @ _ - のみ（100 文字まで）",
-"texto inválido (até 100 caracteres, sem emoji nem quebra de linha)":"無効なテキストです（100 文字まで、絵文字と改行は使えません）",
+"texto inválido (até 500 caracteres, sem emoji nem quebra de linha)":"無効なテキストです（500 文字まで、絵文字と改行は使えません）",
 "só vídeo ou música tocam na TV; foto vai como recado":"テレビで再生できるのは動画か音楽だけです。写真はメッセージとして送られます",
 "tamanho de APK inválido":"APK のサイズが正しくありません",
 "testador de teclas armado por 2 min":"キーテスターを 2 分間有効にしました",

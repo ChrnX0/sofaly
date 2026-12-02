@@ -246,6 +246,12 @@ class SofyLessonsTest {
             SofyLessons.imageMemory(listOf(linha("home/Icones", 60), linha("home/Fundos", 110))))
     }
 
+    @Test fun descansoPesadoDemais() {
+        assertNull(SofyLessons.sleepMemory(279, false))   // fora do protetor o processo pode pesar mais: não é esta lição
+        assertNull(SofyLessons.sleepMemory(199, true))
+        assertEquals("245 MB no descanso (teto 200)", SofyLessons.sleepMemory(245, true))
+    }
+
     @Test fun navegadorAvisaPeloBarramento() {
         val e = listOf(SofyBus.Event(5L, SofyBus.Source.SOFY, "browser_memory_high", false),
             SofyBus.Event(6L, SofyBus.Source.SOFY, "browser_second_screen", false))

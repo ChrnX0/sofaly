@@ -2186,7 +2186,7 @@ traduzirPainelCom({T:{
 "sem pen drive":"没有 U 盘",
 "sem shell":"没有 shell",
 "só letras, números, espaço e . , @ _ - (até 100)":"仅限字母、数字、空格和 . , @ _ -（最多 100 个）",
-"texto inválido (até 100 caracteres, sem emoji nem quebra de linha)":"文本无效（最多 100 个字符，不能包含表情符号或换行）",
+"texto inválido (até 500 caracteres, sem emoji nem quebra de linha)":"文本无效（最多 500 个字符，不能包含表情符号或换行）",
 "só vídeo ou música tocam na TV; foto vai como recado":"电视只能播放视频或音乐；照片会作为留言发送",
 "tamanho de APK inválido":"APK 大小无效",
 "testador de teclas armado por 2 min":"按键测试器已开启 2 分钟",
