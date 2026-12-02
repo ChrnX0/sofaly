@@ -31,7 +31,7 @@
     <string name="grv_mais_1h">Ghi thêm 1 giờ</string>
     <string name="grv_parar_ate">Dừng ghi (đến %1$s)</string>
     <string name="grv_comecando">Đang bắt đầu ghi…</string>
-    <string name="grv_comecou">Đang ghi đến %1$s. Để dừng: ▶▶ › Dừng ghi</string>
+    <string name="grv_comecou">Đang ghi đến %1$s.</string>
     <string name="grv_nao_comecou">Việc ghi không bắt đầu được. Hãy kiểm tra ổ USB hoặc thư mục mạng.</string>
     <string name="grv_agendar">Ghi (%1$s – %2$s)</string>
     <string name="grv_agendar_semana">Ghi mỗi tuần</string>

@@ -97,7 +97,7 @@ class PlayerActivity : Activity() {
         const val EXTRA_CANAL_NOME = "canal_nome"   // nome normalizado (JuntoRegras.normalizarCanal), vindo de outra TV da casa
         private const val ESCONDER_INFO_MS = 5_000L
         private const val ESPERA_NUMERO_MS = 1_500L
-        private const val AVISO_GRAVACAO_MS = 6_000L   // "Gravando até 22:05. Para parar: ▶▶ › Parar gravação"
+        private const val AVISO_GRAVACAO_MS = 6_000L   // "Gravando até 22:05." (sem dica de tecla: SemDicaDeTeclaTest)
         private const val SEGURAR_FAVORITO_MS = 2_000L   // segurar OK este tempo põe/tira dos favoritos
     }
 

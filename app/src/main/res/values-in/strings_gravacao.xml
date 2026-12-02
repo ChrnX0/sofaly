@@ -31,7 +31,7 @@
     <string name="grv_mais_1h">Rekam 1 jam lagi</string>
     <string name="grv_parar_ate">Hentikan rekaman (sampai %1$s)</string>
     <string name="grv_comecando">Mulai merekam…</string>
-    <string name="grv_comecou">Merekam sampai %1$s. Untuk berhenti: ▶▶ › Hentikan rekaman</string>
+    <string name="grv_comecou">Merekam sampai %1$s.</string>
     <string name="grv_nao_comecou">Rekaman tidak dimulai. Periksa flashdisk atau folder jaringan.</string>
     <string name="grv_agendar">Rekam (%1$s – %2$s)</string>
     <string name="grv_agendar_semana">Rekam setiap minggu</string>

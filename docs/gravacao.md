@@ -66,8 +66,8 @@ do `:player` vai para o registro de erros (`PlayerExits`, lido quando o launcher
 e `adb shell dumpsys activity exit-info tv.sofaly.launcher` + `logcat -b events` (wm_finish_activity traz o motivo)
 separam queda de `finish()`. Agora o canal vai pela
 memória (`Gravacoes.gravarAgora` -> `GravacaoInicio.achar`: pedido do player, lista da tela, e só depois o cache), o
-começo roda em `GravacaoInicio.protegido` (nenhuma falha sobe) e a tela diz na hora "Gravando até 22:05. Para parar:
-▶▶ › Parar gravação", ou volta ao canal com o motivo se não começou. Sem confirmação antes de gravar: dá para parar no
+começo roda em `GravacaoInicio.protegido` (nenhuma falha sobe) e a tela diz na hora "Gravando até 22:05." (sem dica de
+tecla, regra do Paulo; parar fica no mesmo menu), ou volta ao canal com o motivo se não começou. Sem confirmação antes de gravar: dá para parar no
 mesmo menu, e no player só o que não volta (apagar) pergunta.
 
 Bônus do item 2: com o player lendo da gravação, **pausar e voltar no ao vivo** deixa de ter o limite de 2 minutos da

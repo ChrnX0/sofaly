@@ -31,7 +31,7 @@
     <string name="grv_mais_1h">تسجيل ساعة إضافية</string>
     <string name="grv_parar_ate">إيقاف التسجيل (حتى %1$s)</string>
     <string name="grv_comecando">جارٍ بدء التسجيل…</string>
-    <string name="grv_comecou">يُسجَّل حتى %1$s. للإيقاف: ▶▶ › إيقاف التسجيل</string>
+    <string name="grv_comecou">يُسجَّل حتى %1$s.</string>
     <string name="grv_nao_comecou">لم يبدأ التسجيل. تحقق من ذاكرة USB أو مجلد الشبكة.</string>
     <string name="grv_agendar">تسجيل (%1$s – %2$s)</string>
     <string name="grv_agendar_semana">تسجيل كل أسبوع</string>

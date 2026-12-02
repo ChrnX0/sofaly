@@ -31,7 +31,7 @@
     <string name="grv_mais_1h">さらに 1 時間録画</string>
     <string name="grv_parar_ate">録画を停止（%1$s まで）</string>
     <string name="grv_comecando">録画を開始しています…</string>
-    <string name="grv_comecou">%1$s まで録画中。停止するには ▶▶ › 録画を停止</string>
+    <string name="grv_comecou">%1$s まで録画中。</string>
     <string name="grv_nao_comecou">録画が始まりませんでした。USB メモリかネットワークフォルダを確認してください。</string>
     <string name="grv_agendar">録画（%1$s – %2$s）</string>
     <string name="grv_agendar_semana">毎週録画</string>

@@ -31,7 +31,7 @@
     <string name="grv_mais_1h">Enregistrer 1 heure de plus</string>
     <string name="grv_parar_ate">Arrêter l’enregistrement (jusqu’à %1$s)</string>
     <string name="grv_comecando">Début de l’enregistrement…</string>
-    <string name="grv_comecou">Enregistrement jusqu’à %1$s. Pour arrêter : ▶▶ › Arrêter l’enregistrement</string>
+    <string name="grv_comecou">Enregistrement jusqu’à %1$s.</string>
     <string name="grv_nao_comecou">L’enregistrement n’a pas démarré. Vérifiez la clé USB ou le dossier réseau.</string>
     <string name="grv_agendar">Enregistrer (%1$s – %2$s)</string>
     <string name="grv_agendar_semana">Enregistrer chaque semaine</string>

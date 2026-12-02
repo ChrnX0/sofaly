@@ -31,7 +31,7 @@
     <string name="grv_mais_1h">Înregistrează încă 1 oră</string>
     <string name="grv_parar_ate">Oprește înregistrarea (până la %1$s)</string>
     <string name="grv_comecando">Începe înregistrarea…</string>
-    <string name="grv_comecou">Se înregistrează până la %1$s. Pentru oprire: ▶▶ › Oprește înregistrarea</string>
+    <string name="grv_comecou">Se înregistrează până la %1$s.</string>
     <string name="grv_nao_comecou">Înregistrarea nu a pornit. Verificați stickul USB sau folderul din rețea.</string>
     <string name="grv_agendar">Înregistrează (%1$s – %2$s)</string>
     <string name="grv_agendar_semana">Înregistrează în fiecare săptămână</string>

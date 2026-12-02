@@ -31,7 +31,7 @@
     <string name="grv_mais_1h">Ta opp 1 time til</string>
     <string name="grv_parar_ate">Stopp opptaket (til %1$s)</string>
     <string name="grv_comecando">Starter opptaket…</string>
-    <string name="grv_comecou">Tar opp til %1$s. For å stoppe: ▶▶ › Stopp opptaket</string>
+    <string name="grv_comecou">Tar opp til %1$s.</string>
     <string name="grv_nao_comecou">Opptaket startet ikke. Sjekk USB-stasjonen eller nettverksmappen.</string>
     <string name="grv_agendar">Ta opp (%1$s – %2$s)</string>
     <string name="grv_agendar_semana">Ta opp hver uke</string>

@@ -31,7 +31,7 @@
     <string name="grv_mais_1h">Registra 1 ora in più</string>
     <string name="grv_parar_ate">Ferma registrazione (fino alle %1$s)</string>
     <string name="grv_comecando">Avvio della registrazione…</string>
-    <string name="grv_comecou">Registrazione fino alle %1$s. Per fermarla: ▶▶ › Ferma registrazione</string>
+    <string name="grv_comecou">Registrazione fino alle %1$s.</string>
     <string name="grv_nao_comecou">La registrazione non è partita. Controlla la chiavetta USB o la cartella di rete.</string>
     <string name="grv_agendar">Registra (%1$s – %2$s)</string>
     <string name="grv_agendar_semana">Registra ogni settimana</string>
