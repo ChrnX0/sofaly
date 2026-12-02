@@ -63,7 +63,8 @@ class LembreteActivity : Activity() {
         if (intent.getBooleanExtra("trocar", false)) { montarTroca(canal, nome, titulo); return }
         val fechar = Estilo.botao(this, getString(R.string.lb_agora_nao), primario = false).apply { setOnClickListener { finish() } }
         val quando = if (inicio <= System.currentTimeMillis()) getString(R.string.lb_comecou) else getString(R.string.lb_comeca_as, TimeText.clock(inicio))
-        setContentView(Estilo.dialogo(this, getString(R.string.lb_lembrete), titulo, getString(R.string.lb_quando_em, quando, nome), listOf(fechar, assistir)))
+        // Sem nome do canal, "Começou agora, em ." era frase quebrada (varredura 01/12).
+        setContentView(Estilo.dialogo(this, getString(R.string.lb_lembrete), titulo, if (nome.isBlank()) quando else getString(R.string.lb_quando_em, quando, nome), listOf(fechar, assistir)))
         assistir.requestFocus()
         ui.postDelayed({ if (!isFinishing) finish() }, 90_000L)
     }
