@@ -149,7 +149,7 @@ class EntrarPeloQrActivity : Activity() {
             return
         }
         val falta = ((geradoEm + c.validadeMs - System.currentTimeMillis()) / 1000).coerceAtLeast(0)
-        val tempo = "${falta / 60}:${"%02d".format(falta % 60)}"
+        val tempo = "%d:%02d".format(falta / 60, falta % 60)
         texto.text = if (primeira) getString(R.string.pc_instrucoes, tempo) else getString(R.string.qr_instrucoes, tempo)
     }
 
