@@ -80,6 +80,7 @@ internal fun ConfigLauncherActivity.abaRede(c: LinearLayout) {
             // não fixou (app recusou): a escolha gravada volta à anterior, e a tela lembra quem recusou
             val fixou = PrivilegioDO.aplicarVpnDaCasa(app)
             if (!fixou) HomeVpn.choose(app, anterior)
+            runCatching { br.paulo.tvlauncher.observer.SofyLessonsTv.vpnTried(app, proxima, fixou) }   // Sofy, lição do #933
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread
                 vpnRecusada = if (fixou) "" else proxima

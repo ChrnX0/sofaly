@@ -59,6 +59,22 @@ object SofyLessons {
          * #931: "descongelar" mudava o sistema sem pedir o PIN). Em sombra; o conserto é no código.
          */
         PANEL_CHANGE_WITHOUT_PIN(null),
+        /**
+         * HOME lenta (#714): o custo FIXO de cada quadro na RenderThread ("issue draw commands", ~7 ms na Sala) subiu em
+         * relação às rodadas anteriores desta TV. A caça mostrou que o peso é esse custo, não a quantidade de quadros
+         * nem a área: é ele que a Sofy acompanha. Em sombra; o conserto é no desenho.
+         */
+        HOME_DRAW_COST_UP(null),
+        /**
+         * Modo infantil do navegador: um site fora da lista terminou de carregar sem o navegador ter parado (#935: o envio
+         * de formulário, POST, não passava pelo filtro). Vem do processo :browser pelo barramento, sem o endereço.
+         */
+        KIDS_SITE_LOADED(null),
+        /**
+         * VPN da casa: o mesmo app recusou o "sempre ativa" duas vezes seguidas (#933: a escolha voltava e o OK caía no
+         * mesmo app, sem chegar aos outros nem a "nenhuma"). Em sombra.
+         */
+        VPN_SAME_REFUSAL(null),
     }
 
     /** Códigos do PackageInstaller (copiados para esta parte ser pura; os valores são da API pública e não mudam). */
@@ -148,6 +164,22 @@ object SofyLessons {
     fun screenDetail(defects: List<String>): String =
         defects.groupingBy { it }.eachCount().entries.sortedBy { it.key }.joinToString(", ") { "${it.key.lowercase()} ${it.value}" }
 
+    // ---------------------------------------------------------------- avisos simples do barramento
+
+    /** Eventos do barramento que já são a lição (vêm de outro processo, que não pode gravar o livro). */
+    val BUS_LESSONS = mapOf("kids_site_loaded" to Lesson.KIDS_SITE_LOADED)
+
+    fun busLessons(events: List<SofyBus.Event>): List<Pair<Long, Lesson>> =
+        events.filter { it.source == SofyBus.Source.SOFY }.mapNotNull { e -> BUS_LESSONS[e.kind]?.let { e.at to it } }
+
+    // ---------------------------------------------------------------- VPN: o mesmo app recusando de novo (#933)
+
+    const val VPN_REPEAT_MS = 10 * 60_000L
+
+    /** A tentativa nova repete a última recusa (mesmo app, recusou, dentro de 10 min)? */
+    fun vpnStuck(lastRefused: String, lastAt: Long, pkg: String, pinned: Boolean, now: Long): Boolean =
+        !pinned && pkg.isNotEmpty() && pkg == lastRefused && now - lastAt in 0 until VPN_REPEAT_MS
+
     // ---------------------------------------------------------------- painel: mudança sem PIN (#931)
 
     /**
@@ -178,6 +210,29 @@ object SofyLessons {
         else -> learned to false
     }
 
+    // ---------------------------------------------------------------- HOME: custo fixo por quadro (#714)
+
+    /** Rodadas guardadas (cada uma = mediana do issue draw de ~600 quadros da HOME) e o mínimo para comparar. */
+    const val DRAW_HISTORY = 12
+    const val DRAW_MIN_HISTORY = 5
+
+    /** A rodada nova (microssegundos) subiu: 30% acima da mediana das anteriores E pelo menos 2 ms a mais. */
+    fun drawCostRose(history: List<Int>, nowUs: Int): Boolean {
+        if (history.size < DRAW_MIN_HISTORY) return false
+        val base = history.sorted()[history.size / 2]
+        return nowUs > base * 13 / 10 && nowUs - base >= 2_000
+    }
+
+    /** Guarda a rodada e diz se subiu (com o detalhe pronto, em ms com uma casa). */
+    fun drawRound(b: Book, nowUs: Int): Pair<Book, String?> {
+        val rose = drawCostRose(b.drawHistory, nowUs)
+        val base = if (b.drawHistory.isEmpty()) 0 else b.drawHistory.sorted()[b.drawHistory.size / 2]
+        val nb = b.copy(drawHistory = (b.drawHistory + nowUs).takeLast(DRAW_HISTORY))
+        return nb to if (rose) "issue ${ms1(nowUs)} ms (base ${ms1(base)})" else null
+    }
+
+    private fun ms1(us: Int) = "${us / 1000}.${(us % 1000) / 100}"
+
     // ---------------------------------------------------------------- a aposta em sombra da instalação
 
     enum class Verdict { HIT, MISS }
@@ -205,6 +260,8 @@ object SofyLessons {
         val exitsSeenUntil: Long = 0L,
         /** Até onde o barramento já foi lido (rastro do PIN). */
         val busSeenUntil: Long = 0L,
+        /** As últimas rodadas da HOME: mediana do issue draw em microssegundos (mais antiga primeiro). */
+        val drawHistory: List<Int> = emptyList(),
     )
 
     const val MAX_DETAIL = 60
@@ -230,6 +287,7 @@ object SofyLessons {
             put(l.name, JSONObject().put("n", c.n).put("first", c.first).put("last", c.last).put("detail", c.detail)) } })
         .put("cures", JSONObject().apply { b.cures.forEach { (l, s) -> put(l.name, JSONObject().put("hit", s.hit).put("miss", s.miss)) } })
         .put("pending_install_at", b.pendingInstallAt).put("exits_seen_until", b.exitsSeenUntil).put("bus_seen_until", b.busSeenUntil)
+        .put("draw_history", org.json.JSONArray(b.drawHistory))
 
     fun fromJson(o: JSONObject?): Book {
         if (o == null) return Book()
@@ -246,6 +304,7 @@ object SofyLessons {
             cures = map("cures") { Score(it.optInt("hit"), it.optInt("miss")) },
             pendingInstallAt = o.optLong("pending_install_at"), exitsSeenUntil = o.optLong("exits_seen_until"),
             busSeenUntil = o.optLong("bus_seen_until"),
+            drawHistory = o.optJSONArray("draw_history")?.let { a -> (0 until a.length()).map { a.optInt(it) } }.orEmpty().takeLast(DRAW_HISTORY),
         )
     }
 
