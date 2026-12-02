@@ -41,8 +41,11 @@ object WeatherApiSource {
         if (emPausa()) return null
         // Sem "days": o servidor sempre devolve todos os dias do plano (uma entrada de cache por lugar); [converter] corta.
         val corpo = chamada.buscar(lat, lon) ?: return null
+        // JSON tipado (02/12/2026): texto que não é um objeto JSON dá null, como o JSONObject(corpo) que lançava (o parse
+        // pega qualquer Exception; nada escapa daqui).
+        val wa = WeatherApiJson.parse(corpo) ?: run { Log.w(TAG, "formato estranho: leitura"); return null }
         return try {
-            converter(JSONObject(corpo), System.currentTimeMillis(), lat, lon, dias, desdeAgora, WeatherConfig.USAR_FAHRENHEIT)
+            converter(wa, System.currentTimeMillis(), lat, lon, dias, desdeAgora, WeatherConfig.USAR_FAHRENHEIT)
         } catch (e: Exception) {
             Log.w(TAG, "formato estranho: ${e.javaClass.simpleName}")
             null
@@ -125,67 +128,95 @@ object WeatherApiSource {
     }
 
     /**
-     * Resposta (já pelo nosso servidor) -> JSON no formato da Open-Meteo. As horas da WeatherAPI já vêm no fuso do lugar.
-     * [agoraMs] vem de fora para o teste ser determinístico; o "agora" do lugar é o location.localtime_epoch quando houver.
+     * Resposta (já pelo nosso servidor, já tipada por [WeatherApiJson.parse]) -> JSON no formato da Open-Meteo. As horas
+     * da WeatherAPI já vêm no fuso do lugar. [agoraMs] vem de fora para o teste ser determinístico.
+     *
+     * Saída igual à do conversor antigo (JSONObject + opt*), conferida pelo WeatherApiSourceTest contra a saída gravada
+     * dele (weatherapi-brasilia-ouro-*.json, inclusive com campos faltando e com objetos/listas do tipo errado): cada
+     * padrão abaixo é o que o optDouble/optInt de antes dava. Onde o antigo lançava, este também lança e quem chama
+     * devolve null: sem current ou forecast/forecastday (ou do tipo errado), lista de dias vazia, item de forecastday
+     * que não é objeto, dia usado sem "day" (objeto), hora de um dia usado que não é objeto, sem máxima/mínima, sem
+     * temperatura agora. Nenhum NaN/infinito chega a um JSONArray/JSONObject (o Android lança).
+     *
+     * Diferenças de propósito (todas trocam "previsão inteira caía" ou um valor sem sentido por algo usável):
+     * - número escrito como texto "NaN"/"Infinity" (ou 1e400): vale o padrão do campo. Antes: nos campos Double o
+     *   optDouble devolvia NaN/infinito e o put lançava (a previsão caía; no feelslike, NaN virava o padrão e infinito
+     *   caía; na temperatura/orvalho da hora, infinito entrava na lista e o toString do JSON inteiro dava null, agora a
+     *   hora fica null); nos campos Int o optInt NÃO lançava, dava 0 (NaN) ou Int.MAX_VALUE (Infinity); no pm2_5/
+     *   pm10, infinito dava índice 500 e agora o valor é ignorado. vis_km enorme (que vira infinito em metros) idem.
+     * - "date": null: o dia é pulado. Antes virava o texto "null", passava no filtro de hoje e o parse da data lançava.
+     * - "tz_id": null: fuso do aparelho, como sem o campo. Antes virava o texto "null" (TimeZone desconhecido = GMT).
+     * - JSON fora da norma (o nosso servidor só manda o JSON.stringify, então nada disto chega à TV): comentários, texto
+     *   depois do objeto, BOM, ";" ou "=>" entre campos, vírgula sobrando numa lista e escape inválido agora são recusados
+     *   (resposta estranha = null); aspas simples viram parte do texto (a chave 'x' não é a chave x); NaN, Infinity e
+     *   1e400 sem aspas agora são aceitos e valem o padrão; 010 vale 10 (antes 8, octal) e 0x10 vale o padrão (antes 16).
+     * - inteiro fora do Int (3000000000) em humidity, wind_degree, is_day, chance_of_rain, daily_chance_of_rain: vale
+     *   Int.MAX_VALUE/MIN_VALUE (antes dava a volta, ex.: -1294967296).
+     * - objeto/lista num campo de texto (date, time, tz_id): os dois leem o JSON dele como texto (inválido), mas o
+     *   texto não é idêntico ao do org.json (barra escapada, 1.0 x 1); só muda o lixo, nunca o que é válido.
      */
-    fun converter(wa: JSONObject, agoraMs: Long, lat: Double, lon: Double, dias: Int, desdeAgora: Boolean, fahrenheit: Boolean): JSONObject {
-        val loc = wa.optJSONObject("location")
-        val fuso = loc?.optString("tz_id")?.takeIf { it.isNotBlank() }?.let { TimeZone.getTimeZone(it) } ?: TimeZone.getDefault()
+    fun converter(wa: WaResponse, agoraMs: Long, lat: Double, lon: Double, dias: Int, desdeAgora: Boolean, fahrenheit: Boolean): JSONObject {
+        val fuso = wa.location?.tzId?.takeIf { it.isNotBlank() }?.let { TimeZone.getTimeZone(it) } ?: TimeZone.getDefault()
         val local = SimpleDateFormat("yyyy-MM-dd'T'HH:mm", Locale.US).apply { timeZone = fuso }
         val soDia = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { timeZone = fuso }
         val horaAgora = local.format(java.util.Date(agoraMs)).take(13) + ":00"
         val hoje = soDia.format(java.util.Date(agoraMs))
-        // Chave que faltou: null em vez de NaN (JSONArray.put(NaN) lança e a previsão inteira caía; caça 02/12/2026)
-        fun tempD(o: JSONObject, base: String) = o.optDouble(if (fahrenheit) "${base}_f" else "${base}_c")
-        fun temp(o: JSONObject, base: String): Any = tempD(o, base).let { if (it.isNaN()) JSONObject.NULL else it }
+        fun escolher(c: Double?, f: Double?) = if (fahrenheit) f else c
+        // Hora sem temperatura/orvalho: null na lista (caça 02/12/2026: JSONArray.put(NaN) lançava e a previsão inteira caía).
+        fun ouNull(v: Double?): Any = v ?: JSONObject.NULL
+        fun codigo(c: WaCondition?) = codigoWmo(c?.code ?: 0)
 
-        val cur = wa.getJSONObject("current")
-        val diasA = wa.getJSONObject("forecast").getJSONArray("forecastday")
-        require(diasA.length() > 0) { "WeatherAPI sem dias" }
+        val cur = requireNotNull(wa.current) { "WeatherAPI sem current" }
+        val diasA = requireNotNull(wa.forecast?.forecastday) { "WeatherAPI sem forecastday" }
+        require(diasA.isNotEmpty()) { "WeatherAPI sem dias" }
 
         val hTempo = JSONArray(); val hTemp = JSONArray(); val hChance = JSONArray(); val hCod = JSONArray()
         val hVento = JSONArray(); val hVis = JSONArray(); val hOrv = JSONArray(); val hUv = JSONArray()
         val dTempo = JSONArray(); val dMax = JSONArray(); val dMin = JSONArray(); val dCod = JSONArray(); val dChance = JSONArray()
         val dNascer = JSONArray(); val dPor = JSONArray(); val dMm = JSONArray()
         var usados = 0
-        for (i in 0 until diasA.length()) {
-            val fd = diasA.getJSONObject(i)
-            val data = fd.optString("date")
+        for (item in diasA) {
+            val fd = requireNotNull(item) { "WeatherAPI: item de forecastday não é objeto" }   // o getJSONObject(i) lançava
+            val data = fd.date.orEmpty()
             if (data < hoje || usados >= dias) continue
             usados++
-            val day = fd.getJSONObject("day")
-            dTempo.put(data); dMax.put(tempD(day, "maxtemp")); dMin.put(tempD(day, "mintemp"))
-            dCod.put(codigoWmo(day.optJSONObject("condition")?.optInt("code") ?: 0))
-            dChance.put(day.optInt("daily_chance_of_rain", 0)); dMm.put(day.optDouble("totalprecip_mm", 0.0))
+            val day = requireNotNull(fd.day) { "WeatherAPI: dia sem day" }
+            // Sem máxima/mínima o antigo punha NaN e o put lançava (a previsão caía); continua caindo, sem passar por NaN.
+            dTempo.put(data)
+            dMax.put(requireNotNull(escolher(day.maxtempC, day.maxtempF)) { "WeatherAPI: dia sem máxima" })
+            dMin.put(requireNotNull(escolher(day.mintempC, day.mintempF)) { "WeatherAPI: dia sem mínima" })
+            dCod.put(codigo(day.condition))
+            dChance.put(day.dailyChanceOfRain?.toInt() ?: 0); dMm.put(day.totalprecipMm ?: 0.0)
             val meioDia = soDia.parse(data)!!.time + 12 * 3_600_000L
             val sol = Astronomia.nascerEPor(meioDia, lat, lon, fuso)
             dNascer.put(sol?.let { local.format(java.util.Date(it.first)) } ?: "${data}T06:00")
             dPor.put(sol?.let { local.format(java.util.Date(it.second)) } ?: "${data}T18:00")
-            val horas = fd.optJSONArray("hour") ?: continue
-            for (j in 0 until horas.length()) {
-                val h = horas.getJSONObject(j)
-                val t = h.optString("time").replace(' ', 'T').take(16)
+            val horas = fd.hour ?: continue
+            for (itemH in horas) {
+                val h = requireNotNull(itemH) { "WeatherAPI: hora não é objeto" }   // o getJSONObject(j) lançava
+                val t = h.time.orEmpty().replace(' ', 'T').take(16)
                 if (t.length != 16 || (desdeAgora && t < horaAgora)) continue
-                hTempo.put(t); hTemp.put(temp(h, "temp")); hChance.put(h.optInt("chance_of_rain", 0))
-                hCod.put(codigoWmo(h.optJSONObject("condition")?.optInt("code") ?: 0))
-                hVento.put(h.optDouble("wind_kph", 0.0)); hVis.put(h.optDouble("vis_km", 10.0) * 1000)
-                hOrv.put(temp(h, "dewpoint")); hUv.put(h.optDouble("uv", 0.0))
+                hTempo.put(t); hTemp.put(ouNull(escolher(h.tempC, h.tempF))); hChance.put(h.chanceOfRain?.toInt() ?: 0)
+                hCod.put(codigo(h.condition))
+                // vis_km absurdo (> 1e305) estouraria para infinito ao virar metros: fica o padrão, como sem o campo.
+                hVento.put(h.windKph ?: 0.0); hVis.put(h.visKm?.let { it * 1000 }?.takeIf { it.isFinite() } ?: 10000.0)
+                hOrv.put(ouNull(escolher(h.dewpointC, h.dewpointF))); hUv.put(h.uv ?: 0.0)
             }
         }
 
+        val tempAgora = requireNotNull(escolher(cur.tempC, cur.tempF)) { "WeatherAPI sem temperatura agora" }
         val current = JSONObject()
             .put("time", horaAgora)
-            .put("temperature_2m", tempD(cur, "temp"))
-            .put("apparent_temperature", tempD(cur, "feelslike").takeIf { !it.isNaN() } ?: tempD(cur, "temp"))
-            .put("relative_humidity_2m", cur.optInt("humidity", 0))
-            .put("weather_code", codigoWmo(cur.optJSONObject("condition")?.optInt("code") ?: 0))
-            .put("precipitation", cur.optDouble("precip_mm", 0.0))
-            .put("pressure_msl", cur.optDouble("pressure_mb", 1013.0))
-            .put("wind_speed_10m", cur.optDouble("wind_kph", 0.0))
-            .put("wind_direction_10m", cur.optInt("wind_degree", 0))
-            .put("is_day", cur.optInt("is_day", if (Astronomia.alturaSol(agoraMs, lat, lon) > 0) 1 else 0))
-        val ar = cur.optJSONObject("air_quality")
-        val aqi = ar?.let { aqiAmericano(it.optDouble("pm2_5").takeIf { v -> !v.isNaN() }, it.optDouble("pm10").takeIf { v -> !v.isNaN() }) }
+            .put("temperature_2m", tempAgora)
+            .put("apparent_temperature", escolher(cur.feelslikeC, cur.feelslikeF) ?: tempAgora)
+            .put("relative_humidity_2m", cur.humidity?.toInt() ?: 0)
+            .put("weather_code", codigo(cur.condition))
+            .put("precipitation", cur.precipMm ?: 0.0)
+            .put("pressure_msl", cur.pressureMb ?: 1013.0)
+            .put("wind_speed_10m", cur.windKph ?: 0.0)
+            .put("wind_direction_10m", cur.windDegree?.toInt() ?: 0)
+            .put("is_day", cur.isDay?.toInt() ?: if (Astronomia.alturaSol(agoraMs, lat, lon) > 0) 1 else 0)
+        val aqi = cur.airQuality?.let { aqiAmericano(it.pm25, it.pm10) }
         return JSONObject()
             .put("current", current)
             .put("hourly", JSONObject().put("time", hTempo).put("temperature_2m", hTemp).put("precipitation_probability", hChance)

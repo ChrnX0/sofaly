@@ -1,0 +1,121 @@
+package br.paulo.tvlauncher.weather
+
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.builtins.nullable
+import kotlinx.serialization.descriptors.PrimitiveKind
+import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
+import kotlinx.serialization.descriptors.SerialDescriptor
+import kotlinx.serialization.descriptors.nullable
+import kotlinx.serialization.encoding.Decoder
+import kotlinx.serialization.encoding.Encoder
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonDecoder
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.doubleOrNull
+
+/**
+ * O leitor de JSON das APIs de fora (refatoração G, 02/12/2026): era o `Json` privado do [MetJson]; agora o MET e a
+ * WeatherAPI ([WeatherApiJson]) usam o mesmo, e as próximas conversões também.
+ * Campos novos da API não quebram a leitura; um número entre aspas ainda vira número (como o optDouble aceitava).
+ */
+object ApiJson {
+    val json = Json { ignoreUnknownKeys = true; isLenient = true }
+}
+
+/**
+ * Número que nunca derruba a leitura, como o optDouble do JSONObject: null, texto que não é número, objeto, lista,
+ * NaN ou infinito = null (quem lê põe o padrão). Número entre aspas ("5.2") vale o número.
+ * Por quê: com Double? puro, um único campo estranho fazia a resposta inteira falhar, e o optDouble de antes só trocava
+ * aquele valor pelo padrão. NaN/infinito viram null aqui para nunca chegarem a um JSONArray.put (que lança no Android).
+ */
+object TolerantDouble : KSerializer<Double?> {
+    override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("TolerantDouble", PrimitiveKind.DOUBLE).nullable
+
+    override fun deserialize(decoder: Decoder): Double? {
+        val e = (decoder as? JsonDecoder)?.decodeJsonElement() ?: return decoder.decodeDouble().takeIf { it.isFinite() }
+        return (e as? JsonPrimitive)?.doubleOrNull?.takeIf { it.isFinite() }
+    }
+
+    override fun serialize(encoder: Encoder, value: Double?) {
+        if (value == null) encoder.encodeNull() else encoder.encodeDouble(value)
+    }
+}
+
+/**
+ * Inteiro tolerante, perto do optInt: um número com casas (1003.0, "1003") vira o inteiro (truncado); o resto, null
+ * (quem lê põe o padrão). Diferença de propósito: o optInt dava 0 para o texto "NaN" e Int.MAX_VALUE para "Infinity"
+ * (não lançava); aqui os dois são null, ou seja, o padrão do campo.
+ */
+object TolerantInt : KSerializer<Int?> {
+    override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("TolerantInt", PrimitiveKind.INT).nullable
+
+    override fun deserialize(decoder: Decoder): Int? = TolerantDouble.deserialize(decoder)?.toInt()
+
+    override fun serialize(encoder: Encoder, value: Int?) {
+        if (value == null) encoder.encodeNull() else encoder.encodeInt(value)
+    }
+}
+
+/**
+ * Texto tolerante, como o optString: texto vale ele mesmo; número/booleano vale o que está escrito ("7"); objeto ou
+ * lista vale o JSON dele (o optString também dava o toString(); quem lê trata como texto inválido). Diferença de
+ * propósito: null explícito é null aqui (o optString dava o texto "null"; ver o KDoc do [WeatherApiSource.converter]).
+ */
+object TolerantString : KSerializer<String?> {
+    override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("TolerantString", PrimitiveKind.STRING).nullable
+
+    override fun deserialize(decoder: Decoder): String? {
+        val e = (decoder as? JsonDecoder)?.decodeJsonElement() ?: return decoder.decodeString()
+        return when (e) {
+            is JsonNull -> null
+            is JsonPrimitive -> e.content
+            else -> e.toString()
+        }
+    }
+
+    override fun serialize(encoder: Encoder, value: String?) {
+        if (value == null) encoder.encodeNull() else encoder.encodeString(value)
+    }
+}
+
+/**
+ * Objeto tolerante, como o optJSONObject: o que não é objeto JSON (texto, número, lista, null) vira null em vez de
+ * derrubar a resposta inteira. Os campos de dentro seguem as regras do próprio [inner].
+ */
+abstract class TolerantObject<T : Any>(private val inner: KSerializer<T>) : KSerializer<T?> {
+    override val descriptor: SerialDescriptor = inner.descriptor.nullable
+
+    override fun deserialize(decoder: Decoder): T? {
+        val d = decoder as? JsonDecoder ?: return inner.deserialize(decoder)
+        val e = d.decodeJsonElement()
+        return if (e is JsonObject) d.json.decodeFromJsonElement(inner, e) else null
+    }
+
+    override fun serialize(encoder: Encoder, value: T?) {
+        if (value == null) encoder.encodeNull() else encoder.encodeSerializableValue(inner, value)
+    }
+}
+
+/**
+ * Lista de objetos tolerante, como o optJSONArray: o que não é lista vira null. Um item que não é objeto vira null
+ * DENTRO da lista (não some, para o índice não mudar): quem lê decide, como o antigo, se aquilo lança (getJSONObject(i))
+ * ou é pulado.
+ */
+abstract class TolerantList<T : Any>(private val inner: KSerializer<T>) : KSerializer<List<T?>?> {
+    private val lista = ListSerializer(inner.nullable)
+    override val descriptor: SerialDescriptor = lista.descriptor.nullable
+
+    override fun deserialize(decoder: Decoder): List<T?>? {
+        val d = decoder as? JsonDecoder ?: return lista.deserialize(decoder)
+        val e = d.decodeJsonElement() as? JsonArray ?: return null
+        return e.map { if (it is JsonObject) d.json.decodeFromJsonElement(inner, it) else null }
+    }
+
+    override fun serialize(encoder: Encoder, value: List<T?>?) {
+        if (value == null) encoder.encodeNull() else encoder.encodeSerializableValue(lista, value)
+    }
+}
