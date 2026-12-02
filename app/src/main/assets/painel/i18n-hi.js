@@ -2353,6 +2353,11 @@ traduzirPainelCom({T:{
 "a TV já tem o máximo de perfis":"टीवी पर पहले से अधिकतम प्रोफ़ाइलें हैं",
 "não consegui criar o perfil":"प्रोफ़ाइल नहीं बना सका",
 "não consegui apagar o perfil":"प्रोफ़ाइल नहीं मिटा सका",
+"Vídeos do protetor de tela":"स्क्रीनसेवर के वीडियो",
+"Os vídeos passam em laço, sem som, por trás do relógio quando o protetor está em modo de fotos e vídeos. Ficam só na TV (no pen drive, se houver). MP4, WebM ou MKV, até 600 MB cada.":"स्क्रीनसेवर के फ़ोटो और वीडियो पर सेट होने पर वीडियो बिना आवाज़ के, घड़ी के पीछे लूप में चलते हैं। ये केवल टीवी पर रहते हैं (USB ड्राइव हो तो उसी पर)। MP4, WebM या MKV, प्रत्येक अधिकतम 600 MB।",
+"Enviar vídeos…":"वीडियो भेजें…",
+"Nenhum vídeo ainda.":"अभी कोई वीडियो नहीं।",
+"esse vídeo não existe":"वह वीडियो मौजूद नहीं है",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 फ़ाइल भेजी गईं।"],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 टीवी पर वह सब कर सकेगा जो adb करता है।"],
@@ -2570,4 +2575,6 @@ traduzirPainelCom({T:{
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 रोकी गईं)"],
 ["^Bloqueio pausado até (.+)\\.$","ब्लॉकिंग $1 तक रुकी है।"],
 ["^Apagar o perfil “(.+)”\\?$","प्रोफ़ाइल “$1” मिटाएँ?"],
+["^(.+?)\\ vídeo\\(s\\)\\ na\\ TV\\.$","टीवी पर $1 वीडियो।"],
+["^(.+?)\\ de\\ (.+?)\\ vídeo\\(s\\)\\ enviado\\(s\\)\\.$","$2 में से $1 वीडियो भेजे गए।"],
 ]});

@@ -225,7 +225,7 @@ object ManutencaoNoturna {
             }
         }
         varrer(app.cacheDir, "cache/", app.cacheDir, 0)
-        for (sub in listOf("fotos-protetor", "backups")) File(app.filesDir, sub).let { if (it.isDirectory) varrer(app.filesDir, "files/", it, 1) }
+        for (sub in listOf("fotos-protetor", "videos-protetor", "backups")) File(app.filesDir, sub).let { if (it.isDirectory) varrer(app.filesDir, "files/", it, 1) }
         // Limpeza é rotina, não conserto: fica como OK (não aparece no resumo da manhã), com o número no detalhe.
         return ManutencaoRegras.Resultado.OK to if (n == 0) "" else "$n arquivos, ${ConsumoRede.texto(bytes)}"
     }
@@ -372,7 +372,7 @@ object ManutencaoRegras {
                 rel.startsWith("cache/logos/") -> idadeMs > 30 * DIA   // logos de canais: baixa de novo se precisar
                 else -> idadeMs > 14 * DIA                           // qualquer outro cache velho
             }
-            rel.startsWith("files/fotos-protetor/") -> nome.startsWith(".envio") && nome.endsWith(".tmp") && idadeMs > HORA
+            rel.startsWith("files/fotos-protetor/") || rel.startsWith("files/videos-protetor/") -> nome.startsWith(".envio") && nome.endsWith(".tmp") && idadeMs > HORA
             rel.startsWith("files/backups/") -> nome.endsWith(".tmp") && idadeMs > HORA
             else -> false
         }

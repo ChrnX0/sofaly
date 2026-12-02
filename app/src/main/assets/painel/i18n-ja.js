@@ -2353,6 +2353,11 @@ traduzirPainelCom({T:{
 "a TV já tem o máximo de perfis":"テレビのプロフィールはすでに上限です",
 "não consegui criar o perfil":"プロフィールを作成できませんでした",
 "não consegui apagar o perfil":"プロフィールを削除できませんでした",
+"Vídeos do protetor de tela":"スクリーンセーバーの動画",
+"Os vídeos passam em laço, sem som, por trás do relógio quando o protetor está em modo de fotos e vídeos. Ficam só na TV (no pen drive, se houver). MP4, WebM ou MKV, até 600 MB cada.":"スクリーンセーバーが写真と動画に設定されているとき、動画は音なしで時計の後ろにループ再生されます。動画はテレビ(USBドライブがあればその中)にだけ保存されます。MP4、WebM、MKV、1本あたり最大600 MB。",
+"Enviar vídeos…":"動画を送信…",
+"Nenhum vídeo ainda.":"動画はまだありません。",
+"esse vídeo não existe":"その動画はありません",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 個のファイルを送信しました。"],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 はテレビ上で adb と同じことができるようになります。"],
@@ -2570,4 +2575,6 @@ traduzirPainelCom({T:{
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1：$2（$3 件ブロック）"],
 ["^Bloqueio pausado até (.+)\\.$","$1 までブロックを一時停止中。"],
 ["^Apagar o perfil “(.+)”\\?$","プロフィール「$1」を削除しますか？"],
+["^(.+?)\\ vídeo\\(s\\)\\ na\\ TV\\.$","テレビに動画 $1 本。"],
+["^(.+?)\\ de\\ (.+?)\\ vídeo\\(s\\)\\ enviado\\(s\\)\\.$","動画 $2 本中 $1 本を送信しました。"],
 ]});

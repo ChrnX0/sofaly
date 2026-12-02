@@ -2353,6 +2353,11 @@ traduzirPainelCom({T:{
 "a TV já tem o máximo de perfis":"на телевізорі вже максимальна кількість профілів",
 "não consegui criar o perfil":"не вдалося створити профіль",
 "não consegui apagar o perfil":"не вдалося видалити профіль",
+"Vídeos do protetor de tela":"Відео заставки",
+"Os vídeos passam em laço, sem som, por trás do relógio quando o protetor está em modo de fotos e vídeos. Ficam só na TV (no pen drive, se houver). MP4, WebM ou MKV, até 600 MB cada.":"Відео відтворюються по колу, без звуку, за годинником, коли заставка налаштована на фото й відео. Вони зберігаються лише на телевізорі (на USB-накопичувачі, якщо він є). MP4, WebM або MKV, до 600 МБ кожне.",
+"Enviar vídeos…":"Надіслати відео…",
+"Nenhum vídeo ainda.":"Відео ще немає.",
+"esse vídeo não existe":"такого відео немає",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","Надіслано файлів: $1."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 зможе робити на телевізорі те саме, що й adb."],
@@ -2570,4 +2575,6 @@ traduzirPainelCom({T:{
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 заблоковано)"],
 ["^Bloqueio pausado até (.+)\\.$","Блокування призупинено до $1."],
 ["^Apagar o perfil “(.+)”\\?$","Видалити профіль «$1»?"],
+["^(.+?)\\ vídeo\\(s\\)\\ na\\ TV\\.$","Відео на телевізорі: $1."],
+["^(.+?)\\ de\\ (.+?)\\ vídeo\\(s\\)\\ enviado\\(s\\)\\.$","Надіслано відео: $1 з $2."],
 ]});

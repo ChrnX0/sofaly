@@ -2353,6 +2353,11 @@ traduzirPainelCom({T:{
 "a TV já tem o máximo de perfis":"η τηλεόραση έχει ήδη τον μέγιστο αριθμό προφίλ",
 "não consegui criar o perfil":"δεν μπόρεσα να δημιουργήσω το προφίλ",
 "não consegui apagar o perfil":"δεν μπόρεσα να διαγράψω το προφίλ",
+"Vídeos do protetor de tela":"Βίντεο προφύλαξης οθόνης",
+"Os vídeos passam em laço, sem som, por trás do relógio quando o protetor está em modo de fotos e vídeos. Ficam só na TV (no pen drive, se houver). MP4, WebM ou MKV, até 600 MB cada.":"Τα βίντεο παίζουν σε επανάληψη, χωρίς ήχο, πίσω από το ρολόι όταν η προφύλαξη οθόνης είναι ρυθμισμένη σε φωτογραφίες και βίντεο. Μένουν μόνο στην τηλεόραση (στο USB, αν υπάρχει). MP4, WebM ή MKV, έως 600 MB το καθένα.",
+"Enviar vídeos…":"Αποστολή βίντεο…",
+"Nenhum vídeo ainda.":"Δεν υπάρχουν βίντεο ακόμα.",
+"esse vídeo não existe":"αυτό το βίντεο δεν υπάρχει",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","Στάλθηκαν $1 αρχεία."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","Το $1 θα μπορεί να κάνει στην τηλεόραση ό,τι κάνει το adb."],
@@ -2570,4 +2575,6 @@ traduzirPainelCom({T:{
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 αποκλεισμένα)"],
 ["^Bloqueio pausado até (.+)\\.$","Ο αποκλεισμός σε παύση έως τις $1."],
 ["^Apagar o perfil “(.+)”\\?$","Διαγραφή του προφίλ «$1»;"],
+["^(.+?)\\ vídeo\\(s\\)\\ na\\ TV\\.$","$1 βίντεο στην τηλεόραση."],
+["^(.+?)\\ de\\ (.+?)\\ vídeo\\(s\\)\\ enviado\\(s\\)\\.$","Στάλθηκαν $1 από $2 βίντεο."],
 ]});

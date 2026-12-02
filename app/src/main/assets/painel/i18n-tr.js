@@ -2353,6 +2353,11 @@ traduzirPainelCom({T:{
 "a TV já tem o máximo de perfis":"TV'de zaten en fazla sayıda profil var",
 "não consegui criar o perfil":"profil oluşturulamadı",
 "não consegui apagar o perfil":"profil silinemedi",
+"Vídeos do protetor de tela":"Ekran koruyucu videoları",
+"Os vídeos passam em laço, sem som, por trás do relógio quando o protetor está em modo de fotos e vídeos. Ficam só na TV (no pen drive, se houver). MP4, WebM ou MKV, até 600 MB cada.":"Ekran koruyucu fotoğraf ve video modundayken videolar sessiz, döngü halinde saatin arkasında oynar. Yalnızca TV’de kalır (varsa USB belleğe). MP4, WebM veya MKV, her biri en fazla 600 MB.",
+"Enviar vídeos…":"Video gönder…",
+"Nenhum vídeo ainda.":"Henüz video yok.",
+"esse vídeo não existe":"bu video yok",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 dosya gönderildi."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1, TV'de adb'nin yaptığını yapabilecek."],
@@ -2570,4 +2575,6 @@ traduzirPainelCom({T:{
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 engellendi)"],
 ["^Bloqueio pausado até (.+)\\.$","Engelleme $1 saatine kadar duraklatıldı."],
 ["^Apagar o perfil “(.+)”\\?$","“$1” profili silinsin mi?"],
+["^(.+?)\\ vídeo\\(s\\)\\ na\\ TV\\.$","TV’de $1 video."],
+["^(.+?)\\ de\\ (.+?)\\ vídeo\\(s\\)\\ enviado\\(s\\)\\.$","$2 videodan $1 tanesi gönderildi."],
 ]});
