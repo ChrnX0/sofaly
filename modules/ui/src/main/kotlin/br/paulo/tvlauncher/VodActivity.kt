@@ -133,10 +133,11 @@ class VodActivity : Activity() {
     companion object {
         /** Códigos ISO 639-2 que não dizem idioma: indefinido, vários, sem fala, outros. */
         private val SEM_IDIOMA = setOf("und", "mul", "zxx", "mis")
-        internal const val EXTRA_FONTE = TvScreens.VOD_EXTRA_SOURCE
+        // Públicos (não internal): o TvScreensTest, no :app, confere que batem com os do TvScreens.
+        const val EXTRA_FONTE = TvScreens.VOD_EXTRA_SOURCE
         private const val EXTRA_ID = TvScreens.VOD_EXTRA_ID
         private const val EXTRA_EXT = TvScreens.VOD_EXTRA_EXT
-        internal const val EXTRA_TITULO = TvScreens.VOD_EXTRA_TITLE
+        const val EXTRA_TITULO = TvScreens.VOD_EXTRA_TITLE
         private const val EXTRA_TIPO = TvScreens.VOD_EXTRA_TYPE
         private const val EXTRA_URL = "url"
         private const val EXTRA_CHAVE_POS = "chave_pos"     // addons: a posição guardada por esta chave, não pelo endereço
