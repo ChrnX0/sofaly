@@ -68,4 +68,14 @@ class RelayPairingTest {
         assertTrue(RelayPairing.naHora(celularAtrasado, agora, chegouSeg = (agora - 2_000) / 1000))
         assertFalse(RelayPairing.naHora(RelayPairing.tecla("HOME", agora), agora, chegouSeg = (agora - 120_000) / 1000))   // ficou na caixa
     }
+
+    @Test fun servidorNaoRejuvenesceTeclaVelha() {
+        // Servidor comprometido segura a tecla 1 h e entrega com "created" de agora: a hora cifrada do celular denuncia.
+        val agora = 100_000_000L
+        val velha = RelayPairing.tecla("HOME", agora - 3_600_000)
+        assertFalse(RelayPairing.naHora(velha, agora, chegouSeg = agora / 1000))
+        assertFalse(RelayPairing.naHora(RelayPairing.tecla("HOME", agora + RelayPairing.FOLGA_RELOGIO_MS + 1), agora, chegouSeg = agora / 1000))
+        // Relógio do celular torto dentro da folga continua valendo.
+        assertTrue(RelayPairing.naHora(RelayPairing.tecla("HOME", agora - 9 * 60_000), agora, chegouSeg = agora / 1000))
+    }
 }

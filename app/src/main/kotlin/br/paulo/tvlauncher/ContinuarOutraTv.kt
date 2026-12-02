@@ -2,7 +2,6 @@ package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Planos
-import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import br.paulo.tvlauncher.network.EntreTvs
@@ -22,19 +21,11 @@ import org.json.JSONObject
  * própria fonte; não dá para abrir o mesmo vídeo de lá).
  */
 object ContinuarOutraTv {
-    const val ACAO_ENVIAR = "br.paulo.tvlauncher.CONTINUAR_ENVIAR"
-
     @Volatile private var pendente: Pair<JuntoRegras.Continuar, Long>? = null
     /** Tokens dos pedidos que ESTA TV mandou (5 min): a outra TV confere aqui antes de mostrar o cartão. */
     private val enviados = HashMap<String, Long>()
     /** Pedidos recebidos na última hora (limite igual ao dos convites). */
     private val recebidosHora = ArrayList<Long>()
-
-    /** Do player (processo ":player"): manda o pedido ao principal, que fala com a outra TV. */
-    fun enviarDoPlayer(a: Activity, host: String, titulo: String, chave: String, posMs: Long, url: String?) {
-        a.sendBroadcast(Intent(ACAO_ENVIAR).setClassName(a.packageName, JuntoReceiver::class.java.name)
-            .putExtra("host", host).putExtra("titulo", titulo).putExtra("chave", chave).putExtra("pos", posMs).putExtra("url", url))
-    }
 
     fun doPlayer(ctx: Context, i: Intent) {
         val app = ctx.applicationContext
