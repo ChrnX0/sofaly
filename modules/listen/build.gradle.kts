@@ -3,6 +3,7 @@
 plugins {
     id("com.android.library")
     id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.serialization")   // JSON tipado (RadioBrowserModels; refatoração G)
 }
 
 android {
@@ -27,4 +28,5 @@ dependencies {
     implementation(project(":media"))
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     implementation("androidx.annotation:annotation:1.11.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")   // JSON tipado (RadioBrowserModels; refatoração G)
 }
