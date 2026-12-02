@@ -174,8 +174,9 @@ class ExtrasActivity : Activity() {
     private fun infoNoite(): ColumnsScreen.Info {
         val ini = NoiteCasa.inicio(this); val fim = NoiteCasa.fim(this)
         val filtroSegue = FiltroNoturno.inicio(this) == ini && FiltroNoturno.fim(this) == fim
-        return ColumnsScreen.Info(getString(R.string.noite_casa_titulo), "${hhmm(ini)} – ${hhmm(fim)}",
-            getString(if (filtroSegue) R.string.noite_casa_corpo else R.string.noite_casa_corpo_filtro_proprio))
+        // Só o texto que explica: o título e as horas já estão na lista e nas duas linhas ao lado (varredura de melhorias
+        // 01/12/2026: o mesmo "23:00 – 07:00" aparecia três vezes).
+        return ColumnsScreen.Info(body = getString(if (filtroSegue) R.string.noite_casa_corpo else R.string.noite_casa_corpo_filtro_proprio))
     }
 
     /** Coluna da direita do filtro noturno: ligado agora, ou a que horas liga; e o que ele faz. */

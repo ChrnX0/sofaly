@@ -192,7 +192,7 @@ object PainelTls {
     }
 
     /** Assina e confere um texto qualquer: a chave privada [pk] é a do certificado? */
-    internal fun mesmoPar(pk: java.security.PrivateKey, pub: java.security.PublicKey): Boolean = try {
+    fun mesmoPar(pk: java.security.PrivateKey, pub: java.security.PublicKey): Boolean = try {
         val dado = "onetv-painel-tls".toByteArray()
         val ass = java.security.Signature.getInstance("SHA256withECDSA").apply { initSign(pk); update(dado) }.sign()
         java.security.Signature.getInstance("SHA256withECDSA").apply { initVerify(pub); update(dado) }.verify(ass)

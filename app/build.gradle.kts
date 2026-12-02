@@ -287,9 +287,8 @@ android.sourceSets["main"].jniLibs.srcDir(rootProject.file("nativo/libs"))
 // Refatoração G, etapa 3: src/main/res é compilada pelo módulo :resources (R = br.paulo.tvlauncher.resources.R).
 // Se o app também a lesse, cada recurso entraria duas vezes.
 android.sourceSets["main"].res.setSrcDirs(emptyList<File>())
-// Relay do api.sofaly.tv (26/11/2026): a parte pura (criptografia, envelopes, WebSocket) mora em relay-core/ e é
-// compilada junto no app da TV e no app do celular, para os dois lados nunca divergirem.
-android.sourceSets["main"].java.srcDir(rootProject.file("relay-core/src/main/kotlin"))
+// Relay do api.sofaly.tv (26/11/2026): a parte pura (relay-core/) é compilada no :system desde 01/12/2026 (lá mora o
+// relay da TV); compilar aqui também poria cada classe duas vezes no APK.
 tasks.named("preBuild") { dependsOn(compilarTunel) }
 
 // Refatoração G (27/11/2026): os APKs das partes, para o Atualizador (o site e a Play não usam isto).

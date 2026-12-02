@@ -18,6 +18,11 @@ import org.json.JSONObject
  * Estado em memória de propósito: um pareamento que o launcher perdeu no meio (reinício) só recomeça com código novo.
  */
 object RelayCasas {
+    /** "Continuar na outra TV" chegou de outra casa (ContinuarOutraTv.receber, no :app; ligado no CoreHooks). */
+    @Volatile var onContinue: (ctx: Context, body: JSONObject?, from: String) -> Unit = { _, _, _ -> }
+    /** Uma chamada da Sessão junto chegou de outra casa (SessaoJunto.doRelay, no :app; ligado no CoreHooks). */
+    @Volatile var onTogether: (ctx: Context, from: String, path: String, body: JSONObject) -> Unit = { _, _, _, _ -> }
+
     private const val TAG = "TvLauncher.Casas"
     /** O código vale 10 min no servidor (LIMITS.pairingTtlSec); aqui a espera é a mesma. */
     const val VALIDADE_MS = 10 * 60_000L
@@ -169,7 +174,7 @@ object RelayCasas {
 
     private fun abrirTela(ctx: Context) {
         runCatching {
-            ctx.startActivity(Intent(ctx, br.paulo.tvlauncher.CasasActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            ctx.startActivity(br.paulo.tvlauncher.TvScreens.intent(ctx, br.paulo.tvlauncher.TvScreens.HOUSES).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }.onFailure { Log.w(TAG, "tela: ${it.javaClass.simpleName}") }
     }
 
@@ -189,7 +194,7 @@ object RelayCasas {
 
     fun receberJunto(ctx: Context, de: RelayTv.Pareado, m: RelayEnvelope.Mensagem) {
         val (caminho, corpo) = RelayHouses.lerJunto(m) ?: run { Log.w(TAG, "fora da lista: ${m.tipo.take(20)}"); return }
-        if (caminho == "/continuar") br.paulo.tvlauncher.ContinuarOutraTv.receber(ctx, corpo, host(de.id))
-        else br.paulo.tvlauncher.SessaoJunto.doRelay(ctx, host(de.id), caminho, corpo)
+        if (caminho == "/continuar") onContinue(ctx, corpo, host(de.id))
+        else onTogether(ctx, host(de.id), caminho, corpo)
     }
 }

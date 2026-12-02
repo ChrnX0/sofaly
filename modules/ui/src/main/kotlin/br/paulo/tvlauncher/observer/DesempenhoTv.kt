@@ -76,7 +76,7 @@ object DesempenhoTv {
             if (Desempenho.aquecendo(obsInicio, android.os.Process.getStartUptimeMillis())) ultimaRodada = "aquecimento: $resumo"
             else {
                 ultimaRodada = resumo
-                ObserverTv.publish(ObserverCore.Signal.SLOW_FRAMES_PCT, obsLentos * 100L / obsQuadros)
+                ObserverStore.onPublish(ObserverCore.Signal.SLOW_FRAMES_PCT, obsLentos * 100L / obsQuadros)
             }
             zerarRodadaObs()
         }

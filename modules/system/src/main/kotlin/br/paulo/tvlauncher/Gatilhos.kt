@@ -18,7 +18,7 @@ import br.paulo.tvlauncher.alarm.Aniversarios
 import br.paulo.tvlauncher.alarm.FiltroRede
 import br.paulo.tvlauncher.alarm.RelogioGatilhos
 import br.paulo.tvlauncher.home.MidiaRecente
-import br.paulo.tvlauncher.network.Cenas
+import br.paulo.tvlauncher.network.SceneNames
 import br.paulo.tvlauncher.settings.Extras
 import org.json.JSONObject
 
@@ -55,7 +55,7 @@ object Gatilhos {
     /** {"midia_tocou": "Cinema"}: evento → nome da cena. Ignora evento desconhecido e nome inválido. Pura. */
     fun lerJson(texto: String?): Map<Evento, String> = try {
         val o = JSONObject(texto ?: "{}")
-        Evento.values().mapNotNull { e -> o.optString(e.chave).trim().takeIf { Cenas.nomeValido(it) }?.let { e to it } }.toMap()
+        Evento.values().mapNotNull { e -> o.optString(e.chave).trim().takeIf { SceneNames.valid(it) }?.let { e to it } }.toMap()
     } catch (e: Exception) { emptyMap() }
 
     fun paraJson(m: Map<Evento, String>): String = JSONObject().apply { for ((e, c) in m) put(e.chave, c) }.toString()
@@ -84,7 +84,7 @@ object Gatilhos {
         Fundo.rodar {
             val cond = soSe(app)[e].orEmpty()
             if (cond.isNotEmpty() && !SoSe.todas(cond, SoSeTv.estado(app))) { Log.i(TAG, "${e.chave}: só se ${cond.map { it.chave.substringBefore(':') }} não vale agora"); return@rodar }
-            Log.i(TAG, "${e.chave}: ${Cenas.rodar(app, cena, "evento")}")
+            Log.i(TAG, "${e.chave}: ${runScene(app, cena, "evento")}")
         }
     }
 
@@ -108,7 +108,7 @@ object Gatilhos {
     /** Do processo :player (VodActivity): avisa o processo principal, onde as cenas rodam. [acabou] = o filme chegou ao fim (10.6). */
     fun avisarDoPlayer(ctx: Context, tocando: Boolean, acabou: Boolean = false) {
         try {
-            ctx.sendBroadcast(Intent(ACAO_MIDIA).setComponent(ComponentName(ctx, GatilhoReceiver::class.java)).putExtra("tocando", tocando)
+            ctx.sendBroadcast(Intent(ACAO_MIDIA).setComponent(ComponentName(ctx.packageName, TvScreens.className(TvScreens.TRIGGER_RECEIVER))).putExtra("tocando", tocando)
                 .putExtra("acabou", acabou))
         } catch (e: Exception) { Log.w(TAG, "aviso do player: $e") }
     }
@@ -127,7 +127,7 @@ object Gatilhos {
                 override fun onReceive(c: Context, i: Intent) {
                     if (i.action != Intent.ACTION_SCREEN_ON) return
                     disparar(app, Evento.TV_LIGOU)
-                    CuidarDeLongeTv.tvLigou(app)   // Cuidar de longe: "ligou hoje" (79) e lembrete que esperava a tela (78)
+                    onTvOn(app)   // Cuidar de longe: "ligou hoje" (79) e lembrete que esperava a tela (78)
                 }
             }
             if (Build.VERSION.SDK_INT >= 33) app.registerReceiver(tela, IntentFilter(Intent.ACTION_SCREEN_ON), Context.RECEIVER_NOT_EXPORTED)
@@ -138,7 +138,7 @@ object Gatilhos {
         // Sessões de mídia de outros apps: só com o acesso às notificações (sem ele, SecurityException: fica só o player).
         try {
             val msm = app.getSystemService(MediaSessionManager::class.java) ?: return
-            val ouvinte = ComponentName(app, OuvinteNotificacoes::class.java)
+            val ouvinte = TvNotifications.component(app)
             val aoMudar = MediaSessionManager.OnActiveSessionsChangedListener { cs -> acompanhar(app, cs.orEmpty()) }
             msm.addOnActiveSessionsChangedListener(aoMudar, ouvinte, principal)
             acompanhar(app, msm.getActiveSessions(ouvinte))
@@ -162,6 +162,12 @@ object Gatilhos {
 
     /** O cartão "lembretes da casa" da HOME (gancho ligado em CoreHooks: a HOME mora no :app). */
     @Volatile var aoLembretesCasa: (Context) -> Unit = {}
+
+    /** Roda a cena [nome] (Cenas.rodar, no :app: o catálogo fechado e as Confirmações). Ligado no CoreHooks. */
+    @Volatile var runScene: (ctx: Context, nome: String, origem: String) -> String = { _, _, _ -> "sem cenas" }
+
+    /** A TV ligou a tela: o "Cuidar de longe" anota (CuidarDeLongeTv.tvLigou). Ligado no CoreHooks. */
+    @Volatile var onTvOn: (Context) -> Unit = {}
 
     @Volatile private var conferidoEm = 0L
 
