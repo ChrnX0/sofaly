@@ -167,7 +167,7 @@ import br.paulo.tvlauncher.image.Images
 private const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
 private const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
 
-private const val ICONE_ECLIPSE = "eclipse"  // no lugar de um emoji: sol coberto pela lua (IconeEclipse). So aparece durante um eclipse solar REAL (ver Eclipse.kt e o Config.kt)
+internal const val ICONE_ECLIPSE = "eclipse"  // no lugar de um emoji: sol coberto pela lua (IconeEclipse). So aparece durante um eclipse solar REAL (ver Eclipse.kt e o Config.kt)
 
 /**
  * A tela inicial inteira. A interface é montada por código (sem arquivos XML de layout):
@@ -178,7 +178,7 @@ class MainActivity : Activity() {
     /** Um app instalado: pacote (identificador), nome e o ícone redondo. */
 
     internal val ui = Handler(Looper.getMainLooper())          // roda código na thread da tela
-    private val rede = Executors.newSingleThreadExecutor()    // roda chamadas de internet fora da thread da tela
+    internal val rede = Executors.newSingleThreadExecutor()    // roda chamadas de internet fora da thread da tela
 
     // Paleta: tons frios e quase neutros, para a tela não competir com os banners dos apps.
     internal val textoClaro = 0xFFE8EEEA.toInt()
@@ -191,27 +191,27 @@ class MainActivity : Activity() {
     internal val fonteUi by lazy { Fontes.ui(this, tema) }
 
     internal var fundo: View? = null                 // o fundo vivo do tema (céu, pintura, mostrador)
-    @Volatile private var pontoAtual: Localizacao.Ponto? = null
-    private var ultimoCodigo = -1
-    private var ultimoChovendo = false
-    private var ultimoChuvaAgora = false   // chuva provável agora: só o ícone (o fundo segue a chuva de verdade)
+    @Volatile internal var pontoAtual: Localizacao.Ponto? = null
+    internal var ultimoCodigo = -1
+    internal var ultimoChovendo = false
+    internal var ultimoChuvaAgora = false   // chuva provável agora: só o ícone (o fundo segue a chuva de verdade)
 
-    private lateinit var txtIcone: TextView   // so para o texto de reserva
-    private lateinit var imgIcone: ImageView   // o icone do clima (imagem de assets/clima/)
+    internal lateinit var txtIcone: TextView   // so para o texto de reserva
+    internal lateinit var imgIcone: ImageView   // o icone do clima (imagem de assets/clima/)
     internal lateinit var txtTemp: TextView
     internal lateinit var txtChuva: TextView   // a linha informativa embaixo da temperatura: chuva prevista ou a condicao de agora
     internal lateinit var linhaChuva: LinearLayout
     // Chance de chuva curta na linha do clima (Paulo, 30/11/2026: "trocar o Chuva por um ícone de guarda-chuva e a
     // porcentagem"): guarda-chuva + "61%". A frase inteira ("Chuva 61% em 3 h") segue em txtChuva, escondida, e é o que a
     // Ilha mostra com o foco no clima (detalheDoFoco) e o que as outras cópias da linha leem.
-    private lateinit var iconeChance: ImageView
-    private lateinit var txtChance: TextView
+    internal lateinit var iconeChance: ImageView
+    internal lateinit var txtChance: TextView
     /** Asas da barra única: a linha do clima só aparece na forma curta (guarda-chuva + %); a frase fica para a Ilha. */
     internal var chuvaSoCurta = false
     internal var ultimaChance = -1   // a última chance passada a mostrarChance
     internal lateinit var txtMax: TextView   // "↑ 32°" ao lado da temperatura
     internal lateinit var txtMin: TextView   // "↓ 18°"
-    private lateinit var iconeEclipse: IconeEclipse   // sol parcialmente coberto pela lua, desenhado em codigo
+    internal lateinit var iconeEclipse: IconeEclipse   // sol parcialmente coberto pela lua, desenhado em codigo
     // Lugar do clima trocado no painel (LocalClima.kt; o painel roda neste mesmo processo): busca o clima na hora.
     // Campo (e não lambda solta): o SharedPreferences guarda o ouvinte por referência fraca.
     private val ouvinteLocal = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, chave ->
@@ -260,9 +260,9 @@ class MainActivity : Activity() {
     internal var capaPedida: String? = null   // o pacote cuja capa a tela espera (se o foco andar, a que chegar atrasada não aparece)
     internal var instalados: List<Item> = emptyList()          // todos os apps de TV instalados (inclui os ocultos)
     internal var visiveis: List<Item> = emptyList()            // os que a cruz mostra, em ordem (HomeAppLoader.visible)
-    private var iconeClima: String? = null        // icone que o CLIMA mandou na ultima busca (o eclipse so o substitui enquanto dura)
-    private var ceuCoberto = false                // nuvens ou chuva (codigo > 2): o eclipse nao seria visto, entao fica o icone do clima
-    private var eclipseAgora: Eclipse.Estado? = null   // null = nao ha eclipse neste minuto
+    internal var iconeClima: String? = null        // icone que o CLIMA mandou na ultima busca (o eclipse so o substitui enquanto dura)
+    internal var ceuCoberto = false                // nuvens ou chuva (codigo > 2): o eclipse nao seria visto, entao fica o icone do clima
+    internal var eclipseAgora: Eclipse.Estado? = null   // null = nao ha eclipse neste minuto
 
     // Tarefas que se repetem enquanto a tela está visível (e param em onPause, para não gastar rede à toa).
     private val tarefaClima = object : Runnable {
@@ -328,7 +328,7 @@ class MainActivity : Activity() {
     }
 
     /** Uma pílula do topo vai sumir com o foco nela: o foco vai para a cruz (não pode ficar num texto invisível). */
-    private fun focoPadrao() { cruz?.requestFocus() }
+    internal fun focoPadrao() { cruz?.requestFocus() }
 
     private fun avaliarSemInternet() {
         ui.removeCallbacks(tarefaSemInternet)
@@ -1167,7 +1167,7 @@ class MainActivity : Activity() {
     }
 
     /** Passa ao fundo vivo a hora, o lugar e o clima de agora (ver Fundos.kt). */
-    private fun atualizarFundo() {
+    internal fun atualizarFundo() {
         val p = pontoAtual
         // Antes da primeira busca, o lugar salvo com o clima (como recalcularDiaNoite): sem ele o fundo calculava o sol
         // em 0°/0° e "Com o tempo" trocava para a Noite numa tarde de sol (revisão do #825).
@@ -1244,7 +1244,7 @@ class MainActivity : Activity() {
     private fun avatarDaBolinha() =
         if (ModoVisita.ativo(this)) PerfilAvatar.avatar(this, dp(44), conta = null) else PerfilAvatar.avatar(this, dp(44))
 
-    private var ultimaTemp: Int? = null   // a temperatura mostrada no topo (para a linha "Hoje" da previsao bater com ela)
+    internal var ultimaTemp: Int? = null   // a temperatura mostrada no topo (para a linha "Hoje" da previsao bater com ela)
 
     /** Abre a tela da previsao (ver PrevisaoActivity.kt); leva a temperatura do topo para as duas telas baterem. */
     internal fun abrirPrevisao() {
@@ -1490,35 +1490,10 @@ class MainActivity : Activity() {
 
     // ---------------------------------------------------------------- HOME recomendada: capa do foco e Continuar
 
-    /** Pílula de vidro do topo: o componente padrão do sistema de design (Estilo.pilula), com o foco padrão. */
-    private fun pilula(icone: android.graphics.drawable.Drawable? = null, vidro: Boolean = true): LinearLayout =
-        Estilo.pilula(this, icone, vidro = vidro)
-
     internal lateinit var pilulaVencimento: LinearLayout
     internal lateinit var avisos: LinearLayout   // 2ª cápsula do topo: despertador, timer e lista vencendo
 
-    /** A cápsula dos avisos só aparece com pelo menos um deles (vazia, sobrava uma bolha de vidro sem nada). */
-    private fun atualizarAvisos() {
-        val algum = (0 until avisos.childCount).any { avisos.getChildAt(it).visibility == View.VISIBLE }
-        avisos.visibility = if (algum) View.VISIBLE else View.GONE
-    }
     internal lateinit var txtVencimento: TextView
-
-    /** Lê o vencimento das listas fora da tela (decifra as contas) e mostra/esconde a pílula. */
-    private fun atualizarPilulaVencimento() {
-        if (!PlayerArmazem.temContas(this)) { pilulaVencimento.visibility = View.GONE; atualizarAvisos(); return }
-        Fundo.rodar {
-            val texto = runCatching { ContaIptv.avisoVencimento(PlayerArmazem.vencimentos(this), System.currentTimeMillis(),
-                t = ContaIptv.Textos(venceHoje = getString(R.string.cl_ci_vence_hoje), venceuCurto = getString(R.string.ci_venceu),
-                    venceAmanha = getString(R.string.ci_vence_amanha), venceEmDias = { d -> getString(R.string.ci_vence_em, d) })) }.getOrNull()
-            ui.post {
-                if (isDestroyed) return@post
-                if (texto == null) { if (pilulaVencimento.hasFocus()) focoPadrao(); pilulaVencimento.visibility = View.GONE }
-                else { txtVencimento.text = texto; pilulaVencimento.visibility = View.VISIBLE }
-                atualizarAvisos()
-            }
-        }
-    }
 
     internal lateinit var txtJogo: TextView
     // Cartões próprios da tela inicial (HomeCards, 18/11/2026)
@@ -1535,40 +1510,6 @@ class MainActivity : Activity() {
     /** Próximo jogo do "Meu time" para a linha do item TV da cruz (HomeCards, chave CARTAO_PLACAR). */
     @Volatile internal var jogoCruz: String? = null
 
-    /**
-     * As pílulas dos cartões próprios: lê o guardado (rápido) e mostra; depois, fora da tela, busca a cotação e testa os
-     * serviços (cada um tem o seu intervalo) e, se algo mudou, mostra de novo.
-     */
-    private fun atualizarPilulasCartoes(buscar: Boolean = false) {
-        Fundo.rodar("cartoes") {
-            if (buscar) {
-                val mudou = runCatching { HomeCardsTv.atualizarCotacoes(this) }.getOrDefault(false) or
-                    runCatching { HomeCardsTv.testarServicos(this) }.getOrDefault(false)
-                if (mudou) ui.post { if (!isDestroyed) atualizarPilulasCartoes() }
-                runCatching { HomeCardsTv.avisarLembretes(this) }
-            }
-            val cotacao = runCatching { HomeCardsTv.textoCotacao(this) }.getOrNull()
-            val lembretes = runCatching { HomeCardsTv.textosLembretes(this) }.getOrDefault(emptyList())
-            val contagem = runCatching { HomeCardsTv.textoContagem(this) }.getOrNull()
-            val servico = runCatching { HomeCardsTv.textoServicoFora(this) }.getOrNull()
-            val jogo = runCatching { if (Extras.ligado(this, Extras.Chave.CARTAO_PLACAR)) LembretesTv.proximoJogo(this) else null }.getOrNull()
-            ui.post {
-                if (isDestroyed) return@post
-                cortadas.clear()   // de novo com todos; o ajuste da barra (esquerda) corta o que não couber
-                fun mostrar(p: LinearLayout, t: TextView, texto: String?) {
-                    if (texto == null) { if (p.hasFocus()) focoPadrao(); p.visibility = View.GONE }
-                    else { t.text = texto; p.visibility = View.VISIBLE }
-                }
-                mostrar(pilulaCotacao, txtCotacao, cotacao)
-                mostrar(pilulaLembreteCasa, txtLembreteCasa, lembretes.firstOrNull()?.let { it + if (lembretes.size > 1) "  +${lembretes.size - 1}" else "" })
-                mostrar(pilulaContagem, txtContagem, contagem)
-                mostrar(pilulaServico, txtServico, servico)
-                atualizarAvisos()
-                atualizarIlha()
-                if (jogo != jogoCruz) { jogoCruz = jogo; atualizarCruz() }
-            }
-        }
-    }
     internal lateinit var pilulaAniversario: LinearLayout
     internal lateinit var txtAniversario: TextView
     internal lateinit var pilulaJogo: LinearLayout
@@ -1577,18 +1518,18 @@ class MainActivity : Activity() {
     internal val capsulaPronta get() = ::capsulaTocando.isInitialized
     internal lateinit var capsulaTocando: LinearLayout
     internal lateinit var pilulaTocando: LinearLayout
-    private lateinit var capaTocando: ImageView
+    internal lateinit var capaTocando: ImageView
     internal lateinit var barrasTocando: BarrasSom
     internal lateinit var txtTocandoTitulo: TextView
-    private lateinit var txtTocandoSub: TextView
-    private var pacoteTocando: String? = null
-    private var tocandoNosso = false   // a pílula é a nossa rádio (OuvirServico), não outro app
-    private var tipoNosso = ""          // "radio" ou "podcast"
-    private var capaTocandoDe: String? = null   // pacote + título da capa na tela (não redesenha a mesma)
+    internal lateinit var txtTocandoSub: TextView
+    internal var pacoteTocando: String? = null
+    internal var tocandoNosso = false   // a pílula é a nossa rádio (OuvirServico), não outro app
+    internal var tipoNosso = ""          // "radio" ou "podcast"
+    internal var capaTocandoDe: String? = null   // pacote + título da capa na tela (não redesenha a mesma)
     private val vigiaTocando by lazy { TocandoAgoraTv.Vigia(this) { ui.removeCallbacks(tarefaTocando); ui.post(tarefaTocando) } }
 
     /** Lê o que toca fora da thread da tela e mostra ou esconde a pílula. Pausada e visível: confere de novo em 1 min. */
-    private val tarefaTocando = Runnable {
+    internal val tarefaTocando = Runnable {
         filaApps.execute {
             val p = runCatching { TocandoAgoraTv.paraHome(this) }.getOrNull()
             val icone = if (p != null && p.capa == null) runCatching { Images.systemIcon("MainActivity", packageManager, p.pacote) }.getOrNull() else null
@@ -1598,85 +1539,6 @@ class MainActivity : Activity() {
 
     /** O que o NOSSO som toca agora (tipo "radio"/"podcast" -> título): a linha de baixo de Rádio/Podcasts na cruz diz. */
     internal var ouvindoCruz: Pair<String, String>? = null
-
-    private fun mostrarTocando(p: TocandoAgoraTv.Pilula?, icone: android.graphics.drawable.Drawable?) {
-        ui.removeCallbacks(tarefaTocando)
-        // Plugin de fundo que pediu "tocando agora" (24/11/2026): título e artista, nada mais (nem o pacote).
-        (fundo as? br.paulo.tvlauncher.screensaver.WallpaperPluginView)?.tocando(p?.tocando == true, p?.titulo, p?.subtitulo)
-        val ouvindo = p?.takeIf { it.nosso && it.tocando }?.let { it.tipoNosso.ifEmpty { "radio" } to it.titulo }
-        if (ouvindo != ouvindoCruz) { ouvindoCruz = ouvindo; atualizarCruz() }
-        if (p == null) {
-            if (pilulaTocando.hasFocus()) focoPadrao()   // o foco não pode ficar numa pílula invisível
-            capsulaTocando.visibility = View.GONE
-            barrasTocando.tocando = false
-            pacoteTocando = null; capaTocandoDe = null; capaTocando.setImageDrawable(null); tocandoNosso = false
-            return
-        }
-        pacoteTocando = p.pacote
-        tocandoNosso = p.nosso; tipoNosso = p.tipoNosso
-        txtTocandoTitulo.text = p.titulo
-        txtTocandoSub.text = p.subtitulo
-        barrasTocando.tocando = p.tocando
-        val de = p.pacote + "\u0000" + p.titulo + (if (p.capa != null) "" else "\u0000icone")
-        if (de != capaTocandoDe) {
-            capaTocandoDe = de
-            if (p.capa != null) capaTocando.setImageBitmap(p.capa) else capaTocando.setImageDrawable(icone)
-        }
-        pilulaTocando.contentDescription = getString(R.string.l75_pilula, p.titulo, p.subtitulo)
-        capsulaTocando.visibility = View.VISIBLE
-        // Pausada: some sozinha depois do prazo. A nossa rádio: confere também tocando (se o ":player" cair, não há aviso).
-        if (!p.tocando || p.nosso) ui.postDelayed(tarefaTocando, 60_000)
-        atualizarIlha()   // pausar/continuar não muda o tamanho de nada: a Ilha não veria pela arrumação da tela
-    }
-
-    /** Ideia 93: aniversário hoje ou amanhã (lista da TV). Mais de um: o primeiro e "+N". */
-    private fun atualizarPilulaAniversario() {
-        Fundo.rodar {
-            val textos = runCatching { Aniversarios.textos(this) }.getOrDefault(emptyList())
-            ui.post {
-                if (isDestroyed) return@post
-                if (textos.isEmpty()) { if (pilulaAniversario.hasFocus()) focoPadrao(); pilulaAniversario.visibility = View.GONE }
-                else {
-                    txtAniversario.text = "\uD83C\uDF82 " + textos.first() + if (textos.size > 1) "  +${textos.size - 1}" else ""
-                    pilulaAniversario.visibility = View.VISIBLE
-                }
-                atualizarAvisos()
-            }
-        }
-    }
-
-    /** Ideia 12: lê os lembretes fora da tela e mostra/esconde a pílula do próximo jogo do "Meu time" (LembretesTv). */
-    private fun atualizarPilulaJogo() {
-        Fundo.rodar {
-            val texto = runCatching { LembretesTv.proximoJogo(this) }.getOrNull()
-            ui.post {
-                if (isDestroyed) return@post
-                if (texto == null) { if (pilulaJogo.hasFocus()) focoPadrao(); pilulaJogo.visibility = View.GONE }
-                else { txtJogo.text = texto; pilulaJogo.visibility = View.VISIBLE }
-                atualizarAvisos()
-            }
-        }
-    }
-
-    /** O próximo despertador na pílula: "hoje 18:30", "amanhã 6:30" ou "sáb 7:00". Sem alarme, a pílula some. */
-    private fun atualizarPilulaAlarme() {
-        val prox = runCatching { Despertador.proximo(this) }.getOrNull()
-        if (prox == null) { alarmeEm = null; if (pilulaAlarme.hasFocus()) focoPadrao(); pilulaAlarme.visibility = View.GONE; atualizarAvisos(); return }
-        val quando = java.util.Calendar.getInstance().apply { timeInMillis = prox.second }
-        val hoje = java.util.Calendar.getInstance()
-        val dias = ((java.time.LocalDate.of(quando.get(java.util.Calendar.YEAR), quando.get(java.util.Calendar.MONTH) + 1, quando.get(java.util.Calendar.DAY_OF_MONTH)).toEpochDay()) -
-            java.time.LocalDate.of(hoje.get(java.util.Calendar.YEAR), hoje.get(java.util.Calendar.MONTH) + 1, hoje.get(java.util.Calendar.DAY_OF_MONTH)).toEpochDay())
-        val hora = TimeText.clock(prox.second)   // segue o 12/24 h do relógio (caça 02/12)
-        val dia = when (dias) {
-            0L -> getString(R.string.home_alarme_hoje)
-            1L -> getString(R.string.home_alarme_amanha)
-            else -> java.text.SimpleDateFormat("EEE", java.util.Locale.getDefault()).format(java.util.Date(prox.second)).trimEnd('.')
-        }
-        alarmeEm = prox.second
-        txtAlarme.text = "$dia $hora"
-        pilulaAlarme.visibility = View.VISIBLE
-        atualizarAvisos()
-    }
 
     /**
      * "Diga o que quer ver": abre o Gemini, igual ao botão do microfone do controle.
@@ -2428,144 +2290,13 @@ class MainActivity : Activity() {
     // ---------------------------------------------------------------- clima, lua e rede
 
     /** Quando a última busca começou (thread da tela). O onAvailable da rede chega logo depois do onResume. */
-    private var ultimaBuscaClimaMs = 0L
-
-    private fun buscarClima() {
-        // Uma busca só por volta à HOME (auditoria 10/11/2026, home-2): o onResume e o onAvailable imediato da rede
-        // pediam duas buscas completas seguidas.
-        val agora = System.currentTimeMillis()
-        if (agora - ultimaBuscaClimaMs < 2 * 60_000L) return
-        ultimaBuscaClimaMs = agora
-        rede.execute {
-            try {
-                val r = ClimaFontes.buscar(this) ?: return@execute   // a conta toda mora em ClimaFontes.kt
-                ui.post {
-                    if (isDestroyed) return@post   // busca que terminou depois de um recriar(): a Activity nova busca a sua
-                    pontoAtual = r.ponto
-                    ultimoCodigo = r.codigo
-                    ultimoChovendo = r.chovendo
-                    ultimoChuvaAgora = r.chuvaAgora
-                    ultimoEDia = r.eDia
-                    iconeClima = r.icone
-                    ceuCoberto = r.codigo > 2 || r.chovendo
-                    // Item Clima da cruz copia a temperatura na montagem: refaz quando ela muda (teste 100%, 23/11/2026: 28° × 33°).
-                    val mudou = txtTemp.text.toString() != "${r.temp}°"
-                    txtTemp.text = "${r.temp}°"
-                    ultimaTemp = r.temp
-                    ilhaUv = r.uvAviso?.let { it to System.currentTimeMillis() }
-                    if (mudou) atualizarCruz()
-                    // Guarda o que o topo mostra: a previsão aberta por voz ("Boletim do Tempo") e o protetor de tela
-                    // (ProtetorTela.kt, sem rede própria) não passam por aqui e leem isto.
-                    br.paulo.tvlauncher.weather.SavedWeather.save(this, r, idiomaAtual())
-                    // Depois de salvar: "Com o tempo" lê a cena do clima salvo (StripBackground.savedInput), a entrada
-                    // única da HOME, do descanso, do vidro e do painel; antes de salvar ele veria o clima anterior.
-                    atualizarFundo()
-                    txtMax.text = "↑ ${r.max}°"
-                    txtMin.text = "↓ ${r.min}°"
-                    txtChuva.text = r.linha
-                    mostrarChance(if (r.chovendo) -1 else r.picoChuva)
-                    atualizarEclipse()   // escolhe o icone: o do clima ou, num eclipse real, o sol coberto
-                }
-            } catch (e: Exception) {
-                // Sem internet ou API fora do ar: mantem o ultimo valor mostrado. Libera a próxima tentativa (o onAvailable
-                // da rede, quando ela voltar, não pode ficar barrado pela trava de 2 min).
-                ui.post { ultimaBuscaClimaMs = 0L }
-            }
-        }
-    }
-
-    /**
-     * Clima instantâneo (auditoria 10/11/2026): ao abrir a HOME, mostra na hora o último clima salvo (até 3 h), sem esperar
-     * a rede. Dia/noite é recalculado para agora. A busca de verdade vem depois, pela tarefaClima.
-     */
-    private fun mostrarClimaSalvo() {
-        if (ultimaTemp != null) return   // a tela já mostra um clima desta Activity
-        val c = br.paulo.tvlauncher.weather.SavedWeather.recent(this, idiomaAtual(), 3 * 3600_000L) ?: return
-        val eDia = Astronomia.eDia(System.currentTimeMillis(), c.lat, c.lon, c.eDia)
-        ultimoCodigo = c.codigo
-        ultimoChovendo = c.chovendo
-        ultimoChuvaAgora = c.chuvaAgora
-        ultimoEDia = eDia
-        ceuCoberto = c.codigo > 2 || c.chovendo
-        iconeClima = ClimaFontes.iconeDoClima(c.codigo, eDia, c.chovendo || ultimoChuvaAgora, c.lat)
-        txtTemp.text = "${c.temp}°"
-        ultimaTemp = c.temp
-        txtMax.text = "↑ ${c.max}°"
-        txtMin.text = "↓ ${c.min}°"
-        // Linha salva em outro idioma (a pessoa trocou): não mostra texto no idioma errado; a busca já vem.
-        txtChuva.text = c.linha ?: ""
-        mostrarChance(if (txtChuva.text.isNullOrBlank()) -1 else c.chance)
-        atualizarEclipse()
-    }
-
-    /**
-     * Linha do clima com chuva prevista: guarda-chuva + a chance ("61%", ou a palavra, conforme RainChance) no lugar da
-     * frase. [pct] <= 0 (sem chuva anunciada, ou chovendo agora): volta a frase (condição do céu ou "Chovendo agora").
-     */
-    internal fun mostrarChance(pct: Int) {
-        ultimaChance = pct
-        val curta = pct > 0
-        txtChance.text = if (curta) br.paulo.tvlauncher.weather.RainChance.texto(this, pct) else ""
-        txtChance.visibility = if (curta) View.VISIBLE else View.GONE
-        iconeChance.visibility = txtChance.visibility
-        txtChuva.visibility = if (curta || chuvaSoCurta) View.GONE else View.VISIBLE
-        if (chuvaSoCurta) linhaChuva.visibility = txtChance.visibility
-    }
-
-    /** Idioma em que as strings desta Activity saem (o do app, ou o do sistema). */
-    private fun idiomaAtual(): String = resources.configuration.locales[0].toLanguageTag()
+    internal var ultimaBuscaClimaMs = 0L
 
     /**
      * Dia/noite andando com o relógio, sem rede (auditoria 10/11/2026, home-3): antes só mudava numa busca de clima que deu
      * certo, e sem internet o sol ficava depois do pôr. Chamado pela tarefaEclipse.
      */
-    private var ultimoEDia: Boolean? = null
-    private fun recalcularDiaNoite() {
-        if (ultimoCodigo < 0) return
-        val p = pontoAtual
-        val (lat, lon) = if (p != null) p.lat to p.lon else br.paulo.tvlauncher.weather.SavedWeather.place(this)
-        val eDia = Astronomia.eDia(System.currentTimeMillis(), lat, lon, ultimoEDia ?: true)
-        if (eDia == ultimoEDia) return
-        ultimoEDia = eDia
-        iconeClima = ClimaFontes.iconeDoClima(ultimoCodigo, eDia, ultimoChovendo || ultimoChuvaAgora, lat)
-        br.paulo.tvlauncher.weather.SavedWeather.rememberDay(this, eDia)   // o protetor e a previsão leem daqui
-    }
-
-    /**
-     * Durante um eclipse solar REAL (tabela do Config.kt) e com o ceu visivel, o icone do clima vira o sol coberto
-     * pela lua, na cobertura do minuto. Com nuvem ou chuva fica o icone do clima (o eclipse nao seria visto).
-     * Fora do eclipse, volta para o ultimo icone do clima.
-     */
-    private fun atualizarEclipse() {
-        val e = Eclipse.estado(System.currentTimeMillis())
-        eclipseAgora = e
-        if (e != null) Log.i("TvLauncher.Eclipse", "lua x=${e.luaX} y=${e.luaY} coberto=${"%.1f".format(e.coberto * 100)}% ceuCoberto=$ceuCoberto")
-        if (e != null && !ceuCoberto) {
-            iconeEclipse.definir(e.luaX, e.luaY, e.raioLua)
-            mostrarIcone(ICONE_ECLIPSE)
-        } else {
-            iconeClima?.let { mostrarIcone(it) }
-        }
-    }
-
-    /** Troca o icone do clima: o eclipse e desenhado em codigo; os outros sao emojis. */
-    private fun mostrarIcone(icone: String) {
-        if (icone == ICONE_ECLIPSE) {
-            iconeEclipse.visibility = View.VISIBLE
-            txtIcone.visibility = View.GONE
-            imgIcone.visibility = View.GONE
-        } else if (IconesClima.ehIcone(icone) && IconesClima.bitmap(this, icone) != null) {
-            imgIcone.setImageBitmap(IconesClima.bitmap(this, icone))
-            imgIcone.visibility = View.VISIBLE
-            txtIcone.visibility = View.GONE
-            iconeEclipse.visibility = View.GONE
-        } else {
-            imgIcone.visibility = View.GONE
-            txtIcone.text = icone
-            txtIcone.visibility = View.VISIBLE
-            iconeEclipse.visibility = View.GONE
-        }
-    }
+    internal var ultimoEDia: Boolean? = null
 
     // ---------------------------------------------------------------- utilidades
 
