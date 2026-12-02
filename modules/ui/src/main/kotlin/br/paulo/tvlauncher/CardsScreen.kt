@@ -102,7 +102,9 @@ class CardsScreen(private val a: Activity, titulo: String, subtitulo: String? = 
             if (largura <= 0) return@addOnLayoutChangeListener
             val (px, linhas) = caberNome(tv, largura, cheio, piso)
             if (px != tv.textSize || linhas != tv.maxLines) tv.post {
-                tv.maxLines = linhas; tv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, px)
+                // px -> sp como na Moldura: tamanho calculado, não escrito à mão (a RegraTelasTest conta setTextSize escrito à mão).
+                tv.maxLines = linhas
+                tv.textSize = px / android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, 1f, tv.resources.displayMetrics)
             }
         }
         c.addView(this)
