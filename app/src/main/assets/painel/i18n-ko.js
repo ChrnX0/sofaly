@@ -2353,6 +2353,11 @@ traduzirPainelCom({T:{
 "a TV já tem o máximo de perfis":"TV에 이미 최대 개수의 프로필이 있습니다",
 "não consegui criar o perfil":"프로필을 만들지 못했습니다",
 "não consegui apagar o perfil":"프로필을 삭제하지 못했습니다",
+"Vídeos do protetor de tela":"화면보호기 동영상",
+"Os vídeos passam em laço, sem som, por trás do relógio quando o protetor está em modo de fotos e vídeos. Ficam só na TV (no pen drive, se houver). MP4, WebM ou MKV, até 600 MB cada.":"화면보호기가 사진과 동영상으로 설정되어 있으면 동영상이 소리 없이 시계 뒤에서 반복 재생됩니다. TV에만 저장됩니다(USB 드라이브가 있으면 그곳에). MP4, WebM, MKV, 파일당 최대 600MB.",
+"Enviar vídeos…":"동영상 보내기…",
+"Nenhum vídeo ainda.":"아직 동영상이 없습니다.",
+"esse vídeo não existe":"그 동영상은 없습니다",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","파일 $1개를 보냈습니다."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1이(가) TV에서 adb가 하는 일을 할 수 있게 됩니다."],
@@ -2570,4 +2575,6 @@ traduzirPainelCom({T:{
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 (차단 $3)"],
 ["^Bloqueio pausado até (.+)\\.$","$1까지 차단 일시 중지됨."],
 ["^Apagar o perfil “(.+)”\\?$","“$1” 프로필을 삭제할까요?"],
+["^(.+?)\\ vídeo\\(s\\)\\ na\\ TV\\.$","TV에 동영상 $1개."],
+["^(.+?)\\ de\\ (.+?)\\ vídeo\\(s\\)\\ enviado\\(s\\)\\.$","동영상 $2개 중 $1개를 보냈습니다."],
 ]});

@@ -2353,6 +2353,11 @@ traduzirPainelCom({T:{
 "a TV já tem o máximo de perfis":"a tévén már a maximális számú profil van",
 "não consegui criar o perfil":"nem sikerült létrehozni a profilt",
 "não consegui apagar o perfil":"nem sikerült törölni a profilt",
+"Vídeos do protetor de tela":"Képernyővédő videói",
+"Os vídeos passam em laço, sem som, por trás do relógio quando o protetor está em modo de fotos e vídeos. Ficam só na TV (no pen drive, se houver). MP4, WebM ou MKV, até 600 MB cada.":"A videók hurokban, hang nélkül szólnak az óra mögött, ha a képernyővédő fotókra és videókra van állítva. Csak a tévén maradnak (az USB-meghajtón, ha van). MP4, WebM vagy MKV, egyenként legfeljebb 600 MB.",
+"Enviar vídeos…":"Videók küldése…",
+"Nenhum vídeo ainda.":"Még nincs videó.",
+"esse vídeo não existe":"ez a videó nem létezik",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 fájl elküldve."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 ugyanazt teheti a tévén, amit az adb."],
@@ -2570,4 +2575,6 @@ traduzirPainelCom({T:{
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 tiltva)"],
 ["^Bloqueio pausado até (.+)\\.$","Blokkolás szüneteltetve eddig: $1."],
 ["^Apagar o perfil “(.+)”\\?$","Törli a(z) „$1” profilt?"],
+["^(.+?)\\ vídeo\\(s\\)\\ na\\ TV\\.$","$1 videó a tévén."],
+["^(.+?)\\ de\\ (.+?)\\ vídeo\\(s\\)\\ enviado\\(s\\)\\.$","$2 videóból $1 elküldve."],
 ]});

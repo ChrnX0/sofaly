@@ -57,6 +57,7 @@ import br.paulo.tvlauncher.privilege.Congelar
 import br.paulo.tvlauncher.privilege.PrimeiraPoderes
 import br.paulo.tvlauncher.privilege.SaudeAcesso
 import br.paulo.tvlauncher.screensaver.FotosProtetor
+import br.paulo.tvlauncher.screensaver.VideosProtetor
 import br.paulo.tvlauncher.settings.AltoContraste
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.txt
@@ -555,7 +556,7 @@ object PainelWeb {
                            val leituraMs: Int = 0)
 
     /** Rotas que recebem o corpo como fluxo, direto para o disco (arquivo de vários GB não cabe na memória). */
-    private val ROTAS_FLUXO = setOf("/api/arquivos/enviar", "/api/apps/instalar", "/api/fotos/enviar", "/api/perfil/foto")
+    private val ROTAS_FLUXO = setOf("/api/arquivos/enviar", "/api/apps/instalar", "/api/fotos/enviar", "/api/videos/enviar", "/api/perfil/foto")
 
     internal fun json(codigo: Int, o: JSONObject, extras: Map<String, String> = emptyMap()) =
         Resposta(codigo, "application/json; charset=utf-8", o.toString().toByteArray(), extras)
@@ -1014,6 +1015,22 @@ object PainelWeb {
                 val ok = FotosProtetor.apagar(app, nome)
                 PainelArmazem.registrar(app, ip, "apagar foto do protetor ${nome.take(80)}", if (ok) "ok" else "não existe")
                 return if (ok) json(200, JSONObject().put("ok", true)) else erro(404, "essa foto não existe")
+            }
+            // Vídeos do protetor de tela (VideosProtetor.kt): mesma pasta privada, só o dono do painel (arquivo grande).
+            "/api/videos" -> if (req.metodo == "GET") return json(200, JSONObject().put("videos", org.json.JSONArray().apply {
+                for (f in VideosProtetor.listar(app)) put(JSONObject().put("nome", f.name).put("tamanho", f.length()))
+            }).put("limite", VideosProtetor.MAXIMO_VIDEOS))
+            "/api/videos/enviar" -> if (req.metodo == "POST") {
+                val nome = req.consulta["nome"] ?: ""
+                val motivo = VideosProtetor.receber(app, nome, req.tamanho, req.fluxoCorpo())
+                PainelArmazem.registrar(app, ip, "enviar vídeo do protetor ${nome.take(80)}", motivo ?: "ok")
+                return if (motivo == null) json(200, JSONObject().put("ok", true)) else erro(400, motivo)
+            }
+            "/api/videos/apagar" -> if (req.metodo == "POST") {
+                val nome = req.consulta["nome"] ?: ""
+                val ok = VideosProtetor.apagar(app, nome)
+                PainelArmazem.registrar(app, ip, "apagar vídeo do protetor ${nome.take(80)}", if (ok) "ok" else "não existe")
+                return if (ok) json(200, JSONObject().put("ok", true)) else erro(404, "esse vídeo não existe")
             }
             // Shell emprestado (PainelShizuku.kt, cartão na aba Extras). Permitir dá shell ao app: PIN de novo; revogar não.
             "/api/shizuku" -> if (req.metodo == "GET") return json(200, PanelHost.shellLending(app))
