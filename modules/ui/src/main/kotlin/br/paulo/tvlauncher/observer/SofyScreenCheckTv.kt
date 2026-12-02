@@ -51,7 +51,7 @@ object SofyScreenCheckTv {
      * A HOME entra em TODA rodada, antes das outras (lição da caça, 02/12/2026: a hora da ilha por cima de "Rede" só foi
      * vista por uma pessoa). O que achar nela fica em sombra ([SofyLessons.Lesson.HOME_SCREEN_DEFECT]), sem caso nem issue.
      */
-    private val HOME: Pair<String, Class<*>> = "home" to br.paulo.tvlauncher.MainActivity::class.java
+    private val HOME: Pair<String, String> = "home" to TvScreens.className(TvScreens.MAIN)   // a HOME fica no :app
     private const val ESPERA_MS = 2_500L
     /** Quanto esperar uma tela aberta (ou a nossa HOME) aparecer na frente. */
     private const val FRENTE_MS = 6_000L
