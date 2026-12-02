@@ -262,9 +262,10 @@ class MidiaRedeActivity : Activity() {
         if (pilha.size == 1) desenharRaiz()
         Fundo.rodar("midia-procurar") {
             // O Android descarta pacotes de grupo (multicast) no Wi-Fi para poupar bateria: o "lock" libera enquanto procura.
-            val wifi = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
-            val trava = wifi.createMulticastLock("tvlauncher-midia").apply { setReferenceCounted(false) }
-            runCatching { trava.acquire() }
+            // as?: aparelho só com cabo não tem WifiManager (caça 02/12); aí a busca segue sem a trava.
+            val wifi = applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager
+            val trava = wifi?.createMulticastLock("tvlauncher-midia")?.apply { setReferenceCounted(false) }
+            runCatching { trava?.acquire() }
             var d: List<Upnp.Servidor> = emptyList(); var j: List<Jellyfin.Achado> = emptyList()
             var p: List<Plex.Achado> = emptyList(); var m: List<Descoberta.Maquina> = emptyList()
             // Os quatro jeitos de achar ao mesmo tempo: a busca inteira leva o tempo do mais lento (~3 s), não a soma.
@@ -274,7 +275,7 @@ class MidiaRedeActivity : Activity() {
                 { p = Plex.procurar() },
                 { m = Descoberta.pastas(applicationContext) },
             )
-            runCatching { trava.release() }
+            runCatching { trava?.release() }
             tela.post {
                 procurando = false
                 if (isDestroyed) return@post
