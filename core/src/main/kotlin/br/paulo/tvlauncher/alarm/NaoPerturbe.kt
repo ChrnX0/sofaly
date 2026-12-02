@@ -67,6 +67,7 @@ object NaoPerturbe {
 
     fun ler(t: String?): List<Guardado> = runCatching {
         val a = JSONArray(t ?: return emptyList())
-        (0 until a.length()).map { i -> a.getJSONObject(i).let { Guardado(it.getString("t"), it.optString("x"), it.getLong("em")) } }
+        // Item estragado é pulado sozinho (caça 02/12/2026): antes um só apagava todos os avisos guardados.
+        (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.let { runCatching { Guardado(it.getString("t"), it.optString("x"), it.getLong("em")) }.getOrNull() } }
     }.getOrDefault(emptyList())
 }

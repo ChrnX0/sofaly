@@ -32,12 +32,14 @@ object AppFolders {
 
         fun read(json: String?): List<Folder> = runCatching {
             val a = JSONArray(json ?: return emptyList())
+            // Item estragado é pulado sozinho (caça 02/12/2026): antes um só zerava todas as pastas, e a próxima gravação
+            // salvava a lista vazia por cima.
             (0 until a.length()).mapNotNull { i ->
-                val o = a.getJSONObject(i)
+                val o = a.optJSONObject(i) ?: return@mapNotNull null
                 val id = o.optString("id"); val name = o.optString("name").trim()
                 if (id.isEmpty() || name.isEmpty()) return@mapNotNull null
                 val apps = o.optJSONArray("apps")
-                Folder(id, name, if (apps == null) emptyList() else (0 until apps.length()).map { apps.getString(it) }.distinct(),
+                Folder(id, name, if (apps == null) emptyList() else (0 until apps.length()).mapNotNull { apps.optString(it).takeIf { p -> p.isNotEmpty() } }.distinct(),
                     o.optString("pinned").takeIf { it.isNotEmpty() })
             }.distinctBy { it.id }
         }.getOrDefault(emptyList())
