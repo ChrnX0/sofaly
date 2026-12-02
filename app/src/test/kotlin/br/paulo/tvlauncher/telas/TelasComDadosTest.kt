@@ -77,6 +77,10 @@ class TelasComDadosTest {
 
     @Config(qualifiers = "pt-w960dp-h540dp-land-television-xhdpi") @Test fun pt() = fotografar("pt")
     @Config(qualifiers = "en-w960dp-h540dp-land-television-xhdpi") @Test fun en() = fotografar("en")
+    /** Letra do sistema em 130% (Configurações > Acessibilidade): só TEXTO CORTADO reprova, como na auditoria letraGrande. */
+    @Config(qualifiers = "pt-w960dp-h540dp-land-television-xhdpi") @Test fun letraGrande() {
+        org.robolectric.RuntimeEnvironment.setFontScale(1.3f); fotografar("pt", "pt-letra130", listOf("TEXTO CORTADO "))
+    }
     // As línguas de palavra mais longa (alemão, russo, grego) e uma de escrita alta (japonês), 02/12/2026: o TelasTest nas 26
     // línguas achou cortes que só apareciam fora do pt/en; as telas com dados também. Só com -PtelasTodas (são lentas).
     @Config(qualifiers = "de-w960dp-h540dp-land-television-xhdpi") @Test fun de() = outra("de")
@@ -126,6 +130,10 @@ class TelasComDadosTest {
 
     private val pastaBase = File("build/telas/com-dados")
     private lateinit var lingua: String
+    /** Pasta e rótulo do relatório (= língua, ou "pt-letra130"). */
+    private lateinit var pasta: String
+    /** O que reprova nesta passada (padrão: tudo de [AuditoriaTelasTest.REPROVAM]). */
+    private var reprovam: List<String> = AuditoriaTelasTest.REPROVAM
     private var n = 0
     private val relatorio = StringBuilder()
     private val reprovados = mutableListOf<String>()
@@ -133,15 +141,15 @@ class TelasComDadosTest {
     private fun emPt() = lingua == "pt"
     private fun t(pt: String, en: String) = if (emPt()) pt else en
 
-    private fun fotografar(l: String) {
+    private fun fotografar(l: String, rotulo: String = l, so: List<String> = AuditoriaTelasTest.REPROVAM) {
         assumeTrue(System.getProperty("telas.comdados") == "true")
-        lingua = l
+        lingua = l; pasta = rotulo; reprovam = so
         InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
-        File(pastaBase, lingua).mkdirs()
+        File(pastaBase, pasta).mkdirs()
         // Sem rede: as fotos não podem depender de servidor de fora.
         System.setProperty("https.proxyHost", "127.0.0.1"); System.setProperty("https.proxyPort", "9")
         System.setProperty("http.proxyHost", "127.0.0.1"); System.setProperty("http.proxyPort", "9")
-        relatorio.append("# Telas com dados ($lingua)\n\nFotos em app/build/telas/com-dados/$lingua/.\n\n")
+        relatorio.append("# Telas com dados ($pasta)\n\nFotos em app/build/telas/com-dados/$pasta/.\n\n")
         instalarApps()
 
         caso("confirmar-ia", ::confirmarIa)
@@ -191,7 +199,7 @@ class TelasComDadosTest {
         relatorio.append("- Já fotografadas com dados por outros testes de tela (rodar junto): Previsão (ClimaTelaTest), Player de podcast " +
             "(PodcastPlayerScreenTest), lista de canais do Player de TV (PlayerTvTelaTest), Sessão junto e Continuar (JuntoTelaTest), " +
             "Cuidar da tela (CuidarTelaTest), abas do Ouvir (OuvirTelaTest), Jogos (JogosTurmaTelaTest)\n")
-        File(pastaBase, "com-dados-$lingua.md").writeText(relatorio.toString())
+        File(pastaBase, "com-dados-$pasta.md").writeText(relatorio.toString())
         org.junit.Assert.assertTrue("Telas com dados fora do padrão de acessibilidade (contraste WCAG AA, letra < 14 sp, foco " +
             "invisível ou sem nome para o TalkBack). Corrija ou ponha a regex com o motivo em app/src/test/telas/padrao-excecoes.txt:\n" +
             reprovados.distinct().joinToString("\n"), reprovados.isEmpty())
@@ -208,9 +216,9 @@ class TelasComDadosTest {
         for (i in 0 until achados.length()) {
             val achado = achados.getString(i)
             if (soFoco && !achado.startsWith("FOCO")) continue
-            if (AuditoriaTelasTest.REPROVAM.none { achado.startsWith(it) }) continue
+            if (reprovam.none { achado.startsWith(it) }) continue
             relatorio.append("- ACESSIBILIDADE: ").append(achado).append('\n')
-            val linha = "$lingua/$nome: $achado"
+            val linha = "$pasta/$nome: $achado"
             if (ex.none { it.containsMatchIn(linha) }) reprovados += linha
         }
         if (moverFoco) relatorio.append("- foco medido em ${r.getInt("focoMedido")} focáveis\n")
@@ -241,7 +249,7 @@ class TelasComDadosTest {
 
     /** Foto da tela (e da janela por cima, se houver) + as medidas da [MedirTela] no relatório. */
     private fun foto(a: Activity, nome: String, sufixo: String = "") {
-        val arquivo = "com-dados/$lingua/${"%02d".format(n)}-$nome$sufixo"
+        val arquivo = "com-dados/$pasta/${"%02d".format(n)}-$nome$sufixo"
         val problemas = if (a.isFinishing) listOf("a tela fechou sozinha (faltou dado?)") else
             MedirTela.medir(a, nome + sufixo, arquivo, 14f, cartao = false)
         // Janela por cima (CaixaTv/Dialog): desenha no meio, sobre a foto da tela.
