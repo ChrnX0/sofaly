@@ -32,8 +32,6 @@ import br.paulo.tvlauncher.alarm.Cronometros
 import br.paulo.tvlauncher.input.AvancoSegurado
 import br.paulo.tvlauncher.input.EfeitosSom
 import br.paulo.tvlauncher.input.SpeechTap
-import br.paulo.tvlauncher.listen.SomNoFone
-import br.paulo.tvlauncher.network.BetweenTvs
 import br.paulo.tvlauncher.observer.MedidasTv
 import br.paulo.tvlauncher.observer.Placar
 import br.paulo.tvlauncher.player.AberturaProntaTv
@@ -45,7 +43,6 @@ import br.paulo.tvlauncher.player.Conforto
 import br.paulo.tvlauncher.player.ConfortoRegras
 import br.paulo.tvlauncher.player.CortinaVideo
 import br.paulo.tvlauncher.player.EpisodeSegments
-import br.paulo.tvlauncher.player.EstiloLegenda
 import br.paulo.tvlauncher.player.Filme
 import br.paulo.tvlauncher.player.FimDoVideo
 import br.paulo.tvlauncher.player.FontesMidia
@@ -61,16 +58,12 @@ import br.paulo.tvlauncher.player.LegendaImagem
 import br.paulo.tvlauncher.player.LegendaTraduzida
 import br.paulo.tvlauncher.player.MemoriaSerie
 import br.paulo.tvlauncher.player.MemoriaSerieTv
-import br.paulo.tvlauncher.player.MixDialogo
 import br.paulo.tvlauncher.player.PlayerAcessivel
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerBar
 import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.PlayerEngine
 import br.paulo.tvlauncher.player.PlayerImagem
-import br.paulo.tvlauncher.player.PlayerMenu
-import br.paulo.tvlauncher.player.Posicao
-import br.paulo.tvlauncher.player.RenderizadoresPlayer
 import br.paulo.tvlauncher.player.SegundaLegenda
 import br.paulo.tvlauncher.player.Series
 import br.paulo.tvlauncher.player.ServicosSync
@@ -82,32 +75,20 @@ import br.paulo.tvlauncher.player.TaxaQuadros
 import br.paulo.tvlauncher.player.TunnelGuard
 import br.paulo.tvlauncher.player.Vod
 import br.paulo.tvlauncher.player.acharAoLado
-import br.paulo.tvlauncher.player.alternarInfo
-import br.paulo.tvlauncher.player.alternarSom
-import br.paulo.tvlauncher.player.apagarAbertura
 import br.paulo.tvlauncher.player.aplicarMemoriaSerie
 import br.paulo.tvlauncher.player.avisar
 import br.paulo.tvlauncher.player.avisoBreve
 import br.paulo.tvlauncher.player.buscaLegenda
-import br.paulo.tvlauncher.player.buscarLegenda
 import br.paulo.tvlauncher.player.contarFora
 import br.paulo.tvlauncher.player.continuarDeFora
-import br.paulo.tvlauncher.player.escolherAtraso
-import br.paulo.tvlauncher.player.escolherImagem
-import br.paulo.tvlauncher.player.escolherTamanhoLegenda
-import br.paulo.tvlauncher.player.escolherVelocidade
 import br.paulo.tvlauncher.player.esconderPilula
 import br.paulo.tvlauncher.player.item
-import br.paulo.tvlauncher.player.lembrarSerie
-import br.paulo.tvlauncher.player.marcarAbertura
 import br.paulo.tvlauncher.player.mostrarProximo
-import br.paulo.tvlauncher.player.nomeEstiloLegenda
 import br.paulo.tvlauncher.player.pintarLegenda
 import br.paulo.tvlauncher.player.pintarProximo
 import br.paulo.tvlauncher.player.prepararProximo
 import br.paulo.tvlauncher.player.recarregarComLegenda
 import br.paulo.tvlauncher.player.rotuloAtraso
-import br.paulo.tvlauncher.player.rotuloTamanho
 import br.paulo.tvlauncher.player.salvar
 import br.paulo.tvlauncher.player.talvezLegendaAuto
 import br.paulo.tvlauncher.player.terminar
@@ -132,18 +113,18 @@ class VodActivity : Activity() {
     override fun attachBaseContext(base: android.content.Context) = super.attachBaseContext(CrossProcessPrefs.wrap(base))
     companion object {
         /** Códigos ISO 639-2 que não dizem idioma: indefinido, vários, sem fala, outros. */
-        private val SEM_IDIOMA = setOf("und", "mul", "zxx", "mis")
+        internal val SEM_IDIOMA = setOf("und", "mul", "zxx", "mis")
         // Públicos (não internal): o TvScreensTest, no :app, confere que batem com os do TvScreens.
         const val EXTRA_FONTE = TvScreens.VOD_EXTRA_SOURCE
-        private const val EXTRA_ID = TvScreens.VOD_EXTRA_ID
-        private const val EXTRA_EXT = TvScreens.VOD_EXTRA_EXT
+        internal const val EXTRA_ID = TvScreens.VOD_EXTRA_ID
+        internal const val EXTRA_EXT = TvScreens.VOD_EXTRA_EXT
         const val EXTRA_TITULO = TvScreens.VOD_EXTRA_TITLE
-        private const val EXTRA_TIPO = TvScreens.VOD_EXTRA_TYPE
-        private const val EXTRA_URL = "url"
+        internal const val EXTRA_TIPO = TvScreens.VOD_EXTRA_TYPE
+        internal const val EXTRA_URL = "url"
         private const val EXTRA_CHAVE_POS = "chave_pos"     // addons: a posição guardada por esta chave, não pelo endereço
         private const val EXTRA_CABECALHOS = "cabecalhos"   // addons: User-Agent/Referer que o addon pediu
         // De quem é a escolha de áudio (Idioma): o filme, ou a SÉRIE inteira (o próximo episódio segue a mesma escolha).
-        private const val EXTRA_IDIOMA = "idioma"
+        internal const val EXTRA_IDIOMA = "idioma"
         // O que procurar no OpenSubtitles (LegendaExterna): nome limpo, ano, e temporada/episódio nas séries.
         internal const val EXTRA_LEG_NOME = "leg_nome"
         internal const val EXTRA_LEG_ANO = "leg_ano"
@@ -156,11 +137,11 @@ class VodActivity : Activity() {
         internal val ATRASOS = longArrayOf(-3000, -2000, -1500, -1000, -500, 0, 500, 1000, 1500, 2000, 3000)
 
         // A mesma obra na outra versão (dublada/legendada), que na lista de IPTV é OUTRO arquivo (18/11/2026).
-        private const val EXTRA_ALT_FONTE = "alt_fonte"
-        private const val EXTRA_ALT_ID = "alt_id"
-        private const val EXTRA_ALT_EXT = "alt_ext"
-        private const val EXTRA_ALT_TITULO = "alt_titulo"
-        private const val EXTRA_ALT_VERSAO = "alt_versao"
+        internal const val EXTRA_ALT_FONTE = "alt_fonte"
+        internal const val EXTRA_ALT_ID = "alt_id"
+        internal const val EXTRA_ALT_EXT = "alt_ext"
+        internal const val EXTRA_ALT_TITULO = "alt_titulo"
+        internal const val EXTRA_ALT_VERSAO = "alt_versao"
 
         /**
          * "Áudios que não mudam" (Paulo, 18/11/2026): visto na Sala, os filmes da lista têm UMA faixa de áudio só ("Duna":
@@ -328,13 +309,13 @@ class VodActivity : Activity() {
     internal val efeitos = EfeitosSom()                      // volume parecido e voz mais clara (PlayerAcessivel)
     internal val assAjustes = AssAjustes()                   // legenda ASS (libass): área do vídeo, tamanho, fontes do MKV
     // Player sem NextLib (15/11/2026): segunda legenda (ideia 6), capítulos (5), miniatura no avanço (3), quadro técnico (8).
-    private val segunda = SegundaLegenda()
-    private var seletor: SegundaLegenda.Seletor? = null
+    internal val segunda = SegundaLegenda()
+    internal var seletor: SegundaLegenda.Seletor? = null
     internal lateinit var legenda2: TextView
     private var podeSondar = false         // a sonda abre o arquivo de novo: só fora do IPTV (lá o limite é 1 conexão)
     private var sonda: SondaMidia? = null
     private var sondaUrl: String? = null
-    private var capitulos: List<Capitulos.Capitulo> = emptyList()
+    internal var capitulos: List<Capitulos.Capitulo> = emptyList()
     internal var aberturaDoArquivo = false  // a abertura veio de um capítulo do arquivo (não da marca da série)
     private lateinit var miniatura: ImageView
     private var tamMiniatura = Capitulos.tamanhoMiniatura(0, 0)
@@ -363,8 +344,8 @@ class VodActivity : Activity() {
     private var proximoDispensado = false              // a pessoa mexeu durante os créditos: deixa os créditos correrem
     internal var proximoResta = -1                      // segundos da contagem na pílula (-1 = sem contagem)
     internal var proximoContagem = -1                   // do intent: -1 = sem próximo episódio
-    private var repetindoAte = -1L                     // "O que ele disse?": até onde a legenda fica ligada
-    private var paramsAntesRepetir: androidx.media3.common.TrackSelectionParameters? = null
+    internal var repetindoAte = -1L                     // "O que ele disse?": até onde a legenda fica ligada
+    internal var paramsAntesRepetir: androidx.media3.common.TrackSelectionParameters? = null
 
     private val papel = Estilo.TEXTO       // cores do sistema de design (Estilo)
     internal val coral = Estilo.ACENTO   // era 0xFF5A4E, um vermelho-rosado fora da marca (B9, 20/11/2026)
@@ -634,7 +615,7 @@ class VodActivity : Activity() {
     }
 
     /** Refaz o player no mesmo ponto (troca de diálogo alto ou de atraso do áudio: a fábrica de renderizadores muda). */
-    private fun refazerPlayer() {
+    internal fun refazerPlayer() {
         val p = player ?: return
         efeitos.soltar()
         sessao.soltar(); retomarEm = p.currentPosition; p.release(); player = null
@@ -710,86 +691,13 @@ class VodActivity : Activity() {
         return true
     }
 
-    private fun rotuloCapitulo(i: Int): String {
-        val c = capitulos[i]
-        return "${relogio(c.inicioMs)} · " + (c.titulo ?: getString(R.string.vod_capitulo_n, i + 1))
-    }
-
-    private fun escolherCapitulo(voltar: (() -> Unit)? = null) {
-        val p = player ?: return
-        val atual = capitulos.indexOfLast { it.inicioMs <= p.currentPosition }
-        Estilo.lista(this, getString(R.string.vod_capitulos_titulo), capitulos.indices.map { rotuloCapitulo(it) },
-            listOfNotNull(atual.takeIf { it >= 0 }), aoVoltar = voltar) { i -> p.seekTo(capitulos[i].inicioMs); mostrarBarra() }
-    }
-
     private fun mostrarSegunda(cg: CueGroup) {
         val t = cg.cues.mapNotNull { it.text }.joinToString("\n")
         legenda2.text = t
         legenda2.visibility = if (t.isBlank() || segunda.id == null) View.GONE else View.VISIBLE
     }
 
-    /** Segunda legenda: as faixas de texto (menos a que já está embaixo e as ASS) ou "Desligada". */
-    /** Nome da segunda legenda ligada, ou "Desligada". */
-    private fun nomeSegunda(): String {
-        val id = segunda.id ?: return getString(R.string.vod_segunda_desligada)
-        val p = player ?: return getString(R.string.vod_segunda_desligada)
-        for (g in p.currentTracks.groups) for (i in 0 until g.length) g.getTrackFormat(i).takeIf { it.id == id }?.let { return nomeFaixa(it) }
-        return getString(R.string.vod_segunda_desligada)
-    }
-
-    private fun escolherSegunda(voltar: (() -> Unit)? = null) {
-        val p = player ?: return
-        val faixas = ArrayList<Pair<String, String>>()   // id, rótulo
-        for (grupo in p.currentTracks.groups) {
-            for (i in 0 until grupo.length) {
-                val f = grupo.getTrackFormat(i)
-                val id = f.id ?: continue
-                if (!SegundaLegenda.aceita(f) || (grupo.type == C.TRACK_TYPE_TEXT && grupo.isTrackSelected(i))) continue
-                faixas += id to nomeFaixa(f)
-            }
-        }
-        val rotulos = listOf(getString(R.string.vod_segunda_desligada)) + faixas.map { it.second }
-        val marcada = faixas.indexOfFirst { it.first == segunda.id }.let { if (it < 0) 0 else it + 1 }
-        Estilo.lista(this, getString(R.string.vod_segunda_titulo), rotulos, listOf(marcada), aoVoltar = voltar) { i ->
-            segunda.id = if (i == 0) null else faixas[i - 1].first
-            if (segunda.id == null) legenda2.visibility = View.GONE
-            seletor?.atualizar()
-        }
-    }
-
-    private fun nomeFaixa(f: androidx.media3.common.Format): String {
-        // "und"/"mul"/"zxx" (idioma não marcado no arquivo) apareciam crus: "Áudio: und" na Sala (16/11/2026).
-        val idioma = f.language?.takeUnless { it.isBlank() || it.lowercase() in SEM_IDIOMA }
-            ?.let { Locale.forLanguageTag(it).getDisplayLanguage(Locale.getDefault()).ifEmpty { it } }
-            // Áudio sem idioma: o formato diz mais que "Faixa" ("Áudio: Faixa" na Sala, 17/11/2026), ex. "AAC estéreo".
-            ?: f.takeIf { it.channelCount > 0 }?.let {
-                InfoTecnica.formato(it.sampleMimeType, it.codecs) + " " + InfoTecnica.canais(it.channelCount, rotulosInfo)
-            }
-            ?: getString(R.string.vod_faixa)
-        return listOfNotNull(idioma, f.label?.takeIf { it.isNotBlank() && it != idioma }).joinToString(" · ")
-    }
-
     // ---------------------------------------------------------------- ideias 2 e 4: diálogo e atraso do áudio
-
-    private fun alternarDialogo() {
-        val ligou = EfeitosSom.alternar(this, MixDialogo.PREF)
-        avisoBreve(getString(if (ligou) R.string.vod_dialogo_ligado else R.string.vod_dialogo_desligado))
-        refazerPlayer()
-    }
-
-    private fun rotuloAtrasoAudio(ms: Int) = if (ms == 0) getString(R.string.vod_atraso_audio_zero)
-        else getString(if (ms > 0) R.string.vod_atraso_audio_mais else R.string.vod_atraso_audio_menos, kotlin.math.abs(ms))
-
-    private fun escolherAtrasoAudio(voltar: (() -> Unit)? = null) {
-        val v = RenderizadoresPlayer.ATRASOS
-        val atual = EfeitosSom.atrasoMs(this)
-        val titulo = getString(R.string.vod_atraso_audio_titulo, EfeitosSom.caixaBluetooth(this) ?: getString(R.string.vod_atraso_audio_tv))
-        Estilo.lista(this, titulo, v.map { rotuloAtrasoAudio(it) }, listOf(v.indexOf(atual).coerceAtLeast(0)), aoVoltar = voltar) { i ->
-            if (v[i] == atual) return@lista
-            EfeitosSom.gravarAtraso(this, v[i])
-            refazerPlayer()
-        }
-    }
 
     private val mudouArea = View.OnLayoutChangeListener { v, _, _, _, _, _, _, _, _ ->   // trocou Ajustar/Zoom
         assAjustes.area(v.width, v.height)
@@ -853,10 +761,6 @@ class VodActivity : Activity() {
             getString(R.string.info_dialogo), getString(R.string.info_chip), "FFmpeg", getString(R.string.info_qps),
             getString(R.string.info_mono), getString(R.string.info_estereo))
     }
-
-
-
-
 
     internal val ouvinte = object : Player.Listener {
         override fun onPositionDiscontinuity(velha: Player.PositionInfo, nova: Player.PositionInfo, motivo: Int) {
@@ -942,8 +846,6 @@ class VodActivity : Activity() {
         }
     }
 
-
-
     internal val salvarDepois: Runnable = object : Runnable {
         override fun run() { salvar(); prepararProximo(); tela.postDelayed(this, SALVAR_MS) }
     }
@@ -958,13 +860,10 @@ class VodActivity : Activity() {
      */
     internal var preparouProximo = false
 
-
     /** Grava onde parou. Terminou = posição igual à duração (sai do "continuar assistindo"). */
     /** Saiu pela troca de versão: a posição MUDOU de arquivo (ver [trocarVersao]); o onStop não grava de volta. */
     internal var saiuPelaTroca = false
     internal var concluido = false   // terminar() já gravou o fim: o onStop não grava a posição dos créditos por cima
-
-
 
     // ---------------------------------------------------------------- controle
 
@@ -1026,113 +925,10 @@ class VodActivity : Activity() {
     }
 
     /**
-     * ▼ do player: Áudio e legenda (20/11/2026, "bonito, mas complicado de usar"). A lista de cima tem poucos itens, cada
-     * um dizendo à direita o valor de agora; o resto fica uma lista abaixo. Regras do ✓ e das chaves em [PlayerMenu].
-     */
-    private fun escolherFaixas() {
-        player ?: return
-        PlayerMenu.abrir(this, getString(R.string.vod_faixas)) {
-            val itens = ArrayList<PlayerMenu.Item>()
-            itens += PlayerMenu.abre(getString(R.string.vod_audio), faixaEscolhida(C.TRACK_TYPE_AUDIO) ?: "") { menuAudio() }
-            itens += PlayerMenu.abre(getString(R.string.vod_legenda), faixaEscolhida(C.TRACK_TYPE_TEXT) ?: getString(R.string.vod_segunda_desligada)) { menuLegenda() }
-            itemVersao()?.let { itens += it }
-            itens += PlayerMenu.abre(getString(R.string.pm_imagem_som), null) { menuImagemSom() }
-            itens += PlayerMenu.abre(getString(R.string.pm_mais), null) { menuMais() }
-            itens
-        }
-    }
-
-    /** Nome da faixa de áudio ou de legenda que está tocando (null = nenhuma). */
-    private fun faixaEscolhida(tipo: Int): String? {
-        val p = player ?: return null
-        for (g in p.currentTracks.groups) {
-            if (g.type != tipo) continue
-            for (i in 0 until g.length) if (g.isTrackSelected(i)) return nomeFaixa(g.getTrackFormat(i))
-        }
-        return null
-    }
-
-    /** A outra versão do filme ou do episódio (dublada/legendada): é outro arquivo, troca no mesmo ponto (18/11/2026). */
-    private fun itemVersao(): PlayerMenu.Item? = outraVersao()?.let { (v, _) ->
-        PlayerMenu.acao(getString(if (v == Idioma.Versao.LEGENDADA) R.string.pm_versao_legendada else R.string.pm_versao_dublada),
-            getString(R.string.pm_versao_info)) { trocarVersao() }
-    }
-
-    /** Faixas de um tipo, uma por linha, com o ✓ na que está tocando. */
-    private fun faixas(tipo: Int, aoEscolher: (androidx.media3.common.Format, androidx.media3.common.TrackGroup, Int) -> Unit): List<PlayerMenu.Item> {
-        val p = player ?: return emptyList()
-        val itens = ArrayList<PlayerMenu.Item>()
-        for (grupo in p.currentTracks.groups) {
-            if (grupo.type != tipo) continue
-            for (i in 0 until grupo.length) {
-                if (!grupo.isTrackSupported(i)) continue
-                val f = grupo.getTrackFormat(i); val g = grupo.mediaTrackGroup; val indice = i
-                itens += PlayerMenu.escolha(nomeFaixa(f), grupo.isTrackSelected(i)) { aoEscolher(f, g, indice) }
-            }
-        }
-        return itens
-    }
-
-    private fun usarFaixa(tipo: Int, g: androidx.media3.common.TrackGroup, indice: Int) {
-        val p = player ?: return
-        if (tipo == C.TRACK_TYPE_TEXT) { paramsAntesRepetir = null; repetindoAte = -1L }   // escolha da pessoa vence
-        p.trackSelectionParameters = p.trackSelectionParameters.buildUpon()
-            .setTrackTypeDisabled(tipo, false)
-            .setOverrideForType(TrackSelectionOverride(g, indice)).build()
-    }
-
-    private fun menuAudio(): Unit = PlayerMenu.abrir(this, getString(R.string.vod_audio), voltar = { escolherFaixas() }) {
-        faixas(C.TRACK_TYPE_AUDIO) { f, g, i ->
-            // Trocar o áudio na mão vira a escolha deste filme (ou da série toda): da próxima vez já abre assim.
-            Idioma.prefDaEscolha(IdiomaPlayer.faixa(f), idiomaTv)?.let { pref ->
-                prefIdioma = pref
-                Fundo.rodar { IdiomaPlayer.lembrar(this, chaveIdioma, pref) }
-            }
-            usarFaixa(C.TRACK_TYPE_AUDIO, g, i)
-        } + listOfNotNull(itemVersao())
-    }
-
-    private fun menuLegenda(): Unit = PlayerMenu.abrir(this, getString(R.string.vod_legenda), voltar = { escolherFaixas() }) {
-        val p = player
-        val itens = ArrayList<PlayerMenu.Item>()
-        // Passada na TV (12/11): sem legenda ligada, nada da lista aparecia marcado na parte da legenda.
-        val comLegenda = legendaArquivo != null || p?.currentTracks?.groups?.any { it.type == C.TRACK_TYPE_TEXT && it.isSelected } == true
-        itens += PlayerMenu.escolha(getString(R.string.vod_segunda_desligada), !comLegenda) { desligarLegenda() }
-        itens += faixas(C.TRACK_TYPE_TEXT) { f, g, i ->
-            if (f.id != null && f.id == segunda.id) { segunda.id = null; legenda2.visibility = View.GONE; seletor?.atualizar() }
-            Idioma.normalizar(f.language)?.let { l -> lembrarSerie { it.copy(legenda = l) } }
-            usarFaixa(C.TRACK_TYPE_TEXT, g, i)
-        }
-        // "O que ele disse?" (proposta C, etapa 1): volta 10 s com legenda só nesse trecho.
-        if (!comLegenda && temLegendaNoArquivo()) itens += PlayerMenu.acao(getString(R.string.seg_repetir), getString(R.string.seg_repetir_info)) { repetirFala() }
-        // Legenda da internet (OpenSubtitles, com a conta do dono).
-        itens += PlayerMenu.acao(getString(R.string.legenda_buscar)) { buscarLegenda() }
-        itens += PlayerMenu.abre(getString(R.string.pm_leg_ajustes), null) { menuAjustesLegenda() }
-        itens
-    }
-
-    private fun desligarLegenda() {
-        val p = player ?: return
-        paramsAntesRepetir = null; repetindoAte = -1L
-        p.trackSelectionParameters = p.trackSelectionParameters.buildUpon().setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true).build()
-        lembrarSerie { it.copy(legenda = "") }
-        // A baixada também sai: antes ela voltava na próxima vez que o filme abria (Sala, 17/11/2026). O "já tentei a
-        // automática" fica, então ela não é baixada de novo sozinha; "Buscar legenda" continua trazendo outra.
-        if (legendaArquivo != null) {
-            val k = chave
-            legendaArquivo = null; legendaTraduzida = false
-            Fundo.rodar { LegendaBaixar.apagar(this, k) }
-        }
-    }
-
-    private fun temLegendaNoArquivo() = player?.currentTracks?.groups?.any { g ->
-        g.type == C.TRACK_TYPE_TEXT && (0 until g.length).any { g.isTrackSupported(it) } } == true
-
-    /**
      * "O que ele disse?" (proposta C, etapa 1, 20/11/2026): volta 10 s e, se a legenda estava desligada, liga a do idioma
      * da TV (senão a primeira) só até o ponto em que estava; depois volta como era. Com legenda já ligada, só volta.
      */
-    private fun repetirFala() {
+    internal fun repetirFala() {
         val p = player ?: return
         val agora = p.currentPosition
         val comLegenda = legendaArquivo != null || p.currentTracks.groups.any { it.type == C.TRACK_TYPE_TEXT && it.isSelected }
@@ -1160,162 +956,11 @@ class VodActivity : Activity() {
         }
     }
 
-    private fun estiloLegenda() =
-        EstiloLegenda.de(EfeitosSom.ligado(this, PlayerAcessivel.LEGENDA_FUNDO), EfeitosSom.ligado(this, PlayerAcessivel.LEGENDA_AMARELA))
-
-    private fun rotuloPosicao() =
-        getString(if (EfeitosSom.ligado(this, PlayerAcessivel.LEGENDA_ALTO)) R.string.elv_leg_em_cima else R.string.elv_leg_embaixo)
-
-    /** Como a legenda aparece e de onde vem quando falta (vale para todos os vídeos). */
-    private fun menuAjustesLegenda() {
-        val voltar = { menuAjustesLegenda() }
-        PlayerMenu.abrir(this, getString(R.string.pm_leg_ajustes), voltar = { menuLegenda() }) {
-            val p = player
-            val prefs = getSharedPreferences(Prefs.PLAYER, MODE_PRIVATE)
-            val itens = ArrayList<PlayerMenu.Item>()
-            itens += PlayerMenu.abre(getString(R.string.pm_leg_tamanho), rotuloTamanho(tamLegendaSp)) { escolherTamanhoLegenda(voltar) }
-            // Elevação 6.5: três estilos prontos (as mesmas duas chaves de antes); cada OK passa para o próximo.
-            itens += PlayerMenu.Item(getString(R.string.pm_leg_estilo), PlayerMenu.Tipo.CHAVE, nomeEstiloLegenda(estiloLegenda())) {
-                val novo = EstiloLegenda.proximo(estiloLegenda())
-                EfeitosSom.definir(this, PlayerAcessivel.LEGENDA_FUNDO, novo.fundoPreto)
-                EfeitosSom.definir(this, PlayerAcessivel.LEGENDA_AMARELA, novo.amarela)
-                pintarLegenda()
-            }
-            itens += PlayerMenu.Item(getString(R.string.pm_leg_posicao), PlayerMenu.Tipo.CHAVE, rotuloPosicao()) {
-                EfeitosSom.alternar(this, PlayerAcessivel.LEGENDA_ALTO); pintarLegenda()
-            }
-            if (legendaArquivo != null)
-                itens += PlayerMenu.abre(getString(R.string.pm_leg_atraso), rotuloAtraso(atrasoLegenda)) { escolherAtraso(voltar) }
-            // Ideia 6: segunda legenda (em cima). Só aparece se houver outra faixa de texto para mostrar.
-            if (p != null && p.currentTracks.groups.any { g -> (0 until g.length).any { SegundaLegenda.aceita(g.getTrackFormat(it)) } })
-                itens += PlayerMenu.abre(getString(R.string.vod_segunda_opcao), nomeSegunda()) { escolherSegunda(voltar) }
-            val auto = prefs.getBoolean(LEGENDA_AUTO, true)
-            itens += PlayerMenu.chave(this, getString(R.string.pm_leg_auto), auto) {
-                prefs.edit().putBoolean(LEGENDA_AUTO, !auto).apply()
-            }
-            if (LegendaTraduzida.suporta(idiomaTv)) {
-                val trad = prefs.getBoolean(LEGENDA_TRADUZIR, true)
-                itens += PlayerMenu.chave(this, getString(R.string.pm_leg_traduzir), trad) {
-                    prefs.edit().putBoolean(LEGENDA_TRADUZIR, !trad).apply()
-                    if (trad) pararTraducao.set(true)
-                }
-            }
-            itens
-        }
-    }
-
-    /** Velocidade, imagem e os ajustes de som (para quem ouve pior, caixas de som, Bluetooth). */
-    private fun menuImagemSom() {
-        val voltar = { menuImagemSom() }
-        PlayerMenu.abrir(this, getString(R.string.pm_imagem_som), voltar = { escolherFaixas() }) {
-            val p = player
-            val itens = ArrayList<PlayerMenu.Item>()
-            // 11/11/2026 (visto no 1 Play): velocidade e proporção da imagem, no mesmo ▼ para não criar outra tecla
-            if (p != null) itens += PlayerMenu.abre(getString(R.string.pm_velocidade), PlayerImagem.rotuloVelocidade(p.playbackParameters.speed)) { escolherVelocidade(voltar) }
-            itens += PlayerMenu.abre(getString(R.string.pm_proporcao), PlayerImagem.rotulo(this, modoImagem)) { escolherImagem(voltar) }
-            // Para quem enxerga e ouve pior (14/11/2026): valem para todos os vídeos e canais.
-            if (EfeitosSom.disponivel()) {
-                itens += PlayerMenu.chave(this, getString(R.string.acess_volume), EfeitosSom.volumeIgual(this)) { alternarSom(PlayerAcessivel.VOLUME_IGUAL) }
-                itens += PlayerMenu.chave(this, getString(R.string.acess_voz), EfeitosSom.vozClara(this)) { alternarSom(PlayerAcessivel.VOZ_CLARA) }
-            }
-            // Ideia 2: diálogo mais alto (5.1/7.1 tocando em 2 caixas). Ideia 4: atraso do áudio, um por saída de som.
-            if (FfNativo.disponivel) itens += PlayerMenu.chave(this, getString(R.string.vod_dialogo_opcao), EfeitosSom.dialogoAlto(this)) { alternarDialogo() }
-            itens += PlayerMenu.abre(getString(R.string.pm_atraso_audio), rotuloAtrasoAudio(EfeitosSom.atrasoMs(this))) { escolherAtrasoAudio(voltar) }
-            itens += PlayerMenu.chave(this, getString(R.string.pm_quadros), TaxaQuadros.ligada(this)) {
-                val ligou = TaxaQuadros.alternar(this)
-                if (ligou) player?.videoFormat?.frameRate?.takeIf { it > 0f }?.let { TaxaQuadros.aplicar(this, it) } else TaxaQuadros.soltar(this)
-            }
-            itens += PlayerMenu.abre(getString(R.string.fone_menu), getString(if (SomNoFone.ligado) R.string.pm_ligado else R.string.pm_desligado)) { SomNoFone.janela(this) }
-            itens
-        }
-    }
-
-    /** O que não é áudio, legenda nem imagem: capítulos, elenco, abertura, desligar no fim, outras TVs. */
-    private fun menuMais(): Unit = PlayerMenu.abrir(this, getString(R.string.pm_mais), voltar = { escolherFaixas() }) {
-        val p = player
-        val itens = ArrayList<PlayerMenu.Item>()
-        // Ideia 5: capítulos do arquivo (MKV, MP4, WMV). ⏭ ⏮ do controle também pulam entre eles.
-        if (capitulos.size >= 2) itens += PlayerMenu.abre(getString(R.string.vod_capitulos_opcao, capitulos.size), null) { escolherCapitulo({ menuMais() }) }
-        // Ideia 84 "Quem é esse ator?": o elenco por cima do vídeo (pausa; volta com VOLTAR).
-        if (p != null) buscaLegenda().tmdb?.takeIf { ElencoActivity.disponivel(it) }?.let { id ->
-            itens += PlayerMenu.acao(getString(R.string.elenco_opcao_player)) {
-                p.pause(); ElencoActivity.abrir(this, id, serie, intent.getStringExtra(EXTRA_TITULO).orEmpty().substringBefore(" · "))
-            }
-        }
-        itens += PlayerMenu.chave(this, getString(R.string.vod_desligar_ao_fim), desligarAoFim) { desligarAoFim = !desligarAoFim }
-        // Ideia 8: informações técnicas por cima do vídeo.
-        itens += PlayerMenu.chave(this, getString(R.string.vod_info_opcao), EfeitosSom.ligado(this, InfoTecnica.PREF)) { alternarInfo() }
-        // Ideia 24: marcar a abertura da série (vale para os próximos episódios). Só em episódio com a chave da série.
-        if (serie && p != null) {
-            val agora = relogio(p.currentPosition)
-            itens += PlayerMenu.acao(getString(R.string.abertura_marcar_inicio, agora)) { marcarAbertura(inicio = true) }
-            itens += PlayerMenu.acao(getString(R.string.abertura_marcar_fim, agora)) { marcarAbertura(inicio = false) }
-            if (abertura != null) itens += PlayerMenu.acao(getString(R.string.abertura_apagar)) { apagarAbertura() }
-        }
-        if (BetweenTvs.on(this) && p != null) {
-            val titulo = intent.getStringExtra(EXTRA_TITULO).orEmpty()
-            itens += PlayerMenu.acao(getString(R.string.junto_menu)) { junto?.menu(titulo, BetweenTvs.forTogether(this)) }
-            itens += PlayerMenu.acao(getString(R.string.cont_menu)) {
-                junto?.enviarPara(titulo, BetweenTvs.forTogether(this), p.currentPosition, intent.getStringExtra(EXTRA_URL))
-            }
-        }
-        itens
-    }
-
     // ---------------------------------------------------------------- outra versão (dublada/legendada)
-
-    private fun outraVersao(): Pair<Idioma.Versao, String>? {
-        val id = intent.getStringExtra(EXTRA_ALT_ID)?.takeIf { it.isNotEmpty() } ?: return null
-        val v = intent.getStringExtra(EXTRA_ALT_VERSAO)?.let { n -> Idioma.Versao.entries.firstOrNull { it.name == n } } ?: return null
-        if (v == Idioma.Versao.DESCONHECIDA) return null
-        return v to id
-    }
-
-    /** Abre a outra versão no mesmo ponto e fecha esta. A escolha vira a preferência deste filme (as duas chaves). */
-    private fun trocarVersao() {
-        val (v, altId) = outraVersao() ?: return
-        val p = player ?: return
-        val pos = p.currentPosition
-        // A posição vai junto para a outra versão e sai desta (debug 20/11/2026): antes ficava nas duas, a grade e o
-        // Continuar mostravam o mesmo filme duas vezes e retomar pela versão velha voltava ao ponto antigo.
-        val altFonte = intent.getStringExtra(EXTRA_ALT_FONTE).orEmpty()
-        val tipo = intent.getStringExtra(EXTRA_TIPO) ?: TIPO_FILME
-        val chaveVelha = chave
-        if (chave(tipo, altFonte, altId) != chaveVelha) {
-            saiuPelaTroca = true
-            val nova = Posicao(pos, p.duration.takeIf { it != C.TIME_UNSET && it > 0 } ?: 0L, System.currentTimeMillis())
-            val chaveNova = chave(tipo, altFonte, altId)
-            Fundo.rodar("trocar-versao-posicao") {
-                PlayerArmazem.definirPosicao(this, chaveVelha, null)
-                if (pos > 0) PlayerArmazem.definirPosicao(this, chaveNova, nova)
-            }
-        } else salvar()
-        val pref = if (v == Idioma.Versao.LEGENDADA) Idioma.Pref.ORIGINAL else Idioma.Pref.DUBLADO
-        // Episódio: só a chave da série (uma por episódio trocado enchia o limite de 500 e expulsava escolhas reais).
-        val chaves = if (tipo == TIPO_EPISODIO) listOf(chaveIdioma) else listOf(chaveIdioma, chave(tipo, altFonte, altId)).distinct()
-        Fundo.rodar("trocar-versao") { chaves.forEach { IdiomaPlayer.lembrar(this, it, pref) } }
-        val atual = intent.getStringExtra(EXTRA_LEG_VERSAO)?.let { n -> Idioma.Versao.entries.firstOrNull { it.name == n } } ?: Idioma.Versao.DESCONHECIDA
-        val nova = Intent(intent)
-            .putExtra(EXTRA_FONTE, altFonte).putExtra(EXTRA_ID, altId)
-            .putExtra(EXTRA_EXT, intent.getStringExtra(EXTRA_ALT_EXT).orEmpty())
-            .putExtra(EXTRA_TITULO, intent.getStringExtra(EXTRA_ALT_TITULO).orEmpty())
-            .putExtra(EXTRA_LEG_VERSAO, v.name)
-            .putExtra("inicio_ms", pos).putExtra(TvScreens.VOD_EXTRA_FROM_START, false)
-            .putExtra(EXTRA_ALT_FONTE, intent.getStringExtra(EXTRA_FONTE).orEmpty()).putExtra(EXTRA_ALT_ID, intent.getStringExtra(EXTRA_ID).orEmpty())
-            .putExtra(EXTRA_ALT_EXT, intent.getStringExtra(EXTRA_EXT).orEmpty())
-            .putExtra(EXTRA_ALT_TITULO, intent.getStringExtra(EXTRA_TITULO).orEmpty()).putExtra(EXTRA_ALT_VERSAO, atual.name)
-        if (tipo == TIPO_EPISODIO) {
-            // Episódio: a chave de idioma é a da série (a escolha vale para os próximos), e o "terminou" desta nova
-            // VodActivity tem de chegar à SeriesActivity para o próximo episódio seguir.
-            nova.addFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT)
-        } else nova.removeExtra(EXTRA_IDIOMA)   // filme: a chave de idioma é a do próprio arquivo
-        startActivity(nova)
-        finish()
-    }
 
     // ---------------------------------------------------------------- sessão junto (degrau 4, SessaoJunto.kt)
 
-    private var junto: JuntoNoPlayer? = null
+    internal var junto: JuntoNoPlayer? = null
 
     /** Liga a ponte com a outra TV: a chave diz o que toca aqui; pausa e pulos de lá chegam pelo [JuntoNoPlayer.aplicar]. */
     private fun ligarJunto(direto: String?) {
@@ -1329,11 +974,6 @@ class VodActivity : Activity() {
     }
 
     // ---------------------------------------------------------------- ideia 24: pular abertura
-
-
-
-
-
 
     internal val vigiaAbertura: Runnable = object : Runnable {
         override fun run() {
@@ -1360,8 +1000,6 @@ class VodActivity : Activity() {
         }
     }
 
-
-
     internal val contaProximo: Runnable = object : Runnable {
         override fun run() {
             if (!pilulaProximo || proximoResta <= 0) return
@@ -1374,8 +1012,6 @@ class VodActivity : Activity() {
     }
 
     internal val esconderPilulaDepois = Runnable { esconderPilula() }
-
-
 
     // ---------------------------------------------------------------- Trakt/Simkl (fatia 3)
 
@@ -1391,25 +1027,9 @@ class VodActivity : Activity() {
     /** "Vendo agora", pausa e fim, fora da tela. ServicosSync decide se pode (opção ligada, sem visita nem infantil). */
     internal var paradoFora = false   // já contou o fim: a pausa que o Android manda ao soltar o player não vale
 
-
-
     internal val esconderAvisoDepois = Runnable { esconderAviso() }
 
-
     internal var autoTentada = false
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     internal var modoImagem = PlayerImagem.Modo.AJUSTAR
     internal var tamanhoVideo: androidx.media3.common.VideoSize? = null
@@ -1444,7 +1064,7 @@ class VodActivity : Activity() {
         override fun run() { atualizarBarra(); if (barra.visibility == View.VISIBLE) tela.postDelayed(this, 1_000) }
     }
 
-    private fun mostrarBarra(fixa: Boolean = false) {
+    internal fun mostrarBarra(fixa: Boolean = false) {
         barra.visibility = View.VISIBLE
         posicionarLegenda()
         atualizarBarra()
