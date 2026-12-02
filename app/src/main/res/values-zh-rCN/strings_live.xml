@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_title">官方直播电视</string>
+    <string name="live_tv_sub">由电视台自己发布的直播</string>
+    <string name="live_now">正在直播</string>
+    <string name="live_off">当前未播出</string>
+    <string name="live_checking">正在检查…</string>
+    <string name="live_via_youtube">YouTube 官方直播</string>
+    <string name="live_via_direct">官方信号</string>
+</resources>

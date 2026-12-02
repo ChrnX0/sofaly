@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_title">Officielt live-tv</string>
+    <string name="live_tv_sub">Udsendelser, som kanalerne selv udgiver</string>
+    <string name="live_now">Live nu</string>
+    <string name="live_off">Ikke i luften nu</string>
+    <string name="live_checking">Tjekker…</string>
+    <string name="live_via_youtube">Officiel live på YouTube</string>
+    <string name="live_via_direct">Officielt signal</string>
+</resources>

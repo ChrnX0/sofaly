@@ -28,6 +28,7 @@ object TvScreens {
     const val BROWSER = "BrowserActivity"
     /** TV ao vivo oficial: a live da emissora no player embutido do YouTube (02/12/2026). */
     const val LIVE_TV = "LiveTvActivity"
+    const val LIVE_TV_LIST = "LiveTvListActivity"
     const val SAFE_HOME = "HomeSeguraActivity"
     const val SIMPLE_MODE = "ModoSimplesActivity"
     const val ALARM_RINGING = "AlarmeTocandoActivity"
@@ -77,6 +78,7 @@ object TvScreens {
     /** Todas as telas acima (para o teste). */
     val ALL = listOf(
         MAIN, CONFIG, PLAYER, GUEST_WELCOME, APP_QUEUE, PHONE_CAMERA, WAKE_ROUTINE, CONFIRM_ROUTER, WELCOME, MEET_PRO,
+        LIVE_TV_LIST,
         WIDGET_LAYOUT, GAMES, NIGHTLY_BACKUP, ABOUT, BROWSER, SAFE_HOME, SIMPLE_MODE, ALARM_RINGING, ALARMS, HOUSES,
         CARE_SCREEN, REMINDER_SCREEN, MOVIE_SERVICES, FORECAST, CALENDAR, CONFIRM_AI, VOD, LIVE_TV, RADIO, PODCASTS,
         NETWORK_MEDIA, QUICK_PANEL, HEALTH_WARNING,

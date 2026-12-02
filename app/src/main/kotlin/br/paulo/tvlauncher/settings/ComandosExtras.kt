@@ -151,6 +151,8 @@ object ComandosExtras {
             "aberto"
         }
         // TV ao vivo oficial (02/12/2026): --es canal <id de LiveChannels.ALL, ex.: record-news>. Sem canal, não abre.
+        // Estado do player da live ("canal tocando|pausado|carregando|erro-N instante"), para provar sem olhar a tela.
+        "live_estado" -> runCatching { java.io.File(ctx.cacheDir, LiveTvActivity.ESTADO_ARQ).readText() }.getOrDefault("sem estado")
         "live" -> {
             val c = br.paulo.tvlauncher.web.LiveChannels.byId(i.getStringExtra("canal"))
             if (c == null) "canal inválido: " + br.paulo.tvlauncher.web.LiveChannels.ALL.joinToString(",") { it.id }
