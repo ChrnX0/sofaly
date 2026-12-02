@@ -6,6 +6,7 @@
 plugins {
     id("com.android.library")
     id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.serialization")   // JSON tipado (TmdbModels; refatoração G)
 }
 
 android {
@@ -24,6 +25,7 @@ kotlin {
 }
 
 dependencies {
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")   // JSON tipado (TmdbModels; refatoração G)
     implementation(project(":core"))
     implementation(project(":resources"))
     implementation(project(":weather"))

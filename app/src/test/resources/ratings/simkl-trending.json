@@ -1,0 +1,5 @@
+[{"title":"The Drama","url":"/movies/2533163/the-drama","ids":{"simkl_id":2533163,"slug":"the-drama","imdb":"tt33071426","tmdb":"1148540"},"ratings":{"simkl":{"rating":7.37,"votes":136},"imdb":{"rating":7.4,"votes":42928}}},
+ {"title":"Sem TMDB","ids":{"simkl_id":5}},
+ {"title":"Poucos votos","ids":{"simkl_id":6,"tmdb":"77"},"ratings":{"simkl":{"rating":9.9,"votes":2}}},
+ {"title":"Repetido","ids":{"simkl_id":7,"tmdb":"1148540"},"ratings":{"simkl":{"rating":6.0,"votes":300}}},
+ {"title":"Anime filme","anime_type":"movie","ids":{"simkl":8,"tmdb":"88"},"ratings":{"simkl":{"rating":8.2,"votes":40}}}]

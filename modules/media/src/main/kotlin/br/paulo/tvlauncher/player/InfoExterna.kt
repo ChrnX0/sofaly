@@ -1,9 +1,12 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.weather.ApiJson
 import java.net.URLEncoder
 import java.util.Locale
 import org.json.JSONArray
 import org.json.JSONObject
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
 
 /**
  * Ficha e notas de fora (fatia 2 dos serviços de filmes e séries, 14/11/2026): TMDB (sinopse, elenco, próximo episódio,
@@ -83,13 +86,13 @@ object InfoExterna {
     data class Candidato(val id: Int, val titulo: String, val original: String, val ano: Int?, val popularidade: Double)
 
     fun lerBusca(json: String, serie: Boolean): List<Candidato> {
-        val a = runCatching { JSONObject(json).optJSONArray("results") }.getOrNull() ?: return emptyList()
-        return (0 until a.length()).mapNotNull { i ->
-            val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val id = o.optInt("id").takeIf { it > 0 } ?: return@mapNotNull null
-            val data = o.optString(if (serie) "first_air_date" else "release_date")
-            Candidato(id, o.optString(if (serie) "name" else "title"), o.optString(if (serie) "original_name" else "original_title"),
-                data.take(4).toIntOrNull()?.takeIf { it in 1880..2100 }, o.optDouble("popularity", 0.0))
+        val a = TmdbJson.top(json, TmdbSearch.serializer())?.results ?: return emptyList()   // modelos: TmdbModels.kt
+        return a.mapNotNull { o ->
+            if (o == null) return@mapNotNull null
+            val id = o.id?.takeIf { it > 0 } ?: return@mapNotNull null
+            val data = (if (serie) o.firstAirDate else o.releaseDate).orEmpty()
+            Candidato(id, (if (serie) o.name else o.title).orEmpty(), (if (serie) o.originalName else o.originalTitle).orEmpty(),
+                data.take(4).toIntOrNull()?.takeIf { it in 1880..2100 }, o.popularity ?: 0.0)
         }
     }
 
@@ -146,52 +149,56 @@ object InfoExterna {
      * O trailer de "videos" do TMDB: só YouTube; Trailer antes de Teaser; no idioma da TV antes do inglês; oficial antes
      * do de fã. Só aceita chave de vídeo do YouTube (letras, números, - e _), nunca um endereço vindo de fora.
      */
-    fun escolherTrailer(videos: JSONArray?, idiomaTv: String): String {
+    fun escolherTrailer(videos: JSONArray?, idiomaTv: String): String =
+        if (videos == null) "" else trailerDe(TmdbJson.top("""{"results":$videos}""", TmdbVideos.serializer())?.results, idiomaTv)
+
+    /** [escolherTrailer] sobre a lista já lida (TmdbVideos.results). */
+    fun trailerDe(videos: List<TmdbVideo?>?, idiomaTv: String): String {
         if (videos == null) return ""
         val lingua = idiomaTv.substringBefore('-').lowercase()
         data class V(val chave: String, val tipo: Int, val lingua: Int, val oficial: Boolean)
-        val lista = (0 until videos.length()).mapNotNull { i ->
-            val o = videos.optJSONObject(i) ?: return@mapNotNull null
-            val chave = o.optString("key")
-            if (!o.optString("site").equals("YouTube", true) || !chave.matches(Regex("[A-Za-z0-9_-]{6,20}"))) return@mapNotNull null
-            val tipo = when (o.optString("type")) { "Trailer" -> 0; "Teaser" -> 1; else -> return@mapNotNull null }
-            val l = when (o.optString("iso_639_1").lowercase()) { lingua -> 0; "en" -> 1; else -> 2 }
-            V(chave, tipo, l, o.optBoolean("official"))
+        val lista = videos.mapNotNull { o ->
+            if (o == null) return@mapNotNull null
+            val chave = o.key.orEmpty()
+            if (!o.site.orEmpty().equals("YouTube", true) || !chave.matches(Regex("[A-Za-z0-9_-]{6,20}"))) return@mapNotNull null
+            val tipo = when (o.type.orEmpty()) { "Trailer" -> 0; "Teaser" -> 1; else -> return@mapNotNull null }
+            val l = when (o.language.orEmpty().lowercase()) { lingua -> 0; "en" -> 1; else -> 2 }
+            V(chave, tipo, l, o.official ?: false)
         }
         return lista.sortedWith(compareBy<V>({ it.tipo }, { it.lingua }, { if (it.oficial) 0 else 1 })).firstOrNull()?.chave.orEmpty()
     }
 
     fun lerDetalhe(json: String, serie: Boolean): Detalhe? = runCatching {
         // (o id do IMDb vem em external_ids; quem guarda é o InfoExternaCache, em Guardado.imdb)
-        val o = JSONObject(json)
-        val id = o.optInt("id").takeIf { it > 0 } ?: return null
-        val imdb = (o.optJSONObject("external_ids")?.optString("imdb_id") ?: "").ifBlank { o.optString("imdb_id") }
+        val o = TmdbJson.top(json, TmdbDetail.serializer()) ?: return null   // modelos: TmdbModels.kt
+        val id = o.id?.takeIf { it > 0 } ?: return null
+        val imdb = o.externalIds?.imdbId.orEmpty().ifBlank { o.imdbId.orEmpty() }
             .takeIf { it.matches(Regex("tt\\d{5,10}")) }.orEmpty()
-        val creditos = o.optJSONObject(if (serie) "aggregate_credits" else "credits")?.optJSONArray("cast")
-        val diretor = if (serie) "" else o.optJSONObject("credits")?.optJSONArray("crew")?.let { c ->
-            (0 until c.length()).mapNotNull { c.optJSONObject(it) }.filter { it.optString("job") == "Director" }
-                .mapNotNull { it.optString("name").takeIf { n -> n.isNotBlank() } }.distinct().take(2).joinToString(", ")
+        val creditos = (if (serie) o.aggregateCredits else o.credits)?.cast
+        val diretor = if (serie) "" else o.credits?.crew?.let { c ->
+            c.filterNotNull().filter { it.job.orEmpty() == "Director" }
+                .mapNotNull { it.name.orEmpty().takeIf { n -> n.isNotBlank() } }.distinct().take(2).joinToString(", ")
         }.orEmpty()
-        val elenco = creditos?.let { c -> (0 until minOf(c.length(), 6)).mapNotNull { c.optJSONObject(it)?.optString("name")?.takeIf { n -> n.isNotBlank() } } }.orEmpty()
-        val generos = o.optJSONArray("genres")?.let { g -> (0 until g.length()).mapNotNull { g.optJSONObject(it)?.optString("name")?.takeIf { n -> n.isNotBlank() } } }.orEmpty()
-        val col = o.optJSONObject("belongs_to_collection")?.let { c -> c.optInt("id").takeIf { it > 0 }?.let { Colecao(it, c.optString("name")) } }
-        val prox = o.optJSONObject("next_episode_to_air")?.let { p ->
-            val d = p.optString("air_date")
-            if (d.matches(Regex("\\d{4}-\\d{2}-\\d{2}"))) ProximoEp(d, p.optInt("season_number"), p.optInt("episode_number")) else null
+        val elenco = creditos?.let { c -> c.take(6).mapNotNull { it?.name.orEmpty().takeIf { n -> n.isNotBlank() } } }.orEmpty()
+        val generos = o.genres?.let { g -> g.mapNotNull { it?.name.orEmpty().takeIf { n -> n.isNotBlank() } } }.orEmpty()
+        val col = o.collection?.let { c -> c.id?.takeIf { it > 0 }?.let { Colecao(it, c.name.orEmpty()) } }
+        val prox = o.nextEpisode?.let { p ->
+            val d = p.airDate.orEmpty()
+            if (d.matches(Regex("\\d{4}-\\d{2}-\\d{2}"))) ProximoEp(d, p.season ?: 0, p.episode ?: 0) else null
         }
-        Detalhe(id, imdb, o.optString("overview").trim().take(1500), elenco, generos.take(3), col, prox,
-            noAr = serie && (o.optBoolean("in_production") || prox != null),
-            trailer = escolherTrailer(o.optJSONObject("videos")?.optJSONArray("results"), idiomaTmdb()), diretor = diretor,
-            poster = urlPoster(o.optString("poster_path")), temporadas = if (serie) o.optInt("number_of_seasons").coerceAtLeast(0) else 0)
+        Detalhe(id, imdb, o.overview.orEmpty().trim().take(1500), elenco, generos.take(3), col, prox,
+            noAr = serie && ((o.inProduction ?: false) || prox != null),
+            trailer = trailerDe(o.videos?.results, idiomaTmdb()), diretor = diretor,
+            poster = urlPoster(o.posterPath), temporadas = if (serie) (o.seasons ?: 0).coerceAtLeast(0) else 0)
     }.getOrNull()
 
     /** As partes da coleção: (id TMDB, título, ano), do mais antigo ao mais novo. */
     fun lerColecao(json: String): List<Candidato> {
-        val a = runCatching { JSONObject(json).optJSONArray("parts") }.getOrNull() ?: return emptyList()
-        return (0 until a.length()).mapNotNull { i ->
-            val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val id = o.optInt("id").takeIf { it > 0 } ?: return@mapNotNull null
-            Candidato(id, o.optString("title"), o.optString("original_title"), o.optString("release_date").take(4).toIntOrNull(), 0.0)
+        val a = TmdbJson.top(json, TmdbCollection.serializer())?.parts ?: return emptyList()
+        return a.mapNotNull { o ->
+            if (o == null) return@mapNotNull null
+            val id = o.id?.takeIf { it > 0 } ?: return@mapNotNull null
+            Candidato(id, o.title.orEmpty(), o.originalTitle.orEmpty(), o.releaseDate.orEmpty().take(4).toIntOrNull(), 0.0)
         }.sortedBy { it.ano ?: Int.MAX_VALUE }
     }
 
@@ -326,15 +333,20 @@ object InfoExterna {
 
     /** A nota (0-10) do primeiro resultado do tipo pedido; null se não achou, poucos votos ou resposta estranha. */
     fun lerNotaTrakt(json: String, serie: Boolean): Float? = runCatching {
-        val a = JSONArray(json)
+        val a = RatingJson.raiz(json) as? JsonArray ?: return@runCatching null
         val tipo = if (serie) "show" else "movie"
-        for (i in 0 until a.length()) {
-            val o = a.optJSONObject(i)?.takeIf { it.optString("type") == tipo }?.optJSONObject(tipo) ?: continue
-            val nota = o.optDouble("rating", Double.NaN).takeIf { !it.isNaN() && it > 0 && it <= 10 } ?: return@runCatching null
-            return@runCatching if (o.optInt("votes", 0) >= TRAKT_MIN_VOTOS) nota.toFloat() else null
-        }
-        null
+        // O primeiro item do tipo pedido que traz o bloco dele decide, como antes (os seguintes não contam).
+        val o = RatingJson.objetos(a, TraktHit.serializer()).firstNotNullOfOrNull { h ->
+            if (h.type == tipo) (if (serie) h.show else h.movie) else null
+        } ?: return@runCatching null
+        notaComVotos(o, TRAKT_MIN_VOTOS)
     }.getOrNull()
+
+    /** Nota de 0 a 10 (exclusive 0) com pelo menos [minVotos] votos; senão null. Vale para o Trakt e o Simkl. */
+    private fun notaComVotos(r: RatingVotes, minVotos: Int): Float? {
+        val nota = r.rating?.takeIf { it > 0 && it <= 10 } ?: return null
+        return if ((r.votes ?: 0) >= minVotos) nota.toFloat() else null
+    }
 
     // ================================================================ Simkl: nota da comunidade para todos
 
@@ -377,14 +389,12 @@ object InfoExterna {
     const val SIMKL_MIN_VOTOS = TRAKT_MIN_VOTOS
 
     /** A nota da comunidade (0-10); null sem nota, com poucos votos ou resposta estranha. Só o bloco "simkl". */
-    fun lerNotaSimkl(json: String): Float? = runCatching { notaSimklDe(JSONObject(json)) }.getOrNull()
+    fun lerNotaSimkl(json: String): Float? = runCatching {
+        (RatingJson.raiz(json) as? JsonObject)?.let { notaSimklDe(ApiJson.json.decodeFromJsonElement(SimklTitle.serializer(), it)) }
+    }.getOrNull()
 
     /** O bloco ratings.simkl de um título (ficha ou arquivo pronto); null sem nota ou com poucos votos. */
-    private fun notaSimklDe(o: JSONObject): Float? {
-        val s = o.optJSONObject("ratings")?.optJSONObject("simkl") ?: return null
-        val nota = s.optDouble("rating", Double.NaN).takeIf { !it.isNaN() && it > 0 && it <= 10 } ?: return null
-        return if (s.optInt("votes", 0) >= SIMKL_MIN_VOTOS) nota.toFloat() else null
-    }
+    private fun notaSimklDe(t: SimklTitle): Float? = t.ratings?.simkl?.let { notaComVotos(it, SIMKL_MIN_VOTOS) }
 
     /** Um título achado num arquivo pronto do Simkl: o id dele e a nota (null = sem nota ou poucos votos). */
     data class SimklDoArquivo(val id: Int, val nota: Float?)
@@ -395,17 +405,18 @@ object InfoExterna {
      * calendário v2. [serie] é o tipo do arquivo; anime com "anime_type":"movie" vira filme. Sem TMDB, fica de fora.
      */
     fun lerArquivoSimkl(json: String, serie: Boolean): Map<Pair<Boolean, Int>, SimklDoArquivo> = runCatching {
-        val itens: List<JSONObject> = when (val raiz = org.json.JSONTokener(json).nextValue()) {
-            is JSONArray -> (0 until raiz.length()).mapNotNull { raiz.optJSONObject(it) }
-            is JSONObject -> raiz.optJSONObject("metadata")?.let { m -> m.keys().asSequence().mapNotNull { m.optJSONObject(it) }.toList() }.orEmpty()
+        val itens: List<SimklTitle> = when (val raiz = RatingJson.raiz(json)) {
+            is JsonArray -> RatingJson.objetos(raiz, SimklTitle.serializer())
+            // Calendário v2: os títulos são os valores de "metadata", na ordem em que vieram.
+            is JsonObject -> (raiz["metadata"] as? JsonObject)?.let { m -> RatingJson.objetos(JsonArray(m.values.toList()), SimklTitle.serializer()) }.orEmpty()
             else -> emptyList()
         }
         val r = HashMap<Pair<Boolean, Int>, SimklDoArquivo>()
         for (i in itens) {
-            val ids = i.optJSONObject("ids") ?: continue
-            val tmdb = ids.optString("tmdb").trim().toIntOrNull()?.takeIf { it > 0 } ?: continue
-            val id = (ids.optInt("simkl_id", 0).takeIf { it > 0 } ?: ids.optInt("simkl", 0)).takeIf { it > 0 } ?: continue
-            val ehSerie = serie && i.optString("anime_type") != "movie"
+            val ids = i.ids ?: continue
+            val tmdb = ids.tmdb.orEmpty().trim().toIntOrNull()?.takeIf { it > 0 } ?: continue
+            val id = ((ids.simklId ?: 0).takeIf { it > 0 } ?: (ids.simkl ?: 0)).takeIf { it > 0 } ?: continue
+            val ehSerie = serie && i.animeType != "movie"
             r.putIfAbsent(ehSerie to tmdb, SimklDoArquivo(id, notaSimklDe(i)))
         }
         r as Map<Pair<Boolean, Int>, SimklDoArquivo>

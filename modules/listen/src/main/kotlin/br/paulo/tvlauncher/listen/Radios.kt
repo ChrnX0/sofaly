@@ -106,8 +106,7 @@ object Radios {
 
     /** Nomes dos espelhos (sem repetir) de /json/servers; vazio se não der. */
     fun servidores(json: String?): List<String> = runCatching {
-        val a = JSONArray(json ?: return emptyList())
-        (0 until a.length()).mapNotNull { a.optJSONObject(it)?.optString("name")?.takeIf { n -> n.endsWith(".radio-browser.info") } }.distinct()
+        RadioBrowserJson.list<RbServer>(json ?: return emptyList()).mapNotNull { it.name?.takeIf { n -> n.endsWith(".radio-browser.info") } }.distinct()
     }.getOrDefault(emptyList())
 
     /**
@@ -115,21 +114,20 @@ object Radios {
      * rádio cadastrada com 2 endereços aparecia 2 vezes seguidas, visto na Sala 17/11/2026; fica a 1ª, a mais ouvida).
      */
     fun estacoes(json: String?): List<Radio> = runCatching {
-        val a = JSONArray(json ?: return emptyList())
         val vistos = HashSet<String>()
-        (0 until a.length()).mapNotNull { i ->
-            val o = a.optJSONObject(i) ?: return@mapNotNull null
-            if (o.has("lastcheckok") && o.optInt("lastcheckok", 1) != 1) return@mapNotNull null
-            val url = o.optString("url_resolved").ifBlank { o.optString("url") }.trim()
-            val nome = o.optString("name").replace(Regex("\\s+"), " ").trim()
+        RadioBrowserJson.list<RbStation>(json ?: return emptyList()).mapNotNull { o ->
+            if ((o.lastCheckOk ?: 1) != 1) return@mapNotNull null
+            val url = o.urlResolved.orEmpty().ifBlank { o.url.orEmpty() }.trim()
+            val nome = o.name.orEmpty().replace(Regex("\\s+"), " ").trim()
             if (nome.isEmpty() || !enderecoValido(url)) return@mapNotNull null
             val n = nome.lowercase()
-            if (!vistos.add("$n|$url") or !vistos.add("$n|pais:" + o.optString("countrycode").lowercase())) return@mapNotNull null
-            Radio(o.optString("stationuuid").ifBlank { "url:" + url.hashCode() }, nome.take(80), url, o.optString("countrycode"),
-                o.optString("tags").split(',').map { it.trim() }.filter { it.isNotEmpty() }.take(3).joinToString(", "),
-                o.optInt("bitrate"), o.optString("codec"), logoValido(o.optString("favicon")),
-                o.optDouble("geo_lat", Double.NaN).takeIf { it in -90.0..90.0 } ?: Double.NaN,
-                o.optDouble("geo_long", Double.NaN).takeIf { it in -180.0..180.0 } ?: Double.NaN)
+            val pais = o.countryCode.orEmpty()
+            if (!vistos.add("$n|$url") or !vistos.add("$n|pais:" + pais.lowercase())) return@mapNotNull null
+            Radio(o.id.orEmpty().ifBlank { "url:" + url.hashCode() }, nome.take(80), url, pais,
+                o.tags.orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() }.take(3).joinToString(", "),
+                o.bitrate ?: 0, o.codec.orEmpty(), logoValido(o.favicon),
+                o.geoLat?.takeIf { it in -90.0..90.0 } ?: Double.NaN,
+                o.geoLong?.takeIf { it in -180.0..180.0 } ?: Double.NaN)
         }
     }.getOrDefault(emptyList())
 
@@ -138,11 +136,9 @@ object Radios {
 
     /** Países de /json/countries: (código, nome, quantas rádios), dos que têm mais rádios. */
     fun paises(json: String?): List<Triple<String, String, Int>> = runCatching {
-        val a = JSONArray(json ?: return emptyList())
-        (0 until a.length()).mapNotNull { i ->
-            val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val c = o.optString("iso_3166_1").ifBlank { o.optString("countrycode") }
-            if (c.length != 2) null else Triple(c.uppercase(), o.optString("name"), o.optInt("stationcount"))
+        RadioBrowserJson.list<RbCountry>(json ?: return emptyList()).mapNotNull { o ->
+            val c = o.iso.orEmpty().ifBlank { o.countryCode.orEmpty() }
+            if (c.length != 2) null else Triple(c.uppercase(), o.name.orEmpty(), o.stationCount ?: 0)
         }.filter { it.third > 0 }
     }.getOrDefault(emptyList())
 
