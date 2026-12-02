@@ -48,7 +48,7 @@ object CasaHA {
     private const val APELIDO = "casa_ha_token"
     const val CHAVE_CAMPAINHA = "campainha"
     const val CHAVE_CAMERA = "camera"
-    val DOMINIOS = setOf("light", "switch", "fan", "cover", "scene", "script", "input_boolean", "climate")
+    val DOMINIOS = HomeAssistantRules.DOMAINS   // a regra mora no :core (G, 02/12/2026)
 
     /**
      * Ideia 51 (14/11/2026): sensores, só para LER (a tela mostra o valor; nada é acionado). Só estas classes: o resto
@@ -130,7 +130,7 @@ object CasaHA {
     /** Token "long-lived" do Home Assistant: um JWT (três partes base64url separadas por ponto). */
     fun tokenValido(t: String): Boolean = Regex("^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$").matches(t.trim()) && t.length in 40..1000
 
-    fun idValido(id: String): Boolean = Regex("^[a-z_]+\\.[a-z0-9_]{1,100}$").matches(id)
+    fun idValido(id: String): Boolean = HomeAssistantRules.isValidId(id)
 
     /** Resposta de GET /api/states -> as entidades controláveis, por nome. Pura. */
     fun lerEstados(texto: String): List<Entidade> {
@@ -344,18 +344,8 @@ object CasaHA {
         else pedir(ctx, "POST", "/api/services/light/turn_on", JSONObject().put("entity_id", id).put("brightness_pct", p).toString())
     }
 
-    /** (domínio do serviço, serviço) para a ação pedida, ou null se a combinação não é permitida. Pura. */
-    fun servico(id: String, acao: String): Pair<String, String>? {
-        if (!idValido(id)) return null
-        val d = id.substringBefore('.')
-        if (d !in DOMINIOS) return null
-        return when {
-            d == "scene" || d == "script" -> if (acao == "ligar") d to "turn_on" else null
-            d == "climate" -> when (acao) { "ligar" -> d to "turn_on"; "desligar" -> d to "turn_off"; else -> null }   // sem "alternar": quem chama decide pelo estado
-            d == "cover" -> when (acao) { "ligar" -> d to "open_cover"; "desligar" -> d to "close_cover"; "alternar" -> d to "toggle"; else -> null }
-            else -> when (acao) { "ligar" -> d to "turn_on"; "desligar" -> d to "turn_off"; "alternar" -> d to "toggle"; else -> null }
-        }
-    }
+    /** (domínio do serviço, serviço) para a ação pedida, ou null se a combinação não é permitida. Pura ([HomeAssistantRules], no :core). */
+    fun servico(id: String, acao: String): Pair<String, String>? = HomeAssistantRules.service(id, acao)
 
     /**
      * Atributos de mídia do sensor da TV, a partir do [TocandoAgoraTv.json]. Pura.

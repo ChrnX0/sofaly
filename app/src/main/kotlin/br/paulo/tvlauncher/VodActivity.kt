@@ -174,8 +174,8 @@ class VodActivity : Activity() {
         fun comBusca(i: Intent, b: LegendaExterna.Busca?): Intent = if (b == null) i else i.putExtra(EXTRA_LEG_NOME, b.nome)
             .putExtra(EXTRA_LEG_ANO, b.ano ?: 0).putExtra(EXTRA_LEG_TEMP, b.temporada ?: 0).putExtra(EXTRA_LEG_EP, b.episodio ?: 0).putExtra(EXTRA_TMDB, b.tmdb ?: 0)
             .putExtra(EXTRA_LEG_VERSAO, b.versao.name)
-        const val TIPO_FILME = "filme"
-        const val TIPO_EPISODIO = "episodio"
+        const val TIPO_FILME = Vod.TYPE_MOVIE   // o valor mora no :media (Vod), para o catálogo da IA (:system) usar
+        const val TIPO_EPISODIO = Vod.TYPE_EPISODE
         const val RESULTADO_TERMINOU = "terminou"
         /** Alguma tecla foi apertada durante o vídeo (ideia 19: conta dos episódios seguidos sem ninguém mexer). */
         const val RESULTADO_TECLA = "tecla"
