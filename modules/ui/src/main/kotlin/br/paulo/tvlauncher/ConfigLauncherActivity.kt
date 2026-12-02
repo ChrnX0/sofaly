@@ -1009,7 +1009,9 @@ class ConfigLauncherActivity : Activity() {
         private var tValor: TextView? = null
         /** Guiado: o valor escolhido na 2ª linha, embaixo do nome ("Escuro", "5 min"), como no Projectivy. */
         private val tValorBaixo = Estilo.texto(ctx, Estilo.Papel.CORPO).apply {
-            maxLines = 1; ellipsize = TextUtils.TruncateAt.MIDDLE; visibility = View.GONE; setPaddingRelative(0, dp(2), 0, 0)
+            // 2 linhas (02/12/2026): em russo o modo "Для близкого, о котором я забочусь" saía "о …ром я забочусь"
+            // (teste de submenus medidos). O meio cortado só ajuda em nome de arquivo, que em 2 linhas cabe inteiro.
+            maxLines = 2; ellipsize = TextUtils.TruncateAt.END; visibility = View.GONE; setPaddingRelative(0, dp(2), 0, 0)
         }
         /** ◀ numa linha de valor: volta um passo (quem monta a linha diz como; sem isto, ◀ não muda nada). */
         var anterior: (() -> Unit)? = null

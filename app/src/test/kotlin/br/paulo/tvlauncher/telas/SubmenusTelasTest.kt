@@ -54,6 +54,14 @@ class SubmenusTelasTest {
     @Config(qualifiers = "en-w960dp-h540dp-land-television-xhdpi")
     @Test fun ingles() { assumeTrue(comDados); andar("en") }
 
+    // Caça 02/12/2026: as línguas de palavras longas, só com -PtelasTodas (cada uma leva ~15 min).
+    @Config(qualifiers = "de-w960dp-h540dp-land-television-xhdpi")
+    @Test fun alemao() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("de") }
+    @Config(qualifiers = "fi-w960dp-h540dp-land-television-xhdpi")
+    @Test fun finlandes() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("fi") }
+    @Config(qualifiers = "ru-w960dp-h540dp-land-television-xhdpi")
+    @Test fun russo() { assumeTrue(System.getProperty("telas.todas") == "true"); andar("ru") }
+
     private fun andar(idioma: String) {
         assumeTrue(System.getProperty("telas.submenus") == "true")
         lingua = idioma
@@ -104,6 +112,10 @@ class SubmenusTelasTest {
                     if (outra != null) md.append(" · abre ${outra.component?.shortClassName ?: outra.action ?: outra.data}")
                     if (fClique != null) md.append(" · OK: $fClique")
                     md.append('\n')
+                    // Texto cortado, sobreposto ou pequeno no submenu (caça 02/12/2026): as regras da MedirTela na tela que ficou.
+                    if (dlg == null && outra == null && !a.isFinishing)
+                        runCatching { MedirTela.medir(a, "$curto-$num", "submenu-$idioma-$curto-$num", 14f, cartao = false) }
+                            .getOrNull()?.forEach { md.append("  - MEDIDA: ").append(it).append('\n') }
                     dlg?.dismiss()
                     a.finish()
                 } catch (e: Throwable) {
