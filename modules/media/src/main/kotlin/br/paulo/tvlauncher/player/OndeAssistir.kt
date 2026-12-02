@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.player
 
-import org.json.JSONObject
+import kotlinx.serialization.json.JsonObject
+
 
 /**
  * Ideia 82 "Onde assistir" (14/11/2026), só lógica pura (testada em OndeAssistirTest):
@@ -28,17 +29,16 @@ object OndeAssistir {
         InfoExterna.tmdbUrl("/search/multi", chave, linkedMapOf("query" to termo, "language" to idioma, "include_adult" to "false"))
 
     /** Os serviços de assinatura/grátis no [pais], na ordem do TMDB (display_priority), sem repetir. */
-    fun lerProvedores(json: String, pais: String): List<String> = runCatching {
-        val p = JSONObject(json).optJSONObject("results")?.optJSONObject(pais) ?: return emptyList()
+    fun lerProvedores(json: String, pais: String): List<String> {
+        val r = TmdbJson.top(json, TmdbProviders.serializer())?.results as? JsonObject ?: return emptyList()
+        val p = TmdbJson.objeto(r[pais], TmdbCountryProviders.serializer()) ?: return emptyList()
         val todos = ArrayList<Pair<Int, String>>()
-        for (tipo in listOf("flatrate", "free", "ads")) {
-            val a = p.optJSONArray(tipo) ?: continue
-            for (i in 0 until a.length()) a.optJSONObject(i)?.let { o ->
-                o.optString("provider_name").trim().takeIf { it.isNotEmpty() }?.let { todos += o.optInt("display_priority", 999) to limparNome(it) }
-            }
+        for (a in listOf(p.flatrate, p.free, p.ads)) for (o in a ?: continue) {
+            o ?: continue
+            o.providerName.orEmpty().trim().takeIf { it.isNotEmpty() }?.let { todos += (o.displayPriority ?: 999) to limparNome(it) }
         }
-        todos.sortedBy { it.first }.map { it.second }.distinct().take(MAX_PROVEDORES)
-    }.getOrDefault(emptyList())
+        return todos.sortedBy { it.first }.map { it.second }.distinct().take(MAX_PROVEDORES)
+    }
 
     /**
      * "Netflix basic with Ads" e "Amazon Prime Video with Ads" viram o nome do serviço; "Apple TV Amazon Channel" (o canal
@@ -64,17 +64,17 @@ object OndeAssistir {
     data class Achado(val serie: Boolean, val tmdb: Int, val nome: String, val ano: Int?)
 
     /** /search/multi: só filmes e séries, na ordem do TMDB. */
-    fun lerBusca(json: String): List<Achado> = runCatching {
-        val r = JSONObject(json).optJSONArray("results") ?: return emptyList()
-        (0 until r.length()).mapNotNull { i ->
-            val o = r.optJSONObject(i) ?: return@mapNotNull null
-            val serie = when (o.optString("media_type")) { "tv" -> true; "movie" -> false; else -> return@mapNotNull null }
-            val id = o.optInt("id").takeIf { it > 0 } ?: return@mapNotNull null
-            val nome = o.optString(if (serie) "name" else "title").trim().ifEmpty { return@mapNotNull null }
-            val ano = o.optString(if (serie) "first_air_date" else "release_date").take(4).toIntOrNull()
+    fun lerBusca(json: String): List<Achado> {
+        val r = TmdbJson.top(json, TmdbSearch.serializer())?.results ?: return emptyList()
+        return r.mapNotNull { o ->
+            o ?: return@mapNotNull null
+            val serie = when (o.mediaType) { "tv" -> true; "movie" -> false; else -> return@mapNotNull null }
+            val id = o.id?.takeIf { it > 0 } ?: return@mapNotNull null
+            val nome = (if (serie) o.name else o.title).orEmpty().trim().ifEmpty { return@mapNotNull null }
+            val ano = (if (serie) o.firstAirDate else o.releaseDate).orEmpty().take(4).toIntOrNull()
             Achado(serie, id, nome, ano)
         }
-    }.getOrDefault(emptyList())
+    }
 
     /** Os achados que não estão na lista de canais (pelo id do TMDB), no máximo [MAX_FORA]. */
     fun foraDaLista(achados: List<Achado>, filmes: Set<Int>, series: Set<Int>): List<Achado> =

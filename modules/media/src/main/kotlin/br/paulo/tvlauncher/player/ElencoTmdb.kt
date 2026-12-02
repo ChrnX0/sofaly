@@ -1,9 +1,8 @@
 package br.paulo.tvlauncher.player
 
-import org.json.JSONObject
-
 /**
- * Ideias 83 e 84 (14/11/2026), só lógica pura (testada em ElencoTmdbTest); a rede fica no InfoExternaCache.
+ * Ideias 83 e 84 (14/11/2026), só lógica pura (testada em ElencoTmdbTest); a rede fica no InfoExternaCache. As respostas
+ * do TMDB são lidas pelos modelos de TmdbModels.kt (refatoração G, 02/12/2026; golden em TmdbCastJsonTest).
  *  - 83 "Anteriormente": ao voltar a uma série parada há semanas, o resumo do último episódio visto antes do próximo.
  *  - 84 "Quem é esse ator?": elenco com foto e personagem; para cada pessoa, os outros títulos dela que estão na lista
  *    de canais do dono (cruzando o id do TMDB).
@@ -18,11 +17,11 @@ object ElencoTmdb {
         InfoExterna.tmdbUrl("/tv/$serie/season/$temporada/episode/$episodio", chave, linkedMapOf("language" to idioma))
 
     /** (título, resumo) do episódio no TMDB; nulo sem resumo (o TMDB devolve "" quando não há no idioma). */
-    fun lerEpisodio(json: String): Pair<String, String>? = runCatching {
-        val o = JSONObject(json)
-        val resumo = o.optString("overview").trim()
-        if (resumo.isEmpty()) null else o.optString("name").trim() to resumo.take(900)
-    }.getOrNull()
+    fun lerEpisodio(json: String): Pair<String, String>? {
+        val o = TmdbJson.top(json, TmdbEpisode.serializer()) ?: return null
+        val resumo = o.overview.orEmpty().trim()
+        return if (resumo.isEmpty()) null else o.name.orEmpty().trim() to resumo.take(900)
+    }
 
     /**
      * O episódio a resumir antes de tocar [vai]: o anterior a ele na ordem (o último que a pessoa viu inteiro). Nulo se
@@ -55,16 +54,16 @@ object ElencoTmdb {
         caminho?.takeIf { it.matches(Regex("/[A-Za-z0-9_-]+\\.(jpg|png)")) }?.let { "https://image.tmdb.org/t/p/w185$it" }.orEmpty()
 
     /** O elenco na ordem dos créditos. Série (aggregate_credits): o personagem vem em roles[0]. */
-    fun lerElenco(json: String): List<Pessoa> = runCatching {
-        val c = JSONObject(json).optJSONArray("cast") ?: return emptyList()
-        (0 until c.length()).mapNotNull { i ->
-            val o = c.optJSONObject(i) ?: return@mapNotNull null
-            val id = o.optInt("id").takeIf { it > 0 } ?: return@mapNotNull null
-            val nome = o.optString("name").trim().ifEmpty { return@mapNotNull null }
-            val papel = o.optString("character").trim().ifEmpty { o.optJSONArray("roles")?.optJSONObject(0)?.optString("character")?.trim().orEmpty() }
-            Pessoa(id, nome, papel.take(60), foto(o.optString("profile_path")))
+    fun lerElenco(json: String): List<Pessoa> {
+        val c = TmdbJson.top(json, TmdbCast.serializer())?.cast ?: return emptyList()
+        return c.mapNotNull { o ->
+            o ?: return@mapNotNull null
+            val id = o.id?.takeIf { it > 0 } ?: return@mapNotNull null
+            val nome = o.name.orEmpty().trim().ifEmpty { return@mapNotNull null }
+            val papel = o.character.orEmpty().trim().ifEmpty { o.roles?.firstOrNull()?.character?.trim().orEmpty() }
+            Pessoa(id, nome, papel.take(60), foto(o.profilePath))
         }.distinctBy { it.id }.take(MAX_ELENCO)
-    }.getOrDefault(emptyList())
+    }
 
     // Nome em outra escrita (Sala, 17/11/2026: o Elenco de Duna mostrava "張震" numa TV em português). O TMDB guarda o
     // nome original; os outros ("Chang Chen") ficam em also_known_as da pessoa.
@@ -78,11 +77,11 @@ object ElencoTmdb {
     fun urlPessoa(chave: String, pessoa: Int): String = InfoExterna.tmdbUrl("/person/$pessoa", chave, linkedMapOf())
 
     /** O 1º "also_known_as" só com letras latinas, de /person/{id}. null se não houver. Puro. */
-    fun lerNomeLatino(json: String): String? = runCatching {
-        val a = JSONObject(json).optJSONArray("also_known_as") ?: return null
-        (0 until a.length()).map { a.optString(it).trim() }
+    fun lerNomeLatino(json: String): String? {
+        val a = TmdbJson.top(json, TmdbPerson.serializer())?.alsoKnownAs ?: return null
+        return a.map { it.orEmpty().trim() }
             .firstOrNull { n -> n.length in 2..60 && n.any(::letraLatina) && n.filter { it.isLetter() }.all(::letraLatina) }
-    }.getOrNull()
+    }
 
     /**
      * Os créditos da pessoa: ids e também nome+ano de cada título. Só pelo id quase nada aparecia ("Nada mais com esta
@@ -91,20 +90,20 @@ object ElencoTmdb {
      */
     data class Creditos(val ids: Set<Pair<Boolean, Int>>, val nomes: Set<String>)
 
-    fun lerCreditosCompletos(json: String): Creditos? = runCatching {
-        val c = JSONObject(json).optJSONArray("cast") ?: return null
+    fun lerCreditosCompletos(json: String): Creditos? {
+        val c = TmdbJson.top(json, TmdbCombinedCredits.serializer())?.cast ?: return null
         val ids = HashSet<Pair<Boolean, Int>>()
         val nomes = HashSet<String>()
-        for (i in 0 until c.length()) {
-            val o = c.optJSONObject(i) ?: continue
-            val serie = when (o.optString("media_type")) { "tv" -> true; "movie" -> false; else -> continue }
-            o.optInt("id").takeIf { it > 0 }?.let { ids += serie to it }
-            val ano = o.optString(if (serie) "first_air_date" else "release_date").take(4).toIntOrNull() ?: continue
-            for (campo in if (serie) listOf("name", "original_name") else listOf("title", "original_title"))
-                o.optString(campo).takeIf { it.isNotBlank() }?.let { nomes += chaveNome(serie, it, ano) }
+        for (o in c) {
+            o ?: continue
+            val serie = when (o.mediaType) { "tv" -> true; "movie" -> false; else -> continue }
+            o.id?.takeIf { it > 0 }?.let { ids += serie to it }
+            val ano = (if (serie) o.firstAirDate else o.releaseDate).orEmpty().take(4).toIntOrNull() ?: continue
+            for (nome in if (serie) listOf(o.name, o.originalName) else listOf(o.title, o.originalTitle))
+                nome?.takeIf { it.isNotBlank() }?.let { nomes += chaveNome(serie, it, ano) }
         }
-        Creditos(ids, nomes).takeIf { ids.isNotEmpty() || nomes.isNotEmpty() }
-    }.getOrNull()
+        return Creditos(ids, nomes).takeIf { ids.isNotEmpty() || nomes.isNotEmpty() }
+    }
 
     fun chaveNome(serie: Boolean, nome: String, ano: Int): String = (if (serie) "s|" else "f|") + Idioma.chaveTitulo(nome) + "|" + ano
 

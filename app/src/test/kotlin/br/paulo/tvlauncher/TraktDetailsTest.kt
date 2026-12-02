@@ -6,7 +6,6 @@ import br.paulo.tvlauncher.player.ServicosFilmes
 import br.paulo.tvlauncher.player.TraktDetails
 import java.util.Locale
 import java.util.TimeZone
-import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -95,7 +94,8 @@ class TraktDetailsTest {
     }
 
     @Test fun detalheComTraducao() {
-        val item = JSONObject("""{"title":"Severance","overview":"English","status":"returning series","trailer":"https://youtube.com/watch?v=xEQP4VVuyrY","ids":{"trakt":9,"imdb":"tt11280740","tmdb":95396}}""")
+        val item = TraktDetails.lerPorTmdb("""[{"type":"show","show":{"title":"Severance","overview":"English","status":"returning series","trailer":"https://youtube.com/watch?v=xEQP4VVuyrY","ids":{"trakt":9,"imdb":"tt11280740","tmdb":95396}}}]""", true)!!
+        assertEquals(9, TraktDetails.traktDe(item))
         val d = TraktDetails.detalhe(95396, item, true, "Ruptura" to "Resumo em português", listOf("Adam Scott") to "", null, 2)
         assertEquals("Resumo em português", d.sinopse)
         assertEquals("xEQP4VVuyrY", d.trailer)
@@ -103,7 +103,7 @@ class TraktDetailsTest {
         assertTrue(d.noAr)
         assertEquals(2, d.temporadas)
         assertEquals("", d.poster)   // o Trakt proíbe carregar a imagem do CDN dele
-        val f = TraktDetails.detalhe(238, JSONObject("""{"overview":"EN","status":"released"}"""), false, null, emptyList<String>() to "Coppola", null, 0)
+        val f = TraktDetails.detalhe(238, TraktDetails.lerPorTmdb("""[{"movie":{"overview":"EN","status":"released"}}]""", false)!!, false, null, emptyList<String>() to "Coppola", null, 0)
         assertEquals("EN", f.sinopse); assertEquals("Coppola", f.diretor); assertFalse(f.noAr)
     }
 
@@ -121,10 +121,10 @@ class TraktDetailsTest {
     }
 
     @Test fun campoNullNaoViraPalavraNull() {
-        val o = org.json.JSONObject("""{"overview":null,"title":"T"}""")
-        assertEquals("", TraktDetails.txt(o, "overview"))
-        assertEquals("T", TraktDetails.txt(o, "title"))
-        assertEquals("", TraktDetails.txt(null, "title"))
+        assertEquals("" to "Sum", TraktDetails.lerEpisodio("""{"overview":"Sum","title":null}""", null))
+        assertNull(TraktDetails.lerEpisodio("""{"overview":null,"title":"T"}""", null))   // sinopse null = sem resumo, não "null"
+        assertEquals("", TraktDetails.detalhe(1, TraktDetails.lerPorTmdb("""[{"movie":{"overview":null,"ids":{"imdb":null}}}]""", false)!!,
+            false, null, emptyList<String>() to "", null, 0).sinopse)
         assertEquals("Título" to "", TraktDetails.lerTraducao("""[{"country":"br","title":"Título","overview":null}]""", "br"))
     }
 }
