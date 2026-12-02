@@ -71,10 +71,18 @@ class LiveTvActivity : Activity() {
 
     /** A página avisa o código de erro do player; só os de "não pode embutir" levam ao app do YouTube. */
     private inner class Ponte {
+        @JavascriptInterface fun estado(codigo: Int) = anotarEstado(LiveChannels.stateName(codigo))
         @JavascriptInterface fun erro(codigo: Int) {
+            anotarEstado("erro-$codigo")
             if (!LiveChannels.fallsBack(codigo)) return
             runOnUiThread { abrirNoYoutube() }
         }
+    }
+
+    /** O que o player diz de si (tocando, pausado...): vai para o log e para um arquivo que o adb lê (`EXTRAS --es o live_estado`), já que a imagem do YouTube sai preta em foto. */
+    private fun anotarEstado(nome: String) {
+        android.util.Log.i("TvLauncher.Live", "canal=${canal?.id} estado=$nome")
+        runCatching { java.io.File(cacheDir, ESTADO_ARQ).writeText("${canal?.id} $nome ${System.currentTimeMillis()}") }
     }
 
     private fun abrirNoYoutube() {
@@ -95,5 +103,7 @@ class LiveTvActivity : Activity() {
     companion object {
         /** Id curto do canal de [LiveChannels.ALL] (ex.: "record-news"). */
         const val EXTRA_CANAL = "canal"
+        /** Arquivo (em cacheDir, lido por todos os processos) com "canal estado instante". */
+        const val ESTADO_ARQ = "live-estado.txt"
     }
 }

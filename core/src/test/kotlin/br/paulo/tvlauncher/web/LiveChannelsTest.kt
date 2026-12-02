@@ -34,6 +34,7 @@ class LiveChannelsTest {
         val html = LiveChannels.embedHtml(LiveChannels.byId("cnn-brasil")!!)
         assertTrue(html.contains("<iframe id=\"p\""))
         assertTrue(html.contains("SofalyLive.erro"))
+        assertTrue(html.contains("SofalyLive.estado"))
         // Regra do YouTube: nenhum elemento sobreposto ao player (só o iframe e os scripts no corpo).
         assertEquals(1, Regex("<iframe").findAll(html).count())
         assertFalse(html.contains("<div"))
@@ -55,5 +56,10 @@ class LiveChannelsTest {
         assertEquals("vnd.youtube://www.youtube.com/channel/UC-ZkSRh-7UEuwXJQ9UMCFJA/live?feature=applinks", LiveChannels.youtubeAppUri(c))
         assertEquals(listOf("tv-camara"), LiveChannels.ALL.filter { it.hls != null }.map { it.id })
         assertTrue(LiveChannels.ALL.filter { it.hls != null }.all { it.hls!!.startsWith("https://") })
+    }
+
+    @Test fun estadosDoPlayerTemNome() {
+        assertEquals("tocando", LiveChannels.stateName(1)); assertEquals("pausado", LiveChannels.stateName(2))
+        assertEquals("estado-9", LiveChannels.stateName(9))
     }
 }

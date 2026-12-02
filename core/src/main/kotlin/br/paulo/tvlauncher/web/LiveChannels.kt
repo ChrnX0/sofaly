@@ -55,6 +55,11 @@ object LiveChannels {
      * Erros do player: 101 e 150 = o dono não deixa tocar embutido; 153 = faltou o Referer (nosso). Nos três a tela
      * abre o app do YouTube. Os outros (2, 5, 100...) são falha do vídeo naquele momento: só avisa.
      */
+    /** Estado do player do YouTube (onStateChange) em palavras: -1 sem início, 0 acabou, 1 tocando, 2 pausado, 3 carregando, 5 na fila. */
+    fun stateName(code: Int): String = when (code) {
+        -1 -> "sem-inicio"; 0 -> "acabou"; 1 -> "tocando"; 2 -> "pausado"; 3 -> "carregando"; 5 -> "na-fila"; else -> "estado-$code"
+    }
+
     fun fallsBack(code: Int): Boolean = code == 101 || code == 150 || code == 153
 
     /**
@@ -69,6 +74,7 @@ object LiveChannels {
         var player;
         function onYouTubeIframeAPIReady(){player=new YT.Player('p',{events:{
           onReady:function(e){e.target.playVideo();},
+          onStateChange:function(e){if(window.SofalyLive)SofalyLive.estado(e.data);},
           onError:function(e){if(window.SofalyLive)SofalyLive.erro(e.data);}}});}
         function alternar(){if(!player)return;player.getPlayerState()==1?player.pauseVideo():player.playVideo();}
         </script><script src="https://www.youtube.com/iframe_api"></script></body></html>
