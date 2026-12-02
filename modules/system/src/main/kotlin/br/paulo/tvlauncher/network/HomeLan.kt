@@ -2,8 +2,10 @@ package br.paulo.tvlauncher.network
 
 import android.util.Log
 import br.paulo.tvlauncher.Config
+import br.paulo.tvlauncher.panel.ChecagensPainel
 import java.net.Inet4Address
 import java.net.NetworkInterface
+import java.net.Socket
 
 /**
  * Os IPv4 da TV na rede de casa: interfaces ligadas de Wi-Fi ou cabo (wlan*, eth*), menos túneis de VPN e o
@@ -42,4 +44,16 @@ object HomeLan {
 
     /** O endereço do painel para digitar no navegador (o primeiro IP da rede), ou null sem rede. */
     fun panelUrl(): String? = ips().minOrNull()?.let { "http://$it:${Config.PAINEL_PORTA}/" }
+
+    /**
+     * A conexão chegou num IP nosso de Wi-Fi/cabo (não no da VPN) e veio da MESMA sub-rede (ex.: 192.168.1.x)?
+     * Recusa tudo o que vier pela VPN, de outra VLAN do roteador ou de fora da casa. A mesma conferência para o
+     * painel e para os outros servidores da casa (MtpNaRede).
+     */
+    fun fromHome(c: Socket): Boolean {
+        val local = c.localAddress as? Inet4Address ?: return false
+        val remoto = c.inetAddress as? Inet4Address ?: return false
+        val prefixo = networks()[local.hostAddress] ?: return false
+        return !remoto.isLoopbackAddress && ChecagensPainel.mesmaRede(local.address, remoto.address, prefixo)
+    }
 }

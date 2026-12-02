@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.wifi.WifiManager
 import android.util.Log
 import br.paulo.tvlauncher.Config
+import br.paulo.tvlauncher.network.HomeLan
 import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.InetAddress
@@ -67,11 +68,11 @@ object AnuncioUpnp {
     private fun rodar(app: Context) {
         val eu = Thread.currentThread()
         // O painel pode ligar antes do Wi-Fi (TV acordando): espera a rede em vez de desistir de anunciar.
-        var ipAchado = PainelWeb.ipsDaRede().minOrNull()
+        var ipAchado = HomeLan.ips().minOrNull()
         while (ipAchado == null) {
             try { Thread.sleep(CONFERE_IP_MS) } catch (_: InterruptedException) { synchronized(this) { if (thread === eu) thread = null }; return }
             if (thread !== eu) return
-            ipAchado = PainelWeb.ipsDaRede().minOrNull()
+            ipAchado = HomeLan.ips().minOrNull()
         }
         val ip: String = ipAchado
         runCatching { br.paulo.tvlauncher.mcp.TunelTailscale.conferirIp(app) }   // TV que ligou antes do Wi-Fi
@@ -163,7 +164,7 @@ object AnuncioUpnp {
                 if (System.currentTimeMillis() - conferiuIp >= CONFERE_IP_MS) {
                     conferiuIp = System.currentTimeMillis()
                     // O roteador deu outro IP à TV (ou a rede caiu): o endereço anunciado deixou de valer.
-                    if (PainelWeb.ipsDaRede().minOrNull() != ip) { trocouIp = true; break }
+                    if (HomeLan.ips().minOrNull() != ip) { trocouIp = true; break }
                 }
             }
         } catch (_: InterruptedException) {

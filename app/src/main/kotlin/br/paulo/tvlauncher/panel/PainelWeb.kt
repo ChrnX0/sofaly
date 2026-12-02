@@ -66,7 +66,6 @@ import br.paulo.tvlauncher.txt
 import br.paulo.tvlauncher.weather.LocalClima
 import java.io.File
 import java.io.IOException
-import java.net.Inet4Address
 import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.ServerSocket
@@ -498,44 +497,11 @@ object PainelWeb {
 
     fun ipsDaRede(): Set<String> = HomeLan.ips()
 
-    /**
-     * O atalho "Abrir o painel da TV.url" (PanelShortcut) com o IP de agora, para o MTP e o WebDAV mostrarem na raiz.
-     * Fica no cache do app (não na memória que o computador vê) e só é regravado quando o IP ou o idioma mudam.
-     * null sem rede.
-     */
-    fun atalhoPainel(ctx: Context): File? {
-        val ip = ipsDaRede().minOrNull() ?: return null
-        val nome = PanelShortcut.fileName(ctx.getString(R.string.ur_atalho_nome)) ?: return null
-        val bytes = PanelShortcut.content(ip, Config.PAINEL_PORTA)
-        synchronized(travaAtalho) {
-            val pasta = File(ctx.applicationContext.cacheDir, "panel-shortcut")
-            if (!pasta.isDirectory && !pasta.mkdirs()) return null
-            pasta.listFiles()?.forEach { if (it.name != nome) it.delete() }   // o de outro idioma
-            val f = File(pasta, nome)
-            if (!f.isFile || f.length() != bytes.size.toLong() || !f.readBytes().contentEquals(bytes)) {
-                try { f.writeBytes(bytes) } catch (e: IOException) { Log.w(TAG, "atalho do painel: $e"); return null }
-            }
-            return f
-        }
-    }
-    private val travaAtalho = Any()
-
     /** O endereço para digitar no navegador (o primeiro IP da rede), ou null sem rede. */
     fun endereco(): String? = HomeLan.panelUrl()
 
-    /**
-     * A conexão chegou num IP nosso de Wi-Fi/cabo (não no da VPN) e veio da MESMA sub-rede (ex.: 192.168.1.x)?
-     * Recusa tudo o que vier pela VPN, de outra VLAN do roteador ou de fora da casa.
-     */
-    /** Para os outros servidores da casa (MtpNaRede): a mesma conferência de rede do painel. */
-    internal fun daRedeDeCasa(c: Socket): Boolean = redeLocal(c)
-
-    private fun redeLocal(c: Socket): Boolean {
-        val local = c.localAddress as? Inet4Address ?: return false
-        val remoto = c.inetAddress as? Inet4Address ?: return false
-        val prefixo = redes()[local.hostAddress] ?: return false
-        return !remoto.isLoopbackAddress && ChecagensPainel.mesmaRede(local.address, remoto.address, prefixo)
-    }
+    /** A conexão veio da rede de casa, na mesma sub-rede (ver [HomeLan.fromHome]). */
+    private fun redeLocal(c: Socket): Boolean = HomeLan.fromHome(c)
 
     private fun nomesPermitidos(): Set<String> = ipsDaRede() + Config.PAINEL_NOMES + nomesTailscale()
 
