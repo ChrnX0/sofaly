@@ -148,8 +148,10 @@ object StripHome {
     const val SUBIR_FOCO = 4f       // o card em foco sobe 4 dp
     const val PLACA = 8f            // folga da placa de vidro em volta dos cards
     const val MS = 250L             // passo das animações (token "fast" do sistema)
-    const val MS_VOO = 680L         // o ícone do mundo voando do trilho para a linha (e de volta): lento e macio (Paulo 25/11: "mais gentil"). Voltou dos 420 ms do #926: a troca de mundo media 12-26% de quadros lentos na Sala contra 3-4% antes
-    const val ESCALONA_MS = 40L     // escada de 40 ms por coluna de volta: com todos juntos a troca de mundo ficou ~5x mais travada (Revisão, #926/#966)
+    const val MS_VOO = 420L         // o ícone do mundo voando do trilho para a linha (e de volta), e o trilho: 420 ms (Paulo 02/12: um tempo só e rápido)
+    const val MS_TEXTO = 680L       // nome, barrinha e descrição entram devagar: o texto a 420 foi a parte mais cara da troca de mundo (Revisão, 02/12: ~6,5% contra ~3% de quadros lentos)
+    const val MS_CARDS = 420L       // os cards da troca de mundo; sem escada (0 ms). Medido em A/B intercalado na Sala: 2,9% contra 3,0% do padrão antigo (680/680/250/40)
+    const val ESCALONA_MS = 0L      // os cards entram juntos
 
     // ---- teclas
 
