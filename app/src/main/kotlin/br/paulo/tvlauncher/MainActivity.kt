@@ -159,6 +159,7 @@ import br.paulo.tvlauncher.weather.LocalClima
 import br.paulo.tvlauncher.weather.Localizacao
 import java.util.Locale
 import java.util.concurrent.Executors
+import br.paulo.tvlauncher.image.ImageLedger
 import br.paulo.tvlauncher.image.Images
 
 private const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
@@ -243,6 +244,15 @@ class MainActivity : Activity() {
     // Arte do último filme e da última série no fundo (12/11/2026): endereço -> imagem, para não baixar/decodificar de novo
     // a cada volta à HOME. E a ficha curta deles, para o destaque (lidas em preencherContinuar, fora da tela).
     private val arteAtalho = java.util.concurrent.ConcurrentHashMap<IconeApp.Tipo, Pair<String, Bitmap>>()
+    // Régua (`EXTRAS --es o leveza`, imagens.caches; refatoração G etapa 5, 02/12/2026): quanto cada mapa de imagens da HOME
+    // segura. O livro guarda esta tela numa referência fraca e as medidas não a capturam (usam o parâmetro): não prende a tela.
+    private fun mapasNaRegua() {
+        ImageLedger.registerCache("MainActivity.capas", this) { a -> ImageLedger.sizeOf(a.capas.values) }
+        ImageLedger.registerCache("MainActivity.iconeCruzApp", this) { a -> ImageLedger.sizeOf(a.iconeCruzApp.values) }
+        ImageLedger.registerCache("MainActivity.bannersTodos", this) { a -> ImageLedger.sizeOf(a.bannersTodos.values) }
+        ImageLedger.registerCache("MainActivity.arteAtalho", this) { a -> ImageLedger.sizeOf(a.arteAtalho.values) }
+        ImageLedger.registerCache("MainActivity.imagensPlugin", this) { a -> ImageLedger.sizeOf(a.imagensPlugin.values) }
+    }
     @Volatile internal var fichaFilme: PlayerArmazem.FichaHome? = null
     @Volatile internal var fichaSerie: PlayerArmazem.FichaHome? = null
     @Volatile internal var posicoesHome: Map<String, Posicao> = emptyMap()
@@ -390,6 +400,7 @@ class MainActivity : Activity() {
         // Elevação 2.11: só a organização (ordem, pilhas, ocultos); o resto que a HOME grava é estado da tela.
         VigiaDesfazer.ligar(this, getString(R.string.desf_rot_organizar), setOf(DesfazerRegras.Categoria.ORGANIZACAO))
         DesempenhoTv.criou()   // guarda de desempenho (12/11/2026): o 1º quadro depois disto dá o tempo de abertura
+        mapasNaRegua()
         tema = Tema.atual(this)
         assinaturaFundo = FundoMeuDados.assinatura(this) + "|" + WallpaperPlugins.escolhidoId(this)
         idiomaMontado = idiomaAtual()
@@ -1403,7 +1414,7 @@ class MainActivity : Activity() {
                 // Ícone trocado à mão ou do pacote de ícones (CustomIcons; pacote de outro desenvolvedor = plano Pro).
                 val doPacote = CustomIcons.icone(this, pkg, ri.activityInfo.name)
                 if (doPacote != null) iconeDePacote += pkg else iconeDePacote -= pkg
-                val original = doPacote ?: ri.loadIcon(pm)
+                val original = doPacote ?: Images.systemIcon("MainActivity", pm, ri)
                 // Pacote embutido (Símbolo/Duotom, 18/11/2026): o traço do app no estilo da cruz; sem traço legível, o de sempre.
                 val icone = PacoteIcones.embutido(this)?.let { DesenhoHome.iconeTraco(resources, original, it == PacoteIcones.Embutido.DUOTOM) }
                     ?: DesenhoHome.iconeRedondo(resources, original)
@@ -1416,7 +1427,7 @@ class MainActivity : Activity() {
             if (e.pkg in itens || e.pkg == packageName || !OnDemandTv.installed(this, e.pkg)) continue
             val chave = "sob-demanda|" + pacoteIcones
             itens[e.pkg] = cacheApps[e.pkg]?.takeIf { it.first == chave }?.second ?: run {
-                val original = OnDemandTv.icon(this, e.pkg) ?: pm.defaultActivityIcon
+                val original = OnDemandTv.icon(this, e.pkg) ?: Images.systemDefaultIcon("MainActivity", pm)
                 Item(e.pkg, e.label, DesenhoHome.iconeRedondo(resources, original)).also { cacheApps[e.pkg] = chave to it }
             }
         }
@@ -1662,7 +1673,7 @@ class MainActivity : Activity() {
     private val tarefaTocando = Runnable {
         filaApps.execute {
             val p = runCatching { TocandoAgoraTv.paraHome(this) }.getOrNull()
-            val icone = if (p != null && p.capa == null) runCatching { packageManager.getApplicationIcon(p.pacote) }.getOrNull() else null
+            val icone = if (p != null && p.capa == null) runCatching { Images.systemIcon("MainActivity", packageManager, p.pacote) }.getOrNull() else null
             ui.post { if (!isDestroyed) mostrarTocando(p, icone) }
         }
     }
@@ -1819,7 +1830,7 @@ class MainActivity : Activity() {
     /** Lê o banner (ou a cor do ícone) de um app. Roda em qualquer thread; o resultado vai para [capas]. */
     private fun lerCapa(pacote: String, icone: Drawable?): Pair<Bitmap?, IntArray> {
         val b = CapaFoco.banner(packageManager, pacote)?.let { runCatching { CapaFoco.bitmapReduzido(it) }.getOrNull() }
-        val ic = icone ?: runCatching { packageManager.getApplicationIcon(pacote) }.getOrNull()
+        val ic = icone ?: runCatching { Images.systemIcon("MainActivity", packageManager, pacote) }.getOrNull()
         val cores = ic?.let { runCatching { CapaFoco.corDoIcone(it) }.getOrNull() } ?: intArrayOf(0xFF2C2C29.toInt(), Estilo.FUNDO)
         return (b to cores).also { capas[pacote] = it }
     }

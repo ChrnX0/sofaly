@@ -1,11 +1,19 @@
 package br.paulo.tvlauncher.image
 
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ApplicationInfo
+import android.content.pm.PackageItemInfo
+import android.content.pm.PackageManager
+import android.content.pm.ResolveInfo
+import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
 import android.graphics.Matrix
 import android.graphics.Rect
 import android.graphics.drawable.Drawable
+import android.media.tv.TvInputInfo
 import java.io.InputStream
 
 /**
@@ -95,4 +103,38 @@ object Images {
 
     fun decodeDrawable(origin: String, source: ImageDecoder.Source, listener: ImageDecoder.OnHeaderDecodedListener): Drawable =
         ImageLedger.trackDrawable(origin, ImageDecoder.decodeDrawable(source, listener))
+
+    // ---------------------------------------------------------------- ícones e banners prontos do sistema
+    // Refatoração G, etapa 5 (02/12/2026): o Android decodifica estes (PackageManager, ApplicationInfo, ResolveInfo...)
+    // e o bitmap mora no NOSSO processo. Antes nenhum passava pela régua e o "leveza" contava a HOME para menos.
+    // Cada função faz a MESMA chamada de antes (mesmas exceções, mesmo Drawable) e só anota no [ImageLedger] (referência
+    // fraca, um objeto pequeno por bitmap: barato no caminho da HOME). `SystemIconsGateTest` recusa a chamada crua fora daqui.
+
+    /** `pm.getApplicationIcon(pacote)`; lança NameNotFoundException como antes. */
+    fun systemIcon(origin: String, pm: PackageManager, pkg: String): Drawable = ImageLedger.trackDrawable(origin, pm.getApplicationIcon(pkg))
+    /** `pm.getApplicationIcon(ai)`. */
+    fun systemIcon(origin: String, pm: PackageManager, ai: ApplicationInfo): Drawable = ImageLedger.trackDrawable(origin, pm.getApplicationIcon(ai))
+    /** `info.loadIcon(pm)` (ActivityInfo, ServiceInfo...: o ícone do componente, senão o do app). */
+    fun systemIcon(origin: String, pm: PackageManager, info: PackageItemInfo): Drawable = ImageLedger.trackDrawable(origin, info.loadIcon(pm))
+    /** `ri.loadIcon(pm)` (o ícone que o filtro da intent, a atividade ou o app trazem). */
+    fun systemIcon(origin: String, pm: PackageManager, ri: ResolveInfo): Drawable = ImageLedger.trackDrawable(origin, ri.loadIcon(pm))
+    /** `pm.getActivityIcon(intent)`; lança NameNotFoundException como antes. */
+    fun systemIcon(origin: String, pm: PackageManager, intent: Intent): Drawable = ImageLedger.trackDrawable(origin, pm.getActivityIcon(intent))
+    /** `info.loadIcon(ctx)` de uma entrada HDMI/AV. */
+    fun systemIcon(origin: String, ctx: Context, info: TvInputInfo): Drawable? = ImageLedger.trackDrawable(origin, info.loadIcon(ctx))
+    /** `pm.defaultActivityIcon` (o ícone genérico do Android). */
+    fun systemDefaultIcon(origin: String, pm: PackageManager): Drawable = ImageLedger.trackDrawable(origin, pm.defaultActivityIcon)
+
+    /** `pm.getApplicationBanner(pacote)`; lança NameNotFoundException como antes. Null = o app não tem banner. */
+    fun systemBanner(origin: String, pm: PackageManager, pkg: String): Drawable? = ImageLedger.trackDrawable(origin, pm.getApplicationBanner(pkg))
+    /** `pm.getApplicationBanner(ai)`. */
+    fun systemBanner(origin: String, pm: PackageManager, ai: ApplicationInfo): Drawable? = ImageLedger.trackDrawable(origin, pm.getApplicationBanner(ai))
+    /** `info.loadBanner(pm)` (o banner do componente, senão o do app). */
+    fun systemBanner(origin: String, pm: PackageManager, info: PackageItemInfo): Drawable? = ImageLedger.trackDrawable(origin, info.loadBanner(pm))
+    /** `pm.getActivityBanner(intent)`; lança NameNotFoundException como antes. */
+    fun systemBanner(origin: String, pm: PackageManager, intent: Intent): Drawable? = ImageLedger.trackDrawable(origin, pm.getActivityBanner(intent))
+
+    /** `res.getDrawable(id, null)` dos recursos de OUTRO app (pacote de ícones). */
+    @android.annotation.SuppressLint("UseCompatLoadingForDrawables")
+    fun foreignDrawable(origin: String, res: Resources, id: Int): Drawable? = ImageLedger.trackDrawable(origin, res.getDrawable(id, null))
 }

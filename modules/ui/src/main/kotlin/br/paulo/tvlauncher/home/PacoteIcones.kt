@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
 import android.util.Xml
+import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.screensaver.PluginCatalog
 import br.paulo.tvlauncher.settings.Planos
@@ -107,7 +108,7 @@ object PacoteIcones {
             val res = IconPackFreezer.recursos(ctx, pacote) ?: return null
             val id = res.getIdentifier(nome, "drawable", pacote).takeIf { it != 0 }
                 ?: res.getIdentifier(nome, "mipmap", pacote).takeIf { it != 0 } ?: return null
-            res.getDrawable(id, null)?.also { d ->
+            Images.foreignDrawable("home/PacoteIcones", res, id)?.also { d ->
                 if (guardar) IconPackFreezer.guardar(ctx, pacote, nome, d.constantState?.newDrawable(ctx.resources) ?: d)
             }
         }.getOrNull()

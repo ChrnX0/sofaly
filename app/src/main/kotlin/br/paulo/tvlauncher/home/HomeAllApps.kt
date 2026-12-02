@@ -26,6 +26,7 @@ import br.paulo.tvlauncher.MainActivity.Opcao
 import br.paulo.tvlauncher.AppFailureReason
 import br.paulo.tvlauncher.PainelApps
 import br.paulo.tvlauncher.PlayPolicy
+import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.PinTv
@@ -89,7 +90,7 @@ internal fun MainActivity.appsCongelados(pm: android.content.pm.PackageManager):
         if (p == packageName || !PrivilegioDO.estaOculto(this, p)) continue
         val tela = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER).setPackage(p)
         if (pm.queryIntentActivities(tela, flags).isEmpty()) continue
-        val icone = runCatching { DesenhoHome.iconeRedondo(resources, ai.loadIcon(pm)) }.getOrNull() ?: continue
+        val icone = runCatching { DesenhoHome.iconeRedondo(resources, Images.systemIcon("home/HomeAllApps", pm, ai)) }.getOrNull() ?: continue
         saida += Item(p, ai.loadLabel(pm).toString(), icone)
     }
     return saida.sortedBy { it.nome.lowercase() }
@@ -211,7 +212,7 @@ internal fun MainActivity.bannerTodos(p: String): Drawable? {
     val ai = pm.getApplicationInfo(p, flags)
     val tela = pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER).setPackage(p), flags)
         .firstOrNull()?.activityInfo
-    val b = tela?.loadBanner(pm) ?: pm.getApplicationBanner(ai) ?: return null
+    val b = tela?.let { Images.systemBanner("home/HomeAllApps", pm, it) } ?: Images.systemBanner("home/HomeAllApps", pm, ai) ?: return null
     return runCatching { android.graphics.drawable.BitmapDrawable(resources, CapaFoco.bitmapReduzido(b)) }.getOrNull()
 }
 

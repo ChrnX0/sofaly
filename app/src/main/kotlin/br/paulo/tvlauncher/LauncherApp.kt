@@ -27,6 +27,9 @@ class LauncherApp : Application() {
     /** No :player, ajustes pelo dono do processo principal (CrossProcessPrefs.kt); no principal, o de sempre. */
     override fun getSharedPreferences(name: String?, mode: Int): android.content.SharedPreferences =
         CrossProcessPrefs.prefs(this, name ?: "null", { super.getSharedPreferences(name, mode) })
+    /** Telas nossas entre onStart e onStop (só a thread da tela mexe; onTrimMemory também roda nela). */
+    private var telasAbertas = 0
+
     companion object {
         /** O app, para as frases traduzidas de quem não tem Context (Textos.kt). Vale desde o onCreate do processo. */
         lateinit var instancia: LauncherApp
@@ -44,6 +47,13 @@ class LauncherApp : Application() {
             PlayerLogos.soltarMemoria()
             br.paulo.tvlauncher.home.IconSetArt.soltar()   // arte dos conjuntos de ícones: volta do disco no próximo desenho
             br.paulo.tvlauncher.home.AppChannels.soltar()   // capas dos canais dos apps (4 MB): existia e ninguém chamava (caça 02/12/2026)
+            // Refatoração G, etapa 5 (02/12/2026): os caches sem teto que ninguém soltava. Só esquecem a referência (sem
+            // recycle: o que está na tela continua desenhando) e se refazem sozinhos no próximo uso.
+            if (Memoria.soltarFundos(level, telasAbertas)) {   // com tela nossa aberta, soltar refaria tudo em dobro
+                br.paulo.tvlauncher.home.GlassBackground.soltar()      // foto borrada e foto nítida das telas (~0,1 + ~0,7 MB por foto)
+                br.paulo.tvlauncher.home.FundoEscuroPronto.soltar()    // grafite pronto (~2 MB por tamanho de tela)
+            }
+            br.paulo.tvlauncher.family.PerfilAvatar.soltar()       // avatares das contas
             android.util.Log.i("TvLauncher.Memoria", "onTrimMemory($level): caches soltos")
         }
     }
@@ -87,7 +97,10 @@ class LauncherApp : Application() {
         br.paulo.tvlauncher.parts.PartsInstall.install(this)   // refatoração G: parte que falta é pedida quando a função precisa
         Moldura.instalar(this)   // a hora da HOME no mesmo lugar nas telas de lista (Moldura.kt)
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
-            override fun onActivityStarted(a: android.app.Activity) = Estilo.tirarCorDaJanelaSeCoberta(a)   // Estilo.kt
+            override fun onActivityStarted(a: android.app.Activity) {
+                telasAbertas++   // onTrimMemory: os fundos só soltam sem tela nossa visível
+                Estilo.tirarCorDaJanelaSeCoberta(a)   // Estilo.kt
+            }
             // Ideia 47 (TamanhoTexto.kt): o tamanho do texto escolhido, antes do onCreate de cada tela (Android 10+).
             override fun onActivityPreCreated(a: android.app.Activity, salvo: android.os.Bundle?) {
                 CrossProcessPrefs.refresh()   // no :player, antes de ler qualquer ajuste: busca de novo no dono (CrossProcessPrefs.kt)
@@ -106,7 +119,7 @@ class LauncherApp : Application() {
                 if (a is MainActivity) SugestoesTv.aoRetomarHome(a) { a.atualizarFotoPerfil(); a.reorganizar(); a.preencherContinuar() }
             }
             override fun onActivityPaused(a: android.app.Activity) {}
-            override fun onActivityStopped(a: android.app.Activity) {}
+            override fun onActivityStopped(a: android.app.Activity) { if (telasAbertas > 0) telasAbertas-- }
             override fun onActivitySaveInstanceState(a: android.app.Activity, s: android.os.Bundle) {}
             override fun onActivityDestroyed(a: android.app.Activity) = LeakWatch.aoDestruir(a)   // adb: EXTRAS --es o vazamentos
         })

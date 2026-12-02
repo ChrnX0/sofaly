@@ -18,6 +18,11 @@ class MemoriaTest {
         assertFalse(Memoria.soltarCapasDaHome(TRIM_MEMORY_RUNNING_CRITICAL, homeNaFrente = true))
         assertTrue(Memoria.soltarCapasDaHome(TRIM_MEMORY_RUNNING_CRITICAL, homeNaFrente = false))
     }
+    @Test fun fundosSoSemTelaNossaAberta() {
+        assertFalse(Memoria.soltarFundos(TRIM_MEMORY_RUNNING_CRITICAL, telasAbertas = 1))
+        assertTrue(Memoria.soltarFundos(TRIM_MEMORY_RUNNING_CRITICAL, telasAbertas = 0))
+        assertFalse(Memoria.soltarFundos(TRIM_MEMORY_RUNNING_MODERATE, telasAbertas = 0))   // aperto leve: guarda
+    }
     @Test fun gpuUsaOsNumerosQueOHwuiReconhece() {
         // O HWUI compara com igualdade: 60 ou 80 aqui não soltariam nada (CacheManager::trimMemory).
         org.junit.Assert.assertEquals(20, Memoria.GPU_HOME_ESCONDIDA)

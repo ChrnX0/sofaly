@@ -167,8 +167,8 @@ class CapaFoco(ctx: Context) : View(ctx) {
 
         /** O banner de TV do app (o da atividade leanback, senão o do app). null se o app não tiver. */
         fun banner(pm: PackageManager, pacote: String): Drawable? = try {
-            pm.getLeanbackLaunchIntentForPackage(pacote)?.let { pm.getActivityBanner(it) }
-                ?: pm.getApplicationBanner(pacote)
+            pm.getLeanbackLaunchIntentForPackage(pacote)?.let { Images.systemBanner("home/CapaFoco", pm, it) }
+                ?: Images.systemBanner("home/CapaFoco", pm, pacote)
         } catch (e: Exception) { null }
 
         /** Desenha um Drawable num Bitmap do tamanho dele (banner: 320x180 px, ou o que o app trouxer). */

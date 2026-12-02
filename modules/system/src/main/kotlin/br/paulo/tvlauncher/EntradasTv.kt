@@ -6,6 +6,7 @@ import android.graphics.drawable.Drawable
 import android.media.tv.TvContract
 import android.media.tv.TvInputInfo
 import android.media.tv.TvInputManager
+import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.settings.Extras
 
 /**
@@ -33,7 +34,7 @@ object EntradasTv {
             .map { i ->
                 val nome = runCatching { i.loadCustomLabel(ctx)?.toString() }.getOrNull()?.takeIf { it.isNotBlank() }
                     ?: runCatching { i.loadLabel(ctx).toString() }.getOrDefault(i.id)
-                Entrada(PREFIXO + i.id, nome, runCatching { i.loadIcon(ctx) }.getOrNull())
+                Entrada(PREFIXO + i.id, nome, runCatching { Images.systemIcon("EntradasTv", ctx, i) }.getOrNull())
             }
     }
 
