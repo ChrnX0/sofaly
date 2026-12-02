@@ -26,6 +26,8 @@ import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.web.BrowserFavorites
 import br.paulo.tvlauncher.web.BrowserHistory
 import br.paulo.tvlauncher.web.BrowserKids
+import br.paulo.tvlauncher.web.BrowserShare
+import br.paulo.tvlauncher.panel.QrCodigo
 import br.paulo.tvlauncher.family.PinNaTela
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.web.BrowserCleaner
@@ -337,6 +339,26 @@ class BrowserActivity : Activity() {
         d.show()
     }
 
+    /** O QR da página aberta: a câmera do celular abre a mesma página lá. O código é desenhado aqui, nada sai da TV. */
+    private fun mandarParaCelular() {
+        val texto = BrowserShare.qrText(web.url)
+        if (texto == null) {
+            android.widget.Toast.makeText(this, if (web.url.isNullOrBlank() || !BrowserRules.allowed(web.url.orEmpty())) R.string.browser_send_phone_none else R.string.browser_send_phone_long, android.widget.Toast.LENGTH_LONG).show()
+            return
+        }
+        val lado = Estilo.dp(this, 260)
+        val coluna = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL
+            setPaddingRelative(Estilo.dp(this@BrowserActivity, 20), Estilo.dp(this@BrowserActivity, 8), Estilo.dp(this@BrowserActivity, 20), 0)
+            addView(android.widget.ImageView(this@BrowserActivity).apply {
+                setImageBitmap(runCatching { QrCodigo.bitmap(texto, lado) }.getOrNull())
+            }, LinearLayout.LayoutParams(lado, lado))
+            addView(Estilo.texto(this@BrowserActivity, Estilo.Papel.LEGENDA, getString(R.string.browser_send_phone_msg, BrowserRules.siteName(texto))),
+                LinearLayout.LayoutParams(-1, -2).apply { topMargin = Estilo.dp(this@BrowserActivity, Estilo.E2) })
+        }
+        CaixaTv(this).setTitle(getString(R.string.browser_send_phone)).setView(coluna).setNegativeButton(android.R.string.ok, null).create().show()
+    }
+
     private fun abrirFavoritos() {
         val atual = web.url?.takeIf { BrowserRules.allowed(it) }
         val coluna = LinearLayout(this).apply {
@@ -349,6 +371,9 @@ class BrowserActivity : Activity() {
             coluna.addView(Estilo.botao(this, getString(R.string.browser_history)).apply {
                 setOnClickListener { janela?.dismiss(); abrirHistorico() }
             }, LinearLayout.LayoutParams(-1, -2))
+            coluna.addView(Estilo.botao(this, getString(R.string.browser_send_phone)).apply {
+                setOnClickListener { janela?.dismiss(); mandarParaCelular() }
+            }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = Estilo.dp(this@BrowserActivity, Estilo.E1) })
             val lista = favoritos()
             if (atual != null) {
                 val ja = BrowserFavorites.has(lista, atual)

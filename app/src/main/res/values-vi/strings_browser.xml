@@ -25,4 +25,8 @@
     <string name="browser_kids_pin">Mã PIN của phụ huynh để cho phép trang này</string>
     <string name="browser_insecure">Không an toàn · %1$s</string>
     <string name="browser_ssl_error">%1$s: chứng chỉ không hợp lệ, trang đã bị chặn</string>
+    <string name="browser_send_phone">Gửi sang điện thoại</string>
+    <string name="browser_send_phone_msg">Hướng camera điện thoại vào mã để mở %1$s trên đó.</string>
+    <string name="browser_send_phone_none">Hãy mở một trang web trước</string>
+    <string name="browser_send_phone_long">Địa chỉ này quá dài để tạo mã</string>
 </resources>
