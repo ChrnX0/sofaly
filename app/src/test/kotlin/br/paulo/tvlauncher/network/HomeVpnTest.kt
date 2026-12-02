@@ -52,7 +52,10 @@ class HomeVpnTest {
         val tela = CodeSource.file("ConfigHomeNetworkTab.kt").readText()  // aba Casa e Rede (saiu da ConfigLauncherActivity no #867)
         // (TvOwner.pinnedVpn = PrivilegioDO.vpnFixada pelo CoreHooks; limpeza G, 02/12/2026: a tela usa o gancho)
         assertTrue(tela.contains("val p = TvOwner.pinnedVpn(this) ?: \"\""))
+        // (limpeza G, 02/12/2026: aplicar também vai pelo gancho, TvOwner.applyHomeVpn = PrivilegioDO.aplicarVpnDaCasa)
+        assertTrue(tela.contains("val fixou = TvOwner.applyHomeVpn(app)"))
         assertTrue(tela.contains("if (!fixou) HomeVpn.choose(app, anterior)"))
+        assertTrue(CodeSource.file("CoreHooks.kt").readText().contains("override fun applyHomeVpn(ctx: Context) = PrivilegioDO.aplicarVpnDaCasa(ctx)"))
         // caça 02/12/2026: o OK seguinte parte da VPN que recusou, e sem Device Owner a linha diz o porquê
         assertTrue(tela.contains("HomeVpn.next(vpnRecusada.ifEmpty { anterior }, instaladas)"))
         assertTrue(tela.contains("if (!TvOwner.isOwner(this)) { linhaVpn.detalhe(getString(R.string.cl_vpn_precisa_dono))"))

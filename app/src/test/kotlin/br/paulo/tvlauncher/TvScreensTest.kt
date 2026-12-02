@@ -73,6 +73,11 @@ class TvScreensTest {
         assertEquals(ConfigLauncherActivity.EXTRA_ABA, TvScreens.CONFIG_EXTRA_TAB)
         assertEquals(ConfigLauncherActivity.ABA_CONTA, TvScreens.CONFIG_TAB_ACCOUNT)
         assertEquals(ConfigLauncherActivity.ABA_REMOTO, TvScreens.CONFIG_TAB_REMOTE)
+        assertEquals(ConfigLauncherActivity.ABA_AVANCADO, TvScreens.CONFIG_TAB_ADVANCED)
+        assertEquals(8, TvScreens.CONFIG_TAB_ADVANCED)   // o aviso do shell abre o Avançado: era o número fixo
+        assertEquals(EntrarPeloQrActivity.EXTRA_DESTINO, TvScreens.PANEL_QR_EXTRA_TARGET)
+        assertEquals(EntrarPeloQrActivity.EXTRA_TITULO, TvScreens.PANEL_QR_EXTRA_TITLE)
+        assertEquals(listOf("destino", "titulo"), listOf(TvScreens.PANEL_QR_EXTRA_TARGET, TvScreens.PANEL_QR_EXTRA_TITLE))
         assertEquals(PlayerActivity.EXTRA_CANAL, TvScreens.PLAYER_EXTRA_CHANNEL)
         assertEquals(ConfirmarIaActivity.EXTRA_ID, TvScreens.CONFIRM_AI_EXTRA_ID)
         assertEquals("pedido_ia", TvScreens.CONFIRM_AI_EXTRA_ID)   // vai em notificações já postadas: nunca mudar

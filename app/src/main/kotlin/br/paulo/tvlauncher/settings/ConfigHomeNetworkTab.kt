@@ -10,7 +10,6 @@ import br.paulo.tvlauncher.network.Dns
 import br.paulo.tvlauncher.network.HomeVpn
 import br.paulo.tvlauncher.network.Velocidade
 import br.paulo.tvlauncher.panel.DestinoPainel
-import br.paulo.tvlauncher.privilege.PrivilegioDO
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.ExtrasAbas
@@ -38,7 +37,7 @@ internal fun ConfigLauncherActivity.abaCasa(c: LinearLayout) {
 }
 
 // VPN da casa (01/12/2026, HomeVpn): OK passa por "nenhuma" e cada app de VPN instalado (Rethink, WireGuard, o do
-// provedor); o escolhido vira "VPN sempre ativa" pelo Device Owner (PrivilegioDO.aplicarVpnDaCasa), sem lockdown.
+// provedor); o escolhido vira "VPN sempre ativa" pelo Device Owner (TvOwner.applyHomeVpn), sem lockdown.
 // Antes era o AdGuard VPN fixo no código (Config.VPN_FIXA), retirado. Na versão da Play a linha só mostra o estado.
 internal fun ConfigLauncherActivity.vpnAtiva(): Boolean = try {
     val cm = getSystemService(android.net.ConnectivityManager::class.java)
@@ -77,8 +76,8 @@ internal fun ConfigLauncherActivity.abaRede(c: LinearLayout) {
         val app = applicationContext
         Fundo.rodar("vpn-casa") {
             HomeVpn.choose(app, proxima)
-            // não fixou (app recusou): a escolha gravada volta à anterior, e a tela lembra quem recusou
-            val fixou = PrivilegioDO.aplicarVpnDaCasa(app)
+            // não fixou (sem Device Owner, app recusou): a escolha gravada volta à anterior, e a tela lembra quem recusou
+            val fixou = TvOwner.applyHomeVpn(app)
             if (!fixou) HomeVpn.choose(app, anterior)
             runCatching { br.paulo.tvlauncher.observer.SofyLessonsTv.vpnTried(app, proxima, fixou) }   // Sofy, lição do #933
             runOnUiThread {

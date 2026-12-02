@@ -34,9 +34,9 @@ import br.paulo.tvlauncher.panel.QrCodigo
 class EntrarPeloQrActivity : Activity() {
     companion object {
         /** Ideia 43: nome de um [DestinoPainel]; o QR entra e já abre aquela página do painel. */
-        const val EXTRA_DESTINO = "destino"
+        const val EXTRA_DESTINO = TvScreens.PANEL_QR_EXTRA_TARGET
         /** Título da tela quando abre por um destino ("Casa pelo celular"). */
-        const val EXTRA_TITULO = "titulo"
+        const val EXTRA_TITULO = TvScreens.PANEL_QR_EXTRA_TITLE
     }
     private val ui = Handler(Looper.getMainLooper())
     private lateinit var titulo: TextView
@@ -79,7 +79,7 @@ class EntrarPeloQrActivity : Activity() {
         val fechar = botao(getString(R.string.qr_fechar)) { finish() }
         botoes.addView(fechar)
         deOutra = botao(getString(R.string.mtv_titulo)) {
-            startActivity(android.content.Intent(this, ReceberTvActivity::class.java)); finish()
+            startActivity(TvScreens.intent(this, TvScreens.RECEIVE_TV)); finish()
         }.apply { visibility = View.GONE }
         botoes.addView(deOutra, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginStart = dp(16) })
         col.addView(botoes, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(24) })
