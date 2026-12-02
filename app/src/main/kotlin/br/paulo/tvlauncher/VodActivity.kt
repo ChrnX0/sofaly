@@ -33,7 +33,7 @@ import br.paulo.tvlauncher.input.AvancoSegurado
 import br.paulo.tvlauncher.input.EfeitosSom
 import br.paulo.tvlauncher.input.SpeechTap
 import br.paulo.tvlauncher.listen.SomNoFone
-import br.paulo.tvlauncher.network.EntreTvs
+import br.paulo.tvlauncher.network.BetweenTvs
 import br.paulo.tvlauncher.observer.MedidasTv
 import br.paulo.tvlauncher.observer.Placar
 import br.paulo.tvlauncher.player.AberturaProntaTv
@@ -1241,11 +1241,11 @@ class VodActivity : Activity() {
             itens += PlayerMenu.acao(getString(R.string.abertura_marcar_fim, agora)) { marcarAbertura(inicio = false) }
             if (abertura != null) itens += PlayerMenu.acao(getString(R.string.abertura_apagar)) { apagarAbertura() }
         }
-        if (EntreTvs.ligado(this) && p != null) {
+        if (BetweenTvs.on(this) && p != null) {
             val titulo = intent.getStringExtra(EXTRA_TITULO).orEmpty()
-            itens += PlayerMenu.acao(getString(R.string.junto_menu)) { junto?.menu(titulo, JuntoTvsProvider.junto(this)) }
+            itens += PlayerMenu.acao(getString(R.string.junto_menu)) { junto?.menu(titulo, BetweenTvs.forTogether(this)) }
             itens += PlayerMenu.acao(getString(R.string.cont_menu)) {
-                junto?.enviarPara(titulo, JuntoTvsProvider.junto(this), p.currentPosition, intent.getStringExtra(EXTRA_URL))
+                junto?.enviarPara(titulo, BetweenTvs.forTogether(this), p.currentPosition, intent.getStringExtra(EXTRA_URL))
             }
         }
         itens
