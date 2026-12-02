@@ -36,4 +36,6 @@
     <string name="bg_campainha">Κάμερα κουδουνιού ως φόντο</string>
     <string name="bg_nenhuma">Καμία</string>
     <string name="bg_ligado">Ενεργό</string>
+    <string name="bg_camera_sem_ha">Απαιτεί Home Assistant (ανοίγει τη ρύθμισή του)</string>
+    <string name="bg_camera_vazia">Το Home Assistant δεν έχει κάμερες</string>
 </resources>

@@ -36,4 +36,6 @@
     <string name="bg_campainha">Kamera zvonku jako pozadí</string>
     <string name="bg_nenhuma">Žádné</string>
     <string name="bg_ligado">Zapnuto</string>
+    <string name="bg_camera_sem_ha">Vyžaduje Home Assistant (otevře jeho nastavení)</string>
+    <string name="bg_camera_vazia">Home Assistant nemá žádné kamery</string>
 </resources>

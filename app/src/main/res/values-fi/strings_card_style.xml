@@ -36,4 +36,6 @@
     <string name="bg_campainha">Ovikellon kamera taustana</string>
     <string name="bg_nenhuma">Ei mitään</string>
     <string name="bg_ligado">Päällä</string>
+    <string name="bg_camera_sem_ha">Vaatii Home Assistantin (avaa sen asetukset)</string>
+    <string name="bg_camera_vazia">Home Assistantissa ei ole kameroita</string>
 </resources>

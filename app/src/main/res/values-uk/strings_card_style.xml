@@ -36,4 +36,6 @@
     <string name="bg_campainha">Камера дверного дзвінка як фон</string>
     <string name="bg_nenhuma">Немає</string>
     <string name="bg_ligado">Увімк.</string>
+    <string name="bg_camera_sem_ha">Потрібен Home Assistant (відкриє його налаштування)</string>
+    <string name="bg_camera_vazia">У Home Assistant немає камер</string>
 </resources>

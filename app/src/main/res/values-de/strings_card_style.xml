@@ -36,4 +36,6 @@
     <string name="bg_campainha">Türklingel-Kamera als Hintergrund</string>
     <string name="bg_nenhuma">Keine</string>
     <string name="bg_ligado">An</string>
+    <string name="bg_camera_sem_ha">Braucht Home Assistant (öffnet die Einrichtung)</string>
+    <string name="bg_camera_vazia">Home Assistant hat keine Kameras</string>
 </resources>

@@ -36,4 +36,6 @@
     <string name="bg_campainha">门铃摄像头作背景</string>
     <string name="bg_nenhuma">无</string>
     <string name="bg_ligado">开启</string>
+    <string name="bg_camera_sem_ha">需要 Home Assistant（会打开它的设置）</string>
+    <string name="bg_camera_vazia">Home Assistant 中没有摄像头</string>
 </resources>

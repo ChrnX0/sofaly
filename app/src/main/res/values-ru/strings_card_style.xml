@@ -36,4 +36,6 @@
     <string name="bg_campainha">Камера звонка на фоне</string>
     <string name="bg_nenhuma">Нет</string>
     <string name="bg_ligado">Вкл.</string>
+    <string name="bg_camera_sem_ha">Нужен Home Assistant (откроется его настройка)</string>
+    <string name="bg_camera_vazia">В Home Assistant нет камер</string>
 </resources>

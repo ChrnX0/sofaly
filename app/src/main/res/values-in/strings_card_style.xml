@@ -36,4 +36,6 @@
     <string name="bg_campainha">Kamera bel pintu sebagai latar</string>
     <string name="bg_nenhuma">Tidak ada</string>
     <string name="bg_ligado">Aktif</string>
+    <string name="bg_camera_sem_ha">Perlu Home Assistant (membuka pengaturannya)</string>
+    <string name="bg_camera_vazia">Home Assistant tidak punya kamera</string>
 </resources>

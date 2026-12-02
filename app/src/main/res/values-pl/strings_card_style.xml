@@ -36,4 +36,6 @@
     <string name="bg_campainha">Kamera dzwonka jako tło</string>
     <string name="bg_nenhuma">Brak</string>
     <string name="bg_ligado">Włączone</string>
+    <string name="bg_camera_sem_ha">Wymaga Home Assistant (otwiera jego konfigurację)</string>
+    <string name="bg_camera_vazia">Home Assistant nie ma kamer</string>
 </resources>
