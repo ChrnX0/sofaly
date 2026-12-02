@@ -16,4 +16,7 @@
     <string name="browser_reader_empty">Na tej stronie nie ma tekstu do czytania</string>
     <string name="browser_clean">Wyczyść stronę</string>
     <string name="browser_clean_none">Na tej stronie nie ma nic do wyczyszczenia</string>
+    <string name="browser_history">Historia</string>
+    <string name="browser_history_clear">Wyczyść historię</string>
+    <string name="browser_history_empty">Nie odwiedzono jeszcze żadnej strony</string>
 </resources>
