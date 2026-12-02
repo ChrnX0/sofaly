@@ -36,7 +36,7 @@
     <string name="ra_buscar_det">Qualquer rádio do mundo</string>
     <string name="ra_generos">Gêneros</string>
     <string name="ra_perto">Perto</string>
-    <string name="ra_mundo">Mais ouvidas no mundo</string>
+    <string name="ra_mundo">Pelo mundo</string>
     <string name="ra_resultado">Busca: %s</string>
     <string name="ra_favoritada">Entrou nas favoritas</string>
     <string name="ra_desfavoritada">Saiu das favoritas</string>
