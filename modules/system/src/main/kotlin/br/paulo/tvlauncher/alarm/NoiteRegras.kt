@@ -136,6 +136,17 @@ object TocandoAgora {
     /** O segundo texto da pílula: o artista quando há (música), senão o nome do app (filme, série). */
     fun subtitulo(artista: String, app: String): String = artista.trim().ifEmpty { app.trim() }
 
+    /**
+     * A linha do descanso (opção desligada por padrão): só com a opção ligada E algo tocando de verdade (pausado não
+     * aparece: a tela calma fica calma). Título e, quando há, o artista/app depois de um ponto médio. Null = nada.
+     */
+    fun linhaDescanso(ligado: Boolean, titulo: String, subtitulo: String, tocando: Boolean): String? {
+        if (!ligado || !tocando) return null
+        val t = tituloPilula(titulo).ifEmpty { return null }
+        val s = tituloPilula(subtitulo)
+        return if (s.isEmpty() || s.equals(t, ignoreCase = true)) "♪ $t" else "♪ $t · $s"
+    }
+
     /** Título de uma linha, sem quebras, cortado com "…" (o TextView também corta pela largura; isto evita texto enorme). */
     fun tituloPilula(t: String): String = t.replace(Regex("""\s+"""), " ").trim().let {
         if (it.length > MAX_TITULO_PILULA) it.take(MAX_TITULO_PILULA - 1).trimEnd() + "…" else it

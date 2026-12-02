@@ -33,4 +33,6 @@
     <string name="sh_modo_det">När ingen använder fjärrkontrollen blir startskärmen sakta mörkare tills den är riktigt mörk. Eller så startar skärmsläckaren.</string>
     <string name="sh_modo_escurecer">Startskärmen mörknar</string>
     <string name="sh_modo_descanso">Skärmsläckare</string>
+    <string name="sh_tocando">Spelas nu i skärmsläckaren</string>
+    <string name="sh_tocando_det">Visar låten eller radion som spelas, med liten text under klockan. Syns bara medan något spelas.</string>
 </resources>

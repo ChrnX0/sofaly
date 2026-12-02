@@ -33,4 +33,6 @@
     <string name="sh_modo_det">Gdy nikt nie używa pilota, ekran główny powoli ciemnieje, aż będzie bardzo ciemny. Albo włącza się wygaszacz ekranu.</string>
     <string name="sh_modo_escurecer">Ekran główny ciemnieje</string>
     <string name="sh_modo_descanso">Wygaszacz ekranu</string>
+    <string name="sh_tocando">Teraz odtwarzane na wygaszaczu</string>
+    <string name="sh_tocando_det">Pokazuje grający utwór lub radio małą czcionką pod zegarem. Pojawia się tylko, gdy coś gra.</string>
 </resources>

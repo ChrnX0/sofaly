@@ -33,4 +33,6 @@
     <string name="sh_modo_det">Ha senki sem használja a távirányítót, a kezdőképernyő lassan elsötétül, amíg nagyon sötét nem lesz. Vagy elindul a képernyővédő.</string>
     <string name="sh_modo_escurecer">A kezdőképernyő elsötétül</string>
     <string name="sh_modo_descanso">Képernyővédő</string>
+    <string name="sh_tocando">Most szól a képernyővédőn</string>
+    <string name="sh_tocando_det">Az óra alatt kis betűvel mutatja a szóló számot vagy rádiót. Csak akkor jelenik meg, ha valami szól.</string>
 </resources>

@@ -33,4 +33,6 @@
     <string name="sh_modo_det">Dacă nimeni nu folosește telecomanda, ecranul principal se întunecă încet până devine foarte întunecat. Sau pornește protecția de ecran.</string>
     <string name="sh_modo_escurecer">Ecranul principal se întunecă</string>
     <string name="sh_modo_descanso">Protecție de ecran</string>
+    <string name="sh_tocando">Se redă acum pe screensaver</string>
+    <string name="sh_tocando_det">Arată melodia sau radioul care rulează, cu litere mici sub oră. Apare doar cât timp se redă ceva.</string>
 </resources>

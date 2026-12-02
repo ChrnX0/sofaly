@@ -33,4 +33,6 @@
     <string name="sh_modo_det">リモコンを誰も使わないと、ホーム画面がゆっくり暗くなり、とても暗くなります。またはスクリーンセーバーが始まります。</string>
     <string name="sh_modo_escurecer">ホームがゆっくり暗くなる</string>
     <string name="sh_modo_descanso">スクリーンセーバー</string>
+    <string name="sh_tocando">スクリーンセーバーで再生中を表示</string>
+    <string name="sh_tocando_det">再生中の曲やラジオを時計の下に小さく表示します。何かが再生されている間だけ表示されます。</string>
 </resources>

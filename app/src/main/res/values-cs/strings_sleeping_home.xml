@@ -33,4 +33,6 @@
     <string name="sh_modo_det">Když nikdo nepoužívá ovladač, domovská obrazovka pomalu tmavne, až je velmi tmavá. Nebo se spustí spořič obrazovky.</string>
     <string name="sh_modo_escurecer">Domovská obrazovka tmavne</string>
     <string name="sh_modo_descanso">Spořič obrazovky</string>
+    <string name="sh_tocando">Právě hraje v šetřiči</string>
+    <string name="sh_tocando_det">Zobrazí hrající skladbu nebo rádio malým písmem pod hodinami. Objeví se jen, když něco hraje.</string>
 </resources>

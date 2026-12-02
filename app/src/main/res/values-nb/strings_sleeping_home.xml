@@ -33,4 +33,6 @@
     <string name="sh_modo_det">Når ingen bruker fjernkontrollen, blir startskjermen sakte mørkere til den er helt mørk. Eller skjermspareren starter.</string>
     <string name="sh_modo_escurecer">Startskjermen blir mørkere</string>
     <string name="sh_modo_descanso">Skjermsparer</string>
+    <string name="sh_tocando">Spilles nå på skjermsparer</string>
+    <string name="sh_tocando_det">Viser sangen eller radioen som spilles, med liten tekst under klokka. Vises bare mens noe spilles.</string>
 </resources>

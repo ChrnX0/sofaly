@@ -33,4 +33,6 @@
     <string name="sh_modo_det">Если никто не трогает пульт, главный экран медленно темнеет, пока не станет совсем тёмным. Или включается заставка.</string>
     <string name="sh_modo_escurecer">Главный экран темнеет</string>
     <string name="sh_modo_descanso">Заставка</string>
+    <string name="sh_tocando">Сейчас играет на заставке</string>
+    <string name="sh_tocando_det">Показывает играющий трек или радио мелким шрифтом под часами. Появляется только пока что-то играет.</string>
 </resources>
