@@ -171,4 +171,11 @@ class SofyRulesSecondTest {
         assertTrue(SofyRules.SYSTEM.contains("Clock now"))
         assertTrue(!SofyRules.prompt("despertador", listOf("x"), emptyList()).contains("Clock now"))
     }
+
+    @Test fun regraDeTipoDesconhecidoNaoApagaAsOutras() {
+        val boa = Rule("r1", Kind.FORBIDDEN, "*", "null", state = State.ACTIVE, nights = 3)
+        val texto = "[" + SofyRules.toJson(listOf(boa)).removePrefix("[").removeSuffix("]") +
+            ",{\"id\":\"r2\",\"kind\":\"TIPO_NOVO\",\"pattern\":\"x\"},{\"kind\":\"RANGE\"}]"
+        assertEquals(listOf(boa), SofyRules.fromJson(texto))
+    }
 }
