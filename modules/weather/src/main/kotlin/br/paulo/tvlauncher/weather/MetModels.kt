@@ -2,7 +2,6 @@ package br.paulo.tvlauncher.weather
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
 
 /**
  * A resposta do MET Norway (locationforecast/2.0/compact) em modelos tipados: o primeiro passo do JSON tipado da
@@ -45,9 +44,7 @@ import kotlinx.serialization.json.Json
 )
 
 object MetJson {
-    /** Campos novos do MET não quebram a leitura; um número entre aspas ainda vira número (como o optDouble aceitava). */
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true }
-
-    /** Texto da resposta -> modelo. Formato estranho lança exceção (quem chama já trata, como com o JSONObject). */
-    fun parse(text: String): MetResponse = json.decodeFromString(MetResponse.serializer(), text)
+    /** Texto da resposta -> modelo. Formato estranho lança exceção (quem chama já trata, como com o JSONObject). O leitor
+     *  ([ApiJson.json]: campos novos ignorados, número entre aspas aceito) agora é o mesmo da WeatherAPI. */
+    fun parse(text: String): MetResponse = ApiJson.json.decodeFromString(MetResponse.serializer(), text)
 }
