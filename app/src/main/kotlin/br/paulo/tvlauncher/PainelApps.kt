@@ -20,9 +20,7 @@ import br.paulo.tvlauncher.home.AppShelf
 import br.paulo.tvlauncher.home.CategoriaApps
 import br.paulo.tvlauncher.home.MenuApp
 import br.paulo.tvlauncher.panel.PainelFicha
-import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.PacoteDividido
-import br.paulo.tvlauncher.privilege.PrivilegioDO
 import br.paulo.tvlauncher.privilege.WifiOwners
 import java.io.ByteArrayOutputStream
 import java.util.concurrent.ConcurrentHashMap
@@ -114,7 +112,7 @@ object PainelApps {
             val ai = pi.applicationInfo ?: continue
             // MATCH_UNINSTALLED_PACKAGES também traz app desinstalado que deixou dados ("-k"): esse não está instalado.
             if (ai.flags and ApplicationInfo.FLAG_INSTALLED == 0) continue
-            val oculto = PrivilegioDO.estaOculto(ctx, pi.packageName)
+            val oculto = TvOwner.isHidden(ctx, pi.packageName)
             // Oculto, o app some da consulta de "abríveis"; por isso "podeOcultar" abaixo vale sempre para quem já está
             // oculto (reexibir é sempre permitido).
             val abrivel = pi.packageName in abriveis
@@ -174,10 +172,10 @@ object PainelApps {
             if (!podeOcultar(ctx, ai, abrivel)) return "este app não pode ser ocultado (o sistema ou o launcher dependem dele)"
         }
         // Sem Device Owner, o PrivilegioDO congela pelo shell próprio (Congelar.kt); se nem o shell estiver pareado, falha.
-        PrivilegioDO.ocultar(ctx, pacote, oculto)
-        return if (PrivilegioDO.estaOculto(ctx, pacote) == oculto) null
+        TvOwner.hide(ctx, pacote, oculto)
+        return if (TvOwner.isHidden(ctx, pacote) == oculto) null
         else if (oculto && WifiOwners.donoConhecido(ctx, pacote)) "este app criou a rede Wi-Fi salva da casa: ocultar apagaria a rede"
-        else if (PrivilegioDO.somosDonos(ctx)) "o Android recusou"
+        else if (TvOwner.isOwner(ctx)) "o Android recusou"
         else "o Android recusou (sem Device Owner, precisa do shell próprio pareado)"
     }
 
@@ -196,7 +194,7 @@ object PainelApps {
     fun desinstalar(ctx: Context, pacote: String): String? {
         val ai = infoApp(ctx, pacote) ?: return "app não encontrado"
         if (!podeDesinstalar(ctx, ai)) return "este app não pode ser desinstalado (é do sistema ou protegido)"
-        if (!PrivilegioDO.somosDonos(ctx)) return "o launcher não é mais o dono do aparelho (Device Owner)"
+        if (!TvOwner.isOwner(ctx)) return "o launcher não é mais o dono do aparelho (Device Owner)"
         val id = proximoId.getAndIncrement()
         val espera = Espera()
         esperas[id] = espera
@@ -240,7 +238,7 @@ object PainelApps {
             return Instalado(null, null, null, "nesta versão os apps são instalados pela Play Store")
         // Build da Play: sem REQUEST_INSTALL_PACKAGES (a loja só aceita para quem instala apps como função principal);
         // instala pelo shell próprio (`pm install`, alternativa aprovada 16/11/2026). Com dono ou sem dono.
-        if (!BuildConfig.PLAY && !PrivilegioDO.somosDonos(ctx)) return Instalado(null, null, null, "o launcher não é mais o dono do aparelho (Device Owner)")
+        if (!BuildConfig.PLAY && !TvOwner.isOwner(ctx)) return Instalado(null, null, null, "o launcher não é mais o dono do aparelho (Device Owner)")
         if (ctx.cacheDir.usableSpace < tamanho * 2 + (200L shl 20)) return Instalado(null, null, null, "falta espaço na TV para instalar")
         // Nome único: duas instalações ao mesmo tempo (duas abas) não escrevem no mesmo arquivo.
         val tmp = java.io.File.createTempFile("painel-instalar", ".apk", ctx.cacheDir)
@@ -331,19 +329,19 @@ object PainelApps {
                 val destino = java.io.File(pasta, "p$i.apk"); arq.copyTo(destino, overwrite = true); nomeParte to destino
             }
             val total = copias.sumOf { it.second.length() }
-            val criada = GuardiaoShizuku.comando(ctx, "pm install-create -r -S $total")
+            val criada = TvShell.run(ctx, "pm install-create -r -S $total")
                 ?: return "o shell do launcher não está ligado (Configurações › Sistema › Avançado › Shell do launcher)"
             val sessao = Regex("\\[(\\d+)]").find(criada)?.groupValues?.get(1) ?: return "o Android recusou: ${criada.trim().take(120)}"
             for ((i, par) in copias.withIndex()) {
                 val (nomeParte, arq) = par
                 val nomeSeguro = nomeParte.filter { it.isLetterOrDigit() || it in "._-" }.ifEmpty { "p$i.apk" }
-                val r = GuardiaoShizuku.comando(ctx, "pm install-write -S ${arq.length()} $sessao $nomeSeguro '${arq.absolutePath}'", 120_000) ?: ""
+                val r = TvShell.run(ctx, "pm install-write -S ${arq.length()} $sessao $nomeSeguro '${arq.absolutePath}'", 120_000) ?: ""
                 if (!r.contains("Success")) {
-                    GuardiaoShizuku.comando(ctx, "pm install-abandon $sessao")
+                    TvShell.run(ctx, "pm install-abandon $sessao")
                     return "o Android recusou: ${r.trim().take(120)}"
                 }
             }
-            val fim = GuardiaoShizuku.comando(ctx, "pm install-commit $sessao", 180_000) ?: return "o shell caiu no meio da instalação"
+            val fim = TvShell.run(ctx, "pm install-commit $sessao", 180_000) ?: return "o shell caiu no meio da instalação"
             return when {
                 fim.contains("Success") -> null
                 fim.contains("INSTALL_FAILED_UPDATE_INCOMPATIBLE") -> "já existe uma versão deste app com outra assinatura (desinstale a antiga antes)"

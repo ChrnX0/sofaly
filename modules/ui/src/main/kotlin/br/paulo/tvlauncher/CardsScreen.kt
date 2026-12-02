@@ -95,6 +95,10 @@ class CardsScreen(private val a: Activity, titulo: String, subtitulo: String? = 
     /** O número grande do cartão ("0,6 s", "12 de 12"). */
     fun number(c: LinearLayout, text: CharSequence): TextView = Estilo.texto(a, Estilo.Papel.TITULO, text).apply {
         typeface = Estilo.fonte(800); maxLines = 1
+        // Número que é frase ("na hora em 8 de 8", "on time 8 of 8"): numa linha só e do tamanho do cartão, a letra encolhe até
+        // caber em vez de cortar o 8 (Sala, 02/12/2026). Número curto fica no tamanho cheio.
+        val cheio = textSize.toInt()
+        setAutoSizeTextTypeUniformWithConfiguration(cheio * 6 / 10, cheio, 1, android.util.TypedValue.COMPLEX_UNIT_PX)
         setPaddingRelative(0, dp(Estilo.E1 + 2), 0, 0)
         c.addView(this)
     }

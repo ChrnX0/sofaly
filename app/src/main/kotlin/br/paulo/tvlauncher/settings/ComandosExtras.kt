@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.settings
 
 import br.paulo.tvlauncher.AppIdentity
 import br.paulo.tvlauncher.BrowserActivity
+import br.paulo.tvlauncher.LiveTvActivity
 import android.content.Context
 import android.content.Intent
 import br.paulo.tvlauncher.Atualizador
@@ -148,6 +149,16 @@ object ComandosExtras {
             ctx.startActivity(Intent(ctx, BrowserActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 .putExtra(BrowserActivity.EXTRA_URL, i.getStringExtra("url").orEmpty()))
             "aberto"
+        }
+        // TV ao vivo oficial (02/12/2026): --es canal <id de LiveChannels.ALL, ex.: record-news>. Sem canal, não abre.
+        "live" -> {
+            val c = br.paulo.tvlauncher.web.LiveChannels.byId(i.getStringExtra("canal"))
+            if (c == null) "canal inválido: " + br.paulo.tvlauncher.web.LiveChannels.ALL.joinToString(",") { it.id }
+            else {
+                ctx.startActivity(Intent(ctx, LiveTvActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    .putExtra(LiveTvActivity.EXTRA_CANAL, c.id))
+                "aberto " + c.name
+            }
         }
         // Nível do Widevine desta TV (L1 toca Netflix/Globoplay em HD; L3 só em baixa; sem Widevine, nada com DRM).
         "drm" -> widevine()
