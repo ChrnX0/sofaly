@@ -268,7 +268,10 @@ class AlarmesActivity : Activity() {
         val coluna = CrossColumn(this@AlarmesActivity)
         val proxRotulo = texto(18f, Estilo.TEXTO_3, 600)   // rótulo de seção: cinza, sem espaçar as letras (régua 22/11)
         val proxHora = texto(72f, Estilo.TEXTO, 700)
-        val proxDia = texto(22f, CrossMeasures.COR_SUB, 600).apply { setLineSpacing(dp(4).toFloat(), 1f) }
+        val proxDia = texto(22f, CrossMeasures.COR_SUB, 600).apply {
+            setLineSpacing(dp(4).toFloat(), 1f)
+            maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END   // dia + nome em uma linha: os atalhos ficam logo abaixo
+        }
         val lg = VolumeLg.configurado(this@AlarmesActivity) && VolumeLg.alarmeLigado(this@AlarmesActivity)
         val iNovo = alarmes.size
         val prox = LinearLayout(this@AlarmesActivity).apply {
@@ -332,7 +335,7 @@ class AlarmesActivity : Activity() {
             coluna.topo = dp(72).toFloat()
             // O próximo alarme, em pilha (rótulo, hora grande, dia): um embaixo do outro, nunca por cima.
             conteudo.addView(prox, lp(dp(300), -2, 620, 132))
-            conteudo.addView(colunaAtalhos, lp(-2, -2, 620, 318))
+            conteudo.addView(colunaAtalhos, lp(-2, -2, 620, 328))
             pintarAtalhos()
             conteudo.addView(CrossColumn.dicas(this@AlarmesActivity,
                 getString(R.string.grv_dica_ok) to getString(R.string.al_dica_editar),
