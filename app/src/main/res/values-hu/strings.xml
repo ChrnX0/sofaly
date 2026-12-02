@@ -183,6 +183,7 @@
     <!-- CalendarioActivity.kt -->
     <string name="cal_sem_conta">nincs Google-fiók</string>
     <string name="cal_30">A következő 30 nap</string>
+    <string name="cal_tem_evento">vannak események</string>
     <string name="cal_nenhuma_conta">Nincs Google-fiók a TV-n</string>
     <string name="cal_nada">Nincs semmi beütemezve (vagy a naptár még szinkronizál)</string>
     <string name="fmt_mes_ano">yyyy. LLLL</string>

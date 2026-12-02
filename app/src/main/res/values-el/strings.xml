@@ -183,6 +183,7 @@
     <!-- CalendarioActivity.kt -->
     <string name="cal_sem_conta">χωρίς λογαριασμό Google</string>
     <string name="cal_30">Επόμενες 30 ημέρες</string>
+    <string name="cal_tem_evento">έχει εκδηλώσεις</string>
     <string name="cal_nenhuma_conta">Κανένας λογαριασμός Google στην τηλεόραση</string>
     <string name="cal_nada">Τίποτα προγραμματισμένο (ή το ημερολόγιο ακόμα συγχρονίζεται)</string>
     <string name="fmt_mes_ano">LLLL yyyy</string>

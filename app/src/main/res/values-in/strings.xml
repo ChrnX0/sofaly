@@ -162,6 +162,7 @@
     <string name="pp_conectar">Hubungkan</string>
     <string name="cal_sem_conta">tidak ada akun Google</string>
     <string name="cal_30">30 hari ke depan</string>
+    <string name="cal_tem_evento">ada acara</string>
     <string name="cal_nenhuma_conta">Tidak ada akun Google di TV</string>
     <string name="cal_nada">Tidak ada jadwal (atau kalender masih menyinkronkan)</string>
     <string name="fmt_mes_ano">MMMM yyyy</string>

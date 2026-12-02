@@ -183,6 +183,7 @@
     <!-- CalendarioActivity.kt -->
     <string name="cal_sem_conta">no Google account</string>
     <string name="cal_30">Next 30 days</string>
+    <string name="cal_tem_evento">has events</string>
     <string name="cal_nenhuma_conta">No Google account on the TV</string>
     <string name="cal_nada">Nothing scheduled (or the calendar is still syncing)</string>
     <string name="fmt_mes_ano">MMMM yyyy</string>

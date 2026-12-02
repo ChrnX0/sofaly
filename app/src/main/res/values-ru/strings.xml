@@ -162,6 +162,7 @@
     <string name="pp_conectar">Подключить</string>
     <string name="cal_sem_conta">нет аккаунта Google</string>
     <string name="cal_30">Следующие 30 дней</string>
+    <string name="cal_tem_evento">есть события</string>
     <string name="cal_nenhuma_conta">На ТВ нет аккаунта Google</string>
     <string name="cal_nada">Ничего не запланировано (или календарь ещё синхронизируется)</string>
     <string name="fmt_mes_ano">LLLL yyyy</string>

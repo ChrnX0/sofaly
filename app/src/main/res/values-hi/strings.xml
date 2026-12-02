@@ -162,6 +162,7 @@
     <string name="pp_conectar">कनेक्ट करें</string>
     <string name="cal_sem_conta">कोई Google खाता नहीं</string>
     <string name="cal_30">अगले 30 दिन</string>
+    <string name="cal_tem_evento">इवेंट हैं</string>
     <string name="cal_nenhuma_conta">TV पर कोई Google खाता नहीं</string>
     <string name="cal_nada">कुछ तय नहीं (या कैलेंडर अभी सिंक हो रहा है)</string>
     <string name="fmt_mes_ano">MMMM yyyy</string>

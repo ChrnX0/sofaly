@@ -304,7 +304,7 @@ class PrevisaoActivity : Activity() {
                 setPaddingRelative(dp(4), dp(6), dp(4), dp(6))
                 isFocusable = true
                 background = itemFoco(false)
-                contentDescription = "$hora, $tempH°, ${RainChance.texto(this@PrevisaoActivity, d.hChuva[i], modoChance)}"
+                contentDescription = "$hora, $tempH°, ${getString(R.string.cl_chuva)} ${RainChance.texto(this@PrevisaoActivity, d.hChuva[i], modoChance)}"   // "23%" sozinho não dizia o que era (Revisão, TalkBack, 02/12/2026)
                 setOnFocusChangeListener { v, f -> v.background = itemFoco(f); Estilo.tingirNoFoco(v, f) }
             }
             // Sem a altura de linha da fonte de reserva CJK (caça 02/12/2026: em japonês "12時"/"今日" alongavam as linhas e

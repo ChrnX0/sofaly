@@ -183,6 +183,7 @@
     <!-- CalendarioActivity.kt -->
     <string name="cal_sem_conta">ไม่มีบัญชี Google</string>
     <string name="cal_30">30 วันข้างหน้า</string>
+    <string name="cal_tem_evento">มีกิจกรรม</string>
     <string name="cal_nenhuma_conta">ไม่มีบัญชี Google บนทีวี</string>
     <string name="cal_nada">ไม่มีนัดหมาย (หรือปฏิทินยังซิงค์อยู่)</string>
     <string name="fmt_mes_ano">MMMM yyyy</string>
