@@ -13,7 +13,7 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import br.paulo.tvlauncher.panel.PainelWeb
+import br.paulo.tvlauncher.network.HomeLan
 import br.paulo.tvlauncher.panel.QrCodigo
 import br.paulo.tvlauncher.player.ServicosContas
 import br.paulo.tvlauncher.player.ServicosContas.Situacao
@@ -196,7 +196,7 @@ class ServicosFilmesActivity : Activity() {
             addView(Estilo.texto(context, Estilo.Papel.LEGENDA, rotulo).apply { textSize = Estilo.Leitura.ITEM_DETALHE; gravity = Gravity.CENTER }, LinearLayout.LayoutParams(dp(260), -2))
         }
         qrs.addView(qr(ServicosFilmes.MDBLIST_PREFERENCIAS, getString(R.string.sv_mdblist_qr1)))
-        PainelWeb.endereco()?.let { end ->
+        HomeLan.panelUrl()?.let { end ->
             qrs.addView(qr(end + "#tvfilmes", getString(R.string.sv_mdblist_qr2, end.removePrefix("http://").trimEnd('/'))),
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(48) })
         }

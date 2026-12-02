@@ -36,7 +36,7 @@ import br.paulo.tvlauncher.network.FilaRede
 import br.paulo.tvlauncher.panel.FotosRede
 import br.paulo.tvlauncher.panel.PainelArquivos
 import br.paulo.tvlauncher.panel.PainelVizinhos
-import br.paulo.tvlauncher.panel.PainelWeb
+import br.paulo.tvlauncher.network.HomeLan
 import br.paulo.tvlauncher.panel.PastaLocal
 import br.paulo.tvlauncher.panel.Pastas
 import br.paulo.tvlauncher.panel.QrCodigo
@@ -1263,7 +1263,7 @@ class MidiaRedeActivity : Activity() {
             getString(R.string.rede_nuvem_seguir)) { v, fim ->
             val id = v[0].trim(); val segredo = v[1].trim()
             if (!Nuvem.credencialBoxValida(id) || !Nuvem.credencialBoxValida(segredo)) { fim(getString(R.string.rede_box_erro)); return@formulario }
-            val ip = PainelWeb.ipsDaRede().minOrNull() ?: run { fim(getString(R.string.rede_volta_sem_rede)); return@formulario }
+            val ip = HomeLan.ips().minOrNull() ?: run { fim(getString(R.string.rede_volta_sem_rede)); return@formulario }
             nuvemPrefs().edit().putString("box_id", id).apply()
             fim(null)
             val numero = RetornoNuvem.novoNumero()
@@ -1288,7 +1288,7 @@ class MidiaRedeActivity : Activity() {
             getString(R.string.rede_nuvem_seguir)) { v, fim ->
             val id = v[0].trim(); val segredo = v[1].trim()
             if (!Nuvem.clienteGoogleValido(id) || !Nuvem.segredoGoogleValido(segredo)) { fim(getString(R.string.rede_gd_erro)); return@formulario }
-            val ip = PainelWeb.ipsDaRede().minOrNull() ?: run { fim(getString(R.string.rede_volta_sem_rede)); return@formulario }
+            val ip = HomeLan.ips().minOrNull() ?: run { fim(getString(R.string.rede_volta_sem_rede)); return@formulario }
             nuvemPrefs().edit().putString("gdrive_id", id).apply()
             fim(null)
             val numero = RetornoNuvem.novoNumero()

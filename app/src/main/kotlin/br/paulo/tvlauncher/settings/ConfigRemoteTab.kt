@@ -120,7 +120,7 @@ internal fun ConfigLauncherActivity.abaRemoto(c: LinearLayout) {
     }
     c.addView(linhaMcp, lp())
     c.addView(linha(getString(R.string.cl_conectar_qr), getString(R.string.cl_conectar_qr_det), seta = true) {
-        startActivity(Intent(this, ConectarClaudeActivity::class.java))
+        startActivity(TvScreens.intent(this, TvScreens.CONNECT_CLAUDE))
     }, lp())
     lateinit var linhaRede: LinhaCfg
     linhaRede = linha(getString(R.string.cl_rede_tailscale), getString(R.string.cl_rede_tailscale_det),
@@ -150,8 +150,8 @@ internal fun ConfigLauncherActivity.abaRemoto(c: LinearLayout) {
  */
 internal fun ConfigLauncherActivity.abrirQrPainel(destino: DestinoPainel?, titulo: String?) {
     val abrir = {
-        startActivity(Intent(this, EntrarPeloQrActivity::class.java)
-            .putExtra(EntrarPeloQrActivity.EXTRA_DESTINO, destino?.name).putExtra(EntrarPeloQrActivity.EXTRA_TITULO, titulo))
+        startActivity(TvScreens.intent(this, TvScreens.PANEL_QR)
+            .putExtra(TvScreens.PANEL_QR_EXTRA_TARGET, destino?.name).putExtra(TvScreens.PANEL_QR_EXTRA_TITLE, titulo))
     }
     when {
         !PainelArmazem.podeLigar(this) || !PainelWeb.ligado() -> aviso(getString(R.string.cl_ligue_painel))

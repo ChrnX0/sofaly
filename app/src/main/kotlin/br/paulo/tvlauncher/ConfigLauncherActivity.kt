@@ -119,7 +119,7 @@ class ConfigLauncherActivity : Activity() {
         /** Índices das abas que outras telas abrem direto (a ordem mudou em 14/11/2026: use estes, não números). */
         const val ABA_CONTA = TvScreens.CONFIG_TAB_ACCOUNT
         const val ABA_REMOTO = TvScreens.CONFIG_TAB_REMOTE
-        const val ABA_AVANCADO = 8
+        const val ABA_AVANCADO = TvScreens.CONFIG_TAB_ADVANCED
         internal const val PIN_VALE_MS = 2 * 60_000L   // depois de acertar o PIN aqui, 2 min sem pedir de novo
         private const val ESTADO_LIBERADO = "hospede_liberado"
         private const val ESTADO_LINHA = "linha_foco"

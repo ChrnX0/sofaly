@@ -31,7 +31,8 @@ without `:app` (DesignTokens, written by `scripts/design-tokens.py`; app-list an
 player; since 01/12/2026 also `Estilo`, `Tema`/`Fontes`, `Fundos`, `SidePanel`, `CardStyle` and the icon sets). `HomeCruz` still lives in `:app`; the cross measures `Estilo` uses are in `CrossLook` (`:ui`). Typed JSON (G, 27/11/2026): new parsers of external APIs use
 `@Serializable` models with kotlinx.serialization (first: `MetModels.kt`/`MetJson` for MET Norway in `:weather`); convert an
 old `JSONObject` parser only with a golden test that proves the same output (`ClimaMetTest.mesmaSaidaDoConversorAntigo`). Don't make module classes `internal` if `:app` or its
-tests use them. Tests
+tests use them (after moving a file out of `:app`, compile its tests with `:app:compileReleaseUnitTestKotlin --rerun
+-Pkotlin.incremental=false`: the incremental build can skip them and miss an `internal` they can no longer reach, 02/12/2026). Tests
 that read sources find files with `CodeSource.file(name)`. Background work goes through `Fundo.rodar`/`Fundo.juntos`
 (coroutines); only endless loops (servers, watchers) keep their own Thread.
 Every bitmap is created through `br.paulo.tvlauncher.image.Images` (in `:core`; origin = area/file), never `BitmapFactory`/
