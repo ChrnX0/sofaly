@@ -14,7 +14,7 @@ class CoreHooksWiringTest {
         val app = CodeSource.file("LauncherApp.kt").readText()
         assertTrue("LauncherApp.onCreate chama CoreHooks.connect()", app.contains("CoreHooks.connect()"))
         val hooks = CodeSource.file("CoreHooks.kt").readText()
-        val ganchos = listOf("TvShell.runner =", "TvAccessibility.source =", "TvOwner.owner =", "TvScreensaver.screensaver =",
+        val ganchos = listOf("TvShell.runner =", "TvAccessibility.source =", "TvAccessibility.keyFunnel =", "TvOwner.owner =", "TvScreensaver.screensaver =",
             "Avisos.digitarMudou =", "Gatilhos.aoLembretesCasa =", "Extras.onToggled =",
             // Observador (ObserverStore, no :system): trava, recado grave, onde contar e a batida de cada amostra da rede.
             "ObserverStore.lock =", "ObserverStore.onUrgentNote =", "ObserverStore.onPresent =", "ObserverStore.onNetworkSample =",
