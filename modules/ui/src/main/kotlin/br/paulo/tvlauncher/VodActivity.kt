@@ -562,6 +562,9 @@ class VodActivity : Activity() {
         avisouInicio = false
         efeitos.soltar()
         sessao.soltar(); tunel.release()
+        // release() solta os ouvintes antes de parar: onIsPlayingChanged(false) não vem, e o gatilho "parou de tocar"
+        // das automações nunca disparava ao sair com Voltar ou HOME no meio do filme (caça 02/12/2026).
+        player?.let { if (it.isPlaying || (it.playWhenReady && it.playbackState == Player.STATE_BUFFERING)) Gatilhos.avisarDoPlayer(this, false) }
         player?.let { retomarEm = it.currentPosition; it.release() }
         player = null
     }

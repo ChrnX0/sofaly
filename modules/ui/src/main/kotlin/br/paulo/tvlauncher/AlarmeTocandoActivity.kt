@@ -50,6 +50,9 @@ class AlarmeTocandoActivity : Activity() {
     private var id = 0
     private var player: MediaPlayer? = null
     private var canal: androidx.media3.exoplayer.ExoPlayer? = null   // ideia 30: o áudio do último canal no lugar do som
+    // O som suave já assumiu (20 s sem canal, ou erro): a busca da fonte que chega depois não abre mais nada. Antes ela
+    // abria o canal POR CIMA do som suave e os dois tocavam juntos até o Parar (caça 02/12/2026).
+    private var desistiuDoCanal = false
     private val canalNaoAbriu = Runnable { Log.i("TvLauncher.Alarme", "canal não abriu em 20 s: som suave"); trocarParaSom() }
     private var bip: ToneGenerator? = null
     private var bipNivel = -1   // volume (0-100) com que o [bip] foi criado
@@ -245,7 +248,7 @@ class AlarmeTocandoActivity : Activity() {
                 CanalDespertar.escolher(PlayerCarga.canaisDoCache(app), PlayerArmazem.ultimoCanal(app), PlayerArmazem.parental(app))
             }.getOrNull()
             runOnUiThread {
-                if (isDestroyed || isFinishing) return@runOnUiThread
+                if (isDestroyed || isFinishing || desistiuDoCanal) return@runOnUiThread
                 if (c == null) { trocarParaSom(); return@runOnUiThread }
                 Log.i("TvLauncher.Alarme", "acordando com o canal ${c.numero}")
                 // O mesmo motor e a mesma fonte do player de TV (o User-Agent do canal), sem foco de áudio: nada para
@@ -278,7 +281,7 @@ class AlarmeTocandoActivity : Activity() {
         Fundo.rodar("Alarme-ouvir") {
             val u = AcordarOuvindo.fonte(app, som)
             runOnUiThread {
-                if (isDestroyed || isFinishing) return@runOnUiThread
+                if (isDestroyed || isFinishing || desistiuDoCanal) return@runOnUiThread
                 if (u == null) { trocarParaSom(); return@runOnUiThread }
                 Log.i("TvLauncher.Alarme", "acordando com ${if (som == SomAlarme.RADIO) "a rádio" else "o podcast"}")
                 tocarEndereco(u, Http.USER_AGENT)
@@ -309,6 +312,7 @@ class AlarmeTocandoActivity : Activity() {
 
     /** O canal não abriu (ou não existe): solta o canal e toca o som suave, sem perder a rampa nem o volume garantido. */
     private fun trocarParaSom() {
+        desistiuDoCanal = true
         ui.removeCallbacks(canalNaoAbriu)
         canal?.release(); canal = null
         if (player == null && !isDestroyed) tocarArquivo(0)

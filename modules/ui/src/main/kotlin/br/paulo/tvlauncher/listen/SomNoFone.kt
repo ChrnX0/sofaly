@@ -16,6 +16,7 @@ import androidx.media3.common.C
 import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.audio.BaseAudioProcessor
 import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.network.Cenas
 import br.paulo.tvlauncher.panel.QrCodigo
@@ -38,8 +39,15 @@ import java.util.concurrent.TimeUnit
  */
 object SomNoFone {
     private const val TAG = "TvLauncher.Fone"
+    private const val ESCRITA_PRESA_MS = 5_000L
 
-    private class Ouvinte(val fila: LinkedBlockingDeque<ByteArray> = LinkedBlockingDeque(SomNoFoneRegras.FILA_PEDACOS))
+    private class Ouvinte(val fila: LinkedBlockingDeque<ByteArray> = LinkedBlockingDeque(SomNoFoneRegras.FILA_PEDACOS)) {
+        // Celular que sumiu sem fechar a conexão (Wi-Fi caiu, tela desligou): o write() fica preso para sempre (não há
+        // prazo de escrita em socket) e a TV seguia muda. Quem publica confere e fecha (caça 02/12/2026).
+        @Volatile var escrevendoDesde = 0L
+        @Volatile var conexao: Socket? = null
+        @Volatile var fechando = false
+    }
 
     @Volatile private var servidor: ServerSocket? = null
     @Volatile var token: String? = null; private set
@@ -111,7 +119,16 @@ object SomNoFone {
     fun publicar(horaMs: Long, taxa: Int, pcm: ByteArray) {
         if (ouvintes.isEmpty()) return
         val p = SomNoFoneRegras.pedaco(horaMs, taxa, pcm)
-        for (o in ouvintes) { while (!o.fila.offerLast(p)) o.fila.pollFirst() }
+        val agora = hora()
+        for (o in ouvintes) {
+            while (!o.fila.offerLast(p)) o.fila.pollFirst()
+            val desde = o.escrevendoDesde
+            if (desde > 0 && agora - desde > ESCRITA_PRESA_MS && !o.fechando) {
+                o.fechando = true
+                val c = o.conexao
+                Fundo.rodar("Fone-fechar") { runCatching { c?.close() } }   // o write() preso lança e a TV volta a ter som
+            }
+        }
     }
 
     // ---------------------------------------------------------------- HTTP mínimo
@@ -169,6 +186,8 @@ object SomNoFone {
         Log.i(TAG, "celular entrou (${ouvintes.size})")
         try {
             c.soTimeout = 0
+            c.keepAlive = true
+            o.conexao = c
             saida.write(("HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nCache-Control: no-store\r\n" +
                 "X-Content-Type-Options: nosniff\r\nConnection: close\r\n\r\n").toByteArray())
             saida.flush()
@@ -176,8 +195,10 @@ object SomNoFone {
                 // Sem som por 2 s (pausado): manda um pedaço vazio para descobrir se o celular ainda está lá.
                 val p = o.fila.pollFirst(2, TimeUnit.SECONDS) ?: SomNoFoneRegras.pedaco(hora(), 48_000, ByteArray(0))
                 if (p.isEmpty()) break
+                o.escrevendoDesde = hora()
                 saida.write(p)
                 if (o.fila.isEmpty()) saida.flush()
+                o.escrevendoDesde = 0L
             }
         } catch (_: Exception) {
         } finally {

@@ -70,6 +70,8 @@ class McpPoderRegras2Test {
     @Test fun nomeDaUrl() {
         assertEquals("filme 1.mkv", McpPoderRegras2.nomeDaUrl("https://x.com/a/filme%201.mkv?token=1"))
         assertNull(McpPoderRegras2.nomeDaUrl("https://x.com/"))
+        assertEquals("a+b.txt", McpPoderRegras2.nomeDaUrl("https://x.com/a+b.txt"))   // "+" no caminho não é espaço
+        assertNull(McpPoderRegras2.nomeDaUrl("https://x.com/arquivo%2"))            // escape quebrado: sem nome, sem exceção
         assertNull(McpPoderRegras2.nomeDaUrl("https://x.com/a/%2e%2e"))
     }
 

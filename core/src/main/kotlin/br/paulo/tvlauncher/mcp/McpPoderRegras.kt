@@ -9,7 +9,9 @@ object McpPoderRegras {
     const val MAX_TECLAS = 30
     const val MAX_TEXTO = 500
     const val MAX_LER_BYTES = 256 * 1024          // ler arquivo de texto: até 256 KB por chamada
-    const val MAX_ESCREVER_BYTES = 1024 * 1024    // escrever arquivo de texto: até 1 MB
+    // escrever arquivo de texto: até 48 KB. O pedido inteiro ao /mcp é cortado em 64 KB (McpServidor.LIMITE_CORPO e o
+    // túnel); com "até 1 MB" aqui, o que passava de ~64 KB voltava 413 cru em vez de erro da ferramenta (caça 02/12/2026).
+    const val MAX_ESCREVER_BYTES = 48 * 1024
 
     /** URL do APK: só HTTPS (o launcher baixa com a verificação de TLS normal do Android) e com host. */
     fun urlApkValida(url: String?): Boolean {
@@ -113,7 +115,8 @@ object McpPoderRegras2 {
     fun nomeDaUrl(url: String): String? {
         // Só o caminho (sem esquema e host): "https://x.com/" não vira um arquivo chamado "x.com".
         val caminho = url.substringBefore('?').substringBefore('#').substringAfter("://").substringAfter('/', "").trimEnd('/')
-        val nome = java.net.URLDecoder.decode(caminho.substringAfterLast('/'), "UTF-8")
+        // Decodifica %XX do caminho sem a regra de formulário ("+" continua "+"); "%2" quebrado = sem nome, não exceção.
+        val nome = runCatching { java.net.URLDecoder.decode(caminho.substringAfterLast('/').replace("+", "%2B"), "UTF-8") }.getOrNull() ?: return null
         return nome.takeIf { it.isNotBlank() && it != "." && it != ".." && it.none { c -> c == '/' || c == '\\' || c.code < 0x20 } && it.length <= 200 }
     }
 
