@@ -83,6 +83,25 @@ object TolerantString : KSerializer<String?> {
 }
 
 /**
+ * Lista de textos tolerante, como optJSONArray + optString(i): o que não é lista vira null; cada item segue o
+ * [TolerantString] (número vale o que está escrito, objeto vale o JSON dele, null é null; o optString dava "null").
+ */
+object TolerantStringList : KSerializer<List<String?>?> {
+    private val lista = ListSerializer(TolerantString)
+    override val descriptor: SerialDescriptor = lista.descriptor.nullable
+
+    override fun deserialize(decoder: Decoder): List<String?>? {
+        val d = decoder as? JsonDecoder ?: return lista.deserialize(decoder)
+        val e = d.decodeJsonElement() as? JsonArray ?: return null
+        return e.map { if (it is JsonNull) null else if (it is JsonPrimitive) it.content else it.toString() }
+    }
+
+    override fun serialize(encoder: Encoder, value: List<String?>?) {
+        if (value == null) encoder.encodeNull() else encoder.encodeSerializableValue(lista, value)
+    }
+}
+
+/**
  * Booleano tolerante, como o optBoolean do Android: true/false, ou o texto "true"/"false" (sem ligar para maiúsculas);
  * o resto (número, null, objeto) = null, e quem lê põe o padrão (o optBoolean dava false).
  */

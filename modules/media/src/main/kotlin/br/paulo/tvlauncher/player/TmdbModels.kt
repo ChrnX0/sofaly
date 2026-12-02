@@ -10,6 +10,8 @@ import br.paulo.tvlauncher.weather.TolerantString
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import br.paulo.tvlauncher.weather.TolerantStringList
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 
 /**
@@ -34,6 +36,8 @@ typealias TmBool = @Serializable(with = TolerantBoolean::class) Boolean?
     @SerialName("release_date") val releaseDate: TmText = null,
     @SerialName("first_air_date") val firstAirDate: TmText = null,
     val popularity: TmNumber = null,
+    /** Só em /search/multi e /person/{id}/combined_credits: "movie", "tv" ou "person". */
+    @SerialName("media_type") val mediaType: TmText = null,
 )
 
 @Serializable class TmdbSearch(@Serializable(with = TmdbItemsSer::class) val results: List<TmdbItem?>? = null)
@@ -82,8 +86,52 @@ typealias TmBool = @Serializable(with = TolerantBoolean::class) Boolean?
     @Serializable(with = TmdbVideosSer::class) val videos: TmdbVideos? = null,
 )
 
+/** /tv/{id}/season/{s}/episode/{e} ("Anteriormente", [ElencoTmdb.lerEpisodio]). */
+@Serializable class TmdbEpisode(val name: TmText = null, val overview: TmText = null)
+
+/** Um papel de série em aggregate_credits (o personagem fica aqui, não no ator). */
+@Serializable class TmdbRole(val character: TmText = null)
+
+/** Um ator do elenco ("Quem é esse ator?", [ElencoTmdb.lerElenco]). */
+@Serializable class TmdbCastMember(
+    val id: TmInt = null,
+    val name: TmText = null,
+    val character: TmText = null,
+    @SerialName("profile_path") val profilePath: TmText = null,
+    @Serializable(with = TmdbRoleListSer::class) val roles: List<TmdbRole?>? = null,
+)
+
+@Serializable class TmdbCast(@Serializable(with = TmdbCastListSer::class) val cast: List<TmdbCastMember?>? = null)
+
+/** /person/{id}: os outros nomes da pessoa ([ElencoTmdb.lerNomeLatino]). */
+@Serializable class TmdbPerson(
+    @SerialName("also_known_as") @Serializable(with = TolerantStringList::class) val alsoKnownAs: List<String?>? = null,
+)
+
+/** /person/{id}/combined_credits: filmes e séries da pessoa, cada um com [TmdbItem.mediaType]. */
+@Serializable class TmdbCombinedCredits(@Serializable(with = TmdbItemsSer::class) val cast: List<TmdbItem?>? = null)
+
+/** Um serviço em watch/providers ([OndeAssistir.lerProvedores]). */
+@Serializable class TmdbProvider(
+    @SerialName("provider_name") val providerName: TmText = null,
+    @SerialName("display_priority") val displayPriority: TmInt = null,
+)
+
+/** Os serviços de um país: assinatura, grátis e grátis com anúncio (aluguel e compra não são lidos). */
+@Serializable class TmdbCountryProviders(
+    @Serializable(with = TmdbProviderListSer::class) val flatrate: List<TmdbProvider?>? = null,
+    @Serializable(with = TmdbProviderListSer::class) val free: List<TmdbProvider?>? = null,
+    @Serializable(with = TmdbProviderListSer::class) val ads: List<TmdbProvider?>? = null,
+)
+
+/** watch/providers: [results] é país -> serviços; fica cru e só o país pedido é lido ([TmdbJson.objeto]). */
+@Serializable class TmdbProviders(val results: JsonElement? = null)
+
 object TmdbItemsSer : TolerantList<TmdbItem>(TmdbItem.serializer())
 object TmdbNamedListSer : TolerantList<TmdbNamed>(TmdbNamed.serializer())
+object TmdbRoleListSer : TolerantList<TmdbRole>(TmdbRole.serializer())
+object TmdbCastListSer : TolerantList<TmdbCastMember>(TmdbCastMember.serializer())
+object TmdbProviderListSer : TolerantList<TmdbProvider>(TmdbProvider.serializer())
 object TmdbVideoListSer : TolerantList<TmdbVideo>(TmdbVideo.serializer())
 object TmdbNamedSer : TolerantObject<TmdbNamed>(TmdbNamed.serializer())
 object TmdbCreditsSer : TolerantObject<TmdbCredits>(TmdbCredits.serializer())
@@ -96,4 +144,8 @@ object TmdbJson {
     fun <T> top(texto: String, s: KSerializer<T>): T? = runCatching {
         (ApiJson.json.parseToJsonElement(texto) as? JsonObject)?.let { ApiJson.json.decodeFromJsonElement(s, it) }
     }.getOrNull()
+
+    /** [e] lido como [s] se for um objeto JSON (o optJSONObject de antes); senão null. */
+    fun <T> objeto(e: JsonElement?, s: KSerializer<T>): T? =
+        (e as? JsonObject)?.let { runCatching { ApiJson.json.decodeFromJsonElement(s, it) }.getOrNull() }
 }
