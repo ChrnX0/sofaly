@@ -28,12 +28,8 @@ class CoreHooksWiringTest {
             "TvActions.actions =",
             // Anúncio UPnP e unidade de rede no :system: o painel no ar e o túnel do MCP quando o IP de casa muda.
             "AnuncioUpnp.panelOn =", "AnuncioUpnp.onHomeIpChanged =",
-            // Catálogo de falhas no :ui: os sinais de shell e túnel.
-            "FalhasTv.appSignals =",
-            // Minutos com o shell fora, para o aviso que o painel rápido (no :ui) abre.
-            "ShellHealth.minutesDown =",
-            // MCP e túnel: relatório do Observador, vigia do acesso e a troca de pacote do Atualizador.
-            "ObserverStore.reportJson =", "ShellHealth.report =", "ShellHealth.homeInFront =",
+            // MCP e túnel: relatório do Observador e a troca de pacote do Atualizador.
+            "ObserverStore.reportJson =",
             // O estado da compilação AOT (biblioteca profileinstaller, só no :app) para o Observador.
             "ObserverTv.aotState =",
             "Atualizador.migration =",

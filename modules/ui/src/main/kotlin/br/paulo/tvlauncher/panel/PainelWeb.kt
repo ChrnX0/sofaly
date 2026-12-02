@@ -56,7 +56,7 @@ import br.paulo.tvlauncher.player.ServicosFilmes
 import br.paulo.tvlauncher.privilege.Confirmacoes
 import br.paulo.tvlauncher.privilege.Congelar
 import br.paulo.tvlauncher.privilege.PrimeiraPoderes
-import br.paulo.tvlauncher.privilege.ShellHealth
+import br.paulo.tvlauncher.privilege.SaudeAcesso
 import br.paulo.tvlauncher.screensaver.FotosProtetor
 import br.paulo.tvlauncher.settings.AltoContraste
 import br.paulo.tvlauncher.settings.Extras
@@ -939,7 +939,7 @@ object PainelWeb {
             // "acesso" (lote 10/11/2026): shell próprio, túnel do Claude e a última manutenção da noite (SaudeAcesso).
             // Barato (lê memória e prefs), então vai também no ?rapido=1.
             "/api/saude" -> if (req.metodo == "GET") return json(200, PainelSaude.estado(app, req.consulta["rapido"] != "1")
-                .put("acesso", ShellHealth.report(app) ?: JSONObject.NULL))
+                .put("acesso", SaudeAcesso.json(app)))
             // Observador (ObserverTv, 20/11/2026): leituras, o que o juiz vê agora, recados e registro. Só leitura.
             // ?lang=xx (20/11/2026): os recados da Sofy já com a frase na língua do navegador, para a faixa da Início.
             "/api/observer" -> if (req.metodo == "GET") return json(200, (ObserverStore.reportJson(app, 20) ?: JSONObject())

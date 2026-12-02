@@ -20,7 +20,7 @@ import br.paulo.tvlauncher.observer.Diagnostico
 import br.paulo.tvlauncher.observer.ObserverStore
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.privilege.Confirmacoes
-import br.paulo.tvlauncher.privilege.ShellHealth
+import br.paulo.tvlauncher.privilege.SaudeAcesso
 import br.paulo.tvlauncher.txt
 import org.json.JSONArray
 import org.json.JSONObject
@@ -79,7 +79,7 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
             .put("tela_ligada", pm?.isInteractive ?: JSONObject.NULL)
             .put("app_na_frente", McpPoder.appNaFrente() ?: JSONObject.NULL)
             // Shell próprio e túnel no ar ou fora (e há quanto tempo), com a ação sugerida e a última manutenção da noite.
-            .put("saude", ShellHealth.report(app) ?: JSONObject.NULL)
+            .put("saude", SaudeAcesso.json(app))
             .put("volume", am?.getStreamVolume(AudioManager.STREAM_MUSIC) ?: JSONObject.NULL)
             .put("volume_max", am?.getStreamMaxVolume(AudioManager.STREAM_MUSIC) ?: JSONObject.NULL)
             .put("mudo", am?.isStreamMute(AudioManager.STREAM_MUSIC) ?: JSONObject.NULL)
