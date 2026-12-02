@@ -191,9 +191,6 @@ dependencies {
     // Corrotinas (21/11/2026, refatoração C): o trabalho de fundo (Fundo.kt) roda nelas. Já vinham no APK por tabela
     // (media3/mlkit puxam a 1.7.3); declarar a MESMA versão deixa explícito sem crescer o APK.
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
-    // Cobrança da Play (16/11/2026, CobrancaPlay.kt): só é usada no build -Pplay; no APK do site o cliente nunca liga.
-    // A Play exige a versão 8 ou mais nova da biblioteca nos apps novos.
-    implementation("com.android.billingclient:billing:8.3.0")
     // QR code (login do Tailscale e endereço do MCP na tela da TV e no painel). Só o núcleo, sem câmera.
     implementation("com.google.zxing:core:3.5.4")
 

@@ -379,9 +379,9 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
     }
 
     /** Para o teste de tela da barra única: a linha do mundo, a descrição e os cards visíveis. */
-    internal fun linhaDoMundo(): View = strip.linhaDoMundo()
-    internal fun descricaoDoMundo(): TextView = strip.descricao()
-    internal fun cardsDaFaixa(): List<View> = strip.cardsVisiveis()
+    fun linhaDoMundo(): View = strip.linhaDoMundo()
+    fun descricaoDoMundo(): TextView = strip.descricao()
+    fun cardsDaFaixa(): List<View> = strip.cardsVisiveis()
 
     // ------------------------------------------------------------------ TalkBack
 

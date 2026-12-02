@@ -28,7 +28,7 @@ MUST use the hooks; new or touched code in `:app` uses them too (one path, so a 
 `PrivilegioDO`/`AutorizaShizukuService`/`GuardiaoShizuku` are called directly only for what the hooks don't cover (the
 service's own internals, owner-only APIs beyond hide/VPN). Files move there when they compile without `:app` (no Views). Fifth: `:ui` (`modules/ui`, 30/11/2026): screen pieces that compile
 without `:app` (DesignTokens, written by `scripts/design-tokens.py`; app-list and card helpers of `home/`; subtitle and media helpers of the
-player; since 01/12/2026 also `Estilo`, `Tema`/`Fontes`, `Fundos`, `SidePanel`, `CardStyle` and the icon sets). `HomeCruz` still lives in `:app`; the cross measures `Estilo` uses are in `CrossLook` (`:ui`). Typed JSON (G, 27/11/2026): new parsers of external APIs use
+player; since 01/12/2026 also `Estilo`, `Tema`/`Fontes`, `Fundos`, `SidePanel`, `CardStyle` and the icon sets). `HomeCruz` and `StripLayer` moved to `:ui` on 02/12/2026; the `MainActivity` extensions (`HomeMotion`, `HomeAmbient`, `HomeWorldMenu`, `HomeIsland`, `HomeAllApps`) stay in `:app`; the cross measures `Estilo` uses are in `CrossLook` (`:ui`). Typed JSON (G, 27/11/2026): new parsers of external APIs use
 `@Serializable` models with kotlinx.serialization (first: `MetModels.kt`/`MetJson` for MET Norway in `:weather`); convert an
 old `JSONObject` parser only with a golden test that proves the same output (`ClimaMetTest.mesmaSaidaDoConversorAntigo`). Don't make module classes `internal` if `:app` or its
 tests use them (after moving a file out of `:app`, compile its tests with `:app:compileReleaseUnitTestKotlin --rerun
