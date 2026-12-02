@@ -340,7 +340,8 @@ internal fun MainActivity.atualizarCruz() {
         icCruz("tv", IconeCruz.Tipo.TV), { abrirTv() }, progresso = noAr,
         situacao = situacaoTv(programa?.titulo, programa?.let { linhaAgoraTv(it, agora, comPrograma = true) }))
     // TV ao vivo oficial (02/12/2026): a live que a própria emissora publica, com "ao vivo / fora do ar" (LiveTvListActivity).
-    assistir += HomeCruz.Item("tv-oficial", getString(R.string.live_tv_title), getString(R.string.live_tv_sub),
+    // Fora do modo infantil: são emissoras de notícia, fora das categorias marcadas pelos pais (caça 02/12/2026).
+    if (!cruzInfantil) assistir += HomeCruz.Item("tv-oficial", getString(R.string.live_tv_title), getString(R.string.live_tv_sub),
         icCruz("tv-oficial", IconeCruz.Tipo.TV), { startActivity(Intent(this, LiveTvListActivity::class.java)) })
     if (cruzTemVod) {
         assistir += HomeCruz.Item("series", getString(R.string.home_card_series),

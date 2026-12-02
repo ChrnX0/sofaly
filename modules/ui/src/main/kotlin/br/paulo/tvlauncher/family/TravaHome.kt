@@ -2,12 +2,14 @@ package br.paulo.tvlauncher.family
 
 import br.paulo.tvlauncher.TvNotice
 import android.app.Activity
+import android.content.Context
 import android.text.InputType
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.FrameLayout
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.settings.Extras
@@ -43,13 +45,31 @@ object TravaHome {
  * Caixa de PIN reutilizável. [familia] = true para o que se destrava na frente da criança: aí vale também o PIN das
  * crianças (ideia 34, [PainelArmazem.conferirPinNaTv]); false = só o do painel (o que administra a TV).
  * Confere fora da thread da tela: o PBKDF2 passa de 1 s na TV.
+ * Conta os erros com a espera crescente das Configurações (TentativasPin, prefs "config_pin"; caça 02/12/2026): antes
+ * dava para tentar PINs sem fim nas chaves da família (hora de dormir, tempo de tela, trava da HOME). Um contador só
+ * para todos que chamam, com o PIN dos pais ou o da família.
  */
 object PinTv {
+    private fun prefs(ctx: Context) = ctx.getSharedPreferences(Prefs.CONFIG_PIN, Context.MODE_PRIVATE)
+    private fun ler(ctx: Context) = prefs(ctx).let { TentativasPin.Estado(it.getInt("erros", 0), it.getLong("ate", 0), it.getLong("ultimo", 0)) }
+    private fun gravar(ctx: Context, e: TentativasPin.Estado) =
+        prefs(ctx).edit().putInt("erros", e.erros).putLong("ate", e.bloqueadoAte).putLong("ultimo", e.ultimoErro).apply()
+            .also { PinTrail.saved(ctx, Prefs.CONFIG_PIN, e) }   // a Sofy confere se o contador volta para trás
+
+    /** Quanto falta para poder tentar o PIN de novo (0 = pode já). */
+    fun esperaMs(ctx: Context): Long = TentativasPin.espera(ler(ctx), System.currentTimeMillis())
+
+    private fun avisarEspera(act: Activity, titulo: String, ms: Long) =
+        TvNotice.quick(act, titulo, act.getString(R.string.player_pin_espere, TentativasPin.minutos(ms)), 5)
+
     /**
      * [aoCancelar]: chamado quando a pessoa sai sem digitar (Cancelar ou VOLTAR), para quem esperava a resposta não
-     * ficar preso em "Verificando…" (revisão de 01/12/2026). [resultado] só vem quando houve um PIN para conferir.
+     * ficar preso em "Verificando…" (revisão de 01/12/2026), e também quando ainda falta esperar depois de errar
+     * demais (avisa e nem abre a caixa). [resultado] só vem quando houve um PIN para conferir.
      */
     fun pedir(act: Activity, titulo: String, familia: Boolean = false, aoCancelar: (() -> Unit)? = null, resultado: (Boolean) -> Unit) {
+        val espera = esperaMs(act)
+        if (espera > 0) { avisarEspera(act, titulo, espera); aoCancelar?.invoke(); return }
         val campo = EditText(act).apply {
             inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
             isSingleLine = true
@@ -58,7 +78,15 @@ object PinTv {
             val pin = campo.text.toString()
             Fundo.rodar {
                 val certo = if (familia) PainelArmazem.conferirPinNaTv(act, pin) else PainelArmazem.conferirPin(act, pin)
-                act.runOnUiThread { if (!act.isDestroyed) resultado(certo) }
+                // Grava antes de voltar à tela: fechar a tela logo depois de errar não pode apagar o erro.
+                val e = if (certo) TentativasPin.acertou() else TentativasPin.errou(ler(act), System.currentTimeMillis())
+                gravar(act, e)
+                act.runOnUiThread {
+                    if (act.isDestroyed) return@runOnUiThread
+                    resultado(certo)
+                    val falta = TentativasPin.espera(e, System.currentTimeMillis())
+                    if (!certo && falta > 0) avisarEspera(act, titulo, falta)   // depois do aviso de quem chamou: fica este
+                }
             }
         }
         val moldura = FrameLayout(act).apply {

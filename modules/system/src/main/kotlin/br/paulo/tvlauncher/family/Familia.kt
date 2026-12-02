@@ -56,9 +56,21 @@ object TempoTela {
 
     fun acabou(e: Estado, hoje: Int, cotaMin: Int): Boolean = restanteMs(e, hoje, cotaMin) == 0L
 
-    /** Este app gasta a cota? A HOME, as janelas do sistema e os apps liberados da hora de dormir não gastam. */
-    fun conta(pacote: String?, permitidos: Set<String>): Boolean =
-        pacote != null && pacote !in HoraDormir.ESSENCIAIS && pacote !in permitidos
+    /**
+     * Este app gasta a cota? A HOME, as janelas do sistema e os apps liberados da hora de dormir não gastam. No nosso
+     * pacote, as telas de assistir e jogar ([classe] em KidsBreak.NOSSAS_QUE_CONTAM) gastam: antes o pacote inteiro era
+     * isento e o nosso player, Filmes e Séries passavam da cota sem contar (caça 02/12/2026). A regra é a da hora de dormir.
+     */
+    fun conta(pacote: String?, permitidos: Set<String>, classe: String? = null): Boolean =
+        HoraDormir.barra(pacote, classe, permitidos)
+
+    /**
+     * A hora que decide o dia da cota (caça 02/12/2026): com a hora automática (ou travada pelo dono, TravaRelogio), a
+     * do sistema. Com a hora manual, a do sistema quando este processo a viu por último em hora automática ou subiu
+     * ([refParede]/[refElapsed]) mais o elapsedRealtime desde então: adiantar a data à mão não zera o tempo usado hoje.
+     */
+    fun horaDaConta(automatica: Boolean, parede: Long, elapsed: Long, refParede: Long, refElapsed: Long): Long =
+        if (automatica || refParede <= 0L) parede else refParede + (elapsed - refElapsed).coerceAtLeast(0L)
 
     /** A contagem acabou de cruzar os 5 min finais? (avisa uma vez só) */
     fun cruzouAviso(antesMs: Long, depoisMs: Long): Boolean = antesMs > AVISO_ANTES_MS && depoisMs <= AVISO_ANTES_MS && depoisMs > 0
