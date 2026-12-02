@@ -21,6 +21,8 @@ object PinFamilia {
     /**
      * Confere um PIN digitado na TV. Primeiro o das crianças (o que mais se digita ali), depois o do painel. Cada
      * conferência é um PBKDF2 de ~1 s nesta TV: o do painel só roda se o das crianças falhou.
+     * Não serve para uma caixa que conta erros (revisão de 02/12/2026): não diz QUAL dos dois acertou, e só o dos pais
+     * pode zerar o contador. Essas caixas conferem os dois em separado e usam TentativasPin.conferido (PinFamiliaGateTest).
      */
     fun confereNaTv(pin: String, temFamilia: Boolean, confereFamilia: (String) -> Boolean, conferePainel: (String) -> Boolean): Boolean =
         (temFamilia && confereFamilia(pin)) || conferePainel(pin)

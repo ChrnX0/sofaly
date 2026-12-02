@@ -29,8 +29,10 @@ object VodTv {
             val series = PlayerCarga.series(app, soCache = true)
             val ocultasF = VodFiltro.ocultas(filmes.map { it.grupo }, escondidas, liberadas, parental)
             val ocultasS = VodFiltro.ocultas(series.map { it.grupo }, escondidas, liberadas, parental)
+            // Modo infantil com idade máxima: a mesma regra das telas Filmes e Séries (caça 02/12/2026).
             VodBusca.Dados(
-                VodFiltro.visiveis(filmes, ocultasF) { it.grupo }, VodFiltro.visiveis(series, ocultasS) { it.grupo },
+                IdadesTmdb.filmesVisiveis(app, filmes) ?: VodFiltro.visiveis(filmes, ocultasF) { it.grupo },
+                IdadesTmdb.seriesVisiveis(app, series) ?: VodFiltro.visiveis(series, ocultasS) { it.grupo },
                 PlayerArmazem.posicoes(app), PlayerArmazem.ultimosEpisodios(app),
             ) { s -> PlayerCarga.fichaSerie(app, s) }
         } catch (e: Exception) {

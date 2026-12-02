@@ -95,6 +95,18 @@ class SofyLessonsTest {
         assertTrue(SofyLessons.pinWentBack(normal).isEmpty())
     }
 
+    /**
+     * Revisão de 02/12/2026: errou 3, passou com o PIN da família, errou o 4º. O PinCounter regravava o 3 com rastro
+     * ("config_pin:3" duas vezes) e a Sofy acusava o contador voltando; agora o PIN da família não deixa rastro (o
+     * PinCounterTest confere o rastro de verdade).
+     */
+    @Test fun pinDaFamiliaNoMeioNaoAcusa() {
+        val certo = (1..4).map { ev(it.toLong(), "pin_wrong", "config_pin:$it") }
+        assertTrue(SofyLessons.pinWentBack(certo).isEmpty())
+        val antigo = certo.take(3) + ev(3, "pin_wrong", "config_pin:3") + certo.last()
+        assertEquals(listOf(SofyLessons.PinBack(3, "config_pin", 3, 3)), SofyLessons.pinWentBack(antigo))
+    }
+
     @Test fun homeGuardaSoOTipoDoDefeito() {
         assertEquals("cortado 1, sobreposto 2", SofyLessons.screenDetail(listOf("SOBREPOSTO", "CORTADO", "SOBREPOSTO")))
     }

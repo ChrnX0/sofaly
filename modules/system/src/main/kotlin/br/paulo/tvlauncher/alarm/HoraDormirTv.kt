@@ -44,11 +44,14 @@ object HoraDormirTv {
     fun valendo(ctx: Context): Boolean =
         Extras.ligado(ctx, Extras.Chave.HORA_DORMIR) && noHorario(ctx)
 
-    /** Uma janela de [pacote] apareceu: se não pode agora, volta para a HOME e avisa (no máximo 1 aviso a cada 10 s). */
-    fun janela(servico: AccessibilityService, pacote: CharSequence?) {
+    /**
+     * Uma janela de [pacote] ([classe] = a tela, quando o evento diz) apareceu: se não pode agora, volta para a HOME e
+     * avisa (no máximo 1 aviso a cada 10 s). No nosso pacote só as telas de assistir fecham ([HoraDormir.barra]).
+     */
+    fun janela(servico: AccessibilityService, pacote: CharSequence?, classe: CharSequence? = null) {
         armarVigiaLg(servico)
         val p = pacote?.toString() ?: return
-        if (!valendo(servico) || p in HoraDormir.ESSENCIAIS || p in permitidos(servico)) return
+        if (!valendo(servico) || !HoraDormir.barra(p, classe?.toString(), permitidos(servico))) return
         // O teclado escolhido na TV (pode não ser o do Google): a janela dele aparece com o pacote dele, por cima do app.
         if (p == tecladoAtual(servico)) return
         servico.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME)

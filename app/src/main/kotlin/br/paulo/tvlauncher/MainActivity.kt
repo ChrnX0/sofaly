@@ -1766,6 +1766,7 @@ class MainActivity : Activity() {
             val ultimo = if (temTv) PlayerArmazem.ultimo(this)?.takeIf { ultimoLiberado(it) }?.let { programasDeAgora(it) } else null
             // Séries e Filmes: conta Xtream, ou lista M3U que traz filmes/episódios (ideia 26). fontes() decifra: fora da tela.
             val temVod = temTv && PlayerCarga.temVod(this)
+            cruzInfantil = runCatching { PlayerArmazem.parental(this).infantil }.getOrDefault(false)
             gravandoTv = if (temTv) Gravacoes.resumoParaHome(this) else null
             // Os "apps recentes" saíram desta linha (10/11/2026, dono: "por que esses cards repetem os apps de baixo?").
             // A linha de apps já vem ordenada por uso recente, então os 4 recentes eram sempre os 4 primeiros apps de
@@ -1959,6 +1960,8 @@ class MainActivity : Activity() {
     }
     internal var cruzTemTv = false
     internal var cruzTemVod = false
+    /** Modo infantil (lido fora da tela no preencherContinuar): o card da TV ao vivo oficial some (caça 02/12/2026). */
+    @Volatile internal var cruzInfantil = false
     /** A 1ª leitura do player chegou (sem ela a cruz montaria sem a TV e pularia de lugar logo depois). */
     internal var cruzContinuarLido = false
     private val estiloCruz by lazy { LayoutHome.iconesCruz(this) }

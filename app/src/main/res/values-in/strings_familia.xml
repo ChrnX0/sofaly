@@ -27,4 +27,5 @@
     <string name="tm_crono_comecou">Stopwatch dimulai: tampil di layar utama</string>
     <string name="tm_crono_marcou">Stopwatch berhenti di %1$s</string>
     <string name="som_canal">Saluran TV langsung terakhir</string>
+    <string name="tela_relogio_sem_dono">Tanpa Device Owner, jam TV tidak dikunci: mengubah tanggal atau waktu bisa mengakalinya</string>
 </resources>

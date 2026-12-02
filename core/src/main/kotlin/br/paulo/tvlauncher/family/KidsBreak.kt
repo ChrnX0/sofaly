@@ -297,11 +297,17 @@ object KidsBreak {
         else e.copy(paradoMs = apagadaAgoraMs.coerceAtLeast(0L))
     }
 
-    /** Nossas telas que são diversão (contam na pausa); o resto do launcher (HOME, Extras, ajustes) não conta. */
+    /**
+     * Nossas telas que são diversão (contam na pausa, no tempo de tela e fecham na hora de dormir); o resto do launcher
+     * (HOME, Extras, ajustes) não conta. KidsBreakTelasTest exige que toda Activity do manifesto esteja aqui, nos
+     * sobrepostos ou na lista de isentas dele: tela nova de assistir não pode escapar calada.
+     */
     val NOSSAS_QUE_CONTAM = setOf(
         "PlayerActivity", "FilmesActivity", "SeriesActivity", "VodActivity", "MidiaRedeActivity", "ElencoActivity",
         "AddonsActivity", "ServicosFilmesActivity", "ContinuarActivity", "GravacoesActivity", "RadioActivity",
         "PodcastsActivity", "PodcastPlayerActivity", "JogosActivity", "PlacarActivity", "SessaoJuntoActivity",
+        // Caça 02/12/2026: a TV ao vivo oficial (lives das emissoras) e o navegador, telas novas de 02/12, não contavam.
+        "LiveTvActivity", "LiveTvListActivity", "BrowserActivity",
     )
     /** A HOME do Google: trailers e vídeos tocam nela; o que importa de sistema (teclado, contas) vive em outros pacotes. */
     const val LAUNCHER_GOOGLE = "com.google.android.apps.tv.launcherx"

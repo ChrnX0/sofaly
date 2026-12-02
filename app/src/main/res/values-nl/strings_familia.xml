@@ -27,4 +27,5 @@
     <string name="tm_crono_comecou">Stopwatch gestart: hij verschijnt op het startscherm</string>
     <string name="tm_crono_marcou">Stopwatch gestopt op %1$s</string>
     <string name="som_canal">Laatste live tv-zender</string>
+    <string name="tela_relogio_sem_dono">Zonder Device Owner is de klok van de tv niet vergrendeld: wie datum of tijd wijzigt, kan het omzeilen</string>
 </resources>

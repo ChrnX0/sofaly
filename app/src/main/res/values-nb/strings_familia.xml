@@ -27,4 +27,5 @@
     <string name="tm_crono_comecou">Stoppeklokken startet: den vises på startskjermen</string>
     <string name="tm_crono_marcou">Stoppeklokken stoppet på %1$s</string>
     <string name="som_canal">Siste direkte-TV-kanal</string>
+    <string name="tela_relogio_sem_dono">Uten Device Owner er TV-klokken ikke låst: endrer man dato eller klokkeslett, kan det omgås</string>
 </resources>
