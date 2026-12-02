@@ -26,7 +26,7 @@ object ServidorShizuku {
      * senha, e o log vai para o logcat e para shell_proprio.log, que fica numa pasta que o painel e a unidade de rede
      * mostram. Fica só o tamanho; o resto do comando (útil para diagnóstico) vai inteiro, até 200 caracteres.
      */
-    internal fun resumo(cmd: String): String {
+    fun resumo(cmd: String): String {   // público: ServidorShizukuTest (no :app) lê, e o arquivo vai sair do :app
         val m = Regex("""^(.*?\binput(?:\s+\S+)?\s+text)\s+(.*)$""", RegexOption.DOT_MATCHES_ALL).find(cmd)
         return if (m != null) "${m.groupValues[1]} (${m.groupValues[2].length} caracteres)" else cmd.take(200)
     }
