@@ -65,11 +65,12 @@ $('btnPararVideoControle').addEventListener('click', () => { pararVideo(); mostr
 // ---------- digitar ao vivo ----------
 
 /**
- * Deixa o texto no que a TV aceita (a mesma regra do servidor, TextoNaTv.validoPainel): letras com ou sem acento,
- * números, espaço e . , @ _ -. Desde a ideia 56 o acento vai pela acessibilidade, direto no campo da TV.
+ * Deixa o texto no que a TV aceita (a mesma regra do servidor, TextoNaTv.validoSimbolos): qualquer caractere imprimível
+ * (letras, acento, números, símbolos de senha); ficam de fora controle, emoji e quebra de linha. Acento e símbolo
+ * vão pela acessibilidade, direto no campo da TV.
  */
 function paraTv(t) {
-  return t.normalize('NFC').replace(/[^\p{L}\p{M}\p{N} .,@_\-]/gu, '');
+  return t.normalize('NFC').replace(/[\p{C}\u2028\u2029\u{10000}-\u{10FFFF}]/gu, '');
 }
 
 let textoAnterior = '';

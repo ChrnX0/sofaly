@@ -2186,6 +2186,7 @@ traduzirPainelCom({T:{
 "sem pen drive":"لا توجد ذاكرة USB",
 "sem shell":"لا توجد صدفة",
 "só letras, números, espaço e . , @ _ - (até 100)":"أحرف وأرقام ومسافة و . , @ _ - فقط (حتى 100)",
+"texto inválido (até 100 caracteres, sem emoji nem quebra de linha)":"نص غير صالح (حتى 100 حرف، بدون رموز تعبيرية أو فواصل أسطر)",
 "só vídeo ou música tocam na TV; foto vai como recado":"يعمل على التلفاز الفيديو أو الموسيقى فقط؛ الصورة تُرسل كملاحظة",
 "tamanho de APK inválido":"حجم APK غير صالح",
 "testador de teclas armado por 2 min":"مختبر الأزرار مفعّل لمدة دقيقتين",

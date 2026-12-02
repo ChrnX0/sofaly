@@ -2186,6 +2186,7 @@ traduzirPainelCom({T:{
 "sem pen drive":"niciun stick USB",
 "sem shell":"fără shell",
 "só letras, números, espaço e . , @ _ - (até 100)":"doar litere, cifre, spațiu și . , @ _ - (până la 100)",
+"texto inválido (até 100 caracteres, sem emoji nem quebra de linha)":"text nevalid (maximum 100 de caractere, fără emoji sau rânduri noi)",
 "só vídeo ou música tocam na TV; foto vai como recado":"pe TV se redă doar video sau muzică; o fotografie pleacă ca notă",
 "tamanho de APK inválido":"mărime APK nevalidă",
 "testador de teclas armado por 2 min":"testerul de taste armat pentru 2 min",

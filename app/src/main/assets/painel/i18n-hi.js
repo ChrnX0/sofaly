@@ -2186,6 +2186,7 @@ traduzirPainelCom({T:{
 "sem pen drive":"कोई पेन ड्राइव नहीं",
 "sem shell":"कोई शेल नहीं",
 "só letras, números, espaço e . , @ _ - (até 100)":"सिर्फ़ अक्षर, अंक, स्पेस और . , @ _ - (100 तक)",
+"texto inválido (até 100 caracteres, sem emoji nem quebra de linha)":"अमान्य टेक्स्ट (अधिकतम 100 अक्षर, बिना इमोजी या नई पंक्ति के)",
 "só vídeo ou música tocam na TV; foto vai como recado":"TV पर सिर्फ़ वीडियो या संगीत चलता है; फ़ोटो संदेश के रूप में जाती है",
 "tamanho de APK inválido":"अमान्य APK आकार",
 "testador de teclas armado por 2 min":"कुंजी परीक्षक 2 मिनट के लिए सक्रिय",

@@ -2186,6 +2186,7 @@ traduzirPainelCom({T:{
 "sem pen drive":"ingen USB-stasjon",
 "sem shell":"ikke noe skall",
 "só letras, números, espaço e . , @ _ - (até 100)":"bare bokstaver, tall, mellomrom og . , @ _ - (opptil 100)",
+"texto inválido (até 100 caracteres, sem emoji nem quebra de linha)":"ugyldig tekst (opptil 100 tegn, uten emoji eller linjeskift)",
 "só vídeo ou música tocam na TV; foto vai como recado":"bare video eller musikk spilles av på TV-en; et bilde sendes som beskjed",
 "tamanho de APK inválido":"ugyldig APK-størrelse",
 "testador de teclas armado por 2 min":"tastetester klar i 2 min",

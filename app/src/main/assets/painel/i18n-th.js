@@ -2186,6 +2186,7 @@ traduzirPainelCom({T:{
 "sem pen drive":"ไม่มีไดรฟ์ USB",
 "sem shell":"ไม่มีเชลล์",
 "só letras, números, espaço e . , @ _ - (até 100)":"เฉพาะตัวอักษร ตัวเลข ช่องว่าง และ . , @ _ - (ไม่เกิน 100)",
+"texto inválido (até 100 caracteres, sem emoji nem quebra de linha)":"ข้อความไม่ถูกต้อง (ไม่เกิน 100 ตัวอักษร ไม่มีอีโมจิหรือการขึ้นบรรทัดใหม่)",
 "só vídeo ou música tocam na TV; foto vai como recado":"เล่นบนทีวีได้เฉพาะวิดีโอหรือเพลง รูปภาพจะส่งเป็นโน้ต",
 "tamanho de APK inválido":"ขนาด APK ไม่ถูกต้อง",
 "testador de teclas armado por 2 min":"เปิดตัวทดสอบปุ่ม 2 นาที",
