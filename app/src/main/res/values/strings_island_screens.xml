@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="isl_tocando_telas">Now playing on other screens</string>
-    <string name="isl_tocando_telas_det">Shows the song or radio playing in small text under the clock pill on list screens. It only appears while something is playing and never over the screen's content.</string>
+    <string name="isl_tocando_telas_det">Shows the song or radio playing in small text under the clock pill on list screens. It only appears while something is playing and never over the screen\'s content.</string>
 </resources>
