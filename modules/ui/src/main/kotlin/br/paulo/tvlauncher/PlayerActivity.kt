@@ -16,7 +16,6 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
-import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.MimeTypes
@@ -25,14 +24,11 @@ import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import br.paulo.tvlauncher.alarm.Cronometros
-import br.paulo.tvlauncher.alarm.Datas
 import br.paulo.tvlauncher.family.ControleParental
 import br.paulo.tvlauncher.family.Perfil
 import br.paulo.tvlauncher.family.RetrospectivaAno
 import br.paulo.tvlauncher.input.AvancoSegurado
 import br.paulo.tvlauncher.input.EfeitosSom
-import br.paulo.tvlauncher.listen.SomNoFone
-import br.paulo.tvlauncher.network.BetweenTvs
 import br.paulo.tvlauncher.observer.Falhas
 import br.paulo.tvlauncher.observer.FalhasTv
 import br.paulo.tvlauncher.observer.MedidasTv
@@ -42,8 +38,6 @@ import br.paulo.tvlauncher.player.Canal
 import br.paulo.tvlauncher.player.CanalReserva
 import br.paulo.tvlauncher.player.FonteGravacao
 import br.paulo.tvlauncher.player.FontesPlayer
-import br.paulo.tvlauncher.player.GravacaoDestino
-import br.paulo.tvlauncher.player.GravacaoRegras
 import br.paulo.tvlauncher.player.Guia
 import br.paulo.tvlauncher.player.GuiaConsulta
 import br.paulo.tvlauncher.player.JuntoRegras
@@ -62,7 +56,6 @@ import br.paulo.tvlauncher.player.PlayerJanelas
 import br.paulo.tvlauncher.player.PlayerLista
 import br.paulo.tvlauncher.player.PlayerListaTela
 import br.paulo.tvlauncher.player.PlayerLogos
-import br.paulo.tvlauncher.player.PlayerMenu
 import br.paulo.tvlauncher.player.Programa
 import br.paulo.tvlauncher.player.QualidadeAuto
 import br.paulo.tvlauncher.player.QualidadeTv
@@ -107,37 +100,37 @@ class PlayerActivity : Activity() {
         private const val SEGURAR_FAVORITO_MS = 2_000L   // segurar OK este tempo põe/tira dos favoritos
     }
 
-    private val tela = Handler(Looper.getMainLooper())
+    internal val tela = Handler(Looper.getMainLooper())
     /** Túnel com volta automática (PlayerEngine): se prender ou falhar, retoma o canal (ou o programa do passado) no modo comum. */
-    private val tunel = TunnelGuard(this, tela, "TvLauncher.Player") { p ->
+    internal val tunel = TunnelGuard(this, tela, "TvLauncher.Player") { p ->
         val a = arquivo
         if (a != null) tocarArquivo(a, p.currentPosition) else (tocando ?: atual)?.let { tocar(it) }
     }
-    private var player: ExoPlayer? = null
-    private var canais: List<Canal> = emptyList()
-    private var guia = Guia(emptyList())
-    private var atual: Canal? = null
+    internal var player: ExoPlayer? = null
+    internal var canais: List<Canal> = emptyList()
+    internal var guia = Guia(emptyList())
+    internal var atual: Canal? = null
     private var anterior: Canal? = null
     private var tentativas = 0
     /** Elevação 5.2: ids e endereços que já caíram nesta sequência de reservas (zera quando a pessoa troca de canal). */
     private val reservaTentados = HashSet<String>()
     private var trocandoPorReserva = false
     private var avisoReservaAte = 0L   // o aviso da reserva fica legível mesmo depois que o canal novo começa
-    private var digitado = ""
+    internal var digitado = ""
     private var favoritos: Set<String> = emptySet()
     private var perfilCarregado = ""   // de que perfil são os [favoritos] na memória (ideia 11)
     private var recentes: List<String> = emptyList()
     /** Modo simples da HOME (ModoSimples): a lista abre em Favoritos, com menos linhas e letra maior. */
     private val simples by lazy { ModoSimples.ligado(this) }
-    private val efeitos = EfeitosSom()   // volume parecido e voz mais clara (PlayerAcessivel)
+    internal val efeitos = EfeitosSom()   // volume parecido e voz mais clara (PlayerAcessivel)
     private var categoria = PlayerLista.TODOS   // a escolhida na lista: o ▲▼ zapeia dentro dela
     private var escondidos: Set<String> = emptySet()   // grupos que o usuário escondeu
     private var liberados: Set<String> = emptySet()    // grupos adultos que ele liberou (começam ocultos)
     private var parental = ControleParental.Regras()   // canais bloqueados (Configurações > Controle parental)
     private var filtro = PlayerFiltro.Filtro()
-    private var visiveis: List<Canal> = emptyList()    // canais depois do filtro: é o que a lista, o ▲▼ e o número usam
+    internal var visiveis: List<Canal> = emptyList()    // canais depois do filtro: é o que a lista, o ▲▼ e o número usam
     // Mesmo canal em várias qualidades (18/11/2026): a lista mostra um só; aqui ficam as variantes de cada um.
-    private var familias = VariantesCanal.Grupos(emptyList(), emptyMap(), emptyMap())
+    internal var familias = VariantesCanal.Grupos(emptyList(), emptyMap(), emptyMap())
     private var tocando: Canal? = null   // o que está tocando: a [atual] com o endereço da variante escolhida
     private var nivelTocando: VariantesCanal.Nivel? = null
     private val tentadas = HashSet<String>()   // endereços que já falharam neste canal (erro): pula para outra variante
@@ -155,34 +148,34 @@ class PlayerActivity : Activity() {
     }
     private var ultimaBusca = ""
     private lateinit var janelas: PlayerJanelas
-    private var visivel = false   // entre onStart e onStop: fora disso nada toca (nem a nova tentativa atrasada)
-    private var modoImagem = PlayerImagem.Modo.AJUSTAR
+    internal var visivel = false   // entre onStart e onStop: fora disso nada toca (nem a nova tentativa atrasada)
+    internal var modoImagem = PlayerImagem.Modo.AJUSTAR
     // TV de volta: o programa do passado que está tocando no lugar do ao vivo (null = ao vivo) e o que veio do servidor
-    private val sessao by lazy { SessaoMidia(this, "tv", soControle = false) }
-    private var arquivo: TvDeVolta.Programa? = null
-    private var arquivoLista: List<TvDeVolta.Programa> = emptyList()
-    private var arquivoFuso: java.util.TimeZone = java.util.TimeZone.getDefault()
-    private var arquivoCanal: String? = null   // de qual canal é a lista acima
+    internal val sessao by lazy { SessaoMidia(this, "tv", soControle = false) }
+    internal var arquivo: TvDeVolta.Programa? = null
+    internal var arquivoLista: List<TvDeVolta.Programa> = emptyList()
+    internal var arquivoFuso: java.util.TimeZone = java.util.TimeZone.getDefault()
+    internal var arquivoCanal: String? = null   // de qual canal é a lista acima
     // Pausa curta no ao vivo (ideia 18): só na memória do player; trocar de canal ou sair descarta (PausaAoVivo)
-    private val pausa = PausaCurta()
+    internal val pausa = PausaCurta()
 
     private val papel = Estilo.TEXTO       // cores do sistema de design (Estilo)
     private val ambar = Estilo.ATENCAO
 
-    private lateinit var video: SurfaceView
-    private lateinit var info: LinearLayout
-    private lateinit var infoNumero: TextView
+    internal lateinit var video: SurfaceView
+    internal lateinit var info: LinearLayout
+    internal lateinit var infoNumero: TextView
     private lateinit var infoLogo: android.widget.ImageView   // elevação 5.1: o logo aparece no instante da tecla
     /** Elevação 5.1 (placar, pilar 2): tecla até o primeiro quadro do canal. */
     private val cronCanal = Cronometros.TrocaCanal()
-    private lateinit var infoTitulo: TextView
-    private lateinit var infoLinha: TextView
-    private lateinit var infoHora: TextView
+    internal lateinit var infoTitulo: TextView
+    internal lateinit var infoLinha: TextView
+    internal lateinit var infoHora: TextView
     private lateinit var infoTeclas: TextView   // a linha de teclas muda no pausado e no passado (as teclas mudam)
-    private lateinit var infoProgresso: ProgressBar
-    private lateinit var vivo: TextView
-    private lateinit var lista: PlayerListaTela
-    private lateinit var grade: PlayerGradeView
+    internal lateinit var infoProgresso: ProgressBar
+    internal lateinit var vivo: TextView
+    internal lateinit var lista: PlayerListaTela
+    internal lateinit var grade: PlayerGradeView
     private lateinit var numero: TextView
     private lateinit var aviso: TextView
     private lateinit var seloGravando: TextView   // "● GRAVANDO até 22:05" fixo no canto enquanto grava este canal
@@ -384,7 +377,7 @@ class PlayerActivity : Activity() {
 
     // ---------------------------------------------------------------- vídeo
 
-    private fun sintonizar(c: Canal, guardarAnterior: Boolean = true, teclaEm: Long = android.os.SystemClock.elapsedRealtime()) {
+    internal fun sintonizar(c: Canal, guardarAnterior: Boolean = true, teclaEm: Long = android.os.SystemClock.elapsedRealtime()) {
         // Gravando outro canal: a lista só deixa 1 conexão. Pergunta antes de trocar (docs/gravacao.md, item 4).
         Gravacoes.atual?.let { g -> if (g.canalId != c.id && visivel) { conflitoGravacao(c, g); return } }
         if (guardarAnterior && atual != null && atual?.id != c.id) anterior = atual
@@ -405,7 +398,7 @@ class PlayerActivity : Activity() {
         if (i >= 0) guia.precarregar(listOfNotNull(visiveis.getOrNull(i - 1), visiveis.getOrNull(i + 1)).map { it.guiaId })
     }
 
-    private fun tocar(c: Canal, url: String = c.url) {
+    internal fun tocar(c: Canal, url: String = c.url) {
         pausa.descartar(); tela.removeCallbacks(pausaEstourou)   // mídia nova: o que estava pausado na memória vai embora
         jaTocou = false; travouEm = 0L; tela.removeCallbacks(travadaLonga)
         if (!visivel) { cronCanal.cancelar(); return }
@@ -554,7 +547,7 @@ class PlayerActivity : Activity() {
     }
 
     /** O que está tocando do canal [c] (a variante), ou ele mesmo. */
-    private fun emCurso(c: Canal): Canal = tocando?.takeIf { it.id == c.id } ?: c
+    internal fun emCurso(c: Canal): Canal = tocando?.takeIf { it.id == c.id } ?: c
 
     private val travadaLonga = Runnable {
         if (travouEm > 0 && player?.playbackState == Player.STATE_BUFFERING) { travouEm = 0L; travou(QualidadeAuto.TRAVADA_LONGA_MS) }
@@ -581,7 +574,7 @@ class PlayerActivity : Activity() {
     }
 
     /** Opções > Qualidade: Automática ou uma das variantes do canal (fica guardada para este canal). */
-    private fun escolherQualidade(c: Canal) {
+    internal fun escolherQualidade(c: Canal) {
         val fam = familias.variantes[c.id] ?: return
         val niveis = fam.map { QualidadeTv.real(this, it.url) ?: VariantesCanal.nivel(it.nome) }.distinct()
         val manual = QualidadeTv.manual(this, c.id)
@@ -596,7 +589,7 @@ class PlayerActivity : Activity() {
         }
     }
 
-    private fun rotuloNivel(n: VariantesCanal.Nivel) = n.rotulo.ifEmpty { getString(R.string.qual_padrao) }
+    internal fun rotuloNivel(n: VariantesCanal.Nivel) = n.rotulo.ifEmpty { getString(R.string.qual_padrao) }
 
     /**
      * O canal não voltou: a conta explica? (vencida, recusada, todas as telas em uso). Pergunta ao servidor fora da
@@ -860,7 +853,7 @@ class PlayerActivity : Activity() {
     }
 
     /** Mostra o selo fixo só no ao vivo do canal que está gravando (no vídeo do passado ou noutro canal, some). */
-    private fun atualizarSelo() {
+    internal fun atualizarSelo() {
         val g = Gravacoes.atual?.takeIf { arquivo == null && it.canalId == atual?.id && !it.parar.get() }
         seloGravando.text = g?.let { "● " + getString(R.string.grv_selo, TimeText.clock(it.fim)) }.orEmpty()
         seloGravando.visibility = if (g != null) View.VISIBLE else View.GONE
@@ -868,7 +861,7 @@ class PlayerActivity : Activity() {
 
     private val esconderInfo = Runnable { info.visibility = View.GONE }
 
-    private fun mostrarInfo() {
+    internal fun mostrarInfo() {
         // Com a lista ou a grade aberta (ex.: voltou de Filmes e o canal retomou), a faixa do canal ficaria por cima delas.
         if (lista.aberta || grade.aberta) return
         atualizarInfo()
@@ -954,90 +947,15 @@ class PlayerActivity : Activity() {
         atualProg?.let { infoProgresso.progress = (guia.progresso(it, agora) * 1000).toInt() }
     }
 
-    // ---------------------------------------------------------------- opções, proporção e TV de volta
+    // ---------------------------------------------------------------- opções, gravação, TV de volta e pausa curta
+    // O estado fica aqui; os menus e as teclas estão em PlayerOptions.kt.
 
-    private var tamanhoVideo: androidx.media3.common.VideoSize? = null
-
-    /** Opções do canal: TV de volta (se o canal tiver), proporção da imagem e, no passado, voltar ao ao vivo. */
-    private fun opcoes() {
-        val c = atual ?: return
-        info.visibility = View.GONE
-        val itens = ArrayList<Pair<String, () -> Unit>>()
-        if (arquivo != null) {
-            val p = player
-            if (p != null) itens += getString(if (p.isPlaying) R.string.tvv_pausar else R.string.tvv_continuar) to {
-                p.playWhenReady = !p.isPlaying; mostrarInfo()
-            }
-            itens += getString(R.string.tvv_ao_vivo) to { sintonizar(c, guardarAnterior = false) }
-        } else if (player != null) {
-            if (pausa.ativa) itens += getString(R.string.pausa_ao_vivo) to { voltarAoVivo() }   // 1º: ▶ e OK = ao vivo
-            itens += getString(if (pausa.pausado) R.string.pausa_continuar else R.string.pausa_pausar) to { alternarPausa() }
-        }
-        val origem = if (c.arquivoDias > 0) TvDeVolta.origem(c.url) else null
-        if (origem != null && Gravacoes.atual == null) itens += getString(R.string.tvv_abrir) to { abrirTvDeVolta(c, origem) }
-        if (arquivo == null) opcoesGravacao(c, itens)
-        // Mesma regra do menu dos filmes (PlayerMenu, 20/11/2026): ações fecham; o que abre outra lista ou liga/desliga
-        // mostra à direita o valor de agora, e o ✓ some daqui (antes marcava as chaves ligadas, igual a uma escolha).
-        PlayerMenu.abrir(this, c.nome) {
-            val menu = ArrayList<PlayerMenu.Item>()
-            itens.forEach { (nome, acao) -> menu += PlayerMenu.acao(nome, acao = acao) }
-            if (arquivo == null && familias.variantes.containsKey(c.id)) {
-                val manual = QualidadeTv.manual(this, c.id)
-                menu += PlayerMenu.abre(getString(R.string.pm_qualidade), manual?.let { rotuloNivel(it) } ?: getString(R.string.qual_auto)) { escolherQualidade(c) }
-            }
-            menu += PlayerMenu.abre(getString(R.string.pm_proporcao), PlayerImagem.rotulo(this, modoImagem)) { escolherImagem() }
-            // Para quem ouve pior (14/11/2026). Só aparece se o aparelho tem o efeito.
-            if (EfeitosSom.disponivel()) {
-                menu += PlayerMenu.chave(this, getString(R.string.acess_volume), EfeitosSom.volumeIgual(this)) { alternarSom(c, PlayerAcessivel.VOLUME_IGUAL) }
-                menu += PlayerMenu.chave(this, getString(R.string.acess_voz), EfeitosSom.vozClara(this)) { alternarSom(c, PlayerAcessivel.VOZ_CLARA) }
-            }
-            menu += PlayerMenu.abre(getString(R.string.fone_menu), getString(if (SomNoFone.ligado) R.string.pm_ligado else R.string.pm_desligado)) { SomNoFone.janela(this) }
-            if (BetweenTvs.on(this)) {
-                menu += PlayerMenu.acao(getString(R.string.junto_menu)) { junto?.menu(c.nome, BetweenTvs.forTogether(this)) }
-                menu += PlayerMenu.acao(getString(R.string.cont_menu)) { junto?.enviarPara(c.nome, BetweenTvs.forTogether(this), 0L, null) }
-            }
-            menu
-        }
-    }
-
-    // ---------------------------------------------------------------- sessão junto (degrau 4)
-
-    private var junto: JuntoNoPlayer? = null
-    private var juntoPendente: String? = null   // canal pedido pela outra TV antes da lista carregar
-
-    /** A outra TV está no canal [nome] (normalizado): procura pelo nome aqui (o id muda de lista para lista). */
-    private fun juntoCanal(nome: String) {
-        if (visiveis.isEmpty()) { juntoPendente = nome; return }
-        val c = visiveis.firstOrNull { JuntoRegras.normalizarCanal(it.nome) == nome }
-            // A outra TV pode estar na variante "Globo HD": aqui ela virou "Globo" (sem o marcador de qualidade).
-            ?: VariantesCanal.chave(nome).takeIf { it.isNotEmpty() }?.let { k -> visiveis.firstOrNull { VariantesCanal.chave(it.nome) == k } }
-        if (c == null) { mostrarAviso(getString(R.string.junto_sem_canal)); return }
-        if (c.id != atual?.id) { grade.fechar(); lista.fechar(); sintonizar(c) }
-    }
-
-    /**
-     * Liga/desliga volume parecido ou voz mais clara. Se mudar entre "som direto para a TV" e "som decodificado aqui"
-     * (EfeitosSom.fabrica), o player é refeito e o canal volta a tocar; senão, só o efeito é trocado.
-     */
-    private fun alternarSom(c: Canal, chave: String) {
-        val antes = PlayerAcessivel.precisaEfeito(EfeitosSom.volumeIgual(this), EfeitosSom.vozClara(this))
-        val ligou = EfeitosSom.alternar(this, chave)
-        val depois = PlayerAcessivel.precisaEfeito(EfeitosSom.volumeIgual(this), EfeitosSom.vozClara(this))
-        mostrarAvisoBreve(getString(when (chave) {
-            PlayerAcessivel.VOLUME_IGUAL -> if (ligou) R.string.acess_volume_ligado else R.string.acess_volume_desligado
-            else -> if (ligou) R.string.acess_voz_ligado else R.string.acess_voz_desligado
-        }))
-        val p = player ?: return
-        if (antes != depois && arquivo == null) {
-            efeitos.soltar(); pausa.descartar(); sessao.soltar(); tunel.release(); p.release(); player = null
-            tocar(emCurso(c))
-        } else efeitos.aplicar(p.audioSessionId, EfeitosSom.volumeIgual(this), EfeitosSom.vozClara(this))
-    }
-
-    // ---------------------------------------------------------------- gravação (GravacaoServico, 14/11/2026)
-
+    internal var tamanhoVideo: androidx.media3.common.VideoSize? = null
+    internal var junto: JuntoNoPlayer? = null   // sessão junto (degrau 4)
+    internal var juntoPendente: String? = null   // canal pedido pela outra TV antes da lista carregar
     private var deGravacao = false   // o vídeo de agora vem da gravação (gravando://), não do canal direto
-    private var depoisDeParar: Canal? = null   // "Parar gravação e ver X": sintoniza X quando a gravação soltar a conexão
+    internal var depoisDeParar: Canal? = null   // "Parar gravação e ver X": sintoniza X quando a gravação soltar a conexão
+    internal val avanco = AvancoSegurado()   // ◀ ▶ segurados no passado: posição escolhida enquanto a tecla está apertada
 
     /** A gravação começou, esticou ou acabou: troca a fonte do vídeo (gravação ⇄ canal direto) e o selo. */
     private val mudouGravacao: () -> Unit = mudou@{
@@ -1048,187 +966,9 @@ class PlayerActivity : Activity() {
         atualizarInfo()
     }
 
-    private fun opcoesGravacao(c: Canal, itens: MutableList<Pair<String, () -> Unit>>) {
-        val g = Gravacoes.atual
-        val agora = System.currentTimeMillis()
-        if (g?.canalId == c.id) {
-            itens += getString(R.string.grv_parar_ate, TimeText.clock(g.fim)) to { Gravacoes.parar(this) }
-            itens += getString(R.string.grv_mais_1h) to { Gravacoes.gravarAgora(this, emCurso(c), g.programa, g.fim + 60 * 60_000L); mostrarAvisoBreve(getString(R.string.grv_ate, g.canalNome, TimeText.clock(g.fim + 60 * 60_000L))) }
-            return
-        }
-        if (g != null) return
-        val p = c.guiaId.takeIf { it.isNotEmpty() }?.let { guia.agora(it, agora) }
-        if (p != null && p.fim > agora) itens += getString(R.string.grv_programa, p.titulo, TimeText.clock(p.fim)) to {
-            gravar(c, p.titulo, p.fim + GravacaoRegras.FOLGA_DEPOIS_MS)
-        }
-        itens += getString(R.string.grv_1h) to { gravar(c, "", agora + 60 * 60_000L) }
-        itens += getString(R.string.grv_2h) to { gravar(c, "", agora + 2 * 60 * 60_000L) }
-    }
-
-    private fun gravar(c: Canal, programa: String, fim: Long) {
-        // 20/11/2026: com mais de um lugar (pendrives, pastas do Na rede), pergunta onde.
-        GravacaoDestino.perguntar(this) { onde ->
-            if (onde == null) {
-                // Diz o motivo de verdade: pendrive em NTFS ou cheio, em vez de só "sem lugar" (15/11/2026)
-                mostrarAvisoBreve(GravacaoDestino.problemaPendrive(this) ?: getString(R.string.grv_sem_destino), 10_000)
-            } else if (!isDestroyed) gravarEm(c, programa, fim, onde.id)
-        }
-    }
-
-    private fun gravarEm(c: Canal, programa: String, fim: Long, destino: String) {
-        pausa.descartar()
-        player?.stop()   // solta a conexão: daqui em diante quem baixa o canal é o gravador, e o player lê dele
-        Gravacoes.gravarAgora(this, emCurso(c), programa, fim, destino)   // grava a variante que está tocando
-        mostrarAviso(getString(R.string.grv_comecando))
-        // Não começou (pendrive sem permissão, NAS fora, canal fora do ar): volta ao canal direto e avisa.
-        tela.postDelayed({
-            if (!isDestroyed && visivel && atual?.id == c.id && arquivo == null && Gravacoes.atual == null) {
-                tocar(emCurso(c)); mostrarAvisoBreve(getString(R.string.grv_nao_comecou))
-            }
-        }, 20_000)
-    }
-
-    private fun conflitoGravacao(c: Canal, g: Gravacoes.Sessao) {
-        val gc = canais.firstOrNull { it.id == g.canalId }
-        val itens = ArrayList<Pair<String, () -> Unit>>()
-        if (gc != null) itens += getString(R.string.grv_ver, g.canalNome) to { if (atual?.id != gc.id) sintonizar(gc) }
-        itens += getString(R.string.grv_parar_e_ver, c.nome) to {
-            depoisDeParar = c
-            mostrarAviso(getString(R.string.player_carregando_canal))
-            Gravacoes.parar(this)
-        }
-        Estilo.lista(this, getString(R.string.grv_conflito, g.canalNome, TimeText.clock(g.fim)), itens.map { it.first }) { i -> itens[i].second() }
-    }
-
-    private fun escolherImagem() = PlayerImagem.escolher(this, modoImagem, voltar = { opcoes() }) { m ->
-        modoImagem = m
-        tamanhoVideo?.let { v -> PlayerImagem.aplicar(video, modoImagem, v.width, v.height, v.pixelWidthHeightRatio) }
-    }
-
-    /** Baixa (fora da tela) os programas guardados do canal e mostra a lista: o mais novo primeiro. */
-    private fun abrirTvDeVolta(c: Canal, origem: TvDeVolta.Origem) {
-        if (arquivoCanal == c.id && arquivoLista.isNotEmpty()) { listarArquivo(c); return }
-        mostrarAviso(getString(R.string.tvv_carregando))
-        Fundo.rodar {
-            val r = PlayerCarga.tvDeVolta(origem)
-            tela.post {
-                if (isDestroyed || atual?.id != c.id) return@post
-                esconderAviso()
-                if (r == null) { mostrarAvisoBreve(getString(R.string.tvv_sem_resposta)); return@post }
-                arquivoLista = r.first; arquivoFuso = r.second; arquivoCanal = c.id
-                listarArquivo(c)
-            }
-        }
-    }
-
-    private fun listarArquivo(c: Canal) {
-        val agora = System.currentTimeMillis()
-        val lista = TvDeVolta.assistiveis(arquivoLista, agora, c.arquivoDias).take(400)
-        if (lista.isEmpty()) { mostrarAvisoBreve(getString(R.string.tvv_vazio)); return }
-        val rotulos = lista.map { p ->
-            if (TvDeVolta.passandoAgora(p, agora)) getString(R.string.tvv_do_inicio, p.titulo)
-            else "${diaCurto(p.inicio)}  ${TimeText.clock(p.inicio)}   ${p.titulo}"
-        }
-        Estilo.lista(this, getString(R.string.tvv_titulo, c.nome), rotulos) { i -> tocarArquivo(lista[i], 0) }
-    }
-
-    /** "Hoje", "Ontem" ou "seg 10/11". */
-    private fun diaCurto(ms: Long): String = when (Datas.diasAte(ms, System.currentTimeMillis())) {
-        0L -> getString(R.string.tvv_hoje)
-        -1L -> getString(R.string.tvv_ontem)
-        else -> SimpleDateFormat("EEE dd/MM", Locale.getDefault()).format(Date(ms))
-    }
-
-    /** Toca o programa do passado no lugar do ao vivo, a partir de `posicao` ms do começo dele. */
-    private fun tocarArquivo(p: TvDeVolta.Programa, posicao: Long) {
-        val c = atual ?: return
-        val o = TvDeVolta.origem(c.url) ?: return
-        arquivo = p; atualizarSelo()
-        tocar(c, TvDeVolta.urlArquivo(o, p.inicio, p.fim, arquivoFuso))
-        if (posicao > 0) player?.seekTo(posicao)
-        mostrarInfo()
-    }
-
-    /** Acabou o programa do passado: emenda o seguinte; se o seguinte é o ao vivo, volta para ele. */
-    private fun fimDoArquivo() {
-        val c = atual ?: return
-        val a = arquivo ?: return
-        val prox = TvDeVolta.seguinte(arquivoLista, a, System.currentTimeMillis())
-        if (prox != null) tocarArquivo(prox, 0) else { sintonizar(c, guardarAnterior = false); mostrarAvisoBreve(getString(R.string.tvv_voltou)) }
-    }
-
-    private val avanco = AvancoSegurado()   // ◀ ▶ segurados no passado: posição escolhida enquanto a tecla está apertada
-
-    /** Teclas no passado: ◀ ▶ andam 30 s (segurado acelera aos poucos, ver AvancoSegurado); ▲ ▼ e VOLTAR voltam ao ao vivo
-     *  (o ▲▼ ainda troca de canal, que é ao vivo). */
-    private fun teclaArquivo(keyCode: Int, event: KeyEvent): Boolean {
-        val p = player ?: return false
-        when (keyCode) {
-            KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_MEDIA_REWIND, KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> {
-                val passo = if (keyCode == KeyEvent.KEYCODE_DPAD_RIGHT || keyCode == KeyEvent.KEYCODE_MEDIA_FAST_FORWARD) 30_000L else -30_000L
-                val dur = p.duration.takeIf { it != C.TIME_UNSET } ?: Long.MAX_VALUE
-                val ir = avanco.apertou(p.currentPosition, dur, passo, event.repeatCount, event.eventTime, event.downTime)
-                if (ir >= 0) p.seekTo(ir)
-                mostrarInfo()
-            }
-            KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, KeyEvent.KEYCODE_MEDIA_PLAY, KeyEvent.KEYCODE_MEDIA_PAUSE -> { p.playWhenReady = !p.isPlaying; mostrarInfo() }
-            KeyEvent.KEYCODE_BACK -> {
-                if (digitado.isNotEmpty() || info.visibility == View.VISIBLE) return false
-                atual?.let { sintonizar(it, guardarAnterior = false) }
-            }
-            else -> return false
-        }
-        return true
-    }
-
-    // ---------------------------------------------------------------- pausa curta no ao vivo (ideia 18)
-
-    /** Teclas no ao vivo pausado ou atrasado: ⏯ pausa/continua; ▶▶ volta ao vivo; ▶ abre as opções direto (Ao vivo). */
-    private fun teclaPausa(keyCode: Int): Boolean {
-        when (keyCode) {
-            KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, KeyEvent.KEYCODE_MEDIA_PLAY, KeyEvent.KEYCODE_MEDIA_PAUSE -> alternarPausa()
-            KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> if (pausa.ativa) voltarAoVivo() else return false
-            KeyEvent.KEYCODE_DPAD_RIGHT -> if (pausa.ativa) opcoes() else return false
-            else -> return false
-        }
-        return true
-    }
-
-    private fun alternarPausa() {
-        val p = player ?: return
-        if (pausa.pausado) { continuarPausa(); return }
-        if (!p.isPlaying) return   // carregando ou sem sinal: nada para segurar
-        val estoura = pausa.pausar(p)
-        tela.removeCallbacks(pausaEstourou)
-        tela.postDelayed(pausaEstourou, estoura)
-        mostrarInfo()
-    }
-
-    private fun continuarPausa() {
-        val p = player ?: return
-        tela.removeCallbacks(pausaEstourou)
-        if (pausa.continuar(p)) mostrarInfo() else { voltarAoVivo(); mostrarAvisoBreve(getString(R.string.pausa_voltou)) }
-    }
-
-    /** Ao vivo de novo, no mesmo canal: recomeça a mídia (o tocar descarta o que estava na memória). */
-    private fun voltarAoVivo() { atual?.let { tocar(emCurso(it)); mostrarInfo() } }
-
-    /** Pausado até o buffer chegar ao teto: para de baixar e solta a memória já; ao continuar, volta ao vivo e avisa. */
-    private val pausaEstourou = Runnable { if (pausa.pausado) player?.stop() }
-
-    private fun infoDoArquivo(c: Canal, a: TvDeVolta.Programa, hora: SimpleDateFormat) {
-        vivo.text = getString(R.string.tvv_selo)
-        vivo.setTextColor(Estilo.ATENCAO)   // passado: âmbar, para não confundir com o vermelho do ao vivo
-        infoNumero.text = c.numero.toString()
-        infoTitulo.text = a.titulo
-        infoLinha.text = listOf(c.nome, "${diaCurto(a.inicio)} ${hora.format(Date(a.inicio))} – ${hora.format(Date(a.fim))}")
-            .joinToString("  ·  ")   // sem as teclas: Paulo, 26/11/2026: "essas dicas são absolutamente idiotas. remove de tudo" (as teclas ficam em Configurações > Ajuda)
-        infoLinha.visibility = View.VISIBLE
-        val pos = avanco.alvo.takeIf { it >= 0 } ?: player?.currentPosition ?: 0   // segurando ◀ ▶: mostra para onde vai
-        infoHora.text = hora.format(Date(a.inicio + pos))
-        infoProgresso.visibility = View.VISIBLE
-        infoProgresso.progress = ((pos.toDouble() / (a.fim - a.inicio).coerceAtLeast(1)) * 1000).toInt().coerceIn(0, 1000)
-    }
+    /** Pausa curta no ao vivo (ideia 18): pausado até o buffer chegar ao teto, para de baixar e solta a memória já; ao
+     *  continuar, volta ao vivo e avisa. */
+    internal val pausaEstourou = Runnable { if (pausa.pausado) player?.stop() }
 
     // ---------------------------------------------------------------- lista completa (PlayerListaTela)
 
@@ -1356,9 +1096,9 @@ class PlayerActivity : Activity() {
         aviso.layoutParams = lp
     }
 
-    private fun mostrarAviso(t: String) { tela.removeCallbacks(esconderAvisoDepois); aviso.text = t; aviso.visibility = View.VISIBLE }
-    private fun esconderAviso() { tela.removeCallbacks(avisoCarregando); tela.removeCallbacks(esconderAvisoDepois); aviso.visibility = View.GONE }
-    private fun mostrarAvisoBreve(t: String, ms: Long = 2_500) { mostrarAviso(t); tela.postDelayed(esconderAvisoDepois, ms) }
+    internal fun mostrarAviso(t: String) { tela.removeCallbacks(esconderAvisoDepois); aviso.text = t; aviso.visibility = View.VISIBLE }
+    internal fun esconderAviso() { tela.removeCallbacks(avisoCarregando); tela.removeCallbacks(esconderAvisoDepois); aviso.visibility = View.GONE }
+    internal fun mostrarAvisoBreve(t: String, ms: Long = 2_500) { mostrarAviso(t); tela.postDelayed(esconderAvisoDepois, ms) }
 
     // ---------------------------------------------------------------- aparência
 
