@@ -93,7 +93,7 @@ object Xtream {
     /**
      * Data do painel em segundos desde 1970, ou null. Caça 02/12/2026 (casos extremos): há painel que manda em
      * milissegundos e há "validade infinita" com número gigante; multiplicado por 1000 na tela, ele estourava o Long e a
-     * área Conta dizia "venceu há 106 mil dias". Milissegundos viram segundos; acima do ano 5000, sem validade.
+     * área Conta dizia "venceu há 20 mil dias". Milissegundos viram segundos; acima do ano 5000, sem validade.
      */
     fun segundosDeData(v: Long): Long? = when {
         v <= 0 -> null
