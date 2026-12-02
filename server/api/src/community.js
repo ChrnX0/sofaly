@@ -10,6 +10,8 @@
 // casa só nunca chega à lista pública. Quem recebe põe a regra na SOMBRA dela (3 noites) antes de valer.
 // Rotas (públicas): POST /v1/community/lessons {"lessons":[...],"rules":[...]}   GET /v1/community/lessons
 
+import { readTextCapped } from './body.js';
+
 export const MAX_LESSONS = 30;
 export const MIN_HOMES = 5;
 export const WINDOW_DAYS = 14;
@@ -117,15 +119,15 @@ export async function handleCommunity(req, env, { ip, take = async () => true })
     const { success } = await env.COMMUNITY_IP_LIMITER.limit({ key: ip || 'none' });
     if (!success) return json({ error: 'slow down' }, 429);
   }
-  if (!(await take('community'))) return json({ error: 'slow down' }, 429);   // por dia (src/quota.js)
-  // Corpo grande recusado antes de ler (o tamanho declarado), e conferido de novo depois de ler.
-  if (Number(req.headers.get('content-length') || 0) > 8 * 1024) return json({ error: 'too large' }, 413);
-  const text = await req.text();
-  if (text.length > 8 * 1024) return json({ error: 'too large' }, 413);
+  // Corpo grande recusado sem ler além do teto (declarado ou chunked).
+  const text = await readTextCapped(req, 8 * 1024);
+  if (text === null) return json({ error: 'too large' }, 413);
   let o; try { o = JSON.parse(text); } catch { return json({ error: 'json' }, 400); }
   const lessons = cleanReport(o);
   if (!lessons) return json({ error: 'lessons' }, 400);
   if (!lessons.length) return json({ ok: true });
+  // A cota do dia só conta relato válido (como em reports.js): antes, corpo grande ou JSON ruim gastava 1 de 4.
+  if (!(await take('community'))) return json({ error: 'slow down' }, 429);   // por dia (src/quota.js)
   const home = await homeKey(homeNet(ip), env.COMMUNITY_SALT || 'sofaly-community-v1');
   return json(await stub.report(home, lessons));
 }
