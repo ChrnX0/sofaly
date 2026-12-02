@@ -29,9 +29,15 @@ object CrossProcessPrefs {
     /** Acima disso o arquivo é cache e fica local: a cópia viaja numa chamada entre processos (limite do Android ~1 MB). */
     const val MAX_BYTES = 256 * 1024L
 
-    val inPlayer: Boolean by lazy {
-        runCatching { android.app.Application.getProcessName() }.getOrNull()?.endsWith(":player") == true
-    }
+    /**
+     * Este processo é um dos que pedem as preferências ao dono: o `:player` e, desde 02/12/2026, o `:browser` (revisão:
+     * o navegador gravava o contador do PIN e os sites liberados com a cópia dele, e o principal regravava por cima com a
+     * sua, zerando o bloqueio do PIN e tirando favoritos do backup). O nome ficou o de antes para não mexer em quem usa.
+     */
+    val inPlayer: Boolean by lazy { remoteProcess(runCatching { android.app.Application.getProcessName() }.getOrNull()) }
+
+    /** Puro, testado: os processos que não são donos das preferências. */
+    fun remoteProcess(name: String?): Boolean = name != null && (name.endsWith(":player") || name.endsWith(":browser"))
 
     /** O arquivo de [bytes] é cache e fica no processo principal (o PrefsProvider responde KEY_BIG). Puro, testado. */
     fun tooBig(bytes: Long): Boolean = bytes > MAX_BYTES
