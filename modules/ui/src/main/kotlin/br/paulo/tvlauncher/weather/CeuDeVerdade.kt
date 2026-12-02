@@ -18,8 +18,6 @@ import br.paulo.tvlauncher.home.FundoEscuroPronto
 import br.paulo.tvlauncher.home.FundoVivo
 import java.io.DataInputStream
 import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
 import java.util.Locale
 import kotlin.math.cos
 import kotlin.math.max
@@ -154,13 +152,10 @@ object NuvensSatelite {
             "&LAYERS=$camada&SRS=EPSG:4326&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&WIDTH=$LARGURA&HEIGHT=$ALTURA" +
             "&BBOX=" + caixa.joinToString(",") { String.format(Locale.US, "%.3f", it) }
         val bruta = try {
-            val c = URL(url).openConnection() as HttpURLConnection
-            try {
-                c.connectTimeout = 10_000; c.readTimeout = 15_000
-                c.setRequestProperty("User-Agent", Http.USER_AGENT)
-                if (c.responseCode != 200 || c.contentType?.startsWith("image/") != true) null
-                else c.inputStream.use { Images.decodeStream("weather/CeuDeVerdade", it) }
-            } finally { c.disconnect() }
+            Http.call(Http.Request(url, connectMs = 10_000, readMs = 15_000, userAgent = Http.USER_AGENT)) { r ->
+                if (r.code != 200 || r.header("Content-Type")?.startsWith("image/") != true) null
+                else r.stream()!!.use { Images.decodeStream("weather/CeuDeVerdade", it) }
+            }
         } catch (e: Exception) { Log.w(TAG, "GIBS: ${e.javaClass.simpleName}"); null }
             // Sem rede: a última que tinha, se for DESTA caixa e de até 6 h (antes: nuvens de outro lugar ou de dias atrás
             // apareciam como "agora").

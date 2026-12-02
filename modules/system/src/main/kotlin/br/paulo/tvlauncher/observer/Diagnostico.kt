@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.observer
 
 import br.paulo.tvlauncher.TvOwner
+import br.paulo.tvlauncher.Http
 import android.app.ActivityManager
 import android.app.ApplicationExitInfo
 import android.content.Context
@@ -15,8 +16,6 @@ import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.network.Dns
 import br.paulo.tvlauncher.network.Rede
 import br.paulo.tvlauncher.txt
-import java.net.HttpURLConnection
-import java.net.URL
 
 /**
  * "Diagnóstico de 1 botão" (04/11/2026): responde de uma vez "por que o app X parou?" sem PC nem logcat.
@@ -62,9 +61,8 @@ object Diagnostico {
         val validado = wifi != null && cm.getNetworkCapabilities(wifi)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true
         val inicio = SystemClock.elapsedRealtime()
         val codigo = try {
-            val c = URL("https://connectivitycheck.gstatic.com/generate_204").openConnection() as HttpURLConnection
-            c.connectTimeout = 5000; c.readTimeout = 5000; c.useCaches = false
-            try { c.responseCode } finally { c.disconnect() }
+            Http.call(Http.Request("https://connectivitycheck.gstatic.com/generate_204", connectMs = 5000, readMs = 5000,
+                userAgent = null, useCaches = false)) { it.code }
         } catch (e: Exception) { -1 }
         val ms = SystemClock.elapsedRealtime() - inicio
         val andro = if (validado) txt(R.string.diag_validou) else txt(R.string.diag_nao_validou)
@@ -117,13 +115,10 @@ object Diagnostico {
     fun servico(ctx: Context): Item {
         var codigo = -1; var corpo: String? = null
         try {
-            val c = java.net.URL(ServicoSofaly.URL).openConnection() as java.net.HttpURLConnection
-            c.connectTimeout = 5_000; c.readTimeout = 5_000
-            c.setRequestProperty("User-Agent", br.paulo.tvlauncher.Http.USER_AGENT)
-            try {
-                codigo = c.responseCode
-                if (codigo == 200) corpo = c.inputStream.use { br.paulo.tvlauncher.Http.readLimited(it, 8_192, cut = true) }?.toString(Charsets.UTF_8)
-            } finally { c.disconnect() }
+            Http.call(Http.Request(ServicoSofaly.URL, connectMs = 5_000, readMs = 5_000)) { r ->
+                codigo = r.code
+                if (codigo == 200) corpo = r.text(8_192, cut = true)
+            }
         } catch (_: Exception) { codigo = -1 }
         val r = ServicoSofaly.ler(codigo, corpo)
         val nomes = mapOf("weather_open" to R.string.diag_sofaly_clima, "podcasts" to R.string.diag_sofaly_podcasts,

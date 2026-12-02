@@ -18,10 +18,19 @@ class HttpTest {
             while (!servidor.isClosed) {
                 val s = runCatching { servidor.accept() }.getOrNull() ?: break
                 s.use { c ->
-                    val linhas = c.getInputStream().bufferedReader().let { r -> generateSequence { r.readLine() }.takeWhile { it.isNotEmpty() }.toList() }
+                    val r = c.getInputStream().bufferedReader()
+                    val linhas = generateSequence { r.readLine() }.takeWhile { it.isNotEmpty() }.toList()
                     val caminho = linhas.first().split(" ")[1]
-                    val agente = linhas.firstOrNull { it.startsWith("User-Agent:", true) }?.substringAfter(":")?.trim()
+                    fun campo(n: String) = linhas.firstOrNull { it.startsWith("$n:", true) }?.substringAfter(":")?.trim()
+                    val agente = campo("User-Agent")
+                    val tamanho = campo("Content-Length")?.toInt() ?: 0
+                    val recebido = String(CharArray(tamanho).also { r.read(it) })
                     val (cab, corpo) = when (caminho) {
+                        "/eco" -> "200 OK" to "${linhas.first().substringBefore(" ")} $recebido ${campo("Content-Type")} ${campo("X-Teste")}".toByteArray()
+                        "/erro" -> "500 Erro" to "detalhe".toByteArray()
+                        "/laco" -> "302 Found\r\nLocation: /laco" to ByteArray(0)
+                        "/fora" -> "302 Found\r\nLocation: http://127.0.0.2:1/ok" to ByteArray(0)
+                        "/igual" -> "304 Not Modified" to ByteArray(0)
                         "/ok" -> "200 OK" to "olá $agente".toByteArray()
                         "/grande" -> "200 OK" to ByteArray(5000) { 'a'.code.toByte() }
                         "/pula" -> "302 Found\r\nLocation: /ok" to ByteArray(0)
@@ -54,6 +63,38 @@ class HttpTest {
     }
 
     @Test fun erroDeRedeSoNoOrNull() = assertNull(Http.getTextOrNull("http://127.0.0.1:9/nada", connectMs = 500))
+
+    @Test fun postComCorpoECabecalhos() {
+        val pedido = Http.Request("$base/eco", method = "POST", body = "oi".toByteArray(), contentType = "text/plain",
+            headers = mapOf("X-Teste" to "sim"))
+        assertEquals("POST oi text/plain sim", Http.call(pedido) { it.text() })
+    }
+
+    @Test fun erroTrazCorpoECodigo() = assertEquals(500 to "detalhe", Http.call(Http.Request("$base/erro")) { it.code to it.text() })
+
+    @Test fun redirecionamentoConferido() {
+        val aceita = Http.Redirects.Checked(3) { it.startsWith(base) }
+        assertEquals("olá ${Http.USER_AGENT}", Http.call(Http.Request("$base/pula", redirects = aceita)) { it.text() })
+        val fora = runCatching { Http.call(Http.Request("$base/fora", redirects = aceita)) { it.code } }.exceptionOrNull()
+        assertEquals("http://127.0.0.2:1/ok", (fora as Http.RedirectRefused).target)
+        val laco = runCatching { Http.call(Http.Request("$base/laco", redirects = aceita)) { it.code } }.exceptionOrNull()
+        assertEquals("redirecionamentos demais", laco?.message)
+        assertEquals(304, Http.call(Http.Request("$base/igual", redirects = aceita)) { it.code })   // 304 volta para quem chamou
+        assertEquals(302, Http.call(Http.Request("$base/pula", redirects = Http.Redirects.None)) { it.code })
+    }
+
+    @Test fun assinaRotaAberta() {
+        val antes = RelaySign.headers
+        RelaySign.headers = { m, caminho, corpo -> mapOf("X-Teste" to "$m$caminho${corpo.size}") }
+        try {
+            assertEquals("POST x text/plain POST/eco1", Http.call(Http.Request("$base/eco", method = "POST", body = "x".toByteArray(), contentType = "text/plain", signRelay = true)) { it.text() })
+        } finally { RelaySign.headers = antes }
+    }
+
+    @Test fun trocaEntreTvs() {
+        assertEquals(200 to "POST {} application/json; charset=utf-8 null", Http.exchange("$base/eco", "{}", 2000, 2000))
+        assertEquals(500 to "detalhe", Http.exchange("$base/erro", null, 2000, 2000))
+    }
 
     @Test fun lerComTeto() {
         val dez = ByteArray(10) { it.toByte() }
