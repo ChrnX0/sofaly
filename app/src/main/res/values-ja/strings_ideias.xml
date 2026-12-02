@@ -53,4 +53,8 @@
     <string name="noite_casa_fim">夜の終わり</string>
     <string name="noite_casa_corpo">おやすみモードと夜間フィルターはこの時間に従います。子どもの就寝時間は別に設定されます。</string>
     <string name="noite_casa_corpo_filtro_proprio">おやすみモードはこの時間に従います。夜間フィルターは独自の時間です。同じ時間にすると再び家の夜に従います。</string>
+    <string name="home_devolver">ホーム画面を Google に戻す</string>
+    <string name="home_retomar">Sofaly をホーム画面にする</string>
+    <string name="home_devolver_det">Sofaly はインストールされたままで、何も消えません。戻すには、Google のホーム画面でそのアイコンを開きます。</string>
+    <string name="dono_desfazer">変わること: Sofaly がホーム画面になり、アプリを非表示にできます。元に戻す方法: 設定 > システム > 「ホーム画面を Google に戻す」（Sofaly はインストールされたまま、Google のホーム画面がすぐ戻ります）。</string>
 </resources>

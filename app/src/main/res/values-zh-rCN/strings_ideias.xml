@@ -53,4 +53,8 @@
     <string name="noite_casa_fim">夜晚结束</string>
     <string name="noite_casa_corpo">勿扰和夜间滤镜都按这个时间。孩子的就寝时间单独设置。</string>
     <string name="noite_casa_corpo_filtro_proprio">勿扰按这个时间。夜间滤镜有自己的时间；设成相同的时间即可重新跟随家里的夜晚。</string>
+    <string name="home_devolver">把主屏幕还给 Google</string>
+    <string name="home_retomar">将 Sofaly 用作主屏幕</string>
+    <string name="home_devolver_det">Sofaly 仍保持安装，不会删除任何内容。在 Google 主屏幕上打开它的图标即可调回。</string>
+    <string name="dono_desfazer">变化：Sofaly 成为主屏幕，并可隐藏应用。撤销方法：设置 > 系统 > “把主屏幕还给 Google”（Sofaly 仍保持安装，Google 主屏幕会立即恢复）。</string>
 </resources>

@@ -53,4 +53,8 @@
     <string name="noite_casa_fim">La noche termina</string>
     <string name="noite_casa_corpo">No molestar y el filtro nocturno siguen este horario. La hora de dormir de los niños tiene el suyo.</string>
     <string name="noite_casa_corpo_filtro_proprio">No molestar sigue este horario. El filtro nocturno tiene horario propio; pon las mismas horas para que vuelva a seguir la noche de la casa.</string>
+    <string name="home_devolver">Devolver la pantalla de inicio a Google</string>
+    <string name="home_retomar">Usar Sofaly como pantalla de inicio</string>
+    <string name="home_devolver_det">Sofaly sigue instalado y no se borra nada. Abre su icono en la pantalla de inicio de Google para recuperarlo.</string>
+    <string name="dono_desfazer">Qué cambia: Sofaly pasa a ser la pantalla de inicio y puede ocultar apps. Cómo deshacerlo: Ajustes > Sistema > «Devolver la pantalla de inicio a Google» (Sofaly sigue instalado y la pantalla de inicio de Google vuelve al instante).</string>
 </resources>

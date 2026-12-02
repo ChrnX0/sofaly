@@ -52,4 +52,8 @@
     <string name="noite_casa_fim">Az éjszaka vége</string>
     <string name="noite_casa_corpo">A Ne zavarjanak és az éjszakai szűrő ezt az időt követi. A gyerekek lefekvési ideje a sajátja marad.</string>
     <string name="noite_casa_corpo_filtro_proprio">A Ne zavarjanak ezt az időt követi. Az éjszakai szűrőnek saját ideje van; állítsa ugyanarra az órákra, hogy újra az otthon éjszakáját kövesse.</string>
+    <string name="home_devolver">A kezdőképernyő visszaadása a Google-nek</string>
+    <string name="home_retomar">A Sofaly használata kezdőképernyőként</string>
+    <string name="home_devolver_det">A Sofaly telepítve marad, semmi nem törlődik. A visszahozásához nyisd meg az ikonját a Google kezdőképernyőjén.</string>
+    <string name="dono_desfazer">Mi változik: a Sofaly lesz a kezdőképernyő, és elrejthet alkalmazásokat. Hogyan vonhatod vissza: Beállítások > Rendszer > „A kezdőképernyő visszaadása a Google-nek” (a Sofaly telepítve marad, és a Google kezdőképernyője azonnal visszatér).</string>
 </resources>
