@@ -33,4 +33,6 @@
     <string name="sh_modo_det">没人使用遥控器时，主屏幕会慢慢变暗，直到很暗。或者启动屏幕保护程序。</string>
     <string name="sh_modo_escurecer">主屏幕慢慢变暗</string>
     <string name="sh_modo_descanso">屏幕保护程序</string>
+    <string name="sh_tocando">屏保上显示正在播放</string>
+    <string name="sh_tocando_det">在时钟下方用小字显示正在播放的歌曲或电台。只在有内容播放时出现。</string>
 </resources>

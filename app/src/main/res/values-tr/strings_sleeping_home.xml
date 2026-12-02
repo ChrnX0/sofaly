@@ -33,4 +33,6 @@
     <string name="sh_modo_det">Kumandayı kimse kullanmazsa ana ekran yavaşça kararır ve çok koyu olur. Ya da ekran koruyucu başlar.</string>
     <string name="sh_modo_escurecer">Ana ekran kararır</string>
     <string name="sh_modo_descanso">Ekran koruyucu</string>
+    <string name="sh_tocando">Ekran koruyucuda şimdi çalıyor</string>
+    <string name="sh_tocando_det">Çalan şarkıyı veya radyoyu saatin altında küçük yazıyla gösterir. Yalnızca bir şey çalarken görünür.</string>
 </resources>

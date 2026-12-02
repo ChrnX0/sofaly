@@ -25,6 +25,7 @@ import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.Agenda
 import br.paulo.tvlauncher.alarm.Despertador
+import br.paulo.tvlauncher.alarm.TocandoAgora
 import br.paulo.tvlauncher.home.MovimentoAdaptativo
 import br.paulo.tvlauncher.image.BakedGradient
 import br.paulo.tvlauncher.home.FundoMeu
@@ -70,6 +71,10 @@ class SleepingHome(private val ctx: Context) {
         /** Prefs "launcher" (entram no backup). */
         const val KEY_ROTATE = "sleeping_rotate_s"
         const val KEY_GLASS = "sleeping_glass"
+        /** "Tocando agora" sob a hora (desligado por padrão): só aparece enquanto toca algo ([TocandoAgora.linhaDescanso]). */
+        const val KEY_NOW_PLAYING = "sleeping_now_playing"
+        /** De quanto em quanto a linha confere o que toca (consulta o sistema, fora da thread da tela). */
+        const val TOCANDO_MS = 20_000L
         val ROTATE_OPTIONS = listOf(15, 30, 60, 0)
         const val ESCURECER_MS = 10 * 60_000L
         const val ESCURECER_ANIM_MS = 6_000L
@@ -116,6 +121,8 @@ class SleepingHome(private val ctx: Context) {
         fun backgroundTheme(ctx: Context): Tema = background(ctx).let { v -> Tema.disponiveis(ctx).firstOrNull { it.name == v } } ?: Tema.atual(ctx)
         fun glass(ctx: Context): Boolean = prefs(ctx).getBoolean(KEY_GLASS, false)
         fun setGlass(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean(KEY_GLASS, v).apply()
+        fun nowPlaying(ctx: Context): Boolean = prefs(ctx).getBoolean(KEY_NOW_PLAYING, false)
+        fun setNowPlaying(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean(KEY_NOW_PLAYING, v).apply()
         private fun prefs(ctx: Context) = ctx.getSharedPreferences(Prefs.LAUNCHER, Context.MODE_PRIVATE)
 
         /** O que uma tecla faz no descanso. Pura (SleepingHomeTest). */
@@ -147,6 +154,12 @@ class SleepingHome(private val ctx: Context) {
     private val leve: Typeface = Typeface.create("sans-serif-light", Typeface.NORMAL)
     private val lugar = TextView(ctx).apply {
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f); setTextColor(br.paulo.tvlauncher.home.COR_DICA_DESCANSO); typeface = leve; visibility = View.GONE; maxLines = 1
+        setShadowLayer(10 * ctx.resources.displayMetrics.density, 0f, ctx.resources.displayMetrics.density, 0x59000000)
+    }
+    /** "Tocando agora": mesma letra e sombra da dica sob a data; some (GONE) quando a opção está desligada ou nada toca. */
+    private val tocando = TextView(ctx).apply {
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f); setTextColor(br.paulo.tvlauncher.home.COR_DICA_DESCANSO); typeface = leve
+        visibility = View.GONE; maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END; maxWidth = (360 * ctx.resources.displayMetrics.density).toInt()
         setShadowLayer(10 * ctx.resources.displayMetrics.density, 0f, ctx.resources.displayMetrics.density, 0x59000000)
     }
     private val faixa = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
@@ -222,6 +235,7 @@ class SleepingHome(private val ctx: Context) {
                 tamanho(this, 20f); setTextColor(Estilo.TEXTO); typeface = leve; sombra(this)
             }, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(4) })
             addView(lugar, LinearLayout.LayoutParams(-2, -2))
+            addView(tocando, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(2) })
             hora.extra?.let { addView(it, LinearLayout.LayoutParams(hora.larguraExtra(), -2).apply { topMargin = dp(12) }) }
         }, LinearLayout.LayoutParams(-2, -2))
         topo.addView(View(ctx).apply { setBackgroundColor(0x8CFFFFFF.toInt()) },
@@ -269,6 +283,7 @@ class SleepingHome(private val ctx: Context) {
         ui.postDelayed(escurecer, ESCURECER_MS)
         ui.postDelayed(deslocar, DESLOCAR_MS)
         ui.postDelayed(atualizar, ATUALIZAR_MS)
+        if (nowPlaying(ctx)) ui.post(conferirTocando)
         if (fundoVivo is br.paulo.tvlauncher.home.FundoVivo) ui.postDelayed(ceuAnda, CEU_ANDA_MS)
         return raiz
     }
@@ -692,6 +707,19 @@ class SleepingHome(private val ctx: Context) {
             val dy = intArrayOf(-1, -1, 0, 1, 1, 1, 0, -1)[passo] * dp(6)
             camadaInfo.animate().translationX(dx.toFloat()).translationY(dy.toFloat()).setDuration(2000).withLayer().start()
             ui.postDelayed(this, DESLOCAR_MS)
+        }
+    }
+
+    /** Pergunta ao sistema o que toca (fora da thread da tela) e mostra ou esconde a linha. Só roda com a opção ligada. */
+    private val conferirTocando = object : Runnable {
+        override fun run() {
+            if (solto) return
+            Fundo.rodar("descanso-tocando") {
+                val p = runCatching { br.paulo.tvlauncher.TocandoAgoraTv.paraHome(ctx) }.getOrNull()
+                val linha = TocandoAgora.linhaDescanso(true, p?.titulo.orEmpty(), p?.subtitulo.orEmpty(), p?.tocando == true)
+                ui.post { if (!solto) { tocando.text = linha ?: ""; tocando.visibility = if (linha == null) View.GONE else View.VISIBLE } }
+            }
+            ui.postDelayed(this, TOCANDO_MS)
         }
     }
 

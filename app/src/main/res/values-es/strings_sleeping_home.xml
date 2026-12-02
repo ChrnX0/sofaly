@@ -33,4 +33,6 @@
     <string name="sh_modo_det">Si nadie usa el control, el propio inicio se oscurece despacio hasta quedar muy oscuro. O entra el protector de pantalla.</string>
     <string name="sh_modo_escurecer">El inicio se oscurece</string>
     <string name="sh_modo_descanso">Protector de pantalla</string>
+    <string name="sh_tocando">Reproduciendo ahora en el descanso</string>
+    <string name="sh_tocando_det">Muestra la canción o la radio que suena, en letra pequeña bajo la hora. Solo aparece mientras suena algo.</string>
 </resources>
