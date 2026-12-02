@@ -2186,7 +2186,7 @@ traduzirPainelCom({T:{
 "sem pen drive":"nincs USB-meghajtó",
 "sem shell":"nincs shell",
 "só letras, números, espaço e . , @ _ - (até 100)":"csak betűk, számok, szóköz és . , @ _ - (legfeljebb 100)",
-"texto inválido (até 100 caracteres, sem emoji nem quebra de linha)":"érvénytelen szöveg (legfeljebb 100 karakter, emoji és sortörés nélkül)",
+"texto inválido (até 500 caracteres, sem emoji nem quebra de linha)":"érvénytelen szöveg (legfeljebb 500 karakter, emoji és sortörés nélkül)",
 "só vídeo ou música tocam na TV; foto vai como recado":"a TV-n csak videó vagy zene játszható le; a fotó jegyzetként megy",
 "tamanho de APK inválido":"érvénytelen APK-méret",
 "testador de teclas armado por 2 min":"gombteszt élesítve 2 percre",

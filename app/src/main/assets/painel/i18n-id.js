@@ -2186,7 +2186,7 @@ traduzirPainelCom({T:{
 "sem pen drive":"tidak ada flashdisk",
 "sem shell":"tidak ada shell",
 "só letras, números, espaço e . , @ _ - (até 100)":"hanya huruf, angka, spasi, dan . , @ _ - (maks. 100)",
-"texto inválido (até 100 caracteres, sem emoji nem quebra de linha)":"teks tidak valid (maksimal 100 karakter, tanpa emoji atau baris baru)",
+"texto inválido (até 500 caracteres, sem emoji nem quebra de linha)":"teks tidak valid (maksimal 500 karakter, tanpa emoji atau baris baru)",
 "só vídeo ou música tocam na TV; foto vai como recado":"hanya video atau musik yang diputar di TV; foto dikirim sebagai catatan",
 "tamanho de APK inválido":"ukuran APK tidak valid",
 "testador de teclas armado por 2 min":"penguji tombol aktif selama 2 mnt",
