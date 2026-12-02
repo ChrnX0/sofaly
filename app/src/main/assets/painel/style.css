@@ -603,7 +603,8 @@ input[type=file] { font-size: 17px; }  /* < 16px o iPhone dá zoom ao tocar */
 .teclas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 420px; }
 /* Células de 1/3 da largura: rótulo longo em outra língua ("Uruchom ponownie telewizor") quebra a linha em vez de
    sair da célula e da página (achado do teste no navegador, elevação 18.4). */
-.teclas > button { white-space: normal; text-align: center; line-height: 1.2; padding-inline: 8px; overflow-wrap: anywhere; }
+/* hyphens: palavra longa ("Ruhezustand") quebra com hífen no lugar certo; anywhere fica só de último recurso. */
+.teclas > button { white-space: normal; text-align: center; line-height: 1.2; padding-inline: 6px; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
 .touchpad { width: 100%; max-width: 420px; height: 150px; border-radius: var(--raio); border: 1px dashed var(--borda-forte);
   background: var(--superficie); display: grid; place-items: center;
   color: var(--texto-fraco); font-size: 15px; text-align: center; padding: 12px; touch-action: none; user-select: none; cursor: grab; }

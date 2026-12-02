@@ -110,6 +110,7 @@ object BackupCompleto {
         "weather_scene",   // cena do fundo "Com o tempo" (StripBackground.PREFS_SCENE): relógio monotônico desta TV e deste boot
         "ceu",   // cache do TLE da Estação Espacial (protetor com tempo): renovado a cada 12 h, de outro aparelho não vale
         "compatibilidade",   // medidas do "acordar" deste aparelho (CompatibilidadeTv): de outro aparelho não valem
+        "player_exits",   // PlayerExits: a hora da última saída do :player lida NESTE aparelho (ApplicationExitInfo)
         "qualidade_tv",   // TV ao vivo: banda, travadas e resolução real medidas NESTA rede e neste aparelho (QualidadeTv)
         "observer",   // Observador (20/11/2026): leituras, registro e recados DESTA TV; de outro aparelho não dizem nada (o que a Sofy aprende da casa mora em "sofy_learning", que vai)
         "app_storage",   // pen drive (20/11/2026): volume adotado, apps movidos e velocidade medida são DESTE pen drive nesta TV

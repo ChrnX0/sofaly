@@ -48,7 +48,7 @@ object ConfirmacoesTv {
 
     // ---------------------------------------------------------------- perguntar na TV
 
-    private class Pergunta(val titulo: String, val oQue: String, val quem: String) {
+    private class Pergunta(val titulo: String, val oQue: String, val quem: String, val soControle: Boolean = false) {
         val id = proximoId.incrementAndGet()
         val pronto = CountDownLatch(1)
         @Volatile var sim = false
@@ -78,10 +78,12 @@ object ConfirmacoesTv {
     /**
      * Pergunta na TV sem passar pelas regras (nem "Liberar tudo" responde por ela): para o que SEMPRE precisa de
      * alguém na frente da TV, como um computador novo pedindo os arquivos (MtpNaRede). Bloqueia até 60 s.
+     * [soControle] (02/12/2026, lending-F1): "Permitir" só vale com uma tecla de controle de verdade (CuidarDeLonge.
+     * teclaDeGente/aparelhoDeAntes): tecla injetada pelo shell ou clique de acessibilidade não aprovam.
      */
-    fun perguntarSempre(ctx: Context, titulo: String, oQue: String, quem: String): Boolean {
+    fun perguntarSempre(ctx: Context, titulo: String, oQue: String, quem: String, soControle: Boolean = false): Boolean {
         val app = ctx.applicationContext
-        val p = Pergunta(titulo, if (oQue.length <= 300) oQue else oQue.take(290) + " … [cortado]", quem.take(80))
+        val p = Pergunta(titulo, if (oQue.length <= 300) oQue else oQue.take(290) + " … [cortado]", quem.take(80), soControle)
         synchronized(this) {
             if (aberta != null) { registrar(app, quem, oQue, "negado: outra pergunta na tela"); return false }
             aberta = p
@@ -106,6 +108,9 @@ object ConfirmacoesTv {
 
     /** Para a PerguntaTvActivity. O título sai no idioma da TV (os textos de Confirmacoes.kt ficam para a IA). */
     fun atual(): Triple<String, String, String>? = aberta?.let { Triple(it.titulo, it.oQue, it.quem) }
+
+    /** A pergunta aberta só aceita "Permitir" por tecla física do controle? */
+    fun atualSoControle(): Boolean = aberta?.soControle == true
 
     /** O número da pergunta aberta: a tela responde só a ELA (uma tela velha não responde pela pergunta seguinte). */
     fun atualId(): Long? = aberta?.id

@@ -31,6 +31,7 @@
     <string name="grv_mais_1h">1 घंटा और रिकॉर्ड करें</string>
     <string name="grv_parar_ate">रिकॉर्डिंग रोकें (%1$s तक)</string>
     <string name="grv_comecando">रिकॉर्डिंग शुरू हो रही है…</string>
+    <string name="grv_comecou">%1$s तक रिकॉर्ड हो रहा है।</string>
     <string name="grv_nao_comecou">रिकॉर्डिंग शुरू नहीं हुई। USB ड्राइव या नेटवर्क फ़ोल्डर जाँचें।</string>
     <string name="grv_agendar">रिकॉर्ड करें (%1$s – %2$s)</string>
     <string name="grv_agendar_semana">हर हफ़्ते रिकॉर्ड करें</string>

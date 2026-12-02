@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Campo de texto do controle (ControleActivity): com id o Android guarda o que foi digitado quando a tela é
+         recriada (caça 02/12/2026). -->
+    <item name="controle_campo" type="id" />
+</resources>

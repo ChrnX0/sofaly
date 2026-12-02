@@ -71,6 +71,9 @@ object ShizukuEmbutido {
     /** O servidor responde agora (o launcher, como gerente, tem o binder dele)? */
     fun rodando(): Boolean = try { Shizuku.pingBinder() } catch (_: Throwable) { false }
 
+    /** O adb ainda é só do dono (nenhum app recebe o shell agora nem pode receber)? Ver RegrasEmprestimo.adbSoDoDono. */
+    fun adbSoDoDono(ctx: Context): Boolean = RegrasEmprestimo.adbSoDoDono(parado(ctx), rodando())
+
     /** Texto curto para o adb (ESTADO) e o painel. */
     fun estado(ctx: Context): String = when {
         rodando() -> "rodando uid=${Shizuku.getUid()} versao=${Shizuku.getVersion()} modo=${modo(ctx)}"

@@ -31,6 +31,7 @@
     <string name="grv_mais_1h">บันทึกอีก 1 ชั่วโมง</string>
     <string name="grv_parar_ate">หยุดบันทึก (จนถึง %1$s)</string>
     <string name="grv_comecando">กำลังเริ่มบันทึก…</string>
+    <string name="grv_comecou">กำลังบันทึกจนถึง %1$s</string>
     <string name="grv_nao_comecou">การบันทึกไม่เริ่ม ตรวจสอบไดรฟ์ USB หรือโฟลเดอร์ในเครือข่าย</string>
     <string name="grv_agendar">บันทึก (%1$s – %2$s)</string>
     <string name="grv_agendar_semana">บันทึกทุกสัปดาห์</string>

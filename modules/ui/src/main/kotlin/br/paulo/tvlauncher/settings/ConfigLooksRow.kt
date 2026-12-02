@@ -45,7 +45,7 @@ internal fun ConfigLauncherActivity.linhaVisuaisProntos(c: LinearLayout) {
         }
         for (l in HomeLooks.Look.entries) {
             val v = cartaoVisual(l, l == atual) {
-                if (fotoVisuais == null) fotoVisuais = HomeLooks.foto(this)
+                fotoVisuais = HomeLooks.fotoAntesDe(this, fotoVisuais)   // perfil trocado no meio: o foco dele entra na foto
                 HomeLooks.aplicar(this, l)
                 montar(l)
             }

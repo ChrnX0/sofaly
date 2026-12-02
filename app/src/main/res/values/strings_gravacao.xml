@@ -31,6 +31,7 @@
     <string name="grv_mais_1h">Record 1 more hour</string>
     <string name="grv_parar_ate">Stop recording (until %1$s)</string>
     <string name="grv_comecando">Starting to record…</string>
+    <string name="grv_comecou">Recording until %1$s.</string>
     <string name="grv_nao_comecou">The recording did not start. Check the USB drive or the network folder.</string>
     <string name="grv_agendar">Record (%1$s – %2$s)</string>
     <string name="grv_agendar_semana">Record every week</string>

@@ -37,7 +37,8 @@ on:
   # (ready_for_review), em cada push depois disso, e no push para a main (o merge confere a main de verdade; não publica).
   # Rascunho que precisa do teste pesado: etiqueta "run-ci" no PR (roda a cada push enquanto ela estiver lá) ou
   # Actions > "Build e Release" > Run workflow na branch (fora da main só compila e testa; nunca publica).
-  # Mudança só de texto (docs/, *.md, website/) não roda. res/values*.xml é código: roda.
+  # Mudança só de texto (docs/, *.md, website/) não roda, salvo os arquivos que algum teste lê (lista abaixo).
+  # res/values*.xml é código: roda.
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, labeled]
     paths:
@@ -57,6 +58,14 @@ on:
       - 'website/content/en.json'
       - 'website/content/home/en.json'
       - 'website/home/build_home.py'
+      # ...e os testes JVM que conferem o app contra estes arquivos também (SofyFleetTest/PrivacyMatchesCodeTest leem
+      # server/api/src, BrandIconColorsTest lê website/assets, BrandNamesTest lê README.md e website/*.html|json).
+      # Sem eles, uma mudança só aí entrava verde e o teste ficava vermelho no próximo Release (02/12/2026).
+      - 'server/api/src/**'
+      - 'website/assets/**'
+      - 'website/**/*.html'
+      - 'website/**/*.json'
+      - 'README.md'
   push:
     branches: [main]
     paths:   # a mesma lista do pull_request
@@ -75,6 +84,11 @@ on:
       - 'website/content/en.json'
       - 'website/content/home/en.json'
       - 'website/home/build_home.py'
+      - 'server/api/src/**'
+      - 'website/assets/**'
+      - 'website/**/*.html'
+      - 'website/**/*.json'
+      - 'README.md'
   workflow_dispatch:   # publicar: rodar à mão na main (ver o topo)
     inputs:
       canal:
@@ -110,11 +124,18 @@ jobs:
     # Rascunho não roda (ver "on:"), salvo com a etiqueta run-ci. Etiqueta qualquer outra não dispara nada.
     # Repo PÚBLICO (Actions grátis): roda tudo, sem trava (Paulo, 25/11/2026). A trava do rascunho só liga sozinha
     # quando o repo fica privado (Actions cobrado).
+    # Mesmo commit duas vezes = minutos jogados fora (02/12/2026, ~900 min em 2 dias só aqui): "ready_for_review" e
+    # "labeled" não trazem código novo. Público: o rascunho já rodou em cada push, então os dois são pulados. Privado:
+    # "ready_for_review" só roda se o rascunho NÃO tinha run-ci (senão já rodou); "labeled" só com run-ci. Execução
+    # pulada não gasta minuto e conta como verde no PR.
     if: >-
       github.event_name != 'pull_request' ||
-      !github.event.repository.private ||
-      (github.event.action != 'labeled' || github.event.label.name == 'run-ci') &&
-      (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'run-ci'))
+      (!github.event.repository.private &&
+        github.event.action != 'ready_for_review' && github.event.action != 'labeled') ||
+      (github.event.repository.private &&
+        (github.event.action != 'labeled' || github.event.label.name == 'run-ci') &&
+        (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'run-ci')) &&
+        (github.event.action != 'ready_for_review' || !contains(github.event.pull_request.labels.*.name, 'run-ci')))
     concurrency:
       group: ${{ github.event_name == 'workflow_dispatch' && format('build-{0}', github.run_id) || format('ci-{0}', github.ref) }}
       cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
@@ -197,7 +218,10 @@ jobs:
       - name: Testes JVM
         run: |
           chmod +x gradlew
-          ./gradlew :app:testReleaseUnitTest :core:testReleaseUnitTest --no-daemon --stacktrace   # :core = refatoração G
+          # Plugin/dependência não resolvida tenta de novo com --refresh-dependencies (scripts/gradle-retry.sh, 02/12/2026);
+          # num "commit=" antigo sem o script, o gradlew direto.
+          gradlew=./gradlew; [ -f scripts/gradle-retry.sh ] && gradlew="bash scripts/gradle-retry.sh"
+          $gradlew :app:testReleaseUnitTest :core:testReleaseUnitTest --no-daemon --stacktrace   # :core = refatoração G
 
       - name: Compilar o release
         env:
@@ -216,6 +240,7 @@ jobs:
           PONTE: ${{ github.event_name == 'workflow_dispatch' && inputs.bridge || false }}
         run: |
           chmod +x gradlew
+          gradlew=./gradlew; [ -f scripts/gradle-retry.sh ] && gradlew="bash scripts/gradle-retry.sh"   # ver o passo "Testes JVM"
           # Ideia 101: o app de celular sai junto (mesma chave). Num "commit=" antigo sem a pasta celular/, só o launcher.
           if [ -d celular ]; then CEL=":celular:testReleaseUnitTest :celular:assembleRelease"; else CEL=""; fi
           # Um versionCode só para o app e a ponte (19/11/2026): a ponte reconhece o app novo do MESMO Release pela tag.
@@ -226,12 +251,12 @@ jobs:
           # Ponte (pacote antigo br.paulo.tvlauncher), só com bridge=true: passa o Device Owner e os ajustes da TV para o
           # app novo (PackageMigration.kt). Compila antes, porque o app novo usa a mesma pasta de saída.
           if [ "$PONTE" = "true" ]; then
-            ./gradlew :app:assembleRelease -Plegacy -PversionCode=$CODIGO --no-daemon --stacktrace
+            $gradlew :app:assembleRelease -Plegacy -PversionCode=$CODIGO --no-daemon --stacktrace
             cp "$SAIDA/app-armeabi-v7a-release.apk" publicar/one-tv-launcher.apk
             cp "$SAIDA/app-arm64-v8a-release.apk" publicar/one-tv-launcher-arm64.apk
           fi
           # O app: tv.sofaly.launcher (decisão do Paulo, 19/11/2026: nenhum pacote público com o nome dele).
-          ./gradlew :app:assembleRelease $CEL -PversionCode=$CODIGO --no-daemon --stacktrace
+          $gradlew :app:assembleRelease $CEL -PversionCode=$CODIGO --no-daemon --stacktrace
           cp "$SAIDA/app-armeabi-v7a-release.apk" publicar/sofaly-launcher.apk
           cp "$SAIDA/app-arm64-v8a-release.apk" publicar/sofaly-launcher-arm64.apk
           # Refatoração G (27/11/2026): o mesmo app como base + partes sob demanda (tradutor e túnel), com o MESMO
@@ -239,7 +264,7 @@ jobs:
           # no canal de teste atualizam por partes (PartsInstall.enabled); as outras e o site seguem no APK cheio.
           # Num "commit=" anterior às partes (sem features/), pula.
           if [ -d features ]; then
-            ./gradlew :app:buildPartApks -Psplits -PversionCode=$CODIGO --no-daemon --stacktrace
+            $gradlew :app:buildPartApks -Psplits -PversionCode=$CODIGO --no-daemon --stacktrace
             python3 scripts/check-parts.py app/build/outputs/parts "$CODIGO"
             python3 scripts/parts-publish.py app/build/outputs/parts "$CODIGO" publicar
           fi

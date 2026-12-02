@@ -384,14 +384,30 @@ object ChecagensPainel {
     fun pastaPadraoTopo(relativo: String): Boolean = !relativo.contains('/') && relativo.lowercase() in PASTAS_PADRAO
 
     /**
-     * Um nome de arquivo ou pasta (um pedaço só do caminho). Barra o que permitiria sair da pasta ("..", barra),
-     * caracteres de controle (quebram listagem e cabeçalho) e nomes enormes.
+     * Um nome NOVO de arquivo ou pasta (criar, enviar, renomear). Além de [nomeExistenteValido], só o que o XML 1.0
+     * aceita: U+FFFE, U+FFFF e metade solta de par substituto quebravam a listagem inteira da pasta na unidade de rede
+     * (WebDAV, 02/12/2026), então ninguém cria um nome assim por aqui.
      */
-    fun nomeArquivoValido(nome: String?): Boolean {
+    fun nomeArquivoValido(nome: String?): Boolean =
+        nomeExistenteValido(nome) && nome!!.codePoints().allMatch { DavLogica.xmlAceita(it) }
+
+    /**
+     * Um nome de arquivo ou pasta que JÁ pode estar no disco (um pedaço só do caminho): listar, abrir, apagar. Barra o
+     * que permitiria sair da pasta ("..", barra), caracteres de controle (quebram listagem e cabeçalho) e nomes enormes.
+     * Não usa a regra do XML (revisor 02/12/2026): um arquivo com U+FFFF no nome, vindo de outro app ou de um pendrive,
+     * sumia do painel e do MTP e não havia como apagá-lo nem renomeá-lo sem ser na própria TV.
+     */
+    fun nomeExistenteValido(nome: String?): Boolean {
         if (nome.isNullOrEmpty() || nome.length > 200 || nome == "." || nome == "..") return false
         if (nome.trim().isEmpty()) return false
         return nome.none { it == '/' || it == '\\' || it.code < 0x20 || it.code == 0x7f }
     }
+
+    /**
+     * [nome] tem metade solta de par substituto? Em UTF-8 ela vira "?" e o nome que volta do navegador apontaria OUTRO
+     * arquivo ("a?b"): o painel (JSON) não mostra esses; o MTP mostra, porque fala UTF-16 e pede pelo número do objeto.
+     */
+    fun metadeSolta(nome: String): Boolean = nome.codePoints().anyMatch { it in 0xD800..0xDFFF }
 
     /**
      * Caminho relativo à memória interna ("" = a raiz; "Download/Filmes"). Cada pedaço tem de ser um nome válido, e o
@@ -402,7 +418,9 @@ object ChecagensPainel {
         if (rel == null || rel.length > 1000) return false
         if (rel.isEmpty()) return true
         val partes = rel.split('/')
-        if (partes.any { !nomeArquivoValido(it) }) return false
+        // Regra de quem já existe: chegar a um arquivo antigo de nome estranho para abrir ou apagar. Quem cria confere o
+        // nome novo com nomeArquivoValido (PainelArquivos.resolver com deveExistir=false, receber, criarPasta, mover).
+        if (partes.any { !nomeExistenteValido(it) }) return false
         return partes[0].lowercase() !in PASTAS_FECHADAS
     }
 

@@ -31,6 +31,7 @@
     <string name="grv_mais_1h">Spela in 1 timme till</string>
     <string name="grv_parar_ate">Stoppa inspelningen (till %1$s)</string>
     <string name="grv_comecando">Börjar spela in…</string>
+    <string name="grv_comecou">Spelar in till %1$s.</string>
     <string name="grv_nao_comecou">Inspelningen startade inte. Kontrollera USB-minnet eller nätverksmappen.</string>
     <string name="grv_agendar">Spela in (%1$s – %2$s)</string>
     <string name="grv_agendar_semana">Spela in varje vecka</string>

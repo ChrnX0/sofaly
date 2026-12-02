@@ -106,7 +106,7 @@ internal fun MainActivity.vigiarTela() {
         override fun onReceive(ctx: android.content.Context, i: Intent) {
             val agora = android.os.SystemClock.elapsedRealtime()
             when (i.action) {
-                Intent.ACTION_SCREEN_OFF -> { apagouEm = agora; sairAmbiente(animar = false); TravaCartaoTv.telaApagou() }
+                Intent.ACTION_SCREEN_OFF -> { apagouEm = agora; sairAmbiente(animar = false); TravaCartaoTv.telaApagou(); trancarEscondidos() }
                 Intent.ACTION_SCREEN_ON -> {
                     acendeuEm = agora
                     dormiuMs = if (apagouEm > 0) agora - apagouEm else 0L

@@ -31,6 +31,7 @@
     <string name="grv_mais_1h">Nagraj jeszcze 1 godzinę</string>
     <string name="grv_parar_ate">Zatrzymaj nagrywanie (do %1$s)</string>
     <string name="grv_comecando">Rozpoczynanie nagrywania…</string>
+    <string name="grv_comecou">Nagrywanie do %1$s.</string>
     <string name="grv_nao_comecou">Nagrywanie się nie rozpoczęło. Sprawdź pendrive lub folder sieciowy.</string>
     <string name="grv_agendar">Nagraj (%1$s – %2$s)</string>
     <string name="grv_agendar_semana">Nagrywaj co tydzień</string>

@@ -33,4 +33,6 @@
     <string name="sh_modo_det">Se nessuno usa il telecomando, la home si scurisce piano fino a diventare molto scura. Oppure parte il salvaschermo.</string>
     <string name="sh_modo_escurecer">La home si scurisce</string>
     <string name="sh_modo_descanso">Salvaschermo</string>
+    <string name="sh_tocando">In riproduzione nel salvaschermo</string>
+    <string name="sh_tocando_det">Mostra il brano o la radio in corso, in piccolo sotto l\'ora. Compare solo mentre qualcosa suona.</string>
 </resources>

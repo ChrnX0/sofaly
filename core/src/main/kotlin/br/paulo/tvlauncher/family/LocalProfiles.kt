@@ -229,6 +229,7 @@ object LocalProfiles {
         conhecidos.playerKeys.filter { catalogo.matches(it) }.sorted().forEach { alvos += Target.RemoveKey(PLAYER_PREFS, it) }
         alvos += Target.RemoveKey(EXTRAS_PREFS, "startup_app@$id")
         alvos += Target.RemoveKey(EXTRAS_PREFS, br.paulo.tvlauncher.settings.SystemLook.chaveDoPerfil(chave))   // o tema do perfil
+        alvos += Target.RemoveKey(EXTRAS_PREFS, br.paulo.tvlauncher.settings.FocusStyle.chaveDoPerfil(chave))   // o foco do perfil (caça 02/12/2026)
         alvos += Target.RemoveFromSet(LAUNCHER_PREFS, "perfis_crianca", chave)
         alvos += Target.RemoveKey(NAMES_PREFS, id)
         alvos += Target.RemoveKey(NAMES_PREFS, "manual|$id")

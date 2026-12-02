@@ -31,6 +31,7 @@
     <string name="grv_mais_1h">Записати ще 1 годину</string>
     <string name="grv_parar_ate">Зупинити запис (до %1$s)</string>
     <string name="grv_comecando">Початок запису…</string>
+    <string name="grv_comecou">Запис до %1$s.</string>
     <string name="grv_nao_comecou">Запис не почався. Перевірте USB-накопичувач або мережеву папку.</string>
     <string name="grv_agendar">Записати (%1$s – %2$s)</string>
     <string name="grv_agendar_semana">Записувати щотижня</string>

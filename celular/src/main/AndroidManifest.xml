@@ -42,7 +42,10 @@
         <!-- Controle nativo (estudo global 20/11, ideia 14): abre direto ao tocar numa TV pareada pelo QR. -->
         <activity android:name=".EnviarActivity" android:exported="false"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode" />
+        <!-- Girar não recria o controle (caça 02/12/2026): a pergunta "Usar fora de casa" com o PIN ficava na tela
+             destruída. uiMode fica de fora: o tema claro/escuro do celular ainda recria a tela com as cores novas. -->
         <activity android:name=".ControleActivity" android:exported="false" android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".AppsActivity" android:exported="false"
             android:windowSoftInputMode="adjustResize" />

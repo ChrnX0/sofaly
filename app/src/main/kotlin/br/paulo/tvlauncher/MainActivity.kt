@@ -78,6 +78,7 @@ import br.paulo.tvlauncher.home.abrirPasta
 import br.paulo.tvlauncher.home.novaPasta
 import br.paulo.tvlauncher.home.menuPasta
 import br.paulo.tvlauncher.home.montarTodos
+import br.paulo.tvlauncher.home.trancarEscondidos
 import br.paulo.tvlauncher.home.aplicarIlha
 import br.paulo.tvlauncher.home.arteDoItem
 import br.paulo.tvlauncher.home.vitrineDoItem
@@ -748,6 +749,8 @@ class MainActivity : Activity() {
         super.onStop()
         parada = true
         desligarPrevia()   // coberta por uma tela opaca: a prévia não serve, o onResume confere na volta
+        // Escondidos liberados pelo PIN trancam ao sair da HOME (no onStop, não no onPause: a caixa do PIN não tranca) (caça 02/12/2026).
+        trancarEscondidos()
         // HOME fora da tela: o aviso UI_HIDDEN que o Android nunca manda a este processo (GpuTrim, etapa 4b da G).
         if (!isChangingConfigurations) br.paulo.tvlauncher.home.GpuTrim.soltar(Memoria.GPU_HOME_ESCONDIDA, "home parada")
     }
@@ -1385,8 +1388,11 @@ class MainActivity : Activity() {
             val carga = HomeAppLoader.load(this)   // cacheApps é compartilhado com a fila de uma HOME recriada: ConcurrentHashMap
             val todos = carga.apps
             // APK novo: a capa e o ícone da cruz guardados podem ser a arte antiga (home-6); app desinstalado sai também.
-            for (p in carga.staleArt) { capas.remove(p); iconeCruzApp.remove(p) }
-            capas.keys.retainAll(todos.map { it.pacote }.toSet())
+            // O banner da grade Todos os apps também (caça 02/12/2026): o loadBanner dela lê bannersTodos antes das capas.
+            for (p in carga.staleArt) { capas.remove(p); iconeCruzApp.remove(p); bannersTodos.remove(p) }
+            val pacotes = todos.map { it.pacote }.toSet()
+            capas.keys.retainAll(pacotes)
+            bannersTodos.keys.retainAll(pacotes)
             jogosNaTv = carga.gamesOnTv   // a frase do card Jogos (resumoJogos) e da coluna Jogar
             val doJogos = todos.filter { JogosTv.ehJogo(this, it.pacote) }
             // Uso recente também aqui fora (04/11/2026): antes rodava na thread da tela.
@@ -1405,10 +1411,14 @@ class MainActivity : Activity() {
             catch (_: java.util.concurrent.RejectedExecutionException) { runCatching { guardarNoDisco(todos, uso) } }
             ui.post {
                 if (isDestroyed) return@post
+                val mudou = carga.staleArt.isNotEmpty() || instalados.map { it.pacote } != todos.map { it.pacote }
                 instalados = todos
                 ultimoUso = uso   // reorganizar() reaproveita este mapa até a próxima volta à HOME
                 visiveis = HomeAppLoader.visible(this, instalados, ultimoUso)
                 atualizarCruz()
+                // Grade Todos os apps aberta e a lista mudou (desinstalado, congelado, instalado): redesenha com a lista nova.
+                // Antes o card do app removido ficava na grade até reabri-la (caça 02/12/2026).
+                if (todosAbertos && mudou) montarTodos((currentFocus?.tag as? AllAppsScreen.Card)?.pkg)
                 // Medir para não deixar crescer: a thread da tela também atende as teclas do controle.
                 val desenhou = android.os.SystemClock.elapsedRealtime() - t1
                 android.util.Log.i("TvLauncher.Apps", "preencherApps: carregar=${t1 - t0} ms (fora da tela), desenhar=$desenhou ms")

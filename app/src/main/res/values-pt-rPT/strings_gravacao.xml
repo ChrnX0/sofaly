@@ -31,6 +31,7 @@
     <string name="grv_mais_1h">Gravar mais 1 hora</string>
     <string name="grv_parar_ate">Parar gravação (até %1$s)</string>
     <string name="grv_comecando">A começar a gravar…</string>
+    <string name="grv_comecou">A gravar até às %1$s.</string>
     <string name="grv_nao_comecou">A gravação não começou. Confira o pendrive ou a pasta da rede.</string>
     <string name="grv_agendar">Gravar (%1$s – %2$s)</string>
     <string name="grv_agendar_semana">Gravar toda semana</string>

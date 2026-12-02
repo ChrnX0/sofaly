@@ -75,6 +75,16 @@ internal fun MainActivity.fecharTodos() {
     c.requestFocus()
 }
 
+/**
+ * Tranca de novo os escondidos: o PIN vale só enquanto se está na grade. Antes ficavam abertos até fechar a grade, mesmo
+ * depois de abrir um app ou a tela apagar (caça 02/12/2026). Quem chama: onStop da HOME e a tela apagando, como o TravaCartaoTv.
+ */
+internal fun MainActivity.trancarEscondidos() {
+    if (!escondidosLiberados) return
+    escondidosLiberados = false
+    if (todosAbertos) montarTodos(null)
+}
+
 internal fun MainActivity.lerDadosTodos(foco: String?) {
     Fundo.rodar("TodosApps") {
         val pm = packageManager

@@ -60,6 +60,9 @@ object PainelArquivos {
     fun resolver(rel: String?, deveExistir: Boolean = true, base: File = raiz()): File {
         val limpo = (rel ?: "").trim('/')
         if (!ChecagensPainel.caminhoRelativoValido(limpo)) throw Erro(400, "caminho inválido")
+        // Para criar (WebDAV PUT, MKCOL, LOCK, destino de MOVE/COPY), o nome novo segue a regra estrita (sem U+FFFF etc.).
+        if (!deveExistir && limpo.isNotEmpty() && !ChecagensPainel.nomeArquivoValido(limpo.substringAfterLast('/')))
+            throw Erro(400, "nome de arquivo inválido")
         val raiz = base.canonicalFile   // [base]: a memória interna ou, na unidade de rede, um pendrive (MtpArmazem)
         val f = if (limpo.isEmpty()) raiz else File(raiz, limpo)
         // canonicalPath resolve links simbólicos: um link dentro de Download apontando para fora não passa.
@@ -80,7 +83,8 @@ object PainelArquivos {
         val naRaiz = relativo(pasta).isEmpty()
         val itens = (pasta.listFiles() ?: throw Erro(403, "o Android não deixou ler esta pasta"))
             .filter { !(naRaiz && it.name.lowercase() in ChecagensPainel.PASTAS_FECHADAS) }
-            .filter { ChecagensPainel.nomeArquivoValido(it.name) }
+            // Nome antigo estranho (U+FFFF...) aparece para poder ser apagado; metade solta de par não volta igual em UTF-8.
+            .filter { ChecagensPainel.nomeExistenteValido(it.name) && !ChecagensPainel.metadeSolta(it.name) }
             .sortedWith(compareBy<File>({ !it.isDirectory }, { it.name.lowercase() }))
         val lista = JSONArray()
         for (f in itens.take(MAX_ITENS)) {
@@ -165,6 +169,13 @@ object PainelArquivos {
         if (!nova.mkdir()) throw Erro(500, "o Android não deixou criar a pasta")
     }
 
+    /**
+     * [base] é a memória interna? Só nela as pastas padrão do topo (Download, DCIM...) são do Android e de apps que
+     * contam com elas (02/12/2026): num pendrive pela unidade de rede, "Movies" na raiz é uma pasta como outra qualquer.
+     */
+    private fun naMemoriaInterna(base: File): Boolean =
+        try { base.canonicalPath == raiz().canonicalPath } catch (_: Exception) { base.absolutePath == raiz().absolutePath }
+
     /** Apaga um arquivo ou uma pasta com tudo dentro. Não deixa apagar a raiz nem as pastas padrão do topo. */
     fun apagar(ctx: Context, rel: String?): Int = apagar(rel, { avisarGaleria(ctx, it) })
 
@@ -173,7 +184,7 @@ object PainelArquivos {
         val f = resolver(rel, base = base)
         val r = relativo(f, base)
         if (r.isEmpty()) throw Erro(400, "a raiz não se apaga")
-        if (!r.contains('/') && f.isDirectory && ChecagensPainel.pastaPadraoTopo(r)) throw Erro(400, "a pasta \"$r\" é do sistema: apague o que tem dentro dela")
+        if (!r.contains('/') && f.isDirectory && ChecagensPainel.pastaPadraoTopo(r) && naMemoriaInterna(base)) throw Erro(400, "a pasta \"$r\" é do sistema: apague o que tem dentro dela")
         val n = apagarTudo(f)
         if (f.exists()) throw Erro(500, "apaguei $n item(ns), mas sobrou algo que o Android não deixou apagar")
         avisar(f)
@@ -190,11 +201,13 @@ object PainelArquivos {
         mover(rel, pastaDestino, novoNome, { avisarGaleria(ctx, it) })
 
     fun mover(rel: String?, pastaDestino: String?, novoNome: String?, avisar: (File) -> Unit, base: File = raiz()): String {
-        if (!ChecagensPainel.nomeArquivoValido(novoNome)) throw Erro(400, "nome inválido")
+        if (!ChecagensPainel.nomeExistenteValido(novoNome)) throw Erro(400, "nome inválido")
         val origem = resolver(rel, base = base)
+        // Nome novo: regra estrita. Só mudar de pasta mantendo o nome antigo (que pode ter U+FFFF) continua valendo.
+        if (novoNome != origem.name && !ChecagensPainel.nomeArquivoValido(novoNome)) throw Erro(400, "nome inválido")
         val r = relativo(origem, base)
         if (r.isEmpty()) throw Erro(400, "a raiz não se move")
-        if (!r.contains('/') && origem.isDirectory && ChecagensPainel.pastaPadraoTopo(r)) throw Erro(400, "a pasta \"$r\" é do sistema e fica onde está")
+        if (!r.contains('/') && origem.isDirectory && ChecagensPainel.pastaPadraoTopo(r) && naMemoriaInterna(base)) throw Erro(400, "a pasta \"$r\" é do sistema e fica onde está")
         val destino = resolver(pastaDestino, base = base)
         if (!destino.isDirectory) throw Erro(400, "o destino não é uma pasta")
         // Pasta para dentro dela mesma (ou de uma subpasta dela) sumiria do mapa: o rename falharia ou faria um laço.

@@ -24,4 +24,7 @@
     <string name="emd_pedido_texto">Cu „Permite”, aplicația poate ascunde și bloca aplicații și schimba permisiunile și regulile TV-ului, dar niciodată nu poate scoate launcherul din rolul de proprietar sau șterge TV-ul. „Putere totală” lasă aplicația să ruleze ca launcherul și să-i citească datele: doar pentru aplicații în care aveți încredere deplină. Puteți revoca în panoul web. Cu „Putere totală” aplicația poate face orice poate launcherul, chiar și să șteargă TV-ul.</string>
     <string name="emd_total">Putere totală</string>
     <string name="emd_pin_total">PUTERE TOTALĂ: aplicația poate face orice poate launcherul, chiar și să șteargă TV-ul. PIN-ul panoului</string>
+    <string name="emp_so_controle">Doar o tastă a telecomenzii TV-ului poate confirma asta.</string>
+    <string name="emp_adb_pin_titulo">Înlocuiți PIN-ul panoului?</string>
+    <string name="emp_adb_pin_texto">O comandă trimisă prin adb vrea să înlocuiască PIN-ul panoului. Permiteți doar dacă ați trimis-o chiar dumneavoastră.</string>
 </resources>

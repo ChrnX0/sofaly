@@ -24,4 +24,7 @@
     <string name="emd_pedido_texto">Az „Engedélyezés” mellett az alkalmazás elrejthet és letilthat alkalmazásokat, és módosíthatja a TV engedélyeit és szabályait, de soha nem távolíthatja el a launchert tulajdonosként, és nem törölheti a TV-t. A „Teljes hatalom” lehetővé teszi, hogy az alkalmazás a launcherként fusson és olvassa az adatait: csak teljesen megbízható alkalmazásoknak. A webpanelen visszavonhatja. „Teljes hatalom” mellett az alkalmazás bármit megtehet, amit a launcher, akár a TV-t is törölheti.</string>
     <string name="emd_total">Teljes hatalom</string>
     <string name="emd_pin_total">TELJES HATALOM: az alkalmazás bármit megtehet, amit a launcher, akár a TV-t is törölheti. Panel-PIN</string>
+    <string name="emp_so_controle">Ezt csak a TV távirányítójának egy gombja erősítheti meg.</string>
+    <string name="emp_adb_pin_titulo">Lecseréli a panel PIN-kódját?</string>
+    <string name="emp_adb_pin_texto">Egy adb-n küldött parancs le akarja cserélni a panel PIN-kódját. Csak akkor engedélyezze, ha Ön küldte.</string>
 </resources>

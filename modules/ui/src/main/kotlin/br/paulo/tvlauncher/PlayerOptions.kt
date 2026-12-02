@@ -131,10 +131,24 @@ internal fun PlayerActivity.gravar(c: Canal, programa: String, fim: Long) {
 internal fun PlayerActivity.gravarEm(c: Canal, programa: String, fim: Long, destino: String) {
     pausa.descartar()
     player?.stop()   // solta a conexão: daqui em diante quem baixa o canal é o gravador, e o player lê dele
-    Gravacoes.gravarAgora(this, emCurso(c), programa, fim, destino)   // grava a variante que está tocando
+    // Sem confirmação (caça 02/12/2026), como as outras ações do menu do player que dá para desfazer (Parar gravação no
+    // mesmo menu; só apagar, que não volta, pergunta). Em troca, o começo fica claro: o aviso diz até quando e como parar
+    // (mudouGravacao), e a falha volta ao canal na hora dizendo o motivo.
+    gravacaoPedida = c.id; Gravacoes.naoComecou = null
+    val vez = ++gravacaoPedidaVez
+    Gravacoes.gravarAgora(this, emCurso(c), programa, fim, destino)   // grava a variante que está tocando (vai pela memória)
     mostrarAviso(getString(R.string.grv_comecando))
-    // Não começou (pendrive sem permissão, NAS fora, canal fora do ar): volta ao canal direto e avisa.
+    // Rede de segurança: o serviço não respondeu nada em 20 s. Volta ao canal direto e avisa.
     tela.postDelayed({
+        // Um pedido mais novo do mesmo canal (a pessoa tentou de novo) tem a sua própria rede de segurança: este não
+        // mexe nele nem no canal que ele entregou ao serviço.
+        val minha = vez == gravacaoPedidaVez
+        // O serviço já pegou ou não vai pegar: o canal (com a senha da lista) sai da memória.
+        if (minha || gravacaoPedida != c.id) Gravacoes.esquecerPedido(c.id)
+        if (!minha || gravacaoPedida != c.id) return@postDelayed
+        // Solta o pedido mesmo com outro canal na tela: antes ficava preso, e o "Gravando até" aparecia atrasado
+        // quando a pessoa voltava a este canal.
+        gravacaoPedida = null
         if (!isDestroyed && visivel && atual?.id == c.id && arquivo == null && Gravacoes.atual == null) {
             tocar(emCurso(c)); mostrarAvisoBreve(getString(R.string.grv_nao_comecou))
         }

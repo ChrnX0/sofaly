@@ -24,4 +24,7 @@
     <string name="emd_pedido_texto">Med „Tillad“ kan appen skjule og blokere apps og ændre tv\'ets tilladelser og regler, men aldrig fjerne launcheren som ejer eller slette tv\'et. „Fuld magt“ lader appen køre som launcheren og læse dens data: kun for apps, du stoler fuldt på. Du kan tilbagekalde det i webpanelet. Med „Fuld magt“ kan appen alt, hvad launcheren kan, selv slette tv\'et.</string>
     <string name="emd_total">Fuld magt</string>
     <string name="emd_pin_total">FULD MAGT: appen kan alt, hvad launcheren kan, selv slette tv\'et. Panelets PIN-kode</string>
+    <string name="emp_so_controle">Kun en tast på tv\'ets fjernbetjening kan bekræfte dette.</string>
+    <string name="emp_adb_pin_titulo">Erstat panelets PIN-kode?</string>
+    <string name="emp_adb_pin_texto">En kommando sendt via adb vil erstatte panelets PIN-kode. Tillad det kun, hvis du selv har sendt den.</string>
 </resources>

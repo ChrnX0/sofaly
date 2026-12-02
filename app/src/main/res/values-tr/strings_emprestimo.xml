@@ -23,4 +23,7 @@
     <string name="emd_pedido_texto">“İzin ver” ile uygulama uygulamaları gizleyip engelleyebilir ve TV’nin izinlerini ve kurallarını değiştirebilir, ama launcher’ı asla sahiplikten çıkaramaz veya TV’yi silemez. “Tam yetki” uygulamanın launcher gibi çalışmasına ve verilerini okumasına izin verir: yalnızca tamamen güvendiğiniz uygulamalar için. Web panelinden geri alabilirsiniz. “Tam yetki” ile uygulama launcher’ın yapabildiği her şeyi yapabilir, TV’yi silmek dahil.</string>
     <string name="emd_total">Tam yetki</string>
     <string name="emd_pin_total">TAM YETKİ: uygulama launcher’ın yapabildiği her şeyi yapabilir, TV’yi silmek dahil. Panel PIN’i</string>
+    <string name="emp_so_controle">Bunu yalnızca TV kumandasındaki bir tuş onaylayabilir.</string>
+    <string name="emp_adb_pin_titulo">Panel PIN’i değiştirilsin mi?</string>
+    <string name="emp_adb_pin_texto">adb üzerinden gönderilen bir komut panel PIN’ini değiştirmek istiyor. Yalnızca komutu siz gönderdiyseniz izin verin.</string>
 </resources>

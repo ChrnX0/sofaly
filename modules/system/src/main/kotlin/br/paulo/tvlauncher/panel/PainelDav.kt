@@ -155,6 +155,8 @@ object PainelDav {
             // link simbólico fora: a listagem mostrava tamanho/data/tipo do alvo (que pode estar fora da raiz)
             !Files.isSymbolicLink(it.toPath()) &&
             !(rel.isEmpty() && it.name.lowercase() in ChecagensPainel.PASTAS_FECHADAS) &&
+                // regra estrita (não a de quem já existe): o href leva o nome em UTF-8, e metade solta de par voltaria
+                // como "?", apontando outro arquivo. Nome antigo estranho se apaga pelo painel ou pelo MTP.
                 ChecagensPainel.nomeArquivoValido(it.name) && !DavLogica.escondido(it.name)
         }.sortedWith(compareBy<File>({ !it.isDirectory }, { it.name.lowercase() }))
 

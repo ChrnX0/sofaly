@@ -23,4 +23,7 @@
     <string name="emd_pedido_texto">选择“允许”后，该应用可以隐藏和屏蔽应用，并更改电视的权限和规则，但绝不能移除启动器的所有者身份或清除电视。“完全权限”让应用以启动器身份运行并读取其数据：只给你完全信任的应用。可以在网页面板中撤销。拥有“完全权限”的应用可以做启动器能做的一切，甚至清除电视。</string>
     <string name="emd_total">完全权限</string>
     <string name="emd_pin_total">完全权限：该应用可以做启动器能做的一切，甚至清除电视。面板 PIN</string>
+    <string name="emp_so_controle">只有电视遥控器上的按键才能确认此操作。</string>
+    <string name="emp_adb_pin_titulo">替换面板 PIN？</string>
+    <string name="emp_adb_pin_texto">通过 adb 发送的命令想要替换面板 PIN。只有是你自己发送的才允许。</string>
 </resources>

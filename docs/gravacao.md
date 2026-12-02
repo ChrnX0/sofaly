@@ -54,6 +54,22 @@ Memória do projeto: a lista do dono permite **1 conexão** por vez. Duas conseq
    A saída: **o player toca a partir da gravação**. O gravador é quem baixa o canal; o player lê o arquivo que está
    crescendo (ou um servidor local na TV, 127.0.0.1, que entrega o mesmo fluxo). Uma conexão só.
 
+Gravador e player moram no mesmo processo (":player", heap curto). Caça 02/12/2026: na revisão (v483661) o player
+fechou logo depois de "Gravar 1 hora" e de um MENU. Conferido na Sala depois: NÃO foi queda. O exit-info não tem saída do
+`:player` (a gravação seguiu no mesmo processo), e o `logcat -b events` mostra `wm_finish_activity PlayerActivity,
+app-request`, um `finish()` nosso, seguido da HOME e do YouTube aberto por ela 5 s depois. Repetido na v483706 (Gravar 1
+hora, MENU, 10 s): o player ficou na frente. O mais provável (não provado) é um VOLTAR no controle físico de quem sentou
+na TV naquela hora. Mesmo assim o começo da gravação ficou mais seguro: o serviço relia o cache inteiro de canais para
+achar um canal que o player já tinha (lista de dezenas de MB no heap curto do `:player`) e gravava a URL do canal
+representante, não da variante na tela. Se o player sumir de novo, o motivo que o Android guarda de cada saída anormal
+do `:player` vai para o registro de erros (`PlayerExits`, lido quando o launcher ou o player abre; `ERROS` e Diagnóstico),
+e `adb shell dumpsys activity exit-info tv.sofaly.launcher` + `logcat -b events` (wm_finish_activity traz o motivo)
+separam queda de `finish()`. Agora o canal vai pela
+memória (`Gravacoes.gravarAgora` -> `GravacaoInicio.achar`: pedido do player, lista da tela, e só depois o cache), o
+começo roda em `GravacaoInicio.protegido` (nenhuma falha sobe) e a tela diz na hora "Gravando até 22:05." (sem dica de
+tecla, regra do Paulo; parar fica no mesmo menu), ou volta ao canal com o motivo se não começou. Sem confirmação antes de gravar: dá para parar no
+mesmo menu, e no player só o que não volta (apagar) pergunta.
+
 Bônus do item 2: com o player lendo da gravação, **pausar e voltar no ao vivo** deixa de ter o limite de 2 minutos da
 memória (`PausaAoVivo`) e passa a ir até o começo da gravação.
 

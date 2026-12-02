@@ -318,18 +318,21 @@ if (comPartes) {
             val ks = System.getenv("ASSINATURA_ARQUIVO")?.takeIf { it.isNotBlank() }
             // O bundletool 1.18.1 só aceita "pass:" ou "file:" (o "env:" derrubou o Release de 27/11/2026). "pass:" poria a
             // senha na linha de comando (o Gradle a mostra com --info), então ela vai num arquivo só do dono, apagado pelo finalizador abaixo.
-            fun senhaEmArquivo(nome: String, variavel: String): String {
+            fun senhaEmArquivo(nome: String, senha: String): String {
                 val f = File(temporaryDir, nome)
                 f.delete(); f.createNewFile()
                 f.setReadable(false, false); f.setReadable(true, true); f.setWritable(false, false); f.setWritable(true, true)
-                f.writeText(System.getenv(variavel)?.trim() ?: "")   // trim: igual à signingConfig acima
+                f.writeText(senha)
                 return "file:${f.absolutePath}"
             }
+            // Senhas e alias saem da própria signingConfig "release" (mesmo trim e mesmos padrões "android"/
+            // "androiddebugkey"): antes o ASSINATURA_SENHA vazio ia vazio para cá, o APK assinava com "android" e o
+            // bundletool caía com senha errada, derrubando o Release (02/12/2026).
+            val rel = android.signingConfigs.getByName("release")
             val chave = if (ks != null) listOf("--ks=$ks",
-                "--ks-pass=" + senhaEmArquivo("ks", "ASSINATURA_SENHA"),
-                "--ks-key-alias=" + (System.getenv("ASSINATURA_ALIAS")?.trim()?.takeIf { it.isNotBlank() } ?: "androiddebugkey"),
-                "--key-pass=" + senhaEmArquivo("key",
-                    if (System.getenv("ASSINATURA_SENHA_CHAVE").isNullOrBlank()) "ASSINATURA_SENHA" else "ASSINATURA_SENHA_CHAVE"))
+                "--ks-pass=" + senhaEmArquivo("ks", rel.storePassword ?: "android"),
+                "--ks-key-alias=" + (rel.keyAlias ?: "androiddebugkey"),
+                "--key-pass=" + senhaEmArquivo("key", rel.keyPassword ?: rel.storePassword ?: "android"))
             // Sem a chave real (PR): a mesma chave de debug com que o AGP acabou de assinar o .aab. O caminho vem da
             // configuração "debug" do AGP (no runner do GitHub não é ~/.android, e o PR #639 caiu nisso).
             else android.signingConfigs.getByName("debug").let { d ->

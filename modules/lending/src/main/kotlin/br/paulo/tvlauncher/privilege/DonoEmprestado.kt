@@ -23,7 +23,8 @@ import org.json.JSONObject
 object DonoEmprestado {
     private const val PREFS = "emprestimo_dono"
 
-    data class App(val pacote: String, val uid: Int, val total: Boolean)
+    /** [assinatura] = SHA-256 (hex) do certificado que assinava o app quando foi autorizado ("" = autorização antiga). */
+    data class App(val pacote: String, val uid: Int, val total: Boolean, val assinatura: String = "")
 
     @Volatile private var cache: Map<Int, App>? = null
 
@@ -76,7 +77,7 @@ object DonoEmprestado {
             val o = JSONObject(prefs(ctx).getString("apps", "{}") ?: "{}")
             for (k in o.keys()) {
                 val a = o.getJSONObject(k)
-                val app = App(k, a.getInt("uid"), a.optBoolean("total", false))
+                val app = App(k, a.getInt("uid"), a.optBoolean("total", false), a.optString("assinatura", ""))
                 r[app.uid] = app
             }
         } catch (_: Exception) {}
@@ -86,7 +87,7 @@ object DonoEmprestado {
 
     @Synchronized private fun gravar(ctx: Context, apps: Collection<App>) {
         val o = JSONObject()
-        apps.forEach { o.put(it.pacote, JSONObject().put("uid", it.uid).put("total", it.total)) }
+        apps.forEach { o.put(it.pacote, JSONObject().put("uid", it.uid).put("total", it.total).put("assinatura", it.assinatura)) }
         prefs(ctx).edit().putString("apps", o.toString()).commit()
         cache = null
     }
@@ -94,15 +95,52 @@ object DonoEmprestado {
     /**
      * O app autorizado com este uid (null se nenhum). Confere que o pacote gravado ainda é desse uid: reinstalar muda
      * o uid, e um uid reaproveitado por outro app não herda a autorização.
+     * Revisão 02/12/2026 (lending-F6): o mesmo NOME de pacote com outra assinatura (app removido sem revogar, outro APK
+     * instalado depois com o mesmo nome e, depois de reiniciar, o mesmo uid) também não herda: confere o certificado
+     * gravado ao autorizar. Autorização antiga, sem certificado, ganha o do app de agora na primeira conferência.
      */
     fun porUid(ctx: Context, uid: Int): App? {
         val app = mapa(ctx)[uid] ?: return null
         val pacotes = try { ctx.packageManager.getPackagesForUid(uid) } catch (_: Exception) { null }
-        return if (pacotes != null && app.pacote in pacotes) app else null
+        if (pacotes == null || app.pacote !in pacotes) return null
+        if (app.assinatura.isEmpty()) {
+            val agora = assinatura(ctx, app.pacote) ?: return app   // não deu para ler: fica como era
+            guardarAssinatura(ctx, app, agora)
+            return app.copy(assinatura = agora)
+        }
+        return if (mesmaAssinatura(ctx, uid, app.assinatura)) app else null
+    }
+
+    @Synchronized private fun guardarAssinatura(ctx: Context, app: App, assinatura: String) {
+        val atual = mapa(ctx).values.firstOrNull { it.pacote == app.pacote && it.uid == app.uid } ?: return
+        if (atual.assinatura.isNotEmpty()) return
+        gravar(ctx, mapa(ctx).values.filter { it.pacote != app.pacote } + atual.copy(assinatura = assinatura))
+        anotar(ctx, "assinatura guardada para ${app.pacote}")
+    }
+
+    /** SHA-256 (hex) do certificado que assina [pacote] agora; null se não deu para ler (Android < 9 ou erro). */
+    private fun assinatura(ctx: Context, pacote: String): String? {
+        if (Build.VERSION.SDK_INT < 28) return null
+        return try {
+            val info = ctx.packageManager.getPackageInfo(pacote, android.content.pm.PackageManager.GET_SIGNING_CERTIFICATES).signingInfo
+                ?: return null
+            val cert = (if (info.hasMultipleSigners()) info.apkContentsSigners else info.signingCertificateHistory)
+                ?.lastOrNull() ?: return null
+            java.security.MessageDigest.getInstance("SHA-256").digest(cert.toByteArray()).joinToString("") { "%02x".format(it) }
+        } catch (_: Exception) { null }
+    }
+
+    /** O app do [uid] ainda é assinado pelo certificado [hex] (ou o tem no histórico de rotação)? */
+    private fun mesmaAssinatura(ctx: Context, uid: Int, hex: String): Boolean {
+        if (Build.VERSION.SDK_INT < 28) return true
+        return try {
+            val bytes = ByteArray(hex.length / 2) { i -> hex.substring(2 * i, 2 * i + 2).toInt(16).toByte() }
+            ctx.packageManager.hasSigningCertificate(uid, bytes, android.content.pm.PackageManager.CERT_INPUT_SHA256)
+        } catch (_: Exception) { false }
     }
 
     @Synchronized fun autorizar(ctx: Context, pacote: String, uid: Int, total: Boolean) {
-        val apps = mapa(ctx).values.filter { it.pacote != pacote } + App(pacote, uid, total)
+        val apps = mapa(ctx).values.filter { it.pacote != pacote } + App(pacote, uid, total, assinatura(ctx, pacote).orEmpty())
         gravar(ctx, apps)
         anotar(ctx, "autorizado $pacote uid=$uid total=$total")
     }
