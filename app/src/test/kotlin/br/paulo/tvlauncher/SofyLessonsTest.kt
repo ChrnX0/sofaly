@@ -233,6 +233,19 @@ class SofyLessonsTest {
         assertTrue("TV sem shell: depois de um dia vale", SofyLessons.roundCounts("not_yet", SofyLessons.FRESH_INSTALL_MS))
     }
 
+    @Test fun tvQueAcabouDeLigarNaoEnsinaLentidao() {
+        // Sala 02/12: 24% e 32% de lentos 42 s e 78 s depois do tv_ligou, com o AOT já rodando.
+        assertFalse(SofyLessons.roundCounts("running", 3_600_000L, 42_000L))
+        assertFalse(SofyLessons.roundCounts("running", 3_600_000L, 527_000L))
+        assertTrue(SofyLessons.roundCounts("running", 3_600_000L, SofyLessons.TV_WAKE_QUIET_MS))
+        assertTrue("sem registro de ligar, conta", SofyLessons.roundCounts("running", 3_600_000L))
+        val h = SofyBus.Source.HOUSE
+        val ev = listOf(SofyBus.Event(1_000L, h, "tv_ligou"), SofyBus.Event(5_000L, h, "tv_ligou"),
+            SofyBus.Event(6_000L, h, "midia_tocou"), SofyBus.Event(9_000L, SofyBus.Source.DEVICE, "tv_ligou"))
+        assertEquals("o último tv_ligou da casa", 3_000L, SofyLessons.sinceTvOn(ev, 8_000L))
+        assertEquals(Long.MAX_VALUE, SofyLessons.sinceTvOn(emptyList(), 8_000L))
+    }
+
     @Test fun focavelSemNomeParaOTalkback() {
         assertNull(SofyLessons.unnamedFocus("config", 0))
         assertEquals("config: 3 sem nome", SofyLessons.unnamedFocus("config", 3))
