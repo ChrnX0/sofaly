@@ -1,6 +1,5 @@
 package br.paulo.tvlauncher.panel
 
-import br.paulo.tvlauncher.Markup
 import br.paulo.tvlauncher.DeviceName
 import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.Fundo
@@ -336,7 +335,7 @@ object PainelWeb {
         try { porta.close() } catch (_: IOException) {}
     }
 
-    private fun ligadoTls(): Boolean = servidorTls?.isClosed == false
+    internal fun ligadoTls(): Boolean = servidorTls?.isClosed == false
 
     /**
      * A chave "Unidade de rede" mudou (TV ou painel): liga ou desliga o anúncio na rede. O servidor em si não precisa
@@ -383,67 +382,6 @@ object PainelWeb {
     private fun hostOk(host: String?, https: Boolean): Boolean =
         if (https) ChecagensPainel.viaHttps(host, nomesTls(), PainelTls.PORTA)
         else ChecagensPainel.hostPermitido(host, nomesPermitidos(), Config.PAINEL_PORTA) || ChecagensPainel.viaHttps(host, nomesHttps())
-
-    /** Página do passo a passo (assets/painel/certificado.html), com os dados do certificado já preenchidos. */
-    private fun paginaCertificado(agente: String?, idioma: String?): Resposta {
-        val modelo = app.assets.open("painel/certificado.html").use { it.readBytes() }.toString(Charsets.UTF_8)
-        val html = PainelTls.estado(app, ipsDaRede(), ligadoTls()).let { PaginaCertificado.preencher(modelo, it, it.optString("nome"), agente, idioma) }
-        return Resposta(200, "text/html; charset=utf-8", html.toByteArray())
-    }
-
-    /**
-     * O XML do aparelho UPnP. O duplo clique abre o painel, no mesmo host que o Windows usou para buscar o XML (o IP da
-     * TV). Pelo http de propósito: o https da TV só abre sem aviso de segurança em quem já instalou o certificado dela.
-     */
-    private fun descricaoUpnp(host: String?): Resposta {
-        val pagina = "http://${host ?: (ipsDaRede().minOrNull() + ":" + Config.PAINEL_PORTA)}/"
-        val xml = Ssdp.descricao(Ssdp.nomeVisivel(PainelVizinhos.nomeDaTv(app), app.getString(br.paulo.tvlauncher.resources.R.string.ssdp_painel)), Ssdp.uuid(PainelVizinhos.idDaTv(app)), pagina)
-        return Resposta(200, "text/xml; charset=utf-8", xml.toByteArray())
-    }
-
-    /** A descrição do aparelho MTP (a TV em "Este Computador"); a página dele é o próprio painel. */
-    private fun descricaoMtp(host: String?): Resposta {
-        val pagina = "http://${host ?: (ipsDaRede().minOrNull() + ":" + Config.PAINEL_PORTA)}/"
-        val id = PainelVizinhos.idDaTv(app)
-        val xml = Ssdp.descricaoMtp(Ssdp.nomeNaUnidade(PainelVizinhos.nomeDaTv(app)), Ssdp.uuidMtp(id), pagina, id)
-        return Resposta(200, "text/xml; charset=utf-8", xml.toByteArray())
-    }
-
-    /** Página com o endereço da unidade de rede para mapear (o nome do certificado e, se estiver nele, o IP). */
-    private fun paginaUnidade(): Resposta {
-        val modelo = app.assets.open("painel/unidade.html").use { it.readBytes() }.toString(Charsets.UTF_8)
-        val est = PainelTls.estado(app, ipsDaRede(), ligadoTls())
-        val ip = if (est.isNull("enderecoIp")) "" else est.optString("enderecoIp", "")
-        var html = modelo.replace(Regex("<!--se:comip-->(.*?)<!--fim:comip-->", RegexOption.DOT_MATCHES_ALL)) { if (ip.isNotEmpty()) it.groupValues[1] else "" }
-        html = html.replace("{{ENDERECO}}", Markup.escape("https://${PainelTls.nome(app)}:${PainelTls.PORTA}${DavLogica.PREFIXO}/"))
-            .replace("{{ENDERECO_IP}}", Markup.escape(if (ip.isEmpty()) "" else ip.trimEnd('/') + DavLogica.PREFIXO + "/"))
-        return Resposta(200, "text/html; charset=utf-8", html.toByteArray())
-    }
-
-    /**
-     * O .cmd que deixa o Windows pronto e mapeia a unidade (ConectorWindows). Livre como o certificado: só leva o
-     * endereço e o certificado público. Usa o IP quando ele está no certificado (nome sem ponto nem todo PC resolve).
-     */
-    private fun conectorWindows(idioma: String?): Resposta {
-        val pt = ConectorWindows.portugues(idioma)
-        val pem = PainelTls.pemDaCa() ?: return erro(503, "o certificado ainda não foi gerado; tente em 1 minuto")
-        val host = hostConector()
-        val texto = ConectorWindows.script(host, PainelTls.PORTA, pem, Ssdp.nomeNaUnidade(PainelVizinhos.nomeDaTv(app)), pt) ?: return erro(503, "não consegui montar o conector")
-        return Resposta(200, "application/octet-stream", texto.toByteArray(Charsets.US_ASCII),
-            mapOf("Content-Disposition" to "attachment; filename=\"${ConectorWindows.arquivo(pt)}\"", "Cache-Control" to "no-store"))
-    }
-
-    /** O endereço da TV no conector: o IP quando ele está no certificado (nome sem ponto nem todo PC resolve). */
-    private fun hostConector(): String {
-        val noCert = PainelTls.nomesNoCertificado()
-        return ipsDaRede().firstOrNull { it in noCert } ?: PainelTls.nome(app)
-    }
-
-    private fun arquivoCertificado(): Resposta {
-        val pem = PainelTls.pemDaCa() ?: return erro(503, "o certificado ainda não foi gerado; tente em 1 minuto")
-        return Resposta(200, "application/x-x509-ca-cert", pem.toByteArray(),
-            mapOf("Content-Disposition" to "attachment; filename=\"sofaly-panel.crt\""))
-    }
 
     private fun aceitar(s: ServerSocket, https: Boolean) {
         while (!s.isClosed) {
