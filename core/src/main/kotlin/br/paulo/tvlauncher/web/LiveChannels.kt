@@ -14,8 +14,15 @@ package br.paulo.tvlauncher.web
  * 200x200 e sem mudar o que a documentação não descreve. Só lógica (sem Android), testada em LiveChannelsTest.
  */
 object LiveChannels {
-    /** Um canal: [id] é o nome curto (extra da tela), [youtubeId] o canal do YouTube (UC...), [handle] o @nome da página. */
-    data class Channel(val id: String, val name: String, val youtubeId: String, val handle: String)
+    /**
+     * Um canal: [id] é o nome curto (extra da tela), [youtubeId] o canal do YouTube (UC...), [handle] o @nome da página
+     * (null = só o id do canal), [hls] o fluxo oficial quando o próprio órgão publica um e a licença deixa tocar direto
+     * (TV Câmara, CC BY 4.0): então toca no nosso player em vez do player do YouTube.
+     */
+    data class Channel(val id: String, val name: String, val youtubeId: String, val handle: String?, val hls: String? = null) {
+        /** Caminho do canal no youtube.com: "@handle" ou "channel/UC...". */
+        val youtubePath: String get() = handle?.let { "@$it" } ?: "channel/$youtubeId"
+    }
 
     /** Só canais conferidos (02/12/2026) com live no ar naquele dia. TV Brasil, TV Senado, Canção Nova e RedeTV só tinham evento agendado: ficam de fora até terem live contínua. */
     val ALL = listOf(
@@ -25,6 +32,10 @@ object LiveChannels {
         Channel("jovem-pan-news", "Jovem Pan News", "UCP391YRAjSOdM_bwievgaZA", "jovempannews"),
         Channel("tv-aparecida", "TV Aparecida", "UCfYrK5JU5EznsnK3wQE7iIg", "TVAparecida"),
         Channel("canal-gov", "Canal Gov", "UCjaWLFTNqLkq3ZY2BJ4NYRg", "CanalGov"),
+        // TV Câmara: a Câmara dos Deputados libera a retransmissão ao vivo do sinal dela sob CC BY 4.0 (camara.leg.br/tv/562840-t),
+        // com a marca d'água dela, que vai gravada no vídeo (canto superior direito) e NÃO pode ser coberta, cortada nem retirada.
+        // O fluxo é o do próprio portal (HLS 1080p, conferido em 02/12/2026).
+        Channel("tv-camara", "TV Câmara", "UC-ZkSRh-7UEuwXJQ9UMCFJA", null, hls = "https://stream3.camara.gov.br/tv1/manifest.m3u8"),
     )
 
     fun byId(id: String?): Channel? = ALL.firstOrNull { it.id == id?.trim() }
@@ -37,7 +48,7 @@ object LiveChannels {
         "https://www.youtube.com/embed/live_stream?channel=${c.youtubeId}&autoplay=1&enablejsapi=1&playsinline=1&rel=0&origin=https://sofaly.tv"
 
     /** O mesmo endereço que a página /live do canal usa no app do YouTube da TV (aparece nos metadados da página: al:android:url). */
-    fun youtubeAppUri(c: Channel): String = "vnd.youtube://www.youtube.com/@${c.handle}/live?feature=applinks"
+    fun youtubeAppUri(c: Channel): String = "vnd.youtube://www.youtube.com/${c.youtubePath}/live?feature=applinks"
 
     /**
      * Erros do player: 101 e 150 = o dono não deixa tocar embutido; 153 = faltou o Referer (nosso). Nos três a tela

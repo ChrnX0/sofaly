@@ -15,7 +15,7 @@ object LiveCheck {
     enum class State { LIVE, SCHEDULED, OFFLINE }
 
     /** Endereço da página que diz se há live agora. */
-    fun pageUrl(c: LiveChannels.Channel): String = "https://www.youtube.com/@${c.handle}/live"
+    fun pageUrl(c: LiveChannels.Channel): String = "https://www.youtube.com/${c.youtubePath}/live"
 
     fun parse(html: String?): State {
         val h = html.orEmpty()

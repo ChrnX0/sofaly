@@ -13,7 +13,7 @@ class LiveChannelsTest {
         for (c in LiveChannels.ALL) {
             assertTrue(c.id, Regex("[a-z0-9-]+").matches(c.id))
             assertTrue(c.youtubeId, Regex("UC[\\w-]{22}").matches(c.youtubeId))
-            assertTrue(c.handle, Regex("[\\w.-]+").matches(c.handle))
+            c.handle?.let { assertTrue(it, Regex("[\\w.-]+").matches(it)) }
         }
     }
 
@@ -46,5 +46,14 @@ class LiveChannelsTest {
     @Test fun soCaiParaOAppNosErrosDeEmbutir() {
         assertTrue(LiveChannels.fallsBack(101)); assertTrue(LiveChannels.fallsBack(150)); assertTrue(LiveChannels.fallsBack(153))
         assertFalse(LiveChannels.fallsBack(2)); assertFalse(LiveChannels.fallsBack(5)); assertFalse(LiveChannels.fallsBack(100))
+    }
+
+    @Test fun tvCamaraTocaPeloFluxoOficialEOsOutrosPeloYoutube() {
+        val c = LiveChannels.byId("tv-camara")!!
+        assertEquals("https://stream3.camara.gov.br/tv1/manifest.m3u8", c.hls)
+        assertEquals("channel/UC-ZkSRh-7UEuwXJQ9UMCFJA", c.youtubePath)
+        assertEquals("vnd.youtube://www.youtube.com/channel/UC-ZkSRh-7UEuwXJQ9UMCFJA/live?feature=applinks", LiveChannels.youtubeAppUri(c))
+        assertEquals(listOf("tv-camara"), LiveChannels.ALL.filter { it.hls != null }.map { it.id })
+        assertTrue(LiveChannels.ALL.filter { it.hls != null }.all { it.hls!!.startsWith("https://") })
     }
 }

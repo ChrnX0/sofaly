@@ -37,6 +37,8 @@ class LiveTvActivity : Activity() {
         val c = LiveChannels.byId(intent.getStringExtra(EXTRA_CANAL))
         if (c == null) { finish(); return }
         canal = c
+        // Canal com fluxo oficial liberado (TV Câmara, CC BY 4.0): toca no nosso player, inteiro e sem nada sobre o canto da marca d'água.
+        c.hls?.let { VodActivity.abrirUrl(this, it, c.name); finish(); return }
         val w = WebView(this).apply {
             setBackgroundColor(Color.BLACK)
             settings.apply {
