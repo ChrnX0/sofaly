@@ -75,6 +75,12 @@ No own `openConnection()` outside the exceptions listed with their reason in `Ht
 - Release assets are `sofaly-launcher.apk` (armeabi-v7a) and `sofaly-launcher-arm64.apk` (package `tv.sofaly.launcher`),
   plus the bridge `one-tv-launcher*.apk` only when published with `bridge=true`. Old-package apps also accept the
   older `tv-launcher*.apk`.
+- **Before every merge, run `scripts/merge-gate.sh <PR>`** (02/12/2026). A PR's CI tests it merged into the `main` of the moment it
+  ran; with merges every few minutes `main` moves on, and two green PRs can still break it together (#1109 removed an import
+  that #1107, merged in between, started using). The script compiles the PR merged into the CURRENT `main` when the base the CI
+  tested is stale, and warns when the last finished `main` build failed (only the newest `main` build runs, so a red one hides
+  fast). Exit 1 = do not merge: update the branch and wait for CI. A GitHub merge queue is not an option here: it needs GraphQL,
+  which these sessions cannot use to merge.
 - **Publishing is separate from merging.** Merging to `main` only compiles and tests (no Release). A Release is created only by running the
   "Build e Release" workflow by hand on `main` (`workflow_dispatch`), which signs with the `ASSINATURA_*` secrets.
   That run executes the JVM tests first (a red test publishes nothing). Inputs: `canal=teste` publishes a prerelease
