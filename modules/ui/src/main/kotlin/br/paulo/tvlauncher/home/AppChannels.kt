@@ -34,9 +34,17 @@ import br.paulo.tvlauncher.image.Images
  */
 object AppChannels {
     const val KEY_MODE = "app_rows"
+    /** Gravado pelo número (ordinal): OFF fica na lista só para ler valores antigos. */
     enum class Mode { OFF, COLUMN, SHOWCASE }
-    // Padrão DESLIGADO (21/11, Paulo viu a vitrine na Sala: "poluiu"). A e B seguem no Ajuste fino para quem quiser.
-    fun mode(ctx: Context) = Mode.entries.getOrElse(Extras.numero(ctx, KEY_MODE, Mode.OFF.ordinal)) { Mode.OFF }
+    // Padrão sem vitrine (21/11, Paulo viu a vitrine na Sala: "poluiu").
+    // Caça de 02/12/2026 (ângulo primeira instalação): desde a barra única (#862) os cartões entram SEMPRE no fim do
+    // mundo do app, então "Desligado" não desligava nada, e era o padrão: o Ajuste fino dizia "Desligado" com os
+    // cartões na tela. O OFF gravado passa a valer "na coluna" (o que a tela já mostrava) e o Ajuste fino só oferece
+    // as duas escolhas que mudam algo.
+    val CHOICES = listOf(Mode.COLUMN, Mode.SHOWCASE)
+    fun mode(ctx: Context) = fromStored(Extras.numero(ctx, KEY_MODE, Mode.COLUMN.ordinal))
+    /** Puro (AppChannelsTest): número gravado -> escolha que vale hoje. */
+    fun fromStored(n: Int): Mode = Mode.entries.getOrNull(n)?.takeIf { it in CHOICES } ?: Mode.COLUMN
 
     const val MAX_VITRINE = 3
     /** Cards de conteúdo no fim de cada mundo da barra única (24/11/2026). */

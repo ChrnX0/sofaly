@@ -122,8 +122,8 @@ class FineTuneActivity : Activity() {
         },
         // Cartões dos apps (itens 3+4, 21/11/2026): as duas propostas para o Paulo comparar vendo a tela.
         Ajuste(R.string.ac_cartoes, { nomeCartoes(br.paulo.tvlauncher.home.AppChannels.mode(this)) }) { passo ->
-            val m = br.paulo.tvlauncher.home.AppChannels.Mode.entries
-            nomeCartoes(m[Math.floorMod(br.paulo.tvlauncher.home.AppChannels.mode(this).ordinal + passo, m.size)]
+            val m = br.paulo.tvlauncher.home.AppChannels.CHOICES   // sem "Desligado": a barra única sempre mostra os cartões
+            nomeCartoes(m[Math.floorMod(m.indexOf(br.paulo.tvlauncher.home.AppChannels.mode(this)) + passo, m.size)]
                 .also { br.paulo.tvlauncher.settings.Extras.definirNumero(this, br.paulo.tvlauncher.home.AppChannels.KEY_MODE, it.ordinal) })
         },
         Ajuste(R.string.fc_titulo, { FontChoice.current(this).name }) { passo -> trocarFonte(passo) },
