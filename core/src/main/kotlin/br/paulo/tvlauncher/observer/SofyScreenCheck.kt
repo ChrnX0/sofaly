@@ -25,10 +25,11 @@ object SofyScreenCheck {
 
     /**
      * [confirmados] = os achados já conferidos em duas leituras (null = conferir agora). [janela] = de onde veio a árvore
-     * lida (classe da raiz e número de nós), para o SEM_FOCO dizer o que foi lido (#620, 27/11/2026).
+     * lida (classe da raiz e número de nós), para o SEM_FOCO dizer o que foi lido (#620, 27/11/2026). [semNome] = quantos
+     * focáveis visíveis não têm texto, descrição nem filho com texto (o TalkBack não teria o que ler, #1035).
      */
     data class Tela(val nome: String, val largura: Int, val altura: Int, val caixas: List<Caixa>, val temFoco: Boolean,
-                    val confirmados: List<Achado>? = null, val janela: String = "")
+                    val confirmados: List<Achado>? = null, val janela: String = "", val semNome: Int = 0)
 
     enum class Defeito { CORTADO, INVISIVEL, SOBREPOSTO, SEM_FOCO }
     /** [onde] = o começo do texto (compara duas leituras); [caixa] = onde ele estava e o tamanho da tela, para a issue. */
