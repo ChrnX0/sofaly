@@ -2186,7 +2186,7 @@ traduzirPainelCom({T:{
 "sem pen drive":"žádný USB disk",
 "sem shell":"žádný shell",
 "só letras, números, espaço e . , @ _ - (até 100)":"jen písmena, číslice, mezera a . , @ _ - (až 100)",
-"texto inválido (até 100 caracteres, sem emoji nem quebra de linha)":"neplatný text (nejvýše 100 znaků, bez emoji a zalomení řádku)",
+"texto inválido (até 500 caracteres, sem emoji nem quebra de linha)":"neplatný text (nejvýše 500 znaků, bez emoji a zalomení řádku)",
 "só vídeo ou música tocam na TV; foto vai como recado":"na TV se přehrává jen video nebo hudba; fotka jde jako poznámka",
 "tamanho de APK inválido":"neplatná velikost APK",
 "testador de teclas armado por 2 min":"tester kláves aktivován na 2 min",

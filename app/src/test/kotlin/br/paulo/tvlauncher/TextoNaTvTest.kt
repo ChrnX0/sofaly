@@ -24,6 +24,13 @@ class TextoNaTvTest {
             assertFalse(s, TextoNaTv.validoPainel(s))
     }
 
+    @Test fun textoLongoDoCelularVaiPelaAcessibilidade() {
+        // O campo do celular deixa 500; a rota do painel recusava acima de 100 (colar uma URL ou senha longa dava 409).
+        assertTrue(TextoNaTv.validoSimbolos("a".repeat(500), TextoNaTv.MAX_ACESSIBILIDADE))
+        assertFalse(TextoNaTv.validoSimbolos("a".repeat(501), TextoNaTv.MAX_ACESSIBILIDADE))
+        assertFalse(TextoNaTv.validoPainel("a".repeat(101)))   // o caminho do shell continua em 100
+    }
+
     @Test fun mcpAceitaTudoMenosControle() {
         assertTrue(TextoNaTv.validoMcp("Olá! (teste) 😀", 500))
         assertFalse(TextoNaTv.validoMcp("a\u0000b", 500))
