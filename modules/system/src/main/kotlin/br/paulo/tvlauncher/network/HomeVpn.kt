@@ -46,12 +46,15 @@ object HomeVpn {
 
     /**
      * Apps instalados que têm serviço de VPN e aceitam "sempre ativa", menos o próprio launcher. Precisa da entrada em
-     * <queries> do manifesto. Quem declara SUPPORTS_ALWAYS_ON=false fica de fora: o Android recusaria fixá-lo.
+     * <queries> do manifesto. Quem declara SUPPORTS_ALWAYS_ON=false fica de fora: o Android recusaria fixá-lo. Quem
+     * mira um Android anterior ao 7 (targetSdk < 24) também: o setAlwaysOnVpnPackage recusa, a escolha voltava e o OK
+     * caía nele de novo, sem nunca chegar à VPN seguinte da lista (revisão 02/12/2026).
      */
     fun installed(ctx: Context): List<String> = try {
         @Suppress("DEPRECATION")
         val servicos = ctx.packageManager.queryIntentServices(Intent(ACAO_VPN), PackageManager.GET_META_DATA)
-        vpnPackages(servicos.filter { it.serviceInfo?.metaData?.getBoolean(META_SEMPRE_ATIVA, true) != false }
+        vpnPackages(servicos.filter { it.serviceInfo?.metaData?.getBoolean(META_SEMPRE_ATIVA, true) != false &&
+                (it.serviceInfo?.applicationInfo?.targetSdkVersion ?: 0) >= android.os.Build.VERSION_CODES.N }
             .mapNotNull { it.serviceInfo?.packageName }, ctx.packageName)
     } catch (e: Exception) { emptyList() }
 
