@@ -256,7 +256,7 @@ class BrowserActivity : Activity() {
             ultimaQueda = agora
             relatorio.networkError(-99, if (detail.didCrash()) "render_crash" else "render_killed", true); gravarRelatorio()
             intent.putExtra(EXTRA_URL, destino)
-            recreate()
+            recreateOnce()
             return true
         }
 
