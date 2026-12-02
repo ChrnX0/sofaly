@@ -642,7 +642,7 @@
     <string name="pr_sem_notificacoes">Geen meldingen</string>
     <string name="pr_notificacoes_desligadas">Toegang tot meldingen aanzetten…</string>
     <string name="pr_perfis">Profielen</string>
-    <string name="pr_protetor">Schermbeveiliging</string>
+    <string name="pr_protetor">Scherm&#173;beveiliging</string>
     <string name="pr_timer">Timer</string>
     <string name="pr_timer_as">Tot %1$s</string>
     <string name="pr_audio_arc">Receiver (HDMI ARC)</string>

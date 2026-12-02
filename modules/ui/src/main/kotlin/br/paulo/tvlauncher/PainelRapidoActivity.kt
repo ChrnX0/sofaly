@@ -765,7 +765,10 @@ class PainelRapidoActivity : Activity() {
     private fun tile(tipoIcone: String, titulo: String, aoClicar: () -> Unit): Tile {
         val icone = IconeCard(this, tipoIcone)
         val tit = Estilo.texto(this, Estilo.Papel.CORPO, titulo).apply {
-            textSize = TILE_SP; maxLines = 1; ellipsize = TextUtils.TruncateAt.END; includeFontPadding = false
+            // Até 2 linhas (caça 02/12/2026: "Bildschirmsch…", "Προφύλαξη οθ…"): nome longo quebra em vez de cortar; palavra
+            // única longa quebra no hífen suave da tradução (de/nl), com o hífen aparecendo só quando quebra.
+            textSize = TILE_SP; maxLines = 2; ellipsize = TextUtils.TruncateAt.END; includeFontPadding = false
+            hyphenationFrequency = android.text.Layout.HYPHENATION_FREQUENCY_NORMAL
         }
         val det = Estilo.texto(this, Estilo.Papel.LEGENDA, "").apply {
             textSize = DETALHE_SP; maxLines = 1; ellipsize = TextUtils.TruncateAt.END
