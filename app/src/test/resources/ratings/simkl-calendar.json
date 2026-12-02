@@ -1,0 +1,4 @@
+{"calendar":[{"simkl_id":3437,"date":"2026-07-20T04:00:00Z"},{"simkl_id":9,"date":"2026-07-21T04:00:00Z"}],"metadata":{
+ "3437":{"title":"King of the Hill","ids":{"simkl_id":3437,"tmdb":"1434","tvdb":"73141"},"ratings":{"simkl":{"rating":8.1,"votes":942}}},
+ "9":{"title":"Filme de anime","anime_type":"movie","ids":{"simkl_id":9,"tmdb":"500"},"ratings":{"simkl":{"rating":null,"votes":null}}},
+ "10":{"title":"Série de anime","anime_type":"tv","ids":{"simkl_id":10,"tmdb":"501"},"ratings":{"simkl":{"rating":7.5,"votes":25}}}}}
