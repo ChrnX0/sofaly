@@ -26,6 +26,8 @@ object TvScreens {
     const val NIGHTLY_BACKUP = "BackupNoturnoActivity"
     const val ABOUT = "AboutActivity"
     const val BROWSER = "BrowserActivity"
+    /** TV ao vivo oficial: a live da emissora no player embutido do YouTube (02/12/2026). */
+    const val LIVE_TV = "LiveTvActivity"
     const val SAFE_HOME = "HomeSeguraActivity"
     const val SIMPLE_MODE = "ModoSimplesActivity"
     const val ALARM_RINGING = "AlarmeTocandoActivity"
