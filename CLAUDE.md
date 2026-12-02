@@ -42,7 +42,8 @@ the shell (`ShizukuEmbutido`, `AutorizacoesShizuku`, `ProvedorShizuku`, `PedidoS
 `DevicePolicyManager` call, `TvShell` hook). Eighth: `:privilege` (`modules/privilege`, step 4), right under `:app`: the Device Owner
 (`PrivilegioDO`; `MainActivity` by name via `TvScreens`), and since step 5 the guardian (`GuardiaoShizuku`), pairing (`AutoPairing`,
 `PareamentoNaTv`, `PareamentoReceiver`, `TecladoCelular`) and `CompilarAot`; step 6 added the package migration (`PackageMigration`,
-`MigrationProvider`; `AdminReceiver`/`MainActivity`/`AutorizaShizukuService` by name). The adb commands stay in `:app` for now, pinned by `PrivilegeGuardsTest`
+`MigrationProvider`; `AdminReceiver`/`MainActivity`/`AutorizaShizukuService` by name) and step 7 the adb commands (`ControleShizukuReceiver`,
+`ComandosExtras`; fake keys through the `TvAccessibility.keyFunnel` hook). What stays in `:app` is pinned by `PrivilegeGuardsTest`
 (manifest, component names, no `:core` hooks on paths that run before `CoreHooks.connect()`).
 Every bitmap is created through `br.paulo.tvlauncher.image.Images` (in `:core`; origin = area/file), never `BitmapFactory`/
 `Bitmap.createBitmap` directly (`ImagesGateTest`); `EXTRAS --es o leveza` shows the live ones by origin under `imagens`.

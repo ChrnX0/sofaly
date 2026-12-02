@@ -53,6 +53,7 @@ object ObserverTv {
         if (app != null) return
         val a = ctx.applicationContext
         app = a
+        (a as? android.app.Application)?.let { FrameSpinWatch.instalar(it) }   // lição da caça #996: quem está na frente
         Fundo.rodar("observer-boot") { runCatching { checkBoot(a) }.onFailure { Log.w(TAG, "boot: $it") } }
         // Lições da caça (02/12/2026): a versão mudou? confere a aposta da instalação; e lê as saídas de processo novas.
         Fundo.rodar("sofy-lessons") { SofyLessonsTv.onStart(a, br.paulo.tvlauncher.BuildConfig.VERSION_CODE.toLong()) }
@@ -543,6 +544,7 @@ object ObserverTv {
         SofyLessonsTv.scanExits(app)   // lições da caça: travou sem foco, processo que não subiu, auxiliar morto por memória
         SofyLessonsTv.scanBus(app)     // lições da caça: contador do PIN que volta para trás (#936)
         SofyLessonsTv.scanStores(app)   // lições da caça: lista guardada que pulou itens ao ler (#974/#975)
+        FrameSpinWatch.medir(app)       // lição da caça: quadros pedidos sem desenhar, animação sem fim (#996)
     }
 
     /** A parte do autoexame que mexe no estado do ObserverTv. false = ainda não era hora. */

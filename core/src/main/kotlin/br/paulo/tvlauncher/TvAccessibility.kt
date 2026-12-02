@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher
 
 import android.accessibilityservice.AccessibilityService
+import android.view.KeyEvent
 import android.view.accessibility.AccessibilityWindowInfo
 
 /**
@@ -10,6 +11,13 @@ import android.view.accessibility.AccessibilityWindowInfo
  */
 object TvAccessibility {
     @Volatile var source: (() -> AccessibilityService?)? = null
+
+    /**
+     * O funil das teclas do serviço (AutorizaShizukuService.tecla), para a tecla falsa do adb (EXTRAS "tecla", no
+     * :privilege) entrar pelo mesmo caminho das teclas de verdade. Recebe o [service] que quem chama já pegou.
+     * Ligado no CoreHooks; sem ligar, null.
+     */
+    @Volatile var keyFunnel: ((AccessibilityService, KeyEvent) -> Boolean)? = null
 
     val service: AccessibilityService? get() = source?.invoke()
 

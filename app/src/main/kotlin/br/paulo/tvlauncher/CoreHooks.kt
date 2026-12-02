@@ -19,6 +19,7 @@ object CoreHooks {
             override fun watch(ctx: Context) = GuardiaoShizuku.vigiar(ctx)
         }
         TvAccessibility.source = { AutorizaShizukuService.instancia }
+        TvAccessibility.keyFunnel = { s, e -> (s as AutorizaShizukuService).tecla(e) }
         Avisos.digitarMudou = {
             AutorizaShizukuService.instancia?.let { s ->
                 android.os.Handler(android.os.Looper.getMainLooper()).post { br.paulo.tvlauncher.input.TecladoCelular.ajustar(s) }
