@@ -1509,7 +1509,7 @@ object PainelWeb {
         val r = PainelApps.instalar(app, req.fluxoCorpo(), req.tamanho)
         val quem = r.pacote?.let { "${r.nome} ($it ${r.versao})" } ?: (req.consulta["nome"]?.take(80) ?: "APK")
         PainelArmazem.registrar(app, ip, "instalar $quem", r.motivo ?: "ok")
-        if (r.motivo != null) return erro(409, r.motivo)
+        r.motivo?.let { return erro(409, it) }
         return json(200, JSONObject().put("ok", true).put("pacote", r.pacote).put("nome", r.nome).put("versao", r.versao))
     }
 
