@@ -6,6 +6,7 @@ import android.os.Process
 import br.paulo.tvlauncher.BackupNoturno
 import br.paulo.tvlauncher.LoginGoogle
 import br.paulo.tvlauncher.RecuperacaoTv
+import br.paulo.tvlauncher.backup.BackupAutomatico
 import br.paulo.tvlauncher.backup.BackupCompleto
 import br.paulo.tvlauncher.backup.BackupConfig
 import br.paulo.tvlauncher.backup.BackupNoturnoRegras
@@ -281,4 +282,66 @@ internal fun PainelWeb.receberDeOutraTv(req: Requisicao, ip: String): Resposta {
     PainelArmazem.registrar(app, ip, "trazer de outra TV", "ok")
     Handler(Looper.getMainLooper()).postDelayed({ Process.killProcess(Process.myPid()) }, 4000)   // a tela mostra "Pronto" antes
     return json(200, JSONObject().put("ok", true).put("de", PainelVizinhos.nomeDaTv(app)))
+}
+
+internal fun PainelWeb.baixarBackup(ip: String): Resposta {
+    PainelArmazem.registrar(app, ip, "baixar backup", "ok")
+    return Resposta(200, "application/json; charset=utf-8", BackupConfig.exportar(app).toByteArray(),
+        mapOf("Content-Disposition" to "attachment; filename=\"launcher-backup.json\""))
+}
+
+internal fun PainelWeb.backupAnterior(): Resposta {
+    val f = BackupConfig.arquivoAnterior(app)
+    if (!f.exists()) return erro(404, "nenhuma restauração feita ainda")
+    return Resposta(200, "application/json; charset=utf-8", f.readBytes(),
+        mapOf("Content-Disposition" to "attachment; filename=\"launcher-antes-de-restaurar.json\""))
+}
+
+internal fun PainelWeb.copiasAutomaticas(): Resposta {
+    return json(200, JSONObject().put("copias",
+        org.json.JSONArray().apply {
+            for (f in BackupAutomatico.listar(app)) put(JSONObject().put("nome", f.name).put("tamanho", f.length()).put("quando", f.lastModified()))
+        }))
+}
+
+internal fun PainelWeb.baixarCopiaAutomatica(req: Requisicao, ip: String): Resposta {
+    val nome = req.consulta["nome"] ?: ""
+    val f = BackupAutomatico.arquivo(app, nome) ?: return erro(404, "essa cópia não existe")
+    PainelArmazem.registrar(app, ip, "baixar cópia automática $nome", "ok")
+    return Resposta(200, "application/json; charset=utf-8", f.readBytes(),
+        mapOf("Content-Disposition" to "attachment; filename=\"launcher-$nome\""))
+}
+
+internal fun PainelWeb.driveQr(): Resposta {
+    val s = loginDrive?.takeIf { it.estado == LoginGoogle.Estado.ESPERANDO } ?: return erro(404, "sem código agora")
+    return Resposta(200, "image/png", QrCodigo.png(s.urlVerificacao), mapOf("Cache-Control" to "no-store"))
+}
+
+internal fun PainelWeb.driveCancelar(): Resposta {
+    loginDrive?.let { if (it.estado == LoginGoogle.Estado.ESPERANDO) it.estado = LoginGoogle.Estado.ERRO }
+    loginDrive = null
+    return json(200, backupNoturnoEstado())
+}
+
+internal fun PainelWeb.driveDesconectar(token: String?, ip: String): Resposta {
+    if (!sessoes.elevada(token)) return precisaPin()
+    DriveBackup.desconectar(app)
+    PainelArmazem.registrar(app, ip, "Google Drive: desconectar", "ok")   // sem o e-mail no registro
+    return json(200, backupNoturnoEstado())
+}
+
+internal fun PainelWeb.driveCopias(): Resposta {
+    if (!DriveBackup.conectado(app)) return erro(400, "conecte a conta do Google Drive primeiro")
+    val copias = try { DriveBackup.listar(app) } catch (e: Exception) {
+        return erro(502, "o Drive não respondeu: ${e.message ?: e.javaClass.simpleName}")
+    }
+    return json(200, JSONObject().put("copias", JSONArray().apply {
+        for (c in copias) put(JSONObject().put("id", c.id).put("nome", c.nome).put("tamanho", c.tamanho))
+    }))
+}
+
+internal fun PainelWeb.restaurarCopiaAutomatica(req: Requisicao, token: String?, ip: String): Resposta {
+    val nome = req.consulta["nome"] ?: ""
+    val f = BackupAutomatico.arquivo(app, nome) ?: return erro(404, "essa cópia não existe")
+    return restaurarTexto(f.readText(), token, ip, "restaurar cópia automática $nome")
 }

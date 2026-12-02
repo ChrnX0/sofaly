@@ -30,7 +30,7 @@ class TvNoticeWiringTest {
         assertEquals(listOf("mostrado", "guardado", "descartado", "sem_acessibilidade"), TvNotice.Result.entries.map { it.word })
         assertEquals(AvisoTv.Resultado.entries.map { it.name.lowercase() }, TvNotice.Result.entries.map { it.word })
         // Revisão, 30/11/2026: o CHUVA do adb ainda respondia "(SHOWN)" porque AvisoChuva/AvisoTemperatura interpolavam o enum.
-        val fora = listOf("panel/PainelExtras.kt", "panel/PainelWeb.kt", "ControleShizukuReceiver.kt", "network/UnifiCliente.kt",
+        val fora = listOf("panel/PainelExtras.kt", "panel/PainelWeb.kt", "panel/PanelScreen.kt", "ControleShizukuReceiver.kt", "network/UnifiCliente.kt",
             "weather/AvisoChuva.kt", "weather/AvisoTemperatura.kt", "alarm/AlarmeGarantia.kt", "settings/ComandosExtras.kt")
             .map { CodeSource.file(it.substringAfterLast('/')).readText() }
         // A chamada pode ocupar várias linhas e ter parênteses dentro (até 3 níveis): "recado_foto" do adb ainda

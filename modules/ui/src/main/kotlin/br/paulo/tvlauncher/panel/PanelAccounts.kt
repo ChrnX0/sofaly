@@ -1,7 +1,9 @@
 package br.paulo.tvlauncher.panel
 
 import br.paulo.tvlauncher.BuildConfig
+import br.paulo.tvlauncher.LoginGoogle
 import br.paulo.tvlauncher.PlayPolicy
+import br.paulo.tvlauncher.family.FotoPerfil
 import br.paulo.tvlauncher.family.LocalProfileCleanup
 import br.paulo.tvlauncher.family.LocalProfileStore
 import br.paulo.tvlauncher.family.LocalProfiles
@@ -11,6 +13,8 @@ import br.paulo.tvlauncher.family.PerfilCriancaTv
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
+import br.paulo.tvlauncher.player.ServicosContas
+import br.paulo.tvlauncher.player.ServicosFilmes
 import br.paulo.tvlauncher.settings.Extras
 import org.json.JSONArray
 import org.json.JSONObject
@@ -106,4 +110,73 @@ internal fun PainelWeb.tvCarregar(ip: String): Resposta {
     PainelArmazem.registrar(app, ip, "TV: recarregar contas", "ok")
     return json(200, JSONObject().put("contas", porConta).put("canais", canais.size).put("comGuia", comGuia)
         .put("ms", System.currentTimeMillis() - inicio))
+}
+
+internal fun PainelWeb.servicosMudar(req: Requisicao, token: String?, ip: String): Resposta {
+    val o = corpoJson(req) ?: return erro(400, "JSON inválido")
+    return when (val r = PainelServicos.agir(app, o, sessoes.elevada(token)) { a, res -> PainelArmazem.registrar(app, ip, a, res) }) {
+        is PainelServicos.Resultado.Ok -> json(200, r.estado)
+        is PainelServicos.Resultado.Erro -> erro(r.codigo, r.mensagem)
+        PainelServicos.Resultado.PrecisaPin -> precisaPin()
+    }
+}
+
+internal fun PainelWeb.servicosQr(req: Requisicao): Resposta {
+    val sv = ServicosFilmes.Servico.de(req.consulta["servico"]) ?: return erro(404, "serviço desconhecido")
+    val s = ServicosContas.sessao(sv)?.takeIf { it.estado == ServicosContas.EstadoLogin.ESPERANDO } ?: return erro(404, "sem código agora")
+    return Resposta(200, "image/png", QrCodigo.png(s.codigo.urlQr), mapOf("Cache-Control" to "no-store"))
+}
+
+internal fun PainelWeb.listarPerfis(): Resposta {
+    val perfis = Perfil.perfis(app)
+    val google = Perfil.contas(app).size
+    val locais = LocalProfileStore.list(app).size
+    return json(200, JSONObject().put("google", LoginGoogle.configurado(app))
+        .put("podeCriar", !ModoVisita.ativo(app) && LocalProfiles.canCreate(google, locais))
+        .put("visita", ModoVisita.ativo(app))
+        .put("contas", org.json.JSONArray().apply {
+            for (c in perfis) put(JSONObject().put("conta", c).put("local", Perfil.ehLocal(c))
+                .put("foto", FotoPerfil.arquivo(app, c, perfis)?.lastModified() ?: 0L).put("manual", FotoPerfil.manual(app, c))
+                .put("nome", Perfil.nomeGuardado(app, c) ?: "")
+                // O nome que a TV mostra (Perfil.nome: o guardado, "Pessoa" num local sem nome, o usuário do
+                // e-mail numa conta): o painel usa no título do apagar e na inicial, nunca um "“”" vazio.
+                .put("mostrar", Perfil.nome(app, c)))
+        }))
+}
+
+internal fun PainelWeb.perfilNome(req: Requisicao, ip: String): Resposta {
+    val o = corpoJson(req) ?: return erro(400, "corpo inválido")
+    val conta = PanelProfiles.perfilConhecido(o.optString("conta"), Perfil.perfis(app))
+        ?: return erro(404, "essa conta não está nesta TV")
+    PanelProfiles.recusaNome(conta, Perfil.limparNome(o.optString("nome")))?.let { return erro(400, it) }
+    Perfil.definirNome(app, conta, o.optString("nome"))
+    PainelArmazem.registrar(app, ip, "nome do perfil", "ok")   // sem o e-mail nem o nome no registro
+    return json(200, JSONObject().put("ok", true).put("nome", Perfil.nome(app, conta)))
+}
+
+internal fun PainelWeb.perfilFoto(req: Requisicao, ip: String): Resposta {
+    val perfis = Perfil.perfis(app)
+    val conta = PanelProfiles.perfilConhecido(req.consulta["conta"], perfis)
+        ?: return erro(404, "essa conta não está nesta TV")
+    when (req.metodo) {
+        "GET" -> {
+            val f = FotoPerfil.arquivo(app, conta, perfis) ?: return erro(404, "essa conta está sem foto")
+            return Resposta(200, "image/jpeg", f.readBytes(), mapOf("Cache-Control" to "no-store"))
+        }
+        "POST" -> {
+            val motivo = FotoPerfil.receber(app, conta, req.tamanho, req.fluxoCorpo(), manual = true, conhecidos = perfis)
+            PainelArmazem.registrar(app, ip, "enviar foto do perfil", motivo ?: "ok")   // sem o e-mail no registro
+            return if (motivo == null) json(200, JSONObject().put("ok", true)) else erro(400, motivo)
+        }
+    }
+    return erro(404, "não existe")
+}
+
+internal fun PainelWeb.perfilFotoApagar(req: Requisicao, ip: String): Resposta {
+    val perfis = Perfil.perfis(app)
+    val conta = PanelProfiles.perfilConhecido(req.consulta["conta"], perfis)
+        ?: return erro(404, "essa conta não está nesta TV")
+    val ok = FotoPerfil.remover(app, conta, perfis)
+    PainelArmazem.registrar(app, ip, "apagar foto do perfil", if (ok) "ok" else "não existe")
+    return if (ok) json(200, JSONObject().put("ok", true)) else erro(404, "essa conta está sem foto")
 }

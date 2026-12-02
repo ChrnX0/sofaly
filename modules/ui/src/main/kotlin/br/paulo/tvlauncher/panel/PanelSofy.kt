@@ -1,0 +1,56 @@
+package br.paulo.tvlauncher.panel
+
+import br.paulo.tvlauncher.observer.SofyMotion
+import br.paulo.tvlauncher.observer.SofyVoice
+import br.paulo.tvlauncher.panel.PainelWeb.Resposta
+import org.json.JSONObject
+
+/** Painel web: a Sofy (voz, "Ajudar outras casas", a IA do dono) e liberar memória da aba Saúde. Saiu do PainelWeb na refatoração G (02/12/2026). */
+
+internal fun PainelWeb.sofyEstado(): Resposta {
+    return json(200, SofyMotion.toJson().put("voice_on", SofyVoice.voiceOn(app)).put("screen_reader", SofyVoice.screenReaderOn(app))
+        .put("community_share", br.paulo.tvlauncher.observer.SofyCommunityTv.sharing(app))
+        // #541: o "Sim" da tela da TV também manda o relato dos consertos; o painel avisa quando está ligado.
+        .put("fleet_consent", br.paulo.tvlauncher.observer.SofyCommunityTv.fleetConsent(app)))
+}
+
+internal fun PainelWeb.sofyMudar(req: Requisicao, ip: String): Resposta {
+    val o = try { JSONObject(req.corpoTexto()) } catch (e: Exception) { return erro(400, "JSON") }
+    // Ideia 41: "Ajudar outras casas" (manda só pacote, versão e tipo das lições desta TV). Desligar desliga também o
+    // relato dos consertos e esquece o que foi (#541); ligar por aqui liga só as fichas.
+    if (o.has("community_share")) {
+        val sim = o.optBoolean("community_share")
+        br.paulo.tvlauncher.observer.SofyCommunityTv.setSharing(app, sim)
+        PainelArmazem.registrar(app, ip, "Ajudar outras casas", if (sim) "ligado" else "desligado")
+        return json(200, JSONObject().put("ok", true).put("community_share", br.paulo.tvlauncher.observer.SofyCommunityTv.sharing(app))
+            .put("fleet_consent", br.paulo.tvlauncher.observer.SofyCommunityTv.fleetConsent(app)))
+    }
+    val ligar = try { o.getBoolean("voice") } catch (e: Exception) { return erro(400, "falta voice") }
+    SofyVoice.setVoiceOn(app, ligar)
+    PainelArmazem.registrar(app, ip, "Sofy fala", if (ligar) "ligada" else "desligada")
+    return json(200, JSONObject().put("ok", true).put("voice_on", ligar))
+}
+
+internal fun PainelWeb.sofyAiEstado(): Resposta {
+    return json(200, br.paulo.tvlauncher.observer.SofyAi.json(app)
+        .put("cases", br.paulo.tvlauncher.observer.SofyRepairTv.reportJson(app).optJSONArray("cases")))
+}
+
+internal fun PainelWeb.sofyAiMudar(req: Requisicao, ip: String): Resposta {
+    val o = try { JSONObject(req.corpoTexto()) } catch (e: Exception) { return erro(400, "JSON") }
+    // {"backup":true,...} = a IA RESERVA (segunda chave; também dá a segunda opinião sobre regra nova).
+    val slot = if (o.optBoolean("backup")) br.paulo.tvlauncher.observer.SofyAi.BACKUP else ""
+    if (o.optBoolean("test")) return json(200, JSONObject().put("ok", br.paulo.tvlauncher.observer.SofyAi.test(app, slot)))
+    val pronto = br.paulo.tvlauncher.observer.SofyAi.save(app, o.optString("provider"), o.optString("base"), o.optString("model"),
+        if (o.has("key")) o.optString("key") else null, slot, if (o.has("model_review")) o.optString("model_review") else null)
+    if (o.has("budget_tokens")) br.paulo.tvlauncher.observer.SofyAi.setBudget(app, o.optLong("budget_tokens"))
+    PainelArmazem.registrar(app, ip, if (slot.isEmpty()) "IA da Sofy" else "IA reserva da Sofy", o.optString("provider").ifEmpty { "nenhuma" })
+    return json(200, JSONObject().put("ok", true).put("ready", pronto))
+}
+
+internal fun PainelWeb.liberarMemoria(ip: String): Resposta {
+    val ganho = PainelSaude.liberar(app)
+    PainelArmazem.registrar(app, ip, "liberar memória", if (ganho == null) "sem shell" else "ok, ${ganho / 1048576} MB")
+    return if (ganho == null) erro(503, "o shell do launcher não respondeu (a depuração sem fio está ligada?)")
+    else json(200, JSONObject().put("ok", true).put("ganho", ganho))
+}

@@ -83,7 +83,7 @@ class PanelProfilesTest {
     @Test fun apagarMostraONomeDaTvNuncaVazio() {
         // O /api/perfil manda "mostrar" (Perfil.nome, "Pessoa" num local sem nome) e o app.js usa no título do apagar.
         fun fonte(vararg c: String) = c.map(::File).first { it.isFile }.readText()
-        val web = CodeSource.file("PainelWeb.kt").readText()
+        val web = CodeSource.file("PanelAccounts.kt").readText()   // as rotas de perfil saíram do PainelWeb (02/12/2026)
         val js = fonte("src/main/assets/painel/app.js", "app/src/main/assets/painel/app.js")
         assertTrue("o /api/perfil não manda \"mostrar\"", ".put(\"mostrar\", Perfil.nome(app, c))" in web)
         assertTrue("o /api/perfil/nome não recusa o vazio num perfil local", "PanelProfiles.recusaNome(" in web)
