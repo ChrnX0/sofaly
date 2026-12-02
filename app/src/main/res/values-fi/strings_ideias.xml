@@ -52,4 +52,8 @@
     <string name="noite_casa_fim">Yö päättyy</string>
     <string name="noite_casa_corpo">Älä häiritse ja yösuodatin seuraavat tätä aikaa. Lasten nukkumaanmenoaika pysyy omanaan.</string>
     <string name="noite_casa_corpo_filtro_proprio">Älä häiritse seuraa tätä aikaa. Yösuodattimella on oma aika; aseta samat tunnit, niin se seuraa taas kodin yötä.</string>
+    <string name="home_devolver">Palauta aloitusnäyttö Googlelle</string>
+    <string name="home_retomar">Käytä Sofalya aloitusnäyttönä</string>
+    <string name="home_devolver_det">Sofaly pysyy asennettuna, mitään ei poisteta. Avaa sen kuvake Googlen aloitusnäytöllä, niin saat sen takaisin.</string>
+    <string name="dono_desfazer">Mikä muuttuu: Sofalysta tulee aloitusnäyttö ja se voi piilottaa sovelluksia. Näin perut: Asetukset > Järjestelmä > ”Palauta aloitusnäyttö Googlelle” (Sofaly pysyy asennettuna ja Googlen aloitusnäyttö palaa heti).</string>
 </resources>

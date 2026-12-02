@@ -52,4 +52,8 @@
     <string name="noite_casa_fim">Nacht eindigt</string>
     <string name="noite_casa_corpo">Niet storen en het nachtfilter volgen deze tijd. Bedtijd voor kinderen heeft een eigen tijd.</string>
     <string name="noite_casa_corpo_filtro_proprio">Niet storen volgt deze tijd. Het nachtfilter heeft een eigen tijd; zet dezelfde uren om weer de nacht in huis te volgen.</string>
+    <string name="home_devolver">Beginscherm teruggeven aan Google</string>
+    <string name="home_retomar">Sofaly als beginscherm gebruiken</string>
+    <string name="home_devolver_det">Sofaly blijft geïnstalleerd, er wordt niets gewist. Open het pictogram op het Google-beginscherm om het terug te halen.</string>
+    <string name="dono_desfazer">Wat verandert: Sofaly wordt het beginscherm en kan apps verbergen. Zo maak je het ongedaan: Instellingen > Systeem > “Beginscherm teruggeven aan Google” (Sofaly blijft geïnstalleerd en het Google-beginscherm komt meteen terug).</string>
 </resources>

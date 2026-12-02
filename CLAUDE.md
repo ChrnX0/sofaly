@@ -195,6 +195,7 @@ which references shaped the result.
   test-only `test-support/android-json` module, not Maven's, which parses `[1,]`, escapes `/` and handles nulls differently from the TV). `scripts/testes-puros.sh <Test>` compiles one pure
   test with kotlinc and a hand-kept file list per test; 24 of those lists were already stale on 30/11/2026, so a FALHOU there
   is not proof of a bug (AcmeClientTest via `scripts/acme-pebble.sh` still uses it).
+- New user-facing strings are translated into ALL app languages in the same PR (02/12/2026, Paulo's team rule); never raise the ceiling in `app/src/test/resources/traducoes-faltando.txt`, it only goes down.
 - Screen test (idea 96): `./gradlew testReleaseUnitTest -Ptelas` draws the main screens with Robolectric (native
   graphics, 960x540 dp TV, en + pt) into `app/build/telas/` and fails if text shrank, got cut, overlaps other text or
   focus vanished, compared with `app/src/test/telas/referencia.json`. Changed a screen on purpose (or fixed one)? Rerun

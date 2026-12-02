@@ -52,4 +52,8 @@
     <string name="noite_casa_fim">Noc končí</string>
     <string name="noite_casa_corpo">Nerušit a noční filtr se řídí tímto časem. Večerka dětí má vlastní.</string>
     <string name="noite_casa_corpo_filtro_proprio">Nerušit se řídí tímto časem. Noční filtr má vlastní čas; nastavte stejné hodiny, aby se znovu řídil nocí v domě.</string>
+    <string name="home_devolver">Vrátit domovskou obrazovku Googlu</string>
+    <string name="home_retomar">Používat Sofaly jako domovskou obrazovku</string>
+    <string name="home_devolver_det">Sofaly zůstane nainstalovaný, nic se nemaže. Otevřete jeho ikonu na domovské obrazovce Googlu a vrátíte ho zpět.</string>
+    <string name="dono_desfazer">Co se změní: Sofaly se stane domovskou obrazovkou a může skrývat aplikace. Jak to vrátit: Nastavení > Systém > „Vrátit domovskou obrazovku Googlu“ (Sofaly zůstane nainstalovaný a domovská obrazovka Googlu se hned vrátí).</string>
 </resources>
