@@ -1,6 +1,6 @@
 // API da Sofaly (Cloudflare Worker, api.sofaly.tv). Roteia cada pedido para a caixa postal (Durable Object) certa.
 // Rotas (todas assinadas pelo aparelho com Ed25519, menos as marcadas "pública"):
-//   POST   /v1/envelope/<id>       manda um envelope cifrado para a caixa do aparelho <id>
+//   POST   /v1/envelope/<id>       manda um envelope cifrado para a caixa do aparelho <id> (404 se o dono nunca a usou)
 //   GET    /v1/inbox               WebSocket: recebe envelopes na hora (o aparelho confirma com {"ack":[ids]})
 //   GET    /v1/inbox/pending       o mesmo, sem WebSocket
 //   POST   /v1/inbox/ack           {"ids":[...]} apaga o que já foi recebido
@@ -172,6 +172,7 @@ export default {
     }
 
     if (path === '/v1/pairing' && req.method === 'POST') {
+      await mailbox(env, who.id).claim();   // a TV que mostra o código vai receber a apresentação na caixa dela
       for (let attempt = 0; attempt < 3; attempt++) {
         const code = newCode();
         const r = await pairing(env, code).open(who.id);
@@ -186,6 +187,7 @@ export default {
       if (body.byteLength > LIMITS.envelopeBytes) return json({ error: 'too large' }, 413);
       const r = await pairing(env, use[1]).use();
       if (r.error) return fail(r);
+      await mailbox(env, who.id).claim();   // quem digitou o código recebe a resposta da outra TV na caixa dele
       const tvBox = mailbox(env, r.tv);
       await tvBox.allow(who.id);   // #607: quem tinha o código vira conhecido da caixa da TV
       const delivery = await tvBox.deliver(who.id, body.buffer);

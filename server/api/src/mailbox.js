@@ -11,6 +11,7 @@ export class Mailbox extends DurableObject {
     super(ctx, env);
     this.sql = ctx.storage.sql;
     this.ready = false;
+    this.owned = false;
   }
 
   // Tabelas criadas só quando a caixa vai guardar algo. Antes eram criadas no construtor, e criar tabela é escrita:
@@ -27,8 +28,27 @@ export class Mailbox extends DurableObject {
     this.ready = true;
   }
 
+  // O dono (o aparelho deste id) já usou a caixa? Marcado no primeiro uso dele (claim). Antes disso a caixa não aceita
+  // envelope: um id inventado ou copiado de um certificado não vira caixa guardada (proposta 1B, 01/12/2026). Só lê.
+  isOwned() {
+    if (this.owned) return true;
+    if (!this.ready && !this.hasTable('meta')) return false;
+    this.owned = this.sql.exec("SELECT COUNT(*) AS n FROM meta WHERE k = 'owner'").one().n > 0;
+    return this.owned;
+  }
+
+  // Uso do próprio dono (pedido assinado com a chave deste id): conectar, ler, confirmar, declarar conhecidos, desafio
+  // DNS, abrir ou usar um código de pareamento. Grava uma vez só.
+  claim() {
+    if (this.isOwned()) return;
+    this.schema();
+    this.sql.exec("INSERT OR IGNORE INTO meta VALUES ('owner', ?)", String(now()));
+    this.owned = true;
+  }
+
   // Guarda um envelope e, se o aparelho estiver conectado, entrega na hora.
   async deliver(sender, data /* ArrayBuffer */) {
+    if (!this.isOwned()) return { error: 'unknown inbox', status: 404 };   // sem escrever nada
     this.schema();
     const t = now();
     if (data.byteLength > LIMITS.envelopeBytes) return { error: 'too large', status: 413 };
@@ -62,7 +82,7 @@ export class Mailbox extends DurableObject {
 
   // O dono declara quem conhece (os aparelhos pareados). Troca a lista inteira; a partir daí vale o limite de estranhos.
   setAllowed(ids) {
-    this.schema();
+    this.claim();
     this.sql.exec('DELETE FROM allowed');
     for (const id of ids) this.sql.exec('INSERT OR IGNORE INTO allowed VALUES (?)', id);
     this.sql.exec("INSERT OR REPLACE INTO meta VALUES ('allow', '1')");
@@ -77,7 +97,7 @@ export class Mailbox extends DurableObject {
 
   // Lista o que espera entrega (para quem não usa WebSocket).
   pending() {
-    this.schema();
+    this.claim();
     this.deleteExpired();
     return this.sql.exec('SELECT id, sender, created, data FROM envelopes ORDER BY created').toArray()
       .map((e) => ({ id: e.id, from: e.sender, created: e.created, data: base64(e.data) }));
@@ -85,7 +105,7 @@ export class Mailbox extends DurableObject {
 
   // O aparelho confirma o que recebeu; só então o envelope é apagado (entregar = apagar).
   ack(ids) {
-    this.schema();
+    this.claim();
     for (const id of ids.slice(0, LIMITS.envelopesPerInbox)) this.sql.exec('DELETE FROM envelopes WHERE id = ?', String(id));
   }
 
@@ -119,7 +139,7 @@ export class Mailbox extends DurableObject {
   // Desafio do Let's Encrypt (DNS-01) do certificado desta TV. As máquinas de DNS leem por GET público.
   setTxt(value) {
     if (!TXT_RE.test(value)) return { error: 'invalid value', status: 400 };
-    this.schema();
+    this.claim();
     this.deleteExpired();
     // Um certificado pede no máximo 2 desafios (nome e *.nome); 4 dá folga para uma nova tentativa.
     if (this.sql.exec('SELECT COUNT(*) AS n FROM txt').one().n >= 4) return { error: 'too many challenges', status: 429 };
@@ -127,7 +147,7 @@ export class Mailbox extends DurableObject {
     return {};
   }
 
-  deleteTxt() { this.schema(); this.sql.exec('DELETE FROM txt'); }
+  deleteTxt() { this.claim(); this.sql.exec('DELETE FROM txt'); }
 
   // Só leitura: numa caixa que nunca guardou nada, responde vazio sem criar tabela (nada fica gravado).
   readTxt() {
@@ -154,6 +174,14 @@ export class Mailbox extends DurableObject {
   async alarm() {
     this.schema();
     this.deleteExpired();
+    // Caixa de antes da marca de dono, sem dono e sem nada esperando: apaga tudo (tabelas e alarme). Caixa nova sem dono
+    // nem chega aqui (não grava). Se for de uma TV real que só não conectou ainda, nada se perde: a lista de conhecidos
+    // é declarada de novo a cada conexão, e o desafio DNS vale 1 h.
+    if (!this.isOwned() && this.sql.exec('SELECT COUNT(*) AS n FROM envelopes').one().n === 0) {
+      await this.ctx.storage.deleteAll();
+      this.ready = false;
+      return;
+    }
     const next = this.sql.exec('SELECT MIN(expires) AS m FROM envelopes').one().m;
     if (next) await this.ctx.storage.setAlarm(next * 1000);
   }
