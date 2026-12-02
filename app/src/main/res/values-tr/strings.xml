@@ -540,8 +540,7 @@
     <string name="rede_smb_titulo">Paylaşılan klasör</string>
     <string name="rede_smb_explica">Windows’taki gibi adres: \\\\sunucu\\klasör (örn. \\\\192.168.0.10\\Filmler). Boş kullanıcı adı ve şifre = misafir.</string>
     <string name="rede_smb_endereco">\\\\sunucu\\klasör</string>
-    <string name="rede_smb_endereco_erro">Sunucu veya klasör eksik (örn. \\\
-AS\\Filmler).</string>
+    <string name="rede_smb_endereco_erro">Sunucu veya klasör eksik (örn. \\\\NAS\\Filmler).</string>
     <string name="rede_smb_usuario">Kullanıcı adı (isteğe bağlı)</string>
     <string name="rede_smb_senha">Şifre (isteğe bağlı)</string>
     <string name="rede_jf_explica">%1$s sunucu adresi (örn. 192.168.0.10 veya nas:8096), kullanıcı adı ve şifre. Şifre TV’de saklanmaz.</string>

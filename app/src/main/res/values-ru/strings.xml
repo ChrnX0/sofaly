@@ -540,8 +540,7 @@
     <string name="rede_smb_titulo">Общая папка</string>
     <string name="rede_smb_explica">Адрес как в Windows: \\\\сервер\\папка (напр. \\\\192.168.0.10\\Фильмы). Пустые имя и пароль = гость.</string>
     <string name="rede_smb_endereco">\\\\сервер\\папка</string>
-    <string name="rede_smb_endereco_erro">Не указан сервер или папка (напр. \\\
-AS\\Фильмы).</string>
+    <string name="rede_smb_endereco_erro">Не указан сервер или папка (напр. \\\\NAS\\Фильмы).</string>
     <string name="rede_smb_usuario">Имя пользователя (необязательно)</string>
     <string name="rede_smb_senha">Пароль (необязательно)</string>
     <string name="rede_jf_explica">Адрес сервера %1$s (напр. 192.168.0.10 или nas:8096), имя пользователя и пароль. Пароль не хранится на ТВ.</string>

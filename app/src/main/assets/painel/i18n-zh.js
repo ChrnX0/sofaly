@@ -1,5 +1,10 @@
 // Painel em zh (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Backup noturno ligado.":"夜间备份已开启。",
+"Backup noturno desligado.":"夜间备份已关闭。",
+"Filtro salvo.":"筛选已保存。",
+"Salvo. A TV procura no guia em alguns segundos; abra esta aba de novo para ver os lembretes.":"已保存。电视将在几秒后搜索节目指南；重新打开此标签页即可查看提醒。",
+"leitor de QR não carregou":"QR 读取器未加载",
 "esse aparelho já não tem acesso":"此设备已无访问权限",
 "noite da casa":"家中夜间",
 "celular pareado para usar de fora de casa":"已配对、可在外使用的手机",
@@ -2349,6 +2354,8 @@ traduzirPainelCom({T:{
 "não consegui criar o perfil":"无法创建个人资料",
 "não consegui apagar o perfil":"无法删除个人资料",
 },P:[
+["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","已发送 $1 个文件。"],
+["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 将能在电视上执行 adb 能做的操作。"],
 ["^Válido\\ até\\ (.+)\\.\\ Impressão\\ digital\\ \\(confere\\ com\\ a\\ do\\ painel\\ em\\ outro\\ aparelho\\):$","有效期至 $1。指纹（与另一台设备上面板中的指纹核对）："],
 ["^Faltam\\ (\\d+)\\ dias\\ para\\ vencer\\.\\ Gere\\ um\\ novo\\ no\\ painel\\ \\(Acesso\\ remoto,\\ cartão\\ \"Instalar\\ como\\ app\\ \\(https\\)\"\\)\\ e\\ instale\\ de\\ novo\\.$","还有 $1 天过期。请在面板中生成新证书（远程访问，“安装为应用(https)”卡片）并重新安装。"],
 ["^Se\\ o\\ nome\\ (.+?)\\ não\\ abrir,\\ o\\ roteador\\ não\\ conhece\\ esse\\ nome\\.\\ Use\\ este\\ endereço:$","如果名称 $1 打不开，说明路由器不认识这个名称。请使用此地址："],
