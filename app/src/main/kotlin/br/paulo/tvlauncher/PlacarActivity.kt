@@ -3,7 +3,6 @@ package br.paulo.tvlauncher
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.os.Bundle
-import android.text.format.DateUtils
 import android.view.View
 import br.paulo.tvlauncher.observer.Falhas
 import br.paulo.tvlauncher.observer.FalhasTv
@@ -91,20 +90,14 @@ class PlacarActivity : Activity() {
             }
             tela.group(getString(R.string.elv_placar_titulo))
         }
-        val agora = System.currentTimeMillis()
         for (l in linhas) {
             val c = tela.card()
             tela.name(c, nome(l.pilar))
             if (l.numero == null) tela.caption(c, getString(R.string.elv_nao_medido))
             else {
                 tela.number(c, numero(l.numero!!))
-                // Meta e "há quanto tempo" numa linha só: um cartão a menos de altura, e os 7 cabem na tela sem rolar (02/12/2026).
-                val meta = l.alvo?.let { getString(R.string.elv_alvo, numero(it)) }
-                val quando = l.medidoEm?.let {
-                    if (agora - it < DateUtils.MINUTE_IN_MILLIS) getString(R.string.elv_agora)
-                    else DateUtils.getRelativeTimeSpanString(it, agora, DateUtils.MINUTE_IN_MILLIS).toString()
-                }
-                listOfNotNull(meta, quando).takeIf { it.isNotEmpty() }?.let { tela.caption(c, it.joinToString("  ·  ")) }
+                // Só a meta: "há quanto tempo medi" ficava numa 2ª linha e empurrava a fileira de baixo para fora da tela (02/12/2026).
+                l.alvo?.let { tela.caption(c, getString(R.string.elv_alvo, numero(it))) }
             }
             if (l.pilar == Placar.Pilar.LIGA && quedas != null) {
                 val n = quedas.quedas + quedas.travadas
