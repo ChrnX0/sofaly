@@ -49,8 +49,33 @@ object FundoMeuRegras {
     /** Teto do fundo na memória: 1920x1080, mesmo numa tela maior (a TV escala; 4K inteiro não cabe numa de 32 bits). */
     const val TETO_LARGURA = 1920
     const val TETO_ALTURA = 1080
-    fun alvo(larguraTela: Int): Int = larguraTela.coerceIn(1, TETO_LARGURA)
-    fun alvoAlt(alturaTela: Int): Int = alturaTela.coerceIn(1, TETO_ALTURA)
+    /** No descanso a foto passa atrás de um véu escuro e do relógio: 1280x720 basta (4 MB em vez de 8 cada) e a TV escala. */
+    const val TETO_DESCANSO_LARGURA = 1280
+    const val TETO_DESCANSO_ALTURA = 720
+    fun alvo(larguraTela: Int, teto: Int = TETO_LARGURA): Int = larguraTela.coerceIn(1, teto)
+    fun alvoAlt(alturaTela: Int, teto: Int = TETO_ALTURA): Int = alturaTela.coerceIn(1, teto)
+
+    /**
+     * A ordem das mídias do descanso. Antes era tudo embaralhado junto: com 1 vídeo entre 40 fotos, em 15 min (uma troca
+     * por minuto) ele aparecia em menos da metade das vezes, e quem mandou o vídeo achava que não funcionava (Sala
+     * 02/12/2026). Agora, havendo vídeo, o primeiro item é um vídeo e depois vem um a cada [CADA] itens; o resto são fotos
+     * (e GIFs). Cada grupo continua embaralhado. Pura (FundoMeuRegrasTest).
+     */
+    const val CADA = 3
+    fun ordemDoPalco(imagens: List<java.io.File>, videos: List<java.io.File>, aleatorio: java.util.Random = java.util.Random()): List<java.io.File> {
+        val fotos = imagens.shuffled(aleatorio).iterator()
+        val clipes = videos.shuffled(aleatorio)
+        if (clipes.isEmpty()) return fotos.asSequence().toList()
+        val saida = ArrayList<java.io.File>(imagens.size + clipes.size)
+        var v = 0
+        // vídeo, 2 fotos, vídeo, 2 fotos...; acabando as fotos os vídeos que sobram vão no fim, e vice-versa
+        while (v < clipes.size || fotos.hasNext()) {
+            if (v < clipes.size) saida += clipes[v++]
+            repeat(CADA - 1) { if (fotos.hasNext()) saida += fotos.next() }
+            if (v >= clipes.size) { while (fotos.hasNext()) saida += fotos.next() }
+        }
+        return saida
+    }
 
     /** Fator de redução (potência de 2) para decodificar uma imagem [w]x[h] perto de [alvoW]x[alvoH] sem estourar memória. */
     fun amostragem(w: Int, h: Int, alvoW: Int, alvoH: Int): Int = SampleSize.of(w, h, alvoW, alvoH, SampleSize.Mode.BOTH_SIDES_HALF)

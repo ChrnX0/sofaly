@@ -64,4 +64,37 @@ class FundoMeuRegrasTest {
         assertTrue(src.contains("volume = 0f"))
         assertTrue(src.contains("setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, true)"))
     }
+
+    private fun arq(vararg n: String) = n.map { java.io.File(it) }
+
+    /** O vídeo que a pessoa mandou tem de passar cedo: o primeiro item é vídeo e depois vem um a cada 3 (Sala 02/12/2026: nunca apareceu). */
+    @Test fun videoEntraCedoNoPalco() {
+        val fotos = arq(*Array(40) { "f$it.jpg" })
+        val ordem = FundoMeuRegras.ordemDoPalco(fotos, arq("meu.mp4"), java.util.Random(7))
+        assertEquals("meu.mp4", ordem[0].name)
+        assertEquals(41, ordem.size)
+        assertEquals(fotos.map { it.name }.toSet(), ordem.drop(1).map { it.name }.toSet())   // nenhuma foto some nem repete
+    }
+
+    @Test fun variosVideosFicamEspalhados() {
+        val ordem = FundoMeuRegras.ordemDoPalco(arq(*Array(9) { "f$it.jpg" }), arq("a.mp4", "b.mp4", "c.mp4"), java.util.Random(1))
+        assertEquals(listOf(0, 3, 6), ordem.withIndex().filter { it.value.name.endsWith(".mp4") }.map { it.index })
+        assertEquals(12, ordem.size)
+    }
+
+    @Test fun semVideoOuSemFotoNadaQuebra() {
+        assertEquals(5, FundoMeuRegras.ordemDoPalco(arq(*Array(5) { "f$it.jpg" }), emptyList()).size)
+        assertEquals(listOf("a.mp4", "b.mp4"), FundoMeuRegras.ordemDoPalco(emptyList(), arq("a.mp4", "b.mp4"), java.util.Random(3)).map { it.name }.sorted())
+        assertTrue(FundoMeuRegras.ordemDoPalco(emptyList(), emptyList()).isEmpty())
+    }
+
+    /** No descanso a foto é decodificada em 1280x720 no máximo; a da HOME continua até 1920x1080. */
+    @Test fun descansoDecodificaMenor() {
+        assertEquals(1280, FundoMeuRegras.alvo(1920, FundoMeuRegras.TETO_DESCANSO_LARGURA))
+        assertEquals(720, FundoMeuRegras.alvoAlt(1080, FundoMeuRegras.TETO_DESCANSO_ALTURA))
+        assertEquals(1920, FundoMeuRegras.alvo(3840))
+        val src = CodeSource.file("SleepingHome.kt").readText()
+        assertTrue("o palco usa o tamanho compacto", src.contains("compacto = true"))
+        assertTrue("a foto que sai é solta na hora", src.contains("FundoVivo)?.soltar()"))
+    }
 }
