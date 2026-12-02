@@ -115,8 +115,6 @@ internal fun MainActivity.vitrineDoItem(item: HomeCruz.Item) {
     v.mostrar(p, nomeDe(p), AppChannels.doApp(cartoesApps, p).take(AppChannels.MAX_VITRINE), item.icone)
 }
 
-/** Id do item "Continuar" no topo de cada mundo: este prefixo + o id do que ele retoma (não repete o id da coluna). */
-internal const val PREFIXO_CONTINUAR = "cont:"
 
 /**
  * O "Continuar" de um mundo (Paulo, 21/11/2026: "cada categoria recebe um continuar como primeiro item"): a última coisa
