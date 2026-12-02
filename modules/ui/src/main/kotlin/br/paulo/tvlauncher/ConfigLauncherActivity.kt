@@ -57,7 +57,6 @@ import br.paulo.tvlauncher.player.ContaIptv
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.privilege.Confirmacoes
 import br.paulo.tvlauncher.privilege.Debloat
-import br.paulo.tvlauncher.privilege.PrivilegioDO
 import br.paulo.tvlauncher.screensaver.SleepingHome
 import br.paulo.tvlauncher.screensaver.SleepingLook
 import br.paulo.tvlauncher.screensaver.SleepingLookNomes
@@ -163,7 +162,7 @@ class ConfigLauncherActivity : Activity() {
         )
     }
 
-    internal var abaAtual = 0
+    var abaAtual = 0
     /** Painel ao lado (ScreenStyle.PANEL, 25/11/2026): a tela é um vidro à direita por cima da HOME viva ([SidePanel]). */
     internal var painel = false
     /** A janela é mesmo o vidro ao lado da HOME (só no jeito PANEL); [painel] também vale no GUIADO (lista estreita). */
@@ -180,7 +179,7 @@ class ConfigLauncherActivity : Activity() {
     /** O que segura o menu das abas (no painel, uma fileira em cima que some quando a porta tem uma aba só). */
     internal lateinit var caixaMenu: View
     private var naGradeAoAbrir = false
-    internal var abaMontada = -1   // qual aba está desenhada no conteúdo agora
+    var abaMontada = -1   // qual aba está desenhada no conteúdo agora
     // Elevação 12.2: busca nos ajustes. [indexando] = a aba sendo montada só para o índice (-1 = montagem de verdade).
     internal var indexando = -1
     internal var indice: List<BuscaAjustes.Entrada>? = null
@@ -196,7 +195,7 @@ class ConfigLauncherActivity : Activity() {
     internal lateinit var conteudo: LinearLayout
     internal lateinit var rolagem: ScrollView
     internal lateinit var dica: FrameLayout
-    internal val itensMenu = ArrayList<TextView>()
+    val itensMenu = ArrayList<TextView>()
     /** Como estava a cara da HOME antes do 1º visual pronto desta visita ("Como estava" volta a ela; ConfigLooksRow). */
     internal var fotoVisuais: Map<String, Int?>? = null
     internal var reconstruirAoVoltar = false   // voltou de outra tela (Android, canais bloqueados): redesenha a aba

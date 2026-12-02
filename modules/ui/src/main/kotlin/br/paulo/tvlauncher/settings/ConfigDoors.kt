@@ -30,7 +30,7 @@ private const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
  * usam não mudam); a porta é só um agrupamento delas. Referências do Mobbin: Brink e Expedia (grade de categorias com
  * ícone tingido), Apple Games, e o "Settings" do WhatsApp e do bunq para a página de dentro.
  */
-internal object PortasConfig {
+object PortasConfig {
     /** Cada porta = as abas dela (índices de [ConfigLauncherActivity.abas]), na ordem do menu. */
     val PORTAS: List<List<Int>> = listOf(
         listOf(0),          // Tela inicial
