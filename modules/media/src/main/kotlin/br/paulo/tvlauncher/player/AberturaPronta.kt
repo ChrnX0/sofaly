@@ -1,6 +1,9 @@
 package br.paulo.tvlauncher.player
 
-import org.json.JSONObject
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
 
 /**
  * Abertura pulada sem ninguém marcar (elevação 6.3, onda 1, 17/11/2026): as REGRAS (AberturaProntaTest). A parte de
@@ -30,15 +33,15 @@ object AberturaPronta {
 
     /** O trecho da abertura na resposta, ou null (sem marcação, pouca confiança, ou "este episódio não tem abertura"). */
     fun ler(json: String?): AberturaSerie.Marca? {
-        return try {
-            val o = JSONObject(json ?: return null)
-            if (o.optBoolean("no_intro")) return null
-            val i = o.optJSONObject("intro") ?: return null
-            if (i.optDouble("confidence", 1.0) < CONFIANCA_MIN) return null
-            val ini = if (i.has("start_ms")) i.getLong("start_ms") else (i.getDouble("start_sec") * 1000).toLong()
-            val fim = if (i.has("end_ms")) i.getLong("end_ms") else (i.getDouble("end_sec") * 1000).toLong()
-            AberturaSerie.Marca(ini, fim).takeIf { AberturaSerie.valida(it) }
-        } catch (_: Exception) { null }
+        val o = TmdbJson.top(json ?: return null, IntroDbReply.serializer()) ?: return null
+        if (o.noIntro == true) return null
+        val raw = o.intro as? JsonObject ?: return null
+        val i = TmdbJson.objeto(raw, IntroDbIntro.serializer()) ?: return null
+        if ((i.confidence ?: 1.0) < CONFIANCA_MIN) return null
+        // Campo presente e ilegível derruba a marcação inteira (como o getLong/getDouble de antes).
+        val ini = if ("start_ms" in raw) i.startMs ?: return null else ((i.startSec ?: return null) * 1000).toLong()
+        val fim = if ("end_ms" in raw) i.endMs ?: return null else ((i.endSec ?: return null) * 1000).toLong()
+        return AberturaSerie.Marca(ini, fim).takeIf { AberturaSerie.valida(it) }
     }
 
     /**
@@ -55,3 +58,14 @@ object AberturaPronta {
     /** O que vai para o cache: a resposta numa linha só, ou "-" quando não há marcação. */
     fun paraCache(resposta: String?, agora: Long) = "$agora|" + (resposta?.replace('\n', ' ') ?: "-")
 }
+
+/** A resposta do IntroDB (/segments), tipada (refatoração G, 02/12/2026; golden em IntroTmdbJsonTest). */
+@Serializable class IntroDbReply(@SerialName("no_intro") val noIntro: TmBool = null, val intro: JsonElement? = null)
+
+@Serializable class IntroDbIntro(
+    val confidence: TmNumber = null,
+    @SerialName("start_ms") val startMs: TmLong = null,
+    @SerialName("end_ms") val endMs: TmLong = null,
+    @SerialName("start_sec") val startSec: TmNumber = null,
+    @SerialName("end_sec") val endSec: TmNumber = null,
+)

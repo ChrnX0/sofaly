@@ -1,0 +1,3 @@
+{"total_count":4,"entries":[{"id":"12345","type":"folder","name":"Filmes","etag":"1"},{"id":"67890","type":"file","name":"Show.mp4","size":629644},
+{"id":"","type":"file","name":"sem id"},{"id":"555","type":"web_link","name":"Link"},{"id":777,"type":"file","name":"Id número.mkv","size":"10"}],
+"offset":0,"limit":1000,"order":[{"by":"type","direction":"ASC"}]}

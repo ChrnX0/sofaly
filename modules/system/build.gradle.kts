@@ -5,6 +5,7 @@
 plugins {
     id("com.android.library")
     id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.serialization")   // JSON tipado (NuvemModels; refatoração G)
 }
 
 android {
@@ -30,6 +31,7 @@ dependencies {
     implementation(project(":listen"))
     // Mesmas versões do :app (nada novo entra no APK).
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")   // JSON tipado (NuvemModels; refatoração G)
     implementation("androidx.annotation:annotation:1.11.0")
     implementation("com.google.zxing:core:3.5.4")
     // GpuTrim (02/12/2026, veio do :app): solta a memória de GPU da HOME por uma API escondida. Mesma versão do :app.

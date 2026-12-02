@@ -62,11 +62,11 @@ object Jellyfin {
         return achados.values.toList()
     }
 
-    fun lerAchado(texto: String, emby: Boolean = false): Achado? = runCatching {
-        val o = JSONObject(texto)
-        val end = o.optString("Address").trimEnd('/')
-        if (!end.startsWith("http://") && !end.startsWith("https://")) null else Achado(o.optString("Name").ifEmpty { end }, end, emby)
-    }.getOrNull()
+    fun lerAchado(texto: String, emby: Boolean = false): Achado? {
+        val o = TmdbJson.top(texto, JellyfinDiscovery.serializer()) ?: return null
+        val end = o.address.orEmpty().trimEnd('/')
+        return if (!end.startsWith("http://") && !end.startsWith("https://")) null else Achado(o.name.orEmpty().ifEmpty { end }, end, emby)
+    }
 
     // ---------------------------------------------------------------- 2. entrar
 
@@ -98,12 +98,13 @@ object Jellyfin {
     }
 
     /** O nome que o dono deu ao servidor ("ServerName"), ou null. */
-    fun lerNomeServidor(texto: String): String? = runCatching { JSONObject(texto).optString("ServerName").trim().ifEmpty { null } }.getOrNull()
+    fun lerNomeServidor(texto: String): String? = TmdbJson.top(texto, JellyfinPublicInfo.serializer())?.serverName?.trim()?.ifEmpty { null }
 
+    /** O token e o id do usuário do login; lança se a resposta não traz os dois (quem chama mostra o erro). */
     fun lerLogin(texto: String): Pair<String, String> {
-        val o = JSONObject(texto)
-        val token = o.optString("AccessToken")
-        val uid = o.optJSONObject("User")?.optString("Id").orEmpty()
+        val o = TmdbJson.top(texto, JellyfinAuth.serializer())
+        val token = o?.accessToken.orEmpty()
+        val uid = o?.user?.id.orEmpty()
         require(token.isNotEmpty() && uid.isNotEmpty()) { "login sem token" }
         return token to uid
     }

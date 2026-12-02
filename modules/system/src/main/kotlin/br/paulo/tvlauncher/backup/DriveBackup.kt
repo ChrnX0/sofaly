@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.backup
 
+import br.paulo.tvlauncher.GoogleJson
 import br.paulo.tvlauncher.Http
 import android.content.Context
 import android.util.Log
@@ -76,13 +77,13 @@ object DriveBackup {
             throw IllegalStateException("conecte a conta do Google Drive de novo")
         }
         val resposta = LoginGoogle.renovar(ctx, r)
-        return when (DriveRegras.renovacao(resposta)) {
-            DriveRegras.Renovacao.OK -> resposta.getString("access_token")
+        return when (DriveRegras.renovacao(resposta.accessToken, resposta.error)) {
+            DriveRegras.Renovacao.OK -> resposta.accessToken!!
             DriveRegras.Renovacao.ENTRAR_DE_NOVO -> {
                 esquecer(ctx)
                 throw IllegalStateException("o Google tirou o acesso ao Drive; conecte a conta de novo")
             }
-            DriveRegras.Renovacao.TENTAR_DEPOIS -> throw IllegalStateException("o Google não respondeu (${resposta.optString("error").take(40)})")
+            DriveRegras.Renovacao.TENTAR_DEPOIS -> throw IllegalStateException("o Google não respondeu (${resposta.error.orEmpty().take(40)})")
         }
     }
 
@@ -136,17 +137,17 @@ object DriveBackup {
     fun pasta(ctx: Context, token: String, nome: String, chave: String): String {
         prefs(ctx).getString(chave, null)?.takeIf { DriveRegras.idValido(it) }?.let { id ->
             val (codigo, texto) = pedir("GET", "${DriveRegras.API}/$id?fields=id,trashed", token)
-            val naLixeira = runCatching { org.json.JSONObject(texto).optBoolean("trashed") }.getOrDefault(true)
+            val naLixeira = GoogleJson.naLixeira(texto)
             if (codigo in 200..299 && !naLixeira) return id
         }
         val (c1, t1) = pedir("GET", "${DriveRegras.API}?pageSize=10&fields=files(id)&q=" + enc(DriveRegras.consultaPasta(nome)), token)
         if (c1 !in 200..299) throw IllegalStateException("o Drive recusou (${c1}); a API do Drive está ligada no Google Cloud?")
-        val achada = org.json.JSONObject(t1).optJSONArray("files")?.optJSONObject(0)?.optString("id")?.takeIf { DriveRegras.idValido(it) }
+        val achada = GoogleJson.primeiroId(t1)?.takeIf { DriveRegras.idValido(it) }
         val id = achada ?: run {
             val meta = org.json.JSONObject().put("name", nome).put("mimeType", DriveRegras.TIPO_PASTA).toString()
             val (c2, t2) = pedir("POST", "${DriveRegras.API}?fields=id", token, meta.toByteArray(), "application/json; charset=UTF-8")
             if (c2 !in 200..299) throw IllegalStateException("não consegui criar a pasta no Drive ($c2)")
-            org.json.JSONObject(t2).optString("id").takeIf { DriveRegras.idValido(it) } ?: throw IllegalStateException("o Drive não devolveu a pasta")
+            GoogleJson.id(t2)?.takeIf { DriveRegras.idValido(it) } ?: throw IllegalStateException("o Drive não devolveu a pasta")
         }
         prefs(ctx).edit().putString(chave, id).apply()
         return id
