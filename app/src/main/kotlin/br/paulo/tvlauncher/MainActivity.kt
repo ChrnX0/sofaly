@@ -366,7 +366,8 @@ class MainActivity : Activity() {
                     SemInternet.Item.GRAVACOES to getString(R.string.grv_tela)))
             ui.post {
                 if (isDestroyed || estadoInternet().first) return@post
-                txtSemInternet.text = frase
+                // A mesma frase de 1 min atrás não é texto novo (cada setText avisa o leitor de tela).
+                if (txtSemInternet.text.toString() != frase) txtSemInternet.text = frase
                 pilulaSemInternet.visibility = View.VISIBLE
                 if (!semInternetCruz) { semInternetCruz = true; atualizarCruz() }
                 atualizarAvisos()
@@ -1148,7 +1149,11 @@ class MainActivity : Activity() {
         capa = CapaFoco(this).apply { desligada = tema == Tema.GALERIA || tema == Tema.MEU || tema == Tema.PLUGIN || fotoDaBarra != null || !LayoutHome.arteCruz(this@MainActivity) }   // Galeria: a obra é o fundo, sem brilho por cima
         montarCruz(raiz)
         conteudo = raiz
-        return FrameLayout(this).apply {
+        // A raiz só deixa subir ao leitor de tela o aviso de mudança que ele enxerga (ReaderQuiet; caça TalkBack lento,
+        // 02/12/2026): o fundo vivo, a capa e o que está escondido (barra recolhida, gaveta fechada) mudam sem avisar.
+        br.paulo.tvlauncher.home.ReaderQuiet.decorative(vivo)
+        br.paulo.tvlauncher.home.ReaderQuiet.decorative(capa)
+        return br.paulo.tvlauncher.home.ReaderQuiet.Frame(this).apply {
             clipChildren = false   // a tela que sobe (Continuar) desenha o que estava abaixo da borda
             addView(vivo, FrameLayout.LayoutParams(MATCH, MATCH))
             // Alto contraste (crítica de design 19/11/2026): véu quase preto sobre o fundo vivo e sem a capa do foco, para
@@ -2142,6 +2147,9 @@ class MainActivity : Activity() {
 
     /** Relógio grande do descanso (HomeAmbient): hora, data por extenso e o tempo de agora (espelha a pílula do clima). */
     internal fun montarRelogioCruz(): View = LinearLayout(this).apply {
+        // Enfeite para o leitor de tela: a hora ele lê na Ilha, e o descanso já se anuncia (cruz_ambiente). Assim o tique
+        // do minuto não vira aviso de mudança com a TV parada (caça TalkBack lento, 02/12/2026).
+        br.paulo.tvlauncher.home.ReaderQuiet.decorative(this)
         orientation = LinearLayout.VERTICAL
         gravity = Gravity.END
         val sombra = 0x99000000.toInt()
@@ -2185,6 +2193,8 @@ class MainActivity : Activity() {
     internal var ilhaVeu: View? = null
     internal var ilhaEvento: BarraIlha.Evento? = null
     internal var ilhaFila: List<BarraIlha.Evento> = emptyList()
+    /** A última fila da Ilha dita ao leitor de tela ([anunciarIlha]); null = fila vazia. */
+    internal var ilhaAnunciada: String? = null
     internal var ilhaPasso = 0
     internal var ilhaPontoView: View? = null
     // Ilha com as asas só de ícones (barra única, 30/11/2026): o grupo do evento e o detalhe do item em foco.

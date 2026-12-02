@@ -105,7 +105,10 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
         setPaddingRelative(dp(14), 0, dp(16), 0)
         // O leitor de tela lê a fila inteira (antes a pílula era invisível para ele e para o MCP).
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
-        accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+        // Sem região viva (caça TalkBack lento, 02/12/2026): numa região viva o Android manda um TYPE_WINDOW_CONTENT_CHANGED
+        // na hora, sem juntar, a cada setter de qualquer filho: o relógio a cada minuto, o timer a cada segundo, 12 de uma
+        // vez quando chegava um evento e 6-16 a cada passo do foco na faixa de cima. O que chega na fila é anunciado em
+        // [atualizarIlha] (anunciarIlha), uma vez.
         if (canto) {
             // Barra única (Paulo, 28/11/2026: "uma fusão do que temos hoje com a nossa ilha"): a Ilha e a pílula de status
             // das Fileiras viram uma só, no alto à direita: [ponto] [evento] | Wi-Fi, engrenagem, hora. Ancorada na
@@ -140,6 +143,8 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
             addView(contador, LinearLayout.LayoutParams(WRAP, WRAP).apply { marginStart = dp(10) })
         }
     }
+    // Os filhos (ponto, evento, hora, texto do foco) saem do leitor: a pílula fala por eles, e as mudanças deles não avisam.
+    br.paulo.tvlauncher.home.ReaderQuiet.speaksForChildren(pilula)
     // Pílula SEMPRE no centro (Paulo, 22/11/2026: "dinâmica" = se adapta ao que aparece nela). Mora numa faixa da
     // largura da tela só dela: a troca de tamanho anima nessa faixa (cresce/encolhe para os dois lados igual, como a
     // Dynamic Island) sem animar mais nada da HOME.
@@ -155,8 +160,9 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
         background = GradientDrawable().apply { cornerRadius = dp(br.paulo.tvlauncher.Estilo.RAIO).toFloat(); setColor(0xE60B0B0B.toInt()); setStroke(dp(1), 0x26FFFFFF) }
         setPaddingRelative(dp(16), dp(8), dp(16), dp(8))
         alpha = 0f
-        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO   // a pílula já lê a fila inteira
     }
+    // A pílula já lê a fila inteira; a dica que cresce embaixo é enfeite (o texto, a subida e o esmaecer não avisam).
+    br.paulo.tvlauncher.home.ReaderQuiet.decorative(dica)
     raiz.addView(dica, FrameLayout.LayoutParams(WRAP, WRAP, Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply {
         topMargin = dp(TOPO_PALCO + (ALTURA_TOPO - 40) / 2 + 46)
     })
@@ -758,6 +764,7 @@ internal fun MainActivity.atualizarIlha() {
         // = a hora formatada na hora em que o TalkBack pergunta.
         val desc = if (fila.isEmpty()) null else BarraIlha.descricao("", fila).removePrefix(". ")
         pilula.contentDescription = desc
+        anunciarIlha(pilula, desc)
         if (desc == null) falaNaHora(pilula) { android.text.format.DateFormat.getTimeFormat(this).format(java.util.Date()) }
         else pilula.accessibilityDelegate = null
         BarraIlha.agora = BarraIlha.paraMcp(fila)
@@ -802,6 +809,17 @@ internal fun MainActivity.crescerIlhaTexto(texto: String, atencao: Boolean) {
     else { d.translationY = -dp(6).toFloat(); d.animate().alpha(1f).translationY(0f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).setInterpolator(Estilo.curva()).start() }
     ui.removeCallbacks(tarefaIlhaEncolhe)
     ui.postDelayed(tarefaIlhaEncolhe, BarraIlha.CRESCER_MS)
+}
+
+/**
+ * O que a região viva da pílula fazia, uma vez só: a fila nova (e diferente da última dita) vira um anúncio do leitor de
+ * tela. Fila vazia não anuncia (antes, a região viva lia a hora a cada minuto). Caça TalkBack lento, 02/12/2026.
+ */
+private fun MainActivity.anunciarIlha(pilula: View, desc: String?) {
+    if (desc == null) { ilhaAnunciada = null; return }
+    if (desc == ilhaAnunciada) return
+    ilhaAnunciada = desc
+    if (homeNaFrente) pilula.announceForAccessibility(desc)
 }
 
 /** Mostra o evento da vez (rodízio) na pílula; só mexe nas views quando ele muda. */
