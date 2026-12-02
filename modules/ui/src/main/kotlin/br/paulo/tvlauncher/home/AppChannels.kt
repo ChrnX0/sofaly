@@ -3,7 +3,6 @@ package br.paulo.tvlauncher.home
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.ColorFilter
 import android.graphics.Paint
@@ -19,6 +18,7 @@ import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.image.Images
+import br.paulo.tvlauncher.image.SampleSize
 
 /**
  * Cartões dos apps na cruz (21/11/2026, itens 3 e 4 do plano para passar o Projectivy).
@@ -127,12 +127,9 @@ object AppChannels {
                     }
                 } else app.contentResolver.openInputStream(android.net.Uri.parse(uri))?.use { Http.readLimited(it, 3_000_000, false) }
                 val b = bytes ?: return@rodar
-                val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-                Images.decodeByteArray("home/AppChannels", b, 0, b.size, o)
-                if (o.outWidth <= 0) return@rodar
-                var amostra = 1
-                while (o.outWidth / (amostra * 2) >= larguraPx) amostra *= 2
-                val bmp = Images.decodeByteArray("home/AppChannels", b, 0, b.size, BitmapFactory.Options().apply { inSampleSize = amostra }) ?: return@rodar
+                // Largura em potência de 2 e depois exatamente [larguraPx] (exactTarget): a capa fica do tamanho do cartão.
+                val bmp = Images.decodeSized("home/AppChannels", b, SampleSize.Mode.WIDTH_HALF, larguraPx, exactTarget = true) { w, _ -> w > 0 }
+                    ?: return@rodar
                 cache.put(uri, bmp)
                 pronta(bmp)
             } catch (e: Exception) {

@@ -9,6 +9,7 @@ import br.paulo.tvlauncher.Config
 import java.io.File
 import java.io.InputStream
 import br.paulo.tvlauncher.image.Images
+import br.paulo.tvlauncher.image.SampleSize
 
 /**
  * Fotos do protetor de tela (05/11/2026, fila longa do brainstorm). As fotos chegam pelo painel no navegador (aba
@@ -94,11 +95,8 @@ object FotosProtetor {
         nomeValido(nome) && pastas(ctx).map { File(it, nome) }.filter { it.isFile }.map { it.delete() }.any { it }
 
     /** Fator de redução (potência de 2) para a foto caber em [largura]x[altura] sem desperdício. */
-    fun reducao(larguraFoto: Int, alturaFoto: Int, largura: Int, altura: Int): Int {
-        var n = 1
-        while (larguraFoto / (n * 2) >= largura && alturaFoto / (n * 2) >= altura) n *= 2
-        return n
-    }
+    fun reducao(larguraFoto: Int, alturaFoto: Int, largura: Int, altura: Int): Int =
+        SampleSize.of(larguraFoto, alturaFoto, largura, altura, SampleSize.Mode.BOTH_SIDES_HALF)
 
     /** Graus a girar para a foto ficar em pé, pela tag Orientation do EXIF (1 = normal; 6 = 90; 3 = 180; 8 = 270). */
     fun graus(orientacao: Int): Int = when (orientacao) {

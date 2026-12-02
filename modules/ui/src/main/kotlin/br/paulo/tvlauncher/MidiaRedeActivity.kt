@@ -5,7 +5,6 @@ import br.paulo.tvlauncher.backup.folder
 import android.app.Activity
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.net.wifi.WifiManager
 import android.os.Bundle
@@ -57,6 +56,7 @@ import br.paulo.tvlauncher.player.Plex
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 import br.paulo.tvlauncher.image.Images
+import br.paulo.tvlauncher.image.SampleSize
 
 /**
  * Mídias da rede (card "Na rede" da HOME). 07/11/2026: DLNA, pasta compartilhada e Jellyfin. 10/11/2026: Plex (login
@@ -573,11 +573,9 @@ class MidiaRedeActivity : Activity() {
         } ?: return null
         val bytes = lerFotoComTeto(Http.Request(url, headers = cabecalhos, connectMs = 4000, readMs = 10000, userAgent = null,
             redirects = Http.Redirects.None), 5 * 1024 * 1024) ?: return null
-        val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        Images.decodeByteArray("MidiaRedeActivity", bytes, 0, bytes.size, o)
-        var amostra = 1
-        while (o.outWidth / (amostra * 2) >= 400 && o.outHeight / (amostra * 2) >= 600) amostra *= 2
-        return Images.decodeByteArray("MidiaRedeActivity", bytes, 0, bytes.size, BitmapFactory.Options().apply { inSampleSize = amostra })
+        // Cobre 400x600 (potência de 2) e já sai do decodificador no tamanho exato que cobre 400x600: o cache de 12 MB
+        // guardava pôsteres de até ~2x por lado.
+        return Images.decodeSized("MidiaRedeActivity", bytes, SampleSize.Mode.BOTH_SIDES_HALF, 400, 600, exactTarget = true)
     }
 
     /** Toca o arquivo da posição [pos] pedindo o resultado: no fim, a pasta emenda o próximo do mesmo tipo. */
@@ -1392,14 +1390,8 @@ class MidiaRedeActivity : Activity() {
 
     /** Reduz para caber na tela (1920 px): foto de câmera tem 4000+ px e estouraria a memória do processo. */
     private fun reduzir(bytes: ByteArray): Bitmap? {
-        val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        Images.decodeByteArray("MidiaRedeActivity", bytes, 0, bytes.size, o)
-        var amostra = 1
-        while (o.outWidth / (amostra * 2) >= 1920 || o.outHeight / (amostra * 2) >= 1080) amostra *= 2
         // RGB_565 (metade da memória, como no FotosProtetor): foto de 24 MP fica 3000x2000 = 12 MB, não 24 MB, na TV de 32 bits.
-        return Images.decodeByteArray("MidiaRedeActivity", bytes, 0, bytes.size, BitmapFactory.Options().apply {
-            inSampleSize = amostra; inPreferredConfig = Bitmap.Config.RGB_565
-        })
+        return Images.decodeSized("MidiaRedeActivity", bytes, SampleSize.Mode.ANY_SIDE_HALF, 1920, 1080, config = Bitmap.Config.RGB_565)
     }
 
     // ---------------------------------------------------------------- lista

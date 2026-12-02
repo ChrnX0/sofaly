@@ -15,6 +15,7 @@ import br.paulo.tvlauncher.settings.Planos
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import br.paulo.tvlauncher.image.Images
+import br.paulo.tvlauncher.image.SampleSize
 
 /**
  * Plugins de terceiros na HOME (degrau 3, 16/11/2026). O contrato e as regras puras estão em [PluginCartao]; aqui é a
@@ -149,14 +150,9 @@ object PluginsTv {
         val u = c.imagem ?: return null
         val f = leitor.submit<android.graphics.Bitmap?> {
             val uri = Uri.parse(u)
-            val o = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            ctx.contentResolver.openInputStream(uri)?.use { Images.decodeStream("PluginsTv", it, null, o) }
-            if (o.outWidth <= 0 || o.outHeight <= 0 || o.outWidth > 4096 || o.outHeight > 4096) return@submit null
-            var amostra = 1
-            while (maxOf(o.outWidth, o.outHeight) / (amostra * 2) >= 256) amostra *= 2
-            ctx.contentResolver.openInputStream(uri)?.use {
-                Images.decodeStream("PluginsTv", it, null, android.graphics.BitmapFactory.Options().apply { inSampleSize = amostra })
-            }
+            // Lado maior reduzido em potência de 2 e depois ajustado a exatamente 256 px (exactTarget).
+            Images.decodeSized("PluginsTv", { ctx.contentResolver.openInputStream(uri) }, SampleSize.Mode.ANY_SIDE_HALF, 256,
+                exactTarget = true) { w, h -> w in 1..4096 && h in 1..4096 }
         }
         val b = runCatching { f.get(PRAZO_MS, TimeUnit.MILLISECONDS) }.getOrElse { f.cancel(true); null } ?: return null
         return android.graphics.drawable.BitmapDrawable(ctx.resources, b)
