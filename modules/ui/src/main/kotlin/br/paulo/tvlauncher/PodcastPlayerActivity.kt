@@ -119,6 +119,8 @@ class PodcastPlayerActivity : Activity() {
     private val vistas = LinkedHashMap<Acao, Botao>()
 
     private var andar = ANDAR_BOTOES
+    /** A raiz que guarda o foco; é ela que fala ao leitor de tela (antes do 1º foco também, auditoria 02/12/2026). */
+    private var raizFoco: View? = null
     private var botao = 1
     private var naFila = 0
     private var aSeguir: List<PodcastFeed.Episodio> = emptyList()
@@ -214,6 +216,8 @@ class PodcastPlayerActivity : Activity() {
             background = Estilo.fundoTela(this@PodcastPlayerActivity); clipChildren = false
             isFocusable = true; isFocusableInTouchMode = true; descendantFocusability = android.view.ViewGroup.FOCUS_BLOCK_DESCENDANTS
         }
+        raizFoco = raiz
+        raiz.contentDescription = getString(R.string.pod_titulo)   // até o episódio chegar (depois o desenharFoco fala o botão)
         raiz.post { raiz.requestFocus() }
 
         arte = ImageView(this).apply {
@@ -485,7 +489,9 @@ class PodcastPlayerActivity : Activity() {
         // Leitor de tela (estudo global 20/11): a raiz guarda o foco, então ela diz o que está escolhido e o episódio,
         // como CruzOuvir.anunciar. Por quê: sem isso o TalkBack ficava mudo no player inteiro.
         val itemFila = if (abrir) ((fila.getChildAt(naFila) as? android.view.ViewGroup)?.let { textoDe(it) }) else null
-        val raiz = window.decorView.findFocus() ?: return
+        // A raiz, e não o foco atual: no 1º desenho ela ainda não tinha o foco (o requestFocus vem num post) e a descrição
+        // ficava vazia até a 1ª tecla (auditoria de acessibilidade, 02/12/2026).
+        val raiz = raizFoco ?: window.decorView.findFocus() ?: return
         raiz.contentDescription = listOfNotNull(itemFila ?: rotuloBotao.text?.toString(), titulo.text?.toString(), podcast.text?.toString())
             .filter { it.isNotBlank() }.joinToString(", ")
         raiz.sendAccessibilityEvent(android.view.accessibility.AccessibilityEvent.TYPE_VIEW_FOCUSED)
