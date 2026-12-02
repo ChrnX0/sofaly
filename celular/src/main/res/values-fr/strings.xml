@@ -69,4 +69,13 @@
     <string name="cel_camera_negada">L’app a besoin de l’appareil photo uniquement pour lire le code à l’écran du téléviseur.</string>
     <string name="cel_camera_bloqueada">L’appareil photo est bloqué pour cette app. Ouvrez les paramètres de l’app et autorisez l’appareil photo.</string>
     <string name="cel_abrir_ajustes">Ouvrir les paramètres</string>
+    <string name="cel_ctrl_ligar">Allumer</string>
+    <string name="cel_ctrl_dormir">Veille</string>
+    <string name="cel_ctrl_setas">Flèches</string>
+    <string name="cel_ctrl_deslizar">Glisser</string>
+    <string name="cel_ctrl_cima">Haut</string>
+    <string name="cel_ctrl_baixo">Bas</string>
+    <string name="cel_ctrl_esquerda">Gauche</string>
+    <string name="cel_ctrl_direita">Droite</string>
+    <string name="cel_ctrl_selecionar">Sélectionner</string>
 </resources>

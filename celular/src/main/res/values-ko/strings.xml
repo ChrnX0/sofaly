@@ -69,4 +69,13 @@
     <string name="cel_camera_negada">앱은 TV 화면의 코드를 읽을 때만 카메라를 사용합니다.</string>
     <string name="cel_camera_bloqueada">이 앱의 카메라가 차단되어 있습니다. 앱 설정을 열고 카메라를 허용하세요.</string>
     <string name="cel_abrir_ajustes">설정 열기</string>
+    <string name="cel_ctrl_ligar">켜기</string>
+    <string name="cel_ctrl_dormir">절전</string>
+    <string name="cel_ctrl_setas">방향키</string>
+    <string name="cel_ctrl_deslizar">스와이프</string>
+    <string name="cel_ctrl_cima">위</string>
+    <string name="cel_ctrl_baixo">아래</string>
+    <string name="cel_ctrl_esquerda">왼쪽</string>
+    <string name="cel_ctrl_direita">오른쪽</string>
+    <string name="cel_ctrl_selecionar">선택</string>
 </resources>

@@ -69,4 +69,13 @@
     <string name="cel_camera_negada">应用只用相机读取电视屏幕上的二维码。</string>
     <string name="cel_camera_bloqueada">此应用的相机已被禁止。请打开应用设置并允许使用相机。</string>
     <string name="cel_abrir_ajustes">打开设置</string>
+    <string name="cel_ctrl_ligar">开机</string>
+    <string name="cel_ctrl_dormir">休眠</string>
+    <string name="cel_ctrl_setas">方向键</string>
+    <string name="cel_ctrl_deslizar">滑动</string>
+    <string name="cel_ctrl_cima">上</string>
+    <string name="cel_ctrl_baixo">下</string>
+    <string name="cel_ctrl_esquerda">左</string>
+    <string name="cel_ctrl_direita">右</string>
+    <string name="cel_ctrl_selecionar">选择</string>
 </resources>

@@ -69,4 +69,13 @@
     <string name="cel_camera_negada">ऐप को कैमरा सिर्फ़ टीवी की स्क्रीन पर कोड पढ़ने के लिए चाहिए।</string>
     <string name="cel_camera_bloqueada">इस ऐप के लिए कैमरा बंद है। ऐप की सेटिंग्स खोलें और कैमरे की अनुमति दें।</string>
     <string name="cel_abrir_ajustes">सेटिंग्स खोलें</string>
+    <string name="cel_ctrl_ligar">चालू करें</string>
+    <string name="cel_ctrl_dormir">स्लीप</string>
+    <string name="cel_ctrl_setas">तीर</string>
+    <string name="cel_ctrl_deslizar">स्वाइप</string>
+    <string name="cel_ctrl_cima">ऊपर</string>
+    <string name="cel_ctrl_baixo">नीचे</string>
+    <string name="cel_ctrl_esquerda">बाएँ</string>
+    <string name="cel_ctrl_direita">दाएँ</string>
+    <string name="cel_ctrl_selecionar">चुनें</string>
 </resources>
