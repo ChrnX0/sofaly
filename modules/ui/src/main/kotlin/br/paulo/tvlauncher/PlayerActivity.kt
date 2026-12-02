@@ -694,7 +694,7 @@ class PlayerActivity : Activity() {
             abrirGrade(onde, getString(R.string.player_acao_guia)); return true
         }
         if (lista.aberta) {
-            if (lista.tecla(keyCode)) return true
+            if (lista.tecla(keyCode, event.repeatCount)) return true
             if (keyCode in KeyEvent.KEYCODE_0..KeyEvent.KEYCODE_9) lista.fechar()   // número digitado: some a lista e troca
             else return super.onKeyDown(keyCode, event)
         }
@@ -710,7 +710,8 @@ class PlayerActivity : Activity() {
                 return true
             }
             KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_LAST_CHANNEL -> {
-                anterior?.let { sintonizar(it) } ?: mostrarInfo()
+                // Segurando, a repetição trocava entre os dois canais a cada repetição (caça 02/12/2026).
+                if (event.repeatCount == 0) anterior?.let { sintonizar(it) } ?: mostrarInfo()
                 return true
             }
             KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_INFO -> {
@@ -744,7 +745,9 @@ class PlayerActivity : Activity() {
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
         when (keyCode) {
             KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_CHANNEL_UP, KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_CHANNEL_DOWN -> {
-                if (grade.aberta || lista.aberta || arquivo != null) { zapeio.cancelar(); return super.onKeyUp(keyCode, event) }
+                // No passado (TV de volta) o ▲▼ também troca de canal ao soltar, que volta ao vivo (caça 02/12/2026: antes
+                // o soltar era ignorado aqui, a faixa mostrava outro canal e nada trocava).
+                if (grade.aberta || lista.aberta) { zapeio.cancelar(); return super.onKeyUp(keyCode, event) }
                 val segurou = zapeio.segurando
                 val p = zapeio.soltou()
                 // O cronômetro da troca (5.1) começa na tecla DESCENDO, não ao soltar: o número do placar é o que a pessoa sente.

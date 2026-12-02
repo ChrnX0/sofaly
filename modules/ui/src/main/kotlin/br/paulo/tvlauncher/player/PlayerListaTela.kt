@@ -246,13 +246,14 @@ class PlayerListaTela(
      * inclusive ◀ ▶, para o foco nunca escapar para fora da lista. Devolve false para o que não é da lista
      * (volume segue para o Android; números, a Activity fecha a lista e digita o canal).
      */
-    fun tecla(keyCode: Int): Boolean = when (Rtl.tecla(keyCode, listaCanais)) {   // 16.8: colunas espelhadas no árabe
+    fun tecla(keyCode: Int, repeticao: Int = 0): Boolean = when (Rtl.tecla(keyCode, listaCanais)) {   // 16.8: colunas espelhadas no árabe
         KeyEvent.KEYCODE_BACK -> {
             if (coluna.temFoco() && doMeio.isNotEmpty()) listaCanais.requestFocus() else fechar()
             true
         }
         KeyEvent.KEYCODE_MENU, KeyEvent.KEYCODE_BOOKMARK, KeyEvent.KEYCODE_PROG_YELLOW -> {
-            if (listaCanais.hasFocus()) doMeio.getOrNull(listaCanais.selectedItemPosition)?.let { aoFavoritar(it) }
+            // Segurado: só a 1ª conta (a repetição ligava e desligava o favorito sem parar; caça 02/12/2026).
+            if (repeticao == 0 && listaCanais.hasFocus()) doMeio.getOrNull(listaCanais.selectedItemPosition)?.let { aoFavoritar(it) }
             true
         }
         KeyEvent.KEYCODE_DPAD_RIGHT -> {

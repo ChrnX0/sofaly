@@ -23,6 +23,17 @@ class DicasClimaTest {
         assertEquals(Dica(Resposta.MELHOR_NAO), DicasClima.varal(e(h, chovendo = true)))
     }
 
+    @Test fun emFahrenheitOsLimitesContinuamEmCelsius() {
+        // 75 °F (24 °C) o dia todo: nem calor nem frio, e dá para sair.
+        val h = horas(9, temp = { 75.0 })
+        val f = Entrada(false, h, 75, 10, fahrenheit = true)
+        assertEquals(Frase(TipoFrase.CALMO, 75), DicasClima.frase(f))
+        assertEquals(Resposta.AGORA, DicasClima.sair(f).resposta)
+        // 95 °F (35 °C) é calor; 41 °F (5 °C) é frio.
+        assertEquals(TipoFrase.CALOR, DicasClima.frase(Entrada(false, horas(9, temp = { 95.0 }), 95, 10, fahrenheit = true)).tipo)
+        assertEquals(TipoFrase.FRIO, DicasClima.frase(Entrada(false, horas(9, temp = { 41.0 }), 41, 10, fahrenheit = true)).tipo)
+    }
+
     @Test fun chovendoSemFimEmDozeHoras() {
         assertEquals(Frase(TipoFrase.CHUVA_SEGUE), DicasClima.frase(e(horas(14, chance = { 90 }), chovendo = true)))
     }

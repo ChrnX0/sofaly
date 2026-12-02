@@ -24,7 +24,11 @@ object DicasClima {
     data class Hora(val hora: Int, val temp: Double, val chance: Int, val uv: Double, val dia: Boolean, val hoje: Boolean)
 
     /** [horas] começa na hora de agora (índice 0) e vai até 24 horas. [chanceAmanha] = máxima do dia seguinte. */
-    data class Entrada(val chovendo: Boolean, val horas: List<Hora>, val maxHoje: Int, val chanceAmanha: Int?)
+    /** [fahrenheit]: as temperaturas vêm em °F (build com USAR_FAHRENHEIT); os limites daqui são em °C. */
+    data class Entrada(val chovendo: Boolean, val horas: List<Hora>, val maxHoje: Int, val chanceAmanha: Int?, val fahrenheit: Boolean = false)
+
+    /** Em °C para comparar com os limites (caça 02/12/2026: em °F, 70 °F passava de 33 e dizia "calor" todo dia). */
+    private fun c(e: Entrada, t: Double) = if (e.fahrenheit) (t - 32) * 5 / 9 else t
 
     enum class TipoFrase { PARA_AS, CHUVA_SEGUE, CHUVA_AGORA, CHUVA_AS, CALOR, FRIO, SOL_FORTE, AMANHA_CHUVA, CALMO }
 
@@ -83,9 +87,9 @@ object DicasClima {
         }
         val hoje = e.horas.filter { it.hoje }
         val quente = hoje.maxByOrNull { it.temp }
-        if (e.maxHoje >= 33 && quente != null && quente.temp >= 32.5) return Frase(TipoFrase.CALOR, e.maxHoje, quente.hora)
+        if (c(e, e.maxHoje.toDouble()) >= 33 && quente != null && c(e, quente.temp) >= 32.5) return Frase(TipoFrase.CALOR, e.maxHoje, quente.hora)
         val fria = janela.minByOrNull { it.temp }
-        if (fria != null && fria.temp <= 10.4) return Frase(TipoFrase.FRIO, Math.round(fria.temp).toInt())
+        if (fria != null && c(e, fria.temp) <= 10.4) return Frase(TipoFrase.FRIO, Math.round(fria.temp).toInt())
         val sol = hoje.filter { it.dia && it.uv >= 8 }
         if (sol.isNotEmpty()) return Frase(TipoFrase.SOL_FORTE, sol.first().hora, (sol.last().hora + 1) % 24)
         if ((e.chanceAmanha ?: 0) >= 60) return Frase(TipoFrase.AMANHA_CHUVA, e.chanceAmanha!!)
@@ -134,7 +138,7 @@ object DicasClima {
      * não queima (UV < 6). A primeira das próximas 24 h; se for amanhã, diz "amanhã".
      */
     fun sair(e: Entrada): Dica {
-        val boa = e.horas.indexOfFirst { it.hora in 6..20 && it.chance < SECO && it.temp in 15.0..29.4 && it.uv < 6 && it.dia }
+        val boa = e.horas.indexOfFirst { it.hora in 6..20 && it.chance < SECO && c(e, it.temp) in 15.0..29.4 && it.uv < 6 && it.dia }
         if (boa < 0) return Dica(Resposta.HOJE_NAO)
         val h = e.horas[boa]
         return when {

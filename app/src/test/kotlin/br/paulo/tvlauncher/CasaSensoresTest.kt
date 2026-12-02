@@ -37,6 +37,8 @@ class CasaSensoresTest {
         assertEquals("23,5 °C", CasaHA.valorSensor("23.456", "°C", Locale("pt", "BR")))
         assertEquals("23.5 °C", CasaHA.valorSensor("23.456", "°C", Locale.US))
         assertEquals("55%", CasaHA.valorSensor("55", "%", Locale.US))
+        assertEquals("0 °C", CasaHA.valorSensor("-0.04", "°C", Locale.US))   // nunca "-0"
+        assertEquals("-0.1 °C", CasaHA.valorSensor("-0.06", "°C", Locale.US))
         assertNull(CasaHA.valorSensor("unavailable", "°C", Locale.US))
         assertNull(CasaHA.valorSensor("NaN", "°C", Locale.US))
     }
