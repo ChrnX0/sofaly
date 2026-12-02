@@ -77,6 +77,14 @@ class TelasComDadosTest {
 
     @Config(qualifiers = "pt-w960dp-h540dp-land-television-xhdpi") @Test fun pt() = fotografar("pt")
     @Config(qualifiers = "en-w960dp-h540dp-land-television-xhdpi") @Test fun en() = fotografar("en")
+    // As línguas de palavra mais longa (alemão, russo, grego) e uma de escrita alta (japonês), 02/12/2026: o TelasTest nas 26
+    // línguas achou cortes que só apareciam fora do pt/en; as telas com dados também. Só com -PtelasTodas (são lentas).
+    @Config(qualifiers = "de-w960dp-h540dp-land-television-xhdpi") @Test fun de() = outra("de")
+    @Config(qualifiers = "ru-w960dp-h540dp-land-television-xhdpi") @Test fun ru() = outra("ru")
+    @Config(qualifiers = "el-w960dp-h540dp-land-television-xhdpi") @Test fun el() = outra("el")
+    @Config(qualifiers = "ja-w960dp-h540dp-land-television-xhdpi") @Test fun ja() = outra("ja")
+
+    private fun outra(l: String) { assumeTrue(System.getProperty("telas.todas") == "true"); fotografar(l) }
 
     @After fun limpar() {
         PrevisaoActivity.dadosDeTeste = null

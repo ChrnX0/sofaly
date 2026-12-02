@@ -36,7 +36,7 @@
     <string name="ra_buscar_det">Mikä tahansa asema maailmassa</string>
     <string name="ra_generos">Lajit</string>
     <string name="ra_perto">Lähellä</string>
-    <string name="ra_mundo">Kuunnelluimmat maailmassa</string>
+    <string name="ra_mundo">Maailmalta</string>
     <string name="ra_resultado">Haku: %s</string>
     <string name="ra_favoritada">Lisätty suosikkeihin</string>
     <string name="ra_desfavoritada">Poistettu suosikeista</string>
