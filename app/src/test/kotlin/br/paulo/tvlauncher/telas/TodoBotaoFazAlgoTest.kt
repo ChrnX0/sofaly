@@ -174,7 +174,17 @@ class TodoBotaoFazAlgoTest {
                 val achado = clicaveis(a).filter { nome(it) == alvo }.getOrNull(n - 1)
                 if (achado == null) { runCatching { ctl.pause().stop().destroy() }; continue }   // item que só aparece às vezes
                 var v: View = achado
-                v.requestFocus(); esperar(100)
+                // Quem tirou o foco (caça 02/12/2026, #970 e #972: "foco agora=null", janela sem foco e o 2º requestFocus pega).
+                // Guarda cada troca de foco da janela com as linhas do NOSSO código na pilha de quem a causou.
+                val trocas = ArrayList<String>()
+                val ouvinteFoco = android.view.ViewTreeObserver.OnGlobalFocusChangeListener { velho, novo ->
+                    val quem = Throwable().stackTrace.filter { it.className.startsWith("br.paulo.tvlauncher") && !it.className.contains(".telas.") }
+                        .take(4).joinToString(" < ") { "${it.className.substringAfterLast('.')}.${it.methodName}:${it.lineNumber}" }
+                    trocas += "${velho?.let(::nome) ?: "null"} -> ${novo?.let(::nome) ?: "null"} [$quem]"
+                    if (trocas.size > 8) trocas.removeAt(0)
+                }
+                a.window.decorView.viewTreeObserver.addOnGlobalFocusChangeListener(ouvinteFoco)
+                val primeiroPedido = v.requestFocus(); esperar(100)
                 // #602: a tela pode se refazer no meio (o Rádio refaz os itens quando a resposta da internet chega, com
                 // atraso diferente a cada CI). Item que saiu da janela não é defeito: pega o novo, pelo nome, e tenta de novo.
                 // Um item que de fato não pega o foco continua na janela e segue reprovando.
@@ -213,7 +223,8 @@ class TodoBotaoFazAlgoTest {
                     }.toList()
                     mudos += "$tela › $alvo (não pega o foco; focável=${v.isFocusable} visível=${v.isShown} naJanela=${v.isAttachedToWindow} " +
                         "foco agora=$foco focoInicialNaTv=${(a as? br.paulo.tvlauncher.MainActivity)?.focoInicialNaTv} " +
-                        "janelaComFoco=${a.hasWindowFocus()} pedirDeNovo=$aceita/${v.isFocused} paisQueBarram=$pais modoToque=${v.isInTouchMode})"
+                        "janelaComFoco=${a.hasWindowFocus()} pedirDeNovo=$aceita/${v.isFocused} paisQueBarram=$pais modoToque=${v.isInTouchMode} " +
+                        "primeiroPedido=$primeiroPedido trocasDeFoco=$trocas)"
                     runCatching { ctl.pause().stop().destroy() }; continue
                 }
                 val antes = retrato(a.window.decorView)
