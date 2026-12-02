@@ -2,8 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Android TV não tem tela de toque -->
-    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <!-- Só aparelho de TV (02/12/2026): a Google Play não mostra nem instala o launcher em celular ou tablet (18 avaliações dos Nextaix
+         vinham de quem instalou no celular por engano). Instalar por APK/adb continua possível; o flag só filtra a loja. Android TV não tem tela de toque. -->
+    <uses-feature android:name="android.software.leanback" android:required="true" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
     <!-- Trailer (TrailerTv.kt): fechar o YouTube que ficou em segundo plano quando não há o shell próprio. Permissão comum. -->
