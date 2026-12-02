@@ -20,6 +20,9 @@ object Placar {
     /** Quantos pontos cada série guarda. 30 trocas de canal, 30 voltas à HOME: o bastante para a mediana não pular. */
     const val GUARDAR = 30
 
+    /** O separador decimal do idioma da TV ("1,5 s" em português, "1.5 s" em inglês); o mesmo do PlacarActivity.decimal. */
+    fun decimal(): Char = java.text.DecimalFormatSymbols.getInstance(java.util.Locale.getDefault()).decimalSeparator
+
     /** Alvos (proposta da auditoria, aprovada com o "tudo" de 17/11/2026). */
     const val ALVO_HOME_MS = 1_000L
     const val ALVO_CANAL_MS = 1_500L
