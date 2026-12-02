@@ -54,6 +54,11 @@ object Atualizador {
     private const val PARTES_FALHOU = "partes_falhou"   // código cuja instalação por partes falhou: este vai pelo APK cheio
     private const val FALHOU_CODIGO = "falhou_codigo"   // instalação que falhou: qual código e quantas vezes
     private const val FALHOU_N = "falhou_n"
+    // Falta de espaço NÃO conta em FALHOU_N (Revisão na Sala, 02/12/2026: três falhas de disco travaram a v483630 para
+    // sempre, mesmo depois de liberar 285 MB). Guarda o código e o espaço alocável na hora: a versão só tenta de novo
+    // quando o espaço cresceu pelo menos um APK desde então (sem laço de download com o disco igual).
+    private const val SEM_ESPACO_CODIGO = "sem_espaco_codigo"
+    private const val SEM_ESPACO_LIVRE = "sem_espaco_livre"
     private const val MAX_FALHAS = 3
     private const val NOVA_TENTATIVA_MS = 30 * 60_000L  // erro de rede: tenta de novo em 30 min, não em 6 h
     private const val INTERVALO_MS = 6 * 60 * 60_000L
@@ -361,18 +366,22 @@ object Atualizador {
     private fun semEspaco(app: Context, codigo: Long, apkBytes: Long, pasta: File): String? {
         val pen = noPen(app, pasta)
         val livre = livreParaInstalar(app)
-        if (UpdateSpace.fits(apkBytes, pen, livre)) return null
+        val p = prefs(app)
+        val antes = if (p.getLong(SEM_ESPACO_CODIGO, 0L) == codigo) p.getLong(SEM_ESPACO_LIVRE, -1L) else -1L
+        if (UpdateSpace.fits(apkBytes, pen, livre) && UpdateSpace.retryAfterNoSpace(antes, livre, apkBytes)) return null
         Log.i(TAG, "v$codigo sem espaço: precisa ${UpdateSpace.needed(apkBytes, pen)}, alocável $livre, pen=$pen")
         return txt(R.string.atu_sem_espaco, codigo, tamanho(app, UpdateSpace.needed(apkBytes, pen)), tamanho(app, livre))
     }
 
-    /** O disco encheu no meio (download ou cópia): conta a falha deste código, como o Resultado faz. */
+    /** O disco encheu no meio (download ou cópia): anota o espaço de agora; só tenta de novo quando ele crescer. */
     private fun falhouSemEspaco(app: Context, codigo: Long, apkBytes: Long, pasta: File): String {
-        val p = prefs(app)
-        val n = if (p.getLong(FALHOU_CODIGO, 0L) == codigo) p.getInt(FALHOU_N, 0) + 1 else 1
-        p.edit().putLong(FALHOU_CODIGO, codigo).putInt(FALHOU_N, n).apply()
-        val pen = noPen(app, pasta)
-        return txt(R.string.atu_sem_espaco, codigo, tamanho(app, UpdateSpace.needed(apkBytes, pen)), tamanho(app, livreParaInstalar(app)))
+        val livre = livreParaInstalar(app)
+        anotarSemEspaco(app, codigo, livre)
+        return txt(R.string.atu_sem_espaco, codigo, tamanho(app, UpdateSpace.needed(apkBytes, noPen(app, pasta))), tamanho(app, livre))
+    }
+
+    private fun anotarSemEspaco(app: Context, codigo: Long, livre: Long) {
+        prefs(app).edit().putLong(SEM_ESPACO_CODIGO, codigo).putLong(SEM_ESPACO_LIVRE, livre).apply()
     }
 
     /**
@@ -506,7 +515,8 @@ object Atualizador {
             if (status != PackageInstaller.STATUS_SUCCESS) {
                 // Conta as falhas do código que estava instalando ([MAX_FALHAS] = para de tentar este código).
                 val p = prefs(ctx); val c = p.getLong(INSTALANDO, 0L)
-                if (c > 0) p.edit().putLong(FALHOU_CODIGO, c).putInt(FALHOU_N, if (p.getLong(FALHOU_CODIGO, 0L) == c) p.getInt(FALHOU_N, 0) + 1 else 1).apply()
+                if (c > 0 && status == PackageInstaller.STATUS_FAILURE_STORAGE) anotarSemEspaco(ctx.applicationContext, c, livreParaInstalar(ctx.applicationContext))
+                else if (c > 0) p.edit().putLong(FALHOU_CODIGO, c).putInt(FALHOU_N, if (p.getLong(FALHOU_CODIGO, 0L) == c) p.getInt(FALHOU_N, 0) + 1 else 1).apply()
                 // Falhou por partes: a próxima tentativa deste código vai pelo APK cheio (atualizarPorPartes devolve null).
                 if (c > 0 && p.getBoolean(POR_PARTES, false)) p.edit().putLong(PARTES_FALHOU, c).apply()
                 // A Sofy aprende a causa (lição da caça de 01/12: system_server sem memória para abrir o APK).

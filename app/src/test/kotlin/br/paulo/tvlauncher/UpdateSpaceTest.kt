@@ -24,6 +24,12 @@ class UpdateSpaceTest {
         assertTrue(UpdateSpace.fits(0, onPen = false, free = 0))
     }
 
+    @Test fun faltaDeEspacoSoTentaDeNovoComMaisEspaco() {
+        assertTrue(UpdateSpace.retryAfterNoSpace(-1, 0, 45 * mb))                 // nunca falhou por espaço
+        assertFalse(UpdateSpace.retryAfterNoSpace(200 * mb, 210 * mb, 45 * mb))   // disco quase igual: não baixa de novo
+        assertTrue(UpdateSpace.retryAfterNoSpace(200 * mb, 485 * mb, 45 * mb))    // a Sala liberou 285 MB: destrava
+    }
+
     @Test fun reconheceDiscoCheio() {
         val enospc = java.io.IOException("write failed: ENOSPC (No space left on device)")
         assertTrue(UpdateSpace.isNoSpace(enospc))

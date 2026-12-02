@@ -17,6 +17,13 @@ object UpdateSpace {
 
     fun fits(apkBytes: Long, onPen: Boolean, free: Long): Boolean = apkBytes <= 0 || free >= needed(apkBytes, onPen)
 
+    /**
+     * Depois de uma falha por falta de espaço com [before] bytes alocáveis (-1 = nenhuma falha deste código), tenta de
+     * novo só quando o espaço cresceu pelo menos um APK. Falta de espaço não conta como falha da versão: liberar espaço
+     * destrava a mesma versão, e o disco igual não baixa de novo.
+     */
+    fun retryAfterNoSpace(before: Long, free: Long, apkBytes: Long): Boolean = before < 0 || free >= before + maxOf(apkBytes, MARGIN)
+
     /** Falta de espaço numa exceção (ENOSPC do kernel, em qualquer nível da causa). */
     fun isNoSpace(e: Throwable?): Boolean {
         var t = e
