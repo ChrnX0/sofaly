@@ -1,0 +1,148 @@
+package br.paulo.tvlauncher.weather
+
+import org.json.JSONArray
+import org.json.JSONObject
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.ZoneId
+
+/**
+ * Alertas OFICIAIS de tempo severo (02/12/2026, comparação com os rivais: o clima do Sofaly avisa chuva e calor que ele
+ * mesmo calcula, mas não os avisos da defesa civil / serviço meteorológico do país).
+ *
+ * Porquê: tempestade, vento forte e chuva intensa são o aviso que mais protege quem está em casa; o órgão oficial
+ * sabe de coisa que modelo nenhum nosso sabe (e a responsabilidade do aviso é dele, não nossa).
+ * Para quê: o cartão por cima do app (como o [AvisoChuva]) e a previsão mostram "Tempestade, perigo, até 23:59" com o
+ * que fazer, só para quem está dentro da área do aviso.
+ * Como: uma [AlertSource] por país entende o JSON do órgão e devolve [OfficialAlert] iguais para todos; [OfficialAlerts]
+ * filtra pelo ponto da casa (polígono) e pelo tempo. Lógica pura (sem rede nem Android), com teste em resposta real
+ * gravada. Hoje só o INMET (Brasil); NWS (EUA) e MeteoAlarm (Europa) entram pela mesma interface.
+ */
+enum class AlertLevel { MINOR, MODERATE, SEVERE, EXTREME }
+
+/** Um polígono do aviso: anel de fora e buracos, pontos como no GeoJSON ([longitude, latitude]). */
+class AlertPolygon(private val outer: List<DoubleArray>, private val holes: List<List<DoubleArray>>) {
+    fun contains(lat: Double, lon: Double): Boolean = inRing(outer, lat, lon) && holes.none { inRing(it, lat, lon) }
+
+    private fun inRing(ring: List<DoubleArray>, lat: Double, lon: Double): Boolean {
+        var dentro = false
+        var j = ring.size - 1
+        for (i in ring.indices) {
+            val xi = ring[i][0]; val yi = ring[i][1]; val xj = ring[j][0]; val yj = ring[j][1]
+            if ((yi > lat) != (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) dentro = !dentro
+            j = i
+        }
+        return dentro
+    }
+}
+
+class OfficialAlert(
+    val source: String,
+    val id: String,
+    val title: String,
+    val level: AlertLevel,
+    val startMs: Long,
+    val endMs: Long,
+    val risks: List<String>,
+    val instructions: List<String>,
+    val areas: List<AlertPolygon>,
+) {
+    fun covers(lat: Double, lon: Double): Boolean = areas.any { it.contains(lat, lon) }
+}
+
+/** Entende a resposta de um órgão oficial. Um aviso quebrado é pulado; o resto da lista segue. */
+interface AlertSource {
+    val name: String
+    fun parse(json: String): List<OfficialAlert>
+}
+
+object OfficialAlerts {
+    const val AHEAD_MS = 12L * 3_600_000L
+
+    /**
+     * Os avisos que valem para este ponto: dentro da área, ainda não acabaram e começam em até [aheadMs].
+     * Do mais grave para o menos grave; empatando, o que começa primeiro.
+     */
+    fun relevant(all: List<OfficialAlert>, lat: Double, lon: Double, nowMs: Long, aheadMs: Long = AHEAD_MS): List<OfficialAlert> =
+        all.filter { it.endMs >= nowMs && it.startMs <= nowMs + aheadMs && it.covers(lat, lon) }
+            .sortedWith(compareByDescending<OfficialAlert> { it.level }.thenBy { it.startMs })
+}
+
+/**
+ * INMET (Brasil): https://apiprevmet3.inmet.gov.br/avisos/ativos, JSON público sem chave, `{"hoje":[...],"futuro":[...]}`.
+ * Campos usados (conferidos em resposta real de 02/12/2026): id_aviso, id_sequencia (versão do aviso), descricao,
+ * severidade ("Perigo Potencial" amarelo, "Perigo" laranja, "Grande Perigo" vermelho), data_inicio/hora_inicio e
+ * data_fim/hora_fim (o dia vem como meia-noite UTC e a hora é a de Brasília), poligono (GeoJSON em texto), riscos,
+ * instrucoes, encerrado. O campo `icone` (imagem em base64, quase 100 KB por aviso) é ignorado.
+ */
+object InmetAlerts : AlertSource {
+    override val name = "INMET"
+    private val BRASILIA: ZoneId = ZoneId.of("America/Sao_Paulo")
+
+    override fun parse(json: String): List<OfficialAlert> {
+        val raiz = runCatching { JSONObject(json) }.getOrNull() ?: return emptyList()
+        val versoes = LinkedHashMap<String, Pair<Int, OfficialAlert>>()
+        for (grupo in listOf("hoje", "futuro")) {
+            val lista = raiz.optJSONArray(grupo) ?: continue
+            for (i in 0 until lista.length()) {
+                val o = lista.optJSONObject(i) ?: continue
+                val seq = o.optInt("id_sequencia", 0)
+                val aviso = runCatching { aviso(o) }.getOrNull() ?: continue
+                // Mesmo aviso em "hoje" e "futuro", ou reenviado com sequência nova: vale a sequência mais alta.
+                val antes = versoes[aviso.id]
+                if (antes == null || seq >= antes.first) versoes[aviso.id] = seq to aviso
+            }
+        }
+        return versoes.values.map { it.second }
+    }
+
+    private fun aviso(o: JSONObject): OfficialAlert? {
+        if (o.optBoolean("encerrado", false)) return null
+        val areas = areas(o.optString("poligono"))
+        if (areas.isEmpty()) return null
+        val inicio = momento(o.getString("data_inicio"), o.getString("hora_inicio"))
+        val fim = momento(o.getString("data_fim"), o.getString("hora_fim"))
+        return OfficialAlert(
+            source = name, id = o.get("id_aviso").toString(), title = o.getString("descricao").trim(),
+            level = nivel(o.optString("severidade")), startMs = inicio, endMs = fim,
+            risks = textos(o.optJSONArray("riscos")), instructions = textos(o.optJSONArray("instrucoes")), areas = areas,
+        )
+    }
+
+    internal fun nivel(severidade: String): AlertLevel {
+        val s = severidade.lowercase()
+        return when {
+            "grande perigo" in s -> AlertLevel.EXTREME
+            "potencial" in s -> AlertLevel.MODERATE
+            "perigo" in s -> AlertLevel.SEVERE
+            else -> AlertLevel.MINOR
+        }
+    }
+
+    /** "2026-12-02T00:00:00.000Z" + "23:59" -> instante, lendo o dia como data e a hora como hora de Brasília. */
+    private fun momento(dia: String, hora: String): Long =
+        LocalDate.parse(dia.take(10)).atTime(LocalTime.parse(hora)).atZone(BRASILIA).toInstant().toEpochMilli()
+
+    private fun textos(a: JSONArray?): List<String> =
+        if (a == null) emptyList() else (0 until a.length()).map { a.optString(it).trim() }.filter { it.isNotEmpty() }
+
+    private fun areas(geojson: String): List<AlertPolygon> {
+        val g = runCatching { JSONObject(geojson) }.getOrNull() ?: return emptyList()
+        val c = g.optJSONArray("coordinates") ?: return emptyList()
+        return when (g.optString("type")) {
+            "Polygon" -> listOfNotNull(poligono(c))
+            "MultiPolygon" -> (0 until c.length()).mapNotNull { c.optJSONArray(it)?.let(::poligono) }
+            else -> emptyList()
+        }
+    }
+
+    private fun poligono(an: JSONArray): AlertPolygon? {
+        val aneis = (0 until an.length()).mapNotNull { an.optJSONArray(it)?.let(::anel) }
+        return if (aneis.isEmpty()) null else AlertPolygon(aneis.first(), aneis.drop(1))
+    }
+
+    private fun anel(a: JSONArray): List<DoubleArray>? {
+        val pts = (0 until a.length()).mapNotNull { i -> a.optJSONArray(i)?.let { p -> if (p.length() >= 2) doubleArrayOf(p.getDouble(0), p.getDouble(1)) else null } }
+        return if (pts.size >= 3) pts else null
+    }
+}
