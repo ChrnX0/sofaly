@@ -332,6 +332,24 @@ object Estilo {
         text = conteudo
     }
 
+    /**
+     * Texto com marcadores "• " de recuo pendurado: a 2ª linha de um item alinha com a letra, não com a bolinha (varredura de
+     * melhorias, 02/12/2026). Chame DEPOIS de [aplicar] (a medida usa o tamanho da letra). Texto sem "• " no começo de linha sai igual.
+     */
+    fun marcadores(t: TextView, conteudo: CharSequence) {
+        val s = conteudo.toString()
+        if (!s.contains("• ")) { t.text = conteudo; return }
+        val recuo = Math.ceil(t.paint.measureText("• ").toDouble()).toInt()
+        val sp = android.text.SpannableString(conteudo)
+        var i = 0
+        while (i < s.length) {
+            var fim = s.indexOf('\n', i); if (fim < 0) fim = s.length
+            if (s.startsWith("• ", i)) sp.setSpan(android.text.style.LeadingMarginSpan.Standard(0, recuo), i, minOf(fim + 1, s.length), android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+            i = fim + 1
+        }
+        t.text = sp
+    }
+
     /** Põe um TextView que já existe no papel (para telas antigas migrarem aos poucos). */
     fun aplicar(t: TextView, papel: Papel) {
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, papel.sp)

@@ -39,7 +39,8 @@ class ConhecerProActivity : Activity() {
                 setPaddingRelative(dp(16), dp(14), dp(16), dp(14))
                 background = Estilo.fundo(context, if (plano == atual) 0x33FFFFFF else 0x1AFFFFFF, Estilo.RAIO, Estilo.VIDRO_BORDA)
                 addView(Estilo.texto(context, Estilo.Papel.TITULO, getString(nome)).apply { textSize = 22f })
-                addView(Estilo.texto(context, Estilo.Papel.CORPO, getString(itens)).apply {
+                addView(Estilo.texto(context, Estilo.Papel.CORPO).apply {
+                    Estilo.marcadores(this, getString(itens))
                     // Era 1.3 para todos: em japonês e russo a lista do Pro passava do cartão (24/11/2026). A fonte das escritas
                     // altas (japonês, chinês…) já traz o espaço entre linhas.
                     setLineSpacing(0f, if (br.paulo.tvlauncher.home.EscritaAlta.tem(text)) 1.0f else 1.15f) },
@@ -63,7 +64,7 @@ class ConhecerProActivity : Activity() {
                 cartao.addView(Estilo.texto(this, Estilo.Papel.CORPO, getString(R.string.pl_seu_plano)),
                     LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
             }
-            linha.addView(cartao, LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(16) })
+            linha.addView(cartao, LinearLayout.LayoutParams(0, -1, 1f).apply { marginEnd = dp(16) })   // altura -1: os três cartões ficam do mesmo tamanho (o da lista maior)
         }
         // Os preços chegam da Play um pouco depois de abrir: redesenha uma vez quando chegarem.
         if (Planos.VENDA_ATIVA && CobrancaPlay.preco(CobrancaPlay.PRODUTO_PRO) == null && savedInstanceState == null)
