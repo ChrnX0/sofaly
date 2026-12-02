@@ -64,7 +64,7 @@ class ConhecerProActivity : Activity() {
                 cartao.addView(Estilo.texto(this, Estilo.Papel.CORPO, getString(R.string.pl_seu_plano)),
                     LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
             }
-            linha.addView(cartao, LinearLayout.LayoutParams(0, -1, 1f).apply { marginEnd = dp(16) })   // altura -1: os três cartões ficam do mesmo tamanho (o da lista maior)
+            linha.addView(cartao, LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(16) })
         }
         // Os preços chegam da Play um pouco depois de abrir: redesenha uma vez quando chegarem.
         if (Planos.VENDA_ATIVA && CobrancaPlay.preco(CobrancaPlay.PRODUTO_PRO) == null && savedInstanceState == null)
@@ -80,6 +80,13 @@ class ConhecerProActivity : Activity() {
                 LinearLayout.LayoutParams(dp(200), -2).apply { topMargin = dp(8) })
         }, LinearLayout.LayoutParams(-2, -2))
         raiz.addView(linha, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(20) })
+        // Os três cartões ficam do tamanho do maior. Altura -1 cortava o texto (o cartão ficava na altura da coluna do QR),
+        // então iguala depois de medir: o mínimo de cada um passa a ser a maior altura.
+        linha.post {
+            val cartoes = (0 until linha.childCount).map { linha.getChildAt(it) }.filter { it.isFocusable.not() || it.background != null }.filter { it is LinearLayout && it.background != null }
+            val h = cartoes.maxOfOrNull { it.height } ?: 0
+            if (h > 0) cartoes.forEach { it.minimumHeight = h }
+        }
         // A promessa (Paulo, 01/12/2026): o que é grátis continua grátis. Nada do Básico passa para um plano pago
         // (PlanosTest.promessaDoBasico). A página dos planos do site recebe a mesma frase quando o Paulo aprovar as fotos.
         raiz.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.pl_promessa)),
