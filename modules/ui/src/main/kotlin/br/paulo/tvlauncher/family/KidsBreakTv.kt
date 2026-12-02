@@ -131,11 +131,19 @@ object KidsBreakTv {
         NOSSOS, br.paulo.tvlauncher.alarm.HoraDormir.ESSENCIAIS, HoraDormirTv.permitidos(ctx))
 
     /**
+     * A janela das Configurações que está na frente é translúcida (o app de baixo segue tocando)? Gravada no onResume da
+     * ConfigLauncherActivity pela janela que AQUELA instância montou no onCreate, não pela preferência de agora: trocar o
+     * estilo com a tela aberta não muda a janela já montada (revisão do #812). null = nenhuma abriu neste processo.
+     * Mora aqui (refatoração G, 02/12/2026; era da ConfigLauncherActivity): só a pausa infantil lê.
+     */
+    @Volatile var translucidaNaFrente: Boolean? = null
+
+    /**
      * As nossas telas que ficam por cima sem mudar a frente; as Configurações só quando abrem como painel translúcido
      * (no Android 10 o SidePanel.janela não consegue torná-las opacas: setTranslucent só existe do 11 em diante).
      */
     private fun sobrepostos(ctx: Context): Set<String> =
-        KidsBreak.sobrepostos(br.paulo.tvlauncher.ConfigLauncherActivity.translucidaNaFrente ?: (android.os.Build.VERSION.SDK_INT < 30 ||
+        KidsBreak.sobrepostos(translucidaNaFrente ?: (android.os.Build.VERSION.SDK_INT < 30 ||
             runCatching { br.paulo.tvlauncher.home.ScreenStyle.panel(ctx) }.getOrDefault(true)))
 
     /** Uma janela de [pacote] ([classe] = a Activity) apareceu: arma o relógio e, na pausa, fecha o app que conta. */

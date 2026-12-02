@@ -64,6 +64,7 @@ import br.paulo.tvlauncher.player.Vod
 import br.paulo.tvlauncher.player.VodFiltro
 import br.paulo.tvlauncher.player.vazioDoCatalogo
 import br.paulo.tvlauncher.search.BuscaUnica
+import br.paulo.tvlauncher.search.GoogleTvSearch
 import br.paulo.tvlauncher.settings.Fontes
 import java.util.Locale
 
@@ -782,7 +783,7 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
     /** Chave "esconder resumo de episódio não visto" ([Conforto]), relida a cada vez que a ficha é desenhada. */
     private var semSpoiler = false
     /** Tem a busca do Google TV? (botão "Onde assistir" da ficha; conferido uma vez por tela.) */
-    private val googleTv by lazy { BuscaActivity.temGoogleTv(this) }
+    private val googleTv by lazy { GoogleTvSearch.installed(this) }
 
     private fun desenharFicha(focarEpisodio: Int? = null) {
         semSpoiler = Conforto.semSpoiler(this)

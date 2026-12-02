@@ -7,7 +7,7 @@ import android.media.AudioManager
 import android.util.Log
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Rotinas
-import br.paulo.tvlauncher.alarm.AutoDesligar
+import br.paulo.tvlauncher.alarm.AutoOffSetting
 import br.paulo.tvlauncher.alarm.Despertador
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.Perfil
@@ -117,8 +117,8 @@ object SofyHabitsTv {
     /** Ideia 20: noites da semana em que ela desligou sozinha (barramento "house.auto_off") e o degrau mais curto. */
     fun dozed(ctx: Context, events: List<SofyBus.Event>): Pair<Int, Int?> {
         val offs = events.filter { it.source == SofyBus.Source.HOUSE && it.kind == "auto_off" }.map { it.at }
-        val min = AutoDesligar.minutos(ctx)
-        return SofyHabits.dozedNights(offs, TimeZone.getDefault()) to (if (min > 0) SofyHabits.shorterOff(min, AutoDesligar.OPCOES) else null)
+        val min = AutoOffSetting.minutes(ctx)
+        return SofyHabits.dozedNights(offs, TimeZone.getDefault()) to (if (min > 0) SofyHabits.shorterOff(min, AutoOffSetting.OPTIONS) else null)
     }
 
     /** Ideia 22: o alarme a adiar e quantos minutos, só se ele ainda existe, está ligado e não passa da meia-noite. */

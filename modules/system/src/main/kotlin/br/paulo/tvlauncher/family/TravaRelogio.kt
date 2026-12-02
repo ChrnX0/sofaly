@@ -11,12 +11,8 @@ import android.os.Looper
 import android.os.UserManager
 import android.util.Log
 import br.paulo.tvlauncher.Fundo
-import br.paulo.tvlauncher.HoraMudouReceiver
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.HoraDormirTv
-import br.paulo.tvlauncher.panel.PainelExtras
-import br.paulo.tvlauncher.privilege.ExtrasDO
-import br.paulo.tvlauncher.privilege.PrivilegioDO
 import br.paulo.tvlauncher.settings.Extras
 
 /**
@@ -61,8 +57,8 @@ object TravaRelogioRegra {
  *   ligar poderia trocar o fuso certo que já está lá).
  * Ao desligar a hora de dormir, tira a restrição e devolve a hora automática como estava antes.
  *
- * Quem chama: [ExtrasDO.aplicar] (no onCreate, via PrivilegioDO), [PainelExtras.aoMudar] (chave mudou na TV, no
- * painel ou pelo adb) e [HoraMudouReceiver] (relógio ou fuso mudou). Idempotente: chamar de novo não faz nada.
+ * Quem chama: ExtrasDO.aplicar (no onCreate, via PrivilegioDO), PainelExtras.aoMudar (chave mudou na TV, no
+ * painel ou pelo adb) e HoraMudouReceiver (relógio ou fuso mudou). Idempotente: chamar de novo não faz nada.
  */
 object TravaRelogio {
     private const val TAG = "TvLauncher.Relogio"

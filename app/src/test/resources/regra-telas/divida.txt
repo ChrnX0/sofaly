@@ -90,7 +90,7 @@ IconesLinha.kt cor 1
 JogosActivity.kt cor 19
 JogosActivity.kt letra 3
 JogosActivity.kt titulo 1
-LembretesTv.kt titulo 1
+LembreteActivity.kt titulo 1
 MainActivity.kt cor 7
 MainActivity.kt letra 5
 MainActivity.kt titulo 1

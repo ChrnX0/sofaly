@@ -15,7 +15,6 @@ import br.paulo.tvlauncher.family.CuidarDeLonge
 import br.paulo.tvlauncher.home.HomeCards
 import br.paulo.tvlauncher.home.HomeCardsTv
 import br.paulo.tvlauncher.panel.PainelArmazem
-import br.paulo.tvlauncher.panel.PainelControle
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.Planos
 import java.io.File
@@ -40,6 +39,23 @@ object CuidarDeLongeTv {
     private const val PREFS = "cuidar_de_longe"
     /** Foto do último pedido de ajuda: some depois disto (o painel deixa de mostrar e o arquivo é apagado). */
     const val FOTO_VALE_MS = 24 * 60 * 60_000L
+
+    /**
+     * Extras e modos da tela do Cuidar de longe (refatoração G, 02/12/2026: eram da CuidarTelaActivity, que aponta para
+     * cá). A tela e o receptor do alarme moram no :app e este objeto no :ui, então eles vão pelo nome
+     * ([TvScreens.CARE_SCREEN], [TvScreens.CARE_RECEIVER]). Mesmos textos de antes.
+     */
+    const val EXTRA_MODO = "modo"
+    const val EXTRA_CHAVE = "chave"
+    const val EXTRA_TEXTO = "texto"
+    const val EXTRA_MOMENTO = "momento"
+    const val MODO_CONSENTIMENTO = "consentimento"
+    const val MODO_AJUDA = "ajuda"
+    const val MODO_LEMBRETE = "lembrete"
+    const val MODO_ESTOU_BEM = "estou_bem"
+
+    /** A foto da tela para o pedido de ajuda (PainelControle.foto, no :app). Ligado no CoreHooks; null = sem foto. */
+    @Volatile var screenPhoto: () -> ByteArray? = { null }
 
     private val principal = Handler(Looper.getMainLooper())
     private fun prefs(ctx: Context) = ctx.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -146,7 +162,7 @@ object CuidarDeLongeTv {
     /** Abre a pergunta grande na TV. Devolve o que falta (nome, aparelho, aviso) ou null se abriu. */
     fun pedirConsentimento(ctx: Context): CuidarDeLonge.Falta? {
         CuidarDeLonge.falta(config(ctx))?.let { return it }
-        abrir(ctx, CuidarTelaActivity.MODO_CONSENTIMENTO)
+        abrir(ctx, MODO_CONSENTIMENTO)
         return null
     }
 
@@ -216,8 +232,8 @@ object CuidarDeLongeTv {
     private fun disparar(app: Context) {
         Log.i(TAG, "tecla de ajuda segurada")
         Fundo.rodar("cuidar-foto") {
-            fotoPendente = try { PainelControle.foto().first } catch (e: Exception) { null }
-            principal.post { abrir(app, CuidarTelaActivity.MODO_AJUDA) }
+            fotoPendente = try { screenPhoto() } catch (e: Exception) { null }
+            principal.post { abrir(app, MODO_AJUDA) }
         }
     }
 
@@ -258,7 +274,7 @@ object CuidarDeLongeTv {
 
     // ---------------------------------------------------------------- 78 e 79: o relógio
 
-    private fun pendente(ctx: Context) = PendingIntent.getBroadcast(ctx, 77, Intent(ctx, CuidarReceiver::class.java),
+    private fun pendente(ctx: Context) = PendingIntent.getBroadcast(ctx, 77, TvScreens.intent(ctx, TvScreens.CARE_RECEIVER),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
     /** (Re)agenda o próximo evento. Sem nada pela frente, cancela. */
@@ -312,7 +328,7 @@ object CuidarDeLongeTv {
                 // Tela apagada e "acender" desligado: espera a TV ligar (tvLigou roda de novo), até 2 h depois da hora.
                 if (!acesa && !c.acender) continue
                 mudarEstado(app) { CuidarDeLonge.anotarMostrado(it, a.chave, agora) }
-                principal.post { abrir(app, CuidarTelaActivity.MODO_LEMBRETE, a.chave, a.lembrete.texto, a.momento) }
+                principal.post { abrir(app, MODO_LEMBRETE, a.chave, a.lembrete.texto, a.momento) }
             }
             is CuidarDeLonge.Acao.AvisarLembrete -> if (permitido) {
                 val r = Avisos.enviarPara(app, c.aparelhos, "LEMBRETE_CUIDAR", app.getString(R.string.cuidar_push_lembrete_titulo),
@@ -323,7 +339,7 @@ object CuidarDeLongeTv {
             }
             is CuidarDeLonge.Acao.PerguntarEstouBem -> {
                 mudarEstado(app) { CuidarDeLonge.anotarMostrado(it, a.chave, agora) }
-                principal.post { abrir(app, CuidarTelaActivity.MODO_ESTOU_BEM, a.chave) }
+                principal.post { abrir(app, MODO_ESTOU_BEM, a.chave) }
             }
             // Build da Play: o "não ligou" automático só sai quando o plugin Extras pede (rodarNaoLigou), nunca sozinho.
             is CuidarDeLonge.Acao.AvisarNaoLigou -> if (permitido && (BuildConfig.CUIDAR_FAMILIA || pedidoDoExtras)) {
@@ -379,9 +395,9 @@ object CuidarDeLongeTv {
 
     private fun abrir(ctx: Context, modo: String, chave: String = "", texto: String = "", momento: Long = 0L) {
         try {
-            ctx.startActivity(Intent(ctx, CuidarTelaActivity::class.java)
-                .putExtra(CuidarTelaActivity.EXTRA_MODO, modo).putExtra(CuidarTelaActivity.EXTRA_CHAVE, chave)
-                .putExtra(CuidarTelaActivity.EXTRA_TEXTO, texto).putExtra(CuidarTelaActivity.EXTRA_MOMENTO, momento)
+            ctx.startActivity(TvScreens.intent(ctx, TvScreens.CARE_SCREEN)
+                .putExtra(EXTRA_MODO, modo).putExtra(EXTRA_CHAVE, chave)
+                .putExtra(EXTRA_TEXTO, texto).putExtra(EXTRA_MOMENTO, momento)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP))
         } catch (e: Exception) { Log.w(TAG, "não abriu a tela ($modo): $e") }
     }

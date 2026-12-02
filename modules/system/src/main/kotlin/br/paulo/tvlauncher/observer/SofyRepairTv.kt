@@ -28,9 +28,6 @@ object SofyRepairTv {
 
     fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    /** Caso novo: a rede de Sofys tira a foto do estado em faixas (SofyFleetTv.snapshot, no :app; ligado no CoreHooks). */
-    @Volatile var onNewCase: (ctx: Context, key: String) -> Unit = { _, _ -> }
-
     // ---------------------------------------------------------------- registros (B: cada parte declara)
 
     /** Como reler um dado ("data:<nome>") do zero. Quem tem cache registra aqui. */
@@ -88,7 +85,7 @@ object SofyRepairTv {
         if (novo) {
             Log.i(TAG, "caso: ${s.type} ${s.subject} ${s.detail}")
             ObserverStore.logShadow(app, "repair_case", "${s.type.name} ${s.subject} ${s.detail}".trim())
-            runCatching { onNewCase(app, SofyRepair.key(s.type, s.subject)) }   // rede de Sofys: estado em faixas
+            runCatching { SofyFleetTv.snapshot(app, SofyRepair.key(s.type, s.subject)) }   // rede de Sofys: estado em faixas
         }
     }
 

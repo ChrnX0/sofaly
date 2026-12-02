@@ -36,7 +36,7 @@ object BackupConfig {
     /** Cópia do estado de antes da última restauração (para desfazer: o painel deixa baixar). */
     fun arquivoAnterior(ctx: Context) = File(ctx.filesDir, "backup-antes-de-restaurar.json")
 
-    internal fun exportarArquivo(p: SharedPreferences): JSONObject {
+    fun exportarArquivo(p: SharedPreferences): JSONObject {
         val saida = JSONObject()
         for ((chave, valor) in p.all) {
             val item = when (valor) {
@@ -78,7 +78,7 @@ object BackupConfig {
      * "ordem@<perfil>" (ordem da HOME de cada perfil). Um backup editado com outro tipo derrubava o serviço de teclas
      * ou a HOME a cada desenho (ClassCastException).
      */
-    internal fun tipoPorPrefixo(nome: String, chave: String): String? = when {
+    fun tipoPorPrefixo(nome: String, chave: String): String? = when {
         nome != "launcher" -> null
         chave.startsWith("botao_") || chave.startsWith("ordem@") -> "s"
         else -> null
@@ -101,7 +101,7 @@ object BackupConfig {
     }
 
     /** Tipo de um valor já gravado, no mesmo código do JSON ("b", "i"...). */
-    internal fun tipoDe(valor: Any?): String? = when (valor) {
+    fun tipoDe(valor: Any?): String? = when (valor) {
         is Boolean -> "b"; is Int -> "i"; is Long -> "l"; is Float -> "f"; is String -> "s"; is Set<*> -> "ss"
         else -> null
     }
@@ -111,7 +111,7 @@ object BackupConfig {
      * conhecidos e, para chave que já existe na TV, o MESMO tipo de hoje (um Int virando String faria a tela
      * que lê aquela chave travar com ClassCastException). Lança IllegalArgumentException com o motivo.
      */
-    internal fun validar(ctx: Context, json: JSONObject): JSONObject {
+    fun validar(ctx: Context, json: JSONObject): JSONObject {
         if (json.optInt("versao") != 2) throw IllegalArgumentException("versão de backup desconhecida: ${json.opt("versao")}")
         if (json.optString("pacote") != ctx.packageName) throw IllegalArgumentException("backup de outro app: ${json.optString("pacote")}")
         val arquivos = json.optJSONObject("arquivos") ?: throw IllegalArgumentException("sem \"arquivos\"")
@@ -180,14 +180,14 @@ object BackupConfig {
             try { aplicar(ctx, JSONObject(anterior).getJSONObject("arquivos")) } catch (e2: Exception) {
                 // Não dá para dizer "as de antes foram mantidas" (#557): o painel avisa e aponta a cópia de antes.
                 Log.w(TAG, "e voltar também falhou: $e2")
-                throw BackupCompleto.DesfazerIncompleto(e)
+                throw DesfazerIncompleto(e)
             }
             throw e
         }
     }
 
     /** Grava os arquivos de preferências do JSON já validado. Cada um num commit só. Devolve quantas chaves gravou. */
-    internal fun aplicar(ctx: Context, arquivos: JSONObject): Int {
+    fun aplicar(ctx: Context, arquivos: JSONObject): Int {
         var n = 0
         for (nome in arquivos.keys()) {
             val prefs = arquivos.getJSONObject(nome)
@@ -208,4 +208,10 @@ object BackupConfig {
         }
         return n
     }
+
+    /**
+     * A restauração falhou e o desfazer também não voltou tudo: o painel não pode dizer "nada mudou". Lançada aqui e no
+     * BackupCompleto (refatoração G, 02/12/2026: morava no BackupCompleto, que fica no :app; este objeto desceu).
+     */
+    class DesfazerIncompleto(causa: Exception) : IllegalStateException("desfazer incompleto", causa)
 }

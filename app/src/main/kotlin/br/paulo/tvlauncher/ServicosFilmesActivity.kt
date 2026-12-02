@@ -2,8 +2,6 @@ package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
-import android.content.Context
-import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -32,13 +30,6 @@ import br.paulo.tvlauncher.player.ServicosFilmes.Servico
  * O TMDB não tem conta: só mostra "ligado" quando o build tem a chave (e a frase de atribuição que o TMDB exige).
  */
 class ServicosFilmesActivity : Activity() {
-    companion object {
-        private const val EXTRA_ENTRAR = "entrar"
-        /** Abre a tela já entrando no [s] (Trakt/Simkl: o código grande + QR). Usado pelo convite da ficha. */
-        fun abrirEntrar(ctx: Context, s: Servico) =
-            ctx.startActivity(Intent(ctx, ServicosFilmesActivity::class.java).putExtra(EXTRA_ENTRAR, s.id))
-    }
-
     private val ui = Handler(Looper.getMainLooper())
     private val rede = java.util.concurrent.Executors.newSingleThreadExecutor()
     // Molde das telas de ajuste (ColumnsScreen; passada da Sala 27/11/2026: esta ainda era a coluna única esticada).
@@ -65,7 +56,7 @@ class ServicosFilmesActivity : Activity() {
         rede.execute { ServicosContas.renovarSePreciso(this) }   // token do Trakt perto de vencer: renova já
         desenhar()
         // Veio do convite da ficha: vai direto ao código (só Trakt/Simkl e só se ainda não conectou).
-        Servico.de(intent.getStringExtra(EXTRA_ENTRAR).orEmpty())?.takeIf { it == Servico.TRAKT || it == Servico.SIMKL }?.let { s ->
+        Servico.de(intent.getStringExtra(TvScreens.MOVIE_SERVICES_EXTRA_SIGN_IN).orEmpty())?.takeIf { it == Servico.TRAKT || it == Servico.SIMKL }?.let { s ->
             if (savedInstanceState == null && ServicosContas.disponivel(s) && ServicosContas.conta(this, s) == null) mostrarCodigo(s)
         }
     }

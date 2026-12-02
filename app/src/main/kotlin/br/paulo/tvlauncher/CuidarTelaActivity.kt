@@ -33,14 +33,15 @@ import br.paulo.tvlauncher.input.SegurarOk
  */
 class CuidarTelaActivity : Activity() {
     companion object {
-        const val EXTRA_MODO = "modo"
-        const val EXTRA_CHAVE = "chave"
-        const val EXTRA_TEXTO = "texto"
-        const val EXTRA_MOMENTO = "momento"
-        const val MODO_CONSENTIMENTO = "consentimento"
-        const val MODO_AJUDA = "ajuda"
-        const val MODO_LEMBRETE = "lembrete"
-        const val MODO_ESTOU_BEM = "estou_bem"
+        // Os textos moram no CuidarDeLongeTv (no :ui), que abre esta tela pelo nome.
+        const val EXTRA_MODO = CuidarDeLongeTv.EXTRA_MODO
+        const val EXTRA_CHAVE = CuidarDeLongeTv.EXTRA_CHAVE
+        const val EXTRA_TEXTO = CuidarDeLongeTv.EXTRA_TEXTO
+        const val EXTRA_MOMENTO = CuidarDeLongeTv.EXTRA_MOMENTO
+        const val MODO_CONSENTIMENTO = CuidarDeLongeTv.MODO_CONSENTIMENTO
+        const val MODO_AJUDA = CuidarDeLongeTv.MODO_AJUDA
+        const val MODO_LEMBRETE = CuidarDeLongeTv.MODO_LEMBRETE
+        const val MODO_ESTOU_BEM = CuidarDeLongeTv.MODO_ESTOU_BEM
         private const val FECHAR_MS = 30_000L
         /** Lembretes / "Estou bem?" que chegaram com outro na tela (CuidarDeLonge.esperaNaFila). Só na thread da tela. */
         private val pendentes = ArrayDeque<Intent>()

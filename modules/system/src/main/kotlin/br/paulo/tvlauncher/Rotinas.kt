@@ -10,7 +10,7 @@ import android.os.PowerManager
 import android.os.SystemClock
 import android.util.Log
 import br.paulo.tvlauncher.alarm.Despertador
-import br.paulo.tvlauncher.network.Cenas
+import br.paulo.tvlauncher.network.SceneRunner
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
 import org.json.JSONArray
 import org.json.JSONObject
@@ -95,7 +95,7 @@ object Rotinas {
         listar(ctx).mapNotNull { r -> proximaVez(r, agoraMs)?.let { r to it } }.minByOrNull { it.second }
 
     private fun pendente(ctx: Context, id: Int) = PendingIntent.getBroadcast(
-        ctx, 3, Intent(ctx, RotinaReceiver::class.java).putExtra(EXTRA_ID, id),
+        ctx, 3, TvScreens.intent(ctx, TvScreens.ROUTINE_RECEIVER).putExtra(EXTRA_ID, id),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
     /** [desde]: a conta começa aí (padrão: agora). O rodar passa a hora da rotina que acabou de rodar (ver lá). */
@@ -175,7 +175,7 @@ object Rotinas {
             Acao.DESLIGAR -> if (podeDesligar(r.ocioso, minutosSemTecla(), TvAccessibility.on)) desligar(ctx)
                 else Log.i(TAG, "não desliguei: alguém mexeu no controle há ${minutosSemTecla()} min (limite ${r.ocioso})")
             // Não acende a tela por conta própria: a cena decide (ex.: "Noite" só apaga a luz).
-            Acao.CENA -> Log.i(TAG, Cenas.rodar(ctx, r.cena, "rotina"))
+            Acao.CENA -> Log.i(TAG, SceneRunner.run(ctx, r.cena, "rotina"))
         }
     }
 

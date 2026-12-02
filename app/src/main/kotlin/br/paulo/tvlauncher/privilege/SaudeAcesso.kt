@@ -39,7 +39,7 @@ import org.json.JSONObject
  */
 object SaudeAcesso {
     private const val TAG = "TvLauncher.Saude"
-    private const val PREFS = "saude_acesso"
+    private const val PREFS = ShellHealth.PREFS
     private const val TICK_MS = 2 * 60_000L
     private const val SONDA_SHELL_MS = 10 * 60_000L
     const val LIMITE_SHELL_MS = 30 * 60_000L          // ~3 sondas seguidas sem resposta (uma a cada 10 min): não é só o boot demorando
@@ -104,7 +104,7 @@ object SaudeAcesso {
         if (ok) {
             ultimoOkShell = agora
             // "Já funcionou alguma vez": só avisamos de pareamento PERDIDO, não de um que nunca foi feito.
-            if (!p.getBoolean("shell_ja_funcionou", false)) p.edit().putBoolean("shell_ja_funcionou", true).apply()
+            if (!p.getBoolean(ShellHealth.KEY_WORKED, false)) p.edit().putBoolean(ShellHealth.KEY_WORKED, true).apply()
             if (p.contains(FORA_PAREDE)) p.edit().remove(FORA_PAREDE).apply()
         } else if (!p.contains(FORA_PAREDE)) {
             // Hora (do relógio) em que caiu, guardada: o relógio da memória zera quando o launcher reinicia (Sala 25/11/2026:
@@ -114,7 +114,6 @@ object SaudeAcesso {
         shell = SaudeRegras.observar(shell, if (ok || shellEsperado(ctx)) ok else null, agora)
     }
 
-    /** Há quanto tempo o shell está fora (null = não está fora). Para o ciclo de conserto da Sofy. */
     /**
      * Há quanto tempo o shell está fora (null = não está fora / não sei). Usa também a hora do relógio guardada: o
      * relógio da memória zera quando o launcher reinicia, e na Sala (25/11/2026) cada versão nova instalada fazia a
@@ -145,9 +144,8 @@ object SaudeAcesso {
     fun naHome(ctx: Context) = SaudeRegras.lugarSeguro(JanelaNaFrente.pacote, classeNaFrente, ctx.packageName)
 
     /** O shell próprio já respondeu alguma vez neste aparelho? Sem isso é pareamento nunca feito, não perdido. */
-    fun shellEsperado(ctx: Context) = prefs(ctx).getBoolean("shell_ja_funcionou", false)
+    fun shellEsperado(ctx: Context) = ShellHealth.expected(ctx)
 
-    /** Elevação 2.3: false = o shell está fora há mais que o limite (o mesmo critério do aviso); null = não sei/não se aplica. */
     /**
      * Minutos desde que o shell caiu, para o aviso aberto por quem dependia dele agora (ex.: o tile Protetor do painel
      * rápido, Sala 25/11/2026: o clique não fazia nada). Mínimo 1.
@@ -159,6 +157,7 @@ object SaudeAcesso {
     }
     private const val FORA_PAREDE = "shell_fora_desde_parede"
 
+    /** Elevação 2.3: false = o shell está fora há mais que o limite (o mesmo critério do aviso); null = não sei/não se aplica. */
     fun shellOk(): Boolean? = shell.ok.let { if (it == false && SystemClock.elapsedRealtime() - shell.foraDesde < LIMITE_SHELL_MS) null else it }
     /** O túnel deveria estar no ar e espera um login (o link de login apareceu). */
     fun tunelFaltaLogin(ctx: Context): Boolean = tunelEsperado(ctx.applicationContext) &&
