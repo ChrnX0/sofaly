@@ -116,7 +116,15 @@ object SofyLessons {
          * a HOME de 32 bits perde para o low memory killer). Detalhe: total e a origem (área/arquivo) que mais pesa. Em sombra.
          */
         IMAGE_MEMORY_HIGH(null),
+        /**
+         * Uma tela com focáveis sem nome para o TalkBack (#1035, auditoria de acessibilidade da Design 2): sem texto, descrição
+         * nem filho com texto. Detalhe: o nome da tela (código) e quantos. Em sombra; o conserto é a contentDescription.
+         */
+        SCREEN_FOCUS_UNNAMED(null),
     }
+
+    /** Detalhe da lição SCREEN_FOCUS_UNNAMED, ou null se todos os focáveis da tela têm nome. */
+    fun unnamedFocus(screen: String, count: Int): String? = if (count <= 0) null else "$screen: $count sem nome"
 
     /** Teto dos bitmaps vivos no livro de imagens (chute inicial, a calibrar com `EXTRAS --es o leveza` na Sala). */
     const val IMAGE_LIVE_MB = 150
