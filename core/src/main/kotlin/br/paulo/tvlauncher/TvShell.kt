@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher
 
 import android.content.Context
+import java.io.OutputStream
 
 /**
  * O shell próprio (uid 2000) visto de fora do app (refatoração G, 30/11/2026). Quem roda de verdade é o GuardiaoShizuku,
@@ -25,4 +26,25 @@ object TvShell {
 
     /** Confere o shell e cura o que faltar; devolve o que foi consertado, ou null se o shell não respondeu. */
     fun checkAndHeal(ctx: Context, timeoutMs: Long = 90_000): List<String>? = runner?.checkAndHeal(ctx, timeoutMs)
+
+    /**
+     * A tela ao vivo pelo adb (VideoAoVivo, no :app: o screenrecord em H.264, quadro a quadro). Ligado no CoreHooks.
+     * Devolve null se transmitiu, ou o motivo de não ter começado.
+     */
+    @Volatile var screenStream: ((ctx: Context, out: OutputStream, stop: () -> Boolean) -> String?)? = null
+
+    /** Transmite a tela para [out] até acabar ou [stop] dizer chega (bloqueia). Sem o app ligado, não há shell. */
+    fun streamScreen(ctx: Context, out: OutputStream, stop: () -> Boolean): String? {
+        val s = screenStream ?: return "o shell próprio não conectou"
+        return s(ctx, out, stop)
+    }
+
+    /**
+     * Parear a depuração sem fio pela própria TV (PareamentoNaTv, no :app: a janela que lê o código na tela pela
+     * acessibilidade). Ligado no CoreHooks.
+     */
+    @Volatile var pairing: ((Context) -> Boolean)? = null
+
+    /** Começa o pareamento; false = sem o serviço de acessibilidade (ou sem o app ligado). */
+    fun startPairing(ctx: Context): Boolean = pairing?.invoke(ctx) ?: false
 }

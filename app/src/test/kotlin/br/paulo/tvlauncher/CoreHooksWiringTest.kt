@@ -37,8 +37,10 @@ class CoreHooksWiringTest {
             // MCP e túnel: relatório do Observador, vigia do acesso e a troca de pacote do Atualizador.
             "ObserverStore.reportJson =", "ShellHealth.report =", "ShellHealth.homeInFront =",
             "Atualizador.migration =",
-            // Configurações no :ui: painel web, empréstimos, pareamento, HOME parada e mudar de TV.
-            "SettingsHost.host =")
+            // Configurações no :ui: painel web, empréstimos, HOME parada e mudar de TV.
+            "SettingsHost.host =",
+            // Painel web no :ui: a tela ao vivo e o pareamento pelo shell; os cartões dos empréstimos.
+            "TvShell.screenStream =", "TvShell.pairing =", "PanelHost.host =")
         for (g in ganchos) assertTrue("CoreHooks liga $g", hooks.contains(g))
     }
 

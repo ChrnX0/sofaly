@@ -38,6 +38,7 @@ import br.paulo.tvlauncher.privilege.FactoryBaseline
 import br.paulo.tvlauncher.privilege.FactoryBaselineRules
 import br.paulo.tvlauncher.privilege.ShellHealth
 import br.paulo.tvlauncher.TvAccessibility
+import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.PEDIDO_RECURSOS
 import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.privilege.ShellProprio
@@ -436,7 +437,7 @@ internal fun ConfigLauncherActivity.abaAvancado(c: LinearLayout) {
     lateinit var linhaParear: LinhaCfg
     linhaParear = linha(getString(R.string.cfg_parear), if (TvAccessibility.on)
         getString(R.string.cfg_parear_det) else getString(R.string.cfg_acess_off), seta = true) {
-        if (!SettingsHost.startPairing(this)) linhaParear.detalhe(getString(R.string.cfg_acess_off))
+        if (!TvShell.startPairing(this)) linhaParear.detalhe(getString(R.string.cfg_acess_off))
     }
     c.addView(linhaParear, lp())
 

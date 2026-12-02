@@ -7,8 +7,9 @@ import br.paulo.tvlauncher.privilege.RegrasEmprestimo
 /**
  * O que as Configurações pedem ao que mora no :app (refatoração G, fase C, 02/12/2026): o servidor do painel web
  * (PainelWeb), o shell e o Device Owner emprestados (ShizukuEmbutido e DonoEmprestado, presos às bibliotecas do Shizuku
- * e do Dhizuku), o pareamento pela TV (PareamentoNaTv), o jeito da HOME parada (HomeDimmer) e os apps que faltam do
- * "Trazer de outra TV". Ligado no CoreHooks; sem ligar (testes JVM), responde como uma TV com tudo isso desligado.
+ * e do Dhizuku), o jeito da HOME parada (HomeDimmer) e os apps que faltam do "Trazer de outra TV". Ligado no
+ * CoreHooks; sem ligar (testes JVM), responde como uma TV com tudo isso desligado. O pareamento pela TV é o
+ * TvShell.startPairing.
  */
 object SettingsHost {
     interface Host {
@@ -24,7 +25,6 @@ object SettingsHost {
         fun ownerLendingOn(ctx: Context): Boolean
         fun setOwnerLending(ctx: Context, on: Boolean)
         fun ownerLendingStopped(ctx: Context): RegrasDono.Parado
-        fun startPairing(ctx: Context): Boolean
         fun homeDims(ctx: Context): Boolean
         fun setHomeDims(ctx: Context, dim: Boolean)
         fun appsMissingFromMove(ctx: Context): Int
@@ -52,8 +52,6 @@ object SettingsHost {
     fun ownerLendingOn(ctx: Context): Boolean = host?.ownerLendingOn(ctx) ?: false
     fun setOwnerLending(ctx: Context, on: Boolean) { host?.setOwnerLending(ctx, on) }
     fun ownerLendingStopped(ctx: Context): RegrasDono.Parado = host?.ownerLendingStopped(ctx) ?: RegrasDono.Parado.DESLIGADO
-    /** Começa o pareamento da depuração sem fio pela própria TV; false = sem acessibilidade (PareamentoNaTv.comecar). */
-    fun startPairing(ctx: Context): Boolean = host?.startPairing(ctx) ?: false
     /** A HOME parada vai escurecendo (true, o padrão) ou abre o descanso de tela de antes (HomeDimmer.on e set). */
     fun homeDims(ctx: Context): Boolean = host?.homeDims(ctx) ?: true
     fun setHomeDims(ctx: Context, dim: Boolean) { host?.setHomeDims(ctx, dim) }

@@ -14,7 +14,6 @@ import br.paulo.tvlauncher.home.SofalyWordmark
 import br.paulo.tvlauncher.observer.MedidasTv
 import br.paulo.tvlauncher.observer.Recursos
 import br.paulo.tvlauncher.panel.PainelArmazem
-import br.paulo.tvlauncher.privilege.PareamentoNaTv
 import br.paulo.tvlauncher.privilege.SaudeAcesso
 import br.paulo.tvlauncher.privilege.VirarDono
 import br.paulo.tvlauncher.settings.Extras
@@ -149,7 +148,7 @@ class BoasVindasActivity : Activity() {
             if (!opcoesDevLigadas()) lista.addView(linha(getString(R.string.bv_dev), getString(R.string.bv_dev_det)) {
                 abrir(Intent(Settings.ACTION_DEVICE_INFO_SETTINGS))
             }) else lista.addView(linha(getString(R.string.bv_parear), getString(R.string.bv_parear_det)) {
-                PareamentoNaTv.comecar(this)
+                TvShell.startPairing(this)
             })
         }
         if (UsoTv.ofereceTecnico(uso) && SaudeAcesso.shellEsperado(this) && !TvOwner.isOwner(this))

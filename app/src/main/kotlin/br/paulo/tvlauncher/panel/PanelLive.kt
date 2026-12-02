@@ -11,6 +11,7 @@ import br.paulo.tvlauncher.ConfirmacoesTv
 import br.paulo.tvlauncher.PainelApps
 import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.TvOwner
+import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.mcp.ChaveAcesso
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
@@ -18,9 +19,8 @@ import br.paulo.tvlauncher.player.Idioma
 import br.paulo.tvlauncher.player.IdiomaPlayer
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.privilege.Confirmacoes
-import br.paulo.tvlauncher.privilege.PareamentoNaTv
 import br.paulo.tvlauncher.privilege.PrimeiraPoderes
-import br.paulo.tvlauncher.privilege.SaudeAcesso
+import br.paulo.tvlauncher.privilege.ShellHealth
 import br.paulo.tvlauncher.txt
 import br.paulo.tvlauncher.weather.LocalClima
 import org.json.JSONArray
@@ -88,7 +88,7 @@ internal fun PainelWeb.transmitirEventos(token: String?, saida: java.io.OutputSt
         }
         desde = agora
         // pedeTexto (item 7, 26/11/2026): o painel abre o Teclado do Controle na hora em que a TV abre o teclado dela
-        val json = JSONObject().put("naTela", naTela).put("pedeTexto", br.paulo.tvlauncher.input.TecladoCelular.tecladoNaTela()).toString()
+        val json = JSONObject().put("naTela", naTela).put("pedeTexto", TvAccessibility.keyboardOnScreen).toString()
         if (json != enviado) {
             saida.write("event: estado\ndata: $json\n\n".toByteArray()); saida.flush()
             enviado = json; ultimaEscrita = agora
@@ -375,7 +375,7 @@ internal fun PainelWeb.primeiraEstado(): JSONObject {
 internal fun PainelWeb.estadoPoderes() = PrimeiraPoderes.Estado(
     teclas = TvAccessibility.on,
     dev = Settings.Global.getInt(app.contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1,
-    shell = SaudeAcesso.shellEsperado(app),
+    shell = ShellHealth.expected(app),
     dono = TvOwner.isOwner(app))
 
 /**
@@ -392,7 +392,7 @@ internal fun PainelWeb.fazerPoderNaTv(req: Requisicao, ip: String): Resposta {
             PrimeiraPoderes.Passo.PAREAR -> {
                 // A janela do pareamento é do serviço de acessibilidade: monta na thread da tela.
                 if (!TvAccessibility.on) return erro(409, "ligue antes as teclas do controle (passo 1)")
-                android.os.Handler(android.os.Looper.getMainLooper()).post { PareamentoNaTv.comecar(app) }
+                android.os.Handler(android.os.Looper.getMainLooper()).post { TvShell.startPairing(app) }
             }
             PrimeiraPoderes.Passo.DONO -> app.startActivity(TvScreens.intent(app, TvScreens.WELCOME)
                 .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))

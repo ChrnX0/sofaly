@@ -4,6 +4,7 @@ import br.paulo.tvlauncher.Markup
 import br.paulo.tvlauncher.DeviceName
 import br.paulo.tvlauncher.TvNotice
 import br.paulo.tvlauncher.TvOwner
+import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.Fundo
 import android.content.Context
 import android.os.Handler
@@ -19,8 +20,6 @@ import br.paulo.tvlauncher.CuidarDeLongeTv
 import br.paulo.tvlauncher.Gatilhos
 import br.paulo.tvlauncher.LoginGoogle
 import br.paulo.tvlauncher.PainelApps
-import br.paulo.tvlauncher.PainelDono
-import br.paulo.tvlauncher.PainelShizuku
 import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.network.HomeLan
@@ -42,12 +41,11 @@ import br.paulo.tvlauncher.family.Perfil
 import br.paulo.tvlauncher.family.PerfilCriancaTv
 import br.paulo.tvlauncher.family.Recado
 import br.paulo.tvlauncher.home.MenuApp
-import br.paulo.tvlauncher.input.TecladoCelular
 import br.paulo.tvlauncher.mcp.ChaveAcesso
 import br.paulo.tvlauncher.mcp.DesafiosChave
 import br.paulo.tvlauncher.mcp.TunelTailscale
 import br.paulo.tvlauncher.network.HistoricoRede
-import br.paulo.tvlauncher.observer.ObserverTv
+import br.paulo.tvlauncher.observer.ObserverStore
 import br.paulo.tvlauncher.observer.SofyMotion
 import br.paulo.tvlauncher.observer.SofyTv
 import br.paulo.tvlauncher.observer.SofyVoice
@@ -58,7 +56,7 @@ import br.paulo.tvlauncher.player.ServicosFilmes
 import br.paulo.tvlauncher.privilege.Confirmacoes
 import br.paulo.tvlauncher.privilege.Congelar
 import br.paulo.tvlauncher.privilege.PrimeiraPoderes
-import br.paulo.tvlauncher.privilege.SaudeAcesso
+import br.paulo.tvlauncher.privilege.ShellHealth
 import br.paulo.tvlauncher.screensaver.FotosProtetor
 import br.paulo.tvlauncher.settings.AltoContraste
 import br.paulo.tvlauncher.settings.Extras
@@ -941,10 +939,11 @@ object PainelWeb {
             // "acesso" (lote 10/11/2026): shell próprio, túnel do Claude e a última manutenção da noite (SaudeAcesso).
             // Barato (lê memória e prefs), então vai também no ?rapido=1.
             "/api/saude" -> if (req.metodo == "GET") return json(200, PainelSaude.estado(app, req.consulta["rapido"] != "1")
-                .put("acesso", SaudeAcesso.json(app)))
+                .put("acesso", ShellHealth.report(app) ?: JSONObject.NULL))
             // Observador (ObserverTv, 20/11/2026): leituras, o que o juiz vê agora, recados e registro. Só leitura.
             // ?lang=xx (20/11/2026): os recados da Sofy já com a frase na língua do navegador, para a faixa da Início.
-            "/api/observer" -> if (req.metodo == "GET") return json(200, ObserverTv.reportJson(app, 20).also { SofyTv.resolveNotes(app, it, req.consulta["lang"]) })
+            "/api/observer" -> if (req.metodo == "GET") return json(200, (ObserverStore.reportJson(app, 20) ?: JSONObject())
+                .also { SofyTv.resolveNotes(app, it, req.consulta["lang"]) })
             // Sofy (20/11/2026): os movimentos (mesma fonte da TV, SofyMotion) e a chave "Sofy fala". O POST só liga/desliga a voz.
             "/api/sofy" -> when (req.metodo) {
                 "GET" -> return json(200, SofyMotion.toJson().put("voice_on", SofyVoice.voiceOn(app)).put("screen_reader", SofyVoice.screenReaderOn(app))
@@ -1013,23 +1012,23 @@ object PainelWeb {
                 return if (ok) json(200, JSONObject().put("ok", true)) else erro(404, "essa foto não existe")
             }
             // Shell emprestado (PainelShizuku.kt, cartão na aba Extras). Permitir dá shell ao app: PIN de novo; revogar não.
-            "/api/shizuku" -> if (req.metodo == "GET") return json(200, PainelShizuku.estado(app))
+            "/api/shizuku" -> if (req.metodo == "GET") return json(200, PanelHost.shellLending(app))
             "/api/shizuku/app" -> if (req.metodo == "POST") {
                 val o = corpoJson(req) ?: return erro(400, "JSON inválido")
                 val pacote = o.optString("pacote")
                 val permitir = o.optString("acao") == "permitir"
                 if (permitir && !sessoes.elevada(token)) return precisaPin()
-                val motivo = PainelShizuku.mudar(app, pacote, permitir)
+                val motivo = PanelHost.setShellLending(app, pacote, permitir)
                 PainelArmazem.registrar(app, ip, "Shizuku ${if (permitir) "permitir" else "revogar"} ${pacote.take(80)}", motivo ?: "ok")
                 return if (motivo == null) json(200, JSONObject().put("ok", true)) else erro(409, motivo)
             }
-            "/api/dono" -> if (req.metodo == "GET") return json(200, PainelDono.estado(app))
+            "/api/dono" -> if (req.metodo == "GET") return json(200, PanelHost.ownerLending(app))
             "/api/dono/app" -> if (req.metodo == "POST") {
                 val o = corpoJson(req) ?: return erro(400, "JSON inválido")
                 val pacote = o.optString("pacote")
                 val acao = o.optString("acao")
                 if (acao == "total" && !sessoes.elevada(token)) return precisaPin()
-                val motivo = PainelDono.mudar(app, pacote, acao)
+                val motivo = PanelHost.setOwnerLending(app, pacote, acao)
                 PainelArmazem.registrar(app, ip, "Dono emprestado ${acao.take(10)} ${pacote.take(80)}", motivo ?: "ok")
                 return if (motivo == null) json(200, JSONObject().put("ok", true)) else erro(409, motivo)
             }
@@ -1360,7 +1359,7 @@ object PainelWeb {
                 c.put(id, String.format("#%06X", br.paulo.tvlauncher.settings.IconPalette.corDoPainel(id) and 0xFFFFFF)) } })
             // Ideia 15 (estudo global 20/11): o teclado da TV está aberto? O controle do celular (app) pergunta isto a cada
             // poucos segundos e, quando é true, abre o próprio teclado: digitar senha e busca no celular, não com a cruz.
-            o.put("pedeTexto", TecladoCelular.tecladoNaTela())
+            o.put("pedeTexto", TvAccessibility.keyboardOnScreen)
             val papel = sessoes.papel(token) ?: PapeisPainel.Papel.DONO
             o.put("papel", papel.chave).put("paginas", JSONArray(PapeisPainel.paginas(papel)))
         }
@@ -1428,9 +1427,9 @@ object PainelWeb {
         // Ocultar o que a ficha não diz "seguro" (app de sistema, essencial, sem informação) também pede o PIN (20/11/2026).
         if (oculto && !sessoes.elevada(token) && MenuApp.ocultarPedePin(PainelApps.risco(app, pacote) ?: "sem informação")) return precisaPin()
         // Fase 3 do Observador: as conferências de ANTES; 10 min depois ele confere de novo e desfaz se algo parou.
-        val antes = if (oculto) runCatching { ObserverTv.beforeFreeze(app) }.getOrNull() else null
+        val antes = if (oculto) runCatching { ObserverStore.onBeforeFreeze(app) }.getOrNull() else null
         val motivo = PainelApps.ocultar(app, pacote, oculto)
-        if (motivo == null && antes != null) runCatching { ObserverTv.startTrial(app, pacote, antes) }
+        if (motivo == null && antes != null) runCatching { ObserverStore.onStartTrial(app, pacote, antes) }
         PainelArmazem.registrar(app, ip, (if (oculto) "ocultar " else "reexibir ") + pacote, motivo ?: "ok")
         return if (motivo == null) json(200, JSONObject().put("ok", true)) else erro(409, motivo)
     }

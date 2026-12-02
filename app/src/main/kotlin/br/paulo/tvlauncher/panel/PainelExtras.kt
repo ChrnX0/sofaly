@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.panel
 
 import br.paulo.tvlauncher.TvNotice
+import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.alarm.NoiteCasa
 import android.content.Context
 import android.util.Base64
@@ -35,7 +36,6 @@ import br.paulo.tvlauncher.observer.Caches
 import br.paulo.tvlauncher.observer.ErrosFiltrados
 import br.paulo.tvlauncher.observer.ModoLeveTv
 import br.paulo.tvlauncher.player.LojaCurada
-import br.paulo.tvlauncher.player.VideoAoVivo
 import br.paulo.tvlauncher.privilege.ExtrasDO
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.ExtrasAbas
@@ -401,13 +401,13 @@ object PainelExtras {
         .put("livre", Caches.livreTexto())
 
     /**
-     * GET /api/extras/video: o H.264 em quadros [tamanho][NAL] até o fim ([VideoAoVivo.transmitir]). Sem Content-Length:
+     * GET /api/extras/video: o H.264 em quadros [tamanho][NAL] até o fim ([TvShell.streamScreen]). Sem Content-Length:
      * o corpo acaba quando a conexão fecha (HTTP/1.1 com "Connection: close").
      */
     fun video(app: Context, saida: OutputStream) {
         val cab = "HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nCache-Control: no-store\r\n" +
             "X-Content-Type-Options: nosniff\r\nConnection: close\r\n\r\n"
         saida.write(cab.toByteArray(Charsets.ISO_8859_1)); saida.flush()
-        VideoAoVivo.transmitir(app, saida) { false }
+        TvShell.streamScreen(app, saida) { false }
     }
 }

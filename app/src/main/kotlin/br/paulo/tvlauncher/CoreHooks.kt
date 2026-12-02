@@ -83,7 +83,17 @@ object CoreHooks {
             override fun installNewApk(ctx: Context, apk: java.io.File, sender: android.content.IntentSender) =
                 PackageMigration.installNewApk(ctx, apk, sender)
         }
-        // Configurações (no :ui): painel web, shell e dono emprestados, pareamento, HOME parada e mudar de TV.
+        // Pelo shell próprio (GuardiaoShizuku e libadb, no :app): a tela ao vivo do painel e o pareamento pela TV.
+        TvShell.screenStream = { c, saida, parar -> br.paulo.tvlauncher.player.VideoAoVivo.transmitir(c, saida, parar) }
+        TvShell.pairing = { br.paulo.tvlauncher.privilege.PareamentoNaTv.comecar(it) }
+        // Painel web (no :ui): os cartões do shell e do dono emprestados (bibliotecas do Shizuku e do Dhizuku).
+        br.paulo.tvlauncher.panel.PanelHost.host = object : br.paulo.tvlauncher.panel.PanelHost.Host {
+            override fun shellLending(ctx: Context) = PainelShizuku.estado(ctx)
+            override fun setShellLending(ctx: Context, pkg: String, allow: Boolean) = PainelShizuku.mudar(ctx, pkg, allow)
+            override fun ownerLending(ctx: Context) = PainelDono.estado(ctx)
+            override fun setOwnerLending(ctx: Context, pkg: String, action: String) = PainelDono.mudar(ctx, pkg, action)
+        }
+        // Configurações (no :ui): painel web, shell e dono emprestados, HOME parada e mudar de TV.
         br.paulo.tvlauncher.settings.SettingsHost.host = object : br.paulo.tvlauncher.settings.SettingsHost.Host {
             override fun panelOn() = br.paulo.tvlauncher.panel.PainelWeb.ligado()
             override fun applyPanel(ctx: Context) = br.paulo.tvlauncher.panel.PainelWeb.ajustar(ctx)
@@ -98,7 +108,6 @@ object CoreHooks {
             override fun ownerLendingOn(ctx: Context) = br.paulo.tvlauncher.privilege.DonoEmprestado.ligado(ctx)
             override fun setOwnerLending(ctx: Context, on: Boolean) = br.paulo.tvlauncher.privilege.DonoEmprestado.definirLigado(ctx, on)
             override fun ownerLendingStopped(ctx: Context) = br.paulo.tvlauncher.privilege.DonoEmprestado.parado(ctx)
-            override fun startPairing(ctx: Context) = br.paulo.tvlauncher.privilege.PareamentoNaTv.comecar(ctx)
             override fun homeDims(ctx: Context) = br.paulo.tvlauncher.home.HomeDimmer.on(ctx)
             override fun setHomeDims(ctx: Context, dim: Boolean) = br.paulo.tvlauncher.home.HomeDimmer.set(ctx, dim)
             override fun appsMissingFromMove(ctx: Context) = br.paulo.tvlauncher.backup.MudarDeTv.faltam(ctx)

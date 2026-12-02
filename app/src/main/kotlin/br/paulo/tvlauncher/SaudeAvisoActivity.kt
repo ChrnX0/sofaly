@@ -4,7 +4,6 @@ import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import br.paulo.tvlauncher.privilege.PareamentoNaTv
 
 /**
  * Aviso "Acesso remoto parado" (SaudeAcesso.kt): um cartão escuro no meio da tela, por cima da HOME, com o atalho para
@@ -36,7 +35,7 @@ class SaudeAvisoActivity : Activity() {
         }
         val primeiro = if (shell) botao(getString(R.string.saude_parear)) {
             // Sem o serviço de acessibilidade a janela do pareamento não abre: leva para a aba Sistema, onde está o resto.
-            if (!PareamentoNaTv.comecar(this)) startActivity(TvScreens.intent(this, TvScreens.CONFIG).putExtra(TvScreens.CONFIG_EXTRA_TAB, TvScreens.CONFIG_TAB_ADVANCED))   // o shell fica no Avançado
+            if (!TvShell.startPairing(this)) startActivity(TvScreens.intent(this, TvScreens.CONFIG).putExtra(TvScreens.CONFIG_EXTRA_TAB, TvScreens.CONFIG_TAB_ADVANCED))   // o shell fica no Avançado
             finish()
         } else null
         val conectar = if (tunel) botao(getString(R.string.saude_conectar)) {
