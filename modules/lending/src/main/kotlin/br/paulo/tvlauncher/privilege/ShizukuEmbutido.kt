@@ -7,6 +7,7 @@ import android.os.Looper
 import android.os.SystemClock
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.PlayPolicy
+import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.privilege.RegrasEmprestimo.Modo
 import br.paulo.tvlauncher.privilege.RegrasEmprestimo.Parado
 import br.paulo.tvlauncher.settings.Planos
@@ -22,8 +23,8 @@ import rikka.shizuku.Shizuku
  * launcher não define nenhuma: o servidor acha os clientes pela permissão que ELES pedem (texto no manifesto deles) e
  * guarda quem foi autorizado na config dele, por PIN na TV (PedidoShizukuActivity). Ver shizuku/NOTICE.md.
  *
- * Como sobe: pelo nosso próprio adb (GuardiaoShizuku.comando), com app_process apontando para o nosso APK, igual ao
- * starter do Shizuku. Modos (Configurações): DESLIGADO (fábrica), SOB_DEMANDA (sobe quando um app cliente aparece na
+ * Como sobe: pelo nosso próprio adb (TvShell.run, que é o GuardiaoShizuku.comando), com app_process apontando para o
+ * nosso APK, igual ao starter do Shizuku. Modos (Configurações): DESLIGADO (fábrica), SOB_DEMANDA (sobe quando um app cliente aparece na
  * frente e desce depois de 5 min sem cliente), SEMPRE (fica de pé e volta se morrer).
  */
 object ShizukuEmbutido {
@@ -97,10 +98,10 @@ object ShizukuEmbutido {
     private fun subir(app: Context, motivo: String) {
         val ai = app.applicationInfo
         val cmd = RegrasEmprestimo.comandoPartida(ai.sourceDir, ai.nativeLibraryDir)
-        val pid = GuardiaoShizuku.comando(app, "pidof ${RegrasEmprestimo.NOME_PROCESSO}", 15_000)
+        val pid = TvShell.run(app, "pidof ${RegrasEmprestimo.NOME_PROCESSO}", 15_000)
         if (pid.isNullOrBlank()) {
             anotar(app, "subindo ($motivo)")
-            val r = GuardiaoShizuku.comando(app, cmd, 20_000)
+            val r = TvShell.run(app, cmd, 20_000)
             if (r == null) { anotar(app, "sem shell próprio: não deu para subir"); return }
         } else anotar(app, "processo já existe (pid $pid); esperando o binder ($motivo)")
         // O binder chega pelo ProvedorShizuku, em outra thread; aqui só esperamos ele aparecer (até 10 s).

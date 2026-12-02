@@ -38,7 +38,11 @@ object DonoEmprestado {
         if (!sim) parado(ctx)   // tira na hora os escopos que os apps de poder total delegaram a si
     }
 
-    fun somosDono(ctx: Context) = PrivilegioDO.somosDonos(ctx)
+    // Igual ao PrivilegioDO.somosDonos, que mora acima deste módulo (passo 3 do plano do privilégio). Chamada direta,
+    // sem gancho: o ProvedorDhizuku pergunta isto antes de os ganchos serem ligados (PrivilegeGuardsTest).
+    fun somosDono(ctx: Context): Boolean = try {
+        (ctx.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager).isDeviceOwnerApp(ctx.packageName)
+    } catch (e: Exception) { false }
 
     /**
      * Também limpa os escopos delegados quando o empréstimo para (desligado ou plano perdido): um app de poder total
