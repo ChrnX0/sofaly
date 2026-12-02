@@ -26,6 +26,14 @@ class GoogleHomeTrimTest {
         assertTrue(GoogleHomeTrim.shouldTrim("com.google.android.youtube.tv", 0L, agora - 10 * min, agora))
     }
 
+    @Test fun comAHomeDevolvidaNaoEncerraOLauncherDoGoogle() {
+        // Devolvida, o launcherx é a tela inicial: am kill o derrubaria (nível de HOME, não cache) e a HOME viraria partida a frio.
+        assertFalse(GoogleHomeTrim.shouldTrim("com.netflix.ninja", 0L, 0L, agora, homeHandedBack = true))
+        assertTrue(GoogleHomeTrim.shouldTrim("com.netflix.ninja", 0L, 0L, agora, homeHandedBack = false))
+        assertTrue("a batida passa o estado da devolução",
+            CodeSource.file("GoogleHomeTrimTv.kt").readText().contains("homeHandedBack = br.paulo.tvlauncher.home.Home.devolvida(app)"))
+    }
+
     @Test fun lerSaidaDoComando() {
         assertEquals(23840, GoogleHomeTrim.killedPid("killed 23840\r\n"))
         assertNull(GoogleHomeTrim.killedPid("none\n"))
