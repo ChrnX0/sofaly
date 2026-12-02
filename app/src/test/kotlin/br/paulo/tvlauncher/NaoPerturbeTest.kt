@@ -48,6 +48,8 @@ class NaoPerturbeTest {
     @Test fun itemEstragadoNaoApagaOsOutros() {
         val bom = NaoPerturbe.Guardado("Aviso", "x", 5)
         val t = NaoPerturbe.texto(listOf(bom)).removeSuffix("]") + ",{\"x\":\"sem titulo\"},\"lixo\"]"
+        br.paulo.tvlauncher.observer.StoreSkips.drain()
         assertEquals(listOf(bom), NaoPerturbe.ler(t))
+        assertEquals("a Sofy fica sabendo", mapOf("held_notices" to 2), br.paulo.tvlauncher.observer.StoreSkips.drain())
     }
 }

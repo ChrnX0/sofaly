@@ -41,7 +41,8 @@ object AppFolders {
                 val apps = o.optJSONArray("apps")
                 Folder(id, name, if (apps == null) emptyList() else (0 until apps.length()).mapNotNull { apps.optString(it).takeIf { p -> p.isNotEmpty() } }.distinct(),
                     o.optString("pinned").takeIf { it.isNotEmpty() })
-            }.distinctBy { it.id }
+            }.also { br.paulo.tvlauncher.observer.StoreSkips.skipped("app_folders", a.length() - it.size) }   // lição da Sofy
+                .distinctBy { it.id }
         }.getOrDefault(emptyList())
 
         fun write(l: List<Folder>): String = JSONArray().apply {
