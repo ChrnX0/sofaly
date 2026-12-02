@@ -50,8 +50,41 @@ object Home {
             setOf(PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER)
     } catch (e: Exception) { false }   // não instalado ou oculto
 
+    private fun prefs(ctx: Context) = ctx.getSharedPreferences(Prefs.LAUNCHER, Context.MODE_PRIVATE)
+
+    /** A pessoa devolveu a tela inicial ao Google (Configurações ou adb `home_devolver`): não seguramos mais a HOME. */
+    fun devolvida(ctx: Context): Boolean = prefs(ctx).getBoolean(HomeHandoverRules.CHAVE, false)
+
+    /** Segurar a HOME (botão HOME pela acessibilidade, vigia de janelas): launcherx ativo e a HOME não devolvida. */
+    fun segurarHome(ctx: Context): Boolean = HomeHandoverRules.seguraHome(launcherxAtivo(ctx), devolvida(ctx))
+
+    /** Devolve a HOME ao Google. Marca primeiro (os vigias já param) e solta a HOME fixa do dono, se formos donos. */
+    fun devolver(ctx: Context): String {
+        prefs(ctx).edit().putBoolean(HomeHandoverRules.CHAVE, true).apply()
+        val solta = br.paulo.tvlauncher.TvOwner.releaseHome(ctx)
+        Log.i(TAG, "HOME devolvida ao Google (dono soltou a fixa: $solta)")
+        // Mostra já a tela do Google: sem isto a pessoa continua vendo a nossa até apertar HOME.
+        try { ctx.startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { Log.w(TAG, "não abriu a HOME do Google: $e") }
+        return if (solta) "devolvida (dono solto)" else "devolvida (sem dono: só os vigias pararam)"
+    }
+
+    /** Volta a ser a tela inicial: tira a marca e repõe a HOME fixa do dono. */
+    fun retomar(ctx: Context): String {
+        prefs(ctx).edit().putBoolean(HomeHandoverRules.CHAVE, false).apply()
+        val fixa = br.paulo.tvlauncher.TvOwner.holdHome(ctx)
+        Log.i(TAG, "HOME retomada (fixa do dono de volta: $fixa)")
+        return if (fixa) "retomada (dono refixou)" else "retomada"
+    }
+
+    fun estadoDaHome(ctx: Context): String = "devolvida=${devolvida(ctx)} launcherx=${launcherxAtivo(ctx)} dono=${br.paulo.tvlauncher.TvOwner.isOwner(ctx)}"
+
     /** Abre a nossa HOME como o sistema abriria (onNewIntent com CATEGORY_HOME volta o foco ao primeiro app). */
     fun irParaHome(ctx: Context) {
+        if (devolvida(ctx)) {   // a tela inicial é a do Google agora: o "ir para a HOME" de dentro do app a abre, não a nossa
+            try { ctx.startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            catch (e: Exception) { Log.w(TAG, "não abriu a HOME do sistema: $e") }
+            return
+        }
         try {
             ctx.startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
                 .setClassName(ctx, TvScreens.className(TvScreens.MAIN))
@@ -127,6 +160,7 @@ object Home {
      */
     fun janelaApareceu(ctx: Context, pacote: CharSequence?, classe: CharSequence?) {
         if (pacote?.toString() != LAUNCHERX) return
+        if (devolvida(ctx)) return   // a HOME é do Google por escolha da pessoa: não trazemos a nossa nem trocamos o painel dele
         if (HomeAoAcordar.desviar(classe?.toString(), SystemClock.elapsedRealtime(), ScreenOn.since,
                 br.paulo.tvlauncher.Rotinas.teclaEm())) {
             Log.i(TAG, "seletor de conta do Google logo ao acordar, sem tecla: trazendo a nossa HOME (#5)")

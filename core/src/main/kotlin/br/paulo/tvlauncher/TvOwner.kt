@@ -28,6 +28,10 @@ object TvOwner {
         fun reinforceVpn(ctx: Context)
         /** Aplica a VPN que a família escolheu (HomeVpn) como "sempre ativa" (PrivilegioDO.aplicarVpnDaCasa). true = ficou. */
         fun applyHomeVpn(ctx: Context): Boolean
+        /** Solta a HOME fixa do dono (clearPackagePersistentPreferredActivities) e repõe o seletor de arquivos. Só faz algo como dono. */
+        fun releaseHome(ctx: Context): Boolean
+        /** Põe a HOME fixa do dono de novo (PrivilegioDO.fixarHome). Só faz algo como dono. */
+        fun holdHome(ctx: Context): Boolean
     }
 
     @Volatile var owner: Owner? = null
@@ -45,6 +49,9 @@ object TvOwner {
     fun reinforceVpn(ctx: Context) { owner?.reinforceVpn(ctx) }
     /** Sem o app ligado (testes JVM): false, como um aparelho sem dono. */
     fun applyHomeVpn(ctx: Context): Boolean = owner?.applyHomeVpn(ctx) ?: false
+    /** Sem dono (ou sem o app ligado): false, não há HOME fixa para soltar. */
+    fun releaseHome(ctx: Context): Boolean = owner?.releaseHome(ctx) ?: false
+    fun holdHome(ctx: Context): Boolean = owner?.holdHome(ctx) ?: false
 
     /**
      * Quanto tempo parada a TV leva para entrar no descanso de tela, em ms; Int.MAX_VALUE = nunca. Com

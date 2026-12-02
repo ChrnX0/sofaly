@@ -373,8 +373,18 @@ class MainActivity : Activity() {
 
     // ---------------------------------------------------------------- ciclo de vida
 
+    /**
+     * HOME devolvida ao Google + a pessoa abriu o Sofaly pelo ícone na linha de apps dele = quer o Sofaly de volta (HomeHandoverRules).
+     * Aberto como HOME (botão, boot) não retoma.
+     */
+    private fun retomarSeAbertoPeloIcone(i: Intent?) {
+        if (br.paulo.tvlauncher.home.HomeHandoverRules.retomaPeloIcone(br.paulo.tvlauncher.home.Home.devolvida(this), i?.categories.orEmpty()))
+            br.paulo.tvlauncher.home.Home.retomar(this)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        retomarSeAbertoPeloIcone(intent)
         // Modo de segurança (degrau 2): a HOME caiu 3 vezes seguidas nesta versão -> HOME mínima no lugar desta.
         if (ModoSeguro.desviar(this)) { desviadaParaSegura = true; return }
         // Elevação 2.11: só a organização (ordem, pilhas, ocultos); o resto que a HOME grava é estado da tela.
@@ -751,6 +761,7 @@ class MainActivity : Activity() {
     // Apertar HOME de novo volta o foco para o primeiro app.
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
+        retomarSeAbertoPeloIcone(intent)
         // App travado por PIN aberto por outro caminho (busca, botão do controle, modo simples): pede o PIN aqui.
         br.paulo.tvlauncher.home.TravaCartaoTv.doIntent(intent)?.let { abrir(it); return }
         // "Descansar a tela" do ruído para dormir (Rádio, no :player): protetor de tela agora, o som segue.
