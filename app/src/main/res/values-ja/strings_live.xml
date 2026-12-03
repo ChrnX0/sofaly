@@ -8,4 +8,7 @@
     <string name="live_via_youtube">YouTube公式ライブ</string>
     <string name="live_via_direct">公式信号</string>
     <string name="live_via_youtube_app">Opens in the YouTube app</string>
+    <string name="live_country">国</string>
+    <string name="live_country_all">すべての国</string>
+    <string name="live_country_intl">国際</string>
 </resources>

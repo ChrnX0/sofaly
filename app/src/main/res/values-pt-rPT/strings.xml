@@ -344,7 +344,6 @@
     <string name="diag_erro">Erro do launcher</string>
     <string name="diag_apagar">Apagar os erros gravados</string>
     <string name="diag_apagar_det">Limpa a lista acima (não mexe em nada mais)</string>
-    <string name="diag_rodape">%1$s · setas rolam · BACK volta</string>
     <string name="diag_app_ok">Nenhum crash, travada ou encerramento anormal nos últimos 7 dias.\n\nSe o app abre mas não carrega nada, o problema costuma ser rede: veja a secção Rede no ecrã anterior.</string>
     <string name="atu_nunca">ainda não verificou</string>
     <string name="atu_android9">precisa do Android 9 ou mais novo</string>

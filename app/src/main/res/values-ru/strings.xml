@@ -344,7 +344,6 @@
     <string name="diag_erro">Ошибка лаунчера</string>
     <string name="diag_apagar">Удалить записанные ошибки</string>
     <string name="diag_apagar_det">Очищает список выше (больше ничего не трогает)</string>
-    <string name="diag_rodape">%1$s · стрелки для прокрутки · НАЗАД — вернуться</string>
     <string name="diag_app_ok">Никаких сбоев, зависаний или аварийных выходов за последние 7 дней.\n\nЕсли приложение открывается, но ничего не загружает, проблема обычно в сети: см. раздел «Сеть» на предыдущем экране.</string>
     <string name="atu_nunca">ещё не проверялось</string>
     <string name="atu_android9">требуется Android 9 или новее</string>

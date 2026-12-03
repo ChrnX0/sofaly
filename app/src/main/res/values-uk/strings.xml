@@ -400,7 +400,6 @@
     <string name="diag_erro">Помилка лаунчера</string>
     <string name="diag_apagar">Видалити записані помилки</string>
     <string name="diag_apagar_det">Очищає список вище (нічого іншого не чіпає)</string>
-    <string name="diag_rodape">%1$s · стрілки прокручують · НАЗАД повертає</string>
     <string name="diag_app_ok">За останні 7 днів жодного збою, зависання чи аварійного виходу.\n\nЯкщо застосунок відкривається, але нічого не завантажує, проблема зазвичай у мережі: див. розділ Мережа на попередньому екрані.</string>
     <!-- Atualizador.kt -->
     <string name="atu_nunca">ще не перевірено</string>
