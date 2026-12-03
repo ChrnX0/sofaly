@@ -36,8 +36,8 @@ import java.io.File
 class ArmazenamentoAlarmesChecklistTest {
     private val ctx: Context get() = RuntimeEnvironment.getApplication()
 
-    @Before fun limpar() { JanelaNaFrente.pacote = null; JanelaNaFrente.classe = null }
-    @After fun soltar() { JanelaNaFrente.pacote = null; JanelaNaFrente.classe = null }
+    @Before fun limpar() { JanelaNaFrente.apareceu("teste.nenhum") }
+    @After fun soltar() { JanelaNaFrente.apareceu("teste.nenhum") }
 
     // ---- StorageUsage
 
@@ -80,7 +80,7 @@ class ArmazenamentoAlarmesChecklistTest {
 
     @Test fun desligadoNaoSeguraNada() {
         Extras.definir(ctx, Extras.Chave.NAO_PERTURBE, false)
-        JanelaNaFrente.pacote = NaoPerturbe.APPS_FILME.first()
+        JanelaNaFrente.apareceu(NaoPerturbe.APPS_FILME.first())
         assertNull(NaoPerturbeTv.motivoAgora(ctx))
         assertFalse(NaoPerturbeTv.segurar(ctx, "Aviso", "texto", NaoPerturbe.Tipo.COMUM))
         assertNull(fila())
@@ -88,7 +88,7 @@ class ArmazenamentoAlarmesChecklistTest {
 
     @Test fun filmeSeguraAvisoComumEGuardaNaFilaMasAlarmePassa() {
         ligarNaoPerturbeSemMadrugada()
-        JanelaNaFrente.pacote = NaoPerturbe.APPS_FILME.first()
+        JanelaNaFrente.apareceu(NaoPerturbe.APPS_FILME.first())
         assertEquals(NaoPerturbe.Motivo.FILME, NaoPerturbeTv.motivoAgora(ctx))
 
         assertTrue(NaoPerturbeTv.segurar(ctx, "Encomenda", "Chegou", NaoPerturbe.Tipo.COMUM))
@@ -102,14 +102,14 @@ class ArmazenamentoAlarmesChecklistTest {
 
     @Test fun avisoQuePerdeAValidadeNaoVaiParaAFila() {
         ligarNaoPerturbeSemMadrugada()
-        JanelaNaFrente.pacote = NaoPerturbe.APPS_FILME.first()
+        JanelaNaFrente.apareceu(NaoPerturbe.APPS_FILME.first())
         assertTrue(NaoPerturbeTv.segurar(ctx, "Chuva", "agora", NaoPerturbe.Tipo.COMUM, guardar = false))
         assertNull("aviso passageiro fica só na central, não volta horas depois no resumo", fila())
     }
 
     @Test fun janelaNaoSoltaEnquantoOMotivoDura() {
         ligarNaoPerturbeSemMadrugada()
-        JanelaNaFrente.pacote = NaoPerturbe.APPS_FILME.first()
+        JanelaNaFrente.apareceu(NaoPerturbe.APPS_FILME.first())
         NaoPerturbeTv.segurar(ctx, "Encomenda", "Chegou", NaoPerturbe.Tipo.COMUM)
         NaoPerturbeTv.janela(ctx)
         assertNotNull("ainda no filme: a fila continua", fila())
@@ -117,9 +117,9 @@ class ArmazenamentoAlarmesChecklistTest {
 
     @Test fun acabouOFilmeOResumoSaiEAFilaLimpa() {
         ligarNaoPerturbeSemMadrugada()
-        JanelaNaFrente.pacote = NaoPerturbe.APPS_FILME.first()
+        JanelaNaFrente.apareceu(NaoPerturbe.APPS_FILME.first())
         NaoPerturbeTv.segurar(ctx, "Encomenda", "Chegou", NaoPerturbe.Tipo.COMUM)
-        JanelaNaFrente.pacote = ctx.packageName   // voltou para a HOME
+        JanelaNaFrente.apareceu(ctx.packageName)   // voltou para a HOME
         NaoPerturbeTv.janela(ctx)
         assertNull("o resumo já foi mostrado: a fila não pode sobrar para sair duas vezes", fila())
     }
