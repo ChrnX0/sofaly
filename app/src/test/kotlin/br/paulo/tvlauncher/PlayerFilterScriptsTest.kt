@@ -258,19 +258,19 @@ class PlayerFilterScriptsTest {
         assertEquals("テレビ", PlayerFiltro.normalizar("ﾃﾚﾋﾞ"))
         assertEquals("cctv5 体育", PlayerFiltro.normalizar("CCTV5体育"))       // latino e CJK colados: duas palavras
         assertEquals("mbc 2", PlayerFiltro.normalizar("MBC ٢"))              // dígito árabe-índico = 2
-        assertEquals("قناة", PlayerFiltro.normalizar("قنـــاة"))              // tatweel (alongamento) não separa
+        assertEquals("قناه", PlayerFiltro.normalizar("قنـــاة"))              // tatweel (alongamento) não separa; ة = ه
     }
 
     @Test fun arabePersaEHebraico() {
         // ZWNJ/ZWJ (U+200C/U+200D) no meio da palavra persa só mudam a forma da letra: não separam, e quem digita sem
         // ele acha ("می‌خواهم" = "میخواهم").
-        assertEquals("میخواهم", PlayerFiltro.normalizar("می\u200Cخواهم"))
+        assertEquals("ميخواهم", PlayerFiltro.normalizar("می\u200Cخواهم"))   // ی = ي (ver (g))
         assertEquals(PlayerFiltro.normalizar("میخواهم"), PlayerFiltro.normalizar("می\u200Dخواهم"))
         assertEquals("a b", PlayerFiltro.normalizar("a\u200Cb"))                 // no latino segue separando, como antes
         // Vogais e hamza do árabe e pontos do hebraico saem, como o acento latino: "احمد" acha "أحمد".
         assertEquals("احمد", PlayerFiltro.normalizar("أحمد"))
         assertEquals("محمد", PlayerFiltro.normalizar("مُحَمَّد"))
-        assertEquals("الاخبارية", PlayerFiltro.normalizar("الإخبارية"))
+        assertEquals("الاخباريه", PlayerFiltro.normalizar("الإخبارية"))   // ة = ه (ver (g))
         assertEquals("שלום", PlayerFiltro.normalizar("שָׁלוֹם"))
         assertEquals(listOf("ar"), PlayerFiltro.buscar(canais, "الاخبارية").map { it.id })
     }
@@ -320,7 +320,7 @@ class PlayerFilterScriptsTest {
      */
     @Test fun digitoDeOutraEscritaSeComportaComoAscii() {
         assertEquals(PlayerFiltro.normalizar("شبکه3"), PlayerFiltro.normalizar("شبکه۳"))
-        assertEquals("شبکه 3", PlayerFiltro.normalizar("شبکه۳"))
+        assertEquals("شبكه 3", PlayerFiltro.normalizar("شبکه۳"))                  // ک = ك (ver (g))
         assertEquals(PlayerFiltro.normalizar("MBC2"), PlayerFiltro.normalizar("MBC٢"))
         assertEquals("mbc2", PlayerFiltro.normalizar("MBC٢"))
         assertEquals("2023", PlayerFiltro.normalizar("٢٠٢٣"))
@@ -328,5 +328,73 @@ class PlayerFilterScriptsTest {
         assertEquals(listOf("f"), PlayerFiltro.buscar(listOf(c("f", "شبکه 3")), "شبکه۳").map { it.id })
         assertEquals(listOf("m"), PlayerFiltro.buscar(listOf(c("m", "MBC2")), "MBC٢").map { it.id })
         assertEquals(M3uVod.idSerie("MBC2", "x"), M3uVod.idSerie("MBC٢", "x"))
+    }
+
+    // ---------------------------------------------------------------- (g) variantes de letra do árabe/persa/urdu
+
+    /**
+     * Revisão de 03/12/2026: sem tolerância a erro no árabe (ver [erroDeDigitacaoSoValeEmAlfabeto]), as variantes de
+     * grafia (não são erro) deixaram de se achar: o persa digita "ک"/"ی" onde o árabe tem "ك"/"ي", "ة" e "ه" e "ى" e "ي"
+     * se trocam no fim da palavra. O [PlayerFiltro.normalizar] dobra para UMA forma, a do árabe (como o Lucene):
+     * ک→ك, ی/ى→ي, ة/ۀ/ھ/ہ→ه, أ/إ/آ/ٱ→ا.
+     */
+    private val variantes = listOf(
+        "شبکه 3" to "شبكه 3",               // kaf persa U+06A9 x kaf árabe U+0643
+        "ایران" to "ايران",                 // yeh persa U+06CC x yeh árabe U+064A
+        "الجزيره" to "الجزيرة",             // heh x teh marbuta
+        "مصری" to "مصرى",                   // yeh persa x alef maqsura
+        "قناة الحياة" to "قناه الحياه",     // teh marbuta x heh
+        "روسيا اليوم" to "روسیا الیوم",     // yeh árabe x yeh persa
+        "أحمد" to "احمد", "إيمان" to "ايمان", "آسيا" to "اسيا", "ٱلله" to "الله",   // alef com hamza, madda, wasla
+        "خانۀ" to "خانه", "خانه\u0654" to "خانه",  // heh com yeh em cima (persa), junta ou separada
+        "ھند" to "هند", "ہند" to "هند", "ۂ" to "ه",   // heh do urdu (doachashmee, goal)
+    )
+
+    @Test fun variantesDoArabeEPersaViramUmaSo() {
+        for ((a, b) in variantes) {
+            assertEquals("\"$a\" x \"$b\"", PlayerFiltro.normalizar(a), PlayerFiltro.normalizar(b))
+            assertEquals("\"$a\" x \"$b\"", PlayerFiltro.sameNameKey(a), PlayerFiltro.sameNameKey(b))
+            assertEquals("\"$a\" x \"$b\"", M3uVod.idSerie(a, "مسلسلات"), M3uVod.idSerie(b, "مسلسلات"))
+            assertEquals("\"$a\" x \"$b\"", Vod.chaveNome(a), Vod.chaveNome(b))
+        }
+        // A forma escolhida (documentada no normalizar): a do árabe.
+        assertEquals("شبكه 3", PlayerFiltro.normalizar("شبکه ۳"))
+        assertEquals("ايران", PlayerFiltro.normalizar("ایران"))
+        assertEquals("قناه الحياه", PlayerFiltro.normalizar("قناة الحياة"))
+        assertEquals("مصري", PlayerFiltro.normalizar("مصرى"))
+        // Letras que são outras de verdade continuam outras: "گ" (gaf) não é "ك", "ت" não é "ة".
+        assertNotEquals(PlayerFiltro.normalizar("گل"), PlayerFiltro.normalizar("كل"))
+        assertNotEquals(PlayerFiltro.normalizar("الجزيرت"), PlayerFiltro.normalizar("الجزيرة"))
+    }
+
+    @Test fun variantesDoArabeSeAchamNasTresBuscas() {
+        for ((a, b) in variantes) for ((nome, termo) in listOf(a to b, b to a)) {
+            val msg = "nome \"$nome\", busca \"$termo\""
+            val canal = c("x", nome)
+            assertEquals(msg, listOf("x"), CanalBusca.buscar(listOf(canal), termo).map { it.canal.id })
+            val e = CanalBusca.escolher(listOf(canal), termo, { true })
+            assertTrue(msg, e is CanalBusca.Escolha.Achou && e.canal.id == "x")
+            assertTrue(msg, BuscaUnica.pontosNorm(PlayerFiltro.normalizar(nome), BuscaUnica.palavras(termo), tolerante = true) != null)
+            assertEquals(msg, listOf("x"), PlayerFiltro.buscar(listOf(canal), termo).map { it.id })
+        }
+        // Escolhe o canal certo entre os dois de verdade diferentes.
+        val lista = listOf(c("j", "الجزيرة"), c("r", "روسيا اليوم"))
+        assertEquals("j", (CanalBusca.escolher(lista, "الجزيره", { true }) as CanalBusca.Escolha.Achou).canal.id)
+        assertEquals("r", (CanalBusca.escolher(lista, "روسیا الیوم", { true }) as CanalBusca.Escolha.Achou).canal.id)
+    }
+
+    @Test fun hebraicoELatinoNaoMudamComAsVariantesDoArabe() {
+        // Hebraico: letra final (ם, ך, ן) segue como está; nada do árabe se aplica.
+        assertEquals("שלום", PlayerFiltro.normalizar("שָׁלוֹם"))
+        assertEquals("כאן 11", PlayerFiltro.normalizar("כאן 11"))
+        assertEquals("מלך", PlayerFiltro.normalizar("מלך"))
+        assertNotEquals(PlayerFiltro.normalizar("מלך"), PlayerFiltro.normalizar("מלכ"))
+        assertEquals("הכי", PlayerFiltro.normalizar("הכי"))
+        // Latino: o mesmo de antes (o teste de ouro cobre tudo; aqui nomes de canal árabes transliterados).
+        for (s in listOf("Al Jazeera", "Shabakeh 3", "Iran TV", "Rotana Cinema", "MBC Masr", "Ñandú"))
+            assertEquals(normalizarAntigo(s), PlayerFiltro.normalizar(s))
+        // Misto: a parte latina sai igual, a árabe dobra.
+        assertEquals("mbc مصر", PlayerFiltro.normalizar("MBC مصر"))
+        assertEquals("rt روسيا اليوم", PlayerFiltro.normalizar("RT روسیا الیوم"))
     }
 }

@@ -138,9 +138,11 @@ object PlayerFiltro {
      *  - latino colado em outra escrita vira duas palavras ("CCTV5体育" = "cctv5 体育"): as palavras latinas saem as
      *    mesmas de antes, e as regras por palavra latina (esporte, país, número) seguem valendo;
      *  - largura cheia/meia vira a normal ("ＣＣＴＶ１" = "cctv1", antes sumia); dígito de outra escrita vira 0-9 e se
- *    comporta como o ASCII ("MBC٢" = "MBC2" = "mbc2", "شبکه۳" = "شبکه3" = "شبکه 3");
+ *    comporta como o ASCII ("MBC٢" = "MBC2" = "mbc2", "شبكه۳" = "شبكه3" = "شبكه 3");
      *    o tatweel árabe (alongamento, "ـ") e o ZWNJ/ZWJ (U+200C/U+200D, que só mudam a forma da letra no persa, árabe e
-     *    índicas) somem sem separar dentro de palavra de outra escrita ("می‌خواهم" = "میخواهم"); no latino separam, como antes.
+     *    índicas) somem sem separar dentro de palavra de outra escrita ("می‌خواهم" = "میخواهم"); no latino separam, como antes;
+     *  - as variantes de letra do árabe/persa/urdu viram a forma árabe ("شبکه" = "شبكه", "ایران" = "ايران", "قناة" = "قناه",
+     *    "مصری" = "مصرى"): ver [arabicLetter]. Hebraico e as outras escritas não mudam.
      * Pedaço no meio de nome em escrita sem espaço (CJK, tailandês...): ver [insideMatchMinLength].
      */
     fun normalizar(s: String): String {
@@ -192,7 +194,12 @@ object PlayerFiltro {
                 // "شبکه۳" sair como "شبکه3" ("شبکه 3") e "MBC٢" como "MBC2" ("mbc2"); antes colava/separava ao contrário.
                 Character.isDigit(cp) -> { por('0'.code + Character.digit(cp, 10), LATINO); marcasFicam = false; semEspaco = false }
                 Character.isLetter(cp) || tipo == Character.LETTER_NUMBER.toInt() -> {
-                    por(if (lc == SIGMA_FINAL) SIGMA else lc, OUTRA)
+                    val l = when {
+                        escrita == Character.UnicodeScript.ARABIC -> arabicLetter(cp, if (i < d.length) d.codePointAt(i) else -1)
+                        lc == SIGMA_FINAL -> SIGMA
+                        else -> lc
+                    }
+                    por(l, OUTRA)
                     marcasFicam = escrita !in MARCAS_SAEM
                     semEspaco = escrita in SEM_ESPACO
                 }
@@ -201,6 +208,22 @@ object PlayerFiltro {
         }
         val r = out.toString()
         return if (ascii) r else Normalizer.normalize(r, Normalizer.Form.NFC)
+    }
+
+    /**
+     * Variantes de grafia do árabe, do persa e do urdu viram UMA forma, a do árabe (a mesma escolha do Lucene): quem digita
+     * com teclado persa escreve "ک"/"ی" onde a lista árabe tem "ك"/"ي", e "ة"/"ه", "ى"/"ي" se trocam no fim da palavra.
+     * Não é erro de digitação (o árabe não tem essa tolerância, ver [allowsTypo]): sem isso "شبکه 3" não achava "شبكه 3".
+     * ک→ك; ی, ى→ي; ة, ھ, ہ, ۀ→ه; ٱ (e أ إ آ, que o NFD já separa da hamza/madda)→ا. [proximo] = o code point seguinte no
+     * texto em NFD: o NFD separa "ۀ" em "ە" + hamza em cima, e só essa dupla vira "ه" ("ە" sozinho é a vogal do curdo).
+     */
+    private fun arabicLetter(cp: Int, proximo: Int): Int = when (cp) {
+        0x06A9 -> 0x0643                                     // ک kaf persa (keheh) -> ك
+        0x06CC, 0x0649 -> 0x064A                             // ی yeh persa, ى alef maqsura -> ي
+        0x0629, 0x06BE, 0x06C1, 0x06C0 -> 0x0647              // ة teh marbuta, ھ heh doachashmee, ہ heh goal, ۀ -> ه
+        0x06D5 -> if (proximo == 0x0654) 0x0647 else cp       // ە + hamza em cima (o "ۀ" em NFD) -> ه
+        0x0622, 0x0623, 0x0625, 0x0671 -> 0x0627              // آ أ إ ٱ -> ا
+        else -> cp
     }
 
     /** A regra de sempre para texto só ASCII (o caso comum, sem custo novo: a busca normaliza dezenas de milhares de nomes). */
