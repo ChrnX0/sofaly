@@ -69,7 +69,8 @@ class PapeisPainelTest {
      * Caça 03/12/2026: a página Controle (a única do convidado, e a primeira da família) mostrava a todos botões que a
      * TV recusa ao papel ("seu acesso a esta TV não inclui isto"): a foto da tela pedida a cada 2 s, Recado, Foto,
      * Vídeo ao vivo, Ouvir aqui e Reiniciar TV. Cada controle da lista ou cabe no papel ([PapeisPainel.permite]) ou
-     * o style.css o esconde para ele (body[data-papel="..."]). Transmitir para outra TV é de outra equipe e fica fora.
+     * o style.css o esconde para ele (body[data-papel="..."]). Revisão: Transmitir para outra TV e a dica de arrastar
+     * arquivo (vídeo vai por /api/arquivos) também entram.
      */
     @Test fun controlesDaPaginaControleCabemNoPapel() {
         val pasta = listOf("src/main/assets/painel", "app/src/main/assets/painel").map(::File).first { it.isDirectory }
@@ -85,6 +86,8 @@ class PapeisPainelTest {
             "#ouvirNoCelular" to "GET /api/extras/ouvir",
             "#reiniciarTvControle" to "POST /api/tv/reiniciar",
             "#pcTeclado" to "POST /api/tela/texto",
+            "#btnCastAgora" to "GET /api/cast/aparelhos",
+            "#dicaArrastar" to "POST /api/arquivos/enviar",
         )
         val escondidos = escondidosPorPapel(File(pasta, "style.css").readText())
         val erradas = ArrayList<String>()
