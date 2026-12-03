@@ -101,9 +101,9 @@ class BackupHandoverTest {
             "if (!outraTv) lerPequeno(File(TunelTailscale.pastaEstado(app), ESTADO_TUNEL))" in CodeSource.file("BackupCompleto.kt").readText())
     }
 
-    /** backup-9: no restaurar completo o painel não manda baixar a "cópia de antes", que só tem o básico. */
+    /** backup-9: no restaurar completo o painel não manda baixar a "cópia de antes", que só tem o básico (arquivo, Drive e cópia noturna da TV). */
     @Test fun restaurarCompletoNaoPrometeACopiaDeAntes() {
         val t = CodeSource.file("PanelBackup.kt").readText()
-        assertEquals(2, Regex("""completo = true\) \{ BackupCompleto\.importar""").findAll(t).count())
+        assertEquals(3, Regex("""completo = true\) \{ BackupCompleto\.importar""").findAll(t).count())
     }
 }

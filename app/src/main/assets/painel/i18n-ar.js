@@ -2376,6 +2376,10 @@ traduzirPainelCom({T:{
 "Transmissão parada.":"توقف البث.",
 "Transmitir para outra TV":"البث إلى تلفاز آخر",
 "nada está tocando para transmitir":"لا شيء قيد التشغيل ليتم بثه",
+"baixar":"تنزيل",
+"Baixar esta cópia?":"هل تريد تنزيل هذه النسخة؟",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"تحمل النسخة كلمات مرور وبيانات دخول، مقفلة بكلمة مرور النسخ الاحتياطي الليلي: بدونها لا يُفتح الملف.",
+"Restaurar uma cópia desta TV?":"هل تريد استعادة نسخة من هذا التلفزيون؟",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","إلغاء تثبيت $1 تطبيق؟"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","إخفاء $1 تطبيق؟"],

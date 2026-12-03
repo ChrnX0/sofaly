@@ -27,4 +27,6 @@
     <string name="bk_motivo_senha">Das Passwort ist falsch.</string>
     <string name="bk_motivo_invalido">Diese Datei ist keine Sofaly-Sicherung oder sie ist beschädigt.</string>
     <string name="bk_motivo_ler">Konnte nicht gelesen werden (Netzwerk oder Speicher).</string>
+    <string name="bkn_restaurar_local">Kopie von diesem Fernseher wiederherstellen</string>
+    <string name="bkn_nenhuma_local">Auf diesem Fernseher gibt es noch keine Kopien. Die erste entsteht in der nächsten Nacht oder mit Jetzt sichern.</string>
 </resources>

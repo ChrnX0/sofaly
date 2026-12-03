@@ -2376,6 +2376,10 @@ traduzirPainelCom({T:{
 "Transmissão parada.":"Přenos zastaven.",
 "Transmitir para outra TV":"Přenést na jinou televizi",
 "nada está tocando para transmitir":"nic se nepřehrává, není co přenášet",
+"baixar":"stáhnout",
+"Baixar esta cópia?":"Stáhnout tuto kopii?",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Kopie obsahuje hesla a přístupy, zamčené heslem noční zálohy: bez něj se soubor neotevře.",
+"Restaurar uma cópia desta TV?":"Obnovit kopii z této televize?",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Odinstalovat aplikace ($1)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Skrýt aplikace ($1)?"],

@@ -27,4 +27,6 @@
     <string name="bk_motivo_senha">Hasło jest nieprawidłowe.</string>
     <string name="bk_motivo_invalido">Ten plik nie jest kopią zapasową Sofaly albo jest uszkodzony.</string>
     <string name="bk_motivo_ler">Nie udało się odczytać (sieć lub pamięć).</string>
+    <string name="bkn_restaurar_local">Przywróć kopię z tego telewizora</string>
+    <string name="bkn_nenhuma_local">Na tym telewizorze nie ma jeszcze kopii. Pierwsza powstanie następnej nocy albo po wybraniu Utwórz kopię teraz.</string>
 </resources>

@@ -27,4 +27,7 @@
     <string name="bk_motivo_senha">The password is not right.</string>
     <string name="bk_motivo_invalido">This file is not a Sofaly backup, or it is damaged.</string>
     <string name="bk_motivo_ler">Could not read it (network or storage).</string>
+    <!-- Restore one of the nightly copies kept on the TV (BackupNoturnoActivity). -->
+    <string name="bkn_restaurar_local">Restore a copy from this TV</string>
+    <string name="bkn_nenhuma_local">There are no copies on this TV yet. The first one is made on the next night, or with Back up now.</string>
 </resources>

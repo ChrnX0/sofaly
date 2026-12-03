@@ -26,4 +26,6 @@
     <string name="bk_motivo_senha">Passordet er feil.</string>
     <string name="bk_motivo_invalido">Denne filen er ikke en Sofaly-sikkerhetskopi, eller den er skadet.</string>
     <string name="bk_motivo_ler">Kunne ikke leses (nettverk eller lagring).</string>
+    <string name="bkn_restaurar_local">Gjenopprett en kopi fra denne TV-en</string>
+    <string name="bkn_nenhuma_local">Det finnes ingen kopier på denne TV-en ennå. Den første lages neste natt, eller med Sikkerhetskopier nå.</string>
 </resources>

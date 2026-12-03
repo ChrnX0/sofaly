@@ -2376,6 +2376,10 @@ traduzirPainelCom({T:{
 "Transmissão parada.":"キャストを停止しました。",
 "Transmitir para outra TV":"別のテレビにキャスト",
 "nada está tocando para transmitir":"キャストできる再生中のものがありません",
+"baixar":"ダウンロード",
+"Baixar esta cópia?":"このコピーをダウンロードしますか？",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"コピーにはパスワードやログイン情報が含まれ、夜間バックアップのパスワードでロックされています。パスワードがないとファイルは開けません。",
+"Restaurar uma cópia desta TV?":"このテレビのコピーから復元しますか？",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 個のアプリをアンインストールしますか？"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 個のアプリを非表示にしますか？"],

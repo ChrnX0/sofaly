@@ -272,6 +272,9 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
         "/api/backup/noturno" -> if (req.metodo == "GET") return json(200, backupNoturnoEstado())
         "/api/backup/noturno/config" -> if (req.metodo == "POST") return backupNoturnoConfig(req, token, ip)
         "/api/backup/noturno/agora" -> if (req.metodo == "POST") return backupNoturnoAgora(ip)
+        // As cópias guardadas na TV: baixar (GET, PIN de novo) e restaurar (POST com a senha do backup, PIN de novo).
+        "/api/backup/noturno/copia" -> if (req.metodo == "GET") return backupNoturnoCopia(req, token, ip)
+        "/api/backup/noturno/restaurar" -> if (req.metodo == "POST") return backupNoturnoRestaurar(req, token, ip)
         // Conta do Google Drive pelo painel (14/11/2026, pedido do dono: o painel e as Configurações da TV têm de ter
         // as mesmas opções). Mesmo login por código da tela da TV (FotoPerfilActivity com EXTRA_DRIVE).
         "/api/backup/drive/conectar" -> if (req.metodo == "POST") return driveConectar(token, ip)
