@@ -6,8 +6,6 @@
     <string name="ft_abrir_det">Font, jam, warna sorotan, dan sudut, langsung</string>
     <string name="cs_destaque">Warna sorotan</string>
     <string name="cs_cantos">Sudut</string>
-    <string name="cs_brilho">Cahaya fokus</string>
-    <string name="cs_tamanho">Ukuran salib</string>
     <string name="cs_ceu">Langit</string>
     <string name="cs_lilas">Lila</string>
     <string name="cs_retos">Siku</string>
@@ -15,8 +13,6 @@
     <string name="cs_sem">Mati</string>
     <string name="cs_suave">Lembut</string>
     <string name="cs_forte">Kuat</string>
-    <string name="cs_menor">Lebih kecil</string>
-    <string name="cs_maior">Lebih besar</string>
     <string name="bg_tintura">Warna di atas latar</string>
     <string name="bg_cor">Warna latar</string>
     <string name="bg_desfoque">Buram latar</string>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de ligar o ouvinte de notificações (Play): NotificacaoAvisoActivity. -->
+<resources>
+    <string name="notif_aviso_titulo">Povolit Sofaly číst oznámení?</string>
+    <string name="notif_aviso_texto">Sofaly může číst oznámení vašich aplikací (aplikace, název a text), aby je zobrazila na spořiči obrazovky a v rychlém panelu, a vidět, co přehrávají jiné aplikace (název a interpret) v části „Právě hraje“. Zůstávají jen v paměti televizoru: Sofaly je neukládá a nikam neposílá. Můžete to kdykoli vypnout v Přístupu k oznámením v nastavení Androidu.</string>
+    <string name="notif_aviso_sim">Souhlasím</string>
+    <string name="notif_aviso_nao">Teď ne</string>
+</resources>

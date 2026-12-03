@@ -180,8 +180,8 @@ class SharedGuideIdTest {
         assertTrue(SharedGuideId.allowsShortGuide(canais.last()))
         assertTrue(SharedGuideId.allowsShortGuide(c("z", "Sem Guia", "")))   // canal sem id nenhum segue com o guia curto
         // E o player usa a regra antes de pedir: a linha fica entre o "doGuia" e o pedirGuiaCurto.
-        val fonte = CodeSource.file("PlayerActivity.kt").readText()
-        val corpo = fonte.substringAfter("internal fun programasDe(").substringBefore("private fun pedirGuiaCurto(")
+        val fonte = CodeSource.file("PlayerShortGuide.kt").readText()
+        val corpo = fonte.substringAfter("internal fun PlayerActivity.programasDe(").substringBefore("internal fun PlayerActivity.pedirGuiaCurto(")
         assertTrue(corpo, corpo.indexOf("SharedGuideId.allowsShortGuide(c)") in 0 until corpo.indexOf("pedirGuiaCurto(c, agora)"))
     }
 }

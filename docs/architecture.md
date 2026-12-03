@@ -123,7 +123,8 @@ Formato de cada área: **porquê / para quê**, **como** (arquivos-chave), **dad
 - **Como:** regras puras em `core/player` (`FimDoVideo`, `PlaybackFailure`, `GravacaoRegras`, `FfCodecs`); motor e
   dados em `media/player` (`PlayerCarga`, `PlayerGuia`, `SincronizarFilmes`, `InfoExterna`, `Idioma`, addons); lado
   Android em `system/player` (`CanalBusca`, `AddonsTv`, `JuntoRegras`, `VodBusca`); telas em `ui/player`
-  (`CatalogActivity`, `PlayerListaTela`, `ColunaCategorias`, `ServicosSync`) e na raiz de `ui` (`PlayerActivity`,
+  (`CatalogActivity`, `PlayerListaTela`, `ColunaCategorias`, `ServicosSync`; as extensões do `PlayerActivity`:
+  `PlayerQuality`, `PlayerShortGuide`, `PlayerListActions`, `PlayerZapping`, `PlayerOptions`) e na raiz de `ui` (`PlayerActivity`,
   `FilmesActivity`, `SeriesActivity`, `VodActivity`, `VodPlayback`, `SeriesDetail`, `LiveTvActivity`).
 - **Dados:** prefs `player` (14 arquivos leem/gravam: listas, ordem, último canal, progresso), `gravacao`.
 - **Depende de:** weather (15: a faixa de clima do player), settings (13), panel (12), family (12: PIN e infantil).
@@ -306,7 +307,9 @@ ficou sem chamador. O que sobrou:
 - Ligadas em 03/12/2026: `AddonsProtocolo.lerLegendas` (o player pede legenda aos add-ons, `AddonsTv.legendaPara`) e
   `SofyContentCheck.botaoMudo` (conferência noturna na Previsão, Agenda e Ajuda), #1206. `VideoSniffer.fromHtml` saiu
   (#1193): o navegador já lê os `<video>` pelo DOM.
-- `VisualCodigo.proximoPronto`: passa ao próximo tema pronto, sem botão que chame.
+- `VisualCodigo.proximoPronto`/`prontoAtual` saíram (03/12/2026): o `HomeLooks` já troca o visual pronto na TV; os
+  `PRONTOS` ficam para a galeria do site (`site/visual.html`). Saíram também 6 textos sem uso nas 28 línguas (tamanho e
+  brilho da cruz, "ligado"/"desligado" dos Extras).
 
 **Estrutura:** a raiz de `:ui` tinha 142 arquivos, 41 fora do manifesto; 29 foram para o pacote da área em 03/12/2026
 (player, family, network, alarm, backup, observer, panel, privilege, listen, settings, home). Ficam na raiz o kit de

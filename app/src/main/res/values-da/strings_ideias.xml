@@ -8,8 +8,6 @@
     <string name="trava_home_errado">Forkert PIN-kode</string>
     <string name="extras_cfg_det">Natfilterets og sengetidens tider, knaptester, kalibrering og andre værktøjer</string>
     <string name="extras_titulo">Extras</string>
-    <string name="extras_ligado">til</string>
-    <string name="extras_desligado">fra</string>
     <string name="extras_JANELA_OTA">Systemopdateringer kun om natten (3 til 5)</string>
     <string name="extras_TRAVAR_CRITICOS">Bloker \"Tving stop\" og \"Ryd data\" for launcheren og VPN</string>
     <string name="extras_PIN_HOME">Spørg efter PIN-koden for at ændre HOME</string>

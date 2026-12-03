@@ -9,8 +9,6 @@
     <string name="trava_home_errado">PIN salah</string>
     <string name="extras_cfg_det">Jam filter malam dan waktu tidur, penguji tombol, kalibrasi, dan alat lain</string>
     <string name="extras_titulo">Ekstra</string>
-    <string name="extras_ligado">aktif</string>
-    <string name="extras_desligado">nonaktif</string>
     <string name="extras_JANELA_OTA">Pembaruan sistem hanya di malam hari (pukul 3 sampai 5)</string>
     <string name="extras_TRAVAR_CRITICOS">Blokir \"Paksa berhenti\" dan \"Hapus data\" untuk launcher dan VPN</string>
     <string name="extras_PIN_HOME">Minta PIN untuk mengganti HOME</string>

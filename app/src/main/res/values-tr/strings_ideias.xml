@@ -9,8 +9,6 @@
     <string name="trava_home_errado">Yanlış PIN</string>
     <string name="extras_cfg_det">Gece filtresi ve yatma saati, tuş test aracı, kalibrasyon ve diğer araçlar</string>
     <string name="extras_titulo">Ekstralar</string>
-    <string name="extras_ligado">açık</string>
-    <string name="extras_desligado">kapalı</string>
     <string name="extras_JANELA_OTA">Sistem güncellemeleri yalnızca gece (03:00–05:00)</string>
     <string name="extras_TRAVAR_CRITICOS">Launcher ve VPN için «Durmaya zorla» ve «Verileri temizle»yi engelle</string>
     <string name="extras_PIN_HOME">HOME’u değiştirmek için PIN iste</string>

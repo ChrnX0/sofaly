@@ -6,8 +6,6 @@
     <string name="ft_abrir_det">Шрифт, часы, цвет акцента и углы — сразу</string>
     <string name="cs_destaque">Цвет акцента</string>
     <string name="cs_cantos">Углы</string>
-    <string name="cs_brilho">Свечение фокуса</string>
-    <string name="cs_tamanho">Размер креста</string>
     <string name="cs_ceu">Небо</string>
     <string name="cs_lilas">Сирень</string>
     <string name="cs_retos">Прямые</string>
@@ -15,8 +13,6 @@
     <string name="cs_sem">Выкл.</string>
     <string name="cs_suave">Мягкое</string>
     <string name="cs_forte">Сильное</string>
-    <string name="cs_menor">Меньше</string>
-    <string name="cs_maior">Больше</string>
     <string name="bg_tintura">Цвет поверх фона</string>
     <string name="bg_cor">Цвет фона</string>
     <string name="bg_desfoque">Размытие фона</string>

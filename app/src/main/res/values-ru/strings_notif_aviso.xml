@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de ligar o ouvinte de notificações (Play): NotificacaoAvisoActivity. -->
+<resources>
+    <string name="notif_aviso_titulo">Разрешить Sofaly читать уведомления?</string>
+    <string name="notif_aviso_texto">Sofaly может читать уведомления ваших приложений (приложение, заголовок и текст), чтобы показывать их на заставке и в быстрой панели, и видеть, что играют другие приложения (название и исполнитель) в «Сейчас играет». Они остаются только в памяти телевизора: Sofaly не сохраняет их и никуда не отправляет. Отключить это можно в любое время в «Доступе к уведомлениям» в настройках Android.</string>
+    <string name="notif_aviso_sim">Согласен</string>
+    <string name="notif_aviso_nao">Не сейчас</string>
+</resources>

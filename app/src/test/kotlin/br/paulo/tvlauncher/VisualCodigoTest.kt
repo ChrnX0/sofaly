@@ -45,18 +45,10 @@ class VisualCodigoTest {
         assertEquals(v, VisualCodigo.decodificar(antigo))
     }
 
-    @Test fun prontosValidosECiclo() {
+    @Test fun prontosValidos() {
         assertEquals(5, VisualCodigo.PRONTOS.size)
         assertEquals(VisualCodigo.PRONTOS.size, VisualCodigo.PRONTOS.map { it.id }.toSet().size)
-        for (p in VisualCodigo.PRONTOS) {
-            assertEquals(p.visual, VisualCodigo.decodificar(VisualCodigo.codificar(p.visual)))   // nada fora da faixa
-            assertEquals(p, VisualCodigo.prontoAtual(p.visual))
-        }
-        val ultimo = VisualCodigo.PRONTOS.last().visual
-        assertEquals(VisualCodigo.PRONTOS.first(), VisualCodigo.proximoPronto(ultimo))
-        assertEquals(VisualCodigo.PRONTOS[1], VisualCodigo.proximoPronto(VisualCodigo.PRONTOS[0].visual))
-        // visual ajustado à mão (pacote de ícones e brilho não contam): começa pelo primeiro
-        assertEquals(VisualCodigo.PRONTOS.first(), VisualCodigo.proximoPronto(VisualCodigo.Visual("ESCURO", 110, brilho = 10)))
+        for (p in VisualCodigo.PRONTOS) assertEquals(p.visual, VisualCodigo.decodificar(VisualCodigo.codificar(p.visual)))   // nada fora da faixa
     }
 
     /** A galeria do site (scripts/gerar-visual.py) repete os PRONTOS: mesmos visuais, mesma ordem. */

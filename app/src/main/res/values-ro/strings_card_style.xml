@@ -6,8 +6,6 @@
     <string name="ft_abrir_det">Font, ceas, culoare de evidențiere și colțuri, în timp real</string>
     <string name="cs_destaque">Culoare de evidențiere</string>
     <string name="cs_cantos">Colțuri</string>
-    <string name="cs_brilho">Strălucirea focalizării</string>
-    <string name="cs_tamanho">Mărimea crucii</string>
     <string name="cs_ceu">Cer</string>
     <string name="cs_lilas">Liliachiu</string>
     <string name="cs_retos">Pătrate</string>
@@ -15,8 +13,6 @@
     <string name="cs_sem">Dezactivat</string>
     <string name="cs_suave">Slabă</string>
     <string name="cs_forte">Puternică</string>
-    <string name="cs_menor">Mai mică</string>
-    <string name="cs_maior">Mai mare</string>
     <string name="bg_tintura">Culoare peste fundal</string>
     <string name="bg_cor">Culoarea fundalului</string>
     <string name="bg_desfoque">Estomparea fundalului</string>

@@ -17,8 +17,14 @@ package br.paulo.tvlauncher
  * revisor (docs/play/notas-ao-revisor.md).
  */
 object PlayPolicy {
-    /** Ferramentas do MCP que leem ou tocam a tela de outros apps pela acessibilidade (PR 1). */
-    val AI_ACCESSIBILITY_TOOLS = setOf("elementos_na_tela", "tocar_elemento")
+    /**
+     * Ferramentas do MCP que leem ou tocam a tela de outros apps pela acessibilidade (PR 1).
+     * `ver_tela` entrou em 03/12/2026: ela tira foto da tela (takeScreenshot) e lê os textos (TextoTela) de OUTROS apps
+     * para entregá-los a uma IA de fora. Ainda que só sob pedido e com a chave ligada, a política de acessibilidade da
+     * Play não prevê isso para um app que não é ferramenta de acessibilidade (launcher é citado como exemplo de quem não
+     * é), e as notas ao revisor diziam que essas ferramentas não existem na Play. Fora da Play nada muda.
+     */
+    val AI_ACCESSIBILITY_TOOLS = setOf("elementos_na_tela", "tocar_elemento", "ver_tela")
 
     /** Tudo o que o MCP não oferece na versão da Play: as de acessibilidade e as que mexem em outros apps (PR 2). */
     // executar_shell (20/11/2026, debug): comando livre como `adb shell` deixa a IA fazer `pm install`/`pm disable-user`,
@@ -61,6 +67,13 @@ object PlayPolicy {
          * a lista ter termos conferidos canal a canal e de o Paulo decidir. Fora da Play (APK do site) liga normal.
          */
         OFFICIAL_CATALOG,
+        /**
+         * Virar Device Owner pela própria TV (VirarDono): desativa o Google Play Services por alguns segundos para a
+         * checagem de contas do Android deixar passar o `dpm set-device-owner`. Na política "Abuso de dispositivo e rede"
+         * isso lê como interferir num serviço do Google e contornar uma proteção do sistema. Na Play não existe: quem
+         * quer o Device Owner usa o PC (`dpm set-device-owner`, docs/device-owner.md). Fora da Play nada muda.
+         */
+        DEVICE_OWNER_TRICK,
     }
 
     /** O poder existe nesta versão? Fora da Play, todos. */

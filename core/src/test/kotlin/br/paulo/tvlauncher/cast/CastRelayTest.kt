@@ -1,0 +1,79 @@
+package br.paulo.tvlauncher.cast
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class CastRelayTest {
+    @Test fun soRepassaOQueTemCredencial() {
+        assertTrue(CastRelay.needsRelay("http://h.com:8080/live/user/pass/12.m3u8"))
+        assertTrue(CastRelay.needsRelay("http://h.com/movie/user/pass/9.mp4"))
+        assertTrue(CastRelay.needsRelay("http://h.com/user/pass/123"))
+        assertTrue(CastRelay.needsRelay("https://u:p@h.com/a.m3u8"))
+        assertTrue(CastRelay.needsRelay("https://h.com/get.php?username=a&password=b&type=m3u"))
+        assertTrue(CastRelay.needsRelay("https://h.com/a.m3u8?token=abc"))
+        assertFalse(CastRelay.needsRelay("https://cdn.exemplo.com/video/filme.mp4"))
+        assertFalse(CastRelay.needsRelay("https://cdn.exemplo.com/a/b/c.m3u8"))
+        assertFalse(CastRelay.needsRelay("rtmp://h.com/live/user/pass/1"))
+    }
+
+    @Test fun enderecoNossoNuncaERepassadoDeNovo() {
+        assertFalse(CastRelay.needsRelay("http://192.168.1.5:40000/cast/" + "a".repeat(32) + "/123.jpg"))
+        assertFalse(CastRelay.needsRelay("http://192.168.1.5:40000/relay/" + "a".repeat(32) + "/123.ts"))
+    }
+
+    @Test fun fichaCurtaSemCredencialEMesmaFichaParaMesmoEndereco() {
+        val r = CastRelay()
+        val a = r.add("http://h.com/live/user/pass/12.m3u8")
+        assertTrue(a, a.startsWith("/relay/") && a.endsWith("/12.m3u8"))
+        assertFalse(a.contains("user") || a.contains("pass"))
+        assertEquals(a, r.add("http://h.com/live/user/pass/12.m3u8"))
+        assertEquals(1, r.count())
+        assertEquals("http://h.com/live/user/pass/12.m3u8", r.find(a.split('/')[2])!!.url)
+        assertNull(r.find("0".repeat(32)))
+    }
+
+    @Test fun fichaVencePorOciosidadeERenovaComUso() {
+        var t = 0L
+        val r = CastRelay(ttlMs = 1000, clock = { t })
+        val a = r.add("http://h.com/a.ts").split('/')[2]
+        t = 800; assertNotNull(r.find(a))     // renova
+        t = 1600; assertNotNull(r.find(a))
+        t = 3000; assertNull(r.find(a))
+    }
+
+    @Test fun passaDoTetoTiraAMaisAntigaMasMantemAUsada() {
+        val r = CastRelay(maxEntries = 3)
+        val keep = r.add("http://h.com/lista.m3u8").split('/')[2]
+        r.add("http://h.com/1.ts"); r.add("http://h.com/2.ts")
+        r.find(keep)                                   // a lista é lida de novo: fica
+        r.add("http://h.com/3.ts")
+        assertNotNull(r.find(keep))
+        assertEquals(3, r.count())
+    }
+
+    @Test fun reescreveListaResolvendoRelativosEUri() {
+        val src = "#EXTM3U\n#EXT-X-KEY:METHOD=AES-128,URI=\"key.bin\"\n#EXTINF:6,\nseg1.ts\n#EXTINF:6,\nhttp://outro.com/seg2.ts?x=1\n"
+        val got = mutableListOf<String>()
+        val out = CastRelay.rewritePlaylist(src, "http://h.com/live/u/p/1.m3u8") { got += it; "R${got.size}" }
+        assertEquals(listOf("http://h.com/live/u/p/key.bin", "http://h.com/live/u/p/seg1.ts", "http://outro.com/seg2.ts?x=1"), got)
+        assertEquals("#EXTM3U\n#EXT-X-KEY:METHOD=AES-128,URI=\"R1\"\n#EXTINF:6,\nR2\n#EXTINF:6,\nR3\n", out)
+    }
+
+    @Test fun alvoLocalOuEstranhoSaiDaLista() {
+        val out = CastRelay.rewritePlaylist("#EXTM3U\nhttp://127.0.0.1:8080/painel\nfile:///etc/passwd\nok.ts\n", "http://h.com/a.m3u8") { "R" }
+        assertEquals("#EXTM3U\n\n\nR\n", out)
+        assertFalse(CastRelay.allowedTarget("http://localhost/x"))
+        assertFalse(CastRelay.allowedTarget("ftp://h.com/x"))
+    }
+
+    @Test fun reconheceLista() {
+        assertTrue(CastRelay.isPlaylist("application/vnd.apple.mpegurl", "http://h/x"))
+        assertTrue(CastRelay.isPlaylist("audio/x-mpegurl", "http://h/x"))
+        assertTrue(CastRelay.isPlaylist(null, "http://h/a.m3u8?t=1"))
+        assertFalse(CastRelay.isPlaylist("video/mp4", "http://h/a.mp4"))
+    }
+}

@@ -6,8 +6,6 @@
     <string name="ft_abrir_det">Typsnitt, klocka, markeringsfärg och hörn, live</string>
     <string name="cs_destaque">Markeringsfärg</string>
     <string name="cs_cantos">Hörn</string>
-    <string name="cs_brilho">Fokusglöd</string>
-    <string name="cs_tamanho">Korsets storlek</string>
     <string name="cs_ceu">Himmel</string>
     <string name="cs_lilas">Lila</string>
     <string name="cs_retos">Fyrkantig</string>
@@ -15,8 +13,6 @@
     <string name="cs_sem">Av</string>
     <string name="cs_suave">Mjuk</string>
     <string name="cs_forte">Stark</string>
-    <string name="cs_menor">Mindre</string>
-    <string name="cs_maior">Större</string>
     <string name="bg_tintura">Färg över bakgrunden</string>
     <string name="bg_cor">Bakgrundsfärg</string>
     <string name="bg_desfoque">Bakgrundsoskärpa</string>
