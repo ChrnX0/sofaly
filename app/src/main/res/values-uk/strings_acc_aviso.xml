@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
+<resources>
+    <string name="acc_aviso_titulo">Використовувати службу спеціальних можливостей Android?</string>
+    <string name="acc_aviso_texto">Sofaly просить у служби спеціальних можливостей дві речі: бачити натискання кнопок пульта, щоб HOME і довгі натискання відкривали Sofaly замість лаунчера Google, і помічати, який застосунок чи екран відкрився (лише назву). Якщо ви попросите в домашній веб-панелі, служба також може зробити знімок екрана телевізора і показати його на телефоні. Вона не читає текст інших застосунків і не зберігає та не надсилає ваші натискання. Вимкнути її можна будь-коли в налаштуваннях спеціальних можливостей.</string>
+    <string name="acc_aviso_sim">Погоджуюсь</string>
+    <string name="acc_aviso_nao">Не зараз</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
+<resources>
+    <string name="acc_aviso_titulo">Android Erişilebilirlik hizmeti kullanılsın mı?</string>
+    <string name="acc_aviso_texto">Sofaly, Erişilebilirlik hizmetinden iki şey ister: kumandanın tuş basışlarını görmek, böylece HOME ve uzun basılan tuşlar Google\'ın başlatıcısı yerine Sofaly\'yi açar; ve hangi uygulamanın ya da ekranın açıldığını fark etmek (yalnızca adını). Ev web panelinden isterseniz TV ekranının fotoğrafını çekip telefonunuzda gösterebilir. Diğer uygulamaların metnini okumaz, tuş basışlarınızı saklamaz ve göndermez. İstediğiniz zaman Erişilebilirlik ayarlarından kapatabilirsiniz.</string>
+    <string name="acc_aviso_sim">Kabul ediyorum</string>
+    <string name="acc_aviso_nao">Şimdi değil</string>
+</resources>
