@@ -502,3 +502,71 @@ if ($('cartaoFino')) {
   $('cartaoFino').addEventListener('change', (ev) => { if (ev.target.matches('select')) mandarFino(); });
   document.addEventListener('aba', (ev) => { if (ev.detail === 'telainicial') carregarFino(); });
 }
+
+// ---------- receitas prontas: "Para quem é esta TV?" (caça 03/12/2026) ----------
+// As rotas (PainelIdeias.kt) existiam desde o degrau 4 sem nada no painel. Nome, explicação e o que cada receita muda
+// vêm da TV (na língua dela); os avisos vêm como nome e o texto é daqui.
+
+document.addEventListener('aba', (ev) => { if (ev.detail === 'familia') carregarReceitas(); });
+
+async function carregarReceitas() {
+  await tentar('listaReceitas', async () => desenharReceitas(await ideias('GET', 'receitas')));
+}
+
+function textoAvisoReceita(a) {
+  return {
+    PRENDE: 'A Tela fácil só fecha com o PIN. Confira se alguém da casa sabe o PIN.',
+    SEM_PIN: 'Ainda não há PIN: qualquer um pode desligar isto. Crie o PIN em Configurações › Acesso remoto.',
+    PLANO: 'Parte desta receita precisa de um plano pago e fica desligada.',
+  }[a] || '';
+}
+
+/**
+ * A rota recusa com precisaPin quando a receita DESLIGA algo protegido, mas nunca aceita o PIN pelo painel ("faça na
+ * TV"). Sem isto o quadro do confirmar pediria o PIN, e o pedido voltaria recusado em laço.
+ */
+function semPinNaTv(fazer) {
+  return async () => {
+    try { return await fazer(); } catch (e) { throw e instanceof PrecisaPin ? new Error(e.message) : e; }
+  };
+}
+
+function desenharReceitas(r) {
+  const itens = r.receitas.map((rec) => {
+    const c = el('div', 'receita');
+    const titulo = el('h3', null, rec.nome);
+    if (rec.id === r.ativa) titulo.append(' ', el('span', 'selo', 'Em uso'));
+    c.append(titulo, el('p', 'aviso', rec.texto));
+    if (rec.muda.length) {
+      const lista = el('ul', 'aviso-curto');
+      for (const m of rec.muda) lista.append(el('li', null, m));
+      c.append(lista);
+    } else c.append(el('p', 'aviso-curto', 'Esta TV já está assim.'));
+    for (const a of rec.avisos) if (textoAvisoReceita(a)) c.append(el('p', 'aviso', textoAvisoReceita(a)));
+    if (rec.pedePin) c.append(el('p', 'aviso', 'Pede o PIN: faça na TV.'));
+    const b = botao('Aplicar', () => aplicarReceita(rec));
+    b.disabled = !rec.muda.length || rec.pedePin;
+    c.append(b);
+    return c;
+  });
+  $('listaReceitas').replaceChildren(...itens);
+  $('btnDesfazerReceita').hidden = !r.desfazer.length;
+  $('btnDesfazerReceita').dataset.muda = r.desfazer.join(' · ');
+}
+
+async function aplicarReceita(rec) {
+  const r = await confirmar('Aplicar receita?', rec.nome + ': ' + rec.muda.join(' · '), 'Aplicar',
+    semPinNaTv(() => ideias('POST', 'receitas/aplicar', { receita: rec.id })), false);
+  if (!r) return;
+  desenharReceitas(r);
+  mostrar($('statusReceitas'), 'Sua TV está pronta. Desfazer deixa tudo como estava.');
+}
+
+async function desfazerReceita() {
+  const r = await confirmar('Desfazer receita?', $('btnDesfazerReceita').dataset.muda || '', 'Desfazer',
+    semPinNaTv(() => ideias('POST', 'receitas/desfazer')), false);
+  if (!r) return;
+  desenharReceitas(r);
+  mostrar($('statusReceitas'), 'Tudo voltou a ser como era.');
+}
+$('btnDesfazerReceita').addEventListener('click', desfazerReceita);

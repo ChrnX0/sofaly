@@ -152,8 +152,15 @@ object PainelExtras {
                 val o = corpo ?: return erro(400, "JSON inválido")
                 fun minuto(k: String, padrao: Int) = if (o.has(k)) o.optInt(k).coerceIn(0, 24 * 60 - 1) else padrao
                 // Só grava o que veio: mandar só a força não pode tirar o filtro da noite da casa (item 12).
-                if (o.has("inicio")) Extras.definirNumero(app, FiltroNoturno.CHAVE_INICIO, minuto("inicio", FiltroNoturno.inicio(app)))
-                if (o.has("fim")) Extras.definirNumero(app, FiltroNoturno.CHAVE_FIM, minuto("fim", FiltroNoturno.fim(app)))
+                // E o horário igual ao da noite apaga o ajuste próprio (volta a seguir a noite), a mesma regra da tela da
+                // TV (NoiteCasa.proprio): o cartão do painel manda sempre início e fim, e gravá-los prendia o filtro no
+                // horário de hoje, mesmo depois de a noite da casa mudar (caça 03/12/2026).
+                for ((k, chave, daNoite) in listOf(Triple("inicio", FiltroNoturno.CHAVE_INICIO, NoiteCasa.inicio(app)),
+                        Triple("fim", FiltroNoturno.CHAVE_FIM, NoiteCasa.fim(app)))) {
+                    if (!o.has(k)) continue
+                    val proprio = NoiteCasa.proprio(minuto(k, daNoite), daNoite)
+                    if (proprio == null) Extras.apagar(app, chave) else Extras.definirNumero(app, chave, proprio)
+                }
                 if (o.has("forca")) Extras.definirNumero(app, FiltroNoturno.CHAVE_FORCA, o.optInt("forca").coerceIn(5, 100))
                 android.os.Handler(android.os.Looper.getMainLooper()).post { FiltroNoturno.avaliar() }
                 ok(estado(app))

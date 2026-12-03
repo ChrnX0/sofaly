@@ -25,20 +25,26 @@ object PapeisPainel {
     const val CONVIDADO_MS = 24 * 3600_000L
     const val MAX_CONVITES = 12
 
-    /** O que o convidado pode: o controle e abrir apps. */
+    /**
+     * O que o convidado pode: o controle e abrir apps. Acordar e Dormir da TV são teclas (/api/tela/tecla): até 03/12/2026
+     * a lista tinha /api/extras/dormir (o horário da hora de dormir, que pede o PIN do dono) e /api/extras/acordar (acorda
+     * o computador), que nenhuma página do papel usa.
+     */
     private val CONVIDADO_ROTAS = setOf(
         "GET /api/apps", "GET /api/uso",
         "POST /api/tela/tecla", "POST /api/tela/texto",
-        "POST /api/extras/dormir", "POST /api/extras/acordar", "GET /api/extras/tocando", "POST /api/extras/tocando",
+        "GET /api/extras/tocando", "POST /api/extras/tocando",
     )
     /** /api/apps/<pacote>/<ação> liberadas ao convidado. */
     private val CONVIDADO_APP = setOf("GET icone", "POST abrir")
 
-    /** A família: o do convidado e mais o dia a dia da casa. */
+    /**
+     * A família: o do convidado e mais o dia a dia da casa. As fotos dela são o recado com foto da página Controle; as
+     * fotos do protetor (/api/fotos) ficam em Tela e energia, que a família não abre, e saíram da lista em 03/12/2026.
+     */
     private val FAMILIA_ROTAS = CONVIDADO_ROTAS + setOf(
         "GET /api/clima", "GET /api/tela/foto",
-        "POST /api/recado", "GET /api/fotos", "GET /api/fotos/ver", "POST /api/fotos/enviar",
-        "POST /api/extras/recado-foto",
+        "POST /api/recado", "POST /api/extras/recado-foto",
     )
     private val FAMILIA_APP = CONVIDADO_APP + setOf("GET ficha")
 

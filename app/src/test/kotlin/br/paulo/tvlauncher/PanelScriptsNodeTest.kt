@@ -181,4 +181,67 @@ class PanelScriptsNodeTest {
         assertEquals("valor inválido", avisos.getJSONArray(0).getString(0))
         assertEquals("erro", avisos.getJSONArray(0).getString(1))
     }
+
+    /**
+     * Caça 03/12/2026: o convite de um dia é "usar o controle e abrir apps", sem ver a tela. A página Controle pedia a
+     * foto a cada 2 s mesmo assim, a TV recusava sempre e o lugar da tela mostrava o erro. Para a visita não pede nada
+     * (o style.css esconde a área); família e dono continuam com a foto.
+     */
+    @Test fun visitaNaoPedeAFotoDaTela() {
+        val visita = cenario("foto-convidado")
+        assertEquals(visita.toString(), 0, visita.getInt("pedidos"))
+        assertEquals("a visita não fica pedindo de novo", 0, visita.getInt("pendentes"))
+        for (papel in listOf("familia", "dono")) assertTrue("$papel vê a tela", cenario("foto-$papel").getInt("pedidos") >= 1)
+    }
+
+    /**
+     * Caça 03/12/2026: a TV guarda o diário de DNS de 7 dias e o servidor aceita ?dia=, mas o painel só pedia o de hoje.
+     * Agora o seletor ao lado do botão lista os dias guardados (o de agora marcado) e pede o dia escolhido.
+     */
+    @Test fun diarioDeDnsMostraOutrosDias() {
+        val o = cenario("diario-dias")
+        assertEquals(listOf("2026-12-03", "2026-12-02", "2026-11-30"), o.getJSONArray("opcoes").let { a -> (0 until a.length()).map(a::getString) })
+        val hoje = o.getJSONObject("depoisDeHoje")
+        assertEquals("2026-12-03", hoje.getString("valor"))
+        assertTrue("o seletor aparece depois da primeira leitura", hoje.getBoolean("visivel"))
+        assertEquals("    3  hoje.com  (Navegador)", hoje.getString("saida"))
+        assertEquals("    7  ontem.com  (Jogo)", o.getString("ontem"))
+        assertEquals("Nada registrado neste dia.", o.getString("vazio"))
+        val pedidos = o.getJSONArray("pedidos").let { a -> (0 until a.length()).map(a::getString) }
+        assertTrue(pedidos.toString(), "/api/extras/diario?dia=2026-12-02" in pedidos && "/api/extras/diario?dia=2026-11-30" in pedidos)
+        assertEquals("o PIN é pedido uma vez (o botão); trocar o dia vai direto enquanto a sessão está confirmada", 1, o.getInt("pins"))
+        assertEquals("2026-11-30", o.getString("valorFinal"))
+        assertTrue("o dia aparece por extenso", o.getString("rotulo").isNotBlank() && o.getString("rotulo") != "2026-12-03")
+    }
+
+    /**
+     * Caça 03/12/2026: as receitas prontas ("Para quem é esta TV?") tinham as rotas no servidor e nada no painel. O cartão
+     * lista as 4, o que cada uma muda e os avisos; aplicar e desfazer passam pelo quadro de confirmação, e a recusa de PIN
+     * da TV ("faça na TV") vira recado no quadro, em vez do campo de PIN que a rota nunca aceita.
+     */
+    @Test fun receitasProntasNoPainel() {
+        val o = cenario("receitas")
+        val antes = o.getJSONArray("antes")
+        assertEquals(4, antes.length())
+        fun textos(i: Int) = antes.getJSONObject(i).getJSONArray("textos").toString()
+        assertTrue(textos(0), "TV da vó" in textos(0) && "Tela fácil: ligado" in textos(0) && "A Tela fácil só fecha com o PIN" in textos(0))
+        assertTrue(textos(1), "Ainda não há PIN" in textos(1) && "plano pago" in textos(1))
+        assertTrue(textos(2), "Esta TV já está assim." in textos(2))
+        assertTrue("nada a mudar: Aplicar desligado", antes.getJSONObject(2).getBoolean("desativado"))
+        assertTrue(textos(3), "Pede o PIN: faça na TV." in textos(3))
+        assertTrue("pede o PIN: Aplicar desligado", antes.getJSONObject(3).getBoolean("desativado"))
+        assertTrue("sem nada para desfazer, Desfazer fica escondido", o.getBoolean("desfazerAntes"))
+        val chamadas = o.getJSONArray("chamadas").let { a -> (0 until a.length()).map { a.getJSONArray(it) } }
+            .map { listOf(it.getString(0), it.getString(1), it.optJSONObject(2)?.optString("receita")) }
+        assertTrue(chamadas.toString(), listOf("POST", "receitas/aplicar", "VO") in chamadas)
+        assertTrue(chamadas.toString(), listOf("POST", "receitas/desfazer", null) in chamadas)
+        val depois = o.getJSONObject("depois")
+        assertTrue("a receita aplicada fica marcada", depois.getJSONArray("textos").getJSONArray(0).toString().contains("Em uso"))
+        assertTrue("depois de aplicar, Desfazer aparece", !depois.getBoolean("desfazerOculto"))
+        assertEquals("Sua TV está pronta. Desfazer deixa tudo como estava.", depois.getString("status"))
+        assertEquals("Tudo voltou a ser como era.", o.getString("desfeito"))
+        val ultima = o.getJSONArray("confirmacoes").let { it.getJSONObject(it.length() - 1) }
+        assertEquals("faça na TV: pede o PIN", ultima.getString("erro"))
+        assertTrue("a recusa da TV não pode virar o campo de PIN do quadro", !ultima.getBoolean("pin"))
+    }
 }

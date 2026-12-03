@@ -359,15 +359,17 @@
         </div>
         <p id="statusCast" class="aviso" role="status"></p>
         <p id="listaCast" class="aviso"></p>
-        <h3>Ouvir no celular</h3>
-        <p id="ouvirCelular" class="aviso">Continua aqui a rádio ou o podcast que a TV tocou por último, do mesmo ponto.</p>
-        <p id="ouvirCelularNome" hidden><span id="ouvirCelularTipo"></span> <strong id="ouvirCelularTitulo" translate="no"></strong></p>
-        <audio id="audioCelular" controls preload="none" hidden></audio>
-        <div class="barra-acoes">
-          <button type="button" class="botao-primario" id="btnOuvirCelular">Ouvir aqui</button>
+        <div id="ouvirNoCelular">
+          <h3>Ouvir no celular</h3>
+          <p id="ouvirCelular" class="aviso">Continua aqui a rádio ou o podcast que a TV tocou por último, do mesmo ponto.</p>
+          <p id="ouvirCelularNome" hidden><span id="ouvirCelularTipo"></span> <strong id="ouvirCelularTitulo" translate="no"></strong></p>
+          <audio id="audioCelular" controls preload="none" hidden></audio>
+          <div class="barra-acoes">
+            <button type="button" class="botao-primario" id="btnOuvirCelular">Ouvir aqui</button>
+          </div>
         </div>
       </div>
-      <div class="acoes-perigo">
+      <div id="reiniciarTvControle" class="acoes-perigo">
         <button id="btnReiniciarTv" type="button" class="botao-perigo">Reiniciar TV</button>
         <span class="aviso-curto">Reinicia a TV inteira: a tela apaga e volta sozinha.</span>
       </div>
@@ -699,6 +701,16 @@
         <h1 class="titulo-pagina">Família</h1>
         <p class="explica-pagina">Controle parental, PIN das crianças, hora de dormir, visitas, mural e cuidar de longe</p>
       </div>
+      <!-- Receitas prontas (caça 03/12/2026): as rotas /api/extras/ideias/receitas* existiam sem cartão. ideias.js -->
+      <div id="cartaoReceitas" class="cartao">
+        <h2>Para quem é esta TV?</h2>
+        <p class="aviso">Ajustes prontos para vó, crianças, gamer ou aluguel. Dá para desfazer.</p>
+        <div id="listaReceitas" class="lista-receitas"></div>
+        <div class="barra-acoes">
+          <button type="button" class="botao-secundario" id="btnDesfazerReceita" hidden>Desfazer</button>
+        </div>
+        <p id="statusReceitas" class="aviso" hidden></p>
+      </div>
       <div id="cartaoFamilia" class="cartao">
         <h2>Família</h2>
         <p class="aviso">Ligar ou desligar estas opções pede o PIN. Os canais e as categorias se escolhem na TV
@@ -872,6 +884,14 @@
                 </div>
                 <p id="statusDesligar" class="aviso-curto"></p>
               </div>
+      <!-- Noite da casa (caça 03/12/2026): a rota /api/extras/noite existia sem campo no painel. -->
+      <div id="cartaoNoiteCasa" class="cartao">
+        <h2>Noite da casa</h2>
+        <p class="aviso">O Não perturbe e o filtro noturno seguem este horário (o filtro, enquanto o horário dele for o mesmo). A hora de dormir das crianças tem o dela.</p>
+        <p class="aviso"><input id="noiteInicio" type="time" aria-label="Início"> até <input id="noiteFim" type="time" aria-label="Fim">
+          <button type="button" class="botao-secundario" id="btnNoiteCasa">Salvar</button></p>
+        <p id="statusNoiteCasa" class="aviso" hidden></p>
+      </div>
       <div id="cartaoFiltroNoturno" class="cartao">
         <h2>Filtro noturno</h2>
         <p class="aviso">Deixa a tela mais quente à noite. A chave fica em "Ligar e desligar", no fim desta página.</p>
@@ -1650,6 +1670,7 @@
         <div class="barra-acoes">
           <button type="button" class="botao-secundario" id="btnTeclas">Armar teclas (2 min)</button>
           <button type="button" class="botao-secundario" id="btnDiarioDns">Ver diário de DNS de hoje</button>
+          <select id="diaDiarioDns" aria-label="Dia do diário de DNS" hidden></select>
           <button type="button" class="botao-secundario" id="btnApagarDiario">Apagar diário</button>
         </div>
         <pre id="saidaTeclas" class="saida-extras" hidden></pre>
