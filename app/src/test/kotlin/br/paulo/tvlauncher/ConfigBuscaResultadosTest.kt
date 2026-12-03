@@ -234,4 +234,42 @@ class ConfigBuscaResultadosTest {
 
     @Config(qualifiers = "hi-w960dp-h540dp-land-television-xhdpi")
     @Test fun buscaEmHindi() = buscaNaLingua("समय", "बटन", "रिमोट")
+
+    /**
+     * Verificação de 03/12/2026 (só começo de palavra perdia o que o main achava): com o índice de verdade, cada termo
+     * tem de achar a linha do recurso dado, no idioma da TV.
+     */
+    private fun achaNoIndice(termoAbertura: String, vararg pares: Pair<String, Int>) {
+        val a = abrirNaBusca(termoAbertura)
+        val idx = indice(a)
+        val g = BuscaAjustes.grupos(app.getString(R.string.elv_aj_sinonimos))
+        fun achar(t: String) = BuscaAjustes.procurar(idx, t, g).map { it.titulo }
+        for ((termo, id) in pares) {
+            val linha = app.getString(id)
+            assertTrue("\"$linha\" devia estar no índice", idx.any { it.titulo == linha })
+            assertTrue("\"$termo\" devia achar \"$linha\": ${achar(termo)}", linha in achar(termo))
+        }
+        a.finish()
+    }
+
+    /** Alemão junta palavras: "filter" acha "Nachtfilter", "zeit" acha "Bildschirmzeit" e "Schlafenszeit". */
+    @Config(qualifiers = "de-w960dp-h540dp-land-television-xhdpi")
+    @Test fun buscaEmAlemaoNoMeioDaPalavraComposta() = achaNoIndice("zeit",
+        "filter" to R.string.pb_filtro, "zeit" to R.string.tela_titulo, "zeit" to R.string.dormir_titulo)
+
+    /** Árabe: depois do artigo ال também é começo ("فلتر" acha "الفلتر الليلي"). */
+    @Config(qualifiers = "ar-w960dp-h540dp-land-television-xhdpi")
+    @Test fun buscaEmArabeDepoisDoArtigo() = achaNoIndice("وقت",
+        "فلتر" to R.string.pb_filtro, "شاشة" to R.string.tela_titulo, "تحكم" to R.string.tec_titulo)
+
+    /** Tailandês: as vogais e os tons ficam; "ปม" (sem eles) não acha "ปุ่มรีโมต". */
+    @Config(qualifiers = "th-w960dp-h540dp-land-television-xhdpi")
+    @Test fun buscaEmTailandesGuardaVogaisETons() {
+        achaNoIndice("เวลา", "ปุ่ม" to R.string.tec_titulo, "กลางคืน" to R.string.pb_filtro)
+        val a = abrirNaBusca("เวลา")
+        val achou = BuscaAjustes.procurar(indice(a), "ปม", BuscaAjustes.grupos(app.getString(R.string.elv_aj_sinonimos))).map { it.titulo }
+        assertTrue("\"ปม\" achou \"${app.getString(R.string.tec_titulo)}\" sem as vogais e os tons: $achou",
+            app.getString(R.string.tec_titulo) !in achou)
+        a.finish()
+    }
 }

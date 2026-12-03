@@ -91,8 +91,94 @@ class BuscaAjustesTest {
         val r = titulos("ler")
         assertTrue("\"ler\" achou \"Alertas\" pelo meio da palavra: $r", "Alertas oficiais de tempo" !in r)
         assertEquals("Ler em voz alta o que está em foco, em todas as telas do launcher", r.first())
-        assertTrue("\"ertas\" não começa palavra nenhuma", titulos("ertas").isEmpty())
+        // Até 3 letras, só no começo da palavra: "ert" e "ler" não acham "Alertas".
+        assertTrue("\"ert\" não começa palavra nenhuma", titulos("ert").isEmpty())
         assertEquals(listOf("Alertas oficiais de tempo"), titulos("alert"))   // começo de palavra ainda vale
+    }
+
+    /**
+     * Verificação de 03/12/2026: só no começo da palavra, as línguas que juntam palavras numa só (de, nl, sv, da, nb, fi,
+     * hu, ko) perderam o que o main achava ("filter" não achava "Nachtfilter"). Com 4 letras ou mais vale o meio da
+     * palavra, depois de quem bate no começo do mesmo campo. Textos de verdade do values-de (o recurso ao lado).
+     */
+    private val alemao = listOf(
+        BuscaAjustes.Entrada(0, "Nachtfilter", ""),                    // pb_filtro
+        BuscaAjustes.Entrada(1, "Bildschirmzeit", ""),                 // tela_titulo
+        BuscaAjustes.Entrada(2, "Schlafenszeit", ""),                  // dormir_titulo
+        BuscaAjustes.Entrada(3, "Wenn es Zeit ist", ""),               // aut_horario
+        BuscaAjustes.Entrada(4, "Tasten der Fernbedienung", ""),       // tec_titulo
+    )
+
+    @Test fun palavras_compostas_acham_o_meio_com_4_letras() {
+        fun t(termo: String) = BuscaAjustes.procurar(alemao, termo, emptyList()).map { it.titulo }
+        assertEquals(listOf("Nachtfilter"), t("filter"))
+        assertEquals(listOf("Nachtfilter"), t("nacht"))
+        // "Zeit" no começo de palavra primeiro, MESMO com o título mais comprido; depois os compostos (curto antes).
+        assertEquals(listOf("Wenn es Zeit ist", "Schlafenszeit", "Bildschirmzeit"), t("zeit"))
+        assertEquals(listOf("Tasten der Fernbedienung"), t("bedienung"))
+        assertTrue("3 letras não valem no meio: ${t("ter")}", t("ter").isEmpty())
+    }
+
+    @Test fun meio_da_palavra_vem_depois_do_comeco_do_mesmo_campo() {
+        val comeco = BuscaAjustes.Entrada(0, "Filter für die Nacht am Fernseher", "")
+        val meio = BuscaAjustes.Entrada(1, "Nachtfilter", "")
+        val explicacao = BuscaAjustes.Entrada(2, "Farben", "der Filter")
+        assertEquals(listOf(comeco.titulo, meio.titulo, explicacao.titulo),
+            BuscaAjustes.procurar(listOf(explicacao, meio, comeco), "filter", emptyList()).map { it.titulo })
+    }
+
+    /**
+     * Árabe: o artigo ال e as partículas و ب ل ك (e ف) se grudam no nome, então "فلتر" não achava "الفلتر الليلي".
+     * Depois delas também é começo de palavra. Textos de verdade do values-ar (o recurso ao lado).
+     */
+    private val arabe = listOf(
+        BuscaAjustes.Entrada(0, "الفلتر الليلي", ""),                  // pb_filtro
+        BuscaAjustes.Entrada(1, "وقت الشاشة", ""),                     // tela_titulo
+        BuscaAjustes.Entrada(2, "أزرار جهاز التحكم", ""),               // tec_titulo
+        BuscaAjustes.Entrada(3, "الصوت والترجمة", ""),                  // vod_faixas
+        BuscaAjustes.Entrada(4, "عرض يوميات DNS لليوم", ""),            // extras_diario_ver
+        BuscaAjustes.Entrada(5, "شاشة التوقف والطاقة", ""),             // aj_protetor_titulo
+    )
+
+    @Test fun arabe_artigo_e_particulas_grudadas() {
+        fun t(termo: String) = BuscaAjustes.procurar(arabe, termo, emptyList()).map { it.aba }
+        assertEquals(listOf(0), t("فلتر"))
+        assertEquals(listOf(0), t("ليلي"))
+        assertEquals(listOf(1, 5), t("شاشة"))           // as duas são começo (ال é só o artigo): título curto antes
+        assertEquals(listOf(2), t("تحكم"))
+        assertEquals(listOf(3), t("ترجمة"))             // و + ال
+        assertEquals(listOf(3), t("صوت"))
+        assertEquals(listOf(4), t("يوم"))               // ل + ال = لل
+        assertEquals(listOf(5), t("طاقة"))
+        assertEquals(listOf(2), t("ازرار"))             // sem a hamza, como se digita
+        assertTrue("\"لتر\" é o meio de \"الفلتر\", não começo: ${t("لتر")}", t("لتر").isEmpty())
+    }
+
+    /**
+     * Tailandês: tirar todo \p{Mn} apagava as vogais e os tons ("ปุ่ม" virava "ปม"), e a busca achava palavras que não
+     * estão lá ("คน", pessoa, dentro de "คืน", noite). Textos de verdade do values-th.
+     */
+    @Test fun tailandes_guarda_vogais_e_tons() {
+        assertEquals("ปุ่มรีโมต", BuscaAjustes.normalizar("ปุ่มรีโมต"))
+        val l = listOf(
+            BuscaAjustes.Entrada(0, "ปุ่มรีโมต", ""),                    // tec_titulo
+            BuscaAjustes.Entrada(1, "ฟิลเตอร์กลางคืน", ""),              // pb_filtro
+            BuscaAjustes.Entrada(2, "เวลาหน้าจอ", ""),                  // tela_titulo
+        )
+        fun t(termo: String) = BuscaAjustes.procurar(l, termo, emptyList()).map { it.aba }
+        assertEquals(listOf(0), t("ปุ่ม"))
+        assertTrue("\"ปม\" não está em \"ปุ่มรีโมต\": ${t("ปม")}", t("ปม").isEmpty())
+        assertEquals(listOf(1), t("กลางคืน"))
+        assertTrue("\"คน\" não está em \"กลางคืน\": ${t("คน")}", t("คน").isEmpty())
+        assertEquals(listOf(2), t("หน้าจอ"))
+    }
+
+    /** Os sinais que saem: acento latino/grego/cirílico e os harakat árabes; os de outras escritas ficam. */
+    @Test fun sinais_que_saem_e_que_ficam() {
+        assertEquals("ηλεκτρονικο", BuscaAjustes.normalizar("Ηλεκτρονικό"))
+        assertEquals("еж", BuscaAjustes.normalizar("ёж"))
+        assertEquals("التحكم", BuscaAjustes.normalizar("التَّحَكُّم"))
+        assertEquals("हिंदी", BuscaAjustes.normalizar("हिंदी"))                 // anusvara (Mn) fica
     }
 
     @Test fun palavra_extra_vem_depois_do_titulo_e_da_explicacao() {
