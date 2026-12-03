@@ -107,3 +107,60 @@ class CastRelayServerTest {
         assertNull(CastFileServer({ true }, hostFor = { "127.0.0.1" }).publishRelay("http://h.com/a"))
     }
 }
+
+/** Fechar tudo: parar a transmissão, o receptor cair ou a origem travar não pode deixar fluxo aberto gastando Wi-Fi. */
+class CastRelayCloseTest {
+    private val upClosed = java.util.concurrent.CountDownLatch(1)
+    private val upOpened = java.util.concurrent.CountDownLatch(1)
+
+    /** Origem sem fim: 1 KB a cada 5 ms até alguém fechar. */
+    private val srv = CastFileServer({ true }, hostFor = { "127.0.0.1" }, fetch = { url, _, use ->
+        val endless = object : InputStream() {
+            override fun read(): Int = 1
+            override fun read(b: ByteArray, off: Int, len: Int): Int { Thread.sleep(5); upOpened.countDown(); return minOf(len, 1024) }
+            override fun close() { upClosed.countDown() }
+        }
+        use(object : CastRelay.Upstream {
+            override val code = 200
+            override val url = url
+            override fun header(name: String) = if (name.equals("Content-Type", true)) "video/mp2t" else null
+            override fun stream(): InputStream = endless
+        })
+    })
+    @After fun down() = srv.stop()
+
+    private fun open(url: String): Socket {
+        val port = url.substringAfter("127.0.0.1:").substringBefore('/').toInt()
+        return Socket("127.0.0.1", port).also {
+            it.soTimeout = 5000
+            it.getOutputStream().write(("GET /" + url.substringAfter("$port/") + " HTTP/1.1\r\nHost: x\r\n\r\n").toByteArray())
+        }
+    }
+
+    @Test fun pararAFonteFechaOFluxoEAPorta() {
+        val s = open(srv.publishRelay("http://h.com/live/u/p/1.ts")!!)
+        assertTrue(upOpened.await(3, java.util.concurrent.TimeUnit.SECONDS))
+        srv.stop()
+        assertTrue("o fluxo da origem devia fechar", upClosed.await(3, java.util.concurrent.TimeUnit.SECONDS))
+        assertFalse(srv.listening())
+        // o cliente vê o fim da conexão (leitura devolve -1 ou erro), não um fluxo que segue
+        val fim = try { s.getInputStream().let { i -> var n: Int; do { n = i.read(ByteArray(4096)) } while (n > 0); n } } catch (_: IOException) { -1 }
+        assertEquals(-1, fim)
+        s.close()
+    }
+
+    @Test fun receptorQueCaiFechaAOrigem() {
+        val s = open(srv.publishRelay("http://h.com/live/u/p/1.ts")!!)
+        assertTrue(upOpened.await(3, java.util.concurrent.TimeUnit.SECONDS))
+        s.close()   // o Chromecast sumiu no meio
+        assertTrue("a origem devia fechar sozinha", upClosed.await(3, java.util.concurrent.TimeUnit.SECONDS))
+    }
+
+    @Test fun depoisDePararAFichaNaoServeMaisEOEnderecoSome() {
+        val url = srv.publishRelay("http://h.com/live/u/p/1.ts")!!
+        srv.stop()
+        assertFalse(srv.listening())
+        val novo = srv.publishRelay("http://h.com/live/u/p/1.ts")!!   // reabre a porta, com ficha nova
+        assertTrue(novo.substringAfter("/relay/").substringBefore('/') != url.substringAfter("/relay/").substringBefore('/'))
+    }
+}

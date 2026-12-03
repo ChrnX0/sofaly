@@ -25,6 +25,8 @@ class CastFileServer(
     /** Como abrir cada arquivo cadastrado, a partir de [CastShare.Entry.path] (um id opaco, nunca um caminho vindo do pedido). */
     private val openers = HashMap<String, (Long) -> InputStream>()
     private var server: ServerSocket? = null
+    /** Conexões em andamento: ao parar a transmissão elas fecham junto (um fluxo repassado não pode seguir gastando Wi-Fi sem dono). */
+    private val ativas = HashSet<Socket>()
 
     /** Endereço http completo para o Chromecast buscar, ou null sem rede. Abre a porta se preciso. */
     @Synchronized fun publish(displayName: String, contentType: String, length: Long, open: (Long) -> InputStream): String? {
@@ -51,6 +53,7 @@ class CastFileServer(
     @Synchronized fun stop() {
         share.revokeAll(); relay.revokeAll(); openers.clear()
         runCatching { server?.close() }; server = null
+        synchronized(ativas) { ativas.toList().also { ativas.clear() } }.forEach { runCatching { it.close() } }
     }
 
     @Synchronized private fun opener(id: String) = openers[id]
@@ -65,8 +68,10 @@ class CastFileServer(
     }
 
     internal fun serve(c: Socket) {
+        synchronized(ativas) { ativas += c }
         c.use {
             try {
+                if (!listening()) return   // parou entre o aceite e o cadastro: não serve
                 if (!allow(c)) return
                 c.soTimeout = 15_000
                 val head = readHead(c.getInputStream()) ?: return
@@ -90,6 +95,7 @@ class CastFileServer(
                 }
                 out.flush()
             } catch (_: Exception) { /* o Chromecast fecha no meio ao pular; é normal */ }
+            finally { synchronized(ativas) { ativas -= c } }
         }
     }
 
