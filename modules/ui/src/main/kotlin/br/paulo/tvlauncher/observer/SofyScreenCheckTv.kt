@@ -300,7 +300,9 @@ object SofyScreenCheckTv {
             val achados = SofyScreenCheck.conferir(tela)
             if (achados.isEmpty()) { Log.i(TAG, "home: ok (${tela.caixas.size} textos)"); return }
             Log.w(TAG, SofyScreenCheck.resumo(nome, achados))
-            SofyLessonsTv.note(app, SofyLessons.Lesson.HOME_SCREEN_DEFECT, SofyLessons.screenDetail(achados.map { it.defeito.name }))
+            // Quais peças e onde (#1176), sem o texto: a lição leva o primeiro encavalado; o registro, todos.
+            SofyLessonsTv.note(app, SofyLessons.Lesson.HOME_SCREEN_DEFECT, SofyScreenCheck.detalheHome(achados))
+            ObserverStore.logShadow(app, "home_defect", SofyScreenCheck.lugaresSemTexto(achados))
             return
         }
         // Revisor noturno (plano D, passo 3): regras aprendidas + IA do dono olhando o que a tela DIZ.
@@ -423,7 +425,8 @@ object SofyScreenCheckTv {
             // Só o nó folha: um ViewGroup repete o texto dos filhos e sobreporia tudo.
             if (!t.isNullOrBlank() && n.childCount == 0) {
                 val r = Rect().also { n.getBoundsInScreen(it) }
-                caixas += SofyScreenCheck.Caixa(t, r.left, r.top, r.right, r.bottom)
+                caixas += SofyScreenCheck.Caixa(t, r.left, r.top, r.right, r.bottom,
+                    peca = curto(n.className?.toString()).takeIf { it != "nada" }.orEmpty(), soDescricao = n.text.isNullOrBlank())
             }
             for (k in 0 until n.childCount) andar(filho(n, k), nivel + 1)
         }
