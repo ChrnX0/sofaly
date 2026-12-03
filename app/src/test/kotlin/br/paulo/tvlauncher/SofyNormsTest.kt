@@ -72,6 +72,15 @@ class SofyNormsTest {
         assertEquals(mapOf("count.network.drop.fail" to 2.0, "count.alarm.fired.ok" to 1.0), SofyNorms.countsOf(ev, 0, 50))
     }
 
+    @Test fun licoesDaCacaNaoEntramNosPadroes() {
+        // Caça 02/12/2026: a lição em sombra contada aqui virava pico ("4 hoje; o normal é 0"), Diário e caso INCOHERENT.
+        val ev = listOf(SofyBus.Event(10, SofyBus.Source.SOFY, "lesson_image_memory_high", ok = false),
+            SofyBus.Event(11, SofyBus.Source.SOFY, "lesson_image_memory_high", ok = false),
+            SofyBus.Event(12, SofyBus.Source.SOFY, "self_defect", ok = false),
+            SofyBus.Event(13, SofyBus.Source.HOUSE, "lesson_x", ok = false))
+        assertEquals(mapOf("count.sofy.self_defect.fail" to 1.0, "count.house.lesson_x.fail" to 1.0), SofyNorms.countsOf(ev, 0, 50))
+    }
+
     @Test fun quebraDoNormalVaiParaAIAENaoParaFerramentaCega() {
         val c = SofyRepair.onSignal(emptyList(), SofyRepair.Signal(SofyRepair.Type.INCOHERENT, "norm:count.player.open.fail", 1)).single()
         assertEquals(listOf(SofyRepair.Tool.ASK_AI, SofyRepair.Tool.REPORT), SofyRepair.candidates(c))

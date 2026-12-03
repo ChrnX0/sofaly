@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O vídeo não abre (caça 02/12/2026): frase e causa de cada PlaybackFailure.Kind, mostradas pela VodActivity. -->
+<resources>
+    <string name="vod_fail_gone_title">Deze video staat niet meer op de server</string>
+    <string name="vod_fail_gone_cause">De aanbieder heeft dit bestand verwijderd of verplaatst. De lijst kan het blijven tonen tot de aanbieder hem bijwerkt.</string>
+    <string name="vod_fail_refused_title">De server weigerde deze video</string>
+    <string name="vod_fail_refused_cause">Het account is misschien verlopen of heeft het maximum aantal schermen tegelijk bereikt.</string>
+    <string name="vod_fail_server_title">De videoserver heeft een probleem</string>
+    <string name="vod_fail_server_cause">Het probleem ligt bij de aanbieder. Probeer het over een paar minuten opnieuw.</string>
+    <string name="vod_fail_network_title">De videoserver is niet bereikbaar</string>
+    <string name="vod_fail_network_cause">Controleer de internetverbinding van de tv en probeer het opnieuw.</string>
+    <string name="vod_fail_unplayable_title">Deze video kon niet worden afgespeeld</string>
+    <string name="vod_fail_unplayable_cause">Het bestand is misschien beschadigd of in een formaat dat deze tv niet afspeelt.</string>
+    <!-- Fonte do próprio dono (pendrive, pasta da rede, FTP, WebDAV): sem provedor nem conta (PlaybackFailure.localSource). -->
+    <string name="vod_fail_gone_title_local">Dit bestand is er niet meer</string>
+    <string name="vod_fail_gone_cause_local">Het is misschien verplaatst, hernoemd of verwijderd, of de schijf of computer waarop het stond is niet meer verbonden.</string>
+    <string name="vod_fail_refused_cause_local">De tv mag dit bestand niet openen. Controleer de deelrechten of het wachtwoord van de map.</string>
+    <string name="vod_fail_server_cause_local">De computer of server die deze map deelt, meldde een fout. Probeer het over een paar minuten opnieuw.</string>
+    <string name="vod_fail_network_cause_local">Controleer of de computer of schijf die deze map deelt aan staat en op hetzelfde netwerk zit als de tv.</string>
+</resources>

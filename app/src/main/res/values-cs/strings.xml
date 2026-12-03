@@ -469,7 +469,6 @@
     <string name="filmes_assistido">Zhlédnuto</string>
     <string name="filmes_selo_leg">TIT</string>
     <string name="vod_sem_conta">Účet tohoto videa už neexistuje.</string>
-    <string name="vod_erro">Toto video se nepodařilo přehrát. ZPĚT pro odchod.</string>
     <string name="vod_faixa">Stopa</string>
     <string name="vod_audio">Zvuk</string>
     <string name="vod_legenda">Titulky</string>

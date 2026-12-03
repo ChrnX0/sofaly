@@ -409,7 +409,6 @@
     <string name="filmes_assistido">Просмотрено</string>
     <string name="filmes_selo_leg">СУБ</string>
     <string name="vod_sem_conta">Аккаунта этого видео больше нет.</string>
-    <string name="vod_erro">Не удалось воспроизвести видео. НАЗАД — выйти.</string>
     <string name="vod_faixa">Дорожка</string>
     <string name="vod_audio">Звук</string>
     <string name="vod_legenda">Субтитры</string>

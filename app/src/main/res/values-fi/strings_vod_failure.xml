@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O vídeo não abre (caça 02/12/2026): frase e causa de cada PlaybackFailure.Kind, mostradas pela VodActivity. -->
+<resources>
+    <string name="vod_fail_gone_title">Tätä videota ei ole enää palvelimella</string>
+    <string name="vod_fail_gone_cause">Palveluntarjoaja on poistanut tai siirtänyt tiedoston. Luettelo voi näyttää sen, kunnes palveluntarjoaja päivittää sen.</string>
+    <string name="vod_fail_refused_title">Palvelin hylkäsi tämän videon</string>
+    <string name="vod_fail_refused_cause">Tili on ehkä vanhentunut tai saavuttanut samanaikaisten näyttöjen rajan.</string>
+    <string name="vod_fail_server_title">Videopalvelimella on ongelma</string>
+    <string name="vod_fail_server_cause">Ongelma on palveluntarjoajan päässä. Yritä uudelleen muutaman minuutin päästä.</string>
+    <string name="vod_fail_network_title">Videopalvelimeen ei saatu yhteyttä</string>
+    <string name="vod_fail_network_cause">Tarkista television internetyhteys ja yritä uudelleen.</string>
+    <string name="vod_fail_unplayable_title">Tätä videota ei voitu toistaa</string>
+    <string name="vod_fail_unplayable_cause">Tiedosto voi olla vioittunut tai muodossa, jota tämä televisio ei toista.</string>
+    <!-- Fonte do próprio dono (pendrive, pasta da rede, FTP, WebDAV): sem provedor nem conta (PlaybackFailure.localSource). -->
+    <string name="vod_fail_gone_title_local">Tätä tiedostoa ei enää ole siellä</string>
+    <string name="vod_fail_gone_cause_local">Se on ehkä siirretty, nimetty uudelleen tai poistettu, tai asema tai tietokone, jolla se oli, ei ole enää yhteydessä.</string>
+    <string name="vod_fail_refused_cause_local">Televisiolla ei ole lupaa avata tätä tiedostoa. Tarkista kansion jakoluvat tai salasana.</string>
+    <string name="vod_fail_server_cause_local">Kansiota jakava tietokone tai palvelin ilmoitti virheestä. Yritä uudelleen muutaman minuutin kuluttua.</string>
+    <string name="vod_fail_network_cause_local">Tarkista, että kansiota jakava tietokone tai asema on päällä ja samassa verkossa kuin televisio.</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O vídeo não abre (caça 02/12/2026): frase e causa de cada PlaybackFailure.Kind, mostradas pela VodActivity. -->
+<resources>
+    <string name="vod_fail_gone_title">Цього відео більше немає на сервері</string>
+    <string name="vod_fail_gone_cause">Провайдер видалив або перемістив файл. Список може показувати його, доки провайдер його не оновить.</string>
+    <string name="vod_fail_refused_title">Сервер відмовив у цьому відео</string>
+    <string name="vod_fail_refused_cause">Можливо, термін дії облікового запису минув або досягнуто ліміту одночасних екранів.</string>
+    <string name="vod_fail_server_title">Відеосервер має проблему</string>
+    <string name="vod_fail_server_cause">Проблема на боці провайдера. Спробуйте ще раз за кілька хвилин.</string>
+    <string name="vod_fail_network_title">Не вдалося зв\'язатися з відеосервером</string>
+    <string name="vod_fail_network_cause">Перевірте підключення телевізора до інтернету та спробуйте ще раз.</string>
+    <string name="vod_fail_unplayable_title">Не вдалося відтворити це відео</string>
+    <string name="vod_fail_unplayable_cause">Файл може бути пошкоджений або у форматі, який цей телевізор не відтворює.</string>
+    <!-- Fonte do próprio dono (pendrive, pasta da rede, FTP, WebDAV): sem provedor nem conta (PlaybackFailure.localSource). -->
+    <string name="vod_fail_gone_title_local">Цього файлу там більше немає</string>
+    <string name="vod_fail_gone_cause_local">Можливо, його перемістили, перейменували або видалили, або диск чи комп’ютер, на якому він був, більше не підключений.</string>
+    <string name="vod_fail_refused_cause_local">Телевізор не має дозволу відкрити цей файл. Перевірте дозволи спільного доступу або пароль папки.</string>
+    <string name="vod_fail_server_cause_local">Комп’ютер або сервер, що надає доступ до цієї папки, повідомив про помилку. Спробуйте ще раз за кілька хвилин.</string>
+    <string name="vod_fail_network_cause_local">Перевірте, що комп’ютер або диск зі спільною папкою увімкнений і в тій самій мережі, що й телевізор.</string>
+</resources>

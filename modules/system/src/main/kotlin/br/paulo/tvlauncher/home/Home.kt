@@ -50,17 +50,34 @@ object Home {
             setOf(PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER)
     } catch (e: Exception) { false }   // não instalado ou oculto
 
-    private fun prefs(ctx: Context) = ctx.getSharedPreferences(Prefs.LAUNCHER, Context.MODE_PRIVATE)
+    /**
+     * O marcador da devolução, na prefs própria (HomeHandoverRules.PREFS: fora do backup e do Desfazer). Na primeira leitura
+     * traz o que o #1014 gravou na "launcher" e o apaga de lá; depois disso uma cópia velha na "launcher" não conta.
+     */
+    private fun marcador(ctx: Context): android.content.SharedPreferences {
+        val h = ctx.getSharedPreferences(HomeHandoverRules.PREFS, Context.MODE_PRIVATE)
+        if (h.getBoolean(HomeHandoverRules.MIGRADO, false)) return h
+        synchronized(this) {
+            if (h.getBoolean(HomeHandoverRules.MIGRADO, false)) return h
+            val antiga = ctx.getSharedPreferences(HomeHandoverRules.PREFS_ANTIGA, Context.MODE_PRIVATE)
+            val tinha = antiga.contains(HomeHandoverRules.CHAVE)
+            h.edit().putBoolean(HomeHandoverRules.CHAVE,
+                HomeHandoverRules.migrado(if (tinha) antiga.getBoolean(HomeHandoverRules.CHAVE, false) else null))
+                .putBoolean(HomeHandoverRules.MIGRADO, true).apply()
+            if (tinha) antiga.edit().remove(HomeHandoverRules.CHAVE).apply()
+        }
+        return h
+    }
 
     /** A pessoa devolveu a tela inicial ao Google (Configurações ou adb `home_devolver`): não seguramos mais a HOME. */
-    fun devolvida(ctx: Context): Boolean = prefs(ctx).getBoolean(HomeHandoverRules.CHAVE, false)
+    fun devolvida(ctx: Context): Boolean = marcador(ctx).getBoolean(HomeHandoverRules.CHAVE, false)
 
     /** Segurar a HOME (botão HOME pela acessibilidade, vigia de janelas): launcherx ativo e a HOME não devolvida. */
     fun segurarHome(ctx: Context): Boolean = HomeHandoverRules.seguraHome(launcherxAtivo(ctx), devolvida(ctx))
 
     /** Devolve a HOME ao Google. Marca primeiro (os vigias já param) e solta a HOME fixa do dono, se formos donos. */
     fun devolver(ctx: Context): String {
-        prefs(ctx).edit().putBoolean(HomeHandoverRules.CHAVE, true).apply()
+        marcador(ctx).edit().putBoolean(HomeHandoverRules.CHAVE, true).apply()
         val solta = br.paulo.tvlauncher.TvOwner.releaseHome(ctx)
         Log.i(TAG, "HOME devolvida ao Google (dono soltou a fixa: $solta)")
         // Mostra já a tela do Google: sem isto a pessoa continua vendo a nossa até apertar HOME.
@@ -70,7 +87,7 @@ object Home {
 
     /** Volta a ser a tela inicial: tira a marca e repõe a HOME fixa do dono. */
     fun retomar(ctx: Context): String {
-        prefs(ctx).edit().putBoolean(HomeHandoverRules.CHAVE, false).apply()
+        marcador(ctx).edit().putBoolean(HomeHandoverRules.CHAVE, false).apply()
         val fixa = br.paulo.tvlauncher.TvOwner.holdHome(ctx)
         Log.i(TAG, "HOME retomada (fixa do dono de volta: $fixa)")
         return if (fixa) "retomada (dono refixou)" else "retomada"

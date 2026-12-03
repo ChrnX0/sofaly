@@ -469,7 +469,6 @@
     <string name="filmes_assistido">Gezien</string>
     <string name="filmes_selo_leg">ONDERT.</string>
     <string name="vod_sem_conta">Het account van deze video bestaat niet meer.</string>
-    <string name="vod_erro">Kon deze video niet afspelen. TERUG om te verlaten.</string>
     <string name="vod_faixa">Spoor</string>
     <string name="vod_audio">Audio</string>
     <string name="vod_legenda">Ondertiteling</string>

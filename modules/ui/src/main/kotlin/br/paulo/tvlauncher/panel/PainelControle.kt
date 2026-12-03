@@ -113,7 +113,7 @@ object PainelControle {
         // Tecla pelo painel também é alguém usando a TV. Com o aviso de desligar na tela, ela só o cancela (igual ao controle).
         val cancelouAviso = AutoDesligar.avisoNaTela()
         AutoDesligar.atividade()
-        if (cancelouAviso) return null
+        if (soCancelaAviso(nome, cancelouAviso)) return null
         val servico = TvAccessibility.service.takeIf { !pelaIa || PlayPolicy.aiMayUseAccessibility(BuildConfig.PLAY) }
         // `input keyevent 3` não passa pelo filtro de teclas da acessibilidade e cairia no launcher do Google: sem o
         // serviço (IA na versão da Play), INÍCIO é a nossa própria tela inicial por Intent.
@@ -129,6 +129,12 @@ object PainelControle {
         teclaLg[nome]?.let { lg -> if (VolumeLg.configurado(ctx) && VolumeLg.tecla(ctx, lg)) return null }
         return shell(ctx, "input keyevent $codigo")
     }
+
+    /**
+     * Com o aviso "a TV vai desligar" na tela, a tecla só o cancela (igual ao controle)... menos DORMIR ("apagar", o botão
+     * Dormir do celular): quem a aperta quer a TV apagada agora, não mais um intervalo inteiro ligada (02/12/2026).
+     */
+    fun soCancelaAviso(nome: String, avisoNaTela: Boolean): Boolean = avisoNaTela && nome != "apagar"
 
     /** Roda um comando montado aqui no nosso shell. null = rodou; senão o motivo (sem resposta do shell). */
     private fun shell(ctx: Context, cmd: String): String? =
@@ -154,18 +160,33 @@ object PainelControle {
         // Sem campo em foco não há plano B (o `input text` não pode receber esses caracteres).
         if (!textoValido(texto)) {
             if (!TextoNaTv.validoSimbolos(texto, TextoNaTv.MAX_ACESSIBILIDADE)) return "texto inválido (até 500 caracteres, sem emoji nem quebra de linha)"
-            return if (DigitarNaTv.escrever(texto)) null else "nenhum campo de texto em foco na TV"
+            return motivo(DigitarNaTv.tentar(texto))
         }
         // Ideia 56: com acento, escreve pela acessibilidade no campo em foco. Sem campo ou sem o serviço, cai no
         // `input text` sem acento ("ação" -> "acao"), como era antes.
         val ascii = if (TextoNaTv.precisaAcessibilidade(texto)) {
-            if (DigitarNaTv.escrever(texto)) return null
+            when (val r = DigitarNaTv.tentar(texto)) {
+                DigitarNaTv.Resultado.ESCRITO -> return null
+                // Senha com texto: "é" sem acento ("e") também daria a senha errada; melhor dizer o porquê.
+                DigitarNaTv.Resultado.SENHA_COM_TEXTO -> return motivo(r)
+                DigitarNaTv.Resultado.SEM_CAMPO -> Unit
+            }
             TextoNaTv.semAcento(texto).takeIf { ChecagensPainel.textoTvValido(it) } ?: return "nenhum campo de texto em foco na TV"
         } else texto
         // %s é como o `input text` entende espaço; o texto vai entre aspas simples e não tem aspas (barrado acima).
         val arg = ascii.replace(" ", "%s")
         return shell(ctx, "input text '$arg'")
     }
+
+    /** O motivo, para o painel, de a acessibilidade não ter escrito. null = escreveu. */
+    private fun motivo(r: DigitarNaTv.Resultado): String? = when (r) {
+        DigitarNaTv.Resultado.ESCRITO -> null
+        DigitarNaTv.Resultado.SEM_CAMPO -> "nenhum campo de texto em foco na TV"
+        DigitarNaTv.Resultado.SENHA_COM_TEXTO -> SENHA_COM_TEXTO
+    }
+
+    /** Texto do painel (i18n-*.js): a senha já tem letras e a TV só lê bolinhas, então não dá para completar. */
+    const val SENHA_COM_TEXTO = "o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez"
 
     /** Abre um link http(s) na TV (ideia 55, compartilhar do celular). null = abriu; senão o motivo. */
     fun abrirLink(ctx: Context, link: String): String? {

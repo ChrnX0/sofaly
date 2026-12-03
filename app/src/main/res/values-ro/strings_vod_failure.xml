@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O vídeo não abre (caça 02/12/2026): frase e causa de cada PlaybackFailure.Kind, mostradas pela VodActivity. -->
+<resources>
+    <string name="vod_fail_gone_title">Acest videoclip nu mai este pe server</string>
+    <string name="vod_fail_gone_cause">Furnizorul a șters sau a mutat acest fișier. Lista îl poate afișa în continuare până când furnizorul o actualizează.</string>
+    <string name="vod_fail_refused_title">Serverul a refuzat acest videoclip</string>
+    <string name="vod_fail_refused_cause">Contul poate fi expirat sau a atins limita de ecrane simultane.</string>
+    <string name="vod_fail_server_title">Serverul video are o problemă</string>
+    <string name="vod_fail_server_cause">Problema este la furnizor. Încearcă din nou peste câteva minute.</string>
+    <string name="vod_fail_network_title">Serverul video nu poate fi contactat</string>
+    <string name="vod_fail_network_cause">Verifică conexiunea la internet a televizorului, apoi încearcă din nou.</string>
+    <string name="vod_fail_unplayable_title">Acest videoclip nu a putut fi redat</string>
+    <string name="vod_fail_unplayable_cause">Fișierul poate fi deteriorat sau într-un format pe care acest televizor nu îl redă.</string>
+    <!-- Fonte do próprio dono (pendrive, pasta da rede, FTP, WebDAV): sem provedor nem conta (PlaybackFailure.localSource). -->
+    <string name="vod_fail_gone_title_local">Acest fișier nu mai este acolo</string>
+    <string name="vod_fail_gone_cause_local">Poate a fost mutat, redenumit sau șters, ori discul sau computerul pe care era nu mai este conectat.</string>
+    <string name="vod_fail_refused_cause_local">Televizorul nu are permisiunea să deschidă acest fișier. Verifică permisiunile de partajare sau parola folderului.</string>
+    <string name="vod_fail_server_cause_local">Computerul sau serverul care partajează acest folder a raportat o eroare. Încearcă din nou peste câteva minute.</string>
+    <string name="vod_fail_network_cause_local">Verifică dacă computerul sau discul care partajează acest folder este pornit și în aceeași rețea cu televizorul.</string>
+</resources>

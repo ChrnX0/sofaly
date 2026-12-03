@@ -797,8 +797,15 @@ class SleepingHome(private val ctx: Context) {
     private var midias: List<java.io.File> = emptyList()
     private var naTela: View? = null
     private var indiceMidia = -1
+    /**
+     * O vídeo deste descanso já foi contado no barramento (HOUSE `sleep_video`): uma vez por descanso. Antes saía um evento a
+     * cada vídeo que entrava (um por minuto), e horas de descanso só com vídeos enchiam o registro de 500 linhas, empurrando
+     * para fora o `tv_ligou`, o PIN e os alarmes (caça 02/12/2026).
+     */
+    private var videoContado = false
 
     private fun montarPalco() {
+        videoContado = false
         val p = FrameLayout(ctx)
         raiz.addView(p, 1, FrameLayout.LayoutParams(-1, -1))
         palco = p
@@ -846,7 +853,16 @@ class SleepingHome(private val ctx: Context) {
         val f = midias[indiceMidia]
         android.util.Log.i("TvLauncher.Descanso", "passa ${f.name}" + if (antiga != null) " (fusão)" else "")
         val entra = FundoMeu(ctx, { bloco -> Fundo.rodar("descanso-midia") { bloco() } }, f).apply { alpha = 0f }
-        if (entra.temVideo) runCatching { br.paulo.tvlauncher.observer.SofyBusTv.emit(ctx, br.paulo.tvlauncher.observer.SofyBus.Source.HOUSE, "sleep_video") }
+        // Conta quando o 1º quadro APARECEU, não ao criar a camada pelo nome do arquivo: um vídeo que o decodificador recusava
+        // contava como tocado e a lição SLEEP_VIDEO_NEVER_PLAYED nunca via o defeito (caça 02/12/2026).
+        if (entra.temVideo) entra.aoVideoTocou = {
+            if (!videoContado && !solto) {
+                videoContado = true
+                Fundo.rodar("descanso-video") {
+                    runCatching { br.paulo.tvlauncher.observer.SofyBusTv.emit(ctx, br.paulo.tvlauncher.observer.SofyBus.Source.HOUSE, "sleep_video") }
+                }
+            }
+        }
         p.addView(entra, FrameLayout.LayoutParams(-1, -1))
         naTela = entra
         var clareou = false

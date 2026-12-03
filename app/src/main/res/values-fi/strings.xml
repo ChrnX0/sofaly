@@ -469,7 +469,6 @@
     <string name="filmes_assistido">Katsottu</string>
     <string name="filmes_selo_leg">TEKST.</string>
     <string name="vod_sem_conta">Tämän videon tiliä ei ole enää olemassa.</string>
-    <string name="vod_erro">Tätä videota ei voitu toistaa. TAKAISIN poistuu.</string>
     <string name="vod_faixa">Raita</string>
     <string name="vod_audio">Ääni</string>
     <string name="vod_legenda">Tekstitys</string>
