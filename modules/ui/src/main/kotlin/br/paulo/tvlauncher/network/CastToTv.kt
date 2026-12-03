@@ -57,7 +57,7 @@ object CastToTv {
 
     /** Para a anterior (se houver), conecta e envia. [aoMudar] roda em thread de fundo a cada estado novo. */
     fun enviar(ctx: Context, d: CastDevice, job: CastSession.Job, aoMudar: (CastSession.State, identidadeMudou: Boolean) -> Unit) {
-        parar()
+        pararEnvio()   // não fecha CastFiles: o arquivo deste envio já foi publicado antes de chamar
         val pins = PrefsPins(ctx)
         lateinit var sender: CastSender
         sender = CastSender(job, { onMsg: (CastMessage) -> Unit, onClosed: (String) -> Unit ->
@@ -67,13 +67,19 @@ object CastToTv {
                 override fun send(m: CastMessage) = c.send(m)
                 override fun close() = c.close()
             }
-        }, { st -> if (ativa === sender) aoMudar(st, sender.identityChanged) })   // a parada pelo menu ou uma transmissão trocada não avisa mais a tela
+        }, { st ->
+            if (ativa === sender) {
+                if (st is CastSession.State.Failed || st == CastSession.State.Ended || st == CastSession.State.Finished) CastFiles.fechar()
+                aoMudar(st, sender.identityChanged)
+            }
+        })   // a parada pelo menu ou uma transmissão trocada não avisa mais a tela
         ativa = sender; destino = d
         sender.start()
     }
 
     /** Esquece a transmissão ANTES de parar: o fim que o stop publica (às vezes na hora, nesta thread) não volta à tela como "acabou lá". */
-    fun parar() { val a = ativa; ativa = null; a?.stop() }
+    fun parar() { pararEnvio(); CastFiles.fechar() }
+    private fun pararEnvio() { val a = ativa; ativa = null; a?.stop() }
     fun pausar() { ativa?.pause() }
     fun continuar() { ativa?.play() }
 }
