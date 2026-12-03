@@ -112,7 +112,7 @@ class SleepingIslandRegrasTest {
 
     @Test fun relogioForaDaJanelaNaoAcordaATela() {
         ShadowLooper.idleMainLooper()
-        // Os que se desenham sozinhos: Anel a cada 66 ms, Respira a cada 100 ms, FioMinuto a cada 250 ms.
+        // Os que se desenham sozinhos: Anel e Respira a cada 500 ms, FioMinuto a cada 1 s (eram 66/100/250 ms até 03/12/2026).
         val andam = setOf(SleepingLook.Clock.RING, SleepingLook.Clock.SPLIT, SleepingLook.Clock.MINUTE)
         for (estilo in SleepingLook.Clock.entries) {
             val r = SleepingClock(tela, estilo, Typeface.DEFAULT, Typeface.DEFAULT, true)
@@ -124,7 +124,7 @@ class SleepingIslandRegrasTest {
             caixa.addView(r.relogio); r.extra?.let { caixa.addView(it) }
             tela.setContentView(caixa)
             ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
-            if (estilo in andam) assertTrue("$estilo: na janela, anda", (proximaTarefaEm() ?: Long.MAX_VALUE) <= 250L)
+            if (estilo in andam) assertTrue("$estilo: na janela, anda", (proximaTarefaEm() ?: Long.MAX_VALUE) <= 1_000L)
             tela.setContentView(View(tela))
             ShadowLooper.idleMainLooper(2, TimeUnit.SECONDS)
             val saiu = proximaTarefaEm()
