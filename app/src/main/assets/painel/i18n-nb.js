@@ -2376,6 +2376,10 @@ traduzirPainelCom({T:{
 "Transmissão parada.":"Cast stoppet.",
 "Transmitir para outra TV":"Cast til en annen TV",
 "nada está tocando para transmitir":"ingenting spilles av som kan castes",
+"baixar":"last ned",
+"Baixar esta cópia?":"Laste ned denne kopien?",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Kopien inneholder passord og tilganger, låst med passordet til nattbackupen: uten det åpnes ikke filen.",
+"Restaurar uma cópia desta TV?":"Gjenopprette en kopi fra denne TV-en?",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Avinstaller $1 app(er)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Skjul $1 app(er)?"],

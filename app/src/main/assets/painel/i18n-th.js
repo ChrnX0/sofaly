@@ -2376,6 +2376,10 @@ traduzirPainelCom({T:{
 "Transmissão parada.":"หยุดแคสต์แล้ว",
 "Transmitir para outra TV":"แคสต์ไปทีวีเครื่องอื่น",
 "nada está tocando para transmitir":"ไม่มีสิ่งที่กำลังเล่นให้แคสต์",
+"baixar":"ดาวน์โหลด",
+"Baixar esta cópia?":"ดาวน์โหลดสำเนานี้ไหม",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"สำเนามีรหัสผ่านและข้อมูลเข้าใช้ ล็อกด้วยรหัสผ่านของการสำรองข้อมูลตอนกลางคืน หากไม่มีรหัสผ่านจะเปิดไฟล์ไม่ได้",
+"Restaurar uma cópia desta TV?":"กู้คืนสำเนาจากทีวีเครื่องนี้ไหม",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","ถอนการติดตั้งแอป $1 รายการหรือไม่"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","ซ่อนแอป $1 รายการหรือไม่"],

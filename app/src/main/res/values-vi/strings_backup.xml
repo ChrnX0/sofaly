@@ -26,4 +26,6 @@
     <string name="bk_motivo_senha">Mật khẩu không đúng.</string>
     <string name="bk_motivo_invalido">Tệp này không phải bản sao lưu Sofaly hoặc đã bị hỏng.</string>
     <string name="bk_motivo_ler">Không đọc được (mạng hoặc bộ nhớ).</string>
+    <string name="bkn_restaurar_local">Khôi phục bản sao trên TV này</string>
+    <string name="bkn_nenhuma_local">TV này chưa có bản sao nào. Bản đầu tiên được tạo vào đêm tới, hoặc bằng Sao lưu ngay.</string>
 </resources>

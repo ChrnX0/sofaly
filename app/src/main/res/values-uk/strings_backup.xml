@@ -26,4 +26,6 @@
     <string name="bk_motivo_senha">Пароль неправильний.</string>
     <string name="bk_motivo_invalido">Цей файл не є резервною копією Sofaly або пошкоджений.</string>
     <string name="bk_motivo_ler">Не вдалося прочитати (мережа або сховище).</string>
+    <string name="bkn_restaurar_local">Відновити копію з цього телевізора</string>
+    <string name="bkn_nenhuma_local">На цьому телевізорі ще немає копій. Перша з’явиться наступної ночі або через «Створити копію зараз».</string>
 </resources>

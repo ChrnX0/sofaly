@@ -26,4 +26,6 @@
     <string name="bk_motivo_senha">Ο κωδικός δεν είναι σωστός.</string>
     <string name="bk_motivo_invalido">Αυτό το αρχείο δεν είναι αντίγραφο ασφαλείας Sofaly ή είναι κατεστραμμένο.</string>
     <string name="bk_motivo_ler">Δεν ήταν δυνατή η ανάγνωση (δίκτυο ή αποθήκευση).</string>
+    <string name="bkn_restaurar_local">Επαναφορά αντιγράφου από αυτή την τηλεόραση</string>
+    <string name="bkn_nenhuma_local">Δεν υπάρχουν ακόμη αντίγραφα σε αυτή την τηλεόραση. Το πρώτο γίνεται την επόμενη νύχτα ή με το Αντίγραφο τώρα.</string>
 </resources>

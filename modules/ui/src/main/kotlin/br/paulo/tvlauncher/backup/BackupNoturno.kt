@@ -141,6 +141,14 @@ object BackupNoturno {
     fun listar(ctx: Context): List<File> =
         pasta(ctx).listFiles { f -> BackupNoturnoRegras.nomeValido(f.name) }?.sortedByDescending { it.name } ?: emptyList()
 
+    /**
+     * Uma cópia guardada na TV pelo nome ("onetv-backup-20261201.json"), para baixar ou restaurar (tela da TV e painel).
+     * Só um nome nosso, dentro da pasta, e que existe: o nome vem do painel, então nada de "../" nem outro arquivo.
+     */
+    fun localCopy(ctx: Context, nome: String): File? = localCopy(pasta(ctx), nome)
+    fun localCopy(dir: File, nome: String): File? =
+        File(dir, nome).takeIf { BackupNoturnoRegras.nomeValido(nome) && it.isFile }
+
     // ---------------------------------------------------------------- agendar
 
     private fun pendente(ctx: Context, tentativa: Int) = PendingIntent.getBroadcast(

@@ -2376,6 +2376,10 @@ traduzirPainelCom({T:{
 "Transmissão parada.":"Lähetys pysäytetty.",
 "Transmitir para outra TV":"Lähetä toiseen televisioon",
 "nada está tocando para transmitir":"mitään lähetettävää ei ole toistossa",
+"baixar":"lataa",
+"Baixar esta cópia?":"Ladataanko tämä kopio?",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Kopio sisältää salasanoja ja käyttöoikeuksia, lukittuna yövarmuuskopion salasanalla: ilman sitä tiedosto ei aukea.",
+"Restaurar uma cópia desta TV?":"Palautetaanko kopio tästä televisiosta?",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Poistetaanko $1 sovellus(ta)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Piilotetaanko $1 sovellus(ta)?"],

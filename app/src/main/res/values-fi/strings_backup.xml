@@ -26,4 +26,6 @@
     <string name="bk_motivo_senha">Salasana ei ole oikein.</string>
     <string name="bk_motivo_invalido">Tämä tiedosto ei ole Sofaly-varmuuskopio, tai se on vioittunut.</string>
     <string name="bk_motivo_ler">Lukeminen ei onnistunut (verkko tai tallennustila).</string>
+    <string name="bkn_restaurar_local">Palauta kopio tästä televisiosta</string>
+    <string name="bkn_nenhuma_local">Tässä televisiossa ei ole vielä kopioita. Ensimmäinen tehdään ensi yönä tai valinnalla Varmuuskopioi nyt.</string>
 </resources>

@@ -2376,6 +2376,10 @@ traduzirPainelCom({T:{
 "Transmissão parada.":"कास्ट रोक दिया गया।",
 "Transmitir para outra TV":"दूसरे टीवी पर कास्ट करें",
 "nada está tocando para transmitir":"कास्ट करने के लिए कुछ नहीं चल रहा",
+"baixar":"डाउनलोड करें",
+"Baixar esta cópia?":"यह कॉपी डाउनलोड करें?",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"कॉपी में पासवर्ड और एक्सेस हैं, जो रात के बैकअप के पासवर्ड से लॉक हैं: उसके बिना फ़ाइल नहीं खुलती।",
+"Restaurar uma cópia desta TV?":"इस टीवी की कॉपी रीस्टोर करें?",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 ऐप अनइंस्टॉल करें?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 ऐप छिपाएँ?"],

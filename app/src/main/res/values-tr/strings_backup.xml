@@ -27,4 +27,6 @@
     <string name="bk_motivo_senha">Şifre doğru değil.</string>
     <string name="bk_motivo_invalido">Bu dosya bir Sofaly yedeği değil ya da bozuk.</string>
     <string name="bk_motivo_ler">Okunamadı (ağ veya depolama).</string>
+    <string name="bkn_restaurar_local">Bu TV’deki bir kopyayı geri yükle</string>
+    <string name="bkn_nenhuma_local">Bu TV’de henüz kopya yok. İlki bir sonraki gece ya da Şimdi yedekle ile oluşturulur.</string>
 </resources>
