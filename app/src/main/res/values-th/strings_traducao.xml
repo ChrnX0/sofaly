@@ -49,7 +49,7 @@
     <string name="tm_titulo">นับถอยหลัง</string>
     <string name="tm_cancelar_atual">ยกเลิกการนับถอยหลังปัจจุบัน</string>
     <string name="tm_timer_cancelado">ยกเลิกตัวจับเวลาแล้ว</string>
-    <string name="tm_titulo">ตัวจับเวลา</string>
+    <string name="tm_titulo_timer">ตัวจับเวลา</string>
     <string name="dl_um_minuto">ทีวีจะปิดในอีก 1 นาที</string>
     <string name="dl_para_nao">หากต้องการเปิดค้างไว้: \"Ok Google, open %1$s\"</string>
     <string name="dl_cancelado">เรียบร้อย: ทีวีจะไม่ปิดเองอีกต่อไป</string>

@@ -52,7 +52,7 @@
     <string name="tm_titulo">Odpočet</string>
     <string name="tm_cancelar_atual">Zrušit běžící odpočet</string>
     <string name="tm_timer_cancelado">Časovač zrušen</string>
-    <string name="tm_titulo">Časovač</string>
+    <string name="tm_titulo_timer">Časovač</string>
     <string name="dl_um_minuto">Televizor se vypne za 1 minutu</string>
     <string name="dl_para_nao">Aby zůstal zapnutý: \"Ok Google, otevři %1$s\"</string>
     <string name="dl_cancelado">Hotovo: televizor se už sám nevypne.</string>

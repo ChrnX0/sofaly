@@ -49,7 +49,7 @@
     <string name="tm_titulo">Nedtælling</string>
     <string name="tm_cancelar_atual">Annuller den aktuelle nedtælling</string>
     <string name="tm_timer_cancelado">Timer annulleret</string>
-    <string name="tm_titulo">Timer</string>
+    <string name="tm_titulo_timer">Timer</string>
     <string name="dl_um_minuto">Tv\'et slukker om 1 minut</string>
     <string name="dl_para_nao">For at holde det tændt: \"Ok Google, åbn %1$s\"</string>
     <string name="dl_cancelado">Færdig: tv\'et slukker ikke længere af sig selv.</string>

@@ -37,7 +37,7 @@
     <string name="tm_titulo">Geri sayım</string>
     <string name="tm_cancelar_atual">Geçerli geri sayımı iptal et</string>
     <string name="tm_timer_cancelado">Zamanlayıcı iptal edildi</string>
-    <string name="tm_titulo">Zamanlayıcı</string>
+    <string name="tm_titulo_timer">Zamanlayıcı</string>
     <string name="dl_um_minuto">TV 1 dakika içinde kapanacak</string>
     <string name="dl_para_nao">Açık tutmak için: «Ok Google, %1$s aç»</string>
     <string name="dl_cancelado">Tamam: TV artık kendiliğinden kapanmayacak.</string>

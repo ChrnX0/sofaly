@@ -37,7 +37,7 @@
     <string name="tm_titulo">Contagem regressiva</string>
     <string name="tm_cancelar_atual">Cancelar a contagem atual</string>
     <string name="tm_timer_cancelado">Timer cancelado</string>
-    <string name="tm_titulo">Timer</string>
+    <string name="tm_titulo_timer">Timer</string>
     <string name="dl_um_minuto">A TV desliga em 1 minuto</string>
     <string name="dl_para_nao">Para não desligar: \"Ok Google, abrir %1$s\"</string>
     <string name="dl_cancelado">Pronto: a TV não vai mais desligar sozinha.</string>

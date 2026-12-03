@@ -37,7 +37,7 @@
     <string name="tm_titulo">Compte à rebours</string>
     <string name="tm_cancelar_atual">Annuler le compte à rebours en cours</string>
     <string name="tm_timer_cancelado">Minuteur annulé</string>
-    <string name="tm_titulo">Minuteur</string>
+    <string name="tm_titulo_timer">Minuteur</string>
     <string name="dl_um_minuto">La TV s’éteint dans 1 minute</string>
     <string name="dl_para_nao">Pour la garder allumée : « Ok Google, ouvre %1$s »</string>
     <string name="dl_cancelado">C’est fait : la TV ne s’éteindra plus toute seule.</string>

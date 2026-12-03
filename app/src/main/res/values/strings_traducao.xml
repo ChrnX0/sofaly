@@ -49,7 +49,7 @@
     <string name="tm_titulo">Countdown</string>
     <string name="tm_cancelar_atual">Cancel the current countdown</string>
     <string name="tm_timer_cancelado">Timer cancelled</string>
-    <string name="tm_titulo">Timer</string>
+    <string name="tm_titulo_timer">Timer</string>
     <string name="dl_um_minuto">The TV turns off in 1 minute</string>
     <string name="dl_para_nao">To keep it on: \"Ok Google, open %1$s\"</string>
     <string name="dl_cancelado">Done: the TV won\'t turn off by itself anymore.</string>
