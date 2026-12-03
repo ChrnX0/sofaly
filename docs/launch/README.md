@@ -314,7 +314,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 - **Text size.** Normal, Large or Larger, on every screen, tested so text never gets cut or overlaps. <sub>Home screen › Text size.</sub>
 - **Easy screen.** Big cards, fewer things on screen and the app's name spoken aloud. For people who find the remote hard. <sub>Settings › Home screen › Easy screen.</sub>
 - **Read aloud.** The TV says what's in focus, with navigation sounds so you know where you are. <sub>Home screen › More options.</sub>
-- **High contrast.** Text at a 7:1 contrast ratio and every screen readable by Android's screen reader. <sub>Follows the TV's accessibility settings.</sub>
+- **High contrast.** Text at a 7:1 contrast ratio and every screen readable by Android's screen reader. <sub>Settings › Home screen › Reading › High contrast.</sub>
 
 </details>
 
