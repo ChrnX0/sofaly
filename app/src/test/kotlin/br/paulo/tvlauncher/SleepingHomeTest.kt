@@ -23,6 +23,18 @@ class SleepingHomeTest {
         assertEquals(0, SleepingHome.girar(3, 1, 0))
     }
 
+    /** Caça r26: a faixa relê o "hoje/amanhã" do aniversário logo depois da meia-noite, não 15 min depois. */
+    @Test fun meiaNoite() {
+        val utc = java.util.TimeZone.getTimeZone("UTC")
+        val dia = 86_400_000L
+        val meiaNoite = 1_700_000_000_000L - 1_700_000_000_000L % dia
+        assertEquals(5 * 60_000L + 5_000L, SleepingHome.msAteMeiaNoite(meiaNoite + dia - 5 * 60_000L, utc))   // 23:55
+        assertEquals(dia + 5_000L, SleepingHome.msAteMeiaNoite(meiaNoite, utc))                             // 00:00 em ponto: a próxima
+        // No fuso da TV, não no UTC: 23:55 em São Paulo é 02:55 UTC.
+        val sp = java.util.TimeZone.getTimeZone("GMT-03:00")
+        assertEquals(5 * 60_000L, SleepingHome.msAteMeiaNoite(meiaNoite + dia + 3 * 3_600_000L - 5 * 60_000L, sp, folga = 0L))
+    }
+
     @Test fun tempoDeRodar() {
         assertEquals(30, SleepingHome.nextRotate(15))
         assertEquals(60, SleepingHome.nextRotate(30))

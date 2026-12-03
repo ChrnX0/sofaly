@@ -134,6 +134,17 @@ class SleepingHome(private val ctx: Context) {
             else -> Acao.FECHAR   // HOME, VOLTAR e as outras acordam a TV e devolvem a cruz
         }
 
+        /**
+         * Quanto falta até a próxima meia-noite do fuso, mais [folga] (a leitura cai já no dia novo). A faixa do Clássico
+         * relê aniversário, jogo e agenda nessa hora: o [ATUALIZAR_MS] de 15 min deixava "Ana faz anos amanhã" na tela até
+         * 00:15 do aniversário (caça r26). Pura (SleepingHomeTest).
+         */
+        fun msAteMeiaNoite(agora: Long, fuso: java.util.TimeZone = java.util.TimeZone.getDefault(), folga: Long = 5_000L): Long {
+            val z = fuso.toZoneId()
+            val meiaNoite = java.time.Instant.ofEpochMilli(agora).atZone(z).toLocalDate().plusDays(1).atStartOfDay(z).toInstant().toEpochMilli()
+            return meiaNoite - agora + folga
+        }
+
         /** Próxima linha da faixa, em carrossel (da última volta à primeira). Pura. */
         fun girar(atual: Int, passo: Int, total: Int): Int = if (total <= 0) 0 else ((atual + passo) % total + total) % total
     }
@@ -267,7 +278,8 @@ class SleepingHome(private val ctx: Context) {
             coluna.addView(faixa, lpFaixa); coluna.addView(meio, LinearLayout.LayoutParams(-1, 0, 1f)); coluna.addView(topo, lpTopo)
         }
         // O descanso "igual à ilha" (02/12/2026): um dos cinco jeitos no lugar da hora, do tempo e da faixa de baixo. As peças
-        // do Clássico continuam montadas (sem ir para a tela) para o preencher e as teclas seguirem iguais.
+        // do Clássico continuam montadas, mas fora da janela: o preencher para depois do tempo da ilha (não monta faixa, Sofy
+        // nem roda), as teclas ↑/↓ giram a ilha e os desenhos que andam do relógio só correm na janela (caça r26).
         val estiloIlha = SleepingLook.island(ctx)
         if (estiloIlha != SleepingLook.Island.CLASSIC) {
             val il = SleepingIslandLayout(ctx, estiloIlha, fina, leve, !semMovimento()).also { ilha = it }
@@ -290,7 +302,10 @@ class SleepingHome(private val ctx: Context) {
         ui.postDelayed(deslocar, DESLOCAR_MS)
         ui.postDelayed(atualizar, ATUALIZAR_MS)
         if (ilha != null) { ui.post(lerIlha); ui.postDelayed(girarIlha, BarraIlha.RODIZIO_MS) }
-        else if (nowPlaying(ctx)) ui.post(conferirTocando)
+        else {
+            if (nowPlaying(ctx)) ui.post(conferirTocando)
+            ui.postDelayed(virada, msAteMeiaNoite(System.currentTimeMillis()))
+        }
         if (fundoVivo is br.paulo.tvlauncher.home.FundoVivo) ui.postDelayed(ceuAnda, CEU_ANDA_MS)
         return raiz
     }
@@ -411,6 +426,9 @@ class SleepingHome(private val ctx: Context) {
             if (tempAgora != null && codigo != null) IconesClima.imagem(ctx, IconesClima.comFaseDaLua(IconesClima.chave(codigo, eDia, chovendo || fr?.tipo == DicasClima.TipoFrase.CHUVA_AGORA), lat)) else null,
             tempAgora?.let { "$it°" },
             entrada?.let { SleepingIsland.chanceDeChuva(it) }?.let { RainChance.texto(ctx, it) })
+        // Na ilha o resto (topo, faixa, relógio do Clássico) não vai para a tela: não monta linhas nem a Sofy e não liga a
+        // roda, que animava linhas fora da janela a cada 15 s (caça r26).
+        if (ilha != null) return
         if (tempAgora != null) {
             if (codigo != null) topoDireita.addView(IconesClima.imagem(ctx, IconesClima.comFaseDaLua(IconesClima.chave(codigo, eDia, chovendo || fr?.tipo == DicasClima.TipoFrase.CHUVA_AGORA), lat)),
                 LinearLayout.LayoutParams(dp(44), dp(44)))
@@ -669,6 +687,13 @@ class SleepingHome(private val ctx: Context) {
     // ------------------------------------------------------------------ nomes, troca e roda
 
     fun mover(passoFaixa: Int) {
+        // Na ilha, ↑/↓ passam a fila dela (antes giravam a faixa do Clássico, fora da tela: nada mudava) e o rodízio recomeça.
+        ilha?.let { il ->
+            il.girar(passoFaixa)
+            ui.removeCallbacks(girarIlha)
+            if (!solto) ui.postDelayed(girarIlha, BarraIlha.RODIZIO_MS)
+            return
+        }
         if (linhas.size < 2) return
         val antes = linhas[atual].view
         atual = girar(atual, passoFaixa, linhas.size)
@@ -733,21 +758,32 @@ class SleepingHome(private val ctx: Context) {
     val ilhaNaTela: SleepingIslandLayout? get() = ilha
 
     /** Lê a fila da ilha (fora da thread da tela) a cada [TOCANDO_MS]: campainha, despertador, lembrete, tocando... */
-    private val lerIlha = object : Runnable {
+    private val lerIlha: Runnable = object : Runnable {
         override fun run() {
             if (solto) return
             Fundo.rodar("descanso-ilha") {
                 val l = runCatching { SleepingIsland.ler(ctx) }.getOrNull()
-                if (l != null) ui.post { if (!solto) ilha?.fila(l) }
+                if (l != null) ui.post {
+                    // O que chegou fica os 6 s inteiros na tela: o rodízio recomeça dele.
+                    if (!solto && ilha?.fila(l) == true) { ui.removeCallbacks(girarIlha); ui.postDelayed(girarIlha, BarraIlha.RODIZIO_MS) }
+                }
             }
             ui.postDelayed(this, TOCANDO_MS)
         }
     }
 
-    /** O rodízio da ilha, no ritmo da HOME. */
-    private val girarIlha = object : Runnable {
+    /** A última campainha que a ilha já leu ([br.paulo.tvlauncher.network.CasaHA.campainhaEm]). */
+    private var campainhaLida = br.paulo.tvlauncher.network.CasaHA.campainhaEm
+
+    /**
+     * O rodízio da ilha, no ritmo da HOME. A cada passo confere se a campainha tocou (um campo em memória, sem custo): se
+     * tocou, lê a fila na hora em vez de esperar os 20 s da leitura (caça r26).
+     */
+    private val girarIlha: Runnable = object : Runnable {
         override fun run() {
             if (solto) return
+            val campainha = br.paulo.tvlauncher.network.CasaHA.campainhaEm
+            if (campainha != campainhaLida) { campainhaLida = campainha; ui.removeCallbacks(lerIlha); ui.post(lerIlha) }
             ilha?.girar()
             ui.postDelayed(this, BarraIlha.RODIZIO_MS)
         }
@@ -768,15 +804,29 @@ class SleepingHome(private val ctx: Context) {
 
     private val atualizar = object : Runnable {
         override fun run() {
-            Fundo.rodar("descanso-previsao") {
-                val f = try { Forecast.load(ctx) } catch (_: Exception) { null } ?: Forecast.recente()
-                val ag = lerAgenda()
-                val rs = lerResumos()
-                val c = lerCeu()
-                val rc = lerRecados()
-                ui.post { if (!solto) { agenda = ag; resumos = rs; ceu = c; recados = rc; preencher(f) } }
-            }
+            recarregar()
             ui.postDelayed(this, ATUALIZAR_MS)
+        }
+    }
+
+    /** Relê previsão, agenda, resumos (aniversário, jogo), céu e recados fora da thread da tela e repinta. */
+    private fun recarregar() {
+        Fundo.rodar("descanso-previsao") {
+            val f = try { Forecast.load(ctx) } catch (_: Exception) { null } ?: Forecast.recente()
+            val ag = lerAgenda()
+            val rs = lerResumos()
+            val c = lerCeu()
+            val rc = lerRecados()
+            ui.post { if (!solto) { agenda = ag; resumos = rs; ceu = c; recados = rc; preencher(f) } }
+        }
+    }
+
+    /** Na virada do dia o "hoje/amanhã" da faixa (aniversário, agenda) muda: relê na hora, sem esperar o [atualizar]. */
+    private val virada = object : Runnable {
+        override fun run() {
+            if (solto) return
+            recarregar()
+            ui.postDelayed(this, msAteMeiaNoite(System.currentTimeMillis()))
         }
     }
 
