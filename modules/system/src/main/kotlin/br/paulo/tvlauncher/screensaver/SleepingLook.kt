@@ -37,7 +37,8 @@ object SleepingLook {
     enum class Island { CLASSIC, CORNER, CENTER, CAPSULE, CARD_BELOW, CARD_BESIDE }
 
     fun clock(ctx: Context): Clock = ler(ctx, KEY_CLOCK, Clock.THIN)
-    fun island(ctx: Context): Island = ler(ctx, KEY_ISLAND, Island.CLASSIC)
+    /** Padrão: a Ilha no centro (AB2), desde 03/12/2026; o Clássico continua na lista para quem prefere o de antes. */
+    fun island(ctx: Context): Island = ler(ctx, KEY_ISLAND, Island.CENTER)
     fun card(ctx: Context): Card = ler(ctx, KEY_CARD, Card.LINE)
     fun place(ctx: Context): Place = ler(ctx, KEY_PLACE, Place.TOP_START)
     fun set(ctx: Context, chave: String, nome: String) = prefs(ctx).edit().putString(chave, nome).apply()
