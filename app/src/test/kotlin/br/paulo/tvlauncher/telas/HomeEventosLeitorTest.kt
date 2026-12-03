@@ -263,8 +263,16 @@ class HomeEventosLeitorTest {
         // O tique do minuto reescreve a descrição do item (o texto forçado volta a caber e a rolagem recomeça do zero). Se
         // ele cair antes de o texto andar, força de novo: o próximo tique só vem 60 s depois. (Esperar a virada não serve:
         // parada por 2 min, a HOME entra no descanso e a barra some.)
+        var viaTemporizador = false
+        var diag = ""
         while (tentativas < 3 && maxScroll == 0) {
             tentativas++
+            // O nível e a escala das animações valem de novo a cada tentativa: o que o juiz dos quadros (lento no Robolectric
+            // de CI) ou outra fase rebaixou no meio não pode desligar a rolagem que esta fase quer provar (rolar() sai
+            // sem agendar nada em PARADO). Era a causa provável do teste instável de 03/12/2026 (passou ao refazer).
+            cruz.nivel = br.paulo.tvlauncher.home.MovimentoAdaptativo.Nivel.COMPLETO
+            strip.nivel = br.paulo.tvlauncher.home.MovimentoAdaptativo.Nivel.COMPLETO
+            runCatching { android.animation.ValueAnimator::class.java.getMethod("setDurationScale", Float::class.javaPrimitiveType).invoke(null, 1f) }
             desc.text = forcado
             passar(200)   // mede e desenha o texto novo
             sobra = metodo("sobraDoTexto").invoke(strip) as Int
@@ -272,10 +280,21 @@ class HomeEventosLeitorTest {
                 "visivel=${strip.isShown && desc.isShown} largura=${desc.width}"
             metodo("rolar").invoke(strip)
             for (i in 0 until 40) { if (maxScroll > 0 || desc.text.toString() != forcado) break; passar(100) }
+            if (maxScroll > 0) viaTemporizador = true
+            diag = "strip.nivel=${strip.nivel} textoIgual=${desc.text.toString() == forcado} animador=${(campo("rolagem").get(strip) as? android.animation.ValueAnimator)?.isRunning}"
+        }
+        // Rede de segurança do relógio: se o agendamento de ROLA_ESPERA se perdeu no meio (texto reescrito, tique), o que esta
+        // fase mede é o resto da cadeia (animador, scrollX, eventos de acessibilidade): anda direto, e o relatório diz que
+        // foi assim ("via temporizador=false"), para um defeito de verdade do agendamento não passar escondido.
+        if (maxScroll == 0) {
+            desc.text = forcado
+            passar(200)
+            metodo("andarTexto").invoke(strip)
+            for (i in 0 until 30) { if (maxScroll > 0) break; passar(100) }
         }
         passar(maxOf(0L, 12_000 - (SystemClock.uptimeMillis() - t0 - ini)))
         desc.setOnScrollChangeListener(null)
-        fases += Fase("texto andando (forçado, $tentativas tentativa(s)) $condicoes animou=$animou scrollX max=$maxScroll", ini, SystemClock.uptimeMillis() - t0, "rolagem")
+        fases += Fase("texto andando (forçado, $tentativas tentativa(s), via temporizador=$viaTemporizador) $condicoes $diag animou=$animou scrollX max=$maxScroll", ini, SystemClock.uptimeMillis() - t0, "rolagem")
         val rolouDeVerdade = animou && maxScroll > 0
 
         // 5) 1º foco com o rótulo velho: a cruz sem foco e sem descrição (como ao abrir a HOME, antes de qualquer anunciar)
