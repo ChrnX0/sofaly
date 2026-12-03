@@ -333,7 +333,10 @@ class TvsActivity : Activity() {
                             Pareamento.seguir(Tvs.lista(this@TvsActivity), id, ip)?.let { Tvs.guardar(this@TvsActivity, it) }
                             // Caça 27/11: a salva com o mesmo id passa a ter o nome que a TV anuncia (não fica "TV").
                             Tvs.lista(this@TvsActivity).firstOrNull { id.isNotEmpty() && it.id == id }?.let { Tvs.renomear(this@TvsActivity, it, nome) }
-                            if (id.isEmpty() || Tvs.lista(this@TvsActivity).none { it.id == id }) achadas[ip] = nome.ifEmpty { ip } to id
+                            // A salva sem certificado que não seguiu o IP novo ainda entra aqui, para abrir com o PIN
+                            // (checklist 403, 03/12/2026; o desenhar filtra as já salvas com Pareamento.jaSalva).
+                            if (id.isEmpty() || Tvs.lista(this@TvsActivity).none { it.id == id && (it.ip == ip || it.fp.isNotEmpty()) })
+                                achadas[ip] = nome.ifEmpty { ip } to id
                             desenhar()
                         }
                     }

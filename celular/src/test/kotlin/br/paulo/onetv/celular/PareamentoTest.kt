@@ -180,6 +180,10 @@ class PareamentoTest {
         assertTrue("anúncio sem id: pelo IP", Pareamento.jaSalva(listOf(praia, sala), "192.168.1.50", ""))
         // Uma casa só e a salva sem id (pareada antes do id): o IP basta.
         assertTrue(Pareamento.jaSalva(listOf(Pareamento.Tv("Sala", "192.168.1.50")), "192.168.1.50", "12345678"))
+        // Checklist 403: mesmo id sem certificado fixado em outro IP não segue (seguir), então a do IP novo aparece.
+        val semFp = Pareamento.Tv("Sala", "192.168.1.50", id = "12345678")
+        assertFalse(Pareamento.jaSalva(listOf(semFp), "192.168.1.60", "12345678"))
+        assertTrue(Pareamento.jaSalva(listOf(semFp), "192.168.1.50", "12345678"))
     }
 
     @Test fun `volume do celular vira tecla da TV`() {

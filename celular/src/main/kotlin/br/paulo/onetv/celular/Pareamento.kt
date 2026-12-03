@@ -250,11 +250,13 @@ object Pareamento {
     /**
      * A TV anunciada no mDNS já está salva? Com id, pelo id; numa casa só, também a salva sem id no mesmo IP (pareada
      * antes de a TV mandar o id). Sem id no anúncio, pelo IP. Antes era só o IP, de qualquer casa, e a TV nova da rede
-     * sumia quando outra casa tinha uma TV naquele IP (caça 02/12/2026). Pura.
+     * sumia quando outra casa tinha uma TV naquele IP (caça 02/12/2026). A salva com o mesmo id mas SEM certificado
+     * fixado em outro IP não conta (checklist 403, 03/12/2026): ela não segue o IP novo ([seguir]), e a TV sumia da
+     * lista, sem como abrir com o PIN; agora aparece em "Achadas na rede". Pura.
      */
     fun jaSalva(salvas: List<Tv>, ip: String, id: String): Boolean {
         if (id.isEmpty()) return salvas.any { it.ip == ip }
-        if (salvas.any { it.id == id }) return true
+        if (salvas.any { it.id == id && (it.ip == ip || it.fp.isNotEmpty()) }) return true
         return casas(salvas).size <= 1 && salvas.any { it.id.isEmpty() && it.ip == ip }
     }
 

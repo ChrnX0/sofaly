@@ -28,7 +28,11 @@ class TvFalsa(porta: Int = Pareamento.PORTA_HTTPS) {
 
     val pedidos = CopyOnWriteArrayList<Pedido>()
     private val respostas = ConcurrentHashMap<String, Pair<Int, String>>()
+    /** Cabeçalhos a mais por caminho (Set-Cookie do /api/aparelho/entrar, checklist 406). */
+    private val extras = ConcurrentHashMap<String, Map<String, String>>()
     val fp: String
+    /** O certificado do https (o mesmo do fp): o WebView o entrega ao onReceivedSslError (checklist 406). */
+    val certificado: java.security.cert.X509Certificate
     private val servidor: SSLServerSocket
     private val threads = Executors.newCachedThreadPool()
 
@@ -45,6 +49,7 @@ class TvFalsa(porta: Int = Pareamento.PORTA_HTTPS) {
             setSignatureAlgorithm("SHA256WithRSAEncryption")
         }.generate(par.private)
         fp = Pareamento.impressao(cert.encoded)
+        certificado = cert
         val senha = "teste".toCharArray()
         val loja = KeyStore.getInstance("PKCS12").apply { load(null); setKeyEntry("tv", par.private, senha, arrayOf(cert)) }
         val kmf = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm()).apply { init(loja, senha) }
@@ -87,13 +92,17 @@ class TvFalsa(porta: Int = Pareamento.PORTA_HTTPS) {
         val (codigo, json) = respostas[caminho.substringBefore('?')] ?: (404 to """{"erro":"nao_achado"}""")
         val b = json.toByteArray()
         val saida = s.getOutputStream()
-        saida.write(("HTTP/1.1 $codigo X\r\nContent-Type: application/json\r\nContent-Length: ${b.size}\r\n" +
+        val mais = extras[caminho.substringBefore('?')].orEmpty().entries.joinToString("") { "${it.key}: ${it.value}\r\n" }
+        saida.write(("HTTP/1.1 $codigo X\r\nContent-Type: application/json\r\nContent-Length: ${b.size}\r\n" + mais +
             "Connection: close\r\n\r\n").toByteArray())
         saida.write(b); saida.flush()
     }
 
     /** Resposta combinada para um caminho (sem a consulta). */
-    fun responder(caminho: String, json: String, codigo: Int = 200) { respostas[caminho] = codigo to json }
+    fun responder(caminho: String, json: String, codigo: Int = 200, cabecalhos: Map<String, String> = emptyMap()) {
+        respostas[caminho] = codigo to json
+        extras[caminho] = cabecalhos
+    }
 
     fun parar() { runCatching { servidor.close() }; threads.shutdownNow() }
 
