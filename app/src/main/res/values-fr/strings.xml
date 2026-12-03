@@ -754,6 +754,11 @@
     <string name="pm_quadros">Suivre la cadence du film</string>
     <string name="pm_qualidade">Qualité</string>
     <string name="pv_sem_titulo">Pas de prévisions pour l’instant</string>
+    <string name="pv_sem_lugar_titulo">Dans quelle ville se trouve la TV ?</string>
+    <string name="pv_sem_lugar">Pour afficher les prévisions, la TV doit connaître sa ville. Elle ne sert qu\'à la météo.</string>
+    <string name="pv_escolher_cidade">Choisir la ville</string>
+    <string name="pv_cidade_dica">Nom de la ville</string>
+    <string name="pv_cidade_nao_achei">Ville introuvable. Essayez une ville plus grande à proximité.</string>
     <string name="bu_voz_grupo">Parler</string>
     <string name="bu_falar">Dites ce que vous cherchez</string>
     <string name="bu_falar_det">Plus rapide que de taper avec la télécommande</string>

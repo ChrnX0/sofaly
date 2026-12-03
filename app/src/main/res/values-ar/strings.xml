@@ -763,6 +763,11 @@
     <string name="pm_quadros">مطابقة معدل إطارات الفيلم</string>
     <string name="pm_qualidade">الجودة</string>
     <string name="pv_sem_titulo">لا توجد توقعات الآن</string>
+    <string name="pv_sem_lugar_titulo">في أي مدينة يوجد التلفزيون؟</string>
+    <string name="pv_sem_lugar">لعرض التوقعات، يحتاج التلفزيون إلى معرفة مدينته. تُستخدم للطقس فقط.</string>
+    <string name="pv_escolher_cidade">اختيار المدينة</string>
+    <string name="pv_cidade_dica">اسم المدينة</string>
+    <string name="pv_cidade_nao_achei">لم يتم العثور على هذه المدينة. جرّب مدينة أكبر قريبة.</string>
     <string name="bu_voz_grupo">تحدّث</string>
     <string name="bu_falar">قل ما تبحث عنه</string>
     <string name="bu_falar_det">أسرع من الكتابة بجهاز التحكم</string>

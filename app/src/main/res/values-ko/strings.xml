@@ -748,6 +748,11 @@
     <string name="pm_quadros">영화 프레임 속도에 맞추기</string>
     <string name="pm_qualidade">화질</string>
     <string name="pv_sem_titulo">지금은 예보가 없어요</string>
+    <string name="pv_sem_lugar_titulo">TV가 있는 도시는 어디인가요?</string>
+    <string name="pv_sem_lugar">예보를 보여 주려면 TV가 도시를 알아야 합니다. 날씨에만 사용됩니다.</string>
+    <string name="pv_escolher_cidade">도시 선택</string>
+    <string name="pv_cidade_dica">도시 이름</string>
+    <string name="pv_cidade_nao_achei">도시를 찾지 못했습니다. 가까운 더 큰 도시를 입력해 보세요.</string>
     <string name="bu_voz_grupo">말하기</string>
     <string name="bu_falar">찾는 것을 말해 보세요</string>
     <string name="bu_falar_det">리모컨으로 입력하는 것보다 빨라요</string>

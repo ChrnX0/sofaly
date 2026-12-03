@@ -796,6 +796,11 @@
     <string name="pm_quadros">Узгоджувати з частотою кадрів фільму</string>
     <string name="pm_qualidade">Якість</string>
     <string name="pv_sem_titulo">Зараз немає прогнозу</string>
+    <string name="pv_sem_lugar_titulo">У якому місті телевізор?</string>
+    <string name="pv_sem_lugar">Щоб показати прогноз, телевізор має знати своє місто. Воно використовується лише для погоди.</string>
+    <string name="pv_escolher_cidade">Вибрати місто</string>
+    <string name="pv_cidade_dica">Назва міста</string>
+    <string name="pv_cidade_nao_achei">Місто не знайдено. Спробуйте більше місто поруч.</string>
     <string name="bu_voz_grupo">Говоріть</string>
     <string name="bu_falar">Скажіть, що шукаєте</string>
     <string name="bu_falar_det">Швидше, ніж набирати пультом</string>

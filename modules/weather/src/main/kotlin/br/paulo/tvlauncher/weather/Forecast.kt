@@ -83,10 +83,19 @@ object Forecast {
     /** A última previsão buscada, se tiver menos de [CACHE_MS]. */
     fun recente(): ForecastData? = guardada?.takeIf { System.currentTimeMillis() - it.first < CACHE_MS }?.second
 
-    /** Busca na rede (fora da thread da tela). null = sem lugar ou sem rede. */
+    /**
+     * A última [load] parou por falta de lugar (nenhuma fonte disse onde a TV está), não por falta de rede. A tela de
+     * previsão usa para pedir a cidade em vez de mandar conferir a internet (Revisão na Sala, build da Play nova, 03/12/2026).
+     */
+    @Volatile var semLugar = false
+        private set
+
+    /** Busca na rede (fora da thread da tela). null = sem lugar ([semLugar]) ou sem rede. */
     fun load(ctx: Context): ForecastData? {
-        dadosDeTeste?.let { return parse(it, Localizacao.Ponto(-23.55, -46.63, "teste", "Bairro de exemplo"), 42) }
-        val ponto = Localizacao.atual(ctx) { Http.getText(it) } ?: return null
+        dadosDeTeste?.let { semLugar = false; return parse(it, Localizacao.Ponto(-23.55, -46.63, "teste", "Bairro de exemplo"), 42) }
+        val ponto = Localizacao.atual(ctx) { Http.getText(it) }
+        semLugar = ponto == null
+        if (ponto == null) return null
         val unidade = if (WeatherConfig.USAR_FAHRENHEIT) "&temperature_unit=fahrenheit" else ""
         val openMeteo = WeatherSource.kind(ctx) == WeatherSource.Kind.OPEN_METEO
         val j = if (!openMeteo) WeatherSource.forecast(ctx, ponto.lat, ponto.lon, desdeAgora = false) ?: return null else JSONObject(Http.getText(

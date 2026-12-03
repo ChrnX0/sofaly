@@ -751,6 +751,11 @@
     <string name="pm_quadros">फ़िल्म की फ़्रेम दर पर चलाएँ</string>
     <string name="pm_qualidade">क्वालिटी</string>
     <string name="pv_sem_titulo">अभी मौसम का पूर्वानुमान नहीं</string>
+    <string name="pv_sem_lugar_titulo">टीवी किस शहर में है?</string>
+    <string name="pv_sem_lugar">मौसम का पूर्वानुमान दिखाने के लिए टीवी को अपना शहर जानना होगा। इसका उपयोग केवल मौसम के लिए होता है।</string>
+    <string name="pv_escolher_cidade">शहर चुनें</string>
+    <string name="pv_cidade_dica">शहर का नाम</string>
+    <string name="pv_cidade_nao_achei">यह शहर नहीं मिला। पास का कोई बड़ा शहर आज़माएँ।</string>
     <string name="bu_voz_grupo">बोलें</string>
     <string name="bu_falar">बोलें आप क्या ढूंढ रहे हैं</string>
     <string name="bu_falar_det">रिमोट से टाइप करने से तेज़</string>
