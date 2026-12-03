@@ -124,6 +124,8 @@ object Gravacoes {
     }
 
     private fun iniciar(ctx: Context, i: Intent): Boolean = try {
+        // Na Play o serviço não está no manifesto (app/src/play): sem conta de TV ao vivo não há o que gravar.
+        if (!PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, BuildConfig.PLAY)) return false
         if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(i) else ctx.startService(i)
         true
     } catch (e: Exception) { Log.w(TAG, "não iniciei o serviço: $e"); false }
