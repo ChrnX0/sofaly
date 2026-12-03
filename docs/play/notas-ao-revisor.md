@@ -35,10 +35,10 @@ Dhizuku-compatible server components in the manifest).
 **5. Notification listener** — only to show "Now playing" (title and artwork of the media session) on the home screen.
 
 **6. Help from afar (family)**
-- Only actions **started by the person**: holding BACK 3 s sends a help request; once a day the TV asks "Let Ana know
-  you're fine?" and only the button sends it. Consent is given on the TV, with a physical remote key, and can be
-  withdrawn at any time. No location, no screen recording, no activity monitoring. (Automatic "TV not turned on"
-  alerts are not part of this app.)
+- The only action is a help request started by the person: holding BACK for 3 s. Consent is given on the TV, with a
+  physical remote key, and can be withdrawn at any time. Nothing is sent unless the person presses the button. No
+  location, no screen recording, no activity monitoring, and no automatic "TV not turned on" or daily check-in
+  messages in this build (`CUIDAR_FAMILIA=false` on Play).
 
 **7. AI assistants (MCP) and web panel** — the person's own Claude/ChatGPT can control the TV through a closed action
 catalog, over the person's own Tailscale account. Every action shows a notice on the TV. Shell commands from AI are
@@ -54,5 +54,10 @@ and pass "continue watching" between them; only commands travel, never video. "S
 app's OWN player audio over the home LAN (private IPs only, port 8097) to up to 4 phones while the user keeps it on;
 no MediaProjection, no other apps' audio. "Video message" accepts a ≤30 s video from family via the home's own link,
 only after the resident turns it on, and stores it on the TV only. No new Android permissions.
+
+**10. Access and plans** — The Basic plan is free and needs no account. Pro and Ultra are subscriptions sold only with
+Google Play Billing and add features; they are not on sale during the closed test. All core screens (home, rest screen,
+weather, settings, help request) work without a subscription or sign-in. (To confirm on the Sala TV: what the Play build
+shows without a subscription.)
 
 Test access: no account needed. To see the help-from-afar flow, open Settings › Care from afar.
