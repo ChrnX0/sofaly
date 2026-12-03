@@ -10,6 +10,7 @@ import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.TravaHome
+import br.paulo.tvlauncher.trocarIconeSofaly
 
 /**
  * O menu de cada mundo da cruz (22/11/2026, Paulo: "um menu de opções para os mundos... ordenar alfabeticamente ou por

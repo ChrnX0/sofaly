@@ -52,6 +52,12 @@ import br.paulo.tvlauncher.epLegivel
 import br.paulo.tvlauncher.mostrarCapaAtalho
 import br.paulo.tvlauncher.mostrarCapaDoApp
 import br.paulo.tvlauncher.subApp
+import br.paulo.tvlauncher.abrirCatalogo
+import br.paulo.tvlauncher.abrirPrevisao
+import br.paulo.tvlauncher.abrirTv
+import br.paulo.tvlauncher.icApp
+import br.paulo.tvlauncher.icCruz
+import br.paulo.tvlauncher.trocarIconeSofaly
 
 /** Movimento dos ícones da cruz (MovimentoAdaptativo). Saiu da MainActivity na refatoração de 21/11/2026. */
 

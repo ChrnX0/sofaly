@@ -1130,15 +1130,6 @@ class MainActivity : Activity() {
 
     internal var ultimaTemp: Int? = null   // a temperatura mostrada no topo (para a linha "Hoje" da previsao bater com ela)
 
-    /** Abre a tela da previsao (ver PrevisaoActivity.kt); leva a temperatura do topo para as duas telas baterem. */
-    internal fun abrirPrevisao() {
-        startActivity(Intent(this, PrevisaoActivity::class.java)
-            .putExtra(PrevisaoActivity.EXTRA_TEMP, ultimaTemp ?: Int.MIN_VALUE)
-            .putExtra(PrevisaoActivity.EXTRA_CHOVENDO, ultimoChovendo)
-            .putExtra(PrevisaoActivity.EXTRA_CODIGO, ultimoCodigo)
-            .putExtra(PrevisaoActivity.EXTRA_UMIDADE, br.paulo.tvlauncher.weather.SavedWeather.humidity(this)))
-    }
-
     /** ▲ que saiu da cruz para a barra (Ilha); se ele for SEGURADO, abre a Central em vez de ficar na barra. */
     private var ilhaCimaDaCruz = false
     private var ilhaCentralAberta = false
@@ -1289,35 +1280,6 @@ class MainActivity : Activity() {
     /** O que o NOSSO som toca agora (tipo "radio"/"podcast" -> título): a linha de baixo de Rádio/Podcasts na cruz diz. */
     internal var ouvindoCruz: Pair<String, String>? = null
 
-    /**
-     * "Diga o que quer ver": abre o Gemini, igual ao botão do microfone do controle.
-     *
-     * Por que pelo shell (medido na Sala, 10/11/2026): o microfone do controle manda a tecla ASSIST, e o Android abre a
-     * sessão do serviço de voz (katniss = Gemini). Já a Intent ACTION_ASSIST que um app consegue mandar cai em outra porta
-     * do mesmo app, a SearchActivityTrampoline, que é a tela do assistente ANTIGO. App comum não tem como abrir a sessão
-     * do serviço de voz; o shell (uid 2000) tem: injeta a mesma tecla do controle. Sem shell, cai no caminho antigo.
-     */
-    private fun abrirBuscaPorVoz() {
-        Fundo.rodar {
-            // A fila do shell pode estar ocupada; 5 s bastam para uma tecla.
-            val ok = GuardiaoShizuku.comando(this, "input keyevent KEYCODE_ASSIST", 5_000) != null
-            if (!ok) runOnUiThread { abrirAssistenteAntigo() }
-        }
-    }
-
-    /** Plano B sem shell: o assistente pela Intent pública (abre a tela antiga do Google, mas abre). */
-    private fun abrirAssistenteAntigo() {
-        val tentativas = listOf(
-            Intent(Intent.ACTION_ASSIST),
-            Intent("android.intent.action.VOICE_ASSIST"),
-            Intent("android.search.action.GLOBAL_SEARCH"),
-        )
-        for (i in tentativas) {
-            try { startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); return } catch (e: Exception) { }
-        }
-        AvisoTv.rapido(this, getString(R.string.home_busca_voz), getString(R.string.home_voz_indisponivel), 4)
-    }
-
     private fun aplicarTeste() {
         capa.visibility = if (TesteHome.capa) View.VISIBLE else View.GONE
         fundo?.visibility = if (TesteHome.fundo) View.VISIBLE else View.INVISIBLE
@@ -1354,24 +1316,6 @@ class MainActivity : Activity() {
     /** true até o 1º desenho do Continuar nesta abertura da HOME (ver desenharContinuar). */
     internal var focoInicialNaTv = true
 
-    /** A busca única roda no processo da HOME (só lê os caches). */
-    private fun abrirBusca() {
-        try { startActivity(Intent(this, BuscaActivity::class.java)) }
-        catch (e: Exception) { android.util.Log.w("TvLauncher.Busca", "não abriu: ${e.javaClass.simpleName}") }
-    }
-
-    /** Abre só um catálogo do player (Séries ou Filmes), no processo dele; o VOLTAR de lá cai de novo na HOME. */
-    internal fun abrirCatalogo(tela: Class<out Activity>) {
-        try { startActivity(Intent(this, tela)) }
-        catch (e: Exception) { android.util.Log.w("TvLauncher.Player", "não abriu ${tela.simpleName}: ${e.javaClass.simpleName}") }
-    }
-
-    /** Abre o player (processo próprio, ver PlayerActivity) no último canal assistido. */
-    internal fun abrirTv() {
-        try { startActivity(Intent(this, PlayerActivity::class.java)) }
-        catch (e: Exception) { android.util.Log.w("TvLauncher.Player", "não abriu o player: ${e.javaClass.simpleName}") }
-    }
-
     // ---------------------------------------------------------------- menu (segure OK em uma pilha)
 
     internal class Opcao(val rotulo: String, val acao: () -> Unit)
@@ -1399,71 +1343,19 @@ class MainActivity : Activity() {
     @Volatile internal var cruzInfantil = false
     /** A 1ª leitura do player chegou (sem ela a cruz montaria sem a TV e pularia de lugar logo depois). */
     internal var cruzContinuarLido = false
-    private val estiloCruz by lazy { LayoutHome.iconesCruz(this) }
+    internal val estiloCruz by lazy { LayoutHome.iconesCruz(this) }
     /** Um desenho por lugar (id): a mesma instância volta a cada atualização (HomeCruz só troca o que mudou). */
-    private val iconesCruz = HashMap<String, android.graphics.drawable.Drawable>()
+    internal val iconesCruz = HashMap<String, android.graphics.drawable.Drawable>()
     /** Cópia do ícone de um app para a cruz: um Drawable não pode estar em duas views (o card da grade usa o original). */
-    private val iconesAppCruz = java.util.WeakHashMap<Item, android.graphics.drawable.Drawable>()
+    internal val iconesAppCruz = java.util.WeakHashMap<Item, android.graphics.drawable.Drawable>()
 
     /** Os tipos com desenho trocado à mão (Trocar ícone): vencem o conjunto de Aparência. */
-    private val iconesTrocados by lazy { LayoutHome.iconesTrocados(this) }
-    internal fun icCruz(lugar: String, tipo: IconeCruz.Tipo) = iconesCruz.getOrPut(lugar) { IconeCruz(tipo, iconesTrocados[tipo] ?: estiloCruz) }
-
-    /**
-     * "Trocar ícone" de um item do Sofaly na cruz (21/11/2026): primeiro o quê (o item ou a categoria dele, quando são
-     * desenhos diferentes), depois o desenho, com a prévia de cada conjunto na própria linha. "Seguir o conjunto" apaga a
-     * troca. A HOME se refaz para todos os lugares com esse tipo mudarem juntos.
-     */
-    internal fun trocarIconeSofaly(tipo: IconeCruz.Tipo, nome: String, tipoCat: IconeCruz.Tipo?, nomeCat: String?) {
-        fun escolherDesenho(t: IconeCruz.Tipo, rotulo: String) {
-            val lado = (40 * resources.displayMetrics.density).toInt()
-            fun comDesenho(e: IconeCruz.Estilo, texto: String): CharSequence {
-                val d = IconeCruz(t, e).apply { setBounds(0, 0, lado * 6 / 5, lado) }
-                return android.text.SpannableString("\u00A0  $texto").apply {
-                    setSpan(android.text.style.ImageSpan(d, android.text.style.DynamicDrawableSpan.ALIGN_BOTTOM), 0, 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                }
-            }
-            val estilos = IconeCruz.Estilo.entries
-            val conjunto = LayoutHome.iconesCruz(this)
-            val nomes = listOf(comDesenho(conjunto, getString(R.string.cruz_icone_seguir, getString(LayoutHome.nomeIcones(conjunto))))) +
-                estilos.map { comDesenho(it, getString(LayoutHome.nomeIcones(it))) }
-            val atual = LayoutHome.iconeTrocado(this, t)
-            menuAberto = Estilo.lista(this, getString(R.string.cruz_icone_de, rotulo), nomes,
-                marcadas = listOf(if (atual == null) 0 else atual.ordinal + 1)) { i ->
-                val novo = if (i == 0) null else estilos[i - 1]
-                if (novo == atual) return@lista
-                LayoutHome.trocarIcone(this, t, novo)
-                recriar("icone")
-            }
-        }
-        if (tipoCat == null || nomeCat == null || tipoCat == tipo) { escolherDesenho(tipo, nome); return }
-        menuAberto = Estilo.lista(this, getString(R.string.wp_trocar_icone), listOf(nome, getString(R.string.cruz_icone_categoria, nomeCat))) { i ->
-            if (i == 0) escolherDesenho(tipo, nome) else escolherDesenho(tipoCat, nomeCat)
-        }
-    }
-    internal fun icApp(item: Item) = iconesAppCruz.getOrPut(item) {
-        iconeCruzApp[item.pacote]?.takeIf { it.first == estiloAppCruz }?.second?.let { android.graphics.drawable.BitmapDrawable(resources, it) }
-            ?: item.icone.constantState?.newDrawable(resources) ?: item.icone
-    }
+    internal val iconesTrocados by lazy { LayoutHome.iconesTrocados(this) }
 
     /** Como os apps aparecem na cruz (LayoutHome.IconeAppCruz), lido uma vez por abertura da HOME. */
     internal val estiloAppCruz by lazy { LayoutHome.iconeAppCruz(this) }
     /** Ícone de cada app no estilo da cruz, feito na fila dos apps (fora da tela): pacote -> (estilo, bitmap). */
     internal val iconeCruzApp = java.util.concurrent.ConcurrentHashMap<String, Pair<LayoutHome.IconeAppCruz, Bitmap>>()
-
-    /**
-     * Faz o ícone de [item] no estilo escolhido (roda na fila dos apps). Banner: a arte de TV em 16:9 com cantos
-     * arredondados, ou o ícone sobre a cor dele quando o app não tem banner. Redondo: o ícone num círculo. Solto: o
-     * traço do ícone sem fundo (sem traço legível, o redondo). Tamanho: o do ícone grande da cruz, em pixels da TV.
-     */
-    internal fun prepararIconeCruz(item: Item) {
-        if (cruz == null || iconeCruzApp[item.pacote]?.first == estiloAppCruz) return
-        // Ícone de pacote (ou trocado à mão): só o banner usa (vence a arte do app); HomeAppArt desenha (HOME passo 2).
-        val doPacote = if (estiloAppCruz == LayoutHome.IconeAppCruz.BANNER && item.pacote in iconeDePacote)
-            CustomIcons.icone(this, item.pacote, null) else null
-        val bmp = HomeAppArt.crossIcon(this, item, estiloAppCruz, capas[item.pacote], doPacote)
-        if (bmp != null) iconeCruzApp[item.pacote] = estiloAppCruz to bmp
-    }
 
     private fun montarCruz(raiz: FrameLayout) {
         val prefs = getSharedPreferences(PREFS_CRUZ, MODE_PRIVATE)
@@ -1758,32 +1650,6 @@ class MainActivity : Activity() {
     internal class DadosTodos(val sistema: Set<String>, val congelados: List<Item>)
     @Volatile internal var dadosTodos: DadosTodos? = null
     internal val bannersTodos = java.util.concurrent.ConcurrentHashMap<String, Drawable>()
-
-    /** Banner de TV de um item da barra única (mesmo cache de "Todos os apps"); null para os atalhos nossos. */
-    private fun bannerDaFaixa(item: br.paulo.tvlauncher.home.HomeCruz.Item, pronto: (Drawable?) -> Unit) {
-        val p = pacoteDoItem(item.id) ?: return pronto(null)
-        // 24/11/2026 (extensões, proposta B): ícone trocado à mão ou de um pacote de ícones vence o banner do app, como
-        // no resto da HOME. Ícone largo (pacotes feitos para TV, 16:9) vira o banner do card; quadrado fica no card com
-        // a placa de cor (null = o card mostra o ícone do item, que já vem do pacote).
-        val trocado = CustomIcons.escolha(this, p) != null ||
-            (PacoteIcones.escolhido(this).let { it.isNotEmpty() && !it.startsWith(PacoteIcones.EMBUTIDO) } && Planos.permite(this, Planos.Recurso.PLUGINS))
-        if (trocado) {
-            Fundo.rodar("FaixaBannerPacote") {
-                val d = runCatching { CustomIcons.icone(this, p, null) ?: PacoteIcones.icone(this, p, null) }.getOrNull()
-                val largo = d != null && d.intrinsicHeight > 0 && d.intrinsicWidth >= d.intrinsicHeight * 3 / 2
-                if (d != null) { ui.post { if (!isDestroyed) pronto(if (largo) d else null) }; return@rodar }
-                val b = runCatching { bannerTodos(p) }.getOrNull()
-                ui.post { if (!isDestroyed) pronto(b) }
-            }
-            return
-        }
-        bannersTodos[p]?.let { pronto(it); return }
-        Fundo.rodar("FaixaBanner") {
-            val d = runCatching { bannerTodos(p) }.getOrNull()
-            if (d != null) bannersTodos[p] = d
-            ui.post { if (!isDestroyed) pronto(d) }
-        }
-    }
 
     internal val hostTodos = object : AllAppsScreen.Host {
         override fun open(card: AllAppsScreen.Card) = when (card.kind) {
