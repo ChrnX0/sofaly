@@ -786,11 +786,11 @@ internal fun MainActivity.atualizarIlha() {
     aplicarIlha()
 }
 
-/** Ilha que cresce (como a Dynamic Island): por 5 s, embaixo da pílula, o que chegou e "▲ para abrir". */
+/** Ilha que cresce (como a Dynamic Island): por 5 s, embaixo da ilha, o que chegou (sem dica de teclas desde 01/12/2026). */
 internal fun MainActivity.crescerIlha(e: BarraIlha.Evento) {
     val abre = botaoDoEvento(e) != null
     // Sem nada para abrir e com o texto inteiro já na pílula, a 2ª pílula só repetia a 1ª (foto da Sala 24/11/2026:
-    // "Oftalmo Yoshi · 14:00" duas vezes). Ela fica para o texto cortado (…) e para o "▲ para abrir".
+    // "Oftalmo Yoshi · 14:00" duas vezes). Ela fica para o texto cortado (…) e para o evento que abre algo.
     if (!abre && !ilhaCortada(e.texto)) return
     crescerIlhaTexto(e.texto, e.atencao)
 }
