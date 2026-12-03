@@ -37,6 +37,7 @@ class CasaHaServidorTest {
     private val pedidos = CopyOnWriteArrayList<Pedido>()
     private var codigo = 200
     private lateinit var servidor: ServerSocket
+    private var instalouChaveiro = false
     private val foto = byteArrayOf(0xFF.toByte(), 0xD8.toByte(), 1, 2, 3, 4)
 
     private val estados = """[
@@ -48,6 +49,9 @@ class CasaHaServidorTest {
     ]"""
 
     @Before fun prepara() {
+        // O chaveiro de mentira é global na JVM: quem o instalou o tira no fim, senão o ServiceAccountsUnreadableTest
+        // (que depende de NÃO haver chaveiro) vê um erro de decifrar em vez de "Keystore fora do ar".
+        instalouChaveiro = java.security.Security.getProvider("AndroidKeyStore") == null
         ChaveiroDeTeste.instalar(); AppContext.app = ctx
         servidor = ServerSocket(0, 50, InetAddress.getLoopbackAddress())
         Thread {
@@ -84,7 +88,10 @@ class CasaHaServidorTest {
         assertNull(CasaHA.configurar(ctx, "http://127.0.0.1:${servidor.localPort}", token))
     }
 
-    @After fun limpa() { servidor.close(); CasaHA.esquecer(ctx) }
+    @After fun limpa() {
+        servidor.close(); CasaHA.esquecer(ctx)
+        if (instalouChaveiro) java.security.Security.removeProvider("AndroidKeyStore")
+    }
 
     @Test fun tokenFicaCifradoENaoVaiParaAsPreferencias() {
         assertTrue(CasaHA.configurado(ctx))
