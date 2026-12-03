@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
+<resources>
+    <string name="sh_ilha_clima">Weersverandering in de schermbeveiliging</string>
+    <string name="sh_ilha_clima_det">Meldt wanneer regen in de komende 3 uur begint of stopt.</string>
+    <string name="sh_ilha_contagem">Aftellen in de schermbeveiliging</string>
+    <string name="sh_ilha_contagem_det">In het laatste uur voor een afspraak of een gemarkeerd programma zie je hoe lang het nog duurt: ‘over 25 min’.</string>
+    <string name="sh_ilha_amanha">Afspraak van morgen in de schermbeveiliging</string>
+    <string name="sh_ilha_amanha_det">’s Avonds vanaf 18 uur zie je de eerste afspraak van morgen.</string>
+    <string name="sh_em_min">over %1$d min</string>
+    <string name="sh_chuva_as">Regen rond %1$s</string>
+    <string name="sh_chuva_para">Regen stopt rond %1$s</string>
+</resources>

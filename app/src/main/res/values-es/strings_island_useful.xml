@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
+<resources>
+    <string name="sh_ilha_clima">Cambios del tiempo en el descanso</string>
+    <string name="sh_ilha_clima_det">Avisa cuando la lluvia debería empezar o parar en las próximas 3 horas.</string>
+    <string name="sh_ilha_contagem">Cuenta atrás en el descanso</string>
+    <string name="sh_ilha_contagem_det">En la última hora antes de un evento o de un programa marcado, muestra cuánto falta: “en 25 min”.</string>
+    <string name="sh_ilha_amanha">Evento de mañana en el descanso</string>
+    <string name="sh_ilha_amanha_det">Por la noche, desde las 18 h, muestra el primer evento de la agenda de mañana.</string>
+    <string name="sh_em_min">en %1$d min</string>
+    <string name="sh_chuva_as">Lluvia hacia las %1$s</string>
+    <string name="sh_chuva_para">La lluvia para hacia las %1$s</string>
+</resources>
