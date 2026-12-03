@@ -216,6 +216,13 @@ class AuditoriaTelasTest {
             val lay = t.layout
             if (lay != null && t.maxLines > 0 && lay.height > t.height - t.compoundPaddingTop - t.compoundPaddingBottom + 2)
                 achados += "TEXTO CORTADO em ${rot(t)}: ${lay.lineCount} linha(s) não cabem em ${(t.height / dp).roundToInt()} dp"
+            // Palavra partida sem hífen (03/12/2026, alemão nos Planos: "B / ildschirmschoner"): palavra maior que a coluna
+            // quebra no meio sem marca. Com hifenização o Android desenha o hífen (getEndHyphenEdit != 0) e não conta.
+            if (lay != null) for (ln in 0 until lay.lineCount - 1) {
+                val e = lay.getLineEnd(ln); val tx = lay.text
+                if (e in 1 until tx.length && alfabetica(tx[e - 1]) && alfabetica(tx[e]) && lay.getEndHyphenEdit(ln) == 0)
+                    achados += "PALAVRA PARTIDA em ${rot(t)}: \"${tx.substring(maxOf(0, e - 12), e)}|${tx.substring(e, minOf(tx.length, e + 12))}\""
+            }
             if (tam < 14f) achados += "LETRA PEQUENA ${tam}sp em ${rot(t)} (mínimo 14 sp para ler a 3 m)"
             if (tam !in ESCALA) achados += "FORA DA ESCALA ${tam}sp em ${rot(t)} (escala: ${ESCALA.joinToString()})"
             if (r.left < 48 * dp || r.right > w - 48 * dp || r.top < 27 * dp || r.bottom > h - 27 * dp)
@@ -401,6 +408,10 @@ class AuditoriaTelasTest {
         /** As exceções de app/src/test/telas/padrao-excecoes.txt (uma regex por linha, com o motivo em comentário). */
         fun excecoes(): List<Regex> = File("src/test/telas/padrao-excecoes.txt").takeIf { it.exists() }?.readLines().orEmpty()
             .map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("#") }.map { Regex(it) }
+
+        /** Letra de escrita com espaço entre palavras (latim, cirílico, grego): em chinês, japonês e tailandês partir é normal. */
+        fun alfabetica(c: Char): Boolean = c.isLetter() && Character.UnicodeScript.of(c.code) in
+            setOf(Character.UnicodeScript.LATIN, Character.UnicodeScript.CYRILLIC, Character.UnicodeScript.GREEK)
 
         val REPROVAM = listOf("CONTRASTE ", "LETRA PEQUENA ", "FOCO INVISÍVEL ", "SEM NOME PARA O TALKBACK ", "TEXTO CORTADO ")
         /** Quantos focáveis de cada tela recebem o foco na medida (o resto da lista usa o mesmo desenho). */
