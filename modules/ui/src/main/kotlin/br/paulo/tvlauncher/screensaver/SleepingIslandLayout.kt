@@ -101,7 +101,7 @@ class SleepingIslandLayout(
     }
     private val cartaoPonto = View(ctx).apply { background = GradientDrawable().apply { shape = GradientDrawable.OVAL } }
     private val cartaoRotulo = TextView(ctx).apply {
-        tamanho(this, 18f); setTextColor(suave); typeface = Estilo.fonte(700); isAllCaps = true; letterSpacing = 0.06f; maxLines = 1
+        tamanho(this, 18f); setTextColor(suave); typeface = Estilo.fonte(700); maxLines = 1
     }
     private val cartaoTitulo = TextView(ctx).apply {
         tamanho(this, 24f); setTextColor(Estilo.TEXTO); typeface = Estilo.fonte(800); maxLines = 1; ellipsize = TextUtils.TruncateAt.END
