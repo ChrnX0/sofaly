@@ -9,7 +9,7 @@
     <string name="cast_nenhuma">未找到电视。请打开电视并连接到同一网络。</string>
     <string name="cast_enviando">正在发送到%1$s…</string>
     <string name="cast_tocando">正在%1$s上播放</string>
-    <string name="cast_falhou">无法发送到%1$s</string>
-    <string name="cast_identidade">%1$s与之前不是同一台设备，因此未发送任何内容。</string>
+    <string name="cast_falhou">无法发送到%1$s。它是否已开机并在同一网络？</string>
+    <string name="cast_identidade">%1$s与上次相比发生了变化。出于安全考虑，未发送任何内容。</string>
     <string name="cast_nao_da">此频道无法从这里投屏。</string>
 </resources>

@@ -9,7 +9,7 @@
     <string name="cast_nenhuma">Niciun televizor găsit. Pornește-l și conectează-l la aceeași rețea.</string>
     <string name="cast_enviando">Se trimite către %1$s…</string>
     <string name="cast_tocando">Se redă pe %1$s</string>
-    <string name="cast_falhou">Nu s-a putut trimite către %1$s</string>
-    <string name="cast_identidade">%1$s nu este același dispozitiv ca înainte, așa că nu s-a trimis nimic.</string>
+    <string name="cast_falhou">Nu s-a putut trimite către %1$s. Este pornit și în aceeași rețea?</string>
+    <string name="cast_identidade">%1$s s-a schimbat de data trecută. Din motive de siguranță, nu s-a trimis nimic.</string>
     <string name="cast_nao_da">Acest canal nu poate fi transmis de aici.</string>
 </resources>

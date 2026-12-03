@@ -9,7 +9,7 @@
     <string name="cast_nenhuma">Δεν βρέθηκε τηλεόραση. Ανάψτε την και συνδέστε την στο ίδιο δίκτυο.</string>
     <string name="cast_enviando">Αποστολή στο %1$s…</string>
     <string name="cast_tocando">Αναπαραγωγή στο %1$s</string>
-    <string name="cast_falhou">Δεν ήταν δυνατή η αποστολή στο %1$s</string>
-    <string name="cast_identidade">Το %1$s δεν είναι η ίδια συσκευή με πριν, γι\' αυτό δεν στάλθηκε τίποτα.</string>
+    <string name="cast_falhou">Δεν ήταν δυνατή η αποστολή στο %1$s. Είναι ανοιχτή και στο ίδιο δίκτυο;</string>
+    <string name="cast_identidade">Το %1$s άλλαξε από την τελευταία φορά. Για ασφάλεια, δεν στάλθηκε τίποτα.</string>
     <string name="cast_nao_da">Αυτό το κανάλι δεν μπορεί να αναμεταδοθεί από εδώ.</string>
 </resources>

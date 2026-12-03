@@ -9,7 +9,7 @@
     <string name="cast_nenhuma">Ingen tv hittades. Slå på den och anslut den till samma nätverk.</string>
     <string name="cast_enviando">Skickar till %1$s…</string>
     <string name="cast_tocando">Spelas på %1$s</string>
-    <string name="cast_falhou">Kunde inte skicka till %1$s</string>
-    <string name="cast_identidade">%1$s är inte samma enhet som förut, så inget skickades.</string>
+    <string name="cast_falhou">Kunde inte skicka till %1$s. Är den på och på samma nätverk?</string>
+    <string name="cast_identidade">%1$s har ändrats sedan sist. Av säkerhetsskäl skickades inget.</string>
     <string name="cast_nao_da">Den här kanalen kan inte castas härifrån.</string>
 </resources>

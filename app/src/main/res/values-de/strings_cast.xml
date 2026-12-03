@@ -9,7 +9,7 @@
     <string name="cast_nenhuma">Kein Fernseher gefunden. Schalte ihn ein und verbinde ihn mit demselben Netzwerk.</string>
     <string name="cast_enviando">Sende an %1$s…</string>
     <string name="cast_tocando">Wiedergabe auf %1$s</string>
-    <string name="cast_falhou">Senden an %1$s nicht möglich</string>
-    <string name="cast_identidade">%1$s ist nicht dasselbe Gerät wie zuvor, deshalb wurde nichts gesendet.</string>
+    <string name="cast_falhou">Senden an %1$s nicht möglich. Ist er eingeschaltet und im selben Netzwerk?</string>
+    <string name="cast_identidade">%1$s hat sich seit dem letzten Mal geändert. Aus Sicherheitsgründen wurde nichts gesendet.</string>
     <string name="cast_nao_da">Dieser Sender kann von hier aus nicht gestreamt werden.</string>
 </resources>

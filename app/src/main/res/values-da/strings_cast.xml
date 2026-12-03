@@ -9,7 +9,7 @@
     <string name="cast_nenhuma">Intet tv fundet. Tænd det, og forbind det til samme netværk.</string>
     <string name="cast_enviando">Sender til %1$s…</string>
     <string name="cast_tocando">Afspiller på %1$s</string>
-    <string name="cast_falhou">Kunne ikke sende til %1$s</string>
-    <string name="cast_identidade">%1$s er ikke den samme enhed som før, så intet blev sendt.</string>
+    <string name="cast_falhou">Kunne ikke sende til %1$s. Er det tændt og på samme netværk?</string>
+    <string name="cast_identidade">%1$s har ændret sig siden sidst. Af sikkerhedshensyn blev intet sendt.</string>
     <string name="cast_nao_da">Denne kanal kan ikke castes herfra.</string>
 </resources>

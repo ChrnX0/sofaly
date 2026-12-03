@@ -9,7 +9,7 @@
     <string name="cast_nenhuma">Телевизор не найден. Включите его и подключите к той же сети.</string>
     <string name="cast_enviando">Отправка на %1$s…</string>
     <string name="cast_tocando">Воспроизводится на %1$s</string>
-    <string name="cast_falhou">Не удалось отправить на %1$s</string>
-    <string name="cast_identidade">%1$s — не то устройство, что было раньше, поэтому ничего не отправлено.</string>
+    <string name="cast_falhou">Не удалось отправить на %1$s. Он включён и в той же сети?</string>
+    <string name="cast_identidade">%1$s изменился с прошлого раза. В целях безопасности ничего не отправлено.</string>
     <string name="cast_nao_da">Этот канал нельзя транслировать отсюда.</string>
 </resources>

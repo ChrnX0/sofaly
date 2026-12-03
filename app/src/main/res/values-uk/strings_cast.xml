@@ -9,7 +9,7 @@
     <string name="cast_nenhuma">Телевізор не знайдено. Увімкніть його й підключіть до тієї самої мережі.</string>
     <string name="cast_enviando">Надсилання на %1$s…</string>
     <string name="cast_tocando">Відтворюється на %1$s</string>
-    <string name="cast_falhou">Не вдалося надіслати на %1$s</string>
-    <string name="cast_identidade">%1$s — не той самий пристрій, що раніше, тому нічого не надіслано.</string>
+    <string name="cast_falhou">Не вдалося надіслати на %1$s. Він увімкнений і в тій самій мережі?</string>
+    <string name="cast_identidade">%1$s змінився з минулого разу. З міркувань безпеки нічого не надіслано.</string>
     <string name="cast_nao_da">Цей канал не можна транслювати звідси.</string>
 </resources>

@@ -9,7 +9,7 @@
     <string name="cast_nenhuma">Televisiota ei löytynyt. Kytke se päälle ja yhdistä samaan verkkoon.</string>
     <string name="cast_enviando">Lähetetään laitteeseen %1$s…</string>
     <string name="cast_tocando">Toistetaan laitteella %1$s</string>
-    <string name="cast_falhou">Lähetys laitteeseen %1$s epäonnistui</string>
-    <string name="cast_identidade">%1$s ei ole sama laite kuin aiemmin, joten mitään ei lähetetty.</string>
+    <string name="cast_falhou">Lähetys laitteeseen %1$s epäonnistui. Onko se päällä ja samassa verkossa?</string>
+    <string name="cast_identidade">%1$s on muuttunut edellisestä kerrasta. Turvallisuussyistä mitään ei lähetetty.</string>
     <string name="cast_nao_da">Tätä kanavaa ei voi suoratoistaa täältä.</string>
 </resources>

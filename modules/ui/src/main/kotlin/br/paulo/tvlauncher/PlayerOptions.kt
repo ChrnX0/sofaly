@@ -84,7 +84,7 @@ internal fun PlayerActivity.opcoes() {
 
 /** "Transmitir para a TV": para a transmissão em curso ou procura os aparelhos Cast e deixa escolher para onde mandar o canal. */
 internal fun PlayerActivity.transmitir(c: Canal) {
-    if (CastToTv.transmitindo) { CastToTv.parar(); mostrarAvisoBreve(getString(R.string.cast_parou)); return }
+    if (CastToTv.transmitindo) { CastToTv.parar(); voltarAoVivo(); mostrarAvisoBreve(getString(R.string.cast_parou)); return }   // o canal volta a tocar aqui
     val atualC = emCurso(c)
     val logo = c.logo.takeIf { it.startsWith("https://") }
     val plano = CastPlan.of(atualC.url, userAgent = c.agenteUsuario, live = true, title = c.nome, imageUrl = logo)
@@ -109,7 +109,7 @@ private fun PlayerActivity.enviarParaCast(d: CastDevice, job: CastSession.Job) {
             if (isFinishing || isDestroyed) return@runOnUiThread
             when {
                 st is CastSession.State.Playing && !tocou -> { tocou = true; mostrarAvisoBreve(getString(R.string.cast_tocando, d.name)) }
-                st is CastSession.State.Failed -> mostrarAvisoBreve(getString(if (identidadeMudou) R.string.cast_identidade else R.string.cast_falhou, d.name), 8_000)
+                st is CastSession.State.Failed -> { voltarAoVivo(); mostrarAvisoBreve(getString(if (identidadeMudou) R.string.cast_identidade else R.string.cast_falhou, d.name), 8_000) }
             }
         }
     }

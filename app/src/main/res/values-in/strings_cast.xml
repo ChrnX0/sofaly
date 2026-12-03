@@ -9,7 +9,7 @@
     <string name="cast_nenhuma">TV tidak ditemukan. Nyalakan dan sambungkan ke jaringan yang sama.</string>
     <string name="cast_enviando">Mengirim ke %1$s…</string>
     <string name="cast_tocando">Diputar di %1$s</string>
-    <string name="cast_falhou">Tidak dapat mengirim ke %1$s</string>
-    <string name="cast_identidade">%1$s bukan perangkat yang sama seperti sebelumnya, jadi tidak ada yang dikirim.</string>
+    <string name="cast_falhou">Tidak dapat mengirim ke %1$s. Apakah menyala dan di jaringan yang sama?</string>
+    <string name="cast_identidade">%1$s telah berubah sejak terakhir kali. Demi keamanan, tidak ada yang dikirim.</string>
     <string name="cast_nao_da">Saluran ini tidak dapat ditransmisikan dari sini.</string>
 </resources>

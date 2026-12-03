@@ -9,7 +9,7 @@
     <string name="cast_nenhuma">Nenhuma TV encontrada. Ligue-a e conecte na mesma rede.</string>
     <string name="cast_enviando">Enviando para %1$s…</string>
     <string name="cast_tocando">Tocando em %1$s</string>
-    <string name="cast_falhou">Não consegui enviar para %1$s</string>
-    <string name="cast_identidade">%1$s não é o mesmo aparelho de antes, então nada foi enviado.</string>
+    <string name="cast_falhou">Não consegui enviar para %1$s. Ela está ligada e na mesma rede?</string>
+    <string name="cast_identidade">%1$s mudou desde a última vez. Por segurança, nada foi enviado.</string>
     <string name="cast_nao_da">Este canal não pode ser transmitido daqui.</string>
 </resources>

@@ -9,7 +9,7 @@
     <string name="cast_nenhuma">ไม่พบทีวี เปิดทีวีและเชื่อมต่อกับเครือข่ายเดียวกัน</string>
     <string name="cast_enviando">กำลังส่งไปยัง %1$s…</string>
     <string name="cast_tocando">กำลังเล่นบน %1$s</string>
-    <string name="cast_falhou">ส่งไปยัง %1$s ไม่สำเร็จ</string>
-    <string name="cast_identidade">%1$s ไม่ใช่อุปกรณ์เดิม จึงไม่ได้ส่งอะไรไป</string>
+    <string name="cast_falhou">ส่งไปยัง %1$s ไม่สำเร็จ เปิดอยู่และอยู่ในเครือข่ายเดียวกันหรือไม่</string>
+    <string name="cast_identidade">%1$s เปลี่ยนไปจากครั้งก่อน เพื่อความปลอดภัย จึงไม่ได้ส่งอะไรไป</string>
     <string name="cast_nao_da">ช่องนี้แคสต์จากที่นี่ไม่ได้</string>
 </resources>
