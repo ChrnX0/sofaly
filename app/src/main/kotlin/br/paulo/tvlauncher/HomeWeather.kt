@@ -108,7 +108,12 @@ internal fun MainActivity.recalcularDiaNoite() {
     val p = pontoAtual
     val (lat, lon) = if (p != null) p.lat to p.lon else br.paulo.tvlauncher.weather.SavedWeather.place(this)
     val eDia = Astronomia.eDia(System.currentTimeMillis(), lat, lon, ultimoEDia ?: true)
-    if (eDia == ultimoEDia) return
+    if (eDia == ultimoEDia) {
+        // Mesma hora do dia, mas a chave "Fase da lua" pode ter mudado (ou a fase virou à meia-noite): o ícone da noite
+        // acompanha no próximo tique, sem esperar a próxima busca do clima (caça 03/12/2026). O atualizarEclipse aplica.
+        if (!eDia) iconeClima = ClimaFontes.iconeDoClima(ultimoCodigo, eDia, ultimoChovendo || ultimoChuvaAgora, lat)
+        return
+    }
     ultimoEDia = eDia
     iconeClima = ClimaFontes.iconeDoClima(ultimoCodigo, eDia, ultimoChovendo || ultimoChuvaAgora, lat)
     br.paulo.tvlauncher.weather.SavedWeather.rememberDay(this, eDia)   // o protetor e a previsão leem daqui
