@@ -110,4 +110,6 @@
     <string name="cfg_sec_tema">السمة والخلفية</string>
     <string name="cfg_sec_leitura">القراءة</string>
     <string name="cfg_sec_inicio">الشاشة الرئيسية</string>
+    <string name="cl_calibrar">معايرة الصورة</string>
+    <string name="cl_calibrar_det">أنماط اختبار: رمادي وأسود شبه تام وأبيض شبه تام، والحواف والألوان والخطوط</string>
 </resources>

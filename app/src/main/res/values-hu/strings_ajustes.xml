@@ -116,4 +116,6 @@
     <string name="cfg_sec_tema">Téma és háttér</string>
     <string name="cfg_sec_leitura">Olvasás</string>
     <string name="cfg_sec_inicio">Kezdőképernyő</string>
+    <string name="cl_calibrar">Képkalibráció</string>
+    <string name="cl_calibrar_det">Tesztminták: szürke, majdnem fekete és majdnem fehér, szélek, színek és vonalak</string>
 </resources>

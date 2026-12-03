@@ -116,4 +116,6 @@
     <string name="cfg_sec_tema">Chủ đề và nền</string>
     <string name="cfg_sec_leitura">Đọc</string>
     <string name="cfg_sec_inicio">Màn hình chính</string>
+    <string name="cl_calibrar">Hiệu chỉnh hình ảnh</string>
+    <string name="cl_calibrar_det">Mẫu thử: xám, gần đen và gần trắng, viền, màu sắc và đường kẻ</string>
 </resources>

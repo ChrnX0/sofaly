@@ -110,4 +110,6 @@
     <string name="cfg_sec_tema">テーマと背景</string>
     <string name="cfg_sec_leitura">読みやすさ</string>
     <string name="cfg_sec_inicio">ホーム画面</string>
+    <string name="cl_calibrar">画質キャリブレーション</string>
+    <string name="cl_calibrar_det">テストパターン：グレー、黒に近い色と白に近い色、端、色、線</string>
 </resources>

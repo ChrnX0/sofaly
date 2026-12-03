@@ -110,4 +110,6 @@
     <string name="cfg_sec_tema">Design und Hintergrund</string>
     <string name="cfg_sec_leitura">Lesen</string>
     <string name="cfg_sec_inicio">Startbildschirm</string>
+    <string name="cl_calibrar">Bildkalibrierung</string>
+    <string name="cl_calibrar_det">Testbilder: Grau, Fast-Schwarz und Fast-Weiß, Ränder, Farben und Linien</string>
 </resources>

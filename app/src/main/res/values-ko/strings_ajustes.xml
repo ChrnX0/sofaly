@@ -110,4 +110,6 @@
     <string name="cfg_sec_tema">테마 및 배경</string>
     <string name="cfg_sec_leitura">읽기</string>
     <string name="cfg_sec_inicio">홈 화면</string>
+    <string name="cl_calibrar">화면 보정</string>
+    <string name="cl_calibrar_det">테스트 패턴: 회색, 거의 검은색과 거의 흰색, 가장자리, 색상, 선</string>
 </resources>

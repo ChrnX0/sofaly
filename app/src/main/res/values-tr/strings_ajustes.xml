@@ -110,4 +110,6 @@
     <string name="cfg_sec_tema">Tema ve arka plan</string>
     <string name="cfg_sec_leitura">Okuma</string>
     <string name="cfg_sec_inicio">Ana ekran</string>
+    <string name="cl_calibrar">Görüntü kalibrasyonu</string>
+    <string name="cl_calibrar_det">Test desenleri: gri, siyaha yakın ve beyaza yakın tonlar, kenarlar, renkler ve çizgiler</string>
 </resources>

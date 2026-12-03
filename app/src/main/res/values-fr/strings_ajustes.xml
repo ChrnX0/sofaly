@@ -110,4 +110,6 @@
     <string name="cfg_sec_tema">Thème et fond</string>
     <string name="cfg_sec_leitura">Lecture</string>
     <string name="cfg_sec_inicio">Écran d’accueil</string>
+    <string name="cl_calibrar">Calibrage de l’image</string>
+    <string name="cl_calibrar_det">Mires de test : gris, quasi-noir et quasi-blanc, bords, couleurs et lignes</string>
 </resources>

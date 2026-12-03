@@ -110,4 +110,6 @@
     <string name="cfg_sec_tema">थीम और पृष्ठभूमि</string>
     <string name="cfg_sec_leitura">पढ़ना</string>
     <string name="cfg_sec_inicio">होम स्क्रीन</string>
+    <string name="cl_calibrar">तस्वीर कैलिब्रेशन</string>
+    <string name="cl_calibrar_det">टेस्ट पैटर्न: ग्रे, लगभग काला और लगभग सफ़ेद, किनारे, रंग और लाइनें</string>
 </resources>

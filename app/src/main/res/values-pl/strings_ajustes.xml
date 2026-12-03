@@ -110,4 +110,6 @@
     <string name="cfg_sec_tema">Motyw i tło</string>
     <string name="cfg_sec_leitura">Czytanie</string>
     <string name="cfg_sec_inicio">Ekran główny</string>
+    <string name="cl_calibrar">Kalibracja obrazu</string>
+    <string name="cl_calibrar_det">Wzorce testowe: szarość, prawie czerń i prawie biel, krawędzie, kolory i linie</string>
 </resources>

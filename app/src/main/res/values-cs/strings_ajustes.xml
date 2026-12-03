@@ -116,4 +116,6 @@
     <string name="cfg_sec_tema">Motiv a pozadí</string>
     <string name="cfg_sec_leitura">Čtení</string>
     <string name="cfg_sec_inicio">Domovská obrazovka</string>
+    <string name="cl_calibrar">Kalibrace obrazu</string>
+    <string name="cl_calibrar_det">Testovací obrazce: šedá, téměř černá a téměř bílá, okraje, barvy a čáry</string>
 </resources>

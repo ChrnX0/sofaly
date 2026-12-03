@@ -110,4 +110,6 @@
     <string name="cfg_sec_tema">Tema e sfondo</string>
     <string name="cfg_sec_leitura">Lettura</string>
     <string name="cfg_sec_inicio">Schermata Home</string>
+    <string name="cl_calibrar">Calibrazione dell’immagine</string>
+    <string name="cl_calibrar_det">Immagini di test: grigio, quasi nero e quasi bianco, bordi, colori e linee</string>
 </resources>
