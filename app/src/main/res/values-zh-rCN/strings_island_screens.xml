@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="isl_tocando_telas">在其他界面显示正在播放</string>
+    <string name="isl_tocando_telas_det">在列表界面的时间胶囊下方以小字显示正在播放的歌曲或电台。仅在播放时出现，且不会遮挡界面内容。</string>
+</resources>

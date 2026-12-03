@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="isl_tocando_telas">Зараз грає на інших екранах</string>
+    <string name="isl_tocando_telas_det">Показує пісню чи радіо, що грає, дрібним шрифтом під пігулкою з годинником на екранах списків. З\'являється лише під час відтворення і ніколи поверх вмісту.</string>
+</resources>

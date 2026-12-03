@@ -2,6 +2,10 @@
 <resources>
     <string name="ao_titulo">تنبيه الطقس · %s</string>
     <string name="ao_corpo">%1$s · %2$s، حتى %3$s</string>
+    <string name="ao_corpo_ate_dia">%1$s · %2$s، حتى %3$s</string>
+    <string name="ao_corpo_periodo">%1$s · %2$s، %3$s</string>
+    <string name="ao_corpo_desde">%1$s · %2$s، ابتداءً من %3$s</string>
+    <string name="ao_corpo_sem_fim">%1$s · %2$s، حتى إشعار آخر</string>
     <string name="ao_nivel_minor">إشعار</string>
     <string name="ao_nivel_moderate">تنبيه أصفر</string>
     <string name="ao_nivel_severe">تنبيه برتقالي</string>

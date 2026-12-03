@@ -2360,6 +2360,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"Trimite videoclipuri…",
 "Nenhum vídeo ainda.":"Niciun videoclip încă.",
 "esse vídeo não existe":"acel videoclip nu există",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"Pe TV, „Când TV-ul rămâne pe ecranul principal” este setat la „Ecranul principal se întunecă”, care nu arată fotografii sau videoclipuri. Ca să le vedeți, schimbați la „Protecție de ecran” în Setări › Ecran și energie.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 fișier(e) trimis(e)."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 va putea face pe televizor ce face adb."],
