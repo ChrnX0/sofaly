@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slk_ilha">Tampilan screensaver</string>
+    <string name="slk_ilha_det">Klasik, atau satu elemen pintar seperti pulau: jam, cuaca, dan yang penting sekarang</string>
+    <string name="slk_i_classic">Klasik</string>
+    <string name="slk_i_corner">Pulau di sudut</string>
+    <string name="slk_i_center">Pulau di tengah</string>
+    <string name="slk_i_capsule">Kapsul</string>
+    <string name="slk_i_card_below">Kartu di bawah jam</string>
+    <string name="slk_i_card_beside">Kartu di samping jam</string>
+</resources>

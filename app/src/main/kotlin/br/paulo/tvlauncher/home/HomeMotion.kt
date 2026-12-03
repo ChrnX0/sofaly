@@ -48,6 +48,10 @@ import br.paulo.tvlauncher.player.Programa
 import br.paulo.tvlauncher.player.Vod
 import br.paulo.tvlauncher.screensaver.PluginCartao
 import br.paulo.tvlauncher.screensaver.WallpaperPluginView
+import br.paulo.tvlauncher.epLegivel
+import br.paulo.tvlauncher.mostrarCapaAtalho
+import br.paulo.tvlauncher.mostrarCapaDoApp
+import br.paulo.tvlauncher.subApp
 
 /** Movimento dos ícones da cruz (MovimentoAdaptativo). Saiu da MainActivity na refatoração de 21/11/2026. */
 

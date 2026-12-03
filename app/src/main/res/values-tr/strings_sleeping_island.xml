@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slk_ilha">Ekran koruyucu görünümü</string>
+    <string name="slk_ilha_det">Klasik ya da ada gibi tek akıllı öğe: saat, hava durumu ve şu an önemli olan</string>
+    <string name="slk_i_classic">Klasik</string>
+    <string name="slk_i_corner">Köşede ada</string>
+    <string name="slk_i_center">Ortada ada</string>
+    <string name="slk_i_capsule">Kapsül</string>
+    <string name="slk_i_card_below">Saatin altında kart</string>
+    <string name="slk_i_card_beside">Saatin yanında kart</string>
+</resources>
