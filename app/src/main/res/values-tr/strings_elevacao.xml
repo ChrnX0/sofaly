@@ -67,6 +67,10 @@
     <string name="elv_aj_nada">“%1$s” için bir şey bulunamadı</string>
     <string name="elv_aj_nada_det">Başka bir kelime deneyin veya soldaki sekmelere bakın</string>
     <string name="elv_aj_sinonimos">yazi tipi,font,harf,metin,boyut,buyuk,kucuk;wifi,wi-fi,ag,internet,baglanti;ekran koruyucu,koruyucu,dinlenme;sifre,parola,pin,kod;ses,ses duzeyi,audio;saat,zaman;hava,hava durumu,tahmin,sicaklik;dil;cocuk,cocuklar,ebeveyn,ebeveyn denetimi;misafir,misafirler,ziyaret,konuk;guncelleme,guncelle,surum,yenilik;yedek,yedekleme,kopya,geri yukle;telefon,cep,akilli telefon;isik,lamba,ev;kapat,uyku,zamanlayici,enerji;kanal,kanallar,tv,canli;film,filmler,dizi,diziler;altyazi;alarm,calar saat;foto,fotograf,resim,arka plan,duvar kagidi</string>
+    <string name="elv_aj_kw_simples">basit,kolay,büyük kartlar,yaşlılar,büyükanne,büyükbaba,nine,dede</string>
+    <string name="elv_aj_kw_voz">konuşmak,konuşma,ses,sesli okuma,anlatıcı,ekran okuyucu,talkback,erişilebilirlik</string>
+    <string name="elv_aj_kw_placar">skor,sonuç,sonuçlar,futbol,spor,maç,lig</string>
+    <string name="elv_aj_kw_botoes">uygulama düğmesi,uygulama düğmeleri,kısayol,kısayollar,tuş,tuşlar,yeniden atama</string>
     <string name="elv_f_titulo">Dikkat gerekiyor</string>
     <string name="elv_f_canal_caiu_frase">Bu kanal şu anda gelmiyor</string>
     <string name="elv_f_canal_caiu_causa">Kanalın sağlayıcısı yayını durdurdu. Genelde kendiliğinden geri gelir.</string>

@@ -67,6 +67,10 @@
     <string name="elv_aj_nada">Tidak ada hasil untuk “%1$s”</string>
     <string name="elv_aj_nada_det">Coba kata lain atau lihat tab di sebelah kiri</string>
     <string name="elv_aj_sinonimos">font,huruf,teks,ukuran,besar,kecil;wifi,wi-fi,jaringan,internet,koneksi;screensaver,penghemat layar,istirahat;kata sandi,sandi,pin,kode;suara,volume,audio;jam,waktu;cuaca,prakiraan,suhu;bahasa;anak,anak-anak,orang tua,kontrol orang tua;tamu,kunjungan;pembaruan,update,versi,baru;cadangan,backup,salinan,pulihkan;ponsel,telepon,hp;lampu,cahaya,rumah;matikan,tidur,timer,daya;saluran,kanal,tv,langsung;film,serial;subtitle,teks film;alarm,bangun;foto,gambar,latar,wallpaper</string>
+    <string name="elv_aj_kw_simples">sederhana,mudah,kartu besar,lansia,nenek,kakek</string>
+    <string name="elv_aj_kw_voz">bicara,ucapan,suara,bacakan,baca keras,narator,pembaca layar,talkback,aksesibilitas</string>
+    <string name="elv_aj_kw_placar">skor,hasil,hasil pertandingan,sepak bola,olahraga,pertandingan,liga</string>
+    <string name="elv_aj_kw_botoes">tombol aplikasi,pintasan,tombol,petakan ulang</string>
     <string name="elv_f_titulo">Perlu perhatian</string>
     <string name="elv_f_canal_caiu_frase">Saluran ini sedang tidak masuk</string>
     <string name="elv_f_canal_caiu_causa">Penyedia saluran berhenti mengirim. Biasanya kembali sendiri.</string>

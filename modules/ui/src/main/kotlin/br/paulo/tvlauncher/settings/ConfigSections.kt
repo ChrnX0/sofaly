@@ -6,6 +6,7 @@ import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.Rtl
 import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
+import android.content.Context
 import android.text.TextUtils
 import android.view.View
 import android.widget.LinearLayout
@@ -42,7 +43,7 @@ internal fun ConfigLauncherActivity.montarConversas(aba: Int) {
         val fim = secoesDaAba.getOrNull(n + 1)?.let { conteudo.indexOfChild(it.second) } ?: conteudo.childCount
         if (conteudo.indexOfChild(cabeca) < 0 || fim < 0) continue
         val bloco = blocoDePilulas(getString(R.string.cfg_related_label), alvos.map { (a, t) ->
-            (if (a == aba) t else t + " · " + abas[a].titulo) to { irParaSecao(a, t) }
+            (if (a == aba) listOf(t) else listOf(t, abas[a].titulo)) to { irParaSecao(a, t) }
         })
         conteudo.addView(bloco, fim, LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(4); bottomMargin = dp(8) })
     }
@@ -51,20 +52,30 @@ internal fun ConfigLauncherActivity.montarConversas(aba: Int) {
 /** Aba com 3 grupos ou mais: o índice "Nesta página" logo abaixo da explicação. OK leva ao grupo. */
 internal fun ConfigLauncherActivity.montarIndice() {
     if (secoesDaAba.size < 3) return
-    val bloco = blocoDePilulas(getString(R.string.cfg_index_label), secoesDaAba.map { (t, cabeca) -> t to { focarSecao(cabeca) } })
+    val bloco = blocoDePilulas(getString(R.string.cfg_index_label), secoesDaAba.map { (t, cabeca) -> listOf(t) to { focarSecao(cabeca) } })
     conteudo.addView(bloco, 2, LinearLayout.LayoutParams(MATCH, WRAP).apply { bottomMargin = dp(8) })
 }
 
-internal fun ConfigLauncherActivity.blocoDePilulas(rotulo: String, itens: List<Pair<String, () -> Unit>>): LinearLayout = LinearLayout(this).apply {
+/**
+ * O nome que o nó de uma pílula de [blocoDePilulas] leva: o rótulo do bloco e as partes da pílula ("Conversa com:
+ * Confirmações, Avançado"). O "rótulo: valor" vem do recurso de cada língua (francês "Fonctionne avec : …", japonês e
+ * chinês com os dois-pontos largos), e o rótulo que já termina em dois-pontos (húngaro "Működik vele:") não ganha outro.
+ */
+fun nomeDaPilula(c: Context, rotulo: String, partes: List<String>): String =
+    c.getString(R.string.a11y_label_value, rotulo.trimEnd().trimEnd(':', '：').trimEnd(), partes.joinToString(", "))
+
+/** Um bloco "rótulo + pílulas"; cada pílula é uma lista de partes (o grupo e, se é de outra aba, o nome dela), com o OK. */
+internal fun ConfigLauncherActivity.blocoDePilulas(rotulo: String, itens: List<Pair<List<String>, () -> Unit>>): LinearLayout = LinearLayout(this).apply {
     orientation = LinearLayout.VERTICAL
     clipChildren = false; clipToPadding = false
     addView(Estilo.texto(context, Estilo.Papel.LEGENDA, rotulo).apply { setPaddingRelative(dp(8), 0, 0, dp(6)) })
     val linha = WrapRow(context, dp(10), dp(10)).apply { clipChildren = false; clipToPadding = false; setPaddingRelative(dp(4), 0, dp(4), 0) }
-    for ((texto, ir) in itens) linha.addView(Estilo.pilula(context).apply {
-        addView(Estilo.texto(context, Estilo.Papel.CORPO, texto).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END })
+    for ((partes, ir) in itens) linha.addView(Estilo.pilula(context).apply {
+        addView(Estilo.texto(context, Estilo.Papel.CORPO, partes.joinToString(" · ")).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END })
+        // Nome no nó da pílula, com o rótulo do bloco: só com o texto no filho o TalkBack não lia nada (árvore de
+        // acessibilidade da Sala, 03/12/2026; item 593 do checklist). As partes entram separadas por vírgula (o "·" não é lido solto).
+        contentDescription = nomeDaPilula(context, rotulo, partes)
         setOnClickListener { ir() }
-        // A pílula é que recebe o foco: sem nome, o leitor de tela e o MCP liam vazio (item 593 do checklist, 03/12/2026).
-        contentDescription = "$rotulo: $texto"
         val foco = onFocusChangeListener
         setOnFocusChangeListener { v, f -> foco?.onFocusChange(v, f); if (f) mostrarDica(noMenu = false) }
     })

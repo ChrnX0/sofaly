@@ -67,6 +67,10 @@
     <string name="elv_aj_nada">「%1$s」は見つかりませんでした</string>
     <string name="elv_aj_nada_det">別の言葉を試すか、左のタブを見てください</string>
     <string name="elv_aj_sinonimos">フォント,文字,テキスト,文字サイズ,大きく,小さく;wifi,wi-fi,ワイファイ,ネットワーク,インターネット,接続;スクリーンセーバー,セーバー,休止;パスワード,暗証番号,pin,コード;音,音量,オーディオ;時刻,時間,時計;天気,予報,気温;言語;子ども,子供,キッズ,ペアレンタル;来客,ゲスト,訪問;アップデート,更新,バージョン;バックアップ,コピー,復元;スマホ,電話,携帯;照明,ライト,家;オフ,スリープ,タイマー,電源;チャンネル,テレビ,tv,ライブ;映画,シリーズ,ドラマ;字幕;目覚まし,アラーム;写真,画像,壁紙,背景</string>
+    <string name="elv_aj_kw_simples">シンプル,かんたん,簡単,大きいカード,高齢者,おばあちゃん,おじいちゃん</string>
+    <string name="elv_aj_kw_voz">話す,音声,声,読み上げ,ナレーター,スクリーンリーダー,talkback,ユーザー補助</string>
+    <string name="elv_aj_kw_placar">スコア,結果,試合結果,サッカー,スポーツ,試合,リーグ</string>
+    <string name="elv_aj_kw_botoes">アプリボタン,ショートカット,キー,ボタン割り当て,リマップ</string>
     <string name="elv_f_titulo">確認が必要です</string>
     <string name="elv_f_canal_caiu_frase">このチャンネルは今受信できません</string>
     <string name="elv_f_canal_caiu_causa">チャンネルの配信元が送信を止めました。たいてい自然に戻ります。</string>

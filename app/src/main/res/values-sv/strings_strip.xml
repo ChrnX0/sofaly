@@ -7,7 +7,7 @@
     <string name="strip_desc_apps">Allt installerat</string>
     <string name="strip_desc_tools">Larm, väder och inställningar</string>
     <string name="strip_apps_count">%1$d appar</string>
-    <string name="st_desc">Världens beskrivning</string>
+    <string name="st_desc">Kategoribeskrivning</string>
     <string name="st_desc_fixa">Fast fras</string>
     <string name="st_desc_viva">Vad som går nu</string>
     <string name="st_formato">Kortets form</string>
@@ -38,7 +38,7 @@
     <string name="st_grade2">Rutnät med 2 rader</string>
     <string name="st_redondo">Rund</string>
     <string name="st_so_escolhido">Bara den valda</string>
-    <string name="wo_cards">Kortform i den här världen</string>
+    <string name="wo_cards">Kortform i den här kategorin</string>
     <string name="wo_cards_geral">Som Finjustering (%1$s)</string>
     <string name="st_telas">Skärmstil</string>
     <string name="st_telas_gaveta">Låda</string>
@@ -54,7 +54,7 @@
     <string name="st_personalidade">Kortikoner</string>
     <string name="st_pers_cor">Egen färg</string>
     <string name="st_pers_brilho">Färgsken</string>
-    <string name="st_anim_mundo">Världsanimation</string>
+    <string name="st_anim_mundo">Kategorins ikonrörelse</string>
     <string name="st_anim_cena">Liten scen</string>
     <string name="st_anim_luz">Ljusspår</string>
     <string name="st_anim_pulo">Studs och glöd</string>

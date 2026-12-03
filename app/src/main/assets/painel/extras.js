@@ -56,7 +56,7 @@ document.addEventListener('aba', (ev) => {
 });
 
 async function carregarExtras() {
-  await Promise.all([carregarChaves(), carregarCenas(), carregarLoja()]).catch((e) => mostrar($('statusExtras'), textoErro(e)));
+  await Promise.all([carregarChavesExtras(), carregarCenas(), carregarLoja(), carregarTurma()]).catch((e) => mostrar($('statusExtras'), textoErro(e)));
 }
 
 // ---------- chaves ----------
@@ -82,7 +82,7 @@ function linhaChave(chave, ligado, e) {
         ? await comPin('Mudar chave', NOMES_CHAVES[chave] || chave, caixa.checked ? 'Ligar' : 'Desligar', mudar)
         : await mudar();
       if (!r) { caixa.checked = !caixa.checked; pintar(); return; }   // cancelou
-      carregarChaves(r);
+      carregarChavesExtras(r);
       // Estudo do painel (PR 4): Desfazer na própria página. O mesmo caminho de volta (PIN se a chave pedir).
       if (typeof avisoDesfazer === 'function') avisoDesfazer(NOMES_CHAVES[chave] || chave, caixa.checked, () => { caixa.checked = !caixa.checked; caixa.dispatchEvent(new Event('change')); });
       if (typeof desenharAtalhos === 'function' && !rotulo.closest('#listaAtalhos')) desenharAtalhos();
@@ -99,8 +99,10 @@ function linhaChave(chave, ligado, e) {
  * Painel v3 (16/11/2026): cada chave aparece na página do mesmo assunto em que a TV a mostra (ExtrasAbas.kt, que o
  * servidor manda em "abas"): um cartão "Ligar e desligar" com data-chaves="APARENCIA" etc. As que não têm página
  * (sistema, rede, ou chave nova que a TV ainda não pôs em nenhuma aba) ficam em Avançado › Outros recursos.
+ * Nome próprio (03/12/2026): chamava carregarChaves, o mesmo da digital em chave.js, e a de chave.js (carregada depois)
+ * tomava o lugar: as chaves sumiam e o filtro noturno salvava 00:00-00:00. PanelScriptNamesTest recusa nome repetido.
  */
-async function carregarChaves(dados) {
+async function carregarChavesExtras(dados) {
   const e = dados || await chamar('GET', '/api/extras/estado');
   const abas = e.abas || {};
   const lugar = {};
@@ -135,11 +137,11 @@ async function carregarChaves(dados) {
 
 $('btnFiltroExtras').addEventListener('click', async () => {
   try {
-    await carregarChaves(await chamar('POST', '/api/extras/filtro', {
+    await carregarChavesExtras(await chamar('POST', '/api/extras/filtro', {
       inicio: minutos($('filtroInicio').value), fim: minutos($('filtroFim').value), forca: Number($('filtroForca').value),
     }));
-    mostrar($('statusExtras'), 'Filtro salvo.');
-  } catch (e) { mostrar($('statusExtras'), textoErro(e)); }
+    mostrar($('statusFiltro'), 'Filtro salvo.');   // no cartão do filtro (Tela e energia); #statusExtras fica em Avançado
+  } catch (e) { mostrar($('statusFiltro'), textoErro(e)); }
 });
 
 // ---------- tela ao vivo (H.264 cru em quadros [4 bytes de tamanho][NAL], ver VideoAoVivo.kt) ----------
@@ -559,6 +561,34 @@ $('btnAcordar').addEventListener('click', async () => {
   catch (e) { mostrar($('statusWol'), textoErro(e)); }
 });
 
+// ---------- sua turma do Discord (tela Jogos) ----------
+// O "Chamar a turma" da TV só aparece com o webhook de um canal guardado. A TV nunca devolve o webhook (o GET só diz se
+// existe): o campo fica sempre vazio e só vai no POST quando preenchido, para guardar o ID sem apagar o webhook de antes.
+
+function mostrarTurma(t) {
+  $('idTurma').value = t.servidor || '';
+  $('webhookTurma').value = '';
+  mostrar($('turmaWebhookEstado'), t.webhook ? 'Webhook guardado na TV (por segurança, ele não aparece aqui).'
+    : 'Sem webhook: o botão Chamar a turma não aparece na TV.');
+  $('btnTirarWebhookTurma').hidden = !t.webhook;
+}
+
+async function carregarTurma() { mostrarTurma(await chamar('GET', '/api/extras/turma')); }
+
+async function guardarTurma(corpo) {
+  try { mostrarTurma(await chamar('POST', '/api/extras/turma', corpo)); mostrar($('statusTurma'), 'Guardado na TV.'); }
+  catch (e) { mostrar($('statusTurma'), textoErro(e)); }
+}
+
+$('formTurma').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const corpo = { servidor: $('idTurma').value.trim() };
+  const webhook = $('webhookTurma').value.trim();
+  if (webhook) corpo.webhook = webhook;
+  guardarTurma(corpo);
+});
+$('btnTirarWebhookTurma').addEventListener('click', () => guardarTurma({ webhook: '' }));
+
 // ---------- testador de teclas e diário de DNS ----------
 
 // Uma leitura por vez (03/12/2026): cada clique começava outra volta de 1 s (2 cliques = 2 pedidos por segundo) e uma
@@ -572,7 +602,8 @@ $('btnTeclas').addEventListener('click', async () => {
   try {
     await chamar('POST', '/api/extras/teclas/armar');
     if (minha !== geracaoTeclas) return;
-    const saida = $('saidaExtras');
+    // Saída própria (Sala 03/12, item 400): na #saidaExtras, a volta de 1 s apagava o diário de DNS logo depois de aparecer.
+    const saida = $('saidaTeclas');
     mostrar(saida, 'Armado. Aperte os botões do controle...');
     const fim = Date.now() + 120000;
     const ler = async () => {
@@ -589,7 +620,7 @@ $('btnTeclas').addEventListener('click', async () => {
       if (Date.now() < fim && abaAberta('extras')) timerTeclas = setTimeout(ler, 1000);
     };
     ler();
-  } catch (e) { if (minha === geracaoTeclas) mostrar($('saidaExtras'), textoErro(e)); }
+  } catch (e) { if (minha === geracaoTeclas) mostrar($('saidaTeclas'), textoErro(e)); }
 });
 
 $('btnDiarioDns').addEventListener('click', async () => {
@@ -643,7 +674,7 @@ $('btnDormir').addEventListener('click', async () => {
   try {
     const r = await comPin('Hora de dormir', 'Salvar o horário, o teto do volume e os apps liberados', 'Salvar',
       () => chamar('POST', '/api/extras/dormir', corpo));
-    if (r) { carregarChaves(r); mostrar($('statusDormir'), 'Salvo.'); }
+    if (r) { carregarChavesExtras(r); mostrar($('statusDormir'), 'Salvo.'); }
   } catch (e) { mostrar($('statusDormir'), textoErro(e)); }
 });
 
@@ -757,7 +788,7 @@ $('btnWebhook').addEventListener('click', async () => {
 
 $('btnCaches').addEventListener('click', async () => {
   mostrar($('saidaManutencao'), 'Limpando (pode levar alguns segundos)...');
-  try { const r = await chamar('POST', '/api/extras/caches/limpar'); mostrar($('saidaManutencao'), r.resultado); carregarChaves(); }
+  try { const r = await chamar('POST', '/api/extras/caches/limpar'); mostrar($('saidaManutencao'), r.resultado); carregarChavesExtras(); }
   catch (e) { mostrar($('saidaManutencao'), textoErro(e)); }
 });
 

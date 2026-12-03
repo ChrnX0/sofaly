@@ -7,7 +7,7 @@
     <string name="strip_desc_apps">ทุกอย่างที่ติดตั้งไว้</string>
     <string name="strip_desc_tools">นาฬิกาปลุก สภาพอากาศ และการตั้งค่า</string>
     <string name="strip_apps_count">%1$d แอป</string>
-    <string name="st_desc">คำอธิบายโลก</string>
+    <string name="st_desc">คำอธิบายหมวดหมู่</string>
     <string name="st_desc_fixa">วลีคงที่</string>
     <string name="st_desc_viva">มีอะไรออกอากาศตอนนี้</string>
     <string name="st_formato">รูปทรงการ์ด</string>
@@ -38,9 +38,9 @@
     <string name="st_grade2">ตาราง 2 แถว</string>
     <string name="st_redondo">กลม</string>
     <string name="st_so_escolhido">เฉพาะที่เลือก</string>
-    <string name="wo_cards">รูปทรงการ์ดในโลกนี้</string>
+    <string name="wo_cards">รูปทรงการ์ดในหมวดหมู่นี้</string>
     <string name="wo_cards_geral">เหมือนกับปรับแต่ง (%1$s)</string>
-    <string name="st_anim_mundo">ภาพเคลื่อนไหวของโลก</string>
+    <string name="st_anim_mundo">การเคลื่อนไหวของไอคอนหมวดหมู่</string>
     <string name="st_anim_cena">ฉากเล็ก ๆ</string>
     <string name="st_anim_luz">เส้นแสง</string>
     <string name="st_anim_pulo">เด้งและเรืองแสง</string>

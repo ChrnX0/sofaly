@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
+<resources>
+    <string name="ds_secao">Προφύλαξη οθόνης</string>
+    <string name="ds_comecar">Έναρξη μετά από</string>
+    <string name="ds_comecar_det">Χωρίς πλήκτρο στο τηλεχειριστήριο για τόσο χρόνο, όλα φεύγουν από την αρχική εκτός από την ταπετσαρία και εμφανίζεται η προφύλαξη.</string>
+    <string name="ds_desligar_det">Από εκεί η ταπετσαρία σκουραίνει μέχρι να σβήσει η TV σε αυτόν τον χρόνο. Ο ήχος που παίζει μετράει ως χρήση (έως 3 ώρες)· ειδοποίηση 60 δ πριν.</string>
+</resources>

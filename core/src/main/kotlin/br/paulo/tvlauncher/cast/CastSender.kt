@@ -34,6 +34,9 @@ class CastSender(
 
     val state: CastSession.State get() = session.state
 
+    /** Por que o STOP não saiu (conexão já morta), para o diário do :ui. */
+    val stopError: String? get() = runner?.stopError
+
     fun start() {
         Thread({ run() }, "cast-send").apply { isDaemon = true; start() }
     }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
+<resources>
+    <string name="ds_secao">Pauseskærm</string>
+    <string name="ds_comecar">Start efter</string>
+    <string name="ds_comecar_det">Uden tastetryk på fjernbetjeningen så længe forsvinder alt på startskærmen undtagen baggrunden, og pauseskærmen kommer.</string>
+    <string name="ds_desligar_det">Derefter bliver baggrunden mørkere, indtil tv’et slukker ved denne tid. Lyd, der spiller, tæller som brug (op til 3 t); en advarsel vises 60 s før.</string>
+</resources>

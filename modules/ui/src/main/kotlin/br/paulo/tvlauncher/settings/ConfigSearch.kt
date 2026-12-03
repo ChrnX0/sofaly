@@ -114,7 +114,42 @@ internal fun ConfigLauncherActivity.indiceDosAjustes(): List<BuscaAjustes.Entrad
         try { aba.montar(LinearLayout(this)) } catch (e: Exception) { Log.w(TAG, "índice da aba $i: ${e.javaClass.simpleName}") }
     }
     indexando = -1
-    return indiceMontando.toList().also { indice = it; Log.i(TAG, "índice dos ajustes: ${it.size} linhas em ${System.currentTimeMillis() - t0} ms") }
+    val extras = palavrasDaBusca()
+    return indiceMontando.map { e -> extras[e.titulo]?.let { e.copy(palavras = it) } ?: e }
+        .also { indice = it; Log.i(TAG, "índice dos ajustes: ${it.size} linhas em ${System.currentTimeMillis() - t0} ms") }
+}
+
+/**
+ * Palavras extras de algumas linhas (Sala, 03/12/2026: "simples", "falar", "placar" e "Netflix" não achavam nada): o
+ * que a pessoa digita para chegar a uma linha cujo nome não tem essa palavra. A tabela liga o ajuste (pelo título que a
+ * tela mostra, o mesmo em todas as abas e no Extras) às palavras, que são recursos traduzidos (elv_aj_kw_*, separadas
+ * por vírgula). As marcas (elv_aj_kw_marcas) são iguais em toda língua.
+ */
+internal fun ConfigLauncherActivity.palavrasDaBusca(): Map<String, String> =
+    palavrasDaBuscaTabela().groupBy({ it.first }, { it.second }).mapValues { (_, v) -> v.joinToString(",") }
+
+/**
+ * A tabela de [palavrasDaBusca], uma ligação por item: (título da linha, palavras). Pública para o teste
+ * (ConfigBuscaResultadosTest.palavrasExtrasPresasNasLinhas) conferir que cada título ainda é o de uma linha do índice.
+ */
+fun ConfigLauncherActivity.palavrasDaBuscaTabela(): List<Pair<String, String>> {
+    fun extra(k: Extras.Chave) = Extras.titleAndDetail(Extras.label(this, k)).first
+    val simples = getString(R.string.elv_aj_kw_simples)
+    val voz = getString(R.string.elv_aj_kw_voz)
+    val placar = getString(R.string.elv_aj_kw_placar)
+    val marcas = getString(R.string.elv_aj_kw_marcas)
+    val tabela = listOf(
+        extra(Extras.Chave.MODO_SIMPLES) to "$simples,$voz",          // Tela fácil: cartões grandes e o nome falado
+        extra(Extras.Chave.LER_FOCO) to voz,
+        extra(Extras.Chave.TOCANDO_AGORA) to voz,                     // lê em voz alta o que está tocando
+        getString(R.string.aj_voz_titulo) to voz,                     // ajuda: "Ok Google" e a busca por voz
+        extra(Extras.Chave.CARTAO_PLACAR) to placar,                  // próximo jogo do seu time
+        getString(R.string.qrd_time) to placar,                       // "Meu time" pelo celular
+        getString(R.string.tec_titulo) to "${getString(R.string.elv_aj_kw_botoes)},$marcas",   // botão Netflix/YouTube do controle
+        getString(R.string.su_titulo) to marcas,                      // ao ligar a TV, abrir um app
+        getString(R.string.hos_apps) to marcas,                       // logins dos apps de streaming apagados na saída
+    )
+    return tabela.filter { it.first.isNotBlank() }
 }
 
 /** Abre a aba [aba] e põe o foco na linha [titulo] (rolando até ela). */

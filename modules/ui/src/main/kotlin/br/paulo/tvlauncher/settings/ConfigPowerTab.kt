@@ -5,6 +5,7 @@ import android.view.View
 import android.widget.LinearLayout
 import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
 import br.paulo.tvlauncher.alarm.AutoDesligar
+import br.paulo.tvlauncher.home.CruzOnda3
 import br.paulo.tvlauncher.alarm.SonsDeDormir
 import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.resources.R
@@ -21,6 +22,10 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
     // OK passa para a próxima opção da lista e grava na hora.
     val opcoes = listOf(60_000, 5 * 60_000, 10 * 60_000, 15 * 60_000, 30 * 60_000, Int.MAX_VALUE)
     fun rotuloTempo(ms: Int) = if (ms == Int.MAX_VALUE) getString(R.string.cfg_nunca) else getString(R.string.cfg_min, ms / 60_000)
+    // Bloco "Descanso de tela" (Paulo, 03/12/2026): parada na home, depois do 1º tempo somem os itens (fica o papel de
+    // parede) e entra a ilha do descanso; o papel de parede escurece até o 2º tempo, quando a TV desliga. Os dois tempos
+    // ficam juntos, um embaixo do outro.
+    secao(c, getString(R.string.ds_secao))
     lateinit var linhaDescanso: LinhaCfg
     linhaDescanso = linha(getString(R.string.cl_protetor), getString(R.string.cl_protetor_det),
         valor = rotuloTempo(TvOwner.screenTimeout(this))) {
@@ -30,18 +35,46 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
         if (TvOwner.setScreenTimeout(this, proximo)) linhaDescanso.valor(rotuloTempo(proximo))
         else linhaDescanso.detalhe(getString(R.string.cfg_nao_gravou_do))
     }
-    c.addView(linhaDescanso, lp())
     // Home que vai escurecendo (Paulo, 28/11/2026) ou o descanso de tela de antes. OK alterna e grava na hora.
     fun rotuloModo(dim: Boolean) = getString(if (dim) R.string.sh_modo_escurecer else R.string.sh_modo_descanso)
     lateinit var linhaModo: LinhaCfg
+    var mostrarTempo: (Boolean) -> Unit = {}
     lateinit var linhaFundo: LinhaCfg   // declarada aqui: o modo (abaixo) mostra ou esconde a linha do fundo
     linhaModo = linha(getString(R.string.sh_modo), getString(R.string.sh_modo_det),
         valor = rotuloModo(SettingsHost.homeDims(this))) {
         val novo = !SettingsHost.homeDims(this)
         SettingsHost.setHomeDims(this, novo); linhaModo.valor(rotuloModo(novo))
         linhaFundo.visibility = if (novo) View.GONE else View.VISIBLE
+        mostrarTempo(novo)
     }
     c.addView(linhaModo, lp())
+    // 1º tempo na home que escurece: o "Ocioso depois de" (CruzOnda3), que antes morava em Tela inicial.
+    fun rotuloComecar() = getString(R.string.rw_min, CruzOnda3.AMBIENTE_MINUTOS.getOrElse(Extras.numero(this, CruzOnda3.CHAVE_AMBIENTE_MIN, 1)) { 2 })
+    lateinit var linhaComecar: LinhaCfg
+    linhaComecar = linha(getString(R.string.ds_comecar), getString(R.string.ds_comecar_det), valor = rotuloComecar()) {
+        val n = CruzOnda3.AMBIENTE_MINUTOS.size
+        Extras.definirNumero(this, CruzOnda3.CHAVE_AMBIENTE_MIN, (Extras.numero(this, CruzOnda3.CHAVE_AMBIENTE_MIN, 1).coerceIn(0, n - 1) + 1) % n)
+        linhaComecar.valor(rotuloComecar())
+    }
+    c.addView(linhaComecar, lp())
+    // No descanso de tela do Android o 1º tempo é o do protetor.
+    c.addView(linhaDescanso, lp())
+    mostrarTempo = { dim ->
+        linhaComecar.visibility = if (dim) View.VISIBLE else View.GONE
+        linhaDescanso.visibility = if (dim) View.GONE else View.VISIBLE
+    }
+    mostrarTempo(SettingsHost.homeDims(this))
+    // Desligar sozinha (AutoDesligar): depois de X min sem ninguém apertar o controle, avisa por 60 s e apaga a TV.
+    fun rotuloDesligar(m: Int) = if (m == 0) getString(R.string.cfg_nunca) else if (m % 60 == 0) "${m / 60} h" else "$m min"
+    lateinit var linhaDesligar: LinhaCfg
+    linhaDesligar = linha(getString(R.string.cl_desligar), getString(R.string.ds_desligar_det),
+        valor = rotuloDesligar(AutoDesligar.minutos(this))) {
+        val o = AutoDesligar.OPCOES
+        val proximo = o[(o.indexOf(AutoDesligar.minutos(this)) + 1) % o.size]
+        AutoDesligar.definir(this, proximo)
+        linhaDesligar.valor(rotuloDesligar(proximo))
+    }
+    c.addView(linhaDesligar, lp())
     // Home que adormece (SleepingHome, 21/11/2026): a faixa de baixo roda sozinha (15 s, 30 s, 1 min ou desligado) e o
     // vidro atrás dela é opcional. Substituem as escolhas do protetor antigo (relógios, widgets, 14 liga/desliga).
     fun rotuloRodar(sg: Int) = when (sg) { 0 -> getString(R.string.sh_rodar_desl); 60 -> getString(R.string.sh_rodar_min); else -> getString(R.string.sh_rodar_s, sg) }
@@ -139,17 +172,6 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
     mostrarClassico(SleepingLook.island(this).name)
     // (11/11/2026) Saiu a linha "Estilo do protetor": o protetor é um só (o da Galeria) e o TEMA decide o fundo
     // (pintura na Galeria, wallpaper escuro no Escuro). O "clássico" escolhido por engano deixava o Escuro diferente.
-    // Desligar sozinha (AutoDesligar): depois de X min sem ninguém apertar o controle, avisa por 60 s e apaga a TV.
-    fun rotuloDesligar(m: Int) = if (m == 0) getString(R.string.cfg_nunca) else if (m % 60 == 0) "${m / 60} h" else "$m min"
-    lateinit var linhaDesligar: LinhaCfg
-    linhaDesligar = linha(getString(R.string.cl_desligar), getString(R.string.cl_desligar_det),
-        valor = rotuloDesligar(AutoDesligar.minutos(this))) {
-        val o = AutoDesligar.OPCOES
-        val proximo = o[(o.indexOf(AutoDesligar.minutos(this)) + 1) % o.size]
-        AutoDesligar.definir(this, proximo)
-        linhaDesligar.valor(rotuloDesligar(proximo))
-    }
-    c.addView(linhaDesligar, lp())
     // Sons para dormir: ruído gerado no aparelho que toca enquanto o timer de sono corre (o timer é o da voz/IA e do menu).
     fun rotuloSom(n: Int) = when (n) { 1 -> getString(R.string.cl_sono_branco); 2 -> getString(R.string.cl_sono_rosa); 3 -> getString(R.string.cl_sono_marrom); else -> getString(R.string.al_desligado) }
     lateinit var linhaSom: LinhaCfg

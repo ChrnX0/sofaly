@@ -7,7 +7,7 @@
     <string name="strip_desc_apps">Tutto ciò che è installato</string>
     <string name="strip_desc_tools">Sveglia, meteo e impostazioni</string>
     <string name="strip_apps_count">%1$d app</string>
-    <string name="st_desc">Descrizione del mondo</string>
+    <string name="st_desc">Descrizione della categoria</string>
     <string name="st_desc_fixa">Frase fissa</string>
     <string name="st_desc_viva">In onda ora</string>
     <string name="st_formato">Forma delle schede</string>
@@ -38,7 +38,7 @@
     <string name="st_grade2">Griglia a 2 righe</string>
     <string name="st_redondo">Rotondo</string>
     <string name="st_so_escolhido">Solo il selezionato</string>
-    <string name="wo_cards">Forma delle schede in questo mondo</string>
+    <string name="wo_cards">Forma delle schede in questa categoria</string>
     <string name="wo_cards_geral">Come Regolazione fine (%1$s)</string>
     <string name="st_telas">Stile delle schermate</string>
     <string name="st_telas_gaveta">Cassetto</string>
@@ -54,7 +54,7 @@
     <string name="st_personalidade">Icone delle schede</string>
     <string name="st_pers_cor">Colore proprio</string>
     <string name="st_pers_brilho">Bagliore di colore</string>
-    <string name="st_anim_mundo">Animazione del mondo</string>
+    <string name="st_anim_mundo">Animazione della categoria</string>
     <string name="st_anim_cena">Piccola scena</string>
     <string name="st_anim_luz">Scia di luce</string>
     <string name="st_anim_pulo">Salto e luce</string>

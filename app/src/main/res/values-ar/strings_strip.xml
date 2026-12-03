@@ -7,7 +7,7 @@
     <string name="strip_desc_apps">كل ما هو مثبّت</string>
     <string name="strip_desc_tools">منبّه وطقس وإعدادات</string>
     <string name="strip_apps_count">%1$d تطبيقًا</string>
-    <string name="st_desc">وصف العالم</string>
+    <string name="st_desc">وصف الفئة</string>
     <string name="st_desc_fixa">عبارة ثابتة</string>
     <string name="st_desc_viva">ما يُعرض الآن</string>
     <string name="st_formato">شكل البطاقات</string>
@@ -38,7 +38,7 @@
     <string name="st_grade2">شبكة من صفين</string>
     <string name="st_redondo">دائري</string>
     <string name="st_so_escolhido">المحدد فقط</string>
-    <string name="wo_cards">شكل البطاقات في هذا العالم</string>
+    <string name="wo_cards">شكل البطاقات في هذه الفئة</string>
     <string name="wo_cards_geral">مثل ضبط دقيق (%1$s)</string>
     <string name="st_telas">نمط الشاشات</string>
     <string name="st_telas_gaveta">درج</string>
@@ -54,7 +54,7 @@
     <string name="st_personalidade">أيقونات البطاقات</string>
     <string name="st_pers_cor">لون خاص</string>
     <string name="st_pers_brilho">توهج اللون</string>
-    <string name="st_anim_mundo">حركة أيقونة العالم</string>
+    <string name="st_anim_mundo">حركة أيقونة الفئة</string>
     <string name="st_anim_cena">مشهد صغير</string>
     <string name="st_anim_luz">خيط ضوء</string>
     <string name="st_anim_pulo">قفزة وتوهج</string>

@@ -541,6 +541,7 @@
                     <button type="submit">Salvar endereço</button>
                   </div>
                 </form>
+        <p id="statusClima" class="aviso" hidden></p>
       </div>
       <div id="cartaoModoSimples" class="cartao">
         <h2>Tela fácil</h2>
@@ -713,6 +714,7 @@
         <input id="cfgPinFamilia" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off"
                placeholder="PIN novo das crianças (6 a 12 números)" aria-label="PIN novo das crianças">
         <button type="button" class="botao-secundario" id="btnPinFamilia">Gravar PIN das crianças</button>
+        <p id="statusPinFamilia" class="aviso" hidden></p>
       </div>
       <div id="cartaoHoraDeDormir" class="cartao">
         <h2>Hora de dormir</h2>
@@ -876,6 +878,7 @@
         <p class="aviso">Filtro noturno: <input id="filtroInicio" type="time" aria-label="Início"> até <input id="filtroFim" type="time" aria-label="Fim">,
           força <input id="filtroForca" type="number" min="5" max="100" step="5" aria-label="Força"> %
           <button type="button" class="botao-secundario" id="btnFiltroExtras">Salvar</button></p>
+        <p id="statusFiltro" class="aviso" hidden></p>
       </div>
       <div id="cartaoFotosDoProtetorDeTela" class="cartao">
         <h2>Fotos do protetor de tela</h2>
@@ -1054,6 +1057,20 @@
         </form>
         <p id="statusWol" class="aviso" hidden></p>
       </div>
+      <!-- 03/12/2026: a TV manda colar aqui o webhook do "Chamar a turma" (tela Jogos); a TV nunca devolve o webhook -->
+      <div id="cartaoTurmaDiscord" class="cartao">
+        <h2>Sua turma do Discord</h2>
+        <p class="aviso">Na tela Jogos, a TV mostra quem está online no seu servidor. Para o botão Chamar a turma aparecer, cole aqui o webhook de um canal (no Discord: Editar canal › Integrações › Webhooks › Copiar URL).</p>
+        <form id="formTurma">
+          <input id="idTurma" type="text" inputmode="numeric" maxlength="20" placeholder="ID do servidor (só números)" aria-label="ID do servidor (só números)">
+          <input id="webhookTurma" type="url" inputmode="url" autocomplete="off" spellcheck="false" maxlength="300"
+                 placeholder="Webhook do canal (https://discord.com/api/webhooks/...)" aria-label="Webhook do canal (https://discord.com/api/webhooks/...)">
+          <button type="submit" class="botao-secundario">Guardar</button>
+          <button type="button" class="botao-secundario" id="btnTirarWebhookTurma" hidden>Tirar o webhook</button>
+        </form>
+        <p id="turmaWebhookEstado" class="aviso" hidden></p>
+        <p id="statusTurma" class="aviso" hidden></p>
+      </div>
     </section>
 
     <section id="abaRemoto" class="painel-aba pagina-ajustes" hidden>
@@ -1070,6 +1087,7 @@
         <input id="cfgPinNovo2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="new-password"
                placeholder="PIN novo de novo" aria-label="PIN novo de novo">
         <button type="button" class="botao-secundario" id="btnPinPainel">Trocar o PIN</button>
+        <p id="statusPinPainel" class="aviso" hidden></p>
       </div>
       <div id="cartaoOutrasPessoas" class="cartao">
         <h2>Acesso de outras pessoas</h2>
@@ -1634,6 +1652,7 @@
           <button type="button" class="botao-secundario" id="btnDiarioDns">Ver diário de DNS de hoje</button>
           <button type="button" class="botao-secundario" id="btnApagarDiario">Apagar diário</button>
         </div>
+        <pre id="saidaTeclas" class="saida-extras" hidden></pre>
         <pre id="saidaExtras" class="saida-extras" hidden></pre>
       </div>
     </section>
