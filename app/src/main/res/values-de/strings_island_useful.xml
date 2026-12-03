@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
+<resources>
+    <string name="sh_ilha_clima">Wetterwechsel im Bildschirmschoner</string>
+    <string name="sh_ilha_clima_det">Meldet, wann Regen in den nächsten 3 Stunden beginnen oder aufhören soll.</string>
+    <string name="sh_ilha_contagem">Countdown im Bildschirmschoner</string>
+    <string name="sh_ilha_contagem_det">In der letzten Stunde vor einem Termin oder einer gemerkten Sendung zeigt er die verbleibende Zeit: „in 25 Min.“.</string>
+    <string name="sh_ilha_amanha">Termin von morgen im Bildschirmschoner</string>
+    <string name="sh_ilha_amanha_det">Abends ab 18 Uhr zeigt er den ersten Termin im Kalender von morgen.</string>
+    <string name="sh_em_min">in %1$d Min.</string>
+    <string name="sh_chuva_as">Regen gegen %1$s</string>
+    <string name="sh_chuva_para">Regen hört gegen %1$s auf</string>
+</resources>

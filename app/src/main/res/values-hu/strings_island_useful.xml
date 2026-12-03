@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
+<resources>
+    <string name="sh_ilha_clima">Időjárás-változás a képernyővédőn</string>
+    <string name="sh_ilha_clima_det">Jelzi, mikor kezd el vagy áll el az eső a következő 3 órában.</string>
+    <string name="sh_ilha_contagem">Visszaszámlálás a képernyővédőn</string>
+    <string name="sh_ilha_contagem_det">Egy esemény vagy megjelölt műsor előtti utolsó órában mutatja, mennyi van hátra: „25 perc múlva”.</string>
+    <string name="sh_ilha_amanha">Holnapi esemény a képernyővédőn</string>
+    <string name="sh_ilha_amanha_det">Este 18 órától a holnapi naptár első eseményét mutatja.</string>
+    <string name="sh_em_min">%1$d perc múlva</string>
+    <string name="sh_chuva_as">Eső %1$s körül</string>
+    <string name="sh_chuva_para">Az eső %1$s körül eláll</string>
+</resources>

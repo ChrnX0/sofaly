@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
+<resources>
+    <string name="sh_ilha_clima">Vejrskift i pauseskærmen</string>
+    <string name="sh_ilha_clima_det">Fortæller, hvornår regnen ventes at starte eller stoppe inden for 3 timer.</string>
+    <string name="sh_ilha_contagem">Nedtælling i pauseskærmen</string>
+    <string name="sh_ilha_contagem_det">I den sidste time før en aftale eller et markeret program vises, hvor lang tid der er tilbage: “om 25 min”.</string>
+    <string name="sh_ilha_amanha">Morgendagens aftale i pauseskærmen</string>
+    <string name="sh_ilha_amanha_det">Om aftenen, fra kl. 18, vises den første aftale i morgendagens kalender.</string>
+    <string name="sh_em_min">om %1$d min</string>
+    <string name="sh_chuva_as">Regn omkring %1$s</string>
+    <string name="sh_chuva_para">Regnen stopper omkring %1$s</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
+<resources>
+    <string name="sh_ilha_clima">Změna počasí ve spořiči</string>
+    <string name="sh_ilha_clima_det">Upozorní, kdy má během 3 hodin začít nebo přestat pršet.</string>
+    <string name="sh_ilha_contagem">Odpočet ve spořiči</string>
+    <string name="sh_ilha_contagem_det">V poslední hodině před událostí nebo označeným pořadem ukáže, kolik zbývá: „za 25 min“.</string>
+    <string name="sh_ilha_amanha">Zítřejší událost ve spořiči</string>
+    <string name="sh_ilha_amanha_det">Večer od 18:00 ukáže první událost zítřejšího kalendáře.</string>
+    <string name="sh_em_min">za %1$d min</string>
+    <string name="sh_chuva_as">Déšť kolem %1$s</string>
+    <string name="sh_chuva_para">Déšť ustane kolem %1$s</string>
+</resources>

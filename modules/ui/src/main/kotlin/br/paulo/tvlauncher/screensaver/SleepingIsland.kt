@@ -47,16 +47,32 @@ object SleepingIsland {
         // agora no descanso", SleepingHome.nowPlaying), que antes só valia no Clássico (caça r29).
         val midia = if (!comMidia) null
             else runCatching { TocandoAgoraTv.paraDescanso(ctx, exigeChave = !SleepingHome.nowPlaying(ctx)) }.getOrNull()
+        // As 3 propostas da ilha útil (03/12/2026), só no descanso e cada uma com a sua chave (desligadas por padrão).
+        fun opcao(k: String) = idle && runCatching { SleepingHome.islandOption(ctx, k) }.getOrDefault(false)
+        val contagem = opcao(SleepingHome.KEY_ISLAND_COUNTDOWN)
+        val emMin = { faltaMs: Long, inicio: Long ->
+            emQuanto(faltaMs)?.takeIf { contagem }?.let { ctx.getString(R.string.sh_em_min, it) } ?: hm(inicio) }
+        val clima = if (!opcao(SleepingHome.KEY_ISLAND_WEATHER)) null else runCatching {
+            val f = br.paulo.tvlauncher.weather.Forecast.recente() ?: return@runCatching null
+            val topo = br.paulo.tvlauncher.weather.Forecast.topo(ctx)
+            val e = f.entrada(topo.temp ?: Math.round(f.temp).toInt(), topo.chovendo)
+            climaMudando(e)?.let { fr -> textoClima(ctx, fr) }
+        }.getOrNull()
+        val amanhaAgenda = if (visita || !opcao(SleepingHome.KEY_ISLAND_TOMORROW)) null else runCatching {
+            val (de, ate) = amanha(agora) ?: return@runCatching null
+            Agenda.eventosDaTv(ctx, de, ate).filter { !it.diaInteiro && it.inicio >= de }.minByOrNull { it.inicio }
+                ?.let { "${ctx.getString(R.string.pr_amanha)} · ${it.titulo} · ${hm(it.inicio)}" }
+        }.getOrNull()
         val estado = BarraIlha.Estado(
             campainha = campainhaEm?.let { "${ctx.getString(R.string.casa_campainha)} · ${hm(it)}" },
             campainhaHaMs = campainhaEm?.let { agora - it },
             alarme = alarme?.let { (a, ms) -> "${a.nome.ifBlank { ctx.getString(R.string.lbl_despertador) }} · ${quando(ctx, agora, ms)}" },
             alarmeFaltaMs = alarme?.let { it.second - agora },
-            lembrete = lembrete?.let { "${it.titulo} · ${hm(it.inicio)}" },
+            lembrete = lembrete?.let { "${it.titulo} · ${emMin(it.inicio - agora, it.inicio)}" },
             lembreteFaltaMs = lembrete?.let { it.inicio - agora },
             tocandoTitulo = midia?.let { tituloTocando(it.titulo, it.subtitulo) },
             tocando = midia?.tocando == true,
-            agenda = agenda?.let { "${it.titulo} · ${hm(it.inicio)}" },
+            agenda = agenda?.let { "${it.titulo} · ${emMin(it.inicio - agora, it.inicio)}" },
             agendaFaltaMs = agenda?.let { it.inicio - agora },
             aniversario = runCatching { Aniversarios.textos(ctx, agora) }.getOrNull()
                 ?.let { aniversario(ctx.getString(R.string.an_rotulo), it) },
@@ -75,6 +91,8 @@ object SleepingIsland {
             }.getOrNull(),
             resumo = runCatching { resumo(ctx, agora, idle) }.getOrNull(),
             amanha = runCatching { br.paulo.tvlauncher.weather.TomorrowLine.ler(ctx, agora) }.getOrNull(),
+            clima = clima,
+            amanhaAgenda = amanhaAgenda,
         )
         return Leitura(estado)
     }
@@ -122,6 +140,43 @@ object SleepingIsland {
     fun chanceDeChuva(e: br.paulo.tvlauncher.DicasClima.Entrada): Int? {
         val m = br.paulo.tvlauncher.DicasClima.proximas(e).maxOfOrNull { it.chance } ?: return null
         return if (e.chovendo || m >= br.paulo.tvlauncher.DicasClima.SECO) m else null
+    }
+
+    /** Até quanto tempo antes a ilha conta "em N min" (Blinkit/Live Activities: a contagem só na última hora). */
+    const val CONTAGEM_MS = 60 * 60_000L
+    /** Até quantas horas à frente a ilha avisa que a chuva começa ou para. */
+    const val CLIMA_HORAS = 3
+
+    /** Minutos que faltam (arredondados para cima) quando faltam de 1 s a [CONTAGEM_MS]; null fora disso. Pura (SleepingIslandTest). */
+    fun emQuanto(faltaMs: Long): Int? = if (faltaMs in 1..CONTAGEM_MS) ((faltaMs + 59_999) / 60_000).toInt() else null
+
+    /**
+     * O tempo que muda nas próximas [ate] horas: chovendo agora, a hora em que para ([DicasClima.TipoFrase.PARA_AS]); seco,
+     * a hora em que a chuva anunciada chega ([DicasClima.TipoFrase.CHUVA_AS], a mesma regra de todas as telas,
+     * [DicasClima.chuvaAnunciada]). Sem mudança: null (a ilha não fala do tempo parado). Pura (SleepingIslandTest).
+     */
+    fun climaMudando(e: br.paulo.tvlauncher.DicasClima.Entrada, ate: Int = CLIMA_HORAS): br.paulo.tvlauncher.DicasClima.Frase? {
+        val j = br.paulo.tvlauncher.DicasClima.proximas(e)
+        if (e.chovendo) {
+            val i = j.indexOfFirst { it.chance < br.paulo.tvlauncher.DicasClima.SECO }
+            return if (i in 1..ate) br.paulo.tvlauncher.DicasClima.Frase(br.paulo.tvlauncher.DicasClima.TipoFrase.PARA_AS, j[i].hora) else null
+        }
+        val (i, chance) = br.paulo.tvlauncher.DicasClima.chuvaAnunciada(e) ?: return null
+        return if (i in 1..ate) br.paulo.tvlauncher.DicasClima.Frase(br.paulo.tvlauncher.DicasClima.TipoFrase.CHUVA_AS, j[i].hora, chance) else null
+    }
+
+    private fun textoClima(ctx: Context, f: br.paulo.tvlauncher.DicasClima.Frase): String {
+        val h = br.paulo.tvlauncher.weather.ForecastText.hora(ctx, f.a)
+        return if (f.tipo == br.paulo.tvlauncher.DicasClima.TipoFrase.PARA_AS) ctx.getString(R.string.sh_chuva_para, h)
+            else "${ctx.getString(R.string.sh_chuva_as, h)} · ${br.paulo.tvlauncher.weather.RainChance.texto(ctx, f.b)}"
+    }
+
+    /** O dia de amanhã (meia-noite a meia-noite, fuso da TV), só a partir das [br.paulo.tvlauncher.weather.TomorrowLine.DESDE_HORA]. */
+    fun amanha(agora: Long, z: java.time.ZoneId = java.util.TimeZone.getDefault().toZoneId()): Pair<Long, Long>? {
+        val t = java.time.Instant.ofEpochMilli(agora).atZone(z)
+        if (t.hour < br.paulo.tvlauncher.weather.TomorrowLine.DESDE_HORA) return null
+        val d = t.toLocalDate().plusDays(1)
+        return d.atStartOfDay(z).toInstant().toEpochMilli() to d.plusDays(1).atStartOfDay(z).toInstant().toEpochMilli()
     }
 
     /** "hoje 18:30" / "amanhã 6:30" / "sáb 7:00", como a pílula do despertador da HOME. */

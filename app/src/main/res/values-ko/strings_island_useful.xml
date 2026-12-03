@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
+<resources>
+    <string name="sh_ilha_clima">화면 보호기에 날씨 변화</string>
+    <string name="sh_ilha_clima_det">앞으로 3시간 안에 비가 시작되거나 그치는 시간을 알려 줍니다.</string>
+    <string name="sh_ilha_contagem">화면 보호기에 카운트다운</string>
+    <string name="sh_ilha_contagem_det">일정이나 표시한 프로그램 전 마지막 1시간 동안 남은 시간을 보여 줍니다: “25분 후”.</string>
+    <string name="sh_ilha_amanha">화면 보호기에 내일 일정</string>
+    <string name="sh_ilha_amanha_det">밤 6시부터 내일 캘린더의 첫 일정을 보여 줍니다.</string>
+    <string name="sh_em_min">%1$d분 후</string>
+    <string name="sh_chuva_as">%1$s쯤 비</string>
+    <string name="sh_chuva_para">%1$s쯤 비 그침</string>
+</resources>

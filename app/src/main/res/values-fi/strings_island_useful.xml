@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
+<resources>
+    <string name="sh_ilha_clima">Sään muutos näytönsäästäjässä</string>
+    <string name="sh_ilha_clima_det">Kertoo, milloin sade alkaa tai loppuu seuraavan 3 tunnin aikana.</string>
+    <string name="sh_ilha_contagem">Lähtölaskenta näytönsäästäjässä</string>
+    <string name="sh_ilha_contagem_det">Viimeisen tunnin ajan ennen tapahtumaa tai merkittyä ohjelmaa näyttää, paljonko on jäljellä: ”25 min päästä”.</string>
+    <string name="sh_ilha_amanha">Huomisen tapahtuma näytönsäästäjässä</string>
+    <string name="sh_ilha_amanha_det">Illalla klo 18 alkaen näyttää huomisen kalenterin ensimmäisen tapahtuman.</string>
+    <string name="sh_em_min">%1$d min päästä</string>
+    <string name="sh_chuva_as">Sadetta noin klo %1$s</string>
+    <string name="sh_chuva_para">Sade loppuu noin klo %1$s</string>
+</resources>
