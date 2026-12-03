@@ -34,5 +34,5 @@
     <string name="sh_modo_escurecer">หน้าหลักค่อยๆ มืดลง</string>
     <string name="sh_modo_descanso">โปรแกรมรักษาหน้าจอ</string>
     <string name="sh_tocando">กำลังเล่นบนสกรีนเซฟเวอร์</string>
-    <string name="sh_tocando_det">แสดงเพลงหรือวิทยุที่กำลังเล่นเป็นตัวหนังสือเล็กใต้นาฬิกา แสดงเฉพาะตอนที่มีเสียงเล่นอยู่</string>
+    <string name="sh_tocando_det">แสดงเพลงหรือวิทยุที่กำลังเล่นบนภาพพักหน้าจอ แสดงเฉพาะตอนที่มีเสียงเล่นอยู่</string>
 </resources>

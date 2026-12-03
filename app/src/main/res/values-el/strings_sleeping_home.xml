@@ -34,5 +34,5 @@
     <string name="sh_modo_escurecer">Η αρχική σκουραίνει</string>
     <string name="sh_modo_descanso">Προφύλαξη οθόνης</string>
     <string name="sh_tocando">Παίζει τώρα στην προφύλαξη οθόνης</string>
-    <string name="sh_tocando_det">Δείχνει το τραγούδι ή το ραδιόφωνο που παίζει, με μικρά γράμματα κάτω από την ώρα. Εμφανίζεται μόνο όσο παίζει κάτι.</string>
+    <string name="sh_tocando_det">Δείχνει στην προφύλαξη οθόνης το τραγούδι ή το ραδιόφωνο που παίζει. Εμφανίζεται μόνο όσο παίζει κάτι.</string>
 </resources>

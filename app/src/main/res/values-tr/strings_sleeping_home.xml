@@ -34,5 +34,5 @@
     <string name="sh_modo_escurecer">Ana ekran kararır</string>
     <string name="sh_modo_descanso">Ekran koruyucu</string>
     <string name="sh_tocando">Ekran koruyucuda şimdi çalıyor</string>
-    <string name="sh_tocando_det">Çalan şarkıyı veya radyoyu saatin altında küçük yazıyla gösterir. Yalnızca bir şey çalarken görünür.</string>
+    <string name="sh_tocando_det">Çalan şarkıyı veya radyoyu ekran koruyucuda gösterir. Yalnızca bir şey çalarken görünür.</string>
 </resources>

@@ -34,5 +34,5 @@
     <string name="sh_modo_escurecer">Layar utama meredup</string>
     <string name="sh_modo_descanso">Screensaver</string>
     <string name="sh_tocando">Sedang diputar di screensaver</string>
-    <string name="sh_tocando_det">Menampilkan lagu atau radio yang sedang diputar dengan huruf kecil di bawah jam. Hanya muncul saat ada yang diputar.</string>
+    <string name="sh_tocando_det">Menampilkan lagu atau radio yang sedang diputar di screensaver. Hanya muncul saat ada yang diputar.</string>
 </resources>

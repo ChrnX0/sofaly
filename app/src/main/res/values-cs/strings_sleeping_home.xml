@@ -34,5 +34,5 @@
     <string name="sh_modo_escurecer">Domovská obrazovka tmavne</string>
     <string name="sh_modo_descanso">Spořič obrazovky</string>
     <string name="sh_tocando">Právě hraje v šetřiči</string>
-    <string name="sh_tocando_det">Zobrazí hrající skladbu nebo rádio malým písmem pod hodinami. Objeví se jen, když něco hraje.</string>
+    <string name="sh_tocando_det">Zobrazí na spořiči obrazovky hrající skladbu nebo rádio. Objeví se jen, když něco hraje.</string>
 </resources>
