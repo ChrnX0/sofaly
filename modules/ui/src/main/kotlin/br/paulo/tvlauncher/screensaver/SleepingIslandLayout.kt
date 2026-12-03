@@ -10,7 +10,6 @@ import android.text.Spanned
 import android.text.TextUtils
 import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
-import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.ViewOutlineProvider
@@ -80,8 +79,8 @@ class SleepingIslandLayout(
     }
     private val contador = TextView(ctx).apply {
         tamanho(this, 18f); setTextColor(suave); visibility = View.GONE
-        background = GradientDrawable().apply { cornerRadius = 5 * d; setStroke(dp(1), 0x4DFFFFFF) }
-        setPadding(dp(5), dp(1), dp(5), dp(1))
+        background = Estilo.fundo(ctx, 0x26FFFFFF, 5)
+        setPaddingRelative(dp(6), dp(1), dp(6), dp(1))
     }
     private val fio = View(ctx).apply { setBackgroundColor(0x38FFFFFF) }
     /** O tempo: ícone, temperatura e a chance de chuva. Sempre à vista (some só sem dado nenhum). */
@@ -90,7 +89,7 @@ class SleepingIslandLayout(
     // ---- jeitos com cartão (AC1/AC2)
     private val cartao = LinearLayout(ctx).apply {
         orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; visibility = View.GONE
-        background = vidro(15); setPadding(dp(16), dp(12), dp(18), dp(12))
+        background = vidro(15); setPaddingRelative(dp(16), dp(12), dp(18), dp(12))
     }
     private val cartaoCapa = ImageView(ctx).apply {
         scaleType = ImageView.ScaleType.CENTER_CROP
@@ -297,11 +296,10 @@ class SleepingIslandLayout(
 
     private fun dentroDeVidro() = estilo != SleepingLook.Island.CARD_BELOW && estilo != SleepingLook.Island.CARD_BESIDE
 
-    private fun vidro(raioDp: Int) = GradientDrawable().apply {
-        setColor(Estilo.vidroTinta()); cornerRadius = raioDp * d
-        if (Estilo.altoContraste) setStroke(dp(1), 0x66FFFFFF)
-    }
+    /** O vidro do sistema (a mesma tinta e o mesmo fio de alto contraste do Estilo), no raio de cada jeito. */
+    private fun vidro(raioDp: Int) = Estilo.fundo(ctx, Estilo.vidroTinta(), raioDp, if (Estilo.altoContraste) Estilo.VIDRO_BORDA else 0)
 
-    private fun tamanho(t: TextView, sp: Float) = t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
+    /** Em sp (o setter de textSize já é em sp). */
+    private fun tamanho(t: TextView, sp: Float) { t.textSize = sp }
     private fun sombra(t: TextView) = t.setShadowLayer(10 * d, 0f, 1 * d, 0x59000000)
 }
