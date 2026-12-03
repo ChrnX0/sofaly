@@ -148,17 +148,17 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 - **Google keeps working.** The Google Assistant, Gemini, search and your Google account work as before. Sofaly changes the home screen, not your TV. <sub>Use the microphone button as always.</sub>
 - **Quick panel.** Wi-Fi, Bluetooth, sleep timer, sound output, alarm, profiles, notifications and the shopping list, from any app. <sub>Hold BACK.</sub>
 - **Your remote, your rules.** HOME always comes back to Sofaly. Holding BACK opens the quick panel, holding HOME opens the House, and holding OK on an app opens its menu. <sub>A key tester shows every button the TV receives.</sub>
-- **Now playing.** The island at the top shows the cover and title of what's playing. OK pauses or resumes, holding OK opens the app. <sub>Turn it on in Home screen › More options.</sub>
-- **Themes and backgrounds.** Dark, with the art of what's in focus. Gallery, with a painting from The Met every day. Sky, with satellite and map. Or a background of your own, photo or video. Plugin backgrounds work too, like the aerial footage from Overflight. <sub>Dark, Gallery and Sky in Basic; the others in Pro.</sub>
+- **Now playing.** An island at the top with the cover and title of what's playing. OK pauses or resumes, holding OK opens the app. <sub>Turn it on in Home screen › More options.</sub>
+- **Themes and backgrounds.** Dark, with the art of what's in focus. Gallery, with a painting from The Met every day. Real sky, with satellite and map. Or a background of your own, photo or video. Plugin backgrounds work too, like the aerial footage from Overflight. <sub>Dark, Gallery, Real sky and My background in Basic; the others in Pro.</sub>
 - **Icons you like.** Use an icon pack from Play or change a single app's icon, one by one. <sub>Hold OK on the app › Change icon.</sub>
-- **Animations that fit your TV.** Strong TVs animate everything; simpler ones animate only what you picked and slow down by themselves when frames drop. <sub>Settings › Appearance.</sub>
-- **Moon phase.** Tonight's moon and how much of it is lit, worked out on the TV itself, with no internet. <sub>In the forecast, on the screensaver and on the weather icon at night. Settings › Appearance.</sub>
-- **Countdown.** How many days are left until the date you pick, or until the next holiday. <sub>In the island at the top of the screen. Settings › Appearance.</sub>
-- **House reminder.** A note that comes back on the weekdays you choose: recycling day, medicine, a class. <sub>In the island at the top of the screen. Settings › Appearance.</sub>
-- **Your service's status.** The TV checks an address you give it and shows whether it's up: the home server, the shop's website. <sub>In the island at the top of the screen. Settings › Appearance.</sub>
-- **Today's rates.** Currencies, bitcoin and ether at today's value, from open official sources. <sub>Next to the weather, in the top bar. Settings › Appearance.</sub>
-- **Your team's next match.** When and against whom your team plays next, on a card on the home screen. <sub>On the home screen. Settings › Appearance.</sub>
-- **Cards from other apps.** Besides Sofaly's own cards, partner apps put theirs on the home screen: the delivery order, the bus, the notice from the building. <sub>Cards show at the end of Watch.</sub>
+- **Animations that fit your TV.** Strong TVs animate everything; simpler ones animate only what you picked and slow down by themselves when frames drop. <sub>Settings › Screen and power.</sub>
+- **Moon phase.** Tonight's moon and how much of it is lit, worked out on the TV itself, with no internet. <sub>In the forecast, on the screensaver and on the weather icon at night. Settings › Home screen.</sub>
+- **Countdown.** How many days are left until the date you pick, or until the next holiday. <sub>In the island at the top of the screen. Settings › Home screen.</sub>
+- **House reminder.** A note that comes back on the weekdays you choose: recycling day, medicine, a class. <sub>In the island at the top of the screen. Settings › Home screen.</sub>
+- **Your service's status.** The TV checks an address you give it and shows whether it's up: the home server, the shop's website. <sub>In the island at the top of the screen. Panel › Extras.</sub>
+- **Today's rates.** Currencies, bitcoin and ether at today's value, from open official sources. <sub>Next to the weather, in the top bar. Settings › Home screen.</sub>
+- **Your team's next match.** When and against whom your team plays next, on a card on the home screen. <sub>On the home screen, next to TV. Panel › Extras.</sub>
+- **Cards from other apps.** Besides Sofaly's own cards, partner apps put theirs on the home screen: the delivery order, the bus, the notice from the building. <sub>They show on the home screen; manage them in Settings › Home screen › Plugins.</sub>
 - **The Island at the top of the screen.** Notices take turns in the island at the top: no internet, reminder, calendar and alarm. What matters grows for 5 seconds, the Home doorbell shows up right away and, when you turn on the TV, a summary of what happened appears. <sub>Home screen, at the top.</sub>
 - **The right suggestion at the right time.** No artificial intelligence: from the week's use, the TV suggests what makes sense at that hour. <sub>Home screen.</sub>
 
@@ -167,14 +167,14 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 <details>
 <summary><b>Watch</b> · Your movies, your series and a home-theater player. (14)</summary>
 
-- **From computer.** Videos, music and photos from Plex, Jellyfin, Emby, PC or NAS folders (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP and USB drives. <sub>Servers that are on and USB drives show up by themselves; the rest go in Add.</sub>
+- **From the network.** Videos, music and photos from Plex, Jellyfin, Emby, PC or NAS folders (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP and USB drives. <sub>Servers that are on and USB drives show up by themselves; the rest go in Add.</sub>
 - **A player that plays everything.** Dolby (AC3, E-AC3), DTS and TrueHD sound, and Blu-ray, DVD and anime subtitles, without installing Kodi or VLC. <sub>Press ▼ during a video for audio, subtitles and subtitle size.</sub>
 - **Picks up where you stopped.** Movies and episodes come back at the right spot. The next episode starts after 10 seconds, and after 3 in a row the TV asks if you're still watching. <sub>Works by itself.</sub>
 - **Skip intro.** When a series' intro is known, “Skip intro · OK” shows up. You can also mark the intro once and the TV remembers. <sub>On out of the box.</sub>
 - **Preferred audio and subtitles.** Original with subtitles or dubbed, chosen once and remembered per title. Subtitles from the internet when the file has none. <sub>TV and movies › Audio and subtitles.</sub>
 - **Movies without judder.** The TV switches to 24 Hz while a movie plays, so camera pans stay smooth. <sub>Turns on with the movie; the screen blinks black for a second.</sub>
 - **See and hear better.** Subtitles on a black box or in yellow, “Clearer voice” that brings out speech, and “Even volume” that tames loud movies and lifts quiet ones. <sub>In the player's ▼ menu.</sub>
-- **Automatic subtitles.** When there's no subtitle in your language, the TV translates the one there is. <sub>Pick it in the player's subtitle menu.</sub>
+- **Automatic subtitles.** When the movie's audio isn't in your language, the TV looks for a subtitle online by itself. <sub>Automatic: no need to pick it. Settings › TV and movies.</sub>
 - **Full movie pages.** Poster, rating, cast, trailer, age rating and the movie's collection on a beautiful page, in large text. With “Who is that actor?”: photo, character and other work. <sub>OK on a movie or series.</sub>
 - **Your Trakt and Simkl lists.** What you want to watch and what you've watched, synced with your account and your other devices. <sub>Sign in with the QR in TV and movies › Services.</sub>
 - **One search for everything.** Finds movies, series, stations and apps at once, and carries the same search to YouTube, Netflix or Prime Video. <sub>In the top bar, or by voice.</sub>
@@ -190,15 +190,15 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 - **Radio from all over the world.** Thousands of open radio stations, by name, country or genre, with your favorites and the last ones you played. <sub>Listen › Radio.</sub>
 - **Podcasts.** Subscribe by name, listen on the TV and pick the episode up where you stopped. <sub>Listen › Podcasts.</sub>
 - **Discover podcasts.** Search the whole open podcast catalog and see what's trending in your country. <sub>Listen › Podcasts › Search.</sub>
-- **Full-screen player.** Big cover, chapters, speed and a sleep timer that pauses at the end of the episode. <sub>Listen › Now playing › Open the player.</sub>
-- **Sound in your headphones.** The movie's sound goes to your phone's headphones, in sync, to watch at night without waking anyone. <sub>Player ▼ menu › Sound on phone.</sub>
+- **Full-screen player.** Big cover, chapters, speed and a sleep timer that pauses at the end of the episode. <sub>Listen › Podcasts › OK on Continue.</sub>
+- **Sound in your headphones.** The movie's sound goes to your phone's headphones, in sync, to watch at night without waking anyone. <sub>Player MENU key › Sound on headphones (phone).</sub>
 
 </details>
 
 <details>
 <summary><b>Play</b> · All your games in one place, ready for the controller. (6)</summary>
 
-- **All your games in one place.** GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch and the TV's games leave the Apps category and live in Play, grouped into Cloud, From the PC, Retro and On the TV. <sub>Hold OK on a game to change its group.</sub>
+- **All your games in one place.** GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch and the TV's games leave Apps and live in Play, grouped into Cloud, From the PC, Retro and On the TV. <sub>Hold OK on a game to change its group.</sub>
 - **Play on the PC upstairs.** The TV wakes the computer over the network, waits for it to answer and opens Moonlight or Steam Link. Waking the PC over the network also works outside Play, from a home screen shortcut. <sub>Save the computer once in the web panel.</sub>
 - **Test the network.** Tells you whether your internet can handle cloud gaming, and warns before opening a cloud game on a weak network. <sub>Play › Test the network.</sub>
 - **Game controllers.** Pair a controller without hunting for menus, see the connected ones at the top and, if you like, make a connected controller open Play. <sub>Play › Pair controller.</sub>
@@ -210,7 +210,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 <details>
 <summary><b>Apps</b> · Your apps in an order that makes sense. (3)</summary>
 
-- **Your favorites up front.** Apps shows the 8 apps you open most, and “All apps” brings the rest in a grid. <sub>In the Apps category.</sub>
+- **Your favorites up front.** The apps you open most come first in each category, and “All apps” brings the rest in a grid. <sub>On the home screen.</sub>
 - **Your way.** Move, stack or hide any app. Factory apps you don't use step out of the way. <sub>Hold OK on an app.</sub>
 - **Free Netflix and YouTube buttons.** The remote's app buttons open any app you want. Press to open, hold 3 seconds to change it. <sub>Works with the original remote.</sub>
 
@@ -223,7 +223,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 - **Timers and hourglass.** Up to 3 named timers with an on-screen notice, and a stopwatch. <sub>“Hey Google, open Remind me in 10 minutes”.</sub>
 - **Gentle shutdown.** The sleep timer dims the screen and lowers the volume in the last 5 minutes, so nobody wakes up at the cut. <sub>Timer tile in the quick panel.</sub>
 - **Turns off if nobody's watching.** After the time you pick without a key press, the TV asks in large text whether you're still watching, and then sleeps. <sub>Screen and power › Turn off when idle.</sub>
-- **Ready-made recipes.** Sleep, Soap opera and Match set up the TV in one go (sound, screen and notices). One OK applies, another undoes. <sub>Quick panel.</sub>
+- **Ready-made scenes.** Sleep, Soap opera and Match set up the TV in one go (sound, screen and notices). One OK applies, another undoes. <sub>Quick panel.</sub>
 - **Automations.** At a set time, when a button is pressed or when something happens (the movie paused, everyone left, rain is coming): the TV opens an app, runs a scene or turns off. <sub>House and automations › Automations.</sub>
 - **Home Assistant on the TV.** Lights, plugs, fans, covers, air conditioning and scenes, right from the couch. It talks to your server on your network, with no cloud in between. <sub>Hold HOME.</sub>
 - **Who's at the door.** When the doorbell rings, the camera's snapshot pops up over whatever you're watching. <sub>With Home Assistant.</sub>
@@ -240,7 +240,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 
 - **Today's weather, measured.** The temperature comes from the nearest airport's report, and the day/night icon follows sunrise and sunset where the TV is. <sub>At the top of the home screen.</sub>
 - **Rain from three models.** The chance of rain is the median of three weather models (ECMWF, ICON and GFS), which misses less than any one of them. <sub>Shows up in the forecast by itself.</sub>
-- **Full-screen forecast.** The next 24 hours, a rain chart, 9 days, air quality, the sun and the moon. <sub>OK on the weather.</sub>
+- **Full-screen forecast.** Now and tips, the next hours with the chance of rain, 9 days, details, the sun and the moon. <sub>OK on the weather.</sub>
 - **Rain alert.** A notice over your app when rain is about to start. Time to bring the laundry in. <sub>Home screen › Weather.</sub>
 - **A screensaver worth leaving on.** A photo, or your own videos, fills the screen with a big clock and, below it, the date, the weather and the chance of rain. Beside the clock, a card shows what matters right now, like the island on the home screen: the doorbell, the next alarm, a reminder, the song playing or a birthday. The screen dims slowly until the TV sleeps. <sub>Screen and power › Screensaver.</sub>
 - **Your photos on the screensaver.** Send photos from your phone or pick a network folder. They stay in a folder only the TV can see. <sub>A QR opens the panel on the right page.</sub>
@@ -265,7 +265,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 - **Guest Wi-Fi.** Type the password once; guests scan a QR on the TV and they're in. <sub>Family › Guest Wi-Fi.</sub>
 - **Family board.** Shopping list, pinned notes and today's birthdays, in the quick panel and on the screensaver. <sub>Edit from your phone; OK ticks an item off.</sub>
 - **Messages from afar.** Family who live far away send messages and photos to the TV at home, from anywhere. <sub>Invite by link.</sub>
-- **Video messages.** A short video from the family shows up on the TV with the sender's name. <sub>From the panel on the phone.</sub>
+- **Video messages.** A short video from the family shows up on the TV with the sender's name. <sub>Sent through the family link.</sub>
 - **Age ratings.** In kids mode, movies and series by the right age, on top of the categories. <sub>Family.</sub>
 - **Host mode.** For rentals: guests use the TV, and your things stay put away and come back at the end of the stay.
 - **Care from afar.** Someone who lives alone asks for help by holding a key, and the caregiver's phone gets the alert. Only turns on with a yes from the resident, given on the TV itself. <sub>Family › Care from afar.</sub>
@@ -296,7 +296,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 - **A copy in the cloud.** Copies also go to your Google Drive, OneDrive, Dropbox, Box, NAS or USB drive. Locked: not even the cloud can read them. <sub>System › Automatic backup.</sub>
 - **Overnight maintenance.** Clears leftovers, repairs permissions and reschedules alarms while you sleep. <sub>Runs by itself.</sub>
 - **TV diagnosis.** Internet, DNS and why an app stopped, all at once and in sentences you can understand. <sub>“Hey Google, open TV diagnosis”.</sub>
-- **Internet speed test.** Measures your internet in one tap and shows Wi-Fi signal, latency and speed in plain words. <sub>Settings › Advanced › Network.</sub>
+- **Internet speed test.** Measures your internet speed in one tap, in plain words. Wi-Fi signal and latency are in Diagnostics. <sub>Settings › Advanced › Network.</sub>
 - **How this TV is doing.** The TV measures its own numbers (time to open, crashes, alarms on time) and shows them on one screen. Nothing leaves your home. <sub>System › How this TV is doing.</sub>
 - **Safe mode.** If a new version misbehaves right after installing, the TV falls back to a safe mode and shows the way out. <sub>Shows up only when needed.</sub>
 - **What changed.** Each version explains what changed and brings a short checklist to try with the remote. <sub>System › What changed.</sub>
@@ -312,9 +312,9 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 
 - **27 languages.** Portuguese, English, Spanish, French, German, Italian, Russian, Polish, Turkish, Japanese, Chinese, Korean, Hindi, Indonesian and Arabic, with right-to-left screens. Also Dutch, Swedish, Danish, Norwegian, Finnish, Czech, Greek, Hungarian, Romanian, Ukrainian, Vietnamese and Thai. It follows the TV's language. <sub>Changes with the TV by itself.</sub>
 - **Text size.** Normal, Large or Larger, on every screen, tested so text never gets cut or overlaps. <sub>Home screen › Text size.</sub>
-- **Simple mode.** Big cards, fewer things on screen and the app's name spoken aloud. For people who find the remote hard. <sub>Home screen › More options.</sub>
+- **Easy screen.** Big cards, fewer things on screen and the app's name spoken aloud. For people who find the remote hard. <sub>Settings › Home screen › Easy screen.</sub>
 - **Read aloud.** The TV says what's in focus, with navigation sounds so you know where you are. <sub>Home screen › More options.</sub>
-- **High contrast.** Text at a 7:1 contrast ratio and every screen readable by Android's screen reader. <sub>Follows the TV's accessibility settings.</sub>
+- **High contrast.** Text at a 7:1 contrast ratio and every screen readable by Android's screen reader. <sub>Settings › Home screen › Reading › High contrast.</sub>
 
 </details>
 
@@ -325,7 +325,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 - **No tracking.** No account, no usage analytics and no crash report leaving without you sending it. <sub>Always.</sub>
 - **A PIN where it matters.** Anything that changes the TV asks for a PIN, and actions that delete something ask again. Too many wrong tries? The wait grows each time. <sub>Remote access › PIN.</sub>
 - **Private DNS.** Pick a secure DNS (DNS over TLS); if it doesn't answer, the TV goes back to the previous one by itself. <sub>Advanced › Network.</sub>
-- **Internet per app.** How much internet each app used and who it talked to, kept on the TV for 7 days. <sub>Advanced › Network.</sub>
+- **Internet per app.** How much internet each app used and who it talked to, kept on the TV for 7 days. <sub>Advanced › Extras › Tools.</sub>
 - **PIN to change the home screen.** Nobody messes up your screen: moving, hiding or swapping asks for the PIN.
 
 </details>

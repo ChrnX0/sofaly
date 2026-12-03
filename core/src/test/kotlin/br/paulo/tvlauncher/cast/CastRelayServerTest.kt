@@ -1,0 +1,109 @@
+package br.paulo.tvlauncher.cast
+
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.ByteArrayInputStream
+import java.io.IOException
+import java.io.InputStream
+import java.net.Socket
+
+/** O repasse com sockets de verdade e uma origem de mentira: a credencial nunca chega ao cliente. */
+class CastRelayServerTest {
+    private val video = ByteArray(100_000) { (it % 251).toByte() }
+    private val asked = mutableListOf<Pair<String, Map<String, String>>>()
+    private var originDown = false
+
+    private fun up(code: Int, base: String, headers: Map<String, String>, body: ByteArray) = object : CastRelay.Upstream {
+        override val code = code
+        override val url = base
+        override fun header(name: String) = headers.entries.firstOrNull { it.key.equals(name, true) }?.value
+        override fun stream(): InputStream = ByteArrayInputStream(body)
+    }
+
+    private val srv = CastFileServer({ true }, hostFor = { "127.0.0.1" }, fetch = { url, h, use ->
+        asked += url to h
+        if (originDown) throw IOException("caiu")
+        when {
+            url.endsWith("/1.m3u8") -> use(up(200, url, mapOf("Content-Type" to "application/vnd.apple.mpegurl"),
+                "#EXTM3U\n#EXTINF:6,\nseg1.ts\n#EXTINF:6,\nseg2.ts\n".toByteArray()))
+            url.endsWith(".ts") -> use(up(200, url, mapOf("Content-Type" to "video/mp2t", "Content-Length" to video.size.toString()), video))
+            url.endsWith("/m.mp4") -> {
+                val r = h["Range"]
+                if (r == null) use(up(200, url, mapOf("Content-Type" to "video/mp4", "Content-Length" to video.size.toString()), video))
+                else use(up(206, url, mapOf("Content-Type" to "video/mp4", "Content-Length" to "1000", "Content-Range" to "bytes 0-999/100000"), video.copyOf(1000)))
+            }
+            else -> use(up(404, url, emptyMap(), ByteArray(0)))
+        }
+    })
+    @After fun down() = srv.stop()
+
+    private fun get(url: String, vararg h: String, method: String = "GET"): Pair<String, ByteArray> {
+        val port = url.substringAfter("127.0.0.1:").substringBefore('/').toInt()
+        Socket("127.0.0.1", port).use { s ->
+            s.soTimeout = 5000
+            s.getOutputStream().write(("$method /" + url.substringAfter("$port/") + " HTTP/1.1\r\nHost: x\r\n" + h.joinToString("") { "$it\r\n" } + "\r\n").toByteArray())
+            val all = s.getInputStream().readBytes()
+            val i = String(all, Charsets.ISO_8859_1).indexOf("\r\n\r\n")
+            return String(all, 0, i, Charsets.ISO_8859_1) to all.copyOfRange(i + 4, all.size)
+        }
+    }
+
+    @Test fun listaVoltaReescritaSemCredencial() {
+        val u = srv.publishRelay("http://h.com/live/usuario/senha/1.m3u8", "VLC/3")!!
+        assertFalse(u, u.contains("usuario") || u.contains("senha"))
+        val (h, b) = get(u)
+        val body = String(b)
+        assertTrue(h, h.startsWith("HTTP/1.1 200") && h.contains("mpegurl"))
+        assertFalse(body, body.contains("usuario") || body.contains("senha") || body.contains("h.com"))
+        val seg = body.lines().filter { it.startsWith("http://127.0.0.1:") }
+        assertEquals(2, seg.size)
+        assertEquals("VLC/3", asked.first().second["User-Agent"])
+        // o segmento passa inteiro, pelo endereço novo, com o endereço real resolvido contra a lista
+        val (h2, b2) = get(seg[0])
+        assertTrue(h2, h2.startsWith("HTTP/1.1 200") && h2.contains("Content-Length: 100000"))
+        assertTrue(b2.contentEquals(video))
+        assertEquals("http://h.com/live/usuario/senha/seg1.ts", asked.last().first)
+    }
+
+    @Test fun arquivoComFaixaPassaOCabecalhoRange() {
+        val u = srv.publishRelay("http://h.com/movie/u/p/m.mp4")!!
+        val (h, b) = get(u, "Range: bytes=0-999")
+        assertTrue(h, h.startsWith("HTTP/1.1 206") && h.contains("Content-Range: bytes 0-999/100000"))
+        assertEquals(1000, b.size)
+        assertEquals("bytes=0-999", asked.last().second["Range"])
+    }
+
+    @Test fun headNaoMandaCorpoNemBuscaOFluxo() {
+        val u = srv.publishRelay("http://h.com/movie/u/p/m.mp4")!!
+        val (h, b) = get(u, method = "HEAD")
+        assertTrue(h.startsWith("HTTP/1.1 200")); assertEquals(0, b.size)
+    }
+
+    @Test fun origemCaidaOuRecusaViraBadGatewaySemVazarEndereco() {
+        val u = srv.publishRelay("http://h.com/movie/u/p/m.mp4")!!
+        originDown = true
+        val (h, _) = get(u)
+        assertTrue(h, h.startsWith("HTTP/1.1 502"))
+        assertFalse(h.contains("h.com"))
+        originDown = false
+        val (h2, _) = get(srv.publishRelay("http://h.com/outro.xyz")!!)
+        assertTrue(h2, h2.startsWith("HTTP/1.1 502"))
+    }
+
+    @Test fun fichaDesconhecidaDa404ESoOQueFoiCadastradoSai() {
+        val u = srv.publishRelay("http://h.com/movie/u/p/m.mp4")!!
+        val (h, _) = get(u.replace(Regex("/relay/[0-9a-f]{32}/"), "/relay/" + "0".repeat(32) + "/"))
+        assertTrue(h, h.startsWith("HTTP/1.1 404"))
+        assertTrue(asked.isEmpty())
+    }
+
+    @Test fun recusaAlvoLocalSemRedeESemRepasse() {
+        assertNull(srv.publishRelay("http://127.0.0.1:8080/painel"))
+        assertNull(CastFileServer({ true }, hostFor = { null }, fetch = { _, _, _ -> }).publishRelay("http://h.com/a"))
+        assertNull(CastFileServer({ true }, hostFor = { "127.0.0.1" }).publishRelay("http://h.com/a"))
+    }
+}

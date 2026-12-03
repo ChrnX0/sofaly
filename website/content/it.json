@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Momenti accoglienti sulla tua TV",
-    "description": "Sofaly è la schermata home per Google TV e Android TV: le tue app in un'unica barra, per categoria (Guarda, Ascolta, Gioca, App), testo grande e niente pubblicità.",
+    "description": "Sofaly è la schermata home per Google TV e Android TV: una barra di app per categoria, testo grande e niente pubblicità.",
     "eyebrow": "Schermata home per Google TV e Android TV",
     "h1": "Momenti accoglienti sulla tua TV.",
     "lead": "Sofaly sostituisce la home della TV con una croce ordinata: Guarda, Ascolta, Gioca e App, con testo grande e senza pubblicità. E in più si prende cura della casa, ti sveglia e parla con il telefono.",
@@ -153,7 +153,7 @@
       [
         "access",
         "Anche per i nonni",
-        "Testo grande, modalità semplice che pronuncia il nome dell'app, alto contrasto e lettore di schermo. In 27 lingue."
+        "Testo grande, una schermata facile che pronuncia il nome dell'app, alto contrasto e lettore di schermo. In 27 lingue."
       ],
       [
         "alarm",
@@ -307,13 +307,13 @@
     ],
     "now-playing": [
       "In riproduzione",
-      "L'isola in alto mostra copertina e titolo di ciò che sta suonando. OK mette in pausa o riprende, tenere premuto OK apre l'app.",
+      "Un'isola in alto con copertina e titolo di ciò che sta suonando. OK mette in pausa o riprende, tenere premuto OK apre l'app.",
       "Attivala in Home › Altre opzioni."
     ],
     "themes": [
       "Temi e sfondi",
-      "Scuro, con l'immagine di ciò che è selezionato. Galleria, con un quadro del Met ogni giorno. Cielo, con satellite e mappa. Oppure uno sfondo tuo, foto o video. Accetta anche sfondi dei plugin, come le riprese aeree di Overflight.",
-      "Scuro, Galleria e Cielo in Basic; gli altri in Pro."
+      "Scuro, con l'immagine di ciò che è selezionato. Galleria, con un quadro del Met ogni giorno. Cielo vero, con satellite e mappa. Oppure uno sfondo tuo, foto o video. Accetta anche sfondi dei plugin, come le riprese aeree di Overflight.",
+      "Scuro, Galleria, Cielo vero e Il mio sfondo in Basic; gli altri in Pro."
     ],
     "icons": [
       "Le icone che ti piacciono",
@@ -323,40 +323,40 @@
     "card-moon": [
       "Fase lunare",
       "La luna di oggi e quanto è illuminata, calcolata sulla TV stessa, senza internet.",
-      "Nelle previsioni, nel salvaschermo e sull'icona del meteo di notte. Impostazioni › Aspetto."
+      "Nelle previsioni, nel salvaschermo e sull'icona del meteo di notte. Impostazioni › Schermata Home."
     ],
     "card-countdown": [
       "Conto alla rovescia",
       "Quanti giorni mancano alla data che scegli, o alla prossima festività.",
-      "Nell'isola in alto sullo schermo. Impostazioni › Aspetto."
+      "Nell'isola in alto sullo schermo. Impostazioni › Schermata Home."
     ],
     "card-reminder": [
       "Promemoria di casa",
       "Un avviso che torna nei giorni della settimana che segni: giorno della plastica, medicina, lezione.",
-      "Nell'isola in alto sullo schermo. Impostazioni › Aspetto."
+      "Nell'isola in alto sullo schermo. Impostazioni › Schermata Home."
     ],
     "card-status": [
       "Stato del tuo servizio",
       "La TV prova un indirizzo che indichi e mostra se è attivo: il server di casa, il sito del negozio.",
-      "Nell'isola in alto sullo schermo. Impostazioni › Aspetto."
+      "Nell'isola in alto sullo schermo. Pannello › Extras."
     ],
     "card-rates": [
       "Cambio del giorno",
       "Valute, bitcoin ed ether al valore del giorno, da fonti ufficiali aperte.",
-      "Accanto al meteo, nella barra in alto. Impostazioni › Aspetto."
+      "Accanto al meteo, nella barra in alto. Impostazioni › Schermata Home."
     ],
     "card-match": [
       "Prossima partita della tua squadra",
       "Quando e contro chi gioca di nuovo la tua squadra, in una scheda della home.",
-      "Nella schermata home. Impostazioni › Aspetto."
+      "Nella schermata home, accanto a TV. Pannello › Extras."
     ],
     "plugin-cards": [
       "Schede di altre app",
       "Oltre alle schede di Sofaly, le app partner mettono la loro nella home: l'ordine in consegna, l'autobus, l'avviso del condominio.",
-      "Le schede appaiono in fondo a Guarda."
+      "Compaiono nella schermata home; gestiscili in Impostazioni › Schermata Home › Plugin."
     ],
     "network-library": [
-      "Dal computer",
+      "Dalla rete",
       "Video, musica e foto da Plex, Jellyfin, Emby, cartelle del PC o del NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP e chiavette USB.",
       "I server accesi e le chiavette appaiono da soli; il resto va in Aggiungi."
     ],
@@ -387,8 +387,8 @@
     ],
     "auto-subtitles": [
       "Sottotitoli automatici",
-      "Quando non c'è un sottotitolo nella tua lingua, la TV traduce quello che c'è.",
-      "Sceglilo nel menu sottotitoli del player."
+      "Quando l'audio del film non è nella tua lingua, la TV cerca da sola un sottotitolo online.",
+      "Automatico: non serve sceglierlo. Impostazioni › TV e film."
     ],
     "movie-pages": [
       "Schede complete dei film",
@@ -423,16 +423,16 @@
     "podcast-player": [
       "Player a schermo intero",
       "Copertina grande, capitoli, velocità e un timer che mette in pausa alla fine dell'episodio.",
-      "Ascolta › In riproduzione › Apri il player."
+      "Ascolta › Podcast › OK su Continua."
     ],
     "phone-sound": [
       "Audio nelle cuffie",
       "L'audio del film va nelle cuffie del telefono, sincronizzato, per guardare di notte senza svegliare nessuno.",
-      "Menu ▼ del player › Audio sul telefono."
+      "Tasto MENU del player › Audio nelle cuffie (telefono)."
     ],
     "games-hub": [
       "Tutti i giochi in un posto",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch e i giochi della TV lasciano la categoria App e vivono in Gioca, divisi in Cloud, Dal PC, Retro e Sulla TV.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch e i giochi della TV lasciano App e vivono in Gioca, divisi in Cloud, Dal PC, Retro e Sulla TV.",
       "Tieni premuto OK su un gioco per cambiarne il gruppo."
     ],
     "pc-games": [
@@ -462,8 +462,8 @@
     ],
     "apps-top": [
       "Le preferite in primo piano",
-      "App mostra le 8 app che apri di più, e “Tutte le app” porta le altre in una griglia.",
-      "Nella categoria App."
+      "Le app che apri di più vengono prima in ogni categoria, e “Tutte le app” porta le altre in una griglia.",
+      "Nella schermata home."
     ],
     "apps-organize": [
       "A modo tuo",
@@ -496,7 +496,7 @@
       "Schermo e alimentazione › Spegni se inattiva."
     ],
     "recipes": [
-      "Ricette pronte",
+      "Scene pronte",
       "Dormire, Telenovela e Partita sistemano la TV in un colpo (audio, schermo e avvisi). Un OK applica, un altro annulla.",
       "Pannello rapido."
     ],
@@ -537,7 +537,7 @@
     ],
     "forecast": [
       "Previsioni a schermo intero",
-      "Le prossime 24 ore, grafico della pioggia, 9 giorni, qualità dell'aria, sole e luna.",
+      "Adesso e consigli, le prossime ore con la probabilità di pioggia, 9 giorni, dettagli, il sole e la luna.",
       "OK sul meteo."
     ],
     "rain-alert": [
@@ -618,7 +618,7 @@
     "video-message": [
       "Videomessaggi",
       "Un breve video della famiglia compare sulla TV con il nome di chi l'ha mandato.",
-      "Dal pannello sul telefono."
+      "Inviato tramite il link della famiglia."
     ],
     "web-panel": [
       "Pannello su telefono e computer",
@@ -711,9 +711,9 @@
       "Home › Dimensione del testo."
     ],
     "simple-mode": [
-      "Modalità semplice",
+      "Schermata facile",
       "Schede grandi, meno cose sullo schermo e il nome dell'app detto ad alta voce. Per chi trova difficile il telecomando.",
-      "Home › Altre opzioni."
+      "Impostazioni › Schermata Home › Schermata facile."
     ],
     "read-aloud": [
       "Lettura ad alta voce",
@@ -723,7 +723,7 @@
     "contrast": [
       "Alto contrasto",
       "Testo con contrasto 7:1 e ogni schermata leggibile dal lettore di schermo di Android.",
-      "Segue le impostazioni di accessibilità della TV."
+      "Impostazioni › Schermata Home › Lettura › Alto contrasto."
     ],
     "no-ads": [
       "Zero pubblicità",
@@ -748,7 +748,7 @@
     "usage": [
       "Internet per app",
       "Quanto internet ha usato ogni app e con chi ha parlato, conservato sulla TV per 7 giorni.",
-      "Avanzate › Rete."
+      "Avanzate › Extra › Strumenti."
     ],
     "google-inside": [
       "Google continua a funzionare",
@@ -758,7 +758,7 @@
     "motion": [
       "Animazioni su misura per la tua TV",
       "Una TV potente anima tutto; una più semplice anima solo ciò che hai scelto e rallenta da sola quando i fotogrammi calano.",
-      "Impostazioni › Aspetto."
+      "Impostazioni › Schermo ed energia."
     ],
     "frame-rate": [
       "Film senza scatti",
@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Test di velocità",
-      "Misura la tua connessione con un tocco e mostra segnale Wi-Fi, latenza e velocità a parole semplici.",
+      "Misura la velocità di internet con un tocco, a parole semplici. Segnale Wi-Fi e latenza sono in Diagnostica.",
       "Impostazioni › Avanzate › Rete."
     ]
   },
@@ -780,7 +780,7 @@
     "basic_who": "Per chi sta sul divano",
     "pro_who": "Per chi si occupa della TV",
     "ultra_who": "Per la casa e la famiglia",
-    "basic_text": "La home, il player, Ascolta, Gioca, la sveglia, il salvaschermo e tutta l'accessibilità.",
+    "basic_text": "La schermata home, il player, Ascolta, Gioca, la sveglia, il salvaschermo e tutta l'accessibilità.",
     "pro_text": "Tutto di Basic, più il telefono, le automazioni, la casa connessa, i messaggi da lontano, le schede pronte della home e la personalizzazione completa.",
     "ultra_text": "Tutto di Pro, più il meteo da tre modelli, le schede complete dei film, i sottotitoli automatici, più case e la visione insieme.",
     "includes": "Include",

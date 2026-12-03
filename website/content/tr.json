@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Televizyonunuzda keyifli anlar",
-    "description": "Sofaly, Google TV ve Android TV için ana ekrandır: uygulamalarınız kategoriye göre tek bir çubukta (İzle, Dinle, Oyna, Uygulamalar), büyük yazı ve hiç reklam yok.",
+    "description": "Sofaly, Google TV ve Android TV için ana ekrandır: kategoriye göre tek bir uygulama çubuğu, büyük yazı ve hiç reklam yok.",
     "eyebrow": "Google TV ve Android TV için ana ekran",
     "h1": "Televizyonunuzda keyifli anlar.",
     "lead": "Sofaly, televizyonunuzun ana ekranını düzenli bir haçla değiştirir: İzle, Dinle, Oyna ve Uygulamalar, büyük yazıyla ve reklamsız. Üstelik evi gözetir, sizi uyandırır ve telefonunuzla konuşur.",
@@ -153,7 +153,7 @@
       [
         "access",
         "Büyükler için de",
-        "Büyük yazı, uygulamanın adını söyleyen basit mod, yüksek kontrast ve ekran okuyucu. 27 dilde."
+        "Büyük yazı, uygulamanın adını söyleyen kolay ekran, yüksek kontrast ve ekran okuyucu. 27 dilde."
       ],
       [
         "alarm",
@@ -307,13 +307,13 @@
     ],
     "now-playing": [
       "Şimdi çalıyor",
-      "Üstteki ada, çalan şeyin kapağını ve adını gösterir. OK duraklatır veya sürdürür, OK'u basılı tutmak uygulamayı açar.",
+      "Üstte çalan şeyin kapağı ve adıyla bir ada. OK duraklatır veya sürdürür, OK’yi basılı tutmak uygulamayı açar.",
       "Ana ekran › Diğer seçenekler'den açın."
     ],
     "themes": [
       "Temalar ve arka planlar",
-      "Koyu, odaktaki şeyin görseliyle. Galeri, her gün The Met'ten bir tabloyla. Gökyüzü, uydu ve haritayla. Ya da kendi arka planınız, fotoğraf veya video. Overflight’ın havadan çekimleri gibi eklenti arka planları da olur.",
-      "Koyu, Galeri ve Gökyüzü Basic'te; diğerleri Pro'da."
+      "Koyu, odaktaki şeyin görseliyle. Galeri, her gün The Met’ten bir tabloyla. Gerçek gökyüzü, uydu ve haritayla. Ya da kendi arka planınız, fotoğraf veya video. Overflight’ın havadan çekimleri gibi eklenti arka planları da olur.",
+      "Koyu, Galeri, Gerçek gökyüzü ve Arka planım Basic’te; diğerleri Pro’da."
     ],
     "icons": [
       "Sevdiğiniz simgeler",
@@ -323,40 +323,40 @@
     "card-moon": [
       "Ay evresi",
       "Bu geceki ay ve ne kadarının aydınlık olduğu, internetsiz, televizyonun kendisinde hesaplanır.",
-      "Tahminde, ekran koruyucuda ve gece hava simgesinde. Ayarlar › Görünüm."
+      "Tahminde, ekran koruyucuda ve gece hava simgesinde. Ayarlar › Ana ekran."
     ],
     "card-countdown": [
       "Geri sayım",
       "Seçtiğiniz tarihe ya da bir sonraki tatile kaç gün kaldığı.",
-      "Ekranın üstündeki adada. Ayarlar › Görünüm."
+      "Ekranın üstündeki adada. Ayarlar › Ana ekran."
     ],
     "card-reminder": [
       "Ev hatırlatıcısı",
       "Seçtiğiniz hafta günlerinde geri gelen bir not: geri dönüşüm günü, ilaç, ders.",
-      "Ekranın üstündeki adada. Ayarlar › Görünüm."
+      "Ekranın üstündeki adada. Ayarlar › Ana ekran."
     ],
     "card-status": [
       "Hizmetinizin durumu",
       "Televizyon verdiğiniz bir adresi dener ve açık olup olmadığını gösterir: ev sunucusu, mağazanın sitesi.",
-      "Ekranın üstündeki adada. Ayarlar › Görünüm."
+      "Ekranın üstündeki adada. Panel › Extras."
     ],
     "card-rates": [
       "Günün kurları",
       "Döviz, bitcoin ve ether, günün değeriyle, açık resmi kaynaklardan.",
-      "Hava durumunun yanında, üst çubukta. Ayarlar › Görünüm."
+      "Hava durumunun yanında, üst çubukta. Ayarlar › Ana ekran."
     ],
     "card-match": [
       "Takımınızın sıradaki maçı",
       "Takımınızın ne zaman ve kime karşı oynayacağı, ana ekranda bir kartta.",
-      "Ana ekranda. Ayarlar › Görünüm."
+      "Ana ekranda, TV’nin yanında. Panel › Extras."
     ],
     "plugin-cards": [
       "Diğer uygulamalardan kartlar",
       "Sofaly'nin kendi kartlarının yanında ortak uygulamalar da kendi kartlarını ana ekrana koyar: sipariş, otobüs, apartman duyurusu.",
-      "Kartlar İzle'nin sonunda görünür."
+      "Ana ekranda görünürler; Ayarlar › Ana ekran › Eklentiler’den yönetin."
     ],
     "network-library": [
-      "Bilgisayardan",
+      "Ağdan",
       "Plex, Jellyfin, Emby, PC veya NAS klasörleri (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP ve USB belleklerden video, müzik ve fotoğraf.",
       "Açık sunucular ve USB bellekler kendiliğinden görünür; gerisi Ekle'den."
     ],
@@ -387,8 +387,8 @@
     ],
     "auto-subtitles": [
       "Otomatik altyazı",
-      "Kendi dilinizde altyazı yoksa televizyon mevcut olanı çevirir.",
-      "Oynatıcının altyazı menüsünden seçin."
+      "Filmin sesi kendi dilinizde değilse TV internette kendiliğinden altyazı arar.",
+      "Otomatik: seçmenize gerek yok. Ayarlar › TV ve filmler."
     ],
     "movie-pages": [
       "Tam film sayfaları",
@@ -423,16 +423,16 @@
     "podcast-player": [
       "Tam ekran oynatıcı",
       "Büyük kapak, bölümler, hız ve bölüm sonunda duraklatan uyku zamanlayıcısı.",
-      "Dinle › Şimdi çalıyor › Oynatıcıyı aç."
+      "Dinle › Podcast’ler › Devam et’te OK."
     ],
     "phone-sound": [
       "Ses kulaklığınızda",
       "Filmin sesi telefonunuzun kulaklığına senkronize gider; gece kimseyi uyandırmadan izleyin.",
-      "Oynatıcının ▼ menüsü › Ses telefonda."
+      "Oynatıcının MENU tuşu › Ses kulaklıkta (telefon)."
     ],
     "games-hub": [
       "Tüm oyunlarınız tek yerde",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch ve televizyonun oyunları Uygulamalar kategorisinden çıkıp Oyna'da yaşar: Bulut, PC'den, Retro ve TV'de.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch ve televizyonun oyunları Uygulamalar’dan çıkıp Oyna’da yaşar; Bulutta, PC ve konsoldan, Retro ve TV’de oyunlar olarak gruplanır.",
       "Grubunu değiştirmek için oyunda OK'u basılı tutun."
     ],
     "pc-games": [
@@ -462,8 +462,8 @@
     ],
     "apps-top": [
       "Favorileriniz önde",
-      "Uygulamalar en çok açtığınız 8 uygulamayı gösterir, “Tüm uygulamalar” geri kalanı bir ızgarada getirir.",
-      "Uygulamalar kategorisinde."
+      "En çok açtığınız uygulamalar her kategoride önce gelir ve “Tüm uygulamalar” geri kalanı bir ızgarada getirir.",
+      "Ana ekranda."
     ],
     "apps-organize": [
       "Sizin tarzınız",
@@ -496,7 +496,7 @@
       "Ekran ve güç › Boştayken kapat."
     ],
     "recipes": [
-      "Hazır tarifler",
+      "Hazır sahneler",
       "Uyku, Dizi ve Maç televizyonu tek seferde ayarlar (ses, ekran ve bildirimler). Bir OK uygular, bir diğeri geri alır.",
       "Hızlı panel."
     ],
@@ -537,7 +537,7 @@
     ],
     "forecast": [
       "Tam ekran tahmin",
-      "Önümüzdeki 24 saat, yağış grafiği, 9 gün, hava kalitesi, güneş ve ay.",
+      "Şimdi ve ipuçları, yağmur olasılığıyla önümüzdeki saatler, 9 gün, ayrıntılar, güneş ve ay.",
       "Hava durumunda OK."
     ],
     "rain-alert": [
@@ -618,7 +618,7 @@
     "video-message": [
       "Video mesajları",
       "Aileden kısa bir video, gönderenin adıyla televizyonda belirir.",
-      "Telefondaki panelden."
+      "Aile bağlantısı üzerinden gönderilir."
     ],
     "web-panel": [
       "Telefonda ve bilgisayarda panel",
@@ -711,9 +711,9 @@
       "Ana ekran › Yazı boyutu."
     ],
     "simple-mode": [
-      "Basit mod",
+      "Kolay ekran",
       "Büyük kartlar, ekranda daha az şey ve uygulamanın adı sesli söylenir. Kumandayı zor bulanlar için.",
-      "Ana ekran › Diğer seçenekler."
+      "Ayarlar › Ana ekran › Kolay ekran."
     ],
     "read-aloud": [
       "Sesli okuma",
@@ -723,7 +723,7 @@
     "contrast": [
       "Yüksek kontrast",
       "7:1 kontrastlı yazı ve Android ekran okuyucusunun okuyabildiği her ekran.",
-      "Televizyonun erişilebilirlik ayarlarını izler."
+      "Ayarlar › Ana ekran › Okuma › Yüksek kontrast."
     ],
     "no-ads": [
       "Hiç reklam yok",
@@ -748,7 +748,7 @@
     "usage": [
       "Uygulama başına internet",
       "Her uygulamanın ne kadar internet kullandığı ve kiminle konuştuğu, televizyonda 7 gün saklanır.",
-      "Gelişmiş › Ağ."
+      "Gelişmiş › Ekstralar › Araçlar."
     ],
     "google-inside": [
       "Google çalışmaya devam eder",
@@ -758,7 +758,7 @@
     "motion": [
       "TV'nize göre animasyon",
       "Güçlü TV her şeyi canlandırır; daha basit olan yalnızca seçtiğinizi canlandırır ve kareler düşünce kendiliğinden yavaşlar.",
-      "Ayarlar › Görünüm."
+      "Ayarlar › Ekran ve güç."
     ],
     "frame-rate": [
       "Takılmayan filmler",
@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Hız testi",
-      "İnternetinizi tek dokunuşla ölçer; Wi-Fi sinyalini, gecikmeyi ve hızı sade sözcüklerle gösterir.",
+      "İnternet hızınızı tek dokunuşla ölçer, sade sözcüklerle. Wi-Fi sinyali ve gecikme Teşhis’te.",
       "Ayarlar › Gelişmiş › Ağ."
     ]
   },

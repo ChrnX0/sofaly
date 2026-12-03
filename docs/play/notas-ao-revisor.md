@@ -8,13 +8,14 @@ Texto em inglês (o revisor lê em inglês); colar no campo "Notas para o reviso
 Sofaly is a home screen (launcher) for Google TV / Android TV, built for older and non-technical people: big letters,
 fewer buttons, and a family member can help from afar. Everything below is **off by default** and turned on by the
 person at the TV, with an on-screen explanation. Sofaly has no user accounts, ads, or analytics or telemetry of its own. The Google ML Kit library bundled for on-device subtitle translation sends Google's standard diagnostics (device model, OS and app version, per-installation ID, event and error codes) to Google; it is declared in Data safety. Our small API (api.sofaly.tv) only relays podcast search,
-podcast transcripts and Pro weather to their providers (keys stay server-side); it receives the request, never an account.
+podcast transcripts and Pro weather to their providers (keys stay server-side); it receives the request, never an account. One opt-in exception, "Help other homes" (off by default, asked once on the TV with a screen that lists what goes and what never leaves): once a day it sends a small package of closed-list fields to api.sofaly.tv: app version, device maker/model, Android version, RAM and disk size, 32/64-bit, a code that changes every day, and up to 20 repair cases (area, cause, what changed before, the package of the app that failed, coarse device state). No free text, no app list, no account. It is declared in Data safety.
 
 **1. Accessibility service (`AccessibilityService`, declared with `isAccessibilityTool=false`)**
 - Why: Google TV's own launcher has a higher HOME priority than any third-party launcher, so the HOME button would
   always go back to it. The service (a) sends HOME presses to Sofaly, (b) lets long-press keys open favourite apps,
-  (c) lets the family's remote help reach the TV. It does not read other apps' content for any other purpose, does not
-  log text, and does not send anything off the device.
+  (c) lets the family's remote help reach the TV; (d) when the person asks for it from the home web panel (LAN, PIN), takes a
+  screenshot of the TV (`takeScreenshot`) to show on the family member's phone. It does not read other apps' content for
+  any other purpose, does not log text, and does not send anything off the home network.
 - Alternative tried and dropped: `RoleManager.ROLE_HOME` / preferred activity — ignored by Google TV (launcherx has priority 2).
 - Prominent disclosure: shown before the system Accessibility settings open; the person must press "Agree" with the remote.
 
@@ -27,12 +28,15 @@ podcast transcripts and Pro weather to their providers (keys stay server-side); 
 
 **3. Device Owner (optional, only set by the person through ADB / setup)**
 - Why: kiosk-style "simple mode" for an older relative: hide apps, keep Sofaly as HOME, always-on VPN for parental DNS.
-  Uses only `DevicePolicyManager` APIs. Never wipes, never transfers ownership.
+  Uses only `DevicePolicyManager` APIs. Never wipes, never transfers ownership. This build cannot make itself Device Owner (the
+  on-TV trick that briefly disables Google Play services is removed here, `PlayPolicy.Power.DEVICE_OWNER_TRICK`); it is set from a computer with `dpm set-device-owner`.
 
 **4. No lending of powers** — this build does not share the shell or Device Owner with other apps (no Shizuku- or
 Dhizuku-compatible server components in the manifest).
 
-**5. Notification listener** — only to show "Now playing" (title and artwork of the media session) on the home screen.
+**5. Notification listener** — in this build, OFF until the person agrees. Turning on "Now playing" (screensaver, screen captions) opens a full-screen notice (`NotificacaoAvisoActivity`) that says what is read (notifications of other apps: app, title, text; and what other apps are playing), what for (screensaver, quick panel, "Now playing"), that it stays only in the TV's memory (never on disk, never sent off the TV) and that it can be turned off in Android's Notification access. Nothing is switched on before "I agree" (`NotificationConsent`). After "I agree" Sofaly opens Android's own "Notification access" screen, where the person switches it on; only if that screen does not exist on the device does it fall back to its own shell.
+
+**5b. Page video finder in the browser** — in this build. It looks at the addresses the web page itself loads and offers "Play in Sofaly" for a video the page already shows; it does not download, store or send anything, and does not bypass DRM.
 
 **6. Help from afar (family)**
 - The only action is a help request started by the person: holding BACK for 3 s. Consent is given on the TV, with a
@@ -44,7 +48,7 @@ Dhizuku-compatible server components in the manifest).
 catalog, over the person's own Tailscale account. Every action shows a notice on the TV. Shell commands from AI are
 blocked by default and need the PIN. **AI never uses the accessibility service in this build**: keys the assistant asks
 for go through the paired shell (`input keyevent`), HOME opens Sofaly by Intent, text goes through `input text`, and the
-tools that read or click other apps' screens are not included (`PlayPolicy.kt`). The accessibility service only acts on
+tools that read, photograph or click other apps' screens (`elementos_na_tela`, `tocar_elemento`, `ver_tela`) are not included (`PlayPolicy.kt`). The accessibility service only acts on
 the person's own key presses and on routines the person set up.
 
 **8. Payments** — This build has no purchases, subscriptions or external payment links. Every feature is available to every

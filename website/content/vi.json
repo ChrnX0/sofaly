@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Phút giây ấm cúng trên TV của bạn",
-    "description": "Sofaly là màn hình chính cho Google TV và Android TV: ứng dụng của bạn trong một thanh duy nhất, theo danh mục (Xem, Nghe, Chơi, Ứng dụng), chữ lớn và không quảng cáo.",
+    "description": "Sofaly là màn hình chính cho Google TV và Android TV: một thanh ứng dụng theo danh mục, chữ lớn và không quảng cáo.",
     "eyebrow": "Màn hình chính cho Google TV và Android TV",
     "h1": "Phút giây ấm cúng trên TV của bạn.",
     "lead": "Sofaly thay màn hình chính của TV bằng một hình chữ thập gọn gàng: Xem, Nghe, Chơi và Ứng dụng, chữ lớn và không quảng cáo. Nó còn trông nhà, đánh thức bạn và nói chuyện với điện thoại của bạn.",
@@ -153,7 +153,7 @@
       [
         "access",
         "Cả ông bà cũng dùng được",
-        "Chữ lớn, chế độ đơn giản đọc tên ứng dụng, độ tương phản cao và trình đọc màn hình. Bằng 27 ngôn ngữ."
+        "Chữ lớn, một màn hình dễ dùng đọc to tên ứng dụng, độ tương phản cao và trình đọc màn hình. Có 27 ngôn ngữ."
       ],
       [
         "alarm",
@@ -307,13 +307,13 @@
     ],
     "now-playing": [
       "Đang phát",
-      "Đảo ở trên cùng hiện ảnh bìa và tên của nội dung đang phát. OK để tạm dừng hoặc tiếp tục, giữ OK để mở ứng dụng.",
+      "Một hòn đảo ở trên cùng với ảnh bìa và tên của nội dung đang phát. OK để tạm dừng hoặc tiếp tục, giữ OK để mở ứng dụng.",
       "Bật trong Màn hình chính › Thêm tùy chọn."
     ],
     "themes": [
       "Giao diện và hình nền",
-      "Tối, với ảnh của mục đang chọn. Thư viện ảnh, với một bức tranh của The Met mỗi ngày. Bầu trời, với vệ tinh và bản đồ. Hoặc hình nền của riêng bạn, ảnh hay video. Hình nền từ plugin cũng dùng được, như cảnh quay trên không của Overflight.",
-      "Tối, Thư viện ảnh và Bầu trời trong Basic; các giao diện khác trong Pro."
+      "Tối, với ảnh của mục đang chọn. Thư viện ảnh, với một bức tranh của The Met mỗi ngày. Bầu trời thật, với vệ tinh và bản đồ. Hoặc hình nền của riêng bạn, ảnh hay video. Hình nền từ plugin cũng dùng được, như cảnh quay trên không của Overflight.",
+      "Tối, Thư viện ảnh, Bầu trời thật và Hình nền của tôi trong Basic; các giao diện khác trong Pro."
     ],
     "icons": [
       "Biểu tượng bạn thích",
@@ -323,40 +323,40 @@
     "card-moon": [
       "Tuần trăng",
       "Mặt trăng đêm nay và phần được chiếu sáng, tính ngay trên TV, không cần internet.",
-      "Trong dự báo, trên trình bảo vệ màn hình và trên biểu tượng thời tiết vào ban đêm. Cài đặt › Giao diện."
+      "Trong dự báo, trên trình bảo vệ màn hình và trên biểu tượng thời tiết vào ban đêm. Cài đặt › Màn hình chính."
     ],
     "card-countdown": [
       "Đếm ngược",
       "Còn bao nhiêu ngày đến ngày bạn chọn, hoặc đến ngày lễ tiếp theo.",
-      "Trong đảo ở đầu màn hình. Cài đặt › Giao diện."
+      "Trong hòn đảo ở đầu màn hình. Cài đặt › Màn hình chính."
     ],
     "card-reminder": [
       "Lời nhắc việc nhà",
       "Một ghi chú lặp lại vào các ngày trong tuần bạn chọn: ngày đổ rác tái chế, uống thuốc, một lớp học.",
-      "Trong đảo ở đầu màn hình. Cài đặt › Giao diện."
+      "Trong hòn đảo ở đầu màn hình. Cài đặt › Màn hình chính."
     ],
     "card-status": [
       "Trạng thái dịch vụ của bạn",
       "TV kiểm tra một địa chỉ bạn cung cấp và cho biết nó có hoạt động không: máy chủ tại nhà, trang web của cửa hàng.",
-      "Trong đảo ở đầu màn hình. Cài đặt › Giao diện."
+      "Trong hòn đảo ở đầu màn hình. Bảng điều khiển › Extras."
     ],
     "card-rates": [
       "Tỷ giá hôm nay",
       "Tiền tệ, bitcoin và ether theo giá hôm nay, từ các nguồn chính thức mở.",
-      "Bên cạnh thời tiết, trên thanh trên cùng. Cài đặt › Giao diện."
+      "Bên cạnh thời tiết, trên thanh trên cùng. Cài đặt › Màn hình chính."
     ],
     "card-match": [
       "Trận đấu tiếp theo của đội bạn",
       "Khi nào và gặp ai trong trận tiếp theo của đội bạn, trên một thẻ ở màn hình chính.",
-      "Trên màn hình chính. Cài đặt › Giao diện."
+      "Trên màn hình chính, cạnh TV. Bảng điều khiển › Extras."
     ],
     "plugin-cards": [
       "Thẻ từ ứng dụng khác",
       "Ngoài các thẻ của Sofaly, ứng dụng đối tác đưa thẻ của họ lên màn hình chính: đơn giao hàng, xe buýt, thông báo của tòa nhà.",
-      "Các thẻ hiện ở cuối Xem."
+      "Chúng hiện trên màn hình chính; quản lý trong Cài đặt › Màn hình chính › Plugin."
     ],
     "network-library": [
-      "Từ máy tính",
+      "Từ mạng",
       "Video, nhạc và ảnh từ Plex, Jellyfin, Emby, thư mục trên PC hoặc NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP và ổ USB.",
       "Máy chủ đang bật và ổ USB tự hiện ra; những nguồn khác thêm trong mục Thêm."
     ],
@@ -387,8 +387,8 @@
     ],
     "auto-subtitles": [
       "Phụ đề tự động",
-      "Khi không có phụ đề bằng ngôn ngữ của bạn, TV sẽ dịch phụ đề đang có.",
-      "Chọn trong menu phụ đề của trình phát."
+      "Khi âm thanh của phim không phải ngôn ngữ của bạn, TV tự tìm phụ đề trên mạng.",
+      "Tự động: không cần chọn. Cài đặt › TV và phim."
     ],
     "movie-pages": [
       "Trang phim đầy đủ",
@@ -423,16 +423,16 @@
     "podcast-player": [
       "Trình phát toàn màn hình",
       "Ảnh bìa lớn, chương, tốc độ và hẹn giờ ngủ dừng ở cuối tập.",
-      "Nghe › Đang phát › Mở trình phát."
+      "Nghe › Podcast › OK trên Tiếp tục."
     ],
     "phone-sound": [
       "Âm thanh trong tai nghe của bạn",
       "Âm thanh của phim được chuyển sang tai nghe điện thoại, đồng bộ, để xem ban đêm mà không đánh thức ai.",
-      "Menu ▼ của trình phát › Âm thanh trên điện thoại."
+      "Phím MENU của trình phát › Nghe bằng tai nghe (điện thoại)."
     ],
     "games-hub": [
       "Mọi trò chơi của bạn ở một chỗ",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch và các trò chơi trên TV rời khỏi danh mục Ứng dụng và nằm trong Chơi, chia thành Đám mây, Từ PC, Retro và Trên TV.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch và các trò chơi của TV rời khỏi Ứng dụng và nằm trong Chơi, gom thành Trên đám mây, Từ PC và máy console, Retro và Trò chơi trên TV.",
       "Giữ OK trên một trò chơi để đổi nhóm."
     ],
     "pc-games": [
@@ -462,8 +462,8 @@
     ],
     "apps-top": [
       "Ứng dụng yêu thích ở phía trước",
-      "Ứng dụng hiện 8 ứng dụng bạn mở nhiều nhất, và “Tất cả ứng dụng” mang phần còn lại dưới dạng lưới.",
-      "Trong danh mục Ứng dụng."
+      "Các ứng dụng bạn mở nhiều nhất đứng đầu trong mỗi danh mục, và “Tất cả ứng dụng” đưa phần còn lại vào một lưới.",
+      "Trên màn hình chính."
     ],
     "apps-organize": [
       "Theo cách của bạn",
@@ -496,7 +496,7 @@
       "Màn hình và nguồn › Tắt khi không dùng."
     ],
     "recipes": [
-      "Công thức có sẵn",
+      "Cảnh có sẵn",
       "Ngủ, Phim truyền hình và Trận đấu thiết lập TV chỉ trong một lần (âm thanh, màn hình và thông báo). Một lần OK để áp dụng, một lần nữa để hoàn tác.",
       "Bảng nhanh."
     ],
@@ -537,7 +537,7 @@
     ],
     "forecast": [
       "Dự báo toàn màn hình",
-      "24 giờ tới, biểu đồ mưa, 9 ngày, chất lượng không khí, mặt trời và mặt trăng.",
+      "Hiện tại và mẹo, các giờ tới kèm khả năng mưa, 9 ngày, chi tiết, mặt trời và mặt trăng.",
       "OK trên thời tiết."
     ],
     "rain-alert": [
@@ -618,7 +618,7 @@
     "video-message": [
       "Tin nhắn video",
       "Một đoạn video ngắn của gia đình hiện trên TV kèm tên người gửi.",
-      "Từ bảng điều khiển trên điện thoại."
+      "Gửi qua liên kết gia đình."
     ],
     "web-panel": [
       "Bảng điều khiển trên điện thoại và máy tính",
@@ -711,9 +711,9 @@
       "Màn hình chính › Cỡ chữ."
     ],
     "simple-mode": [
-      "Chế độ đơn giản",
+      "Màn hình dễ dùng",
       "Thẻ lớn, ít thứ trên màn hình và tên ứng dụng được đọc to. Dành cho người thấy điều khiển khó dùng.",
-      "Màn hình chính › Thêm tùy chọn."
+      "Cài đặt › Màn hình chính › Màn hình dễ dùng."
     ],
     "read-aloud": [
       "Đọc to",
@@ -723,7 +723,7 @@
     "contrast": [
       "Độ tương phản cao",
       "Chữ có tỷ lệ tương phản 7:1 và mọi màn hình đều đọc được bằng trình đọc màn hình của Android.",
-      "Theo cài đặt hỗ trợ tiếp cận của TV."
+      "Cài đặt › Màn hình chính › Đọc › Tương phản cao."
     ],
     "no-ads": [
       "Hoàn toàn không quảng cáo",
@@ -748,7 +748,7 @@
     "usage": [
       "Internet theo ứng dụng",
       "Mỗi ứng dụng đã dùng bao nhiêu internet và đã kết nối với ai, lưu trên TV trong 7 ngày.",
-      "Nâng cao › Mạng."
+      "Nâng cao › Extras › Công cụ."
     ],
     "google-inside": [
       "Google vẫn hoạt động",
@@ -758,7 +758,7 @@
     "motion": [
       "Hiệu ứng chuyển động hợp với TV của bạn",
       "TV mạnh tạo hiệu ứng cho mọi thứ; TV đơn giản hơn chỉ tạo hiệu ứng cho những gì bạn chọn và tự giảm khi bị rớt khung hình.",
-      "Cài đặt › Giao diện."
+      "Cài đặt › Màn hình và nguồn."
     ],
     "frame-rate": [
       "Phim không bị giật",
@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Kiểm tra tốc độ internet",
-      "Đo internet chỉ với một lần chạm và hiển thị tín hiệu Wi-Fi, độ trễ và tốc độ bằng lời dễ hiểu.",
+      "Đo tốc độ internet của bạn chỉ với một lần chạm, bằng lời đơn giản. Tín hiệu Wi-Fi và độ trễ nằm trong Chẩn đoán.",
       "Cài đặt › Nâng cao › Mạng."
     ]
   },
@@ -780,7 +780,7 @@
     "basic_who": "Cho người ngồi trên sofa",
     "pro_who": "Cho người chăm lo TV",
     "ultra_who": "Cho ngôi nhà và gia đình",
-    "basic_text": "Màn hình chính, trình phát, Nghe, Chơi, báo thức, trình bảo vệ màn hình và toàn bộ tính năng hỗ trợ tiếp cận.",
+    "basic_text": "Màn hình chính, trình phát, Nghe, Chơi, đồng hồ báo thức, trình bảo vệ màn hình và toàn bộ tính năng trợ năng.",
     "pro_text": "Mọi thứ trong Basic, thêm điện thoại, tự động hóa, nhà thông minh, tin nhắn từ xa, thẻ có sẵn cho màn hình chính và cá nhân hóa đầy đủ.",
     "ultra_text": "Mọi thứ trong Pro, thêm thời tiết từ ba mô hình, trang phim đầy đủ, phụ đề tự động, nhiều ngôi nhà và xem cùng nhau.",
     "includes": "Bao gồm",

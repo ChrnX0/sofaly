@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Gemütliche Zeit mit deinem Fernseher",
-    "description": "Sofaly ist der Startbildschirm für Google TV und Android TV: deine Apps in einer einzigen Leiste, nach Kategorie (Ansehen, Hören, Spielen, Apps), große Schrift und keine Werbung.",
+    "description": "Sofaly ist der Startbildschirm für Google TV und Android TV: eine Leiste mit Apps nach Kategorie, große Schrift und keine Werbung.",
     "eyebrow": "Startbildschirm für Google TV und Android TV",
     "h1": "Gemütliche Zeit mit deinem Fernseher.",
     "lead": "Sofaly ersetzt den Startbildschirm deines Fernsehers durch ein aufgeräumtes Kreuz: Ansehen, Hören, Spielen und Apps, in großer Schrift und ohne Werbung. Dazu kümmert sie sich ums Zuhause, weckt dich und spricht mit deinem Handy.",
@@ -153,7 +153,7 @@
       [
         "access",
         "Auch für Großeltern",
-        "Große Schrift, ein einfacher Modus, der den App-Namen ansagt, hoher Kontrast und Bildschirmleser. In 27 Sprachen."
+        "Große Schrift, eine einfache Ansicht, die den App-Namen ansagt, hoher Kontrast und Bildschirmleser. In 27 Sprachen."
       ],
       [
         "alarm",
@@ -307,13 +307,13 @@
     ],
     "now-playing": [
       "Läuft gerade",
-      "Die Insel oben zeigt Cover und Titel. OK pausiert oder spielt weiter, OK halten öffnet die App.",
+      "Eine Insel oben mit Cover und Titel dessen, was gerade läuft. OK pausiert oder spielt weiter, OK halten öffnet die App.",
       "Unter Startbildschirm › Weitere Optionen einschalten."
     ],
     "themes": [
       "Designs und Hintergründe",
-      "Dunkel, mit dem Bild des Fokus. Galerie, mit einem Gemälde aus dem Met pro Tag. Himmel, mit Satellit und Karte. Oder dein eigener Hintergrund, Foto oder Video. Auch Plugin-Hintergründe gehen, etwa die Luftaufnahmen von Overflight.",
-      "Dunkel, Galerie und Himmel in Basis; die übrigen in Pro."
+      "Dunkel, mit dem Bild des Fokus. Galerie, mit einem Gemälde aus dem Met pro Tag. Echter Himmel, mit Satellit und Karte. Oder dein eigener Hintergrund, Foto oder Video. Auch Plugin-Hintergründe gehen, etwa die Luftaufnahmen von Overflight.",
+      "Dunkel, Galerie, Echter Himmel und Mein Hintergrund in Basis; die übrigen in Pro."
     ],
     "icons": [
       "Symbole nach Wunsch",
@@ -323,40 +323,40 @@
     "card-moon": [
       "Mondphase",
       "Der Mond von heute und wie viel davon beleuchtet ist, auf dem Fernseher selbst berechnet, ohne Internet.",
-      "In der Vorhersage, im Bildschirmschoner und nachts am Wettersymbol. Einstellungen › Darstellung."
+      "In der Vorhersage, im Bildschirmschoner und nachts am Wettersymbol. Einstellungen › Startbildschirm."
     ],
     "card-countdown": [
       "Countdown",
       "Wie viele Tage bis zu einem Datum Ihrer Wahl bleiben, oder bis zum nächsten Feiertag.",
-      "In der Insel oben am Bildschirm. Einstellungen › Darstellung."
+      "In der Insel oben am Bildschirm. Einstellungen › Startbildschirm."
     ],
     "card-reminder": [
       "Haus-Erinnerung",
       "Ein Hinweis, der an den gewählten Wochentagen wiederkommt: Wertstofftag, Medikament, Kurs.",
-      "In der Insel oben am Bildschirm. Einstellungen › Darstellung."
+      "In der Insel oben am Bildschirm. Einstellungen › Startbildschirm."
     ],
     "card-status": [
       "Status Ihres Dienstes",
       "Der Fernseher prüft eine Adresse Ihrer Wahl und zeigt, ob sie erreichbar ist: der Heimserver, die Website des Ladens.",
-      "In der Insel oben am Bildschirm. Einstellungen › Darstellung."
+      "In der Insel oben am Bildschirm. Steuerung › Extras."
     ],
     "card-rates": [
       "Kurse des Tages",
       "Währungen, Bitcoin und Ether zum Tageswert, aus offenen amtlichen Quellen.",
-      "Neben dem Wetter, in der oberen Leiste. Einstellungen › Darstellung."
+      "Neben dem Wetter, in der oberen Leiste. Einstellungen › Startbildschirm."
     ],
     "card-match": [
       "Nächstes Spiel Ihres Teams",
       "Wann und gegen wen Ihr Team als Nächstes spielt, auf einer Karte im Startbildschirm.",
-      "Auf dem Startbildschirm. Einstellungen › Darstellung."
+      "Auf dem Startbildschirm, neben TV. Steuerung › Extras."
     ],
     "plugin-cards": [
       "Karten anderer Apps",
       "Neben den Karten von Sofaly legen Partner-Apps ihre eigene auf den Startbildschirm: die Lieferung, der Bus, der Hinweis der Hausverwaltung.",
-      "Karten erscheinen am Ende von Ansehen."
+      "Sie erscheinen auf dem Startbildschirm; verwalte sie unter Einstellungen › Startbildschirm › Plugins."
     ],
     "network-library": [
-      "Vom Computer",
+      "Aus dem Netzwerk",
       "Videos, Musik und Fotos von Plex, Jellyfin, Emby, PC- oder NAS-Ordnern (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP und USB-Sticks.",
       "Laufende Server und USB-Sticks erscheinen von selbst; der Rest über Hinzufügen."
     ],
@@ -387,8 +387,8 @@
     ],
     "auto-subtitles": [
       "Automatische Untertitel",
-      "Gibt es keine Untertitel in deiner Sprache, übersetzt der Fernseher die vorhandenen.",
-      "Im Untertitelmenü wählen."
+      "Ist der Ton des Films nicht in deiner Sprache, sucht der Fernseher von selbst online einen Untertitel.",
+      "Automatisch: du musst ihn nicht wählen. Einstellungen › TV und Filme."
     ],
     "movie-pages": [
       "Vollständige Filmseiten",
@@ -423,16 +423,16 @@
     "podcast-player": [
       "Vollbild-Player",
       "Großes Cover, Kapitel, Geschwindigkeit und ein Schlaf-Timer, der am Folgenende pausiert.",
-      "Hören › Läuft gerade › Player öffnen."
+      "Hören › Podcasts › OK auf Weiterhören."
     ],
     "phone-sound": [
       "Ton im Kopfhörer",
       "Der Filmton geht synchron in die Kopfhörer am Handy, um nachts niemanden zu wecken.",
-      "▼-Menü des Players › Ton aufs Handy."
+      "MENÜ-Taste des Players › Ton über Kopfhörer (Handy)."
     ],
     "games-hub": [
       "Alle Spiele an einem Ort",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch und die Spiele des Fernsehers verlassen die Kategorie Apps und wohnen in Spielen, sortiert in Cloud, Vom PC, Retro und Auf dem TV.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch und die Spiele des Fernsehers verlassen Apps und wohnen in Spielen, sortiert in Cloud, Vom PC, Retro und Auf dem TV.",
       "OK auf einem Spiel halten, um die Gruppe zu wechseln."
     ],
     "pc-games": [
@@ -462,8 +462,8 @@
     ],
     "apps-top": [
       "Deine Favoriten vorne",
-      "Apps zeigt die 8 meistgeöffneten, „Alle Apps“ den Rest in einem Raster.",
-      "In der Kategorie Apps."
+      "Die meistgeöffneten Apps stehen in jeder Kategorie zuerst, und „Alle Apps“ bringt den Rest in einem Raster.",
+      "Auf dem Startbildschirm."
     ],
     "apps-organize": [
       "Nach deiner Art",
@@ -496,7 +496,7 @@
       "Bildschirm und Energie › Bei Nichtnutzung aus."
     ],
     "recipes": [
-      "Fertige Rezepte",
+      "Fertige Szenen",
       "Schlafen, Seifenoper und Spiel stellen den Fernseher auf einmal ein (Ton, Bild, Hinweise). Ein OK setzt, ein weiteres macht es rückgängig.",
       "Schnellmenü."
     ],
@@ -537,7 +537,7 @@
     ],
     "forecast": [
       "Vorhersage im Vollbild",
-      "Die nächsten 24 Stunden, Regendiagramm, 9 Tage, Luftqualität, Sonne und Mond.",
+      "Jetzt und Tipps, die nächsten Stunden mit der Regenwahrscheinlichkeit, 9 Tage, Details, die Sonne und der Mond.",
       "OK auf dem Wetter."
     ],
     "rain-alert": [
@@ -618,7 +618,7 @@
     "video-message": [
       "Videonachrichten",
       "Ein kurzes Familienvideo erscheint auf dem Fernseher mit dem Namen des Absenders.",
-      "Über das Panel am Handy."
+      "Über den Familienlink gesendet."
     ],
     "web-panel": [
       "Panel auf Handy und Computer",
@@ -711,9 +711,9 @@
       "Startbildschirm › Textgröße."
     ],
     "simple-mode": [
-      "Einfacher Modus",
+      "Einfache Ansicht",
       "Große Karten, weniger auf dem Bildschirm und der App-Name wird angesagt. Für alle, denen die Fernbedienung schwerfällt.",
-      "Startbildschirm › Weitere Optionen."
+      "Einstellungen › Startbildschirm › Einfache Ansicht."
     ],
     "read-aloud": [
       "Vorlesen",
@@ -723,7 +723,7 @@
     "contrast": [
       "Hoher Kontrast",
       "Text mit Kontrast 7:1 und alle Bildschirme lesbar für den Android-Bildschirmleser.",
-      "Folgt der Bedienungshilfe des Fernsehers."
+      "Einstellungen › Startbildschirm › Lesen › Hoher Kontrast."
     ],
     "no-ads": [
       "Keinerlei Werbung",
@@ -748,7 +748,7 @@
     "usage": [
       "Internet pro App",
       "Wie viel Internet jede App verbraucht hat und mit wem sie sprach, 7 Tage auf dem Fernseher gespeichert.",
-      "Erweitert › Netzwerk."
+      "Erweitert › Extras › Werkzeuge."
     ],
     "google-inside": [
       "Google funktioniert weiter",
@@ -758,7 +758,7 @@
     "motion": [
       "Animation passend zu deinem Fernseher",
       "Starke Geräte animieren alles; einfachere nur das Gewählte und schalten selbst zurück, wenn Bilder ruckeln.",
-      "Einstellungen › Darstellung."
+      "Einstellungen › Bildschirm und Energie."
     ],
     "frame-rate": [
       "Filme ohne Ruckeln",
@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Geschwindigkeitstest",
-      "Misst dein Internet mit einem Tastendruck und zeigt WLAN-Signal, Latenz und Tempo in klaren Worten.",
+      "Misst dein Internet mit einem Tastendruck, in klaren Worten. WLAN-Signal und Latenz findest du unter Diagnose.",
       "Einstellungen › Erweitert › Netzwerk."
     ]
   },

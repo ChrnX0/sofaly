@@ -5,7 +5,7 @@
     <string name="rec_subtitulo">Du kan angre det når som helst.</string>
     <string name="rec_cfg_det">Ferdige innstillinger for bestemor, barn, spillere eller utleie. Kan angres.</string>
     <string name="rec_vo">Bestemors TV</string>
-    <string name="rec_vo_det">Store kort med navn lest høyt, større tekst og en knapp for å få hjelp.</string>
+    <string name="rec_vo_det">Store kort med navn lest høyt, større tekst og en knapp \"Be om hjelp\".</string>
     <string name="rec_criancas">Barnas TV</string>
     <string name="rec_criancas_det">Bare barneinnhold, leggetid og kategorien Spill.</string>
     <string name="rec_gamer">Spillerens TV</string>
