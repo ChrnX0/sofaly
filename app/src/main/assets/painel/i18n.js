@@ -25,7 +25,15 @@
 
   window.traduzirPainelCom = function (dados) {
     const T = dados.T;
-    const P = dados.P.map(([r, e]) => [new RegExp(r), e]);
+    // traduzir() procura o texto já sem espaço nas pontas (e trocarTexto devolve o espaço do próprio nó). Chave que
+    // nasceu com espaço (" · ligado", "1. Toque em ", de pedaços montados com append) nunca casaria: ganha a gêmea
+    // aparada aqui, uma vez, e o padrão ancorado num espaço ("^ · conectado como (.+)$") perde esse espaço (03/12/2026).
+    const aparar = (s) => s.replace(/\s+/g, ' ').trim();
+    for (const k of Object.keys(T)) {
+      const c = aparar(k);
+      if (c && c !== k && !Object.prototype.hasOwnProperty.call(T, c)) T[c] = aparar(String(T[k]));
+    }
+    const P = dados.P.map(([r, e]) => /^\^ /.test(r) ? [new RegExp('^' + r.slice(2)), e.replace(/^ /, '')] : [new RegExp(r), e]);
     // Pedaços longos para textos montados por partes ("… a cada " + n + " min"): troca dentro do texto.
     const PEDACOS = Object.keys(T).filter((k) => k.length >= 18 && k.includes(' ')).sort((a, b) => b.length - a.length);
     const memo = new Map();

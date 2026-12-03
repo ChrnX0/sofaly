@@ -561,20 +561,35 @@ $('btnAcordar').addEventListener('click', async () => {
 
 // ---------- testador de teclas e diário de DNS ----------
 
+// Uma leitura por vez (03/12/2026): cada clique começava outra volta de 1 s (2 cliques = 2 pedidos por segundo) e uma
+// leitura que falhava (demorou, TV ocupada, Wi-Fi piscou) matava a volta calada, com a saída parada em "Armado".
+// Agora o clique novo cancela a volta anterior (pela geração) e o erro aparece na saída enquanto a volta tenta de novo.
+let timerTeclas = null;
+let geracaoTeclas = 0;
 $('btnTeclas').addEventListener('click', async () => {
+  clearTimeout(timerTeclas);
+  const minha = ++geracaoTeclas;
   try {
     await chamar('POST', '/api/extras/teclas/armar');
+    if (minha !== geracaoTeclas) return;
     const saida = $('saidaExtras');
     mostrar(saida, 'Armado. Aperte os botões do controle...');
     const fim = Date.now() + 120000;
     const ler = async () => {
-      const r = await chamar('GET', '/api/extras/teclas');
-      saida.textContent = r.teclas.length ? r.teclas.map((t) => `${t.nome} (${t.codigo}) ${t.acao}${t.remapeada ? ' remapeada' : ''} · ${t.aparelho}`).join('\n')
-        : 'Armado. Aperte os botões do controle...';
-      if (Date.now() < fim && abaAberta('extras')) setTimeout(ler, 1000);
+      if (minha !== geracaoTeclas) return;
+      try {
+        const r = await chamar('GET', '/api/extras/teclas');
+        if (minha !== geracaoTeclas) return;
+        saida.textContent = r.teclas.length ? r.teclas.map((t) => `${t.nome} (${t.codigo}) ${t.acao}${t.remapeada ? ' remapeada' : ''} · ${t.aparelho}`).join('\n')
+          : 'Armado. Aperte os botões do controle...';
+      } catch (e) {
+        if (minha !== geracaoTeclas) return;
+        mostrar(saida, textoErro(e));
+      }
+      if (Date.now() < fim && abaAberta('extras')) timerTeclas = setTimeout(ler, 1000);
     };
     ler();
-  } catch (e) { mostrar($('saidaExtras'), textoErro(e)); }
+  } catch (e) { if (minha === geracaoTeclas) mostrar($('saidaExtras'), textoErro(e)); }
 });
 
 $('btnDiarioDns').addEventListener('click', async () => {
