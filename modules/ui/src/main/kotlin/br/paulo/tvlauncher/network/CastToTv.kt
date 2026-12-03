@@ -65,8 +65,10 @@ object CastToTv {
     }.getOrDefault(emptySet())
 
     /** Para a anterior (se houver), conecta e envia. [aoMudar] roda em thread de fundo a cada estado novo. */
-    fun enviar(ctx: Context, d: CastDevice, job: CastSession.Job, aoMudar: (CastSession.State, identidadeMudou: Boolean) -> Unit) {
+    fun enviar(ctx: Context, d: CastDevice, enviado: CastSession.Job, aoMudar: (CastSession.State, identidadeMudou: Boolean) -> Unit) {
         pararEnvio()   // não fecha CastFiles: o arquivo deste envio já foi publicado antes de chamar
+        // Usuário e senha da lista nunca vão ao aparelho de destino (ele grava a URL no log): a TV repassa por um endereço curto.
+        val job = CastFiles.semCredencial(enviado) ?: run { aoMudar(CastSession.State.Failed("SEM_REDE_DA_CASA"), false); return }
         val pins = PrefsPins(ctx)
         lateinit var sender: CastSender
         sender = CastSender(job, { onMsg: (CastMessage) -> Unit, onClosed: (String) -> Unit ->
