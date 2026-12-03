@@ -33,7 +33,13 @@ object EntreTvs {
 
     /** As outras TVs da conta (lista que o túnel publica). Vazio: opção desligada, túnel parado ou sem outras TVs. */
     fun outras(ctx: Context): List<JuntoRegras.Tv> =
-        if (!ligado(ctx)) emptyList() else JuntoRegras.outrasTvs(TunelTailscale.pares, TunelTailscale.nome(ctx))
+        if (!ligado(ctx)) emptyList() else tvsDeTeste ?: JuntoRegras.outrasTvs(TunelTailscale.pares, TunelTailscale.nome(ctx))
+
+    /** Só para teste: a lista de TVs da conta no lugar da do túnel (que só existe com o Tailscale rodando). */
+    @androidx.annotation.VisibleForTesting @Volatile var tvsDeTeste: List<JuntoRegras.Tv>? = null
+
+    /** Só para teste: a "rede" entre as TVs (host, caminho, corpo) -> resposta, no lugar do https do túnel. */
+    @androidx.annotation.VisibleForTesting @Volatile var transporteDeTeste: ((String, String, JSONObject?) -> Resposta)? = null
 
     /**
      * As TVs com quem dá para assistir junto: as da conta Tailscale ([outras]) e as casas ligadas pelo código de 8
@@ -58,6 +64,7 @@ object EntreTvs {
      * tela. Só vai para TV da lista da conta, montada pelo sufixo do NOSSO nome (nada de endereço vindo de fora).
      */
     fun chamar(ctx: Context, host: String, caminho: String, corpo: JSONObject? = null): Resposta {
+        transporteDeTeste?.let { return it(host, caminho, corpo) }
         // Casa do relay: vai cifrado pela caixa postal, sem resposta da outra TV (só "o servidor guardou").
         br.paulo.tvlauncher.relay.RelayCasas.idDoHost(host)?.let { id ->
             val t0 = System.currentTimeMillis()
