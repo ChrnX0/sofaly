@@ -60,6 +60,15 @@ class LauncherApp : Application() {
         }
     }
 
+    /**
+     * StrictMode no APK de depuração (DebugStrictMode.kt): o mais cedo possível em cada processo, antes até dos
+     * ContentProviders (que sobem entre este ponto e o onCreate). No release não faz nada.
+     */
+    override fun attachBaseContext(base: android.content.Context) {
+        super.attachBaseContext(base)
+        DebugStrictMode.install(getProcessName())
+    }
+
     override fun onCreate() {
         super.onCreate()
         instancia = this

@@ -223,6 +223,7 @@ which references shaped the result.
   `-Psubmenus -PcomDados` walks every focusable of those screens with data into `app/build/telas/submenus-com-dados/`.
 - Android 14 forces the HOME app to `speed-profile`; `app/src/main/baseline-prof.txt` + `androidx.profileinstaller`
   provide the profile. Debug builds run in `verify` mode: don't measure performance with them.
+- StrictMode (debug builds only, `DebugStrictMode.kt` guarded by `BuildConfig.DEBUG`, pinned by `DebugStrictModeGateTest`): read it with `adb logcat -s StrictMode` (disk/slow calls on the main thread, leaked closeables/registrations/activities; network on main crashes).
 - Measuring: `dumpsys gfxinfo tv.sofaly.launcher reset`, return to HOME by component name 10×, `dumpsys gfxinfo`,
   and the `TvLauncher.Apps` log line (`carregar=… desenhar=…`).
 
