@@ -555,6 +555,11 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
                 c.barra.visibility = View.VISIBLE; c.barra.fracao = BarraTempo.fracao(prog.vistos.toLong(), prog.total.toLong())
             } else c.barra.visibility = View.GONE
             c.estrela.visibility = if (s.chave in interesses) View.VISIBLE else View.GONE
+            // Leitor de tela (03/12/2026, Sala): o nome some quando o pôster chega, e a célula era lida vazia. O card inteiro
+            // diz o nome, o selo LEG e a etiqueta visível ("Concluída", "3 episódios novos"...).
+            v.contentDescription = listOfNotNull(c.nome.text,
+                if (c.selo.visibility == View.VISIBLE) getString(R.string.idioma_legendado) else null,
+                if (c.etiqueta.visibility == View.VISIBLE) c.etiqueta.text else null).joinToString(", ")
             (c.capa as? CapaCartao)?.semente = Idioma.semMarca(s.nome)   // capa gerada quando não há pôster (ideia 8)
             PlayerLogos.carregar(this@SeriesActivity, s.capa, c.capa, lado = 360)
             return v
