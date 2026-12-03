@@ -663,7 +663,7 @@
     <string name="fp_pedindo">Google にコードを要求中…</string>
     <string name="fp_passos">1. スマートフォンで %1$s を開きます（または右のコードにカメラを向けます）。\n2. この TV にある Google アカウントでログインし、次を入力します:\n\n%2$s\n\nこの画面は自動的に進みます。このログインは写真の取得にのみ使われます。</string>
     <string name="fp_ok">完了: %1$s の写真がプロフィールボタンに表示されました。</string>
-    <string name="fp_sem_foto">%1$s としてログインしましたが、写真を保存できませんでした。もう一度試すか、ウェブパネル（スクリーンセーバーの写真タブ）から写真を送ってください。</string>
+    <string name="fp_sem_foto">%1$s としてログインしましたが、写真を保存できませんでした。もう一度試すか、ここで画像を選んでください: ウェブパネル › 設定 › テレビと映画 › テレビのプロフィール。</string>
     <string name="fp_falha">うまくいきませんでした: %1$s</string>
     <string name="fp_sem_google">この TV ではまだ Google ログインが設定されていません。\n\nプロフィールボタンに写真を表示する方法は 2 つ:\n• ウェブパネル › 設定 › テレビと映画 › テレビのプロフィール: スマートフォンの好きな画像を選びます。\n• Google ログインを設定し（ウェブパネル › 設定 › リモートアクセス › Googleアカウントでログイン）、ここに戻ってアカウントの写真を取得します。</string>
     <string name="vod_capitulo_n">チャプター %1$d</string>

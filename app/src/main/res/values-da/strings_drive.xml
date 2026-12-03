@@ -7,7 +7,7 @@
     <string name="drv_nao_conectada">ikke forbundet</string>
     <string name="drv_passos">1. Åbn %1$s på din telefon (eller ret kameraet mod koden til højre).\n2. Log ind med en Google-konto, der er på dette tv, og skriv:\n\n%2$s\n\n3. Tillad adgang til Google Drev. Tv\'et ser kun de filer, det selv opretter (mappen OneTV-backup), aldrig resten af dit Drev.\n\nDenne skærm fortsætter af sig selv.</string>
     <string name="drv_ok">Færdig: %1$s er forbundet. Vælg \"Google Drev\" på linjen Ekstra kopi, så den natlige sikkerhedskopi også går dertil.</string>
-    <string name="drv_sem_google">Google-login er ikke opsat på dette tv endnu.\n\nOpsæt det i webpanelet > fanen Claude (din egen OAuth-klient, typen \"TVs and Limited Input devices\"), slå Google Drive API til i samme Google Cloud-projekt, og kom tilbage hertil.</string>
+    <string name="drv_sem_google">Google-login er ikke opsat på dette tv endnu.\n\nOpsæt det her: webpanel › Indstillinger › Fjernadgang › Login med Google-konto (din egen OAuth-klient, typen \"TVs and Limited Input devices\"), slå Google Drive API til i samme Google Cloud-projekt, og kom tilbage hertil.</string>
     <string name="drv_desconectar_pergunta">Afbryde %1$s? Kopierne, der allerede er i Google Drev, bliver dér; tv\'et holder op med at sende nye.</string>
     <string name="drv_desconectar">Afbryd</string>
     <string name="drv_restaurar">Gendan fra Google Drev</string>

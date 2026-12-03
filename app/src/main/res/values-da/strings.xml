@@ -742,7 +742,7 @@
     <string name="fp_pedindo">Beder Google om en kode…</string>
     <string name="fp_passos">1. Åbn %1$s på din telefon (eller ret kameraet mod koden til højre).\n2. Log ind med en Google-konto, der er på dette tv, og skriv:\n\n%2$s\n\nDenne skærm fortsætter af sig selv. Dette login bruges kun til at hente billedet.</string>
     <string name="fp_ok">Færdig: billedet af %1$s er nu på profilknappen.</string>
-    <string name="fp_sem_foto">Logget ind som %1$s, men billedet kunne ikke gemmes. Prøv igen, eller send et billede fra webpanelet (fanen Pauseskærmsbilleder).</string>
+    <string name="fp_sem_foto">Logget ind som %1$s, men billedet kunne ikke gemmes. Prøv igen, eller vælg et billede her: Webpanel › Indstillinger › Tv og film › Tv\'ets profiler.</string>
     <string name="fp_falha">Det virkede ikke: %1$s</string>
     <string name="fp_sem_google">Google-login er ikke opsat på dette tv endnu.\n\nTo måder at sætte et billede på profilknappen:\n• Webpanel › Indstillinger › Tv og film › Tv\'ets profiler: vælg et vilkårligt billede fra din telefon.\n• Opsæt Google-login (webpanel › Indstillinger › Fjernadgang › Login med Google-konto), og kom tilbage hertil for at hente kontoens billede.</string>
     <!-- Player sem NextLib (15/11/2026): ideias 2 a 8 -->

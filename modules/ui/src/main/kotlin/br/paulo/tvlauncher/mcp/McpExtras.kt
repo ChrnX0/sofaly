@@ -81,7 +81,7 @@ object McpExtras {
 
     private fun verTela(ctx: Context): JSONArray {
         if (!Extras.ligado(ctx, Extras.Chave.VER_TELA))
-            throw McpProtocolo.ErroFerramenta("a opção 'Ver a tela pelo Claude' está desligada na TV (Configurações > Sistema > Extras)")
+            throw McpProtocolo.ErroFerramenta("a opção 'Ver a tela pelo Claude' está desligada na TV (Configurações › Casa e acesso remoto › Acesso remoto)")
         val (jpg, motivo) = PainelControle.foto()
         val textos = TextoTela.ler()
         if (jpg == null && textos.isEmpty()) throw McpProtocolo.ErroFerramenta(motivo ?: "não consegui ler a tela")

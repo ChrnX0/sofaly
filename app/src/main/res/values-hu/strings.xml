@@ -742,7 +742,7 @@
     <string name="fp_pedindo">Kód kérése a Google-tól…</string>
     <string name="fp_passos">1. A telefonján nyissa meg ezt: %1$s (vagy irányítsa a kamerát a jobb oldali kódra).\n2. Jelentkezzen be egy ezen a TV-n lévő Google-fiókkal, és írja be:\n\n%2$s\n\nEz a képernyő magától folytatódik. Ezt a bejelentkezést csak a fotó lekérésére használjuk.</string>
     <string name="fp_ok">Kész: %1$s fotója már a profil gombon van.</string>
-    <string name="fp_sem_foto">Bejelentkezve mint %1$s, de a fotót nem sikerült menteni. Próbálja újra, vagy küldjön fotót a webpanelről (Képernyővédő fotói lap).</string>
+    <string name="fp_sem_foto">Bejelentkezve mint %1$s, de a fotót nem sikerült menteni. Próbálja újra, vagy válasszon képet itt: Webpanel › Beállítások › TV és filmek › A tévé profiljai.</string>
     <string name="fp_falha">Nem sikerült: %1$s</string>
     <string name="fp_sem_google">A Google-bejelentkezés még nincs beállítva ezen a TV-n.\n\nKét módon tehet fotót a profil gombra:\n• Webpanel › Beállítások › TV és filmek › A tévé profiljai: válasszon bármilyen képet a telefonjáról.\n• Állítsa be a Google-bejelentkezést (webpanel › Beállítások › Távoli hozzáférés › Bejelentkezés Google-fiókkal), és jöjjön vissza ide a fiók fotójáért.</string>
     <!-- Player sem NextLib (15/11/2026): ideias 2 a 8 -->

@@ -103,9 +103,72 @@ class PainelCaminhosNaTvTest {
         }
     }
 
+    /**
+     * Caça 03/12/2026: o erro do ver_tela (que a IA repete para a pessoa) mandava a "Configurações > Sistema > Extras",
+     * mas a chave VER_TELA mora no Acesso remoto (ExtrasAbas). Só em português: a IA traduz.
+     */
+    @Test fun verATelaMandaAoAcessoRemoto() {
+        assertEquals(br.paulo.tvlauncher.settings.ExtrasAbas.Aba.REMOTO, br.paulo.tvlauncher.settings.ExtrasAbas.MAPA["VER_TELA"])
+        val frase = "a opção 'Ver a tela pelo Claude' está desligada na TV (${caminhos("pt").getValue("remoto")})"
+        for (arq in listOf("modules/ui/src/main/kotlin/br/paulo/tvlauncher/mcp/McpExtras.kt", "modules/ui/src/main/kotlin/br/paulo/tvlauncher/mcp/McpPoder2.kt"))
+            assertTrue("$arq não manda ao Acesso remoto", frase in File(raiz, arq).readText())
+    }
+
+    /** Os nomes que o painel mostra na língua [l] (página e cartões), lidos do i18n-<l>.js (pt = a própria chave). */
+    private fun nomePainel(l: String, pt: String): String {
+        if (l == "pt") return pt
+        val linha = File(painel, "i18n-$l.js").readLines().singleOrNull { it.startsWith("\"$pt\":") } ?: error("i18n-$l.js sem \"$pt\"")
+        return linha.substringAfter("\":\"").substringBeforeLast("\"")
+    }
+
+    /**
+     * Caça 03/12/2026: o painel mandava à "aba Claude", que não existe desde o painel v3. Cada frase cita a página e o
+     * cartão do painel ("Acesso remoto › Login pela conta Google"), com os nomes que o painel mostra em cada língua.
+     */
+    @Test fun oPainelMandaAosCartoesDoAcessoRemoto() {
+        val r = "Acesso remoto"; val mcp = "Claude pela internet (MCP)"; val g = "Login pela conta Google"; val ts = "Rede Tailscale"
+        val frases = mapOf(
+            "O acesso pela internet está desligado: ligue em $r › $mcp." to listOf(r, mcp),
+            "Ligado, esperando o Tailscale criar o endereço (veja $r › $mcp)." to listOf(r, mcp),
+            "falta o login Google da TV ($r › $g)" to listOf(r, g),
+            "Funciona só pelo endereço do Tailscale (com cadeado). Ligue antes $r › $ts." to listOf(r, ts),
+            "o endereço ainda não existe (ligue em $r › $mcp)" to listOf(r, mcp),
+        )
+        val fontesPainel = listOf("app/src/main/assets/painel/ia.js", "app/src/main/assets/painel/app.js", "app/src/main/assets/painel/chave.js",
+            "modules/ui/src/main/kotlin/br/paulo/tvlauncher/panel/PanelRoutes.kt", "modules/ui/src/main/kotlin/br/paulo/tvlauncher/panel/PanelBackup.kt")
+        val tudo = fontesPainel.joinToString("\n") { File(raiz, it).readText() }
+        val html = File(painel, "index.html").readText()
+        for (nome in listOf(mcp, g, ts)) assertTrue("o painel não tem mais o cartão \"$nome\"", "<h2>$nome</h2>" in html)
+        for ((frase, nomes) in frases) {
+            assertTrue("o painel não mostra: $frase", frase in tudo)
+            for (l in LINGUAS) {
+                val linha = File(painel, "i18n-$l.js").readLines().singleOrNull { it.startsWith("\"$frase\":") } ?: error("i18n-$l.js sem a frase: $frase")
+                val caminho = nomes.joinToString(" › ") { nomePainel(l, it) }
+                assertTrue("i18n-$l.js: \"$frase\" não cita $caminho: $linha", caminho in linha.substringAfter("\":"))
+            }
+        }
+    }
+
+    /**
+     * Caça 03/12/2026 (o contrário): a TV mandava à "aba Claude" (drv_sem_google) e à "aba Fotos do protetor"
+     * (fp_sem_foto). Cada língua cita a página e o cartão do painel com o nome que o painel mostra nela.
+     */
+    @Test fun aTvCitaOsCartoesDoPainelComONomeDoPainel() {
+        val casos = mapOf("drv_sem_google" to listOf("Acesso remoto", "Login pela conta Google"),
+            "fp_sem_foto" to listOf("TV e filmes", "Perfis da TV"))
+        for (l in listOf("pt") + LINGUAS) for ((k, nomes) in casos) {
+            val texto = textosTv(l)[k] ?: error("${pastaTv(l)} sem $k")
+            val caminho = nomes.joinToString(" › ") { nomePainel(l, it) }
+            assertTrue("${pastaTv(l)}/$k não cita $caminho: $texto", caminho in texto)
+        }
+    }
+
     /** Caminhos que mudaram com as portas e não podem voltar em nenhum texto (painel, servidor, ferramentas da IA). */
     @Test fun nenhumCaminhoVelhoNasFontes() {
-        val velhos = listOf("Configurações › Sistema › Confirmações", "Configurações › Sistema › Shell)", "Configurações do launcher >")
+        // "Sistema > Extras" e "aba Claude" (caça 03/12/2026): o Ver a tela mora no Acesso remoto e o painel não tem
+        // mais a aba Claude desde o v3 (os cartões dela estão na página Acesso remoto).
+        val velhos = listOf("Configurações › Sistema › Confirmações", "Configurações › Sistema › Shell)", "Configurações do launcher >",
+            "Sistema > Extras", "aba Claude")
         // O código de todos os módulos (a Refatoração G move telas e servidores para :core e modules/*), não só :app e :system.
         val codigo = listOf(File(raiz, "app/src/main/kotlin"), File(raiz, "core/src/main/kotlin")) +
             File(raiz, "modules").listFiles().orEmpty().map { File(it, "src/main/kotlin") }.filter { it.isDirectory }

@@ -742,7 +742,7 @@
     <string name="fp_pedindo">Đang xin mã từ Google…</string>
     <string name="fp_passos">1. Trên điện thoại, mở %1$s (hoặc hướng camera vào mã bên phải).\n2. Đăng nhập bằng tài khoản Google có trên TV này và nhập:\n\n%2$s\n\nMàn hình này sẽ tự tiếp tục. Lần đăng nhập này chỉ dùng để lấy ảnh.</string>
     <string name="fp_ok">Xong: ảnh của %1$s đã có trên nút hồ sơ.</string>
-    <string name="fp_sem_foto">Đã đăng nhập với %1$s, nhưng không lưu được ảnh. Hãy thử lại, hoặc gửi ảnh từ bảng điều khiển web (thẻ Ảnh trình bảo vệ màn hình).</string>
+    <string name="fp_sem_foto">Đã đăng nhập với %1$s, nhưng không lưu được ảnh. Hãy thử lại, hoặc chọn ảnh tại đây: Bảng điều khiển web › Cài đặt › TV và phim › Hồ sơ của TV.</string>
     <string name="fp_falha">Không thành công: %1$s</string>
     <string name="fp_sem_google">Đăng nhập Google chưa được thiết lập trên TV này.\n\nHai cách đặt ảnh trên nút hồ sơ:\n• Bảng điều khiển web › Cài đặt › TV và phim › Hồ sơ của TV: chọn bất kỳ ảnh nào từ điện thoại.\n• Thiết lập đăng nhập Google (bảng điều khiển web › Cài đặt › Truy cập từ xa › Đăng nhập bằng tài khoản Google) rồi quay lại đây để lấy ảnh tài khoản.</string>
     <!-- Player sem NextLib (15/11/2026): ideias 2 a 8 -->

@@ -7,7 +7,7 @@
     <string name="drv_nao_conectada">não conectada</string>
     <string name="drv_passos">1. No telemóvel, abra %1$s (ou aponte a câmara para o código à direita).\n2. Entre com uma conta Google que esteja nesta TV e introduza:\n\n%2$s\n\n3. Permita o acesso ao Google Drive. A TV só enxerga os ficheiros que ela mesma cria (a pasta OneTV-backup), nunca o resto do seu Drive.\n\neste ecrã continua sozinha.</string>
     <string name="drv_ok">Pronto: %1$s está conectada. Escolha \"Google Drive\" na linha Cópia extra para o backup da noite ir também para lá.</string>
-    <string name="drv_sem_google">O login Google ainda não está configurado nesta TV.\n\nConfigure no painel web > aba Claude (o seu cliente OAuth, do tipo \"TVs e dispositivos de entrada limitada\"), ligue a API do Google Drive no mesmo projeto do Google Cloud e volte aqui.</string>
+    <string name="drv_sem_google">O login Google ainda não está configurado nesta TV.\n\nConfigure no painel web › Configurações › Acesso remoto › Login pela conta Google (o seu cliente OAuth, do tipo \"TVs e dispositivos de entrada limitada\"), ligue a API do Google Drive no mesmo projeto do Google Cloud e volte aqui.</string>
     <string name="drv_desconectar_pergunta">Desconectar %1$s? As cópias que já estão no Google Drive continuam lá; a TV para de mandar novas.</string>
     <string name="drv_desconectar">Desconectar</string>
     <string name="drv_restaurar">Restaurar do Google Drive</string>

@@ -60,8 +60,8 @@
     try {
       const r = await chamar('GET', '/api/mcp');
       endereco = r.endereco || '';
-      $('iaEstado').textContent = !r.ligado ? 'O acesso pela internet está desligado: ligue na aba Claude.'
-        : endereco ? 'Ligado. Este é o endereço da sua TV:' : 'Ligado, esperando o Tailscale criar o endereço (veja a aba Claude).';
+      $('iaEstado').textContent = !r.ligado ? 'O acesso pela internet está desligado: ligue em Acesso remoto › Claude pela internet (MCP).'
+        : endereco ? 'Ligado. Este é o endereço da sua TV:' : 'Ligado, esperando o Tailscale criar o endereço (veja Acesso remoto › Claude pela internet (MCP)).';
       $('iaEndereco').textContent = endereco;
       $('iaCopiar').hidden = !endereco;
       $('iaQr').hidden = !endereco;

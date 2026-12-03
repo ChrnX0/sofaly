@@ -742,7 +742,7 @@
     <string name="fp_pedindo">Ber Google om en kod…</string>
     <string name="fp_passos">1. Öppna %1$s på telefonen (eller rikta kameran mot koden till höger).\n2. Logga in med ett Google-konto som finns på den här tv:n och skriv:\n\n%2$s\n\nDen här skärmen fortsätter av sig själv. Inloggningen används bara för att hämta fotot.</string>
     <string name="fp_ok">Klart: fotot för %1$s finns nu på profilknappen.</string>
-    <string name="fp_sem_foto">Inloggad som %1$s, men fotot kunde inte sparas. Försök igen, eller skicka ett foto från webbpanelen (fliken Skärmsläckarfoton).</string>
+    <string name="fp_sem_foto">Inloggad som %1$s, men fotot kunde inte sparas. Försök igen, eller välj en bild här: Webbpanelen › Inställningar › Tv och filmer › Tv:ns profiler.</string>
     <string name="fp_falha">Det fungerade inte: %1$s</string>
     <string name="fp_sem_google">Google-inloggning är inte konfigurerad på den här tv:n än.\n\nTvå sätt att sätta ett foto på profilknappen:\n• Webbpanelen › Inställningar › Tv och filmer › Tv:ns profiler: välj valfri bild från telefonen.\n• Konfigurera Google-inloggning (webbpanelen › Inställningar › Fjärråtkomst › Inloggning med Google-konto) och kom tillbaka hit för att hämta kontots foto.</string>
     <!-- Player sem NextLib (15/11/2026): ideias 2 a 8 -->

@@ -663,7 +663,7 @@
     <string name="fp_pedindo">Meminta kode ke Google…</string>
     <string name="fp_passos">1. Di ponsel, buka %1$s (atau arahkan kamera ke kode di kanan).\n2. Masuk dengan akun Google yang ada di TV ini lalu ketik:\n\n%2$s\n\nLayar ini berlanjut sendiri. Login ini hanya dipakai untuk mengambil foto.</string>
     <string name="fp_ok">Selesai: foto %1$s sekarang ada di tombol profil.</string>
-    <string name="fp_sem_foto">Masuk sebagai %1$s, tetapi foto tidak bisa disimpan. Coba lagi, atau kirim foto dari panel web (tab Foto screensaver).</string>
+    <string name="fp_sem_foto">Masuk sebagai %1$s, tetapi foto tidak bisa disimpan. Coba lagi, atau pilih gambar di sini: Panel web › Setelan › TV dan film › Profil TV.</string>
     <string name="fp_falha">Tidak berhasil: %1$s</string>
     <string name="fp_sem_google">Login Google belum diatur di TV ini.\n\nDua cara memasang foto di tombol profil:\n• Panel web › Setelan › TV dan film › Profil TV: pilih gambar apa pun dari ponsel.\n• Atur login Google (panel web › Setelan › Akses jarak jauh › Masuk dengan akun Google) lalu kembali ke sini untuk mengambil foto akun.</string>
     <string name="vod_capitulo_n">Bab %1$d</string>
