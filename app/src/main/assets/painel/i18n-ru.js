@@ -2368,6 +2368,12 @@ traduzirPainelCom({T:{
 "Nenhum vídeo ainda.":"Видео пока нет.",
 "esse vídeo não existe":"такого видео нет",
 "Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"На ТВ в пункте «Когда ТВ стоит на главном экране» выбрано «Главный экран темнеет», а в этом режиме фото и видео не показываются. Чтобы их видеть, выберите «Заставка» в Настройки › Экран и питание.",
+"transmitir":"транслировать",
+"parar transmissão":"остановить трансляцию",
+"Procurando TVs…":"Поиск телевизоров…",
+"Nenhuma TV encontrada.":"Телевизор не найден.",
+"Escolha a TV.":"Выберите телевизор.",
+"Transmissão parada.":"Трансляция остановлена.",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Удалить приложения ($1)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Скрыть приложения ($1)?"],
@@ -2618,4 +2624,5 @@ traduzirPainelCom({T:{
 ["^(.+) aberto na TV\\.$","$1 открыто на телевизоре."],
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","$1 $2 установлено."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 будет работать как лаунчер и читать его данные."],
+["^Enviando\\ para\\ (.+?)…$","Отправка на $1…"],
 ]});

@@ -1971,7 +1971,7 @@ async function carregarFotos() {
       try { await chamar('POST', `/api/fotos/apagar?nome=${encodeURIComponent(f.nome)}`); carregarFotos(); }
       catch (e) { mostrar($('statusFotos'), textoErro(e)); }
     });
-    legenda.append(f.nome, ' · ', apagar);
+    legenda.append(f.nome, ' · ', botaoTransmitir('foto', f.nome, $('statusFotos')), ' · ', apagar);
     caixa.append(img, legenda);
     grade.appendChild(caixa);
   }
@@ -1991,6 +1991,48 @@ $('arquivoFotos').addEventListener('change', async (ev) => {
   await carregarFotos();
   if (arquivos.length) mostrar($('statusFotos'), `${ok} de ${arquivos.length} foto(s) enviada(s).`);
 });
+
+// ---------- transmitir foto/vídeo para outra TV (PanelCast.kt, 03/12/2026) ----------
+
+/** Procura as TVs com Chromecast, mostra uma lista ao lado do item e manda o arquivo. [de] = "foto" ou "video". */
+async function transmitirPara(de, nome, ancora, status) {
+  const antiga = ancora.parentElement.querySelector('.cast-escolha');
+  if (antiga) { antiga.remove(); return; }
+  mostrar(status, 'Procurando TVs…');
+  let r;
+  try { r = await chamar('GET', '/api/cast/aparelhos'); } catch (e) { mostrar(status, textoErro(e)); return; }
+  if (!r.aparelhos.length) { mostrar(status, 'Nenhuma TV encontrada.'); return; }
+  const lista = document.createElement('span');
+  lista.className = 'cast-escolha';
+  for (const a of r.aparelhos) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'link'; b.textContent = a.nome;
+    b.addEventListener('click', async () => {
+      lista.remove();
+      try {
+        await chamar('POST', `/api/cast/enviar?de=${de}&nome=${encodeURIComponent(nome)}&aparelho=${encodeURIComponent(a.id)}`);
+        mostrar(status, `Enviando para ${a.nome}…`);
+      } catch (e) { mostrar(status, textoErro(e)); }
+    });
+    lista.append(' ', b);
+  }
+  const parar = document.createElement('button');
+  parar.type = 'button'; parar.className = 'link'; parar.textContent = 'parar transmissão';
+  parar.addEventListener('click', async () => {
+    lista.remove();
+    try { await chamar('POST', '/api/cast/parar'); mostrar(status, 'Transmissão parada.'); } catch (e) { mostrar(status, textoErro(e)); }
+  });
+  lista.append(' · ', parar);
+  ancora.after(lista);
+  mostrar(status, 'Escolha a TV.');
+}
+
+function botaoTransmitir(de, nome, status) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'link'; b.textContent = 'transmitir';
+  b.addEventListener('click', () => transmitirPara(de, nome, b, status));
+  return b;
+}
 
 // ---------- vídeos do protetor (VideosProtetor.kt) ----------
 
@@ -2019,7 +2061,7 @@ async function carregarVideos() {
       try { await chamar('POST', `/api/videos/apagar?nome=${encodeURIComponent(v.nome)}`); carregarVideos(); }
       catch (e) { mostrar($('statusVideos'), textoErro(e)); }
     });
-    linha.append(v.nome, ' · ', tamanhoLegivel(v.tamanho), ' · ', apagar);
+    linha.append(v.nome, ' · ', tamanhoLegivel(v.tamanho), ' · ', botaoTransmitir('video', v.nome, $('statusVideos')), ' · ', apagar);
     lista.appendChild(linha);
   }
 }

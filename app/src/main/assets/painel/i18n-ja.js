@@ -2368,6 +2368,12 @@ traduzirPainelCom({T:{
 "Nenhum vídeo ainda.":"動画はまだありません。",
 "esse vídeo não existe":"その動画はありません",
 "Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"テレビの「ホーム画面のまま置いたとき」が「ホームがゆっくり暗くなる」になっていて、このモードでは写真も動画も表示されません。表示するには、設定 › 画面と電源 で「スクリーンセーバー」に切り替えてください。",
+"transmitir":"キャスト",
+"parar transmissão":"キャストを停止",
+"Procurando TVs…":"テレビを検索中…",
+"Nenhuma TV encontrada.":"テレビが見つかりません。",
+"Escolha a TV.":"テレビを選んでください。",
+"Transmissão parada.":"キャストを停止しました。",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 個のアプリをアンインストールしますか？"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 個のアプリを非表示にしますか？"],
@@ -2618,4 +2624,5 @@ traduzirPainelCom({T:{
 ["^(.+) aberto na TV\\.$","$1 をテレビで開きました。"],
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","$1 $2 をインストールしました。"],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 はランチャーとして動作し、そのデータを読み取ります。"],
+["^Enviando\\ para\\ (.+?)…$","$1 に送信中…"],
 ]});

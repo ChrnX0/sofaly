@@ -2368,6 +2368,12 @@ traduzirPainelCom({T:{
 "Nenhum vídeo ainda.":"Ingen videoer ennå.",
 "esse vídeo não existe":"den videoen finnes ikke",
 "Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"På TV-en står «Når TV-en står på startskjermen» på «Startskjermen blir mørkere», som ikke viser bilder eller videoer. Bytt til «Skjermsparer» under Innstillinger › Skjerm og strøm for å se dem.",
+"transmitir":"cast",
+"parar transmissão":"stopp cast",
+"Procurando TVs…":"Søker etter TV-er…",
+"Nenhuma TV encontrada.":"Fant ingen TV.",
+"Escolha a TV.":"Velg TV.",
+"Transmissão parada.":"Cast stoppet.",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Avinstaller $1 app(er)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Skjul $1 app(er)?"],
@@ -2618,4 +2624,5 @@ traduzirPainelCom({T:{
 ["^(.+) aberto na TV\\.$","$1 åpnet på TV-en."],
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","$1 $2 installert."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 kjører som launcheren og leser dataene dens."],
+["^Enviando\\ para\\ (.+?)…$","Sender til $1…"],
 ]});

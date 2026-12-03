@@ -2368,6 +2368,12 @@ traduzirPainelCom({T:{
 "Nenhum vídeo ainda.":"Belum ada video.",
 "esse vídeo não existe":"video itu tidak ada",
 "Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"Di TV, “Saat TV diam di layar utama” diatur ke “Layar utama meredup”, yang tidak menampilkan foto atau video. Untuk melihatnya, ganti ke “Screensaver” di Setelan › Layar dan daya.",
+"transmitir":"transmisikan",
+"parar transmissão":"hentikan transmisi",
+"Procurando TVs…":"Mencari TV…",
+"Nenhuma TV encontrada.":"TV tidak ditemukan.",
+"Escolha a TV.":"Pilih TV.",
+"Transmissão parada.":"Transmisi dihentikan.",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Copot $1 aplikasi?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Sembunyikan $1 aplikasi?"],
@@ -2618,4 +2624,5 @@ traduzirPainelCom({T:{
 ["^(.+) aberto na TV\\.$","$1 dibuka di TV."],
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","$1 $2 terpasang."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 akan berjalan sebagai launcher dan membaca datanya."],
+["^Enviando\\ para\\ (.+?)…$","Mengirim ke $1…"],
 ]});

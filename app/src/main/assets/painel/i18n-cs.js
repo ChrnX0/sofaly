@@ -2368,6 +2368,12 @@ traduzirPainelCom({T:{
 "Nenhum vídeo ainda.":"Zatím žádná videa.",
 "esse vídeo não existe":"toto video neexistuje",
 "Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"Na TV je „Když TV zůstane na domovské obrazovce“ nastaveno na „Domovská obrazovka tmavne“, což neukazuje fotky ani videa. Chcete-li je vidět, přepněte na „Spořič obrazovky“ v Nastavení › Obrazovka a napájení.",
+"transmitir":"přenést",
+"parar transmissão":"zastavit přenos",
+"Procurando TVs…":"Hledání televizí…",
+"Nenhuma TV encontrada.":"Televize nenalezena.",
+"Escolha a TV.":"Vyberte televizi.",
+"Transmissão parada.":"Přenos zastaven.",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Odinstalovat aplikace ($1)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Skrýt aplikace ($1)?"],
@@ -2618,4 +2624,5 @@ traduzirPainelCom({T:{
 ["^(.+) aberto na TV\\.$","$1 otevřeno na TV."],
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","$1 $2 nainstalováno."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 poběží jako launcher a bude číst jeho data."],
+["^Enviando\\ para\\ (.+?)…$","Odesílání na $1…"],
 ]});
