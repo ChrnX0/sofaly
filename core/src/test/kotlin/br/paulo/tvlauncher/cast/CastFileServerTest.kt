@@ -61,10 +61,16 @@ class CastFileServerTest {
         assertNull(s.publish("a.jpg", "image/jpeg", 1) { ByteArrayInputStream(ByteArray(1)) })
     }
 
+    /**
+     * Confere o próprio socket, não um connect na porta: depois do close a porta efêmera volta ao sistema e outro teste
+     * rodando ao mesmo tempo pode abri-la, e o connect passa (main vermelha em 03/12/2026, run 47132004676).
+     */
     @Test fun stopFechaAPorta() {
-        val u = url(); srv.stop()
-        val port = u.substringAfter("127.0.0.1:").substringBefore('/').toInt()
-        val ok = try { Socket("127.0.0.1", port).close(); true } catch (e: Exception) { false }
-        assertTrue(!ok)
+        url()
+        val s = srv.socket!!
+        assertTrue(!s.isClosed)
+        srv.stop()
+        assertTrue(s.isClosed)
+        assertNull(srv.socket)
     }
 }

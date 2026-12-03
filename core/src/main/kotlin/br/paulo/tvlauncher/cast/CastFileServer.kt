@@ -39,6 +39,9 @@ class CastFileServer(
         runCatching { server?.close() }; server = null
     }
 
+    /** A porta aberta agora (null = fechada). Só para os testes: conferir o [stop] sem conectar numa porta efêmera que outro teste pode ter pegado. */
+    internal val socket: ServerSocket? @Synchronized get() = server
+
     @Synchronized private fun opener(id: String) = openers[id]
 
     private fun accept(s: ServerSocket) {
