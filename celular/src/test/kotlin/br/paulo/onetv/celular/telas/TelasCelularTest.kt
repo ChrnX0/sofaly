@@ -47,6 +47,7 @@ import org.robolectric.shadows.ShadowLooper
 class TelasCelularTest {
     private val saida = File("build/telas")
 
+    // Celular no modo claro: o app continua escuro (03/12/2026), a foto confere que nada vira creme.
     @Config(qualifiers = "pt-w411dp-h891dp-port-notnight-xxhdpi") @Test fun ptClaro() = conferir("pt-claro")
     @Config(qualifiers = "pt-w411dp-h891dp-port-night-xxhdpi") @Test fun ptEscuro() = conferir("pt-escuro")
     @Config(qualifiers = "en-w411dp-h891dp-port-night-xxhdpi") @Test fun enEscuro() = conferir("en-escuro")
