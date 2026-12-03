@@ -3,6 +3,7 @@
 <resources>
     <string name="cuidar_titulo">Cuidar de longe</string>
     <string name="cuidar_subtitulo">Avisos no telemóvel de quem cuida desta casa. Desligado até quem mora aqui aceitar nesta TV.</string>
+    <string name="cuidar_como">A TV pergunta primeiro no ecrã, e só um botão do comando aceita. Depois, o telemóvel escolhido recebe o pedido de ajuda, o lembrete que ninguém confirmou e o aviso de TV que não ligou. Pode desligar quando quiser.</string>
     <string name="cuidar_cfg_det">Pedido de ajuda, lembrete com confirmação, TV que não ligou. Desligado</string>
     <string name="cuidar_cfg_ligado">Ligado: os avisos vão para o telemóvel escolhido</string>
     <string name="cuidar_ligar">Ligar (perguntar a quem mora aqui)</string>

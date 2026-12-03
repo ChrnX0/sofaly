@@ -3,6 +3,7 @@
 <resources>
     <string name="cuidar_titulo">Cuidar a distancia</string>
     <string name="cuidar_subtitulo">Avisos en el móvil de quien cuida este hogar. Desactivado hasta que quien vive aquí acepte en esta TV.</string>
+    <string name="cuidar_como">La TV pregunta primero en pantalla, y solo un botón del control acepta. Después, el celular elegido recibe el pedido de ayuda, el recordatorio que nadie confirmó y el aviso de TV que no se encendió. Se puede apagar cuando quieras.</string>
     <string name="cuidar_cfg_det">Pedido de ayuda, recordatorio con confirmación, TV que no se encendió. Desactivado</string>
     <string name="cuidar_cfg_ligado">Activado: los avisos van al móvil elegido</string>
     <string name="cuidar_ligar">Activar (preguntar a quien vive aquí)</string>

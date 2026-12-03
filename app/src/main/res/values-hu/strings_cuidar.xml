@@ -3,6 +3,7 @@
 <resources>
     <string name="cuidar_titulo">Gondoskodás távolról</string>
     <string name="cuidar_subtitulo">Értesítések annak a telefonjára, aki erre az otthonra vigyáz. Kikapcsolva, amíg az itt élő személy bele nem egyezik ezen a TV-n.</string>
+    <string name="cuidar_como">A tévé először a képernyőn kérdez, és csak a távirányító gombja fogadja el. Ezután a kiválasztott telefon megkapja a segítségkérést, a meg nem erősített emlékeztetőt és az értesítést, ha a tévét nem kapcsolták be. Bármikor kikapcsolható.</string>
     <string name="cuidar_cfg_det">Segítségkérés, emlékeztető megerősítéssel, a TV nem lett bekapcsolva. Ki</string>
     <string name="cuidar_cfg_ligado">Be: az értesítések a kiválasztott telefonra mennek</string>
     <string name="cuidar_ligar">Bekapcsolás (megkérdezi az itt élőt)</string>

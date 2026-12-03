@@ -3,6 +3,7 @@
 <resources>
     <string name="cuidar_titulo">Aus der Ferne kümmern</string>
     <string name="cuidar_subtitulo">Hinweise auf das Handy der Person, die sich um diesen Haushalt kümmert. Aus, bis die Person, die hier wohnt, auf diesem Fernseher zustimmt.</string>
+    <string name="cuidar_como">Der Fernseher fragt zuerst auf dem Bildschirm, und nur eine Taste der Fernbedienung stimmt zu. Danach bekommt das gewählte Handy Hilferufe, unbestätigte Erinnerungen und den Hinweis, wenn der Fernseher nicht eingeschaltet wurde. Jederzeit abschaltbar.</string>
     <string name="cuidar_cfg_det">Hilferuf, Erinnerung mit Bestätigung, Fernseher nicht eingeschaltet. Aus</string>
     <string name="cuidar_cfg_ligado">An: Hinweise gehen an das gewählte Handy</string>
     <string name="cuidar_ligar">Einschalten (die Person fragen, die hier wohnt)</string>

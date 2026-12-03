@@ -379,7 +379,9 @@ class JogosActivity : Activity() {
             sem?.ms?.takeIf { it > 0 }?.let { duracao(it) + " · " + getString(R.string.jogos_semana_jogado) },
             sem?.topo?.takeIf { (sem.ms) > 0 }?.let { getString(R.string.jogos_semana_mais) + ": " + it },
         ).joinToString("\n")
-        return CruzOuvir.Tocando(titulo, linhas, "", COR_JOGAR, "", false, null, null, false,
+        // pausado = true só deixa o rótulo em cinza: é um estado, não algo tocando, e laranja é só marca e seleção
+        // (passada de design das telas raras, 03/12/2026).
+        return CruzOuvir.Tocando(titulo, linhas, "", COR_JOGAR, "", false, null, null, true,
             // O rótulo diz o que está embaixo: "ESTA SEMANA" só quando há horas jogadas; senão o cartão é só a rede.
             aoVivo = getString(if (linhas.isNotEmpty()) R.string.jogos_semana else R.string.cfg_sec_rede))
     }

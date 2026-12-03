@@ -3,6 +3,7 @@
 <resources>
     <string name="cuidar_titulo">Zorgen op afstand</string>
     <string name="cuidar_subtitulo">Berichten op de telefoon van iemand die voor dit huis zorgt. Uit tot de bewoner op deze tv akkoord gaat.</string>
+    <string name="cuidar_como">De tv vraagt het eerst op het scherm, en alleen een knop op de afstandsbediening zegt ja. Daarna krijgt de gekozen telefoon een hulpverzoek, een herinnering die niemand bevestigde of een melding als de tv niet aanging. Op elk moment uit te zetten.</string>
     <string name="cuidar_cfg_det">Hulpvraag, herinnering met bevestiging, tv niet aangezet. Uit</string>
     <string name="cuidar_cfg_ligado">Aan: berichten gaan naar de telefoon die je koos</string>
     <string name="cuidar_ligar">Aanzetten (vraag het de bewoner)</string>
