@@ -1,9 +1,10 @@
-:root{color-scheme:light dark;--fundo:#fff;--texto:#1c1c1e;--suave:#5c5c66;--link:#0b7a66}
-@media (prefers-color-scheme:dark){:root{--fundo:#141416;--texto:#ececf0;--suave:#a0a0aa;--link:#3ccfb0}}
-body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:46rem;margin:0 auto;padding:2rem 1rem 4rem}
-a{color:var(--link)}nav{font-size:.95rem;margin-bottom:2rem}nav a{margin-right:1rem}
-h1{font-size:1.8rem;line-height:1.25}h2{font-size:1.25rem;margin-top:2rem}
-.data,footer{color:var(--suave);font-size:.9rem}hr{border:0;border-top:1px solid var(--suave);opacity:.3;margin:3rem 0}
+:root{color-scheme:dark;--fundo:#121212;--cartao:#1E1E1E;--texto:#FFF3E6;--suave:#C8C8C8;--linha:#ffffff1f;--acento:#FF6A2B}
+body{margin:0;background:var(--fundo);color:var(--texto);font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:46rem;margin:0 auto;padding:2rem 16px 4rem}
+/* Links: texto claro sublinhado; o laranja fica para a marca e para o foco (regra do Sofaly, 03/12/2026). */
+a{color:var(--texto);text-decoration-color:#FFF3E680;text-underline-offset:.18em}a:hover,a:focus-visible{color:var(--acento);text-decoration-color:var(--acento)}
+nav{font-size:1rem;margin-bottom:2rem}nav a{margin-right:1rem}
+h1{font-size:2rem;line-height:1.2}h2{font-size:1.35rem;margin-top:2rem}
+.data,footer{color:var(--suave);font-size:.95rem}hr{border:0;border-top:1px solid var(--linha);margin:3rem 0}
 /* endereços e nomes longos em <code> quebram a linha no celular em vez de alargar a página */
 code{overflow-wrap:anywhere}
