@@ -80,9 +80,18 @@ if [ "$modo" = --ci ]; then
   linha=$(gh api "repos/$repo/actions/jobs/$job/logs" 2>/dev/null | grep -oE "merge-gate: testado main=[0-9a-f]{40} head=[0-9a-f]{40}" | head -1)
   testada=$(printf '%s' "$linha" | sed -E 's/.*main=([0-9a-f]+).*/\1/'); cabeca=$(printf '%s' "$linha" | sed -E 's/.*head=([0-9a-f]+)/\1/')
   if [ "$fim" != success ]; then
-    gh api "repos/$repo/actions/jobs/$job/logs" 2>/dev/null | grep -E " e: |::error::|What went wrong" -A2 | cut -c30- | head -30
-    echo "merge-gate: a junção do PR #$pr com a main NÃO compila ($fim). Detalhes: https://github.com/$repo/actions/runs/$run"
-    exit 1
+    # Qual passo falhou: só "Juntar" (conflito) e "Compilar" (não compila) são culpa do PR; o resto é do próprio gate.
+    passo=$(gh api "repos/$repo/actions/jobs/$job" --jq '[.steps[] | select(.conclusion=="failure")][0].name // ""')
+    erros=$(gh api "repos/$repo/actions/jobs/$job/logs" 2>/dev/null | grep -v "36;1m\|
+    echo "$erros"
+    # Compilar sem erro do compilador nem do Gradle no log (ex.: exit 126 do ./gradlew) = falha do gate, não do PR.
+    case "$passo" in Compilar*) printf '%s' "$erros" | grep -qE "^e: |What went wrong" || passo="$passo (sem erro de compilação)" ;; esac
+    case "$passo" in
+      *"sem erro de compilação"*) echo "merge-gate: o próprio gate falhou ($passo), não o PR. Detalhes: https://github.com/$repo/actions/runs/$run"; exit 2 ;;
+      Juntar*) echo "merge-gate: o PR #$pr tem conflito com a main atual. Detalhes: https://github.com/$repo/actions/runs/$run"; exit 1 ;;
+      Compilar*) echo "merge-gate: a junção do PR #$pr com a main NÃO compila. Detalhes: https://github.com/$repo/actions/runs/$run"; exit 1 ;;
+      *) echo "merge-gate: o próprio gate falhou (passo: ${passo:-?}, $fim), não o PR. Detalhes: https://github.com/$repo/actions/runs/$run"; exit 2 ;;
+    esac
   fi
   [ -z "$testada" ] && { echo "merge-gate: verde, mas não achei no log o que foi testado"; exit 2; }
   conferir_depois "$testada" "$cabeca" || exit 1
