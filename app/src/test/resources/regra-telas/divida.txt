@@ -95,7 +95,8 @@ JogosActivity.kt titulo 1
 LembreteActivity.kt titulo 1
 HomeAppArt.kt cor 2
 MainActivity.kt cor 3
-MainActivity.kt letra 5
+MainActivity.kt letra 3
+HomeCrossBuild.kt letra 2
 MainActivity.kt titulo 1
 MidiaRedeActivity.kt letra 3
 NetworkMediaAccounts.kt letra 8

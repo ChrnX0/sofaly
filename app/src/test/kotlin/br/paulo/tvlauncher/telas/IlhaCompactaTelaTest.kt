@@ -103,8 +103,8 @@ class IlhaCompactaTelaTest {
         assertTrue("reabrir no fade de fechar não conta como fechada", abrir.any { "gavetaFechada(g)" in it })
         assertTrue("o foco num chip não conta como topo no onPause", CodeSource.file("MainActivity.kt").readText().contains("|| naGaveta(f)"))
         assertTrue("o balão do foco voltou", l.none { "detalheNoBalao" in it || "balaoSegueOFoco" in it })
-        val main = CodeSource.file("MainActivity.kt").readText()
-        assertTrue("▲ da cruz não abre a gaveta antes de focar o chip", "focarBotaoDaIlha(b)" in main)
+        // A montagem da cruz (com o ▲) mudou para HomeCrossBuild.kt na frente A da refatoração G (03/12/2026).
+        assertTrue("▲ da cruz não abre a gaveta antes de focar o chip", "focarBotaoDaIlha(b)" in CodeSource.file("HomeCrossBuild.kt").readText())
         assertTrue("o clima não foi para a asa da direita", corpo("private fun MainActivity.montarAsas(").let { c -> c.any { "txtTemp.parent" in it } && c.any { "direita.addView(bloco" in it } })
         assertTrue("o foco na gaveta não recolhe os outros chips", gaveta.any { "recolherChips(gaveta" in it })
         assertTrue("fechar a gaveta não devolve os chips ao que eram", corpo("internal fun MainActivity.fecharGaveta(").any { "restaurarChips(" in it })
