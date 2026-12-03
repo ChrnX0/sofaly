@@ -249,12 +249,16 @@ class SleepingIslandLayout(
      * esperava o rodízio passar pelo que estava na tela (caça r26). Devolve true quando algo chegou (o descanso reinicia o
      * rodízio para ele ficar os 6 s inteiros).
      */
+    private var jaLeu = false
+
     fun fila(l: SleepingIsland.Leitura): Boolean {
         val nova = BarraIlha.fila(l.estado)
         val antes = BarraIlha.naVez(fila, passo)
         val mudou = !BarraIlha.mesmaEstrutura(fila, nova) || fila.map { it.texto } != nova.map { it.texto } || midia?.capa !== l.midia?.capa
-        // A primeira leitura não é "chegada": começa pelo mais importante (o começo da fila).
-        val novo = if (fila.isEmpty()) null else BarraIlha.chegou(fila, nova)
+        // A primeira leitura não é "chegada": começa pelo mais importante (o começo da fila). Fila vazia depois dela é
+        // ilha parada, e o que chega nela é chegada (como na HOME): conta por [jaLeu], não por fila vazia.
+        val novo = if (!jaLeu) null else BarraIlha.chegou(fila, nova)
+        jaLeu = true
         passo = BarraIlha.passoDepois(novo ?: antes, nova)
         fila = nova; midia = l.midia
         if (mudou) mostrar()

@@ -85,6 +85,14 @@ class SleepingIslandRegrasTest {
         assertEquals("Campainha · 22:38", il.textoNaVez)
     }
 
+    @Test fun oQueChegaNaIlhaParadaTambemEChegada() {
+        val il = ilha()
+        assertFalse(il.fila(SleepingIsland.Leitura(BarraIlha.Estado(), null)))
+        // Nada na fila e depois a campainha: o rodízio recomeça dela (antes, fila vazia contava como primeira leitura).
+        assertTrue("a campainha chegou na ilha parada", il.fila(leitura(true)))
+        assertEquals("Campainha · 22:38", il.textoNaVez)
+    }
+
     @Test fun setasAndamAFilaNosDoisSentidos() {
         val il = ilha()
         il.fila(leitura(true))
