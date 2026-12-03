@@ -417,6 +417,28 @@ class ForgetAndRemoteOutsideTest {
         assertEquals(ordem.map { nomes[it] }, teclas().map { JSONObject(it.corpo).getString("tecla") })
     }
 
+    /**
+     * Tecla que esperou mais de [TeclaRecebedor.ESPERA_MAX_MS] na fila (TV fora do ar segurando o envio anterior) é
+     * jogada fora e o goAsync termina: vários toques seguidos não passam do prazo do Android para o receiver.
+     */
+    @Test fun staleNotificationKeyIsDroppedAndReceiverFinishes() {
+        tvNoAr()
+        val tv = sala()
+        ApiTv.lembrar(app, tv)
+        ControleNotificacao.mostrar(app, tv)
+        val n = notificacao()!!
+        val trava = java.util.concurrent.CountDownLatch(1)
+        ApiTv.emOrdem { trava.await(10, java.util.concurrent.TimeUnit.SECONDS) }   // a fila ocupada por um envio lento
+        apertar(n, 1)
+        org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMillis(TeclaRecebedor.ESPERA_MAX_MS + 1_000))
+        trava.countDown()
+        val acabou = java.util.concurrent.CountDownLatch(1)
+        ApiTv.emOrdem { acabou.countDown() }
+        assertTrue(acabou.await(10, java.util.concurrent.TimeUnit.SECONDS))
+        assertTrue("a tecla velha não pode chegar na TV", teclas().isEmpty())
+        assertTrue("o goAsync tem de terminar", TvFalsa.esperar(5_000) { terminou() })
+    }
+
     // ------------------------------------------------------------------ 411: bloco nas Configurações rápidas
 
     /** O bloco aparece como "Controle da TV", sem estado de ligado (é um atalho). */
