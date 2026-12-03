@@ -1912,11 +1912,20 @@ function nomeDeFoto(nome) {
   return base + ext;
 }
 
+/**
+ * A home que vai escurecendo (o modo padrão da TV) não mostra as fotos e vídeos do protetor: só o descanso de tela.
+ * O servidor diz o modo (homeEscurece) e os dois cartões avisam como trocar (caça r25).
+ */
+function avisarModoEscurece(r) {
+  document.querySelectorAll('[data-modo-escurece]').forEach((p) => { p.hidden = !r.homeEscurece; });
+}
+
 async function carregarFotos() {
   const grade = $('gradeFotos');
   grade.replaceChildren();
   let r;
   try { r = await chamar('GET', '/api/fotos'); } catch (e) { mostrar($('statusFotos'), textoErro(e)); return; }
+  avisarModoEscurece(r);
   if (!r.fotos.length) { mostrar($('statusFotos'), 'Nenhuma foto ainda.'); return; }
   mostrar($('statusFotos'), `${r.fotos.length} foto(s) na TV.`);
   for (const f of r.fotos) {
@@ -1968,6 +1977,7 @@ async function carregarVideos() {
   lista.replaceChildren();
   let r;
   try { r = await chamar('GET', '/api/videos'); } catch (e) { mostrar($('statusVideos'), textoErro(e)); return; }
+  avisarModoEscurece(r);
   if (!r.videos.length) { mostrar($('statusVideos'), 'Nenhum vídeo ainda.'); return; }
   mostrar($('statusVideos'), `${r.videos.length} vídeo(s) na TV.`);
   for (const v of r.videos) {

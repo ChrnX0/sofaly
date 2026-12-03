@@ -236,4 +236,26 @@ class NoiteRegrasTest {
         assertEquals("♪ Rádio X", TocandoAgora.linhaDescanso(true, "Rádio X", "rádio x", true))   // subtítulo igual ao título some
         assertEquals("♪ Rádio X", TocandoAgora.linhaDescanso(true, "Rádio X", "", true))
     }
+
+    /** Caça r25: o ouvinte de notificações só pode sair quando nem a pílula, nem o Galeria, nem a linha do descanso o usam. */
+    @Test fun ouvinteSoSaiQuandoNinguemUsa() {
+        assertFalse(TocandoAgora.ouvinteNecessario(tocandoAgora = false, protetorGaleria = false, descansoTocando = false))
+        assertTrue(TocandoAgora.ouvinteNecessario(tocandoAgora = false, protetorGaleria = false, descansoTocando = true))
+        assertTrue(TocandoAgora.ouvinteNecessario(tocandoAgora = true, protetorGaleria = false, descansoTocando = false))
+        assertTrue(TocandoAgora.ouvinteNecessario(tocandoAgora = false, protetorGaleria = true, descansoTocando = false))
+    }
+
+    /**
+     * Caça r25: a linha do descanso lia o paraHome (nulo sem a chave da pílula da HOME, desligada por padrão) e perguntava
+     * a cada 20 s, com a capa pelo binder. Agora: paraDescanso, pelo Vigia, e a opção liga o ouvinte.
+     */
+    @Test fun linhaDoDescansoNaoDependeDaPilulaNemPergunta() {
+        val src = CodeSource.file("SleepingHome.kt").readText()
+        assertTrue(src.contains("TocandoAgoraTv.paraDescanso(ctx)"))
+        assertFalse(src.contains("TocandoAgoraTv.paraHome("))
+        assertTrue(src.contains("Vigia(ctx, exigeChave = false)"))
+        assertFalse(src.contains("TOCANDO_MS"))
+        val cfg = CodeSource.file("ConfigPowerTab.kt").readText()
+        assertTrue(cfg.contains("TocandoAgoraTv.ajustar(app, true)"))
+    }
 }

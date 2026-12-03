@@ -2360,6 +2360,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"Envoyer des vidéos…",
 "Nenhum vídeo ainda.":"Aucune vidéo pour l’instant.",
 "esse vídeo não existe":"cette vidéo n’existe pas",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"Sur la TV, « Quand la TV reste sur l’accueil » est réglé sur « L’accueil s’assombrit », qui n’affiche ni photos ni vidéos. Pour les voir, choisissez « Économiseur d’écran » dans Paramètres › Écran et alimentation.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 fichier(s) envoyé(s)."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 pourra faire sur la TV ce que fait adb."],
