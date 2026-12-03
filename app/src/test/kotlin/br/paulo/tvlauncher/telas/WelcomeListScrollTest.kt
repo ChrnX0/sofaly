@@ -53,7 +53,8 @@ class WelcomeListScrollTest {
         val respostas = listOf(R.string.uso_simples, R.string.pp_casa, R.string.rec_vo, R.string.rec_criancas,
             R.string.rec_gamer, R.string.rec_aluguel).map { a.getString(it) }
         for (titulo in respostas) {
-            val texto = achar(raiz) { it is TextView && (it.text.toString() == titulo || it.text.startsWith("$titulo  ·")) }
+            // Procura só na lista: o título da tela guarda uma cópia da linha com foco (o mesmo texto, fora da lista).
+            val texto = achar(lista) { it is TextView && (it.text.toString() == titulo || it.text.startsWith("$titulo  ·")) }
             assertNotNull("resposta \"$titulo\" não está na tela", texto)
             // Estilo.linhaOpcao: linha > coluna > título.
             val linha = (texto!!.parent as View).parent as View
