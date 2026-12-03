@@ -71,7 +71,8 @@ internal fun PlayerActivity.opcoes() {
         // Transmitir para um Chromecast / TV com Cast da casa (só o ao vivo daqui; filmes e fotos vêm depois).
         if (arquivo == null && player != null) {
             val d = CastToTv.destino
-            menu += PlayerMenu.acao(if (CastToTv.transmitindo && d != null) getString(R.string.cast_parar, d.name) else getString(R.string.cast_menu)) { transmitir(c) }
+            val item = PlayerMenu.acao(if (CastToTv.transmitindo && d != null) getString(R.string.cast_parar, d.name) else getString(R.string.cast_menu)) { transmitir(c) }
+            if (CastToTv.transmitindo) menu.add(0, item) else menu += item   // transmitindo, "Parar" fica no topo (pedido da Design 2)
         }
         if (BetweenTvs.on(this)) {
             menu += PlayerMenu.acao(getString(R.string.junto_menu)) { junto?.menu(c.nome, BetweenTvs.forTogether(this)) }
