@@ -85,4 +85,19 @@
     <string name="cel_apps_carregando">جارٍ التحميل…</string>
     <string name="cel_apps_vazio">لا توجد تطبيقات للفتح</string>
     <string name="cel_apps_so_em_casa">يعمل فقط على شبكة Wi-Fi المنزلية</string>
+    <string name="cel_cast_botao">البث إلى تلفزيون آخر</string>
+    <string name="cel_cast_titulo">البث إلى تلفزيون آخر</string>
+    <string name="cel_cast_procurando">جارٍ البحث عن تلفزيونات على شبكة Wi-Fi…</string>
+    <string name="cel_cast_nenhuma">لم يتم العثور على تلفزيون آخر. تأكد من أنه يعمل وعلى شبكة Wi-Fi نفسها.</string>
+    <string name="cel_cast_so_em_casa">يعمل فقط على شبكة Wi-Fi المنزلية</string>
+    <string name="cel_cast_nada">لا شيء قيد التشغيل على هذا التلفزيون ليتم بثه.</string>
+    <string name="cel_cast_enviando">جارٍ الإرسال إلى %1$s…</string>
+    <string name="cel_cast_tocando">قيد التشغيل على %1$s</string>
+    <string name="cel_cast_falhou">تعذّر على %1$s تشغيل هذا. جرّب قناة أو تلفزيونًا آخر.</string>
+    <string name="cel_cast_identidade">غيّر هذا التلفزيون هويته. وافق على ذلك أولاً على التلفزيون نفسه.</string>
+    <string name="cel_cast_acabou">انتهى البث.</string>
+    <string name="cel_cast_parar">إيقاف البث</string>
+    <string name="cel_cast_parada">تم إيقاف البث.</string>
+    <string name="cel_cast_sem_sinal">تعذّر الوصول إلى تلفزيونك. يعمل فقط على شبكة Wi-Fi المنزلية.</string>
+    <string name="cel_cast_de_novo">البحث مرة أخرى</string>
 </resources>

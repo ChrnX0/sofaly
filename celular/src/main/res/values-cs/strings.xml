@@ -89,4 +89,19 @@
     <string name="cel_apps_carregando">Načítání…</string>
     <string name="cel_apps_vazio">Žádné aplikace k otevření</string>
     <string name="cel_apps_so_em_casa">Funguje jen v domácí Wi-Fi</string>
+    <string name="cel_cast_botao">Odeslat na jinou televizi</string>
+    <string name="cel_cast_titulo">Odeslat na jinou televizi</string>
+    <string name="cel_cast_procurando">Hledám televizory ve vaší Wi-Fi…</string>
+    <string name="cel_cast_nenhuma">Žádná jiná televize nenalezena. Zkontrolujte, že je zapnutá a ve stejné Wi-Fi.</string>
+    <string name="cel_cast_so_em_casa">Funguje jen ve vaší domácí Wi-Fi</string>
+    <string name="cel_cast_nada">Na této televizi se nic nepřehrává, není co odeslat.</string>
+    <string name="cel_cast_enviando">Odesílám na %1$s…</string>
+    <string name="cel_cast_tocando">Přehrává se na %1$s</string>
+    <string name="cel_cast_falhou">%1$s to nedokázala přehrát. Zkuste jiný kanál nebo televizi.</string>
+    <string name="cel_cast_identidade">Tato televize změnila identitu. Nejdřív to potvrďte na televizi.</string>
+    <string name="cel_cast_acabou">Odesílání skončilo.</string>
+    <string name="cel_cast_parar">Zastavit odesílání</string>
+    <string name="cel_cast_parada">Odesílání zastaveno.</string>
+    <string name="cel_cast_sem_sinal">S televizí se nepodařilo spojit. Funguje jen ve vaší domácí Wi-Fi.</string>
+    <string name="cel_cast_de_novo">Hledat znovu</string>
 </resources>

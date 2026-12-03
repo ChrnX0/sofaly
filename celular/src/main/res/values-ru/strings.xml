@@ -85,4 +85,19 @@
     <string name="cel_apps_carregando">Загрузка…</string>
     <string name="cel_apps_vazio">Нет приложений для запуска</string>
     <string name="cel_apps_so_em_casa">Работает только в домашней сети Wi-Fi</string>
+    <string name="cel_cast_botao">Транслировать на другой телевизор</string>
+    <string name="cel_cast_titulo">Транслировать на другой телевизор</string>
+    <string name="cel_cast_procurando">Поиск телевизоров в вашей сети Wi-Fi…</string>
+    <string name="cel_cast_nenhuma">Другой телевизор не найден. Проверьте, что он включён и в той же сети Wi-Fi.</string>
+    <string name="cel_cast_so_em_casa">Работает только в домашней сети Wi-Fi</string>
+    <string name="cel_cast_nada">На этом телевизоре ничего не воспроизводится, нечего транслировать.</string>
+    <string name="cel_cast_enviando">Отправка на %1$s…</string>
+    <string name="cel_cast_tocando">Воспроизводится на %1$s</string>
+    <string name="cel_cast_falhou">%1$s не смог воспроизвести это. Попробуйте другой канал или телевизор.</string>
+    <string name="cel_cast_identidade">Этот телевизор сменил идентификатор. Сначала подтвердите это на самом телевизоре.</string>
+    <string name="cel_cast_acabou">Трансляция завершена.</string>
+    <string name="cel_cast_parar">Остановить трансляцию</string>
+    <string name="cel_cast_parada">Трансляция остановлена.</string>
+    <string name="cel_cast_sem_sinal">Не удалось связаться с телевизором. Работает только в домашней сети Wi-Fi.</string>
+    <string name="cel_cast_de_novo">Искать снова</string>
 </resources>

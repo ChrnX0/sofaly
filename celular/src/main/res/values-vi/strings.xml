@@ -89,4 +89,19 @@
     <string name="cel_apps_carregando">Đang tải…</string>
     <string name="cel_apps_vazio">Không có ứng dụng để mở</string>
     <string name="cel_apps_so_em_casa">Chỉ hoạt động trên Wi-Fi ở nhà</string>
+    <string name="cel_cast_botao">Truyền sang TV khác</string>
+    <string name="cel_cast_titulo">Truyền sang TV khác</string>
+    <string name="cel_cast_procurando">Đang tìm TV trên Wi-Fi của bạn…</string>
+    <string name="cel_cast_nenhuma">Không tìm thấy TV nào khác. Hãy kiểm tra TV đã bật và cùng mạng Wi-Fi.</string>
+    <string name="cel_cast_so_em_casa">Chỉ hoạt động trên Wi-Fi ở nhà</string>
+    <string name="cel_cast_nada">Không có gì đang phát trên TV này để truyền.</string>
+    <string name="cel_cast_enviando">Đang gửi đến %1$s…</string>
+    <string name="cel_cast_tocando">Đang phát trên %1$s</string>
+    <string name="cel_cast_falhou">%1$s không phát được nội dung này. Hãy thử kênh hoặc TV khác.</string>
+    <string name="cel_cast_identidade">TV này đã đổi danh tính. Hãy chấp thuận trước trên chính TV.</string>
+    <string name="cel_cast_acabou">Phiên truyền đã kết thúc.</string>
+    <string name="cel_cast_parar">Dừng truyền</string>
+    <string name="cel_cast_parada">Đã dừng truyền.</string>
+    <string name="cel_cast_sem_sinal">Không kết nối được với TV của bạn. Chỉ hoạt động trên Wi-Fi ở nhà.</string>
+    <string name="cel_cast_de_novo">Tìm lại</string>
 </resources>

@@ -89,4 +89,19 @@
     <string name="cel_apps_carregando">กำลังโหลด…</string>
     <string name="cel_apps_vazio">ไม่มีแอปให้เปิด</string>
     <string name="cel_apps_so_em_casa">ใช้ได้เฉพาะ Wi-Fi ที่บ้าน</string>
+    <string name="cel_cast_botao">แคสต์ไปยังทีวีเครื่องอื่น</string>
+    <string name="cel_cast_titulo">แคสต์ไปยังทีวีเครื่องอื่น</string>
+    <string name="cel_cast_procurando">กำลังค้นหาทีวีบน Wi-Fi ของคุณ…</string>
+    <string name="cel_cast_nenhuma">ไม่พบทีวีเครื่องอื่น ตรวจสอบว่าเปิดอยู่และใช้ Wi-Fi เดียวกัน</string>
+    <string name="cel_cast_so_em_casa">ใช้ได้เฉพาะบน Wi-Fi ที่บ้าน</string>
+    <string name="cel_cast_nada">ไม่มีอะไรเล่นอยู่บนทีวีเครื่องนี้ให้แคสต์</string>
+    <string name="cel_cast_enviando">กำลังส่งไปที่ %1$s…</string>
+    <string name="cel_cast_tocando">กำลังเล่นบน %1$s</string>
+    <string name="cel_cast_falhou">%1$s เล่นสิ่งนี้ไม่ได้ ลองช่องหรือทีวีเครื่องอื่น</string>
+    <string name="cel_cast_identidade">ทีวีเครื่องนี้เปลี่ยนตัวตน โปรดอนุมัติที่ตัวทีวีก่อน</string>
+    <string name="cel_cast_acabou">การแคสต์สิ้นสุดแล้ว</string>
+    <string name="cel_cast_parar">หยุดแคสต์</string>
+    <string name="cel_cast_parada">หยุดแคสต์แล้ว</string>
+    <string name="cel_cast_sem_sinal">เชื่อมต่อกับทีวีของคุณไม่ได้ ใช้ได้เฉพาะบน Wi-Fi ที่บ้าน</string>
+    <string name="cel_cast_de_novo">ค้นหาอีกครั้ง</string>
 </resources>

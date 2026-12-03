@@ -85,4 +85,19 @@
     <string name="cel_apps_carregando">Yükleniyor…</string>
     <string name="cel_apps_vazio">Açılacak uygulama yok</string>
     <string name="cel_apps_so_em_casa">Yalnızca evdeki Wi-Fi ile çalışır</string>
+    <string name="cel_cast_botao">Başka bir TV’ye yayınla</string>
+    <string name="cel_cast_titulo">Başka bir TV’ye yayınla</string>
+    <string name="cel_cast_procurando">Wi-Fi ağınızdaki TV’ler aranıyor…</string>
+    <string name="cel_cast_nenhuma">Başka TV bulunamadı. Açık ve aynı Wi-Fi ağında olduğundan emin olun.</string>
+    <string name="cel_cast_so_em_casa">Yalnızca evdeki Wi-Fi ağında çalışır</string>
+    <string name="cel_cast_nada">Bu TV’de yayınlanacak bir şey oynatılmıyor.</string>
+    <string name="cel_cast_enviando">%1$s cihazına gönderiliyor…</string>
+    <string name="cel_cast_tocando">%1$s üzerinde oynatılıyor</string>
+    <string name="cel_cast_falhou">%1$s bunu oynatamadı. Başka bir kanal veya TV deneyin.</string>
+    <string name="cel_cast_identidade">Bu TV’nin kimliği değişti. Önce TV’de onaylayın.</string>
+    <string name="cel_cast_acabou">Yayın sona erdi.</string>
+    <string name="cel_cast_parar">Yayını durdur</string>
+    <string name="cel_cast_parada">Yayın durduruldu.</string>
+    <string name="cel_cast_sem_sinal">TV’nize ulaşılamadı. Yalnızca evdeki Wi-Fi ağında çalışır.</string>
+    <string name="cel_cast_de_novo">Yeniden ara</string>
 </resources>

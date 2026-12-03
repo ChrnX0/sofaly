@@ -89,4 +89,19 @@
     <string name="cel_apps_carregando">Φόρτωση…</string>
     <string name="cel_apps_vazio">Δεν υπάρχουν εφαρμογές για άνοιγμα</string>
     <string name="cel_apps_so_em_casa">Λειτουργεί μόνο στο Wi-Fi του σπιτιού</string>
+    <string name="cel_cast_botao">Μετάδοση σε άλλη τηλεόραση</string>
+    <string name="cel_cast_titulo">Μετάδοση σε άλλη τηλεόραση</string>
+    <string name="cel_cast_procurando">Αναζήτηση τηλεοράσεων στο Wi-Fi σας…</string>
+    <string name="cel_cast_nenhuma">Δεν βρέθηκε άλλη τηλεόραση. Βεβαιωθείτε ότι είναι ανοιχτή και στο ίδιο Wi-Fi.</string>
+    <string name="cel_cast_so_em_casa">Λειτουργεί μόνο στο Wi-Fi του σπιτιού</string>
+    <string name="cel_cast_nada">Δεν παίζει τίποτα σε αυτή την τηλεόραση για μετάδοση.</string>
+    <string name="cel_cast_enviando">Αποστολή σε %1$s…</string>
+    <string name="cel_cast_tocando">Αναπαραγωγή σε %1$s</string>
+    <string name="cel_cast_falhou">Η συσκευή %1$s δεν μπόρεσε να το παίξει. Δοκιμάστε άλλο κανάλι ή άλλη τηλεόραση.</string>
+    <string name="cel_cast_identidade">Αυτή η τηλεόραση άλλαξε ταυτότητα. Εγκρίνετέ το πρώτα στην ίδια την τηλεόραση.</string>
+    <string name="cel_cast_acabou">Η μετάδοση τελείωσε.</string>
+    <string name="cel_cast_parar">Διακοπή μετάδοσης</string>
+    <string name="cel_cast_parada">Η μετάδοση σταμάτησε.</string>
+    <string name="cel_cast_sem_sinal">Δεν ήταν δυνατή η επικοινωνία με την τηλεόρασή σας. Λειτουργεί μόνο στο Wi-Fi του σπιτιού.</string>
+    <string name="cel_cast_de_novo">Νέα αναζήτηση</string>
 </resources>
