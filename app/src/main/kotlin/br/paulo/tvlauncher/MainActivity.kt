@@ -184,11 +184,11 @@ class MainActivity : Activity() {
     // Paleta: tons frios e quase neutros, para a tela não competir com os banners dos apps.
     internal val textoClaro = 0xFFE8EEEA.toInt()
     // O visual escolhido no menu do perfil (Tema.kt). Lido no onCreate; trocar de tema recria a tela.
-    private var tema = Tema.ESCURO
+    internal var tema = Tema.ESCURO
     private var desviadaParaSegura = false   // modo de segurança: o onCreate parou cedo (nada foi montado)
-    private var assinaturaFundo = ""   // "Meu fundo": arquivo|brilho|contraste quando a tela foi montada
-    private var idiomaMontado = ""     // idioma em que a tela foi montada (locale está em configChanges: não recria sozinha)
-    private var assinaturaLayout = ""  // ajustes da cruz, alto contraste e letra quando a tela foi montada (assinaturaDoLayout)
+    internal var assinaturaFundo = ""   // "Meu fundo": arquivo|brilho|contraste quando a tela foi montada
+    internal var idiomaMontado = ""     // idioma em que a tela foi montada (locale está em configChanges: não recria sozinha)
+    internal var assinaturaLayout = ""  // ajustes da cruz, alto contraste e letra quando a tela foi montada (assinaturaDoLayout)
     internal val fonteUi by lazy { Fontes.ui(this, tema) }
 
     internal var fundo: View? = null                 // o fundo vivo do tema (céu, pintura, mostrador)
@@ -243,7 +243,7 @@ class MainActivity : Activity() {
     // HOME recomendada (06/11/2026): capa de quem está em foco e a linha "Continuar" embaixo dos apps.
     internal val capaPronta get() = ::capa.isInitialized
     internal lateinit var capa: CapaFoco
-    private lateinit var conteudo: FrameLayout          // tudo menos o fundo e a capa: sobe quando o foco vai para o Continuar
+    internal lateinit var conteudo: FrameLayout          // tudo menos o fundo e a capa: sobe quando o foco vai para o Continuar
     // Banner (ou cor) por pacote, lido uma vez e FORA da thread da tela (06/11: ler na hora do foco engasgava a HOME).
     internal val capas = java.util.concurrent.ConcurrentHashMap<String, Pair<Bitmap?, IntArray>>()
     // Arte do último filme e da última série no fundo (12/11/2026): endereço -> imagem, para não baixar/decodificar de novo
@@ -371,7 +371,7 @@ class MainActivity : Activity() {
     private var pausadaEm = 0L
 
     /** O que, mudando em Configurações, faz a HOME se refazer ao voltar (cartões, cruz, alto contraste 16.3, letra). */
-    private fun assinaturaDoLayout() = "${LayoutHome.iconesCruz(this)}|${LayoutHome.arteCruz(this)}|" +
+    internal fun assinaturaDoLayout() = "${LayoutHome.iconesCruz(this)}|${LayoutHome.arteCruz(this)}|" +
         "${AltoContraste.ligado(this)}|${TamanhoTexto.atual(this)}|${PacoteIcones.versao(this)}|${LayoutHome.iconesTrocados(this)}|" +
         "${br.paulo.tvlauncher.settings.FontChoice.currentId(this)}|${br.paulo.tvlauncher.settings.ClockStyle.format(this)}|${br.paulo.tvlauncher.settings.ClockStyle.color(this)}|" +
         "${br.paulo.tvlauncher.settings.CardStyle.assinatura(this)}|${br.paulo.tvlauncher.settings.BackgroundStyle.assinatura(this)}|" +
@@ -515,24 +515,11 @@ class MainActivity : Activity() {
      * ali mesmo. Atrás de uma tela opaca o onStop chega logo e desliga o ouvinte (nada roda à toa).
      */
     /** As do Desfazer e mais "extras", onde ficam as opções da barra única e os visuais prontos (só para a prévia). */
-    private val PREFS_PREVIA = DesfazerRegras.PREFS_VIGIADAS + "extras"
-    private var previaLigada = false
-    private val tarefaPrevia = Runnable { if (previaLigada && !isFinishing && !isDestroyed && aparenciaMudou()) { descongelar(); recriar("previa") } }
-    private val ouvintePrevia = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
+    internal val PREFS_PREVIA = DesfazerRegras.PREFS_VIGIADAS + "extras"
+    internal var previaLigada = false
+    internal val tarefaPrevia = Runnable { if (previaLigada && !isFinishing && !isDestroyed && aparenciaMudou()) { descongelar(); recriar("previa") } }
+    internal val ouvintePrevia = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
         ui.removeCallbacks(tarefaPrevia); ui.postDelayed(tarefaPrevia, PREVIA_ESPERA_MS)
-    }
-    private fun ligarPrevia() {
-        if (previaLigada || isFinishing) return
-        previaLigada = true
-        for (n in PREFS_PREVIA) getSharedPreferences(n, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(ouvintePrevia)
-        ui.postDelayed(congelar, CONGELAR_APOS_MS)
-    }
-    private fun desligarPrevia() {
-        descongelar()
-        if (!previaLigada) return
-        previaLigada = false
-        ui.removeCallbacks(tarefaPrevia)
-        for (n in PREFS_PREVIA) getSharedPreferences(n, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(ouvintePrevia)
     }
     /**
      * HOME congelada atrás do painel (medido na Sala, 25/11/2026: parada, a HOME desenha ~31 quadros/s com as animações;
@@ -541,43 +528,8 @@ class MainActivity : Activity() {
      * então nada se mexe atrás do vidro e o borrão é feito uma vez. A prévia continua: mudar a aparência refaz a HOME, que
      * mostra a mudança e congela de novo. Com SurfaceView (camada à parte, fora da foto) não congela.
      */
-    private var congelada: ImageView? = null
-    private val congelar = Runnable { congelarAtras() }
-    private fun congelarAtras() {
-        if (!previaLigada || congelada != null || isFinishing || isDestroyed || android.os.Build.VERSION.SDK_INT < 26) return
-        val raiz = findViewById<FrameLayout>(android.R.id.content) ?: return
-        val alvo = raiz.getChildAt(0) ?: return
-        val w = window.decorView.width; val h = window.decorView.height
-        if (w <= 0 || h <= 0 || temSurfaceView(alvo)) return
-        val bmp = runCatching { Images.create("MainActivity", w, h, android.graphics.Bitmap.Config.ARGB_8888) }.getOrNull() ?: return
-        runCatching {
-            android.view.PixelCopy.request(window, bmp, { r ->
-                if (r != android.view.PixelCopy.SUCCESS || !previaLigada || congelada != null || isDestroyed) { bmp.recycle(); return@request }
-                val foto = ImageView(this).apply { setImageBitmap(bmp); scaleType = ImageView.ScaleType.FIT_XY; isFocusable = false }
-                val xy = IntArray(2); raiz.getLocationInWindow(xy)
-                raiz.addView(foto, FrameLayout.LayoutParams(w, h))
-                foto.translationX = -xy[0].toFloat(); foto.translationY = -xy[1].toFloat()   // posição exata na janela (a foto é da janela inteira, vale em RTL)
-                alvo.visibility = View.INVISIBLE
-                congelada = foto
-            }, ui)
-        }.onFailure { bmp.recycle() }
-    }
-    private fun temSurfaceView(v: View): Boolean =
-        v is android.view.SurfaceView || (v is android.view.ViewGroup && (0 until v.childCount).any { temSurfaceView(v.getChildAt(it)) })
-    private fun descongelar() {
-        ui.removeCallbacks(congelar)
-        val foto = congelada ?: return
-        congelada = null
-        val raiz = foto.parent as? FrameLayout
-        raiz?.getChildAt(0)?.visibility = View.VISIBLE
-        raiz?.removeView(foto)
-        ((foto.drawable as? android.graphics.drawable.BitmapDrawable)?.bitmap)?.recycle()
-    }
-
-    /** As mesmas perguntas do onResume: algo que a HOME desenhou mudou desde que ela foi montada? */
-    private fun aparenciaMudou(): Boolean = Tema.atual(this) != tema || idiomaAtual() != idiomaMontado ||
-        ((tema == Tema.MEU || tema == Tema.PLUGIN) && FundoMeuDados.assinatura(this) + "|" + WallpaperPlugins.escolhidoId(this) != assinaturaFundo) ||
-        assinaturaDoLayout() != assinaturaLayout
+    internal var congelada: ImageView? = null
+    internal val congelar = Runnable { congelarAtras() }
 
     override fun onPause() {
         super.onPause()
@@ -656,24 +608,6 @@ class MainActivity : Activity() {
         window?.decorView?.let { it.removeCallbacks(refazerAjuste); it.postDelayed(refazerAjuste, 120) }
     }
 
-    /**
-     * Campainha com "câmera no fundo" ligada (BackgroundStyle.doorbell): troca o fundo da tela inicial pela câmera da
-     * campainha por 2 min e depois refaz a HOME (volta o fundo de sempre). O aviso por cima continua igual.
-     */
-    private fun fundoDaCampainha() {
-        if (isDestroyed || !br.paulo.tvlauncher.settings.BackgroundStyle.doorbell(this)) return
-        val cam = CasaHA.texto(this, CasaHA.CHAVE_CAMERA).takeIf { it.isNotEmpty() } ?: return
-        val atual = fundo ?: return
-        if (atual is br.paulo.tvlauncher.home.CameraBackground) return
-        val pai = atual.parent as? android.view.ViewGroup ?: return
-        val i = pai.indexOfChild(atual)
-        val novo = br.paulo.tvlauncher.home.CameraBackground(this, cam) { bloco -> rede.execute { bloco() } }
-        pai.removeViewAt(i)
-        pai.addView(novo, i, FrameLayout.LayoutParams(MATCH, MATCH))
-        fundo = novo
-        ui.postDelayed({ if (!isDestroyed) recriar("campainha") }, CAMPAINHA_FUNDO_MS)
-    }
-
     override fun onStop() {
         super.onStop()
         parada = true
@@ -728,378 +662,6 @@ class MainActivity : Activity() {
 
     // ---------------------------------------------------------------- montagem da tela
 
-    private fun montarTela(): View {
-        // Laterais em Grade.MARGEM; a barra de cima em TOPO_PALCO e a cruz (montarCruz) no resto da tela.
-        val raiz = FrameLayout(this).apply {
-            clipChildren = false   // a bolinha e o card focado crescem um pouco alem da propria caixa
-            clipToPadding = false
-        }
-
-        val topo = FrameLayout(this).apply {
-            clipChildren = false
-            clipToPadding = false
-        }
-
-        // ---- Topo no estilo da barra do Google TV (12/11/2026, dono: "apenas o estilo, E NÃO sumir com as nossas coisas").
-        // Esquerda: a bolinha do perfil solta; uma cápsula de vidro com a lupa (a busca única, que era o card Buscar), o
-        // microfone (Gemini) e o clima; e uma 2ª cápsula pequena só quando há despertador, timer ou lista vencendo. Direita:
-        // a hora solta, sem fundo, com a data em duas linhas ao lado. Tudo continua botão: OK na hora abre o despertador; na
-        // data, a agenda; no clima, a previsão; na bolinha, o painel rápido. Foco = pílula branca (Estilo.pilula).
-        val blocoHora = pilula(vidro = false).apply {
-            addView(RelogioTela(this@MainActivity, data = false).apply {
-                format12Hour = "HH:mm"
-                format24Hour = "HH:mm"
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f)
-                setTextColor(Color.WHITE)
-                typeface = fonteUi
-                letterSpacing = -0.01f
-                includeFontPadding = false
-            })
-            setOnClickListener { startActivity(Intent(this@MainActivity, AlarmesActivity::class.java)) }
-        }
-        // Data em duas linhas pequenas ao lado da hora ("Quinta-feira" / "12 de novembro"), no lugar do "| Google TV" do
-        // launcher do Google (dono, 12/11/2026: a barra no estilo da do Google, sem sumir com nada nosso).
-        val blocoData = pilula(vidro = false).apply {
-            addView(br.paulo.tvlauncher.home.DataDuasLinhas(this@MainActivity,
-                android.text.format.DateFormat.getBestDateTimePattern(resources.configuration.locales[0], "EEEMMMd")).apply {
-                orientation = LinearLayout.VERTICAL
-                for (fmt in listOf(R.string.fmt_data_dia, R.string.fmt_data_mes)) addView(RelogioTela(this@MainActivity, data = true).apply {
-                    format12Hour = getString(fmt)
-                    format24Hour = getString(fmt)
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, Estilo.Leitura.DICA)
-                    maxLines = 1
-                    setTextColor(textoClaro)
-                    typeface = fonteUi
-                    includeFontPadding = false
-                    setLineSpacing(0f, 1.1f)
-                })
-            })
-            // No modo visita a agenda (do perfil ativo) não abre.
-            setOnClickListener { if (!ModoVisita.ativo(this@MainActivity)) startActivity(Intent(this@MainActivity, CalendarioActivity::class.java)) }
-        }
-
-        // Pílula do clima: [ícone] 24° · chuva 20% (ou a condição de agora). O ícone pode ser imagem, texto ou o eclipse.
-        txtIcone = texto(16f, Color.WHITE).apply { gravity = Gravity.CENTER; includeFontPadding = false }
-        imgIcone = ImageView(this).apply { scaleType = ImageView.ScaleType.FIT_CENTER; visibility = View.GONE }
-        iconeEclipse = IconeEclipse(this).apply { visibility = View.GONE }
-        val caixaIcone = FrameLayout(this).apply {
-            addView(txtIcone, FrameLayout.LayoutParams(MATCH, MATCH, Gravity.CENTER))
-            addView(imgIcone, FrameLayout.LayoutParams(MATCH, MATCH))
-            addView(iconeEclipse, FrameLayout.LayoutParams(MATCH, MATCH))
-        }
-        txtTemp = texto(15f, Color.WHITE, fonteUi).apply { includeFontPadding = false; text = "…" }
-        // Máxima e mínima não aparecem mais na HOME (estão na tela do clima); os campos ficam para o código que os preenche.
-        txtMax = texto(Estilo.Leitura.DICA, textoClaro).apply { visibility = View.GONE }
-        txtMin = texto(Estilo.Leitura.DICA, textoClaro).apply { visibility = View.GONE }
-        txtChuva = texto(Estilo.Leitura.DICA, textoClaro).apply {
-            includeFontPadding = false
-            // Uma linha de verdade: só com maxLines o Android quebrava na palavra e cortava sem "…" ("Chuva" sozinho na
-            // asa da barra única, Sala 30/11/2026). Com o foco no clima o texto rola (marquee) e se lê inteiro.
-            isSingleLine = true
-            ellipsize = TextUtils.TruncateAt.END
-            marqueeRepeatLimit = -1
-            maxWidth = dp(320)   // 200 cortava "Poucas nuvens - Chuva 51% em 3 h" (Sala, 07/11); encolhe se faltar espaço (abaixo)
-        }
-        linhaChuva = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            addView(texto(Estilo.Leitura.DICA, textoClaro).apply { text = " · "; includeFontPadding = false })
-            addView(txtChuva)
-            iconeChance = ImageView(this@MainActivity).apply {
-                setImageDrawable(IconeLinha(IconeLinha.Tipo.CHUVA, corDada = IconeLinha.corDoTema(IconeLinha.Tipo.CHUVA, textoClaro)))
-                visibility = View.GONE
-            }
-            addView(iconeChance, LinearLayout.LayoutParams(dp(18), dp(18)).apply { marginEnd = dp(4) })
-            txtChance = texto(Estilo.Leitura.DICA, textoClaro).apply { includeFontPadding = false; visibility = View.GONE }
-            addView(txtChance)
-            // Sem texto de chuva, o " · " ficava solto ("… ·" na pílula do clima; crítica de design 19/11/2026).
-            visibility = View.GONE
-        }
-        txtChuva.addTextChangedListener(espelho { if (!chuvaSoCurta) linhaChuva.visibility = if (txtChuva.text.isNullOrBlank()) View.GONE else View.VISIBLE })
-        val blocoClima = pilula(vidro = false).apply {
-            addView(caixaIcone, LinearLayout.LayoutParams(dp(20), dp(20)).apply { marginEnd = dp(6) })
-            addView(txtTemp)
-            addView(linhaChuva)
-            setOnClickListener { abrirPrevisao() }
-            viewTreeObserver.addOnGlobalFocusChangeListener { _, _ ->
-                val foco = hasFocus()
-                if (txtChuva.isSelected != foco) {
-                    txtChuva.ellipsize = if (foco) TextUtils.TruncateAt.MARQUEE else TextUtils.TruncateAt.END
-                    txtChuva.isSelected = foco
-                }
-            }
-        }
-
-        // Pílula do despertador: o próximo toque ("⏰ amanhã 6:30"). Some se não houver alarme (ver atualizarPilulaAlarme).
-        txtAlarme = texto(Estilo.Leitura.DICA, textoClaro).apply { includeFontPadding = false }
-        pilulaAlarme = pilula(IconeLinha(IconeLinha.Tipo.DESPERTADOR), vidro = false).apply {
-            addView(txtAlarme)
-            setOnClickListener { startActivity(Intent(this@MainActivity, AlarmesActivity::class.java)) }
-        }
-
-        // Pílulas de 32 dp dentro de cápsulas de 48 (8 de folga em cima e embaixo: com menos a pílula focada encostava na
-        // borda, visto na Sala, 12/11).
-        val alturaPilula = dp(ALTURA_TOPO - 16)
-        fun capsula() = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            clipChildren = false
-            clipToPadding = false
-            background = Estilo.vidro(this@MainActivity, Estilo.RAIO)   // caixa, não pílula (26/11/2026)
-            setPaddingRelative(dp(8), 0, dp(8), 0)
-        }
-        fun lpPilula() = LinearLayout.LayoutParams(WRAP, alturaPilula).apply { marginEnd = dp(2) }
-        // Pílula só de ícone (lupa, microfone): redonda, sem o espaço que a pílula deixa para um texto depois do ícone.
-        fun pilulaIcone(icone: android.graphics.drawable.Drawable, descricao: String, acao: () -> Unit) = pilula(icone, vidro = false).apply {
-            (getChildAt(0).layoutParams as LinearLayout.LayoutParams).marginEnd = 0
-            setPaddingRelative(dp(8), 0, dp(8), 0)
-            contentDescription = descricao   // o MCP e a acessibilidade acham o botão pelo nome
-            setOnClickListener { acao() }
-        }
-        val lupa = pilulaIcone(IconeApp(IconeApp.Tipo.BUSCA), getString(R.string.home_busca)) { abrirBusca() }
-        val voz = pilulaIcone(IconeApp(IconeApp.Tipo.MICROFONE), getString(R.string.home_falar)) { abrirBuscaPorVoz() }
-
-        val bolinha = botaoPerfil().also { bolinhaPerfil = it }
-        topo.addView(bolinha, FrameLayout.LayoutParams(dp(ALTURA_TOPO - 4), dp(ALTURA_TOPO - 4), Gravity.CENTER_VERTICAL or Gravity.START).apply {
-            marginStart = dp(Grade.MARGEM)
-        })
-        // Duas cápsulas (13/11/2026, pedido do dono): uma só com a busca e a voz, outra só com o clima. Juntas numa cápsula
-        // só, a busca parecia parte do clima.
-        val busca = capsula().apply {
-            addView(lupa, LinearLayout.LayoutParams(alturaPilula, alturaPilula).apply { marginEnd = dp(2) })
-            addView(voz, LinearLayout.LayoutParams(alturaPilula, alturaPilula))
-        }
-        // Cotação do dia (HomeCards, 18/11/2026): na mesma cápsula do clima, depois dele. OK mostra todas as escolhidas.
-        txtCotacao = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false; maxLines = 1 }
-        pilulaCotacao = pilula(vidro = false).apply {
-            visibility = View.GONE
-            addView(txtCotacao)
-            setOnClickListener {
-                Fundo.rodar { val t = HomeCardsTv.textoCotacoesCompleto(this@MainActivity); ui.post { AvisoTv.rapido(this@MainActivity, getString(R.string.hc_cotacao_rotulo), t, 10) } }
-            }
-        }
-        val capsulaClima = capsula().apply {
-            addView(blocoClima, LinearLayout.LayoutParams(WRAP, alturaPilula))
-            addView(pilulaCotacao, LinearLayout.LayoutParams(WRAP, alturaPilula))
-        }
-        // Ideia 75 (14/11/2026): "Tocando agora", cápsula própria depois do clima (chave Tocando agora, em Extras). Capa do
-        // que toca (ou o ícone do app), barrinhas que mexem só tocando, título e artista/app. OK pausa ou continua; segurar
-        // OK abre o app. Some sem nada tocando e 10 min depois de pausar (ver mostrarTocando).
-        capaTocando = ImageView(this).apply {
-            scaleType = ImageView.ScaleType.CENTER_CROP
-            outlineProvider = object : android.view.ViewOutlineProvider() {
-                override fun getOutline(v: View, o: android.graphics.Outline) = o.setRoundRect(0, 0, v.width, v.height, dp(5).toFloat())
-            }
-            clipToOutline = true
-        }
-        barrasTocando = BarrasSom(this)
-        val corSub = 0xB3FFF3E6.toInt()
-        txtTocandoTitulo = texto(Estilo.Leitura.DICA, Estilo.TEXTO, Typeface.create(fonteUi, Typeface.BOLD)).apply {
-            includeFontPadding = false; maxLines = 1; ellipsize = TextUtils.TruncateAt.END; maxWidth = dp(220)
-        }
-        txtTocandoSub = texto(Estilo.Leitura.DICA, corSub).apply {
-            includeFontPadding = false; maxLines = 1; ellipsize = TextUtils.TruncateAt.END; maxWidth = dp(130)
-        }
-        pilulaTocando = pilula(vidro = false).apply {
-            setPaddingRelative(dp(6), 0, dp(14), 0)   // a capa encosta mais na borda que um ícone
-            addView(capaTocando, LinearLayout.LayoutParams(dp(22), dp(22)).apply { marginEnd = dp(8) })
-            addView(barrasTocando, LinearLayout.LayoutParams(dp(11), dp(12)).apply { marginEnd = dp(8) })
-            addView(txtTocandoTitulo)
-            addView(texto(Estilo.Leitura.DICA, corSub).apply { text = " · "; includeFontPadding = false })
-            addView(txtTocandoSub)
-            setOnClickListener {
-                barrasTocando.tocando = !barrasTocando.tocando   // resposta na hora; o aviso da sessão confirma
-                filaApps.execute { runCatching { TocandoAgoraTv.controlar(this@MainActivity, "alternar") } }
-            }
-            setOnLongClickListener {
-                // A nossa rádio (Ouvir, 17/11/2026): abrir a tela dela ou parar. Outro app: abre o app, como antes.
-                if (tocandoNosso) Estilo.lista(this@MainActivity, txtTocandoTitulo.text, listOf(getString(if (tipoNosso == "podcast") R.string.pod_abrir_tela else R.string.ouv_abrir), getString(R.string.ra_parar))) { i ->
-                    if (i == 0) runCatching { startActivity(Intent(this@MainActivity, if (tipoNosso == "podcast") PodcastsActivity::class.java else RadioActivity::class.java)) }
-                    else { OuvirEstado.comandar(this@MainActivity, OuvirEstado.PARAR); mostrarTocando(null, null) }
-                } else pacoteTocando?.let { abrir(it) }
-                true
-            }
-        }
-        capsulaTocando = capsula().apply {
-            visibility = View.GONE
-            addView(pilulaTocando, LinearLayout.LayoutParams(WRAP, alturaPilula))
-        }
-        // Avisos: despertador, timer e lista vencendo. A cápsula some quando os três somem (ver atualizarAvisos).
-        avisos = capsula().apply { addView(pilulaAlarme, lpPilula()) }
-        val esquerda = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            clipChildren = false
-            clipToPadding = false
-            addView(busca, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO)))
-            addView(capsulaClima, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO)).apply { marginStart = dp(8) })
-            addView(capsulaTocando, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO)).apply { marginStart = dp(8) })
-            addView(avisos, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO)).apply { marginStart = dp(8) })
-        }
-        topo.addView(esquerda, FrameLayout.LayoutParams(WRAP, dp(ALTURA_TOPO)).apply {
-            marginStart = dp(Grade.MARGEM + ALTURA_TOPO - 4 + 12)
-        })
-
-        // Direita: a hora e a data soltas, sem vidro. A pílula tem 14 dp de respiro no fim: a margem desconta, para o texto
-        // terminar na mesma linha das laterais (Grade.MARGEM).
-        val direita = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            clipChildren = false
-            clipToPadding = false
-            addView(blocoHora, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO - 8)))
-            addView(blocoData, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO - 8)))
-        }
-        topo.addView(direita, FrameLayout.LayoutParams(WRAP, dp(ALTURA_TOPO), Gravity.END).apply { marginEnd = dp(Grade.MARGEM - 14) })
-        // O texto do clima usa só o espaço que sobra até a hora (com despertador e timer na linha ele encolhe e ganha "…";
-        // sem eles, cabe inteiro). Esquerda e direita são independentes no FrameLayout e podiam se sobrepor.
-        esquerda.addOnLayoutChangeListener { v, _, _, _, _, _, _, _, _ ->
-            if (direita.width > 0) {
-                val resto = v.width - txtChuva.width                       // tudo da esquerda menos o texto do clima
-                // Ilha com asas (barra única, 30/11/2026): a asa da esquerda termina antes da ilha do centro, não da hora.
-                val limite = ilhaPilula?.takeIf { ilhaNoCanto() && it.width > 0 }?.let { (it.parent as View).left + it.left } ?: direita.left
-                val livre = limite - dp(24) - v.left - resto
-                val alvo = livre.coerceIn(dp(80), dp(320))
-                if (txtChuva.maxWidth != alvo) txtChuva.post { txtChuva.maxWidth = alvo }
-                // Cartões da tela inicial (19/11/2026, visto na Sala: "Feriado em 1 dia" passava por baixo da hora). Se nem
-                // com o clima no mínimo cabe, a barra deixa de mostrar um cartão por vez: primeiro os que a Ilha também
-                // mostra (contagem, lembrete), por último a cotação, que só existe aqui (visto na Sala 19/11: com
-                // despertador + feriado a cotação sumia). Cortado só daqui: a Ilha continua vendo o texto.
-                // Na barra única a cotação mora na asa da direita (HomeIsland.montarAsas): falta de espaço aqui não a corta.
-                if (livre < dp(80)) listOfNotNull(pilulaContagem, pilulaLembreteCasa, pilulaCotacao.takeUnless { ilhaNoCanto() })
-                    .firstOrNull { it.visibility == View.VISIBLE }
-                    ?.let { p -> p.post { if (p.hasFocus()) focoPadrao(); cortadas += p; p.visibility = View.GONE } }
-            }
-        }
-
-        // Timer (05/11/2026): mais uma pílula na mesma linha, depois do despertador. OK nela cancela. Some sem timer
-        // (ver tarefaTimer).
-        txtTimer = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false }
-        pilulaTimer = pilula(IconeApp(IconeApp.Tipo.TIMER), vidro = false).apply {
-            visibility = View.GONE
-            addView(txtTimer)
-            setOnClickListener {
-                // Ideia 31: OK cancela o timer que acaba primeiro; sem timer, para o cronômetro e mostra quanto marcou.
-                if (Timer.cancelarProximo(this@MainActivity)) AvisoTv.rapido(this@MainActivity, "Timer", getString(R.string.tm_timer_cancelado), 4)
-                else Timer.pararCronometro(this@MainActivity)?.let { AvisoTv.rapido(this@MainActivity, getString(R.string.tm_crono), getString(R.string.tm_crono_marcou, it), 4) }
-                ui.removeCallbacks(tarefaTimer); ui.post(tarefaTimer)
-            }
-        }
-        avisos.addView(pilulaTimer, lpPilula())
-
-        // Lista de TV perto de vencer (11/11/2026, visto no 1 Play): "Playon vence em 3 dias". OK abre a área Conta.
-        // Some quando nenhuma lista vence nos próximos 7 dias (ver atualizarPilulaVencimento).
-        txtVencimento = texto(Estilo.Leitura.DICA, Estilo.ATENCAO, fonteUi).apply { includeFontPadding = false }
-        pilulaVencimento = pilula(vidro = false).apply {
-            visibility = View.GONE
-            addView(txtVencimento)
-            setOnClickListener { startActivity(Intent(this@MainActivity, ConfigLauncherActivity::class.java).putExtra(ConfigLauncherActivity.EXTRA_ABA, ConfigLauncherActivity.ABA_CONTA)) }
-        }
-        avisos.addView(pilulaVencimento, lpPilula())
-        // Ideia 12: o próximo jogo do "Meu time" (24 h) na mesma cápsula, sem fileira nova. OK abre a busca ("Hoje na TV").
-        txtJogo = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false }
-        pilulaJogo = pilula(IconeApp(IconeApp.Tipo.TV), vidro = false).apply {
-            visibility = View.GONE
-            addView(txtJogo)
-            setOnClickListener { abrirBusca() }
-        }
-        avisos.addView(pilulaJogo, lpPilula())
-        // Ideia 93: "🎂 Hoje é aniversário de tia Rosa · 80 anos" (véspera e dia, lista do painel). OK mostra todos num aviso.
-        txtAniversario = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false }
-        pilulaAniversario = pilula(vidro = false).apply {
-            visibility = View.GONE
-            addView(txtAniversario)
-            setOnClickListener {
-                val todos = Aniversarios.textos(this@MainActivity)
-                if (todos.isNotEmpty()) AvisoTv.rapido(this@MainActivity, getString(R.string.an_rotulo), todos.joinToString("\n"), 8)
-            }
-        }
-        avisos.addView(pilulaAniversario, lpPilula())
-        // Cartões próprios (HomeCards, 18/11/2026): lembrete da casa no dia e contagem regressiva na última semana.
-        txtLembreteCasa = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false }
-        pilulaLembreteCasa = pilula(IconeLinha(IconeLinha.Tipo.RECADO), vidro = false).apply {
-            visibility = View.GONE
-            addView(txtLembreteCasa)
-            setOnClickListener {
-                Fundo.rodar { val t = HomeCardsTv.textosLembretes(this@MainActivity); ui.post { if (t.isNotEmpty()) AvisoTv.rapido(this@MainActivity, getString(R.string.hc_lembrete_rotulo), t.joinToString("\n"), 8) } }
-            }
-        }
-        avisos.addView(pilulaLembreteCasa, lpPilula())
-        txtContagem = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false }
-        pilulaContagem = pilula(IconeLinha(IconeLinha.Tipo.CALENDARIO), vidro = false).apply {
-            visibility = View.GONE
-            addView(txtContagem)
-        }
-        avisos.addView(pilulaContagem, lpPilula())
-        // Ideia 88: "Sem internet · Funcionam: pendrive, Na rede, Gravações". Primeira da cápsula (é o que mais importa
-        // quando aparece). OK abre o Diagnóstico, que explica a queda em uma frase. Ver avaliarSemInternet.
-        txtSemInternet = texto(Estilo.Leitura.DICA, Estilo.ATENCAO, fonteUi).apply { includeFontPadding = false }
-        pilulaSemInternet = pilula(IconeApp(IconeApp.Tipo.SEM_REDE, Estilo.ATENCAO), vidro = false).apply {
-            visibility = View.GONE
-            addView(txtSemInternet)
-            setOnClickListener { startActivity(Intent(this@MainActivity, DiagnosticoActivity::class.java)) }
-        }
-        avisos.addView(pilulaSemInternet, 0, lpPilula())
-        // Status do seu serviço (HomeCards): só aparece quando um endereço cadastrado para de responder. OK mostra todos.
-        txtServico = texto(Estilo.Leitura.DICA, Estilo.ATENCAO, fonteUi).apply { includeFontPadding = false }
-        pilulaServico = pilula(IconeApp(IconeApp.Tipo.SEM_REDE, Estilo.ATENCAO), vidro = false).apply {
-            visibility = View.GONE
-            addView(txtServico)
-            setOnClickListener {
-                Fundo.rodar {
-                    HomeCardsTv.testarServicos(this@MainActivity, forcar = true)
-                    val fora = HomeCardsTv.foraDoArTodos(this@MainActivity)
-                    ui.post { atualizarPilulasCartoes(); if (fora.isNotEmpty()) AvisoTv.rapido(this@MainActivity, getString(R.string.hc_servico_rotulo), fora.joinToString("\n") { getString(R.string.hc_servico_fora, it) }, 8) }
-                }
-            }
-        }
-        avisos.addView(pilulaServico, 1, lpPilula())
-        atualizarAvisos()
-
-        raiz.addView(topo, FrameLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(TOPO_PALCO) })
-        topoRaiz = topo
-
-        // Sem decoração (arco do sol/lua, etiqueta da obra): o lugar dela é da cruz.
-        // Fundo mais rico (BackgroundStyle, 21/11/2026): "cor sólida" troca o fundo inteiro; senão, cor por cima e desfoque.
-        val camera = br.paulo.tvlauncher.settings.BackgroundStyle.camera(this).takeIf { it.isNotEmpty() && CasaHA.configurado(this) }
-        // Barra única (24/11/2026): a foto escolhida (Vale de fábrica) no lugar do fundo do tema; "do tema" = null.
-        val fotoDaBarra = br.paulo.tvlauncher.home.StripBackground.choice(this)
-            .takeIf { it != br.paulo.tvlauncher.home.StripBackground.Choice.THEME }
-        val vivo = if (br.paulo.tvlauncher.settings.BackgroundStyle.tint(this) == br.paulo.tvlauncher.settings.BackgroundStyle.Tint.SOLID)
-            br.paulo.tvlauncher.settings.BackgroundStyle.solido(this)
-        else (if (camera != null) br.paulo.tvlauncher.home.CameraBackground(this, camera) { bloco -> rede.execute { bloco() } }
-              else if (fotoDaBarra != null) br.paulo.tvlauncher.home.PhotoBackground(this, fotoDaBarra) { bloco -> rede.execute { bloco() } }
-              else criarFundo(this, tema, decoracao = false) { bloco -> rede.execute { bloco() } })
-            .also { br.paulo.tvlauncher.settings.BackgroundStyle.vestir(this, it) }
-        fundo = vivo
-        br.paulo.tvlauncher.settings.BackgroundStyle.proximoFundo = { (fundo as? FundoVivo)?.proximo() ?: false }
-        // Sem fundo preto aqui (nem na janela, ver onCreate): o fundo vivo já cobre a tela inteira e é opaco. Cada camada
-        // de tela cheia a mais é a GPU pintando 1920x1080 de novo A CADA QUADRO (medido: 3 camadas, 22 ms por quadro).
-        capa = CapaFoco(this).apply { desligada = tema == Tema.GALERIA || tema == Tema.MEU || tema == Tema.PLUGIN || fotoDaBarra != null || !LayoutHome.arteCruz(this@MainActivity) }   // Galeria: a obra é o fundo, sem brilho por cima
-        montarCruz(raiz)
-        conteudo = raiz
-        // A raiz só deixa subir ao leitor de tela o aviso de mudança que ele enxerga (ReaderQuiet; caça TalkBack lento,
-        // 02/12/2026): o fundo vivo, a capa e o que está escondido (barra recolhida, gaveta fechada) mudam sem avisar.
-        br.paulo.tvlauncher.home.ReaderQuiet.decorative(vivo)
-        br.paulo.tvlauncher.home.ReaderQuiet.decorative(capa)
-        return br.paulo.tvlauncher.home.ReaderQuiet.Frame(this).apply {
-            clipChildren = false   // a tela que sobe (Continuar) desenha o que estava abaixo da borda
-            addView(vivo, FrameLayout.LayoutParams(MATCH, MATCH))
-            // Alto contraste (crítica de design 19/11/2026): véu quase preto sobre o fundo vivo e sem a capa do foco, para
-            // o texto ficar sobre fundo chapado. Só existe com o tema ligado (é uma camada de tela cheia a mais).
-            if (Estilo.altoContraste) { capa.desligada = true; addView(View(this@MainActivity).apply { setBackgroundColor(0xE6000000.toInt()) }, FrameLayout.LayoutParams(MATCH, MATCH)) }
-            // A capa do foco: alto à direita, do tamanho do esboço (680 x 330 dp), atrás do topo e dos apps. Desenhada em
-            // METADE da resolução e ampliada 2x (06/11: a capa cheia custava ~5 ms de GPU por quadro na Sala; é uma imagem
-            // de fundo escurecida, a perda de nitidez não aparece). A ampliação parte do canto de cima à direita.
-            // Esboço do dono (06/11 noite): de volta ao alto à direita, atrás do topo e do destaque, sumindo antes dos apps.
-            // 12/11/2026: 600 x 400 dp (era 680 x 330), o tamanho da arte de filme/série aprovada no teste do dono.
-            addView(capa, FrameLayout.LayoutParams(dp(300), dp(200), Gravity.TOP or Gravity.END))
-            capa.escalaBase = 2f
-            capa.addOnLayoutChangeListener { v, _, _, _, _, _, _, _, _ -> v.pivotX = v.width.toFloat(); v.pivotY = 0f }
-            addView(raiz, FrameLayout.LayoutParams(MATCH, MATCH))
-        }
-    }
-
     /** Passa ao fundo vivo a hora, o lugar e o clima de agora (ver Fundos.kt). */
     internal fun atualizarFundo() {
         val p = pontoAtual
@@ -1121,7 +683,7 @@ class MainActivity : Activity() {
     internal lateinit var pilulaTimer: LinearLayout
 
     /** Atualiza o "⏱ 4:32" a cada segundo enquanto a HOME está na frente e há timer; some quando não há. */
-    private val tarefaTimer = object : Runnable {
+    internal val tarefaTimer = object : Runnable {
         override fun run() {
             val t = Timer.pilula(this@MainActivity)   // o próximo timer, "+N" e o cronômetro (ideia 31)
             if (t == null) {
@@ -1144,26 +706,8 @@ class MainActivity : Activity() {
     internal var ultimaTemp: Int? = null   // a temperatura mostrada no topo (para a linha "Hoje" da previsao bater com ela)
 
     /** ▲ que saiu da cruz para a barra (Ilha); se ele for SEGURADO, abre a Central em vez de ficar na barra. */
-    private var ilhaCimaDaCruz = false
-    private var ilhaCentralAberta = false
-
-    /**
-     * Central ao segurar ▲ (como a Central de Controle da Apple TV e o painel rápido da Samsung): o toque curto abre a barra,
-     * como sempre; segurado, a primeira repetição da tecla abre o painel rápido. As repetições seguintes e o soltar são
-     * engolidos, para o foco não continuar subindo.
-     */
-    private fun centralAoSegurarCima(event: KeyEvent): Boolean {
-        if (event.keyCode != KeyEvent.KEYCODE_DPAD_UP) return false
-        if (event.action == KeyEvent.ACTION_UP) {
-            val engole = ilhaCentralAberta
-            ilhaCimaDaCruz = false; ilhaCentralAberta = false
-            return engole
-        }
-        if (event.repeatCount == 0) { ilhaCentralAberta = false; return false }
-        if (!ilhaCimaDaCruz) return false
-        if (!ilhaCentralAberta) { ilhaCentralAberta = true; abrirPopup() }
-        return true
-    }
+    internal var ilhaCimaDaCruz = false
+    internal var ilhaCentralAberta = false
 
     // ---------------------------------------------------------------- apps, pilhas e ocultos
 
@@ -1373,158 +917,9 @@ class MainActivity : Activity() {
     /** Ícone de cada app no estilo da cruz, feito na fila dos apps (fora da tela): pacote -> (estilo, bitmap). */
     internal val iconeCruzApp = java.util.concurrent.ConcurrentHashMap<String, Pair<LayoutHome.IconeAppCruz, Bitmap>>()
 
-    private fun montarCruz(raiz: FrameLayout) {
-        val prefs = getSharedPreferences(PREFS_CRUZ, MODE_PRIVATE)
-        br.paulo.tvlauncher.home.CrossRhythm.atual = br.paulo.tvlauncher.home.CrossRhythm.ler(this)   // espaçamento escolhido
-        // Régua de estilo (22/11/2026): sem negrito; o nome do escolhido e o do mundo vão no peso leve (300).
-        val c = HomeCruz(this, fonteUi, Fontes.nunito(this, 300))
-        c.lembrados = CruzLogica.Categoria.entries.mapNotNull { k -> prefs.getString(k.id, null)?.let { k.id to it } }.toMap()
-        // HOME refeita pelo Android (memória para um app grande) até 6 h depois de abrir algo: volta naquele item.
-        c.ultimoAberto = prefs.getString(ULTIMO_ABERTO, null)
-            ?.takeIf { System.currentTimeMillis() - prefs.getLong(ULTIMO_ABERTO_EM, 0L) in 0..ULTIMO_ABERTO_VALE_MS }
-        c.aoAbrir = { cat, item ->   // cada categoria lembra o último escolhido; e a cruz, o último aberto
-            prefs.edit().putString(cat.id, item).putString(ULTIMO_ABERTO, cat.id + "|" + item)
-                .putLong(ULTIMO_ABERTO_EM, System.currentTimeMillis()).apply()
-        }
-        raiz.addView(c, 0, FrameLayout.LayoutParams(MATCH, MATCH))   // atrás da barra de cima (o véu não a escurece)
-        // Widgets de outros apps (24/11/2026): vivos, na área livre entre a ilha e o nome do mundo; não pegam o foco. Só na
-        // barra única (na cruz e na barra de categorias essa área tem ícones); a base acompanha a linha do mundo (grade de 2
-        // linhas sobe a linha).
-        camadaWidgets = null
-        run {
-            val w = br.paulo.tvlauncher.home.PluginWidgetsTv.Camada(this)
-            raiz.addView(w, 1, br.paulo.tvlauncher.home.PluginWidgetsTv.lpCamada(this))
-            camadaWidgets = w
-            c.aoMudarBase = { base -> br.paulo.tvlauncher.home.PluginWidgetsTv.baixoDp = base; w.post { w.layoutParams = br.paulo.tvlauncher.home.PluginWidgetsTv.lpCamada(this) } }
-        }
-        cruz = c
-        c.id = View.generateViewId()
-        // A barra única (mundo ▲ ▼, cards ◀ ▶) é a HOME inteira (01/12/2026); cards com a arte de TV de cada app.
-        c.opcoesFaixa = br.paulo.tvlauncher.home.StripHome.options(this)
-        c.bannerDe = { item, pronto -> bannerDaFaixa(item, pronto) }
-        c.aoMudar = { cat, item -> arteDoItem(item); vitrineDoItem(item) }
-        // Proposta B dos cartões dos apps: a vitrine no alto à direita, acima da linha das categorias (AppShowcase).
-        if (br.paulo.tvlauncher.home.AppChannels.mode(this) == br.paulo.tvlauncher.home.AppChannels.Mode.SHOWCASE)
-            vitrine = br.paulo.tvlauncher.home.AppShowcase(this, fonteUi, Typeface.create(fonteUi, Typeface.BOLD)).also {
-                raiz.addView(it, FrameLayout.LayoutParams(WRAP, WRAP, Gravity.TOP or Gravity.END).apply { topMargin = dp(80); marginEnd = dp(Grade.MARGEM) })   // embaixo da ilha; termina antes da linha dos mundos (~206 dp)
-            }
-        c.aoSom = { som, cat -> if (homeNaFrente) SonsCruz.tocar(this, som, cat) }   // voltando de um app (HOME), sem som
-        c.aoSubirTopo = { repeticao ->
-            run {
-            // Só o ▲ que SAI da cruz para a barra arma a Central (▲ entre itens da cruz continua repetindo normalmente).
-            // Visto na Sala (v464530): o foco só sai da cruz DEPOIS do dispatchKeyEvent, então o aviso vem daqui.
-            // E só um ▲ NOVO no 1º item (repetição 0): segurar ▲ para subir a coluna chegava ao topo e abria a Central
-            // sem querer (debug 20/11/2026).
-            if (repeticao == 0) ilhaCimaDaCruz = true
-            ui.post { bolinhaPerfil?.requestFocus() }   // ▲ no 1º item: o perfil, 1º da barra
-            }
-        }
-        c.aoPasso = { t -> deslizarArte(t) }
-        raizCruz = raiz
-        vigiarTela()
-        montarBarraCruz(raiz, c)
-    }
-
     // ------------------------------------------------------------------ barra de cima e arte do item, na cruz
 
     internal var barraRecolhida = false
-
-    /**
-     * Monta a barra de cima da HOME: a Ilha (a única desde 01/12/2026; Recua, Leve, Relógio, Cápsulas e Vidro foram
-     * apagados). Com a cruz em foco a barra recolhe; o foco subindo para ela a traz de volta. As views somem só por
-     * alpha (continuam focáveis: o ▲ precisa achá-las).
-     */
-    private fun montarBarraCruz(raiz: FrameLayout, c: HomeCruz) {
-        val topo = topoRaiz as? ViewGroup ?: return
-        // ▼ em qualquer item da barra volta para a cruz (ela ocupa a tela inteira: a busca de foco "para baixo" não a acha).
-        fun descer(v: View) {
-            if (v.isFocusable) v.nextFocusDownId = c.id
-            if (v is ViewGroup) for (i in 0 until v.childCount) descer(v.getChildAt(i))
-        }
-        descer(topo)
-        BarraIlha.agora = null   // a tela refeita: o MCP não fica com a fila velha
-        montarIlha(raiz, topo)
-        window.decorView.viewTreeObserver.addOnGlobalFocusChangeListener { velho, novo ->
-            if (novo == null || todosAbertos) return@addOnGlobalFocusChangeListener
-            // Ilha (19/11/2026): ▲ saindo da cruz vai direto ao botão do evento que a pílula mostrava (pausar, cancelar o
-            // timer, Diagnóstico), como a Central da Apple TV abre na aba do que está ativo.
-            if (velho === c && novo !== c) {
-                botaoDoEvento(ilhaEvento)?.takeIf { it !== novo && it.visibility == View.VISIBLE && it.isFocusable }?.let { b -> b.post { focarBotaoDaIlha(b) } }
-            }
-            recolherBarra(novo === c)
-        }
-        recolherBarra(true, animar = false)
-    }
-
-    internal fun recolherBarra(recolher: Boolean, animar: Boolean = true) {
-        val topo = topoRaiz as? ViewGroup ?: return
-        if (recolher == barraRecolhida && animar) return
-        barraRecolhida = recolher
-        val d = if (animar) 220L else 0L
-        // Leitor de tela (pente fino 19/11/2026): o que está apagado sai da árvore de acessibilidade; antes ele lia
-        // "Perfil", "Buscar" e a hora duas vezes com a barra recolhida. O foco do controle não muda com isto.
-        // sim = YES em vez de AUTO: a pílula da ilha não tem mais live region (caça TalkBack, 02/12/2026), e em AUTO ela
-        // sumia da árvore do leitor quando não é focável (fila vazia), levando junto a hora que ela fala.
-        fun leitor(v: View?, visivel: Boolean, sim: Boolean = false) {
-            v?.importantForAccessibility = if (!visivel) View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
-                else if (sim) View.IMPORTANT_FOR_ACCESSIBILITY_YES else View.IMPORTANT_FOR_ACCESSIBILITY_AUTO
-        }
-        fun mexer(v: View) {
-            leitor(v, !recolher)
-            // Ilha com asas (barra única): as asas entram e saem de trás da ilha do centro, para os lados (Paulo, 30/11/2026).
-            val asa = if (ilhaNoCanto()) asaDeslize(v) else 0f
-            v.animate().alpha(if (!recolher) 1f else 0f)
-                .translationY(if (recolher && asa == 0f) -dp(24).toFloat() else 0f)
-                .translationX(if (recolher) asa else 0f).setDuration(d).start()
-        }
-        // Na Ilha o que toca está na pílula do centro: a cápsula "Tocando agora" recolhe com as outras.
-        for (i in 0 until topo.childCount) mexer(topo.getChildAt(i))
-        leitor(ilhaPilula, recolher || ilhaNoCanto(), sim = true)   // com asas, a ilha fica sempre à vista
-        // Ilha: recolhida = só a pílula; aberta = a barra de sempre com o véu atrás (a pílula dá lugar à hora dela).
-        if (!recolher) { ui.removeCallbacks(tarefaIlhaEncolhe); ilhaDica?.animate()?.cancel(); ilhaDica?.alpha = 0f }
-        // Barra única: a ilha não sai do centro nem some; as asas completam a faixa em volta dela.
-        if (ilhaNoCanto()) ilhaPilula?.animate()?.alpha(1f)?.translationY(0f)?.setDuration(d)?.start()
-        else ilhaPilula?.animate()?.alpha(if (recolher) 1f else 0f)?.translationY(if (recolher) 0f else -dp(16).toFloat())?.setDuration(d)?.start()
-        ilhaVeu?.animate()?.alpha(if (recolher) 0f else 1f)?.setDuration(d)?.start()
-        // Os cards moram no pé da tela: descer 34 dp os cortaria (visto na Sala, v478734), então a barra única não desce.
-    }
-
-    /** Relógio grande do descanso (HomeAmbient): hora, data por extenso e o tempo de agora (espelha a pílula do clima). */
-    internal fun montarRelogioCruz(): View = LinearLayout(this).apply {
-        // Enfeite para o leitor de tela: a hora ele lê na Ilha, e o descanso já se anuncia (cruz_ambiente). Assim o tique
-        // do minuto não vira aviso de mudança com a TV parada (caça TalkBack lento, 02/12/2026).
-        br.paulo.tvlauncher.home.ReaderQuiet.decorative(this)
-        orientation = LinearLayout.VERTICAL
-        gravity = Gravity.END
-        val sombra = 0x99000000.toInt()
-        addView(RelogioTela(this@MainActivity, data = false).apply {
-            format12Hour = "HH:mm"; format24Hour = "HH:mm"
-            // 44 sp (era 72): o relógio do canto não pode gritar mais que o item em foco da cruz (32 sp); crítica 19/11/2026
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 44f)
-            setTextColor(Color.WHITE)
-            typeface = Typeface.create(fonteUi, Typeface.NORMAL)
-            letterSpacing = -0.02f
-            includeFontPadding = false
-            setShadowLayer(dp(10).toFloat(), 0f, 0f, sombra)
-            maxLines = 1
-        // WRAP explícito (24/11/2026): sem ele a coluna vertical dava ao relógio a largura da data, e uma data curta
-        // ("M01 1, Thu" no klingon, sem dados do ICU) quebrava o "00 : 00" em duas linhas.
-        }, LinearLayout.LayoutParams(WRAP, WRAP))
-        val padrao = android.text.format.DateFormat.getBestDateTimePattern(resources.configuration.locales[0], "EEEEdMMMM")
-        addView(RelogioTela(this@MainActivity, data = true).apply {
-            format12Hour = padrao; format24Hour = padrao
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
-            setTextColor(Color.WHITE)
-            typeface = Typeface.create(fonteUi, Typeface.BOLD)
-            setShadowLayer(dp(8).toFloat(), 0f, 0f, sombra)
-        }, LinearLayout.LayoutParams(WRAP, WRAP).apply { topMargin = dp(6) })
-        val clima = texto(18f, textoClaro, fonteUi).apply { setShadowLayer(dp(8).toFloat(), 0f, 0f, sombra); maxLines = 1 }
-        fun copiar() { clima.text = listOf(txtTemp.text, txtChuva.text).filter { it.isNotBlank() && it != "…" }.joinToString(" · ") }
-        txtTemp.addTextChangedListener(espelho { copiar() })
-        txtChuva.addTextChangedListener(espelho { copiar() })
-        copiar()
-        addView(clima, LinearLayout.LayoutParams(WRAP, WRAP).apply { topMargin = dp(2) })
-    }
 
     // ------------------------------------------------------------------ barra Ilha (A+B+D, 18/11/2026; ver BarraIlha)
 

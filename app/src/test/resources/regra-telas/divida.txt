@@ -95,7 +95,10 @@ JogosActivity.kt titulo 1
 LembreteActivity.kt titulo 1
 HomeAppArt.kt cor 2
 MainActivity.kt cor 3
-MainActivity.kt letra 5
+MainActivity.kt letra 1
+HomeCrossBuild.kt letra 2
+HomeScreenBuild.kt letra 2
+HomeScreenBuild.kt caixa 1
 MainActivity.kt titulo 1
 MidiaRedeActivity.kt letra 3
 NetworkMediaAccounts.kt letra 8
@@ -163,7 +166,6 @@ CrossColumn.kt caixa 1
 CatalogActivity.kt caixa 1
 HomeCruz.kt caixa 3
 HomeIsland.kt caixa 3
-MainActivity.kt caixa 1
 HomeProfile.kt caixa 2
 ModoSimplesActivity.kt caixa 1
 PainelRapidoActivity.kt caixa 10
