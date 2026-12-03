@@ -255,7 +255,7 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
      * cada 20 min). Mudou algo aqui: relê Interesses e posições e refaz a coluna sem perder o lugar.
      */
     protected fun sincronizarFora(lista: List<T>, forcar: Boolean) {
-        val escolhidas = ServicosSync.listas(this)
+        val escolhidas = ServicosSync.catalogLists(this)
         val algumaConta = ServicosSync.ativo(this, ServicosFilmes.Servico.TRAKT) || ServicosSync.ativo(this, ServicosFilmes.Servico.SIMKL)
         if (escolhidas.isEmpty() && !algumaConta) { listasFora = emptyList(); return }
         Fundo.rodar("$kind-fora") {
