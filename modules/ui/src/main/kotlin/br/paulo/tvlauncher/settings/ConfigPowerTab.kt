@@ -91,7 +91,8 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
         SleepingHome.setGlass(this, !SleepingHome.glass(this)); linhaVidro.ligado(SleepingHome.glass(this))
     }
     c.addView(linhaVidro, lp())
-    // "Tocando agora" sob a hora do descanso: desligado por padrão, só aparece enquanto toca algo.
+    // "Tocando agora" no descanso (sob a hora no Clássico, na fila nos jeitos da ilha): desligado por padrão, só aparece
+    // enquanto toca algo.
     lateinit var linhaTocando: LinhaCfg
     linhaTocando = linha(getString(R.string.sh_tocando), getString(R.string.sh_tocando_det), chave = SleepingHome.nowPlaying(this)) {
         SleepingHome.setNowPlaying(this, !SleepingHome.nowPlaying(this)); linhaTocando.ligado(SleepingHome.nowPlaying(this))
@@ -114,9 +115,10 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
         c.addView(l, lp())
         return l
     }
-    // Só valem no Clássico (a faixa que roda, o vidro dela, "Tocando agora" sob a hora, a hora, o cartão e o canto): com um
-    // jeito da ilha elas somem da lista (não fazem nada lá; caça r26: mudavam e nada mudava na tela).
-    val soClassico = mutableListOf<android.view.View>(linhaRodar, linhaVidro, linhaTocando)
+    // Só valem no Clássico (a faixa que roda, o vidro dela, a hora, o cartão e o canto): com um jeito da ilha elas somem
+    // da lista (não fazem nada lá; caça r26: mudavam e nada mudava na tela). "Tocando agora" fica: ela decide a música
+    // em todos os jeitos, na ilha também (caça r29).
+    val soClassico = mutableListOf<android.view.View>(linhaRodar, linhaVidro)
     fun mostrarClassico(ilha: String) {
         val v = if (ilha == SleepingLook.Island.CLASSIC.name) android.view.View.VISIBLE else android.view.View.GONE
         soClassico.forEach { it.visibility = v }

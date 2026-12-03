@@ -22,6 +22,8 @@ object LocalClima {
     const val CHAVE_LON = "clima_local_lon"
     const val CHAVE_CEP = "clima_local_cep"
     const val CHAVE_NUMERO = "clima_local_numero"
+    /** Quando o lugar foi trocado (gravar ou limpar), em ms: a HOME compara com a hora do clima salvo ([climaDeAntes]). */
+    const val CHAVE_ALTERADO = "clima_local_em"
     const val MAX_NOME = 40
 
     class Lugar(val nome: String, val lat: Double, val lon: Double, val cep: String = "", val numero: String = "")
@@ -40,13 +42,27 @@ object LocalClima {
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .putString(CHAVE_NOME, lugar.nome).putString(CHAVE_LAT, lugar.lat.toString()).putString(CHAVE_LON, lugar.lon.toString())
             .putString(CHAVE_CEP, lugar.cep).putString(CHAVE_NUMERO, lugar.numero)
+            .putLong(CHAVE_ALTERADO, System.currentTimeMillis())
             .apply()
     }
 
     fun limpar(ctx: Context) {
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-            .remove(CHAVE_NOME).remove(CHAVE_LAT).remove(CHAVE_LON).remove(CHAVE_CEP).remove(CHAVE_NUMERO).apply()
+            .remove(CHAVE_NOME).remove(CHAVE_LAT).remove(CHAVE_LON).remove(CHAVE_CEP).remove(CHAVE_NUMERO)
+            .putLong(CHAVE_ALTERADO, System.currentTimeMillis()).apply()
     }
+
+    /** Quando o lugar foi trocado pela última vez (ms; 0 = nunca, ou antes de existir a marca). */
+    fun alteradoEm(ctx: Context): Long = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong(CHAVE_ALTERADO, 0L)
+
+    /**
+     * O clima salvo em [salvoEm] é de antes da última troca de lugar ([alteradoEm])? Então é de outra cidade e a HOME busca
+     * já, sem esperar o ciclo de 5 min nem a trava de 2 min. Pega a troca feita com a HOME pausada (Configurações,
+     * painel com um app na frente), quando o ouvinte das preferências dela não está ligado (caça r29). Não compara o
+     * lugar salvo com o endereço: com a localização do Wi-Fi os dois diferem sempre e a HOME buscaria a cada volta.
+     * Pura (ClimaLugarTest).
+     */
+    fun climaDeAntes(alteradoEm: Long, salvoEm: Long): Boolean = alteradoEm > salvoEm
 
     /** CEP + número -> coordenadas (rede: fora da thread da tela) e grava. Devolve o lugar gravado ou o erro. */
     fun definirPorCep(ctx: Context, cep: String?, numero: String?): Result<Lugar> =

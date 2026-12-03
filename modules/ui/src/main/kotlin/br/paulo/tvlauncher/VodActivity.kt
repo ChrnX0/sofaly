@@ -568,13 +568,15 @@ class VodActivity : Activity() {
 
     // ---------------------------------------------------------------- vídeo
 
-    internal fun tocar() {
+    internal fun tocar(reabrir: Boolean = false) {
         val u = url ?: return
         if (!visivel) return
         // Player novo (primeira vez ou de volta depois do onStop): as 3 tentativas valem inteiras de novo, e a 1ª carga é
         // julgada como abertura (um link que venceu enquanto a pessoa estava fora dá 404 na hora, não 30 s de tentativas).
+        // [reabrir]: o mesmo filme refeito no meio (voz mais clara, atraso do áudio, refazerPlayer): ele já tocou, então
+        // um 404 passageiro na recarga do segmento segue as tentativas em vez de virar "o vídeo não existe" (caça r29).
         tentativas = 0
-        jaTocou = false
+        if (!reabrir) jaTocou = false
         // Motor único (PlayerEngine): o mesmo da TV ao vivo. Fontes (FontesPlayer): ASS crua para o libass; PGS/VobSub/DVB
         // com o Media3; AVI/WMV/RMVB/FLV antigo pelo libavformat.
         val dados = PlayerEngine.data(this, headers = cabecalhos)
@@ -617,7 +619,7 @@ class VodActivity : Activity() {
         val p = player ?: return
         efeitos.soltar()
         sessao.soltar(); retomarEm = p.currentPosition; p.release(); player = null
-        tocar()
+        tocar(reabrir = true)
     }
 
     // ---------------------------------------------------------------- ideias 3, 5 e 6 (player sem NextLib)

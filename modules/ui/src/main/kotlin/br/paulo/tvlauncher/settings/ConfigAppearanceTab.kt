@@ -111,6 +111,11 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
         chave = br.paulo.tvlauncher.home.Moldura.tocandoLigado(this)) {
         br.paulo.tvlauncher.home.Moldura.definirTocando(this, !br.paulo.tvlauncher.home.Moldura.tocandoLigado(this))
         linhaTocandoTelas.ligado(br.paulo.tvlauncher.home.Moldura.tocandoLigado(this))
+        // Como a opção do descanso: sem o ouvinte de notificações o Android não mostra o Spotify e o YouTube Music, então
+        // ligar a legenda liga o ouvinte (caça r29). Desligar não o tira (TocandoAgoraTv.ajustar confere quem ainda usa).
+        if (br.paulo.tvlauncher.home.Moldura.tocandoLigado(this) && !br.paulo.tvlauncher.TvNotifications.connected) {
+            val app = applicationContext; br.paulo.tvlauncher.Fundo.rodar { br.paulo.tvlauncher.TocandoAgoraTv.ajustar(app, true) }
+        }
     }
     c.addView(linhaTocandoTelas, lp())
     secao(c, getString(R.string.cfg_sec_inicio))

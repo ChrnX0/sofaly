@@ -2,7 +2,6 @@ package br.paulo.tvlauncher.screensaver
 
 import android.animation.LayoutTransition
 import android.content.Context
-import android.graphics.Outline
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.text.SpannableStringBuilder
@@ -12,14 +11,11 @@ import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
 import android.view.Gravity
 import android.view.View
-import android.view.ViewOutlineProvider
 import android.widget.FrameLayout
-import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextClock
 import android.widget.TextView
 import br.paulo.tvlauncher.Estilo
-import br.paulo.tvlauncher.TocandoAgoraTv
 import br.paulo.tvlauncher.home.BarraIlha
 import br.paulo.tvlauncher.resources.R
 
@@ -50,7 +46,6 @@ class SleepingIslandLayout(
     val view = FrameLayout(ctx)
 
     private var fila: List<BarraIlha.Evento> = emptyList()
-    private var midia: TocandoAgoraTv.Pilula? = null
     private var passo = 0
 
     // ---- peças
@@ -65,14 +60,6 @@ class SleepingIslandLayout(
         if (estilo != SleepingLook.Island.CAPSULE) sombra(this)
     }
     private val ponto = View(ctx).apply { background = GradientDrawable().apply { shape = GradientDrawable.OVAL } }
-    private val capa = ImageView(ctx).apply {
-        scaleType = ImageView.ScaleType.CENTER_CROP; visibility = View.GONE
-        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-        outlineProvider = object : ViewOutlineProvider() {
-            override fun getOutline(v: View, o: Outline) = o.setRoundRect(0, 0, v.width, v.height, 6 * d)
-        }
-        clipToOutline = true
-    }
     private val data = TextClock(ctx).apply {
         format12Hour = ctx.getString(R.string.fmt_data_longa); format24Hour = ctx.getString(R.string.fmt_data_longa)
         setTextColor(Estilo.TEXTO); typeface = leve; maxLines = 1
@@ -94,14 +81,6 @@ class SleepingIslandLayout(
     private val cartao = LinearLayout(ctx).apply {
         orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; visibility = View.GONE
         background = vidro(15); setPaddingRelative(dp(16), dp(12), dp(18), dp(12))
-    }
-    private val cartaoCapa = ImageView(ctx).apply {
-        scaleType = ImageView.ScaleType.CENTER_CROP
-        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-        outlineProvider = object : ViewOutlineProvider() {
-            override fun getOutline(v: View, o: Outline) = o.setRoundRect(0, 0, v.width, v.height, 9 * d)
-        }
-        clipToOutline = true
     }
     private val cartaoPonto = View(ctx).apply { background = GradientDrawable().apply { shape = GradientDrawable.OVAL } }
     private val cartaoRotulo = TextView(ctx).apply {
@@ -159,14 +138,17 @@ class SleepingIslandLayout(
         if (movimento) layoutTransition = LayoutTransition().apply { enableTransitionType(LayoutTransition.CHANGING) }
     }
 
-    /** AB1/AB2: ponto · [capa] · evento (ou a data, calma) · 1/3 · fio · tempo. Cresce igual dos dois lados no centro. */
+    /**
+     * AB1/AB2: ponto · evento (ou a data, calma) · 1/3 · fio · tempo. Cresce igual dos dois lados no centro. Sem a capa da
+     * música (caça r29): a leitura do descanso não a traz (viria inteira pelo binder, fora do Images), e o lugar dela
+     * ficava sempre vazio na TV.
+     */
     private fun pilula() = LinearLayout(ctx).apply {
         orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
         background = vidro(22); setPaddingRelative(dp(14), 0, dp(18), 0)
         if (movimento) layoutTransition = LayoutTransition().apply { enableTransitionType(LayoutTransition.CHANGING) }
         tamanho(data, 18f)
         addView(ponto, LinearLayout.LayoutParams(dp(8), dp(8)).apply { marginEnd = dp(10) })
-        addView(capa, LinearLayout.LayoutParams(dp(28), dp(28)).apply { marginEnd = dp(10) })
         addView(evento, eventoCede())
         addView(data, LinearLayout.LayoutParams(-2, -2))
         addView(contador, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(10) })
@@ -182,7 +164,6 @@ class SleepingIslandLayout(
         addView(hora, LinearLayout.LayoutParams(-2, -2))
         addView(View(ctx).apply { setBackgroundColor(0x38FFFFFF) }, LinearLayout.LayoutParams(dp(1), dp(56)).apply { marginStart = dp(18); marginEnd = dp(16) })
         addView(ponto, LinearLayout.LayoutParams(dp(8), dp(8)).apply { marginEnd = dp(10) })
-        addView(capa, LinearLayout.LayoutParams(dp(44), dp(44)).apply { marginEnd = dp(12) })
         tamanho(evento, 20f); evento.maxLines = 2; evento.maxWidth = dp(360)
         tamanho(data, 20f)
         addView(evento, eventoCede())
@@ -193,7 +174,7 @@ class SleepingIslandLayout(
     }
 
     /**
-     * O evento é quem cede quando a linha não cabe (título longo + capa + contador): numa linha wrap_content, peso 1 faz a
+     * O evento é quem cede quando a linha não cabe (título longo + contador): numa linha wrap_content, peso 1 faz a
      * linha tirar do evento o que passou da tela (ele corta com "…"); cabendo, fica do tamanho do texto. Largura
      * WRAP_CONTENT, não 0: com 0 a TextView se acha de largura fixa e, ao trocar de texto no rodízio, não pede medida nova
      * (o texto mais longo saía cortado na largura do anterior). Antes o tempo, o último da linha, era o espremido ou
@@ -212,7 +193,6 @@ class SleepingIslandLayout(
     }
 
     private fun montarCartao() {
-        cartao.addView(cartaoCapa, LinearLayout.LayoutParams(dp(60), dp(60)).apply { marginEnd = dp(14) })
         cartao.addView(cartaoPonto, LinearLayout.LayoutParams(dp(12), dp(12)).apply { marginStart = dp(4); marginEnd = dp(16) })
         cartao.addView(LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
@@ -254,13 +234,13 @@ class SleepingIslandLayout(
     fun fila(l: SleepingIsland.Leitura): Boolean {
         val nova = BarraIlha.fila(l.estado)
         val antes = BarraIlha.naVez(fila, passo)
-        val mudou = !BarraIlha.mesmaEstrutura(fila, nova) || fila.map { it.texto } != nova.map { it.texto } || midia?.capa !== l.midia?.capa
+        val mudou = !BarraIlha.mesmaEstrutura(fila, nova) || fila.map { it.texto } != nova.map { it.texto }
         // A primeira leitura não é "chegada": começa pelo mais importante (o começo da fila). Fila vazia depois dela é
         // ilha parada, e o que chega nela é chegada (como na HOME): conta por [jaLeu], não por fila vazia.
         val novo = if (!jaLeu) null else BarraIlha.chegou(fila, nova)
         jaLeu = true
         passo = BarraIlha.passoDepois(novo ?: antes, nova)
-        fila = nova; midia = l.midia
+        fila = nova
         if (mudou) mostrar()
         return novo != null
     }
@@ -279,14 +259,11 @@ class SleepingIslandLayout(
         val e = BarraIlha.naVez(fila, passo)
         val cor = when (BarraIlha.ponto(fila)) { BarraIlha.Ponto.CALMO -> 0x8CFFFFFF.toInt(); else -> Estilo.ATENCAO }
         (ponto.background as GradientDrawable).setColor(if (e != null && e.atencao) Estilo.ATENCAO else cor)
-        val capaDaVez = midia?.capa?.takeIf { e?.tipo == BarraIlha.Tipo.TOCANDO }
         val temCartao = estilo == SleepingLook.Island.CARD_BELOW || estilo == SleepingLook.Island.CARD_BESIDE
         if (temCartao) {
             if (e == null) { cartao.visibility = View.GONE; return }
             val (t, det) = BarraIlha.tituloEDetalhe(e.texto)
-            cartaoCapa.setImageBitmap(capaDaVez); cartaoCapa.visibility = if (capaDaVez != null) View.VISIBLE else View.GONE
             (cartaoPonto.background as GradientDrawable).setColor(if (e.atencao) Estilo.ATENCAO else 0xB3FFFFFF.toInt())
-            cartaoPonto.visibility = if (capaDaVez != null) View.GONE else View.VISIBLE
             // O rótulo só diz o que é quando o título não diz (a música); o "1/2" solto em cima do título parecia um erro na foto.
             val rotulo = if (e.tipo == BarraIlha.Tipo.TOCANDO) ctx.getString(R.string.extras_tocando) else ""
             cartaoRotulo.text = rotulo; cartaoRotulo.visibility = if (rotulo.isEmpty()) View.GONE else View.VISIBLE
@@ -298,7 +275,7 @@ class SleepingIslandLayout(
             return
         }
         if (e == null) {
-            evento.visibility = View.GONE; capa.visibility = View.GONE; contador.visibility = View.GONE
+            evento.visibility = View.GONE; contador.visibility = View.GONE
             data.visibility = View.VISIBLE
             return
         }
@@ -312,7 +289,6 @@ class SleepingIslandLayout(
         }
         evento.text = s; evento.contentDescription = e.texto
         evento.visibility = View.VISIBLE; data.visibility = View.GONE
-        capa.setImageBitmap(capaDaVez); capa.visibility = if (capaDaVez != null) View.VISIBLE else View.GONE
         val n = BarraIlha.contador(fila, passo)
         contador.text = n; contador.visibility = if (n.isEmpty()) View.GONE else View.VISIBLE
         if (animar && movimento) { evento.alpha = 0f; evento.animate().alpha(1f).setDuration(260).start() }
