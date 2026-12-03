@@ -344,7 +344,8 @@ object AppProfileTv {
                 feito += "recompilou 1 (${if (ok) "ok" else "falhou"})"
             }
         }
-        t.firstOrNull { it.advice == AppProfile.Advice.ON_DEMAND }?.let { tip ->
+        // Versão da Play: congelar apps de outros não existe (OnDemandTv.available, PlayPolicy.Power.FREEZE_APPS).
+        t.firstOrNull { it.advice == AppProfile.Advice.ON_DEMAND }?.takeIf { OnDemandTv.available() }?.let { tip ->
             val motivo = runCatching { OnDemandTv.mark(app, tip.pkg) }.getOrElse { it.javaClass.simpleName }
             val ok = motivo == null
             SofyBusTv.emit(app, SofyBus.Source.SOFY, "acted_on_demand", ok = ok)

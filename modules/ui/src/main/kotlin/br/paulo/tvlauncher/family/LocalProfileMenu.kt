@@ -8,7 +8,7 @@ import android.text.InputType
 import android.util.Log
 import android.widget.EditText
 import android.widget.LinearLayout
-import br.paulo.tvlauncher.AgendaPerfisTv
+import br.paulo.tvlauncher.family.AgendaPerfisTv
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.CampoTv
 import br.paulo.tvlauncher.Estilo

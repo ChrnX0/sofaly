@@ -35,4 +35,5 @@
     <string name="l72_guia_nada_agora">%1$s: niente nella guida ora</string>
     <string name="l72_guia_depois">Dopo: %1$s (%2$s)</string>
     <string name="l75_pilula">In riproduzione: %1$s, %2$s.</string>
+    <string name="l75_pilula_paused">In pausa: %1$s, %2$s.</string>
 </resources>

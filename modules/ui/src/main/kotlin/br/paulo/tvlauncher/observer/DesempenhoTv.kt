@@ -9,7 +9,7 @@ import android.view.FrameMetrics
 import android.view.Window
 import br.paulo.tvlauncher.Avisos
 import br.paulo.tvlauncher.BuildConfig
-import br.paulo.tvlauncher.CompatibilidadeTv
+import br.paulo.tvlauncher.observer.CompatibilidadeTv
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.home.MovimentoAdaptativo

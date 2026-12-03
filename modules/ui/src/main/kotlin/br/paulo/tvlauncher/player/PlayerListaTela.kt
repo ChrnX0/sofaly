@@ -512,7 +512,7 @@ class PlayerListaTela(
 
     // ---------------------------------------------------------------- peças
 
-    private fun lista() = ListView(act).apply {
+    private fun lista() = FocusSelectionListView(act).apply {
         divider = null
         isVerticalScrollBarEnabled = false
         itemsCanFocus = false

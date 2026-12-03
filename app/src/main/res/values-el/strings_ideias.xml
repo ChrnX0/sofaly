@@ -8,8 +8,6 @@
     <string name="trava_home_errado">Λάθος PIN</string>
     <string name="extras_cfg_det">Ώρες νυχτερινού φίλτρου και ώρας ύπνου, δοκιμή κουμπιών, βαθμονόμηση και άλλα εργαλεία</string>
     <string name="extras_titulo">Extras</string>
-    <string name="extras_ligado">ενεργό</string>
-    <string name="extras_desligado">ανενεργό</string>
     <string name="extras_JANELA_OTA">Ενημερώσεις συστήματος μόνο τη νύχτα (3 έως 5 π.μ.)</string>
     <string name="extras_TRAVAR_CRITICOS">Αποκλεισμός \"Αναγκαστική διακοπή\" και \"Διαγραφή δεδομένων\" για τον launcher και το VPN</string>
     <string name="extras_PIN_HOME">Ερώτηση PIN για αλλαγή της ΑΡΧΙΚΗΣ</string>

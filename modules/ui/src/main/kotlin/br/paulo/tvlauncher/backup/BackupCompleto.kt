@@ -2,7 +2,7 @@ package br.paulo.tvlauncher.backup
 
 import android.content.Context
 import android.util.Log
-import br.paulo.tvlauncher.BackupNoturno
+import br.paulo.tvlauncher.backup.BackupNoturno
 import br.paulo.tvlauncher.RecuperacaoTv
 import br.paulo.tvlauncher.Rotinas
 import br.paulo.tvlauncher.Timer

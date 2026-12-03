@@ -8,6 +8,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import br.paulo.tvlauncher.network.WifiVisita
 import br.paulo.tvlauncher.panel.QrCodigo
+import br.paulo.tvlauncher.family.ModoHospede
 
 /**
  * Boas-vindas do modo hóspede (degrau 2, 16/11/2026). Aparece uma vez por estadia, na primeira HOME depois de ligar o

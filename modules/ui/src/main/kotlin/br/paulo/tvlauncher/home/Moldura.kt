@@ -132,7 +132,7 @@ object Moldura {
                 br.paulo.tvlauncher.Fundo.rodar("moldura-tocando") {
                     // A opção da legenda é a chave (como a do descanso): vale sem a pílula da HOME, e sem a capa, que a
                     // legenda não mostra (caça r29: paraHome exigia a pílula e trazia a capa pelo binder a cada 20 s).
-                    val p = runCatching { br.paulo.tvlauncher.TocandoAgoraTv.paraDescanso(a.applicationContext) }.getOrNull()
+                    val p = runCatching { br.paulo.tvlauncher.listen.TocandoAgoraTv.paraDescanso(a.applicationContext) }.getOrNull()
                     val linha = br.paulo.tvlauncher.alarm.TocandoAgora.linhaDescanso(true, p?.titulo.orEmpty(), p?.subtitulo.orEmpty(), p?.tocando == true)
                     legenda.post {
                         legenda.text = linha.orEmpty()

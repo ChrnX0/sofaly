@@ -3,7 +3,7 @@ package br.paulo.tvlauncher.panel
 import android.os.Handler
 import android.os.Looper
 import android.os.Process
-import br.paulo.tvlauncher.BackupNoturno
+import br.paulo.tvlauncher.backup.BackupNoturno
 import br.paulo.tvlauncher.LoginGoogle
 import br.paulo.tvlauncher.RecuperacaoTv
 import br.paulo.tvlauncher.backup.BackupAutomatico

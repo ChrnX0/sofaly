@@ -6,7 +6,7 @@ import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
-import br.paulo.tvlauncher.Desligamento
+import br.paulo.tvlauncher.alarm.Desligamento
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.home.HomeAppLoader.Item

@@ -10,7 +10,7 @@ import android.content.Context
 import android.content.Intent
 import android.provider.Settings
 import android.util.Log
-import br.paulo.tvlauncher.BackupNoturno
+import br.paulo.tvlauncher.backup.BackupNoturno
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.player.PlayerArmazem

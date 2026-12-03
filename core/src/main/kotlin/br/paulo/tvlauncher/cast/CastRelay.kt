@@ -1,0 +1,150 @@
+package br.paulo.tvlauncher.cast
+
+import java.io.InputStream
+import java.net.URL
+import java.security.SecureRandom
+
+/**
+ * Lógica pura do "repasse" que esconde usuário e senha de uma lista IPTV do Chromecast de destino.
+ * Porquê: o endereço de um canal Xtream carrega usuário e senha (`/live/usuario/senha/id.m3u8`); o Chromecast busca o
+ * endereço SOZINHO e grava a URL inteira no log dele, fora do nosso controle.
+ * Para quê: "Transmitir" um canal ou filme de lista sem entregar a credencial ao aparelho de destino.
+ * Como: [add] guarda o endereço real e devolve um caminho curto e temporário `/relay/<ficha>/<nome>`; o servidor da TV
+ * busca o real e repassa o fluxo. Lista HLS (.m3u8) é reescrita: cada segmento e subvídeo vira uma ficha nova ([rewritePlaylist]),
+ * então nem o conteúdo da lista mostra o endereço real. A ficha vence por ociosidade ([ttlMs]) e sai por uso (as mais antigas
+ * saem primeiro); o pedido nunca escolhe o destino: só fichas que nós mesmos cadastramos. Alvo local (loopback) é recusado.
+ * Liga com: [CastFileServer] (os sockets), [CastCompat.isLocalHost] (recusa de alvo), CastFiles/CastToTv no :ui (decidem quando usar).
+ */
+class CastRelay(
+    private val ttlMs: Long = 2 * 60 * 60_000L,
+    private val clock: () -> Long = System::currentTimeMillis,
+    private val random: SecureRandom = SecureRandom(),
+    private val maxEntries: Int = 512,
+) {
+    class Target(val url: String, val userAgent: String?) { internal var expiresAt: Long = 0 }
+
+    /** Ordem de acesso: quem é lido de novo (lista de segmentos que o aparelho atualiza) fica; segmento lido uma vez sai primeiro. */
+    private val tokens = LinkedHashMap<String, Target>(16, 0.75f, true)
+    private val byUrl = HashMap<String, String>()
+
+    /** Cadastra [url] e devolve `/relay/<ficha>/<nome>`; o mesmo endereço volta com a mesma ficha. */
+    @Synchronized fun add(url: String, userAgent: String? = null): String {
+        purge()
+        val key = (userAgent ?: "") + "\n" + url
+        byUrl[key]?.let { t -> tokens[t]?.let { it.expiresAt = clock() + ttlMs; return "/relay/$t/${nameOf(url)}" } }
+        while (tokens.size >= maxEntries) removeOldest()
+        val token = ByteArray(16).also(random::nextBytes).joinToString("") { "%02x".format(it) }
+        tokens[token] = Target(url, userAgent).also { it.expiresAt = clock() + ttlMs }
+        byUrl[key] = token
+        return "/relay/$token/${nameOf(url)}"
+    }
+
+    /** O destino da ficha (e renova o prazo dela), ou null se não existe ou venceu. */
+    @Synchronized fun find(token: String): Target? {
+        purge()
+        return tokens[token]?.also { it.expiresAt = clock() + ttlMs }
+    }
+
+    @Synchronized fun revokeAll() { tokens.clear(); byUrl.clear() }
+    @Synchronized fun count(): Int { purge(); return tokens.size }
+
+    private fun removeOldest() {
+        val first = tokens.entries.firstOrNull() ?: return
+        tokens.remove(first.key)
+        byUrl.values.remove(first.key)
+    }
+
+    private fun purge() {
+        val now = clock()
+        val dead = tokens.filterValues { it.expiresAt <= now }.keys
+        if (dead.isNotEmpty()) { tokens.keys.removeAll(dead); byUrl.values.removeAll(dead) }
+    }
+
+    /** O que a TV pergunta ao servidor de origem; o :ui liga isto ao `Http.call`. */
+    interface Upstream {
+        val code: Int
+        /** O endereço que de fato respondeu (depois dos saltos): base dos endereços relativos da lista. */
+        val url: String
+        fun header(name: String): String?
+        fun stream(): InputStream?
+    }
+
+    companion object {
+        const val PREFIX = "/relay/"
+        private const val MAX_PLAYLIST = 2 * 1024 * 1024
+
+        /**
+         * Vale repassar? Só quando o endereço carrega credencial: usuário@ no endereço, parâmetro de senha/token, ou o
+         * desenho do Xtream (`/live|movie|series/usuario/senha/id`, e a forma curta `/usuario/senha/id`). O resto vai direto:
+         * repassar dobra o uso do Wi-Fi da TV (entra e sai o mesmo vídeo), então não se faz sem motivo.
+         */
+        fun needsRelay(url: String): Boolean {
+            val l = url.trim().lowercase()
+            if (!(l.startsWith("http://") || l.startsWith("https://"))) return false
+            val auth = l.substringAfter("://").substringBefore('/').substringBefore('?')
+            if ('@' in auth) return true
+            val path = l.substringAfter("://").substringAfter('/', "").substringBefore('#').substringBefore('?')
+            if (path.startsWith("cast/") || path.startsWith("relay/")) return false   // endereço nosso: já é curto e sem credencial
+            val query = l.substringAfter('?', "").substringBefore('#')
+            if (query.split('&').any { it.substringBefore('=') in CREDENTIAL_KEYS }) return true
+            return XTREAM.containsMatchIn(path)
+        }
+
+        private val CREDENTIAL_KEYS = setOf("username", "password", "user", "pass", "pwd", "token", "key", "apikey", "api_key", "auth", "access_token", "sig", "signature")
+        private val XTREAM = Regex("""^(?:(?:live|movie|series|timeshift)/[^/]+/[^/]+/[^/]+|[^/]+/[^/]+/\d+(?:\.\w{1,5})?)$""")
+
+        /** Só http/https e nunca o próprio aparelho: uma lista maliciosa não pode mandar a TV buscar o painel dela. */
+        fun allowedTarget(url: String): Boolean {
+            val l = url.trim().lowercase()
+            return (l.startsWith("http://") || l.startsWith("https://")) && !CastCompat.isLocalHost(l)
+        }
+
+        /** O nome que enfeita o endereço: o último pedaço do caminho (a extensão ajuda o receptor), só caracteres seguros. */
+        fun nameOf(url: String): String {
+            val last = url.substringBefore('#').substringBefore('?').substringAfterLast('/')
+            return CastShare.safeName(last).takeLast(40).ifEmpty { "stream" }
+        }
+
+        /** É uma lista HLS? Pelo tipo que o servidor diz ou pela extensão do endereço que respondeu. */
+        fun isPlaylist(contentType: String?, url: String): Boolean {
+            val ct = contentType?.lowercase().orEmpty()
+            if ("mpegurl" in ct || "m3u" in ct) return true
+            val ext = url.substringBefore('#').substringBefore('?').substringAfterLast('.', "").lowercase()
+            return ext == "m3u8" || ext == "m3u"
+        }
+
+        private val URI_ATTR = Regex("""URI="([^"]*)"""")
+
+        /**
+         * Reescreve a lista HLS: cada endereço (linha solta ou `URI="..."`) vira o que [register] devolve para o endereço
+         * absoluto. Endereço que não pode ser repassado ([allowedTarget]) é tirado (linha vazia), nunca deixado como está.
+         */
+        fun rewritePlaylist(text: String, baseUrl: String, register: (String) -> String): String {
+            fun mapped(ref: String): String? {
+                val abs = runCatching { URL(URL(baseUrl), ref.trim()).toString() }.getOrNull() ?: return null
+                return if (allowedTarget(abs)) register(abs) else null
+            }
+            return text.lines().joinToString("\n") { raw ->
+                val line = raw.trimEnd('\r')
+                when {
+                    line.isBlank() -> line
+                    line.startsWith("#") -> URI_ATTR.replace(line) { m -> "URI=\"" + (mapped(m.groupValues[1]) ?: "") + "\"" }
+                    else -> mapped(line) ?: ""
+                }
+            }
+        }
+
+        /** Lê no máximo 2 MB da lista; maior que isso não é lista que valha repassar (null). */
+        fun readPlaylist(s: InputStream): String? {
+            val out = java.io.ByteArrayOutputStream()
+            val buf = ByteArray(16 * 1024)
+            while (true) {
+                val n = s.read(buf)
+                if (n < 0) break
+                out.write(buf, 0, n)
+                if (out.size() > MAX_PLAYLIST) return null
+            }
+            return out.toString(Charsets.UTF_8.name())
+        }
+    }
+}

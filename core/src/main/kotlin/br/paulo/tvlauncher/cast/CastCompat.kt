@@ -29,7 +29,7 @@ object CastCompat {
 
     /** Modelo anunciado pelo aparelho no mDNS (campo "md" do _googlecast._tcp), ex.: "Chromecast", "Chromecast Ultra". */
     private val HEVC_VP9_MODELS = listOf("ultra", "google tv")
-    private val CONTAINERS = setOf("mp4", "m4v", "m4a", "ts", "m2ts", "mpegts", "webm", "mp3", "ogg", "oga", "wav",
+    private val CONTAINERS = setOf("mp4", "m4v", "m4a", "webm", "mp3", "ogg", "oga", "wav",
         "m3u8", "mpd", "jpg", "jpeg", "png", "gif", "webp", "bmp", "mpeg", "aac", "flac", "opus")
 
     fun check(m: Media, deviceModel: String? = null): Verdict {

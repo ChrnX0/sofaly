@@ -8,6 +8,8 @@ import br.paulo.tvlauncher.backup.StorageMode
 import br.paulo.tvlauncher.home.AppStorage
 import br.paulo.tvlauncher.home.Organizacao
 import br.paulo.tvlauncher.panel.PainelPermissoes
+import br.paulo.tvlauncher.panel.AppFailureReason
+import br.paulo.tvlauncher.panel.PainelApps
 
 /*
  * Ações sobre um app da HOME (desinstalar, liberar espaço, mudar de armazenamento, nome) que saíram da MainActivity

@@ -1,11 +1,12 @@
 package br.paulo.tvlauncher
 
-import br.paulo.tvlauncher.FamiliaConectada.Regras
+import br.paulo.tvlauncher.family.FamiliaConectada.Regras
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import br.paulo.tvlauncher.family.FamiliaConectada
 
 /** Família conectada (degrau 3): o link, a rota e o limite do dia. */
 class FamiliaConectadaTest {

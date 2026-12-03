@@ -306,7 +306,7 @@ class SleepingHome(private val ctx: Context) {
         if (ilha != null) { ui.post(lerIlha); ui.postDelayed(girarIlha, BarraIlha.RODIZIO_MS) }
         else {
             // Sem perguntar a cada 20 s (cada pergunta trazia a capa inteira pelo binder): o Vigia avisa quando o que toca muda.
-            if (nowPlaying(ctx)) vigiaTocando = br.paulo.tvlauncher.TocandoAgoraTv.Vigia(ctx, exigeChave = false) { conferirTocando() }.also { it.ligar() }
+            if (nowPlaying(ctx)) vigiaTocando = br.paulo.tvlauncher.listen.TocandoAgoraTv.Vigia(ctx, exigeChave = false) { conferirTocando() }.also { it.ligar() }
             ui.postDelayed(virada, msAteMeiaNoite(System.currentTimeMillis()))
         }
         if (fundoVivo is br.paulo.tvlauncher.home.FundoVivo) ui.postDelayed(ceuAnda, CEU_ANDA_MS)
@@ -793,7 +793,7 @@ class SleepingHome(private val ctx: Context) {
     }
 
     /** Avisa quando o que toca muda (sessão nova, play/pausa, outro título). Só existe com a opção ligada. */
-    private var vigiaTocando: br.paulo.tvlauncher.TocandoAgoraTv.Vigia? = null
+    private var vigiaTocando: br.paulo.tvlauncher.listen.TocandoAgoraTv.Vigia? = null
 
     /**
      * Pergunta ao sistema o que toca (fora da thread da tela) e mostra ou esconde a linha. Pelo [TocandoAgoraTv.paraDescanso]:
@@ -802,7 +802,7 @@ class SleepingHome(private val ctx: Context) {
     private fun conferirTocando() {
         if (solto) return
         Fundo.rodar("descanso-tocando") {
-            val p = runCatching { br.paulo.tvlauncher.TocandoAgoraTv.paraDescanso(ctx) }.getOrNull()
+            val p = runCatching { br.paulo.tvlauncher.listen.TocandoAgoraTv.paraDescanso(ctx) }.getOrNull()
             val linha = TocandoAgora.linhaDescanso(true, p?.titulo.orEmpty(), p?.subtitulo.orEmpty(), p?.tocando == true)
             ui.post { if (!solto) { tocando.text = linha ?: ""; tocando.visibility = if (linha == null) View.GONE else View.VISIBLE } }
         }

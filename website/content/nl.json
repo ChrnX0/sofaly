@@ -281,14 +281,14 @@
   },
   "features": {
     "cross": [
-      "De rijen",
-      "Verder kijken, Kijken, Luisteren, Spelen en Apps, elk in een eigen rij, de een onder de ander. Alles in beeld, in grote tekst.",
+      "Eén balk met apps",
+      "Je apps in één balk, met de categorie er direct boven (Gereedschap, Kijken, Luisteren, Spelen en Apps). ◀ ▶ kiezen de app, ▲ ▼ wisselen van categorie. De rest van het scherm blijft vrij voor je achtergrond, in grote letters.",
       "Het is het startscherm: het verschijnt als je op HOME drukt."
     ],
     "continue": [
       "Verder kijken",
       "Eén plek om terug te gaan naar waar je mee bezig was: de aflevering, de zender, de podcast of de laatste app.",
-      "Een rij op het startscherm."
+      "Standaard uit: zet het aan bij Gereedschap › Fijnafstemming."
     ],
     "topbar": [
       "Bovenste balk",

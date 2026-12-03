@@ -9,8 +9,6 @@
     <string name="trava_home_errado">ग़लत PIN</string>
     <string name="extras_cfg_det">नाइट फ़िल्टर और सोने के घंटे, कुंजी परीक्षक, कैलिब्रेशन और दूसरे टूल</string>
     <string name="extras_titulo">एक्स्ट्रा</string>
-    <string name="extras_ligado">चालू</string>
-    <string name="extras_desligado">बंद</string>
     <string name="extras_JANELA_OTA">सिस्टम अपडेट सिर्फ़ रात में (3 से 5 बजे)</string>
     <string name="extras_TRAVAR_CRITICOS">लॉन्चर और VPN के लिए “फ़ोर्स स्टॉप” और “डेटा साफ़ करें” ब्लॉक करें</string>
     <string name="extras_PIN_HOME">HOME बदलने के लिए PIN माँगें</string>

@@ -281,14 +281,14 @@
   },
   "features": {
     "cross": [
-      "A sorok",
-      "Folytatás, Nézni, Hallgatni, Játszani és Alkalmazások, mindegyik a saját sorában, egymás alatt. Minden szem előtt, nagy betűkkel.",
+      "Egyetlen alkalmazássáv",
+      "Az alkalmazásaid egyetlen sávban, felette a kategória (Eszközök, Nézni, Hallgatni, Játszani és Alkalmazások). ◀ ▶ választ alkalmazást, ▲ ▼ kategóriát vált. A képernyő többi része a hátterednek marad, nagy betűkkel.",
       "Ez a kezdőképernyő: a HOME megnyomására jelenik meg."
     ],
     "continue": [
       "Folytatás",
       "Egy hely, ahol visszatérhet ahhoz, amit csinált: az epizódhoz, az állomáshoz, a podcasthoz vagy az utolsó alkalmazáshoz.",
-      "A kezdőképernyő egyik sora."
+      "Alapból ki van kapcsolva: kapcsold be az Eszközök › Finomhangolás alatt."
     ],
     "topbar": [
       "Felső sáv",

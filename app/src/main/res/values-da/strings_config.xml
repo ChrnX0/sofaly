@@ -3,6 +3,7 @@
     <!-- Settings screen (ConfigLauncherActivity) and the texts it shows from ContaIptv, Confirmacoes, Debloat and VirarDono. -->
     <string name="cl_aba_conta">Tv og film</string>
     <string name="cl_aba_conta_det">IPTV-konto, tjenester til film og serier, lyd og undertekster</string>
+    <string name="cl_aba_conta_det_play">Tjenester til film og serier, lyd og undertekster</string>
     <string name="cl_aba_parental">Forældrekontrol</string>
     <string name="cl_aba_energia">Skærm og strøm</string>
     <string name="cl_aba_energia_det">Pauseskærm og automatisk slukning</string>

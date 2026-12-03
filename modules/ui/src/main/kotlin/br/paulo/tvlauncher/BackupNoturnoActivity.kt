@@ -16,6 +16,7 @@ import br.paulo.tvlauncher.backup.DriveBackup
 import br.paulo.tvlauncher.backup.DriveRegras
 import br.paulo.tvlauncher.family.PinTv
 import br.paulo.tvlauncher.panel.PainelArmazem
+import br.paulo.tvlauncher.backup.BackupNoturno
 
 /**
  * Tela do backup noturno cifrado (BackupNoturno.kt). Abre pela linha "Backup automático" das Configurações > Sistema.

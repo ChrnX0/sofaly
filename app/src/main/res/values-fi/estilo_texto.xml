@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hifenização (03/12/2026, varredura em alemão e finlandês): sem ela, palavra composta maior que a coluna
+     ("Bildschirmschoner", "Nukkumaanmenoaika") quebrava no meio SEM hífen. Com "normal" o Android parte onde a regra da
+     língua deixa e desenha o hífen. Regra na auditoria das telas: PALAVRA PARTIDA.
+     O Android NÃO traz regras de hifenização do finlandês: aqui só valem os hífens suaves (&#173;) que as strings já
+     trazem nas palavras longas ("Nukkumaan&#173;menoaika"). Palavra nova que partir: ponha o hífen suave na string. -->
+<resources>
+    <style name="One.Texto" parent="@android:style/Widget.Material.TextView">
+        <item name="android:hyphenationFrequency">normal</item>
+    </style>
+</resources>

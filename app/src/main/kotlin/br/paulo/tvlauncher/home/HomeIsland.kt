@@ -15,7 +15,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.Estilo
-import br.paulo.tvlauncher.Gravacoes
+import br.paulo.tvlauncher.player.Gravacoes
 import br.paulo.tvlauncher.LembretesTv
 import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.MainActivity.Companion.ALTURA_TOPO

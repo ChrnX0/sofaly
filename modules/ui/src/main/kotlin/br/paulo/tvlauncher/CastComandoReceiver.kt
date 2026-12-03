@@ -18,6 +18,7 @@ class CastComandoReceiver : BroadcastReceiver() {
             when (i.action) {
                 ACAO_CONSULTA -> CastAgora.consulta()
                 ACAO_PARAR -> CastAgora.parar(app)
+                ACAO_ESTADO -> CastAgora.estado()
                 ACAO_ENVIAR -> {
                     val host = i.getStringExtra("host").orEmpty(); val porta = i.getIntExtra("porta", 0)
                     if (host.isEmpty() || porta !in 1..65535) """{"erro":"destino"}"""
@@ -34,5 +35,6 @@ class CastComandoReceiver : BroadcastReceiver() {
         const val ACAO_CONSULTA = "br.paulo.tvlauncher.CAST_CONSULTA"
         const val ACAO_ENVIAR = "br.paulo.tvlauncher.CAST_ENVIAR"
         const val ACAO_PARAR = "br.paulo.tvlauncher.CAST_PARAR"
+        const val ACAO_ESTADO = "br.paulo.tvlauncher.CAST_ESTADO"
     }
 }

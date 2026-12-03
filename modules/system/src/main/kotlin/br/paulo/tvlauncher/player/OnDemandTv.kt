@@ -9,7 +9,9 @@ import android.media.session.PlaybackState
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.AppFacts
 import br.paulo.tvlauncher.ProtectedApps
 import br.paulo.tvlauncher.TvNotifications
@@ -62,9 +64,16 @@ object OnDemandTv {
             AppFacts.isSystem(ctx, pkg), AppFacts.risk(ctx, pkg))
     }
 
+    /**
+     * Congelar sob demanda existe nesta versão? Na Play não (PlayPolicy.Power.FREEZE_APPS: congelar apps de outros, também
+     * pelo Device Owner). Ponto único de quem congela por aqui: o menu da HOME, os Jogos e a manutenção da madrugada.
+     */
+    fun available(play: Boolean = BuildConfig.PLAY): Boolean = PlayPolicy.allowed(PlayPolicy.Power.FREEZE_APPS, play)
+
     /** Congela e passa a abrir sob demanda. BLOQUEIA (sem Device Owner o shell leva até ~20 s): fora da thread da tela. Null = ok. */
     fun mark(ctx: Context, pkg: String): String? {
         val app = ctx.applicationContext
+        if (!available()) return "não existe nesta versão"
         if (marked(app, pkg)) return null
         if (!eligible(app, pkg)) return "não pode: sem tela, protegido, ou app de sistema sem ficha \"seguro\""
         val pm = app.packageManager

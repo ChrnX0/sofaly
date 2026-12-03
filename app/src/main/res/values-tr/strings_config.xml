@@ -3,6 +3,7 @@
 <resources>
     <string name="cl_aba_conta">TV ve filmler</string>
     <string name="cl_aba_conta_det">IPTV hesabı, film ve dizi hizmetleri, ses ve altyazı</string>
+    <string name="cl_aba_conta_det_play">Film ve dizi hizmetleri, ses ve altyazı</string>
     <string name="cl_aba_parental">Ebeveyn denetimi</string>
     <string name="cl_aba_energia">Ekran ve güç</string>
     <string name="cl_aba_energia_det">Ekran koruyucu ve otomatik kapanma</string>

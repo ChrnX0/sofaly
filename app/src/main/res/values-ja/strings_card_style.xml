@@ -6,8 +6,6 @@
     <string name="ft_abrir_det">フォント、時計、アクセント色、角をその場で</string>
     <string name="cs_destaque">アクセント色</string>
     <string name="cs_cantos">角</string>
-    <string name="cs_brilho">フォーカスの光彩</string>
-    <string name="cs_tamanho">十字のサイズ</string>
     <string name="cs_ceu">スカイ</string>
     <string name="cs_lilas">ライラック</string>
     <string name="cs_retos">角型</string>
@@ -15,8 +13,6 @@
     <string name="cs_sem">オフ</string>
     <string name="cs_suave">弱</string>
     <string name="cs_forte">強</string>
-    <string name="cs_menor">小さく</string>
-    <string name="cs_maior">大きく</string>
     <string name="bg_tintura">背景に重ねる色</string>
     <string name="bg_cor">背景の色</string>
     <string name="bg_desfoque">背景のぼかし</string>

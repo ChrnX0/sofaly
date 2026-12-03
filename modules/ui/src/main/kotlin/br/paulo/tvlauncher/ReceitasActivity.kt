@@ -7,6 +7,7 @@ import android.view.KeyEvent
 import br.paulo.tvlauncher.family.PinNaTela
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.settings.Receitas
+import br.paulo.tvlauncher.settings.ReceitasTv
 
 /**
  * "Para quem é esta TV?": 4 linhas grandes (uma por receita) e, se houver, "Desfazer". OK numa receita mostra antes o

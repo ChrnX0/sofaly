@@ -164,6 +164,10 @@ import java.util.Locale
 import java.util.concurrent.Executors
 import br.paulo.tvlauncher.image.ImageLedger
 import br.paulo.tvlauncher.image.Images
+import br.paulo.tvlauncher.family.AgendaPerfisTv
+import br.paulo.tvlauncher.family.ModoHospede
+import br.paulo.tvlauncher.listen.TocandoAgoraTv
+import br.paulo.tvlauncher.settings.VigiaDesfazer
 
 private const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
 private const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT

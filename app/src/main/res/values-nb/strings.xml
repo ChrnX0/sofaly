@@ -580,6 +580,7 @@
     <string name="rede_sub_smb">Windows-, Mac- eller NAS-mappe</string>
     <string name="rede_sub_webdav">Nextcloud, ownCloud, NAS med WebDAV</string>
     <string name="rede_sub_link">http-adresse, HLS (.m3u8) eller M3U-liste</string>
+    <string name="rede_sub_link_play">http-adresse eller HLS (.m3u8)</string>
     <string name="rede_acao_smb">Delt mappe</string>
     <string name="rede_acao_webdav">WebDAV eller Nextcloud</string>
     <string name="rede_acao_link">Videolenke eller liste</string>
@@ -623,8 +624,10 @@
     <string name="rede_dav_explica">Mappeadresse (Nextcloud: cloud.example.com/remote.php/dav/files/DIN_BRUKER). Uten http bruker TV-en https. På Nextcloud er et app-passord å foretrekke.</string>
     <string name="rede_dav_endereco">WebDAV-adresse</string>
     <string name="rede_link_explica">En video (mp4, mkv…), en HLS-strøm (.m3u8) eller en M3U-liste med flere videoer. Den blir lagret her.</string>
+    <string name="rede_link_explica_play">En video (mp4, mkv…) eller en HLS-strøm (.m3u8). Den blir lagret her.</string>
     <string name="rede_link_endereco">https://…</string>
     <string name="rede_link_erro">Bruk en adresse som begynner med http:// eller https://.</string>
+    <string name="rede_link_lista_play">Denne lenken er en liste med videoer. Denne versjonen spiller av én video per lenke.</string>
     <string name="rede_plex_titulo">Logg inn på Plex</string>
     <string name="rede_plex_explica">På telefonen eller datamaskinen, åpne plex.tv/link og skriv inn koden nedenfor. Eller rett telefonkameraet mot QR-koden.</string>
     <string name="rede_plex_pedindo">Ber Plex om en kode…</string>

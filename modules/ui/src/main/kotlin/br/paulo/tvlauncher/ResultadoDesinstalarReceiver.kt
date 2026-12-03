@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageInstaller
 import android.util.Log
+import br.paulo.tvlauncher.panel.PainelApps
 
 /** Recebe o resultado do PackageInstaller (desinstalar e instalar, ver PainelApps). Não exportado: só o nosso PendingIntent chega. */
 class ResultadoDesinstalarReceiver : BroadcastReceiver() {

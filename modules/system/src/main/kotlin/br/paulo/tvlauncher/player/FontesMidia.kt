@@ -1,6 +1,8 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.Http
+import br.paulo.tvlauncher.PlayPolicy
 import android.content.Context
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.panel.PainelVizinhos
@@ -92,13 +94,23 @@ object FontesMidia {
         return t.contains("#EXTINF", ignoreCase = true)
     }
 
+    /**
+     * Lista M3U de várias entradas vale nesta versão? Na Play não (PlayPolicy.Power.LIVE_TV_LISTS): colar o endereço de
+     * uma lista de TV aqui seria a lista de TV ao vivo por outra porta. Lá só o link de UM vídeo (mp4, HLS) toca.
+     * Fora da Play, sempre.
+     */
+    fun listasPermitidas(play: Boolean): Boolean = PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, play)
+
     /** Baixa o começo do link (no máximo [max] bytes; vídeo ao vivo nunca termina) e diz se é uma lista de entradas. */
     fun linkEhLista(url: String, max: Int = 64 * 1024): Boolean = runCatching { ehListaDeEntradas(baixarTexto(url, max, cortar = true)) }.getOrDefault(false)
 
     /** As entradas de uma lista M3U (o mesmo leitor das listas de TV), como itens tocáveis. */
-    fun listarLink(c: ContaMidia): List<Upnp.Entrada> {
+    fun listarLink(c: ContaMidia, play: Boolean = BuildConfig.PLAY): List<Upnp.Entrada> {
+        val sozinho = listOf(Upnp.Entrada(c.servidor, c.nome, false, c.servidor, Upnp.Tipo.VIDEO, null))
+        // Na Play a lista (salva antes, ou vinda de um backup) não abre como pasta: fica só o próprio link.
+        if (!listasPermitidas(play)) return sozinho
         val texto = baixarTexto(c.servidor, 4 * 1024 * 1024, cortar = false)
-        if (!ehListaDeEntradas(texto)) return listOf(Upnp.Entrada(c.servidor, c.nome, false, c.servidor, Upnp.Tipo.VIDEO, null))
+        if (!ehListaDeEntradas(texto)) return sozinho
         return M3u.ler(texto).map { Upnp.Entrada(it.url, it.nome, false, it.url, MidiaContas.tipoPorNome(it.url.substringBefore('?')).let { t ->
             if (t == Upnp.Tipo.OUTRO) Upnp.Tipo.VIDEO else t }, null) }
     }

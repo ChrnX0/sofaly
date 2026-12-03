@@ -283,6 +283,7 @@
     <string name="at_timer">Timer</string>
     <string name="at_despertador">Wekker</string>
     <string name="vod_vazio_texto">Films en series komen uit je tv-lijst. Voeg er een toe in Instellingen, Account.</string>
+    <string name="vod_vazio_texto_play">In deze versie is hier niets te zien.</string>
     <string name="vod_adicionar_lista">Een lijst toevoegen</string>
     <string name="uso_recomendado">Aanbevolen</string>
     <string name="aut_nenhuma_acao">geen actie</string>

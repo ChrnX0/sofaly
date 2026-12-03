@@ -7,6 +7,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import br.paulo.tvlauncher.network.Presenca
 
 /** Um IPv4 lido de um jeito só em todas as telas (30/11/2026): o que vale nos Jogos vale na Presença. */
 class Ipv4Test {

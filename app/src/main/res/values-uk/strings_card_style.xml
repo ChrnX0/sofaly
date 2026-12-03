@@ -6,8 +6,6 @@
     <string name="ft_abrir_det">Шрифт, годинник, колір виділення та кути, наживо</string>
     <string name="cs_destaque">Колір виділення</string>
     <string name="cs_cantos">Кути</string>
-    <string name="cs_brilho">Світіння фокуса</string>
-    <string name="cs_tamanho">Розмір хреста</string>
     <string name="cs_ceu">Небо</string>
     <string name="cs_lilas">Бузковий</string>
     <string name="cs_retos">Прямі</string>
@@ -15,8 +13,6 @@
     <string name="cs_sem">Вимк.</string>
     <string name="cs_suave">М\'яке</string>
     <string name="cs_forte">Сильне</string>
-    <string name="cs_menor">Менший</string>
-    <string name="cs_maior">Більший</string>
     <string name="bg_tintura">Колір поверх фону</string>
     <string name="bg_cor">Колір фону</string>
     <string name="bg_desfoque">Розмиття фону</string>
