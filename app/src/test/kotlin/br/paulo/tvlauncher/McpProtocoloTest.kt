@@ -29,7 +29,6 @@ class McpProtocoloTest {
         assertTrue(r2.getJSONObject("result").getJSONObject("capabilities").has("tools"))
     }
 
-    /** As instruções do initialize dizem a verdade sobre o OK no controle (revisão 09/11/2026). */
     /**
      * O tempo de espera do OK nas instruções vem do PedidoIa (3 min, e depois fica nas notificações), igual à descrição
      * de pedir_acoes; antes elas diziam "60 s, senão cancela" e a IA podia repetir um pedido que ainda ia rodar (03/12/2026).
@@ -44,6 +43,7 @@ class McpProtocoloTest {
         assertTrue(pedir, pedir.contains("até $min min"))
     }
 
+    /** As instruções do initialize dizem a verdade sobre o OK no controle (revisão 09/11/2026). */
     @Test fun instrucoesSeguemAConfirmacao() {
         val init = """{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}"""
         val comOk = tratar(init)!!.getJSONObject("result").getString("instructions")
