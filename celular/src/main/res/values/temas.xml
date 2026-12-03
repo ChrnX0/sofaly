@@ -5,12 +5,13 @@
         <item name="android:alertDialogTheme">@style/Dialogo</item>
     </style>
     <!-- Avisos (esquecer TV, juntar casas...) com as cores da marca: antes eram os do Android, cinza com botões
-         verde-azulados, e pareciam de outro app (auditoria 27/11/2026). Claro aqui; escuro em values-night. -->
-    <style name="Dialogo" parent="@android:style/Theme.Material.Light.Dialog.Alert">
-        <item name="android:colorBackground">#FFFFF8F0</item>
-        <item name="android:colorAccent">#FF121212</item>
-        <item name="android:textColorPrimary">#FF121212</item>
-        <item name="android:textColorSecondary">#FF4D4C48</item>
+         verde-azulados, e pareciam de outro app (auditoria 27/11/2026). Sempre escuros (03/12/2026), como o app:
+         grafite neutro (nunca azulado) e texto creme, como os cartões do painel. -->
+    <style name="Dialogo" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorBackground">#FF1E1E1E</item>
+        <item name="android:colorAccent">#FFFFF3E6</item>
+        <item name="android:textColorPrimary">#FFFFF3E6</item>
+        <item name="android:textColorSecondary">#FFB8B0A7</item>
         <item name="android:buttonBarButtonStyle">@style/DialogoBotao</item>
     </style>
     <style name="DialogoBotao" parent="@android:style/Widget.Material.Button.Borderless.Colored">
