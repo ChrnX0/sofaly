@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slk_ilha">Skärmsläckarens stil</string>
+    <string name="slk_ilha_det">Klassisk, eller ett enda smart element som ön: klockan, vädret och det som är viktigt nu</string>
+    <string name="slk_i_classic">Klassisk</string>
+    <string name="slk_i_corner">Ö i hörnet</string>
+    <string name="slk_i_center">Ö i mitten</string>
+    <string name="slk_i_capsule">Kapsel</string>
+    <string name="slk_i_card_below">Kort under klockan</string>
+    <string name="slk_i_card_beside">Kort bredvid klockan</string>
+</resources>

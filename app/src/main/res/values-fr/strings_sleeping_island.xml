@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slk_ilha">Style de l\'écran de veille</string>
+    <string name="slk_ilha_det">Classique, ou un seul élément intelligent comme l\'île : l\'heure, la météo et ce qui compte maintenant</string>
+    <string name="slk_i_classic">Classique</string>
+    <string name="slk_i_corner">Île dans le coin</string>
+    <string name="slk_i_center">Île au centre</string>
+    <string name="slk_i_capsule">Capsule</string>
+    <string name="slk_i_card_below">Carte sous l\'heure</string>
+    <string name="slk_i_card_beside">Carte à côté de l\'heure</string>
+</resources>

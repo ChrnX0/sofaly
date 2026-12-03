@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slk_ilha">Pauseskærmens stil</string>
+    <string name="slk_ilha_det">Klassisk eller ét smart element som øen: klokken, vejret og det, der er vigtigt nu</string>
+    <string name="slk_i_classic">Klassisk</string>
+    <string name="slk_i_corner">Ø i hjørnet</string>
+    <string name="slk_i_center">Ø i midten</string>
+    <string name="slk_i_capsule">Kapsel</string>
+    <string name="slk_i_card_below">Kort under uret</string>
+    <string name="slk_i_card_beside">Kort ved siden af uret</string>
+</resources>

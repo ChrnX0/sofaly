@@ -16,6 +16,7 @@ object SleepingLook {
     const val KEY_CLOCK = "sleeping_clock"
     const val KEY_CARD = "sleeping_card"
     const val KEY_PLACE = "sleeping_place"
+    const val KEY_ISLAND = "sleeping_island"
 
     /** THIN = a hora fina de antes (padrão). */
     enum class Clock { THIN, SPLIT, STACKED, MINUTE, RING, RULER, PHRASE }
@@ -26,7 +27,17 @@ object SleepingLook {
         BOTTOM_START(false, -1), BOTTOM_CENTER(false, 0), BOTTOM_END(false, 1)
     }
 
+    /**
+     * O descanso igual à Ilha (02/12/2026, Paulo gostou das 5 fusões e pediu "deixa opção de escolha pro user"; renders em
+     * design/descanso-ilha/ nos arquivos do projeto). CLASSIC = o descanso de antes (hora, tempo e a faixa de baixo).
+     * Os outros trocam o topo e a faixa por um elemento só, que mostra a fila da Ilha ([SleepingIsland]) e o tempo:
+     * CORNER (AB1, hora no canto e a pílula embaixo), CENTER (AB2, hora e pílula centralizadas), CAPSULE (AB3, a pílula
+     * leva a hora), CARD_BELOW (AC1, linha que vira cartão sob a hora) e CARD_BESIDE (AC2, cartão ao lado da hora).
+     */
+    enum class Island { CLASSIC, CORNER, CENTER, CAPSULE, CARD_BELOW, CARD_BESIDE }
+
     fun clock(ctx: Context): Clock = ler(ctx, KEY_CLOCK, Clock.THIN)
+    fun island(ctx: Context): Island = ler(ctx, KEY_ISLAND, Island.CLASSIC)
     fun card(ctx: Context): Card = ler(ctx, KEY_CARD, Card.LINE)
     fun place(ctx: Context): Place = ler(ctx, KEY_PLACE, Place.TOP_START)
     fun set(ctx: Context, chave: String, nome: String) = prefs(ctx).edit().putString(chave, nome).apply()
@@ -49,4 +60,7 @@ object SleepingLookNomes {
     val CARD = listOf(br.paulo.tvlauncher.resources.R.string.slk_k_line, br.paulo.tvlauncher.resources.R.string.slk_k_card, br.paulo.tvlauncher.resources.R.string.slk_k_stack)
     val PLACE = listOf(br.paulo.tvlauncher.resources.R.string.slk_p_ts, br.paulo.tvlauncher.resources.R.string.slk_p_tc, br.paulo.tvlauncher.resources.R.string.slk_p_te,
         br.paulo.tvlauncher.resources.R.string.slk_p_bs, br.paulo.tvlauncher.resources.R.string.slk_p_bc, br.paulo.tvlauncher.resources.R.string.slk_p_be)
+    val ISLAND = listOf(br.paulo.tvlauncher.resources.R.string.slk_i_classic, br.paulo.tvlauncher.resources.R.string.slk_i_corner,
+        br.paulo.tvlauncher.resources.R.string.slk_i_center, br.paulo.tvlauncher.resources.R.string.slk_i_capsule,
+        br.paulo.tvlauncher.resources.R.string.slk_i_card_below, br.paulo.tvlauncher.resources.R.string.slk_i_card_beside)
 }

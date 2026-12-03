@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slk_ilha">Képernyővédő stílusa</string>
+    <string name="slk_ilha_det">Klasszikus, vagy egyetlen okos elem, mint a sziget: az idő, az időjárás és ami most fontos</string>
+    <string name="slk_i_classic">Klasszikus</string>
+    <string name="slk_i_corner">Sziget a sarokban</string>
+    <string name="slk_i_center">Sziget középen</string>
+    <string name="slk_i_capsule">Kapszula</string>
+    <string name="slk_i_card_below">Kártya az óra alatt</string>
+    <string name="slk_i_card_beside">Kártya az óra mellett</string>
+</resources>

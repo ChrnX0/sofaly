@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slk_ilha">Screensaver look</string>
+    <string name="slk_ilha_det">Classic, or one smart element like the island: the clock, the weather and what matters now</string>
+    <string name="slk_i_classic">Classic</string>
+    <string name="slk_i_corner">Island in the corner</string>
+    <string name="slk_i_center">Island in the center</string>
+    <string name="slk_i_capsule">Capsule</string>
+    <string name="slk_i_card_below">Card below the clock</string>
+    <string name="slk_i_card_beside">Card beside the clock</string>
+</resources>
