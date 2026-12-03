@@ -162,7 +162,12 @@ class CastSession(private val job: Job) {
     fun stopCasting(): List<CastMessage> {
         val s = appSession
         if (s == null && state == State.Launching) { state = State.Stopping; return emptyList() }
-        val out = if (s != null) listOf(CastProtocol.stopApp(nextId(), s)) else emptyList()
+        val t = transport; val m = mediaSession
+        // Primeiro a mídia, depois o app: a rádio seguia tocando no receptor depois do STOP do app (Sala 03/12/2026).
+        val out = buildList {
+            if (s != null && t != null && m != null) add(CastProtocol.stopMedia(nextId(), t, m))
+            if (s != null) add(CastProtocol.stopApp(nextId(), s))
+        }
         state = State.Ended
         return out
     }
