@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slk_ilha">Stijl van de schermbeveiliging</string>
+    <string name="slk_ilha_det">Klassiek, of één slim element zoals het eiland: de tijd, het weer en wat nu telt</string>
+    <string name="slk_i_classic">Klassiek</string>
+    <string name="slk_i_corner">Eiland in de hoek</string>
+    <string name="slk_i_center">Eiland in het midden</string>
+    <string name="slk_i_capsule">Capsule</string>
+    <string name="slk_i_card_below">Kaart onder de klok</string>
+    <string name="slk_i_card_beside">Kaart naast de klok</string>
+</resources>

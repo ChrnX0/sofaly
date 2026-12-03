@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slk_ilha">شكل شاشة التوقف</string>
+    <string name="slk_ilha_det">الكلاسيكي، أو عنصر ذكي واحد مثل الجزيرة: الساعة والطقس وما يهم الآن</string>
+    <string name="slk_i_classic">كلاسيكي</string>
+    <string name="slk_i_corner">جزيرة في الزاوية</string>
+    <string name="slk_i_center">جزيرة في المنتصف</string>
+    <string name="slk_i_capsule">كبسولة</string>
+    <string name="slk_i_card_below">بطاقة تحت الساعة</string>
+    <string name="slk_i_card_beside">بطاقة بجانب الساعة</string>
+</resources>

@@ -268,7 +268,7 @@ object ComandosExtras {
             "parada modo=" + (if (SettingsHost.homeDims(ctx)) "dim" else "saver") +
                 " ambiente_ms=" + br.paulo.tvlauncher.home.CruzOnda3.ambienteMs(ctx) + " descanso_ms=" + br.paulo.tvlauncher.privilege.PrivilegioDO.tempoDescanso(ctx)
         }
-        // Jeito dos widgets do descanso: EXTRAS --es o descanso_look [--es hora ring] [--es cartao card] [--es lugar top_end]
+        // Jeito dos widgets do descanso: EXTRAS --es o descanso_look [--es hora ring] [--es cartao card] [--es lugar top_end] [--es ilha center]
         "descanso_look" -> {
             val L = br.paulo.tvlauncher.screensaver.SleepingLook
             fun gravar(extra: String, chave: String, nomes: List<String>) = i.getStringExtra(extra)?.let { n ->
@@ -277,7 +277,9 @@ object ComandosExtras {
             gravar("hora", L.KEY_CLOCK, br.paulo.tvlauncher.screensaver.SleepingLook.Clock.entries.map { it.name })
             gravar("cartao", L.KEY_CARD, br.paulo.tvlauncher.screensaver.SleepingLook.Card.entries.map { it.name })
             gravar("lugar", L.KEY_PLACE, br.paulo.tvlauncher.screensaver.SleepingLook.Place.entries.map { it.name })
-            "descanso_look hora=${L.clock(ctx)} cartao=${L.card(ctx)} lugar=${L.place(ctx)}; horas: ${br.paulo.tvlauncher.screensaver.SleepingLook.Clock.entries.joinToString { it.name.lowercase() }}; " +
+            gravar("ilha", L.KEY_ISLAND, br.paulo.tvlauncher.screensaver.SleepingLook.Island.entries.map { it.name })
+            "descanso_look hora=${L.clock(ctx)} cartao=${L.card(ctx)} lugar=${L.place(ctx)} ilha=${L.island(ctx)}; " +
+                "ilhas: ${br.paulo.tvlauncher.screensaver.SleepingLook.Island.entries.joinToString { it.name.lowercase() }}; horas: ${br.paulo.tvlauncher.screensaver.SleepingLook.Clock.entries.joinToString { it.name.lowercase() }}; " +
                 "cartões: ${br.paulo.tvlauncher.screensaver.SleepingLook.Card.entries.joinToString { it.name.lowercase() }}; lugares: ${br.paulo.tvlauncher.screensaver.SleepingLook.Place.entries.joinToString { it.name.lowercase() }}"
         }
         "personalidade" -> (i.getStringExtra("nome") ?: "").let { n ->

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slk_ilha">Вигляд заставки</string>
+    <string name="slk_ilha_det">Класичний або один розумний елемент, як острів: час, погода і те, що важливо зараз</string>
+    <string name="slk_i_classic">Класичний</string>
+    <string name="slk_i_corner">Острів у куті</string>
+    <string name="slk_i_center">Острів по центру</string>
+    <string name="slk_i_capsule">Капсула</string>
+    <string name="slk_i_card_below">Картка під годинником</string>
+    <string name="slk_i_card_beside">Картка біля годинника</string>
+</resources>
