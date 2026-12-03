@@ -55,7 +55,11 @@ class SleepingIslandLayout(
 
     // ---- peças
     private val hora = TextClock(ctx).apply {
-        format12Hour = "h:mm"; format24Hour = "H:mm"
+        // 12 ou 24 h pela escolha do dono em Aparência (ClockStyle), como a hora do Clássico (SleepingClock): os dois
+        // formatos recebem o mesmo. Antes o TextClock escolhia pelo Android e a hora grande dizia "15:40" ao lado de
+        // "Despertador · hoje 7:00 AM" na pílula (caça r26).
+        val f = if (br.paulo.tvlauncher.settings.ClockStyle.uses24(ctx)) "H:mm" else "h:mm"
+        format12Hour = f; format24Hour = f
         tamanho(this, if (estilo == SleepingLook.Island.CAPSULE) 76f else 100f)
         typeface = fina; setTextColor(Estilo.TEXTO); includeFontPadding = false; letterSpacing = -0.02f
         if (estilo != SleepingLook.Island.CAPSULE) sombra(this)
@@ -163,7 +167,7 @@ class SleepingIslandLayout(
         tamanho(data, 18f)
         addView(ponto, LinearLayout.LayoutParams(dp(8), dp(8)).apply { marginEnd = dp(10) })
         addView(capa, LinearLayout.LayoutParams(dp(28), dp(28)).apply { marginEnd = dp(10) })
-        addView(evento, LinearLayout.LayoutParams(-2, -2))
+        addView(evento, eventoCede())
         addView(data, LinearLayout.LayoutParams(-2, -2))
         addView(contador, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(10) })
         addView(fio, LinearLayout.LayoutParams(dp(1), dp(22)).apply { marginStart = dp(14); marginEnd = dp(12) })
@@ -181,12 +185,21 @@ class SleepingIslandLayout(
         addView(capa, LinearLayout.LayoutParams(dp(44), dp(44)).apply { marginEnd = dp(12) })
         tamanho(evento, 20f); evento.maxLines = 2; evento.maxWidth = dp(360)
         tamanho(data, 20f)
-        addView(evento, LinearLayout.LayoutParams(-2, -2))
+        addView(evento, eventoCede())
         addView(data, LinearLayout.LayoutParams(-2, -2))
         addView(contador, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(10) })
         addView(fio, LinearLayout.LayoutParams(dp(1), dp(40)).apply { marginStart = dp(16); marginEnd = dp(14) })
         addView(clima, LinearLayout.LayoutParams(-2, -2))
     }
+
+    /**
+     * O evento é quem cede quando a linha não cabe (título longo + capa + contador): numa linha wrap_content, peso 1 faz a
+     * linha tirar do evento o que passou da tela (ele corta com "…"); cabendo, fica do tamanho do texto. Largura
+     * WRAP_CONTENT, não 0: com 0 a TextView se acha de largura fixa e, ao trocar de texto no rodízio, não pede medida nova
+     * (o texto mais longo saía cortado na largura do anterior). Antes o tempo, o último da linha, era o espremido ou
+     * cortado, contra o "SEMPRE à vista" (caça r26).
+     */
+    private fun eventoCede() = LinearLayout.LayoutParams(-2, -2, 1f)
 
     /** AC1/AC2: sob a hora, a linha calma de sempre: ponto · data · tempo (o tempo nunca sai da tela). */
     private fun linhaCalma() = LinearLayout(ctx).apply {
@@ -230,20 +243,32 @@ class SleepingIslandLayout(
         clima.visibility = View.VISIBLE; fio.visibility = View.VISIBLE
     }
 
-    /** Uma leitura nova das fontes: a fila muda sem pular o que está na tela ([BarraIlha.passoDepois]). */
-    fun fila(l: SleepingIsland.Leitura) {
+    /**
+     * Uma leitura nova das fontes: a fila muda sem pular o que está na tela ([BarraIlha.passoDepois]), mas o que CHEGOU
+     * (campainha, lembrete, agenda... [BarraIlha.chegou]) vai para a tela na hora, como na Ilha da HOME. Antes a campainha
+     * esperava o rodízio passar pelo que estava na tela (caça r26). Devolve true quando algo chegou (o descanso reinicia o
+     * rodízio para ele ficar os 6 s inteiros).
+     */
+    private var jaLeu = false
+
+    fun fila(l: SleepingIsland.Leitura): Boolean {
         val nova = BarraIlha.fila(l.estado)
         val antes = BarraIlha.naVez(fila, passo)
         val mudou = !BarraIlha.mesmaEstrutura(fila, nova) || fila.map { it.texto } != nova.map { it.texto } || midia?.capa !== l.midia?.capa
-        passo = BarraIlha.passoDepois(antes, nova)
+        // A primeira leitura não é "chegada": começa pelo mais importante (o começo da fila). Fila vazia depois dela é
+        // ilha parada, e o que chega nela é chegada (como na HOME): conta por [jaLeu], não por fila vazia.
+        val novo = if (!jaLeu) null else BarraIlha.chegou(fila, nova)
+        jaLeu = true
+        passo = BarraIlha.passoDepois(novo ?: antes, nova)
         fila = nova; midia = l.midia
         if (mudou) mostrar()
+        return novo != null
     }
 
-    /** O rodízio ([BarraIlha.RODIZIO_MS]): só anda com dois ou mais na fila. */
-    fun girar() {
+    /** O rodízio ([BarraIlha.RODIZIO_MS]) e as teclas ↑/↓ ([direcao] -1 volta): só anda com dois ou mais na fila. */
+    fun girar(direcao: Int = 1) {
         if (fila.size < 2) return
-        passo++
+        passo += if (direcao < 0) -1 else 1
         mostrar(animar = true)
     }
 

@@ -1590,11 +1590,20 @@ class MainActivity : Activity() {
         }
     }
 
+    /** O dia (epochDay) em que as pílulas de jogo e despertador foram lidas pela última vez no [tarefaIlhaTique]. */
+    private var diaDasPilulas = 0L
     /** A cada minuto: lembrete do guia, agenda de hoje e o trilho de estado (nada disso muda a arrumação da tela sozinho). */
     internal val tarefaIlhaTique = object : Runnable {
         override fun run() {
             if (!homeNaFrente || ilhaPilula == null) return
             conferirDormirNaCruz()
+            // Virada do dia com a HOME na frente: o "amanhã 15:00" do jogo e o "hoje/amanhã" do despertador mudam à
+            // meia-noite, e as pílulas só eram relidas no onResume (a Ilha lê o jogo da pílula).
+            val dia = java.time.LocalDate.now().toEpochDay()
+            if (diaDasPilulas != dia) {
+                if (diaDasPilulas != 0L) { atualizarPilulaJogo(); atualizarPilulaAlarme() }
+                diaDasPilulas = dia
+            }
             filaApps.execute { runCatching { lerFontesIlha() }; ui.post { atualizarIlha() } }
             // Cartões (visto na Sala 19/11/2026): o serviço só era testado ao voltar à HOME, então com a TV parada na
             // tela inicial o "fora do ar" nunca aparecia. Aqui ele e a cotação seguem o próprio intervalo (5 min e 3 h).

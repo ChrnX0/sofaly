@@ -49,6 +49,23 @@ class ProximoJogoTest {
         assertEquals("Flamengo × Palmeiras · 18:30", ProximoJogo.texto(i, TimeZone.getTimeZone("GMT-03:00")))
     }
 
+    /**
+     * Caça r26 (descanso): a janela é de 24 h, então o jogo pode ser amanhã. Às 20:00, "· 15:00" sozinho parecia um jogo
+     * que já passou; agora diz "amanhã" e a hora vem no 12/24 h da TV ([hora]).
+     */
+    @Test fun textoDizAmanhaENoFormatoDaTv() {
+        val utc = TimeZone.getTimeZone("UTC")
+        val meiaNoite = 1_700_000_000_000L - 1_700_000_000_000L % (24 * h)
+        val hm = { ms: Long -> java.text.SimpleDateFormat("h:mm a", java.util.Locale.US).apply { timeZone = utc }.format(java.util.Date(ms)) }
+        val amanha15 = ProximoJogo.Item("Flamengo x Palmeiras", meiaNoite + 39 * h, meiaNoite + 41 * h, "Flamengo")
+        assertEquals("Flamengo × Palmeiras · amanhã 3:00 PM", ProximoJogo.texto(amanha15, meiaNoite + 20 * h, utc, "amanhã", hm))
+        val hoje21 = ProximoJogo.Item("Flamengo x Palmeiras", meiaNoite + 21 * h, meiaNoite + 23 * h, "Flamengo")
+        assertEquals("Flamengo × Palmeiras · 9:00 PM", ProximoJogo.texto(hoje21, meiaNoite + 20 * h, utc, "amanhã", hm))
+        // Em andamento desde ontem (começou 23:00, agora 00:30): só a hora, sem "amanhã".
+        val ontem = ProximoJogo.Item("Flamengo x Palmeiras", meiaNoite - h, meiaNoite + h, "Flamengo")
+        assertEquals("Flamengo × Palmeiras · 11:00 PM", ProximoJogo.texto(ontem, meiaNoite + h / 2, utc, "amanhã", hm))
+    }
+
     @Test fun tituloLimpo() {
         assertEquals("Flamengo × Palmeiras", ProximoJogo.titulo("Flamengo x Palmeiras"))
         assertEquals("Flamengo × Palmeiras", ProximoJogo.titulo("Brasileirão: Flamengo vs Palmeiras"))

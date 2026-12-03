@@ -171,12 +171,22 @@ class SleepingClock(
 
     // ------------------------------------------------------------------ peças que se desenham
 
-    /** Repinta [v] a cada [ms] enquanto estiver na tela (e só com movimento). */
+    /**
+     * Repinta [v] a cada [ms] enquanto estiver na tela (e só com movimento): o ciclo começa quando a view entra na janela e
+     * para quando sai. Antes andava desde a montagem, e no descanso "igual à ilha" (o relógio do Clássico montado, fora da
+     * janela) acordava a thread da tela até 15 vezes por segundo à toa (caça r26).
+     */
     private fun andar(v: View, ms: Long) {
         if (!movimento) return
         animados += v
-        val r = object : Runnable { override fun run() { if (v !in animados) return; v.invalidate(); ui.postDelayed(this, ms) } }
-        ui.postDelayed(r, ms)
+        val r = object : Runnable {
+            override fun run() { if (v !in animados || !v.isAttachedToWindow) return; v.invalidate(); ui.postDelayed(this, ms) }
+        }
+        v.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+            override fun onViewAttachedToWindow(x: View) { ui.removeCallbacks(r); ui.postDelayed(r, ms) }
+            override fun onViewDetachedFromWindow(x: View) { ui.removeCallbacks(r) }
+        })
+        if (v.isAttachedToWindow) ui.postDelayed(r, ms)
     }
 
     private fun segundosDoMinuto(): Float = (System.currentTimeMillis() % 60_000L) / 60_000f
