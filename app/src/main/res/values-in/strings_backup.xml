@@ -27,4 +27,6 @@
     <string name="bk_motivo_senha">Kata sandinya salah.</string>
     <string name="bk_motivo_invalido">File ini bukan cadangan Sofaly, atau rusak.</string>
     <string name="bk_motivo_ler">Tidak dapat dibaca (jaringan atau penyimpanan).</string>
+    <string name="bkn_restaurar_local">Pulihkan salinan dari TV ini</string>
+    <string name="bkn_nenhuma_local">Belum ada salinan di TV ini. Salinan pertama dibuat malam berikutnya, atau dengan Cadangkan sekarang.</string>
 </resources>

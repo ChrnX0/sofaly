@@ -2376,6 +2376,10 @@ traduzirPainelCom({T:{
 "Transmissão parada.":"Casten gestopt.",
 "Transmitir para outra TV":"Casten naar een andere tv",
 "nada está tocando para transmitir":"er speelt niets om te casten",
+"baixar":"downloaden",
+"Baixar esta cópia?":"Deze kopie downloaden?",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"De kopie bevat wachtwoorden en toegang, vergrendeld met het wachtwoord van de nachtelijke back-up: zonder dat gaat het bestand niet open.",
+"Restaurar uma cópia desta TV?":"Een kopie van deze tv herstellen?",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 app(s) verwijderen?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 app(s) verbergen?"],

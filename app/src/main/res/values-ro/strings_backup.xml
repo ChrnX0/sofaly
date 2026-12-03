@@ -26,4 +26,6 @@
     <string name="bk_motivo_senha">Parola nu este corectă.</string>
     <string name="bk_motivo_invalido">Acest fișier nu este o copie de rezervă Sofaly sau este deteriorat.</string>
     <string name="bk_motivo_ler">Nu s-a putut citi (rețea sau stocare).</string>
+    <string name="bkn_restaurar_local">Restaurează o copie de pe acest televizor</string>
+    <string name="bkn_nenhuma_local">Încă nu există copii pe acest televizor. Prima se face noaptea următoare sau cu Copie acum.</string>
 </resources>

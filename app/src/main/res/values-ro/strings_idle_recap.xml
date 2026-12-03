@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tradução (ro) de values/strings_idle_recap.xml; os nomes seguem iguais. -->
+<resources>
+    <string name="net_photos_dim_title">Ecranul principal inactiv doar se întunecă</string>
+    <string name="net_photos_dim_text">„%1$s” este setat la „%2$s”, care nu afișează fotografii. Pentru a le vedea, treceți la „%3$s”.</string>
+    <string name="net_photos_dim_switch">Treceți la „%1$s”</string>
+    <string name="net_photos_dim_keep">Păstrați „%1$s”</string>
+    <string name="net_photos_dim_kept">Fotografii alese. Cât timp ecranul principal doar se întunecă, apar numai când protecția de ecran pornește peste altă aplicație.</string>
+    <string name="energy_watts">Puterea televizorului</string>
+    <string name="energy_watts_det">Wați pentru televizor plus Chromecast, de pe etichetă sau de la o priză cu contor. Rezumatul săptămânii transformă orele în kWh.</string>
+    <string name="energy_price">Prețul energiei</string>
+    <string name="energy_price_det">Bani pe kWh, din factură (de exemplu 130). Adaugă costul la rezumatul săptămânii.</string>
+    <string name="energy_not_set">Nesetat</string>
+    <string name="energy_range">Introduceți un număr de la 0 la %1$d (0 îl șterge).</string>
+</resources>

@@ -335,8 +335,9 @@ class SleepingHome(private val ctx: Context) {
      */
     private var resumos: List<Triple<String, String, String>> = emptyList()
     private fun lerResumos(): List<Triple<String, String, String>> = listOfNotNull(
-        runCatching { br.paulo.tvlauncher.Retrospectiva.cartao(ctx) }.getOrNull(),
-        runCatching { br.paulo.tvlauncher.family.RetrospectivaAno.cartao(ctx) }.getOrNull(),
+        // Modo visita: sem os resumos de uso da casa (apps, horas, canal favorito), como na ilha (SleepingIsland.resumo).
+        runCatching { if (br.paulo.tvlauncher.family.ModoVisita.ativo(ctx)) null else br.paulo.tvlauncher.Retrospectiva.cartao(ctx) }.getOrNull(),
+        runCatching { if (br.paulo.tvlauncher.family.ModoVisita.ativo(ctx)) null else br.paulo.tvlauncher.family.RetrospectivaAno.cartao(ctx) }.getOrNull(),
         // Os mesmos dois avisos passivos da Ilha da home (Ideias 93 e 12), que a doc prometia "para a HOME e o protetor":
         // aniversário de hoje/amanhã e o próximo jogo do "Meu time" (só com o cartão de placar ligado).
         runCatching { br.paulo.tvlauncher.alarm.Aniversarios.resumo(br.paulo.tvlauncher.alarm.Aniversarios.textos(ctx)) }.getOrNull()
@@ -784,7 +785,7 @@ class SleepingHome(private val ctx: Context) {
         override fun run() {
             if (solto) return
             Fundo.rodar("descanso-ilha") {
-                val l = runCatching { SleepingIsland.ler(ctx) }.getOrNull()
+                val l = runCatching { SleepingIsland.ler(ctx, idle = true) }.getOrNull()
                 if (l != null) ui.post {
                     // O que chegou fica os 6 s inteiros na tela: o rodízio recomeça dele.
                     if (!solto && ilha?.fila(l) == true) { ui.removeCallbacks(girarIlha); ui.postDelayed(girarIlha, BarraIlha.RODIZIO_MS) }
