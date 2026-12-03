@@ -1177,7 +1177,7 @@ async function carregarCopias() {
   const status = $('statusCopias');
   const atual = novoPedido('copias');
   let r;
-  try { r = await chamar('GET', '/api/backup/automaticos'); } catch (e) { if (atual()) mostrar(status, textoErro(e)); return; }
+  try { r = await chamar('GET', '/api/backup/automaticos'); } catch (e) { if (atual()) { lista.replaceChildren(); mostrar(status, textoErro(e)); } return; }
   if (!atual()) return;   // outra carga começou depois desta: a dela vale (item 379, linhas dobradas)
   mostrar(status, '');
   const linhas = [];
@@ -2006,7 +2006,7 @@ async function carregarFotos() {
   const grade = $('gradeFotos');
   const atual = novoPedido('fotos');   // duas cargas cruzadas (enviar + apagar) não dobram a grade (item 379)
   let r;
-  try { r = await chamar('GET', '/api/fotos'); } catch (e) { if (atual()) mostrar($('statusFotos'), textoErro(e)); return; }
+  try { r = await chamar('GET', '/api/fotos'); } catch (e) { if (atual()) { grade.replaceChildren(); mostrar($('statusFotos'), textoErro(e)); } return; }
   if (!atual()) return;
   grade.replaceChildren();
   avisarModoEscurece(r);
@@ -2135,7 +2135,7 @@ async function carregarVideos() {
   const lista = $('listaVideos');
   const atual = novoPedido('videos');   // item 379: limpar só com a resposta na mão, e só a da última carga
   let r;
-  try { r = await chamar('GET', '/api/videos'); } catch (e) { if (atual()) mostrar($('statusVideos'), textoErro(e)); return; }
+  try { r = await chamar('GET', '/api/videos'); } catch (e) { if (atual()) { lista.replaceChildren(); mostrar($('statusVideos'), textoErro(e)); } return; }
   if (!atual()) return;
   lista.replaceChildren();
   avisarModoEscurece(r);
