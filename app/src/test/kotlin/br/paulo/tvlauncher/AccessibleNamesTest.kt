@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher
 
 import android.app.Activity
+import br.paulo.tvlauncher.player.FichaAcoes
 import android.view.View
 import android.graphics.drawable.ColorDrawable
 import android.view.ViewGroup

@@ -73,11 +73,9 @@ internal fun ConfigLauncherActivity.blocoDePilulas(rotulo: String, itens: List<P
     for ((partes, ir) in itens) linha.addView(Estilo.pilula(context).apply {
         addView(Estilo.texto(context, Estilo.Papel.CORPO, partes.joinToString(" · ")).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END })
         // Nome no nó da pílula, com o rótulo do bloco: só com o texto no filho o TalkBack não lia nada (árvore de
-        // acessibilidade da Sala, 03/12/2026). As partes entram separadas por vírgula (o "·" não é lido solto).
+        // acessibilidade da Sala, 03/12/2026; item 593 do checklist). As partes entram separadas por vírgula (o "·" não é lido solto).
         contentDescription = nomeDaPilula(context, rotulo, partes)
         setOnClickListener { ir() }
-        // A pílula é que recebe o foco: sem nome, o leitor de tela e o MCP liam vazio (item 593 do checklist, 03/12/2026).
-        contentDescription = "$rotulo: $texto"
         val foco = onFocusChangeListener
         setOnFocusChangeListener { v, f -> foco?.onFocusChange(v, f); if (f) mostrarDica(noMenu = false) }
     })
