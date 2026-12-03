@@ -12,7 +12,8 @@ class PainelCspTest {
     @Test fun semImagemDataNoCssNemNoJs() {
         val pasta = listOf(File("src/main/assets/painel"), File("app/src/main/assets/painel")).first { it.isDirectory }
         val ruins = pasta.listFiles().orEmpty().filter { it.name.endsWith(".css") || it.name.endsWith(".js") }
-            .filter { Regex("""url\(\s*["']?data:image""").containsMatchIn(it.readText()) }.map { it.name }
+            // url(data:...) no CSS e o texto 'data:image... num src do JS (QR do convite e da chave de recuperação, Sala 03/12)
+            .filter { Regex("""url\(\s*["']?data:image|["'`]data:image/""").containsMatchIn(it.readText()) }.map { it.name }
         assertTrue("imagem data: bloqueada pela CSP em: $ruins", ruins.isEmpty())
     }
 }
