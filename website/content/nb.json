@@ -189,8 +189,8 @@
     "dev_title": "Har du en app? Sett den på startskjermen.",
     "dev_text": "Sofaly har allerede ferdige kort (måne, kurser, nedtelling, påminnelse). Et plugin er din egen Android TV-app som sender ett kort til til startskjermen: matleveringen, bussen som kommer, beskjeden fra borettslaget. Ingen SDK, ingen avgift, og appen forblir din.",
     "dev_link": "Bli kjent med utviklersettet",
-    "plans_title": "Start gratis. Utvid når du vil.",
-    "plans_text": "Basic har allerede hele startskjermen, spilleren, Lytt, Spill, vekkerklokken og skjermspareren. Pro og Ultra legger til telefonen, hjemmet og familien.",
+    "plans_title": "Alt er gratis inntil videre.",
+    "plans_text": "Ingen konto, ingen reklame og ingenting å betale: alle funksjoner er låst opp.",
     "plans_link": "Sammenlign abonnementene",
     "faq_title": "Raske spørsmål",
     "faq": [
@@ -208,7 +208,7 @@
       ],
       [
         "Er det reklame?",
-        "Nei, heller ikke i gratisabonnementet. Sofaly selger ikke reklame og sporer ikke hva du ser."
+        "Nei. Sofaly selger ikke reklame og sporer ikke hva du ser."
       ],
       [
         "Følger det med kanaler eller filmer?",
@@ -313,7 +313,7 @@
     "themes": [
       "Temaer og bakgrunner",
       "Mørk, med kunsten fra det som er i fokus. Galleri, med et maleri fra The Met hver dag. Ekte himmel, med satellitt og kart. Eller din egen bakgrunn, bilde eller video. Bakgrunner fra plugins virker også, som luftopptakene fra Overflight.",
-      "Mørk, Galleri, Ekte himmel og Min bakgrunn i Basic; de andre i Pro."
+      "Innstillinger › Startskjerm."
     ],
     "icons": [
       "Ikoner du liker",
@@ -727,7 +727,7 @@
     ],
     "no-ads": [
       "Ingen reklame i det hele tatt",
-      "Ikke i gratisabonnementet, ikke ett sponset forslag. Skjermen er din.",
+      "Ingen sponsede forslag. Skjermen er din.",
       "Alltid."
     ],
     "no-tracking": [
@@ -847,7 +847,7 @@
     "rules": [
       "Du tegner aldri på startskjermen: du sender tekst og en farge, Sofaly tegner.",
       "Sofaly sender deg aldri noe om personens apper, kontoer eller hva hen ser på.",
-      "Plugins er en del av Pro-abonnementet, og personen velger hvilke som vises."
+      "Personen velger hvilke plugins som vises på TV-en."
     ],
     "soon_title": "Kommer snart",
     "soon_text": "Bakgrunnsplugins og et utstillingsvindu for plugins rett på TV-en.",

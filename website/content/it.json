@@ -189,8 +189,8 @@
     "dev_title": "Hai un'app? Mettila nella home.",
     "dev_text": "Sofaly ha già schede pronte (luna, cambio, conto alla rovescia, promemoria). Un plugin è la tua app per Android TV che invia una scheda in più alla home: l'ordine in consegna, l'autobus in arrivo, l'avviso del condominio. Senza SDK, senza costi, e l'app resta tua.",
     "dev_link": "Scopri il kit per sviluppatori",
-    "plans_title": "Inizia gratis. Cresci quando vuoi.",
-    "plans_text": "Basic ha già la home completa, il player, Ascolta, Gioca, la sveglia e il salvaschermo. Pro e Ultra aggiungono il telefono, la casa e la famiglia.",
+    "plans_title": "Per ora è tutto gratis.",
+    "plans_text": "Nessun account, nessuna pubblicità e niente da pagare: tutte le funzioni sono sbloccate.",
     "plans_link": "Confronta i piani",
     "faq_title": "Domande veloci",
     "faq": [
@@ -208,7 +208,7 @@
       ],
       [
         "Ci sono pubblicità?",
-        "No, nemmeno nel piano gratuito. Sofaly non vende pubblicità e non traccia ciò che guardi."
+        "No. Sofaly non vende pubblicità e non traccia ciò che guardi."
       ],
       [
         "Include canali o film?",
@@ -313,7 +313,7 @@
     "themes": [
       "Temi e sfondi",
       "Scuro, con l'immagine di ciò che è selezionato. Galleria, con un quadro del Met ogni giorno. Cielo vero, con satellite e mappa. Oppure uno sfondo tuo, foto o video. Accetta anche sfondi dei plugin, come le riprese aeree di Overflight.",
-      "Scuro, Galleria, Cielo vero e Il mio sfondo in Basic; gli altri in Pro."
+      "Impostazioni › Schermata Home."
     ],
     "icons": [
       "Le icone che ti piacciono",
@@ -727,7 +727,7 @@
     ],
     "no-ads": [
       "Zero pubblicità",
-      "Nemmeno nel piano gratuito, nemmeno un consiglio sponsorizzato. Lo schermo è tuo.",
+      "Nessun contenuto sponsorizzato. Lo schermo è tuo.",
       "Sempre."
     ],
     "no-tracking": [
@@ -847,7 +847,7 @@
     "rules": [
       "Non disegni mai nella home: mandi testo e un colore, disegna Sofaly.",
       "Sofaly non ti manda mai niente sulle app, gli account o ciò che la persona guarda.",
-      "I plugin fanno parte del piano Pro, e la persona sceglie quali mostrare."
+      "La persona sceglie quali plugin appaiono sulla TV."
     ],
     "soon_title": "In arrivo",
     "soon_text": "Plugin di sfondo e una vetrina di plugin direttamente sulla TV.",

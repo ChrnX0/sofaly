@@ -94,7 +94,8 @@ SHOWL = [("forecast", "#6FB7FF", "sun"), ("screensaver", "#E2B866", "image"), ("
          ("radio", "#3CC6B4", "radio"), ("alarm", "#F5C04A", "alarm"), ("cards", "#FFB547", "star"),
          ("games", "#8FA2FF", "gamepad"), ("phone", "#8FD07A", "phone"), ("windows", "#4FA3FF", "folder"),
          ("kids", "#5FD3E8", "moon")]
-PLAN = {"basic": "", "pro": "Pro", "ultra": "Ultra"}
+# Sem selo de plano (03/12/2026): os planos não estão decididos; o site fica neutro como o app ("Tudo é grátis por enquanto").
+PLAN = {"basic": "", "pro": "", "ultra": ""}
 
 
 def ico(n, c="currentColor", cls="ico"):
@@ -194,7 +195,7 @@ def page_home(L):
  {grade}
  <div class="mw"><nav class="side" id="side">{''.join(nav)}</nav><div class="worlds">{''.join(secs)}</div></div>
 </div></section>
-{dev}<section class="sec" id="planos"><div class="wrap duo"><h2><small>Planos</small>{e(h['plans_title'])}</h2><div><p>{e(h['plans_text'])}</p><p class="mini">Os preços saem quando o app chegar à Google Play.</p></div></div></section>
+{dev}<section class="sec" id="planos"><div class="wrap duo"><h2><small>Planos</small>{e(h['plans_title'])}</h2><div><p>{e(h['plans_text'])}</p></div></div></section>
 <section class="sec" id="duvidas"><div class="wrap duo"><h2><small>Dúvidas</small>Perguntas de sofá</h2><div class="faq">{faq}</div></div></section>
 <section class="sec fim" id="instalar"><div class="wrap"><h2>{e(h['final_title'])}</h2><p>{e(h['final_text'])}</p><div class="ctabox">{B.LOGO.replace('class="logo-mark"', 'class="logo-mark espera"').replace('var(--logo-screen)', '#1E1E1E')}<span class="cta">{e(C['ui']['cta_get'])}</span></div>
 <div class="dl rv"><p><span>No app Downloader da TV, digite o código</span> <b class="code">6566820</b></p><p class="ou"><span>Ou baixe o APK em</span> <a href="https://sofaly.tv/download">sofaly.tv/download</a></p></div></div></section>

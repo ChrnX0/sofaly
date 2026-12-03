@@ -189,8 +189,8 @@
     "dev_title": "Máte aplikaci? Dejte ji na domovskou obrazovku.",
     "dev_text": "Sofaly už má hotové karty (Měsíc, kurzy, odpočet, připomínka). Plugin je vaše vlastní aplikace pro Android TV, která na domovskou obrazovku pošle kartu navíc: doručovanou objednávku, přijíždějící autobus, oznámení od správy domu. Žádné SDK, žádný poplatek a aplikace zůstává vaše.",
     "dev_link": "Seznamte se se sadou pro vývojáře",
-    "plans_title": "Začněte zdarma. Rozšiřte, až budete chtít.",
-    "plans_text": "Basic už obsahuje celou domovskou obrazovku, přehrávač, Poslouchat, Hrát, budík a spořič obrazovky. Pro a Ultra přidávají telefon, domácnost a rodinu.",
+    "plans_title": "Zatím je všechno zdarma.",
+    "plans_text": "Bez účtu, bez reklam a nic se neplatí: všechny funkce jsou odemčené.",
     "plans_link": "Porovnat tarify",
     "faq_title": "Rychlé otázky",
     "faq": [
@@ -208,7 +208,7 @@
       ],
       [
         "Jsou tam reklamy?",
-        "Ne, ani v bezplatném tarifu. Sofaly neprodává reklamy a nesleduje, na co se díváte."
+        "Ne. Sofaly neprodává reklamu a nesleduje, na co se díváte."
       ],
       [
         "Obsahuje kanály nebo filmy?",
@@ -313,7 +313,7 @@
     "themes": [
       "Motivy a pozadí",
       "Tmavý, s obrázkem toho, co je ve fokusu. Galerie, každý den s obrazem z The Met. Skutečná obloha, se satelitem a mapou. Nebo vlastní pozadí, fotka či video. Fungují i pozadí z pluginů, například letecké záběry z Overflight.",
-      "Tmavý, Galerie, Skutečná obloha a Moje pozadí v Basic; ostatní v Pro."
+      "Nastavení › Domovská obrazovka."
     ],
     "icons": [
       "Ikony podle vašeho gusta",
@@ -727,7 +727,7 @@
     ],
     "no-ads": [
       "Vůbec žádné reklamy",
-      "Ani v bezplatném tarifu, ani jeden sponzorovaný tip. Obrazovka je vaše.",
+      "Žádné sponzorované tipy. Obrazovka je vaše.",
       "Vždy."
     ],
     "no-tracking": [
@@ -847,7 +847,7 @@
     "rules": [
       "Na domovskou obrazovku nikdy nekreslíte: pošlete text a barvu, Sofaly kreslí.",
       "Sofaly vám nikdy nepošle nic o aplikacích, účtech dané osoby ani o tom, co sleduje.",
-      "Pluginy jsou součástí tarifu Pro a uživatel si vybírá, které se zobrazí."
+      "Uživatel si vybírá, které pluginy se na televizi zobrazí."
     ],
     "soon_title": "Již brzy",
     "soon_text": "Pluginy na pozadí a přehlídka pluginů přímo na TV.",

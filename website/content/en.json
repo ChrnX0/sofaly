@@ -189,8 +189,8 @@
     "dev_title": "Have an app? Put it on the home screen.",
     "dev_text": "Sofaly already comes with ready-made cards (moon, rates, countdown, reminder). A plugin is your own Android TV app sending one more card to the home screen: the delivery order, the bus that's coming, the notice from the building. No SDK, no fee, and the app stays yours.",
     "dev_link": "Meet the developer kit",
-    "plans_title": "Start free. Grow when you want.",
-    "plans_text": "Basic already has the full home screen, the player, Listen, Play, the alarm clock and the screensaver. Pro and Ultra add the phone, the house and the family.",
+    "plans_title": "Everything is free for now.",
+    "plans_text": "No account, no ads and nothing to pay: every feature is unlocked.",
     "plans_link": "Compare the plans",
     "faq_title": "Quick questions",
     "faq": [
@@ -208,7 +208,7 @@
       ],
       [
         "Are there ads?",
-        "No, not even on the free plan. Sofaly doesn't sell ads and doesn't track what you watch."
+        "No. Sofaly doesn't sell ads and doesn't track what you watch."
       ],
       [
         "Does it come with channels or movies?",
@@ -313,7 +313,7 @@
     "themes": [
       "Themes and backgrounds",
       "Dark, with the art of what's in focus. Gallery, with a painting from The Met every day. Real sky, with satellite and map. Or a background of your own, photo or video. Plugin backgrounds work too, like the aerial footage from Overflight.",
-      "Dark, Gallery, Real sky and My background in Basic; the others in Pro."
+      "Settings › Home screen."
     ],
     "icons": [
       "Icons you like",
@@ -727,7 +727,7 @@
     ],
     "no-ads": [
       "No ads at all",
-      "Not on the free plan, not one sponsored pick. The screen is yours.",
+      "No sponsored picks. The screen is yours.",
       "Always."
     ],
     "no-tracking": [
@@ -847,7 +847,7 @@
     "rules": [
       "You never draw on the home screen: you send text and a color, Sofaly draws.",
       "Sofaly never sends you anything about the person's apps, accounts or what they watch.",
-      "Plugins are part of the Pro plan, and the person chooses which ones show."
+      "The person chooses which plugins show on the TV."
     ],
     "soon_title": "Coming soon",
     "soon_text": "Background plugins and a plugin showcase right on the TV.",
