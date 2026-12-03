@@ -25,8 +25,8 @@ import br.paulo.tvlauncher.settings.Extras
  * apaga o resto. Fora da thread da tela.
  */
 object SleepingIsland {
-    /** O que o descanso mostra: o estado da fila e, para os jeitos com cartão, a mídia tocando (capa, título, artista). */
-    class Leitura(val estado: BarraIlha.Estado, val midia: TocandoAgoraTv.Pilula?)
+    /** O que o descanso mostra: o estado da fila (a música entra nela como título e artista, sem capa). */
+    class Leitura(val estado: BarraIlha.Estado)
 
     fun ler(ctx: Context, agora: Long = System.currentTimeMillis(), comMidia: Boolean = true): Leitura {
         val visita = runCatching { ModoVisita.ativo(ctx) }.getOrDefault(false)
@@ -40,8 +40,11 @@ object SleepingIsland {
             Agenda.eventosDaTv(ctx, agora - BarraIlha.AGENDA_ATRASO_MS, agora + BarraIlha.AGENDA_JANELA_MS)
                 .filter { !it.diaInteiro && it.inicio + BarraIlha.AGENDA_ATRASO_MS > agora }.minByOrNull { it.inicio }
         }.getOrNull()
-        // O player é a própria mídia tocando (PlayerIsland): lá não pergunta (nem traz a capa pelo binder).
-        val midia = if (!comMidia) null else runCatching { TocandoAgoraTv.paraIlha(ctx) }.getOrNull()
+        // O player é a própria mídia tocando (PlayerIsland): lá não pergunta. A música segue a opção do descanso
+        // ("Tocando agora no descanso", SleepingHome.nowPlaying), em todos os jeitos, como no Clássico: com ela ligada
+        // aparece sem a chave da pílula da HOME; desligada, não aparece mesmo com a pílula ligada (caça r29).
+        val midia = if (!comMidia || !SleepingHome.nowPlaying(ctx)) null
+            else runCatching { TocandoAgoraTv.paraDescanso(ctx) }.getOrNull()
         val estado = BarraIlha.Estado(
             campainha = campainhaEm?.let { "${ctx.getString(R.string.casa_campainha)} · ${hm(it)}" },
             campainhaHaMs = campainhaEm?.let { agora - it },
@@ -69,7 +72,7 @@ object SleepingIsland {
                     { n, u -> ctx.getString(R.string.mur_ilha_varios, n, u) })
             }.getOrNull(),
         )
-        return Leitura(estado, midia)
+        return Leitura(estado)
     }
 
     /**

@@ -27,10 +27,11 @@ object TocandoAgoraTv {
 
     /** Liga ou desliga o acesso do ouvinte pelo shell próprio. Fora da thread da tela (o shell espera até 40 s). */
     fun ajustar(ctx: Context, ligar: Boolean): String =
-        // O protetor Galeria (notificações na tela) e a linha "Tocando agora" do descanso também usam o ouvinte:
-        // desligar a pílula da HOME não o desliga enquanto um deles está ligado.
+        // O protetor Galeria (notificações na tela), o "Tocando agora" do descanso e a legenda das telas de lista também
+        // usam o ouvinte: desligar a pílula da HOME não o desliga enquanto um deles está ligado.
         if (!ligar && TocandoAgora.ouvinteNecessario(Extras.ligado(ctx, Extras.Chave.TOCANDO_AGORA), Protetor.estilo(ctx) == Protetor.GALERIA,
-                br.paulo.tvlauncher.screensaver.SleepingHome.nowPlaying(ctx))) "ok (o protetor de tela continua usando)"
+                br.paulo.tvlauncher.screensaver.SleepingHome.nowPlaying(ctx), br.paulo.tvlauncher.home.Moldura.tocandoLigado(ctx)))
+            "ok (o protetor de tela continua usando)"
         else TvShell.run(ctx, "cmd notification ${if (ligar) "allow_listener" else "disallow_listener"} ${alvo(ctx)}")
             ?.trim()?.ifEmpty { "ok" } ?: "sem shell (o adb próprio está desligado?)"
 
@@ -100,18 +101,12 @@ object TocandoAgoraTv {
     fun paraHome(ctx: Context): Pilula? = pilula(ctx, exigeChave = true, comCapa = true)
 
     /**
-     * Para a linha "Tocando agora" do descanso: a opção dela (SleepingHome.nowPlaying) é a chave, então vale sem a chave
-     * da pílula da HOME (caça r25: com só a opção do descanso ligada, Spotify e YouTube Music nunca apareciam). Sem a capa,
-     * que a linha não usa.
+     * Para o "Tocando agora" do descanso (a linha do Clássico e a fila da ilha, SleepingIsland) e para a legenda das telas
+     * de lista (Moldura): cada um tem a opção dele, que é a chave, então vale sem a chave da pílula da HOME (caça r25:
+     * com só a opção do descanso ligada, Spotify e YouTube Music nunca apareciam; caça r29: o mesmo na ilha e na legenda).
+     * Sem a capa, que nenhum deles mostra (a capa inteira vinha pelo binder a cada leitura).
      */
     fun paraDescanso(ctx: Context): Pilula? = pilula(ctx, exigeChave = false, comCapa = false)
-
-    /**
-     * Para a ilha do descanso (SleepingIsland, lida a cada [br.paulo.tvlauncher.screensaver.SleepingHome.ILHA_MS]): a
-     * mesma chave da ilha da HOME, mas sem a capa, que a ilha do descanso não mostra (a capa inteira vinha pelo binder
-     * a cada leitura).
-     */
-    fun paraIlha(ctx: Context): Pilula? = pilula(ctx, exigeChave = true, comCapa = false)
 
     private fun pilula(ctx: Context, exigeChave: Boolean, comCapa: Boolean): Pilula? {
         // A rádio: nome da rádio no título (é o que se reconhece de longe), a música (ou "Rádio") ao lado.

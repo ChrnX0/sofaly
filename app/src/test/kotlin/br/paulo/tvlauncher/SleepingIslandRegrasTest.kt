@@ -8,6 +8,7 @@ import android.widget.FrameLayout
 import android.widget.TextClock
 import br.paulo.tvlauncher.home.BarraIlha
 import br.paulo.tvlauncher.screensaver.SleepingClock
+import br.paulo.tvlauncher.screensaver.SleepingHome
 import br.paulo.tvlauncher.screensaver.SleepingIsland
 import br.paulo.tvlauncher.screensaver.SleepingIslandLayout
 import br.paulo.tvlauncher.screensaver.SleepingLook
@@ -71,7 +72,7 @@ class SleepingIslandRegrasTest {
 
     private fun leitura(campainha: Boolean) = SleepingIsland.Leitura(BarraIlha.Estado(
         campainha = if (campainha) "Campainha · 22:38" else null, campainhaHaMs = if (campainha) 10_000L else null,
-        aniversario = "Aniversário · Ana faz anos hoje", jogo = "Jogo · A × B · 21:30"), null)
+        aniversario = "Aniversário · Ana faz anos hoje", jogo = "Jogo · A × B · 21:30"))
 
     @Test fun oQueChegaVaiParaATelaNaHora() {
         val il = ilha()
@@ -87,7 +88,7 @@ class SleepingIslandRegrasTest {
 
     @Test fun oQueChegaNaIlhaParadaTambemEChegada() {
         val il = ilha()
-        assertFalse(il.fila(SleepingIsland.Leitura(BarraIlha.Estado(), null)))
+        assertFalse(il.fila(SleepingIsland.Leitura(BarraIlha.Estado())))
         // Nada na fila e depois a campainha: o rodízio recomeça dela (antes, fila vazia contava como primeira leitura).
         assertTrue("a campainha chegou na ilha parada", il.fila(leitura(true)))
         assertEquals("Campainha · 22:38", il.textoNaVez)
@@ -139,5 +140,48 @@ class SleepingIslandRegrasTest {
         assertTrue("a faixa relê na virada do dia", "msAteMeiaNoite(" in home)
         val cfg = CodeSource.file("ConfigPowerTab.kt").readText()
         assertTrue("as linhas só do Clássico somem com a ilha", "soClassico" in cfg && "SleepingLook.Island.CLASSIC" in cfg)
+    }
+
+    /**
+     * Caça r29: a opção do descanso ("Tocando agora no descanso", SleepingHome.nowPlaying) decide a música em todos os jeitos,
+     * não só no Clássico. Antes a ilha lia o paraIlha: a rádio aparecia com a opção desligada (e Spotify/YouTube Music só
+     * com a chave da pílula da HOME). Aqui a rádio nossa (o arquivo do ":player" e o processo dele vivo) faz o papel da
+     * música, que é a única que o Robolectric consegue tocar.
+     */
+    @Test fun opcaoDoDescansoDecideAMusicaDaIlha() {
+        val app = tela.applicationContext
+        val am = app.getSystemService(android.app.ActivityManager::class.java)
+        shadowOf(am).setProcesses(listOf(android.app.ActivityManager.RunningAppProcessInfo(app.packageName + ":player", 4242, null)))
+        br.paulo.tvlauncher.listen.OuvirEstado.gravar(app, br.paulo.tvlauncher.listen.OuvirEstado.Estado(
+            "radio", "x", "Rádio X", "Hey Jude", true, 4242, android.os.SystemClock.elapsedRealtime()))
+        try {
+            SleepingHome.setNowPlaying(app, false)
+            assertEquals("opção do descanso desligada: sem música na ilha", null, SleepingIsland.ler(app).estado.tocandoTitulo)
+            SleepingHome.setNowPlaying(app, true)
+            assertTrue("opção ligada: a música entra na fila", SleepingIsland.ler(app).estado.tocandoTitulo.orEmpty().contains("Rádio X"))
+            assertEquals("o player não pergunta", null, SleepingIsland.ler(app, comMidia = false).estado.tocandoTitulo)
+        } finally {
+            br.paulo.tvlauncher.listen.OuvirEstado.gravar(app, null)
+            SleepingHome.setNowPlaying(app, false)
+        }
+    }
+
+    /** Caça r29: a linha da opção fica à vista nos jeitos da ilha (antes sumia com as linhas só do Clássico). */
+    @Test fun linhaTocandoAgoraFicaNaIlha() {
+        val cfg = CodeSource.file("ConfigPowerTab.kt").readText()
+        val lista = cfg.lineSequence().first { "val soClassico" in it }
+        assertFalse("\"Tocando agora\" não é só do Clássico: $lista", "linhaTocando" in lista)
+        assertFalse("ninguém soma a linha depois", "soClassico += linhaTocando" in cfg)
+    }
+
+    /**
+     * Caça r29: a capa da música não existe no descanso (a leitura nunca a trouxe; o lugar dela ficava sempre vazio na TV e
+     * só o teste de tela a desenhava). Sem caminho morto: nada de imagem no desenho da ilha nem leitor só para ela.
+     */
+    @Test fun ilhaDoDescansoSemCapa() {
+        val layout = CodeSource.file("SleepingIslandLayout.kt").readText()
+        assertFalse("setImageBitmap" in layout)
+        assertFalse("ImageView" in layout)
+        assertFalse("fun paraIlha(" in CodeSource.file("TocandoAgoraTv.kt").readText())
     }
 }

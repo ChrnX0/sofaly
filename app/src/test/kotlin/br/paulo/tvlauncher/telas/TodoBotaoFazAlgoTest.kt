@@ -77,6 +77,14 @@ class TodoBotaoFazAlgoTest {
             .ifBlank { v.javaClass.simpleName + "#" + v.id }
     }
 
+    /**
+     * A rodada de verificações do diagnóstico (o campo geracao da DiagnosticoActivity, que cada "Verificar de novo" sobe), ou
+     * null em outra tela. Sem o campo (renomeado) também null: a isenção do "Verificar de novo" deixa de valer e o teste
+     * avisa, em vez de isentar às cegas.
+     */
+    private fun rodadaDoDiagnostico(a: Activity): Int? = if (a !is br.paulo.tvlauncher.DiagnosticoActivity) null else
+        runCatching { a.javaClass.getDeclaredField("geracao").apply { isAccessible = true }.getInt(a) }.getOrNull()
+
     /** Tem quem ouça a tecla (setOnKeyListener): o OK pode ser tratado ali, sem clique. */
     private fun ouveTecla(v: View): Boolean = try {
         val li = View::class.java.getDeclaredField("mListenerInfo").apply { isAccessible = true }.get(v) ?: return false
@@ -228,6 +236,7 @@ class TodoBotaoFazAlgoTest {
                     runCatching { ctl.pause().stop().destroy() }; continue
                 }
                 val antes = retrato(a.window.decorView)
+                val rodadaAntes = rodadaDoDiagnostico(a)
                 val dialogoAntes = ShadowDialog.getLatestDialog()
                 apertarOk(a); apertados++
                 var feito = ""
@@ -249,9 +258,12 @@ class TodoBotaoFazAlgoTest {
                 // "Verificar de novo" do diagnóstico com a 1ª rodada ainda em curso: ele limpa a lista e põe "verificando…" de
                 // novo, igual ao que já estava (no CI lento, sem rede, as verificações da abertura não acabam em 3 s; falhou
                 // no #1137, 03/12/2026). Só vale enquanto a tela ainda mostra "verificando…": com a rodada acabada, o OK
-                // tem que mudar a tela, e um botão quebrado continua pego.
+                // tem que mudar a tela, e um botão quebrado continua pego. E só se o OK começou mesmo uma rodada nova (a
+                // geração da tela subiu): no CI sem rede alguma linha fica sempre em "verificando…", e só o texto isentava
+                // um "Verificar de novo" quebrado (caça r29).
                 val rodadaEmCurso = tela == "diagnostico" && alvo.startsWith(app.getString(br.paulo.tvlauncher.resources.R.string.diag_refazer)) &&
-                    antes.contains(app.getString(br.paulo.tvlauncher.resources.R.string.diag_verificando))
+                    antes.contains(app.getString(br.paulo.tvlauncher.resources.R.string.diag_verificando)) &&
+                    rodadaAntes != null && (rodadaDoDiagnostico(a) ?: rodadaAntes) > rodadaAntes
                 if (feito.isEmpty() && !rodadaEmCurso && SO_LEITURA.none { (t, prefixo) -> t == tela && alvo.startsWith(prefixo) }) mudos += "$tela › $alvo"
                 runCatching { ctl.pause().stop().destroy() }
             }
