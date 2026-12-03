@@ -120,8 +120,8 @@
     <string name="cl_protetor">スクリーンセーバー</string>
     <string name="cl_protetor_det">スクリーンセーバーが始まるまでの待ち時間</string>
     <string name="cl_desligar">使っていないときに電源オフ</string>
-    <string name="cl_desligar_det">動画の再生中は使用中とみなします。60 秒前に警告</string>
-    <string name="cl_visita_det">プロフィール、カレンダー、下で選んだアプリを隠します</string>
+    <string name="cl_desligar_det">どのアプリでも音が出ていれば使用中とみなします（キー操作なしで最大 3 時間）。60 秒前に警告</string>
+    <string name="cl_visita_det">プロフィール、カレンダー、選んだアプリを隠します</string>
     <string name="cl_apps_visita">ゲストモードで隠すアプリ</string>
     <string name="cl_carregando_apps">アプリを読み込み中…</string>
     <string name="cl_vpn_nao_fixa">ランチャーは VPN を固定しません</string>
@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">現在の PIN</string>
     <string name="cl_entrar_celular">スマートフォンでログイン</string>
     <string name="cl_entrar_celular_det">QR コードを表示: スマートフォンで読み取ると PIN なしでパネルが開きます</string>
-    <string name="cl_ligue_painel">先にパネルをオンにしてください（上の「パネル」の行）</string>
+    <string name="cl_ligue_painel">先に「ブラウザのパネル」をオンにしてください（設定 › リモートアクセス）</string>
     <string name="cl_pin_painel">パネルの PIN</string>
     <string name="cl_ultimos">最近のアクセス</string>
     <string name="cl_nenhum_ainda">まだありません</string>
@@ -167,7 +167,7 @@
     <string name="cl_escondido">TV で非表示</string>
     <string name="cl_limpeza">プリインストールアプリの整理</string>
     <string name="cl_nenhum_liberado">整理対象のアプリはまだありません</string>
-    <string name="cl_nenhum_liberado_det">この TV で 1 つずつテストしたアプリだけが表示されます（Debloat.kt を参照）</string>
+    <string name="cl_nenhum_liberado_det">この TV で 1 つずつテストしたアプリだけが表示されます</string>
     <string name="cl_ocultar_perde">隠すと使えなくなるもの: %1$s</string>
     <string name="cl_nao_mudou">変更できませんでした（デバイスオーナーも、ペアリング済みの内蔵シェルもない？）</string>
     <string name="cl_sugestoes">このテレビへのおすすめ</string>
@@ -199,7 +199,7 @@
     <string name="cl_gravando">保存中…</string>
     <string name="cl_pin_definido">PIN を設定しました</string>
     <string name="cl_cep">CEP – ブラジルの郵便番号（8 桁）</string>
-    <string name="cl_numero_casa">番地（任意）</string>
+    <string name="cl_numero_casa">番地（任意、予報は変わりません）</string>
     <string name="cl_ligado">オン</string>
     <string name="cl_desligado">オフ</string>
     <string name="cl_db_talkback_perde">視覚障がい者向けのスクリーンリーダー</string>

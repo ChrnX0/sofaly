@@ -44,7 +44,7 @@
     <string name="cfg2_apps_visita_sub">these disappear while guest mode is on</string>
     <string name="cfg2_some_visita">hidden for guests</string>
     <string name="cfg2_fica_visita">stays</string>
-    <string name="cfg2_casa_det">Lights, plugs and scenes from Google Home or Home Assistant</string>
+    <string name="cfg2_casa_det">Lights, plugs and scenes from Home Assistant</string>
     <string name="oc_titulo">Hidden apps</string>
     <string name="oc_subtitulo">hidden ones come first</string>
     <string name="oc_nenhum">No hidden apps</string>
@@ -99,13 +99,13 @@
     <string name="vq_texto">Scan it with your phone to keep it or send it to someone with Sofaly.</string>
     <string name="vq_fechar">Close</string>
     <string name="pl_titulo">Plans</string>
-    <string name="pl_texto">Everything is free while sales are not open. Later, Pro and Ultra are bought on your phone.</string>
+    <string name="pl_texto">Everything is free for now.</string>
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Home screen, screensaver\n• Alarm, easy screen\n• Player and radios\n• 1 IPTV list\n• 3 themes and your own photo</string>
     <string name="pl_pro_itens">• Everything in Basic\n• Many IPTV lists, recording\n• Full web panel\n• Claude, routines, Home Assistant\n• All themes, cloud backup</string>
-    <string name="pl_ultra_itens">• Everything in Pro\n• Better weather (3 models)\n• Rich movie pages\n• Automatic subtitles\n• Up to 3 TVs</string>
+    <string name="pl_ultra_itens">• Everything in Pro\n• Better weather (3 models)\n• Care from afar\n• Automatic subtitles\n• Up to 3 TVs</string>
     <string name="pl_qr">Scan with your phone to see prices and buy.</string>
     <string name="pl_assinar">Subscribe</string>
     <string name="pl_assinar_preco">Subscribe · %1$s</string>

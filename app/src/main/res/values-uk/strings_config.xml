@@ -120,8 +120,8 @@
     <string name="cl_protetor">Заставка</string>
     <string name="cl_protetor_det">Час простою до запуску заставки</string>
     <string name="cl_desligar">Вимикати під час простою</string>
-    <string name="cl_desligar_det">Відео, що відтворюється, вважається використанням; попереджає за 60 с</string>
-    <string name="cl_visita_det">Приховує профіль, календар і застосунки, позначені нижче</string>
+    <string name="cl_desligar_det">Звук у будь-якому застосунку вважається використанням (до 3 год без натискання клавіш); попереджає за 60 с</string>
+    <string name="cl_visita_det">Приховує профіль, календар і застосунки, які ви оберете</string>
     <string name="cl_apps_visita">Застосунки, приховані в гостьовому режимі</string>
     <string name="cl_carregando_apps">Завантаження застосунків…</string>
     <string name="cl_vpn_nao_fixa">лаунчер не закріплює VPN</string>
@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">Поточний PIN</string>
     <string name="cl_entrar_celular">Увійти з телефона</string>
     <string name="cl_entrar_celular_det">Показує QR-код: телефон сканує його й відкриває панель без PIN</string>
-    <string name="cl_ligue_painel">спершу ввімкніть панель (рядок Панель, вище)</string>
+    <string name="cl_ligue_painel">спершу ввімкніть «Панель у браузері» (Налаштування › Віддалений доступ)</string>
     <string name="cl_pin_painel">PIN панелі</string>
     <string name="cl_ultimos">Нещодавні входи</string>
     <string name="cl_nenhum_ainda">поки немає</string>
@@ -167,7 +167,7 @@
     <string name="cl_escondido">прихований на телевізорі</string>
     <string name="cl_limpeza">Очищення попередньо встановлених застосунків</string>
     <string name="cl_nenhum_liberado">Ще жодного застосунку не очищено</string>
-    <string name="cl_nenhum_liberado_det">З\'являються лише застосунки, перевірені по одному на цьому телевізорі (див. Debloat.kt)</string>
+    <string name="cl_nenhum_liberado_det">З\'являються лише застосунки, перевірені по одному на цьому телевізорі</string>
     <string name="cl_ocultar_perde">приховування вимикає: %1$s</string>
     <string name="cl_nao_mudou">не вдалося змінити (немає Device Owner і сполученої власної оболонки?)</string>
     <string name="cl_sugestoes">Пропозиції для цього телевізора</string>
@@ -199,7 +199,7 @@
     <string name="cl_gravando">збереження…</string>
     <string name="cl_pin_definido">PIN задано</string>
     <string name="cl_cep">CEP – бразильський поштовий індекс (8 цифр)</string>
-    <string name="cl_numero_casa">Номер будинку (необов\'язково)</string>
+    <string name="cl_numero_casa">Номер будинку (необов\'язково, не змінює прогноз)</string>
     <string name="cl_ligado">увімк.</string>
     <string name="cl_desligado">вимк.</string>
     <string name="cl_db_talkback_perde">програма зчитування з екрана для незрячих</string>

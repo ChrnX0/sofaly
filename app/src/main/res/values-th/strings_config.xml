@@ -120,8 +120,8 @@
     <string name="cl_protetor">โปรแกรมรักษาหน้าจอ</string>
     <string name="cl_protetor_det">เวลาว่างก่อนเริ่มโปรแกรมรักษาหน้าจอ</string>
     <string name="cl_desligar">ปิดเมื่อไม่ได้ใช้งาน</string>
-    <string name="cl_desligar_det">วิดีโอที่กำลังเล่นนับเป็นการใช้งาน เตือน 60 วินาทีก่อน</string>
-    <string name="cl_visita_det">ซ่อนโปรไฟล์ ปฏิทิน และแอปที่เลือกไว้ด้านล่าง</string>
+    <string name="cl_desligar_det">เสียงที่เล่นในแอปใดก็ตามนับเป็นการใช้งาน (สูงสุด 3 ชม. โดยไม่กดปุ่ม) เตือน 60 วินาทีก่อน</string>
+    <string name="cl_visita_det">ซ่อนโปรไฟล์ ปฏิทิน และแอปที่คุณเลือก</string>
     <string name="cl_apps_visita">แอปที่ซ่อนในโหมดผู้เยี่ยมชม</string>
     <string name="cl_carregando_apps">กำลังโหลดแอป…</string>
     <string name="cl_vpn_nao_fixa">Launcher ไม่ได้ตรึง VPN</string>
@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">PIN ปัจจุบัน</string>
     <string name="cl_entrar_celular">ลงชื่อเข้าใช้จากโทรศัพท์</string>
     <string name="cl_entrar_celular_det">แสดงคิวอาร์โค้ด: โทรศัพท์สแกนแล้วเปิดแผงควบคุมได้โดยไม่ต้องใช้ PIN</string>
-    <string name="cl_ligue_painel">เปิดแผงควบคุมก่อน (แถวแผงควบคุม ด้านบน)</string>
+    <string name="cl_ligue_painel">เปิดแผงควบคุมในเบราว์เซอร์ก่อน (การตั้งค่า › การเข้าถึงระยะไกล)</string>
     <string name="cl_pin_painel">PIN ของแผงควบคุม</string>
     <string name="cl_ultimos">การเข้าถึงล่าสุด</string>
     <string name="cl_nenhum_ainda">ยังไม่มี</string>
@@ -167,7 +167,7 @@
     <string name="cl_escondido">ซ่อนบนทีวี</string>
     <string name="cl_limpeza">ล้างแอปที่ติดตั้งมาล่วงหน้า</string>
     <string name="cl_nenhum_liberado">ยังไม่ได้ล้างแอปใด</string>
-    <string name="cl_nenhum_liberado_det">แสดงเฉพาะแอปที่ทดสอบทีละแอปบนทีวีนี้ (ดู Debloat.kt)</string>
+    <string name="cl_nenhum_liberado_det">แสดงเฉพาะแอปที่ทดสอบทีละแอปบนทีวีนี้</string>
     <string name="cl_ocultar_perde">การซ่อนจะปิดใช้: %1$s</string>
     <string name="cl_nao_mudou">เปลี่ยนไม่ได้ (ไม่มี Device Owner และไม่มีเชลล์ในตัวที่จับคู่ไว้?)</string>
     <string name="cl_sugestoes">คำแนะนำสำหรับทีวีนี้</string>
@@ -199,7 +199,7 @@
     <string name="cl_gravando">กำลังบันทึก…</string>
     <string name="cl_pin_definido">ตั้ง PIN แล้ว</string>
     <string name="cl_cep">CEP – รหัสไปรษณีย์บราซิล (8 หลัก)</string>
-    <string name="cl_numero_casa">บ้านเลขที่ (ไม่บังคับ)</string>
+    <string name="cl_numero_casa">บ้านเลขที่ (ไม่บังคับ ไม่เปลี่ยนการพยากรณ์)</string>
     <string name="cl_ligado">เปิด</string>
     <string name="cl_desligado">ปิด</string>
     <string name="cl_db_talkback_perde">โปรแกรมอ่านหน้าจอสำหรับผู้พิการทางสายตา</string>

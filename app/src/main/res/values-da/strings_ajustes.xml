@@ -44,7 +44,7 @@
     <string name="cfg2_apps_visita_sub">disse forsvinder, mens gæstetilstand er slået til</string>
     <string name="cfg2_some_visita">skjult for gæster</string>
     <string name="cfg2_fica_visita">bliver</string>
-    <string name="cfg2_casa_det">Lys, stikkontakter og scener fra Google Home eller Home Assistant</string>
+    <string name="cfg2_casa_det">Lys, stikkontakter og scener fra Home Assistant</string>
     <string name="oc_titulo">Skjulte apps</string>
     <string name="oc_subtitulo">skjulte kommer først</string>
     <string name="oc_nenhum">Ingen skjulte apps</string>
@@ -99,13 +99,13 @@
     <string name="vq_texto">Scan den med din telefon for at gemme den eller sende den til nogen med Sofaly.</string>
     <string name="vq_fechar">Luk</string>
     <string name="pl_titulo">Abonnementer</string>
-    <string name="pl_texto">Alt er gratis, så længe salget ikke er åbnet. Senere købes Pro og Ultra på din telefon.</string>
+    <string name="pl_texto">Alt er gratis indtil videre.</string>
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Startskærm, pauseskærm\n• Alarm, nem skærm\n• Afspiller og radio\n• 1 IPTV-liste\n• 3 temaer og dit eget foto</string>
     <string name="pl_pro_itens">• Alt i Basic\n• Mange IPTV-lister, optagelse\n• Fuldt webpanel\n• Claude, rutiner, Home Assistant\n• Alle temaer, sikkerhedskopi i skyen</string>
-    <string name="pl_ultra_itens">• Alt i Pro\n• Bedre vejr (3 modeller)\n• Rige filmsider\n• Automatiske undertekster\n• Op til 3 tv</string>
+    <string name="pl_ultra_itens">• Alt i Pro\n• Bedre vejr (3 modeller)\n• Omsorg på afstand\n• Automatiske undertekster\n• Op til 3 tv</string>
     <string name="pl_qr">Scan med din telefon for at se priser og købe.</string>
     <string name="pl_assinar">Abonner</string>
     <string name="pl_assinar_preco">Abonner · %1$s</string>

@@ -40,7 +40,7 @@
     <string name="cfg2_apps_visita_sub">bunlar misafir modu açıkken kaybolur</string>
     <string name="cfg2_some_visita">misafirlerden gizli</string>
     <string name="cfg2_fica_visita">kalır</string>
-    <string name="cfg2_casa_det">Google Home veya Home Assistant’tan ışıklar, prizler ve sahneler</string>
+    <string name="cfg2_casa_det">Home Assistant’tan ışıklar, prizler ve sahneler</string>
     <string name="oc_titulo">Gizli uygulamalar</string>
     <string name="oc_subtitulo">gizliler önce gelir</string>
     <string name="oc_nenhum">Gizli uygulama yok</string>
@@ -93,13 +93,13 @@
     <string name="vq_texto">Saklamak veya Sofaly kullanan birine göndermek için telefonunuzla tarayın.</string>
     <string name="vq_fechar">Kapat</string>
     <string name="pl_titulo">Planlar</string>
-    <string name="pl_texto">Satışlar açılana kadar her şey ücretsiz. Daha sonra Pro ve Ultra telefondan satın alınır.</string>
+    <string name="pl_texto">Şimdilik her şey ücretsiz.</string>
     <string name="pl_basico">Temel</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Ana ekran, ekran koruyucu\n• Alarm, kolay ekran\n• Oynatıcı ve radyolar\n• 1 IPTV listesi\n• 3 tema ve kendi fotoğrafınız</string>
     <string name="pl_pro_itens">• Temel’deki her şey\n• Çok sayıda IPTV listesi, kayıt\n• Tam web paneli\n• Claude, rutinler, Home Assistant\n• Tüm temalar, bulut yedeği</string>
-    <string name="pl_ultra_itens">• Pro’daki her şey\n• Daha iyi hava durumu (3 model)\n• Zengin film sayfaları\n• Otomatik altyazılar\n• En fazla 3 TV</string>
+    <string name="pl_ultra_itens">• Pro’daki her şey\n• Daha iyi hava durumu (3 model)\n• Uzaktan ilgilen\n• Otomatik altyazılar\n• En fazla 3 TV</string>
     <string name="pl_qr">Fiyatları görmek ve satın almak için telefonunuzla tarayın.</string>
     <string name="pl_assinar">Abone ol</string>
     <string name="pl_assinar_preco">Abone ol · %1$s</string>

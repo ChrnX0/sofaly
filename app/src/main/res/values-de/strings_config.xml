@@ -120,8 +120,8 @@
     <string name="cl_protetor">Bildschirmschoner</string>
     <string name="cl_protetor_det">Leerlaufzeit, bevor der Bildschirmschoner startet</string>
     <string name="cl_desligar">Bei Nichtnutzung ausschalten</string>
-    <string name="cl_desligar_det">Ein laufendes Video zählt als Nutzung; warnt 60 s vorher</string>
-    <string name="cl_visita_det">Blendet Profil, Kalender und die unten markierten Apps aus</string>
+    <string name="cl_desligar_det">Ton, der in einer App läuft, zählt als Nutzung (bis zu 3 Std. ohne Tastendruck); warnt 60 s vorher</string>
+    <string name="cl_visita_det">Blendet Profil, Kalender und die Apps aus, die du auswählst</string>
     <string name="cl_apps_visita">Im Gastmodus ausgeblendete Apps</string>
     <string name="cl_carregando_apps">Apps werden geladen …</string>
     <string name="cl_vpn_nao_fixa">der Launcher legt kein VPN fest</string>
@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">Aktuelle PIN</string>
     <string name="cl_entrar_celular">Mit dem Handy anmelden</string>
     <string name="cl_entrar_celular_det">Zeigt einen QR-Code: das Handy scannt ihn und öffnet das Panel ohne PIN</string>
-    <string name="cl_ligue_painel">schalte zuerst das Panel ein (Zeile Panel, oben)</string>
+    <string name="cl_ligue_painel">schalte zuerst das Browser-Panel ein (Einstellungen › Fernzugriff)</string>
     <string name="cl_pin_painel">Panel-PIN</string>
     <string name="cl_ultimos">Letzte Zugriffe</string>
     <string name="cl_nenhum_ainda">noch keine</string>
@@ -167,7 +167,7 @@
     <string name="cl_escondido">auf dem Fernseher ausgeblendet</string>
     <string name="cl_limpeza">Aufräumen vorinstallierter Apps</string>
     <string name="cl_nenhum_liberado">Noch keine Apps freigegeben</string>
-    <string name="cl_nenhum_liberado_det">Nur einzeln auf diesem Fernseher getestete Apps erscheinen (siehe Debloat.kt)</string>
+    <string name="cl_nenhum_liberado_det">Nur einzeln auf diesem Fernseher getestete Apps erscheinen</string>
     <string name="cl_ocultar_perde">Ausblenden deaktiviert: %1$s</string>
     <string name="cl_nao_mudou">konnte nicht geändert werden (kein Device Owner und keine gekoppelte eigene Shell?)</string>
     <string name="cl_sugestoes">Vorschläge für diesen Fernseher</string>
@@ -199,7 +199,7 @@
     <string name="cl_gravando">wird gespeichert …</string>
     <string name="cl_pin_definido">PIN festgelegt</string>
     <string name="cl_cep">CEP – brasilianische Postleitzahl (8 Ziffern)</string>
-    <string name="cl_numero_casa">Hausnummer (optional)</string>
+    <string name="cl_numero_casa">Hausnummer (optional, ändert die Vorhersage nicht)</string>
     <string name="cl_ligado">an</string>
     <string name="cl_desligado">aus</string>
     <string name="cl_db_talkback_perde">der Bildschirmleser für blinde Menschen</string>
