@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.AccessibilityPage
 import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.TvOwner
 import android.Manifest
@@ -45,7 +46,7 @@ object Recursos {
             Recurso(ctx.getString(R.string.rec_seguras), tem(ctx, "android.permission.WRITE_SECURE_SETTINGS"),
                 ctx.getString(R.string.rec_seguras_sem), null),
             Recurso(ctx.getString(R.string.rec_teclas), TvAccessibility.on, ctx.getString(R.string.rec_teclas_sem),
-                Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)),
+                AccessibilityPage.intent(ctx)),   // já na linha do nosso serviço
         )
     }
 
