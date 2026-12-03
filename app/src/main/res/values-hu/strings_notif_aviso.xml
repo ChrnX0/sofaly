@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de ligar o ouvinte de notificações (Play): NotificacaoAvisoActivity. -->
+<resources>
+    <string name="notif_aviso_titulo">Engedi, hogy a Sofaly olvassa az értesítéseket?</string>
+    <string name="notif_aviso_texto">A Sofaly elolvashatja az alkalmazásaid értesítéseit (alkalmazás, cím és szöveg), hogy megjelenítse őket a képernyővédőn és a gyorspanelen, és láthatja, mit játszanak le más alkalmazások (cím és előadó) a „Most szól” részhez. Csak a tévé memóriájában maradnak: a Sofaly nem menti és sehova nem küldi őket. Bármikor kikapcsolhatod az Android beállításaiban, az Értesítéshozzáférésnél.</string>
+    <string name="notif_aviso_sim">Elfogadom</string>
+    <string name="notif_aviso_nao">Most nem</string>
+</resources>
