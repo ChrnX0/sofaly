@@ -2368,6 +2368,12 @@ traduzirPainelCom({T:{
 "Nenhum vídeo ainda.":"아직 동영상이 없습니다.",
 "esse vídeo não existe":"그 동영상은 없습니다",
 "Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"TV의 “TV가 홈 화면에 머물 때”가 “홈이 천천히 어두워짐”으로 설정되어 있어 사진과 동영상이 표시되지 않습니다. 보려면 설정 › 화면 및 전원에서 “화면 보호기”로 바꾸세요.",
+"transmitir":"전송",
+"parar transmissão":"전송 중지",
+"Procurando TVs…":"TV 검색 중…",
+"Nenhuma TV encontrada.":"TV를 찾을 수 없습니다.",
+"Escolha a TV.":"TV를 선택하세요.",
+"Transmissão parada.":"전송이 중지되었습니다.",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","앱 $1개를 제거할까요?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","앱 $1개를 숨길까요?"],
@@ -2618,4 +2624,5 @@ traduzirPainelCom({T:{
 ["^(.+) aberto na TV\\.$","$1을(를) TV에서 열었습니다."],
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","$1 $2 설치됨."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1은(는) 런처로 실행되어 런처의 데이터를 읽습니다."],
+["^Enviando\\ para\\ (.+?)…$","$1(으)로 보내는 중…"],
 ]});

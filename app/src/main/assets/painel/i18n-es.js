@@ -2368,6 +2368,12 @@ traduzirPainelCom({T:{
 "Nenhum vídeo ainda.":"Aún no hay vídeos.",
 "esse vídeo não existe":"ese vídeo no existe",
 "Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"En la TV, “Cuando la TV se queda en el inicio” está en “El inicio se oscurece”, que no muestra fotos ni videos. Para verlos, cámbialo a “Protector de pantalla” en Ajustes › Pantalla y energía.",
+"transmitir":"transmitir",
+"parar transmissão":"detener transmisión",
+"Procurando TVs…":"Buscando TVs…",
+"Nenhuma TV encontrada.":"No se encontró ninguna TV.",
+"Escolha a TV.":"Elige la TV.",
+"Transmissão parada.":"Transmisión detenida.",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","¿Desinstalar $1 app(s)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","¿Ocultar $1 app(s)?"],
@@ -2618,4 +2624,5 @@ traduzirPainelCom({T:{
 ["^(.+) aberto na TV\\.$","$1 abierto en la TV."],
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","$1 $2 instalado."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 se ejecutará como el launcher y leerá sus datos."],
+["^Enviando\\ para\\ (.+?)…$","Enviando a $1…"],
 ]});

@@ -2368,6 +2368,12 @@ traduzirPainelCom({T:{
 "Nenhum vídeo ainda.":"لا توجد فيديوهات بعد.",
 "esse vídeo não existe":"هذا الفيديو غير موجود",
 "Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"على التلفزيون، الخيار «عندما يبقى التلفاز على الشاشة الرئيسية» مضبوط على «الشاشة الرئيسية تخفت»، وهو لا يعرض الصور ولا الفيديوهات. لرؤيتها، اختر «شاشة التوقف» في الإعدادات › الشاشة والطاقة.",
+"transmitir":"بث",
+"parar transmissão":"إيقاف البث",
+"Procurando TVs…":"جارٍ البحث عن أجهزة التلفاز…",
+"Nenhuma TV encontrada.":"لم يُعثر على تلفاز.",
+"Escolha a TV.":"اختر التلفاز.",
+"Transmissão parada.":"توقف البث.",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","إلغاء تثبيت $1 تطبيق؟"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","إخفاء $1 تطبيق؟"],
@@ -2618,4 +2624,5 @@ traduzirPainelCom({T:{
 ["^(.+) aberto na TV\\.$","تم فتح $1 على التلفزيون."],
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","تم تثبيت $1 $2."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","سيعمل $1 كمشغّل الواجهة ويقرأ بياناته."],
+["^Enviando\\ para\\ (.+?)…$","جارٍ الإرسال إلى $1…"],
 ]});
