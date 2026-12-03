@@ -253,4 +253,6 @@
     <string name="cl_sono_branco">Rumore bianco</string>
     <string name="cl_sono_rosa">Rumore rosa</string>
     <string name="cl_sono_marrom">Rumore marrone</string>
+    <string name="fb_confirmar_apps">Premi di nuovo OK per mostrare di nuovo %1$d app. Sofaly resta la schermata iniziale.</string>
+    <string name="fb_confirmar_dns">Premi di nuovo OK per ripristinare il DNS. Sofaly resta la schermata iniziale.</string>
 </resources>

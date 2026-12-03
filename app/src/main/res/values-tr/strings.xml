@@ -665,7 +665,7 @@
     <string name="fp_ok">Tamam: %1$s fotoğrafı artık profil düğmesinde.</string>
     <string name="fp_sem_foto">%1$s olarak oturum açıldı ama fotoğraf kaydedilemedi. Yeniden deneyin veya web panelinden bir fotoğraf gönderin (Ekran koruyucu fotoğrafları sekmesi).</string>
     <string name="fp_falha">Olmadı: %1$s</string>
-    <string name="fp_sem_google">Google oturumu bu TV’de henüz ayarlanmadı.\n\nProfil düğmesine fotoğraf koymanın iki yolu:\n• Web paneli > Ekran koruyucu fotoğrafları sekmesi > TV profilleri: telefonunuzdan herhangi bir resim seçin.\n• Google oturumunu ayarlayın (web paneli > Claude sekmesi) ve hesabın fotoğrafını almak için buraya dönün.</string>
+    <string name="fp_sem_google">Google oturumu bu TV’de henüz ayarlanmadı.\n\nProfil düğmesine fotoğraf koymanın iki yolu:\n• Web paneli › Ayarlar › TV ve filmler › TV profilleri: telefonunuzdan herhangi bir resim seçin.\n• Google oturumunu ayarlayın (web paneli › Ayarlar › Uzaktan erişim › Google hesabıyla giriş) ve hesabın fotoğrafını almak için buraya dönün.</string>
     <string name="vod_capitulo_n">Bölüm %1$d</string>
     <string name="vod_capitulos_titulo">Bölümler</string>
     <string name="vod_capitulos_opcao">Bölümler (%1$d)</string>

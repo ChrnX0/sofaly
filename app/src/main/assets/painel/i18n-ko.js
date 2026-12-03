@@ -1,5 +1,11 @@
 // Painel em ko (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"알람",
+"Casa":"집",
+"Clima":"날씨",
+"Painel rápido":"빠른 패널",
+"Ajuda":"도움말",
+"Navegador":"브라우저",
 "Backup noturno ligado.":"야간 백업 켜짐.",
 "Backup noturno desligado.":"야간 백업 꺼짐.",
 "Filtro salvo.":"필터를 저장했습니다.",

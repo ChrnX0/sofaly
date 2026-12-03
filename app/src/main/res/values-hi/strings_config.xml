@@ -253,4 +253,6 @@
     <string name="cl_sono_branco">व्हाइट नॉइज़</string>
     <string name="cl_sono_rosa">पिंक नॉइज़</string>
     <string name="cl_sono_marrom">ब्राउन नॉइज़</string>
+    <string name="fb_confirmar_apps">%1$d ऐप वापस दिखाने के लिए फिर से OK दबाएँ। Sofaly होम स्क्रीन बना रहेगा।</string>
+    <string name="fb_confirmar_dns">DNS लौटाने के लिए फिर से OK दबाएँ। Sofaly होम स्क्रीन बना रहेगा।</string>
 </resources>

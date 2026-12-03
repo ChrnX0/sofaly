@@ -25,7 +25,7 @@
     <string name="extras_VER_TELA">ให้ Claude เห็นหน้าจอ (MCP ver_tela ทีวีจะแสดงประกาศ)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">บ้าน</string>
-    <string name="casa_sem_config">ตั้งค่า Home Assistant ในแผงควบคุมบนโทรศัพท์: แท็บ Extras การ์ดบ้าน</string>
+    <string name="casa_sem_config">ตั้งค่า Home Assistant ในแผงควบคุมบนโทรศัพท์: การตั้งค่า › บ้านอัจฉริยะ, การ์ดบ้าน (Home Assistant)</string>
     <string name="casa_carregando">กำลังโหลดอุปกรณ์…</string>
     <string name="casa_vazio">ไม่มีไฟ ปลั๊ก หรือฉากใน Home Assistant</string>
     <string name="casa_google_home">Google Home</string>

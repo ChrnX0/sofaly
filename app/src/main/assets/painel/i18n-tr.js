@@ -1,5 +1,11 @@
 // Painel em tr (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"Çalar saat",
+"Casa":"Ev",
+"Clima":"Hava durumu",
+"Painel rápido":"Hızlı panel",
+"Ajuda":"Yardım",
+"Navegador":"Tarayıcı",
 "Backup noturno ligado.":"Gece yedeklemesi açık.",
 "Backup noturno desligado.":"Gece yedeklemesi kapalı.",
 "Filtro salvo.":"Filtre kaydedildi.",

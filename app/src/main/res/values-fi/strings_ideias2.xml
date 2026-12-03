@@ -25,7 +25,7 @@
     <string name="extras_VER_TELA">Anna Clauden nähdä näyttö (MCP ver_tela; TV näyttää ilmoituksen)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">Koti</string>
-    <string name="casa_sem_config">Määritä Home Assistant puhelinpaneelissa: Extras-välilehti, Koti-kortti.</string>
+    <string name="casa_sem_config">Määritä Home Assistant puhelinpaneelissa: Asetukset › Koti ja automaatiot, kortti Koti (Home Assistant).</string>
     <string name="casa_carregando">Ladataan laitteita…</string>
     <string name="casa_vazio">Home Assistantissa ei ole valoja, pistorasioita tai tilanteita.</string>
     <string name="casa_google_home">Google Home</string>

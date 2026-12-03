@@ -1,5 +1,11 @@
 // Painel em th (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"นาฬิกาปลุก",
+"Casa":"บ้าน",
+"Clima":"สภาพอากาศ",
+"Painel rápido":"แผงด่วน",
+"Ajuda":"ช่วยเหลือ",
+"Navegador":"เบราว์เซอร์",
 "Backup noturno ligado.":"สำรองข้อมูลตอนกลางคืนเปิดอยู่",
 "Backup noturno desligado.":"สำรองข้อมูลตอนกลางคืนปิดอยู่",
 "Filtro salvo.":"บันทึกตัวกรองแล้ว",

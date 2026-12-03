@@ -253,4 +253,6 @@
     <string name="cl_sono_branco">Білий шум</string>
     <string name="cl_sono_rosa">Рожевий шум</string>
     <string name="cl_sono_marrom">Коричневий шум</string>
+    <string name="fb_confirmar_apps">Натисніть OK ще раз, щоб знову показати %1$d застосунків. Sofaly лишається головним екраном.</string>
+    <string name="fb_confirmar_dns">Натисніть OK ще раз, щоб повернути DNS. Sofaly лишається головним екраном.</string>
 </resources>

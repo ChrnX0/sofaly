@@ -25,7 +25,7 @@
     <string name="dormir_voltar_padrao">إعادة هذا اليوم إلى الافتراضي</string>
     <string name="extras_VER_TELA">السماح لـClaude برؤية الشاشة (MCP ver_tela؛ يعرض التلفزيون تنبيهًا)</string>
     <string name="casa_titulo">المنزل</string>
-    <string name="casa_sem_config">أعدّ Home Assistant في لوحة الهاتف: تبويب الإضافات، بطاقة المنزل.</string>
+    <string name="casa_sem_config">أعدّ Home Assistant في لوحة الهاتف: الإعدادات › المنزل والأتمتة، بطاقة المنزل (Home Assistant).</string>
     <string name="casa_carregando">جارٍ تحميل الأجهزة…</string>
     <string name="casa_vazio">لا أضواء أو مقابس أو مشاهد في Home Assistant.</string>
     <string name="casa_google_home">Google Home</string>

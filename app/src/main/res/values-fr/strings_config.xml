@@ -253,4 +253,6 @@
     <string name="cl_sono_branco">Bruit blanc</string>
     <string name="cl_sono_rosa">Bruit rose</string>
     <string name="cl_sono_marrom">Bruit brun</string>
+    <string name="fb_confirmar_apps">Appuyez de nouveau sur OK pour réafficher %1$d apps. Sofaly reste l’écran d’accueil.</string>
+    <string name="fb_confirmar_dns">Appuyez de nouveau sur OK pour remettre le DNS. Sofaly reste l’écran d’accueil.</string>
 </resources>

@@ -43,7 +43,7 @@
     <string name="jogos_loja_tudo">Οι προτεινόμενες εφαρμογές είναι ήδη σε αυτή την τηλεόραση.</string>
     <string name="jogos_loja_explica">Ανοίγει τη σελίδα της εφαρμογής στο Play Store. Αν το Play Store λέει ότι δεν τρέχει σε αυτή την τηλεόραση, είναι όριο της εφαρμογής.</string>
     <string name="jogos_sem_loja">Το Play Store δεν άνοιξε.</string>
-    <string name="jogos_pc_sem_mac">Για να ξυπνήσει το PC, αποθηκεύστε τη διεύθυνση MAC του στον πίνακα web: Extras, Ξύπνημα υπολογιστή. Το PC χρειάζεται επίσης ενεργό Wake-on-LAN και, συνήθως, καλώδιο δικτύου.</string>
+    <string name="jogos_pc_sem_mac">Για να ξυπνήσει το PC, αποθηκεύστε τη διεύθυνση MAC του στον πίνακα web: Ρυθμίσεις › Σπίτι και αυτοματισμοί, κάρτα Αφύπνιση υπολογιστή. Το PC χρειάζεται επίσης ενεργό Wake-on-LAN και, συνήθως, καλώδιο δικτύου.</string>
     <string name="jogos_pc_sem_app">Για παιχνίδι στο PC, εγκαταστήστε Moonlight ή Steam Link στην τηλεόραση.</string>
     <string name="jogos_pc_qual_app">Ποια εφαρμογή παίζει στο PC;</string>
     <string name="jogos_pc_acordando">Ξύπνημα του PC… %1$d δ.</string>

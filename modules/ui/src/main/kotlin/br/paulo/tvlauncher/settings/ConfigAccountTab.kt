@@ -216,6 +216,13 @@ internal fun ConfigLauncherActivity.pedirContaLegenda(erro: String? = null, aoGr
         .show()
 }
 
+/**
+ * Título de uma conta sem nome: só o servidor (host), nunca o link inteiro. O endereço de uma lista M3U ou de uma conta
+ * Xtream pode trazer usuário e senha no caminho ou na consulta (http://host/U/P/123): isso é segredo e não vai para a tela.
+ */
+internal fun servidorDaConta(endereco: String): String? =
+    runCatching { java.net.URI(endereco.trim()).host }.getOrNull()?.takeIf { it.isNotBlank() }
+
 internal fun ConfigLauncherActivity.contasNoTopo(c: LinearLayout, fontes: List<FonteTv>) {
     if (fontes.isEmpty()) {
         c.addView(cartao().apply {
@@ -227,7 +234,7 @@ internal fun ConfigLauncherActivity.contasNoTopo(c: LinearLayout, fontes: List<F
         })
     }
     for (f in fontes) {
-        secao(c, f.nome.ifEmpty { getString(R.string.cl_aba_conta) })
+        secao(c, f.nome.ifEmpty { servidorDaConta(f.endereco) ?: getString(R.string.cl_aba_conta) })
         val cartao = cartao().apply {
             // Focável (sem clique) só para o ▲ conseguir voltar até ele: senão o quadro sumia acima da tela.
             isFocusable = true

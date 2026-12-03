@@ -1,5 +1,11 @@
 // Painel em hi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"अलार्म",
+"Casa":"घर",
+"Clima":"मौसम",
+"Painel rápido":"क्विक पैनल",
+"Ajuda":"सहायता",
+"Navegador":"ब्राउज़र",
 "Backup noturno ligado.":"रात का बैकअप चालू।",
 "Backup noturno desligado.":"रात का बैकअप बंद।",
 "Filtro salvo.":"फ़िल्टर सहेजा गया।",

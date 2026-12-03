@@ -25,7 +25,7 @@
     <string name="dormir_voltar_padrao">Przywróć domyślne dla tego dnia</string>
     <string name="extras_VER_TELA">Pozwól Claude widzieć ekran (MCP ver_tela; telewizor pokazuje komunikat)</string>
     <string name="casa_titulo">Dom</string>
-    <string name="casa_sem_config">Skonfiguruj Home Assistant w panelu na telefonie: zakładka Dodatki, karta Dom.</string>
+    <string name="casa_sem_config">Skonfiguruj Home Assistant w panelu na telefonie: Ustawienia › Dom i automatyzacje, karta Dom (Home Assistant).</string>
     <string name="casa_carregando">Ładowanie urządzeń…</string>
     <string name="casa_vazio">Brak świateł, gniazdek i scen w Home Assistant.</string>
     <string name="casa_google_home">Google Home</string>

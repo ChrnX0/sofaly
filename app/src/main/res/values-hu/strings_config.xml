@@ -253,4 +253,6 @@
     <string name="cl_sono_branco">Fehér zaj</string>
     <string name="cl_sono_rosa">Rózsaszín zaj</string>
     <string name="cl_sono_marrom">Barna zaj</string>
+    <string name="fb_confirmar_apps">Nyomja meg újra az OK-t, hogy %1$d alkalmazás újra megjelenjen. A Sofaly marad a kezdőképernyő.</string>
+    <string name="fb_confirmar_dns">Nyomja meg újra az OK-t, hogy a DNS visszaálljon. A Sofaly marad a kezdőképernyő.</string>
 </resources>

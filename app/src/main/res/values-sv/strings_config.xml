@@ -253,4 +253,6 @@
     <string name="cl_sono_branco">Vitt brus</string>
     <string name="cl_sono_rosa">Rosa brus</string>
     <string name="cl_sono_marrom">Brunt brus</string>
+    <string name="fb_confirmar_apps">Tryck på OK igen för att visa %1$d appar igen. Sofaly förblir startskärm.</string>
+    <string name="fb_confirmar_dns">Tryck på OK igen för att återställa DNS. Sofaly förblir startskärm.</string>
 </resources>

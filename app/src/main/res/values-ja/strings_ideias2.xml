@@ -25,7 +25,7 @@
     <string name="dormir_voltar_padrao">この曜日を標準に戻す</string>
     <string name="extras_VER_TELA">Claude に画面を見せる（MCP ver_tela、TV にお知らせが表示されます）</string>
     <string name="casa_titulo">ホーム</string>
-    <string name="casa_sem_config">スマートフォンのパネルで Home Assistant を設定してください: 追加機能タブ、ホームカード。</string>
+    <string name="casa_sem_config">スマートフォンのパネルで Home Assistant を設定してください: 設定 › ホームと自動化、家(Home Assistant)カード。</string>
     <string name="casa_carregando">デバイスを読み込み中…</string>
     <string name="casa_vazio">Home Assistant に照明、プラグ、シーンがありません。</string>
     <string name="casa_google_home">Google Home</string>

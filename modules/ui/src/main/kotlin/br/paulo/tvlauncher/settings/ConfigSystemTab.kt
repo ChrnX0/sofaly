@@ -388,7 +388,11 @@ internal fun ConfigLauncherActivity.abaAvancado(c: LinearLayout) {
         linhaAntes = linha(getString(R.string.fb_titulo), getString(R.string.fb_conferindo), seta = true) {
             val p = plano ?: return@linha
             if (p.vazio) return@linha
-            if (!confirmar) { confirmar = true; linhaAntes.detalhe(getString(R.string.fb_confirmar, p.mostrar.size)); return@linha }
+            if (!confirmar) { confirmar = true; linhaAntes.detalhe(when {   // diz só o que vai acontecer: apps, DNS ou os dois
+                    p.mostrar.isEmpty() -> getString(R.string.fb_confirmar_dns)
+                    !p.dnsMudou -> getString(R.string.fb_confirmar_apps, p.mostrar.size)
+                    else -> getString(R.string.fb_confirmar, p.mostrar.size)
+                }); return@linha }
             confirmar = false
             linhaAntes.detalhe(getString(R.string.fb_restaurando))
             val app = applicationContext

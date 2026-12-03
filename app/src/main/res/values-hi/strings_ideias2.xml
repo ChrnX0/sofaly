@@ -25,7 +25,7 @@
     <string name="dormir_voltar_padrao">इस दिन को डिफ़ॉल्ट पर लौटाएँ</string>
     <string name="extras_VER_TELA">Claude को स्क्रीन देखने दें (MCP ver_tela; TV सूचना दिखाता है)</string>
     <string name="casa_titulo">घर</string>
-    <string name="casa_sem_config">फ़ोन पैनल में Home Assistant सेट करें: एक्स्ट्रा टैब, घर कार्ड।</string>
+    <string name="casa_sem_config">फ़ोन पैनल में Home Assistant सेट करें: सेटिंग्स › घर और ऑटोमेशन, घर (Home Assistant) कार्ड।</string>
     <string name="casa_carregando">डिवाइस लोड हो रहे हैं…</string>
     <string name="casa_vazio">Home Assistant में कोई लाइट, प्लग या सीन नहीं।</string>
     <string name="casa_google_home">Google Home</string>

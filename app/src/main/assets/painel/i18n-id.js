@@ -1,5 +1,11 @@
 // Painel em id (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"Alarm",
+"Casa":"Rumah",
+"Clima":"Cuaca",
+"Painel rápido":"Panel cepat",
+"Ajuda":"Bantuan",
+"Navegador":"Peramban",
 "Backup noturno ligado.":"Cadangan malam aktif.",
 "Backup noturno desligado.":"Cadangan malam nonaktif.",
 "Filtro salvo.":"Filter disimpan.",

@@ -1,5 +1,11 @@
 // Painel em ar (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"المنبّه",
+"Casa":"المنزل",
+"Clima":"الطقس",
+"Painel rápido":"اللوحة السريعة",
+"Ajuda":"المساعدة",
+"Navegador":"المتصفح",
 "Backup noturno ligado.":"النسخ الاحتياطي الليلي مفعّل.",
 "Backup noturno desligado.":"النسخ الاحتياطي الليلي متوقف.",
 "Filtro salvo.":"تم حفظ الفلتر.",

@@ -253,4 +253,6 @@
     <string name="cl_sono_branco">Weißes Rauschen</string>
     <string name="cl_sono_rosa">Rosa Rauschen</string>
     <string name="cl_sono_marrom">Braunes Rauschen</string>
+    <string name="fb_confirmar_apps">Drücke noch einmal OK, um %1$d Apps wieder anzuzeigen. Sofaly bleibt der Startbildschirm.</string>
+    <string name="fb_confirmar_dns">Drücke noch einmal OK, um das DNS zurückzusetzen. Sofaly bleibt der Startbildschirm.</string>
 </resources>

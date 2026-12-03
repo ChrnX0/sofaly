@@ -253,4 +253,6 @@
     <string name="cl_sono_branco">白噪声</string>
     <string name="cl_sono_rosa">粉红噪声</string>
     <string name="cl_sono_marrom">棕色噪声</string>
+    <string name="fb_confirmar_apps">再按一次 OK，重新显示 %1$d 个应用。Sofaly 仍作为主屏幕。</string>
+    <string name="fb_confirmar_dns">再按一次 OK，恢复 DNS。Sofaly 仍作为主屏幕。</string>
 </resources>

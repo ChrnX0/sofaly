@@ -25,7 +25,7 @@
     <string name="extras_VER_TELA">Cho Claude xem màn hình (MCP ver_tela; TV hiện thông báo)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">Nhà</string>
-    <string name="casa_sem_config">Thiết lập Home Assistant trong bảng điều khiển trên điện thoại: thẻ Extras, thẻ Nhà.</string>
+    <string name="casa_sem_config">Thiết lập Home Assistant trong bảng điều khiển trên điện thoại: Cài đặt › Nhà và tự động hóa, thẻ Nhà (Home Assistant).</string>
     <string name="casa_carregando">Đang tải thiết bị…</string>
     <string name="casa_vazio">Không có đèn, ổ cắm hay cảnh nào trong Home Assistant.</string>
     <string name="casa_google_home">Google Home</string>

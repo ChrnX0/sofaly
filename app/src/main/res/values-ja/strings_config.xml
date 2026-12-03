@@ -253,4 +253,6 @@
     <string name="cl_sono_branco">ホワイトノイズ</string>
     <string name="cl_sono_rosa">ピンクノイズ</string>
     <string name="cl_sono_marrom">ブラウンノイズ</string>
+    <string name="fb_confirmar_apps">もう一度 OK を押すと %1$d 個のアプリを再表示します。Sofaly はホーム画面のままです。</string>
+    <string name="fb_confirmar_dns">もう一度 OK を押すと DNS を元に戻します。Sofaly はホーム画面のままです。</string>
 </resources>

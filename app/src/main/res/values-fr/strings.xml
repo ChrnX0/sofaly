@@ -665,7 +665,7 @@
     <string name="fp_ok">C’est fait : la photo de %1$s est maintenant sur le bouton du profil.</string>
     <string name="fp_sem_foto">Connecté en tant que %1$s, mais la photo n’a pas pu être enregistrée. Réessayez, ou envoyez une photo depuis le panneau web (onglet Photos de l’économiseur).</string>
     <string name="fp_falha">Ça n’a pas marché : %1$s</string>
-    <string name="fp_sem_google">La connexion Google n’est pas encore configurée sur cette TV.\n\nDeux façons de mettre une photo sur le bouton du profil :\n• Panneau web > onglet Photos de l’économiseur > Profils de la TV : choisissez n’importe quelle image de votre téléphone.\n• Configurez la connexion Google (panneau web > onglet Claude) et revenez ici pour récupérer la photo du compte.</string>
+    <string name="fp_sem_google">La connexion Google n’est pas encore configurée sur cette TV.\n\nDeux façons de mettre une photo sur le bouton du profil :\n• Panneau web › Paramètres › TV et films › Profils de la TV : choisissez n’importe quelle image de votre téléphone.\n• Configurez la connexion Google (panneau web › Paramètres › Accès à distance › Connexion avec un compte Google) et revenez ici pour récupérer la photo du compte.</string>
     <string name="vod_capitulo_n">Chapitre %1$d</string>
     <string name="vod_capitulos_titulo">Chapitres</string>
     <string name="vod_capitulos_opcao">Chapitres (%1$d)</string>

@@ -1,5 +1,11 @@
 // Painel em vi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"Báo thức",
+"Casa":"Nhà",
+"Clima":"Thời tiết",
+"Painel rápido":"Bảng nhanh",
+"Ajuda":"Trợ giúp",
+"Navegador":"Trình duyệt",
 "Backup noturno ligado.":"Sao lưu ban đêm bật.",
 "Backup noturno desligado.":"Sao lưu ban đêm tắt.",
 "Filtro salvo.":"Đã lưu bộ lọc.",

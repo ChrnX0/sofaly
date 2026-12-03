@@ -43,7 +43,7 @@
     <string name="jogos_loja_tudo">Các ứng dụng gợi ý đã có trên TV này.</string>
     <string name="jogos_loja_explica">Mở trang ứng dụng trên Play Store. Nếu Play Store báo không chạy được trên TV này, đó là giới hạn của ứng dụng.</string>
     <string name="jogos_sem_loja">Play Store không mở được.</string>
-    <string name="jogos_pc_sem_mac">Để đánh thức PC, hãy lưu địa chỉ MAC của nó trong bảng điều khiển web: Extras, Đánh thức máy tính. PC cũng cần bật Wake-on-LAN và thường cần cáp mạng.</string>
+    <string name="jogos_pc_sem_mac">Để đánh thức PC, hãy lưu địa chỉ MAC của nó trong bảng điều khiển web: Cài đặt › Nhà và tự động hóa, thẻ Đánh thức máy tính. PC cũng cần bật Wake-on-LAN và thường cần cáp mạng.</string>
     <string name="jogos_pc_sem_app">Để chơi trên PC, hãy cài Moonlight hoặc Steam Link trên TV.</string>
     <string name="jogos_pc_qual_app">Ứng dụng nào để chơi trên PC?</string>
     <string name="jogos_pc_acordando">Đang đánh thức PC… %1$d giây</string>

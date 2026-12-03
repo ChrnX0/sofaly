@@ -1,5 +1,11 @@
 // Painel em fi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"Herätyskello",
+"Casa":"Koti",
+"Clima":"Sää",
+"Painel rápido":"Pikapaneeli",
+"Ajuda":"Ohje",
+"Navegador":"Selain",
 "Backup noturno ligado.":"Yövarmuuskopio päällä.",
 "Backup noturno desligado.":"Yövarmuuskopio pois.",
 "Filtro salvo.":"Suodatin tallennettu.",

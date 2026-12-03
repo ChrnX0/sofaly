@@ -253,4 +253,6 @@
     <string name="cl_sono_branco">Ruído branco</string>
     <string name="cl_sono_rosa">Ruído rosa</string>
     <string name="cl_sono_marrom">Ruído castanho</string>
+    <string name="fb_confirmar_apps">Prima OK outra vez para mostrar de novo %1$d apps. A Sofaly continua como ecrã inicial.</string>
+    <string name="fb_confirmar_dns">Prima OK outra vez para repor o DNS. A Sofaly continua como ecrã inicial.</string>
 </resources>

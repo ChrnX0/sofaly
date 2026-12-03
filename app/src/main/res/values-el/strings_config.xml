@@ -253,4 +253,6 @@
     <string name="cl_sono_branco">Λευκός θόρυβος</string>
     <string name="cl_sono_rosa">Ροζ θόρυβος</string>
     <string name="cl_sono_marrom">Καφέ θόρυβος</string>
+    <string name="fb_confirmar_apps">Πατήστε ξανά OK για να εμφανιστούν ξανά %1$d εφαρμογές. Το Sofaly μένει ως αρχική οθόνη.</string>
+    <string name="fb_confirmar_dns">Πατήστε ξανά OK για να επιστρέψει το DNS. Το Sofaly μένει ως αρχική οθόνη.</string>
 </resources>

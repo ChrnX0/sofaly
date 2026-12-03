@@ -34,7 +34,7 @@
     <string name="jogos_loja_tudo">おすすめのアプリはすでにこの TV にあります。</string>
     <string name="jogos_loja_explica">Play ストアでアプリのページを開きます。Play ストアでこの TV に非対応と表示される場合は、アプリ側の制限です。</string>
     <string name="jogos_sem_loja">Play ストアが開きませんでした。</string>
-    <string name="jogos_pc_sem_mac">PC を起動するには、ウェブパネルの 追加機能 › パソコンを起動 で MAC アドレスを保存してください。PC 側でも Wake-on-LAN をオンにする必要があり、通常は LAN ケーブルも必要です。</string>
+    <string name="jogos_pc_sem_mac">PC を起動するには、ウェブパネルの 設定 › ホームと自動化 › パソコンを起動 カードで MAC アドレスを保存してください。PC 側でも Wake-on-LAN をオンにする必要があり、通常は LAN ケーブルも必要です。</string>
     <string name="jogos_pc_sem_app">PC でプレイするには、TV に Moonlight か Steam Link をインストールしてください。</string>
     <string name="jogos_pc_qual_app">PC でプレイするアプリは？</string>
     <string name="jogos_pc_acordando">PC を起動中… %1$d 秒</string>

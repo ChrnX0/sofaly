@@ -665,7 +665,7 @@
     <string name="fp_ok">Fatto: la foto di %1$s è ora sul pulsante del profilo.</string>
     <string name="fp_sem_foto">Accesso effettuato come %1$s, ma non è stato possibile salvare la foto. Riprova, o invia una foto dal pannello web (scheda Foto del salvaschermo).</string>
     <string name="fp_falha">Non ha funzionato: %1$s</string>
-    <string name="fp_sem_google">L’accesso Google non è ancora configurato su questa TV.\n\nDue modi per mettere una foto sul pulsante del profilo:\n• Pannello web > scheda Foto del salvaschermo > Profili della TV: scegli un’immagine qualsiasi dal telefono.\n• Configura l’accesso Google (pannello web > scheda Claude) e torna qui a prendere la foto dell’account.</string>
+    <string name="fp_sem_google">L’accesso Google non è ancora configurato su questa TV.\n\nDue modi per mettere una foto sul pulsante del profilo:\n• Pannello web › Impostazioni › TV e film › Profili della TV: scegli un’immagine qualsiasi dal telefono.\n• Configura l’accesso Google (pannello web › Impostazioni › Accesso remoto › Accesso con account Google) e torna qui a prendere la foto dell’account.</string>
     <string name="vod_capitulo_n">Capitolo %1$d</string>
     <string name="vod_capitulos_titulo">Capitoli</string>
     <string name="vod_capitulos_opcao">Capitoli (%1$d)</string>
