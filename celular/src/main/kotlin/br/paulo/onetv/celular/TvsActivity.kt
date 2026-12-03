@@ -89,7 +89,8 @@ class TvsActivity : Activity() {
                 { abrir(tv) }, { esquecer(tv) }))
         }
         // Duas TVs (de casas diferentes) que este celular já alcança pela internet: liga uma à outra para o Assistir junto.
-        val comRelay = salvas.filter { RelayCelular.tv(this, it) != null }
+        // Uma por id do relay: a mesma TV salva duas vezes não conta como duas (levaria a um "confira a internet" falso).
+        val comRelay = salvas.filter { RelayCelular.tv(this, it) != null }.distinctBy { RelayCelular.tv(this, it)?.id }
         if (comRelay.size >= 2) lista.addView(Visual.botao(this, getString(R.string.cel_juntar_tvs), primario = false) { juntarTvs(comRelay) },
             LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8); bottomMargin = dp(10) })
         // Pelo id anunciado, não só pelo IP: o IP de casa se repete entre casas (caça 02/12/2026, Pareamento.jaSalva).
@@ -121,20 +122,21 @@ class TvsActivity : Activity() {
     /** Escolhe 2 TVs e manda a cada uma a chave da outra (cifrado, pelo api.sofaly.tv). */
     private fun juntarTvs(tvs: List<Pareamento.Tv>) {
         val marcadas = BooleanArray(tvs.size)
+        val rotulos = RelayCelular.joinLabels(tvs) { nomeDaCasa(it) }
         AlertDialog.Builder(this).setTitle(R.string.cel_juntar_tvs)
-            .setMultiChoiceItems(tvs.map { it.nome.ifEmpty { it.ip } }.toTypedArray(), marcadas) { _, i, v -> marcadas[i] = v }
+            .setMultiChoiceItems(rotulos.toTypedArray(), marcadas) { _, i, v -> marcadas[i] = v }
             .setPositiveButton(R.string.cel_juntar_ligar) { _, _ ->
-                val escolha = tvs.filterIndexed { i, _ -> marcadas[i] }
+                val escolha = tvs.indices.filter { marcadas[it] }
                 if (escolha.size != 2) { avisar(getString(R.string.cel_juntar_duas)); return@setPositiveButton }
-                val (a, b) = escolha
+                val a = tvs[escolha[0]]; val b = tvs[escolha[1]]
+                val nomeA = rotulos[escolha[0]]; val nomeB = rotulos[escolha[1]]
                 val app = applicationContext
                 Thread {
                     val ra = RelayCelular.tv(app, a); val rb = RelayCelular.tv(app, b)
-                    val m = if (ra != null && rb != null) RelayCelular.apresentar(ra, a.nome, rb, b.nome, System.currentTimeMillis()) else null
+                    val m = if (ra != null && rb != null) RelayCelular.apresentar(ra, nomeA, rb, nomeB, System.currentTimeMillis()) else null
                     val ok = m != null && RelayCelular.enviar(app, a, m.first) && RelayCelular.enviar(app, b, m.second)
                     runOnUiThread {
-                        if (!isDestroyed) avisar(getString(if (ok) R.string.cel_juntar_pronto else R.string.cel_juntar_falhou,
-                            a.nome.ifEmpty { a.ip }, b.nome.ifEmpty { b.ip }))
+                        if (!isDestroyed) avisar(getString(if (ok) R.string.cel_juntar_pronto else R.string.cel_juntar_falhou, nomeA, nomeB))
                     }
                 }.start()
             }
