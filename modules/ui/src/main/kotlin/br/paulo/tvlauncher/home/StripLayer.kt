@@ -122,6 +122,16 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     private val linhaAnimando = false   // (25/11/2026) a linha não anda mais inteira: o ícone voa e os textos entram
     /** Quanto movimento a HOME pode ter agora (a [HomeCruz] passa antes de cada desenho; PARADO sem animações). */
     var nivel: MovimentoAdaptativo.Nivel = MovimentoAdaptativo.Nivel.COMPLETO
+        set(v) {
+            if (field == v) return
+            val estavaParado = field == MovimentoAdaptativo.Nivel.PARADO
+            field = v
+            // O estado que anda agendava a próxima rolagem só quando o texto mudava ou a barra voltava à tela: quem saía de
+            // PARADO (juiz dos quadros que rebaixou e o nível que voltou, animações religadas) ficava com o texto parado até
+            // o próximo tique. Agora a mudança de nível rearma ou desarma a rolagem na hora.
+            if (v == MovimentoAdaptativo.Nivel.PARADO) pararRolagem()
+            else if (estavaParado && isShown) rolar()
+        }
     /** O último desenho, para refazer no lugar quando a tela muda de tamanho (antes de medir vale 960 x 540). */
     private var ultimo: (() -> Unit)? = null
 
@@ -589,6 +599,9 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     private fun pararRolagem() {
         removeCallbacks(tarefaRolar); removeCallbacks(tarefaVoltar)
         rolagem?.cancel(); rolagem = null
+        // O desaparece/aparece da volta ao começo tem ação final que agenda a próxima rolagem: cancelar também, senão ela
+        // chega depois de uma parada e de um rearme e põe dois animadores a andar o mesmo texto.
+        desc.animate().cancel(); desc.alpha = 1f
         desc.scrollTo(0, 0)
     }
 
@@ -608,7 +621,8 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
 
     private fun andarTexto() {
         val sobra = sobraDoTexto()
-        if (sobra <= dpi(2f) || !isShown) return
+        if (sobra <= dpi(2f) || !isShown || semAnimacao() || nivel == MovimentoAdaptativo.Nivel.PARADO) return
+        rolagem?.cancel()
         val ms = maxOf(1500L, (sobra / dm.density / ROLA_DP_S * 1000f).toLong())
         rolagem = android.animation.ValueAnimator.ofInt(0, sobra).apply {
             duration = ms

@@ -267,12 +267,6 @@ class HomeEventosLeitorTest {
         var diag = ""
         while (tentativas < 3 && maxScroll == 0) {
             tentativas++
-            // O nível e a escala das animações valem de novo a cada tentativa: o que o juiz dos quadros (lento no Robolectric
-            // de CI) ou outra fase rebaixou no meio não pode desligar a rolagem que esta fase quer provar (rolar() sai
-            // sem agendar nada em PARADO). Era a causa provável do teste instável de 03/12/2026 (passou ao refazer).
-            cruz.nivel = br.paulo.tvlauncher.home.MovimentoAdaptativo.Nivel.COMPLETO
-            strip.nivel = br.paulo.tvlauncher.home.MovimentoAdaptativo.Nivel.COMPLETO
-            runCatching { android.animation.ValueAnimator::class.java.getMethod("setDurationScale", Float::class.javaPrimitiveType).invoke(null, 1f) }
             desc.text = forcado
             passar(200)   // mede e desenha o texto novo
             sobra = metodo("sobraDoTexto").invoke(strip) as Int
@@ -283,15 +277,8 @@ class HomeEventosLeitorTest {
             if (maxScroll > 0) viaTemporizador = true
             diag = "strip.nivel=${strip.nivel} textoIgual=${desc.text.toString() == forcado} animador=${(campo("rolagem").get(strip) as? android.animation.ValueAnimator)?.isRunning}"
         }
-        // Rede de segurança do relógio: se o agendamento de ROLA_ESPERA se perdeu no meio (texto reescrito, tique), o que esta
-        // fase mede é o resto da cadeia (animador, scrollX, eventos de acessibilidade): anda direto, e o relatório diz que
-        // foi assim ("via temporizador=false"), para um defeito de verdade do agendamento não passar escondido.
-        if (maxScroll == 0) {
-            desc.text = forcado
-            passar(200)
-            metodo("andarTexto").invoke(strip)
-            for (i in 0 until 30) { if (maxScroll > 0) break; passar(100) }
-        }
+        // Sem rede de segurança: se o temporizador de verdade (rolar -> ROLA_ESPERA -> andarTexto) não rolar o texto, a fase
+        // falha. Um agendamento perdido é defeito do produto (StripLayer), não do teste.
         passar(maxOf(0L, 12_000 - (SystemClock.uptimeMillis() - t0 - ini)))
         desc.setOnScrollChangeListener(null)
         fases += Fase("texto andando (forçado, $tentativas tentativa(s), via temporizador=$viaTemporizador) $condicoes $diag animou=$animou scrollX max=$maxScroll", ini, SystemClock.uptimeMillis() - t0, "rolagem")
