@@ -39,8 +39,11 @@ object PrivilegioDO {
     /** Chamado no onCreate (fora da thread da tela). Fixa o nosso protetor e aplica as otimizações. Idempotente e barato. */
     fun aplicar(ctx: Context) {
         Fundo.rodar("PrivilegioDO") {
-            if (Config.FIXAR_PROTETOR) fixarProtetor(ctx)
-            semDormirPeloSistema(ctx)
+            // Os dois escrevem em Settings.Secure: precisam de WRITE_SECURE_SETTINGS (adb/shell próprio), não do dono.
+            if (Privilegio.canWriteSecureSettings(ctx)) {
+                if (Config.FIXAR_PROTETOR) fixarProtetor(ctx)
+                semDormirPeloSistema(ctx)
+            }
             if (somosDonos(ctx)) {
                 // Autoconcede as nossas proprias permissoes perigosas, de forma FIXA: o usuario (ou um reset de permissoes)
                 // nao consegue revogar. E o "nunca perder privilegios", pelo caminho permanente — nao depende de adb nem Shizuku.

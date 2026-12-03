@@ -35,6 +35,14 @@ object Privilegio {
     @Volatile private var religarNaoAntesDe = 0L
 
     /**
+     * O app tem WRITE_SECURE_SETTINGS? Só o adb ou o shell próprio concedem (`pm grant`); nem o Device Owner. Sem ela
+     * ninguém tenta escrever em Settings.Secure/Global (revisão 03/12/2026: o build da Play instalado do zero logava a
+     * recusa a cada abertura).
+     */
+    fun canWriteSecureSettings(ctx: Context): Boolean =
+        ctx.checkSelfPermission("android.permission.WRITE_SECURE_SETTINGS") == android.content.pm.PackageManager.PERMISSION_GRANTED
+
+    /**
      * Mantém o serviço de acessibilidade (AutorizaShizukuService) ligado.
      * O Android o desliga sempre que o app leva "force-stop". Como o launcher é a tela inicial, ele sobe de novo
      * no próximo HOME e se religa aqui, escrevendo na lista de serviços ativos
@@ -42,7 +50,7 @@ object Privilegio {
      * Com Config.SERVICO_TECLAS_SEMPRE_LIGADO = false isto não faz nada.
      */
     fun religarAcessibilidade(ctx: Context) {
-        if (!Config.SERVICO_TECLAS_SEMPRE_LIGADO) return
+        if (!Config.SERVICO_TECLAS_SEMPRE_LIGADO || !canWriteSecureSettings(ctx)) return
         try {
             val cr = ctx.contentResolver
             val meu = ComponentName(ctx.packageName, TvScreens.className(TvScreens.ACCESSIBILITY_SERVICE))
@@ -76,6 +84,7 @@ object Privilegio {
         // Durante a espera crescente do vigia (ver [vigiarDepuracaoSemFio]) os comandos do adb próprio não religam por
         // fora: senão a briga com o Android voltava pela porta dos fundos a cada comando do painel (revisão 10/11/2026).
         if (respeitarEspera && SystemClock.elapsedRealtime() < religarNaoAntesDe) return
+        if (!canWriteSecureSettings(ctx)) return
         try {
             val cr = ctx.contentResolver
             // O nome é escrito por extenso porque Settings.Global.ADB_WIFI_ENABLED é @hide (não aparece no SDK público).

@@ -143,8 +143,9 @@ object PackageMigration {
         mark(app, Step.INSTALLED, "starting")
 
         // 2. Poderes que só o shell dá: escrever Settings.Secure (acessibilidade, protetor) e virar administrador ativo.
-        GuardiaoShizuku.comando(app, "pm grant $novo android.permission.WRITE_SECURE_SETTINGS")
-        GuardiaoShizuku.comando(app, "dpm set-active-admin --user ${Process.myUid() / 100_000} $novo/$ADMIN_CLASS")
+        // mesmoNuncaPareado: a migração tenta o shell como antes, sem depender das prefs da saúde (ShellHealth).
+        GuardiaoShizuku.comando(app, "pm grant $novo android.permission.WRITE_SECURE_SETTINGS", mesmoNuncaPareado = true)
+        GuardiaoShizuku.comando(app, "dpm set-active-admin --user ${Process.myUid() / 100_000} $novo/$ADMIN_CLASS", mesmoNuncaPareado = true)
         if (!dpm(app).isAdminActive(admin(novo))) return fail(app, "could not make $novo an active admin (shell off?)")
         if (app.packageManager.checkPermission("android.permission.WRITE_SECURE_SETTINGS", novo) != PackageManager.PERMISSION_GRANTED)
             return fail(app, "could not grant WRITE_SECURE_SETTINGS to $novo")
@@ -364,7 +365,7 @@ object PackageMigration {
      */
     private fun leaveStage(app: Context, outro: String) {
         try {
-            GuardiaoShizuku.comando(app, "cmd role add-role-holder android.app.role.HOME ${app.packageName} 0")
+            GuardiaoShizuku.comando(app, "cmd role add-role-holder android.app.role.HOME ${app.packageName} 0", mesmoNuncaPareado = true)
             if (!PrivilegioDO.ocultar(app, outro, true) && !Congelar.definir(app, outro, true))
                 Log.w(TAG, "$outro is still visible (hide and freeze failed)")
         } catch (e: Exception) { Log.w(TAG, "leave stage: $e") }
@@ -394,7 +395,7 @@ object PackageMigration {
         val antigo = AppIdentity.LEGACY_PACKAGE
         if (!installed(app, antigo)) return "$antigo is not installed: no way back without it"
         PrivilegioDO.ocultar(app, antigo, false)
-        GuardiaoShizuku.comando(app, "dpm set-active-admin --user ${Process.myUid() / 100_000} $antigo/$ADMIN_CLASS")
+        GuardiaoShizuku.comando(app, "dpm set-active-admin --user ${Process.myUid() / 100_000} $antigo/$ADMIN_CLASS", mesmoNuncaPareado = true)
         if (!dpm(app).isAdminActive(admin(antigo))) return "could not make $antigo an active admin (shell off?)"
         val nossoAdmin = ComponentName(app, ADMIN_CLASS)
         runCatching { dpm(app).clearPackagePersistentPreferredActivities(nossoAdmin, app.packageName) }
