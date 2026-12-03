@@ -64,7 +64,6 @@ class RadioActivity : Activity() {
         private const val PREFS = "ouvir"   // no backup completo (BackupCompleto.PREFS_EXTRAS)
         private const val CHAVE_CONTINUAR = "continuar_fora"
         /** A última cor e o último timer do ruído para dormir (a lista do timer abre neles). */
-        private const val CHAVE_RUIDO_COR = "ruido_cor"
         private const val CHAVE_RUIDO_MIN = "ruido_min"
         /** Sair da tela deixa o som tocando? Padrão sim. Prefs lidas só no ":player". */
         fun continuarFora(ctx: android.content.Context) =
@@ -565,7 +564,7 @@ class RadioActivity : Activity() {
             // (revisão do #809).
             val ms = SleepNoise.duracaoMs(escolha, minutoAgora(), NoiteCasa.inicio(this), fim)
                 ?: SleepNoise.duracaoMs(30, minutoAgora(), NoiteCasa.inicio(this), fim) ?: (30 * 60_000L)
-            prefs.edit().putString(CHAVE_RUIDO_COR, c.name).putInt(CHAVE_RUIDO_MIN, escolha).apply()
+            prefs.edit().putInt(CHAVE_RUIDO_MIN, escolha).apply()
             OuvirServico.tocarRuido(this, c, ms)
             mexeu()
         }
