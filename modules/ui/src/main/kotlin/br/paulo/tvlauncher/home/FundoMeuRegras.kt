@@ -74,6 +74,15 @@ object FundoMeuRegras {
         return saida
     }
 
+    /**
+     * O mesmo arquivo vindo por mais de um caminho (pendrive e cópia interna, ou o mesmo disco por dois pontos de montagem)
+     * entra no palco uma vez só: Sala, 02/12/2026, "9 fotos" com 5 arquivos, e a mesma foto duas vezes seguidas.
+     * Vale o caminho real; e, nome igual com o mesmo tamanho em pastas diferentes, é cópia. Mantém a ordem. Pura.
+     */
+    fun semRepetidas(l: List<java.io.File>): List<java.io.File> =
+        l.distinctBy { runCatching { it.canonicalPath }.getOrDefault(it.path) }
+            .distinctBy { it.name.lowercase() to it.length() }
+
     /** Fator de redução (potência de 2) para decodificar uma imagem [w]x[h] perto de [alvoW]x[alvoH] sem estourar memória. */
     fun amostragem(w: Int, h: Int, alvoW: Int, alvoH: Int): Int = SampleSize.of(w, h, alvoW, alvoH, SampleSize.Mode.BOTH_SIDES_HALF)
 }
