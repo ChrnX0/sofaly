@@ -685,9 +685,12 @@
             </intent-filter>
         </activity-alias>
         <!-- Previsão do tempo em tela cheia (abre no OK do clima, no topo) -->
+        <!-- configChanges (#1177): o controle que desconecta e volta, ou a HDMI trocando de modo, recriava a tela (e o
+             Boletim falava de novo). Idioma e densidade ela mesma refaz (onConfigurationChanged). -->
         <activity
             android:name=".PrevisaoActivity"
             android:exported="false"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|uiMode|density|locale|layoutDirection"
             android:label="@string/lbl_previsao" />
         <!-- "Bom dia": como o Boletim do Tempo, mas fala antes a saudação e a hora e, depois, a agenda de hoje
              ("Ok Google, abrir Bom dia"). É também o que o despertador abre ao apertar Parar (ver AlarmeTocandoActivity). -->
