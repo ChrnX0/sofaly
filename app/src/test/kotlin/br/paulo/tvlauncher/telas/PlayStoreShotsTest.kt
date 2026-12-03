@@ -37,8 +37,9 @@ import org.robolectric.shadows.ShadowLooper
 /**
  * Capturas da página da Play Store (03/12/2026). As mesmas telas das fotos do teste de telas, mas com uma hora de
  * verdade: o relógio do Robolectric começa em 0 (quinta, 1 de janeiro, 12:00 em inglês e 00:00 em português), e na
- * página pública isso parece defeito. Aqui o relógio vai para sábado, 21/11/2026, 20:30 (o dia da previsão fixa do
- * [ClimaTelaTest]: noite, com a chuva da tarde já passada) antes de abrir cada tela.
+ * página pública isso parece defeito. Aqui o relógio vai para sábado, 21/11/2026, 10:30, antes de abrir cada tela: a
+ * previsão fixa do [ClimaTelaTest] é desse dia e começa às 11:00 (as horas vêm de 12:00 em diante, chuva às 15:00).
+ * A primeira tentativa foi 20:30, mas o descanso dizia "8:30" com "guarda-chuva às 15:00" e as horas a partir do meio-dia.
  *
  * Só desenha, não confere nada (a régua de acessibilidade é do TelasTest e dos outros). Só roda com
  * -Ptelas -PlojaPlay (ou o "Telas" à mão com loja=true): fotos em app/build/telas/play-store/<língua>/, com os
@@ -64,7 +65,7 @@ class PlayStoreShotsTest {
         saida = File("build/telas/play-store/$lingua").apply { mkdirs() }
         InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
         // Hora do relógio de parede do Android (TextClock, data): a sombra do Robolectric. Fixa antes de cada tela.
-        val hora = LocalDateTime.of(2026, 11, 21, 20, 30).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        val hora = LocalDateTime.of(2026, 11, 21, 10, 30).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
         SystemClock.setCurrentTimeMillis(hora)
         val app = RuntimeEnvironment.getApplication()
         br.paulo.tvlauncher.home.SplashOverlay.setEnabled(app, false)
@@ -145,7 +146,7 @@ class PlayStoreShotsTest {
         PrevisaoActivity.dadosDeTeste = null
     }
 
-    /** Como o CuidarTelaTest: a pergunta do consentimento, com o lembrete das 20:00. */
+    /** Como o CuidarTelaTest: a pergunta do consentimento, com o lembrete das 20:00 (Ana Beatriz e o remédio são fictícios). */
     private fun cuidar(nome: String) {
         val app = RuntimeEnvironment.getApplication()
         CuidarDeLongeTv.mudar(app) {
