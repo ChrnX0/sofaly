@@ -35,4 +35,5 @@
     <string name="l72_guia_nada_agora">%1$s: teraz nic w programie</string>
     <string name="l72_guia_depois">Następnie: %1$s (%2$s)</string>
     <string name="l75_pilula">Teraz odtwarzane: %1$s, %2$s.</string>
+    <string name="l75_pilula_paused">Wstrzymano: %1$s, %2$s.</string>
 </resources>

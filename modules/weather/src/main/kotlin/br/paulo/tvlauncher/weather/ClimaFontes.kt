@@ -208,9 +208,10 @@ object ClimaFontes {
     /**
      * Ícone do clima. De noite, céu limpo mostra a lua na fase de hoje (com nuvens, o ícone lua+nuvem); chuva, neblina etc.
      * mantêm o próprio ícone. [lat] do lugar real, não WeatherConfig.LATITUDE: o desenho da fase depende do hemisfério.
+     * Com "Fase da lua" desligada (Extras.CARTAO_LUA) cai no descricaoClima, que devolve a lua crescente comum.
      */
     fun iconeDoClima(codigo: Int, eDia: Boolean, chovendo: Boolean, lat: Double): String {
-        if (!eDia && codigo == 0 && !chovendo) return Lua.chaveIcone(System.currentTimeMillis(), lat)
+        if (!eDia && codigo == 0 && !chovendo && Lua.faseNoIcone()) return Lua.chaveIcone(System.currentTimeMillis(), lat)
         return descricaoClima(codigo, eDia, chovendo).first   // (se diz "nublado" mas chove, descricaoClima já devolve a chuva)
     }
 

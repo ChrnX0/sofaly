@@ -4,6 +4,9 @@
     <string name="cl_pg_agora">Şimdi ve ipuçları</string>
     <string name="cl_pg_horas">Sonraki saatler ve günler</string>
     <string name="cl_pg_detalhes">Ayrıntılar, hava, güneş ve ay</string>
+    <string name="cl_pg_detalhes_ar_sol">Ayrıntılar, hava ve güneş</string>
+    <string name="cl_pg_detalhes_sol_lua">Ayrıntılar, güneş ve ay</string>
+    <string name="cl_pg_detalhes_sol">Ayrıntılar ve güneş</string>
     <string name="cl_hora">%1$d:00</string>
     <string name="cl_f_parar">Şu an yağmur yağıyor. %1$s civarı durması bekleniyor.</string>
     <string name="cl_f_segue">Şu an yağmur yağıyor ve önümüzdeki saatlerde sürecek.</string>

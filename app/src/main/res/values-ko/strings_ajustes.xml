@@ -40,7 +40,7 @@
     <string name="cfg2_apps_visita_sub">게스트 모드가 켜져 있으면 이 앱들이 사라짐</string>
     <string name="cfg2_some_visita">게스트에게 숨김</string>
     <string name="cfg2_fica_visita">유지</string>
-    <string name="cfg2_casa_det">Google Home 또는 Home Assistant의 조명, 플러그, 장면</string>
+    <string name="cfg2_casa_det">Home Assistant의 조명, 플러그, 장면</string>
     <string name="oc_titulo">숨긴 앱</string>
     <string name="oc_subtitulo">숨긴 앱이 먼저 표시됨</string>
     <string name="oc_nenhum">숨긴 앱 없음</string>
@@ -93,13 +93,13 @@
     <string name="vq_texto">휴대폰으로 스캔해 보관하거나 Sofaly를 쓰는 사람에게 보내세요.</string>
     <string name="vq_fechar">닫기</string>
     <string name="pl_titulo">요금제</string>
-    <string name="pl_texto">판매가 시작되기 전까지는 모두 무료입니다. 나중에 Pro와 Ultra는 휴대폰에서 구매합니다.</string>
+    <string name="pl_texto">지금은 모두 무료입니다.</string>
     <string name="pl_basico">기본</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• 홈 화면, 화면 보호기\n• 알람, 쉬운 화면\n• 플레이어와 라디오\n• IPTV 목록 1개\n• 테마 3개와 내 사진</string>
     <string name="pl_pro_itens">• 기본의 모든 기능\n• 여러 IPTV 목록, 녹화\n• 전체 웹 패널\n• Claude, 루틴, Home Assistant\n• 모든 테마, 클라우드 백업</string>
-    <string name="pl_ultra_itens">• Pro의 모든 기능\n• 더 정확한 날씨(모델 3개)\n• 풍부한 영화 페이지\n• 자동 자막\n• TV 최대 3대</string>
+    <string name="pl_ultra_itens">• Pro의 모든 기능\n• 더 정확한 날씨(모델 3개)\n• 멀리서 돌보기\n• 자동 자막\n• TV 최대 3대</string>
     <string name="pl_qr">휴대폰으로 스캔해 가격을 보고 구매하세요.</string>
     <string name="pl_assinar">구독하기</string>
     <string name="pl_assinar_preco">구독하기 · %1$s</string>

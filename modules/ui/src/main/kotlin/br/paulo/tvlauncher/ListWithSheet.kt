@@ -111,6 +111,18 @@ class ListWithSheet(private val a: Activity, tituloTela: String, adaptador: Base
         v.animate().scaleX(if (foco) Estilo.ESCALA_LINHA else 1f).scaleY(if (foco) Estilo.ESCALA_LINHA else 1f).setDuration(Estilo.FOCO_MS).start()
     }
 
+    /**
+     * Nome da linha para o leitor de tela e o MCP (Revisão, item 434 do checklist, 03/12/2026: as linhas da Rede não
+     * tinham nome): título, subtítulo e valor visíveis, nessa ordem. Chamar depois de preencher os textos.
+     */
+    fun nomear(v: LinearLayout) {
+        val textos = v.getChildAt(1) as? LinearLayout
+        val partes = listOfNotNull(textos?.getChildAt(0), textos?.getChildAt(1), v.getChildAt(2))
+            .mapNotNull { (it as? TextView)?.takeIf { t -> t.visibility == View.VISIBLE }?.text?.toString()?.removeSuffix("›")?.trim() }
+            .filter { it.isNotEmpty() }
+        v.contentDescription = partes.joinToString(", ").ifEmpty { null }
+    }
+
     /** Linha da lista: ícone, título + subtítulo e, com [comValor], um valor à direita ("Ligado  ›"). */
     fun novaLinha(ctx: Context, comValor: Boolean = false): LinearLayout = LinearLayout(ctx).apply {
         tag = TAG_LINHA

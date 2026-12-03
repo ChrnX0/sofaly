@@ -2317,7 +2317,7 @@ async function carregarTv() {
     if (r.existe === false) return;
     if (!r.contas.length) {
       const p = document.createElement('p'); p.className = 'aviso';
-      p.textContent = 'Nenhuma conta ainda. Sem conta, o disco "TV ao vivo" não aparece na HOME.';
+      p.textContent = 'Nenhuma conta ainda. Sem conta, o cartão "TV" não aparece na tela inicial.';
       lista.appendChild(p);
     }
     for (const c of r.contas) {

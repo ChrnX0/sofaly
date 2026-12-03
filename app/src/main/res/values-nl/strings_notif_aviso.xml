@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de ligar o ouvinte de notificações (Play): NotificacaoAvisoActivity. -->
+<resources>
+    <string name="notif_aviso_titulo">Sofaly meldingen laten lezen?</string>
+    <string name="notif_aviso_texto">Sofaly kan de meldingen van je apps lezen (app, titel en tekst) om ze op de schermbeveiliging en in het snelle paneel te tonen, en zien wat andere apps afspelen (titel en artiest) voor \"Nu aan het spelen\". Ze blijven alleen in het geheugen van de tv: Sofaly slaat ze niet op en stuurt ze nergens heen. Je kunt dit altijd uitzetten bij Toegang tot meldingen in de Android-instellingen.</string>
+    <string name="notif_aviso_sim">Ik ga akkoord</string>
+    <string name="notif_aviso_nao">Niet nu</string>
+</resources>

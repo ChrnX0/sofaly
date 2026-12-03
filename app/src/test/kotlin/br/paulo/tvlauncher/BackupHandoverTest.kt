@@ -87,7 +87,14 @@ class BackupHandoverTest {
         val ag = prefs.getJSONObject("adguard_seguro")
         assertFalse(ag.has("aparelho") || ag.has("host") || ag.has("assinatura"))
         assertTrue(ag.has("servidor") && ag.has("chave_final"))
-        assertTrue("só o adguard_seguro perde chaves", prefs.getJSONObject("launcher").has("host"))
+        assertTrue("só o adguard_seguro e o tunel_seguro perdem chaves", prefs.getJSONObject("launcher").has("host"))
+        // O nome no Tailscale é desta TV: a TV nova escolhe o dela (sofaly-<nome>), senão as duas brigam pelo mesmo nome.
+        val tunel = JSONObject().put("tunel_seguro", JSONObject().put("nome", s("onetv-sala.tail1.ts.net"))
+            .put("prefixo", s("onetv")).put("hostname", s("onetv-sala")).put("rede", JSONObject().put("t", "b").put("v", true)))
+        BackupCompleto.tirarIdentidadeDaTv(tunel)
+        val ts = tunel.getJSONObject("tunel_seguro")
+        assertFalse(ts.has("nome") || ts.has("prefixo") || ts.has("hostname"))
+        assertTrue("as opções do túnel viajam", ts.has("rede"))
         val mudar = CodeSource.file("MudarDeTv.kt").readText()
         assertTrue("MudarDeTv exporta como outra TV", "BackupCompleto.exportar(app, senha, outraTv = true)" in mudar)
         assertTrue("o crachá do Tailscale fica de fora para outra TV",

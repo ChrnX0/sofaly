@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de ligar o ouvinte de notificações (Play): NotificacaoAvisoActivity. -->
+<resources>
+    <string name="notif_aviso_titulo">Lăsați Sofaly să citească notificările?</string>
+    <string name="notif_aviso_texto">Sofaly poate citi notificările aplicațiilor dvs. (aplicație, titlu și text) pentru a le afișa pe screensaver și în panoul rapid, și poate vedea ce redau alte aplicații (titlu și artist) pentru „Se redă acum”. Rămân doar în memoria televizorului: Sofaly nu le salvează și nu le trimite nicăieri. Puteți dezactiva oricând din Acces la notificări, în setările Android.</string>
+    <string name="notif_aviso_sim">Sunt de acord</string>
+    <string name="notif_aviso_nao">Nu acum</string>
+</resources>

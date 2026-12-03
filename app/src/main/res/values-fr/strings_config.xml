@@ -120,13 +120,14 @@
     <string name="cl_protetor">Économiseur d’écran</string>
     <string name="cl_protetor_det">Temps d’inactivité avant l’économiseur</string>
     <string name="cl_desligar">Éteindre si inutilisée</string>
-    <string name="cl_desligar_det">Une vidéo en lecture compte comme utilisation ; prévient 60 s avant</string>
-    <string name="cl_visita_det">Masque le profil, l’agenda et les apps cochées ci-dessous</string>
+    <string name="cl_desligar_det">Du son en lecture dans n’importe quelle app compte comme utilisation (jusqu’à 3 h sans appui sur une touche) ; prévient 60 s avant</string>
+    <string name="cl_visita_det">Masque le profil, l’agenda et les apps que vous choisissez</string>
     <string name="cl_apps_visita">Apps masquées en mode invité</string>
     <string name="cl_carregando_apps">Chargement des apps…</string>
     <string name="cl_vpn_nao_fixa">le launcher n’impose aucun VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, toujours active</string>
     <string name="cl_vpn_precisa_dono">nécessite le launcher comme propriétaire de la TV (Device Owner)</string>
+    <string name="cl_vpn_nenhuma_instalada">installez une app VPN qui peut rester toujours active (ex. : WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s a refusé de rester toujours active</string>
     <string name="cl_painel_navegador">Panneau du navigateur</string>
     <string name="cl_painel_defina">définissez un PIN ci-dessous pour l’activer</string>
@@ -143,7 +144,7 @@
     <string name="cl_pin_atual">PIN actuel</string>
     <string name="cl_entrar_celular">Se connecter avec le téléphone</string>
     <string name="cl_entrar_celular_det">Affiche un QR code : le téléphone le scanne et ouvre le panneau sans PIN</string>
-    <string name="cl_ligue_painel">activez d’abord le panneau (ligne Panneau, ci-dessus)</string>
+    <string name="cl_ligue_painel">activez d’abord le panneau du navigateur (Paramètres › Accès à distance)</string>
     <string name="cl_pin_painel">PIN du panneau</string>
     <string name="cl_ultimos">Derniers accès</string>
     <string name="cl_nenhum_ainda">aucun pour l’instant</string>
@@ -167,7 +168,7 @@
     <string name="cl_escondido">masqué sur la TV</string>
     <string name="cl_limpeza">Nettoyage des apps préinstallées</string>
     <string name="cl_nenhum_liberado">Aucune app libérée pour l’instant</string>
-    <string name="cl_nenhum_liberado_det">Seules les apps testées une à une sur cette TV apparaissent (voir Debloat.kt)</string>
+    <string name="cl_nenhum_liberado_det">Seules les apps testées une à une sur cette TV apparaissent</string>
     <string name="cl_ocultar_perde">la masquer désactive : %1$s</string>
     <string name="cl_nao_mudou">modification impossible (pas de Device Owner ni de shell intégré appairé ?)</string>
     <string name="cl_sugestoes">Suggestions pour ce téléviseur</string>
@@ -199,7 +200,7 @@
     <string name="cl_gravando">enregistrement…</string>
     <string name="cl_pin_definido">PIN défini</string>
     <string name="cl_cep">CEP – code postal brésilien (8 chiffres)</string>
-    <string name="cl_numero_casa">Numéro de maison (facultatif)</string>
+    <string name="cl_numero_casa">Numéro de maison (facultatif, ne change pas les prévisions)</string>
     <string name="cl_ligado">activé</string>
     <string name="cl_desligado">désactivé</string>
     <string name="cl_db_talkback_perde">le lecteur d’écran pour les personnes aveugles</string>

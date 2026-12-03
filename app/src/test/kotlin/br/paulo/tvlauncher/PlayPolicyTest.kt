@@ -21,7 +21,7 @@ class PlayPolicyTest {
         }
         assertTrue(PlayPolicy.PLAY_REMOVED_MCP_TOOLS.containsAll(PlayPolicy.AI_ACCESSIBILITY_TOOLS))
         assertTrue(PlayPolicy.mcpToolAllowed("controle_remoto", play = true))
-        assertTrue(PlayPolicy.mcpToolAllowed("ver_tela", play = true))
+        assertFalse(PlayPolicy.mcpToolAllowed("ver_tela", play = true))   // 03/12/2026: foto e texto da tela de outros apps para a IA
     }
 
     @Test fun naPlayAIaNaoUsaAcessibilidade() {
@@ -41,7 +41,9 @@ class PlayPolicyTest {
         val nomes = (McpPoder.LISTA + McpPoder2.LISTA).map { it.optString("name") }.toSet()
         // executar_shell é montada em McpFerramentas (não nas listas): confere pelo código-fonte.
         assertTrue(fonte("McpFerramentas.kt").contains("ferramenta(\"executar_shell\""))
-        assertTrue(nomes.containsAll(PlayPolicy.PLAY_REMOVED_MCP_TOOLS - "executar_shell"))
+        // ver_tela é montada em McpExtras (também fora das listas): idem.
+        assertTrue(fonte("McpExtras.kt").contains("ferramenta(\"ver_tela\""))
+        assertTrue(nomes.containsAll(PlayPolicy.PLAY_REMOVED_MCP_TOOLS - "executar_shell" - "ver_tela"))
     }
 
     @Test fun instrucoesDaPlayNaoCitamOQueSaiu() {
@@ -63,10 +65,11 @@ class PlayPolicyTest {
             PlayPolicy.Power.FREEZE_APPS to listOf("Congelar.kt"),
             PlayPolicy.Power.LEND_POWERS to listOf("ShizukuEmbutido.kt", "DonoEmprestado.kt"),
             PlayPolicy.Power.READ_PAIRING_CODE to listOf("PareamentoNaTv.kt"),
-            PlayPolicy.Power.LIVE_TV_LISTS to listOf("PlayerArmazem.kt", "ConfigAccountTab.kt", "PanelAccounts.kt"),
+            PlayPolicy.Power.LIVE_TV_LISTS to listOf("PlayerArmazem.kt", "ConfigAccountTab.kt", "PanelAccounts.kt", "Gravacoes.kt"),
             PlayPolicy.Power.ADDON_STREAMS to listOf("AddonsTv.kt", "AddonsProtocolo.kt"),
             PlayPolicy.Power.HOME_VPN to listOf("PrivilegioDO.kt", "ConfigHomeNetworkTab.kt"),
             PlayPolicy.Power.OFFICIAL_CATALOG to listOf("CatalogoOficialConfig.kt"),
+            PlayPolicy.Power.DEVICE_OWNER_TRICK to listOf("VirarDono.kt", "BoasVindasActivity.kt", "Recursos.kt"),
         )
         assertTrue(usos.keys == PlayPolicy.Power.values().toSet())
         for ((p, arquivos) in usos) for (a in arquivos) assertTrue("$a sem $p", fonte(a).contains("PlayPolicy.Power.${p.name}"))

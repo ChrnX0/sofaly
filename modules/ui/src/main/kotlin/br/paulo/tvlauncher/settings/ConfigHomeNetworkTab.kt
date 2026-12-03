@@ -70,7 +70,9 @@ internal fun ConfigLauncherActivity.abaRede(c: LinearLayout) {
         // Sem Device Owner o Android não deixa fixar VPN: diz isso em vez de o OK não fazer nada (TV recém-instalada).
         if (!TvOwner.isOwner(this)) { linhaVpn.detalhe(getString(R.string.cl_vpn_precisa_dono)); return@linha }
         val instaladas = HomeVpn.installed(this)
-        if (instaladas.isEmpty() && HomeVpn.chosen(this).isEmpty()) return@linha
+        // Dono, mas nenhum app de VPN que aceite "sempre ativa" (HomeVpn.installed já tira quem recusa ou é antigo):
+        // diz o que instalar em vez de o OK voltar calado (caça 03/12/2026).
+        if (instaladas.isEmpty() && HomeVpn.chosen(this).isEmpty()) { linhaVpn.detalhe(getString(R.string.cl_vpn_nenhuma_instalada)); return@linha }
         val anterior = HomeVpn.chosen(this)
         val proxima = HomeVpn.next(vpnRecusada.ifEmpty { anterior }, instaladas)
         val app = applicationContext

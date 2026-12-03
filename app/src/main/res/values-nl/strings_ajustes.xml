@@ -44,7 +44,7 @@
     <string name="cfg2_apps_visita_sub">deze verdwijnen zolang de gastmodus aan staat</string>
     <string name="cfg2_some_visita">verborgen voor gasten</string>
     <string name="cfg2_fica_visita">blijft</string>
-    <string name="cfg2_casa_det">Lampen, stekkers en scènes uit Google Home of Home Assistant</string>
+    <string name="cfg2_casa_det">Lampen, stekkers en scènes uit Home Assistant</string>
     <string name="oc_titulo">Verborgen apps</string>
     <string name="oc_subtitulo">verborgen apps staan eerst</string>
     <string name="oc_nenhum">Geen verborgen apps</string>
@@ -99,13 +99,13 @@
     <string name="vq_texto">Scan hem met je telefoon om hem te bewaren of naar iemand met Sofaly te sturen.</string>
     <string name="vq_fechar">Sluiten</string>
     <string name="pl_titulo">Abonnementen</string>
-    <string name="pl_texto">Alles is gratis zolang de verkoop niet open is. Later koop je Pro en Ultra op je telefoon.</string>
+    <string name="pl_texto">Voorlopig is alles gratis.</string>
     <string name="pl_basico">Basis</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Startscherm, schermbeveiliging\n• Wekker, eenvoudig scherm\n• Speler en radio\n• 1 IPTV-lijst\n• 3 thema\'s en je eigen foto</string>
     <string name="pl_pro_itens">• Alles uit Basis\n• Veel IPTV-lijsten, opnemen\n• Volledig webpaneel\n• Claude, routines, Home Assistant\n• Alle thema\'s, back-up in de cloud</string>
-    <string name="pl_ultra_itens">• Alles uit Pro\n• Beter weer (3 modellen)\n• Rijke filmpagina\'s\n• Automatische ondertiteling\n• Tot 3 tv\'s</string>
+    <string name="pl_ultra_itens">• Alles uit Pro\n• Beter weer (3 modellen)\n• Zorgen op afstand\n• Automatische ondertiteling\n• Tot 3 tv\'s</string>
     <string name="pl_qr">Scan met je telefoon om prijzen te zien en te kopen.</string>
     <string name="pl_assinar">Abonneren</string>
     <string name="pl_assinar_preco">Abonneren · %1$s</string>

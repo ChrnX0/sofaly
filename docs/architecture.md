@@ -123,7 +123,8 @@ Formato de cada área: **porquê / para quê**, **como** (arquivos-chave), **dad
 - **Como:** regras puras em `core/player` (`FimDoVideo`, `PlaybackFailure`, `GravacaoRegras`, `FfCodecs`); motor e
   dados em `media/player` (`PlayerCarga`, `PlayerGuia`, `SincronizarFilmes`, `InfoExterna`, `Idioma`, addons); lado
   Android em `system/player` (`CanalBusca`, `AddonsTv`, `JuntoRegras`, `VodBusca`); telas em `ui/player`
-  (`CatalogActivity`, `PlayerListaTela`, `ColunaCategorias`, `ServicosSync`) e na raiz de `ui` (`PlayerActivity`,
+  (`CatalogActivity`, `PlayerListaTela`, `ColunaCategorias`, `ServicosSync`; as extensões do `PlayerActivity`:
+  `PlayerQuality`, `PlayerShortGuide`, `PlayerListActions`, `PlayerZapping`, `PlayerOptions`) e na raiz de `ui` (`PlayerActivity`,
   `FilmesActivity`, `SeriesActivity`, `VodActivity`, `VodPlayback`, `SeriesDetail`, `LiveTvActivity`).
 - **Dados:** prefs `player` (14 arquivos leem/gravam: listas, ordem, último canal, progresso), `gravacao`.
 - **Depende de:** weather (15: a faixa de clima do player), settings (13), panel (12), family (12: PIN e infantil).

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de ligar o ouvinte de notificações (Play): NotificacaoAvisoActivity. -->
+<resources>
+    <string name="notif_aviso_titulo">Sallitaanko Sofalyn lukea ilmoituksia?</string>
+    <string name="notif_aviso_texto">Sofaly voi lukea sovellustesi ilmoituksia (sovellus, otsikko ja teksti) näyttääkseen ne näytönsäästäjällä ja pikapaneelissa sekä nähdä, mitä muut sovellukset toistavat (nimi ja esittäjä) kohdassa \"Nyt soi\". Ne pysyvät vain television muistissa: Sofaly ei tallenna niitä eikä lähetä niitä minnekään. Voit poistaa tämän käytöstä milloin tahansa Androidin asetusten kohdassa Ilmoitusten käyttö.</string>
+    <string name="notif_aviso_sim">Hyväksyn</string>
+    <string name="notif_aviso_nao">Ei nyt</string>
+</resources>

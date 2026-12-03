@@ -5,7 +5,7 @@
     <string name="rec_subtitulo">Puedes deshacerlo cuando quieras.</string>
     <string name="rec_cfg_det">Ajustes listos para la abuela, los niños, un gamer o un alquiler. Se pueden deshacer.</string>
     <string name="rec_vo">TV de la abuela</string>
-    <string name="rec_vo_det">Tarjetas grandes con el nombre en voz alta, letra más grande y el botón Pedir ayuda.</string>
+    <string name="rec_vo_det">Tarjetas grandes con nombres leídos en voz alta, letra más grande y un botón Pedir ayuda.</string>
     <string name="rec_criancas">TV de los niños</string>
     <string name="rec_criancas_det">Solo contenido infantil, hora de dormir y la categoría Jugar.</string>
     <string name="rec_gamer">TV del gamer</string>

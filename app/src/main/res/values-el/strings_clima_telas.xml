@@ -4,6 +4,9 @@
     <string name="cl_pg_agora">Τώρα και συμβουλές</string>
     <string name="cl_pg_horas">Επόμενες ώρες και ημέρες</string>
     <string name="cl_pg_detalhes">Λεπτομέρειες, αέρας, ήλιος και σελήνη</string>
+    <string name="cl_pg_detalhes_ar_sol">Λεπτομέρειες, αέρας και ήλιος</string>
+    <string name="cl_pg_detalhes_sol_lua">Λεπτομέρειες, ήλιος και σελήνη</string>
+    <string name="cl_pg_detalhes_sol">Λεπτομέρειες και ήλιος</string>
     <string name="cl_hora">%1$d:00</string>
     <string name="cl_f_parar">Βρέχει τώρα. Θα σταματήσει γύρω στις %1$s.</string>
     <string name="cl_f_segue">Βρέχει τώρα, και θα συνεχίσει τις επόμενες ώρες.</string>

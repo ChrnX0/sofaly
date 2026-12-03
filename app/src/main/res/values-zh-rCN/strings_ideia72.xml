@@ -35,4 +35,5 @@
     <string name="l72_guia_nada_agora">%1$s：节目指南中当前没有内容</string>
     <string name="l72_guia_depois">接下来：%1$s（%2$s）</string>
     <string name="l75_pilula">正在播放：%1$s，%2$s。</string>
+    <string name="l75_pilula_paused">已暂停：%1$s，%2$s。</string>
 </resources>

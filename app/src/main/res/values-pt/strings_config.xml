@@ -120,13 +120,14 @@
     <string name="cl_protetor">Protetor de tela</string>
     <string name="cl_protetor_det">Tempo parado até o protetor aparecer</string>
     <string name="cl_desligar">Desligar a TV sem uso</string>
-    <string name="cl_desligar_det">Vídeo tocando conta como uso; avisa 60 s antes</string>
-    <string name="cl_visita_det">Esconde o perfil, a agenda e os apps marcados abaixo</string>
+    <string name="cl_desligar_det">Som tocando em qualquer app conta como uso (até 3 h sem tecla); avisa 60 s antes</string>
+    <string name="cl_visita_det">Esconde o perfil, a agenda e os apps que você escolher</string>
     <string name="cl_apps_visita">Apps escondidos no modo visita</string>
     <string name="cl_carregando_apps">Carregando os apps…</string>
     <string name="cl_vpn_nao_fixa">o launcher não fixa VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, sempre ativa</string>
     <string name="cl_vpn_precisa_dono">precisa do launcher como dono da TV (Device Owner)</string>
+    <string name="cl_vpn_nenhuma_instalada">instale um app de VPN que possa ficar sempre ativa (ex.: WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s recusou ficar sempre ativa</string>
     <string name="cl_painel_navegador">Painel no navegador</string>
     <string name="cl_painel_defina">defina um PIN abaixo para ligar</string>
@@ -143,7 +144,7 @@
     <string name="cl_pin_atual">PIN atual</string>
     <string name="cl_entrar_celular">Entrar pelo celular</string>
     <string name="cl_entrar_celular_det">Mostra um QR: o celular lê e entra no painel sem digitar o PIN</string>
-    <string name="cl_ligue_painel">ligue o painel primeiro (linha Painel, acima)</string>
+    <string name="cl_ligue_painel">ligue o Painel no navegador primeiro (Configurações › Acesso remoto)</string>
     <string name="cl_pin_painel">PIN do painel</string>
     <string name="cl_ultimos">Últimos acessos</string>
     <string name="cl_nenhum_ainda">nenhum ainda</string>
@@ -167,7 +168,7 @@
     <string name="cl_escondido">escondido na TV</string>
     <string name="cl_limpeza">Limpeza de apps de fábrica</string>
     <string name="cl_nenhum_liberado">Nenhum app liberado ainda</string>
-    <string name="cl_nenhum_liberado_det">Só entram apps testados um a um nesta TV (ver Debloat.kt)</string>
+    <string name="cl_nenhum_liberado_det">Só entram apps testados um a um nesta TV</string>
     <string name="cl_ocultar_perde">esconder perde: %1$s</string>
     <string name="cl_nao_mudou">não consegui mudar (sem Device Owner e sem o shell próprio pareado?)</string>
     <string name="cl_sugestoes">Sugestões para esta TV</string>
@@ -199,7 +200,7 @@
     <string name="cl_gravando">gravando…</string>
     <string name="cl_pin_definido">PIN definido</string>
     <string name="cl_cep">CEP (8 números)</string>
-    <string name="cl_numero_casa">Número da casa (opcional)</string>
+    <string name="cl_numero_casa">Número da casa (opcional, não muda a previsão)</string>
     <string name="cl_ligado">ligado</string>
     <string name="cl_desligado">desligado</string>
     <string name="cl_db_talkback_perde">o leitor de tela para quem não enxerga</string>
