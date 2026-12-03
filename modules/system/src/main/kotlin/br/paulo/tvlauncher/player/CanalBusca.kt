@@ -109,9 +109,9 @@ object CanalBusca {
         if (termo.startsWith("$nome ")) return 700            // "globo sp" -> "globo"
         if (pt.all { it in pn }) return 600                   // todas as palavras, em outra ordem
         // Pedaço de palavra: só no começo ("band" -> "bandeirantes"), ou no meio com 4+ letras. Senão "sic" casaria
-        // com "music box" e "classic movies" (palavra curta tem de vir certa). Escrita sem espaço (CJK, tailandês):
-        // o nome é uma palavra só, então o meio vale com qualquer tamanho ("新闻" em "中央新闻", caça de 03/12/2026).
-        if (pt.all { p -> pn.any { it.startsWith(p) || ((p.length >= 4 || PlayerFiltro.spacelessScript(p)) && it.contains(p)) } }) return 500
+        // com "music box" e "classic movies" (palavra curta tem de vir certa). CJK (nome sem espaço, uma palavra só): no
+        // meio com 2+ ideogramas ("新闻" em "中央新闻"), mas "台" sozinho não (caça e revisão de 03/12/2026).
+        if (pt.all { p -> pn.any { it.startsWith(p) || (p.codePointCount(0, p.length) >= PlayerFiltro.insideMatchMinLength(p) && it.contains(p)) } }) return 500
         // Erro pequeno: o nome inteiro ("glbo" -> "globo"; "sport tv" -> "sportv") ou palavra por palavra.
         val inteiro = distancia(termo.replace(" ", ""), nome.replace(" ", ""))
         if (inteiro <= tolerancia(termo.length)) return 400 - 50 * inteiro

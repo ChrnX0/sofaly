@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.player
 
+import java.text.Normalizer
+
 /**
  * Ideia 26 do estudo (14/11/2026): catálogo de Filmes e Séries para quem só tem lista M3U. Antes, Filmes e Séries
  * exigiam conta Xtream, e os filmes de uma lista M3U ficavam misturados aos canais ao vivo. Muitas listas trazem os
@@ -52,16 +54,32 @@ object M3uVod {
     /**
      * Id da série: o nome sem acento, caixa e pontuação, e o grupo (duas séries com o mesmo nome em grupos diferentes).
      * Caça de 03/12/2026: nome em outra escrita (cirílico, árabe, CJK...) ou só de símbolo virava a mesma id vazia no
-     * grupo, e as séries se juntavam numa só (episódios de mesmo número sumiam). Agora vale o [PlayerFiltro.sameNameKey];
-     * nome latino dá a MESMA id de antes (teste de ouro), então o "Continuar" e os vistos já gravados na TV continuam.
+     * grupo, e as séries se juntavam numa só (episódios de mesmo número sumiam). Agora vale o [PlayerFiltro.sameNameKey].
+     * Nome só latino dá a MESMA id de antes em qualquer grupo (teste de ouro), então o "Continuar", os vistos, o TMDB, os
+     * favoritos e a capa da HOME já gravados na TV continuam. Nome misturado ("CCTV体育", "Кино 2023") ganha id nova de
+     * propósito: a antiga só via a parte latina e juntava "CCTV体育" com "CCTV新闻".
+     *
+     * O grupo entra pela chave ANTIGA, só latina ([chaveGrupo]): ele só separa séries de mesmo nome em grupos diferentes,
+     * e com o [PlayerFiltro.normalizar] novo um título inglês num grupo árabe/russo/chinês (comum nessas listas) mudaria
+     * de id (revisão de 03/12/2026). Custo, o mesmo de sempre: mesmo nome em dois grupos sem letra latina é uma série só.
      */
     fun idSerie(nome: String, grupo: String): String {
         val n = PlayerFiltro.sameNameKey(Vod.nomeLimpo(nome))
-        val chave = n + "|" + PlayerFiltro.normalizar(grupo)
+        val chave = n + "|" + chaveGrupo(grupo)
         // Corta em 24 sem partir um emoji/ideograma ao meio (meio par de surrogates estraga a chave gravada em JSON).
         val corte = if (n.length > 24 && Character.isLowSurrogate(n[24])) 23 else 24
         return "m" + Integer.toHexString(chave.hashCode()) + n.take(corte)
     }
+
+    /**
+     * O grupo como o [PlayerFiltro.normalizar] fazia até 03/12/2026 (sem acento, minúsculo, só a-z/0-9): faz parte das ids
+     * de série já gravadas nas TVs, então NÃO mude esta conta (PlayerFilterScriptsTest.idDeSerieLatinaNaoMudaComGrupoEmOutraEscrita).
+     */
+    private fun chaveGrupo(grupo: String): String =
+        Normalizer.normalize(grupo, Normalizer.Form.NFD).replace(MARCAS, "").lowercase().replace(NAO_A_Z_0_9, " ").trim()
+
+    private val MARCAS = Regex("""\p{Mn}+""")
+    private val NAO_A_Z_0_9 = Regex("""[^a-z0-9]+""")
 
     /** Separa filmes e séries das entradas de uma lista M3U. Os canais ao vivo ficam de fora. */
     fun montar(canais: List<Canal>, fonteId: String): Catalogo {

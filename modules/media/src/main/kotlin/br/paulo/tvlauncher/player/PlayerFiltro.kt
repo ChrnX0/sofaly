@@ -132,13 +132,15 @@ object PlayerFiltro {
      *  - texto latino sai EXATAMENTE como antes (teste de ouro em PlayerFilterScriptsTest): a-z/0-9 ficam; letra latina
      *    que não vira a-z ("ß", "ø", "ı") e qualquer símbolo continuam separando. Chaves já gravadas não mudam;
      *  - letras e números das outras escritas ficam, em minúscula; o sigma final vira sigma ("ς" = "σ");
-     *  - acento só sai do latino, do grego e do cirílico ("Ελλάδα" = "ελλαδα", "Ё" = "е"). Marca de tailandês,
+     *  - acento só sai do latino, do grego e do cirílico ("Ελλάδα" = "ελλαδα", "Ё" = "е"), e as vogais/hamza do árabe e os
+     *    pontos do hebraico ("أحمد" = "احمد", "שָׁלוֹם" = "שלום"), como se digita na busca. Marca de tailandês,
      *    devanágari, kana etc. é parte da letra e fica ("ช่อง", "हिन्दी", "ガ"); a saída volta composta (NFC);
      *  - latino colado em outra escrita vira duas palavras ("CCTV5体育" = "cctv5 体育"): as palavras latinas saem as
      *    mesmas de antes, e as regras por palavra latina (esporte, país, número) seguem valendo;
      *  - largura cheia/meia vira a normal ("ＣＣＴＶ１" = "cctv1", antes sumia); dígito de outra escrita vira 0-9 ("٢" = "2");
-     *    o tatweel árabe (alongamento, "ـ") some sem separar.
-     * Escrita sem espaço entre palavras (CJK, tailandês...): ver [spacelessScript].
+     *    o tatweel árabe (alongamento, "ـ") e o ZWNJ/ZWJ (U+200C/U+200D, que só mudam a forma da letra no persa, árabe e
+     *    índicas) somem sem separar dentro de palavra de outra escrita ("می‌خواهم" = "میخواهم"); no latino separam, como antes.
+     * Pedaço no meio de nome em escrita sem espaço (CJK, tailandês...): ver [insideMatchMinLength].
      */
     fun normalizar(s: String): String {
         if (s.all { it < '\u0080' }) return normalizarAscii(s)
@@ -177,7 +179,7 @@ object PlayerFiltro {
             if (cp < 0x80) { separar = true; marcasFicam = false; semEspaco = false; continue }
             val escrita = Character.UnicodeScript.of(cp)
             when {
-                cp == TATWEEL && ultimo == OUTRA && !separar -> {}
+                (cp == TATWEEL || cp == ZWNJ || cp == ZWJ) && ultimo == OUTRA && !separar -> {}
                 escrita == Character.UnicodeScript.LATIN || escrita == Character.UnicodeScript.COMMON ||
                     escrita == Character.UnicodeScript.INHERITED || escrita == Character.UnicodeScript.UNKNOWN -> {
                     // A marca de som longo do japonês ("ー", comum a várias escritas) é parte da palavra em kana.
@@ -188,7 +190,7 @@ object PlayerFiltro {
                 Character.isDigit(cp) -> { por('0'.code + Character.digit(cp, 10), OUTRA); marcasFicam = false; semEspaco = false }
                 Character.isLetter(cp) || tipo == Character.LETTER_NUMBER.toInt() -> {
                     por(if (lc == SIGMA_FINAL) SIGMA else lc, OUTRA)
-                    marcasFicam = escrita != Character.UnicodeScript.GREEK && escrita != Character.UnicodeScript.CYRILLIC
+                    marcasFicam = escrita !in MARCAS_SAEM
                     semEspaco = escrita in SEM_ESPACO
                 }
                 else -> { separar = true; marcasFicam = false; semEspaco = false }
@@ -238,25 +240,28 @@ object PlayerFiltro {
     private fun ehSeletorDeVariante(cp: Int) = cp in 0xFE00..0xFE0F || cp in 0xE0100..0xE01EF
 
     /**
-     * [palavra] (já normalizada) é de uma escrita sem espaço entre as palavras (chinês, japonês, coreano colado,
-     * tailandês, laosiano, khmer, birmanês, tibetano)? Nessas, a palavra procurada pode estar em qualquer ponto do nome
-     * ("新闻" em "中央电视台新闻"), então quem só aceita começo de palavra deve aceitar também o meio.
+     * Quantos caracteres a [palavra] (já normalizada) precisa ter para casar no MEIO de uma palavra do nome. Latino e
+     * escritas com espaço: 4, para "sic" não achar "music box". Escrita sem espaço (CJK, tailandês...) põe o nome todo
+     * numa palavra só, então o pedaço procurado pode estar no meio ("新闻" em "中央电视台新闻"): ideograma, kana e hangul
+     * (cada caractere é uma sílaba ou uma palavra) pedem 2, senão um ideograma comum como "台" (estação) casaria com quase
+     * todo canal chinês (revisão de 03/12/2026); tailandês, laosiano, khmer, birmanês e tibetano são letra por letra e
+     * pedem os mesmos 4 do latino. Conta em code points (ideograma raro fora do BMP é um só).
      */
-    fun spacelessScript(palavra: String): Boolean {
+    fun insideMatchMinLength(palavra: String): Int {
         var i = 0
         while (i < palavra.length) {
             val cp = palavra.codePointAt(i); i += Character.charCount(cp)
-            if (cp >= 0x2E80 || cp in 0x0E00..0x0FFF || cp in 0x1000..0x109F || cp in 0x1780..0x17FF || cp in 0x1100..0x11FF) {
-                if (Character.UnicodeScript.of(cp) in SEM_ESPACO) return true
-            }
+            if ((cp >= 0x2E80 || cp in 0x1100..0x11FF) && Character.UnicodeScript.of(cp) in SILABICAS) return 2
         }
-        return false
+        return 4
     }
 
     private const val NADA = 0
     private const val LATINO = 1
     private const val OUTRA = 2
     private const val TATWEEL = 0x0640
+    private const val ZWNJ = 0x200C
+    private const val ZWJ = 0x200D
     private const val SIGMA_FINAL = 0x03C2
     private const val SIGMA = 0x03C3
     private val SEM_ESPACO = java.util.EnumSet.of(
@@ -264,6 +269,15 @@ object PlayerFiltro {
         Character.UnicodeScript.HANGUL, Character.UnicodeScript.BOPOMOFO, Character.UnicodeScript.THAI,
         Character.UnicodeScript.LAO, Character.UnicodeScript.KHMER, Character.UnicodeScript.MYANMAR,
         Character.UnicodeScript.TIBETAN,
+    )
+    private val SILABICAS = java.util.EnumSet.of(
+        Character.UnicodeScript.HAN, Character.UnicodeScript.HIRAGANA, Character.UnicodeScript.KATAKANA,
+        Character.UnicodeScript.HANGUL, Character.UnicodeScript.BOPOMOFO,
+    )
+    /** Escritas cujas marcas (acento, vogal, ponto) saem: as outras guardam a marca como parte da letra. */
+    private val MARCAS_SAEM = java.util.EnumSet.of(
+        Character.UnicodeScript.GREEK, Character.UnicodeScript.CYRILLIC, Character.UnicodeScript.ARABIC,
+        Character.UnicodeScript.HEBREW,
     )
 
     /**

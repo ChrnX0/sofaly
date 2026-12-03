@@ -49,8 +49,9 @@ object BuscaUnica {
         return when {
             n == t -> 0
             n.startsWith(t) -> 1
-            // Escrita sem espaço (CJK, tailandês): o meio do nome conta como começo de palavra ("新闻" em "中央电视台新闻").
-            n.split(' ').any { it.startsWith(palavras[0]) } || PlayerFiltro.spacelessScript(palavras[0]) -> 2
+            // Escrita sem espaço (CJK, tailandês): o meio do nome fica como "só contém" (3), como no latino; contar como
+            // começo de palavra (2) punha "台" no meio de "中央电视台新闻" junto do nome que começa com ele (revisão de 03/12/2026).
+            n.split(' ').any { it.startsWith(palavras[0]) } -> 2
             else -> 3
         }
     }

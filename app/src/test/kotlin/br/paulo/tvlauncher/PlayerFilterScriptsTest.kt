@@ -78,11 +78,28 @@ class PlayerFilterScriptsTest {
     @Test fun buscaUnicaEPedidoDeCanalAchamNoMeioEmEscritaSemEspaco() {
         // A busca única (HOME) e o "coloca no canal X" (voz/IA): palavra CJK curta no meio do nome também vale.
         assertEquals(listOf("zh"), BuscaUnica.filtrar(canais, "新闻") { it.nome }.map { it.id })
-        assertEquals(2, BuscaUnica.pontos("中央电视台新闻", BuscaUnica.palavras("新闻")))   // como começo de palavra
+        // Revisão de 03/12/2026: o meio continua "só contém" (3), o começo do nome vale mais; senão um ideograma comum
+        // ("台") ficava com a mesma nota em todo nome que o tivesse em qualquer ponto.
+        assertEquals(3, BuscaUnica.pontos("中央电视台新闻", BuscaUnica.palavras("新闻")))
+        assertEquals(3, BuscaUnica.pontos("中央电视台新闻", BuscaUnica.palavras("台")))
+        assertEquals(1, BuscaUnica.pontos("中央电视台新闻", BuscaUnica.palavras("中央")))
+        assertEquals(1, BuscaUnica.pontos("台湾台", BuscaUnica.palavras("台")))
         assertEquals(listOf("zh"), CanalBusca.buscar(canais, "新闻").map { it.canal.id })
         assertEquals(listOf("ru"), CanalBusca.buscar(canais, "первый канал").map { it.canal.id })
         // Latino continua pedindo 4 letras para casar no meio da palavra ("sic" não acha "music box").
         assertTrue(CanalBusca.buscar(listOf(c("m", "Music Box")), "sic").isEmpty())
+    }
+
+    @Test fun pedidoDeCanalCjkDeUmIdeogramaSoNaoCasaNoMeio() {
+        // Revisão de 03/12/2026: "台" (estação) está no nome de quase todo canal chinês; no meio do nome, um ideograma só
+        // não é pedaço de nome, como as 3 letras do latino ("sic" em "music"). Dois ou mais já são ("卫视" = satélite).
+        val cn = listOf(c("a", "中央电视台新闻"), c("b", "湖南卫视"), c("c", "浙江卫视"), c("d", "台湾台"))
+        assertEquals(listOf("d"), CanalBusca.buscar(cn, "台").map { it.canal.id })
+        assertEquals(setOf("b", "c"), CanalBusca.buscar(cn, "卫视").map { it.canal.id }.toSet())
+        // Tailandês é alfabético (sem espaço, mas letra por letra): no meio, as mesmas 4+ letras do latino.
+        val th = listOf(c("t", "ช่องข่าว"))
+        assertEquals(listOf("t"), CanalBusca.buscar(th, "ข่าว").map { it.canal.id })
+        assertTrue(CanalBusca.buscar(th, "อง").isEmpty())
     }
 
     @Test fun buscaNosAjustesComATvEmOutraLingua() {
@@ -154,6 +171,32 @@ class PlayerFilterScriptsTest {
     }
 
     /**
+     * Revisão de 03/12/2026: o grupo entra na conta da id, e lista árabe, russa ou chinesa costuma pôr título em inglês
+     * num grupo na própria escrita. Esse grupo era "" (ou só a parte latina) na id gravada: a id de série latina continua
+     * a mesma em QUALQUER grupo, senão o "Continuar", os vistos, o TMDB, os favoritos e a capa da HOME zeravam.
+     */
+    @Test fun idDeSerieLatinaNaoMudaComGrupoEmOutraEscrita() {
+        val grupos = listOf("مسلسلات أجنبية", "Сериалы", "VOD | Сериалы", "电视剧 HBO", "ΣΕΙΡΕΣ", "סדרות", "ซีรีส์",
+            "Séries", "Series ★", "Netflix 🇪🇸", "ＶＯＤ", "", "★")
+        val nomes = listOf("Breaking Bad", "Friends", "Game of Thrones", "Dark", "La Casa de Papel (2017)", "Ñandú 2")
+        for (g in grupos) for (n in nomes) assertEquals("\"$n\" em \"$g\"", idSerieAntiga(n, g), M3uVod.idSerie(n, g))
+        // E pelo montar (a id que vai para o Serie.chave gravado).
+        val cat = M3uVod.montar(listOf(c("bb", "Breaking Bad S01E01", url = "http://s/series/u/p/1.mp4", g = "مسلسلات أجنبية")), "f")
+        assertEquals(idSerieAntiga("Breaking Bad", "مسلسلات أجنبية"), cat.series.single().id)
+    }
+
+    /**
+     * Nome com parte latina E parte em outra escrita ("CCTV体育", "Кино 2023") muda de id DE PROPÓSITO: a id antiga só via
+     * a parte latina, e "CCTV体育" e "CCTV新闻" no mesmo grupo viravam uma série só (episódios sumiam). Quem tinha essa
+     * id antiga perde o "Continuar"/vistos daquela série uma vez; é o preço de separar as que estavam juntas.
+     */
+    @Test fun nomeMisturadoGanhaIdPropria() {
+        assertEquals(idSerieAntiga("CCTV体育", "体育"), idSerieAntiga("CCTV新闻", "体育"))           // antes: a mesma série
+        assertNotEquals(M3uVod.idSerie("CCTV体育", "体育"), M3uVod.idSerie("CCTV新闻", "体育"))
+        assertNotEquals(idSerieAntiga("CCTV体育", "体育"), M3uVod.idSerie("CCTV体育", "体育"))     // muda: documentado
+    }
+
+    /**
      * Todo caractere de escrita latina, comum (pontuação, símbolos, números) ou herdada (acentos), sozinho e entre
      * letras: a saída é a de antes. A única exceção de propósito é o bloco de formas de largura cheia/meia (FF00-FFEF),
      * que agora vira o caractere normal ("ＣＣＴＶ１" = "cctv1"; antes sumia).
@@ -216,5 +259,19 @@ class PlayerFilterScriptsTest {
         assertEquals("cctv5 体育", PlayerFiltro.normalizar("CCTV5体育"))       // latino e CJK colados: duas palavras
         assertEquals("mbc 2", PlayerFiltro.normalizar("MBC ٢"))              // dígito árabe-índico = 2
         assertEquals("قناة", PlayerFiltro.normalizar("قنـــاة"))              // tatweel (alongamento) não separa
+    }
+
+    @Test fun arabePersaEHebraico() {
+        // ZWNJ/ZWJ (U+200C/U+200D) no meio da palavra persa só mudam a forma da letra: não separam, e quem digita sem
+        // ele acha ("می‌خواهم" = "میخواهم").
+        assertEquals("میخواهم", PlayerFiltro.normalizar("می\u200Cخواهم"))
+        assertEquals(PlayerFiltro.normalizar("میخواهم"), PlayerFiltro.normalizar("می\u200Dخواهم"))
+        assertEquals("a b", PlayerFiltro.normalizar("a\u200Cb"))                 // no latino segue separando, como antes
+        // Vogais e hamza do árabe e pontos do hebraico saem, como o acento latino: "احمد" acha "أحمد".
+        assertEquals("احمد", PlayerFiltro.normalizar("أحمد"))
+        assertEquals("محمد", PlayerFiltro.normalizar("مُحَمَّد"))
+        assertEquals("الاخبارية", PlayerFiltro.normalizar("الإخبارية"))
+        assertEquals("שלום", PlayerFiltro.normalizar("שָׁלוֹם"))
+        assertEquals(listOf("ar"), PlayerFiltro.buscar(canais, "الاخبارية").map { it.id })
     }
 }
