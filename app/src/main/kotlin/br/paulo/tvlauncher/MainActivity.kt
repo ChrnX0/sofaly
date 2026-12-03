@@ -84,6 +84,7 @@ import br.paulo.tvlauncher.home.arteDoItem
 import br.paulo.tvlauncher.home.vitrineDoItem
 import br.paulo.tvlauncher.home.atualizarCruz
 import br.paulo.tvlauncher.home.conferirDormirNaCruz
+import br.paulo.tvlauncher.home.anunciarIlhaPendente
 import br.paulo.tvlauncher.home.atualizarIlha
 import br.paulo.tvlauncher.home.focarBotaoDaIlha
 import br.paulo.tvlauncher.home.naGaveta
@@ -468,6 +469,9 @@ class MainActivity : Activity() {
         recriarPendente?.let { m -> recriarPendente = null; recriar("pendente_$m"); if (recriando) return }
         desligarPrevia()   // na frente de novo: o onResume abaixo já confere a aparência
         homeNaFrente = true
+        // A fila da Ilha que chegou com outro app na frente: dita na volta, depois que a janela já está à vista (no
+        // próprio onResume o ViewRootImpl ainda pode estar parado e descartar o anúncio).
+        ui.postDelayed({ if (!isDestroyed && homeNaFrente) anunciarIlhaPendente() }, 600)
         dimmer.resume()   // a home que vai escurecendo no lugar do descanso (28/11/2026)
         ui.removeCallbacks(tarefaProgresso); ui.postDelayed(tarefaProgresso, ateAViradaDoMinuto())
         // A HOME foi recriada (pouca memória) e o pedido de PIN de um app travado veio no Intent do onCreate.

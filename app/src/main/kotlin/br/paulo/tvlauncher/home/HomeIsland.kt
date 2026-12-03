@@ -765,8 +765,12 @@ internal fun MainActivity.atualizarIlha() {
         val desc = if (fila.isEmpty()) null else BarraIlha.descricao("", fila).removePrefix(". ")
         pilula.contentDescription = desc
         anunciarIlha(pilula, desc)
-        if (desc == null) falaNaHora(pilula) { android.text.format.DateFormat.getTimeFormat(this).format(java.util.Date()) }
-        else pilula.accessibilityDelegate = null
+        // A hora entra no que o leitor lê na hora em que ele pergunta (nó do leitor), também com fila: o relógio da pílula
+        // é enfeite (ReaderQuiet), então o tique do minuto não vira aviso. Com fila: "fila. 14:50"; vazia: só a hora.
+        falaNaHora(pilula) {
+            val hora = android.text.format.DateFormat.getTimeFormat(this).format(java.util.Date())
+            pilula.contentDescription?.toString()?.takeIf { it.isNotEmpty() }?.let { "$it. $hora" } ?: hora
+        }
         BarraIlha.agora = BarraIlha.paraMcp(fila)
         (ilhaPontoView?.background as? GradientDrawable)?.setColor(when (BarraIlha.ponto(fila)) {
             BarraIlha.Ponto.ALERTA -> ILHA_VERMELHO
@@ -817,9 +821,19 @@ internal fun MainActivity.crescerIlhaTexto(texto: String, atencao: Boolean) {
  */
 private fun MainActivity.anunciarIlha(pilula: View, desc: String?) {
     if (desc == null) { ilhaAnunciada = null; return }
-    if (desc == ilhaAnunciada) return
+    // Com outro app na frente não diz nada e não marca como dito: a fila fica pendente para a volta ([anunciarIlhaPendente]).
+    if (desc == ilhaAnunciada || !homeNaFrente) return
     ilhaAnunciada = desc
-    if (homeNaFrente) pilula.announceForAccessibility(desc)
+    pilula.announceForAccessibility(desc)
+}
+
+/**
+ * Volta para a HOME (onResume): o que chegou na Ilha com outro app na frente não foi dito; diz agora a fila de agora, se
+ * ela não é a última dita.
+ */
+internal fun MainActivity.anunciarIlhaPendente() {
+    val pilula = ilhaPilula ?: return
+    anunciarIlha(pilula, pilula.contentDescription?.toString())
 }
 
 /** Mostra o evento da vez (rodízio) na pílula; só mexe nas views quando ele muda. */

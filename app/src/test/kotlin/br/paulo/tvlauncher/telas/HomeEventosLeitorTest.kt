@@ -41,6 +41,9 @@ import java.util.concurrent.TimeUnit
  * - Cada passo na cruz: um TYPE_VIEW_FOCUSED da cruz com o rótulo novo, no 1º quadro, e no máximo um aviso de mudança
  *   (o da descrição). Nada de views escondidas.
  * - Fim da fila: nada. Volta da faixa de cima: um VIEW_FOCUSED só.
+ * - O texto que não cabe andando de verdade (animador rodando, scrollX > 0): nada.
+ * - 1º foco com o rótulo nulo: o último VIEW_FOCUSED da cruz leva o rótulo de agora.
+ * Sem rede (proxy que recusa): uma resposta de verdade do clima, numa hora qualquer, mudava a tela no meio da fase parada.
  * O relatório completo (com a pilha de quem pediu cada aviso) fica em app/build/a11y-home.txt.
  * [OrigemA11yShadow] guarda quem pediu cada aviso de mudança (a pilha na hora do pedido; o evento em si sai depois,
  * juntado pelo ViewRootImpl a cada 100 ms).
@@ -105,7 +108,27 @@ class HomeEventosLeitorTest {
 
     private fun am() = RuntimeEnvironment.getApplication().getSystemService(AccessibilityManager::class.java)
 
-    @After fun soltar() { gravando = false; pedidos.clear(); pilhasEnvio.clear() }
+    /** As propriedades de proxy de antes do teste (null = não havia), devolvidas no [soltar]. */
+    private val proxyAntes = listOf("https.proxyHost", "https.proxyPort", "http.proxyHost", "http.proxyPort").associateWith { System.getProperty(it) }
+
+    @After fun soltar() {
+        gravando = false; pedidos.clear(); pilhasEnvio.clear()
+        for ((k, v) in proxyAntes) if (v == null) System.clearProperty(k) else System.setProperty(k, v)
+    }
+
+    /**
+     * Sem rede (como AuditoriaTelasTest/TelasTest): uma resposta de verdade do clima chegava numa hora qualquer do relógio
+     * do Robolectric (a busca roda numa thread de verdade) e trocava o ícone do clima no meio da fase parada (2 avisos de
+     * MainActivity.mostrarIcone, teste instável). Proxy que recusa (127.0.0.1:9) e sem o clima guardado na memória: a
+     * busca falha logo e nada muda na tela.
+     */
+    private fun semRede() {
+        br.paulo.tvlauncher.weather.ClimaMet.esquecerCache()
+        br.paulo.tvlauncher.weather.WeatherApiSource.esquecerCache()
+        br.paulo.tvlauncher.weather.OpenModelsSource.esquecerCache()
+        System.setProperty("https.proxyHost", "127.0.0.1"); System.setProperty("https.proxyPort", "9")
+        System.setProperty("http.proxyHost", "127.0.0.1"); System.setProperty("http.proxyPort", "9")
+    }
 
     private fun idVista(v: View): Int = View::class.java.getMethod("getAccessibilityViewId").invoke(v) as Int
     private fun idOrigem(e: AccessibilityEvent): Long = AccessibilityRecord::class.java.getMethod("getSourceNodeId").invoke(e) as Long
@@ -129,6 +152,7 @@ class HomeEventosLeitorTest {
 
     @Test fun eventosDeAcessibilidadeNaHome() {
         InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
+        semRede()
         val app = RuntimeEnvironment.getApplication()
         br.paulo.tvlauncher.home.SplashOverlay.setEnabled(app, false)
         val sam: ShadowAccessibilityManager = shadowOf(am())
@@ -149,6 +173,12 @@ class HomeEventosLeitorTest {
         val eventos = ArrayList<Evento>()
         check(pilhasEnvio.size == sam.sentAccessibilityEvents.size) { "pilhas ${pilhasEnvio.size} != eventos ${sam.sentAccessibilityEvents.size}" }
         var lidos = sam.sentAccessibilityEvents.size
+        // O 1º foco da cruz ao abrir a HOME: o VIEW_FOCUSED do Android leva a descrição de antes do ouvinte de foco (nula
+        // se a cruz ainda não tinha anunciado nada). O último VIEW_FOCUSED dela na abertura tem de levar um rótulo.
+        val idCruz = idVista(cruz)
+        val focosAbrindo = sam.sentAccessibilityEvents.take(lidos).filter {
+            it.eventType == AccessibilityEvent.TYPE_VIEW_FOCUSED && (idOrigem(it) and 0xFFFFFFFFL).toInt() == idCruz }
+        saida.append("A11YHOME abertura: ${focosAbrindo.size} VIEW_FOCUSED da cruz, rótulos ${focosAbrindo.map { it.contentDescription?.toString()?.take(40) }}\n")
         gravando = true
         pedidos.clear()
         val t0 = SystemClock.uptimeMillis()
@@ -170,7 +200,7 @@ class HomeEventosLeitorTest {
             }
             lidos = todos.size
         }
-        fun passar(ms: Long) { var r = ms; while (r > 0) { val p = minOf(100L, r); ShadowLooper.idleMainLooper(p, TimeUnit.MILLISECONDS); colher(); r -= p } }
+        fun passar(ms: Long, aCada: () -> Unit = {}) { var r = ms; while (r > 0) { val p = minOf(100L, r); ShadowLooper.idleMainLooper(p, TimeUnit.MILLISECONDS); colher(); aCada(); r -= p } }
         val fases = ArrayList<Fase>()
 
         // 1) parado 70 s: a HOME assenta (no Robolectric a rede cai: chega o "Sem internet" na Ilha, uma mudança de verdade)
@@ -218,16 +248,68 @@ class HomeEventosLeitorTest {
         val horaDepois = a.ilhaHora?.text?.toString()
         fases += Fase("parado 65s (hora $horaAntes -> $horaDepois)", ini, SystemClock.uptimeMillis() - t0, "parado")
 
-        // 4) o estado do item que não cabe "anda" (StripLayer.andarTexto): texto longo forçado e 12 s parado
+        // 4) o estado do item que não cabe "anda" (StripLayer.andarTexto): texto longo forçado e 12 s parado. As condições
+        //    de verdade da rolagem, forçadas: animações ligadas (escala 1), movimento COMPLETO (o juiz dos quadros do
+        //    Robolectric, lento, rebaixa para PARADO), texto mais largo que a view e a view à vista. E a rolagem tem de
+        //    acontecer (animador rodando, scrollX > 0); sem isso a fase não prova nada.
+        android.provider.Settings.Global.putFloat(app.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+        runCatching { android.animation.ValueAnimator::class.java.getMethod("setDurationScale", Float::class.javaPrimitiveType).invoke(null, 1f) }
+        br.paulo.tvlauncher.observer.DesempenhoTv.aoPesado = null
+        cruz.nivel = br.paulo.tvlauncher.home.MovimentoAdaptativo.Nivel.COMPLETO
+        passar(300)
         val desc = cruz.descricaoDoMundo()
-        val strip = desc.parent.parent as View
-        desc.text = "Um texto de estado bem comprido que não cabe na linha, ".repeat(6)
+        val strip = generateSequence(desc.parent) { it.parent }.first { it is br.paulo.tvlauncher.home.StripLayer } as br.paulo.tvlauncher.home.StripLayer
+        fun campo(nome: String) = br.paulo.tvlauncher.home.StripLayer::class.java.getDeclaredField(nome).apply { isAccessible = true }
+        fun metodo(nome: String) = br.paulo.tvlauncher.home.StripLayer::class.java.getDeclaredMethod(nome).apply { isAccessible = true }
+        // Cada passo da rolagem, na hora (o Robolectric pode rodar vários quadros do animador num passo de [passar]).
+        var maxScroll = 0
+        var animou = false
+        desc.setOnScrollChangeListener { _, x, _, _, _ ->
+            maxScroll = maxOf(maxScroll, x)
+            if ((campo("rolagem").get(strip) as? android.animation.ValueAnimator)?.isRunning == true) animou = true
+        }
+        // Só um pouco maior que a linha (uns 500 px a andar, ~7 s): o Robolectric pode passar o animador inteiro dentro de um
+        // passo de [passar], e o relógio anda junto. Um texto enorme (53 s andando) empurrava a fase para perto do descanso
+        // da HOME (2 min sem tecla).
+        val forcado = "Um texto de estado bem comprido que não cabe na linha, ".repeat(2)
+        var sobra = 0
+        var condicoes = ""
+        var tentativas = 0
         ini = SystemClock.uptimeMillis() - t0
-        var rolou = runCatching { strip.javaClass.getDeclaredMethod("rolar").apply { isAccessible = true }.invoke(strip); "ok" }.getOrElse { "rolar() falhou: $it" }
-        passar(4000)
-        rolou += " rolagem=" + (strip.javaClass.getDeclaredField("rolagem").apply { isAccessible = true }.get(strip) != null) + " scrollX=${desc.scrollX}"
-        passar(8000)
-        fases += Fase("texto andando (forçado) $rolou", ini, SystemClock.uptimeMillis() - t0, "rolagem")
+        // O tique do minuto reescreve a descrição do item (o texto forçado volta a caber e a rolagem recomeça do zero). Se
+        // ele cair antes de o texto andar, força de novo: o próximo tique só vem 60 s depois. (Esperar a virada não serve:
+        // parada por 2 min, a HOME entra no descanso e a barra some.)
+        while (tentativas < 3 && maxScroll == 0) {
+            tentativas++
+            desc.text = forcado
+            passar(200)   // mede e desenha o texto novo
+            sobra = metodo("sobraDoTexto").invoke(strip) as Int
+            condicoes = "escala=${android.animation.ValueAnimator.getDurationScale()} nivel=${strip.nivel} sobra=${sobra}px " +
+                "visivel=${strip.isShown && desc.isShown} largura=${desc.width}"
+            metodo("rolar").invoke(strip)
+            for (i in 0 until 40) { if (maxScroll > 0 || desc.text.toString() != forcado) break; passar(100) }
+        }
+        passar(maxOf(0L, 12_000 - (SystemClock.uptimeMillis() - t0 - ini)))
+        desc.setOnScrollChangeListener(null)
+        fases += Fase("texto andando (forçado, $tentativas tentativa(s)) $condicoes animou=$animou scrollX max=$maxScroll", ini, SystemClock.uptimeMillis() - t0, "rolagem")
+        val rolouDeVerdade = animou && maxScroll > 0
+
+        // 5) 1º foco com o rótulo velho: a cruz sem foco e sem descrição (como ao abrir a HOME, antes de qualquer anunciar)
+        //    ganha o foco. O VIEW_FOCUSED do Android sai nulo; o último da cruz tem de levar o rótulo de agora.
+        for (i in 0 until 8) {
+            if (!cruz.isFocused) break
+            if (!a.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_UP))) raiz.findFocus()?.focusSearch(View.FOCUS_UP)?.requestFocus(View.FOCUS_UP)
+            a.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_DPAD_UP))
+            passar(1000)
+        }
+        val saiu = !cruz.isFocused
+        passar(1000)
+        ini = SystemClock.uptimeMillis() - t0
+        cruz.contentDescription = null
+        cruz.requestFocus()
+        colher()
+        passar(2000)
+        fases += Fase("1º foco com rótulo nulo (saiu da cruz=$saiu)", ini, SystemClock.uptimeMillis() - t0, "primeiro", null, cruz.contentDescription?.toString())
         gravando = false
 
         // ---------------------------------------------------------------- relatório
@@ -258,8 +340,8 @@ class HomeEventosLeitorTest {
         val mudanca = AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED
         val foco = AccessibilityEvent.TYPE_VIEW_FOCUSED
         // Nenhuma fase avisa mudança de view que o leitor não vê (o "node is null" do TalkBack), fora a faixa de cima,
-        // que esconde a barra no mesmo passo em que tira o foco dela.
-        for (f in fases.filter { it.tipo != "faixa" && it.tipo != "volta" }) doFase(f).filter { it.escondida }.forEach { falhas += "${f.nome}: evento de view escondida ${linha(it)}" }
+        // que esconde a barra no mesmo passo em que tira o foco dela (a volta do 1º foco também sai de lá).
+        for (f in fases.filter { it.tipo != "faixa" && it.tipo != "volta" && it.tipo != "primeiro" }) doFase(f).filter { it.escondida }.forEach { falhas += "${f.nome}: evento de view escondida ${linha(it)}" }
         // Assentando, só a chegada do "Sem internet" (pílula, barra, anúncio): era 15 com a região viva.
         fases.first { it.tipo == "assentar" }.let { f -> doFase(f).size.let { n -> if (n > 6) falhas += "${f.nome}: $n eventos (teto 6)" } }
         // Parado: nada, nem na virada do minuto.
@@ -267,8 +349,25 @@ class HomeEventosLeitorTest {
             if (horaAntes == horaDepois) falhas += "${f.nome}: o relógio da Ilha não virou o minuto ($horaAntes): a fase não prova nada"
             doFase(f).forEach { falhas += "${f.nome}: evento com a HOME parada ${linha(it)}" }
         }
-        // A rolagem do texto que não cabe, e a troca dele, não avisam nada (o StripLayer é invisível para o leitor).
-        fases.first { it.tipo == "rolagem" }.let { f -> doFase(f).forEach { falhas += "${f.nome}: ${linha(it)}" } }
+        // A rolagem do texto que não cabe, e a troca dele, não avisam nada (o StripLayer é invisível para o leitor). Só vale
+        // se a rolagem aconteceu de verdade.
+        fases.first { it.tipo == "rolagem" }.let { f ->
+            if (!rolouDeVerdade) falhas += "${f.nome}: o texto não andou ($condicoes): a fase não prova nada"
+            if (sobra <= 0) falhas += "${f.nome}: o texto forçado cabe na linha ($condicoes)"
+            doFase(f).forEach { falhas += "${f.nome}: ${linha(it)}" }
+        }
+        // O 1º foco: o último VIEW_FOCUSED da cruz leva o rótulo de agora (o do Android sai com o velho), no 1º quadro, e
+        // no máximo 2 (o do Android e o nosso).
+        if (focosAbrindo.isNotEmpty() && focosAbrindo.last().contentDescription.isNullOrEmpty())
+            falhas += "abertura: o último VIEW_FOCUSED da cruz saiu sem rótulo (${focosAbrindo.size} ao todo)"
+        fases.first { it.tipo == "primeiro" }.let { f ->
+            val focos = doFase(f).filter { it.tipo == foco && it.vista === cruz }
+            if (!saiu) falhas += "${f.nome}: o foco não saiu da cruz (o roteiro de teclas quebrou?)"
+            if (f.rotuloDepois.isNullOrEmpty()) falhas += "${f.nome}: a cruz ficou sem rótulo depois do foco"
+            if (focos.isEmpty() || focos.size > 2 || focos.last().cd != f.rotuloDepois)
+                falhas += "${f.nome}: quer 1-2 VIEW_FOCUSED da cruz, o último com \"${f.rotuloDepois}\", veio ${focos.map { linha(it) + " cd=" + it.cd }}"
+            focos.lastOrNull()?.let { e -> if (e.t - f.de > 100) falhas += "${f.nome}: o VIEW_FOCUSED com o rótulo saiu ${e.t - f.de} ms depois do foco (teto 100)" }
+        }
         // Cada passo na cruz: 1 VIEW_FOCUSED da cruz com o rótulo novo, no 1º quadro, e no máximo 1 aviso de mudança.
         var passos = 0
         for (f in fases.filter { it.tipo == "cruz" }) {
@@ -297,7 +396,7 @@ class HomeEventosLeitorTest {
         }
         if (fases.none { it.tipo == "volta" }) falhas += "a volta da faixa de cima para a cruz não aconteceu (o roteiro de teclas quebrou?)"
         // Faixa de cima (abre/fecha a barra e a gaveta da Ilha: mudança de verdade): teto 8 por tecla (eram 10-22).
-        for (f in fases.filter { it.tipo == "faixa" || it.tipo == "volta" }) doFase(f).size.let { n -> if (n > 8) falhas += "${f.nome}: $n eventos (teto 8)" }
+        for (f in fases.filter { it.tipo == "faixa" || it.tipo == "volta" || it.tipo == "primeiro" }) doFase(f).size.let { n -> if (n > 8) falhas += "${f.nome}: $n eventos (teto 8)" }
 
         a.finish()
         assertTrue("HOME barulhenta para o leitor de tela (relatório em app/build/a11y-home.txt):\n" + falhas.joinToString("\n"), falhas.isEmpty())

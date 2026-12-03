@@ -154,8 +154,15 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         strip = StripLayer(ctx)
         addView(strip, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
         // O Android já manda o TYPE_VIEW_FOCUSED de quem ganhou o foco (View.onFocusChanged, antes deste ouvinte, com a
-        // descrição de agora): mandar outro aqui dava dois por volta à cruz (caça TalkBack lento, 02/12/2026).
-        setOnFocusChangeListener { _, _ -> posicionar(animar = false); anunciar(evento = false) }
+        // descrição de agora): mandar outro aqui dava dois por volta à cruz (caça TalkBack lento, 02/12/2026). Mas o dele
+        // leva a descrição de ANTES deste ouvinte: no 1º foco (antes de qualquer anunciar) ou com o item trocado sem foco,
+        // ela é nula ou velha. Só então vai o nosso, com o rótulo novo (o leitor fala o último).
+        setOnFocusChangeListener { _, ganhou ->
+            val antes = contentDescription?.toString()
+            posicionar(animar = false)
+            anunciar(evento = false)
+            if (ganhou && isFocused && contentDescription?.toString() != antes) sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_FOCUSED)
+        }
     }
 
     /** Troca o conteúdo. Mesmos ids: atualiza no lugar. Ids diferentes: refaz o estado e mantém o lugar ([CruzLogica.reajustar]). */
