@@ -104,7 +104,8 @@ internal fun MainActivity.mostrarTocando(p: TocandoAgoraTv.Pilula?, icone: andro
         capaTocandoDe = de
         if (p.capa != null) capaTocando.setImageBitmap(p.capa) else capaTocando.setImageDrawable(icone)
     }
-    pilulaTocando.contentDescription = getString(R.string.l75_pilula, p.titulo, p.subtitulo)
+    // Pausada, o leitor de tela diz "Pausado", não "Tocando agora" (caça 03/12/2026: as barras paravam, a fala não).
+    pilulaTocando.contentDescription = getString(if (p.tocando) R.string.l75_pilula else R.string.l75_pilula_paused, p.titulo, p.subtitulo)
     capsulaTocando.visibility = View.VISIBLE
     // Pausada: some sozinha depois do prazo. A nossa rádio: confere também tocando (se o ":player" cair, não há aviso).
     // Só com a HOME na frente: por trás de um app não há pílula para conferir, e o onResume confere de novo.
