@@ -34,13 +34,21 @@ object TunelTailscale {
     private const val PREFS = "tunel_seguro"     // fora do backup
     private const val APELIDO = "tailscale_chave"
     private const val CHAVE_PREFIXO = "prefixo"
+    private const val CHAVE_HOSTNAME = "hostname"
     /**
      * Nome na rede Tailscale: prefixo + o nome do aparelho nas configurações da TV (NomeNo). TV nova nasce "sofaly-";
      * a que já tinha entrado no Tailscale segue "onetv-" (o endereço público, o conector MCP e as outras TVs dependem
-     * dele) até alguém pedir a troca ([trocarPrefixo]). A escolha fica gravada na 1ª vez e não muda sozinha.
+     * dele) até alguém pedir a troca ([trocarPrefixo]). O NOME INTEIRO fica gravado na 1ª vez (03/12/2026; antes só o
+     * prefixo, e renomear a TV nas configurações renomeava o nó e quebrava o conector) e não muda sozinho
+     * ([NomeNo.hostnamePara]). Vai no backup da mesma TV junto com o crachá; para outra TV, não (IDENTIDADE_DA_TV).
      */
-    fun nomeNo(ctx: Context): String =
-        NomeNo.montar(DeviceName.of(ctx), prefixo(ctx))
+    fun nomeNo(ctx: Context): String {
+        val p = prefs(ctx)
+        val salvo = p.getString(CHAVE_HOSTNAME, null)
+        val escolhido = NomeNo.hostnamePara(salvo, nome(ctx), DeviceName.of(ctx), prefixo(ctx))
+        if (salvo != escolhido) p.edit().putString(CHAVE_HOSTNAME, escolhido).apply()
+        return escolhido
+    }
 
     /** "sofaly" ou "onetv" (ver [nomeNo]). */
     fun prefixo(ctx: Context): String {
@@ -59,10 +67,12 @@ object TunelTailscale {
     fun trocarPrefixo(ctx: Context, novo: String): String {
         if (novo !in NomeNo.PREFIXOS) return "prefixo inválido: use ${NomeNo.PREFIXOS.joinToString(" ou ")}"
         val antes = nomeNo(ctx)
-        prefs(ctx).edit().putString(CHAVE_PREFIXO, novo).apply()
-        if (prefixo(ctx) == NomeNo.prefixoDe(antes)) return "já era $antes"
+        if (NomeNo.prefixoDe(antes) == novo) { prefs(ctx).edit().putString(CHAVE_PREFIXO, novo).apply(); return "já era $antes" }
+        // O único caminho que troca o nome gravado: monta de novo com o nome do aparelho de agora.
+        val depois = NomeNo.montar(DeviceName.of(ctx), novo)
+        prefs(ctx).edit().putString(CHAVE_PREFIXO, novo).putString(CHAVE_HOSTNAME, depois).apply()
         reiniciar()
-        return "$antes -> ${nomeNo(ctx)}; túnel reiniciando (o endereço novo aparece em tailscale_prefixo depois do login)"
+        return "$antes -> $depois; túnel reiniciando (o endereço novo aparece em tailscale_prefixo depois do login)"
     }
 
     /** Para o adb: prefixo, nome que o túnel usa e o endereço que ele recebeu. */

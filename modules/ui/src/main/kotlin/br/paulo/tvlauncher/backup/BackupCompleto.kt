@@ -186,7 +186,9 @@ object BackupCompleto {
      * dele) e a assinatura das regras já gravadas. Ficam de fora quando o backup vai para OUTRA TV (MudarDeTv), como o
      * crachá do Tailscale: a TV antiga segue ligada, e as duas com o mesmo id brigariam. A TV nova liga de novo e ganha o seu.
      */
-    val IDENTIDADE_DA_TV = mapOf("adguard_seguro" to setOf("aparelho", "host", "assinatura"))
+    val IDENTIDADE_DA_TV = mapOf("adguard_seguro" to setOf("aparelho", "host", "assinatura"),
+        // O nome no Tailscale e o endereço são desta TV (03/12/2026): a TV nova escolhe o dela (sofaly-<nome>).
+        "tunel_seguro" to setOf("nome", "prefixo", "hostname"))
 
     /** Tira de [prefs] (as preferências do backup, por arquivo) a identidade desta TV. Pura. */
     fun tirarIdentidadeDaTv(prefs: JSONObject) {

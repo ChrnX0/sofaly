@@ -50,4 +50,27 @@ object NomeNo {
         jaEntrou -> PREFIXO_ANTIGO
         else -> PREFIXO
     }
+
+    private val ROTULO = Regex("^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$")
+
+    /** Vale como rótulo DNS (o que o tsnet aceita como Hostname sem mexer)? */
+    fun rotuloValido(nome: String?): Boolean = nome != null && ROTULO.matches(nome)
+
+    /**
+     * O nome que esta TV manda ao Tailscale (TUNEL_NOME), 03/12/2026. O tsnet manda o Hostname a cada partida e o
+     * Tailscale RENOMEIA o nó quando ele muda: o endereço público (e o conector MCP do claude.ai, e as outras TVs) quebra.
+     * Por isso o nome fica gravado ([salvo]) e só muda pela troca pedida (TunelTailscale.trocarPrefixo) ou pelo "Esquecer".
+     * Sem nada gravado: [montar] com o [prefixo] da TV, que é o que ela já mandava; mas se ela já tem endereço
+     * ([enderecoSalvo]) e o nome montado não bate com ele (aparelho renomeado, reset com o nome de fábrica), vale o rótulo
+     * do endereço, que é o nome que o nó tem hoje. "-1", "-2"... no endereço é o Tailscale desempatando nome repetido:
+     * o nome mandado continua o montado. Puro.
+     */
+    fun hostnamePara(salvo: String?, enderecoSalvo: String?, nomeAparelho: String?, prefixo: String): String {
+        if (rotuloValido(salvo)) return salvo!!
+        val montado = montar(nomeAparelho, prefixo)
+        val rotulo = enderecoSalvo?.lowercase()?.takeIf { it.endsWith(".ts.net") }?.substringBefore('.')?.takeIf { rotuloValido(it) }
+            ?: return montado
+        val desempate = Regex(Regex.escape(montado) + "-\\d+")
+        return if (rotulo == montado || desempate.matches(rotulo)) montado else rotulo
+    }
 }
