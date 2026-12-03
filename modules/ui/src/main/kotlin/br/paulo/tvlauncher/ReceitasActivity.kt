@@ -72,7 +72,16 @@ class ReceitasActivity : Activity() {
         val voltar = Estilo.botao(this, getString(R.string.rec_voltar), primario = false).apply { setOnClickListener { escolher() } }
         val aplicar = Estilo.botao(this, getString(R.string.rec_aplicar)).apply {
             setOnClickListener {
-                val feito = { ReceitasTv.aplicar(this@ReceitasActivity, r); resumo(r) }
+                // Aplicar grava várias chaves (commit) e as regras do player (Keystore): no fundo, o resumo volta na tela
+                // (caça 03/12/2026).
+                val feito = {
+                    isEnabled = false
+                    val app = applicationContext
+                    Fundo.rodar("receitas-aplicar") {
+                        ReceitasTv.aplicar(app, r)
+                        runOnUiThread { if (!isDestroyed) resumo(r) }
+                    }
+                }
                 if (Receitas.pedePin(m, temPin)) PinNaTela.pedir(this@ReceitasActivity, getString(R.string.rec_pin)) { feito() } else feito()
             }
         }
@@ -93,7 +102,17 @@ class ReceitasActivity : Activity() {
 
     private fun desfazer() {
         val m = ReceitasTv.mudancasDesfazer(this)
-        val feito = { ReceitasTv.desfazer(this); TvNotice.quick(applicationContext, getString(R.string.rec_titulo), getString(R.string.rec_desfeita)); escolher() }
+        val app = applicationContext
+        val feito = {
+            Fundo.rodar("receitas-desfazer") {
+                ReceitasTv.desfazer(app)
+                runOnUiThread {
+                    TvNotice.quick(app, getString(R.string.rec_titulo), getString(R.string.rec_desfeita))
+                    if (!isDestroyed) escolher()
+                }
+            }
+            Unit
+        }
         if (Receitas.pedePin(m, PainelArmazem.temPin(this))) PinNaTela.pedir(this, getString(R.string.rec_pin)) { feito() } else feito()
     }
 

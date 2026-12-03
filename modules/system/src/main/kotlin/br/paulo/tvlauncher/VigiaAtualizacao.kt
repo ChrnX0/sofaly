@@ -146,7 +146,7 @@ object VigiaAtualizacao {
         val tela = VigiaRegras.telaDoErro(classesDaPilha(erro))
         // Com o processo morrendo: uma linha no arquivo, sem thread nova.
         br.paulo.tvlauncher.observer.SofyBusTv.emit(ctx, br.paulo.tvlauncher.observer.SofyBus.Source.CRASH, "launcher_crash", ok = false,
-            detail = "${erro.javaClass.simpleName}${tela?.let { " em $it" } ?: ""}")
+            detail = "${erro.javaClass.simpleName}${tela?.let { " em $it" } ?: ""}", agora = true)   // o processo morre já
         val q = mexer(ctx) { val q = VigiaRegras.aoCair(it, versao(), System.currentTimeMillis(), tela); q.estado to q } ?: return
         if (q.marcouRuim) Log.e(TAG, "versão ${versao()} caiu ${VigiaRegras.QUEDAS_PARA_RUIM} vezes: marcada ruim (tela: ${tela ?: "?"})")
     }

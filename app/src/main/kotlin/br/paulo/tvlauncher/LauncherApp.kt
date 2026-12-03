@@ -106,6 +106,8 @@ class LauncherApp : Application() {
             override fun onActivityStarted(a: android.app.Activity) {
                 telasAbertas++   // onTrimMemory: os fundos só soltam sem tela nossa visível
                 Estilo.tirarCorDaJanelaSeCoberta(a)   // Estilo.kt
+                // A foto do fundo da próxima tela, lida no fundo (o Estilo.fundoTela dela não decodifica na thread da tela).
+                br.paulo.tvlauncher.home.GlassBackground.aquecer(a)
             }
             // Ideia 47 (TamanhoTexto.kt): o tamanho do texto escolhido, antes do onCreate de cada tela (Android 10+).
             override fun onActivityPreCreated(a: android.app.Activity, salvo: android.os.Bundle?) {

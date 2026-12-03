@@ -171,9 +171,14 @@ class MidiaRedeActivity : Activity() {
         desenharRaiz()
         procurar()
         intent.getStringExtra(EXTRA_BUSCA)?.trim()?.takeIf { it.length >= 2 }?.let { q ->
-            val c = runCatching { MidiaArmazem.contas(this) }.getOrDefault(emptyList()).firstOrNull { it.ehJellyOuEmby || it.tipo == ContaMidia.PLEX }
-            if (c != null) entrar(if (c.tipo == ContaMidia.PLEX) Origem.PlexO(c) else Origem.Jelly(c),
-                (if (c.tipo == ContaMidia.PLEX) Plex.BUSCA else Jellyfin.BUSCA) + q, "“$q”")
+            val app = applicationContext
+            Fundo.rodar("rede-busca") {
+                val c = runCatching { MidiaArmazem.contas(app) }.getOrDefault(emptyList()).firstOrNull { it.ehJellyOuEmby || it.tipo == ContaMidia.PLEX }
+                if (c != null) tela.post {
+                    if (!isDestroyed) entrar(if (c.tipo == ContaMidia.PLEX) Origem.PlexO(c) else Origem.Jelly(c),
+                        (if (c.tipo == ContaMidia.PLEX) Plex.BUSCA else Jellyfin.BUSCA) + q, "“$q”")
+                }
+            }
         }
     }
 
@@ -187,9 +192,32 @@ class MidiaRedeActivity : Activity() {
 
     // ---------------------------------------------------------------- raiz: contas + achados + adicionar
 
-    /** Refaz o 1º nível. Lê o disco (um arquivo pequeno). [texto] null = o resumo padrão; [focarConta] = id da conta a focar. */
-    internal fun desenharRaiz(texto: String? = null, focarConta: String? = null) {
-        val contas = runCatching { MidiaArmazem.contas(this) }.getOrDefault(emptyList())
+    /**
+     * As contas como lidas por último. O arquivo é cifrado pelo Keystore (disco + IPC) e a trava dele é a mesma de quem
+     * salva: lido fora da thread da tela (caça 03/12/2026). Null = ainda não lidas.
+     */
+    private var contasLidas: List<ContaMidia>? = null
+
+    /** Relê as contas no fundo; mudaram (ou a primeira leitura): redesenha a raiz com os mesmos [texto] e [focarConta]. */
+    private fun relerContas(texto: String?, focarConta: String?) {
+        val app = applicationContext
+        Fundo.rodar("rede-contas") {
+            val c = runCatching { MidiaArmazem.contas(app) }.getOrDefault(emptyList())
+            tela.post {
+                if (isDestroyed || c == contasLidas) return@post
+                contasLidas = c
+                if (pilha.size == 1) desenharRaiz(texto, focarConta, reler = false)
+            }
+        }
+    }
+
+    /**
+     * Refaz o 1º nível, das contas já lidas, e confere o disco no fundo ([relerContas]). [texto] null = o resumo padrão;
+     * [focarConta] = id da conta a focar.
+     */
+    internal fun desenharRaiz(texto: String? = null, focarConta: String? = null, reler: Boolean = true) {
+        if (reler) relerContas(texto, focarConta)
+        val contas = contasLidas.orEmpty()
         val itens = ArrayList<Any>()
         val volumes = volumesUsb()
         if (volumes.isNotEmpty()) {

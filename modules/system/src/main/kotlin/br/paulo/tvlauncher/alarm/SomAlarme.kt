@@ -40,20 +40,39 @@ object SomAlarme {
     fun rampaReal(seg: Int) = RAMPAS.lastOrNull { it <= seg } ?: RAMPAS.first()
     fun rampaTexto(seg: Int) = if (rampaReal(seg) <= RAMPA_MIN_SEG) txt(R.string.som_rampa1) else txt(R.string.som_rampa2)
 
-    /** Cria o player em loop, ainda não iniciado (chame start()). null se o arquivo falhar. [CANAL] = o suave (prévia e plano B). */
-    fun criar(ctx: Context, som: Int): MediaPlayer? = try {
-        val afd = ctx.assets.openFd(ARQUIVOS[if (deFora(som)) 0 else som.coerceIn(0, ARQUIVOS.size - 1)])
-        MediaPlayer().apply {
-            setAudioAttributes(AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_MEDIA)
-                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
-            setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
-            afd.close()
-            isLooping = true
-            prepare()
+    /**
+     * Cria o player em loop, sem segurar a thread de quem chama (caça 03/12/2026): o prepare() síncrono de antes esperava o mediaserver abrir
+     * o arquivo na thread da tela, quando o alarme abria e a cada prévia. [pronto] recebe o player preparado, ainda não
+     * iniciado, ou null se falhou (aí este player já está solto); vem na thread de quem chamou (precisa de Looper).
+     * [CANAL] = o suave (prévia e plano B). Devolve o player em preparo, para soltar (release) se a tela fechar antes; solto antes de ficar pronto, [pronto]
+     * não vem.
+     */
+    fun criarSemEsperar(ctx: Context, som: Int, pronto: (MediaPlayer?) -> Unit): MediaPlayer? {
+        var avisou = false
+        fun avisar(mp: MediaPlayer?) { if (!avisou) { avisou = true; pronto(mp) } }
+        var mp: MediaPlayer? = null
+        return try {
+            val afd = ctx.assets.openFd(ARQUIVOS[if (deFora(som)) 0 else som.coerceIn(0, ARQUIVOS.size - 1)])
+            MediaPlayer().also { m ->
+                mp = m
+                m.setAudioAttributes(AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
+                m.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+                afd.close()
+                m.isLooping = true
+                m.setOnPreparedListener { avisar(it) }
+                m.setOnErrorListener { p, o, extra ->
+                    Log.w("TvLauncher.Alarme", "som $som falhou: erro $o/$extra")
+                    p.release(); avisar(null); true
+                }
+                m.prepareAsync()
+            }
+        } catch (e: Exception) {
+            Log.w("TvLauncher.Alarme", "som $som falhou: $e")
+            runCatching { mp?.release() }
+            avisar(null)
+            null
         }
-    } catch (e: Exception) {
-        Log.w("TvLauncher.Alarme", "som $som falhou: $e")
-        null
     }
 }

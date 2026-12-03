@@ -34,19 +34,24 @@ object ContinuarOutraTv {
     fun doPlayer(ctx: Context, i: Intent) {
         val app = ctx.applicationContext
         val host = i.getStringExtra("host") ?: return
-        // Casa do relay: quem recebe usa o remetente que o envelope prova, não este "de".
-        val pelaInternet = RelayCasas.idDoHost(host) != null
-        val eu = (if (pelaInternet) RelayTv.identidade(app)?.id?.let(RelayCasas::host) else EntreTvs.meuHost(app)) ?: return
-        // Outra casa (#543): o endereço do vídeo fica aqui. Ele aponta para a rede desta casa (ou leva token do
-        // servidor de mídia) e lá nem toca; a outra TV abre pelo título/chave, como um canal.
-        val c = JuntoRegras.Continuar(i.getStringExtra("titulo").orEmpty(), i.getStringExtra("chave") ?: return,
-            i.getLongExtra("pos", 0), if (pelaInternet) null else i.getStringExtra("url"), eu, br.paulo.tvlauncher.network.Cenas.gerarToken())
-        synchronized(enviados) {
-            val agora = System.currentTimeMillis()
-            enviados.entries.removeAll { agora - it.value > 5 * 60_000L }
-            enviados[c.token] = agora
-        }
+        val titulo = i.getStringExtra("titulo").orEmpty()
+        val chave = i.getStringExtra("chave") ?: return
+        val pos = i.getLongExtra("pos", 0)
+        val url = i.getStringExtra("url")
+        // Tudo no fundo (caça 03/12/2026): a identidade do relay abre o Keystore na primeira vez, e o receiver que chama
+        // isto roda na thread da tela do processo principal.
         Fundo.rodar("continuar-enviar") {
+            // Casa do relay: quem recebe usa o remetente que o envelope prova, não este "de".
+            val pelaInternet = RelayCasas.idDoHost(host) != null
+            val eu = (if (pelaInternet) RelayTv.identidade(app)?.id?.let(RelayCasas::host) else EntreTvs.meuHost(app)) ?: return@rodar
+            // Outra casa (#543): o endereço do vídeo fica aqui. Ele aponta para a rede desta casa (ou leva token do
+            // servidor de mídia) e lá nem toca; a outra TV abre pelo título/chave, como um canal.
+            val c = JuntoRegras.Continuar(titulo, chave, pos, if (pelaInternet) null else url, eu, br.paulo.tvlauncher.network.Cenas.gerarToken())
+            synchronized(enviados) {
+                val agora = System.currentTimeMillis()
+                enviados.entries.removeAll { agora - it.value > 5 * 60_000L }
+                enviados[c.token] = agora
+            }
             val r = EntreTvs.chamar(app, host, "/continuar", JuntoRegras.continuarParaJson(c))
             val nome = EntreTvs.nome(app, host)
             TvNotice.quick(app, app.getString(R.string.cont_titulo),

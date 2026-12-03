@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.TvNotice
 import android.app.Activity
 import android.content.Context
@@ -58,14 +59,22 @@ object PerfilCriancaTv {
     fun trocar(act: Activity, de: String?, para: String, aoFim: (Boolean) -> Unit) {
         val criancas = criancas(act)
         val t = PerfilCrianca.decidir(de?.let(PerfilDados::sanitizar), PerfilDados.sanitizar(para), criancas, PainelArmazem.temPin(act))
+        // A troca grava com commit, copia os dados do perfil e mexe nas regras do player (Keystore): no fundo, em ordem;
+        // o aviso e o [aoFim] voltam à thread da tela (caça 03/12/2026).
+        val app = act.applicationContext
         val efetuar = {
-            Perfil.definirAtiva(act, para)
-            if (t.restaurar) sair(act)
-            if (t.ligar) entrar(act)
-            val nome = Perfil.nome(act, para)
-            TvNotice.quick(act, act.getString(R.string.perfil_aviso_titulo, nome),
-                act.getString(if (para.let(PerfilDados::sanitizar) in criancas) R.string.perfil_aviso_crianca else R.string.perfil_aviso_texto), 5)
-            aoFim(true)
+            Fundo.rodar("perfil-trocar") {
+                Perfil.definirAtiva(app, para)
+                if (t.restaurar) sair(app)
+                if (t.ligar) entrar(app)
+                val nome = Perfil.nome(app, para)
+                act.runOnUiThread {
+                    TvNotice.quick(app, act.getString(R.string.perfil_aviso_titulo, nome),
+                        act.getString(if (para.let(PerfilDados::sanitizar) in criancas) R.string.perfil_aviso_crianca else R.string.perfil_aviso_texto), 5)
+                    aoFim(true)
+                }
+            }
+            Unit
         }
         if (!t.pedePin) { efetuar(); return }
         pedirPinPais(act, act.getString(R.string.perfil_pin_sair)) { certo -> if (certo) efetuar() else aoFim(false) }
@@ -119,10 +128,13 @@ object PerfilCriancaTv {
         pedirPinPais(act, act.getString(R.string.perfil_pin_marcar)) { certo ->
             if (!certo) { aoFim(chave in criancas(act)); return@pedirPinPais }
             val novas = PerfilCrianca.alternar(criancas(act), chave)
-            prefs(act).edit().putStringSet(CHAVE_CRIANCAS, novas).commit()
             val marcada = chave in novas
-            if (conta == ativa) { if (marcada) entrar(act) else sair(act) }
-            aoFim(marcada)
+            val app = act.applicationContext
+            Fundo.rodar("perfil-marca") {   // commit + regras do player: fora da thread da tela (caça 03/12/2026)
+                prefs(app).edit().putStringSet(CHAVE_CRIANCAS, novas).commit()
+                if (conta == ativa) { if (marcada) entrar(app) else sair(app) }
+                act.runOnUiThread { aoFim(marcada) }
+            }
         }
     }
 

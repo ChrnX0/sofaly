@@ -61,14 +61,18 @@ object ModoHospede {
     }
 
     fun desligar(ctx: Context) {
-        prefs(ctx).edit().putBoolean(ATIVO, false).commit()   // commit: o ModoVisita.definir logo abaixo lê o valor novo
+        prefs(ctx).edit().putBoolean(ATIVO, false).apply()   // o ModoVisita.definir logo abaixo lê a memória, que o apply já mudou
         ModoVisita.definir(ctx, false)
         agendar(ctx)
     }
 
     /** Pede o PIN na tela e desliga. Sem PIN definido, não desliga (avisa onde criar). */
     fun desligarComPin(a: Activity, fim: () -> Unit = {}) =
-        PinNaTela.pedir(a, a.getString(R.string.hos_pin_sair)) { desligar(a); fim() }
+        PinNaTela.pedir(a, a.getString(R.string.hos_pin_sair)) {
+            // O desligar troca o perfil de dados (arquivo): fora da thread da tela; [fim] volta nela (caça 03/12/2026).
+            val app = a.applicationContext
+            Fundo.rodar("hospede-desligar") { desligar(app); a.runOnUiThread { fim() } }
+        }
 
     // ------------------------------------------------------------------ saída (check-out)
 

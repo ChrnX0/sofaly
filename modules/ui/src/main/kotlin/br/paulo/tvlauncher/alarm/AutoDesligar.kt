@@ -145,7 +145,11 @@ object AutoDesligar {
     private val verificar = Runnable { verificar() }
     private val contar = Runnable { contar() }
 
+    /** Muda a cada [reagendar]: a leitura do som que voltar depois disso é de uma conta velha. */
+    private var rodada = 0
+
     private fun reagendar() {
+        rodada++
         principal.removeCallbacks(verificar)
         val a = app ?: return
         val min = minutos(a)
@@ -166,7 +170,21 @@ object AutoDesligar {
         // Som para dormir com timer tocando: ele mesmo acaba (devagar) e a TV não é cortada no meio, nem acende o aviso
         // de madrugada. Sem timer, vale o teto de sempre. Depois que ele acaba, a conta volta (01/12/2026).
         // Reconfere a cada minuto (AutoDesligarRegra.seguraPeloRuido): parou antes do fim, a conta volta já.
-        val ruido = runCatching { br.paulo.tvlauncher.listen.OuvirEstado.ler(a) }.getOrNull()
+        // O estado do som é um arquivo (e a lista de processos): lido no fundo, a decisão volta à thread da tela
+        // (caça 03/12/2026). [rodada] descarta a resposta se alguém reagendou nesse meio-tempo.
+        val minha = rodada
+        Fundo.rodar("auto-desligar-som") {
+            val ruido = runCatching { br.paulo.tvlauncher.listen.OuvirEstado.ler(a) }.getOrNull()
+            principal.post { if (minha == rodada) depoisDoSom(a, ruido) }
+        }
+    }
+
+    /** O resto de [verificar], com o estado do som já lido. Confere de novo o prazo: uma tecla pode ter chegado. */
+    private fun depoisDoSom(a: Context, ruido: br.paulo.tvlauncher.listen.OuvirEstado.Estado?) {
+        val min = minutos(a)
+        if (min == 0 || !telaAcesa(a)) return
+        val agora = SystemClock.elapsedRealtime()
+        if (AutoDesligarRegra.prazo(ultima, ultimaMidia, min) - agora > AVISO_S * 1000L + 1000) { reagendar(); return }
         val segura = ruido?.let { AutoDesligarRegra.seguraPeloRuido(it.tipo, it.tocando, it.ate, agora) }
         if (segura != null) {
             ultimaMidia = agora   // tocando agora; o fim do timer não vira "mídia" no futuro

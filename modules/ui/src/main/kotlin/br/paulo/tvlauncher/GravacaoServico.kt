@@ -30,7 +30,11 @@ import br.paulo.tvlauncher.player.Gravacoes
 class GravacaoReceiver : BroadcastReceiver() {
     override fun onReceive(raw: Context, intent: Intent) {
         val ctx = CrossProcessPrefs.wrap(raw)   // :player: ajustes pelo dono (CrossProcessPrefs.kt)
-        if (intent.action == Gravacoes.ACAO_HORA) Gravacoes.armar(ctx)
+        if (intent.action != Gravacoes.ACAO_HORA) return
+        // armar lê e grava a lista no disco: fora da thread principal do :player (a do player), segurando o broadcast
+        // até acabar (o alarme exato ainda deixa começar o serviço em primeiro plano dentro dele).
+        val pendente = goAsync()
+        Fundo.rodar("gravacoes-armar") { try { Gravacoes.armar(ctx) } finally { pendente.finish() } }
     }
 }
 
@@ -58,8 +62,17 @@ class GravacaoServico : Service() {
             Gravacoes.ACAO_AGORA -> comecar(i.getStringExtra("canal").orEmpty(), i.getStringExtra("nome").orEmpty(),
                 i.getStringExtra("programa").orEmpty(), i.getLongExtra("fim", 0L), null, i.getStringExtra("destino").orEmpty())
             Gravacoes.ACAO_AGENDADA -> {
-                val a = Gravacoes.agendadas(this).firstOrNull { it.id == i.getStringExtra("id") }
-                if (a == null) { if (!Gravacoes.ocupado()) encerrar() } else comecar(a.canal, a.canalNome, a.programa, a.terminaEm, a.id, a.destino)
+                // A lista mora no disco: lida no fundo; o começo volta à thread principal (comecando é só dela).
+                val id = i.getStringExtra("id")
+                val app = applicationContext
+                val principal = Handler(Looper.getMainLooper())
+                Fundo.rodar("gravacao-agendada") {
+                    val a = runCatching { Gravacoes.agendadas(app).firstOrNull { it.id == id } }.getOrNull()
+                    principal.post {
+                        if (a == null) { if (!Gravacoes.ocupado()) encerrar() } else comecar(a.canal, a.canalNome, a.programa, a.terminaEm, a.id, a.destino)
+                        Gravacoes.atual?.let { atualizarNotificacao(it) }
+                    }
+                }
             }
             Gravacoes.ACAO_COPIAR -> copiarParaNuvem()
             else -> if (!Gravacoes.ocupado()) encerrar()

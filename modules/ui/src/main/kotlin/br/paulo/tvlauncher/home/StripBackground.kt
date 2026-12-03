@@ -458,6 +458,20 @@ object GlassBackground {
     }
 
     /**
+     * Deixa pronta, no fundo, a foto que a próxima tela vai pedir (caça 03/12/2026). Sem isto a primeira tela do processo,
+     * a primeira depois de um aperto de memória ([soltar]) ou de uma troca de cena do "Com o tempo" lia o JPEG do asset
+     * (e borrava, no Vidro) no onCreate, na thread da tela. Chamado a cada tela nossa que começa (LauncherApp): com a foto
+     * já guardada custa só a escolha e a busca no mapa.
+     */
+    fun aquecer(ctx: Context) {
+        val app = ctx.applicationContext
+        br.paulo.tvlauncher.Fundo.rodar("fundo-aquecer") {
+            nitida(app)
+            if (ScreenStyle.of(app) == ScreenStyle.GLASS) of(app)
+        }
+    }
+
+    /**
      * Memória apertada (LauncherApp.onTrimMemory, refatoração G etapa 5, 02/12/2026): esquece as fotos guardadas. Só solta
      * a referência, NUNCA recycle(): o [GlassDrawable] de uma tela aberta segura o bitmap dele e continua desenhando; a
      * próxima tela lê do asset de novo ([of]/[nitida] refazem quando falta).

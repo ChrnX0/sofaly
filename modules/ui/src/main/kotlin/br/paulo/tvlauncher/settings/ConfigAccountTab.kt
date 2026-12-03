@@ -298,8 +298,11 @@ internal fun ConfigLauncherActivity.montarContasTv(caixa: LinearLayout, contas: 
                     .setTitle(getString(R.string.cl_apagar_conta_titulo, f.nome))
                     .setMessage(getString(R.string.cl_apagar_conta_msg))
                     .setPositiveButton(getString(R.string.cl_apagar)) { _, _ ->
-                        PlayerArmazem.apagar(this, f.id)
-                        recarregarAba()
+                        // Apagar mexe no cofre (Keystore) e nos caches da conta: fora da thread da tela (caça 03/12/2026).
+                        trabalho.execute {
+                            PlayerArmazem.apagar(this, f.id)
+                            ui.post { if (!isDestroyed) recarregarAba() }
+                        }
                     }
                     .setNegativeButton(getString(R.string.cl_cancelar), null)
                     .show()
@@ -367,11 +370,17 @@ internal fun ConfigLauncherActivity.pedirContaTv(tipo: String, antes: List<Strin
         .setTitle(if (xtream) getString(R.string.cl_conta_xtream) else getString(R.string.cl_lista_canais))
         .setView(caixa)
         .setPositiveButton(getString(R.string.cl_cadastrar)) { _, _ ->
-            val r = PlayerArmazem.adicionar(this, nome.text.toString(), tipo, endereco.text.toString(),
-                usuario.text.toString(), senha.text.toString(), reservas = reservas.text.toString())
-            r.onSuccess { recarregarAba() }.onFailure {
-                pedirContaTv(tipo, listOf(nome.text.toString(), endereco.text.toString(), usuario.text.toString(), reservas.text.toString()),
-                    getString(R.string.cl_nao_cadastrei, it.message.toString()))
+            val campos = listOf(nome.text.toString(), endereco.text.toString(), usuario.text.toString(), senha.text.toString(), reservas.text.toString())
+            // Cadastrar grava no cofre (Keystore): fora da thread da tela; a resposta volta nela (caça 03/12/2026).
+            trabalho.execute {
+                val r = PlayerArmazem.adicionar(this, campos[0], tipo, campos[1], campos[2], campos[3], reservas = campos[4])
+                ui.post {
+                    if (isDestroyed) return@post
+                    r.onSuccess { recarregarAba() }.onFailure {
+                        pedirContaTv(tipo, listOf(campos[0], campos[1], campos[2], campos[4]),
+                            getString(R.string.cl_nao_cadastrei, it.message.toString()))
+                    }
+                }
             }
         }
         .setNegativeButton(getString(R.string.cl_cancelar), null)
