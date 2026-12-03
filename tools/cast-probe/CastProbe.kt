@@ -10,7 +10,7 @@ import java.util.Date
  * enviada/recebida, o requestId dos MEDIA_STATUS e o intervalo entre PING e PONG. Para sozinha ao fim, mandando STOP.
  * Só use no Chromecast da Sala (nunca o do Quarto dos pais).
  */
-private const val VIDEO_PADRAO = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+private const val VIDEO_PADRAO = "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4"
 private val fmt = SimpleDateFormat("HH:mm:ss.SSS")
 private fun out(s: String) = println("${fmt.format(Date())} $s")
 

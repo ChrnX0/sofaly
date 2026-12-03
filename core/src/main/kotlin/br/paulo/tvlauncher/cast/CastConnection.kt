@@ -236,5 +236,5 @@ class CastRunner(
         }
     }
 
-    private fun fail(reason: String) { session.fail(reason); link.close() }
+    private fun fail(reason: String) { session.fail(reason); session.cleanupStop().forEach { runCatching { link.send(it) } }; link.close() }
 }
