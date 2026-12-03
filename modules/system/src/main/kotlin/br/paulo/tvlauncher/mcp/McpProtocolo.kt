@@ -158,7 +158,8 @@ object McpProtocolo {
     fun instrucoes(acoesPedemOk: Boolean, play: Boolean = BuildConfig.PLAY): String = "Ferramentas da TV da sala (Chromecast com Google TV, launcher próprio). " +
         "As de leitura respondem na hora. " +
         (if (acoesPedemOk) "pedir_acoes NÃO executa sozinha: mostra o pedido na TV e só faz depois que alguém aperta OK " +
-            "no controle (60 s, senão cancela); use ver_pedido para saber o resultado. "
+            "no controle (até ${PedidoIa.WAIT_MINUTES} min; sem resposta, fica nas notificações da TV e ainda pode ser aceito " +
+            "depois, então não repita o pedido); use ver_pedido para saber o resultado. "
         else "pedir_acoes executa na hora, sem confirmação na TV (a TV só mostra um aviso do que fez); peça só o que a " +
             "pessoa pediu e use ver_pedido para saber o resultado. ") +
         (if (PlayPolicy.mcpToolAllowed("executar_shell", play)) "executar_shell roda qualquer comando como `adb shell` " +

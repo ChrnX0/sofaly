@@ -1,6 +1,8 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.mcp.McpFerramentas
 import br.paulo.tvlauncher.mcp.McpProtocolo
+import br.paulo.tvlauncher.mcp.PedidoIa
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -28,6 +30,20 @@ class McpProtocoloTest {
     }
 
     /** As instruções do initialize dizem a verdade sobre o OK no controle (revisão 09/11/2026). */
+    /**
+     * O tempo de espera do OK nas instruções vem do PedidoIa (3 min, e depois fica nas notificações), igual à descrição
+     * de pedir_acoes; antes elas diziam "60 s, senão cancela" e a IA podia repetir um pedido que ainda ia rodar (03/12/2026).
+     */
+    @Test fun instrucoesDizemOTempoRealDoPedido() {
+        val min = PedidoIa.ESPERA_CONFIRMAR_MS / 60_000
+        val comOk = McpProtocolo.instrucoes(true, play = false)
+        assertTrue(comOk, comOk.contains("até $min min"))
+        assertTrue(comOk, comOk.contains("notificações da TV"))
+        assertTrue(comOk, !comOk.contains("60 s") && !comOk.contains("senão cancela"))
+        val pedir = McpFerramentas.allTools().first { it.getString("name") == "pedir_acoes" }.getString("description")
+        assertTrue(pedir, pedir.contains("até $min min"))
+    }
+
     @Test fun instrucoesSeguemAConfirmacao() {
         val init = """{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}"""
         val comOk = tratar(init)!!.getJSONObject("result").getString("instructions")
