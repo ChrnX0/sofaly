@@ -49,6 +49,7 @@
     <string name="tm_titulo">Lähtölaskenta</string>
     <string name="tm_cancelar_atual">Peruuta käynnissä oleva lähtölaskenta</string>
     <string name="tm_timer_cancelado">Ajastin peruttu</string>
+    <string name="tm_titulo">Ajastin</string>
     <string name="dl_um_minuto">TV sammuu 1 minuutin kuluttua</string>
     <string name="dl_para_nao">Pitääksesi sen päällä: \"Ok Google, avaa %1$s\"</string>
     <string name="dl_cancelado">Valmis: TV ei enää sammu itsestään.</string>

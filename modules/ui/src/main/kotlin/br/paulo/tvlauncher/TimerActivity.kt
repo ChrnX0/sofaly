@@ -43,10 +43,10 @@ class TimerActivity : Activity() {
     private fun marcar(seg: Int, nome: String) {
         Timer.iniciar(this, seg, nome)
         val titulo = if (nome.isNotEmpty()) " ($nome)" else ""
-        TvNotice.quick(this, "Timer", getString(R.string.tm_aviso_em, Timer.duracaoTexto(seg)) + titulo)
+        TvNotice.quick(this, getString(R.string.tm_titulo), getString(R.string.tm_aviso_em, Timer.duracaoTexto(seg)) + titulo)
     }
 
-    private fun cancelar() = TvNotice.quick(this, "Timer",
+    private fun cancelar() = TvNotice.quick(this, getString(R.string.tm_titulo),
         getString(if (Timer.cancelar(this)) R.string.tm_cancelada else R.string.tm_nenhuma))
 
     /**
@@ -67,7 +67,7 @@ class TimerActivity : Activity() {
             clipChildren = false; clipToPadding = false
             setPaddingRelative(dp(Estilo.E6 - 8), dp(Estilo.E3 + 8), dp(Estilo.E6 - 8), dp(Estilo.E3 + 8))
             background = Estilo.fundo(this@TimerActivity, Estilo.CARTAO, Estilo.RAIO, Estilo.VIDRO_BORDA)
-            addView(Estilo.texto(this@TimerActivity, Estilo.Papel.SECAO, "Timer"),
+            addView(Estilo.texto(this@TimerActivity, Estilo.Papel.SECAO, getString(R.string.tm_titulo)),
                 android.widget.LinearLayout.LayoutParams(-2, -2).apply { bottomMargin = dp(Estilo.E1) })
             addView(Estilo.texto(this@TimerActivity, Estilo.Papel.TITULO, getString(R.string.tm_titulo)).apply { textSize = 24f },
                 android.widget.LinearLayout.LayoutParams(-2, -2).apply { bottomMargin = dp(Estilo.E2) })

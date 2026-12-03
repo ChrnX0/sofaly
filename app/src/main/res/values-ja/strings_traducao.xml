@@ -37,6 +37,7 @@
     <string name="tm_titulo">カウントダウン</string>
     <string name="tm_cancelar_atual">現在のカウントダウンをキャンセル</string>
     <string name="tm_timer_cancelado">タイマーをキャンセルしました</string>
+    <string name="tm_titulo">タイマー</string>
     <string name="dl_um_minuto">1 分後に TV の電源が切れます</string>
     <string name="dl_para_nao">つけたままにするには:「OK Google、%1$s を開いて」</string>
     <string name="dl_cancelado">完了: TV は自動で電源が切れなくなりました。</string>

@@ -49,6 +49,7 @@
     <string name="tm_titulo">Aftellen</string>
     <string name="tm_cancelar_atual">De huidige aftelling annuleren</string>
     <string name="tm_timer_cancelado">Timer geannuleerd</string>
+    <string name="tm_titulo">Timer</string>
     <string name="dl_um_minuto">De tv gaat over 1 minuut uit</string>
     <string name="dl_para_nao">Om hem aan te houden: \"Ok Google, open %1$s\"</string>
     <string name="dl_cancelado">Klaar: de tv gaat niet meer vanzelf uit.</string>

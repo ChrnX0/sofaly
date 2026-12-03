@@ -296,7 +296,7 @@ internal fun MainActivity.montarTela(): View {
         addView(txtTimer)
         setOnClickListener {
             // Ideia 31: OK cancela o timer que acaba primeiro; sem timer, para o cronômetro e mostra quanto marcou.
-            if (Timer.cancelarProximo(this@montarTela)) AvisoTv.rapido(this@montarTela, "Timer", getString(R.string.tm_timer_cancelado), 4)
+            if (Timer.cancelarProximo(this@montarTela)) AvisoTv.rapido(this@montarTela, getString(R.string.tm_titulo), getString(R.string.tm_timer_cancelado), 4)
             else Timer.pararCronometro(this@montarTela)?.let { AvisoTv.rapido(this@montarTela, getString(R.string.tm_crono), getString(R.string.tm_crono_marcou, it), 4) }
             ui.removeCallbacks(tarefaTimer); ui.post(tarefaTimer)
         }

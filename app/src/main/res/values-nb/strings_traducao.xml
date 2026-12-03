@@ -49,6 +49,7 @@
     <string name="tm_titulo">Nedtelling</string>
     <string name="tm_cancelar_atual">Avbryt den nåværende nedtellingen</string>
     <string name="tm_timer_cancelado">Tidtaker avbrutt</string>
+    <string name="tm_titulo">Tidtaker</string>
     <string name="dl_um_minuto">TV-en slås av om 1 minutt</string>
     <string name="dl_para_nao">For å holde den på: \"Ok Google, åpne %1$s\"</string>
     <string name="dl_cancelado">Ferdig: TV-en slår seg ikke lenger av av seg selv.</string>

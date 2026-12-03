@@ -55,6 +55,7 @@
     <string name="tm_titulo">Зворотний відлік</string>
     <string name="tm_cancelar_atual">Скасувати поточний зворотний відлік</string>
     <string name="tm_timer_cancelado">Таймер скасовано</string>
+    <string name="tm_titulo">Таймер</string>
     <string name="dl_um_minuto">Телевізор вимкнеться через 1 хвилину</string>
     <string name="dl_para_nao">Щоб не вимикати: \"Ok Google, відкрий %1$s\"</string>
     <string name="dl_cancelado">Готово: телевізор більше не вимикатиметься сам.</string>

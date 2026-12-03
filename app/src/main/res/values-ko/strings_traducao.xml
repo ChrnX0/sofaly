@@ -37,6 +37,7 @@
     <string name="tm_titulo">카운트다운</string>
     <string name="tm_cancelar_atual">현재 카운트다운 취소</string>
     <string name="tm_timer_cancelado">타이머 취소됨</string>
+    <string name="tm_titulo">타이머</string>
     <string name="dl_um_minuto">TV가 1분 후 꺼집니다</string>
     <string name="dl_para_nao">켜 두려면: “Ok Google, %1$s 열어 줘”</string>
     <string name="dl_cancelado">완료: TV가 더 이상 자동으로 꺼지지 않습니다.</string>

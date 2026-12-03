@@ -37,6 +37,7 @@
     <string name="tm_titulo">倒计时</string>
     <string name="tm_cancelar_atual">取消当前倒计时</string>
     <string name="tm_timer_cancelado">计时器已取消</string>
+    <string name="tm_titulo">计时器</string>
     <string name="dl_um_minuto">电视将在 1 分钟后关机</string>
     <string name="dl_para_nao">如需保持开启：“Ok Google，打开 %1$s”</string>
     <string name="dl_cancelado">完成：电视不会再自动关机。</string>

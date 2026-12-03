@@ -37,6 +37,7 @@
     <string name="tm_titulo">العدّ التنازلي</string>
     <string name="tm_cancelar_atual">إلغاء العدّ التنازلي الحالي</string>
     <string name="tm_timer_cancelado">أُلغي المؤقت</string>
+    <string name="tm_titulo">المؤقت</string>
     <string name="dl_um_minuto">سينطفئ التلفزيون بعد دقيقة</string>
     <string name="dl_para_nao">لإبقائه يعمل: \"Ok Google، افتح %1$s\"</string>
     <string name="dl_cancelado">تم: لن ينطفئ التلفزيون وحده بعد الآن.</string>

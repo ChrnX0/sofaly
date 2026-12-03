@@ -49,6 +49,7 @@
     <string name="tm_titulo">Đếm ngược</string>
     <string name="tm_cancelar_atual">Hủy đếm ngược hiện tại</string>
     <string name="tm_timer_cancelado">Đã hủy hẹn giờ</string>
+    <string name="tm_titulo">Hẹn giờ</string>
     <string name="dl_um_minuto">TV sẽ tắt sau 1 phút</string>
     <string name="dl_para_nao">Để giữ TV bật: \"Ok Google, mở %1$s\"</string>
     <string name="dl_cancelado">Xong: TV sẽ không tự tắt nữa.</string>

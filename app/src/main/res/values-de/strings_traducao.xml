@@ -37,6 +37,7 @@
     <string name="tm_titulo">Countdown</string>
     <string name="tm_cancelar_atual">Aktuellen Countdown abbrechen</string>
     <string name="tm_timer_cancelado">Timer abgebrochen</string>
+    <string name="tm_titulo">Timer</string>
     <string name="dl_um_minuto">Der Fernseher schaltet sich in 1 Minute aus</string>
     <string name="dl_para_nao">Zum Anlassen: „Ok Google, öffne %1$s“</string>
     <string name="dl_cancelado">Fertig: der Fernseher schaltet sich nicht mehr selbst aus.</string>

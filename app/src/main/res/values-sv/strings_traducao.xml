@@ -49,6 +49,7 @@
     <string name="tm_titulo">Nedräkning</string>
     <string name="tm_cancelar_atual">Avbryt den pågående nedräkningen</string>
     <string name="tm_timer_cancelado">Timern avbröts</string>
+    <string name="tm_titulo">Timer</string>
     <string name="dl_um_minuto">Tv:n stängs av om 1 minut</string>
     <string name="dl_para_nao">För att hålla den på: \"Ok Google, öppna %1$s\"</string>
     <string name="dl_cancelado">Klart: tv:n stänger inte längre av sig själv.</string>
