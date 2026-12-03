@@ -37,8 +37,13 @@ import br.paulo.tvlauncher.settings.Extras
  * ([ligado], ligada de fábrica: só aparece junto com a barra que a pessoa chamou).
  *
  * [lerFontes] = false nos testes de tela: a fila vem só de [fila], sem a leitura real (vazia no Robolectric) apagar a do teste.
+ * [fonte] é a leitura da fila da casa (fora da thread da tela); os testes trocam por uma conhecida.
  */
-class PlayerIsland(private val ctx: Context, private val lerFontes: Boolean = true) {
+class PlayerIsland(
+    private val ctx: Context,
+    private val lerFontes: Boolean = true,
+    private val fonte: (Context) -> BarraIlha.Estado? = { SleepingIsland.ler(it, comMidia = false).estado },
+) {
     private val d = ctx.resources.displayMetrics.density
     private fun dp(v: Int) = (v * d + 0.5f).toInt()
     private val ui = Handler(Looper.getMainLooper())
@@ -105,10 +110,19 @@ class PlayerIsland(private val ctx: Context, private val lerFontes: Boolean = tr
         }
     }
 
-    private val ler: Runnable = Runnable {
-        Fundo.rodar("player-ilha") {
-            val l = runCatching { SleepingIsland.ler(ctx, comMidia = false) }.getOrNull() ?: return@rodar
-            ui.post { if (visivel) fila(filaDoPlayer(l.estado)) }
+    /**
+     * Lê a fila e lê de novo a cada [RELER_MS] enquanto a ilha aparece (caça r31): o véu do rádio fica a noite toda, e as
+     * janelas de tempo (campainha de 3 min, lembrete, agenda), o "hoje/amanhã" do alarme e o que chegou depois só valem
+     * relidos. [ajustar] (sumiu) e [soltar] param o ciclo.
+     */
+    private val ler: Runnable = object : Runnable {
+        override fun run() {
+            if (!visivel) return
+            Fundo.rodar("player-ilha") {
+                val e = runCatching { fonte(ctx) }.getOrNull() ?: return@rodar
+                ui.post { if (visivel) fila(filaDoPlayer(e)) }
+            }
+            ui.postDelayed(this, RELER_MS)
         }
     }
 
@@ -155,6 +169,8 @@ class PlayerIsland(private val ctx: Context, private val lerFontes: Boolean = tr
 
     companion object {
         const val KEY = "player_island"
+        /** De quanto em quanto a fila é relida com a ilha à vista: o mesmo ritmo do descanso ([SleepingHome.ILHA_MS]). */
+        const val RELER_MS = br.paulo.tvlauncher.screensaver.SleepingHome.ILHA_MS
 
         /** Ligada de fábrica: só aparece junto com a barra que a pessoa chamou. */
         fun ligado(ctx: Context) = Extras.numero(ctx, KEY, 1) != 0

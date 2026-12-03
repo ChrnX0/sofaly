@@ -31,7 +31,8 @@ object SleepingIsland {
     fun ler(ctx: Context, agora: Long = System.currentTimeMillis(), comMidia: Boolean = true): Leitura {
         val visita = runCatching { ModoVisita.ativo(ctx) }.getOrDefault(false)
         val hm = { ms: Long -> TimeText.clock(ms) }
-        val campainhaEm = CasaHA.campainhaEm.takeIf { it > 0 }
+        // Pelo arquivo: a ilha do rádio e dos vídeos roda no ":player", onde o campo em memória fica 0 (caça r31).
+        val campainhaEm = runCatching { CasaHA.campainhaEm(ctx) }.getOrDefault(0L).takeIf { it > 0 }
         val alarme = runCatching { Despertador.proximo(ctx) }.getOrNull()
         val lembrete = runCatching {
             LembretesTv.listar(ctx).filter { it.inicio + BarraIlha.LEMBRETE_ATRASO_MS > agora }.minByOrNull { it.inicio }

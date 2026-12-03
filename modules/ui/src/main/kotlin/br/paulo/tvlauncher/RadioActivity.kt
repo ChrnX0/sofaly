@@ -67,6 +67,21 @@ class RadioActivity : Activity() {
         fun continuarFora(ctx: android.content.Context) =
             ctx.getSharedPreferences(PREFS, MODE_PRIVATE).getBoolean(CHAVE_CONTINUAR, true)
 
+        /**
+         * O que a tela mostra do som: [0] = o que conta como mexer no som (rádio, ruído, pausa, voltar 30 s), seguido da
+         * música (ICY) e dos minutos que faltam no timer do ruído, que só redesenham. Pura (RadioEscuroTest).
+         */
+        fun chaveTela(radio: String?, musica: String, pausado: Boolean, podeVoltar: Boolean, atrasoPasso: Int,
+                      ruido: Any?, minutosRuido: Int?): List<Any?> =
+            listOf(listOf(radio, pausado, podeVoltar, atrasoPasso, ruido), musica, minutosRuido)
+
+        /**
+         * A mudança de som recomeça a contagem do véu escuro ([ESCURECER_MS])? Só quando o som mudou de fato (caça r31):
+         * o timer do ruído para dormir publica a cada minuto e a rádio a cada música nova; se isso recomeçasse a contagem
+         * de 3 min, o véu nunca entrava e a tela ficava acesa a noite toda.
+         */
+        fun reiniciaEscuro(antes: List<Any?>?, agora: List<Any?>): Boolean = antes?.firstOrNull() != agora.firstOrNull()
+
         /** Cores das rádios sem logo (as iniciais ficam sobre uma delas, sempre a mesma para a mesma rádio). */
         fun corDe(chave: String): Int = Estilo.corCapa(chave)   // só a paleta (27/11/2026)
     }
@@ -85,7 +100,7 @@ class RadioActivity : Activity() {
     /** Saindo pelo "Descansar a tela" (o onStop não para o ruído no jeito antigo). */
     private var descansando = false
     /** O que a tela mostrou por último (id, música, pausado): só refaz quando muda. */
-    private var visto: List<Any?>? = null
+    private var visto: List<Any?>? = null   // [chaveTela]
     private val mudou: () -> Unit = { aoMudarSom() }
     private var favoritas: List<Radios.Radio> = emptyList()
     private var recentes: List<Radios.Radio> = emptyList()
@@ -203,13 +218,14 @@ class RadioActivity : Activity() {
         else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         if (r == null && rc == null) { ui.removeCallbacks(escurecer); veuLigado(false) }
         // + voltar 30 s: o botão aparece quando a gravação começa, e o "−0:30" muda ao voltar/ir ao vivo.
-        val agora = listOf(r?.id, s?.musica.orEmpty(), s?.pausado == true, s?.podeVoltar == true, (s?.atrasoS ?: 0) / AtrasoRadio.PASSO_S,
+        val agora = chaveTela(r?.id, s?.musica.orEmpty(), s?.pausado == true, s?.podeVoltar == true, (s?.atrasoS ?: 0) / AtrasoRadio.PASSO_S,
             rc, s?.dormirAte?.let { SleepNoise.minutosRestantes(it, android.os.SystemClock.elapsedRealtime()) })
         if (agora != visto) {
             // Começou a tocar (OK numa rádio): o foco fica onde está; o cartão de cima à direita já mostra o que toca.
+            val reinicia = reiniciaEscuro(visto, agora)
             visto = agora
             montar()
-            mexeu()
+            if (reinicia) mexeu()
         }
     }
 
