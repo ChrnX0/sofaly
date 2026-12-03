@@ -152,7 +152,7 @@ object PluginsTv {
         val f = leitor.submit<android.graphics.Bitmap?> {
             val uri = Uri.parse(u)
             // Lado maior reduzido em potência de 2 e depois ajustado a exatamente 256 px (exactTarget).
-            Images.decodeSized("PluginsTv", { ctx.contentResolver.openInputStream(uri) }, SampleSize.Mode.ANY_SIDE_HALF, 256,
+            Images.decodeSized("home/PluginsTv", { ctx.contentResolver.openInputStream(uri) }, SampleSize.Mode.ANY_SIDE_HALF, 256,
                 exactTarget = true) { w, h -> w in 1..4096 && h in 1..4096 }
         }
         val b = runCatching { f.get(PRAZO_MS, TimeUnit.MILLISECONDS) }.getOrElse { f.cancel(true); null } ?: return null
