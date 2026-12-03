@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
+<resources>
+    <string name="ds_secao">Bildschirmschoner</string>
+    <string name="ds_comecar">Starten nach</string>
+    <string name="ds_comecar_det">Ohne Tastendruck auf der Fernbedienung verschwindet nach dieser Zeit alles vom Startbildschirm außer dem Hintergrund, und der Bildschirmschoner erscheint.</string>
+    <string name="ds_desligar_det">Ab dann wird der Hintergrund dunkler, bis sich der Fernseher nach dieser Zeit ausschaltet. Laufender Ton zählt als Nutzung (bis 3 h); eine Warnung kommt 60 s vorher.</string>
+</resources>

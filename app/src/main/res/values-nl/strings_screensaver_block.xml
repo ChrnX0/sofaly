@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
+<resources>
+    <string name="ds_secao">Schermbeveiliging</string>
+    <string name="ds_comecar">Starten na</string>
+    <string name="ds_comecar_det">Zonder toets op de afstandsbediening verdwijnt na deze tijd alles van het startscherm behalve de achtergrond, en komt de schermbeveiliging.</string>
+    <string name="ds_desligar_det">Daarna wordt de achtergrond steeds donkerder tot de tv op deze tijd uitgaat. Geluid dat speelt telt als gebruik (tot 3 u); 60 s vooraf komt een melding.</string>
+</resources>

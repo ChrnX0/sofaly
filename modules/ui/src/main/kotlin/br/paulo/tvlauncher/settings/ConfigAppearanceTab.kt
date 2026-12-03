@@ -189,7 +189,7 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
         c.addView(l, lp())
     }
     val simNao = listOf(getString(R.string.st_sem), getString(R.string.st_com))
-    linhaCiclo(R.string.rw_ocioso_min, CruzOnda3.AMBIENTE_MINUTOS.map { getString(R.string.rw_min, it) }, CruzOnda3.CHAVE_AMBIENTE_MIN, 1)
+    // "Ocioso depois de" foi para Tela e energia › Descanso de tela, junto do "Desligar a TV sem uso" (03/12/2026).
     linhaCiclo(R.string.rw_ocioso_opacidade, CruzOnda3.AMBIENTE_ALFAS.map { "${(it * 100).toInt()}%" }, CruzOnda3.CHAVE_AMBIENTE_ALFA, 0)
     linhaCiclo(R.string.rw_ocioso_hora, simNao, CruzOnda3.CHAVE_AMBIENTE_HORA, 1)
     linhaCiclo(R.string.rw_voltar2, simNao, CruzOnda3.CHAVE_VOLTAR2, 0)

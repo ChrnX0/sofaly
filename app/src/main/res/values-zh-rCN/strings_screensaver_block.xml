@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
+<resources>
+    <string name="ds_secao">屏幕保护</string>
+    <string name="ds_comecar">多久后开始</string>
+    <string name="ds_comecar_det">这段时间内没人按遥控器，主屏幕上除了壁纸都会消失，并进入屏幕保护。</string>
+    <string name="ds_desligar_det">之后壁纸会逐渐变暗，直到到时电视关闭。正在播放的声音算作使用（最长 3 小时）；关闭前 60 秒提醒。</string>
+</resources>
