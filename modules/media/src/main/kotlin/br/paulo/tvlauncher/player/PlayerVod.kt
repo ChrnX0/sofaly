@@ -167,7 +167,7 @@ object Vod {
             val capa = o.optString("stream_icon", "").trim()
             saida += Filme(
                 id = id, fonteId = fonteId, nome = nome,
-                grupo = grupos[o.opt("category_id")?.toString()].orEmpty(),
+                grupo = PlayerFiltro.grupoDoServidor(grupos[o.opt("category_id")?.toString()].orEmpty(), o.opt("is_adult")),
                 capa = if (M3u.urlAceita(capa)) capa else "",
                 nota = notaDaLista(numero(o, "rating")),
                 ano = anoDoNome(nome) ?: numero(o, "year")?.toInt()?.takeIf { it in 1900..2100 },

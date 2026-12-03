@@ -70,14 +70,15 @@ object IdCanal {
      *  - conta que existe mas está sem canais agora (lista fora do ar): o id fica como está e espera a próxima carga
      *    (apagar tiraria o bloqueio do controle parental por engano);
      *  - conta que não existe mais (apagada, ou id sem conta na frente): o id sai.
-     * Ids que não são URL ficam como estão.
+     * Ids que não são URL ficam como estão, menos o id de nome + categoria que mudou de forma ([trocasDeNome]).
      *
      * @param canais os canais já juntados (id com a conta na frente, como em PlayerDados.juntar)
      * @param contas as contas cadastradas agora (PlayerArmazem.fontes). Vazio = não sabe: nenhuma conta conta como apagada.
      * @return a lista nova, sem repetidos e na mesma ordem; ou null se nada mudou (não precisa gravar)
      */
     fun migrar(ids: List<String>, canais: List<Canal>, contas: Set<String> = emptySet()): List<String>? {
-        if (ids.none { pareceUrl(it) }) return null
+        val trocas = trocasDeNome(ids, canais)
+        if (ids.none { pareceUrl(it) } && trocas.isEmpty()) return null
         val porUrl = HashMap<String, String>()
         val porUrlLimpa = HashMap<String, String>()
         val carregadas = HashSet<String>()
@@ -89,7 +90,7 @@ object IdCanal {
         }
         val saida = LinkedHashSet<String>()
         for (id in ids) {
-            if (!pareceUrl(id)) { saida += id; continue }
+            if (!pareceUrl(id)) { val novos = trocas[id]; if (novos != null) saida += novos else saida += id; continue }
             val conta = id.substringBefore(':', "")
             if (conta !in carregadas) {
                 if (contas.isEmpty() || conta in contas) saida += id   // fora do ar agora: espera (nunca solta bloqueio)
@@ -101,6 +102,33 @@ object IdCanal {
         }
         val nova = saida.toList()
         return if (nova == ids) null else nova
+    }
+
+    /**
+     * Ids de nome + categoria guardados que sumiram porque o canal mudou de forma (caça r27, 03/12/2026). O id "n:x|g" de
+     * um canal sozinho vira "n:x|g#<resumo da URL>" quando a lista ganha outro canal com o mesmo nome na mesma categoria
+     * (M3u.desduplicarIds desempata TODAS as cópias), e volta a "n:x|g" quando a cópia sai. O bloqueio do controle
+     * parental (e o favorito) ficava no id velho e o canal passava a tocar sem PIN. Aqui:
+     *  - "n:x|g" guardado e agora há "n:x|g#<h>" (h = resumo da URL do próprio canal): vale para TODAS as cópias (na
+     *    dúvida, bloqueia mais, nunca menos);
+     *  - "n:x|g#<h>" guardado e agora há "n:x|g" com a mesma URL (mesmo resumo h): é o mesmo canal.
+     * Só contas com canais carregados agora; id que não acha nada fica como está (lista fora do ar).
+     * @return id guardado -> ids novos; vazio = nada a trocar (o caso de sempre, barato: só um conjunto dos ids)
+     */
+    private fun trocasDeNome(ids: List<String>, canais: List<Canal>): Map<String, List<String>> {
+        val candidatos = ids.filter { !pareceUrl(it) && porNome(it.substringAfter(':')) }
+        if (candidatos.isEmpty() || canais.isEmpty()) return emptyMap()
+        val existentes = canais.mapTo(HashSet()) { it.id }
+        val sumidos = candidatos.filterTo(HashSet()) { it !in existentes }
+        if (sumidos.isEmpty()) return emptyMap()
+        val troca = LinkedHashMap<String, MutableList<String>>()
+        for (c in canais) {
+            if (!porNome(c.id.substringAfter(':'))) continue
+            val sufixo = "#" + resumoUrl(c.url)
+            val velho = if (c.id.endsWith(sufixo)) c.id.removeSuffix(sufixo) else c.id + sufixo
+            if (velho in sumidos) troca.getOrPut(velho) { ArrayList() } += c.id
+        }
+        return troca
     }
 
     /** O mesmo para um id só (último canal): o próprio id = espera; null = sumiu. */

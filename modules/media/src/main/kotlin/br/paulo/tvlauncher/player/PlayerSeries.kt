@@ -132,7 +132,7 @@ object Series {
             if (nome.isEmpty()) continue
             val capa = texto(o, "cover")
             val ano = Vod.anoDoNome(nome) ?: texto(o, "releaseDate").ifEmpty { texto(o, "release_date") }.take(4).toIntOrNull()?.takeIf { it in 1900..2100 }
-            saida += Serie(id, fonteId, nome, grupos[o.opt("category_id")?.toString()].orEmpty(),
+            saida += Serie(id, fonteId, nome, PlayerFiltro.grupoDoServidor(grupos[o.opt("category_id")?.toString()].orEmpty(), o.opt("is_adult")),
                 if (M3u.urlAceita(capa)) capa else "",
                 Vod.notaDaLista(numero(o, "rating")), ano,
                 numero(o, "last_modified")?.toLong() ?: 0, InfoExterna.tmdbDoXtream(o))

@@ -39,7 +39,7 @@ object PlayerCarga {
     private const val MAX_GUIA = 150L * 1024 * 1024
     private const val AGENTE = "TvLauncher-Player/1.0"
 
-    private fun arquivoCanais(ctx: Context, id: String) = File(PlayerArmazem.pastaCatalogo(ctx), "$id.canais.json")
+    private fun arquivoCanais(ctx: Context, fonte: FonteTv) = PlayerArmazem.arquivoCanais(ctx, fonte)
     /** Desde 10/11/2026 o guia fica num banco SQLite (GuiaBanco). O guia.json antigo é só apagado (migração). */
     private fun arquivoGuia(ctx: Context) = File(PlayerArmazem.pasta(ctx), "guia.db")
     private fun guiaJsonAntigo(ctx: Context) = File(PlayerArmazem.pasta(ctx), "guia.json")
@@ -51,7 +51,9 @@ object PlayerCarga {
         MeuTimeAdiante.deJson(runCatching { arquivoAdiante(ctx).readText() }.getOrNull())
 
     fun apagarCache(ctx: Context, id: String) {
-        arquivoCanais(ctx, id).delete()
+        // Os dois lugares do cache de canais (conta Xtream no catálogo; lista M3U no interno: PlayerArmazem.arquivoCanais).
+        File(PlayerArmazem.pastaCatalogo(ctx), "$id.canais.json").delete()
+        File(PlayerArmazem.pasta(ctx), "$id.m3u-canais.json").delete()
         arquivoFilmes(ctx, id).delete()
         arquivoSeries(ctx, id).delete()
         // O guia é de todas as contas juntas: refaz na próxima abertura.
@@ -78,7 +80,7 @@ object PlayerCarga {
      */
     fun canaisDoCache(ctx: Context): List<Canal> =
         comCatalogo(ctx, PlayerDados.juntar(PlayerArmazem.fontes(ctx).map { f ->
-            val cache = arquivoCanais(ctx, f.id)
+            val cache = arquivoCanais(ctx, f)
             f to (if (cache.exists()) runCatching { PlayerDados.canaisDeJson(cache.readText(), f) }.getOrDefault(emptyList()) else emptyList())
         }))
 
@@ -92,7 +94,7 @@ object PlayerCarga {
     }
 
     fun canaisDaFonte(ctx: Context, fonte: FonteTv, forcar: Boolean = false): List<Canal> {
-        val cache = arquivoCanais(ctx, fonte.id)
+        val cache = arquivoCanais(ctx, fonte)
         val fresco = cache.exists() && System.currentTimeMillis() - cache.lastModified() < VALIDADE_LISTA
         if (fresco && !forcar) PlayerDados.canaisDeJson(cache.readText(), fonte).takeIf { it.isNotEmpty() }?.let { return it }
         val baixados = runCatching { baixarCanais(ctx, fonte) }
@@ -202,7 +204,7 @@ object PlayerCarga {
 
     private fun catalogoM3u(ctx: Context, fonte: FonteTv, soCache: Boolean, forcar: Boolean = false): M3uVod.Catalogo {
         val canais = if (soCache) {
-            val cache = arquivoCanais(ctx, fonte.id)
+            val cache = arquivoCanais(ctx, fonte)
             if (cache.exists()) runCatching { PlayerDados.canaisDeJson(cache.readText(), fonte) }.getOrDefault(emptyList()) else emptyList()
         } else canaisDaFonte(ctx, fonte, forcar)
         return M3uVod.montar(canais, fonte.id).also { cat ->
