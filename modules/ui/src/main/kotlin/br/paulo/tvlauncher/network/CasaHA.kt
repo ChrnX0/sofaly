@@ -422,6 +422,9 @@ object CasaHA {
     /** Chaves que o Keystore cifrou: não servem em outra instalação (o backup completo leva o token em claro, no cofre). */
     val CHAVES_DO_KEYSTORE = setOf("token_cifrado", "token_iv")
 
+    /** Há token gravado (legível ou não): o backup completo distingue "sem token" de "token que não abriu". */
+    fun temToken(ctx: Context): Boolean = prefs(ctx).contains("token_cifrado")
+
     /** O token em claro, só para o backup completo (que vai trancado com a senha do dono). */
     fun tokenParaBackup(ctx: Context): String? = token(ctx)
 

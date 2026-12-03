@@ -2580,6 +2580,7 @@ traduzirPainelCom({T:{
 ["^acesso revogado: (.+)$","η πρόσβαση ανακλήθηκε: $1"],
 ["^acesso de fora de casa revogado: (.+)$","η πρόσβαση εκτός σπιτιού ανακλήθηκε: $1"],
 ["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: baixe a cópia de antes em Backup$","η επαναφορά απέτυχε στην τηλεόραση ($1) και δεν επανήλθαν όλα όπως ήταν: κατεβάστε το προηγούμενο αντίγραφο στο Αντίγραφο ασφαλείας"],
+["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: confira as configurações ou restaure de novo um backup completo$","η επαναφορά απέτυχε στην τηλεόραση ($1) και δεν επανήλθαν όλα όπως ήταν: ελέγξτε τις ρυθμίσεις ή επαναφέρετε ξανά ένα πλήρες αντίγραφο ασφαλείας"],
 ["^\\(guardada: (.+)\\)$","(αποθηκευμένο: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","Τελευταίες 24 ώρες: $1 ερωτήματα, $2 αποκλεισμένα ($3%)."],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 αποκλεισμένα)"],

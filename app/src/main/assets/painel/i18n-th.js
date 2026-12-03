@@ -2580,6 +2580,7 @@ traduzirPainelCom({T:{
 ["^acesso revogado: (.+)$","เพิกถอนสิทธิ์แล้ว: $1"],
 ["^acesso de fora de casa revogado: (.+)$","เพิกถอนสิทธิ์นอกบ้านแล้ว: $1"],
 ["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: baixe a cópia de antes em Backup$","การกู้คืนบนทีวีล้มเหลว ($1) และไม่ได้กลับเป็นเหมือนเดิมทั้งหมด: ดาวน์โหลดสำเนาก่อนหน้าในส่วนสำรองข้อมูล"],
+["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: confira as configurações ou restaure de novo um backup completo$","การกู้คืนบนทีวีล้มเหลว ($1) และไม่ได้กลับเป็นเหมือนเดิมทั้งหมด: ตรวจสอบการตั้งค่าหรือกู้คืนข้อมูลสำรองแบบเต็มอีกครั้ง"],
 ["^\\(guardada: (.+)\\)$","(บันทึกแล้ว: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","24 ชม. ล่าสุด: $1 คำขอ ถูกบล็อก $2 ($3%)"],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 (ถูกบล็อก $3)"],

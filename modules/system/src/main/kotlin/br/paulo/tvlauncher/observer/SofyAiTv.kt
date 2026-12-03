@@ -147,6 +147,18 @@ object SofyAi {
         }.getOrNull()
     }
 
+    /**
+     * Troca de pacote (PackageMigration): a chave em claro do [slot], para o app novo trancar com o Keystore DELE (as
+     * prefs "sofy_ai" vão copiadas, mas a chave cifrada pelo antigo não abre lá). Só sai pelo MigrationProvider.
+     */
+    fun keyForMigration(ctx: Context, slot: String): String? = key(ctx, slot)
+
+    /** No app novo: tranca de novo a chave que veio da troca de pacote. Provedor, endereço e modelo já vieram nas prefs. */
+    fun restoreKeyFromMigration(ctx: Context, slot: String, key: String): Boolean = runCatching {
+        val s = KeystoreAes.cifrar(ALIAS, key.trim().toByteArray())
+        prefs(ctx).edit().putString(slot + "key", s.dadosB64).putString(slot + "iv", s.ivB64).commit()
+    }.onFailure { Log.w(TAG, "não guardei a chave: ${it.javaClass.simpleName}") }.getOrDefault(false)
+
     private fun askedToday(ctx: Context): Int {
         val p = prefs(ctx)
         return if (p.getLong("asked_day", 0L) == System.currentTimeMillis() / 86_400_000L) p.getInt("asked", 0) else 0

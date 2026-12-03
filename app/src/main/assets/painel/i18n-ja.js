@@ -2580,6 +2580,7 @@ traduzirPainelCom({T:{
 ["^acesso revogado: (.+)$","アクセスを取り消し: $1"],
 ["^acesso de fora de casa revogado: (.+)$","外出先からのアクセスを取り消し: $1"],
 ["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: baixe a cópia de antes em Backup$","テレビでの復元に失敗し ($1)、すべてが元に戻ったわけではありません。バックアップで以前のコピーをダウンロードしてください"],
+["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: confira as configurações ou restaure de novo um backup completo$","テレビでの復元に失敗し ($1)、すべてが元に戻ったわけではありません。設定を確認するか、完全バックアップをもう一度復元してください"],
 ["^\\(guardada: (.+)\\)$","（保存済み：$1）"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","直近 24 時間：$1 件のクエリ、$2 件をブロック（$3%）。"],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1：$2（$3 件ブロック）"],

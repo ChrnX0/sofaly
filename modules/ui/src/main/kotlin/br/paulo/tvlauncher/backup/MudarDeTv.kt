@@ -127,8 +127,10 @@ object MudarDeTv {
             ?: throw IllegalArgumentException(if (chave.first == 0) "a TV nova não respondeu (mesma rede?)" else "a TV nova não está esperando (abra 'Trazer de outra TV' nela)")
         if (MudarDeTvRegras.digital(pub) != c.digital) throw IllegalArgumentException("a chave da TV nova não confere com o código")
         // 2. O backup completo com uma senha descartável (vai junto, dentro do envelope) e os apps que a pessoa usa.
+        // outraTv: esta TV continua ligada, então o crachá do Tailscale e o aparelho no AdGuard NÃO vão (as duas seriam o
+        // mesmo nó/aparelho); a TV nova entra com a chave do Tailscale que vai junto e liga o AdGuard de novo.
         val senha = ByteArray(24).also { SecureRandom().nextBytes(it) }.joinToString("") { "%02x".format(it) }
-        val backup = BackupCompleto.exportar(app, senha)
+        val backup = BackupCompleto.exportar(app, senha, outraTv = true)
         val lista = PainelApps.listar(app)
         val apps = (0 until lista.length()).mapNotNull { i ->
             val o = lista.optJSONObject(i) ?: return@mapNotNull null

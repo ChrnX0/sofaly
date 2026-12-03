@@ -2580,6 +2580,7 @@ traduzirPainelCom({T:{
 ["^acesso revogado: (.+)$","접근 취소됨: $1"],
 ["^acesso de fora de casa revogado: (.+)$","외출 중 접근 취소됨: $1"],
 ["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: baixe a cópia de antes em Backup$","TV에서 복원에 실패했고 ($1) 모두 원래대로 돌아가지 않았어요: 백업에서 이전 사본을 내려받으세요"],
+["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: confira as configurações ou restaure de novo um backup completo$","TV에서 복원에 실패했고 ($1) 모두 원래대로 돌아가지 않았어요: 설정을 확인하거나 전체 백업을 다시 복원하세요"],
 ["^\\(guardada: (.+)\\)$","(저장됨: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","최근 24시간: 쿼리 $1건, 차단 $2건($3%)."],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 (차단 $3)"],
