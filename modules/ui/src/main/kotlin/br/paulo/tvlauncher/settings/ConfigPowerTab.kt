@@ -102,25 +102,34 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
     }
     c.addView(linhaTocando, lp())
     // Jeito dos widgets do descanso (25/11/2026): a hora (7 jeitos), o que passa embaixo e o canto (SleepingLook).
-    fun linhaLook(titulo: Int, det: Int, chave: String, nomes: List<Int>, atual: () -> Int, valores: List<String>) {
+    fun linhaLook(titulo: Int, det: Int, chave: String, nomes: List<Int>, atual: () -> Int, valores: List<String>,
+                  mudou: (String) -> Unit = {}): LinhaCfg {
         lateinit var l: LinhaCfg
         l = linha(getString(titulo), getString(det), valor = getString(nomes[atual()])) {
             Estilo.lista(this, getString(titulo), nomes.map { getString(it) }, marcadas = listOf(atual())) { i ->
                 val v = valores.getOrNull(i) ?: return@lista
-                SleepingLook.set(this, chave, v); l.valor(getString(nomes[i]))
+                SleepingLook.set(this, chave, v); l.valor(getString(nomes[i])); mudou(v)
             }
         }
         c.addView(l, lp())
+        return l
+    }
+    // Hora, faixa de baixo e lugar só valem no Clássico: nos jeitos da Ilha elas somem da lista (não fazem nada lá).
+    val soClassico = mutableListOf<LinhaCfg>()
+    fun mostrarClassico(ilha: String) {
+        val v = if (ilha == SleepingLook.Island.CLASSIC.name) android.view.View.VISIBLE else android.view.View.GONE
+        soClassico.forEach { it.visibility = v }
     }
     // O descanso igual à Ilha (02/12/2026): o primeiro da lista, porque troca o desenho inteiro.
     linhaLook(R.string.slk_ilha, R.string.slk_ilha_det, SleepingLook.KEY_ISLAND, SleepingLookNomes.ISLAND,
-        { SleepingLook.island(this).ordinal }, SleepingLook.Island.entries.map { it.name })
-    linhaLook(R.string.slk_hora, R.string.slk_hora_det, SleepingLook.KEY_CLOCK, SleepingLookNomes.CLOCK,
+        { SleepingLook.island(this).ordinal }, SleepingLook.Island.entries.map { it.name }) { mostrarClassico(it) }
+    soClassico += linhaLook(R.string.slk_hora, R.string.slk_hora_det, SleepingLook.KEY_CLOCK, SleepingLookNomes.CLOCK,
         { SleepingLook.clock(this).ordinal }, SleepingLook.Clock.entries.map { it.name })
-    linhaLook(R.string.slk_cartao, R.string.slk_cartao_det, SleepingLook.KEY_CARD, SleepingLookNomes.CARD,
+    soClassico += linhaLook(R.string.slk_cartao, R.string.slk_cartao_det, SleepingLook.KEY_CARD, SleepingLookNomes.CARD,
         { SleepingLook.card(this).ordinal }, SleepingLook.Card.entries.map { it.name })
-    linhaLook(R.string.slk_lugar, R.string.slk_lugar_det, SleepingLook.KEY_PLACE, SleepingLookNomes.PLACE,
+    soClassico += linhaLook(R.string.slk_lugar, R.string.slk_lugar_det, SleepingLook.KEY_PLACE, SleepingLookNomes.PLACE,
         { SleepingLook.place(this).ordinal }, SleepingLook.Place.entries.map { it.name })
+    mostrarClassico(SleepingLook.island(this).name)
     // (11/11/2026) Saiu a linha "Estilo do protetor": o protetor é um só (o da Galeria) e o TEMA decide o fundo
     // (pintura na Galeria, wallpaper escuro no Escuro). O "clássico" escolhido por engano deixava o Escuro diferente.
     // Desligar sozinha (AutoDesligar): depois de X min sem ninguém apertar o controle, avisa por 60 s e apaga a TV.
