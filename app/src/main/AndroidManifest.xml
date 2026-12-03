@@ -100,6 +100,9 @@
         <intent><action android:name="android.net.VpnService" /></intent>
         <!-- Busca por voz (estudo global 20/11): saber se a TV tem o reconhecimento de voz do sistema. -->
         <intent><action android:name="android.speech.action.RECOGNIZE_SPEECH" /></intent>
+        <!-- Página do nosso serviço de teclas nas Configurações (AccessibilityPage.kt): sem isto, no build da Play
+             (sem QUERY_ALL_PACKAGES) o resolveActivity não a enxerga e sempre cai na lista. -->
+        <intent><action android:name="android.settings.ACCESSIBILITY_DETAILS_SETTINGS" /></intent>
         <!-- Troca de pacote (PackageMigration.kt): os dois nomes deste launcher precisam se enxergar. -->
         <package android:name="tv.sofaly.launcher" />
         <package android:name="br.paulo.tvlauncher" />
