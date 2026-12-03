@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · 电视前的温馨时光",
-    "description": "Sofaly 是适用于 Google TV 和 Android TV 的主屏幕：一切按行排列（观看、收听、游戏、应用），大字体，没有广告。",
+    "description": "Sofaly 是适用于 Google TV 和 Android TV 的主屏幕：应用按类别（观看、收听、游戏、应用）放在同一条栏里，大字体，没有广告。",
     "eyebrow": "适用于 Google TV 和 Android TV 的主屏幕",
     "h1": "电视前的温馨时光。",
     "lead": "Sofaly 把电视主屏幕换成整齐的十字：观看、收听、游戏和应用，大字体、无广告。它还能照看家里、叫你起床，并和手机对话。",
@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Sofaly 能做的一切",
-    "description": "逐项说明 Sofaly 的功能：十字主屏幕、观看、收听、游戏、家居、天气、家人、手机和隐私。",
+    "description": "逐项说明 Sofaly 的功能：主屏幕、观看、收听、游戏、家居、天气、家人、手机和隐私。",
     "h1": "Sofaly 能做的一切",
     "lead": "和电视屏幕一样，一次一个世界。每项功能的标签说明从哪个方案开始提供。",
     "index": "世界"
@@ -432,7 +432,7 @@
     ],
     "games-hub": [
       "所有游戏集中一处",
-      "GeForce NOW、Steam Link、Moonlight、PS Remote Play、RetroArch 和电视游戏离开应用行，住进游戏，分为云端、来自电脑、复古和电视上。",
+      "GeForce NOW、Steam Link、Moonlight、PS Remote Play、RetroArch 和电视游戏离开“应用”类别，住进游戏，分为云端、来自电脑、复古和电视上。",
       "在游戏上长按 OK 更改分组。"
     ],
     "pc-games": [
@@ -463,7 +463,7 @@
     "apps-top": [
       "常用的放前面",
       "应用显示你最常打开的 8 个，“全部应用”以网格显示其余的。",
-      "在“应用”这一行。"
+      "在“应用”类别中。"
     ],
     "apps-organize": [
       "按你的方式",

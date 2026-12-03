@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Cozy time on your TV",
-    "description": "Sofaly is the home screen for Google TV and Android TV: everything organized in rows (Watch, Listen, Play, Apps), large text and no ads.",
+    "description": "Sofaly is the home screen for Google TV and Android TV: your apps in a single bar, by category (Watch, Listen, Play, Apps), large text and no ads.",
     "eyebrow": "Home screen for Google TV and Android TV",
     "h1": "Cozy time on your TV.",
     "lead": "Sofaly replaces your TV's home screen with a tidy cross: Watch, Listen, Play and Apps, in large text and with no ads. It also looks after the house, wakes you up and talks to your phone.",
@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Everything Sofaly does",
-    "description": "Every Sofaly feature explained: the cross home screen, Watch, Listen, Play, the house, the weather, the family, the phone and privacy.",
+    "description": "Every Sofaly feature explained: the home screen, Watch, Listen, Play, the house, the weather, the family, the phone and privacy.",
     "h1": "Everything Sofaly does",
     "lead": "Organized the same way as the TV screen: one world at a time. Each feature's tag says which plan it starts in.",
     "index": "Worlds"
@@ -432,7 +432,7 @@
     ],
     "games-hub": [
       "All your games in one place",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch and the TV's games leave the apps row and live in Play, grouped into Cloud, From the PC, Retro and On the TV.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch and the TV's games leave the Apps category and live in Play, grouped into Cloud, From the PC, Retro and On the TV.",
       "Hold OK on a game to change its group."
     ],
     "pc-games": [
@@ -463,7 +463,7 @@
     "apps-top": [
       "Your favorites up front",
       "Apps shows the 8 apps you open most, and “All apps” brings the rest in a grid.",
-      "In the Apps row."
+      "In the Apps category."
     ],
     "apps-organize": [
       "Your way",

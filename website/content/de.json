@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Gemütliche Zeit mit deinem Fernseher",
-    "description": "Sofaly ist der Startbildschirm für Google TV und Android TV: alles geordnet in Reihen (Ansehen, Hören, Spielen, Apps), große Schrift und keine Werbung.",
+    "description": "Sofaly ist der Startbildschirm für Google TV und Android TV: deine Apps in einer einzigen Leiste, nach Kategorie (Ansehen, Hören, Spielen, Apps), große Schrift und keine Werbung.",
     "eyebrow": "Startbildschirm für Google TV und Android TV",
     "h1": "Gemütliche Zeit mit deinem Fernseher.",
     "lead": "Sofaly ersetzt den Startbildschirm deines Fernsehers durch ein aufgeräumtes Kreuz: Ansehen, Hören, Spielen und Apps, in großer Schrift und ohne Werbung. Dazu kümmert sie sich ums Zuhause, weckt dich und spricht mit deinem Handy.",
@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Alles, was Sofaly kann",
-    "description": "Jede Sofaly-Funktion erklärt: das Kreuz, Ansehen, Hören, Spielen, das Zuhause, das Wetter, die Familie, das Handy und der Datenschutz.",
+    "description": "Jede Sofaly-Funktion erklärt: der Startbildschirm, Ansehen, Hören, Spielen, das Zuhause, das Wetter, die Familie, das Handy und der Datenschutz.",
     "h1": "Alles, was Sofaly kann",
     "lead": "Geordnet wie der Fernsehbildschirm: eine Welt nach der anderen. Das Etikett jeder Funktion zeigt, in welchem Tarif sie beginnt.",
     "index": "Welten"
@@ -432,7 +432,7 @@
     ],
     "games-hub": [
       "Alle Spiele an einem Ort",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch und die Spiele des Fernsehers verlassen die App-Reihe und wohnen in Spielen, sortiert in Cloud, Vom PC, Retro und Auf dem TV.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch und die Spiele des Fernsehers verlassen die Kategorie Apps und wohnen in Spielen, sortiert in Cloud, Vom PC, Retro und Auf dem TV.",
       "OK auf einem Spiel halten, um die Gruppe zu wechseln."
     ],
     "pc-games": [
@@ -463,7 +463,7 @@
     "apps-top": [
       "Deine Favoriten vorne",
       "Apps zeigt die 8 meistgeöffneten, „Alle Apps“ den Rest in einem Raster.",
-      "In der Reihe Apps."
+      "In der Kategorie Apps."
     ],
     "apps-organize": [
       "Nach deiner Art",

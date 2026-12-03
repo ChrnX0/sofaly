@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Meghitt percek a tévé előtt",
-    "description": "A Sofaly kezdőképernyő Google TV-hez és Android TV-hez: minden sorokba rendezve (Nézni, Hallgatni, Játszani, Alkalmazások), nagy betűkkel és reklámok nélkül.",
+    "description": "A Sofaly kezdőképernyő Google TV-hez és Android TV-hez: az alkalmazásaid egyetlen sávban, kategóriánként (Nézni, Hallgatni, Játszani, Alkalmazások), nagy betűkkel és reklámok nélkül.",
     "eyebrow": "Kezdőképernyő Google TV-hez és Android TV-hez",
     "h1": "Meghitt percek a tévé előtt.",
     "lead": "A Sofaly egy rendezett keresztre cseréli a TV kezdőképernyőjét: Nézni, Hallgatni, Játszani és Alkalmazások, nagy betűkkel és reklámok nélkül. Emellett vigyáz az otthonra, felébreszti Önt, és beszél a telefonjával.",
@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Minden, amit a Sofaly tud",
-    "description": "A Sofaly összes funkciója elmagyarázva: a keresztes kezdőképernyő, Nézni, Hallgatni, Játszani, az otthon, az időjárás, a család, a telefon és az adatvédelem.",
+    "description": "A Sofaly összes funkciója elmagyarázva: a kezdőképernyő, Nézni, Hallgatni, Játszani, az otthon, az időjárás, a család, a telefon és az adatvédelem.",
     "h1": "Minden, amit a Sofaly tud",
     "lead": "Ugyanúgy rendezve, mint a TV képernyője: egyszerre egy világ. Minden funkció címkéje megmutatja, melyik csomagtól érhető el.",
     "index": "Világok"
@@ -432,7 +432,7 @@
     ],
     "games-hub": [
       "Minden játéka egy helyen",
-      "A GeForce NOW, a Steam Link, a Moonlight, a PS Remote Play, a RetroArch és a TV játékai kikerülnek az alkalmazások sorából, és a Játszani részben élnek, Felhő, A PC-ről, Retró és A TV-n csoportokba rendezve.",
+      "A GeForce NOW, a Steam Link, a Moonlight, a PS Remote Play, a RetroArch és a TV játékai kikerülnek az Alkalmazások kategóriából, és a Játszani részben élnek, Felhő, A PC-ről, Retró és A TV-n csoportokba rendezve.",
       "Tartsa nyomva az OK-t egy játékon a csoport módosításához."
     ],
     "pc-games": [
@@ -463,7 +463,7 @@
     "apps-top": [
       "Kedvencei elöl",
       "Az Alkalmazások a 8 leggyakrabban megnyitott alkalmazást mutatja, az „Összes alkalmazás” pedig rácsban hozza a többit.",
-      "Az Alkalmazások sorban."
+      "Az Alkalmazások kategóriában."
     ],
     "apps-organize": [
       "Az Ön módján",

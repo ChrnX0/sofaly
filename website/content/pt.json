@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Aconchego na sua TV",
-    "description": "Sofaly é a tela inicial para Google TV e Android TV: tudo organizado em fileiras (Assistir, Ouvir, Jogar, Aplicativos), letra grande e nenhuma propaganda.",
+    "description": "Sofaly é a tela inicial para Google TV e Android TV: seus apps numa barra só, por categoria (Assistir, Ouvir, Jogar, Aplicativos), letra grande e nenhuma propaganda.",
     "eyebrow": "Tela inicial para Google TV e Android TV",
     "h1": "Aconchego na sua TV.",
     "lead": "A Sofaly troca a tela inicial da sua TV por uma cruz organizada: Assistir, Ouvir, Jogar e Aplicativos, com letra grande e nenhuma propaganda. E ainda cuida da casa, acorda você e conversa com o seu celular.",
@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Tudo o que a Sofaly faz",
-    "description": "Cada função da Sofaly explicada: a tela em cruz, Assistir, Ouvir, Jogar, a casa, o clima, a família, o celular e a privacidade.",
+    "description": "Cada função da Sofaly explicada: a tela inicial, Assistir, Ouvir, Jogar, a casa, o clima, a família, o celular e a privacidade.",
     "h1": "Tudo o que a Sofaly faz",
     "lead": "Organizado do mesmo jeito que a tela da TV: um mundo de cada vez. A etiqueta de cada função diz em qual plano ela começa.",
     "index": "Mundos"
@@ -432,7 +432,7 @@
     ],
     "games-hub": [
       "Todos os jogos num lugar",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch e os jogos da TV saem da linha de apps e moram no Jogar, separados em Na nuvem, Do PC, Retrô e Da TV.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch e os jogos da TV saem da categoria Aplicativos e moram no Jogar, separados em Na nuvem, Do PC, Retrô e Da TV.",
       "Segure OK num jogo para mudar de grupo."
     ],
     "pc-games": [
@@ -463,7 +463,7 @@
     "apps-top": [
       "Os que você mais usa na frente",
       "Aplicativos mostra os 8 apps que você mais abre, e “Todos os apps” traz o resto numa grade.",
-      "Na fileira Aplicativos."
+      "Na categoria Aplicativos."
     ],
     "apps-organize": [
       "Do seu jeito",

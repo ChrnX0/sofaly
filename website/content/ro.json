@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Momente plăcute la televizorul tău",
-    "description": "Sofaly este ecranul principal pentru Google TV și Android TV: totul organizat pe rânduri (Vizionare, Ascultare, Joc, Aplicații), text mare și fără reclame.",
+    "description": "Sofaly este ecranul principal pentru Google TV și Android TV: aplicațiile tale într-o singură bară, pe categorii (Vizionare, Ascultare, Joc, Aplicații), text mare și fără reclame.",
     "eyebrow": "Ecran principal pentru Google TV și Android TV",
     "h1": "Momente plăcute la televizorul tău.",
     "lead": "Sofaly înlocuiește ecranul principal al televizorului cu o cruce ordonată: Vizionare, Ascultare, Joc și Aplicații, cu text mare și fără reclame. În plus, are grijă de casă, te trezește dimineața și vorbește cu telefonul tău.",
@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Tot ce face Sofaly",
-    "description": "Toate funcțiile Sofaly explicate: ecranul principal în cruce, Vizionare, Ascultare, Joc, casa, vremea, familia, telefonul și confidențialitatea.",
+    "description": "Toate funcțiile Sofaly explicate: ecranul principal, Vizionare, Ascultare, Joc, casa, vremea, familia, telefonul și confidențialitatea.",
     "h1": "Tot ce face Sofaly",
     "lead": "Organizat la fel ca ecranul televizorului: câte o lume. Eticheta fiecărei funcții spune în ce plan începe.",
     "index": "Lumi"
@@ -432,7 +432,7 @@
     ],
     "games-hub": [
       "Toate jocurile tale într-un singur loc",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch și jocurile televizorului ies din rândul de aplicații și stau în Joc, grupate în Cloud, De pe PC, Retro și Pe TV.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch și jocurile televizorului ies din categoria Aplicații și stau în Joc, grupate în Cloud, De pe PC, Retro și Pe TV.",
       "Ține apăsat OK pe un joc ca să-i schimbi grupul."
     ],
     "pc-games": [
@@ -463,7 +463,7 @@
     "apps-top": [
       "Favoritele tale în față",
       "Aplicații arată cele 8 aplicații pe care le deschizi cel mai des, iar „Toate aplicațiile” aduce restul într-o grilă.",
-      "Pe rândul Aplicații."
+      "În categoria Aplicații."
     ],
     "apps-organize": [
       "Cum vrei tu",

@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Kodikasta aikaa television ääressä",
-    "description": "Sofaly on aloitusnäyttö Google TV:lle ja Android TV:lle: kaikki järjestettynä riveihin (Katso, Kuuntele, Pelaa, Sovellukset), isolla tekstillä ja ilman mainoksia.",
+    "description": "Sofaly on aloitusnäyttö Google TV:lle ja Android TV:lle: sovelluksesi yhdessä palkissa luokittain (Katso, Kuuntele, Pelaa, Sovellukset), isolla tekstillä ja ilman mainoksia.",
     "eyebrow": "Aloitusnäyttö Google TV:lle ja Android TV:lle",
     "h1": "Kodikasta aikaa television ääressä.",
     "lead": "Sofaly korvaa TV:si aloitusnäytön siistillä ristillä: Katso, Kuuntele, Pelaa ja Sovellukset, isolla tekstillä ja ilman mainoksia. Se myös pitää huolta kodista, herättää sinut ja puhuu puhelimesi kanssa.",
@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Kaikki, mitä Sofaly tekee",
-    "description": "Jokainen Sofalyn ominaisuus selitettynä: ristiaiheinen aloitusnäyttö, Katso, Kuuntele, Pelaa, koti, sää, perhe, puhelin ja tietosuoja.",
+    "description": "Jokainen Sofalyn ominaisuus selitettynä: aloitusnäyttö, Katso, Kuuntele, Pelaa, koti, sää, perhe, puhelin ja tietosuoja.",
     "h1": "Kaikki, mitä Sofaly tekee",
     "lead": "Järjestetty samalla tavalla kuin TV:n näyttö: yksi maailma kerrallaan. Kunkin ominaisuuden merkintä kertoo, mistä tilauksesta se alkaa.",
     "index": "Maailmat"
@@ -432,7 +432,7 @@
     ],
     "games-hub": [
       "Kaikki pelisi yhdessä paikassa",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch ja TV:n pelit lähtevät sovellusriviltä ja asuvat Pelaa-maailmassa ryhmiteltyinä: Pilvi, PC:ltä, Retro ja TV:ssä.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch ja TV:n pelit lähtevät Sovellukset-luokasta ja asuvat Pelaa-maailmassa ryhmiteltyinä: Pilvi, PC:ltä, Retro ja TV:ssä.",
       "Pidä OK painettuna pelin kohdalla vaihtaaksesi sen ryhmää."
     ],
     "pc-games": [
@@ -463,7 +463,7 @@
     "apps-top": [
       "Suosikkisi edessä",
       "Sovellukset näyttää 8 eniten avaamaasi sovellusta, ja “Kaikki sovellukset” tuo loput ruudukkona.",
-      "Sovellukset-rivillä."
+      "Sovellukset-luokassa."
     ],
     "apps-organize": [
       "Sinun tapasi",

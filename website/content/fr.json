@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Des moments douillets devant votre télé",
-    "description": "Sofaly est l'écran d'accueil pour Google TV et Android TV : tout est rangé en rangées (Regarder, Écouter, Jouer, Applications), en gros caractères et sans publicité.",
+    "description": "Sofaly est l'écran d'accueil pour Google TV et Android TV : vos applis dans une seule barre, par catégorie (Regarder, Écouter, Jouer, Applications), en gros caractères et sans publicité.",
     "eyebrow": "Écran d'accueil pour Google TV et Android TV",
     "h1": "Des moments douillets devant votre télé.",
     "lead": "Sofaly remplace l'écran d'accueil de votre TV par une croix bien rangée : Regarder, Écouter, Jouer et Applications, en gros caractères et sans publicité. Elle veille aussi sur la maison, vous réveille et parle avec votre téléphone.",
@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Tout ce que fait Sofaly",
-    "description": "Chaque fonction de Sofaly expliquée : la croix, Regarder, Écouter, Jouer, la maison, la météo, la famille, le téléphone et la confidentialité.",
+    "description": "Chaque fonction de Sofaly expliquée : l'écran d'accueil, Regarder, Écouter, Jouer, la maison, la météo, la famille, le téléphone et la confidentialité.",
     "h1": "Tout ce que fait Sofaly",
     "lead": "Rangé comme l'écran de la TV : un monde à la fois. L'étiquette de chaque fonction indique l'offre où elle commence.",
     "index": "Mondes"
@@ -432,7 +432,7 @@
     ],
     "games-hub": [
       "Tous les jeux au même endroit",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch et les jeux de la TV quittent la ligne d'applis et vivent dans Jouer, rangés en Cloud, Du PC, Rétro et Sur la TV.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch et les jeux de la TV quittent la catégorie Applications et vivent dans Jouer, rangés en Cloud, Du PC, Rétro et Sur la TV.",
       "Maintenez OK sur un jeu pour changer son groupe."
     ],
     "pc-games": [
@@ -463,7 +463,7 @@
     "apps-top": [
       "Vos préférées devant",
       "Applications montre les 8 que vous ouvrez le plus, et « Toutes les applis » affiche le reste en grille.",
-      "Dans la rangée Applications."
+      "Dans la catégorie Applications."
     ],
     "apps-organize": [
       "À votre façon",

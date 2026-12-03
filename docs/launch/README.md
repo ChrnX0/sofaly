@@ -198,7 +198,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 <details>
 <summary><b>Play</b> · All your games in one place, ready for the controller. (6)</summary>
 
-- **All your games in one place.** GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch and the TV's games leave the apps row and live in Play, grouped into Cloud, From the PC, Retro and On the TV. <sub>Hold OK on a game to change its group.</sub>
+- **All your games in one place.** GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch and the TV's games leave the Apps category and live in Play, grouped into Cloud, From the PC, Retro and On the TV. <sub>Hold OK on a game to change its group.</sub>
 - **Play on the PC upstairs.** The TV wakes the computer over the network, waits for it to answer and opens Moonlight or Steam Link. Waking the PC over the network also works outside Play, from a home screen shortcut. <sub>Save the computer once in the web panel.</sub>
 - **Test the network.** Tells you whether your internet can handle cloud gaming, and warns before opening a cloud game on a weak network. <sub>Play › Test the network.</sub>
 - **Game controllers.** Pair a controller without hunting for menus, see the connected ones at the top and, if you like, make a connected controller open Play. <sub>Play › Pair controller.</sub>
@@ -210,7 +210,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 <details>
 <summary><b>Apps</b> · Your apps in an order that makes sense. (3)</summary>
 
-- **Your favorites up front.** Apps shows the 8 apps you open most, and “All apps” brings the rest in a grid. <sub>In the Apps row.</sub>
+- **Your favorites up front.** Apps shows the 8 apps you open most, and “All apps” brings the rest in a grid. <sub>In the Apps category.</sub>
 - **Your way.** Move, stack or hide any app. Factory apps you don't use step out of the way. <sub>Hold OK on an app.</sub>
 - **Free Netflix and YouTube buttons.** The remote's app buttons open any app you want. Press to open, hold 3 seconds to change it. <sub>Works with the original remote.</sub>
 

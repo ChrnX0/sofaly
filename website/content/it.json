@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Momenti accoglienti sulla tua TV",
-    "description": "Sofaly è la schermata home per Google TV e Android TV: tutto ordinato in file (Guarda, Ascolta, Gioca, App), testo grande e niente pubblicità.",
+    "description": "Sofaly è la schermata home per Google TV e Android TV: le tue app in un'unica barra, per categoria (Guarda, Ascolta, Gioca, App), testo grande e niente pubblicità.",
     "eyebrow": "Schermata home per Google TV e Android TV",
     "h1": "Momenti accoglienti sulla tua TV.",
     "lead": "Sofaly sostituisce la home della TV con una croce ordinata: Guarda, Ascolta, Gioca e App, con testo grande e senza pubblicità. E in più si prende cura della casa, ti sveglia e parla con il telefono.",
@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Tutto quello che fa Sofaly",
-    "description": "Ogni funzione di Sofaly spiegata: la home a croce, Guarda, Ascolta, Gioca, la casa, il meteo, la famiglia, il telefono e la privacy.",
+    "description": "Ogni funzione di Sofaly spiegata: la home, Guarda, Ascolta, Gioca, la casa, il meteo, la famiglia, il telefono e la privacy.",
     "h1": "Tutto quello che fa Sofaly",
     "lead": "Ordinato come la schermata della TV: un mondo alla volta. L'etichetta di ogni funzione dice da quale piano è inclusa.",
     "index": "Mondi"
@@ -432,7 +432,7 @@
     ],
     "games-hub": [
       "Tutti i giochi in un posto",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch e i giochi della TV lasciano la riga delle app e vivono in Gioca, divisi in Cloud, Dal PC, Retro e Sulla TV.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch e i giochi della TV lasciano la categoria App e vivono in Gioca, divisi in Cloud, Dal PC, Retro e Sulla TV.",
       "Tieni premuto OK su un gioco per cambiarne il gruppo."
     ],
     "pc-games": [
@@ -463,7 +463,7 @@
     "apps-top": [
       "Le preferite in primo piano",
       "App mostra le 8 app che apri di più, e “Tutte le app” porta le altre in una griglia.",
-      "Nella fila App."
+      "Nella categoria App."
     ],
     "apps-organize": [
       "A modo tuo",

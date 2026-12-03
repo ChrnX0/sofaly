@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Televizyonunuzda keyifli anlar",
-    "description": "Sofaly, Google TV ve Android TV için ana ekrandır: her şey sıralar halinde (İzle, Dinle, Oyna, Uygulamalar), büyük yazı ve hiç reklam yok.",
+    "description": "Sofaly, Google TV ve Android TV için ana ekrandır: uygulamalarınız kategoriye göre tek bir çubukta (İzle, Dinle, Oyna, Uygulamalar), büyük yazı ve hiç reklam yok.",
     "eyebrow": "Google TV ve Android TV için ana ekran",
     "h1": "Televizyonunuzda keyifli anlar.",
     "lead": "Sofaly, televizyonunuzun ana ekranını düzenli bir haçla değiştirir: İzle, Dinle, Oyna ve Uygulamalar, büyük yazıyla ve reklamsız. Üstelik evi gözetir, sizi uyandırır ve telefonunuzla konuşur.",
@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Sofaly'nin yaptığı her şey",
-    "description": "Sofaly'nin her özelliği açıklamalı: haç ana ekran, İzle, Dinle, Oyna, ev, hava durumu, aile, telefon ve gizlilik.",
+    "description": "Sofaly'nin her özelliği açıklamalı: ana ekran, İzle, Dinle, Oyna, ev, hava durumu, aile, telefon ve gizlilik.",
     "h1": "Sofaly'nin yaptığı her şey",
     "lead": "Televizyon ekranıyla aynı düzende: her seferinde bir dünya. Her özelliğin etiketi hangi planla başladığını söyler.",
     "index": "Dünyalar"
@@ -432,7 +432,7 @@
     ],
     "games-hub": [
       "Tüm oyunlarınız tek yerde",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch ve televizyonun oyunları uygulama sırasından çıkıp Oyna'da yaşar: Bulut, PC'den, Retro ve TV'de.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch ve televizyonun oyunları Uygulamalar kategorisinden çıkıp Oyna'da yaşar: Bulut, PC'den, Retro ve TV'de.",
       "Grubunu değiştirmek için oyunda OK'u basılı tutun."
     ],
     "pc-games": [
@@ -463,7 +463,7 @@
     "apps-top": [
       "Favorileriniz önde",
       "Uygulamalar en çok açtığınız 8 uygulamayı gösterir, “Tüm uygulamalar” geri kalanı bir ızgarada getirir.",
-      "Uygulamalar sırasında."
+      "Uygulamalar kategorisinde."
     ],
     "apps-organize": [
       "Sizin tarzınız",

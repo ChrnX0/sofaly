@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Waktu hangat di TV Anda",
-    "description": "Sofaly adalah layar utama untuk Google TV dan Android TV: semuanya tertata dalam baris (Tonton, Dengar, Main, Aplikasi), huruf besar, dan tanpa iklan.",
+    "description": "Sofaly adalah layar utama untuk Google TV dan Android TV: aplikasi Anda dalam satu bilah, per kategori (Tonton, Dengar, Main, Aplikasi), huruf besar, dan tanpa iklan.",
     "eyebrow": "Layar utama untuk Google TV dan Android TV",
     "h1": "Waktu hangat di TV Anda.",
     "lead": "Sofaly mengganti layar utama TV Anda dengan salib yang rapi: Tonton, Dengar, Main, dan Aplikasi, dengan huruf besar dan tanpa iklan. Ia juga menjaga rumah, membangunkan Anda, dan berbicara dengan ponsel Anda.",
@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Semua yang dilakukan Sofaly",
-    "description": "Setiap fitur Sofaly dijelaskan: layar utama salib, Tonton, Dengar, Main, rumah, cuaca, keluarga, ponsel, dan privasi.",
+    "description": "Setiap fitur Sofaly dijelaskan: layar utama, Tonton, Dengar, Main, rumah, cuaca, keluarga, ponsel, dan privasi.",
     "h1": "Semua yang dilakukan Sofaly",
     "lead": "Tertata sama seperti layar TV: satu dunia setiap kali. Label setiap fitur menunjukkan mulai dari paket mana.",
     "index": "Dunia"
@@ -432,7 +432,7 @@
     ],
     "games-hub": [
       "Semua game di satu tempat",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch, dan game TV keluar dari baris aplikasi dan tinggal di Main, dikelompokkan ke Cloud, Dari PC, Retro, dan Di TV.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch, dan game TV keluar dari kategori Aplikasi dan tinggal di Main, dikelompokkan ke Cloud, Dari PC, Retro, dan Di TV.",
       "Tahan OK pada game untuk mengganti kelompoknya."
     ],
     "pc-games": [
@@ -463,7 +463,7 @@
     "apps-top": [
       "Favorit di depan",
       "Aplikasi menampilkan 8 aplikasi yang paling sering Anda buka, dan “Semua aplikasi” membawa sisanya dalam kisi.",
-      "Di baris Aplikasi."
+      "Di kategori Aplikasi."
     ],
     "apps-organize": [
       "Sesuka Anda",

@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Phút giây ấm cúng trên TV của bạn",
-    "description": "Sofaly là màn hình chính cho Google TV và Android TV: mọi thứ được sắp xếp thành các hàng (Xem, Nghe, Chơi, Ứng dụng), chữ lớn và không quảng cáo.",
+    "description": "Sofaly là màn hình chính cho Google TV và Android TV: ứng dụng của bạn trong một thanh duy nhất, theo danh mục (Xem, Nghe, Chơi, Ứng dụng), chữ lớn và không quảng cáo.",
     "eyebrow": "Màn hình chính cho Google TV và Android TV",
     "h1": "Phút giây ấm cúng trên TV của bạn.",
     "lead": "Sofaly thay màn hình chính của TV bằng một hình chữ thập gọn gàng: Xem, Nghe, Chơi và Ứng dụng, chữ lớn và không quảng cáo. Nó còn trông nhà, đánh thức bạn và nói chuyện với điện thoại của bạn.",
@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Mọi thứ Sofaly làm được",
-    "description": "Giải thích mọi tính năng của Sofaly: màn hình chính hình chữ thập, Xem, Nghe, Chơi, ngôi nhà, thời tiết, gia đình, điện thoại và quyền riêng tư.",
+    "description": "Giải thích mọi tính năng của Sofaly: màn hình chính, Xem, Nghe, Chơi, ngôi nhà, thời tiết, gia đình, điện thoại và quyền riêng tư.",
     "h1": "Mọi thứ Sofaly làm được",
     "lead": "Sắp xếp giống màn hình TV: từng thế giới một. Nhãn của mỗi tính năng cho biết nó có từ gói nào.",
     "index": "Các thế giới"
@@ -432,7 +432,7 @@
     ],
     "games-hub": [
       "Mọi trò chơi của bạn ở một chỗ",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch và các trò chơi trên TV rời khỏi hàng ứng dụng và nằm trong Chơi, chia thành Đám mây, Từ PC, Retro và Trên TV.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch và các trò chơi trên TV rời khỏi danh mục Ứng dụng và nằm trong Chơi, chia thành Đám mây, Từ PC, Retro và Trên TV.",
       "Giữ OK trên một trò chơi để đổi nhóm."
     ],
     "pc-games": [
@@ -463,7 +463,7 @@
     "apps-top": [
       "Ứng dụng yêu thích ở phía trước",
       "Ứng dụng hiện 8 ứng dụng bạn mở nhiều nhất, và “Tất cả ứng dụng” mang phần còn lại dưới dạng lưới.",
-      "Trong hàng Ứng dụng."
+      "Trong danh mục Ứng dụng."
     ],
     "apps-organize": [
       "Theo cách của bạn",

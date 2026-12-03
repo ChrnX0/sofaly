@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Przytulny czas przy telewizorze",
-    "description": "Sofaly to ekran główny dla Google TV i Android TV: wszystko ułożone w rzędy (Oglądaj, Słuchaj, Graj, Aplikacje), duże litery i zero reklam.",
+    "description": "Sofaly to ekran główny dla Google TV i Android TV: Twoje aplikacje na jednym pasku, według kategorii (Oglądaj, Słuchaj, Graj, Aplikacje), duże litery i zero reklam.",
     "eyebrow": "Ekran główny dla Google TV i Android TV",
     "h1": "Przytulny czas przy telewizorze.",
     "lead": "Sofaly zastępuje ekran główny telewizora uporządkowanym krzyżem: Oglądaj, Słuchaj, Graj i Aplikacje, dużymi literami i bez reklam. A do tego dba o dom, budzi Cię i rozmawia z telefonem.",
@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Wszystko, co robi Sofaly",
-    "description": "Każda funkcja Sofaly wyjaśniona: ekran w kształcie krzyża, Oglądaj, Słuchaj, Graj, dom, pogoda, rodzina, telefon i prywatność.",
+    "description": "Każda funkcja Sofaly wyjaśniona: ekran główny, Oglądaj, Słuchaj, Graj, dom, pogoda, rodzina, telefon i prywatność.",
     "h1": "Wszystko, co robi Sofaly",
     "lead": "Ułożone jak ekran telewizora: jeden świat naraz. Etykieta przy funkcji mówi, od którego planu jest dostępna.",
     "index": "Światy"
@@ -432,7 +432,7 @@
     ],
     "games-hub": [
       "Wszystkie gry w jednym miejscu",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch i gry z telewizora opuszczają rząd aplikacji i mieszkają w Graj, w grupach Chmura, Z PC, Retro i Na TV.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch i gry z telewizora opuszczają kategorię Aplikacje i mieszkają w Graj, w grupach Chmura, Z PC, Retro i Na TV.",
       "Przytrzymaj OK na grze, by zmienić jej grupę."
     ],
     "pc-games": [
@@ -463,7 +463,7 @@
     "apps-top": [
       "Ulubione na wierzchu",
       "Aplikacje pokazują 8 najczęściej otwieranych, a „Wszystkie aplikacje” resztę w siatce.",
-      "W rzędzie Aplikacje."
+      "W kategorii Aplikacje."
     ],
     "apps-organize": [
       "Po Twojemu",

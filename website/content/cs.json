@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Pohodový čas u vašeho televizoru",
-    "description": "Sofaly je domovská obrazovka pro Google TV a Android TV: vše uspořádané do řad (Sledovat, Poslouchat, Hrát, Aplikace), velké písmo a žádné reklamy.",
+    "description": "Sofaly je domovská obrazovka pro Google TV a Android TV: vaše aplikace v jediném pruhu podle kategorií (Sledovat, Poslouchat, Hrát, Aplikace), velké písmo a žádné reklamy.",
     "eyebrow": "Domovská obrazovka pro Google TV a Android TV",
     "h1": "Pohodový čas u vašeho televizoru.",
     "lead": "Sofaly nahradí domovskou obrazovku vaší TV přehledným křížem: Sledovat, Poslouchat, Hrát a Aplikace, velkým písmem a bez reklam. Navíc se stará o domácnost, budí vás a mluví s vaším telefonem.",
@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Vše, co Sofaly umí",
-    "description": "Každá funkce Sofaly vysvětlená: domovská obrazovka ve tvaru kříže, Sledovat, Poslouchat, Hrát, domácnost, počasí, rodina, telefon a soukromí.",
+    "description": "Každá funkce Sofaly vysvětlená: domovská obrazovka, Sledovat, Poslouchat, Hrát, domácnost, počasí, rodina, telefon a soukromí.",
     "h1": "Vše, co Sofaly umí",
     "lead": "Uspořádáno stejně jako obrazovka TV: jeden svět po druhém. Štítek každé funkce říká, od kterého tarifu je k dispozici.",
     "index": "Světy"
@@ -432,7 +432,7 @@
     ],
     "games-hub": [
       "Všechny vaše hry na jednom místě",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch a hry z TV opustí řadu aplikací a žijí ve světě Hrát, rozdělené do skupin Cloud, Z PC, Retro a Na TV.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch a hry z TV opustí kategorii Aplikace a žijí ve světě Hrát, rozdělené do skupin Cloud, Z PC, Retro a Na TV.",
       "Podržením OK na hře změníte její skupinu."
     ],
     "pc-games": [
@@ -463,7 +463,7 @@
     "apps-top": [
       "Oblíbené vepředu",
       "Aplikace ukazují 8 nejčastěji otevíraných aplikací a „Všechny aplikace“ zobrazí zbytek v mřížce.",
-      "V řadě Aplikace."
+      "V kategorii Aplikace."
     ],
     "apps-organize": [
       "Po vašem",

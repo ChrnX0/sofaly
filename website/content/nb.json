@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Koselig tid med TV-en din",
-    "description": "Sofaly er startskjermen for Google TV og Android TV: alt ordnet i rader (Se, Lytt, Spill, Apper), stor tekst og ingen reklame.",
+    "description": "Sofaly er startskjermen for Google TV og Android TV: appene dine i én linje, etter kategori (Se, Lytt, Spill, Apper), stor tekst og ingen reklame.",
     "eyebrow": "Startskjerm for Google TV og Android TV",
     "h1": "Koselig tid med TV-en din.",
     "lead": "Sofaly erstatter TV-ens startskjerm med et ryddig kors: Se, Lytt, Spill og Apper, med stor tekst og uten reklame. Den passer også på hjemmet, vekker deg og snakker med telefonen din.",
@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Alt Sofaly gjør",
-    "description": "Alle Sofalys funksjoner forklart: startskjermen med korset, Se, Lytt, Spill, hjemmet, været, familien, telefonen og personvern.",
+    "description": "Alle Sofalys funksjoner forklart: startskjermen, Se, Lytt, Spill, hjemmet, været, familien, telefonen og personvern.",
     "h1": "Alt Sofaly gjør",
     "lead": "Ordnet på samme måte som TV-skjermen: én verden om gangen. Hver funksjons merke viser hvilket abonnement den starter i.",
     "index": "Verdener"
@@ -432,7 +432,7 @@
     ],
     "games-hub": [
       "Alle spillene dine på ett sted",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch og TV-ens spill forlater apprekken og bor i Spill, gruppert i Sky, Fra PC-en, Retro og På TV-en.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch og TV-ens spill forlater kategorien Apper og bor i Spill, gruppert i Sky, Fra PC-en, Retro og På TV-en.",
       "Hold OK på et spill for å bytte gruppe."
     ],
     "pc-games": [
@@ -463,7 +463,7 @@
     "apps-top": [
       "Favorittene dine foran",
       "Apper viser de 8 appene du åpner mest, og «Alle apper» viser resten i et rutenett.",
-      "I raden Apper."
+      "I kategorien Apper."
     ],
     "apps-organize": [
       "På din måte",

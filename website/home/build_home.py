@@ -190,7 +190,7 @@ def page_home(L):
 
     extra = f'''
 <section class="sec" id="mundos"><div class="wrap">
- <p class="lead rv"><b class="num">{total}</b> <span class="lt">coisas que a sua TV passa a fazer.</span> <span>Organizadas em 12 mundos, do jeito que as fileiras organizam a tela.</span></p>
+ <p class="lead rv"><b class="num">{total}</b> <span class="lt">coisas que a sua TV passa a fazer.</span> <span>Organizadas em 12 mundos, do jeito que as categorias organizam a tela.</span></p>
  {grade}
  <div class="mw"><nav class="side" id="side">{''.join(nav)}</nav><div class="worlds">{''.join(secs)}</div></div>
 </div></section>

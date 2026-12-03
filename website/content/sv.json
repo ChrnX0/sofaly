@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Mysig tid med din tv",
-    "description": "Sofaly är startskärmen för Google TV och Android TV: allt ordnat i rader (Titta, Lyssna, Spela, Appar), stor text och inga annonser.",
+    "description": "Sofaly är startskärmen för Google TV och Android TV: dina appar i en enda rad, per kategori (Titta, Lyssna, Spela, Appar), stor text och inga annonser.",
     "eyebrow": "Startskärm för Google TV och Android TV",
     "h1": "Mysig tid med din tv.",
     "lead": "Sofaly ersätter tv:ns startskärm med ett städat kors: Titta, Lyssna, Spela och Appar, i stor text och utan annonser. Den håller också koll på hemmet, väcker dig och pratar med din mobil.",
@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Allt som Sofaly gör",
-    "description": "Varje funktion i Sofaly förklarad: startskärmen i kors, Titta, Lyssna, Spela, hemmet, vädret, familjen, mobilen och integriteten.",
+    "description": "Varje funktion i Sofaly förklarad: startskärmen, Titta, Lyssna, Spela, hemmet, vädret, familjen, mobilen och integriteten.",
     "h1": "Allt som Sofaly gör",
     "lead": "Ordnat på samma sätt som tv-skärmen: en värld i taget. Etiketten vid varje funktion visar i vilket abonnemang den börjar.",
     "index": "Världar"
@@ -432,7 +432,7 @@
     ],
     "games-hub": [
       "Alla dina spel på ett ställe",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch och tv:ns spel lämnar appraden och bor i Spela, grupperade i Moln, Från datorn, Retro och På tv:n.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch och tv:ns spel lämnar kategorin Appar och bor i Spela, grupperade i Moln, Från datorn, Retro och På tv:n.",
       "Håll in OK på ett spel för att byta grupp."
     ],
     "pc-games": [
@@ -463,7 +463,7 @@
     "apps-top": [
       "Dina favoriter längst fram",
       "Appar visar de 8 appar du öppnar mest, och “Alla appar” visar resten i ett rutnät.",
-      "I raden Appar."
+      "I kategorin Appar."
     ],
     "apps-organize": [
       "På ditt sätt",

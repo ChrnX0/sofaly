@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Hyggelig tid med dit tv",
-    "description": "Sofaly er startskærmen til Google TV og Android TV: alt samlet i rækker (Se, Lyt, Spil, Apps), stor tekst og ingen reklamer.",
+    "description": "Sofaly er startskærmen til Google TV og Android TV: dine apps i én bjælke, efter kategori (Se, Lyt, Spil, Apps), stor tekst og ingen reklamer.",
     "eyebrow": "Startskærm til Google TV og Android TV",
     "h1": "Hyggelig tid med dit tv.",
     "lead": "Sofaly erstatter dit tvs startskærm med et overskueligt kors: Se, Lyt, Spil og Apps, med stor tekst og uden reklamer. Den holder også øje med hjemmet, vækker dig og taler med din telefon.",
@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Alt, hvad Sofaly kan",
-    "description": "Alle Sofalys funktioner forklaret: startskærmen med korset, Se, Lyt, Spil, hjemmet, vejret, familien, telefonen og privatliv.",
+    "description": "Alle Sofalys funktioner forklaret: startskærmen, Se, Lyt, Spil, hjemmet, vejret, familien, telefonen og privatliv.",
     "h1": "Alt, hvad Sofaly kan",
     "lead": "Ordnet på samme måde som tv-skærmen: én verden ad gangen. Hver funktions mærke viser, hvilket abonnement den starter i.",
     "index": "Verdener"
@@ -432,7 +432,7 @@
     ],
     "games-hub": [
       "Alle dine spil ét sted",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch og tv'ets spil forlader apprækken og bor i Spil, grupperet i Cloud, Fra pc'en, Retro og På tv'et.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch og tv'ets spil forlader kategorien Apps og bor i Spil, grupperet i Cloud, Fra pc'en, Retro og På tv'et.",
       "Hold OK nede på et spil for at skifte dets gruppe."
     ],
     "pc-games": [
@@ -463,7 +463,7 @@
     "apps-top": [
       "Dine favoritter forrest",
       "Apps viser de 8 apps, du åbner mest, og „Alle apps“ viser resten i et gitter.",
-      "I rækken Apps."
+      "I kategorien Apps."
     ],
     "apps-organize": [
       "På din måde",

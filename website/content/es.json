@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Momentos acogedores en tu TV",
-    "description": "Sofaly es la pantalla de inicio para Google TV y Android TV: todo ordenado en filas (Ver, Escuchar, Jugar, Aplicaciones), letra grande y nada de anuncios.",
+    "description": "Sofaly es la pantalla de inicio para Google TV y Android TV: tus apps en una sola barra, por categoría (Ver, Escuchar, Jugar, Aplicaciones), letra grande y nada de anuncios.",
     "eyebrow": "Pantalla de inicio para Google TV y Android TV",
     "h1": "Momentos acogedores en tu TV.",
     "lead": "Sofaly cambia la pantalla de inicio de tu TV por una cruz ordenada: Ver, Escuchar, Jugar y Aplicaciones, con letra grande y sin anuncios. Además cuida la casa, te despierta y habla con tu móvil.",
@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Todo lo que hace Sofaly",
-    "description": "Cada función de Sofaly explicada: la cruz, Ver, Escuchar, Jugar, la casa, el tiempo, la familia, el móvil y la privacidad.",
+    "description": "Cada función de Sofaly explicada: la pantalla de inicio, Ver, Escuchar, Jugar, la casa, el tiempo, la familia, el móvil y la privacidad.",
     "h1": "Todo lo que hace Sofaly",
     "lead": "Ordenado igual que la pantalla de la TV: un mundo cada vez. La etiqueta de cada función dice en qué plan empieza.",
     "index": "Mundos"
@@ -432,7 +432,7 @@
     ],
     "games-hub": [
       "Todos los juegos en un lugar",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch y los juegos de la TV salen de la fila de apps y viven en Jugar, en En la nube, Del PC, Retro y De la TV.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch y los juegos de la TV salen de la categoría Aplicaciones y viven en Jugar, en En la nube, Del PC, Retro y De la TV.",
       "Mantén OK en un juego para cambiarlo de grupo."
     ],
     "pc-games": [
@@ -463,7 +463,7 @@
     "apps-top": [
       "Las que más usas delante",
       "Aplicaciones muestra las 8 que más abres, y «Todas las apps» trae el resto en una cuadrícula.",
-      "En la fila Aplicaciones."
+      "En la categoría Aplicaciones."
     ],
     "apps-organize": [
       "A tu manera",
