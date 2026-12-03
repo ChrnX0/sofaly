@@ -3,6 +3,7 @@
 <resources>
     <string name="cl_aba_conta">电视和电影</string>
     <string name="cl_aba_conta_det">IPTV 账号、影视服务、音频和字幕</string>
+    <string name="cl_aba_conta_det_play">影视服务、音频和字幕</string>
     <string name="cl_aba_parental">家长控制</string>
     <string name="cl_aba_energia">屏幕和电源</string>
     <string name="cl_aba_energia_det">屏保和自动关机</string>

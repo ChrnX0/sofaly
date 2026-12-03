@@ -290,6 +290,7 @@
     <string name="at_timer">Temporizator</string>
     <string name="at_despertador">Alarmă</string>
     <string name="vod_vazio_texto">Filmele și serialele vin din lista dvs. TV. Adăugați una în Setări, Cont.</string>
+    <string name="vod_vazio_texto_play">În această versiune nu există nimic de afișat aici.</string>
     <string name="vod_adicionar_lista">Adaugă o listă</string>
     <string name="uso_recomendado">Recomandat</string>
     <string name="aut_nenhuma_acao">nicio acțiune</string>

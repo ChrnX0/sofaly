@@ -3,6 +3,7 @@
 <resources>
     <string name="cl_aba_conta">TV と映画</string>
     <string name="cl_aba_conta_det">IPTV アカウント、映画・シリーズのサービス、音声と字幕</string>
+    <string name="cl_aba_conta_det_play">映画・シリーズのサービス、音声と字幕</string>
     <string name="cl_aba_parental">ペアレンタルコントロール</string>
     <string name="cl_aba_energia">画面と電源</string>
     <string name="cl_aba_energia_det">スクリーンセーバーと自動電源オフ</string>

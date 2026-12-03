@@ -93,7 +93,8 @@ class ManualTest {
                 assertTrue("$pasta: falta a variante da Play de $id", play?.isNotBlank() == true)
                 assertTrue("$pasta: variante de $id igual ao texto do site", play != base)
                 assertFalse("$pasta: $id na Play fala em .apk", play!!.contains("apk", ignoreCase = true))
-                assertTrue("$pasta: $id na Play não cita a Google Play", play.contains("Google Play"))
+                // "filmes" (sem IPTV, PlayGates2Test) não fala de instalar nada; os de instalação apontam a Google Play.
+                if (id in setOf("sistema", "celular")) assertTrue("$pasta: $id na Play não cita a Google Play", play.contains("Google Play"))
             }
         }
         val pt = strings("values-pt")[Manual.recurso("sistema", Manual.Parte.TEXTO, play = true)]!!

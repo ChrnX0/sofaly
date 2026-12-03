@@ -3,6 +3,7 @@
 <resources>
     <string name="cl_aba_conta">TV और फ़िल्में</string>
     <string name="cl_aba_conta_det">IPTV खाता, फ़िल्म और सीरीज़ सेवाएँ, ऑडियो और सबटाइटल</string>
+    <string name="cl_aba_conta_det_play">फ़िल्म और सीरीज़ सेवाएँ, ऑडियो और सबटाइटल</string>
     <string name="cl_aba_parental">पैरेंटल कंट्रोल</string>
     <string name="cl_aba_energia">स्क्रीन और पावर</string>
     <string name="cl_aba_energia_det">स्क्रीन सेवर और अपने-आप बंद होना</string>

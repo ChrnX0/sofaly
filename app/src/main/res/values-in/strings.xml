@@ -512,6 +512,7 @@
     <string name="rede_sub_smb">Folder Windows, Mac, atau NAS</string>
     <string name="rede_sub_webdav">Nextcloud, ownCloud, NAS dengan WebDAV</string>
     <string name="rede_sub_link">alamat http, HLS (.m3u8), atau daftar M3U</string>
+    <string name="rede_sub_link_play">alamat http atau HLS (.m3u8)</string>
     <string name="rede_acao_smb">Folder bersama</string>
     <string name="rede_acao_webdav">WebDAV atau Nextcloud</string>
     <string name="rede_acao_link">Tautan atau daftar video</string>
@@ -551,8 +552,10 @@
     <string name="rede_dav_explica">Alamat folder (Nextcloud: cloud.example.com/remote.php/dav/files/USER_ANDA). Tanpa http, TV memakai https. Di Nextcloud, sebaiknya pakai kata sandi aplikasi.</string>
     <string name="rede_dav_endereco">Alamat WebDAV</string>
     <string name="rede_link_explica">Sebuah video (mp4, mkv…), siaran HLS (.m3u8), atau daftar M3U berisi beberapa video. Tetap tersimpan di sini.</string>
+    <string name="rede_link_explica_play">Sebuah video (mp4, mkv…) atau siaran HLS (.m3u8). Tetap tersimpan di sini.</string>
     <string name="rede_link_endereco">https://…</string>
     <string name="rede_link_erro">Gunakan alamat yang diawali http:// atau https://.</string>
+    <string name="rede_link_lista_play">Tautan ini adalah daftar video. Versi ini memutar satu video per tautan.</string>
     <string name="rede_plex_titulo">Masuk ke Plex</string>
     <string name="rede_plex_explica">Di ponsel atau komputer, buka plex.tv/link dan ketik kode di bawah. Atau arahkan kamera ponsel ke kode QR.</string>
     <string name="rede_plex_pedindo">Meminta kode ke Plex…</string>

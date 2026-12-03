@@ -297,6 +297,7 @@
     <string name="at_timer">Таймер</string>
     <string name="at_despertador">Будильник</string>
     <string name="vod_vazio_texto">Фільми й серіали беруться з вашого списку для ТБ. Додайте його в Налаштування, Обліковий запис.</string>
+    <string name="vod_vazio_texto_play">У цій версії тут нічого показати.</string>
     <string name="vod_adicionar_lista">Додати список</string>
     <string name="uso_recomendado">Рекомендовано</string>
     <string name="aut_nenhuma_acao">без дії</string>

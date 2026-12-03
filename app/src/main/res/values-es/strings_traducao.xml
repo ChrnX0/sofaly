@@ -290,6 +290,7 @@
         <item quantity="other">%d cortes</item>
     </plurals>
     <string name="vod_vazio_texto">Las películas y series vienen de tu lista de TV. Agrega una en Ajustes, Cuenta.</string>
+    <string name="vod_vazio_texto_play">No hay nada que mostrar aquí en esta versión.</string>
     <string name="vod_adicionar_lista">Agregar lista</string>
     <string name="uso_recomendado">Recomendado</string>
     <string name="aut_nenhuma_acao">ninguna acción</string>

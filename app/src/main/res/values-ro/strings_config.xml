@@ -3,6 +3,7 @@
     <!-- Settings screen (ConfigLauncherActivity) and the texts it shows from ContaIptv, Confirmacoes, Debloat and VirarDono. -->
     <string name="cl_aba_conta">TV și filme</string>
     <string name="cl_aba_conta_det">Cont IPTV, servicii de filme și seriale, audio și subtitrări</string>
+    <string name="cl_aba_conta_det_play">Servicii de filme și seriale, audio și subtitrări</string>
     <string name="cl_aba_parental">Control parental</string>
     <string name="cl_aba_energia">Ecran și alimentare</string>
     <string name="cl_aba_energia_det">Screensaver și oprire automată</string>

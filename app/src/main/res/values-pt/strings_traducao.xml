@@ -290,6 +290,7 @@
     <string name="at_timer">Timer</string>
     <string name="at_despertador">Despertador</string>
     <string name="vod_vazio_texto">Filmes e séries vêm da sua lista de TV. Adicione uma em Configurações, Conta.</string>
+    <string name="vod_vazio_texto_play">Nada para mostrar aqui nesta versão.</string>
     <string name="vod_adicionar_lista">Adicionar lista</string>
     <string name="uso_recomendado">Recomendado</string>
     <string name="aut_nenhuma_acao">nenhuma ação</string>

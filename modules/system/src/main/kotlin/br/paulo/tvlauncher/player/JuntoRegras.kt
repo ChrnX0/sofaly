@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.PlayPolicy
 import org.json.JSONObject
 
 /**
@@ -102,6 +103,14 @@ object JuntoRegras {
         n = n.replace(Regex("\\b(fhd|uhd|hd|sd|4k|h265|hevc|br|pt|1080p|720p)\\b"), " ")
         return n.replace(Regex("[^a-z0-9]+"), " ").trim().replace(' ', '-')
     }
+
+    /**
+     * A chave existe nesta versão? Canal ao vivo só vem das contas de TV, que a versão da Play não tem
+     * (PlayPolicy.Power.LIVE_TV_LISTS): lá o convite e o "Continuar" de um canal, vindos de uma TV com o APK do site, são
+     * recusados, em vez de abrir a TV ao vivo vazia. Fora da Play, toda chave vale como sempre.
+     */
+    fun chaveNestaVersao(chave: String?, play: Boolean): Boolean =
+        tipoDaChave(chave) != Tipo.CANAL || PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, play)
 
     fun tipoDaChave(chave: String?): Tipo? = when {
         chave == null -> null

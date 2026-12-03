@@ -8,6 +8,7 @@ import br.paulo.tvlauncher.AboutActivity
 import br.paulo.tvlauncher.AjudaActivity
 import br.paulo.tvlauncher.Atualizador
 import br.paulo.tvlauncher.BackupNoturno
+import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.ConferirTvActivity
 import br.paulo.tvlauncher.Config
@@ -210,7 +211,7 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
 
 /** Ajuda (14/11/2026): um assunto do manual por linha; OK abre o texto inteiro (AjudaActivity), com ◀ ▶ entre eles. */
 internal fun ConfigLauncherActivity.abaAjuda(c: LinearLayout) {
-    Manual.TOPICOS.forEachIndexed { i, id ->
+    Manual.topicos(BuildConfig.PLAY).forEachIndexed { i, id ->
         c.addView(linha(AjudaActivity.texto(this, id, Manual.Parte.TITULO), AjudaActivity.texto(this, id, Manual.Parte.RESUMO), seta = true) {
             startActivity(Intent(this, AjudaActivity::class.java).putExtra(AjudaActivity.EXTRA_TOPICO, i))
         }, lp())

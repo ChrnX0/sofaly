@@ -3,6 +3,7 @@
 <resources>
     <string name="cl_aba_conta">TV e film</string>
     <string name="cl_aba_conta_det">Account IPTV, servizi di film e serie, audio e sottotitoli</string>
+    <string name="cl_aba_conta_det_play">Servizi di film e serie, audio e sottotitoli</string>
     <string name="cl_aba_parental">Controllo genitori</string>
     <string name="cl_aba_energia">Schermo ed energia</string>
     <string name="cl_aba_energia_det">Salvaschermo e spegnimento automatico</string>

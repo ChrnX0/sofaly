@@ -512,6 +512,7 @@
     <string name="rede_sub_smb">مجلد Windows أو Mac أو NAS</string>
     <string name="rede_sub_webdav">Nextcloud وownCloud وNAS مع WebDAV</string>
     <string name="rede_sub_link">عنوان http أو HLS (.m3u8) أو قائمة M3U</string>
+    <string name="rede_sub_link_play">عنوان http أو HLS (.m3u8)</string>
     <string name="rede_acao_smb">مجلد مشترك</string>
     <string name="rede_acao_webdav">WebDAV أو Nextcloud</string>
     <string name="rede_acao_link">رابط فيديو أو قائمة</string>
@@ -551,8 +552,10 @@
     <string name="rede_dav_explica">عنوان المجلد (Nextcloud: cloud.example.com/remote.php/dav/files/YOUR_USER). بدون http يستخدم التلفزيون https. في Nextcloud يُفضّل استخدام كلمة مرور تطبيق.</string>
     <string name="rede_dav_endereco">عنوان WebDAV</string>
     <string name="rede_link_explica">فيديو (mp4، mkv…) أو بث HLS (.m3u8) أو قائمة M3U بعدة فيديوهات. يبقى محفوظًا هنا.</string>
+    <string name="rede_link_explica_play">فيديو (mp4، mkv…) أو بث HLS (.m3u8). يبقى محفوظًا هنا.</string>
     <string name="rede_link_endereco">https://…</string>
     <string name="rede_link_erro">استخدم عنوانًا يبدأ بـhttp:// أو https://.</string>
+    <string name="rede_link_lista_play">هذا الرابط قائمة فيديوهات. هذا الإصدار يشغّل فيديو واحدًا لكل رابط.</string>
     <string name="rede_plex_titulo">تسجيل الدخول إلى Plex</string>
     <string name="rede_plex_explica">على هاتفك أو الكمبيوتر، افتح plex.tv/link واكتب الرمز أدناه. أو وجّه كاميرا الهاتف إلى رمز QR.</string>
     <string name="rede_plex_pedindo">جارٍ طلب رمز من Plex…</string>
