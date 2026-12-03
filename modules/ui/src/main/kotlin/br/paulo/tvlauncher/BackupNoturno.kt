@@ -249,7 +249,6 @@ object BackupNoturno {
             EnsaioRestauracao.ensaiar(File(pasta(app), nome).readText(Charsets.UTF_8), senha, app.packageName,
                 BackupCompleto.LIMITE_BYTES, BackupCompleto::caminhoPermitido)
         } catch (e: Exception) { EnsaioRestauracao.Resultado(false, e.javaClass.simpleName) }
-        prefs(app).edit().putBoolean("ensaio_ok", ensaio.ok).putString("ensaio_motivo", ensaio.motivo).apply()
         if (!ensaio.ok) {
             RegistroErros.gravar(app, "backup-noturno", IllegalStateException("ensaio: ${ensaio.motivo}"))
             return registrar(app, false, app.getString(R.string.l51_ensaio_falhou, ensaio.motivo))
