@@ -27,4 +27,6 @@
     <string name="bk_motivo_senha">A palavra-passe não está certa.</string>
     <string name="bk_motivo_invalido">Este ficheiro não é uma cópia de segurança da Sofaly, ou está danificado.</string>
     <string name="bk_motivo_ler">Não consegui ler (rede ou armazenamento).</string>
+    <string name="bkn_restaurar_local">Restaurar uma cópia desta TV</string>
+    <string name="bkn_nenhuma_local">Ainda não há cópias nesta TV. A primeira é feita na próxima noite, ou com Fazer agora.</string>
 </resources>

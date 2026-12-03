@@ -67,7 +67,6 @@ class JogosActivity : Activity() {
     private var retro: List<RetroLibrary.Jogo> = emptyList()
     private var retroUltima: Map<String, Long> = emptyMap()
     private var esperandoPc = false
-    private var abrirNoSofa = false   // veio do item "Sofá" da tela em cruz: começa na turma
     private var focoPacote: String? = null   // voltou de mudar o grupo: o foco volta no mesmo jogo
     /** Alguém já apertou uma tecla nesta tela? Antes disso o foco é da tela (ver o 1º carregamento em [carregar]). */
     private var teclou = false
@@ -104,7 +103,6 @@ class JogosActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         if (VigiaAtualizacao.fechada(this)) return   // modo seguro (VigiaAtualizacao)
-        abrirNoSofa = intent?.getBooleanExtra(EXTRA_SOFA, false) == true
         cruz = CruzOuvir(this, Fontes.nunito(this, 500), Fontes.nunito(this, 800)).apply {
             definirTitulo(getString(R.string.jogos_titulo))
             aoSom = { s -> SonsCruz.tocar(this@JogosActivity, s, CruzLogica.Categoria.JOGAR) }
@@ -122,7 +120,6 @@ class JogosActivity : Activity() {
         turma = TurmaDiscordTv.guardado(this)
         retro = RetroLibraryTv.guardada(this); retroUltima = RetroLibraryTv.ultimaVez(this)   // a leitura de antes, já
         montar()
-        if (abrirNoSofa) cruz.ir(P_TURMA, animar = false)
         cruz.requestFocus()
         testarRede()
     }
@@ -162,7 +159,7 @@ class JogosActivity : Activity() {
                 if (escolhido == null) escolhido = ordenada.firstOrNull()
                 // "Carregando…" não pega foco, então a tela abria com o foco na fileira de baixo ("No sofá") e ficava lá
                 // com a lista já pronta (fotos com dados, 28/11/2026). Ninguém mexeu ainda: o foco volta à 1ª fileira.
-                if (!teclou && !abrirNoSofa) montar(P_JOGOS to (ordenada.firstOrNull()?.pacote))
+                if (!teclou) montar(P_JOGOS to (ordenada.firstOrNull()?.pacote))
                 else montar()
             }
             val tempos = Uso.tempoNaFrente(ctx).filterKeys { it in porPacote }
@@ -717,9 +714,6 @@ class JogosActivity : Activity() {
     }
 
     companion object {
-        /** Abrir já na turma (item "Sofá" da coluna Jogar da tela em cruz). */
-        const val EXTRA_SOFA = "br.paulo.tvlauncher.jogos.SOFA"
-
         private const val P_JOGOS = "jogos"
         private const val P_SOFA = "sofa"
         private const val P_TURMA = "turma"

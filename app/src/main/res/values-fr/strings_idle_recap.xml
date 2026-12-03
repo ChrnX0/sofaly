@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tradução (fr) de values/strings_idle_recap.xml; os nomes seguem iguais. -->
+<resources>
+    <string name="net_photos_dim_title">L\'accueil au repos s\'assombrit seulement</string>
+    <string name="net_photos_dim_text">« %1$s » est réglé sur « %2$s », qui n\'affiche pas de photos. Pour les voir, passez à « %3$s ».</string>
+    <string name="net_photos_dim_switch">Passer à « %1$s »</string>
+    <string name="net_photos_dim_keep">Garder « %1$s »</string>
+    <string name="net_photos_dim_kept">Photos choisies. Avec l\'accueil qui s\'assombrit seulement, elles n\'apparaissent que lorsque l\'économiseur d\'écran démarre par-dessus une autre app.</string>
+    <string name="energy_watts">Consommation de la TV</string>
+    <string name="energy_watts_det">Watts de la TV plus le Chromecast, d\'après l\'étiquette ou une prise wattmètre. Le bilan de la semaine convertit les heures en kWh.</string>
+    <string name="energy_price">Prix de l\'électricité</string>
+    <string name="energy_price_det">Centimes par kWh, d\'après la facture (par exemple 25). Ajoute le coût au bilan de la semaine.</string>
+    <string name="energy_not_set">Non défini</string>
+    <string name="energy_range">Saisissez un nombre de 0 à %1$d (0 l\'efface).</string>
+</resources>

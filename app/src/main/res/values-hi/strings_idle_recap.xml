@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tradução (hi) de values/strings_idle_recap.xml; os nomes seguem iguais. -->
+<resources>
+    <string name="net_photos_dim_title">रुकी हुई होम स्क्रीन केवल गहरी होती है</string>
+    <string name="net_photos_dim_text">“%1$s” “%2$s” पर है, जो फ़ोटो नहीं दिखाता। उन्हें देखने के लिए “%3$s” पर जाएँ।</string>
+    <string name="net_photos_dim_switch">“%1$s” पर जाएँ</string>
+    <string name="net_photos_dim_keep">“%1$s” रखें</string>
+    <string name="net_photos_dim_kept">फ़ोटो चुन ली गईं। जब तक होम केवल गहरा होता है, वे सिर्फ़ तब दिखेंगी जब स्क्रीनसेवर किसी दूसरे ऐप के ऊपर शुरू हो।</string>
+    <string name="energy_watts">टीवी की खपत</string>
+    <string name="energy_watts_det">टीवी और Chromecast के वॉट, लेबल से या मीटर वाले प्लग से। हफ़्ते का सारांश घंटों को kWh में बदलता है।</string>
+    <string name="energy_price">बिजली की दर</string>
+    <string name="energy_price_det">प्रति kWh पैसे, बिजली के बिल से (जैसे 800)। लागत को हफ़्ते के सारांश में जोड़ता है।</string>
+    <string name="energy_not_set">सेट नहीं</string>
+    <string name="energy_range">0 से %1$d तक की संख्या लिखें (0 से मिट जाती है)।</string>
+</resources>

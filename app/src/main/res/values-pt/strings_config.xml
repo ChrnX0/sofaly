@@ -248,4 +248,11 @@
     <string name="cl_vd_sem_resposta">sem resposta</string>
     <string name="cl_vd_pronto">pronto: o launcher é o dono do aparelho</string>
     <string name="cl_vd_google_voltando">" (o Google ainda está voltando; a autocura termina em até 10 min)"</string>
+    <string name="cl_sono_titulo">Som para dormir</string>
+    <string name="cl_sono_det">Toca enquanto o timer de sono corre, até a TV desligar</string>
+    <string name="cl_sono_branco">Ruído branco</string>
+    <string name="cl_sono_rosa">Ruído rosa</string>
+    <string name="cl_sono_marrom">Ruído marrom</string>
+    <string name="fb_confirmar_apps">Aperte OK de novo para mostrar %1$d apps outra vez. A Sofaly continua como tela inicial.</string>
+    <string name="fb_confirmar_dns">Aperte OK de novo para devolver o DNS. A Sofaly continua como tela inicial.</string>
 </resources>

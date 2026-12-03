@@ -1,5 +1,11 @@
 // Painel em fi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"Herätyskello",
+"Casa":"Koti",
+"Clima":"Sää",
+"Painel rápido":"Pikapaneeli",
+"Ajuda":"Ohje",
+"Navegador":"Selain",
 "Backup noturno ligado.":"Yövarmuuskopio päällä.",
 "Backup noturno desligado.":"Yövarmuuskopio pois.",
 "Filtro salvo.":"Suodatin tallennettu.",
@@ -2383,6 +2389,10 @@ traduzirPainelCom({T:{
 "Webhook guardado na TV (por segurança, ele não aparece aqui).":"Webhook tallennettu televisioon (turvallisuussyistä sitä ei näytetä tässä).",
 "Sem webhook: o botão Chamar a turma não aparece na TV.":"Ei webhookia: Kutsu porukka -painike ei näy televisiossa.",
 "Tirar o webhook":"Poista webhook",
+"baixar":"lataa",
+"Baixar esta cópia?":"Ladataanko tämä kopio?",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Kopio sisältää salasanoja ja käyttöoikeuksia, lukittuna yövarmuuskopion salasanalla: ilman sitä tiedosto ei aukea.",
+"Restaurar uma cópia desta TV?":"Palautetaanko kopio tästä televisiosta?",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Poistetaanko $1 sovellus(ta)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Piilotetaanko $1 sovellus(ta)?"],

@@ -52,6 +52,26 @@ class CastRelayServerTest {
         }
     }
 
+    // O receptor busca a lista HLS por XHR a partir do gstatic: sem CORS o Chromium bloqueia (ERR_FAILED na Sala, 03/12/2026)
+    @Test fun respostasDoRepasseTrazemCors() {
+        val u = srv.publishRelay("http://h.com/live/usuario/senha/1.m3u8", "VLC/3")!!
+        val (h, b) = get(u, "Origin: https://www.gstatic.com")
+        assertTrue(h, h.contains("Access-Control-Allow-Origin: *"))
+        val seg = Regex("""http://127\.0\.0\.1:\d+/relay/\S+""").find(String(b))!!.value
+        val (hs, _) = get(seg, "Origin: https://www.gstatic.com")
+        assertTrue(hs, hs.contains("Access-Control-Allow-Origin: *") && hs.contains("Expose-Headers"))
+        val (h404, _) = get(u.replace("/relay/", "/relay/zz"))
+        assertTrue(h404, h404.startsWith("HTTP/1.1 404") && h404.contains("Access-Control-Allow-Origin: *"))
+    }
+
+    @Test fun preVooOptionsResponde204ComRange() {
+        val u = srv.publishRelay("http://h.com/live/usuario/senha/1.m3u8", "VLC/3")!!
+        val (h, b) = get(u, "Origin: https://www.gstatic.com", "Access-Control-Request-Method: GET", "Access-Control-Request-Headers: range", method = "OPTIONS")
+        assertTrue(h, h.startsWith("HTTP/1.1 204") && h.contains("Access-Control-Allow-Origin: *") && h.contains("Access-Control-Allow-Headers: Range"))
+        assertEquals(0, b.size)
+        assertTrue("OPTIONS não pode buscar a origem", asked.isEmpty())
+    }
+
     @Test fun listaVoltaReescritaSemCredencial() {
         val u = srv.publishRelay("http://h.com/live/usuario/senha/1.m3u8", "VLC/3")!!
         assertFalse(u, u.contains("usuario") || u.contains("senha"))

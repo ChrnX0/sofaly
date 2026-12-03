@@ -25,7 +25,7 @@
     <string name="extras_VER_TELA">Låt Claude se skärmen (MCP ver_tela; tv:n visar ett meddelande)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">Hem</string>
-    <string name="casa_sem_config">Konfigurera Home Assistant i telefonpanelen: fliken Extras, kortet Hem.</string>
+    <string name="casa_sem_config">Konfigurera Home Assistant i telefonpanelen: Inställningar › Hem och automatiseringar, kortet Hem (Home Assistant).</string>
     <string name="casa_carregando">Laddar enheter…</string>
     <string name="casa_vazio">Inga lampor, uttag eller scener i Home Assistant.</string>
     <string name="casa_google_home">Google Home</string>

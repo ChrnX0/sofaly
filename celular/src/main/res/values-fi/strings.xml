@@ -89,4 +89,19 @@
     <string name="cel_apps_carregando">Ladataan…</string>
     <string name="cel_apps_vazio">Ei avattavia sovelluksia</string>
     <string name="cel_apps_so_em_casa">Toimii vain kotisi Wi-Fi-verkossa</string>
+    <string name="cel_cast_botao">Lähetä toiselle televisiolle</string>
+    <string name="cel_cast_titulo">Lähetä toiselle televisiolle</string>
+    <string name="cel_cast_procurando">Etsitään televisioita Wi-Fi-verkostasi…</string>
+    <string name="cel_cast_nenhuma">Toista televisiota ei löytynyt. Varmista, että se on päällä ja samassa Wi-Fi-verkossa.</string>
+    <string name="cel_cast_so_em_casa">Toimii vain kotisi Wi-Fi-verkossa</string>
+    <string name="cel_cast_nada">Tällä televisiolla ei toistu mitään lähetettävää.</string>
+    <string name="cel_cast_enviando">Lähetetään kohteeseen %1$s…</string>
+    <string name="cel_cast_tocando">Toistuu laitteella %1$s</string>
+    <string name="cel_cast_falhou">%1$s ei voinut toistaa tätä. Kokeile toista kanavaa tai televisiota.</string>
+    <string name="cel_cast_identidade">Tämän television identiteetti on muuttunut. Hyväksy se ensin televisiossa.</string>
+    <string name="cel_cast_acabou">Lähetys päättyi.</string>
+    <string name="cel_cast_parar">Lopeta lähetys</string>
+    <string name="cel_cast_parada">Lähetys pysäytetty.</string>
+    <string name="cel_cast_sem_sinal">Televisioon ei saatu yhteyttä. Toimii vain kotisi Wi-Fi-verkossa.</string>
+    <string name="cel_cast_de_novo">Etsi uudelleen</string>
 </resources>

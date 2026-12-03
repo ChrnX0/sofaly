@@ -1,5 +1,11 @@
 // Painel em zh (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"闹钟",
+"Casa":"家",
+"Clima":"天气",
+"Painel rápido":"快捷面板",
+"Ajuda":"帮助",
+"Navegador":"浏览器",
 "Backup noturno ligado.":"夜间备份已开启。",
 "Backup noturno desligado.":"夜间备份已关闭。",
 "Filtro salvo.":"筛选已保存。",
@@ -2383,6 +2389,10 @@ traduzirPainelCom({T:{
 "Webhook guardado na TV (por segurança, ele não aparece aqui).":"Webhook 已保存在电视上（出于安全考虑，这里不显示）。",
 "Sem webhook: o botão Chamar a turma não aparece na TV.":"没有 Webhook：电视上不会出现“叫伙伴”按钮。",
 "Tirar o webhook":"移除 Webhook",
+"baixar":"下载",
+"Baixar esta cópia?":"下载这份副本？",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"副本包含密码和登录信息，已用夜间备份密码锁定：没有密码就无法打开文件。",
+"Restaurar uma cópia desta TV?":"从这台电视的副本恢复？",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","卸载 $1 个应用？"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","隐藏 $1 个应用？"],

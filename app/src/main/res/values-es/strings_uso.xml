@@ -3,6 +3,7 @@
 <resources>
     <string name="uso_titulo">Menú de Ajustes</string>
     <string name="uso_det">Esencial oculta las pestañas técnicas (Casa y automatizaciones, Acceso remoto, Avanzado). No se apaga nada.</string>
+    <string name="uso_det_cuida">“Para alguien a quien cuido” oculta las pestañas técnicas (Casa y automatizaciones, Acceso remoto, Avanzado). No se apaga nada.</string>
     <string name="uso_simples">Esencial</string>
     <string name="uso_completo">Completo</string>
     <string name="uso_cuida">Para alguien a quien cuido</string>

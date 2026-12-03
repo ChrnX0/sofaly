@@ -1,5 +1,11 @@
 // Painel em ru (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"Будильник",
+"Casa":"Дом",
+"Clima":"Погода",
+"Painel rápido":"Быстрая панель",
+"Ajuda":"Помощь",
+"Navegador":"Браузер",
 "Backup noturno ligado.":"Ночное резервное копирование включено.",
 "Backup noturno desligado.":"Ночное резервное копирование выключено.",
 "Filtro salvo.":"Фильтр сохранён.",
@@ -2383,6 +2389,10 @@ traduzirPainelCom({T:{
 "Webhook guardado na TV (por segurança, ele não aparece aqui).":"Вебхук сохранён на телевизоре (в целях безопасности он здесь не показывается).",
 "Sem webhook: o botão Chamar a turma não aparece na TV.":"Нет вебхука: кнопка «Позвать компанию» не появляется на телевизоре.",
 "Tirar o webhook":"Убрать вебхук",
+"baixar":"скачать",
+"Baixar esta cópia?":"Скачать эту копию?",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"В копии есть пароли и доступы, закрытые паролем ночной копии: без него файл не откроется.",
+"Restaurar uma cópia desta TV?":"Восстановить копию с этого телевизора?",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Удалить приложения ($1)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Скрыть приложения ($1)?"],

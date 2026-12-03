@@ -1,0 +1,147 @@
+package br.paulo.onetv.celular
+
+import android.app.Activity
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.view.View
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+
+/**
+ * "Transmitir para outra TV" (regras e porquê em [TransmitirRegras]): lista as outras TVs da casa, manda o que toca nesta TV
+ * (canal ao vivo, rádio) para a escolhida e deixa parar. Todo o trabalho é da TV (PanelCast); aqui só se escolhe e se conta o
+ * resultado. Só em casa: precisa do IP da TV.
+ */
+class TransmitirActivity : Activity() {
+    companion object {
+        const val EXTRA_CHAVE = "chave"
+        /** De quanto em quanto tempo pergunta o estado depois de enviar, e por quanto tempo (o aparelho leva alguns segundos). */
+        private const val PERGUNTA_MS = 2_000L
+        private const val PERGUNTAS = 15
+    }
+
+    private val ui = Handler(Looper.getMainLooper())
+    private lateinit var tv: Pareamento.Tv
+    private lateinit var situacao: TextView
+    private lateinit var lista: LinearLayout
+    private lateinit var parar: TextView
+    private lateinit var denovo: TextView
+    /** Cada envio ou busca nova invalida as respostas atrasadas das anteriores. */
+    private var rodada = 0
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        Visual.atualizar(this)
+        tv = Tvs.porChave(this, intent.getStringExtra(EXTRA_CHAVE)) ?: ApiTv.ultima(this) ?: run { finish(); return }
+        window.statusBarColor = Visual.FUNDO; window.navigationBarColor = Visual.FUNDO
+        if (Visual.claro) window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+        val raiz = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL; setBackgroundColor(Visual.FUNDO)
+            setPadding(Visual.dp(this@TransmitirActivity, 20), Visual.dp(this@TransmitirActivity, 24), Visual.dp(this@TransmitirActivity, 20), Visual.dp(this@TransmitirActivity, 20))
+        }
+        raiz.addView(Visual.texto(this, getString(R.string.cel_cast_titulo), 24f, negrito = true))
+        situacao = Visual.texto(this, "", 16f, Visual.TEXTO_2)
+            .apply { setPadding(0, Visual.dp(this@TransmitirActivity, 8), 0, Visual.dp(this@TransmitirActivity, 8)) }
+        raiz.addView(situacao)
+        lista = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        raiz.addView(ScrollView(this).apply { addView(lista) }, LinearLayout.LayoutParams(-1, 0, 1f))
+        parar = Visual.botao(this, getString(R.string.cel_cast_parar)) { pararTransmissao() }.apply { visibility = View.GONE }
+        raiz.addView(parar, LinearLayout.LayoutParams(-1, -2).apply { topMargin = Visual.dp(this@TransmitirActivity, 8) })
+        denovo = Visual.botao(this, getString(R.string.cel_cast_de_novo), primario = false) { procurar() }.apply { visibility = View.GONE }
+        raiz.addView(denovo, LinearLayout.LayoutParams(-1, -2).apply { topMargin = Visual.dp(this@TransmitirActivity, 8) })
+        setContentView(raiz)
+        procurar()
+    }
+
+    override fun onDestroy() { rodada++; ui.removeCallbacksAndMessages(null); super.onDestroy() }
+
+    private fun vivo(minha: Int) = !isDestroyed && minha == rodada
+
+    /** A TV procura as outras por até 3 s; o pedido leva um pouco mais. Também pergunta se já há uma transmissão (mostra "Parar"). */
+    private fun procurar() {
+        val minha = ++rodada
+        lista.removeAllViews(); denovo.visibility = View.GONE
+        situacao.text = getString(R.string.cel_cast_procurando)
+        ApiTv.emSegundoPlano {
+            val a = ApiTv.chamar(tv, "GET", TransmitirRegras.APARELHOS)
+            val e = if (a.codigo == 200) ApiTv.chamar(tv, "GET", TransmitirRegras.ESTADO) else null
+            ui.post {
+                if (!vivo(minha)) return@post
+                denovo.visibility = View.VISIBLE
+                if (a.codigo != 200) { situacao.text = textoDeFalha(TransmitirRegras.envio(a.codigo)); return@post }
+                val achados = TransmitirRegras.aparelhos(a.json)
+                mostrarEstado(TransmitirRegras.estado(e?.json), achados.isEmpty())
+                achados.forEach { ap ->
+                    lista.addView(Visual.botao(this, ap.nome, primario = false) { enviar(ap) }.apply { gravity = android.view.Gravity.CENTER_VERTICAL },
+                        LinearLayout.LayoutParams(-1, -2).apply { topMargin = Visual.dp(this@TransmitirActivity, 6) })
+                }
+            }
+        }
+    }
+
+    private fun enviar(ap: TransmitirRegras.Aparelho) {
+        val minha = ++rodada
+        situacao.text = getString(R.string.cel_cast_enviando, ap.nome)
+        ApiTv.emSegundoPlano {
+            val r = ApiTv.chamar(tv, "POST", TransmitirRegras.caminhoEnviar(ap.id))
+            ui.post {
+                if (!vivo(minha)) return@post
+                val e = TransmitirRegras.envio(r.codigo)
+                if (e != TransmitirRegras.Envio.OK) { situacao.text = textoDeFalha(e); return@post }
+                parar.visibility = View.VISIBLE
+                perguntar(minha, ap.nome, PERGUNTAS)
+            }
+        }
+    }
+
+    /** O envio é assíncrono na TV: pergunta o estado até ficar definitivo (tocando, falhou...) ou acabar o prazo. */
+    private fun perguntar(minha: Int, nome: String, restantes: Int) {
+        ApiTv.emSegundoPlano {
+            val r = ApiTv.chamar(tv, "GET", TransmitirRegras.ESTADO)
+            val e = TransmitirRegras.estado(if (r.codigo == 200) r.json else null)
+            ui.post {
+                if (!vivo(minha)) return@post
+                if (TransmitirRegras.definitivo(e.situacao) || restantes <= 1) mostrarEstado(e, false, nome)
+                else { situacao.text = getString(R.string.cel_cast_enviando, nome); ui.postDelayed({ if (vivo(minha)) perguntar(minha, nome, restantes - 1) }, PERGUNTA_MS) }
+            }
+        }
+    }
+
+    private fun mostrarEstado(e: TransmitirRegras.Estado, semAparelhos: Boolean, nome: String? = null) {
+        val destino = e.destino ?: nome ?: ""
+        val tocando = e.situacao == TransmitirRegras.Situacao.TOCANDO
+        parar.visibility = if (tocando || e.situacao == TransmitirRegras.Situacao.ENVIANDO) View.VISIBLE else View.GONE
+        situacao.text = when (e.situacao) {
+            TransmitirRegras.Situacao.TOCANDO -> getString(R.string.cel_cast_tocando, destino)
+            TransmitirRegras.Situacao.ENVIANDO -> getString(R.string.cel_cast_enviando, destino)
+            TransmitirRegras.Situacao.FALHOU -> getString(R.string.cel_cast_falhou, destino)
+            TransmitirRegras.Situacao.IDENTIDADE -> getString(R.string.cel_cast_identidade)
+            TransmitirRegras.Situacao.ACABOU -> getString(R.string.cel_cast_acabou)
+            TransmitirRegras.Situacao.DESCONHECIDA -> if (semAparelhos) getString(R.string.cel_cast_nenhuma) else ""
+            // Logo depois de enviar (nome != null), "parada" é o fim da transmissão; ao abrir a tela, é só "nada transmitindo".
+            TransmitirRegras.Situacao.PARADA -> if (nome != null) getString(R.string.cel_cast_parada) else if (semAparelhos) getString(R.string.cel_cast_nenhuma) else ""
+        }
+    }
+
+    private fun pararTransmissao() {
+        val minha = ++rodada
+        ApiTv.emSegundoPlano {
+            val r = ApiTv.chamar(tv, "POST", TransmitirRegras.PARAR)
+            ui.post {
+                if (!vivo(minha)) return@post
+                if (r.codigo in 200..299) { parar.visibility = View.GONE; situacao.text = getString(R.string.cel_cast_parada) }
+                else situacao.text = textoDeFalha(TransmitirRegras.envio(r.codigo))
+            }
+        }
+    }
+
+    private fun textoDeFalha(e: TransmitirRegras.Envio) = getString(when (e) {
+        TransmitirRegras.Envio.NADA_TOCANDO -> R.string.cel_cast_nada
+        TransmitirRegras.Envio.PROCURE_DE_NOVO -> R.string.cel_cast_nenhuma
+        TransmitirRegras.Envio.ENTRAR -> R.string.cel_ctrl_entrar
+        TransmitirRegras.Envio.SEM_TV -> R.string.cel_cast_sem_sinal
+        else -> R.string.cel_ctrl_recusou
+    })
+}

@@ -89,4 +89,19 @@
     <string name="cel_apps_carregando">Laster inn …</string>
     <string name="cel_apps_vazio">Ingen apper å åpne</string>
     <string name="cel_apps_so_em_casa">Fungerer bare på Wi-Fi hjemme</string>
+    <string name="cel_cast_botao">Cast til en annen TV</string>
+    <string name="cel_cast_titulo">Cast til en annen TV</string>
+    <string name="cel_cast_procurando">Søker etter TV-er på Wi-Fi-nettet ditt…</string>
+    <string name="cel_cast_nenhuma">Fant ingen annen TV. Sjekk at den er på og på samme Wi-Fi.</string>
+    <string name="cel_cast_so_em_casa">Fungerer bare på Wi-Fi hjemme</string>
+    <string name="cel_cast_nada">Ingenting spilles på denne TV-en som kan castes.</string>
+    <string name="cel_cast_enviando">Sender til %1$s…</string>
+    <string name="cel_cast_tocando">Spiller på %1$s</string>
+    <string name="cel_cast_falhou">%1$s kunne ikke spille dette. Prøv en annen kanal eller TV.</string>
+    <string name="cel_cast_identidade">Denne TV-en har byttet identitet. Godkjenn det først på TV-en.</string>
+    <string name="cel_cast_acabou">Castingen er avsluttet.</string>
+    <string name="cel_cast_parar">Stopp castingen</string>
+    <string name="cel_cast_parada">Castingen er stoppet.</string>
+    <string name="cel_cast_sem_sinal">Fikk ikke kontakt med TV-en din. Fungerer bare på Wi-Fi hjemme.</string>
+    <string name="cel_cast_de_novo">Søk på nytt</string>
 </resources>

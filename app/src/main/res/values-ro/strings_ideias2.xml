@@ -25,7 +25,7 @@
     <string name="extras_VER_TELA">Lasă Claude să vadă ecranul (MCP ver_tela; TV-ul afișează un anunț)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">Casă</string>
-    <string name="casa_sem_config">Configurați Home Assistant în panoul de pe telefon: fila Extra, cardul Casă.</string>
+    <string name="casa_sem_config">Configurați Home Assistant în panoul de pe telefon: Setări › Casă și automatizări, cardul Casă (Home Assistant).</string>
     <string name="casa_carregando">Se încarcă dispozitivele…</string>
     <string name="casa_vazio">Nicio lumină, priză sau scenă în Home Assistant.</string>
     <string name="casa_google_home">Google Home</string>

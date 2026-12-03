@@ -248,4 +248,11 @@
     <string name="cl_vd_sem_resposta">कोई जवाब नहीं</string>
     <string name="cl_vd_pronto">हो गया: लॉन्चर अब डिवाइस ओनर है</string>
     <string name="cl_vd_google_voltando">" (Google अभी लौट रहा है; अपने-आप सुधार 10 मिनट में पूरा होता है)"</string>
+    <string name="cl_sono_titulo">सोने की आवाज़</string>
+    <string name="cl_sono_det">स्लीप टाइमर चलने के दौरान बजती है, टीवी बंद होने तक</string>
+    <string name="cl_sono_branco">व्हाइट नॉइज़</string>
+    <string name="cl_sono_rosa">पिंक नॉइज़</string>
+    <string name="cl_sono_marrom">ब्राउन नॉइज़</string>
+    <string name="fb_confirmar_apps">%1$d ऐप वापस दिखाने के लिए फिर से OK दबाएँ। Sofaly होम स्क्रीन बना रहेगा।</string>
+    <string name="fb_confirmar_dns">DNS लौटाने के लिए फिर से OK दबाएँ। Sofaly होम स्क्रीन बना रहेगा।</string>
 </resources>

@@ -3,6 +3,7 @@
 <resources>
     <string name="uso_titulo">설정 메뉴</string>
     <string name="uso_det">기본은 기술 탭(홈 및 자동화, 원격 액세스, 고급)을 숨깁니다. 꺼지는 것은 없습니다.</string>
+    <string name="uso_det_cuida">“내가 돌보는 사람용”은 기술 탭(홈 및 자동화, 원격 액세스, 고급)을 숨깁니다. 꺼지는 것은 없습니다.</string>
     <string name="uso_simples">기본</string>
     <string name="uso_completo">전체</string>
     <string name="uso_cuida">내가 돌보는 사람용</string>

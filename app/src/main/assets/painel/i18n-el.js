@@ -1,5 +1,11 @@
 // Painel em el (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"Ξυπνητήρι",
+"Casa":"Σπίτι",
+"Clima":"Καιρός",
+"Painel rápido":"Γρήγορος πίνακας",
+"Ajuda":"Βοήθεια",
+"Navegador":"Πρόγραμμα περιήγησης",
 "Backup noturno ligado.":"Νυχτερινό αντίγραφο ενεργό.",
 "Backup noturno desligado.":"Νυχτερινό αντίγραφο ανενεργό.",
 "Filtro salvo.":"Το φίλτρο αποθηκεύτηκε.",
@@ -2383,6 +2389,10 @@ traduzirPainelCom({T:{
 "Webhook guardado na TV (por segurança, ele não aparece aqui).":"Το webhook αποθηκεύτηκε στην τηλεόραση (για λόγους ασφαλείας δεν εμφανίζεται εδώ).",
 "Sem webhook: o botão Chamar a turma não aparece na TV.":"Χωρίς webhook: το κουμπί Κάλεσμα της παρέας δεν εμφανίζεται στην τηλεόραση.",
 "Tirar o webhook":"Αφαίρεση του webhook",
+"baixar":"λήψη",
+"Baixar esta cópia?":"Λήψη αυτού του αντιγράφου;",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Το αντίγραφο περιέχει κωδικούς και προσβάσεις, κλειδωμένα με τον κωδικό του νυχτερινού αντιγράφου: χωρίς αυτόν το αρχείο δεν ανοίγει.",
+"Restaurar uma cópia desta TV?":"Επαναφορά αντιγράφου από αυτή την τηλεόραση;",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Απεγκατάσταση $1 εφαρμογών;"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Απόκρυψη $1 εφαρμογών;"],

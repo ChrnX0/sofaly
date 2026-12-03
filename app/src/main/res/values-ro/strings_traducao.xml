@@ -52,6 +52,7 @@
     <string name="tm_titulo">Numărătoare inversă</string>
     <string name="tm_cancelar_atual">Anulează numărătoarea inversă curentă</string>
     <string name="tm_timer_cancelado">Temporizator anulat</string>
+    <string name="tm_titulo_timer">Temporizator</string>
     <string name="dl_um_minuto">TV-ul se oprește într-un minut</string>
     <string name="dl_para_nao">Pentru a-l ține pornit: \"Ok Google, deschide %1$s\"</string>
     <string name="dl_cancelado">Gata: TV-ul nu se mai oprește singur.</string>

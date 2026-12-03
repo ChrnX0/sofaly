@@ -27,4 +27,6 @@
     <string name="bk_motivo_senha">كلمة المرور غير صحيحة.</string>
     <string name="bk_motivo_invalido">هذا الملف ليس نسخة احتياطية من Sofaly أو أنه تالف.</string>
     <string name="bk_motivo_ler">تعذّرت قراءته (الشبكة أو التخزين).</string>
+    <string name="bkn_restaurar_local">استعادة نسخة من هذا التلفزيون</string>
+    <string name="bkn_nenhuma_local">لا توجد نسخ على هذا التلفزيون بعد. تُنشأ الأولى في الليلة التالية، أو عبر نسخ احتياطي الآن.</string>
 </resources>

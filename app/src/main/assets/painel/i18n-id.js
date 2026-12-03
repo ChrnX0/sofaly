@@ -1,5 +1,11 @@
 // Painel em id (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"Alarm",
+"Casa":"Rumah",
+"Clima":"Cuaca",
+"Painel rápido":"Panel cepat",
+"Ajuda":"Bantuan",
+"Navegador":"Peramban",
 "Backup noturno ligado.":"Cadangan malam aktif.",
 "Backup noturno desligado.":"Cadangan malam nonaktif.",
 "Filtro salvo.":"Filter disimpan.",
@@ -2383,6 +2389,10 @@ traduzirPainelCom({T:{
 "Webhook guardado na TV (por segurança, ele não aparece aqui).":"Webhook tersimpan di TV (demi keamanan, tidak ditampilkan di sini).",
 "Sem webhook: o botão Chamar a turma não aparece na TV.":"Tidak ada webhook: tombol Panggil geng tidak muncul di TV.",
 "Tirar o webhook":"Hapus webhook",
+"baixar":"unduh",
+"Baixar esta cópia?":"Unduh salinan ini?",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Salinan ini berisi kata sandi dan akses, dikunci dengan kata sandi cadangan malam: tanpanya file tidak bisa dibuka.",
+"Restaurar uma cópia desta TV?":"Pulihkan salinan dari TV ini?",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Copot $1 aplikasi?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Sembunyikan $1 aplikasi?"],

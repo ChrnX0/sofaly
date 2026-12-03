@@ -37,6 +37,7 @@
     <string name="tm_titulo">Conto alla rovescia</string>
     <string name="tm_cancelar_atual">Annulla il conto alla rovescia attuale</string>
     <string name="tm_timer_cancelado">Timer annullato</string>
+    <string name="tm_titulo_timer">Timer</string>
     <string name="dl_um_minuto">La TV si spegne tra 1 minuto</string>
     <string name="dl_para_nao">Per tenerla accesa: «Ok Google, apri %1$s»</string>
     <string name="dl_cancelado">Fatto: la TV non si spegnerà più da sola.</string>

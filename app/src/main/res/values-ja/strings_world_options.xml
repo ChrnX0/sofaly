@@ -8,7 +8,6 @@
     <string name="wo_az">A〜Z順</string>
     <string name="wo_a_mao">自分の順番</string>
     <string name="wo_renomear_mundo">カテゴリ名を変更</string>
-    <string name="wo_icone_mundo">カテゴリのアイコンを変更</string>
     <string name="wo_esconder">カテゴリを隠す</string>
     <string name="wo_mostrar">隠したカテゴリを表示 (%1$d)</string>
     <string name="wo_padrao">元に戻す</string>

@@ -248,4 +248,11 @@
     <string name="cl_vd_sem_resposta">no answer</string>
     <string name="cl_vd_pronto">done: the launcher is now the device owner</string>
     <string name="cl_vd_google_voltando">" (Google is still coming back; self-repair finishes within 10 min)"</string>
+    <string name="cl_sono_titulo">Sleep sound</string>
+    <string name="cl_sono_det">Plays while the sleep timer runs, until the TV turns off</string>
+    <string name="cl_sono_branco">White noise</string>
+    <string name="cl_sono_rosa">Pink noise</string>
+    <string name="cl_sono_marrom">Brown noise</string>
+    <string name="fb_confirmar_apps">Press OK again to show %1$d apps again. Sofaly stays as the home screen.</string>
+    <string name="fb_confirmar_dns">Press OK again to put the DNS back. Sofaly stays as the home screen.</string>
 </resources>

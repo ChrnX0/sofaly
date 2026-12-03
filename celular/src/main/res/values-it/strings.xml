@@ -85,4 +85,19 @@
     <string name="cel_apps_carregando">Caricamento…</string>
     <string name="cel_apps_vazio">Nessuna app da aprire</string>
     <string name="cel_apps_so_em_casa">Funziona solo con il Wi-Fi di casa</string>
+    <string name="cel_cast_botao">Trasmetti su un’altra TV</string>
+    <string name="cel_cast_titulo">Trasmetti su un’altra TV</string>
+    <string name="cel_cast_procurando">Ricerca di TV sul tuo Wi-Fi…</string>
+    <string name="cel_cast_nenhuma">Nessun’altra TV trovata. Controlla che sia accesa e sullo stesso Wi-Fi.</string>
+    <string name="cel_cast_so_em_casa">Funziona solo con il Wi-Fi di casa</string>
+    <string name="cel_cast_nada">Su questa TV non c’è nulla da trasmettere.</string>
+    <string name="cel_cast_enviando">Invio a %1$s…</string>
+    <string name="cel_cast_tocando">In riproduzione su %1$s</string>
+    <string name="cel_cast_falhou">%1$s non è riuscita a riprodurlo. Prova un altro canale o un’altra TV.</string>
+    <string name="cel_cast_identidade">Questa TV ha cambiato identità. Approvalo prima sulla TV.</string>
+    <string name="cel_cast_acabou">La trasmissione è terminata.</string>
+    <string name="cel_cast_parar">Interrompi la trasmissione</string>
+    <string name="cel_cast_parada">Trasmissione interrotta.</string>
+    <string name="cel_cast_sem_sinal">Impossibile raggiungere la tua TV. Funziona solo con il Wi-Fi di casa.</string>
+    <string name="cel_cast_de_novo">Cerca di nuovo</string>
 </resources>

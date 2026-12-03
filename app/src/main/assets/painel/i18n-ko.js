@@ -1,5 +1,11 @@
 // Painel em ko (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"알람",
+"Casa":"집",
+"Clima":"날씨",
+"Painel rápido":"빠른 패널",
+"Ajuda":"도움말",
+"Navegador":"브라우저",
 "Backup noturno ligado.":"야간 백업 켜짐.",
 "Backup noturno desligado.":"야간 백업 꺼짐.",
 "Filtro salvo.":"필터를 저장했습니다.",
@@ -2383,6 +2389,10 @@ traduzirPainelCom({T:{
 "Webhook guardado na TV (por segurança, ele não aparece aqui).":"웹후크를 TV에 저장했습니다(보안을 위해 여기에는 표시되지 않습니다).",
 "Sem webhook: o botão Chamar a turma não aparece na TV.":"웹후크 없음: 친구들 부르기 버튼이 TV에 나타나지 않습니다.",
 "Tirar o webhook":"웹후크 삭제",
+"baixar":"다운로드",
+"Baixar esta cópia?":"이 사본을 다운로드할까요?",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"사본에는 비밀번호와 접속 정보가 들어 있으며 야간 백업 비밀번호로 잠겨 있습니다. 비밀번호가 없으면 파일이 열리지 않습니다.",
+"Restaurar uma cópia desta TV?":"이 TV의 사본에서 복원할까요?",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","앱 $1개를 제거할까요?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","앱 $1개를 숨길까요?"],

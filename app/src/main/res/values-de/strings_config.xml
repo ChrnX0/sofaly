@@ -248,4 +248,11 @@
     <string name="cl_vd_sem_resposta">keine Antwort</string>
     <string name="cl_vd_pronto">fertig: der Launcher ist jetzt Device Owner</string>
     <string name="cl_vd_google_voltando">" (Google kommt noch zurück; die Selbstreparatur endet innerhalb von 10 Min.)"</string>
+    <string name="cl_sono_titulo">Einschlafgeräusch</string>
+    <string name="cl_sono_det">Läuft während des Schlaf-Timers, bis der Fernseher ausgeht</string>
+    <string name="cl_sono_branco">Weißes Rauschen</string>
+    <string name="cl_sono_rosa">Rosa Rauschen</string>
+    <string name="cl_sono_marrom">Braunes Rauschen</string>
+    <string name="fb_confirmar_apps">Drücke noch einmal OK, um %1$d Apps wieder anzuzeigen. Sofaly bleibt der Startbildschirm.</string>
+    <string name="fb_confirmar_dns">Drücke noch einmal OK, um das DNS zurückzusetzen. Sofaly bleibt der Startbildschirm.</string>
 </resources>

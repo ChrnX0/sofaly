@@ -5,6 +5,7 @@ import android.view.View
 import android.widget.LinearLayout
 import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
 import br.paulo.tvlauncher.alarm.AutoDesligar
+import br.paulo.tvlauncher.alarm.SonsDeDormir
 import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.screensaver.SleepingHome
@@ -149,8 +150,46 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
         linhaDesligar.valor(rotuloDesligar(proximo))
     }
     c.addView(linhaDesligar, lp())
+    // Sons para dormir: ruído gerado no aparelho que toca enquanto o timer de sono corre (o timer é o da voz/IA e do menu).
+    fun rotuloSom(n: Int) = when (n) { 1 -> getString(R.string.cl_sono_branco); 2 -> getString(R.string.cl_sono_rosa); 3 -> getString(R.string.cl_sono_marrom); else -> getString(R.string.al_desligado) }
+    lateinit var linhaSom: LinhaCfg
+    linhaSom = linha(getString(R.string.cl_sono_titulo), getString(R.string.cl_sono_det), valor = rotuloSom(SonsDeDormir.escolha(this))) {
+        val proximo = (SonsDeDormir.escolha(this) + 1) % 4
+        SonsDeDormir.definir(this, proximo)
+        linhaSom.valor(rotuloSom(proximo))
+    }
+    c.addView(linhaSom, lp())
     linhasAoLigar(c)   // "Ao ligar a TV" (StartupApp): o que abre quando a TV acende
     linhaQr(c, DestinoPainel.FOTOS, R.string.qrd_fotos, R.string.qrd_fotos_det)
     linhaQr(c, DestinoPainel.MURAL, R.string.qrd_mural, R.string.qrd_mural_det)
+    // Calibração da imagem (cinza, quase preto/branco, borda, cores, linhas): ficava só em Avançado › Extras, onde ninguém achava.
+    c.addView(linha(getString(R.string.cl_calibrar), getString(R.string.cl_calibrar_det), seta = true) {
+        startActivity(android.content.Intent(this, CalibracaoActivity::class.java))
+    }, lp())
     extrasDaAba(c, ExtrasAbas.Aba.ENERGIA)
+}
+
+/**
+ * Watts da TV e tarifa da luz para a energia da Retrospectiva da semana (Sofy, ideia 30; caça 03/12/2026: só o adb
+ * `energy` gravava, e a linha "≈ X kWh (R$)" nunca aparecia). Os watts ficam em 0 até a casa dizer: o consumo da TV não
+ * é inventado. A tarifa é em centavos por kWh (o mesmo número do adb) e aparece na moeda do idioma da TV.
+ */
+internal fun ConfigLauncherActivity.linhasEnergia(c: LinearLayout) {
+    fun rotuloWatts(w: Int) = if (w <= 0) getString(R.string.energy_not_set) else "$w W"
+    fun rotuloPreco(cents: Int) = if (cents <= 0) getString(R.string.energy_not_set)
+        else java.text.NumberFormat.getCurrencyInstance().format(cents / 100.0) + "/kWh"
+    fun linhaNumero(titulo: Int, det: Int, chave: String, max: Int, ok: (Int) -> Boolean, rotulo: (Int) -> String) {
+        lateinit var l: LinhaCfg
+        l = linha(getString(titulo), getString(det), valor = rotulo(Extras.numero(this, chave, 0))) {
+            pedirNumero(getString(titulo), Extras.numero(this, chave, 0), max) { n ->
+                if (n == null || !ok(n)) { aviso(getString(R.string.energy_range, max)); return@pedirNumero }
+                Extras.definirNumero(this, chave, n); l.valor(rotulo(n))
+            }
+        }
+        c.addView(l, lp())
+    }
+    linhaNumero(R.string.energy_watts, R.string.energy_watts_det, Extras.KEY_ENERGY_WATTS, Extras.ENERGY_WATTS_MAX,
+        { Extras.energyWattsOk(it) }, ::rotuloWatts)
+    linhaNumero(R.string.energy_price, R.string.energy_price_det, Extras.KEY_ENERGY_CENTS_KWH, Extras.ENERGY_CENTS_MAX,
+        { Extras.energyCentsOk(it) }, ::rotuloPreco)
 }

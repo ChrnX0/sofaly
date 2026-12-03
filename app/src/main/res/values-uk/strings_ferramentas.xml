@@ -12,11 +12,6 @@
     <string name="ac_coluna">У колонці</string>
     <string name="ac_vitrine">Вітрина</string>
     <string name="ac_ver_tudo">Подивіться, що в застосунку</string>
-    <string name="ac_ritmo">Відступи головного екрана</string>
-    <string name="rt_antes">Як раніше</string>
-    <string name="rt_a">A · Щільніше</string>
-    <string name="rt_b">B · Рамки</string>
-    <string name="rt_c">C · Просторіше</string>
     <string name="ft_tema">Тема</string>
     <string name="ft_tema_vidro">Скло</string>
     <string name="ft_tema_vidro_cor">Кольорове скло</string>

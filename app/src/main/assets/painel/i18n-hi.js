@@ -1,5 +1,11 @@
 // Painel em hi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"अलार्म",
+"Casa":"घर",
+"Clima":"मौसम",
+"Painel rápido":"क्विक पैनल",
+"Ajuda":"सहायता",
+"Navegador":"ब्राउज़र",
 "Backup noturno ligado.":"रात का बैकअप चालू।",
 "Backup noturno desligado.":"रात का बैकअप बंद।",
 "Filtro salvo.":"फ़िल्टर सहेजा गया।",
@@ -2383,6 +2389,10 @@ traduzirPainelCom({T:{
 "Webhook guardado na TV (por segurança, ele não aparece aqui).":"Webhook TV पर सहेजा गया (सुरक्षा के लिए यह यहाँ नहीं दिखता)।",
 "Sem webhook: o botão Chamar a turma não aparece na TV.":"कोई webhook नहीं: टोली को बुलाएँ बटन TV पर नहीं दिखता।",
 "Tirar o webhook":"Webhook हटाएँ",
+"baixar":"डाउनलोड करें",
+"Baixar esta cópia?":"यह कॉपी डाउनलोड करें?",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"कॉपी में पासवर्ड और एक्सेस हैं, जो रात के बैकअप के पासवर्ड से लॉक हैं: उसके बिना फ़ाइल नहीं खुलती।",
+"Restaurar uma cópia desta TV?":"इस टीवी की कॉपी रीस्टोर करें?",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 ऐप अनइंस्टॉल करें?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 ऐप छिपाएँ?"],

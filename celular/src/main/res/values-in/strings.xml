@@ -85,4 +85,19 @@
     <string name="cel_apps_carregando">Memuat…</string>
     <string name="cel_apps_vazio">Tidak ada aplikasi untuk dibuka</string>
     <string name="cel_apps_so_em_casa">Hanya berfungsi di Wi-Fi rumah</string>
+    <string name="cel_cast_botao">Cast ke TV lain</string>
+    <string name="cel_cast_titulo">Cast ke TV lain</string>
+    <string name="cel_cast_procurando">Mencari TV di Wi-Fi Anda…</string>
+    <string name="cel_cast_nenhuma">TV lain tidak ditemukan. Pastikan menyala dan di Wi-Fi yang sama.</string>
+    <string name="cel_cast_so_em_casa">Hanya berfungsi di Wi-Fi rumah</string>
+    <string name="cel_cast_nada">Tidak ada yang diputar di TV ini untuk di-cast.</string>
+    <string name="cel_cast_enviando">Mengirim ke %1$s…</string>
+    <string name="cel_cast_tocando">Diputar di %1$s</string>
+    <string name="cel_cast_falhou">%1$s tidak dapat memutar ini. Coba saluran atau TV lain.</string>
+    <string name="cel_cast_identidade">Identitas TV ini berubah. Setujui dulu di TV-nya.</string>
+    <string name="cel_cast_acabou">Cast berakhir.</string>
+    <string name="cel_cast_parar">Hentikan cast</string>
+    <string name="cel_cast_parada">Cast dihentikan.</string>
+    <string name="cel_cast_sem_sinal">Tidak dapat menghubungi TV Anda. Hanya berfungsi di Wi-Fi rumah.</string>
+    <string name="cel_cast_de_novo">Cari lagi</string>
 </resources>

@@ -1,5 +1,11 @@
 // Painel em pl (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"Budzik",
+"Casa":"Dom",
+"Clima":"Pogoda",
+"Painel rápido":"Szybki panel",
+"Ajuda":"Pomoc",
+"Navegador":"Przeglądarka",
 "Backup noturno ligado.":"Nocna kopia zapasowa włączona.",
 "Backup noturno desligado.":"Nocna kopia zapasowa wyłączona.",
 "Filtro salvo.":"Filtr zapisany.",
@@ -2383,6 +2389,10 @@ traduzirPainelCom({T:{
 "Webhook guardado na TV (por segurança, ele não aparece aqui).":"Webhook zapisany na telewizorze (ze względów bezpieczeństwa nie jest tu pokazywany).",
 "Sem webhook: o botão Chamar a turma não aparece na TV.":"Brak webhooka: przycisk Zawołaj ekipę nie pojawia się na telewizorze.",
 "Tirar o webhook":"Usuń webhook",
+"baixar":"pobierz",
+"Baixar esta cópia?":"Pobrać tę kopię?",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Kopia zawiera hasła i dostępy, zablokowane hasłem nocnej kopii zapasowej: bez niego pliku nie da się otworzyć.",
+"Restaurar uma cópia desta TV?":"Przywrócić kopię z tego telewizora?",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Odinstaluj aplikacje ($1)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Ukryj aplikacje ($1)?"],

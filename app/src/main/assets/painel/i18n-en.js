@@ -1,5 +1,11 @@
 // Painel em en (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"Alarm",
+"Casa":"Home",
+"Clima":"Weather",
+"Painel rápido":"Quick panel",
+"Ajuda":"Help",
+"Navegador":"Browser",
 "Backup noturno ligado.":"Nightly backup on.",
 "Backup noturno desligado.":"Nightly backup off.",
 "Filtro salvo.":"Filter saved.",
@@ -2383,6 +2389,10 @@ traduzirPainelCom({T:{
 "Webhook guardado na TV (por segurança, ele não aparece aqui).":"Webhook saved on the TV (for security, it is not shown here).",
 "Sem webhook: o botão Chamar a turma não aparece na TV.":"No webhook: the Call the crew button does not appear on the TV.",
 "Tirar o webhook":"Remove the webhook",
+"baixar":"download",
+"Baixar esta cópia?":"Download this copy?",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"The copy carries passwords and logins, locked with the nightly backup password: without it the file won't open.",
+"Restaurar uma cópia desta TV?":"Restore a copy from this TV?",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Uninstall $1 app(s)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Hide $1 app(s)?"],

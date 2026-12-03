@@ -43,7 +43,7 @@
     <string name="jogos_loja_tudo">Ehdotetut sovellukset ovat jo tässä TV:ssä.</string>
     <string name="jogos_loja_explica">Avaa sovelluksen sivun Play Kaupassa. Jos Play Kauppa sanoo, ettei se toimi tässä TV:ssä, se on sovelluksen rajoitus.</string>
     <string name="jogos_sem_loja">Play Kauppa ei avautunut.</string>
-    <string name="jogos_pc_sem_mac">Herättääksesi PC:n tallenna sen MAC-osoite verkkopaneelissa: Extras, Herätä tietokone. PC:ssä on myös oltava Wake-on-LAN päällä ja yleensä verkkokaapeli.</string>
+    <string name="jogos_pc_sem_mac">Herättääksesi PC:n tallenna sen MAC-osoite verkkopaneelissa: Asetukset › Koti ja automaatiot, kortti Herätä tietokone. PC:ssä on myös oltava Wake-on-LAN päällä ja yleensä verkkokaapeli.</string>
     <string name="jogos_pc_sem_app">Pelataksesi PC:llä asenna Moonlight tai Steam Link TV:hen.</string>
     <string name="jogos_pc_qual_app">Millä sovelluksella pelataan PC:llä?</string>
     <string name="jogos_pc_acordando">Herätetään PC:tä… %1$d s</string>

@@ -26,4 +26,6 @@
     <string name="bk_motivo_senha">รหัสผ่านไม่ถูกต้อง</string>
     <string name="bk_motivo_invalido">ไฟล์นี้ไม่ใช่ข้อมูลสำรองของ Sofaly หรือไฟล์เสียหาย</string>
     <string name="bk_motivo_ler">อ่านไม่ได้ (เครือข่ายหรือพื้นที่เก็บข้อมูล)</string>
+    <string name="bkn_restaurar_local">กู้คืนสำเนาจากทีวีเครื่องนี้</string>
+    <string name="bkn_nenhuma_local">ยังไม่มีสำเนาในทีวีเครื่องนี้ สำเนาแรกจะสร้างในคืนถัดไป หรือด้วย สำรองข้อมูลตอนนี้</string>
 </resources>

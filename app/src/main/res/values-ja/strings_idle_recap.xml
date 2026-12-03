@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tradução (ja) de values/strings_idle_recap.xml; os nomes seguem iguais. -->
+<resources>
+    <string name="net_photos_dim_title">待機中のホームは暗くなるだけです</string>
+    <string name="net_photos_dim_text">「%1$s」が「%2$s」になっていて、写真は表示されません。表示するには「%3$s」に切り替えてください。</string>
+    <string name="net_photos_dim_switch">「%1$s」に切り替える</string>
+    <string name="net_photos_dim_keep">「%1$s」のままにする</string>
+    <string name="net_photos_dim_kept">写真を選びました。ホームが暗くなるだけの設定では、ほかのアプリの上でスクリーンセーバーが始まったときだけ表示されます。</string>
+    <string name="energy_watts">テレビの消費電力</string>
+    <string name="energy_watts_det">テレビと Chromecast のワット数（ラベルや電力計付きプラグで確認）。週のふりかえりで時間を kWh に換算します。</string>
+    <string name="energy_price">電気料金</string>
+    <string name="energy_price_det">1 kWh あたりの料金を銭単位で（100 銭 = 1 円。電気料金の明細から、例: 3100 = 31 円）。週のふりかえりに費用を加えます。</string>
+    <string name="energy_not_set">未設定</string>
+    <string name="energy_range">0〜%1$d の数字を入力してください（0 で消去）。</string>
+</resources>

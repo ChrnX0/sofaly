@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tradução (hu) de values/strings_idle_recap.xml; os nomes seguem iguais. -->
+<resources>
+    <string name="net_photos_dim_title">A tétlen kezdőképernyő csak elsötétül</string>
+    <string name="net_photos_dim_text">A(z) „%1$s” beállítás értéke „%2$s”, amely nem mutat fotókat. A megtekintésükhöz váltson erre: „%3$s”.</string>
+    <string name="net_photos_dim_switch">Váltás erre: „%1$s”</string>
+    <string name="net_photos_dim_keep">Marad: „%1$s”</string>
+    <string name="net_photos_dim_kept">Fotók kiválasztva. Amíg a kezdőképernyő csak elsötétül, csak akkor jelennek meg, ha a képernyővédő egy másik alkalmazás fölött indul el.</string>
+    <string name="energy_watts">A TV teljesítménye</string>
+    <string name="energy_watts_det">A TV és a Chromecast wattja a címkéről vagy egy mérőkonnektorról. A heti összefoglaló kWh-ra váltja az órákat.</string>
+    <string name="energy_price">Áramár</string>
+    <string name="energy_price_det">Fillér kWh-nként a villanyszámláról (például 3600). Hozzáadja a költséget a heti összefoglalóhoz.</string>
+    <string name="energy_not_set">Nincs megadva</string>
+    <string name="energy_range">Írjon be egy számot 0 és %1$d között (a 0 törli).</string>
+</resources>

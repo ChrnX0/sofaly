@@ -248,4 +248,11 @@
     <string name="cl_vd_sem_resposta">pas de réponse</string>
     <string name="cl_vd_pronto">c’est fait : le launcher est maintenant device owner</string>
     <string name="cl_vd_google_voltando">" (Google revient encore ; l’auto-réparation se termine en 10 min)"</string>
+    <string name="cl_sono_titulo">Son pour dormir</string>
+    <string name="cl_sono_det">Joue pendant la minuterie de sommeil, jusqu\'à l\'extinction de la télé</string>
+    <string name="cl_sono_branco">Bruit blanc</string>
+    <string name="cl_sono_rosa">Bruit rose</string>
+    <string name="cl_sono_marrom">Bruit brun</string>
+    <string name="fb_confirmar_apps">Appuyez de nouveau sur OK pour réafficher %1$d apps. Sofaly reste l’écran d’accueil.</string>
+    <string name="fb_confirmar_dns">Appuyez de nouveau sur OK pour remettre le DNS. Sofaly reste l’écran d’accueil.</string>
 </resources>

@@ -1,5 +1,11 @@
 // Painel em cs (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"Budík",
+"Casa":"Domov",
+"Clima":"Počasí",
+"Painel rápido":"Rychlý panel",
+"Ajuda":"Nápověda",
+"Navegador":"Prohlížeč",
 "Backup noturno ligado.":"Noční záloha zapnuta.",
 "Backup noturno desligado.":"Noční záloha vypnuta.",
 "Filtro salvo.":"Filtr uložen.",
@@ -2383,6 +2389,10 @@ traduzirPainelCom({T:{
 "Webhook guardado na TV (por segurança, ele não aparece aqui).":"Webhook je uložen v televizi (z bezpečnostních důvodů se zde nezobrazuje).",
 "Sem webhook: o botão Chamar a turma não aparece na TV.":"Žádný webhook: tlačítko Svolat partu se v televizi nezobrazí.",
 "Tirar o webhook":"Odebrat webhook",
+"baixar":"stáhnout",
+"Baixar esta cópia?":"Stáhnout tuto kopii?",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Kopie obsahuje hesla a přístupy, zamčené heslem noční zálohy: bez něj se soubor neotevře.",
+"Restaurar uma cópia desta TV?":"Obnovit kopii z této televize?",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Odinstalovat aplikace ($1)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Skrýt aplikace ($1)?"],

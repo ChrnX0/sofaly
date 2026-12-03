@@ -27,4 +27,6 @@
     <string name="bk_motivo_senha">पासवर्ड सही नहीं है।</string>
     <string name="bk_motivo_invalido">यह फ़ाइल Sofaly बैकअप नहीं है, या ख़राब है।</string>
     <string name="bk_motivo_ler">पढ़ा नहीं जा सका (नेटवर्क या स्टोरेज)।</string>
+    <string name="bkn_restaurar_local">इस टीवी की कॉपी रीस्टोर करें</string>
+    <string name="bkn_nenhuma_local">इस टीवी पर अभी कोई कॉपी नहीं है। पहली अगली रात बनेगी, या अभी बैकअप लें से।</string>
 </resources>

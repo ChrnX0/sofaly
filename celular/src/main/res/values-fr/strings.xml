@@ -85,4 +85,19 @@
     <string name="cel_apps_carregando">Chargement…</string>
     <string name="cel_apps_vazio">Aucune appli à ouvrir</string>
     <string name="cel_apps_so_em_casa">Fonctionne uniquement avec le Wi-Fi de la maison</string>
+    <string name="cel_cast_botao">Diffuser sur une autre TV</string>
+    <string name="cel_cast_titulo">Diffuser sur une autre TV</string>
+    <string name="cel_cast_procurando">Recherche de TV sur votre Wi-Fi…</string>
+    <string name="cel_cast_nenhuma">Aucune autre TV trouvée. Vérifiez qu’elle est allumée et sur le même Wi-Fi.</string>
+    <string name="cel_cast_so_em_casa">Fonctionne uniquement sur le Wi-Fi de la maison</string>
+    <string name="cel_cast_nada">Rien n’est en cours de lecture sur cette TV.</string>
+    <string name="cel_cast_enviando">Envoi vers %1$s…</string>
+    <string name="cel_cast_tocando">Lecture sur %1$s</string>
+    <string name="cel_cast_falhou">%1$s n’a pas pu lire ceci. Essayez une autre chaîne ou une autre TV.</string>
+    <string name="cel_cast_identidade">Cette TV a changé d’identité. Approuvez-le d’abord sur la TV.</string>
+    <string name="cel_cast_acabou">La diffusion est terminée.</string>
+    <string name="cel_cast_parar">Arrêter la diffusion</string>
+    <string name="cel_cast_parada">Diffusion arrêtée.</string>
+    <string name="cel_cast_sem_sinal">Impossible de joindre votre TV. Fonctionne uniquement sur le Wi-Fi de la maison.</string>
+    <string name="cel_cast_de_novo">Rechercher à nouveau</string>
 </resources>

@@ -116,4 +116,6 @@
     <string name="cfg_sec_tema">ธีมและพื้นหลัง</string>
     <string name="cfg_sec_leitura">การอ่าน</string>
     <string name="cfg_sec_inicio">หน้าจอหลัก</string>
+    <string name="cl_calibrar">การปรับเทียบภาพ</string>
+    <string name="cl_calibrar_det">รูปแบบทดสอบ: สีเทา เกือบดำและเกือบขาว ขอบ สี และเส้น</string>
 </resources>

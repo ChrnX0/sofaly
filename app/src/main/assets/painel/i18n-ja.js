@@ -1,5 +1,11 @@
 // Painel em ja (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"アラーム",
+"Casa":"ホーム",
+"Clima":"天気",
+"Painel rápido":"クイックパネル",
+"Ajuda":"ヘルプ",
+"Navegador":"ブラウザ",
 "Backup noturno ligado.":"夜間バックアップ オン。",
 "Backup noturno desligado.":"夜間バックアップ オフ。",
 "Filtro salvo.":"フィルターを保存しました。",
@@ -2383,6 +2389,10 @@ traduzirPainelCom({T:{
 "Webhook guardado na TV (por segurança, ele não aparece aqui).":"Webhook をテレビに保存しました（安全のため、ここには表示されません）。",
 "Sem webhook: o botão Chamar a turma não aparece na TV.":"Webhook がありません：「仲間を呼ぶ」ボタンはテレビに表示されません。",
 "Tirar o webhook":"Webhook を削除",
+"baixar":"ダウンロード",
+"Baixar esta cópia?":"このコピーをダウンロードしますか？",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"コピーにはパスワードやログイン情報が含まれ、夜間バックアップのパスワードでロックされています。パスワードがないとファイルは開けません。",
+"Restaurar uma cópia desta TV?":"このテレビのコピーから復元しますか？",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 個のアプリをアンインストールしますか？"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 個のアプリを非表示にしますか？"],

@@ -85,4 +85,19 @@
     <string name="cel_apps_carregando">लोड हो रहा है…</string>
     <string name="cel_apps_vazio">खोलने के लिए कोई ऐप नहीं</string>
     <string name="cel_apps_so_em_casa">केवल घर के Wi-Fi पर काम करता है</string>
+    <string name="cel_cast_botao">दूसरे टीवी पर कास्ट करें</string>
+    <string name="cel_cast_titulo">दूसरे टीवी पर कास्ट करें</string>
+    <string name="cel_cast_procurando">आपके Wi-Fi पर टीवी खोजे जा रहे हैं…</string>
+    <string name="cel_cast_nenhuma">कोई दूसरा टीवी नहीं मिला। देखें कि वह चालू है और उसी Wi-Fi पर है।</string>
+    <string name="cel_cast_so_em_casa">केवल घर के Wi-Fi पर काम करता है</string>
+    <string name="cel_cast_nada">इस टीवी पर कास्ट करने लायक कुछ नहीं चल रहा।</string>
+    <string name="cel_cast_enviando">%1$s पर भेजा जा रहा है…</string>
+    <string name="cel_cast_tocando">%1$s पर चल रहा है</string>
+    <string name="cel_cast_falhou">%1$s इसे नहीं चला सका। दूसरा चैनल या टीवी आज़माएँ।</string>
+    <string name="cel_cast_identidade">इस टीवी की पहचान बदल गई है। पहले टीवी पर ही इसे मंज़ूर करें।</string>
+    <string name="cel_cast_acabou">कास्ट समाप्त हो गया।</string>
+    <string name="cel_cast_parar">कास्ट रोकें</string>
+    <string name="cel_cast_parada">कास्ट रोक दिया गया।</string>
+    <string name="cel_cast_sem_sinal">आपके टीवी तक पहुँच नहीं हो सकी। केवल घर के Wi-Fi पर काम करता है।</string>
+    <string name="cel_cast_de_novo">फिर से खोजें</string>
 </resources>

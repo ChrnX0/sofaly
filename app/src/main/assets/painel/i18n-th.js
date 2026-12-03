@@ -1,5 +1,11 @@
 // Painel em th (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"นาฬิกาปลุก",
+"Casa":"บ้าน",
+"Clima":"สภาพอากาศ",
+"Painel rápido":"แผงด่วน",
+"Ajuda":"ช่วยเหลือ",
+"Navegador":"เบราว์เซอร์",
 "Backup noturno ligado.":"สำรองข้อมูลตอนกลางคืนเปิดอยู่",
 "Backup noturno desligado.":"สำรองข้อมูลตอนกลางคืนปิดอยู่",
 "Filtro salvo.":"บันทึกตัวกรองแล้ว",
@@ -2383,6 +2389,10 @@ traduzirPainelCom({T:{
 "Webhook guardado na TV (por segurança, ele não aparece aqui).":"บันทึก webhook ไว้ในทีวีแล้ว (เพื่อความปลอดภัย จะไม่แสดงที่นี่)",
 "Sem webhook: o botão Chamar a turma não aparece na TV.":"ไม่มี webhook: ปุ่มเรียกแก๊งจะไม่ปรากฏบนทีวี",
 "Tirar o webhook":"ลบ webhook",
+"baixar":"ดาวน์โหลด",
+"Baixar esta cópia?":"ดาวน์โหลดสำเนานี้ไหม",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"สำเนามีรหัสผ่านและข้อมูลเข้าใช้ ล็อกด้วยรหัสผ่านของการสำรองข้อมูลตอนกลางคืน หากไม่มีรหัสผ่านจะเปิดไฟล์ไม่ได้",
+"Restaurar uma cópia desta TV?":"กู้คืนสำเนาจากทีวีเครื่องนี้ไหม",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","ถอนการติดตั้งแอป $1 รายการหรือไม่"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","ซ่อนแอป $1 รายการหรือไม่"],

@@ -34,7 +34,7 @@
     <string name="jogos_loja_tudo">Die vorgeschlagenen Apps sind schon auf diesem Fernseher.</string>
     <string name="jogos_loja_explica">Öffnet die Seite der App im Play Store. Sagt der Play Store, dass sie auf diesem Fernseher nicht läuft, ist das eine Grenze der App.</string>
     <string name="jogos_sem_loja">Der Play Store hat sich nicht geöffnet.</string>
-    <string name="jogos_pc_sem_mac">Um den PC zu wecken, speichere seine MAC-Adresse im Web-Panel: Extras, Computer wecken. Der PC braucht außerdem eingeschaltetes Wake-on-LAN und meist ein Netzwerkkabel.</string>
+    <string name="jogos_pc_sem_mac">Um den PC zu wecken, speichere seine MAC-Adresse im Web-Panel: Einstellungen › Zuhause und Automationen, Karte Computer wecken. Der PC braucht außerdem eingeschaltetes Wake-on-LAN und meist ein Netzwerkkabel.</string>
     <string name="jogos_pc_sem_app">Um auf dem PC zu spielen, installiere Moonlight oder Steam Link auf dem Fernseher.</string>
     <string name="jogos_pc_qual_app">Welche App spielt auf dem PC?</string>
     <string name="jogos_pc_acordando">PC wird geweckt … %1$d s</string>

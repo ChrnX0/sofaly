@@ -25,7 +25,7 @@ class SemDicaDeTeclaTest {
         "filmes_assistir" to "ícone de tocar", "series_assistir" to "ícone de tocar", "series_continuar_curto" to "ícone de tocar",
         // O passo é a própria tarefa: sem ele a pessoa não consegue terminar (confirmar, parear, medir, chegar a uma tela).
         "bv_dev_det" to "passo de Opções do desenvolvedor", "pn_confirme" to "confirmar o pareamento", "cc_confirme_na_tv" to "confirmar na TV",
-        "cc_acoes_ok" to "regra de segurança", "fb_confirmar" to "confirmar ação que não volta", "elv_lp_det_depois" to "passo da medição",
+        "cc_acoes_ok" to "regra de segurança", "fb_confirmar" to "confirmar ação que não volta", "fb_confirmar_apps" to "confirmar ação que não volta", "fb_confirmar_dns" to "confirmar ação que não volta", "elv_lp_det_depois" to "passo da medição",
         "cuidar_lembrete_explica" to "consentimento só por tecla física", "cuidar_lembrete_explica_aviso" to "consentimento só por tecla física",
         "famc_ok_vi" to "a única ação do aviso", "rede_ainda_assistindo" to "pergunta de ainda assistindo",
         "abertura_inicio_marcado" to "passo de marcar a abertura", "cl_cf_assistir_det" to "caminho até o filtro",

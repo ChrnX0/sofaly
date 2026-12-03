@@ -1,5 +1,11 @@
 // Painel em ar (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"المنبّه",
+"Casa":"المنزل",
+"Clima":"الطقس",
+"Painel rápido":"اللوحة السريعة",
+"Ajuda":"المساعدة",
+"Navegador":"المتصفح",
 "Backup noturno ligado.":"النسخ الاحتياطي الليلي مفعّل.",
 "Backup noturno desligado.":"النسخ الاحتياطي الليلي متوقف.",
 "Filtro salvo.":"تم حفظ الفلتر.",
@@ -2383,6 +2389,10 @@ traduzirPainelCom({T:{
 "Webhook guardado na TV (por segurança, ele não aparece aqui).":"تم حفظ الـ webhook على التلفزيون (لأسباب أمنية لا يظهر هنا).",
 "Sem webhook: o botão Chamar a turma não aparece na TV.":"لا يوجد webhook: زر نادِ الأصدقاء لا يظهر على التلفزيون.",
 "Tirar o webhook":"إزالة الـ webhook",
+"baixar":"تنزيل",
+"Baixar esta cópia?":"هل تريد تنزيل هذه النسخة؟",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"تحمل النسخة كلمات مرور وبيانات دخول، مقفلة بكلمة مرور النسخ الاحتياطي الليلي: بدونها لا يُفتح الملف.",
+"Restaurar uma cópia desta TV?":"هل تريد استعادة نسخة من هذا التلفزيون؟",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","إلغاء تثبيت $1 تطبيق؟"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","إخفاء $1 تطبيق؟"],

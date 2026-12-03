@@ -159,6 +159,10 @@ class ControleActivity : Activity() {
             botaoModo = Visual.botao(context, "", primario = false) { trocarModo() }.fila()
             addView(botaoModo, LinearLayout.LayoutParams(0, -2, 1f))
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        // Transmitir o que toca para outra TV da casa (03/12/2026): uma linha só, igual ao painel web.
+        addView(Visual.botao(context, getString(R.string.cel_cast_botao), primario = false) {
+            startActivity(Intent(this@ControleActivity, TransmitirActivity::class.java).putExtra(TransmitirActivity.EXTRA_CHAVE, Pareamento.chave(tv)))
+        }.apply { maxLines = 1; setPadding(dp(4), 0, dp(4), 0) }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
         mostrarModo()   // por último: precisa do botaoModo já criado
     }
 

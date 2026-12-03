@@ -85,4 +85,19 @@
     <string name="cel_apps_carregando">正在加载…</string>
     <string name="cel_apps_vazio">没有可打开的应用</string>
     <string name="cel_apps_so_em_casa">仅在家中 Wi-Fi 下可用</string>
+    <string name="cel_cast_botao">投射到另一台电视</string>
+    <string name="cel_cast_titulo">投射到另一台电视</string>
+    <string name="cel_cast_procurando">正在 Wi-Fi 中查找电视…</string>
+    <string name="cel_cast_nenhuma">未找到其他电视。请确认它已开机并连接同一 Wi-Fi。</string>
+    <string name="cel_cast_so_em_casa">仅在家庭 Wi-Fi 下可用</string>
+    <string name="cel_cast_nada">这台电视上没有可投射的播放内容。</string>
+    <string name="cel_cast_enviando">正在发送到 %1$s…</string>
+    <string name="cel_cast_tocando">正在 %1$s 上播放</string>
+    <string name="cel_cast_falhou">%1$s 无法播放此内容。请尝试其他频道或电视。</string>
+    <string name="cel_cast_identidade">这台电视的身份已更改。请先在电视上批准。</string>
+    <string name="cel_cast_acabou">投射已结束。</string>
+    <string name="cel_cast_parar">停止投射</string>
+    <string name="cel_cast_parada">投射已停止。</string>
+    <string name="cel_cast_sem_sinal">无法连接到你的电视。仅在家庭 Wi-Fi 下可用。</string>
+    <string name="cel_cast_de_novo">重新查找</string>
 </resources>

@@ -195,7 +195,24 @@ class CastRunner(
     private val launchTimeoutMs: Long = 15_000,
     private val loadTimeoutMs: Long = 30_000,
     private val stopTimeoutMs: Long = 5_000,
+    /** Depois de mandar o STOP, quanto esperar o aparelho confirmar (RECEIVER_STATUS sem o app) antes de fechar a conexão. */
+    private val ackWaitMs: Long = 4_000,
+    /** Se o aparelho não confirmou até aqui, o STOP sai de novo (uma vez). */
+    private val ackRetryMs: Long = 1_500,
 ) {
+    private var ackDeadline = 0L
+    private var ackRetryAt = 0L
+    private var stopMsg: CastMessage? = null
+    private var linkClosed = false
+    /** Último erro ao mandar o STOP (conexão já morta, por exemplo); diz por que o aparelho não parou. */
+    @Volatile var stopError: String? = null
+        private set
+
+    /** STOP mandado e conexão ainda aberta esperando a confirmação: quem chama [tick] não pode parar de chamar. */
+    @Synchronized fun closing(): Boolean = ackDeadline != 0L && !linkClosed
+
+    private fun closeLink() { if (!linkClosed) { linkClosed = true; link.close() } }
+
     private var startedAt = 0L
     private var loadingSince = 0L
     private var stoppingSince = 0L
@@ -207,25 +224,45 @@ class CastRunner(
 
     /** Cancelar. Em Launching espera (até [stopTimeoutMs]) o aparelho dizer qual app subiu, para mandar STOP (cast-8). */
     @Synchronized fun stop(nowMs: Long) {
-        session.stopCasting().forEach { runCatching { link.send(it) } }
-        if (session.state == CastSession.State.Stopping) stoppingSince = nowMs else link.close()
+        val out = session.stopCasting()
+        out.forEach { m -> runCatching { link.send(m) }.onFailure { stopError = it.message ?: it.javaClass.simpleName } }
+        when {
+            session.state == CastSession.State.Stopping -> stoppingSince = nowMs
+            // STOP saiu: fechar a conexão na hora joga fora a confirmação e não deixa tentar de novo; espera o aparelho dizer que o app saiu.
+            out.isNotEmpty() && stopError == null -> { stopMsg = out.first(); ackRetryAt = nowMs + ackRetryMs; ackDeadline = nowMs + ackWaitMs }
+            else -> closeLink()
+        }
     }
 
     @Synchronized fun onMessage(m: CastMessage, nowMs: Long) {
+        if (ackDeadline != 0L) {   // já pedimos para parar: só falta a confirmação (ou o fim da conexão)
+            val inc = CastProtocol.parse(m)
+            val appGone = inc is CastProtocol.Incoming.Receiver && inc.appId != CastProtocol.DEFAULT_MEDIA_RECEIVER
+            if (appGone || inc is CastProtocol.Incoming.Closed) closeLink()
+            return
+        }
         val before = session.state
         session.onMessage(m).forEach(link::send)
         if (before != CastSession.State.Loading && session.state == CastSession.State.Loading) loadingSince = nowMs
         if (session.state is CastSession.State.Failed || session.state == CastSession.State.Ended || session.state == CastSession.State.Finished) {
-            link.close()
+            closeLink()
         }
     }
 
     /** Chamar de tempos em tempos (1 s). Dá a sessão por falha se o app não sobe ou a mídia não carrega a tempo. */
     @Synchronized fun tick(nowMs: Long) {
+        if (ackDeadline != 0L) {
+            if (nowMs >= ackDeadline) closeLink()
+            else if (ackRetryAt != 0L && nowMs >= ackRetryAt) {
+                ackRetryAt = 0
+                stopMsg?.let { m -> runCatching { link.send(m) }.onFailure { stopError = it.message ?: it.javaClass.simpleName } }
+            }
+            return
+        }
         when (session.state) {
             CastSession.State.Launching -> if (nowMs - startedAt > launchTimeoutMs) fail("app não subiu no aparelho")
             CastSession.State.Loading -> if (nowMs - loadingSince > loadTimeoutMs) fail("mídia não carregou")
-            CastSession.State.Stopping -> if (nowMs - stoppingSince > stopTimeoutMs) { session.abandonStop(); link.close() }
+            CastSession.State.Stopping -> if (nowMs - stoppingSince > stopTimeoutMs) { session.abandonStop(); closeLink() }
             else -> {}
         }
     }
@@ -236,5 +273,5 @@ class CastRunner(
         }
     }
 
-    private fun fail(reason: String) { session.fail(reason); session.cleanupStop().forEach { runCatching { link.send(it) } }; link.close() }
+    private fun fail(reason: String) { session.fail(reason); session.cleanupStop().forEach { runCatching { link.send(it) } }; closeLink() }
 }

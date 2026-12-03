@@ -1,5 +1,11 @@
 // Painel em vi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"Báo thức",
+"Casa":"Nhà",
+"Clima":"Thời tiết",
+"Painel rápido":"Bảng nhanh",
+"Ajuda":"Trợ giúp",
+"Navegador":"Trình duyệt",
 "Backup noturno ligado.":"Sao lưu ban đêm bật.",
 "Backup noturno desligado.":"Sao lưu ban đêm tắt.",
 "Filtro salvo.":"Đã lưu bộ lọc.",
@@ -2383,6 +2389,10 @@ traduzirPainelCom({T:{
 "Webhook guardado na TV (por segurança, ele não aparece aqui).":"Đã lưu webhook trên TV (vì lý do bảo mật, nó không hiển thị ở đây).",
 "Sem webhook: o botão Chamar a turma não aparece na TV.":"Chưa có webhook: nút Gọi nhóm bạn không xuất hiện trên TV.",
 "Tirar o webhook":"Gỡ webhook",
+"baixar":"tải xuống",
+"Baixar esta cópia?":"Tải bản sao này xuống?",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Bản sao chứa mật khẩu và quyền truy cập, được khóa bằng mật khẩu sao lưu ban đêm: không có mật khẩu thì không mở được tệp.",
+"Restaurar uma cópia desta TV?":"Khôi phục bản sao trên TV này?",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Gỡ cài đặt $1 ứng dụng?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Ẩn $1 ứng dụng?"],

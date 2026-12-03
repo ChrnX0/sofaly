@@ -1,5 +1,11 @@
 // Painel em hu (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"Ébresztő",
+"Casa":"Otthon",
+"Clima":"Időjárás",
+"Painel rápido":"Gyorspanel",
+"Ajuda":"Súgó",
+"Navegador":"Böngésző",
 "Backup noturno ligado.":"Éjszakai mentés bekapcsolva.",
 "Backup noturno desligado.":"Éjszakai mentés kikapcsolva.",
 "Filtro salvo.":"Szűrő mentve.",
@@ -2383,6 +2389,10 @@ traduzirPainelCom({T:{
 "Webhook guardado na TV (por segurança, ele não aparece aqui).":"A webhook elmentve a tévén (biztonsági okból itt nem jelenik meg).",
 "Sem webhook: o botão Chamar a turma não aparece na TV.":"Nincs webhook: A csapat összehívása gomb nem jelenik meg a tévén.",
 "Tirar o webhook":"Webhook eltávolítása",
+"baixar":"letöltés",
+"Baixar esta cópia?":"Letöltöd ezt a másolatot?",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"A másolat jelszavakat és hozzáféréseket tartalmaz, az éjszakai mentés jelszavával lezárva: nélküle a fájl nem nyílik meg.",
+"Restaurar uma cópia desta TV?":"Visszaállítasz egy másolatot erről a tévéről?",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Eltávolít $1 alkalmazást?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Elrejt $1 alkalmazást?"],

@@ -879,6 +879,8 @@ const NOMES_ICONES = {
   CONTINUAR: 'Continuar', ASSISTIR: 'Assistir', TV: 'TV', OUVIR: 'Ouvir', JOGAR: 'Jogar', APLICATIVOS: 'Aplicativos',
   SERIES: 'Séries', FILMES: 'Filmes', REDE: 'Na rede', ADDONS: 'Add-ons', RADIO: 'Rádio', PODCASTS: 'Podcasts',
   JOGOS: 'Jogos', SOFA: 'Sofá', TODOS_APPS: 'Todos os apps', PLUGIN: 'Plugin', DORMIR: 'Dormir', CENTRAL: 'Central de jogos',
+  FERRAMENTAS: 'Ferramentas', DESPERTADOR: 'Despertador', CASA: 'Casa', CLIMA: 'Clima', AJUSTE: 'Ajuste fino', CONFIG: 'Configurações',
+  PAINEL: 'Painel rápido', AJUDA: 'Ajuda', NAVEGADOR: 'Navegador',
 };
 
 document.addEventListener('aba', (ev) => { if (ev.detail === 'telainicial') carregarIcones(); });

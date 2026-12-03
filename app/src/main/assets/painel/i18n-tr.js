@@ -1,5 +1,11 @@
 // Painel em tr (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"Çalar saat",
+"Casa":"Ev",
+"Clima":"Hava durumu",
+"Painel rápido":"Hızlı panel",
+"Ajuda":"Yardım",
+"Navegador":"Tarayıcı",
 "Backup noturno ligado.":"Gece yedeklemesi açık.",
 "Backup noturno desligado.":"Gece yedeklemesi kapalı.",
 "Filtro salvo.":"Filtre kaydedildi.",
@@ -2383,6 +2389,10 @@ traduzirPainelCom({T:{
 "Webhook guardado na TV (por segurança, ele não aparece aqui).":"Webhook TV'ye kaydedildi (güvenlik için burada gösterilmez).",
 "Sem webhook: o botão Chamar a turma não aparece na TV.":"Webhook yok: Ekibi çağır düğmesi TV'de görünmez.",
 "Tirar o webhook":"Webhook'u kaldır",
+"baixar":"indir",
+"Baixar esta cópia?":"Bu kopya indirilsin mi?",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Kopya, gece yedeği parolasıyla kilitlenmiş parolalar ve erişimler içerir: parola olmadan dosya açılmaz.",
+"Restaurar uma cópia desta TV?":"Bu TV’deki bir kopya geri yüklensin mi?",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 uygulama kaldırılsın mı?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 uygulama gizlensin mi?"],

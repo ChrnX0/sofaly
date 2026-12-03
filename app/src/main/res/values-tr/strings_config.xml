@@ -248,4 +248,11 @@
     <string name="cl_vd_sem_resposta">yanıt yok</string>
     <string name="cl_vd_pronto">tamam: launcher artık cihaz sahibi</string>
     <string name="cl_vd_google_voltando">" (Google hâlâ geri geliyor; kendini onarma 10 dk içinde biter)"</string>
+    <string name="cl_sono_titulo">Uyku sesi</string>
+    <string name="cl_sono_det">Uyku zamanlayıcısı çalışırken TV kapanana kadar çalar</string>
+    <string name="cl_sono_branco">Beyaz gürültü</string>
+    <string name="cl_sono_rosa">Pembe gürültü</string>
+    <string name="cl_sono_marrom">Kahverengi gürültü</string>
+    <string name="fb_confirmar_apps">%1$d uygulamayı yeniden göstermek için OK’a tekrar basın. Sofaly ana ekran olarak kalır.</string>
+    <string name="fb_confirmar_dns">DNS’i geri almak için OK’a tekrar basın. Sofaly ana ekran olarak kalır.</string>
 </resources>

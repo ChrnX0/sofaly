@@ -1,5 +1,11 @@
 // Painel em ro (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"Alarmă",
+"Casa":"Acasă",
+"Clima":"Vreme",
+"Painel rápido":"Panou rapid",
+"Ajuda":"Ajutor",
+"Navegador":"Browser",
 "Backup noturno ligado.":"Backup de noapte pornit.",
 "Backup noturno desligado.":"Backup de noapte oprit.",
 "Filtro salvo.":"Filtru salvat.",
@@ -2383,6 +2389,10 @@ traduzirPainelCom({T:{
 "Webhook guardado na TV (por segurança, ele não aparece aqui).":"Webhook salvat pe televizor (din motive de securitate, nu este afișat aici).",
 "Sem webhook: o botão Chamar a turma não aparece na TV.":"Fără webhook: butonul Cheamă gașca nu apare pe televizor.",
 "Tirar o webhook":"Elimină webhook-ul",
+"baixar":"descărcați",
+"Baixar esta cópia?":"Descărcați această copie?",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Copia conține parole și accese, blocate cu parola copiei de noapte: fără ea fișierul nu se deschide.",
+"Restaurar uma cópia desta TV?":"Restaurați o copie de pe acest televizor?",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Dezinstalați $1 aplicație(i)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Ascundeți $1 aplicație(i)?"],

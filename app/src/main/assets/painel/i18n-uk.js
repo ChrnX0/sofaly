@@ -1,5 +1,11 @@
 // Painel em uk (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"Будильник",
+"Casa":"Дім",
+"Clima":"Погода",
+"Painel rápido":"Швидка панель",
+"Ajuda":"Довідка",
+"Navegador":"Браузер",
 "Backup noturno ligado.":"Нічне резервне копіювання увімкнено.",
 "Backup noturno desligado.":"Нічне резервне копіювання вимкнено.",
 "Filtro salvo.":"Фільтр збережено.",
@@ -2383,6 +2389,10 @@ traduzirPainelCom({T:{
 "Webhook guardado na TV (por segurança, ele não aparece aqui).":"Вебхук збережено на телевізорі (з міркувань безпеки він тут не показується).",
 "Sem webhook: o botão Chamar a turma não aparece na TV.":"Немає вебхука: кнопка «Покликати команду» не з'являється на телевізорі.",
 "Tirar o webhook":"Прибрати вебхук",
+"baixar":"завантажити",
+"Baixar esta cópia?":"Завантажити цю копію?",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"У копії є паролі та доступи, закриті паролем нічної копії: без нього файл не відкриється.",
+"Restaurar uma cópia desta TV?":"Відновити копію з цього телевізора?",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Видалити застосунки ($1)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Приховати застосунки ($1)?"],

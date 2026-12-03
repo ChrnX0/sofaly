@@ -43,7 +43,7 @@
     <string name="jogos_loja_tudo">A javasolt alkalmazások már megvannak ezen a TV-n.</string>
     <string name="jogos_loja_explica">Megnyitja az alkalmazás oldalát a Play Áruházban. Ha a Play Áruház szerint nem fut ezen a TV-n, az az alkalmazás korlátja.</string>
     <string name="jogos_sem_loja">A Play Áruház nem nyílt meg.</string>
-    <string name="jogos_pc_sem_mac">A számítógép felébresztéséhez mentse el a MAC-címét a webpanelen: Extrák, Számítógép felébresztése. A számítógépen a Wake-on-LAN-t is be kell kapcsolni, és általában hálózati kábel is kell.</string>
+    <string name="jogos_pc_sem_mac">A számítógép felébresztéséhez mentse el a MAC-címét a webpanelen: Beállítások › Otthon és automatizálások, Számítógép ébresztése kártya. A számítógépen a Wake-on-LAN-t is be kell kapcsolni, és általában hálózati kábel is kell.</string>
     <string name="jogos_pc_sem_app">A számítógépen való játékhoz telepítse a Moonlightot vagy a Steam Linket a TV-re.</string>
     <string name="jogos_pc_qual_app">Melyik alkalmazás játszik a számítógépen?</string>
     <string name="jogos_pc_acordando">A számítógép ébresztése… %1$d mp</string>

@@ -89,4 +89,19 @@
     <string name="cel_apps_carregando">Läser in …</string>
     <string name="cel_apps_vazio">Inga appar att öppna</string>
     <string name="cel_apps_so_em_casa">Fungerar bara på ditt Wi-Fi hemma</string>
+    <string name="cel_cast_botao">Casta till en annan TV</string>
+    <string name="cel_cast_titulo">Casta till en annan TV</string>
+    <string name="cel_cast_procurando">Söker efter TV-apparater på ditt Wi-Fi…</string>
+    <string name="cel_cast_nenhuma">Ingen annan TV hittades. Kontrollera att den är på och på samma Wi-Fi.</string>
+    <string name="cel_cast_so_em_casa">Fungerar bara på ditt Wi-Fi hemma</string>
+    <string name="cel_cast_nada">Inget spelas på den här TV:n att casta.</string>
+    <string name="cel_cast_enviando">Skickar till %1$s…</string>
+    <string name="cel_cast_tocando">Spelar på %1$s</string>
+    <string name="cel_cast_falhou">%1$s kunde inte spela det här. Prova en annan kanal eller TV.</string>
+    <string name="cel_cast_identidade">Den här TV:n har bytt identitet. Godkänn det först på TV:n.</string>
+    <string name="cel_cast_acabou">Castningen avslutades.</string>
+    <string name="cel_cast_parar">Sluta casta</string>
+    <string name="cel_cast_parada">Castningen stoppad.</string>
+    <string name="cel_cast_sem_sinal">Kunde inte nå din TV. Fungerar bara på ditt Wi-Fi hemma.</string>
+    <string name="cel_cast_de_novo">Sök igen</string>
 </resources>

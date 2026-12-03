@@ -744,7 +744,7 @@
     <string name="fp_ok">Ferdig: bildet av %1$s er nå på profilknappen.</string>
     <string name="fp_sem_foto">Logget inn som %1$s, men bildet kunne ikke lagres. Prøv igjen, eller send et bilde fra nettpanelet (fanen Skjermsparerbilder).</string>
     <string name="fp_falha">Det virket ikke: %1$s</string>
-    <string name="fp_sem_google">Google-innlogging er ikke satt opp på denne TV-en ennå.\n\nTo måter å sette et bilde på profilknappen:\n• Nettpanel > fanen Skjermsparerbilder > TV-ens profiler: velg et hvilket som helst bilde fra telefonen.\n• Sett opp Google-innlogging (nettpanel > fanen Claude) og kom tilbake hit for å hente kontoens bilde.</string>
+    <string name="fp_sem_google">Google-innlogging er ikke satt opp på denne TV-en ennå.\n\nTo måter å sette et bilde på profilknappen:\n• Nettpanel › Innstillinger › TV og filmer › TV-ens profiler: velg et hvilket som helst bilde fra telefonen.\n• Sett opp Google-innlogging (nettpanel › Innstillinger › Fjerntilgang › Innlogging med Google-konto) og kom tilbake hit for å hente kontoens bilde.</string>
     <!-- Player sem NextLib (15/11/2026): ideias 2 a 8 -->
     <string name="vod_capitulo_n">Kapittel %1$d</string>
     <string name="vod_capitulos_titulo">Kapitler</string>

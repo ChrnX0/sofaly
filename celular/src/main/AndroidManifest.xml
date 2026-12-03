@@ -49,6 +49,7 @@
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".AppsActivity" android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".TransmitirActivity" android:exported="false" />
         <!-- Botões da notificação (ideia 16): não exportado, só o próprio app manda. -->
         <receiver android:name=".TeclaRecebedor" android:exported="false" />
         <!-- Bloco "Controle da TV" nas Configurações rápidas (ideia 16). Exportado só para o sistema (permissão BIND). -->

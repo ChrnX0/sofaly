@@ -148,7 +148,13 @@ class WidgetLayoutActivity : Activity() {
     private fun porWidget() {
         val disponiveis = PluginWidgetsTv.disponiveis(this)
         if (disponiveis.isEmpty()) { Toast.makeText(this, getString(R.string.ext_widget_nenhum), Toast.LENGTH_LONG).show(); return }
-        aberto = Estilo.lista(this, getString(R.string.wdg_por), disponiveis.map { PluginWidgetsTv.nome(this, it) }) { i ->
+        // Cada widget mostra o tamanho que ocupa na grade (mínimo e máximo, em células), para escolher sabendo se cabe.
+        val tamanhos = disponiveis.map { info ->
+            val l = PluginWidgetsTv.limites(info, camada.celL, camada.celA)
+            if (l.minW == l.maxW && l.minH == l.maxH) getString(R.string.wdg_tam_fixo, l.minW, l.minH)
+            else getString(R.string.wdg_tam_faixa, l.minW, l.minH, l.maxW, l.maxH)
+        }
+        aberto = Estilo.lista(this, getString(R.string.wdg_por), disponiveis.map { PluginWidgetsTv.nome(this, it) }, valores = tamanhos) { i ->
             val info = disponiveis[i]
             val cl = camada.celL; val ca = camada.celA
             runCatching {

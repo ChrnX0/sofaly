@@ -248,4 +248,11 @@
     <string name="cl_vd_sem_resposta">无响应</string>
     <string name="cl_vd_pronto">完成：启动器现在是设备所有者</string>
     <string name="cl_vd_google_voltando">"（Google 仍在恢复中；自动修复将在 10 分钟内完成）"</string>
+    <string name="cl_sono_titulo">助眠声音</string>
+    <string name="cl_sono_det">睡眠定时器运行期间播放，直到电视关闭</string>
+    <string name="cl_sono_branco">白噪声</string>
+    <string name="cl_sono_rosa">粉红噪声</string>
+    <string name="cl_sono_marrom">棕色噪声</string>
+    <string name="fb_confirmar_apps">再按一次 OK，重新显示 %1$d 个应用。Sofaly 仍作为主屏幕。</string>
+    <string name="fb_confirmar_dns">再按一次 OK，恢复 DNS。Sofaly 仍作为主屏幕。</string>
 </resources>

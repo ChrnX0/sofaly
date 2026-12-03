@@ -89,4 +89,19 @@
     <string name="cel_apps_carregando">Завантаження…</string>
     <string name="cel_apps_vazio">Немає застосунків для відкриття</string>
     <string name="cel_apps_so_em_casa">Працює лише в домашній мережі Wi-Fi</string>
+    <string name="cel_cast_botao">Транслювати на інший телевізор</string>
+    <string name="cel_cast_titulo">Транслювати на інший телевізор</string>
+    <string name="cel_cast_procurando">Пошук телевізорів у вашій мережі Wi-Fi…</string>
+    <string name="cel_cast_nenhuma">Інший телевізор не знайдено. Перевірте, що він увімкнений і в тій самій мережі Wi-Fi.</string>
+    <string name="cel_cast_so_em_casa">Працює лише в домашній мережі Wi-Fi</string>
+    <string name="cel_cast_nada">На цьому телевізорі нічого не відтворюється, нічого транслювати.</string>
+    <string name="cel_cast_enviando">Надсилання на %1$s…</string>
+    <string name="cel_cast_tocando">Відтворюється на %1$s</string>
+    <string name="cel_cast_falhou">%1$s не зміг відтворити це. Спробуйте інший канал або телевізор.</string>
+    <string name="cel_cast_identidade">Цей телевізор змінив ідентифікатор. Спершу підтвердьте це на самому телевізорі.</string>
+    <string name="cel_cast_acabou">Трансляцію завершено.</string>
+    <string name="cel_cast_parar">Зупинити трансляцію</string>
+    <string name="cel_cast_parada">Трансляцію зупинено.</string>
+    <string name="cel_cast_sem_sinal">Не вдалося зв’язатися з телевізором. Працює лише в домашній мережі Wi-Fi.</string>
+    <string name="cel_cast_de_novo">Шукати знову</string>
 </resources>

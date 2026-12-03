@@ -248,4 +248,11 @@
     <string name="cl_vd_sem_resposta">ei vastausta</string>
     <string name="cl_vd_pronto">valmis: launcher on nyt laitteen omistaja</string>
     <string name="cl_vd_google_voltando">" (Google palaa yhä; itsekorjaus valmistuu 10 min kuluessa)"</string>
+    <string name="cl_sono_titulo">Nukkumisääni</string>
+    <string name="cl_sono_det">Soi uniajastimen aikana, kunnes televisio sammuu</string>
+    <string name="cl_sono_branco">Valkoinen kohina</string>
+    <string name="cl_sono_rosa">Vaaleanpunainen kohina</string>
+    <string name="cl_sono_marrom">Ruskea kohina</string>
+    <string name="fb_confirmar_apps">Paina OK uudelleen näyttääksesi %1$d sovellusta taas. Sofaly pysyy aloitusnäyttönä.</string>
+    <string name="fb_confirmar_dns">Paina OK uudelleen palauttaaksesi DNS:n. Sofaly pysyy aloitusnäyttönä.</string>
 </resources>

@@ -26,4 +26,6 @@
     <string name="bk_motivo_senha">A jelszó nem jó.</string>
     <string name="bk_motivo_invalido">Ez a fájl nem Sofaly-mentés, vagy sérült.</string>
     <string name="bk_motivo_ler">Nem olvasható (hálózat vagy tárhely).</string>
+    <string name="bkn_restaurar_local">Másolat visszaállítása erről a tévéről</string>
+    <string name="bkn_nenhuma_local">Ezen a tévén még nincs másolat. Az első a következő éjjel készül el, vagy a Mentés most gombbal.</string>
 </resources>

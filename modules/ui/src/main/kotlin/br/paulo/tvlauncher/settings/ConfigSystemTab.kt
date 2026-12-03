@@ -53,11 +53,18 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
     // Degrau 2 (UsoTv): Simples / Completo / Para quem cuida. OK troca; as abas técnicas aparecem ou somem na hora.
     // Título "Menu das Configurações" (Revisão 03/12/2026): só muda este menu; ao lado de "Para quem é esta TV?" (as
     // receitas, que mudam a tela e as funções) as duas linhas pareciam a mesma escolha.
+    // O subtítulo diz o que a escolha ATUAL faz (item 595 do checklist, 03/12/2026: dizia sempre "Essencial esconde...").
+    fun detalheUso(u: UsoTv) = getString(when (u) {
+        UsoTv.SIMPLES -> R.string.uso_det
+        UsoTv.COMPLETO -> R.string.uso_completo_det
+        UsoTv.CUIDA -> R.string.uso_det_cuida
+    })
     lateinit var linhaUso: LinhaCfg
-    linhaUso = linha(getString(R.string.uso_titulo), getString(R.string.uso_det), valor = nomeUso(UsoTv.atual(this))) {
+    linhaUso = linha(getString(R.string.uso_titulo), detalheUso(UsoTv.atual(this)), valor = nomeUso(UsoTv.atual(this))) {
         val novo = UsoTv.proximo(UsoTv.atual(this))
         UsoTv.escolher(this, novo)
         linhaUso.valor(nomeUso(novo))
+        linhaUso.detalhe(detalheUso(novo))
         mostrarAbasDoUso()
     }
     c.addView(linhaUso, lp())
@@ -388,7 +395,11 @@ internal fun ConfigLauncherActivity.abaAvancado(c: LinearLayout) {
         linhaAntes = linha(getString(R.string.fb_titulo), getString(R.string.fb_conferindo), seta = true) {
             val p = plano ?: return@linha
             if (p.vazio) return@linha
-            if (!confirmar) { confirmar = true; linhaAntes.detalhe(getString(R.string.fb_confirmar, p.mostrar.size)); return@linha }
+            if (!confirmar) { confirmar = true; linhaAntes.detalhe(when {   // diz só o que vai acontecer: apps, DNS ou os dois
+                    p.mostrar.isEmpty() -> getString(R.string.fb_confirmar_dns)
+                    !p.dnsMudou -> getString(R.string.fb_confirmar_apps, p.mostrar.size)
+                    else -> getString(R.string.fb_confirmar, p.mostrar.size)
+                }); return@linha }
             confirmar = false
             linhaAntes.detalhe(getString(R.string.fb_restaurando))
             val app = applicationContext
