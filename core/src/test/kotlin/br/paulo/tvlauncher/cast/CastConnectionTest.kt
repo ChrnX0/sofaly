@@ -324,4 +324,19 @@ class CastRunnerTest {
         r.start(0); r.onMessage(rs("CC1AD845"), 100); r.stop(200)
         assertEquals("STOP", org.json.JSONObject(l.sent.last().payload).getString("type")); assertTrue(l.closed)
     }
+
+    @Test fun midiaQueAcabaManaStopAntesDeFecharOLink() {
+        val l = Link(); val s = CastSession(job); val r = CastRunner(s, l)
+        r.start(0); r.onMessage(rs("CC1AD845"), 100)
+        r.onMessage(CastMessage("t", "sender-0", CastProtocol.NS_MEDIA,
+            """{"type":"MEDIA_STATUS","requestId":2,"status":[{"mediaSessionId":7,"playerState":"IDLE","idleReason":"FINISHED"}]}"""), 200)
+        assertEquals(CastSession.State.Finished, s.state)
+        assertEquals("STOP", org.json.JSONObject(l.sent.last().payload).getString("type")); assertTrue(l.closed)
+    }
+
+    @Test fun prazoDeCarregamentoTentaStopAntesDeFechar() {
+        val l = Link(); val s = CastSession(job); val r = CastRunner(s, l, loadTimeoutMs = 1_000)
+        r.start(0); r.onMessage(rs("CC1AD845"), 100); r.tick(2_000)
+        assertEquals("STOP", org.json.JSONObject(l.sent.last().payload).getString("type")); assertTrue(l.closed)
+    }
 }
