@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slk_ilha">Wygląd wygaszacza</string>
+    <string name="slk_ilha_det">Klasyczny albo jeden inteligentny element jak wyspa: godzina, pogoda i to, co teraz ważne</string>
+    <string name="slk_i_classic">Klasyczny</string>
+    <string name="slk_i_corner">Wyspa w rogu</string>
+    <string name="slk_i_center">Wyspa na środku</string>
+    <string name="slk_i_capsule">Kapsuła</string>
+    <string name="slk_i_card_below">Karta pod zegarem</string>
+    <string name="slk_i_card_beside">Karta obok zegara</string>
+</resources>

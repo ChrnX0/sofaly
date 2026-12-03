@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slk_ilha">Skjermsparerens stil</string>
+    <string name="slk_ilha_det">Klassisk, eller ett smart element som øya: klokken, været og det som er viktig nå</string>
+    <string name="slk_i_classic">Klassisk</string>
+    <string name="slk_i_corner">Øy i hjørnet</string>
+    <string name="slk_i_center">Øy i midten</string>
+    <string name="slk_i_capsule">Kapsel</string>
+    <string name="slk_i_card_below">Kort under klokken</string>
+    <string name="slk_i_card_beside">Kort ved siden av klokken</string>
+</resources>

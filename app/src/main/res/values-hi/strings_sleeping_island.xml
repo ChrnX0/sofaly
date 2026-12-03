@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slk_ilha">स्क्रीनसेवर का रूप</string>
+    <string name="slk_ilha_det">क्लासिक, या द्वीप जैसा एक स्मार्ट हिस्सा: समय, मौसम और अभी जो ज़रूरी है</string>
+    <string name="slk_i_classic">क्लासिक</string>
+    <string name="slk_i_corner">कोने में द्वीप</string>
+    <string name="slk_i_center">बीच में द्वीप</string>
+    <string name="slk_i_capsule">कैप्सूल</string>
+    <string name="slk_i_card_below">घड़ी के नीचे कार्ड</string>
+    <string name="slk_i_card_beside">घड़ी के बगल में कार्ड</string>
+</resources>

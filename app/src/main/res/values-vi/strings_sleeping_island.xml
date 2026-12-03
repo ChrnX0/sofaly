@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slk_ilha">Kiểu màn hình chờ</string>
+    <string name="slk_ilha_det">Cổ điển, hoặc một thành phần thông minh như đảo: giờ, thời tiết và điều quan trọng lúc này</string>
+    <string name="slk_i_classic">Cổ điển</string>
+    <string name="slk_i_corner">Đảo ở góc</string>
+    <string name="slk_i_center">Đảo ở giữa</string>
+    <string name="slk_i_capsule">Viên nang</string>
+    <string name="slk_i_card_below">Thẻ dưới đồng hồ</string>
+    <string name="slk_i_card_beside">Thẻ cạnh đồng hồ</string>
+</resources>

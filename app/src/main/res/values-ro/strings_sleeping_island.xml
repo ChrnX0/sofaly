@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slk_ilha">Stilul economizorului de ecran</string>
+    <string name="slk_ilha_det">Clasic sau un singur element inteligent ca insula: ora, vremea și ce contează acum</string>
+    <string name="slk_i_classic">Clasic</string>
+    <string name="slk_i_corner">Insulă în colț</string>
+    <string name="slk_i_center">Insulă în centru</string>
+    <string name="slk_i_capsule">Capsulă</string>
+    <string name="slk_i_card_below">Card sub oră</string>
+    <string name="slk_i_card_beside">Card lângă oră</string>
+</resources>

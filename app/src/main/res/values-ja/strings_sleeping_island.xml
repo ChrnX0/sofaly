@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slk_ilha">スクリーンセーバーの見た目</string>
+    <string name="slk_ilha_det">クラシック、またはアイランドのような賢い要素ひとつ：時刻、天気、今大事なこと</string>
+    <string name="slk_i_classic">クラシック</string>
+    <string name="slk_i_corner">隅にアイランド</string>
+    <string name="slk_i_center">中央にアイランド</string>
+    <string name="slk_i_capsule">カプセル</string>
+    <string name="slk_i_card_below">時計の下にカード</string>
+    <string name="slk_i_card_beside">時計の横にカード</string>
+</resources>
