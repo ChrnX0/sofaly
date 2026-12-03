@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"bị từ chối trên TV, hoặc không ai trả lời trong 60 giây",
 "nenhum app da TV abre este link":"không có ứng dụng TV nào mở được liên kết này",
 "nenhum campo de texto em foco na TV":"không có ô nhập văn bản nào được chọn trên TV",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"ô mật khẩu đã có chữ: xóa ô rồi gửi toàn bộ mật khẩu một lần",
 "nome do perfil":"tên hồ sơ",
 "nome ou endereço inválidos":"tên hoặc địa chỉ không hợp lệ",
 "não achei essa cidade":"không tìm thấy thành phố này",

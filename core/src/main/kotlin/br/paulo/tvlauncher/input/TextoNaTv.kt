@@ -50,6 +50,15 @@ object TextoNaTv {
     fun juntar(atual: CharSequence?, mostrandoDica: Boolean, novo: String): String =
         Normalizer.normalize((if (mostrandoDica || atual == null) "" else atual.toString()) + novo, Normalizer.Form.NFC)
 
+    /**
+     * Campo de senha que já tem texto: NÃO dá para juntar (02/12/2026, caça de defeitos). Num campo de senha o Android
+     * devolve à acessibilidade o texto MASCARADO ("•••"), não as letras de verdade; juntar "•••" + "#" e gravar com
+     * ACTION_SET_TEXT trocava a senha inteira por bolinhas. Acontecia no "ao vivo" (letras pelo `input text`, o símbolo
+     * ou a letra com acento pela acessibilidade). Vazio ou mostrando só a dica, o campo não tem nada a perder.
+     */
+    fun senhaComTexto(senha: Boolean, atual: CharSequence?, mostrandoDica: Boolean): Boolean =
+        senha && !mostrandoDica && !atual.isNullOrEmpty()
+
     /** Ideia 57: espera entre dois avisos "Digitar na TV" do mesmo app (o foco pula entre campos da mesma tela). */
     const val ESPERA_AVISO_MS = 60_000L
 

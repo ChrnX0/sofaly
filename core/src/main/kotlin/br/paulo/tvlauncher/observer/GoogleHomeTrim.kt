@@ -26,9 +26,12 @@ object GoogleHomeTrim {
     /**
      * Pode enxugar agora? [foreground] null = não se sabe quem está na frente (sem acessibilidade): não mexe.
      * [lastFrontAt] = a última vez que o launcherx esteve na frente (0 = nunca visto desde que o launcher subiu).
+     * [homeHandedBack] = a HOME foi devolvida ao Google (HomeHandoverRules): aí o launcherx É a tela inicial, o processo
+     * dele em segundo plano fica no nível de HOME (não em cache) e `am kill` o derrubaria; cada HOME seria uma partida a
+     * frio do launcher do Google. Não mexe (caça de defeitos, 02/12/2026).
      */
-    fun shouldTrim(foreground: String?, lastFrontAt: Long, lastTrimAt: Long, now: Long): Boolean =
-        foreground != null && foreground != PACKAGE &&
+    fun shouldTrim(foreground: String?, lastFrontAt: Long, lastTrimAt: Long, now: Long, homeHandedBack: Boolean = false): Boolean =
+        !homeHandedBack && foreground != null && foreground != PACKAGE &&
             now - lastFrontAt >= AWAY_MS && now - lastTrimAt >= EVERY_MS
 
     /** A saída do [COMMAND]: o pid encerrado, ou null se não havia processo (ou a saída não é a esperada). */

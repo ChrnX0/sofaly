@@ -469,7 +469,6 @@
     <string name="filmes_assistido">ดูแล้ว</string>
     <string name="filmes_selo_leg">ซับ</string>
     <string name="vod_sem_conta">บัญชีของวิดีโอนี้ไม่มีอยู่แล้ว</string>
-    <string name="vod_erro">เล่นวิดีโอนี้ไม่ได้ กด BACK เพื่อออก</string>
     <string name="vod_faixa">แทร็ก</string>
     <string name="vod_audio">เสียง</string>
     <string name="vod_legenda">คำบรรยาย</string>

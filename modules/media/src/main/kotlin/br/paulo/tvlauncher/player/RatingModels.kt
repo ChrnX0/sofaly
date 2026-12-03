@@ -47,7 +47,7 @@ object SimklIdsSer : TolerantObject<SimklIds>(SimklIds.serializer())
 
 object RatingJson {
     /** A raiz de uma resposta; null se o texto nem é JSON (o JSONObject/JSONArray de antes lançava). */
-    fun raiz(texto: String): JsonElement? = runCatching { ApiJson.json.parseToJsonElement(texto) }.getOrNull()
+    fun raiz(texto: String): JsonElement? = runCatching { ApiJson.parse(texto) }.getOrNull()
 
     /** Os itens que são objeto de uma lista, na ordem (o optJSONObject(i) de antes pulava o resto). */
     fun <T> objetos(a: JsonArray, s: kotlinx.serialization.KSerializer<T>): List<T> =

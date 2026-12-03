@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"απορρίφθηκε στην τηλεόραση, ή κανείς δεν απάντησε σε 60 δ.",
 "nenhum app da TV abre este link":"καμία εφαρμογή της τηλεόρασης δεν ανοίγει αυτόν τον σύνδεσμο",
 "nenhum campo de texto em foco na TV":"κανένα πεδίο κειμένου επιλεγμένο στην τηλεόραση",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"το πεδίο κωδικού έχει ήδη κείμενο: καθαρίστε το πεδίο και στείλτε ολόκληρο τον κωδικό μονομιάς",
 "nome do perfil":"όνομα προφίλ",
 "nome ou endereço inválidos":"μη έγκυρο όνομα ή διεύθυνση",
 "não achei essa cidade":"δεν βρέθηκε αυτή η πόλη",

@@ -167,7 +167,7 @@ object TmdbVideosSer : TolerantObject<TmdbVideos>(TmdbVideos.serializer())
 object TmdbJson {
     /** O objeto de cima de uma resposta; null se o texto não é um objeto JSON (o JSONObject(texto) de antes lançava). */
     fun <T> top(texto: String, s: KSerializer<T>): T? = runCatching {
-        (ApiJson.json.parseToJsonElement(texto) as? JsonObject)?.let { ApiJson.json.decodeFromJsonElement(s, it) }
+        (ApiJson.parse(texto) as? JsonObject)?.let { ApiJson.json.decodeFromJsonElement(s, it) }
     }.getOrNull()
 
     /** [e] lido como [s] se for um objeto JSON (o optJSONObject de antes); senão null. */

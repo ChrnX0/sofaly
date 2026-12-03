@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"zamítnuto na TV, nebo nikdo neodpověděl do 60 s",
 "nenhum app da TV abre este link":"tento odkaz neotevře žádná aplikace na TV",
 "nenhum campo de texto em foco na TV":"na TV není ve fokusu žádné textové pole",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"pole pro heslo už obsahuje text: vymažte pole a pošlete celé heslo najednou",
 "nome do perfil":"název profilu",
 "nome ou endereço inválidos":"neplatný název nebo adresa",
 "não achei essa cidade":"toto město se nepodařilo najít",

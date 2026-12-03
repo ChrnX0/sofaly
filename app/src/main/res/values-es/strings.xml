@@ -409,7 +409,6 @@
     <string name="filmes_assistido">Vista</string>
     <string name="filmes_selo_leg">SUB</string>
     <string name="vod_sem_conta">La cuenta de este video ya no existe.</string>
-    <string name="vod_erro">No se pudo reproducir este video. ATRÁS para salir.</string>
     <string name="vod_faixa">Pista</string>
     <string name="vod_audio">Audio</string>
     <string name="vod_legenda">Subtítulos</string>

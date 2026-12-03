@@ -117,8 +117,14 @@ object SofyNorms {
 
     /** As contagens de um dia a partir do barramento: "count.<fonte>.<tipo>.ok|fail". */
     fun keyOf(e: SofyBus.Event) = "$COUNT${e.key}.${if (e.ok) "ok" else "fail"}"
+
+    /**
+     * Fica de fora o aviso das lições da caça ("sofy.lesson_*"): elas são SOMBRA e de propósito não abrem caso no [SofyRepair].
+     * Contadas aqui, um pico delas virava "fora do normal da casa" no Diário e um caso INCOHERENT (caça 02/12/2026).
+     */
+    fun counted(e: SofyBus.Event) = !(e.source == SofyBus.Source.SOFY && e.kind.startsWith("lesson_"))
     fun countsOf(events: List<SofyBus.Event>, from: Long, to: Long): Map<String, Double> =
-        events.filter { it.at in from until to }.groupingBy { keyOf(it) }.eachCount().mapValues { it.value.toDouble() }
+        events.filter { it.at in from until to && counted(it) }.groupingBy { keyOf(it) }.eachCount().mapValues { it.value.toDouble() }
 
     private fun fmt(x: Double) = if (x == Math.floor(x)) x.toLong().toString() else String.format(java.util.Locale.US, "%.1f", x)
 
