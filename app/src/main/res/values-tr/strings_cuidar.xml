@@ -3,7 +3,7 @@
 <resources>
     <string name="cuidar_titulo">Uzaktan ilgilen</string>
     <string name="cuidar_subtitulo">Bu eve göz kulak olan kişinin telefonuna bildirimler. Burada yaşayan kişi bu TV’de kabul edene kadar kapalı.</string>
-    <string name="cuidar_como">TV önce ekranda sorar ve yalnızca kumandadaki bir tuş onaylar. Ardından seçilen telefon yardım isteğini, kimsenin onaylamadığı hatırlatıcıyı ve TV açılmadığında uyarıyı alır. İstediğiniz zaman kapatabilirsiniz.</string>
+    <string name="cuidar_como">TV önce sorar ve yalnızca kumanda onaylayabilir. Ardından seçilen telefon aşağıda açık olan bildirimleri alır.</string>
     <string name="cuidar_cfg_det">Yardım isteği, onaylı hatırlatıcı, açılmayan TV. Kapalı</string>
     <string name="cuidar_cfg_ligado">Açık: bildirimler seçilen telefona gider</string>
     <string name="cuidar_ligar">Aç (burada yaşayana sor)</string>

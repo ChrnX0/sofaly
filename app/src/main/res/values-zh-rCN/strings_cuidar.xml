@@ -3,7 +3,7 @@
 <resources>
     <string name="cuidar_titulo">远程关照</string>
     <string name="cuidar_subtitulo">向照看这个家的人的手机发送提醒。在住在这里的人于这台电视上同意之前保持关闭。</string>
-    <string name="cuidar_como">电视会先在屏幕上询问，只有遥控器上的按钮才能同意。之后，选定的手机会收到求助、无人确认的提醒，以及电视没有打开时的通知。随时可以关闭。</string>
+    <string name="cuidar_como">电视会先询问，只有遥控器才能同意。之后，选定的手机会收到下方开启的通知。</string>
     <string name="cuidar_cfg_det">求助、需确认的提醒、电视未开启。关闭</string>
     <string name="cuidar_cfg_ligado">开启：提醒会发送到所选手机</string>
     <string name="cuidar_ligar">开启（询问住在这里的人）</string>

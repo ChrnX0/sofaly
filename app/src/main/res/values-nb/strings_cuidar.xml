@@ -3,7 +3,7 @@
 <resources>
     <string name="cuidar_titulo">Omsorg på avstand</string>
     <string name="cuidar_subtitulo">Meldinger på telefonen til noen som passer på dette hjemmet. Av til personen som bor her sier ja på denne TV-en.</string>
-    <string name="cuidar_como">TV-en spør først på skjermen, og bare en knapp på fjernkontrollen sier ja. Deretter får den valgte telefonen hjelpeforespørsel, en påminnelse ingen bekreftet og et varsel hvis TV-en ikke ble slått på. Kan slås av når som helst.</string>
+    <string name="cuidar_como">TV-en spør først, og bare fjernkontrollen sier ja. Deretter får den valgte telefonen varslene som er slått på nedenfor.</string>
     <string name="cuidar_cfg_det">Hjelpeforespørsel, påminnelse med bekreftelse, TV ikke slått på. Av</string>
     <string name="cuidar_cfg_ligado">På: meldingene går til telefonen du valgte</string>
     <string name="cuidar_ligar">Slå på (spør den som bor her)</string>

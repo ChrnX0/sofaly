@@ -3,7 +3,7 @@
 <resources>
     <string name="cuidar_titulo">Chăm sóc từ xa</string>
     <string name="cuidar_subtitulo">Thông báo trên điện thoại của người chăm sóc ngôi nhà này. Tắt cho đến khi người sống ở đây đồng ý trên TV này.</string>
-    <string name="cuidar_como">TV hỏi trên màn hình trước, và chỉ một nút trên điều khiển mới đồng ý được. Sau đó, điện thoại được chọn nhận yêu cầu giúp đỡ, lời nhắc chưa ai xác nhận và thông báo khi TV không được bật. Có thể tắt bất cứ lúc nào.</string>
+    <string name="cuidar_como">TV hỏi trước, và chỉ điều khiển mới đồng ý được. Sau đó điện thoại được chọn nhận các thông báo đang bật bên dưới.</string>
     <string name="cuidar_cfg_det">Yêu cầu giúp đỡ, nhắc nhở có xác nhận, TV không được bật. Tắt</string>
     <string name="cuidar_cfg_ligado">Bật: thông báo được gửi đến điện thoại bạn đã chọn</string>
     <string name="cuidar_ligar">Bật (hỏi người sống ở đây)</string>

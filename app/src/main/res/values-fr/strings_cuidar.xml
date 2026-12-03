@@ -3,7 +3,7 @@
 <resources>
     <string name="cuidar_titulo">Veiller à distance</string>
     <string name="cuidar_subtitulo">Des alertes sur le téléphone de la personne qui veille sur ce foyer. Désactivé tant que la personne qui vit ici n’a pas accepté sur cette TV.</string>
-    <string name="cuidar_como">La TV demande d\'abord à l\'écran, et seul un bouton de la télécommande accepte. Ensuite, le téléphone choisi reçoit la demande d\'aide, le rappel que personne n\'a confirmé et l\'alerte de TV non allumée. Vous pouvez désactiver à tout moment.</string>
+    <string name="cuidar_como">La TV demande d\'abord, et seule la télécommande accepte. Ensuite, le téléphone choisi reçoit les alertes activées ci-dessous.</string>
     <string name="cuidar_cfg_det">Demande d’aide, rappel avec confirmation, TV pas allumée. Désactivé</string>
     <string name="cuidar_cfg_ligado">Activé : les alertes vont au téléphone choisi</string>
     <string name="cuidar_ligar">Activer (demander à la personne qui vit ici)</string>

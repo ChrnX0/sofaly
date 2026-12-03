@@ -3,7 +3,7 @@
 <resources>
     <string name="cuidar_titulo">Huolenpito etäältä</string>
     <string name="cuidar_subtitulo">Ilmoitukset tästä kodista huolehtivan henkilön puhelimeen. Pois, kunnes täällä asuva henkilö hyväksyy sen tässä TV:ssä.</string>
-    <string name="cuidar_como">Televisio kysyy ensin näytöllä, ja vain kaukosäätimen painike hyväksyy. Sen jälkeen valittu puhelin saa avunpyynnön, kuittaamattoman muistutuksen ja ilmoituksen, jos televisiota ei avattu. Voit poistaa sen käytöstä milloin tahansa.</string>
+    <string name="cuidar_como">Televisio kysyy ensin, ja vain kaukosäädin hyväksyy. Sitten valittu puhelin saa alla päällä olevat ilmoitukset.</string>
     <string name="cuidar_cfg_det">Avunpyyntö, muistutus vahvistuksella, TV:tä ei käynnistetty. Pois</string>
     <string name="cuidar_cfg_ligado">Päällä: ilmoitukset menevät valitsemaasi puhelimeen</string>
     <string name="cuidar_ligar">Kytke päälle (kysy täällä asuvalta)</string>

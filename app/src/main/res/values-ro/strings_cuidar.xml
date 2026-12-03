@@ -3,7 +3,7 @@
 <resources>
     <string name="cuidar_titulo">Grijă de la distanță</string>
     <string name="cuidar_subtitulo">Anunțuri pe telefonul cuiva care are grijă de această casă. Dezactivat până când persoana care locuiește aici este de acord pe acest TV.</string>
-    <string name="cuidar_como">Televizorul întreabă mai întâi pe ecran și doar un buton al telecomenzii acceptă. Apoi telefonul ales primește cererea de ajutor, mementoul pe care nu l-a confirmat nimeni și avertismentul că televizorul nu a fost pornit. Se poate opri oricând.</string>
+    <string name="cuidar_como">Televizorul întreabă mai întâi și doar telecomanda acceptă. Apoi telefonul ales primește avertismentele pornite mai jos.</string>
     <string name="cuidar_cfg_det">Cerere de ajutor, memento cu confirmare, TV nepornit. Dezactivat</string>
     <string name="cuidar_cfg_ligado">Activat: anunțurile merg la telefonul ales</string>
     <string name="cuidar_ligar">Activează (întreabă pe cine locuiește aici)</string>
