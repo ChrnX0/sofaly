@@ -33,6 +33,9 @@ class CastFileServer(
         return "http://$host:${s.localPort}$path"
     }
 
+    /** A porta está aberta (para teste: conectar na porta de volta é instável, outro processo pode reaproveitá-la). */
+    @Synchronized fun listening(): Boolean = server?.isClosed == false
+
     /** Fecha a porta e esquece todas as fichas. */
     @Synchronized fun stop() {
         share.revokeAll(); openers.clear()
