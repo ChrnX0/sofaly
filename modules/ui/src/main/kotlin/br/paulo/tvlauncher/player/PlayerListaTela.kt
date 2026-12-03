@@ -377,6 +377,9 @@ class PlayerListaTela(
             l.estrela.visibility = if (c.id in favoritos) View.VISIBLE else View.GONE
             l.vivo.visibility = if (c.id in aoVivo) View.VISIBLE else View.GONE
             PlayerLogos.carregar(act, c.logo, l.logo)
+            // Nome para o leitor de tela e a automação, escrito aqui e não por delegate: a ListView troca o delegate das
+            // linhas pelo dela (Revisão na Sala, v484635: com o delegate do #1156 a linha seguia sem texto).
+            v.contentDescription = Estilo.textosAVista(v)
             return v
         }
     }
@@ -426,7 +429,6 @@ class PlayerListaTela(
         val estrela = ImageView(act).apply { setImageDrawable(IconePlayer(IconePlayer.Tipo.ESTRELA, ambar)) }
         linha.addView(estrela, LinearLayout.LayoutParams(dp(18), dp(18)).apply { marginStart = dp(10) })
         linha.tag = Linha(numero, logo, nome, sub, tempo, barra, estrela, vivo)
-        Estilo.nomePelosTextos(linha)   // "5, Globo, Jornal Hoje, faltam 22 min" no leitor de tela (a linha vinha sem nome)
         return linha
     }
 
