@@ -8,4 +8,7 @@
     <string name="live_via_youtube">Hivatalos élő adás a YouTube-on</string>
     <string name="live_via_direct">Hivatalos jel</string>
     <string name="live_via_youtube_app">Opens in the YouTube app</string>
+    <string name="live_country">Ország</string>
+    <string name="live_country_all">Minden ország</string>
+    <string name="live_country_intl">Nemzetközi</string>
 </resources>

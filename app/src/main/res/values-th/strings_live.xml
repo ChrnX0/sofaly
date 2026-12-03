@@ -8,4 +8,7 @@
     <string name="live_via_youtube">ถ่ายทอดสดทางการบน YouTube</string>
     <string name="live_via_direct">สัญญาณทางการ</string>
     <string name="live_via_youtube_app">Opens in the YouTube app</string>
+    <string name="live_country">ประเทศ</string>
+    <string name="live_country_all">ทุกประเทศ</string>
+    <string name="live_country_intl">นานาชาติ</string>
 </resources>

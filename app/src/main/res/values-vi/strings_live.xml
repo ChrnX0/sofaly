@@ -8,4 +8,7 @@
     <string name="live_via_youtube">Trực tiếp chính thức trên YouTube</string>
     <string name="live_via_direct">Tín hiệu chính thức</string>
     <string name="live_via_youtube_app">Opens in the YouTube app</string>
+    <string name="live_country">Quốc gia</string>
+    <string name="live_country_all">Tất cả quốc gia</string>
+    <string name="live_country_intl">Quốc tế</string>
 </resources>

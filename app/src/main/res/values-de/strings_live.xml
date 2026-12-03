@@ -8,4 +8,7 @@
     <string name="live_via_youtube">Offizieller Livestream auf YouTube</string>
     <string name="live_via_direct">Offizielles Signal</string>
     <string name="live_via_youtube_app">Opens in the YouTube app</string>
+    <string name="live_country">Land</string>
+    <string name="live_country_all">Alle Länder</string>
+    <string name="live_country_intl">International</string>
 </resources>
