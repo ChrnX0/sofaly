@@ -748,6 +748,11 @@
     <string name="pm_quadros">Ikuti frame rate film</string>
     <string name="pm_qualidade">Kualitas</string>
     <string name="pv_sem_titulo">Belum ada prakiraan</string>
+    <string name="pv_sem_lugar_titulo">TV ada di kota mana?</string>
+    <string name="pv_sem_lugar">Untuk menampilkan prakiraan, TV perlu tahu kotanya. Ini hanya dipakai untuk cuaca.</string>
+    <string name="pv_escolher_cidade">Pilih kota</string>
+    <string name="pv_cidade_dica">Nama kota</string>
+    <string name="pv_cidade_nao_achei">Kota itu tidak ditemukan. Coba kota yang lebih besar di dekatnya.</string>
     <string name="bu_voz_grupo">Bicara</string>
     <string name="bu_falar">Ucapkan yang kamu cari</string>
     <string name="bu_falar_det">Lebih cepat daripada mengetik dengan remote</string>

@@ -790,6 +790,11 @@
     <string name="pm_quadros">Beeldfrequentie van de film volgen</string>
     <string name="pm_qualidade">Kwaliteit</string>
     <string name="pv_sem_titulo">Nu geen weersverwachting</string>
+    <string name="pv_sem_lugar_titulo">In welke stad staat de tv?</string>
+    <string name="pv_sem_lugar">Om de voorspelling te tonen, moet de tv zijn stad weten. Die wordt alleen voor het weer gebruikt.</string>
+    <string name="pv_escolher_cidade">Stad kiezen</string>
+    <string name="pv_cidade_dica">Naam van de stad</string>
+    <string name="pv_cidade_nao_achei">Die stad is niet gevonden. Probeer een grotere stad in de buurt.</string>
     <string name="bu_voz_grupo">Spreken</string>
     <string name="bu_falar">Zeg wat je zoekt</string>
     <string name="bu_falar_det">Sneller dan typen met de afstandsbediening</string>

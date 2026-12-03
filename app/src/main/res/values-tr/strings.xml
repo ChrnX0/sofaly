@@ -751,6 +751,11 @@
     <string name="pm_quadros">Filmin kare hızına uy</string>
     <string name="pm_qualidade">Kalite</string>
     <string name="pv_sem_titulo">Şu an tahmin yok</string>
+    <string name="pv_sem_lugar_titulo">TV hangi şehirde?</string>
+    <string name="pv_sem_lugar">Hava tahminini göstermek için TV\'nin şehrini bilmesi gerekir. Yalnızca hava durumu için kullanılır.</string>
+    <string name="pv_escolher_cidade">Şehir seç</string>
+    <string name="pv_cidade_dica">Şehir adı</string>
+    <string name="pv_cidade_nao_achei">Bu şehir bulunamadı. Yakındaki daha büyük bir şehri deneyin.</string>
     <string name="bu_voz_grupo">Konuş</string>
     <string name="bu_falar">Ne aradığını söyle</string>
     <string name="bu_falar_det">Kumandayla yazmaktan hızlı</string>

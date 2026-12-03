@@ -790,6 +790,11 @@
     <string name="pm_quadros">Ταίριασμα με τον ρυθμό καρέ της ταινίας</string>
     <string name="pm_qualidade">Ποιότητα</string>
     <string name="pv_sem_titulo">Καμία πρόγνωση τώρα</string>
+    <string name="pv_sem_lugar_titulo">Σε ποια πόλη βρίσκεται η τηλεόραση;</string>
+    <string name="pv_sem_lugar">Για να δείξει την πρόγνωση, η τηλεόραση πρέπει να ξέρει την πόλη της. Χρησιμοποιείται μόνο για τον καιρό.</string>
+    <string name="pv_escolher_cidade">Επιλογή πόλης</string>
+    <string name="pv_cidade_dica">Όνομα πόλης</string>
+    <string name="pv_cidade_nao_achei">Η πόλη δεν βρέθηκε. Δοκίμασε μια μεγαλύτερη πόλη κοντά.</string>
     <string name="bu_voz_grupo">Μιλήστε</string>
     <string name="bu_falar">Πείτε τι ψάχνετε</string>
     <string name="bu_falar_det">Πιο γρήγορα από την πληκτρολόγηση με το τηλεχειριστήριο</string>

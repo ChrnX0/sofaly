@@ -748,6 +748,11 @@
     <string name="pm_quadros">跟随影片帧率</string>
     <string name="pm_qualidade">画质</string>
     <string name="pv_sem_titulo">暂时没有天气预报</string>
+    <string name="pv_sem_lugar_titulo">电视在哪个城市？</string>
+    <string name="pv_sem_lugar">要显示天气预报，电视需要知道所在城市。仅用于天气。</string>
+    <string name="pv_escolher_cidade">选择城市</string>
+    <string name="pv_cidade_dica">城市名称</string>
+    <string name="pv_cidade_nao_achei">找不到该城市。请试试附近较大的城市。</string>
     <string name="bu_voz_grupo">说话</string>
     <string name="bu_falar">说出你要找的内容</string>
     <string name="bu_falar_det">比用遥控器打字更快</string>

@@ -259,17 +259,52 @@ class PrevisaoActivity : Activity() {
         buscar()
     }
 
+    /**
+     * Sem lugar: um campo só, nome da cidade ou CEP ([br.paulo.tvlauncher.weather.LocalClima.definirPorTexto], a lista de
+     * cidades do APK, sem rede para o nome). Gravou = busca de novo nesta tela; não achou = o mesmo campo com o aviso.
+     */
+    private fun pedirCidade(aviso: String? = null) {
+        val campo = android.widget.EditText(this).apply {
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_CAP_WORDS
+            isSingleLine = true; hint = getString(R.string.pv_cidade_dica)   // letra e cores: CaixaTv.estilizarCampos
+        }
+        val moldura = FrameLayout(this).apply { setPaddingRelative(dp(20), dp(8), dp(20), 0); addView(campo) }
+        val janela = CaixaTv(this).setTitle(getString(R.string.pv_escolher_cidade)).setMessage(aviso).setView(moldura)
+            .setPositiveButton(android.R.string.ok) { _, _ -> gravarCidade(campo.text.toString()) }
+            .setNegativeButton(android.R.string.cancel, null).create()
+        CampoTv.enterConfirma(campo, janela)
+        janela.setOnShowListener { campo.requestFocus() }
+        janela.show()
+    }
+
+    private fun gravarCidade(texto: String) {
+        if (texto.isBlank()) return
+        val app = applicationContext
+        Fundo.rodar("previsao-cidade") {
+            val r = runCatching { br.paulo.tvlauncher.weather.LocalClima.definirPorTexto(app, texto) }.getOrElse { Result.failure(it) }
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                if (r.isSuccess) recarregar() else pedirCidade(getString(R.string.pv_cidade_nao_achei))
+            }
+        }
+    }
+
     private fun montar(d: ForecastData?, tempTopo: Int?, chovendo: Boolean) {
         palco.removeAllViews(); paginas.clear()
         if (d == null) {
             // Erro com saída (crítica de design 19/11/2026) e com o mascote no meio da tela (estudo global 20/11, ideia 6).
             // Busca de novo no lugar, sem recriar a tela (#1177: recriar contava como SCREEN_RECREATED e refazia a voz).
-            val tentar = Estilo.botao(this, getString(R.string.tentar_de_novo)).apply { setOnClickListener { recarregar() } }
-            palco.addView(Estilo.estadoVazio(this, null, getString(R.string.pv_sem_titulo), getString(R.string.pv_sem), tentar),
+            // Sem lugar (nenhuma fonte disse onde a TV está) não é falta de internet: antes dizia "Confira a internet" com a
+            // rede boa e não havia saída. Agora pede a cidade ali mesmo (Revisão na Sala, build da Play nova, 03/12/2026).
+            val semLugar = Forecast.semLugar
+            val texto = getString(if (semLugar) R.string.pv_sem_lugar else R.string.pv_sem)
+            val botao = if (semLugar) Estilo.botao(this, getString(R.string.pv_escolher_cidade)).apply { setOnClickListener { pedirCidade() } }
+                else Estilo.botao(this, getString(R.string.tentar_de_novo)).apply { setOnClickListener { recarregar() } }
+            palco.addView(Estilo.estadoVazio(this, null, getString(if (semLugar) R.string.pv_sem_lugar_titulo else R.string.pv_sem_titulo), texto, botao),
                 FrameLayout.LayoutParams(-1, -2, Gravity.CENTER_VERTICAL))
-            if (!tentar.requestFocus()) tentar.post { tentar.requestFocus() }   // na 1ª passada o botão pode ainda não estar medido
+            if (!botao.requestFocus()) botao.post { botao.requestFocus() }   // na 1ª passada o botão pode ainda não estar medido
             // Sem rede o "Bom dia" ficava mudo: a saudação e a agenda não dependem da previsão, então fala o que tem.
-            if (voz != null) falar(FalaBoletim.frase(bomDia, saudacao(), null, agendaHoje, getString(R.string.pv_sem)))
+            if (voz != null) falar(FalaBoletim.frase(bomDia, saudacao(), null, agendaHoje, texto))
             return
         }
         val agoraMin = minutos(d.agoraTexto)

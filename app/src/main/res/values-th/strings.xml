@@ -790,6 +790,11 @@
     <string name="pm_quadros">ปรับให้ตรงกับเฟรมเรตของภาพยนตร์</string>
     <string name="pm_qualidade">คุณภาพ</string>
     <string name="pv_sem_titulo">ไม่มีพยากรณ์อากาศในตอนนี้</string>
+    <string name="pv_sem_lugar_titulo">ทีวีอยู่ในเมืองไหน</string>
+    <string name="pv_sem_lugar">ทีวีต้องรู้เมืองของตัวเองเพื่อแสดงพยากรณ์อากาศ ใช้สำหรับสภาพอากาศเท่านั้น</string>
+    <string name="pv_escolher_cidade">เลือกเมือง</string>
+    <string name="pv_cidade_dica">ชื่อเมือง</string>
+    <string name="pv_cidade_nao_achei">ไม่พบเมืองนี้ ลองเมืองที่ใหญ่กว่าในบริเวณใกล้เคียง</string>
     <string name="bu_voz_grupo">พูด</string>
     <string name="bu_falar">พูดสิ่งที่คุณกำลังค้นหา</string>
     <string name="bu_falar_det">เร็วกว่าพิมพ์ด้วยรีโมต</string>

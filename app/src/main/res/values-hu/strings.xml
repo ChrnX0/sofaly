@@ -790,6 +790,11 @@
     <string name="pm_quadros">Igazítás a film képkockasebességéhez</string>
     <string name="pm_qualidade">Minőség</string>
     <string name="pv_sem_titulo">Most nincs előrejelzés</string>
+    <string name="pv_sem_lugar_titulo">Melyik városban van a tévé?</string>
+    <string name="pv_sem_lugar">Az előrejelzéshez a tévének ismernie kell a városát. Csak az időjáráshoz használja.</string>
+    <string name="pv_escolher_cidade">Város kiválasztása</string>
+    <string name="pv_cidade_dica">Város neve</string>
+    <string name="pv_cidade_nao_achei">Ez a város nem található. Próbálj egy közeli nagyobb várost.</string>
     <string name="bu_voz_grupo">Beszéljen</string>
     <string name="bu_falar">Mondja ki, mit keres</string>
     <string name="bu_falar_det">Gyorsabb, mint a távirányítóval gépelni</string>

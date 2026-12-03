@@ -790,6 +790,11 @@
     <string name="pm_quadros">Khớp tốc độ khung hình của phim</string>
     <string name="pm_qualidade">Chất lượng</string>
     <string name="pv_sem_titulo">Hiện chưa có dự báo</string>
+    <string name="pv_sem_lugar_titulo">TV đang ở thành phố nào?</string>
+    <string name="pv_sem_lugar">Để hiện dự báo, TV cần biết thành phố của mình. Thông tin này chỉ dùng cho thời tiết.</string>
+    <string name="pv_escolher_cidade">Chọn thành phố</string>
+    <string name="pv_cidade_dica">Tên thành phố</string>
+    <string name="pv_cidade_nao_achei">Không tìm thấy thành phố này. Hãy thử một thành phố lớn hơn gần đó.</string>
     <string name="bu_voz_grupo">Nói</string>
     <string name="bu_falar">Nói điều bạn đang tìm</string>
     <string name="bu_falar_det">Nhanh hơn gõ bằng điều khiển</string>

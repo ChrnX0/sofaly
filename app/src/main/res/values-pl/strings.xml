@@ -757,6 +757,11 @@
     <string name="pm_quadros">Klatki jak w filmie</string>
     <string name="pm_qualidade">Jakość</string>
     <string name="pv_sem_titulo">Brak prognozy w tej chwili</string>
+    <string name="pv_sem_lugar_titulo">W jakim mieście jest telewizor?</string>
+    <string name="pv_sem_lugar">Aby pokazać prognozę, telewizor musi znać swoje miasto. Służy ono tylko do pogody.</string>
+    <string name="pv_escolher_cidade">Wybierz miasto</string>
+    <string name="pv_cidade_dica">Nazwa miasta</string>
+    <string name="pv_cidade_nao_achei">Nie znaleziono tego miasta. Spróbuj większego miasta w pobliżu.</string>
     <string name="bu_voz_grupo">Mów</string>
     <string name="bu_falar">Powiedz, czego szukasz</string>
     <string name="bu_falar_det">Szybciej niż pisanie pilotem</string>
