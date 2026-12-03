@@ -204,6 +204,7 @@
     <string name="pv_voz_amanha">Domani, %1$s, massima di %2$d e minima di %3$d</string>
     <string name="pv_voz_amanha_chuva">, %1$d per cento di probabilità di pioggia</string>
     <string name="pv_sem">Nessuna previsione ora (niente internet o fonte non disponibile).</string>
+    <string name="pv_sem_local">Nessuna posizione impostata, quindi niente previsioni. Aggiungi il tuo indirizzo in Impostazioni, sotto Meteo.</string>
     <string name="pv_max_min">max %1$d°   min %2$d°   ·   percepita %3$d°</string>
     <string name="pv_24h">Prossime 24 ore</string>
     <string name="pv_agora">Adesso</string>

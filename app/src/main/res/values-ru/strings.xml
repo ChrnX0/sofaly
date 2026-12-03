@@ -204,6 +204,7 @@
     <string name="pv_voz_amanha">Завтра, %1$s, максимум %2$d, минимум %3$d</string>
     <string name="pv_voz_amanha_chuva">, вероятность дождя %1$d процентов</string>
     <string name="pv_sem">Прогноза сейчас нет (нет интернета или источник недоступен).</string>
+    <string name="pv_sem_local">Местоположение пока не задано, поэтому прогноза нет. Укажите адрес в Настройках, в разделе «Погода».</string>
     <string name="pv_max_min">макс %1$d°   мин %2$d°   ·   ощущается %3$d°</string>
     <string name="pv_24h">Следующие 24 часа</string>
     <string name="pv_agora">Сейчас</string>

@@ -204,6 +204,7 @@
     <string name="pv_voz_amanha">غدًا، %1$s، العظمى %2$d والصغرى %3$d</string>
     <string name="pv_voz_amanha_chuva">، احتمال مطر %1$d بالمئة</string>
     <string name="pv_sem">لا توجد توقعات الآن (لا إنترنت أو المصدر متوقف).</string>
+    <string name="pv_sem_local">لا يوجد موقع بعد، لذلك لا توجد توقعات. أضف عنوانك في الإعدادات ضمن الطقس.</string>
     <string name="pv_max_min">العظمى %1$d°   الصغرى %2$d°   ·   المحسوسة %3$d°</string>
     <string name="pv_24h">الـ24 ساعة القادمة</string>
     <string name="pv_agora">الآن</string>

@@ -239,6 +239,7 @@
     <string name="pv_voz_amanha">Αύριο, %1$s, μέγιστη %2$d και ελάχιστη %3$d</string>
     <string name="pv_voz_amanha_chuva">, %1$d τοις εκατό πιθανότητα βροχής</string>
     <string name="pv_sem">Δεν ήταν δυνατή η λήψη της πρόγνωσης τώρα. Ελέγξτε το internet και δοκιμάστε ξανά.</string>
+    <string name="pv_sem_local">Δεν υπάρχει ακόμη τοποθεσία, οπότε δεν υπάρχει πρόγνωση. Προσθέστε τη διεύθυνσή σας στις Ρυθμίσεις, στην ενότητα Καιρός.</string>
     <string name="pv_max_min">μέγ. %1$d°   ελάχ. %2$d°   ·   αίσθηση %3$d°</string>
     <string name="pv_24h">Επόμενες 24 ώρες</string>
     <string name="pv_agora">Τώρα</string>

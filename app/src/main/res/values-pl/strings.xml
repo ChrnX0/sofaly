@@ -204,6 +204,7 @@
     <string name="pv_voz_amanha">Jutro, %1$s, maksymalnie %2$d, minimalnie %3$d</string>
     <string name="pv_voz_amanha_chuva">, szansa na deszcz %1$d procent</string>
     <string name="pv_sem">Brak prognozy (brak internetu lub źródło niedostępne).</string>
+    <string name="pv_sem_local">Brak lokalizacji, więc nie ma prognozy. Dodaj adres w Ustawieniach, w sekcji Pogoda.</string>
     <string name="pv_max_min">maks. %1$d°   min. %2$d°   ·   odczuwalna %3$d°</string>
     <string name="pv_24h">Najbliższe 24 godziny</string>
     <string name="pv_agora">Teraz</string>

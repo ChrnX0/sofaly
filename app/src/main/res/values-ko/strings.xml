@@ -204,6 +204,7 @@
     <string name="pv_voz_amanha">내일 %1$s, 최고 %2$d도, 최저 %3$d도</string>
     <string name="pv_voz_amanha_chuva">, 비 올 확률 %1$d퍼센트</string>
     <string name="pv_sem">지금은 예보 없음(인터넷 없음 또는 소스 장애).</string>
+    <string name="pv_sem_local">아직 위치가 설정되지 않아 예보를 표시할 수 없습니다. 설정의 날씨에서 주소를 추가하세요.</string>
     <string name="pv_max_min">최고 %1$d°   최저 %2$d°   ·   체감 %3$d°</string>
     <string name="pv_24h">앞으로 24시간</string>
     <string name="pv_agora">지금</string>

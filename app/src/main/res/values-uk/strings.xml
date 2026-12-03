@@ -239,6 +239,7 @@
     <string name="pv_voz_amanha">Завтра, %1$s, максимум %2$d і мінімум %3$d</string>
     <string name="pv_voz_amanha_chuva">, імовірність дощу %1$d відсотків</string>
     <string name="pv_sem">Зараз не вдалося отримати прогноз. Перевірте інтернет і спробуйте ще раз.</string>
+    <string name="pv_sem_local">Місцезнаходження ще не задано, тому прогнозу немає. Додайте адресу в Налаштуваннях, у розділі «Погода».</string>
     <string name="pv_max_min">макс. %1$d°   мін. %2$d°   ·   відчувається як %3$d°</string>
     <string name="pv_24h">Наступні 24 години</string>
     <string name="pv_agora">Зараз</string>

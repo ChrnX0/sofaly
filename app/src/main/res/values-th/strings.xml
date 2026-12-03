@@ -239,6 +239,7 @@
     <string name="pv_voz_amanha">พรุ่งนี้ %1$s สูงสุด %2$d ต่ำสุด %3$d</string>
     <string name="pv_voz_amanha_chuva">, มีโอกาสฝนตก %1$d เปอร์เซ็นต์</string>
     <string name="pv_sem">ดึงพยากรณ์อากาศไม่ได้ในตอนนี้ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง</string>
+    <string name="pv_sem_local">ยังไม่ได้ตั้งตำแหน่ง จึงไม่มีพยากรณ์อากาศ เพิ่มที่อยู่ของคุณได้ในการตั้งค่า ในส่วนสภาพอากาศ</string>
     <string name="pv_max_min">สูงสุด %1$d°   ต่ำสุด %2$d°   ·   รู้สึกเหมือน %3$d°</string>
     <string name="pv_24h">24 ชั่วโมงข้างหน้า</string>
     <string name="pv_agora">ตอนนี้</string>

@@ -204,6 +204,7 @@
     <string name="pv_voz_amanha">कल, %1$s, अधिकतम %2$d और न्यूनतम %3$d</string>
     <string name="pv_voz_amanha_chuva">, बारिश की संभावना %1$d प्रतिशत</string>
     <string name="pv_sem">अभी पूर्वानुमान नहीं (इंटरनेट नहीं या स्रोत बंद)।</string>
+    <string name="pv_sem_local">अभी कोई स्थान नहीं है, इसलिए पूर्वानुमान नहीं है। सेटिंग्स में मौसम के अंतर्गत अपना पता जोड़ें।</string>
     <string name="pv_max_min">अधिकतम %1$d°   न्यूनतम %2$d°   ·   महसूस %3$d°</string>
     <string name="pv_24h">अगले 24 घंटे</string>
     <string name="pv_agora">अभी</string>

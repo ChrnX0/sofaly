@@ -239,6 +239,7 @@
     <string name="pv_voz_amanha">I morgen, %1$s, en høyeste temperatur på %2$d og en laveste på %3$d</string>
     <string name="pv_voz_amanha_chuva">, %1$d prosent sjanse for regn</string>
     <string name="pv_sem">Fikk ikke hentet værmeldingen akkurat nå. Sjekk internettet og prøv igjen.</string>
+    <string name="pv_sem_local">Ingen posisjon ennå, så det finnes ingen værmelding. Legg til adressen din i Innstillinger, under Vær.</string>
     <string name="pv_max_min">maks %1$d°   min %2$d°   ·   føles som %3$d°</string>
     <string name="pv_24h">Neste 24 timer</string>
     <string name="pv_agora">Nå</string>

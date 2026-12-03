@@ -239,6 +239,7 @@
     <string name="pv_voz_amanha">Tomorrow, %1$s, a high of %2$d and a low of %3$d</string>
     <string name="pv_voz_amanha_chuva">, a %1$d percent chance of rain</string>
     <string name="pv_sem">Couldn\'t get the forecast right now. Check the internet and try again.</string>
+    <string name="pv_sem_local">No location yet, so there\'s no forecast. Add your address in Settings, under Weather.</string>
     <string name="pv_max_min">high %1$d°   low %2$d°   ·   feels like %3$d°</string>
     <string name="pv_24h">Next 24 hours</string>
     <string name="pv_agora">Now</string>

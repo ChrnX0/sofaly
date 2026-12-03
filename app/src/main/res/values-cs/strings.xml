@@ -239,6 +239,7 @@
     <string name="pv_voz_amanha">Zítra, %1$s, maximum %2$d a minimum %3$d</string>
     <string name="pv_voz_amanha_chuva">, %1$d procentní pravděpodobnost deště</string>
     <string name="pv_sem">Předpověď se teď nepodařilo získat. Zkontrolujte internet a zkuste to znovu.</string>
+    <string name="pv_sem_local">Zatím není nastavena poloha, takže není předpověď. Zadejte adresu v Nastavení, v části Počasí.</string>
     <string name="pv_max_min">max %1$d°   min %2$d°   ·   pocitově %3$d°</string>
     <string name="pv_24h">Příštích 24 hodin</string>
     <string name="pv_agora">Nyní</string>

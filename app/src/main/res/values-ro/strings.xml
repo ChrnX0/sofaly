@@ -239,6 +239,7 @@
     <string name="pv_voz_amanha">Mâine, %1$s, maxima de %2$d și minima de %3$d</string>
     <string name="pv_voz_amanha_chuva">, %1$d la sută șanse de ploaie</string>
     <string name="pv_sem">Nu am putut obține prognoza acum. Verificați internetul și încercați din nou.</string>
+    <string name="pv_sem_local">Nu există încă o locație, deci nu există prognoză. Adaugă adresa ta în Setări, la Vreme.</string>
     <string name="pv_max_min">max. %1$d°   min. %2$d°   ·   resimțit %3$d°</string>
     <string name="pv_24h">Următoarele 24 de ore</string>
     <string name="pv_agora">Acum</string>

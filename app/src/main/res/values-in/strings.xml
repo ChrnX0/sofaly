@@ -204,6 +204,7 @@
     <string name="pv_voz_amanha">Besok, %1$s, tertinggi %2$d dan terendah %3$d</string>
     <string name="pv_voz_amanha_chuva">, peluang hujan %1$d persen</string>
     <string name="pv_sem">Tidak ada prakiraan saat ini (tanpa internet atau sumber mati).</string>
+    <string name="pv_sem_local">Lokasi belum diatur, jadi belum ada prakiraan. Tambahkan alamat Anda di Pengaturan, bagian Cuaca.</string>
     <string name="pv_max_min">tertinggi %1$d°   terendah %2$d°   ·   terasa %3$d°</string>
     <string name="pv_24h">24 jam ke depan</string>
     <string name="pv_agora">Sekarang</string>

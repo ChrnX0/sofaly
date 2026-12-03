@@ -239,6 +239,7 @@
     <string name="pv_voz_amanha">Huomenna, %1$s, ylin %2$d ja alin %3$d</string>
     <string name="pv_voz_amanha_chuva">, sateen todennäköisyys %1$d prosenttia</string>
     <string name="pv_sem">Sääennustetta ei saatu juuri nyt. Tarkista internet ja yritä uudelleen.</string>
+    <string name="pv_sem_local">Sijaintia ei ole vielä asetettu, joten ennustetta ei ole. Lisää osoitteesi Asetuksissa kohdassa Sää.</string>
     <string name="pv_max_min">ylin %1$d°   alin %2$d°   ·   tuntuu kuin %3$d°</string>
     <string name="pv_24h">Seuraavat 24 tuntia</string>
     <string name="pv_agora">Nyt</string>

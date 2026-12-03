@@ -204,6 +204,7 @@
     <string name="pv_voz_amanha">Morgen, %1$s, höchstens %2$d und mindestens %3$d Grad</string>
     <string name="pv_voz_amanha_chuva">, %1$d Prozent Regenwahrscheinlichkeit</string>
     <string name="pv_sem">Gerade keine Vorhersage (kein Internet oder Quelle ausgefallen).</string>
+    <string name="pv_sem_local">Noch kein Standort, daher keine Vorhersage. Trage deine Adresse unter Einstellungen > Wetter ein.</string>
     <string name="pv_max_min">max. %1$d°   min. %2$d°   ·   gefühlt %3$d°</string>
     <string name="pv_24h">Nächste 24 Stunden</string>
     <string name="pv_agora">Jetzt</string>

@@ -239,6 +239,7 @@
     <string name="pv_voz_amanha">Morgen, %1$s, een maximum van %2$d en een minimum van %3$d</string>
     <string name="pv_voz_amanha_chuva">, %1$d procent kans op regen</string>
     <string name="pv_sem">Kon de weersverwachting nu niet ophalen. Controleer het internet en probeer het opnieuw.</string>
+    <string name="pv_sem_local">Nog geen locatie, dus geen voorspelling. Voeg je adres toe in Instellingen, onder Weer.</string>
     <string name="pv_max_min">max %1$d°   min %2$d°   ·   voelt als %3$d°</string>
     <string name="pv_24h">Komende 24 uur</string>
     <string name="pv_agora">Nu</string>

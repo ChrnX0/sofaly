@@ -239,6 +239,7 @@
     <string name="pv_voz_amanha">Ngày mai, %1$s, cao nhất %2$d và thấp nhất %3$d</string>
     <string name="pv_voz_amanha_chuva">, khả năng mưa %1$d phần trăm</string>
     <string name="pv_sem">Không lấy được dự báo lúc này. Hãy kiểm tra internet và thử lại.</string>
+    <string name="pv_sem_local">Chưa có vị trí nên chưa có dự báo. Hãy thêm địa chỉ của bạn trong Cài đặt, mục Thời tiết.</string>
     <string name="pv_max_min">cao %1$d°   thấp %2$d°   ·   cảm giác như %3$d°</string>
     <string name="pv_24h">24 giờ tới</string>
     <string name="pv_agora">Bây giờ</string>

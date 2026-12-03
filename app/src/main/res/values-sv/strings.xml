@@ -239,6 +239,7 @@
     <string name="pv_voz_amanha">I morgon, %1$s, högst %2$d och lägst %3$d</string>
     <string name="pv_voz_amanha_chuva">, %1$d procents risk för regn</string>
     <string name="pv_sem">Kunde inte hämta prognosen just nu. Kontrollera internet och försök igen.</string>
+    <string name="pv_sem_local">Ingen plats ännu, så det finns ingen prognos. Lägg till din adress i Inställningar, under Väder.</string>
     <string name="pv_max_min">högst %1$d°   lägst %2$d°   ·   känns som %3$d°</string>
     <string name="pv_24h">Kommande 24 timmar</string>
     <string name="pv_agora">Nu</string>

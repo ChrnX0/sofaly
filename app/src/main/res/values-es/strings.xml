@@ -204,6 +204,7 @@
     <string name="pv_voz_amanha">Mañana, %1$s, máxima de %2$d y mínima de %3$d</string>
     <string name="pv_voz_amanha_chuva">, %1$d por ciento de probabilidad de lluvia</string>
     <string name="pv_sem">Sin pronóstico ahora (sin internet o fuente caída).</string>
+    <string name="pv_sem_local">Aún no hay ubicación, así que no hay pronóstico. Añade tu dirección en Ajustes, en Clima.</string>
     <string name="pv_max_min">máx %1$d°   mín %2$d°   ·   sensación %3$d°</string>
     <string name="pv_24h">Próximas 24 horas</string>
     <string name="pv_agora">Ahora</string>

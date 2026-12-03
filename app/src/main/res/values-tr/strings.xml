@@ -204,6 +204,7 @@
     <string name="pv_voz_amanha">Yarın, %1$s, en yüksek %2$d, en düşük %3$d</string>
     <string name="pv_voz_amanha_chuva">, yüzde %1$d yağmur olasılığı</string>
     <string name="pv_sem">Şu an tahmin yok (internet yok veya kaynak kapalı).</string>
+    <string name="pv_sem_local">Henüz konum yok, bu yüzden tahmin yok. Adresinizi Ayarlar\'da Hava Durumu bölümüne ekleyin.</string>
     <string name="pv_max_min">en yüksek %1$d°   en düşük %2$d°   ·   hissedilen %3$d°</string>
     <string name="pv_24h">Önümüzdeki 24 saat</string>
     <string name="pv_agora">Şimdi</string>

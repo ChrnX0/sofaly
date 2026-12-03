@@ -239,6 +239,7 @@
     <string name="pv_voz_amanha">I morgen, %1$s, højst %2$d og lavest %3$d</string>
     <string name="pv_voz_amanha_chuva">, %1$d procents risiko for regn</string>
     <string name="pv_sem">Kunne ikke hente vejrudsigten lige nu. Tjek internettet og prøv igen.</string>
+    <string name="pv_sem_local">Ingen placering endnu, så der er ingen vejrudsigt. Tilføj din adresse i Indstillinger under Vejr.</string>
     <string name="pv_max_min">højst %1$d°   lavest %2$d°   ·   føles som %3$d°</string>
     <string name="pv_24h">De næste 24 timer</string>
     <string name="pv_agora">Nu</string>

@@ -239,6 +239,7 @@
     <string name="pv_voz_amanha">Holnap, %1$s, a legmagasabb %2$d, a legalacsonyabb %3$d fok</string>
     <string name="pv_voz_amanha_chuva">, %1$d százalék esővalószínűség</string>
     <string name="pv_sem">Most nem sikerült lekérni az előrejelzést. Ellenőrizze az internetet, és próbálja újra.</string>
+    <string name="pv_sem_local">Még nincs megadva hely, ezért nincs előrejelzés. Add meg a címedet a Beállítások > Időjárás menüben.</string>
     <string name="pv_max_min">max. %1$d°   min. %2$d°   ·   hőérzet %3$d°</string>
     <string name="pv_24h">A következő 24 óra</string>
     <string name="pv_agora">Most</string>

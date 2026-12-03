@@ -204,6 +204,7 @@
     <string name="pv_voz_amanha">明天，%1$s，最高 %2$d 度，最低 %3$d 度</string>
     <string name="pv_voz_amanha_chuva">，降雨概率百分之 %1$d</string>
     <string name="pv_sem">暂无天气预报（无网络或数据源中断）。</string>
+    <string name="pv_sem_local">尚未设置位置，因此没有天气预报。请在“设置”的“天气”中添加你的地址。</string>
     <string name="pv_max_min">最高 %1$d°   最低 %2$d°   ·   体感 %3$d°</string>
     <string name="pv_24h">未来 24 小时</string>
     <string name="pv_agora">现在</string>

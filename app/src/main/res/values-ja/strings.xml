@@ -204,6 +204,7 @@
     <string name="pv_voz_amanha">明日、%1$s は最高気温 %2$d 度、最低気温 %3$d 度</string>
     <string name="pv_voz_amanha_chuva">、降水確率 %1$d パーセント</string>
     <string name="pv_sem">現在、予報はありません（インターネットがないか、提供元が停止中）。</string>
+    <string name="pv_sem_local">場所がまだ設定されていないため、予報を表示できません。設定の「天気」で住所を追加してください。</string>
     <string name="pv_max_min">最高 %1$d°   最低 %2$d°   ·   体感 %3$d°</string>
     <string name="pv_24h">今後 24 時間</string>
     <string name="pv_agora">現在</string>
