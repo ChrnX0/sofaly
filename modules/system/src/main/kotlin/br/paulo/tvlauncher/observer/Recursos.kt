@@ -1,7 +1,6 @@
 package br.paulo.tvlauncher.observer
 
-import br.paulo.tvlauncher.BuildConfig
-import br.paulo.tvlauncher.PlayPolicy
+import br.paulo.tvlauncher.AccessibilityPage
 import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.TvOwner
 import android.Manifest
@@ -36,7 +35,7 @@ object Recursos {
     fun listar(ctx: Context): List<Recurso> {
         val dono = TvOwner.isOwner(ctx)
         return listOf(
-            Recurso("Device Owner", dono, ctx.getString(R.string.rec_do_sem), if (ShellHealth.expected(ctx) && PlayPolicy.allowed(PlayPolicy.Power.DEVICE_OWNER_TRICK, BuildConfig.PLAY)) VIRAR_DONO else null),
+            Recurso("Device Owner", dono, ctx.getString(R.string.rec_do_sem), if (ShellHealth.expected(ctx)) VIRAR_DONO else null),
             Recurso(ctx.getString(R.string.rec_agenda), tem(ctx, Manifest.permission.READ_CALENDAR), ctx.getString(R.string.rec_agenda_sem), PEDIR_PERMISSAO),
             Recurso(ctx.getString(R.string.rec_local), tem(ctx, Manifest.permission.ACCESS_FINE_LOCATION), ctx.getString(R.string.rec_local_sem), PEDIR_PERMISSAO),
             Recurso(ctx.getString(R.string.rec_contas), tem(ctx, Manifest.permission.GET_ACCOUNTS), ctx.getString(R.string.rec_contas_sem), PEDIR_PERMISSAO),
@@ -47,7 +46,7 @@ object Recursos {
             Recurso(ctx.getString(R.string.rec_seguras), tem(ctx, "android.permission.WRITE_SECURE_SETTINGS"),
                 ctx.getString(R.string.rec_seguras_sem), null),
             Recurso(ctx.getString(R.string.rec_teclas), TvAccessibility.on, ctx.getString(R.string.rec_teclas_sem),
-                Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)),
+                AccessibilityPage.intent(ctx)),   // já na linha do nosso serviço
         )
     }
 

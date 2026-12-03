@@ -76,7 +76,7 @@ class VindoDoProjectivyActivity : Activity() {
             escolherPacote()
         })
         lista.addView(linha(getString(R.string.vp_3), FundoMeuDados.arquivo(this)?.name ?: getString(R.string.vp_3_det)) { escolherFundo() })
-        lista.addView(linha(getString(R.string.vp_4), getString(R.string.vp_4_det)) { abrir(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) })
+        lista.addView(linha(getString(R.string.vp_4), getString(R.string.vp_4_det)) { abrir(AccessibilityPage.intent(this)) })
         val pronto = linha(getString(R.string.vp_pronto), getString(R.string.vp_pronto_det)) { finish() }
         lista.addView(pronto)
         setContentView(raiz)
