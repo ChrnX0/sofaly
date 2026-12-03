@@ -837,6 +837,9 @@ class ConfigLauncherActivity : Activity() {
                     v.animate().scaleX(escala).scaleY(escala).setDuration(Estilo.FOCO_MS).start()
                     if (temFoco) mostrarDica(noMenu = false)
                 }
+                // Linha de valor ("Protetor de tela, 5 min") lida pelo nome (Revisão na Sala, 03/12/2026: vinha sem texto).
+                // A linha com chave já escreve "<título>: ligado" no contentDescription, e o delegate respeita.
+                Estilo.nomePelosTextos(this)
             }
         }
 

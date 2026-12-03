@@ -370,6 +370,9 @@ class ColunaCategorias(
         if (l.novos > 0) p.novos.text = act.getString(R.string.coluna_novos, milhar(l.novos))
         p.numero.text = when { l.detalhe.isNotEmpty() -> l.detalhe; l.quantos < 0 -> ""; else -> milhar(l.quantos) }
         p.numero.setTextColor(if (l.detalhe.isNotEmpty()) papel else apagado)   // contagem é valor: sem laranja
+        // "Esportes, 304" para o leitor de tela e a automação (Revisão na Sala, 03/12/2026: a linha vinha sem texto). Direto
+        // na linha: a ListView troca o delegate das linhas pelo dela.
+        v.contentDescription = Estilo.textosAVista(v)
     }
 
     // Um Drawable por ícone e cor (as linhas são recicladas; criar um a cada desenho seria lixo à toa na TV de 2 GB).

@@ -105,6 +105,12 @@ class PlayerTvTelaTest {
             if (antes >= 0 && m < antes - 12 * 60) dia += 24 * 60; antes = m; m + dia }
         if (minutos != minutos.sorted()) problemas += "$arquivo: DEPOIS fora de ordem: $horas"
         if (horas.isEmpty()) problemas += "$arquivo: DEPOIS sem nenhum programa (o espaço não deu nem para uma linha)"
+        // Linhas de canal e de categoria com nome para o leitor de tela (Revisão na Sala, 03/12/2026: vinham sem texto).
+        val nomes = mutableListOf<String>()
+        fun descs(v: View) { v.contentDescription?.toString()?.let { nomes += it }; if (v is ViewGroup) for (i in 0 until v.childCount) descs(v.getChildAt(i)) }
+        descs(raiz)
+        if (nomes.none { it.contains("Globo SP") && it.contains("2") }) problemas += "$arquivo: a linha do canal Globo SP não tem nome para o leitor: $nomes"
+        if (nomes.none { it.startsWith("Abertos") }) problemas += "$arquivo: a linha da categoria Abertos não tem nome para o leitor: $nomes"
         assertTrue(problemas.joinToString("\n"), problemas.isEmpty())
     }
 }
