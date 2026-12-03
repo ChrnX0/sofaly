@@ -83,8 +83,13 @@ internal fun ConfigLauncherActivity.irParaSecao(aba: Int, titulo: String) {
     abasAbertas += aba   // levado a um grupo: mostra a aba inteira (o grupo pode estar depois do "Mais ajustes")
     if (aba != abaMontada) {
         abaAtual = aba
+        // Mesmo cuidado do [irPara]: o foco sai da pílula ANTES de o conteúdo ser apagado. Sem isso o Android jogava o
+        // foco no 1º item visível do menu (a 1ª aba da porta), o ouvinte dele trocava abaAtual e, 140 ms depois, a aba
+        // dele abria por cima: Casa > "Painel no navegador · Acesso remoto" voltava para a Casa (caça r31, 03/12/2026).
+        mostrarAbasDoUso()   // o menu já é o da porta do destino: o item [aba] fica visível e pode receber o foco
+        itensMenu.getOrNull(aba)?.requestFocus()
+        ui.removeCallbacks(trocarAba)
         mostrarAba(aba)
-        mostrarAbasDoUso()
         itensMenu.forEachIndexed { j, t -> pintarItemMenu(t, foco = false, escolhido = j == abaAtual) }
     }
     conteudo.post {

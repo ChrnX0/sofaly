@@ -255,6 +255,9 @@ class ConfigLauncherActivity : Activity() {
         buscaPedida?.let { termo ->
             buscaPedida = null
             mostrarBusca()
+            // Como em abrirBuscaDasPortas: o menu foi montado antes da busca e escondia o "Buscar"; sem ele à vista,
+            // ◀ e VOLTAR nos resultados não tinham para onde ir e a tela ficava presa (caça r31, 03/12/2026).
+            mostrarAbasDoUso()
             campoBusca?.apply { setText(termo); setSelection(termo.length); post { requestFocus() } }
             return
         }
@@ -481,9 +484,12 @@ class ConfigLauncherActivity : Activity() {
         conteudo.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, aba.explica).apply { setPaddingRelative(dp(8), dp(6), 0, dp(12)) })
         }
         secoesDaAba.clear()
+        // Onde começam as linhas da aba: 2 com título e explicação no conteúdo, 0 no guiado (eles vão para a coluna da
+        // esquerda). Antes era sempre 2, e no guiado as duas primeiras opções nunca recolhiam no Simples (caça r31).
+        val inicio = conteudo.childCount
         aba.montar(conteudo)
         // Modo Simples (23/11/2026): até 8 linhas e "Mais ajustes"; sem índice nem "Conversa com", que são para quem explora.
-        if (UsoTv.atual(this) == UsoTv.SIMPLES) recolherNoSimples(i, 2)
+        if (UsoTv.atual(this) == UsoTv.SIMPLES) recolherNoSimples(i, inicio)
         else { montarConversas(i); if (!painel) montarIndice() }   // no painel estreito o índice em pílulas não cabe
         // Ajuda por QR (degrau 2): no fim de cada aba, o assunto do manual dela, com o QR para ler no celular.
         AjudaQr.topicoDaAba(i)?.let { id ->
@@ -529,6 +535,9 @@ class ConfigLauncherActivity : Activity() {
     /** ◀ nas opções volta ao menu; ▶ no menu entra nas opções; ▲▼ não escapam de um lado para o outro. */
     override fun dispatchKeyEvent(e: KeyEvent): Boolean {
         if (!::conteudo.isInitialized) return super.dispatchKeyEvent(e)   // modo hóspede: ainda esperando o PIN
+        // VOLTAR segurado: só a 1ª descida conta. A repetição chegava com o foco já no menu e pulava direto para as
+        // portas (um VOLTAR subia dois níveis; caça r31, 03/12/2026).
+        if (e.keyCode == KeyEvent.KEYCODE_BACK && e.action == KeyEvent.ACTION_DOWN && e.repeatCount > 0) return true
         if (e.keyCode == KeyEvent.KEYCODE_BACK && e.action == KeyEvent.ACTION_UP && engoliuVoltar) { engoliuVoltar = false; return true }
         if (painel && e.action == KeyEvent.ACTION_DOWN) teclaNoPainel(e)?.let { return it }
         if (!painel && e.action == KeyEvent.ACTION_DOWN) {
