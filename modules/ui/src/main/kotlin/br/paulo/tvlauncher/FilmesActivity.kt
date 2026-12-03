@@ -486,6 +486,10 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
             c.estrela.visibility = if (f.chave in interesses) View.VISIBLE else View.GONE
             (c.capa as? CapaCartao)?.semente = Idioma.semMarca(f.nome)   // capa gerada quando não há pôster (ideia 8)
             PlayerLogos.carregar(this@FilmesActivity, f.capa, c.capa, lado = 360)
+            // Nome do pôster para o leitor de tela: o título (e a etiqueta, se há). O nome escrito some quando o pôster
+            // chega, e o item da grade ficava sem nome no nó (árvore de acessibilidade da Sala, 03/12/2026).
+            v.contentDescription = listOfNotNull(c.nome.text.toString(), c.etiqueta.text?.toString()?.takeIf { c.etiqueta.visibility == View.VISIBLE && it.isNotBlank() })
+                .joinToString(", ")
             return v
         }
     }

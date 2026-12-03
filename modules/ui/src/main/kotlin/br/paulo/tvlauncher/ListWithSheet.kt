@@ -125,6 +125,9 @@ class ListWithSheet(private val a: Activity, tituloTela: String, adaptador: Base
         }, LinearLayout.LayoutParams(0, -2, 1f))
         if (comValor) addView(Estilo.texto(ctx, Estilo.Papel.CORPO), LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
         background = Estilo.superficie(ctx, false)
+        // Nome no nó da linha (título, explicação, valor), lido na hora: a linha é reciclada (Assistir > Rede, Addons;
+        // árvore de acessibilidade da Sala, 03/12/2026: Plex, Jellyfin, Emby e pendrive vinham vazios).
+        Estilo.nomePelosTextos(this)
     }
 
     private fun dp(v: Int) = Estilo.dp(a, v)

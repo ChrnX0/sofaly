@@ -67,6 +67,9 @@ class CardsScreen(private val a: Activity, titulo: String, subtitulo: String? = 
             setPaddingRelative(dp(Estilo.E2 + 2), dp(Estilo.E2), dp(Estilo.E2 + 2), dp(Estilo.E2))
             background = Estilo.caixa(a)
             Estilo.focoCard(this)
+            // O nó do cartão leva o nome (título, número, alvo, estado): só com os textos nos filhos ele chegava vazio
+            // ao TalkBack e à automação (árvore de acessibilidade da Sala, 03/12/2026).
+            Estilo.nomePelosTextos(this)
         }
         l.addView(c, LinearLayout.LayoutParams(0, -1, 1f).apply { if (inLine > 0) marginStart = dp(Estilo.E2 - 4) })
         inLine++

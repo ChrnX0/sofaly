@@ -501,13 +501,22 @@ object Estilo {
         }
     }
 
-    /** Os textos à vista dentro de [v], separados por vírgula; null se há um interruptor dentro ou nenhum texto. Pura o bastante para teste. */
+    /**
+     * Os textos à vista dentro de [v], separados por vírgula; null se há um interruptor dentro ou nenhum texto. Pura o bastante para teste.
+     * Texto marcado como fora da leitura (IMPORTANT_FOR_ACCESSIBILITY_NO, um "—" decorativo) não entra; texto com descrição
+     * própria entra pela descrição (o "✓  Dentro do alvo" do Placar é lido "Dentro do alvo", sem o símbolo; caça de 03/12/2026).
+     */
     fun textosAVista(v: View): String? {
         val partes = ArrayList<String>()
         fun andar(x: View): Boolean {
             if (x.visibility != View.VISIBLE) return true
             if (x is android.widget.Checkable) return false
-            if (x is TextView) { x.text?.toString()?.replace("›", "")?.trim()?.takeIf { it.isNotEmpty() }?.let { partes += it }; return true }
+            if (x !== v && (x.importantForAccessibility == View.IMPORTANT_FOR_ACCESSIBILITY_NO ||
+                    x.importantForAccessibility == View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS)) return true
+            if (x is TextView) {
+                (x.contentDescription?.takeIf { it.isNotBlank() } ?: x.text)?.toString()?.replace("›", "")?.trim()?.takeIf { it.isNotEmpty() }?.let { partes += it }
+                return true
+            }
             if (x is ViewGroup) for (i in 0 until x.childCount) if (!andar(x.getChildAt(i))) return false
             return true
         }

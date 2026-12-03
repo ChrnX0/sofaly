@@ -62,6 +62,9 @@ internal fun ConfigLauncherActivity.blocoDePilulas(rotulo: String, itens: List<P
     val linha = WrapRow(context, dp(10), dp(10)).apply { clipChildren = false; clipToPadding = false; setPaddingRelative(dp(4), 0, dp(4), 0) }
     for ((texto, ir) in itens) linha.addView(Estilo.pilula(context).apply {
         addView(Estilo.texto(context, Estilo.Papel.CORPO, texto).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END })
+        // Nome no nó da pílula, com o rótulo do bloco ("Conversa com: Confirmações, Avançado"): só com o texto no filho o
+        // TalkBack não lia nada (árvore de acessibilidade da Sala, 03/12/2026). O "·" vira vírgula (não é lido solto).
+        contentDescription = "$rotulo: " + texto.replace(" · ", ", ")
         setOnClickListener { ir() }
         val foco = onFocusChangeListener
         setOnFocusChangeListener { v, f -> foco?.onFocusChange(v, f); if (f) mostrarDica(noMenu = false) }
