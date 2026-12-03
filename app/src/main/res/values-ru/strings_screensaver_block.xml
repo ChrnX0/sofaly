@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
+<resources>
+    <string name="ds_secao">Заставка</string>
+    <string name="ds_comecar">Включать через</string>
+    <string name="ds_comecar_det">Если столько времени не нажимать на пульт, с главного экрана исчезает всё, кроме обоев, и появляется заставка.</string>
+    <string name="ds_desligar_det">Дальше обои постепенно темнеют, пока телевизор не выключится через это время. Играющий звук считается использованием (до 3 ч); предупреждение за 60 с.</string>
+</resources>

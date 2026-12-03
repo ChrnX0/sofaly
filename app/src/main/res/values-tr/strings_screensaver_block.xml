@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
+<resources>
+    <string name="ds_secao">Ekran koruyucu</string>
+    <string name="ds_comecar">Şu süreden sonra başla</string>
+    <string name="ds_comecar_det">Bu süre boyunca kumandaya dokunulmazsa ana ekranda duvar kâğıdı dışında her şey kaybolur ve ekran koruyucu gelir.</string>
+    <string name="ds_desligar_det">Ardından duvar kâğıdı, TV bu sürede kapanana kadar kararır. Çalan ses kullanım sayılır (3 saate kadar); 60 sn önce uyarı gelir.</string>
+</resources>

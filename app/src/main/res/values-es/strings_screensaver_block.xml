@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
+<resources>
+    <string name="ds_secao">Salvapantallas</string>
+    <string name="ds_comecar">Empezar después de</string>
+    <string name="ds_comecar_det">Si nadie toca el mando durante ese tiempo, todo desaparece del inicio salvo el fondo de pantalla, y entra el salvapantallas.</string>
+    <string name="ds_desligar_det">Desde entonces el fondo se va oscureciendo hasta que la TV se apaga en ese tiempo. El sonido que se reproduce cuenta como uso (hasta 3 h); avisa 60 s antes.</string>
+</resources>
