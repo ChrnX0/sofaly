@@ -8,4 +8,7 @@
     <string name="live_via_youtube">YouTube 官方直播</string>
     <string name="live_via_direct">官方信号</string>
     <string name="live_via_youtube_app">Opens in the YouTube app</string>
+    <string name="live_country">国家/地区</string>
+    <string name="live_country_all">所有国家/地区</string>
+    <string name="live_country_intl">国际</string>
 </resources>

@@ -314,8 +314,9 @@ open class ControleShizukuReceiver : BroadcastReceiver() {
                 // lending-F1: o que mexe no dono (migração) ou passa por cima do PIN não vale pelo adb com o shell emprestado
                 // (RegrasEmprestimo.extraSoDoDono: lista fixa, chaves com PIN na direção protegida, troca de canal).
                 val o = intent.getStringExtra("o")
-                if (RegrasEmprestimo.extraSoDoDono(o, intent.getStringExtra("nome"), intent.getBooleanExtra("ligado", false),
-                        intent.getStringExtra("canal")) && !ShizukuEmbutido.adbSoDoDono(ctx)) {
+                // A mesma regra que o RegrasEmprestimoTest confere (antes a conta era repetida aqui à mão).
+                if (!RegrasEmprestimo.extraPermitido(o, ShizukuEmbutido.adbSoDoDono(ctx), intent.getStringExtra("nome"),
+                        intent.getBooleanExtra("ligado", false), intent.getStringExtra("canal"))) {
                     ServidorShizuku.anotar(ctx, "[controle] EXTRAS $o recusado: empréstimo do shell ligado")
                     resultData = "recusado: com o empréstimo do shell ligado, \"$o\" não vale pelo adb (desligue o empréstimo antes)"
                     return

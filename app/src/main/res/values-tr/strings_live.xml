@@ -8,4 +8,7 @@
     <string name="live_via_youtube">YouTube\'da resmî canlı yayın</string>
     <string name="live_via_direct">Resmî sinyal</string>
     <string name="live_via_youtube_app">Opens in the YouTube app</string>
+    <string name="live_country">Ülke</string>
+    <string name="live_country_all">Tüm ülkeler</string>
+    <string name="live_country_intl">Uluslararası</string>
 </resources>

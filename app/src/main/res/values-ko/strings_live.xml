@@ -8,4 +8,7 @@
     <string name="live_via_youtube">YouTube 공식 라이브</string>
     <string name="live_via_direct">공식 신호</string>
     <string name="live_via_youtube_app">Opens in the YouTube app</string>
+    <string name="live_country">국가</string>
+    <string name="live_country_all">모든 국가</string>
+    <string name="live_country_intl">국제</string>
 </resources>
