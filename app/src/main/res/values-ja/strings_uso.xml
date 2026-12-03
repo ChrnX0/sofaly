@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Como esta TV vai ser usada (degrau 2, 16/11/2026): UsoTv, BoasVindasActivity, Configurações > Sistema. -->
 <resources>
-    <string name="uso_titulo">このテレビの使い方</string>
+    <string name="uso_titulo">設定メニュー</string>
     <string name="uso_det">ベーシックでは技術的なタブ（ホームとオートメーション、リモートアクセス、詳細）を隠します。何もオフにはなりません。</string>
     <string name="uso_simples">ベーシック</string>
     <string name="uso_completo">フル</string>
