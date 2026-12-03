@@ -5,4 +5,5 @@
     <string name="acc_aviso_texto">Sofaly vraagt de toegankelijkheidsservice om twee dingen: de toetsaanslagen van je afstandsbediening zien, zodat HOME en lang ingedrukte toetsen Sofaly openen in plaats van de launcher van Google, en merken welke app of welk scherm opent (alleen de naam). Als je het vraagt via het thuiswebpaneel, kan de service ook een foto van het tv-scherm maken om op je telefoon te tonen. Hij leest de tekst van andere apps niet en bewaart of verstuurt je toetsaanslagen niet. Je kunt hem altijd uitzetten in de toegankelijkheidsinstellingen.</string>
     <string name="acc_aviso_sim">Ik ga akkoord</string>
     <string name="acc_aviso_nao">Nu niet</string>
+    <string name="acc_aviso_onde">Scrol in de lijst die opent omlaag naar ‘%1$s’ en zet het aan.</string>
 </resources>

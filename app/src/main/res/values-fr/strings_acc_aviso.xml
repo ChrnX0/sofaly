@@ -5,4 +5,5 @@
     <string name="acc_aviso_texto">Sofaly demande deux choses au service d\'accessibilité : voir les touches de votre télécommande, pour que HOME et les appuis longs ouvrent Sofaly au lieu du launcher de Google, et repérer quelle appli ou quel écran s\'ouvre (son nom seulement). Si vous le demandez depuis le panneau web de la maison, il peut aussi prendre une photo de l\'écran du téléviseur pour l\'afficher sur votre téléphone. Il ne lit pas le texte des autres applis et ne conserve ni n\'envoie vos appuis. Vous pouvez le désactiver à tout moment dans les réglages d\'accessibilité.</string>
     <string name="acc_aviso_sim">J\'accepte</string>
     <string name="acc_aviso_nao">Pas maintenant</string>
+    <string name="acc_aviso_onde">Dans la liste qui s’ouvre, descendez jusqu’à « %1$s » et activez-le.</string>
 </resources>

@@ -5,4 +5,5 @@
     <string name="acc_aviso_texto">Sofaly meminta layanan Aksesibilitas dua hal: melihat tombol remote yang ditekan, agar HOME dan tombol tekan lama membuka Sofaly, bukan launcher Google, serta mengetahui aplikasi atau layar apa yang terbuka (hanya namanya). Jika Anda memintanya dari panel web rumah, layanan ini juga bisa memotret layar TV untuk ditampilkan di ponsel Anda. Layanan ini tidak membaca teks aplikasi lain dan tidak menyimpan atau mengirim tombol yang Anda tekan. Anda bisa mematikannya kapan saja di pengaturan Aksesibilitas.</string>
     <string name="acc_aviso_sim">Saya setuju</string>
     <string name="acc_aviso_nao">Nanti saja</string>
+    <string name="acc_aviso_onde">Di daftar yang terbuka, gulir ke bawah ke “%1$s” lalu aktifkan.</string>
 </resources>

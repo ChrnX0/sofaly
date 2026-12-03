@@ -5,4 +5,5 @@
     <string name="acc_aviso_texto">Sofaly pide al servicio de Accesibilidad dos cosas: ver las pulsaciones de tu mando, para que HOME y las teclas de pulsación larga abran Sofaly en lugar del launcher de Google, y notar qué app o pantalla se abre (solo su nombre). Si lo pides desde el panel web de casa, también puede hacer una foto de la pantalla de la TV para mostrarla en tu móvil. No lee el texto de otras apps y no guarda ni envía tus pulsaciones. Puedes desactivarlo cuando quieras en los ajustes de Accesibilidad.</string>
     <string name="acc_aviso_sim">Acepto</string>
     <string name="acc_aviso_nao">Ahora no</string>
+    <string name="acc_aviso_onde">En la lista que se abre, baja hasta “%1$s” y actívalo.</string>
 </resources>

@@ -5,4 +5,5 @@
     <string name="acc_aviso_texto">Sofaly pyytää esteettömyyspalvelulta kahta asiaa: näkemään kaukosäätimen painallukset, jotta HOME ja pitkät painallukset avaavat Sofalyn Googlen käynnistimen sijaan, sekä huomaamaan, mikä sovellus tai näkymä avautuu (vain nimi). Jos pyydät sitä kodin verkkopaneelista, se voi myös ottaa kuvan tv:n näytöstä ja näyttää sen puhelimellasi. Se ei lue muiden sovellusten tekstiä eikä tallenna tai lähetä painalluksiasi. Voit sammuttaa sen milloin tahansa esteettömyysasetuksista.</string>
     <string name="acc_aviso_sim">Hyväksyn</string>
     <string name="acc_aviso_nao">Ei nyt</string>
+    <string name="acc_aviso_onde">Siirry avautuvassa luettelossa kohtaan ”%1$s” ja ota se käyttöön.</string>
 </resources>

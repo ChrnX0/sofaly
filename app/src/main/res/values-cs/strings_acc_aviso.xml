@@ -5,4 +5,5 @@
     <string name="acc_aviso_texto">Sofaly žádá službu usnadnění o dvě věci: vidět stisky tlačítek dálkového ovladače, aby HOME a dlouhé stisky otevíraly Sofaly místo launcheru Google, a všimnout si, která aplikace nebo obrazovka se otevřela (jen název). Pokud o to požádáte z domácího webového panelu, může také vyfotit obrazovku televize a ukázat ji na telefonu. Nečte text jiných aplikací a vaše stisky neukládá ani neposílá. Můžete ji kdykoli vypnout v nastavení usnadnění.</string>
     <string name="acc_aviso_sim">Souhlasím</string>
     <string name="acc_aviso_nao">Teď ne</string>
+    <string name="acc_aviso_onde">V seznamu, který se otevře, sjeďte dolů na „%1$s“ a zapněte to.</string>
 </resources>

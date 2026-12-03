@@ -5,4 +5,5 @@
     <string name="acc_aviso_texto">Sofaly asks the Accessibility service for two things: to see the key presses of your remote, so HOME and long-press keys open Sofaly instead of Google\'s launcher, and to notice which app or screen opens (its name only). If you ask from the home web panel, it can also take a picture of the TV screen to show on your phone. It does not read the text of other apps, and it does not store or send your key presses. You can turn it off at any time in Accessibility settings.</string>
     <string name="acc_aviso_sim">I agree</string>
     <string name="acc_aviso_nao">Not now</string>
+    <string name="acc_aviso_onde">In the list that opens, scroll down to “%1$s” and turn it on.</string>
 </resources>

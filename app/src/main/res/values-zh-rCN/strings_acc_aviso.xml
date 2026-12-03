@@ -5,4 +5,5 @@
     <string name="acc_aviso_texto">Sofaly 向无障碍服务请求两件事：查看遥控器的按键，使 HOME 键和长按键打开 Sofaly 而不是 Google 启动器；以及知道打开了哪个应用或界面（仅名称）。如果你在家庭网页面板中提出要求，它还可以拍下电视屏幕并显示在你的手机上。它不会读取其他应用的文字，也不会保存或发送你按下的按键。你可以随时在无障碍设置中关闭它。</string>
     <string name="acc_aviso_sim">我同意</string>
     <string name="acc_aviso_nao">暂不</string>
+    <string name="acc_aviso_onde">在打开的列表中，向下找到“%1$s”并打开。</string>
 </resources>
