@@ -142,7 +142,9 @@ class HomeDimmer(
         // quadro por tique.
         veu?.let { v -> if (primeira) v.animate().alpha(alvo).setDuration(FADE_MS).start() else { v.animate().cancel(); v.alpha = alvo } }
         hora?.let { h ->
-            val ah = HomeDimRule.relogio(p, inicio, rampa)
+            // A ilha fica inteira até a TV desligar: quem esmaece é o papel de parede (Paulo, 03/12/2026). O relógio do
+            // canto (Clássico) apaga junto, como antes.
+            val ah = if (soltarIlha != null) 1f else HomeDimRule.relogio(p, inicio, rampa)
             if (primeira) h.animate().alpha(ah).setDuration(FADE_MS).start() else { h.animate().cancel(); h.alpha = ah }
             val (x, y) = HomeDimRule.shift(p, inicio)
             h.translationX = (x * passo).toFloat(); h.translationY = (y * passo).toFloat()
