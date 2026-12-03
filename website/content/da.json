@@ -307,7 +307,7 @@
     ],
     "now-playing": [
       "Spiller nu",
-      "En pille øverst med omslag og titel på det, der spiller. OK sætter på pause eller fortsætter, hold OK nede for at åbne appen.",
+      "Øen øverst viser omslag og titel på det, der spiller. OK sætter på pause eller fortsætter, hold OK nede for at åbne appen.",
       "Slå det til under Startskærm › Flere muligheder."
     ],
     "themes": [
@@ -328,17 +328,17 @@
     "card-countdown": [
       "Nedtælling",
       "Hvor mange dage der er tilbage til den dato, du vælger, eller til den næste helligdag.",
-      "I pillen øverst på skærmen. Indstillinger › Udseende."
+      "I øen øverst på skærmen. Indstillinger › Udseende."
     ],
     "card-reminder": [
       "Påmindelse for hjemmet",
       "En note, der kommer igen på de ugedage, du vælger: genbrugsdag, medicin, en undervisningstime.",
-      "I pillen øverst på skærmen. Indstillinger › Udseende."
+      "I øen øverst på skærmen. Indstillinger › Udseende."
     ],
     "card-status": [
       "Din tjenestes status",
       "Tv'et tjekker en adresse, du giver det, og viser, om den kører: hjemmeserveren, butikkens hjemmeside.",
-      "I pillen øverst på skærmen. Indstillinger › Udseende."
+      "I øen øverst på skærmen. Indstillinger › Udseende."
     ],
     "card-rates": [
       "Dagens kurser",

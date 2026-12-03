@@ -307,7 +307,7 @@
     ],
     "now-playing": [
       "Đang phát",
-      "Một ô nhỏ ở trên cùng với ảnh bìa và tên của nội dung đang phát. OK để tạm dừng hoặc tiếp tục, giữ OK để mở ứng dụng.",
+      "Đảo ở trên cùng hiện ảnh bìa và tên của nội dung đang phát. OK để tạm dừng hoặc tiếp tục, giữ OK để mở ứng dụng.",
       "Bật trong Màn hình chính › Thêm tùy chọn."
     ],
     "themes": [
@@ -328,17 +328,17 @@
     "card-countdown": [
       "Đếm ngược",
       "Còn bao nhiêu ngày đến ngày bạn chọn, hoặc đến ngày lễ tiếp theo.",
-      "Trong ô nhỏ ở đầu màn hình. Cài đặt › Giao diện."
+      "Trong đảo ở đầu màn hình. Cài đặt › Giao diện."
     ],
     "card-reminder": [
       "Lời nhắc việc nhà",
       "Một ghi chú lặp lại vào các ngày trong tuần bạn chọn: ngày đổ rác tái chế, uống thuốc, một lớp học.",
-      "Trong ô nhỏ ở đầu màn hình. Cài đặt › Giao diện."
+      "Trong đảo ở đầu màn hình. Cài đặt › Giao diện."
     ],
     "card-status": [
       "Trạng thái dịch vụ của bạn",
       "TV kiểm tra một địa chỉ bạn cung cấp và cho biết nó có hoạt động không: máy chủ tại nhà, trang web của cửa hàng.",
-      "Trong ô nhỏ ở đầu màn hình. Cài đặt › Giao diện."
+      "Trong đảo ở đầu màn hình. Cài đặt › Giao diện."
     ],
     "card-rates": [
       "Tỷ giá hôm nay",

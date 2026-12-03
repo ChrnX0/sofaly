@@ -307,7 +307,7 @@
     ],
     "now-playing": [
       "Şimdi çalıyor",
-      "Üstte çalan şeyin kapağı ve adıyla bir hap. OK duraklatır veya sürdürür, OK'u basılı tutmak uygulamayı açar.",
+      "Üstteki ada, çalan şeyin kapağını ve adını gösterir. OK duraklatır veya sürdürür, OK'u basılı tutmak uygulamayı açar.",
       "Ana ekran › Diğer seçenekler'den açın."
     ],
     "themes": [
@@ -328,17 +328,17 @@
     "card-countdown": [
       "Geri sayım",
       "Seçtiğiniz tarihe ya da bir sonraki tatile kaç gün kaldığı.",
-      "Ekranın üstündeki hapta. Ayarlar › Görünüm."
+      "Ekranın üstündeki adada. Ayarlar › Görünüm."
     ],
     "card-reminder": [
       "Ev hatırlatıcısı",
       "Seçtiğiniz hafta günlerinde geri gelen bir not: geri dönüşüm günü, ilaç, ders.",
-      "Ekranın üstündeki hapta. Ayarlar › Görünüm."
+      "Ekranın üstündeki adada. Ayarlar › Görünüm."
     ],
     "card-status": [
       "Hizmetinizin durumu",
       "Televizyon verdiğiniz bir adresi dener ve açık olup olmadığını gösterir: ev sunucusu, mağazanın sitesi.",
-      "Ekranın üstündeki hapta. Ayarlar › Görünüm."
+      "Ekranın üstündeki adada. Ayarlar › Görünüm."
     ],
     "card-rates": [
       "Günün kurları",

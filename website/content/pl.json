@@ -307,7 +307,7 @@
     ],
     "now-playing": [
       "Teraz gra",
-      "Pigułka u góry z okładką i tytułem tego, co gra. OK pauzuje lub wznawia, przytrzymanie OK otwiera aplikację.",
+      "Wyspa u góry pokazuje okładkę i tytuł tego, co gra. OK pauzuje lub wznawia, przytrzymanie OK otwiera aplikację.",
       "Włącz w Ekran główny › Więcej opcji."
     ],
     "themes": [
@@ -328,17 +328,17 @@
     "card-countdown": [
       "Odliczanie",
       "Ile dni zostało do wybranej daty albo do najbliższego święta.",
-      "W pigułce u góry ekranu. Ustawienia › Wygląd."
+      "Na wyspie u góry ekranu. Ustawienia › Wygląd."
     ],
     "card-reminder": [
       "Domowe przypomnienie",
       "Notatka, która wraca w wybrane dni tygodnia: dzień segregacji, lek, zajęcia.",
-      "W pigułce u góry ekranu. Ustawienia › Wygląd."
+      "Na wyspie u góry ekranu. Ustawienia › Wygląd."
     ],
     "card-status": [
       "Stan Twojej usługi",
       "Telewizor sprawdza wskazany adres i pokazuje, czy działa: domowy serwer, strona sklepu.",
-      "W pigułce u góry ekranu. Ustawienia › Wygląd."
+      "Na wyspie u góry ekranu. Ustawienia › Wygląd."
     ],
     "card-rates": [
       "Kursy dnia",

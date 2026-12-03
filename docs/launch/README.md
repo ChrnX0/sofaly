@@ -148,18 +148,18 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 - **Google keeps working.** The Google Assistant, Gemini, search and your Google account work as before. Sofaly changes the home screen, not your TV. <sub>Use the microphone button as always.</sub>
 - **Quick panel.** Wi-Fi, Bluetooth, sleep timer, sound output, alarm, profiles, notifications and the shopping list, from any app. <sub>Hold BACK.</sub>
 - **Your remote, your rules.** HOME always comes back to Sofaly. Holding BACK opens the quick panel, holding HOME opens the House, and holding OK on an app opens its menu. <sub>A key tester shows every button the TV receives.</sub>
-- **Now playing.** A pill at the top with the cover and title of what's playing. OK pauses or resumes, holding OK opens the app. <sub>Turn it on in Home screen › More options.</sub>
+- **Now playing.** The island at the top shows the cover and title of what's playing. OK pauses or resumes, holding OK opens the app. <sub>Turn it on in Home screen › More options.</sub>
 - **Themes and backgrounds.** Dark, with the art of what's in focus. Gallery, with a painting from The Met every day. Sky, with satellite and map. Or a background of your own, photo or video. Plugin backgrounds work too, like the aerial footage from Overflight. <sub>Dark, Gallery and Sky in Basic; the others in Pro.</sub>
 - **Icons you like.** Use an icon pack from Play or change a single app's icon, one by one. <sub>Hold OK on the app › Change icon.</sub>
 - **Animations that fit your TV.** Strong TVs animate everything; simpler ones animate only what you picked and slow down by themselves when frames drop. <sub>Settings › Appearance.</sub>
 - **Moon phase.** Tonight's moon and how much of it is lit, worked out on the TV itself, with no internet. <sub>In the forecast, on the screensaver and on the weather icon at night. Settings › Appearance.</sub>
-- **Countdown.** How many days are left until the date you pick, or until the next holiday. <sub>In the pill at the top of the screen. Settings › Appearance.</sub>
-- **House reminder.** A note that comes back on the weekdays you choose: recycling day, medicine, a class. <sub>In the pill at the top of the screen. Settings › Appearance.</sub>
-- **Your service's status.** The TV checks an address you give it and shows whether it's up: the home server, the shop's website. <sub>In the pill at the top of the screen. Settings › Appearance.</sub>
+- **Countdown.** How many days are left until the date you pick, or until the next holiday. <sub>In the island at the top of the screen. Settings › Appearance.</sub>
+- **House reminder.** A note that comes back on the weekdays you choose: recycling day, medicine, a class. <sub>In the island at the top of the screen. Settings › Appearance.</sub>
+- **Your service's status.** The TV checks an address you give it and shows whether it's up: the home server, the shop's website. <sub>In the island at the top of the screen. Settings › Appearance.</sub>
 - **Today's rates.** Currencies, bitcoin and ether at today's value, from open official sources. <sub>Next to the weather, in the top bar. Settings › Appearance.</sub>
 - **Your team's next match.** When and against whom your team plays next, on a card on the home screen. <sub>On the home screen. Settings › Appearance.</sub>
 - **Cards from other apps.** Besides Sofaly's own cards, partner apps put theirs on the home screen: the delivery order, the bus, the notice from the building. <sub>Cards show at the end of Watch.</sub>
-- **The Island at the top of the screen.** Notices take turns in a pill at the top: no internet, reminder, calendar and alarm. What matters grows for 5 seconds with “▲ to open”, the Home doorbell shows up right away and, when you turn on the TV, a summary of what happened appears. <sub>Home screen, at the top.</sub>
+- **The Island at the top of the screen.** Notices take turns in the island at the top: no internet, reminder, calendar and alarm. What matters grows for 5 seconds, the Home doorbell shows up right away and, when you turn on the TV, a summary of what happened appears. <sub>Home screen, at the top.</sub>
 - **The right suggestion at the right time.** No artificial intelligence: from the week's use, the TV suggests what makes sense at that hour. <sub>Home screen.</sub>
 
 </details>

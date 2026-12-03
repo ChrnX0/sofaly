@@ -307,7 +307,7 @@
     ],
     "now-playing": [
       "Právě hraje",
-      "Pilulka nahoře s obalem a názvem toho, co hraje. OK pozastaví nebo obnoví přehrávání, podržení OK otevře aplikaci.",
+      "Ostrov nahoře ukazuje obal a název toho, co hraje. OK pozastaví nebo obnoví přehrávání, podržení OK otevře aplikaci.",
       "Zapněte v Domovská obrazovka › Další možnosti."
     ],
     "themes": [
@@ -328,17 +328,17 @@
     "card-countdown": [
       "Odpočet",
       "Kolik dní zbývá do zvoleného data nebo do dalšího svátku.",
-      "V pilulce nahoře na obrazovce. Nastavení › Vzhled."
+      "V ostrově nahoře na obrazovce. Nastavení › Vzhled."
     ],
     "card-reminder": [
       "Domácí připomínka",
       "Poznámka, která se vrací ve vybrané dny v týdnu: den svozu tříděného odpadu, léky, kroužek.",
-      "V pilulce nahoře na obrazovce. Nastavení › Vzhled."
+      "V ostrově nahoře na obrazovce. Nastavení › Vzhled."
     ],
     "card-status": [
       "Stav vaší služby",
       "TV kontroluje zadanou adresu a ukazuje, jestli funguje: domácí server, web obchodu.",
-      "V pilulce nahoře na obrazovce. Nastavení › Vzhled."
+      "V ostrově nahoře na obrazovce. Nastavení › Vzhled."
     ],
     "card-rates": [
       "Dnešní kurzy",

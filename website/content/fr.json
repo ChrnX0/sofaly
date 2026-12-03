@@ -307,7 +307,7 @@
     ],
     "now-playing": [
       "En cours de lecture",
-      "Une pastille en haut avec la pochette et le titre en cours. OK met en pause ou reprend, maintenir OK ouvre l'appli.",
+      "L'îlot en haut affiche la pochette et le titre en cours. OK met en pause ou reprend, maintenir OK ouvre l'appli.",
       "Activez-la dans Accueil › Plus d'options."
     ],
     "themes": [
@@ -328,17 +328,17 @@
     "card-countdown": [
       "Compte à rebours",
       "Le nombre de jours jusqu'à la date de votre choix, ou jusqu'au prochain jour férié.",
-      "Dans la pastille en haut de l'écran. Paramètres › Apparence."
+      "Dans l'îlot en haut de l'écran. Paramètres › Apparence."
     ],
     "card-reminder": [
       "Rappel de la maison",
       "Un rappel qui revient les jours de la semaine choisis : jour du tri, médicament, cours.",
-      "Dans la pastille en haut de l'écran. Paramètres › Apparence."
+      "Dans l'îlot en haut de l'écran. Paramètres › Apparence."
     ],
     "card-status": [
       "État de votre service",
       "La TV teste une adresse que vous indiquez et montre si elle répond : le serveur de la maison, le site de la boutique.",
-      "Dans la pastille en haut de l'écran. Paramètres › Apparence."
+      "Dans l'îlot en haut de l'écran. Paramètres › Apparence."
     ],
     "card-rates": [
       "Cours du jour",

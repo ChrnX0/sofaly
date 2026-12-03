@@ -307,7 +307,7 @@
     ],
     "now-playing": [
       "Spilles nå",
-      "En pille øverst med omslag og tittel på det som spilles. OK setter på pause eller fortsetter, hold OK for å åpne appen.",
+      "Øya øverst viser omslag og tittel på det som spilles. OK setter på pause eller fortsetter, hold OK for å åpne appen.",
       "Slå det på i Startskjerm › Flere valg."
     ],
     "themes": [
@@ -328,17 +328,17 @@
     "card-countdown": [
       "Nedtelling",
       "Hvor mange dager det er igjen til datoen du velger, eller til neste helligdag.",
-      "I pillen øverst på skjermen. Innstillinger › Utseende."
+      "I øya øverst på skjermen. Innstillinger › Utseende."
     ],
     "card-reminder": [
       "Påminnelse for hjemmet",
       "En lapp som kommer igjen på ukedagene du velger: hentedag for avfall, medisin, en time.",
-      "I pillen øverst på skjermen. Innstillinger › Utseende."
+      "I øya øverst på skjermen. Innstillinger › Utseende."
     ],
     "card-status": [
       "Status for tjenesten din",
       "TV-en sjekker en adresse du gir den, og viser om den er oppe: hjemmeserveren, butikkens nettsted.",
-      "I pillen øverst på skjermen. Innstillinger › Utseende."
+      "I øya øverst på skjermen. Innstillinger › Utseende."
     ],
     "card-rates": [
       "Dagens kurser",

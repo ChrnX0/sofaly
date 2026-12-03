@@ -307,7 +307,7 @@
     ],
     "now-playing": [
       "Now playing",
-      "A pill at the top with the cover and title of what's playing. OK pauses or resumes, holding OK opens the app.",
+      "The island at the top shows the cover and title of what's playing. OK pauses or resumes, holding OK opens the app.",
       "Turn it on in Home screen › More options."
     ],
     "themes": [
@@ -328,17 +328,17 @@
     "card-countdown": [
       "Countdown",
       "How many days are left until the date you pick, or until the next holiday.",
-      "In the pill at the top of the screen. Settings › Appearance."
+      "In the island at the top of the screen. Settings › Appearance."
     ],
     "card-reminder": [
       "House reminder",
       "A note that comes back on the weekdays you choose: recycling day, medicine, a class.",
-      "In the pill at the top of the screen. Settings › Appearance."
+      "In the island at the top of the screen. Settings › Appearance."
     ],
     "card-status": [
       "Your service's status",
       "The TV checks an address you give it and shows whether it's up: the home server, the shop's website.",
-      "In the pill at the top of the screen. Settings › Appearance."
+      "In the island at the top of the screen. Settings › Appearance."
     ],
     "card-rates": [
       "Today's rates",

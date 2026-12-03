@@ -307,7 +307,7 @@
     ],
     "now-playing": [
       "Se redă acum",
-      "O pastilă sus, cu coperta și titlul a ceea ce rulează. OK pune pauză sau reia, iar ținut apăsat deschide aplicația.",
+      "Insula de sus arată coperta și titlul a ceea ce rulează. OK pune pauză sau reia, iar ținut apăsat deschide aplicația.",
       "Pornește-o în Ecran principal › Mai multe opțiuni."
     ],
     "themes": [
@@ -328,17 +328,17 @@
     "card-countdown": [
       "Numărătoare inversă",
       "Câte zile mai sunt până la data aleasă sau până la următoarea sărbătoare.",
-      "În pastila din partea de sus a ecranului. Setări › Aspect."
+      "În insula din partea de sus a ecranului. Setări › Aspect."
     ],
     "card-reminder": [
       "Memento pentru casă",
       "O notă care revine în zilele săptămânii pe care le alegi: ziua reciclării, medicamentul, un curs.",
-      "În pastila din partea de sus a ecranului. Setări › Aspect."
+      "În insula din partea de sus a ecranului. Setări › Aspect."
     ],
     "card-status": [
       "Starea serviciului tău",
       "Televizorul verifică o adresă dată de tine și arată dacă funcționează: serverul de acasă, site-ul magazinului.",
-      "În pastila din partea de sus a ecranului. Setări › Aspect."
+      "În insula din partea de sus a ecranului. Setări › Aspect."
     ],
     "card-rates": [
       "Cursurile de azi",

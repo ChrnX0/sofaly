@@ -307,7 +307,7 @@
     ],
     "now-playing": [
       "Most szól",
-      "Egy kapszula felül azzal a borítóval és címmel, ami épp szól. Az OK szüneteltet vagy folytat, az OK nyomva tartása megnyitja az alkalmazást.",
+      "A felső sziget mutatja annak borítóját és címét, ami épp szól. Az OK szüneteltet vagy folytat, az OK nyomva tartása megnyitja az alkalmazást.",
       "Kapcsolja be a Kezdőképernyő › További beállítások menüben."
     ],
     "themes": [
@@ -328,17 +328,17 @@
     "card-countdown": [
       "Visszaszámlálás",
       "Hány nap van hátra az Ön által választott dátumig vagy a következő ünnepnapig.",
-      "A képernyő tetején lévő kapszulában. Beállítások › Megjelenés."
+      "A képernyő tetején lévő szigetben. Beállítások › Megjelenés."
     ],
     "card-reminder": [
       "Otthoni emlékeztető",
       "Egy jegyzet, amely a választott napokon visszatér: szelektív hulladék napja, gyógyszer, egy óra.",
-      "A képernyő tetején lévő kapszulában. Beállítások › Megjelenés."
+      "A képernyő tetején lévő szigetben. Beállítások › Megjelenés."
     ],
     "card-status": [
       "Szolgáltatása állapota",
       "A TV ellenőriz egy megadott címet, és megmutatja, működik-e: az otthoni szerver, az üzlet weboldala.",
-      "A képernyő tetején lévő kapszulában. Beállítások › Megjelenés."
+      "A képernyő tetején lévő szigetben. Beállítások › Megjelenés."
     ],
     "card-rates": [
       "Mai árfolyamok",

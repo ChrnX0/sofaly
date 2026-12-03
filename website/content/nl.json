@@ -307,7 +307,7 @@
     ],
     "now-playing": [
       "Speelt nu",
-      "Een pil bovenaan met de hoes en titel van wat er speelt. OK pauzeert of hervat, OK ingedrukt houden opent de app.",
+      "Het eiland bovenaan toont de hoes en titel van wat er speelt. OK pauzeert of hervat, OK ingedrukt houden opent de app.",
       "Zet het aan in Startscherm › Meer opties."
     ],
     "themes": [
@@ -328,17 +328,17 @@
     "card-countdown": [
       "Aftellen",
       "Hoeveel dagen het nog is tot de datum die je kiest, of tot de volgende feestdag.",
-      "In de pil bovenaan het scherm. Instellingen › Uiterlijk."
+      "In het eiland bovenaan het scherm. Instellingen › Uiterlijk."
     ],
     "card-reminder": [
       "Huisherinnering",
       "Een notitie die terugkomt op de weekdagen die je kiest: afvaldag, medicijnen, een les.",
-      "In de pil bovenaan het scherm. Instellingen › Uiterlijk."
+      "In het eiland bovenaan het scherm. Instellingen › Uiterlijk."
     ],
     "card-status": [
       "Status van je dienst",
       "De tv controleert een adres dat je opgeeft en laat zien of het werkt: de thuisserver, de website van de winkel.",
-      "In de pil bovenaan het scherm. Instellingen › Uiterlijk."
+      "In het eiland bovenaan het scherm. Instellingen › Uiterlijk."
     ],
     "card-rates": [
       "Koersen van vandaag",

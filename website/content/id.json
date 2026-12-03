@@ -307,7 +307,7 @@
     ],
     "now-playing": [
       "Sedang diputar",
-      "Pil di atas dengan sampul dan judul yang sedang diputar. OK menjeda atau melanjutkan, menahan OK membuka aplikasinya.",
+      "Pulau di atas menampilkan sampul dan judul yang sedang diputar. OK menjeda atau melanjutkan, menahan OK membuka aplikasinya.",
       "Aktifkan di Layar utama › Opsi lainnya."
     ],
     "themes": [
@@ -328,17 +328,17 @@
     "card-countdown": [
       "Hitung mundur",
       "Berapa hari lagi menuju tanggal yang Anda pilih, atau hari libur berikutnya.",
-      "Di pil bagian atas layar. Setelan › Tampilan."
+      "Di pulau bagian atas layar. Setelan › Tampilan."
     ],
     "card-reminder": [
       "Pengingat rumah",
       "Catatan yang muncul lagi di hari yang Anda pilih: hari sampah daur ulang, obat, les.",
-      "Di pil bagian atas layar. Setelan › Tampilan."
+      "Di pulau bagian atas layar. Setelan › Tampilan."
     ],
     "card-status": [
       "Status layanan Anda",
       "TV menguji alamat yang Anda berikan dan menunjukkan apakah sedang aktif: server rumah, situs toko.",
-      "Di pil bagian atas layar. Setelan › Tampilan."
+      "Di pulau bagian atas layar. Setelan › Tampilan."
     ],
     "card-rates": [
       "Kurs hari ini",

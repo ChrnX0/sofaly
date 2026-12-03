@@ -307,7 +307,7 @@
     ],
     "now-playing": [
       "Tocando agora",
-      "Uma pílula no topo com a capa e o título do que está tocando. OK pausa ou continua, segurar OK abre o app.",
+      "A ilha, no alto da tela, mostra a capa e o título do que está tocando. OK pausa ou continua, segurar OK abre o app.",
       "Ligue em Tela inicial › Mais opções."
     ],
     "themes": [
@@ -328,17 +328,17 @@
     "card-countdown": [
       "Contagem regressiva",
       "Quantos dias faltam para a data que você escolher, ou para o próximo feriado.",
-      "Na pílula do alto da tela. Configurações › Aparência."
+      "Na ilha do alto da tela. Configurações › Aparência."
     ],
     "card-reminder": [
       "Lembrete da casa",
       "Um aviso que volta nos dias da semana que você marcar: dia do lixo reciclável, remédio, aula.",
-      "Na pílula do alto da tela. Configurações › Aparência."
+      "Na ilha do alto da tela. Configurações › Aparência."
     ],
     "card-status": [
       "Status do seu serviço",
       "A TV testa um endereço que você indicar e mostra se ele está no ar: o servidor de casa, o site da loja.",
-      "Na pílula do alto da tela. Configurações › Aparência."
+      "Na ilha do alto da tela. Configurações › Aparência."
     ],
     "card-rates": [
       "Cotação do dia",

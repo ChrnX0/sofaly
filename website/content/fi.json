@@ -307,7 +307,7 @@
     ],
     "now-playing": [
       "Nyt soi",
-      "Pilleri ylhäällä soivan sisällön kannella ja nimellä. OK keskeyttää tai jatkaa, OK:n pitäminen avaa sovelluksen.",
+      "Ylhäällä oleva saari näyttää soivan sisällön kannen ja nimen. OK keskeyttää tai jatkaa, OK:n pitäminen avaa sovelluksen.",
       "Kytke päälle kohdassa Aloitusnäyttö › Lisää vaihtoehtoja."
     ],
     "themes": [
@@ -328,17 +328,17 @@
     "card-countdown": [
       "Lähtölaskenta",
       "Kuinka monta päivää on jäljellä valitsemaasi päivään tai seuraavaan pyhään.",
-      "Pillerissä näytön yläosassa. Asetukset › Ulkoasu."
+      "Saaressa näytön yläosassa. Asetukset › Ulkoasu."
     ],
     "card-reminder": [
       "Kodin muistutus",
       "Muistiinpano, joka palaa valitsemina viikonpäivinä: kierrätyspäivä, lääke, harrastus.",
-      "Pillerissä näytön yläosassa. Asetukset › Ulkoasu."
+      "Saaressa näytön yläosassa. Asetukset › Ulkoasu."
     ],
     "card-status": [
       "Palvelusi tila",
       "TV tarkistaa antamasi osoitteen ja näyttää, onko se toiminnassa: kotipalvelin, kaupan verkkosivu.",
-      "Pillerissä näytön yläosassa. Asetukset › Ulkoasu."
+      "Saaressa näytön yläosassa. Asetukset › Ulkoasu."
     ],
     "card-rates": [
       "Päivän kurssit",

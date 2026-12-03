@@ -307,7 +307,7 @@
     ],
     "now-playing": [
       "In riproduzione",
-      "Una pillola in alto con copertina e titolo di ciò che sta suonando. OK mette in pausa o riprende, tenere premuto OK apre l'app.",
+      "L'isola in alto mostra copertina e titolo di ciò che sta suonando. OK mette in pausa o riprende, tenere premuto OK apre l'app.",
       "Attivala in Home › Altre opzioni."
     ],
     "themes": [
@@ -328,17 +328,17 @@
     "card-countdown": [
       "Conto alla rovescia",
       "Quanti giorni mancano alla data che scegli, o alla prossima festività.",
-      "Nella pillola in alto sullo schermo. Impostazioni › Aspetto."
+      "Nell'isola in alto sullo schermo. Impostazioni › Aspetto."
     ],
     "card-reminder": [
       "Promemoria di casa",
       "Un avviso che torna nei giorni della settimana che segni: giorno della plastica, medicina, lezione.",
-      "Nella pillola in alto sullo schermo. Impostazioni › Aspetto."
+      "Nell'isola in alto sullo schermo. Impostazioni › Aspetto."
     ],
     "card-status": [
       "Stato del tuo servizio",
       "La TV prova un indirizzo che indichi e mostra se è attivo: il server di casa, il sito del negozio.",
-      "Nella pillola in alto sullo schermo. Impostazioni › Aspetto."
+      "Nell'isola in alto sullo schermo. Impostazioni › Aspetto."
     ],
     "card-rates": [
       "Cambio del giorno",
