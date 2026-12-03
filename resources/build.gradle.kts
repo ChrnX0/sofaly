@@ -63,6 +63,9 @@ val campos = linkedMapOf<String, Pair<String, String>>().apply {
     // não aceita (atualizador do GitHub, instalar APK). A fonte do clima não depende mais do build (19/11/2026): é o
     // plano e a licença que escolhem, em DataSources.kt (MET Norway no Básico).
     put("PLAY", "boolean" to play.toString())
+    // Venda da Play (03/12/2026, Paulo: ainda não decidiu planos nem preços): a build da Play sai SEM venda e com tudo
+    // liberado (Planos.atual = Ultra). Para religar quando os planos estiverem decididos: `-Pplay -Pvenda`.
+    put("VENDA_PLAY", "boolean" to (play && project.hasProperty("venda")).toString())
     // Build da Play: sem TMDB (chave pessoal; uso comercial pede contrato) até haver contrato. O Simkl entra (19/11/2026)
     // só no caminho grátis que eles aceitaram: a conta da própria pessoa e o convite "Conecte sua conta"; a nota sem
     // login fica para o Pro com licença (DataSources.kt). Trakt (Standard) e OpenSubtitles (login da pessoa) ficam.

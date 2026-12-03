@@ -3,7 +3,6 @@ package br.paulo.tvlauncher.settings
 import android.app.Activity
 import android.content.Context
 import android.util.Log
-import br.paulo.tvlauncher.BuildConfig
 import com.android.billingclient.api.AcknowledgePurchaseParams
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingClientStateListener
@@ -17,7 +16,7 @@ import com.android.billingclient.api.QueryPurchasesParams
 
 /**
  * Cobrança da Play (16/11/2026, decisão do Paulo em 16/11 08:41Z: Pro e Ultra vendidos DENTRO do app pela cobrança da
- * Play; nada de pagamento no site). Só existe no build da Play ([BuildConfig.PLAY]); o APK do site nunca liga o cliente.
+ * Play; nada de pagamento no site). Só existe no build da Play com a venda ligada ([Planos.VENDA_ATIVA], `-Pplay -Pvenda`); o APK do site nunca liga o cliente.
  *
  * Produtos (a criar no Play Console, ver docs/play/cobranca.md): assinaturas [PRODUTO_PRO] e [PRODUTO_ULTRA], cada uma
  * com os planos-base que o Paulo escolher (mensal/anual). Preço NÃO mora no código: vem da Play, já na moeda do país.
@@ -87,7 +86,7 @@ object CobrancaPlay {
 
     /** Pergunta à Play o que está comprado (e os preços). Chamar ao abrir o launcher e a tela dos planos. No-op fora da Play. */
     fun atualizar(ctx: Context, fim: ((Planos.Plano) -> Unit)? = null) {
-        if (!BuildConfig.PLAY) return
+        if (!Planos.VENDA_ATIVA) return
         val app = ctx.applicationContext
         agendarRepeticao(app)
         conectado(app) { c ->
@@ -159,7 +158,7 @@ object CobrancaPlay {
      * não criado no Console). [mudou] recebe o plano novo quando a compra termina.
      */
     fun comprar(a: Activity, produto: String, mudou: (Planos.Plano) -> Unit): Boolean {
-        if (!BuildConfig.PLAY) return false
+        if (!Planos.VENDA_ATIVA) return false
         val d = detalhes[produto] ?: return false
         val oferta = d.subscriptionOfferDetails?.firstOrNull()?.offerToken ?: return false
         aoMudar = { p -> a.runOnUiThread { mudou(p) } }

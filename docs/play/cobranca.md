@@ -15,6 +15,7 @@ O código (`CobrancaPlay.kt`) espera exatamente estes IDs. Preço não mora no c
   depois de testar no teste interno.
 - Verificação no servidor (RTDN / Play Developer API): não existe servidor; a compra é conferida no próprio aparelho.
   Risco aceito: aparelho com root pode falsificar o plano.
+- Teste fechado (03/12/2026): a build da Play sai SEM venda e com tudo liberado (Paulo ainda não decidiu planos e preços); religar com `-Pplay -Pvenda`.
 - Testar: adicionar contas de teste de licença no Console; o teste interno já cobra em modo de teste.
 - Proposta de planos (não decidida): Básico Trakt+clima; Pro + sincronia Trakt; Ultra + TMDB pago. Ultra "até 3 TVs":
   a assinatura da Play já vale em toda TV com a mesma conta Google; limitar a 3 exige servidor (não feito).

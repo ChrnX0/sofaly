@@ -47,7 +47,8 @@ for go through the paired shell (`input keyevent`), HOME opens Sofaly by Intent,
 tools that read or click other apps' screens are not included (`PlayPolicy.kt`). The accessibility service only acts on
 the person's own key presses and on routines the person set up.
 
-**8. Subscriptions** — Pro and Ultra are sold only with Google Play Billing. No external payment links.
+**8. Payments** — This build has no purchases, subscriptions or external payment links. Every feature is available to every
+user.
 
 **9. Family features (off by default)** — "Family TVs" lets TVs on the same Tailscale account sync pause/position
 and pass "continue watching" between them; only commands travel, never video. "Sound on headphones" serves the

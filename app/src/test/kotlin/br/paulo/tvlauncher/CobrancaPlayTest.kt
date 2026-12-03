@@ -25,6 +25,6 @@ class CobrancaPlayTest {
         assertFalse("relógio que voltou não estende", Planos.guardadoValido(agora + 60_000, agora))
     }
 
-    /** Venda só no build da Play; o APK do site (Sala) nunca cobra. */
-    @Test fun vendaSoNaPlay() = assertEquals(BuildConfig.PLAY, Planos.VENDA_ATIVA)
+    /** Venda só no build da Play com `-Pvenda`; o APK do site (Sala) nunca cobra. */
+    @Test fun vendaSoNaPlay() = assertEquals(BuildConfig.PLAY && BuildConfig.VENDA_PLAY, Planos.VENDA_ATIVA)
 }
