@@ -56,6 +56,16 @@ class CidadesOfflineTest {
         assertEquals(1, pediu)
     }
 
+    /** 03/12/2026: o APK traz o arquivo DESCOMPRIMIDO (o empacotador tira o .gz); texto puro tem de dar a mesma lista. */
+    @Test fun textoPuroComoNoApkDaOMesmo() {
+        val f = listOf(File("src/main/assets/cidades.tsv.gz"), File("app/src/main/assets/cidades.tsv.gz")).first { it.exists() }
+        val puro = java.util.zip.GZIPInputStream(f.inputStream()).use { it.readBytes() }
+        val doPuro = CidadesOffline.ler(puro.inputStream())
+        assertEquals(lista.size, doPuro.size)
+        assertEquals(lista[0].nome, doPuro[0].nome)
+        assertEquals("São Paulo", puro.inputStream().use { CidadesOffline.doFusoEm(it, "America/Sao_Paulo") }?.nome)
+    }
+
     @Test fun fusoDaMaiorCidade() {
         assertEquals("São Paulo", CidadesOffline.doFuso(lista, "America/Sao_Paulo")?.nome)
         assertNull(CidadesOffline.doFuso(lista, "Nada/Nada"))

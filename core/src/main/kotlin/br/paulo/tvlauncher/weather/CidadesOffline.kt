@@ -23,12 +23,30 @@ object CidadesOffline {
 
     @Volatile private var cache: List<Cidade>? = null
 
-    /** A lista do APK (lida uma vez, ~37 mil linhas). Vazia no APK do site, que não traz o arquivo. Fora da thread da tela. */
+    /** A lista do APK (lida uma vez, ~37 mil linhas). Fora da thread da tela. */
     fun lista(ctx: Context): List<Cidade> = cache ?: synchronized(this) {
-        cache ?: (try { ctx.assets.open("cidades.tsv.gz").use { ler(it) } } catch (e: Exception) { emptyList() }).also { cache = it }
+        cache ?: (try { abrir(ctx).use { ler(it) } } catch (e: Exception) { emptyList() }).also { cache = it }
     }
 
-    fun ler(entrada: InputStream): List<Cidade> = GZIPInputStream(entrada).bufferedReader(Charsets.UTF_8).useLines { linhas ->
+    /**
+     * Defeito achado em 03/12/2026 (build da Play na Sala: "sem localização" com o fuso America/Sao_Paulo): o empacotador
+     * do Android DESCOMPRIME asset ".gz" e tira a extensão, então o APK traz "assets/cidades.tsv" em texto puro e
+     * `open("cidades.tsv.gz")` falhava calado em todo build (busca de cidade, CEP e palpite pelo fuso vazios). Abre o nome
+     * que existir; [texto] aceita os dois formatos.
+     */
+    fun abrir(ctx: Context): InputStream =
+        try { ctx.assets.open("cidades.tsv") } catch (e: java.io.IOException) { ctx.assets.open("cidades.tsv.gz") }
+
+    /** GZIP (o arquivo do repositório, testes) ou texto puro (o que o APK traz): decide pelos 2 bytes mágicos 1f 8b. */
+    fun texto(entrada: InputStream): InputStream {
+        val b = java.io.BufferedInputStream(entrada)
+        b.mark(2)
+        val gz = b.read() == 0x1f && b.read() == 0x8b
+        b.reset()
+        return if (gz) GZIPInputStream(b) else b
+    }
+
+    fun ler(entrada: InputStream): List<Cidade> = texto(entrada).bufferedReader(Charsets.UTF_8).useLines { linhas ->
         linhas.mapNotNull { l ->
             val f = l.split('\t')
             if (f.size < 8) return@mapNotNull null
@@ -78,13 +96,13 @@ object CidadesOffline {
     fun doFusoSemGuardar(ctx: Context, fuso: String): Cidade? {
         cache?.let { return doFuso(it, fuso) }
         return try {
-            ctx.assets.open("cidades.tsv.gz").use { entrada -> doFusoEm(entrada, fuso) }
+            abrir(ctx).use { entrada -> doFusoEm(entrada, fuso) }
         } catch (e: Exception) { null }
     }
 
     /** Puro (CidadesOfflineTest): a primeira linha válida do fuso, parando de ler ali. */
     fun doFusoEm(entrada: InputStream, fuso: String): Cidade? =
-        GZIPInputStream(entrada).bufferedReader(Charsets.UTF_8).useLines { linhas ->
+        texto(entrada).bufferedReader(Charsets.UTF_8).useLines { linhas ->
             linhas.mapNotNull { l ->
                 val f = l.split('\t')
                 if (f.size < 8 || f[7] != fuso) return@mapNotNull null
