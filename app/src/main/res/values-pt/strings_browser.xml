@@ -23,6 +23,11 @@
     <string name="browser_kids_msg">%1$s não está na lista que os pais liberaram.</string>
     <string name="browser_kids_allow">Liberar (pais)</string>
     <string name="browser_kids_pin">PIN dos pais para liberar este site</string>
+    <string name="browser_kids_sites">Sites liberados no navegador</string>
+    <string name="browser_kids_sites_det">No modo infantil só abrem estes sites · veja a lista ou tire um</string>
+    <string name="browser_kids_sites_empty">Nenhum site liberado ainda. Os pais liberam no próprio navegador, com o PIN.</string>
+    <string name="browser_kids_remove_q">Tirar %1$s dos sites liberados?</string>
+    <string name="browser_kids_remove">Tirar</string>
     <string name="browser_insecure">Não seguro · %1$s</string>
     <string name="browser_ssl_error">%1$s: certificado inválido, página bloqueada</string>
     <string name="browser_page_crashed">%1$s parou de funcionar (pesada demais para a TV)</string>

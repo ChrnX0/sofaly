@@ -23,6 +23,11 @@
     <string name="browser_kids_msg">%1$s は保護者が許可したリストにありません。</string>
     <string name="browser_kids_allow">許可する（保護者）</string>
     <string name="browser_kids_pin">このサイトを許可する保護者 PIN</string>
+    <string name="browser_kids_sites">ブラウザで許可したサイト</string>
+    <string name="browser_kids_sites_det">キッズモードではこのサイトだけが開きます · 一覧を見る、または削除</string>
+    <string name="browser_kids_sites_empty">許可したサイトはまだありません。保護者がブラウザで PIN を入れて許可します。</string>
+    <string name="browser_kids_remove_q">%1$s を許可したサイトから削除しますか？</string>
+    <string name="browser_kids_remove">削除</string>
     <string name="browser_insecure">保護されていません · %1$s</string>
     <string name="browser_ssl_error">%1$s：証明書が無効なためページをブロックしました</string>
     <string name="browser_page_crashed">%1$s が停止しました（テレビには重すぎます）</string>

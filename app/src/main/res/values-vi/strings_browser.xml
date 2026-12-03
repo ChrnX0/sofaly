@@ -23,6 +23,11 @@
     <string name="browser_kids_msg">%1$s không có trong danh sách phụ huynh đã cho phép.</string>
     <string name="browser_kids_allow">Cho phép (phụ huynh)</string>
     <string name="browser_kids_pin">Mã PIN của phụ huynh để cho phép trang này</string>
+    <string name="browser_kids_sites">Trang web được phép trong trình duyệt</string>
+    <string name="browser_kids_sites_det">Ở chế độ trẻ em chỉ mở được các trang này · xem danh sách hoặc xóa một trang</string>
+    <string name="browser_kids_sites_empty">Chưa có trang web nào được phép. Phụ huynh cho phép ngay trong trình duyệt, bằng mã PIN.</string>
+    <string name="browser_kids_remove_q">Xóa %1$s khỏi các trang web được phép?</string>
+    <string name="browser_kids_remove">Xóa</string>
     <string name="browser_insecure">Không an toàn · %1$s</string>
     <string name="browser_ssl_error">%1$s: chứng chỉ không hợp lệ, trang đã bị chặn</string>
     <string name="browser_page_crashed">%1$s đã ngừng hoạt động (quá nặng với TV)</string>

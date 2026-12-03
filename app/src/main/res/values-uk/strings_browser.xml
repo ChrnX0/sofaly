@@ -23,6 +23,11 @@
     <string name="browser_kids_msg">%1$s немає у списку, який дозволили батьки.</string>
     <string name="browser_kids_allow">Дозволити (батьки)</string>
     <string name="browser_kids_pin">Батьківський PIN, щоб дозволити цей сайт</string>
+    <string name="browser_kids_sites">Дозволені сайти в браузері</string>
+    <string name="browser_kids_sites_det">У дитячому режимі відкриваються лише ці сайти · перегляньте список або видаліть сайт</string>
+    <string name="browser_kids_sites_empty">Ще немає дозволених сайтів. Батьки дозволяють сайт прямо в браузері, за PIN.</string>
+    <string name="browser_kids_remove_q">Видалити %1$s із дозволених сайтів?</string>
+    <string name="browser_kids_remove">Видалити</string>
     <string name="browser_insecure">Незахищено · %1$s</string>
     <string name="browser_ssl_error">%1$s: недійсний сертифікат, сторінку заблоковано</string>
     <string name="browser_page_crashed">%1$s перестала працювати (надто важка для телевізора)</string>

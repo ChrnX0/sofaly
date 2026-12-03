@@ -111,6 +111,14 @@ class BrowserKidsTest {
         assertFalse(BrowserKids.isRulesFile(null))
     }
 
+    // Caça 03/12/2026: a lista de sites saiu das prefs do :browser para um arquivo ao lado das regras, para as
+    // Configurações (outro processo) poderem tirar um site; a tela aberta relê quando ele muda.
+    @Test fun arquivoDosSitesTambemAcordaATela() {
+        assertEquals("browser_kids.json", BrowserKids.SITES_FILE)
+        assertTrue(BrowserKids.isRulesFile(BrowserKids.SITES_FILE))
+        assertFalse(BrowserKids.isRulesFile("browser_kids.json.123.tmp"))
+    }
+
     // Revisão 02/12/2026: o :browser morto e recriado já no modo infantil não traz o histórico dos pais.
     @Test fun historicoGuardadoSoVoltaSeOModoInfantilNaoMudou() {
         assertTrue(BrowserKids.keepSavedHistories(savedKids = false, kidsNow = false))

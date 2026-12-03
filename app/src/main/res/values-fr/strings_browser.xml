@@ -23,6 +23,11 @@
     <string name="browser_kids_msg">%1$s ne figure pas dans la liste autorisée par les parents.</string>
     <string name="browser_kids_allow">Autoriser (parents)</string>
     <string name="browser_kids_pin">Code parental pour autoriser ce site</string>
+    <string name="browser_kids_sites">Sites autorisés dans le navigateur</string>
+    <string name="browser_kids_sites_det">En mode enfant, seuls ces sites s\'ouvrent · voir la liste ou en retirer un</string>
+    <string name="browser_kids_sites_empty">Aucun site autorisé pour l\'instant. Les parents autorisent un site dans le navigateur, avec le code.</string>
+    <string name="browser_kids_remove_q">Retirer %1$s des sites autorisés ?</string>
+    <string name="browser_kids_remove">Retirer</string>
     <string name="browser_insecure">Non sécurisé · %1$s</string>
     <string name="browser_ssl_error">%1$s : certificat non valide, page bloquée</string>
     <string name="browser_page_crashed">%1$s a cessé de fonctionner (trop lourde pour la TV)</string>

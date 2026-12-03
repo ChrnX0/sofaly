@@ -23,6 +23,11 @@
     <string name="browser_kids_msg">%1$s finns inte på listan som föräldrarna tillåtit.</string>
     <string name="browser_kids_allow">Tillåt (föräldrar)</string>
     <string name="browser_kids_pin">Föräldrars PIN för att tillåta webbplatsen</string>
+    <string name="browser_kids_sites">Tillåtna webbplatser i webbläsaren</string>
+    <string name="browser_kids_sites_det">I barnläget öppnas bara dessa webbplatser · se listan eller ta bort en</string>
+    <string name="browser_kids_sites_empty">Ingen webbplats är tillåten än. Föräldrar tillåter en webbplats i själva webbläsaren, med PIN-koden.</string>
+    <string name="browser_kids_remove_q">Ta bort %1$s från de tillåtna webbplatserna?</string>
+    <string name="browser_kids_remove">Ta bort</string>
     <string name="browser_insecure">Inte säker · %1$s</string>
     <string name="browser_ssl_error">%1$s: ogiltigt certifikat, sidan blockerad</string>
     <string name="browser_page_crashed">%1$s slutade fungera (för tung för tv:n)</string>

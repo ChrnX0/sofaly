@@ -23,6 +23,11 @@
     <string name="browser_kids_msg">%1$s není na seznamu, který rodiče povolili.</string>
     <string name="browser_kids_allow">Povolit (rodiče)</string>
     <string name="browser_kids_pin">Rodičovský PIN pro povolení tohoto webu</string>
+    <string name="browser_kids_sites">Weby povolené v prohlížeči</string>
+    <string name="browser_kids_sites_det">V dětském režimu se otevřou jen tyto weby · zobrazte seznam nebo jeden odeberte</string>
+    <string name="browser_kids_sites_empty">Zatím není povolen žádný web. Rodiče povolují web přímo v prohlížeči, pomocí PINu.</string>
+    <string name="browser_kids_remove_q">Odebrat %1$s z povolených webů?</string>
+    <string name="browser_kids_remove">Odebrat</string>
     <string name="browser_insecure">Nezabezpečeno · %1$s</string>
     <string name="browser_ssl_error">%1$s: neplatný certifikát, stránka zablokována</string>
     <string name="browser_page_crashed">%1$s přestala fungovat (na televizi je příliš náročná)</string>
