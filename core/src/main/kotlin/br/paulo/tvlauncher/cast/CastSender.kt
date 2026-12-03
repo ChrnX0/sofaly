@@ -50,7 +50,7 @@ class CastSender(
         }
         synchronized(this) { if (!stopped.get()) rn.start(clock()) else { session.stopCasting(); l.close() } }
         publish()
-        while (!over(session.state)) {
+        while (!over(session.state) || rn.closing()) {
             try { Thread.sleep(tickMs) } catch (e: InterruptedException) { break }
             rn.tick(clock()); publish()
         }
