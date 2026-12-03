@@ -68,6 +68,10 @@
     <string name="elv_aj_nada">Nessun risultato per “%1$s”</string>
     <string name="elv_aj_nada_det">Prova un\'altra parola o guarda nelle schede a sinistra</string>
     <string name="elv_aj_sinonimos">carattere,font,lettera,testo,dimensione,grande,piccolo;wifi,wi-fi,rete,internet,connessione;salvaschermo,screensaver,riposo;password,pin,codice;suono,audio,volume;ora,orario,orologio;meteo,tempo,previsioni,temperatura;lingua;bambino,bambini,parentale,figli;ospite,ospiti,visita;aggiornamento,aggiornare,versione,novita;backup,copia,ripristino;telefono,cellulare,smartphone;luce,lampada,casa;spegnere,dormire,timer,energia;canale,canali,tv,diretta;film,serie;sottotitoli;sveglia,allarme;foto,immagine,sfondo</string>
+    <string name="elv_aj_kw_simples">semplice,facile,schede grandi,anziani,nonna,nonno</string>
+    <string name="elv_aj_kw_voz">parlare,parla,voce,narrare,narratore,lettore dello schermo,talkback,leggere ad alta voce,accessibilità</string>
+    <string name="elv_aj_kw_placar">punteggio,risultato,risultati,calcio,sport,partita,campionato</string>
+    <string name="elv_aj_kw_botoes">tasto app,tasti app,scorciatoia,scorciatoie,tasto,tasti,rimappare</string>
     <string name="elv_f_titulo">Richiede attenzione</string>
     <string name="elv_f_canal_caiu_frase">Questo canale non arriva in questo momento</string>
     <string name="elv_f_canal_caiu_causa">Il fornitore del canale ha smesso di trasmettere. Di solito torna da solo.</string>

@@ -72,6 +72,10 @@
     <string name="elv_aj_nada">Không tìm thấy gì cho “%1$s”</string>
     <string name="elv_aj_nada_det">Hãy thử từ khác, hoặc xem các thẻ bên trái</string>
     <string name="elv_aj_sinonimos">phông,phông chữ,chữ,cỡ chữ,cỡ,lớn hơn,nhỏ hơn;wifi,wi-fi,mạng,internet,kết nối;bảo vệ màn hình,trình bảo vệ,chờ,nghỉ;mật khẩu,pin,mã;âm thanh,âm lượng,tiếng;giờ,đồng hồ,thời gian;thời tiết,dự báo,nhiệt độ;ngôn ngữ,tiếng;trẻ em,con,trẻ,phụ huynh;khách,người lạ,thăm;cập nhật,phiên bản,mới;sao lưu,bản sao,khôi phục;điện thoại,di động,máy;đèn,bóng đèn,nhà,ngôi nhà;ngủ,tắt,hẹn giờ,năng lượng,nguồn;kênh,tv,trực tiếp;phim,phim bộ,chương trình;phụ đề,chú thích;báo thức,thức dậy,đồng hồ báo thức;ảnh,hình,hình ảnh,hình nền,nền</string>
+    <string name="elv_aj_kw_simples">đơn giản,dễ dùng,thẻ lớn,người cao tuổi,bà,ông</string>
+    <string name="elv_aj_kw_voz">nói,giọng nói,giọng,đọc to,trình tường thuật,trình đọc màn hình,talkback,hỗ trợ tiếp cận</string>
+    <string name="elv_aj_kw_placar">tỷ số,kết quả,bóng đá,thể thao,trận đấu,giải đấu</string>
+    <string name="elv_aj_kw_botoes">nút ứng dụng,phím tắt,lối tắt,phím,gán lại phím</string>
     <!-- 2.3 falhas em uma frase -->
     <string name="elv_f_titulo">Cần chú ý</string>
     <string name="elv_f_canal_caiu_frase">Kênh này hiện không có tín hiệu</string>

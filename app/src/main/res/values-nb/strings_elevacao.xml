@@ -72,6 +72,10 @@
     <string name="elv_aj_nada">Ingenting funnet for «%1$s»</string>
     <string name="elv_aj_nada_det">Prøv et annet ord, eller se i fanene til venstre</string>
     <string name="elv_aj_sinonimos">skrift,skrifttype,bokstav,tekst,størrelse,større,mindre,font;wifi,wi-fi,nettverk,internett,tilkobling;skjermsparer,hvile,inaktiv,dvale;passord,pin,kode;lyd,volum,audio;tid,klokke,time;vær,værmelding,temperatur;språk,idiom;barn,unger,foreldrekontroll,foreldre;gjest,besøkende,besøk;oppdatering,versjon,ny;sikkerhetskopi,backup,kopi,gjenopprett;telefon,mobil,mobiltelefon;lys,lampe,hjem,hus;sov,slå av,tidtaker,energi,strøm;kanal,tv,direkte;film,serie,program;undertekst,undertekster,teksting;alarm,vekking,vekkerklokke;bilde,foto,bakgrunn,bakgrunnsbilde</string>
+    <string name="elv_aj_kw_simples">enkel,lett,store kort,eldre,bestemor,bestefar</string>
+    <string name="elv_aj_kw_voz">snakke,tale,stemme,opplesning,les høyt,skjermleser,talkback,tilgjengelighet</string>
+    <string name="elv_aj_kw_placar">resultat,resultater,stilling,fotball,sport,kamp,liga</string>
+    <string name="elv_aj_kw_botoes">app-knapp,app-knapper,snarvei,snarveier,tast,taster,omtilordne</string>
     <!-- 2.3 falhas em uma frase -->
     <string name="elv_f_titulo">Trenger oppmerksomhet</string>
     <string name="elv_f_canal_caiu_frase">Denne kanalen kommer ikke inn akkurat nå</string>

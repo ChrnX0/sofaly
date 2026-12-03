@@ -67,6 +67,10 @@
     <string name="elv_aj_nada">Nichts gefunden für „%1$s“</string>
     <string name="elv_aj_nada_det">Versuche ein anderes Wort oder schau in die Reiter links</string>
     <string name="elv_aj_sinonimos">schrift,schriftart,text,textgroße,große,buchstaben;wlan,wifi,wi-fi,netz,netzwerk,internet,verbindung;bildschirmschoner,schoner,ruhe,ruhezustand;passwort,kennwort,pin,code;ton,lautstarke,audio,sound;uhr,uhrzeit,zeit;wetter,vorhersage,temperatur;sprache;kinder,kind,kindersicherung,eltern;gast,gaste,besuch,besucher;update,aktualisierung,version,neu;sicherung,backup,kopie,wiederherstellen;handy,telefon,smartphone;licht,lampe,haus,zuhause;ausschalten,schlafen,timer,energie,strom;sender,kanal,tv,live;film,filme,serie,serien;untertitel;wecker,alarm,aufwachen;foto,fotos,bild,hintergrund,hintergrundbild</string>
+    <string name="elv_aj_kw_simples">einfach,leicht,große Karten,Senioren,Oma,Opa</string>
+    <string name="elv_aj_kw_voz">sprechen,Sprache,Stimme,vorlesen,Sprachausgabe,Screenreader,TalkBack,Barrierefreiheit</string>
+    <string name="elv_aj_kw_placar">Spielstand,Ergebnis,Ergebnisse,Fußball,Sport,Partie,Liga,Bundesliga</string>
+    <string name="elv_aj_kw_botoes">App-Taste,App-Tasten,Kurzbefehl,Verknüpfung,Taste,Tasten,umbelegen</string>
     <string name="elv_f_titulo">Braucht Aufmerksamkeit</string>
     <string name="elv_f_canal_caiu_frase">Dieser Sender kommt gerade nicht an</string>
     <string name="elv_f_canal_caiu_causa">Der Anbieter des Senders hat aufgehört zu senden. Meist kommt er von selbst zurück.</string>

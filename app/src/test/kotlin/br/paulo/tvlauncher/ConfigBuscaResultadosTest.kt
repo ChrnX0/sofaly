@@ -10,6 +10,7 @@ import br.paulo.tvlauncher.home.ScreenStyle
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.BuscaAjustes
 import br.paulo.tvlauncher.settings.Extras
+import br.paulo.tvlauncher.settings.palavrasDaBuscaTabela
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -132,6 +133,143 @@ class ConfigBuscaResultadosTest {
         val textos = todas(a.window.decorView).filterIsInstance<TextView>().map { it.text.toString() }
         assertTrue("detalhe vazio deixou \" · \" solto: ${textos.filter { it.trimEnd().endsWith("·") }}",
             textos.none { it.trimEnd().endsWith("·") })
+        a.finish()
+    }
+    /**
+     * Caça de 03/12/2026 (Sala), com o índice de verdade e as palavras extras da tabela (palavrasDaBusca): "simples",
+     * "falar", "placar" e "Netflix" não achavam nada; "ler" achava "Alertas oficiais de tempo" pelo meio da palavra.
+     */
+    @Test fun palavrasDaSala() {
+        val a = abrirNaBusca("tempo")
+        val idx = indice(a)
+        val g = BuscaAjustes.grupos(app.getString(R.string.elv_aj_sinonimos))
+        fun achar(t: String) = BuscaAjustes.procurar(idx, t, g).map { it.titulo }
+        fun extra(id: Int) = Extras.titleAndDetail(app.getString(id)).first
+        val facil = extra(R.string.extras_MODO_SIMPLES)
+        assertTrue("\"simples\" devia achar \"$facil\": ${achar("simples")}", facil in achar("simples"))
+        val lerFoco = extra(R.string.extras_LER_FOCO)
+        assertTrue("\"falar\" devia achar \"$lerFoco\": ${achar("falar")}", lerFoco in achar("falar"))
+        val placar = extra(R.string.extras_CARTAO_PLACAR)
+        assertTrue("\"placar\" devia achar \"$placar\": ${achar("placar")}", placar in achar("placar"))
+        val botoes = app.getString(R.string.tec_titulo)
+        assertTrue("\"Netflix\" devia achar \"$botoes\": ${achar("Netflix")}", botoes in achar("Netflix"))
+        val alertas = app.getString(R.string.ao_cfg)
+        assertTrue("\"ler\" achou \"$alertas\" pelo meio da palavra: ${achar("ler")}", alertas !in achar("ler"))
+        assertTrue("\"ler\" devia achar \"$lerFoco\" primeiro: ${achar("ler")}", achar("ler").first() == lerFoco)
+        // E na tela: o que a pessoa vê ao digitar.
+        digitar(a, "simples")
+        assertTrue("a tela devia mostrar \"$facil\" para \"simples\": ${resultados(a)}", facil in resultados(a))
+        a.finish()
+    }
+
+    @Config(qualifiers = "en-w960dp-h540dp-land-television-xhdpi")
+    @Test fun palavrasDaSalaEmIngles() {
+        val a = abrirNaBusca("time")
+        val idx = indice(a)
+        val g = BuscaAjustes.grupos(app.getString(R.string.elv_aj_sinonimos))
+        fun achar(t: String) = BuscaAjustes.procurar(idx, t, g).map { it.titulo }
+        fun extra(id: Int) = Extras.titleAndDetail(app.getString(id)).first
+        assertTrue(achar("simple").toString(), extra(R.string.extras_MODO_SIMPLES) in achar("simple"))
+        assertTrue(achar("speak").toString(), extra(R.string.extras_LER_FOCO) in achar("speak"))
+        assertTrue(achar("score").toString(), extra(R.string.extras_CARTAO_PLACAR) in achar("score"))
+        assertTrue(achar("netflix").toString(), app.getString(R.string.tec_titulo) in achar("netflix"))
+        a.finish()
+    }
+
+    /**
+     * Cada palavra extra da tabela (palavrasDaBuscaTabela) tem de cair numa linha de verdade do índice. A tabela liga
+     * pelo título que a tela mostra (o recurso de cada linha); se a linha mudar de texto ou sumir, a palavra ficaria
+     * solta sem ninguém ver: aqui o teste quebra (revisão de 03/12/2026).
+     */
+    @Test fun palavrasExtrasPresasNasLinhas() = palavrasPresas("tempo")
+
+    @Config(qualifiers = "en-w960dp-h540dp-land-television-xhdpi")
+    @Test fun palavrasExtrasPresasNasLinhasEmIngles() = palavrasPresas("time")
+
+    @Config(qualifiers = "ja-w960dp-h540dp-land-television-xhdpi")
+    @Test fun palavrasExtrasPresasNasLinhasEmJapones() = palavrasPresas("時間")
+
+    private fun palavrasPresas(termo: String) {
+        val a = abrirNaBusca(termo)
+        val idx = indice(a)
+        val tabela = a.palavrasDaBuscaTabela()
+        assertTrue("a tabela devia ter linhas: $tabela", tabela.size >= 9)
+        val soltas = tabela.filter { (titulo, palavras) -> idx.none { it.titulo == titulo && palavras in it.palavras } }
+        assertTrue("palavras extras sem linha no índice (o título mudou ou a linha sumiu): $soltas", soltas.isEmpty())
+        a.finish()
+    }
+
+    /**
+     * Revisão de 03/12/2026: em ar/el/hi/ja/ko/ru/th/uk/zh a busca dos ajustes não achava nada (a normalização só
+     * guardava a-z e 0-9). Com o índice de verdade em cada língua: o título dos botões do controle pelo nome, e a palavra
+     * extra "netflix" (marca, igual em toda língua).
+     */
+    private fun buscaNaLingua(termoAbertura: String, vararg termos: String) {
+        val a = abrirNaBusca(termoAbertura)
+        val idx = indice(a)
+        val g = BuscaAjustes.grupos(app.getString(R.string.elv_aj_sinonimos))
+        fun achar(t: String) = BuscaAjustes.procurar(idx, t, g).map { it.titulo }
+        val botoes = app.getString(R.string.tec_titulo)
+        for (t in termos.toList() + "netflix") assertTrue("\"$t\" devia achar \"$botoes\": ${achar(t)}", botoes in achar(t))
+        a.finish()
+        val b = abrirNaBusca(termos.first())   // e na tela, aberta pela busca da TV com o termo
+        assertTrue("a tela devia mostrar \"$botoes\" para \"${termos.first()}\": ${resultados(b)}", botoes in resultados(b))
+        b.finish()
+    }
+
+    @Config(qualifiers = "ru-w960dp-h540dp-land-television-xhdpi")
+    @Test fun buscaEmRusso() = buscaNaLingua("время", "пульт", "кнопки")
+
+    @Config(qualifiers = "ja-w960dp-h540dp-land-television-xhdpi")
+    @Test fun buscaEmJapones() = buscaNaLingua("時間", "ボタン", "リモコン")
+
+    @Config(qualifiers = "zh-rCN-w960dp-h540dp-land-television-xhdpi")
+    @Test fun buscaEmChines() = buscaNaLingua("时间", "按钮", "遥控")
+
+    @Config(qualifiers = "ar-w960dp-h540dp-land-television-xhdpi")
+    @Test fun buscaEmArabe() = buscaNaLingua("وقت", "أزرار", "التحكم")
+
+    @Config(qualifiers = "th-w960dp-h540dp-land-television-xhdpi")
+    @Test fun buscaEmTailandes() = buscaNaLingua("เวลา", "รีโมต", "ปุ่ม")
+
+    @Config(qualifiers = "hi-w960dp-h540dp-land-television-xhdpi")
+    @Test fun buscaEmHindi() = buscaNaLingua("समय", "बटन", "रिमोट")
+
+    /**
+     * Verificação de 03/12/2026 (só começo de palavra perdia o que o main achava): com o índice de verdade, cada termo
+     * tem de achar a linha do recurso dado, no idioma da TV.
+     */
+    private fun achaNoIndice(termoAbertura: String, vararg pares: Pair<String, Int>) {
+        val a = abrirNaBusca(termoAbertura)
+        val idx = indice(a)
+        val g = BuscaAjustes.grupos(app.getString(R.string.elv_aj_sinonimos))
+        fun achar(t: String) = BuscaAjustes.procurar(idx, t, g).map { it.titulo }
+        for ((termo, id) in pares) {
+            val linha = app.getString(id)
+            assertTrue("\"$linha\" devia estar no índice", idx.any { it.titulo == linha })
+            assertTrue("\"$termo\" devia achar \"$linha\": ${achar(termo)}", linha in achar(termo))
+        }
+        a.finish()
+    }
+
+    /** Alemão junta palavras: "filter" acha "Nachtfilter", "zeit" acha "Bildschirmzeit" e "Schlafenszeit". */
+    @Config(qualifiers = "de-w960dp-h540dp-land-television-xhdpi")
+    @Test fun buscaEmAlemaoNoMeioDaPalavraComposta() = achaNoIndice("zeit",
+        "filter" to R.string.pb_filtro, "zeit" to R.string.tela_titulo, "zeit" to R.string.dormir_titulo)
+
+    /** Árabe: depois do artigo ال também é começo ("فلتر" acha "الفلتر الليلي"). */
+    @Config(qualifiers = "ar-w960dp-h540dp-land-television-xhdpi")
+    @Test fun buscaEmArabeDepoisDoArtigo() = achaNoIndice("وقت",
+        "فلتر" to R.string.pb_filtro, "شاشة" to R.string.tela_titulo, "تحكم" to R.string.tec_titulo)
+
+    /** Tailandês: as vogais e os tons ficam; "ปม" (sem eles) não acha "ปุ่มรีโมต". */
+    @Config(qualifiers = "th-w960dp-h540dp-land-television-xhdpi")
+    @Test fun buscaEmTailandesGuardaVogaisETons() {
+        achaNoIndice("เวลา", "ปุ่ม" to R.string.tec_titulo, "กลางคืน" to R.string.pb_filtro)
+        val a = abrirNaBusca("เวลา")
+        val achou = BuscaAjustes.procurar(indice(a), "ปม", BuscaAjustes.grupos(app.getString(R.string.elv_aj_sinonimos))).map { it.titulo }
+        assertTrue("\"ปม\" achou \"${app.getString(R.string.tec_titulo)}\" sem as vogais e os tons: $achou",
+            app.getString(R.string.tec_titulo) !in achou)
         a.finish()
     }
 }
