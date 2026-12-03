@@ -4,7 +4,7 @@ import br.paulo.tvlauncher.mcp.McpSchema.enumS
 import br.paulo.tvlauncher.mcp.McpSchema.s
 import android.content.Context
 import br.paulo.tvlauncher.BuildConfig
-import br.paulo.tvlauncher.CompatibilidadeTv
+import br.paulo.tvlauncher.observer.CompatibilidadeTv
 import br.paulo.tvlauncher.LembretesTv
 import br.paulo.tvlauncher.ModoSimples
 import br.paulo.tvlauncher.Retrospectiva

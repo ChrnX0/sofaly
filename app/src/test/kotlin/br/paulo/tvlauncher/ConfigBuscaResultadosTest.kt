@@ -1,0 +1,137 @@
+package br.paulo.tvlauncher
+
+import android.content.Intent
+import android.view.View
+import android.view.ViewGroup
+import android.widget.EditText
+import android.widget.TextView
+import androidx.test.platform.app.InstrumentationRegistry
+import br.paulo.tvlauncher.home.ScreenStyle
+import br.paulo.tvlauncher.resources.R
+import br.paulo.tvlauncher.settings.BuscaAjustes
+import br.paulo.tvlauncher.settings.Extras
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.ConscryptMode
+import org.robolectric.shadows.ShadowLooper
+import java.util.concurrent.TimeUnit
+
+/**
+ * Caça de 03/12/2026 (TV da Sala, v484770): a busca dos ajustes mostrava UM resultado só. "tempo" trazia só "Tempo de
+ * tela (Avançado · Extras)", sem o "Tempo de tela por dia" da Família; "contagem" só "Contagem do próximo episódio".
+ * A regra e o índice estavam certos (aqui, com a tela de verdade, o índice tem as linhas e a lista tem todas): aberta pela
+ * busca da TV com o termo, a tela deixava o foco na caixa, e na TV isso chama o teclado, que cobria a lista.
+ */
+@RunWith(RobolectricTestRunner::class)
+@ConscryptMode(ConscryptMode.Mode.OFF)
+@Config(sdk = [34], qualifiers = "pt-w960dp-h540dp-land-television-xhdpi", shadows = [br.paulo.tvlauncher.telas.FocoRealShadow::class])
+class ConfigBuscaResultadosTest {
+    private val app get() = RuntimeEnvironment.getApplication()
+
+    @Before fun preparar() {
+        InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
+        br.paulo.tvlauncher.home.SplashOverlay.setEnabled(app, false)
+        ScreenStyle.set(app, ScreenStyle.GLASS)
+    }
+
+    private fun todas(v: View, saida: MutableList<View> = ArrayList()): List<View> {
+        saida += v
+        if (v is ViewGroup) for (i in 0 until v.childCount) todas(v.getChildAt(i), saida)
+        return saida
+    }
+
+    private fun abrirNaBusca(termo: String): ConfigLauncherActivity {
+        val intent = Intent(app, ConfigLauncherActivity::class.java).putExtra(ConfigLauncherActivity.EXTRA_BUSCA, termo)
+        val a = Robolectric.buildActivity(ConfigLauncherActivity::class.java, intent).setup().get()
+        ShadowLooper.idleMainLooper(1500, TimeUnit.MILLISECONDS)
+        return a
+    }
+
+    /** Digita na caixa como a pessoa (o TextWatcher redesenha 300 ms depois). */
+    private fun digitar(a: ConfigLauncherActivity, termo: String) {
+        val campo = todas(a.window.decorView).filterIsInstance<EditText>().first()
+        campo.setText(termo)
+        ShadowLooper.idleMainLooper(800, TimeUnit.MILLISECONDS)
+    }
+
+    /** O índice que a tela montou (campo interno do módulo :ui, lido por reflexão). */
+    @Suppress("UNCHECKED_CAST")
+    private fun indice(a: ConfigLauncherActivity): List<BuscaAjustes.Entrada> =
+        ConfigLauncherActivity::class.java.getDeclaredField("indice").apply { isAccessible = true }.get(a) as List<BuscaAjustes.Entrada>
+
+    /** Os títulos das linhas de resultado à vista: o 1º texto de cada linha que leva a uma opção (tem "›"/foco). */
+    private fun resultados(a: ConfigLauncherActivity): List<String> {
+        val campo = todas(a.window.decorView).filterIsInstance<EditText>().first()
+        val lista = (campo.parent as ViewGroup).let { it.getChildAt(it.indexOfChild(campo) + 1) as ViewGroup }
+        return (0 until lista.childCount).map { lista.getChildAt(it) }
+            .filter { it.isShown && it.isFocusable }
+            .mapNotNull { linha -> todas(linha).filterIsInstance<TextView>().firstOrNull()?.text?.toString() }
+    }
+
+    @Test fun todosOsResultadosNoVidro() = mostraTodosOsResultados()
+    @Test fun todosOsResultadosNoGuiado() { ScreenStyle.set(app, ScreenStyle.GUIDED); mostraTodosOsResultados() }
+    @Test fun todosOsResultadosNoPainel() { ScreenStyle.set(app, ScreenStyle.PANEL); mostraTodosOsResultados() }
+    @Test fun todosOsResultadosNoSimples() {
+        ScreenStyle.set(app, ScreenStyle.GUIDED)
+        br.paulo.tvlauncher.family.UsoTv.escolher(app, br.paulo.tvlauncher.family.UsoTv.SIMPLES)
+        mostraTodosOsResultados()
+    }
+
+    @Test fun todosOsResultadosPelasPortas() {
+        ScreenStyle.set(app, ScreenStyle.GUIDED)
+        val a = Robolectric.buildActivity(ConfigLauncherActivity::class.java, Intent(app, ConfigLauncherActivity::class.java)).setup().get()
+        ShadowLooper.idleMainLooper(1500, TimeUnit.MILLISECONDS)
+        val nome = app.getString(R.string.elv_aj_buscar)
+        val cartao = todas(a.window.decorView).first { v -> v.hasOnClickListeners() && v.isShown && todas(v).filterIsInstance<TextView>().any { it.text.toString().endsWith(nome) } }
+        cartao.performClick()
+        ShadowLooper.idleMainLooper(800, TimeUnit.MILLISECONDS)
+        digitar(a, "tempo")
+        conferir(a)
+    }
+
+    private fun mostraTodosOsResultados() = conferir(abrirNaBusca("tempo"))
+
+    private fun conferir(a: ConfigLauncherActivity) {
+        val idx = indice(a)
+        val porDia = Extras.titleAndDetail(app.getString(R.string.extras_TEMPO_TELA)).first
+        val contagem = Extras.titleAndDetail(app.getString(R.string.extras_CARTAO_CONTAGEM)).first
+        assertTrue("o índice devia ter \"$porDia\" (${idx.size} linhas)", idx.any { it.titulo == porDia })
+        assertTrue("o índice devia ter \"$contagem\"", idx.any { it.titulo == contagem })
+        val tempo = resultados(a)
+        assertTrue("\"tempo\" devia mostrar vários resultados, mostrou $tempo", tempo.size > 1)
+        assertTrue("\"tempo\" devia mostrar \"$porDia\", mostrou $tempo", porDia in tempo)
+        digitar(a, "contagem")
+        val cont = resultados(a)
+        assertTrue("\"contagem\" devia mostrar \"$contagem\", mostrou $cont", contagem in cont)
+        assertTrue("\"contagem\" devia mostrar \"${app.getString(R.string.cf_proximo)}\", mostrou $cont", app.getString(R.string.cf_proximo) in cont)
+        a.finish()
+    }
+
+    /**
+     * O que a Sala via: aberta pela busca da TV, o foco ficava na caixa; na TV de verdade isso chama o teclado (tela
+     * grande + caixa com foco ao abrir a janela), a janela encolhe e só o 1º resultado ficava à vista. O foco tem de ir
+     * para o 1º resultado (sem teclado), com a lista inteira à vista.
+     */
+    @Test fun abertaComTermoFocaOPrimeiroResultado() {
+        val a = abrirNaBusca("contagem")
+        val foco = a.currentFocus
+        assertTrue("o foco devia estar no 1º resultado, e não na caixa (o teclado cobre a lista): $foco",
+            foco != null && foco !is EditText && todas(foco).filterIsInstance<TextView>().firstOrNull()?.text?.toString() == resultados(a).first())
+        assertTrue("\"contagem\" devia mostrar mais de um resultado: ${resultados(a)}", resultados(a).size > 1)
+        a.finish()
+    }
+
+    @Test fun detalheVazioSemPontoSolto() {
+        val a = abrirNaBusca("lua")
+        val textos = todas(a.window.decorView).filterIsInstance<TextView>().map { it.text.toString() }
+        assertTrue("detalhe vazio deixou \" · \" solto: ${textos.filter { it.trimEnd().endsWith("·") }}",
+            textos.none { it.trimEnd().endsWith("·") })
+        a.finish()
+    }
+}

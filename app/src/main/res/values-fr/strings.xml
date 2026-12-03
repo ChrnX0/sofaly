@@ -512,6 +512,7 @@
     <string name="rede_sub_smb">Dossier Windows, Mac ou NAS</string>
     <string name="rede_sub_webdav">Nextcloud, ownCloud, NAS avec WebDAV</string>
     <string name="rede_sub_link">adresse http, HLS (.m3u8) ou liste M3U</string>
+    <string name="rede_sub_link_play">adresse http ou HLS (.m3u8)</string>
     <string name="rede_acao_smb">Dossier partagé</string>
     <string name="rede_acao_webdav">WebDAV ou Nextcloud</string>
     <string name="rede_acao_link">Lien vidéo ou liste</string>
@@ -551,8 +552,10 @@
     <string name="rede_dav_explica">Adresse du dossier (Nextcloud : cloud.example.com/remote.php/dav/files/VOTRE_UTILISATEUR). Sans http, la TV utilise https. Sur Nextcloud, préférez un mot de passe d’application.</string>
     <string name="rede_dav_endereco">Adresse WebDAV</string>
     <string name="rede_link_explica">Une vidéo (mp4, mkv…), un flux HLS (.m3u8) ou une liste M3U avec plusieurs vidéos. Elle reste enregistrée ici.</string>
+    <string name="rede_link_explica_play">Une vidéo (mp4, mkv…) ou un flux HLS (.m3u8). Elle reste enregistrée ici.</string>
     <string name="rede_link_endereco">https://…</string>
     <string name="rede_link_erro">Utilisez une adresse commençant par http:// ou https://.</string>
+    <string name="rede_link_lista_play">Ce lien est une liste de vidéos. Cette version lit une vidéo par lien.</string>
     <string name="rede_plex_titulo">Se connecter à Plex</string>
     <string name="rede_plex_explica">Sur votre téléphone ou ordinateur, ouvrez plex.tv/link et saisissez le code ci-dessous. Ou pointez l’appareil photo du téléphone vers le QR code.</string>
     <string name="rede_plex_pedindo">Demande d’un code à Plex…</string>

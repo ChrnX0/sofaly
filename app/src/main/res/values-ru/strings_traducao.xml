@@ -297,6 +297,7 @@
         <item quantity="other">%d перебоя</item>
     </plurals>
     <string name="vod_vazio_texto">Фильмы и сериалы берутся из вашего ТВ-списка. Добавьте его в Настройках, Аккаунт.</string>
+    <string name="vod_vazio_texto_play">В этой версии здесь нечего показать.</string>
     <string name="vod_adicionar_lista">Добавить список</string>
     <string name="uso_recomendado">Рекомендуется</string>
     <string name="aut_nenhuma_acao">нет действия</string>

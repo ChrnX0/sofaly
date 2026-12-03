@@ -3,6 +3,7 @@
     <!-- Settings screen (ConfigLauncherActivity) and the texts it shows from ContaIptv, Confirmacoes, Debloat and VirarDono. -->
     <string name="cl_aba_conta">ทีวีและภาพยนตร์</string>
     <string name="cl_aba_conta_det">บัญชี IPTV บริการภาพยนตร์และซีรีส์ เสียงและคำบรรยาย</string>
+    <string name="cl_aba_conta_det_play">บริการภาพยนตร์และซีรีส์ เสียงและคำบรรยาย</string>
     <string name="cl_aba_parental">การควบคุมโดยผู้ปกครอง</string>
     <string name="cl_aba_energia">หน้าจอและพลังงาน</string>
     <string name="cl_aba_energia_det">โปรแกรมรักษาหน้าจอและการปิดอัตโนมัติ</string>

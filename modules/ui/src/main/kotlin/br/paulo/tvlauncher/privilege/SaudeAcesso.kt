@@ -14,7 +14,7 @@ import android.os.SystemClock
 import android.util.Log
 import br.paulo.tvlauncher.AppIdentity
 import br.paulo.tvlauncher.Fundo
-import br.paulo.tvlauncher.ManutencaoNoturna
+import br.paulo.tvlauncher.observer.ManutencaoNoturna
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.SaudeAvisoActivity
 import br.paulo.tvlauncher.mcp.McpServidor

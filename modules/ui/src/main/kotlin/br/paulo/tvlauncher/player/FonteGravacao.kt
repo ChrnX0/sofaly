@@ -5,7 +5,7 @@ import androidx.media3.common.C
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.BaseDataSource
 import androidx.media3.datasource.DataSpec
-import br.paulo.tvlauncher.Gravacoes
+import br.paulo.tvlauncher.player.Gravacoes
 import java.io.IOException
 import java.io.InputStream
 

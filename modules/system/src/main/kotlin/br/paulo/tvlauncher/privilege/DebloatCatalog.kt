@@ -25,7 +25,7 @@ import org.json.JSONObject
  *    persistentes e o nosso próprio pacote.
  * Nunca vêm marcadas: cada uma é uma chave que o dono vira, uma por vez, e o [Desfazer] registra.
  * Liga com: [Debloat.definir] (aceita o pacote quando [permite]), [DebloatPosOta] (oculta de novo após update do
- * sistema), "Mostrar todos de volta", o Diário/MCP via [br.paulo.tvlauncher.Desfazer], e o relatório adb.
+ * sistema), "Mostrar todos de volta", o Diário/MCP via [br.paulo.tvlauncher.settings.Desfazer], e o relatório adb.
  */
 object DebloatCatalog {
     private const val TAG = "TvLauncher.DebloatCat"

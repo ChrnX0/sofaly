@@ -172,6 +172,6 @@ class JuntoEpisodioTest {
         assertEquals(false, JuntoRegras.parada(0, JuntoRegras.SESSAO_PARADA_MS))
         assertEquals(true, JuntoRegras.parada(0, JuntoRegras.SESSAO_PARADA_MS + 1))
         // pulso pausado (1 min) fica muito abaixo do limite: pausa longa não derruba a sessão
-        assertEquals(true, br.paulo.tvlauncher.JuntoNoPlayer.PAUSADO_MS * 10 < JuntoRegras.SESSAO_PARADA_MS)
+        assertEquals(true, br.paulo.tvlauncher.player.JuntoNoPlayer.PAUSADO_MS * 10 < JuntoRegras.SESSAO_PARADA_MS)
     }
 }

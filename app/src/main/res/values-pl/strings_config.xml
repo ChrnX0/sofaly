@@ -3,6 +3,7 @@
 <resources>
     <string name="cl_aba_conta">TV i filmy</string>
     <string name="cl_aba_conta_det">Konto IPTV, serwisy z filmami i serialami, dźwięk i napisy</string>
+    <string name="cl_aba_conta_det_play">Serwisy z filmami i serialami, dźwięk i napisy</string>
     <string name="cl_aba_parental">Kontrola rodzicielska</string>
     <string name="cl_aba_energia">Ekran i zasilanie</string>
     <string name="cl_aba_energia_det">Wygaszacz i automatyczne wyłączanie</string>

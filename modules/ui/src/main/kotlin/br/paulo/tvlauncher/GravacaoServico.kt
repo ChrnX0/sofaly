@@ -24,6 +24,7 @@ import br.paulo.tvlauncher.player.GravacaoInicio
 import br.paulo.tvlauncher.player.GravacaoRegras
 import br.paulo.tvlauncher.player.Gravador
 import br.paulo.tvlauncher.player.RecordingCloudCopy
+import br.paulo.tvlauncher.player.Gravacoes
 
 /** O alarme de uma gravação agendada. Roda no ":player" (manifest). */
 class GravacaoReceiver : BroadcastReceiver() {

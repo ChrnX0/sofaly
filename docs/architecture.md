@@ -99,7 +99,7 @@ flowchart BT
 Os pacotes (`home`, `player`, `panel`...) atravessam os módulos: o mesmo pacote `player` tem regras em `core`, o
 motor em `media`, o lado Android em `system` e as telas em `ui`. O pacote raiz (`br.paulo.tvlauncher`) guarda os
 componentes do manifesto (nome de classe gravado nas TVs e no Device Owner), o núcleo (`Fundo`, `Prefs`, `Http`,
-`TvShell`...) e, em `:ui`, 142 arquivos de telas.
+`TvShell`...) e, em `:ui`, 113 arquivos na raiz (telas do manifesto e o kit de tela) e o resto nos pacotes das áreas.
 
 ## 4. As áreas (pacotes)
 
@@ -219,7 +219,7 @@ Formato de cada área: **porquê / para quê**, **como** (arquivos-chave), **dad
 ### Backup e armazenamento: `backup` (20 arquivos, ~3,3 mil linhas)
 - **Porquê / para quê:** nunca perder a configuração (backup cifrado, noturno, Drive, mudar de TV) e usar o pen drive.
 - **Como:** `BackupCompleto`, `MudarDeTv` (`ui/backup`); `CofreBackup`, `BackupConfig`, `DriveBackup`, `Nuvem`,
-  `StorageMode`, `ChaveRecuperacao` (`system/backup`); regras em `core/backup`; `BackupNoturno` (raiz de `ui`).
+  `StorageMode`, `ChaveRecuperacao` (`system/backup`); regras em `core/backup`; `BackupNoturno` (`ui/backup`).
 - **Dados:** `backup_noturno`, `nuvem`, `app_storage`. **Usado por:** panel (8), player (5), network (5).
 
 ### Alarmes, rotinas, agenda: `alarm` (31 arquivos, ~3 mil linhas)
@@ -299,19 +299,19 @@ ficou sem chamador. O que sobrou:
 **Só os testes chamam (embrulho sem uso; a regra real já é usada direto):** `CastWire.readFrame` (a conexão usa
 `FrameReader`), `RegrasEmprestimo.extraPermitido` (o receptor usa `extraSoDoDono`).
 
-**Dado gravado que nada lê:**
-- prefs `clima`, chaves `amanha_*` (previsão de amanhã): o comentário diz "a barra do protetor", mas nenhuma tela lê.
-- `backup_noturno`, `ensaio_ok`/`ensaio_motivo` (resultado do ensaio do backup noturno).
-- `last_display` (`CompanionTv`), `ajuda_foto` (`CuidarDeLongeTv`).
+**Dado gravado que nada lia (resolvido em 03/12/2026):** `amanha_*` agora aparece na ilha à noite (#1196, `TomorrowLine`);
+`ensaio_ok`/`ensaio_motivo`, `last_display` e `ajuda_foto` saíram (#1193).
 
 **Lógica pronta e testada que nenhuma tela usa (ligação que falta):**
-- `AddonsProtocolo.lerLegendas`: lê legendas de addons, mas o player nunca pede `/subtitles/` aos addons.
-- `SofyContentCheck.botaoMudo`: detecta botão que não faz nada, mas a conferência noturna de telas não chama.
-- `VideoSniffer.fromHtml`: acha `<video src>` no HTML, mas o navegador só olha os pedidos de rede.
+- Ligadas em 03/12/2026: `AddonsProtocolo.lerLegendas` (o player pede legenda aos add-ons, `AddonsTv.legendaPara`) e
+  `SofyContentCheck.botaoMudo` (conferência noturna na Previsão, Agenda e Ajuda), #1206. `VideoSniffer.fromHtml` saiu
+  (#1193): o navegador já lê os `<video>` pelo DOM.
 - `VisualCodigo.proximoPronto`: passa ao próximo tema pronto, sem botão que chame.
 
-**Estrutura:** a raiz de `:ui` tem 142 arquivos (~36,8 mil linhas), 41 deles fora do manifesto (podiam morar no
-pacote da área); o navegador está em três lugares (`core/web`, `ui/browser`, `BrowserActivity` na raiz); as áreas
+**Estrutura:** a raiz de `:ui` tinha 142 arquivos, 41 fora do manifesto; 29 foram para o pacote da área em 03/12/2026
+(player, family, network, alarm, backup, observer, panel, privilege, listen, settings, home). Ficam na raiz o kit de
+tela (`Estilo`, `DesignTokens`, `CaixaTv`, `CampoTv`, `AvisoTv`, `FixedFocusScrollView`, `CardsScreen`,
+`ColumnsScreen`, `ListWithSheet`), `Atualizador` e as extensões do painel rápido (`QuickPanelNotices`/`Speech`); o navegador está em três lugares (`core/web`, `ui/browser`, `BrowserActivity` na raiz); as áreas
 grandes dependem umas das outras nos dois sentidos (home ↔ settings, player ↔ panel, observer ↔ privilege).
 
 ## Como manter este mapa

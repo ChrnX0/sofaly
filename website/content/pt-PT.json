@@ -281,14 +281,14 @@
   },
   "features": {
     "cross": [
-      "As filas",
-      "Continuar, Ver, Ouvir, Jogar e Aplicações, cada um na sua fila, uma por baixo da outra. Tudo à vista e com letra grande.",
+      "Uma barra de aplicações",
+      "As suas aplicações numa barra única, com a categoria logo acima (Ferramentas, Ver, Ouvir, Jogar e Aplicações). ◀ ▶ escolhem a aplicação, ▲ ▼ mudam de categoria. O resto do ecrã fica livre para o seu fundo, com letra grande.",
       "É o ecrã inicial: aparece ao carregar em HOME."
     ],
     "continue": [
       "Continuar",
       "Um lugar só para voltar ao que estava a fazer: o episódio, a rádio, o podcast ou a última app.",
-      "Uma fila do ecrã inicial."
+      "Vem desligado: ligue em Ferramentas › Ajuste fino."
     ],
     "topbar": [
       "Barra do topo",

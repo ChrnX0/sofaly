@@ -10,7 +10,7 @@ import android.content.Context
  * [JANELA_MS] desligam o plugin (tira o OK do dono) e deixam o motivo guardado, que a tela de Plugins (TV e painel) e
  * o Diário mostram. Uma resposta certa zera a conta. Para ligar de novo basta o dono dar o OK outra vez.
  *
- * Liga com: [WallpaperPlugins.buscar], [br.paulo.tvlauncher.PluginsTv.cartoes], PluginsActivity e PanelPlugins (o
+ * Liga com: [WallpaperPlugins.buscar], [br.paulo.tvlauncher.home.PluginsTv.cartoes], PluginsActivity e PanelPlugins (o
  * aviso), e a loja aberta (proposta C) usa o mesmo placar para decidir o que sobe ou sai da vitrine.
  */
 object ExtensionHealth {

@@ -13,6 +13,10 @@ import br.paulo.tvlauncher.settings.Planos
 import br.paulo.tvlauncher.settings.PlanosTv
 import br.paulo.tvlauncher.settings.abaParental
 import br.paulo.tvlauncher.settings.pedirPinParental
+import br.paulo.tvlauncher.family.AgendaPerfisTv
+import br.paulo.tvlauncher.family.CuidarDeLongeTv
+import br.paulo.tvlauncher.family.FamiliaConectada
+import br.paulo.tvlauncher.family.ModoHospede
 
 /** Aba Família e o modo hóspede (movido da ConfigLauncherActivity, Refatoração G, 01/12/2026). */
 

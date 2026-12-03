@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import br.paulo.tvlauncher.family.CuidarDeLongeTv
 
 /** O alarme do Cuidar de longe (não exportado: só o PendingIntent do próprio launcher chega). */
 class CuidarReceiver : BroadcastReceiver() {

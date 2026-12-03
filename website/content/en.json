@@ -281,14 +281,14 @@
   },
   "features": {
     "cross": [
-      "The rows",
-      "Continue, Watch, Listen, Play and Apps, each in its own row, one below the other. Everything in view, in large text.",
+      "One bar of apps",
+      "Your apps in a single bar, with the category above it (Tools, Watch, Listen, Play and Apps). ◀ ▶ pick the app, ▲ ▼ switch category. The rest of the screen is left for your wallpaper, in large text.",
       "It's the home screen: it shows up when you press HOME."
     ],
     "continue": [
       "Continue",
       "One place to get back to what you were doing: the episode, the station, the podcast or the last app.",
-      "A row on the home screen."
+      "Off by default: turn it on in Tools › Fine-tune."
     ],
     "topbar": [
       "Top bar",

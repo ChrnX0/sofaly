@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.PowerManager
+import br.paulo.tvlauncher.backup.BackupNoturno
 
 /** Recebe o alarme do backup noturno (não exportado: só o PendingIntent do próprio launcher chega aqui). */
 class BackupNoturnoReceiver : BroadcastReceiver() {

@@ -19,6 +19,9 @@ data class Canal(
     val agenteUsuario: String = "",  // algumas listas exigem um "User-Agent" próprio (#EXTVLCOPT:http-user-agent)
     val arquivoDias: Int = 0,  // TV de volta: quantos dias o servidor guarda (tv_archive / catchup-days); 0 = não tem
     val adicionado: Long = 0,  // quando entrou na lista (Xtream "added", segundos desde 1970); 0 = não informado
+    // guiaId que o provedor repetiu em canais sem relação e foi descartado (SharedGuideId); vazio = nada descartado.
+    // Barra também o guia curto do servidor, que resolveria pelo mesmo id ruim.
+    val droppedGuideId: String = "",
 )
 
 object M3u {
@@ -90,7 +93,8 @@ object M3u {
             }
         }
         // Dois canais com o mesmo tvg-id (comum: versão HD e SD) não podem ter a mesma chave.
-        return desduplicarIds(canais)
+        // Ids prontos (desduplicarIds usa o tvg-id): só depois o guia repetido em canais sem relação é descartado.
+        return SharedGuideId.clean(desduplicarIds(canais))
     }
 
     /**

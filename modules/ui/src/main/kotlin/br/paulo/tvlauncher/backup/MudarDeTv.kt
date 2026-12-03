@@ -7,7 +7,7 @@ import android.net.Uri
 import android.util.Log
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.Http
-import br.paulo.tvlauncher.PainelApps
+import br.paulo.tvlauncher.panel.PainelApps
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.Diario
 import br.paulo.tvlauncher.network.HomeLan

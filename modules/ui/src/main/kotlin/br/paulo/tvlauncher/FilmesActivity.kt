@@ -55,6 +55,7 @@ import br.paulo.tvlauncher.player.vazioDoCatalogo
 import br.paulo.tvlauncher.search.BuscaUnica
 import br.paulo.tvlauncher.search.GoogleTvSearch
 import java.util.Locale
+import br.paulo.tvlauncher.player.FichaAcoes
 
 /**
  * Player universal, filmes do Xtream (06/11/2026): o catálogo de filmes, com pôsteres, categorias, ordem, busca,
