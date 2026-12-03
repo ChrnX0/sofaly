@@ -400,7 +400,6 @@
     <string name="diag_erro">Launcherin virhe</string>
     <string name="diag_apagar">Poista tallennetut virheet</string>
     <string name="diag_apagar_det">Tyhjentää yllä olevan luettelon (ei koske muuhun)</string>
-    <string name="diag_rodape">%1$s · nuolet vierittävät · TAKAISIN palaa</string>
     <string name="diag_app_ok">Ei kaatumisia, jumiutumisia tai epänormaaleja lopetuksia viimeisten 7 päivän aikana.\n\nJos sovellus avautuu mutta ei lataa mitään, ongelma on yleensä verkossa: katso edellisen näytön Verkko-osio.</string>
     <!-- Atualizador.kt -->
     <string name="atu_nunca">ei vielä tarkistettu</string>

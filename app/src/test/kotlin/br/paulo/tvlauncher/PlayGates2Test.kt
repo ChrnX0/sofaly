@@ -42,6 +42,24 @@ class PlayGates2Test {
 
     // ---------------------------------------------------------------- 2. catálogo vazio sem "Adicionar lista"
 
+    @Test fun permissoesDeEmprestimoEMigracaoSaemSoNaPlay() {
+        val play = File("src/play/AndroidManifest.xml").readText()
+        val main = File("src/main/AndroidManifest.xml").readText()
+        for (p in listOf("moe.shizuku.manager.permission.API_V23", "com.rosan.dhizuku.permission.API", "tv.sofaly.permission.MIGRATION")) {
+            assertTrue(p, Regex("""<uses-permission android:name="${Regex.escape(p)}" tools:node="remove"""").containsMatchIn(play))
+            assertTrue("o build normal mantém $p", main.contains("android:name=\"$p\""))
+        }
+    }
+
+    @Test fun chaveDoShellPeloClaudeSomeNaPlay() {
+        // Na Play a ferramenta executar_shell não existe: a linha das Configurações seria uma chave que não liga nada.
+        assertFalse(PlayPolicy.mcpToolAllowed("executar_shell", play = true))
+        val f = fonte("ConfigRemoteTab.kt")
+        val gate = f.indexOf("if (PlayPolicy.mcpToolAllowed(\"executar_shell\", BuildConfig.PLAY))")
+        assertTrue(gate >= 0)
+        assertTrue("a linha fica dentro do gate", gate < f.indexOf("R.string.cl_shell_claude)"))
+    }
+
     @Test fun catalogoVazioNaPlayNaoMandaAdicionarLista() {
         val f = fonte("ColunaCategorias.kt")
         val corpo = f.substringAfter("fun vazioDoCatalogo(").substringBefore("\n}")

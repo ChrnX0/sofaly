@@ -3,6 +3,7 @@ package br.paulo.tvlauncher
 import android.app.Activity
 import android.content.Context
 import android.graphics.Color
+import android.graphics.drawable.Drawable
 import android.text.TextUtils
 import android.view.Gravity
 import android.view.View
@@ -13,6 +14,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.TextView
+import br.paulo.tvlauncher.resources.R
 
 /**
  * Tela de lista com a ficha ao lado (Addons e Mídia na rede). Enxugamento da G (01/12/2026): as duas telas montavam
@@ -111,18 +113,6 @@ class ListWithSheet(private val a: Activity, tituloTela: String, adaptador: Base
         v.animate().scaleX(if (foco) Estilo.ESCALA_LINHA else 1f).scaleY(if (foco) Estilo.ESCALA_LINHA else 1f).setDuration(Estilo.FOCO_MS).start()
     }
 
-    /**
-     * Nome da linha para o leitor de tela e o MCP (Revisão, item 434 do checklist, 03/12/2026: as linhas da Rede não
-     * tinham nome): título, subtítulo e valor visíveis, nessa ordem. Chamar depois de preencher os textos.
-     */
-    fun nomear(v: LinearLayout) {
-        val textos = v.getChildAt(1) as? LinearLayout
-        val partes = listOfNotNull(textos?.getChildAt(0), textos?.getChildAt(1), v.getChildAt(2))
-            .mapNotNull { (it as? TextView)?.takeIf { t -> t.visibility == View.VISIBLE }?.text?.toString()?.removeSuffix("›")?.trim() }
-            .filter { it.isNotEmpty() }
-        v.contentDescription = partes.joinToString(", ").ifEmpty { null }
-    }
-
     /** Linha da lista: ícone, título + subtítulo e, com [comValor], um valor à direita ("Ligado  ›"). */
     fun novaLinha(ctx: Context, comValor: Boolean = false): LinearLayout = LinearLayout(ctx).apply {
         tag = TAG_LINHA
@@ -137,6 +127,34 @@ class ListWithSheet(private val a: Activity, tituloTela: String, adaptador: Base
         }, LinearLayout.LayoutParams(0, -2, 1f))
         if (comValor) addView(Estilo.texto(ctx, Estilo.Papel.CORPO), LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
         background = Estilo.superficie(ctx, false)
+        // O nome do nó vem no [preencher], e não por Estilo.nomePelosTextos: a linha mora numa ListView.
+    }
+
+    /**
+     * Preenche uma linha de [novaLinha] para o item da vez (o getView dos Addons e da Mídia na rede): ícone, título,
+     * explicação (some quando vazia), valor à direita ("Ligado  ›", só na linha com valor) e o foco.
+     *
+     * E o nome do nó da linha (título, explicação, valor), escrito aqui a cada uso: o TalkBack e a automação liam a
+     * linha vazia (Plex, Jellyfin, Emby, pendrive; árvore de acessibilidade da Sala, 03/12/2026). Não pode ser delegate:
+     * a cada notifyDataSetChanged (todo desenhar() das duas telas) e a cada rolagem a linha passa pela pilha de sobras
+     * da ListView, e o RecycleBin do AbsListView troca o delegate por null (clearScrapForRebind); a mesma lição do #1187
+     * no PlayerListaTela. AccessibleNamesTest.linhaDaListaComFichaTemNomeDepoisDeRepintarERolar prova com a lista real.
+     */
+    fun preencher(linha: LinearLayout, icone: Drawable, titulo: CharSequence, sub: CharSequence?, valor: CharSequence? = null, foco: Boolean) {
+        val textos = linha.getChildAt(1) as LinearLayout
+        val t = textos.getChildAt(0) as TextView
+        val s = textos.getChildAt(1) as TextView
+        val v = linha.getChildAt(2) as? TextView
+        // Cor normal guardada de novo a cada uso: a linha reciclada pode ter vindo com a cor do foco.
+        for ((tv, cor) in listOfNotNull(t to Estilo.TEXTO, s to Estilo.TEXTO_2, v?.let { it to Estilo.TEXTO_2 })) {
+            tv.setTag(R.id.estilo_cor_normal, cor); tv.setTextColor(cor)
+        }
+        (linha.getChildAt(0) as ImageView).setImageDrawable(icone)
+        t.text = titulo
+        s.text = sub ?: ""; s.visibility = if (sub.isNullOrEmpty()) View.GONE else View.VISIBLE
+        if (v != null) { v.text = valor?.let { "$it  ›" } ?: ""; v.visibility = if (valor == null) View.GONE else View.VISIBLE }
+        focar(linha, foco)
+        linha.contentDescription = Estilo.textosAVista(linha)
     }
 
     private fun dp(v: Int) = Estilo.dp(a, v)

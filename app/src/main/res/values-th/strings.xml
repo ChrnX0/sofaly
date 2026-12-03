@@ -400,7 +400,6 @@
     <string name="diag_erro">ข้อผิดพลาดของ Launcher</string>
     <string name="diag_apagar">ลบข้อผิดพลาดที่บันทึกไว้</string>
     <string name="diag_apagar_det">ล้างรายการด้านบน (ไม่แตะส่วนอื่น)</string>
-    <string name="diag_rodape">%1$s · ลูกศรเพื่อเลื่อน · BACK เพื่อกลับ</string>
     <string name="diag_app_ok">ไม่มีการขัดข้อง ค้าง หรือปิดผิดปกติใน 7 วันที่ผ่านมา\n\nถ้าแอปเปิดได้แต่ไม่โหลดอะไร ปัญหามักอยู่ที่เครือข่าย: ดูส่วนเครือข่ายในหน้าก่อนหน้า</string>
     <!-- Atualizador.kt -->
     <string name="atu_nunca">ยังไม่ได้ตรวจสอบ</string>

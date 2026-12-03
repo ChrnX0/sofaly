@@ -400,7 +400,6 @@
     <string name="diag_erro">Eroare launcher</string>
     <string name="diag_apagar">Șterge erorile înregistrate</string>
     <string name="diag_apagar_det">Golește lista de mai sus (nu atinge nimic altceva)</string>
-    <string name="diag_rodape">%1$s · săgețile derulează · ÎNAPOI revine</string>
     <string name="diag_app_ok">Nicio blocare, înghețare sau ieșire anormală în ultimele 7 zile.\n\nDacă aplicația se deschide dar nu încarcă nimic, problema este de obicei rețeaua: vedeți secțiunea Rețea de pe ecranul anterior.</string>
     <!-- Atualizador.kt -->
     <string name="atu_nunca">încă neverificat</string>

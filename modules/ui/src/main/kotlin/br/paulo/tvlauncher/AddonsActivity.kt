@@ -458,18 +458,10 @@ class AddonsActivity : Activity() {
             }
             val l = item as Linha
             val linha = (velha as? LinearLayout) ?: quadro.novaLinha(pai.context)
-            val icone = linha.getChildAt(0) as ImageView
-            val textos = linha.getChildAt(1) as LinearLayout
-            val t = textos.getChildAt(0) as TextView
-            val s = textos.getChildAt(1) as TextView
-            for ((tv, cor) in listOf(t to Estilo.TEXTO, s to Estilo.TEXTO_2)) { tv.setTag(R.id.estilo_cor_normal, cor); tv.setTextColor(cor) }
             // Episódio visto ganha o ícone de "continuar" (sem texto novo para traduzir).
             val ep = l.alvo as? EpisodioDe
-            icone.setImageDrawable(IconeMidia(if (ep != null && visto(ep.v.id)) IconeMidia.Tipo.CONTINUAR else l.icone))
-            t.text = l.titulo
-            s.text = l.sub.orEmpty(); s.visibility = if (l.sub.isNullOrEmpty()) View.GONE else View.VISIBLE
-            quadro.nomear(linha)
-            quadro.focar(linha, lista.hasFocus() && p == lista.selectedItemPosition)
+            val icone = IconeMidia(if (ep != null && visto(ep.v.id)) IconeMidia.Tipo.CONTINUAR else l.icone)
+            quadro.preencher(linha, icone, l.titulo, l.sub, foco = lista.hasFocus() && p == lista.selectedItemPosition)
             return linha
         }
     }

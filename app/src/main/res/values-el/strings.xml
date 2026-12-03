@@ -400,7 +400,6 @@
     <string name="diag_erro">Σφάλμα launcher</string>
     <string name="diag_apagar">Διαγραφή καταγεγραμμένων σφαλμάτων</string>
     <string name="diag_apagar_det">Καθαρίζει την παραπάνω λίστα (δεν αγγίζει τίποτα άλλο)</string>
-    <string name="diag_rodape">%1$s · τα βέλη κυλούν · ΠΙΣΩ επιστρέφει</string>
     <string name="diag_app_ok">Καμία κατάρρευση, πάγωμα ή μη κανονική έξοδος τις τελευταίες 7 ημέρες.\n\nΑν η εφαρμογή ανοίγει αλλά δεν φορτώνει τίποτα, το πρόβλημα συνήθως είναι το δίκτυο: δείτε την ενότητα Δίκτυο στην προηγούμενη οθόνη.</string>
     <!-- Atualizador.kt -->
     <string name="atu_nunca">δεν ελέγχθηκε ακόμα</string>

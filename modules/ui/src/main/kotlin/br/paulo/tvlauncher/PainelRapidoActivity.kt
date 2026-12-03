@@ -2,6 +2,7 @@ package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.resources.R
+import br.paulo.tvlauncher.settings.SettingsHost
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -944,6 +945,11 @@ class PainelRapidoActivity : Activity() {
     private fun ligarProtetor() {
         val app = applicationContext
         finish()
+        // Com a home que escurece (o padrão), o descanso é o da HOME (ilha + papel de parede escurecendo): vai para ela.
+        if (SettingsHost.homeDims(app)) {
+            runCatching { startActivity(TvScreens.intent(app, TvScreens.MAIN).putExtra(TvScreens.MAIN_EXTRA_REST, true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            return
+        }
         // Ação sem efeito (Sofy, 25/11/2026): em 6 s o protetor tem que estar na tela; se não, ela vai atrás do shell.
         br.paulo.tvlauncher.observer.SofyRepairTv.expect(app, "tile:screensaver", setOf(br.paulo.tvlauncher.observer.SofyRepair.Need.SHELL), 6_000) { TvScreensaver.isOpen() }
         Fundo.rodar {

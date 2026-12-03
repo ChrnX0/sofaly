@@ -344,7 +344,6 @@
     <string name="diag_erro">Error del launcher</string>
     <string name="diag_apagar">Borrar errores registrados</string>
     <string name="diag_apagar_det">Limpia la lista de arriba (no toca nada más)</string>
-    <string name="diag_rodape">%1$s · flechas desplazan · ATRÁS vuelve</string>
     <string name="diag_app_ok">Sin cierres, bloqueos ni salidas anormales en los últimos 7 días.\n\nSi la app abre pero no carga nada, el problema suele ser la red: mira la sección Red en la pantalla anterior.</string>
     <string name="atu_nunca">aún no verificado</string>
     <string name="atu_android9">requiere Android 9 o más nuevo</string>

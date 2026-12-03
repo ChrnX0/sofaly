@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
+<resources>
+    <string name="ds_secao">Képernyővédő</string>
+    <string name="ds_comecar">Indítás ennyi idő után</string>
+    <string name="ds_comecar_det">Ha ennyi ideig senki sem nyúl a távirányítóhoz, a kezdőképernyőről a háttérkép kivételével minden eltűnik, és megjelenik a képernyővédő.</string>
+    <string name="ds_desligar_det">Ezután a háttérkép egyre sötétebb lesz, amíg a tévé ennyi idő után ki nem kapcsol. A szóló hang használatnak számít (legfeljebb 3 óra); 60 mp-cel előtte figyelmeztet.</string>
+</resources>

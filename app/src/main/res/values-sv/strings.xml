@@ -400,7 +400,6 @@
     <string name="diag_erro">Launcherfel</string>
     <string name="diag_apagar">Ta bort registrerade fel</string>
     <string name="diag_apagar_det">Rensar listan ovan (rör inget annat)</string>
-    <string name="diag_rodape">%1$s · pilar bläddrar · TILLBAKA går tillbaka</string>
     <string name="diag_app_ok">Ingen krasch, frysning eller onormal avslutning de senaste 7 dagarna.\n\nOm appen öppnas men inte laddar något är problemet oftast nätverket: se avsnittet Nätverk på föregående skärm.</string>
     <!-- Atualizador.kt -->
     <string name="atu_nunca">inte kontrollerat än</string>

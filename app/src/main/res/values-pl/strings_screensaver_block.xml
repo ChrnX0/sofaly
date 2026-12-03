@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
+<resources>
+    <string name="ds_secao">Wygaszacz ekranu</string>
+    <string name="ds_comecar">Zacznij po</string>
+    <string name="ds_comecar_det">Bez naciśnięcia pilota przez ten czas z ekranu głównego znika wszystko oprócz tapety i pojawia się wygaszacz.</string>
+    <string name="ds_desligar_det">Od tej chwili tapeta ciemnieje, aż telewizor wyłączy się po tym czasie. Odtwarzany dźwięk liczy się jako użycie (do 3 h); ostrzeżenie pojawia się 60 s wcześniej.</string>
+</resources>

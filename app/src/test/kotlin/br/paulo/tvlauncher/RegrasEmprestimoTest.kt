@@ -116,7 +116,7 @@ class RegrasEmprestimoTest {
             assertTrue(f, CodeSource.file(f).readText().contains("soControle = true"))
         val receiver = CodeSource.file("ControleShizukuReceiver.kt").readText()
         assertTrue(receiver.contains("RegrasEmprestimo.pinPeloAdb("))
-        assertTrue(receiver.contains("RegrasEmprestimo.extraSoDoDono("))
+        assertTrue(receiver.contains("RegrasEmprestimo.extraPermitido("))   // a mesma função que os testes acima conferem
         assertTrue(receiver.contains("RegrasEmprestimo.acaoSoDoDono(intent.action)"))
         assertTrue(CodeSource.file("ShizukuEmbutido.kt").readText().contains("RegrasEmprestimo.adbSoDoDono(parado(ctx), rodando())"))
         assertTrue(receiver.contains("soControle = true"))

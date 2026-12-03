@@ -344,7 +344,6 @@
     <string name="diag_erro">Erreur du launcher</string>
     <string name="diag_apagar">Supprimer les erreurs enregistrées</string>
     <string name="diag_apagar_det">Vide la liste ci-dessus (ne touche à rien d’autre)</string>
-    <string name="diag_rodape">%1$s · flèches pour défiler · RETOUR revient</string>
     <string name="diag_app_ok">Aucun plantage, blocage ni sortie anormale ces 7 derniers jours.\n\nSi l’app s’ouvre mais ne charge rien, le problème vient souvent du réseau : voyez la section Réseau de l’écran précédent.</string>
     <string name="atu_nunca">pas encore vérifié</string>
     <string name="atu_android9">nécessite Android 9 ou plus récent</string>

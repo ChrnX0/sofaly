@@ -344,7 +344,6 @@
     <string name="diag_erro">런처 오류</string>
     <string name="diag_apagar">기록된 오류 삭제</string>
     <string name="diag_apagar_det">위 목록을 지움(다른 것은 건드리지 않음)</string>
-    <string name="diag_rodape">%1$s · 화살표로 스크롤 · 뒤로를 누르면 돌아감</string>
     <string name="diag_app_ok">최근 7일 동안 비정상 종료, 멈춤, 비정상적인 종료가 없습니다.\n\n앱이 열리지만 아무것도 로드되지 않는다면 대개 네트워크 문제입니다. 이전 화면의 네트워크 섹션을 확인하세요.</string>
     <string name="atu_nunca">아직 확인 안 함</string>
     <string name="atu_android9">Android 9 이상 필요</string>

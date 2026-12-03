@@ -344,7 +344,6 @@
     <string name="diag_erro">Galat launcher</string>
     <string name="diag_apagar">Hapus galat tercatat</string>
     <string name="diag_apagar_det">Mengosongkan daftar di atas (tidak menyentuh yang lain)</string>
-    <string name="diag_rodape">%1$s · panah untuk menggulir · BACK kembali</string>
     <string name="diag_app_ok">Tidak ada crash, macet, atau keluar tidak normal dalam 7 hari terakhir.\n\nJika aplikasi terbuka tetapi tidak memuat apa pun, masalahnya biasanya jaringan: lihat bagian Jaringan di layar sebelumnya.</string>
     <string name="atu_nunca">belum diperiksa</string>
     <string name="atu_android9">perlu Android 9 atau lebih baru</string>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
+<resources>
+    <string name="ds_secao">Screensaver</string>
+    <string name="ds_comecar">Start after</string>
+    <string name="ds_comecar_det">With no remote key for this long, everything on the home goes away except the wallpaper, and the screensaver comes in.</string>
+    <string name="ds_desligar_det">From then on the wallpaper gets darker until the TV turns off at this time. Sound playing counts as use (up to 3 h); a warning shows 60 s before.</string>
+</resources>

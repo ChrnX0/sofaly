@@ -344,7 +344,6 @@
     <string name="diag_erro">خطأ في المشغّل</string>
     <string name="diag_apagar">حذف الأخطاء المسجّلة</string>
     <string name="diag_apagar_det">يمسح القائمة أعلاه (لا يمس أي شيء آخر)</string>
-    <string name="diag_rodape">%1$s · الأسهم للتمرير · BACK للرجوع</string>
     <string name="diag_app_ok">لا أعطال ولا تجمّد ولا خروج غير طبيعي في آخر 7 أيام.\n\nإذا فُتح التطبيق ولم يحمّل شيئًا، فالمشكلة عادةً في الشبكة: انظر قسم الشبكة في الشاشة السابقة.</string>
     <string name="atu_nunca">لم يُفحص بعد</string>
     <string name="atu_android9">يحتاج Android 9 أو أحدث</string>

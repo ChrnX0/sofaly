@@ -400,7 +400,6 @@
     <string name="diag_erro">Launcherfeil</string>
     <string name="diag_apagar">Slett registrerte feil</string>
     <string name="diag_apagar_det">Tømmer listen ovenfor (rører ingenting annet)</string>
-    <string name="diag_rodape">%1$s · pilene ruller · TILBAKE går tilbake</string>
     <string name="diag_app_ok">Ingen krasj, frysing eller unormal avslutning de siste 7 dagene.\n\nHvis appen åpnes men ikke laster noe, er problemet som regel nettverket: se Nettverk-delen på forrige skjerm.</string>
     <!-- Atualizador.kt -->
     <string name="atu_nunca">ikke sjekket ennå</string>

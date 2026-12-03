@@ -67,4 +67,39 @@ class LiveChannelsTest {
         assertEquals(listOf("cnn-brasil", "sbt-news", "jovem-pan-news", "sky-news", "nasa"), LiveChannels.ALL.filter { !it.embeds }.map { it.id })
         assertTrue(LiveChannels.ALL.filter { it.hls != null }.all { it.embeds })
     }
+
+    @Test fun todoCanalTemPaisELinguaBemFormados() {
+        for (c in LiveChannels.ALL) {
+            assertTrue(c.id, c.country == null || Regex("[a-z]{2}").matches(c.country!!))
+            assertTrue(c.id, Regex("[a-z]{2}").matches(c.lang))
+        }
+    }
+
+    @Test fun ordemPoePaisDaTvPrimeiroDepoisALingua() {
+        val br = LiveChannels.ordered("BR", "pt")
+        assertEquals(LiveChannels.ALL.size, br.size)
+        val brasileiros = LiveChannels.ALL.filter { it.country == "br" }
+        assertEquals(brasileiros, br.take(brasileiros.size))          // os do Brasil em cima, na ordem do catálogo
+        assertEquals("euronews-pt", br[brasileiros.size].id)           // depois o que fala português
+        // Portugal não tem canal próprio: a Euronews em português sobe para o topo; o resto mantém a ordem.
+        assertEquals("euronews-pt", LiveChannels.ordered("PT", "pt").first { it.country != "br" }.id)
+        assertEquals(LiveChannels.ALL.filter { it.lang == "pt" }, LiveChannels.ordered("PT", "pt").take(LiveChannels.ALL.count { it.lang == "pt" }))
+        // Sem país nem língua: a ordem do catálogo.
+        assertEquals(LiveChannels.ALL, LiveChannels.ordered(null, null))
+        assertEquals(LiveChannels.ALL, LiveChannels.ordered("", ""))
+    }
+
+    @Test fun filtroDePais() {
+        val escolhas = LiveChannels.countryChoices("US", "en")
+        assertEquals("us", escolhas.first())
+        assertTrue(LiveChannels.INTERNATIONAL in escolhas)
+        assertEquals(escolhas.size, escolhas.toSet().size)
+        assertTrue(LiveChannels.filtered("br", "US", "en").all { it.country == "br" })
+        assertTrue(LiveChannels.filtered(LiveChannels.INTERNATIONAL, "US", "en").all { it.country == null })
+        assertEquals(LiveChannels.ordered("US", "en"), LiveChannels.filtered(LiveChannels.ALL_COUNTRIES, "US", "en"))
+        // Escolha guardada de um país que saiu do catálogo: mostra todos, não uma tela vazia.
+        assertEquals(LiveChannels.ordered("US", "en"), LiveChannels.filtered("zz", "US", "en"))
+        // Cada canal aparece em exatamente uma escolha.
+        assertEquals(LiveChannels.ALL.size, escolhas.sumOf { LiveChannels.filtered(it, "US", "en").size })
+    }
 }

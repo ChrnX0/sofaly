@@ -229,7 +229,7 @@ class CastRunner(
         when {
             session.state == CastSession.State.Stopping -> stoppingSince = nowMs
             // STOP saiu: fechar a conexão na hora joga fora a confirmação e não deixa tentar de novo; espera o aparelho dizer que o app saiu.
-            out.isNotEmpty() && stopError == null -> { stopMsg = out.first(); ackRetryAt = nowMs + ackRetryMs; ackDeadline = nowMs + ackWaitMs }
+            out.isNotEmpty() && stopError == null -> { stopMsg = out.last(); ackRetryAt = nowMs + ackRetryMs; ackDeadline = nowMs + ackWaitMs }
             else -> closeLink()
         }
     }

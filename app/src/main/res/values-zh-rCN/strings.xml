@@ -344,7 +344,6 @@
     <string name="diag_erro">启动器错误</string>
     <string name="diag_apagar">删除记录的错误</string>
     <string name="diag_apagar_det">清空上方列表（不影响其他内容）</string>
-    <string name="diag_rodape">%1$s · 方向键滚动 · 返回键返回</string>
     <string name="diag_app_ok">最近 7 天没有崩溃、卡死或异常退出。\n\n如果应用能打开但加载不出内容，问题通常在网络：请查看上一屏的“网络”部分。</string>
     <string name="atu_nunca">尚未检查</string>
     <string name="atu_android9">需要 Android 9 或更高版本</string>

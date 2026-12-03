@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
+<resources>
+    <string name="ds_secao">Spořič obrazovky</string>
+    <string name="ds_comecar">Spustit po</string>
+    <string name="ds_comecar_det">Bez stisknutí ovladače po tuto dobu zmizí z domovské obrazovky vše kromě tapety a objeví se spořič.</string>
+    <string name="ds_desligar_det">Pak tapeta postupně tmavne, až se televize v tuto dobu vypne. Přehrávaný zvuk se počítá jako používání (až 3 h); upozornění se zobrazí 60 s předem.</string>
+</resources>

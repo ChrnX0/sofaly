@@ -143,6 +143,9 @@ object FichaAcoes {
                 if (det != null) addView(det, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(ctx, 8) })
             }
             setOnClickListener { aoApertar() }
+            // Nome no nó do botão (texto + detalhe, "Continuar, 16:48"): com o texto só no filho o TalkBack não lia nada
+            // na ficha (Continuar, Do começo, Trailer, Onde assistir, Sinopse; árvore de acessibilidade da Sala, 03/12/2026).
+            Estilo.nomePelosTextos(this)
         }
 
     /** Detalhe que vai embaixo do texto, e não à direita: o que passa de 5 caracteres (um "16:48" ou "6" fica à direita). */

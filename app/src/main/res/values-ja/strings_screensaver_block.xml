@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
+<resources>
+    <string name="ds_secao">スクリーンセーバー</string>
+    <string name="ds_comecar">開始までの時間</string>
+    <string name="ds_comecar_det">この時間リモコンを操作しないと、ホームから壁紙以外がすべて消え、スクリーンセーバーが表示されます。</string>
+    <string name="ds_desligar_det">その後、壁紙が少しずつ暗くなり、この時間でテレビが消えます。再生中の音は使用中とみなします（最大3時間）。60秒前にお知らせします。</string>
+</resources>

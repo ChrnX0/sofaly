@@ -400,7 +400,6 @@
     <string name="diag_erro">Launcherfout</string>
     <string name="diag_apagar">Geregistreerde fouten wissen</string>
     <string name="diag_apagar_det">Wist de lijst hierboven (verder niets)</string>
-    <string name="diag_rodape">%1$s · pijlen scrollen · TERUG gaat terug</string>
     <string name="diag_app_ok">Geen crash, bevriezing of abnormale afsluiting in de laatste 7 dagen.\n\nAls de app opent maar niets laadt, ligt het probleem meestal aan het netwerk: zie het onderdeel Netwerk op het vorige scherm.</string>
     <!-- Atualizador.kt -->
     <string name="atu_nunca">nog niet gecontroleerd</string>
