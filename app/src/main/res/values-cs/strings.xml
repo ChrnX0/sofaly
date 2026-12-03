@@ -400,7 +400,6 @@
     <string name="diag_erro">Chyba launcheru</string>
     <string name="diag_apagar">Smazat zaznamenané chyby</string>
     <string name="diag_apagar_det">Vymaže seznam výše (ničeho jiného se nedotkne)</string>
-    <string name="diag_rodape">%1$s · šipky posouvají · ZPĚT se vrátí</string>
     <string name="diag_app_ok">Žádný pád, zamrznutí ani neobvyklé ukončení za posledních 7 dní.\n\nPokud se aplikace otevře, ale nic nenačte, problém je obvykle v síti: viz sekce Síť na předchozí obrazovce.</string>
     <!-- Atualizador.kt -->
     <string name="atu_nunca">zatím nezkontrolováno</string>

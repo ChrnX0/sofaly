@@ -400,7 +400,6 @@
     <string name="diag_erro">Launcher-hiba</string>
     <string name="diag_apagar">Rögzített hibák törlése</string>
     <string name="diag_apagar_det">Törli a fenti listát (mást nem érint)</string>
-    <string name="diag_rodape">%1$s · a nyilak görgetnek · a VISSZA visszalép</string>
     <string name="diag_app_ok">Az elmúlt 7 napban nem volt összeomlás, lefagyás vagy rendellenes kilépés.\n\nHa az alkalmazás megnyílik, de nem tölt be semmit, a probléma általában a hálózat: nézze meg az előző képernyő Hálózat részét.</string>
     <!-- Atualizador.kt -->
     <string name="atu_nunca">még nincs ellenőrizve</string>
