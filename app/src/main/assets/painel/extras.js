@@ -140,8 +140,8 @@ $('btnFiltroExtras').addEventListener('click', async () => {
     await carregarChavesExtras(await chamar('POST', '/api/extras/filtro', {
       inicio: minutos($('filtroInicio').value), fim: minutos($('filtroFim').value), forca: Number($('filtroForca').value),
     }));
-    mostrar($('statusExtras'), 'Filtro salvo.');
-  } catch (e) { mostrar($('statusExtras'), textoErro(e)); }
+    mostrar($('statusFiltro'), 'Filtro salvo.');   // no cartão do filtro (Tela e energia); #statusExtras fica em Avançado
+  } catch (e) { mostrar($('statusFiltro'), textoErro(e)); }
 });
 
 // ---------- tela ao vivo (H.264 cru em quadros [4 bytes de tamanho][NAL], ver VideoAoVivo.kt) ----------
@@ -602,7 +602,8 @@ $('btnTeclas').addEventListener('click', async () => {
   try {
     await chamar('POST', '/api/extras/teclas/armar');
     if (minha !== geracaoTeclas) return;
-    const saida = $('saidaExtras');
+    // Saída própria (Sala 03/12, item 400): na #saidaExtras, a volta de 1 s apagava o diário de DNS logo depois de aparecer.
+    const saida = $('saidaTeclas');
     mostrar(saida, 'Armado. Aperte os botões do controle...');
     const fim = Date.now() + 120000;
     const ler = async () => {
@@ -619,7 +620,7 @@ $('btnTeclas').addEventListener('click', async () => {
       if (Date.now() < fim && abaAberta('extras')) timerTeclas = setTimeout(ler, 1000);
     };
     ler();
-  } catch (e) { if (minha === geracaoTeclas) mostrar($('saidaExtras'), textoErro(e)); }
+  } catch (e) { if (minha === geracaoTeclas) mostrar($('saidaTeclas'), textoErro(e)); }
 });
 
 $('btnDiarioDns').addEventListener('click', async () => {
