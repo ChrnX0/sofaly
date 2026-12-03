@@ -100,7 +100,8 @@ class ApiTvRedeTest {
         respostas["/api/tela/tecla"] = 200 to """{"ok":true}"""
         val r = ApiTv.tecla(tv, "ok")
         assertEquals(200, r.codigo)
-        val p = pedidos.single()
+        // Pode haver um pedido de sessão antes da tecla: o que vale é o da tecla.
+        val p = pedidos.single { it.linha.startsWith("POST /api/tela/tecla") }
         assertEquals("POST /api/tela/tecla HTTP/1.1", p.linha)
         assertEquals("https://127.0.0.1:${Pareamento.PORTA_HTTPS}", p.cab["origin"])
         assertEquals("1", p.cab["x-painel"])
