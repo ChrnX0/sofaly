@@ -13,6 +13,6 @@
     <string name="uso_cuidar_longe">Veiller à distance</string>
     <string name="uso_cuidar_longe_det">Désactivé tant que la personne qui vit là n\'a pas accepté sur la TV.</string>
     <string name="uso_cartoes">Grandes cartes à la place de l\'écran d\'accueil</string>
-    <string name="uso_cartoes_det">Quelques grandes applis, noms lus à voix haute et un bouton \"Demander de l\'aide\" (une fois un téléphone de la famille configuré). Pour désactiver, le PIN est demandé.</string>
+    <string name="uso_cartoes_det">Quelques grandes apps, noms lus à voix haute et un bouton \"Demander de l\'aide\" (une fois un téléphone de la famille configuré). Pour désactiver, le PIN est demandé.</string>
     <string name="uso_trocar_det">Actuellement : %1$s.</string>
 </resources>
