@@ -52,6 +52,7 @@ import br.paulo.tvlauncher.epLegivel
 import br.paulo.tvlauncher.mostrarCapaAtalho
 import br.paulo.tvlauncher.mostrarCapaDoApp
 import br.paulo.tvlauncher.subApp
+import br.paulo.tvlauncher.tipoDaCapa
 
 /** Movimento dos ícones da cruz (MovimentoAdaptativo). Saiu da MainActivity na refatoração de 21/11/2026. */
 
@@ -97,12 +98,9 @@ internal fun MainActivity.arteDoItem(item: HomeCruz.Item) {
     else (fundo as? WallpaperPluginView)?.focar(item.nome, pacoteDoItem(item.id))
     if (capa.desligada) return
     val id = item.id.removePrefix(PREFIXO_CONTINUAR)   // o Continuar de cada mundo mostra a arte do que ele retoma
+    val atalho = tipoDaCapa(id)   // TV, Séries, Filmes, Na rede, Jogos (a mesma regra da arte que chega depois)
     when {
-        id == "tv" || id == "c:tv" -> mostrarCapaAtalho(IconeApp.Tipo.TV)
-        id == "series" || id == "c:serie" -> mostrarCapaAtalho(IconeApp.Tipo.SERIES)
-        id == "filmes" || id == "c:filme" -> mostrarCapaAtalho(IconeApp.Tipo.FILMES)
-        id == "rede" -> mostrarCapaAtalho(IconeApp.Tipo.REDE)
-        id == "central" -> mostrarCapaAtalho(IconeApp.Tipo.JOGOS)
+        atalho != null -> mostrarCapaAtalho(atalho)
         id.startsWith("app:") -> mostrarCapaDoApp(id.removePrefix("app:"), null)
         id.startsWith("c:jogo:") -> mostrarCapaDoApp(id.removePrefix("c:jogo:"), null)
         id.startsWith("c:midia:") -> mostrarCapaDoApp(id.removePrefix("c:midia:"), null)
