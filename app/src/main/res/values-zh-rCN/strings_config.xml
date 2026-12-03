@@ -120,8 +120,8 @@
     <string name="cl_protetor">屏保</string>
     <string name="cl_protetor_det">屏保启动前的空闲时间</string>
     <string name="cl_desligar">空闲时关机</string>
-    <string name="cl_desligar_det">正在播放的视频算作使用；关机前 60 秒提醒</string>
-    <string name="cl_visita_det">隐藏个人资料、日历和下方勾选的应用</string>
+    <string name="cl_desligar_det">任何应用正在播放的声音都算作使用（最多 3 小时无按键）；关机前 60 秒提醒</string>
+    <string name="cl_visita_det">隐藏个人资料、日历和你选择的应用</string>
     <string name="cl_apps_visita">访客模式下隐藏的应用</string>
     <string name="cl_carregando_apps">正在加载应用…</string>
     <string name="cl_vpn_nao_fixa">启动器不固定 VPN</string>
@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">当前 PIN</string>
     <string name="cl_entrar_celular">用手机登录</string>
     <string name="cl_entrar_celular_det">显示二维码：手机扫描后无需 PIN 即可打开面板</string>
-    <string name="cl_ligue_painel">请先开启面板（上方的“面板”一行）</string>
+    <string name="cl_ligue_painel">请先开启浏览器面板（设置 › 远程访问）</string>
     <string name="cl_pin_painel">面板 PIN</string>
     <string name="cl_ultimos">最近访问</string>
     <string name="cl_nenhum_ainda">暂无</string>
@@ -167,7 +167,7 @@
     <string name="cl_escondido">已在电视上隐藏</string>
     <string name="cl_limpeza">预装应用清理</string>
     <string name="cl_nenhum_liberado">还没有可清理的应用</string>
-    <string name="cl_nenhum_liberado_det">只显示在此电视上逐一测试过的应用（见 Debloat.kt）</string>
+    <string name="cl_nenhum_liberado_det">只显示在此电视上逐一测试过的应用</string>
     <string name="cl_ocultar_perde">隐藏后将无法使用：%1$s</string>
     <string name="cl_nao_mudou">无法更改（没有设备所有者，也没有已配对的内置 Shell？）</string>
     <string name="cl_sugestoes">适合这台电视的建议</string>
@@ -199,7 +199,7 @@
     <string name="cl_gravando">正在保存…</string>
     <string name="cl_pin_definido">PIN 已设置</string>
     <string name="cl_cep">CEP – 巴西邮政编码（8 位数字）</string>
-    <string name="cl_numero_casa">门牌号（可选）</string>
+    <string name="cl_numero_casa">门牌号（可选，不影响天气预报）</string>
     <string name="cl_ligado">开</string>
     <string name="cl_desligado">关</string>
     <string name="cl_db_talkback_perde">供视障用户使用的屏幕阅读器</string>

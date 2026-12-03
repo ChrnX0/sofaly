@@ -120,8 +120,8 @@
     <string name="cl_protetor">Trình bảo vệ màn hình</string>
     <string name="cl_protetor_det">Thời gian chờ trước khi bật trình bảo vệ màn hình</string>
     <string name="cl_desligar">Tắt khi không dùng</string>
-    <string name="cl_desligar_det">Video đang phát được tính là đang dùng; báo trước 60 giây</string>
-    <string name="cl_visita_det">Ẩn hồ sơ, lịch và các ứng dụng được đánh dấu bên dưới</string>
+    <string name="cl_desligar_det">Âm thanh phát trong bất kỳ ứng dụng nào cũng được tính là đang dùng (tối đa 3 giờ không nhấn phím); báo trước 60 giây</string>
+    <string name="cl_visita_det">Ẩn hồ sơ, lịch và các ứng dụng bạn chọn</string>
     <string name="cl_apps_visita">Ứng dụng ẩn ở chế độ khách</string>
     <string name="cl_carregando_apps">Đang tải ứng dụng…</string>
     <string name="cl_vpn_nao_fixa">launcher không ghim VPN</string>
@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">PIN hiện tại</string>
     <string name="cl_entrar_celular">Đăng nhập từ điện thoại</string>
     <string name="cl_entrar_celular_det">Hiện mã QR: điện thoại quét và mở bảng điều khiển không cần PIN</string>
-    <string name="cl_ligue_painel">hãy bật bảng điều khiển trước (dòng Bảng điều khiển, ở trên)</string>
+    <string name="cl_ligue_painel">hãy bật Bảng điều khiển trình duyệt trước (Cài đặt › Truy cập từ xa)</string>
     <string name="cl_pin_painel">PIN bảng điều khiển</string>
     <string name="cl_ultimos">Truy cập gần đây</string>
     <string name="cl_nenhum_ainda">chưa có</string>
@@ -167,7 +167,7 @@
     <string name="cl_escondido">ẩn trên TV</string>
     <string name="cl_limpeza">Dọn ứng dụng cài sẵn</string>
     <string name="cl_nenhum_liberado">Chưa dọn ứng dụng nào</string>
-    <string name="cl_nenhum_liberado_det">Chỉ hiện các ứng dụng đã được thử từng cái trên TV này (xem Debloat.kt)</string>
+    <string name="cl_nenhum_liberado_det">Chỉ hiện các ứng dụng đã được thử từng cái trên TV này</string>
     <string name="cl_ocultar_perde">ẩn nó sẽ tắt: %1$s</string>
     <string name="cl_nao_mudou">không đổi được (không có Device Owner và chưa ghép nối shell tích hợp?)</string>
     <string name="cl_sugestoes">Gợi ý cho TV này</string>
@@ -199,7 +199,7 @@
     <string name="cl_gravando">đang lưu…</string>
     <string name="cl_pin_definido">Đã đặt PIN</string>
     <string name="cl_cep">CEP – mã bưu chính Brazil (8 chữ số)</string>
-    <string name="cl_numero_casa">Số nhà (không bắt buộc)</string>
+    <string name="cl_numero_casa">Số nhà (không bắt buộc, không thay đổi dự báo)</string>
     <string name="cl_ligado">bật</string>
     <string name="cl_desligado">tắt</string>
     <string name="cl_db_talkback_perde">trình đọc màn hình cho người khiếm thị</string>

@@ -91,12 +91,6 @@ function desenharVisuais(r) {
   }));
 }
 
-/** O que não vale na barra única some (onda A): o tamanho da cruz só existe no jeito cruz. */
-function esconderOQueNaoVale(r) {
-  const cruz = document.querySelector('[data-fino="sz"]');
-  if (cruz) cruz.closest('.linha-fino').hidden = !!r.barraUnica;
-}
-
 // ---- pedido em frase (onda E): o mesmo entendimento da TV (SettingsIntents.kt), com as frases do idioma dela.
 const normalizarPedido = (t) => (t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
   .replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -143,7 +137,7 @@ function itemDoPedido(frase) {
   // eslint-disable-next-line no-global-assign
   desenharConfig = function (r) {
     desenharAntes(r);
-    try { desenharObjetivos(r); desenharVisuais(r); esconderOQueNaoVale(r); } catch (e) { console.warn('patterns', e); }
+    try { desenharObjetivos(r); desenharVisuais(r); } catch (e) { console.warn('patterns', e); }
   };
   if (typeof estadoConfig !== 'undefined' && estadoConfig) desenharConfig(estadoConfig);
 })();

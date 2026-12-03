@@ -120,8 +120,8 @@
     <string name="cl_protetor">Spořič obrazovky</string>
     <string name="cl_protetor_det">Doba nečinnosti před spuštěním spořiče</string>
     <string name="cl_desligar">Vypnout při nečinnosti</string>
-    <string name="cl_desligar_det">Přehrávané video se počítá jako použití; varuje 60 s předem</string>
-    <string name="cl_visita_det">Skryje profil, kalendář a aplikace zaškrtnuté níže</string>
+    <string name="cl_desligar_det">Přehrávaný zvuk v jakékoli aplikaci se počítá jako použití (až 3 h bez stisku tlačítka); varuje 60 s předem</string>
+    <string name="cl_visita_det">Skryje profil, kalendář a aplikace, které vyberete</string>
     <string name="cl_apps_visita">Aplikace skryté v režimu pro hosty</string>
     <string name="cl_carregando_apps">Načítají se aplikace…</string>
     <string name="cl_vpn_nao_fixa">launcher nepřipíná VPN</string>
@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">Aktuální PIN</string>
     <string name="cl_entrar_celular">Přihlásit se z telefonu</string>
     <string name="cl_entrar_celular_det">Ukáže QR kód: telefon ho naskenuje a otevře panel bez PINu</string>
-    <string name="cl_ligue_painel">nejprve zapněte panel (řádek Panel výše)</string>
+    <string name="cl_ligue_painel">nejprve zapněte Panel v prohlížeči (Nastavení › Vzdálený přístup)</string>
     <string name="cl_pin_painel">PIN panelu</string>
     <string name="cl_ultimos">Nedávné přístupy</string>
     <string name="cl_nenhum_ainda">zatím žádné</string>
@@ -167,7 +167,7 @@
     <string name="cl_escondido">skryté na televizoru</string>
     <string name="cl_limpeza">Úklid předinstalovaných aplikací</string>
     <string name="cl_nenhum_liberado">Zatím nebyly uklizeny žádné aplikace</string>
-    <string name="cl_nenhum_liberado_det">Zobrazí se jen aplikace jednotlivě otestované na tomto televizoru (viz Debloat.kt)</string>
+    <string name="cl_nenhum_liberado_det">Zobrazí se jen aplikace jednotlivě otestované na tomto televizoru</string>
     <string name="cl_ocultar_perde">jejím skrytím se vypne: %1$s</string>
     <string name="cl_nao_mudou">nepodařilo se změnit (není Device Owner ani spárovaný vestavěný shell?)</string>
     <string name="cl_sugestoes">Návrhy pro tento televizor</string>
@@ -199,7 +199,7 @@
     <string name="cl_gravando">ukládá se…</string>
     <string name="cl_pin_definido">PIN nastaven</string>
     <string name="cl_cep">CEP – brazilské PSČ (8 číslic)</string>
-    <string name="cl_numero_casa">Číslo domu (volitelné)</string>
+    <string name="cl_numero_casa">Číslo domu (volitelné, nemění předpověď)</string>
     <string name="cl_ligado">zapnuto</string>
     <string name="cl_desligado">vypnuto</string>
     <string name="cl_db_talkback_perde">čtečka obrazovky pro nevidomé</string>

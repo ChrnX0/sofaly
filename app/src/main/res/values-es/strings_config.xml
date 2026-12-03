@@ -120,8 +120,8 @@
     <string name="cl_protetor">Protector de pantalla</string>
     <string name="cl_protetor_det">Tiempo inactiva antes de que empiece el protector</string>
     <string name="cl_desligar">Apagar sin uso</string>
-    <string name="cl_desligar_det">Un video reproduciéndose cuenta como uso; avisa 60 s antes</string>
-    <string name="cl_visita_det">Oculta el perfil, el calendario y las apps marcadas abajo</string>
+    <string name="cl_desligar_det">El sonido reproduciéndose en cualquier app cuenta como uso (hasta 3 h sin pulsar una tecla); avisa 60 s antes</string>
+    <string name="cl_visita_det">Oculta el perfil, el calendario y las apps que elijas</string>
     <string name="cl_apps_visita">Apps ocultas en modo invitado</string>
     <string name="cl_carregando_apps">Cargando apps…</string>
     <string name="cl_vpn_nao_fixa">el launcher no fija ninguna VPN</string>
@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">PIN actual</string>
     <string name="cl_entrar_celular">Iniciar sesión desde el teléfono</string>
     <string name="cl_entrar_celular_det">Muestra un código QR: tu teléfono lo escanea y abre el panel sin el PIN</string>
-    <string name="cl_ligue_painel">activa el panel primero (línea Panel, arriba)</string>
+    <string name="cl_ligue_painel">activa primero el panel del navegador (Ajustes › Acceso remoto)</string>
     <string name="cl_pin_painel">PIN del panel</string>
     <string name="cl_ultimos">Accesos recientes</string>
     <string name="cl_nenhum_ainda">ninguno aún</string>
@@ -167,7 +167,7 @@
     <string name="cl_escondido">oculto en la TV</string>
     <string name="cl_limpeza">Limpieza de apps preinstaladas</string>
     <string name="cl_nenhum_liberado">Aún no hay apps habilitadas</string>
-    <string name="cl_nenhum_liberado_det">Solo aparecen las apps probadas una a una en esta TV (ver Debloat.kt)</string>
+    <string name="cl_nenhum_liberado_det">Solo aparecen las apps probadas una a una en esta TV</string>
     <string name="cl_ocultar_perde">ocultarla desactiva: %1$s</string>
     <string name="cl_nao_mudou">no se pudo cambiar (¿sin Device Owner y sin shell propio vinculado?)</string>
     <string name="cl_sugestoes">Sugerencias para este televisor</string>
@@ -199,7 +199,7 @@
     <string name="cl_gravando">guardando…</string>
     <string name="cl_pin_definido">PIN definido</string>
     <string name="cl_cep">CEP: código postal brasileño (8 dígitos)</string>
-    <string name="cl_numero_casa">Número de la casa (opcional)</string>
+    <string name="cl_numero_casa">Número de la casa (opcional, no cambia el pronóstico)</string>
     <string name="cl_ligado">activado</string>
     <string name="cl_desligado">desactivado</string>
     <string name="cl_db_talkback_perde">el lector de pantalla para personas ciegas</string>

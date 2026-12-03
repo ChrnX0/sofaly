@@ -120,8 +120,8 @@
     <string name="cl_protetor">화면 보호기</string>
     <string name="cl_protetor_det">화면 보호기 시작 전 대기 시간</string>
     <string name="cl_desligar">사용하지 않을 때 끄기</string>
-    <string name="cl_desligar_det">재생 중인 동영상은 사용으로 간주, 60초 전에 경고</string>
-    <string name="cl_visita_det">프로필, 캘린더, 아래에서 선택한 앱을 숨김</string>
+    <string name="cl_desligar_det">어떤 앱에서든 소리가 재생 중이면 사용으로 간주(키 입력 없이 최대 3시간), 60초 전에 경고</string>
+    <string name="cl_visita_det">프로필, 캘린더, 선택한 앱을 숨김</string>
     <string name="cl_apps_visita">게스트 모드에서 숨기는 앱</string>
     <string name="cl_carregando_apps">앱 로드 중…</string>
     <string name="cl_vpn_nao_fixa">런처가 VPN을 고정하지 않음</string>
@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">현재 PIN</string>
     <string name="cl_entrar_celular">휴대폰으로 로그인</string>
     <string name="cl_entrar_celular_det">QR 코드 표시: 휴대폰으로 스캔하면 PIN 없이 패널이 열림</string>
-    <string name="cl_ligue_painel">먼저 패널을 켜세요(위의 패널 줄)</string>
+    <string name="cl_ligue_painel">먼저 브라우저 패널을 켜세요(설정 › 원격 액세스)</string>
     <string name="cl_pin_painel">패널 PIN</string>
     <string name="cl_ultimos">최근 접속</string>
     <string name="cl_nenhum_ainda">아직 없음</string>
@@ -167,7 +167,7 @@
     <string name="cl_escondido">TV에서 숨김</string>
     <string name="cl_limpeza">사전 설치 앱 정리</string>
     <string name="cl_nenhum_liberado">아직 정리 가능한 앱 없음</string>
-    <string name="cl_nenhum_liberado_det">이 TV에서 하나씩 테스트한 앱만 표시됩니다(Debloat.kt 참조)</string>
+    <string name="cl_nenhum_liberado_det">이 TV에서 하나씩 테스트한 앱만 표시됩니다</string>
     <string name="cl_ocultar_perde">숨기면 사용할 수 없음: %1$s</string>
     <string name="cl_nao_mudou">변경할 수 없음(기기 소유자가 없고 내장 셸도 페어링되지 않음?)</string>
     <string name="cl_sugestoes">이 TV를 위한 추천</string>
@@ -199,7 +199,7 @@
     <string name="cl_gravando">저장 중…</string>
     <string name="cl_pin_definido">PIN 설정됨</string>
     <string name="cl_cep">CEP – 브라질 우편번호(8자리)</string>
-    <string name="cl_numero_casa">집 번호(선택 사항)</string>
+    <string name="cl_numero_casa">집 번호(선택 사항, 예보는 바뀌지 않음)</string>
     <string name="cl_ligado">켜짐</string>
     <string name="cl_desligado">꺼짐</string>
     <string name="cl_db_talkback_perde">시각 장애인용 화면 낭독기</string>

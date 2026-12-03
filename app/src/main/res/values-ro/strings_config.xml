@@ -120,8 +120,8 @@
     <string name="cl_protetor">Screensaver</string>
     <string name="cl_protetor_det">Timp de inactivitate înainte de screensaver</string>
     <string name="cl_desligar">Oprire la inactivitate</string>
-    <string name="cl_desligar_det">Un videoclip redat contează ca utilizare; avertizează cu 60 s înainte</string>
-    <string name="cl_visita_det">Ascunde profilul, calendarul și aplicațiile bifate mai jos</string>
+    <string name="cl_desligar_det">Sunetul redat în orice aplicație contează ca utilizare (până la 3 h fără apăsarea unei taste); avertizează cu 60 s înainte</string>
+    <string name="cl_visita_det">Ascunde profilul, calendarul și aplicațiile pe care le alegeți</string>
     <string name="cl_apps_visita">Aplicații ascunse în modul invitat</string>
     <string name="cl_carregando_apps">Se încarcă aplicațiile…</string>
     <string name="cl_vpn_nao_fixa">launcherul nu fixează un VPN</string>
@@ -143,7 +143,7 @@
     <string name="cl_pin_atual">PIN-ul curent</string>
     <string name="cl_entrar_celular">Conectare de pe telefon</string>
     <string name="cl_entrar_celular_det">Arată un cod QR: telefonul îl scanează și deschide panoul fără PIN</string>
-    <string name="cl_ligue_painel">activați mai întâi panoul (rândul Panou, mai sus)</string>
+    <string name="cl_ligue_painel">activați mai întâi Panou în browser (Setări › Acces la distanță)</string>
     <string name="cl_pin_painel">PIN-ul panoului</string>
     <string name="cl_ultimos">Accesări recente</string>
     <string name="cl_nenhum_ainda">încă niciuna</string>
@@ -167,7 +167,7 @@
     <string name="cl_escondido">ascunsă pe TV</string>
     <string name="cl_limpeza">Curățarea aplicațiilor preinstalate</string>
     <string name="cl_nenhum_liberado">Încă nicio aplicație curățată</string>
-    <string name="cl_nenhum_liberado_det">Apar doar aplicațiile testate una câte una pe acest TV (vezi Debloat.kt)</string>
+    <string name="cl_nenhum_liberado_det">Apar doar aplicațiile testate una câte una pe acest TV</string>
     <string name="cl_ocultar_perde">ascunderea ei dezactivează: %1$s</string>
     <string name="cl_nao_mudou">nu s-a putut schimba (fără Device Owner și fără shell propriu asociat?)</string>
     <string name="cl_sugestoes">Sugestii pentru acest TV</string>
@@ -199,7 +199,7 @@
     <string name="cl_gravando">se salvează…</string>
     <string name="cl_pin_definido">PIN setat</string>
     <string name="cl_cep">CEP – cod poștal brazilian (8 cifre)</string>
-    <string name="cl_numero_casa">Număr casă (opțional)</string>
+    <string name="cl_numero_casa">Număr casă (opțional, nu schimbă prognoza)</string>
     <string name="cl_ligado">activat</string>
     <string name="cl_desligado">dezactivat</string>
     <string name="cl_db_talkback_perde">cititorul de ecran pentru nevăzători</string>
