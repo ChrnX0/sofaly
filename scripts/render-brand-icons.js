@@ -53,7 +53,9 @@ const ALVOS = [
   ['site/assets/favicon-180.png', 180, 0.80, 'tile'],
 ];
 
-(async () => {
+module.exports = { simbolo, svg, CAIXA, TILE, ORANGE };
+
+if (require.main === module) (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage();
   for (const [saida, lado, escala, fundo] of ALVOS) {
