@@ -12,14 +12,17 @@ import br.paulo.tvlauncher.resources.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
+import org.robolectric.android.controller.ActivityController
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.ConscryptMode
 import org.robolectric.shadows.ShadowDialog
+import org.robolectric.shadows.ShadowLooper
 import org.robolectric.shadows.ShadowToast
 
 /**
@@ -27,16 +30,23 @@ import org.robolectric.shadows.ShadowToast
  * (PinNaTela com soControle), o OK só confirma quando a tecla que o gerou veio de um controle de verdade. Um clique sem
  * tecla nenhuma (acessibilidade, performClick) ou depois de uma tecla injetada pelo shell (`input keyevent`: aparelho
  * VIRTUAL_KEYBOARD sem fonte HDMI) é recusado e o diálogo continua aberto.
+ *
+ * Main vermelha 03/12/2026 (NPE em ShadowToast.show no setup do teste SEGUINTE): o OK que confere roda o PBKDF2 em fundo
+ * e volta à tela por runOnUiThread. O teste acabava antes, e esse post ficava no looper principal até o próximo teste
+ * do mesmo sandbox, cujo setup o rodava com a Activity e o Toast do teste velho. Agora quem confere espera a resposta
+ * dentro do próprio teste ([esperarAviso]) e o @After destrói a Activity (um post atrasado para no isDestroyed).
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 @ConscryptMode(ConscryptMode.Mode.OFF)
 class PinSoControleTest {
     private lateinit var tela: Activity
+    private lateinit var controle: ActivityController<Activity>
     private var acertou = false
 
     @Before fun preparar() {
-        tela = Robolectric.buildActivity(Activity::class.java).setup().get()
+        controle = Robolectric.buildActivity(Activity::class.java).setup()
+        tela = controle.get()
         PainelArmazem.definirPin(tela, "135790")
         acertou = false
     }
@@ -46,6 +56,22 @@ class PinSoControleTest {
         val d = ShadowDialog.getLatestDialog() as CaixaTv.Janela
         assertTrue(d.isShowing)
         return d
+    }
+
+    @After fun fechar() {
+        controle.pause().stop().destroy()
+        ShadowLooper.idleMainLooper()
+    }
+
+    /** Espera a conferência em fundo voltar à tela (até 20 s: o PBKDF2 é lento no CI) e devolve o último aviso. */
+    private fun esperarAviso(esperado: String): String? {
+        val ate = System.currentTimeMillis() + 20_000
+        while (System.currentTimeMillis() < ate) {
+            ShadowLooper.idleMainLooper()
+            if (ShadowToast.getTextOfLatestToast() == esperado) return esperado
+            Thread.sleep(20)
+        }
+        return ShadowToast.getTextOfLatestToast()
     }
 
     private fun ok(d: CaixaTv.Janela) = d.getButton(DialogInterface.BUTTON_POSITIVE)!!
@@ -77,6 +103,9 @@ class PinSoControleTest {
         d.dispatchKeyEvent(tecla(KeyEvent.ACTION_DOWN, InputDevice.SOURCE_HDMI))
         ok(d).performClick()
         assertFalse("OK do controle fecha e confere o PIN", d.isShowing)
+        // Campo vazio = PIN errado: a conferência termina aqui dentro, não no teste seguinte.
+        assertEquals(tela.getString(R.string.player_pin_errado), esperarAviso(tela.getString(R.string.player_pin_errado)))
+        assertFalse(acertou)
     }
 
     /** Contraprova: sem soControle (PIN comum das Configurações), o clique confirma como sempre. */
@@ -84,5 +113,6 @@ class PinSoControleTest {
         val d = abrir(soControle = false)
         ok(d).performClick()
         assertFalse(d.isShowing)
+        assertEquals(tela.getString(R.string.player_pin_errado), esperarAviso(tela.getString(R.string.player_pin_errado)))
     }
 }
