@@ -18,9 +18,12 @@ class HomeDrawDebugTest {
         try {
             assertTrue(HomeDrawDebug.comando("fundo,sombra_texto").startsWith("desligadas=fundo,sombra_texto"))
             assertEquals(setOf("fundo", "sombra_texto"), HomeDrawDebug.desligadas)
+            assertTrue(HomeDrawDebug.comando("", "sombra_foco, nada").contains("reducoes=sombra_foco"))
+            assertEquals(setOf("sombra_foco"), HomeDrawDebug.reducoes)
             assertTrue(HomeDrawDebug.comando("").startsWith("desligadas=nenhuma"))
+            assertEquals(emptySet<String>(), HomeDrawDebug.reducoes)
             assertEquals(emptySet<String>(), HomeDrawDebug.desligadas)
-            assertEquals("a HOME se refaz a cada troca", 2, refez)
+            assertEquals("a HOME se refaz a cada troca", 3, refez)
         } finally { HomeDrawDebug.aoMudar = null; HomeDrawDebug.comando(null) }
     }
 }
