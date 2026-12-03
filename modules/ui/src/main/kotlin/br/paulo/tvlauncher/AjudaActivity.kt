@@ -25,9 +25,12 @@ class AjudaActivity : Activity() {
     companion object {
         const val EXTRA_TOPICO = "topico"   // índice em Manual.TOPICOS
 
-        /** O texto de [id]/[parte] no idioma da TV. O ManualTest garante que o recurso existe nos dois idiomas. */
+        /**
+         * O texto de [id]/[parte] no idioma da TV. O ManualTest garante que o recurso existe nos dois idiomas. Na versão
+         * da Play, os assuntos de [Manual.PLAY_TEXT] usam o texto sem autoatualização nem APK.
+         */
         fun texto(ctx: Context, id: String, parte: Manual.Parte): String {
-            val res = ctx.resources.getIdentifier(Manual.recurso(id, parte), "string", ctx.packageName)
+            val res = ctx.resources.getIdentifier(Manual.recurso(id, parte, BuildConfig.PLAY), "string", ctx.packageName)
             return if (res != 0) ctx.getString(res) else ""
         }
     }
