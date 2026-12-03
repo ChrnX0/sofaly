@@ -33,4 +33,16 @@ class ServiceAccountsUnreadableTest {
         assertTrue("sair de um serviço não apaga o arquivo dos outros", arq.exists())
         assertEquals(ilegivel, arq.readText())
     }
+
+    /** Arquivo estragado (nem JSON) nunca vai abrir: vai para servicos.json.ilegivel em vez de travar o login para sempre. */
+    @Test fun arquivoEstragadoVaiDeLado() {
+        val arq = File(PlayerArmazem.pasta(ctx), "servicos.json")
+        val deLado = File(arq.parentFile, "servicos.json.ilegivel")
+        deLado.delete()
+        arq.writeText("lixo")
+        ServicosContas.definir(ctx, Servico.MDBLIST, ServicosFilmes.Conta("chave", usuario = "ana"))
+        assertEquals("lixo", deLado.readText())
+        assertTrue(ServicosContas.nuncaVaiAbrir(javax.crypto.AEADBadTagException()))
+        assertFalse("soluço do Keystore não põe de lado", ServicosContas.nuncaVaiAbrir(java.security.InvalidKeyException()))
+    }
 }

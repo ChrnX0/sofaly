@@ -25,7 +25,11 @@ class JellyfinTest {
         val doNas = Jellyfin.lerAchado("""{"Address":"http://192.168.0.5:8096","Name":"NAS"}""")!!
         assertEquals(doNas, Jellyfin.doRemetente(doNas, "192.168.0.5"))
         val forasteiro = Jellyfin.lerAchado("""{"Address":"https://ataque.example","Name":"Jellyfin"}""")!!
-        assertEquals(Jellyfin.Achado("Jellyfin", "http://192.168.0.9:8096"), Jellyfin.doRemetente(forasteiro, "192.168.0.9"))
+        assertEquals(Jellyfin.Achado("Jellyfin", "http://192.168.0.9:8096"), Jellyfin.doRemetente(forasteiro, "192.168.0.9") { listOf("203.0.113.4") })
+        // Nome que resolve para quem respondeu (PublishedServerUrl com HTTPS): fica como veio.
+        val nomeHttps = Jellyfin.lerAchado("""{"Address":"https://nas.lan:8920","Name":"NAS"}""")!!
+        assertEquals(nomeHttps, Jellyfin.doRemetente(nomeHttps, "192.168.0.5") { if (it == "nas.lan") listOf("192.168.0.5") else emptyList() })
+        assertEquals("http://192.168.0.9:8096", Jellyfin.doRemetente(nomeHttps, "192.168.0.9") { listOf("192.168.0.5") }!!.endereco)
         val outroIp = Jellyfin.lerAchado("""{"Address":"http://10.0.0.7:8097"}""")!!
         assertEquals(Jellyfin.Achado("http://192.168.0.9:8097", "http://192.168.0.9:8097"), Jellyfin.doRemetente(outroIp, "192.168.0.9"))
         assertNull("só IPv4", Jellyfin.doRemetente(doNas, "fe80::1%wlan0"))

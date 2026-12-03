@@ -75,9 +75,27 @@ object ServicosContas {
         }.onFailure { Log.w(TAG, "não gravei as contas: ${it.javaClass.simpleName}") }.isSuccess
     }
 
-    /** Troca (ou tira, [c] null) uma conta. Arquivo ilegível agora: não grava nada e devolve false (as outras ficam). */
+    /**
+     * Para GRAVAR: como [lerOuFalhar], mas um arquivo que nunca vai abrir (a tag GCM não confere, chave de outra instalação;
+     * ou nem é JSON) é posto de lado como servicos.json.ilegivel e a lista recomeça vazia. Sem isto entrar em qualquer
+     * serviço falhava para sempre (o mesmo do MidiaArmazem). Soluço do Keystore continua lançando: não apaga nada.
+     */
+    private fun lerParaGravar(ctx: Context): Map<Servico, ServicosFilmes.Conta> = try { lerOuFalhar(ctx) } catch (e: Exception) {
+        if (!nuncaVaiAbrir(e)) throw e
+        val arq = File(PlayerArmazem.pasta(ctx), ARQUIVO)
+        val deLado = File(arq.parentFile, "$ARQUIVO.ilegivel")
+        deLado.delete()
+        if (!arq.renameTo(deLado)) throw e
+        Log.w(TAG, "contas ilegíveis postas de lado ($ARQUIVO.ilegivel)")
+        emptyMap()
+    }
+
+    /** Erro de quem nunca vai abrir aqui (outra chave ou arquivo estragado), não de um soluço do Keystore. Pura. */
+    fun nuncaVaiAbrir(e: Throwable): Boolean = e is javax.crypto.AEADBadTagException || e is org.json.JSONException
+
+    /** Troca (ou tira, [c] null) uma conta. Arquivo ilegível por um soluço: não grava nada e devolve false (as outras ficam). */
     fun definir(ctx: Context, s: Servico, c: ServicosFilmes.Conta?): Boolean = synchronized(trava) {
-        val todas = runCatching { lerOuFalhar(ctx) }.getOrElse { return false }.toMutableMap()
+        val todas = runCatching { lerParaGravar(ctx) }.getOrElse { return false }.toMutableMap()
         if (c == null) todas.remove(s) else todas[s] = c
         gravar(ctx, todas)
     }

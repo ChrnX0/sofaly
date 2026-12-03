@@ -74,18 +74,24 @@ object Jellyfin {
      * um: um aparelho da rede podia responder com o endereço de outro lugar (até na internet), e a pessoa digitava usuário
      * e senha para lá. Agora: Address no próprio IP de quem respondeu fica como veio; outro host vira http://<IP>:<porta>
      * (a porta do Address se for http com porta; senão a padrão 8096, a mesma do Jellyfin e do Emby). Só IPv4 da rede
-     * (o grito é broadcast IPv4), como o Plex faz no GDM.
+     * (o grito é broadcast IPv4), como o Plex faz no GDM. Um nome (https://nas.lan:8920, o PublishedServerUrl) que
+     * resolve para o próprio IP também fica como veio: servidor só com HTTPS não perde o login.
      */
-    fun doRemetente(a: Achado, ip: String): Achado? {
+    fun doRemetente(a: Achado, ip: String, resolver: (String) -> List<String> = ::ipsDe): Achado? {
         if (ip.isEmpty() || !ip.all { it.isDigit() || it == '.' } || !MidiaContas.servidorValido(ip)) return null
         val semEsquema = a.endereco.substringAfter("://")
         val hostPorta = semEsquema.substringBefore('/')
         val host = hostPorta.substringBefore(':')
         if (host == ip) return a
+        if (host.isNotEmpty() && !host.all { it.isDigit() || it == '.' } && ip in resolver(host)) return a
         val porta = hostPorta.substringAfter(':', "").toIntOrNull()?.takeIf { a.endereco.startsWith("http://") && it in 1..65535 } ?: 8096
         val novo = "http://$ip:$porta"
         return a.copy(nome = if (a.nome == a.endereco) novo else a.nome, endereco = novo)
     }
+
+    /** IPv4 de um nome (rede: só na busca, fora da thread da tela). Vazio se não resolve. */
+    private fun ipsDe(host: String): List<String> =
+        runCatching { java.net.InetAddress.getAllByName(host).mapNotNull { it.hostAddress } }.getOrDefault(emptyList())
 
     // ---------------------------------------------------------------- 2. entrar
 
