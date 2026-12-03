@@ -35,4 +35,13 @@ class CastPlanTest {
         assertEquals(CastCompat.Verdict.NotHttp, why(CastPlan.of("rtmp://a.com/c", live = true)))
         assertEquals(CastCompat.Verdict.Container, why(CastPlan.of("https://a.com/f.mkv", live = false)))
     }
+
+    @Test fun radioSemExtensaoUsaOCodecDoCatalogo() {
+        fun tipo(codec: String) = ok(CastPlan.of("http://stream.exemplo.com:8000/live", live = true, audio = true, codec = codec)).contentType
+        assertEquals("audio/mpeg", tipo("MP3")); assertEquals("audio/mpeg", tipo(""))
+        assertEquals("audio/aac", tipo("AAC+")); assertEquals("audio/ogg", tipo("OGG"))
+        // Extensão conhecida vale mais que o codec.
+        assertEquals("application/x-mpegURL", ok(CastPlan.of("https://a.com/r.m3u8", live = true, audio = true, codec = "MP3")).contentType)
+        assertTrue(ok(CastPlan.of("http://stream.exemplo.com:8000/live", live = true, audio = true)).live)
+    }
 }
