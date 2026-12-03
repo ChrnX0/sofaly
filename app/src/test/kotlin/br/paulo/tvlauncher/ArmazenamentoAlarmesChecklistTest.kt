@@ -119,7 +119,7 @@ class ArmazenamentoAlarmesChecklistTest {
         ligarNaoPerturbeSemMadrugada()
         JanelaNaFrente.apareceu(NaoPerturbe.APPS_FILME.first())
         NaoPerturbeTv.segurar(ctx, "Encomenda", "Chegou", NaoPerturbe.Tipo.COMUM)
-        JanelaNaFrente.apareceu(ctx.packageName)   // voltou para a HOME
+        JanelaNaFrente.apareceu("teste.nenhum")   // voltou para a HOME
         NaoPerturbeTv.janela(ctx)
         assertNull("o resumo já foi mostrado: a fila não pode sobrar para sair duas vezes", fila())
     }
