@@ -122,3 +122,13 @@ test('banco de antes do 2A: ganha a coluna e as linhas velhas contam pelo códig
   assert.equal((await f.add(packet(code(3)), NOW, 'x/24')).ok, true);
   assert.equal((await f.summary(NOW, '1')).groups[0].homes, 3);
 });
+
+test('casas por dia: redes diferentes por dia, para o resumo do teste fechado', async () => {
+  const f = new Fleet(ctx(), {});
+  await f.add(packet(code(1), 0), NOW, '203.0.113.0/24');
+  await f.add(packet(code(2), 0), NOW, '203.0.113.0/24');   // mesma rede: uma casa
+  await f.add(packet(code(3), 0), NOW, '198.51.100.0/24');
+  await f.add(packet(code(4), 0), NOW + DAY_MS, '198.51.100.0/24');
+  const s = await f.summary(NOW + DAY_MS, '1');
+  assert.deepEqual(s.daily_homes, [{ day: DAY, homes: 2 }, { day: DAY + 1, homes: 1 }]);
+});

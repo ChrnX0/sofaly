@@ -1,0 +1,40 @@
+# Avisar testadores (03/12/2026): posta no grupo do Telegram do teste fechado da Play o que mudou na versão, com a
+# lista "novidades" de strings_versoes.xml (a mesma de "O que mudou" na TV). Rodar à mão depois de subir a versão
+# para o teste fechado no Play Console. "Só mostrar" = não posta, só imprime o texto no log.
+# Precisa do secret TELEGRAM_ANNOUNCE_TOKEN (o mesmo valor do secret de mesmo nome no Worker api.sofaly.tv).
+name: Avisar testadores
+
+on:
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: 'Número da versão (versionCode); vazio = sem número'
+        type: string
+        default: ''
+      so_mostrar:
+        description: 'Só mostrar o texto, sem postar no grupo'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/tester-news.py
+            app/src/main/res/values-pt/strings_versoes.xml
+          sparse-checkout-cone-mode: false
+      - name: Postar o que mudou
+        env:
+          TELEGRAM_ANNOUNCE_TOKEN: ${{ secrets.TELEGRAM_ANNOUNCE_TOKEN }}
+          V: ${{ inputs.versao }}
+          SECO: ${{ inputs.so_mostrar }}
+        run: |
+          if [ "$SECO" = "true" ]; then python3 scripts/tester-news.py "$V" --dry-run; else python3 scripts/tester-news.py "$V"; fi
