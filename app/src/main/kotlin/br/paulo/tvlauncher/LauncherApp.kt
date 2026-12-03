@@ -61,6 +61,7 @@ class LauncherApp : Application() {
     }
 
     override fun onCreate() {
+        br.paulo.tvlauncher.observer.StartupTrace.marcar("app_onCreate")   // abertura a frio em etapas (EXTRAS abertura)
         super.onCreate()
         instancia = this
         AppContext.app = this   // txt/txtN e os módulos de área (refatoração G)
@@ -87,6 +88,7 @@ class LauncherApp : Application() {
         // Troca de pacote (PackageMigration.kt): o processo ":migration" só copia dados. Nada pode subir nele, e nada pode
         // ler preferências antes da cópia (elas ficariam velhas na memória).
         if (android.os.Build.VERSION.SDK_INT >= 28 && getProcessName().endsWith(":migration")) return
+        br.paulo.tvlauncher.observer.StartupTrace.marcar("app_ganchos")
         RegistroErros.instalar(this)
         br.paulo.tvlauncher.home.BottomBar.migrarParaBarraUnica(this)   // HOME só barra única (01/12/2026)
         br.paulo.tvlauncher.home.CardMenu.migrateLegacyBootApp(this)   // "Abrir ao ligar" do card vira "Ao ligar a TV" (03/12/2026)
@@ -101,6 +103,7 @@ class LauncherApp : Application() {
         br.paulo.tvlauncher.observer.PlayerExits.aoIniciar(this)
         br.paulo.tvlauncher.home.GpuTrim.vigiar(this)   // etapa 4b da G: tela apagada há 30 s = GPU da HOME solta
         br.paulo.tvlauncher.parts.PartsInstall.install(this)   // refatoração G: parte que falta é pedida quando a função precisa
+        br.paulo.tvlauncher.observer.StartupTrace.marcar("app_vigias")
         Moldura.instalar(this)   // a hora da HOME no mesmo lugar nas telas de lista (Moldura.kt)
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityStarted(a: android.app.Activity) {
@@ -171,5 +174,6 @@ class LauncherApp : Application() {
                 }
             }, 120_000L)
         }
+        br.paulo.tvlauncher.observer.StartupTrace.marcar("app_pronto")
     }
 }
