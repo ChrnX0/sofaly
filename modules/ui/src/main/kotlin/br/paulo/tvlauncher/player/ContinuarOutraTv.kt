@@ -1,4 +1,4 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Planos
@@ -9,6 +9,9 @@ import br.paulo.tvlauncher.player.JuntoRegras
 import br.paulo.tvlauncher.relay.RelayCasas
 import br.paulo.tvlauncher.relay.RelayTv
 import org.json.JSONObject
+import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.TvNotice
+import br.paulo.tvlauncher.TvScreens
 
 /**
  * "Enviar para outra TV" (degrau 4, item 5, 17/11/2026): parou na sala, continua no quarto. Para quem não tem Trakt/Simkl

@@ -25,7 +25,7 @@ import br.paulo.tvlauncher.RecadoVideo
 import br.paulo.tvlauncher.RecadoVideoActivity
 import br.paulo.tvlauncher.ReceitasActivity
 import br.paulo.tvlauncher.ReceitasTv
-import br.paulo.tvlauncher.SessaoJunto
+import br.paulo.tvlauncher.player.SessaoJunto
 import br.paulo.tvlauncher.TesteTeclasActivity
 import br.paulo.tvlauncher.TocandoAgoraTv
 import br.paulo.tvlauncher.TvOwner
@@ -316,7 +316,7 @@ object ComandosExtras {
         "cuidar" -> CuidarDeLongeTv.texto(ctx)
         "relay" -> br.paulo.tvlauncher.relay.RelayTv.texto(ctx)   // id do relay e teste da caixa postal (api.sofaly.tv)
         "casas" -> "casas=" + br.paulo.tvlauncher.relay.RelayCasas.casas(ctx).joinToString { "${it.nome} (${it.id})" } +
-            " andamento=${br.paulo.tvlauncher.relay.RelayCasas.emAndamento()} junto=${br.paulo.tvlauncher.SessaoJunto.texto()}"
+            " andamento=${br.paulo.tvlauncher.relay.RelayCasas.emAndamento()} junto=${br.paulo.tvlauncher.player.SessaoJunto.texto()}"
         "cert_publico" -> br.paulo.tvlauncher.panel.PublicCertificate.texto(ctx)   // item 26: certificado *.<id>.lan.sofaly.tv
         "cert_publico_agora" -> { val app = ctx.applicationContext; Fundo.rodar("cert-publico-adb") { br.paulo.tvlauncher.panel.PublicCertificate.cuidar(app, forcar = true) }; "pedindo; ver depois com cert_publico" }
         "cert_publico_teste" -> { br.paulo.tvlauncher.panel.PublicCertificate.usarTeste(ctx, i.getBooleanExtra("ligado", true)); "staging do Let's Encrypt=${i.getBooleanExtra("ligado", true)}" }

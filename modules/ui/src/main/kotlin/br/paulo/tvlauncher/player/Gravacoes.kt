@@ -1,4 +1,4 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.resources.R
 import android.app.AlarmManager
@@ -21,6 +21,9 @@ import java.io.InputStream
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
 import org.json.JSONObject
+import br.paulo.tvlauncher.TimeText
+import br.paulo.tvlauncher.TvScreens
+import br.paulo.tvlauncher.txt
 
 /**
  * Gravação da TV ao vivo, a parte Android (14/11/2026). Regras puras em GravacaoRegras, motor em Gravador, estudo em

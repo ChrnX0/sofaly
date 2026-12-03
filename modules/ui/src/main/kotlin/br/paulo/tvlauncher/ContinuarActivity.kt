@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Bundle
 import br.paulo.tvlauncher.network.EntreTvs
 import br.paulo.tvlauncher.player.JuntoRegras
+import br.paulo.tvlauncher.player.ContinuarOutraTv
 
 /** O cartão "Continuar de onde parou?" (processo principal). */
 class ContinuarActivity : Activity() {

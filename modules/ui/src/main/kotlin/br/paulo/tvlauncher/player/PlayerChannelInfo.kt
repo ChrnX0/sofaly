@@ -1,4 +1,4 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.resources.R
 import android.view.Gravity
@@ -23,6 +23,10 @@ import br.paulo.tvlauncher.settings.Fontes
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.PlayerActivity
+import br.paulo.tvlauncher.TimeText
 
 /** A TV ao vivo por dentro: carregar a lista de canais, a faixa de informação do canal e o aviso de falha (refatoração G, 03/12/2026). Só mudou de arquivo: são extensões da PlayerActivity, no mesmo pacote. */
 

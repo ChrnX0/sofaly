@@ -53,8 +53,8 @@ object CoreHooks {
         // Relay (no :system): o controle remoto de fora de casa e o que chega de outra casa moram no app.
         br.paulo.tvlauncher.relay.RelayTv.remoteKey = { c, nome -> br.paulo.tvlauncher.panel.PainelControle.tecla(c, nome) }
         br.paulo.tvlauncher.relay.RelayTv.remoteText = { c, texto -> br.paulo.tvlauncher.panel.PainelControle.digitar(c, texto) }
-        br.paulo.tvlauncher.relay.RelayCasas.onContinue = { c, corpo, de -> br.paulo.tvlauncher.ContinuarOutraTv.receber(c, corpo, de) }
-        br.paulo.tvlauncher.relay.RelayCasas.onTogether = { c, de, caminho, corpo -> br.paulo.tvlauncher.SessaoJunto.doRelay(c, de, caminho, corpo) }
+        br.paulo.tvlauncher.relay.RelayCasas.onContinue = { c, corpo, de -> br.paulo.tvlauncher.player.ContinuarOutraTv.receber(c, corpo, de) }
+        br.paulo.tvlauncher.relay.RelayCasas.onTogether = { c, de, caminho, corpo -> br.paulo.tvlauncher.player.SessaoJunto.doRelay(c, de, caminho, corpo) }
         // MCP (no :ui) e túnel: o relatório do Observador pelo ObserverStore (no :system).
         br.paulo.tvlauncher.observer.ObserverStore.reportJson = { c, linhas -> br.paulo.tvlauncher.observer.ObserverTv.reportJson(c, linhas) }
         // O estado da compilação AOT (CompilarAot, preso à biblioteca profileinstaller) no contexto da HOME lenta.

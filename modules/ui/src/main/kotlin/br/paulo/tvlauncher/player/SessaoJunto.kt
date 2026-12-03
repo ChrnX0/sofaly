@@ -1,4 +1,4 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.resources.R
 import android.content.Context
@@ -8,6 +8,10 @@ import br.paulo.tvlauncher.network.Cenas
 import br.paulo.tvlauncher.network.EntreTvs
 import br.paulo.tvlauncher.player.JuntoRegras
 import org.json.JSONObject
+import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.JsonSeguro
+import br.paulo.tvlauncher.SessaoJuntoActivity
+import br.paulo.tvlauncher.TvNotice
 
 /**
  * Sessão junto (degrau 4, 17/11/2026): duas casas assistem a mesma coisa ao mesmo tempo. Pausou aqui, pausou lá;

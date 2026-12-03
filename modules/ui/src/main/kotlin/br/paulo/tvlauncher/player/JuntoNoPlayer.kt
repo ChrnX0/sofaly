@@ -1,4 +1,4 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Planos
@@ -11,6 +11,9 @@ import android.content.IntentFilter
 import android.os.Build
 import br.paulo.tvlauncher.listen.SomNoFone
 import br.paulo.tvlauncher.player.JuntoRegras
+import br.paulo.tvlauncher.AppIdentity
+import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.JsonSeguro
 
 /**
  * O lado do player (processo ":player"): uma instância por tela de vídeo. Recebe os eventos da outra TV e manda os

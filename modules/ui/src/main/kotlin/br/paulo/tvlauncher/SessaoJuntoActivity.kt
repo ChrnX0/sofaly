@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Bundle
 import br.paulo.tvlauncher.network.EntreTvs
 import br.paulo.tvlauncher.player.JuntoRegras
+import br.paulo.tvlauncher.player.SessaoJunto
 
 /**
  * Cartões da Sessão junto no processo principal: o convite recebido ("Sala chama para assistir X junto · Entrar /

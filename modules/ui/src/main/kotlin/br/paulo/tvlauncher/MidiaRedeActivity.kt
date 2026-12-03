@@ -49,6 +49,17 @@ import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.image.SampleSize
+import br.paulo.tvlauncher.player.aparelho
+import br.paulo.tvlauncher.player.formularioArquivos
+import br.paulo.tvlauncher.player.formularioJellyfin
+import br.paulo.tvlauncher.player.formularioLink
+import br.paulo.tvlauncher.player.formularioSmb
+import br.paulo.tvlauncher.player.formularioWebDav
+import br.paulo.tvlauncher.player.loginBox
+import br.paulo.tvlauncher.player.loginDrive
+import br.paulo.tvlauncher.player.loginDropbox
+import br.paulo.tvlauncher.player.loginOneDrive
+import br.paulo.tvlauncher.player.loginPlex
 
 /**
  * Mídias da rede (card "Na rede" da HOME). 07/11/2026: DLNA, pasta compartilhada e Jellyfin. 10/11/2026: Plex (login
