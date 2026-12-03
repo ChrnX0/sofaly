@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Transmitir (Google Cast) para outra TV no player. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="cast_menu">Αναμετάδοση σε τηλεόραση</string>
+    <string name="cast_parar">Διακοπή αναμετάδοσης στο %1$s</string>
+    <string name="cast_parou">Η αναμετάδοση σταμάτησε</string>
+    <string name="cast_escolha">Αναμετάδοση σε</string>
+    <string name="cast_buscando">Αναζήτηση τηλεοράσεων στο δίκτυό σας…</string>
+    <string name="cast_nenhuma">Δεν βρέθηκε τηλεόραση. Ανάψτε την και συνδέστε την στο ίδιο δίκτυο.</string>
+    <string name="cast_enviando">Αποστολή στο %1$s…</string>
+    <string name="cast_tocando">Αναπαραγωγή στο %1$s</string>
+    <string name="cast_falhou">Δεν ήταν δυνατή η αποστολή στο %1$s. Είναι ανοιχτή και στο ίδιο δίκτυο;</string>
+    <string name="cast_identidade">Το %1$s άλλαξε από την τελευταία φορά. Για ασφάλεια, δεν στάλθηκε τίποτα.</string>
+    <string name="cast_nao_da">Αυτό το κανάλι δεν μπορεί να αναμεταδοθεί από εδώ.</string>
+</resources>

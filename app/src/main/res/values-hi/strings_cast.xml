@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Transmitir (Google Cast) para outra TV no player. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="cast_menu">टीवी पर कास्ट करें</string>
+    <string name="cast_parar">%1$s पर कास्ट रोकें</string>
+    <string name="cast_parou">कास्ट रोका गया</string>
+    <string name="cast_escolha">इस पर कास्ट करें</string>
+    <string name="cast_buscando">आपके नेटवर्क पर टीवी खोजे जा रहे हैं…</string>
+    <string name="cast_nenhuma">कोई टीवी नहीं मिला। उसे चालू करें और इसी नेटवर्क से जोड़ें।</string>
+    <string name="cast_enviando">%1$s पर भेजा जा रहा है…</string>
+    <string name="cast_tocando">%1$s पर चल रहा है</string>
+    <string name="cast_falhou">%1$s पर नहीं भेजा जा सका। क्या वह चालू है और इसी नेटवर्क पर है?</string>
+    <string name="cast_identidade">%1$s पिछली बार से बदल गया है। सुरक्षा के लिए कुछ नहीं भेजा गया।</string>
+    <string name="cast_nao_da">यह चैनल यहाँ से कास्ट नहीं हो सकता।</string>
+</resources>

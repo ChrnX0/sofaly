@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Transmitir (Google Cast) para outra TV no player. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="cast_menu">TV로 전송</string>
+    <string name="cast_parar">%1$s(으)로 전송 중지</string>
+    <string name="cast_parou">전송이 중지되었습니다</string>
+    <string name="cast_escolha">전송할 곳</string>
+    <string name="cast_buscando">네트워크에서 TV를 찾는 중…</string>
+    <string name="cast_nenhuma">TV를 찾을 수 없습니다. 전원을 켜고 같은 네트워크에 연결하세요.</string>
+    <string name="cast_enviando">%1$s(으)로 보내는 중…</string>
+    <string name="cast_tocando">%1$s에서 재생 중</string>
+    <string name="cast_falhou">%1$s(으)로 보내지 못했습니다. 전원이 켜져 있고 같은 네트워크에 있나요?</string>
+    <string name="cast_identidade">%1$s이(가) 지난번과 달라졌습니다. 안전을 위해 아무것도 보내지 않았습니다.</string>
+    <string name="cast_nao_da">이 채널은 여기서 전송할 수 없습니다.</string>
+</resources>
