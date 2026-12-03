@@ -3,6 +3,8 @@ package br.paulo.tvlauncher
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.os.Bundle
+import br.paulo.tvlauncher.family.RecadoVideo
+import br.paulo.tvlauncher.panel.texto
 
 /**
  * O cartão "Vídeo de Ana · OK para assistir" (com [EXTRA_ARQUIVO]) ou a lista "Vídeos da família" (sem ele). OK

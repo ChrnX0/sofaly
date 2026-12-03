@@ -11,6 +11,7 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.PerfilAvatar
+import br.paulo.tvlauncher.family.ModoHospede
 
 private const val MATCH = android.view.ViewGroup.LayoutParams.MATCH_PARENT
 

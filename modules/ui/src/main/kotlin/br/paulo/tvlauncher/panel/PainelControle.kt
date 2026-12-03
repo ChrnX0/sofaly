@@ -13,7 +13,7 @@ import android.util.Log
 import android.view.Display
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.Config
-import br.paulo.tvlauncher.PainelApps
+import br.paulo.tvlauncher.panel.PainelApps
 import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.TvOwner

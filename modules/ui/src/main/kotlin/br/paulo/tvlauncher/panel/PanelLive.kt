@@ -8,7 +8,7 @@ import android.provider.Settings
 import android.util.Log
 import android.widget.Toast
 import br.paulo.tvlauncher.ConfirmacoesTv
-import br.paulo.tvlauncher.PainelApps
+import br.paulo.tvlauncher.panel.PainelApps
 import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.TvShell

@@ -5,6 +5,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import br.paulo.tvlauncher.network.Presenca
 
 /** Ideia 40: presença sem UniFi (Home Assistant e IP que responde na rede) e cidade fora do Brasil para o clima. */
 class PresencaFontesTest {

@@ -10,7 +10,7 @@ import android.view.View
 import android.widget.FrameLayout
 import androidx.media3.common.C
 import androidx.media3.common.Tracks
-import br.paulo.tvlauncher.Desligamento
+import br.paulo.tvlauncher.alarm.Desligamento
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Gatilhos

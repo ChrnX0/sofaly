@@ -3,7 +3,7 @@ package br.paulo.tvlauncher.screensaver
 import android.content.Context
 import br.paulo.tvlauncher.LembretesTv
 import br.paulo.tvlauncher.TimeText
-import br.paulo.tvlauncher.TocandoAgoraTv
+import br.paulo.tvlauncher.listen.TocandoAgoraTv
 import br.paulo.tvlauncher.alarm.Agenda
 import br.paulo.tvlauncher.alarm.Aniversarios
 import br.paulo.tvlauncher.alarm.Despertador

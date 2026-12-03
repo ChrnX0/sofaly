@@ -98,6 +98,8 @@ import br.paulo.tvlauncher.settings.montarIndice
 import br.paulo.tvlauncher.settings.teclaNoPainel
 import br.paulo.tvlauncher.settings.irmaNaLinha
 import br.paulo.tvlauncher.settings.secao
+import br.paulo.tvlauncher.family.ModoHospede
+import br.paulo.tvlauncher.settings.VigiaDesfazer
 
 /** Código do requestPermissions dos recursos (Recursos.kt): a aba Sistema pede, esta tela recebe. */
 internal const val PEDIDO_RECURSOS = 41

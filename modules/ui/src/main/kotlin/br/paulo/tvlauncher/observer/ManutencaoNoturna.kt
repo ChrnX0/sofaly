@@ -1,4 +1,4 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.observer
 
 import br.paulo.tvlauncher.resources.R
 import android.app.AlarmManager
@@ -29,6 +29,16 @@ import java.util.Calendar
 import java.util.TimeZone
 import org.json.JSONArray
 import org.json.JSONObject
+import br.paulo.tvlauncher.Avisos
+import br.paulo.tvlauncher.Config
+import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.LembretesTv
+import br.paulo.tvlauncher.ManutencaoReceiver
+import br.paulo.tvlauncher.Rotinas
+import br.paulo.tvlauncher.TvNotice
+import br.paulo.tvlauncher.TvOwner
+import br.paulo.tvlauncher.TvShell
+import br.paulo.tvlauncher.txt
 
 /**
  * Manutenção noturna (10/11/2026). De madrugada, com a TV parada, o launcher roda sozinho as checagens e consertos

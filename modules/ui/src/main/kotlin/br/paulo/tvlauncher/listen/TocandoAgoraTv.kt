@@ -1,4 +1,4 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.listen
 
 import br.paulo.tvlauncher.resources.R
 import android.content.Context
@@ -11,6 +11,8 @@ import br.paulo.tvlauncher.listen.OuvirEstado
 import br.paulo.tvlauncher.screensaver.Protetor
 import br.paulo.tvlauncher.settings.Extras
 import org.json.JSONObject
+import br.paulo.tvlauncher.TvNotifications
+import br.paulo.tvlauncher.TvShell
 
 /**
  * Tocando agora (10/11/2026, 2ª leva das ideias; li no Home Deck): título, artista e app do que está tocando (Spotify,

@@ -8,9 +8,9 @@ import android.os.Process
 import android.util.Log
 import br.paulo.tvlauncher.ConectarClaudeActivity
 import br.paulo.tvlauncher.Config
-import br.paulo.tvlauncher.CuidarDeLongeTv
+import br.paulo.tvlauncher.family.CuidarDeLongeTv
 import br.paulo.tvlauncher.LoginGoogle
-import br.paulo.tvlauncher.PainelApps
+import br.paulo.tvlauncher.panel.PainelApps
 import br.paulo.tvlauncher.network.HomeLan
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.AutoDesligar

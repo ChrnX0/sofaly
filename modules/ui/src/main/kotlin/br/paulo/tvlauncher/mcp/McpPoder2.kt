@@ -16,7 +16,7 @@ import br.paulo.tvlauncher.ConfirmacoesTv
 import br.paulo.tvlauncher.TvNotifications
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Rotinas
-import br.paulo.tvlauncher.TocandoAgoraTv
+import br.paulo.tvlauncher.listen.TocandoAgoraTv
 import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.alarm.Despertador

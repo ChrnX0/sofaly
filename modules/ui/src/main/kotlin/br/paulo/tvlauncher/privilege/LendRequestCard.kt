@@ -1,4 +1,4 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.privilege
 
 import android.app.Activity
 import android.content.pm.ApplicationInfo
@@ -13,6 +13,7 @@ import android.widget.TextView
 import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.settings.Fontes
 import br.paulo.tvlauncher.settings.Tema
+import br.paulo.tvlauncher.Estilo
 
 /**
  * O cartão do pedido de um app para usar o que o launcher empresta (shell: PedidoShizukuActivity; Device Owner:

@@ -8,6 +8,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import br.paulo.tvlauncher.alarm.AgendaPerfis
 import br.paulo.tvlauncher.family.Perfil
+import br.paulo.tvlauncher.family.AgendaPerfisTv
 
 /**
  * A tela da agenda (Configurações > Família > Agenda da família). Cada linha é "14:00 · Segunda a sexta · Pedro"; OK

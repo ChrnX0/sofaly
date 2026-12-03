@@ -16,6 +16,10 @@ import br.paulo.tvlauncher.panel.PainelWeb
 import br.paulo.tvlauncher.privilege.DebloatPosOta
 import br.paulo.tvlauncher.privilege.Privilegio
 import br.paulo.tvlauncher.player.Gravacoes
+import br.paulo.tvlauncher.backup.BackupNoturno
+import br.paulo.tvlauncher.family.CuidarDeLongeTv
+import br.paulo.tvlauncher.alarm.Desligamento
+import br.paulo.tvlauncher.observer.ManutencaoNoturna
 
 /**
  * Roda quando a TV termina de REINICIAR: religa a Depuração sem fio (Privilegio.religarDepuracaoSemFio) e abre o app

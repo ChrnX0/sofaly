@@ -1,5 +1,6 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.BuildConfig
 import android.app.PendingIntent
 import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
@@ -30,6 +31,14 @@ import java.util.concurrent.atomic.AtomicInteger
 import org.json.JSONArray
 import org.json.JSONObject
 import br.paulo.tvlauncher.image.Images
+import br.paulo.tvlauncher.AppFacts
+import br.paulo.tvlauncher.ComunidadeApps
+import br.paulo.tvlauncher.Config
+import br.paulo.tvlauncher.PlayPolicy
+import br.paulo.tvlauncher.ProtectedApps
+import br.paulo.tvlauncher.ResultadoDesinstalarReceiver
+import br.paulo.tvlauncher.TvOwner
+import br.paulo.tvlauncher.TvShell
 
 /**
  * O que a aba "Aplicativos" do painel no navegador faz, tudo por API em processo (somos Device Owner), sem shell:

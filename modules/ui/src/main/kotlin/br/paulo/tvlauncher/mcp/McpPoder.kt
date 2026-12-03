@@ -18,7 +18,7 @@ import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.ConfirmacoesTv
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Http
-import br.paulo.tvlauncher.PainelApps
+import br.paulo.tvlauncher.panel.PainelApps
 import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.resources.R

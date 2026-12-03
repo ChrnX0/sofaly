@@ -3,6 +3,8 @@ package br.paulo.tvlauncher
 import android.content.Context
 import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.PrivilegioDO
+import br.paulo.tvlauncher.alarm.Desligamento
+import br.paulo.tvlauncher.home.PluginTilesTv
 
 /**
  * Liga os ganchos do :core ao que mora no :app (refatoração G, 30/11/2026): shell (GuardiaoShizuku), acessibilidade
@@ -49,7 +51,7 @@ object CoreHooks {
         br.paulo.tvlauncher.settings.Extras.onToggled = { app, c -> br.paulo.tvlauncher.settings.ExtrasTv.efeitos(app, c) }
         br.paulo.tvlauncher.Gatilhos.aoLembretesCasa = { br.paulo.tvlauncher.home.HomeCardsTv.avisarLembretes(it) }
         // O "ligou hoje" do Cuidar de longe (no :ui) para os gatilhos (no :system).
-        br.paulo.tvlauncher.Gatilhos.onTvOn = { br.paulo.tvlauncher.CuidarDeLongeTv.tvLigou(it) }
+        br.paulo.tvlauncher.Gatilhos.onTvOn = { br.paulo.tvlauncher.family.CuidarDeLongeTv.tvLigou(it) }
         // Relay (no :system): o controle remoto de fora de casa e o que chega de outra casa moram no app.
         br.paulo.tvlauncher.relay.RelayTv.remoteKey = { c, nome -> br.paulo.tvlauncher.panel.PainelControle.tecla(c, nome) }
         br.paulo.tvlauncher.relay.RelayTv.remoteText = { c, texto -> br.paulo.tvlauncher.panel.PainelControle.digitar(c, texto) }

@@ -7,7 +7,7 @@ import android.provider.Settings
 import br.paulo.tvlauncher.AvisoTv
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.MainActivity
-import br.paulo.tvlauncher.TocandoAgoraTv
+import br.paulo.tvlauncher.listen.TocandoAgoraTv
 import br.paulo.tvlauncher.family.PinNaTela
 import br.paulo.tvlauncher.resources.R
 
