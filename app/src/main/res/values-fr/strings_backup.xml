@@ -27,4 +27,6 @@
     <string name="bk_motivo_senha">Le mot de passe est incorrect.</string>
     <string name="bk_motivo_invalido">Ce fichier n\'est pas une sauvegarde Sofaly, ou il est endommagé.</string>
     <string name="bk_motivo_ler">Lecture impossible (réseau ou stockage).</string>
+    <string name="bkn_restaurar_local">Restaurer une copie de cette TV</string>
+    <string name="bkn_nenhuma_local">Il n’y a pas encore de copie sur cette TV. La première est faite la nuit prochaine, ou avec Sauvegarder maintenant.</string>
 </resources>

@@ -2376,6 +2376,10 @@ traduzirPainelCom({T:{
 "Transmissão parada.":"Yayın durduruldu.",
 "Transmitir para outra TV":"Başka bir TV'ye yayınla",
 "nada está tocando para transmitir":"yayınlanacak bir şey oynatılmıyor",
+"baixar":"indir",
+"Baixar esta cópia?":"Bu kopya indirilsin mi?",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Kopya, gece yedeği parolasıyla kilitlenmiş parolalar ve erişimler içerir: parola olmadan dosya açılmaz.",
+"Restaurar uma cópia desta TV?":"Bu TV’deki bir kopya geri yüklensin mi?",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 uygulama kaldırılsın mı?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 uygulama gizlensin mi?"],

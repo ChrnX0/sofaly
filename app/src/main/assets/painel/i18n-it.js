@@ -2376,6 +2376,10 @@ traduzirPainelCom({T:{
 "Transmissão parada.":"Trasmissione interrotta.",
 "Transmitir para outra TV":"Trasmetti su un'altra TV",
 "nada está tocando para transmitir":"niente in riproduzione da trasmettere",
+"baixar":"scarica",
+"Baixar esta cópia?":"Scaricare questa copia?",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"La copia contiene password e accessi, bloccati con la password del backup notturno: senza di essa il file non si apre.",
+"Restaurar uma cópia desta TV?":"Ripristinare una copia di questa TV?",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Disinstalla $1 app?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Nascondi $1 app?"],

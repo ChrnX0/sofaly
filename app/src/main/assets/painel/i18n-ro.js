@@ -2376,6 +2376,10 @@ traduzirPainelCom({T:{
 "Transmissão parada.":"Transmisie oprită.",
 "Transmitir para outra TV":"Transmite pe alt televizor",
 "nada está tocando para transmitir":"nu se redă nimic de transmis",
+"baixar":"descărcați",
+"Baixar esta cópia?":"Descărcați această copie?",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Copia conține parole și accese, blocate cu parola copiei de noapte: fără ea fișierul nu se deschide.",
+"Restaurar uma cópia desta TV?":"Restaurați o copie de pe acest televizor?",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Dezinstalați $1 aplicație(i)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Ascundeți $1 aplicație(i)?"],

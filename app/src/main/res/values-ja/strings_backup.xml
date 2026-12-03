@@ -27,4 +27,6 @@
     <string name="bk_motivo_senha">パスワードが正しくありません。</string>
     <string name="bk_motivo_invalido">このファイルはSofalyのバックアップではないか、壊れています。</string>
     <string name="bk_motivo_ler">読み取れませんでした（ネットワークまたはストレージ）。</string>
+    <string name="bkn_restaurar_local">このテレビのコピーから復元</string>
+    <string name="bkn_nenhuma_local">このテレビにはまだコピーがありません。最初のコピーは次の夜、または「今すぐバックアップ」で作成されます。</string>
 </resources>

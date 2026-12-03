@@ -2376,6 +2376,10 @@ traduzirPainelCom({T:{
 "Transmissão parada.":"Przesyłanie zatrzymane.",
 "Transmitir para outra TV":"Prześlij na inny telewizor",
 "nada está tocando para transmitir":"nic nie jest odtwarzane, więc nie ma czego przesłać",
+"baixar":"pobierz",
+"Baixar esta cópia?":"Pobrać tę kopię?",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Kopia zawiera hasła i dostępy, zablokowane hasłem nocnej kopii zapasowej: bez niego pliku nie da się otworzyć.",
+"Restaurar uma cópia desta TV?":"Przywrócić kopię z tego telewizora?",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Odinstaluj aplikacje ($1)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Ukryj aplikacje ($1)?"],

@@ -2376,6 +2376,10 @@ traduzirPainelCom({T:{
 "Transmissão parada.":"Transmisi dihentikan.",
 "Transmitir para outra TV":"Transmisikan ke TV lain",
 "nada está tocando para transmitir":"tidak ada yang diputar untuk ditransmisikan",
+"baixar":"unduh",
+"Baixar esta cópia?":"Unduh salinan ini?",
+"A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Salinan ini berisi kata sandi dan akses, dikunci dengan kata sandi cadangan malam: tanpanya file tidak bisa dibuka.",
+"Restaurar uma cópia desta TV?":"Pulihkan salinan dari TV ini?",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Copot $1 aplikasi?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Sembunyikan $1 aplikasi?"],
