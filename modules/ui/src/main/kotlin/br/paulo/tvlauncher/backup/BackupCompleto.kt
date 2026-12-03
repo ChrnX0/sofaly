@@ -226,6 +226,19 @@ object BackupCompleto {
     fun arquivoPlayerPermitido(nome: String): Boolean = nome in ARQUIVOS_PLAYER || PerfilDados.ehCopiaDePerfil(nome)
 
     /**
+     * Backup de antes de 03/12/2026 (revisão da caça): a lista dos sites liberados no navegador infantil só vinha nas prefs
+     * "browser_kids". Na TV de hoje vale o arquivo player/browser_kids.json, que o restaurar não tocava (o backup não o
+     * traz): a lista do backup era ignorada calada. Sem o arquivo no backup e com as prefs nele, a lista das prefs vira o
+     * arquivo (vazia = "[]", o lado seguro). Null = nada a converter.
+     */
+    fun kidsSitesFromLegacyPrefs(arquivosDoBackup: Set<String>, extras: JSONObject): ByteArray? {
+        if ("player/${br.paulo.tvlauncher.web.BrowserKids.SITES_FILE}" in arquivosDoBackup) return null
+        val prefs = extras.optJSONObject("browser_kids") ?: return null
+        val sites = prefs.optJSONObject("sites")?.takeIf { it.optString("t") == "s" }?.optString("v")
+        return br.paulo.tvlauncher.web.BrowserKids.toJson(br.paulo.tvlauncher.web.BrowserKids.parse(sites)).toByteArray()
+    }
+
+    /**
      * As cópias de perfil na ordem em que entram no backup (cabem só [MAX_COPIAS_PERFIL]): primeiro as dos perfis que
      * existem na TV agora ([vivos] = chaves curtas), depois as órfãs (de uma conta que saiu); cada grupo em ordem
      * alfabética. Por quê: cortar só por ordem alfabética podia deixar de fora a cópia de um perfil vivo. Pura.
@@ -350,6 +363,7 @@ object BackupCompleto {
             if (b == null || b.size > LIMITE_ARQUIVO) throw IllegalArgumentException("arquivo estragado no backup: $caminho")
             bytes[caminho] = b
         }
+        kidsSitesFromLegacyPrefs(bytes.keys, extras)?.let { bytes["player/${br.paulo.tvlauncher.web.BrowserKids.SITES_FILE}"] = it }
 
         // 2. Restaura. Auditoria de 10/11/2026: antes o túnel era APAGADO logo no começo e, se algo falhasse depois, o
         // painel dizia "as configurações de antes foram mantidas" sem ser verdade. Agora: só mexe no túnel se o backup

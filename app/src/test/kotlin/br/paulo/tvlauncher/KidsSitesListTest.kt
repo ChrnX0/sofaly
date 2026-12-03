@@ -48,6 +48,21 @@ class KidsSitesListTest {
         assertTrue("abrir a lista pede o PIN dos pais", trecho.contains("pedirPinParental"))
     }
 
+    // Revisão: restaurar um backup de antes do arquivo (só as prefs) trazia a lista do backup, não a desta TV.
+    @Test fun backupAntigoSoComAsPrefsViraOArquivo() {
+        val antigo = org.json.JSONObject().put("browser_kids", org.json.JSONObject()
+            .put("sites", org.json.JSONObject().put("t", "s").put("v", """["youtube.com"]""")))
+        val conv = br.paulo.tvlauncher.backup.BackupCompleto.kidsSitesFromLegacyPrefs(emptySet(), antigo)
+        assertEquals("""["youtube.com"]""", conv?.toString(Charsets.UTF_8))
+        // Prefs vazias no backup (nada liberado lá): a lista restaurada é vazia, não a desta TV.
+        val vazio = org.json.JSONObject().put("browser_kids", org.json.JSONObject())
+        assertEquals("[]", br.paulo.tvlauncher.backup.BackupCompleto.kidsSitesFromLegacyPrefs(emptySet(), vazio)?.toString(Charsets.UTF_8))
+        // O backup novo traz o arquivo: ele vale, as prefs velhas não convertem.
+        assertEquals(null, br.paulo.tvlauncher.backup.BackupCompleto.kidsSitesFromLegacyPrefs(setOf("player/browser_kids.json"), antigo))
+        // Backup de antes do navegador infantil (sem as prefs): a lista desta TV fica.
+        assertEquals(null, br.paulo.tvlauncher.backup.BackupCompleto.kidsSitesFromLegacyPrefs(emptySet(), org.json.JSONObject()))
+    }
+
     @Test fun navegadorLeEGravaNoArquivoEAoLiberarParteDoDisco() {
         val f = fonte("BrowserActivity.kt")
         assertFalse("nada de prefs por processo", f.contains("getSharedPreferences(\"browser_kids\""))
