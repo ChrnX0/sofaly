@@ -240,6 +240,8 @@ object ComandosExtras {
         "tecla" -> teclaFalsa(i)
         // O movimento dos ícones (MovimentoAdaptativo).
         "movimento" -> MovimentoAdaptativo.comando(ctx, i.getStringExtra("nivel"))
+        // Medição da HOME (03/12/2026): desliga peças do desenho (fundo, sombra, recorte...) para medir uma por vez; vazio = volta tudo.
+        "home_pecas" -> br.paulo.tvlauncher.home.HomeDrawDebug.comando(i.getStringExtra("desligar"))
         // Jeito da HOME (26/11/2026): cross, bar, strip, rows (Fileiras, clone do Projectivy). Aperte HOME depois.
         // Medição das telas de entrada (30/11/2026, #714): o mesmo para a CruzOuvir (Rádio, Podcasts, Jogos); reabra a tela.
         // Jeito dos cards da barra única (24/11/2026): wide, classic, square, logo, grid, round, only (aperte HOME).

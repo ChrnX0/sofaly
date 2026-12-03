@@ -137,7 +137,10 @@ class PlayerIsland(
     /** Uma leitura nova: a fila muda sem pular o que está na tela ([BarraIlha.passoDepois]). Pública para os testes. */
     fun fila(nova: List<BarraIlha.Evento>) {
         val antes = BarraIlha.naVez(fila, passo)
-        passo = BarraIlha.passoDepois(antes, nova)
+        val novoPasso = BarraIlha.passoDepois(antes, nova)
+        // A releitura de cada minuto quase sempre traz a mesma fila: sem mudança, a tela não é redesenhada (03/12/2026).
+        if (nova == fila && novoPasso == passo) return
+        passo = novoPasso
         fila = nova
         mostrar()
     }

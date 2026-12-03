@@ -349,6 +349,11 @@ class MainActivity : Activity() {
         window.decorView.viewTreeObserver.addOnGlobalFocusChangeListener { _, novo ->
             if (novo != null && novo !== bolinhaPerfil) voltarAoPerfil = false
         }
+        // Medição da HOME (EXTRAS home_pecas, 03/12/2026): desliga peças do desenho para medir uma por vez na Sala. Com a
+        // lista vazia (o normal) o aplicar volta na hora, sem percorrer nada.
+        window.decorView.viewTreeObserver.addOnGlobalLayoutListener { br.paulo.tvlauncher.home.HomeDrawDebug.aplicar(window.decorView) }
+        val eu = java.lang.ref.WeakReference(this)   // fraca: a HOME recriada põe a dela, a velha não fica presa aqui
+        br.paulo.tvlauncher.home.HomeDrawDebug.aoMudar = { eu.get()?.let { a -> a.runOnUiThread { a.recriar("home_pecas") } } }
         TesteHome.aplicar = aplicarTesteHome
         aplicarTeste()
         // Foco no topo (hora, pílulas, perfil): a capa fica com o último card em foco, para o meio da tela
