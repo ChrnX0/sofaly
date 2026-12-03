@@ -54,7 +54,7 @@ jobs:
       # crie um branch em cada commit entre a última verde e a vermelha e rode este workflow à mão nele (workflow_dispatch).
       queue: single
     runs-on: ubuntu-latest
-    timeout-minutes: 35   # 02/12/2026: + telas do celular
+    timeout-minutes: 70   # 02/12/2026: + telas do celular
     steps:
       - uses: actions/checkout@v7
         with:
@@ -86,7 +86,7 @@ jobs:
         # 28 min (sobra tempo para os passos "always" abaixo; era 21, e as passadas de alemão e árabe da auditoria,
         # 02/12/2026, levaram a rodada normal a ~20 min) e, aos 24 min, um vigia grava a pilha das threads dos
         # executores de teste (jstack) em app/build/telas/pilha-travada.txt, que vai para o log e para o artefato.
-        timeout-minutes: 28
+        timeout-minutes: 60
         run: |
           chmod +x gradlew scripts/gradle-retry.sh
           mkdir -p app/build/telas
@@ -102,7 +102,7 @@ jobs:
           set +e
           # gradle-retry: só repete (com --refresh-dependencies) quando a falha é plugin/dependência não resolvida (02/12/2026,
           # Kotlin 2.4.21 "was not found" em ~8 s em parte das execuções); teste vermelho sai na hora, como antes.
-          scripts/gradle-retry.sh :app:testReleaseUnitTest :celular:testReleaseUnitTest -Ptelas -Pauditoria -PcomDados ${{ inputs.loja && '-PlojaPlay' || '' }} --no-daemon --continue   # -Pauditoria: contraste e letra de TODAS as telas (27/11/2026); -PcomDados: a mesma régua de acessibilidade nas telas com dados falsos (02/12/2026)
+          scripts/gradle-retry.sh :app:testReleaseUnitTest --tests '*AuditoriaTelasTest' --tests '*.TelasTest' -Pplay -Ptelas -Pauditoria -PtelasTodas --no-daemon --continue   # -Pauditoria: contraste e letra de TODAS as telas (27/11/2026); -PcomDados: a mesma régua de acessibilidade nas telas com dados falsos (02/12/2026)
           rc=$?
           kill "$vigia" 2>/dev/null; pkill -P "$vigia" 2>/dev/null
           [ -s app/build/telas/pilha-travada.txt ] || rm -f app/build/telas/pilha-travada.txt

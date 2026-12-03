@@ -1,6 +1,8 @@
 package br.paulo.tvlauncher.privilege
 
 import br.paulo.tvlauncher.AppIdentity
+import br.paulo.tvlauncher.BuildConfig
+import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.TvShell
 import android.content.Context
@@ -53,6 +55,7 @@ object VirarDono {
      * [aviso] mostra textos curtos; [depois] roda na thread da tela quando termina.
      */
     fun perguntar(act: android.app.Activity, aviso: (String) -> Unit, depois: (Resultado) -> Unit) {
+        if (!PlayPolicy.allowed(PlayPolicy.Power.DEVICE_OWNER_TRICK, BuildConfig.PLAY)) return   // não existe na Play
         val app = act.applicationContext
         Fundo.rodar {
             val extras = usuariosAgora(app)

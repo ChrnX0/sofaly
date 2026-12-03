@@ -93,6 +93,10 @@ class AuditoriaTelasTest {
     /** Alemão (palavras longas, o texto que mais estoura) e árabe (direita para a esquerda): só TEXTO CORTADO reprova. */
     @Config(qualifiers = "de-w960dp-h540dp-land-television-xhdpi")
     @Test fun alemao() = auditar("de", so = listOf("TEXTO CORTADO "))
+    @Config(qualifiers = "fi-w960dp-h540dp-land-television-xhdpi")
+    @Test fun finlandes() = auditar("fi", so = listOf("TEXTO CORTADO "))
+    @Config(qualifiers = "ru-w960dp-h540dp-land-television-xhdpi")
+    @Test fun russo() = auditar("ru", so = listOf("TEXTO CORTADO "))
     @Config(qualifiers = "ar-w960dp-h540dp-land-television-xhdpi")
     @Test fun arabe() = auditar("ar", so = listOf("TEXTO CORTADO "))
 

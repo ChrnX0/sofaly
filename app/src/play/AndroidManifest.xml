@@ -20,6 +20,11 @@
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:node="remove" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" tools:node="remove" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:remove="android:maxSdkVersion" />
+    <!-- 03/12/2026 (revisão de riscos de recusa): a gravação da TV ao vivo não existe na Play (LIVE_TV_LISTS), então o
+         serviço em primeiro plano "dataSync" e a permissão dele saem: a Play exigiria declarar o tipo e mostrar um vídeo
+         para uma função que o app não tem. READ_PHONE_STATE vem de uma biblioteca, nenhum código nosso a pede. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" tools:node="remove" />
 
     <!-- Versão da Play enxuta (18/11/2026, PlayPolicy.kt / docs/play/politicas.md): emprestar o shell (servidor
          Shizuku) e o Device Owner (servidor Dhizuku) a outros apps não existe na loja. Sem estes componentes nenhum
@@ -33,6 +38,7 @@
         <!-- Passo 4: a loja atualiza o app. A resposta do PackageInstaller do Atualizador não tem o que receber, e o
              código que baixa e instala APK sai do pacote pelo R8 (Atualizador e PainelApps param em BuildConfig.PLAY). -->
         <receiver android:name=".Atualizador$Resultado" tools:node="remove" />
+        <service android:name=".GravacaoServico" tools:node="remove" />
     </application>
 
     <queries>
