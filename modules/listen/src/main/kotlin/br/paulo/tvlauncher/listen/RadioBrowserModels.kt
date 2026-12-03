@@ -52,7 +52,7 @@ object RadioBrowserJson {
      * lista (ou texto quebrado) = vazio. Lança só se o texto nem for JSON, e quem chama pega.
      */
     inline fun <reified T> list(texto: String): List<T> {
-        val a = ApiJson.json.parseToJsonElement(texto) as? JsonArray ?: return emptyList()
+        val a = ApiJson.parse(texto) as? JsonArray ?: return emptyList()
         return a.mapNotNull { e -> (e as? JsonObject)?.let { runCatching { ApiJson.json.decodeFromJsonElement<T>(it) }.getOrNull() } }
     }
 }

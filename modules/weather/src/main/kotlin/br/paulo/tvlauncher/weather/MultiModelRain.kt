@@ -19,7 +19,7 @@ object MultiModelRain {
 
     /** null se a resposta não tem "hourly" com "time" ou não traz nenhum dos [modelos] (quem chama cai no best_match). */
     fun ler(texto: String, modelos: List<String>): Result? {
-        val raiz = runCatching { ApiJson.json.parseToJsonElement(texto) }.getOrNull() as? JsonObject ?: return null
+        val raiz = runCatching { ApiJson.parse(texto) }.getOrNull() as? JsonObject ?: return null
         val h = raiz["hourly"] as? JsonObject ?: return null
         val tempo = h["time"] as? JsonArray ?: return null
         val arrays = modelos.mapNotNull { h["precipitation_probability_$it"] as? JsonArray }
