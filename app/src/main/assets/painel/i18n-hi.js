@@ -2374,6 +2374,8 @@ traduzirPainelCom({T:{
 "Nenhuma TV encontrada.":"कोई टीवी नहीं मिला।",
 "Escolha a TV.":"टीवी चुनें।",
 "Transmissão parada.":"कास्ट रोक दिया गया।",
+"Transmitir para outra TV":"दूसरे टीवी पर कास्ट करें",
+"nada está tocando para transmitir":"कास्ट करने के लिए कुछ नहीं चल रहा",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 ऐप अनइंस्टॉल करें?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 ऐप छिपाएँ?"],

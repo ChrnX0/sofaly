@@ -2374,6 +2374,8 @@ traduzirPainelCom({T:{
 "Nenhuma TV encontrada.":"Intet tv fundet.",
 "Escolha a TV.":"Vælg tv.",
 "Transmissão parada.":"Cast stoppet.",
+"Transmitir para outra TV":"Cast til et andet tv",
+"nada está tocando para transmitir":"der afspilles intet at caste",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Afinstaller $1 app(s)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Skjul $1 app(s)?"],

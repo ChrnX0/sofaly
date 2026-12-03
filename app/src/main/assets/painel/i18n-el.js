@@ -2374,6 +2374,8 @@ traduzirPainelCom({T:{
 "Nenhuma TV encontrada.":"Δεν βρέθηκε τηλεόραση.",
 "Escolha a TV.":"Επιλέξτε την τηλεόραση.",
 "Transmissão parada.":"Η μετάδοση σταμάτησε.",
+"Transmitir para outra TV":"Μετάδοση σε άλλη τηλεόραση",
+"nada está tocando para transmitir":"δεν παίζει τίποτα για μετάδοση",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Απεγκατάσταση $1 εφαρμογών;"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Απόκρυψη $1 εφαρμογών;"],

@@ -2374,6 +2374,8 @@ traduzirPainelCom({T:{
 "Nenhuma TV encontrada.":"Televisiota ei löytynyt.",
 "Escolha a TV.":"Valitse televisio.",
 "Transmissão parada.":"Lähetys pysäytetty.",
+"Transmitir para outra TV":"Lähetä toiseen televisioon",
+"nada está tocando para transmitir":"mitään lähetettävää ei ole toistossa",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Poistetaanko $1 sovellus(ta)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Piilotetaanko $1 sovellus(ta)?"],

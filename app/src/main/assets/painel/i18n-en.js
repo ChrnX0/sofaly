@@ -2374,6 +2374,8 @@ traduzirPainelCom({T:{
 "Nenhuma TV encontrada.":"No TV found.",
 "Escolha a TV.":"Choose the TV.",
 "Transmissão parada.":"Casting stopped.",
+"Transmitir para outra TV":"Cast to another TV",
+"nada está tocando para transmitir":"nothing is playing to cast",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Uninstall $1 app(s)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Hide $1 app(s)?"],

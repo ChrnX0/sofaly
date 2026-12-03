@@ -2374,6 +2374,8 @@ traduzirPainelCom({T:{
 "Nenhuma TV encontrada.":"Televize nenalezena.",
 "Escolha a TV.":"Vyberte televizi.",
 "Transmissão parada.":"Přenos zastaven.",
+"Transmitir para outra TV":"Přenést na jinou televizi",
+"nada está tocando para transmitir":"nic se nepřehrává, není co přenášet",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Odinstalovat aplikace ($1)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Skrýt aplikace ($1)?"],

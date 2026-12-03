@@ -2374,6 +2374,8 @@ traduzirPainelCom({T:{
 "Nenhuma TV encontrada.":"テレビが見つかりません。",
 "Escolha a TV.":"テレビを選んでください。",
 "Transmissão parada.":"キャストを停止しました。",
+"Transmitir para outra TV":"別のテレビにキャスト",
+"nada está tocando para transmitir":"キャストできる再生中のものがありません",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 個のアプリをアンインストールしますか？"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 個のアプリを非表示にしますか？"],

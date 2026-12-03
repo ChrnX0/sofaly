@@ -2374,6 +2374,8 @@ traduzirPainelCom({T:{
 "Nenhuma TV encontrada.":"TV tidak ditemukan.",
 "Escolha a TV.":"Pilih TV.",
 "Transmissão parada.":"Transmisi dihentikan.",
+"Transmitir para outra TV":"Transmisikan ke TV lain",
+"nada está tocando para transmitir":"tidak ada yang diputar untuk ditransmisikan",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Copot $1 aplikasi?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Sembunyikan $1 aplikasi?"],

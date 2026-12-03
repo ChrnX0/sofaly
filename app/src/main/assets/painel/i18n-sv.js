@@ -2374,6 +2374,8 @@ traduzirPainelCom({T:{
 "Nenhuma TV encontrada.":"Ingen tv hittades.",
 "Escolha a TV.":"Välj tv.",
 "Transmissão parada.":"Castningen stoppad.",
+"Transmitir para outra TV":"Casta till en annan tv",
+"nada está tocando para transmitir":"inget spelas som kan castas",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Avinstallera $1 app(ar)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Dölj $1 app(ar)?"],
