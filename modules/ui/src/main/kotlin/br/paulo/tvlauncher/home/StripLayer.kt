@@ -143,6 +143,9 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     private fun pararIcones() { for (k in cards) (k.icone.drawable as? IconeCruz)?.animar(false) }
     override fun onWindowVisibilityChanged(v: Int) { super.onWindowVisibilityChanged(v); moverIcone() }
     override fun onVisibilityAggregated(v: Boolean) { super.onVisibilityAggregated(v); moverIcone() }
+    // Cada grupo de dentro (linha, trilho, cards, etiquetas) esconde os seus: sem isto, a mudança de um card (andar,
+    // layout) virava aviso de mudança da cruz inteira (ReaderQuiet.hideGroups). Caça TalkBack lento, 02/12/2026.
+    override fun onViewAdded(child: View) { super.onViewAdded(child); ReaderQuiet.hideGroups(child) }
     override fun onDetachedFromWindow() { (icone.drawable as? WorldMotion)?.stop(); pararIcones(); pararRolagem(); super.onDetachedFromWindow() }
 
     init {
@@ -527,6 +530,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     private fun porBarra(raiz: FrameLayout, item: HomeCruz.Item, o: StripHome.Options) {
         val larg = o.cardW - 2 * PROGRESSO_RECUO
         val pista = FrameLayout(context).apply {
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS   // entra no card depois dele (onViewAdded)
             background = Estilo.fundo(context, Estilo.alfa(DesignTokens.TEXT_SECONDARY, TRILHO_ALFA), (PROGRESSO_A / 2).toInt())
             clipToOutline = true
         }

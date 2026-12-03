@@ -79,7 +79,8 @@ internal fun MainActivity.avaliarSemInternet() {
                 SemInternet.Item.GRAVACOES to getString(R.string.grv_tela)))
         ui.post {
             if (isDestroyed || estadoInternet().first) return@post
-            txtSemInternet.text = frase
+            // A mesma frase de 1 min atrás não é texto novo (cada setText avisa o leitor de tela).
+            if (txtSemInternet.text.toString() != frase) txtSemInternet.text = frase
             pilulaSemInternet.visibility = View.VISIBLE
             if (!semInternetCruz) { semInternetCruz = true; atualizarCruz() }
             atualizarAvisos()
