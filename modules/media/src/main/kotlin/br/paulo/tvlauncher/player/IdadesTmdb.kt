@@ -102,6 +102,22 @@ object IdadesTmdb {
         } finally { rodando.set(false) }
     }
 
+    /**
+     * De onde vem a idade dos títulos (caça 03/12/2026): a linha "Idade máxima" conta a fonte de verdade, em vez de
+     * prometer o TMDB enquanto não há contrato. NONE = build sem chave nenhuma: nada é classificado.
+     */
+    enum class RatingSource { TMDB, TRAKT, NONE }
+
+    /** Puro: o TMDB só com o contrato ([useTmdb], que já exige a chave) e a chave; senão o Trakt, se houver a chave dele. */
+    fun ratingSource(useTmdb: Boolean, tmdbKey: String, traktKey: String): RatingSource = when {
+        useTmdb -> if (tmdbKey.isNotBlank()) RatingSource.TMDB else RatingSource.NONE
+        traktKey.isNotBlank() -> RatingSource.TRAKT
+        else -> RatingSource.NONE
+    }
+
+    /** A fonte que [classificar] usa neste aparelho agora. */
+    fun ratingSource(): RatingSource = ServicosContas.chavesApp().let { ratingSource(InfoExternaCache.temTmdb(), it.tmdb, it.traktId) }
+
     /** Quantos títulos já têm classificação guardada (filmes, séries), para o EXTRAS "idades". */
     fun contagem(ctx: Context): Pair<Int, Int> = idades(ctx, false).size to idades(ctx, true).size
 
@@ -109,8 +125,10 @@ object IdadesTmdb {
     fun classificar(ctx: Context, serie: Boolean, ids: Collection<Int>, limite: Int = POR_VEZ, intervaloMs: Long = 0L,
                     ate: Long = Long.MAX_VALUE, parar: () -> Boolean = { false }): Int {
         // TMDB só no Pro com contrato (DataSources, 19/11/2026); no Básico a classificação americana do Trakt.
-        val usarTmdb = InfoExternaCache.temTmdb()
-        val k = ServicosContas.chavesApp().let { if (usarTmdb) it.tmdb else it.traktId }.takeIf { it.isNotBlank() } ?: return 0
+        val fonte = ratingSource()
+        if (fonte == RatingSource.NONE) return 0
+        val usarTmdb = fonte == RatingSource.TMDB
+        val k = ServicosContas.chavesApp().let { if (usarTmdb) it.tmdb else it.traktId }
         val agora = System.currentTimeMillis()
         val tipo = if (serie) "s" else "f"
         val conhecidos = synchronized(trava) { ler(ctx).optJSONObject(tipo) ?: JSONObject() }

@@ -3,7 +3,7 @@
 <resources>
     <string name="vid_de">Βίντεο από %1$s</string>
     <string name="vid_mural">έστειλε ένα βίντεο</string>
-    <string name="vid_onde">Για προβολή: Ρυθμίσεις › Οικογένεια › Οικογενειακά βίντεο.</string>
+    <string name="vid_onde">Για προβολή: %1$s.</string>
     <string name="vid_depois">Αργότερα</string>
     <string name="vid_assistir">Προβολή</string>
     <string name="vid_lista">Οικογενειακά βίντεο</string>

@@ -60,10 +60,10 @@
     <string name="grv_apagar_pergunta">Slette \"%1$s\"? Dette kan ikke angres.</string>
     <string name="grv_reserva_secao">Uten USB-stasjon</string>
     <string name="grv_reserva">Nettverksmappe</string>
-    <string name="grv_reserva_explica">Hvor det tas opp når ingen USB-stasjon er tilkoblet (en Windows- eller NAS-mappe fra «På nettverket»)</string>
+    <string name="grv_reserva_explica">Hvor det tas opp når ingen USB-stasjon er tilkoblet (en Windows- eller NAS-mappe fra «Nettverk»)</string>
     <string name="grv_nenhuma">Ingen</string>
     <string name="grv_onde_pergunta">Ta opp hvor?</string>
-    <string name="grv_sem_smb">Legg først til en nettverksmappe (Windows/NAS, FTP eller SFTP) i På nettverket.</string>
+    <string name="grv_sem_smb">Legg først til en nettverksmappe (Windows/NAS, FTP eller SFTP) under Nettverk.</string>
     <string name="grv_amanha">I morgen</string>
     <string name="grv_dica_ok">OK</string>
     <string name="grv_dica_assistir">se</string>
@@ -86,6 +86,6 @@
     <string name="grv_na_fila">%1$d venter</string>
     <string name="grv_apagar_depois">Slett her etter kopiering</string>
     <string name="grv_apagar_depois_explica">Frigjør USB-stasjonen eller mappen når skykopien er ferdig</string>
-    <string name="grv_sem_nuvem">Logg inn på OneDrive, Dropbox eller Box i På nettverket, eller koble til Google Disk i Automatisk sikkerhetskopi.</string>
+    <string name="grv_sem_nuvem">Logg inn på OneDrive, Dropbox eller Box under Nettverk, eller koble til Google Disk i Automatisk sikkerhetskopi.</string>
     <string name="grv_memoria_tv">TV-lagring</string>
 </resources>

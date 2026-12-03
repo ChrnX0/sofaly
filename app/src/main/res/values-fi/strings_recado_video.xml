@@ -3,7 +3,7 @@
 <resources>
     <string name="vid_de">Video lähettäjältä %1$s</string>
     <string name="vid_mural">lähetti videon</string>
-    <string name="vid_onde">Katsoaksesi: Asetukset › Perhe › Perheen videot.</string>
+    <string name="vid_onde">Katsoaksesi: %1$s.</string>
     <string name="vid_depois">Myöhemmin</string>
     <string name="vid_assistir">Katso</string>
     <string name="vid_lista">Perheen videot</string>

@@ -19,6 +19,8 @@
     <string name="anteriormente_ligar">「前回までの」あらすじを表示</string>
     <string name="idade_titulo">キッズモードの年齢上限</string>
     <string name="idade_det">この年齢までのレーティングの映画とシリーズは、どのカテゴリからでも表示されます（TMDB のレーティング）。レーティングのないものは子ども向けカテゴリのみ。</string>
+    <string name="idade_det_trakt">この年齢までのレーティングの映画とシリーズは、どのカテゴリからでも表示されます（Trakt の米国レーティング）。レーティングのないものは子ども向けカテゴリのみ。</string>
+    <string name="idade_det_sem_fonte">このバージョンでは年齢を確認できません（レーティングサービスなし）。子ども向けカテゴリの作品だけが表示されます。</string>
     <string name="idade_so_categorias">子ども向けカテゴリのみ</string>
     <string name="idade_livre">全年齢</string>
     <string name="idade_anos">%1$d 歳まで</string>

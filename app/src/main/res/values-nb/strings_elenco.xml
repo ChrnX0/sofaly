@@ -21,6 +21,8 @@
     <!-- Ideia 91: idade máxima no modo infantil (Classificacao) -->
     <string name="idade_titulo">Maksimal alder i barnemodus</string>
     <string name="idade_det">Filmer og serier med aldersgrense opptil denne alderen vises fra alle kategorier (TMDB-klassifisering). De uten klassifisering bare i barnekategorier.</string>
+    <string name="idade_det_trakt">Filmer og serier med aldersgrense opptil denne alderen vises fra alle kategorier (amerikansk klassifisering fra Trakt). De uten klassifisering bare i barnekategorier.</string>
+    <string name="idade_det_sem_fonte">Denne versjonen kan ikke sjekke alder (ingen klassifiseringstjeneste): bare titler fra barnekategorier vises.</string>
     <string name="idade_so_categorias">Bare barnekategorier</string>
     <string name="idade_livre">Alle aldre</string>
     <string name="idade_anos">Opptil %1$d år</string>

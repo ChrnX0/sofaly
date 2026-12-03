@@ -3,7 +3,7 @@
 <resources>
     <string name="vid_de">Videoclip de la %1$s</string>
     <string name="vid_mural">a trimis un videoclip</string>
-    <string name="vid_onde">Pentru a viziona: Setări › Familie › Videoclipuri de familie.</string>
+    <string name="vid_onde">Pentru a viziona: %1$s.</string>
     <string name="vid_depois">Mai târziu</string>
     <string name="vid_assistir">Vizionează</string>
     <string name="vid_lista">Videoclipuri de familie</string>

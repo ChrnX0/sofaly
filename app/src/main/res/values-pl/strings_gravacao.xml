@@ -60,10 +60,10 @@
     <string name="grv_apagar_pergunta">Usunąć „%1$s”? Tego nie da się cofnąć.</string>
     <string name="grv_reserva_secao">Bez pendrive’a</string>
     <string name="grv_reserva">Folder sieciowy</string>
-    <string name="grv_reserva_explica">Gdzie nagrywać, gdy nie jest podłączony pendrive (folder Windows lub NAS z „W sieci”)</string>
+    <string name="grv_reserva_explica">Gdzie nagrywać, gdy nie jest podłączony pendrive (folder Windows lub NAS z „Sieć”)</string>
     <string name="grv_nenhuma">Brak</string>
     <string name="grv_onde_pergunta">Gdzie nagrać?</string>
-    <string name="grv_sem_smb">Najpierw dodaj folder sieciowy (Windows/NAS, FTP lub SFTP) w Sieci.</string>
+    <string name="grv_sem_smb">Najpierw dodaj folder sieciowy (Windows/NAS, FTP lub SFTP) w sekcji „Sieć”.</string>
     <string name="grv_amanha">Jutro</string>
     <string name="grv_dica_ok">OK</string>
     <string name="grv_dica_assistir">oglądaj</string>
@@ -86,6 +86,6 @@
     <string name="grv_na_fila">W kolejce: %1$d</string>
     <string name="grv_apagar_depois">Usuń tutaj po skopiowaniu</string>
     <string name="grv_apagar_depois_explica">Zwalnia pendrive lub folder, gdy kopia w chmurze jest gotowa</string>
-    <string name="grv_sem_nuvem">Zaloguj się do OneDrive, Dropbox lub Box w Sieci albo połącz Google Drive w Automatycznej kopii.</string>
+    <string name="grv_sem_nuvem">Zaloguj się do OneDrive, Dropbox lub Box w sekcji „Sieć” albo połącz Google Drive w Automatycznej kopii.</string>
     <string name="grv_memoria_tv">Pamięć telewizora</string>
 </resources>

@@ -19,6 +19,7 @@ import br.paulo.tvlauncher.family.PinFamilia
 import br.paulo.tvlauncher.family.TentativasPin
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.panel.PinSeguro
+import br.paulo.tvlauncher.player.IdadesTmdb
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.privilege.Confirmacoes
 import br.paulo.tvlauncher.privilege.RegrasDono
@@ -97,10 +98,10 @@ internal fun ConfigLauncherActivity.abaParental(c: LinearLayout) {
             startActivity(Intent(this, BloqueioCanaisActivity::class.java).putExtra(BloqueioCanaisActivity.EXTRA_INFANTIS, true))
         }
     }, lp())
-    // Ideia 91: idade máxima no modo infantil (classificação indicativa do TMDB). Escolher pede o PIN.
+    // Ideia 91: idade máxima no modo infantil. Escolher pede o PIN. O texto conta de onde vem a idade (ageDetail).
     fun nomeIdade(i: Int) = when (i) { Classificacao.DESLIGADA -> getString(R.string.idade_so_categorias); 0 -> getString(R.string.idade_livre); else -> getString(R.string.idade_anos, i) }
     lateinit var linhaIdade: LinhaCfg
-    linhaIdade = linha(getString(R.string.idade_titulo), getString(R.string.idade_det), valor = nomeIdade(r.idadeMax)) {
+    linhaIdade = linha(getString(R.string.idade_titulo), getString(ageDetail(IdadesTmdb.ratingSource())), valor = nomeIdade(r.idadeMax)) {
         pedirPinParental {
             val atual = PlayerArmazem.parental(this)
             Estilo.lista(this, getString(R.string.idade_titulo), Classificacao.OPCOES.map { nomeIdade(it) },
@@ -252,4 +253,14 @@ internal fun ConfigLauncherActivity.emprestimoShell(c: LinearLayout) {
         RegrasDono.Parado.PLANO -> c.addView(info(getString(R.string.emd_titulo), getString(R.string.emp_plano)), lp())
         else -> {}
     }
+}
+
+/**
+ * O texto da linha "Idade máxima" para a fonte que classifica de verdade (caça 03/12/2026): sem o contrato do TMDB a
+ * idade é a classificação americana do Trakt; sem chave nenhuma, nada é classificado e só as categorias infantis valem.
+ */
+fun ageDetail(source: IdadesTmdb.RatingSource): Int = when (source) {
+    IdadesTmdb.RatingSource.TMDB -> R.string.idade_det
+    IdadesTmdb.RatingSource.TRAKT -> R.string.idade_det_trakt
+    IdadesTmdb.RatingSource.NONE -> R.string.idade_det_sem_fonte
 }

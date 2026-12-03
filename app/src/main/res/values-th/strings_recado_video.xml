@@ -3,7 +3,7 @@
 <resources>
     <string name="vid_de">วิดีโอจาก %1$s</string>
     <string name="vid_mural">ส่งวิดีโอมา</string>
-    <string name="vid_onde">หากต้องการดู: การตั้งค่า › ครอบครัว › วิดีโอครอบครัว</string>
+    <string name="vid_onde">หากต้องการดู: %1$s</string>
     <string name="vid_depois">ภายหลัง</string>
     <string name="vid_assistir">ดู</string>
     <string name="vid_lista">วิดีโอครอบครัว</string>

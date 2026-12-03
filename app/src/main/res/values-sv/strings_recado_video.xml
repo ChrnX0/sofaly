@@ -3,7 +3,7 @@
 <resources>
     <string name="vid_de">Video från %1$s</string>
     <string name="vid_mural">skickade en video</string>
-    <string name="vid_onde">För att titta: Inställningar › Familj › Familjevideor.</string>
+    <string name="vid_onde">För att titta: %1$s.</string>
     <string name="vid_depois">Senare</string>
     <string name="vid_assistir">Titta</string>
     <string name="vid_lista">Familjevideor</string>

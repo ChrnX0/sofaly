@@ -21,6 +21,8 @@
     <!-- Ideia 91: idade máxima no modo infantil (Classificacao) -->
     <string name="idade_titulo">Enimmäisikä lapsitilassa</string>
     <string name="idade_det">Elokuvat ja sarjat, joiden ikäraja on enintään tämä ikä, näkyvät mistä tahansa luokasta (TMDB-luokitus). Luokittelemattomat vain lasten luokissa.</string>
+    <string name="idade_det_trakt">Elokuvat ja sarjat, joiden ikäraja on enintään tämä ikä, näkyvät mistä tahansa luokasta (yhdysvaltalainen luokitus Traktista). Luokittelemattomat vain lasten luokissa.</string>
+    <string name="idade_det_sem_fonte">Tämä versio ei voi tarkistaa ikärajoja (ei luokituspalvelua): vain lasten luokkien nimikkeet näkyvät.</string>
     <string name="idade_so_categorias">Vain lasten luokat</string>
     <string name="idade_livre">Kaikki ikäryhmät</string>
     <string name="idade_anos">Enintään %1$d vuotta</string>

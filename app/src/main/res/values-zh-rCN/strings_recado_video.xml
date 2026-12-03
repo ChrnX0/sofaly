@@ -3,7 +3,7 @@
 <resources>
     <string name="vid_de">%1$s 发来的视频</string>
     <string name="vid_mural">发来一个视频</string>
-    <string name="vid_onde">观看：设置 › 家人 › 家人视频。</string>
+    <string name="vid_onde">观看：%1$s。</string>
     <string name="vid_depois">稍后</string>
     <string name="vid_assistir">观看</string>
     <string name="vid_lista">家人视频</string>

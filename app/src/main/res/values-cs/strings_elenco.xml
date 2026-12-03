@@ -21,6 +21,8 @@
     <!-- Ideia 91: idade máxima no modo infantil (Classificacao) -->
     <string name="idade_titulo">Maximální věk v dětském režimu</string>
     <string name="idade_det">Filmy a seriály s hodnocením do tohoto věku se zobrazí z jakékoli kategorie (hodnocení TMDB). Bez hodnocení jen v dětských kategoriích.</string>
+    <string name="idade_det_trakt">Filmy a seriály s hodnocením do tohoto věku se zobrazí z jakékoli kategorie (americké hodnocení z Trakt). Bez hodnocení jen v dětských kategoriích.</string>
+    <string name="idade_det_sem_fonte">Tato verze neumí ověřit věk (žádná služba hodnocení): zobrazí se jen tituly z dětských kategorií.</string>
     <string name="idade_so_categorias">Jen dětské kategorie</string>
     <string name="idade_livre">Všechny věkové skupiny</string>
     <string name="idade_anos">Do %1$d let</string>
