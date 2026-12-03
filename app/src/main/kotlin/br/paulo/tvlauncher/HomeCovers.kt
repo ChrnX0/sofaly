@@ -111,9 +111,14 @@ internal fun MainActivity.programasDeAgora(u: PlayerArmazem.Ultimo): PlayerArmaz
     val agora = System.currentTimeMillis()
     if (u.programas.any { it.inicio <= agora && agora < it.fim }) return u   // o gravado ainda vale
     val guiaId = u.guiaId.ifEmpty {
-        guiaIdAchado?.takeIf { it.first == u.id }?.second ?: runCatching {
-            PlayerCarga.canaisDoCache(this).firstOrNull { it.id == u.id }?.guiaId.orEmpty()
-        }.getOrDefault("").also { guiaIdAchado = u.id to it }
+        guiaIdAchado?.takeIf { it.first == u.id }?.second ?: run {
+            val canais = runCatching { PlayerCarga.canaisDoCache(this) }.getOrNull()
+            val achado = canais?.firstOrNull { it.id == u.id }?.guiaId.orEmpty()
+            // Só guarda o que a lista respondeu de verdade. Lista ainda ausente (pen drive do catálogo não montado no
+            // boot, 1º download) não fixa "" até recriar a HOME: tenta de novo na próxima volta (caça r26, home_split-7).
+            if (!canais.isNullOrEmpty()) guiaIdAchado = u.id to achado
+            achado
+        }
     }
     if (guiaId.isEmpty()) return u
     val novos = runCatching { PlayerCarga.guiaDoCache(this, setOf(guiaId)).proximos(guiaId, agora, 4) }.getOrNull()
@@ -149,7 +154,22 @@ internal fun MainActivity.carregarArte(tipo: IconeApp.Tipo, c: PlayerArmazem.Cap
     // 640 px: a capa é desenhada em 300 dp (metade, ampliada 2x) e escurecida; mais que isso só gasta memória.
     val img = PlayerLogos.bitmapAgora(this, url, MainActivity.LARGURA_ARTE, opaco = true) ?: return
     arteAtalho[tipo] = url to img
-    ui.post { if (!isDestroyed && currentFocus?.getTag(R.id.tag_capa_atalho) == tipo) mostrarCapaAtalho(tipo) }
+    // Em foco é o item da cruz (a cruz é uma view só): a tag de view que isto lia sumiu com a HOME de fileiras e a arte
+    // que chegava depois do foco só aparecia ao sair e voltar (caça r26, home_split-1).
+    ui.post { if (!isDestroyed && !capa.desligada && cruz?.itemAtual()?.let { tipoDaCapa(it.id) } == tipo) mostrarCapaAtalho(tipo) }
+}
+
+/**
+ * O card de Assistir por trás de um item da cruz (o do Continuar de cada mundo também), ou null quando a capa é outra
+ * (app, jogo, degradê). Uma regra só para [arteDoItem] e para a arte que fica pronta depois ([carregarArte]).
+ */
+internal fun tipoDaCapa(idCruz: String): IconeApp.Tipo? = when (idCruz.removePrefix(br.paulo.tvlauncher.home.PREFIXO_CONTINUAR)) {
+    "tv", "c:tv" -> IconeApp.Tipo.TV
+    "series", "c:serie" -> IconeApp.Tipo.SERIES
+    "filmes", "c:filme" -> IconeApp.Tipo.FILMES
+    "rede" -> IconeApp.Tipo.REDE
+    "central" -> IconeApp.Tipo.JOGOS
+    else -> null
 }
 
 /** Fundo de um card de Assistir: o ícone grande, ou o degradê da cor enquanto ele não fica pronto. Parado, sem zoom. */

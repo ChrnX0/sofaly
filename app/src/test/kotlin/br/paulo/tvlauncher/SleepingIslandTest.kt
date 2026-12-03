@@ -11,6 +11,9 @@ class SleepingIslandTest {
     @Test fun tituloTocando() {
         assertEquals("Hey Jude · The Beatles", SleepingIsland.tituloTocando("Hey Jude", "The Beatles"))
         assertEquals("Rádio X", SleepingIsland.tituloTocando("Rádio X", "rádio x"))   // rádio sem música: não repete
+        // Metadado de rádio com separador pendurado (visto na Sala): sai sem o " -" do fim, e o hífen do nome fica.
+        assertEquals("\"Garden Gothique\" - Elena Kats-Chernin · Your Classical",
+            SleepingIsland.tituloTocando("\"Garden Gothique\" - Elena Kats-Chernin -", " · Your Classical"))
         assertEquals("Rádio X", SleepingIsland.tituloTocando(" Rádio X ", ""))
         assertNull(SleepingIsland.tituloTocando("  ", "Beatles"))
     }
