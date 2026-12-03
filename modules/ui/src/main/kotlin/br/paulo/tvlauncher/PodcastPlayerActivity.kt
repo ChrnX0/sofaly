@@ -658,6 +658,9 @@ class PodcastPlayerActivity : Activity() {
         val p = palco ?: return
         p.animate().alpha(0f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_QUICK).withEndAction { p.visibility = View.GONE }.start()
         p.visibility = View.GONE
+        // Fechar o texto sempre fala o botão de novo: com o texto ainda sendo gerado a raiz guardava a fala do botão, e o
+        // desenharFoco (que só fala quando a fala muda) ficava mudo ao fechar.
+        raizFoco?.contentDescription = null
         desenharFoco(true)
     }
 
