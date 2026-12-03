@@ -16,6 +16,10 @@ export const MAX_ERRORS = 5;
 export const MAX_FRAMES = 15;
 export const KEEP_DAYS = 30;
 export const MAX_ROWS = 5000;
+/** Teto à parte dos relatos do grupo de testadores (device "tg-..."): a conversa do grupo nunca enche a fila da TV. */
+export const MAX_TESTER_ROWS = MAX_ROWS / 2;
+/** Prefixo do código dos testadores do Telegram (src/telegram.js). */
+export const TESTER_PREFIX = 'tg-';
 const KINDS = new Set(['tv', 'errors']);
 /** Só o bot do Telegram grava este tipo (a TV que mandar "tester" recebe 400). */
 export const TESTER_KINDS = new Set(['tester']);

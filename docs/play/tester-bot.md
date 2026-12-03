@@ -47,7 +47,11 @@ mensagens por minuto do bot; por isso mensagem comum ganha reação, não respos
      -Body (@{ url = "https://api.sofaly.tv/v1/telegram/webhook"; secret_token = $segredo; allowed_updates = @("message", "poll") } | ConvertTo-Json)
    ```
    Resposta esperada: `ok : True`.
-7. **Id do grupo.** Crie o grupo, adicione o bot e mande `/id` no grupo: o bot responde `TELEGRAM_GROUP_ID = -100...`.
+7. **Id do grupo.** Crie o grupo e, ANTES do `/id`, transforme-o em supergrupo (Editar > Histórico do chat para novos
+   membros: Visível): grupo novo nasce básico (id `-4...`) e vira supergrupo sozinho quando o bot vira administrador,
+   quando liga tópicos ou passa de 200 membros, e aí o id muda. Adicione o bot e mande `/id` no grupo: o bot responde
+   `TELEGRAM_GROUP_ID = -100...`. Se o grupo virar supergrupo depois, o bot responde no grupo novo o id novo (mesmo
+   formato) e o log do Worker mostra "TELEGRAM_GROUP_ID mudou"; troque a variável, senão ele fica mudo.
    Na Cloudflare: Workers > sofaly-api > Settings > Variables and Secrets > Add, tipo Text, nome `TELEGRAM_GROUP_ID`,
    valor o número (com o sinal de menos). Fica no painel por causa do `keep_vars` (o deploy do merge não apaga).
 8. **Opcionais no mesmo lugar** (tipo Text): `TELEGRAM_BOT_NAME` (o usuário do bot, sem @: ignora comandos de outros
