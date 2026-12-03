@@ -85,7 +85,7 @@ internal fun ConfigLauncherActivity.mostrarPortas(foco: Int = PortasConfig.daAba
         addView(Estilo.texto(context, Estilo.Papel.CORPO, "⌕  " + getString(R.string.elv_aj_buscar)).apply { maxLines = 1 })
         setOnClickListener { abrirBuscaDasPortas() }
     }, LinearLayout.LayoutParams(WRAP, WRAP).apply { if (guiado) bottomMargin = dp(Estilo.E1) else marginEnd = dp(Estilo.E2) })
-    // Simples / Completo (proposta E), à vista: a mesma escolha de Sistema > "Como esta TV é usada".
+    // Simples / Completo (proposta E), à vista: a mesma escolha de Sistema > "Menu das Configurações".
     topo.addView(Estilo.pilula(this).apply {
         addView(Estilo.texto(context, Estilo.Papel.CORPO, getString(R.string.cfg3_modo, nomeUso(uso))).apply { maxLines = 1 })
         setOnClickListener {

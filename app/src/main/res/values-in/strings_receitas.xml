@@ -3,6 +3,7 @@
 <resources>
     <string name="rec_titulo">TV ini untuk siapa?</string>
     <string name="rec_subtitulo">Bisa dibatalkan kapan saja.</string>
+    <string name="rec_cfg_det">Setelan siap pakai untuk nenek, anak-anak, gamer, atau sewaan. Bisa dibatalkan.</string>
     <string name="rec_vo">TV Nenek</string>
     <string name="rec_vo_det">Kartu besar dengan nama dibacakan, teks lebih besar, dan tombol Minta bantuan.</string>
     <string name="rec_criancas">TV Anak-anak</string>
