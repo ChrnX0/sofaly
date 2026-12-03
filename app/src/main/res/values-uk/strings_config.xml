@@ -247,4 +247,9 @@
     <string name="cl_vd_sem_resposta">немає відповіді</string>
     <string name="cl_vd_pronto">готово: лаунчер тепер власник пристрою</string>
     <string name="cl_vd_google_voltando">" (Google ще повертається; самовідновлення завершиться за 10 хв)"</string>
+    <string name="cl_sono_titulo">Звук для сну</string>
+    <string name="cl_sono_det">Грає, поки працює таймер сну, до вимкнення телевізора</string>
+    <string name="cl_sono_branco">Білий шум</string>
+    <string name="cl_sono_rosa">Рожевий шум</string>
+    <string name="cl_sono_marrom">Коричневий шум</string>
 </resources>

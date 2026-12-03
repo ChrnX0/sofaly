@@ -247,4 +247,9 @@
     <string name="cl_vd_sem_resposta">нет ответа</string>
     <string name="cl_vd_pronto">готово: лаунчер теперь владелец устройства</string>
     <string name="cl_vd_google_voltando">" (Google ещё восстанавливается; самовосстановление завершится в течение 10 мин)"</string>
+    <string name="cl_sono_titulo">Звук для сна</string>
+    <string name="cl_sono_det">Играет, пока работает таймер сна, до выключения телевизора</string>
+    <string name="cl_sono_branco">Белый шум</string>
+    <string name="cl_sono_rosa">Розовый шум</string>
+    <string name="cl_sono_marrom">Коричневый шум</string>
 </resources>

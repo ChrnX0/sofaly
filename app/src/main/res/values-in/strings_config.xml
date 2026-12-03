@@ -247,4 +247,9 @@
     <string name="cl_vd_sem_resposta">tidak ada jawaban</string>
     <string name="cl_vd_pronto">selesai: launcher sekarang menjadi device owner</string>
     <string name="cl_vd_google_voltando">" (Google masih kembali; perbaikan otomatis selesai dalam 10 mnt)"</string>
+    <string name="cl_sono_titulo">Suara untuk tidur</string>
+    <string name="cl_sono_det">Diputar selama timer tidur berjalan, sampai TV mati</string>
+    <string name="cl_sono_branco">Derau putih</string>
+    <string name="cl_sono_rosa">Derau merah muda</string>
+    <string name="cl_sono_marrom">Derau cokelat</string>
 </resources>

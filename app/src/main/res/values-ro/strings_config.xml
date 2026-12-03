@@ -247,4 +247,9 @@
     <string name="cl_vd_sem_resposta">niciun răspuns</string>
     <string name="cl_vd_pronto">gata: launcherul este acum proprietarul dispozitivului</string>
     <string name="cl_vd_google_voltando">" (Google încă revine; autoreparația se termină în 10 min)"</string>
+    <string name="cl_sono_titulo">Sunet pentru somn</string>
+    <string name="cl_sono_det">Cântă cât rulează temporizatorul de somn, până se oprește televizorul</string>
+    <string name="cl_sono_branco">Zgomot alb</string>
+    <string name="cl_sono_rosa">Zgomot roz</string>
+    <string name="cl_sono_marrom">Zgomot brun</string>
 </resources>

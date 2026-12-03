@@ -247,4 +247,9 @@
     <string name="cl_vd_sem_resposta">nincs válasz</string>
     <string name="cl_vd_pronto">kész: a launcher most a device owner</string>
     <string name="cl_vd_google_voltando">" (a Google még visszajön; az önjavítás 10 percen belül befejeződik)"</string>
+    <string name="cl_sono_titulo">Elalvós hang</string>
+    <string name="cl_sono_det">Az alvásidőzítő futása alatt szól, amíg a tévé ki nem kapcsol</string>
+    <string name="cl_sono_branco">Fehér zaj</string>
+    <string name="cl_sono_rosa">Rózsaszín zaj</string>
+    <string name="cl_sono_marrom">Barna zaj</string>
 </resources>

@@ -5,6 +5,7 @@ import android.view.View
 import android.widget.LinearLayout
 import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
 import br.paulo.tvlauncher.alarm.AutoDesligar
+import br.paulo.tvlauncher.alarm.SonsDeDormir
 import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.screensaver.SleepingHome
@@ -149,6 +150,15 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
         linhaDesligar.valor(rotuloDesligar(proximo))
     }
     c.addView(linhaDesligar, lp())
+    // Sons para dormir: ruído gerado no aparelho que toca enquanto o timer de sono corre (o timer é o da voz/IA e do menu).
+    fun rotuloSom(n: Int) = when (n) { 1 -> getString(R.string.cl_sono_branco); 2 -> getString(R.string.cl_sono_rosa); 3 -> getString(R.string.cl_sono_marrom); else -> getString(R.string.al_desligado) }
+    lateinit var linhaSom: LinhaCfg
+    linhaSom = linha(getString(R.string.cl_sono_titulo), getString(R.string.cl_sono_det), valor = rotuloSom(SonsDeDormir.escolha(this))) {
+        val proximo = (SonsDeDormir.escolha(this) + 1) % 4
+        SonsDeDormir.definir(this, proximo)
+        linhaSom.valor(rotuloSom(proximo))
+    }
+    c.addView(linhaSom, lp())
     linhasAoLigar(c)   // "Ao ligar a TV" (StartupApp): o que abre quando a TV acende
     linhaQr(c, DestinoPainel.FOTOS, R.string.qrd_fotos, R.string.qrd_fotos_det)
     linhaQr(c, DestinoPainel.MURAL, R.string.qrd_mural, R.string.qrd_mural_det)

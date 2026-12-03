@@ -60,6 +60,7 @@ object Desligamento {
         prefs(ctx).edit().putLong(CHAVE, em).putInt(CHAVE_MIN, minutos).apply()
         SonoSuave.parar(ctx)
         armarEtapas(ctx, em, agora, suaveJa = true)
+        SonsDeDormir.comecar(ctx)   // o ruído que a pessoa escolheu (se escolheu) toca até a TV desligar
         Log.i(TAG, "a TV desliga em $minutos min")
     }
 
@@ -107,6 +108,7 @@ object Desligamento {
         am.cancel(pendente(ctx, ACAO_DESLIGAR))
         am.cancel(pendente(ctx, ACAO_SUAVE))
         SonoSuave.parar(ctx)   // cancelou: a tela clareia e o volume volta na hora
+        SonsDeDormir.parar(ctx)
         Log.i(TAG, "timer de sono cancelado (havia: $havia)")
         return havia
     }
@@ -132,6 +134,7 @@ object Desligamento {
         val feito = java.util.concurrent.atomic.AtomicBoolean(false)
         val apagar = Runnable {
             if (!feito.compareAndSet(false, true)) return@Runnable
+            SonsDeDormir.parar(app)
             apagarTela(app)
             SonoSuave.parar(app, esperarMs = 8_000L)   // a película sai e o volume do Android volta depois que dormiu
         }

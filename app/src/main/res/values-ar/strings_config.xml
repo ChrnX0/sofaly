@@ -247,4 +247,9 @@
     <string name="cl_vd_sem_resposta">لا رد</string>
     <string name="cl_vd_pronto">تم: المشغّل الآن مالك الجهاز</string>
     <string name="cl_vd_google_voltando">" (Google ما زال يعود؛ الإصلاح الذاتي ينتهي خلال 10 د)"</string>
+    <string name="cl_sono_titulo">صوت للنوم</string>
+    <string name="cl_sono_det">يعمل أثناء مؤقّت النوم حتى يُطفأ التلفزيون</string>
+    <string name="cl_sono_branco">ضوضاء بيضاء</string>
+    <string name="cl_sono_rosa">ضوضاء وردية</string>
+    <string name="cl_sono_marrom">ضوضاء بنية</string>
 </resources>

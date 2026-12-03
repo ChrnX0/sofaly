@@ -247,4 +247,9 @@
     <string name="cl_vd_sem_resposta">응답 없음</string>
     <string name="cl_vd_pronto">완료: 런처가 이제 기기 소유자입니다</string>
     <string name="cl_vd_google_voltando">" (Google이 아직 복구 중이며, 자동 복구가 10분 안에 끝남)"</string>
+    <string name="cl_sono_titulo">수면 소리</string>
+    <string name="cl_sono_det">수면 타이머가 작동하는 동안 TV가 꺼질 때까지 재생됩니다</string>
+    <string name="cl_sono_branco">화이트 노이즈</string>
+    <string name="cl_sono_rosa">핑크 노이즈</string>
+    <string name="cl_sono_marrom">브라운 노이즈</string>
 </resources>

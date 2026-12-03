@@ -247,4 +247,9 @@
     <string name="cl_vd_sem_resposta">ไม่ตอบสนอง</string>
     <string name="cl_vd_pronto">เรียบร้อย: ตอนนี้ Launcher เป็น Device Owner แล้ว</string>
     <string name="cl_vd_google_voltando">" (Google ยังกำลังกลับมา การซ่อมแซมตัวเองจะเสร็จภายใน 10 นาที)"</string>
+    <string name="cl_sono_titulo">เสียงสำหรับนอนหลับ</string>
+    <string name="cl_sono_det">เล่นขณะตัวตั้งเวลาปิดทำงาน จนกว่าทีวีจะปิด</string>
+    <string name="cl_sono_branco">เสียงสีขาว</string>
+    <string name="cl_sono_rosa">เสียงสีชมพู</string>
+    <string name="cl_sono_marrom">เสียงสีน้ำตาล</string>
 </resources>
