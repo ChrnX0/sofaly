@@ -4,6 +4,9 @@
     <string name="cl_pg_agora">Maintenant et conseils</string>
     <string name="cl_pg_horas">Prochaines heures et jours</string>
     <string name="cl_pg_detalhes">Détails, air, soleil et lune</string>
+    <string name="cl_pg_detalhes_ar_sol">Détails, air et soleil</string>
+    <string name="cl_pg_detalhes_sol_lua">Détails, soleil et lune</string>
+    <string name="cl_pg_detalhes_sol">Détails et soleil</string>
     <string name="cl_hora">%1$d h</string>
     <string name="cl_f_parar">Il pleut. La pluie devrait cesser vers %1$s.</string>
     <string name="cl_f_segue">Il pleut, et cela devrait durer les prochaines heures.</string>

@@ -4,6 +4,9 @@
     <string name="cl_pg_agora">Nyt ja vinkit</string>
     <string name="cl_pg_horas">Seuraavat tunnit ja päivät</string>
     <string name="cl_pg_detalhes">Tiedot, ilma, aurinko ja kuu</string>
+    <string name="cl_pg_detalhes_ar_sol">Tiedot, ilma ja aurinko</string>
+    <string name="cl_pg_detalhes_sol_lua">Tiedot, aurinko ja kuu</string>
+    <string name="cl_pg_detalhes_sol">Tiedot ja aurinko</string>
     <string name="cl_hora">%1$d.00</string>
     <string name="cl_f_parar">Sataa nyt. Sen pitäisi lakata noin klo %1$s.</string>
     <string name="cl_f_segue">Sataa nyt, ja sen pitäisi jatkua seuraavat tunnit.</string>

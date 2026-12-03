@@ -4,6 +4,9 @@
     <string name="cl_pg_agora">지금과 팁</string>
     <string name="cl_pg_horas">다음 시간과 날</string>
     <string name="cl_pg_detalhes">상세, 공기, 해와 달</string>
+    <string name="cl_pg_detalhes_ar_sol">상세, 공기와 해</string>
+    <string name="cl_pg_detalhes_sol_lua">상세, 해와 달</string>
+    <string name="cl_pg_detalhes_sol">상세와 해</string>
     <string name="cl_hora">%1$d시</string>
     <string name="cl_f_parar">지금 비가 옵니다. %1$s쯤 그칠 것 같습니다.</string>
     <string name="cl_f_segue">지금 비가 오며, 앞으로 몇 시간 계속될 것 같습니다.</string>
