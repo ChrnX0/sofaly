@@ -34,7 +34,7 @@
     <string name="jogos_loja_tudo">Os apps sugeridos já estão nesta TV.</string>
     <string name="jogos_loja_explica">Abre a página do app na Play Store. Se a Play Store disser que não roda nesta TV, é limite do app.</string>
     <string name="jogos_sem_loja">A Play Store não abriu.</string>
-    <string name="jogos_pc_sem_mac">Para acordar o PC, guarde o MAC dele no painel web: Configurações › Casa e automações, cartão Acordar o computador. O PC também precisa do Wake-on-LAN ligado e, quase sempre, de cabo de rede.</string>
+    <string name="jogos_pc_sem_mac">Para acordar o PC, guarde o MAC dele no painel web: Definições › Casa e automações, cartão Acordar o computador. O PC também precisa do Wake-on-LAN ligado e, quase sempre, de cabo de rede.</string>
     <string name="jogos_pc_sem_app">Para jogar no PC, instale o Moonlight ou o Steam Link na TV.</string>
     <string name="jogos_pc_qual_app">Qual app joga no PC?</string>
     <string name="jogos_pc_acordando">A acordar o PC… %1$d s</string>

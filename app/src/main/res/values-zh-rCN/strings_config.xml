@@ -144,7 +144,7 @@
     <string name="cl_pin_atual">当前 PIN</string>
     <string name="cl_entrar_celular">用手机登录</string>
     <string name="cl_entrar_celular_det">显示二维码：手机扫描后无需 PIN 即可打开面板</string>
-    <string name="cl_ligue_painel">请先开启浏览器面板（设置 › 远程访问）</string>
+    <string name="cl_ligue_painel">请先开启网页面板（设置 › 远程访问）</string>
     <string name="cl_pin_painel">面板 PIN</string>
     <string name="cl_ultimos">最近访问</string>
     <string name="cl_nenhum_ainda">暂无</string>
