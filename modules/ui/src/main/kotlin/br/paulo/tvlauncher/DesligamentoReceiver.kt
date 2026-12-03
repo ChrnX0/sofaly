@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import br.paulo.tvlauncher.alarm.SonoSuave
+import br.paulo.tvlauncher.alarm.Desligamento
 
 /** Recebe os dois alarmes do [Desligamento]. Não exportado: só o próprio app (via AlarmManager) o chama. */
 class DesligamentoReceiver : BroadcastReceiver() {

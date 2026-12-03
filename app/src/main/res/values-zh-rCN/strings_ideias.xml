@@ -9,8 +9,6 @@
     <string name="trava_home_errado">PIN 错误</string>
     <string name="extras_cfg_det">夜间滤镜和就寝时间、按键测试器、校准及其他工具</string>
     <string name="extras_titulo">附加功能</string>
-    <string name="extras_ligado">开</string>
-    <string name="extras_desligado">关</string>
     <string name="extras_JANELA_OTA">系统更新仅在夜间进行（凌晨 3 点到 5 点）</string>
     <string name="extras_TRAVAR_CRITICOS">阻止对启动器和 VPN 执行“强行停止”和“清除数据”</string>
     <string name="extras_PIN_HOME">更改主屏幕时要求 PIN</string>

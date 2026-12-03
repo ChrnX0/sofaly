@@ -15,7 +15,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.Estilo
-import br.paulo.tvlauncher.Gravacoes
+import br.paulo.tvlauncher.player.Gravacoes
 import br.paulo.tvlauncher.LembretesTv
 import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.MainActivity.Companion.ALTURA_TOPO
@@ -646,7 +646,7 @@ private const val ASA_DESLIZE = 80
 /** Vidro da pílula do canto: o grafite translúcido da pílula das Fileiras. */
 private const val ILHA_VIDRO = 0x8C282828.toInt()
 
-/** Fora da thread da tela: o que a Ilha lê de banco/agenda/sistema. Modo visita fecha a agenda (como no "Bom dia"). */
+/** Fora da thread da tela: o que a Ilha lê de banco/agenda/sistema. Modo visita fecha a agenda (como no "Bom dia") e o resumo de uso. */
 internal fun MainActivity.lerFontesIlha() {
     val agora = System.currentTimeMillis()
     val hm = android.text.format.DateFormat.getTimeFormat(this)
@@ -673,6 +673,9 @@ internal fun MainActivity.lerFontesIlha() {
         br.paulo.tvlauncher.family.Mural.linhaIlha(br.paulo.tvlauncher.family.Mural.visiveis(this),
             { getString(R.string.mur_ilha_um, it) }, { n, u -> getString(R.string.mur_ilha_varios, n, u) })
     }.getOrNull()
+    // Retrospectiva da semana (caça 03/12/2026): a mesma linha do descanso, fora da thread da tela. "Sua TV no ano" fica
+    // só no descanso (idle), não na HOME ativa; no modo visita, nada (SleepingIsland.resumo).
+    ilhaResumo = runCatching { br.paulo.tvlauncher.screensaver.SleepingIsland.resumo(this, agora) }.getOrNull()
     val ind = HashSet<BarraIlha.Indicador>()
     if (runCatching { Gravacoes.resumoParaHome(this) }.getOrNull() != null) ind += BarraIlha.Indicador.GRAVANDO   // grava no ":player"
     if (runCatching { NaoPerturbeTv.motivoAgora(this) }.getOrNull() != null) ind += BarraIlha.Indicador.NAO_PERTURBE
@@ -753,6 +756,7 @@ internal fun MainActivity.atualizarIlha() {
         sofy = ilhaSofy?.text,
         recado = ilhaRecado,
         sol = ilhaUv?.takeIf { agora - it.second < 90 * 60_000L }?.let { getString(R.string.ilha_uv, it.first) },
+        resumo = ilhaResumo,
         amanha = runCatching { br.paulo.tvlauncher.weather.TomorrowLine.ler(this, agora) }.getOrNull(),
     ))
     pintarTrilho(BarraIlha.trilho(ilhaIndicadores))
@@ -786,11 +790,11 @@ internal fun MainActivity.atualizarIlha() {
     aplicarIlha()
 }
 
-/** Ilha que cresce (como a Dynamic Island): por 5 s, embaixo da pílula, o que chegou e "▲ para abrir". */
+/** Ilha que cresce (como a Dynamic Island): por 5 s, embaixo da ilha, o que chegou (sem dica de teclas desde 01/12/2026). */
 internal fun MainActivity.crescerIlha(e: BarraIlha.Evento) {
     val abre = botaoDoEvento(e) != null
     // Sem nada para abrir e com o texto inteiro já na pílula, a 2ª pílula só repetia a 1ª (foto da Sala 24/11/2026:
-    // "Oftalmo Yoshi · 14:00" duas vezes). Ela fica para o texto cortado (…) e para o "▲ para abrir".
+    // "Oftalmo Yoshi · 14:00" duas vezes). Ela fica para o texto cortado (…) e para o evento que abre algo.
     if (!abre && !ilhaCortada(e.texto)) return
     crescerIlhaTexto(e.texto, e.atencao)
 }
@@ -884,7 +888,7 @@ internal fun MainActivity.aplicarIlha() {
             BarraIlha.Tipo.SEM_INTERNET -> IconeApp(IconeApp.Tipo.SEM_REDE, Estilo.ATENCAO)
             BarraIlha.Tipo.TIMER -> IconeApp(IconeApp.Tipo.TIMER)
             BarraIlha.Tipo.ALARME -> IconeLinha(IconeLinha.Tipo.DESPERTADOR)
-            BarraIlha.Tipo.JOGO, BarraIlha.Tipo.LEMBRETE -> IconeApp(IconeApp.Tipo.TV)
+            BarraIlha.Tipo.JOGO, BarraIlha.Tipo.LEMBRETE, BarraIlha.Tipo.RESUMO -> IconeApp(IconeApp.Tipo.TV)
             BarraIlha.Tipo.AGENDA -> IconeLinha(IconeLinha.Tipo.CALENDARIO)
             BarraIlha.Tipo.SERVICO_FORA -> IconeApp(IconeApp.Tipo.SEM_REDE, Estilo.ATENCAO)
             BarraIlha.Tipo.LEMBRETE_CASA, BarraIlha.Tipo.RECADO -> IconeLinha(IconeLinha.Tipo.RECADO)

@@ -8,7 +8,7 @@ import br.paulo.tvlauncher.settings.Extras
  * Porquê: o Sofaly tem de ser tão ou mais personalizável que o Projectivy; cada pessoa prefere um jeito.
  * Para quê: a tela aberta a partir da barra continua "dentro" da paisagem da HOME.
  * Como: decidido num ponto só. [Moldura] transforma a tela de lista em gaveta; [Estilo.fundoTela] dá o vidro; a Barra
- * vale nas telas de entrada (Configurações, Rádio, Podcasts, Jogos: [Estilo.fundoEntrada] e CruzOuvir); nas outras, o Vidro. Fica numa pref do Extras ([KEY]).
+ * vale nas telas de entrada (Rádio, Podcasts, Jogos; as Configurações usam os cartões das Fileiras desde 26/11/2026: [Estilo.fundoEntrada] e CruzOuvir); nas outras, o Vidro. Fica numa pref do Extras ([KEY]).
  */
 enum class ScreenStyle {
     /** B: a foto nítida em cima e a tela num painel que sobe da barra, na metade de baixo. */

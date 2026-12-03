@@ -76,6 +76,35 @@ internal fun ConfigLauncherActivity.pedirPin(titulo: String, aoConfirmar: (Strin
     d.show()
 }
 
+/**
+ * Um número inteiro com o teclado numérico da TV (AlertDialog: OK confirma, Voltar cancela). Vazio = 0. [aoConfirmar]
+ * recebe null quando o texto não é número; quem chama confere a faixa (a mensagem diz de 0 a [max]).
+ */
+internal fun ConfigLauncherActivity.pedirNumero(titulo: String, atual: Int, max: Int, aoConfirmar: (Int?) -> Unit) {
+    val campo = android.widget.EditText(this).apply {
+        inputType = android.text.InputType.TYPE_CLASS_NUMBER
+        filters = arrayOf(android.text.InputFilter.LengthFilter(max.toString().length))
+        setSingleLine(); if (atual > 0) setText(atual.toString())
+        contentDescription = titulo
+    }
+    val moldura = FrameLayout(this).apply { setPaddingRelative(dp(20), dp(8), dp(20), 0); addView(campo) }
+    fun valor() = campo.text.toString().trim().let { if (it.isEmpty()) 0 else it.toIntOrNull() }
+    val d = CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert)
+        .setTitle(titulo)
+        .setMessage(getString(R.string.energy_range, max))
+        .setView(moldura)
+        .setPositiveButton("OK") { _, _ -> aoConfirmar(valor()) }
+        .setNegativeButton(getString(R.string.cl_cancelar), null)
+        .create()
+    campo.setOnEditorActionListener { _, acao, _ ->
+        if (acao == android.view.inputmethod.EditorInfo.IME_ACTION_DONE || acao == android.view.inputmethod.EditorInfo.IME_ACTION_GO) {
+            d.dismiss(); aoConfirmar(valor()); true
+        } else false
+    }
+    d.setOnShowListener { campo.setSelection(campo.text.length); campo.requestFocus() }
+    d.show()
+}
+
 /** CEP e número com o teclado numérico da TV (AlertDialog: OK confirma, Voltar cancela). CEP vazio apaga o endereço. */
 internal fun ConfigLauncherActivity.pedirEndereco(aoConfirmar: (String, String) -> Unit) {
     val atual = LocalClima.ler(this)

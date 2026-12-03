@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tradução (el) de values/strings_idle_recap.xml; os nomes seguem iguais. -->
+<resources>
+    <string name="net_photos_dim_title">Η αδρανής αρχική οθόνη απλώς σκουραίνει</string>
+    <string name="net_photos_dim_text">Το «%1$s» είναι ρυθμισμένο σε «%2$s», που δεν δείχνει φωτογραφίες. Για να τις δείτε, αλλάξτε σε «%3$s».</string>
+    <string name="net_photos_dim_switch">Αλλαγή σε «%1$s»</string>
+    <string name="net_photos_dim_keep">Διατήρηση «%1$s»</string>
+    <string name="net_photos_dim_kept">Οι φωτογραφίες επιλέχθηκαν. Όσο η αρχική οθόνη απλώς σκουραίνει, εμφανίζονται μόνο όταν η προφύλαξη οθόνης ξεκινά πάνω από άλλη εφαρμογή.</string>
+    <string name="energy_watts">Ισχύς τηλεόρασης</string>
+    <string name="energy_watts_det">Watt της τηλεόρασης μαζί με το Chromecast, από την ετικέτα ή από πρίζα μέτρησης. Η σύνοψη της εβδομάδας μετατρέπει τις ώρες σε kWh.</string>
+    <string name="energy_price">Τιμή ρεύματος</string>
+    <string name="energy_price_det">Λεπτά ανά kWh, από τον λογαριασμό ρεύματος (για παράδειγμα 20). Προσθέτει το κόστος στη σύνοψη της εβδομάδας.</string>
+    <string name="energy_not_set">Δεν έχει οριστεί</string>
+    <string name="energy_range">Πληκτρολογήστε αριθμό από 0 έως %1$d (το 0 τον σβήνει).</string>
+</resources>

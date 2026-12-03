@@ -17,6 +17,7 @@ import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.privilege.ShellHealth
 import br.paulo.tvlauncher.privilege.VirarDono
 import br.paulo.tvlauncher.settings.Extras
+import br.paulo.tvlauncher.settings.ReceitasTv
 
 /**
  * Assistente de primeira abertura (05/11/2026, fila longa do brainstorm). Aparece UMA vez, na primeira HOME de quem
@@ -150,7 +151,8 @@ class BoasVindasActivity : Activity() {
                 TvShell.startPairing(this)
             })
         }
-        if (UsoTv.ofereceTecnico(uso) && ShellHealth.expected(this) && !TvOwner.isOwner(this))
+        if (UsoTv.ofereceTecnico(uso) && ShellHealth.expected(this) && !TvOwner.isOwner(this) &&
+            PlayPolicy.allowed(PlayPolicy.Power.DEVICE_OWNER_TRICK, BuildConfig.PLAY))
             lista.addView(linha(getString(R.string.bv_dono), getString(R.string.bv_dono_det)) {
                 VirarDono.perguntar(this, { t -> AvisoTv.rapido(this, getString(R.string.bv_titulo), t, 4) }) { if (!isFinishing && !isDestroyed) montar() }
             })

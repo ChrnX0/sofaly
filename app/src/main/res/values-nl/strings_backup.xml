@@ -26,4 +26,6 @@
     <string name="bk_motivo_senha">Het wachtwoord klopt niet.</string>
     <string name="bk_motivo_invalido">Dit bestand is geen Sofaly-back-up of het is beschadigd.</string>
     <string name="bk_motivo_ler">Kon het niet lezen (netwerk of opslag).</string>
+    <string name="bkn_restaurar_local">Een kopie van deze tv herstellen</string>
+    <string name="bkn_nenhuma_local">Er staan nog geen kopieën op deze tv. De eerste wordt de volgende nacht gemaakt, of met Nu een back-up maken.</string>
 </resources>

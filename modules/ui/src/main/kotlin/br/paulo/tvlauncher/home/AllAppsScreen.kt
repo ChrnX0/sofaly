@@ -85,6 +85,10 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
     private val rodape = TextView(ctx)
     /** C: o trilho de filtros à esquerda. */
     private val trilho = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
+    /** Tamanho do cartão pela escolha do Ajuste fino (AllAppsLayout.size): 5, 4 ou 3 cartões à vista por fileira. */
+    private val escala = AllAppsLayout.scale(AllAppsLayout.size(ctx))
+    private val cartaoL get() = dp((CARTAO_L * escala).toInt())
+    private val cartaoA get() = dp((CARTAO_A * escala).toInt())
     private val comPainel get() = mode == AllAppsLayout.Mode.FOLDERS
 
     init {
@@ -186,7 +190,7 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
                 val grade = WrapRow(context, dp(VAO), dp(VAO)).apply { clipChildren = false; clipToPadding = false; setPaddingRelative(dp(8), dp(8), dp(8), dp(8)) }
                 for (c in s.cards) {
                     val v = cartao(c)
-                    grade.addView(v, ViewGroup.LayoutParams(dp(CARTAO_L), dp(CARTAO_A)))
+                    grade.addView(v, ViewGroup.LayoutParams(cartaoL, cartaoA))
                     views[c.pkg + "|" + c.kind] = v
                     if (primeiro == null) primeiro = v
                     if (alvo == null && c.pkg == focus) alvo = v
@@ -197,7 +201,7 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
             val linha = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL; clipChildren = false; clipToPadding = false }
             for (c in s.cards) {
                 val v = cartao(c)
-                linha.addView(v, LinearLayout.LayoutParams(dp(CARTAO_L), dp(CARTAO_A)).apply { marginEnd = dp(VAO) })
+                linha.addView(v, LinearLayout.LayoutParams(cartaoL, cartaoA).apply { marginEnd = dp(VAO) })
                 views[c.pkg + "|" + c.kind] = v
                 if (primeiro == null) primeiro = v
                 if (alvo == null && c.pkg == focus) alvo = v

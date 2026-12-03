@@ -3,6 +3,7 @@
 <resources>
     <string name="uso_titulo">Indstillingsmenu</string>
     <string name="uso_det">Basis skjuler Hjem og automatiseringer, Fjernadgang og Avanceret. Intet slås fra.</string>
+    <string name="uso_det_cuida">„Til en, jeg passer på“ skjuler Hjem og automatiseringer, Fjernadgang og Avanceret. Intet slås fra.</string>
     <string name="uso_simples">Basis</string>
     <string name="uso_completo">Komplet</string>
     <string name="uso_cuida">Til en, jeg passer på</string>
@@ -11,7 +12,7 @@
     <string name="uso_completo_det">Alt: fjernbetjening fra telefonen, hjemmets enheder, netværksdrev og avancerede muligheder.</string>
     <string name="uso_cuidar_longe">Omsorg på afstand</string>
     <string name="uso_cuidar_longe_det">Fra, indtil den, der bor der, siger ja på tv\'et.</string>
-    <string name="uso_cartoes">Store kort på startskærmen</string>
-    <string name="uso_cartoes_det">Nogle få store apps, navne læst højt og en knap \"Få hjælp\". At slå det fra kræver PIN-koden.</string>
+    <string name="uso_cartoes">Store kort i stedet for startskærmen</string>
+    <string name="uso_cartoes_det">Nogle få store apps, navne læst højt og en knap „Bed om hjælp“ (når en familietelefon er sat op). At slå det fra kræver PIN-koden.</string>
     <string name="uso_trocar_det">Nu: %1$s.</string>
 </resources>

@@ -3,6 +3,7 @@
 <resources>
     <string name="uso_titulo">Ayarlar menüsü</string>
     <string name="uso_det">Temel, teknik sekmeleri (Ev ve otomasyonlar, Uzaktan erişim, Gelişmiş) gizler. Hiçbir şey kapatılmaz.</string>
+    <string name="uso_det_cuida">“Baktığım biri için”, teknik sekmeleri (Ev ve otomasyonlar, Uzaktan erişim, Gelişmiş) gizler. Hiçbir şey kapatılmaz.</string>
     <string name="uso_simples">Temel</string>
     <string name="uso_completo">Tam</string>
     <string name="uso_cuida">Baktığım biri için</string>
@@ -11,7 +12,7 @@
     <string name="uso_completo_det">Her şey: telefondan kontrol, ev cihazları, ağ sürücüsü ve gelişmiş seçenekler.</string>
     <string name="uso_cuidar_longe">Uzaktan ilgilen</string>
     <string name="uso_cuidar_longe_det">Orada yaşayan kişi TV\'de kabul edene kadar kapalı.</string>
-    <string name="uso_cartoes">Ana ekranda büyük kartlar</string>
-    <string name="uso_cartoes_det">Birkaç büyük uygulama, adı sesli okunur ve \"Yardım iste\" düğmesi. Kapatmak PIN ister.</string>
+    <string name="uso_cartoes">Ana ekran yerine büyük kartlar</string>
+    <string name="uso_cartoes_det">Birkaç büyük uygulama, adı sesli okunur ve \"Yardım iste\" düğmesi (bir aile telefonu kurulunca). Kapatmak PIN ister.</string>
     <string name="uso_trocar_det">Şu an: %1$s.</string>
 </resources>

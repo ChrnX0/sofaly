@@ -744,7 +744,7 @@
     <string name="fp_ok">Færdig: billedet af %1$s er nu på profilknappen.</string>
     <string name="fp_sem_foto">Logget ind som %1$s, men billedet kunne ikke gemmes. Prøv igen, eller send et billede fra webpanelet (fanen Pauseskærmsbilleder).</string>
     <string name="fp_falha">Det virkede ikke: %1$s</string>
-    <string name="fp_sem_google">Google-login er ikke opsat på dette tv endnu.\n\nTo måder at sætte et billede på profilknappen:\n• Webpanel > fanen Pauseskærmsbilleder > Tv\'ets profiler: vælg et vilkårligt billede fra din telefon.\n• Opsæt Google-login (webpanel > fanen Claude), og kom tilbage hertil for at hente kontoens billede.</string>
+    <string name="fp_sem_google">Google-login er ikke opsat på dette tv endnu.\n\nTo måder at sætte et billede på profilknappen:\n• Webpanel › Indstillinger › Tv og film › Tv\'ets profiler: vælg et vilkårligt billede fra din telefon.\n• Opsæt Google-login (webpanel › Indstillinger › Fjernadgang › Login med Google-konto), og kom tilbage hertil for at hente kontoens billede.</string>
     <!-- Player sem NextLib (15/11/2026): ideias 2 a 8 -->
     <string name="vod_capitulo_n">Kapitel %1$d</string>
     <string name="vod_capitulos_titulo">Kapitler</string>

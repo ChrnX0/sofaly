@@ -25,7 +25,7 @@
     <string name="extras_VER_TELA">Claude het scherm laten zien (MCP ver_tela; de tv toont een bericht)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">Huis</string>
-    <string name="casa_sem_config">Stel Home Assistant in via het telefoonpaneel: tabblad Extra\'s, kaart Huis.</string>
+    <string name="casa_sem_config">Stel Home Assistant in via het telefoonpaneel: Instellingen › Huis en automatiseringen, kaart Huis (Home Assistant).</string>
     <string name="casa_carregando">Apparaten laden…</string>
     <string name="casa_vazio">Geen lampen, stekkers of scènes in Home Assistant.</string>
     <string name="casa_google_home">Google Home</string>

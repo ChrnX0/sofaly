@@ -4,6 +4,9 @@
     <string name="cl_pg_agora">Сейчас и советы</string>
     <string name="cl_pg_horas">Ближайшие часы и дни</string>
     <string name="cl_pg_detalhes">Подробности, воздух, солнце и луна</string>
+    <string name="cl_pg_detalhes_ar_sol">Подробности, воздух и солнце</string>
+    <string name="cl_pg_detalhes_sol_lua">Подробности, солнце и луна</string>
+    <string name="cl_pg_detalhes_sol">Подробности и солнце</string>
     <string name="cl_hora">%1$d:00</string>
     <string name="cl_f_parar">Идёт дождь. Должен закончиться около %1$s.</string>
     <string name="cl_f_segue">Идёт дождь, и он продлится ещё несколько часов.</string>

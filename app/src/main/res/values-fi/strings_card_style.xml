@@ -6,8 +6,6 @@
     <string name="ft_abrir_det">Fontti, kello, korostusväri ja kulmat, suorana</string>
     <string name="cs_destaque">Korostusväri</string>
     <string name="cs_cantos">Kulmat</string>
-    <string name="cs_brilho">Kohdistuksen hehku</string>
-    <string name="cs_tamanho">Ristin koko</string>
     <string name="cs_ceu">Taivas</string>
     <string name="cs_lilas">Liila</string>
     <string name="cs_retos">Kulmikas</string>
@@ -15,8 +13,6 @@
     <string name="cs_sem">Pois</string>
     <string name="cs_suave">Pehmeä</string>
     <string name="cs_forte">Vahva</string>
-    <string name="cs_menor">Pienempi</string>
-    <string name="cs_maior">Suurempi</string>
     <string name="bg_tintura">Väri taustan päällä</string>
     <string name="bg_cor">Taustaväri</string>
     <string name="bg_desfoque">Taustan sumennus</string>

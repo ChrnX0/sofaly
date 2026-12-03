@@ -44,7 +44,7 @@
     <string name="cfg2_apps_visita_sub">tyto zmizí, když je zapnutý režim pro hosty</string>
     <string name="cfg2_some_visita">skryto pro hosty</string>
     <string name="cfg2_fica_visita">zůstává</string>
-    <string name="cfg2_casa_det">Světla, zásuvky a scény z Google Home nebo Home Assistantu</string>
+    <string name="cfg2_casa_det">Světla, zásuvky a scény z Home Assistantu</string>
     <string name="oc_titulo">Skryté aplikace</string>
     <string name="oc_subtitulo">skryté jsou první</string>
     <string name="oc_nenhum">Žádné skryté aplikace</string>
@@ -99,13 +99,13 @@
     <string name="vq_texto">Naskenujte ho telefonem, abyste si ho uložili nebo poslali někomu se Sofaly.</string>
     <string name="vq_fechar">Zavřít</string>
     <string name="pl_titulo">Tarify</string>
-    <string name="pl_texto">Vše je zdarma, dokud není zahájen prodej. Později se Pro a Ultra kupují v telefonu.</string>
+    <string name="pl_texto">Vše je zatím zdarma.</string>
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Domovská obrazovka, spořič\n• Budík, snadná obrazovka\n• Přehrávač a rádia\n• 1 seznam IPTV\n• 3 motivy a vlastní fotka</string>
     <string name="pl_pro_itens">• Vše z Basic\n• Mnoho seznamů IPTV, nahrávání\n• Úplný webový panel\n• Claude, rutiny, Home Assistant\n• Všechny motivy, záloha v cloudu</string>
-    <string name="pl_ultra_itens">• Vše z Pro\n• Lepší počasí (3 modely)\n• Bohaté stránky filmů\n• Automatické titulky\n• Až 3 televizory</string>
+    <string name="pl_ultra_itens">• Vše z Pro\n• Lepší počasí (3 modely)\n• Péče na dálku\n• Automatické titulky\n• Až 3 televizory</string>
     <string name="pl_qr">Naskenujte telefonem pro zobrazení cen a nákup.</string>
     <string name="pl_assinar">Předplatit</string>
     <string name="pl_assinar_preco">Předplatit · %1$s</string>
@@ -116,4 +116,6 @@
     <string name="cfg_sec_tema">Motiv a pozadí</string>
     <string name="cfg_sec_leitura">Čtení</string>
     <string name="cfg_sec_inicio">Domovská obrazovka</string>
+    <string name="cl_calibrar">Kalibrace obrazu</string>
+    <string name="cl_calibrar_det">Testovací obrazce: šedá, téměř černá a téměř bílá, okraje, barvy a čáry</string>
 </resources>

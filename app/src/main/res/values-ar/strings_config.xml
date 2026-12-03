@@ -120,13 +120,14 @@
     <string name="cl_protetor">شاشة التوقف</string>
     <string name="cl_protetor_det">مدة الخمول قبل بدء شاشة التوقف</string>
     <string name="cl_desligar">الإطفاء عند عدم الاستخدام</string>
-    <string name="cl_desligar_det">الفيديو المُشغَّل يُحسب استخدامًا؛ ينبّه قبل 60 ث</string>
-    <string name="cl_visita_det">يخفي الملف الشخصي والتقويم والتطبيقات المحددة أدناه</string>
+    <string name="cl_desligar_det">الصوت المُشغَّل في أي تطبيق يُحسب استخدامًا (حتى 3 ساعات دون ضغط زر)؛ ينبّه قبل 60 ث</string>
+    <string name="cl_visita_det">يخفي الملف الشخصي والتقويم والتطبيقات التي تختارها</string>
     <string name="cl_apps_visita">التطبيقات المخفية في وضع الضيوف</string>
     <string name="cl_carregando_apps">جارٍ تحميل التطبيقات…</string>
     <string name="cl_vpn_nao_fixa">المشغّل لا يثبّت أي VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s، تعمل دائمًا</string>
     <string name="cl_vpn_precisa_dono">يتطلب أن يكون المشغّل مالك التلفزيون (Device Owner)</string>
+    <string name="cl_vpn_nenhuma_instalada">ثبّت تطبيق VPN يمكنه البقاء قيد التشغيل دائمًا (مثل WireGuard)</string>
     <string name="cl_vpn_recusou">رفض %1$s البقاء قيد التشغيل دائمًا</string>
     <string name="cl_painel_navegador">لوحة المتصفح</string>
     <string name="cl_painel_defina">عيّن PIN أدناه لتفعيلها</string>
@@ -143,7 +144,7 @@
     <string name="cl_pin_atual">PIN الحالي</string>
     <string name="cl_entrar_celular">سجّل الدخول من هاتفك</string>
     <string name="cl_entrar_celular_det">يعرض رمز QR: يمسحه هاتفك ويفتح اللوحة دون PIN</string>
-    <string name="cl_ligue_painel">فعّل اللوحة أولًا (سطر اللوحة، أعلاه)</string>
+    <string name="cl_ligue_painel">فعّل لوحة المتصفح أولًا (الإعدادات › الوصول عن بُعد)</string>
     <string name="cl_pin_painel">PIN اللوحة</string>
     <string name="cl_ultimos">الوصول الأخير</string>
     <string name="cl_nenhum_ainda">لا شيء بعد</string>
@@ -167,7 +168,7 @@
     <string name="cl_escondido">مخفي على التلفزيون</string>
     <string name="cl_limpeza">تنظيف التطبيقات المثبتة مسبقًا</string>
     <string name="cl_nenhum_liberado">لم يُنظَّف أي تطبيق بعد</string>
-    <string name="cl_nenhum_liberado_det">تظهر فقط التطبيقات التي اختُبرت واحدًا واحدًا على هذا التلفزيون (انظر Debloat.kt)</string>
+    <string name="cl_nenhum_liberado_det">تظهر فقط التطبيقات التي اختُبرت واحدًا واحدًا على هذا التلفزيون</string>
     <string name="cl_ocultar_perde">إخفاؤه يعطّل: %1$s</string>
     <string name="cl_nao_mudou">تعذّر تغييره (لا Device Owner ولا صدفة مدمجة مقترنة؟)</string>
     <string name="cl_sugestoes">اقتراحات لهذا التلفزيون</string>
@@ -199,7 +200,7 @@
     <string name="cl_gravando">جارٍ الحفظ…</string>
     <string name="cl_pin_definido">تم تعيين PIN</string>
     <string name="cl_cep">CEP – الرمز البريدي البرازيلي (8 أرقام)</string>
-    <string name="cl_numero_casa">رقم المنزل (اختياري)</string>
+    <string name="cl_numero_casa">رقم المنزل (اختياري، لا يغيّر التوقعات)</string>
     <string name="cl_ligado">مفعّل</string>
     <string name="cl_desligado">متوقف</string>
     <string name="cl_db_talkback_perde">قارئ الشاشة للمكفوفين</string>
@@ -247,4 +248,11 @@
     <string name="cl_vd_sem_resposta">لا رد</string>
     <string name="cl_vd_pronto">تم: المشغّل الآن مالك الجهاز</string>
     <string name="cl_vd_google_voltando">" (Google ما زال يعود؛ الإصلاح الذاتي ينتهي خلال 10 د)"</string>
+    <string name="cl_sono_titulo">صوت للنوم</string>
+    <string name="cl_sono_det">يعمل أثناء مؤقّت النوم حتى يُطفأ التلفزيون</string>
+    <string name="cl_sono_branco">ضوضاء بيضاء</string>
+    <string name="cl_sono_rosa">ضوضاء وردية</string>
+    <string name="cl_sono_marrom">ضوضاء بنية</string>
+    <string name="fb_confirmar_apps">اضغط OK مرة أخرى لإظهار %1$d تطبيقًا من جديد. يبقى Sofaly الشاشة الرئيسية.</string>
+    <string name="fb_confirmar_dns">اضغط OK مرة أخرى لإرجاع DNS. يبقى Sofaly الشاشة الرئيسية.</string>
 </resources>

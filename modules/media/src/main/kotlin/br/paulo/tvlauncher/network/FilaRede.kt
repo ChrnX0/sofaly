@@ -6,8 +6,8 @@ import br.paulo.tvlauncher.player.FimDoVideo
 /**
  * "Na rede" com cara de catálogo (ideia 29, 14/11/2026): o que tocar quando um vídeo ou música da pasta acaba.
  * Antes cada arquivo tocava sozinho e a tela voltava para a lista. Agora a pasta emenda: música segue direto (álbum),
- * vídeo segue com a contagem de 10 s e, depois de 3 seguidos sem tecla, pergunta "ainda está assistindo?" (as mesmas
- * regras das séries, FimDoVideo.depois). Lógica pura (teste JVM: FilaRedeTest).
+ * vídeo segue com a contagem das Configurações (Conforto.contagem; 0 = "não começar sozinho") e, depois de 3 seguidos
+ * sem tecla, pergunta "ainda está assistindo?" (as mesmas regras das séries, FimDoVideo.depois). Lógica pura (teste JVM: FilaRedeTest).
  */
 object FilaRede {
     /** Posição do próximo item do MESMO tipo depois de [depoisDe] em [tipos] (null = item que não toca), ou -1. */
@@ -19,11 +19,15 @@ object FilaRede {
 
     enum class Passo { NADA, TOCAR_JA, CONTAR, PERGUNTAR }
 
-    /** Música emenda direto (sem contagem nem pergunta); vídeo segue as regras das séries. */
-    fun depois(tipo: Upnp.Tipo, terminou: Boolean, temProximo: Boolean, desligou: Boolean, seguidosSemTecla: Int): Passo =
+    /**
+     * Música emenda direto (sem contagem nem pergunta); vídeo segue as regras das séries.
+     * [contagem]: segundos escolhidos em Configurações › TV e filmes (Conforto.contagem); 0 = vídeo não segue sozinho.
+     */
+    fun depois(tipo: Upnp.Tipo, terminou: Boolean, temProximo: Boolean, desligou: Boolean, seguidosSemTecla: Int,
+               contagem: Int = FimDoVideo.CONTAGEM_S): Passo =
         if (tipo == Upnp.Tipo.AUDIO) {
             if (terminou && temProximo && !desligou) Passo.TOCAR_JA else Passo.NADA
-        } else when (FimDoVideo.depois(terminou, temProximo, desligou, seguidosSemTecla)) {
+        } else when (FimDoVideo.depois(terminou, temProximo, desligou, seguidosSemTecla, contagem)) {
             FimDoVideo.Passo.PROXIMO_CONTANDO -> Passo.CONTAR
             FimDoVideo.Passo.PERGUNTAR -> Passo.PERGUNTAR
             else -> Passo.NADA

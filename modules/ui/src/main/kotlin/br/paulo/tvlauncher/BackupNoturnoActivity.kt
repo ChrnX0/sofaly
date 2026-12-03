@@ -13,9 +13,9 @@ import br.paulo.tvlauncher.backup.BackupCompleto
 import br.paulo.tvlauncher.backup.BackupNoturnoRegras
 import br.paulo.tvlauncher.backup.CofreBackup
 import br.paulo.tvlauncher.backup.DriveBackup
-import br.paulo.tvlauncher.backup.DriveRegras
 import br.paulo.tvlauncher.family.PinTv
 import br.paulo.tvlauncher.panel.PainelArmazem
+import br.paulo.tvlauncher.backup.BackupNoturno
 
 /**
  * Tela do backup noturno cifrado (BackupNoturno.kt). Abre pela linha "Backup automático" das Configurações > Sistema.
@@ -101,6 +101,9 @@ class BackupNoturnoActivity : Activity() {
             }
         }
         linha(getString(R.string.drv_restaurar), { "" }) { comPin { restaurarDoDrive() } }
+        // As 7 cópias guardadas na própria TV (achado 24, 03/12/2026): sem Drive, eram listadas e conferidas toda noite,
+        // mas ninguém as restaurava. Mesmo caminho do Drive: escolher, senha do backup, restaurar e reiniciar.
+        linha(getString(R.string.bkn_restaurar_local), { "" }) { comPin { restoreLocalCopy() } }
         linha(getString(R.string.bkn_agora), { if (rodando) "…" else "" }) {
             comPin {
                 if (rodando) return@comPin
@@ -162,7 +165,7 @@ class BackupNoturnoActivity : Activity() {
                 var janela: CaixaTv.Janela? = null
                 for (c in copias) lista.addView(Estilo.linhaTexto(this,
                     BackupNoturnoRegras.diaDoNome(c.nome) + " · " + maxOf(1L, c.tamanho / 1024) + " KB").apply {
-                    setOnClickListener { janela?.dismiss(); pedirSenhaRestaurar(c) }
+                    setOnClickListener { janela?.dismiss(); pedirSenhaRestaurar("restaurar do Google Drive ${c.nome}") { DriveBackup.baixar(app, c.id) } }
                 }, Estilo.lpLinha(this))
                 janela = caixa.show()
                 lista.getChildAt(0)?.requestFocus()
@@ -170,14 +173,45 @@ class BackupNoturnoActivity : Activity() {
         }
     }
 
-    private fun pedirSenhaRestaurar(c: DriveRegras.Copia) {
+    /**
+     * "Restaurar uma cópia desta TV": as cópias de filesDir/backups-cifrados (BackupNoturno.listar, a mais nova em cima),
+     * na mesma caixa do Drive. Ler e restaurar roda fora da tela, em [pedirSenhaRestaurar].
+     */
+    private fun restoreLocalCopy() {
+        if (rodando) return
+        val copias = BackupNoturno.listar(this)
+        if (copias.isEmpty()) { mostrar(getString(R.string.bkn_nenhuma_local)); return }
+        val app = applicationContext
+        val lista = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val caixa = CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert).setTitle(R.string.drv_escolha)
+            .setView(lista).setNegativeButton(android.R.string.cancel, null)
+        var janela: CaixaTv.Janela? = null
+        for (f in copias) {
+            val nome = f.name
+            lista.addView(Estilo.linhaTexto(this,
+                BackupNoturnoRegras.diaDoNome(nome) + " · " + maxOf(1L, f.length() / 1024) + " KB").apply {
+                setOnClickListener {
+                    janela?.dismiss()
+                    // A cópia pode ter saído na rotação entre a lista e o OK: lê de novo pelo nome validado.
+                    pedirSenhaRestaurar("restaurar cópia da TV $nome") {
+                        (BackupNoturno.localCopy(app, nome) ?: throw java.io.FileNotFoundException(nome)).readText(Charsets.UTF_8)
+                    }
+                }
+            }, Estilo.lpLinha(this))
+        }
+        janela = caixa.show()
+        lista.getChildAt(0)?.requestFocus()
+    }
+
+    /** Senha do backup e restaura o que [ler] devolve (fora da tela). [registro] vai para o registro do painel. */
+    private fun pedirSenhaRestaurar(registro: String, ler: () -> String) {
         caixaSenha(getString(R.string.drv_senha)) { senha ->
             rodando = true; atualizar()
             val app = applicationContext
             Fundo.rodar {
                 val msg = try {
-                    val n = BackupCompleto.importar(app, DriveBackup.baixar(app, c.id), senha)
-                    PainelArmazem.registrar(app, "TV", "restaurar do Google Drive ${c.nome}", "ok, $n chaves")
+                    val n = BackupCompleto.importar(app, ler(), senha)
+                    PainelArmazem.registrar(app, "TV", registro, "ok, $n chaves")
                     null
                 } catch (e: CofreBackup.SenhaErrada) { getString(R.string.drv_senha_errada) }
                 catch (e: Exception) { getString(R.string.drv_falhou, br.paulo.tvlauncher.backup.BackupCompleto.motivoNaTela(this, e)) }

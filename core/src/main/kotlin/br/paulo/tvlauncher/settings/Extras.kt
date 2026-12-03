@@ -160,6 +160,11 @@ object Extras {
      */
     const val KEY_ENERGY_WATTS = "energy_watts"
     const val KEY_ENERGY_CENTS_KWH = "energy_cents_kwh"
+    /** Faixas aceitas (adb e Configurações › Tela e energia; caça 03/12/2026: antes só o adb gravava). 0 = não informado. */
+    const val ENERGY_WATTS_MAX = 2000
+    const val ENERGY_CENTS_MAX = 10_000_000 // cabe won/dong/rupia em 1/100 (ex.: Rp 1444 = 144400)
+    fun energyWattsOk(w: Int) = w in 0..ENERGY_WATTS_MAX
+    fun energyCentsOk(c: Int) = c in 0..ENERGY_CENTS_MAX
 
     fun numero(ctx: Context, chave: String, padrao: Int): Int = prefs(ctx).getInt(chave, padrao)
     fun definirNumero(ctx: Context, chave: String, valor: Int) { prefs(ctx).edit().putInt(chave, valor).apply() }

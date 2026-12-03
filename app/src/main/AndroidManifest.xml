@@ -100,6 +100,9 @@
         <intent><action android:name="android.net.VpnService" /></intent>
         <!-- Busca por voz (estudo global 20/11): saber se a TV tem o reconhecimento de voz do sistema. -->
         <intent><action android:name="android.speech.action.RECOGNIZE_SPEECH" /></intent>
+        <!-- Página do nosso serviço de teclas nas Configurações (AccessibilityPage.kt): sem isto, no build da Play
+             (sem QUERY_ALL_PACKAGES) o resolveActivity não a enxerga e sempre cai na lista. -->
+        <intent><action android:name="android.settings.ACCESSIBILITY_DETAILS_SETTINGS" /></intent>
         <!-- Troca de pacote (PackageMigration.kt): os dois nomes deste launcher precisam se enxergar. -->
         <package android:name="tv.sofaly.launcher" />
         <package android:name="br.paulo.tvlauncher" />
@@ -1067,6 +1070,9 @@
         <!-- Aviso com "Concordo" antes de abrir as configurações de Acessibilidade (AcessibilidadeAvisoActivity). -->
         <activity android:name=".AcessibilidadeAvisoActivity" android:exported="false" android:excludeFromRecents="true"
             android:taskAffinity="" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- Aviso com "Concordo" antes de ligar o ouvinte de notificações na versão da Play (NotificacaoAvisoActivity). -->
+        <activity android:name=".NotificacaoAvisoActivity" android:exported="false" android:excludeFromRecents="true"
+            android:taskAffinity="" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <activity android:name=".SaudeAvisoActivity" android:exported="false" android:excludeFromRecents="true"
             android:taskAffinity="" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <receiver android:name=".ManutencaoReceiver" android:exported="false" />
@@ -1130,6 +1136,8 @@
         <receiver android:name=".OuvirComandoReceiver" android:exported="false" android:process=":player" />
         <!-- Transmitir o que toca para outra TV, pedido pelo painel (processo principal): CastComandoReceiver.kt, CastAgora.kt. -->
         <receiver android:name=".CastComandoReceiver" android:exported="false" android:process=":player" />
+        <service android:name=".CastServico" android:exported="false" android:process=":player"
+            android:foregroundServiceType="mediaPlayback" />
         <!-- Ouvir parte 2 (17/11/2026): podcasts (prévia, aberta pela tela de Rádios). Junto do serviço que toca. -->
         <activity android:name=".PodcastsActivity" android:exported="false" android:process=":player"
             android:excludeFromRecents="true" android:launchMode="singleTask"

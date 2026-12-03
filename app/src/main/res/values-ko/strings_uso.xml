@@ -3,6 +3,7 @@
 <resources>
     <string name="uso_titulo">설정 메뉴</string>
     <string name="uso_det">기본은 기술 탭(홈 및 자동화, 원격 액세스, 고급)을 숨깁니다. 꺼지는 것은 없습니다.</string>
+    <string name="uso_det_cuida">“내가 돌보는 사람용”은 기술 탭(홈 및 자동화, 원격 액세스, 고급)을 숨깁니다. 꺼지는 것은 없습니다.</string>
     <string name="uso_simples">기본</string>
     <string name="uso_completo">전체</string>
     <string name="uso_cuida">내가 돌보는 사람용</string>
@@ -11,7 +12,7 @@
     <string name="uso_completo_det">전체: 휴대폰 제어, 집 안 기기, 네트워크 드라이브, 고급 옵션.</string>
     <string name="uso_cuidar_longe">멀리서 돌보기</string>
     <string name="uso_cuidar_longe_det">그곳에 사는 분이 TV에서 동의할 때까지 꺼져 있습니다.</string>
-    <string name="uso_cartoes">홈 화면에 큰 카드</string>
-    <string name="uso_cartoes_det">큰 앱 몇 개, 이름 읽어 주기, \"도움 요청\" 버튼. 끄려면 PIN이 필요합니다.</string>
+    <string name="uso_cartoes">홈 화면 대신 큰 카드</string>
+    <string name="uso_cartoes_det">큰 앱 몇 개, 이름 읽어 주기, \"도움 요청\" 버튼(가족 휴대폰을 설정한 뒤). 끄려면 PIN이 필요합니다.</string>
     <string name="uso_trocar_det">현재: %1$s.</string>
 </resources>

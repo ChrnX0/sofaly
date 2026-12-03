@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de ligar o ouvinte de notificações (Play): NotificacaoAvisoActivity. -->
+<resources>
+    <string name="notif_aviso_titulo">Sofaly das Lesen von Benachrichtigungen erlauben?</string>
+    <string name="notif_aviso_texto">Sofaly kann die Benachrichtigungen deiner Apps (App, Titel und Text) lesen, um sie im Bildschirmschoner und im Schnellpanel zu zeigen, und sehen, was andere Apps abspielen (Titel und Interpret), für „Jetzt läuft“. Sie bleiben nur im Speicher des Fernsehers: Sofaly speichert sie nicht und sendet sie nirgendwohin. Du kannst das jederzeit unter Benachrichtigungszugriff in den Android-Einstellungen ausschalten.</string>
+    <string name="notif_aviso_sim">Ich stimme zu</string>
+    <string name="notif_aviso_nao">Jetzt nicht</string>
+</resources>

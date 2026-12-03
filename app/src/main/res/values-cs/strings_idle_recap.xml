@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tradução (cs) de values/strings_idle_recap.xml; os nomes seguem iguais. -->
+<resources>
+    <string name="net_photos_dim_title">Nečinná domovská obrazovka jen tmavne</string>
+    <string name="net_photos_dim_text">„%1$s“ je nastaveno na „%2$s“, které nezobrazuje fotky. Chcete-li je vidět, přepněte na „%3$s“.</string>
+    <string name="net_photos_dim_switch">Přepnout na „%1$s“</string>
+    <string name="net_photos_dim_keep">Ponechat „%1$s“</string>
+    <string name="net_photos_dim_kept">Fotky vybrány. Když domovská obrazovka jen tmavne, objeví se jen tehdy, když se spořič obrazovky spustí nad jinou aplikací.</string>
+    <string name="energy_watts">Příkon televize</string>
+    <string name="energy_watts_det">Watty televize včetně Chromecastu, ze štítku nebo z měřicí zásuvky. Týdenní přehled převede hodiny na kWh.</string>
+    <string name="energy_price">Cena elektřiny</string>
+    <string name="energy_price_det">Haléře za kWh, z vyúčtování (například 600). Přidá náklady do týdenního přehledu.</string>
+    <string name="energy_not_set">Nenastaveno</string>
+    <string name="energy_range">Zadejte číslo od 0 do %1$d (0 jej smaže).</string>
+</resources>

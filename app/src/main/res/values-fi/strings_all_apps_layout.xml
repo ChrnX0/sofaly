@@ -19,4 +19,5 @@
     <string name="aa_f_uso">Eniten käytetyt</string>
     <string name="aa_f_novos">Uudet</string>
     <string name="aa_canais">Nyt kanavalla %1$s</string>
+    <string name="aa_tam_titulo">Kaikki sovellukset: korttien koko</string>
 </resources>

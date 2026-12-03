@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Momentos acogedores en tu TV",
-    "description": "Sofaly es la pantalla de inicio para Google TV y Android TV: todo ordenado en filas (Ver, Escuchar, Jugar, Aplicaciones), letra grande y nada de anuncios.",
+    "description": "Sofaly es la pantalla de inicio para Google TV y Android TV: una barra de apps por categoría, letra grande y nada de anuncios.",
     "eyebrow": "Pantalla de inicio para Google TV y Android TV",
     "h1": "Momentos acogedores en tu TV.",
     "lead": "Sofaly cambia la pantalla de inicio de tu TV por una cruz ordenada: Ver, Escuchar, Jugar y Aplicaciones, con letra grande y sin anuncios. Además cuida la casa, te despierta y habla con tu móvil.",
@@ -153,7 +153,7 @@
       [
         "access",
         "También para los abuelos",
-        "Letra grande, modo simple que dice el nombre de la app, alto contraste y lector de pantalla. En 27 idiomas."
+        "Letra grande, una pantalla fácil que dice el nombre de la app, alto contraste y lector de pantalla. En 27 idiomas."
       ],
       [
         "alarm",
@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Todo lo que hace Sofaly",
-    "description": "Cada función de Sofaly explicada: la cruz, Ver, Escuchar, Jugar, la casa, el tiempo, la familia, el móvil y la privacidad.",
+    "description": "Cada función de Sofaly explicada: la pantalla de inicio, Ver, Escuchar, Jugar, la casa, el tiempo, la familia, el móvil y la privacidad.",
     "h1": "Todo lo que hace Sofaly",
     "lead": "Ordenado igual que la pantalla de la TV: un mundo cada vez. La etiqueta de cada función dice en qué plan empieza.",
     "index": "Mundos"
@@ -281,14 +281,14 @@
   },
   "features": {
     "cross": [
-      "Las filas",
-      "Continuar, Ver, Escuchar, Jugar y Aplicaciones, cada uno en su fila, una debajo de otra. Todo a la vista y con letra grande.",
+      "Una barra de apps",
+      "Tus apps en una sola barra, con la categoría justo encima (Herramientas, Ver, Escuchar, Jugar y Aplicaciones). ◀ ▶ eligen la app, ▲ ▼ cambian de categoría. El resto de la pantalla queda libre para tu fondo, con letra grande.",
       "Es la pantalla de inicio: aparece al pulsar HOME."
     ],
     "continue": [
       "Continuar",
       "Un solo lugar para volver a lo que hacías: el episodio, la emisora, el pódcast o la última app.",
-      "Una fila de la pantalla de inicio."
+      "Viene desactivado: actívalo en Herramientas › Ajuste fino."
     ],
     "topbar": [
       "Barra superior",
@@ -307,13 +307,13 @@
     ],
     "now-playing": [
       "Sonando ahora",
-      "Una píldora arriba con la portada y el título de lo que suena. OK pausa o sigue, mantener OK abre la app.",
+      "Una isla arriba con la portada y el título de lo que suena. OK pausa o sigue, mantener OK abre la app.",
       "Actívala en Inicio › Más opciones."
     ],
     "themes": [
       "Temas y fondos",
-      "Oscuro, con el arte de lo que está en foco. Galería, con un cuadro del Met cada día. Cielo, con satélite y mapa. O un fondo tuyo, foto o video. También acepta fondos de plugins, como las imágenes aéreas de Overflight.",
-      "Oscuro, Galería y Cielo en el Básico; los demás en el Pro."
+      "Oscuro, con el arte de lo que está en foco. Galería, con un cuadro del Met cada día. Cielo real, con satélite y mapa. O un fondo tuyo, foto o video. También acepta fondos de plugins, como las imágenes aéreas de Overflight.",
+      "Oscuro, Galería, Cielo real y Mi fondo en el Básico; los demás en el Pro."
     ],
     "icons": [
       "Iconos a tu gusto",
@@ -323,40 +323,40 @@
     "card-moon": [
       "Fase lunar",
       "La luna de hoy y cuánto está iluminada, calculada en la propia TV, sin internet.",
-      "En el pronóstico, en el salvapantallas y en el icono del clima de noche. Ajustes › Apariencia."
+      "En el pronóstico, en el salvapantallas y en el icono del clima de noche. Ajustes › Pantalla de inicio."
     ],
     "card-countdown": [
       "Cuenta regresiva",
       "Cuántos días faltan para la fecha que elijas, o para el próximo feriado.",
-      "En la píldora de arriba de la pantalla. Ajustes › Apariencia."
+      "En la isla de arriba de la pantalla. Ajustes › Pantalla de inicio."
     ],
     "card-reminder": [
       "Recordatorio de casa",
       "Un aviso que vuelve los días de la semana que marques: día del reciclaje, medicina, clase.",
-      "En la píldora de arriba de la pantalla. Ajustes › Apariencia."
+      "En la isla de arriba de la pantalla. Ajustes › Pantalla de inicio."
     ],
     "card-status": [
       "Estado de tu servicio",
       "La TV prueba una dirección que le indiques y muestra si está en línea: el servidor de casa, la web de la tienda.",
-      "En la píldora de arriba de la pantalla. Ajustes › Apariencia."
+      "En la isla de arriba de la pantalla. Panel › Extras."
     ],
     "card-rates": [
       "Cotización del día",
       "Monedas, bitcoin y ether con el valor del día, de fuentes oficiales abiertas.",
-      "Junto al clima, en la barra superior. Ajustes › Apariencia."
+      "Junto al clima, en la barra superior. Ajustes › Pantalla de inicio."
     ],
     "card-match": [
       "Próximo partido de tu equipo",
       "Cuándo y contra quién vuelve a jugar tu equipo, en una tarjeta de la pantalla de inicio.",
-      "En la pantalla de inicio. Ajustes › Apariencia."
+      "En la pantalla de inicio, junto a TV. Panel › Extras."
     ],
     "plugin-cards": [
       "Tarjetas de otras apps",
       "Además de las tarjetas de Sofaly, las apps socias ponen la suya en la pantalla de inicio: el pedido del delivery, el autobús, el aviso del edificio.",
-      "Aparecen al final de Ver."
+      "Aparecen en la pantalla de inicio; gestiónalos en Ajustes › Pantalla de inicio › Plugins."
     ],
     "network-library": [
-      "Desde el ordenador",
+      "De la red",
       "Videos, música y fotos de Plex, Jellyfin, Emby, carpetas del PC o del NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP y pendrive.",
       "Los servidores encendidos y el pendrive aparecen solos; los demás entran en Añadir."
     ],
@@ -387,8 +387,8 @@
     ],
     "auto-subtitles": [
       "Subtítulos automáticos",
-      "Si no hay subtítulos en tu idioma, la TV traduce los que hay.",
-      "Elígelo en el menú de subtítulos."
+      "Cuando el audio de la película no está en tu idioma, la TV busca sola un subtítulo en internet.",
+      "Automático: no hace falta elegirlo. Ajustes › TV y películas."
     ],
     "movie-pages": [
       "Fichas completas",
@@ -423,16 +423,16 @@
     "podcast-player": [
       "Reproductor a pantalla completa",
       "Portada grande, capítulos, velocidad y un temporizador que pausa al final del episodio.",
-      "Escuchar › Sonando › Abrir el reproductor."
+      "Escuchar › Podcasts › OK en Continuar."
     ],
     "phone-sound": [
       "El sonido en tus auriculares",
       "El sonido de la película va a los auriculares del móvil, sincronizado, para ver de noche sin despertar a nadie.",
-      "Menú ▼ del reproductor › Sonido en el móvil."
+      "Tecla MENÚ del reproductor › Sonido en auriculares (móvil)."
     ],
     "games-hub": [
       "Todos los juegos en un lugar",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch y los juegos de la TV salen de la fila de apps y viven en Jugar, en En la nube, Del PC, Retro y De la TV.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch y los juegos de la TV salen de Aplicaciones y viven en Jugar, agrupados en En la nube, Desde la PC y la consola, Retro y Juegos en la TV.",
       "Mantén OK en un juego para cambiarlo de grupo."
     ],
     "pc-games": [
@@ -462,8 +462,8 @@
     ],
     "apps-top": [
       "Las que más usas delante",
-      "Aplicaciones muestra las 8 que más abres, y «Todas las apps» trae el resto en una cuadrícula.",
-      "En la fila Aplicaciones."
+      "Las apps que más abres van primero en cada categoría, y «Todas las apps» trae el resto en una cuadrícula.",
+      "En la pantalla de inicio."
     ],
     "apps-organize": [
       "A tu manera",
@@ -496,7 +496,7 @@
       "Pantalla y energía › Apagar sin uso."
     ],
     "recipes": [
-      "Recetas listas",
+      "Escenas listas",
       "Dormir, Telenovela y Partido ajustan la TV de una vez (sonido, pantalla y avisos). Un OK aplica, otro deshace.",
       "Panel rápido."
     ],
@@ -537,7 +537,7 @@
     ],
     "forecast": [
       "Pronóstico a pantalla completa",
-      "Las próximas 24 horas, gráfico de lluvia, 9 días, calidad del aire, el sol y la luna.",
+      "Ahora y consejos, las próximas horas con la probabilidad de lluvia, 9 días, detalles, el sol y la luna.",
       "OK en el tiempo."
     ],
     "rain-alert": [
@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Un salvapantallas que vale la pena",
-      "Saludo, reloj grande, fecha, tiempo y tarjetas con notificaciones, próxima alarma y mensajes. En el tema Galería, el cuadro del día se mueve despacio para no marcar la pantalla.",
+      "Una foto, o tus propios vídeos, llena la pantalla con un reloj grande y, debajo, la fecha, el tiempo y la probabilidad de lluvia. Junto al reloj, una tarjeta muestra lo que importa ahora, como la isla de la pantalla de inicio: el timbre, la próxima alarma, un recordatorio, la canción que suena o un cumpleaños. La pantalla se oscurece poco a poco hasta que la TV se duerme.",
       "Pantalla y energía › Salvapantallas."
     ],
     "photos": [
@@ -618,7 +618,7 @@
     "video-message": [
       "Mensajes en video",
       "Un video corto de la familia aparece en la TV con el nombre de quien lo envió.",
-      "Desde el panel del móvil."
+      "Enviado por el enlace de la familia."
     ],
     "web-panel": [
       "Panel en el móvil y el ordenador",
@@ -711,9 +711,9 @@
       "Inicio › Tamaño del texto."
     ],
     "simple-mode": [
-      "Modo simple",
+      "Pantalla fácil",
       "Tarjetas grandes, menos cosas en pantalla y el nombre de la app dicho en voz alta. Para quien encuentra difícil el mando.",
-      "Inicio › Más opciones."
+      "Ajustes › Pantalla de inicio › Pantalla fácil."
     ],
     "read-aloud": [
       "Leer en voz alta",
@@ -723,7 +723,7 @@
     "contrast": [
       "Alto contraste",
       "Texto con contraste 7:1 y todas las pantallas legibles por el lector de pantalla de Android.",
-      "Sigue la accesibilidad de la TV."
+      "Ajustes › Pantalla de inicio › Lectura › Alto contraste."
     ],
     "no-ads": [
       "Ningún anuncio",
@@ -748,7 +748,7 @@
     "usage": [
       "Internet por app",
       "Cuánto internet usó cada app y con quién habló, guardado en la TV 7 días.",
-      "Avanzado › Red."
+      "Avanzado › Extras › Herramientas."
     ],
     "google-inside": [
       "Google sigue funcionando",
@@ -758,7 +758,7 @@
     "motion": [
       "Animación a la medida de tu TV",
       "Una TV potente lo anima todo; una más sencilla anima solo lo que elegiste y baja sola cuando caen los fotogramas.",
-      "Ajustes › Apariencia."
+      "Ajustes › Pantalla y energía."
     ],
     "frame-rate": [
       "Películas sin tirones",
@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Test de velocidad",
-      "Mide tu internet con un toque y muestra la señal Wi-Fi, la latencia y la velocidad en palabras claras.",
+      "Mide la velocidad de tu internet con un toque, en palabras claras. La señal Wi-Fi y la latencia están en Diagnóstico.",
       "Ajustes › Avanzado › Red."
     ]
   },
@@ -780,7 +780,7 @@
     "basic_who": "Para quien está en el sofá",
     "pro_who": "Para quien cuida la TV",
     "ultra_who": "Para la casa y la familia",
-    "basic_text": "La pantalla de inicio en filas, el reproductor, Escuchar, Jugar, el despertador, el salvapantallas y toda la accesibilidad.",
+    "basic_text": "La pantalla de inicio, el reproductor, Escuchar, Jugar, el despertador, el salvapantallas y toda la accesibilidad.",
     "pro_text": "Todo lo de Básico, más el móvil, las automatizaciones, la casa conectada, los mensajes desde lejos, las tarjetas listas de la pantalla de inicio y la personalización completa.",
     "ultra_text": "Todo el Pro, más el tiempo en tres modelos, fichas completas, subtítulos automáticos, varias casas y ver juntos.",
     "includes": "Incluye",
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Salvapantallas",
-        "Una pintura de The Met cada día, el reloj y el tiempo del día. Una TV que da gusto dejar encendida.",
+        "Reloj grande, fecha y tiempo sobre una foto, con una tarjeta de lo que importa ahora. Una TV que da gusto dejar encendida.",
         [
-          "Buenas noches",
-          "Pintura del día · The Met",
-          "Luna creciente"
+          "Próxima alarma",
+          "Despertar · 6:30",
+          "Mañana"
         ]
       ],
       "player": [

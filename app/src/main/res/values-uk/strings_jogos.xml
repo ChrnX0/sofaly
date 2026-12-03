@@ -47,7 +47,7 @@
     <string name="jogos_loja_tudo">Запропоновані застосунки вже є на цьому телевізорі.</string>
     <string name="jogos_loja_explica">Відкриває сторінку застосунку в Play Маркеті. Якщо Play Маркет каже, що він не працює на цьому телевізорі, це обмеження застосунку.</string>
     <string name="jogos_sem_loja">Play Маркет не відкрився.</string>
-    <string name="jogos_pc_sem_mac">Щоб розбудити ПК, збережіть його MAC-адресу у вебпанелі: Extras, Розбудити комп\'ютер. ПК також потрібен увімкнений Wake-on-LAN і, зазвичай, мережевий кабель.</string>
+    <string name="jogos_pc_sem_mac">Щоб розбудити ПК, збережіть його MAC-адресу у вебпанелі: Налаштування › Дім і автоматизації, картка Розбудити комп\'ютер. ПК також потрібен увімкнений Wake-on-LAN і, зазвичай, мережевий кабель.</string>
     <string name="jogos_pc_sem_app">Щоб грати на ПК, установіть на телевізор Moonlight або Steam Link.</string>
     <string name="jogos_pc_qual_app">Який застосунок грає на ПК?</string>
     <string name="jogos_pc_acordando">Пробудження ПК… %1$d с</string>

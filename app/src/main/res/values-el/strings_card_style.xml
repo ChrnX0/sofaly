@@ -6,8 +6,6 @@
     <string name="ft_abrir_det">Γραμματοσειρά, ρολόι, χρώμα έμφασης και γωνίες, ζωντανά</string>
     <string name="cs_destaque">Χρώμα έμφασης</string>
     <string name="cs_cantos">Γωνίες</string>
-    <string name="cs_brilho">Λάμψη εστίασης</string>
-    <string name="cs_tamanho">Μέγεθος σταυρού</string>
     <string name="cs_ceu">Ουρανός</string>
     <string name="cs_lilas">Λιλά</string>
     <string name="cs_retos">Τετράγωνες</string>
@@ -15,8 +13,6 @@
     <string name="cs_sem">Ανενεργό</string>
     <string name="cs_suave">Απαλή</string>
     <string name="cs_forte">Έντονη</string>
-    <string name="cs_menor">Μικρότερο</string>
-    <string name="cs_maior">Μεγαλύτερο</string>
     <string name="bg_tintura">Χρώμα πάνω από το φόντο</string>
     <string name="bg_cor">Χρώμα φόντου</string>
     <string name="bg_desfoque">Θόλωμα φόντου</string>

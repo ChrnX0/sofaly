@@ -3,6 +3,7 @@
 <resources>
     <string name="uso_titulo">เมนูการตั้งค่า</string>
     <string name="uso_det">แบบจำเป็นจะซ่อน บ้านและระบบอัตโนมัติ การเข้าถึงระยะไกล และขั้นสูง ไม่มีอะไรถูกปิด</string>
+    <string name="uso_det_cuida">แบบ “สำหรับคนที่ฉันดูแล” จะซ่อน บ้านและระบบอัตโนมัติ การเข้าถึงระยะไกล และขั้นสูง ไม่มีอะไรถูกปิด</string>
     <string name="uso_simples">จำเป็น</string>
     <string name="uso_completo">ครบถ้วน</string>
     <string name="uso_cuida">สำหรับคนที่ฉันดูแล</string>
@@ -11,7 +12,7 @@
     <string name="uso_completo_det">ทุกอย่าง: รีโมตคอนโทรลจากโทรศัพท์ อุปกรณ์ในบ้าน ไดรฟ์เครือข่าย และตัวเลือกขั้นสูง</string>
     <string name="uso_cuidar_longe">ดูแลจากที่ไกล</string>
     <string name="uso_cuidar_longe_det">ปิดอยู่จนกว่าผู้ที่อาศัยอยู่ที่นั่นจะยินยอมบนทีวี</string>
-    <string name="uso_cartoes">การ์ดใหญ่บนหน้าจอหลัก</string>
-    <string name="uso_cartoes_det">แอปใหญ่ไม่กี่แอป อ่านชื่อออกเสียง และปุ่ม \"ขอความช่วยเหลือ\" การปิดต้องใช้ PIN</string>
+    <string name="uso_cartoes">การ์ดใหญ่แทนหน้าจอหลัก</string>
+    <string name="uso_cartoes_det">แอปใหญ่ไม่กี่แอป อ่านชื่อออกเสียง และปุ่ม \"ขอความช่วยเหลือ\" (เมื่อตั้งค่าโทรศัพท์ของครอบครัวแล้ว) การปิดต้องใช้ PIN</string>
     <string name="uso_trocar_det">ตอนนี้: %1$s</string>
 </resources>

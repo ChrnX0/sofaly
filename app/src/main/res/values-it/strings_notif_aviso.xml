@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de ligar o ouvinte de notificações (Play): NotificacaoAvisoActivity. -->
+<resources>
+    <string name="notif_aviso_titulo">Consentire a Sofaly di leggere le notifiche?</string>
+    <string name="notif_aviso_texto">Sofaly può leggere le notifiche delle tue app (app, titolo e testo) per mostrarle nel salvaschermo e nel pannello rapido, e vedere cosa riproducono le altre app (titolo e artista) in \"In riproduzione\". Restano solo nella memoria della TV: Sofaly non le salva e non le invia da nessuna parte. Puoi disattivarlo quando vuoi in Accesso alle notifiche, nelle impostazioni di Android.</string>
+    <string name="notif_aviso_sim">Accetto</string>
+    <string name="notif_aviso_nao">Non ora</string>
+</resources>

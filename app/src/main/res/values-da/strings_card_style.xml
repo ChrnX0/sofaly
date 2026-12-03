@@ -6,8 +6,6 @@
     <string name="ft_abrir_det">Skrifttype, ur, fremhævningsfarve og hjørner, live</string>
     <string name="cs_destaque">Fremhævningsfarve</string>
     <string name="cs_cantos">Hjørner</string>
-    <string name="cs_brilho">Fokusglød</string>
-    <string name="cs_tamanho">Korsets størrelse</string>
     <string name="cs_ceu">Himmel</string>
     <string name="cs_lilas">Lilla</string>
     <string name="cs_retos">Firkantet</string>
@@ -15,8 +13,6 @@
     <string name="cs_sem">Fra</string>
     <string name="cs_suave">Blød</string>
     <string name="cs_forte">Stærk</string>
-    <string name="cs_menor">Mindre</string>
-    <string name="cs_maior">Større</string>
     <string name="bg_tintura">Farve over baggrunden</string>
     <string name="bg_cor">Baggrundsfarve</string>
     <string name="bg_desfoque">Baggrundssløring</string>

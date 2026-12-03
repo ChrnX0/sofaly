@@ -25,22 +25,31 @@ import java.util.concurrent.TimeUnit
 internal object PanelCast {
     @Volatile private var ultimos: List<CastDevice> = emptyList()
     @Volatile private var ultimoEstado: String = ""
+    /** A transmissão do "que toca agora" mora no :player: só então o estado vem de lá (consultar à toa subiria o processo). */
+    @Volatile private var noPlayer = false
 
     fun rotear(app: Context, metodo: String, rota: String, consulta: Map<String, String>, ip: String): Pair<Int, JSONObject>? {
         val get = metodo == "GET"; val post = metodo == "POST"
         return when {
             get && rota == "aparelhos" -> aparelhos(app)
             get && rota == "agora" -> pedirAoPlayer(app, CastComandoReceiver.ACAO_CONSULTA)
-            get && rota == "estado" -> 200 to estado()
-            post && rota == "parar" -> { CastToTv.parar(); ultimoEstado = ""; pedirAoPlayer(app, CastComandoReceiver.ACAO_PARAR); PainelArmazem.registrar(app, ip, "transmitir: parar", "ok"); 200 to JSONObject().put("ok", true) }
+            get && rota == "estado" -> 200 to estado(app)
+            post && rota == "parar" -> { CastToTv.parar(); ultimoEstado = ""; if (noPlayer) { pedirAoPlayer(app, CastComandoReceiver.ACAO_PARAR); noPlayer = false }; PainelArmazem.registrar(app, ip, "transmitir: parar", "ok"); 200 to JSONObject().put("ok", true) }
             post && rota == "enviar" -> enviar(app, consulta, ip)
             else -> null
         }
     }
 
-    private fun estado() = JSONObject().put("transmitindo", CastToTv.transmitindo)
-        .put("destino", CastToTv.destino?.takeIf { CastToTv.transmitindo }?.name ?: JSONObject.NULL)
-        .put("situacao", ultimoEstado)
+    private fun estado(app: Context): JSONObject {
+        if (noPlayer) {
+            val r = pedirAoPlayer(app, CastComandoReceiver.ACAO_ESTADO)
+            // O :player não respondeu (congelado ou morto): diz que não sabe em vez de afirmar que parou.
+            return if (r.first == 200) r.second else JSONObject().put("transmitindo", JSONObject.NULL).put("destino", JSONObject.NULL).put("situacao", "desconhecido")
+        }
+        return JSONObject().put("transmitindo", CastToTv.transmitindo)
+            .put("destino", CastToTv.destino?.takeIf { CastToTv.transmitindo }?.name ?: JSONObject.NULL)
+            .put("situacao", ultimoEstado)
+    }
 
     private fun aparelhos(app: Context): Pair<Int, JSONObject> {
         val feito = CountDownLatch(1)
@@ -62,6 +71,7 @@ internal object PanelCast {
                 putExtra("host", destino.host); putExtra("porta", destino.port); putExtra("id", destino.id)
                 putExtra("nome", destino.name); putExtra("modelo", destino.model)
             }
+            if (!r.second.has("erro")) noPlayer = true
             PainelArmazem.registrar(app, ip, "transmitir o que toca para ${destino.name.take(40)}", if (r.second.has("erro")) r.second.optString("erro") else "ok")
             return if (r.second.optString("erro") == "nada") 409 to JSONObject().put("erro", "nada está tocando para transmitir") else r
         }

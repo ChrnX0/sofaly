@@ -67,6 +67,11 @@ import br.paulo.tvlauncher.search.BuscaUnica
 import br.paulo.tvlauncher.search.GoogleTvSearch
 import br.paulo.tvlauncher.settings.Fontes
 import java.util.Locale
+import br.paulo.tvlauncher.player.atualizarProgresso
+import br.paulo.tvlauncher.player.avisarProximo
+import br.paulo.tvlauncher.player.desenharFicha
+import br.paulo.tvlauncher.player.menuPoster
+import br.paulo.tvlauncher.player.trazerEpisodiosVistos
 
 /**
  * Player universal, séries do Xtream (06/11/2026): catálogo de séries (mesma arrumação dos filmes: categorias à esquerda,

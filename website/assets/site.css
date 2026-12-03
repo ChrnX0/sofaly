@@ -299,17 +299,19 @@ pre { background: #101010; color: #FFF3E6; border-radius: 16px; padding: 1.1rem 
 .ss-sea::before { content: ""; position: absolute; left: 64%; top: 0; width: 13cqw; height: 100%; background: linear-gradient(#f3d9a466, transparent 70%); filter: blur(1cqw); animation: shimmer 3s ease-in-out infinite; }
 @keyframes kenburns { to { transform: scale(1.12) translate(-2%, 1%); } }
 @keyframes shimmer { 50% { opacity: .4; } }
-.ss-clock { position: absolute; left: 5cqw; top: 6cqw; color: #fff; text-shadow: 0 .4cqw 2cqw #0008; }
-.ss-clock b { display: block; font: 300 14cqw/1 Nunito, sans-serif; }
+.ss-top { position: absolute; left: 5cqw; top: 5cqw; right: 5cqw; display: flex; align-items: flex-start; gap: 3cqw; color: #fff; text-shadow: 0 .4cqw 2cqw #0008; }
+.ss-clock b { display: block; font: 200 13cqw/1 Nunito, sans-serif; }
 .ss-clock b i { font-style: normal; animation: blink 2s steps(1) infinite; }
 @keyframes blink { 50% { opacity: .15; } }
-.ss-clock span { font-size: 2.2cqw; border-bottom: 2px solid #ffffffaa; padding-bottom: 1cqw; }
-.ss-row { position: absolute; left: 5cqw; right: 5cqw; bottom: 4cqw; display: flex; gap: 4cqw; color: #fff; font-size: 2cqw; align-items: center; }
-.ss-row span { display: inline-flex; align-items: center; gap: 1cqw; animation: rise .6s ease backwards; }
-.ss-row span:nth-child(2) { animation-delay: .2s; } .ss-row span:nth-child(3) { animation-delay: .4s; } .ss-row span:nth-child(4) { animation-delay: .6s; }
-.ss-row .ico { width: 3.4cqw; height: 3.4cqw; }
-.ss-row b { font-size: 3cqw; font-weight: 400; }
-.ss-cap { position: absolute; right: 5cqw; bottom: 10cqw; font-size: 1.5cqw; color: #ffffffcc; }
+.ss-line { display: flex; align-items: center; gap: 1cqw; margin-top: 1.4cqw; font-size: 2cqw; white-space: nowrap; }
+.ss-line b { font-size: 2cqw; font-weight: 400; } .ss-line em { font-style: normal; color: #8fb8e8; }
+.ss-line .ico { width: 2.6cqw; height: 2.6cqw; }
+.ss-sep { width: 1px; height: 2.2cqw; background: #ffffff55; margin: 0 .6cqw; }
+.ss-dot { width: .9cqw; height: .9cqw; border-radius: 50%; background: #ffffffaa; flex: none; } .ss-dot.on { background: #FFB547; }
+/* O cartão ao lado da hora: vidro escuro sem contorno, como no app (SleepingIslandLayout, CARD_BESIDE). */
+.ss-card { margin-top: 1.2cqw; padding: 1.4cqw 2cqw; border-radius: 1.6cqw; background: #12121299; text-shadow: none; display: grid; gap: .5cqw; animation: rise .6s ease .3s backwards; }
+.ss-card small { font-size: 1.3cqw; letter-spacing: .08em; text-transform: uppercase; color: #ffffffaa; }
+.ss-card span { display: flex; align-items: center; gap: 1cqw; font-size: 2.4cqw; } .ss-card em { font-style: normal; font-size: 1.6cqw; color: #ffffffaa; padding-left: 1.9cqw; }
 
 /* player */
 .scr-player { background: #120e0c; }

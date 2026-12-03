@@ -26,4 +26,6 @@
     <string name="bk_motivo_senha">Lösenordet är fel.</string>
     <string name="bk_motivo_invalido">Den här filen är ingen Sofaly-säkerhetskopia, eller så är den skadad.</string>
     <string name="bk_motivo_ler">Kunde inte läsas (nätverk eller lagring).</string>
+    <string name="bkn_restaurar_local">Återställ en kopia från den här tv:n</string>
+    <string name="bkn_nenhuma_local">Det finns inga kopior på den här tv:n ännu. Den första görs nästa natt, eller med Säkerhetskopiera nu.</string>
 </resources>

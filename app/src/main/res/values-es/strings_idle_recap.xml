@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tradução (es) de values/strings_idle_recap.xml; os nomes seguem iguais. -->
+<resources>
+    <string name="net_photos_dim_title">El inicio en reposo solo se oscurece</string>
+    <string name="net_photos_dim_text">“%1$s” está en “%2$s”, que no muestra fotos. Para verlas, cambia a “%3$s”.</string>
+    <string name="net_photos_dim_switch">Cambiar a “%1$s”</string>
+    <string name="net_photos_dim_keep">Mantener “%1$s”</string>
+    <string name="net_photos_dim_kept">Fotos elegidas. Con el inicio que solo se oscurece, aparecen únicamente cuando el protector de pantalla se abre sobre otra app.</string>
+    <string name="energy_watts">Consumo de la TV</string>
+    <string name="energy_watts_det">Vatios de la TV más el Chromecast, de la etiqueta o de un enchufe medidor. El resumen semanal convierte las horas en kWh.</string>
+    <string name="energy_price">Precio de la luz</string>
+    <string name="energy_price_det">Céntimos por kWh, de la factura (por ejemplo 15). Añade el coste al resumen semanal.</string>
+    <string name="energy_not_set">Sin definir</string>
+    <string name="energy_range">Escribe un número de 0 a %1$d (0 lo borra).</string>
+</resources>

@@ -34,7 +34,7 @@
     <string name="jogos_loja_tudo">सुझाए ऐप पहले से इस TV पर हैं।</string>
     <string name="jogos_loja_explica">Play Store में ऐप का पेज खोलता है। अगर Play Store कहे कि यह इस TV पर नहीं चलता, तो यह ऐप की सीमा है।</string>
     <string name="jogos_sem_loja">Play Store नहीं खुला।</string>
-    <string name="jogos_pc_sem_mac">PC जगाने के लिए उसका MAC पता वेब पैनल में सेव करें: एक्स्ट्रा, कंप्यूटर जगाएँ। PC पर Wake-on-LAN भी चालू होना चाहिए और आम तौर पर नेटवर्क केबल भी।</string>
+    <string name="jogos_pc_sem_mac">PC जगाने के लिए उसका MAC पता वेब पैनल में सेव करें: सेटिंग्स › घर और ऑटोमेशन, कंप्यूटर जगाएँ कार्ड। PC पर Wake-on-LAN भी चालू होना चाहिए और आम तौर पर नेटवर्क केबल भी।</string>
     <string name="jogos_pc_sem_app">PC पर खेलने के लिए TV पर Moonlight या Steam Link इंस्टॉल करें।</string>
     <string name="jogos_pc_qual_app">कौन सा ऐप PC पर खेलता है?</string>
     <string name="jogos_pc_acordando">PC जगाया जा रहा है… %1$d s</string>

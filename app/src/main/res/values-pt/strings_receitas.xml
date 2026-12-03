@@ -5,7 +5,7 @@
     <string name="rec_subtitulo">Dá para desfazer quando quiser.</string>
     <string name="rec_cfg_det">Ajustes prontos para vó, crianças, gamer ou aluguel. Dá para desfazer.</string>
     <string name="rec_vo">TV da vó</string>
-    <string name="rec_vo_det">Cartões grandes com o nome falado, letra maior e o botão Pedir ajuda.</string>
+    <string name="rec_vo_det">Cartões grandes com nomes falados, letra maior e um botão “Pedir ajuda”.</string>
     <string name="rec_criancas">TV das crianças</string>
     <string name="rec_criancas_det">Só conteúdo infantil, hora de dormir e a categoria Jogar.</string>
     <string name="rec_gamer">TV do gamer</string>

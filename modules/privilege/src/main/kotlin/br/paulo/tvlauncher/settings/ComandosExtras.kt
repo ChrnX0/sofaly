@@ -9,25 +9,25 @@ import android.content.Intent
 import br.paulo.tvlauncher.Atualizador
 import br.paulo.tvlauncher.AvisoTv
 import br.paulo.tvlauncher.CalibracaoActivity
-import br.paulo.tvlauncher.CompatibilidadeTv
+import br.paulo.tvlauncher.observer.CompatibilidadeTv
 import br.paulo.tvlauncher.ConferirTvActivity
 import br.paulo.tvlauncher.ConhecerProActivity
-import br.paulo.tvlauncher.CuidarDeLongeTv
+import br.paulo.tvlauncher.family.CuidarDeLongeTv
 import br.paulo.tvlauncher.ExtrasActivity
 import br.paulo.tvlauncher.Fundo
-import br.paulo.tvlauncher.ManutencaoNoturna
-import br.paulo.tvlauncher.ModoHospede
+import br.paulo.tvlauncher.observer.ManutencaoNoturna
+import br.paulo.tvlauncher.family.ModoHospede
 import br.paulo.tvlauncher.ModoSeguro
 import br.paulo.tvlauncher.PackageMigration
-import br.paulo.tvlauncher.PainelApps
+import br.paulo.tvlauncher.panel.PainelApps
 import br.paulo.tvlauncher.PlacarActivity
-import br.paulo.tvlauncher.RecadoVideo
+import br.paulo.tvlauncher.family.RecadoVideo
 import br.paulo.tvlauncher.RecadoVideoActivity
 import br.paulo.tvlauncher.ReceitasActivity
-import br.paulo.tvlauncher.ReceitasTv
-import br.paulo.tvlauncher.SessaoJunto
+import br.paulo.tvlauncher.settings.ReceitasTv
+import br.paulo.tvlauncher.player.SessaoJunto
 import br.paulo.tvlauncher.TesteTeclasActivity
-import br.paulo.tvlauncher.TocandoAgoraTv
+import br.paulo.tvlauncher.listen.TocandoAgoraTv
 import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.alarm.HoraDormir
 import br.paulo.tvlauncher.family.LocalProfileStore
@@ -316,7 +316,7 @@ object ComandosExtras {
         "cuidar" -> CuidarDeLongeTv.texto(ctx)
         "relay" -> br.paulo.tvlauncher.relay.RelayTv.texto(ctx)   // id do relay e teste da caixa postal (api.sofaly.tv)
         "casas" -> "casas=" + br.paulo.tvlauncher.relay.RelayCasas.casas(ctx).joinToString { "${it.nome} (${it.id})" } +
-            " andamento=${br.paulo.tvlauncher.relay.RelayCasas.emAndamento()} junto=${br.paulo.tvlauncher.SessaoJunto.texto()}"
+            " andamento=${br.paulo.tvlauncher.relay.RelayCasas.emAndamento()} junto=${br.paulo.tvlauncher.player.SessaoJunto.texto()}"
         "cert_publico" -> br.paulo.tvlauncher.panel.PublicCertificate.texto(ctx)   // item 26: certificado *.<id>.lan.sofaly.tv
         "cert_publico_agora" -> { val app = ctx.applicationContext; Fundo.rodar("cert-publico-adb") { br.paulo.tvlauncher.panel.PublicCertificate.cuidar(app, forcar = true) }; "pedindo; ver depois com cert_publico" }
         "cert_publico_teste" -> { br.paulo.tvlauncher.panel.PublicCertificate.usarTeste(ctx, i.getBooleanExtra("ligado", true)); "staging do Let's Encrypt=${i.getBooleanExtra("ligado", true)}" }
@@ -384,8 +384,8 @@ object ComandosExtras {
         }
         "energy" -> {
             val w = i.getIntExtra("watts", -1); val c = i.getIntExtra("centavos", -1)
-            if (w in 0..2000) Extras.definirNumero(ctx, br.paulo.tvlauncher.observer.SofyHouseTv.KEY_WATTS, w)
-            if (c in 0..100_000) Extras.definirNumero(ctx, br.paulo.tvlauncher.observer.SofyHouseTv.KEY_CENTS_KWH, c)
+            if (Extras.energyWattsOk(w)) Extras.definirNumero(ctx, br.paulo.tvlauncher.observer.SofyHouseTv.KEY_WATTS, w)
+            if (Extras.energyCentsOk(c)) Extras.definirNumero(ctx, br.paulo.tvlauncher.observer.SofyHouseTv.KEY_CENTS_KWH, c)
             "watts=${Extras.numero(ctx, br.paulo.tvlauncher.observer.SofyHouseTv.KEY_WATTS, 0)} " +
                 "centavos/kWh=${Extras.numero(ctx, br.paulo.tvlauncher.observer.SofyHouseTv.KEY_CENTS_KWH, 0)}"
         }

@@ -306,7 +306,7 @@ class SleepingHome(private val ctx: Context) {
         if (ilha != null) { ui.post(lerIlha); ui.postDelayed(girarIlha, BarraIlha.RODIZIO_MS) }
         else {
             // Sem perguntar a cada 20 s (cada pergunta trazia a capa inteira pelo binder): o Vigia avisa quando o que toca muda.
-            if (nowPlaying(ctx)) vigiaTocando = br.paulo.tvlauncher.TocandoAgoraTv.Vigia(ctx, exigeChave = false) { conferirTocando() }.also { it.ligar() }
+            if (nowPlaying(ctx)) vigiaTocando = br.paulo.tvlauncher.listen.TocandoAgoraTv.Vigia(ctx, exigeChave = false) { conferirTocando() }.also { it.ligar() }
             ui.postDelayed(virada, msAteMeiaNoite(System.currentTimeMillis()))
         }
         if (fundoVivo is br.paulo.tvlauncher.home.FundoVivo) ui.postDelayed(ceuAnda, CEU_ANDA_MS)
@@ -335,8 +335,9 @@ class SleepingHome(private val ctx: Context) {
      */
     private var resumos: List<Triple<String, String, String>> = emptyList()
     private fun lerResumos(): List<Triple<String, String, String>> = listOfNotNull(
-        runCatching { br.paulo.tvlauncher.Retrospectiva.cartao(ctx) }.getOrNull(),
-        runCatching { br.paulo.tvlauncher.family.RetrospectivaAno.cartao(ctx) }.getOrNull(),
+        // Modo visita: sem os resumos de uso da casa (apps, horas, canal favorito), como na ilha (SleepingIsland.resumo).
+        runCatching { if (br.paulo.tvlauncher.family.ModoVisita.ativo(ctx)) null else br.paulo.tvlauncher.Retrospectiva.cartao(ctx) }.getOrNull(),
+        runCatching { if (br.paulo.tvlauncher.family.ModoVisita.ativo(ctx)) null else br.paulo.tvlauncher.family.RetrospectivaAno.cartao(ctx) }.getOrNull(),
         // Os mesmos dois avisos passivos da Ilha da home (Ideias 93 e 12), que a doc prometia "para a HOME e o protetor":
         // aniversário de hoje/amanhã e o próximo jogo do "Meu time" (só com o cartão de placar ligado).
         runCatching { br.paulo.tvlauncher.alarm.Aniversarios.resumo(br.paulo.tvlauncher.alarm.Aniversarios.textos(ctx)) }.getOrNull()
@@ -765,7 +766,7 @@ class SleepingHome(private val ctx: Context) {
         override fun run() {
             if (solto) return
             Fundo.rodar("descanso-ilha") {
-                val l = runCatching { SleepingIsland.ler(ctx) }.getOrNull()
+                val l = runCatching { SleepingIsland.ler(ctx, idle = true) }.getOrNull()
                 if (l != null) ui.post {
                     // O que chegou fica os 6 s inteiros na tela: o rodízio recomeça dele.
                     if (!solto && ilha?.fila(l) == true) { ui.removeCallbacks(girarIlha); ui.postDelayed(girarIlha, BarraIlha.RODIZIO_MS) }
@@ -793,7 +794,7 @@ class SleepingHome(private val ctx: Context) {
     }
 
     /** Avisa quando o que toca muda (sessão nova, play/pausa, outro título). Só existe com a opção ligada. */
-    private var vigiaTocando: br.paulo.tvlauncher.TocandoAgoraTv.Vigia? = null
+    private var vigiaTocando: br.paulo.tvlauncher.listen.TocandoAgoraTv.Vigia? = null
 
     /**
      * Pergunta ao sistema o que toca (fora da thread da tela) e mostra ou esconde a linha. Pelo [TocandoAgoraTv.paraDescanso]:
@@ -802,7 +803,7 @@ class SleepingHome(private val ctx: Context) {
     private fun conferirTocando() {
         if (solto) return
         Fundo.rodar("descanso-tocando") {
-            val p = runCatching { br.paulo.tvlauncher.TocandoAgoraTv.paraDescanso(ctx) }.getOrNull()
+            val p = runCatching { br.paulo.tvlauncher.listen.TocandoAgoraTv.paraDescanso(ctx) }.getOrNull()
             val linha = TocandoAgora.linhaDescanso(true, p?.titulo.orEmpty(), p?.subtitulo.orEmpty(), p?.tocando == true)
             ui.post { if (!solto) { tocando.text = linha ?: ""; tocando.visibility = if (linha == null) View.GONE else View.VISIBLE } }
         }

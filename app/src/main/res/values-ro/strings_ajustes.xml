@@ -44,7 +44,7 @@
     <string name="cfg2_apps_visita_sub">acestea dispar cât timp modul invitat e activ</string>
     <string name="cfg2_some_visita">ascunsă pentru invitați</string>
     <string name="cfg2_fica_visita">rămâne</string>
-    <string name="cfg2_casa_det">Lumini, prize și scene din Google Home sau Home Assistant</string>
+    <string name="cfg2_casa_det">Lumini, prize și scene din Home Assistant</string>
     <string name="oc_titulo">Aplicații ascunse</string>
     <string name="oc_subtitulo">cele ascunse sunt primele</string>
     <string name="oc_nenhum">Nicio aplicație ascunsă</string>
@@ -99,13 +99,13 @@
     <string name="vq_texto">Scanați-l cu telefonul pentru a-l păstra sau a-l trimite cuiva cu Sofaly.</string>
     <string name="vq_fechar">Închide</string>
     <string name="pl_titulo">Planuri</string>
-    <string name="pl_texto">Totul e gratuit cât timp vânzările nu sunt deschise. Mai târziu, Pro și Ultra se cumpără de pe telefon.</string>
+    <string name="pl_texto">Totul e gratuit deocamdată.</string>
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Ecran principal, screensaver\n• Alarmă, ecran simplu\n• Player și radiouri\n• 1 listă IPTV\n• 3 teme și propria fotografie</string>
     <string name="pl_pro_itens">• Tot ce are Basic\n• Multe liste IPTV, înregistrare\n• Panou web complet\n• Claude, rutine, Home Assistant\n• Toate temele, copie în cloud</string>
-    <string name="pl_ultra_itens">• Tot ce are Pro\n• Vreme mai bună (3 modele)\n• Pagini de film bogate\n• Subtitrări automate\n• Până la 3 TV-uri</string>
+    <string name="pl_ultra_itens">• Tot ce are Pro\n• Vreme mai bună (3 modele)\n• Grijă de la distanță\n• Subtitrări automate\n• Până la 3 TV-uri</string>
     <string name="pl_qr">Scanați cu telefonul pentru a vedea prețurile și a cumpăra.</string>
     <string name="pl_assinar">Abonează-te</string>
     <string name="pl_assinar_preco">Abonează-te · %1$s</string>
@@ -116,4 +116,6 @@
     <string name="cfg_sec_tema">Temă și fundal</string>
     <string name="cfg_sec_leitura">Citire</string>
     <string name="cfg_sec_inicio">Ecran de pornire</string>
+    <string name="cl_calibrar">Calibrarea imaginii</string>
+    <string name="cl_calibrar_det">Modele de test: gri, aproape negru și aproape alb, margini, culori și linii</string>
 </resources>

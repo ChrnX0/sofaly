@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tradução (nl) de values/strings_idle_recap.xml; os nomes seguem iguais. -->
+<resources>
+    <string name="net_photos_dim_title">Het stilstaande startscherm wordt alleen donkerder</string>
+    <string name="net_photos_dim_text">“%1$s” staat op “%2$s”, dat geen foto\'s toont. Schakel over naar “%3$s” om ze te zien.</string>
+    <string name="net_photos_dim_switch">Overschakelen naar “%1$s”</string>
+    <string name="net_photos_dim_keep">“%1$s” houden</string>
+    <string name="net_photos_dim_kept">Foto\'s gekozen. Zolang het startscherm alleen donkerder wordt, verschijnen ze pas als de schermbeveiliging over een andere app start.</string>
+    <string name="energy_watts">Vermogen van de tv</string>
+    <string name="energy_watts_det">Watt van de tv plus de Chromecast, van het typeplaatje of een meetstekker. Het weekoverzicht rekent de uren om naar kWh.</string>
+    <string name="energy_price">Stroomprijs</string>
+    <string name="energy_price_det">Cent per kWh, van de energierekening (bijvoorbeeld 30). Voegt de kosten toe aan het weekoverzicht.</string>
+    <string name="energy_not_set">Niet ingesteld</string>
+    <string name="energy_range">Typ een getal van 0 tot %1$d (0 wist het).</string>
+</resources>

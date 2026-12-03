@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tradução (sv) de values/strings_idle_recap.xml; os nomes seguem iguais. -->
+<resources>
+    <string name="net_photos_dim_title">Den stillastående startskärmen mörknar bara</string>
+    <string name="net_photos_dim_text">“%1$s” är inställt på “%2$s”, som inte visar några foton. Byt till “%3$s” för att se dem.</string>
+    <string name="net_photos_dim_switch">Byt till “%1$s”</string>
+    <string name="net_photos_dim_keep">Behåll “%1$s”</string>
+    <string name="net_photos_dim_kept">Foton valda. När startskärmen bara mörknar visas de bara när skärmsläckaren startar över en annan app.</string>
+    <string name="energy_watts">Tv:ns effekt</string>
+    <string name="energy_watts_det">Watt för tv:n plus Chromecast, från märkskylten eller en mätkontakt. Veckans sammanfattning räknar om timmarna till kWh.</string>
+    <string name="energy_price">Elpris</string>
+    <string name="energy_price_det">Öre per kWh, från elräkningen (till exempel 150). Lägger till kostnaden i veckans sammanfattning.</string>
+    <string name="energy_not_set">Inte angivet</string>
+    <string name="energy_range">Skriv ett tal från 0 till %1$d (0 rensar det).</string>
+</resources>

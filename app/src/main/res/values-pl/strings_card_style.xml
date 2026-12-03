@@ -6,8 +6,6 @@
     <string name="ft_abrir_det">Czcionka, zegar, kolor akcentu i rogi, na żywo</string>
     <string name="cs_destaque">Kolor akcentu</string>
     <string name="cs_cantos">Rogi</string>
-    <string name="cs_brilho">Poświata fokusu</string>
-    <string name="cs_tamanho">Rozmiar krzyża</string>
     <string name="cs_ceu">Niebo</string>
     <string name="cs_lilas">Liliowy</string>
     <string name="cs_retos">Proste</string>
@@ -15,8 +13,6 @@
     <string name="cs_sem">Wyłączona</string>
     <string name="cs_suave">Delikatna</string>
     <string name="cs_forte">Mocna</string>
-    <string name="cs_menor">Mniejszy</string>
-    <string name="cs_maior">Większy</string>
     <string name="bg_tintura">Kolor na tle</string>
     <string name="bg_cor">Kolor tła</string>
     <string name="bg_desfoque">Rozmycie tła</string>

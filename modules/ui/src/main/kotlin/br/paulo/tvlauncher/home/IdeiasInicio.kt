@@ -4,7 +4,7 @@ import android.content.Context
 import br.paulo.tvlauncher.Avisos
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.LembretesTv
-import br.paulo.tvlauncher.Presenca
+import br.paulo.tvlauncher.network.Presenca
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Retrospectiva
 import br.paulo.tvlauncher.observer.RegistroErros

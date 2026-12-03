@@ -10,7 +10,7 @@ import android.os.Build
 import android.os.PowerManager
 import android.os.SystemClock
 import android.util.Log
-import br.paulo.tvlauncher.Desligamento
+import br.paulo.tvlauncher.alarm.Desligamento
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.family.Diario
 

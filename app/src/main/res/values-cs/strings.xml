@@ -747,7 +747,7 @@
     <string name="fp_ok">Hotovo: fotka účtu %1$s je teď na tlačítku profilu.</string>
     <string name="fp_sem_foto">Přihlášeno jako %1$s, ale fotku se nepodařilo uložit. Zkuste to znovu, nebo pošlete fotku z webového panelu (karta Fotky spořiče).</string>
     <string name="fp_falha">Nepovedlo se: %1$s</string>
-    <string name="fp_sem_google">Přihlášení Google na tomto televizoru zatím není nastavené.\n\nDva způsoby, jak dát fotku na tlačítko profilu:\n• Webový panel > karta Fotky spořiče > Profily televize: vyberte libovolný obrázek z telefonu.\n• Nastavte přihlášení Google (webový panel > karta Claude) a vraťte se sem pro získání fotky účtu.</string>
+    <string name="fp_sem_google">Přihlášení Google na tomto televizoru zatím není nastavené.\n\nDva způsoby, jak dát fotku na tlačítko profilu:\n• Webový panel › Nastavení › TV a filmy › Profily televize: vyberte libovolný obrázek z telefonu.\n• Nastavte přihlášení Google (webový panel › Nastavení › Vzdálený přístup › Přihlášení účtem Google) a vraťte se sem pro získání fotky účtu.</string>
     <!-- Player sem NextLib (15/11/2026): ideias 2 a 8 -->
     <string name="vod_capitulo_n">Kapitola %1$d</string>
     <string name="vod_capitulos_titulo">Kapitoly</string>

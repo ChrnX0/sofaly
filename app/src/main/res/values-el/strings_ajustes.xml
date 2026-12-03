@@ -44,7 +44,7 @@
     <string name="cfg2_apps_visita_sub">αυτές εξαφανίζονται όσο είναι ενεργή η λειτουργία επισκέπτη</string>
     <string name="cfg2_some_visita">κρυφή για επισκέπτες</string>
     <string name="cfg2_fica_visita">μένει</string>
-    <string name="cfg2_casa_det">Φώτα, πρίζες και σκηνές από Google Home ή Home Assistant</string>
+    <string name="cfg2_casa_det">Φώτα, πρίζες και σκηνές από το Home Assistant</string>
     <string name="oc_titulo">Κρυφές εφαρμογές</string>
     <string name="oc_subtitulo">οι κρυφές πρώτες</string>
     <string name="oc_nenhum">Καμία κρυφή εφαρμογή</string>
@@ -99,13 +99,13 @@
     <string name="vq_texto">Σαρώστε τον με το κινητό για να τον κρατήσετε ή να τον στείλετε σε κάποιον με Sofaly.</string>
     <string name="vq_fechar">Κλείσιμο</string>
     <string name="pl_titulo">Πακέτα</string>
-    <string name="pl_texto">Όλα είναι δωρεάν όσο οι πωλήσεις δεν έχουν ανοίξει. Αργότερα, τα Pro και Ultra αγοράζονται στο κινητό.</string>
+    <string name="pl_texto">Προς το παρόν όλα είναι δωρεάν.</string>
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Αρχική οθόνη, προφύλαξη οθόνης\n• Ξυπνητήρι, εύκολη οθόνη\n• Πρόγραμμα αναπαραγωγής και ραδιόφωνα\n• 1 λίστα IPTV\n• 3 θέματα και δική σας φωτογραφία</string>
     <string name="pl_pro_itens">• Όλα του Basic\n• Πολλές λίστες IPTV, εγγραφή\n• Πλήρης πίνακας web\n• Claude, ρουτίνες, Home Assistant\n• Όλα τα θέματα, αντίγραφο στο cloud</string>
-    <string name="pl_ultra_itens">• Όλα του Pro\n• Καλύτερος καιρός (3 μοντέλα)\n• Πλούσιες σελίδες ταινιών\n• Αυτόματοι υπότιτλοι\n• Ως 3 τηλεοράσεις</string>
+    <string name="pl_ultra_itens">• Όλα του Pro\n• Καλύτερος καιρός (3 μοντέλα)\n• Φροντίδα από μακριά\n• Αυτόματοι υπότιτλοι\n• Ως 3 τηλεοράσεις</string>
     <string name="pl_qr">Σαρώστε με το κινητό για τιμές και αγορά.</string>
     <string name="pl_assinar">Συνδρομή</string>
     <string name="pl_assinar_preco">Συνδρομή · %1$s</string>
@@ -116,4 +116,6 @@
     <string name="cfg_sec_tema">Θέμα και φόντο</string>
     <string name="cfg_sec_leitura">Ανάγνωση</string>
     <string name="cfg_sec_inicio">Αρχική οθόνη</string>
+    <string name="cl_calibrar">Βαθμονόμηση εικόνας</string>
+    <string name="cl_calibrar_det">Μοτίβα δοκιμής: γκρι, σχεδόν μαύρο και σχεδόν λευκό, άκρες, χρώματα και γραμμές</string>
 </resources>

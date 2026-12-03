@@ -57,4 +57,28 @@ class NomeNoTest {
         assertEquals("pc-do-paulo", NomeNo.semPrefixo("pc-do-paulo"))
         assertNull(NomeNo.prefixoDe("pc"))
     }
+
+    /**
+     * O nome que a TV manda ao Tailscale fica gravado e não muda sozinho (03/12/2026): o conector MCP do claude.ai aponta
+     * para https://onetv-sala-de-estar.<rede>.ts.net/mcp, e o tsnet RENOMEIA o nó se o Hostname mudar. Nem renomear a TV
+     * nas configurações, nem um reset com o nome de fábrica, nem o prefixo novo podem trocar o nome de uma TV que já entrou.
+     */
+    @Test fun nomeDoNoFicaOMesmo() {
+        // TV nova (nunca entrou): nasce sofaly-<nome>.
+        assertEquals("sofaly-sala", NomeNo.hostnamePara(null, null, "Sala", NomeNo.PREFIXO))
+        // O gravado manda, mesmo com o aparelho renomeado ou o prefixo novo.
+        assertEquals("onetv-sala-de-estar", NomeNo.hostnamePara("onetv-sala-de-estar", "onetv-sala-de-estar.tail65f02d.ts.net", "Sala", NomeNo.PREFIXO))
+        assertEquals("onetv-sala-de-estar", NomeNo.hostnamePara("onetv-sala-de-estar", null, "Chromecast", NomeNo.PREFIXO))
+        // TV que vem de uma versão sem o nome gravado: o que ela já mandava (prefixo salvo + nome do aparelho).
+        assertEquals("onetv-sala-de-estar", NomeNo.hostnamePara(null, "onetv-sala-de-estar.tail65f02d.ts.net", "Sala de Estar", NomeNo.PREFIXO_ANTIGO))
+        assertEquals("onetv-sala-de-estar", NomeNo.hostnamePara(null, null, "Sala de Estar", NomeNo.PREFIXO_ANTIGO))
+        // Nome repetido na conta: o Tailscale deu "-1" ao endereço, mas o nome mandado continua o mesmo.
+        assertEquals("onetv-sala", NomeNo.hostnamePara(null, "onetv-sala-1.tail1.ts.net", "Sala", NomeNo.PREFIXO_ANTIGO))
+        // Aparelho renomeado (ou reset com o nome de fábrica) antes de o nome ficar gravado: vale o endereço que ela tem.
+        assertEquals("onetv-sala-de-estar", NomeNo.hostnamePara(null, "onetv-sala-de-estar.tail65f02d.ts.net", "Chromecast", NomeNo.PREFIXO_ANTIGO))
+        assertEquals("onetv-sala-de-estar", NomeNo.hostnamePara(null, "ONETV-SALA-DE-ESTAR.tail65f02d.ts.net", "Sala", NomeNo.PREFIXO))
+        // Gravado estragado não vira nome: volta à regra.
+        assertEquals("sofaly-sala", NomeNo.hostnamePara("Sala de Estar!", null, "Sala", NomeNo.PREFIXO))
+        assertEquals("sofaly-sala", NomeNo.hostnamePara("-x-", "lixo", "Sala", NomeNo.PREFIXO))
+    }
 }

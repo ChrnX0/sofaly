@@ -120,13 +120,14 @@
     <string name="cl_protetor">Skärmsläckare</string>
     <string name="cl_protetor_det">Inaktiv tid innan skärmsläckaren startar</string>
     <string name="cl_desligar">Stäng av vid inaktivitet</string>
-    <string name="cl_desligar_det">En video som spelas räknas som användning; varnar 60 s innan</string>
-    <string name="cl_visita_det">Döljer profilen, kalendern och apparna som är markerade nedan</string>
+    <string name="cl_desligar_det">Ljud som spelas i valfri app räknas som användning (upp till 3 h utan knapptryck); varnar 60 s innan</string>
+    <string name="cl_visita_det">Döljer profilen, kalendern och apparna du väljer</string>
     <string name="cl_apps_visita">Appar dolda i gästläge</string>
     <string name="cl_carregando_apps">Laddar appar…</string>
     <string name="cl_vpn_nao_fixa">launchern fäster ingen VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, alltid på</string>
     <string name="cl_vpn_precisa_dono">kräver att startprogrammet är TV:ns ägare (Device Owner)</string>
+    <string name="cl_vpn_nenhuma_instalada">installera en VPN-app som kan vara alltid på (t.ex. WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s vägrade vara alltid på</string>
     <string name="cl_painel_navegador">Webbläsarpanel</string>
     <string name="cl_painel_defina">ange en PIN-kod nedan för att slå på den</string>
@@ -143,7 +144,7 @@
     <string name="cl_pin_atual">Nuvarande PIN-kod</string>
     <string name="cl_entrar_celular">Logga in från telefonen</string>
     <string name="cl_entrar_celular_det">Visar en QR-kod: telefonen skannar den och öppnar panelen utan PIN-koden</string>
-    <string name="cl_ligue_painel">slå på panelen först (raden Panel ovan)</string>
+    <string name="cl_ligue_painel">slå på Webbläsarpanel först (Inställningar › Fjärråtkomst)</string>
     <string name="cl_pin_painel">Panelens PIN-kod</string>
     <string name="cl_ultimos">Senaste åtkomst</string>
     <string name="cl_nenhum_ainda">ingen än</string>
@@ -167,7 +168,7 @@
     <string name="cl_escondido">dold på tv:n</string>
     <string name="cl_limpeza">Rensning av förinstallerade appar</string>
     <string name="cl_nenhum_liberado">Inga appar rensade än</string>
-    <string name="cl_nenhum_liberado_det">Bara appar som testats en och en på den här tv:n visas (se Debloat.kt)</string>
+    <string name="cl_nenhum_liberado_det">Bara appar som testats en och en på den här tv:n visas</string>
     <string name="cl_ocultar_perde">att dölja den stänger av: %1$s</string>
     <string name="cl_nao_mudou">kunde inte ändra det (ingen Device Owner och inget kopplat inbyggt skal?)</string>
     <string name="cl_sugestoes">Förslag för den här tv:n</string>
@@ -199,7 +200,7 @@
     <string name="cl_gravando">sparar…</string>
     <string name="cl_pin_definido">PIN-kod angiven</string>
     <string name="cl_cep">CEP – brasilianskt postnummer (8 siffror)</string>
-    <string name="cl_numero_casa">Husnummer (valfritt)</string>
+    <string name="cl_numero_casa">Husnummer (valfritt, ändrar inte prognosen)</string>
     <string name="cl_ligado">på</string>
     <string name="cl_desligado">av</string>
     <string name="cl_db_talkback_perde">skärmläsaren för blinda</string>
@@ -247,4 +248,11 @@
     <string name="cl_vd_sem_resposta">inget svar</string>
     <string name="cl_vd_pronto">klart: launchern är nu enhetens ägare</string>
     <string name="cl_vd_google_voltando">" (Google håller fortfarande på att komma tillbaka; självreparationen blir klar inom 10 min)"</string>
+    <string name="cl_sono_titulo">Ljud för sömn</string>
+    <string name="cl_sono_det">Spelas medan sovtimern går, tills tv:n stängs av</string>
+    <string name="cl_sono_branco">Vitt brus</string>
+    <string name="cl_sono_rosa">Rosa brus</string>
+    <string name="cl_sono_marrom">Brunt brus</string>
+    <string name="fb_confirmar_apps">Tryck på OK igen för att visa %1$d appar igen. Sofaly förblir startskärm.</string>
+    <string name="fb_confirmar_dns">Tryck på OK igen för att återställa DNS. Sofaly förblir startskärm.</string>
 </resources>

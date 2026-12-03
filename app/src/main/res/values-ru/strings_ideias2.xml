@@ -25,7 +25,7 @@
     <string name="dormir_voltar_padrao">Сбросить этот день к умолчанию</string>
     <string name="extras_VER_TELA">Разрешить Claude видеть экран (MCP ver_tela; ТВ показывает оповещение)</string>
     <string name="casa_titulo">Дом</string>
-    <string name="casa_sem_config">Настройте Home Assistant в панели на телефоне: вкладка «Дополнительно», карточка «Дом».</string>
+    <string name="casa_sem_config">Настройте Home Assistant в панели на телефоне: Настройки › Дом и автоматизация, карточка Дом (Home Assistant).</string>
     <string name="casa_carregando">Загрузка устройств…</string>
     <string name="casa_vazio">В Home Assistant нет света, розеток или сцен.</string>
     <string name="casa_google_home">Google Home</string>

@@ -4,6 +4,9 @@
     <string name="cl_pg_agora">ตอนนี้และเคล็ดลับ</string>
     <string name="cl_pg_horas">ชั่วโมงและวันถัดไป</string>
     <string name="cl_pg_detalhes">รายละเอียด อากาศ ดวงอาทิตย์ และดวงจันทร์</string>
+    <string name="cl_pg_detalhes_ar_sol">รายละเอียด อากาศ และดวงอาทิตย์</string>
+    <string name="cl_pg_detalhes_sol_lua">รายละเอียด ดวงอาทิตย์ และดวงจันทร์</string>
+    <string name="cl_pg_detalhes_sol">รายละเอียดและดวงอาทิตย์</string>
     <string name="cl_hora">%1$d:00</string>
     <string name="cl_f_parar">ฝนกำลังตก น่าจะหยุดราว %1$s</string>
     <string name="cl_f_segue">ฝนกำลังตก และน่าจะตกต่อไปอีกหลายชั่วโมง</string>

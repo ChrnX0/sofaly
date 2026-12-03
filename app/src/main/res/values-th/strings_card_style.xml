@@ -6,8 +6,6 @@
     <string name="ft_abrir_det">แบบอักษร นาฬิกา สีไฮไลต์ และมุม แบบสด</string>
     <string name="cs_destaque">สีไฮไลต์</string>
     <string name="cs_cantos">มุม</string>
-    <string name="cs_brilho">แสงเรืองเมื่อเลือก</string>
-    <string name="cs_tamanho">ขนาดกากบาท</string>
     <string name="cs_ceu">ฟ้า</string>
     <string name="cs_lilas">ม่วงอ่อน</string>
     <string name="cs_retos">เหลี่ยม</string>
@@ -15,8 +13,6 @@
     <string name="cs_sem">ปิด</string>
     <string name="cs_suave">อ่อน</string>
     <string name="cs_forte">เข้ม</string>
-    <string name="cs_menor">เล็กลง</string>
-    <string name="cs_maior">ใหญ่ขึ้น</string>
     <string name="bg_tintura">สีทับพื้นหลัง</string>
     <string name="bg_cor">สีพื้นหลัง</string>
     <string name="bg_desfoque">เบลอพื้นหลัง</string>

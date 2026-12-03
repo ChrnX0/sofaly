@@ -120,13 +120,14 @@
     <string name="cl_protetor">Ekran koruyucu</string>
     <string name="cl_protetor_det">Ekran koruyucu başlamadan önceki boşta kalma süresi</string>
     <string name="cl_desligar">Boştayken kapat</string>
-    <string name="cl_desligar_det">Oynatılan video kullanım sayılır; 60 sn önce uyarır</string>
-    <string name="cl_visita_det">Profili, takvimi ve aşağıda işaretli uygulamaları gizler</string>
+    <string name="cl_desligar_det">Herhangi bir uygulamada çalan ses kullanım sayılır (tuşa basılmadan en fazla 3 sa); 60 sn önce uyarır</string>
+    <string name="cl_visita_det">Profili, takvimi ve seçtiğiniz uygulamaları gizler</string>
     <string name="cl_apps_visita">Misafir modunda gizlenen uygulamalar</string>
     <string name="cl_carregando_apps">Uygulamalar yükleniyor…</string>
     <string name="cl_vpn_nao_fixa">launcher VPN sabitlemiyor</string>
     <string name="cl_vpn_sempre_ativa">%1$s, her zaman açık</string>
     <string name="cl_vpn_precisa_dono">başlatıcının TV\'nin sahibi olması gerekir (Device Owner)</string>
+    <string name="cl_vpn_nenhuma_instalada">her zaman açık kalabilen bir VPN uygulaması yükleyin (ör. WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s her zaman açık kalmayı reddetti</string>
     <string name="cl_painel_navegador">Tarayıcı paneli</string>
     <string name="cl_painel_defina">açmak için aşağıda bir PIN belirleyin</string>
@@ -143,7 +144,7 @@
     <string name="cl_pin_atual">Mevcut PIN</string>
     <string name="cl_entrar_celular">Telefondan oturum aç</string>
     <string name="cl_entrar_celular_det">QR kod gösterir: telefonunuz tarar ve paneli PIN’siz açar</string>
-    <string name="cl_ligue_painel">önce paneli açın (yukarıdaki Panel satırı)</string>
+    <string name="cl_ligue_painel">önce Tarayıcı panelini açın (Ayarlar › Uzaktan erişim)</string>
     <string name="cl_pin_painel">Panel PIN’i</string>
     <string name="cl_ultimos">Son erişimler</string>
     <string name="cl_nenhum_ainda">henüz yok</string>
@@ -167,7 +168,7 @@
     <string name="cl_escondido">TV’de gizli</string>
     <string name="cl_limpeza">Önceden yüklü uygulama temizliği</string>
     <string name="cl_nenhum_liberado">Henüz temizlenen uygulama yok</string>
-    <string name="cl_nenhum_liberado_det">Yalnızca bu TV’de tek tek test edilen uygulamalar görünür (bkz. Debloat.kt)</string>
+    <string name="cl_nenhum_liberado_det">Yalnızca bu TV’de tek tek test edilen uygulamalar görünür</string>
     <string name="cl_ocultar_perde">gizlemek şunu kapatır: %1$s</string>
     <string name="cl_nao_mudou">değiştirilemedi (Device Owner ve eşleşmiş yerleşik kabuk yok mu?)</string>
     <string name="cl_sugestoes">Bu TV için öneriler</string>
@@ -199,7 +200,7 @@
     <string name="cl_gravando">kaydediliyor…</string>
     <string name="cl_pin_definido">PIN belirlendi</string>
     <string name="cl_cep">CEP – Brezilya posta kodu (8 basamak)</string>
-    <string name="cl_numero_casa">Bina numarası (isteğe bağlı)</string>
+    <string name="cl_numero_casa">Bina numarası (isteğe bağlı, tahmini değiştirmez)</string>
     <string name="cl_ligado">açık</string>
     <string name="cl_desligado">kapalı</string>
     <string name="cl_db_talkback_perde">görme engelliler için ekran okuyucu</string>
@@ -247,4 +248,11 @@
     <string name="cl_vd_sem_resposta">yanıt yok</string>
     <string name="cl_vd_pronto">tamam: launcher artık cihaz sahibi</string>
     <string name="cl_vd_google_voltando">" (Google hâlâ geri geliyor; kendini onarma 10 dk içinde biter)"</string>
+    <string name="cl_sono_titulo">Uyku sesi</string>
+    <string name="cl_sono_det">Uyku zamanlayıcısı çalışırken TV kapanana kadar çalar</string>
+    <string name="cl_sono_branco">Beyaz gürültü</string>
+    <string name="cl_sono_rosa">Pembe gürültü</string>
+    <string name="cl_sono_marrom">Kahverengi gürültü</string>
+    <string name="fb_confirmar_apps">%1$d uygulamayı yeniden göstermek için OK’a tekrar basın. Sofaly ana ekran olarak kalır.</string>
+    <string name="fb_confirmar_dns">DNS’i geri almak için OK’a tekrar basın. Sofaly ana ekran olarak kalır.</string>
 </resources>

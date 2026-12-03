@@ -41,6 +41,13 @@ object CastAgora {
     /** Resposta ao painel: {"titulo": "..."} ou {} se nada toca que dê para transmitir. */
     fun consulta(): String = JSONObject().apply { atual()?.let { put("titulo", it.titulo) } }.toString()
 
+    @Volatile private var situacao = ""
+
+    /** Resposta ao painel: o que o :player sabe da transmissão (a do "que toca agora" mora aqui, não no processo principal). */
+    fun estado(): String = JSONObject().put("transmitindo", CastToTv.transmitindo)
+        .put("destino", CastToTv.destino?.takeIf { CastToTv.transmitindo }?.name ?: JSONObject.NULL)
+        .put("situacao", situacao).toString()
+
     fun enviar(ctx: Context, d: CastDevice): String {
         val c = atual() ?: return JSONObject().put("erro", "nada").toString()
         val aviso = { t: String -> AvisoTv.rapido(ctx, c.titulo, t, 6) }
@@ -48,7 +55,14 @@ object CastAgora {
         aviso(ctx.getString(R.string.cast_enviando, d.name))
         c.silenciar()
         var tocou = false
+        situacao = "enviando"
         CastToTv.enviar(ctx, d, c.job) { st, identidadeMudou ->
+            situacao = when {
+                st is CastSession.State.Playing -> "tocando"
+                st is CastSession.State.Failed -> if (identidadeMudou) "identidade" else "falhou"
+                st == CastSession.State.Ended || st == CastSession.State.Finished -> "acabou"
+                else -> situacao
+            }
             when {
                 st is CastSession.State.Playing && !tocou -> { tocou = true; aviso(ctx.getString(R.string.cast_tocando, d.name)) }
                 st == CastSession.State.Ended || st == CastSession.State.Finished -> { c.voltar(); aviso(ctx.getString(R.string.cast_parou)) }
@@ -59,7 +73,7 @@ object CastAgora {
     }
 
     fun parar(ctx: Context): String {
-        CastToTv.parar()
+        CastToTv.parar(); situacao = ""
         enviado?.voltar?.invoke(); enviado = null
         return JSONObject().put("ok", true).toString()
     }

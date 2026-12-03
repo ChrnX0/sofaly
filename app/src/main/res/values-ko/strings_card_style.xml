@@ -6,8 +6,6 @@
     <string name="ft_abrir_det">글꼴, 시계, 강조 색, 모서리를 실시간으로</string>
     <string name="cs_destaque">강조 색</string>
     <string name="cs_cantos">모서리</string>
-    <string name="cs_brilho">포커스 빛</string>
-    <string name="cs_tamanho">십자 크기</string>
     <string name="cs_ceu">하늘</string>
     <string name="cs_lilas">라일락</string>
     <string name="cs_retos">각진</string>
@@ -15,8 +13,6 @@
     <string name="cs_sem">끔</string>
     <string name="cs_suave">은은하게</string>
     <string name="cs_forte">강하게</string>
-    <string name="cs_menor">작게</string>
-    <string name="cs_maior">크게</string>
     <string name="bg_tintura">배경 위 색</string>
     <string name="bg_cor">배경 색</string>
     <string name="bg_desfoque">배경 흐림</string>

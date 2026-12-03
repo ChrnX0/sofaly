@@ -1217,9 +1217,62 @@ function desenharNoturno(r) {
     const q = document.createElement('span');
     q.className = 'quando';
     q.textContent = `${diaDaCopiaNoturna(c.nome)} · ${Math.max(1, Math.round(c.tamanho / 1024))} KB`;
-    linha.append(q, ' ', c.nome);
+    // Achado 24 (03/12/2026): as cópias da TV só eram listadas. Baixar e restaurar pedem o PIN de novo (levam os
+    // segredos da casa); restaurar é o mesmo caminho do Google Drive, com a senha do backup noturno.
+    const baixarBtn = document.createElement('button');
+    baixarBtn.type = 'button'; baixarBtn.className = 'link'; baixarBtn.textContent = 'baixar';
+    baixarBtn.addEventListener('click', () => baixarCopiaNoturna(c));
+    const voltar = document.createElement('button');
+    voltar.type = 'button'; voltar.className = 'link'; voltar.textContent = 'restaurar';
+    voltar.addEventListener('click', () => restaurarCopiaNoturna(c));
+    linha.append(q, ' ', c.nome, ' ', baixarBtn, ' · ', voltar);
     lista.appendChild(linha);
   }
+  $('senhaNoturnoRestaurar').hidden = !r.copias.length;
+}
+
+/** Baixa uma cópia trancada guardada na TV (GET; o confirmar pede o PIN de novo quando a TV responde precisaPin). */
+async function baixarCopiaNoturna(c) {
+  const status = $('statusNoturno');
+  mostrar(status, '');
+  const r = await confirmar('Baixar esta cópia?',
+    'A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.',
+    'Baixar', async () => {
+      let resp;
+      try {
+        resp = await fetch(`/api/backup/noturno/copia?nome=${encodeURIComponent(c.nome)}`, { credentials: 'same-origin', cache: 'no-store' });
+      } catch (e) { throw new Error('Não consegui falar com a TV.'); }
+      if (!resp.ok) {
+        const d = await resp.json().catch(() => ({}));
+        if (resp.status === 403 && d.precisaPin) throw new PrecisaPin(d.erro);
+        if (resp.status === 401) { mostrarEntrar('Sessão expirada: entre de novo.'); throw new Error('Sessão expirada.'); }
+        throw new Error(erroAmigavel(resp.status, d.erro));
+      }
+      const url = URL.createObjectURL(await resp.blob());
+      const a = document.createElement('a');
+      a.href = url; a.download = c.nome;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      return { ok: true };
+    }, false);
+  if (r) mostrar(status, 'Baixado. Guarde o arquivo e a senha em lugares diferentes.');
+}
+
+/** Restaura uma cópia guardada na TV: senha do backup noturno + PIN de novo, como "Restaurar do Google Drive". */
+async function restaurarCopiaNoturna(c) {
+  const status = $('statusNoturno');
+  const campo = $('senhaNoturnoRestaurar');
+  const senha = campo.value;
+  if (senha.length < 8) { mostrar(status, 'Digite a senha do backup noturno (8 ou mais caracteres).'); campo.focus(); return; }
+  const emUso = await tvEmUso();
+  const ok = await confirmar('Restaurar uma cópia desta TV?',
+    `Substitui as configurações do launcher pelas da cópia de ${diaDaCopiaNoturna(c.nome)} e reinicia o launcher na TV (a tela pisca).` +
+    (emUso ? ` Atenção: a TV está em uso agora (${emUso}).` : ''),
+    'Restaurar', () => chamar('POST', '/api/backup/noturno/restaurar', { nome: c.nome, senha }));
+  if (!ok) return;
+  campo.value = '';
+  mostrar(status, `Restaurado (${ok.chaves} configurações). O launcher está reiniciando…`);
+  esperarVoltar(status);
 }
 
 async function carregarNoturno() {
@@ -2264,7 +2317,7 @@ async function carregarTv() {
     if (r.existe === false) return;
     if (!r.contas.length) {
       const p = document.createElement('p'); p.className = 'aviso';
-      p.textContent = 'Nenhuma conta ainda. Sem conta, o disco "TV ao vivo" não aparece na HOME.';
+      p.textContent = 'Nenhuma conta ainda. Sem conta, o cartão "TV" não aparece na tela inicial.';
       lista.appendChild(p);
     }
     for (const c of r.contas) {

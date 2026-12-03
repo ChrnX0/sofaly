@@ -3,6 +3,7 @@
 <resources>
     <string name="uso_titulo">सेटिंग्स मेन्यू</string>
     <string name="uso_det">ज़रूरी तकनीकी टैब (घर और ऑटोमेशन, रिमोट एक्सेस, उन्नत) छिपाता है। कुछ भी बंद नहीं होता।</string>
+    <string name="uso_det_cuida">“किसी अपने के लिए” तकनीकी टैब (घर और ऑटोमेशन, रिमोट एक्सेस, उन्नत) छिपाता है। कुछ भी बंद नहीं होता।</string>
     <string name="uso_simples">ज़रूरी</string>
     <string name="uso_completo">पूरा</string>
     <string name="uso_cuida">किसी अपने के लिए</string>
@@ -11,7 +12,7 @@
     <string name="uso_completo_det">सब कुछ: फ़ोन से नियंत्रण, घर के उपकरण, नेटवर्क ड्राइव और उन्नत विकल्प।</string>
     <string name="uso_cuidar_longe">दूर से देखभाल</string>
     <string name="uso_cuidar_longe_det">जब तक वहाँ रहने वाले टीवी पर सहमति न दें, बंद रहेगा।</string>
-    <string name="uso_cartoes">होम स्क्रीन पर बड़े कार्ड</string>
-    <string name="uso_cartoes_det">कुछ बड़े ऐप, नाम बोलकर सुनाया जाता है और \"मदद माँगें\" बटन। बंद करने पर PIN माँगा जाता है।</string>
+    <string name="uso_cartoes">होम स्क्रीन की जगह बड़े कार्ड</string>
+    <string name="uso_cartoes_det">कुछ बड़े ऐप, नाम बोलकर सुनाए जाते हैं और \"मदद माँगें\" बटन (परिवार का फ़ोन सेट होने के बाद)। बंद करने पर PIN माँगा जाता है।</string>
     <string name="uso_trocar_det">अभी: %1$s।</string>
 </resources>

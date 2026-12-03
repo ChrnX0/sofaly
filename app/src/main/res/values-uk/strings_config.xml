@@ -120,13 +120,14 @@
     <string name="cl_protetor">Заставка</string>
     <string name="cl_protetor_det">Час простою до запуску заставки</string>
     <string name="cl_desligar">Вимикати під час простою</string>
-    <string name="cl_desligar_det">Відео, що відтворюється, вважається використанням; попереджає за 60 с</string>
-    <string name="cl_visita_det">Приховує профіль, календар і застосунки, позначені нижче</string>
+    <string name="cl_desligar_det">Звук у будь-якому застосунку вважається використанням (до 3 год без натискання клавіш); попереджає за 60 с</string>
+    <string name="cl_visita_det">Приховує профіль, календар і застосунки, які ви оберете</string>
     <string name="cl_apps_visita">Застосунки, приховані в гостьовому режимі</string>
     <string name="cl_carregando_apps">Завантаження застосунків…</string>
     <string name="cl_vpn_nao_fixa">лаунчер не закріплює VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, завжди увімкнена</string>
     <string name="cl_vpn_precisa_dono">потрібен лаунчер як власник телевізора (Device Owner)</string>
+    <string name="cl_vpn_nenhuma_instalada">установіть VPN-застосунок, який може бути завжди ввімкнений (наприклад, WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s відмовилася працювати постійно</string>
     <string name="cl_painel_navegador">Панель у браузері</string>
     <string name="cl_painel_defina">задайте PIN нижче, щоб увімкнути</string>
@@ -143,7 +144,7 @@
     <string name="cl_pin_atual">Поточний PIN</string>
     <string name="cl_entrar_celular">Увійти з телефона</string>
     <string name="cl_entrar_celular_det">Показує QR-код: телефон сканує його й відкриває панель без PIN</string>
-    <string name="cl_ligue_painel">спершу ввімкніть панель (рядок Панель, вище)</string>
+    <string name="cl_ligue_painel">спершу ввімкніть «Панель у браузері» (Налаштування › Віддалений доступ)</string>
     <string name="cl_pin_painel">PIN панелі</string>
     <string name="cl_ultimos">Нещодавні входи</string>
     <string name="cl_nenhum_ainda">поки немає</string>
@@ -167,7 +168,7 @@
     <string name="cl_escondido">прихований на телевізорі</string>
     <string name="cl_limpeza">Очищення попередньо встановлених застосунків</string>
     <string name="cl_nenhum_liberado">Ще жодного застосунку не очищено</string>
-    <string name="cl_nenhum_liberado_det">З\'являються лише застосунки, перевірені по одному на цьому телевізорі (див. Debloat.kt)</string>
+    <string name="cl_nenhum_liberado_det">З\'являються лише застосунки, перевірені по одному на цьому телевізорі</string>
     <string name="cl_ocultar_perde">приховування вимикає: %1$s</string>
     <string name="cl_nao_mudou">не вдалося змінити (немає Device Owner і сполученої власної оболонки?)</string>
     <string name="cl_sugestoes">Пропозиції для цього телевізора</string>
@@ -199,7 +200,7 @@
     <string name="cl_gravando">збереження…</string>
     <string name="cl_pin_definido">PIN задано</string>
     <string name="cl_cep">CEP – бразильський поштовий індекс (8 цифр)</string>
-    <string name="cl_numero_casa">Номер будинку (необов\'язково)</string>
+    <string name="cl_numero_casa">Номер будинку (необов\'язково, не змінює прогноз)</string>
     <string name="cl_ligado">увімк.</string>
     <string name="cl_desligado">вимк.</string>
     <string name="cl_db_talkback_perde">програма зчитування з екрана для незрячих</string>
@@ -247,4 +248,11 @@
     <string name="cl_vd_sem_resposta">немає відповіді</string>
     <string name="cl_vd_pronto">готово: лаунчер тепер власник пристрою</string>
     <string name="cl_vd_google_voltando">" (Google ще повертається; самовідновлення завершиться за 10 хв)"</string>
+    <string name="cl_sono_titulo">Звук для сну</string>
+    <string name="cl_sono_det">Грає, поки працює таймер сну, до вимкнення телевізора</string>
+    <string name="cl_sono_branco">Білий шум</string>
+    <string name="cl_sono_rosa">Рожевий шум</string>
+    <string name="cl_sono_marrom">Коричневий шум</string>
+    <string name="fb_confirmar_apps">Натисніть OK ще раз, щоб знову показати %1$d застосунків. Sofaly лишається головним екраном.</string>
+    <string name="fb_confirmar_dns">Натисніть OK ще раз, щоб повернути DNS. Sofaly лишається головним екраном.</string>
 </resources>

@@ -37,6 +37,7 @@ import br.paulo.tvlauncher.settings.Tema
 import br.paulo.tvlauncher.weather.IconeEclipse
 import br.paulo.tvlauncher.MainActivity.Companion.ALTURA_TOPO
 import br.paulo.tvlauncher.MainActivity.Companion.TOPO_PALCO
+import br.paulo.tvlauncher.listen.TocandoAgoraTv
 
 private const val WRAP = android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 private const val MATCH = android.view.ViewGroup.LayoutParams.MATCH_PARENT
@@ -295,7 +296,7 @@ internal fun MainActivity.montarTela(): View {
         addView(txtTimer)
         setOnClickListener {
             // Ideia 31: OK cancela o timer que acaba primeiro; sem timer, para o cronômetro e mostra quanto marcou.
-            if (Timer.cancelarProximo(this@montarTela)) AvisoTv.rapido(this@montarTela, "Timer", getString(R.string.tm_timer_cancelado), 4)
+            if (Timer.cancelarProximo(this@montarTela)) AvisoTv.rapido(this@montarTela, getString(R.string.tm_titulo_timer), getString(R.string.tm_timer_cancelado), 4)
             else Timer.pararCronometro(this@montarTela)?.let { AvisoTv.rapido(this@montarTela, getString(R.string.tm_crono), getString(R.string.tm_crono_marcou, it), 4) }
             ui.removeCallbacks(tarefaTimer); ui.post(tarefaTimer)
         }

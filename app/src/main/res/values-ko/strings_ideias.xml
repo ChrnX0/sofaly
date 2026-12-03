@@ -9,8 +9,6 @@
     <string name="trava_home_errado">PIN이 틀렸습니다</string>
     <string name="extras_cfg_det">야간 필터 및 취침 시간, 키 테스터, 화면 보정 및 기타 도구</string>
     <string name="extras_titulo">부가 기능</string>
-    <string name="extras_ligado">켜짐</string>
-    <string name="extras_desligado">꺼짐</string>
     <string name="extras_JANELA_OTA">시스템 업데이트는 밤에만(오전 3시~5시)</string>
     <string name="extras_TRAVAR_CRITICOS">런처와 VPN의 ‘강제 종료’와 ‘데이터 삭제’ 차단</string>
     <string name="extras_PIN_HOME">홈 화면 변경 시 PIN 요구</string>

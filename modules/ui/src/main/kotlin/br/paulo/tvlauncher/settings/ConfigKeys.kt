@@ -56,6 +56,17 @@ internal fun ConfigLauncherActivity.mostrarDica(noMenu: Boolean) {
         else Estilo.barraDicas(this, "▲▼" to getString(R.string.cl_dica_escolher), "OK" to getString(R.string.cl_dica_mudar), "◀ " + getString(R.string.cl_tecla_voltar) to getString(R.string.cl_dica_voltar)))
 }
 
+/**
+ * A próxima opção para [dir] DENTRO de [raiz]. O focusSearch do Android olha a janela inteira: com a opção de cima já
+ * rolada para fora da tela (um cartão alto no meio, como o de "Sobre" antes de "Sobre a Sofaly"), a fileira de abas no
+ * alto ficava mais perto e o ▲ escapava para ela, pulando todas as opções de cima (item 592 do checklist, 03/12/2026).
+ * Primeiro o caminho normal; se ele sai de [raiz], a mesma busca limitada a [raiz]. Null = não há opção daquele lado.
+ */
+internal fun ConfigLauncherActivity.proximaDentro(raiz: ViewGroup, foco: View, dir: Int): View? {
+    foco.focusSearch(dir)?.let { if (it.dentroDe(raiz)) return it }
+    return android.view.FocusFinder.getInstance().findNextFocus(raiz, foco, dir)
+}
+
 /** ◀ numa pílula do índice/"Conversa com" que tem outra pílula daquele lado: anda entre elas (não volta ao menu). */
 internal fun ConfigLauncherActivity.irmaNaLinha(foco: View, tecla: Int): Boolean {
     val linha = foco.parent as? WrapRow ?: return false
@@ -79,16 +90,18 @@ internal fun ConfigLauncherActivity.teclaNoPainel(e: KeyEvent): Boolean? {
             if (noMenu) { if (foco === itemBusca) campoBusca?.requestFocus() else entrarNoConteudo(); return true }
             if (noConteudo) {
                 if (foco is android.widget.EditText) focaveis(conteudo).firstOrNull { it !is android.widget.EditText }?.let { it.requestFocus(); return true }
-                val prox = foco.focusSearch(View.FOCUS_DOWN)
-                if (prox == null || !prox.dentroDe(conteudo)) { rolagem.smoothScrollBy(0, dp(240)); return true }
+                val prox = proximaDentro(conteudo, foco, View.FOCUS_DOWN)
+                if (prox == null) { rolagem.smoothScrollBy(0, dp(240)); return true }
+                if (prox !== foco.focusSearch(View.FOCUS_DOWN)) { prox.requestFocus(View.FOCUS_DOWN); return true }
             }
         }
         KeyEvent.KEYCODE_DPAD_UP -> if (noConteudo) {
-            val prox = foco.focusSearch(View.FOCUS_UP)
-            if (prox == null || !prox.dentroDe(conteudo)) {
+            val prox = proximaDentro(conteudo, foco, View.FOCUS_UP)
+            if (prox == null) {
                 if (comAbas) voltarAoMenu() else rolagem.smoothScrollBy(0, -dp(240))
                 return true
             }
+            if (prox !== foco.focusSearch(View.FOCUS_UP)) { prox.requestFocus(View.FOCUS_UP); return true }
         } else if (noMenu) return true   // acima das abas só tem o título
         KeyEvent.KEYCODE_DPAD_RIGHT -> if (noConteudo && foco is LinhaCfg && foco.mudaComSeta(direita = true)) return true
         KeyEvent.KEYCODE_DPAD_LEFT -> if (noConteudo && foco is LinhaCfg) { foco.mudaComSeta(direita = false); return true }

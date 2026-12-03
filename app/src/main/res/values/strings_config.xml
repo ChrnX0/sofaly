@@ -120,13 +120,14 @@
     <string name="cl_protetor">Screensaver</string>
     <string name="cl_protetor_det">Idle time before the screensaver starts</string>
     <string name="cl_desligar">Turn off when idle</string>
-    <string name="cl_desligar_det">A playing video counts as use; warns 60 s before</string>
-    <string name="cl_visita_det">Hides the profile, calendar and the apps checked below</string>
+    <string name="cl_desligar_det">Sound playing in any app counts as use (up to 3 h without a key press); warns 60 s before</string>
+    <string name="cl_visita_det">Hides the profile, calendar and the apps you choose</string>
     <string name="cl_apps_visita">Apps hidden in guest mode</string>
     <string name="cl_carregando_apps">Loading apps…</string>
     <string name="cl_vpn_nao_fixa">the launcher doesn\'t pin a VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, always on</string>
     <string name="cl_vpn_precisa_dono">needs the launcher as the TV\'s owner (Device Owner)</string>
+    <string name="cl_vpn_nenhuma_instalada">install a VPN app that can stay always on (e.g. WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s refused to stay always on</string>
     <string name="cl_painel_navegador">Browser panel</string>
     <string name="cl_painel_defina">set a PIN below to turn it on</string>
@@ -143,7 +144,7 @@
     <string name="cl_pin_atual">Current PIN</string>
     <string name="cl_entrar_celular">Sign in from your phone</string>
     <string name="cl_entrar_celular_det">Shows a QR code: your phone scans it and opens the panel without the PIN</string>
-    <string name="cl_ligue_painel">turn on the panel first (Panel row, above)</string>
+    <string name="cl_ligue_painel">turn on the Browser panel first (Settings › Remote access)</string>
     <string name="cl_pin_painel">Panel PIN</string>
     <string name="cl_ultimos">Recent access</string>
     <string name="cl_nenhum_ainda">none yet</string>
@@ -167,7 +168,7 @@
     <string name="cl_escondido">hidden on the TV</string>
     <string name="cl_limpeza">Preinstalled app cleanup</string>
     <string name="cl_nenhum_liberado">No apps cleared yet</string>
-    <string name="cl_nenhum_liberado_det">Only apps tested one by one on this TV show up (see Debloat.kt)</string>
+    <string name="cl_nenhum_liberado_det">Only apps tested one by one on this TV show up</string>
     <string name="cl_ocultar_perde">hiding it disables: %1$s</string>
     <string name="cl_nao_mudou">couldn\'t change it (no Device Owner and no paired built-in shell?)</string>
     <string name="cl_sugestoes">Suggestions for this TV</string>
@@ -199,7 +200,7 @@
     <string name="cl_gravando">saving…</string>
     <string name="cl_pin_definido">PIN set</string>
     <string name="cl_cep">CEP – Brazilian postal code (8 digits)</string>
-    <string name="cl_numero_casa">House number (optional)</string>
+    <string name="cl_numero_casa">House number (optional, doesn\'t change the forecast)</string>
     <string name="cl_ligado">on</string>
     <string name="cl_desligado">off</string>
     <string name="cl_db_talkback_perde">the screen reader for blind users</string>
@@ -247,4 +248,11 @@
     <string name="cl_vd_sem_resposta">no answer</string>
     <string name="cl_vd_pronto">done: the launcher is now the device owner</string>
     <string name="cl_vd_google_voltando">" (Google is still coming back; self-repair finishes within 10 min)"</string>
+    <string name="cl_sono_titulo">Sleep sound</string>
+    <string name="cl_sono_det">Plays while the sleep timer runs, until the TV turns off</string>
+    <string name="cl_sono_branco">White noise</string>
+    <string name="cl_sono_rosa">Pink noise</string>
+    <string name="cl_sono_marrom">Brown noise</string>
+    <string name="fb_confirmar_apps">Press OK again to show %1$d apps again. Sofaly stays as the home screen.</string>
+    <string name="fb_confirmar_dns">Press OK again to put the DNS back. Sofaly stays as the home screen.</string>
 </resources>

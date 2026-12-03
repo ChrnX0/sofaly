@@ -6,8 +6,6 @@
     <string name="ft_abrir_det">फ़ॉन्ट, घड़ी, हाइलाइट रंग और कोने, लाइव</string>
     <string name="cs_destaque">हाइलाइट रंग</string>
     <string name="cs_cantos">कोने</string>
-    <string name="cs_brilho">फ़ोकस की चमक</string>
-    <string name="cs_tamanho">क्रॉस का आकार</string>
     <string name="cs_ceu">आसमानी</string>
     <string name="cs_lilas">बकाइनी</string>
     <string name="cs_retos">सीधे</string>
@@ -15,8 +13,6 @@
     <string name="cs_sem">बंद</string>
     <string name="cs_suave">हल्की</string>
     <string name="cs_forte">तेज़</string>
-    <string name="cs_menor">छोटा</string>
-    <string name="cs_maior">बड़ा</string>
     <string name="bg_tintura">बैकग्राउंड पर रंग</string>
     <string name="bg_cor">बैकग्राउंड का रंग</string>
     <string name="bg_desfoque">बैकग्राउंड धुंधला</string>

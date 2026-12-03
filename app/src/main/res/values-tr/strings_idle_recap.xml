@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tradução (tr) de values/strings_idle_recap.xml; os nomes seguem iguais. -->
+<resources>
+    <string name="net_photos_dim_title">Boşta kalan ana ekran yalnızca kararır</string>
+    <string name="net_photos_dim_text">“%1$s” ayarı “%2$s” olarak seçili ve bu mod fotoğraf göstermez. Görmek için “%3$s” seçeneğine geçin.</string>
+    <string name="net_photos_dim_switch">“%1$s” seçeneğine geç</string>
+    <string name="net_photos_dim_keep">“%1$s” kalsın</string>
+    <string name="net_photos_dim_kept">Fotoğraflar seçildi. Ana ekran yalnızca karardığı sürece, ekran koruyucu başka bir uygulamanın üzerinde açıldığında görünürler.</string>
+    <string name="energy_watts">TV’nin gücü</string>
+    <string name="energy_watts_det">TV ile Chromecast’in watt değeri, etiketten veya ölçüm prizinden. Haftalık özet saatleri kWh’ye çevirir.</string>
+    <string name="energy_price">Elektrik fiyatı</string>
+    <string name="energy_price_det">kWh başına kuruş, elektrik faturasından (örneğin 300). Maliyeti haftalık özete ekler.</string>
+    <string name="energy_not_set">Ayarlanmadı</string>
+    <string name="energy_range">0 ile %1$d arasında bir sayı yazın (0 siler).</string>
+</resources>

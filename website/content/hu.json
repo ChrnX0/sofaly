@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Meghitt percek a tévé előtt",
-    "description": "A Sofaly kezdőképernyő Google TV-hez és Android TV-hez: minden sorokba rendezve (Nézni, Hallgatni, Játszani, Alkalmazások), nagy betűkkel és reklámok nélkül.",
+    "description": "A Sofaly kezdőképernyő Google TV-hez és Android TV-hez: az alkalmazásaid egyetlen sávban, kategóriánként (Nézni, Hallgatni, Játszani, Alkalmazások), nagy betűkkel és reklámok nélkül.",
     "eyebrow": "Kezdőképernyő Google TV-hez és Android TV-hez",
     "h1": "Meghitt percek a tévé előtt.",
     "lead": "A Sofaly egy rendezett keresztre cseréli a TV kezdőképernyőjét: Nézni, Hallgatni, Játszani és Alkalmazások, nagy betűkkel és reklámok nélkül. Emellett vigyáz az otthonra, felébreszti Önt, és beszél a telefonjával.",
@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Minden, amit a Sofaly tud",
-    "description": "A Sofaly összes funkciója elmagyarázva: a keresztes kezdőképernyő, Nézni, Hallgatni, Játszani, az otthon, az időjárás, a család, a telefon és az adatvédelem.",
+    "description": "A Sofaly összes funkciója elmagyarázva: a kezdőképernyő, Nézni, Hallgatni, Játszani, az otthon, az időjárás, a család, a telefon és az adatvédelem.",
     "h1": "Minden, amit a Sofaly tud",
     "lead": "Ugyanúgy rendezve, mint a TV képernyője: egyszerre egy világ. Minden funkció címkéje megmutatja, melyik csomagtól érhető el.",
     "index": "Világok"
@@ -281,14 +281,14 @@
   },
   "features": {
     "cross": [
-      "A sorok",
-      "Folytatás, Nézni, Hallgatni, Játszani és Alkalmazások, mindegyik a saját sorában, egymás alatt. Minden szem előtt, nagy betűkkel.",
+      "Egyetlen alkalmazássáv",
+      "Az alkalmazásaid egyetlen sávban, felette a kategória (Eszközök, Nézni, Hallgatni, Játszani és Alkalmazások). ◀ ▶ választ alkalmazást, ▲ ▼ kategóriát vált. A képernyő többi része a hátterednek marad, nagy betűkkel.",
       "Ez a kezdőképernyő: a HOME megnyomására jelenik meg."
     ],
     "continue": [
       "Folytatás",
       "Egy hely, ahol visszatérhet ahhoz, amit csinált: az epizódhoz, az állomáshoz, a podcasthoz vagy az utolsó alkalmazáshoz.",
-      "A kezdőképernyő egyik sora."
+      "Alapból ki van kapcsolva: kapcsold be az Eszközök › Finomhangolás alatt."
     ],
     "topbar": [
       "Felső sáv",
@@ -307,7 +307,7 @@
     ],
     "now-playing": [
       "Most szól",
-      "Egy kapszula felül azzal a borítóval és címmel, ami épp szól. Az OK szüneteltet vagy folytat, az OK nyomva tartása megnyitja az alkalmazást.",
+      "A felső sziget mutatja annak borítóját és címét, ami épp szól. Az OK szüneteltet vagy folytat, az OK nyomva tartása megnyitja az alkalmazást.",
       "Kapcsolja be a Kezdőképernyő › További beállítások menüben."
     ],
     "themes": [
@@ -328,17 +328,17 @@
     "card-countdown": [
       "Visszaszámlálás",
       "Hány nap van hátra az Ön által választott dátumig vagy a következő ünnepnapig.",
-      "A képernyő tetején lévő kapszulában. Beállítások › Megjelenés."
+      "A képernyő tetején lévő szigetben. Beállítások › Megjelenés."
     ],
     "card-reminder": [
       "Otthoni emlékeztető",
       "Egy jegyzet, amely a választott napokon visszatér: szelektív hulladék napja, gyógyszer, egy óra.",
-      "A képernyő tetején lévő kapszulában. Beállítások › Megjelenés."
+      "A képernyő tetején lévő szigetben. Beállítások › Megjelenés."
     ],
     "card-status": [
       "Szolgáltatása állapota",
       "A TV ellenőriz egy megadott címet, és megmutatja, működik-e: az otthoni szerver, az üzlet weboldala.",
-      "A képernyő tetején lévő kapszulában. Beállítások › Megjelenés."
+      "A képernyő tetején lévő szigetben. Beállítások › Megjelenés."
     ],
     "card-rates": [
       "Mai árfolyamok",
@@ -432,7 +432,7 @@
     ],
     "games-hub": [
       "Minden játéka egy helyen",
-      "A GeForce NOW, a Steam Link, a Moonlight, a PS Remote Play, a RetroArch és a TV játékai kikerülnek az alkalmazások sorából, és a Játszani részben élnek, Felhő, A PC-ről, Retró és A TV-n csoportokba rendezve.",
+      "A GeForce NOW, a Steam Link, a Moonlight, a PS Remote Play, a RetroArch és a TV játékai kikerülnek az Alkalmazások kategóriából, és a Játszani részben élnek, Felhő, A PC-ről, Retró és A TV-n csoportokba rendezve.",
       "Tartsa nyomva az OK-t egy játékon a csoport módosításához."
     ],
     "pc-games": [
@@ -463,7 +463,7 @@
     "apps-top": [
       "Kedvencei elöl",
       "Az Alkalmazások a 8 leggyakrabban megnyitott alkalmazást mutatja, az „Összes alkalmazás” pedig rácsban hozza a többit.",
-      "Az Alkalmazások sorban."
+      "Az Alkalmazások kategóriában."
     ],
     "apps-organize": [
       "Az Ön módján",
@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Képernyővédő, amelyet érdemes bekapcsolva hagyni",
-      "Üdvözlés, nagy óra, dátum, időjárás és kártyák az értesítésekkel, a következő ébresztővel és az üzenetekkel. A Galéria témában a nap festménye lassan úszik, hogy semmi ne égjen be.",
+      "Egy fotó vagy a saját videóid töltik ki a képernyőt nagy órával, alatta a dátummal, az időjárással és az eső esélyével. Az óra mellett egy kártya mutatja, ami most fontos, mint a kezdőképernyő szigete: a csengőt, a következő ébresztőt, egy emlékeztetőt, a szóló dalt vagy egy születésnapot. A képernyő lassan elsötétül, amíg a TV elalszik.",
       "Képernyő és energia › Képernyővédő."
     ],
     "photos": [
@@ -723,7 +723,7 @@
     "contrast": [
       "Nagy kontraszt",
       "Szöveg 7:1-es kontrasztaránnyal, és minden képernyő olvasható az Android képernyőolvasójával.",
-      "A TV kisegítő beállításait követi."
+      "Beállítások › Kezdőképernyő › Olvasás › Nagy kontraszt."
     ],
     "no-ads": [
       "Semmi reklám",
@@ -780,7 +780,7 @@
     "basic_who": "Annak, aki a kanapén ül",
     "pro_who": "Annak, aki a TV-ről gondoskodik",
     "ultra_who": "Az otthonnak és a családnak",
-    "basic_text": "A soros kezdőképernyő, a lejátszó, a Hallgatni, a Játszani, az ébresztőóra, a képernyővédő és az összes kisegítő funkció.",
+    "basic_text": "A kezdőképernyő, a lejátszó, a Hallgatni, a Játszani, az ébresztőóra, a képernyővédő és az összes kisegítő funkció.",
     "pro_text": "Minden, ami a Basicben, plusz a telefon, az automatizálások, az okosotthon, az üzenetek távolról, a kész kezdőképernyő-kártyák és a teljes testreszabás.",
     "ultra_text": "Minden, ami a Próban, plusz időjárás három modellből, teljes filmoldalak, automatikus feliratok, több otthon és közös nézés.",
     "includes": "Tartalmazza",
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Képernyővédő",
-        "Minden nap egy festmény a The Metből, az óra és a nap időjárása. Egy TV, amelyet érdemes bekapcsolva hagyni.",
+        "Nagy óra, dátum és időjárás egy fotón, és egy kártya arról, ami most fontos. Egy TV, amelyet érdemes bekapcsolva hagyni.",
         [
-          "Jó estét",
-          "A nap festménye · The Met",
-          "Növekvő sarló"
+          "Következő ébresztő",
+          "Ébredés · 6:30",
+          "Holnap"
         ]
       ],
       "player": [

@@ -22,6 +22,7 @@ import br.paulo.tvlauncher.settings.Extras
  */
 object CastToTv {
     @Volatile private var ativa: CastSender? = null
+    @Volatile private var app: Context? = null
     @Volatile var destino: CastDevice? = null
         private set
 
@@ -65,8 +66,12 @@ object CastToTv {
     }.getOrDefault(emptySet())
 
     /** Para a anterior (se houver), conecta e envia. [aoMudar] roda em thread de fundo a cada estado novo. */
-    fun enviar(ctx: Context, d: CastDevice, job: CastSession.Job, aoMudar: (CastSession.State, identidadeMudou: Boolean) -> Unit) {
+    fun enviar(ctx: Context, d: CastDevice, enviado: CastSession.Job, aoMudar: (CastSession.State, identidadeMudou: Boolean) -> Unit) {
         pararEnvio()   // não fecha CastFiles: o arquivo deste envio já foi publicado antes de chamar
+        // Usuário e senha da lista nunca vão ao aparelho de destino (ele grava a URL no log): a TV repassa por um endereço curto.
+        val job = CastFiles.semCredencial(enviado) ?: run { aoMudar(CastSession.State.Failed("SEM_REDE_DA_CASA"), false); return }
+        app = ctx.applicationContext
+        br.paulo.tvlauncher.CastServico.segurar(ctx.applicationContext, d.name)   // o :player congela sem isto e a sessão cai
         val pins = PrefsPins(ctx)
         lateinit var sender: CastSender
         sender = CastSender(job, { onMsg: (CastMessage) -> Unit, onClosed: (String) -> Unit ->
@@ -78,7 +83,7 @@ object CastToTv {
             }
         }, { st ->
             if (ativa === sender) {
-                if (st is CastSession.State.Failed || st == CastSession.State.Ended || st == CastSession.State.Finished) CastFiles.fechar()
+                if (st is CastSession.State.Failed || st == CastSession.State.Ended || st == CastSession.State.Finished) { CastFiles.fechar(); soltarServico() }
                 aoMudar(st, sender.identityChanged)
             }
         })   // a parada pelo menu ou uma transmissão trocada não avisa mais a tela
@@ -87,7 +92,8 @@ object CastToTv {
     }
 
     /** Esquece a transmissão ANTES de parar: o fim que o stop publica (às vezes na hora, nesta thread) não volta à tela como "acabou lá". */
-    fun parar() { pararEnvio(); CastFiles.fechar() }
+    fun parar() { pararEnvio(); CastFiles.fechar(); soltarServico() }
+    private fun soltarServico() { app?.let { br.paulo.tvlauncher.CastServico.soltar(it) } }
     private fun pararEnvio() { val a = ativa; ativa = null; a?.stop() }
     fun pausar() { ativa?.pause() }
     fun continuar() { ativa?.play() }

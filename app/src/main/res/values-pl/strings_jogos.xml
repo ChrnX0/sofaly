@@ -34,7 +34,7 @@
     <string name="jogos_loja_tudo">Proponowane aplikacje są już na tym telewizorze.</string>
     <string name="jogos_loja_explica">Otwiera stronę aplikacji w Sklepie Play. Jeśli Sklep Play mówi, że nie działa na tym telewizorze, to ograniczenie aplikacji.</string>
     <string name="jogos_sem_loja">Sklep Play się nie otworzył.</string>
-    <string name="jogos_pc_sem_mac">Aby obudzić komputer, zapisz jego adres MAC w panelu WWW: Dodatki, Obudź komputer. Komputer musi też mieć włączone Wake-on-LAN i zwykle kabel sieciowy.</string>
+    <string name="jogos_pc_sem_mac">Aby obudzić komputer, zapisz jego adres MAC w panelu WWW: Ustawienia › Dom i automatyzacje, karta Obudź komputer. Komputer musi też mieć włączone Wake-on-LAN i zwykle kabel sieciowy.</string>
     <string name="jogos_pc_sem_app">Aby grać na komputerze, zainstaluj na telewizorze Moonlight lub Steam Link.</string>
     <string name="jogos_pc_qual_app">Która aplikacja gra na komputerze?</string>
     <string name="jogos_pc_acordando">Budzenie komputera… %1$d s</string>

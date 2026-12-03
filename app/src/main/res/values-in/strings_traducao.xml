@@ -37,6 +37,7 @@
     <string name="tm_titulo">Hitung mundur</string>
     <string name="tm_cancelar_atual">Batalkan hitung mundur saat ini</string>
     <string name="tm_timer_cancelado">Timer dibatalkan</string>
+    <string name="tm_titulo_timer">Timer</string>
     <string name="dl_um_minuto">TV mati dalam 1 menit</string>
     <string name="dl_para_nao">Agar tetap menyala: \"Ok Google, buka %1$s\"</string>
     <string name="dl_cancelado">Selesai: TV tidak akan mati sendiri lagi.</string>

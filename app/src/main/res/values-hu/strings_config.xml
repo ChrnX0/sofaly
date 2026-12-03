@@ -120,13 +120,14 @@
     <string name="cl_protetor">Képernyővédő</string>
     <string name="cl_protetor_det">Tétlenségi idő a képernyővédő indulása előtt</string>
     <string name="cl_desligar">Kikapcsolás tétlenség esetén</string>
-    <string name="cl_desligar_det">A lejátszott videó használatnak számít; 60 mp-cel előtte figyelmeztet</string>
-    <string name="cl_visita_det">Elrejti a profilt, a naptárat és a lent bejelölt alkalmazásokat</string>
+    <string name="cl_desligar_det">Bármely alkalmazásban szóló hang használatnak számít (gombnyomás nélkül legfeljebb 3 óráig); 60 mp-cel előtte figyelmeztet</string>
+    <string name="cl_visita_det">Elrejti a profilt, a naptárat és az Ön által kiválasztott alkalmazásokat</string>
     <string name="cl_apps_visita">Vendég módban rejtett alkalmazások</string>
     <string name="cl_carregando_apps">Alkalmazások betöltése…</string>
     <string name="cl_vpn_nao_fixa">a launcher nem rögzít VPN-t</string>
     <string name="cl_vpn_sempre_ativa">%1$s, mindig bekapcsolva</string>
     <string name="cl_vpn_precisa_dono">a launchernek a tévé tulajdonosának kell lennie (Device Owner)</string>
+    <string name="cl_vpn_nenhuma_instalada">telepíts egy mindig bekapcsolva tartható VPN-alkalmazást (pl. WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s nem vállalta a mindig bekapcsolt módot</string>
     <string name="cl_painel_navegador">Böngészőpanel</string>
     <string name="cl_painel_defina">a bekapcsoláshoz állítson be PIN-t lent</string>
@@ -143,7 +144,7 @@
     <string name="cl_pin_atual">Jelenlegi PIN</string>
     <string name="cl_entrar_celular">Bejelentkezés a telefonjáról</string>
     <string name="cl_entrar_celular_det">QR-kódot mutat: a telefon beolvassa, és PIN nélkül nyitja meg a panelt</string>
-    <string name="cl_ligue_painel">előbb kapcsolja be a panelt (fenti Panel sor)</string>
+    <string name="cl_ligue_painel">előbb kapcsolja be a Böngészőpanelt (Beállítások › Távoli hozzáférés)</string>
     <string name="cl_pin_painel">Panel PIN-je</string>
     <string name="cl_ultimos">Legutóbbi hozzáférések</string>
     <string name="cl_nenhum_ainda">még nincs</string>
@@ -167,7 +168,7 @@
     <string name="cl_escondido">rejtett a TV-n</string>
     <string name="cl_limpeza">Előtelepített alkalmazások takarítása</string>
     <string name="cl_nenhum_liberado">Még nincs takarított alkalmazás</string>
-    <string name="cl_nenhum_liberado_det">Csak az ezen a TV-n egyenként tesztelt alkalmazások jelennek meg (lásd Debloat.kt)</string>
+    <string name="cl_nenhum_liberado_det">Csak az ezen a TV-n egyenként tesztelt alkalmazások jelennek meg</string>
     <string name="cl_ocultar_perde">az elrejtése letiltja: %1$s</string>
     <string name="cl_nao_mudou">nem sikerült módosítani (nincs Device Owner és nincs párosított beépített shell?)</string>
     <string name="cl_sugestoes">Javaslatok ehhez a TV-hez</string>
@@ -199,7 +200,7 @@
     <string name="cl_gravando">mentés…</string>
     <string name="cl_pin_definido">PIN beállítva</string>
     <string name="cl_cep">CEP – brazil irányítószám (8 számjegy)</string>
-    <string name="cl_numero_casa">Házszám (nem kötelező)</string>
+    <string name="cl_numero_casa">Házszám (nem kötelező, nem változtatja az előrejelzést)</string>
     <string name="cl_ligado">be</string>
     <string name="cl_desligado">ki</string>
     <string name="cl_db_talkback_perde">a képernyőolvasó vak felhasználóknak</string>
@@ -247,4 +248,11 @@
     <string name="cl_vd_sem_resposta">nincs válasz</string>
     <string name="cl_vd_pronto">kész: a launcher most a device owner</string>
     <string name="cl_vd_google_voltando">" (a Google még visszajön; az önjavítás 10 percen belül befejeződik)"</string>
+    <string name="cl_sono_titulo">Elalvós hang</string>
+    <string name="cl_sono_det">Az alvásidőzítő futása alatt szól, amíg a tévé ki nem kapcsol</string>
+    <string name="cl_sono_branco">Fehér zaj</string>
+    <string name="cl_sono_rosa">Rózsaszín zaj</string>
+    <string name="cl_sono_marrom">Barna zaj</string>
+    <string name="fb_confirmar_apps">Nyomja meg újra az OK-t, hogy %1$d alkalmazás újra megjelenjen. A Sofaly marad a kezdőképernyő.</string>
+    <string name="fb_confirmar_dns">Nyomja meg újra az OK-t, hogy a DNS visszaálljon. A Sofaly marad a kezdőképernyő.</string>
 </resources>

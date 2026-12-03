@@ -21,6 +21,7 @@ import br.paulo.tvlauncher.home.Organizacao
 import br.paulo.tvlauncher.home.PacoteIcones
 import br.paulo.tvlauncher.home.PacoteIconesRegras
 import br.paulo.tvlauncher.home.SonsCruz
+import br.paulo.tvlauncher.home.StripHome
 import br.paulo.tvlauncher.weather.RainChance
 import br.paulo.tvlauncher.weather.AvisoChuva
 import br.paulo.tvlauncher.weather.AvisoOficial
@@ -114,7 +115,8 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
         // Como a opção do descanso: sem o ouvinte de notificações o Android não mostra o Spotify e o YouTube Music, então
         // ligar a legenda liga o ouvinte (caça r29). Desligar não o tira (TocandoAgoraTv.ajustar confere quem ainda usa).
         if (br.paulo.tvlauncher.home.Moldura.tocandoLigado(this) && !br.paulo.tvlauncher.TvNotifications.connected) {
-            val app = applicationContext; br.paulo.tvlauncher.Fundo.rodar { br.paulo.tvlauncher.TocandoAgoraTv.ajustar(app, true) }
+            if (br.paulo.tvlauncher.NotificationConsent.given(this)) { val app = applicationContext; br.paulo.tvlauncher.Fundo.rodar { br.paulo.tvlauncher.listen.TocandoAgoraTv.ajustar(app, true) } }
+            else br.paulo.tvlauncher.NotificationConsent.ask(this)
         }
     }
     c.addView(linhaTocandoTelas, lp())
@@ -126,7 +128,10 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
         LayoutHome.proximoIconesCruz(this)
         linhaIcones.valor(rotuloIcones())
     }
-    c.addView(linhaIcones, lp())
+    // Só onde o desenho escolhido aparece: na pele do vidro escuro (o padrão) os cards nossos vão em traço, escolha do Paulo
+    // (28-29/11/2026), e no Azulejo (Serra) são a peça das Configurações; a linha mudava o valor e a barra ficava igual
+    // (varredura de 03/12/2026). Fica com todos os desenhos, inclusive o Símbolo: o conjunto vale também no painel.
+    if (StripHome.iconStyleApplies(this)) c.addView(linhaIcones, lp())
     // Como os apps aparecem na cruz (18/11/2026): banner de TV, redondo ou solto.
     fun rotuloApps() = getString(when (LayoutHome.iconeAppCruz(this)) {
         LayoutHome.IconeAppCruz.BANNER -> R.string.cruz_app_banner

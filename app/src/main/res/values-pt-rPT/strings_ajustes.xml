@@ -40,7 +40,7 @@
     <string name="cfg2_apps_visita_sub">estes somem enquanto o modo visita está ligado</string>
     <string name="cfg2_some_visita">some na visita</string>
     <string name="cfg2_fica_visita">fica</string>
-    <string name="cfg2_casa_det">Luzes, tomadas e cenas do Google Home ou do Home Assistant</string>
+    <string name="cfg2_casa_det">Luzes, tomadas e cenas do Home Assistant</string>
     <string name="oc_titulo">Apps escondidos</string>
     <string name="oc_subtitulo">os escondidos vêm primeiro</string>
     <string name="oc_nenhum">Nenhum app escondido</string>
@@ -93,13 +93,13 @@
     <string name="vq_texto">Leia com o telemóvel para guardar ou mandar para quem tem a Sofaly.</string>
     <string name="vq_fechar">Fechar</string>
     <string name="pl_titulo">Planos</string>
-    <string name="pl_texto">Tudo é grátis enquanto a venda não abre. Depois, o Pro e o Ultra se compram pelo telemóvel.</string>
+    <string name="pl_texto">Tudo é grátis por enquanto.</string>
     <string name="pl_basico">Básico</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Ecrã inicial, protetor\n• Despertador, ecrã fácil\n• Player e rádios\n• 1 lista de IPTV\n• 3 temas e a sua própria foto</string>
     <string name="pl_pro_itens">• Tudo do Básico\n• Várias listas de IPTV, gravação\n• Painel web completo\n• Claude, rotinas, Home Assistant\n• Todos os temas, backup na nuvem</string>
-    <string name="pl_ultra_itens">• Tudo do Pro\n• Clima melhor (3 modelos)\n• Fichas de filme completas\n• Legenda automática\n• Até 3 TVs</string>
+    <string name="pl_ultra_itens">• Tudo do Pro\n• Clima melhor (3 modelos)\n• Cuidar de longe\n• Legenda automática\n• Até 3 TVs</string>
     <string name="pl_qr">Leia com o telemóvel para ver preços e comprar.</string>
     <string name="pl_assinar">Subscrever</string>
     <string name="pl_assinar_preco">Subscrever · %1$s</string>
@@ -110,4 +110,6 @@
     <string name="cfg_sec_tema">Tema e fundo</string>
     <string name="cfg_sec_leitura">Leitura</string>
     <string name="cfg_sec_inicio">Ecrã inicial</string>
+    <string name="cl_calibrar">Calibração da imagem</string>
+    <string name="cl_calibrar_det">Padrões de teste: cinzento, quase preto e quase branco, limites, cores e linhas</string>
 </resources>

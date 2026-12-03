@@ -44,7 +44,7 @@
     <string name="cfg2_apps_visita_sub">ezek eltűnnek, amíg a vendég mód be van kapcsolva</string>
     <string name="cfg2_some_visita">rejtett a vendégek elől</string>
     <string name="cfg2_fica_visita">marad</string>
-    <string name="cfg2_casa_det">Lámpák, konnektorok és jelenetek a Google Home-ból vagy a Home Assistantből</string>
+    <string name="cfg2_casa_det">Lámpák, konnektorok és jelenetek a Home Assistantből</string>
     <string name="oc_titulo">Rejtett alkalmazások</string>
     <string name="oc_subtitulo">a rejtettek vannak elöl</string>
     <string name="oc_nenhum">Nincsenek rejtett alkalmazások</string>
@@ -99,13 +99,13 @@
     <string name="vq_texto">Olvassa be a telefonjával, hogy megtartsa, vagy elküldje valakinek, akinek Sofaly-ja van.</string>
     <string name="vq_fechar">Bezárás</string>
     <string name="pl_titulo">Csomagok</string>
-    <string name="pl_texto">Minden ingyenes, amíg az értékesítés nem indul el. Később a Pro és az Ultra a telefonján vásárolható meg.</string>
+    <string name="pl_texto">Egyelőre minden ingyenes.</string>
     <string name="pl_basico">Alap</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Kezdőképernyő, képernyővédő\n• Ébresztő, egyszerű képernyő\n• Lejátszó és rádiók\n• 1 IPTV-lista\n• 3 téma és saját fotó</string>
     <string name="pl_pro_itens">• Minden, ami az Alapban\n• Több IPTV-lista, felvétel\n• Teljes webpanel\n• Claude, rutinok, Home Assistant\n• Minden téma, felhőmentés</string>
-    <string name="pl_ultra_itens">• Minden, ami a Próban\n• Jobb időjárás (3 modell)\n• Gazdag filmoldalak\n• Automatikus feliratok\n• Legfeljebb 3 TV</string>
+    <string name="pl_ultra_itens">• Minden, ami a Próban\n• Jobb időjárás (3 modell)\n• Gondoskodás távolról\n• Automatikus feliratok\n• Legfeljebb 3 TV</string>
     <string name="pl_qr">Olvassa be a telefonjával az árakhoz és a vásárláshoz.</string>
     <string name="pl_assinar">Előfizetés</string>
     <string name="pl_assinar_preco">Előfizetés · %1$s</string>
@@ -116,4 +116,6 @@
     <string name="cfg_sec_tema">Téma és háttér</string>
     <string name="cfg_sec_leitura">Olvasás</string>
     <string name="cfg_sec_inicio">Kezdőképernyő</string>
+    <string name="cl_calibrar">Képkalibráció</string>
+    <string name="cl_calibrar_det">Tesztminták: szürke, majdnem fekete és majdnem fehér, szélek, színek és vonalak</string>
 </resources>

@@ -25,7 +25,7 @@
     <string name="dormir_voltar_padrao">Volver este día al estándar</string>
     <string name="extras_VER_TELA">Dejar que Claude vea la pantalla (MCP ver_tela; la TV muestra un aviso)</string>
     <string name="casa_titulo">Casa</string>
-    <string name="casa_sem_config">Configura Home Assistant en el panel del teléfono: pestaña Extras, tarjeta Casa.</string>
+    <string name="casa_sem_config">Configura Home Assistant en el panel del teléfono: Ajustes › Casa y automatizaciones, tarjeta Casa (Home Assistant).</string>
     <string name="casa_carregando">Cargando dispositivos…</string>
     <string name="casa_vazio">No hay luces, enchufes ni escenas en Home Assistant.</string>
     <string name="casa_google_home">Google Home</string>

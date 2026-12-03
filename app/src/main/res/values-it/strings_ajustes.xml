@@ -40,7 +40,7 @@
     <string name="cfg2_apps_visita_sub">queste spariscono quando la modalità ospiti è attiva</string>
     <string name="cfg2_some_visita">nascosta agli ospiti</string>
     <string name="cfg2_fica_visita">resta</string>
-    <string name="cfg2_casa_det">Luci, prese e scene di Google Home o Home Assistant</string>
+    <string name="cfg2_casa_det">Luci, prese e scene di Home Assistant</string>
     <string name="oc_titulo">App nascoste</string>
     <string name="oc_subtitulo">le nascoste vengono prima</string>
     <string name="oc_nenhum">Nessuna app nascosta</string>
@@ -93,13 +93,13 @@
     <string name="vq_texto">Scansionalo con il telefono per conservarlo o inviarlo a chi ha Sofaly.</string>
     <string name="vq_fechar">Chiudi</string>
     <string name="pl_titulo">Piani</string>
-    <string name="pl_texto">È tutto gratis finché le vendite non sono aperte. Più avanti, Pro e Ultra si acquistano dal telefono.</string>
+    <string name="pl_texto">Per ora è tutto gratis.</string>
     <string name="pl_basico">Base</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Schermata Home, salvaschermo\n• Sveglia, schermata facile\n• Lettore e radio\n• 1 lista IPTV\n• 3 temi e la tua foto</string>
     <string name="pl_pro_itens">• Tutto di Base\n• Più liste IPTV, registrazione\n• Pannello web completo\n• Claude, routine, Home Assistant\n• Tutti i temi, backup nel cloud</string>
-    <string name="pl_ultra_itens">• Tutto di Pro\n• Meteo migliore (3 modelli)\n• Schede film complete\n• Sottotitoli automatici\n• Fino a 3 TV</string>
+    <string name="pl_ultra_itens">• Tutto di Pro\n• Meteo migliore (3 modelli)\n• Assistenza a distanza\n• Sottotitoli automatici\n• Fino a 3 TV</string>
     <string name="pl_qr">Scansiona con il telefono per vedere i prezzi e acquistare.</string>
     <string name="pl_assinar">Abbonati</string>
     <string name="pl_assinar_preco">Abbonati · %1$s</string>
@@ -110,4 +110,6 @@
     <string name="cfg_sec_tema">Tema e sfondo</string>
     <string name="cfg_sec_leitura">Lettura</string>
     <string name="cfg_sec_inicio">Schermata Home</string>
+    <string name="cl_calibrar">Calibrazione dell’immagine</string>
+    <string name="cl_calibrar_det">Immagini di test: grigio, quasi nero e quasi bianco, bordi, colori e linee</string>
 </resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tradução (th) de values/strings_idle_recap.xml; os nomes seguem iguais. -->
+<resources>
+    <string name="net_photos_dim_title">หน้าหลักที่ค้างไว้จะแค่มืดลง</string>
+    <string name="net_photos_dim_text">“%1$s” ตั้งเป็น “%2$s” ซึ่งไม่แสดงรูปภาพ หากต้องการดู ให้เปลี่ยนเป็น “%3$s”</string>
+    <string name="net_photos_dim_switch">เปลี่ยนเป็น “%1$s”</string>
+    <string name="net_photos_dim_keep">คง “%1$s” ไว้</string>
+    <string name="net_photos_dim_kept">เลือกรูปภาพแล้ว ขณะที่หน้าหลักแค่มืดลง รูปจะแสดงเฉพาะตอนที่โปรแกรมรักษาหน้าจอเริ่มทำงานทับแอปอื่น</string>
+    <string name="energy_watts">กำลังไฟของทีวี</string>
+    <string name="energy_watts_det">วัตต์ของทีวีรวม Chromecast จากฉลากหรือปลั๊กวัดไฟ สรุปประจำสัปดาห์จะแปลงชั่วโมงเป็น kWh</string>
+    <string name="energy_price">ค่าไฟ</string>
+    <string name="energy_price_det">สตางค์ต่อ kWh จากบิลค่าไฟ (เช่น 450) เพิ่มค่าใช้จ่ายลงในสรุปประจำสัปดาห์</string>
+    <string name="energy_not_set">ยังไม่ได้ตั้ง</string>
+    <string name="energy_range">พิมพ์ตัวเลขตั้งแต่ 0 ถึง %1$d (0 คือล้างค่า)</string>
+</resources>

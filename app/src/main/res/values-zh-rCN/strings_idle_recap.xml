@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tradução (zh-rCN) de values/strings_idle_recap.xml; os nomes seguem iguais. -->
+<resources>
+    <string name="net_photos_dim_title">待机的主屏幕只会变暗</string>
+    <string name="net_photos_dim_text">“%1$s”设为“%2$s”，该模式不显示照片。要看到照片，请切换到“%3$s”。</string>
+    <string name="net_photos_dim_switch">切换到“%1$s”</string>
+    <string name="net_photos_dim_keep">保持“%1$s”</string>
+    <string name="net_photos_dim_kept">已选择照片。主屏幕只变暗时，照片只会在屏保于其他应用上方启动时出现。</string>
+    <string name="energy_watts">电视功率</string>
+    <string name="energy_watts_det">电视加 Chromecast 的瓦数，可看铭牌或用计量插座测量。每周回顾会把小时换算成千瓦时。</string>
+    <string name="energy_price">电价</string>
+    <string name="energy_price_det">每千瓦时多少分，见电费单（例如 55）。在每周回顾中加上费用。</string>
+    <string name="energy_not_set">未设置</string>
+    <string name="energy_range">输入 0 到 %1$d 之间的数字（0 表示清除）。</string>
+</resources>

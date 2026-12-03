@@ -40,7 +40,7 @@
     <string name="cfg2_apps_visita_sub">эти исчезают в гостевом режиме</string>
     <string name="cfg2_some_visita">скрыто от гостей</string>
     <string name="cfg2_fica_visita">остаётся</string>
-    <string name="cfg2_casa_det">Свет, розетки и сцены из Google Home или Home Assistant</string>
+    <string name="cfg2_casa_det">Свет, розетки и сцены из Home Assistant</string>
     <string name="oc_titulo">Скрытые приложения</string>
     <string name="oc_subtitulo">скрытые идут первыми</string>
     <string name="oc_nenhum">Нет скрытых приложений</string>
@@ -93,13 +93,13 @@
     <string name="vq_texto">Отсканируйте его телефоном, чтобы сохранить или отправить тому, у кого есть Sofaly.</string>
     <string name="vq_fechar">Закрыть</string>
     <string name="pl_titulo">Тарифы</string>
-    <string name="pl_texto">Всё бесплатно, пока продажи не открыты. Позже Pro и Ultra покупаются на телефоне.</string>
+    <string name="pl_texto">Пока всё бесплатно.</string>
     <string name="pl_basico">Базовый</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Главный экран, заставка\n• Будильник, простой экран\n• Плеер и радио\n• 1 IPTV-список\n• 3 темы и своё фото</string>
     <string name="pl_pro_itens">• Всё из Базового\n• Много IPTV-списков, запись\n• Полная веб-панель\n• Claude, расписания, Home Assistant\n• Все темы, резервная копия в облаке</string>
-    <string name="pl_ultra_itens">• Всё из Pro\n• Точнее погода (3 модели)\n• Подробные карточки фильмов\n• Автоматические субтитры\n• До 3 ТВ</string>
+    <string name="pl_ultra_itens">• Всё из Pro\n• Точнее погода (3 модели)\n• Забота на расстоянии\n• Автоматические субтитры\n• До 3 ТВ</string>
     <string name="pl_qr">Отсканируйте телефоном, чтобы увидеть цены и купить.</string>
     <string name="pl_assinar">Оформить подписку</string>
     <string name="pl_assinar_preco">Оформить · %1$s</string>
@@ -110,4 +110,6 @@
     <string name="cfg_sec_tema">Тема и фон</string>
     <string name="cfg_sec_leitura">Чтение</string>
     <string name="cfg_sec_inicio">Главный экран</string>
+    <string name="cl_calibrar">Калибровка изображения</string>
+    <string name="cl_calibrar_det">Тестовые таблицы: серый, почти чёрный и почти белый, края, цвета и линии</string>
 </resources>

@@ -1,6 +1,6 @@
 package br.paulo.tvlauncher.panel
 
-import br.paulo.tvlauncher.PainelApps
+import br.paulo.tvlauncher.panel.PainelApps
 import br.paulo.tvlauncher.home.MenuApp
 import br.paulo.tvlauncher.observer.ObserverStore
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta

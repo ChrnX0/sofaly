@@ -44,7 +44,7 @@
     <string name="cfg2_apps_visita_sub">các ứng dụng này biến mất khi chế độ khách bật</string>
     <string name="cfg2_some_visita">ẩn với khách</string>
     <string name="cfg2_fica_visita">giữ lại</string>
-    <string name="cfg2_casa_det">Đèn, ổ cắm và cảnh từ Google Home hoặc Home Assistant</string>
+    <string name="cfg2_casa_det">Đèn, ổ cắm và cảnh từ Home Assistant</string>
     <string name="oc_titulo">Ứng dụng đã ẩn</string>
     <string name="oc_subtitulo">ứng dụng bị ẩn hiện trước</string>
     <string name="oc_nenhum">Không có ứng dụng ẩn</string>
@@ -99,13 +99,13 @@
     <string name="vq_texto">Quét bằng điện thoại để lưu lại hoặc gửi cho người dùng Sofaly khác.</string>
     <string name="vq_fechar">Đóng</string>
     <string name="pl_titulo">Gói dịch vụ</string>
-    <string name="pl_texto">Mọi thứ đều miễn phí khi chưa mở bán. Sau này, Pro và Ultra được mua trên điện thoại.</string>
+    <string name="pl_texto">Hiện tại mọi thứ đều miễn phí.</string>
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Màn hình chính, trình bảo vệ màn hình\n• Báo thức, màn hình dễ dùng\n• Trình phát và radio\n• 1 danh sách IPTV\n• 3 giao diện và ảnh của riêng bạn</string>
     <string name="pl_pro_itens">• Mọi thứ trong Basic\n• Nhiều danh sách IPTV, ghi hình\n• Bảng điều khiển web đầy đủ\n• Claude, thói quen, Home Assistant\n• Mọi giao diện, sao lưu đám mây</string>
-    <string name="pl_ultra_itens">• Mọi thứ trong Pro\n• Thời tiết tốt hơn (3 mô hình)\n• Trang phim phong phú\n• Phụ đề tự động\n• Tối đa 3 TV</string>
+    <string name="pl_ultra_itens">• Mọi thứ trong Pro\n• Thời tiết tốt hơn (3 mô hình)\n• Chăm sóc từ xa\n• Phụ đề tự động\n• Tối đa 3 TV</string>
     <string name="pl_qr">Quét bằng điện thoại để xem giá và mua.</string>
     <string name="pl_assinar">Đăng ký</string>
     <string name="pl_assinar_preco">Đăng ký · %1$s</string>
@@ -116,4 +116,6 @@
     <string name="cfg_sec_tema">Chủ đề và nền</string>
     <string name="cfg_sec_leitura">Đọc</string>
     <string name="cfg_sec_inicio">Màn hình chính</string>
+    <string name="cl_calibrar">Hiệu chỉnh hình ảnh</string>
+    <string name="cl_calibrar_det">Mẫu thử: xám, gần đen và gần trắng, viền, màu sắc và đường kẻ</string>
 </resources>

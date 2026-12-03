@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Pohodový čas u vašeho televizoru",
-    "description": "Sofaly je domovská obrazovka pro Google TV a Android TV: vše uspořádané do řad (Sledovat, Poslouchat, Hrát, Aplikace), velké písmo a žádné reklamy.",
+    "description": "Sofaly je domovská obrazovka pro Google TV a Android TV: jeden pruh aplikací podle kategorií, velké písmo a žádné reklamy.",
     "eyebrow": "Domovská obrazovka pro Google TV a Android TV",
     "h1": "Pohodový čas u vašeho televizoru.",
     "lead": "Sofaly nahradí domovskou obrazovku vaší TV přehledným křížem: Sledovat, Poslouchat, Hrát a Aplikace, velkým písmem a bez reklam. Navíc se stará o domácnost, budí vás a mluví s vaším telefonem.",
@@ -153,7 +153,7 @@
       [
         "přístupnost",
         "I pro babičku a dědu",
-        "Velké písmo, jednoduchý režim, který vysloví název aplikace, vysoký kontrast a čtečka obrazovky. V 27 jazycích."
+        "Velké písmo, snadná obrazovka, která vysloví název aplikace, vysoký kontrast a čtečka obrazovky. V 27 jazycích."
       ],
       [
         "budík",
@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Vše, co Sofaly umí",
-    "description": "Každá funkce Sofaly vysvětlená: domovská obrazovka ve tvaru kříže, Sledovat, Poslouchat, Hrát, domácnost, počasí, rodina, telefon a soukromí.",
+    "description": "Každá funkce Sofaly vysvětlená: domovská obrazovka, Sledovat, Poslouchat, Hrát, domácnost, počasí, rodina, telefon a soukromí.",
     "h1": "Vše, co Sofaly umí",
     "lead": "Uspořádáno stejně jako obrazovka TV: jeden svět po druhém. Štítek každé funkce říká, od kterého tarifu je k dispozici.",
     "index": "Světy"
@@ -281,14 +281,14 @@
   },
   "features": {
     "cross": [
-      "Řady",
-      "Pokračovat, Sledovat, Poslouchat, Hrát a Aplikace, každá ve své řadě, jedna pod druhou. Vše na očích, velkým písmem.",
+      "Jeden pruh aplikací",
+      "Vaše aplikace v jednom pruhu, kategorie hned nad ním (Nástroje, Sledovat, Poslouchat, Hrát a Aplikace). ◀ ▶ vybírají aplikaci, ▲ ▼ mění kategorii. Zbytek obrazovky zůstává volný pro vaše pozadí, s velkým písmem.",
       "Je to domovská obrazovka: objeví se po stisknutí HOME."
     ],
     "continue": [
       "Pokračovat",
       "Jedno místo, kde se vrátíte k tomu, co jste dělali: epizoda, stanice, podcast nebo poslední aplikace.",
-      "Jedna z řad na domovské obrazovce."
+      "Ve výchozím stavu vypnuto: zapněte v Nástroje › Jemné ladění."
     ],
     "topbar": [
       "Horní lišta",
@@ -307,13 +307,13 @@
     ],
     "now-playing": [
       "Právě hraje",
-      "Pilulka nahoře s obalem a názvem toho, co hraje. OK pozastaví nebo obnoví přehrávání, podržení OK otevře aplikaci.",
+      "Ostrov nahoře s obalem a názvem toho, co hraje. OK pozastaví nebo obnoví přehrávání, podržení OK otevře aplikaci.",
       "Zapněte v Domovská obrazovka › Další možnosti."
     ],
     "themes": [
       "Motivy a pozadí",
-      "Tmavý, s obrázkem toho, co je ve fokusu. Galerie, každý den s obrazem z The Met. Nebe, se satelitem a mapou. Nebo vlastní pozadí, fotka či video. Fungují i pozadí z pluginů, například letecké záběry z Overflight.",
-      "Tmavý, Galerie a Nebe v Basic; ostatní v Pro."
+      "Tmavý, s obrázkem toho, co je ve fokusu. Galerie, každý den s obrazem z The Met. Skutečná obloha, se satelitem a mapou. Nebo vlastní pozadí, fotka či video. Fungují i pozadí z pluginů, například letecké záběry z Overflight.",
+      "Tmavý, Galerie, Skutečná obloha a Moje pozadí v Basic; ostatní v Pro."
     ],
     "icons": [
       "Ikony podle vašeho gusta",
@@ -323,40 +323,40 @@
     "card-moon": [
       "Fáze Měsíce",
       "Dnešní Měsíc a jak velká část je osvětlená, spočítané přímo na TV, bez internetu.",
-      "V předpovědi, na spořiči obrazovky a v noci na ikoně počasí. Nastavení › Vzhled."
+      "V předpovědi, na spořiči obrazovky a v noci na ikoně počasí. Nastavení › Domovská obrazovka."
     ],
     "card-countdown": [
       "Odpočet",
       "Kolik dní zbývá do zvoleného data nebo do dalšího svátku.",
-      "V pilulce nahoře na obrazovce. Nastavení › Vzhled."
+      "V ostrově nahoře na obrazovce. Nastavení › Domovská obrazovka."
     ],
     "card-reminder": [
       "Domácí připomínka",
       "Poznámka, která se vrací ve vybrané dny v týdnu: den svozu tříděného odpadu, léky, kroužek.",
-      "V pilulce nahoře na obrazovce. Nastavení › Vzhled."
+      "V ostrově nahoře na obrazovce. Nastavení › Domovská obrazovka."
     ],
     "card-status": [
       "Stav vaší služby",
       "TV kontroluje zadanou adresu a ukazuje, jestli funguje: domácí server, web obchodu.",
-      "V pilulce nahoře na obrazovce. Nastavení › Vzhled."
+      "V ostrově nahoře na obrazovce. Panel › Extras."
     ],
     "card-rates": [
       "Dnešní kurzy",
       "Měny, bitcoin a ether v dnešní hodnotě, z otevřených oficiálních zdrojů.",
-      "Vedle počasí v horní liště. Nastavení › Vzhled."
+      "Vedle počasí v horní liště. Nastavení › Domovská obrazovka."
     ],
     "card-match": [
       "Další zápas vašeho týmu",
       "Kdy a s kým váš tým hraje příště, na kartě na domovské obrazovce.",
-      "Na domovské obrazovce. Nastavení › Vzhled."
+      "Na domovské obrazovce, vedle TV. Panel › Extras."
     ],
     "plugin-cards": [
       "Karty z jiných aplikací",
       "Kromě vlastních karet Sofaly přidávají své karty na domovskou obrazovku i partnerské aplikace: doručovanou objednávku, autobus, oznámení od správy domu.",
-      "Karty se zobrazují na konci světa Sledovat."
+      "Zobrazují se na domovské obrazovce; spravujete je v Nastavení › Domovská obrazovka › Pluginy."
     ],
     "network-library": [
-      "Z počítače",
+      "Ze sítě",
       "Videa, hudba a fotky z Plexu, Jellyfinu, Emby, složek na PC nebo NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropboxu, Boxu, Google Drive, UPnP a USB disků.",
       "Zapnuté servery a USB disky se objeví samy; ostatní přidáte v Přidat."
     ],
@@ -387,8 +387,8 @@
     ],
     "auto-subtitles": [
       "Automatické titulky",
-      "Když nejsou titulky ve vašem jazyce, TV přeloží ty, které jsou k dispozici.",
-      "Vyberte je v nabídce titulků přehrávače."
+      "Když zvuk filmu není ve vašem jazyce, TV si titulky najde na internetu sama.",
+      "Automaticky: nemusíte je vybírat. Nastavení › TV a filmy."
     ],
     "movie-pages": [
       "Plnohodnotné stránky filmů",
@@ -423,16 +423,16 @@
     "podcast-player": [
       "Přehrávač přes celou obrazovku",
       "Velký obal, kapitoly, rychlost a časovač spánku, který zastaví na konci epizody.",
-      "Poslouchat › Právě hraje › Otevřít přehrávač."
+      "Poslouchat › Podcasty › OK na Pokračovat."
     ],
     "phone-sound": [
       "Zvuk do sluchátek",
       "Zvuk filmu jde synchronizovaně do sluchátek ve vašem telefonu, abyste mohli v noci sledovat a nikoho nevzbudili.",
-      "Nabídka ▼ přehrávače › Zvuk v telefonu."
+      "Tlačítko MENU v přehrávači › Zvuk do sluchátek (telefon)."
     ],
     "games-hub": [
       "Všechny vaše hry na jednom místě",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch a hry z TV opustí řadu aplikací a žijí ve světě Hrát, rozdělené do skupin Cloud, Z PC, Retro a Na TV.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch a hry z TV opustí kategorii Aplikace a žijí v kategorii Hrát, rozdělené do skupin Cloud, Z PC, Retro a Na TV.",
       "Podržením OK na hře změníte její skupinu."
     ],
     "pc-games": [
@@ -462,8 +462,8 @@
     ],
     "apps-top": [
       "Oblíbené vepředu",
-      "Aplikace ukazují 8 nejčastěji otevíraných aplikací a „Všechny aplikace“ zobrazí zbytek v mřížce.",
-      "V řadě Aplikace."
+      "Aplikace, které otevíráte nejčastěji, jsou v každé kategorii první, a „Všechny aplikace“ zobrazí zbytek v mřížce.",
+      "Na domovské obrazovce."
     ],
     "apps-organize": [
       "Po vašem",
@@ -496,7 +496,7 @@
       "Obrazovka a napájení › Vypnout při nečinnosti."
     ],
     "recipes": [
-      "Hotové recepty",
+      "Hotové scény",
       "Spánek, Telenovela a Zápas nastaví TV najednou (zvuk, obrazovka a upozornění). Jedno OK použije, další vrátí zpět.",
       "Rychlý panel."
     ],
@@ -537,7 +537,7 @@
     ],
     "forecast": [
       "Předpověď přes celou obrazovku",
-      "Příštích 24 hodin, graf srážek, 9 dní, kvalita ovzduší, Slunce a Měsíc.",
+      "Teď a tipy, příštích pár hodin s pravděpodobností deště, 9 dní, podrobnosti, slunce a měsíc.",
       "OK na počasí."
     ],
     "rain-alert": [
@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Spořič, který stojí za to nechat běžet",
-      "Pozdrav, velké hodiny, datum, počasí a karty s upozorněními, dalším budíkem a zprávami. V motivu Galerie se obraz dne pomalu posouvá, aby se nic nevypálilo.",
+      "Fotka nebo vaše vlastní videa vyplní obrazovku velkými hodinami a pod nimi datem, počasím a pravděpodobností deště. Vedle hodin karta ukazuje, co je právě důležité, jako ostrůvek na domovské obrazovce: zvonek, další budík, připomínku, hrající skladbu nebo narozeniny. Obrazovka pomalu tmavne, dokud televize neusne.",
       "Obrazovka a napájení › Spořič obrazovky."
     ],
     "photos": [
@@ -618,7 +618,7 @@
     "video-message": [
       "Videozprávy",
       "Krátké video od rodiny se objeví na TV se jménem odesílatele.",
-      "Z panelu v telefonu."
+      "Odesláno přes rodinný odkaz."
     ],
     "web-panel": [
       "Panel v telefonu a počítači",
@@ -711,9 +711,9 @@
       "Domovská obrazovka › Velikost textu."
     ],
     "simple-mode": [
-      "Jednoduchý režim",
+      "Snadná obrazovka",
       "Velké karty, méně věcí na obrazovce a název aplikace vyslovený nahlas. Pro lidi, kterým ovladač dělá potíže.",
-      "Domovská obrazovka › Další možnosti."
+      "Nastavení › Domovská obrazovka › Snadná obrazovka."
     ],
     "read-aloud": [
       "Čtení nahlas",
@@ -723,7 +723,7 @@
     "contrast": [
       "Vysoký kontrast",
       "Text s kontrastním poměrem 7:1 a každá obrazovka čitelná čtečkou obrazovky Androidu.",
-      "Řídí se nastavením přístupnosti TV."
+      "Nastavení › Domovská obrazovka › Čtení › Vysoký kontrast."
     ],
     "no-ads": [
       "Vůbec žádné reklamy",
@@ -748,7 +748,7 @@
     "usage": [
       "Internet podle aplikací",
       "Kolik internetu která aplikace spotřebovala a s kým komunikovala, uchováno na TV 7 dní.",
-      "Pokročilé › Síť."
+      "Pokročilé › Extras › Nástroje."
     ],
     "google-inside": [
       "Google funguje dál",
@@ -758,7 +758,7 @@
     "motion": [
       "Animace na míru vaší TV",
       "Výkonné TV animují vše; jednodušší animují jen to, co jste vybrali, a samy zpomalí, když ubývají snímky.",
-      "Nastavení › Vzhled."
+      "Nastavení › Obrazovka a napájení."
     ],
     "frame-rate": [
       "Filmy bez trhání",
@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Test rychlosti internetu",
-      "Změří váš internet jedním klepnutím a ukáže signál Wi-Fi, latenci a rychlost srozumitelnými slovy.",
+      "Změří váš internet jedním klepnutím, srozumitelnými slovy. Signál Wi-Fi a latenci najdete v Diagnostice.",
       "Nastavení › Pokročilé › Síť."
     ]
   },
@@ -780,7 +780,7 @@
     "basic_who": "Pro toho, kdo sedí na gauči",
     "pro_who": "Pro toho, kdo se o TV stará",
     "ultra_who": "Pro domácnost a rodinu",
-    "basic_text": "Domovská obrazovka v řadách, přehrávač, Poslouchat, Hrát, budík, spořič obrazovky a veškerá přístupnost.",
+    "basic_text": "Domovská obrazovka, přehrávač, Poslouchat, Hrát, budík, spořič obrazovky a veškerá přístupnost.",
     "pro_text": "Vše z Basic a navíc telefon, automatizace, chytrá domácnost, zprávy z dálky, hotové karty domovské obrazovky a plné přizpůsobení.",
     "ultra_text": "Vše z Pro a navíc počasí ze tří modelů, plnohodnotné stránky filmů, automatické titulky, více domácností a společné sledování.",
     "includes": "Obsahuje",
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Spořič obrazovky",
-        "Každý den obraz z The Met, hodiny a počasí na den. TV, kterou stojí za to nechat zapnutou.",
+        "Velké hodiny, datum a počasí přes fotku a karta s tím, co je teď důležité. TV, kterou stojí za to nechat zapnutou.",
         [
-          "Dobrý večer",
-          "Obraz dne · The Met",
-          "Dorůstající srpek"
+          "Další budík",
+          "Vstávat · 6:30",
+          "Zítra"
         ]
       ],
       "player": [

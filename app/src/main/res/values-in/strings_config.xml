@@ -120,13 +120,14 @@
     <string name="cl_protetor">Screensaver</string>
     <string name="cl_protetor_det">Waktu diam sebelum screensaver dimulai</string>
     <string name="cl_desligar">Matikan saat tidak dipakai</string>
-    <string name="cl_desligar_det">Video yang diputar dihitung sebagai pemakaian; memperingatkan 60 dtk sebelumnya</string>
-    <string name="cl_visita_det">Menyembunyikan profil, kalender, dan aplikasi yang dicentang di bawah</string>
+    <string name="cl_desligar_det">Suara yang diputar di aplikasi mana pun dihitung sebagai pemakaian (hingga 3 jam tanpa menekan tombol); memperingatkan 60 dtk sebelumnya</string>
+    <string name="cl_visita_det">Menyembunyikan profil, kalender, dan aplikasi yang Anda pilih</string>
     <string name="cl_apps_visita">Aplikasi yang disembunyikan di mode tamu</string>
     <string name="cl_carregando_apps">Memuat aplikasi…</string>
     <string name="cl_vpn_nao_fixa">launcher tidak mengunci VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, selalu aktif</string>
     <string name="cl_vpn_precisa_dono">memerlukan launcher sebagai pemilik TV (Device Owner)</string>
+    <string name="cl_vpn_nenhuma_instalada">pasang aplikasi VPN yang bisa selalu aktif (mis. WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s menolak selalu aktif</string>
     <string name="cl_painel_navegador">Panel browser</string>
     <string name="cl_painel_defina">atur PIN di bawah untuk mengaktifkannya</string>
@@ -143,7 +144,7 @@
     <string name="cl_pin_atual">PIN saat ini</string>
     <string name="cl_entrar_celular">Masuk dari ponsel</string>
     <string name="cl_entrar_celular_det">Menampilkan kode QR: ponsel memindainya dan membuka panel tanpa PIN</string>
-    <string name="cl_ligue_painel">aktifkan panel dulu (baris Panel, di atas)</string>
+    <string name="cl_ligue_painel">aktifkan Panel browser dulu (Setelan › Akses jarak jauh)</string>
     <string name="cl_pin_painel">PIN panel</string>
     <string name="cl_ultimos">Akses terakhir</string>
     <string name="cl_nenhum_ainda">belum ada</string>
@@ -167,7 +168,7 @@
     <string name="cl_escondido">disembunyikan di TV</string>
     <string name="cl_limpeza">Pembersihan aplikasi bawaan</string>
     <string name="cl_nenhum_liberado">Belum ada aplikasi yang dibersihkan</string>
-    <string name="cl_nenhum_liberado_det">Hanya aplikasi yang diuji satu per satu di TV ini yang muncul (lihat Debloat.kt)</string>
+    <string name="cl_nenhum_liberado_det">Hanya aplikasi yang diuji satu per satu di TV ini yang muncul</string>
     <string name="cl_ocultar_perde">menyembunyikannya menonaktifkan: %1$s</string>
     <string name="cl_nao_mudou">tidak bisa diubah (tanpa Device Owner dan tanpa shell bawaan yang dipasangkan?)</string>
     <string name="cl_sugestoes">Saran untuk TV ini</string>
@@ -199,7 +200,7 @@
     <string name="cl_gravando">menyimpan…</string>
     <string name="cl_pin_definido">PIN diatur</string>
     <string name="cl_cep">CEP – kode pos Brasil (8 digit)</string>
-    <string name="cl_numero_casa">Nomor rumah (opsional)</string>
+    <string name="cl_numero_casa">Nomor rumah (opsional, tidak mengubah prakiraan)</string>
     <string name="cl_ligado">aktif</string>
     <string name="cl_desligado">nonaktif</string>
     <string name="cl_db_talkback_perde">pembaca layar untuk tunanetra</string>
@@ -247,4 +248,11 @@
     <string name="cl_vd_sem_resposta">tidak ada jawaban</string>
     <string name="cl_vd_pronto">selesai: launcher sekarang menjadi device owner</string>
     <string name="cl_vd_google_voltando">" (Google masih kembali; perbaikan otomatis selesai dalam 10 mnt)"</string>
+    <string name="cl_sono_titulo">Suara untuk tidur</string>
+    <string name="cl_sono_det">Diputar selama timer tidur berjalan, sampai TV mati</string>
+    <string name="cl_sono_branco">Derau putih</string>
+    <string name="cl_sono_rosa">Derau merah muda</string>
+    <string name="cl_sono_marrom">Derau cokelat</string>
+    <string name="fb_confirmar_apps">Tekan OK sekali lagi untuk menampilkan kembali %1$d aplikasi. Sofaly tetap jadi layar utama.</string>
+    <string name="fb_confirmar_dns">Tekan OK sekali lagi untuk mengembalikan DNS. Sofaly tetap jadi layar utama.</string>
 </resources>

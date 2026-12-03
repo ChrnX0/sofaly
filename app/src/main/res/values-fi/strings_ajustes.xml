@@ -44,7 +44,7 @@
     <string name="cfg2_apps_visita_sub">nämä katoavat vierastilan ollessa päällä</string>
     <string name="cfg2_some_visita">piilossa vierailta</string>
     <string name="cfg2_fica_visita">pysyy</string>
-    <string name="cfg2_casa_det">Valot, pistorasiat ja tilanteet Google Homesta tai Home Assistantista</string>
+    <string name="cfg2_casa_det">Valot, pistorasiat ja tilanteet Home Assistantista</string>
     <string name="oc_titulo">Piilotetut sovellukset</string>
     <string name="oc_subtitulo">piilotetut ensin</string>
     <string name="oc_nenhum">Ei piilotettuja sovelluksia</string>
@@ -99,13 +99,13 @@
     <string name="vq_texto">Skannaa se puhelimellasi säilyttääksesi sen tai lähettääksesi sen jollekulle, jolla on Sofaly.</string>
     <string name="vq_fechar">Sulje</string>
     <string name="pl_titulo">Tilaukset</string>
-    <string name="pl_texto">Kaikki on ilmaista, kunnes myynti avautuu. Myöhemmin Pro ja Ultra ostetaan puhelimella.</string>
+    <string name="pl_texto">Kaikki on toistaiseksi ilmaista.</string>
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Aloitusnäyttö, näytönsäästäjä\n• Herätys, helppo näyttö\n• Soitin ja radiot\n• 1 IPTV-lista\n• 3 teemaa ja oma kuva</string>
-    <string name="pl_pro_itens">• Kaikki Basicista\n• Monta IPTV-listaa, tallennus\n• Täysi verkkopaneeli\n• Claude, rutiinit, Home Assistant\n• Kaikki teemat, pilvivarmuuskopio</string>
-    <string name="pl_ultra_itens">• Kaikki Prosta\n• Parempi sää (3 mallia)\n• Rikkaat elokuvasivut\n• Automaattinen tekstitys\n• Enintään 3 TV:tä</string>
+    <string name="pl_pro_itens">• Kaikki Basicista\n• Monta IPTV-listaa, tallennus\n• Täysi verkkopaneeli\n• Claude, rutiinit, Home Assistant\n• Kaikki teemat, pilvi&#173;varmuuskopio</string>
+    <string name="pl_ultra_itens">• Kaikki Prosta\n• Parempi sää (3 mallia)\n• Huolenpito etäältä\n• Automaattinen tekstitys\n• Enintään 3 TV:tä</string>
     <string name="pl_qr">Skannaa puhelimellasi nähdäksesi hinnat ja ostaaksesi.</string>
     <string name="pl_assinar">Tilaa</string>
     <string name="pl_assinar_preco">Tilaa · %1$s</string>
@@ -116,4 +116,6 @@
     <string name="cfg_sec_tema">Teema ja tausta</string>
     <string name="cfg_sec_leitura">Lukeminen</string>
     <string name="cfg_sec_inicio">Aloitusnäyttö</string>
+    <string name="cl_calibrar">Kuvan kalibrointi</string>
+    <string name="cl_calibrar_det">Testikuviot: harmaa, lähes musta ja lähes valkoinen, reunat, värit ja viivat</string>
 </resources>

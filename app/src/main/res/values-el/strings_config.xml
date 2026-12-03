@@ -120,13 +120,14 @@
     <string name="cl_protetor">Προφύλαξη οθόνης</string>
     <string name="cl_protetor_det">Χρόνος αδράνειας πριν ξεκινήσει η προφύλαξη οθόνης</string>
     <string name="cl_desligar">Κλείσιμο σε αδράνεια</string>
-    <string name="cl_desligar_det">Ένα βίντεο που παίζει μετρά ως χρήση· προειδοποιεί 60 δ. πριν</string>
-    <string name="cl_visita_det">Κρύβει το προφίλ, το ημερολόγιο και τις εφαρμογές που επιλέγονται παρακάτω</string>
+    <string name="cl_desligar_det">Ο ήχος που παίζει σε οποιαδήποτε εφαρμογή μετρά ως χρήση (έως 3 ώρες χωρίς πάτημα πλήκτρου)· προειδοποιεί 60 δ. πριν</string>
+    <string name="cl_visita_det">Κρύβει το προφίλ, το ημερολόγιο και τις εφαρμογές που επιλέγετε</string>
     <string name="cl_apps_visita">Εφαρμογές κρυφές στη λειτουργία επισκέπτη</string>
     <string name="cl_carregando_apps">Φόρτωση εφαρμογών…</string>
     <string name="cl_vpn_nao_fixa">ο launcher δεν κλειδώνει VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, πάντα ενεργό</string>
     <string name="cl_vpn_precisa_dono">απαιτεί το launcher ως κάτοχο της τηλεόρασης (Device Owner)</string>
+    <string name="cl_vpn_nenhuma_instalada">εγκαταστήστε μια εφαρμογή VPN που μπορεί να μένει πάντα ενεργή (π.χ. WireGuard)</string>
     <string name="cl_vpn_recusou">Το %1$s αρνήθηκε να μένει πάντα ενεργό</string>
     <string name="cl_painel_navegador">Πίνακας browser</string>
     <string name="cl_painel_defina">ορίστε PIN παρακάτω για ενεργοποίηση</string>
@@ -143,7 +144,7 @@
     <string name="cl_pin_atual">Τρέχον PIN</string>
     <string name="cl_entrar_celular">Σύνδεση από το κινητό</string>
     <string name="cl_entrar_celular_det">Δείχνει κωδικό QR: το κινητό τον σαρώνει και ανοίγει τον πίνακα χωρίς το PIN</string>
-    <string name="cl_ligue_painel">ενεργοποιήστε πρώτα τον πίνακα (γραμμή Πίνακας, παραπάνω)</string>
+    <string name="cl_ligue_painel">ενεργοποιήστε πρώτα τον Πίνακα browser (Ρυθμίσεις › Απομακρυσμένη πρόσβαση)</string>
     <string name="cl_pin_painel">PIN του πίνακα</string>
     <string name="cl_ultimos">Πρόσφατη πρόσβαση</string>
     <string name="cl_nenhum_ainda">καμία ακόμα</string>
@@ -167,7 +168,7 @@
     <string name="cl_escondido">κρυφή στην τηλεόραση</string>
     <string name="cl_limpeza">Καθαρισμός προεγκατεστημένων εφαρμογών</string>
     <string name="cl_nenhum_liberado">Δεν έχουν καθαριστεί εφαρμογές ακόμα</string>
-    <string name="cl_nenhum_liberado_det">Εμφανίζονται μόνο εφαρμογές που δοκιμάστηκαν μία μία σε αυτή την τηλεόραση (δείτε Debloat.kt)</string>
+    <string name="cl_nenhum_liberado_det">Εμφανίζονται μόνο εφαρμογές που δοκιμάστηκαν μία μία σε αυτή την τηλεόραση</string>
     <string name="cl_ocultar_perde">η απόκρυψη απενεργοποιεί: %1$s</string>
     <string name="cl_nao_mudou">δεν ήταν δυνατή η αλλαγή (χωρίς Device Owner και χωρίς ενσωματωμένο shell σε σύζευξη;)</string>
     <string name="cl_sugestoes">Προτάσεις για αυτή την τηλεόραση</string>
@@ -199,7 +200,7 @@
     <string name="cl_gravando">αποθήκευση…</string>
     <string name="cl_pin_definido">Το PIN ορίστηκε</string>
     <string name="cl_cep">CEP – ταχυδρομικός κώδικας Βραζιλίας (8 ψηφία)</string>
-    <string name="cl_numero_casa">Αριθμός σπιτιού (προαιρετικό)</string>
+    <string name="cl_numero_casa">Αριθμός σπιτιού (προαιρετικό, δεν αλλάζει την πρόβλεψη)</string>
     <string name="cl_ligado">ενεργό</string>
     <string name="cl_desligado">ανενεργό</string>
     <string name="cl_db_talkback_perde">ο αναγνώστης οθόνης για τυφλούς χρήστες</string>
@@ -247,4 +248,11 @@
     <string name="cl_vd_sem_resposta">καμία απάντηση</string>
     <string name="cl_vd_pronto">έγινε: ο launcher είναι τώρα ο κάτοχος συσκευής</string>
     <string name="cl_vd_google_voltando">" (η Google ακόμα επανέρχεται· η αυτοεπιδιόρθωση τελειώνει μέσα σε 10 λεπ.)"</string>
+    <string name="cl_sono_titulo">Ήχος ύπνου</string>
+    <string name="cl_sono_det">Παίζει όσο τρέχει το χρονόμετρο ύπνου, μέχρι να κλείσει η τηλεόραση</string>
+    <string name="cl_sono_branco">Λευκός θόρυβος</string>
+    <string name="cl_sono_rosa">Ροζ θόρυβος</string>
+    <string name="cl_sono_marrom">Καφέ θόρυβος</string>
+    <string name="fb_confirmar_apps">Πατήστε ξανά OK για να εμφανιστούν ξανά %1$d εφαρμογές. Το Sofaly μένει ως αρχική οθόνη.</string>
+    <string name="fb_confirmar_dns">Πατήστε ξανά OK για να επιστρέψει το DNS. Το Sofaly μένει ως αρχική οθόνη.</string>
 </resources>

@@ -38,7 +38,9 @@ class FineTuneActivity : Activity() {
 
     /** Uma linha: título e o valor atual; [trocar] recebe +1/-1 e devolve o nome do novo valor. */
     /** [acao] = linha que faz algo ao apertar OK (exportar/importar): o valor sai sem as setas ‹ ›, que diriam "troque com ◀ ▶". */
-    private class Ajuste(val titulo: Int, val valor: () -> String, val acao: Boolean = false, val trocar: (Int) -> String)
+    /** [mostra]: a linha só aparece quando a opção faz efeito (relido como o valor, quando outra linha muda). */
+    private class Ajuste(val titulo: Int, val valor: () -> String, val acao: Boolean = false, val mostra: () -> Boolean = { true },
+                         val trocar: (Int) -> String)
 
     override fun onCreate(salvo: Bundle?) {
         super.onCreate(salvo)
@@ -88,9 +90,13 @@ class FineTuneActivity : Activity() {
         }
         fun mostrar(t: String) { valor.text = if (a.acao) t else "‹  $t  ›" }
         mostrar(a.valor())
-        releituras += a to { mostrar(a.valor()) }
         fun trocar(p: Int) { mostrar(a.trocar(p)); releituras.forEach { (outro, reler) -> if (outro !== a) reler() } }
-        return Estilo.linhaOpcao(this, getString(a.titulo), null, valor).apply {
+        val v = Estilo.linhaOpcao(this, getString(a.titulo), null, valor)
+        // Linha que não faz efeito com as outras escolhas (ex.: Espaço na pele do vidro escuro) some; volta quando faz.
+        fun visivel() { v.visibility = if (a.mostra()) View.VISIBLE else View.GONE }
+        visivel()
+        releituras += a to { mostrar(a.valor()); visivel() }
+        return v.apply {
             setOnClickListener { trocar(1) }
             setOnKeyListener { _, code, ev ->
                 if (ev.action != KeyEvent.ACTION_DOWN) return@setOnKeyListener false
@@ -104,14 +110,9 @@ class FineTuneActivity : Activity() {
         }
     }
 
-    private fun ajustes(): List<Ajuste> = listOf(
-        // Espaçamento da cruz (21/11/2026): as 3 propostas de ritmo e o de antes, para o Paulo comparar na TV.
-        Ajuste(R.string.ac_ritmo, { nomeRitmo(br.paulo.tvlauncher.home.CrossRhythm.ler(this)) }) { passo ->
-            val r = br.paulo.tvlauncher.home.CrossRhythm.entries
-            nomeRitmo(r[Math.floorMod(br.paulo.tvlauncher.home.CrossRhythm.ler(this).ordinal + passo, r.size)]
-                .also { br.paulo.tvlauncher.settings.Extras.definirNumero(this, br.paulo.tvlauncher.home.CrossRhythm.KEY, it.ordinal) })
-        },
-    ) + ajustesFaixa() + listOf(
+    // "Espaçamento da tela inicial" (o ritmo da cruz, CrossRhythm) saiu em 03/12/2026: a barra única não usa essas medidas,
+    // a linha só refazia a HOME igual e mexia nas telas de Ouvir/Jogos sem dizer (varredura de 03/12/2026).
+    private fun ajustes(): List<Ajuste> = ajustesFaixa() + listOf(
         // Continuar no topo de cada categoria (Paulo, 22/11/2026): desligado de fábrica (ContinueOption).
         Ajuste(R.string.co_titulo, { getString(if (br.paulo.tvlauncher.home.ContinueOption.on(this)) R.string.co_mostrar else R.string.co_esconder) }) { _ ->
             val on = !br.paulo.tvlauncher.home.ContinueOption.on(this)
@@ -123,6 +124,12 @@ class FineTuneActivity : Activity() {
             val m = br.paulo.tvlauncher.home.AllAppsLayout.Mode.entries
             nomeFormaTodos(m[Math.floorMod(br.paulo.tvlauncher.home.AllAppsLayout.mode(this).ordinal + passo, m.size)]
                 .also { br.paulo.tvlauncher.settings.Extras.definirNumero(this, br.paulo.tvlauncher.home.AllAppsLayout.KEY, it.ordinal) })
+        },
+        // Tamanho dos cartões de "Todos os apps" (pedido nº 1 dos concorrentes: escolher quantos cabem por fileira).
+        Ajuste(R.string.aa_tam_titulo, { getString(tamanhosTodos[br.paulo.tvlauncher.home.AllAppsLayout.size(this)]) }) { passo ->
+            val n = Math.floorMod(br.paulo.tvlauncher.home.AllAppsLayout.size(this) + passo, 3)
+            br.paulo.tvlauncher.home.AllAppsLayout.setSize(this, n)
+            getString(tamanhosTodos[n])
         },
         // Cartões dos apps (itens 3+4, 21/11/2026): as duas propostas para o Paulo comparar vendo a tela.
         Ajuste(R.string.ac_cartoes, { nomeCartoes(br.paulo.tvlauncher.home.AppChannels.mode(this)) }) { passo ->
@@ -199,6 +206,9 @@ class FineTuneActivity : Activity() {
         val S = br.paulo.tvlauncher.home.StripHome
         fun o() = S.options(this)
         fun gira(key: String, atual: Int, total: Int, passo: Int) = S.next(this, key, atual, total, passo)
+        // Na pele do vidro escuro o vão e os cantos são os das Fileiras (8 dp, Paulo 28/11/2026): as linhas só aparecem
+        // quando mudam a barra de algum mundo (varredura de 03/12/2026).
+        fun aplica(regra: (br.paulo.tvlauncher.home.StripHome.Options) -> Boolean) = S.appliesInAnyWorld(this, regra)
         val descs = listOf(R.string.st_desc_fixa, R.string.st_desc_viva)
         val formatos = br.paulo.tvlauncher.home.nomesDosFormatos(this)
         val tamanhos = listOf(R.string.st_pequeno, R.string.st_medio, R.string.st_grande)
@@ -219,8 +229,8 @@ class FineTuneActivity : Activity() {
             Ajuste(R.string.st_desc, { getString(descs[o().desc.ordinal]) }) { p -> getString(descs[gira(S.KEY_DESC, o().desc.ordinal, 2, p)]) },
             Ajuste(R.string.st_formato, { formatos[o().format.ordinal] }) { p -> formatos[gira(S.KEY_FORMAT, o().format.ordinal, formatos.size, p)] },
             Ajuste(R.string.st_tamanho, { getString(tamanhos[o().size.ordinal]) }) { p -> getString(tamanhos[gira(S.KEY_SIZE, o().size.ordinal, 3, p)]) },
-            Ajuste(R.string.st_espaco, { getString(espacos[o().gap.ordinal]) }) { p -> getString(espacos[gira(S.KEY_GAP, o().gap.ordinal, 3, p)]) },
-            Ajuste(R.string.st_cantos, { getString(cantos[o().corners.ordinal]) }) { p -> getString(cantos[gira(S.KEY_CORNERS, o().corners.ordinal, 3, p)]) },
+            Ajuste(R.string.st_espaco, { getString(espacos[o().gap.ordinal]) }, mostra = { aplica { it.gapApplies } }) { p -> getString(espacos[gira(S.KEY_GAP, o().gap.ordinal, 3, p)]) },
+            Ajuste(R.string.st_cantos, { getString(cantos[o().corners.ordinal]) }, mostra = { aplica { it.cornersApply } }) { p -> getString(cantos[gira(S.KEY_CORNERS, o().corners.ordinal, 3, p)]) },
             Ajuste(R.string.st_proprios, { getString(proprios[o().own.ordinal]) }) { p -> getString(proprios[gira(S.KEY_OWN, o().own.ordinal, 3, p)]) },
             Ajuste(R.string.st_personalidade, { getString(personalidades[o().mood.ordinal]) }) { p -> getString(personalidades[gira(S.KEY_MOOD, o().mood.ordinal, 3, p)]) },
             // Animação do ícone grande do mundo (Paulo, 25/11/2026: os 3 estilos como opção, Pequena cena de padrão).
@@ -295,6 +305,7 @@ class FineTuneActivity : Activity() {
     })
 
 
+    private val tamanhosTodos = listOf(R.string.st_pequeno, R.string.ck_padrao, R.string.st_grande)
     private fun nomeFormaTodos(k: br.paulo.tvlauncher.home.AllAppsLayout.Mode) = getString(when (k) {
         br.paulo.tvlauncher.home.AllAppsLayout.Mode.SHELVES -> R.string.aa_layout_shelves
         br.paulo.tvlauncher.home.AllAppsLayout.Mode.FOLDERS -> R.string.aa_layout_folders
@@ -374,10 +385,4 @@ class FineTuneActivity : Activity() {
         })
     }
 
-    private fun nomeRitmo(r: br.paulo.tvlauncher.home.CrossRhythm) = getString(when (r) {
-        br.paulo.tvlauncher.home.CrossRhythm.BEFORE -> R.string.rt_antes
-        br.paulo.tvlauncher.home.CrossRhythm.TIGHT -> R.string.rt_a
-        br.paulo.tvlauncher.home.CrossRhythm.FRAMED -> R.string.rt_b
-        br.paulo.tvlauncher.home.CrossRhythm.AIRY -> R.string.rt_c
-    })
 }

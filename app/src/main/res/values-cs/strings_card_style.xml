@@ -6,8 +6,6 @@
     <string name="ft_abrir_det">Písmo, hodiny, barva zvýraznění a rohy, živě</string>
     <string name="cs_destaque">Barva zvýraznění</string>
     <string name="cs_cantos">Rohy</string>
-    <string name="cs_brilho">Záře fokusu</string>
-    <string name="cs_tamanho">Velikost kříže</string>
     <string name="cs_ceu">Obloha</string>
     <string name="cs_lilas">Šeřík</string>
     <string name="cs_retos">Hranaté</string>
@@ -15,8 +13,6 @@
     <string name="cs_sem">Vypnuto</string>
     <string name="cs_suave">Jemná</string>
     <string name="cs_forte">Silná</string>
-    <string name="cs_menor">Menší</string>
-    <string name="cs_maior">Větší</string>
     <string name="bg_tintura">Barva přes pozadí</string>
     <string name="bg_cor">Barva pozadí</string>
     <string name="bg_desfoque">Rozostření pozadí</string>

@@ -3,6 +3,7 @@
 <resources>
     <string name="uso_titulo">Меню настроек</string>
     <string name="uso_det">«Основное» скрывает технические вкладки (Дом и автоматизация, Удалённый доступ, Расширенные). Ничего не отключается.</string>
+    <string name="uso_det_cuida">«Для близких» скрывает технические вкладки (Дом и автоматизация, Удалённый доступ, Расширенные). Ничего не отключается.</string>
     <string name="uso_simples">Основное</string>
     <string name="uso_completo">Полный</string>
     <string name="uso_cuida">Для близких</string>
@@ -11,7 +12,7 @@
     <string name="uso_completo_det">Всё: управление с телефона, устройства дома, сетевой диск и дополнительные настройки.</string>
     <string name="uso_cuidar_longe">Забота на расстоянии</string>
     <string name="uso_cuidar_longe_det">Выключено, пока живущий там человек не согласится на телевизоре.</string>
-    <string name="uso_cartoes">Крупные карточки на главном экране</string>
-    <string name="uso_cartoes_det">Несколько крупных приложений, название озвучивается, кнопка «Позвать на помощь». Для отключения нужен PIN.</string>
+    <string name="uso_cartoes">Крупные карточки вместо главного экрана</string>
+    <string name="uso_cartoes_det">Несколько крупных приложений, название озвучивается, кнопка «Позвать на помощь» (после настройки семейного телефона). Для отключения нужен PIN.</string>
     <string name="uso_trocar_det">Сейчас: %1$s.</string>
 </resources>

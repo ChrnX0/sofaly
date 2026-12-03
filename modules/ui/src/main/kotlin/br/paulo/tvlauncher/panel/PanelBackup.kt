@@ -3,7 +3,7 @@ package br.paulo.tvlauncher.panel
 import android.os.Handler
 import android.os.Looper
 import android.os.Process
-import br.paulo.tvlauncher.BackupNoturno
+import br.paulo.tvlauncher.backup.BackupNoturno
 import br.paulo.tvlauncher.LoginGoogle
 import br.paulo.tvlauncher.RecuperacaoTv
 import br.paulo.tvlauncher.backup.BackupAutomatico
@@ -347,6 +347,36 @@ internal fun PainelWeb.driveCopias(): Resposta {
     return json(200, JSONObject().put("copias", JSONArray().apply {
         for (c in copias) put(JSONObject().put("id", c.id).put("nome", c.nome).put("tamanho", c.tamanho))
     }))
+}
+
+/**
+ * Uma das cópias trancadas que o backup noturno guarda NA TV (achado 24, 03/12/2026: só eram listadas). Baixar leva os
+ * segredos da casa, trancados pela senha do backup: pede o PIN de novo, como baixar o backup completo. O nome vem da
+ * consulta e só vale um nome nosso dentro da pasta (BackupNoturno.localCopy).
+ */
+internal fun PainelWeb.backupNoturnoCopia(req: Requisicao, token: String?, ip: String): Resposta {
+    if (!sessoes.elevada(token)) return precisaPin()
+    val nome = req.consulta["nome"] ?: ""
+    val f = BackupNoturno.localCopy(app, nome) ?: return erro(404, "essa cópia não existe")
+    PainelArmazem.registrar(app, ip, "baixar cópia noturna $nome", "ok")
+    return Resposta(200, "application/json; charset=utf-8", f.readBytes(),
+        mapOf("Content-Disposition" to "attachment; filename=\"$nome\"", "Cache-Control" to "no-store"))
+}
+
+/** Restaura uma cópia noturna da TV: mesmo caminho do "Restaurar do Google Drive" (senha do backup + PIN de novo). */
+internal fun PainelWeb.backupNoturnoRestaurar(req: Requisicao, token: String?, ip: String): Resposta {
+    if (!sessoes.elevada(token)) return precisaPin()
+    val o = corpoJson(req) ?: return erro(400, "JSON inválido")
+    val nome = o.optString("nome")
+    val senha = o.optString("senha")
+    if (!CofreBackup.senhaValida(senha)) return erro(400, "a senha do backup precisa ter de 8 a 128 caracteres")
+    val f = BackupNoturno.localCopy(app, nome) ?: return erro(404, "essa cópia não existe")
+    return try {
+        restaurarTexto(f.readText(), token, ip, "restaurar cópia noturna $nome", completo = true) { BackupCompleto.importar(app, it, senha) }
+    } catch (e: CofreBackup.SenhaErrada) {
+        PainelArmazem.registrar(app, ip, "restaurar cópia noturna $nome", "senha errada")
+        erro(400, "senha do backup errada (ou o arquivo foi alterado)")
+    }
 }
 
 internal fun PainelWeb.restaurarCopiaAutomatica(req: Requisicao, token: String?, ip: String): Resposta {

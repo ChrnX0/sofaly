@@ -665,7 +665,7 @@
     <string name="fp_ok">완료: %1$s의 사진이 이제 프로필 버튼에 표시됩니다.</string>
     <string name="fp_sem_foto">%1$s(으)로 로그인했지만 사진을 저장할 수 없었습니다. 다시 시도하거나 웹 패널(화면 보호기 사진 탭)에서 사진을 보내세요.</string>
     <string name="fp_falha">실패: %1$s</string>
-    <string name="fp_sem_google">이 TV에는 아직 Google 로그인이 설정되어 있지 않습니다.\n\n프로필 버튼에 사진을 넣는 두 가지 방법:\n• 웹 패널 › 화면 보호기 사진 탭 › TV 프로필: 휴대폰의 아무 사진이나 선택.\n• Google 로그인 설정(웹 패널 › Claude 탭) 후 여기로 돌아와 계정 사진 가져오기.</string>
+    <string name="fp_sem_google">이 TV에는 아직 Google 로그인이 설정되어 있지 않습니다.\n\n프로필 버튼에 사진을 넣는 두 가지 방법:\n• 웹 패널 › 설정 › TV와 영화 › TV 프로필: 휴대폰의 아무 사진이나 선택.\n• Google 로그인 설정(웹 패널 › 설정 › 원격 액세스 › Google 계정으로 로그인) 후 여기로 돌아와 계정 사진 가져오기.</string>
     <string name="vod_capitulo_n">챕터 %1$d</string>
     <string name="vod_capitulos_titulo">챕터</string>
     <string name="vod_capitulos_opcao">챕터(%1$d)</string>

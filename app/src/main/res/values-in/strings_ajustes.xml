@@ -40,7 +40,7 @@
     <string name="cfg2_apps_visita_sub">ini hilang saat mode tamu aktif</string>
     <string name="cfg2_some_visita">disembunyikan untuk tamu</string>
     <string name="cfg2_fica_visita">tetap</string>
-    <string name="cfg2_casa_det">Lampu, colokan, dan adegan dari Google Home atau Home Assistant</string>
+    <string name="cfg2_casa_det">Lampu, colokan, dan adegan dari Home Assistant</string>
     <string name="oc_titulo">Aplikasi tersembunyi</string>
     <string name="oc_subtitulo">yang tersembunyi tampil lebih dulu</string>
     <string name="oc_nenhum">Tidak ada aplikasi tersembunyi</string>
@@ -93,13 +93,13 @@
     <string name="vq_texto">Pindai dengan ponsel untuk menyimpannya atau mengirimnya ke orang lain yang memakai Sofaly.</string>
     <string name="vq_fechar">Tutup</string>
     <string name="pl_titulo">Paket</string>
-    <string name="pl_texto">Semuanya gratis selama penjualan belum dibuka. Nanti, Pro dan Ultra dibeli di ponsel.</string>
+    <string name="pl_texto">Semuanya gratis untuk saat ini.</string>
     <string name="pl_basico">Dasar</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Layar utama, screensaver\n• Alarm, layar mudah\n• Pemutar dan radio\n• 1 daftar IPTV\n• 3 tema dan foto Anda sendiri</string>
     <string name="pl_pro_itens">• Semua di Dasar\n• Banyak daftar IPTV, perekaman\n• Panel web lengkap\n• Claude, rutinitas, Home Assistant\n• Semua tema, cadangan cloud</string>
-    <string name="pl_ultra_itens">• Semua di Pro\n• Cuaca lebih akurat (3 model)\n• Halaman film lengkap\n• Subtitle otomatis\n• Hingga 3 TV</string>
+    <string name="pl_ultra_itens">• Semua di Pro\n• Cuaca lebih akurat (3 model)\n• Peduli dari jauh\n• Subtitle otomatis\n• Hingga 3 TV</string>
     <string name="pl_qr">Pindai dengan ponsel untuk melihat harga dan membeli.</string>
     <string name="pl_assinar">Berlangganan</string>
     <string name="pl_assinar_preco">Berlangganan · %1$s</string>
@@ -110,4 +110,6 @@
     <string name="cfg_sec_tema">Tema dan latar</string>
     <string name="cfg_sec_leitura">Membaca</string>
     <string name="cfg_sec_inicio">Layar utama</string>
+    <string name="cl_calibrar">Kalibrasi gambar</string>
+    <string name="cl_calibrar_det">Pola uji: abu-abu, hampir hitam dan hampir putih, tepi, warna, dan garis</string>
 </resources>

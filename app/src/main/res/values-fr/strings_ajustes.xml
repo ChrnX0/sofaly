@@ -40,7 +40,7 @@
     <string name="cfg2_apps_visita_sub">celles-ci disparaissent en mode invité</string>
     <string name="cfg2_some_visita">masquée pour les invités</string>
     <string name="cfg2_fica_visita">reste</string>
-    <string name="cfg2_casa_det">Lampes, prises et scènes de Google Home ou Home Assistant</string>
+    <string name="cfg2_casa_det">Lampes, prises et scènes de Home Assistant</string>
     <string name="oc_titulo">Apps masquées</string>
     <string name="oc_subtitulo">les masquées d’abord</string>
     <string name="oc_nenhum">Aucune app masquée</string>
@@ -93,13 +93,13 @@
     <string name="vq_texto">Scannez-le avec votre téléphone pour le garder ou l’envoyer à quelqu’un qui a Sofaly.</string>
     <string name="vq_fechar">Fermer</string>
     <string name="pl_titulo">Formules</string>
-    <string name="pl_texto">Tout est gratuit tant que la vente n’est pas ouverte. Plus tard, Pro et Ultra s’achètent sur le téléphone.</string>
+    <string name="pl_texto">Tout est gratuit pour le moment.</string>
     <string name="pl_basico">Essentiel</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Écran d’accueil, économiseur d’écran\n• Réveil, écran facile\n• Lecteur et radios\n• 1 liste IPTV\n• 3 thèmes et votre propre photo</string>
     <string name="pl_pro_itens">• Tout Essentiel\n• Plusieurs listes IPTV, enregistrement\n• Panneau web complet\n• Claude, routines, Home Assistant\n• Tous les thèmes, sauvegarde cloud</string>
-    <string name="pl_ultra_itens">• Tout Pro\n• Météo plus précise (3 modèles)\n• Fiches de films complètes\n• Sous-titres automatiques\n• Jusqu’à 3 téléviseurs</string>
+    <string name="pl_ultra_itens">• Tout Pro\n• Météo plus précise (3 modèles)\n• Veiller à distance\n• Sous-titres automatiques\n• Jusqu’à 3 téléviseurs</string>
     <string name="pl_qr">Scannez avec votre téléphone pour voir les prix et acheter.</string>
     <string name="pl_assinar">S’abonner</string>
     <string name="pl_assinar_preco">S’abonner · %1$s</string>
@@ -110,4 +110,6 @@
     <string name="cfg_sec_tema">Thème et fond</string>
     <string name="cfg_sec_leitura">Lecture</string>
     <string name="cfg_sec_inicio">Écran d’accueil</string>
+    <string name="cl_calibrar">Calibrage de l’image</string>
+    <string name="cl_calibrar_det">Mires de test : gris, quasi-noir et quasi-blanc, bords, couleurs et lignes</string>
 </resources>

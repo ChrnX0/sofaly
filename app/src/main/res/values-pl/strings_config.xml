@@ -120,13 +120,14 @@
     <string name="cl_protetor">Wygaszacz</string>
     <string name="cl_protetor_det">Czas bezczynności przed wygaszaczem</string>
     <string name="cl_desligar">Wyłącz przy bezczynności</string>
-    <string name="cl_desligar_det">Odtwarzane wideo liczy się jako użycie; ostrzega 60 s wcześniej</string>
-    <string name="cl_visita_det">Ukrywa profil, kalendarz i zaznaczone poniżej aplikacje</string>
+    <string name="cl_desligar_det">Dźwięk odtwarzany w dowolnej aplikacji liczy się jako użycie (do 3 godz. bez naciśnięcia przycisku); ostrzega 60 s wcześniej</string>
+    <string name="cl_visita_det">Ukrywa profil, kalendarz i wybrane przez ciebie aplikacje</string>
     <string name="cl_apps_visita">Aplikacje ukryte w trybie gościa</string>
     <string name="cl_carregando_apps">Ładowanie aplikacji…</string>
     <string name="cl_vpn_nao_fixa">launcher nie przypina VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, zawsze włączona</string>
     <string name="cl_vpn_precisa_dono">wymaga, aby launcher był właścicielem telewizora (Device Owner)</string>
+    <string name="cl_vpn_nenhuma_instalada">zainstaluj aplikację VPN, która może być zawsze włączona (np. WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s odmówiła stałego działania</string>
     <string name="cl_painel_navegador">Panel w przeglądarce</string>
     <string name="cl_painel_defina">ustaw PIN poniżej, aby go włączyć</string>
@@ -143,7 +144,7 @@
     <string name="cl_pin_atual">Bieżący PIN</string>
     <string name="cl_entrar_celular">Logowanie z telefonu</string>
     <string name="cl_entrar_celular_det">Pokazuje kod QR: telefon go skanuje i otwiera panel bez PIN-u</string>
-    <string name="cl_ligue_painel">najpierw włącz panel (wiersz Panel powyżej)</string>
+    <string name="cl_ligue_painel">najpierw włącz Panel w przeglądarce (Ustawienia › Dostęp zdalny)</string>
     <string name="cl_pin_painel">PIN panelu</string>
     <string name="cl_ultimos">Ostatnie dostępy</string>
     <string name="cl_nenhum_ainda">jeszcze brak</string>
@@ -167,7 +168,7 @@
     <string name="cl_escondido">ukryty na telewizorze</string>
     <string name="cl_limpeza">Porządki w preinstalowanych aplikacjach</string>
     <string name="cl_nenhum_liberado">Nie zwolniono jeszcze żadnej aplikacji</string>
-    <string name="cl_nenhum_liberado_det">Pokazują się tylko aplikacje przetestowane pojedynczo na tym telewizorze (zob. Debloat.kt)</string>
+    <string name="cl_nenhum_liberado_det">Pokazują się tylko aplikacje przetestowane pojedynczo na tym telewizorze</string>
     <string name="cl_ocultar_perde">ukrycie wyłącza: %1$s</string>
     <string name="cl_nao_mudou">nie udało się zmienić (brak Device Owner i sparowanej wbudowanej powłoki?)</string>
     <string name="cl_sugestoes">Propozycje dla tego telewizora</string>
@@ -199,7 +200,7 @@
     <string name="cl_gravando">zapisywanie…</string>
     <string name="cl_pin_definido">PIN ustawiony</string>
     <string name="cl_cep">CEP – brazylijski kod pocztowy (8 cyfr)</string>
-    <string name="cl_numero_casa">Numer domu (opcjonalnie)</string>
+    <string name="cl_numero_casa">Numer domu (opcjonalnie, nie zmienia prognozy)</string>
     <string name="cl_ligado">wł.</string>
     <string name="cl_desligado">wył.</string>
     <string name="cl_db_talkback_perde">czytnik ekranu dla osób niewidomych</string>
@@ -247,4 +248,11 @@
     <string name="cl_vd_sem_resposta">brak odpowiedzi</string>
     <string name="cl_vd_pronto">gotowe: launcher jest teraz właścicielem urządzenia</string>
     <string name="cl_vd_google_voltando">" (Google jeszcze wraca; samonaprawa kończy się w ciągu 10 min)"</string>
+    <string name="cl_sono_titulo">Dźwięk do spania</string>
+    <string name="cl_sono_det">Gra, gdy działa wyłącznik czasowy, aż telewizor się wyłączy</string>
+    <string name="cl_sono_branco">Biały szum</string>
+    <string name="cl_sono_rosa">Różowy szum</string>
+    <string name="cl_sono_marrom">Brązowy szum</string>
+    <string name="fb_confirmar_apps">Naciśnij OK jeszcze raz, aby z powrotem pokazać %1$d aplikacji. Sofaly zostaje ekranem głównym.</string>
+    <string name="fb_confirmar_dns">Naciśnij OK jeszcze raz, aby przywrócić DNS. Sofaly zostaje ekranem głównym.</string>
 </resources>

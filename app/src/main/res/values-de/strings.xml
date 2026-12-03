@@ -665,7 +665,7 @@
     <string name="fp_ok">Fertig: das Foto von %1$s ist jetzt auf der Profiltaste.</string>
     <string name="fp_sem_foto">Angemeldet als %1$s, aber das Foto konnte nicht gespeichert werden. Versuche es erneut oder schicke ein Foto über das Web-Panel (Tab Fotos für den Bildschirmschoner).</string>
     <string name="fp_falha">Hat nicht geklappt: %1$s</string>
-    <string name="fp_sem_google">Die Google-Anmeldung ist auf diesem Fernseher noch nicht eingerichtet.\n\nZwei Wege, ein Foto auf die Profiltaste zu bringen:\n• Web-Panel > Tab Fotos für den Bildschirmschoner > Profile des Fernsehers: wähle ein beliebiges Bild vom Handy.\n• Richte die Google-Anmeldung ein (Web-Panel > Tab Claude) und komm hierher zurück, um das Kontofoto zu holen.</string>
+    <string name="fp_sem_google">Die Google-Anmeldung ist auf diesem Fernseher noch nicht eingerichtet.\n\nZwei Wege, ein Foto auf die Profiltaste zu bringen:\n• Web-Panel › Einstellungen › TV und Filme › Profile des Fernsehers: wähle ein beliebiges Bild vom Handy.\n• Richte die Google-Anmeldung ein (Web-Panel › Einstellungen › Fernzugriff › Anmeldung mit Google-Konto) und komm hierher zurück, um das Kontofoto zu holen.</string>
     <string name="vod_capitulo_n">Kapitel %1$d</string>
     <string name="vod_capitulos_titulo">Kapitel</string>
     <string name="vod_capitulos_opcao">Kapitel (%1$d)</string>

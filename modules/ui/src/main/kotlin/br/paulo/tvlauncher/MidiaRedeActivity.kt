@@ -38,6 +38,7 @@ import br.paulo.tvlauncher.panel.Upnp
 import br.paulo.tvlauncher.panel.WebDav
 import br.paulo.tvlauncher.player.CatalogoPasta
 import br.paulo.tvlauncher.player.ContaMidia
+import br.paulo.tvlauncher.player.Conforto
 import br.paulo.tvlauncher.player.FimDoVideo
 import br.paulo.tvlauncher.player.FontesMidia
 import br.paulo.tvlauncher.player.Idioma
@@ -45,10 +46,22 @@ import br.paulo.tvlauncher.player.InfoExternaCache
 import br.paulo.tvlauncher.player.Jellyfin
 import br.paulo.tvlauncher.player.MidiaArmazem
 import br.paulo.tvlauncher.player.Plex
+import br.paulo.tvlauncher.settings.SettingsHost
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.image.SampleSize
+import br.paulo.tvlauncher.player.aparelho
+import br.paulo.tvlauncher.player.formularioArquivos
+import br.paulo.tvlauncher.player.formularioJellyfin
+import br.paulo.tvlauncher.player.formularioLink
+import br.paulo.tvlauncher.player.formularioSmb
+import br.paulo.tvlauncher.player.formularioWebDav
+import br.paulo.tvlauncher.player.loginBox
+import br.paulo.tvlauncher.player.loginDrive
+import br.paulo.tvlauncher.player.loginDropbox
+import br.paulo.tvlauncher.player.loginOneDrive
+import br.paulo.tvlauncher.player.loginPlex
 
 /**
  * Mídias da rede (card "Na rede" da HOME). 07/11/2026: DLNA, pasta compartilhada e Jellyfin. 10/11/2026: Plex (login
@@ -349,7 +362,34 @@ class MidiaRedeActivity : Activity() {
         if (!usando) br.paulo.tvlauncher.screensaver.SleepingHome.setBackground(this, br.paulo.tvlauncher.screensaver.SleepingHome.BG_PHOTOS)
         val nivel = pilha.lastOrNull() ?: return
         pilha[pilha.lastIndex] = Nivel(nivel.titulo, nivel.origem, nivel.itens.toMutableList().also { it[pos] = linhaFotos(f) }, pos, nivel.lidos)
+        // Com a home que só escurece (o padrão) o descanso não abre na HOME e as fotos não apareciam ali, mas a tela dizia
+        // que estavam em uso (caça 03/12/2026; o painel já avisava, PanelScreensaver.homeEscurece). Pergunta se troca o
+        // modo: a escolha é da casa, nada muda sozinho.
+        if (!usando && SettingsHost.homeDims(this)) { perguntarModoDasFotos(); return }
         desenhar(getString(if (usando) R.string.rede_fotos_paradas else R.string.rede_fotos_usando))
+    }
+
+    /**
+     * O OK na linha "Usar estas fotos" de uma pasta aberta, sem passar pela rede: o teste de comportamento da pergunta
+     * da home que escurece (IdleRecapPhotosTest, no :app; por isso não é internal) entra por aqui com uma pasta qualquer.
+     */
+    @androidx.annotation.VisibleForTesting(otherwise = androidx.annotation.VisibleForTesting.PRIVATE)
+    fun okEmFotos(origem: FotosRede.Origem, quantas: Int) {
+        val f = FotosNoProtetor(origem, quantas)
+        pilha += Nivel(origem.nome, null, listOf(linhaFotos(f)), 0)
+        alternarFotos(0, f)
+    }
+
+    /** As fotos foram escolhidas com a home em "vai escurecendo": trocar para o descanso de tela ou manter (e dizer onde aparecem). */
+    private fun perguntarModoDasFotos() {
+        val modo = getString(R.string.sh_modo); val escurecer = getString(R.string.sh_modo_escurecer); val descanso = getString(R.string.sh_modo_descanso)
+        Estilo.lista(this, getString(R.string.net_photos_dim_title),
+            listOf(getString(R.string.net_photos_dim_switch, descanso), getString(R.string.net_photos_dim_keep, escurecer)),
+            rodape = getString(R.string.net_photos_dim_text, modo, escurecer, descanso),
+            // Manter ou VOLTAR: as fotos ficam escolhidas e a tela diz onde elas aparecem.
+            aoFechar = { if (!isDestroyed && SettingsHost.homeDims(this)) desenhar(getString(R.string.net_photos_dim_kept)) }) { i ->
+            if (i == 0) { SettingsHost.setHomeDims(this, false); desenhar(getString(R.string.rede_fotos_usando)) }
+        }
     }
 
     // ---------------------------------------------------------------- elevação 7.1: biblioteca única
@@ -594,15 +634,17 @@ class MidiaRedeActivity : Activity() {
         val prox = FilaRede.proximo(tipos, tocandoPos, tipo)
         val e = ((nivel.itens.getOrNull(prox) as? Linha)?.alvo as? Upnp.Entrada)
         val url = e?.url
-        when (if (url == null) FilaRede.Passo.NADA else FilaRede.depois(tipo, terminou, true, desligou, seguidos)) {
+        // A contagem das Configurações (Conforto.contagem) vale aqui também: 0 = "não começar sozinho" (03/12/2026).
+        val contagem = Conforto.contagem(this)
+        when (if (url == null) FilaRede.Passo.NADA else FilaRede.depois(tipo, terminou, true, desligou, seguidos, contagem)) {
             FilaRede.Passo.TOCAR_JA -> tocar(prox, e!!, url!!)
-            FilaRede.Passo.CONTAR -> contar(prox, e!!, url!!, FimDoVideo.CONTAGEM_S)
+            FilaRede.Passo.CONTAR -> contar(prox, e!!, url!!, contagem)
             FilaRede.Passo.PERGUNTAR -> { lista.setSelection(prox); nivel.foco = prox; aviso.text = getString(R.string.rede_ainda_assistindo, e!!.titulo) }
             FilaRede.Passo.NADA -> {}
         }
     }
 
-    /** "Próximo em 10 s": o foco já fica no próximo (OK começa agora); qualquer outra tecla cancela. */
+    /** "Próximo em N s" (N = Conforto.contagem): o foco já fica no próximo (OK começa agora); qualquer outra tecla cancela. */
     private fun contar(pos: Int, e: Upnp.Entrada, url: String, resta: Int) {
         lista.setSelection(pos); lista.requestFocus()
         aviso.text = getString(R.string.rede_proximo_em, e.titulo, resta)

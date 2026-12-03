@@ -3,6 +3,7 @@
 <resources>
     <string name="uso_titulo">Menu des paramètres</string>
     <string name="uso_det">Essentiel masque les onglets techniques (Maison et automatisations, Accès à distance, Avancé). Rien n’est désactivé.</string>
+    <string name="uso_det_cuida">« Pour un proche » masque les onglets techniques (Maison et automatisations, Accès à distance, Avancé). Rien n’est désactivé.</string>
     <string name="uso_simples">Essentiel</string>
     <string name="uso_completo">Complet</string>
     <string name="uso_cuida">Pour un proche</string>
@@ -11,7 +12,7 @@
     <string name="uso_completo_det">Tout : contrôle depuis le téléphone, appareils de la maison, lecteur réseau et options avancées.</string>
     <string name="uso_cuidar_longe">Veiller à distance</string>
     <string name="uso_cuidar_longe_det">Désactivé tant que la personne qui vit là n\'a pas accepté sur la TV.</string>
-    <string name="uso_cartoes">Grandes cartes sur l\'écran d\'accueil</string>
-    <string name="uso_cartoes_det">Quelques grandes applis, nom lu à voix haute et bouton \"Demander de l\'aide\". Pour désactiver, le PIN est demandé.</string>
+    <string name="uso_cartoes">Grandes cartes à la place de l\'écran d\'accueil</string>
+    <string name="uso_cartoes_det">Quelques grandes applis, noms lus à voix haute et un bouton \"Demander de l\'aide\" (une fois un téléphone de la famille configuré). Pour désactiver, le PIN est demandé.</string>
     <string name="uso_trocar_det">Actuellement : %1$s.</string>
 </resources>

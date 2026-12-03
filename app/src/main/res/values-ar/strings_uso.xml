@@ -3,6 +3,7 @@
 <resources>
     <string name="uso_titulo">قائمة الإعدادات</string>
     <string name="uso_det">الأساسي يُخفي التبويبات التقنية (المنزل والأتمتة، الوصول عن بُعد، متقدم). لا يُطفأ شيء.</string>
+    <string name="uso_det_cuida">«لشخص أعتني به» يُخفي التبويبات التقنية (المنزل والأتمتة، الوصول عن بُعد، متقدم). لا يُطفأ شيء.</string>
     <string name="uso_simples">أساسي</string>
     <string name="uso_completo">كامل</string>
     <string name="uso_cuida">لشخص أعتني به</string>
@@ -11,7 +12,7 @@
     <string name="uso_completo_det">كل شيء: التحكم من الهاتف، أجهزة المنزل، محرك الشبكة والخيارات المتقدمة.</string>
     <string name="uso_cuidar_longe">الرعاية عن بُعد</string>
     <string name="uso_cuidar_longe_det">مُطفأ حتى يوافق ساكن المنزل على التلفاز.</string>
-    <string name="uso_cartoes">بطاقات كبيرة على الشاشة الرئيسية</string>
-    <string name="uso_cartoes_det">تطبيقات قليلة كبيرة، ويُقرأ الاسم بصوت عالٍ، وزر \"طلب المساعدة\". إيقافه يطلب الرمز.</string>
+    <string name="uso_cartoes">بطاقات كبيرة بدل الشاشة الرئيسية</string>
+    <string name="uso_cartoes_det">تطبيقات قليلة كبيرة، ويُقرأ الاسم بصوت عالٍ، وزر “اطلب المساعدة” (بعد إعداد هاتف العائلة). إيقافه يطلب الرمز.</string>
     <string name="uso_trocar_det">الآن: %1$s.</string>
 </resources>

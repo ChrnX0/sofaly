@@ -26,4 +26,6 @@
     <string name="bk_motivo_senha">Heslo není správné.</string>
     <string name="bk_motivo_invalido">Tento soubor není záloha Sofaly, nebo je poškozený.</string>
     <string name="bk_motivo_ler">Nelze přečíst (síť nebo úložiště).</string>
+    <string name="bkn_restaurar_local">Obnovit kopii z této televize</string>
+    <string name="bkn_nenhuma_local">V této televizi zatím nejsou žádné kopie. První vznikne příští noc, nebo přes Zálohovat nyní.</string>
 </resources>

@@ -478,12 +478,12 @@
 
     <section id="abaAjustes" class="painel-aba hub" hidden>
       <h1 class="titulo-pagina">Configurações</h1>
-      <p class="explica-pagina">As mesmas abas das Configurações da TV: o que mudar aqui aparece lá, e o contrário também.</p>
+      <p class="explica-pagina">As mesmas opções das Configurações da TV (agrupadas em abas): o que mudar aqui aparece lá, e o contrário também.</p>
       <div class="lista-hub">
         <button type="button" class="linha-hub" data-aba="telainicial"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-paleta"/></svg></span><span class="txt"><span class="t">Tela inicial</span><span class="s">Tema, tamanho da letra, previsão do tempo e o que aparece na tela inicial</span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
         <button type="button" class="linha-hub" data-aba="tvfilmes"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-filme"/></svg></span><span class="txt"><span class="t">TV e filmes</span><span class="s">Contas de canais, áudio, legendas, serviços de filmes e addons</span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
-        <button type="button" class="linha-hub" data-aba="familia"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-familia"/></svg></span><span class="txt"><span class="t">Família</span><span class="s">Controle parental, PIN das crianças, hora de dormir, visitas e cuidar de longe</span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
-        <button type="button" class="linha-hub" data-aba="energia"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-energia"/></svg></span><span class="txt"><span class="t">Tela e energia</span><span class="s">Protetor de tela, fotos, mural e desligar sozinha</span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
+        <button type="button" class="linha-hub" data-aba="familia"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-familia"/></svg></span><span class="txt"><span class="t">Família</span><span class="s">Controle parental, PIN das crianças, hora de dormir, visitas, mural e cuidar de longe</span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
+        <button type="button" class="linha-hub" data-aba="energia"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-energia"/></svg></span><span class="txt"><span class="t">Tela e energia</span><span class="s">Protetor de tela, fotos e desligar sozinha</span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
         <button type="button" class="linha-hub" data-aba="celular"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-celular"/></svg></span><span class="txt"><span class="t">Celular e TV</span><span class="s">Calibrar a imagem e o som pelo celular, achar o controle, microfone e câmera</span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
         <button type="button" class="linha-hub" data-aba="casa"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-casa"/></svg></span><span class="txt"><span class="t">Casa e automações</span><span class="s">Automações, casa conectada e o que se configura pelo celular</span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
         <button type="button" class="linha-hub" data-aba="remoto"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-acessos"/></svg></span><span class="txt"><span class="t">Acesso remoto</span><span class="s">Painel no navegador, PIN, unidade de rede e o Claude pela internet</span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
@@ -517,7 +517,7 @@
         <label data-atalho="config:avisoTemperatura"><input id="cfgTemperatura" type="checkbox"> Aviso de calor ou frio forte (“Beba água”)</label>
       </div>
       <div id="cartaoIcones" class="cartao">
-        <h2>Ícones da cruz</h2>
+        <h2>Ícones da tela inicial</h2>
         <p class="aviso">O conjunto vale para todos os ícones do Sofaly. Embaixo, troque um por um: a troca vence o conjunto.</p>
         <label class="linha-valor"><span class="nome">Conjunto</span><select id="cfgConjuntoIcones" aria-label="Conjunto"></select></label>
         <div id="listaIcones" class="lista-icones"></div>
@@ -560,8 +560,6 @@
           <label class="linha-fino"><span>Cor da hora</span><select data-fino="hc" aria-label="Cor da hora"><option value="0">Padrão</option><option value="1">Laranja</option><option value="2">Creme</option><option value="3">Âmbar</option><option value="4">Verde-água</option></select></label>
           <label class="linha-fino"><span>Cor de destaque</span><select data-fino="ac" aria-label="Cor de destaque"><option value="0">Laranja</option><option value="1">Âmbar</option><option value="2">Verde-água</option><option value="3">Céu</option><option value="4">Lilás</option></select></label>
           <label class="linha-fino"><span>Cantos</span><select data-fino="co" aria-label="Cantos"><option value="0">Retos</option><option value="1">Padrão</option><option value="2">Redondos</option></select></label>
-          <label class="linha-fino"><span>Brilho do foco</span><select data-fino="gl" aria-label="Brilho do foco"><option value="0">Desligado</option><option value="1">Suave</option><option value="2">Forte</option></select></label>
-          <label class="linha-fino"><span>Tamanho da cruz</span><select data-fino="sz" aria-label="Tamanho da cruz"><option value="0">Menor</option><option value="1">Padrão</option><option value="2">Maior</option></select></label>
           <label class="linha-fino"><span>Cor por cima do fundo</span><select data-fino="bt" aria-label="Cor por cima do fundo"><option value="0">Desligado</option><option value="1">Suave</option><option value="2">Forte</option><option value="3">Sólida</option></select></label>
           <label class="linha-fino"><span>Cor do fundo</span><select data-fino="bc" aria-label="Cor do fundo"><option value="0">Destaque</option><option value="1">Noite</option><option value="2">Mata</option><option value="3">Brasa</option><option value="4">Grafite</option></select></label>
           <label class="linha-fino"><span>Desfoque do fundo</span><select data-fino="bb" aria-label="Desfoque do fundo"><option value="0">Desligado</option><option value="1">Suave</option><option value="2">Forte</option></select></label>
@@ -572,7 +570,7 @@
       <!-- Tema por QR (degrau 1, VisualCodigo.kt): o visual de outra TV, lido pelo QR "Compartilhar visual" (site/visual.html) -->
       <div class="cartao">
         <h2>Visual de outra TV</h2>
-        <p class="aviso">Cole o código ou o link do QR "Compartilhar visual" de outra TV: tema, tamanho do texto e dos cartões. Fotos e vídeos não vêm junto.</p>
+        <p class="aviso">Cole o código ou o link do QR "Compartilhar visual" de outra TV: tema, tamanho do texto, ícones e ajuste fino. Fotos e vídeos não vêm junto.</p>
         <div class="barra-acoes">
           <input id="codigoVisual" type="text" maxlength="1200" placeholder="sofaly-visual:1:…" aria-label="Código do visual">
           <button type="button" class="botao-secundario" id="btnVisualAplicar">Aplicar nesta TV</button>
@@ -698,7 +696,7 @@
       <div class="cabeca-pagina">
         <button type="button" class="voltar-pagina" data-aba="ajustes"><svg class="i" aria-hidden="true"><use href="#i-anterior"/></svg><span>Configurações</span></button>
         <h1 class="titulo-pagina">Família</h1>
-        <p class="explica-pagina">Controle parental, PIN das crianças, hora de dormir, visitas e cuidar de longe</p>
+        <p class="explica-pagina">Controle parental, PIN das crianças, hora de dormir, visitas, mural e cuidar de longe</p>
       </div>
       <div id="cartaoFamilia" class="cartao">
         <h2>Família</h2>
@@ -743,7 +741,7 @@
       </div>
       <div class="cartao" id="cartaoCartoesHome">
         <h2>Cartões da tela inicial</h2>
-        <p class="aviso">Cada um liga e desliga nas chaves acima e na TV, em Configurações › Tela inicial. Plano Pro.</p>
+        <p class="aviso">Cada um liga e desliga em Tela inicial › Ligar e desligar (aqui no painel ou na TV, em Configurações › Tela inicial). Plano Pro.</p>
         <p id="cartoesSemPlano" class="aviso" hidden>Disponível no plano Pro.</p>
         <h3>Contagem regressiva</h3>
         <form id="formContagem" class="barra-acoes">
@@ -776,7 +774,7 @@
         <h2>Cuidar de longe</h2>
         <p class="aviso">Avisos no celular de quem cuida de quem mora com esta TV: pedido de ajuda (segurar uma tecla 3 s, com a foto da tela),
           lembrete não confirmado e TV que não ligou até a hora de costume. Desligado de fábrica: só liga quando quem mora aí aceitar na própria TV,
-          pelo controle. Antes, instale o painel no celular de quem cuida e ligue "Receber avisos aqui" (cartão acima).</p>
+          pelo controle. Antes, instale o painel no celular de quem cuida e ligue "Receber avisos aqui" (cartão mais abaixo, nesta aba).</p>
         <p id="estadoCuidar" class="aviso-curto"></p>
         <div class="barra-acoes">
           <input id="nomeCuidar" type="text" maxlength="30" placeholder="Nome de quem recebe (ex.: Ana)" aria-label="Nome de quem recebe">
@@ -823,13 +821,23 @@
         <h2>Ligar e desligar</h2>
         <div class="lista-chaves"></div>
       </div>
+      <div class="cartao" id="cartaoMural">
+        <h2>Mural da família</h2>
+        <p class="aviso">No painel rápido da TV, com a chave "Mural da família no painel rápido" ligada: lista de compras e até 3 recados fixos. Lá dá para marcar um recado como lido e apagar.</p>
+        <form id="formMural" class="barra-acoes">
+          <select id="listaMural" aria-label="Lista"><option value="compras">Compras</option><option value="recados">Recado</option></select>
+          <input id="textoMural" type="text" maxlength="60" placeholder="leite" aria-label="Texto">
+          <button type="submit" class="botao-secundario">Pôr no mural</button>
+        </form>
+        <div id="itensMural" class="lista-registro"></div>
+      </div>
     </section>
 
     <section id="abaEnergia" class="painel-aba pagina-ajustes" hidden>
       <div class="cabeca-pagina">
         <button type="button" class="voltar-pagina" data-aba="ajustes"><svg class="i" aria-hidden="true"><use href="#i-anterior"/></svg><span>Configurações</span></button>
         <h1 class="titulo-pagina">Tela e energia</h1>
-        <p class="explica-pagina">Protetor de tela, fotos, mural e desligar sozinha</p>
+        <p class="explica-pagina">Protetor de tela, fotos e desligar sozinha</p>
       </div>
       <div id="cartaoTelaEEnergia" class="cartao">
         <h2>Tela e energia</h2>
@@ -856,7 +864,7 @@
       <div id="cartaoDesligar" class="cartao">
                 <h2>Desligar sozinha</h2>
                 <p class="aviso">Depois desse tempo sem ninguém apertar o controle, a TV mostra um aviso por 60 s e desliga.
-                  Qualquer botão cancela. Assistir um filme sem tocar no controle também conta como "sem uso".</p>
+                  Qualquer botão cancela. Se estiver tocando som ou vídeo, a TV só desliga depois do teto de mídia (180 min).</p>
                 <div class="barra-acoes">
                   <select id="autoDesligar" aria-label="Desligar sozinha depois de"></select>
                 </div>
@@ -888,16 +896,6 @@
         <p id="statusVideos" class="aviso" hidden></p>
         <p class="aviso" data-modo-escurece hidden>Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.</p>
         <div id="listaVideos"></div>
-      </div>
-      <div class="cartao" id="cartaoMural">
-        <h2>Mural da família</h2>
-        <p class="aviso">No painel rápido da TV, com a chave "Mural da família no painel rápido" ligada: lista de compras e até 3 recados fixos. Lá dá para marcar um recado como lido e apagar.</p>
-        <form id="formMural" class="barra-acoes">
-          <select id="listaMural" aria-label="Lista"><option value="compras">Compras</option><option value="recados">Recado</option></select>
-          <input id="textoMural" type="text" maxlength="60" placeholder="leite" aria-label="Texto">
-          <button type="submit" class="botao-secundario">Pôr no mural</button>
-        </form>
-        <div id="itensMural" class="lista-registro"></div>
       </div>
       <div id="cartaoPresenca" class="cartao">
         <h2>Presença</h2>
@@ -988,7 +986,7 @@
       </div>
       <div class="cartao" id="cartaoCasa">
         <h2>Casa (Home Assistant)</h2>
-        <p class="aviso">A TV fala direto com o Home Assistant da casa (sem nuvem): luzes e cenas aqui, na TV (Extras &gt; Casa) e pelo
+        <p class="aviso">A TV fala direto com o Home Assistant da casa (sem nuvem): luzes e cenas aqui e na TV (Configurações › Casa e acesso remoto) e pelo
           Claude. Ela também aparece lá como sensor (ligada/dormindo, app aberto). O token fica cifrado na TV. Configurar pede o PIN.</p>
         <div id="listaCasa" class="lista-registro"></div>
         <form id="formCasa" autocomplete="off">
@@ -1038,7 +1036,7 @@
       <div class="cartao" id="cartaoTime">
         <h2>Meu time e lembretes</h2>
         <p class="aviso">Palavras separadas por vírgula ("Flamengo, Fórmula 1"). Todo programa do guia com uma delas no título vira lembrete:
-          a TV avisa 2 min antes. No guia em grade da TV, OK num programa futuro marca ou desmarca à mão.</p>
+          a TV avisa 2 min antes. No guia em grade da TV, OK num programa futuro abre o menu: Lembrar, Ligar sozinho ou Gravar.</p>
         <div class="barra-acoes">
           <input id="palavrasMeuTime" type="text" maxlength="400" placeholder="Flamengo, Fórmula 1" aria-label="Palavras do Meu time">
           <button type="button" class="botao-secundario" id="btnPalavrasMeuTime">Salvar</button>
@@ -1141,7 +1139,7 @@
         <h2>Rede Tailscale</h2>
         <label><input id="chkMcpRede" type="checkbox"> Abrir o painel pelos aparelhos da minha conta Tailscale e deixar o Claude ver a
           lista deles (só a lista; não mexe neles)</label>
-        <p class="aviso-curto">Desligado: a TV só publica o MCP. Ligado: http://sofaly-&lt;nome da TV&gt;:8080, ou com cadeado https://sofaly-&lt;nome da TV&gt;.&lt;sua rede&gt;.ts.net:8443, abre este painel de qualquer aparelho da
+        <p class="aviso-curto">Desligado: a TV só publica o MCP. Ligado: http://&lt;nome da TV na rede&gt;:8080 (o nome começa com sofaly-, ou onetv- em TV que já estava no Tailscale), ou com cadeado https://&lt;nome da TV na rede&gt;.&lt;sua rede&gt;.ts.net:8443, abre este painel de qualquer aparelho da
           conta Tailscale, com o mesmo PIN, nunca pela internet aberta.</p>
         <form id="formAtalhos" autocomplete="off">
           <label for="campoAtalhos">Atalhos de porta (servidor de mídia em outro lugar)</label>
@@ -1187,7 +1185,7 @@
         <p><code id="iaEndereco"></code></p>
         <button type="button" class="botao-primario" id="iaCopiar">Copiar o endereço</button>
         <p class="aviso-curto">Leia o QR com o celular para colar o endereço no app da IA. O login pede o PIN deste painel
-          (ou a conta Google, se ligada na aba Claude).</p>
+          (ou a conta Google, se ligada em Acesso remoto › Login pela conta Google).</p>
         <img id="iaQr" alt="QR code do endereço" width="200" height="200" hidden>
       </div>
       <div id="cartaoEscolhaOApp" class="cartao">
@@ -1449,6 +1447,8 @@
           <button type="button" class="botao-secundario" id="btnSenhaNoturno">Guardar senha</button>
           <button type="button" class="botao-primario" id="btnNoturnoAgora">Fazer agora</button>
         </div>
+        <input id="senhaNoturnoRestaurar" type="password" maxlength="128" autocomplete="off" hidden
+               placeholder="senha do backup noturno" aria-label="Senha do backup noturno">
         <div id="listaNoturno" class="lista-registro"></div>
         <p id="statusNoturno" class="aviso" hidden></p>
       </div>

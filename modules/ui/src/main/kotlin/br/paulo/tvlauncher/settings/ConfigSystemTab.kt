@@ -7,14 +7,14 @@ import android.widget.TextView
 import br.paulo.tvlauncher.AboutActivity
 import br.paulo.tvlauncher.AjudaActivity
 import br.paulo.tvlauncher.Atualizador
-import br.paulo.tvlauncher.BackupNoturno
+import br.paulo.tvlauncher.backup.BackupNoturno
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.ConferirTvActivity
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.ConfigLauncherActivity
 import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
-import br.paulo.tvlauncher.Desfazer
+import br.paulo.tvlauncher.settings.Desfazer
 import br.paulo.tvlauncher.DesfazerRegras
 import br.paulo.tvlauncher.DiagnosticoActivity
 import br.paulo.tvlauncher.ExtrasActivity
@@ -25,7 +25,7 @@ import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.ReceitasActivity
 import br.paulo.tvlauncher.RelatarProblemaActivity
 import br.paulo.tvlauncher.StorageActivity
-import br.paulo.tvlauncher.TelaMudancas
+import br.paulo.tvlauncher.settings.TelaMudancas
 import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.VigiaAtualizacao
 import br.paulo.tvlauncher.backup.MudarDeTv
@@ -53,11 +53,18 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
     // Degrau 2 (UsoTv): Simples / Completo / Para quem cuida. OK troca; as abas técnicas aparecem ou somem na hora.
     // Título "Menu das Configurações" (Revisão 03/12/2026): só muda este menu; ao lado de "Para quem é esta TV?" (as
     // receitas, que mudam a tela e as funções) as duas linhas pareciam a mesma escolha.
+    // O subtítulo diz o que a escolha ATUAL faz (item 595 do checklist, 03/12/2026: dizia sempre "Essencial esconde...").
+    fun detalheUso(u: UsoTv) = getString(when (u) {
+        UsoTv.SIMPLES -> R.string.uso_det
+        UsoTv.COMPLETO -> R.string.uso_completo_det
+        UsoTv.CUIDA -> R.string.uso_det_cuida
+    })
     lateinit var linhaUso: LinhaCfg
-    linhaUso = linha(getString(R.string.uso_titulo), getString(R.string.uso_det), valor = nomeUso(UsoTv.atual(this))) {
+    linhaUso = linha(getString(R.string.uso_titulo), detalheUso(UsoTv.atual(this)), valor = nomeUso(UsoTv.atual(this))) {
         val novo = UsoTv.proximo(UsoTv.atual(this))
         UsoTv.escolher(this, novo)
         linhaUso.valor(nomeUso(novo))
+        linhaUso.detalhe(detalheUso(novo))
         mostrarAbasDoUso()
     }
     c.addView(linhaUso, lp())
@@ -388,7 +395,11 @@ internal fun ConfigLauncherActivity.abaAvancado(c: LinearLayout) {
         linhaAntes = linha(getString(R.string.fb_titulo), getString(R.string.fb_conferindo), seta = true) {
             val p = plano ?: return@linha
             if (p.vazio) return@linha
-            if (!confirmar) { confirmar = true; linhaAntes.detalhe(getString(R.string.fb_confirmar, p.mostrar.size)); return@linha }
+            if (!confirmar) { confirmar = true; linhaAntes.detalhe(when {   // diz só o que vai acontecer: apps, DNS ou os dois
+                    p.mostrar.isEmpty() -> getString(R.string.fb_confirmar_dns)
+                    !p.dnsMudou -> getString(R.string.fb_confirmar_apps, p.mostrar.size)
+                    else -> getString(R.string.fb_confirmar, p.mostrar.size)
+                }); return@linha }
             confirmar = false
             linhaAntes.detalhe(getString(R.string.fb_restaurando))
             val app = applicationContext

@@ -40,7 +40,7 @@
     <string name="cfg2_apps_visita_sub">これらはゲストモード中に隠れます</string>
     <string name="cfg2_some_visita">ゲストには非表示</string>
     <string name="cfg2_fica_visita">表示のまま</string>
-    <string name="cfg2_casa_det">Google Home または Home Assistant の照明、プラグ、シーン</string>
+    <string name="cfg2_casa_det">Home Assistant の照明、プラグ、シーン</string>
     <string name="oc_titulo">非表示のアプリ</string>
     <string name="oc_subtitulo">非表示のものが先頭</string>
     <string name="oc_nenhum">非表示のアプリはありません</string>
@@ -93,13 +93,13 @@
     <string name="vq_texto">スマホで読み取って保存したり、Sofaly を使っている人に送ったりできます。</string>
     <string name="vq_fechar">閉じる</string>
     <string name="pl_titulo">プラン</string>
-    <string name="pl_texto">販売開始までは、すべて無料です。今後、Pro と Ultra はスマホで購入します。</string>
+    <string name="pl_texto">今のところ、すべて無料です。</string>
     <string name="pl_basico">ベーシック</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• ホーム画面、スクリーンセーバー\n• アラーム、かんたん画面\n• プレーヤーとラジオ\n• IPTV リスト 1 件\n• テーマ 3 種と自分の写真</string>
     <string name="pl_pro_itens">• ベーシックの全機能\n• 複数の IPTV リスト、録画\n• Web パネルの全機能\n• Claude、ルーティン、Home Assistant\n• 全テーマ、クラウドバックアップ</string>
-    <string name="pl_ultra_itens">• Pro の全機能\n• より正確な天気(3 モデル)\n• 充実した映画ページ\n• 自動字幕\n• テレビ 3 台まで</string>
+    <string name="pl_ultra_itens">• Pro の全機能\n• より正確な天気(3 モデル)\n• 離れて見守る\n• 自動字幕\n• テレビ 3 台まで</string>
     <string name="pl_qr">スマホで読み取って、価格の確認と購入ができます。</string>
     <string name="pl_assinar">登録する</string>
     <string name="pl_assinar_preco">登録する · %1$s</string>
@@ -110,4 +110,6 @@
     <string name="cfg_sec_tema">テーマと背景</string>
     <string name="cfg_sec_leitura">読みやすさ</string>
     <string name="cfg_sec_inicio">ホーム画面</string>
+    <string name="cl_calibrar">画質キャリブレーション</string>
+    <string name="cl_calibrar_det">テストパターン：グレー、黒に近い色と白に近い色、端、色、線</string>
 </resources>

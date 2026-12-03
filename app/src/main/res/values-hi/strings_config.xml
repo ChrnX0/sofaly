@@ -120,13 +120,14 @@
     <string name="cl_protetor">स्क्रीन सेवर</string>
     <string name="cl_protetor_det">स्क्रीन सेवर शुरू होने से पहले निष्क्रिय समय</string>
     <string name="cl_desligar">निष्क्रिय होने पर बंद करें</string>
-    <string name="cl_desligar_det">चलता वीडियो उपयोग माना जाता है; 60 s पहले चेतावनी</string>
-    <string name="cl_visita_det">प्रोफ़ाइल, कैलेंडर और नीचे चुने ऐप छिपाता है</string>
+    <string name="cl_desligar_det">किसी भी ऐप में आवाज़ चलना उपयोग माना जाता है (बिना कुंजी दबाए 3 घंटे तक); 60 s पहले चेतावनी</string>
+    <string name="cl_visita_det">प्रोफ़ाइल, कैलेंडर और आपके चुने ऐप छिपाता है</string>
     <string name="cl_apps_visita">मेहमान मोड में छिपे ऐप</string>
     <string name="cl_carregando_apps">ऐप लोड हो रहे हैं…</string>
     <string name="cl_vpn_nao_fixa">लॉन्चर कोई VPN स्थिर नहीं करता</string>
     <string name="cl_vpn_sempre_ativa">%1$s, हमेशा चालू</string>
     <string name="cl_vpn_precisa_dono">लॉन्चर का टीवी का स्वामी (Device Owner) होना ज़रूरी है</string>
+    <string name="cl_vpn_nenhuma_instalada">ऐसा VPN ऐप इंस्टॉल करें जो हमेशा चालू रह सके (जैसे WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s ने हमेशा चालू रहने से मना किया</string>
     <string name="cl_painel_navegador">ब्राउज़र पैनल</string>
     <string name="cl_painel_defina">चालू करने के लिए नीचे PIN सेट करें</string>
@@ -143,7 +144,7 @@
     <string name="cl_pin_atual">मौजूदा PIN</string>
     <string name="cl_entrar_celular">फ़ोन से साइन इन करें</string>
     <string name="cl_entrar_celular_det">QR कोड दिखाता है: आपका फ़ोन उसे स्कैन करके बिना PIN के पैनल खोलता है</string>
-    <string name="cl_ligue_painel">पहले पैनल चालू करें (ऊपर पैनल पंक्ति)</string>
+    <string name="cl_ligue_painel">पहले ब्राउज़र पैनल चालू करें (सेटिंग्स › रिमोट एक्सेस)</string>
     <string name="cl_pin_painel">पैनल PIN</string>
     <string name="cl_ultimos">हाल की पहुँच</string>
     <string name="cl_nenhum_ainda">अभी कोई नहीं</string>
@@ -167,7 +168,7 @@
     <string name="cl_escondido">TV पर छिपा हुआ</string>
     <string name="cl_limpeza">पहले से इंस्टॉल ऐप की सफ़ाई</string>
     <string name="cl_nenhum_liberado">अभी कोई ऐप साफ़ नहीं हुआ</string>
-    <string name="cl_nenhum_liberado_det">सिर्फ़ इस TV पर एक-एक करके जाँचे ऐप दिखते हैं (Debloat.kt देखें)</string>
+    <string name="cl_nenhum_liberado_det">सिर्फ़ इस TV पर एक-एक करके जाँचे ऐप दिखते हैं</string>
     <string name="cl_ocultar_perde">छिपाने से बंद होता है: %1$s</string>
     <string name="cl_nao_mudou">बदला नहीं जा सका (डिवाइस ओनर नहीं और कोई पेयर बिल्ट-इन शेल नहीं?)</string>
     <string name="cl_sugestoes">इस टीवी के लिए सुझाव</string>
@@ -199,7 +200,7 @@
     <string name="cl_gravando">सेव हो रहा है…</string>
     <string name="cl_pin_definido">PIN सेट</string>
     <string name="cl_cep">CEP – ब्राज़ीलियाई पिन कोड (8 अंक)</string>
-    <string name="cl_numero_casa">मकान नंबर (वैकल्पिक)</string>
+    <string name="cl_numero_casa">मकान नंबर (वैकल्पिक, पूर्वानुमान नहीं बदलता)</string>
     <string name="cl_ligado">चालू</string>
     <string name="cl_desligado">बंद</string>
     <string name="cl_db_talkback_perde">दृष्टिहीन उपयोगकर्ताओं के लिए स्क्रीन रीडर</string>
@@ -247,4 +248,11 @@
     <string name="cl_vd_sem_resposta">कोई जवाब नहीं</string>
     <string name="cl_vd_pronto">हो गया: लॉन्चर अब डिवाइस ओनर है</string>
     <string name="cl_vd_google_voltando">" (Google अभी लौट रहा है; अपने-आप सुधार 10 मिनट में पूरा होता है)"</string>
+    <string name="cl_sono_titulo">सोने की आवाज़</string>
+    <string name="cl_sono_det">स्लीप टाइमर चलने के दौरान बजती है, टीवी बंद होने तक</string>
+    <string name="cl_sono_branco">व्हाइट नॉइज़</string>
+    <string name="cl_sono_rosa">पिंक नॉइज़</string>
+    <string name="cl_sono_marrom">ब्राउन नॉइज़</string>
+    <string name="fb_confirmar_apps">%1$d ऐप वापस दिखाने के लिए फिर से OK दबाएँ। Sofaly होम स्क्रीन बना रहेगा।</string>
+    <string name="fb_confirmar_dns">DNS लौटाने के लिए फिर से OK दबाएँ। Sofaly होम स्क्रीन बना रहेगा।</string>
 </resources>

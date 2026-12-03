@@ -120,13 +120,14 @@
     <string name="cl_protetor">Schermbeveiliging</string>
     <string name="cl_protetor_det">Tijd zonder gebruik voordat de schermbeveiliging start</string>
     <string name="cl_desligar">Uitzetten bij geen gebruik</string>
-    <string name="cl_desligar_det">Een spelende video telt als gebruik; waarschuwt 60 s ervoor</string>
-    <string name="cl_visita_det">Verbergt het profiel, de agenda en de apps die hieronder zijn aangevinkt</string>
+    <string name="cl_desligar_det">Geluid dat in een willekeurige app speelt telt als gebruik (tot 3 u zonder toetsdruk); waarschuwt 60 s ervoor</string>
+    <string name="cl_visita_det">Verbergt het profiel, de agenda en de apps die je kiest</string>
     <string name="cl_apps_visita">Apps verborgen in gastmodus</string>
     <string name="cl_carregando_apps">Apps laden…</string>
     <string name="cl_vpn_nao_fixa">de launcher zet geen VPN vast</string>
     <string name="cl_vpn_sempre_ativa">%1$s, altijd aan</string>
     <string name="cl_vpn_precisa_dono">vereist de launcher als eigenaar van de tv (Device Owner)</string>
+    <string name="cl_vpn_nenhuma_instalada">installeer een vpn-app die altijd aan kan blijven (bijv. WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s weigerde altijd aan te blijven</string>
     <string name="cl_painel_navegador">Browserpaneel</string>
     <string name="cl_painel_defina">stel hieronder een pincode in om het aan te zetten</string>
@@ -143,7 +144,7 @@
     <string name="cl_pin_atual">Huidige pincode</string>
     <string name="cl_entrar_celular">Inloggen vanaf je telefoon</string>
     <string name="cl_entrar_celular_det">Toont een QR-code: je telefoon scant hem en opent het paneel zonder de pincode</string>
-    <string name="cl_ligue_painel">zet eerst het paneel aan (regel Paneel, hierboven)</string>
+    <string name="cl_ligue_painel">zet eerst het Browserpaneel aan (Instellingen › Toegang op afstand)</string>
     <string name="cl_pin_painel">Pincode van het paneel</string>
     <string name="cl_ultimos">Recente toegang</string>
     <string name="cl_nenhum_ainda">nog geen</string>
@@ -167,7 +168,7 @@
     <string name="cl_escondido">verborgen op de tv</string>
     <string name="cl_limpeza">Opruimen van voorgeïnstalleerde apps</string>
     <string name="cl_nenhum_liberado">Nog geen apps opgeruimd</string>
-    <string name="cl_nenhum_liberado_det">Alleen apps die één voor één op deze tv zijn getest verschijnen (zie Debloat.kt)</string>
+    <string name="cl_nenhum_liberado_det">Alleen apps die één voor één op deze tv zijn getest verschijnen</string>
     <string name="cl_ocultar_perde">verbergen schakelt uit: %1$s</string>
     <string name="cl_nao_mudou">kon het niet wijzigen (geen Device Owner en geen gekoppelde ingebouwde shell?)</string>
     <string name="cl_sugestoes">Suggesties voor deze tv</string>
@@ -199,7 +200,7 @@
     <string name="cl_gravando">opslaan…</string>
     <string name="cl_pin_definido">Pincode ingesteld</string>
     <string name="cl_cep">CEP – Braziliaanse postcode (8 cijfers)</string>
-    <string name="cl_numero_casa">Huisnummer (optioneel)</string>
+    <string name="cl_numero_casa">Huisnummer (optioneel, verandert de voorspelling niet)</string>
     <string name="cl_ligado">aan</string>
     <string name="cl_desligado">uit</string>
     <string name="cl_db_talkback_perde">de schermlezer voor blinde gebruikers</string>
@@ -247,4 +248,11 @@
     <string name="cl_vd_sem_resposta">geen antwoord</string>
     <string name="cl_vd_pronto">klaar: de launcher is nu de eigenaar van het apparaat</string>
     <string name="cl_vd_google_voltando">" (Google komt nog terug; het zelfherstel is binnen 10 min klaar)"</string>
+    <string name="cl_sono_titulo">Slaapgeluid</string>
+    <string name="cl_sono_det">Speelt tijdens de slaaptimer, tot de tv uitgaat</string>
+    <string name="cl_sono_branco">Witte ruis</string>
+    <string name="cl_sono_rosa">Roze ruis</string>
+    <string name="cl_sono_marrom">Bruine ruis</string>
+    <string name="fb_confirmar_apps">Druk nog eens op OK om %1$d apps weer te tonen. Sofaly blijft het startscherm.</string>
+    <string name="fb_confirmar_dns">Druk nog eens op OK om de DNS terug te zetten. Sofaly blijft het startscherm.</string>
 </resources>

@@ -37,4 +37,5 @@
     <string name="l72_guia_depois">ถัดไป: %1$s (%2$s)</string>
     <!-- Ideia 75: a pílula Tocando agora da HOME (acessibilidade e MCP acham pelo nome). -->
     <string name="l75_pilula">กำลังเล่น: %1$s, %2$s</string>
+    <string name="l75_pilula_paused">หยุดชั่วคราว: %1$s, %2$s</string>
 </resources>

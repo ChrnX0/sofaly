@@ -85,6 +85,5 @@
     <string name="cruz_vintage2">Vintage 2.0</string>
     <string name="cruz_icone_seguir">Seguir el conjunto (%1$s)</string>
     <string name="cruz_icone_de">Icono: %1$s</string>
-    <string name="cruz_icone_categoria">Toda la categoría: %1$s</string>
     <string name="strip_selo_ao_vivo">EN VIVO</string>
 </resources>

@@ -76,6 +76,8 @@ internal fun ConfigLauncherActivity.blocoDePilulas(rotulo: String, itens: List<P
         // acessibilidade da Sala, 03/12/2026). As partes entram separadas por vírgula (o "·" não é lido solto).
         contentDescription = nomeDaPilula(context, rotulo, partes)
         setOnClickListener { ir() }
+        // A pílula é que recebe o foco: sem nome, o leitor de tela e o MCP liam vazio (item 593 do checklist, 03/12/2026).
+        contentDescription = "$rotulo: $texto"
         val foco = onFocusChangeListener
         setOnFocusChangeListener { v, f -> foco?.onFocusChange(v, f); if (f) mostrarDica(noMenu = false) }
     })

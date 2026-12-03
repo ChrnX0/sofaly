@@ -26,7 +26,7 @@ import android.view.View
 import android.view.WindowManager
 import android.widget.LinearLayout
 import android.widget.TextView
-import br.paulo.tvlauncher.Desligamento
+import br.paulo.tvlauncher.alarm.Desligamento
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Prefs

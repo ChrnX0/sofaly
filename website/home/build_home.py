@@ -50,7 +50,7 @@ def world_colors(F):
 # Features the app has that features.json does not list yet (inventory of 19-20/11/2026). No plan label on purpose:
 # the plans are decided after the app is finished.
 EXTRA = {
-    "home": [("A Ilha no alto da tela", "Os avisos se revezam numa pílula no topo: sem internet, lembrete, agenda e despertador. O que é importante cresce por 5 segundos com “▲ para abrir”, a campainha da Casa aparece na hora e, ao ligar a TV, vem um resumo do que aconteceu.", "Tela inicial, no alto.", "bell"),
+    "home": [("A Ilha no alto da tela", "Os avisos se revezam na ilha, no alto da tela: sem internet, lembrete, agenda e despertador. O que é importante cresce por 5 segundos, a campainha da Casa aparece na hora e, ao ligar a TV, vem um resumo do que aconteceu.", "Tela inicial, no alto.", "bell"),
              ("Sugestão na hora certa", "Sem inteligência artificial: pelo uso da semana, a TV sugere o que faz sentido naquela hora.", "Tela inicial.", "bulb")],
     "watch": [("Duas legendas ao mesmo tempo", "Por exemplo, português embaixo e a original em cima, para aprender ou para ver junto.", "Menu ▼ do player › Legenda.", "subtitle"),
               ("Diálogo mais alto", "Quando o som 5.1 vira estéreo, a fala fica na frente e as explosões não abafam a voz.", "Menu ▼ do player.", "speaker"),
@@ -190,7 +190,7 @@ def page_home(L):
 
     extra = f'''
 <section class="sec" id="mundos"><div class="wrap">
- <p class="lead rv"><b class="num">{total}</b> <span class="lt">coisas que a sua TV passa a fazer.</span> <span>Organizadas em 12 mundos, do jeito que as fileiras organizam a tela.</span></p>
+ <p class="lead rv"><b class="num">{total}</b> <span class="lt">coisas que a sua TV passa a fazer.</span> <span>Organizadas em 12 mundos, do jeito que as categorias organizam a tela.</span></p>
  {grade}
  <div class="mw"><nav class="side" id="side">{''.join(nav)}</nav><div class="worlds">{''.join(secs)}</div></div>
 </div></section>
