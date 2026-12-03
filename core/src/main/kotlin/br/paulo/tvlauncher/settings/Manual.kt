@@ -20,6 +20,16 @@ object Manual {
     /** Nome do recurso de [id] e [parte]: "aj_<id>_<parte>". */
     fun recurso(id: String, parte: Parte): String = "aj_${id}_${parte.sufixo}"
 
+    /**
+     * Assuntos com texto próprio na versão da Play (03/12/2026): lá não há atualização pelo próprio launcher nem
+     * instalação de APK (PlayPolicy.INSTALL_APK); a ajuda não pode prometer isso. O texto mora em "aj_<id>_texto_play".
+     */
+    val PLAY_TEXT = setOf("sistema", "celular")
+
+    /** O recurso a mostrar: na Play ([play]), a variante "_play" quando o assunto tem uma; senão, o de sempre. */
+    fun recurso(id: String, parte: Parte, play: Boolean): String =
+        if (play && parte == Parte.TEXTO && id in PLAY_TEXT) recurso(id, parte) + "_play" else recurso(id, parte)
+
     /** O assunto vizinho de [i] ([delta] -1 = anterior, +1 = próximo), dando a volta nas pontas. */
     fun vizinho(i: Int, delta: Int): Int {
         val n = TOPICOS.size
