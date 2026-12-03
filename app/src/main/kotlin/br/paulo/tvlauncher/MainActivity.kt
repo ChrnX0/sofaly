@@ -967,7 +967,7 @@ class MainActivity : Activity() {
     @Volatile internal var ilhaSofyManha: br.paulo.tvlauncher.observer.SofyTv.IslandLine? = null
     @Volatile internal var ilhaIndicadores: Set<BarraIlha.Indicador> = emptySet()
     internal var ilhaTrilhoMostrado: BarraIlha.Trilho? = null
-    /** Ilha que cresce: a faixa de baixo com o evento que chegou e "▲ para abrir"; some em [BarraIlha.CRESCER_MS]. */
+    /** Ilha que cresce: a faixa de baixo com o evento que chegou (sem dica de teclas); some em [BarraIlha.CRESCER_MS]. */
     internal var ilhaDica: TextView? = null
     /** Gaveta da ilha selecionável (HomeIsland.montarGaveta): data + os itens vivos, aberta com o foco na ilha. */
     internal var ilhaGaveta: LinearLayout? = null

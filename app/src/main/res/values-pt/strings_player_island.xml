@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="pi_ilha">Ilha nos vídeos e no rádio</string>
-    <string name="pi_ilha_det">Quando a barra do vídeo ou a tela escura do rádio aparece, uma pílula no alto mostra a hora e o que acontece em casa: campainha, alarme, jogo, recado</string>
+    <string name="pi_ilha_det">Quando a barra do vídeo ou a tela escura do rádio aparece, a ilha, no alto, mostra a hora e o que acontece em casa: campainha, alarme, jogo, recado</string>
 </resources>

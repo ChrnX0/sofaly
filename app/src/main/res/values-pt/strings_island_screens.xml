@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="isl_tocando_telas">Tocando agora nas outras telas</string>
-    <string name="isl_tocando_telas_det">Mostra a música ou a rádio que está tocando, em letra pequena sob a pílula da hora nas telas de lista. Só aparece enquanto algo toca e nunca por cima do conteúdo da tela.</string>
+    <string name="isl_tocando_telas_det">Mostra a música ou a rádio que está tocando, em letra pequena sob a ilha nas telas de lista. Só aparece enquanto algo toca e nunca por cima do conteúdo da tela.</string>
 </resources>

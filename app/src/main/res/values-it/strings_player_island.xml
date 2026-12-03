@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="pi_ilha">Isola nei video e nella radio</string>
-    <string name="pi_ilha_det">Quando appare la barra del video o lo schermo scuro della radio, una pillola in alto mostra l\'ora e cosa succede in casa: campanello, sveglia, partita, nota</string>
+    <string name="pi_ilha_det">Quando appare la barra del video o lo schermo scuro della radio, l\'isola in alto mostra l\'ora e cosa succede in casa: campanello, sveglia, partita, nota</string>
 </resources>

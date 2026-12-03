@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="isl_tocando_telas">قيد التشغيل الآن في الشاشات الأخرى</string>
-    <string name="isl_tocando_telas_det">يعرض الأغنية أو الراديو الجاري تشغيله بخط صغير تحت كبسولة الساعة في شاشات القوائم. يظهر فقط أثناء التشغيل ولا يغطي محتوى الشاشة أبدًا.</string>
+    <string name="isl_tocando_telas_det">يعرض الأغنية أو الراديو الجاري تشغيله بخط صغير تحت الجزيرة في شاشات القوائم. يظهر فقط أثناء التشغيل ولا يغطي محتوى الشاشة أبدًا.</string>
 </resources>

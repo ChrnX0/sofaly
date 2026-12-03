@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="isl_tocando_telas">Most szól a többi képernyőn</string>
-    <string name="isl_tocando_telas_det">A listás képernyőkön az óra kapszulája alatt kis betűvel mutatja a szóló dalt vagy rádiót. Csak lejátszás közben jelenik meg, és sosem takarja a tartalmat.</string>
+    <string name="isl_tocando_telas_det">A listás képernyőkön a sziget alatt kis betűvel mutatja a szóló dalt vagy rádiót. Csak lejátszás közben jelenik meg, és sosem takarja a tartalmat.</string>
 </resources>
