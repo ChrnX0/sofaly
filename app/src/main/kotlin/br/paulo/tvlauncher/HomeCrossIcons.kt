@@ -22,11 +22,11 @@ import br.paulo.tvlauncher.settings.Planos
 internal fun MainActivity.icCruz(lugar: String, tipo: IconeCruz.Tipo) = iconesCruz.getOrPut(lugar) { IconeCruz(tipo, iconesTrocados[tipo] ?: estiloCruz) }
 
 /**
- * "Trocar ícone" de um item do Sofaly na cruz (21/11/2026): primeiro o quê (o item ou a categoria dele, quando são
- * desenhos diferentes), depois o desenho, com a prévia de cada conjunto na própria linha. "Seguir o conjunto" apaga a
- * troca. A HOME se refaz para todos os lugares com esse tipo mudarem juntos.
+ * "Trocar ícone" de um item do Sofaly (21/11/2026): o desenho, com a prévia de cada conjunto na própria linha. "Seguir o
+ * conjunto" apaga a troca. A HOME se refaz para todos os lugares com esse tipo mudarem juntos. A escolha "a categoria
+ * dele" saiu em 03/12/2026: a barra única não desenha o ícone do mundo a partir dela (WorldMotion/WorldGlyph).
  */
-internal fun MainActivity.trocarIconeSofaly(tipo: IconeCruz.Tipo, nome: String, tipoCat: IconeCruz.Tipo?, nomeCat: String?) {
+internal fun MainActivity.trocarIconeSofaly(tipo: IconeCruz.Tipo, nome: String) {
     fun escolherDesenho(t: IconeCruz.Tipo, rotulo: String) {
         val lado = (40 * resources.displayMetrics.density).toInt()
         fun comDesenho(e: IconeCruz.Estilo, texto: String): CharSequence {
@@ -48,10 +48,7 @@ internal fun MainActivity.trocarIconeSofaly(tipo: IconeCruz.Tipo, nome: String, 
             recriar("icone")
         }
     }
-    if (tipoCat == null || nomeCat == null || tipoCat == tipo) { escolherDesenho(tipo, nome); return }
-    menuAberto = Estilo.lista(this, getString(R.string.wp_trocar_icone), listOf(nome, getString(R.string.cruz_icone_categoria, nomeCat))) { i ->
-        if (i == 0) escolherDesenho(tipo, nome) else escolherDesenho(tipoCat, nomeCat)
-    }
+    escolherDesenho(tipo, nome)
 }
 
 internal fun MainActivity.icApp(item: Item) = iconesAppCruz.getOrPut(item) {
@@ -75,6 +72,7 @@ internal fun MainActivity.prepararIconeCruz(item: Item) {
 
 /** Banner de TV de um item da barra única (mesmo cache de "Todos os apps"); null para os atalhos nossos. */
 internal fun MainActivity.bannerDaFaixa(item: br.paulo.tvlauncher.home.HomeCruz.Item, pronto: (Drawable?) -> Unit) {
+    if (estiloAppCruz != LayoutHome.IconeAppCruz.BANNER) return pronto(null)   // Redondo/Só o símbolo: o card fica com o ícone do item (prepararIconeCruz), não com o banner de TV (varredura de 03/12/2026)
     val p = pacoteDoItem(item.id) ?: return pronto(null)
     // 24/11/2026 (extensões, proposta B): ícone trocado à mão ou de um pacote de ícones vence o banner do app, como
     // no resto da HOME. Ícone largo (pacotes feitos para TV, 16:9) vira o banner do card; quadrado fica no card com

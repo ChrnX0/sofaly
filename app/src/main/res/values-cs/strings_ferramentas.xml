@@ -12,11 +12,6 @@
     <string name="ac_coluna">Ve sloupci</string>
     <string name="ac_vitrine">Výloha</string>
     <string name="ac_ver_tudo">Podívejte se, co je v aplikaci</string>
-    <string name="ac_ritmo">Rozestupy domovské obrazovky</string>
-    <string name="rt_antes">Jako dřív</string>
-    <string name="rt_a">A · Těsnější</string>
-    <string name="rt_b">B · Rámečky</string>
-    <string name="rt_c">C · Vzdušné</string>
     <string name="ft_tema">Motiv</string>
     <string name="ft_tema_vidro">Sklo</string>
     <string name="ft_tema_vidro_cor">Barevné sklo</string>

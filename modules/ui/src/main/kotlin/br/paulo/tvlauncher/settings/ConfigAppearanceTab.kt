@@ -21,6 +21,7 @@ import br.paulo.tvlauncher.home.Organizacao
 import br.paulo.tvlauncher.home.PacoteIcones
 import br.paulo.tvlauncher.home.PacoteIconesRegras
 import br.paulo.tvlauncher.home.SonsCruz
+import br.paulo.tvlauncher.home.StripHome
 import br.paulo.tvlauncher.weather.RainChance
 import br.paulo.tvlauncher.weather.AvisoChuva
 import br.paulo.tvlauncher.weather.AvisoOficial
@@ -126,7 +127,9 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
         LayoutHome.proximoIconesCruz(this)
         linhaIcones.valor(rotuloIcones())
     }
-    c.addView(linhaIcones, lp())
+    // Só onde o desenho escolhido aparece: na pele do vidro escuro (o padrão) os cards nossos vão em traço, escolha do Paulo
+    // (28-29/11/2026); a linha mudava o valor e a barra ficava igual (varredura de 03/12/2026).
+    if (StripHome.iconStyleApplies(this)) c.addView(linhaIcones, lp())
     // Como os apps aparecem na cruz (18/11/2026): banner de TV, redondo ou solto.
     fun rotuloApps() = getString(when (LayoutHome.iconeAppCruz(this)) {
         LayoutHome.IconeAppCruz.BANNER -> R.string.cruz_app_banner

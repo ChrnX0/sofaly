@@ -10,7 +10,6 @@ import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.TravaHome
-import br.paulo.tvlauncher.trocarIconeSofaly
 
 /**
  * O menu de cada mundo da cruz (22/11/2026, Paulo: "um menu de opções para os mundos... ordenar alfabeticamente ou por
@@ -74,9 +73,6 @@ internal fun MainActivity.menuDoMundo(cat: CruzLogica.Categoria, nome: String) {
         pedirNome(getString(R.string.wo_renomear_mundo), o.name ?: nome, AppNames.MAX) { novo ->
             WorldOptions.save(this, cat, o.copy(name = AppNames.clean(novo))); atualizarAposMudanca(null)
         }
-    }
-    opcoes += MainActivity.Opcao(getString(R.string.wo_icone_mundo)) {
-        trocarIconeSofaly(WorldLabel.tipo(cat), nome, null, null)
     }
     opcoes += MainActivity.Opcao(getString(R.string.wo_cards)) { escolherCards(cat) }
     if (WorldOptions.Rules.canHide(cat)) opcoes += MainActivity.Opcao(getString(R.string.wo_esconder)) {

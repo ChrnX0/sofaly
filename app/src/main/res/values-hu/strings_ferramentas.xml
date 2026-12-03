@@ -12,11 +12,6 @@
     <string name="ac_coluna">Az oszlopban</string>
     <string name="ac_vitrine">Kirakat</string>
     <string name="ac_ver_tudo">Nézze meg, mi van az alkalmazásban</string>
-    <string name="ac_ritmo">A kezdőképernyő térközei</string>
-    <string name="rt_antes">Mint korábban</string>
-    <string name="rt_a">A · Szorosabb</string>
-    <string name="rt_b">B · Keretek</string>
-    <string name="rt_c">C · Levegős</string>
     <string name="ft_tema">Téma</string>
     <string name="ft_tema_vidro">Üveg</string>
     <string name="ft_tema_vidro_cor">Színes üveg</string>
