@@ -48,6 +48,16 @@ class OfficialAlert(
     val areas: List<AlertPolygon>,
     /** A fonte já filtrou pelo ponto da casa (NWS `?point=`) e não mandou o desenho da área: vale sem conferir polígono. */
     val preFiltered: Boolean = false,
+    /**
+     * false = o órgão não disse quando o perigo acaba (NWS `ends: null`, cheia de rio "até segunda ordem"): [endMs] é só
+     * a validade DESTA mensagem (`expires`), que a NWS renova a cada poucas horas. O cartão diz "até novo aviso".
+     */
+    val endKnown: Boolean = true,
+    /**
+     * O mesmo aviso através das reedições (o [id] da NWS muda a cada mensagem; o evento VTEC não). É o que o cartão usa
+     * para não mostrar de novo uma simples renovação ([OfficialAlerts.key]). No INMET o id_aviso já é estável.
+     */
+    val thread: String = id,
 ) {
     fun covers(lat: Double, lon: Double): Boolean = preFiltered && areas.isEmpty() || areas.any { it.contains(lat, lon) }
 }
@@ -69,8 +79,42 @@ object OfficialAlerts {
         all.filter { it.endMs >= nowMs && it.startMs <= nowMs + aheadMs && it.covers(lat, lon) }
             .sortedWith(compareByDescending<OfficialAlert> { it.level }.thenBy { it.startMs })
 
-    /** Aviso que já saiu na tela não sai de novo: a chave muda se o órgão reeditar o prazo. */
-    fun key(a: OfficialAlert) = "${a.source}:${a.id}:${a.endMs}"
+    /**
+     * Aviso que já saiu na tela não sai de novo: a chave muda se o órgão reeditar o prazo. Sem prazo conhecido
+     * ([OfficialAlert.endKnown] false) a validade da mensagem não entra: a NWS a renova a cada poucas horas e o cartão
+     * voltava a cada renovação, dizendo uma hora de fim que não era a do perigo.
+     */
+    fun key(a: OfficialAlert) = "${a.source}:${a.thread}:${if (a.endKnown) a.endMs.toString() else "open"}"
+
+    /** Como o cartão diz o prazo; o texto e a hora (12/24 h da TV) são da tela, aqui só a regra. */
+    enum class Span { UNTIL, UNTIL_FURTHER_NOTICE, FROM_TO, FROM }
+    /** Quanto do dia mostrar junto da hora: nada (tudo hoje), o dia da semana (até 6 dias) ou a data. */
+    enum class DayStyle { NONE, WEEKDAY, DATE }
+    class Timing(val span: Span, val day: DayStyle)
+
+    /**
+     * O prazo de [a] visto de [nowMs] no fuso [zone]. A janela de [relevant] deixa passar aviso que só começa daqui a
+     * até 12 h e aviso que acaba noutro dia: "até 23:59" num aviso de amanhã inteiro (INMET 28796, 03/12 00:00-23:59)
+     * parecia "hoje até meia-noite". Aviso que ainda não começou diz o começo; hora de outro dia leva o dia.
+     */
+    fun timing(a: OfficialAlert, nowMs: Long, zone: ZoneId): Timing {
+        val comeca = a.startMs > nowMs
+        val span = when {
+            comeca && a.endKnown -> Span.FROM_TO
+            comeca -> Span.FROM
+            a.endKnown -> Span.UNTIL
+            else -> Span.UNTIL_FURTHER_NOTICE
+        }
+        val hoje = java.time.Instant.ofEpochMilli(nowMs).atZone(zone).toLocalDate()
+        val dias = listOfNotNull(a.startMs.takeIf { comeca }, a.endMs.takeIf { a.endKnown })
+            .map { java.time.temporal.ChronoUnit.DAYS.between(hoje, java.time.Instant.ofEpochMilli(it).atZone(zone).toLocalDate()) }
+        val day = when {
+            dias.all { it == 0L } -> DayStyle.NONE
+            dias.all { it in 0L..6L } -> DayStyle.WEEKDAY
+            else -> DayStyle.DATE
+        }
+        return Timing(span, day)
+    }
 
     /**
      * O que mostrar agora no cartão: o mais grave, ainda não mostrado, de nível amarelo ou mais (o "aviso" simples,
@@ -82,8 +126,31 @@ object OfficialAlerts {
     /** O INMET só cobre o Brasil: fora dessa caixa nem vale baixar a lista (cada resposta tem centenas de KB). */
     fun inBrazil(lat: Double, lon: Double) = lat in -34.0..6.0 && lon in -74.5..-33.5
 
-    /** NWS: estados, Alasca e Havaí (caixa folgada; fora dos EUA a NWS responde vazio ou erro, sem custo). */
-    fun inUnitedStates(lat: Double, lon: Double) = lat in 17.5..72.0 && lon in -170.0..-64.0
+    /**
+     * NWS: estados, Alasca, Havaí e Porto Rico. A caixa sozinha pega também quase todo o Canadá, o México e o Caribe, e
+     * essas TVs mandavam o ponto da casa a um servidor dos EUA a cada 30 min sem ganhar nada. Com o fuso da TV ([zoneId],
+     * que o Android acerta pela rede): fuso dos EUA vale; fuso das Américas/Atlântico/Pacífico que não é dos EUA
+     * (America/Toronto, America/Mexico_City...) não vale; fuso que não diz nada (UTC, Europe/... de quem viaja) fica com
+     * a caixa, para não calar o aviso de quem mora nos EUA com o fuso errado.
+     */
+    fun inUnitedStates(lat: Double, lon: Double, zoneId: String? = null): Boolean {
+        if (lat !in 17.5..72.0 || lon !in -170.0..-64.0) return false
+        val z = zoneId?.takeIf { it.isNotBlank() } ?: return true
+        if (usZone(z)) return true
+        val doutroPais = z in OUTROS || listOf("America/", "Canada/", "Mexico/", "Atlantic/", "Pacific/").any { z.startsWith(it) }
+        return !doutroPais
+    }
+
+    private val OUTROS = setOf("Cuba", "Jamaica")
+    private val FUSOS_EUA = setOf(
+        "America/New_York", "America/Detroit", "America/Chicago", "America/Menominee", "America/Denver", "America/Boise",
+        "America/Phoenix", "America/Los_Angeles", "America/Anchorage", "America/Juneau", "America/Sitka", "America/Metlakatla",
+        "America/Yakutat", "America/Nome", "America/Adak", "America/Atka", "America/Puerto_Rico", "America/St_Thomas",
+        "America/Virgin", "America/Fort_Wayne", "America/Indianapolis", "America/Louisville", "America/Knox_IN",
+        "America/Shiprock", "Pacific/Honolulu", "Pacific/Johnston", "Navajo",
+    )
+    internal fun usZone(z: String) = z in FUSOS_EUA ||
+        listOf("US/", "America/Indiana/", "America/Kentucky/", "America/North_Dakota/").any { z.startsWith(it) }
 }
 
 /**
@@ -97,21 +164,32 @@ object InmetAlerts : AlertSource {
     override val name = "INMET"
     private val BRASILIA: ZoneId = ZoneId.of("America/Sao_Paulo")
 
+    /** Uma versão de um aviso: [aviso] null = encerrada ([encerrado]) ou quebrada. */
+    private class Versao(val seq: Int, val aviso: OfficialAlert?, val encerrado: Boolean)
+
     override fun parse(json: String): List<OfficialAlert> {
         val raiz = runCatching { JSONObject(json) }.getOrNull() ?: return emptyList()
-        val versoes = LinkedHashMap<String, Pair<Int, OfficialAlert>>()
+        // Por id_aviso: a versão encerrada mais nova e a válida mais nova. Antes a encerrada (e a quebrada) era pulada
+        // ANTES de comparar a sequência, e uma versão velha ainda aberta noutra lista ganhava: o cartão mostrava um aviso
+        // que o INMET já tinha encerrado.
+        val encerrada = HashMap<String, Int>()
+        val validas = LinkedHashMap<String, Versao>()
         for (grupo in listOf("hoje", "futuro")) {
             val lista = raiz.optJSONArray(grupo) ?: continue
             for (i in 0 until lista.length()) {
                 val o = lista.optJSONObject(i) ?: continue
+                val id = o.opt("id_aviso")?.takeIf { it != JSONObject.NULL }?.toString() ?: continue
                 val seq = o.optInt("id_sequencia", 0)
+                if (o.optBoolean("encerrado", false)) { if (seq >= (encerrada[id] ?: Int.MIN_VALUE)) encerrada[id] = seq; continue }
+                // Quebrada: não substitui uma válida (a versão anterior do mesmo aviso ainda protege mais que nada).
                 val aviso = runCatching { aviso(o) }.getOrNull() ?: continue
                 // Mesmo aviso em "hoje" e "futuro", ou reenviado com sequência nova: vale a sequência mais alta.
-                val antes = versoes[aviso.id]
-                if (antes == null || seq >= antes.first) versoes[aviso.id] = seq to aviso
+                val antes = validas[id]
+                if (antes == null || seq >= antes.seq) validas[id] = Versao(seq, aviso, false)
             }
         }
-        return versoes.values.map { it.second }
+        // Encerrado numa versão igual ou mais nova que a válida mais nova: o aviso acabou.
+        return validas.filter { (id, v) -> encerrada[id]?.let { it >= v.seq } != true }.values.mapNotNull { it.aviso }
     }
 
     private fun aviso(o: JSONObject): OfficialAlert? {
@@ -190,16 +268,47 @@ object NwsAlerts : AlertSource {
         val p = f.getJSONObject("properties")
         if (p.optString("status") != "Actual" || p.optString("messageType") == "Cancel") return null
         val inicio = hora(txt(p, "onset").ifEmpty { txt(p, "effective") }) ?: return null
-        val fim = hora(txt(p, "ends").ifEmpty { txt(p, "expires") }) ?: return null
+        // `ends` null: o perigo não tem fim marcado. Vale `expires` (a validade desta mensagem) para o aviso sair da lista
+        // se a NWS parar de renovar, mas o cartão diz "até novo aviso" ([OfficialAlert.endKnown]).
+        val fimDoPerigo = hora(txt(p, "ends"))
+        val fim = fimDoPerigo ?: hora(txt(p, "expires")) ?: return null
         val areas = GeoAreas.fromGeometry(f.optJSONObject("geometry"))
+        val id = p.getString("id")
+        val titulo = p.getString("event").trim()
         return OfficialAlert(
-            source = name, id = p.getString("id"), title = p.getString("event").trim(), level = nivel(p.optString("severity")),
+            source = name, id = id, title = titulo, level = nivel(p.optString("severity")),
             startMs = inicio, endMs = fim,
             risks = listOf(txt(p, "description").trim()).filter { it.isNotEmpty() },
             instructions = listOf(txt(p, "instruction").trim()).filter { it.isNotEmpty() },
-            areas = areas, preFiltered = areas.isEmpty(),
+            areas = areas, preFiltered = areas.isEmpty(), endKnown = fimDoPerigo != null,
+            // Sem VTEC: a 1ª mensagem (sem references) e as reedições usam a mesma forma, título|id da mensagem original.
+            thread = evento(p) ?: "$titulo|${referenciaMaisVelha(p) ?: id}",
         )
     }
+
+    /**
+     * O evento VTEC ("/O.CON.KMLB.FL.W.0006.000000T0000Z-.../" -> "KMLB.FL.W.0006": escritório, fenômeno, nível e número
+     * do evento no ano), igual em todas as reedições de um aviso; a ação (NEW/CON/EXT...) e as datas mudam e ficam de fora.
+     */
+    internal fun evento(p: JSONObject): String? {
+        val vtec = p.optJSONObject("parameters")?.optJSONArray("VTEC") ?: return null
+        for (i in 0 until vtec.length()) {
+            val partes = vtec.optString(i).trim('/').split('.')
+            if (partes.size >= 6 && partes[0] in setOf("O", "T", "E", "X")) return partes.subList(2, 6).joinToString(".")
+        }
+        return null
+    }
+
+    /** Sem VTEC (Special Weather Statement e outros): a primeira mensagem da cadeia que esta atualiza, se ela disser. */
+    private fun referenciaMaisVelha(p: JSONObject): String? {
+        val refs = p.optJSONArray("references") ?: return null
+        return (0 until refs.length()).mapNotNull { refs.optJSONObject(it) }
+            .minByOrNull { txt(it, "sent") }?.let { txt(it, "identifier").ifEmpty { null } }
+    }
+
+    /** O ponto da casa para a NWS com 2 casas (~1 km), como a build da Play: ela já acha a zona do aviso assim. */
+    fun url(lat: Double, lon: Double): String =
+        "https://api.weather.gov/alerts/active?point=${"%.2f".format(java.util.Locale.US, lat)},${"%.2f".format(java.util.Locale.US, lon)}"
 
     /** `"ends": null` na NWS é comum; o org.json do Android devolve o TEXTO "null" em optString, então confere antes. */
     private fun txt(o: JSONObject, k: String) = if (o.isNull(k)) "" else o.optString(k, "")

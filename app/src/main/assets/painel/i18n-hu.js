@@ -2360,6 +2360,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"Videók küldése…",
 "Nenhum vídeo ainda.":"Még nincs videó.",
 "esse vídeo não existe":"ez a videó nem létezik",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"A TV-n a „Ha a TV a kezdőképernyőn marad” beállítás értéke „A kezdőképernyő elsötétül”, ami nem mutat fotókat és videókat. Ha látni szeretnéd őket, állítsd „Képernyővédő” értékre a Beállítások › Képernyő és energia menüben.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 fájl elküldve."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 ugyanazt teheti a tévén, amit az adb."],

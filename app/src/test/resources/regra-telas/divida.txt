@@ -163,7 +163,8 @@ CrossColumn.kt caixa 1
 CatalogActivity.kt caixa 1
 HomeCruz.kt caixa 3
 HomeIsland.kt caixa 3
-MainActivity.kt caixa 4
+MainActivity.kt caixa 1
+HomeProfile.kt caixa 2
 ModoSimplesActivity.kt caixa 1
 PainelRapidoActivity.kt caixa 10
 PlayerListaTela.kt caixa 1

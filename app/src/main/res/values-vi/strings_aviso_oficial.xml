@@ -2,6 +2,10 @@
 <resources>
     <string name="ao_titulo">Cảnh báo thời tiết · %s</string>
     <string name="ao_corpo">%1$s · %2$s, đến %3$s</string>
+    <string name="ao_corpo_ate_dia">%1$s · %2$s, đến %3$s</string>
+    <string name="ao_corpo_periodo">%1$s · %2$s, %3$s</string>
+    <string name="ao_corpo_desde">%1$s · %2$s, từ %3$s</string>
+    <string name="ao_corpo_sem_fim">%1$s · %2$s, cho đến khi có thông báo mới</string>
     <string name="ao_nivel_minor">Thông báo</string>
     <string name="ao_nivel_moderate">Cảnh báo vàng</string>
     <string name="ao_nivel_severe">Cảnh báo cam</string>

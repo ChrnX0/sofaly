@@ -80,6 +80,54 @@ class OfficialAlertsTest {
         assertEquals(listOf("Bom"), r.map { it.title })
     }
 
+    private val polyTeste = "{\\\"type\\\":\\\"Polygon\\\",\\\"coordinates\\\":[[[-47,-24],[-46,-24],[-46,-23],[-47,-23],[-47,-24]]]}"
+    private fun versao(seq: Int, desc: String, encerrado: Boolean = false, poligono: String = polyTeste) =
+        """{"id_aviso":7,"id_sequencia":$seq,"descricao":"$desc","severidade":"Perigo","data_inicio":"2026-12-02T00:00:00.000Z","hora_inicio":"00:00","data_fim":"2026-12-02T00:00:00.000Z","hora_fim":"23:59","poligono":"$poligono","riscos":["r"],"instrucoes":["i"],"encerrado":$encerrado}"""
+
+    /** Caça r25: a versão nova encerrada era pulada antes de comparar a sequência, e a velha ainda aberta voltava. */
+    @Test fun versaoNovaEncerradaTiraAVelhaAberta() {
+        assertTrue(InmetAlerts.parse("""{"hoje":[${versao(2, "Nova", encerrado = true)}],"futuro":[${versao(1, "Velha")}]}""").isEmpty())
+        assertTrue(InmetAlerts.parse("""{"hoje":[${versao(1, "Velha")}],"futuro":[${versao(2, "Nova", encerrado = true)}]}""").isEmpty())
+        // Encerrada VELHA e versão nova aberta (o INMET reabriu): vale a nova.
+        assertEquals(listOf("Nova"), InmetAlerts.parse("""{"hoje":[${versao(1, "Velha", encerrado = true)}],"futuro":[${versao(2, "Nova")}]}""").map { it.title })
+    }
+
+    /** Versão nova quebrada (sem polígono) não apaga a anterior válida do mesmo aviso: a anterior ainda protege. */
+    @Test fun versaoNovaQuebradaNaoApagaAValida() {
+        val r = InmetAlerts.parse("""{"hoje":[${versao(2, "Quebrada", poligono = "")}],"futuro":[${versao(1, "Velha")}]}""")
+        assertEquals(listOf("Velha"), r.map { it.title })
+    }
+
+    @Test fun prazoDeAvisoQueSoComecaAmanha() {
+        // Caça r25: "Chuvas Intensas" (28796) vai de 03/12 00:00 a 23:59; às 20h30 de 02/12 entra na janela de 12 h.
+        val agora = ms(2026, 12, 2, 20, 30)
+        val chuva = OfficialAlerts.relevant(InmetAlerts.parse(real), sp.first, sp.second, agora).first { it.title == "Chuvas Intensas" }
+        val t = OfficialAlerts.timing(chuva, agora, brasilia)
+        assertEquals(OfficialAlerts.Span.FROM_TO, t.span)   // diz quando começa, não só "até 23:59"
+        assertEquals(OfficialAlerts.DayStyle.WEEKDAY, t.day)
+    }
+
+    @Test fun prazoQueAcabaNoutroDiaLevaODia() {
+        val agora = ms(2026, 12, 2, 12)
+        // 28797: 02/12 00:00 até 03/12 06:00. Ao meio-dia de 02/12, "até 06:00" parecia já ter acabado de manhã.
+        val a = OfficialAlert("INMET", "28797", "X", AlertLevel.SEVERE, ms(2026, 12, 2, 0), ms(2026, 12, 3, 6), emptyList(), emptyList(), emptyList())
+        val t = OfficialAlerts.timing(a, agora, brasilia)
+        assertEquals(OfficialAlerts.Span.UNTIL, t.span)
+        assertEquals(OfficialAlerts.DayStyle.WEEKDAY, t.day)
+        // Começou e acaba hoje: só a hora, como antes.
+        val hoje = OfficialAlerts.timing(InmetAlerts.parse(real).first { it.title == "Tempestade" && it.level == AlertLevel.SEVERE }, agora, brasilia)
+        assertEquals(OfficialAlerts.Span.UNTIL, hoje.span)
+        assertEquals(OfficialAlerts.DayStyle.NONE, hoje.day)
+        // Mais de 6 dias: o dia da semana seria ambíguo, vai a data.
+        val longe = OfficialAlert("INMET", "9", "X", AlertLevel.SEVERE, 0, ms(2026, 12, 12, 6), emptyList(), emptyList(), emptyList())
+        assertEquals(OfficialAlerts.DayStyle.DATE, OfficialAlerts.timing(longe, agora, brasilia).day)
+        // Começa mais tarde hoje e acaba hoje: começo e fim, só horas.
+        val tarde = OfficialAlert("INMET", "8", "X", AlertLevel.SEVERE, ms(2026, 12, 2, 18), ms(2026, 12, 2, 23), emptyList(), emptyList(), emptyList())
+        val tt = OfficialAlerts.timing(tarde, agora, brasilia)
+        assertEquals(OfficialAlerts.Span.FROM_TO, tt.span)
+        assertEquals(OfficialAlerts.DayStyle.NONE, tt.day)
+    }
+
     @Test fun lixoNaRespostaNaoQuebra() {
         assertTrue(InmetAlerts.parse("").isEmpty())
         assertTrue(InmetAlerts.parse("<html>erro</html>").isEmpty())

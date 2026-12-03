@@ -40,7 +40,7 @@ object SleepingIsland {
             Agenda.eventosDaTv(ctx, agora - BarraIlha.AGENDA_ATRASO_MS, agora + BarraIlha.AGENDA_JANELA_MS)
                 .filter { !it.diaInteiro && it.inicio + BarraIlha.AGENDA_ATRASO_MS > agora }.minByOrNull { it.inicio }
         }.getOrNull()
-        val midia = runCatching { TocandoAgoraTv.paraHome(ctx) }.getOrNull()
+        val midia = runCatching { TocandoAgoraTv.paraIlha(ctx) }.getOrNull()
         val estado = BarraIlha.Estado(
             campainha = campainhaEm?.let { "${ctx.getString(R.string.casa_campainha)} · ${hm(it)}" },
             campainhaHaMs = campainhaEm?.let { agora - it },

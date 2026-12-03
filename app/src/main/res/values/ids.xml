@@ -15,4 +15,5 @@
     <item name="moldura_cabecalho" type="id" />
     <item name="moldura_titulo_tamanho" type="id" />
     <item name="moldura_titulo_chave" type="id" />
+    <item name="moldura_tocando_r" type="id" />
 </resources>
