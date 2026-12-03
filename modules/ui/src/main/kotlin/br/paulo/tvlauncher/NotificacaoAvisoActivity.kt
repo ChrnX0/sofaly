@@ -1,7 +1,9 @@
 package br.paulo.tvlauncher
 
 import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
+import android.provider.Settings
 import br.paulo.tvlauncher.resources.R
 
 /**
@@ -14,8 +16,11 @@ class NotificacaoAvisoActivity : Activity() {
         val concordo = Estilo.botao(this, getString(R.string.notif_aviso_sim)).apply {
             setOnClickListener {
                 NotificationConsent.remember(this@NotificacaoAvisoActivity)
-                val app = applicationContext
-                Fundo.rodar { TocandoAgoraTv.ajustar(app, true) }
+                // Na Play, a própria tela do Android ("Acesso às notificações") é onde a pessoa liga; o shell próprio é a
+                // reserva se essa tela não existir no aparelho. Fora da Play, como sempre: pelo shell.
+                val tela = Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                if (BuildConfig.PLAY && tela.resolveActivity(packageManager) != null) startActivity(tela)
+                else { val app = applicationContext; Fundo.rodar { TocandoAgoraTv.ajustar(app, true) } }
                 finish()
             }
         }
