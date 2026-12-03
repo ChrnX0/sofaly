@@ -266,7 +266,7 @@ class PrevisaoActivity : Activity() {
     private fun pedirCidade(aviso: String? = null) {
         val campo = android.widget.EditText(this).apply {
             inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_CAP_WORDS
-            isSingleLine = true; textSize = 20f; hint = getString(R.string.pv_cidade_dica)
+            isSingleLine = true; hint = getString(R.string.pv_cidade_dica)   // letra e cores: CaixaTv.estilizarCampos
         }
         val moldura = FrameLayout(this).apply { setPaddingRelative(dp(20), dp(8), dp(20), 0); addView(campo) }
         val janela = CaixaTv(this).setTitle(getString(R.string.pv_escolher_cidade)).setMessage(aviso).setView(moldura)
