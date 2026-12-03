@@ -220,6 +220,7 @@ class RadioActivity : Activity() {
         if (s?.tocando == true) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         if (r == null && rc == null) { ui.removeCallbacks(escurecer); veuLigado(false) }
+        globoVista?.let { it.aoMirar(it.mira) }
         // + voltar 30 s: o botão aparece quando a gravação começa, e o "−0:30" muda ao voltar/ir ao vivo.
         val agora = chaveTela(r?.id, s?.musica.orEmpty(), s?.pausado == true, s?.podeVoltar == true, (s?.atrasoS ?: 0) / AtrasoRadio.PASSO_S,
             rc, s?.dormirAte?.let { SleepNoise.minutosRestantes(it, android.os.SystemClock.elapsedRealtime()) })
@@ -614,6 +615,8 @@ class RadioActivity : Activity() {
     // ---------------------------------------------------------------- globo (21/11/2026)
 
     private var globo: FrameLayout? = null
+    /** O globo aberto: o som mudou (tocou, pausou, parou) e a linha da rádio na mira se reescreve. */
+    private var globoVista: GloboRadiosView? = null
 
     /** Abre o globo das rádios ([GloboRadiosView]) por cima da tela: busca as ~1.500 mais ouvidas com lugar no mapa. */
     private fun abrirGlobo() {
@@ -640,7 +643,11 @@ class RadioActivity : Activity() {
         val v = GloboRadiosView(this, l, GloboLogica.centroDoPais(l, pais), aoTocar = { r -> tocar(r) }, aoFechar = { fecharGlobo() })
         v.aoMirar = { r ->
             nome.text = r?.nome ?: getString(R.string.ra_globo_mar)
-            sub.text = r?.let { CruzLogica.linhas(if (tocando?.id == it.id) "● " + getString(R.string.ouv_tocando_agora) else null, detalhe(it), it.tags.ifEmpty { null }) }.orEmpty()
+            // A rádio carregada pausada diz "Pausado", como o item dela na lista (caça 03/12/2026: dizia "Tocando agora").
+            val estado = r?.takeIf { tocando?.id == it.id }?.let {
+                if (OuvirServico.instancia?.pausado == true) getString(R.string.ouv_pausado) else "● " + getString(R.string.ouv_tocando_agora)
+            }
+            sub.text = r?.let { CruzLogica.linhas(estado, detalhe(it), it.tags.ifEmpty { null }) }.orEmpty()
         }
         raiz.addView(v, FrameLayout.LayoutParams(-1, -1))
         val baixo = LinearLayout(this).apply {
@@ -651,14 +658,14 @@ class RadioActivity : Activity() {
             val m = Estilo.dp(this@RadioActivity, 48); setMargins(m, 0, m, Estilo.dp(this@RadioActivity, 24))
         })
         (window.decorView.findViewById<android.view.ViewGroup>(android.R.id.content)).addView(raiz, FrameLayout.LayoutParams(-1, -1))
-        globo = raiz
+        globo = raiz; globoVista = v
         raiz.alpha = 0f; raiz.animate().alpha(1f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).start()
         v.requestFocus()
     }
 
     private fun fecharGlobo() {
         val g = globo ?: return
-        globo = null
+        globo = null; globoVista = null
         (g.parent as? android.view.ViewGroup)?.removeView(g)
         montar()
     }
