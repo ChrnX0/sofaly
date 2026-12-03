@@ -124,8 +124,9 @@ object Vod {
     fun chaveNome(nome: String): String {
         val limpo = nomeLimpo(nome)
         val chave = PlayerFiltro.normalizar(limpo)
-        // Sem nenhuma letra latina ou número (ex.: título só em coreano), a chave ficava vazia e o título ia para o TOPO
-        // da lista (visto na Sala, 13/11/2026). Agora vai para o fim, entre si em ordem do próprio texto.
+        // Sem nenhuma letra ou número (título só de símbolo), a chave ficaria vazia e o título iria para o TOPO da lista
+        // (visto na Sala, 13/11/2026, com título coreano, antes de o normalizar guardar outras escritas): vai para o fim.
+        // Título em outra escrita já tem chave própria e fica depois dos latinos (as letras dele vêm depois do "z").
         return chave.ifEmpty { "\uFFFF" + limpo.lowercase() }
     }
 
