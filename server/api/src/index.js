@@ -28,6 +28,8 @@
 //   GET    /v1/updates/hold        pública: versões que as TVs não devem instalar (src/updates.js, variável UPDATES_HOLD)
 //   POST   /v1/report              assinada: relato de problema, guardado em particular (src/reports.js)
 //   GET    /v1/reports             só com o REPORTS_TOKEN: a fila de relatos, para a Sofy virar issue sem dado pessoal
+//   POST   /v1/telegram/webhook    só o Telegram (segredo no cabeçalho): bot do grupo de testadores (src/telegram.js)
+//   POST   /v1/telegram/announce   só com o TELEGRAM_ANNOUNCE_TOKEN: posta no grupo o que mudou na versão de teste
 // As rotas públicas aceitam a assinatura sem exigir: com ela, a cota do dia é por aparelho (src/quota.js).
 import { verifySignature, ID_RE, CODE_RE, newCode, parseJson, allowList, LIMITS } from './rules.js';
 import { recommendedBody } from './addons.js';
@@ -43,6 +45,7 @@ import { handleHold } from './updates.js';
 import { healthBody } from './health.js';
 import { identify, quotaFor } from './quota.js';
 import { handleReportPost, handleReportList } from './reports.js';
+import { handleWebhook, handleAnnounce, weeklyPolls, WEEKLY_CRON } from './telegram.js';
 import { BASE_PATH as PD_BASE, handlePublicDomain } from './publicdomain.js';
 import { readCapped } from './body.js';
 export { Mailbox } from './mailbox.js';
@@ -58,10 +61,12 @@ const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
 const fail = (r) => json({ error: r.error }, r.status ?? 400);
 
 export default {
-  // A noite da rede de Sofys (cron em wrangler.toml): refaz o resumo e as receitas. Com DISABLED=1, nada.
+  // Crons em wrangler.toml. Toda noite: a rede de Sofys refaz o resumo e as receitas. Sexta: as enquetes dos
+  // testadores (src/telegram.js, só com TESTER_POLLS = "1"). Com DISABLED=1, nada.
   async scheduled(event, env, ctx) {
     if (env.DISABLED === '1') return;
-    ctx.waitUntil(nightly(env, event.scheduledTime ?? Date.now()));
+    if (event.cron === WEEKLY_CRON) ctx.waitUntil(weeklyPolls(env, event.scheduledTime ?? Date.now()));
+    else ctx.waitUntil(nightly(env, event.scheduledTime ?? Date.now()));
   },
 
   async fetch(req, env) {
@@ -127,6 +132,8 @@ export default {
     if (path === '/v1/weather' && req.method === 'GET') return handleWeather(url, env, { ip, take: await quota() });
 
     if (path === '/v1/reports' && req.method === 'GET') return handleReportList(req, url, env);
+    if (path === '/v1/telegram/webhook' && req.method === 'POST') return handleWebhook(req, env);
+    if (path === '/v1/telegram/announce' && req.method === 'POST') return handleAnnounce(req, env);
 
     const publicTxt = path.match(/^\/v1\/dns\/txt\/([a-z2-7]{20})$/);
     if (publicTxt && req.method === 'GET') {

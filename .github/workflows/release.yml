@@ -385,3 +385,28 @@ jobs:
             --title "Sofaly 1.0 (build $V)" \
             --notes-file notas.md \
             $ALVO_TAG
+
+      # Teste fechado da Play (03/12/2026): conta no grupo de testadores do Telegram o que mudou (bot em
+      # server/api/src/telegram.js). Só no canal "teste" e só com a variável TESTER_NEWS = 1 (Settings > Variables).
+      # Atenção: os testadores instalam pela Play; este aviso serve quando o mesmo build também sobe para o teste
+      # fechado. Para avisar depois de subir na Play, use o workflow "Avisar testadores". Falhar aqui não desfaz o Release.
+      - uses: actions/checkout@v7
+        if: inputs.canal == 'teste' && vars.TESTER_NEWS == '1'
+        continue-on-error: true
+        with:
+          ref: ${{ needs.build.outputs.commit }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/tester-news.py
+            app/src/main/res/values-pt/strings_versoes.xml
+          sparse-checkout-cone-mode: false
+      - name: Avisar o grupo de testadores
+        if: inputs.canal == 'teste' && vars.TESTER_NEWS == '1'
+        continue-on-error: true
+        env:
+          TELEGRAM_ANNOUNCE_TOKEN: ${{ secrets.TELEGRAM_ANNOUNCE_TOKEN }}
+          V: ${{ needs.build.outputs.codigo }}
+        run: |
+          # Republicação de um commit de antes do bot: sem o script, não avisa.
+          [ -f scripts/tester-news.py ] || { echo "Commit sem scripts/tester-news.py: sem aviso."; exit 0; }
+          python3 scripts/tester-news.py "$V"
