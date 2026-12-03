@@ -2,7 +2,7 @@ package br.paulo.tvlauncher
 
 import android.content.Context
 import br.paulo.tvlauncher.family.Classificacao
-import br.paulo.tvlauncher.player.ControleParental
+import br.paulo.tvlauncher.family.ControleParental
 import br.paulo.tvlauncher.player.Filme
 import br.paulo.tvlauncher.player.IdadesTmdb
 import br.paulo.tvlauncher.player.PlayerArmazem
