@@ -49,6 +49,7 @@
     <string name="tm_titulo">Visszaszámlálás</string>
     <string name="tm_cancelar_atual">A futó visszaszámlálás törlése</string>
     <string name="tm_timer_cancelado">Az időzítő törölve</string>
+    <string name="tm_titulo_timer">Időzítő</string>
     <string name="dl_um_minuto">A TV 1 perc múlva kikapcsol</string>
     <string name="dl_para_nao">A bekapcsolva tartáshoz: \"Ok Google, nyisd meg: %1$s\"</string>
     <string name="dl_cancelado">Kész: a TV többé nem kapcsol ki magától.</string>

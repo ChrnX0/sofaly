@@ -37,6 +37,7 @@
     <string name="tm_titulo">Обратный отсчёт</string>
     <string name="tm_cancelar_atual">Отменить текущий отсчёт</string>
     <string name="tm_timer_cancelado">Таймер отменён</string>
+    <string name="tm_titulo_timer">Таймер</string>
     <string name="dl_um_minuto">ТВ выключится через 1 минуту</string>
     <string name="dl_para_nao">Чтобы не выключался: «Ok Google, открой %1$s»</string>
     <string name="dl_cancelado">Готово: ТВ больше не будет выключаться сам.</string>

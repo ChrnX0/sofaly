@@ -37,6 +37,7 @@
     <string name="tm_titulo">Cuenta regresiva</string>
     <string name="tm_cancelar_atual">Cancelar la cuenta regresiva actual</string>
     <string name="tm_timer_cancelado">Temporizador cancelado</string>
+    <string name="tm_titulo_timer">Temporizador</string>
     <string name="dl_um_minuto">La TV se apaga en 1 minuto</string>
     <string name="dl_para_nao">Para mantenerla encendida: \"Ok Google, abre %1$s\"</string>
     <string name="dl_cancelado">Listo: la TV ya no se apagará sola.</string>

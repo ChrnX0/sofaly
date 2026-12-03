@@ -49,6 +49,7 @@
     <string name="tm_titulo">Αντίστροφη μέτρηση</string>
     <string name="tm_cancelar_atual">Ακύρωση της τρέχουσας αντίστροφης μέτρησης</string>
     <string name="tm_timer_cancelado">Το χρονόμετρο ακυρώθηκε</string>
+    <string name="tm_titulo_timer">Χρονόμετρο</string>
     <string name="dl_um_minuto">Η τηλεόραση κλείνει σε 1 λεπτό</string>
     <string name="dl_para_nao">Για να μείνει ανοιχτή: \"Ok Google, άνοιξε %1$s\"</string>
     <string name="dl_cancelado">Έγινε: η τηλεόραση δεν θα κλείνει πια μόνη της.</string>

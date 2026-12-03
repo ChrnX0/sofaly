@@ -37,6 +37,7 @@
     <string name="tm_titulo">Odliczanie</string>
     <string name="tm_cancelar_atual">Anuluj bieżące odliczanie</string>
     <string name="tm_timer_cancelado">Minutnik anulowany</string>
+    <string name="tm_titulo_timer">Minutnik</string>
     <string name="dl_um_minuto">Telewizor wyłączy się za 1 minutę</string>
     <string name="dl_para_nao">Aby się nie wyłączył: „Ok Google, otwórz %1$s”</string>
     <string name="dl_cancelado">Gotowe: telewizor nie wyłączy się już sam.</string>

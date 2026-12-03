@@ -37,6 +37,7 @@
     <string name="tm_titulo">उलटी गिनती</string>
     <string name="tm_cancelar_atual">मौजूदा उलटी गिनती रद्द करें</string>
     <string name="tm_timer_cancelado">टाइमर रद्द</string>
+    <string name="tm_titulo_timer">टाइमर</string>
     <string name="dl_um_minuto">TV 1 मिनट में बंद होगा</string>
     <string name="dl_para_nao">चालू रखने के लिए: “Ok Google, %1$s खोलो”</string>
     <string name="dl_cancelado">हो गया: TV अब अपने-आप बंद नहीं होगा।</string>
