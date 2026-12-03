@@ -278,8 +278,9 @@ async function atualizarOutrasTvs() {
 }
 
 // Atualiza "o que está na TV" a cada 30 s, só com a aba do navegador visível (custo zero com a aba escondida).
+// Só atualizarEstado(): ele já chama atualizarContexto(). Chamar os dois aqui lia a ilha (com as MediaSessions) 2x.
 setInterval(() => {
-  if (document.visibilityState === 'visible' && !$('telaPainel').hidden) { atualizarEstado().catch(() => {}); atualizarContexto().catch(() => {}); }
+  if (document.visibilityState === 'visible' && !$('telaPainel').hidden) atualizarEstado().catch(() => {});
 }, 30000);
 
 // ---------- abas ----------
