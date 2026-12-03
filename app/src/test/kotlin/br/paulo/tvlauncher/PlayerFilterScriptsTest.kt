@@ -350,6 +350,17 @@ class PlayerFilterScriptsTest {
         "ھند" to "هند", "ہند" to "هند", "ۂ" to "ه",   // heh do urdu (doachashmee, goal)
     )
 
+    /** Texto copiado de PDF (formas de apresentação) e "ۀ" com sinal vocálico em cima também viram a forma comum. */
+    @Test fun formasDeApresentacaoEVogalSobreOEzafe() {
+        assertEquals(PlayerFiltro.normalizar("قناة"), PlayerFiltro.normalizar("\uFED7\uFEE8\uFE8E\uFE93"))
+        assertEquals(PlayerFiltro.normalizar("لا"), PlayerFiltro.normalizar("\uFEFB"))
+        assertEquals("خانه", PlayerFiltro.normalizar("خانۀ"))
+        assertEquals("خانه", PlayerFiltro.normalizar("خانۀ\u064E"))
+        // A ligadura latina "ﬁ" (FB01, fora do bloco árabe) continua como antes.
+        assertEquals("a b", PlayerFiltro.normalizar("a\uFB01b"))
+        assertEquals("ە", PlayerFiltro.normalizar("ە"))
+    }
+
     @Test fun variantesDoArabeEPersaViramUmaSo() {
         for ((a, b) in variantes) {
             assertEquals("\"$a\" x \"$b\"", PlayerFiltro.normalizar(a), PlayerFiltro.normalizar(b))

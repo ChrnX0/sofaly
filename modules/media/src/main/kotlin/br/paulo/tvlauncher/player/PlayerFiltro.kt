@@ -138,7 +138,7 @@ object PlayerFiltro {
      *  - latino colado em outra escrita vira duas palavras ("CCTV5体育" = "cctv5 体育"): as palavras latinas saem as
      *    mesmas de antes, e as regras por palavra latina (esporte, país, número) seguem valendo;
      *  - largura cheia/meia vira a normal ("ＣＣＴＶ１" = "cctv1", antes sumia); dígito de outra escrita vira 0-9 e se
- *    comporta como o ASCII ("MBC٢" = "MBC2" = "mbc2", "شبكه۳" = "شبكه3" = "شبكه 3");
+     *    comporta como o ASCII ("MBC٢" = "MBC2" = "mbc2", "شبكه۳" = "شبكه3" = "شبكه 3");
      *    o tatweel árabe (alongamento, "ـ") e o ZWNJ/ZWJ (U+200C/U+200D, que só mudam a forma da letra no persa, árabe e
      *    índicas) somem sem separar dentro de palavra de outra escrita ("می‌خواهم" = "میخواهم"); no latino separam, como antes;
      *  - as variantes de letra do árabe/persa/urdu viram a forma árabe ("شبکه" = "شبكه", "ایران" = "ايران", "قناة" = "قناه",
@@ -195,7 +195,7 @@ object PlayerFiltro {
                 Character.isDigit(cp) -> { por('0'.code + Character.digit(cp, 10), LATINO); marcasFicam = false; semEspaco = false }
                 Character.isLetter(cp) || tipo == Character.LETTER_NUMBER.toInt() -> {
                     val l = when {
-                        escrita == Character.UnicodeScript.ARABIC -> arabicLetter(cp, if (i < d.length) d.codePointAt(i) else -1)
+                        escrita == Character.UnicodeScript.ARABIC -> arabicLetter(cp, proximaNaoMarca(d, i))
                         lc == SIGMA_FINAL -> SIGMA
                         else -> lc
                     }
@@ -226,6 +226,20 @@ object PlayerFiltro {
         else -> cp
     }
 
+    /**
+     * O primeiro code point a partir de [i] que não é sinal vocálico (Mn): no NFD a fatha (ccc 30) vem antes da hamza
+     * (ccc 230), então em "خانۀَ" a hamza do "ۀ" não é o vizinho imediato. Sem nenhum: -1.
+     */
+    private fun proximaNaoMarca(d: String, i: Int): Int {
+        var j = i
+        while (j < d.length) {
+            val cp = d.codePointAt(j)
+            if (cp == 0x0654 || Character.getType(cp) != Character.NON_SPACING_MARK.toInt()) return cp
+            j += Character.charCount(cp)
+        }
+        return -1
+    }
+
     /** A regra de sempre para texto só ASCII (o caso comum, sem custo novo: a busca normaliza dezenas de milhares de nomes). */
     private fun normalizarAscii(s: String): String {
         val out = StringBuilder(s.length)
@@ -241,19 +255,25 @@ object PlayerFiltro {
         return out.toString()
     }
 
-    /** Formas de largura cheia/meia (FF00-FFEF, comuns em listas chinesas e japonesas) viram as normais, por NFKC. */
+    /**
+     * Formas de largura cheia/meia (FF00-FFEF, comuns em listas chinesas e japonesas) e as formas de apresentação do árabe
+     * (FB50-FDFF e FE70-FEFE, texto copiado de PDF: "ﻗﻨﺎﺓ", o "ﻻ" ligado) viram as normais, por NFKC.
+     */
     private fun foldWidth(s: String): String {
-        if (s.none { it in '＀'..'￯' }) return s
+        if (s.none { dobraPorNfkc(it) }) return s
         val out = StringBuilder(s.length)
         var i = 0
         while (i < s.length) {
-            if (s[i] !in '＀'..'￯') { out.append(s[i++]); continue }
+            if (!dobraPorNfkc(s[i])) { out.append(s[i++]); continue }
             val ini = i
-            while (i < s.length && s[i] in '＀'..'￯') i++
+            while (i < s.length && dobraPorNfkc(s[i])) i++
             out.append(Normalizer.normalize(s.substring(ini, i), Normalizer.Form.NFKC))
         }
         return out.toString()
     }
+
+    private fun dobraPorNfkc(c: Char): Boolean =
+        c in '\uFF00'..'\uFFEF' || c in '\uFB50'..'\uFDFF' || c in '\uFE70'..'\uFEFE'
 
     /**
      * Chave de "é o mesmo nome?" (juntar séries M3U, juntar o mesmo programa em vários canais): o [normalizar] sem os
