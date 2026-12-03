@@ -42,6 +42,15 @@ class PlayGates2Test {
 
     // ---------------------------------------------------------------- 2. catálogo vazio sem "Adicionar lista"
 
+    @Test fun chaveDoShellPeloClaudeSomeNaPlay() {
+        // Na Play a ferramenta executar_shell não existe: a linha das Configurações seria uma chave que não liga nada.
+        assertFalse(PlayPolicy.mcpToolAllowed("executar_shell", play = true))
+        val f = fonte("ConfigRemoteTab.kt")
+        val gate = f.indexOf("if (PlayPolicy.mcpToolAllowed(\"executar_shell\", BuildConfig.PLAY))")
+        assertTrue(gate >= 0)
+        assertTrue("a linha fica dentro do gate", gate < f.indexOf("R.string.cl_shell_claude)"))
+    }
+
     @Test fun catalogoVazioNaPlayNaoMandaAdicionarLista() {
         val f = fonte("ColunaCategorias.kt")
         val corpo = f.substringAfter("fun vazioDoCatalogo(").substringBefore("\n}")
