@@ -20,7 +20,7 @@ object BarraIlha {
     @Volatile var agora: org.json.JSONArray? = null
 
     /** Em ordem de importância: o primeiro presente abre a fila. */
-    enum class Tipo { SEM_INTERNET, CAMPAINHA, SERVICO_FORA, TIMER, ALARME, LEMBRETE, TOCANDO, SOFY, RECADO, LEMBRETE_CASA, AGENDA, ANIVERSARIO, JOGO, VENCIMENTO, CONTAGEM, CEU, SOL, AMANHA }
+    enum class Tipo { SEM_INTERNET, CAMPAINHA, SERVICO_FORA, TIMER, ALARME, LEMBRETE, TOCANDO, SOFY, RECADO, LEMBRETE_CASA, AGENDA, ANIVERSARIO, JOGO, VENCIMENTO, CONTAGEM, CEU, SOL, RESUMO, AMANHA }
 
     data class Evento(val tipo: Tipo, val texto: String, val tocando: Boolean = false) {
         /** Pede atenção (texto em âmbar e ponto âmbar/vermelho). */
@@ -60,6 +60,11 @@ object BarraIlha {
         val sofy: String? = null,
         /** Recado não lido do mural da família (Brainstorm item 10, 26/11/2026): fica até alguém marcar como lido. */
         val recado: String? = null,
+        /**
+         * Retrospectiva da semana ou "Sua TV no ano" ([linhaResumo]; caça 03/12/2026): eram linhas só da faixa do Clássico e
+         * nada aparecia com o jeito padrão (ilha) nem na home que escurece. Penúltima da fila, só quando cabe.
+         */
+        val resumo: String? = null,
         /** Previsão de amanhã, à noite ([br.paulo.tvlauncher.weather.TomorrowLine]): a última da fila, só quando cabe. */
         val amanha: String? = null,
     )
@@ -89,7 +94,12 @@ object BarraIlha {
         Tipo.TIMER -> "timer"; Tipo.ALARME -> "despertador"; Tipo.LEMBRETE -> "tv"; Tipo.TOCANDO -> "tocando"
         Tipo.SOFY -> "ia"; Tipo.RECADO -> "recado"; Tipo.LEMBRETE_CASA -> "casa"; Tipo.AGENDA, Tipo.CONTAGEM -> "calendario"
         Tipo.ANIVERSARIO -> "estrela"; Tipo.JOGO -> "esporte"; Tipo.VENCIMENTO -> "chave"; Tipo.CEU -> "lua"; Tipo.SOL -> "sol"; Tipo.AMANHA -> "clima"
+        Tipo.RESUMO -> "tv"
     }
+
+    /** "Sua semana na TV · 10 h de TV · Internet: 3 GB": o cartão (título, linha 1, linha 2) numa linha, sem partes vazias. */
+    fun linhaResumo(c: Triple<String, String, String>?): String? =
+        c?.toList()?.map { it.trim() }?.filter { it.isNotEmpty() }?.takeIf { it.isNotEmpty() }?.joinToString(" · ")
 
     /** "Título · detalhe" do evento em duas partes (título em negrito na pílula do canto); sem "·", tudo é título. */
     fun tituloEDetalhe(texto: String): Pair<String, String> {
@@ -123,6 +133,7 @@ object BarraIlha {
         add(Tipo.JOGO, e.jogo)
         add(Tipo.VENCIMENTO, e.vencimento)
         add(Tipo.CONTAGEM, e.contagem)
+        add(Tipo.RESUMO, e.resumo)
         add(Tipo.AMANHA, e.amanha)
         return l
     }

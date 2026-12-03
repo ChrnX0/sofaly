@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tradução (de) de values/strings_idle_recap.xml; os nomes seguem iguais. -->
+<resources>
+    <string name="net_photos_dim_title">Der ruhende Startbildschirm wird nur dunkler</string>
+    <string name="net_photos_dim_text">„%1$s“ steht auf „%2$s“, dabei werden keine Fotos gezeigt. Um sie zu sehen, wechsle zu „%3$s“.</string>
+    <string name="net_photos_dim_switch">Zu „%1$s“ wechseln</string>
+    <string name="net_photos_dim_keep">„%1$s“ behalten</string>
+    <string name="net_photos_dim_kept">Fotos ausgewählt. Solange der Startbildschirm nur dunkler wird, erscheinen sie nur, wenn der Bildschirmschoner über einer anderen App startet.</string>
+    <string name="energy_watts">Leistung des Fernsehers</string>
+    <string name="energy_watts_det">Watt von Fernseher und Chromecast, vom Typenschild oder einem Messstecker. Der Wochenrückblick rechnet die Stunden in kWh um.</string>
+    <string name="energy_price">Strompreis</string>
+    <string name="energy_price_det">Cent pro kWh, von der Stromrechnung (zum Beispiel 35). Ergänzt die Kosten im Wochenrückblick.</string>
+    <string name="energy_not_set">Nicht festgelegt</string>
+    <string name="energy_range">Gib eine Zahl von 0 bis %1$d ein (0 löscht sie).</string>
+</resources>

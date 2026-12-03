@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tradução (ru) de values/strings_idle_recap.xml; os nomes seguem iguais. -->
+<resources>
+    <string name="net_photos_dim_title">Главный экран в покое только темнеет</string>
+    <string name="net_photos_dim_text">«%1$s»: выбрано «%2$s», и фото там не показываются. Чтобы их видеть, переключитесь на «%3$s».</string>
+    <string name="net_photos_dim_switch">Переключить на «%1$s»</string>
+    <string name="net_photos_dim_keep">Оставить «%1$s»</string>
+    <string name="net_photos_dim_kept">Фото выбраны. Пока главный экран только темнеет, они появятся лишь тогда, когда заставка запустится поверх другого приложения.</string>
+    <string name="energy_watts">Мощность ТВ</string>
+    <string name="energy_watts_det">Ватты телевизора вместе с Chromecast, с наклейки или по розетке-ваттметру. Итоги недели переводят часы в кВт·ч.</string>
+    <string name="energy_price">Цена электроэнергии</string>
+    <string name="energy_price_det">Копейки за кВт·ч из счёта за свет (например, 600). Добавляет стоимость в итоги недели.</string>
+    <string name="energy_not_set">Не задано</string>
+    <string name="energy_range">Введите число от 0 до %1$d (0 — очистить).</string>
+</resources>

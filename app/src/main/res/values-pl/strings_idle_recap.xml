@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tradução (pl) de values/strings_idle_recap.xml; os nomes seguem iguais. -->
+<resources>
+    <string name="net_photos_dim_title">Bezczynny ekran główny tylko ciemnieje</string>
+    <string name="net_photos_dim_text">„%1$s” jest ustawione na „%2$s”, co nie pokazuje zdjęć. Aby je zobaczyć, przełącz na „%3$s”.</string>
+    <string name="net_photos_dim_switch">Przełącz na „%1$s”</string>
+    <string name="net_photos_dim_keep">Zostaw „%1$s”</string>
+    <string name="net_photos_dim_kept">Zdjęcia wybrane. Gdy ekran główny tylko ciemnieje, pojawiają się tylko wtedy, gdy wygaszacz ekranu włączy się nad inną aplikacją.</string>
+    <string name="energy_watts">Moc telewizora</string>
+    <string name="energy_watts_det">Waty telewizora razem z Chromecastem, z tabliczki znamionowej lub z gniazdka z miernikiem. Podsumowanie tygodnia zamienia godziny na kWh.</string>
+    <string name="energy_price">Cena prądu</string>
+    <string name="energy_price_det">Grosze za kWh, z rachunku za prąd (na przykład 110). Dodaje koszt do podsumowania tygodnia.</string>
+    <string name="energy_not_set">Nie ustawiono</string>
+    <string name="energy_range">Wpisz liczbę od 0 do %1$d (0 czyści).</string>
+</resources>

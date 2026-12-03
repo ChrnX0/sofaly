@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tradução (pt) de values/strings_idle_recap.xml; os nomes seguem iguais. -->
+<resources>
+    <string name="net_photos_dim_title">A home parada só escurece</string>
+    <string name="net_photos_dim_text">“%1$s” está em “%2$s”, que não mostra fotos. Para vê-las, troque para “%3$s”.</string>
+    <string name="net_photos_dim_switch">Trocar para “%1$s”</string>
+    <string name="net_photos_dim_keep">Manter “%1$s”</string>
+    <string name="net_photos_dim_kept">Fotos escolhidas. Com a home só escurecendo, elas aparecem apenas quando o descanso de tela abre sobre outro app.</string>
+    <string name="energy_watts">Consumo da TV</string>
+    <string name="energy_watts_det">Watts da TV com o Chromecast, da etiqueta ou de uma tomada medidora. A Retrospectiva da semana transforma as horas em kWh.</string>
+    <string name="energy_price">Preço da energia</string>
+    <string name="energy_price_det">Centavos por kWh, da conta de luz (por exemplo 95). Põe o custo na Retrospectiva da semana.</string>
+    <string name="energy_not_set">Não informado</string>
+    <string name="energy_range">Digite um número de 0 a %1$d (0 apaga).</string>
+</resources>

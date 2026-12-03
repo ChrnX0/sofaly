@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tradução (it) de values/strings_idle_recap.xml; os nomes seguem iguais. -->
+<resources>
+    <string name="net_photos_dim_title">La home a riposo si scurisce soltanto</string>
+    <string name="net_photos_dim_text">“%1$s” è impostato su “%2$s”, che non mostra foto. Per vederle, passa a “%3$s”.</string>
+    <string name="net_photos_dim_switch">Passa a “%1$s”</string>
+    <string name="net_photos_dim_keep">Mantieni “%1$s”</string>
+    <string name="net_photos_dim_kept">Foto scelte. Con la home che si scurisce soltanto, compaiono solo quando il salvaschermo parte sopra un\'altra app.</string>
+    <string name="energy_watts">Consumo della TV</string>
+    <string name="energy_watts_det">Watt della TV più il Chromecast, dall\'etichetta o da una presa con misuratore. Il riepilogo della settimana trasforma le ore in kWh.</string>
+    <string name="energy_price">Prezzo dell\'energia</string>
+    <string name="energy_price_det">Centesimi per kWh, dalla bolletta (per esempio 25). Aggiunge il costo al riepilogo della settimana.</string>
+    <string name="energy_not_set">Non impostato</string>
+    <string name="energy_range">Scrivi un numero da 0 a %1$d (0 lo cancella).</string>
+</resources>

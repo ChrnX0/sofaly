@@ -28,7 +28,8 @@ object SleepingIsland {
     /** O que o descanso mostra: o estado da fila (a música entra nela como título e artista, sem capa). */
     class Leitura(val estado: BarraIlha.Estado)
 
-    fun ler(ctx: Context, agora: Long = System.currentTimeMillis(), comMidia: Boolean = true): Leitura {
+    /** [idle] = o descanso de tela (a TV parada): só ele mostra "Sua TV no ano" ([resumo]); player e painel não. */
+    fun ler(ctx: Context, agora: Long = System.currentTimeMillis(), comMidia: Boolean = true, idle: Boolean = false): Leitura {
         val visita = runCatching { ModoVisita.ativo(ctx) }.getOrDefault(false)
         val hm = { ms: Long -> TimeText.clock(ms) }
         // Pelo arquivo: a ilha do rádio e dos vídeos roda no ":player", onde o campo em memória fica 0 (caça r31).
@@ -72,9 +73,26 @@ object SleepingIsland {
                 Mural.linhaIlha(Mural.visiveis(ctx), { ctx.getString(R.string.mur_ilha_um, it) },
                     { n, u -> ctx.getString(R.string.mur_ilha_varios, n, u) })
             }.getOrNull(),
+            resumo = runCatching { resumo(ctx, agora, idle) }.getOrNull(),
             amanha = runCatching { br.paulo.tvlauncher.weather.TomorrowLine.ler(ctx, agora) }.getOrNull(),
         )
         return Leitura(estado)
+    }
+
+    /**
+     * Retrospectiva da semana (quando ligada, até segunda ao meio-dia) ou, em dezembro, "Sua TV no ano", numa linha para a
+     * fila (caça 03/12/2026: só a faixa do Clássico as desenhava, e o jeito padrão é a ilha). A HOME usa a mesma. O do ano
+     * pode consultar o uso (uma vez por dia, guardado): FORA da thread da tela.
+     *
+     * Revisão (03/12/2026): o do ano só com [idle] (o descanso, a TV parada), como a chave promete ("em dezembro, no
+     * descanso"), não na ilha da HOME ativa, no player ou no painel; a da semana segue a chave dela. No modo visita, nada:
+     * os apps mais vistos, as horas e o canal favorito são da casa, como a agenda.
+     */
+    fun resumo(ctx: Context, agora: Long = System.currentTimeMillis(), idle: Boolean = false): String? {
+        if (runCatching { ModoVisita.ativo(ctx) }.getOrDefault(false)) return null
+        return BarraIlha.linhaResumo(
+            runCatching { br.paulo.tvlauncher.Retrospectiva.cartao(ctx, agora) }.getOrNull()
+                ?: if (idle) runCatching { br.paulo.tvlauncher.family.RetrospectivaAno.cartao(ctx, agora) }.getOrNull() else null)
     }
 
     /**
