@@ -10,6 +10,7 @@ import br.paulo.tvlauncher.home.ScreenStyle
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.BuscaAjustes
 import br.paulo.tvlauncher.settings.Extras
+import br.paulo.tvlauncher.settings.palavrasDaBuscaTabela
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -174,4 +175,63 @@ class ConfigBuscaResultadosTest {
         assertTrue(achar("netflix").toString(), app.getString(R.string.tec_titulo) in achar("netflix"))
         a.finish()
     }
+
+    /**
+     * Cada palavra extra da tabela (palavrasDaBuscaTabela) tem de cair numa linha de verdade do índice. A tabela liga
+     * pelo título que a tela mostra (o recurso de cada linha); se a linha mudar de texto ou sumir, a palavra ficaria
+     * solta sem ninguém ver: aqui o teste quebra (revisão de 03/12/2026).
+     */
+    @Test fun palavrasExtrasPresasNasLinhas() = palavrasPresas("tempo")
+
+    @Config(qualifiers = "en-w960dp-h540dp-land-television-xhdpi")
+    @Test fun palavrasExtrasPresasNasLinhasEmIngles() = palavrasPresas("time")
+
+    @Config(qualifiers = "ja-w960dp-h540dp-land-television-xhdpi")
+    @Test fun palavrasExtrasPresasNasLinhasEmJapones() = palavrasPresas("時間")
+
+    private fun palavrasPresas(termo: String) {
+        val a = abrirNaBusca(termo)
+        val idx = indice(a)
+        val tabela = a.palavrasDaBuscaTabela()
+        assertTrue("a tabela devia ter linhas: $tabela", tabela.size >= 9)
+        val soltas = tabela.filter { (titulo, palavras) -> idx.none { it.titulo == titulo && palavras in it.palavras } }
+        assertTrue("palavras extras sem linha no índice (o título mudou ou a linha sumiu): $soltas", soltas.isEmpty())
+        a.finish()
+    }
+
+    /**
+     * Revisão de 03/12/2026: em ar/el/hi/ja/ko/ru/th/uk/zh a busca dos ajustes não achava nada (a normalização só
+     * guardava a-z e 0-9). Com o índice de verdade em cada língua: o título dos botões do controle pelo nome, e a palavra
+     * extra "netflix" (marca, igual em toda língua).
+     */
+    private fun buscaNaLingua(termoAbertura: String, vararg termos: String) {
+        val a = abrirNaBusca(termoAbertura)
+        val idx = indice(a)
+        val g = BuscaAjustes.grupos(app.getString(R.string.elv_aj_sinonimos))
+        fun achar(t: String) = BuscaAjustes.procurar(idx, t, g).map { it.titulo }
+        val botoes = app.getString(R.string.tec_titulo)
+        for (t in termos.toList() + "netflix") assertTrue("\"$t\" devia achar \"$botoes\": ${achar(t)}", botoes in achar(t))
+        a.finish()
+        val b = abrirNaBusca(termos.first())   // e na tela, aberta pela busca da TV com o termo
+        assertTrue("a tela devia mostrar \"$botoes\" para \"${termos.first()}\": ${resultados(b)}", botoes in resultados(b))
+        b.finish()
+    }
+
+    @Config(qualifiers = "ru-w960dp-h540dp-land-television-xhdpi")
+    @Test fun buscaEmRusso() = buscaNaLingua("время", "пульт", "кнопки")
+
+    @Config(qualifiers = "ja-w960dp-h540dp-land-television-xhdpi")
+    @Test fun buscaEmJapones() = buscaNaLingua("時間", "ボタン", "リモコン")
+
+    @Config(qualifiers = "zh-rCN-w960dp-h540dp-land-television-xhdpi")
+    @Test fun buscaEmChines() = buscaNaLingua("时间", "按钮", "遥控")
+
+    @Config(qualifiers = "ar-w960dp-h540dp-land-television-xhdpi")
+    @Test fun buscaEmArabe() = buscaNaLingua("وقت", "أزرار", "التحكم")
+
+    @Config(qualifiers = "th-w960dp-h540dp-land-television-xhdpi")
+    @Test fun buscaEmTailandes() = buscaNaLingua("เวลา", "รีโมต", "ปุ่ม")
+
+    @Config(qualifiers = "hi-w960dp-h540dp-land-television-xhdpi")
+    @Test fun buscaEmHindi() = buscaNaLingua("समय", "बटन", "रिमोट")
 }

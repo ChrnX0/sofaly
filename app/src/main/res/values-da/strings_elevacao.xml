@@ -72,7 +72,7 @@
     <string name="elv_aj_nada">Intet fundet for „%1$s“</string>
     <string name="elv_aj_nada_det">Prøv et andet ord, eller kig i fanerne til venstre</string>
     <string name="elv_aj_sinonimos">skrift,skrifttype,bogstav,tekst,størrelse,større,mindre,font;wifi,wi-fi,netværk,internet,forbindelse;pauseskærm,hvile,inaktiv,dvale;adgangskode,pin,kode;lyd,lydstyrke,audio;tid,ur,klokke,time;vejr,vejrudsigt,temperatur;sprog,idiom;børn,barn,forældrekontrol,forældre;gæst,besøgende,besøg;opdatering,version,ny;sikkerhedskopi,backup,kopi,gendan;telefon,mobil,mobiltelefon;lys,lampe,hjem,hus;slumre,sluk,timer,energi,strøm;kanal,tv,live;film,serie,program;undertekst,undertekster,tekstning;alarm,vækning,vækkeur;foto,billede,baggrund,tapet</string>
-    <string name="elv_aj_kw_simples">simpel,enkel,enkel tilstand,nem,store kort,ældre,bedstemor,bedstefar</string>
+    <string name="elv_aj_kw_simples">simpel,enkel,nem,store kort,ældre,bedstemor,bedstefar</string>
     <string name="elv_aj_kw_voz">tale,tale op,stemme,oplæsning,læs højt,skærmlæser,talkback,tilgængelighed</string>
     <string name="elv_aj_kw_placar">score,stilling,resultat,resultater,fodbold,sport,kamp,liga</string>
     <string name="elv_aj_kw_botoes">app-knap,app-knapper,genvej,genveje,tast,taster,omkortlæg</string>

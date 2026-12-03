@@ -68,7 +68,7 @@
     <string name="elv_aj_nada">Nada encontrado para “%1$s”</string>
     <string name="elv_aj_nada_det">Prueba otra palabra, o mira en las pestañas de la izquierda</string>
     <string name="elv_aj_sinonimos">fuente,letra,texto,tamaño,mayor,menor;wifi,wi-fi,red,internet,conexion;salvapantallas,protector,reposo,descanso;contraseña,clave,pin,codigo;sonido,volumen,audio;hora,reloj,horario;clima,tiempo,pronostico,temperatura;idioma,lengua;niños,niño,infantil,parental,hijos;visita,visitas,invitado,huesped;actualizacion,actualizar,version,novedad;copia,copia de seguridad,backup,restaurar;movil,celular,telefono;luz,lampara,casa,hogar;apagar,dormir,temporizador,energia;canal,canales,tv,en vivo;pelicula,peliculas,serie,series;subtitulo,subtitulos;despertador,alarma,despertar;foto,fotos,imagen,fondo,fondo de pantalla</string>
-    <string name="elv_aj_kw_simples">simple,modo simple,fácil,modo fácil,tarjetas grandes,mayores,abuelo,abuela</string>
+    <string name="elv_aj_kw_simples">simple,fácil,modo fácil,tarjetas grandes,mayores,abuelo,abuela</string>
     <string name="elv_aj_kw_voz">hablar,habla,voz,hablado,narrar,narrador,lector de pantalla,talkback,leer en voz alta,accesibilidad</string>
     <string name="elv_aj_kw_placar">marcador,resultado,resultados,fútbol,deporte,deportes,partido,liga</string>
     <string name="elv_aj_kw_botoes">botón de app,botones de app,atajo,atajos,tecla,teclas,reasignar</string>

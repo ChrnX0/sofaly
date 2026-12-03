@@ -67,7 +67,7 @@
     <string name="elv_aj_nada">没有找到“%1$s”</string>
     <string name="elv_aj_nada_det">换个词试试，或看看左边的标签页</string>
     <string name="elv_aj_sinonimos">字体,文字,文本,字号,大小,放大,缩小;wifi,wi-fi,无线,网络,互联网,连接;屏保,屏幕保护,待机;密码,pin,代码;声音,音量,音频;时间,时钟;天气,预报,温度;语言;儿童,孩子,家长控制,家长;访客,客人,来访;更新,升级,版本;备份,副本,恢复;手机,电话;灯,灯光,家居;关机,睡眠,定时,电源;频道,电视,tv,直播;电影,剧集,电视剧;字幕;闹钟,提醒;照片,图片,壁纸,背景</string>
-    <string name="elv_aj_kw_simples">简单,简单模式,简易,大卡片,老人,长辈,奶奶,爷爷</string>
+    <string name="elv_aj_kw_simples">简单,简易,大卡片,老人,长辈,奶奶,爷爷</string>
     <string name="elv_aj_kw_voz">说话,语音,声音,朗读,讲述人,屏幕阅读器,talkback,无障碍</string>
     <string name="elv_aj_kw_placar">比分,赛果,结果,足球,体育,比赛,联赛</string>
     <string name="elv_aj_kw_botoes">应用按钮,快捷方式,按键,按钮,重新映射</string>

@@ -73,7 +73,7 @@
     <string name="elv_aj_nada">Pro „%1$s“ nebylo nic nalezeno</string>
     <string name="elv_aj_nada_det">Zkuste jiné slovo nebo se podívejte do karet vlevo</string>
     <string name="elv_aj_sinonimos">písmo,písmeno,text,velikost,větší,menší;wifi,wi-fi,síť,internet,připojení;spořič,spořič obrazovky,nečinnost,odpočinek;heslo,pin,kód;zvuk,hlasitost,audio;čas,hodiny,hodina;počasí,předpověď,teplota;jazyk,řeč;děti,dítě,rodičovská,rodiče;host,návštěvník,návštěva;aktualizace,verze,nové;záloha,kopie,obnovit;telefon,mobil,mobilní;světlo,lampa,domácnost,dům;spánek,vypnout,časovač,energie,napájení;kanál,tv,živě;film,seriál,pořad;titulky,popisky;budík,buzení,vstávání;fotka,obrázek,obraz,pozadí,tapeta</string>
-    <string name="elv_aj_kw_simples">jednoduchý,jednoduchý režim,snadný,velké karty,senioři,babička,dědeček</string>
+    <string name="elv_aj_kw_simples">jednoduchý,snadný,velké karty,senioři,babička,dědeček</string>
     <string name="elv_aj_kw_voz">mluvit,řeč,hlas,předčítání,čtení nahlas,předčítač,čtečka obrazovky,talkback,přístupnost</string>
     <string name="elv_aj_kw_placar">skóre,výsledek,výsledky,fotbal,sport,zápas,liga</string>
     <string name="elv_aj_kw_botoes">tlačítko aplikace,tlačítka aplikací,zkratka,zkratky,klávesa,klávesy,přemapovat</string>

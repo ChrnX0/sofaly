@@ -73,7 +73,7 @@
     <string name="elv_aj_nada_det">Try another word, or look in the tabs on the left</string>
     <string name="elv_aj_sinonimos">font,letter,text,size,bigger,smaller;wifi,wi-fi,network,internet,connection;screensaver,screen saver,saver,idle,rest;password,pin,code;sound,volume,audio;time,clock,hour;weather,forecast,temperature;language,idiom;kids,child,children,parental;guest,visitor,visit;update,version,new;backup,copy,restore;phone,mobile,cell;light,lamp,home,house;sleep,turn off,timer,energy,power;channel,tv,live;movie,film,series,show;subtitle,caption,captions;alarm,wake,alarm clock;photo,picture,image,background,wallpaper;speak,speech,talk,voice,read aloud,narrator</string>
     <!-- Palavras extras de algumas linhas na busca dos ajustes (não aparecem na tela): o que a pessoa digita para chegar nelas. -->
-    <string name="elv_aj_kw_simples">simple,simple mode,easy,easy mode,large cards,big,elderly,senior,grandma,grandpa</string>
+    <string name="elv_aj_kw_simples">simple,easy,easy mode,large cards,big,elderly,senior,grandma,grandpa</string>
     <string name="elv_aj_kw_voz">speak,speech,talk,voice,spoken,narrator,screen reader,talkback,read aloud,accessibility</string>
     <string name="elv_aj_kw_placar">score,scores,scoreboard,football,soccer,sports,match,league,result,results</string>
     <string name="elv_aj_kw_botoes">app button,app buttons,shortcut,shortcuts,key,keys,remap</string>

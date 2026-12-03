@@ -125,7 +125,14 @@ internal fun ConfigLauncherActivity.indiceDosAjustes(): List<BuscaAjustes.Entrad
  * tela mostra, o mesmo em todas as abas e no Extras) às palavras, que são recursos traduzidos (elv_aj_kw_*, separadas
  * por vírgula). As marcas (elv_aj_kw_marcas) são iguais em toda língua.
  */
-internal fun ConfigLauncherActivity.palavrasDaBusca(): Map<String, String> {
+internal fun ConfigLauncherActivity.palavrasDaBusca(): Map<String, String> =
+    palavrasDaBuscaTabela().groupBy({ it.first }, { it.second }).mapValues { (_, v) -> v.joinToString(",") }
+
+/**
+ * A tabela de [palavrasDaBusca], uma ligação por item: (título da linha, palavras). Pública para o teste
+ * (ConfigBuscaResultadosTest.palavrasExtrasPresasNasLinhas) conferir que cada título ainda é o de uma linha do índice.
+ */
+fun ConfigLauncherActivity.palavrasDaBuscaTabela(): List<Pair<String, String>> {
     fun extra(k: Extras.Chave) = Extras.titleAndDetail(Extras.label(this, k)).first
     val simples = getString(R.string.elv_aj_kw_simples)
     val voz = getString(R.string.elv_aj_kw_voz)
@@ -142,7 +149,7 @@ internal fun ConfigLauncherActivity.palavrasDaBusca(): Map<String, String> {
         getString(R.string.su_titulo) to marcas,                      // ao ligar a TV, abrir um app
         getString(R.string.hos_apps) to marcas,                       // logins dos apps de streaming apagados na saída
     )
-    return tabela.filter { it.first.isNotBlank() }.groupBy({ it.first }, { it.second }).mapValues { (_, v) -> v.joinToString(",") }
+    return tabela.filter { it.first.isNotBlank() }
 }
 
 /** Abre a aba [aba] e põe o foco na linha [titulo] (rolando até ela). */

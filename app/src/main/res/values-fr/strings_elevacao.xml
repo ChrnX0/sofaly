@@ -68,7 +68,7 @@
     <string name="elv_aj_nada">Rien trouvé pour « %1$s »</string>
     <string name="elv_aj_nada_det">Essayez un autre mot ou regardez dans les onglets à gauche</string>
     <string name="elv_aj_sinonimos">police,lettre,texte,taille,grand,petit;wifi,wi-fi,reseau,internet,connexion;economiseur,ecran de veille,veille,repos;mot de passe,pin,code;son,volume,audio;heure,horloge;meteo,temps,prevision,temperature;langue;enfant,enfants,parental,controle parental;invite,invites,visite,hote;mise a jour,version,nouveau;sauvegarde,backup,copie,restaurer;telephone,portable,mobile;lumiere,lampe,maison;eteindre,dormir,minuterie,energie;chaine,chaines,tv,direct;film,films,serie,series;sous-titres,sous-titre;reveil,alarme;photo,photos,image,fond,fond d\'ecran</string>
-    <string name="elv_aj_kw_simples">simple,mode simple,facile,grandes cartes,personnes âgées,senior,grand-mère,grand-père</string>
+    <string name="elv_aj_kw_simples">simple,facile,grandes cartes,personnes âgées,senior,grand-mère,grand-père</string>
     <string name="elv_aj_kw_voz">parler,parole,voix,narrer,narrateur,lecteur d\'écran,talkback,lire à voix haute,accessibilité</string>
     <string name="elv_aj_kw_placar">score,scores,tableau des scores,football,sport,sports,match,championnat,résultat</string>
     <string name="elv_aj_kw_botoes">bouton d\'app,boutons d\'app,raccourci,raccourcis,touche,touches,réassigner</string>

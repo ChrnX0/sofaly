@@ -72,7 +72,7 @@
     <string name="elv_aj_nada">Niets gevonden voor “%1$s”</string>
     <string name="elv_aj_nada_det">Probeer een ander woord, of kijk in de tabbladen links</string>
     <string name="elv_aj_sinonimos">lettertype,letter,tekst,grootte,groter,kleiner;wifi,wi-fi,netwerk,internet,verbinding;schermbeveiliging,screensaver,rust,inactief;wachtwoord,pincode,pin,code;geluid,volume,audio;tijd,klok,uur;weer,verwachting,temperatuur;taal;kinderen,kind,ouderlijk;gast,bezoeker,bezoek;update,versie,nieuw;back-up,kopie,herstellen;telefoon,mobiel,gsm;licht,lamp,huis,thuis;slaap,uitzetten,timer,energie,stroom;zender,tv,live;film,serie,series,programma;ondertitel,ondertiteling;wekker,wekken,alarm;foto,afbeelding,beeld,achtergrond,wallpaper</string>
-    <string name="elv_aj_kw_simples">eenvoudig,simpel,eenvoudige modus,makkelijk,grote kaarten,ouderen,oma,opa</string>
+    <string name="elv_aj_kw_simples">eenvoudig,simpel,makkelijk,grote kaarten,ouderen,oma,opa</string>
     <string name="elv_aj_kw_voz">spreken,spraak,stem,voorlezen,verteller,schermlezer,talkback,toegankelijkheid</string>
     <string name="elv_aj_kw_placar">score,stand,uitslag,uitslagen,voetbal,sport,wedstrijd,competitie</string>
     <string name="elv_aj_kw_botoes">app-knop,app-knoppen,snelkoppeling,sneltoets,toets,toetsen,opnieuw toewijzen</string>
