@@ -34,7 +34,7 @@ podcast transcripts and Pro weather to their providers (keys stay server-side); 
 **4. No lending of powers** — this build does not share the shell or Device Owner with other apps (no Shizuku- or
 Dhizuku-compatible server components in the manifest).
 
-**5. Notification listener** — off by default; enabled by the person's own switch in Settings ("Now playing", or the photo screensaver's notification strip). It reads the active media sessions (title and artwork for "Now playing") and the active notifications to draw them on the TV's own screensaver and quick panel; they stay in memory, are never stored or sent anywhere, and the person can dismiss or open one from the quick panel. It also snoozes Android's own persistent "USB debugging connected" notice.
+**5. Notification listener** — not in this build (service removed from the manifest). "Now playing" shows only Sofaly's own player audio.
 
 **6. Help from afar (family)**
 - The only action is a help request started by the person: holding BACK for 3 s. Consent is given on the TV, with a
