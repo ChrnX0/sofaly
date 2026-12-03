@@ -183,11 +183,11 @@ class MainActivity : Activity() {
     // Paleta: tons frios e quase neutros, para a tela não competir com os banners dos apps.
     internal val textoClaro = 0xFFE8EEEA.toInt()
     // O visual escolhido no menu do perfil (Tema.kt). Lido no onCreate; trocar de tema recria a tela.
-    private var tema = Tema.ESCURO
+    internal var tema = Tema.ESCURO
     private var desviadaParaSegura = false   // modo de segurança: o onCreate parou cedo (nada foi montado)
-    private var assinaturaFundo = ""   // "Meu fundo": arquivo|brilho|contraste quando a tela foi montada
-    private var idiomaMontado = ""     // idioma em que a tela foi montada (locale está em configChanges: não recria sozinha)
-    private var assinaturaLayout = ""  // ajustes da cruz, alto contraste e letra quando a tela foi montada (assinaturaDoLayout)
+    internal var assinaturaFundo = ""   // "Meu fundo": arquivo|brilho|contraste quando a tela foi montada
+    internal var idiomaMontado = ""     // idioma em que a tela foi montada (locale está em configChanges: não recria sozinha)
+    internal var assinaturaLayout = ""  // ajustes da cruz, alto contraste e letra quando a tela foi montada (assinaturaDoLayout)
     internal val fonteUi by lazy { Fontes.ui(this, tema) }
 
     internal var fundo: View? = null                 // o fundo vivo do tema (céu, pintura, mostrador)
@@ -367,7 +367,7 @@ class MainActivity : Activity() {
     private var pausadaEm = 0L
 
     /** O que, mudando em Configurações, faz a HOME se refazer ao voltar (cartões, cruz, alto contraste 16.3, letra). */
-    private fun assinaturaDoLayout() = "${LayoutHome.iconesCruz(this)}|${LayoutHome.arteCruz(this)}|" +
+    internal fun assinaturaDoLayout() = "${LayoutHome.iconesCruz(this)}|${LayoutHome.arteCruz(this)}|" +
         "${AltoContraste.ligado(this)}|${TamanhoTexto.atual(this)}|${PacoteIcones.versao(this)}|${LayoutHome.iconesTrocados(this)}|" +
         "${br.paulo.tvlauncher.settings.FontChoice.currentId(this)}|${br.paulo.tvlauncher.settings.ClockStyle.format(this)}|${br.paulo.tvlauncher.settings.ClockStyle.color(this)}|" +
         "${br.paulo.tvlauncher.settings.CardStyle.assinatura(this)}|${br.paulo.tvlauncher.settings.BackgroundStyle.assinatura(this)}|" +
@@ -508,24 +508,11 @@ class MainActivity : Activity() {
      * ali mesmo. Atrás de uma tela opaca o onStop chega logo e desliga o ouvinte (nada roda à toa).
      */
     /** As do Desfazer e mais "extras", onde ficam as opções da barra única e os visuais prontos (só para a prévia). */
-    private val PREFS_PREVIA = DesfazerRegras.PREFS_VIGIADAS + "extras"
-    private var previaLigada = false
-    private val tarefaPrevia = Runnable { if (previaLigada && !isFinishing && !isDestroyed && aparenciaMudou()) { descongelar(); recriar("previa") } }
-    private val ouvintePrevia = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
+    internal val PREFS_PREVIA = DesfazerRegras.PREFS_VIGIADAS + "extras"
+    internal var previaLigada = false
+    internal val tarefaPrevia = Runnable { if (previaLigada && !isFinishing && !isDestroyed && aparenciaMudou()) { descongelar(); recriar("previa") } }
+    internal val ouvintePrevia = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
         ui.removeCallbacks(tarefaPrevia); ui.postDelayed(tarefaPrevia, PREVIA_ESPERA_MS)
-    }
-    private fun ligarPrevia() {
-        if (previaLigada || isFinishing) return
-        previaLigada = true
-        for (n in PREFS_PREVIA) getSharedPreferences(n, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(ouvintePrevia)
-        ui.postDelayed(congelar, CONGELAR_APOS_MS)
-    }
-    private fun desligarPrevia() {
-        descongelar()
-        if (!previaLigada) return
-        previaLigada = false
-        ui.removeCallbacks(tarefaPrevia)
-        for (n in PREFS_PREVIA) getSharedPreferences(n, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(ouvintePrevia)
     }
     /**
      * HOME congelada atrás do painel (medido na Sala, 25/11/2026: parada, a HOME desenha ~31 quadros/s com as animações;
@@ -534,43 +521,8 @@ class MainActivity : Activity() {
      * então nada se mexe atrás do vidro e o borrão é feito uma vez. A prévia continua: mudar a aparência refaz a HOME, que
      * mostra a mudança e congela de novo. Com SurfaceView (camada à parte, fora da foto) não congela.
      */
-    private var congelada: ImageView? = null
-    private val congelar = Runnable { congelarAtras() }
-    private fun congelarAtras() {
-        if (!previaLigada || congelada != null || isFinishing || isDestroyed || android.os.Build.VERSION.SDK_INT < 26) return
-        val raiz = findViewById<FrameLayout>(android.R.id.content) ?: return
-        val alvo = raiz.getChildAt(0) ?: return
-        val w = window.decorView.width; val h = window.decorView.height
-        if (w <= 0 || h <= 0 || temSurfaceView(alvo)) return
-        val bmp = runCatching { Images.create("MainActivity", w, h, android.graphics.Bitmap.Config.ARGB_8888) }.getOrNull() ?: return
-        runCatching {
-            android.view.PixelCopy.request(window, bmp, { r ->
-                if (r != android.view.PixelCopy.SUCCESS || !previaLigada || congelada != null || isDestroyed) { bmp.recycle(); return@request }
-                val foto = ImageView(this).apply { setImageBitmap(bmp); scaleType = ImageView.ScaleType.FIT_XY; isFocusable = false }
-                val xy = IntArray(2); raiz.getLocationInWindow(xy)
-                raiz.addView(foto, FrameLayout.LayoutParams(w, h))
-                foto.translationX = -xy[0].toFloat(); foto.translationY = -xy[1].toFloat()   // posição exata na janela (a foto é da janela inteira, vale em RTL)
-                alvo.visibility = View.INVISIBLE
-                congelada = foto
-            }, ui)
-        }.onFailure { bmp.recycle() }
-    }
-    private fun temSurfaceView(v: View): Boolean =
-        v is android.view.SurfaceView || (v is android.view.ViewGroup && (0 until v.childCount).any { temSurfaceView(v.getChildAt(it)) })
-    private fun descongelar() {
-        ui.removeCallbacks(congelar)
-        val foto = congelada ?: return
-        congelada = null
-        val raiz = foto.parent as? FrameLayout
-        raiz?.getChildAt(0)?.visibility = View.VISIBLE
-        raiz?.removeView(foto)
-        ((foto.drawable as? android.graphics.drawable.BitmapDrawable)?.bitmap)?.recycle()
-    }
-
-    /** As mesmas perguntas do onResume: algo que a HOME desenhou mudou desde que ela foi montada? */
-    private fun aparenciaMudou(): Boolean = Tema.atual(this) != tema || idiomaAtual() != idiomaMontado ||
-        ((tema == Tema.MEU || tema == Tema.PLUGIN) && FundoMeuDados.assinatura(this) + "|" + WallpaperPlugins.escolhidoId(this) != assinaturaFundo) ||
-        assinaturaDoLayout() != assinaturaLayout
+    internal var congelada: ImageView? = null
+    internal val congelar = Runnable { congelarAtras() }
 
     override fun onPause() {
         super.onPause()
@@ -646,24 +598,6 @@ class MainActivity : Activity() {
     private val refazerAjuste = Runnable { if (!isDestroyed && assinaturaDoLayout() != assinaturaLayout) recriar("ajuste") }
     private val ouvinteAjuste = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
         window?.decorView?.let { it.removeCallbacks(refazerAjuste); it.postDelayed(refazerAjuste, 120) }
-    }
-
-    /**
-     * Campainha com "câmera no fundo" ligada (BackgroundStyle.doorbell): troca o fundo da tela inicial pela câmera da
-     * campainha por 2 min e depois refaz a HOME (volta o fundo de sempre). O aviso por cima continua igual.
-     */
-    private fun fundoDaCampainha() {
-        if (isDestroyed || !br.paulo.tvlauncher.settings.BackgroundStyle.doorbell(this)) return
-        val cam = CasaHA.texto(this, CasaHA.CHAVE_CAMERA).takeIf { it.isNotEmpty() } ?: return
-        val atual = fundo ?: return
-        if (atual is br.paulo.tvlauncher.home.CameraBackground) return
-        val pai = atual.parent as? android.view.ViewGroup ?: return
-        val i = pai.indexOfChild(atual)
-        val novo = br.paulo.tvlauncher.home.CameraBackground(this, cam) { bloco -> rede.execute { bloco() } }
-        pai.removeViewAt(i)
-        pai.addView(novo, i, FrameLayout.LayoutParams(MATCH, MATCH))
-        fundo = novo
-        ui.postDelayed({ if (!isDestroyed) recriar("campainha") }, CAMPAINHA_FUNDO_MS)
     }
 
     override fun onStop() {
