@@ -144,9 +144,11 @@ object CidadesOffline {
 
     /** O mesmo lendo o arquivo sem guardar a lista (como [doFusoSemGuardar]): a tela da previsão não prende ~37 mil cidades. */
     fun maisPertoEm(entrada: InputStream, lat: Double, lon: Double, maxKm: Double = 50.0): Cidade? =
-        texto(entrada).useLines { linhas ->
-            maisPerto(linhas.mapNotNull { linha(it) }, lat, lon, maxKm)
-        }
+        maisPertoNasLinhas(texto(entrada), lat, lon, maxKm)
+
+    /** O mesmo em texto (TSV), como sai do APK ([abrir]). */
+    fun maisPertoNasLinhas(leitor: BufferedReader, lat: Double, lon: Double, maxKm: Double = 50.0): Cidade? =
+        leitor.useLines { linhas -> maisPerto(linhas.mapNotNull { linha(it) }, lat, lon, maxKm) }
 
     @Volatile private var ultimoPerto: Triple<Double, Double, Cidade?>? = null
 
@@ -155,7 +157,7 @@ object CidadesOffline {
         ultimoPerto?.let { (la, lo, c) -> if (la == lat && lo == lon) return c }
         val lista = cache
         val c = if (lista != null) maisPerto(lista, lat, lon) else try {
-            abrir(ctx).use { maisPertoEm(it, lat, lon) }
+            maisPertoNasLinhas(abrir(ctx), lat, lon)
         } catch (e: Exception) { null }
         ultimoPerto = Triple(lat, lon, c)
         return c
