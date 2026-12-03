@@ -217,6 +217,9 @@ dependencies {
     // É o org.json do próprio Android (libcore, Apache-2.0), não o da Maven: os dois diferem ("[1,]", "/" escapado,
     // optString de null), e o teste tem de ver o que a TV roda (refatoração G, 02/12/2026).
     testImplementation(project(":android-json"))
+    // A árvore do JSON tipado dos módulos (ApiJson.parse devolve um JsonElement) para o ApiJsonTest comparar o que lê;
+    // a mesma versão dos módulos, que já vai no APK (rodada 25, 02/12/2026).
+    testImplementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
     // Leitor de XML em fluxo para os testes do guia XMLTV (PlayerGuia.kt): na TV o Android já traz um (é o mesmo kxml).
     testImplementation("net.sf.kxml:kxml2:2.3.0")
     // Teste de tela por foto (ideia 96, 14/11/2026): o Robolectric desenha as telas de verdade (gráficos nativos) no

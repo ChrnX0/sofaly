@@ -236,6 +236,39 @@ class SofyLessonsTest {
         assertTrue(f.drain().isEmpty())
     }
 
+    @Test fun aparelhoDaCasaNaoProvaInternetViva() {
+        // Caça 02/12/2026: internet caída, o Home Assistant da LAN respondendo no meio. Não é o met.no que está quebrado.
+        val f = br.paulo.tvlauncher.observer.HttpFailures
+        f.reset()
+        repeat(5) { f.failed("api.met.no", 1_000L + it * 10); f.ok("192.168.1.10", 1_005L + it * 10) }
+        assertTrue(f.drain().isEmpty())
+        f.ok("homeassistant.local", 2_000L)
+        f.failed("api.met.no", 2_001L)
+        assertTrue(f.drain().isEmpty())
+        // A internet voltou: um site de fora respondeu, a sequência que segue acusa.
+        f.ok("api.themoviedb.org", 2_002L)
+        f.failed("api.met.no", 2_003L)
+        assertEquals(mapOf("met.no" to 7), f.drain())
+        f.reset()
+    }
+
+    @Test fun sufixoDeDoisNiveisNaoJuntaSites() {
+        // Caça 02/12/2026: todo ".com.br" virava "com.br"; o sucesso de um apagava a falha do outro.
+        val f = br.paulo.tvlauncher.observer.HttpFailures
+        assertEquals("provedor.com.br", f.key("painel.provedor.com.br"))
+        assertEquals("globo.com.br", f.key("g1.globo.com.br"))
+        assertEquals("bbc.co.uk", f.key("www.bbc.co.uk"))
+        assertEquals("abc.net.au", f.key("api.abc.net.au"))
+        assertEquals("globo.com", f.key("g1.globo.com"))
+        assertEquals("met.no", f.key("api.met.no"))
+        assertEquals("youtube.co", f.key("www.youtube.co"))
+        assertEquals("com.br", f.key("com.br"))
+        f.reset()
+        repeat(10) { f.failed("painel.provedor.com.br", 1_000L + it * 10); f.ok("g1.globo.com.br", 1_005L + it * 10) }
+        assertEquals(mapOf("provedor.com.br" to 5), f.drain())
+        f.reset()
+    }
+
     @Test fun versaoSemAotNaoEnsinaLentidao() {
         // Sala 02/12: os 78%/72% vieram com aot "not_yet", logo depois de instalar.
         assertFalse(SofyLessons.roundCounts("not_yet", 5 * 60_000L))
@@ -289,6 +322,23 @@ class SofyLessonsTest {
             ev(SofyBus.Source.CRASH, "home", false, 20) + ev(SofyBus.Source.NETWORK, "x", false, 20), 0))
         // Fora da janela de 24 h não conta.
         assertNull(SofyLessons.alwaysFailing(ev(d, "audio_route", false, 12), 5_000L))
+        // Caça 02/12/2026: tipos que só existem como falha (dez PINs errados = alguém tentando, não marcação errada).
+        assertNull(SofyLessons.alwaysFailing(ev(SofyBus.Source.HOUSE, "panel_pin_wrong", false, 10) + ev(d, "key_stuck", false, 10) +
+            ev(d, "battery_low", false, 10) + ev(d, "remote_stuck", false, 10) + ev(SofyBus.Source.UPDATE, "google_broke", false, 10) +
+            ev(SofyBus.Source.PLUGIN, "disabled", false, 10), 0))
+        assertEquals(listOf("device.audio_route" to 12, "house.x" to 10),
+            SofyLessons.alwaysFailingKinds(ev(SofyBus.Source.HOUSE, "x", false, 10) + ev(d, "audio_route", false, 12), 0))
+    }
+
+    @Test fun todoTipoQueSoFalhaEstaNaLista() {
+        // Todo emit(..., "tipo", ok = false) com tipo fixo, fora das fontes que já ficam de fora, é um tipo que só falha:
+        // precisa estar em FAILURE_ONLY_KINDS, senão dez dele num dia viram "marcação errada" (caça 02/12/2026).
+        val re = Regex("""SofyBus\.Source\.([A-Z_]+),\s*"([a-z0-9_]+)",\s*ok\s*=\s*false""")
+        val achados = CodeSource.all().flatMap { f -> re.findAll(f.readText()).map { it.groupValues[1] to it.groupValues[2] } }
+            .filter { (src, _) -> SofyBus.Source.valueOf(src) !in SofyLessons.ALWAYS_FAILS_SKIP_SOURCES }
+            .map { (src, k) -> "${src.lowercase()}.$k" }.toSet()
+        assertTrue("achou os emissores: $achados", "house.panel_pin_wrong" in achados)
+        assertEquals(emptySet<String>(), achados - SofyLessons.FAILURE_ONLY_KINDS)
     }
 
     @Test fun videoEnviadoENuncaTocado() {
@@ -299,6 +349,19 @@ class SofyLessonsTest {
         assertNull(SofyLessons.videoNeverPlayed(tres.take(2), 0))                     // poucos descansos para concluir
         assertNull(SofyLessons.videoNeverPlayed(List(5) { e("sleep_stage", "videos=0") }, 0))   // sem vídeo na lista, nada a tocar
         assertNull(SofyLessons.videoNeverPlayed(tres, 5_000L))                        // fora da janela
+        // Só o vídeo que apareceu conta (caça 02/12/2026): um sleep_video de falha não é "tocou".
+        assertEquals("3 descansos com vídeo, 0 tocados",
+            SofyLessons.videoNeverPlayed(tres + SofyBus.Event(1_000L, SofyBus.Source.HOUSE, "sleep_video", false), 0))
+    }
+
+    @Test fun descansoContaOVideoQuandoOQuadroAparece() {
+        // Caça 02/12/2026: o evento saía ao criar a camada (pelo nome do arquivo) e uma vez por vídeo, a cada minuto.
+        val src = CodeSource.file("SleepingHome.kt").readText()
+        val entrar = src.substringAfter("private fun entrarMidia(").substringBefore("\n    }\n")
+        assertFalse("não emite direto ao criar", Regex("""if \(entra\.temVideo\) runCatching \{[^\n]*sleep_video""").containsMatchIn(entrar))
+        assertTrue(entrar.contains("aoVideoTocou"))
+        assertTrue("uma vez por descanso", entrar.contains("videoContado = true") && src.substringAfter("private fun montarPalco()").substringBefore("\n    }\n").contains("videoContado = false"))
+        assertTrue(CodeSource.file("FundoMeu.kt").readText().contains("aoPrimeiroQuadro = { aoVideoTocou?.invoke() }"))
     }
 
     @Test fun telaFechadaQueFicouNaMemoria() {
@@ -309,7 +372,7 @@ class SofyLessonsTest {
 
     @Test fun discoCaindoRapido() {
         val h = 3_600_000L
-        fun d(horas: Double, mb: Long) = SofyBus.Event((horas * h).toLong() + 20 * h, SofyBus.Source.DEVICE, "disk_free", true, mb.toString())
+        fun d(horas: Double, mb: Long) = (horas * h).toLong() + 20 * h to mb
         val agora = 22 * h
         // Sala 02/12: 465 -> 222 MB em ~1 h.
         assertEquals("243 MB em 60 min (livre 222 MB)", SofyLessons.diskFalling(listOf(d(0.0, 465), d(0.5, 330), d(1.0, 222)), agora))
@@ -318,6 +381,64 @@ class SofyLessonsTest {
         assertNull(SofyLessons.diskFalling(listOf(d(1.0, 222)), agora))                      // uma medida só
         assertNull(SofyLessons.diskFalling(listOf(d(0.0, 465), d(1.0, 222)), 40 * h))        // fora da janela de 12 h
         assertNull(SofyLessons.diskFalling(listOf(d(0.0, 222), d(1.0, 465)), agora))        // subindo
+    }
+
+    @Test fun medidasDoDiscoForaDoBarramento() {
+        // Caça 02/12/2026: 48 "disk_free" por dia no barramento de 500 linhas empurravam para fora os eventos de 7 dias.
+        // Agora uma lista própria: no máximo uma a cada 30 min, só as 12 h da janela.
+        val min = 60_000L
+        var l = emptyList<Pair<Long, Long>>()
+        for (i in 0 until 20 * 60) l = SofyLessons.diskSample(l, i * min, 5_000L - i)   // uma batida por minuto, 20 h
+        assertTrue("só a janela de 12 h: ${l.size}", l.size in 24..25)
+        assertTrue(l.zipWithNext().all { (a, b) -> b.first - a.first >= SofyLessons.DISK_SAMPLE_GAP_MS })
+        assertTrue(l.all { 19 * 60 * min - it.first <= SofyLessons.DISK_WINDOW_MS })
+        assertEquals(l, SofyLessons.diskSamplesOf(SofyLessons.diskSamplesToString(l)))
+        assertEquals(listOf(1L to 2L, 5L to 6L), SofyLessons.diskSamplesOf("5:6,lixo,1:2,:3,4:"))
+        assertTrue(SofyLessons.diskSamplesOf(null).isEmpty())
+        // A queda de verdade continua aparecendo a partir da lista.
+        val h = 3_600_000L
+        val queda = listOf(465L, 330L, 222L).foldIndexed(emptyList<Pair<Long, Long>>()) { i, acc, mb -> SofyLessons.diskSample(acc, i * h / 2, mb) }
+        assertEquals("243 MB em 60 min (livre 222 MB)", SofyLessons.diskFalling(queda, h))
+    }
+
+    @Test fun licaoDeEstadoAnotaUmaVezPorCondicao() {
+        // Caça 02/12/2026: o autoexame (a cada 6 h e a cada início) anotava a mesma condição de novo a cada passada.
+        var b = SofyLessons.Book()
+        fun passo(keys: Set<String>?, at: Long, d: String = "x"): Boolean { val (nb, anotou) = SofyLessons.noteState(b, Lesson.IMAGE_MEMORY_HIGH, keys, at, d); b = nb; return anotou }
+        assertTrue(passo(setOf(""), 1, "160 MB"))
+        assertFalse("ainda a mesma condição", passo(setOf(""), 2, "170 MB"))
+        assertFalse(passo(setOf(""), 3))
+        assertEquals(1, b.counts[Lesson.IMAGE_MEMORY_HIGH]!!.n)
+        assertEquals("160 MB", b.counts[Lesson.IMAGE_MEMORY_HIGH]!!.detail)
+        // O processo reiniciou: o livro gravado lembra que já anotou.
+        b = SofyLessons.fromJson(SofyLessons.toJson(b))
+        assertFalse(passo(setOf(""), 4))
+        // A condição acabou e voltou: conta de novo.
+        assertFalse(passo(null, 5))
+        assertTrue(passo(setOf(""), 6))
+        assertEquals(2, b.counts[Lesson.IMAGE_MEMORY_HIGH]!!.n)
+        // Com chaves (tipos de evento, telas): só uma chave NOVA conta de novo; uma que saiu não.
+        var c = SofyLessons.Book()
+        fun ev(keys: Set<String>): Boolean { val (nb, anotou) = SofyLessons.noteState(c, Lesson.EVENT_ALWAYS_FAILS, keys, 1, "d"); c = nb; return anotou }
+        assertTrue(ev(setOf("device.a")))
+        assertFalse(ev(setOf("device.a")))
+        assertTrue(ev(setOf("device.a", "house.b")))
+        assertFalse(ev(setOf("house.b")))
+        assertEquals(2, c.counts[Lesson.EVENT_ALWAYS_FAILS]!!.n)
+        assertEquals(c, SofyLessons.fromJson(SofyLessons.toJson(c)))
+        // Um livro gravado antes (sem "active") continua lendo.
+        assertTrue(SofyLessons.fromJson(org.json.JSONObject("{\"counts\":{}}")).active.isEmpty())
+    }
+
+    @Test fun autoexameUsaALicaoDeEstado() {
+        // As lições de estado do autoexame passam por noteState, não por note (que anotava a cada passada).
+        val src = CodeSource.file("SofyLessonsTv.kt").readText()
+        val scan = src.substringAfter("fun scanStores(").substringBefore("fun noteState(")
+        for (l in listOf("IMAGE_MEMORY_HIGH", "EVENT_ALWAYS_FAILS", "SLEEP_VIDEO_NEVER_PLAYED", "DISK_FALLING_FAST", "SCREEN_LEAKED", "SLEEP_MEMORY_HIGH")) {
+            assertTrue("$l por noteState", Regex("""noteState\(ctx, SofyLessons\.Lesson\.$l\b""").containsMatchIn(scan))
+            assertFalse("$l não por note", Regex("""\bnote\(ctx, SofyLessons\.Lesson\.$l\b""").containsMatchIn(scan))
+        }
+        assertFalse("disk_free saiu do barramento", CodeSource.all().any { it.readText().contains("\"disk_free\"") })
     }
 
     @Test fun navegadorAvisaPeloBarramento() {

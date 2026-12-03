@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O vídeo não abre (caça 02/12/2026): frase e causa de cada PlaybackFailure.Kind, mostradas pela VodActivity. -->
+<resources>
+    <string name="vod_fail_gone_title">Tego filmu nie ma już na serwerze</string>
+    <string name="vod_fail_gone_cause">Dostawca usunął lub przeniósł ten plik. Lista może go pokazywać, dopóki dostawca jej nie zaktualizuje.</string>
+    <string name="vod_fail_refused_title">Serwer odrzucił ten film</string>
+    <string name="vod_fail_refused_cause">Konto mogło wygasnąć lub osiągnąć limit ekranów jednocześnie.</string>
+    <string name="vod_fail_server_title">Serwer wideo ma problem</string>
+    <string name="vod_fail_server_cause">Problem leży po stronie dostawcy. Spróbuj ponownie za kilka minut.</string>
+    <string name="vod_fail_network_title">Nie udało się połączyć z serwerem wideo</string>
+    <string name="vod_fail_network_cause">Sprawdź połączenie telewizora z internetem i spróbuj ponownie.</string>
+    <string name="vod_fail_unplayable_title">Nie udało się odtworzyć tego filmu</string>
+    <string name="vod_fail_unplayable_cause">Plik może być uszkodzony lub w formacie, którego ten telewizor nie odtwarza.</string>
+    <!-- Fonte do próprio dono (pendrive, pasta da rede, FTP, WebDAV): sem provedor nem conta (PlaybackFailure.localSource). -->
+    <string name="vod_fail_gone_title_local">Tego pliku już tam nie ma</string>
+    <string name="vod_fail_gone_cause_local">Mógł zostać przeniesiony, mieć zmienioną nazwę lub zostać usunięty albo dysk lub komputer, na którym był, nie jest już podłączony.</string>
+    <string name="vod_fail_refused_cause_local">Telewizor nie ma uprawnień do otwarcia tego pliku. Sprawdź uprawnienia udostępniania lub hasło folderu.</string>
+    <string name="vod_fail_server_cause_local">Komputer lub serwer udostępniający ten folder zgłosił błąd. Spróbuj ponownie za kilka minut.</string>
+    <string name="vod_fail_network_cause_local">Sprawdź, czy komputer lub dysk udostępniający ten folder jest włączony i w tej samej sieci co telewizor.</string>
+</resources>

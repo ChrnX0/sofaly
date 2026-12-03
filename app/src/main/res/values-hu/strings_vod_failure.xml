@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O vídeo não abre (caça 02/12/2026): frase e causa de cada PlaybackFailure.Kind, mostradas pela VodActivity. -->
+<resources>
+    <string name="vod_fail_gone_title">Ez a videó már nincs a szerveren</string>
+    <string name="vod_fail_gone_cause">A szolgáltató törölte vagy áthelyezte a fájlt. A lista addig mutathatja, amíg a szolgáltató nem frissíti.</string>
+    <string name="vod_fail_refused_title">A szerver elutasította ezt a videót</string>
+    <string name="vod_fail_refused_cause">Lehet, hogy lejárt a fiók, vagy elérte az egyszerre használható képernyők számát.</string>
+    <string name="vod_fail_server_title">A videószerverrel gond van</string>
+    <string name="vod_fail_server_cause">A hiba a szolgáltatónál van. Próbáld újra néhány perc múlva.</string>
+    <string name="vod_fail_network_title">Nem sikerült elérni a videószervert</string>
+    <string name="vod_fail_network_cause">Ellenőrizd a tévé internetkapcsolatát, majd próbáld újra.</string>
+    <string name="vod_fail_unplayable_title">Ezt a videót nem sikerült lejátszani</string>
+    <string name="vod_fail_unplayable_cause">Lehet, hogy a fájl sérült, vagy olyan formátumú, amelyet ez a tévé nem játszik le.</string>
+    <!-- Fonte do próprio dono (pendrive, pasta da rede, FTP, WebDAV): sem provedor nem conta (PlaybackFailure.localSource). -->
+    <string name="vod_fail_gone_title_local">Ez a fájl már nincs ott</string>
+    <string name="vod_fail_gone_cause_local">Lehet, hogy áthelyezték, átnevezték vagy törölték, vagy a meghajtó vagy számítógép, amelyen volt, már nincs csatlakoztatva.</string>
+    <string name="vod_fail_refused_cause_local">A tévének nincs engedélye a fájl megnyitására. Ellenőrizd a mappa megosztási engedélyeit vagy jelszavát.</string>
+    <string name="vod_fail_server_cause_local">A mappát megosztó számítógép vagy szerver hibát jelzett. Próbáld újra néhány perc múlva.</string>
+    <string name="vod_fail_network_cause_local">Ellenőrizd, hogy a mappát megosztó számítógép vagy meghajtó be van-e kapcsolva, és ugyanazon a hálózaton van-e, mint a tévé.</string>
+</resources>

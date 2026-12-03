@@ -1,7 +1,5 @@
 package br.paulo.tvlauncher
 
-import android.view.accessibility.AccessibilityNodeInfo
-
 /**
  * O texto que está na tela, pela árvore de acessibilidade (ideia grande 3, "o que é isso?", 10/11/2026). Serve para o
  * Claude entender a tela mesmo quando a FOTO sai preta: apps com DRM (Netflix etc.) escondem o vídeo da captura, mas o
@@ -30,16 +28,15 @@ object TextoTela {
 
     /** Os textos da janela ativa. Vazio se a acessibilidade estiver desligada ou sem permissão de ler a tela. */
     fun ler(): List<String> {
-        val raiz = TvAccessibility.service?.rootInActiveWindow ?: return emptyList()
+        // Lida agora, sem o cache do serviço (TvAccessibility.freshRoot: o cache ficava velho por segundos).
+        val raiz = TvAccessibility.freshRoot() ?: return emptyList()
         val brutos = ArrayList<String>()
-        val fila = ArrayDeque<AccessibilityNodeInfo>().apply { add(raiz) }
-        var vistos = 0
-        while (fila.isNotEmpty() && vistos < MAX_NOS) {
-            val n = fila.removeFirst(); vistos++
-            if (n.isPassword) continue   // campo de senha: nunca
+        // Abaixo da API 33 cada nó é relido no app, com teto de tempo; nó que sumiu fica de fora (TvAccessibility.Walk).
+        TvAccessibility.walkFresh(raiz, MAX_NOS) { n ->
+            if (n.isPassword) return@walkFresh false   // campo de senha: nunca
             n.text?.let { brutos += it.toString() }
             n.contentDescription?.let { brutos += it.toString() }
-            for (i in 0 until n.childCount) n.getChild(i)?.let { fila.add(it) }
+            true
         }
         return juntar(brutos)
     }

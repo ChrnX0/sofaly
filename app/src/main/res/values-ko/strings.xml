@@ -409,7 +409,6 @@
     <string name="filmes_assistido">시청함</string>
     <string name="filmes_selo_leg">자막</string>
     <string name="vod_sem_conta">이 동영상의 계정이 더 이상 없습니다.</string>
-    <string name="vod_erro">이 동영상을 재생할 수 없습니다. 뒤로를 누르면 나갑니다.</string>
     <string name="vod_faixa">트랙</string>
     <string name="vod_audio">오디오</string>
     <string name="vod_legenda">자막</string>

@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"refuzat pe TV sau nu a răspuns nimeni în 60 s",
 "nenhum app da TV abre este link":"nicio aplicație TV nu deschide acest link",
 "nenhum campo de texto em foco na TV":"niciun câmp de text în focus pe TV",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"câmpul pentru parolă are deja text: goliți câmpul și trimiteți toată parola deodată",
 "nome do perfil":"numele profilului",
 "nome ou endereço inválidos":"nume sau adresă nevalide",
 "não achei essa cidade":"acest oraș nu a fost găsit",

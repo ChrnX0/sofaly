@@ -118,8 +118,9 @@ object ObserverTv {
             ObserverStore.blackBox.put(ObserverCore.Signal.MEMORY_AVAILABLE_MB, mi.availMem / 1_048_576, agora)
         }
         runCatching { ObserverStore.blackBox.put(ObserverCore.Signal.DISK_FREE_MB, ctx.filesDir.usableSpace / 1_048_576, agora) }
-        // A janela do black box é de 30 min; a lição DISK_FALLING_FAST precisa de horas: uma medida a cada 30 min no barramento.
-        runCatching { SofyBusTv.emit(ctx, SofyBus.Source.DEVICE, "disk_free", detail = (ctx.filesDir.usableSpace / 1_048_576).toString(), minGapMs = 30 * 60_000L) }
+        // A janela do black box é de 30 min; a lição DISK_FALLING_FAST precisa de horas: uma medida a cada 30 min, numa lista
+        // própria (fora do barramento de 500 linhas, que perdia os eventos de 7 dias para estas medidas; caça 02/12/2026).
+        runCatching { SofyLessonsTv.diskSample(ctx, ctx.filesDir.usableSpace / 1_048_576, agora) }
         runCatching { learnHabit(ctx, agora) }
         // A última batida antes de cair: o "boot" seguinte diz quanto tempo a TV ficou fora ([checkBoot]).
         ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE).edit().putLong("alive_at", agora).apply()

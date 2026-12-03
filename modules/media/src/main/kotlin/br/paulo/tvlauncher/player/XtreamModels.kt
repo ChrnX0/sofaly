@@ -122,7 +122,7 @@ object XtreamJson {
     }
 
     /** A raiz de uma resposta, se for um objeto JSON (o JSONObject(texto) de antes lançava). */
-    fun raiz(texto: String): JsonObject? = runCatching { ApiJson.json.parseToJsonElement(texto) }.getOrNull() as? JsonObject
+    fun raiz(texto: String): JsonObject? = runCatching { ApiJson.parse(texto) }.getOrNull() as? JsonObject
 
     fun info(e: JsonElement?): XtreamInfo? = TmdbJson.objeto(e, XtreamInfo.serializer())
 

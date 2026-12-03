@@ -51,6 +51,24 @@ class TextoNaTvTest {
         assertEquals("á", TextoNaTv.juntar(null, false, "á"))   // NFC: letra + acento = uma letra só
     }
 
+    @Test fun senhaComTextoNaoSeJunta() {
+        // Campo de senha com texto: a acessibilidade lê "•••", e juntar trocaria a senha por bolinhas (caça de defeitos, 02/12).
+        assertTrue(TextoNaTv.senhaComTexto(senha = true, atual = "•••", mostrandoDica = false))
+        assertFalse("senha vazia pode receber a senha inteira", TextoNaTv.senhaComTexto(true, "", false))
+        assertFalse(TextoNaTv.senhaComTexto(true, null, false))
+        assertFalse("só a dica cinza = campo vazio", TextoNaTv.senhaComTexto(true, "Senha", true))
+        assertFalse("campo comum junta como antes", TextoNaTv.senhaComTexto(false, "busca ", false))
+    }
+
+    @Test fun painelESoMcpRecusamSenhaComTexto() {
+        val d = CodeSource.file("DigitarNaTv.kt").readText()
+        assertTrue(d.contains("TextoNaTv.senhaComTexto(campo.isPassword"))
+        assertTrue("a recusa vem antes do ACTION_SET_TEXT", d.indexOf("return Resultado.SENHA_COM_TEXTO") in 0 until d.indexOf("ACTION_SET_TEXT,"))
+        assertTrue(CodeSource.file("McpPoder.kt").readText().contains("DigitarNaTv.senhaComTexto()"))
+        // O texto que o painel mostra existe nas 26 línguas (PainelI18nTest confere que os arquivos batem).
+        assertTrue(java.io.File(CodeSource.repo, "app/src/main/assets/painel/i18n-en.js").readText().contains("\"" + br.paulo.tvlauncher.panel.PainelControle.SENHA_COM_TEXTO + "\":"))
+    }
+
     @Test fun avisoDoCelular() {
         assertTrue(TextoNaTv.deveAvisarCelular(true, "app.a", "", 0, 1000))
         assertFalse(TextoNaTv.deveAvisarCelular(false, "app.a", "", 0, 1000))

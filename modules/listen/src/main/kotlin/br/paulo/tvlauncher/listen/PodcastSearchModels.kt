@@ -50,6 +50,6 @@ object PodcastHitListSer : TolerantList<PodcastHit>(PodcastHit.serializer())
 object PodcastSearchJson {
     /** A resposta; null se o texto não é um objeto JSON (o JSONObject(texto) de antes lançava). */
     fun ler(texto: String): PodcastSearch? = runCatching {
-        (ApiJson.json.parseToJsonElement(texto) as? JsonObject)?.let { ApiJson.json.decodeFromJsonElement(PodcastSearch.serializer(), it) }
+        (ApiJson.parse(texto) as? JsonObject)?.let { ApiJson.json.decodeFromJsonElement(PodcastSearch.serializer(), it) }
     }.getOrNull()
 }

@@ -182,7 +182,7 @@ object SyncJson {
      * lista JSON (o JSONArray(texto) de antes lançava).
      */
     fun <T : Any> lista(texto: String, s: KSerializer<T>): List<T?>? {
-        val a = runCatching { ApiJson.json.parseToJsonElement(texto) }.getOrNull() as? JsonArray ?: return null
+        val a = runCatching { ApiJson.parse(texto) }.getOrNull() as? JsonArray ?: return null
         return a.map { e -> (e as? JsonObject)?.let { runCatching { ApiJson.json.decodeFromJsonElement(s, it) }.getOrNull() } }
     }
 }

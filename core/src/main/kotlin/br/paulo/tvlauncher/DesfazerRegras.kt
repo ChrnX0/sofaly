@@ -66,6 +66,9 @@ object DesfazerRegras {
         if (SEGREDO.containsMatchIn(chave) || PASSAGEIRO.containsMatchIn(k)) return null
         return when {
             base == "launcher" && k == CHAVE_DEBLOAT -> null
+            // HOME devolvida ao Google: estado da TV que só anda junto com a HOME fixa do dono (prefs própria desde 02/12/2026;
+            // a cópia que o #1014 deixou na "launcher" sai na migração, sem virar passo).
+            base == br.paulo.tvlauncher.home.HomeHandoverRules.PREFS_ANTIGA && k == br.paulo.tvlauncher.home.HomeHandoverRules.CHAVE -> null
             // "clima" é quase todo cache da previsão que a HOME grava sozinha: só a escolha da pessoa entra (WeatherPrefs).
             base == "clima" && !br.paulo.tvlauncher.weather.WeatherPrefs.isChoice(k) -> null
             base == "launcher" && k in CHAVES_ORGANIZACAO -> Categoria.ORGANIZACAO

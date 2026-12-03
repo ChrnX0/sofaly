@@ -409,7 +409,6 @@
     <string name="filmes_assistido">Sudah ditonton</string>
     <string name="filmes_selo_leg">SUB</string>
     <string name="vod_sem_conta">Akun video ini sudah tidak ada.</string>
-    <string name="vod_erro">Video ini tidak bisa diputar. BACK untuk keluar.</string>
     <string name="vod_faixa">Trek</string>
     <string name="vod_audio">Audio</string>
     <string name="vod_legenda">Subtitle</string>
