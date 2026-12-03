@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Alles wat Sofaly doet",
-    "description": "Elke functie van Sofaly uitgelegd: het startscherm in een kruis, Kijken, Luisteren, Spelen, het huis, het weer, het gezin, de telefoon en privacy.",
+    "description": "Elke functie van Sofaly uitgelegd: het startscherm, Kijken, Luisteren, Spelen, het huis, het weer, het gezin, de telefoon en privacy.",
     "h1": "Alles wat Sofaly doet",
     "lead": "Op dezelfde manier geordend als het tv-scherm: één wereld tegelijk. Het label bij elke functie zegt in welk abonnement die begint.",
     "index": "Werelden"
@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Een schermbeveiliging die je graag laat aanstaan",
-      "Begroeting, een grote klok, de datum, het weer en kaarten met meldingen, de volgende wekker en berichten. In het thema Galerij beweegt het schilderij van de dag langzaam, zodat er niets inbrandt.",
+      "Een foto, of je eigen video's, vult het scherm met een grote klok en daaronder de datum, het weer en de kans op regen. Naast de klok toont een kaart wat er nu toe doet, zoals het eiland op het startscherm: de deurbel, de volgende wekker, een herinnering, het nummer dat speelt of een verjaardag. Het scherm dimt langzaam tot de tv slaapt.",
       "Scherm en stroom › Schermbeveiliging."
     ],
     "photos": [
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Schermbeveiliging",
-        "Elke dag een schilderij uit The Met, de klok en het weer van de dag. Een tv die je graag laat aanstaan.",
+        "Een grote klok, de datum en het weer over een foto, met een kaart voor wat nu telt. Een tv die je graag laat aanstaan.",
         [
-          "Goedenavond",
-          "Schilderij van de dag · The Met",
-          "Wassende maan"
+          "Volgende wekker",
+          "Opstaan · 6:30",
+          "Morgen"
         ]
       ],
       "player": [

@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Sofaly'nin yaptığı her şey",
-    "description": "Sofaly'nin her özelliği açıklamalı: haç ana ekran, İzle, Dinle, Oyna, ev, hava durumu, aile, telefon ve gizlilik.",
+    "description": "Sofaly'nin her özelliği açıklamalı: ana ekran, İzle, Dinle, Oyna, ev, hava durumu, aile, telefon ve gizlilik.",
     "h1": "Sofaly'nin yaptığı her şey",
     "lead": "Televizyon ekranıyla aynı düzende: her seferinde bir dünya. Her özelliğin etiketi hangi planla başladığını söyler.",
     "index": "Dünyalar"
@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Açık bırakmaya değer ekran koruyucu",
-      "Selamlama, büyük saat, tarih, hava ve bildirim, sonraki alarm ve mesaj kartları. Galeri temasında günün tablosu yavaşça kayar, ekranda iz kalmaz.",
+      "Bir fotoğraf ya da kendi videolarınız ekranı büyük bir saatle doldurur; altında tarih, hava durumu ve yağmur olasılığı yer alır. Saatin yanında bir kart, ana ekrandaki ada gibi şu an önemli olanı gösterir: kapı zili, sonraki alarm, bir hatırlatıcı, çalan şarkı ya da bir doğum günü. Ekran, TV uykuya geçene kadar yavaşça kararır.",
       "Ekran ve güç › Ekran koruyucu."
     ],
     "photos": [
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Ekran koruyucu",
-        "Her gün The Met'ten bir tablo, saat ve günün havası. Açık bırakmak isteyeceğiniz bir TV.",
+        "Bir fotoğrafın üzerinde büyük saat, tarih ve hava, yanında şu an önemli olanın kartı. Açık bırakmak isteyeceğiniz bir TV.",
         [
-          "İyi akşamlar",
-          "Günün tablosu · The Met",
-          "Büyüyen hilal"
+          "Sonraki alarm",
+          "Uyanma · 6:30",
+          "Yarın"
         ]
       ],
       "player": [

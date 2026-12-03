@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Tudo o que a Sofaly faz",
-    "description": "Cada função da Sofaly explicada: o ecrã em cruz, Ver, Ouvir, Jogar, a casa, o clima, a família, o telemóvel e a privacidade.",
+    "description": "Cada função da Sofaly explicada: o ecrã inicial, Ver, Ouvir, Jogar, a casa, o clima, a família, o telemóvel e a privacidade.",
     "h1": "Tudo o que a Sofaly faz",
     "lead": "Organizado do mesmo jeito que o ecrã da TV: um mundo de cada vez. A etiqueta de cada função diz em qual plano ela começa.",
     "index": "Mundos"
@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Um protetor que vale a pena",
-      "Saudação, hora grande, data, clima e cartões com notificações, próximo alarme e recados. No tema Galeria, o quadro do dia se move devagar para não marcar o ecrã.",
+      "Uma fotografia, ou os seus próprios vídeos, ocupa o ecrã com a hora grande e, por baixo, a data, o tempo e a probabilidade de chuva. Ao lado da hora, um cartão mostra o que importa agora, como a ilha do ecrã inicial: a campainha, o próximo alarme, um lembrete, a música a tocar ou um aniversário. O ecrã escurece devagar até a TV adormecer.",
       "Ecrã e energia › Protetor de ecrã."
     ],
     "photos": [
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Proteção de ecrã",
-        "Uma pintura do The Met por dia, o relógio e o tempo do dia. Uma TV que apetece deixar ligada.",
+        "Hora grande, data e tempo sobre uma fotografia, com um cartão do que importa agora. Uma TV que apetece deixar ligada.",
         [
-          "Boa noite",
-          "Pintura do dia · The Met",
-          "Quarto crescente"
+          "Próximo alarme",
+          "Acordar · 6:30",
+          "Amanhã"
         ]
       ],
       "player": [

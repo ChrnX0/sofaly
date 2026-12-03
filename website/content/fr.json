@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Tout ce que fait Sofaly",
-    "description": "Chaque fonction de Sofaly expliquée : la croix, Regarder, Écouter, Jouer, la maison, la météo, la famille, le téléphone et la confidentialité.",
+    "description": "Chaque fonction de Sofaly expliquée : l'écran d'accueil, Regarder, Écouter, Jouer, la maison, la météo, la famille, le téléphone et la confidentialité.",
     "h1": "Tout ce que fait Sofaly",
     "lead": "Rangé comme l'écran de la TV : un monde à la fois. L'étiquette de chaque fonction indique l'offre où elle commence.",
     "index": "Mondes"
@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Un économiseur qui vaut le coup",
-      "Salutation, grande horloge, date, météo et cartes avec notifications, prochain réveil et messages. En thème Galerie, le tableau du jour bouge lentement pour ne pas marquer l'écran.",
+      "Une photo, ou vos propres vidéos, remplit l'écran avec une grande horloge et, dessous, la date, la météo et le risque de pluie. À côté de l'horloge, une carte montre ce qui compte maintenant, comme l'îlot de l'écran d'accueil : la sonnette, le prochain réveil, un rappel, la chanson en cours ou un anniversaire. L'écran s'assombrit doucement jusqu'à la mise en veille de la TV.",
       "Écran et énergie › Économiseur d'écran."
     ],
     "photos": [
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Économiseur",
-        "Une peinture du Met chaque jour, l'horloge et la météo du jour. Une TV qu'on a envie de laisser allumée.",
+        "Une grande horloge, la date et la météo sur une photo, avec une carte pour ce qui compte maintenant. Une TV qu'on a envie de laisser allumée.",
         [
-          "Bonsoir",
-          "Peinture du jour · The Met",
-          "Premier croissant"
+          "Prochain réveil",
+          "Lever · 6:30",
+          "Demain"
         ]
       ],
       "player": [

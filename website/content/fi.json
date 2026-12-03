@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Kaikki, mitä Sofaly tekee",
-    "description": "Jokainen Sofalyn ominaisuus selitettynä: ristiaiheinen aloitusnäyttö, Katso, Kuuntele, Pelaa, koti, sää, perhe, puhelin ja tietosuoja.",
+    "description": "Jokainen Sofalyn ominaisuus selitettynä: aloitusnäyttö, Katso, Kuuntele, Pelaa, koti, sää, perhe, puhelin ja tietosuoja.",
     "h1": "Kaikki, mitä Sofaly tekee",
     "lead": "Järjestetty samalla tavalla kuin TV:n näyttö: yksi maailma kerrallaan. Kunkin ominaisuuden merkintä kertoo, mistä tilauksesta se alkaa.",
     "index": "Maailmat"
@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Näytönsäästäjä, jonka haluaa jättää päälle",
-      "Tervehdys, iso kello, päivämäärä, sää ja kortit ilmoituksista, seuraavasta herätyksestä ja viesteistä. Galleria-teemassa päivän maalaus liukuu hitaasti, jotta mikään ei pala kiinni.",
+      "Valokuva tai omat videosi täyttävät näytön isolla kellolla, ja sen alla ovat päivämäärä, sää ja sateen todennäköisyys. Kellon vieressä kortti näyttää, mikä on juuri nyt tärkeää, kuten aloitusnäytön saareke: ovikellon, seuraavan herätyksen, muistutuksen, soivan kappaleen tai syntymäpäivän. Näyttö himmenee hitaasti, kunnes TV menee lepoon.",
       "Näyttö ja virta › Näytönsäästäjä."
     ],
     "photos": [
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Näytönsäästäjä",
-        "The Metin maalaus joka päivä, kello ja päivän sää. TV, jonka haluaa jättää päälle.",
+        "Iso kello, päivämäärä ja sää valokuvan päällä, ja kortti siitä, mikä on nyt tärkeää. TV, jonka haluaa jättää päälle.",
         [
-          "Hyvää iltaa",
-          "Päivän maalaus · The Met",
-          "Kasvava kuunsirppi"
+          "Seuraava herätys",
+          "Herätys · 6:30",
+          "Huomenna"
         ]
       ],
       "player": [

@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Tot ce face Sofaly",
-    "description": "Toate funcțiile Sofaly explicate: ecranul principal în cruce, Vizionare, Ascultare, Joc, casa, vremea, familia, telefonul și confidențialitatea.",
+    "description": "Toate funcțiile Sofaly explicate: ecranul principal, Vizionare, Ascultare, Joc, casa, vremea, familia, telefonul și confidențialitatea.",
     "h1": "Tot ce face Sofaly",
     "lead": "Organizat la fel ca ecranul televizorului: câte o lume. Eticheta fiecărei funcții spune în ce plan începe.",
     "index": "Lumi"
@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Un screensaver pe care merită să-l lași pornit",
-      "Salut, un ceas mare, data, vremea și carduri cu notificări, următoarea alarmă și mesaje. În tema Galerie, tabloul zilei se mișcă încet, ca nimic să nu rămână imprimat pe ecran.",
+      "O fotografie sau propriile tale videoclipuri umplu ecranul cu un ceas mare și, dedesubt, data, vremea și șansa de ploaie. Lângă ceas, un card arată ce contează acum, ca insula de pe ecranul principal: soneria, următoarea alarmă, un memento, melodia care rulează sau o zi de naștere. Ecranul se întunecă încet până când televizorul adoarme.",
       "Ecran și energie › Screensaver."
     ],
     "photos": [
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Screensaver",
-        "Un tablou de la The Met în fiecare zi, ceasul și vremea zilei. Un televizor pe care merită să-l lași pornit.",
+        "Ceas mare, data și vremea peste o fotografie, cu un card pentru ce contează acum. Un televizor pe care merită să-l lași pornit.",
         [
-          "Bună seara",
-          "Tabloul zilei · The Met",
-          "Lună în creștere"
+          "Următoarea alarmă",
+          "Trezirea · 6:30",
+          "Mâine"
         ]
       ],
       "player": [

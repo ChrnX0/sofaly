@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Alt Sofaly gjør",
-    "description": "Alle Sofalys funksjoner forklart: startskjermen med korset, Se, Lytt, Spill, hjemmet, været, familien, telefonen og personvern.",
+    "description": "Alle Sofalys funksjoner forklart: startskjermen, Se, Lytt, Spill, hjemmet, været, familien, telefonen og personvern.",
     "h1": "Alt Sofaly gjør",
     "lead": "Ordnet på samme måte som TV-skjermen: én verden om gangen. Hver funksjons merke viser hvilket abonnement den starter i.",
     "index": "Verdener"
@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "En skjermsparer det er verdt å la stå på",
-      "Hilsen, en stor klokke, datoen, været og kort med varsler, neste alarm og meldinger. I Galleri-temaet glir dagens maleri sakte, så ingenting brenner seg fast.",
+      "Et bilde, eller dine egne videoer, fyller skjermen med en stor klokke og under den datoen, været og sjansen for regn. Ved siden av klokken viser et kort det som betyr noe akkurat nå, som øya på startskjermen: dørklokken, neste alarm, en påminnelse, sangen som spilles eller en bursdag. Skjermen dempes sakte til TV-en sover.",
       "Skjerm og strøm › Skjermsparer."
     ],
     "photos": [
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Skjermsparer",
-        "Et maleri fra The Met hver dag, klokken og dagens vær. En TV det er verdt å la stå på.",
+        "Stor klokke, dato og vær over et bilde, med et kort for det som betyr noe nå. En TV det er verdt å la stå på.",
         [
-          "God kveld",
-          "Dagens maleri · The Met",
-          "Voksende måne"
+          "Neste alarm",
+          "Stå opp · 6:30",
+          "I morgen"
         ]
       ],
       "player": [

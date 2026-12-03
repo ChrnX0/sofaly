@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Tudo o que a Sofaly faz",
-    "description": "Cada função da Sofaly explicada: a tela em cruz, Assistir, Ouvir, Jogar, a casa, o clima, a família, o celular e a privacidade.",
+    "description": "Cada função da Sofaly explicada: a tela inicial, Assistir, Ouvir, Jogar, a casa, o clima, a família, o celular e a privacidade.",
     "h1": "Tudo o que a Sofaly faz",
     "lead": "Organizado do mesmo jeito que a tela da TV: um mundo de cada vez. A etiqueta de cada função diz em qual plano ela começa.",
     "index": "Mundos"
@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Um protetor que vale a pena",
-      "Saudação, hora grande, data, clima e cartões com notificações, próximo alarme e recados. No tema Galeria, o quadro do dia se move devagar para não marcar a tela.",
+      "Uma foto, ou seus próprios vídeos, ocupa a tela com a hora grande e, embaixo, a data, o tempo e a chance de chuva. Ao lado da hora, um cartão mostra o que importa agora, como a ilha da tela inicial: a campainha, o próximo alarme, um lembrete, a música tocando ou um aniversário. A tela escurece devagar até a TV dormir.",
       "Tela e energia › Protetor de tela."
     ],
     "photos": [
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Protetor de tela",
-        "Uma pintura do The Met por dia, o relógio e o tempo do dia. Uma TV que dá gosto deixar ligada.",
+        "Hora grande, data e tempo sobre uma foto, com um cartão do que importa agora. Uma TV que dá gosto deixar ligada.",
         [
-          "Boa noite",
-          "Pintura do dia · The Met",
-          "Lua crescente"
+          "Próximo alarme",
+          "Acordar · 6:30",
+          "Amanhã"
         ]
       ],
       "player": [

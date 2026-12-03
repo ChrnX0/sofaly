@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Wszystko, co robi Sofaly",
-    "description": "Każda funkcja Sofaly wyjaśniona: ekran w kształcie krzyża, Oglądaj, Słuchaj, Graj, dom, pogoda, rodzina, telefon i prywatność.",
+    "description": "Każda funkcja Sofaly wyjaśniona: ekran główny, Oglądaj, Słuchaj, Graj, dom, pogoda, rodzina, telefon i prywatność.",
     "h1": "Wszystko, co robi Sofaly",
     "lead": "Ułożone jak ekran telewizora: jeden świat naraz. Etykieta przy funkcji mówi, od którego planu jest dostępna.",
     "index": "Światy"
@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Wygaszacz, który warto zostawić",
-      "Powitanie, duży zegar, data, pogoda i karty z powiadomieniami, następnym budzikiem i wiadomościami. W motywie Galeria obraz dnia przesuwa się powoli, żeby nic się nie wypaliło.",
+      "Zdjęcie albo Twoje własne filmy wypełniają ekran dużym zegarem, a pod nim datą, pogodą i szansą na deszcz. Obok zegara karta pokazuje to, co ważne w tej chwili, jak wyspa na ekranie głównym: dzwonek do drzwi, następny alarm, przypomnienie, graną piosenkę albo urodziny. Ekran powoli przygasa, aż telewizor zaśnie.",
       "Ekran i zasilanie › Wygaszacz."
     ],
     "photos": [
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Wygaszacz",
-        "Codziennie obraz z The Met, zegar i pogoda na dziś. Telewizor, który chce się zostawić włączony.",
+        "Duży zegar, data i pogoda na tle zdjęcia, z kartą tego, co ważne teraz. Telewizor, który chce się zostawić włączony.",
         [
-          "Dobry wieczór",
-          "Obraz dnia · The Met",
-          "Przybywający sierp"
+          "Następny alarm",
+          "Pobudka · 6:30",
+          "Jutro"
         ]
       ],
       "player": [

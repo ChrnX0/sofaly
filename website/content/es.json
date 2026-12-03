@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Todo lo que hace Sofaly",
-    "description": "Cada función de Sofaly explicada: la cruz, Ver, Escuchar, Jugar, la casa, el tiempo, la familia, el móvil y la privacidad.",
+    "description": "Cada función de Sofaly explicada: la pantalla de inicio, Ver, Escuchar, Jugar, la casa, el tiempo, la familia, el móvil y la privacidad.",
     "h1": "Todo lo que hace Sofaly",
     "lead": "Ordenado igual que la pantalla de la TV: un mundo cada vez. La etiqueta de cada función dice en qué plan empieza.",
     "index": "Mundos"
@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Un salvapantallas que vale la pena",
-      "Saludo, reloj grande, fecha, tiempo y tarjetas con notificaciones, próxima alarma y mensajes. En el tema Galería, el cuadro del día se mueve despacio para no marcar la pantalla.",
+      "Una foto, o tus propios vídeos, llena la pantalla con un reloj grande y, debajo, la fecha, el tiempo y la probabilidad de lluvia. Junto al reloj, una tarjeta muestra lo que importa ahora, como la isla de la pantalla de inicio: el timbre, la próxima alarma, un recordatorio, la canción que suena o un cumpleaños. La pantalla se oscurece poco a poco hasta que la TV se duerme.",
       "Pantalla y energía › Salvapantallas."
     ],
     "photos": [
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Salvapantallas",
-        "Una pintura de The Met cada día, el reloj y el tiempo del día. Una TV que da gusto dejar encendida.",
+        "Reloj grande, fecha y tiempo sobre una foto, con una tarjeta de lo que importa ahora. Una TV que da gusto dejar encendida.",
         [
-          "Buenas noches",
-          "Pintura del día · The Met",
-          "Luna creciente"
+          "Próxima alarma",
+          "Despertar · 6:30",
+          "Mañana"
         ]
       ],
       "player": [

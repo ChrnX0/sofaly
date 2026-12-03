@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Everything Sofaly does",
-    "description": "Every Sofaly feature explained: the cross home screen, Watch, Listen, Play, the house, the weather, the family, the phone and privacy.",
+    "description": "Every Sofaly feature explained: the home screen, Watch, Listen, Play, the house, the weather, the family, the phone and privacy.",
     "h1": "Everything Sofaly does",
     "lead": "Organized the same way as the TV screen: one world at a time. Each feature's tag says which plan it starts in.",
     "index": "Worlds"
@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "A screensaver worth leaving on",
-      "Greeting, a big clock, the date, the weather and cards with notifications, the next alarm and messages. In the Gallery theme, the painting of the day drifts slowly so nothing burns in.",
+      "A photo, or your own videos, fills the screen with a big clock and, below it, the date, the weather and the chance of rain. Beside the clock, a card shows what matters right now, like the island on the home screen: the doorbell, the next alarm, a reminder, the song playing or a birthday. The screen dims slowly until the TV sleeps.",
       "Screen and power › Screensaver."
     ],
     "photos": [
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Screensaver",
-        "A painting from The Met every day, the clock and the day's weather. A TV worth leaving on.",
+        "A big clock, the date and the weather over a photo, with a card for what matters now. A TV worth leaving on.",
         [
-          "Good evening",
-          "Painting of the day · The Met",
-          "Waxing crescent"
+          "Next alarm",
+          "Wake up · 6:30",
+          "Tomorrow"
         ]
       ],
       "player": [

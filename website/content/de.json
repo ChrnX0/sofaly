@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Alles, was Sofaly kann",
-    "description": "Jede Sofaly-Funktion erklärt: das Kreuz, Ansehen, Hören, Spielen, das Zuhause, das Wetter, die Familie, das Handy und der Datenschutz.",
+    "description": "Jede Sofaly-Funktion erklärt: der Startbildschirm, Ansehen, Hören, Spielen, das Zuhause, das Wetter, die Familie, das Handy und der Datenschutz.",
     "h1": "Alles, was Sofaly kann",
     "lead": "Geordnet wie der Fernsehbildschirm: eine Welt nach der anderen. Das Etikett jeder Funktion zeigt, in welchem Tarif sie beginnt.",
     "index": "Welten"
@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Ein Bildschirmschoner, der sich lohnt",
-      "Gruß, große Uhr, Datum, Wetter und Karten mit Benachrichtigungen, nächstem Wecker und Nachrichten. Im Design Galerie bewegt sich das Gemälde langsam, damit nichts einbrennt.",
+      "Ein Foto oder deine eigenen Videos füllen den Bildschirm mit einer großen Uhr und darunter Datum, Wetter und Regenwahrscheinlichkeit. Neben der Uhr zeigt eine Karte, was gerade zählt, wie die Insel auf dem Startbildschirm: die Türklingel, den nächsten Wecker, eine Erinnerung, den laufenden Song oder einen Geburtstag. Der Bildschirm wird langsam dunkler, bis der Fernseher schläft.",
       "Bildschirm und Energie › Bildschirmschoner."
     ],
     "photos": [
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Bildschirmschoner",
-        "Jeden Tag ein Gemälde aus dem Met, die Uhr und das Wetter des Tages. Ein Fernseher, den man gern anlässt.",
+        "Große Uhr, Datum und Wetter über einem Foto, dazu eine Karte für das, was gerade zählt. Ein Fernseher, den man gern anlässt.",
         [
-          "Guten Abend",
-          "Gemälde des Tages · The Met",
-          "Zunehmende Sichel"
+          "Nächster Wecker",
+          "Aufstehen · 6:30",
+          "Morgen"
         ]
       ],
       "player": [

@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Semua yang dilakukan Sofaly",
-    "description": "Setiap fitur Sofaly dijelaskan: layar utama salib, Tonton, Dengar, Main, rumah, cuaca, keluarga, ponsel, dan privasi.",
+    "description": "Setiap fitur Sofaly dijelaskan: layar utama, Tonton, Dengar, Main, rumah, cuaca, keluarga, ponsel, dan privasi.",
     "h1": "Semua yang dilakukan Sofaly",
     "lead": "Tertata sama seperti layar TV: satu dunia setiap kali. Label setiap fitur menunjukkan mulai dari paket mana.",
     "index": "Dunia"
@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Screensaver yang layak dibiarkan menyala",
-      "Sapaan, jam besar, tanggal, cuaca, dan kartu berisi notifikasi, alarm berikutnya, dan pesan. Di tema Galeri, lukisan hari ini bergeser pelan agar layar tidak berbekas.",
+      "Sebuah foto, atau video Anda sendiri, memenuhi layar dengan jam besar dan di bawahnya tanggal, cuaca, serta peluang hujan. Di samping jam, sebuah kartu menampilkan hal yang penting saat ini, seperti pulau di layar utama: bel pintu, alarm berikutnya, pengingat, lagu yang diputar, atau ulang tahun. Layar meredup perlahan sampai TV tidur.",
       "Layar dan daya › Screensaver."
     ],
     "photos": [
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Screensaver",
-        "Satu lukisan dari The Met setiap hari, jam, dan cuaca hari ini. TV yang betah dibiarkan menyala.",
+        "Jam besar, tanggal, dan cuaca di atas foto, dengan kartu untuk hal yang penting sekarang. TV yang betah dibiarkan menyala.",
         [
-          "Selamat malam",
-          "Lukisan hari ini · The Met",
-          "Bulan sabit muda"
+          "Alarm berikutnya",
+          "Bangun · 6:30",
+          "Besok"
         ]
       ],
       "player": [

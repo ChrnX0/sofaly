@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Tutto quello che fa Sofaly",
-    "description": "Ogni funzione di Sofaly spiegata: la home a croce, Guarda, Ascolta, Gioca, la casa, il meteo, la famiglia, il telefono e la privacy.",
+    "description": "Ogni funzione di Sofaly spiegata: la home, Guarda, Ascolta, Gioca, la casa, il meteo, la famiglia, il telefono e la privacy.",
     "h1": "Tutto quello che fa Sofaly",
     "lead": "Ordinato come la schermata della TV: un mondo alla volta. L'etichetta di ogni funzione dice da quale piano è inclusa.",
     "index": "Mondi"
@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Un salvaschermo da lasciare acceso",
-      "Saluto, orologio grande, data, meteo e schede con notifiche, prossima sveglia e messaggi. Nel tema Galleria il quadro del giorno si muove piano per non segnare lo schermo.",
+      "Una foto, o i tuoi video, riempie lo schermo con un grande orologio e, sotto, la data, il meteo e la probabilità di pioggia. Accanto all'orologio, una scheda mostra ciò che conta adesso, come l'isola della home: il campanello, la prossima sveglia, un promemoria, la canzone in riproduzione o un compleanno. Lo schermo si scurisce piano finché la TV va in standby.",
       "Schermo e alimentazione › Salvaschermo."
     ],
     "photos": [
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Salvaschermo",
-        "Un dipinto del Met ogni giorno, l'orologio e il meteo del giorno. Una TV che fa piacere lasciare accesa.",
+        "Grande orologio, data e meteo su una foto, con una scheda per ciò che conta adesso. Una TV che fa piacere lasciare accesa.",
         [
-          "Buonasera",
-          "Dipinto del giorno · The Met",
-          "Luna crescente"
+          "Prossima sveglia",
+          "Sveglia · 6:30",
+          "Domani"
         ]
       ],
       "player": [

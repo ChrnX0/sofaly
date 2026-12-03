@@ -224,7 +224,7 @@
   },
   "features_page": {
     "title": "Vše, co Sofaly umí",
-    "description": "Každá funkce Sofaly vysvětlená: domovská obrazovka ve tvaru kříže, Sledovat, Poslouchat, Hrát, domácnost, počasí, rodina, telefon a soukromí.",
+    "description": "Každá funkce Sofaly vysvětlená: domovská obrazovka, Sledovat, Poslouchat, Hrát, domácnost, počasí, rodina, telefon a soukromí.",
     "h1": "Vše, co Sofaly umí",
     "lead": "Uspořádáno stejně jako obrazovka TV: jeden svět po druhém. Štítek každé funkce říká, od kterého tarifu je k dispozici.",
     "index": "Světy"
@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Spořič, který stojí za to nechat běžet",
-      "Pozdrav, velké hodiny, datum, počasí a karty s upozorněními, dalším budíkem a zprávami. V motivu Galerie se obraz dne pomalu posouvá, aby se nic nevypálilo.",
+      "Fotka nebo vaše vlastní videa vyplní obrazovku velkými hodinami a pod nimi datem, počasím a pravděpodobností deště. Vedle hodin karta ukazuje, co je právě důležité, jako ostrůvek na domovské obrazovce: zvonek, další budík, připomínku, hrající skladbu nebo narozeniny. Obrazovka pomalu tmavne, dokud televize neusne.",
       "Obrazovka a napájení › Spořič obrazovky."
     ],
     "photos": [
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Spořič obrazovky",
-        "Každý den obraz z The Met, hodiny a počasí na den. TV, kterou stojí za to nechat zapnutou.",
+        "Velké hodiny, datum a počasí přes fotku a karta s tím, co je teď důležité. TV, kterou stojí za to nechat zapnutou.",
         [
-          "Dobrý večer",
-          "Obraz dne · The Met",
-          "Dorůstající srpek"
+          "Další budík",
+          "Vstávat · 6:30",
+          "Zítra"
         ]
       ],
       "player": [
