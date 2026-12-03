@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.resources.R
 import android.content.Context
 import android.content.Intent
@@ -70,6 +71,8 @@ object SessaoJunto {
             if (!pode) return 429 to JSONObject().put("erro", "limite")
         }
         val c = JuntoRegras.conviteDeJson(corpo, agora) ?: return 400 to JSONObject().put("erro", "convite")
+        // Versão da Play: canal ao vivo não existe lá (PlayPolicy.Power.LIVE_TV_LISTS).
+        if (!JuntoRegras.chaveNestaVersao(c.chave, BuildConfig.PLAY)) return 403 to JSONObject().put("erro", "versao")
         if (!JuntoRegras.aceitarConvite(c, EntreTvs.outras(app), agora)) return 403 to JSONObject().put("erro", "tv")
         // Confere de volta: a TV que diz ter mandado tem mesmo este convite?
         val volta = EntreTvs.chamar(app, c.de, "/junto/${c.token}/estado")
@@ -104,6 +107,7 @@ object SessaoJunto {
                 if (!pode) return
             }
             val c = JuntoRegras.conviteDeJson(corpo.put("de", "relay"), agora)?.copy(de = de) ?: return
+            if (!JuntoRegras.chaveNestaVersao(c.chave, BuildConfig.PLAY)) return
             mostrarConvite(app, c)
             return
         }

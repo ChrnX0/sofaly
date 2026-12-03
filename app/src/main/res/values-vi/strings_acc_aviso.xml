@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
+<resources>
+    <string name="acc_aviso_titulo">Dùng dịch vụ Hỗ trợ tiếp cận của Android?</string>
+    <string name="acc_aviso_texto">Sofaly xin dịch vụ Hỗ trợ tiếp cận hai việc: xem các phím bạn bấm trên điều khiển, để HOME và các phím bấm giữ mở Sofaly thay vì launcher của Google, và nhận biết ứng dụng hay màn hình nào vừa mở (chỉ tên). Nếu bạn yêu cầu từ bảng web của nhà, dịch vụ cũng có thể chụp màn hình TV để hiện trên điện thoại của bạn. Dịch vụ không đọc chữ của ứng dụng khác và không lưu hay gửi các phím bạn bấm. Bạn có thể tắt bất cứ lúc nào trong cài đặt Hỗ trợ tiếp cận.</string>
+    <string name="acc_aviso_sim">Tôi đồng ý</string>
+    <string name="acc_aviso_nao">Để sau</string>
+</resources>

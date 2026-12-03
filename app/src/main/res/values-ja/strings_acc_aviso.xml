@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
+<resources>
+    <string name="acc_aviso_titulo">Android のユーザー補助サービスを使いますか？</string>
+    <string name="acc_aviso_texto">Sofaly はユーザー補助サービスに2つのことを頼みます。リモコンのキー操作を見て、HOME キーや長押しキーで Google のランチャーではなく Sofaly を開くこと。そして、どのアプリや画面が開いたかを知ること（名前だけ）。家の Web パネルから頼んだときは、テレビ画面を撮影してスマホに表示することもあります。他のアプリの文字は読まず、押したキーを保存も送信もしません。ユーザー補助の設定でいつでもオフにできます。</string>
+    <string name="acc_aviso_sim">同意する</string>
+    <string name="acc_aviso_nao">今はしない</string>
+</resources>

@@ -364,7 +364,9 @@ internal fun MainActivity.atualizarCruz() {
         situacao = situacaoTv(programa?.titulo, programa?.let { linhaAgoraTv(it, agora, comPrograma = true) }))
     // TV ao vivo oficial (02/12/2026): a live que a própria emissora publica, com "ao vivo / fora do ar" (LiveTvListActivity).
     // Fora do modo infantil: são emissoras de notícia, fora das categorias marcadas pelos pais (caça 02/12/2026).
-    if (!cruzInfantil) assistir += HomeCruz.Item("tv-oficial", getString(R.string.live_tv_title), getString(R.string.live_tv_sub),
+    // Fora da versão da Play: o catálogo oficial está desligado lá (PlayPolicy.Power.OFFICIAL_CATALOG; play-test 484734
+    // mostrava o card, caça 03/12/2026).
+    if (!cruzInfantil && br.paulo.tvlauncher.player.CatalogoOficialConfig.existe()) assistir += HomeCruz.Item("tv-oficial", getString(R.string.live_tv_title), getString(R.string.live_tv_sub),
         icCruz("tv-oficial", IconeCruz.Tipo.TV), { startActivity(Intent(this, LiveTvListActivity::class.java)) })
     if (cruzTemVod) {
         assistir += HomeCruz.Item("series", getString(R.string.home_card_series),

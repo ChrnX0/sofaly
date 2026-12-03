@@ -512,6 +512,7 @@
     <string name="rede_sub_smb">Windows、Mac、NAS のフォルダ</string>
     <string name="rede_sub_webdav">Nextcloud、ownCloud、WebDAV 対応 NAS</string>
     <string name="rede_sub_link">http アドレス、HLS（.m3u8）、M3U リスト</string>
+    <string name="rede_sub_link_play">http アドレスまたは HLS（.m3u8）</string>
     <string name="rede_acao_smb">共有フォルダ</string>
     <string name="rede_acao_webdav">WebDAV または Nextcloud</string>
     <string name="rede_acao_link">動画リンクまたはリスト</string>
@@ -551,8 +552,10 @@
     <string name="rede_dav_explica">フォルダのアドレス（Nextcloud: cloud.example.com/remote.php/dav/files/ユーザー名）。http がない場合、TV は https を使います。Nextcloud ではアプリパスワードをおすすめします。</string>
     <string name="rede_dav_endereco">WebDAV アドレス</string>
     <string name="rede_link_explica">動画（mp4、mkv…）、HLS ストリーム（.m3u8）、または複数の動画を含む M3U リスト。ここに保存されます。</string>
+    <string name="rede_link_explica_play">動画（mp4、mkv…）または HLS ストリーム（.m3u8）。ここに保存されます。</string>
     <string name="rede_link_endereco">https://…</string>
     <string name="rede_link_erro">http:// または https:// で始まるアドレスを使ってください。</string>
+    <string name="rede_link_lista_play">このリンクは動画のリストです。このバージョンでは 1 つのリンクにつき 1 本の動画を再生します。</string>
     <string name="rede_plex_titulo">Plex にログイン</string>
     <string name="rede_plex_explica">スマートフォンかパソコンで plex.tv/link を開き、下のコードを入力してください。またはスマートフォンのカメラを QR コードに向けてください。</string>
     <string name="rede_plex_pedindo">Plex にコードを要求中…</string>

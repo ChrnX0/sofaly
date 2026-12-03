@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Planos
 import android.content.Context
@@ -67,6 +68,8 @@ object ContinuarOutraTv {
         // Pelo relay o endereço do vídeo é descartado (#543): seria da rede da outra casa, e abrir um endereço que
         // veio da internet é justamente o que a conferência de volta impede no caminho da rede local.
         val c = if (deRelay != null) lido.copy(de = deRelay, url = null) else lido
+        // Versão da Play: canal ao vivo não existe lá (PlayPolicy.Power.LIVE_TV_LISTS).
+        if (!JuntoRegras.chaveNestaVersao(c.chave, BuildConfig.PLAY)) return 403 to JSONObject().put("erro", "versao")
         if (deRelay == null && EntreTvs.outras(app).none { it.host == c.de }) return 403 to JSONObject().put("erro", "tv")
         synchronized(recebidosHora) {
             val (pode, nova) = JuntoRegras.contarConvite(recebidosHora, System.currentTimeMillis())

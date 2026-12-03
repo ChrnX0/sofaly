@@ -311,6 +311,7 @@
         <item quantity="other">%d انقطاع</item>
     </plurals>
     <string name="vod_vazio_texto">تأتي الأفلام والمسلسلات من قائمة التلفاز. أضف قائمة من الإعدادات، الحساب.</string>
+    <string name="vod_vazio_texto_play">لا شيء لعرضه هنا في هذا الإصدار.</string>
     <string name="vod_adicionar_lista">إضافة قائمة</string>
     <string name="uso_recomendado">موصى به</string>
     <string name="aut_nenhuma_acao">لا إجراء</string>

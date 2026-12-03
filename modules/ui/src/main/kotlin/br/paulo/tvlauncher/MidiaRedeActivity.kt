@@ -222,7 +222,8 @@ class MidiaRedeActivity : Activity() {
         itens += Linha(IconeMidia.Tipo.NUVEM, "Dropbox", getString(R.string.rede_sub_nuvem), null, Acao.DROPBOX)
         itens += Linha(IconeMidia.Tipo.NUVEM, "Box", getString(R.string.rede_sub_nuvem), null, Acao.BOX)
         itens += Linha(IconeMidia.Tipo.NUVEM, "Google Drive", getString(R.string.rede_sub_nuvem), null, Acao.GDRIVE)
-        itens += Linha(IconeMidia.Tipo.LINK, getString(R.string.rede_acao_link), getString(R.string.rede_sub_link), null, Acao.LINK)
+        itens += Linha(IconeMidia.Tipo.LINK, getString(R.string.rede_acao_link),
+            getString(if (FontesMidia.listasPermitidas(BuildConfig.PLAY)) R.string.rede_sub_link else R.string.rede_sub_link_play), null, Acao.LINK)
         itens += Linha(IconeMidia.Tipo.ATUALIZAR, getString(R.string.rede_acao_procurar), null, null, Acao.PROCURAR)
         val velho = pilha[0]
         // Depois de adicionar, o foco vai para o que acabou de entrar (não para o 1º da lista).

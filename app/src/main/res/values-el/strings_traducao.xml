@@ -283,6 +283,7 @@
     <string name="at_timer">Χρονόμετρο</string>
     <string name="at_despertador">Ξυπνητήρι</string>
     <string name="vod_vazio_texto">Οι ταινίες και οι σειρές προέρχονται από τη λίστα TV σας. Προσθέστε μία στις Ρυθμίσεις, Λογαριασμός.</string>
+    <string name="vod_vazio_texto_play">Δεν υπάρχει κάτι να εμφανιστεί εδώ σε αυτή την έκδοση.</string>
     <string name="vod_adicionar_lista">Προσθήκη λίστας</string>
     <string name="uso_recomendado">Προτείνεται</string>
     <string name="aut_nenhuma_acao">καμία ενέργεια</string>

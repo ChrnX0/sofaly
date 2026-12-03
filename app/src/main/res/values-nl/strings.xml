@@ -580,6 +580,7 @@
     <string name="rede_sub_smb">Map op Windows, Mac of NAS</string>
     <string name="rede_sub_webdav">Nextcloud, ownCloud, NAS met WebDAV</string>
     <string name="rede_sub_link">http-adres, HLS (.m3u8) of M3U-lijst</string>
+    <string name="rede_sub_link_play">http-adres of HLS (.m3u8)</string>
     <string name="rede_acao_smb">Gedeelde map</string>
     <string name="rede_acao_webdav">WebDAV of Nextcloud</string>
     <string name="rede_acao_link">Videolink of lijst</string>
@@ -623,8 +624,10 @@
     <string name="rede_dav_explica">Mapadres (Nextcloud: cloud.example.com/remote.php/dav/files/JOUW_GEBRUIKER). Zonder http gebruikt de tv https. Gebruik bij Nextcloud liever een app-wachtwoord.</string>
     <string name="rede_dav_endereco">WebDAV-adres</string>
     <string name="rede_link_explica">Een video (mp4, mkv…), een HLS-stream (.m3u8) of een M3U-lijst met meerdere video\'s. Hij blijft hier opgeslagen.</string>
+    <string name="rede_link_explica_play">Een video (mp4, mkv…) of een HLS-stream (.m3u8). Hij blijft hier opgeslagen.</string>
     <string name="rede_link_endereco">https://…</string>
     <string name="rede_link_erro">Gebruik een adres dat begint met http:// of https://.</string>
+    <string name="rede_link_lista_play">Deze link is een lijst met video\'s. Deze versie speelt één video per link af.</string>
     <string name="rede_plex_titulo">Inloggen bij Plex</string>
     <string name="rede_plex_explica">Open op je telefoon of computer plex.tv/link en typ de code hieronder. Of richt de camera van je telefoon op de QR-code.</string>
     <string name="rede_plex_pedindo">Plex om een code vragen…</string>

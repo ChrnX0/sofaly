@@ -48,7 +48,7 @@ object CastToTv {
             android.util.Log.i("TvLauncher.Cast", "achou ${todos.size}: " + todos.joinToString { "${it.name}@${it.host}" } + " | ignorando próprios=$proprios")
             val lista = todos.filter { it.host !in proprios && it.hasVideoOut }.toMutableList()
             // O mDNS do Android não devolve o que o próprio aparelho anuncia (Sala, 03/12/2026: achou 0): no teste, a porta 8009 da TV é o destino.
-            if (teste && lista.none { it.host in meusIps() }) lista += propriaPorPorta()
+            if (teste && lista.none { it.host in meusIps() }) lista += propriaPorPorta().take(1)
             pronto(lista)
         }
     }

@@ -290,6 +290,7 @@
     <string name="at_timer">Časovač</string>
     <string name="at_despertador">Budík</string>
     <string name="vod_vazio_texto">Filmy a seriály pocházejí z TV seznamu. Přidejte ho v Nastavení, Účet.</string>
+    <string name="vod_vazio_texto_play">V této verzi tu není nic k zobrazení.</string>
     <string name="vod_adicionar_lista">Přidat seznam</string>
     <string name="uso_recomendado">Doporučeno</string>
     <string name="aut_nenhuma_acao">žádná akce</string>

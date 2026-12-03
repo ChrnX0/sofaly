@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
+<resources>
+    <string name="acc_aviso_titulo">Να χρησιμοποιηθεί η υπηρεσία προσβασιμότητας του Android;</string>
+    <string name="acc_aviso_texto">Η Sofaly ζητά από την υπηρεσία προσβασιμότητας δύο πράγματα: να βλέπει τα πλήκτρα του τηλεχειριστηρίου, ώστε το HOME και τα πλήκτρα παρατεταμένου πατήματος να ανοίγουν τη Sofaly αντί για το launcher της Google, και να αντιλαμβάνεται ποια εφαρμογή ή οθόνη ανοίγει (μόνο το όνομα). Αν το ζητήσετε από τον οικιακό πίνακα ιστού, μπορεί επίσης να τραβήξει φωτογραφία της οθόνης της τηλεόρασης για να τη δείξει στο κινητό σας. Δεν διαβάζει το κείμενο άλλων εφαρμογών και δεν αποθηκεύει ούτε στέλνει τα πλήκτρα που πατάτε. Μπορείτε να την απενεργοποιήσετε οποτεδήποτε στις ρυθμίσεις προσβασιμότητας.</string>
+    <string name="acc_aviso_sim">Συμφωνώ</string>
+    <string name="acc_aviso_nao">Όχι τώρα</string>
+</resources>

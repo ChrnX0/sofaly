@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.resources.R
 import android.content.Context
 import android.graphics.Color
@@ -157,7 +158,9 @@ internal fun MidiaRedeActivity.formularioWebDav() {
 }
 
 internal fun MidiaRedeActivity.formularioLink() {
-    formulario(getString(R.string.rede_acao_link), getString(R.string.rede_link_explica), listOf(
+    // Versão da Play (PlayPolicy.Power.LIVE_TV_LISTS): só o link de um vídeo; o texto não oferece lista M3U.
+    val listas = FontesMidia.listasPermitidas(BuildConfig.PLAY)
+    formulario(getString(R.string.rede_acao_link), getString(if (listas) R.string.rede_link_explica else R.string.rede_link_explica_play), listOf(
         MidiaRedeActivity.Campo(getString(R.string.rede_link_endereco), endereco = true),
         MidiaRedeActivity.Campo(getString(R.string.rede_nome_opcional)),
     ), getString(R.string.rede_salvar)) { v, fim ->
@@ -165,6 +168,7 @@ internal fun MidiaRedeActivity.formularioLink() {
         if (url == null) { fim(getString(R.string.rede_link_erro)); return@formulario }
         rede.execute {
             val lista = FontesMidia.linkEhLista(url)
+            if (lista && !listas) { tela.post { if (!isDestroyed) fim(getString(R.string.rede_link_lista_play)) }; return@execute }
             val c = ContaMidia("", ContaMidia.LINK, v[1].trim().ifEmpty { MidiaContas.nomeDoLink(url) }, url, pasta = if (lista) MidiaRedeActivity.LISTA else "")
             val salva = MidiaArmazem.salvar(this, c)
             tela.post {

@@ -283,6 +283,7 @@
     <string name="at_timer">Hẹn giờ</string>
     <string name="at_despertador">Báo thức</string>
     <string name="vod_vazio_texto">Phim và phim bộ lấy từ danh sách TV của bạn. Thêm danh sách trong Cài đặt, Tài khoản.</string>
+    <string name="vod_vazio_texto_play">Phiên bản này không có gì để hiển thị ở đây.</string>
     <string name="vod_adicionar_lista">Thêm danh sách</string>
     <string name="uso_recomendado">Đề xuất</string>
     <string name="aut_nenhuma_acao">không có hành động</string>
