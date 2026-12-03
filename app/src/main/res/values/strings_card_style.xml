@@ -6,8 +6,6 @@
     <string name="ft_abrir_det">Font, clock, highlight color and corners, live</string>
     <string name="cs_destaque">Highlight color</string>
     <string name="cs_cantos">Corners</string>
-    <string name="cs_brilho">Focus glow</string>
-    <string name="cs_tamanho">Cross size</string>
     <string name="cs_ceu">Sky</string>
     <string name="cs_lilas">Lilac</string>
     <string name="cs_retos">Square</string>
@@ -15,8 +13,6 @@
     <string name="cs_sem">Off</string>
     <string name="cs_suave">Soft</string>
     <string name="cs_forte">Strong</string>
-    <string name="cs_menor">Smaller</string>
-    <string name="cs_maior">Larger</string>
     <string name="bg_tintura">Color over the background</string>
     <string name="bg_cor">Background color</string>
     <string name="bg_desfoque">Background blur</string>

@@ -8,8 +8,6 @@
     <string name="trava_home_errado">Wrong PIN</string>
     <string name="extras_cfg_det">Night filter and bedtime hours, key tester, calibration and other tools</string>
     <string name="extras_titulo">Extras</string>
-    <string name="extras_ligado">on</string>
-    <string name="extras_desligado">off</string>
     <string name="extras_JANELA_OTA">System updates only at night (3 to 5 am)</string>
     <string name="extras_TRAVAR_CRITICOS">Block \"Force stop\" and \"Clear data\" for the launcher and the VPN</string>
     <string name="extras_PIN_HOME">Ask for the PIN to change the HOME</string>

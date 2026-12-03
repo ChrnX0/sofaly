@@ -8,8 +8,6 @@
     <string name="trava_home_errado">PIN ไม่ถูกต้อง</string>
     <string name="extras_cfg_det">เวลาของฟิลเตอร์กลางคืนและเวลาเข้านอน ทดสอบปุ่ม การปรับเทียบ และเครื่องมืออื่นๆ</string>
     <string name="extras_titulo">Extras</string>
-    <string name="extras_ligado">เปิด</string>
-    <string name="extras_desligado">ปิด</string>
     <string name="extras_JANELA_OTA">อัปเดตระบบเฉพาะตอนกลางคืน (ตี 3 ถึงตี 5)</string>
     <string name="extras_TRAVAR_CRITICOS">บล็อก \"บังคับหยุด\" และ \"ล้างข้อมูล\" สำหรับ Launcher และ VPN</string>
     <string name="extras_PIN_HOME">ขอ PIN เพื่อเปลี่ยน HOME</string>

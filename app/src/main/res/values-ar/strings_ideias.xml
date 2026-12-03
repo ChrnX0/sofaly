@@ -9,8 +9,6 @@
     <string name="trava_home_errado">PIN خاطئ</string>
     <string name="extras_cfg_det">ساعات الفلتر الليلي ووقت النوم، اختبار الأزرار، المعايرة وأدوات أخرى</string>
     <string name="extras_titulo">إضافات</string>
-    <string name="extras_ligado">مفعّل</string>
-    <string name="extras_desligado">متوقف</string>
     <string name="extras_JANELA_OTA">تحديثات النظام ليلًا فقط (من 3 إلى 5 صباحًا)</string>
     <string name="extras_TRAVAR_CRITICOS">حظر \"فرض الإيقاف\" و\"مسح البيانات\" للمشغّل وVPN</string>
     <string name="extras_PIN_HOME">طلب PIN لتغيير HOME</string>
