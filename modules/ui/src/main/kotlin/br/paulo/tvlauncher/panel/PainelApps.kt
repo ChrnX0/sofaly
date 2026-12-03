@@ -1,5 +1,6 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.BuildConfig
 import android.app.PendingIntent
 import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
@@ -30,6 +31,14 @@ import java.util.concurrent.atomic.AtomicInteger
 import org.json.JSONArray
 import org.json.JSONObject
 import br.paulo.tvlauncher.image.Images
+import br.paulo.tvlauncher.AppFacts
+import br.paulo.tvlauncher.ComunidadeApps
+import br.paulo.tvlauncher.Config
+import br.paulo.tvlauncher.PlayPolicy
+import br.paulo.tvlauncher.ProtectedApps
+import br.paulo.tvlauncher.ResultadoDesinstalarReceiver
+import br.paulo.tvlauncher.TvOwner
+import br.paulo.tvlauncher.TvShell
 
 /**
  * O que a aba "Aplicativos" do painel no navegador faz, tudo por API em processo (somos Device Owner), sem shell:
@@ -152,8 +161,8 @@ object PainelApps {
         icones.get(etiqueta)?.let { return it to etiqueta }
         val pm = ctx.packageManager
         // O ícone do app; se o Android não conseguir carregar, o ícone genérico.
-        val d = try { Images.systemIcon("PainelApps", pm, ai) } catch (e: Exception) { Images.systemDefaultIcon("PainelApps", pm) }
-        val bmp = Images.create("PainelApps", ICONE_PX, ICONE_PX, Bitmap.Config.ARGB_8888)
+        val d = try { Images.systemIcon("panel/PainelApps", pm, ai) } catch (e: Exception) { Images.systemDefaultIcon("panel/PainelApps", pm) }
+        val bmp = Images.create("panel/PainelApps", ICONE_PX, ICONE_PX, Bitmap.Config.ARGB_8888)
         d.setBounds(0, 0, ICONE_PX, ICONE_PX)
         d.draw(Canvas(bmp))
         val png = ByteArrayOutputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it); it.toByteArray() }

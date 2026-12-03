@@ -10,6 +10,7 @@ import br.paulo.tvlauncher.privilege.DonoEmprestado
 import br.paulo.tvlauncher.privilege.RegrasDono
 import com.rosan.dhizuku.aidl.IDhizukuRequestPermissionListener
 import com.rosan.dhizuku.shared.DhizukuVariables
+import br.paulo.tvlauncher.privilege.LendRequestCard
 
 /**
  * Pedido de um app para usar o Device Owner emprestado (Dhizuku, ver DonoEmprestado). Quem abre é o próprio app, com

@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.player.tocarArquivo
+import br.paulo.tvlauncher.player.voltarAoVivo
 import br.paulo.tvlauncher.cast.CastPlan
 import br.paulo.tvlauncher.network.CastAgora
 import br.paulo.tvlauncher.resources.R
@@ -71,6 +73,19 @@ import br.paulo.tvlauncher.settings.Fontes
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import br.paulo.tvlauncher.player.Gravacoes
+import br.paulo.tvlauncher.player.JuntoNoPlayer
+import br.paulo.tvlauncher.player.atualizarInfo
+import br.paulo.tvlauncher.player.avisarFalha
+import br.paulo.tvlauncher.player.carregar
+import br.paulo.tvlauncher.player.conflitoGravacao
+import br.paulo.tvlauncher.player.continuarPausa
+import br.paulo.tvlauncher.player.fimDoArquivo
+import br.paulo.tvlauncher.player.juntoCanal
+import br.paulo.tvlauncher.player.montarInfo
+import br.paulo.tvlauncher.player.opcoes
+import br.paulo.tvlauncher.player.teclaArquivo
+import br.paulo.tvlauncher.player.teclaPausa
 
 /**
  * Player universal, passo 2 (06/11/2026): a TV ao vivo em tela cheia (esboço F da versão 2: reprodução com mini-guia).

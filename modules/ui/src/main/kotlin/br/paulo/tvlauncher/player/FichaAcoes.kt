@@ -1,4 +1,4 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.resources.R
 import android.app.Dialog
@@ -23,6 +23,8 @@ import br.paulo.tvlauncher.search.BuscaOutrosApps
 import br.paulo.tvlauncher.search.OtherAppSearch
 import br.paulo.tvlauncher.settings.Fontes
 import br.paulo.tvlauncher.weather.DataSources
+import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.TvScreens
 
 /**
  * Fichas de filme e série no estilo C "Botões grandes" (15/11/2026, maquete escolhida para quem vê de longe): à esquerda

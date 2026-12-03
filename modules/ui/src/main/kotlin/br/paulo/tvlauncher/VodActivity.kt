@@ -96,6 +96,18 @@ import br.paulo.tvlauncher.player.talvezLegendaAuto
 import br.paulo.tvlauncher.player.terminar
 import br.paulo.tvlauncher.player.vigiarAbertura
 import java.util.Locale
+import br.paulo.tvlauncher.player.JuntoNoPlayer
+import br.paulo.tvlauncher.player.atualizarBarra
+import br.paulo.tvlauncher.player.buscarAberturaPronta
+import br.paulo.tvlauncher.player.escolherFaixas
+import br.paulo.tvlauncher.player.falhou
+import br.paulo.tvlauncher.player.ligarJunto
+import br.paulo.tvlauncher.player.pedirMiniatura
+import br.paulo.tvlauncher.player.repetirFala
+import br.paulo.tvlauncher.player.rotuloCapitulo
+import br.paulo.tvlauncher.player.sondar
+import br.paulo.tvlauncher.player.usarTextura
+import br.paulo.tvlauncher.player.vigiarLegenda
 
 /**
  * Player universal, filmes e séries (06/11/2026): toca um vídeo sob demanda (filme ou episódio), com pausa, avançar,

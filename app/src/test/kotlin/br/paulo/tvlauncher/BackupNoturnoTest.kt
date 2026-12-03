@@ -10,6 +10,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import br.paulo.tvlauncher.backup.BackupNoturno
 
 class BackupNoturnoTest {
     private val sp = TimeZone.getTimeZone("America/Sao_Paulo")

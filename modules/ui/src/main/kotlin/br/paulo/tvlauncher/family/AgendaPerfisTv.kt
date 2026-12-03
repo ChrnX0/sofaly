@@ -1,4 +1,4 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.family
 
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -11,6 +11,7 @@ import br.paulo.tvlauncher.family.Perfil
 import br.paulo.tvlauncher.family.PerfilCriancaTv
 import br.paulo.tvlauncher.family.PerfilDados
 import java.util.TimeZone
+import br.paulo.tvlauncher.TvScreens
 
 /**
  * Agenda da família (degrau 2): a parte do Android. Regras em AgendaPerfis.kt. Prefs "agenda_perfis" (entram no backup).

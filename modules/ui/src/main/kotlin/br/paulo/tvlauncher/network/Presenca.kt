@@ -1,4 +1,4 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.network
 
 import br.paulo.tvlauncher.resources.R
 import android.app.AlarmManager
@@ -12,6 +12,14 @@ import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.settings.Extras
 import org.json.JSONArray
 import org.json.JSONObject
+import br.paulo.tvlauncher.Avisos
+import br.paulo.tvlauncher.alarm.Desligamento
+import br.paulo.tvlauncher.Gatilhos
+import br.paulo.tvlauncher.Prefs
+import br.paulo.tvlauncher.Rotinas
+import br.paulo.tvlauncher.TvScreens
+import br.paulo.tvlauncher.TvShell
+import br.paulo.tvlauncher.txt
 
 /**
  * Presença pelo roteador UniFi (12/11/2026, ideia 7; Home Assistant e IP na rede desde 14/11, ver [CHAVE_HA]): "a TV ficou ligada e todo mundo saiu". Os celulares escolhidos no

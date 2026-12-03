@@ -1,4 +1,4 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.resources.R
 import android.view.SurfaceView
@@ -26,6 +26,10 @@ import br.paulo.tvlauncher.player.recarregarComLegenda
 import br.paulo.tvlauncher.player.rotuloAtraso
 import br.paulo.tvlauncher.player.vigiarAbertura
 import java.util.Locale
+import br.paulo.tvlauncher.CaixaTv
+import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.Prefs
+import br.paulo.tvlauncher.VodActivity
 
 /** O vídeo da VodActivity por dentro: sondar o endereço, miniaturas da barra, textura, abertura pronta, assistir junto, legenda, barra, falha e nova tentativa (refatoração G, 03/12/2026). Só mudou de arquivo: são extensões da VodActivity, no mesmo pacote. */
 

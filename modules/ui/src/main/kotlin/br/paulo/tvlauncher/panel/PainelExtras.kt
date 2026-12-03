@@ -5,14 +5,14 @@ import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.alarm.NoiteCasa
 import android.content.Context
 import android.util.Base64
-import br.paulo.tvlauncher.Desfazer
+import br.paulo.tvlauncher.settings.Desfazer
 import br.paulo.tvlauncher.DesfazerRegras
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Gatilhos
-import br.paulo.tvlauncher.Presenca
+import br.paulo.tvlauncher.network.Presenca
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Retrospectiva
-import br.paulo.tvlauncher.TocandoAgoraTv
+import br.paulo.tvlauncher.listen.TocandoAgoraTv
 import br.paulo.tvlauncher.alarm.HoraDormir
 import br.paulo.tvlauncher.alarm.HoraDormirTv
 import br.paulo.tvlauncher.alarm.RecadoLink

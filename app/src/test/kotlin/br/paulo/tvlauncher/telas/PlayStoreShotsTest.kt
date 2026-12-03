@@ -11,7 +11,7 @@ import android.widget.FrameLayout
 import androidx.test.platform.app.InstrumentationRegistry
 import br.paulo.tvlauncher.BoasVindasActivity
 import br.paulo.tvlauncher.ConfigLauncherActivity
-import br.paulo.tvlauncher.CuidarDeLongeTv
+import br.paulo.tvlauncher.family.CuidarDeLongeTv
 import br.paulo.tvlauncher.CuidarTelaActivity
 import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.PrevisaoActivity

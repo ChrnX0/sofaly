@@ -1,5 +1,6 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.resources.R
 import android.content.Context
 import android.graphics.Color
@@ -26,6 +27,10 @@ import br.paulo.tvlauncher.player.MidiaArmazem
 import br.paulo.tvlauncher.player.MidiaContas
 import br.paulo.tvlauncher.player.Plex
 import java.util.concurrent.atomic.AtomicBoolean
+import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.MidiaRedeActivity
+import br.paulo.tvlauncher.panel.entrar
 
 /*
  * Contas da tela Rede que saíram da MidiaRedeActivity (Refatoração G, frente F, 02/12/2026): os formulários de

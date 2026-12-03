@@ -3,9 +3,9 @@ package br.paulo.tvlauncher.telas
 import android.app.Activity
 import androidx.test.platform.app.InstrumentationRegistry
 import br.paulo.tvlauncher.ContinuarActivity
-import br.paulo.tvlauncher.ContinuarOutraTv
+import br.paulo.tvlauncher.player.ContinuarOutraTv
 import br.paulo.tvlauncher.player.JuntoRegras
-import br.paulo.tvlauncher.SessaoJunto
+import br.paulo.tvlauncher.player.SessaoJunto
 import br.paulo.tvlauncher.SessaoJuntoActivity
 import org.junit.Assert.assertTrue
 import org.junit.Test

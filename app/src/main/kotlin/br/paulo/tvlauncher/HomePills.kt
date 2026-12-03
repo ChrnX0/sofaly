@@ -14,6 +14,7 @@ import br.paulo.tvlauncher.player.ContaIptv
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.settings.Extras
 import java.util.Locale
+import br.paulo.tvlauncher.listen.TocandoAgoraTv
 
 /*
  * As pílulas da HOME (avisos, vencimento, cartões, tocando agora, aniversário, jogo, alarme) que saíram da MainActivity

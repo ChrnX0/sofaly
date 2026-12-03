@@ -1,4 +1,4 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.resources.R
 import android.content.Intent
@@ -41,6 +41,13 @@ import br.paulo.tvlauncher.player.rotuloAtraso
 import br.paulo.tvlauncher.player.rotuloTamanho
 import br.paulo.tvlauncher.player.salvar
 import java.util.Locale
+import br.paulo.tvlauncher.ElencoActivity
+import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.FfNativo
+import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.Prefs
+import br.paulo.tvlauncher.TvScreens
+import br.paulo.tvlauncher.VodActivity
 
 /** Os menus do player de vídeo (faixas de áudio e legenda, versão dublada/legendada, capítulos, segunda legenda, atraso do áudio, imagem e som, mais opções). Saíram da VodActivity na refatoração G (02/12/2026); o corpo de cada um é o mesmo. */
 

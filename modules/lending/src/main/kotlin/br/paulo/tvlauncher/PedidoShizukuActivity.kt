@@ -11,6 +11,7 @@ import br.paulo.tvlauncher.privilege.ServidorShizuku
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuApiConstants.REQUEST_PERMISSION_REPLY_ALLOWED
 import rikka.shizuku.ShizukuApiConstants.REQUEST_PERMISSION_REPLY_IS_ONETIME
+import br.paulo.tvlauncher.privilege.LendRequestCard
 
 /**
  * Pedido de um app para usar o shell emprestado (servidor do Shizuku embutido, ver ShizukuEmbutido).

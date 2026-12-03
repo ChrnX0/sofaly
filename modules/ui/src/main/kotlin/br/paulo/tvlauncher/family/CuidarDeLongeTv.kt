@@ -1,5 +1,6 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.resources.R
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -22,6 +23,12 @@ import java.io.File
 import java.util.TimeZone
 import org.json.JSONArray
 import org.json.JSONObject
+import br.paulo.tvlauncher.Avisos
+import br.paulo.tvlauncher.DeviceName
+import br.paulo.tvlauncher.home.ExtrasPlugin
+import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.TimeText
+import br.paulo.tvlauncher.TvScreens
 
 /**
  * "Cuidar de longe" na TV (ideias 77, 78, 79): guardar, agendar, avisar. As regras moram em [CuidarDeLonge] (puras,

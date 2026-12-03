@@ -1,4 +1,4 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.family
 
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Planos
@@ -11,6 +11,10 @@ import br.paulo.tvlauncher.mcp.TunelTailscale
 import br.paulo.tvlauncher.network.Cenas
 import br.paulo.tvlauncher.screensaver.FotosProtetor
 import java.security.MessageDigest
+import br.paulo.tvlauncher.FamiliaVistos
+import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.Gatilhos
+import br.paulo.tvlauncher.TvNotice
 
 /**
  * Família conectada (degrau 3, 16/11/2026): filhos e netos mandam foto e recado para a TV por um LINK, sem conta e

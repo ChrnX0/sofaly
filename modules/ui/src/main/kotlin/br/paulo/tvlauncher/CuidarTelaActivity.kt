@@ -18,6 +18,7 @@ import android.widget.TextView
 import br.paulo.tvlauncher.alarm.AcenderTela
 import br.paulo.tvlauncher.family.CuidarDeLonge
 import br.paulo.tvlauncher.input.SegurarOk
+import br.paulo.tvlauncher.family.CuidarDeLongeTv
 
 /**
  * A pergunta grande do "Cuidar de longe" (ideias 77, 78, 79), por cima de qualquer tela. Letra de Estilo.Leitura

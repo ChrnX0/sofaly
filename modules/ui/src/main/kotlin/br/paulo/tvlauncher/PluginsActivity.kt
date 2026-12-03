@@ -20,6 +20,8 @@ import br.paulo.tvlauncher.screensaver.ExtensionHealth
 import br.paulo.tvlauncher.settings.Planos
 import br.paulo.tvlauncher.settings.Tema
 import java.util.concurrent.Executors
+import br.paulo.tvlauncher.home.PluginTilesTv
+import br.paulo.tvlauncher.home.PluginsTv
 
 /**
  * Configurações › Aparência › Plugins (o PIN parental já foi pedido para entrar). Uma tela só, em quatro grupos:

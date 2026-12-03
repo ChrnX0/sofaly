@@ -1,4 +1,4 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.settings
 
 import br.paulo.tvlauncher.resources.R
 import android.content.Context
@@ -8,6 +8,7 @@ import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.Planos
 import br.paulo.tvlauncher.settings.Receitas
 import br.paulo.tvlauncher.settings.TamanhoTexto
+import br.paulo.tvlauncher.family.ModoHospede
 
 /**
  * Receitas prontas, a parte do Android (degrau 4, 17/11/2026): ler e gravar os ajustes que já existem, a foto de antes

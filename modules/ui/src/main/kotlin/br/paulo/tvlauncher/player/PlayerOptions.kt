@@ -1,4 +1,4 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.resources.R
 import android.view.KeyEvent
@@ -26,6 +26,11 @@ import br.paulo.tvlauncher.player.VariantesCanal
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.PlayerActivity
+import br.paulo.tvlauncher.TimeText
+import br.paulo.tvlauncher.TvDeVolta
 
 /*
  * Menus e teclas da TV ao vivo que saíram da PlayerActivity (Refatoração G, frente E, 02/12/2026): opções do canal,

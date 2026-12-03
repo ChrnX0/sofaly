@@ -1,5 +1,6 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.BuildConfig
 import android.app.ActivityManager
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -14,6 +15,11 @@ import br.paulo.tvlauncher.observer.DesempenhoTv
 import br.paulo.tvlauncher.observer.LevezaTv
 import br.paulo.tvlauncher.observer.RegistroErros
 import org.json.JSONArray
+import br.paulo.tvlauncher.Compatibilidade
+import br.paulo.tvlauncher.EntradasTv
+import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.TvAccessibility
+import br.paulo.tvlauncher.TvOwner
 
 /**
  * A parte do Android do relatório de compatibilidade ([Compatibilidade]). Duas tarefas:

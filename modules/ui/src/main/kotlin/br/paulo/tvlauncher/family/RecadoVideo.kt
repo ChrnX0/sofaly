@@ -1,4 +1,4 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.family
 
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Planos
@@ -16,6 +16,10 @@ import java.io.File
 import java.io.InputStream
 import org.json.JSONArray
 import org.json.JSONObject
+import br.paulo.tvlauncher.FamiliaVistos
+import br.paulo.tvlauncher.TvNotice
+import br.paulo.tvlauncher.TvScreens
+import br.paulo.tvlauncher.VodActivity
 
 /**
  * Recado em vídeo (degrau 4, 17/11/2026): a família conectada (FamiliaConectada.kt) ganha "Gravar vídeo" na página do
