@@ -82,7 +82,8 @@ if [ "$modo" = --ci ]; then
   if [ "$fim" != success ]; then
     # Qual passo falhou: só "Juntar" (conflito) e "Compilar" (não compila) são culpa do PR; o resto é do próprio gate.
     passo=$(gh api "repos/$repo/actions/jobs/$job" --jq '[.steps[] | select(.conclusion=="failure")][0].name // ""')
-    erros=$(gh api "repos/$repo/actions/jobs/$job/logs" 2>/dev/null | grep -v "36;1m\|
+    erros=$(gh api "repos/$repo/actions/jobs/$job/logs" 2>/dev/null | grep -v '36;1m' | grep -v '##\[group\]' \
+      | grep -E ' e: |##\[error\]|What went wrong' -A2 | cut -c30- | head -30)
     echo "$erros"
     # Compilar sem erro do compilador nem do Gradle no log (ex.: exit 126 do ./gradlew) = falha do gate, não do PR.
     case "$passo" in Compilar*) printf '%s' "$erros" | grep -qE "^e: |What went wrong" || passo="$passo (sem erro de compilação)" ;; esac
