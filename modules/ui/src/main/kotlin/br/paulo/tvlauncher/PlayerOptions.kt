@@ -5,9 +5,8 @@ import android.view.KeyEvent
 import android.view.View
 import androidx.media3.common.C
 import br.paulo.tvlauncher.alarm.Datas
-import br.paulo.tvlauncher.cast.CastDevice
 import br.paulo.tvlauncher.cast.CastPlan
-import br.paulo.tvlauncher.cast.CastSession
+import br.paulo.tvlauncher.network.CastFlow
 import br.paulo.tvlauncher.network.CastToTv
 import br.paulo.tvlauncher.input.AvancoSegurado
 import br.paulo.tvlauncher.input.EfeitosSom
@@ -84,38 +83,11 @@ internal fun PlayerActivity.opcoes() {
 
 /** "Transmitir para a TV": para a transmissão em curso ou procura os aparelhos Cast e deixa escolher para onde mandar o canal. */
 internal fun PlayerActivity.transmitir(c: Canal) {
-    if (CastToTv.transmitindo) { CastToTv.parar(); voltarAoVivo(); mostrarAvisoBreve(getString(R.string.cast_parou)); return }   // o canal volta a tocar aqui
-    val atualC = emCurso(c)
-    val logo = c.logo.takeIf { it.startsWith("https://") }
-    val plano = CastPlan.of(atualC.url, userAgent = c.agenteUsuario, live = true, title = c.nome, imageUrl = logo)
-    if (plano !is CastPlan.Result.Ok) { mostrarAvisoBreve(getString(R.string.cast_nao_da), 6_000); return }
-    mostrarAviso(getString(R.string.cast_buscando))
-    CastToTv.procurar(this) { aparelhos ->
-        runOnUiThread {
-            if (isFinishing || isDestroyed) return@runOnUiThread
-            if (aparelhos.isEmpty()) { mostrarAvisoBreve(getString(R.string.cast_nenhuma), 6_000); return@runOnUiThread }
-            esconderAviso()
-            Estilo.lista(this, getString(R.string.cast_escolha), aparelhos.map { it.name }) { i -> enviarParaCast(aparelhos[i], plano.job) }
-        }
-    }
-}
-
-private fun PlayerActivity.enviarParaCast(d: CastDevice, job: CastSession.Job) {
-    mostrarAviso(getString(R.string.cast_enviando, d.name))
-    player?.playWhenReady = false   // o som fica só na TV de destino
-    var tocou = false
-    CastToTv.enviar(this, d, job) { st, identidadeMudou ->
-        runOnUiThread {
-            if (isFinishing || isDestroyed) return@runOnUiThread
-            when {
-                st is CastSession.State.Playing && !tocou -> { tocou = true; mostrarAvisoBreve(getString(R.string.cast_tocando, d.name)) }
-                st is CastSession.State.Failed -> { voltarAoVivo(); mostrarAvisoBreve(getString(if (identidadeMudou) R.string.cast_identidade else R.string.cast_falhou, d.name), 8_000) }
-                // Acabou do lado de lá (vídeo terminou, alguém fechou na outra TV ou outro app tomou o aparelho): o canal volta a
-                // tocar aqui. Antes o player ficava pausado e calado (03/12/2026). O "Parar" do menu não passa por aqui (CastToTv.parar).
-                st == CastSession.State.Ended || st == CastSession.State.Finished -> { voltarAoVivo(); mostrarAvisoBreve(getString(R.string.cast_parou)) }
-            }
-        }
-    }
+    val aviso = { t: String -> mostrarAvisoBreve(t, 6_000) }
+    if (CastToTv.transmitindo) { CastFlow.parar(this, aviso) { voltarAoVivo() }; return }
+    val plano = CastPlan.of(emCurso(c).url, userAgent = c.agenteUsuario, live = true, title = c.nome, imageUrl = c.logo.takeIf { it.startsWith("https://") })
+    if (plano !is CastPlan.Result.Ok) { aviso(getString(R.string.cast_nao_da)); return }
+    CastFlow.transmitir(this, plano.job, aviso, { player?.playWhenReady = false }) { voltarAoVivo() }   // o som fica só na TV de destino
 }
 
 /** A outra TV está no canal [nome] (normalizado): procura pelo nome aqui (o id muda de lista para lista). */

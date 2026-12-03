@@ -17,12 +17,14 @@ object CastPlan {
     fun of(
         url: String, userAgent: String = "", live: Boolean, title: String? = null, imageUrl: String? = null,
         deviceModel: String? = null, startSeconds: Double? = null,
+        /** Rádio: sem extensão no endereço, o tipo vem do codec do catálogo ("MP3", "AAC+", "OGG"...). */
+        audio: Boolean = false, codec: String = "",
     ): Result {
         val ext = extensionOf(url)
         val headers = if (userAgent.isNotBlank()) mapOf("User-Agent" to userAgent) else emptyMap()
         val v = CastCompat.check(CastCompat.Media(url, container = ext, requiredHeaders = headers), deviceModel)
         if (v != CastCompat.Verdict.Ok) return Result.Blocked(v)
-        return Result.Ok(CastSession.Job(url.trim(), contentTypeFor(ext, live), live, title, imageUrl, startSeconds))
+        return Result.Ok(CastSession.Job(url.trim(), contentTypeFor(ext, live, audio, codec), live, title, imageUrl, startSeconds))
     }
 
     /** Extensão do caminho (sem consulta nem fragmento), em minúsculas; null se não tem (ex.: http://servidor:80/usuario/senha/123). */
@@ -34,7 +36,7 @@ object CastPlan {
     }
 
     /** Sem extensão, canal ao vivo de lista IPTV costuma ser MPEG-TS; vídeo avulso, MP4. */
-    fun contentTypeFor(ext: String?, live: Boolean): String = when (ext) {
+    fun contentTypeFor(ext: String?, live: Boolean, audio: Boolean = false, codec: String = ""): String = when (ext) {
         "m3u8" -> "application/x-mpegURL"
         "mpd" -> "application/dash+xml"
         "ts", "m2ts", "mpegts" -> "video/mp2t"
@@ -50,6 +52,16 @@ object CastPlan {
         "png" -> "image/png"
         "gif" -> "image/gif"
         "webp" -> "image/webp"
-        else -> if (live) "video/mp2t" else "video/mp4"
+        else -> if (audio) audioByCodec(codec) else if (live) "video/mp2t" else "video/mp4"
+    }
+
+    /** Rádio da internet sem extensão: a maioria é MP3; AAC e Ogg se o catálogo disser. */
+    fun audioByCodec(codec: String): String {
+        val c = codec.lowercase()
+        return when {
+            "aac" in c -> "audio/aac"
+            "ogg" in c || "vorbis" in c || "opus" in c -> "audio/ogg"
+            else -> "audio/mpeg"
+        }
     }
 }

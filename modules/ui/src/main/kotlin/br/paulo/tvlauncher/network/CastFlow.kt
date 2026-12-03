@@ -1,0 +1,60 @@
+package br.paulo.tvlauncher.network
+
+import android.app.Activity
+import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.cast.CastDevice
+import br.paulo.tvlauncher.cast.CastSession
+import br.paulo.tvlauncher.resources.R
+
+/**
+ * O caminho do botão "Transmitir para a TV", igual em toda tela (player, rádio, depois fotos): procura, escolhe, envia,
+ * avisa e devolve o som/imagem a esta TV se falhar ou parar.
+ * Porquê: o roteiro (achar aparelho, lista, avisos, voltar a tocar aqui) já estava no player; copiá-lo em cada tela
+ * deixaria um texto ou um "voltar a tocar" esquecido em alguma.
+ * Para quê: cada tela só diz o que transmitir ([CastSession.Job]), como avisar e como pausar/retomar o que toca aqui.
+ * Como: usa [CastToTv] (conexão e pinos) e a lista padrão [Estilo.lista]; as chamadas de volta rodam na thread da tela.
+ * Liga com: PlayerOptions (canal ao vivo), RadioActivity (rádio), [br.paulo.tvlauncher.cast.CastPlan] (quem monta o Job).
+ */
+object CastFlow {
+    /**
+     * [aviso] mostra um texto curto na tela de quem chamou; [pausarAqui] silencia o que toca nesta TV ao começar a enviar;
+     * [voltarAqui] retoma aqui quando a transmissão falha ou o dono manda parar.
+     */
+    fun parar(act: Activity, aviso: (String) -> Unit, voltarAqui: () -> Unit) {
+        CastToTv.parar(); voltarAqui(); aviso(act.getString(R.string.cast_parou))
+    }
+
+    fun transmitir(act: Activity, job: CastSession.Job, aviso: (String) -> Unit, pausarAqui: () -> Unit, voltarAqui: () -> Unit) {
+        aviso(act.getString(R.string.cast_buscando))
+        CastToTv.procurar(act) { aparelhos ->
+            act.runOnUiThread {
+                if (act.isFinishing || act.isDestroyed) return@runOnUiThread
+                if (aparelhos.isEmpty()) { aviso(act.getString(R.string.cast_nenhuma)); return@runOnUiThread }
+                Estilo.lista(act, act.getString(R.string.cast_escolha), aparelhos.map { it.name }) { i ->
+                    enviar(act, aparelhos[i], job, aviso, pausarAqui, voltarAqui)
+                }
+            }
+        }
+    }
+
+    private fun enviar(act: Activity, d: CastDevice, job: CastSession.Job, aviso: (String) -> Unit, pausarAqui: () -> Unit, voltarAqui: () -> Unit) {
+        aviso(act.getString(R.string.cast_enviando, d.name))
+        pausarAqui()
+        var tocou = false
+        CastToTv.enviar(act, d, job) { st, identidadeMudou ->
+            act.runOnUiThread {
+                if (act.isFinishing || act.isDestroyed) return@runOnUiThread
+                when {
+                    st is CastSession.State.Playing && !tocou -> { tocou = true; aviso(act.getString(R.string.cast_tocando, d.name)) }
+                    // Acabou do lado de lá (terminou, alguém fechou na outra TV ou outro app tomou o aparelho): volta a tocar aqui.
+                    // O "Parar" do menu não passa por aqui (CastToTv.parar esquece a transmissão antes).
+                    st == CastSession.State.Ended || st == CastSession.State.Finished -> { voltarAqui(); aviso(act.getString(R.string.cast_parou)) }
+                    st is CastSession.State.Failed -> {
+                        voltarAqui()
+                        aviso(act.getString(if (identidadeMudou) R.string.cast_identidade else R.string.cast_falhou, d.name))
+                    }
+                }
+            }
+        }
+    }
+}
