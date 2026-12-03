@@ -283,6 +283,7 @@
     <string name="at_timer">Ajastin</string>
     <string name="at_despertador">Herätys</string>
     <string name="vod_vazio_texto">Elokuvat ja sarjat tulevat TV-listaltasi. Lisää sellainen kohdassa Asetukset, Tili.</string>
+    <string name="vod_vazio_texto_play">Tässä versiossa täällä ei ole mitään näytettävää.</string>
     <string name="vod_adicionar_lista">Lisää lista</string>
     <string name="uso_recomendado">Suositellut</string>
     <string name="aut_nenhuma_acao">ei toimintoa</string>

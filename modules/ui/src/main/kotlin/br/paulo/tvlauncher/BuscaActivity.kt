@@ -173,7 +173,7 @@ class BuscaActivity : Activity() {
     private fun radiosFavoritas(): List<Radios.Radio> = runCatching { Radios.favoritas(this) }.getOrDefault(emptyList())
 
     /** Os assuntos da Ajuda: (índice, "título resumo"), para achar "como pareio o controle" pelo resumo também. */
-    private fun topicosAjuda(): List<Pair<Int, String>> = Manual.TOPICOS.mapIndexed { i, id ->
+    private fun topicosAjuda(): List<Pair<Int, String>> = Manual.topicos(BuildConfig.PLAY).mapIndexed { i, id ->
         i to AjudaActivity.texto(this, id, Manual.Parte.TITULO)
     }
 

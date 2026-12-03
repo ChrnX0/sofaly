@@ -3,6 +3,7 @@
     <!-- Settings screen (ConfigLauncherActivity) and the texts it shows from ContaIptv, Confirmacoes, Debloat and VirarDono. -->
     <string name="cl_aba_conta">ТБ і фільми</string>
     <string name="cl_aba_conta_det">Обліковий запис IPTV, сервіси фільмів і серіалів, аудіо й субтитри</string>
+    <string name="cl_aba_conta_det_play">Сервіси фільмів і серіалів, аудіо й субтитри</string>
     <string name="cl_aba_parental">Батьківський контроль</string>
     <string name="cl_aba_energia">Екран і живлення</string>
     <string name="cl_aba_energia_det">Заставка й автоматичне вимкнення</string>

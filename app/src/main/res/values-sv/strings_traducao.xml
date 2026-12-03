@@ -283,6 +283,7 @@
     <string name="at_timer">Timer</string>
     <string name="at_despertador">Larm</string>
     <string name="vod_vazio_texto">Filmer och serier kommer från din tv-lista. Lägg till en i Inställningar, Konto.</string>
+    <string name="vod_vazio_texto_play">Det finns inget att visa här i den här versionen.</string>
     <string name="vod_adicionar_lista">Lägg till en lista</string>
     <string name="uso_recomendado">Rekommenderade</string>
     <string name="aut_nenhuma_acao">ingen åtgärd</string>

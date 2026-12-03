@@ -283,6 +283,7 @@
     <string name="at_timer">Időzítő</string>
     <string name="at_despertador">Ébresztő</string>
     <string name="vod_vazio_texto">A filmek és sorozatok a TV-listájából származnak. Adjon hozzá egyet a Beállítások, Fiók menüben.</string>
+    <string name="vod_vazio_texto_play">Ebben a verzióban itt nincs mit megjeleníteni.</string>
     <string name="vod_adicionar_lista">Lista hozzáadása</string>
     <string name="uso_recomendado">Ajánlott</string>
     <string name="aut_nenhuma_acao">nincs művelet</string>

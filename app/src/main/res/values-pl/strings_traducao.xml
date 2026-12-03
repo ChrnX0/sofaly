@@ -297,6 +297,7 @@
         <item quantity="other">%d przerwy</item>
     </plurals>
     <string name="vod_vazio_texto">Filmy i seriale pochodzą z Twojej listy TV. Dodaj ją w Ustawieniach, Konto.</string>
+    <string name="vod_vazio_texto_play">W tej wersji nie ma tu nic do pokazania.</string>
     <string name="vod_adicionar_lista">Dodaj listę</string>
     <string name="uso_recomendado">Zalecane</string>
     <string name="aut_nenhuma_acao">brak akcji</string>

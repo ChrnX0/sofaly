@@ -283,6 +283,7 @@
     <string name="at_timer">ตัวจับเวลา</string>
     <string name="at_despertador">นาฬิกาปลุก</string>
     <string name="vod_vazio_texto">ภาพยนตร์และซีรีส์มาจากรายการทีวีของคุณ เพิ่มได้ใน การตั้งค่า, บัญชี</string>
+    <string name="vod_vazio_texto_play">เวอร์ชันนี้ไม่มีอะไรให้แสดงที่นี่</string>
     <string name="vod_adicionar_lista">เพิ่มรายการ</string>
     <string name="uso_recomendado">แนะนำ</string>
     <string name="aut_nenhuma_acao">ไม่มีการทำงาน</string>
