@@ -2368,6 +2368,14 @@ traduzirPainelCom({T:{
 "Nenhum vídeo ainda.":"Δεν υπάρχουν βίντεο ακόμα.",
 "esse vídeo não existe":"αυτό το βίντεο δεν υπάρχει",
 "Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"Στην τηλεόραση, το «Όταν η TV μένει στην αρχική οθόνη» είναι ρυθμισμένο σε «Η αρχική σκουραίνει», που δεν δείχνει φωτογραφίες ή βίντεο. Για να τα δείτε, αλλάξτε το σε «Προφύλαξη οθόνης» στις Ρυθμίσεις › Οθόνη και ενέργεια.",
+"transmitir":"μετάδοση",
+"parar transmissão":"διακοπή μετάδοσης",
+"Procurando TVs…":"Αναζήτηση τηλεοράσεων…",
+"Nenhuma TV encontrada.":"Δεν βρέθηκε τηλεόραση.",
+"Escolha a TV.":"Επιλέξτε την τηλεόραση.",
+"Transmissão parada.":"Η μετάδοση σταμάτησε.",
+"Transmitir para outra TV":"Μετάδοση σε άλλη τηλεόραση",
+"nada está tocando para transmitir":"δεν παίζει τίποτα για μετάδοση",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Απεγκατάσταση $1 εφαρμογών;"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Απόκρυψη $1 εφαρμογών;"],
@@ -2618,4 +2626,5 @@ traduzirPainelCom({T:{
 ["^(.+) aberto na TV\\.$","Το $1 άνοιξε στην τηλεόραση."],
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","Το $1 $2 εγκαταστάθηκε."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","Το $1 θα τρέχει ως launcher και θα διαβάζει τα δεδομένα του."],
+["^Enviando\\ para\\ (.+?)…$","Αποστολή σε $1…"],
 ]});

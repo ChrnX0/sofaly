@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Como esta TV vai ser usada (degrau 2, 16/11/2026): UsoTv, BoasVindasActivity, Configurações > Sistema. -->
 <resources>
-    <string name="uso_titulo">Πώς χρησιμοποιείται αυτή η τηλεόραση</string>
+    <string name="uso_titulo">Μενού ρυθμίσεων</string>
     <string name="uso_det">Το Βασικό κρύβει τα Σπίτι και αυτοματισμοί, Απομακρυσμένη πρόσβαση και Για προχωρημένους. Τίποτα δεν απενεργοποιείται.</string>
     <string name="uso_simples">Βασικό</string>
     <string name="uso_completo">Πλήρες</string>

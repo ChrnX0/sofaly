@@ -75,8 +75,7 @@ class BoasVindasActivity : Activity() {
         raiz.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.pp_det)),
             LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(4) })
         val lista = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPaddingRelative(dp(8), dp(8), dp(8), dp(8)); clipChildren = false; clipToPadding = false }
-        raiz.addView(ScrollView(this).apply { isVerticalScrollBarEnabled = false; clipChildren = false; isFocusable = false; addView(lista) },
-            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f).apply { topMargin = dp(16) })
+        raiz.addView(rolagem(lista), LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f).apply { topMargin = dp(16) })
         fun opcao(r: PrimeiraPergunta.Resposta, titulo: Int, det: Int, recomendada: Boolean = false) = lista.addView(linha(
             getString(titulo) + (if (recomendada) "  ·  " + getString(R.string.uso_recomendado) else ""), getString(det)) {
             UsoTv.escolher(this, r.uso)
@@ -120,7 +119,7 @@ class BoasVindasActivity : Activity() {
         raiz.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.bv_texto, Recursos.resumo(this@BoasVindasActivity))),
             LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(4) })
         val lista = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPaddingRelative(dp(8), dp(8), dp(8), dp(8)); clipChildren = false; clipToPadding = false }
-        raiz.addView(ScrollView(this).apply { isVerticalScrollBarEnabled = false; clipChildren = false; isFocusable = false; addView(lista) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f).apply { topMargin = dp(16) })
+        raiz.addView(rolagem(lista), LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f).apply { topMargin = dp(16) })
 
         val faltam = Recursos.perigosasFaltando(this)
         // Rede de Sofys (27/11/2026): ao começar, a pergunta "Vamos ajudar outras casas?" uma vez só (opt-in).
@@ -187,6 +186,17 @@ class BoasVindasActivity : Activity() {
     }
 
     // ---------------------------------------------------------------- peças (mesmo estilo das Configurações)
+
+    /**
+     * A lista que rola embaixo do título. As 6 respostas não cabem em 540 dp (Revisão 03/12/2026: "TV do gamer" saía
+     * cortada seca na borda de baixo): a borda esmaece quando há mais a ver (o mesmo de [Estilo.telaLista]) e, com o
+     * esmaecer, o ScrollView rola a linha com foco até ela ficar inteira acima do degradê.
+     */
+    private fun rolagem(lista: LinearLayout) = ScrollView(this).apply {
+        isVerticalScrollBarEnabled = false; clipChildren = false; isFocusable = false
+        isVerticalFadingEdgeEnabled = true; setFadingEdgeLength(dp(48))
+        addView(lista)
+    }
 
     // A linha de opção do sistema de design (título + explicação, foco padrão), a mesma das Configurações.
     private fun linha(titulo: String, detalhe: String, aoClicar: () -> Unit) = Estilo.linhaOpcao(this, titulo, detalhe).apply {

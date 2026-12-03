@@ -20,7 +20,7 @@ object BarraIlha {
     @Volatile var agora: org.json.JSONArray? = null
 
     /** Em ordem de importância: o primeiro presente abre a fila. */
-    enum class Tipo { SEM_INTERNET, CAMPAINHA, SERVICO_FORA, TIMER, ALARME, LEMBRETE, TOCANDO, SOFY, RECADO, LEMBRETE_CASA, AGENDA, ANIVERSARIO, JOGO, VENCIMENTO, CONTAGEM, CEU, SOL }
+    enum class Tipo { SEM_INTERNET, CAMPAINHA, SERVICO_FORA, TIMER, ALARME, LEMBRETE, TOCANDO, SOFY, RECADO, LEMBRETE_CASA, AGENDA, ANIVERSARIO, JOGO, VENCIMENTO, CONTAGEM, CEU, SOL, AMANHA }
 
     data class Evento(val tipo: Tipo, val texto: String, val tocando: Boolean = false) {
         /** Pede atenção (texto em âmbar e ponto âmbar/vermelho). */
@@ -60,6 +60,8 @@ object BarraIlha {
         val sofy: String? = null,
         /** Recado não lido do mural da família (Brainstorm item 10, 26/11/2026): fica até alguém marcar como lido. */
         val recado: String? = null,
+        /** Previsão de amanhã, à noite ([br.paulo.tvlauncher.weather.TomorrowLine]): a última da fila, só quando cabe. */
+        val amanha: String? = null,
     )
 
     /** O despertador vai para a pílula nas últimas 12 h (antes disso, só na barra aberta). */
@@ -86,7 +88,7 @@ object BarraIlha {
         Tipo.SEM_INTERNET, Tipo.CAMPAINHA, Tipo.SERVICO_FORA -> null
         Tipo.TIMER -> "timer"; Tipo.ALARME -> "despertador"; Tipo.LEMBRETE -> "tv"; Tipo.TOCANDO -> "tocando"
         Tipo.SOFY -> "ia"; Tipo.RECADO -> "recado"; Tipo.LEMBRETE_CASA -> "casa"; Tipo.AGENDA, Tipo.CONTAGEM -> "calendario"
-        Tipo.ANIVERSARIO -> "estrela"; Tipo.JOGO -> "esporte"; Tipo.VENCIMENTO -> "chave"; Tipo.CEU -> "lua"; Tipo.SOL -> "sol"
+        Tipo.ANIVERSARIO -> "estrela"; Tipo.JOGO -> "esporte"; Tipo.VENCIMENTO -> "chave"; Tipo.CEU -> "lua"; Tipo.SOL -> "sol"; Tipo.AMANHA -> "clima"
     }
 
     /** "Título · detalhe" do evento em duas partes (título em negrito na pílula do canto); sem "·", tudo é título. */
@@ -121,6 +123,7 @@ object BarraIlha {
         add(Tipo.JOGO, e.jogo)
         add(Tipo.VENCIMENTO, e.vencimento)
         add(Tipo.CONTAGEM, e.contagem)
+        add(Tipo.AMANHA, e.amanha)
         return l
     }
 

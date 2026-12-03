@@ -50,6 +50,8 @@ import br.paulo.tvlauncher.privilege.VirarDono
 
 internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
     // Degrau 2 (UsoTv): Simples / Completo / Para quem cuida. OK troca; as abas técnicas aparecem ou somem na hora.
+    // Título "Menu das Configurações" (Revisão 03/12/2026): só muda este menu; ao lado de "Para quem é esta TV?" (as
+    // receitas, que mudam a tela e as funções) as duas linhas pareciam a mesma escolha.
     lateinit var linhaUso: LinhaCfg
     linhaUso = linha(getString(R.string.uso_titulo), getString(R.string.uso_det), valor = nomeUso(UsoTv.atual(this))) {
         val novo = UsoTv.proximo(UsoTv.atual(this))
@@ -67,7 +69,7 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
             valor = nomeLingua(AppLanguage.current(this))) { escolherLingua() }, lp())
     }
     // Degrau 4: receitas prontas ("Para quem é esta TV?"), com Desfazer (ReceitasTv.kt).
-    c.addView(linha(getString(R.string.rec_titulo), getString(R.string.rec_subtitulo), seta = true) {
+    c.addView(linha(getString(R.string.rec_titulo), getString(R.string.rec_cfg_det), seta = true) {
         startActivity(Intent(this, ReceitasActivity::class.java))
     }, lp())
     // Placar de promessas (elevação 2.1): os 7 pilares com número medido nesta TV, alvo e data.

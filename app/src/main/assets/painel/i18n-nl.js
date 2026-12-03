@@ -2368,6 +2368,14 @@ traduzirPainelCom({T:{
 "Nenhum vídeo ainda.":"Nog geen video's.",
 "esse vídeo não existe":"die video bestaat niet",
 "Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"Op de tv staat “Als de tv op het startscherm blijft” op “Startscherm wordt donkerder”, en dat toont geen foto's of video's. Zet het op “Schermbeveiliging” in Instellingen › Scherm en stroom om ze te zien.",
+"transmitir":"casten",
+"parar transmissão":"casten stoppen",
+"Procurando TVs…":"Tv's zoeken…",
+"Nenhuma TV encontrada.":"Geen tv gevonden.",
+"Escolha a TV.":"Kies de tv.",
+"Transmissão parada.":"Casten gestopt.",
+"Transmitir para outra TV":"Casten naar een andere tv",
+"nada está tocando para transmitir":"er speelt niets om te casten",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 app(s) verwijderen?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 app(s) verbergen?"],
@@ -2618,4 +2626,5 @@ traduzirPainelCom({T:{
 ["^(.+) aberto na TV\\.$","$1 geopend op de tv."],
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","$1 $2 geïnstalleerd."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 draait dan als de launcher en leest diens gegevens."],
+["^Enviando\\ para\\ (.+?)…$","Verzenden naar $1…"],
 ]});

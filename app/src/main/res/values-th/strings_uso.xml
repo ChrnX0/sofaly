@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Como esta TV vai ser usada (degrau 2, 16/11/2026): UsoTv, BoasVindasActivity, Configurações > Sistema. -->
 <resources>
-    <string name="uso_titulo">ทีวีนี้ใช้งานอย่างไร</string>
+    <string name="uso_titulo">เมนูการตั้งค่า</string>
     <string name="uso_det">แบบจำเป็นจะซ่อน บ้านและระบบอัตโนมัติ การเข้าถึงระยะไกล และขั้นสูง ไม่มีอะไรถูกปิด</string>
     <string name="uso_simples">จำเป็น</string>
     <string name="uso_completo">ครบถ้วน</string>

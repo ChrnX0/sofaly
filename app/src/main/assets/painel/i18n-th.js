@@ -2368,6 +2368,14 @@ traduzirPainelCom({T:{
 "Nenhum vídeo ainda.":"ยังไม่มีวิดีโอ",
 "esse vídeo não existe":"ไม่มีวิดีโอนั้น",
 "Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"บนทีวี “เมื่อทีวีค้างอยู่ที่หน้าหลัก” ตั้งเป็น “หน้าหลักค่อยๆ มืดลง” ซึ่งไม่แสดงรูปภาพหรือวิดีโอ หากต้องการดู ให้เปลี่ยนเป็น “โปรแกรมรักษาหน้าจอ” ใน การตั้งค่า › หน้าจอและพลังงาน",
+"transmitir":"แคสต์",
+"parar transmissão":"หยุดแคสต์",
+"Procurando TVs…":"กำลังค้นหาทีวี…",
+"Nenhuma TV encontrada.":"ไม่พบทีวี",
+"Escolha a TV.":"เลือกทีวี",
+"Transmissão parada.":"หยุดแคสต์แล้ว",
+"Transmitir para outra TV":"แคสต์ไปทีวีเครื่องอื่น",
+"nada está tocando para transmitir":"ไม่มีสิ่งที่กำลังเล่นให้แคสต์",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","ถอนการติดตั้งแอป $1 รายการหรือไม่"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","ซ่อนแอป $1 รายการหรือไม่"],
@@ -2618,4 +2626,5 @@ traduzirPainelCom({T:{
 ["^(.+) aberto na TV\\.$","เปิด $1 บนทีวีแล้ว"],
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","ติดตั้ง $1 $2 แล้ว"],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 จะทำงานในฐานะ launcher และอ่านข้อมูลของมัน"],
+["^Enviando\\ para\\ (.+?)…$","กำลังส่งไปยัง $1…"],
 ]});

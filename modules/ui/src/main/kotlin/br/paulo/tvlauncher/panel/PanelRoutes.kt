@@ -229,6 +229,9 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
             if (req.metodo == "POST") corpoJson(req) else null, sessoes.elevada(token), ip)
             ?.let { return json(it.first, it.second) }
     }
+    if (req.caminho.startsWith("/api/cast/")) {   // 03/12/2026: PanelCast.kt (transmitir foto/vídeo do descanso para outra TV)
+        PanelCast.rotear(app, req.metodo, req.caminho.removePrefix("/api/cast/"), req.consulta, ip)?.let { return json(it.first, it.second) }
+    }
     if (req.caminho.startsWith("/api/extras/")) {   // ideias de 10/11/2026: PainelExtras.kt
         if (req.caminho == "/api/extras/video" && req.metodo == "GET")
             return Resposta(200, null, ByteArray(0), fluxo = { PainelExtras.video(app, it) })

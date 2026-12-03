@@ -2368,6 +2368,14 @@ traduzirPainelCom({T:{
 "Nenhum vídeo ainda.":"Ei vielä videoita.",
 "esse vídeo não existe":"sitä videota ei ole",
 "Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"TV:n asetus ”Kun TV jää aloitusnäyttöön” on tilassa ”Aloitusnäyttö tummuu”, joka ei näytä kuvia eikä videoita. Jos haluat nähdä ne, vaihda tilaksi ”Näytönsäästäjä” kohdassa Asetukset › Näyttö ja virta.",
+"transmitir":"lähetä",
+"parar transmissão":"lopeta lähetys",
+"Procurando TVs…":"Etsitään televisioita…",
+"Nenhuma TV encontrada.":"Televisiota ei löytynyt.",
+"Escolha a TV.":"Valitse televisio.",
+"Transmissão parada.":"Lähetys pysäytetty.",
+"Transmitir para outra TV":"Lähetä toiseen televisioon",
+"nada está tocando para transmitir":"mitään lähetettävää ei ole toistossa",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Poistetaanko $1 sovellus(ta)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Piilotetaanko $1 sovellus(ta)?"],
@@ -2618,4 +2626,5 @@ traduzirPainelCom({T:{
 ["^(.+) aberto na TV\\.$","$1 avattu TV:ssä."],
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","$1 $2 asennettu."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 toimii launcherina ja lukee sen tiedot."],
+["^Enviando\\ para\\ (.+?)…$","Lähetetään kohteeseen $1…"],
 ]});

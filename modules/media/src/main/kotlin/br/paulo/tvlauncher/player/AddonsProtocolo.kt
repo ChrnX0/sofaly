@@ -236,6 +236,16 @@ object AddonsProtocolo {
     /** Cabeçalhos que um addon pode pedir: nunca os que mexem com sessão ou destino (Cookie, Host, Authorization...). */
     fun cabecalhoPermitido(nome: String): Boolean = nome.lowercase() in setOf("user-agent", "referer", "origin", "accept-language")
 
+    /**
+     * A legenda de um add-on no idioma da TV (proposta 3, 03/12/2026). Os add-ons usam o código de 3 letras ("por", "pob",
+     * "eng"); [Idioma.normalizar] leva os dois lados ao mesmo código de 2. Mantém a ordem do add-on (ele já põe a melhor
+     * primeiro). Pura.
+     */
+    fun legendasNoIdioma(lista: List<Legenda>, idioma: String): List<Legenda> {
+        val alvo = Idioma.normalizar(idioma) ?: return emptyList()
+        return lista.filter { Idioma.normalizar(it.idioma) == alvo }
+    }
+
     fun lerLegendas(texto: String): List<Legenda> {
         val a = TmdbJson.top(texto, AddonSubtitlesReply.serializer())?.subtitles ?: return emptyList()
         return a.mapNotNull { s ->

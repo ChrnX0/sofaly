@@ -2368,6 +2368,14 @@ traduzirPainelCom({T:{
 "Nenhum vídeo ainda.":"还没有视频。",
 "esse vídeo não existe":"该视频不存在",
 "Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"电视上的“电视停留在主屏幕时”设为“主屏幕慢慢变暗”，这种模式不显示照片和视频。要显示它们，请在 设置 › 屏幕和电源 中改为“屏幕保护程序”。",
+"transmitir":"投屏",
+"parar transmissão":"停止投屏",
+"Procurando TVs…":"正在搜索电视…",
+"Nenhuma TV encontrada.":"未找到电视。",
+"Escolha a TV.":"请选择电视。",
+"Transmissão parada.":"已停止投屏。",
+"Transmitir para outra TV":"投屏到另一台电视",
+"nada está tocando para transmitir":"当前没有可投屏的播放内容",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","卸载 $1 个应用？"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","隐藏 $1 个应用？"],
@@ -2618,4 +2626,5 @@ traduzirPainelCom({T:{
 ["^(.+) aberto na TV\\.$","已在电视上打开 $1。"],
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","已安装 $1 $2。"],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 将以启动器身份运行并读取其数据。"],
+["^Enviando\\ para\\ (.+?)…$","正在发送到 $1…"],
 ]});

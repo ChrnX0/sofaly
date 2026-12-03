@@ -2368,6 +2368,14 @@ traduzirPainelCom({T:{
 "Nenhum vídeo ainda.":"Henüz video yok.",
 "esse vídeo não existe":"bu video yok",
 "Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"TV’de “TV ana ekranda kaldığında” ayarı “Ana ekran kararır” durumunda ve bu mod fotoğraf ya da video göstermez. Görmek için Ayarlar › Ekran ve güç bölümünden “Ekran koruyucu” seçin.",
+"transmitir":"yayınla",
+"parar transmissão":"yayını durdur",
+"Procurando TVs…":"TV'ler aranıyor…",
+"Nenhuma TV encontrada.":"TV bulunamadı.",
+"Escolha a TV.":"TV'yi seçin.",
+"Transmissão parada.":"Yayın durduruldu.",
+"Transmitir para outra TV":"Başka bir TV'ye yayınla",
+"nada está tocando para transmitir":"yayınlanacak bir şey oynatılmıyor",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 uygulama kaldırılsın mı?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 uygulama gizlensin mi?"],
@@ -2618,4 +2626,5 @@ traduzirPainelCom({T:{
 ["^(.+) aberto na TV\\.$","$1 TV'de açıldı."],
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","$1 $2 yüklendi."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1, launcher olarak çalışacak ve onun verilerini okuyacak."],
+["^Enviando\\ para\\ (.+?)…$","$1 cihazına gönderiliyor…"],
 ]});

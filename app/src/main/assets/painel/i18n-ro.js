@@ -2368,6 +2368,14 @@ traduzirPainelCom({T:{
 "Nenhum vídeo ainda.":"Niciun videoclip încă.",
 "esse vídeo não existe":"acel videoclip nu există",
 "Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"Pe TV, „Când TV-ul rămâne pe ecranul principal” este setat la „Ecranul principal se întunecă”, care nu arată fotografii sau videoclipuri. Ca să le vedeți, schimbați la „Protecție de ecran” în Setări › Ecran și energie.",
+"transmitir":"transmite",
+"parar transmissão":"oprește transmisia",
+"Procurando TVs…":"Se caută televizoare…",
+"Nenhuma TV encontrada.":"Niciun televizor găsit.",
+"Escolha a TV.":"Alege televizorul.",
+"Transmissão parada.":"Transmisie oprită.",
+"Transmitir para outra TV":"Transmite pe alt televizor",
+"nada está tocando para transmitir":"nu se redă nimic de transmis",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Dezinstalați $1 aplicație(i)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Ascundeți $1 aplicație(i)?"],
@@ -2618,4 +2626,5 @@ traduzirPainelCom({T:{
 ["^(.+) aberto na TV\\.$","$1 deschis pe TV."],
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","$1 $2 instalat."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 va rula ca launcher și îi va citi datele."],
+["^Enviando\\ para\\ (.+?)…$","Se trimite către $1…"],
 ]});

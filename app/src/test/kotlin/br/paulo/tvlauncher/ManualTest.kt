@@ -70,6 +70,40 @@ class ManualTest {
         }
     }
 
+    /**
+     * Versão da Play (achado da Revisão, 03/12/2026, versão 484649): a ajuda prometia "o launcher confere sozinho e instala"
+     * e "instalar .apks", que a Play não tem (sem REQUEST_INSTALL_PACKAGES; PlayPolicy.INSTALL_APK). Lá o texto é a
+     * variante "_play"; no APK do site, o de sempre.
+     */
+    @Test fun naPlayOTextoNaoPrometeAutoatualizacaoNemApk() {
+        assertEquals("aj_sistema_texto_play", Manual.recurso("sistema", Manual.Parte.TEXTO, play = true))
+        assertEquals("aj_sistema_texto", Manual.recurso("sistema", Manual.Parte.TEXTO, play = false))
+        assertEquals("aj_sistema_titulo", Manual.recurso("sistema", Manual.Parte.TITULO, play = true))
+        assertEquals("aj_tv_texto", Manual.recurso("tv", Manual.Parte.TEXTO, play = true))
+        // Todas as línguas do app (menos o klingon) têm a variante; senão a Play mostraria o inglês.
+        val res = arquivo("res/values/strings_ajuda.xml").absoluteFile.parentFile!!.parentFile!!
+        val pastas = res.listFiles { d -> d.isDirectory && d.name.startsWith("values") && d.name != "values-b+tlh" &&
+            File(d, "strings_ajuda.xml").isFile }!!.map { it.name }
+        assertTrue(pastas.size >= 28)
+        for (pasta in pastas) {
+            val s = strings(pasta)
+            for (id in Manual.PLAY_TEXT) {
+                val base = s[Manual.recurso(id, Manual.Parte.TEXTO)]
+                val play = s[Manual.recurso(id, Manual.Parte.TEXTO, play = true)]
+                assertTrue("$pasta: falta a variante da Play de $id", play?.isNotBlank() == true)
+                assertTrue("$pasta: variante de $id igual ao texto do site", play != base)
+                assertFalse("$pasta: $id na Play fala em .apk", play!!.contains("apk", ignoreCase = true))
+                assertTrue("$pasta: $id na Play não cita a Google Play", play.contains("Google Play"))
+            }
+        }
+        val pt = strings("values-pt")[Manual.recurso("sistema", Manual.Parte.TEXTO, play = true)]!!
+        assertFalse(pt.contains("confere sozinho"))
+        // A loja curada baixa APK do GitHub e instala por PainelApps.instalar, que a Play recusa: não entra na ajuda de lá.
+        assertFalse(strings("values-pt")[Manual.recurso("celular", Manual.Parte.TEXTO, play = true)]!!.contains("loja curada"))
+        assertFalse(strings("values")[Manual.recurso("celular", Manual.Parte.TEXTO, play = true)]!!.contains("curated store"))
+        assertTrue(CodeSource.file("AjudaActivity.kt").readText().contains("Manual.recurso(id, parte, BuildConfig.PLAY)"))
+    }
+
     @Test fun vizinhoDaAVolta() {
         val n = Manual.TOPICOS.size
         assertEquals(1, Manual.vizinho(0, 1))

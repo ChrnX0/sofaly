@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Como esta TV vai ser usada (degrau 2, 16/11/2026): UsoTv, BoasVindasActivity, Configurações > Sistema. -->
 <resources>
-    <string name="uso_titulo">Cum se folosește acest TV</string>
+    <string name="uso_titulo">Meniul Setări</string>
     <string name="uso_det">Esențial ascunde Casă și automatizări, Acces la distanță și Avansat. Nimic nu se dezactivează.</string>
     <string name="uso_simples">Esențial</string>
     <string name="uso_completo">Complet</string>
