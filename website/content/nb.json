@@ -281,14 +281,14 @@
   },
   "features": {
     "cross": [
-      "Radene",
-      "Fortsett, Se, Lytt, Spill og Apper, hver i sin egen rad, den ene under den andre. Alt synlig, med stor tekst.",
+      "Én stripe med apper",
+      "Appene dine i én stripe, med kategorien rett over (Verktøy, Se, Lytt, Spill og Apper). ◀ ▶ velger app, ▲ ▼ bytter kategori. Resten av skjermen er fri for bakgrunnen din, med stor tekst.",
       "Det er startskjermen: den kommer fram når du trykker på HOME."
     ],
     "continue": [
       "Fortsett",
       "Ett sted for å komme tilbake til det du holdt på med: episoden, stasjonen, podkasten eller den siste appen.",
-      "En rad på startskjermen."
+      "Av som standard: slå det på under Verktøy › Finjustering."
     ],
     "topbar": [
       "Topplinje",

@@ -281,14 +281,14 @@
   },
   "features": {
     "cross": [
-      "Die Reihen",
-      "Weiter, Ansehen, Hören, Spielen und Apps, jedes in seiner eigenen Reihe, eine unter der anderen. Alles im Blick, in großer Schrift.",
+      "Eine Leiste für Apps",
+      "Ihre Apps in einer einzigen Leiste, mit der Kategorie direkt darüber (Werkzeuge, Ansehen, Hören, Spielen und Apps). ◀ ▶ wählen die App, ▲ ▼ wechseln die Kategorie. Der Rest des Bildschirms bleibt frei für Ihren Hintergrund, in großer Schrift.",
       "Das ist der Startbildschirm: Er erscheint, wenn Sie HOME drücken."
     ],
     "continue": [
       "Weiter",
       "Ein Ort, um zurückzukehren: die Folge, der Sender, der Podcast oder die letzte App.",
-      "Eine Reihe auf dem Startbildschirm."
+      "Standardmäßig aus: einschalten unter Werkzeuge › Feinabstimmung."
     ],
     "topbar": [
       "Obere Leiste",

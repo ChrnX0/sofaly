@@ -281,14 +281,14 @@
   },
   "features": {
     "cross": [
-      "Řady",
-      "Pokračovat, Sledovat, Poslouchat, Hrát a Aplikace, každá ve své řadě, jedna pod druhou. Vše na očích, velkým písmem.",
+      "Jeden pruh aplikací",
+      "Vaše aplikace v jednom pruhu, kategorie hned nad ním (Nástroje, Sledovat, Poslouchat, Hrát a Aplikace). ◀ ▶ vybírají aplikaci, ▲ ▼ mění kategorii. Zbytek obrazovky zůstává volný pro vaše pozadí, s velkým písmem.",
       "Je to domovská obrazovka: objeví se po stisknutí HOME."
     ],
     "continue": [
       "Pokračovat",
       "Jedno místo, kde se vrátíte k tomu, co jste dělali: epizoda, stanice, podcast nebo poslední aplikace.",
-      "Jedna z řad na domovské obrazovce."
+      "Ve výchozím stavu vypnuto: zapněte v Nástroje › Jemné ladění."
     ],
     "topbar": [
       "Horní lišta",
