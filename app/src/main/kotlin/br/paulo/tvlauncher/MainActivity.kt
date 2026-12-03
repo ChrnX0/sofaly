@@ -964,7 +964,7 @@ class MainActivity : Activity() {
     @Volatile internal var ilhaSofy: br.paulo.tvlauncher.observer.SofyTv.IslandLine? = null
     /** Recado não lido do mural para a Ilha (Brainstorm item 10). */
     @Volatile internal var ilhaRecado: String? = null
-    /** Retrospectiva da semana ou "Sua TV no ano" para a Ilha (SleepingIsland.resumo, lido em [lerFontesIlha]). */
+    /** Retrospectiva da semana para a Ilha (SleepingIsland.resumo, lido em [lerFontesIlha]; o ano só no descanso). */
     @Volatile internal var ilhaResumo: String? = null
     @Volatile internal var ilhaSofyManha: br.paulo.tvlauncher.observer.SofyTv.IslandLine? = null
     @Volatile internal var ilhaIndicadores: Set<BarraIlha.Indicador> = emptySet()

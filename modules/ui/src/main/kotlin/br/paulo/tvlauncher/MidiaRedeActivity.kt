@@ -368,6 +368,17 @@ class MidiaRedeActivity : Activity() {
         desenhar(getString(if (usando) R.string.rede_fotos_paradas else R.string.rede_fotos_usando))
     }
 
+    /**
+     * O OK na linha "Usar estas fotos" de uma pasta aberta, sem passar pela rede: o teste de comportamento da pergunta
+     * da home que escurece (IdleRecapPhotosTest, no :app; por isso não é internal) entra por aqui com uma pasta qualquer.
+     */
+    @androidx.annotation.VisibleForTesting(otherwise = androidx.annotation.VisibleForTesting.PRIVATE)
+    fun okEmFotos(origem: FotosRede.Origem, quantas: Int) {
+        val f = FotosNoProtetor(origem, quantas)
+        pilha += Nivel(origem.nome, null, listOf(linhaFotos(f)), 0)
+        alternarFotos(0, f)
+    }
+
     /** As fotos foram escolhidas com a home em "vai escurecendo": trocar para o descanso de tela ou manter (e dizer onde aparecem). */
     private fun perguntarModoDasFotos() {
         val modo = getString(R.string.sh_modo); val escurecer = getString(R.string.sh_modo_escurecer); val descanso = getString(R.string.sh_modo_descanso)

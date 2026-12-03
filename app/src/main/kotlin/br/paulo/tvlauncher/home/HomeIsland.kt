@@ -646,7 +646,7 @@ private const val ASA_DESLIZE = 80
 /** Vidro da pílula do canto: o grafite translúcido da pílula das Fileiras. */
 private const val ILHA_VIDRO = 0x8C282828.toInt()
 
-/** Fora da thread da tela: o que a Ilha lê de banco/agenda/sistema. Modo visita fecha a agenda (como no "Bom dia"). */
+/** Fora da thread da tela: o que a Ilha lê de banco/agenda/sistema. Modo visita fecha a agenda (como no "Bom dia") e o resumo de uso. */
 internal fun MainActivity.lerFontesIlha() {
     val agora = System.currentTimeMillis()
     val hm = android.text.format.DateFormat.getTimeFormat(this)
@@ -673,8 +673,8 @@ internal fun MainActivity.lerFontesIlha() {
         br.paulo.tvlauncher.family.Mural.linhaIlha(br.paulo.tvlauncher.family.Mural.visiveis(this),
             { getString(R.string.mur_ilha_um, it) }, { n, u -> getString(R.string.mur_ilha_varios, n, u) })
     }.getOrNull()
-    // Retrospectiva da semana / "Sua TV no ano" (caça 03/12/2026): a mesma linha do descanso; o do ano consulta o uso
-    // (no máximo uma vez por dia, guardado), por isso aqui, fora da thread da tela.
+    // Retrospectiva da semana (caça 03/12/2026): a mesma linha do descanso, fora da thread da tela. "Sua TV no ano" fica
+    // só no descanso (idle), não na HOME ativa; no modo visita, nada (SleepingIsland.resumo).
     ilhaResumo = runCatching { br.paulo.tvlauncher.screensaver.SleepingIsland.resumo(this, agora) }.getOrNull()
     val ind = HashSet<BarraIlha.Indicador>()
     if (runCatching { Gravacoes.resumoParaHome(this) }.getOrNull() != null) ind += BarraIlha.Indicador.GRAVANDO   // grava no ":player"
