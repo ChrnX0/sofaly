@@ -9,7 +9,7 @@
     <string name="energy_watts">TV 소비 전력</string>
     <string name="energy_watts_det">TV와 Chromecast의 와트 수(라벨이나 전력 측정 플러그에서 확인). 주간 요약이 시간을 kWh로 바꿉니다.</string>
     <string name="energy_price">전기 요금</string>
-    <string name="energy_price_det">kWh당 요금을 최소 화폐 단위로(전기 요금 고지서에서, 예: 150). 주간 요약에 비용을 더합니다.</string>
+    <string name="energy_price_det">kWh당 요금에 100을 곱한 값(전기 요금 고지서에서, 예: 150원이면 15000). 주간 요약에 비용을 더합니다.</string>
     <string name="energy_not_set">설정 안 됨</string>
     <string name="energy_range">0부터 %1$d까지 숫자를 입력하세요(0은 지움).</string>
 </resources>
