@@ -8,4 +8,7 @@
     <string name="live_via_youtube">Live oficial pe YouTube</string>
     <string name="live_via_direct">Semnal oficial</string>
     <string name="live_via_youtube_app">Opens in the YouTube app</string>
+    <string name="live_country">Țară</string>
+    <string name="live_country_all">Toate țările</string>
+    <string name="live_country_intl">Internațional</string>
 </resources>

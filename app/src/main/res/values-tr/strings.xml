@@ -344,7 +344,6 @@
     <string name="diag_erro">Launcher hatası</string>
     <string name="diag_apagar">Kayıtlı hataları sil</string>
     <string name="diag_apagar_det">Yukarıdaki listeyi temizler (başka bir şeye dokunmaz)</string>
-    <string name="diag_rodape">%1$s · oklar kaydırır · GERİ döner</string>
     <string name="diag_app_ok">Son 7 günde çökme, donma veya anormal çıkış yok.\n\nUygulama açılıyor ama hiçbir şey yüklemiyorsa sorun genellikle ağdadır: önceki ekrandaki Ağ bölümüne bakın.</string>
     <string name="atu_nunca">henüz denetlenmedi</string>
     <string name="atu_android9">Android 9 veya üstü gerekir</string>

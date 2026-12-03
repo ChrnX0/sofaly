@@ -344,7 +344,6 @@
     <string name="diag_erro">ランチャーのエラー</string>
     <string name="diag_apagar">記録されたエラーを削除</string>
     <string name="diag_apagar_det">上のリストを消去します（他には何も触れません）</string>
-    <string name="diag_rodape">%1$s · 矢印でスクロール · 戻るで戻る</string>
     <string name="diag_app_ok">過去 7 日間にクラッシュ、フリーズ、異常終了はありません。\n\nアプリが開いても何も読み込まない場合、原因はたいていネットワークです。前の画面の「ネットワーク」を確認してください。</string>
     <string name="atu_nunca">まだ確認していません</string>
     <string name="atu_android9">Android 9 以降が必要です</string>

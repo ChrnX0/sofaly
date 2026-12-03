@@ -485,6 +485,11 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
                 (c.etiqueta.background as GradientDrawable).setColor(if (pct == 100) corConcluida else VIDRO)
             }
             c.estrela.visibility = if (f.chave in interesses) View.VISIBLE else View.GONE
+            // Leitor de tela (03/12/2026, Sala): o nome some quando o pôster chega, e a célula era lida vazia. O card inteiro
+            // diz o nome, o selo LEG e a etiqueta visível ("Assistido").
+            v.contentDescription = listOfNotNull(c.nome.text,
+                if (c.selo.visibility == View.VISIBLE) getString(R.string.idioma_legendado) else null,
+                if (c.etiqueta.visibility == View.VISIBLE) c.etiqueta.text else null).joinToString(", ")
             (c.capa as? CapaCartao)?.semente = Idioma.semMarca(f.nome)   // capa gerada quando não há pôster (ideia 8)
             PlayerLogos.carregar(this@FilmesActivity, f.capa, c.capa, lado = 360)
             // Nome do pôster para o leitor de tela: título, legendado e etiqueta. O nome escrito some quando o pôster
