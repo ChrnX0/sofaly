@@ -248,4 +248,9 @@
     <string name="cl_vd_sem_resposta">không phản hồi</string>
     <string name="cl_vd_pronto">xong: launcher hiện là device owner</string>
     <string name="cl_vd_google_voltando">" (Google vẫn đang khôi phục; tự sửa sẽ xong trong vòng 10 phút)"</string>
+    <string name="cl_sono_titulo">Âm thanh để ngủ</string>
+    <string name="cl_sono_det">Phát trong lúc hẹn giờ ngủ chạy, cho đến khi TV tắt</string>
+    <string name="cl_sono_branco">Tiếng ồn trắng</string>
+    <string name="cl_sono_rosa">Tiếng ồn hồng</string>
+    <string name="cl_sono_marrom">Tiếng ồn nâu</string>
 </resources>

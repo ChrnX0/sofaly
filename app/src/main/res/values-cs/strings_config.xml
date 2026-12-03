@@ -248,4 +248,9 @@
     <string name="cl_vd_sem_resposta">bez odpovědi</string>
     <string name="cl_vd_pronto">hotovo: launcher je nyní vlastníkem zařízení</string>
     <string name="cl_vd_google_voltando">" (Google se ještě vrací; samooprava skončí do 10 min)"</string>
+    <string name="cl_sono_titulo">Zvuk na spaní</string>
+    <string name="cl_sono_det">Hraje během časovače spánku, dokud se televize nevypne</string>
+    <string name="cl_sono_branco">Bílý šum</string>
+    <string name="cl_sono_rosa">Růžový šum</string>
+    <string name="cl_sono_marrom">Hnědý šum</string>
 </resources>

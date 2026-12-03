@@ -248,4 +248,9 @@
     <string name="cl_vd_sem_resposta">brak odpowiedzi</string>
     <string name="cl_vd_pronto">gotowe: launcher jest teraz właścicielem urządzenia</string>
     <string name="cl_vd_google_voltando">" (Google jeszcze wraca; samonaprawa kończy się w ciągu 10 min)"</string>
+    <string name="cl_sono_titulo">Dźwięk do spania</string>
+    <string name="cl_sono_det">Gra, gdy działa wyłącznik czasowy, aż telewizor się wyłączy</string>
+    <string name="cl_sono_branco">Biały szum</string>
+    <string name="cl_sono_rosa">Różowy szum</string>
+    <string name="cl_sono_marrom">Brązowy szum</string>
 </resources>

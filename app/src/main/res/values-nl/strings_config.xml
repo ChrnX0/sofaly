@@ -248,4 +248,9 @@
     <string name="cl_vd_sem_resposta">geen antwoord</string>
     <string name="cl_vd_pronto">klaar: de launcher is nu de eigenaar van het apparaat</string>
     <string name="cl_vd_google_voltando">" (Google komt nog terug; het zelfherstel is binnen 10 min klaar)"</string>
+    <string name="cl_sono_titulo">Slaapgeluid</string>
+    <string name="cl_sono_det">Speelt tijdens de slaaptimer, tot de tv uitgaat</string>
+    <string name="cl_sono_branco">Witte ruis</string>
+    <string name="cl_sono_rosa">Roze ruis</string>
+    <string name="cl_sono_marrom">Bruine ruis</string>
 </resources>

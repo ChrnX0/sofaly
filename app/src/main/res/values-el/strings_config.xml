@@ -248,4 +248,9 @@
     <string name="cl_vd_sem_resposta">καμία απάντηση</string>
     <string name="cl_vd_pronto">έγινε: ο launcher είναι τώρα ο κάτοχος συσκευής</string>
     <string name="cl_vd_google_voltando">" (η Google ακόμα επανέρχεται· η αυτοεπιδιόρθωση τελειώνει μέσα σε 10 λεπ.)"</string>
+    <string name="cl_sono_titulo">Ήχος ύπνου</string>
+    <string name="cl_sono_det">Παίζει όσο τρέχει το χρονόμετρο ύπνου, μέχρι να κλείσει η τηλεόραση</string>
+    <string name="cl_sono_branco">Λευκός θόρυβος</string>
+    <string name="cl_sono_rosa">Ροζ θόρυβος</string>
+    <string name="cl_sono_marrom">Καφέ θόρυβος</string>
 </resources>
