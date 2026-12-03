@@ -104,7 +104,7 @@
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Aloitusnäyttö, näytönsäästäjä\n• Herätys, helppo näyttö\n• Soitin ja radiot\n• 1 IPTV-lista\n• 3 teemaa ja oma kuva</string>
-    <string name="pl_pro_itens">• Kaikki Basicista\n• Monta IPTV-listaa, tallennus\n• Täysi verkkopaneeli\n• Claude, rutiinit, Home Assistant\n• Kaikki teemat, pilvivarmuuskopio</string>
+    <string name="pl_pro_itens">• Kaikki Basicista\n• Monta IPTV-listaa, tallennus\n• Täysi verkkopaneeli\n• Claude, rutiinit, Home Assistant\n• Kaikki teemat, pilvi&#173;varmuuskopio</string>
     <string name="pl_ultra_itens">• Kaikki Prosta\n• Parempi sää (3 mallia)\n• Rikkaat elokuvasivut\n• Automaattinen tekstitys\n• Enintään 3 TV:tä</string>
     <string name="pl_qr">Skannaa puhelimellasi nähdäksesi hinnat ja ostaaksesi.</string>
     <string name="pl_assinar">Tilaa</string>
