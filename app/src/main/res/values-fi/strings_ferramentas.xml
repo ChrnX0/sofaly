@@ -12,11 +12,6 @@
     <string name="ac_coluna">Sarakkeessa</string>
     <string name="ac_vitrine">Esittely</string>
     <string name="ac_ver_tudo">Katso, mitä sovelluksessa on</string>
-    <string name="ac_ritmo">Aloitusnäytön välit</string>
-    <string name="rt_antes">Kuten ennen</string>
-    <string name="rt_a">A · Tiiviimpi</string>
-    <string name="rt_b">B · Kehykset</string>
-    <string name="rt_c">C · Ilmava</string>
     <string name="ft_tema">Teema</string>
     <string name="ft_tema_vidro">Lasi</string>
     <string name="ft_tema_vidro_cor">Värilasi</string>

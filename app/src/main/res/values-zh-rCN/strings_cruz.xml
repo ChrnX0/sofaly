@@ -85,6 +85,5 @@
     <string name="cruz_vintage2">复古 2.0</string>
     <string name="cruz_icone_seguir">跟随图标组（%1$s）</string>
     <string name="cruz_icone_de">图标：%1$s</string>
-    <string name="cruz_icone_categoria">整个分类：%1$s</string>
     <string name="strip_selo_ao_vivo">直播</string>
 </resources>

@@ -12,11 +12,6 @@
     <string name="ac_coluna">ในคอลัมน์</string>
     <string name="ac_vitrine">ตู้โชว์</string>
     <string name="ac_ver_tudo">ดูว่ามีอะไรในแอป</string>
-    <string name="ac_ritmo">ระยะห่างหน้าจอหลัก</string>
-    <string name="rt_antes">เหมือนเดิม</string>
-    <string name="rt_a">A · แน่นขึ้น</string>
-    <string name="rt_b">B · กรอบ</string>
-    <string name="rt_c">C · โปร่ง</string>
     <string name="ft_tema">ธีม</string>
     <string name="ft_tema_vidro">กระจก</string>
     <string name="ft_tema_vidro_cor">กระจกสี</string>

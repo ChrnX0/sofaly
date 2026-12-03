@@ -85,6 +85,5 @@
     <string name="cruz_vintage2">빈티지 2.0</string>
     <string name="cruz_icone_seguir">세트 따르기(%1$s)</string>
     <string name="cruz_icone_de">아이콘: %1$s</string>
-    <string name="cruz_icone_categoria">카테고리 전체: %1$s</string>
     <string name="strip_selo_ao_vivo">라이브</string>
 </resources>

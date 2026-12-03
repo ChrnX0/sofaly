@@ -12,11 +12,6 @@
     <string name="ac_coluna">I kolonnen</string>
     <string name="ac_vitrine">Udstillingsvindue</string>
     <string name="ac_ver_tudo">Se, hvad der er i appen</string>
-    <string name="ac_ritmo">Afstand på startskærmen</string>
-    <string name="rt_antes">Som før</string>
-    <string name="rt_a">A · Tættere</string>
-    <string name="rt_b">B · Rammer</string>
-    <string name="rt_c">C · Luftigt</string>
     <string name="ft_tema">Tema</string>
     <string name="ft_tema_vidro">Glas</string>
     <string name="ft_tema_vidro_cor">Farvet glas</string>
