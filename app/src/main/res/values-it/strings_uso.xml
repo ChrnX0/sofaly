@@ -3,6 +3,7 @@
 <resources>
     <string name="uso_titulo">Menu Impostazioni</string>
     <string name="uso_det">Essenziale nasconde le schede tecniche (Casa e automazioni, Accesso remoto, Avanzate). Non si spegne nulla.</string>
+    <string name="uso_det_cuida">“Per chi assisto” nasconde le schede tecniche (Casa e automazioni, Accesso remoto, Avanzate). Non si spegne nulla.</string>
     <string name="uso_simples">Essenziale</string>
     <string name="uso_completo">Completo</string>
     <string name="uso_cuida">Per chi assisto</string>

@@ -3,6 +3,7 @@
 <resources>
     <string name="uso_titulo">Menu des paramètres</string>
     <string name="uso_det">Essentiel masque les onglets techniques (Maison et automatisations, Accès à distance, Avancé). Rien n’est désactivé.</string>
+    <string name="uso_det_cuida">« Pour un proche » masque les onglets techniques (Maison et automatisations, Accès à distance, Avancé). Rien n’est désactivé.</string>
     <string name="uso_simples">Essentiel</string>
     <string name="uso_completo">Complet</string>
     <string name="uso_cuida">Pour un proche</string>

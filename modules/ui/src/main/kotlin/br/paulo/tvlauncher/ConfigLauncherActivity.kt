@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.settings.proximaDentro
 import br.paulo.tvlauncher.settings.abaEnergia
 import br.paulo.tvlauncher.settings.abaFamilia
 import br.paulo.tvlauncher.settings.secaoHospede
@@ -132,6 +133,7 @@ class ConfigLauncherActivity : Activity() {
         internal const val PIN_VALE_MS = 2 * 60_000L   // depois de acertar o PIN aqui, 2 min sem pedir de novo
         private const val ESTADO_LIBERADO = "hospede_liberado"
         private const val ESTADO_LINHA = "linha_foco"
+        private const val ESTADO_LINHA_NOME = "linha_foco_nome"
         private const val ESTADO_GRADE = "na_grade"
         internal const val TAG = "TvLauncher.Config"
         /** [abaMontada] quando o conteúdo mostra a busca nos ajustes (12.2), não uma aba. */
@@ -225,6 +227,7 @@ class ConfigLauncherActivity : Activity() {
         VigiaDesfazer.ligar(this, getString(R.string.desf_rot_config), mostrarBarra = false) { if (::conteudo.isInitialized) recarregarAba() }
         abaAtual = (savedInstanceState?.getInt(EXTRA_ABA) ?: intent.getIntExtra(EXTRA_ABA, 0)).coerceIn(0, abas.size - 1)
         linhaSalva = savedInstanceState?.getInt(ESTADO_LINHA, -1) ?: -1
+        nomeLinhaSalva = savedInstanceState?.getString(ESTADO_LINHA_NOME)
         naGradeAoAbrir = savedInstanceState?.getBoolean(ESTADO_GRADE) ?: (!intent.hasExtra(EXTRA_ABA) && !intent.hasExtra(EXTRA_BUSCA))
         if (savedInstanceState == null) buscaPedida = intent.getStringExtra(EXTRA_BUSCA)?.trim()?.takeIf { it.isNotEmpty() }
         // Modo hóspede (degrau 2): as Configurações só abrem com o PIN (o hóspede não desliga a limpeza nem mexe na TV).
@@ -247,6 +250,16 @@ class ConfigLauncherActivity : Activity() {
 
     /** Linha das opções que tinha o foco quando a tela se refez (alto contraste, tamanho do texto, visual pronto). */
     private var linhaSalva = -1
+    /** O título da linha focada antes de a tela se refazer: a posição muda quando a mudança mostra ou esconde linhas acima. */
+    private var nomeLinhaSalva: String? = null
+
+    /** O 1º texto visível dentro de [v] (o título de uma linha, o texto de uma pílula). */
+    private fun primeiroTexto(v: View): String? {
+        if (v.visibility != View.VISIBLE) return null
+        if (v is TextView) return v.text?.toString()?.takeIf { it.isNotBlank() }
+        if (v is ViewGroup) for (k in 0 until v.childCount) primeiroTexto(v.getChildAt(k))?.let { return it }
+        return null
+    }
 
     /** Termo vindo da busca da TV: abre a busca dos ajustes já com ele (uma vez; a tela recriada não repete). */
     private var buscaPedida: String? = null
@@ -270,13 +283,18 @@ class ConfigLauncherActivity : Activity() {
         // Mesmo padrão de [recarregarAba]: quem mudou uma opção que refaz a tela continua na MESMA linha (pela posição),
         // não volta para a aba (visto na Sala 20/11/2026 ao ligar o alto contraste).
         val linha = linhaSalva.also { linhaSalva = -1 }
+        val nomeLinha = nomeLinhaSalva.also { nomeLinhaSalva = null }
         // A aba pedida fica guardada aqui: ao ganhar a janela, o Android dá o foco inicial ao 1º item visível do menu
         // (a 1ª aba da porta), e o ouvinte do item trocava abaAtual para ela. Aberta na aba 5 mostrava a Casa; na 7, o
         // Sistema (fotos com dados, 28/11/2026). Aqui a aba pedida volta, se o foco inicial a trocou.
         val pedida = abaAtual
         itensMenu[pedida].post {
             if (abaAtual != pedida) { ui.removeCallbacks(trocarAba); abaAtual = pedida; mostrarAba(pedida); mostrarAbasDoUso() }
-            val alvo = if (linha >= 0) focaveis(conteudo).getOrNull(linha) else null
+            // Pelo título primeiro (item 594 do checklist, 03/12/2026: ligar o alto contraste caía em "Tema" ou "Ilha nos
+            // vídeos", porque a troca muda as linhas de cima e a posição deixava de ser a mesma); a posição é a reserva.
+            val todas = focaveis(conteudo)
+            val alvo = nomeLinha?.let { n -> todas.firstOrNull { primeiroTexto(it) == n } }
+                ?: if (linha >= 0) todas.getOrNull(linha) else null
             (alvo ?: itensMenu[pedida]).requestFocus()
             itensMenu.forEachIndexed { j, t -> pintarItemMenu(t, foco = t.hasFocus(), escolhido = j == abaAtual) }
         }
@@ -286,7 +304,9 @@ class ConfigLauncherActivity : Activity() {
         super.onSaveInstanceState(estado)
         estado.putInt(EXTRA_ABA, abaAtual)
         if (::conteudo.isInitialized) conteudo.findFocus()?.let { f ->
-            estado.putInt(ESTADO_LINHA, focaveis(conteudo).indexOfFirst { it === f || ehAncestral(it, f) })
+            val l = focaveis(conteudo).firstOrNull { it === f || ehAncestral(it, f) }
+            estado.putInt(ESTADO_LINHA, focaveis(conteudo).indexOf(l))
+            l?.let { primeiroTexto(it) }?.let { estado.putString(ESTADO_LINHA_NOME, it) }
         }
         estado.putBoolean(ESTADO_LIBERADO, liberadoHospede)
         if (::grade.isInitialized) estado.putBoolean(ESTADO_GRADE, naGrade)
@@ -561,12 +581,14 @@ class ConfigLauncherActivity : Activity() {
                         focaveis(conteudo).firstOrNull { it !is android.widget.EditText }?.let { it.requestFocus(); return true }
                     }
                     val dir = if (e.keyCode == KeyEvent.KEYCODE_DPAD_UP) View.FOCUS_UP else View.FOCUS_DOWN
-                    val prox = foco.focusSearch(dir)
-                    if (prox == null || !prox.dentroDe(if (noConteudo) conteudo else menu)) {
+                    val raiz: ViewGroup = if (noConteudo) conteudo else menu
+                    val prox = proximaDentro(raiz, foco, dir)   // item 592: a busca do Android escapava da coluna
+                    if (prox == null) {
                         // Sem mais opção para aquele lado: no conteúdo, rola para mostrar o texto que sobra (ex.: "Como funciona").
                         if (noConteudo) rolagem.smoothScrollBy(0, if (dir == View.FOCUS_UP) -dp(240) else dp(240))
                         return true
                     }
+                    if (prox !== foco.focusSearch(dir)) { prox.requestFocus(dir); return true }
                 }
             }
         }

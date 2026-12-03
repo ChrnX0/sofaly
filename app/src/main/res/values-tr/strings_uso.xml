@@ -3,6 +3,7 @@
 <resources>
     <string name="uso_titulo">Ayarlar menüsü</string>
     <string name="uso_det">Temel, teknik sekmeleri (Ev ve otomasyonlar, Uzaktan erişim, Gelişmiş) gizler. Hiçbir şey kapatılmaz.</string>
+    <string name="uso_det_cuida">“Baktığım biri için”, teknik sekmeleri (Ev ve otomasyonlar, Uzaktan erişim, Gelişmiş) gizler. Hiçbir şey kapatılmaz.</string>
     <string name="uso_simples">Temel</string>
     <string name="uso_completo">Tam</string>
     <string name="uso_cuida">Baktığım biri için</string>

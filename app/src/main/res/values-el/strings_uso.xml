@@ -3,6 +3,7 @@
 <resources>
     <string name="uso_titulo">Μενού ρυθμίσεων</string>
     <string name="uso_det">Το Βασικό κρύβει τα Σπίτι και αυτοματισμοί, Απομακρυσμένη πρόσβαση και Για προχωρημένους. Τίποτα δεν απενεργοποιείται.</string>
+    <string name="uso_det_cuida">Η «Φροντίδα» κρύβει τα Σπίτι και αυτοματισμοί, Απομακρυσμένη πρόσβαση και Για προχωρημένους. Τίποτα δεν απενεργοποιείται.</string>
     <string name="uso_simples">Βασικό</string>
     <string name="uso_completo">Πλήρες</string>
     <string name="uso_cuida">Φροντίδα</string>

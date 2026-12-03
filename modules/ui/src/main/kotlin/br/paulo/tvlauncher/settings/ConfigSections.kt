@@ -63,6 +63,8 @@ internal fun ConfigLauncherActivity.blocoDePilulas(rotulo: String, itens: List<P
     for ((texto, ir) in itens) linha.addView(Estilo.pilula(context).apply {
         addView(Estilo.texto(context, Estilo.Papel.CORPO, texto).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END })
         setOnClickListener { ir() }
+        // A pílula é que recebe o foco: sem nome, o leitor de tela e o MCP liam vazio (item 593 do checklist, 03/12/2026).
+        contentDescription = "$rotulo: $texto"
         val foco = onFocusChangeListener
         setOnFocusChangeListener { v, f -> foco?.onFocusChange(v, f); if (f) mostrarDica(noMenu = false) }
     })

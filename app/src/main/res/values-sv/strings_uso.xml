@@ -3,6 +3,7 @@
 <resources>
     <string name="uso_titulo">Inställningsmeny</string>
     <string name="uso_det">Essentiell döljer Hem och automatiseringar, Fjärråtkomst och Avancerat. Inget stängs av.</string>
+    <string name="uso_det_cuida">”För någon jag ser efter” döljer Hem och automatiseringar, Fjärråtkomst och Avancerat. Inget stängs av.</string>
     <string name="uso_simples">Essentiell</string>
     <string name="uso_completo">Fullständig</string>
     <string name="uso_cuida">För någon jag ser efter</string>

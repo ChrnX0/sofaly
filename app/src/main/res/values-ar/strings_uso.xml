@@ -3,6 +3,7 @@
 <resources>
     <string name="uso_titulo">قائمة الإعدادات</string>
     <string name="uso_det">الأساسي يُخفي التبويبات التقنية (المنزل والأتمتة، الوصول عن بُعد، متقدم). لا يُطفأ شيء.</string>
+    <string name="uso_det_cuida">«لشخص أعتني به» يُخفي التبويبات التقنية (المنزل والأتمتة، الوصول عن بُعد، متقدم). لا يُطفأ شيء.</string>
     <string name="uso_simples">أساسي</string>
     <string name="uso_completo">كامل</string>
     <string name="uso_cuida">لشخص أعتني به</string>

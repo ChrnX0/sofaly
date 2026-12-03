@@ -3,6 +3,7 @@
 <resources>
     <string name="uso_titulo">Меню настроек</string>
     <string name="uso_det">«Основное» скрывает технические вкладки (Дом и автоматизация, Удалённый доступ, Расширенные). Ничего не отключается.</string>
+    <string name="uso_det_cuida">«Для близких» скрывает технические вкладки (Дом и автоматизация, Удалённый доступ, Расширенные). Ничего не отключается.</string>
     <string name="uso_simples">Основное</string>
     <string name="uso_completo">Полный</string>
     <string name="uso_cuida">Для близких</string>

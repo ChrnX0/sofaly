@@ -3,6 +3,7 @@
 <resources>
     <string name="uso_titulo">Menu Cài đặt</string>
     <string name="uso_det">Cơ bản ẩn Nhà và tự động hóa, Truy cập từ xa và Nâng cao. Không có gì bị tắt.</string>
+    <string name="uso_det_cuida">“Cho người thân” ẩn Nhà và tự động hóa, Truy cập từ xa và Nâng cao. Không có gì bị tắt.</string>
     <string name="uso_simples">Cơ bản</string>
     <string name="uso_completo">Đầy đủ</string>
     <string name="uso_cuida">Cho người thân</string>
