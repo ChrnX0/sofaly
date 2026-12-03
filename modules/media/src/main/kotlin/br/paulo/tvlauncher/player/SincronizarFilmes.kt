@@ -588,6 +588,9 @@ object SincronizarFilmes {
         for (x in l) put(JSONObject().put("s", x.servico).put("id", x.id).put("n", x.nome).put("t", x.total).put("d", x.dono))
     }
 
+    /** Só as listas de um serviço em [connected] (ids, ex.: "trakt"): a de quem saiu da conta não vira categoria. Pura. */
+    fun listsWithAccount(l: List<ListaFora>, connected: Set<String>): List<ListaFora> = l.filter { it.servico in connected }
+
     fun listasDeJson(a: JSONArray?): List<ListaFora> {
         if (a == null) return emptyList()
         return (0 until a.length()).mapNotNull { i ->

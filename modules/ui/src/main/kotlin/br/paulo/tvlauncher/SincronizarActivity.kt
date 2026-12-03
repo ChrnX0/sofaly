@@ -171,7 +171,7 @@ class SincronizarActivity : Activity() {
         CaixaTv(this).setTitle(servico.nome).setMessage(getString(R.string.sv_sair_pergunta, servico.nome))
             .setPositiveButton(getString(R.string.sv_sair)) { _, _ ->
                 rede.execute {
-                    ServicosContas.sair(this, servico); ServicosSync.esquecer(this, servico)
+                    ServicosSync.signOut(this, servico)
                     getSharedPreferences(PREFS_CONSENTIMENTO, MODE_PRIVATE).edit().remove(servico.name).apply()
                     ui.post { if (!isDestroyed) finish() }
                 }

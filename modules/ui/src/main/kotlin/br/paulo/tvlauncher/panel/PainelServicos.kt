@@ -105,7 +105,7 @@ object PainelServicos {
                 registrar("${s.nome}: entrar", "código pedido")
             }
             "cancelar" -> ServicosContas.cancelar(s)
-            "sair" -> { ServicosContas.sair(app, s); ServicosSync.esquecer(app, s); registrar("${s.nome}: sair", "ok") }
+            "sair" -> { ServicosSync.signOut(app, s); registrar("${s.nome}: sair", "ok") }
             "opcao" -> {
                 if (s != Servico.TRAKT && s != Servico.SIMKL) return Resultado.Erro(400, "o ${s.nome} não sincroniza")
                 if (ServicosContas.conta(app, s) == null) return Resultado.Erro(400, "entre no ${s.nome} primeiro")
