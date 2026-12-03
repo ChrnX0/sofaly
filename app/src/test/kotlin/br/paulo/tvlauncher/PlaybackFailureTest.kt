@@ -176,7 +176,8 @@ class PlaybackFailureTest {
     }
 
     @Test fun o_player_mostra_a_caixa_de_cada_falha() {
-        val src = CodeSource.file("VodActivity.kt").readText()
+        // A caixa de falha (falhou/textosFalha/tentarDeNovo) mudou para VodPlayback.kt na refatoração G (03/12/2026).
+        val src = CodeSource.file("VodPlayback.kt").readText()
         for (k in Kind.entries) for (parte in listOf("title", "cause")) for (local in listOf(false, true))
             assertTrue("VodActivity não usa ${PlaybackFailure.messageKey(k, parte, local)}",
                 "R.string.${PlaybackFailure.messageKey(k, parte, local)}" in src)

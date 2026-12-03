@@ -55,16 +55,16 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     }
 
     /** O que fazer com a grade quando a conta chegar. A ordem importa: do mais forte ao mais fraco. */
-    protected enum class ModoGrade { NOVA, MANTER_LUGAR, IGUAL }
+    internal enum class ModoGrade { NOVA, MANTER_LUGAR, IGUAL }
 
-    protected val tela = android.os.Handler(android.os.Looper.getMainLooper())
-    protected val papel = Estilo.TEXTO       // cores do sistema de design (Estilo)
-    protected val suave = Estilo.TEXTO_2
-    protected val apagado = Estilo.TEXTO_3
-    protected val ambar = Estilo.ATENCAO
+    internal val tela = android.os.Handler(android.os.Looper.getMainLooper())
+    internal val papel = Estilo.TEXTO       // cores do sistema de design (Estilo)
+    internal val suave = Estilo.TEXTO_2
+    internal val apagado = Estilo.TEXTO_3
+    internal val ambar = Estilo.ATENCAO
     /** Selo de "visto"/"concluída": laranja escurecido (era verde; 27/11/2026 só a paleta), o creme lê bem por cima. */
     protected val corConcluida = (br.paulo.tvlauncher.settings.BackgroundStyle.escurecer(Estilo.ACENTO, 0.7f) and 0x00FFFFFF) or (0xE6 shl 24)
-    protected val fonteMedia = Fontes.nunito(500)
+    internal val fonteMedia = Fontes.nunito(500)
 
     protected var catalogo: List<T> = emptyList()      // o catálogo inteiro, como veio do servidor
     /** Listas de fora escolhidas (Trakt, MDBList) com os itens: viram categorias em LISTAS (fatia 3). */
@@ -74,8 +74,8 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     protected var mostrarOcultas = false                 // true só depois do PIN, como no player da TV ao vivo
     protected var indoAoVideo = false                    // saiu para a VodActivity: o PIN continua valendo na volta
     protected val janelas by lazy { PlayerJanelas(this) }
-    protected var posicoes: Map<String, Posicao> = emptyMap()
-    protected var interesses: Set<String> = emptySet()
+    internal var posicoes: Map<String, Posicao> = emptyMap()
+    internal var interesses: Set<String> = emptySet()
     /** De que perfil são os interesses e posições na memória (ideia 11): trocou de perfil, a tela se refaz ao voltar. */
     protected var perfilCarregado = ""
     protected val segurar = SegurarOk()
@@ -100,12 +100,12 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     protected lateinit var aviso: TextView
     /** A grade e a coluna, atrás da ficha. Escondidas enquanto a ficha está aberta: a ficha cobre a tela toda e,
      *  visíveis, eram desenhadas de novo a cada quadro (fundo, 10 pôsteres, a coluna), o que pesava ao abrir (15/11/2026). */
-    protected lateinit var telaDeTras: View
+    internal lateinit var telaDeTras: View
     protected val calculo = CalculoTela(tela, "$kind-conta")
 
     // ---------------------------------------------------------------- o que cada tela diz de si
 
-    protected abstract val adaptadorGrade: BaseAdapter
+    internal abstract val adaptadorGrade: BaseAdapter
     protected abstract val buscaDica: Int
     protected abstract val ordemRecentes: Int
     protected abstract fun groupOf(t: T): String
@@ -117,9 +117,9 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     protected abstract fun tmdbOf(t: T): Int?
     /** A data que conta para os "novos" (filme adicionado, série atualizada). */
     protected abstract fun addedOf(t: T): Long
-    protected abstract fun outraVersao(t: T): T?
+    internal abstract fun outraVersao(t: T): T?
     protected abstract fun titulosDoCatalogo(vis: List<T>): List<SincronizarFilmes.Titulo>
-    protected abstract fun recalcular(modoPedido: ModoGrade, inicialPedido: Boolean = false, depoisPedido: (() -> Unit)? = null)
+    internal abstract fun recalcular(modoPedido: ModoGrade, inicialPedido: Boolean = false, depoisPedido: (() -> Unit)? = null)
     protected abstract fun menuFiltroUnico()
     protected abstract fun mostrarFocado(t: T?)
     /** A categoria [k] vira a "última aberta"? (busca e coleção são de passagem). */
@@ -189,7 +189,7 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     protected fun cancelarDesenho() { tela.removeCallbacks(desenhoPendente); desenhoMarcado = false }
 
     /** Põe ou tira dos Interesses (OK segurado no pôster); o disco fica fora da thread da tela. */
-    protected fun alternarInteresse(t: T) {
+    internal fun alternarInteresse(t: T) {
         val antes = interesses
         interesses = Vod.alternarInteresse(interesses, keyOf(t))
         if (interesses === antes) { avisoBreve(getString(R.string.filmes_interesses_cheio)); return }
@@ -219,7 +219,7 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     }
 
     // Preferências por perfil (ideia 11): a última categoria e o marco dos "novos" são de cada pessoa.
-    protected fun prefsPlayer() = getSharedPreferences(Prefs.PLAYER, MODE_PRIVATE)
+    internal fun prefsPlayer() = getSharedPreferences(Prefs.PLAYER, MODE_PRIVATE)
     protected fun chavePref(nome: String) = "${nome}_${kind}_" + Perfil.chaveDados(this)
     private fun guardarOrdem() = prefsPlayer().edit().putString("ordem_$kind", ordem.name).apply()
 
@@ -303,7 +303,7 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     private val esconderAviso = Runnable { aviso.visibility = View.GONE }
 
     /** O mesmo balão do "Carregando", por 2,5 s. */
-    protected fun avisoBreve(t: String) {
+    internal fun avisoBreve(t: String) {
         aviso.text = t; aviso.visibility = View.VISIBLE
         tela.removeCallbacks(esconderAviso); tela.postDelayed(esconderAviso, 2_500)
     }
@@ -433,7 +433,7 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
         grade.setOnItemClickListener { _, _, pos, _ -> naGrade.getOrNull(pos)?.let(abrir) }
     }
 
-    protected fun estiloLista(l: AbsListView) {
+    internal fun estiloLista(l: AbsListView) {
         l.isVerticalScrollBarEnabled = false
         PlayerFoco.molduraSoComFoco(l, GradientDrawable().apply { cornerRadius = dp(Estilo.RAIO_PEQUENO).toFloat(); setColor(Estilo.SUPERFICIE_ALTA); setStroke(dp(2), papel) })
         l.setDrawSelectorOnTop(l is GridView)   // no pôster a moldura vai por cima (a capa cobre o fundo)
@@ -444,5 +444,5 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     /** Vidro escuro dos selos do pôster e do aviso de carregando. */
     protected fun vidro(raio: Int) = GradientDrawable().apply { cornerRadius = dp(raio).toFloat(); setColor(VIDRO) }
 
-    protected fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
+    internal fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 }

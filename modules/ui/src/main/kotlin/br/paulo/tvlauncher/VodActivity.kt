@@ -265,7 +265,7 @@ class VodActivity : Activity() {
     internal var url: String? = null
     internal var chave = ""
     internal var retomarEm = 0L
-    private var visivel = false
+    internal var visivel = false
     internal var legendaDecidida = false
     private var quadrosDecididos = false   // ideia 86: o modo da tela (24 Hz para filme) já foi pedido para este vídeo
     // Preferência de áudio deste título (Idioma), lida do disco fora da thread da tela antes de o vídeo começar.
@@ -288,8 +288,8 @@ class VodActivity : Activity() {
     // depois de 2 acertos ou quando a conta diz que a legenda já está no lugar.
     internal var atrasoManual = false
     internal var acertosAuto = 0
-    private var acertando = false
-    private var tiquesLegenda = 0
+    internal var acertando = false
+    internal var tiquesLegenda = 0
     private val vigiaLegenda = object : Runnable {
         override fun run() { vigiarLegenda(); tela.postDelayed(this, 5_000) }
     }
@@ -311,7 +311,7 @@ class VodActivity : Activity() {
     // (PlaybackFailure, VodLoadPolicy, que lê isto na thread de carga do Media3).
     @Volatile internal var jaTocou = false
     // Pendrive, pasta da rede, FTP, WebDAV (PlaybackFailure.localSource): a caixa de falha não fala de provedor nem de conta.
-    private var fonteLocal = false
+    internal var fonteLocal = false
     internal var tamLegendaSp = FimDoVideo.LEGENDA_PADRAO   // ideia 21
     internal val efeitos = EfeitosSom()                      // volume parecido e voz mais clara (PlayerAcessivel)
     internal val assAjustes = AssAjustes()                   // legenda ASS (libass): área do vídeo, tamanho, fontes do MKV
@@ -320,13 +320,13 @@ class VodActivity : Activity() {
     internal var seletor: SegundaLegenda.Seletor? = null
     internal lateinit var legenda2: TextView
     private var podeSondar = false         // a sonda abre o arquivo de novo: só fora do IPTV (lá o limite é 1 conexão)
-    private var sonda: SondaMidia? = null
-    private var sondaUrl: String? = null
+    internal var sonda: SondaMidia? = null
+    internal var sondaUrl: String? = null
     internal var capitulos: List<Capitulos.Capitulo> = emptyList()
     internal var aberturaDoArquivo = false  // a abertura veio de um capítulo do arquivo (não da marca da série)
-    private lateinit var miniatura: ImageView
-    private var tamMiniatura = Capitulos.tamanhoMiniatura(0, 0)
-    private var miniaturaPedida = Long.MIN_VALUE
+    internal lateinit var miniatura: ImageView
+    internal var tamMiniatura = Capitulos.tamanhoMiniatura(0, 0)
+    internal var miniaturaPedida = Long.MIN_VALUE
     internal lateinit var infoTec: TextView
     private var decodVideo: String? = null
     private var decodAudio: String? = null
@@ -344,7 +344,7 @@ class VodActivity : Activity() {
     internal lateinit var pilulaPular: TextView
     // Proposta C, etapa 1 (20/11/2026): resumo e créditos (EpisodeSegments). A mesma pílula serve aos três avisos.
     internal var resumo: AberturaSerie.Marca? = null
-    private var creditosBanco: Long? = null            // início dos créditos segundo o IntroDB
+    internal var creditosBanco: Long? = null            // início dos créditos segundo o IntroDB
     internal var pularPara = -1L                        // OK com a pílula de pular: para onde vai
     internal var avisadoTrecho = -1L                    // fim do trecho cuja pílula já apareceu (não repete a cada 8 s)
     internal var pilulaProximo = false                  // a pílula na tela é "Próximo episódio"
@@ -357,22 +357,22 @@ class VodActivity : Activity() {
     private val papel = Estilo.TEXTO       // cores do sistema de design (Estilo)
     internal val coral = Estilo.ACENTO   // era 0xFF5A4E, um vermelho-rosado fora da marca (B9, 20/11/2026)
 
-    private lateinit var video: SurfaceView
+    internal lateinit var video: SurfaceView
     /**
      * Vídeo girado (teste do Paulo, 20/11/2026): vídeo de celular gravado em pé vem 1920x1080 com "girar 90°" no arquivo.
      * Na SurfaceView do Chromecast o quadro vai para a camada de vídeo do chip (Amlogic), que não gira: o som tocava e a
      * imagem não aparecia. Só nesse caso o vídeo passa para uma TextureView (a GPU desenha o quadro já girado). Os outros
      * vídeos ficam na SurfaceView, que é mais leve e a única que mostra HDR.
      */
-    private var textura: android.view.TextureView? = null
+    internal var textura: android.view.TextureView? = null
     /** A vista que mostra o vídeo agora (a TextureView quando o vídeo é girado). */
     internal fun areaVideo(): View = textura ?: video
-    private lateinit var barra: LinearLayout
+    internal lateinit var barra: LinearLayout
     private lateinit var titulo: TextView
     internal val sessao by lazy { SessaoMidia(this, "vod", soControle = true) }
-    private lateinit var tempo: TextView
-    private lateinit var estadoBarra: TextView
-    private lateinit var progresso: ProgressBar
+    internal lateinit var tempo: TextView
+    internal lateinit var estadoBarra: TextView
+    internal lateinit var progresso: ProgressBar
     internal lateinit var aviso: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -531,29 +531,6 @@ class VodActivity : Activity() {
         }
     }
 
-    /**
-     * Elevação 6.3: a abertura deste episódio marcada pela comunidade (IntroDB). Chega depois do vídeo começar (o
-     * pedido nunca atrasa o play) e vale antes da marcação manual da série, que é uma só para todos os episódios e
-     * fica de reserva. Se a pessoa marcou à mão enquanto o pedido ia, vale o que ela marcou.
-     */
-    private fun buscarAberturaPronta(manual: AberturaSerie.Marca?) {
-        if (!serie) return
-        val b = runCatching { buscaLegenda() }.getOrNull() ?: return
-        val tmdb = b.tmdb ?: return
-        if (!b.eEpisodio) return
-        Fundo.rodar("abertura-pronta") {
-            val t = runCatching { AberturaProntaTv.buscar(this, tmdb, b.temporada!!, b.episodio!!) }.getOrNull() ?: return@rodar
-            tela.post {
-                if (isDestroyed) return@post
-                t.resumo?.let { resumo = it }
-                t.creditos?.let { creditosBanco = it }
-                // a pessoa marcou a abertura enquanto isso: vale a dela
-                if (t.abertura != null && (abertura === manual || aberturaDoArquivo)) { abertura = t.abertura; aberturaDoArquivo = false }
-                vigiarAbertura()
-            }
-        }
-    }
-
     override fun onStart() { super.onStart(); visivel = true; if (url != null && player == null) tocar() }
 
     override fun onStop() {
@@ -645,57 +622,6 @@ class VodActivity : Activity() {
 
     // ---------------------------------------------------------------- ideias 3, 5 e 6 (player sem NextLib)
 
-    /** Abre o arquivo à parte (SondaMidia): capítulos, fontes anexadas do MKV e, depois, as miniaturas. */
-    private fun sondar(u: String, dados: androidx.media3.datasource.DataSource.Factory) {
-        sonda?.fechar()
-        sondaUrl = u; capitulos = emptyList()
-        val s = SondaMidia(android.net.Uri.parse(u), dados)
-        sonda = s
-        s.abrir { caps, fontes, vl, va ->
-            fontes.forEach { (nome, bytes) -> assAjustes.fonte(nome, bytes) }
-            tela.post {
-                if (isDestroyed || sonda !== s) return@post
-                capitulos = caps
-                tamMiniatura = Capitulos.tamanhoMiniatura(vl, va)
-                miniatura.layoutParams = (miniatura.layoutParams as FrameLayout.LayoutParams).apply {
-                    width = dp(tamMiniatura.first); height = dp(tamMiniatura.second)
-                }
-                // Ideia 5: sem abertura marcada na série, vale o capítulo "Opening"/"Abertura" do próprio arquivo.
-                if (abertura == null) Capitulos.abertura(caps)?.let { c ->
-                    val m = AberturaSerie.Marca(c.inicioMs, c.fimMs)
-                    if (AberturaSerie.valida(m)) { abertura = m; aberturaDoArquivo = true }
-                }
-                if (resumo == null) resumo = EpisodeSegments.resumoDoCapitulo(caps)
-                vigiarAbertura()
-            }
-        }
-    }
-
-    /** Pede a miniatura do ponto escolhido com ◀ ▶ segurados (no máximo uma a cada 2 s de vídeo). */
-    private fun pedirMiniatura(alvo: Long, dur: Long) {
-        val s = sonda ?: return
-        if (alvo < 0 || dur <= 0) { miniatura.visibility = View.GONE; return }
-        val larguraBarra = progresso.width.takeIf { it > 0 } ?: return
-        val pai = miniatura.parent as? View ?: return
-        val noPai = IntArray(2).also { pai.getLocationInWindow(it) }[0]
-        val esqProgresso = IntArray(2).also { progresso.getLocationInWindow(it) }[0] - noPai
-        val esqBarra = IntArray(2).also { barra.getLocationInWindow(it) }[0] - noPai
-        val x = br.paulo.tvlauncher.player.PlayerSeekThumb.left(esqProgresso, larguraBarra, alvo, dur, dp(tamMiniatura.first), esqBarra, barra.width,
-            progresso.layoutDirection == View.LAYOUT_DIRECTION_RTL)
-        // Com START, a miniatura parada fica na borda esquerda (LTR) ou encostada na direita (RTL).
-        val parada = if (pai.layoutDirection == View.LAYOUT_DIRECTION_RTL) pai.width - dp(tamMiniatura.first) else 0
-        miniatura.translationX = (x - parada).toFloat()
-        if (kotlin.math.abs(alvo - miniaturaPedida) < 2_000) return
-        miniaturaPedida = alvo
-        val (l, a) = tamMiniatura
-        s.miniatura(alvo, l, a) { _, bmp ->
-            tela.post {
-                if (isDestroyed || avanco.alvo < 0) return@post
-                miniatura.setImageBitmap(bmp); miniatura.visibility = View.VISIBLE
-            }
-        }
-    }
-
     private fun esconderMiniatura() {
         miniaturaPedida = Long.MIN_VALUE
         if (::miniatura.isInitialized) { miniatura.visibility = View.GONE; miniatura.setImageDrawable(null) }
@@ -720,29 +646,16 @@ class VodActivity : Activity() {
 
     // ---------------------------------------------------------------- ideias 2 e 4: diálogo e atraso do áudio
 
-    private val mudouArea = View.OnLayoutChangeListener { v, _, _, _, _, _, _, _, _ ->   // trocou Ajustar/Zoom
+    internal val mudouArea = View.OnLayoutChangeListener { v, _, _, _, _, _, _, _, _ ->   // trocou Ajustar/Zoom
         assAjustes.area(v.width, v.height)
         legendaImg.invalidate()
     }
 
     /** Ver [textura]: põe uma TextureView no lugar da SurfaceView e passa o player para ela. */
     /** O túnel desligou com o player parado ou preso: recarrega no mesmo ponto, no modo comum. */
-    private val tunel = TunnelGuard(this, tela, "TvLauncher.Vod") { p ->
+    internal val tunel = TunnelGuard(this, tela, "TvLauncher.Vod") { p ->
         val pos = p.currentPosition
         SpeechTap.proximaPosicao(pos); url?.let { p.setMediaItem(item(it), pos); p.prepare() }
-    }
-
-    private fun usarTextura() {
-        if (textura != null) return
-        player?.let { if (tunel.on) tunel.turnOff(it, reloadNow = it.playerError != null) }   // túnel só desenha numa SurfaceView
-        val raiz = video.parent as? FrameLayout ?: return
-        val t = android.view.TextureView(this)
-        raiz.addView(t, raiz.indexOfChild(video), FrameLayout.LayoutParams(video.layoutParams as FrameLayout.LayoutParams))
-        t.addOnLayoutChangeListener(mudouArea)
-        textura = t
-        player?.setVideoTextureView(t)
-        video.visibility = View.GONE
-        tamanhoVideo?.let { v -> PlayerImagem.aplicar(t, modoImagem, v.width, v.height, v.pixelWidthHeightRatio) }
     }
 
     // ---------------------------------------------------------------- ideia 8: quadro técnico
@@ -896,7 +809,7 @@ class VodActivity : Activity() {
 
     // ---------------------------------------------------------------- controle
 
-    private val avanco = AvancoSegurado()   // ◀ ▶ segurados: posição escolhida enquanto a tecla está apertada
+    internal val avanco = AvancoSegurado()   // ◀ ▶ segurados: posição escolhida enquanto a tecla está apertada
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         val p = player
@@ -953,30 +866,8 @@ class VodActivity : Activity() {
         return super.onKeyUp(keyCode, event)
     }
 
-    /**
-     * "O que ele disse?" (proposta C, etapa 1, 20/11/2026): volta 10 s e, se a legenda estava desligada, liga a do idioma
-     * da TV (senão a primeira) só até o ponto em que estava; depois volta como era. Com legenda já ligada, só volta.
-     */
-    internal fun repetirFala() {
-        val p = player ?: return
-        val agora = p.currentPosition
-        val comLegenda = legendaArquivo != null || p.currentTracks.groups.any { it.type == C.TRACK_TYPE_TEXT && it.isSelected }
-        p.seekTo(EpisodeSegments.repetirDe(agora))
-        mostrarBarra()
-        if (comLegenda) return
-        val grupos = p.currentTracks.groups.filter { it.type == C.TRACK_TYPE_TEXT }
-        val escolha = grupos.flatMap { g -> (0 until g.length).filter { g.isTrackSupported(it) }.map { g to it } }
-            .let { l -> l.firstOrNull { (g, i) -> Idioma.normalizar(g.getTrackFormat(i).language) == idiomaTv } ?: l.firstOrNull() }
-        if (escolha == null) { avisoBreve(getString(R.string.seg_sem_legenda)); return }
-        if (paramsAntesRepetir == null) paramsAntesRepetir = p.trackSelectionParameters
-        repetindoAte = maxOf(repetindoAte, agora)
-        p.trackSelectionParameters = p.trackSelectionParameters.buildUpon().setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
-            .setOverrideForType(TrackSelectionOverride(escolha.first.mediaTrackGroup, escolha.second)).build()
-        tela.removeCallbacks(vigiaRepetir); tela.postDelayed(vigiaRepetir, 500)
-    }
-
     /** Desliga a legenda do "O que ele disse?" quando o vídeo passa do ponto em que a pessoa estava. */
-    private val vigiaRepetir: Runnable = object : Runnable {
+    internal val vigiaRepetir: Runnable = object : Runnable {
         override fun run() {
             val p = player ?: return
             if (p.currentPosition < repetindoAte) { tela.postDelayed(this, 500); return }
@@ -990,17 +881,6 @@ class VodActivity : Activity() {
     // ---------------------------------------------------------------- sessão junto (degrau 4, SessaoJunto.kt)
 
     internal var junto: JuntoNoPlayer? = null
-
-    /** Liga a ponte com a outra TV: a chave diz o que toca aqui; pausa e pulos de lá chegam pelo [JuntoNoPlayer.aplicar]. */
-    private fun ligarJunto(direto: String?) {
-        val b = buscaLegenda()
-        junto = JuntoNoPlayer(this, aplicar = { tocando, alvo ->
-            player?.let { p -> if (alvo != null) p.seekTo(alvo); p.playWhenReady = tocando; mostrarBarra() }
-        }, posicao = { player?.currentPosition ?: 0L }, tocandoAgora = { player?.isPlaying == true }).also {
-            it.tocandoTitulo(JuntoRegras.chaveVod(b.tmdb, b.temporada, b.episodio, direto ?: intent.getStringExtra(EXTRA_TITULO)))
-            it.ligar()
-        }
-    }
 
     // ---------------------------------------------------------------- ideia 24: pular abertura
 
@@ -1074,13 +954,13 @@ class VodActivity : Activity() {
         return barra
     }
 
-    private val esconderBarra = Runnable { if (player?.isPlaying == true) { barra.visibility = View.GONE; posicionarLegenda() } }
+    internal val esconderBarra = Runnable { if (player?.isPlaying == true) { barra.visibility = View.GONE; posicionarLegenda() } }
 
     /**
      * A legenda fica a 56 dp do fundo; a barra ocupa ~130 dp. Sem isto, com a barra na tela (pausa, ◀ ▶) a fala ficava
      * por cima da barra (o comentário do onCreate prometia "acima da barra", mas nada a subia).
      */
-    private fun posicionarLegenda() {
+    internal fun posicionarLegenda() {
         if (!::legenda.isInitialized) return
         if (barra.visibility != View.VISIBLE) { legenda.translationY = 0f; return }
         barra.post {
@@ -1089,7 +969,7 @@ class VodActivity : Activity() {
             legenda.translationY = -(barra.height + dp(26) + dp(12) - dp(56)).coerceAtLeast(0).toFloat()
         }
     }
-    private val tique: Runnable = object : Runnable {
+    internal val tique: Runnable = object : Runnable {
         override fun run() { atualizarBarra(); if (barra.visibility == View.VISIBLE) tela.postDelayed(this, 1_000) }
     }
 
@@ -1100,57 +980,6 @@ class VodActivity : Activity() {
         tela.removeCallbacks(tique); tela.postDelayed(tique, 1_000)
         tela.removeCallbacks(esconderBarra)
         if (!fixa) tela.postDelayed(esconderBarra, ESCONDER_MS)
-    }
-
-    private fun atualizarBarra() {
-        val p = player ?: return
-        val dur = p.duration.takeIf { it != C.TIME_UNSET && it > 0 }
-        val pos = avanco.alvo.takeIf { it >= 0 } ?: p.currentPosition   // segurando ◀ ▶: mostra para onde vai
-        // Pausado: o selo da TV ao vivo ("⏸ PAUSADO · OK continua"), à direita, em vez do ⏸ solto no começo do tempo.
-        val pausado = !p.isPlaying && p.playbackState == Player.STATE_READY
-        estadoBarra.visibility = if (pausado) View.VISIBLE else View.GONE
-        if (pausado) estadoBarra.setText(R.string.pausa_selo)
-        // "termina às 22:40" (como Plex e Apple TV; proposta C, etapa 1): na velocidade atual, no formato 12/24 h da TV.
-        val fim = dur?.let { EpisodeSegments.terminaEm(System.currentTimeMillis(), pos, it, p.playbackParameters.speed) }
-        val termina = fim?.let { "   ·   " + getString(R.string.seg_termina, android.text.format.DateFormat.getTimeFormat(this).format(java.util.Date(it))) }.orEmpty()
-        tempo.text = (dur?.let { "${relogio(pos)} / ${relogio(it)}   −${relogio(it - pos)}" } ?: relogio(pos)) + termina
-        progresso.progress = dur?.let { (pos * 1000 / it).toInt() } ?: 0
-        progresso.secondaryProgress = dur?.let { (p.bufferedPosition * 1000 / it).toInt() } ?: 0
-    }
-
-    /**
-     * A cada 5 s: liga o ouvido ([SpeechTap]) só com legenda baixada; confere o relógio dele contra o do player; e a cada
-     * minuto tenta o acerto ([SubtitleSync]). Com encaixe seguro, refaz a legenda no novo atraso e avisa.
-     */
-    private fun vigiarLegenda() {
-        val p = player ?: return
-        val arq = legendaArquivo
-        SpeechTap.ligado = arq != null && !atrasoManual && acertosAuto < 2
-        if (!SpeechTap.ligado || !p.isPlaying) return
-        SpeechTap.relogioMs()?.let { r -> if (r - p.currentPosition !in -500L..5_000L) SpeechTap.invalidar() }
-        if (++tiquesLegenda % 12 != 0 || acertando || arq == null) return
-        acertando = true
-        val k = chave; val atual = atrasoLegenda
-        Fundo.rodar("legenda-acerta") {
-            val r = runCatching {
-                val (inicio, e) = SpeechTap.trecho(SubtitleSync.JANELA_ANALISE_MS) ?: return@runCatching null
-                SubtitleSync.ajustar(SubtitleSync.marcarFala(e), inicio, SubtitleSync.falasDoSrt(arq.readText()))
-            }.getOrNull()
-            val total = atual + (r?.atrasoMs ?: 0L)
-            val f = if (SubtitleSync.aplicar(r)) LegendaBaixar.ajustar(this, k, total) else null
-            if (f != null) getSharedPreferences(Prefs.PLAYER, MODE_PRIVATE).edit().putLong("atraso:$k", total).apply()
-            tela.post {
-                acertando = false
-                if (isDestroyed || atrasoManual || legendaArquivo?.path != arq.path || atrasoLegenda != atual) return@post
-                if (r != null) android.util.Log.i("TvLauncher.Legenda", " ajuste ${r.atrasoMs} ms, confiança ${"%.1f".format(Locale.ROOT, r.confianca)}")
-                if (r != null && !SubtitleSync.aplicar(r)) { acertosAuto = 2; return@post }   // já está no lugar: para de escutar
-                if (f == null) return@post
-                acertosAuto++
-                legendaArquivo = f; atrasoLegenda = total
-                avisoBreve(getString(R.string.legenda_acertada, rotuloAtraso(total)))
-                recarregarComLegenda()
-            }
-        }
     }
 
     /** Fecha o trecho medido (a tela saiu da frente ou o vídeo acabou) e grava as taxas, se tocou o bastante. */
@@ -1170,61 +999,14 @@ class VodActivity : Activity() {
 
     // ---------------------------------------------------------------- o vídeo não abre (caça 02/12/2026)
 
-    private var caixaFalha: CaixaTv.Janela? = null
-
-    /**
-     * Parou de tentar: some a cortina, o "Carregando" e a barra com "0:00" (ela só se esconde sozinha tocando), e entra
-     * a caixa com o que houve e a causa. O foco começa em "Sair" (o seguro, à esquerda, como toda CaixaTv); VOLTAR na
-     * caixa também sai. "Tentar de novo" pede o vídeo outra vez do mesmo ponto, com as tentativas zeradas.
-     */
-    private fun falhou(k: PlaybackFailure.Kind) {
-        tirarCortina(); esconderAviso()
-        tela.removeCallbacks(tique); tela.removeCallbacks(esconderBarra)
-        barra.visibility = View.GONE; posicionarLegenda()
-        if (isFinishing || isDestroyed || !visivel) return
-        caixaFalha?.let { caixaFalha = null; runCatching { it.dismiss() } }
-        val (frase, causa) = textosFalha(k)
-        caixaFalha = CaixaTv(this).setTitle(frase).setMessage(causa)
-            .setNegativeButton(R.string.home_sair) { _, _ -> caixaFalha = null; finish() }
-            .setPositiveButton(R.string.tentar_de_novo) { _, _ -> caixaFalha = null; tentarDeNovo() }
-            .setOnCancelListener { caixaFalha = null; finish() }
-            .show()
-    }
-
-    /**
-     * A frase e a causa de cada falha (os nomes seguem PlaybackFailure.messageKey; o PlaybackFailureTest confere as
-     * línguas). Fonte do próprio dono ([fonteLocal]): as versões _local, sem provedor nem conta vencida.
-     */
-    private fun textosFalha(k: PlaybackFailure.Kind): Pair<String, String> = when (k) {
-        PlaybackFailure.Kind.GONE -> if (fonteLocal) R.string.vod_fail_gone_title_local to R.string.vod_fail_gone_cause_local
-            else R.string.vod_fail_gone_title to R.string.vod_fail_gone_cause
-        PlaybackFailure.Kind.REFUSED -> R.string.vod_fail_refused_title to
-            if (fonteLocal) R.string.vod_fail_refused_cause_local else R.string.vod_fail_refused_cause
-        PlaybackFailure.Kind.SERVER -> R.string.vod_fail_server_title to
-            if (fonteLocal) R.string.vod_fail_server_cause_local else R.string.vod_fail_server_cause
-        PlaybackFailure.Kind.NETWORK -> R.string.vod_fail_network_title to
-            if (fonteLocal) R.string.vod_fail_network_cause_local else R.string.vod_fail_network_cause
-        PlaybackFailure.Kind.UNPLAYABLE -> R.string.vod_fail_unplayable_title to R.string.vod_fail_unplayable_cause
-    }.let { (a, b) -> getString(a) to getString(b) }
-
-    private fun tentarDeNovo() {
-        val p = player ?: return
-        val u = url ?: return
-        tentativas = 0
-        mostrarAviso(getString(R.string.vod_carregando))
-        val pos = p.currentPosition
-        SpeechTap.proximaPosicao(pos)
-        p.setMediaItem(item(u), pos)
-        p.prepare()
-        p.playWhenReady = true
-    }
+    internal var caixaFalha: CaixaTv.Janela? = null
 
     // Com a cortina na frente o aviso vai para dentro dela, embaixo do título (no meio da tela ficava por cima dele).
     internal fun mostrarAviso(t: String) {
         cortina?.let { CortinaVideo.aviso(it, t); aviso.visibility = View.GONE; return }
         aviso.text = t; aviso.visibility = View.VISIBLE
     }
-    private fun tirarCortina() { cortina?.let { CortinaVideo.tirar(it) }; cortina = null }
+    internal fun tirarCortina() { cortina?.let { CortinaVideo.tirar(it) }; cortina = null }
     internal fun esconderAviso() { aviso.visibility = View.GONE; cortina?.let { CortinaVideo.aviso(it, null) } }
 
     internal fun vidro(raio: Int) = GradientDrawable().apply {
