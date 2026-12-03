@@ -16,7 +16,13 @@ data class CastMessage(
     val destination: String,
     val namespace: String,
     val payload: String,
-)
+    /** Corpo binário (payload_type BINARY, campo 7): só o canal deviceauth usa. null = mensagem de texto. */
+    val binary: ByteArray? = null,
+) {
+    override fun equals(other: Any?) = other is CastMessage && source == other.source && destination == other.destination &&
+        namespace == other.namespace && payload == other.payload && (binary?.contentEquals(other.binary) ?: (other.binary == null))
+    override fun hashCode() = listOf(source, destination, namespace, payload, binary?.contentHashCode()).hashCode()
+}
 
 object CastWire {
     /** Teto de um quadro: evita alocar 4 GB por causa de 4 bytes ruins vindos da rede. */
@@ -28,8 +34,13 @@ object CastWire {
         stringField(out, 2, m.source)
         stringField(out, 3, m.destination)
         stringField(out, 4, m.namespace)
-        varintField(out, 5, 0)                 // payload_type = STRING
-        stringField(out, 6, m.payload)
+        if (m.binary != null) {
+            varintField(out, 5, 1)             // payload_type = BINARY
+            bytesField(out, 7, m.binary)
+        } else {
+            varintField(out, 5, 0)             // payload_type = STRING
+            stringField(out, 6, m.payload)
+        }
         return out.toByteArray()
     }
 
@@ -42,24 +53,53 @@ object CastWire {
     }
 
     /** Lê um quadro do fluxo; null se o fluxo acabou antes do primeiro byte. Quadro inválido = IllegalArgumentException. */
-    fun readFrame(input: InputStream): CastMessage? {
-        val head = ByteArray(4)
-        val first = input.read()
-        if (first < 0) return null
-        head[0] = first.toByte()
-        readFully(input, head, 1, 3)
-        val n = ((head[0].toInt() and 0xFF) shl 24) or ((head[1].toInt() and 0xFF) shl 16) or
-            ((head[2].toInt() and 0xFF) shl 8) or (head[3].toInt() and 0xFF)
-        require(n in 0..MAX_FRAME) { "tamanho de quadro inválido: $n" }
-        val body = ByteArray(n)
-        readFully(input, body, 0, n)
-        return decode(body)
+    fun readFrame(input: InputStream): CastMessage? = FrameReader(input).read()
+
+    /**
+     * Leitor que GUARDA o que já leu quando o soquete dá timeout no meio de um quadro (cast-3, 02/12/2026).
+     * Porquê: com soTimeout curto (para conferir o silêncio), um quadro que chega em duas levas perdia os bytes já
+     * lidos e o fluxo saía de sincronia. Como: [read] lança SocketTimeoutException SEM descartar nada; chamar de novo continua
+     * de onde parou. [bytesRead] sobe a cada byte recebido, para quem vigia o silêncio saber que o aparelho ainda fala.
+     */
+    class FrameReader(private val input: InputStream) {
+        private val head = ByteArray(4)
+        private var headGot = 0
+        private var body: ByteArray? = null
+        private var bodyGot = 0
+        var bytesRead = 0L
+            private set
+
+        fun read(): CastMessage? {
+            while (headGot < 4) {
+                val r = input.read(head, headGot, 4 - headGot)
+                if (r < 0) {
+                    if (headGot == 0) return null
+                    throw IllegalArgumentException("conexão fechada no meio do quadro")
+                }
+                headGot += r; bytesRead += r
+            }
+            var buf = body
+            if (buf == null) {
+                val n = ((head[0].toInt() and 0xFF) shl 24) or ((head[1].toInt() and 0xFF) shl 16) or
+                    ((head[2].toInt() and 0xFF) shl 8) or (head[3].toInt() and 0xFF)
+                require(n in 0..MAX_FRAME) { "tamanho de quadro inválido: $n" }
+                buf = ByteArray(n); body = buf; bodyGot = 0
+            }
+            while (bodyGot < buf.size) {
+                val r = input.read(buf, bodyGot, buf.size - bodyGot)
+                require(r >= 0) { "conexão fechada no meio do quadro" }
+                bodyGot += r; bytesRead += r
+            }
+            headGot = 0; body = null
+            return decode(buf)
+        }
     }
 
     fun decode(b: ByteArray): CastMessage {
         var i = 0
         var source = ""; var dest = ""; var ns = ""; var payload = ""
         var type = 0
+        var bin: ByteArray? = null
         while (i < b.size) {
             val (tag, afterTag) = readVarint(b, i); i = afterTag
             val field = (tag ushr 3).toInt()
@@ -68,24 +108,17 @@ object CastWire {
                 2 -> {
                     val (len, j) = readVarint(b, i)
                     require(len in 0..(b.size - j).toLong()) { "campo maior que a mensagem" }
+                    val end = j + len.toInt()
+                    if (field == 7) { bin = b.copyOfRange(j, end); i = end; continue }
                     val s = String(b, j, len.toInt(), Charsets.UTF_8)
-                    i = j + len.toInt()
+                    i = end
                     when (field) { 2 -> source = s; 3 -> dest = s; 4 -> ns = s; 6 -> payload = s }
                 }
                 else -> throw IllegalArgumentException("tipo de campo não suportado: ${tag and 7}")
             }
         }
-        require(type == 0) { "só payload de texto é suportado" }
-        return CastMessage(source, dest, ns, payload)
-    }
-
-    private fun readFully(input: InputStream, buf: ByteArray, off: Int, len: Int) {
-        var got = 0
-        while (got < len) {
-            val r = input.read(buf, off + got, len - got)
-            require(r >= 0) { "conexão fechada no meio do quadro" }
-            got += r
-        }
+        require(type == 0 || (type == 1 && bin != null)) { "payload_type não suportado: $type" }
+        return CastMessage(source, dest, ns, payload, if (type == 1) bin else null)
     }
 
     private fun varintField(out: ByteArrayOutputStream, field: Int, v: Long) {
@@ -94,6 +127,10 @@ object CastWire {
 
     private fun stringField(out: ByteArrayOutputStream, field: Int, s: String) {
         val bytes = s.toByteArray(Charsets.UTF_8)
+        writeVarint(out, ((field shl 3) or 2).toLong()); writeVarint(out, bytes.size.toLong()); out.write(bytes)
+    }
+
+    private fun bytesField(out: ByteArrayOutputStream, field: Int, bytes: ByteArray) {
         writeVarint(out, ((field shl 3) or 2).toLong()); writeVarint(out, bytes.size.toLong()); out.write(bytes)
     }
 
