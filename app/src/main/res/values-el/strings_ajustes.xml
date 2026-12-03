@@ -116,4 +116,6 @@
     <string name="cfg_sec_tema">Θέμα και φόντο</string>
     <string name="cfg_sec_leitura">Ανάγνωση</string>
     <string name="cfg_sec_inicio">Αρχική οθόνη</string>
+    <string name="cl_calibrar">Βαθμονόμηση εικόνας</string>
+    <string name="cl_calibrar_det">Μοτίβα δοκιμής: γκρι, σχεδόν μαύρο και σχεδόν λευκό, άκρες, χρώματα και γραμμές</string>
 </resources>

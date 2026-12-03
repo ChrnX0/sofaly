@@ -110,4 +110,6 @@
     <string name="cfg_sec_tema">Tema dan latar</string>
     <string name="cfg_sec_leitura">Membaca</string>
     <string name="cfg_sec_inicio">Layar utama</string>
+    <string name="cl_calibrar">Kalibrasi gambar</string>
+    <string name="cl_calibrar_det">Pola uji: abu-abu, hampir hitam dan hampir putih, tepi, warna, dan garis</string>
 </resources>

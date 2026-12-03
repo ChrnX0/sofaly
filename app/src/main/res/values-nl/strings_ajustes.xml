@@ -116,4 +116,6 @@
     <string name="cfg_sec_tema">Thema en achtergrond</string>
     <string name="cfg_sec_leitura">Lezen</string>
     <string name="cfg_sec_inicio">Startscherm</string>
+    <string name="cl_calibrar">Beeldkalibratie</string>
+    <string name="cl_calibrar_det">Testpatronen: grijs, bijna zwart en bijna wit, randen, kleuren en lijnen</string>
 </resources>

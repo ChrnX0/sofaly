@@ -110,4 +110,6 @@
     <string name="cfg_sec_tema">主题和背景</string>
     <string name="cfg_sec_leitura">阅读</string>
     <string name="cfg_sec_inicio">主屏幕</string>
+    <string name="cl_calibrar">画面校准</string>
+    <string name="cl_calibrar_det">测试图案：灰色、近黑和近白、边缘、颜色和线条</string>
 </resources>

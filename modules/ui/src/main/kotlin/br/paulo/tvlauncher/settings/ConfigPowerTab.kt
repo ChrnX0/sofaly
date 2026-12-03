@@ -152,5 +152,9 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
     linhasAoLigar(c)   // "Ao ligar a TV" (StartupApp): o que abre quando a TV acende
     linhaQr(c, DestinoPainel.FOTOS, R.string.qrd_fotos, R.string.qrd_fotos_det)
     linhaQr(c, DestinoPainel.MURAL, R.string.qrd_mural, R.string.qrd_mural_det)
+    // Calibração da imagem (cinza, quase preto/branco, borda, cores, linhas): ficava só em Avançado › Extras, onde ninguém achava.
+    c.addView(linha(getString(R.string.cl_calibrar), getString(R.string.cl_calibrar_det), seta = true) {
+        startActivity(android.content.Intent(this, CalibracaoActivity::class.java))
+    }, lp())
     extrasDaAba(c, ExtrasAbas.Aba.ENERGIA)
 }

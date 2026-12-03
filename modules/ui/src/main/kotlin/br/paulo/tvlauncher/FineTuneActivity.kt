@@ -124,6 +124,12 @@ class FineTuneActivity : Activity() {
             nomeFormaTodos(m[Math.floorMod(br.paulo.tvlauncher.home.AllAppsLayout.mode(this).ordinal + passo, m.size)]
                 .also { br.paulo.tvlauncher.settings.Extras.definirNumero(this, br.paulo.tvlauncher.home.AllAppsLayout.KEY, it.ordinal) })
         },
+        // Tamanho dos cartões de "Todos os apps" (pedido nº 1 dos concorrentes: escolher quantos cabem por fileira).
+        Ajuste(R.string.aa_tam_titulo, { getString(tamanhosTodos[br.paulo.tvlauncher.home.AllAppsLayout.size(this)]) }) { passo ->
+            val n = Math.floorMod(br.paulo.tvlauncher.home.AllAppsLayout.size(this) + passo, 3)
+            br.paulo.tvlauncher.home.AllAppsLayout.setSize(this, n)
+            getString(tamanhosTodos[n])
+        },
         // Cartões dos apps (itens 3+4, 21/11/2026): as duas propostas para o Paulo comparar vendo a tela.
         Ajuste(R.string.ac_cartoes, { nomeCartoes(br.paulo.tvlauncher.home.AppChannels.mode(this)) }) { passo ->
             val m = br.paulo.tvlauncher.home.AppChannels.CHOICES   // sem "Desligado": a barra única sempre mostra os cartões
@@ -295,6 +301,7 @@ class FineTuneActivity : Activity() {
     })
 
 
+    private val tamanhosTodos = listOf(R.string.st_pequeno, R.string.ck_padrao, R.string.st_grande)
     private fun nomeFormaTodos(k: br.paulo.tvlauncher.home.AllAppsLayout.Mode) = getString(when (k) {
         br.paulo.tvlauncher.home.AllAppsLayout.Mode.SHELVES -> R.string.aa_layout_shelves
         br.paulo.tvlauncher.home.AllAppsLayout.Mode.FOLDERS -> R.string.aa_layout_folders

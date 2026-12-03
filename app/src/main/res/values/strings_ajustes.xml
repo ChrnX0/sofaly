@@ -116,4 +116,6 @@
     <string name="cfg_sec_tema">Theme and background</string>
     <string name="cfg_sec_leitura">Reading</string>
     <string name="cfg_sec_inicio">Home screen</string>
+    <string name="cl_calibrar">Picture calibration</string>
+    <string name="cl_calibrar_det">Test patterns: gray, near-black and near-white, edges, colors and lines</string>
 </resources>

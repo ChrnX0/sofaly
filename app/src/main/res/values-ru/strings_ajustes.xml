@@ -110,4 +110,6 @@
     <string name="cfg_sec_tema">Тема и фон</string>
     <string name="cfg_sec_leitura">Чтение</string>
     <string name="cfg_sec_inicio">Главный экран</string>
+    <string name="cl_calibrar">Калибровка изображения</string>
+    <string name="cl_calibrar_det">Тестовые таблицы: серый, почти чёрный и почти белый, края, цвета и линии</string>
 </resources>

@@ -116,4 +116,6 @@
     <string name="cfg_sec_tema">Tema och bakgrund</string>
     <string name="cfg_sec_leitura">Läsning</string>
     <string name="cfg_sec_inicio">Startskärm</string>
+    <string name="cl_calibrar">Bildkalibrering</string>
+    <string name="cl_calibrar_det">Testmönster: grått, nästan svart och nästan vitt, kanter, färger och linjer</string>
 </resources>

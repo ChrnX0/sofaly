@@ -116,4 +116,6 @@
     <string name="cfg_sec_tema">Тема і фон</string>
     <string name="cfg_sec_leitura">Читання</string>
     <string name="cfg_sec_inicio">Головний екран</string>
+    <string name="cl_calibrar">Калібрування зображення</string>
+    <string name="cl_calibrar_det">Тестові шаблони: сірий, майже чорний і майже білий, краї, кольори та лінії</string>
 </resources>

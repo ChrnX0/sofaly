@@ -116,4 +116,6 @@
     <string name="cfg_sec_tema">Teema ja tausta</string>
     <string name="cfg_sec_leitura">Lukeminen</string>
     <string name="cfg_sec_inicio">Aloitusnäyttö</string>
+    <string name="cl_calibrar">Kuvan kalibrointi</string>
+    <string name="cl_calibrar_det">Testikuviot: harmaa, lähes musta ja lähes valkoinen, reunat, värit ja viivat</string>
 </resources>

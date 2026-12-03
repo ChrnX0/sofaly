@@ -116,4 +116,6 @@
     <string name="cfg_sec_tema">Temă și fundal</string>
     <string name="cfg_sec_leitura">Citire</string>
     <string name="cfg_sec_inicio">Ecran de pornire</string>
+    <string name="cl_calibrar">Calibrarea imaginii</string>
+    <string name="cl_calibrar_det">Modele de test: gri, aproape negru și aproape alb, margini, culori și linii</string>
 </resources>
