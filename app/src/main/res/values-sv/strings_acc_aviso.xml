@@ -5,4 +5,5 @@
     <string name="acc_aviso_texto">Sofaly ber tillgänglighetstjänsten om två saker: se knapptrycken på din fjärrkontroll, så att HOME och långa tryck öppnar Sofaly i stället för Googles launcher, och märka vilken app eller skärm som öppnas (bara namnet). Om du ber om det från hemmets webbpanel kan den också ta en bild av tv-skärmen och visa på din telefon. Den läser inte andra appars text och sparar eller skickar inte dina knapptryck. Du kan stänga av den när som helst i tillgänglighetsinställningarna.</string>
     <string name="acc_aviso_sim">Jag godkänner</string>
     <string name="acc_aviso_nao">Inte nu</string>
+    <string name="acc_aviso_onde">I listan som öppnas: gå ner till ”%1$s” och slå på det.</string>
 </resources>

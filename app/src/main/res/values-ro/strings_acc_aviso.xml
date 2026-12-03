@@ -5,4 +5,5 @@
     <string name="acc_aviso_texto">Sofaly cere serviciului de accesibilitate două lucruri: să vadă apăsările de taste ale telecomenzii, astfel încât HOME și tastele apăsate lung să deschidă Sofaly în loc de launcherul Google, și să observe ce aplicație sau ecran se deschide (doar numele). Dacă cereți din panoul web al casei, poate face și o fotografie a ecranului TV pentru a o arăta pe telefon. Nu citește textul altor aplicații și nu salvează și nu trimite apăsările de taste. Îl puteți opri oricând din setările de accesibilitate.</string>
     <string name="acc_aviso_sim">Sunt de acord</string>
     <string name="acc_aviso_nao">Nu acum</string>
+    <string name="acc_aviso_onde">În lista care se deschide, coboară până la „%1$s” și activează.</string>
 </resources>

@@ -23,7 +23,10 @@ class AcessibilidadeAvisoActivity : Activity() {
             }
         }
         val agoraNao = Estilo.botao(this, getString(R.string.acc_aviso_nao)).apply { setOnClickListener { finish() } }
-        setContentView(Estilo.dialogo(this, null, getString(R.string.acc_aviso_titulo), getString(R.string.acc_aviso_texto),
+        setContentView(Estilo.dialogo(this, null, getString(R.string.acc_aviso_titulo),
+            // O caminho em texto: o Google TV abre a lista no topo (foco no TalkBack) e ignora o destaque da nossa linha, e
+            // não tem a página do serviço (Revisão na Sala, 03/12/2026, play-test-485028).
+            getString(R.string.acc_aviso_texto) + "\n\n" + getString(R.string.acc_aviso_onde, getString(R.string.lbl_teclas)),
             listOf(agoraNao, concordo), larguraDp = 720))
         agoraNao.requestFocus()
     }

@@ -5,4 +5,5 @@
     <string name="acc_aviso_texto">Sofaly chiede al servizio di Accessibilità due cose: vedere i tasti premuti sul telecomando, così HOME e i tasti a pressione lunga aprono Sofaly invece del launcher di Google, e accorgersi di quale app o schermata si apre (solo il nome). Se lo chiedi dal pannello web di casa, può anche fotografare lo schermo della TV per mostrarlo sul telefono. Non legge il testo delle altre app e non salva né invia i tasti premuti. Puoi disattivarlo quando vuoi nelle impostazioni di Accessibilità.</string>
     <string name="acc_aviso_sim">Accetto</string>
     <string name="acc_aviso_nao">Non ora</string>
+    <string name="acc_aviso_onde">Nell’elenco che si apre, scorri fino a “%1$s” e attivalo.</string>
 </resources>
