@@ -85,9 +85,5 @@ object Localizacao {
     fun arredondar(v: Double): Double = Math.round(v * 100) / 100.0
 
     /** Distância aproximada em km entre dois pontos (boa para escolher a estação mais perto). */
-    fun km(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
-        val x = Math.toRadians(lon2 - lon1) * Math.cos(Math.toRadians((lat1 + lat2) / 2))
-        val y = Math.toRadians(lat2 - lat1)
-        return Math.sqrt(x * x + y * y) * 6371.0
-    }
+    fun km(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double = CidadesOffline.km(lat1, lon1, lat2, lon2)
 }
