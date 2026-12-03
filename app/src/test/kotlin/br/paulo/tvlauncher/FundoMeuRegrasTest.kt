@@ -109,4 +109,17 @@ class FundoMeuRegrasTest {
         assertTrue("a antiga é solta no fim da fusão", fusao > 0 && solta > fusao)
         assertTrue("com vídeo na troca, a atual sai antes (SurfaceView não esmaece)", src.contains("val comVideo ="))
     }
+
+    @Test fun mesmaFotoPorDoisCaminhosEntraUmaVez() {
+        val d = java.nio.file.Files.createTempDirectory("palco").toFile()
+        try {
+            val a = java.io.File(d, "usb").apply { mkdirs() }; val b = java.io.File(d, "interno").apply { mkdirs() }
+            fun foto(pasta: java.io.File, nome: String, bytes: Int) = java.io.File(pasta, nome).apply { writeBytes(ByteArray(bytes)) }
+            val usb = foto(a, "Blurry Vactual.png", 10); val copia = foto(b, "Blurry Vactual.png", 10)
+            val outra = foto(a, "praia.jpg", 20); val mesmoNomeOutraFoto = foto(b, "praia.jpg", 30)
+            val viaLink = java.io.File(a, "../usb/praia.jpg")   // mesmo arquivo por outro caminho
+            val r = FundoMeuRegras.semRepetidas(listOf(usb, copia, outra, viaLink, mesmoNomeOutraFoto))
+            assertEquals(listOf(usb, outra, mesmoNomeOutraFoto), r)   // cópia (nome+tamanho) e caminho repetido saem; tamanho diferente fica
+        } finally { d.deleteRecursively() }
+    }
 }

@@ -492,8 +492,15 @@ class PodcastPlayerActivity : Activity() {
         // A raiz, e não o foco atual: no 1º desenho ela ainda não tinha o foco (o requestFocus vem num post) e a descrição
         // ficava vazia até a 1ª tecla (auditoria de acessibilidade, 02/12/2026).
         val raiz = raizFoco ?: window.decorView.findFocus() ?: return
-        raiz.contentDescription = listOfNotNull(itemFila ?: rotuloBotao.text?.toString(), titulo.text?.toString(), podcast.text?.toString())
+        // Com o texto da fala aberto a descrição é a frase de agora (desenharPalco): o redesenho do serviço não a troca.
+        if (palcoAberto) return
+        val fala = listOfNotNull(itemFila ?: rotuloBotao.text?.toString(), titulo.text?.toString(), podcast.text?.toString())
             .filter { it.isNotBlank() }.joinToString(", ")
+        // Um VIEW_FOCUSED só quando a fala muda (caça r26, 03/12/2026): o atualizar() roda a cada aviso do serviço (dois
+        // por ⏯, cada buffering, cada pedaço do texto gerado) e o TalkBack repetia "Pausar, episódio, podcast" sem tecla.
+        // Cada passo das setas troca a fala, então ainda fala uma vez; ⏸ → "Continuar" também (o rótulo muda).
+        if (raiz.contentDescription?.toString() == fala) return
+        raiz.contentDescription = fala
         raiz.sendAccessibilityEvent(android.view.accessibility.AccessibilityEvent.TYPE_VIEW_FOCUSED)
     }
 
@@ -651,6 +658,9 @@ class PodcastPlayerActivity : Activity() {
         val p = palco ?: return
         p.animate().alpha(0f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_QUICK).withEndAction { p.visibility = View.GONE }.start()
         p.visibility = View.GONE
+        // Fechar o texto sempre fala o botão de novo: com o texto ainda sendo gerado a raiz guardava a fala do botão, e o
+        // desenharFoco (que só fala quando a fala muda) ficava mudo ao fechar.
+        raizFoco?.contentDescription = null
         desenharFoco(true)
     }
 

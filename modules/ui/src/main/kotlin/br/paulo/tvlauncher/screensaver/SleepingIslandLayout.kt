@@ -287,7 +287,8 @@ class SleepingIslandLayout(
             cartaoCapa.setImageBitmap(capaDaVez); cartaoCapa.visibility = if (capaDaVez != null) View.VISIBLE else View.GONE
             (cartaoPonto.background as GradientDrawable).setColor(if (e.atencao) Estilo.ATENCAO else 0xB3FFFFFF.toInt())
             cartaoPonto.visibility = if (capaDaVez != null) View.GONE else View.VISIBLE
-            val rotulo = if (e.tipo == BarraIlha.Tipo.TOCANDO) ctx.getString(R.string.extras_tocando) else BarraIlha.contador(fila, passo)
+            // O rótulo só diz o que é quando o título não diz (a música); o "1/2" solto em cima do título parecia um erro na foto.
+            val rotulo = if (e.tipo == BarraIlha.Tipo.TOCANDO) ctx.getString(R.string.extras_tocando) else ""
             cartaoRotulo.text = rotulo; cartaoRotulo.visibility = if (rotulo.isEmpty()) View.GONE else View.VISIBLE
             cartaoTitulo.text = t
             cartaoDetalhe.text = det; cartaoDetalhe.visibility = if (det.isEmpty()) View.GONE else View.VISIBLE

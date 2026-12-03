@@ -241,3 +241,7 @@ which references shaped the result.
 - `dumpsys package` repeats `runtime permissions:` per Android user: deduplicate, keep user 0.
 - Filenames with spaces from `ls -la`: the name is fields 8+ joined, not the last token.
 - A CSS class with `display` beats the UA `[hidden]` rule: keep `[hidden] { display: none !important; }`.
+- TalkBack slow on the HOME (02/12/2026): Android sends TYPE_WINDOW_CONTENT_CHANGED for every change of any view, even
+  ones hidden by a NO_HIDE_DESCENDANTS ancestor or under a GONE one, and a non-important ViewGroup hands its notice to
+  the nearest important ancestor. No `accessibilityLiveRegion` on a container with ticking children (announce real
+  changes once instead); decorative/hidden subtrees go through `ReaderQuiet` (`:ui`). Ceilings: `HomeEventosLeitorTest` (-Ptelas).
