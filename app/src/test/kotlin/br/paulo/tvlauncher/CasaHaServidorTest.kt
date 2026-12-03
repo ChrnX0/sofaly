@@ -2,9 +2,8 @@ package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.network.CasaHA
 import br.paulo.tvlauncher.telas.ChaveiroDeTeste
-import com.sun.net.httpserver.HttpServer
 import java.net.InetAddress
-import java.net.InetSocketAddress
+import java.net.ServerSocket
 import java.util.concurrent.CopyOnWriteArrayList
 import org.json.JSONObject
 import org.junit.After
@@ -37,7 +36,7 @@ class CasaHaServidorTest {
     private class Pedido(val metodo: String, val caminho: String, val auth: String?, val corpo: String)
     private val pedidos = CopyOnWriteArrayList<Pedido>()
     private var codigo = 200
-    private lateinit var servidor: HttpServer
+    private lateinit var servidor: ServerSocket
     private val foto = byteArrayOf(0xFF.toByte(), 0xD8.toByte(), 1, 2, 3, 4)
 
     private val estados = """[
@@ -50,24 +49,42 @@ class CasaHaServidorTest {
 
     @Before fun prepara() {
         ChaveiroDeTeste.instalar(); AppContext.app = ctx
-        servidor = HttpServer.create(InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0)
-        servidor.createContext("/") { x ->
-            val corpo = x.requestBody.readBytes().toString(Charsets.UTF_8)
-            pedidos += Pedido(x.requestMethod, x.requestURI.path, x.requestHeaders.getFirst("Authorization"), corpo)
-            val (tipo, bytes) = when {
-                x.requestURI.path == "/api/states" -> "application/json" to estados.toByteArray()
-                x.requestURI.path.startsWith("/api/camera_proxy/") -> "image/jpeg" to foto
-                else -> "application/json" to "[]".toByteArray()
+        servidor = ServerSocket(0, 50, InetAddress.getLoopbackAddress())
+        Thread {
+            while (!servidor.isClosed) {
+                val c = try { servidor.accept() } catch (e: Exception) { break }
+                try {
+                    c.soTimeout = 5000
+                    val ent = c.getInputStream().buffered()
+                    fun linha(): String { val sb = StringBuilder(); while (true) { val b = ent.read(); if (b < 0 || b == '\n'.code) break; if (b != '\r'.code) sb.append(b.toChar()) }; return sb.toString() }
+                    val pedido = linha().split(" ")
+                    var auth: String? = null; var tam = 0
+                    while (true) {
+                        val h = linha(); if (h.isEmpty()) break
+                        val (k, v) = h.split(":", limit = 2).let { it[0].trim().lowercase() to it.getOrElse(1) { "" }.trim() }
+                        if (k == "authorization") auth = v
+                        if (k == "content-length") tam = v.toInt()
+                    }
+                    val corpo = ByteArray(tam).also { var n = 0; while (n < tam) { val r = ent.read(it, n, tam - n); if (r < 0) break; n += r } }.toString(Charsets.UTF_8)
+                    val caminho = pedido[1].substringBefore('?')
+                    pedidos += Pedido(pedido[0], caminho, auth, corpo)
+                    val (tipo, bytes) = when {
+                        caminho == "/api/states" -> "application/json" to estados.toByteArray()
+                        caminho.startsWith("/api/camera_proxy/") -> "image/jpeg" to foto
+                        else -> "application/json" to "[]".toByteArray()
+                    }
+                    val sai = c.getOutputStream()
+                    if (codigo == 200) {
+                        sai.write("HTTP/1.1 200 OK\r\nContent-Type: $tipo\r\nContent-Length: ${bytes.size}\r\nConnection: close\r\n\r\n".toByteArray()); sai.write(bytes)
+                    } else sai.write("HTTP/1.1 $codigo X\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
+                    sai.flush()
+                } catch (e: Exception) { /* conexão cortada pelo teste */ } finally { runCatching { c.close() } }
             }
-            x.responseHeaders.add("Content-Type", tipo)
-            x.sendResponseHeaders(codigo, if (codigo == 200) bytes.size.toLong() else -1)
-            if (codigo == 200) x.responseBody.use { it.write(bytes) } else x.close()
-        }
-        servidor.start()
-        assertNull(CasaHA.configurar(ctx, "http://127.0.0.1:${servidor.address.port}", token))
+        }.apply { isDaemon = true }.start()
+        assertNull(CasaHA.configurar(ctx, "http://127.0.0.1:${servidor.localPort}", token))
     }
 
-    @After fun limpa() { servidor.stop(0); CasaHA.esquecer(ctx) }
+    @After fun limpa() { servidor.close(); CasaHA.esquecer(ctx) }
 
     @Test fun tokenFicaCifradoENaoVaiParaAsPreferencias() {
         assertTrue(CasaHA.configurado(ctx))
