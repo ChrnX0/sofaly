@@ -118,7 +118,8 @@ object Rotinas {
         // (a de "uma vez" rodava amanhã sozinha). O rodar agenda a seguinte (caça 03/12/2026).
         val armadaId = sp.getInt(ARMADA_ID, 0)
         val armadaEm = sp.getLong(ARMADA_EM, 0)
-        if (recuperar && recuperavel(armadaId, armadaEm, System.currentTimeMillis())) {
+        // Só se ela ainda existe e está ligada: desligar a rotina logo depois da hora também passa por aqui (gravar).
+        if (recuperar && recuperavel(armadaId, armadaEm, System.currentTimeMillis()) && listar(ctx).any { it.id == armadaId && it.ativa }) {
             Log.w(TAG, "rotina $armadaId não rodou na hora: rodando agora")
             rodar(ctx, armadaId, peloAlarme = true)
             return
@@ -202,11 +203,14 @@ object Rotinas {
             return
         }
         val previsto = horaPrevista(r, agora)
-        if (repetida(peloAlarme, previsto, sp.getLong(RODOU_EM, 0))) {
+        // Conferir e marcar juntos: a HOME (fila de fundo) e o RotinaReceiver (thread da tela) podem chegar no mesmo instante.
+        val jaRodou = synchronized(this) {
+            repetida(peloAlarme, previsto, sp.getLong(RODOU_EM, 0)).also { if (!it && peloAlarme) sp.edit().putLong(RODOU_EM, previsto).apply() }
+        }
+        if (jaRodou) {
             Log.i(TAG, "rotina $id já rodou neste horário: não repito")
             agendar(ctx, maxOf(previsto, agora - 5 * 60_000L)); return
         }
-        if (peloAlarme) sp.edit().putLong(RODOU_EM, previsto).apply()
         // Só há UM alarme no sistema (o da mais próxima). Duas rotinas no mesmo minuto: rodam juntas aqui; antes, a
         // segunda era empurrada para o dia seguinte pelo agendar logo abaixo, e nunca rodava (revisão de 15/11/2026).
         val juntas = listOf(r) + mesmoHorario(todas, r, previsto)

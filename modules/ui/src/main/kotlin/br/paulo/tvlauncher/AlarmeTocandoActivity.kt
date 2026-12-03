@@ -55,7 +55,7 @@ class AlarmeTocandoActivity : Activity() {
     /** Título com o nome do alarme ou do timer: um timer que acaba durante este junta o nome dele aqui. */
     private var titulo: TextView? = null
     /** Esta tela pausou o "Ouvir" (rádio, podcast) para o fim do timer: devolve ao fechar. */
-    private var pausouOuvir = false
+    @Volatile private var pausouOuvir = false   // escrito na thread de fundo do calarOuvir, lido no onDestroy
     private var player: MediaPlayer? = null
     private var canal: androidx.media3.exoplayer.ExoPlayer? = null   // ideia 30: o áudio do último canal no lugar do som
     // O som suave já assumiu (20 s sem canal, ou erro): a busca da fonte que chega depois não abre mais nada. Antes ela
@@ -373,7 +373,7 @@ class AlarmeTocandoActivity : Activity() {
             Log.i("TvLauncher.Alarme", "Ouvir tocando: ${if (doTimer) "pausa" else "para"} para o alarme")
             br.paulo.tvlauncher.listen.OuvirEstado.comandar(app,
                 if (doTimer) br.paulo.tvlauncher.listen.OuvirEstado.PAUSAR else br.paulo.tvlauncher.listen.OuvirEstado.PARAR)
-            if (doTimer) runOnUiThread { pausouOuvir = true }
+            if (doTimer) pausouOuvir = true   // direto: pelo runOnUiThread a tela podia fechar antes e o CONTINUAR não ia
         }
     }
 
