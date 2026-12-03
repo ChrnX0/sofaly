@@ -18,7 +18,7 @@ class AcessibilidadeAvisoActivity : Activity() {
         val concordo = Estilo.botao(this, getString(R.string.acc_aviso_sim)).apply {
             setOnClickListener {
                 // Já na linha do nosso serviço (página dele no API 31+, ou a lista com a nossa linha em destaque).
-                startActivity(AccessibilityPage.intent(this).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                startActivity(AccessibilityPage.intent(this@AcessibilidadeAvisoActivity).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 finish()
             }
         }
