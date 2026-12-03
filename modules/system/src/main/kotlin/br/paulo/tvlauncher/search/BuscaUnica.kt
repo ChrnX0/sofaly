@@ -49,7 +49,8 @@ object BuscaUnica {
         return when {
             n == t -> 0
             n.startsWith(t) -> 1
-            n.split(' ').any { it.startsWith(palavras[0]) } -> 2
+            // Escrita sem espaço (CJK, tailandês): o meio do nome conta como começo de palavra ("新闻" em "中央电视台新闻").
+            n.split(' ').any { it.startsWith(palavras[0]) } || PlayerFiltro.spacelessScript(palavras[0]) -> 2
             else -> 3
         }
     }
@@ -111,7 +112,7 @@ object BuscaUnica {
     fun agrupar(itens: List<Lembretes.Candidato>): List<Pair<Lembretes.Candidato, Int>> {
         val grupos = LinkedHashMap<String, MutableList<Lembretes.Candidato>>()
         for (c in itens.sortedWith(compareBy({ it.programa.inicio }, { it.numero })))
-            grupos.getOrPut("${PlayerFiltro.normalizar(c.programa.titulo)}|${c.programa.inicio}") { ArrayList() } += c
+            grupos.getOrPut("${PlayerFiltro.sameNameKey(c.programa.titulo)}|${c.programa.inicio}") { ArrayList() } += c
         return grupos.values.map { it.first() to it.size - 1 }
     }
 

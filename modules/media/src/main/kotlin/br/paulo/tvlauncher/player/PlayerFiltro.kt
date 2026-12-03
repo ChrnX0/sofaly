@@ -124,15 +124,147 @@ object PlayerFiltro {
 
     // ---------------------------------------------------------------- busca
 
-    /** Minúsculas, sem acento e só letras/números separados por um espaço: "Esporte Interativo HD" ~ "esporte inter". */
-    fun normalizar(s: String): String =
-        Normalizer.normalize(s, Normalizer.Form.NFD).replace(ACENTOS, "").lowercase()
-            .replace(NAO_ALFANUM, " ").trim()
+    /**
+     * Minúsculas, sem acento e só letras/números separados por um espaço: "Esporte Interativo HD" ~ "esporte inter".
+     *
+     * Caça de 03/12/2026: antes só sobrava a-z/0-9, e nome em cirílico, árabe, grego, CJK, tailandês, hebraico ou
+     * devanágari virava texto vazio (a busca não achava, e séries M3U de nomes diferentes viravam uma só). Agora:
+     *  - texto latino sai EXATAMENTE como antes (teste de ouro em PlayerFilterScriptsTest): a-z/0-9 ficam; letra latina
+     *    que não vira a-z ("ß", "ø", "ı") e qualquer símbolo continuam separando. Chaves já gravadas não mudam;
+     *  - letras e números das outras escritas ficam, em minúscula; o sigma final vira sigma ("ς" = "σ");
+     *  - acento só sai do latino, do grego e do cirílico ("Ελλάδα" = "ελλαδα", "Ё" = "е"). Marca de tailandês,
+     *    devanágari, kana etc. é parte da letra e fica ("ช่อง", "हिन्दी", "ガ"); a saída volta composta (NFC);
+     *  - latino colado em outra escrita vira duas palavras ("CCTV5体育" = "cctv5 体育"): as palavras latinas saem as
+     *    mesmas de antes, e as regras por palavra latina (esporte, país, número) seguem valendo;
+     *  - largura cheia/meia vira a normal ("ＣＣＴＶ１" = "cctv1", antes sumia); dígito de outra escrita vira 0-9 ("٢" = "2");
+     *    o tatweel árabe (alongamento, "ـ") some sem separar.
+     * Escrita sem espaço entre palavras (CJK, tailandês...): ver [spacelessScript].
+     */
+    fun normalizar(s: String): String {
+        if (s.all { it < '\u0080' }) return normalizarAscii(s)
+        val d = Normalizer.normalize(foldWidth(s), Normalizer.Form.NFD)
+        val out = StringBuilder(d.length)
+        var ultimo = NADA          // o que foi a última letra posta: NADA (ou separador), LATINO ou OUTRA escrita
+        var marcasFicam = false    // a letra de antes é de uma escrita cujas marcas fazem parte dela (não latino/grego/cirílico)
+        var semEspaco = false      // a letra de antes é de escrita sem espaço (CJK, tailandês...)
+        var separar = false        // separador pendente: vira um espaço só se vier outra letra
+        var ascii = true
+        fun por(cp: Int, tipo: Int) {
+            if (out.isNotEmpty() && (separar || (ultimo != NADA && ultimo != tipo))) out.append(' ')
+            separar = false
+            out.appendCodePoint(cp)
+            if (cp >= 0x80) ascii = false
+            ultimo = tipo
+        }
+        var i = 0
+        while (i < d.length) {
+            val cp = d.codePointAt(i); i += Character.charCount(cp)
+            val tipo = Character.getType(cp)
+            if (tipo == Character.NON_SPACING_MARK.toInt() || tipo == Character.COMBINING_SPACING_MARK.toInt() ||
+                tipo == Character.ENCLOSING_MARK.toInt()) {
+                when {
+                    ehSeletorDeVariante(cp) -> {}                                      // emoji/ideograma: só aparência
+                    marcasFicam -> { out.appendCodePoint(cp); ascii = false }           // parte da letra de antes
+                    tipo == Character.NON_SPACING_MARK.toInt() -> {}                   // acento: some, como sempre
+                    else -> { separar = true; marcasFicam = false; semEspaco = false }  // como antes: separa
+                }
+                continue
+            }
+            val lc = Character.toLowerCase(cp)
+            if (lc in 'a'.code..'z'.code || lc in '0'.code..'9'.code) {
+                por(lc, LATINO); marcasFicam = false; semEspaco = false; continue
+            }
+            if (cp < 0x80) { separar = true; marcasFicam = false; semEspaco = false; continue }
+            val escrita = Character.UnicodeScript.of(cp)
+            when {
+                cp == TATWEEL && ultimo == OUTRA && !separar -> {}
+                escrita == Character.UnicodeScript.LATIN || escrita == Character.UnicodeScript.COMMON ||
+                    escrita == Character.UnicodeScript.INHERITED || escrita == Character.UnicodeScript.UNKNOWN -> {
+                    // A marca de som longo do japonês ("ー", comum a várias escritas) é parte da palavra em kana.
+                    if (tipo == Character.MODIFIER_LETTER.toInt() && semEspaco && ultimo == OUTRA && !separar) {
+                        out.appendCodePoint(cp); ascii = false
+                    } else { separar = true; marcasFicam = false; semEspaco = false }
+                }
+                Character.isDigit(cp) -> { por('0'.code + Character.digit(cp, 10), OUTRA); marcasFicam = false; semEspaco = false }
+                Character.isLetter(cp) || tipo == Character.LETTER_NUMBER.toInt() -> {
+                    por(if (lc == SIGMA_FINAL) SIGMA else lc, OUTRA)
+                    marcasFicam = escrita != Character.UnicodeScript.GREEK && escrita != Character.UnicodeScript.CYRILLIC
+                    semEspaco = escrita in SEM_ESPACO
+                }
+                else -> { separar = true; marcasFicam = false; semEspaco = false }
+            }
+        }
+        val r = out.toString()
+        return if (ascii) r else Normalizer.normalize(r, Normalizer.Form.NFC)
+    }
 
-    // Compiladas uma vez (12/11/2026): criar o Regex a cada chamada custava mais que a troca em si, e a busca única
-    // normaliza dezenas de milhares de nomes por tecla.
-    private val ACENTOS = Regex("""\p{Mn}+""")
-    private val NAO_ALFANUM = Regex("""[^a-z0-9]+""")
+    /** A regra de sempre para texto só ASCII (o caso comum, sem custo novo: a busca normaliza dezenas de milhares de nomes). */
+    private fun normalizarAscii(s: String): String {
+        val out = StringBuilder(s.length)
+        var separar = false
+        for (ch in s) {
+            val c = if (ch in 'A'..'Z') ch + 32 else ch
+            if (c in 'a'..'z' || c in '0'..'9') {
+                if (separar && out.isNotEmpty()) out.append(' ')
+                separar = false
+                out.append(c)
+            } else separar = true
+        }
+        return out.toString()
+    }
+
+    /** Formas de largura cheia/meia (FF00-FFEF, comuns em listas chinesas e japonesas) viram as normais, por NFKC. */
+    private fun foldWidth(s: String): String {
+        if (s.none { it in '＀'..'￯' }) return s
+        val out = StringBuilder(s.length)
+        var i = 0
+        while (i < s.length) {
+            if (s[i] !in '＀'..'￯') { out.append(s[i++]); continue }
+            val ini = i
+            while (i < s.length && s[i] in '＀'..'￯') i++
+            out.append(Normalizer.normalize(s.substring(ini, i), Normalizer.Form.NFKC))
+        }
+        return out.toString()
+    }
+
+    /**
+     * Chave de "é o mesmo nome?" (juntar séries M3U, juntar o mesmo programa em vários canais): o [normalizar] sem os
+     * espaços, ou, num nome sem nenhuma letra nem número ("★★★", "🎬"), o próprio texto sem espaços e em minúscula, para
+     * dois nomes só de símbolo diferentes não virarem a mesma chave vazia. Texto latino com letra: a mesma de antes.
+     */
+    fun sameNameKey(s: String): String =
+        normalizar(s).replace(" ", "").ifEmpty { s.filterNot { it.isWhitespace() }.lowercase() }
+
+    private fun ehSeletorDeVariante(cp: Int) = cp in 0xFE00..0xFE0F || cp in 0xE0100..0xE01EF
+
+    /**
+     * [palavra] (já normalizada) é de uma escrita sem espaço entre as palavras (chinês, japonês, coreano colado,
+     * tailandês, laosiano, khmer, birmanês, tibetano)? Nessas, a palavra procurada pode estar em qualquer ponto do nome
+     * ("新闻" em "中央电视台新闻"), então quem só aceita começo de palavra deve aceitar também o meio.
+     */
+    fun spacelessScript(palavra: String): Boolean {
+        var i = 0
+        while (i < palavra.length) {
+            val cp = palavra.codePointAt(i); i += Character.charCount(cp)
+            if (cp >= 0x2E80 || cp in 0x0E00..0x0FFF || cp in 0x1000..0x109F || cp in 0x1780..0x17FF || cp in 0x1100..0x11FF) {
+                if (Character.UnicodeScript.of(cp) in SEM_ESPACO) return true
+            }
+        }
+        return false
+    }
+
+    private const val NADA = 0
+    private const val LATINO = 1
+    private const val OUTRA = 2
+    private const val TATWEEL = 0x0640
+    private const val SIGMA_FINAL = 0x03C2
+    private const val SIGMA = 0x03C3
+    private val SEM_ESPACO = java.util.EnumSet.of(
+        Character.UnicodeScript.HAN, Character.UnicodeScript.HIRAGANA, Character.UnicodeScript.KATAKANA,
+        Character.UnicodeScript.HANGUL, Character.UnicodeScript.BOPOMOFO, Character.UnicodeScript.THAI,
+        Character.UnicodeScript.LAO, Character.UnicodeScript.KHMER, Character.UnicodeScript.MYANMAR,
+        Character.UnicodeScript.TIBETAN,
+    )
 
     /**
      * Busca por nome do canal e pelo programa que está passando (`programa` devolve o título de agora, ou null).

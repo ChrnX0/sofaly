@@ -49,11 +49,18 @@ object M3uVod {
         return nome.substring(m.range.last + 1).trim().trimStart('-', '|', ':', '.', '_').trim()
     }
 
-    /** Id da série: o nome sem acento, caixa e pontuação, e o grupo (duas séries com o mesmo nome em grupos diferentes). */
+    /**
+     * Id da série: o nome sem acento, caixa e pontuação, e o grupo (duas séries com o mesmo nome em grupos diferentes).
+     * Caça de 03/12/2026: nome em outra escrita (cirílico, árabe, CJK...) ou só de símbolo virava a mesma id vazia no
+     * grupo, e as séries se juntavam numa só (episódios de mesmo número sumiam). Agora vale o [PlayerFiltro.sameNameKey];
+     * nome latino dá a MESMA id de antes (teste de ouro), então o "Continuar" e os vistos já gravados na TV continuam.
+     */
     fun idSerie(nome: String, grupo: String): String {
-        val n = PlayerFiltro.normalizar(Vod.nomeLimpo(nome)).filter { it.isLetterOrDigit() }
+        val n = PlayerFiltro.sameNameKey(Vod.nomeLimpo(nome))
         val chave = n + "|" + PlayerFiltro.normalizar(grupo)
-        return "m" + Integer.toHexString(chave.hashCode()) + n.take(24)
+        // Corta em 24 sem partir um emoji/ideograma ao meio (meio par de surrogates estraga a chave gravada em JSON).
+        val corte = if (n.length > 24 && Character.isLowSurrogate(n[24])) 23 else 24
+        return "m" + Integer.toHexString(chave.hashCode()) + n.take(corte)
     }
 
     /** Separa filmes e séries das entradas de uma lista M3U. Os canais ao vivo ficam de fora. */
