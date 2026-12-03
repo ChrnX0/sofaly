@@ -153,7 +153,16 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
         strip = StripLayer(ctx)
         addView(strip, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
-        setOnFocusChangeListener { _, _ -> posicionar(animar = false); anunciar() }
+        // O Android já manda o TYPE_VIEW_FOCUSED de quem ganhou o foco (View.onFocusChanged, antes deste ouvinte, com a
+        // descrição de agora): mandar outro aqui dava dois por volta à cruz (caça TalkBack lento, 02/12/2026). Mas o dele
+        // leva a descrição de ANTES deste ouvinte: no 1º foco (antes de qualquer anunciar) ou com o item trocado sem foco,
+        // ela é nula ou velha. Só então vai o nosso, com o rótulo novo (o leitor fala o último).
+        setOnFocusChangeListener { _, ganhou ->
+            val antes = contentDescription?.toString()
+            posicionar(animar = false)
+            anunciar(evento = false)
+            if (ganhou && isFocused && contentDescription?.toString() != antes) sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_FOCUSED)
+        }
     }
 
     /** Troca o conteúdo. Mesmos ids: atualiza no lugar. Ids diferentes: refaz o estado e mantém o lugar ([CruzLogica.reajustar]). */
@@ -385,17 +394,59 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
 
     // ------------------------------------------------------------------ TalkBack
 
-    /** O leitor de tela ouve "Assistir, Séries, T1 E4", e a dica de teclas na 1ª vez que a cruz ganha o foco. */
-    private fun anunciar(falar: Boolean = true) {
+    /**
+     * O leitor de tela ouve "Assistir, Séries, T1 E4", e a dica de teclas na 1ª vez que a cruz ganha o foco.
+     * [falar] = false (tique de 1 min): o texto novo vale para quem perguntar (o nó do leitor e [getContentDescription]),
+     * mas sem aviso de mudança: gravar a contentDescription manda um TYPE_WINDOW_CONTENT_CHANGED, e o TalkBack fala de
+     * novo o item em foco cuja descrição mudou (a barra de progresso andando falava a cada minuto). [evento] = false: sem
+     * o nosso TYPE_VIEW_FOCUSED (o Android já mandou o dele ao dar o foco).
+     */
+    private fun anunciar(falar: Boolean = true, evento: Boolean = true) {
         val c = categoriaAtual() ?: return
         val i = itemAtual() ?: return
         // As linhas do item sem o que a situação já diz, como na tela (o leitor falava "falta 1 h 36 min" duas vezes;
         // teste 100%, 24/11/2026).
         val linhas = CruzLogica.partes(i.sub, CruzLogica.tirarDoItem(i.situacao)).let { listOf(it.principal) + it.detalhes }.filter { it.isNotEmpty() }.joinToString("\n")
-        contentDescription = listOf(c.nome, i.nome, i.situacao?.let { it.rotulo + " " + it.texto }.orEmpty(), linhas, posicaoNaFila(c)).filter { it.isNotEmpty() }.joinToString(", ")
-        if (!falar) return
-        if (isFocused) sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_FOCUSED)
+        val rotulo = listOf(c.nome, i.nome, i.situacao?.let { it.rotulo + " " + it.texto }.orEmpty(), linhas, posicaoNaFila(c)).filter { it.isNotEmpty() }.joinToString(", ")
+        if (!falar) { rotuloQuieto = rotulo.takeIf { it != super.getContentDescription()?.toString() }; return }
+        rotuloQuieto = null
+        // Um aviso só (TYPE_WINDOW_CONTENT_CHANGED de descrição, e só se mudou; o Android não avisa a mesma descrição)
+        // e o foco logo atrás, no mesmo quadro. O desenho do passo (StripLayer) não avisa nada: ver [notifySubtreeAccessibilityStateChanged].
+        contentDescription = rotulo
+        if (evento && isFocused) sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_FOCUSED)
         br.paulo.tvlauncher.input.VozFoco.anunciar(this)   // LER_FOCO: o foco não sai da cruz, então ela mesma avisa a voz
+    }
+
+    /** O rótulo novo do tique de 1 min, ainda sem aviso; o próximo passo grava na contentDescription de verdade. */
+    private var rotuloQuieto: String? = null
+
+    override fun getContentDescription(): CharSequence? = rotuloQuieto ?: super.getContentDescription()
+
+    // O evento leva a descrição do campo do Android, não a de [getContentDescription]: o do tique também vale aqui.
+    override fun onInitializeAccessibilityEvent(event: AccessibilityEvent) {
+        super.onInitializeAccessibilityEvent(event)
+        event.contentDescription = contentDescription
+    }
+
+    /**
+     * Tudo o que se desenha dentro da cruz (StripLayer) é invisível para o leitor (NO_HIDE_DESCENDANTS): quem fala é a
+     * cruz, pela descrição. Mesmo assim o Android avisava o TalkBack de cada setText, translationX, alpha, layout e
+     * removeView lá dentro (cerca de 20 pedidos por passo, de views que o TalkBack não acha: "node is null" no log dele).
+     * Aqui eles param (o teste pega isso nos passos do controle). A rolagem do texto que não cabe também é barrada antes,
+     * pelo ReaderQuiet.Frame da raiz. Caça TalkBack lento, 02/12/2026.
+     */
+    override fun notifySubtreeAccessibilityStateChanged(child: View, source: View, changeType: Int) {
+        if (child === strip) return
+        super.notifySubtreeAccessibilityStateChanged(child, source, changeType)
+    }
+
+    override fun onRequestSendAccessibilityEvent(child: View, event: AccessibilityEvent): Boolean =
+        child !== strip && super.onRequestSendAccessibilityEvent(child, event)
+
+    /** O texto do evento é só o da cruz (a descrição): os textos escondidos do StripLayer entravam velhos no TYPE_VIEW_FOCUSED. */
+    override fun dispatchPopulateAccessibilityEvent(event: AccessibilityEvent): Boolean {
+        onPopulateAccessibilityEvent(event)
+        return false   // como uma View sem filhos: quem junta textos de vários irmãos continua juntando
     }
 
     /** "3 de 9": quanto falta no mundo (só para o leitor de tela; na barra única o texto não aparece). */
