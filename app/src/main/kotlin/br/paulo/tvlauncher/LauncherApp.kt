@@ -89,6 +89,7 @@ class LauncherApp : Application() {
         if (android.os.Build.VERSION.SDK_INT >= 28 && getProcessName().endsWith(":migration")) return
         RegistroErros.instalar(this)
         br.paulo.tvlauncher.home.BottomBar.migrarParaBarraUnica(this)   // HOME só barra única (01/12/2026)
+        br.paulo.tvlauncher.home.CardMenu.migrateLegacyBootApp(this)   // "Abrir ao ligar" do card vira "Ao ligar a TV" (03/12/2026)
         br.paulo.tvlauncher.observer.ScreenTrail.instalar(this)   // as últimas telas vão junto no arquivo de cada queda
         if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName) PackageMigration.retomarSeParou(this)
         // Atualização vigiada: anota a versão que abriu (versão nova = começa a vigiar) e liga o modo seguro, que não

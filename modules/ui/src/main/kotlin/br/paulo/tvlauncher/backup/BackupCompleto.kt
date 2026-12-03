@@ -54,7 +54,7 @@ object BackupCompleto {
         "browser_zoom",   // tamanho da letra do navegador por site e perfil (02/12/2026): escolha da pessoa, viaja no backup
         "extras", "cenas", "casa_ha", "modo_visita", "aviso_chuva", "aviso_temperatura", "aviso_oficial", "clima",
         "home_vpn",   // VPN da casa (HomeVpn, 01/12/2026): o app de VPN que a família escolheu ("home_vpn_local" fica)
-        "launch_on_boot",   // "Abrir ao ligar" do menu do card (CardMenu, 26/11/2026)
+        "launch_on_boot",   // "Abrir ao ligar" velho do card: só para cópias antigas, migrado no início (CardMenu, 03/12/2026)
         "card_lock",   // controle parental do menu do card (CardMenu, 26/11/2026): apps que pedem o PIN
         "jogos",   // card Jogos (14/11/2026): grupos escolhidos, IP e app do PC
         "busca_recentes",   // 20/11/2026: as últimas buscas da pessoa (6 no máximo) viajam junto

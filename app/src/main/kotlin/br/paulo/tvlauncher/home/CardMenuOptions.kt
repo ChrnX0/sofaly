@@ -48,7 +48,7 @@ internal fun MainActivity.opcoesDoCard(pacote: String): Pair<List<MainActivity.O
                     guardarSeApagada = false, historico = false)
         }
     }
-    val noBoot = CardMenu.bootApp(this) == pacote
+    val noBoot = CardMenu.isBootApp(this, pacote)   // a mesma escolha de Ajustes > Ao ligar a TV
     ultimas += MainActivity.Opcao(getString(if (noBoot) R.string.rw_ao_ligar_tirar else R.string.rw_ao_ligar)) {
         CardMenu.setBootApp(this, if (noBoot) null else pacote)
     }
