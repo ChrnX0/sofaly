@@ -74,7 +74,7 @@ class PerguntasNaTvTest {
         val (th, resposta) = perguntar(soControle = true)
         val a = abrir(PerguntaTvActivity::class.java)
         val negar = a.getString(R.string.cf_negar)
-        assertEquals("o foco começa no seguro", negar, (a.currentFocus as? TextView)?.text?.toString())
+        assertTrue("o foco começa no seguro", botao(a, negar).isFocused)
         // Clique de acessibilidade/performClick: sem a tecla OK de um controle de verdade, não permite.
         botao(a, a.getString(R.string.cf_permitir)).performClick()
         assertNotNull("a pergunta tem de seguir aberta", ConfirmacoesTv.atualId())
@@ -90,7 +90,7 @@ class PerguntasNaTvTest {
     @Test fun perguntaComumPermiteNoClique() {
         val (th, resposta) = perguntar(soControle = false)
         val a = abrir(PerguntaTvActivity::class.java)
-        assertEquals(a.getString(R.string.cf_negar), (a.currentFocus as? TextView)?.text?.toString())
+        assertTrue("o foco começa no seguro", botao(a, a.getString(R.string.cf_negar)).isFocused)
         botao(a, a.getString(R.string.cf_permitir)).performClick()
         th.join(5_000)
         assertEquals(true, resposta.get())
@@ -105,7 +105,7 @@ class PerguntasNaTvTest {
             .putExtra(PedidoPendente.EXTRA_ACOES, "{\"acoes\":[]}")
             .putExtra(PedidoPendente.EXTRA_DESCRICOES, arrayOf("Abrir o app Vídeos"))
         val a = abrir(ConfirmarIaActivity::class.java, i)
-        assertEquals("o foco começa no seguro", a.getString(R.string.pp_nao), (a.currentFocus as? TextView)?.text?.toString())
+        assertTrue("o foco começa no seguro", botao(a, a.getString(R.string.pp_nao)).isFocused)
         assertNotNull(botao(a, a.getString(R.string.pp_sim)))
         @Suppress("DEPRECATION") a.onBackPressed()
         assertTrue(a.isFinishing)
