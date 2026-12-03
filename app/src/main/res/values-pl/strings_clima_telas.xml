@@ -4,6 +4,9 @@
     <string name="cl_pg_agora">Teraz i porady</string>
     <string name="cl_pg_horas">Najbliższe godziny i dni</string>
     <string name="cl_pg_detalhes">Szczegóły, powietrze, słońce i księżyc</string>
+    <string name="cl_pg_detalhes_ar_sol">Szczegóły, powietrze i słońce</string>
+    <string name="cl_pg_detalhes_sol_lua">Szczegóły, słońce i księżyc</string>
+    <string name="cl_pg_detalhes_sol">Szczegóły i słońce</string>
     <string name="cl_hora">%1$d:00</string>
     <string name="cl_f_parar">Pada deszcz. Powinien ustać około %1$s.</string>
     <string name="cl_f_segue">Pada deszcz i będzie padać przez najbliższe godziny.</string>

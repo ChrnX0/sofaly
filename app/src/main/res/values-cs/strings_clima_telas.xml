@@ -4,6 +4,9 @@
     <string name="cl_pg_agora">Nyní a tipy</string>
     <string name="cl_pg_horas">Další hodiny a dny</string>
     <string name="cl_pg_detalhes">Podrobnosti, ovzduší, slunce a měsíc</string>
+    <string name="cl_pg_detalhes_ar_sol">Podrobnosti, ovzduší a slunce</string>
+    <string name="cl_pg_detalhes_sol_lua">Podrobnosti, slunce a měsíc</string>
+    <string name="cl_pg_detalhes_sol">Podrobnosti a slunce</string>
     <string name="cl_hora">%1$d:00</string>
     <string name="cl_f_parar">Právě prší. Mělo by přestat kolem %1$s.</string>
     <string name="cl_f_segue">Právě prší a mělo by pršet i v příštích hodinách.</string>

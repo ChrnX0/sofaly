@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de ligar o ouvinte de notificações (Play): NotificacaoAvisoActivity. -->
+<resources>
+    <string name="notif_aviso_titulo">Дозволити Sofaly читати сповіщення?</string>
+    <string name="notif_aviso_texto">Sofaly може читати сповіщення ваших застосунків (застосунок, заголовок і текст), щоб показувати їх на заставці й у швидкій панелі, та бачити, що відтворюють інші застосунки (назва й виконавець) у «Зараз грає». Вони залишаються лише в пам\'яті телевізора: Sofaly не зберігає їх і нікуди не надсилає. Вимкнути це можна будь-коли в «Доступі до сповіщень» у налаштуваннях Android.</string>
+    <string name="notif_aviso_sim">Погоджуюся</string>
+    <string name="notif_aviso_nao">Не зараз</string>
+</resources>

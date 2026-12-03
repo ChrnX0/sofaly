@@ -4,6 +4,9 @@
     <string name="cl_pg_agora">Now and tips</string>
     <string name="cl_pg_horas">Next hours and days</string>
     <string name="cl_pg_detalhes">Details, air, sun and moon</string>
+    <string name="cl_pg_detalhes_ar_sol">Details, air and sun</string>
+    <string name="cl_pg_detalhes_sol_lua">Details, sun and moon</string>
+    <string name="cl_pg_detalhes_sol">Details and sun</string>
     <string name="cl_hora">%1$d:00</string>
     <string name="cl_f_parar">Raining now. It should stop around %1$s.</string>
     <string name="cl_f_segue">Raining now, and it should go on for the next hours.</string>

@@ -5,7 +5,7 @@
     <string name="rec_subtitulo">You can undo it any time.</string>
     <string name="rec_cfg_det">Ready-made setups for grandma, kids, gamers or a rental. You can undo them.</string>
     <string name="rec_vo">Grandma\'s TV</string>
-    <string name="rec_vo_det">Big cards with names read aloud, larger text and a Get help button.</string>
+    <string name="rec_vo_det">Big cards with names read aloud, larger text and an \"Ask for help\" button.</string>
     <string name="rec_criancas">Kids\' TV</string>
     <string name="rec_criancas_det">Only kids\' content, bedtime and the Play category.</string>
     <string name="rec_gamer">Gamer\'s TV</string>

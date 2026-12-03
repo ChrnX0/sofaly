@@ -21,7 +21,7 @@
       'Procure "Conectores" ou "MCP" nas configurações, adicione um servidor remoto com o endereço e entre com o PIN.'] },
   ];
   const EXEMPLOS = [
-    '"O que está passando na TV?" (precisa de "Ver a tela pelo Claude" ligado em Extras)',
+    '"O que está passando na TV?" (precisa de "Ver a tela pelo Claude" ligado em Configurações › Acesso remoto)',
     '"Coloca o último episódio de Round 6 na Netflix."',
     '"Manda um recado na TV: o jantar está pronto."',
     '"Cria um despertador às 6:30 nos dias úteis."',

@@ -30,4 +30,13 @@ class FilaRedeTest {
         assertEquals(Passo.NADA, FilaRede.depois(Tipo.VIDEO, true, true, true, 0))
         assertEquals(Passo.NADA, FilaRede.depois(Tipo.VIDEO, false, true, false, 0))
     }
+
+    /** Contagem das Configurações (Conforto.contagem): 0 = "Não começar sozinho" também vale para a pasta da rede. */
+    @Test fun videoRespeitaContagemDasConfiguracoes() {
+        assertEquals(Passo.NADA, FilaRede.depois(Tipo.VIDEO, true, true, false, 1, contagem = 0))
+        assertEquals(Passo.NADA, FilaRede.depois(Tipo.VIDEO, true, true, false, FimDoVideo.SEGUIDOS_MAX, contagem = 0))
+        assertEquals(Passo.CONTAR, FilaRede.depois(Tipo.VIDEO, true, true, false, 1, contagem = 30))
+        // música não usa contagem: emenda direto mesmo com 0
+        assertEquals(Passo.TOCAR_JA, FilaRede.depois(Tipo.AUDIO, true, true, false, 1, contagem = 0))
+    }
 }

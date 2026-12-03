@@ -120,13 +120,14 @@
     <string name="cl_protetor">Pauseskærm</string>
     <string name="cl_protetor_det">Inaktiv tid, før pauseskærmen starter</string>
     <string name="cl_desligar">Sluk ved inaktivitet</string>
-    <string name="cl_desligar_det">En video, der afspilles, tæller som brug; advarer 60 s før</string>
-    <string name="cl_visita_det">Skjuler profilen, kalenderen og de apps, der er markeret nedenfor</string>
+    <string name="cl_desligar_det">Lyd, der afspilles i en app, tæller som brug (op til 3 timer uden tastetryk); advarer 60 s før</string>
+    <string name="cl_visita_det">Skjuler profilen, kalenderen og de apps, du vælger</string>
     <string name="cl_apps_visita">Apps skjult i gæstetilstand</string>
     <string name="cl_carregando_apps">Indlæser apps…</string>
     <string name="cl_vpn_nao_fixa">launcheren fastgør ingen VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, altid til</string>
     <string name="cl_vpn_precisa_dono">kræver, at launcheren er tv\'ets ejer (Device Owner)</string>
+    <string name="cl_vpn_nenhuma_instalada">installer en VPN-app, der kan være altid slået til (f.eks. WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s afviste at være altid tændt</string>
     <string name="cl_painel_navegador">Browserpanel</string>
     <string name="cl_painel_defina">angiv en PIN-kode nedenfor for at slå det til</string>
@@ -143,7 +144,7 @@
     <string name="cl_pin_atual">Nuværende PIN-kode</string>
     <string name="cl_entrar_celular">Log ind fra din telefon</string>
     <string name="cl_entrar_celular_det">Viser en QR-kode: din telefon scanner den og åbner panelet uden PIN-koden</string>
-    <string name="cl_ligue_painel">slå først panelet til (linjen Panel ovenfor)</string>
+    <string name="cl_ligue_painel">slå først Browserpanel til (Indstillinger › Fjernadgang)</string>
     <string name="cl_pin_painel">Panelets PIN-kode</string>
     <string name="cl_ultimos">Seneste adgang</string>
     <string name="cl_nenhum_ainda">ingen endnu</string>
@@ -167,7 +168,7 @@
     <string name="cl_escondido">skjult på tv\'et</string>
     <string name="cl_limpeza">Oprydning i forudinstallerede apps</string>
     <string name="cl_nenhum_liberado">Ingen apps ryddet endnu</string>
-    <string name="cl_nenhum_liberado_det">Kun apps, der er testet én efter én på dette tv, vises (se Debloat.kt)</string>
+    <string name="cl_nenhum_liberado_det">Kun apps, der er testet én efter én på dette tv, vises</string>
     <string name="cl_ocultar_perde">at skjule den slår fra: %1$s</string>
     <string name="cl_nao_mudou">kunne ikke ændre det (ingen Device Owner og ingen parret indbygget shell?)</string>
     <string name="cl_sugestoes">Forslag til dette tv</string>
@@ -199,7 +200,7 @@
     <string name="cl_gravando">gemmer…</string>
     <string name="cl_pin_definido">PIN-kode angivet</string>
     <string name="cl_cep">CEP – brasiliansk postnummer (8 cifre)</string>
-    <string name="cl_numero_casa">Husnummer (valgfrit)</string>
+    <string name="cl_numero_casa">Husnummer (valgfrit, ændrer ikke prognosen)</string>
     <string name="cl_ligado">til</string>
     <string name="cl_desligado">fra</string>
     <string name="cl_db_talkback_perde">skærmlæseren til blinde</string>

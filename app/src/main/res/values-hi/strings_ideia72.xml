@@ -35,4 +35,5 @@
     <string name="l72_guia_nada_agora">%1$s: गाइड में अभी कुछ नहीं</string>
     <string name="l72_guia_depois">अगला: %1$s (%2$s)</string>
     <string name="l75_pilula">अभी चल रहा: %1$s, %2$s।</string>
+    <string name="l75_pilula_paused">रुका हुआ: %1$s, %2$s।</string>
 </resources>

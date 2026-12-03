@@ -151,6 +151,38 @@ object ServicosSync {
         if (s == Servico.SIMKL) arquivoBibliotecaSimkl(ctx).delete()
     }
 
+    /**
+     * Sair da conta (tela da conta e painel; caça sync-signout-lists, 03/12/2026): tira o acesso, esquece as fotos e, no
+     * Trakt e no MDBList, tira do catálogo as listas DESSE serviço e apaga os arquivos delas. Antes as categorias ficavam
+     * em Filmes/Séries com títulos congelados e, sem a conta, não havia tela para desmarcá-las. A limpeza das listas NÃO
+     * fica no [esquecer]: ele também roda quando outro perfil assume a sincronização, e lá as listas da casa ficam.
+     * Bloqueia (rede).
+     */
+    fun signOut(ctx: Context, s: Servico) {
+        ServicosContas.sair(ctx, s)
+        esquecer(ctx, s)
+        if (s == Servico.TRAKT || s == Servico.MDBLIST) {
+            val todas = listas(ctx)
+            if (todas.any { it.servico == s.id }) definirListas(ctx, todas.filterNot { it.servico == s.id })
+            limparListas(ctx)
+        }
+    }
+
+    /**
+     * As listas escolhidas que viram categoria agora: só as de serviço conectado (TVs que saíram antes do [signOut]
+     * ficaram com elas na escolha). Contas ilegíveis (soluço do Keystore) não escondem nada.
+     */
+    fun catalogLists(ctx: Context): List<ListaFora> {
+        val todas = listas(ctx)
+        if (todas.isEmpty() || ServicosContas.ilegivel(ctx)) return todas
+        val contas = ServicosContas.contas(ctx)
+        val conectados = buildSet {
+            if (contas[Servico.TRAKT] != null) add(Servico.TRAKT.id)
+            if (contas[Servico.MDBLIST]?.acesso?.isNotBlank() == true) add(Servico.MDBLIST.id)
+        }
+        return SincronizarFilmes.listsWithAccount(todas, conectados)
+    }
+
     // ================================================================ rede
 
     private class Http(val codigo: Int, val corpo: String)

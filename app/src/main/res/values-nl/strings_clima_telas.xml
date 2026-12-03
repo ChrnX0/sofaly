@@ -4,6 +4,9 @@
     <string name="cl_pg_agora">Nu en tips</string>
     <string name="cl_pg_horas">Komende uren en dagen</string>
     <string name="cl_pg_detalhes">Details, lucht, zon en maan</string>
+    <string name="cl_pg_detalhes_ar_sol">Details, lucht en zon</string>
+    <string name="cl_pg_detalhes_sol_lua">Details, zon en maan</string>
+    <string name="cl_pg_detalhes_sol">Details en zon</string>
     <string name="cl_hora">%1$d:00</string>
     <string name="cl_f_parar">Het regent nu. Het zou rond %1$s moeten stoppen.</string>
     <string name="cl_f_segue">Het regent nu, en dat gaat de komende uren door.</string>

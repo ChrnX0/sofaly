@@ -120,13 +120,14 @@
     <string name="cl_protetor">Näytönsäästäjä</string>
     <string name="cl_protetor_det">Toimettomuusaika ennen näytönsäästäjän alkamista</string>
     <string name="cl_desligar">Sammuta, kun toimeton</string>
-    <string name="cl_desligar_det">Toistuva video lasketaan käytöksi; varoittaa 60 s etukäteen</string>
-    <string name="cl_visita_det">Piilottaa profiilin, kalenterin ja alla rastitetut sovellukset</string>
+    <string name="cl_desligar_det">Missä tahansa sovelluksessa soiva ääni lasketaan käytöksi (enintään 3 h ilman näppäinpainallusta); varoittaa 60 s etukäteen</string>
+    <string name="cl_visita_det">Piilottaa profiilin, kalenterin ja valitsemasi sovellukset</string>
     <string name="cl_apps_visita">Vierastilassa piilotetut sovellukset</string>
     <string name="cl_carregando_apps">Ladataan sovelluksia…</string>
     <string name="cl_vpn_nao_fixa">launcher ei kiinnitä VPN:ää</string>
     <string name="cl_vpn_sempre_ativa">%1$s, aina päällä</string>
     <string name="cl_vpn_precisa_dono">vaatii, että käynnistin on television omistaja (Device Owner)</string>
+    <string name="cl_vpn_nenhuma_instalada">asenna VPN-sovellus, joka voi olla aina päällä (esim. WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s ei suostunut olemaan aina päällä</string>
     <string name="cl_painel_navegador">Selainpaneeli</string>
     <string name="cl_painel_defina">aseta alla PIN kytkeäksesi sen päälle</string>
@@ -143,7 +144,7 @@
     <string name="cl_pin_atual">Nykyinen PIN</string>
     <string name="cl_entrar_celular">Kirjaudu puhelimesta</string>
     <string name="cl_entrar_celular_det">Näyttää QR-koodin: puhelimesi skannaa sen ja avaa paneelin ilman PIN-koodia</string>
-    <string name="cl_ligue_painel">kytke ensin paneeli päälle (Paneeli-rivi yllä)</string>
+    <string name="cl_ligue_painel">kytke ensin selainpaneeli päälle (Asetukset › Etäkäyttö)</string>
     <string name="cl_pin_painel">Paneelin PIN</string>
     <string name="cl_ultimos">Viimeisimmät käytöt</string>
     <string name="cl_nenhum_ainda">ei vielä yhtään</string>
@@ -167,7 +168,7 @@
     <string name="cl_escondido">piilossa TV:ssä</string>
     <string name="cl_limpeza">Esiasennettujen sovellusten siivous</string>
     <string name="cl_nenhum_liberado">Sovelluksia ei ole vielä siivottu</string>
-    <string name="cl_nenhum_liberado_det">Vain tässä TV:ssä yksitellen testatut sovellukset näkyvät (katso Debloat.kt)</string>
+    <string name="cl_nenhum_liberado_det">Vain tässä TV:ssä yksitellen testatut sovellukset näkyvät</string>
     <string name="cl_ocultar_perde">sen piilottaminen poistaa käytöstä: %1$s</string>
     <string name="cl_nao_mudou">sen muuttaminen epäonnistui (ei Device Owneria eikä paritettua sisäänrakennettua komentotulkkia?)</string>
     <string name="cl_sugestoes">Ehdotuksia tälle TV:lle</string>
@@ -199,7 +200,7 @@
     <string name="cl_gravando">tallennetaan…</string>
     <string name="cl_pin_definido">PIN asetettu</string>
     <string name="cl_cep">CEP – Brasilian postinumero (8 numeroa)</string>
-    <string name="cl_numero_casa">Talon numero (valinnainen)</string>
+    <string name="cl_numero_casa">Talon numero (valinnainen, ei muuta ennustetta)</string>
     <string name="cl_ligado">päällä</string>
     <string name="cl_desligado">pois</string>
     <string name="cl_db_talkback_perde">näytönlukija sokeille käyttäjille</string>

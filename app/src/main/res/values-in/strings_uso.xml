@@ -11,7 +11,7 @@
     <string name="uso_completo_det">Semuanya: kendali dari ponsel, perangkat rumah, drive jaringan, dan opsi lanjutan.</string>
     <string name="uso_cuidar_longe">Merawat dari jauh</string>
     <string name="uso_cuidar_longe_det">Mati sampai orang yang tinggal di sana setuju di TV.</string>
-    <string name="uso_cartoes">Kartu besar di layar beranda</string>
-    <string name="uso_cartoes_det">Sedikit aplikasi besar, nama dibacakan, dan tombol \"Minta bantuan\". Mematikannya meminta PIN.</string>
+    <string name="uso_cartoes">Kartu besar sebagai pengganti layar beranda</string>
+    <string name="uso_cartoes_det">Sedikit aplikasi besar, nama dibacakan, dan tombol \"Minta bantuan\" (setelah ponsel keluarga diatur). Mematikannya meminta PIN.</string>
     <string name="uso_trocar_det">Sekarang: %1$s.</string>
 </resources>

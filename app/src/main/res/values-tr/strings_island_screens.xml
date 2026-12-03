@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="isl_tocando_telas">Diğer ekranlarda şimdi çalıyor</string>
-    <string name="isl_tocando_telas_det">Liste ekranlarında saat hapının altında çalan şarkıyı veya radyoyu küçük yazıyla gösterir. Yalnızca bir şey çalarken görünür ve içeriğin üstüne asla çıkmaz.</string>
+    <string name="isl_tocando_telas_det">Liste ekranlarında saat adasının altında çalan şarkıyı veya radyoyu küçük yazıyla gösterir. Yalnızca bir şey çalarken görünür ve içeriğin üstüne asla çıkmaz.</string>
 </resources>

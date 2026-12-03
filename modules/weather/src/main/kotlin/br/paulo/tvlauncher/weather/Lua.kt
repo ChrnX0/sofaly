@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.weather
 
 import br.paulo.tvlauncher.AppContext
 import br.paulo.tvlauncher.resources.R
+import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.txt
 import kotlin.math.PI
 import kotlin.math.cos
@@ -18,6 +19,14 @@ import kotlin.math.roundToInt
 object Lua {
     private const val CICLO_DIAS = 29.530588853
     private const val LUA_NOVA_REFERENCIA_MS = 947_182_440_000L   // 2000-01-06 18:14 UTC
+
+    /**
+     * A chave "Fase da lua" (Extras.CARTAO_LUA, Configurações > Tela inicial): desligada, o ícone do clima à noite fica
+     * na lua crescente comum em toda tela (IconesClima.comFaseDaLua, ClimaFontes.iconeDoClima). Sem AppContext (testes
+     * JVM antes do onCreate) vale o padrão, ligada.
+     */
+    fun faseNoIcone(): Boolean =
+        runCatching { Extras.ligado(AppContext.app, Extras.Chave.CARTAO_LUA) }.getOrDefault(Extras.Chave.CARTAO_LUA.padrao)
 
     // Os nomes das fases ficam em res/values/strings.xml ("fases_lua"), traduzidos pelo idioma da TV.
     private val NOMES get() = AppContext.app.resources.getStringArray(R.array.fases_lua)

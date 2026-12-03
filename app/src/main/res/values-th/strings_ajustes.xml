@@ -44,7 +44,7 @@
     <string name="cfg2_apps_visita_sub">แอปเหล่านี้จะหายไประหว่างที่เปิดโหมดผู้เยี่ยมชม</string>
     <string name="cfg2_some_visita">ซ่อนจากผู้เยี่ยมชม</string>
     <string name="cfg2_fica_visita">คงไว้</string>
-    <string name="cfg2_casa_det">ไฟ ปลั๊ก และฉากจาก Google Home หรือ Home Assistant</string>
+    <string name="cfg2_casa_det">ไฟ ปลั๊ก และฉากจาก Home Assistant</string>
     <string name="oc_titulo">แอปที่ซ่อน</string>
     <string name="oc_subtitulo">แอปที่ซ่อนจะอยู่ก่อน</string>
     <string name="oc_nenhum">ไม่มีแอปที่ซ่อน</string>
@@ -99,13 +99,13 @@
     <string name="vq_texto">สแกนด้วยโทรศัพท์เพื่อเก็บไว้หรือส่งให้คนอื่นที่ใช้ Sofaly</string>
     <string name="vq_fechar">ปิด</string>
     <string name="pl_titulo">แพ็กเกจ</string>
-    <string name="pl_texto">ทุกอย่างฟรีในระหว่างที่ยังไม่เปิดขาย ภายหลัง Pro และ Ultra จะซื้อได้บนโทรศัพท์</string>
+    <string name="pl_texto">ทุกอย่างฟรีในตอนนี้</string>
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• หน้าจอหลัก โปรแกรมรักษาหน้าจอ\n• นาฬิกาปลุก หน้าจอแบบง่าย\n• เครื่องเล่นและวิทยุ\n• รายการ IPTV 1 รายการ\n• 3 ธีมและรูปของคุณเอง</string>
     <string name="pl_pro_itens">• ทุกอย่างใน Basic\n• รายการ IPTV หลายรายการ การบันทึก\n• แผงควบคุมเว็บเต็มรูปแบบ\n• Claude กิจวัตร Home Assistant\n• ทุกธีม สำรองข้อมูลบนคลาวด์</string>
-    <string name="pl_ultra_itens">• ทุกอย่างใน Pro\n• สภาพอากาศที่ดีกว่า (3 แบบจำลอง)\n• หน้าภาพยนตร์ที่ละเอียด\n• คำบรรยายอัตโนมัติ\n• สูงสุด 3 ทีวี</string>
+    <string name="pl_ultra_itens">• ทุกอย่างใน Pro\n• สภาพอากาศที่ดีกว่า (3 แบบจำลอง)\n• ดูแลจากที่ไกล\n• คำบรรยายอัตโนมัติ\n• สูงสุด 3 ทีวี</string>
     <string name="pl_qr">สแกนด้วยโทรศัพท์เพื่อดูราคาและซื้อ</string>
     <string name="pl_assinar">สมัครสมาชิก</string>
     <string name="pl_assinar_preco">สมัครสมาชิก · %1$s</string>

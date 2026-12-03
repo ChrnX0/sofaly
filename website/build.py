@@ -278,11 +278,12 @@ def scr_forecast(t, m):
 
 
 def scr_screensaver(t, m):
-    row = (f'<span>{wx("cloud")}<b>24°</b></span><span>{wx("moon")}{esc(t[2])}</span>'
-           f'<span>{wx("rain")}<b>12%</b></span><span>{wx("sun")}<b>06:12</b></span>')
+    # O descanso de fábrica (cartão ao lado da hora, #1127, 03/12/2026): hora grande; embaixo, data · tempo · chuva; ao lado,
+    # o cartão da fila da ilha (aqui o próximo alarme). t = [rótulo do cartão, texto do cartão, quando].
     return f"""<div class="ss-art"><i class="ss-moon"></i><i class="ss-hill"></i><i class="ss-sea"></i></div>
-    <div class="ss-clock"><small>{esc(t[0])}</small><b>21<i>:</i>47</b><span>{esc(m['day'])}, {esc(m['date'])}</span></div>
-    <div class="ss-row">{row}</div><em class="ss-cap">{esc(t[1])}</em>"""
+    <div class="ss-top"><div class="ss-clock"><b>21<i>:</i>47</b>
+      <span class="ss-line"><i class="ss-dot"></i>{esc(m['day'])}, {esc(m['date'])}<i class="ss-sep"></i>{wx("cloud")}<b>24°</b>{wx("rain")}<em>12%</em></span></div>
+    <div class="ss-card"><small>{esc(t[0])}</small><span><i class="ss-dot on"></i>{esc(t[1])}</span><em>{esc(t[2])}</em></div></div>"""
 
 
 def scr_player(t, m):

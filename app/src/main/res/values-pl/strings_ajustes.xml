@@ -40,7 +40,7 @@
     <string name="cfg2_apps_visita_sub">te znikają w trybie gościa</string>
     <string name="cfg2_some_visita">ukryta dla gości</string>
     <string name="cfg2_fica_visita">zostaje</string>
-    <string name="cfg2_casa_det">Światła, gniazdka i sceny z Google Home lub Home Assistant</string>
+    <string name="cfg2_casa_det">Światła, gniazdka i sceny z Home Assistant</string>
     <string name="oc_titulo">Ukryte aplikacje</string>
     <string name="oc_subtitulo">ukryte są pierwsze</string>
     <string name="oc_nenhum">Brak ukrytych aplikacji</string>
@@ -93,13 +93,13 @@
     <string name="vq_texto">Zeskanuj go telefonem, aby go zachować lub wysłać komuś z Sofaly.</string>
     <string name="vq_fechar">Zamknij</string>
     <string name="pl_titulo">Plany</string>
-    <string name="pl_texto">Wszystko jest darmowe, dopóki sprzedaż nie ruszy. Później Pro i Ultra kupuje się na telefonie.</string>
+    <string name="pl_texto">Wszystko jest na razie darmowe.</string>
     <string name="pl_basico">Podstawowy</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Ekran główny, wygaszacz\n• Budzik, łatwy ekran\n• Odtwarzacz i radio\n• 1 lista IPTV\n• 3 motywy i własne zdjęcie</string>
     <string name="pl_pro_itens">• Wszystko z Podstawowego\n• Wiele list IPTV, nagrywanie\n• Pełny panel WWW\n• Claude, rutyny, Home Assistant\n• Wszystkie motywy, kopia w chmurze</string>
-    <string name="pl_ultra_itens">• Wszystko z Pro\n• Lepsza pogoda (3 modele)\n• Bogate karty filmów\n• Automatyczne napisy\n• Do 3 telewizorów</string>
+    <string name="pl_ultra_itens">• Wszystko z Pro\n• Lepsza pogoda (3 modele)\n• Opieka na odległość\n• Automatyczne napisy\n• Do 3 telewizorów</string>
     <string name="pl_qr">Zeskanuj telefonem, aby zobaczyć ceny i kupić.</string>
     <string name="pl_assinar">Subskrybuj</string>
     <string name="pl_assinar_preco">Subskrybuj · %1$s</string>

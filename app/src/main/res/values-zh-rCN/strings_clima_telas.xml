@@ -4,6 +4,9 @@
     <string name="cl_pg_agora">现在与提示</string>
     <string name="cl_pg_horas">接下来几小时和几天</string>
     <string name="cl_pg_detalhes">详情、空气、太阳和月亮</string>
+    <string name="cl_pg_detalhes_ar_sol">详情、空气和太阳</string>
+    <string name="cl_pg_detalhes_sol_lua">详情、太阳和月亮</string>
+    <string name="cl_pg_detalhes_sol">详情和太阳</string>
     <string name="cl_hora">%1$d点</string>
     <string name="cl_f_parar">正在下雨。预计%1$s左右停。</string>
     <string name="cl_f_segue">正在下雨，接下来几小时还会继续。</string>
