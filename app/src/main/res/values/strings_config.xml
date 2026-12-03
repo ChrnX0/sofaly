@@ -127,6 +127,7 @@
     <string name="cl_vpn_nao_fixa">the launcher doesn\'t pin a VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, always on</string>
     <string name="cl_vpn_precisa_dono">needs the launcher as the TV\'s owner (Device Owner)</string>
+    <string name="cl_vpn_nenhuma_instalada">install a VPN app that can stay always on (e.g. WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s refused to stay always on</string>
     <string name="cl_painel_navegador">Browser panel</string>
     <string name="cl_painel_defina">set a PIN below to turn it on</string>

@@ -127,6 +127,7 @@
     <string name="cl_vpn_nao_fixa">лаунчер не закріплює VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, завжди увімкнена</string>
     <string name="cl_vpn_precisa_dono">потрібен лаунчер як власник телевізора (Device Owner)</string>
+    <string name="cl_vpn_nenhuma_instalada">установіть VPN-застосунок, який може бути завжди ввімкнений (наприклад, WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s відмовилася працювати постійно</string>
     <string name="cl_painel_navegador">Панель у браузері</string>
     <string name="cl_painel_defina">задайте PIN нижче, щоб увімкнути</string>

@@ -127,6 +127,7 @@
     <string name="cl_vpn_nao_fixa">launcheren fester ingen VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, alltid på</string>
     <string name="cl_vpn_precisa_dono">krever at oppstartsprogrammet er TV-ens eier (Device Owner)</string>
+    <string name="cl_vpn_nenhuma_instalada">installer en VPN-app som kan være alltid på (f.eks. WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s avviste å være alltid på</string>
     <string name="cl_painel_navegador">Nettleserpanel</string>
     <string name="cl_painel_defina">angi en PIN-kode nedenfor for å slå det på</string>

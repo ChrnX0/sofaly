@@ -127,6 +127,7 @@
     <string name="cl_vpn_nao_fixa">ランチャーは VPN を固定しません</string>
     <string name="cl_vpn_sempre_ativa">%1$s(常時オン)</string>
     <string name="cl_vpn_precisa_dono">ランチャーがテレビの所有者（Device Owner）である必要があります</string>
+    <string name="cl_vpn_nenhuma_instalada">常時オンにできるVPNアプリをインストールしてください（例: WireGuard）</string>
     <string name="cl_vpn_recusou">%1$s は常時オンを拒否しました</string>
     <string name="cl_painel_navegador">ブラウザのパネル</string>
     <string name="cl_painel_defina">オンにするには下で PIN を設定してください</string>

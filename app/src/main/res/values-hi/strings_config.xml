@@ -127,6 +127,7 @@
     <string name="cl_vpn_nao_fixa">लॉन्चर कोई VPN स्थिर नहीं करता</string>
     <string name="cl_vpn_sempre_ativa">%1$s, हमेशा चालू</string>
     <string name="cl_vpn_precisa_dono">लॉन्चर का टीवी का स्वामी (Device Owner) होना ज़रूरी है</string>
+    <string name="cl_vpn_nenhuma_instalada">ऐसा VPN ऐप इंस्टॉल करें जो हमेशा चालू रह सके (जैसे WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s ने हमेशा चालू रहने से मना किया</string>
     <string name="cl_painel_navegador">ब्राउज़र पैनल</string>
     <string name="cl_painel_defina">चालू करने के लिए नीचे PIN सेट करें</string>
