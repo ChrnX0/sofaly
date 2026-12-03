@@ -1,6 +1,8 @@
 package br.paulo.tvlauncher.weather
 
 import android.content.Context
+import java.io.BufferedReader
+import java.io.FileNotFoundException
 import java.io.InputStream
 import java.text.Normalizer
 import java.util.Locale
@@ -23,12 +25,31 @@ object CidadesOffline {
 
     @Volatile private var cache: List<Cidade>? = null
 
-    /** A lista do APK (lida uma vez, ~37 mil linhas). Vazia no APK do site, que não traz o arquivo. Fora da thread da tela. */
+    /**
+     * O arquivo no APK. O AGP DESCOMPACTA o .gz dos assets ao juntá-los e tira a extensão (mergeReleaseAssets/cidades.tsv,
+     * 2,5 MB; conferido no APK da Play 484649, 03/12/2026): o "cidades.tsv.gz" nunca existiu no APK, a lista vinha vazia
+     * e a Play ficava "sem localização" com o fuso certo; a busca por nome e o CEP também falhavam. Lê o texto puro e, se
+     * um dia o .gz voltar a chegar inteiro, ele.
+     */
+    private fun abrir(ctx: Context): BufferedReader =
+        try { ctx.assets.open(ARQUIVO).bufferedReader(Charsets.UTF_8) }
+        catch (e: FileNotFoundException) { GZIPInputStream(ctx.assets.open("$ARQUIVO.gz")).bufferedReader(Charsets.UTF_8) }
+
+    const val ARQUIVO = "cidades.tsv"
+
+    /** A lista do APK (lida uma vez, ~37 mil linhas). Fora da thread da tela. */
     fun lista(ctx: Context): List<Cidade> = cache ?: synchronized(this) {
-        cache ?: (try { ctx.assets.open("cidades.tsv.gz").use { ler(it) } } catch (e: Exception) { emptyList() }).also { cache = it }
+        cache ?: (try { abrir(ctx).use { linhas(it) } } catch (e: Exception) {
+            android.util.Log.w("TvLauncher.Local", "lista de cidades ilegível: ${e.javaClass.simpleName}")
+            emptyList()
+        }).also { cache = it }
     }
 
-    fun ler(entrada: InputStream): List<Cidade> = GZIPInputStream(entrada).bufferedReader(Charsets.UTF_8).useLines { linhas ->
+    /** O arquivo .gz do repositório (testes). */
+    fun ler(entrada: InputStream): List<Cidade> = linhas(GZIPInputStream(entrada).bufferedReader(Charsets.UTF_8))
+
+    /** As linhas em texto (TSV), como saem do APK. */
+    fun linhas(leitor: BufferedReader): List<Cidade> = leitor.useLines { linhas ->
         linhas.mapNotNull { l ->
             val f = l.split('\t')
             if (f.size < 8) return@mapNotNull null
@@ -78,13 +99,16 @@ object CidadesOffline {
     fun doFusoSemGuardar(ctx: Context, fuso: String): Cidade? {
         cache?.let { return doFuso(it, fuso) }
         return try {
-            ctx.assets.open("cidades.tsv.gz").use { entrada -> doFusoEm(entrada, fuso) }
+            abrir(ctx).use { doFusoNasLinhas(it, fuso) }
         } catch (e: Exception) { null }
     }
 
-    /** Puro (CidadesOfflineTest): a primeira linha válida do fuso, parando de ler ali. */
-    fun doFusoEm(entrada: InputStream, fuso: String): Cidade? =
-        GZIPInputStream(entrada).bufferedReader(Charsets.UTF_8).useLines { linhas ->
+    /** Puro (CidadesOfflineTest): a primeira linha válida do fuso no .gz do repositório, parando de ler ali. */
+    fun doFusoEm(entrada: InputStream, fuso: String): Cidade? = doFusoNasLinhas(GZIPInputStream(entrada).bufferedReader(Charsets.UTF_8), fuso)
+
+    /** O mesmo em texto (TSV), como sai do APK. */
+    fun doFusoNasLinhas(leitor: BufferedReader, fuso: String): Cidade? =
+        leitor.useLines { linhas ->
             linhas.mapNotNull { l ->
                 val f = l.split('\t')
                 if (f.size < 8 || f[7] != fuso) return@mapNotNull null
