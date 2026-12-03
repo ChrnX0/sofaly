@@ -71,6 +71,10 @@ class PrevisaoActivity : Activity() {
         const val EXTRA_FALAR = "falar"          // ler a previsão em voz alta ao abrir
         const val EXTRA_BOM_DIA = "bom_dia"      // falar "Bom dia", a hora e a agenda de hoje junto (despertador)
 
+        /** Só o que muda textos ou medidas já montados em código pede tela nova; controle, HDMI e modo seguem (#1177). */
+        fun precisaRemontar(mudou: Int): Boolean = mudou and (android.content.pm.ActivityInfo.CONFIG_LOCALE or
+            android.content.pm.ActivityInfo.CONFIG_LAYOUT_DIRECTION or android.content.pm.ActivityInfo.CONFIG_DENSITY) != 0
+
         /** Teste de telas (ClimaTelaTest): uma previsão fixa no formato da Open-Meteo, para desenhar as 3 telas sem rede. */
         var dadosDeTeste: JSONObject?
             get() = Forecast.dadosDeTeste
@@ -132,11 +136,7 @@ class PrevisaoActivity : Activity() {
             raiz.background = arte; fundoVivo.visibility = View.GONE
         }
         setContentView(raiz)
-        // "Carregando" fica com o foco (sem destaque): na TV não existe tela sem foco, senão o controle "não anda" (teste de telas).
-        val carregando = texto(18f, textoSuave).apply { text = getString(R.string.pv_carregando); setPaddingRelative(dp(Grade.MARGEM), dp(40), 0, 0)
-            isFocusable = true }
-        palco.addView(carregando)
-        if (!carregando.requestFocus()) carregando.post { carregando.requestFocus() }
+        mostrarCarregando()
 
         // Aberta pelo atalho "Boletim do Tempo" (action MAIN) ou com EXTRA_FALAR: prepara a voz enquanto busca os dados.
         // "Bom dia": o despertador (Parar) ou o atalho de voz "Bom dia" (alias .BomDia, ver o manifesto).
@@ -160,11 +160,33 @@ class PrevisaoActivity : Activity() {
         // com o modelo, "Garoa forte" e outra umidade para o mesmo instante (teste na TV, 15/11/2026).
         val codigoTopo = intent.getIntExtra(EXTRA_CODIGO, -1).takeIf { it >= 0 } ?: guardado.codigo
         val umidadeTopo = intent.getIntExtra(EXTRA_UMIDADE, -1).takeIf { it >= 0 } ?: guardado.umidade
-        Fundo.rodar {
-            val dados = try { carregar() } catch (e: Exception) { null }
-            dados?.usarTopo(tempTopo, umidadeTopo, codigoTopo)
-            runOnUiThread { if (!isFinishing) montar(dados, tempTopo, chovendo) }
+        buscar = {
+            Fundo.rodar {
+                val dados = try { carregar() } catch (e: Exception) { null }
+                dados?.usarTopo(tempTopo, umidadeTopo, codigoTopo)
+                runOnUiThread { if (!isFinishing && !isDestroyed) montar(dados, tempTopo, chovendo) }
+            }
         }
+        buscar()
+        configMontada = android.content.res.Configuration(resources.configuration)
+    }
+
+    /** Busca a previsão e monta as telas; "Tentar de novo" chama de novo aqui, sem recriar a tela (#1177). */
+    private var buscar: () -> Unit = {}
+
+    /**
+     * #1177 (lição SCREEN_RECREATED, 02/12/2026): sem configChanges no manifesto, o controle que desconecta e volta
+     * (teclado/navegação) ou a troca do modo da HDMI recriava esta tela, duas vezes em 12 s: a previsão baixava de novo e
+     * o "Boletim do Tempo" falava outra vez. Agora o manifesto declara o mesmo que as telas irmãs e só idioma, direção do
+     * texto ou densidade (o que muda os textos e as medidas já montados em código) refazem a tela.
+     */
+    private var configMontada: android.content.res.Configuration? = null
+
+    override fun onConfigurationChanged(nova: android.content.res.Configuration) {
+        super.onConfigurationChanged(nova)
+        val antes = configMontada ?: return
+        configMontada = android.content.res.Configuration(nova)
+        if (precisaRemontar(antes.diff(nova))) recreateOnce()
     }
 
     // A fala só vale com a tela na frente: antes ela seguia (ou começava, quando a previsão chegava depois) com a pessoa
@@ -222,11 +244,27 @@ class PrevisaoActivity : Activity() {
 
     // ---------------------------------------------------------------- tela
 
+    /** "Carregando" fica com o foco (sem destaque): na TV não existe tela sem foco, senão o controle "não anda" (teste de telas). */
+    private fun mostrarCarregando() {
+        val carregando = texto(18f, textoSuave).apply { text = getString(R.string.pv_carregando); setPaddingRelative(dp(Grade.MARGEM), dp(40), 0, 0)
+            isFocusable = true }
+        palco.addView(carregando)
+        if (!carregando.requestFocus()) carregando.post { carregando.requestFocus() }
+    }
+
+    /** "Tentar de novo": volta ao "Carregando" e busca outra vez, na mesma tela. */
+    private fun recarregar() {
+        palco.removeAllViews(); paginas.clear()
+        mostrarCarregando()
+        buscar()
+    }
+
     private fun montar(d: ForecastData?, tempTopo: Int?, chovendo: Boolean) {
         palco.removeAllViews(); paginas.clear()
         if (d == null) {
             // Erro com saída (crítica de design 19/11/2026) e com o mascote no meio da tela (estudo global 20/11, ideia 6).
-            val tentar = Estilo.botao(this, getString(R.string.tentar_de_novo)).apply { setOnClickListener { recreateOnce() } }
+            // Busca de novo no lugar, sem recriar a tela (#1177: recriar contava como SCREEN_RECREATED e refazia a voz).
+            val tentar = Estilo.botao(this, getString(R.string.tentar_de_novo)).apply { setOnClickListener { recarregar() } }
             palco.addView(Estilo.estadoVazio(this, null, getString(R.string.pv_sem_titulo), getString(R.string.pv_sem), tentar),
                 FrameLayout.LayoutParams(-1, -2, Gravity.CENTER_VERTICAL))
             if (!tentar.requestFocus()) tentar.post { tentar.requestFocus() }   // na 1ª passada o botão pode ainda não estar medido
