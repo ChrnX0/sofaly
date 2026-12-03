@@ -2,16 +2,23 @@ package br.paulo.tvlauncher
 
 import android.app.Activity
 import android.view.View
+import android.graphics.drawable.ColorDrawable
+import android.view.ViewGroup
 import android.widget.BaseAdapter
+import android.widget.FrameLayout
+import android.widget.LinearLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.resources.R
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.ConscryptMode
+import org.robolectric.shadows.ShadowLooper
+import java.util.concurrent.TimeUnit
 
 /**
  * As peças que vinham com o nó de acessibilidade vazio na Sala (caça de 03/12/2026) dizem o nome no PRÓPRIO nó: cartão
@@ -57,21 +64,90 @@ class AccessibleNamesTest {
         assertEquals("Continuar, 16:48", nomeNoNo(FichaAcoes.acao(a, "Continuar", "16:48", marca = "continuar") {}))
     }
 
-    @Test fun linhaDaListaComFichaDizTituloEExplicacao() {
-        val q = ListWithSheet(a, "Rede", object : BaseAdapter() {
-            override fun getCount() = 0
-            override fun getItem(p: Int) = Any()
-            override fun getItemId(p: Int) = 0L
-            override fun getView(p: Int, v: View?, g: android.view.ViewGroup?) = View(a)
-        }, {}) {}
-        val linha = q.novaLinha(a, comValor = true)
-        val textos = linha.getChildAt(1) as android.widget.LinearLayout
-        (textos.getChildAt(0) as TextView).text = "Plex"
-        (textos.getChildAt(1) as TextView).text = "Entra com um código"
-        (linha.getChildAt(2) as TextView).visibility = View.GONE
-        assertEquals("Plex, Entra com um código", nomeNoNo(linha))
-        // Linha reciclada para outro item: o nome acompanha.
-        (textos.getChildAt(0) as TextView).text = "Jellyfin"
-        assertEquals("Jellyfin, Entra com um código", nomeNoNo(linha))
+    /**
+     * A linha de Assistir > Rede e dos Addons mora numa ListView de verdade, que recicla: a cada notifyDataSetChanged
+     * (todo desenhar() das duas telas) as linhas passam pela pilha de sobras, e o RecycleBin do AbsListView tira o
+     * accessibilityDelegate delas (clearScrapForRebind). Nome que dependia do delegate sumia na segunda pintura (revisão
+     * de 03/12/2026, a mesma lição do #1187 no PlayerListaTela). Aqui: a lista real, repintada e rolada, e o nó de cada
+     * linha à vista com o nome do item que ela mostra AGORA.
+     */
+    @Test fun linhaDaListaComFichaTemNomeDepoisDeRepintarERolar() {
+        val itens = (1..40).map { n -> Triple("Servidor $n", if (n % 2 == 0) "Entra com um código" else null, if (n % 3 == 0) "Ligado" else null) }
+        lateinit var q: ListWithSheet
+        val adaptador = object : BaseAdapter() {
+            var sufixo = ""
+            override fun getCount() = itens.size
+            override fun getItem(p: Int) = itens[p]
+            override fun getItemId(p: Int) = p.toLong()
+            override fun getView(p: Int, v: View?, g: ViewGroup): View {
+                val linha = (v as? LinearLayout) ?: q.novaLinha(g.context, comValor = true)
+                val (t, sub, valor) = itens[p]
+                q.preencher(linha, ColorDrawable(0), t + sufixo, sub, valor, foco = false)
+                return linha
+            }
+        }
+        q = ListWithSheet(a, "Rede", adaptador, {}) {}
+        val lista = q.lista
+        (lista.parent as ViewGroup).removeView(lista)   // só a lista, com tamanho fixo (a coluna inteira não importa aqui)
+        a.setContentView(FrameLayout(a).apply { addView(lista, FrameLayout.LayoutParams(800, 400)) })
+        fun medir() {
+            lista.measure(View.MeasureSpec.makeMeasureSpec(800, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(400, View.MeasureSpec.EXACTLY))
+            lista.layout(0, 0, 800, 400)
+            // A animação do foco (scale) dá "estado passageiro" à linha, e linha assim não volta para a reciclagem:
+            // deixa a animação acabar, como na TV (150 ms), para a lista reaproveitar as linhas de verdade.
+            ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
+        }
+        fun esperado(p: Int, sufixo: String) = itens[p].let { (t, sub, valor) -> listOfNotNull(t + sufixo, sub, valor).joinToString(", ") }
+        fun conferir(quando: String, sufixo: String) {
+            assertTrue("$quando: a lista mostra linhas", lista.childCount > 0)
+            for (i in 0 until lista.childCount) {
+                val p = lista.firstVisiblePosition + i
+                assertEquals("$quando, linha $p", esperado(p, sufixo), nomeNoNo(lista.getChildAt(i)))
+            }
+        }
+        medir(); conferir("primeira pintura", "")
+        // Repintar (o desenhar() das telas chama notifyDataSetChanged): as linhas voltam da pilha de sobras.
+        adaptador.sufixo = " (novo)"; adaptador.notifyDataSetChanged(); medir(); conferir("depois de repintar", " (novo)")
+        adaptador.notifyDataSetChanged(); medir(); conferir("depois de repintar de novo", " (novo)")
+        // Rolar: as linhas que saem por cima voltam por baixo com outro item.
+        lista.setSelection(20); medir(); conferir("depois de rolar", " (novo)")
+        lista.setSelection(5); medir(); conferir("depois de voltar", " (novo)")
+    }
+
+    /**
+     * Pílula "Conversa com" das Configurações: o nome junta o rótulo do bloco e as partes da pílula com a pontuação da
+     * língua (o francês põe espaço antes dos dois-pontos; japonês e chinês usam os largos), e o rótulo que já termina em
+     * dois-pontos (húngaro "Működik vele:") não ganha um segundo.
+     */
+    @Test fun pilulaDasConfiguracoesSemDoisPontosDobradosENaPontuacaoDaLingua() {
+        fun em(lingua: String) = a.createConfigurationContext(android.content.res.Configuration(a.resources.configuration).apply {
+            setLocale(java.util.Locale.forLanguageTag(lingua))
+        })
+        fun nome(lingua: String, vararg partes: String) = em(lingua).let {
+            br.paulo.tvlauncher.settings.nomeDaPilula(it, it.getString(R.string.cfg_related_label), partes.toList())
+        }
+        assertEquals("Conversa com: Confirmações, Avançado", nome("pt", "Confirmações", "Avançado"))
+        assertEquals("Works with: Confirmations", nome("en", "Confirmations"))
+        assertEquals("Működik vele: Megerősítések", nome("hu", "Megerősítések"))
+        assertEquals("Fonctionne avec : Confirmations", nome("fr", "Confirmations"))
+        assertEquals("連動する設定：確認", nome("ja", "確認"))
+        // Em nenhuma língua o rótulo sai com dois-pontos dobrados.
+        for (l in listOf("ar", "cs", "da", "de", "el", "es", "fi", "fr", "hi", "hu", "in", "it", "ja", "ko", "nb", "nl", "pl", "pt", "pt-PT",
+                "ro", "ru", "sv", "th", "tr", "uk", "vi", "zh-CN", "en")) {
+            val n = nome(l, "X")
+            assertTrue("$l: $n", "::" !in n && ": :" !in n && "：：" !in n && ":：" !in n)
+        }
+    }
+
+    /** Pôster de Filmes e Séries: o título, o selo LEG à vista (lido por extenso, "Legendado") e a etiqueta. */
+    @Test fun posterDizTituloLegendadoEEtiqueta() {
+        val nome = TextView(a).apply { text = "Duna (2021)" }
+        val selo = TextView(a).apply { text = a.getString(R.string.filmes_selo_leg) }
+        val etiqueta = TextView(a).apply { text = a.getString(R.string.filmes_assistido) }
+        assertEquals("Duna (2021), Legendado, Assistido", PosterName.of(nome, selo, etiqueta))
+        selo.visibility = View.GONE
+        assertEquals("Duna (2021), Assistido", PosterName.of(nome, selo, etiqueta))
+        etiqueta.visibility = View.GONE; selo.visibility = View.VISIBLE
+        assertEquals("Duna (2021), Legendado", PosterName.of(nome, selo, etiqueta))
     }
 }

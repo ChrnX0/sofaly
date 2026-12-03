@@ -38,8 +38,14 @@ class NodeNamesScreenTest {
         repeat((ms / 100).toInt()) { Thread.sleep(100); ShadowLooper.idleMainLooper(100, TimeUnit.MILLISECONDS) }
     }
 
+    /** As listas da tela repintadas como no desenhar() delas (notifyDataSetChanged): as linhas voltam da pilha de sobras. */
+    private fun repintarListas(raiz: android.view.View) {
+        if (raiz is android.widget.AbsListView) (raiz.adapter as? android.widget.BaseAdapter)?.notifyDataSetChanged()
+        if (raiz is android.view.ViewGroup) for (i in 0 until raiz.childCount) repintarListas(raiz.getChildAt(i))
+    }
+
     private fun conferir(nome: String, cls: Class<out Activity>, dados: String? = null, teclas: List<Int> = emptyList(),
-                         extras: (Intent) -> Unit = {}) {
+                         repintar: Boolean = false, extras: (Intent) -> Unit = {}) {
         InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
         val app = RuntimeEnvironment.getApplication()
         if (dados != null) DadosDeTeste.preparar(app, dados, "pt")
@@ -49,6 +55,12 @@ class NodeNamesScreenTest {
             esperar(2500)
             val semNome = LinkedHashSet<String>()
             semNome += LeitorTela.semNomeNoNo(a.window.decorView).map { "$nome: $it" }
+            // Duas vezes: a 1ª repintura ainda pode criar linhas novas (a da abertura estava animando); a 2ª reaproveita.
+            if (repintar) repeat(2) { vez ->
+                repintarListas(a.window.decorView)
+                esperar(1000)
+                semNome += LeitorTela.semNomeNoNo(a.window.decorView).map { "$nome (repintada ${vez + 1}x): $it" }
+            }
             for (k in teclas) {
                 a.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, k)); a.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, k))
                 esperar(1500)
@@ -66,7 +78,10 @@ class NodeNamesScreenTest {
 
     @Test fun series() = conferir("Séries", br.paulo.tvlauncher.SeriesActivity::class.java, "SeriesActivity", listOf(KeyEvent.KEYCODE_DPAD_CENTER))
 
-    @Test fun assistirRede() = conferir("Assistir > Rede", MidiaRedeActivity::class.java)
+    /** Repintada como no desenhar(): a linha reciclada pela ListView perde o delegate, o nome tem de vir do getView. */
+    @Test fun assistirRede() = conferir("Assistir > Rede", MidiaRedeActivity::class.java, repintar = true)
+
+    @Test fun addons() = conferir("Addons", br.paulo.tvlauncher.AddonsActivity::class.java, repintar = true)
 
     @Test fun casa() = conferir("Casa", CasaActivity::class.java, "CasaActivity")
 

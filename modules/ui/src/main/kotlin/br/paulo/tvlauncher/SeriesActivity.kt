@@ -552,10 +552,9 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
             c.estrela.visibility = if (s.chave in interesses) View.VISIBLE else View.GONE
             (c.capa as? CapaCartao)?.semente = Idioma.semMarca(s.nome)   // capa gerada quando não há pôster (ideia 8)
             PlayerLogos.carregar(this@SeriesActivity, s.capa, c.capa, lado = 360)
-            // Nome do pôster para o leitor de tela: o título (e a etiqueta, se há). O nome escrito some quando o pôster
+            // Nome do pôster para o leitor de tela: título, legendado e etiqueta. O nome escrito some quando o pôster
             // chega, e o item da grade ficava sem nome no nó (árvore de acessibilidade da Sala, 03/12/2026).
-            v.contentDescription = listOfNotNull(c.nome.text.toString(), c.etiqueta.text?.toString()?.takeIf { c.etiqueta.visibility == View.VISIBLE && it.isNotBlank() })
-                .joinToString(", ")
+            v.contentDescription = PosterName.of(c.nome, c.selo, c.etiqueta)
             return v
         }
     }

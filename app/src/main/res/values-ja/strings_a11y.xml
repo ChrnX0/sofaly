@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Names read by TalkBack and the automation (accessibility hunt, 03/12/2026). -->
+<resources>
+    <!-- A label and its value in one accessibility name, e.g. "Works with: Confirmations". Only the punctuation changes per language. -->
+    <string name="a11y_label_value">%1$s：%2$s</string>
+</resources>
