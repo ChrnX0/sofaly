@@ -208,6 +208,14 @@ object BarraIlha {
 
     /** Texto para o leitor de tela e o MCP: a hora e a fila inteira (quem ouve não espera o rodízio). */
     fun descricao(hora: String, fila: List<Evento>): String = (listOf(hora) + fila.map { it.texto }).joinToString(". ")
+
+    /**
+     * O que o leitor de tela diz da pílula na hora em que pergunta: a fila de AGORA e depois a hora ("Rádio Mar Azul. 14:50");
+     * fila vazia = só a hora. Lê a fila atual, não a contentDescription gravada: essa só muda quando a fila muda de
+     * estrutura, e o leitor dizia a música anterior ou o timer em 5:00 com 1:10 na tela (caça r31, 03/12/2026).
+     */
+    fun falaDaPilula(fila: List<Evento>, hora: String): String =
+        descricao("", fila).removePrefix(". ").takeIf { it.isNotEmpty() }?.let { "$it. $hora" } ?: hora
     /**
      * Largura do texto do foco com a ilha NO CENTRO da tela (Paulo, 01/12/2026: "Por qual motivo a ilha dinâmica não
      * está centralizada?!"). Antes a ilha ia para o centro do vão entre as asas, e como a asa da esquerda (perfil, busca,

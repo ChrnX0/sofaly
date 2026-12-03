@@ -147,6 +147,11 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
     }
     // Os filhos (ponto, evento, hora, texto do foco) saem do leitor: a pílula fala por eles, e as mudanças deles não avisam.
     br.paulo.tvlauncher.home.ReaderQuiet.speaksForChildren(pilula)
+    // A hora entra no que o leitor lê na hora em que ele pergunta (nó do leitor): o relógio da pílula é enfeite
+    // (ReaderQuiet), então o tique do minuto não vira aviso. Com fila: "fila. 14:50"; vazia: só a hora. Instalado já na
+    // montagem (caça r31, 03/12/2026: só entrava quando chegava o primeiro evento, e a HOME que nascia sem fila deixava a
+    // pílula muda) e lido da fila atual, que também muda só no texto (o timer contando, a música seguinte).
+    falaNaHora(pilula) { BarraIlha.falaDaPilula(ilhaFila, android.text.format.DateFormat.getTimeFormat(this).format(java.util.Date())) }
     // Pílula SEMPRE no centro (Paulo, 22/11/2026: "dinâmica" = se adapta ao que aparece nela). Mora numa faixa da
     // largura da tela só dela: a troca de tamanho anima nessa faixa (cresce/encolhe para os dois lados igual, como a
     // Dynamic Island) sem animar mais nada da HOME.
@@ -767,12 +772,7 @@ internal fun MainActivity.atualizarIlha() {
         val desc = if (fila.isEmpty()) null else BarraIlha.descricao("", fila).removePrefix(". ")
         pilula.contentDescription = desc
         anunciarIlha(pilula, desc)
-        // A hora entra no que o leitor lê na hora em que ele pergunta (nó do leitor), também com fila: o relógio da pílula
-        // é enfeite (ReaderQuiet), então o tique do minuto não vira aviso. Com fila: "fila. 14:50"; vazia: só a hora.
-        falaNaHora(pilula) {
-            val hora = android.text.format.DateFormat.getTimeFormat(this).format(java.util.Date())
-            pilula.contentDescription?.toString()?.takeIf { it.isNotEmpty() }?.let { "$it. $hora" } ?: hora
-        }
+        // O que o leitor lê na hora (a fila atual e a hora) vem de falaNaHora, instalado em montarIlha.
         BarraIlha.agora = BarraIlha.paraMcp(fila)
         (ilhaPontoView?.background as? GradientDrawable)?.setColor(when (BarraIlha.ponto(fila)) {
             BarraIlha.Ponto.ALERTA -> ILHA_VERMELHO
