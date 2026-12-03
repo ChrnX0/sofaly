@@ -1,17 +1,25 @@
 package br.paulo.tvlauncher.home
 
 import android.content.Context
+import android.graphics.Rect
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
+import android.os.Bundle
 import android.provider.Settings
 import android.view.KeyEvent
 import android.view.View
 import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityManager
 import android.view.accessibility.AccessibilityNodeInfo
+import android.view.accessibility.AccessibilityNodeProvider
 import android.widget.FrameLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.resources.R
+
+/** Os filhos virtuais da cruz para o leitor de tela (HomeCruz.anunciar). Fora do companion: CrossMeasuresTest compara as medidas dele. */
+private const val ID_A = 1
+private const val ID_B = 2
 
 /**
  * A tela inicial (a "barra única", [StripHome]): o estado (mundo e item em foco), as teclas e o TalkBack moram aqui; o
@@ -153,15 +161,11 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
         strip = StripLayer(ctx)
         addView(strip, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
-        // O Android já manda o TYPE_VIEW_FOCUSED de quem ganhou o foco (View.onFocusChanged, antes deste ouvinte, com a
-        // descrição de agora): mandar outro aqui dava dois por volta à cruz (caça TalkBack lento, 02/12/2026). Mas o dele
-        // leva a descrição de ANTES deste ouvinte: no 1º foco (antes de qualquer anunciar) ou com o item trocado sem foco,
-        // ela é nula ou velha. Só então vai o nosso, com o rótulo novo (o leitor fala o último).
+        // Ganhou o foco do controle: o leitor ouve o item na hora, pelo foco de acessibilidade num filho virtual ([anunciar]).
+        // O TYPE_VIEW_FOCUSED que o Android manda sozinho não fala nada na TV (ver [anunciar]).
         setOnFocusChangeListener { _, ganhou ->
-            val antes = contentDescription?.toString()
             posicionar(animar = false)
-            anunciar(evento = false)
-            if (ganhou && isFocused && contentDescription?.toString() != antes) sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_FOCUSED)
+            anunciar(falar = ganhou)
         }
     }
 
@@ -371,9 +375,10 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
     private fun avisarMudanca() {
         val c = categoriaAtual() ?: return
         val i = itemAtual() ?: return
+        // O leitor primeiro: o TalkBack pede o nó (getSource) à thread da tela, e cada ms de arte/vitrine antes conta.
+        anunciar()
         i.aoEscolher?.invoke()
         aoMudar?.invoke(c, i)
-        anunciar()
     }
 
     override fun onWindowFocusChanged(temFoco: Boolean) {
@@ -395,42 +400,120 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
     // ------------------------------------------------------------------ TalkBack
 
     /**
-     * O leitor de tela ouve "Assistir, Séries, T1 E4", e a dica de teclas na 1ª vez que a cruz ganha o foco.
-     * [falar] = false (tique de 1 min): o texto novo vale para quem perguntar (o nó do leitor e [getContentDescription]),
-     * mas sem aviso de mudança: gravar a contentDescription manda um TYPE_WINDOW_CONTENT_CHANGED, e o TalkBack fala de
-     * novo o item em foco cuja descrição mudou (a barra de progresso andando falava a cada minuto). [evento] = false: sem
-     * o nosso TYPE_VIEW_FOCUSED (o Android já mandou o dele ao dar o foco).
+     * O leitor de tela ouve "Assistir, Séries, T1 E4" a cada passo, na hora (pedido do teste 100% e da Revisão, 03/12/2026).
+     *
+     * Por que assim (código do google/talkback, conferido 03/12/2026; caminhos em talkback/src/main/java/.../talkback):
+     * - Na TV o TalkBack só fala quando o FOCO DE ACESSIBILIDADE vai para OUTRO nó (TYPE_VIEW_ACCESSIBILITY_FOCUSED, fila
+     *   FLUSH_ALL, é o que os Ajustes do Android fazem: 0,2-0,5 s por tecla). O TYPE_VIEW_FOCUSED fala "" na TV
+     *   (EventTypeViewFocusedFeedbackRule), e o foco do controle nunca sai da cruz.
+     * - Trocar a descrição (TYPE_WINDOW_CONTENT_CHANGED) entra na fila atrás das outras falas, é cortada quando repete e
+     *   apagada a cada tecla: 8 de 13 teclas mudas, as outras 3-4,6 s depois (Revisão, 03/12).
+     * - Soltar e devolver o foco de acessibilidade ao mesmo nó (#1157) cai no filtro "clear and set" de propósito
+     *   (AccessibilityEventProcessor.shouldDropRefocusEvent: mesmo nó em menos de 1 s = descarta): 12 de 13 mudas.
+     * Então a cruz tem dois filhos virtuais, A e B ([provedor]); cada passo põe o foco de acessibilidade no que NÃO estava
+     * (sempre outro id, até para o mesmo item) e manda o TYPE_VIEW_ACCESSIBILITY_FOCUSED dele com o rótulo novo. A cruz em
+     * si fica muda (sem descrição no nó), para o leitor não parar nela.
+     *
+     * [falar] = false (tique de 1 min, foco perdido): só guarda o rótulo, sem evento nenhum.
      */
-    private fun anunciar(falar: Boolean = true, evento: Boolean = true) {
+    private fun anunciar(falar: Boolean = true) {
         val c = categoriaAtual() ?: return
         val i = itemAtual() ?: return
         // As linhas do item sem o que a situação já diz, como na tela (o leitor falava "falta 1 h 36 min" duas vezes;
         // teste 100%, 24/11/2026).
         val linhas = CruzLogica.partes(i.sub, CruzLogica.tirarDoItem(i.situacao)).let { listOf(it.principal) + it.detalhes }.filter { it.isNotEmpty() }.joinToString("\n")
         val rotulo = listOf(c.nome, i.nome, i.situacao?.let { it.rotulo + " " + it.texto }.orEmpty(), linhas, posicaoNaFila(c)).filter { it.isNotEmpty() }.joinToString(", ")
-        if (!falar) { rotuloQuieto = rotulo.takeIf { it != super.getContentDescription()?.toString() }; return }
-        rotuloQuieto = null
-        // Um aviso só (TYPE_WINDOW_CONTENT_CHANGED de descrição, e só se mudou; o Android não avisa a mesma descrição)
-        // e o foco logo atrás, no mesmo quadro. O desenho do passo (StripLayer) não avisa nada: ver [notifySubtreeAccessibilityStateChanged].
-        contentDescription = rotulo
-        if (evento && isFocused) {
-            // TalkBack na TV fala só quando o FOCO DE ACESSIBILIDADE muda (código do google/talkback, conferido 03/12/2026:
-            // EventTypeViewFocusedFeedbackRule devolve "" na TV; o TYPE_VIEW_FOCUSED só move o foco de acessibilidade, e
-            // FocusManagerInternal.setAccessibilityFocus não faz nada se o nó já o tem). Aqui o foco do controle não sai
-            // da cruz: o VIEW_FOCUSED de cada passo caía no vazio, e o que se ouvia vinha da mudança de descrição, que ele
-            // põe na fila atrás de outras falas e corta quando repete (WindowContentChangeAnnouncementFilter). Revisão
-            // mediu 03/12: 8 de 13 teclas mudas, as outras 3-4,6 s depois. Soltando o foco de acessibilidade antes, o
-            // VIEW_FOCUSED volta a pôr o foco nela e o TalkBack lê o rótulo novo na hora (fala de foco interrompe a anterior).
-            performAccessibilityAction(AccessibilityNodeInfo.ACTION_CLEAR_ACCESSIBILITY_FOCUS, null)
-            sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_FOCUSED)
-        }
+        rotuloAtual = rotulo
+        if (!falar || !isFocused || leitor?.isEnabled != true) { rotulos[vivo] = rotulo; return }
+        val novo = if (vivo == ID_A) ID_B else ID_A
+        rotulos[novo] = rotulo
+        vivo = novo
+        focarNoLeitor(novo)
         br.paulo.tvlauncher.input.VozFoco.anunciar(this)   // LER_FOCO: o foco não sai da cruz, então ela mesma avisa a voz
     }
 
-    /** O rótulo novo do tique de 1 min, ainda sem aviso; o próximo passo grava na contentDescription de verdade. */
-    private var rotuloQuieto: String? = null
+    private val leitor: AccessibilityManager? = ctx.getSystemService(AccessibilityManager::class.java)
+    /** O rótulo de cada filho virtual (um evento atrasado do id velho ainda fala o texto dele). Índice = id. */
+    private val rotulos = arrayOfNulls<String>(3)
+    /** O filho que mostra o item de agora. */
+    private var vivo = ID_A
+    /** O filho com o foco de acessibilidade (View.NO_ID = nenhum). */
+    private var focoLeitor = View.NO_ID
+    /** O rótulo de agora. Nunca na contentDescription do Android: gravar lá manda um TYPE_WINDOW_CONTENT_CHANGED. */
+    private var rotuloAtual: String? = null
 
-    override fun getContentDescription(): CharSequence? = rotuloQuieto ?: super.getContentDescription()
+    override fun getContentDescription(): CharSequence? = rotuloAtual
+    /** Quem grava a descrição (os testes) troca só o rótulo, sem aviso. */
+    override fun setContentDescription(contentDescription: CharSequence?) { rotuloAtual = contentDescription?.toString() }
+
+    /**
+     * Manda o foco de acessibilidade para o filho [id]. Pelos pais (não pelo AccessibilityManager direto): o ViewRootImpl
+     * anota o foco virtual e pede ao [provedor] para soltar o filho anterior (aqui nada, [focoLeitor] já é o novo).
+     */
+    private fun focarNoLeitor(id: Int) {
+        val p = parent ?: return
+        if (leitor?.isEnabled != true) return
+        focoLeitor = id
+        val e = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED)
+        e.setSource(this, id)
+        e.packageName = context.packageName
+        e.className = android.widget.Button::class.java.name
+        e.contentDescription = rotulos[id]
+        e.isEnabled = true
+        p.requestSendAccessibilityEvent(this, e)
+    }
+
+    /** Os dois filhos virtuais da cruz (A e B): só o [vivo] aparece, com o tamanho da cruz e o rótulo de agora. */
+    private val provedor = object : AccessibilityNodeProvider() {
+        override fun createAccessibilityNodeInfo(id: Int): AccessibilityNodeInfo? {
+            if (id == HOST_VIEW_ID) {   // não chamar this@HomeCruz.createAccessibilityNodeInfo(): ele volta aqui
+                val h = AccessibilityNodeInfo.obtain(this@HomeCruz)
+                onInitializeAccessibilityNodeInfo(h)
+                h.contentDescription = null
+                h.addChild(this@HomeCruz, ID_A)
+                h.addChild(this@HomeCruz, ID_B)
+                return h
+            }
+            if (id != ID_A && id != ID_B) return null
+            val ativo = id == vivo
+            val n = AccessibilityNodeInfo.obtain(this@HomeCruz, id)
+            n.setParent(this@HomeCruz)
+            n.packageName = context.packageName
+            n.className = android.widget.Button::class.java.name
+            n.contentDescription = rotulos[id]
+            n.isEnabled = true
+            n.isVisibleToUser = ativo
+            n.isFocusable = ativo
+            n.isFocused = ativo && isFocused
+            n.isClickable = ativo
+            n.isAccessibilityFocused = id == focoLeitor
+            val r = Rect()
+            if (ativo) { val o = IntArray(2); getLocationOnScreen(o); r.set(o[0], o[1], o[0] + width, o[1] + height) }
+            @Suppress("DEPRECATION") n.setBoundsInParent(if (ativo) Rect(0, 0, width, height) else Rect())
+            n.setBoundsInScreen(r)
+            if (ativo) n.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK)
+            n.addAction(if (id == focoLeitor) AccessibilityNodeInfo.AccessibilityAction.ACTION_CLEAR_ACCESSIBILITY_FOCUS
+                else AccessibilityNodeInfo.AccessibilityAction.ACTION_ACCESSIBILITY_FOCUS)
+            return n
+        }
+
+        override fun performAction(id: Int, action: Int, args: Bundle?): Boolean = when {
+            id == HOST_VIEW_ID -> performAccessibilityAction(action, args)
+            action == AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS -> { if (focoLeitor != id) focarNoLeitor(id); true }
+            action == AccessibilityNodeInfo.ACTION_CLEAR_ACCESSIBILITY_FOCUS -> if (focoLeitor == id) { focoLeitor = View.NO_ID; true } else false
+            action == AccessibilityNodeInfo.ACTION_CLICK && id == vivo -> { aplicar(CruzLogica.Tecla.OK); true }
+            else -> false
+        }
+
+        // Foco do controle = foco de acessibilidade, como nos Ajustes: o OK do TalkBack da TV compara os dois.
+        override fun findFocus(focus: Int): AccessibilityNodeInfo? = when (focus) {
+            AccessibilityNodeInfo.FOCUS_INPUT -> if (isFocused) createAccessibilityNodeInfo(vivo) else null
+            AccessibilityNodeInfo.FOCUS_ACCESSIBILITY -> if (focoLeitor != View.NO_ID) createAccessibilityNodeInfo(focoLeitor) else null
+            else -> null
+        }
+    }
+
+    override fun getAccessibilityNodeProvider(): AccessibilityNodeProvider = provedor
 
     // O evento leva a descrição do campo do Android, não a de [getContentDescription]: o do tique também vale aqui.
     override fun onInitializeAccessibilityEvent(event: AccessibilityEvent) {
@@ -465,10 +548,10 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         return if (n > 1) context.getString(R.string.cruz_posicao, estado.sel.getOrElse(estado.cat) { 0 } + 1, n) else ""
     }
 
+    // A cruz em si é só a casa dos filhos virtuais ([provedor]): sem papel de botão, o TalkBack não para nela.
     override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(info)
-        info.className = android.widget.Button::class.java.name
-        info.isClickable = true
+        info.className = View::class.java.name
     }
 
     override fun performClick(): Boolean { super.performClick(); aplicar(CruzLogica.Tecla.OK); return true }

@@ -757,6 +757,11 @@
     <string name="pm_quadros">Частота кадров фильма</string>
     <string name="pm_qualidade">Качество</string>
     <string name="pv_sem_titulo">Прогноз сейчас недоступен</string>
+    <string name="pv_sem_lugar_titulo">В каком городе находится телевизор?</string>
+    <string name="pv_sem_lugar">Чтобы показать прогноз, телевизору нужно знать свой город. Он используется только для погоды.</string>
+    <string name="pv_escolher_cidade">Выбрать город</string>
+    <string name="pv_cidade_dica">Название города</string>
+    <string name="pv_cidade_nao_achei">Город не найден. Попробуйте ближайший крупный город.</string>
     <string name="bu_voz_grupo">Сказать</string>
     <string name="bu_falar">Скажите, что ищете</string>
     <string name="bu_falar_det">Быстрее, чем печатать пультом</string>

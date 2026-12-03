@@ -795,6 +795,11 @@
     <string name="pm_quadros">Seguir a cadência do filme</string>
     <string name="pm_qualidade">Qualidade</string>
     <string name="pv_sem_titulo">Sem previsão agora</string>
+    <string name="pv_sem_lugar_titulo">Em que cidade está a TV?</string>
+    <string name="pv_sem_lugar">Para mostrar a previsão, a TV precisa saber a cidade. Ela só é usada para o tempo.</string>
+    <string name="pv_escolher_cidade">Escolher a cidade</string>
+    <string name="pv_cidade_dica">Nome da cidade ou CEP</string>
+    <string name="pv_cidade_nao_achei">Não achei essa cidade. Tente uma cidade maior perto daí.</string>
     <string name="bu_voz_grupo">Falar</string>
     <string name="bu_falar">Fale o que você procura</string>
     <string name="bu_falar_det">Mais rápido que digitar com o controle</string>

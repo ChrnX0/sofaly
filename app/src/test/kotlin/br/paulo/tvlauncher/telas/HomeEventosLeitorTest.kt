@@ -5,7 +5,6 @@ import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.accessibility.AccessibilityEvent
-import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityManager
 import android.view.accessibility.AccessibilityRecord
 import androidx.test.platform.app.InstrumentationRegistry
@@ -34,11 +33,12 @@ import java.util.concurrent.TimeUnit
  *
  * Agora é teste de regressão, com tetos: liga a acessibilidade do Robolectric, abre a HOME e conta cada AccessibilityEvent.
  * - Parado (65 s, atravessando a virada do minuto do relógio da Ilha): nenhum evento.
- * - Cada passo na cruz: um TYPE_VIEW_FOCUSED da cruz com o rótulo novo, no 1º quadro, e no máximo um aviso de mudança
- *   (o da descrição). Nada de views escondidas.
- * - Fim da fila: nada. Volta da faixa de cima: um VIEW_FOCUSED só.
+ * - Cada passo na cruz: um TYPE_VIEW_ACCESSIBILITY_FOCUSED de um filho virtual da cruz (sempre outro id) com o rótulo
+ *   novo, no 1º quadro; nenhum VIEW_FOCUSED, aviso de mudança ou foco solto (o TalkBack da TV cala ou põe na fila; ver
+ *   HomeCruz.anunciar, 03/12/2026). Nada de views escondidas.
+ * - Fim da fila: nada. Volta da faixa de cima: um foco de acessibilidade com o rótulo de agora.
  * - O texto que não cabe andando de verdade (animador rodando, scrollX > 0): nada.
- * - 1º foco com o rótulo nulo: o último VIEW_FOCUSED da cruz leva o rótulo de agora.
+ * - 1º foco com o rótulo nulo: o último foco de acessibilidade da cruz leva o rótulo de agora.
  * Sem rede (proxy que recusa): uma resposta de verdade do clima, numa hora qualquer, mudava a tela no meio da fase parada.
  * O relatório completo (com a pilha de quem pediu cada aviso) fica em app/build/a11y-home.txt.
  * Sem shadows próprios (03/12/2026): um ViewRootImpl ou AccessibilityManager criado antes por outra classe de teste no
@@ -52,7 +52,7 @@ import java.util.concurrent.TimeUnit
 class HomeEventosLeitorTest {
     /** [escondida]: a origem não está na árvore do leitor (fora da árvore, ancestral NO_HIDE_DESCENDANTS ou não importante). */
     data class Evento(val t: Long, val tipo: Int, val mudanca: Int, val classe: String, val origem: String, val texto: String,
-                      val vista: View?, val escondida: Boolean, val cd: String?)
+                      val vista: View?, val escondida: Boolean, val cd: String?, val virtual: Int = -1)
     /** Uma fase medida: nome, início e fim (ms desde t0) e, para uma tecla, a cruz tinha o foco e o rótulo dela antes/depois. */
     data class Fase(val nome: String, val de: Long, val ate: Long, val tipo: String = "", val rotuloAntes: String? = null, val rotuloDepois: String? = null)
 
@@ -162,8 +162,8 @@ class HomeEventosLeitorTest {
         // se a cruz ainda não tinha anunciado nada). O último VIEW_FOCUSED dela na abertura tem de levar um rótulo.
         val idCruz = idVista(cruz)
         val focosAbrindo = sam.sentAccessibilityEvents.take(lidos).filter {
-            it.eventType == AccessibilityEvent.TYPE_VIEW_FOCUSED && (idOrigem(it) and 0xFFFFFFFFL).toInt() == idCruz }
-        saida.append("A11YHOME abertura: ${focosAbrindo.size} VIEW_FOCUSED da cruz, rótulos ${focosAbrindo.map { it.contentDescription?.toString()?.take(40) }}\n")
+            it.eventType == AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED && (idOrigem(it) and 0xFFFFFFFFL).toInt() == idCruz }
+        saida.append("A11YHOME abertura: ${focosAbrindo.size} ACCESSIBILITY_FOCUSED da cruz, rótulos ${focosAbrindo.map { it.contentDescription?.toString()?.take(40) }}\n")
         val t0 = SystemClock.uptimeMillis()
         fun colher() {
             val todos = sam.sentAccessibilityEvents
@@ -179,7 +179,7 @@ class HomeEventosLeitorTest {
                 val escondida = e.eventType != AccessibilityEvent.TYPE_ANNOUNCEMENT && (v == null || !oc.isNullOrEmpty())
                 eventos += Evento(SystemClock.uptimeMillis() - t0, e.eventType, e.contentChangeTypes, e.className?.toString()?.substringAfterLast('.') ?: "?",
                     (v?.let { descrever(it) + oc } ?: "fora-da-arvore(id=${no and 0xFFFFFFFFL})") + (if (virtual != -1 && virtual != 0) " virtual=$virtual" else ""), texto,
-                    v, escondida, e.contentDescription?.toString())
+                    v, escondida, e.contentDescription?.toString(), virtual)
             }
             lidos = todos.size
         }
@@ -194,9 +194,7 @@ class HomeEventosLeitorTest {
         // 2) teclas, 2 s entre elas: ▶, ▼ até Aplicativos, ▲ até Ferramentas, ▶ pela fila inteira (e passando do fim),
         //    ▲ até a faixa de cima, ▶ nela, ▼ de volta
         fun tecla(k: Int) {
-            // Como o TalkBack: o foco de acessibilidade está na cruz quando ela tem o foco do controle (ele o põe lá a cada
-            // VIEW_FOCUSED). Fora da fase: o que isso avisa não conta para a tecla.
-            if (cruz.isFocused) { cruz.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null); ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS); colher(); ShadowLooper.idleMainLooper(1, TimeUnit.MILLISECONDS) }
+            // O foco de acessibilidade fica no filho virtual que a própria cruz focou no passo anterior (HomeCruz.anunciar).
             ini = SystemClock.uptimeMillis() - t0
             val naCruz = cruz.isFocused
             val antes = cruz.contentDescription?.toString()
@@ -339,18 +337,23 @@ class HomeEventosLeitorTest {
         }
         // O 1º foco: o último VIEW_FOCUSED da cruz leva o rótulo de agora (o do Android sai com o velho), no 1º quadro, e
         // no máximo 2 (o do Android e o nosso).
+        val focoLeitor = AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED
         if (focosAbrindo.isNotEmpty() && focosAbrindo.last().contentDescription.isNullOrEmpty())
-            falhas += "abertura: o último VIEW_FOCUSED da cruz saiu sem rótulo (${focosAbrindo.size} ao todo)"
+            falhas += "abertura: o último foco de acessibilidade da cruz saiu sem rótulo (${focosAbrindo.size} ao todo)"
         fases.first { it.tipo == "primeiro" }.let { f ->
-            val focos = doFase(f).filter { it.tipo == foco && it.vista === cruz }
+            val ev = doFase(f).filter { it.vista === cruz }
+            val focos = ev.filter { it.tipo == focoLeitor }
             if (!saiu) falhas += "${f.nome}: o foco não saiu da cruz (o roteiro de teclas quebrou?)"
             if (f.rotuloDepois.isNullOrEmpty()) falhas += "${f.nome}: a cruz ficou sem rótulo depois do foco"
-            if (focos.isEmpty() || focos.size > 2 || focos.last().cd != f.rotuloDepois)
-                falhas += "${f.nome}: quer 1-2 VIEW_FOCUSED da cruz, o último com \"${f.rotuloDepois}\", veio ${focos.map { linha(it) + " cd=" + it.cd }}"
-            focos.lastOrNull()?.let { e -> if (e.t - f.de > 100) falhas += "${f.nome}: o VIEW_FOCUSED com o rótulo saiu ${e.t - f.de} ms depois do foco (teto 100)" }
+            if (focos.size != 1 || focos[0].cd != f.rotuloDepois)
+                falhas += "${f.nome}: quer 1 foco de acessibilidade da cruz com \"${f.rotuloDepois}\", veio ${focos.map { linha(it) + " cd=" + it.cd }}"
+            if (ev.count { it.tipo == foco } > 1) falhas += "${f.nome}: mais de um VIEW_FOCUSED da cruz (só o do Android): ${ev.map { linha(it) }}"
+            focos.lastOrNull()?.let { e -> if (e.t - f.de > 100) falhas += "${f.nome}: o foco com o rótulo saiu ${e.t - f.de} ms depois do foco (teto 100)" }
         }
-        // Cada passo na cruz: 1 VIEW_FOCUSED da cruz com o rótulo novo, no 1º quadro, e no máximo 1 aviso de mudança.
+        // Cada passo na cruz: 1 foco de acessibilidade num filho virtual da cruz, sempre outro id, com o rótulo novo, no 1º
+        // quadro; nada que o TalkBack da TV descarte ou ponha na fila (VIEW_FOCUSED, mudança de descrição, foco solto).
         var passos = 0
+        var virtualAntes = -1
         for (f in fases.filter { it.tipo == "cruz" }) {
             val ev = doFase(f)
             if (f.rotuloAntes == f.rotuloDepois) {   // fim da fila: nada muda, nada se diz
@@ -358,27 +361,25 @@ class HomeEventosLeitorTest {
                 continue
             }
             passos++
-            val focos = ev.filter { it.tipo == foco }
-            if (focos.size != 1 || focos[0].vista !== cruz) falhas += "${f.nome}: ${focos.size} VIEW_FOCUSED (quer 1, da cruz): ${focos.map { linha(it) }}"
+            val focos = ev.filter { it.tipo == focoLeitor }
+            if (focos.size != 1 || focos[0].vista !== cruz) falhas += "${f.nome}: ${focos.size} focos de acessibilidade (quer 1, da cruz): ${focos.map { linha(it) }}"
             focos.firstOrNull()?.let { e ->
-                if (e.cd != f.rotuloDepois) falhas += "${f.nome}: o VIEW_FOCUSED leva \"${e.cd}\", a cruz diz \"${f.rotuloDepois}\""
-                if (e.t - f.de > 100) falhas += "${f.nome}: o VIEW_FOCUSED saiu ${e.t - f.de} ms depois da tecla (teto 100)"
+                if (e.cd != f.rotuloDepois) falhas += "${f.nome}: o foco leva \"${e.cd}\", a cruz diz \"${f.rotuloDepois}\""
+                if (e.t - f.de > 100) falhas += "${f.nome}: o foco saiu ${e.t - f.de} ms depois da tecla (teto 100)"
+                if (e.virtual <= 0) falhas += "${f.nome}: o foco não é de um filho virtual (${linha(e)})"
+                if (e.virtual == virtualAntes) falhas += "${f.nome}: o mesmo filho virtual ${e.virtual} do passo anterior (o TalkBack descarta)"
+                virtualAntes = e.virtual
             }
-            // O foco de acessibilidade sai da cruz antes do VIEW_FOCUSED: com ele ainda lá, o TalkBack da TV não fala nada
-            // (03/12/2026, ver HomeCruz.anunciar). Sem isso o passo é mudo.
-            val soltou = ev.indexOfFirst { it.tipo == AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUS_CLEARED && it.vista === cruz }
-            val focou = ev.indexOfFirst { it.tipo == foco }
-            if (soltou < 0 || soltou > focou) falhas += "${f.nome}: o foco de acessibilidade não saiu da cruz antes do VIEW_FOCUSED (o TalkBack da TV fica mudo): ${ev.map { linha(it) }}"
-            val avisos = ev.filter { it.tipo == mudanca }
-            if (avisos.size > 1) falhas += "${f.nome}: ${avisos.size} avisos de mudança (teto 1): ${avisos.map { linha(it) }}"
-            if (ev.size > 3) falhas += "${f.nome}: ${ev.size} eventos (teto 3: soltar o foco, VIEW_FOCUSED, mudança): ${ev.map { linha(it) }}"
+            ev.filter { it.vista === cruz && (it.tipo == foco || it.tipo == mudanca || it.tipo == AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUS_CLEARED) }
+                .forEach { falhas += "${f.nome}: evento que o TalkBack da TV cala ou enfileira ${linha(it)}" }
+            if (ev.size > 2) falhas += "${f.nome}: ${ev.size} eventos (teto 2): ${ev.map { linha(it) }}"
         }
         if (passos < 10) falhas += "só $passos passos na cruz mudaram o item (o roteiro de teclas quebrou?)"
-        // Voltando da faixa de cima: 1 VIEW_FOCUSED (o do Android), com o rótulo de agora.
+        // Voltando da faixa de cima: 1 foco de acessibilidade da cruz com o rótulo de agora (o VIEW_FOCUSED do Android, mudo).
         for (f in fases.filter { it.tipo == "volta" }) {
-            val focos = doFase(f).filter { it.tipo == foco }
-            if (focos.size != 1 || focos[0].vista !== cruz || focos[0].cd != f.rotuloDepois)
-                falhas += "${f.nome}: quer 1 VIEW_FOCUSED da cruz com \"${f.rotuloDepois}\", veio ${focos.map { linha(it) + " cd=" + it.cd }}"
+            val focos = doFase(f).filter { it.tipo == focoLeitor && it.vista === cruz }
+            if (focos.size != 1 || focos[0].cd != f.rotuloDepois)
+                falhas += "${f.nome}: quer 1 foco de acessibilidade da cruz com \"${f.rotuloDepois}\", veio ${focos.map { linha(it) + " cd=" + it.cd }}"
         }
         if (fases.none { it.tipo == "volta" }) falhas += "a volta da faixa de cima para a cruz não aconteceu (o roteiro de teclas quebrou?)"
         // Faixa de cima (abre/fecha a barra e a gaveta da Ilha: mudança de verdade): teto 8 por tecla (eram 10-22).

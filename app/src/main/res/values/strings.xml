@@ -790,6 +790,11 @@
     <string name="pm_quadros">Match the film\'s frame rate</string>
     <string name="pm_qualidade">Quality</string>
     <string name="pv_sem_titulo">No forecast right now</string>
+    <string name="pv_sem_lugar_titulo">Which city is the TV in?</string>
+    <string name="pv_sem_lugar">To show the forecast, the TV needs to know its city. It\'s used only for the weather.</string>
+    <string name="pv_escolher_cidade">Choose city</string>
+    <string name="pv_cidade_dica">City name</string>
+    <string name="pv_cidade_nao_achei">Couldn\'t find that city. Try a larger city nearby.</string>
     <string name="bu_voz_grupo">Speak</string>
     <string name="bu_falar">Say what you are looking for</string>
     <string name="bu_falar_det">Faster than typing with the remote</string>

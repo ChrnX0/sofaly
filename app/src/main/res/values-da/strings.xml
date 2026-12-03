@@ -790,6 +790,11 @@
     <string name="pm_quadros">Tilpas til filmens billedfrekvens</string>
     <string name="pm_qualidade">Kvalitet</string>
     <string name="pv_sem_titulo">Ingen vejrudsigt lige nu</string>
+    <string name="pv_sem_lugar_titulo">Hvilken by står tv\'et i?</string>
+    <string name="pv_sem_lugar">For at vise vejrudsigten skal tv\'et kende sin by. Den bruges kun til vejret.</string>
+    <string name="pv_escolher_cidade">Vælg by</string>
+    <string name="pv_cidade_dica">Bynavn</string>
+    <string name="pv_cidade_nao_achei">Kunne ikke finde byen. Prøv en større by i nærheden.</string>
     <string name="bu_voz_grupo">Tal</string>
     <string name="bu_falar">Sig, hvad du leder efter</string>
     <string name="bu_falar_det">Hurtigere end at skrive med fjernbetjeningen</string>

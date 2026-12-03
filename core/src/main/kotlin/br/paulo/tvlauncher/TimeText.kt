@@ -40,6 +40,4 @@ object TimeText {
     /** "07:05" sempre em 24 h e com algarismos latinos: para JSON e registros que outro programa lê. */
     fun minuteOfDay24(minute: Int): String = "%02d:%02d".format(Locale.ROOT, minute / 60, minute % 60)
 
-    /** "21:30" sempre em 24 h e com algarismos latinos, para JSON. */
-    fun clock24(ms: Long): String = SimpleDateFormat(H24, Locale.ROOT).format(Date(ms))
 }

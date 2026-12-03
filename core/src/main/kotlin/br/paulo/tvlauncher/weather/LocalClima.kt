@@ -77,6 +77,13 @@ object LocalClima {
      * Ideia 40 (14/11/2026): para quem está fora do Brasil, o nome da cidade no lugar do CEP. Desde 19/11/2026 os
      * dois caminhos chegam à mesma precisão (a cidade, pela lista do APK); o CEP só acha a cidade sem digitar o nome.
      */
+    /** O que a pessoa digitou na tela de previsão: só 8 dígitos (com ou sem hífen/ponto) é CEP; o resto, nome de cidade. Pura. */
+    fun ehCep(texto: String): Boolean = texto.trim().filterNot { it == '-' || it == '.' || it == ' ' }.let { t -> t.length == 8 && t.all { it in '0'..'9' } }
+
+    /** Grava o lugar a partir de um campo só (CEP ou nome da cidade), como pede a tela de previsão sem lugar. Fora da thread da tela. */
+    fun definirPorTexto(ctx: Context, texto: String): Result<Lugar> =
+        if (ehCep(texto)) definirPorCep(ctx, texto.filter { it in '0'..'9' }, null) else definirPorCidade(ctx, texto)
+
     fun definirPorCidade(ctx: Context, cidade: String?): Result<Lugar> =
         // Lista de cidades do APK em todo build (19/11/2026): a busca da Open-Meteo é só para uso não comercial.
         Endereco.buscarCidadeOffline(cidade, CidadesOffline.lista(ctx))
