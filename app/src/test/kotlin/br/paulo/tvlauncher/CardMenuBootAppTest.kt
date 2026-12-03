@@ -46,6 +46,25 @@ class CardMenuBootAppTest {
         assertTrue(CardMenu.isBootApp(ctx, "com.netflix.ninja"))
     }
 
+    @Test fun perfilComEscolhaPropriaMudaSoADele() {
+        val id = br.paulo.tvlauncher.family.LocalProfileStore.add(ctx, "Bia")!!
+        br.paulo.tvlauncher.family.Perfil.definirAtiva(ctx, id)
+        // Sem escolha própria, o perfil herda a da TV: o card muda a da TV.
+        CardMenu.setBootApp(ctx, "com.google.android.youtube.tv")
+        assertEquals("com.google.android.youtube.tv", StartupApp.choiceForTv(ctx))
+        assertNull(StartupApp.choiceForProfile(ctx))
+        // Com escolha própria (Ajustes > Só este perfil), o card mexe na dele e a da TV fica.
+        StartupApp.setChoice(ctx, StartupApp.LAST, soPerfil = true)
+        CardMenu.setBootApp(ctx, "com.netflix.ninja")
+        assertEquals("com.netflix.ninja", StartupApp.choiceForProfile(ctx))
+        assertEquals("com.google.android.youtube.tv", StartupApp.choiceForTv(ctx))
+        assertTrue(CardMenu.isBootApp(ctx, "com.netflix.ninja"))
+        assertFalse("a da TV não aparece no card enquanto o perfil tem a sua", CardMenu.isBootApp(ctx, "com.google.android.youtube.tv"))
+        CardMenu.setBootApp(ctx, null)
+        assertEquals(StartupApp.HOME, StartupApp.choiceForProfile(ctx))
+        assertEquals("com.google.android.youtube.tv", StartupApp.choiceForTv(ctx))
+    }
+
     @Test fun migraOAppDoSistemaVelhoUmaVez() {
         legado.edit().putString("app", "com.netflix.ninja").putInt("done_boot", 7).commit()
         CardMenu.migrateLegacyBootApp(ctx)
