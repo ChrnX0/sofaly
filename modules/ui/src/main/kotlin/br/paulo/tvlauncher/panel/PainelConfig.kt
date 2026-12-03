@@ -70,6 +70,7 @@ object PainelConfig {
             // Jeito dos widgets do descanso (a mesma chave das Configurações › Tela e energia).
             .put("horaDescanso", br.paulo.tvlauncher.screensaver.SleepingLook.clock(app).name.lowercase())
             .put("cartaoDescanso", br.paulo.tvlauncher.screensaver.SleepingLook.card(app).name.lowercase())
+            .put("ilhaDescanso", br.paulo.tvlauncher.screensaver.SleepingLook.island(app).name.lowercase())   // descanso igual à Ilha (03/12/2026)
             .put("lugarDescanso", br.paulo.tvlauncher.screensaver.SleepingLook.place(app).name.lowercase())   // o protetor é a home que adormece (21/11/2026)
             .put("parental", par.ligado)
             .put("parentalCanais", par.canais.size + par.grupos.size)
@@ -159,15 +160,16 @@ object PainelConfig {
             }
             // Vidro atrás da faixa de baixo do descanso (a mesma chave das Configurações › Tela e energia). O antigo
             // "barraProtetor" (widgets do protetor de antes de 21/11/2026) não mudava mais nada na tela.
-            "horaDescanso", "cartaoDescanso", "lugarDescanso" -> {
+            "horaDescanso", "cartaoDescanso", "lugarDescanso", "ilhaDescanso" -> {
                 val L = br.paulo.tvlauncher.screensaver.SleepingLook
                 val nomes = when (campo) {
                     "horaDescanso" -> br.paulo.tvlauncher.screensaver.SleepingLook.Clock.entries.map { it.name }
                     "cartaoDescanso" -> br.paulo.tvlauncher.screensaver.SleepingLook.Card.entries.map { it.name }
+                    "ilhaDescanso" -> br.paulo.tvlauncher.screensaver.SleepingLook.Island.entries.map { it.name }
                     else -> br.paulo.tvlauncher.screensaver.SleepingLook.Place.entries.map { it.name }
                 }
                 val n = nomes.firstOrNull { it.equals(v as? String, ignoreCase = true) } ?: return Resultado.Erro("valor inválido")
-                L.set(app, when (campo) { "horaDescanso" -> L.KEY_CLOCK; "cartaoDescanso" -> L.KEY_CARD; else -> L.KEY_PLACE }, n)
+                L.set(app, when (campo) { "horaDescanso" -> L.KEY_CLOCK; "cartaoDescanso" -> L.KEY_CARD; "ilhaDescanso" -> L.KEY_ISLAND; else -> L.KEY_PLACE }, n)
                 registrar("descanso, $campo: ${n.lowercase()}")
             }
             "vidroDescanso" -> {

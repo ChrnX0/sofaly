@@ -817,7 +817,7 @@ class SleepingHome(private val ctx: Context) {
         palco = p
         Fundo.rodar("descanso-midias") {
             val todas = (FotosProtetor.listar(ctx) + VideosProtetor.listar(ctx) + br.paulo.tvlauncher.panel.FotosRede.listar(ctx) +
-                br.paulo.tvlauncher.home.FundoMeuDados.candidatos()).distinctBy { it.path }
+                br.paulo.tvlauncher.home.FundoMeuDados.candidatos()).let { br.paulo.tvlauncher.home.FundoMeuRegras.semRepetidas(it) }
             val (clipes, imagens) = todas.partition { br.paulo.tvlauncher.home.FundoMeuRegras.tipo(it.name) == br.paulo.tvlauncher.home.FundoMeuRegras.Tipo.VIDEO }
             val l = br.paulo.tvlauncher.home.FundoMeuRegras.ordemDoPalco(imagens, clipes)
             android.util.Log.i("TvLauncher.Descanso", "palco: ${imagens.size} fotos, ${clipes.size} vídeos")

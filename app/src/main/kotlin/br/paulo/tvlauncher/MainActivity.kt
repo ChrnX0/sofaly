@@ -84,6 +84,7 @@ import br.paulo.tvlauncher.home.arteDoItem
 import br.paulo.tvlauncher.home.vitrineDoItem
 import br.paulo.tvlauncher.home.atualizarCruz
 import br.paulo.tvlauncher.home.conferirDormirNaCruz
+import br.paulo.tvlauncher.home.anunciarIlhaPendente
 import br.paulo.tvlauncher.home.atualizarIlha
 import br.paulo.tvlauncher.home.focarBotaoDaIlha
 import br.paulo.tvlauncher.home.naGaveta
@@ -388,6 +389,9 @@ class MainActivity : Activity() {
         recriarPendente?.let { m -> recriarPendente = null; recriar("pendente_$m"); if (recriando) return }
         desligarPrevia()   // na frente de novo: o onResume abaixo já confere a aparência
         homeNaFrente = true
+        // A fila da Ilha que chegou com outro app na frente: dita na volta, depois que a janela já está à vista (no
+        // próprio onResume o ViewRootImpl ainda pode estar parado e descartar o anúncio).
+        ui.postDelayed({ if (!isDestroyed && homeNaFrente) anunciarIlhaPendente() }, 600)
         dimmer.resume()   // a home que vai escurecendo no lugar do descanso (28/11/2026)
         ui.removeCallbacks(tarefaProgresso); ui.postDelayed(tarefaProgresso, ateAViradaDoMinuto())
         // A HOME foi recriada (pouca memória) e o pedido de PIN de um app travado veio no Intent do onCreate.
@@ -1003,7 +1007,11 @@ class MainActivity : Activity() {
         capa = CapaFoco(this).apply { desligada = tema == Tema.GALERIA || tema == Tema.MEU || tema == Tema.PLUGIN || fotoDaBarra != null || !LayoutHome.arteCruz(this@MainActivity) }   // Galeria: a obra é o fundo, sem brilho por cima
         montarCruz(raiz)
         conteudo = raiz
-        return FrameLayout(this).apply {
+        // A raiz só deixa subir ao leitor de tela o aviso de mudança que ele enxerga (ReaderQuiet; caça TalkBack lento,
+        // 02/12/2026): o fundo vivo, a capa e o que está escondido (barra recolhida, gaveta fechada) mudam sem avisar.
+        br.paulo.tvlauncher.home.ReaderQuiet.decorative(vivo)
+        br.paulo.tvlauncher.home.ReaderQuiet.decorative(capa)
+        return br.paulo.tvlauncher.home.ReaderQuiet.Frame(this).apply {
             clipChildren = false   // a tela que sobe (Continuar) desenha o que estava abaixo da borda
             addView(vivo, FrameLayout.LayoutParams(MATCH, MATCH))
             // Alto contraste (crítica de design 19/11/2026): véu quase preto sobre o fundo vivo e sem a capa do foco, para
@@ -1381,8 +1389,11 @@ class MainActivity : Activity() {
         val d = if (animar) 220L else 0L
         // Leitor de tela (pente fino 19/11/2026): o que está apagado sai da árvore de acessibilidade; antes ele lia
         // "Perfil", "Buscar" e a hora duas vezes com a barra recolhida. O foco do controle não muda com isto.
-        fun leitor(v: View?, visivel: Boolean) {
-            v?.importantForAccessibility = if (visivel) View.IMPORTANT_FOR_ACCESSIBILITY_AUTO else View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+        // sim = YES em vez de AUTO: a pílula da ilha não tem mais live region (caça TalkBack, 02/12/2026), e em AUTO ela
+        // sumia da árvore do leitor quando não é focável (fila vazia), levando junto a hora que ela fala.
+        fun leitor(v: View?, visivel: Boolean, sim: Boolean = false) {
+            v?.importantForAccessibility = if (!visivel) View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+                else if (sim) View.IMPORTANT_FOR_ACCESSIBILITY_YES else View.IMPORTANT_FOR_ACCESSIBILITY_AUTO
         }
         fun mexer(v: View) {
             leitor(v, !recolher)
@@ -1394,7 +1405,7 @@ class MainActivity : Activity() {
         }
         // Na Ilha o que toca está na pílula do centro: a cápsula "Tocando agora" recolhe com as outras.
         for (i in 0 until topo.childCount) mexer(topo.getChildAt(i))
-        leitor(ilhaPilula, recolher || ilhaNoCanto())   // com asas, a ilha fica sempre à vista
+        leitor(ilhaPilula, recolher || ilhaNoCanto(), sim = true)   // com asas, a ilha fica sempre à vista
         // Ilha: recolhida = só a pílula; aberta = a barra de sempre com o véu atrás (a pílula dá lugar à hora dela).
         if (!recolher) { ui.removeCallbacks(tarefaIlhaEncolhe); ilhaDica?.animate()?.cancel(); ilhaDica?.alpha = 0f }
         // Barra única: a ilha não sai do centro nem some; as asas completam a faixa em volta dela.
@@ -1406,6 +1417,9 @@ class MainActivity : Activity() {
 
     /** Relógio grande do descanso (HomeAmbient): hora, data por extenso e o tempo de agora (espelha a pílula do clima). */
     internal fun montarRelogioCruz(): View = LinearLayout(this).apply {
+        // Enfeite para o leitor de tela: a hora ele lê na Ilha, e o descanso já se anuncia (cruz_ambiente). Assim o tique
+        // do minuto não vira aviso de mudança com a TV parada (caça TalkBack lento, 02/12/2026).
+        br.paulo.tvlauncher.home.ReaderQuiet.decorative(this)
         orientation = LinearLayout.VERTICAL
         gravity = Gravity.END
         val sombra = 0x99000000.toInt()
@@ -1449,6 +1463,8 @@ class MainActivity : Activity() {
     internal var ilhaVeu: View? = null
     internal var ilhaEvento: BarraIlha.Evento? = null
     internal var ilhaFila: List<BarraIlha.Evento> = emptyList()
+    /** A última fila da Ilha dita ao leitor de tela ([anunciarIlha]); null = fila vazia. */
+    internal var ilhaAnunciada: String? = null
     internal var ilhaPasso = 0
     internal var ilhaPontoView: View? = null
     // Ilha com as asas só de ícones (barra única, 30/11/2026): o grupo do evento e o detalhe do item em foco.

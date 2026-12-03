@@ -49,6 +49,8 @@ class SleepingHomeTelaTest {
                 android.provider.Settings.Global.putFloat(a.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
                 // gravado, não só em memória: quem monta a tela relê o tema das preferências
                 br.paulo.tvlauncher.settings.SystemLook.gravar(a, l)
+                // O descanso de sempre (hora, tempo e a faixa de baixo): o padrão agora é o cartão ao lado da hora (SleepingIslandTelaTest).
+                br.paulo.tvlauncher.screensaver.SleepingLook.set(a, br.paulo.tvlauncher.screensaver.SleepingLook.KEY_ISLAND, "CLASSIC")
                 val s = SleepingHome(a)
                 a.setContentView(s.montar(), FrameLayout.LayoutParams(-1, -1))
                 fun linhas(): Int = (a.window.decorView as ViewGroup).findViewById<ViewGroup>(android.R.id.content)?.let { contar(it) } ?: 0
@@ -74,6 +76,8 @@ class SleepingHomeTelaTest {
             val a = Robolectric.buildActivity(Activity::class.java).setup().get()
             android.provider.Settings.Global.putFloat(a.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
             SleepingHome.setBackground(a, tema.name)
+            // O descanso de sempre (hora, tempo e a faixa de baixo): o padrão agora é o cartão ao lado da hora (SleepingIslandTelaTest).
+            br.paulo.tvlauncher.screensaver.SleepingLook.set(a, br.paulo.tvlauncher.screensaver.SleepingLook.KEY_ISLAND, "CLASSIC")
             val s = SleepingHome(a)
             a.setContentView(s.montar(), FrameLayout.LayoutParams(-1, -1))
             // Espera o código do tempo chegar (a previsão vem numa linha de fundo), não só o primeiro aviso sem dado (-1).
@@ -95,6 +99,8 @@ class SleepingHomeTelaTest {
         // Sem animação (o caminho "sem movimento" do app): o fio do giro, a Sofy e a troca de linha animam a cada quadro,
         // e cada quadro com gráficos nativos custa caro; com elas ligadas o teste levou mais de 20 minutos sem acabar.
         android.provider.Settings.Global.putFloat(a.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
+        // O descanso de sempre (hora, tempo e a faixa de baixo): o padrão agora é o cartão ao lado da hora (SleepingIslandTelaTest).
+        br.paulo.tvlauncher.screensaver.SleepingLook.set(a, br.paulo.tvlauncher.screensaver.SleepingLook.KEY_ISLAND, "CLASSIC")
         val s = SleepingHome(a)
         a.setContentView(s.montar(), FrameLayout.LayoutParams(-1, -1))
         // A previsão "chega" numa thread (Fundo.rodar), como na TV: espera a faixa ganhar as linhas.

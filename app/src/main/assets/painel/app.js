@@ -1366,6 +1366,8 @@ function desenharConfig(r) {
   $('cfgVidro').value = r.vidroDescanso ? '1' : '0';
   $('cfgHoraDescanso').value = r.horaDescanso || 'thin';
   $('cfgCartaoDescanso').value = r.cartaoDescanso || 'line';
+  $('cfgIlhaDescanso').value = r.ilhaDescanso || 'card_beside';
+  soClassicoDescanso();
   $('cfgLugarDescanso').value = r.lugarDescanso || 'top_start';
   $('cfgParental').checked = r.parental;
   $('cfgParentalDet').textContent = `(${r.parentalCanais} canal(is) ou categoria(s) escolhidos)`;
@@ -1443,6 +1445,12 @@ $('cfgProtetor').addEventListener('change', (e) => gravarConfig({ campo: 'protet
 $('cfgVidro').addEventListener('change', (e) => gravarConfig({ campo: 'vidroDescanso', valor: e.target.value === '1' }, 'Gravado.'));
 $('cfgHoraDescanso').addEventListener('change', (e) => gravarConfig({ campo: 'horaDescanso', valor: e.target.value }, 'Gravado.'));
 $('cfgCartaoDescanso').addEventListener('change', (e) => gravarConfig({ campo: 'cartaoDescanso', valor: e.target.value }, 'Gravado.'));
+// Hora, faixa de baixo e lugar só valem no descanso Clássico: nos jeitos da Ilha as linhas somem (como na TV).
+function soClassicoDescanso() {
+  const classico = $('cfgIlhaDescanso').value === 'classic';
+  for (const id of ['cfgHoraDescanso', 'cfgCartaoDescanso', 'cfgLugarDescanso', 'cfgVidro']) $(id).closest('label').hidden = !classico;
+}
+$('cfgIlhaDescanso').addEventListener('change', (e) => { soClassicoDescanso(); gravarConfig({ campo: 'ilhaDescanso', valor: e.target.value }, 'Gravado.'); });
 $('cfgLugarDescanso').addEventListener('change', (e) => gravarConfig({ campo: 'lugarDescanso', valor: e.target.value }, 'Gravado.'));
 $('cfgParental').addEventListener('change', (e) => gravarConfig({ campo: 'parental', valor: e.target.checked }, e.target.checked ? 'Controle parental ligado.' : 'Controle parental desligado.'));
 $('cfgIdadeInfantil').addEventListener('change', (e) => gravarConfig({ campo: 'idadeInfantil', valor: Number(e.target.value) },
