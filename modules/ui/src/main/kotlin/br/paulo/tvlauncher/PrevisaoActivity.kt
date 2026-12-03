@@ -69,7 +69,6 @@ class PrevisaoActivity : Activity() {
         const val EXTRA_CHOVENDO = "chovendo"    // o topo diz que chove agora
         const val EXTRA_CODIGO = "codigo"        // o código WMO que o topo mostra (-1 = sem medida)
         const val EXTRA_UMIDADE = "umidade"      // a umidade medida que o topo usa (-1 = sem medida)
-        const val EXTRA_FALAR = "falar"          // ler a previsão em voz alta ao abrir
         const val EXTRA_BOM_DIA = "bom_dia"      // falar "Bom dia", a hora e a agenda de hoje junto (despertador)
 
         /** Só o que muda textos ou medidas já montados em código pede tela nova; controle, HDMI e modo seguem (#1177). */
@@ -87,7 +86,7 @@ class PrevisaoActivity : Activity() {
     }
 
     // Voz: o TextToSpeech do Android (motor do Google, já instalado na TV). Liga só quando a tela foi aberta para falar
-    // (pelo atalho "Boletim do Tempo", que o Google Assistant abre por voz, ou com EXTRA_FALAR).
+    // (pelo atalho "Boletim do Tempo", que o Google Assistant abre por voz, ou pelo "Bom dia").
     private var voz: TextToSpeech? = null
     private var vozPronta = false
     private var falaPendente: String? = null
@@ -143,11 +142,11 @@ class PrevisaoActivity : Activity() {
         setContentView(raiz)
         mostrarCarregando()
 
-        // Aberta pelo atalho "Boletim do Tempo" (action MAIN) ou com EXTRA_FALAR: prepara a voz enquanto busca os dados.
+        // Aberta pelo atalho "Boletim do Tempo" (action MAIN) ou pelo "Bom dia": prepara a voz enquanto busca os dados.
         // "Bom dia": o despertador (Parar) ou o atalho de voz "Bom dia" (alias .BomDia, ver o manifesto).
         bomDia = intent.getBooleanExtra(EXTRA_BOM_DIA, false) || intent.component?.className?.endsWith(".BomDia") == true
         if (bomDia) Fundo.rodar { agendaHoje = try { Agenda.resumoHoje(this) } catch (e: Exception) { null } }
-        if (intent.action == Intent.ACTION_MAIN || intent.getBooleanExtra(EXTRA_FALAR, false) || bomDia) {
+        if (intent.action == Intent.ACTION_MAIN || bomDia) {
             voz = TextToSpeech(this) { status ->
                 if (status != TextToSpeech.SUCCESS) return@TextToSpeech
                 val r = voz?.setLanguage(Locale.getDefault()) ?: TextToSpeech.LANG_NOT_SUPPORTED
