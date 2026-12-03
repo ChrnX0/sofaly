@@ -90,9 +90,14 @@ class AuditoriaTelasTest {
     @Config(qualifiers = "pt-w960dp-h540dp-land-television-xhdpi")
     @Test fun letraGrande() { RuntimeEnvironment.setFontScale(1.3f); auditar("pt", rotulo = "pt-letra130", so = listOf("TEXTO CORTADO ")) }
 
-    /** Alemão (palavras longas, o texto que mais estoura) e árabe (direita para a esquerda): só TEXTO CORTADO reprova. */
+    /**
+     * Alemão e finlandês (palavras longas, o texto que mais estoura) e árabe (direita para a esquerda): só TEXTO CORTADO
+     * e PALAVRA PARTIDA reprovam (finlandês desde 03/12/2026: "Nukkumaanmenoaik|a" sem hífen no Extras).
+     */
     @Config(qualifiers = "de-w960dp-h540dp-land-television-xhdpi")
-    @Test fun alemao() = auditar("de", so = listOf("TEXTO CORTADO "))
+    @Test fun alemao() = auditar("de", so = listOf("TEXTO CORTADO ", "PALAVRA PARTIDA "))
+    @Config(qualifiers = "fi-w960dp-h540dp-land-television-xhdpi")
+    @Test fun finlandes() = auditar("fi", so = listOf("TEXTO CORTADO ", "PALAVRA PARTIDA "))
     @Config(qualifiers = "ar-w960dp-h540dp-land-television-xhdpi")
     @Test fun arabe() = auditar("ar", so = listOf("TEXTO CORTADO "))
 
@@ -212,6 +217,13 @@ class AuditoriaTelasTest {
             val lay = t.layout
             if (lay != null && t.maxLines > 0 && lay.height > t.height - t.compoundPaddingTop - t.compoundPaddingBottom + 2)
                 achados += "TEXTO CORTADO em ${rot(t)}: ${lay.lineCount} linha(s) não cabem em ${(t.height / dp).roundToInt()} dp"
+            // Palavra partida sem hífen (03/12/2026, alemão nos Planos: "B / ildschirmschoner"): palavra maior que a coluna
+            // quebra no meio sem marca. Linha que termina com hífen desenhado pela hifenização não conta.
+            if (lay != null) for (ln in 0 until lay.lineCount - 1) {
+                val e = lay.getLineEnd(ln); val tx = lay.text
+                if (e in 1 until tx.length && alfabetica(tx[e - 1]) && alfabetica(tx[e]) && !hifenNoFim(lay, ln, t))
+                    achados += "PALAVRA PARTIDA em ${rot(t)}: \"${tx.substring(maxOf(0, e - 12), e)}|${tx.substring(e, minOf(tx.length, e + 12))}\""
+            }
             if (tam < 14f) achados += "LETRA PEQUENA ${tam}sp em ${rot(t)} (mínimo 14 sp para ler a 3 m)"
             if (tam !in ESCALA) achados += "FORA DA ESCALA ${tam}sp em ${rot(t)} (escala: ${ESCALA.joinToString()})"
             if (r.left < 48 * dp || r.right > w - 48 * dp || r.top < 27 * dp || r.bottom > h - 27 * dp)
@@ -398,7 +410,19 @@ class AuditoriaTelasTest {
         fun excecoes(): List<Regex> = File("src/test/telas/padrao-excecoes.txt").takeIf { it.exists() }?.readLines().orEmpty()
             .map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("#") }.map { Regex(it) }
 
-        val REPROVAM = listOf("CONTRASTE ", "LETRA PEQUENA ", "FOCO INVISÍVEL ", "SEM NOME PARA O TALKBACK ", "TEXTO CORTADO ")
+        /**
+         * A linha [ln] termina com hífen desenhado? Layout.getEndHyphenEdit é API escondida no SDK de compilação, mas
+         * existe no Android do Robolectric: chama por reflexão. Sem ela, vale "a hifenização está ligada".
+         */
+        fun hifenNoFim(lay: android.text.Layout, ln: Int, t: TextView): Boolean = try {
+            (android.text.Layout::class.java.getMethod("getEndHyphenEdit", Int::class.javaPrimitiveType).invoke(lay, ln) as Int) != 0
+        } catch (e: Exception) { t.hyphenationFrequency != android.text.Layout.HYPHENATION_FREQUENCY_NONE }
+
+        /** Letra de escrita com espaço entre palavras (latim, cirílico, grego): em chinês, japonês e tailandês partir é normal. */
+        fun alfabetica(c: Char): Boolean = c.isLetter() && Character.UnicodeScript.of(c.code) in
+            setOf(Character.UnicodeScript.LATIN, Character.UnicodeScript.CYRILLIC, Character.UnicodeScript.GREEK)
+
+        val REPROVAM = listOf("CONTRASTE ", "LETRA PEQUENA ", "FOCO INVISÍVEL ", "SEM NOME PARA O TALKBACK ", "TEXTO CORTADO ", "PALAVRA PARTIDA ")
         /** Quantos focáveis de cada tela recebem o foco na medida (o resto da lista usa o mesmo desenho). */
         private const val MAX_FOCO = 10
         /** Menos pontos que isso mudando com o foco = invisível (2x: 150 pontos são ~37 dp², um risco de 1 dp por 37 dp). */
