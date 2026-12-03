@@ -34,5 +34,5 @@
     <string name="sh_modo_escurecer">Ecranul principal se întunecă</string>
     <string name="sh_modo_descanso">Protecție de ecran</string>
     <string name="sh_tocando">Se redă acum pe screensaver</string>
-    <string name="sh_tocando_det">Arată melodia sau radioul care rulează, cu litere mici sub oră. Apare doar cât timp se redă ceva.</string>
+    <string name="sh_tocando_det">Arată pe screensaver melodia sau radioul care rulează. Apare doar cât timp se redă ceva.</string>
 </resources>

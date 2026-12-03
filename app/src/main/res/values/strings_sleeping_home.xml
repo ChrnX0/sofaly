@@ -34,5 +34,5 @@
     <string name="sh_modo_escurecer">Home dims slowly</string>
     <string name="sh_modo_descanso">Screensaver</string>
     <string name="sh_tocando">Now playing on the screensaver</string>
-    <string name="sh_tocando_det">Shows the song or radio playing in small text under the clock. It only appears while something is playing.</string>
+    <string name="sh_tocando_det">Shows the song or radio that is playing on the screensaver. It only appears while something is playing.</string>
 </resources>
