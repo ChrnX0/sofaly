@@ -165,13 +165,33 @@ object SofyLessons {
     const val DISK_LOW_MB = 1024
     const val DISK_WINDOW_MS = 12 * 3_600_000L
 
+    /** Intervalo mínimo entre duas medidas guardadas do espaço livre. */
+    const val DISK_SAMPLE_GAP_MS = 30 * 60_000L
+
     /**
-     * Detalhe da lição DISK_FALLING_FAST, ou null. As medidas são os eventos DEVICE `disk_free` (detalhe = MB livres), uma a
-     * cada 30 min. Conta a queda do maior valor da janela até a última medida; com bastante espaço livre não é urgente.
+     * Guarda uma medida do espaço livre ([at], [mb]) na lista própria ([samples], mais antiga primeiro): no máximo uma a cada
+     * [DISK_SAMPLE_GAP_MS], só as da janela de [DISK_WINDOW_MS]. Antes eram eventos `disk_free` no barramento: 48 linhas por
+     * dia (336 na semana) num registro de 500 linhas empurravam para fora o `tv_ligou`, o PIN e os alarmes (caça 02/12/2026).
      */
-    fun diskFalling(events: List<SofyBus.Event>, now: Long): String? {
-        val m = events.filter { it.source == SofyBus.Source.DEVICE && it.kind == "disk_free" && now - it.at <= DISK_WINDOW_MS }
-            .mapNotNull { e -> e.detail.toLongOrNull()?.let { e.at to it } }.sortedBy { it.first }
+    fun diskSample(samples: List<Pair<Long, Long>>, at: Long, mb: Long): List<Pair<Long, Long>> {
+        val last = samples.lastOrNull()
+        val base = if (last != null && at >= last.first && at - last.first < DISK_SAMPLE_GAP_MS) samples else samples + (at to mb)
+        return base.filter { at - it.first in 0..DISK_WINDOW_MS }
+    }
+
+    /** "at:mb,at:mb". Itens estragados são pulados. */
+    fun diskSamplesToString(samples: List<Pair<Long, Long>>): String = samples.joinToString(",") { "${it.first}:${it.second}" }
+    fun diskSamplesOf(s: String?): List<Pair<Long, Long>> = s.orEmpty().split(',').mapNotNull { p ->
+        val a = p.substringBefore(':', "").toLongOrNull(); val b = p.substringAfter(':', "").toLongOrNull()
+        if (a == null || b == null) null else a to b
+    }.sortedBy { it.first }
+
+    /**
+     * Detalhe da lição DISK_FALLING_FAST, ou null. As medidas são as de [diskSample] (MB livres, uma a cada 30 min). Conta a
+     * queda do maior valor da janela até a última medida; com bastante espaço livre não é urgente.
+     */
+    fun diskFalling(samples: List<Pair<Long, Long>>, now: Long): String? {
+        val m = samples.filter { now - it.first in 0..DISK_WINDOW_MS }.sortedBy { it.first }
         if (m.size < 2) return null
         val (lastAt, last) = m.last()
         val peak = m.dropLast(1).maxByOrNull { it.second } ?: return null
@@ -184,6 +204,9 @@ object SofyLessons {
     /** Cópias da mesma tela destruída e ainda na memória para virar a lição SCREEN_LEAKED (1 pode ser só o GC atrasado). */
     const val SCREEN_LEAK_MIN = 2
 
+    /** As telas que contam como vazamento (todas, para [noteState] saber qual é nova). */
+    fun screenLeakKeys(stuck: Map<String, Int>): Set<String> = stuck.filter { it.value >= SCREEN_LEAK_MIN }.keys
+
     /** Detalhe da lição SCREEN_LEAKED, ou null. Só as 3 piores classes. */
     fun screenLeak(stuck: Map<String, Int>): String? {
         val worst = stuck.filter { it.value >= SCREEN_LEAK_MIN }.entries.sortedByDescending { it.value }.take(3)
@@ -195,29 +218,46 @@ object SofyLessons {
 
     /**
      * Detalhe da lição SLEEP_VIDEO_NEVER_PLAYED, ou null. O descanso emite HOUSE `sleep_stage` (detalhe "videos=M", M = vídeos
-     * na lista) ao montar o palco e HOUSE `sleep_video` a cada vídeo que entra na tela.
+     * na lista) ao montar o palco e HOUSE `sleep_video` uma vez por descanso, quando o 1º quadro de um vídeo APARECEU na tela
+     * (antes o evento saía ao criar a camada, pelo nome do arquivo, e um vídeo que o decodificador recusava contava como
+     * tocado; caça 02/12/2026). Só o ok conta como tocado.
      */
     fun videoNeverPlayed(events: List<SofyBus.Event>, since: Long): String? {
         val mine = events.filter { it.at >= since && it.source == SofyBus.Source.HOUSE }
         val stages = mine.count { it.kind == "sleep_stage" && (it.detail.removePrefix("videos=").toIntOrNull() ?: 0) > 0 }
-        val played = mine.count { it.kind == "sleep_video" }
+        val played = mine.count { it.kind == "sleep_video" && it.ok }
         return if (stages < VIDEO_STAGES_MIN || played > 0) null else "$stages descansos com vídeo, 0 tocados"
     }
 
     /** Quantas falhas, todas sem sucesso, para um tipo de evento virar a lição EVENT_ALWAYS_FAILS. */
     const val ALWAYS_FAILS_MIN = 10
 
+    /** Fontes que só falham por natureza: as lições da própria Sofy, as quedas e a rede (que tem NETWORK_HOST_FAILING). */
+    val ALWAYS_FAILS_SKIP_SOURCES = setOf(SofyBus.Source.SOFY, SofyBus.Source.CRASH, SofyBus.Source.NETWORK)
+
     /**
-     * Detalhe da lição EVENT_ALWAYS_FAILS, ou null. Fora da conta o que falha por natureza: as lições da própria Sofy, as quedas
-     * (CRASH) e a rede (NETWORK, que já tem a lição NETWORK_HOST_FAILING). Só os 3 piores, para o texto não crescer.
+     * Tipos de evento que existem só para contar uma falha (não há o "ok" deles): dez seguidos é a casa avisando, não a
+     * marcação errada. Sem esta lista, dez PINs errados no painel num dia viravam "o evento está marcado errado" e o sinal
+     * de alguém tentando adivinhar o PIN sumia (caça 02/12/2026). SofyLessonsTest confere que todo `emit(..., ok = false)`
+     * com tipo fixo fora das fontes acima está aqui.
+     */
+    val FAILURE_ONLY_KINDS = setOf("house.panel_pin_wrong", "device.key_stuck", "device.battery_low", "device.remote_stuck",
+        "update.google_broke", "plugin.disabled")
+
+    /**
+     * Detalhe da lição EVENT_ALWAYS_FAILS, ou null. Fora da conta o que falha por natureza ([ALWAYS_FAILS_SKIP_SOURCES] e
+     * [FAILURE_ONLY_KINDS]). Só os 3 piores, para o texto não crescer.
      */
     fun alwaysFailing(events: List<SofyBus.Event>, since: Long): String? {
-        val skip = setOf(SofyBus.Source.SOFY, SofyBus.Source.CRASH, SofyBus.Source.NETWORK)
-        val worst = events.filter { it.at >= since && it.source !in skip }.groupBy { it.key }
-            .filter { (_, v) -> v.size >= ALWAYS_FAILS_MIN && v.none { it.ok } }
-            .map { (k, v) -> k to v.size }.sortedByDescending { it.second }.take(3)
+        val worst = alwaysFailingKinds(events, since).take(3)
         return if (worst.isEmpty()) null else worst.joinToString(", ") { "${it.first} x${it.second}" }
     }
+
+    /** Todos os tipos que só falharam desde [since], o pior primeiro (para [noteState] saber qual é novo). */
+    fun alwaysFailingKinds(events: List<SofyBus.Event>, since: Long): List<Pair<String, Int>> =
+        events.filter { it.at >= since && it.source !in ALWAYS_FAILS_SKIP_SOURCES && it.key !in FAILURE_ONLY_KINDS }.groupBy { it.key }
+            .filter { (_, v) -> v.size >= ALWAYS_FAILS_MIN && v.none { it.ok } }
+            .map { (k, v) -> k to v.size }.sortedWith(compareByDescending<Pair<String, Int>> { it.second }.thenBy { it.first })
 
     /** Teto do processo com o protetor aberto (meta do #1053, medida na Sala com `EXTRAS --es o leveza`). */
     const val SLEEP_PSS_MB = 200
@@ -491,6 +531,8 @@ object SofyLessons {
         val jankHistory: List<Int> = emptyList(),
         /** As últimas rodadas de trocas de mundo: porcentagem de quadros lentos durante as trocas. */
         val switchHistory: List<Int> = emptyList(),
+        /** As lições de ESTADO que estão valendo agora e o que já foi anotado em cada uma ([noteState]). */
+        val active: Map<Lesson, Set<String>> = emptyMap(),
     )
 
     const val MAX_DETAIL = 60
@@ -501,6 +543,22 @@ object SofyLessons {
             detail = detail.take(MAX_DETAIL).ifEmpty { c.detail })
         val pend = if (l == Lesson.INSTALL_SYSTEM_MEMORY && b.pendingInstallAt == 0L) at else b.pendingInstallAt
         return b.copy(counts = b.counts + (l to novo), pendingInstallAt = pend)
+    }
+
+    /**
+     * Lições que olham um ESTADO ou uma janela que anda (memória de imagens, evento que só falha em 24 h, vídeo nunca tocado
+     * em 7 dias, disco caindo em 12 h, tela presa, descanso pesado). O autoexame confere a cada 6 h e a cada início do
+     * processo; anotar a cada conferência fazia de UMA condição várias "vezes" no relatório e, pelo barramento, um pico de
+     * "sofy.lesson_*" nos padrões da casa (caça 02/12/2026). Aqui anota só quando a condição COMEÇA, ou quando entra uma
+     * chave nova nela ([keys]: o tipo de evento, a tela; um estado simples usa setOf("")). [keys] vazio/null = a condição
+     * acabou: a próxima vez que valer conta de novo. Devolve o livro e se anotou.
+     */
+    fun noteState(b: Book, l: Lesson, keys: Set<String>?, at: Long, detail: String = ""): Pair<Book, Boolean> {
+        if (keys.isNullOrEmpty()) return (if (l in b.active) b.copy(active = b.active - l) else b) to false
+        val now = keys.map { it.take(MAX_DETAIL) }.sorted().take(20).toSet()
+        val fresh = now - b.active[l].orEmpty()
+        val nb = b.copy(active = b.active + (l to now))
+        return if (fresh.isEmpty()) nb to false else note(nb, l, at, detail) to true
     }
 
     /** Uma versão nova entrou: confere a aposta pendente e limpa. */
@@ -519,6 +577,7 @@ object SofyLessons {
         .put("draw_history", org.json.JSONArray(b.drawHistory))
         .put("jank_history", org.json.JSONArray(b.jankHistory))
         .put("switch_history", org.json.JSONArray(b.switchHistory))
+        .put("active", JSONObject().apply { b.active.forEach { (l, k) -> put(l.name, org.json.JSONArray(k.toList())) } })
 
     fun fromJson(o: JSONObject?): Book {
         if (o == null) return Book()
@@ -538,6 +597,11 @@ object SofyLessons {
             drawHistory = o.optJSONArray("draw_history")?.let { a -> (0 until a.length()).map { a.optInt(it) } }.orEmpty().takeLast(DRAW_HISTORY),
             jankHistory = o.optJSONArray("jank_history")?.let { a -> (0 until a.length()).map { a.optInt(it) } }.orEmpty().takeLast(DRAW_HISTORY),
             switchHistory = o.optJSONArray("switch_history")?.let { a -> (0 until a.length()).map { a.optInt(it) } }.orEmpty().takeLast(DRAW_HISTORY),
+            active = o.optJSONObject("active")?.let { m -> m.keys().asSequence().mapNotNull { k ->
+                val l = Lesson.entries.firstOrNull { it.name == k } ?: return@mapNotNull null
+                val a = m.optJSONArray(k) ?: return@mapNotNull null
+                l to (0 until a.length()).mapNotNull { a.optString(it, null) }.toSet()
+            }.toMap() }.orEmpty(),
         )
     }
 
