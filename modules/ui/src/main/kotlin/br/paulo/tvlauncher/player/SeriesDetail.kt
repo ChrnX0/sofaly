@@ -1,4 +1,4 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.player.CatalogActivity.ModoGrade
 import br.paulo.tvlauncher.resources.R
@@ -36,6 +36,12 @@ import br.paulo.tvlauncher.player.SincronizarFilmes
 import br.paulo.tvlauncher.player.Vod
 import br.paulo.tvlauncher.settings.Fontes
 import java.util.Locale
+import br.paulo.tvlauncher.ElencoActivity
+import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.SeriesActivity
+import br.paulo.tvlauncher.TrailerLink
+import br.paulo.tvlauncher.VodActivity
 
 /** A ficha da série na SeriesActivity: episódios, menus, "Anteriormente", próximo episódio e progresso (refatoração G, 03/12/2026). Só mudou de arquivo: são extensões da SeriesActivity, no mesmo pacote. */
 

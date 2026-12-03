@@ -8,6 +8,7 @@ import android.util.Log
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.input.AtalhosVoz
 import br.paulo.tvlauncher.settings.Extras
+import br.paulo.tvlauncher.alarm.Desligamento
 
 /**
  * Atalhos de voz (05/11/2026, bloco 5 do brainstorm). O Gemini da TV não conhece os comandos do launcher, mas sabe

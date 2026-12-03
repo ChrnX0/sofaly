@@ -142,8 +142,8 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 <details>
 <summary><b>The home screen</b> · A tidy screen anyone understands, arranged the way you like. (19)</summary>
 
-- **The rows.** Continue, Watch, Listen, Play and Apps, each in its own row, one below the other. Everything in view, in large text. <sub>It's the home screen: it shows up when you press HOME.</sub>
-- **Continue.** One place to get back to what you were doing: the episode, the station, the podcast or the last app. <sub>A row on the home screen.</sub>
+- **One bar of apps.** Your apps in a single bar, with the category above it (Tools, Watch, Listen, Play and Apps). ◀ ▶ pick the app, ▲ ▼ switch category. The rest of the screen is left for your wallpaper, in large text. <sub>It's the home screen: it shows up when you press HOME.</sub>
+- **Continue.** One place to get back to what you were doing: the episode, the station, the podcast or the last app. <sub>Off by default: turn it on in Tools › Fine-tune.</sub>
 - **Top bar.** Search, voice, the weather in one line and the clock, always in the same place. It folds away while you browse so the screen can breathe. <sub>Go up to it with ▲.</sub>
 - **Google keeps working.** The Google Assistant, Gemini, search and your Google account work as before. Sofaly changes the home screen, not your TV. <sub>Use the microphone button as always.</sub>
 - **Quick panel.** Wi-Fi, Bluetooth, sleep timer, sound output, alarm, profiles, notifications and the shopping list, from any app. <sub>Hold BACK.</sub>

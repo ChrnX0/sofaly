@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.player.tocarArquivo
+import br.paulo.tvlauncher.player.voltarAoVivo
 import br.paulo.tvlauncher.cast.CastPlan
 import br.paulo.tvlauncher.network.CastAgora
 import br.paulo.tvlauncher.resources.R
@@ -62,6 +64,7 @@ import br.paulo.tvlauncher.player.Programa
 import br.paulo.tvlauncher.player.QualidadeAuto
 import br.paulo.tvlauncher.player.QualidadeTv
 import br.paulo.tvlauncher.player.SessaoMidia
+import br.paulo.tvlauncher.player.SharedGuideId
 import br.paulo.tvlauncher.player.TunnelGuard
 import br.paulo.tvlauncher.player.VariantesCanal
 import br.paulo.tvlauncher.player.Xtream
@@ -70,6 +73,19 @@ import br.paulo.tvlauncher.settings.Fontes
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import br.paulo.tvlauncher.player.Gravacoes
+import br.paulo.tvlauncher.player.JuntoNoPlayer
+import br.paulo.tvlauncher.player.atualizarInfo
+import br.paulo.tvlauncher.player.avisarFalha
+import br.paulo.tvlauncher.player.carregar
+import br.paulo.tvlauncher.player.conflitoGravacao
+import br.paulo.tvlauncher.player.continuarPausa
+import br.paulo.tvlauncher.player.fimDoArquivo
+import br.paulo.tvlauncher.player.juntoCanal
+import br.paulo.tvlauncher.player.montarInfo
+import br.paulo.tvlauncher.player.opcoes
+import br.paulo.tvlauncher.player.teclaArquivo
+import br.paulo.tvlauncher.player.teclaPausa
 
 /**
  * Player universal, passo 2 (06/11/2026): a TV ao vivo em tela cheia (esboço F da versão 2: reprodução com mini-guia).
@@ -605,6 +621,9 @@ class PlayerActivity : Activity() {
     internal fun programasDe(c: Canal, agora: Long, quantos: Int): List<Programa> {
         val doGuia = c.guiaId.takeIf { it.isNotEmpty() }?.let { guia.proximos(it, agora, quantos) }.orEmpty()
         if (doGuia.isNotEmpty() || recarregandoGuia) return doGuia
+        // Canal que perdeu um guiaId repetido (SharedGuideId): o servidor resolve o guia curto pelo mesmo id ruim e
+        // mostraria de novo o programa de outro canal. Sem guia é melhor que o guia errado.
+        if (!SharedGuideId.allowsShortGuide(c)) return doGuia
         val cache = guiaCurto[c.id]
         if (cache == null || agora - cache.first > 30 * 60_000L) pedirGuiaCurto(c, agora)
         return GuiaConsulta.proximos(cache?.second.orEmpty(), agora, quantos)

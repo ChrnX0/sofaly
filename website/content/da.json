@@ -281,14 +281,14 @@
   },
   "features": {
     "cross": [
-      "Rækkerne",
-      "Fortsæt, Se, Lyt, Spil og Apps, hver i sin egen række, den ene under den anden. Alt er synligt, med stor tekst.",
+      "Én bjælke med apps",
+      "Dine apps i én bjælke, med kategorien lige over (Værktøjer, Se, Lyt, Spil og Apps). ◀ ▶ vælger app, ▲ ▼ skifter kategori. Resten af skærmen er fri til din baggrund, med stor tekst.",
       "Det er startskærmen: den kommer frem, når du trykker på HOME."
     ],
     "continue": [
       "Fortsæt",
       "Ét sted at vende tilbage til det, du var i gang med: afsnittet, stationen, podcasten eller den sidste app.",
-      "En række på startskærmen."
+      "Slået fra som standard: slå det til under Værktøjer › Finjustering."
     ],
     "topbar": [
       "Topbjælke",

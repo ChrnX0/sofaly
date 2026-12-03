@@ -12,6 +12,7 @@ import br.paulo.tvlauncher.screensaver.SleepingLook
 import br.paulo.tvlauncher.screensaver.SleepingLookNomes
 import br.paulo.tvlauncher.settings.ExtrasAbas
 import br.paulo.tvlauncher.settings.linhasAoLigar
+import br.paulo.tvlauncher.listen.TocandoAgoraTv
 
 /** Aba Tela e energia (movido da ConfigLauncherActivity, Refatoração G, 01/12/2026). */
 

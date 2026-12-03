@@ -281,14 +281,14 @@
   },
   "features": {
     "cross": [
-      "Baris-baris",
-      "Lanjutkan, Tonton, Dengar, Main, dan Aplikasi, masing-masing di barisnya sendiri, satu di bawah yang lain. Semua terlihat, dengan huruf besar.",
+      "Satu bilah aplikasi",
+      "Aplikasi Anda dalam satu bilah, dengan kategori tepat di atasnya (Alat, Tonton, Dengar, Main, dan Aplikasi). ◀ ▶ memilih aplikasi, ▲ ▼ berganti kategori. Sisa layar dibiarkan untuk latar Anda, dengan huruf besar.",
       "Ini layar utamanya: muncul saat Anda menekan HOME."
     ],
     "continue": [
       "Lanjutkan",
       "Satu tempat untuk kembali ke yang sedang Anda lakukan: episode, stasiun, podcast, atau aplikasi terakhir.",
-      "Salah satu baris di layar utama."
+      "Mati secara bawaan: nyalakan di Alat › Penyetelan halus."
     ],
     "topbar": [
       "Bilah atas",

@@ -1,4 +1,4 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.settings
 
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
@@ -20,6 +20,13 @@ import br.paulo.tvlauncher.DesfazerRegras.Passo
 import br.paulo.tvlauncher.family.Diario
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.privilege.Debloat
+import br.paulo.tvlauncher.CaixaTv
+import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.TvNotice
+import br.paulo.tvlauncher.TvOwner
+import br.paulo.tvlauncher.recreateOnce
+import br.paulo.tvlauncher.DesfazerRegras
 
 /**
  * Elevação 2.11: guarda os passos (prefs "desfazer", fora do backup: é sobre ESTA TV e estes dias) e desfaz.

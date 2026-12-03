@@ -6,7 +6,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.util.Log
 import br.paulo.tvlauncher.Http
-import br.paulo.tvlauncher.PainelApps
+import br.paulo.tvlauncher.panel.PainelApps
 import br.paulo.tvlauncher.screensaver.PluginCatalog
 import java.io.File
 import java.security.MessageDigest

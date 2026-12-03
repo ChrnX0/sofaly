@@ -281,14 +281,14 @@
   },
   "features": {
     "cross": [
-      "Các hàng",
-      "Xem tiếp, Xem, Nghe, Chơi và Ứng dụng, mỗi mục một hàng, hàng này dưới hàng kia. Mọi thứ trong tầm mắt, chữ lớn.",
+      "Một thanh ứng dụng",
+      "Các ứng dụng của bạn trong một thanh duy nhất, danh mục nằm ngay phía trên (Công cụ, Xem, Nghe, Chơi và Ứng dụng). ◀ ▶ chọn ứng dụng, ▲ ▼ đổi danh mục. Phần còn lại của màn hình để dành cho hình nền, với chữ lớn.",
       "Đây chính là màn hình chính: hiện ra khi bạn bấm HOME."
     ],
     "continue": [
       "Xem tiếp",
       "Một chỗ để quay lại việc bạn đang làm: tập phim, đài radio, podcast hay ứng dụng gần nhất.",
-      "Một hàng trên màn hình chính."
+      "Mặc định tắt: bật trong Công cụ › Tinh chỉnh."
     ],
     "topbar": [
       "Thanh trên cùng",

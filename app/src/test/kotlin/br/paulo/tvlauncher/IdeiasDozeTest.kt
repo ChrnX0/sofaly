@@ -25,6 +25,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import br.paulo.tvlauncher.network.Presenca
 
 /** Regras puras das ideias de 12/11/2026 (lembretes, Web Push, desempenho, sono suave, presença, mural, semana, busca, modo simples). */
 class IdeiasDozeTest {

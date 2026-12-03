@@ -1,4 +1,4 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.family
 
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
@@ -12,6 +12,11 @@ import br.paulo.tvlauncher.family.PinNaTela
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.privilege.AppDataClear
 import java.util.TimeZone
+import br.paulo.tvlauncher.Config
+import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.TvOwner
+import br.paulo.tvlauncher.TvScreens
+import br.paulo.tvlauncher.TvShell
 
 /**
  * Modo hóspede (degrau 2, 16/11/2026, casa de aluguel tipo Airbnb): a parte do Android. Regras em HospedeRegras.kt.

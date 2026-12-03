@@ -1,4 +1,4 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.backup
 
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.backup.folder
@@ -30,6 +30,11 @@ import com.hierynomus.mssmb2.SMB2ShareAccess
 import java.io.File
 import java.util.EnumSet
 import java.util.concurrent.Executors
+import br.paulo.tvlauncher.BackupNoturnoReceiver
+import br.paulo.tvlauncher.Rotinas
+import br.paulo.tvlauncher.TimeText
+import br.paulo.tvlauncher.TvAccessibility
+import br.paulo.tvlauncher.TvScreensaver
 
 /**
  * Backup automático CIFRADO (10/11/2026, melhoria aprovada pelo dono). Toda noite, no horário escolhido (padrão 3:30)

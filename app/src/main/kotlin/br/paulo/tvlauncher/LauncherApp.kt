@@ -16,6 +16,10 @@ import br.paulo.tvlauncher.privilege.CompilarAot
 import br.paulo.tvlauncher.settings.AltoContraste
 import br.paulo.tvlauncher.settings.CobrancaPlay
 import br.paulo.tvlauncher.settings.TamanhoTexto
+import br.paulo.tvlauncher.family.AgendaPerfisTv
+import br.paulo.tvlauncher.backup.BackupNoturno
+import br.paulo.tvlauncher.observer.CompatibilidadeTv
+import br.paulo.tvlauncher.family.ModoHospede
 
 /**
  * Classe do app (05/11/2026). Roda uma vez em cada processo do launcher, antes de qualquer tela ou receiver.

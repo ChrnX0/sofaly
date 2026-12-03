@@ -98,6 +98,8 @@ import br.paulo.tvlauncher.settings.montarIndice
 import br.paulo.tvlauncher.settings.teclaNoPainel
 import br.paulo.tvlauncher.settings.irmaNaLinha
 import br.paulo.tvlauncher.settings.secao
+import br.paulo.tvlauncher.family.ModoHospede
+import br.paulo.tvlauncher.settings.VigiaDesfazer
 
 /** Código do requestPermissions dos recursos (Recursos.kt): a aba Sistema pede, esta tela recebe. */
 internal const val PEDIDO_RECURSOS = 41
@@ -256,11 +258,10 @@ class ConfigLauncherActivity : Activity() {
         mostrarAba(abaAtual)
         buscaPedida?.let { termo ->
             buscaPedida = null
-            mostrarBusca()
+            mostrarBusca(termo)   // já com o termo: o foco vai para o 1º resultado, sem chamar o teclado por cima da lista
             // Como em abrirBuscaDasPortas: o menu foi montado antes da busca e escondia o "Buscar"; sem ele à vista,
             // ◀ e VOLTAR nos resultados não tinham para onde ir e a tela ficava presa (caça r31, 03/12/2026).
             mostrarAbasDoUso()
-            campoBusca?.apply { setText(termo); setSelection(termo.length); post { requestFocus() } }
             return
         }
         // Sem aba pedida (abriu pelo painel rápido ou pela cruz): começa nas seis portas. Com aba (atalho de outra tela, ou a

@@ -1,4 +1,4 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.alarm
 
 import android.accessibilityservice.AccessibilityService
 import android.app.AlarmManager
@@ -14,6 +14,12 @@ import android.util.Log
 import br.paulo.tvlauncher.alarm.SonoSuave
 import br.paulo.tvlauncher.network.LgNetcast
 import br.paulo.tvlauncher.network.VolumeLg
+import br.paulo.tvlauncher.DeviceName
+import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.Prefs
+import br.paulo.tvlauncher.TvAccessibility
+import br.paulo.tvlauncher.TvScreens
+import br.paulo.tvlauncher.duracaoFalada
 
 /**
  * "Desligar em X min" (05/11/2026, bloco 5 do brainstorm): o timer de sono da TV. Diferente do "desligar sozinha

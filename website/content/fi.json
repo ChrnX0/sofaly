@@ -281,14 +281,14 @@
   },
   "features": {
     "cross": [
-      "Rivit",
-      "Jatka, Katso, Kuuntele, Pelaa ja Sovellukset, kukin omalla rivillään, allekkain. Kaikki näkyvillä, isolla tekstillä.",
+      "Yksi sovelluspalkki",
+      "Sovelluksesi yhdessä palkissa, luokka heti yläpuolella (Työkalut, Katso, Kuuntele, Pelaa ja Sovellukset). ◀ ▶ valitsevat sovelluksen, ▲ ▼ vaihtavat luokkaa. Muu näyttö jää taustallesi, isolla tekstillä.",
       "Se on aloitusnäyttö: se tulee esiin, kun painat HOME."
     ],
     "continue": [
       "Jatka",
       "Yksi paikka palata siihen, mitä teit: jakso, asema, podcast tai viimeisin sovellus.",
-      "Yksi aloitusnäytön riveistä."
+      "Oletuksena pois: ota käyttöön kohdassa Työkalut › Hienosäätö."
     ],
     "topbar": [
       "Yläpalkki",

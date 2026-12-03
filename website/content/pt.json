@@ -281,14 +281,14 @@
   },
   "features": {
     "cross": [
-      "As fileiras",
-      "Continuar, Assistir, Ouvir, Jogar e Aplicativos, cada um na sua fileira, uma embaixo da outra. Tudo à vista e com letra grande.",
+      "Uma barra de apps",
+      "Seus apps numa barra única, com a categoria logo acima (Ferramentas, Assistir, Ouvir, Jogar e Aplicativos). ◀ ▶ escolhem o app, ▲ ▼ trocam de categoria. O resto da tela fica livre para o seu fundo, com letra grande.",
       "É a tela inicial: aparece ao apertar HOME."
     ],
     "continue": [
       "Continuar",
       "Um lugar só para voltar ao que você estava fazendo: o episódio, a rádio, o podcast ou o último app.",
-      "Uma fileira da tela inicial."
+      "Vem desligado: ligue em Ferramentas › Ajuste fino."
     ],
     "topbar": [
       "Barra do topo",

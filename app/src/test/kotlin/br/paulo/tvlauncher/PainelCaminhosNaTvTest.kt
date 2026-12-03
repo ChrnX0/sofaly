@@ -61,7 +61,7 @@ class PainelCaminhosNaTvTest {
 
     private val fontes = listOf("app/src/main/assets/painel/index.html", "app/src/main/assets/painel/app.js",
         "modules/ui/src/main/kotlin/br/paulo/tvlauncher/panel/PanelLive.kt", "modules/system/src/main/kotlin/br/paulo/tvlauncher/mcp/PedidoIa.kt",
-        "modules/ui/src/main/kotlin/br/paulo/tvlauncher/PainelApps.kt", "modules/system/src/main/kotlin/br/paulo/tvlauncher/mcp/McpTextos.kt")
+        "modules/ui/src/main/kotlin/br/paulo/tvlauncher/panel/PainelApps.kt", "modules/system/src/main/kotlin/br/paulo/tvlauncher/mcp/McpTextos.kt")
 
     @Test fun asFrasesEstaoNoPainelComOCaminhoDaTv() {
         val tudo = fontes.joinToString("\n") { File(raiz, it).readText() }.replace(Regex("""\s+"""), " ")

@@ -34,6 +34,7 @@ import br.paulo.tvlauncher.network.LgNetcast
 import br.paulo.tvlauncher.network.VolumeLg
 import br.paulo.tvlauncher.settings.Fontes
 import java.util.Calendar
+import br.paulo.tvlauncher.alarm.Desligamento
 
 /**
  * A tela do despertador: abre com OK no relógio do topo. Também é o "app de despertador" do Android: atende

@@ -394,7 +394,7 @@ class ColunaCategorias(
         grupos[i].getOrNull(listas[i].selectedItemPosition)?.let { aoParar(it.chave) }
     }
 
-    private fun lista(i: Int) = ListView(act).apply {
+    private fun lista(i: Int) = FocusSelectionListView(act).apply {
         divider = null; isVerticalScrollBarEnabled = false; itemsCanFocus = false; isFocusable = true
         choiceMode = AbsListView.CHOICE_MODE_NONE; cacheColorHint = Color.TRANSPARENT; setDrawSelectorOnTop(false)
         // A moldura branca do foco só na lista que tem o foco (é o que diz em que lugar da coluna a pessoa está).

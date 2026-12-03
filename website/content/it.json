@@ -281,14 +281,14 @@
   },
   "features": {
     "cross": [
-      "Le file",
-      "Continua, Guarda, Ascolta, Gioca e App, ognuno nella sua fila, una sotto l'altra. Tutto a vista e con testo grande.",
+      "Una barra di app",
+      "Le tue app in un’unica barra, con la categoria subito sopra (Strumenti, Guarda, Ascolta, Gioca e App). ◀ ▶ scelgono l’app, ▲ ▼ cambiano categoria. Il resto dello schermo resta libero per il tuo sfondo, con caratteri grandi.",
       "È la schermata home: compare quando premi HOME."
     ],
     "continue": [
       "Continua",
       "Un solo posto per tornare a quello che stavi facendo: l'episodio, la radio, il podcast o l'ultima app.",
-      "Una fila della schermata home."
+      "Disattivato di fabbrica: attivalo in Strumenti › Regolazione fine."
     ],
     "topbar": [
       "Barra in alto",

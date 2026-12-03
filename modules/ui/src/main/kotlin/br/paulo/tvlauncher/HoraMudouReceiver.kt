@@ -6,6 +6,9 @@ import android.content.Intent
 import android.util.Log
 import br.paulo.tvlauncher.alarm.Despertador
 import br.paulo.tvlauncher.family.TravaRelogio
+import br.paulo.tvlauncher.backup.BackupNoturno
+import br.paulo.tvlauncher.family.CuidarDeLongeTv
+import br.paulo.tvlauncher.observer.ManutencaoNoturna
 
 /**
  * O relógio ou o fuso da TV mudou (auditoria de 10/11/2026). Os alarmes e as rotinas ficam agendados num instante

@@ -1,4 +1,4 @@
-package br.paulo.tvlauncher
+package br.paulo.tvlauncher.panel
 
 import android.content.Context
 import br.paulo.tvlauncher.resources.R

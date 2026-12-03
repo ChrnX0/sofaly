@@ -32,7 +32,7 @@ import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.MainActivity.Companion.CONTINUAR_MAX
 import br.paulo.tvlauncher.home.HomeAppLoader.Item
 import br.paulo.tvlauncher.MidiaRedeActivity
-import br.paulo.tvlauncher.PluginsTv
+import br.paulo.tvlauncher.home.PluginsTv
 import br.paulo.tvlauncher.PodcastsActivity
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.RadioActivity
