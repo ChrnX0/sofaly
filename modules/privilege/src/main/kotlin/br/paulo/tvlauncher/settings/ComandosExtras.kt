@@ -235,6 +235,8 @@ object ComandosExtras {
         "dormir_apps" -> HoraDormir.lerPermitidos(i.getStringExtra("apps")).joinToString(",").also {
             Extras.definirTexto(ctx, HoraDormir.CHAVE_PERMITIDOS, it) }.ifEmpty { "lista vazia: só os essenciais abrem" }
         "recado_link" -> PainelExtras.novoLinkRecado(ctx)
+        // Teste do Cast (03/12/2026): uma TV com Google TV se oferece a si mesma na lista de "Transmitir" (a Sala não tem outro receptor).
+        "cast_propria" -> { val on = i.getBooleanExtra("ligado", false); Extras.definirNumero(ctx, "cast_propria", if (on) 1 else 0); "cast_propria=$on" }
         "tecla" -> teclaFalsa(i)
         // O movimento dos ícones (MovimentoAdaptativo).
         "movimento" -> MovimentoAdaptativo.comando(ctx, i.getStringExtra("nivel"))
