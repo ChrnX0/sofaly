@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="isl_tocando_telas">Reproduciendo ahora en otras pantallas</string>
+    <string name="isl_tocando_telas_det">Muestra la canción o la radio que suena, en letra pequeña bajo la píldora de la hora en las pantallas de lista. Solo aparece mientras suena algo y nunca encima del contenido.</string>
+</resources>
