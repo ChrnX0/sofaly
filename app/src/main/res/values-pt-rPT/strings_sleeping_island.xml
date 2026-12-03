@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slk_ilha">Estilo do descanso</string>
+    <string name="slk_ilha_det">Clássico, ou um só elemento, inteligente como a ilha: a hora, o tempo e o que importa agora</string>
+    <string name="slk_i_classic">Clássico</string>
+    <string name="slk_i_corner">Ilha no canto</string>
+    <string name="slk_i_center">Ilha ao centro</string>
+    <string name="slk_i_capsule">Cápsula</string>
+    <string name="slk_i_card_below">Cartão sob a hora</string>
+    <string name="slk_i_card_beside">Cartão ao lado da hora</string>
+</resources>

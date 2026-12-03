@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"رُفض على التلفاز، أو لم يُجب أحد خلال 60 ث",
 "nenhum app da TV abre este link":"لا يفتح أي تطبيق على التلفاز هذا الرابط",
 "nenhum campo de texto em foco na TV":"لا يوجد حقل نص محدد على التلفاز",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"حقل كلمة المرور يحتوي على نص بالفعل: امسح الحقل وأرسل كلمة المرور كاملة دفعة واحدة",
 "nome do perfil":"اسم الملف الشخصي",
 "nome ou endereço inválidos":"اسم أو عنوان غير صالح",
 "não achei essa cidade":"لم أجد هذه المدينة",

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slk_ilha">Näytönsäästäjän tyyli</string>
+    <string name="slk_ilha_det">Klassinen tai yksi älykäs osa kuten saari: kello, sää ja se mikä on nyt tärkeää</string>
+    <string name="slk_i_classic">Klassinen</string>
+    <string name="slk_i_corner">Saari kulmassa</string>
+    <string name="slk_i_center">Saari keskellä</string>
+    <string name="slk_i_capsule">Kapseli</string>
+    <string name="slk_i_card_below">Kortti kellon alla</string>
+    <string name="slk_i_card_beside">Kortti kellon vieressä</string>
+</resources>

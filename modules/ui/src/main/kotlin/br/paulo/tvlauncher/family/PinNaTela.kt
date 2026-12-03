@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.family
 
 import android.app.Activity
+import android.content.Context
 import android.util.TypedValue
 import android.widget.Toast
 import br.paulo.tvlauncher.CaixaTv

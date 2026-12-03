@@ -75,7 +75,7 @@ object NuvemMetadataObj : TolerantObject<NuvemMetadata>(NuvemMetadata.serializer
 object NuvemJson {
     /** A raiz como objeto; texto que não é objeto JSON lança JSONException, como o JSONObject(texto) de antes. */
     fun raiz(texto: String): JsonObject =
-        runCatching { ApiJson.json.parseToJsonElement(texto) }.getOrNull() as? JsonObject ?: throw JSONException("resposta não é um objeto JSON")
+        runCatching { ApiJson.parse(texto) }.getOrNull() as? JsonObject ?: throw JSONException("resposta não é um objeto JSON")
 
     fun <T : Any> ler(o: JsonObject, s: KSerializer<T>): T = ApiJson.json.decodeFromJsonElement(s, o)
 

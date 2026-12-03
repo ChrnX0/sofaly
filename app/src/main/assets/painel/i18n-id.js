@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"ditolak di TV, atau tidak ada yang menjawab dalam 60 dtk",
 "nenhum app da TV abre este link":"tidak ada aplikasi TV yang membuka tautan ini",
 "nenhum campo de texto em foco na TV":"tidak ada kolom teks yang terfokus di TV",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"kolom kata sandi sudah berisi teks: kosongkan kolom lalu kirim seluruh kata sandi sekaligus",
 "nome do perfil":"nama profil",
 "nome ou endereço inválidos":"nama atau alamat tidak valid",
 "não achei essa cidade":"kota ini tidak ditemukan",

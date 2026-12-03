@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O vídeo não abre (caça 02/12/2026): frase e causa de cada PlaybackFailure.Kind, mostradas pela VodActivity. -->
+<resources>
+    <string name="vod_fail_gone_title">Этого видео больше нет на сервере</string>
+    <string name="vod_fail_gone_cause">Провайдер удалил или переместил файл. Список может показывать его, пока провайдер его не обновит.</string>
+    <string name="vod_fail_refused_title">Сервер отказал в этом видео</string>
+    <string name="vod_fail_refused_cause">Возможно, срок действия аккаунта истёк или достигнут лимит одновременных экранов.</string>
+    <string name="vod_fail_server_title">У видеосервера проблема</string>
+    <string name="vod_fail_server_cause">Проблема на стороне провайдера. Попробуйте ещё раз через несколько минут.</string>
+    <string name="vod_fail_network_title">Не удалось связаться с видеосервером</string>
+    <string name="vod_fail_network_cause">Проверьте подключение телевизора к интернету и попробуйте ещё раз.</string>
+    <string name="vod_fail_unplayable_title">Не удалось воспроизвести это видео</string>
+    <string name="vod_fail_unplayable_cause">Файл может быть повреждён или в формате, который этот телевизор не воспроизводит.</string>
+    <!-- Fonte do próprio dono (pendrive, pasta da rede, FTP, WebDAV): sem provedor nem conta (PlaybackFailure.localSource). -->
+    <string name="vod_fail_gone_title_local">Этого файла там больше нет</string>
+    <string name="vod_fail_gone_cause_local">Возможно, его переместили, переименовали или удалили, либо диск или компьютер, на котором он был, больше не подключён.</string>
+    <string name="vod_fail_refused_cause_local">У телевизора нет разрешения открыть этот файл. Проверьте права общего доступа или пароль папки.</string>
+    <string name="vod_fail_server_cause_local">Компьютер или сервер, который открывает доступ к этой папке, сообщил об ошибке. Попробуйте ещё раз через несколько минут.</string>
+    <string name="vod_fail_network_cause_local">Проверьте, что компьютер или диск с этой общей папкой включён и находится в той же сети, что и телевизор.</string>
+</resources>

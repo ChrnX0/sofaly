@@ -14,6 +14,7 @@ import android.widget.ScrollView
 import android.widget.Toast
 import br.paulo.tvlauncher.network.CasaHA
 import br.paulo.tvlauncher.settings.BackgroundStyle
+import br.paulo.tvlauncher.settings.CameraChoice
 import br.paulo.tvlauncher.settings.CardStyle
 import br.paulo.tvlauncher.settings.ClockStyle
 import br.paulo.tvlauncher.settings.FontChoice
@@ -236,13 +237,20 @@ class FineTuneActivity : Activity() {
     /** Busca as câmeras no Home Assistant (fora da tela) e abre a lista; a escolha refaz a HOME atrás e este painel. */
     private fun escolherCamera() {
         Fundo.rodar("camera-fundo") {
-            val cams = runCatching { br.paulo.tvlauncher.network.CasaHA.listar(applicationContext).filter { it.camera } }.getOrDefault(emptyList())
+            // null = o Home Assistant não respondeu (não é o mesmo que "sem câmeras"; CameraChoice).
+            val cams = runCatching { br.paulo.tvlauncher.network.CasaHA.listar(applicationContext).filter { it.camera } }.getOrNull()
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread
-                if (cams.isEmpty()) { Toast.makeText(this, R.string.bg_camera_vazia, Toast.LENGTH_LONG).show(); return@runOnUiThread }
-                val ids = listOf("") + cams.map { it.id }
-                val nomes = listOf(getString(R.string.bg_nenhuma)) + cams.map { it.nome }
-                Estilo.lista(this, getString(R.string.bg_camera), nomes, marcadas = listOf(ids.indexOf(BackgroundStyle.camera(this)).coerceAtLeast(0))) { i ->
+                val atual = BackgroundStyle.camera(this)
+                val problema = CameraChoice.problema(cams?.map { it.id })
+                if (problema != CameraChoice.Problema.NENHUM) Toast.makeText(this, if (problema == CameraChoice.Problema.FORA_DO_AR)
+                    R.string.casa_fora_titulo else R.string.bg_camera_vazia, Toast.LENGTH_LONG).show()
+                // Com uma câmera escolhida a lista abre mesmo assim: o "Nenhuma" é o único jeito de tirá-la.
+                val ids = CameraChoice.ids(cams?.map { it.id }, atual)
+                if (ids.isEmpty()) return@runOnUiThread
+                val nomePorId = cams.orEmpty().associate { it.id to it.nome }
+                val nomes = ids.map { id -> if (id.isEmpty()) getString(R.string.bg_nenhuma) else nomePorId[id] ?: id.removePrefix("camera.") }
+                Estilo.lista(this, getString(R.string.bg_camera), nomes, marcadas = listOf(ids.indexOf(atual).coerceAtLeast(0))) { i ->
                     BackgroundStyle.setCamera(this, ids[i])
                     recreateOnce()
                 }

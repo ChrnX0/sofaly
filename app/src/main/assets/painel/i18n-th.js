@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"ถูกปฏิเสธบนทีวี หรือไม่มีใครตอบใน 60 วินาที",
 "nenhum app da TV abre este link":"ไม่มีแอปบนทีวีที่เปิดลิงก์นี้ได้",
 "nenhum campo de texto em foco na TV":"ไม่มีช่องข้อความที่โฟกัสอยู่บนทีวี",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"ช่องรหัสผ่านมีข้อความอยู่แล้ว: ล้างช่องแล้วส่งรหัสผ่านทั้งหมดในครั้งเดียว",
 "nome do perfil":"ชื่อโปรไฟล์",
 "nome ou endereço inválidos":"ชื่อหรือที่อยู่ไม่ถูกต้อง",
 "não achei essa cidade":"หาเมืองนี้ไม่เจอ",

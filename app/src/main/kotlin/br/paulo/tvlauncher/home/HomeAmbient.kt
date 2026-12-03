@@ -17,6 +17,8 @@ import br.paulo.tvlauncher.family.Perfil
 import br.paulo.tvlauncher.family.PerfilCriancaTv
 import br.paulo.tvlauncher.games.JogosTv
 import br.paulo.tvlauncher.screensaver.WallpaperPluginView
+import br.paulo.tvlauncher.preencherContinuar
+import br.paulo.tvlauncher.reorganizar
 
 private const val WRAP = android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 private const val MATCH = android.view.ViewGroup.LayoutParams.MATCH_PARENT

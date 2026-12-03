@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"afvist på tv'et, eller ingen svarede inden for 60 s",
 "nenhum app da TV abre este link":"ingen tv-app åbner dette link",
 "nenhum campo de texto em foco na TV":"intet tekstfelt i fokus på tv'et",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"adgangskodefeltet har allerede tekst: ryd feltet og send hele adgangskoden på én gang",
 "nome do perfil":"profilnavn",
 "nome ou endereço inválidos":"ugyldigt navn eller ugyldig adresse",
 "não achei essa cidade":"kunne ikke finde denne by",

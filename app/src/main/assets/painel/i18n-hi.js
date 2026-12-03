@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"TV पर अस्वीकार, या 60 सेकंड में किसी ने जवाब नहीं दिया",
 "nenhum app da TV abre este link":"TV का कोई ऐप यह लिंक नहीं खोलता",
 "nenhum campo de texto em foco na TV":"TV पर कोई टेक्स्ट फ़ील्ड फ़ोकस में नहीं है",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"पासवर्ड फ़ील्ड में पहले से टेक्स्ट है: फ़ील्ड खाली करें और पूरा पासवर्ड एक साथ भेजें",
 "nome do perfil":"प्रोफ़ाइल का नाम",
 "nome ou endereço inválidos":"अमान्य नाम या पता",
 "não achei essa cidade":"यह शहर नहीं मिला",

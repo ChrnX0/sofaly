@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"elutasítva a TV-n, vagy senki nem válaszolt 60 mp-en belül",
 "nenhum app da TV abre este link":"egyetlen TV-alkalmazás sem nyitja meg ezt a linket",
 "nenhum campo de texto em foco na TV":"nincs fókuszban lévő szövegmező a TV-n",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"a jelszómezőben már van szöveg: ürítse ki a mezőt, és küldje el a teljes jelszót egyszerre",
 "nome do perfil":"profilnév",
 "nome ou endereço inválidos":"érvénytelen név vagy cím",
 "não achei essa cidade":"nem található ez a város",

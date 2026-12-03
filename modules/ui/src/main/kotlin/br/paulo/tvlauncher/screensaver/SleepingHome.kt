@@ -26,6 +26,7 @@ import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.Agenda
 import br.paulo.tvlauncher.alarm.Despertador
 import br.paulo.tvlauncher.alarm.TocandoAgora
+import br.paulo.tvlauncher.home.BarraIlha
 import br.paulo.tvlauncher.home.MovimentoAdaptativo
 import br.paulo.tvlauncher.image.BakedGradient
 import br.paulo.tvlauncher.home.FundoMeu
@@ -79,6 +80,8 @@ class SleepingHome(private val ctx: Context) {
         const val ESCURO_ALFA = 0.55f
         const val DESLOCAR_MS = 2 * 60_000L
         const val ATUALIZAR_MS = 15 * 60_000L
+        /** De quanto em quanto a ilha do descanso relê a fila (campainha, despertador, lembrete, tocando...). */
+        const val ILHA_MS = 20_000L
         /** De quanto em quanto o fundo vivo (Céu, Galeria) recebe a hora de agora: o mesmo minuto da HOME. */
         const val CEU_ANDA_MS = 60_000L
         const val TROCA_MS = 450L
@@ -265,7 +268,13 @@ class SleepingHome(private val ctx: Context) {
         } else {
             coluna.addView(faixa, lpFaixa); coluna.addView(meio, LinearLayout.LayoutParams(-1, 0, 1f)); coluna.addView(topo, lpTopo)
         }
-        camadaInfo.addView(coluna, FrameLayout.LayoutParams(-1, -1))
+        // O descanso "igual à ilha" (02/12/2026): um dos cinco jeitos no lugar da hora, do tempo e da faixa de baixo. As peças
+        // do Clássico continuam montadas (sem ir para a tela) para o preencher e as teclas seguirem iguais.
+        val estiloIlha = SleepingLook.island(ctx)
+        if (estiloIlha != SleepingLook.Island.CLASSIC) {
+            val il = SleepingIslandLayout(ctx, estiloIlha, fina, leve, !semMovimento()).also { ilha = it }
+            camadaInfo.addView(il.view, FrameLayout.LayoutParams(-1, -1))
+        } else camadaInfo.addView(coluna, FrameLayout.LayoutParams(-1, -1))
         raiz.addView(camadaInfo, FrameLayout.LayoutParams(-1, -1))
         raiz.addView(escuro, FrameLayout.LayoutParams(-1, -1))
 
@@ -282,8 +291,9 @@ class SleepingHome(private val ctx: Context) {
         ui.postDelayed(escurecer, ESCURECER_MS)
         ui.postDelayed(deslocar, DESLOCAR_MS)
         ui.postDelayed(atualizar, ATUALIZAR_MS)
+        if (ilha != null) { ui.post(lerIlha); ui.postDelayed(girarIlha, BarraIlha.RODIZIO_MS) }
         // Sem perguntar a cada 20 s (cada pergunta trazia a capa inteira pelo binder): o Vigia avisa quando o que toca muda.
-        if (nowPlaying(ctx)) vigiaTocando = br.paulo.tvlauncher.TocandoAgoraTv.Vigia(ctx, exigeChave = false) { conferirTocando() }.also { it.ligar() }
+        else if (nowPlaying(ctx)) vigiaTocando = br.paulo.tvlauncher.TocandoAgoraTv.Vigia(ctx, exigeChave = false) { conferirTocando() }.also { it.ligar() }
         if (fundoVivo is br.paulo.tvlauncher.home.FundoVivo) ui.postDelayed(ceuAnda, CEU_ANDA_MS)
         return raiz
     }
@@ -311,7 +321,13 @@ class SleepingHome(private val ctx: Context) {
     private var resumos: List<Triple<String, String, String>> = emptyList()
     private fun lerResumos(): List<Triple<String, String, String>> = listOfNotNull(
         runCatching { br.paulo.tvlauncher.Retrospectiva.cartao(ctx) }.getOrNull(),
-        runCatching { br.paulo.tvlauncher.family.RetrospectivaAno.cartao(ctx) }.getOrNull())
+        runCatching { br.paulo.tvlauncher.family.RetrospectivaAno.cartao(ctx) }.getOrNull(),
+        // Os mesmos dois avisos passivos da Ilha da home (Ideias 93 e 12), que a doc prometia "para a HOME e o protetor":
+        // aniversário de hoje/amanhã e o próximo jogo do "Meu time" (só com o cartão de placar ligado).
+        runCatching { br.paulo.tvlauncher.alarm.Aniversarios.resumo(br.paulo.tvlauncher.alarm.Aniversarios.textos(ctx)) }.getOrNull()
+            ?.let { Triple(ctx.getString(R.string.an_rotulo), it, "") },
+        runCatching { if (br.paulo.tvlauncher.settings.Extras.ligado(ctx, br.paulo.tvlauncher.settings.Extras.Chave.CARTAO_PLACAR)) br.paulo.tvlauncher.LembretesTv.proximoJogo(ctx) else null }.getOrNull()
+            ?.let { Triple(ctx.getString(R.string.cpr_jogo), it, "") })
 
     /**
      * Recados da família não lidos (Brainstorm item 10, 26/11/2026): o README promete o mural no descanso e ele não
@@ -394,6 +410,10 @@ class SleepingHome(private val ctx: Context) {
         // Embaixo da data, a dica que mais pesa no dia (Paulo: "tipo se vai chover?"): a do guarda-chuva, em creme (a paleta é grafite, creme e laranja; o azul só nos números de chuva).
         val dicaTopo = entrada?.let { "${ctx.getString(R.string.cl_d_guarda)}: ${ForecastText.dica(ctx, DicasClima.guardaChuva(it)).replaceFirstChar { c -> c.lowercase(ctx.resources.configuration.locales[0]) }}" }
         lugar.text = dicaTopo ?: ""; lugar.visibility = if (dicaTopo == null) View.GONE else View.VISIBLE
+        ilha?.clima(
+            if (tempAgora != null && codigo != null) IconesClima.imagem(ctx, IconesClima.comFaseDaLua(IconesClima.chave(codigo, eDia, chovendo || fr?.tipo == DicasClima.TipoFrase.CHUVA_AGORA), lat)) else null,
+            tempAgora?.let { "$it°" },
+            entrada?.let { SleepingIsland.chanceDeChuva(it) }?.let { RainChance.texto(ctx, it) })
         if (tempAgora != null) {
             if (codigo != null) topoDireita.addView(IconesClima.imagem(ctx, IconesClima.comFaseDaLua(IconesClima.chave(codigo, eDia, chovendo || fr?.tipo == DicasClima.TipoFrase.CHUVA_AGORA), lat)),
                 LinearLayout.LayoutParams(dp(44), dp(44)))
@@ -710,6 +730,32 @@ class SleepingHome(private val ctx: Context) {
         }
     }
 
+    /** O descanso "igual à ilha" ([SleepingLook.Island]); null no Clássico. */
+    private var ilha: SleepingIslandLayout? = null
+    /** Para o teste de tela pôr uma fila conhecida (campainha, música) sem depender das fontes. */
+    val ilhaNaTela: SleepingIslandLayout? get() = ilha
+
+    /** Lê a fila da ilha (fora da thread da tela) a cada [ILHA_MS]: campainha, despertador, lembrete, tocando... */
+    private val lerIlha = object : Runnable {
+        override fun run() {
+            if (solto) return
+            Fundo.rodar("descanso-ilha") {
+                val l = runCatching { SleepingIsland.ler(ctx) }.getOrNull()
+                if (l != null) ui.post { if (!solto) ilha?.fila(l) }
+            }
+            ui.postDelayed(this, ILHA_MS)
+        }
+    }
+
+    /** O rodízio da ilha, no ritmo da HOME. */
+    private val girarIlha = object : Runnable {
+        override fun run() {
+            if (solto) return
+            ilha?.girar()
+            ui.postDelayed(this, BarraIlha.RODIZIO_MS)
+        }
+    }
+
     /** Avisa quando o que toca muda (sessão nova, play/pausa, outro título). Só existe com a opção ligada. */
     private var vigiaTocando: br.paulo.tvlauncher.TocandoAgoraTv.Vigia? = null
 
@@ -757,8 +803,15 @@ class SleepingHome(private val ctx: Context) {
     private var midias: List<java.io.File> = emptyList()
     private var naTela: View? = null
     private var indiceMidia = -1
+    /**
+     * O vídeo deste descanso já foi contado no barramento (HOUSE `sleep_video`): uma vez por descanso. Antes saía um evento a
+     * cada vídeo que entrava (um por minuto), e horas de descanso só com vídeos enchiam o registro de 500 linhas, empurrando
+     * para fora o `tv_ligou`, o PIN e os alarmes (caça 02/12/2026).
+     */
+    private var videoContado = false
 
     private fun montarPalco() {
+        videoContado = false
         val p = FrameLayout(ctx)
         raiz.addView(p, 1, FrameLayout.LayoutParams(-1, -1))
         palco = p
@@ -806,7 +859,16 @@ class SleepingHome(private val ctx: Context) {
         val f = midias[indiceMidia]
         android.util.Log.i("TvLauncher.Descanso", "passa ${f.name}" + if (antiga != null) " (fusão)" else "")
         val entra = FundoMeu(ctx, { bloco -> Fundo.rodar("descanso-midia") { bloco() } }, f).apply { alpha = 0f }
-        if (entra.temVideo) runCatching { br.paulo.tvlauncher.observer.SofyBusTv.emit(ctx, br.paulo.tvlauncher.observer.SofyBus.Source.HOUSE, "sleep_video") }
+        // Conta quando o 1º quadro APARECEU, não ao criar a camada pelo nome do arquivo: um vídeo que o decodificador recusava
+        // contava como tocado e a lição SLEEP_VIDEO_NEVER_PLAYED nunca via o defeito (caça 02/12/2026).
+        if (entra.temVideo) entra.aoVideoTocou = {
+            if (!videoContado && !solto) {
+                videoContado = true
+                Fundo.rodar("descanso-video") {
+                    runCatching { br.paulo.tvlauncher.observer.SofyBusTv.emit(ctx, br.paulo.tvlauncher.observer.SofyBus.Source.HOUSE, "sleep_video") }
+                }
+            }
+        }
         p.addView(entra, FrameLayout.LayoutParams(-1, -1))
         naTela = entra
         var clareou = false

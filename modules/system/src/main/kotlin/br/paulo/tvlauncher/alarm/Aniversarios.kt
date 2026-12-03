@@ -95,6 +95,10 @@ object Aniversarios {
         return proximos(ler(ctx), hoje).map { texto(ctx, it) }
     }
 
+    /** Uma linha só para pílula/faixa: o primeiro texto e, havendo mais, "  +N". Vazio = null (nada a mostrar). */
+    fun resumo(textos: List<String>): String? =
+        textos.firstOrNull()?.let { it + if (textos.size > 1) "  +${textos.size - 1}" else "" }
+
     fun texto(ctx: Context, l: Lembrete): String {
         val base = ctx.getString(if (l.quando == Quando.HOJE) R.string.an_hoje else R.string.an_amanha, l.pessoa.nome)
         return if (l.idade != null) base + " · " + ctx.resources.getQuantityString(R.plurals.an_anos, l.idade, l.idade) else base

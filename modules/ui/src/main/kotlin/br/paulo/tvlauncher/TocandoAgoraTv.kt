@@ -106,6 +106,13 @@ object TocandoAgoraTv {
      */
     fun paraDescanso(ctx: Context): Pilula? = pilula(ctx, exigeChave = false, comCapa = false)
 
+    /**
+     * Para a ilha do descanso (SleepingIsland, lida a cada [br.paulo.tvlauncher.screensaver.SleepingHome.ILHA_MS]): a
+     * mesma chave da ilha da HOME, mas sem a capa, que a ilha do descanso não mostra (a capa inteira vinha pelo binder
+     * a cada leitura).
+     */
+    fun paraIlha(ctx: Context): Pilula? = pilula(ctx, exigeChave = true, comCapa = false)
+
     private fun pilula(ctx: Context, exigeChave: Boolean, comCapa: Boolean): Pilula? {
         // A rádio: nome da rádio no título (é o que se reconhece de longe), a música (ou "Rádio") ao lado.
         nosso(ctx)?.let { e ->

@@ -409,7 +409,6 @@
     <string name="filmes_assistido">Gesehen</string>
     <string name="filmes_selo_leg">OmU</string>
     <string name="vod_sem_conta">Das Konto dieses Videos existiert nicht mehr.</string>
-    <string name="vod_erro">Dieses Video konnte nicht abgespielt werden. ZURÜCK zum Verlassen.</string>
     <string name="vod_faixa">Spur</string>
     <string name="vod_audio">Audio</string>
     <string name="vod_legenda">Untertitel</string>

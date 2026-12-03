@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"evätty TV:ssä, tai kukaan ei vastannut 60 s:ssa",
 "nenhum app da TV abre este link":"mikään TV:n sovellus ei avaa tätä linkkiä",
 "nenhum campo de texto em foco na TV":"TV:ssä ei ole kohdistettua tekstikenttää",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"salasanakentässä on jo tekstiä: tyhjennä kenttä ja lähetä koko salasana kerralla",
 "nome do perfil":"profiilin nimi",
 "nome ou endereço inválidos":"virheellinen nimi tai osoite",
 "não achei essa cidade":"tätä kaupunkia ei löytynyt",

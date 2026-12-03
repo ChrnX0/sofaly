@@ -46,6 +46,12 @@ class FundoMeu(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Unit, e
     /** Chamado uma vez, na thread da tela, quando a imagem já está desenhável (ou falhou): o descanso só começa a fusão depois disso. */
     var aoPronto: (() -> Unit)? = null
 
+    /**
+     * Vídeo: chamado na thread da tela quando o 1º quadro APARECEU (um vídeo que o tocador recusa nunca chama). O descanso conta
+     * por aqui se o vídeo tocou de verdade (lição SLEEP_VIDEO_NEVER_PLAYED), não pelo nome do arquivo.
+     */
+    var aoVideoTocou: (() -> Unit)? = null
+
     /** Filtro de brilho/contraste: o criarFundo usa como pintura da camada de hardware (null = sem filtro). */
     val pintura: Paint? = if (escolhido != null) null else FundoMeuRegras.matriz(FundoMeuDados.brilho(ctx), FundoMeuDados.contraste(ctx))?.let {
         Paint().apply { colorFilter = ColorMatrixColorFilter(ColorMatrix(it)) }
@@ -119,6 +125,7 @@ class FundoMeu(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Unit, e
         // não alcança um SurfaceView); o contraste não vale para vídeo.
         video = VideoLayer(context).apply {
             if (pintura != null) brilho(FundoMeuDados.brilho(context))
+            aoPrimeiroQuadro = { aoVideoTocou?.invoke() }
             tocar(f)
         }
         addView(video, LayoutParams(-1, -1))
