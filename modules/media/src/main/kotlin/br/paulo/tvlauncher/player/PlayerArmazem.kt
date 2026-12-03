@@ -342,6 +342,23 @@ object PlayerArmazem {
         return parental(ctx) == r   // confere lendo de volta: gravarArquivo não diz se falhou
     }
 
+    /**
+     * Sites liberados no navegador do modo infantil ([br.paulo.tvlauncher.web.BrowserKids]). Arquivo, e não prefs (caça
+     * 03/12/2026): o :browser grava ao liberar e as Configurações (processo do launcher) mostram e tiram. Sem o arquivo
+     * ainda, vale a lista antiga das prefs "browser_kids" (versões de 02/12/2026); a primeira gravação passa para o arquivo.
+     */
+    fun kidsSites(ctx: Context): Set<String> {
+        val arq = File(pasta(ctx), br.paulo.tvlauncher.web.BrowserKids.SITES_FILE)
+        val texto = if (arq.exists()) lerArquivo(ctx, arq.name)
+            else runCatching { ctx.getSharedPreferences("browser_kids", Context.MODE_PRIVATE).getString("sites", null) }.getOrNull()
+        return br.paulo.tvlauncher.web.BrowserKids.parse(texto)
+    }
+
+    fun setKidsSites(ctx: Context, sites: Set<String>): Boolean {
+        gravarArquivo(ctx, br.paulo.tvlauncher.web.BrowserKids.SITES_FILE, br.paulo.tvlauncher.web.BrowserKids.toJson(sites))
+        return kidsSites(ctx) == sites   // confere lendo de volta: gravarArquivo não diz se falhou
+    }
+
     /** A última categoria escolhida na lista (só o player usa: preferência basta). */
     fun categoria(ctx: Context): String? = prefs(ctx).getString("categoria", null)
     fun definirCategoria(ctx: Context, chave: String) = prefs(ctx).edit().putString("categoria", chave).apply()

@@ -49,7 +49,7 @@ object BackupCompleto {
     /** Preferências que vão inteiras, além das do backup comum (BackupConfig.ARQUIVOS). */
     val PREFS_EXTRAS = listOf("player", "painel_seguro", "mcp_seguro", "unifi_seguro", "tunel_seguro",
         "adguard_seguro",   // conta AdGuard DNS (27/11/2026): ids do servidor/aparelho da TV e a Família no DNS
-        "browser_kids",   // sites que os pais liberaram no navegador do modo infantil (02/12/2026): é regra da casa, viaja junto
+        "browser_kids",   // lista antiga dos sites liberados no navegador infantil (02/12/2026): vale só até existir o player/browser_kids.json
         "browser_favs",   // favoritos do navegador (01/12/2026): os sites de cada perfil viajam junto
         "browser_zoom",   // tamanho da letra do navegador por site e perfil (02/12/2026): escolha da pessoa, viaja no backup
         "extras", "cenas", "casa_ha", "modo_visita", "aviso_chuva", "aviso_temperatura", "aviso_oficial", "clima",
@@ -178,7 +178,8 @@ object BackupCompleto {
     val ARQUIVOS_PLAYER = listOf("favoritos.json", "recentes.json", "ocultas.json", "liberadas.json", "posicoes.json",
         "interesses_series.json", "interesses_filmes.json", "series_ultimos.json", "series_progresso.json",
         "parental.json", "ultimo.json", "radios.json", "ano_canais.json",
-        "podcasts.json", "podcast_posicoes.json")   // rodada 2: rádios favoritas, minutos por canal
+        "podcasts.json", "podcast_posicoes.json",   // rodada 2: rádios favoritas, minutos por canal
+        "browser_kids.json")   // sites liberados no navegador do modo infantil (caça 03/12/2026: saíram das prefs "browser_kids")
     private const val ESTADO_TUNEL = "tailscaled.state"
 
     /**

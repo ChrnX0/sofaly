@@ -23,6 +23,11 @@
     <string name="browser_kids_msg">%1$s står ikke på listen foreldrene har tillatt.</string>
     <string name="browser_kids_allow">Tillat (foreldre)</string>
     <string name="browser_kids_pin">Foreldre-PIN for å tillate nettstedet</string>
+    <string name="browser_kids_sites">Tillatte nettsteder i nettleseren</string>
+    <string name="browser_kids_sites_det">I barnemodus åpnes bare disse nettstedene · se listen eller fjern ett</string>
+    <string name="browser_kids_sites_empty">Ingen nettsteder er tillatt ennå. Foreldre tillater et nettsted i selve nettleseren, med PIN-koden.</string>
+    <string name="browser_kids_remove_q">Vil du fjerne %1$s fra de tillatte nettstedene?</string>
+    <string name="browser_kids_remove">Fjern</string>
     <string name="browser_insecure">Ikke sikker · %1$s</string>
     <string name="browser_ssl_error">%1$s: ugyldig sertifikat, siden er blokkert</string>
     <string name="browser_page_crashed">%1$s sluttet å virke (for tung for TV-en)</string>

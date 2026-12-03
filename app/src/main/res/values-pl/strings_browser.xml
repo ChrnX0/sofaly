@@ -23,6 +23,11 @@
     <string name="browser_kids_msg">%1$s nie ma na liście dozwolonej przez rodziców.</string>
     <string name="browser_kids_allow">Zezwól (rodzic)</string>
     <string name="browser_kids_pin">PIN rodzica, aby zezwolić na tę stronę</string>
+    <string name="browser_kids_sites">Strony dozwolone w przeglądarce</string>
+    <string name="browser_kids_sites_det">W trybie dziecięcym otwierają się tylko te strony · zobacz listę lub usuń jedną</string>
+    <string name="browser_kids_sites_empty">Nie ma jeszcze dozwolonych stron. Rodzice zezwalają na stronę w samej przeglądarce, kodem PIN.</string>
+    <string name="browser_kids_remove_q">Usunąć %1$s z dozwolonych stron?</string>
+    <string name="browser_kids_remove">Usuń</string>
     <string name="browser_insecure">Niezabezpieczona · %1$s</string>
     <string name="browser_ssl_error">%1$s: nieprawidłowy certyfikat, strona zablokowana</string>
     <string name="browser_page_crashed">%1$s przestała działać (za ciężka dla telewizora)</string>
