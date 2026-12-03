@@ -179,6 +179,9 @@ object LegendaBaixar {
         destino
     }
 
+    /** Proposta 3: a legenda que veio de um add-on vira a deste vídeo (e a "original" do ajuste de atraso). */
+    fun gravarDeAddon(ctx: Context, chaveVideo: String, texto: String): File = gravar(ctx, chaveVideo, texto, original = true)
+
     /** Ideia 90: a tradução feita na TV vira a legenda deste vídeo (e a "original" do ajuste de atraso). */
     fun gravarTraduzida(ctx: Context, chaveVideo: String, texto: String): File = gravar(ctx, chaveVideo, texto, original = true)
 
