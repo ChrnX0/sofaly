@@ -97,6 +97,12 @@ object DesempenhoTv {
         SofyLessons.roundCounts(ObserverTv.aotState(app), desde, ligou)
     }.getOrDefault(true)
 
+    /** A versão já roda compilada (ou passou um dia): a rodada vira SLOW_HOME (Desempenho.viraSinal, #714). Roda em Fundo. */
+    private fun viraSinal(app: Context): Boolean = runCatching {
+        val desde = System.currentTimeMillis() - app.packageManager.getPackageInfo(app.packageName, 0).lastUpdateTime
+        Desempenho.viraSinal(ObserverTv.aotState(app), desde)
+    }.getOrDefault(true)
+
     private fun julgar(ms: Double, issueUs: Int, app: Context) {
         if (SystemClock.uptimeMillis() < contarDesde) return   // montar a tela não conta
         val agora = SystemClock.uptimeMillis()
@@ -114,12 +120,16 @@ object DesempenhoTv {
             // Arranque do processo (versão nova, reinício): não vira sinal (Desempenho.aquecendo, #714).
             if (Desempenho.aquecendo(obsInicio, android.os.Process.getStartUptimeMillis())) ultimaRodada = "aquecimento: $resumo"
             else {
-                ultimaRodada = resumo
-                ObserverStore.onPublish(ObserverCore.Signal.SLOW_FRAMES_PCT, obsLentos * 100L / obsQuadros)
+                val pct = obsLentos * 100L / obsQuadros
                 // Lição da caça (#714): a mediana do custo fixo da rodada vai para a Sofy comparar com as anteriores.
                 val mediana = obsIssue.copyOf(obsQuadros.coerceAtMost(OBS_RODADA)).sorted().let { it[it.size / 2] }
-                val lentosPct = (obsLentos * 100L / obsQuadros).toInt()
-                Fundo.rodar("sofy-quadros") { if (contaParaSofy(app)) SofyLessonsTv.drawRound(app, mediana, lentosPct) }
+                Fundo.rodar("sofy-quadros") {
+                    // Versão recém-instalada ainda sem a nossa compilação AOT: interpretada, não vira SLOW_HOME (#714, 03/12).
+                    if (!viraSinal(app)) { ultimaRodada = "sem AOT: $resumo"; return@rodar }
+                    ultimaRodada = resumo
+                    ObserverStore.onPublish(ObserverCore.Signal.SLOW_FRAMES_PCT, pct)
+                    if (contaParaSofy(app)) SofyLessonsTv.drawRound(app, mediana, pct.toInt())
+                }
             }
             zerarRodadaObs()
         }

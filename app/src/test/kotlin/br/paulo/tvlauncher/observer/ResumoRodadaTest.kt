@@ -24,6 +24,20 @@ class ResumoRodadaTest {
         assertTrue("aquecimento não publica", "Desempenho.aquecendo(obsInicio, android.os.Process.getStartUptimeMillis())" in tv)
     }
 
+    @Test fun versaoSemAotNaoViraSlowHome() {
+        // Sala 03/12: 53% e 35% de lentos 4 e 6 min depois de o processo da versão nova subir, aot ainda "not_yet".
+        assertFalse(Desempenho.viraSinal("not_yet", 6 * 60_000L))
+        assertFalse("compilada, processo ainda o velho", Desempenho.viraSinal("pending_restart", 20 * 60_000L))
+        assertTrue(Desempenho.viraSinal("running", 4 * 60_000L))
+        assertTrue("sem como saber, conta", Desempenho.viraSinal("unknown", 0L))
+        assertTrue("TV sem shell: depois de um dia vale", Desempenho.viraSinal("not_yet", 24 * 3_600_000L))
+        // O SLOW_HOME só é publicado depois de conferir a versão (a TV que acabou de ligar segue virando sinal).
+        val tv = CodeSource.file("DesempenhoTv.kt").readText()
+        val publica = tv.indexOf("ObserverStore.onPublish(ObserverCore.Signal.SLOW_FRAMES_PCT")
+        val confere = tv.indexOf("if (!viraSinal(app))")
+        assertTrue("confere a versão antes de publicar", confere in 0 until publica)
+    }
+
     @Test fun contextoDoSlowHomeLevaRodadaETrilha() {
         val obs = CodeSource.file("ObserverTv.kt").readText()
         assertTrue(".put(\"round\", DesempenhoTv.ultimaRodada)" in obs)

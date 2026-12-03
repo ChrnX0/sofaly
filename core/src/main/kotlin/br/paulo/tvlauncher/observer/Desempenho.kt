@@ -40,6 +40,15 @@ object Desempenho {
     fun aquecendo(inicioRodadaMs: Long, processoDesdeMs: Long): Boolean =
         inicioRodadaMs - processoDesdeMs < AQUECIMENTO_MIN * 60_000L
 
+    /**
+     * A rodada fora do aquecimento vira sinal do Observador (SLOW_HOME)? (#714, 03/12/2026) Na Sala, 53% e 35% de quadros
+     * lentos vieram 4 e 6 min depois de o processo da v484473 subir, ainda com aot "not_yet": passado o [AQUECIMENTO_MIN],
+     * a versão recém-instalada segue interpretada/JIT até a nossa compilação (que só roda com a tela apagada ou no protetor)
+     * e o reinício. É a versão crua, não a HOME: a mesma regra das lições ([SofyLessons.roundCounts], sem a janela de a TV
+     * ter ligado, que é uso real e segue virando sinal). Depois de [SofyLessons.FRESH_INSTALL_MS] conta de qualquer jeito.
+     */
+    fun viraSinal(aot: String, desdeInstalarMs: Long): Boolean = SofyLessons.roundCounts(aot, desdeInstalarMs)
+
     /** Quadros por milissegundo (índice = ms, o último = MAX_MS ou mais) + aberturas da HOME (ms, as últimas 20). */
     class Medida(val baldes: IntArray = IntArray(MAX_MS + 1), val aberturas: MutableList<Int> = ArrayList()) {
         val total: Int get() = baldes.sum()
