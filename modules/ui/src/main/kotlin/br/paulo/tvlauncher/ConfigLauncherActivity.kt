@@ -98,6 +98,8 @@ import br.paulo.tvlauncher.settings.montarIndice
 import br.paulo.tvlauncher.settings.teclaNoPainel
 import br.paulo.tvlauncher.settings.irmaNaLinha
 import br.paulo.tvlauncher.settings.secao
+import br.paulo.tvlauncher.family.ModoHospede
+import br.paulo.tvlauncher.settings.VigiaDesfazer
 
 /** Código do requestPermissions dos recursos (Recursos.kt): a aba Sistema pede, esta tela recebe. */
 internal const val PEDIDO_RECURSOS = 41
@@ -159,7 +161,9 @@ class ConfigLauncherActivity : Activity() {
         // por origem do código (Conta, Controle parental, Aparência, Tela e energia, Visitas, Rede, Remoto, Sistema).
         listOf(
             Aba(getString(R.string.cfg2_aba_inicio), getString(R.string.cfg2_aba_inicio_det), DesignTokens.WORLD_APPS, IconeCruz.Tipo.APLICATIVOS, this::abaAparencia),
-            Aba(getString(R.string.cl_aba_conta), getString(R.string.cl_aba_conta_det), DesignTokens.WORLD_WATCH, IconeCruz.Tipo.TV, this::abaConta),   // ABA_CONTA
+            // Na Play a aba não tem a conta de IPTV (PlayPolicy.Power.LIVE_TV_LISTS): a explicação não a cita.
+            Aba(getString(R.string.cl_aba_conta), getString(if (PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, BuildConfig.PLAY))
+                R.string.cl_aba_conta_det else R.string.cl_aba_conta_det_play), DesignTokens.WORLD_WATCH, IconeCruz.Tipo.TV, this::abaConta),   // ABA_CONTA
             Aba(getString(R.string.cfg2_aba_familia), getString(R.string.cfg2_aba_familia_det), DesignTokens.AREA_HOME, IconeCruz.Tipo.SOFA, this::abaFamilia),
             Aba(getString(R.string.cl_aba_energia), getString(R.string.cl_aba_energia_det), DesignTokens.AREA_HOME, IconeCruz.Tipo.DORMIR, this::abaEnergia),
             Aba(getString(R.string.cfg2_aba_casa), getString(R.string.cfg2_aba_casa_det), DesignTokens.WORLD_NETWORK, IconeCruz.Tipo.CASA, this::abaCasa),
@@ -254,11 +258,10 @@ class ConfigLauncherActivity : Activity() {
         mostrarAba(abaAtual)
         buscaPedida?.let { termo ->
             buscaPedida = null
-            mostrarBusca()
+            mostrarBusca(termo)   // já com o termo: o foco vai para o 1º resultado, sem chamar o teclado por cima da lista
             // Como em abrirBuscaDasPortas: o menu foi montado antes da busca e escondia o "Buscar"; sem ele à vista,
             // ◀ e VOLTAR nos resultados não tinham para onde ir e a tela ficava presa (caça r31, 03/12/2026).
             mostrarAbasDoUso()
-            campoBusca?.apply { setText(termo); setSelection(termo.length); post { requestFocus() } }
             return
         }
         // Sem aba pedida (abriu pelo painel rápido ou pela cruz): começa nas seis portas. Com aba (atalho de outra tela, ou a
@@ -492,8 +495,8 @@ class ConfigLauncherActivity : Activity() {
         if (UsoTv.atual(this) == UsoTv.SIMPLES) recolherNoSimples(i, inicio)
         else { montarConversas(i); if (!painel) montarIndice() }   // no painel estreito o índice em pílulas não cabe
         // Ajuda por QR (degrau 2): no fim de cada aba, o assunto do manual dela, com o QR para ler no celular.
-        AjudaQr.topicoDaAba(i)?.let { id ->
-            val n = Manual.TOPICOS.indexOf(id)
+        AjudaQr.topicoDaAba(i, BuildConfig.PLAY)?.let { id ->
+            val n = Manual.topicos(BuildConfig.PLAY).indexOf(id)
             if (n >= 0) conteudo.addView(linha(getString(R.string.ajq_linha), getString(R.string.ajq_linha_det,
                 AjudaActivity.texto(this, id, Manual.Parte.TITULO)), seta = true) {
                 startActivity(Intent(this, AjudaActivity::class.java).putExtra(AjudaActivity.EXTRA_TOPICO, n))

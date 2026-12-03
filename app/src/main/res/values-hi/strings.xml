@@ -512,6 +512,7 @@
     <string name="rede_sub_smb">Windows, Mac या NAS फ़ोल्डर</string>
     <string name="rede_sub_webdav">Nextcloud, ownCloud, WebDAV वाला NAS</string>
     <string name="rede_sub_link">http पता, HLS (.m3u8) या M3U सूची</string>
+    <string name="rede_sub_link_play">http पता या HLS (.m3u8)</string>
     <string name="rede_acao_smb">साझा फ़ोल्डर</string>
     <string name="rede_acao_webdav">WebDAV या Nextcloud</string>
     <string name="rede_acao_link">वीडियो लिंक या सूची</string>
@@ -551,8 +552,10 @@
     <string name="rede_dav_explica">फ़ोल्डर का पता (Nextcloud: cloud.example.com/remote.php/dav/files/YOUR_USER)। http के बिना TV https इस्तेमाल करता है। Nextcloud पर ऐप पासवर्ड बेहतर है।</string>
     <string name="rede_dav_endereco">WebDAV पता</string>
     <string name="rede_link_explica">एक वीडियो (mp4, mkv…), HLS स्ट्रीम (.m3u8) या कई वीडियो वाली M3U सूची। यह यहाँ सेव रहता है।</string>
+    <string name="rede_link_explica_play">एक वीडियो (mp4, mkv…) या HLS स्ट्रीम (.m3u8)। यह यहाँ सेव रहता है।</string>
     <string name="rede_link_endereco">https://…</string>
     <string name="rede_link_erro">http:// या https:// से शुरू होने वाला पता इस्तेमाल करें।</string>
+    <string name="rede_link_lista_play">यह लिंक वीडियो की एक सूची है। यह संस्करण हर लिंक पर एक वीडियो चलाता है।</string>
     <string name="rede_plex_titulo">Plex में साइन इन करें</string>
     <string name="rede_plex_explica">फ़ोन या कंप्यूटर पर plex.tv/link खोलें और नीचे का कोड टाइप करें। या फ़ोन कैमरा QR कोड पर रखें।</string>
     <string name="rede_plex_pedindo">Plex से कोड माँगा जा रहा है…</string>
@@ -751,6 +754,11 @@
     <string name="pm_quadros">फ़िल्म की फ़्रेम दर पर चलाएँ</string>
     <string name="pm_qualidade">क्वालिटी</string>
     <string name="pv_sem_titulo">अभी मौसम का पूर्वानुमान नहीं</string>
+    <string name="pv_sem_lugar_titulo">टीवी किस शहर में है?</string>
+    <string name="pv_sem_lugar">मौसम का पूर्वानुमान दिखाने के लिए टीवी को अपना शहर जानना होगा। इसका उपयोग केवल मौसम के लिए होता है।</string>
+    <string name="pv_escolher_cidade">शहर चुनें</string>
+    <string name="pv_cidade_dica">शहर का नाम</string>
+    <string name="pv_cidade_nao_achei">यह शहर नहीं मिला। पास का कोई बड़ा शहर आज़माएँ।</string>
     <string name="bu_voz_grupo">बोलें</string>
     <string name="bu_falar">बोलें आप क्या ढूंढ रहे हैं</string>
     <string name="bu_falar_det">रिमोट से टाइप करने से तेज़</string>

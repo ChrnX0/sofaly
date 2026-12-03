@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
+<resources>
+    <string name="acc_aviso_titulo">ใช้บริการการช่วยเหลือพิเศษของ Android ไหม</string>
+    <string name="acc_aviso_texto">Sofaly ขอให้บริการการช่วยเหลือพิเศษทำสองอย่าง คือเห็นการกดปุ่มของรีโมต เพื่อให้ปุ่ม HOME และปุ่มที่กดค้างเปิด Sofaly แทนตัวเปิดแอปของ Google และสังเกตว่าแอปหรือหน้าจอใดเปิดขึ้น (เฉพาะชื่อ) หากคุณสั่งจากแผงเว็บของบ้าน บริการนี้ยังถ่ายภาพหน้าจอทีวีไปแสดงบนโทรศัพท์ของคุณได้ด้วย บริการนี้ไม่อ่านข้อความของแอปอื่น และไม่เก็บหรือส่งปุ่มที่คุณกด คุณปิดได้ทุกเมื่อในการตั้งค่าการช่วยเหลือพิเศษ</string>
+    <string name="acc_aviso_sim">ฉันยอมรับ</string>
+    <string name="acc_aviso_nao">ไม่ใช่ตอนนี้</string>
+</resources>

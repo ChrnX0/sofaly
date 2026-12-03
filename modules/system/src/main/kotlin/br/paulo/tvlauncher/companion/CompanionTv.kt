@@ -66,7 +66,7 @@ object CompanionTv {
         val key = displayKey(ctx)
         val atual = picture(ctx, key)
         atual.put(part, JSONObject().put("verdict", r.verdict.name).put("advice", r.advice.name).put("detail", r.detail).put("at", at))
-        prefs(ctx).edit().putString("picture.$key", atual.toString()).putString("last_display", key).apply()
+        prefs(ctx).edit().putString("picture.$key", atual.toString()).apply()
         sofy(ctx, CompanionRules.pictureKind(part), r.verdict != PictureMath.Verdict.UNSURE, CompanionRules.eventDetail(r))
     }
 

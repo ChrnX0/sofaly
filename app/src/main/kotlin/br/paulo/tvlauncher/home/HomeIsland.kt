@@ -15,7 +15,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.Estilo
-import br.paulo.tvlauncher.Gravacoes
+import br.paulo.tvlauncher.player.Gravacoes
 import br.paulo.tvlauncher.LembretesTv
 import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.MainActivity.Companion.ALTURA_TOPO
@@ -753,6 +753,7 @@ internal fun MainActivity.atualizarIlha() {
         sofy = ilhaSofy?.text,
         recado = ilhaRecado,
         sol = ilhaUv?.takeIf { agora - it.second < 90 * 60_000L }?.let { getString(R.string.ilha_uv, it.first) },
+        amanha = runCatching { br.paulo.tvlauncher.weather.TomorrowLine.ler(this, agora) }.getOrNull(),
     ))
     pintarTrilho(BarraIlha.trilho(ilhaIndicadores))
     atualizarFocoDaIlha()

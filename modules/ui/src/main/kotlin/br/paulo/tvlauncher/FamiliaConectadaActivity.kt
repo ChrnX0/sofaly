@@ -10,6 +10,8 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import br.paulo.tvlauncher.network.EntreTvs
 import br.paulo.tvlauncher.panel.QrCodigo
+import br.paulo.tvlauncher.family.FamiliaConectada
+import br.paulo.tvlauncher.family.RecadoVideo
 
 /** Configurações › Família › Família conectada: o QR do link (para mandar aos parentes) e trocar ou desligar. */
 class FamiliaConectadaActivity : Activity() {

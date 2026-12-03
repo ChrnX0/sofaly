@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
+<resources>
+    <string name="acc_aviso_titulo">Android की सुलभता सेवा इस्तेमाल करें?</string>
+    <string name="acc_aviso_texto">Sofaly सुलभता सेवा से दो चीज़ें माँगता है: आपके रिमोट की बटन-दबाव देखना, ताकि HOME और देर तक दबाए जाने वाले बटन Google के लॉन्चर की जगह Sofaly खोलें, और यह पहचानना कि कौन-सा ऐप या स्क्रीन खुली (सिर्फ़ नाम)। अगर आप घर के वेब पैनल से कहें, तो यह टीवी स्क्रीन की तस्वीर लेकर आपके फ़ोन पर दिखा सकती है। यह दूसरे ऐप का टेक्स्ट नहीं पढ़ती, और आपके बटन-दबाव न सहेजती है न भेजती है। आप इसे कभी भी सुलभता सेटिंग में बंद कर सकते हैं।</string>
+    <string name="acc_aviso_sim">मैं सहमत हूँ</string>
+    <string name="acc_aviso_nao">अभी नहीं</string>
+</resources>

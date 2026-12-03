@@ -283,6 +283,7 @@
         <item quantity="other">%d kesinti</item>
     </plurals>
     <string name="vod_vazio_texto">Filmler ve diziler TV listenizden gelir. Ayarlar, Hesap bölümünden bir liste ekleyin.</string>
+    <string name="vod_vazio_texto_play">Bu sürümde burada gösterilecek bir şey yok.</string>
     <string name="vod_adicionar_lista">Liste ekle</string>
     <string name="uso_recomendado">Önerilen</string>
     <string name="aut_nenhuma_acao">işlem yok</string>

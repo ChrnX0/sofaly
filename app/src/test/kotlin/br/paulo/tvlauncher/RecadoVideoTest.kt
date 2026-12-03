@@ -1,11 +1,13 @@
 package br.paulo.tvlauncher
 
-import br.paulo.tvlauncher.RecadoVideo.Regras
+import br.paulo.tvlauncher.family.RecadoVideo.Regras
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import br.paulo.tvlauncher.family.FamiliaConectada
+import br.paulo.tvlauncher.family.RecadoVideo
 
 /** Recado em vídeo (degrau 4): tipo pelo cabeçalho, limites, contagem do dia, faxina dos antigos e o cartão. */
 class RecadoVideoTest {

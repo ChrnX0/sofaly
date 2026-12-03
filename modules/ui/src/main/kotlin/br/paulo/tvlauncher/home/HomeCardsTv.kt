@@ -5,7 +5,7 @@ import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.TvNotice
 import br.paulo.tvlauncher.Http
-import br.paulo.tvlauncher.CuidarDeLongeTv
+import br.paulo.tvlauncher.family.CuidarDeLongeTv
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.CuidarDeLonge
 import br.paulo.tvlauncher.alarm.FeriadosTv

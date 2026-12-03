@@ -512,6 +512,7 @@
     <string name="rede_sub_smb">Cartella Windows, Mac o NAS</string>
     <string name="rede_sub_webdav">Nextcloud, ownCloud, NAS con WebDAV</string>
     <string name="rede_sub_link">indirizzo http, HLS (.m3u8) o lista M3U</string>
+    <string name="rede_sub_link_play">indirizzo http o HLS (.m3u8)</string>
     <string name="rede_acao_smb">Cartella condivisa</string>
     <string name="rede_acao_webdav">WebDAV o Nextcloud</string>
     <string name="rede_acao_link">Link video o lista</string>
@@ -551,8 +552,10 @@
     <string name="rede_dav_explica">Indirizzo della cartella (Nextcloud: cloud.example.com/remote.php/dav/files/TUO_UTENTE). Senza http la TV usa https. Su Nextcloud preferisci una password per app.</string>
     <string name="rede_dav_endereco">Indirizzo WebDAV</string>
     <string name="rede_link_explica">Un video (mp4, mkv…), uno stream HLS (.m3u8) o una lista M3U con più video. Resta salvato qui.</string>
+    <string name="rede_link_explica_play">Un video (mp4, mkv…) o uno stream HLS (.m3u8). Resta salvato qui.</string>
     <string name="rede_link_endereco">https://…</string>
     <string name="rede_link_erro">Usa un indirizzo che inizia con http:// o https://.</string>
+    <string name="rede_link_lista_play">Questo link è una lista di video. Questa versione riproduce un video per link.</string>
     <string name="rede_plex_titulo">Accedi a Plex</string>
     <string name="rede_plex_explica">Sul telefono o sul computer apri plex.tv/link e digita il codice qui sotto. Oppure inquadra il codice QR con la fotocamera del telefono.</string>
     <string name="rede_plex_pedindo">Richiesta di un codice a Plex…</string>
@@ -754,6 +757,11 @@
     <string name="pm_quadros">Segui la cadenza del film</string>
     <string name="pm_qualidade">Qualità</string>
     <string name="pv_sem_titulo">Nessuna previsione ora</string>
+    <string name="pv_sem_lugar_titulo">In che città si trova la TV?</string>
+    <string name="pv_sem_lugar">Per mostrare le previsioni, la TV deve conoscere la sua città. Serve solo per il meteo.</string>
+    <string name="pv_escolher_cidade">Scegli la città</string>
+    <string name="pv_cidade_dica">Nome della città</string>
+    <string name="pv_cidade_nao_achei">Città non trovata. Prova una città più grande lì vicino.</string>
     <string name="bu_voz_grupo">Parla</string>
     <string name="bu_falar">Di’ cosa cerchi</string>
     <string name="bu_falar_det">Più veloce che scrivere col telecomando</string>

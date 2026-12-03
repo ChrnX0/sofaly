@@ -49,6 +49,17 @@ import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.image.SampleSize
+import br.paulo.tvlauncher.player.aparelho
+import br.paulo.tvlauncher.player.formularioArquivos
+import br.paulo.tvlauncher.player.formularioJellyfin
+import br.paulo.tvlauncher.player.formularioLink
+import br.paulo.tvlauncher.player.formularioSmb
+import br.paulo.tvlauncher.player.formularioWebDav
+import br.paulo.tvlauncher.player.loginBox
+import br.paulo.tvlauncher.player.loginDrive
+import br.paulo.tvlauncher.player.loginDropbox
+import br.paulo.tvlauncher.player.loginOneDrive
+import br.paulo.tvlauncher.player.loginPlex
 
 /**
  * Mídias da rede (card "Na rede" da HOME). 07/11/2026: DLNA, pasta compartilhada e Jellyfin. 10/11/2026: Plex (login
@@ -211,7 +222,8 @@ class MidiaRedeActivity : Activity() {
         itens += Linha(IconeMidia.Tipo.NUVEM, "Dropbox", getString(R.string.rede_sub_nuvem), null, Acao.DROPBOX)
         itens += Linha(IconeMidia.Tipo.NUVEM, "Box", getString(R.string.rede_sub_nuvem), null, Acao.BOX)
         itens += Linha(IconeMidia.Tipo.NUVEM, "Google Drive", getString(R.string.rede_sub_nuvem), null, Acao.GDRIVE)
-        itens += Linha(IconeMidia.Tipo.LINK, getString(R.string.rede_acao_link), getString(R.string.rede_sub_link), null, Acao.LINK)
+        itens += Linha(IconeMidia.Tipo.LINK, getString(R.string.rede_acao_link),
+            getString(if (FontesMidia.listasPermitidas(BuildConfig.PLAY)) R.string.rede_sub_link else R.string.rede_sub_link_play), null, Acao.LINK)
         itens += Linha(IconeMidia.Tipo.ATUALIZAR, getString(R.string.rede_acao_procurar), null, null, Acao.PROCURAR)
         val velho = pilha[0]
         // Depois de adicionar, o foco vai para o que acabou de entrar (não para o 1º da lista).

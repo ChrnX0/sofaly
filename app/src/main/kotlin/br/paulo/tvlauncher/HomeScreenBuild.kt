@@ -37,6 +37,7 @@ import br.paulo.tvlauncher.settings.Tema
 import br.paulo.tvlauncher.weather.IconeEclipse
 import br.paulo.tvlauncher.MainActivity.Companion.ALTURA_TOPO
 import br.paulo.tvlauncher.MainActivity.Companion.TOPO_PALCO
+import br.paulo.tvlauncher.listen.TocandoAgoraTv
 
 private const val WRAP = android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 private const val MATCH = android.view.ViewGroup.LayoutParams.MATCH_PARENT

@@ -2,11 +2,11 @@ package br.paulo.tvlauncher.panel
 
 import android.content.Context
 import br.paulo.tvlauncher.Avisos
-import br.paulo.tvlauncher.CompatibilidadeTv
+import br.paulo.tvlauncher.observer.CompatibilidadeTv
 import br.paulo.tvlauncher.LembretesTv
 import br.paulo.tvlauncher.ModoSimples
-import br.paulo.tvlauncher.Presenca
-import br.paulo.tvlauncher.ReceitasTv
+import br.paulo.tvlauncher.network.Presenca
+import br.paulo.tvlauncher.settings.ReceitasTv
 import br.paulo.tvlauncher.Retrospectiva
 import br.paulo.tvlauncher.alarm.Aniversarios
 import br.paulo.tvlauncher.family.Mural

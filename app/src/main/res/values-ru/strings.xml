@@ -512,6 +512,7 @@
     <string name="rede_sub_smb">Папка Windows, Mac или NAS</string>
     <string name="rede_sub_webdav">Nextcloud, ownCloud, NAS с WebDAV</string>
     <string name="rede_sub_link">адрес http, HLS (.m3u8) или список M3U</string>
+    <string name="rede_sub_link_play">адрес http или HLS (.m3u8)</string>
     <string name="rede_acao_smb">Общая папка</string>
     <string name="rede_acao_webdav">WebDAV или Nextcloud</string>
     <string name="rede_acao_link">Ссылка на видео или список</string>
@@ -551,8 +552,10 @@
     <string name="rede_dav_explica">Адрес папки (Nextcloud: cloud.example.com/remote.php/dav/files/ВАШ_ЛОГИН). Без http ТВ использует https. В Nextcloud лучше использовать пароль приложения.</string>
     <string name="rede_dav_endereco">Адрес WebDAV</string>
     <string name="rede_link_explica">Видео (mp4, mkv…), поток HLS (.m3u8) или список M3U с несколькими видео. Сохраняется здесь.</string>
+    <string name="rede_link_explica_play">Видео (mp4, mkv…) или поток HLS (.m3u8). Сохраняется здесь.</string>
     <string name="rede_link_endereco">https://…</string>
     <string name="rede_link_erro">Используйте адрес, начинающийся с http:// или https://.</string>
+    <string name="rede_link_lista_play">Эта ссылка — список видео. Эта версия воспроизводит одно видео по одной ссылке.</string>
     <string name="rede_plex_titulo">Вход в Plex</string>
     <string name="rede_plex_explica">На телефоне или компьютере откройте plex.tv/link и введите код ниже. Или наведите камеру телефона на QR-код.</string>
     <string name="rede_plex_pedindo">Запрос кода у Plex…</string>
@@ -757,6 +760,11 @@
     <string name="pm_quadros">Частота кадров фильма</string>
     <string name="pm_qualidade">Качество</string>
     <string name="pv_sem_titulo">Прогноз сейчас недоступен</string>
+    <string name="pv_sem_lugar_titulo">В каком городе находится телевизор?</string>
+    <string name="pv_sem_lugar">Чтобы показать прогноз, телевизору нужно знать свой город. Он используется только для погоды.</string>
+    <string name="pv_escolher_cidade">Выбрать город</string>
+    <string name="pv_cidade_dica">Название города</string>
+    <string name="pv_cidade_nao_achei">Город не найден. Попробуйте ближайший крупный город.</string>
     <string name="bu_voz_grupo">Сказать</string>
     <string name="bu_falar">Скажите, что ищете</string>
     <string name="bu_falar_det">Быстрее, чем печатать пультом</string>

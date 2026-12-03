@@ -19,9 +19,20 @@ class CastPlanTest {
     @Test fun tipoPelaExtensaoESemExtensaoPeloAoVivo() {
         assertEquals("application/x-mpegURL", ok(CastPlan.of("https://a.com/c.m3u8", live = true)).contentType)
         assertEquals("video/mp4", ok(CastPlan.of("https://a.com/f.mp4", live = false)).contentType)
-        assertEquals("video/mp2t", ok(CastPlan.of("https://a.com/u/p/9", live = true)).contentType)
+        assertEquals(CastCompat.Verdict.Container, why(CastPlan.of("https://a.com/u/p/9", live = true)))
         assertEquals("video/mp4", ok(CastPlan.of("https://a.com/u/p/9", live = false)).contentType)
         assertTrue(ok(CastPlan.of("https://a.com/c.m3u8", live = true)).live)
+    }
+
+    @Test fun xtreamAoVivoEmTsViraHls() {
+        val j = ok(CastPlan.of("http://h.com:80/live/us/pw/123.ts?x=1", live = true))
+        assertEquals("http://h.com:80/live/us/pw/123.m3u8?x=1", j.url)
+        assertEquals("application/x-mpegURL", j.contentType)
+    }
+
+    @Test fun tsSoltoForaDoPadraoXtreamEBloqueado() {
+        assertEquals(CastCompat.Verdict.Container, why(CastPlan.of("https://a.com/canal.ts", live = true)))
+        assertEquals(CastCompat.Verdict.Container, why(CastPlan.of("https://a.com/video.m2ts", live = false)))
     }
 
     @Test fun trazTituloImagemEPosicao() {

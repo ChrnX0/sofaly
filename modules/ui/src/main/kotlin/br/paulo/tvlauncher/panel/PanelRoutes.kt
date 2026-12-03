@@ -4,8 +4,8 @@ import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 import br.paulo.tvlauncher.DeviceName
 import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.ConectarClaudeActivity
-import br.paulo.tvlauncher.CuidarDeLongeTv
-import br.paulo.tvlauncher.PainelApps
+import br.paulo.tvlauncher.family.CuidarDeLongeTv
+import br.paulo.tvlauncher.panel.PainelApps
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.backup.BackupAutomatico
@@ -228,6 +228,9 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
         PainelStorage.rotear(app, req.metodo, req.caminho.removePrefix("/api/storage"),
             if (req.metodo == "POST") corpoJson(req) else null, sessoes.elevada(token), ip)
             ?.let { return json(it.first, it.second) }
+    }
+    if (req.caminho.startsWith("/api/cast/")) {   // 03/12/2026: PanelCast.kt (transmitir foto/vídeo do descanso para outra TV)
+        PanelCast.rotear(app, req.metodo, req.caminho.removePrefix("/api/cast/"), req.consulta, ip)?.let { return json(it.first, it.second) }
     }
     if (req.caminho.startsWith("/api/extras/")) {   // ideias de 10/11/2026: PainelExtras.kt
         if (req.caminho == "/api/extras/video" && req.metodo == "GET")

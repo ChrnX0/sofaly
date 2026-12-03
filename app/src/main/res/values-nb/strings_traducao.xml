@@ -283,6 +283,7 @@
     <string name="at_timer">Tidtaker</string>
     <string name="at_despertador">Alarm</string>
     <string name="vod_vazio_texto">Filmer og serier kommer fra TV-listen din. Legg til en i Innstillinger, Konto.</string>
+    <string name="vod_vazio_texto_play">Det er ingenting å vise her i denne versjonen.</string>
     <string name="vod_adicionar_lista">Legg til en liste</string>
     <string name="uso_recomendado">Anbefalt</string>
     <string name="aut_nenhuma_acao">ingen handling</string>

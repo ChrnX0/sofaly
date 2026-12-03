@@ -2368,6 +2368,14 @@ traduzirPainelCom({T:{
 "Nenhum vídeo ainda.":"Chưa có video nào.",
 "esse vídeo não existe":"video đó không tồn tại",
 "Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"Trên TV, “Khi TV đứng yên ở màn hình chính” đang là “Màn hình chính tối dần”, chế độ này không hiện ảnh hay video. Để xem chúng, hãy chuyển sang “Trình bảo vệ màn hình” trong Cài đặt › Màn hình và nguồn.",
+"transmitir":"truyền",
+"parar transmissão":"dừng truyền",
+"Procurando TVs…":"Đang tìm TV…",
+"Nenhuma TV encontrada.":"Không tìm thấy TV.",
+"Escolha a TV.":"Chọn TV.",
+"Transmissão parada.":"Đã dừng truyền.",
+"Transmitir para outra TV":"Truyền sang TV khác",
+"nada está tocando para transmitir":"không có gì đang phát để truyền",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Gỡ cài đặt $1 ứng dụng?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Ẩn $1 ứng dụng?"],
@@ -2618,4 +2626,5 @@ traduzirPainelCom({T:{
 ["^(.+) aberto na TV\\.$","Đã mở $1 trên TV."],
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","Đã cài $1 $2."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 sẽ chạy với quyền của launcher và đọc dữ liệu của nó."],
+["^Enviando\\ para\\ (.+?)…$","Đang gửi tới $1…"],
 ]});

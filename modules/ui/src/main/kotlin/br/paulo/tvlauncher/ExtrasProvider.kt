@@ -8,6 +8,8 @@ import android.os.Binder
 import android.os.Bundle
 import android.util.Log
 import br.paulo.tvlauncher.family.CuidarDeLonge
+import br.paulo.tvlauncher.family.CuidarDeLongeTv
+import br.paulo.tvlauncher.home.ExtrasPlugin
 
 /** A porta do plugin Extras no launcher. Exportado, mas só responde ao [ExtrasPlugin.PACOTE] autorizado pelo dono. */
 class ExtrasProvider : ContentProvider() {

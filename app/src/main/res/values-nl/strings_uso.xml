@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Como esta TV vai ser usada (degrau 2, 16/11/2026): UsoTv, BoasVindasActivity, Configurações > Sistema. -->
 <resources>
-    <string name="uso_titulo">Hoe deze tv wordt gebruikt</string>
+    <string name="uso_titulo">Instellingenmenu</string>
     <string name="uso_det">Essentieel verbergt Huis en automatiseringen, Toegang op afstand en Geavanceerd. Er wordt niets uitgezet.</string>
     <string name="uso_simples">Essentieel</string>
     <string name="uso_completo">Compleet</string>
@@ -11,7 +11,7 @@
     <string name="uso_completo_det">Alles: bediening vanaf de telefoon, apparaten in huis, netwerkstation en geavanceerde opties.</string>
     <string name="uso_cuidar_longe">Op afstand zorgen</string>
     <string name="uso_cuidar_longe_det">Uit tot de bewoner op de tv akkoord gaat.</string>
-    <string name="uso_cartoes">Grote kaarten op het startscherm</string>
-    <string name="uso_cartoes_det">Een paar grote apps, namen die hardop worden voorgelezen en een knop \"Hulp vragen\". Uitzetten vraagt om de pincode.</string>
+    <string name="uso_cartoes">Grote kaarten in plaats van het startscherm</string>
+    <string name="uso_cartoes_det">Een paar grote apps, namen die hardop worden voorgelezen en een knop \"Hulp vragen\" (zodra een telefoon van het gezin is ingesteld). Uitzetten vraagt om de pincode.</string>
     <string name="uso_trocar_det">Nu: %1$s.</string>
 </resources>

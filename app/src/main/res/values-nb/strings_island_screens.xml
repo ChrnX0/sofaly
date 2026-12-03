@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="isl_tocando_telas">Spilles nå på andre skjermer</string>
-    <string name="isl_tocando_telas_det">Viser sangen eller radioen som spilles, med liten tekst under klokkepillen på listeskjermer. Vises bare mens noe spilles, og aldri over innholdet.</string>
+    <string name="isl_tocando_telas_det">Viser sangen eller radioen som spilles, med liten tekst under klokkeøya på listeskjermer. Vises bare mens noe spilles, og aldri over innholdet.</string>
 </resources>

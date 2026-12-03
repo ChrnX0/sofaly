@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
+<resources>
+    <string name="acc_aviso_titulo">Použít službu usnadnění Androidu?</string>
+    <string name="acc_aviso_texto">Sofaly žádá službu usnadnění o dvě věci: vidět stisky tlačítek dálkového ovladače, aby HOME a dlouhé stisky otevíraly Sofaly místo launcheru Google, a všimnout si, která aplikace nebo obrazovka se otevřela (jen název). Pokud o to požádáte z domácího webového panelu, může také vyfotit obrazovku televize a ukázat ji na telefonu. Nečte text jiných aplikací a vaše stisky neukládá ani neposílá. Můžete ji kdykoli vypnout v nastavení usnadnění.</string>
+    <string name="acc_aviso_sim">Souhlasím</string>
+    <string name="acc_aviso_nao">Teď ne</string>
+</resources>

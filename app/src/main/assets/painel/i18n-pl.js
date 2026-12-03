@@ -2368,6 +2368,14 @@ traduzirPainelCom({T:{
 "Nenhum vídeo ainda.":"Brak filmów.",
 "esse vídeo não existe":"ten film nie istnieje",
 "Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"Na telewizorze „Gdy telewizor stoi na ekranie głównym” ma ustawione „Ekran główny ciemnieje”, a ten tryb nie pokazuje zdjęć ani filmów. Aby je zobaczyć, zmień na „Wygaszacz ekranu” w Ustawienia › Ekran i zasilanie.",
+"transmitir":"prześlij",
+"parar transmissão":"zatrzymaj przesyłanie",
+"Procurando TVs…":"Szukanie telewizorów…",
+"Nenhuma TV encontrada.":"Nie znaleziono telewizora.",
+"Escolha a TV.":"Wybierz telewizor.",
+"Transmissão parada.":"Przesyłanie zatrzymane.",
+"Transmitir para outra TV":"Prześlij na inny telewizor",
+"nada está tocando para transmitir":"nic nie jest odtwarzane, więc nie ma czego przesłać",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Odinstaluj aplikacje ($1)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Ukryj aplikacje ($1)?"],
@@ -2618,4 +2626,5 @@ traduzirPainelCom({T:{
 ["^(.+) aberto na TV\\.$","Otwarto $1 na telewizorze."],
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","Zainstalowano $1 $2."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 będzie działać jako launcher i czytać jego dane."],
+["^Enviando\\ para\\ (.+?)…$","Wysyłanie do $1…"],
 ]});

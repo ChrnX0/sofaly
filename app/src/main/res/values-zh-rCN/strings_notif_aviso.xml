@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de ligar o ouvinte de notificações (Play): NotificacaoAvisoActivity. -->
+<resources>
+    <string name="notif_aviso_titulo">允许 Sofaly 读取通知吗？</string>
+    <string name="notif_aviso_texto">Sofaly 可以读取你应用的通知（应用、标题和内容），在屏保和快捷面板中显示，并查看其他应用正在播放的内容（标题和艺术家），用于“正在播放”。这些内容只保留在电视的内存中：Sofaly 不会保存，也不会发送到任何地方。你可以随时在 Android 设置的“通知使用权”中关闭。</string>
+    <string name="notif_aviso_sim">我同意</string>
+    <string name="notif_aviso_nao">暂不</string>
+</resources>

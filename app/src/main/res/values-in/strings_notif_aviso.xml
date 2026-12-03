@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de ligar o ouvinte de notificações (Play): NotificacaoAvisoActivity. -->
+<resources>
+    <string name="notif_aviso_titulo">Izinkan Sofaly membaca notifikasi?</string>
+    <string name="notif_aviso_texto">Sofaly dapat membaca notifikasi aplikasi Anda (aplikasi, judul, dan teks) untuk menampilkannya di screensaver dan panel cepat, serta melihat apa yang diputar aplikasi lain (judul dan artis) untuk \"Sedang diputar\". Notifikasi hanya tersimpan di memori TV: Sofaly tidak menyimpannya dan tidak mengirimkannya ke mana pun. Anda dapat mematikannya kapan saja di Akses notifikasi pada pengaturan Android.</string>
+    <string name="notif_aviso_sim">Saya setuju</string>
+    <string name="notif_aviso_nao">Nanti saja</string>
+</resources>

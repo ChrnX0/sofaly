@@ -512,6 +512,7 @@
     <string name="rede_sub_smb">Windows、Mac 或 NAS 文件夹</string>
     <string name="rede_sub_webdav">Nextcloud、ownCloud、支持 WebDAV 的 NAS</string>
     <string name="rede_sub_link">http 地址、HLS（.m3u8）或 M3U 列表</string>
+    <string name="rede_sub_link_play">http 地址或 HLS（.m3u8）</string>
     <string name="rede_acao_smb">共享文件夹</string>
     <string name="rede_acao_webdav">WebDAV 或 Nextcloud</string>
     <string name="rede_acao_link">视频链接或列表</string>
@@ -551,8 +552,10 @@
     <string name="rede_dav_explica">文件夹地址（Nextcloud：cloud.example.com/remote.php/dav/files/你的用户名）。如果没有 http，电视将使用 https。在 Nextcloud 上建议使用应用密码。</string>
     <string name="rede_dav_endereco">WebDAV 地址</string>
     <string name="rede_link_explica">一个视频（mp4、mkv…）、一个 HLS 流（.m3u8）或包含多个视频的 M3U 列表。它会保存在这里。</string>
+    <string name="rede_link_explica_play">一个视频（mp4、mkv…）或一个 HLS 流（.m3u8）。它会保存在这里。</string>
     <string name="rede_link_endereco">https://…</string>
     <string name="rede_link_erro">请使用以 http:// 或 https:// 开头的地址。</string>
+    <string name="rede_link_lista_play">此链接是一个视频列表。此版本每个链接只播放一个视频。</string>
     <string name="rede_plex_titulo">登录 Plex</string>
     <string name="rede_plex_explica">在手机或电脑上打开 plex.tv/link 并输入下方代码。或者用手机摄像头扫描二维码。</string>
     <string name="rede_plex_pedindo">正在向 Plex 请求代码…</string>
@@ -748,6 +751,11 @@
     <string name="pm_quadros">跟随影片帧率</string>
     <string name="pm_qualidade">画质</string>
     <string name="pv_sem_titulo">暂时没有天气预报</string>
+    <string name="pv_sem_lugar_titulo">电视在哪个城市？</string>
+    <string name="pv_sem_lugar">要显示天气预报，电视需要知道所在城市。仅用于天气。</string>
+    <string name="pv_escolher_cidade">选择城市</string>
+    <string name="pv_cidade_dica">城市名称</string>
+    <string name="pv_cidade_nao_achei">找不到该城市。请试试附近较大的城市。</string>
     <string name="bu_voz_grupo">说话</string>
     <string name="bu_falar">说出你要找的内容</string>
     <string name="bu_falar_det">比用遥控器打字更快</string>

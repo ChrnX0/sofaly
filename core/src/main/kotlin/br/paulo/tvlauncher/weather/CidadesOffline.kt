@@ -1,6 +1,8 @@
 package br.paulo.tvlauncher.weather
 
 import android.content.Context
+import java.io.BufferedReader
+import java.io.FileNotFoundException
 import java.io.InputStream
 import java.text.Normalizer
 import java.util.Locale
@@ -23,19 +25,41 @@ object CidadesOffline {
 
     @Volatile private var cache: List<Cidade>? = null
 
-    /** A lista do APK (lida uma vez, ~37 mil linhas). Vazia no APK do site, que não traz o arquivo. Fora da thread da tela. */
+    /**
+     * O arquivo no APK. O AGP DESCOMPACTA o .gz dos assets ao juntá-los e tira a extensão (mergeReleaseAssets/cidades.tsv,
+     * 2,5 MB; conferido no APK da Play 484649, 03/12/2026): o "cidades.tsv.gz" nunca existiu no APK, a lista vinha vazia
+     * e a Play ficava "sem localização" com o fuso certo; a busca por nome e o CEP também falhavam. Lê o texto puro e, se
+     * um dia o .gz voltar a chegar inteiro, ele.
+     */
+    private fun abrir(ctx: Context): BufferedReader =
+        try { ctx.assets.open(ARQUIVO).bufferedReader(Charsets.UTF_8) }
+        catch (e: FileNotFoundException) { GZIPInputStream(ctx.assets.open("$ARQUIVO.gz")).bufferedReader(Charsets.UTF_8) }
+
+    const val ARQUIVO = "cidades.tsv"
+
+    /** A lista do APK (lida uma vez, ~37 mil linhas). Fora da thread da tela. */
     fun lista(ctx: Context): List<Cidade> = cache ?: synchronized(this) {
-        cache ?: (try { ctx.assets.open("cidades.tsv.gz").use { ler(it) } } catch (e: Exception) { emptyList() }).also { cache = it }
+        cache ?: (try { abrir(ctx).use { linhas(it) } } catch (e: Exception) {
+            android.util.Log.w("TvLauncher.Local", "lista de cidades ilegível: ${e.javaClass.simpleName}")
+            emptyList()
+        }).also { cache = it }
     }
 
-    fun ler(entrada: InputStream): List<Cidade> = GZIPInputStream(entrada).bufferedReader(Charsets.UTF_8).useLines { linhas ->
-        linhas.mapNotNull { l ->
-            val f = l.split('\t')
-            if (f.size < 8) return@mapNotNull null
-            Cidade(f[0], f[1].split(';').filter { it.isNotBlank() }, f[2], f[3],
-                f[4].toDoubleOrNull() ?: return@mapNotNull null, f[5].toDoubleOrNull() ?: return@mapNotNull null,
-                f[6].toLongOrNull() ?: 0, f[7])
-        }.toList()
+    /** GZIP (o arquivo do repositório) ou texto puro (o que o APK traz): decide pelos 2 bytes mágicos 1f 8b (vindo do #1189). */
+    fun texto(entrada: InputStream): BufferedReader {
+        val b = java.io.BufferedInputStream(entrada)
+        b.mark(2)
+        val gz = b.read() == 0x1f && b.read() == 0x8b
+        b.reset()
+        return (if (gz) GZIPInputStream(b) else b).bufferedReader(Charsets.UTF_8)
+    }
+
+    /** O arquivo, comprimido ou não ([texto]). */
+    fun ler(entrada: InputStream): List<Cidade> = linhas(texto(entrada))
+
+    /** As linhas em texto (TSV), como saem do APK. */
+    fun linhas(leitor: BufferedReader): List<Cidade> = leitor.useLines { linhas ->
+        linhas.mapNotNull { linha(it) }.toList()
     }
 
     /** "São Paulo" -> "sao paulo": sem acento, minúsculo, só letras, números e espaço (o teclado da TV erra acento). */
@@ -78,13 +102,16 @@ object CidadesOffline {
     fun doFusoSemGuardar(ctx: Context, fuso: String): Cidade? {
         cache?.let { return doFuso(it, fuso) }
         return try {
-            ctx.assets.open("cidades.tsv.gz").use { entrada -> doFusoEm(entrada, fuso) }
+            abrir(ctx).use { doFusoNasLinhas(it, fuso) }
         } catch (e: Exception) { null }
     }
 
-    /** Puro (CidadesOfflineTest): a primeira linha válida do fuso, parando de ler ali. */
-    fun doFusoEm(entrada: InputStream, fuso: String): Cidade? =
-        GZIPInputStream(entrada).bufferedReader(Charsets.UTF_8).useLines { linhas ->
+    /** Puro (CidadesOfflineTest): a primeira linha válida do fuso, comprimido ou não ([texto]), parando de ler ali. */
+    fun doFusoEm(entrada: InputStream, fuso: String): Cidade? = doFusoNasLinhas(texto(entrada), fuso)
+
+    /** O mesmo em texto (TSV), como sai do APK. */
+    fun doFusoNasLinhas(leitor: BufferedReader, fuso: String): Cidade? =
+        leitor.useLines { linhas ->
             linhas.mapNotNull { l ->
                 val f = l.split('\t')
                 if (f.size < 8 || f[7] != fuso) return@mapNotNull null
@@ -93,6 +120,62 @@ object CidadesOffline {
                     f[6].toLongOrNull() ?: 0, f[7])
             }.firstOrNull()
         }
+
+    /**
+     * A cidade do ponto (caça 03/12/2026: a previsão não dizia de onde era quando o lugar vinha do Wi-Fi do Android).
+     * Não é a mais perto pura: o GeoNames traz bairros ("Sé", "Yoyogi") a 300 m do centro da cidade. Vale a menor
+     * distância dividida pela raiz da população, com piso de 2 km (o build da Play arredonda o ponto a ~1 km): no centro
+     * de São Paulo dá São Paulo, em Niterói ou Guarulhos dá a própria cidade. Nada a mais de [maxKm]: null.
+     */
+    fun maisPerto(cidades: Sequence<Cidade>, lat: Double, lon: Double, maxKm: Double = 50.0): Cidade? {
+        val janela = maxKm / 111.0   // graus de latitude: descarta de cara o que está longe
+        var melhor: Cidade? = null; var nota = Double.MAX_VALUE
+        for (c in cidades) {
+            if (Math.abs(c.lat - lat) > janela) continue
+            val d = km(lat, lon, c.lat, c.lon)
+            if (d > maxKm) continue
+            val n = Math.max(d, 2.0) / Math.sqrt(Math.max(c.populacao, 1L).toDouble())
+            if (n < nota) { nota = n; melhor = c }
+        }
+        return melhor
+    }
+
+    fun maisPerto(lista: List<Cidade>, lat: Double, lon: Double, maxKm: Double = 50.0): Cidade? = maisPerto(lista.asSequence(), lat, lon, maxKm)
+
+    /** O mesmo lendo o arquivo sem guardar a lista (como [doFusoSemGuardar]): a tela da previsão não prende ~37 mil cidades. */
+    fun maisPertoEm(entrada: InputStream, lat: Double, lon: Double, maxKm: Double = 50.0): Cidade? =
+        maisPertoNasLinhas(texto(entrada), lat, lon, maxKm)
+
+    /** O mesmo em texto (TSV), como sai do APK ([abrir]). */
+    fun maisPertoNasLinhas(leitor: BufferedReader, lat: Double, lon: Double, maxKm: Double = 50.0): Cidade? =
+        leitor.useLines { linhas -> maisPerto(linhas.mapNotNull { linha(it) }, lat, lon, maxKm) }
+
+    @Volatile private var ultimoPerto: Triple<Double, Double, Cidade?>? = null
+
+    /** [maisPerto] na TV: usa a lista se já está carregada, senão lê o arquivo; lembra o último ponto. Fora da thread da tela. */
+    fun maisPertoSemGuardar(ctx: Context, lat: Double, lon: Double): Cidade? {
+        ultimoPerto?.let { (la, lo, c) -> if (la == lat && lo == lon) return c }
+        val lista = cache
+        val c = if (lista != null) maisPerto(lista, lat, lon) else try {
+            maisPertoNasLinhas(abrir(ctx), lat, lon)
+        } catch (e: Exception) { null }
+        ultimoPerto = Triple(lat, lon, c)
+        return c
+    }
+
+    /** Distância aproximada em km (Localizacao.km usa esta; boa para dezenas de km). */
+    fun km(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
+        val x = Math.toRadians(lon2 - lon1) * Math.cos(Math.toRadians((lat1 + lat2) / 2))
+        val y = Math.toRadians(lat2 - lat1)
+        return Math.sqrt(x * x + y * y) * 6371.0
+    }
+
+    private fun linha(l: String): Cidade? {
+        val f = l.split('\t')
+        if (f.size < 8) return null
+        return Cidade(f[0], f[1].split(';').filter { it.isNotBlank() }, f[2], f[3],
+            f[4].toDoubleOrNull() ?: return null, f[5].toDoubleOrNull() ?: return null, f[6].toLongOrNull() ?: 0, f[7])
+    }
 
     /** "Campinas, São Paulo, Brasil" no idioma da TV (o mesmo jeito da busca antiga). */
     fun rotulo(c: Cidade, idioma: Locale = Locale.getDefault()): String =

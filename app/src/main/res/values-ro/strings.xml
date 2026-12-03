@@ -582,6 +582,7 @@
     <string name="rede_sub_smb">Folder Windows, Mac sau NAS</string>
     <string name="rede_sub_webdav">Nextcloud, ownCloud, NAS cu WebDAV</string>
     <string name="rede_sub_link">adresă http, HLS (.m3u8) sau listă M3U</string>
+    <string name="rede_sub_link_play">adresă http sau HLS (.m3u8)</string>
     <string name="rede_acao_smb">Folder partajat</string>
     <string name="rede_acao_webdav">WebDAV sau Nextcloud</string>
     <string name="rede_acao_link">Link video sau listă</string>
@@ -626,8 +627,10 @@
     <string name="rede_dav_explica">Adresa folderului (Nextcloud: cloud.example.com/remote.php/dav/files/UTILIZATORUL_DVS). Fără http, TV-ul folosește https. Pe Nextcloud, preferați o parolă de aplicație.</string>
     <string name="rede_dav_endereco">Adresă WebDAV</string>
     <string name="rede_link_explica">Un videoclip (mp4, mkv…), un flux HLS (.m3u8) sau o listă M3U cu mai multe videoclipuri. Rămâne salvat aici.</string>
+    <string name="rede_link_explica_play">Un videoclip (mp4, mkv…) sau un flux HLS (.m3u8). Rămâne salvat aici.</string>
     <string name="rede_link_endereco">https://…</string>
     <string name="rede_link_erro">Folosiți o adresă care începe cu http:// sau https://.</string>
+    <string name="rede_link_lista_play">Acest link este o listă de videoclipuri. Această versiune redă un videoclip pentru fiecare link.</string>
     <string name="rede_plex_titulo">Conectare la Plex</string>
     <string name="rede_plex_explica">Pe telefon sau computer, deschideți plex.tv/link și introduceți codul de mai jos. Sau îndreptați camera telefonului spre codul QR.</string>
     <string name="rede_plex_pedindo">Se cere un cod de la Plex…</string>
@@ -793,6 +796,11 @@
     <string name="pm_quadros">Potrivește rata de cadre a filmului</string>
     <string name="pm_qualidade">Calitate</string>
     <string name="pv_sem_titulo">Nicio prognoză acum</string>
+    <string name="pv_sem_lugar_titulo">În ce oraș este televizorul?</string>
+    <string name="pv_sem_lugar">Pentru a afișa prognoza, televizorul trebuie să-și știe orașul. Este folosit doar pentru vreme.</string>
+    <string name="pv_escolher_cidade">Alege orașul</string>
+    <string name="pv_cidade_dica">Numele orașului</string>
+    <string name="pv_cidade_nao_achei">Orașul nu a fost găsit. Încearcă un oraș mai mare din apropiere.</string>
     <string name="bu_voz_grupo">Vorbiți</string>
     <string name="bu_falar">Spuneți ce căutați</string>
     <string name="bu_falar_det">Mai rapid decât să tastați cu telecomanda</string>

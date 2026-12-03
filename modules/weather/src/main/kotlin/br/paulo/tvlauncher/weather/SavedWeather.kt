@@ -17,7 +17,7 @@ object SavedWeather {
             .putInt("codigo", r.codigo).putBoolean("eDia", r.eDia)
             .putInt("umidade", r.umidade ?: -1).putInt("chuva", r.chuvaHoje)
             .putInt("max", r.max).putInt("min", r.min)   // máxima e mínima de hoje: a barra do protetor mostra
-            .apply { r.amanha?.let { (aMax, aMin, aCod, aChuva) ->   // previsão de amanhã: a barra do protetor
+            .apply { r.amanha?.let { (aMax, aMin, aCod, aChuva) ->   // previsão de amanhã: a ilha à noite (TomorrowLine)
                 putInt("amanha_max", aMax).putInt("amanha_min", aMin).putInt("amanha_codigo", aCod).putInt("amanha_chuva", aChuva) } }
             .putFloat("lat", r.ponto.lat.toFloat()).putFloat("lon", r.ponto.lon.toFloat())
             .putString("linha", r.linha)
@@ -63,6 +63,17 @@ object SavedWeather {
         if (!c.contains("em")) return null
         return Now(c.getLong("em", 0), if (c.contains("temp")) c.getInt("temp", 0) else null, c.getBoolean("chovendo", false),
             c.getBoolean("chuva_agora", false), c.getInt("codigo", -1), c.getBoolean("eDia", true), c.getInt("umidade", -1), c.getInt("chuva", 0))
+    }
+
+    /** A previsão de amanhã gravada com a medida de agora ([em] = a mesma hora); [codigo] cru (WMO). */
+    class Tomorrow(val max: Int, val min: Int, val codigo: Int, val chuva: Int, val em: Long)
+
+    /** null = a fonte não deu o 2º dia ou a HOME nunca buscou. Quem lê: [TomorrowLine] (a ilha à noite). */
+    fun tomorrow(ctx: Context): Tomorrow? {
+        val c = prefs(ctx)
+        if (!c.contains("amanha_max") || !c.contains("em")) return null
+        return Tomorrow(c.getInt("amanha_max", 0), c.getInt("amanha_min", 0), c.getInt("amanha_codigo", -1),
+            c.getInt("amanha_chuva", 0), c.getLong("em", 0))
     }
 
     /** Dia ou noite recalculado com o relógio (a HOME grava; o protetor e a previsão leem). */

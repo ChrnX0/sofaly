@@ -512,6 +512,7 @@
     <string name="rede_sub_smb">Pasta do Windows, do Mac ou de um NAS</string>
     <string name="rede_sub_webdav">Nextcloud, ownCloud, NAS com WebDAV</string>
     <string name="rede_sub_link">Endereço http, HLS (.m3u8) ou lista M3U</string>
+    <string name="rede_sub_link_play">Endereço http ou HLS (.m3u8)</string>
     <string name="rede_acao_smb">Pasta compartilhada</string>
     <string name="rede_acao_webdav">WebDAV ou Nextcloud</string>
     <string name="rede_acao_link">Link de vídeo ou lista</string>
@@ -551,8 +552,10 @@
     <string name="rede_dav_explica">Endereço da pasta (Nextcloud: nuvem.exemplo.com/remote.php/dav/files/SEU_USUÁRIO). Sem http, a TV usa https. No Nextcloud, prefira uma senha de app.</string>
     <string name="rede_dav_endereco">Endereço WebDAV</string>
     <string name="rede_link_explica">Um vídeo (mp4, mkv…), uma transmissão HLS (.m3u8) ou uma lista M3U com vários vídeos. Fica guardado aqui.</string>
+    <string name="rede_link_explica_play">Um vídeo (mp4, mkv…) ou uma transmissão HLS (.m3u8). Fica guardado aqui.</string>
     <string name="rede_link_endereco">https://…</string>
     <string name="rede_link_erro">Use um endereço que comece com http:// ou https://.</string>
+    <string name="rede_link_lista_play">Esta ligação é uma lista de vídeos. Esta versão reproduz um vídeo por ligação.</string>
     <string name="rede_plex_titulo">Entrar no Plex</string>
     <string name="rede_plex_explica">No telemóvel ou no computador, abra plex.tv/link e introduza o código abaixo. Ou aponte a câmara do telemóvel para o QR.</string>
     <string name="rede_plex_pedindo">A pedir um código ao Plex…</string>
@@ -754,6 +757,11 @@
     <string name="pm_quadros">Seguir a cadência do filme</string>
     <string name="pm_qualidade">Qualidade</string>
     <string name="pv_sem_titulo">Sem previsão agora</string>
+    <string name="pv_sem_lugar_titulo">Em que cidade está a TV?</string>
+    <string name="pv_sem_lugar">Para mostrar a previsão, a TV precisa de saber a cidade. Só é usada para o tempo.</string>
+    <string name="pv_escolher_cidade">Escolher a cidade</string>
+    <string name="pv_cidade_dica">Nome da cidade</string>
+    <string name="pv_cidade_nao_achei">Não encontrei essa cidade. Experimente uma cidade maior perto daí.</string>
     <string name="bu_voz_grupo">Falar</string>
     <string name="bu_falar">Fale o que você procura</string>
     <string name="bu_falar_det">Mais rápido do que escrever com o comando</string>

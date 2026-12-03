@@ -1,9 +1,9 @@
 package br.paulo.tvlauncher
 
-import br.paulo.tvlauncher.ManutencaoRegras.Decisao
-import br.paulo.tvlauncher.ManutencaoRegras.Passo
-import br.paulo.tvlauncher.ManutencaoRegras.Relatorio
-import br.paulo.tvlauncher.ManutencaoRegras.Resultado
+import br.paulo.tvlauncher.observer.ManutencaoRegras.Decisao
+import br.paulo.tvlauncher.observer.ManutencaoRegras.Passo
+import br.paulo.tvlauncher.observer.ManutencaoRegras.Relatorio
+import br.paulo.tvlauncher.observer.ManutencaoRegras.Resultado
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -11,6 +11,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.util.Calendar
 import java.util.TimeZone
+import br.paulo.tvlauncher.observer.ManutencaoRegras
 
 class ManutencaoNoturnaTest {
     private val hora = 3_600_000L

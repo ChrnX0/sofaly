@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Como esta TV vai ser usada (degrau 2, 16/11/2026): UsoTv, BoasVindasActivity, Configurações > Sistema. -->
 <resources>
-    <string name="uso_titulo">Wie dieser Fernseher genutzt wird</string>
+    <string name="uso_titulo">Einstellungsmenü</string>
     <string name="uso_det">Wesentlich blendet die technischen Reiter aus (Zuhause und Automationen, Fernzugriff, Erweitert). Nichts wird ausgeschaltet.</string>
     <string name="uso_simples">Wesentlich</string>
     <string name="uso_completo">Vollständig</string>
@@ -11,7 +11,7 @@
     <string name="uso_completo_det">Alles: Steuerung per Handy, Geräte im Haus, Netzlaufwerk und erweiterte Optionen.</string>
     <string name="uso_cuidar_longe">Aus der Ferne kümmern</string>
     <string name="uso_cuidar_longe_det">Aus, bis die Person, die dort wohnt, am Fernseher zustimmt.</string>
-    <string name="uso_cartoes">Große Karten auf dem Startbildschirm</string>
-    <string name="uso_cartoes_det">Wenige große Apps, Namen werden vorgelesen, Taste \"Hilfe holen\". Ausschalten verlangt die PIN.</string>
+    <string name="uso_cartoes">Große Karten statt des Startbildschirms</string>
+    <string name="uso_cartoes_det">Wenige große Apps, Namen werden vorgelesen und eine Taste „Um Hilfe bitten“ (sobald ein Familien-Handy eingerichtet ist). Ausschalten verlangt die PIN.</string>
     <string name="uso_trocar_det">Jetzt: %1$s.</string>
 </resources>

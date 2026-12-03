@@ -6,7 +6,7 @@ import android.os.PowerManager
 import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.ConfirmacoesTv
-import br.paulo.tvlauncher.CuidarDeLongeTv
+import br.paulo.tvlauncher.family.CuidarDeLongeTv
 import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.Agenda

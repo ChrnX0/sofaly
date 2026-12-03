@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Como esta TV vai ser usada (degrau 2, 16/11/2026): UsoTv, BoasVindasActivity, Configurações > Sistema. -->
 <resources>
-    <string name="uso_titulo">Hvordan denne TV-en brukes</string>
+    <string name="uso_titulo">Innstillingsmeny</string>
     <string name="uso_det">Basis skjuler Hjem og automatiseringer, Fjerntilgang og Avansert. Ingenting slås av.</string>
     <string name="uso_simples">Basis</string>
     <string name="uso_completo">Komplett</string>
@@ -11,7 +11,7 @@
     <string name="uso_completo_det">Alt: fjernstyring fra telefonen, hjemmets enheter, nettverksstasjon og avanserte alternativer.</string>
     <string name="uso_cuidar_longe">Omsorg på avstand</string>
     <string name="uso_cuidar_longe_det">Av til personen som bor der, sier ja på TV-en.</string>
-    <string name="uso_cartoes">Store kort på startskjermen</string>
-    <string name="uso_cartoes_det">Noen få store apper, navn lest høyt og en knapp \"Få hjelp\". Å slå det av ber om PIN-koden.</string>
+    <string name="uso_cartoes">Store kort i stedet for startskjermen</string>
+    <string name="uso_cartoes_det">Noen få store apper, navn lest høyt og en knapp \"Be om hjelp\" (når en telefon i familien er satt opp). Å slå det av ber om PIN-koden.</string>
     <string name="uso_trocar_det">Nå: %1$s.</string>
 </resources>

@@ -2368,6 +2368,14 @@ traduzirPainelCom({T:{
 "Nenhum vídeo ainda.":"Aucune vidéo pour l’instant.",
 "esse vídeo não existe":"cette vidéo n’existe pas",
 "Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"Sur la TV, « Quand la TV reste sur l’accueil » est réglé sur « L’accueil s’assombrit », qui n’affiche ni photos ni vidéos. Pour les voir, choisissez « Économiseur d’écran » dans Paramètres › Écran et alimentation.",
+"transmitir":"diffuser",
+"parar transmissão":"arrêter la diffusion",
+"Procurando TVs…":"Recherche de téléviseurs…",
+"Nenhuma TV encontrada.":"Aucune TV trouvée.",
+"Escolha a TV.":"Choisissez la TV.",
+"Transmissão parada.":"Diffusion arrêtée.",
+"Transmitir para outra TV":"Diffuser sur une autre TV",
+"nada está tocando para transmitir":"rien n'est en lecture à diffuser",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Désinstaller $1 app(s) ?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Masquer $1 app(s) ?"],
@@ -2618,4 +2626,5 @@ traduzirPainelCom({T:{
 ["^(.+) aberto na TV\\.$","$1 ouvert sur la TV."],
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","$1 $2 installé."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 s'exécutera comme le launcher et lira ses données."],
+["^Enviando\\ para\\ (.+?)…$","Envoi vers $1…"],
 ]});

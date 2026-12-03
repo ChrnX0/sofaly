@@ -35,6 +35,7 @@ import br.paulo.tvlauncher.settings.Fontes
 import br.paulo.tvlauncher.settings.Tema
 import br.paulo.tvlauncher.weather.RainChance
 import br.paulo.tvlauncher.weather.ArcoSol
+import br.paulo.tvlauncher.weather.CidadesOffline
 import br.paulo.tvlauncher.weather.BarraAqi
 import br.paulo.tvlauncher.weather.Forecast
 import br.paulo.tvlauncher.weather.ForecastData
@@ -57,8 +58,8 @@ import org.json.JSONObject
  * A previsão do tempo em tela cheia (abre com OK no bloco do clima, no topo da tela inicial). Voltar fecha.
  *
  * Três telas em carrossel (21/11/2026, pedido do Paulo): 1) agora, a frase do dia e três dicas (guarda-chuva, varal, hora
- * de sair; [DicasClima]); 2) hora a hora e os próximos dias; 3) detalhes, ar, sol e lua. Baixo passa para a próxima e da
- * última volta à primeira. Antes era uma coluna de cartões que rolava, como app de celular, ruim de ler do sofá.
+ * de sair; [DicasClima]); 2) hora a hora e os próximos dias; 3) detalhes, ar (quando a fonte manda), sol e lua. Baixo
+ * passa para a próxima e da última volta à primeira. Antes era uma coluna de cartões que rolava, como app de celular, ruim de ler do sofá.
  * Na faixa de horas, esquerda/direita andam hora a hora. Fonte: Open-Meteo (previsão) e a API de qualidade do ar
  * da própria Open-Meteo, no ponto da Localizacao. Tudo é desenhado em código (Views), sem XML.
  */
@@ -79,6 +80,10 @@ class PrevisaoActivity : Activity() {
         var dadosDeTeste: JSONObject?
             get() = Forecast.dadosDeTeste
             set(v) { Forecast.dadosDeTeste = v }
+
+        /** O nome do lugar da previsão: o que veio com o ponto (painel ou fuso) ou, sem ele, a cidade do ponto ([cidade]). */
+        fun rotuloDoLugar(nome: String?, cidade: () -> String?): String =
+            nome?.trim()?.takeIf { it.isNotEmpty() } ?: cidade()?.trim().orEmpty()
     }
 
     // Voz: o TextToSpeech do Android (motor do Google, já instalado na TV). Liga só quando a tela foi aberta para falar
@@ -164,7 +169,10 @@ class PrevisaoActivity : Activity() {
             Fundo.rodar {
                 val dados = try { carregar() } catch (e: Exception) { null }
                 dados?.usarTopo(tempTopo, umidadeTopo, codigoTopo)
-                runOnUiThread { if (!isFinishing && !isDestroyed) montar(dados, tempTopo, chovendo) }
+                // Sem nome (Wi-Fi do Android, IP), a cidade do ponto na lista offline: nada sai da TV e nada vai ao log.
+                val lugar = dados?.let { d -> rotuloDoLugar(d.ponto.nome) {
+                    try { CidadesOffline.maisPertoSemGuardar(this@PrevisaoActivity, d.ponto.lat, d.ponto.lon)?.nome } catch (e: Exception) { null } } }.orEmpty()
+                runOnUiThread { if (!isFinishing && !isDestroyed) montar(dados, tempTopo, chovendo, lugar) }
             }
         }
         buscar()
@@ -259,17 +267,52 @@ class PrevisaoActivity : Activity() {
         buscar()
     }
 
-    private fun montar(d: ForecastData?, tempTopo: Int?, chovendo: Boolean) {
+    /**
+     * Sem lugar: um campo só, nome da cidade ou CEP ([br.paulo.tvlauncher.weather.LocalClima.definirPorTexto], a lista de
+     * cidades do APK, sem rede para o nome). Gravou = busca de novo nesta tela; não achou = o mesmo campo com o aviso.
+     */
+    private fun pedirCidade(aviso: String? = null) {
+        val campo = android.widget.EditText(this).apply {
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_CAP_WORDS
+            isSingleLine = true; hint = getString(R.string.pv_cidade_dica)   // letra e cores: CaixaTv.estilizarCampos
+        }
+        val moldura = FrameLayout(this).apply { setPaddingRelative(dp(20), dp(8), dp(20), 0); addView(campo) }
+        val janela = CaixaTv(this).setTitle(getString(R.string.pv_escolher_cidade)).setMessage(aviso).setView(moldura)
+            .setPositiveButton(android.R.string.ok) { _, _ -> gravarCidade(campo.text.toString()) }
+            .setNegativeButton(android.R.string.cancel, null).create()
+        CampoTv.enterConfirma(campo, janela)
+        janela.setOnShowListener { campo.requestFocus() }
+        janela.show()
+    }
+
+    private fun gravarCidade(texto: String) {
+        if (texto.isBlank()) return
+        val app = applicationContext
+        Fundo.rodar("previsao-cidade") {
+            val r = runCatching { br.paulo.tvlauncher.weather.LocalClima.definirPorTexto(app, texto) }.getOrElse { Result.failure(it) }
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                if (r.isSuccess) recarregar() else pedirCidade(getString(R.string.pv_cidade_nao_achei))
+            }
+        }
+    }
+
+    private fun montar(d: ForecastData?, tempTopo: Int?, chovendo: Boolean, lugar: String) {
         palco.removeAllViews(); paginas.clear()
         if (d == null) {
             // Erro com saída (crítica de design 19/11/2026) e com o mascote no meio da tela (estudo global 20/11, ideia 6).
             // Busca de novo no lugar, sem recriar a tela (#1177: recriar contava como SCREEN_RECREATED e refazia a voz).
-            val tentar = Estilo.botao(this, getString(R.string.tentar_de_novo)).apply { setOnClickListener { recarregar() } }
-            palco.addView(Estilo.estadoVazio(this, null, getString(R.string.pv_sem_titulo), getString(R.string.pv_sem), tentar),
+            // Sem lugar (nenhuma fonte disse onde a TV está) não é falta de internet: antes dizia "Confira a internet" com a
+            // rede boa e não havia saída. Agora pede a cidade ali mesmo (Revisão na Sala, build da Play nova, 03/12/2026).
+            val semLugar = Forecast.semLugar
+            val texto = getString(if (semLugar) R.string.pv_sem_lugar else R.string.pv_sem)
+            val botao = if (semLugar) Estilo.botao(this, getString(R.string.pv_escolher_cidade)).apply { setOnClickListener { pedirCidade() } }
+                else Estilo.botao(this, getString(R.string.tentar_de_novo)).apply { setOnClickListener { recarregar() } }
+            palco.addView(Estilo.estadoVazio(this, null, getString(if (semLugar) R.string.pv_sem_lugar_titulo else R.string.pv_sem_titulo), texto, botao),
                 FrameLayout.LayoutParams(-1, -2, Gravity.CENTER_VERTICAL))
-            if (!tentar.requestFocus()) tentar.post { tentar.requestFocus() }   // na 1ª passada o botão pode ainda não estar medido
+            if (!botao.requestFocus()) botao.post { botao.requestFocus() }   // na 1ª passada o botão pode ainda não estar medido
             // Sem rede o "Bom dia" ficava mudo: a saudação e a agenda não dependem da previsão, então fala o que tem.
-            if (voz != null) falar(FalaBoletim.frase(bomDia, saudacao(), null, agendaHoje, getString(R.string.pv_sem)))
+            if (voz != null) falar(FalaBoletim.frase(bomDia, saudacao(), null, agendaHoje, texto))
             return
         }
         val agoraMin = minutos(d.agoraTexto)
@@ -296,8 +339,8 @@ class PrevisaoActivity : Activity() {
         // Chuva provável agora troca o ícone de agora (Paulo, 25/11/2026, A+C): o ícone e a frase dizem a mesma coisa.
         val iconeAgora = IconesClima.comFaseDaLua(IconesClima.chave(d.codigo, d.eDia, chovendo || frase.tipo == DicasClima.TipoFrase.CHUVA_AGORA), d.ponto.lat)
         val p1 = pagina(28)
-        // O lugar escolhido no painel (LocalClima.kt), para não haver dúvida de onde é a previsão. Na linha do relógio.
-        p1.addView(Estilo.texto(this, Estilo.Papel.CORPO, d.ponto.nome ?: "").apply {
+        // De onde é a previsão, para não haver dúvida: o lugar do painel (LocalClima.kt) ou a cidade do ponto. Na linha do relógio.
+        p1.addView(Estilo.texto(this, Estilo.Papel.CORPO, lugar).apply {
             setTextColor(textoSuave); gravity = Gravity.CENTER_VERTICAL; maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END
             maxWidth = dp(480)   // o relógio ocupa o canto direito desta linha
         }, LinearLayout.LayoutParams(-2, dp(48)))
@@ -340,8 +383,19 @@ class PrevisaoActivity : Activity() {
         val larguraHora = if (modoChance == RainChance.Modo.NUMERO) 78 else if (modoChance == RainChance.Modo.PALAVRA) 90 else 126
         val horas = cartao(getString(R.string.pv_24h), focavel = false)
         val faixa = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        val entradaData = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+        val nomeDia = SimpleDateFormat("EEE", Locale.getDefault())
+        fun nomeDoDia(data: String) = nomeDia.format(entradaData.parse(data)!!).trimEnd('.').replaceFirstChar { it.uppercase() }
         for (i in i0 until fim) {
-            val hora = if (i == i0) getString(R.string.pv_agora) else getString(R.string.cl_hora, d.hTempo[i].substring(11, 13).toInt())
+            val h = d.hTempo[i].substring(11, 13).toInt()
+            // A virada do dia fica escrita na própria hora ("Qui 0h", caça 03/12/2026): às 14h a faixa cabia até 23h na TV
+            // e parecia acabar ali, sem nada dizendo que as horas seguiam pelo dia seguinte.
+            val virada = i != i0 && h == 0
+            val hora = when {
+                i == i0 -> getString(R.string.pv_agora)
+                virada -> nomeDoDia(d.hTempo[i].substring(0, 10)) + " " + getString(R.string.cl_hora, h)
+                else -> getString(R.string.cl_hora, h)
+            }
             val tempH = if (i == i0) tempAgora else Math.round(d.hTemp[i]).toInt()
             val item = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
@@ -354,7 +408,8 @@ class PrevisaoActivity : Activity() {
             }
             // Sem a altura de linha da fonte de reserva CJK (caça 02/12/2026: em japonês "12時"/"今日" alongavam as linhas e
             // a chance de chuva dos dias ficava espremida no pé do cartão); o desenho do kanji cabe na linha do Roboto.
-            val rotuloHora = texto(18f, textoSuave).apply { text = hora; gravity = Gravity.CENTER; maxLines = 1; isFallbackLineSpacing = false }
+            val rotuloHora = texto(18f, if (virada) Estilo.TEXTO else textoSuave, if (virada) fonteMedia else null).apply {
+                text = hora; gravity = Gravity.CENTER; maxLines = 1; isFallbackLineSpacing = false }
             item.addView(rotuloHora)
             item.addView(IconesClima.imagem(this, if (i == i0) iconeAgora else IconesClima.chave(d.hCodigo[i], eDiaNaHora(i), false)),
                 LinearLayout.LayoutParams(dp(40), dp(40)).apply { topMargin = dp(2); bottomMargin = dp(2) })
@@ -365,18 +420,18 @@ class PrevisaoActivity : Activity() {
             val larguraRotulo = Math.ceil(rotuloHora.paint.measureText(hora).toDouble()).toInt() + dp(8) + dp(2)
             faixa.addView(item, LinearLayout.LayoutParams(maxOf(dp(larguraHora), larguraRotulo), ViewGroup.LayoutParams.WRAP_CONTENT))
         }
-        horas.addView(android.widget.HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(faixa) })
+        // A borda que esmaece mostra que a faixa continua além da TV (as 24 horas não cabem numa tela só).
+        horas.addView(android.widget.HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false
+            isHorizontalFadingEdgeEnabled = true; setFadingEdgeLength(dp(56)); addView(faixa) })
         p2.addView(horas, LinearLayout.LayoutParams(-1, -2))
 
         val dias = cartao(getString(R.string.pv_7d))
         val linhaDias = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        val entradaData = SimpleDateFormat("yyyy-MM-dd", Locale.US)
-        val nomeDia = SimpleDateFormat("EEE", Locale.getDefault())
         val descricao = StringBuilder()
         val letraGrande = resources.configuration.fontScale > 1.1f
         for (i in d.dData.indices) {
             val nome = if (i == 0) getString(R.string.pv_hoje)
-                else nomeDia.format(entradaData.parse(d.dData[i])!!).trimEnd('.').replaceFirstChar { it.uppercase() }
+                else nomeDoDia(d.dData[i])
             val mx = if (i == 0) maxHoje else Math.round(d.dMax[i]).toInt()
             val mn = if (i == 0) minHoje else Math.round(d.dMin[i]).toInt()
             descricao.append("$nome $mx° $mn° ${RainChance.texto(this, d.dChuva[i], modoChance)}. ")
@@ -496,11 +551,14 @@ class PrevisaoActivity : Activity() {
         })
         // Sem índice do ar (MET Norway e WeatherAPI no Básico não mandam), o cartão some em vez de ficar "Sem dados agora"
         // ocupando um terço da linha (teste 100%, Sala, 23/11/2026; é o que o comentário do WeatherApiSource já prometia).
-        if (d.aqi != null) trio.addView(ar, LinearLayout.LayoutParams(0, -1, 1f).apply { marginEnd = dp(Grade.VAO / 2) })
-        trio.addView(sol, LinearLayout.LayoutParams(0, -1, 1.15f).apply { if (d.aqi != null) marginStart = dp(Grade.VAO / 2); marginEnd = dp(Grade.VAO / 2) })
-        if (Extras.ligado(this, Extras.Chave.CARTAO_LUA))   // chave CARTAO_LUA (HomeCards, 18/11/2026)
-            trio.addView(lua, LinearLayout.LayoutParams(0, -1, 1.15f).apply { marginStart = dp(Grade.VAO / 2) })
+        val comAr = aqi != null
+        val comLua = Extras.ligado(this, Extras.Chave.CARTAO_LUA)   // chave CARTAO_LUA (HomeCards, 18/11/2026)
+        if (comAr) trio.addView(ar, LinearLayout.LayoutParams(0, -1, 1f).apply { marginEnd = dp(Grade.VAO / 2) })
+        trio.addView(sol, LinearLayout.LayoutParams(0, -1, 1.15f).apply { if (comAr) marginStart = dp(Grade.VAO / 2); marginEnd = dp(Grade.VAO / 2) })
+        if (comLua) trio.addView(lua, LinearLayout.LayoutParams(0, -1, 1.15f).apply { marginStart = dp(Grade.VAO / 2) })
         p3.addView(trio, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16) })
+        // A seta e o leitor de tela dizem só o que a 3ª tela tem (sem ar, nada de "ar" no nome).
+        nomes[2] = ForecastText.detailsPageTitle(comAr, comLua)
 
         if (voz != null) {
             val previsao = boletim(d, tempAgora, maxHoje, minHoje, chovendo)
@@ -510,7 +568,9 @@ class PrevisaoActivity : Activity() {
         // Por onde o foco entra em cada tela: descendo, pelo alto; subindo, pelo que fica embaixo.
         paginas += listOf(p1, p2, p3)
         entraDescendo = listOf(dicas[0], faixa.getChildAt(0) ?: dias, detalhes)
-        entraSubindo = listOf(dicas[0], dias, ar)
+        // Subindo da 1ª, o foco entra pelo primeiro cartão de baixo que existe: sem índice do ar, o do sol (o "ar" fora
+        // da tela não pegava o foco).
+        entraSubindo = listOf(dicas[0], dias, trio.getChildAt(0))
         paginas.forEach { palco.addView(it, FrameLayout.LayoutParams(-1, -1)); it.visibility = View.GONE }
         mostrar(0, descendo = true, animar = false)
         sofy.start()
@@ -599,7 +659,7 @@ class PrevisaoActivity : Activity() {
     }
 
     /** O nome de cada tela: a seta de baixo diz o da próxima (na última, o da primeira) e o leitor de tela fala o da atual. */
-    private val nomes = intArrayOf(R.string.cl_pg_agora, R.string.cl_pg_horas, R.string.cl_pg_detalhes)
+    private val nomes = intArrayOf(R.string.cl_pg_agora, R.string.cl_pg_horas, R.string.cl_pg_detalhes)   // a 3ª: [ForecastText.detailsPageTitle]
 
     /**
      * Baixo/cima andam dentro da tela enquanto houver para onde; na borda, trocam de tela (da 3ª, baixo volta à 1ª; da

@@ -11,7 +11,7 @@ import android.os.PowerManager
 import android.util.Log
 import br.paulo.tvlauncher.Gatilhos
 import br.paulo.tvlauncher.resources.R
-import br.paulo.tvlauncher.TocandoAgoraTv
+import br.paulo.tvlauncher.listen.TocandoAgoraTv
 import br.paulo.tvlauncher.alarm.NaoPerturbe
 import br.paulo.tvlauncher.family.RecadoImagem
 import br.paulo.tvlauncher.home.IconeCard

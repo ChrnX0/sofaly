@@ -32,5 +32,12 @@ object AjudaQr {
      */
     private val POR_ABA = listOf("inicio", "tv", "familia", "protetor", "casa", "celular", "sistema", null, "sistema")
 
-    fun topicoDaAba(aba: Int): String? = POR_ABA.getOrNull(aba)
+    /**
+     * O assunto da aba [aba]. Na Play ([play]) a aba Conta não tem TV ao vivo (assunto "tv" fora de [Manual.topicos]):
+     * lá o QR leva aos serviços de filmes e séries.
+     */
+    fun topicoDaAba(aba: Int, play: Boolean = false): String? {
+        val id = POR_ABA.getOrNull(aba) ?: return null
+        return if (id in Manual.topicos(play)) id else "servicos"
+    }
 }

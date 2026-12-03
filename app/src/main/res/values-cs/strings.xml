@@ -582,6 +582,7 @@
     <string name="rede_sub_smb">Složka ve Windows, Macu nebo NAS</string>
     <string name="rede_sub_webdav">Nextcloud, ownCloud, NAS s WebDAV</string>
     <string name="rede_sub_link">Adresa http, HLS (.m3u8) nebo seznam M3U</string>
+    <string name="rede_sub_link_play">Adresa http nebo HLS (.m3u8)</string>
     <string name="rede_acao_smb">Sdílená složka</string>
     <string name="rede_acao_webdav">WebDAV nebo Nextcloud</string>
     <string name="rede_acao_link">Odkaz na video nebo seznam</string>
@@ -626,8 +627,10 @@
     <string name="rede_dav_explica">Adresa složky (Nextcloud: cloud.example.com/remote.php/dav/files/VÁŠ_UŽIVATEL). Bez http televizor použije https. U Nextcloudu raději použijte heslo aplikace.</string>
     <string name="rede_dav_endereco">Adresa WebDAV</string>
     <string name="rede_link_explica">Video (mp4, mkv…), stream HLS (.m3u8) nebo seznam M3U s několika videi. Zůstane tu uložené.</string>
+    <string name="rede_link_explica_play">Video (mp4, mkv…) nebo stream HLS (.m3u8). Zůstane tu uložené.</string>
     <string name="rede_link_endereco">https://…</string>
     <string name="rede_link_erro">Použijte adresu začínající http:// nebo https://.</string>
+    <string name="rede_link_lista_play">Tento odkaz je seznam videí. Tato verze přehrává jedno video na odkaz.</string>
     <string name="rede_plex_titulo">Přihlásit se k Plexu</string>
     <string name="rede_plex_explica">Na telefonu nebo počítači otevřete plex.tv/link a zadejte kód níže. Nebo namiřte fotoaparát telefonu na QR kód.</string>
     <string name="rede_plex_pedindo">Žádá se Plex o kód…</string>
@@ -793,6 +796,11 @@
     <string name="pm_quadros">Přizpůsobit snímkové frekvenci filmu</string>
     <string name="pm_qualidade">Kvalita</string>
     <string name="pv_sem_titulo">Teď žádná předpověď</string>
+    <string name="pv_sem_lugar_titulo">Ve kterém městě je televize?</string>
+    <string name="pv_sem_lugar">Aby mohla ukázat předpověď, potřebuje televize znát své město. Používá se jen pro počasí.</string>
+    <string name="pv_escolher_cidade">Vybrat město</string>
+    <string name="pv_cidade_dica">Název města</string>
+    <string name="pv_cidade_nao_achei">Toto město se nepodařilo najít. Zkuste větší město poblíž.</string>
     <string name="bu_voz_grupo">Mluvit</string>
     <string name="bu_falar">Řekněte, co hledáte</string>
     <string name="bu_falar_det">Rychlejší než psaní ovladačem</string>

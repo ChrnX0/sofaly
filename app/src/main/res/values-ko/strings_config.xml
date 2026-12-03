@@ -3,6 +3,7 @@
 <resources>
     <string name="cl_aba_conta">TV 및 영화</string>
     <string name="cl_aba_conta_det">IPTV 계정, 영화·시리즈 서비스, 오디오와 자막</string>
+    <string name="cl_aba_conta_det_play">영화·시리즈 서비스, 오디오와 자막</string>
     <string name="cl_aba_parental">자녀 보호</string>
     <string name="cl_aba_energia">화면 및 전원</string>
     <string name="cl_aba_energia_det">화면 보호기 및 자동 전원 끄기</string>

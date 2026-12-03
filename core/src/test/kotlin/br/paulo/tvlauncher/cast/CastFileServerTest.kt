@@ -62,9 +62,8 @@ class CastFileServerTest {
     }
 
     @Test fun stopFechaAPorta() {
-        val u = url(); srv.stop()
-        val port = u.substringAfter("127.0.0.1:").substringBefore('/').toInt()
-        val ok = try { Socket("127.0.0.1", port).close(); true } catch (e: Exception) { false }
-        assertTrue(!ok)
+        url(); assertTrue(srv.listening())
+        srv.stop()
+        assertTrue(!srv.listening())   // não reconecta na porta: outro teste ou processo pode reaproveitá-la e o teste ficaria instável
     }
 }

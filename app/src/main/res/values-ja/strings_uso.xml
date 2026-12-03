@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Como esta TV vai ser usada (degrau 2, 16/11/2026): UsoTv, BoasVindasActivity, Configurações > Sistema. -->
 <resources>
-    <string name="uso_titulo">このテレビの使い方</string>
+    <string name="uso_titulo">設定メニュー</string>
     <string name="uso_det">ベーシックでは技術的なタブ（ホームとオートメーション、リモートアクセス、詳細）を隠します。何もオフにはなりません。</string>
     <string name="uso_simples">ベーシック</string>
     <string name="uso_completo">フル</string>
@@ -11,7 +11,7 @@
     <string name="uso_completo_det">すべて：スマホからの操作、家の機器、ネットワークドライブ、詳細設定。</string>
     <string name="uso_cuidar_longe">離れて見守る</string>
     <string name="uso_cuidar_longe_det">住んでいる人がテレビで同意するまでオフです。</string>
-    <string name="uso_cartoes">ホーム画面に大きなカード</string>
-    <string name="uso_cartoes_det">大きなアプリを少しだけ、名前を読み上げ、「助けを呼ぶ」ボタン付き。オフにするにはPINが必要です。</string>
+    <string name="uso_cartoes">ホーム画面の代わりに大きなカード</string>
+    <string name="uso_cartoes_det">大きなアプリを少しだけ、名前を読み上げ、「助けを呼ぶ」ボタン付き（ご家族のスマートフォンを設定したあと）。オフにするにはPINが必要です。</string>
     <string name="uso_trocar_det">現在：%1$s。</string>
 </resources>

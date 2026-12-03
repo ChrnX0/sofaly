@@ -4,6 +4,9 @@
     <string name="cl_pg_agora">अभी और सुझाव</string>
     <string name="cl_pg_horas">अगले घंटे और दिन</string>
     <string name="cl_pg_detalhes">विवरण, हवा, सूरज और चाँद</string>
+    <string name="cl_pg_detalhes_ar_sol">विवरण, हवा और सूरज</string>
+    <string name="cl_pg_detalhes_sol_lua">विवरण, सूरज और चाँद</string>
+    <string name="cl_pg_detalhes_sol">विवरण और सूरज</string>
     <string name="cl_hora">%1$d:00</string>
     <string name="cl_f_parar">अभी बारिश हो रही है। लगभग %1$s तक रुकनी चाहिए।</string>
     <string name="cl_f_segue">अभी बारिश हो रही है, और अगले घंटों तक चल सकती है।</string>

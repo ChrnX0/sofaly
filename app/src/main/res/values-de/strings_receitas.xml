@@ -3,8 +3,9 @@
 <resources>
     <string name="rec_titulo">Für wen ist dieser Fernseher?</string>
     <string name="rec_subtitulo">Du kannst es jederzeit rückgängig machen.</string>
+    <string name="rec_cfg_det">Fertige Einstellungen für Oma, Kinder, Gamer oder Ferienwohnung. Jederzeit rückgängig.</string>
     <string name="rec_vo">Omas Fernseher</string>
-    <string name="rec_vo_det">Große Karten mit vorgelesenen Namen, größere Schrift und eine Hilfe-Taste.</string>
+    <string name="rec_vo_det">Große Karten mit vorgelesenen Namen, größere Schrift und eine Taste „Um Hilfe bitten“.</string>
     <string name="rec_criancas">Kinderfernseher</string>
     <string name="rec_criancas_det">Nur Kinderinhalte, Schlafenszeit und die Kategorie Spielen.</string>
     <string name="rec_gamer">Gamer-Fernseher</string>

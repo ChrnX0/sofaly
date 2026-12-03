@@ -28,6 +28,8 @@ import br.paulo.tvlauncher.privilege.SaudeAcesso
 import br.paulo.tvlauncher.privilege.ShizukuEmbutido
 import br.paulo.tvlauncher.settings.FiltroNoturno
 import br.paulo.tvlauncher.weather.AvisoChuva
+import br.paulo.tvlauncher.family.CuidarDeLongeTv
+import br.paulo.tvlauncher.observer.ManutencaoNoturna
 
 /**
  * Serviço de acessibilidade do launcher. Hoje só trata teclas do controle remoto (ver [onKeyEvent]) — chegou a

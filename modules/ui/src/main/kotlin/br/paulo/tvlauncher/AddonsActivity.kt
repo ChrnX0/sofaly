@@ -276,7 +276,8 @@ class AddonsActivity : Activity() {
         tocandoFicha = serie; tocandoVideo = video; tocandoGrupo = d.f.grupoMaratona
         val id = video?.id ?: pilha.lastOrNull()?.item?.id ?: return
         val titulo = if (video != null) "$nome · ${getString(R.string.ad_episodio, video.episodio, video.titulo.ifBlank { "" + video.episodio })}" else nome
-        VodActivity.abrirAddon(this, CODIGO_TOCAR, d.f.url, titulo, chave(id), video != null, d.f.cabecalhos)
+        val tipo = (serie?.item ?: pilha.lastOrNull()?.item)?.tipo ?: if (video != null) "series" else "movie"
+        VodActivity.abrirAddon(this, CODIGO_TOCAR, d.f.url, titulo, chave(id), video != null, d.f.cabecalhos, tipo, id)
     }
 
     @Deprecated("Deprecated in Java")

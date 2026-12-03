@@ -1067,6 +1067,12 @@
 
         <!-- Saúde (10/11/2026): aviso "acesso remoto parado" (SaudeAcesso.kt) e o alarme da manutenção noturna
              (ManutencaoNoturna.kt). Nada exportado: só o próprio launcher abre/chama. -->
+        <!-- Aviso com "Concordo" antes de abrir as configurações de Acessibilidade (AcessibilidadeAvisoActivity). -->
+        <activity android:name=".AcessibilidadeAvisoActivity" android:exported="false" android:excludeFromRecents="true"
+            android:taskAffinity="" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- Aviso com "Concordo" antes de ligar o ouvinte de notificações na versão da Play (NotificacaoAvisoActivity). -->
+        <activity android:name=".NotificacaoAvisoActivity" android:exported="false" android:excludeFromRecents="true"
+            android:taskAffinity="" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <activity android:name=".SaudeAvisoActivity" android:exported="false" android:excludeFromRecents="true"
             android:taskAffinity="" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <receiver android:name=".ManutencaoReceiver" android:exported="false" />
@@ -1128,6 +1134,10 @@
         <service android:name=".OuvirServico" android:exported="false" android:process=":player"
             android:foregroundServiceType="mediaPlayback" />
         <receiver android:name=".OuvirComandoReceiver" android:exported="false" android:process=":player" />
+        <!-- Transmitir o que toca para outra TV, pedido pelo painel (processo principal): CastComandoReceiver.kt, CastAgora.kt. -->
+        <receiver android:name=".CastComandoReceiver" android:exported="false" android:process=":player" />
+        <service android:name=".CastServico" android:exported="false" android:process=":player"
+            android:foregroundServiceType="mediaPlayback" />
         <!-- Ouvir parte 2 (17/11/2026): podcasts (prévia, aberta pela tela de Rádios). Junto do serviço que toca. -->
         <activity android:name=".PodcastsActivity" android:exported="false" android:process=":player"
             android:excludeFromRecents="true" android:launchMode="singleTask"

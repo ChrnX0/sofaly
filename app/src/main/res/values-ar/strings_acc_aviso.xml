@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
+<resources>
+    <string name="acc_aviso_titulo">استخدام خدمة إمكانية الوصول في أندرويد؟</string>
+    <string name="acc_aviso_texto">تطلب Sofaly من خدمة إمكانية الوصول أمرين: رؤية ضغطات أزرار جهاز التحكم، ليفتح زر HOME والأزرار التي تُضغط مطولًا تطبيق Sofaly بدل مشغّل Google، وملاحظة أي تطبيق أو شاشة تُفتح (الاسم فقط). وإذا طلبتَ ذلك من لوحة الويب المنزلية، يمكنها أيضًا التقاط صورة لشاشة التلفاز وعرضها على هاتفك. لا تقرأ نص التطبيقات الأخرى ولا تحفظ ضغطاتك ولا ترسلها. يمكنك إيقافها في أي وقت من إعدادات إمكانية الوصول.</string>
+    <string name="acc_aviso_sim">أوافق</string>
+    <string name="acc_aviso_nao">ليس الآن</string>
+</resources>

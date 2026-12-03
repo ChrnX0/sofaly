@@ -3,7 +3,7 @@ package br.paulo.tvlauncher.screensaver
 import android.content.Context
 import br.paulo.tvlauncher.LembretesTv
 import br.paulo.tvlauncher.TimeText
-import br.paulo.tvlauncher.TocandoAgoraTv
+import br.paulo.tvlauncher.listen.TocandoAgoraTv
 import br.paulo.tvlauncher.alarm.Agenda
 import br.paulo.tvlauncher.alarm.Aniversarios
 import br.paulo.tvlauncher.alarm.Despertador
@@ -72,6 +72,7 @@ object SleepingIsland {
                 Mural.linhaIlha(Mural.visiveis(ctx), { ctx.getString(R.string.mur_ilha_um, it) },
                     { n, u -> ctx.getString(R.string.mur_ilha_varios, n, u) })
             }.getOrNull(),
+            amanha = runCatching { br.paulo.tvlauncher.weather.TomorrowLine.ler(ctx, agora) }.getOrNull(),
         )
         return Leitura(estado)
     }

@@ -3,6 +3,7 @@
 <resources>
     <string name="cl_aba_conta">TV e filmes</string>
     <string name="cl_aba_conta_det">Conta de IPTV, serviços de filmes e séries, áudio e legendas</string>
+    <string name="cl_aba_conta_det_play">Serviços de filmes e séries, áudio e legenda</string>
     <string name="cl_aba_parental">Controlo parental</string>
     <string name="cl_aba_energia">Ecrã e energia</string>
     <string name="cl_aba_energia_det">Protetor de ecrã e desligar sozinha</string>

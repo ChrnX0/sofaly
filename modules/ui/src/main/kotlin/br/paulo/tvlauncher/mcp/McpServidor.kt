@@ -6,13 +6,13 @@ import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.ConfirmacoesTv
-import br.paulo.tvlauncher.ContinuarOutraTv
-import br.paulo.tvlauncher.FamiliaConectada
+import br.paulo.tvlauncher.player.ContinuarOutraTv
+import br.paulo.tvlauncher.family.FamiliaConectada
 import br.paulo.tvlauncher.JsonSeguro
 import br.paulo.tvlauncher.LoginGoogle
 import br.paulo.tvlauncher.resources.R
-import br.paulo.tvlauncher.RecadoVideo
-import br.paulo.tvlauncher.SessaoJunto
+import br.paulo.tvlauncher.family.RecadoVideo
+import br.paulo.tvlauncher.player.SessaoJunto
 import br.paulo.tvlauncher.network.EntreTvs
 import br.paulo.tvlauncher.panel.ControleTentativas
 import br.paulo.tvlauncher.panel.ErroHttp

@@ -23,16 +23,21 @@ class AjudaActivity : Activity() {
     /** No :player, ajustes pelo dono do processo principal (CrossProcessPrefs.kt). */
     override fun attachBaseContext(base: android.content.Context) = super.attachBaseContext(CrossProcessPrefs.wrap(base))
     companion object {
-        const val EXTRA_TOPICO = "topico"   // índice em Manual.TOPICOS
+        const val EXTRA_TOPICO = "topico"   // índice em Manual.topicos(BuildConfig.PLAY)
 
-        /** O texto de [id]/[parte] no idioma da TV. O ManualTest garante que o recurso existe nos dois idiomas. */
+        /**
+         * O texto de [id]/[parte] no idioma da TV. O ManualTest garante que o recurso existe nos dois idiomas. Na versão
+         * da Play, os assuntos de [Manual.PLAY_TEXT] usam o texto sem autoatualização nem APK.
+         */
         fun texto(ctx: Context, id: String, parte: Manual.Parte): String {
-            val res = ctx.resources.getIdentifier(Manual.recurso(id, parte), "string", ctx.packageName)
+            val res = ctx.resources.getIdentifier(Manual.recurso(id, parte, BuildConfig.PLAY), "string", ctx.packageName)
             return if (res != 0) ctx.getString(res) else ""
         }
     }
 
     private var atual = 0
+    /** Os assuntos desta versão (na Play, sem a TV ao vivo: Manual.PLAY_HIDDEN). */
+    private val topicos = Manual.topicos(BuildConfig.PLAY)
     private lateinit var tTitulo: TextView
     private lateinit var tResumo: TextView
     private lateinit var tCorpo: TextView
@@ -42,7 +47,7 @@ class AjudaActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (VigiaAtualizacao.fechada(this)) return   // modo seguro: tela que derrubou esta versão (VigiaAtualizacao)
-        atual = (savedInstanceState?.getInt(EXTRA_TOPICO) ?: intent.getIntExtra(EXTRA_TOPICO, 0)).coerceIn(0, Manual.TOPICOS.size - 1)
+        atual = (savedInstanceState?.getInt(EXTRA_TOPICO) ?: intent.getIntExtra(EXTRA_TOPICO, 0)).coerceIn(0, topicos.size - 1)
         fun dp(v: Int) = Estilo.dp(this, v)
         // Mesmas margens, fundo e título das outras telas (sistema de design), como a de Licenças.
         val raiz = LinearLayout(this).apply {
@@ -97,9 +102,9 @@ class AjudaActivity : Activity() {
     }
 
     private fun mostrar() {
-        val id = Manual.TOPICOS[atual]
+        val id = topicos[atual]
         tTitulo.text = texto(this, id, Manual.Parte.TITULO)
-        tResumo.text = getString(R.string.aj_posicao, atual + 1, Manual.TOPICOS.size) + "  ·  " + texto(this, id, Manual.Parte.RESUMO)
+        tResumo.text = getString(R.string.aj_posicao, atual + 1, topicos.size) + "  ·  " + texto(this, id, Manual.Parte.RESUMO)
         Estilo.marcadores(tCorpo, texto(this, id, Manual.Parte.TEXTO))
         qr.setImageBitmap(QrCodigo.bitmap(AjudaQr.link(this, id), Estilo.dp(this, 104)))
         rolagem.scrollTo(0, 0)
@@ -109,7 +114,7 @@ class AjudaActivity : Activity() {
     override fun dispatchKeyEvent(e: KeyEvent): Boolean {
         if (e.action == KeyEvent.ACTION_DOWN) when (e.keyCode) {
             KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT -> {
-                atual = Manual.vizinho(atual, if (e.keyCode == KeyEvent.KEYCODE_DPAD_LEFT) -1 else 1)
+                atual = Manual.vizinho(atual, if (e.keyCode == KeyEvent.KEYCODE_DPAD_LEFT) -1 else 1, topicos.size)
                 mostrar()
                 return true
             }

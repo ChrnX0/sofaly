@@ -6,8 +6,6 @@
     <string name="ft_abrir_det">字体、时钟、强调色和圆角，实时预览</string>
     <string name="cs_destaque">强调色</string>
     <string name="cs_cantos">圆角</string>
-    <string name="cs_brilho">焦点光晕</string>
-    <string name="cs_tamanho">十字大小</string>
     <string name="cs_ceu">天蓝</string>
     <string name="cs_lilas">淡紫</string>
     <string name="cs_retos">直角</string>
@@ -15,8 +13,6 @@
     <string name="cs_sem">关闭</string>
     <string name="cs_suave">柔和</string>
     <string name="cs_forte">强烈</string>
-    <string name="cs_menor">更小</string>
-    <string name="cs_maior">更大</string>
     <string name="bg_tintura">背景叠加色</string>
     <string name="bg_cor">背景颜色</string>
     <string name="bg_desfoque">背景模糊</string>

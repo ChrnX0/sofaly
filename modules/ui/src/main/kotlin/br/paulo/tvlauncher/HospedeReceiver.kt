@@ -3,6 +3,7 @@ package br.paulo.tvlauncher
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import br.paulo.tvlauncher.family.ModoHospede
 
 /** O alarme da hora da saída (ModoHospede.agendar). */
 class HospedeReceiver : BroadcastReceiver() {

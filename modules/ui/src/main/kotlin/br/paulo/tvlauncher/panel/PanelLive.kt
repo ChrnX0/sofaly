@@ -8,8 +8,7 @@ import android.provider.Settings
 import android.util.Log
 import android.widget.Toast
 import br.paulo.tvlauncher.ConfirmacoesTv
-import br.paulo.tvlauncher.PainelApps
-import br.paulo.tvlauncher.AccessibilityPage
+import br.paulo.tvlauncher.panel.PainelApps
 import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.TvShell
@@ -388,7 +387,7 @@ internal fun PainelWeb.fazerPoderNaTv(req: Requisicao, ip: String): Resposta {
     val i = { acao: String -> android.content.Intent(acao).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK) }
     return try {
         when (passo) {
-            PrimeiraPoderes.Passo.TECLAS -> app.startActivity(AccessibilityPage.intent(app).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+            PrimeiraPoderes.Passo.TECLAS -> app.startActivity(TvScreens.intent(app, TvScreens.ACCESSIBILITY_DISCLOSURE).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
             PrimeiraPoderes.Passo.DEV -> app.startActivity(i(Settings.ACTION_DEVICE_INFO_SETTINGS))
             PrimeiraPoderes.Passo.PAREAR -> {
                 // A janela do pareamento é do serviço de acessibilidade: monta na thread da tela.

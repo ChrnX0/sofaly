@@ -3,6 +3,7 @@
     <!-- Settings screen (ConfigLauncherActivity) and the texts it shows from ContaIptv, Confirmacoes, Debloat and VirarDono. -->
     <string name="cl_aba_conta">TV és filmek</string>
     <string name="cl_aba_conta_det">IPTV-fiók, film- és sorozatszolgáltatások, hang és feliratok</string>
+    <string name="cl_aba_conta_det_play">Film- és sorozatszolgáltatások, hang és feliratok</string>
     <string name="cl_aba_parental">Szülői felügyelet</string>
     <string name="cl_aba_energia">Képernyő és energia</string>
     <string name="cl_aba_energia_det">Képernyővédő és automatikus kikapcsolás</string>

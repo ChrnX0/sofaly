@@ -9,8 +9,6 @@
     <string name="trava_home_errado">PIN errado</string>
     <string name="extras_cfg_det">Horários do filtro noturno e da hora de dormir, testador de teclas, calibração e outras ferramentas</string>
     <string name="extras_titulo">Extras</string>
-    <string name="extras_ligado">ligado</string>
-    <string name="extras_desligado">desligado</string>
     <string name="extras_JANELA_OTA">Atualização do sistema só de madrugada (3h às 5h)</string>
     <string name="extras_TRAVAR_CRITICOS">Travar \"Forçar parada\" e \"Limpar dados\" do launcher e da VPN</string>
     <string name="extras_PIN_HOME">Pedir o PIN para mudar a HOME</string>

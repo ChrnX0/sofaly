@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Przytulny czas przy telewizorze",
-    "description": "Sofaly to ekran główny dla Google TV i Android TV: wszystko ułożone w rzędy (Oglądaj, Słuchaj, Graj, Aplikacje), duże litery i zero reklam.",
+    "description": "Sofaly to ekran główny dla Google TV i Android TV: jeden pasek aplikacji według kategorii, duże litery i zero reklam.",
     "eyebrow": "Ekran główny dla Google TV i Android TV",
     "h1": "Przytulny czas przy telewizorze.",
     "lead": "Sofaly zastępuje ekran główny telewizora uporządkowanym krzyżem: Oglądaj, Słuchaj, Graj i Aplikacje, dużymi literami i bez reklam. A do tego dba o dom, budzi Cię i rozmawia z telefonem.",
@@ -153,7 +153,7 @@
       [
         "access",
         "Także dla dziadków",
-        "Duże litery, tryb prosty, który mówi nazwę aplikacji, wysoki kontrast i czytnik ekranu. W 27 językach."
+        "Duże litery, łatwy ekran, który mówi nazwę aplikacji, wysoki kontrast i czytnik ekranu. W 27 językach."
       ],
       [
         "alarm",
@@ -281,14 +281,14 @@
   },
   "features": {
     "cross": [
-      "Rzędy",
-      "Kontynuuj, Oglądaj, Słuchaj, Graj i Aplikacje, każde w swoim rzędzie, jeden pod drugim. Wszystko na widoku, dużymi literami.",
+      "Jeden pasek aplikacji",
+      "Twoje aplikacje w jednym pasku, z kategorią tuż nad nim (Narzędzia, Oglądaj, Słuchaj, Graj i Aplikacje). ◀ ▶ wybierają aplikację, ▲ ▼ zmieniają kategorię. Reszta ekranu zostaje wolna dla Twojego tła, z dużą czcionką.",
       "To ekran główny: pojawia się po naciśnięciu HOME."
     ],
     "continue": [
       "Kontynuuj",
       "Jedno miejsce, by wrócić do tego, co robiłeś: odcinka, stacji, podcastu lub ostatniej aplikacji.",
-      "Jeden z rzędów ekranu głównego."
+      "Domyślnie wyłączone: włącz w Narzędzia › Dostrajanie."
     ],
     "topbar": [
       "Górny pasek",
@@ -307,13 +307,13 @@
     ],
     "now-playing": [
       "Teraz gra",
-      "Pigułka u góry z okładką i tytułem tego, co gra. OK pauzuje lub wznawia, przytrzymanie OK otwiera aplikację.",
+      "Wyspa u góry z okładką i tytułem tego, co gra. OK pauzuje lub wznawia, przytrzymanie OK otwiera aplikację.",
       "Włącz w Ekran główny › Więcej opcji."
     ],
     "themes": [
       "Motywy i tła",
-      "Ciemny, z grafiką tego, co zaznaczone. Galeria, z obrazem z Met każdego dnia. Niebo, z satelitą i mapą. Albo własne tło, zdjęcie lub wideo. Obsługuje też tła z wtyczek, np. ujęcia z lotu ptaka z Overflight.",
-      "Ciemny, Galeria i Niebo w Basic; pozostałe w Pro."
+      "Ciemny, z grafiką tego, co zaznaczone. Galeria, z obrazem z Met każdego dnia. Prawdziwe niebo, z satelitą i mapą. Albo własne tło, zdjęcie lub wideo. Obsługuje też tła z wtyczek, np. ujęcia z lotu ptaka z Overflight.",
+      "Ciemny, Galeria, Prawdziwe niebo i Moje tło w Basic; pozostałe w Pro."
     ],
     "icons": [
       "Ikony, które lubisz",
@@ -323,40 +323,40 @@
     "card-moon": [
       "Faza księżyca",
       "Dzisiejszy księżyc i jaka jego część jest oświetlona, liczone na samym telewizorze, bez internetu.",
-      "W prognozie, na wygaszaczu i na ikonie pogody nocą. Ustawienia › Wygląd."
+      "W prognozie, na wygaszaczu i na ikonie pogody nocą. Ustawienia › Ekran główny."
     ],
     "card-countdown": [
       "Odliczanie",
       "Ile dni zostało do wybranej daty albo do najbliższego święta.",
-      "W pigułce u góry ekranu. Ustawienia › Wygląd."
+      "Na wyspie u góry ekranu. Ustawienia › Ekran główny."
     ],
     "card-reminder": [
       "Domowe przypomnienie",
       "Notatka, która wraca w wybrane dni tygodnia: dzień segregacji, lek, zajęcia.",
-      "W pigułce u góry ekranu. Ustawienia › Wygląd."
+      "Na wyspie u góry ekranu. Ustawienia › Ekran główny."
     ],
     "card-status": [
       "Stan Twojej usługi",
       "Telewizor sprawdza wskazany adres i pokazuje, czy działa: domowy serwer, strona sklepu.",
-      "W pigułce u góry ekranu. Ustawienia › Wygląd."
+      "Na wyspie u góry ekranu. Panel › Dodatki."
     ],
     "card-rates": [
       "Kursy dnia",
       "Waluty, bitcoin i ether po kursie dnia, z otwartych oficjalnych źródeł.",
-      "Obok pogody, w górnym pasku. Ustawienia › Wygląd."
+      "Obok pogody, w górnym pasku. Ustawienia › Ekran główny."
     ],
     "card-match": [
       "Następny mecz Twojej drużyny",
       "Kiedy i z kim Twoja drużyna gra następny mecz, na karcie ekranu głównego.",
-      "Na ekranie głównym. Ustawienia › Wygląd."
+      "Na ekranie głównym, obok TV. Panel › Dodatki."
     ],
     "plugin-cards": [
       "Karty z innych aplikacji",
       "Oprócz kart Sofaly aplikacje partnerów umieszczają swoje na ekranie głównym: dostawę, autobus, ogłoszenie administracji.",
-      "Karty pojawiają się na końcu Oglądaj."
+      "Karty pojawiają się na ekranie głównym; zarządzaj nimi w Ustawienia › Ekran główny › Wtyczki."
     ],
     "network-library": [
-      "Z komputera",
+      "Z sieci",
       "Wideo, muzyka i zdjęcia z Plex, Jellyfin, Emby, folderów PC lub NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Dysku Google, UPnP i pendrive'ów.",
       "Włączone serwery i pendrive'y pojawiają się same; resztę dodasz w Dodaj."
     ],
@@ -387,8 +387,8 @@
     ],
     "auto-subtitles": [
       "Automatyczne napisy",
-      "Gdy nie ma napisów w Twoim języku, telewizor tłumaczy te, które są.",
-      "Wybierz w menu napisów odtwarzacza."
+      "Gdy dźwięk filmu nie jest w Twoim języku, telewizor sam szuka napisów w internecie.",
+      "Automatycznie: nie trzeba ich wybierać. Ustawienia › TV i filmy."
     ],
     "movie-pages": [
       "Pełne strony filmów",
@@ -423,16 +423,16 @@
     "podcast-player": [
       "Odtwarzacz na pełny ekran",
       "Duża okładka, rozdziały, prędkość i wyłącznik, który pauzuje na końcu odcinka.",
-      "Słuchaj › Teraz gra › Otwórz odtwarzacz."
+      "Słuchaj › Podcasty › OK na Kontynuuj."
     ],
     "phone-sound": [
       "Dźwięk w słuchawkach",
       "Dźwięk filmu idzie do słuchawek telefonu, zsynchronizowany, żeby oglądać w nocy i nikogo nie budzić.",
-      "Menu ▼ odtwarzacza › Dźwięk w telefonie."
+      "Klawisz MENU odtwarzacza › Dźwięk w słuchawkach (telefon)."
     ],
     "games-hub": [
       "Wszystkie gry w jednym miejscu",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch i gry z telewizora opuszczają rząd aplikacji i mieszkają w Graj, w grupach Chmura, Z PC, Retro i Na TV.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch i gry z telewizora opuszczają Aplikacje i mieszkają w Graj, w grupach W chmurze, Z komputera i konsoli, Retro i Gry na telewizorze.",
       "Przytrzymaj OK na grze, by zmienić jej grupę."
     ],
     "pc-games": [
@@ -462,8 +462,8 @@
     ],
     "apps-top": [
       "Ulubione na wierzchu",
-      "Aplikacje pokazują 8 najczęściej otwieranych, a „Wszystkie aplikacje” resztę w siatce.",
-      "W rzędzie Aplikacje."
+      "Aplikacje, które otwierasz najczęściej, są pierwsze w każdej kategorii, a „Wszystkie aplikacje” pokazują resztę w siatce.",
+      "Na ekranie głównym."
     ],
     "apps-organize": [
       "Po Twojemu",
@@ -496,7 +496,7 @@
       "Ekran i zasilanie › Wyłącz przy bezczynności."
     ],
     "recipes": [
-      "Gotowe przepisy",
+      "Gotowe sceny",
       "Sen, Telenowela i Mecz ustawiają telewizor za jednym razem (dźwięk, ekran i powiadomienia). Jedno OK włącza, drugie cofa.",
       "Szybki panel."
     ],
@@ -537,7 +537,7 @@
     ],
     "forecast": [
       "Prognoza na pełnym ekranie",
-      "Najbliższe 24 godziny, wykres opadów, 9 dni, jakość powietrza, słońce i księżyc.",
+      "Teraz i porady, najbliższe godziny z szansą na deszcz, 9 dni, szczegóły, słońce i księżyc.",
       "OK na pogodzie."
     ],
     "rain-alert": [
@@ -618,7 +618,7 @@
     "video-message": [
       "Wiadomości wideo",
       "Krótkie wideo od rodziny pojawia się na telewizorze z imieniem nadawcy.",
-      "Z panelu na telefonie."
+      "Wysyłane przez link rodziny."
     ],
     "web-panel": [
       "Panel na telefonie i komputerze",
@@ -711,9 +711,9 @@
       "Ekran główny › Rozmiar tekstu."
     ],
     "simple-mode": [
-      "Tryb prosty",
+      "Łatwy ekran",
       "Duże karty, mniej rzeczy na ekranie i nazwa aplikacji wypowiadana na głos. Dla tych, którym pilot sprawia trudność.",
-      "Ekran główny › Więcej opcji."
+      "Ustawienia › Ekran główny › Łatwy ekran."
     ],
     "read-aloud": [
       "Czytanie na głos",
@@ -723,7 +723,7 @@
     "contrast": [
       "Wysoki kontrast",
       "Tekst z kontrastem 7:1 i każdy ekran czytelny dla czytnika ekranu Androida.",
-      "Podąża za ustawieniami ułatwień dostępu telewizora."
+      "Ustawienia › Ekran główny › Czytanie › Wysoki kontrast."
     ],
     "no-ads": [
       "Zero reklam",
@@ -748,7 +748,7 @@
     "usage": [
       "Internet według aplikacji",
       "Ile internetu zużyła każda aplikacja i z kim rozmawiała, przechowywane na telewizorze przez 7 dni.",
-      "Zaawansowane › Sieć."
+      "Zaawansowane › Dodatki › Narzędzia."
     ],
     "google-inside": [
       "Google dalej działa",
@@ -758,7 +758,7 @@
     "motion": [
       "Animacje na miarę telewizora",
       "Mocny telewizor animuje wszystko; prostszy tylko to, co wybrałeś, i sam zwalnia, gdy spadają klatki.",
-      "Ustawienia › Wygląd."
+      "Ustawienia › Ekran i zasilanie."
     ],
     "frame-rate": [
       "Filmy bez szarpania",
@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Test prędkości",
-      "Mierzy internet jednym kliknięciem i pokazuje sygnał Wi-Fi, opóźnienie i prędkość prostymi słowami.",
+      "Mierzy prędkość internetu jednym kliknięciem, prostymi słowami. Sygnał Wi-Fi i opóźnienie są w Diagnostyce.",
       "Ustawienia › Zaawansowane › Sieć."
     ]
   },
@@ -780,7 +780,7 @@
     "basic_who": "Dla tych na kanapie",
     "pro_who": "Dla tego, kto dba o telewizor",
     "ultra_who": "Dla domu i rodziny",
-    "basic_text": "Ekran główny w rzędach, odtwarzacz, Słuchaj, Graj, budzik, wygaszacz i wszystkie ułatwienia dostępu.",
+    "basic_text": "Ekran główny, odtwarzacz, Słuchaj, Graj, budzik, wygaszacz i wszystkie ułatwienia dostępu.",
     "pro_text": "Wszystko z Basic oraz telefon, automatyzacje, inteligentny dom, wiadomości z daleka, gotowe karty ekranu głównego i pełna personalizacja.",
     "ultra_text": "Wszystko z Pro oraz pogoda z trzech modeli, pełne strony filmów, automatyczne napisy, kilka domów i wspólne oglądanie.",
     "includes": "Zawiera",

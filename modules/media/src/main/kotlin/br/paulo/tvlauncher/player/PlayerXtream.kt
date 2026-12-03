@@ -195,6 +195,7 @@ object Xtream {
                 adicionado = o.opt("added")?.toString()?.trim()?.toLongOrNull()?.takeIf { it in 1..4_102_444_800L } ?: 0L,
             )
         }
-        return canais
+        // Um epg_channel_id repetido em canais sem relação (as maratonas "24 Horas" com o id da TV Cultura) sai aqui.
+        return SharedGuideId.clean(canais)
     }
 }

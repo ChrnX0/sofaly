@@ -48,6 +48,11 @@ import br.paulo.tvlauncher.weather.Astronomia
 import br.paulo.tvlauncher.weather.IconesClima
 import java.util.Date
 import java.util.concurrent.Executors
+import br.paulo.tvlauncher.alarm.Desligamento
+import br.paulo.tvlauncher.family.ModoHospede
+import br.paulo.tvlauncher.home.PluginTilesTv
+import br.paulo.tvlauncher.listen.TocandoAgoraTv
+import br.paulo.tvlauncher.panel.icone
 
 /**
  * O painel rápido do launcher (11/11/2026, dono: "quero o padrão visual e as funcionalidades do painel do Google para o

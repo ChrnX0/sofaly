@@ -14,6 +14,8 @@ import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.PlayerFiltro
 import br.paulo.tvlauncher.player.PlayerLogos
+import br.paulo.tvlauncher.player.Gravacoes
+import br.paulo.tvlauncher.home.PluginsTv
 
 /*
  * O Continuar e as capas da HOME (refatoração G, frente A passo 3, 02/12/2026: saiu da MainActivity só mudando de

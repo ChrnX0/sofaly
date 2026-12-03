@@ -3,8 +3,9 @@
 <resources>
     <string name="rec_titulo">이 TV는 누가 쓰나요?</string>
     <string name="rec_subtitulo">언제든 되돌릴 수 있어요.</string>
+    <string name="rec_cfg_det">할머니, 아이들, 게이머, 숙소용으로 준비된 설정이에요. 언제든 되돌릴 수 있어요.</string>
     <string name="rec_vo">할머니 TV</string>
-    <string name="rec_vo_det">이름을 읽어 주는 큰 카드, 더 큰 글자, 도움 요청 버튼.</string>
+    <string name="rec_vo_det">이름을 읽어 주는 큰 카드, 더 큰 글자, \"도움 요청\" 버튼.</string>
     <string name="rec_criancas">아이들 TV</string>
     <string name="rec_criancas_det">어린이 콘텐츠만, 잘 시간, 플레이 카테고리.</string>
     <string name="rec_gamer">게이머 TV</string>

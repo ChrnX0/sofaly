@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="isl_tocando_telas">Đang phát trên các màn hình khác</string>
-    <string name="isl_tocando_telas_det">Hiện bài hát hoặc đài đang phát bằng chữ nhỏ dưới viên thuốc đồng hồ trên các màn hình danh sách. Chỉ xuất hiện khi có thứ đang phát và không bao giờ che nội dung.</string>
+    <string name="isl_tocando_telas_det">Hiện bài hát hoặc đài đang phát bằng chữ nhỏ dưới hòn đảo đồng hồ trên các màn hình danh sách. Chỉ xuất hiện khi có thứ đang phát và không bao giờ che nội dung.</string>
 </resources>

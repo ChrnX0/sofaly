@@ -8,8 +8,6 @@
     <string name="trava_home_errado">Väärä PIN</string>
     <string name="extras_cfg_det">Yösuodattimen ja nukkumaanmenon ajat, näppäintestaaja, kalibrointi ja muita työkaluja</string>
     <string name="extras_titulo">Extras</string>
-    <string name="extras_ligado">päällä</string>
-    <string name="extras_desligado">pois</string>
     <string name="extras_JANELA_OTA">Järjestelmäpäivitykset vain yöllä (klo 3–5)</string>
     <string name="extras_TRAVAR_CRITICOS">Estä \"Pakota lopetus\" ja \"Tyhjennä tiedot\" launcherilta ja VPN:ltä</string>
     <string name="extras_PIN_HOME">PIN HOME-sovelluksen vaihtoon</string>

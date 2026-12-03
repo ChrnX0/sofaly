@@ -46,6 +46,8 @@ class LiveTvActivity : Activity() {
         if (VigiaAtualizacao.fechada(this)) return   // modo seguro: tela que derrubou esta versão (VigiaAtualizacao)
         // Modo infantil: live de emissora de notícia não é categoria infantil (caça 02/12/2026; ver LiveTvListActivity).
         if (runCatching { br.paulo.tvlauncher.player.PlayerArmazem.parental(this).infantil }.getOrDefault(false)) { finish(); return }
+        // Versão da Play: catálogo oficial desligado (PlayPolicy.Power.OFFICIAL_CATALOG, caça 03/12/2026).
+        if (!br.paulo.tvlauncher.player.CatalogoOficialConfig.existe()) { finish(); return }
         val c = LiveChannels.byId(intent.getStringExtra(EXTRA_CANAL))
         if (c == null) { finish(); return }
         canal = c

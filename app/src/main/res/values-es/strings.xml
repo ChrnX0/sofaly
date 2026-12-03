@@ -512,6 +512,7 @@
     <string name="rede_sub_smb">Carpeta de Windows, Mac o NAS</string>
     <string name="rede_sub_webdav">Nextcloud, ownCloud, NAS con WebDAV</string>
     <string name="rede_sub_link">Dirección http, HLS (.m3u8) o lista M3U</string>
+    <string name="rede_sub_link_play">Dirección http o HLS (.m3u8)</string>
     <string name="rede_acao_smb">Carpeta compartida</string>
     <string name="rede_acao_webdav">WebDAV o Nextcloud</string>
     <string name="rede_acao_link">Enlace de video o lista</string>
@@ -551,8 +552,10 @@
     <string name="rede_dav_explica">Dirección de la carpeta (Nextcloud: cloud.example.com/remote.php/dav/files/TU_USUARIO). Sin http, la TV usa https. En Nextcloud, mejor una contraseña de aplicación.</string>
     <string name="rede_dav_endereco">Dirección WebDAV</string>
     <string name="rede_link_explica">Un video (mp4, mkv…), una transmisión HLS (.m3u8) o una lista M3U con varios videos. Queda guardado aquí.</string>
+    <string name="rede_link_explica_play">Un video (mp4, mkv…) o una transmisión HLS (.m3u8). Queda guardado aquí.</string>
     <string name="rede_link_endereco">https://…</string>
     <string name="rede_link_erro">Usa una dirección que empiece con http:// o https://.</string>
+    <string name="rede_link_lista_play">Este enlace es una lista de videos. Esta versión reproduce un video por enlace.</string>
     <string name="rede_plex_titulo">Iniciar sesión en Plex</string>
     <string name="rede_plex_explica">En tu teléfono o computadora, abre plex.tv/link y escribe el código de abajo. O apunta la cámara del teléfono al código QR.</string>
     <string name="rede_plex_pedindo">Pidiendo un código a Plex…</string>
@@ -754,6 +757,11 @@
     <string name="pm_quadros">Seguir la cadencia de la película</string>
     <string name="pm_qualidade">Calidad</string>
     <string name="pv_sem_titulo">Sin pronóstico ahora</string>
+    <string name="pv_sem_lugar_titulo">¿En qué ciudad está la TV?</string>
+    <string name="pv_sem_lugar">Para mostrar el pronóstico, la TV necesita saber su ciudad. Solo se usa para el tiempo.</string>
+    <string name="pv_escolher_cidade">Elegir ciudad</string>
+    <string name="pv_cidade_dica">Nombre de la ciudad</string>
+    <string name="pv_cidade_nao_achei">No encontré esa ciudad. Prueba con una ciudad más grande cercana.</string>
     <string name="bu_voz_grupo">Hablar</string>
     <string name="bu_falar">Di lo que buscas</string>
     <string name="bu_falar_det">Más rápido que escribir con el control</string>

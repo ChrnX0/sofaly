@@ -580,6 +580,7 @@
     <string name="rede_sub_smb">โฟลเดอร์ Windows, Mac หรือ NAS</string>
     <string name="rede_sub_webdav">Nextcloud, ownCloud, NAS ที่มี WebDAV</string>
     <string name="rede_sub_link">ที่อยู่ http, HLS (.m3u8) หรือรายการ M3U</string>
+    <string name="rede_sub_link_play">ที่อยู่ http หรือ HLS (.m3u8)</string>
     <string name="rede_acao_smb">โฟลเดอร์ที่แชร์</string>
     <string name="rede_acao_webdav">WebDAV หรือ Nextcloud</string>
     <string name="rede_acao_link">ลิงก์วิดีโอหรือรายการ</string>
@@ -623,8 +624,10 @@
     <string name="rede_dav_explica">ที่อยู่โฟลเดอร์ (Nextcloud: cloud.example.com/remote.php/dav/files/YOUR_USER) ถ้าไม่มี http ทีวีจะใช้ https สำหรับ Nextcloud ควรใช้รหัสผ่านแอป</string>
     <string name="rede_dav_endereco">ที่อยู่ WebDAV</string>
     <string name="rede_link_explica">วิดีโอ (mp4, mkv…) สตรีม HLS (.m3u8) หรือรายการ M3U ที่มีหลายวิดีโอ จะถูกบันทึกไว้ที่นี่</string>
+    <string name="rede_link_explica_play">วิดีโอ (mp4, mkv…) หรือสตรีม HLS (.m3u8) จะถูกบันทึกไว้ที่นี่</string>
     <string name="rede_link_endereco">https://…</string>
     <string name="rede_link_erro">ใช้ที่อยู่ที่ขึ้นต้นด้วย http:// หรือ https://</string>
+    <string name="rede_link_lista_play">ลิงก์นี้เป็นรายการวิดีโอ เวอร์ชันนี้เล่นหนึ่งวิดีโอต่อหนึ่งลิงก์</string>
     <string name="rede_plex_titulo">ลงชื่อเข้าใช้ Plex</string>
     <string name="rede_plex_explica">บนโทรศัพท์หรือคอมพิวเตอร์ เปิด plex.tv/link แล้วพิมพ์รหัสด้านล่าง หรือส่องกล้องโทรศัพท์ไปที่คิวอาร์โค้ด</string>
     <string name="rede_plex_pedindo">กำลังขอรหัสจาก Plex…</string>
@@ -790,6 +793,11 @@
     <string name="pm_quadros">ปรับให้ตรงกับเฟรมเรตของภาพยนตร์</string>
     <string name="pm_qualidade">คุณภาพ</string>
     <string name="pv_sem_titulo">ไม่มีพยากรณ์อากาศในตอนนี้</string>
+    <string name="pv_sem_lugar_titulo">ทีวีอยู่ในเมืองไหน</string>
+    <string name="pv_sem_lugar">ทีวีต้องรู้เมืองของตัวเองเพื่อแสดงพยากรณ์อากาศ ใช้สำหรับสภาพอากาศเท่านั้น</string>
+    <string name="pv_escolher_cidade">เลือกเมือง</string>
+    <string name="pv_cidade_dica">ชื่อเมือง</string>
+    <string name="pv_cidade_nao_achei">ไม่พบเมืองนี้ ลองเมืองที่ใหญ่กว่าในบริเวณใกล้เคียง</string>
     <string name="bu_voz_grupo">พูด</string>
     <string name="bu_falar">พูดสิ่งที่คุณกำลังค้นหา</string>
     <string name="bu_falar_det">เร็วกว่าพิมพ์ด้วยรีโมต</string>

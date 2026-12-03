@@ -6,8 +6,6 @@
     <string name="ft_abrir_det">Lettertype, klok, accentkleur en hoeken, live</string>
     <string name="cs_destaque">Accentkleur</string>
     <string name="cs_cantos">Hoeken</string>
-    <string name="cs_brilho">Focusgloed</string>
-    <string name="cs_tamanho">Grootte van het kruis</string>
     <string name="cs_ceu">Lucht</string>
     <string name="cs_lilas">Lila</string>
     <string name="cs_retos">Vierkant</string>
@@ -15,8 +13,6 @@
     <string name="cs_sem">Uit</string>
     <string name="cs_suave">Zacht</string>
     <string name="cs_forte">Sterk</string>
-    <string name="cs_menor">Kleiner</string>
-    <string name="cs_maior">Groter</string>
     <string name="bg_tintura">Kleur over de achtergrond</string>
     <string name="bg_cor">Achtergrondkleur</string>
     <string name="bg_desfoque">Vervaging van de achtergrond</string>

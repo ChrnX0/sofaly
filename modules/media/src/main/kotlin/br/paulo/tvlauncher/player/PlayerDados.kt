@@ -108,7 +108,8 @@ object PlayerDados {
             val url = if (cacheSemSegredo(fonte)) "" else c.url
             put(JSONObject().put("id", c.id).put("nome", c.nome).put("n", c.numero).put("g", c.grupo).put("logo", c.logo)
                 .put("url", url).put("guia", c.guiaId).put("ua", c.agenteUsuario).put("arq", c.arquivoDias)
-                .apply { if (c.adicionado > 0) put("add", c.adicionado) })
+                .apply { if (c.adicionado > 0) put("add", c.adicionado) }
+                .apply { if (c.droppedGuideId.isNotEmpty()) put("dg", c.droppedGuideId) })
         }
     }.toString()
 
@@ -123,16 +124,18 @@ object PlayerDados {
                 else o.optString("url")
             if (url == null || !M3u.urlAceita(url)) null
             else Canal(id, o.optString("nome"), o.optInt("n"), o.optString("g"), o.optString("logo"), url,
-                o.optString("guia"), o.optString("ua"), TvDeVolta.dias(o.optInt("arq")), o.optLong("add").coerceAtLeast(0))
+                o.optString("guia"), o.optString("ua"), TvDeVolta.dias(o.optInt("arq")), o.optLong("add").coerceAtLeast(0),
+                o.optString("dg"))
         }
         // Cache gravado antes do id estável (player-8) ainda tem a URL como id: refaz os ids do mesmo jeito que M3u.ler,
         // senão o favorito migrado não acharia o canal por até 12 h (validade do cache).
-        if (conta != null || lidos.none { IdCanal.pareceUrl(it.id) }) return lidos
-        return M3u.desduplicarIds(lidos.map { c ->
+        if (conta != null || lidos.none { IdCanal.pareceUrl(it.id) }) return SharedGuideId.clean(lidos)
+        // O id é refeito com o tvg-id ORIGINAL (IdCanal.estavel usa o guiaId): o guia repetido só é limpo depois.
+        return SharedGuideId.clean(M3u.desduplicarIds(lidos.map { c ->
             // "Canal N" é o nome de reserva de canal sem nome (M3u.ler): o id dele é o resumo da URL, como na lista nova.
             val nome = if (c.nome == "Canal ${c.numero}") "" else c.nome
             c.copy(id = IdCanal.estavel(c.guiaId, nome, c.grupo, c.url))
-        })
+        }))
     }
 
     /**

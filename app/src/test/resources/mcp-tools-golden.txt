@@ -38,5 +38,5 @@ sistema sala+play ffcca62d6668c78e
 tocar_elemento sala c4aa86413d715294
 tremer_controle sala+play a5d40207c96f0a44
 ver_pedido sala+play 7ede09858de84a3d
-ver_tela sala+play b6c1672861c86c42
+ver_tela sala b6c1672861c86c42
 wake_on_lan sala+play 63f7e73803873be6

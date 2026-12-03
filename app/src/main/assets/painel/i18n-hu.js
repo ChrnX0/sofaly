@@ -2368,6 +2368,14 @@ traduzirPainelCom({T:{
 "Nenhum vídeo ainda.":"Még nincs videó.",
 "esse vídeo não existe":"ez a videó nem létezik",
 "Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"A TV-n a „Ha a TV a kezdőképernyőn marad” beállítás értéke „A kezdőképernyő elsötétül”, ami nem mutat fotókat és videókat. Ha látni szeretnéd őket, állítsd „Képernyővédő” értékre a Beállítások › Képernyő és energia menüben.",
+"transmitir":"átküldés",
+"parar transmissão":"átküldés leállítása",
+"Procurando TVs…":"Tévék keresése…",
+"Nenhuma TV encontrada.":"Nem található tévé.",
+"Escolha a TV.":"Válaszd ki a tévét.",
+"Transmissão parada.":"Az átküldés leállt.",
+"Transmitir para outra TV":"Átküldés másik tévére",
+"nada está tocando para transmitir":"nincs lejátszás, amit át lehetne küldeni",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Eltávolít $1 alkalmazást?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Elrejt $1 alkalmazást?"],
@@ -2618,4 +2626,5 @@ traduzirPainelCom({T:{
 ["^(.+) aberto na TV\\.$","$1 megnyílt a TV-n."],
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","$1 $2 telepítve."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 launcherként fog futni, és olvasni fogja annak adatait."],
+["^Enviando\\ para\\ (.+?)…$","Küldés ide: $1…"],
 ]});

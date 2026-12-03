@@ -96,6 +96,18 @@ import br.paulo.tvlauncher.player.talvezLegendaAuto
 import br.paulo.tvlauncher.player.terminar
 import br.paulo.tvlauncher.player.vigiarAbertura
 import java.util.Locale
+import br.paulo.tvlauncher.player.JuntoNoPlayer
+import br.paulo.tvlauncher.player.atualizarBarra
+import br.paulo.tvlauncher.player.buscarAberturaPronta
+import br.paulo.tvlauncher.player.escolherFaixas
+import br.paulo.tvlauncher.player.falhou
+import br.paulo.tvlauncher.player.ligarJunto
+import br.paulo.tvlauncher.player.pedirMiniatura
+import br.paulo.tvlauncher.player.repetirFala
+import br.paulo.tvlauncher.player.rotuloCapitulo
+import br.paulo.tvlauncher.player.sondar
+import br.paulo.tvlauncher.player.usarTextura
+import br.paulo.tvlauncher.player.vigiarLegenda
 
 /**
  * Player universal, filmes e séries (06/11/2026): toca um vídeo sob demanda (filme ou episódio), com pausa, avançar,
@@ -125,6 +137,8 @@ class VodActivity : Activity() {
         internal const val EXTRA_URL = "url"
         private const val EXTRA_CHAVE_POS = "chave_pos"     // addons: a posição guardada por esta chave, não pelo endereço
         private const val EXTRA_CABECALHOS = "cabecalhos"   // addons: User-Agent/Referer que o addon pediu
+        internal const val EXTRA_ADDON_TIPO = "addon_tipo"  // addons: tipo e id do vídeo, para pedir legenda aos add-ons
+        internal const val EXTRA_ADDON_ID = "addon_id"
         // De quem é a escolha de áudio (Idioma): o filme, ou a SÉRIE inteira (o próximo episódio segue a mesma escolha).
         internal const val EXTRA_IDIOMA = "idioma"
         // O que procurar no OpenSubtitles (LegendaExterna): nome limpo, ano, e temporada/episódio nas séries.
@@ -210,12 +224,13 @@ class VodActivity : Activity() {
          * (só os de [AddonsProtocolo.cabecalhoPermitido]). Com resultado: o fim do episódio decide o próximo.
          */
         fun abrirAddon(act: Activity, codigo: Int, url: String, titulo: String, chavePos: String, episodio: Boolean,
-                       cabecalhos: Map<String, String>) {
+                       cabecalhos: Map<String, String>, addonTipo: String? = null, addonId: String? = null) {
             val b = android.os.Bundle()
             cabecalhos.filterKeys { AddonsProtocolo.cabecalhoPermitido(it) }.forEach { (k, v) -> b.putString(k, v) }
             act.startActivityForResult(Intent(act, VodActivity::class.java)
                 .putExtra(EXTRA_TIPO, if (episodio) TIPO_EPISODIO else TIPO_FILME).putExtra(EXTRA_URL, url).putExtra(EXTRA_TITULO, titulo)
-                .putExtra(EXTRA_CHAVE_POS, chavePos).putExtra(EXTRA_CABECALHOS, b), codigo)
+                .putExtra(EXTRA_CHAVE_POS, chavePos).putExtra(EXTRA_CABECALHOS, b)
+                .putExtra(EXTRA_ADDON_TIPO, addonTipo).putExtra(EXTRA_ADDON_ID, addonId), codigo)
         }
 
         /** "Continuar de onde parou?" vindo de outra TV da casa (degrau 4): o mesmo endereço, a partir de [posMs]. */

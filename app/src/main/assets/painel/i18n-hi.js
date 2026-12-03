@@ -2368,6 +2368,14 @@ traduzirPainelCom({T:{
 "Nenhum vídeo ainda.":"अभी कोई वीडियो नहीं।",
 "esse vídeo não existe":"वह वीडियो मौजूद नहीं है",
 "Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"टीवी पर “जब टीवी होम पर रुका रहे” “होम धीरे-धीरे गहरा होता है” पर सेट है, जो फ़ोटो या वीडियो नहीं दिखाता। उन्हें देखने के लिए सेटिंग्स › स्क्रीन और पावर में इसे “स्क्रीनसेवर” पर बदलें।",
+"transmitir":"कास्ट करें",
+"parar transmissão":"कास्ट रोकें",
+"Procurando TVs…":"टीवी खोजे जा रहे हैं…",
+"Nenhuma TV encontrada.":"कोई टीवी नहीं मिला।",
+"Escolha a TV.":"टीवी चुनें।",
+"Transmissão parada.":"कास्ट रोक दिया गया।",
+"Transmitir para outra TV":"दूसरे टीवी पर कास्ट करें",
+"nada está tocando para transmitir":"कास्ट करने के लिए कुछ नहीं चल रहा",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 ऐप अनइंस्टॉल करें?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 ऐप छिपाएँ?"],
@@ -2618,4 +2626,5 @@ traduzirPainelCom({T:{
 ["^(.+) aberto na TV\\.$","$1 TV पर खुला।"],
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","$1 $2 इंस्टॉल हो गया।"],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 लॉन्चर के रूप में चलेगा और उसका डेटा पढ़ेगा।"],
+["^Enviando\\ para\\ (.+?)…$","$1 को भेजा जा रहा है…"],
 ]});

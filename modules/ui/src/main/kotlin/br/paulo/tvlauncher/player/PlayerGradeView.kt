@@ -11,7 +11,7 @@ import android.view.KeyEvent
 import android.view.View
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.Fundo
-import br.paulo.tvlauncher.Gravacoes
+import br.paulo.tvlauncher.player.Gravacoes
 import br.paulo.tvlauncher.LembretesTv
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Rtl

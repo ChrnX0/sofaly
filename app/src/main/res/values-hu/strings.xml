@@ -580,6 +580,7 @@
     <string name="rede_sub_smb">Windows-, Mac- vagy NAS-mappa</string>
     <string name="rede_sub_webdav">Nextcloud, ownCloud, NAS WebDAV-val</string>
     <string name="rede_sub_link">http-cím, HLS (.m3u8) vagy M3U lista</string>
+    <string name="rede_sub_link_play">http-cím vagy HLS (.m3u8)</string>
     <string name="rede_acao_smb">Megosztott mappa</string>
     <string name="rede_acao_webdav">WebDAV vagy Nextcloud</string>
     <string name="rede_acao_link">Videólink vagy lista</string>
@@ -623,8 +624,10 @@
     <string name="rede_dav_explica">A mappa címe (Nextcloud: cloud.example.com/remote.php/dav/files/FELHASZNÁLÓNEVE). http nélkül a TV https-t használ. Nextcloudon inkább alkalmazásjelszót használjon.</string>
     <string name="rede_dav_endereco">WebDAV-cím</string>
     <string name="rede_link_explica">Egy videó (mp4, mkv…), egy HLS-adatfolyam (.m3u8) vagy egy több videót tartalmazó M3U lista. Itt mentve marad.</string>
+    <string name="rede_link_explica_play">Egy videó (mp4, mkv…) vagy egy HLS-adatfolyam (.m3u8). Itt mentve marad.</string>
     <string name="rede_link_endereco">https://…</string>
     <string name="rede_link_erro">http:// vagy https:// kezdetű címet használjon.</string>
+    <string name="rede_link_lista_play">Ez a link egy videólista. Ez a verzió linkenként egy videót játszik le.</string>
     <string name="rede_plex_titulo">Bejelentkezés a Plexbe</string>
     <string name="rede_plex_explica">A telefonján vagy számítógépén nyissa meg a plex.tv/link oldalt, és írja be az alábbi kódot. Vagy irányítsa a telefon kameráját a QR-kódra.</string>
     <string name="rede_plex_pedindo">Kód kérése a Plextől…</string>
@@ -790,6 +793,11 @@
     <string name="pm_quadros">Igazítás a film képkockasebességéhez</string>
     <string name="pm_qualidade">Minőség</string>
     <string name="pv_sem_titulo">Most nincs előrejelzés</string>
+    <string name="pv_sem_lugar_titulo">Melyik városban van a tévé?</string>
+    <string name="pv_sem_lugar">Az előrejelzéshez a tévének ismernie kell a városát. Csak az időjáráshoz használja.</string>
+    <string name="pv_escolher_cidade">Város kiválasztása</string>
+    <string name="pv_cidade_dica">Város neve</string>
+    <string name="pv_cidade_nao_achei">Ez a város nem található. Próbálj egy közeli nagyobb várost.</string>
     <string name="bu_voz_grupo">Beszéljen</string>
     <string name="bu_falar">Mondja ki, mit keres</string>
     <string name="bu_falar_det">Gyorsabb, mint a távirányítóval gépelni</string>

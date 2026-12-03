@@ -512,6 +512,7 @@
     <string name="rede_sub_smb">Windows, Mac veya NAS klasörü</string>
     <string name="rede_sub_webdav">Nextcloud, ownCloud, WebDAV’lı NAS</string>
     <string name="rede_sub_link">http adresi, HLS (.m3u8) veya M3U listesi</string>
+    <string name="rede_sub_link_play">http adresi veya HLS (.m3u8)</string>
     <string name="rede_acao_smb">Paylaşılan klasör</string>
     <string name="rede_acao_webdav">WebDAV veya Nextcloud</string>
     <string name="rede_acao_link">Video bağlantısı veya liste</string>
@@ -551,8 +552,10 @@
     <string name="rede_dav_explica">Klasör adresi (Nextcloud: cloud.example.com/remote.php/dav/files/KULLANICINIZ). http olmadan TV https kullanır. Nextcloud’da uygulama şifresi tercih edin.</string>
     <string name="rede_dav_endereco">WebDAV adresi</string>
     <string name="rede_link_explica">Bir video (mp4, mkv…), HLS akışı (.m3u8) veya birden çok video içeren M3U listesi. Burada kayıtlı kalır.</string>
+    <string name="rede_link_explica_play">Bir video (mp4, mkv…) veya HLS akışı (.m3u8). Burada kayıtlı kalır.</string>
     <string name="rede_link_endereco">https://…</string>
     <string name="rede_link_erro">http:// veya https:// ile başlayan bir adres kullanın.</string>
+    <string name="rede_link_lista_play">Bu bağlantı bir video listesi. Bu sürüm bağlantı başına bir video oynatır.</string>
     <string name="rede_plex_titulo">Plex’te oturum aç</string>
     <string name="rede_plex_explica">Telefonunuzda veya bilgisayarınızda plex.tv/link’i açın ve aşağıdaki kodu yazın. Ya da telefon kamerasını QR koda tutun.</string>
     <string name="rede_plex_pedindo">Plex’ten kod isteniyor…</string>
@@ -751,6 +754,11 @@
     <string name="pm_quadros">Filmin kare hızına uy</string>
     <string name="pm_qualidade">Kalite</string>
     <string name="pv_sem_titulo">Şu an tahmin yok</string>
+    <string name="pv_sem_lugar_titulo">TV hangi şehirde?</string>
+    <string name="pv_sem_lugar">Hava tahminini göstermek için TV\'nin şehrini bilmesi gerekir. Yalnızca hava durumu için kullanılır.</string>
+    <string name="pv_escolher_cidade">Şehir seç</string>
+    <string name="pv_cidade_dica">Şehir adı</string>
+    <string name="pv_cidade_nao_achei">Bu şehir bulunamadı. Yakındaki daha büyük bir şehri deneyin.</string>
     <string name="bu_voz_grupo">Konuş</string>
     <string name="bu_falar">Ne aradığını söyle</string>
     <string name="bu_falar_det">Kumandayla yazmaktan hızlı</string>

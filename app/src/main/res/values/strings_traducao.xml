@@ -283,6 +283,7 @@
     <string name="at_timer">Timer</string>
     <string name="at_despertador">Alarm</string>
     <string name="vod_vazio_texto">Movies and series come from your TV list. Add one in Settings, Account.</string>
+    <string name="vod_vazio_texto_play">Nothing to show here in this version.</string>
     <string name="vod_adicionar_lista">Add a list</string>
     <string name="uso_recomendado">Recommended</string>
     <string name="aut_nenhuma_acao">no action</string>

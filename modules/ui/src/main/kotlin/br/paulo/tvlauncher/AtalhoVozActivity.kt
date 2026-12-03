@@ -8,6 +8,7 @@ import android.util.Log
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.input.AtalhosVoz
 import br.paulo.tvlauncher.settings.Extras
+import br.paulo.tvlauncher.alarm.Desligamento
 
 /**
  * Atalhos de voz (05/11/2026, bloco 5 do brainstorm). O Gemini da TV não conhece os comandos do launcher, mas sabe
@@ -34,8 +35,10 @@ class AtalhoVozActivity : Activity() {
                 else abrir(CalendarioActivity::class.java)
             // Ideia 8: as telas que a HOME já abre pelos cards. Sem catálogo/sem casa configurada, cada tela mostra o
             // próprio aviso de vazio (como pelo card).
-            AtalhosVoz.Destino.FILMES -> abrir(FilmesActivity::class.java)
-            AtalhosVoz.Destino.SERIES -> abrir(SeriesActivity::class.java)
+            // Na Play os catálogos só viriam das contas de TV, que lá não existem (o manifesto da Play já tira os dois
+            // aliases; aqui é a segunda trava).
+            AtalhosVoz.Destino.FILMES -> if (temCatalogo()) abrir(FilmesActivity::class.java)
+            AtalhosVoz.Destino.SERIES -> if (temCatalogo()) abrir(SeriesActivity::class.java)
             AtalhosVoz.Destino.NA_REDE -> abrir(MidiaRedeActivity::class.java)
             AtalhosVoz.Destino.CASA -> abrir(CasaActivity::class.java)
             AtalhosVoz.Destino.BUSCA -> abrir(BuscaActivity::class.java)
@@ -46,6 +49,8 @@ class AtalhoVozActivity : Activity() {
         }
         finish()
     }
+
+    private fun temCatalogo(): Boolean = PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, BuildConfig.PLAY)
 
     private fun abrir(tela: Class<out Activity>) {
         try { startActivity(Intent(this, tela)) }

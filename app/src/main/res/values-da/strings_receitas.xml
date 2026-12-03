@@ -3,8 +3,9 @@
 <resources>
     <string name="rec_titulo">Hvem er dette tv til?</string>
     <string name="rec_subtitulo">Du kan fortryde det når som helst.</string>
+    <string name="rec_cfg_det">Færdige indstillinger til mormor, børn, gamere eller udlejning. Kan fortrydes.</string>
     <string name="rec_vo">Mormors tv</string>
-    <string name="rec_vo_det">Store kort med navne læst højt, større tekst og en knap til at få hjælp.</string>
+    <string name="rec_vo_det">Store kort med navne læst højt, større tekst og en knap „Bed om hjælp“.</string>
     <string name="rec_criancas">Børnenes tv</string>
     <string name="rec_criancas_det">Kun børneindhold, sengetid og kategorien Spil.</string>
     <string name="rec_gamer">Gamerens tv</string>

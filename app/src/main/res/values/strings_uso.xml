@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Como esta TV vai ser usada (degrau 2, 16/11/2026): UsoTv, BoasVindasActivity, Configurações > Sistema. -->
 <resources>
-    <string name="uso_titulo">How this TV is used</string>
+    <string name="uso_titulo">Settings menu</string>
     <string name="uso_det">Essential hides Home and automations, Remote access and Advanced. Nothing is turned off.</string>
     <string name="uso_simples">Essential</string>
     <string name="uso_completo">Complete</string>
@@ -11,7 +11,7 @@
     <string name="uso_completo_det">Everything: remote control from the phone, home devices, network drive and advanced options.</string>
     <string name="uso_cuidar_longe">Look after from far away</string>
     <string name="uso_cuidar_longe_det">Off until the person who lives there agrees on the TV.</string>
-    <string name="uso_cartoes">Big cards on the home screen</string>
-    <string name="uso_cartoes_det">A few big apps, names read aloud and a \"Get help\" button. Turning it off asks for the PIN.</string>
+    <string name="uso_cartoes">Big cards instead of the home screen</string>
+    <string name="uso_cartoes_det">A few big apps, names read aloud and an \"Ask for help\" button (once a family phone is set up). Turning it off asks for the PIN.</string>
     <string name="uso_trocar_det">Now: %1$s.</string>
 </resources>
