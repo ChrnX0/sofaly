@@ -7,7 +7,7 @@
     <string name="strip_desc_apps">Minden telepített</string>
     <string name="strip_desc_tools">Ébresztő, időjárás és beállítások</string>
     <string name="strip_apps_count">%1$d alkalmazás</string>
-    <string name="st_desc">A világ leírása</string>
+    <string name="st_desc">A kategória leírása</string>
     <string name="st_desc_fixa">Rögzített mondat</string>
     <string name="st_desc_viva">Mi szól most</string>
     <string name="st_formato">Kártyák alakja</string>
@@ -38,7 +38,7 @@
     <string name="st_grade2">2 soros rács</string>
     <string name="st_redondo">Kerek</string>
     <string name="st_so_escolhido">Csak a kijelölt</string>
-    <string name="wo_cards">Kártyaforma ebben a világban</string>
+    <string name="wo_cards">Kártyák alakja ebben a kategóriában</string>
     <string name="wo_cards_geral">Ugyanaz, mint a Finomhangolásban (%1$s)</string>
     <string name="st_telas">Képernyők stílusa</string>
     <string name="st_telas_gaveta">Fiók</string>
@@ -54,7 +54,7 @@
     <string name="st_personalidade">Kártyaikonok</string>
     <string name="st_pers_cor">Saját szín</string>
     <string name="st_pers_brilho">Színes ragyogás</string>
-    <string name="st_anim_mundo">Világ animáció</string>
+    <string name="st_anim_mundo">A kategória animációja</string>
     <string name="st_anim_cena">Kis jelenet</string>
     <string name="st_anim_luz">Fénycsík</string>
     <string name="st_anim_pulo">Pattanás és fény</string>

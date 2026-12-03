@@ -7,7 +7,7 @@
     <string name="strip_desc_apps">Yüklü her şey</string>
     <string name="strip_desc_tools">Alarm, hava durumu ve ayarlar</string>
     <string name="strip_apps_count">%1$d uygulama</string>
-    <string name="st_desc">Dünya açıklaması</string>
+    <string name="st_desc">Kategori açıklaması</string>
     <string name="st_desc_fixa">Sabit cümle</string>
     <string name="st_desc_viva">Şu an ne var</string>
     <string name="st_formato">Kart biçimi</string>
@@ -38,7 +38,7 @@
     <string name="st_grade2">2 sıralı ızgara</string>
     <string name="st_redondo">Yuvarlak</string>
     <string name="st_so_escolhido">Yalnızca seçili</string>
-    <string name="wo_cards">Bu dünyada kart biçimi</string>
+    <string name="wo_cards">Bu kategoride kart şekli</string>
     <string name="wo_cards_geral">İnce ayardaki gibi (%1$s)</string>
     <string name="st_telas">Ekran stili</string>
     <string name="st_telas_gaveta">Çekmece</string>
@@ -54,7 +54,7 @@
     <string name="st_personalidade">Kart simgeleri</string>
     <string name="st_pers_cor">Kendi rengi</string>
     <string name="st_pers_brilho">Renk parıltısı</string>
-    <string name="st_anim_mundo">Dünya animasyonu</string>
+    <string name="st_anim_mundo">Kategori simgesi hareketi</string>
     <string name="st_anim_cena">Küçük sahne</string>
     <string name="st_anim_luz">Işık izi</string>
     <string name="st_anim_pulo">Zıpla ve parla</string>

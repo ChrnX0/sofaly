@@ -7,7 +7,7 @@
     <string name="strip_desc_apps">Vše nainstalované</string>
     <string name="strip_desc_tools">Budík, počasí a nastavení</string>
     <string name="strip_apps_count">%1$d aplikací</string>
-    <string name="st_desc">Popis světa</string>
+    <string name="st_desc">Popis kategorie</string>
     <string name="st_desc_fixa">Pevná věta</string>
     <string name="st_desc_viva">Co právě běží</string>
     <string name="st_formato">Tvar karet</string>
@@ -45,7 +45,7 @@
     <string name="st_grade2">Mřížka ve 2 řadách</string>
     <string name="st_redondo">Kulaté</string>
     <string name="st_so_escolhido">Jen vybraná</string>
-    <string name="wo_cards">Tvar karet v tomto světě</string>
+    <string name="wo_cards">Tvar karet v této kategorii</string>
     <string name="wo_cards_geral">Stejné jako v Jemném ladění (%1$s)</string>
     <string name="st_proprios">Karty zkratek</string>
     <string name="st_proprios_branco">Bílé</string>
@@ -54,7 +54,7 @@
     <string name="st_personalidade">Ikony karet</string>
     <string name="st_pers_cor">Vlastní barva</string>
     <string name="st_pers_brilho">Záře barvy</string>
-    <string name="st_anim_mundo">Animace světa</string>
+    <string name="st_anim_mundo">Animace kategorie</string>
     <string name="st_anim_cena">Malá scéna</string>
     <string name="st_anim_luz">Světelná stopa</string>
     <string name="st_anim_pulo">Poskok a záře</string>

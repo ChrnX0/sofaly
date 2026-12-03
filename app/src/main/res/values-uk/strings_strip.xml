@@ -7,7 +7,7 @@
     <string name="strip_desc_apps">Усе встановлене</string>
     <string name="strip_desc_tools">Будильник, погода й налаштування</string>
     <string name="strip_apps_count">Застосунків: %1$d</string>
-    <string name="st_desc">Опис світу</string>
+    <string name="st_desc">Опис категорії</string>
     <string name="st_desc_fixa">Фіксована фраза</string>
     <string name="st_desc_viva">Що зараз іде</string>
     <string name="st_formato">Форма карток</string>
@@ -39,9 +39,9 @@
     <string name="st_grade2">Сітка у 2 ряди</string>
     <string name="st_redondo">Кругла</string>
     <string name="st_so_escolhido">Лише вибрана</string>
-    <string name="wo_cards">Форма карток у цьому світі</string>
+    <string name="wo_cards">Форма карток у цій категорії</string>
     <string name="wo_cards_geral">Як у Точному налаштуванні (%1$s)</string>
-    <string name="st_anim_mundo">Анімація світу</string>
+    <string name="st_anim_mundo">Анімація категорії</string>
     <string name="st_anim_cena">Маленька сцена</string>
     <string name="st_anim_luz">Світловий слід</string>
     <string name="st_anim_pulo">Стрибок і сяйво</string>
