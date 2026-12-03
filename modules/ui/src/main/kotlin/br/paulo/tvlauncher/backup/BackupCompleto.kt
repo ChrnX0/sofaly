@@ -80,6 +80,7 @@ object BackupCompleto {
      * "atualizador", "aviso_tv" e "loja_curada" (estado passageiro ou cache baixado de novo).
      */
     val FORA_DE_PROPOSITO = setOf("confirmacoes",
+        "cast_pins",   // certificados fixados dos Chromecasts (03/12/2026): confiança de ESTA TV, outra TV refaz o pino no 1º envio
         "browser_hist",   // histórico do navegador por perfil (02/12/2026): o que cada pessoa visitou é privado e não viaja no backup
         "home_vpn_local",   // "nós fixamos esta VPN" só vale no aparelho que fixou (HomeVpn.aplicada)
         "familia_link", "familia_vistos", "plugins",   // vistos: passageiros, números dos celulares
