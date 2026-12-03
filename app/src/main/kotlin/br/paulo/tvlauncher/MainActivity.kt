@@ -643,6 +643,9 @@ class MainActivity : Activity() {
         vigiaTela?.let { runCatching { unregisterReceiver(it) } }; vigiaTela = null
         rede.shutdownNow()
         ui.removeCallbacks(tarefaTocando)   // a pílula Tocando agora não confere mais nada numa Activity morta
+        // Cada recriar() deixa uma Activity velha: o que ainda esperava na fila dela (encolher a dica da ilha, prévia do tema,
+        // congelar atrás, religar a ilha) não pode rodar nem segurá-la na memória depois de morta.
+        ui.removeCallbacksAndMessages(null)
         // Cada recriar() (troca de tema) cria uma Activity nova com a sua própria fila: sem isto a thread "Apps"
         // da Activity velha ficava viva para sempre. shutdown (não Now): deixa terminar uma carga em curso.
         filaApps.shutdown()
