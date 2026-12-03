@@ -121,9 +121,7 @@ internal fun MainActivity.vigiarTela() {
                         if (homeNaFrente) SplashOverlay.show(this@vigiarTela) else splashPendenteAte = agora + 3000L
                     }
                     abrirIlhaAoAcordar()
-                    // "Abrir ao ligar" também ao acordar do descanso (bloco 7: o "...e ao sair do standby" dele)
-                    // Só com a HOME na frente (revisor 26/11): acordar por Cast, despertador ou com um app aberto não cobre o que está lá.
-                    if (CardMenu.onWake(ctx)) CardMenu.bootApp(ctx)?.let { p -> ui.postDelayed({ if (!isDestroyed && homeNaFrente) abrir(p) }, CardMenu.delayMs(ctx)) }
+                    // "Abrir ao ligar" ao acordar: é o StartupApp (KEY_WAKE) quem abre, com os freios de lá (caça 03/12/2026).
                     if (homeNaFrente) { ui.removeCallbacks(tarefaQuemVe); ui.postDelayed(tarefaQuemVe, 1500) }
                 }
             }

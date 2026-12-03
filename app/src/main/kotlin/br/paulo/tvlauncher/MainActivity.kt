@@ -408,9 +408,8 @@ class MainActivity : Activity() {
         ui.removeCallbacks(tarefaProgresso); ui.postDelayed(tarefaProgresso, ateAViradaDoMinuto())
         // A HOME foi recriada (pouca memória) e o pedido de PIN de um app travado veio no Intent do onCreate.
         br.paulo.tvlauncher.home.TravaCartaoTv.doIntent(intent)?.let { abrir(it) }
-        // "Abrir ao ligar" (menu do card, bloco 4 do clone): na 1ª HOME depois de a TV ligar do zero, abre o app escolhido.
-        // Só se a HOME ainda estiver na frente depois da espera (revisor 26/11: a pessoa já podia estar em outro app).
-        br.paulo.tvlauncher.home.CardMenu.takeBootApp(this)?.let { p -> ui.postDelayed({ if (!isDestroyed && homeNaFrente) abrir(p) }, br.paulo.tvlauncher.home.CardMenu.delayMs(this)) }
+        // "Abrir ao ligar" do menu do card é a escolha de "Ao ligar a TV" (StartupApp): quem abre é o BootReceiver e, ao
+        // acordar, o ouvinte do StartupApp (caça 03/12/2026: antes eram dois sistemas e este abria só no boot, após 1 s).
         // #541: "Ajudar outras casas" aceito sob um texto mais velho já parou de mandar; pergunta de novo, uma vez, só com a
         // HOME na frente (nunca por cima de quem está assistindo).
         ui.postDelayed({ if (!isDestroyed && homeNaFrente) HelpOtherHomesActivity.reaskIfChanged(this) }, 2_000)
