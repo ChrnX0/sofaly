@@ -21,6 +21,8 @@ import java.io.InputStream
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
 import org.json.JSONObject
+import br.paulo.tvlauncher.BuildConfig
+import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.txt
