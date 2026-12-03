@@ -1,0 +1,116 @@
+package br.paulo.onetv.celular.fluxos
+
+import br.paulo.onetv.celular.Pareamento
+import java.math.BigInteger
+import java.net.InetAddress
+import java.net.InetSocketAddress
+import javax.net.ssl.SSLServerSocket
+import java.security.KeyPairGenerator
+import java.security.KeyStore
+import java.util.Date
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.Executors
+import javax.net.ssl.KeyManagerFactory
+import javax.net.ssl.SSLContext
+import javax.security.auth.x500.X500Principal
+import org.robolectric.shadows.ShadowLooper
+
+/**
+ * Uma TV de mentira para os testes de fluxo do celular (03/12/2026): o https do painel em 127.0.0.1:8444 (o ApiTv usa
+ * sempre Pareamento.PORTA_HTTPS), com um certificado próprio gerado na hora. [fp] é a impressão dele, a mesma que a TV
+ * põe no QR: a TV salva com ip 127.0.0.1 e esse fp passa pela fixação de verdade do app.
+ * Guarda cada pedido (método, caminho com a consulta, cabeçalhos em minúsculas, corpo) e responde o JSON combinado
+ * por caminho (sem combinação: 404). [parar] no @After.
+ */
+class TvFalsa(porta: Int = Pareamento.PORTA_HTTPS) {
+    data class Pedido(val metodo: String, val caminho: String, val cabecalhos: Map<String, String>, val corpo: String)
+
+    val pedidos = CopyOnWriteArrayList<Pedido>()
+    private val respostas = ConcurrentHashMap<String, Pair<Int, String>>()
+    val fp: String
+    private val servidor: SSLServerSocket
+    private val threads = Executors.newCachedThreadPool()
+
+    init {
+        val par = KeyPairGenerator.getInstance("RSA").apply { initialize(2048) }.generateKeyPair()
+        @Suppress("DEPRECATION")
+        val cert = org.bouncycastle.x509.X509V3CertificateGenerator().apply {
+            setSerialNumber(BigInteger.valueOf(System.nanoTime()))
+            setIssuerDN(X500Principal("CN=tv"))
+            setSubjectDN(X500Principal("CN=tv"))
+            setNotBefore(Date(System.currentTimeMillis() - 60_000))
+            setNotAfter(Date(System.currentTimeMillis() + 86_400_000))
+            setPublicKey(par.public)
+            setSignatureAlgorithm("SHA256WithRSAEncryption")
+        }.generate(par.private)
+        fp = Pareamento.impressao(cert.encoded)
+        val senha = "teste".toCharArray()
+        val loja = KeyStore.getInstance("PKCS12").apply { load(null); setKeyEntry("tv", par.private, senha, arrayOf(cert)) }
+        val kmf = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm()).apply { init(loja, senha) }
+        val tls = SSLContext.getInstance("TLS").apply { init(kmf.keyManagers, null, null) }
+        // Servidor https mínimo (o android.jar do teste não traz o com.sun.net.httpserver): uma conexão por pedido.
+        servidor = (tls.serverSocketFactory.createServerSocket() as SSLServerSocket).apply {
+            reuseAddress = true
+            bind(InetSocketAddress(InetAddress.getByName("127.0.0.1"), porta))
+        }
+        Thread({
+            while (!servidor.isClosed) {
+                val s = runCatching { servidor.accept() }.getOrNull() ?: continue
+                threads.execute { runCatching { atender(s) }; runCatching { s.close() } }
+            }
+        }, "TvFalsa").apply { isDaemon = true }.start()
+    }
+
+    private fun atender(s: java.net.Socket) {
+        s.soTimeout = 5_000
+        val ent = java.io.BufferedInputStream(s.getInputStream())
+        fun linha(): String {
+            val b = java.io.ByteArrayOutputStream()
+            while (true) {
+                val c = ent.read()
+                if (c < 0 || c == '\n'.code) break
+                if (c != '\r'.code) b.write(c)
+            }
+            return b.toString(Charsets.UTF_8)
+        }
+        val (metodo, caminho) = linha().split(' ').let { it[0] to it.getOrElse(1) { "/" } }
+        val cab = linkedMapOf<String, String>()
+        while (true) {
+            val l = linha()
+            if (l.isEmpty()) break
+            cab[l.substringBefore(':').trim().lowercase()] = l.substringAfter(':').trim()
+        }
+        val tam = cab["content-length"]?.toIntOrNull() ?: 0
+        val corpo = ByteArray(tam).also { var n = 0; while (n < tam) { val r = ent.read(it, n, tam - n); if (r < 0) break; n += r } }
+        pedidos += Pedido(metodo, caminho, cab, corpo.toString(Charsets.UTF_8))
+        val (codigo, json) = respostas[caminho.substringBefore('?')] ?: (404 to """{"erro":"nao_achado"}""")
+        val b = json.toByteArray()
+        val saida = s.getOutputStream()
+        saida.write(("HTTP/1.1 $codigo X\r\nContent-Type: application/json\r\nContent-Length: ${b.size}\r\n" +
+            "Connection: close\r\n\r\n").toByteArray())
+        saida.write(b); saida.flush()
+    }
+
+    /** Resposta combinada para um caminho (sem a consulta). */
+    fun responder(caminho: String, json: String, codigo: Int = 200) { respostas[caminho] = codigo to json }
+
+    fun parar() { runCatching { servidor.close() }; threads.shutdownNow() }
+
+    companion object {
+        /**
+         * O ApiTv usa threads de verdade e a tela recebe a resposta pela fila da thread principal (pausada no
+         * Robolectric): roda a fila até [condicao] valer, no máximo [ms].
+         */
+        fun esperar(ms: Long = 5_000, condicao: () -> Boolean): Boolean {
+            val fim = System.currentTimeMillis() + ms
+            while (System.currentTimeMillis() < fim) {
+                ShadowLooper.idleMainLooper()
+                if (condicao()) return true
+                Thread.sleep(20)
+            }
+            ShadowLooper.idleMainLooper()
+            return condicao()
+        }
+    }
+}

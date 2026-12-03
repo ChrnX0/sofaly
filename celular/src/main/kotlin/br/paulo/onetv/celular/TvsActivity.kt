@@ -235,10 +235,9 @@ class TvsActivity : Activity() {
             return
         }
         val salvas = Tvs.lista(this)
-        // A mesma TV de antes: pelo nome no Tailscale (único) ou, numa casa só, pelo IP. Com várias casas o IP não basta.
-        val antiga = salvas.firstOrNull { lido.ts.isNotEmpty() && it.ts == lido.ts }
-            ?: salvas.firstOrNull { lido.id.isNotEmpty() && it.id == lido.id }
-            ?: salvas.filter { it.ip == lido.ip }.takeIf { it.size == 1 && Pareamento.casas(salvas).size <= 1 }?.first()
+        // A mesma TV de antes: pelo nome no Tailscale (único), pelo id ou, numa casa só, pelo IP (se o id não diz que é
+        // outra). Com várias casas o IP não basta (Pareamento.antigaDoQr).
+        val antiga = Pareamento.antigaDoQr(salvas, lido)
         // Certificado diferente do que o app conhecia (TV renovou, ou um QR que não veio da TV): nada da TV antiga passa
         // para a nova. Esquece a entrada com a chave de aparelho e as do relay (senão a chave ia, sem PIN, para quem tem o
         // certificado novo) e não herda o nome no Tailscale (revisão de segurança 02/12/2026). O PIN é pedido de novo.
@@ -277,9 +276,9 @@ class TvsActivity : Activity() {
             val campo = android.widget.EditText(this).apply { setHint(R.string.cel_casa_dica); isSingleLine = true }
             AlertDialog.Builder(this).setTitle(R.string.cel_casa_nova).setView(campo)
                 .setPositiveButton(android.R.string.ok) { _, _ ->
-                    val n = Pareamento.nomeCasa(campo.text.toString())
-                    // Sem nome, ou um nome igual a uma casa existente: fica nela (não cria duas casas iguais).
-                    aoEscolher(n)
+                    // Sem nome, o nome da casa padrão ou o de uma casa existente (sem olhar maiúsculas): fica nela (não
+                    // cria duas casas com o mesmo título na lista).
+                    aoEscolher(Pareamento.casaDigitada(campo.text.toString(), casas, getString(R.string.cel_casa_padrao)))
                 }
                 .setNegativeButton(android.R.string.cancel, null).show()
         }.setNegativeButton(android.R.string.cancel, null).show()
