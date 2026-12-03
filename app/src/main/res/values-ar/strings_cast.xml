@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Transmitir (Google Cast) para outra TV no player. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="cast_menu">البث إلى تلفزيون</string>
+    <string name="cast_parar">إيقاف البث إلى %1$s</string>
+    <string name="cast_parou">تم إيقاف البث</string>
+    <string name="cast_escolha">البث إلى</string>
+    <string name="cast_buscando">جارٍ البحث عن أجهزة تلفزيون على شبكتك…</string>
+    <string name="cast_nenhuma">لم يتم العثور على تلفزيون. شغّله وصِله بالشبكة نفسها.</string>
+    <string name="cast_enviando">جارٍ الإرسال إلى %1$s…</string>
+    <string name="cast_tocando">يتم التشغيل على %1$s</string>
+    <string name="cast_falhou">تعذّر الإرسال إلى %1$s</string>
+    <string name="cast_identidade">الجهاز %1$s ليس هو نفسه السابق، لذلك لم يُرسَل شيء.</string>
+    <string name="cast_nao_da">لا يمكن بث هذه القناة من هنا.</string>
+</resources>

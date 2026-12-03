@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Transmitir (Google Cast) para outra TV no player. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="cast_menu">แคสต์ไปยังทีวี</string>
+    <string name="cast_parar">หยุดแคสต์ไปยัง %1$s</string>
+    <string name="cast_parou">หยุดแคสต์แล้ว</string>
+    <string name="cast_escolha">แคสต์ไปยัง</string>
+    <string name="cast_buscando">กำลังค้นหาทีวีในเครือข่ายของคุณ…</string>
+    <string name="cast_nenhuma">ไม่พบทีวี เปิดทีวีและเชื่อมต่อกับเครือข่ายเดียวกัน</string>
+    <string name="cast_enviando">กำลังส่งไปยัง %1$s…</string>
+    <string name="cast_tocando">กำลังเล่นบน %1$s</string>
+    <string name="cast_falhou">ส่งไปยัง %1$s ไม่สำเร็จ</string>
+    <string name="cast_identidade">%1$s ไม่ใช่อุปกรณ์เดิม จึงไม่ได้ส่งอะไรไป</string>
+    <string name="cast_nao_da">ช่องนี้แคสต์จากที่นี่ไม่ได้</string>
+</resources>

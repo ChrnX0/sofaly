@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Transmitir (Google Cast) para outra TV no player. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="cast_menu">Odeslat na televizi</string>
+    <string name="cast_parar">Zastavit odesílání na %1$s</string>
+    <string name="cast_parou">Odesílání zastaveno</string>
+    <string name="cast_escolha">Odeslat na</string>
+    <string name="cast_buscando">Hledám televize ve vaší síti…</string>
+    <string name="cast_nenhuma">Žádná televize nenalezena. Zapněte ji a připojte ke stejné síti.</string>
+    <string name="cast_enviando">Odesílám na %1$s…</string>
+    <string name="cast_tocando">Přehrává se na %1$s</string>
+    <string name="cast_falhou">Nepodařilo se odeslat na %1$s</string>
+    <string name="cast_identidade">%1$s není stejné zařízení jako dříve, proto nebylo nic odesláno.</string>
+    <string name="cast_nao_da">Tento kanál odsud nelze odeslat.</string>
+</resources>

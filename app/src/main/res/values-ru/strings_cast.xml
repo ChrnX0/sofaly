@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Transmitir (Google Cast) para outra TV no player. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="cast_menu">Транслировать на телевизор</string>
+    <string name="cast_parar">Остановить трансляцию на %1$s</string>
+    <string name="cast_parou">Трансляция остановлена</string>
+    <string name="cast_escolha">Транслировать на</string>
+    <string name="cast_buscando">Ищем телевизоры в вашей сети…</string>
+    <string name="cast_nenhuma">Телевизор не найден. Включите его и подключите к той же сети.</string>
+    <string name="cast_enviando">Отправка на %1$s…</string>
+    <string name="cast_tocando">Воспроизводится на %1$s</string>
+    <string name="cast_falhou">Не удалось отправить на %1$s</string>
+    <string name="cast_identidade">%1$s — не то устройство, что было раньше, поэтому ничего не отправлено.</string>
+    <string name="cast_nao_da">Этот канал нельзя транслировать отсюда.</string>
+</resources>

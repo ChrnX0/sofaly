@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Transmitir (Google Cast) para outra TV no player. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="cast_menu">Truyền lên TV</string>
+    <string name="cast_parar">Dừng truyền lên %1$s</string>
+    <string name="cast_parou">Đã dừng truyền</string>
+    <string name="cast_escolha">Truyền lên</string>
+    <string name="cast_buscando">Đang tìm TV trong mạng của bạn…</string>
+    <string name="cast_nenhuma">Không tìm thấy TV. Hãy bật TV và kết nối cùng mạng.</string>
+    <string name="cast_enviando">Đang gửi tới %1$s…</string>
+    <string name="cast_tocando">Đang phát trên %1$s</string>
+    <string name="cast_falhou">Không gửi được tới %1$s</string>
+    <string name="cast_identidade">%1$s không phải thiết bị trước đây nên chưa gửi gì.</string>
+    <string name="cast_nao_da">Không thể truyền kênh này từ đây.</string>
+</resources>

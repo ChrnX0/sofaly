@@ -1,0 +1,38 @@
+package br.paulo.tvlauncher.cast
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class CastPlanTest {
+    private fun ok(r: CastPlan.Result) = (r as CastPlan.Result.Ok).job
+    private fun why(r: CastPlan.Result) = (r as CastPlan.Result.Blocked).why
+
+    @Test fun extensaoSemConsultaNemFragmento() {
+        assertEquals("m3u8", CastPlan.extensionOf("https://a.com/x/live.M3U8?token=a.b#t.mp4"))
+        assertNull(CastPlan.extensionOf("http://servidor:8080/usuario/senha/12345"))
+        assertNull(CastPlan.extensionOf("http://servidor.com"))
+        assertNull(CastPlan.extensionOf("http://servidor.com/pasta.v2/arquivo"))
+    }
+
+    @Test fun tipoPelaExtensaoESemExtensaoPeloAoVivo() {
+        assertEquals("application/x-mpegURL", ok(CastPlan.of("https://a.com/c.m3u8", live = true)).contentType)
+        assertEquals("video/mp4", ok(CastPlan.of("https://a.com/f.mp4", live = false)).contentType)
+        assertEquals("video/mp2t", ok(CastPlan.of("https://a.com/u/p/9", live = true)).contentType)
+        assertEquals("video/mp4", ok(CastPlan.of("https://a.com/u/p/9", live = false)).contentType)
+        assertTrue(ok(CastPlan.of("https://a.com/c.m3u8", live = true)).live)
+    }
+
+    @Test fun trazTituloImagemEPosicao() {
+        val j = ok(CastPlan.of("https://a.com/f.mp4", live = false, title = "Filme", imageUrl = "https://a.com/i.jpg", startSeconds = 90.0))
+        assertEquals("Filme", j.title); assertEquals("https://a.com/i.jpg", j.imageUrl); assertEquals(90.0, j.startSeconds!!, 0.0)
+    }
+
+    @Test fun bloqueiaOQueONaoTocaNoChromecast() {
+        assertEquals(CastCompat.Verdict.LocalOnly, why(CastPlan.of("http://localhost:8096/v.mp4", live = false)))
+        assertEquals(CastCompat.Verdict.NeedsHeaders, why(CastPlan.of("https://a.com/c.m3u8", userAgent = "VLC/3", live = true)))
+        assertEquals(CastCompat.Verdict.NotHttp, why(CastPlan.of("rtmp://a.com/c", live = true)))
+        assertEquals(CastCompat.Verdict.Container, why(CastPlan.of("https://a.com/f.mkv", live = false)))
+    }
+}

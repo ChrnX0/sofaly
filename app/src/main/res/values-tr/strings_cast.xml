@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Transmitir (Google Cast) para outra TV no player. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="cast_menu">Bir TV\'ye yayınla</string>
+    <string name="cast_parar">%1$s cihazına yayını durdur</string>
+    <string name="cast_parou">Yayın durduruldu</string>
+    <string name="cast_escolha">Şuraya yayınla</string>
+    <string name="cast_buscando">Ağınızdaki TV\'ler aranıyor…</string>
+    <string name="cast_nenhuma">TV bulunamadı. Açın ve aynı ağa bağlayın.</string>
+    <string name="cast_enviando">%1$s cihazına gönderiliyor…</string>
+    <string name="cast_tocando">%1$s üzerinde oynatılıyor</string>
+    <string name="cast_falhou">%1$s cihazına gönderilemedi</string>
+    <string name="cast_identidade">%1$s daha önceki cihaz değil, bu yüzden hiçbir şey gönderilmedi.</string>
+    <string name="cast_nao_da">Bu kanal buradan yayınlanamaz.</string>
+</resources>

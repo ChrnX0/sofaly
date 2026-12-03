@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Transmitir (Google Cast) para outra TV no player. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="cast_menu">Transmisikan ke TV</string>
+    <string name="cast_parar">Hentikan transmisi ke %1$s</string>
+    <string name="cast_parou">Transmisi dihentikan</string>
+    <string name="cast_escolha">Transmisikan ke</string>
+    <string name="cast_buscando">Mencari TV di jaringan Anda…</string>
+    <string name="cast_nenhuma">TV tidak ditemukan. Nyalakan dan sambungkan ke jaringan yang sama.</string>
+    <string name="cast_enviando">Mengirim ke %1$s…</string>
+    <string name="cast_tocando">Diputar di %1$s</string>
+    <string name="cast_falhou">Tidak dapat mengirim ke %1$s</string>
+    <string name="cast_identidade">%1$s bukan perangkat yang sama seperti sebelumnya, jadi tidak ada yang dikirim.</string>
+    <string name="cast_nao_da">Saluran ini tidak dapat ditransmisikan dari sini.</string>
+</resources>

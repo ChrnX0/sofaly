@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Transmitir (Google Cast) para outra TV no player. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="cast_menu">Casta till en tv</string>
+    <string name="cast_parar">Sluta casta till %1$s</string>
+    <string name="cast_parou">Castningen stoppad</string>
+    <string name="cast_escolha">Casta till</string>
+    <string name="cast_buscando">Söker efter tv-apparater i ditt nätverk…</string>
+    <string name="cast_nenhuma">Ingen tv hittades. Slå på den och anslut den till samma nätverk.</string>
+    <string name="cast_enviando">Skickar till %1$s…</string>
+    <string name="cast_tocando">Spelas på %1$s</string>
+    <string name="cast_falhou">Kunde inte skicka till %1$s</string>
+    <string name="cast_identidade">%1$s är inte samma enhet som förut, så inget skickades.</string>
+    <string name="cast_nao_da">Den här kanalen kan inte castas härifrån.</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Transmitir (Google Cast) para outra TV no player. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="cast_menu">Cast til et tv</string>
+    <string name="cast_parar">Stop casting til %1$s</string>
+    <string name="cast_parou">Casting stoppet</string>
+    <string name="cast_escolha">Cast til</string>
+    <string name="cast_buscando">Leder efter tv på dit netværk…</string>
+    <string name="cast_nenhuma">Intet tv fundet. Tænd det, og forbind det til samme netværk.</string>
+    <string name="cast_enviando">Sender til %1$s…</string>
+    <string name="cast_tocando">Afspiller på %1$s</string>
+    <string name="cast_falhou">Kunne ikke sende til %1$s</string>
+    <string name="cast_identidade">%1$s er ikke den samme enhed som før, så intet blev sendt.</string>
+    <string name="cast_nao_da">Denne kanal kan ikke castes herfra.</string>
+</resources>

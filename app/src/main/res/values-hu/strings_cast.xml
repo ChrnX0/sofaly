@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Transmitir (Google Cast) para outra TV no player. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="cast_menu">Átküldés tévére</string>
+    <string name="cast_parar">Átküldés leállítása: %1$s</string>
+    <string name="cast_parou">Az átküldés leállt</string>
+    <string name="cast_escolha">Átküldés ide:</string>
+    <string name="cast_buscando">Tévék keresése a hálózaton…</string>
+    <string name="cast_nenhuma">Nem található tévé. Kapcsold be, és csatlakoztasd ugyanahhoz a hálózathoz.</string>
+    <string name="cast_enviando">Küldés ide: %1$s…</string>
+    <string name="cast_tocando">Lejátszás itt: %1$s</string>
+    <string name="cast_falhou">Nem sikerült elküldeni ide: %1$s</string>
+    <string name="cast_identidade">A(z) %1$s nem ugyanaz az eszköz, mint korábban, ezért semmi sem lett elküldve.</string>
+    <string name="cast_nao_da">Ez a csatorna innen nem küldhető át.</string>
+</resources>

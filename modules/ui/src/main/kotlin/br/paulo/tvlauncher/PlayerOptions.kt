@@ -5,6 +5,10 @@ import android.view.KeyEvent
 import android.view.View
 import androidx.media3.common.C
 import br.paulo.tvlauncher.alarm.Datas
+import br.paulo.tvlauncher.cast.CastDevice
+import br.paulo.tvlauncher.cast.CastPlan
+import br.paulo.tvlauncher.cast.CastSession
+import br.paulo.tvlauncher.network.CastToTv
 import br.paulo.tvlauncher.input.AvancoSegurado
 import br.paulo.tvlauncher.input.EfeitosSom
 import br.paulo.tvlauncher.listen.SomNoFone
@@ -64,11 +68,49 @@ internal fun PlayerActivity.opcoes() {
             menu += PlayerMenu.chave(this, getString(R.string.acess_voz), EfeitosSom.vozClara(this)) { alternarSom(c, PlayerAcessivel.VOZ_CLARA) }
         }
         menu += PlayerMenu.abre(getString(R.string.fone_menu), getString(if (SomNoFone.ligado) R.string.pm_ligado else R.string.pm_desligado)) { SomNoFone.janela(this) }
+        // Transmitir para um Chromecast / TV com Cast da casa (só o ao vivo daqui; filmes e fotos vêm depois).
+        if (arquivo == null && player != null) {
+            val d = CastToTv.destino
+            menu += PlayerMenu.acao(if (CastToTv.transmitindo && d != null) getString(R.string.cast_parar, d.name) else getString(R.string.cast_menu)) { transmitir(c) }
+        }
         if (BetweenTvs.on(this)) {
             menu += PlayerMenu.acao(getString(R.string.junto_menu)) { junto?.menu(c.nome, BetweenTvs.forTogether(this)) }
             menu += PlayerMenu.acao(getString(R.string.cont_menu)) { junto?.enviarPara(c.nome, BetweenTvs.forTogether(this), 0L, null) }
         }
         menu
+    }
+}
+
+/** "Transmitir para a TV": para a transmissão em curso ou procura os aparelhos Cast e deixa escolher para onde mandar o canal. */
+internal fun PlayerActivity.transmitir(c: Canal) {
+    if (CastToTv.transmitindo) { CastToTv.parar(); mostrarAvisoBreve(getString(R.string.cast_parou)); return }
+    val atualC = emCurso(c)
+    val logo = c.logo.takeIf { it.startsWith("https://") }
+    val plano = CastPlan.of(atualC.url, userAgent = c.agenteUsuario, live = true, title = c.nome, imageUrl = logo)
+    if (plano !is CastPlan.Result.Ok) { mostrarAvisoBreve(getString(R.string.cast_nao_da), 6_000); return }
+    mostrarAviso(getString(R.string.cast_buscando))
+    CastToTv.procurar(this) { aparelhos ->
+        runOnUiThread {
+            if (isFinishing || isDestroyed) return@runOnUiThread
+            if (aparelhos.isEmpty()) { mostrarAvisoBreve(getString(R.string.cast_nenhuma), 6_000); return@runOnUiThread }
+            esconderAviso()
+            Estilo.lista(this, getString(R.string.cast_escolha), aparelhos.map { it.name }) { i -> enviarParaCast(aparelhos[i], plano.job) }
+        }
+    }
+}
+
+private fun PlayerActivity.enviarParaCast(d: CastDevice, job: CastSession.Job) {
+    mostrarAviso(getString(R.string.cast_enviando, d.name))
+    player?.playWhenReady = false   // o som fica só na TV de destino
+    var tocou = false
+    CastToTv.enviar(this, d, job) { st, identidadeMudou ->
+        runOnUiThread {
+            if (isFinishing || isDestroyed) return@runOnUiThread
+            when {
+                st is CastSession.State.Playing && !tocou -> { tocou = true; mostrarAvisoBreve(getString(R.string.cast_tocando, d.name)) }
+                st is CastSession.State.Failed -> mostrarAvisoBreve(getString(if (identidadeMudou) R.string.cast_identidade else R.string.cast_falhou, d.name), 8_000)
+            }
+        }
     }
 }
 

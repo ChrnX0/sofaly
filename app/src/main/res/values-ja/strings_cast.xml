@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Transmitir (Google Cast) para outra TV no player. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="cast_menu">テレビにキャストする</string>
+    <string name="cast_parar">%1$sへのキャストを停止</string>
+    <string name="cast_parou">キャストを停止しました</string>
+    <string name="cast_escolha">キャスト先</string>
+    <string name="cast_buscando">ネットワーク上のテレビを探しています…</string>
+    <string name="cast_nenhuma">テレビが見つかりません。電源を入れ、同じネットワークに接続してください。</string>
+    <string name="cast_enviando">%1$sに送信しています…</string>
+    <string name="cast_tocando">%1$sで再生中</string>
+    <string name="cast_falhou">%1$sに送信できませんでした</string>
+    <string name="cast_identidade">%1$sは以前と同じ機器ではないため、何も送信しませんでした。</string>
+    <string name="cast_nao_da">このチャンネルはここからキャストできません。</string>
+</resources>
