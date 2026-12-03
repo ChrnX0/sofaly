@@ -413,7 +413,17 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         // Um aviso só (TYPE_WINDOW_CONTENT_CHANGED de descrição, e só se mudou; o Android não avisa a mesma descrição)
         // e o foco logo atrás, no mesmo quadro. O desenho do passo (StripLayer) não avisa nada: ver [notifySubtreeAccessibilityStateChanged].
         contentDescription = rotulo
-        if (evento && isFocused) sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_FOCUSED)
+        if (evento && isFocused) {
+            // TalkBack na TV fala só quando o FOCO DE ACESSIBILIDADE muda (código do google/talkback, conferido 03/12/2026:
+            // EventTypeViewFocusedFeedbackRule devolve "" na TV; o TYPE_VIEW_FOCUSED só move o foco de acessibilidade, e
+            // FocusManagerInternal.setAccessibilityFocus não faz nada se o nó já o tem). Aqui o foco do controle não sai
+            // da cruz: o VIEW_FOCUSED de cada passo caía no vazio, e o que se ouvia vinha da mudança de descrição, que ele
+            // põe na fila atrás de outras falas e corta quando repete (WindowContentChangeAnnouncementFilter). Revisão
+            // mediu 03/12: 8 de 13 teclas mudas, as outras 3-4,6 s depois. Soltando o foco de acessibilidade antes, o
+            // VIEW_FOCUSED volta a pôr o foco nela e o TalkBack lê o rótulo novo na hora (fala de foco interrompe a anterior).
+            performAccessibilityAction(AccessibilityNodeInfo.ACTION_CLEAR_ACCESSIBILITY_FOCUS, null)
+            sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_FOCUSED)
+        }
         br.paulo.tvlauncher.input.VozFoco.anunciar(this)   // LER_FOCO: o foco não sai da cruz, então ela mesma avisa a voz
     }
 

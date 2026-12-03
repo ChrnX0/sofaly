@@ -5,6 +5,7 @@ import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityManager
 import android.view.accessibility.AccessibilityRecord
 import androidx.test.platform.app.InstrumentationRegistry
@@ -193,6 +194,9 @@ class HomeEventosLeitorTest {
         // 2) teclas, 2 s entre elas: ▶, ▼ até Aplicativos, ▲ até Ferramentas, ▶ pela fila inteira (e passando do fim),
         //    ▲ até a faixa de cima, ▶ nela, ▼ de volta
         fun tecla(k: Int) {
+            // Como o TalkBack: o foco de acessibilidade está na cruz quando ela tem o foco do controle (ele o põe lá a cada
+            // VIEW_FOCUSED). Fora da fase: o que isso avisa não conta para a tecla.
+            if (cruz.isFocused) { cruz.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null); ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS); colher(); ShadowLooper.idleMainLooper(1, TimeUnit.MILLISECONDS) }
             ini = SystemClock.uptimeMillis() - t0
             val naCruz = cruz.isFocused
             val antes = cruz.contentDescription?.toString()
@@ -360,9 +364,14 @@ class HomeEventosLeitorTest {
                 if (e.cd != f.rotuloDepois) falhas += "${f.nome}: o VIEW_FOCUSED leva \"${e.cd}\", a cruz diz \"${f.rotuloDepois}\""
                 if (e.t - f.de > 100) falhas += "${f.nome}: o VIEW_FOCUSED saiu ${e.t - f.de} ms depois da tecla (teto 100)"
             }
+            // O foco de acessibilidade sai da cruz antes do VIEW_FOCUSED: com ele ainda lá, o TalkBack da TV não fala nada
+            // (03/12/2026, ver HomeCruz.anunciar). Sem isso o passo é mudo.
+            val soltou = ev.indexOfFirst { it.tipo == AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUS_CLEARED && it.vista === cruz }
+            val focou = ev.indexOfFirst { it.tipo == foco }
+            if (soltou < 0 || soltou > focou) falhas += "${f.nome}: o foco de acessibilidade não saiu da cruz antes do VIEW_FOCUSED (o TalkBack da TV fica mudo): ${ev.map { linha(it) }}"
             val avisos = ev.filter { it.tipo == mudanca }
             if (avisos.size > 1) falhas += "${f.nome}: ${avisos.size} avisos de mudança (teto 1): ${avisos.map { linha(it) }}"
-            if (ev.size > 2) falhas += "${f.nome}: ${ev.size} eventos (teto 2): ${ev.map { linha(it) }}"
+            if (ev.size > 3) falhas += "${f.nome}: ${ev.size} eventos (teto 3: soltar o foco, VIEW_FOCUSED, mudança): ${ev.map { linha(it) }}"
         }
         if (passos < 10) falhas += "só $passos passos na cruz mudaram o item (o roteiro de teclas quebrou?)"
         // Voltando da faixa de cima: 1 VIEW_FOCUSED (o do Android), com o rótulo de agora.
