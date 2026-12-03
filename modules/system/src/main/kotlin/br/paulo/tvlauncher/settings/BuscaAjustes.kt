@@ -9,7 +9,10 @@ import org.json.JSONObject
  * Busca nos ajustes (elevação 12.2, onda 1, 17/11/2026): a regra, pura (BuscaAjustesTest). A tela é a das
  * Configurações (ConfigLauncherActivity), que monta o índice com as linhas de verdade de cada aba, no idioma da TV.
  *
- * Por nome: o título e a explicação de cada linha, na língua da TV (as 14 traduções já são o texto da linha).
+ * Por nome: o título e a explicação de cada linha, na língua da TV (as 14 traduções já são o texto da linha). A palavra
+ * procurada tem de começar uma palavra da linha ("ler" não acha "Alertas"; 03/12/2026).
+ * Por palavra extra: a linha pode levar palavras que não aparecem na tela ([Entrada.palavras]; a tabela é da tela das
+ * Configurações, recursos elv_aj_kw_*): "simples" acha "Tela fácil", "placar" o jogo do seu time, "Netflix" os botões.
  * Por sinônimo: cada língua tem grupos de palavras que querem dizer a mesma coisa para quem procura (recurso
  * elv_aj_sinonimos: grupos separados por ";", palavras por ","). "fonte" acha "Tamanho do texto" porque "fonte",
  * "letra" e "texto" estão no mesmo grupo. A palavra procurada vale se ELA ou um sinônimo dela estiver na linha.
@@ -20,8 +23,11 @@ object BuscaAjustes {
     const val MAX_RECENTES = 8
     const val MAX_RESULTADOS = 12
 
-    /** [extras]: linha da tela Extras (ExtrasActivity, outra tela): o resultado abre o Extras com o foco nela. */
-    data class Entrada(val aba: Int, val titulo: String, val detalhe: String, val extras: Boolean = false)
+    /**
+     * [extras]: linha da tela Extras (ExtrasActivity, outra tela): o resultado abre o Extras com o foco nela.
+     * [palavras]: palavras extras da linha para a busca, que não aparecem na tela (ex.: "simples" na "Tela fácil").
+     */
+    data class Entrada(val aba: Int, val titulo: String, val detalhe: String, val extras: Boolean = false, val palavras: String = "")
     data class Recente(val aba: Int, val titulo: String, val em: Long)
 
     /** "letra,fonte,texto;wifi,rede,internet" -> grupos normalizados. */
@@ -34,30 +40,50 @@ object BuscaAjustes {
         setOf(palavra) + grupos.filter { g -> palavra in g || g.any { it.length >= 4 && palavra.length >= 4 && it.startsWith(palavra) } }.flatten()
 
     /**
-     * As linhas que batem com [termo]: cada palavra do termo (ou um sinônimo) tem de estar no título ou na explicação.
-     * Ordem: palavra no título antes de palavra só na explicação; sem sinônimo antes de com sinônimo; título curto antes.
+     * [p] começa alguma palavra de [texto] (os dois já normalizados)? Só no começo da palavra, nunca no meio: "ler" acha
+     * "Ler em voz alta", não "aLERtas" (Sala, 03/12/2026). [p] pode ter espaço ("tela de descanso"): vale igual.
+     */
+    fun comecaPalavra(texto: String, p: String): Boolean {
+        if (p.isEmpty()) return false
+        var i = texto.indexOf(p)
+        while (i >= 0) {
+            if (i == 0 || texto[i - 1] == ' ') return true
+            i = texto.indexOf(p, i + 1)
+        }
+        return false
+    }
+
+    /** Uma letra errada (elevação 3.11), só em palavra inteira ou no começo dela, de 4 letras ou mais. */
+    private fun quaseNoComeco(texto: String, p: String): Boolean =
+        p.length >= 4 && texto.split(' ').any { w -> BuscaUnica.umaLetra(p, w) || (w.length > p.length && BuscaUnica.umaLetra(p, w.take(p.length))) }
+
+    /**
+     * As linhas que batem com [termo]: cada palavra do termo (ou um sinônimo) tem de começar uma palavra do título, da
+     * explicação ou das palavras extras da linha ([Entrada.palavras]). Sem acento e sem diferença de maiúscula.
+     * Ordem (vale a melhor de cada palavra): título; sinônimo no título; explicação; palavra extra; sinônimo na explicação;
+     * sinônimo nas palavras extras; uma letra errada no título. Empate: título curto antes.
      */
     fun procurar(entradas: List<Entrada>, termo: String, grupos: List<Set<String>>, max: Int = MAX_RESULTADOS): List<Entrada> {
         val palavras = BuscaUnica.palavras(termo)
         if (palavras.isEmpty()) return emptyList()
+        val sinonimos = palavras.associateWith { expandir(it, grupos) - it }
         val vistos = HashSet<String>()
         return entradas.mapNotNull { e ->
             val t = PlayerFiltro.normalizar(e.titulo)
             val d = PlayerFiltro.normalizar(e.detalhe)
+            val k = PlayerFiltro.normalizar(e.palavras)
             var pts = 0
             for (p in palavras) {
+                val sin = sinonimos.getValue(p)
                 pts += when {
-                    p in t -> 0
-                    p in d -> 2
-                    else -> {
-                        val sin = expandir(p, grupos) - p
-                        when {
-                            sin.any { it in t } -> 1
-                            sin.any { it in d } -> 3
-                            BuscaUnica.pontosNorm(t, listOf(p), tolerante = true) != null -> 4   // uma letra errada
-                            else -> return@mapNotNull null
-                        }
-                    }
+                    comecaPalavra(t, p) -> 0
+                    sin.any { comecaPalavra(t, it) } -> 1
+                    comecaPalavra(d, p) -> 2
+                    comecaPalavra(k, p) -> 3
+                    sin.any { comecaPalavra(d, it) } -> 4
+                    sin.any { comecaPalavra(k, it) } -> 5
+                    quaseNoComeco(t, p) -> 6
+                    else -> return@mapNotNull null
                 }
             }
             Triple(e, pts, e.titulo.length)

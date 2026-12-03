@@ -67,6 +67,10 @@
     <string name="elv_aj_nada">“%1$s”에 대한 결과 없음</string>
     <string name="elv_aj_nada_det">다른 단어를 입력하거나 왼쪽 탭을 확인하세요</string>
     <string name="elv_aj_sinonimos">글꼴,폰트,글자,텍스트,크기,크게,작게;wifi,wi-fi,와이파이,네트워크,인터넷,연결;화면 보호기,보호기,대기;비밀번호,암호,pin,코드;소리,음량,볼륨,오디오;시간,시계;날씨,예보,기온;언어;어린이,아이,자녀,보호자;손님,방문,게스트;업데이트,버전,새 기능;백업,복사,복원;휴대폰,전화,스마트폰;조명,전등,집;끄기,수면,타이머,전원;채널,tv,실시간;영화,시리즈,드라마;자막;알람,모닝콜;사진,이미지,배경,배경화면</string>
+    <string name="elv_aj_kw_simples">단순,간단,쉬운,큰 카드,어르신,할머니,할아버지</string>
+    <string name="elv_aj_kw_voz">말하기,음성,목소리,소리 내어 읽기,내레이터,화면 낭독기,talkback,접근성</string>
+    <string name="elv_aj_kw_placar">점수,스코어,결과,축구,스포츠,경기,리그</string>
+    <string name="elv_aj_kw_botoes">앱 버튼,바로가기,단축키,키,버튼 재지정</string>
     <string name="elv_f_titulo">확인 필요</string>
     <string name="elv_f_canal_caiu_frase">이 채널은 지금 수신되지 않습니다</string>
     <string name="elv_f_canal_caiu_causa">채널 제공자가 송출을 멈췄습니다. 보통 저절로 돌아옵니다.</string>

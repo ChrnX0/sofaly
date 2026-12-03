@@ -33,6 +33,52 @@ class BuscaAjustesTest {
         assertEquals("Senha do painel", BuscaAjustes.procurar(e, "painle", g).single().titulo)
     }
 
+    /**
+     * Caça de 03/12/2026 (TV da Sala): "simples", "falar", "placar" e "Netflix" não achavam nada, e "ler" achava
+     * "Alertas" (pedaço do meio da palavra). Linhas como na tela de verdade, com as palavras extras de cada uma.
+     */
+    private val sala = listOf(
+        BuscaAjustes.Entrada(0, "Alertas oficiais de tempo", "Um cartão por cima de qualquer app quando o serviço meteorológico avisa"),
+        BuscaAjustes.Entrada(0, "Tela fácil", "Cartões grandes e nome falado", palavras = "simples,modo simples,facil;falar,fala,voz"),
+        BuscaAjustes.Entrada(0, "Ler em voz alta o que está em foco, em todas as telas do launcher", "", palavras = "falar,fala,narrador,leitor de tela"),
+        BuscaAjustes.Entrada(0, "Próximo jogo do seu time no item TV da tela inicial", "", palavras = "placar,futebol,esporte,partida"),
+        BuscaAjustes.Entrada(4, "Botões do controle", "Toque, segurar, duplo e triplo em cada botão", palavras = "botao de app,atalho;netflix,youtube,prime video"),
+        BuscaAjustes.Entrada(8, "Netflix no boot", "linha de teste com a marca no título"),
+        BuscaAjustes.Entrada(2, "Senha", "o texto fala da senha"),
+    )
+
+    private fun titulos(termo: String) = BuscaAjustes.procurar(sala, termo, g).map { it.titulo }
+
+    @Test fun simples_acha_a_tela_facil() { assertEquals(listOf("Tela fácil"), titulos("simples")) }
+
+    @Test fun falar_acha_as_linhas_de_voz() {
+        val r = titulos("falar")
+        assertTrue("\"falar\" devia achar a leitura em voz alta: $r", "Ler em voz alta o que está em foco, em todas as telas do launcher" in r)
+        assertTrue("\"falar\" devia achar a Tela fácil (nome falado): $r", "Tela fácil" in r)
+    }
+
+    @Test fun placar_acha_o_jogo_do_time() { assertEquals(listOf("Próximo jogo do seu time no item TV da tela inicial"), titulos("placar")) }
+
+    @Test fun netflix_acha_os_botoes_e_titulo_vem_antes() {
+        assertEquals(listOf("Netflix no boot", "Botões do controle"), titulos("Netflix"))
+        assertEquals(listOf("Netflix no boot", "Botões do controle"), titulos("NÉTFLIX"))
+    }
+
+    @Test fun ler_nao_acha_pedaco_do_meio_da_palavra() {
+        val r = titulos("ler")
+        assertTrue("\"ler\" achou \"Alertas\" pelo meio da palavra: $r", "Alertas oficiais de tempo" !in r)
+        assertEquals("Ler em voz alta o que está em foco, em todas as telas do launcher", r.first())
+        assertTrue("\"ertas\" não começa palavra nenhuma", titulos("ertas").isEmpty())
+        assertEquals(listOf("Alertas oficiais de tempo"), titulos("alert"))   // começo de palavra ainda vale
+    }
+
+    @Test fun palavra_extra_vem_depois_do_titulo_e_da_explicacao() {
+        // "fala": no título de ninguém; na explicação da "Senha"; palavra extra da Tela fácil e da leitura em voz alta.
+        val r = titulos("fala")
+        assertEquals("Senha", r.first())
+        assertEquals(3, r.size)
+    }
+
     @Test fun mexidos_ha_pouco() {
         var l = emptyList<BuscaAjustes.Recente>()
         for (i in 1..10) l = BuscaAjustes.lembrar(l, 0, "linha $i", i.toLong())

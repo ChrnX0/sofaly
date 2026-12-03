@@ -73,6 +73,10 @@
     <string name="elv_aj_nada">Nimic găsit pentru „%1$s”</string>
     <string name="elv_aj_nada_det">Încercați alt cuvânt sau căutați în filele din stânga</string>
     <string name="elv_aj_sinonimos">font,literă,litere,text,mărime,mai mare,mai mic;wifi,wi-fi,rețea,internet,conexiune;screensaver,protector de ecran,inactiv,repaus;parolă,pin,cod;sunet,volum,audio;oră,ceas,timp;vreme,prognoză,temperatură;limbă,limba,idiom;copii,copil,parental;invitat,oaspete,vizită;actualizare,versiune,nou;copie,backup,restaurare;telefon,mobil,celular;lumină,lampă,casă,locuință;somn,oprire,temporizator,energie,alimentare;canal,tv,live;film,filme,serial,emisiune;subtitrare,subtitrări,subtitlu;alarmă,trezire,deșteptător;fotografie,poză,imagine,fundal,tapet</string>
+    <string name="elv_aj_kw_simples">simplu,mod simplu,ușor,carduri mari,vârstnici,bunica,bunicul</string>
+    <string name="elv_aj_kw_voz">vorbire,vorbi,voce,citire cu voce tare,narator,cititor de ecran,talkback,accesibilitate</string>
+    <string name="elv_aj_kw_placar">scor,scoruri,rezultat,rezultate,fotbal,sport,meci,campionat</string>
+    <string name="elv_aj_kw_botoes">buton de aplicație,butoane de aplicații,scurtătură,scurtături,tastă,taste,remapare</string>
     <!-- 2.3 falhas em uma frase -->
     <string name="elv_f_titulo">Necesită atenție</string>
     <string name="elv_f_canal_caiu_frase">Acest canal nu se recepționează acum</string>

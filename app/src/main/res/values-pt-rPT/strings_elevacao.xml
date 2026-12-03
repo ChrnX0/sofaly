@@ -67,7 +67,11 @@
     <string name="elv_aj_recentes_vazio">As opções que alterar aparecem aqui, a última primeiro</string>
     <string name="elv_aj_nada">Nada encontrado para “%1$s”</string>
     <string name="elv_aj_nada_det">Experimente outra palavra ou procure nos separadores à esquerda</string>
-    <string name="elv_aj_sinonimos">fonte,letra,texto,tamanho,maior,menor;wifi,wi-fi,rede,internet,conexao;protetor,protecao de ecra,ecra,descanso,tela de descanso,parada;senha,pin,codigo;som,volume,audio;hora,horario,relogio;clima,tempo,previsao,temperatura;idioma,lingua;criança,crianca,infantil,parental,filho,filhos;visita,visitas,hospede,convidado;atualizacao,atualizar,versao,novidade;backup,copia,copia de seguranca,restaurar;celular,telemovel,telefone,fone;luz,lampada,casa;desligar,dormir,timer,energia;canal,canais,tv,ao vivo;filme,filmes,serie,series;legenda,legendas;despertador,alarme,acordar;foto,fotos,imagem,fundo,papel de parede</string>
+    <string name="elv_aj_sinonimos">fonte,letra,texto,tamanho,maior,menor;wifi,wi-fi,rede,internet,conexao;protetor,protecao de ecra,ecra,descanso,tela de descanso,parada;senha,pin,codigo;som,volume,audio;hora,horario,relogio;clima,tempo,previsao,temperatura;idioma,lingua;criança,crianca,infantil,parental,filho,filhos;visita,visitas,hospede,convidado;atualizacao,atualizar,versao,novidade;backup,copia,copia de seguranca,restaurar;celular,telemovel,telefone,fone;luz,lampada,casa;desligar,dormir,timer,energia;canal,canais,tv,ao vivo;filme,filmes,serie,series;legenda,legendas;despertador,alarme,acordar;foto,fotos,imagem,fundo,papel de parede;falar,fala,voz,em voz alta,narrar,narrador</string>
+    <string name="elv_aj_kw_simples">simples,modo simples,fácil,cartões grandes,idoso,idosa,avó,avô</string>
+    <string name="elv_aj_kw_voz">falar,fala,falado,voz,narrar,narrador,leitor de ecrã,talkback,acessibilidade</string>
+    <string name="elv_aj_kw_placar">resultado,placar,futebol,desporto,desportos,partida,campeonato,golo</string>
+    <string name="elv_aj_kw_botoes">botão de app,botões de app,atalho,atalhos,tecla,teclas,remapear</string>
     <string name="elv_f_titulo">Precisa de atenção</string>
     <string name="elv_f_canal_caiu_frase">Este canal não está a chegar agora</string>
     <string name="elv_f_canal_caiu_causa">O fornecedor do canal deixou de emitir. Costuma voltar sozinho.</string>

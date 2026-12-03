@@ -72,6 +72,10 @@
     <string name="elv_aj_nada">Inget hittades för ”%1$s”</string>
     <string name="elv_aj_nada_det">Prova ett annat ord, eller titta i flikarna till vänster</string>
     <string name="elv_aj_sinonimos">typsnitt,bokstav,text,storlek,större,mindre,font;wifi,wi-fi,nätverk,internet,anslutning;skärmsläckare,vila,inaktiv,viloläge;lösenord,pin,kod;ljud,volym,audio;tid,klocka,timme;väder,prognos,temperatur;språk,idiom;barn,föräldrakontroll,föräldrar;gäst,besökare,besök;uppdatering,version,ny;säkerhetskopia,backup,kopia,återställ;telefon,mobil,mobiltelefon;lampa,ljus,hem,hus;sov,stäng av,timer,energi,ström;kanal,tv,direkt;film,serie,program;undertext,undertexter,textning;larm,väckning,väckarklocka;foto,bild,bakgrund,tapet</string>
+    <string name="elv_aj_kw_simples">enkel,enkelt läge,lätt,stora kort,äldre,mormor,farmor,morfar</string>
+    <string name="elv_aj_kw_voz">tala,prata,tal,röst,uppläsning,läs upp,skärmläsare,talkback,tillgänglighet</string>
+    <string name="elv_aj_kw_placar">resultat,ställning,poäng,fotboll,sport,match,liga</string>
+    <string name="elv_aj_kw_botoes">appknapp,appknappar,genväg,genvägar,tangent,tangenter,mappa om</string>
     <!-- 2.3 falhas em uma frase -->
     <string name="elv_f_titulo">Behöver uppmärksamhet</string>
     <string name="elv_f_canal_caiu_frase">Den här kanalen kommer inte in just nu</string>

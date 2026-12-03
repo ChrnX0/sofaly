@@ -134,4 +134,44 @@ class ConfigBuscaResultadosTest {
             textos.none { it.trimEnd().endsWith("·") })
         a.finish()
     }
+    /**
+     * Caça de 03/12/2026 (Sala), com o índice de verdade e as palavras extras da tabela (palavrasDaBusca): "simples",
+     * "falar", "placar" e "Netflix" não achavam nada; "ler" achava "Alertas oficiais de tempo" pelo meio da palavra.
+     */
+    @Test fun palavrasDaSala() {
+        val a = abrirNaBusca("tempo")
+        val idx = indice(a)
+        val g = BuscaAjustes.grupos(app.getString(R.string.elv_aj_sinonimos))
+        fun achar(t: String) = BuscaAjustes.procurar(idx, t, g).map { it.titulo }
+        fun extra(id: Int) = Extras.titleAndDetail(app.getString(id)).first
+        val facil = extra(R.string.extras_MODO_SIMPLES)
+        assertTrue("\"simples\" devia achar \"$facil\": ${achar("simples")}", facil in achar("simples"))
+        val lerFoco = extra(R.string.extras_LER_FOCO)
+        assertTrue("\"falar\" devia achar \"$lerFoco\": ${achar("falar")}", lerFoco in achar("falar"))
+        val placar = extra(R.string.extras_CARTAO_PLACAR)
+        assertTrue("\"placar\" devia achar \"$placar\": ${achar("placar")}", placar in achar("placar"))
+        val botoes = app.getString(R.string.tec_titulo)
+        assertTrue("\"Netflix\" devia achar \"$botoes\": ${achar("Netflix")}", botoes in achar("Netflix"))
+        val alertas = app.getString(R.string.ao_cfg)
+        assertTrue("\"ler\" achou \"$alertas\" pelo meio da palavra: ${achar("ler")}", alertas !in achar("ler"))
+        assertTrue("\"ler\" devia achar \"$lerFoco\" primeiro: ${achar("ler")}", achar("ler").first() == lerFoco)
+        // E na tela: o que a pessoa vê ao digitar.
+        digitar(a, "simples")
+        assertTrue("a tela devia mostrar \"$facil\" para \"simples\": ${resultados(a)}", facil in resultados(a))
+        a.finish()
+    }
+
+    @Config(qualifiers = "en-w960dp-h540dp-land-television-xhdpi")
+    @Test fun palavrasDaSalaEmIngles() {
+        val a = abrirNaBusca("time")
+        val idx = indice(a)
+        val g = BuscaAjustes.grupos(app.getString(R.string.elv_aj_sinonimos))
+        fun achar(t: String) = BuscaAjustes.procurar(idx, t, g).map { it.titulo }
+        fun extra(id: Int) = Extras.titleAndDetail(app.getString(id)).first
+        assertTrue(achar("simple").toString(), extra(R.string.extras_MODO_SIMPLES) in achar("simple"))
+        assertTrue(achar("speak").toString(), extra(R.string.extras_LER_FOCO) in achar("speak"))
+        assertTrue(achar("score").toString(), extra(R.string.extras_CARTAO_PLACAR) in achar("score"))
+        assertTrue(achar("netflix").toString(), app.getString(R.string.tec_titulo) in achar("netflix"))
+        a.finish()
+    }
 }

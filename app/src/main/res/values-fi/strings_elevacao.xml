@@ -72,6 +72,10 @@
     <string name="elv_aj_nada">Hakusanalla ”%1$s” ei löytynyt mitään</string>
     <string name="elv_aj_nada_det">Kokeile toista sanaa tai katso vasemmalla olevia välilehtiä</string>
     <string name="elv_aj_sinonimos">fontti,kirjain,teksti,koko,isompi,pienempi;wifi,wi-fi,verkko,internet,yhteys;näytönsäästäjä,säästäjä,toimeton,lepo;salasana,pin,koodi;ääni,äänenvoimakkuus,audio;aika,kello,tunti;sää,ennuste,lämpötila;kieli;lapset,lapsi,lapsilukko,vanhemmat;vieras,vierailija,vierailu;päivitys,versio,uusi;varmuuskopio,kopio,palauta;puhelin,matkapuhelin,kännykkä;valo,lamppu,koti,talo;uni,sammuta,ajastin,energia,virta;kanava,tv,suora;elokuva,filmi,sarja,ohjelma;tekstitys,tekstit;herätys,herätä,herätyskello;kuva,valokuva,tausta,taustakuva</string>
+    <string name="elv_aj_kw_simples">yksinkertainen,helppo,helppo tila,isot kortit,ikäihmiset,mummo,vaari</string>
+    <string name="elv_aj_kw_voz">puhua,puhe,ääni,ääneen lukeminen,lue ääneen,näytönlukija,talkback,saavutettavuus</string>
+    <string name="elv_aj_kw_placar">tulos,tulokset,pistetilanne,jalkapallo,urheilu,ottelu,sarja</string>
+    <string name="elv_aj_kw_botoes">sovelluspainike,sovelluspainikkeet,pikakuvake,pikanäppäin,näppäin,näppäimet,uudelleenmääritys</string>
     <!-- 2.3 falhas em uma frase -->
     <string name="elv_f_titulo">Vaatii huomiota</string>
     <string name="elv_f_canal_caiu_frase">Tämä kanava ei tule juuri nyt</string>

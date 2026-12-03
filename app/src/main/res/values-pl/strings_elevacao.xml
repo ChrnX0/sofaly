@@ -67,6 +67,10 @@
     <string name="elv_aj_nada">Nic nie znaleziono dla „%1$s”</string>
     <string name="elv_aj_nada_det">Spróbuj innego słowa lub zajrzyj do kart po lewej</string>
     <string name="elv_aj_sinonimos">czcionka,litery,tekst,rozmiar,wiekszy,mniejszy;wifi,wi-fi,siec,internet,polaczenie;wygaszacz,wygaszacz ekranu,spoczynek;haslo,pin,kod;dzwiek,glosnosc,audio;godzina,czas,zegar;pogoda,prognoza,temperatura;jezyk;dziecko,dzieci,rodzicielska,kontrola rodzicielska;gosc,goscie,wizyta;aktualizacja,wersja,nowosci;kopia zapasowa,backup,kopia,przywroc;telefon,komorka,smartfon;swiatlo,lampa,dom;wylacz,spanie,minutnik,energia;kanal,kanaly,tv,na zywo;film,filmy,serial,seriale;napisy;budzik,alarm;zdjecie,zdjecia,obraz,tlo,tapeta</string>
+    <string name="elv_aj_kw_simples">prosty,prosta,tryb prosty,łatwy,łatwa,duże karty,seniorzy,babcia,dziadek</string>
+    <string name="elv_aj_kw_voz">mówić,mowa,głos,czytanie na głos,narrator,czytnik ekranu,talkback,dostępność</string>
+    <string name="elv_aj_kw_placar">wynik,wyniki,tablica wyników,piłka nożna,sport,mecz,liga</string>
+    <string name="elv_aj_kw_botoes">przycisk aplikacji,przyciski aplikacji,skrót,skróty,klawisz,klawisze,przypisać</string>
     <string name="elv_f_titulo">Wymaga uwagi</string>
     <string name="elv_f_canal_caiu_frase">Ten kanał teraz nie dociera</string>
     <string name="elv_f_canal_caiu_causa">Dostawca kanału przestał nadawać. Zwykle wraca sam.</string>

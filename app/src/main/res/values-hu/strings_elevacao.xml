@@ -72,6 +72,10 @@
     <string name="elv_aj_nada">Nincs találat erre: „%1$s”</string>
     <string name="elv_aj_nada_det">Próbáljon másik szót, vagy nézze meg a bal oldali lapokat</string>
     <string name="elv_aj_sinonimos">betű,betűtípus,szöveg,méret,nagyobb,kisebb;wifi,wi-fi,hálózat,internet,kapcsolat;képernyővédő,kímélő,tétlen,pihenés;jelszó,pin,kód;hang,hangerő,audió;idő,óra,időpont;időjárás,előrejelzés,hőmérséklet;nyelv,idióma;gyerek,gyerekek,szülői;vendég,látogató,látogatás;frissítés,verzió,új;mentés,másolat,visszaállítás;telefon,mobil,okostelefon;lámpa,fény,otthon,ház;alvás,kikapcsolás,időzítő,energia,áram;csatorna,tv,élő;film,mozi,sorozat,műsor;felirat,feliratok,szöveg;ébresztő,ébresztés,ébresztőóra;fotó,kép,háttér,tapéta</string>
+    <string name="elv_aj_kw_simples">egyszerű,egyszerű mód,könnyű,nagy kártyák,idősek,nagymama,nagypapa</string>
+    <string name="elv_aj_kw_voz">beszéd,beszélni,hang,felolvasás,hangos felolvasás,narrátor,képernyőolvasó,talkback,akadálymentesség</string>
+    <string name="elv_aj_kw_placar">eredmény,eredmények,állás,foci,labdarúgás,sport,meccs,bajnokság</string>
+    <string name="elv_aj_kw_botoes">alkalmazásgomb,alkalmazásgombok,parancsikon,gyorsbillentyű,gomb,gombok,átrendelés</string>
     <!-- 2.3 falhas em uma frase -->
     <string name="elv_f_titulo">Figyelmet igényel</string>
     <string name="elv_f_canal_caiu_frase">Ez a csatorna most nem jön be</string>
