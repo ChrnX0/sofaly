@@ -78,6 +78,18 @@ class CastSessionTest {
         assertEquals(CastSession.State.Ended, s.state)
     }
 
+    @Test fun receptorQueFechaAntesDeTocarEFalha() {
+        val s = CastSession(job); s.start(); s.onMessage(receiverRodando())
+        s.onMessage(from(CastProtocol.NS_CONNECTION, """{"type":"CLOSE"}"""))
+        assertEquals(CastSession.State.Failed("CLOSED"), s.state)
+    }
+
+    @Test fun receptorQueFechaDepoisDeTocarEFim() {
+        val s = CastSession(job); s.start(); s.onMessage(receiverRodando()); s.onMessage(media("PLAYING"))
+        s.onMessage(from(CastProtocol.NS_CONNECTION, """{"type":"CLOSE"}"""))
+        assertEquals(CastSession.State.Ended, s.state)
+    }
+
     @Test fun pararDeTransmitirEncerraOAppEDepoisNadaMais() {
         val s = CastSession(job); s.start(); s.onMessage(receiverRodando()); s.onMessage(media("PLAYING"))
         val out = s.stopCasting()
