@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pi_ilha">Острів у відео</string>
+    <string name="pi_ilha_det">Коли з\'являється панель відео, угорі капсула показує час і що відбувається вдома: дзвінок, будильник, матч, записка</string>
+</resources>

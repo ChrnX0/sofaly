@@ -29,6 +29,27 @@ class RotinasTest {
         assertTrue(Rotinas.podeDesligar(60, 61, true))
     }
 
+    @Test fun desligarComOcioNaoCortaOFilme() {   // caça 03/12/2026: filme sem tecla há 60 min era cortado às 23h
+        assertFalse(Rotinas.podeDesligar(60, 61, true, midiaTocando = true))
+        assertTrue(Rotinas.podeDesligar(60, 180, true, midiaTocando = true))     // o teto do "Desligar sem uso": TV esquecida
+        assertFalse(Rotinas.podeDesligar(240, 200, true, midiaTocando = true))   // tempo escolhido maior que o teto vale
+        assertTrue(Rotinas.podeDesligar(0, 0, false, midiaTocando = true))       // "desligar sempre" continua sempre
+    }
+
+    @Test fun rotinaQueNaoChegouNaHoraRodaAte15Min() {   // caça 03/12/2026: reinício às 07:00 empurrava para amanhã
+        val em = 1_000_000_000L
+        assertTrue(Rotinas.recuperavel(3, em, em + 3 * 60_000L))
+        assertTrue(Rotinas.recuperavel(3, em, em))
+        assertFalse(Rotinas.recuperavel(3, em, em + 16 * 60_000L))   // passou da folga: o [perdida] cuida
+        assertFalse(Rotinas.recuperavel(3, em, em - 1))              // ainda vem
+        assertFalse(Rotinas.recuperavel(0, em, em + 1))
+        assertFalse(Rotinas.recuperavel(3, 0L, em))
+        // o alarme que chega logo depois da recuperação não roda de novo; o teste pelo adb sempre roda
+        assertTrue(Rotinas.repetida(true, em, em))
+        assertFalse(Rotinas.repetida(true, em, em - 86_400_000L))
+        assertFalse(Rotinas.repetida(false, em, em))
+    }
+
     /** 15/11/2026: duas rotinas no mesmo minuto rodam juntas (antes a segunda pulava para o dia seguinte, todo dia). */
     @Test fun rotinasNoMesmoMinutoRodamJuntas() {
         val fuso = java.util.TimeZone.getDefault()

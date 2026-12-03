@@ -30,6 +30,7 @@ import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.listen.BarrasSom
 import br.paulo.tvlauncher.network.CasaHA
 import br.paulo.tvlauncher.screensaver.RelogioTela
+import br.paulo.tvlauncher.recolherBarra
 
 private const val WRAP = android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 private const val MATCH = android.view.ViewGroup.LayoutParams.MATCH_PARENT

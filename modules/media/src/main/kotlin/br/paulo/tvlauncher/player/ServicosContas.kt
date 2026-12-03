@@ -44,6 +44,9 @@ object ServicosContas {
 
     private val trava = Any()
 
+    /** O arquivo das contas (o backup completo guarda uma cópia para desfazer, se a restauração falhar no meio). */
+    fun arquivo(ctx: Context) = File(PlayerArmazem.pasta(ctx), ARQUIVO)
+
     fun contas(ctx: Context): Map<Servico, ServicosFilmes.Conta> = synchronized(trava) {
         runCatching { lerOuFalhar(ctx) }.getOrDefault(emptyMap())
     }
@@ -54,7 +57,7 @@ object ServicosContas {
      * soluço gravava só aquela conta (ou apagava o arquivo) e levava junto MDBList, OpenSubtitles e as outras.
      */
     private fun lerOuFalhar(ctx: Context): Map<Servico, ServicosFilmes.Conta> {
-        val arq = File(PlayerArmazem.pasta(ctx), ARQUIVO)
+        val arq = arquivo(ctx)
         if (!arq.exists()) return emptyMap()
         val o = JSONObject(arq.readText())
         val claro = try { PlayerArmazem.decifrar(o.getString("dados"), o.getString("iv")) }
@@ -66,7 +69,7 @@ object ServicosContas {
 
     private fun gravar(ctx: Context, contas: Map<Servico, ServicosFilmes.Conta>): Boolean = synchronized(trava) {
         runCatching {
-            val arq = File(PlayerArmazem.pasta(ctx), ARQUIVO)
+            val arq = arquivo(ctx)
             if (contas.isEmpty()) { arq.delete(); return@runCatching }
             val (dados, iv) = PlayerArmazem.cifrar(ServicosFilmes.contasParaJson(contas))
             val tmp = File(arq.path + ".tmp")
@@ -82,7 +85,7 @@ object ServicosContas {
      */
     private fun lerParaGravar(ctx: Context): Map<Servico, ServicosFilmes.Conta> = try { lerOuFalhar(ctx) } catch (e: Exception) {
         if (!nuncaVaiAbrir(e)) throw e
-        val arq = File(PlayerArmazem.pasta(ctx), ARQUIVO)
+        val arq = arquivo(ctx)
         val deLado = File(arq.parentFile, "$ARQUIVO.ilegivel")
         deLado.delete()
         if (!arq.renameTo(deLado)) throw e
@@ -99,6 +102,9 @@ object ServicosContas {
         if (c == null) todas.remove(s) else todas[s] = c
         gravar(ctx, todas)
     }
+
+    /** Há contas gravadas que não deu para ler (Keystore fora, arquivo de outra instalação): o backup avisa em vez de calar. */
+    fun ilegivel(ctx: Context): Boolean = arquivo(ctx).exists() && contas(ctx).isEmpty()
 
     /** Para o backup completo (cifrado com a senha do backup). Null = nenhuma conta. */
     fun paraBackup(ctx: Context): String? = contas(ctx).takeIf { it.isNotEmpty() }?.let { ServicosFilmes.contasParaJson(it) }

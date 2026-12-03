@@ -28,7 +28,7 @@ object SleepingIsland {
     /** O que o descanso mostra: o estado da fila e, para os jeitos com cartão, a mídia tocando (capa, título, artista). */
     class Leitura(val estado: BarraIlha.Estado, val midia: TocandoAgoraTv.Pilula?)
 
-    fun ler(ctx: Context, agora: Long = System.currentTimeMillis()): Leitura {
+    fun ler(ctx: Context, agora: Long = System.currentTimeMillis(), comMidia: Boolean = true): Leitura {
         val visita = runCatching { ModoVisita.ativo(ctx) }.getOrDefault(false)
         val hm = { ms: Long -> TimeText.clock(ms) }
         val campainhaEm = CasaHA.campainhaEm.takeIf { it > 0 }
@@ -40,7 +40,8 @@ object SleepingIsland {
             Agenda.eventosDaTv(ctx, agora - BarraIlha.AGENDA_ATRASO_MS, agora + BarraIlha.AGENDA_JANELA_MS)
                 .filter { !it.diaInteiro && it.inicio + BarraIlha.AGENDA_ATRASO_MS > agora }.minByOrNull { it.inicio }
         }.getOrNull()
-        val midia = runCatching { TocandoAgoraTv.paraIlha(ctx) }.getOrNull()
+        // O player é a própria mídia tocando (PlayerIsland): lá não pergunta (nem traz a capa pelo binder).
+        val midia = if (!comMidia) null else runCatching { TocandoAgoraTv.paraIlha(ctx) }.getOrNull()
         val estado = BarraIlha.Estado(
             campainha = campainhaEm?.let { "${ctx.getString(R.string.casa_campainha)} · ${hm(it)}" },
             campainhaHaMs = campainhaEm?.let { agora - it },
@@ -76,10 +77,13 @@ object SleepingIsland {
      * igual ao título (rádio sem música) ou vazio: só o título. Pura (SleepingIslandTest).
      */
     fun tituloTocando(titulo: String, subtitulo: String): String? {
-        val t = titulo.trim().ifEmpty { return null }
-        val s = subtitulo.trim()
+        val t = semSeparadorSolto(titulo).ifEmpty { return null }
+        val s = semSeparadorSolto(subtitulo)
         return if (s.isEmpty() || s.equals(t, ignoreCase = true)) t else "$t · $s"
     }
+
+    /** Tira hífen, ponto, barra ou travessão pendurado nas pontas: rádio manda "Música - Artista -" (Sala, 03/12/2026). */
+    fun semSeparadorSolto(t: String): String = t.trim().trim('-', '–', '—', '·', '|', '/', ',', ' ').trim()
 
     /** "Aniversário · Ana faz anos hoje  +1" (como a pílula da HOME: o primeiro e quantos mais). Pura (SleepingIslandTest). */
     fun aniversario(rotulo: String, textos: List<String>): String? {

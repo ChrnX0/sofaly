@@ -22,39 +22,55 @@ import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Aparelho Cast de mentira: TLS de verdade com certificado autoassinado, falando o protocolo real. */
+/** Aparelho Cast de mentira: TLS de verdade com certificado autoassinado, falando o protocolo real (inclui deviceauth). */
 class CastConnectionTest {
     private val servers = mutableListOf<FakeReceiver>()
     private val conns = mutableListOf<CastConnection>()
 
     @After fun limpa() { conns.forEach { runCatching { it.close() } }; servers.forEach { it.stop() } }
 
-    private fun keystore(cn: String): KeyStore {
-        val dir = Files.createTempDirectory("cast").toFile()
-        val f = File(dir, "k.p12")
-        val p = ProcessBuilder("keytool", "-genkeypair", "-keystore", f.path, "-storetype", "PKCS12", "-alias", "a",
-            "-keyalg", "RSA", "-keysize", "2048", "-dname", "CN=$cn", "-storepass", "changeit", "-validity", "2")
-            .redirectErrorStream(true).start()
-        val out = p.inputStream.readBytes().toString(Charsets.UTF_8)
-        assertEquals(out, 0, p.waitFor())
-        return KeyStore.getInstance("PKCS12").apply { f.inputStream().use { load(it, "changeit".toCharArray()) } }
-    }
+    private fun tls(cn: String) = CastTestCerts.selfSigned(cn)
 
-    inner class FakeReceiver(ks: KeyStore, private val script: (SSLSocket, FakeReceiver) -> Unit) {
+    enum class Auth { Good, Silent, BadSignature, WrongNonce, Error }
+
+    /**
+     * [tls] = certificado do TLS (gira em aparelho de verdade); [device] = certificado estável que assina a prova.
+     * [script] roda depois da prova.
+     */
+    inner class FakeReceiver(
+        private val tlsId: CastTestCerts.Identity, private val device: CastTestCerts.Identity = tlsId,
+        private val auth: Auth = Auth.Good, private val script: (SSLSocket, FakeReceiver) -> Unit,
+    ) {
         val seen = CopyOnWriteArrayList<CastMessage>()
         private val ss: SSLServerSocket
         val port: Int
         init {
+            val ks = tlsId.ks
             val kmf = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm()).apply { init(ks, "changeit".toCharArray()) }
             val ctx = SSLContext.getInstance("TLS").apply { init(kmf.keyManagers, null, null) }
             ss = ctx.serverSocketFactory.createServerSocket(0) as SSLServerSocket
             port = ss.localPort
             Thread {
                 try { while (true) { val c = ss.accept() as SSLSocket
-                    Thread { try { c.startHandshake(); script(c, this) } catch (e: Exception) { } finally { runCatching { c.close() } } }.apply { isDaemon = true }.start() } }
+                    Thread { try { c.startHandshake(); if (answerAuth(c)) script(c, this) } catch (e: Exception) { } finally { runCatching { c.close() } } }.apply { isDaemon = true }.start() } }
                 catch (e: IOException) { }
             }.apply { isDaemon = true }.start()
             servers += this
+        }
+        private fun answerAuth(c: SSLSocket): Boolean {
+            val ch = CastWire.readFrame(c.inputStream) ?: return false
+            if (ch.namespace != CastProtocol.NS_DEVICEAUTH) { seen += ch; return false }
+            val nonce = CastTestCerts.nonceOf(ch)
+            val leaf = tlsId.cert.encoded
+            val reply = when (auth) {
+                Auth.Silent -> { Thread.sleep(6_000); return false }
+                Auth.Error -> CastTestCerts.authError()
+                Auth.Good -> CastTestCerts.authResponse(device, leaf, nonce)
+                Auth.WrongNonce -> CastTestCerts.authResponse(device, leaf, nonce, echoNonce = ByteArray(16) { 1 })
+                Auth.BadSignature -> CastTestCerts.authResponse(device, leaf, nonce, signWith = tls("outra").key)
+            }
+            c.outputStream.write(CastWire.frame(reply)); c.outputStream.flush()
+            return auth == Auth.Good
         }
         fun stop() { runCatching { ss.close() } }
         fun reply(c: SSLSocket, ns: String, json: String, from: String = "receiver-0") {
@@ -63,30 +79,32 @@ class CastConnectionTest {
     }
 
     /** Receptor que age como um Chromecast: abre o app, aceita LOAD e responde PING. */
-    private fun chromecast(ks: KeyStore) = FakeReceiver(ks) { c, me ->
-        val inp = c.inputStream
-        while (true) {
-            val m = CastWire.readFrame(inp) ?: break
-            me.seen += m
-            val type = JSONObject(m.payload).optString("type")
-            when {
-                type == "PING" -> me.reply(c, CastProtocol.NS_HEARTBEAT, """{"type":"PONG"}""")
-                type == "LAUNCH" -> me.reply(c, CastProtocol.NS_RECEIVER,
-                    """{"type":"RECEIVER_STATUS","status":{"applications":[{"appId":"CC1AD845","transportId":"tr-1","sessionId":"s-1"}],"volume":{"level":1,"muted":false}}}""")
-                type == "LOAD" -> me.reply(c, CastProtocol.NS_MEDIA,
-                    """{"type":"MEDIA_STATUS","status":[{"mediaSessionId":7,"playerState":"PLAYING","currentTime":0}]}""", "tr-1")
+    private fun chromecast(tlsId: CastTestCerts.Identity, device: CastTestCerts.Identity = tlsId, auth: Auth = Auth.Good) =
+        FakeReceiver(tlsId, device, auth) { c, me ->
+            val inp = c.inputStream
+            while (true) {
+                val m = CastWire.readFrame(inp) ?: break
+                me.seen += m
+                val type = JSONObject(m.payload).optString("type")
+                when {
+                    type == "PING" -> me.reply(c, CastProtocol.NS_HEARTBEAT, """{"type":"PONG"}""")
+                    type == "LAUNCH" -> me.reply(c, CastProtocol.NS_RECEIVER,
+                        """{"type":"RECEIVER_STATUS","status":{"applications":[{"appId":"CC1AD845","transportId":"tr-1","sessionId":"s-1"}],"volume":{"level":1,"muted":false}}}""")
+                    type == "LOAD" -> me.reply(c, CastProtocol.NS_MEDIA,
+                        """{"type":"MEDIA_STATUS","requestId":${JSONObject(m.payload).getInt("requestId")},"status":[{"mediaSessionId":7,"playerState":"PLAYING","currentTime":0}]}""", "tr-1")
+                }
             }
         }
-    }
 
     private fun connect(host: Int, id: String, pins: CastPins, onMsg: (CastMessage) -> Unit = {}, onClosed: (String) -> Unit = {},
-                        ping: Long = 5_000, silence: Long = 15_000): CastConnection {
-        val c = CastConnection("127.0.0.1", host, id, pins, onMsg, onClosed, ping, silence, 3_000)
+                        ping: Long = 5_000, silence: Long = 15_000, requireChain: Boolean = false,
+                        roots: List<java.security.cert.X509Certificate> = CastRoots.all): CastConnection {
+        val c = CastConnection("127.0.0.1", host, id, pins, onMsg, onClosed, ping, silence, 3_000, requireChain, roots)
         conns += c; c.connect(); return c
     }
 
     @Test fun transmissaoDePontaAPontaComAparelhoDeMentira() {
-        val r = chromecast(keystore("fake-1"))
+        val r = chromecast(tls("fake-1"))
         val pins = MemoryCastPins()
         val playing = CountDownLatch(1)
         lateinit var runner: CastRunner
@@ -103,37 +121,76 @@ class CastConnectionTest {
         assertEquals("tr-1", r.seen.last().destination)
     }
 
-    @Test fun primeiraConexaoFixaOCertificado() {
-        val r = chromecast(keystore("fake-1")); val pins = MemoryCastPins()
+    @Test fun primeiraConexaoFixaOCertificadoDoAparelho() {
+        val id = tls("fake-1")
+        val r = chromecast(id); val pins = MemoryCastPins()
         assertNull(pins.get("dev1"))
         connect(r.port, "dev1", pins)
         assertTrue(pins.get("dev1")!!.matches(Regex("([0-9A-F]{2}:){31}[0-9A-F]{2}")))
+        assertEquals(CastDeviceAuth.fingerprint(id.cert.encoded), pins.get("dev1"))
     }
 
     @Test fun mesmoAparelhoReconectaComOPinoGuardado() {
-        val r = chromecast(keystore("fake-1")); val pins = MemoryCastPins()
+        val r = chromecast(tls("fake-1")); val pins = MemoryCastPins()
         connect(r.port, "dev1", pins); val fp = pins.get("dev1")
         connect(r.port, "dev1", pins)
         assertEquals(fp, pins.get("dev1"))
     }
 
-    @Test fun certificadoTrocadoERecusadoESemEnviarNada() {
-        val certo = chromecast(keystore("fake-1")); val pins = MemoryCastPins()
+    // cast-1: o certificado TLS gira, o do aparelho não
+    @Test fun certificadoTlsGiraMasAparelhoContinuaOMesmo() {
+        val device = tls("device")
+        val antes = chromecast(tls("leaf-dia-1"), device); val pins = MemoryCastPins()
+        connect(antes.port, "dev1", pins); val fp = pins.get("dev1")
+        val depois = chromecast(tls("leaf-dia-2"), device)     // outro TLS, mesmo aparelho
+        connect(depois.port, "dev1", pins)
+        assertEquals(fp, pins.get("dev1"))
+    }
+
+    @Test fun outroAparelhoNoLugarEhRecusadoSemEnviarNadaEPodeSerTrocadoPeloDono() {
+        val certo = chromecast(tls("fake-1")); val pins = MemoryCastPins()
         connect(certo.port, "dev1", pins)
-        val impostor = chromecast(keystore("fake-1"))   // mesmo nome, outro par de chaves
-        assertThrows(IOException::class.java) { connect(impostor.port, "dev1", pins) }
+        val impostor = chromecast(tls("fake-1"))   // mesmo nome, outro par de chaves
+        val e = assertThrows(CastPinMismatch::class.java) { connect(impostor.port, "dev1", pins) }
+        assertEquals("dev1", e.deviceId)
         Thread.sleep(200)
         assertTrue("o impostor não pode ver nenhuma mensagem", impostor.seen.isEmpty())
+        pins.remove("dev1")                         // o dono confirmou na tela
+        connect(impostor.port, "dev1", pins)
+        assertEquals(e.seen, pins.get("dev1"))
+    }
+
+    @Test fun provaDeIdentidadeInvalidaDerrubaAntesDeQualquerMensagem() {
+        for (modo in listOf(Auth.BadSignature, Auth.WrongNonce, Auth.Error)) {
+            val r = chromecast(tls("x"), auth = modo); val pins = MemoryCastPins()
+            assertThrows("modo $modo", IOException::class.java) { connect(r.port, "d", pins) }
+            assertNull("não fixa quem falhou na prova ($modo)", pins.get("d"))
+            assertTrue(r.seen.isEmpty())
+        }
+    }
+
+    @Test fun aparelhoQueNaoRespondeAoDesafioDaErro() {
+        val r = chromecast(tls("x"), auth = Auth.Silent)
+        val t0 = System.currentTimeMillis()
+        assertThrows(IOException::class.java) { connect(r.port, "d", MemoryCastPins()) }
+        assertTrue(System.currentTimeMillis() - t0 < 6_000)
+    }
+
+    @Test fun cadeiaCastObrigatoriaSoPassaComRaizConhecida() {
+        val device = tls("device")
+        val r = chromecast(tls("leaf"), device)
+        assertThrows(IOException::class.java) { connect(r.port, "d", MemoryCastPins(), requireChain = true) }   // raízes reais: não confere
+        connect(r.port, "d2", MemoryCastPins(), requireChain = true, roots = listOf(device.cert))              // raiz de teste: confere
     }
 
     @Test fun pinoDeUmAparelhoNaoValeParaOutro() {
-        val a = chromecast(keystore("a")); val b = chromecast(keystore("b")); val pins = MemoryCastPins()
+        val a = chromecast(tls("a")); val b = chromecast(tls("b")); val pins = MemoryCastPins()
         connect(a.port, "devA", pins); connect(b.port, "devB", pins)
         assertTrue(pins.get("devA") != pins.get("devB"))
     }
 
     @Test fun batimentoMantemAConexaoEPingEhRespondido() {
-        val r = chromecast(keystore("fake-1")); val got = CopyOnWriteArrayList<String>()
+        val r = chromecast(tls("fake-1")); val got = CopyOnWriteArrayList<String>()
         connect(r.port, "dev1", MemoryCastPins(), onMsg = { got += CastProtocol.parse(it).javaClass.simpleName }, ping = 100, silence = 2_000)
         Thread.sleep(700)
         assertTrue("PONGs: $got", got.count { it == "Pong" } >= 3)
@@ -141,14 +198,33 @@ class CastConnectionTest {
     }
 
     @Test fun aparelhoMudoDerrubaPeloSilencio() {
-        val mudo = FakeReceiver(keystore("m")) { c, _ -> Thread.sleep(5_000) }
+        val mudo = FakeReceiver(tls("m")) { c, _ -> Thread.sleep(5_000) }
         val closed = CountDownLatch(1); var why = ""
         connect(mudo.port, "dev1", MemoryCastPins(), onClosed = { why = it; closed.countDown() }, ping = 10_000, silence = 1_200)
         assertTrue(closed.await(5, TimeUnit.SECONDS)); assertEquals("sem resposta do aparelho", why)
     }
 
+    // cast-3: quadro que chega em duas levas, com mais de 1 s entre elas, não pode dessincronizar o fluxo
+    @Test fun quadroPelaMetadeComPausaLongaChegaInteiro() {
+        val r = FakeReceiver(tls("lento")) { c, _ ->
+            val bytes = CastWire.frame(CastMessage("receiver-0", "sender-0", CastProtocol.NS_RECEIVER, """{"type":"RECEIVER_STATUS","x":"${"a".repeat(300)}"}"""))
+            c.outputStream.write(bytes, 0, 10); c.outputStream.flush()
+            Thread.sleep(1_600)                                    // passa do soTimeout de 1 s no meio do quadro
+            c.outputStream.write(bytes, 10, bytes.size - 10); c.outputStream.flush()
+            c.outputStream.write(CastWire.frame(CastProtocol.pong())); c.outputStream.flush()
+            Thread.sleep(3_000)
+        }
+        val got = CopyOnWriteArrayList<CastMessage>(); val closed = CountDownLatch(1)
+        connect(r.port, "dev1", MemoryCastPins(), onMsg = { got += it }, onClosed = { closed.countDown() }, ping = 10_000, silence = 5_000)
+        Thread.sleep(2_600)
+        assertEquals("recebidos: ${got.map { it.payload.take(30) }}", 2, got.size)
+        assertEquals(CastProtocol.NS_RECEIVER, got[0].namespace)
+        assertEquals("PONG", JSONObject(got[1].payload).getString("type"))
+        assertEquals(1L, closed.count)   // seguiu viva
+    }
+
     @Test fun aparelhoQueFechaAvisa() {
-        val f = FakeReceiver(keystore("f")) { c, _ -> /* fecha logo */ }
+        val f = FakeReceiver(tls("f")) { c, _ -> /* fecha logo */ }
         val closed = CountDownLatch(1); var why = ""
         connect(f.port, "dev1", MemoryCastPins(), onClosed = { why = it; closed.countDown() })
         assertTrue(closed.await(5, TimeUnit.SECONDS)); assertNotNull(why)
@@ -160,10 +236,42 @@ class CastConnectionTest {
     }
 
     @Test fun fecharDuasVezesAvisaUmaVezSo() {
-        val r = chromecast(keystore("fake-1")); var n = 0
+        val r = chromecast(tls("fake-1")); var n = 0
         val c = connect(r.port, "dev1", MemoryCastPins(), onClosed = { n++ })
         c.close(); c.close(); Thread.sleep(200)
         assertEquals(1, n)
+    }
+
+    // cast-6: cancelar durante o handshake não deixa soquete vazando nem conexão meio-viva
+    @Test fun fecharDuranteOHandshakeAbortaEDeixaSoqueteFechado() {
+        val mudo = ServerSocket(0)     // aceita TCP mas nunca fala TLS
+        val aceito = CopyOnWriteArrayList<java.net.Socket>()
+        Thread { try { aceito += mudo.accept() } catch (e: IOException) { } }.apply { isDaemon = true }.start()
+        val c = CastConnection("127.0.0.1", mudo.localPort, "d", MemoryCastPins(), {}, {}, connectMs = 8_000)
+        conns += c
+        var erro: Throwable? = null
+        val t = Thread { try { c.connect() } catch (e: Throwable) { erro = e } }.apply { start() }
+        Thread.sleep(500)
+        c.close()
+        t.join(3_000)
+        assertFalse("connect() ainda preso após close()", t.isAlive)
+        assertTrue(erro is IOException)
+        assertThrows(IOException::class.java) { c.send(CastProtocol.ping()) }   // nada de escrita em conexão morta
+        mudo.close(); aceito.forEach { runCatching { it.close() } }
+    }
+
+    @Test fun enviarDepoisDeFecharDaErro() {
+        val r = chromecast(tls("fake-1"))
+        val c = connect(r.port, "dev1", MemoryCastPins())
+        c.close()
+        assertThrows(IOException::class.java) { c.send(CastProtocol.ping()) }
+    }
+
+    @Test fun conectarDepoisDeFecharDaErro() {
+        val r = chromecast(tls("fake-1"))
+        val c = CastConnection("127.0.0.1", r.port, "d", MemoryCastPins(), {}, {})
+        conns += c; c.close()
+        assertThrows(IOException::class.java) { c.connect() }
     }
 }
 
@@ -193,5 +301,42 @@ class CastRunnerTest {
         val l = Link(); val s = CastSession(job); val r = CastRunner(s, l)
         r.start(0); r.connectionLost("queda"); assertEquals(CastSession.State.Failed("queda"), s.state)
         r.connectionLost("outra"); assertEquals(CastSession.State.Failed("queda"), s.state)
+    }
+
+    // cast-8 no corredor: cancelar subindo espera o app aparecer, manda STOP e só então fecha
+    @Test fun cancelarSubindoMandaStopDepoisFecha() {
+        val l = Link(); val s = CastSession(job); val r = CastRunner(s, l)
+        r.start(0); r.stop(1_000)
+        assertEquals(CastSession.State.Stopping, s.state); assertFalse(l.closed)
+        r.onMessage(rs("CC1AD845"), 1_500)
+        assertEquals("STOP", org.json.JSONObject(l.sent.last().payload).getString("type"))
+        assertEquals(CastSession.State.Ended, s.state); assertTrue(l.closed)
+    }
+
+    @Test fun cancelarSubindoSemRespostaDesisteNoPrazo() {
+        val l = Link(); val s = CastSession(job); val r = CastRunner(s, l, stopTimeoutMs = 5_000)
+        r.start(0); r.stop(1_000); r.tick(5_999); assertFalse(l.closed)
+        r.tick(6_001); assertEquals(CastSession.State.Ended, s.state); assertTrue(l.closed)
+    }
+
+    @Test fun cancelarComAppNoArMandaStopEFechaNaHora() {
+        val l = Link(); val s = CastSession(job); val r = CastRunner(s, l)
+        r.start(0); r.onMessage(rs("CC1AD845"), 100); r.stop(200)
+        assertEquals("STOP", org.json.JSONObject(l.sent.last().payload).getString("type")); assertTrue(l.closed)
+    }
+
+    @Test fun midiaQueAcabaManaStopAntesDeFecharOLink() {
+        val l = Link(); val s = CastSession(job); val r = CastRunner(s, l)
+        r.start(0); r.onMessage(rs("CC1AD845"), 100)
+        r.onMessage(CastMessage("t", "sender-0", CastProtocol.NS_MEDIA,
+            """{"type":"MEDIA_STATUS","requestId":2,"status":[{"mediaSessionId":7,"playerState":"IDLE","idleReason":"FINISHED"}]}"""), 200)
+        assertEquals(CastSession.State.Finished, s.state)
+        assertEquals("STOP", org.json.JSONObject(l.sent.last().payload).getString("type")); assertTrue(l.closed)
+    }
+
+    @Test fun prazoDeCarregamentoTentaStopAntesDeFechar() {
+        val l = Link(); val s = CastSession(job); val r = CastRunner(s, l, loadTimeoutMs = 1_000)
+        r.start(0); r.onMessage(rs("CC1AD845"), 100); r.tick(2_000)
+        assertEquals("STOP", org.json.JSONObject(l.sent.last().payload).getString("type")); assertTrue(l.closed)
     }
 }

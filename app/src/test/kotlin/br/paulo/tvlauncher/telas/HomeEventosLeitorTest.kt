@@ -20,13 +20,8 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.ConscryptMode
 import org.robolectric.annotation.GraphicsMode
-import org.robolectric.annotation.Implementation
-import org.robolectric.annotation.Implements
 import org.robolectric.shadows.ShadowAccessibilityManager
 import org.robolectric.shadows.ShadowLooper
-import org.robolectric.util.reflector.Direct
-import org.robolectric.util.reflector.ForType
-import org.robolectric.util.reflector.Reflector.reflector
 import java.util.concurrent.TimeUnit
 
 /**
@@ -45,33 +40,31 @@ import java.util.concurrent.TimeUnit
  * - 1º foco com o rótulo nulo: o último VIEW_FOCUSED da cruz leva o rótulo de agora.
  * Sem rede (proxy que recusa): uma resposta de verdade do clima, numa hora qualquer, mudava a tela no meio da fase parada.
  * O relatório completo (com a pilha de quem pediu cada aviso) fica em app/build/a11y-home.txt.
- * [OrigemA11yShadow] guarda quem pediu cada aviso de mudança (a pilha na hora do pedido; o evento em si sai depois,
- * juntado pelo ViewRootImpl a cada 100 ms).
+ * Sem shadows próprios (03/12/2026): um ViewRootImpl ou AccessibilityManager criado antes por outra classe de teste no
+ * mesmo sandbox do Robolectric guarda o shadow comum, e a chamada ao nosso caía num ClassCastException (metade das rodadas
+ * do -Ptelas). A pilha de cada envio vem de um AccessibilityDelegate na raiz da janela.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @ConscryptMode(ConscryptMode.Mode.OFF)
-@Config(sdk = [34], qualifiers = "pt-w960dp-h540dp-land-television-xhdpi", shadows = [OrigemA11yShadow::class, EnvioA11yShadow::class])
+@Config(sdk = [34], qualifiers = "pt-w960dp-h540dp-land-television-xhdpi")
 class HomeEventosLeitorTest {
     /** [escondida]: a origem não está na árvore do leitor (fora da árvore, ancestral NO_HIDE_DESCENDANTS ou não importante). */
     data class Evento(val t: Long, val tipo: Int, val mudanca: Int, val classe: String, val origem: String, val texto: String,
                       val vista: View?, val escondida: Boolean, val cd: String?)
-    data class Pedido(val t: Long, val tipo: String, val mudanca: Int, val vista: String, val pilha: String)
     /** Uma fase medida: nome, início e fim (ms desde t0) e, para uma tecla, a cruz tinha o foco e o rótulo dela antes/depois. */
     data class Fase(val nome: String, val de: Long, val ate: Long, val tipo: String = "", val rotuloAntes: String? = null, val rotuloDepois: String? = null)
 
     companion object {
-        @JvmStatic val pedidos = ArrayList<Pedido>()
-        @JvmStatic var gravando = false
-        /** Pilha de cada AccessibilityManager.sendAccessibilityEvent, na mesma ordem de sentAccessibilityEvents. */
-        @JvmStatic val pilhasEnvio = ArrayList<String>()
+        /** Pilha de cada evento que subiu pela janela da HOME até o envio (pelo próprio objeto do evento). */
+        @JvmStatic val pilhasEnvio = java.util.IdentityHashMap<AccessibilityEvent, String>()
 
         fun pilhaEnvio(): String {
             val f = Throwable().stackTrace.filter { !it.className.startsWith("org.robolectric") && !it.className.startsWith("java.") &&
                 !it.className.startsWith("jdk.") && !it.className.startsWith("sun.") && !it.className.contains(".telas.") &&
                 !it.className.startsWith("android.view.accessibility.") && !it.className.startsWith("android.view.ViewRootImpl") }
             val android = f.takeWhile { !it.className.startsWith("br.paulo") }.map { "${it.className.substringAfterLast('.')}.${it.methodName.substringAfterLast('$')}" }
-                .distinct().filter { !it.startsWith("ViewGroup.requestSend") && !it.startsWith("View.sendAccessibilityEvent") }.take(4).joinToString(" < ")
+                .distinct().filter { !it.startsWith("ViewGroup.requestSend") && !it.startsWith("ViewGroup.onRequestSend") && !it.startsWith("View.sendAccessibilityEvent") && !it.startsWith("View\$AccessibilityDelegate") }.take(4).joinToString(" < ")
             val nosso = f.filter { it.className.startsWith("br.paulo") }.take(4)
                 .joinToString(" < ") { "${it.className.substringAfterLast('.')}.${it.methodName.substringAfterLast('$')}:${it.lineNumber}" }
             return "$android || $nosso"
@@ -89,21 +82,6 @@ class HomeEventosLeitorTest {
                 (v.parent as? View)?.let { append(" em ").append(it.javaClass.name.substringAfterLast('.')) }
             }
         }
-
-        fun pilha(): String {
-            val f = Throwable().stackTrace
-            // Depois do próprio notify*: o 1º quadro do Android (quem chamou: setText, setContentDescription, setVisibility...)
-            // e os 4 primeiros quadros do launcher.
-            val i = f.indexOfLast { (it.className == "android.view.View" || it.className == "android.view.ViewGroup") && it.methodName.contains("otify") }
-            val resto = if (i >= 0) f.drop(i + 1) else f.toList()
-            val limpo = resto.filter { !it.className.startsWith("org.robolectric") && !it.className.startsWith("java.") &&
-                !it.className.startsWith("jdk.") && !it.className.startsWith("sun.") && !it.className.contains(".telas.") }
-            val android = limpo.takeWhile { !it.className.startsWith("br.paulo") }.take(4)
-                .joinToString(" < ") { "${it.className.substringAfterLast('.')}.${it.methodName.substringAfterLast('$')}" }
-            val nosso = limpo.filter { it.className.startsWith("br.paulo") }.take(4)
-                .joinToString(" < ") { "${it.className.substringAfterLast('.')}.${it.methodName.substringAfterLast('$')}:${it.lineNumber}" }
-            return "$android || $nosso"
-        }
     }
 
     private fun am() = RuntimeEnvironment.getApplication().getSystemService(AccessibilityManager::class.java)
@@ -112,7 +90,7 @@ class HomeEventosLeitorTest {
     private val proxyAntes = listOf("https.proxyHost", "https.proxyPort", "http.proxyHost", "http.proxyPort").associateWith { System.getProperty(it) }
 
     @After fun soltar() {
-        gravando = false; pedidos.clear(); pilhasEnvio.clear()
+        pilhasEnvio.clear()
         for ((k, v) in proxyAntes) if (v == null) System.clearProperty(k) else System.setProperty(k, v)
     }
 
@@ -165,13 +143,19 @@ class HomeEventosLeitorTest {
         val ate = System.currentTimeMillis() + 8000
         while (a.focoInicialNaTv && System.currentTimeMillis() < ate) { Thread.sleep(50); ShadowLooper.idleMainLooper(50, TimeUnit.MILLISECONDS) }
         ShadowLooper.idleMainLooper(3000, TimeUnit.MILLISECONDS)
-        val raiz = a.window.decorView
+        val raiz = a.window.decorView as ViewGroup
+        val delegadoAntes = raiz.accessibilityDelegate
+        raiz.accessibilityDelegate = object : View.AccessibilityDelegate() {
+            override fun onRequestSendAccessibilityEvent(host: ViewGroup, child: View, event: AccessibilityEvent): Boolean {
+                pilhasEnvio[event] = pilhaEnvio()
+                return delegadoAntes?.onRequestSendAccessibilityEvent(host, child, event) ?: super.onRequestSendAccessibilityEvent(host, child, event)
+            }
+        }
         val cruz = checkNotNull(a.cruz) { "a HOME sem a cruz" }
         val saida = StringBuilder()
         saida.append("A11YHOME inicio: foco=${raiz.findFocus()?.let { descrever(it) }}\n")
 
         val eventos = ArrayList<Evento>()
-        check(pilhasEnvio.size == sam.sentAccessibilityEvents.size) { "pilhas ${pilhasEnvio.size} != eventos ${sam.sentAccessibilityEvents.size}" }
         var lidos = sam.sentAccessibilityEvents.size
         // O 1º foco da cruz ao abrir a HOME: o VIEW_FOCUSED do Android leva a descrição de antes do ouvinte de foco (nula
         // se a cruz ainda não tinha anunciado nada). O último VIEW_FOCUSED dela na abertura tem de levar um rótulo.
@@ -179,19 +163,17 @@ class HomeEventosLeitorTest {
         val focosAbrindo = sam.sentAccessibilityEvents.take(lidos).filter {
             it.eventType == AccessibilityEvent.TYPE_VIEW_FOCUSED && (idOrigem(it) and 0xFFFFFFFFL).toInt() == idCruz }
         saida.append("A11YHOME abertura: ${focosAbrindo.size} VIEW_FOCUSED da cruz, rótulos ${focosAbrindo.map { it.contentDescription?.toString()?.take(40) }}\n")
-        gravando = true
-        pedidos.clear()
         val t0 = SystemClock.uptimeMillis()
         fun colher() {
             val todos = sam.sentAccessibilityEvents
             if (todos.size == lidos) return
             val m = mapa(raiz)
-            for ((j, e) in todos.subList(lidos, todos.size).withIndex()) {
+            for (e in todos.subList(lidos, todos.size)) {
                 val no = idOrigem(e)
                 val v = m[(no and 0xFFFFFFFFL).toInt()]
                 val virtual = (no ushr 32).toInt()
                 val oc = v?.let { oculto(it) }
-                val texto = (e.text.joinToString(" | ") + (e.contentDescription?.let { " cd=$it" } ?: "")).replace("\n", " ").take(140) + " :: envio " + pilhasEnvio.getOrElse(lidos + j) { "?" }
+                val texto = (e.text.joinToString(" | ") + (e.contentDescription?.let { " cd=$it" } ?: "")).replace("\n", " ").take(140) + " :: envio " + (pilhasEnvio[e] ?: "?")
                 // Um anúncio (TYPE_ANNOUNCEMENT) não é lido do nó: vale de qualquer origem.
                 val escondida = e.eventType != AccessibilityEvent.TYPE_ANNOUNCEMENT && (v == null || !oc.isNullOrEmpty())
                 eventos += Evento(SystemClock.uptimeMillis() - t0, e.eventType, e.contentChangeTypes, e.className?.toString()?.substringAfterLast('.') ?: "?",
@@ -310,7 +292,6 @@ class HomeEventosLeitorTest {
         colher()
         passar(2000)
         fases += Fase("1º foco com rótulo nulo (saiu da cruz=$saiu)", ini, SystemClock.uptimeMillis() - t0, "primeiro", null, cruz.contentDescription?.toString())
-        gravando = false
 
         // ---------------------------------------------------------------- relatório
         fun tipo(t: Int) = AccessibilityEvent.eventTypeToString(t).removePrefix("TYPE_")
@@ -320,14 +301,10 @@ class HomeEventosLeitorTest {
         fun doFase(f: Fase) = eventos.filter { it.t in f.de until f.ate }
         for (f in fases) {
             val ev = doFase(f)
-            val pd = pedidos.filter { it.t - t0 in f.de until f.ate }
             val seg = ((f.ate - f.de) / 1000.0).coerceAtLeast(0.001)
-            saida.append("\n=== ${f.nome} [${f.de}..${f.ate} ms] eventos=${ev.size} (%.2f/s) pedidos=${pd.size}\n".format(ev.size / seg))
+            saida.append("\n=== ${f.nome} [${f.de}..${f.ate} ms] eventos=${ev.size} (%.2f/s)\n".format(ev.size / seg))
             ev.groupBy { "${tipo(it.tipo)}${mud(it.mudanca)} <- ${it.origem}" }.entries.sortedByDescending { it.value.size }.forEach { (k, l) ->
                 saida.append("  EV ${l.size}x (%.2f/s) $k\n".format(l.size / seg))
-            }
-            pd.groupBy { "${it.tipo}${mud(it.mudanca)} ${it.vista} :: ${it.pilha}" }.entries.sortedByDescending { it.value.size }.take(25).forEach { (k, l) ->
-                saida.append("  PEDIDO ${l.size}x (%.2f/s) $k\n".format(l.size / seg))
             }
             ev.take(40).forEach { saida.append("    +${it.t - f.de}ms ${tipo(it.tipo)}${mud(it.mudanca)} <- ${it.origem} :: ${it.texto}\n") }
         }
@@ -400,38 +377,5 @@ class HomeEventosLeitorTest {
 
         a.finish()
         assertTrue("HOME barulhenta para o leitor de tela (relatório em app/build/a11y-home.txt):\n" + falhas.joinToString("\n"), falhas.isEmpty())
-    }
-}
-
-/**
- * Guarda quem pediu cada aviso de mudança (setText, setContentDescription, visibilidade...): todo aviso que não é de
- * região viva sobe pela árvore até o ViewRootImpl.notifySubtreeAccessibilityStateChanged, e a pilha nessa hora mostra a
- * origem. (Um shadow de View não serve: o Robolectric usa o shadow da subclasse, ShadowLinearLayout etc.)
- */
-@Implements(className = "android.view.ViewRootImpl")
-class OrigemA11yShadow : org.robolectric.shadows.ShadowViewRootImpl() {
-    @ForType(className = "android.view.ViewRootImpl")
-    interface Real {
-        @Direct fun notifySubtreeAccessibilityStateChanged(child: View?, source: View, changeType: Int)
-    }
-
-    private val raiz: Any get() = org.robolectric.shadows.ShadowViewRootImpl::class.java.getDeclaredField("realObject").apply { isAccessible = true }.get(this)
-
-    @Implementation
-    fun notifySubtreeAccessibilityStateChanged(child: View?, source: View, changeType: Int) {
-        if (HomeEventosLeitorTest.gravando && source.context.getSystemService(AccessibilityManager::class.java)?.isEnabled == true)
-            HomeEventosLeitorTest.pedidos += HomeEventosLeitorTest.Pedido(SystemClock.uptimeMillis(), "subarvore", changeType,
-                HomeEventosLeitorTest.descrever(source), HomeEventosLeitorTest.pilha())
-        reflector(Real::class.java, raiz).notifySubtreeAccessibilityStateChanged(child, source, changeType)
-    }
-}
-
-/** Guarda a pilha de cada envio (as regiões vivas mandam o evento direto, sem passar pelo ViewRootImpl.notifySubtree...). */
-@Implements(AccessibilityManager::class)
-class EnvioA11yShadow : ShadowAccessibilityManager() {
-    @Implementation
-    override fun sendAccessibilityEvent(event: AccessibilityEvent) {
-        HomeEventosLeitorTest.pilhasEnvio += HomeEventosLeitorTest.pilhaEnvio()
-        super.sendAccessibilityEvent(event)
     }
 }

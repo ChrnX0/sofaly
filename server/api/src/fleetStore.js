@@ -78,7 +78,11 @@ export class Fleet extends DurableObject {
     const k = minHomes(active, forced);
     const rows = this.sql.exec('SELECT day, code, net, app, device, data FROM cases WHERE day >= ?', day - KEEP_DAYS).toArray()
       .map((r) => ({ day: r.day, code: r.code, net: r.net, app: r.app, device: JSON.parse(r.device), c: JSON.parse(r.data) }));
-    return { min_homes: k, active_homes: active, keep_days: KEEP_DAYS, groups: summarize(rows, k) };
+    // Casas por dia (03/12/2026, para o resumo diário do teste fechado): redes diferentes que mandaram o pacote do dia.
+    // Só conta quem ligou "Ajudar outras casas"; não é o total de TVs com o app.
+    const daily = this.sql.exec(`SELECT day, COUNT(DISTINCT CASE WHEN net = '' THEN code ELSE net END) AS n
+      FROM homes WHERE day >= ? GROUP BY day ORDER BY day`, day - KEEP_DAYS).toArray().map((r) => ({ day: r.day, homes: r.n }));
+    return { min_homes: k, active_homes: active, keep_days: KEEP_DAYS, daily_homes: daily, groups: summarize(rows, k) };
   }
 
   /** A noite: refaz o resumo (com o limiar de casas de agora) e troca as receitas. */

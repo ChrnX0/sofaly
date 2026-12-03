@@ -107,7 +107,8 @@ internal fun MainActivity.mostrarTocando(p: TocandoAgoraTv.Pilula?, icone: andro
     pilulaTocando.contentDescription = getString(R.string.l75_pilula, p.titulo, p.subtitulo)
     capsulaTocando.visibility = View.VISIBLE
     // Pausada: some sozinha depois do prazo. A nossa rádio: confere também tocando (se o ":player" cair, não há aviso).
-    if (!p.tocando || p.nosso) ui.postDelayed(tarefaTocando, 60_000)
+    // Só com a HOME na frente: por trás de um app não há pílula para conferir, e o onResume confere de novo.
+    if ((!p.tocando || p.nosso) && homeNaFrente) ui.postDelayed(tarefaTocando, 60_000)
     atualizarIlha()   // pausar/continuar não muda o tamanho de nada: a Ilha não veria pela arrumação da tela
 }
 

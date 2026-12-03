@@ -201,6 +201,7 @@ async function atualizarEstado() {
   document.title = e.aparelho;
   aplicarNaTela(e.naTela);
   aplicarPedeTexto(e.pedeTexto);
+  atualizarContexto().catch(() => {});
   atualizarOutrasTvs().catch(() => {});
 }
 
@@ -239,6 +240,26 @@ function aplicarNaTela(naTela) {
   $('inicioNaTela').classList.toggle('dormindo', naTela === 'em espera');
 }
 
+/**
+ * A fila da ilha da TV (compromisso, despertador, música, recado...) sob "o que está na TV". Os textos já vêm traduzidos
+ * pela TV; aqui só viram itens de lista com textContent (nunca HTML). Lista vazia: some.
+ */
+async function atualizarContexto() {
+  const alvo = $('inicioContexto');
+  if (!alvo) return;
+  const r = await chamar('GET', '/api/extras/ideias/contexto');
+  alvo.textContent = '';
+  const itens = (r && r.itens) || [];
+  itens.forEach((it) => {
+    const li = document.createElement('li');
+    li.textContent = it.texto;
+    li.classList.toggle('atencao', it.atencao === true);
+    li.classList.toggle('tocando', it.tocando === true);
+    alvo.append(li);
+  });
+  alvo.hidden = itens.length === 0;
+}
+
 // Outras TVs da casa com o painel ligado (achadas por mDNS na rede). Cada uma tem o próprio PIN: o link só leva até lá.
 async function atualizarOutrasTvs() {
   const r = await chamar('GET', '/api/tvs');
@@ -258,7 +279,7 @@ async function atualizarOutrasTvs() {
 
 // Atualiza "o que está na TV" a cada 30 s, só com a aba do navegador visível (custo zero com a aba escondida).
 setInterval(() => {
-  if (document.visibilityState === 'visible' && !$('telaPainel').hidden) atualizarEstado().catch(() => {});
+  if (document.visibilityState === 'visible' && !$('telaPainel').hidden) { atualizarEstado().catch(() => {}); atualizarContexto().catch(() => {}); }
 }, 30000);
 
 // ---------- abas ----------
@@ -1366,6 +1387,8 @@ function desenharConfig(r) {
   $('cfgVidro').value = r.vidroDescanso ? '1' : '0';
   $('cfgHoraDescanso').value = r.horaDescanso || 'thin';
   $('cfgCartaoDescanso').value = r.cartaoDescanso || 'line';
+  $('cfgIlhaDescanso').value = r.ilhaDescanso || 'card_beside';
+  soClassicoDescanso();
   $('cfgLugarDescanso').value = r.lugarDescanso || 'top_start';
   $('cfgParental').checked = r.parental;
   $('cfgParentalDet').textContent = `(${r.parentalCanais} canal(is) ou categoria(s) escolhidos)`;
@@ -1443,6 +1466,12 @@ $('cfgProtetor').addEventListener('change', (e) => gravarConfig({ campo: 'protet
 $('cfgVidro').addEventListener('change', (e) => gravarConfig({ campo: 'vidroDescanso', valor: e.target.value === '1' }, 'Gravado.'));
 $('cfgHoraDescanso').addEventListener('change', (e) => gravarConfig({ campo: 'horaDescanso', valor: e.target.value }, 'Gravado.'));
 $('cfgCartaoDescanso').addEventListener('change', (e) => gravarConfig({ campo: 'cartaoDescanso', valor: e.target.value }, 'Gravado.'));
+// Hora, faixa de baixo e lugar só valem no descanso Clássico: nos jeitos da Ilha as linhas somem (como na TV).
+function soClassicoDescanso() {
+  const classico = $('cfgIlhaDescanso').value === 'classic';
+  for (const id of ['cfgHoraDescanso', 'cfgCartaoDescanso', 'cfgLugarDescanso', 'cfgVidro']) $(id).closest('label').hidden = !classico;
+}
+$('cfgIlhaDescanso').addEventListener('change', (e) => { soClassicoDescanso(); gravarConfig({ campo: 'ilhaDescanso', valor: e.target.value }, 'Gravado.'); });
 $('cfgLugarDescanso').addEventListener('change', (e) => gravarConfig({ campo: 'lugarDescanso', valor: e.target.value }, 'Gravado.'));
 $('cfgParental').addEventListener('change', (e) => gravarConfig({ campo: 'parental', valor: e.target.checked }, e.target.checked ? 'Controle parental ligado.' : 'Controle parental desligado.'));
 $('cfgIdadeInfantil').addEventListener('change', (e) => gravarConfig({ campo: 'idadeInfantil', valor: Number(e.target.value) },

@@ -35,7 +35,9 @@ import org.json.JSONObject
  *    cifrados de novo pelo Keystore da instalação nova): contas de TV ao vivo, chave do UniFi, chave do Tailscale;
  *  - arquivos: os pequenos do player (favoritos, controle parental, posições..., e desde a ideia 11 as cópias de cada
  *    perfil, ex.: favoritos@ana.json) e o "crachá" do Tailscale
- *    (tunel/tailscaled.state): a TV volta com o MESMO endereço .ts.net, sem QR de login.
+ *    (tunel/tailscaled.state): a TV volta com o MESMO endereço .ts.net, sem QR de login. Isso vale para a MESMA TV
+ *    (depois de um reset); "TV nova em 2 minutos" (MudarDeTv) exporta com outraTv = true e deixa de fora o crachá e os
+ *    ids do aparelho no AdGuard ([IDENTIDADE_DA_TV]): a TV antiga continua ligada e as duas não podem ser o mesmo nó.
  * O que o Android não deixa nenhum app copiar (contas Google, Wi-Fi, logins de outros apps) fica de fora.
  * Auditoria de 10/11/2026: entraram também "extras", "cenas", "casa_ha" (+ o token do Home Assistant em "segredos"),
  * "modo_visita", "aviso_chuva" e "clima" ("timer" é passageiro). Ficam de fora DE PROPÓSITO: ver [FORA_DE_PROPOSITO].
@@ -176,6 +178,39 @@ object BackupCompleto {
         "parental.json", "ultimo.json", "radios.json", "ano_canais.json",
         "podcasts.json", "podcast_posicoes.json")   // rodada 2: rádios favoritas, minutos por canal
     private const val ESTADO_TUNEL = "tailscaled.state"
+
+    /**
+     * Identidade DESTA TV dentro das preferências que vão no backup: ids do aparelho na conta AdGuard (o DNS privado
+     * dele) e a assinatura das regras já gravadas. Ficam de fora quando o backup vai para OUTRA TV (MudarDeTv), como o
+     * crachá do Tailscale: a TV antiga segue ligada, e as duas com o mesmo id brigariam. A TV nova liga de novo e ganha o seu.
+     */
+    val IDENTIDADE_DA_TV = mapOf("adguard_seguro" to setOf("aparelho", "host", "assinatura"))
+
+    /** Tira de [prefs] (as preferências do backup, por arquivo) a identidade desta TV. Pura. */
+    fun tirarIdentidadeDaTv(prefs: JSONObject) {
+        for ((nome, chaves) in IDENTIDADE_DA_TV) prefs.optJSONObject(nome)?.let { p -> chaves.forEach { p.remove(it) } }
+    }
+
+    /**
+     * Segredo que existia e não abriu na hora do backup (Keystore fora): o backup leva o nome em "unreadable" em vez de
+     * fingir que não havia nada. Restaurar mantém as chaves cifradas que a TV tem hoje nessas preferências (na mesma TV
+     * podem ter voltado a abrir); antes a cópia apagava as contas de TV ao vivo e as chaves.
+     */
+    val GUARDA_DO_ILEGIVEL = mapOf(
+        "unifi" to ("unifi_seguro" to setOf("chave_cifrada", "chave_iv")),
+        "adguard" to ("adguard_seguro" to setOf("chave_cifrada", "chave_iv")),
+        "tailscale" to ("tunel_seguro" to setOf("chave_cifrada", "chave_iv")),
+        "casa_ha" to ("casa_ha" to CasaHA.CHAVES_DO_KEYSTORE))
+
+    /** Põe em [extras] as chaves cifradas de hoje ([atuais] = preferências desta TV) de cada segredo [ilegiveis]. Pura. */
+    fun manterChavesIlegiveis(extras: JSONObject, ilegiveis: Set<String>, atuais: (String) -> JSONObject) {
+        for (nome in ilegiveis) {
+            val (arquivo, chaves) = GUARDA_DO_ILEGIVEL[nome] ?: continue
+            val alvo = extras.optJSONObject(arquivo) ?: continue   // o backup não mexe neste arquivo: a TV fica como está
+            val hoje = atuais(arquivo)
+            for (k in chaves) if (hoje.has(k)) alvo.put(k, hoje.get(k)) else alvo.remove(k)
+        }
+    }
     /** No máximo tantas cópias por perfil vão no backup (8 contas x 5 arquivos já sobra). */
     const val MAX_COPIAS_PERFIL = 64
 
@@ -201,8 +236,11 @@ object BackupCompleto {
         caminho == "tunel/$ESTADO_TUNEL" || (caminho.startsWith("player/") && arquivoPlayerPermitido(caminho.removePrefix("player/")))
     private const val LIMITE_ARQUIVO = 512 * 1024
 
-    /** Monta o backup e tranca com [senha]. Lento (PBKDF2): fora da thread da tela. */
-    fun exportar(ctx: Context, senha: String): String {
+    /**
+     * Monta o backup e tranca com [senha]. Lento (PBKDF2): fora da thread da tela. [outraTv] = vai para outro aparelho
+     * (MudarDeTv): sem o crachá do Tailscale nem a [IDENTIDADE_DA_TV].
+     */
+    fun exportar(ctx: Context, senha: String, outraTv: Boolean = false): String {
         val app = ctx.applicationContext
         val prefs = JSONObject()
         for (nome in BackupConfig.ARQUIVOS + PREFS_EXTRAS) {
@@ -210,13 +248,24 @@ object BackupCompleto {
             if (nome in PREFS_EXTRAS) for (k in CHAVES_DO_KEYSTORE) p.remove(k)
             prefs.put(nome, p)
         }
+        if (outraTv) tirarIdentidadeDaTv(prefs)
         val segredos = JSONObject()
-            .put("iptv", JSONArray(PlayerDados.fontesParaJson(PlayerArmazem.fontes(app))))
-        UnifiArmazem.chave(app)?.let { segredos.put("unifi", it) }
-        br.paulo.tvlauncher.network.AdGuardStore.chave(app)?.let { segredos.put("adguard", it) }
-        TunelTailscale.chave(app)?.let { segredos.put("tailscale", it) }
-        CasaHA.tokenParaBackup(app)?.let { segredos.put("casa_ha", it) }
-        ServicosContas.paraBackup(app)?.let { segredos.put("servicos", it) }   // contas dos serviços de filmes e séries
+        val ilegiveis = mutableListOf<String>()
+        // Existe e não abriu (Keystore fora) é diferente de não existir: antes os dois viravam "nada", e restaurar a cópia
+        // apagava as contas de TV ao vivo da TV. Agora o nome vai em "unreadable" e o importar não mexe no que a TV tem.
+        fun segredo(nome: String, existe: Boolean, valor: String?) { if (valor != null) segredos.put(nome, valor) else if (existe) ilegiveis += nome }
+        val iptv = PlayerArmazem.fontesParaBackup(app)
+        if (iptv != null) segredos.put("iptv", JSONArray(PlayerDados.fontesParaJson(iptv))) else ilegiveis += "iptv"
+        segredo("unifi", UnifiArmazem.temChave(app), UnifiArmazem.chave(app))
+        segredo("adguard", br.paulo.tvlauncher.network.AdGuardStore.temChave(app), br.paulo.tvlauncher.network.AdGuardStore.chave(app))
+        segredo("tailscale", TunelTailscale.temChave(app), TunelTailscale.chave(app))
+        segredo("casa_ha", CasaHA.temToken(app), CasaHA.tokenParaBackup(app))
+        segredo("servicos", ServicosContas.ilegivel(app), ServicosContas.paraBackup(app))   // contas dos serviços de filmes e séries
+        if (ilegiveis.isNotEmpty()) {
+            segredos.put("unreadable", JSONArray(ilegiveis))
+            Log.w(TAG, "segredos que não abriram ficaram fora do backup: $ilegiveis")
+            runCatching { br.paulo.tvlauncher.observer.RegistroErros.gravar(app, "backup", IllegalStateException("segredos ilegíveis no backup: $ilegiveis")) }
+        }
         val arquivos = JSONObject()
         val pastaPlayer = PlayerArmazem.pasta(app)
         for (n in ARQUIVOS_PLAYER) lerPequeno(File(pastaPlayer, n))?.let { arquivos.put("player/$n", it) }
@@ -225,7 +274,7 @@ object BackupCompleto {
         val copias = ordenarCopias(pastaPlayer.list()?.filter { PerfilDados.ehCopiaDePerfil(it) }.orEmpty(), vivos)
         if (copias.size > MAX_COPIAS_PERFIL) Log.w(TAG, "${copias.size - MAX_COPIAS_PERFIL} cópias de perfil ficaram fora do backup")
         for (n in copias.take(MAX_COPIAS_PERFIL)) lerPequeno(File(pastaPlayer, n))?.let { arquivos.put("player/$n", it) }
-        lerPequeno(File(TunelTailscale.pastaEstado(app), ESTADO_TUNEL))?.let { arquivos.put("tunel/$ESTADO_TUNEL", it) }
+        if (!outraTv) lerPequeno(File(TunelTailscale.pastaEstado(app), ESTADO_TUNEL))?.let { arquivos.put("tunel/$ESTADO_TUNEL", it) }
         val claro = JSONObject().put("versao", 3).put("pacote", app.packageName).put("criadoEm", System.currentTimeMillis())
             .put("preferencias", prefs).put("segredos", segredos).put("arquivos", arquivos).toString()
         conferirTamanho(claro)
@@ -273,7 +322,9 @@ object BackupCompleto {
         }
         BackupConfig.validar(app, JSONObject().put("versao", 2).put("pacote", app.packageName).put("arquivos", comuns))
         val segredos = o.optJSONObject("segredos") ?: JSONObject()
-        val iptv = PlayerDados.fontesDeJson(segredos.optJSONArray("iptv")?.toString())
+        val ilegiveis = segredos.optJSONArray("unreadable")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }.orEmpty()
+        // Sem "iptv" (as contas não abriram na hora do backup): as contas de TV ao vivo desta TV ficam como estão.
+        val iptv = if (segredos.has("iptv")) PlayerDados.fontesDeJson(segredos.optJSONArray("iptv")?.toString()) else null
         val unifi = segredos.optString("unifi").ifEmpty { null }?.let {
             Unifi.chaveValida(it) ?: throw IllegalArgumentException("chave do UniFi inválida no backup")
         }
@@ -306,6 +357,7 @@ object BackupCompleto {
         // chave trocada por ter vazado (ou apagava a atual, se o backup era de antes dela). Só adota a do backup sem chave aqui.
         if (RecuperacaoTv.publica(app) != null) extras.remove(RecuperacaoTv.PREFS)
         manterAcessoDaTv(app, extras)
+        manterChavesIlegiveis(extras, ilegiveis) { BackupConfig.exportarArquivo(app.getSharedPreferences(it, Context.MODE_PRIVATE)) }
 
         // Retrato: as preferências (com as chaves do Keystore, que nesta mesma instalação continuam valendo) e os arquivos.
         val prefsAntes = JSONObject()
@@ -314,7 +366,11 @@ object BackupCompleto {
             if (caminho.startsWith("tunel/")) File(TunelTailscale.pastaEstado(app), ESTADO_TUNEL)
             else File(PlayerArmazem.pasta(app), caminho.removePrefix("player/"))
         }
-        val arquivosAntes = (destinos.filterKeys { it.startsWith("player/") }.values + PlayerArmazem.arquivoContas(app))
+        // Todo arquivo que um passo do try pode gravar: os do backup, as contas de TV e (se o backup traz) as dos serviços
+        // de filmes. Sem o servicos.json no retrato, uma falha depois dele deixava as contas do backup no lugar e o painel
+        // dizia "as configurações de antes foram mantidas".
+        val arquivosAntes = (destinos.filterKeys { it.startsWith("player/") }.values + PlayerArmazem.arquivoContas(app) +
+            listOfNotNull(servicos?.let { ServicosContas.arquivo(app) }))
             .associateWith { if (it.isFile) it.readBytes() else null }   // null = não existia (desfazer = apagar)
         val pastaTunel = TunelTailscale.pastaEstado(app)
         val tunelAntigo = File(pastaTunel.parentFile, "tunel.antigo")
@@ -328,7 +384,7 @@ object BackupCompleto {
                 if (pastaTunel.exists() && !pastaTunel.renameTo(tunelAntigo)) throw IllegalStateException("não consegui guardar o túnel de antes")
             }
             n = BackupConfig.aplicar(app, comuns) + BackupConfig.aplicar(app, extras)
-            if (!PlayerArmazem.substituirContas(app, iptv)) throw IllegalStateException("não consegui gravar as contas de TV ao vivo")
+            if (iptv != null && !PlayerArmazem.substituirContas(app, iptv)) throw IllegalStateException("não consegui gravar as contas de TV ao vivo")
             if (unifi != null && !UnifiArmazem.definirChave(app, unifi)) throw IllegalStateException("não consegui gravar a chave do UniFi")
             if (adguard != null && !br.paulo.tvlauncher.network.AdGuardStore.definirChave(app, adguard)) throw IllegalStateException("não consegui gravar a chave do AdGuard")
             if (tailscale != null && !TunelTailscale.definirChave(app, tailscale)) throw IllegalStateException("não consegui gravar a chave do Tailscale")
@@ -350,9 +406,9 @@ object BackupCompleto {
         // try (cada um no seu), para um erro neles não desfazer as preferências com o túnel antigo já apagado.
         tunelAntigo.deleteRecursively()
         runCatching { Despertador.agendar(app) }.onFailure { Log.w(TAG, "reagendar despertador: $it") }
-        runCatching { Rotinas.agendar(app) }.onFailure { Log.w(TAG, "reagendar rotinas: $it") }   // antes só o despertador
+        runCatching { Rotinas.agendar(app, recuperar = false) }.onFailure { Log.w(TAG, "reagendar rotinas: $it") }   // antes só o despertador; a "armada" do arquivo não roda aqui
         runCatching { Timer.reagendar(app) }.onFailure { Log.w(TAG, "reagendar timer: $it") }
-        Log.i(TAG, "backup completo restaurado: $n preferências, ${iptv.size} contas de TV, ${bytes.size} arquivos")
+        Log.i(TAG, "backup completo restaurado: $n preferências, ${iptv?.size ?: "(mantidas)"} contas de TV, ${bytes.size} arquivos")
         return n
     }
 
@@ -374,6 +430,17 @@ object BackupCompleto {
         if (app.getSharedPreferences("relay", Context.MODE_PRIVATE).contains("chaves"))
             br.paulo.tvlauncher.relay.RelayTv.paraMigracao(app)?.let { s.put("relay", it) }
         DriveBackup.contaParaMigracao(app)?.let { (email, refresh) -> s.put("drive_email", email).put("drive_refresh", refresh) }
+        // Também copiados como arquivo/preferência e cifrados pelo Keystore do antigo (r27, 03/12/2026): sem estes o app
+        // novo não abria o midia.json (SMB, Plex, Jellyfin, nuvens; nem dava para cadastrar outra), a conta antiga do
+        // OpenSubtitles e a chave da IA da Sofy.
+        br.paulo.tvlauncher.player.MidiaArmazem.paraMigracao(app)?.let { s.put("media_accounts", it) }
+        br.paulo.tvlauncher.player.LegendaBaixar.conta(app)?.let {
+            s.put("subtitles_account", JSONObject().put("key", it.chaveApi).put("user", it.usuario).put("password", it.senha))
+        }
+        val sofy = JSONObject()
+        for (slot in listOf("", br.paulo.tvlauncher.observer.SofyAi.BACKUP))
+            br.paulo.tvlauncher.observer.SofyAi.keyForMigration(app, slot)?.let { sofy.put(slot.ifEmpty { "main" }, it) }
+        if (sofy.length() > 0) s.put("sofy_ai_keys", sofy)
         return s
     }
 
@@ -397,6 +464,18 @@ object BackupCompleto {
         s.optString("relay").ifEmpty { null }?.let { passo("relay") { br.paulo.tvlauncher.relay.RelayTv.deMigracao(app, it) } }
         val email = s.optString("drive_email"); val refresh = s.optString("drive_refresh")
         if (email.isNotEmpty() && refresh.isNotEmpty()) passo("drive") { DriveBackup.guardarConta(app, email, refresh) }
+        s.optString("media_accounts").ifEmpty { null }?.let { passo("media") { br.paulo.tvlauncher.player.MidiaArmazem.deMigracao(app, it) } }
+        s.optJSONObject("subtitles_account")?.let { o ->
+            passo("subtitles") {
+                br.paulo.tvlauncher.player.LegendaBaixar.definirConta(app,
+                    br.paulo.tvlauncher.player.LegendaBaixar.Conta(o.optString("key"), o.optString("user"), o.optString("password"))).isSuccess
+            }
+        }
+        s.optJSONObject("sofy_ai_keys")?.let { o ->
+            for (slot in listOf("", br.paulo.tvlauncher.observer.SofyAi.BACKUP)) o.optString(slot.ifEmpty { "main" }).ifEmpty { null }?.let { k ->
+                passo("sofy_ai $slot") { br.paulo.tvlauncher.observer.SofyAi.restoreKeyFromMigration(app, slot, k) }
+            }
+        }
     }
 
     /** Volta preferências, arquivos e (se foi mexido) a pasta do túnel ao retrato tirado antes de restaurar. */

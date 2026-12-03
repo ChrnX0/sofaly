@@ -89,6 +89,21 @@ object AtrasoRadio {
         return Memoria()
     }
 
+    /**
+     * Fita que sobrou no pendrive: só o [Arquivo.fechar] a apaga, e o :player morto tocando (atualização, falha, falta de
+     * memória) deixava até [PENDRIVE_MAX] no pendrive da pessoa (r27 listen-10). O OuvirServico chama ao nascer, antes de
+     * qualquer rádio: no processo novo nenhuma gravação usa o arquivo ainda.
+     */
+    fun apagarSobras(ctx: Context) {
+        val dirs = runCatching { ctx.getExternalFilesDirs(null).filterNotNull() }.getOrDefault(emptyList())
+        apagarSobras(dirs.filter { runCatching { Environment.isExternalStorageRemovable(it) }.getOrDefault(false) })
+    }
+
+    /** Apaga a fita velha ([ARQUIVO]) de cada pasta. Puro (AtrasoRadioTest). */
+    fun apagarSobras(dirs: List<File>) {
+        for (d in dirs) runCatching { File(d, ARQUIVO).takeIf { it.isFile }?.delete() }
+    }
+
     /** O formato deixa começar de qualquer ponto? (codec do catálogo, ou o endereço quando não diz). */
     fun suporta(r: Radios.Radio): Boolean {
         val u = r.url.substringBefore('?').lowercase()
@@ -277,9 +292,26 @@ object AtrasoRadio {
         @Volatile var pos = inicio
             private set
         private var uri: Uri? = null
+        /** Bytes já entregues ao player (a posição dele na fonte, sem os saltos). */
+        private var entregues = 0L
+        /**
+         * Saltos para a frente (entregues antes do salto → bytes pulados): quem ficou para trás do mais velho da fita
+         * (pausa maior que ela) é puxado para ele. Sem anotar, [naFita] ficava para trás para sempre: atraso maior que a
+         * fita, título de uma música velha e o "alcançou o ao vivo" que nunca vinha (r27 listen-6).
+         */
+        @Volatile private var saltos: List<Pair<Long, Long>> = emptyList()
+
+        private fun avancou(para: Long) {
+            if (para > pos) saltos = saltos + (entregues to (para - pos))
+            pos = para
+        }
+
+        /** O byte da fita que corresponde ao byte [tocados] que o player já tocou (contado desde o [inicio]). */
+        fun naFita(tocados: Long): Long = inicio + tocados + saltos.sumOf { (antes, pulo) -> if (antes <= tocados) pulo else 0L }
+
         override fun open(spec: DataSpec): Long {
             transferInitializing(spec)
-            uri = spec.uri; pos = maxOf(pos, anel.maisVelho)   // reabrir (nova tentativa) segue de onde estava
+            uri = spec.uri; avancou(maxOf(pos, anel.maisVelho))   // reabrir (nova tentativa) segue de onde estava
             transferStarted(spec)
             return C.LENGTH_UNSET.toLong()
         }
@@ -289,7 +321,10 @@ object AtrasoRadio {
             repeat(100) {
                 val n = anel.ler(pos, buffer, offset, length, 200)
                 if (n < 0) return C.RESULT_END_OF_INPUT
-                if (n > 0) { pos = anel.ondeFicou; bytesTransferred(n); return n }
+                if (n > 0) {
+                    avancou(anel.ondeFicou - n)   // o anel pode ter puxado a leitura para o mais velho
+                    pos = anel.ondeFicou; entregues += n; bytesTransferred(n); return n
+                }
             }
             throw IOException("a gravação parou de chegar")
         }

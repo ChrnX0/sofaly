@@ -142,6 +142,14 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
         linhaArte.valor(rotuloArte())
     }
     c.addView(linhaArte, lp())
+    // A Ilha nos vídeos (03/12/2026): a pílula com a hora e os avisos da casa junto com a barra do player.
+    fun rotuloIlhaPlayer() = getString(if (br.paulo.tvlauncher.player.PlayerIsland.ligado(this)) R.string.cruz_ligada else R.string.cruz_desligada)
+    lateinit var linhaIlhaPlayer: LinhaCfg
+    linhaIlhaPlayer = linha(getString(R.string.pi_ilha), getString(R.string.pi_ilha_det), valor = rotuloIlhaPlayer()) {
+        br.paulo.tvlauncher.player.PlayerIsland.alternar(this)
+        linhaIlhaPlayer.valor(rotuloIlhaPlayer())
+    }
+    c.addView(linhaIlhaPlayer, lp())
     // Sons ao andar na cruz (SonsCruz, 18/11/2026): ligados de fábrica, baixos, mudos com outro áudio tocando.
     fun rotuloSons() = getString(if (SonsCruz.ligado(this)) R.string.al_ligado else R.string.al_desligado)   // "Sons": masculino
     lateinit var linhaSons: LinhaCfg

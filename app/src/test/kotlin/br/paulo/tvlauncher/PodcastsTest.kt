@@ -114,4 +114,17 @@ class PodcastsTest {
             categorias = listOf("News", "Society & Culture"))
         assertEquals(feed, Podcasts.feedDeJson(Podcasts.feedParaJson(feed)))
     }
+
+    @Test
+    fun pularOFimDeEpisodioCurtoEhFim() {
+        // r27 listen-1: 8 min com "pular o fim" de 30 s chega ao trecho pulado em 93,75%, antes dos 95% do "ouvido".
+        val dur = 8 * 60_000L; val pos = dur - 30_000
+        assertFalse(Podcasts.ehOuvido(pos, dur))
+        assertTrue(Podcasts.fimDeVerdade(pos, dur, durDoPlayer = true, pulouFim = true))
+        // A queda de conexão (fim sem o "pular o fim") continua não sendo fim.
+        assertFalse(Podcasts.fimDeVerdade(pos, dur, durDoPlayer = true, pulouFim = false))
+        assertTrue(Podcasts.fimDeVerdade(dur - 1_000, dur, durDoPlayer = true, pulouFim = false))
+        // Só a duração do feed (inflada): não dá para saber, vale como fim.
+        assertTrue(Podcasts.fimDeVerdade(pos, dur, durDoPlayer = false, pulouFim = false))
+    }
 }

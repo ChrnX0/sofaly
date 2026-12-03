@@ -49,6 +49,34 @@ class AtrasoRadioTest {
         assertFalse(f.exists())
     }
 
+    @Test fun leitorAnotaOSaltoDaPausaLonga() {
+        // r27 listen-6: a pausa passou da fita e a leitura foi puxada para o mais velho. O byte que sai no som tem de
+        // contar o salto (antes ficava para trás: atraso maior que a fita e o título de uma música velha).
+        val a = AtrasoRadio.Anel(10)
+        a.escrever(ByteArray(5) { it.toByte() }, 0, 5)
+        val l = AtrasoRadio.Leitor(a, 0)
+        val b = ByteArray(3)
+        assertEquals(3, l.read(b, 0, 3))                   // fita 0..2 (o player recebeu 3 bytes)
+        a.escrever(ByteArray(20) { (it + 5).toByte() }, 0, 20)   // escrito 25: o mais velho agora é 15
+        assertEquals(3, l.read(b, 0, 3))                   // pula de 3 para 15
+        assertArrayEquals(byteArrayOf(15, 16, 17), b)
+        assertEquals(18L, l.pos)
+        assertEquals(2L, l.naFita(2))                      // ainda os bytes de antes do salto
+        assertEquals(15L, l.naFita(3))                     // o 1º depois do salto
+        assertEquals(17L, l.naFita(5))
+        assertEquals(8, AtrasoRadio.atrasoS(l.naFita(5), a.escrito, 1))   // 25 - 17: nunca mais que a fita
+    }
+
+    @Test fun apagaAFitaQueSobrou() {
+        // r27 listen-10: o :player morto tocando deixava a fita no pendrive; ao nascer, o serviço apaga a sobra.
+        val d = java.nio.file.Files.createTempDirectory("pendrive").toFile()
+        val f = java.io.File(d, AtrasoRadio.ARQUIVO).apply { writeBytes(ByteArray(100)) }
+        val outro = java.io.File(d, "foto.jpg").apply { writeBytes(ByteArray(10)) }
+        AtrasoRadio.apagarSobras(listOf(d, java.io.File(d, "nao-existe")))
+        assertFalse(f.exists()); assertTrue(outro.exists())
+        d.deleteRecursively()
+    }
+
     @Test fun tamanhoNoPendrive() {
         assertEquals(57_600_000L, AtrasoRadio.capacidadePendrive(16_000, 1L shl 40))              // 1 h a 128 kbps
         assertEquals(AtrasoRadio.PENDRIVE_MAX, AtrasoRadio.capacidadePendrive(80_000, 1L shl 40))  // 640 kbps: teto

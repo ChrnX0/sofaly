@@ -200,8 +200,9 @@ object LembretesTv {
     }
 
     private fun abrirPergunta(app: Context, l: Lembretes.Lembrete, acordar: Boolean) {
+        // Com o despertador tocando, a pergunta espera ele ser parado (abrir por cima o mandava para a soneca).
         try {
-            app.startActivity(TvScreens.intent(app, TvScreens.REMINDER_SCREEN)
+            br.paulo.tvlauncher.alarm.RingingAlarm.startOrQueue(app, TvScreens.intent(app, TvScreens.REMINDER_SCREEN)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
                 .putExtra("canal", l.canalId).putExtra("nome", l.canalNome).putExtra("titulo", l.titulo)
                 .putExtra("inicio", l.inicio).putExtra("acordar", acordar).putExtra("trocar", l.trocar))
@@ -213,15 +214,18 @@ object LembretesTv {
 
 
     /**
-     * Ideia 12: o próximo jogo do "Meu time" nas próximas 24 h, já curto ("Flamengo × Palmeiras · 21:30"), para a cápsula
-     * de avisos da HOME e o protetor. Null = nada a mostrar (ou modo visita). Lê disco: FORA da thread da tela.
+     * Ideia 12: o próximo jogo do "Meu time" nas próximas 24 h, já curto ("Flamengo × Palmeiras · 21:30", "· amanhã 15:00" se
+     * começa amanhã; hora no 12/24 h da TV), para a cápsula de avisos da HOME e o protetor. Null = nada a mostrar (ou modo
+     * visita). Lê disco: FORA da thread da tela.
      */
     fun proximoJogo(ctx: Context, agora: Long = System.currentTimeMillis()): String? {
         if (ModoVisita.ativo(ctx)) return null
         val palavras = palavras(ctx)
         if (palavras.isEmpty()) return null
         val itens = listar(ctx).map { ProximoJogo.Item(it.titulo, it.inicio, it.fim, it.palavra) }
-        return ProximoJogo.escolher(itens, palavras, agora)?.let { ProximoJogo.texto(it, java.util.TimeZone.getDefault()) }
+        return ProximoJogo.escolher(itens, palavras, agora)?.let {
+            ProximoJogo.texto(it, agora, java.util.TimeZone.getDefault(), ctx.getString(R.string.home_alarme_amanha)) { ms -> TimeText.clock(ms) }
+        }
     }
 
     /** Para o painel e o MCP. */

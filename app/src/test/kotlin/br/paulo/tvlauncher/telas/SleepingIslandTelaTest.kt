@@ -71,10 +71,40 @@ class SleepingIslandTelaTest {
             ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
             assertEquals("$estilo: o rodízio passa para a música", "Hey Jude · The Beatles", il.textoNaVez)
             problemas += MedirTela.medir(a, "ilha-$nome-musica", "descanso-ilha-$lingua-$nome-musica", 18f, cartao = true).filterNot { it.endsWith("nada tem o foco") }
+            // ↑ no controle volta a fila da ilha (antes girava a faixa do Clássico, fora da tela).
+            s.mover(-1)
+            ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
+            assertTrue("$estilo: ↑ volta para a campainha", il.textoNaVez.contains("22:38"))
+            s.mover(1)
+
+            // Caça r26: título longo + capa + contador "1/3" + chance de chuva. O evento é quem cede; o tempo fica inteiro.
+            il.clima(null, "28°", "60%")
+            val titulo = "Uma música com um título bem comprido que não acaba"
+            val artista = "Uma banda de nome também bem comprido"
+            il.fila(SleepingIsland.Leitura(BarraIlha.Estado(
+                tocandoTitulo = SleepingIsland.tituloTocando(titulo, artista), tocando = true,
+                aniversario = "Aniversário · Ana faz anos hoje", jogo = "Jogo · A × B · 21:30"),
+                br.paulo.tvlauncher.TocandoAgoraTv.Pilula("x", titulo, artista, true,
+                    br.paulo.tvlauncher.image.Images.create("teste/ilha", 64, 64, android.graphics.Bitmap.Config.ARGB_8888))))
+            ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
+            assertTrue("$estilo: a música longa está na vez", il.textoNaVez.startsWith(titulo))
+            val chuva = acharTexto(a.window.decorView) { it.startsWith("☂") }
+            assertTrue("$estilo: a chuva está na tela", chuva != null)
+            val r = android.graphics.Rect()
+            val visivel = chuva!!.getGlobalVisibleRect(r)
+            val precisa = kotlin.math.ceil(chuva.paint.measureText(chuva.text.toString())).toInt()
+            assertTrue("$estilo: a chuva inteira (${r.width()} de $precisa px)", visivel && r.width() >= precisa && chuva.width >= precisa)
             a.finish()
         }
         SleepingLook.set(Robolectric.buildActivity(Activity::class.java).get(), SleepingLook.KEY_ISLAND, SleepingLook.Island.CLASSIC.name)
         assertTrue("sem problema de tela: $problemas", problemas.isEmpty())
+    }
+
+    private fun acharTexto(v: android.view.View, ok: (String) -> Boolean): android.widget.TextView? {
+        if (v.visibility != android.view.View.VISIBLE) return null
+        if (v is android.widget.TextView && ok(v.text.toString().trim())) return v
+        if (v is android.view.ViewGroup) for (i in 0 until v.childCount) acharTexto(v.getChildAt(i), ok)?.let { return it }
+        return null
     }
 
     private fun temTexto(v: android.view.View, ok: (String) -> Boolean): Boolean {
