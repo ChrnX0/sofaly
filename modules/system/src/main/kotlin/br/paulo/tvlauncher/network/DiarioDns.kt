@@ -62,15 +62,23 @@ object DiarioDns {
         val eventos = try { dpm(ctx).retrieveNetworkLogs(admin(ctx), token) } catch (e: Exception) {
             Log.w(TAG, "retrieveNetworkLogs falhou: $e"); null
         } ?: return
+        registrar(ctx, eventos.filterIsInstance<DnsEvent>()   // conexões TCP também chegam; aqui só interessam os nomes
+            .mapNotNull { ev -> ev.hostname?.let { Consulta(ev.packageName ?: "?", it, ev.timestamp) } })
+    }
+
+    /** Uma consulta de nome já sem o tipo do Android (o que [registrar] precisa; também é o que os testes montam). */
+    class Consulta(val pacote: String, val host: String, val ms: Long)
+
+    /** Soma as consultas no arquivo do dia de cada uma e apaga os dias além de [DIAS]. Só roda com a chave ligada. */
+    fun registrar(ctx: Context, consultas: List<Consulta>, agora: Long = System.currentTimeMillis()) {
+        if (!Extras.ligado(ctx, Extras.Chave.DIARIO_DNS)) return
         val porDia = HashMap<String, AgregadorDns>()
-        for (ev in eventos) {
-            if (ev !is DnsEvent) continue   // conexões TCP também chegam; aqui só interessam os nomes
-            val dia = diaDe(ev.timestamp)
-            val ag = porDia.getOrPut(dia) { carregar(ctx, dia) }
-            ag.somar(ev.packageName ?: "?", ev.hostname ?: continue, ev.timestamp)
+        for (c in consultas) {
+            val ag = porDia.getOrPut(diaDe(c.ms)) { carregar(ctx, diaDe(c.ms)) }
+            ag.somar(c.pacote, c.host, c.ms)
         }
         for ((dia, ag) in porDia) gravar(ctx, dia, ag)
-        limparAntigos(ctx, System.currentTimeMillis())
+        limparAntigos(ctx, agora)
     }
 
     fun diaDe(ms: Long): String = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(ms))
