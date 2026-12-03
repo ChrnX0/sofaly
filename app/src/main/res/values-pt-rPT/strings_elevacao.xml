@@ -5,7 +5,7 @@
     <string name="elv_placar_det">Sete promessas, cada uma com um número medido nesta TV</string>
     <string name="elv_placar_sub">Medido nesta TV. Nada daqui sai de casa.</string>
     <string name="elv_pilar_liga">Liga e está pronta</string>
-    <string name="elv_pilar_ao_vivo">TV ao vivo que não falha</string>
+    <string name="elv_pilar_ao_vivo">TV em direto que não falha</string>
     <string name="elv_pilar_player">O melhor player de sala</string>
     <string name="elv_pilar_casa">A TV que cuida da casa</string>
     <string name="elv_pilar_controle">Controle de qualquer lugar</string>
@@ -67,7 +67,7 @@
     <string name="elv_aj_recentes_vazio">As opções que alterar aparecem aqui, a última primeiro</string>
     <string name="elv_aj_nada">Nada encontrado para “%1$s”</string>
     <string name="elv_aj_nada_det">Experimente outra palavra ou procure nos separadores à esquerda</string>
-    <string name="elv_aj_sinonimos">fonte,letra,texto,tamanho,maior,menor;wifi,wi-fi,rede,internet,conexao;protetor,protecao de ecra,ecra,descanso,tela de descanso,parada;senha,pin,codigo;som,volume,audio;hora,horario,relogio;clima,tempo,previsao,temperatura;idioma,lingua;criança,crianca,infantil,parental,filho,filhos;visita,visitas,hospede,convidado;atualizacao,atualizar,versao,novidade;backup,copia,copia de seguranca,restaurar;celular,telemovel,telefone,fone;luz,lampada,casa;desligar,dormir,timer,energia;canal,canais,tv,ao vivo;filme,filmes,serie,series;legenda,legendas;despertador,alarme,acordar;foto,fotos,imagem,fundo,papel de parede;falar,fala,voz,em voz alta,narrar,narrador</string>
+    <string name="elv_aj_sinonimos">fonte,letra,texto,tamanho,maior,menor;wifi,wi-fi,rede,internet,conexao;protetor,protecao de ecra,ecra,descanso,ecrã de descanso,parada;palavra-passe,pin,codigo;som,volume,audio;hora,horario,relogio;clima,tempo,previsao,temperatura;idioma,lingua;criança,crianca,infantil,parental,filho,filhos;visita,visitas,hospede,convidado;atualizacao,atualizar,versao,novidade;backup,copia,copia de seguranca,restaurar;telemóvel,telemovel,telefone,fone;luz,lampada,casa;desligar,dormir,timer,energia;canal,canais,tv,em direto;filme,filmes,serie,series;legenda,legendas;despertador,alarme,acordar;foto,fotos,imagem,fundo,papel de parede;falar,fala,voz,em voz alta,narrar,narrador</string>
     <string name="elv_aj_kw_simples">simples,fácil,cartões grandes,idoso,idosa,avó,avô</string>
     <string name="elv_aj_kw_voz">falar,fala,falado,voz,narrar,narrador,leitor de ecrã,talkback,acessibilidade</string>
     <string name="elv_aj_kw_placar">resultado,placar,futebol,desporto,desportos,partida,campeonato,golo</string>
@@ -92,7 +92,7 @@
     <string name="elv_f_tunel_sem_login_causa">A sessão do Tailscale expirou.</string>
     <string name="elv_f_tunel_sem_login_botao">Iniciar sessão de novo</string>
     <string name="elv_f_backup_falhou_frase">A cópia de segurança noturna não corre há 2 dias</string>
-    <string name="elv_f_backup_falhou_causa">O destino não respondeu ou a senha mudou.</string>
+    <string name="elv_f_backup_falhou_causa">O destino não respondeu ou a palavra-passe mudou.</string>
     <string name="elv_f_backup_falhou_botao">Fazer cópia agora</string>
     <string name="elv_f_religando">A voltar a ligar: demora até um minuto</string>
     <string name="extras_NAO_PERTURBE">Não incomodar: durante um filme, de madrugada ou com visitas, os avisos esperam e voltam num resumo (o despertador e a campainha aparecem sempre)</string>
