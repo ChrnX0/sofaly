@@ -2360,6 +2360,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"Lähetä videoita…",
 "Nenhum vídeo ainda.":"Ei vielä videoita.",
 "esse vídeo não existe":"sitä videota ei ole",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"TV:n asetus ”Kun TV jää aloitusnäyttöön” on tilassa ”Aloitusnäyttö tummuu”, joka ei näytä kuvia eikä videoita. Jos haluat nähdä ne, vaihda tilaksi ”Näytönsäästäjä” kohdassa Asetukset › Näyttö ja virta.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 tiedosto(a) lähetetty."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 voi tehdä televisiossa sen, mitä adb tekee."],

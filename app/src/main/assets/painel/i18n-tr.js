@@ -2360,6 +2360,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"Video gönder…",
 "Nenhum vídeo ainda.":"Henüz video yok.",
 "esse vídeo não existe":"bu video yok",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"TV’de “TV ana ekranda kaldığında” ayarı “Ana ekran kararır” durumunda ve bu mod fotoğraf ya da video göstermez. Görmek için Ayarlar › Ekran ve güç bölümünden “Ekran koruyucu” seçin.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 dosya gönderildi."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1, TV'de adb'nin yaptığını yapabilecek."],

@@ -2360,6 +2360,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"Отправить видео…",
 "Nenhum vídeo ainda.":"Видео пока нет.",
 "esse vídeo não existe":"такого видео нет",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"На ТВ в пункте «Когда ТВ стоит на главном экране» выбрано «Главный экран темнеет», а в этом режиме фото и видео не показываются. Чтобы их видеть, выберите «Заставка» в Настройки › Экран и питание.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","Отправлено файлов: $1."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 сможет делать на телевизоре то же, что и adb."],

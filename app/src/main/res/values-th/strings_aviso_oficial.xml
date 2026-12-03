@@ -2,6 +2,10 @@
 <resources>
     <string name="ao_titulo">เตือนสภาพอากาศ · %s</string>
     <string name="ao_corpo">%1$s · %2$s ถึง %3$s</string>
+    <string name="ao_corpo_ate_dia">%1$s · %2$s ถึง %3$s</string>
+    <string name="ao_corpo_periodo">%1$s · %2$s %3$s</string>
+    <string name="ao_corpo_desde">%1$s · %2$s ตั้งแต่ %3$s</string>
+    <string name="ao_corpo_sem_fim">%1$s · %2$s จนกว่าจะมีประกาศเพิ่มเติม</string>
     <string name="ao_nivel_minor">ประกาศ</string>
     <string name="ao_nivel_moderate">เตือนระดับเหลือง</string>
     <string name="ao_nivel_severe">เตือนระดับส้ม</string>
