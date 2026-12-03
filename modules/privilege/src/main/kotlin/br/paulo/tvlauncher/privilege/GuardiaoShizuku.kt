@@ -82,9 +82,11 @@ object GuardiaoShizuku {
      * Roda UM comando no nosso shell (uid 2000), na mesma fila do guardião (uma conversa com o adb por vez), e espera
      * até 40 s. Usado pelo painel no navegador para o que o Device Owner não alcança (appops). Só para comandos
      * MONTADOS PELO CÓDIGO com partes já validadas; a exceção é a ferramenta executar_shell do MCP (decisão do dono, 09/11/2026). Devolve a saída, ou null sem shell.
+     * TV nunca pareada (nem shell que já funcionou): null sem tocar no adb ([ShellHealth.mayConnect]); [mesmoNuncaPareado] = tenta assim mesmo (migração).
      */
-    fun comando(ctx: Context, cmd: String, limiteMs: Long = 20_000): String? {
+    fun comando(ctx: Context, cmd: String, limiteMs: Long = 20_000, mesmoNuncaPareado: Boolean = false): String? {
         val app = ctx.applicationContext
+        if (!ShellHealth.mayConnect(app, forced = mesmoNuncaPareado)) return null   // nada a conectar: não liga a libadb
         // FilaComPrazo (auditoria 10/11/2026): se o prazo acabar com o comando ainda na fila, ele é DESCARTADO. Antes ele
         // rodava minutos depois (tecla do painel, executar_shell do MCP), quando quem pediu já tinha recebido "falhou".
         // minimoMs = limiteMs: só começa se ainda der tempo de o comando terminar antes de o chamador desistir.
@@ -168,7 +170,10 @@ object GuardiaoShizuku {
     }
 
     private fun parearAgora(app: Context, porta: Int, codigo: String, aoFalhar: (String) -> Unit): Boolean = try {
-        AdbConnectionManager.obter(app).pair("127.0.0.1", porta, codigo).also { anotar(app, "pair(127.0.0.1:$porta) => $it") }
+        AdbConnectionManager.obter(app).pair("127.0.0.1", porta, codigo).also {
+            anotar(app, "pair(127.0.0.1:$porta) => $it")
+            if (it) ShellHealth.markPaired(app)   // daqui em diante o comando pode conectar (ShellHealth.mayConnect)
+        }
     } catch (e: Throwable) {
         anotar(app, "pair FALHOU: ${e.javaClass.simpleName}: ${e.message}")
         aoFalhar("${e.javaClass.simpleName}: ${e.message}")
