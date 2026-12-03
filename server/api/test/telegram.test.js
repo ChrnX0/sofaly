@@ -182,3 +182,51 @@ test('/id responde o id do grupo só enquanto TELEGRAM_GROUP_ID não existe', ()
   assert.deepEqual(plan({ message: msg({ text: '/id' }) }, { group: GROUP }), {});
   assert.deepEqual(plan({ message: msg({ text: '/id', chat: { id: 42, type: 'private' } }) }, { group: '' }), {});
 });
+
+test('e-mail com domínio comprido não vira "maria.silva<user>.com" (scrub antes do @usuário)', async () => {
+  const { env, rows } = fakeEnv();
+  await handleWebhook(hook({ message: msg({ text: 'meu email é maria.silva@gmail.com e falei com @fulano_tal' }) }), env);
+  assert.equal(rows.length, 1);
+  assert.ok(!rows[0].text.includes('maria') && !rows[0].text.includes('fulano'), rows[0].text);
+  assert.match(rows[0].text, /<email>/);
+  assert.match(rows[0].text, /<user>/);
+});
+
+test('admin anônimo (GroupAnonymousBot + sender_chat) é ouvido; post automático do canal vinculado não', () => {
+  const anon = { from: { id: 1087968824, is_bot: true, first_name: 'Group', username: 'GroupAnonymousBot' },
+    sender_chat: { id: Number(GROUP), type: 'supergroup' } };
+  const p = plan({ message: msg({ ...anon, text: '/relato a tela ficou preta' }) }, { group: GROUP });
+  assert.deepEqual(p.save, { author: `chat:${GROUP}`, text: 'a tela ficou preta' });
+  assert.match(plan({ message: msg({ ...anon, chat: { id: -4001, type: 'group' }, text: '/id' }) }, { group: '' }).reply().text, /-4001/);
+  const canal = { from: { id: 777000, is_bot: false, first_name: 'Telegram' }, sender_chat: { id: -1009, type: 'channel' }, is_automatic_forward: true };
+  assert.deepEqual(plan({ message: msg({ ...canal, text: 'Novidade do canal com texto comprido' }) }, { group: GROUP }), {});
+});
+
+test('grupo que virou supergrupo: o bot avisa o id novo no grupo novo e o webhook registra no log', async () => {
+  const OLD = '-4001234';
+  const NEW = -1009876543210;
+  const velho = plan({ message: msg({ chat: { id: Number(OLD), type: 'group' }, text: undefined, migrate_to_chat_id: NEW }) }, { group: OLD });
+  assert.deepEqual(velho.migrated, { from: OLD, to: String(NEW) });
+  const novo = plan({ message: msg({ chat: { id: NEW, type: 'supergroup' }, text: undefined, migrate_from_chat_id: Number(OLD) }) }, { group: OLD });
+  assert.deepEqual(novo.migrated, { from: OLD, to: String(NEW) });
+  assert.equal(novo.reply().text, `TELEGRAM_GROUP_ID = ${NEW}`);
+  assert.equal(novo.reply().chat_id, NEW);
+  // de outro grupo qualquer: silêncio
+  assert.deepEqual(plan({ message: msg({ chat: { id: NEW, type: 'supergroup' }, text: undefined, migrate_from_chat_id: -4999 }) }, { group: OLD }), {});
+  const { env } = fakeEnv({ TELEGRAM_GROUP_ID: OLD });
+  const logs = [];
+  const orig = console.log;
+  console.log = (...a) => logs.push(a.join(' '));
+  try {
+    const r = await handleWebhook(hook({ message: msg({ chat: { id: NEW, type: 'supergroup' }, text: undefined, migrate_from_chat_id: Number(OLD) }) }), env);
+    assert.equal((await r.json()).text, `TELEGRAM_GROUP_ID = ${NEW}`);
+  } finally { console.log = orig; }
+  assert.ok(logs.some((l) => l.includes('TELEGRAM_GROUP_ID mudou') && l.includes(String(NEW))), logs.join('\n'));
+});
+
+test('resposta só leva message_thread_id em tópico de fórum (reply em supergrupo comum também traz o campo)', () => {
+  const reply = plan({ message: msg({ text: '/relato a tela ficou preta', message_thread_id: 5, reply_to_message: { message_id: 5 } }) }, { group: GROUP });
+  assert.equal('message_thread_id' in reply.reply({ ok: true, n: 1 }), false);
+  const topico = plan({ message: msg({ text: '/relato a tela ficou preta', message_thread_id: 5, is_topic_message: true }) }, { group: GROUP });
+  assert.equal(topico.reply({ ok: true, n: 1 }).message_thread_id, 5);
+});
