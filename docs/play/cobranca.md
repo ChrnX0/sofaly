@@ -4,8 +4,8 @@ O código (`CobrancaPlay.kt`) espera exatamente estes IDs. Preço não mora no c
 
 | Product ID | Nome | Planos-base sugeridos | Libera |
 |---|---|---|---|
-| `sofaly_pro` | Sofaly Pro | `mensal`, `anual` | tudo do Pro (`Planos.MINIMO`) |
-| `sofaly_ultra` | Sofaly Ultra | `mensal`, `anual` | Pro + Ultra |
+| `sofaly_pro` | Sofaly Pro | `monthly`, `yearly` | tudo do Pro (`Planos.MINIMO`) |
+| `sofaly_ultra` | Sofaly Ultra | `monthly`, `yearly` | Pro + Ultra |
 
 - A tela "Conhecer o Pro" usa o **primeiro** plano-base/oferta que a Play devolve. Para o anual aparecer primeiro, crie-o primeiro
   (ou ajuste `CobrancaPlay.comprar`).

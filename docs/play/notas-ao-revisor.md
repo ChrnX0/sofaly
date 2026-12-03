@@ -35,7 +35,8 @@ Dhizuku-compatible server components in the manifest).
 **5. Notification listener** — only to show "Now playing" (title and artwork of the media session) on the home screen.
 
 **6. Help from afar (family)**
-- The only action is a help request started by the person: holding BACK for 3 s. Consent is given on the TV, with a
+- Help from afar is part of the paid Ultra plan (Google Play Billing); it is off on the free Basic plan. The only action is a
+  help request started by the person: holding BACK for 3 s. Consent is given on the TV, with a
   physical remote key, and can be withdrawn at any time. Nothing is sent unless the person presses the button. No
   location, no screen recording, no activity monitoring, and no automatic "TV not turned on" or daily check-in
   messages in this build (`CUIDAR_FAMILIA=false` on Play).
@@ -55,4 +56,4 @@ app's OWN player audio over the home LAN (private IPs only, port 8097) to up to 
 no MediaProjection, no other apps' audio. "Video message" accepts a ≤30 s video from family via the home's own link,
 only after the resident turns it on, and stores it on the TV only. No new Android permissions.
 
-Test access: no account needed. To see the help-from-afar flow, open Settings › Care from afar.
+Test access: no account needed to open and use the app on the free Basic plan. Help from afar needs the Ultra plan.
