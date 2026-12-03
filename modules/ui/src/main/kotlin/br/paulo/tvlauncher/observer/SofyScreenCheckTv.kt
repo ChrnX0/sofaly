@@ -52,6 +52,11 @@ object SofyScreenCheckTv {
      * vista por uma pessoa). O que achar nela fica em sombra ([SofyLessons.Lesson.HOME_SCREEN_DEFECT]), sem caso nem issue.
      */
     private val HOME: Pair<String, String> = "home" to TvScreens.className(TvScreens.MAIN)   // a HOME fica no :app
+    /**
+     * Proposta 5 (03/12/2026): telas em que o OK no item com foco só navega (troca a página da previsão, abre um dia ou um
+     * tópico). Nada que grave, toque som ou mexa em outra coisa: só nelas a conferência aperta OK para achar botão mudo.
+     */
+    private val OK_SEGURO = setOf("previsao", "agenda", "ajuda")
     private const val ESPERA_MS = 2_500L
     /** Quanto esperar uma tela aberta (ou a nossa HOME) aparecer na frente. */
     private const val FRENTE_MS = 6_000L
@@ -138,14 +143,20 @@ object SofyScreenCheckTv {
         runCatching { acesa?.acquire(prazo) }
         br.paulo.tvlauncher.alarm.AutoDesligar.segurar(prazo)
         val lidas = ArrayList<SofyScreenCheck.Tela>()
+        val mudos = ArrayList<String>()     // telas com botão mudo (proposta 5)
         val motivos = ArrayList<String>()   // por que cada tela não foi lida (#621)
         var parei = false
         try {
             for ((nome, classe) in lista) {
                 if (mexeram()) { parei = true; break }
-                runCatching { ler(app, s, nome, classe, motivos) }
+                val t = runCatching { ler(app, s, nome, classe, motivos) }
                     .onFailure { Log.w(TAG, "$nome: $it"); motivos += "$nome: erro ${it.javaClass.simpleName}" }
-                    .getOrNull()?.let { lidas += it }
+                    .getOrNull()
+                if (t != null) {
+                    lidas += t
+                    if (nome in OK_SEGURO && !mexeram()) runCatching { okMudo(app, s, classe, t) }
+                        .onFailure { Log.w(TAG, "$nome: OK: $it") }.getOrNull()?.let { if (it) mudos += nome }
+                }
                 voltar(s)
             }
         } finally {
@@ -160,7 +171,46 @@ object SofyScreenCheckTv {
         Log.i(TAG, "li ${lidas.size} de ${lista.size} telas" + (if (acendi) " (acendi a tela)" else "") + (if (parei) "; alguém mexeu: parei" else ""))
         if (lidas.size < lista.size && !parei) ObserverStore.logShadow(app, "self_defect", SofyScreenCheck.placar(lidas.size, lista.size, motivos))
         for (t in lidas) runCatching { analisar(app, t) }.onFailure { Log.w(TAG, "${t.nome}: $it") }
+        for (nome in mudos) {
+            Log.w(TAG, "$nome: botão mudo")
+            SofyLessonsTv.note(app, SofyLessons.Lesson.SCREEN_MUTE_BUTTON, nome)
+            ObserverStore.logShadow(app, "self_defect", "botão mudo em $nome: OK no item com foco e nada mudou")
+        }
     }
+
+    /**
+     * Proposta 5: aperta OK no item com foco e confere se algo mudou ([SofyContentCheck.botaoMudo]). true = botão mudo;
+     * false = mudou; null = não testou (sem foco, item que não se clica ou que liga/desliga algo). Se abriu outra janela,
+     * volta para a tela com um VOLTAR (o [voltar] do laço leva para a HOME depois).
+     */
+    private fun okMudo(app: Context, s: AccessibilityService, classe: String, antes: SofyScreenCheck.Tela): Boolean? {
+        val foco = focoAgora(app, s) ?: return null
+        if (!foco.isClickable || foco.isCheckable) return null
+        val rotuloAntes = rotulo(foco)
+        if (!foco.performAction(AccessibilityNodeInfo.ACTION_CLICK)) return null
+        Thread.sleep(ESPERA_MS)
+        if (br.paulo.tvlauncher.privilege.JanelaNaFrente.classe != classe) {
+            runCatching { s.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK) }
+            esperarFrente(VOLTAR_MS) { it == classe }
+            return false
+        }
+        val depois = lerAgora(app, s, antes.nome, classe, ArrayList()) ?: return null
+        val rotuloDepois = focoAgora(app, s)?.let(::rotulo)
+        return SofyContentCheck.botaoMudo(antes.caixas.map { it.texto }, depois.caixas.map { it.texto }, rotuloAntes, rotuloDepois, false)
+    }
+
+    /** O item com foco da tela de app da frente, relido. */
+    private fun focoAgora(app: Context, s: AccessibilityService): AccessibilityNodeInfo? {
+        val raiz = raizDoApp(s, app.packageName) ?: return null
+        val walk = TvAccessibility.Walk()
+        val viva = TvAccessibility.fresh(raiz, walk) ?: return null
+        return runCatching { viva.findFocus(AccessibilityNodeInfo.FOCUS_INPUT) }.getOrNull()?.let { TvAccessibility.fresh(it, walk) }
+    }
+
+    /** Um rótulo do item: texto, descrição ou, sem os dois, a classe com a posição na tela. */
+    private fun rotulo(n: AccessibilityNodeInfo): String =
+        (n.text ?: n.contentDescription)?.toString()?.takeIf { it.isNotBlank() }
+            ?: (n.className?.toString().orEmpty() + Rect().also { n.getBoundsInScreen(it) }.toShortString())
 
     private val principal = android.os.Handler(android.os.Looper.getMainLooper())
 
