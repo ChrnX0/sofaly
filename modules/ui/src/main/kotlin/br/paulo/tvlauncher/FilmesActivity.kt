@@ -251,8 +251,6 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
             SincronizarFilmes.Titulo(it.chave, InfoExternaCache.tmdbSemRede(this, it.chave, it.tmdb), InfoExterna.chaveNomeAno(Vod.nomeLimpo(it.nome), it.ano))
         }.also { cacheTitulos = vis to it }
 
-    private fun etiquetaLista(l: SincronizarFilmes.ListaFora) = if (l.servico == "trakt") "Trakt" else "MDBList"
-
     // ---------------------------------------------------------------- categorias
 
     /** Resultado de uma conta: tudo que a tela precisa, calculado fora dela. */

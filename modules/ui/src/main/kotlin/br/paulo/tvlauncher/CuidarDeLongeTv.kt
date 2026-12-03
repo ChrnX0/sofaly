@@ -251,7 +251,7 @@ object CuidarDeLongeTv {
         try {
             if (jpg != null) { arq.parentFile?.mkdirs(); arq.writeBytes(jpg) } else arq.delete()
         } catch (e: Exception) { Log.w(TAG, "foto não gravada: $e") }
-        prefs(app).edit().putLong("ajuda_em", agora).putBoolean("ajuda_foto", jpg != null).apply()
+        prefs(app).edit().putLong("ajuda_em", agora).apply()
         val hora = CuidarDeLonge.textoHora(agora, fuso)
         val texto = app.getString(R.string.cuidar_push_ajuda, hora) +
             (if (jpg == null) " " + app.getString(R.string.cuidar_push_ajuda_sem_foto) else " " + app.getString(R.string.cuidar_push_ajuda_drm))
