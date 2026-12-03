@@ -194,7 +194,7 @@ class SleepingClock(
     /** Os dois pontos da hora que respiram (opacidade 0.9 -> 0.35 -> 0.9 em 4 s). */
     private inner class Respira : View(ctx) {
         private val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Estilo.TEXTO }
-        init { andar(this, 100) }
+        init { andar(this, 500) }   // 500 ms (era 100): o ciclo é de 4 s, e cada repintura recompõe a tela inteira (Sala, 03/12/2026)
         override fun onDraw(c: Canvas) {
             val t = (System.currentTimeMillis() % 4000L) / 4000f
             p.alpha = if (!movimento) 230 else (255 * (0.625f + 0.275f * cos(t * 2 * Math.PI).toFloat())).toInt()
@@ -207,7 +207,7 @@ class SleepingClock(
     private inner class FioMinuto : View(ctx) {
         private val trilho = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x2EFFF3E6 }
         private val cheio = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = DesignTokens.ORANGE }
-        init { andar(this, 250) }
+        init { andar(this, 1000) }   // 1 s (era 250 ms): o fio anda ~3 px por segundo
         // Pede largura zero: a coluna (WRAP) fica da largura da hora e depois estica o fio até ela. Com MATCH_PARENT puro
         // o fio pedia a tela inteira e empurrava o tempo para fora (Sala, 25/11/2026).
         override fun onMeasure(w: Int, h: Int) = setMeasuredDimension(
@@ -223,7 +223,7 @@ class SleepingClock(
     private inner class Anel : View(ctx) {
         private val aro = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = d; color = 0x38FFF3E6 }
         private val ponto = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Estilo.TEXTO; setShadowLayer(8 * d, 0f, 0f, 0xB3FFF3E6.toInt()) }
-        init { setLayerType(LAYER_TYPE_SOFTWARE, null); andar(this, 66) }   // sombra do ponto pede software (view pequena)
+        init { setLayerType(LAYER_TYPE_SOFTWARE, null); andar(this, 500) }   // sombra do ponto pede software (view pequena); 500 ms (era 66): o ponto anda ~4 px/s
         override fun onDraw(c: Canvas) {
             val cx = width / 2f; val cy = height / 2f; val r = minOf(cx, cy) - 6 * d
             c.drawCircle(cx, cy, r, aro)
