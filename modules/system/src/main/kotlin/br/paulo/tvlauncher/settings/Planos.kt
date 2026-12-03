@@ -10,12 +10,18 @@ import br.paulo.tvlauncher.BuildConfig
  * aprovados pelo Paulo ("Grátis e Premium" e "Estratégia: Básico, Pro e Ultra", 15/11/2026) e mora só na tabela
  * [MINIMO]: mudar um recurso de plano é mudar uma linha.
  *
- * Venda (16/11/2026): só no build da Play ([VENDA_ATIVA] = BuildConfig.PLAY), pela cobrança da Play (CobrancaPlay.kt).
+ * Venda (16/11/2026): só no build da Play com `-Pvenda` ([VENDA_ATIVA]), pela cobrança da Play (CobrancaPlay.kt).
  * O APK do site e a Sala continuam Ultra para todo mundo. Puro (PlanosTest), menos [atual].
  */
 object Planos {
-    /** Liga a cobrança: só no build da Play. Fora dele, todo aparelho é tratado como Ultra (nada muda para a Sala). */
-    val VENDA_ATIVA: Boolean get() = BuildConfig.PLAY
+    /**
+     * Liga a cobrança: só no build da Play E com `-Pvenda` (03/12/2026: planos e preços ainda não decididos, então a Play
+     * sai sem venda). Sem venda, todo aparelho é tratado como Ultra (nada muda para a Sala nem para o teste fechado).
+     */
+    val VENDA_ATIVA: Boolean get() = vendaLigada(BuildConfig.PLAY, BuildConfig.VENDA_PLAY)
+
+    /** Pura (PlanosTest): a venda exige a build da Play e a chave `-Pvenda`. */
+    fun vendaLigada(play: Boolean, venda: Boolean) = play && venda
     const val PAGINA = "https://chrnx0.github.io/sofaly/plans.html"
 
     enum class Plano { BASICO, PRO, ULTRA }
