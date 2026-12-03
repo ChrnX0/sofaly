@@ -2386,6 +2386,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"Diese Kopie herunterladen?",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Die Kopie enthält Passwörter und Zugänge, verschlossen mit dem Passwort der nächtlichen Sicherung: ohne es lässt sich die Datei nicht öffnen.",
 "Restaurar uma cópia desta TV?":"Eine Kopie von diesem Fernseher wiederherstellen?",
+"Só funciona com o launcher como dono da TV (Device Owner)":"Funktioniert nur, wenn der Launcher Geräteinhaber des Fernsehers ist (Device Owner)",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 App(s) deinstallieren?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 App(s) ausblenden?"],

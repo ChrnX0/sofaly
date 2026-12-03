@@ -860,6 +860,7 @@ input[type=file] { font-size: 17px; }  /* < 16px o iPhone dá zoom ao tocar */
 .linha-chave:first-child { border-top: none; }
 .linha-chave .nome-chave { flex: 1; min-width: 0; font-size: 17px; font-weight: 600; }
 .linha-chave .estado-chave { color: var(--texto-fraco); font-size: 15px; white-space: nowrap; }
+.linha-chave .nome-chave .dica-chave { display: block; margin-top: 2px; color: var(--texto-fraco); font-size: 14px; font-weight: 400; }
 .linha-chave .estado-chave.ligado { color: var(--ok); font-weight: 700; }
 /* Interruptor: a caixinha de marcar desenhada como chave, igual à da TV (continua sendo um checkbox para o leitor de tela) */
 .linha-chave input[type=checkbox] { appearance: none; -webkit-appearance: none; flex: none; width: 54px; height: 32px; margin: 0;

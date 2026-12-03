@@ -2386,6 +2386,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"このコピーをダウンロードしますか？",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"コピーにはパスワードやログイン情報が含まれ、夜間バックアップのパスワードでロックされています。パスワードがないとファイルは開けません。",
 "Restaurar uma cópia desta TV?":"このテレビのコピーから復元しますか？",
+"Só funciona com o launcher como dono da TV (Device Owner)":"ランチャーがテレビの所有者（Device Owner）のときだけ機能します",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 個のアプリをアンインストールしますか？"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 個のアプリを非表示にしますか？"],

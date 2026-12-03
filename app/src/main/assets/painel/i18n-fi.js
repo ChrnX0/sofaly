@@ -2386,6 +2386,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"Ladataanko tämä kopio?",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Kopio sisältää salasanoja ja käyttöoikeuksia, lukittuna yövarmuuskopion salasanalla: ilman sitä tiedosto ei aukea.",
 "Restaurar uma cópia desta TV?":"Palautetaanko kopio tästä televisiosta?",
+"Só funciona com o launcher como dono da TV (Device Owner)":"Toimii vain, kun käynnistin on television omistaja (Device Owner)",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Poistetaanko $1 sovellus(ta)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Piilotetaanko $1 sovellus(ta)?"],

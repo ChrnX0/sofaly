@@ -2386,6 +2386,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"이 사본을 다운로드할까요?",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"사본에는 비밀번호와 접속 정보가 들어 있으며 야간 백업 비밀번호로 잠겨 있습니다. 비밀번호가 없으면 파일이 열리지 않습니다.",
 "Restaurar uma cópia desta TV?":"이 TV의 사본에서 복원할까요?",
+"Só funciona com o launcher como dono da TV (Device Owner)":"런처가 TV 소유자(Device Owner)일 때만 작동합니다",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","앱 $1개를 제거할까요?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","앱 $1개를 숨길까요?"],

@@ -2386,6 +2386,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"Letöltöd ezt a másolatot?",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"A másolat jelszavakat és hozzáféréseket tartalmaz, az éjszakai mentés jelszavával lezárva: nélküle a fájl nem nyílik meg.",
 "Restaurar uma cópia desta TV?":"Visszaállítasz egy másolatot erről a tévéről?",
+"Só funciona com o launcher como dono da TV (Device Owner)":"Csak akkor működik, ha a launcher a tévé tulajdonosa (Device Owner)",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Eltávolít $1 alkalmazást?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Elrejt $1 alkalmazást?"],

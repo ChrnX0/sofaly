@@ -2386,6 +2386,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"Stáhnout tuto kopii?",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Kopie obsahuje hesla a přístupy, zamčené heslem noční zálohy: bez něj se soubor neotevře.",
 "Restaurar uma cópia desta TV?":"Obnovit kopii z této televize?",
+"Só funciona com o launcher como dono da TV (Device Owner)":"Funguje jen tehdy, když je launcher vlastníkem televize (Device Owner)",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Odinstalovat aplikace ($1)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Skrýt aplikace ($1)?"],

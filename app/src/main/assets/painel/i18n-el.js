@@ -2386,6 +2386,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"Λήψη αυτού του αντιγράφου;",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Το αντίγραφο περιέχει κωδικούς και προσβάσεις, κλειδωμένα με τον κωδικό του νυχτερινού αντιγράφου: χωρίς αυτόν το αρχείο δεν ανοίγει.",
 "Restaurar uma cópia desta TV?":"Επαναφορά αντιγράφου από αυτή την τηλεόραση;",
+"Só funciona com o launcher como dono da TV (Device Owner)":"Λειτουργεί μόνο όταν το launcher είναι κάτοχος της τηλεόρασης (Device Owner)",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Απεγκατάσταση $1 εφαρμογών;"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Απόκρυψη $1 εφαρμογών;"],

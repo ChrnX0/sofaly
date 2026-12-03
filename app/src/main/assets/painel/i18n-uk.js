@@ -2386,6 +2386,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"Завантажити цю копію?",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"У копії є паролі та доступи, закриті паролем нічної копії: без нього файл не відкриється.",
 "Restaurar uma cópia desta TV?":"Відновити копію з цього телевізора?",
+"Só funciona com o launcher como dono da TV (Device Owner)":"Працює, лише якщо лаунчер — власник телевізора (Device Owner)",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Видалити застосунки ($1)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Приховати застосунки ($1)?"],

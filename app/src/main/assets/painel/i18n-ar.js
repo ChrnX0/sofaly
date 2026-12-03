@@ -2386,6 +2386,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"هل تريد تنزيل هذه النسخة؟",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"تحمل النسخة كلمات مرور وبيانات دخول، مقفلة بكلمة مرور النسخ الاحتياطي الليلي: بدونها لا يُفتح الملف.",
 "Restaurar uma cópia desta TV?":"هل تريد استعادة نسخة من هذا التلفزيون؟",
+"Só funciona com o launcher como dono da TV (Device Owner)":"يعمل فقط عندما يكون المشغّل مالك التلفزيون (Device Owner)",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","إلغاء تثبيت $1 تطبيق؟"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","إخفاء $1 تطبيق؟"],

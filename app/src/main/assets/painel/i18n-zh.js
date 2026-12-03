@@ -2386,6 +2386,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"下载这份副本？",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"副本包含密码和登录信息，已用夜间备份密码锁定：没有密码就无法打开文件。",
 "Restaurar uma cópia desta TV?":"从这台电视的副本恢复？",
+"Só funciona com o launcher como dono da TV (Device Owner)":"仅在启动器是电视的设备所有者（Device Owner）时有效",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","卸载 $1 个应用？"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","隐藏 $1 个应用？"],

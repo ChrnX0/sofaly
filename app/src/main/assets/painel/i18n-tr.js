@@ -2386,6 +2386,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"Bu kopya indirilsin mi?",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Kopya, gece yedeği parolasıyla kilitlenmiş parolalar ve erişimler içerir: parola olmadan dosya açılmaz.",
 "Restaurar uma cópia desta TV?":"Bu TV’deki bir kopya geri yüklensin mi?",
+"Só funciona com o launcher como dono da TV (Device Owner)":"Yalnızca başlatıcı TV'nin sahibi olduğunda çalışır (Device Owner)",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 uygulama kaldırılsın mı?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 uygulama gizlensin mi?"],

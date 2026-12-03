@@ -2386,6 +2386,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"Tải bản sao này xuống?",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Bản sao chứa mật khẩu và quyền truy cập, được khóa bằng mật khẩu sao lưu ban đêm: không có mật khẩu thì không mở được tệp.",
 "Restaurar uma cópia desta TV?":"Khôi phục bản sao trên TV này?",
+"Só funciona com o launcher como dono da TV (Device Owner)":"Chỉ hoạt động khi trình khởi chạy là chủ sở hữu TV (Device Owner)",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Gỡ cài đặt $1 ứng dụng?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Ẩn $1 ứng dụng?"],

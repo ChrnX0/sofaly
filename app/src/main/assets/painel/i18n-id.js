@@ -2386,6 +2386,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"Unduh salinan ini?",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Salinan ini berisi kata sandi dan akses, dikunci dengan kata sandi cadangan malam: tanpanya file tidak bisa dibuka.",
 "Restaurar uma cópia desta TV?":"Pulihkan salinan dari TV ini?",
+"Só funciona com o launcher como dono da TV (Device Owner)":"Hanya berfungsi jika launcher menjadi pemilik TV (Device Owner)",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Copot $1 aplikasi?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Sembunyikan $1 aplikasi?"],

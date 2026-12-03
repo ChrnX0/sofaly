@@ -2386,6 +2386,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"Download this copy?",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"The copy carries passwords and logins, locked with the nightly backup password: without it the file won't open.",
 "Restaurar uma cópia desta TV?":"Restore a copy from this TV?",
+"Só funciona com o launcher como dono da TV (Device Owner)":"Only works with the launcher as the TV's owner (Device Owner)",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Uninstall $1 app(s)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Hide $1 app(s)?"],
