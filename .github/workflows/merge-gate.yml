@@ -61,5 +61,6 @@ jobs:
 
       - name: Compilar a junção
         run: |
+          chmod +x gradlew scripts/gradle-retry.sh 2>/dev/null || true
           gradlew=./gradlew; [ -f scripts/gradle-retry.sh ] && gradlew="bash scripts/gradle-retry.sh"
           $gradlew compileReleaseKotlin compileReleaseUnitTestKotlin --no-daemon
