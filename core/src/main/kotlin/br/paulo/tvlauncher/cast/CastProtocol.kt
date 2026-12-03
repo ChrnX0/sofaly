@@ -23,7 +23,6 @@ object CastProtocol {
     fun close(dest: String) = msg(dest, NS_CONNECTION, JSONObject().put("type", "CLOSE"))
     fun ping() = msg(PLATFORM, NS_HEARTBEAT, JSONObject().put("type", "PING"))
     fun pong() = msg(PLATFORM, NS_HEARTBEAT, JSONObject().put("type", "PONG"))
-    fun getStatus(id: Int) = msg(PLATFORM, NS_RECEIVER, JSONObject().put("type", "GET_STATUS").put("requestId", id))
     fun launch(id: Int, appId: String = DEFAULT_MEDIA_RECEIVER) =
         msg(PLATFORM, NS_RECEIVER, JSONObject().put("type", "LAUNCH").put("appId", appId).put("requestId", id))
     fun stopApp(id: Int, sessionId: String) =
