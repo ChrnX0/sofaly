@@ -406,7 +406,7 @@ object BackupCompleto {
         // try (cada um no seu), para um erro neles não desfazer as preferências com o túnel antigo já apagado.
         tunelAntigo.deleteRecursively()
         runCatching { Despertador.agendar(app) }.onFailure { Log.w(TAG, "reagendar despertador: $it") }
-        runCatching { Rotinas.agendar(app) }.onFailure { Log.w(TAG, "reagendar rotinas: $it") }   // antes só o despertador
+        runCatching { Rotinas.agendar(app, recuperar = false) }.onFailure { Log.w(TAG, "reagendar rotinas: $it") }   // antes só o despertador; a "armada" do arquivo não roda aqui
         runCatching { Timer.reagendar(app) }.onFailure { Log.w(TAG, "reagendar timer: $it") }
         Log.i(TAG, "backup completo restaurado: $n preferências, ${iptv?.size ?: "(mantidas)"} contas de TV, ${bytes.size} arquivos")
         return n

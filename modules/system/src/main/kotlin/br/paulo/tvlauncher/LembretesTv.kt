@@ -200,8 +200,9 @@ object LembretesTv {
     }
 
     private fun abrirPergunta(app: Context, l: Lembretes.Lembrete, acordar: Boolean) {
+        // Com o despertador tocando, a pergunta espera ele ser parado (abrir por cima o mandava para a soneca).
         try {
-            app.startActivity(TvScreens.intent(app, TvScreens.REMINDER_SCREEN)
+            br.paulo.tvlauncher.alarm.RingingAlarm.startOrQueue(app, TvScreens.intent(app, TvScreens.REMINDER_SCREEN)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
                 .putExtra("canal", l.canalId).putExtra("nome", l.canalNome).putExtra("titulo", l.titulo)
                 .putExtra("inicio", l.inicio).putExtra("acordar", acordar).putExtra("trocar", l.trocar))

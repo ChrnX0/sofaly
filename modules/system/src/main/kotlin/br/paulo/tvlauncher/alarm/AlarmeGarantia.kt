@@ -48,9 +48,13 @@ object AlarmeGarantia {
 
     // ---------------------------------------------------------------- alarme perdido
 
-    /** O Despertador acabou de agendar [id] para [em] (0 = nada agendado). */
-    fun anotar(ctx: Context, id: Int, em: Long) {
-        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putLong("devido_em", em).putInt("devido_id", id).apply()
+    /** O toque foi armado inexato (sem permissão de alarme exato): o Android pode entregá-lo até 1 h depois. */
+    const val EXTRA_INEXATO = "alarme_inexato"
+
+    /** O Despertador acabou de agendar [id] para [em] (0 = nada agendado); [inexato] = sem alarme exato. */
+    fun anotar(ctx: Context, id: Int, em: Long, inexato: Boolean = false) {
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putLong("devido_em", em).putInt("devido_id", id)
+            .putBoolean("devido_inexato", inexato).apply()
     }
 
     /** A tela do alarme começou a tocar o toque previsto para [previsto]: está resolvido (não é "perdido"). */
@@ -60,8 +64,7 @@ object AlarmeGarantia {
         p.edit().putLong("tocou_em", maxOf(previsto, p.getLong("tocou_em", 0)))
             .putLong("resolvido_ate", maxOf(previsto, p.getLong("resolvido_ate", 0))).apply()
         // Soneca não é um toque a mais no placar (3 sonecas contavam como 4 acertos): só o toque do alarme conta.
-        val soneca = ctx.getSharedPreferences(Despertador.PREFS, Context.MODE_PRIVATE).getLong("soneca_em", 0)
-        if (previsto != soneca) anotarAcerto(ctx, previsto, AcertoAlarme.classificar(previsto, System.currentTimeMillis()))
+        if (!Despertador.ehSoneca(ctx, previsto)) anotarAcerto(ctx, previsto, AcertoAlarme.classificar(previsto, System.currentTimeMillis()))
     }
 
     /** Placar (elevação 10.2): "tocou na hora em N de N". Fora da thread de quem chamou (a tela do alarme). */
@@ -75,8 +78,8 @@ object AlarmeGarantia {
         previsto > 0 && previsto <= ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong("tocou_em", 0)
 
     /** O toque chegou tarde demais (o relógio pulou para frente com o alarme agendado)? Aí não toca: vira aviso. */
-    fun atrasado(previsto: Long, agora: Long = System.currentTimeMillis()) =
-        previsto > 0 && agora - previsto > AlarmePerdido.TOLERANCIA_MS
+    fun atrasado(previsto: Long, agora: Long = System.currentTimeMillis(), inexato: Boolean = false) =
+        AlarmePerdido.atrasado(previsto, agora, inexato)
 
     /**
      * Confere se o toque anotado passou sem tocar e resolve: toca já, ou avisa. Chamado no começo de
@@ -89,9 +92,11 @@ object AlarmeGarantia {
         val p = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         reenviarPendente(app, p)
         val agora = System.currentTimeMillis()
+        voltarMarcas(p, agora)
         val devidoEm = p.getLong("devido_em", 0)
         val itens = Despertador.listar(app).map { AlarmePerdido.Item(it.id, it.hora, it.minuto, it.dias, it.ativo) }
-        val av = AlarmePerdido.avaliar(itens, devidoEm, p.getInt("devido_id", 0), p.getLong("resolvido_ate", 0), agora)
+        val av = AlarmePerdido.avaliar(itens, devidoEm, p.getInt("devido_id", 0), p.getLong("resolvido_ate", 0), agora,
+            tolerancia = AlarmePerdido.tolerancia(p.getBoolean("devido_inexato", false)))
         if (devidoEm in 1..agora) p.edit().putLong("resolvido_ate", maxOf(devidoEm, p.getLong("resolvido_ate", 0))).apply()
         if (av.vazia) return
         conferindo = true
@@ -113,6 +118,19 @@ object AlarmeGarantia {
                 avisar(app, textoAviso(app, av.perdidos))
             }
         } finally { conferindo = false }
+    }
+
+    /**
+     * O relógio voltou depois de ficar adiantado (alguém testou o alarme mudando a hora, ou o relógio da TV estava na
+     * frente): as marcas "tocou" e "resolvido" ficaram no futuro e calariam o toque de verdade daquela hora como
+     * "repetido" (caça 03/12/2026). Baixa para agora (AlarmePerdido.marcaNoRelogio).
+     */
+    private fun voltarMarcas(p: android.content.SharedPreferences, agora: Long) {
+        val tocou = p.getLong("tocou_em", 0); val resolvido = p.getLong("resolvido_ate", 0)
+        val t = AlarmePerdido.marcaNoRelogio(tocou, agora); val r = AlarmePerdido.marcaNoRelogio(resolvido, agora)
+        if (t == tocou && r == resolvido) return
+        Log.i(TAG, "relógio voltou: marcas do alarme baixadas para agora")
+        p.edit().putLong("tocou_em", t).putLong("resolvido_ate", r).apply()
     }
 
     /**
