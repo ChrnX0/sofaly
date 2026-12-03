@@ -586,11 +586,29 @@ object CasaHA {
     /** Quando a campainha tocou por último (0 = nunca, desde que o processo subiu): a Ilha da home mostra por alguns minutos. */
     @Volatile var campainhaEm = 0L
         private set
+
+    /**
+     * O mesmo [campainhaEm] para qualquer processo (caça r31): o vigia roda no processo principal (serviço de acessibilidade),
+     * mas a ilha do rádio e dos vídeos roda no ":player", onde o campo em memória fica sempre 0. Por isso a hora também vai
+     * para um arquivo pequeno (e não para prefs, que guardam cópia por processo e ficariam velhas no ":player"). Fora da
+     * thread da tela.
+     */
+    fun campainhaEm(ctx: Context): Long =
+        maxOf(campainhaEm, runCatching { arquivoCampainha(ctx).readText().trim().toLong() }.getOrDefault(0L))
+
+    /** Guarda a hora da campainha em memória e no arquivo que o ":player" lê ([campainhaEm]). */
+    fun marcarCampainha(ctx: Context, quando: Long = System.currentTimeMillis()) {
+        campainhaEm = quando
+        runCatching { arquivoCampainha(ctx).writeText(quando.toString()) }
+    }
+
+    private fun arquivoCampainha(ctx: Context) = java.io.File(ctx.noBackupFilesDir, ARQUIVO_CAMPAINHA)
+    const val ARQUIVO_CAMPAINHA = "campainha_em"
     /** A home (MainActivity) escuta para a Ilha crescer na hora, sem esperar o tique de 1 min. */
     @Volatile var aoTocarCampainha: (() -> Unit)? = null
 
     private fun tocouCampainha(ctx: Context) {
-        campainhaEm = System.currentTimeMillis()
+        marcarCampainha(ctx)
         runCatching { aoTocarCampainha?.invoke() }
         Gatilhos.disparar(ctx, Gatilhos.Evento.CAMPAINHA)   // elevação 10.6
         val camera = texto(ctx, CHAVE_CAMERA)
