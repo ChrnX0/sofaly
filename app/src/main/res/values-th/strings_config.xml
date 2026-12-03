@@ -127,6 +127,7 @@
     <string name="cl_vpn_nao_fixa">Launcher ไม่ได้ตรึง VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s เปิดตลอดเวลา</string>
     <string name="cl_vpn_precisa_dono">ต้องให้ตัวเรียกใช้งานเป็นเจ้าของทีวี (Device Owner)</string>
+    <string name="cl_vpn_nenhuma_instalada">ติดตั้งแอป VPN ที่เปิดไว้ตลอดเวลาได้ (เช่น WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s ปฏิเสธการเปิดตลอดเวลา</string>
     <string name="cl_painel_navegador">แผงควบคุมในเบราว์เซอร์</string>
     <string name="cl_painel_defina">ตั้ง PIN ด้านล่างเพื่อเปิด</string>

@@ -127,6 +127,7 @@
     <string name="cl_vpn_nao_fixa">런처가 VPN을 고정하지 않음</string>
     <string name="cl_vpn_sempre_ativa">%1$s, 항상 켜짐</string>
     <string name="cl_vpn_precisa_dono">런처가 TV 소유자(Device Owner)여야 합니다</string>
+    <string name="cl_vpn_nenhuma_instalada">항상 켜기를 지원하는 VPN 앱을 설치하세요(예: WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s이(가) 항상 켜기를 거부했습니다</string>
     <string name="cl_painel_navegador">브라우저 패널</string>
     <string name="cl_painel_defina">켜려면 아래에서 PIN을 설정하세요</string>

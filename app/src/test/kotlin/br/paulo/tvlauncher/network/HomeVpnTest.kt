@@ -47,6 +47,19 @@ class HomeVpnTest {
         assertFalse(doDono.contains("setAlwaysOnVpnPackage(admin, pacote, true"))
     }
 
+    @Test fun semVpnCompativelALinhaDizOQueFazer() {
+        // caça 03/12/2026: com Device Owner e nenhum app de VPN que aceite "sempre ativa", o OK voltava calado
+        val tela = CodeSource.file("ConfigHomeNetworkTab.kt").readText()
+        assertTrue(tela.contains("if (instaladas.isEmpty() && HomeVpn.chosen(this).isEmpty()) { linhaVpn.detalhe(getString(R.string.cl_vpn_nenhuma_instalada)); return@linha }"))
+        // na versão da Play a linha só mostra o estado: o aviso vem depois do corte do PlayPolicy
+        assertTrue(tela.indexOf("if (!podeFixar) return@linha") in 0 until tela.indexOf("R.string.cl_vpn_nenhuma_instalada"))
+        // em todas as línguas que já têm o aviso de Device Owner
+        val pastas = java.io.File(CodeSource.repo, "app/src/main/res").listFiles().orEmpty()
+            .map { java.io.File(it, "strings_config.xml") }.filter { it.isFile && it.readText().contains("name=\"cl_vpn_precisa_dono\"") }
+        assertTrue(pastas.size > 2)
+        for (xml in pastas) assertTrue(xml.parentFile.name, xml.readText().contains("<string name=\"cl_vpn_nenhuma_instalada\">"))
+    }
+
     @Test fun revisaoDo840() {
         // 1) a linha mostra o que está fixado de fato e só lista quem aceita "sempre ativa"
         val tela = CodeSource.file("ConfigHomeNetworkTab.kt").readText()  // aba Casa e Rede (saiu da ConfigLauncherActivity no #867)

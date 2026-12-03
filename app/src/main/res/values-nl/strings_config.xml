@@ -127,6 +127,7 @@
     <string name="cl_vpn_nao_fixa">de launcher zet geen VPN vast</string>
     <string name="cl_vpn_sempre_ativa">%1$s, altijd aan</string>
     <string name="cl_vpn_precisa_dono">vereist de launcher als eigenaar van de tv (Device Owner)</string>
+    <string name="cl_vpn_nenhuma_instalada">installeer een vpn-app die altijd aan kan blijven (bijv. WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s weigerde altijd aan te blijven</string>
     <string name="cl_painel_navegador">Browserpaneel</string>
     <string name="cl_painel_defina">stel hieronder een pincode in om het aan te zetten</string>

@@ -127,6 +127,7 @@
     <string name="cl_vpn_nao_fixa">launcher nepřipíná VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, vždy zapnutá</string>
     <string name="cl_vpn_precisa_dono">vyžaduje launcher jako vlastníka televize (Device Owner)</string>
+    <string name="cl_vpn_nenhuma_instalada">nainstalujte aplikaci VPN, která může být vždy zapnutá (např. WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s odmítla zůstat vždy zapnutá</string>
     <string name="cl_painel_navegador">Panel v prohlížeči</string>
     <string name="cl_painel_defina">pro zapnutí nastavte níže PIN</string>
