@@ -72,7 +72,32 @@ object CastCompat {
             val a = runCatching { java.net.InetAddress.getByName(host) }.getOrNull() ?: return false
             return a.isLoopbackAddress || a.isAnyLocalAddress
         }
-        return false
+        return ipv4Antigo(host)?.let { (it ushr 24) == 127L || (it ushr 24) == 0L } ?: false
+    }
+
+    /**
+     * Formas que o navegador e o `inet_aton` aceitam e o teste acima não via: partes em hexa (`0x7f.1`), octal (`0177.0.0.1`)
+     * e de 2 ou 3 partes (`127.1`, `127.0.1`). Todas chegam a 127.0.0.1 numa conexão de verdade, então o alvo "local" passava
+     * por "estranho". Devolve o endereço como número de 32 bits, ou null se o texto não é desse tipo.
+     */
+    private fun ipv4Antigo(host: String): Long? {
+        val partes = host.split('.')
+        if (partes.size !in 1..4 || partes.any { it.isEmpty() }) return null
+        val n = partes.map { p ->
+            when {
+                p.startsWith("0x") && p.length > 2 && p.drop(2).all { it in '0'..'9' || it in 'a'..'f' } -> p.drop(2).toLongOrNull(16)
+                p.length > 1 && p.startsWith("0") && p.all { it in '0'..'7' } -> p.toLongOrNull(8)
+                p.all { it in '0'..'9' } -> p.toLongOrNull()
+                else -> null
+            } ?: return null
+        }
+        // Todas as partes menos a última são bytes; a última preenche o que sobra (inet_aton).
+        for (i in 0 until n.size - 1) if (n[i] !in 0..255) return null
+        val sobra = 4 - (n.size - 1)
+        if (n.last() !in 0 until (1L shl (8 * sobra))) return null
+        var r = n.last()
+        for (i in 0 until n.size - 1) r = r or (n[i] shl (8 * (3 - i)))
+        return r
     }
 
     /** Host da URL em minúsculo, sem usuário, porta, colchetes nem ponto final; null se não achar. */
