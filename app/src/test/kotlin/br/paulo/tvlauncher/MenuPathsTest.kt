@@ -72,15 +72,31 @@ class MenuPathsTest {
 
     private val linguas get() = res.listFiles { d -> d.isDirectory && d.name.matches(Regex("""values(-[a-z]{2}(-r[A-Z]{2})?)?""")) }.orEmpty()
 
-    /** A tela de mídia da rede chama "Network"/"Rede"/...: a gravação cita esse nome, não o antigo "On the network". */
+    /** O nome antigo ("Na rede") na língua da pasta [d], como o painel o traduz (i18n-<l>.js); null = sem painel nela. */
+    private fun nomeAntigo(d: File): String? {
+        val l = when (d.name) { "values" -> "en"; "values-pt", "values-pt-rPT" -> return "Na rede"; "values-in" -> "id"
+            "values-zh-rCN" -> "zh"; else -> d.name.removePrefix("values-") }
+        val arq = File(res.parentFile, "assets/painel/i18n-$l.js").takeIf { it.isFile } ?: return null
+        return arq.readLines().singleOrNull { it.startsWith("\"Na rede\":") }?.substringAfter("\":\"")?.substringBeforeLast("\"")
+    }
+
+    /**
+     * A tela de mídia da rede chama "Network"/"Rede"/...: a gravação cita esse nome, não o antigo "On the network". Só
+     * conter o nome novo não basta: "Hálózat" está dentro de "Hálózaton" e "Ağ" dentro de "Ağda" (o nome antigo em hu e tr).
+     */
     @Test fun recordingStringsNameTheNetworkScreen() {
         val erros = mutableListOf<String>()
         for (d in linguas) {
             val t = textos(d)
             val rede = t["rede_titulo"] ?: continue
+            val antigo = nomeAntigo(d)?.takeIf { !it.equals(rede, ignoreCase = true) }
             for (k in listOf("grv_reserva_explica", "grv_sem_smb", "grv_sem_nuvem")) {
                 val s = t[k] ?: continue
                 if (rede !in s) erros += "${d.name}/$k não cita a tela \"$rede\": $s"
+                // "In rete" termina no nome novo ("in Rete" está certo): aí só a grafia exata (ou com minúscula) conta.
+                val usaAntigo = antigo != null && if (antigo.lowercase().endsWith(rede.lowercase()))
+                    antigo in s || antigo.replaceFirstChar { it.lowercase() } in s else s.contains(antigo, ignoreCase = true)
+                if (usaAntigo) erros +="${d.name}/$k ainda usa o nome antigo \"$antigo\": $s"
             }
         }
         assertEquals(emptyList<String>(), erros)
