@@ -35,10 +35,10 @@ Dhizuku-compatible server components in the manifest).
 **5. Notification listener** — only to show "Now playing" (title and artwork of the media session) on the home screen.
 
 **6. Help from afar (family)**
-- Only actions **started by the person**: holding BACK 3 s sends a help request; once a day the TV asks "Let Ana know
-  you're fine?" and only the button sends it. Consent is given on the TV, with a physical remote key, and can be
-  withdrawn at any time. No location, no screen recording, no activity monitoring. (Automatic "TV not turned on"
-  alerts are not part of this app.)
+- The only action is a help request started by the person: holding BACK for 3 s. Consent is given on the TV, with a
+  physical remote key, and can be withdrawn at any time. Nothing is sent unless the person presses the button. No
+  location, no screen recording, no activity monitoring, and no automatic "TV not turned on" or daily check-in
+  messages in this build (`CUIDAR_FAMILIA=false` on Play).
 
 **7. AI assistants (MCP) and web panel** — the person's own Claude/ChatGPT can control the TV through a closed action
 catalog, over the person's own Tailscale account. Every action shows a notice on the TV. Shell commands from AI are
