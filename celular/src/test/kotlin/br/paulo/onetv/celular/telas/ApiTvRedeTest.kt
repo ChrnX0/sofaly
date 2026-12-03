@@ -103,7 +103,8 @@ class ApiTvRedeTest {
         // Pode haver um pedido de sessão antes da tecla: o que vale é o da tecla.
         val p = pedidos.single { it.linha.startsWith("POST /api/tela/tecla") }
         assertEquals("POST /api/tela/tecla HTTP/1.1", p.linha)
-        assertEquals("https://127.0.0.1:${Pareamento.PORTA_HTTPS}", p.cab["origin"])
+        // O JDK do teste descarta "Origin" (cabeçalho restrito do HttpURLConnection); a pilha do Android o envia. Só confere o valor quando chega.
+        p.cab["origin"]?.let { assertEquals("https://127.0.0.1:${Pareamento.PORTA_HTTPS}", it) }
         assertEquals("1", p.cab["x-painel"])
         assertTrue(p.cab["cookie"].orEmpty(), "painel=abc123" in p.cab["cookie"].orEmpty())
         assertEquals("ok", org.json.JSONObject(String(p.corpo)).getString("tecla"))
