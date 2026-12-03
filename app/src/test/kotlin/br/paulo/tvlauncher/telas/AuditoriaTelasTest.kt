@@ -217,10 +217,10 @@ class AuditoriaTelasTest {
             if (lay != null && t.maxLines > 0 && lay.height > t.height - t.compoundPaddingTop - t.compoundPaddingBottom + 2)
                 achados += "TEXTO CORTADO em ${rot(t)}: ${lay.lineCount} linha(s) não cabem em ${(t.height / dp).roundToInt()} dp"
             // Palavra partida sem hífen (03/12/2026, alemão nos Planos: "B / ildschirmschoner"): palavra maior que a coluna
-            // quebra no meio sem marca. Com hifenização o Android desenha o hífen (getEndHyphenEdit != 0) e não conta.
+            // quebra no meio sem marca. Com hifenização ligada o Android só parte onde pode pôr o hífen, e não conta.
             if (lay != null) for (ln in 0 until lay.lineCount - 1) {
                 val e = lay.getLineEnd(ln); val tx = lay.text
-                if (e in 1 until tx.length && alfabetica(tx[e - 1]) && alfabetica(tx[e]) && lay.getEndHyphenEdit(ln) == 0)
+                if (e in 1 until tx.length && alfabetica(tx[e - 1]) && alfabetica(tx[e]) && t.hyphenationFrequency == android.text.Layout.HYPHENATION_FREQUENCY_NONE)
                     achados += "PALAVRA PARTIDA em ${rot(t)}: \"${tx.substring(maxOf(0, e - 12), e)}|${tx.substring(e, minOf(tx.length, e + 12))}\""
             }
             if (tam < 14f) achados += "LETRA PEQUENA ${tam}sp em ${rot(t)} (mínimo 14 sp para ler a 3 m)"
