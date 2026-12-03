@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Como esta TV vai ser usada (degrau 2, 16/11/2026): UsoTv, BoasVindasActivity, Configurações > Sistema. -->
 <resources>
-    <string name="uso_titulo">Hogyan használják ezt a TV-t</string>
+    <string name="uso_titulo">Beállítások menü</string>
     <string name="uso_det">Az Alap elrejti az Otthon és automatizálás, a Távoli hozzáférés és a Haladó részt. Semmi sem kapcsol ki.</string>
     <string name="uso_simples">Alap</string>
     <string name="uso_completo">Teljes</string>

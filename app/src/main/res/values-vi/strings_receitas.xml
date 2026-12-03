@@ -3,6 +3,7 @@
 <resources>
     <string name="rec_titulo">TV này dành cho ai?</string>
     <string name="rec_subtitulo">Bạn có thể hoàn tác bất cứ lúc nào.</string>
+    <string name="rec_cfg_det">Thiết lập sẵn cho bà, trẻ em, game thủ hoặc TV cho thuê. Có thể hoàn tác.</string>
     <string name="rec_vo">TV của bà</string>
     <string name="rec_vo_det">Thẻ lớn có đọc to tên, chữ lớn hơn và nút Nhờ giúp đỡ.</string>
     <string name="rec_criancas">TV của trẻ em</string>
