@@ -35,6 +35,7 @@ import br.paulo.tvlauncher.settings.Fontes
 import br.paulo.tvlauncher.settings.Tema
 import br.paulo.tvlauncher.weather.RainChance
 import br.paulo.tvlauncher.weather.ArcoSol
+import br.paulo.tvlauncher.weather.CidadesOffline
 import br.paulo.tvlauncher.weather.BarraAqi
 import br.paulo.tvlauncher.weather.Forecast
 import br.paulo.tvlauncher.weather.ForecastData
@@ -79,6 +80,10 @@ class PrevisaoActivity : Activity() {
         var dadosDeTeste: JSONObject?
             get() = Forecast.dadosDeTeste
             set(v) { Forecast.dadosDeTeste = v }
+
+        /** O nome do lugar da previsão: o que veio com o ponto (painel ou fuso) ou, sem ele, a cidade do ponto ([cidade]). */
+        fun rotuloDoLugar(nome: String?, cidade: () -> String?): String =
+            nome?.trim()?.takeIf { it.isNotEmpty() } ?: cidade()?.trim().orEmpty()
     }
 
     // Voz: o TextToSpeech do Android (motor do Google, já instalado na TV). Liga só quando a tela foi aberta para falar
@@ -164,7 +169,10 @@ class PrevisaoActivity : Activity() {
             Fundo.rodar {
                 val dados = try { carregar() } catch (e: Exception) { null }
                 dados?.usarTopo(tempTopo, umidadeTopo, codigoTopo)
-                runOnUiThread { if (!isFinishing && !isDestroyed) montar(dados, tempTopo, chovendo) }
+                // Sem nome (Wi-Fi do Android, IP), a cidade do ponto na lista offline: nada sai da TV e nada vai ao log.
+                val lugar = dados?.let { d -> rotuloDoLugar(d.ponto.nome) {
+                    try { CidadesOffline.maisPertoSemGuardar(this@PrevisaoActivity, d.ponto.lat, d.ponto.lon)?.nome } catch (e: Exception) { null } } }.orEmpty()
+                runOnUiThread { if (!isFinishing && !isDestroyed) montar(dados, tempTopo, chovendo, lugar) }
             }
         }
         buscar()
@@ -289,7 +297,7 @@ class PrevisaoActivity : Activity() {
         }
     }
 
-    private fun montar(d: ForecastData?, tempTopo: Int?, chovendo: Boolean) {
+    private fun montar(d: ForecastData?, tempTopo: Int?, chovendo: Boolean, lugar: String) {
         palco.removeAllViews(); paginas.clear()
         if (d == null) {
             // Erro com saída (crítica de design 19/11/2026) e com o mascote no meio da tela (estudo global 20/11, ideia 6).
@@ -331,8 +339,8 @@ class PrevisaoActivity : Activity() {
         // Chuva provável agora troca o ícone de agora (Paulo, 25/11/2026, A+C): o ícone e a frase dizem a mesma coisa.
         val iconeAgora = IconesClima.comFaseDaLua(IconesClima.chave(d.codigo, d.eDia, chovendo || frase.tipo == DicasClima.TipoFrase.CHUVA_AGORA), d.ponto.lat)
         val p1 = pagina(28)
-        // O lugar escolhido no painel (LocalClima.kt), para não haver dúvida de onde é a previsão. Na linha do relógio.
-        p1.addView(Estilo.texto(this, Estilo.Papel.CORPO, d.ponto.nome ?: "").apply {
+        // De onde é a previsão, para não haver dúvida: o lugar do painel (LocalClima.kt) ou a cidade do ponto. Na linha do relógio.
+        p1.addView(Estilo.texto(this, Estilo.Papel.CORPO, lugar).apply {
             setTextColor(textoSuave); gravity = Gravity.CENTER_VERTICAL; maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END
             maxWidth = dp(480)   // o relógio ocupa o canto direito desta linha
         }, LinearLayout.LayoutParams(-2, dp(48)))
