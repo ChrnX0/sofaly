@@ -964,6 +964,7 @@ class MidiaRedeActivity : Activity() {
             t.text = l.titulo
             s.text = l.sub.orEmpty(); s.visibility = if (l.sub.isNullOrEmpty()) View.GONE else View.VISIBLE
             valor.text = l.valor?.let { "$it  ›" }.orEmpty(); valor.visibility = if (l.valor == null) View.GONE else View.VISIBLE
+            quadro.nomear(linha)
             quadro.focar(linha, lista.hasFocus() && p == lista.selectedItemPosition)
             return linha
         }
