@@ -118,22 +118,22 @@ class PlayerActivity : Activity() {
     private var trocandoPorReserva = false
     private var avisoReservaAte = 0L   // o aviso da reserva fica legível mesmo depois que o canal novo começa
     internal var digitado = ""
-    private var favoritos: Set<String> = emptySet()
-    private var perfilCarregado = ""   // de que perfil são os [favoritos] na memória (ideia 11)
-    private var recentes: List<String> = emptyList()
+    internal var favoritos: Set<String> = emptySet()
+    internal var perfilCarregado = ""   // de que perfil são os [favoritos] na memória (ideia 11)
+    internal var recentes: List<String> = emptyList()
     /** Modo simples da HOME (ModoSimples): a lista abre em Favoritos, com menos linhas e letra maior. */
-    private val simples by lazy { ModoSimples.ligado(this) }
+    internal val simples by lazy { ModoSimples.ligado(this) }
     internal val efeitos = EfeitosSom()   // volume parecido e voz mais clara (PlayerAcessivel)
-    private var categoria = PlayerLista.TODOS   // a escolhida na lista: o ▲▼ zapeia dentro dela
-    private var escondidos: Set<String> = emptySet()   // grupos que o usuário escondeu
-    private var liberados: Set<String> = emptySet()    // grupos adultos que ele liberou (começam ocultos)
-    private var parental = ControleParental.Regras()   // canais bloqueados (Configurações > Controle parental)
+    internal var categoria = PlayerLista.TODOS   // a escolhida na lista: o ▲▼ zapeia dentro dela
+    internal var escondidos: Set<String> = emptySet()   // grupos que o usuário escondeu
+    internal var liberados: Set<String> = emptySet()    // grupos adultos que ele liberou (começam ocultos)
+    internal var parental = ControleParental.Regras()   // canais bloqueados (Configurações > Controle parental)
     private var filtro = PlayerFiltro.Filtro()
     internal var visiveis: List<Canal> = emptyList()    // canais depois do filtro: é o que a lista, o ▲▼ e o número usam
     // Mesmo canal em várias qualidades (18/11/2026): a lista mostra um só; aqui ficam as variantes de cada um.
     internal var familias = VariantesCanal.Grupos(emptyList(), emptyMap(), emptyMap())
     private var tocando: Canal? = null   // o que está tocando: a [atual] com o endereço da variante escolhida
-    private var nivelTocando: VariantesCanal.Nivel? = null
+    internal var nivelTocando: VariantesCanal.Nivel? = null
     private val tentadas = HashSet<String>()   // endereços que já falharam neste canal (erro): pula para outra variante
     private val travadas = QualidadeAuto.Travadas()
     private var jaTocou = false   // o canal já chegou a tocar (só depois disso uma espera conta como travada)
@@ -161,18 +161,18 @@ class PlayerActivity : Activity() {
     internal val pausa = PausaCurta()
 
     private val papel = Estilo.TEXTO       // cores do sistema de design (Estilo)
-    private val ambar = Estilo.ATENCAO
+    internal val ambar = Estilo.ATENCAO
 
     internal lateinit var video: SurfaceView
     internal lateinit var info: LinearLayout
     internal lateinit var infoNumero: TextView
-    private lateinit var infoLogo: android.widget.ImageView   // elevação 5.1: o logo aparece no instante da tecla
+    internal lateinit var infoLogo: android.widget.ImageView   // elevação 5.1: o logo aparece no instante da tecla
     /** Elevação 5.1 (placar, pilar 2): tecla até o primeiro quadro do canal. */
     private val cronCanal = Cronometros.TrocaCanal()
     internal lateinit var infoTitulo: TextView
     internal lateinit var infoLinha: TextView
     internal lateinit var infoHora: TextView
-    private lateinit var infoTeclas: TextView   // a linha de teclas muda no pausado e no passado (as teclas mudam)
+    internal lateinit var infoTeclas: TextView   // a linha de teclas muda no pausado e no passado (as teclas mudam)
     internal lateinit var infoProgresso: ProgressBar
     internal lateinit var vivo: TextView
     internal lateinit var lista: PlayerListaTela
@@ -267,7 +267,7 @@ class PlayerActivity : Activity() {
      * Canal pedido de fora (Claude/voz): procura sem os filtros de qualidade/país (só categoria oculta e controle parental
      * valem) e, se achar, limpa esses filtros para a lista e o ▲▼ continuarem no canal. False = não pode tocar.
      */
-    private fun tocarPedido(id: String): Boolean {
+    internal fun tocarPedido(id: String): Boolean {
         val achado = PlayerFiltro.aplicar(canais, PlayerFiltro.Filtro(ocultas = filtro.ocultas, parental = parental)).firstOrNull { it.id == id }
             ?: return false
         if (filtro.ativo) { filtro = filtro.copy(qualidade = null, pais = null); refiltrar() }
@@ -322,48 +322,10 @@ class PlayerActivity : Activity() {
 
     // ---------------------------------------------------------------- carga (fora da thread da tela)
 
-    private fun carregar() {
-        recarregandoGuia = true   // o guia já vem logo abaixo: a troca de canal não dispara outro download junto
-        Fundo.rodar {
-            val lidos = PlayerCarga.canais(this)   // "lidos", não "lista": lista é a tela de canais
-            PlayerArmazem.migrarIdsAntigos(this, lidos)   // player-8: favoritos com a URL como id viram o id estável
-            val perfil = Perfil.chaveDados(this)
-            val fav = PlayerArmazem.favoritos(this)
-            val rec = PlayerArmazem.recentes(this)
-            val cat = PlayerArmazem.categoria(this) ?: PlayerLista.TODOS
-            val esc = PlayerArmazem.gruposEscondidos(this)
-            val lib = PlayerArmazem.gruposLiberados(this)
-            val par = PlayerArmazem.parental(this)
-            tela.post {
-                if (isDestroyed) return@post
-                canais = lidos
-                favoritos = fav; perfilCarregado = perfil; recentes = rec
-                // Modo simples: abre sempre em Favoritos (sem eles, Recentes), e o ▲▼ zapeia só por ali.
-                categoria = if (simples) PlayerAcessivel.entradaSimples(listOf(PlayerLista.FAVORITOS to fav.size, PlayerLista.RECENTES to rec.size), PlayerLista.TODOS) else cat
-                 escondidos = esc; liberados = lib; parental = par
-                refiltrar()
-                if (visiveis.isEmpty()) { mostrarAviso(getString(R.string.player_sem_canais)); return@post }
-                // Canais lidos: some o "Carregando os canais…" (13/11/2026, visto na Sala: ficava na tela por minutos em
-                // cima da lista quando o canal não chegava a tocar). Se o canal demorar, o aviso dele aparece em 1,5 s.
-                esconderAviso()
-                // Abre no último canal só se ele ainda passa no filtro (um canal de categoria oculta não abre sem PIN).
-                // Canal pedido de fora que não pode tocar: avisa em vez de cair em outro canal.
-                val externo = intent.getStringExtra(EXTRA_CANAL)?.ifEmpty { null }
-                if (externo != null) { if (!tocarPedido(externo)) mostrarAviso(getString(R.string.player_bloqueado)); return@post }
-                val pedido = (Gravacoes.atual?.canalId ?: PlayerArmazem.ultimoCanal(this))?.let { familias.representante(it) }   // gravando: abre no que grava
-                sintonizar(visiveis.firstOrNull { it.id == pedido } ?: visiveis.first(), guardarAnterior = false)
-                juntoPendente?.let { juntoPendente = null; juntoCanal(it) }
-            }
-            // O guia vem depois: pode levar alguns segundos (arquivo grande) e o canal já está tocando.
-            val g = PlayerCarga.guia(this, lidos)
-            tela.post { recarregandoGuia = false; if (!isDestroyed) usarGuia(g) }
-        }
-    }
-
     // A PlayerActivity é singleTask: ao voltar para a frente (onStart) ela não passa pelo carregar(), e o guia
     // de horas atrás ficava na tela. Aqui: se o guia do disco venceu, baixa de novo FORA da thread da tela e troca.
     // Também na troca de canal: quem deixa o player ligado a noite toda recebe o guia novo no próximo zapping.
-    private var recarregandoGuia = false
+    internal var recarregandoGuia = false
     private fun recarregarGuiaSeVelho() {
         if (recarregandoGuia || canais.isEmpty() || !PlayerCarga.guiaVelho(this)) return
         recarregandoGuia = true
@@ -382,7 +344,7 @@ class PlayerActivity : Activity() {
     private val redesenharGuia = Runnable { if (!isDestroyed) { atualizarInfo(); lista.atualizarGuia(guia); grade.atualizarGuia(guia) } }
     /** Um só gancho por tela: o Guia fica em cache no processo e, sem soltar no onDestroy, segurava esta tela (caça 02/12/2026). */
     private val aoCarregarGuia: () -> Unit = { tela.removeCallbacks(redesenharGuia); tela.postDelayed(redesenharGuia, 100L) }
-    private fun usarGuia(g: Guia) {
+    internal fun usarGuia(g: Guia) {
         g.naTela = { Looper.myLooper() === Looper.getMainLooper() }
         g.aoCarregar = aoCarregarGuia
         guia = g; atualizarInfo(); lista.atualizarGuia(g); grade.atualizarGuia(g)
@@ -629,7 +591,7 @@ class PlayerActivity : Activity() {
     private val guiaCurto = HashMap<String, Pair<Long, List<Programa>>>()   // canal -> (quando pediu, programas)
 
     /** Programas de agora em diante pelo guia; sem guia para o canal, pelo guia curto do servidor (Xtream). */
-    private fun programasDe(c: Canal, agora: Long, quantos: Int): List<Programa> {
+    internal fun programasDe(c: Canal, agora: Long, quantos: Int): List<Programa> {
         val doGuia = c.guiaId.takeIf { it.isNotEmpty() }?.let { guia.proximos(it, agora, quantos) }.orEmpty()
         if (doGuia.isNotEmpty() || recarregandoGuia) return doGuia
         val cache = guiaCurto[c.id]
@@ -656,23 +618,7 @@ class PlayerActivity : Activity() {
      * Elevação 2.3: o canal não voltou nem na reserva. Uma frase, a causa e um botão (lista vencida -> conta; canal
      * caído -> ver outro), em vez de só "sem sinal". Uma caixa por canal (zapear por canais caídos não empilha caixas).
      */
-    private var falhaAvisadaEm: String? = null
-    private fun avisarFalha(c: Canal, erro: PlaybackException) {
-        if (falhaAvisadaEm == c.id || Gravacoes.atual != null) return
-        falhaAvisadaEm = c.id
-        var x: Throwable? = erro
-        var codigo: Int? = null
-        while (x != null && codigo == null) { codigo = (x as? androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException)?.responseCode; x = x.cause }
-        Fundo.rodar("falha-canal") {
-            val agora = System.currentTimeMillis()
-            val v = runCatching { PlayerArmazem.vencimentos(this) }.getOrDefault(emptyList())
-            val tipo = Falhas.doPlayer(codigo, v.isNotEmpty() && v.all { it.second * 1000 < agora })
-            tela.post {
-                if (isDestroyed || atual?.id != c.id) return@post
-                FalhasTv.mostrar(this, tipo) { abrirLista() }
-            }
-        }
-    }
+    internal var falhaAvisadaEm: String? = null
 
     /**
      * Elevação 5.2: caiu 3 vezes, toca a próxima variante do mesmo canal (HD/SD/Alt, ou o de outra conta) que ainda
@@ -842,32 +788,6 @@ class PlayerActivity : Activity() {
 
     // ---------------------------------------------------------------- faixa de informação (embaixo)
 
-    private fun montarInfo(): View {
-        // B9 (20/11/2026): a mesma peça dos filmes e séries (PlayerBar). Aqui entram número e logo do canal no começo da
-        // linha e, à direita, "● AO VIVO" (vermelho, como na HOME) e "faltam X min · hora".
-        val b = PlayerBar.montar(this, "")
-        info = b.raiz.apply { visibility = View.GONE }
-        val linha = b.linha
-        infoNumero = TextView(this).apply {
-            textSize = 22f; typeface = Fontes.nunito(600); setTextColor(Estilo.FUNDO); gravity = Gravity.CENTER
-            background = Estilo.fundo(context, ambar, Estilo.RAIO_PEQUENO)
-            // Largura conforme o número: canal 1655 quebrava em "165 / 5" na caixa fixa de 48 dp (visto na Sala, 14/11/2026).
-            maxLines = 1; minWidth = dp(48); setPaddingRelative(dp(8), 0, dp(8), 0)
-        }
-        linha.addView(infoNumero, 0, LinearLayout.LayoutParams(-2, dp(44)).apply { marginEnd = dp(14) })
-        infoLogo = android.widget.ImageView(this).apply { scaleType = android.widget.ImageView.ScaleType.FIT_CENTER; visibility = View.GONE }
-        linha.addView(infoLogo, 1, LinearLayout.LayoutParams(dp(64), dp(44)).apply { marginEnd = dp(14) })
-        infoTitulo = b.titulo
-        infoLinha = b.detalhe
-        vivo = b.estado.apply { text = "● " + getString(R.string.player_ao_vivo); setTextColor(Estilo.ERRO); visibility = View.VISIBLE }
-        (vivo.layoutParams as LinearLayout.LayoutParams).marginEnd = dp(10)
-        infoHora = Estilo.texto(this, Estilo.Papel.LEGENDA).apply { textSize = Estilo.Leitura.ITEM_DETALHE }
-        linha.addView(infoHora)
-        infoProgresso = b.progresso
-        infoTeclas = b.teclas
-        return info
-    }
-
     /** Mostra o selo fixo só no ao vivo do canal que está gravando (no vídeo do passado ou noutro canal, some). */
     internal fun atualizarSelo() {
         val g = Gravacoes.atual?.takeIf { arquivo == null && it.canalId == atual?.id && !it.parar.get() }
@@ -909,7 +829,7 @@ class PlayerActivity : Activity() {
         if (novo == null || antes?.id != novo.id) { vendoCanal = novo; vendoDesde = agora }
     }
 
-    private fun gravarUltimo(c: Canal) {
+    internal fun gravarUltimo(c: Canal) {
         // O "Continuar" da HOME não mostra canal bloqueado nem de categoria oculta (antes só olhava o bloqueado, e um
         // canal adulto aberto com o PIN ia parar na HOME com nome e programa).
         if (!PlayerFiltro.podeIrParaHome(c, filtro.ocultas, parental)) return
@@ -918,49 +838,6 @@ class PlayerActivity : Activity() {
         if (marca == gravado) return
         gravado = marca
         gravar { PlayerArmazem.definirUltimoCanal(this, c, programas) }
-    }
-
-    private fun atualizarInfo(previa: Canal? = null) {
-        atualizarSelo()
-        val c = previa ?: atual ?: return
-        val hora = SimpleDateFormat(TimeText.pattern(), Locale.getDefault())
-        // Pausado, a linha dizia "OK lista de canais", mas o OK continua (visto na Sala, 17/11/2026).
-        // No passado (TV de volta) as teclas já vão na linha de baixo (tvv_teclas): a linha fixa some.
-        infoTeclas.visibility = View.GONE   // Paulo, 26/11/2026: dicas de teclas saem dos players
-        if (previa == null) arquivo?.let { a -> infoDoArquivo(c, a, hora); return }
-        vivo.text = "● " + getString(R.string.player_ao_vivo)
-        vivo.setTextColor(Estilo.ERRO)
-        if (previa != null) { vivo.text = getString(R.string.elv_zap_solte); vivo.setTextColor(Estilo.ACENTO); infoTeclas.visibility = View.GONE }
-        Gravacoes.atual?.takeIf { it.canalId == c.id }?.let { vivo.text = "● " + getString(R.string.grv_selo, TimeText.clock(it.fim)) }
-        if (previa == null && pausa.ativa) {   // pausado ou atrasado: âmbar, como o passado do TV de volta
-            vivo.text = if (pausa.pausado) getString(R.string.pausa_selo)
-                else PausaAoVivo.textoAtraso(pausa.atrasoMs, getString(R.string.pausa_atrasado_min), getString(R.string.pausa_atrasado_seg))
-            vivo.setTextColor(Estilo.ATENCAO)
-        }
-        if (previa == null) gravarUltimo(c)   // o guia pode ter acabado de carregar, ou o programa ter mudado
-        val agora = System.currentTimeMillis()
-        val prog = programasDe(c, agora, 2)
-        val atualProg = prog.firstOrNull()?.takeIf { agora >= it.inicio }
-        infoNumero.text = c.numero.toString()
-        // Logo do canal já na tecla (elevação 5.1): do cache em memória na hora; baixado, entra quando chegar.
-        if (infoLogo.tag != c.logo) PlayerLogos.carregar(this, c.logo, infoLogo)
-        infoLogo.visibility = if (c.logo.isEmpty()) View.GONE else View.VISIBLE
-        infoTitulo.text = atualProg?.titulo ?: c.nome
-        // Sem programa agora o título já é o nome do canal: não repetir embaixo ("TV Globo HD / TV Globo HD").
-        val partes = if (atualProg != null) mutableListOf(c.nome) else mutableListOf()
-        atualProg?.let { partes += "${hora.format(Date(it.inicio))} – ${hora.format(Date(it.fim))}" }
-        prog.getOrNull(if (atualProg != null) 1 else 0)?.let { partes += getString(R.string.player_a_seguir, it.titulo) }
-        // Canal com variantes: a qualidade que está tocando ("Full HD"; com "manual" quando o usuário escolheu).
-        if (familias.variantes.containsKey(c.id)) nivelTocando?.let { n ->
-            partes += rotuloNivel(n) + if (QualidadeTv.manual(this, c.id) != null) "" else " · " + getString(R.string.qual_auto_curto)
-        }
-        infoLinha.text = partes.joinToString("  ·  ")
-        infoLinha.visibility = if (partes.isEmpty()) View.GONE else View.VISIBLE
-        // Quanto falta do programa de agora, como no card TV da HOME.
-        infoHora.text = atualProg?.let { BarraTempo.faltam(this, minutosTexto(((it.fim - agora + 59_999) / 60_000).toInt())) + "  ·  " }
-            .orEmpty() + hora.format(Date(agora))
-        infoProgresso.visibility = if (atualProg != null) View.VISIBLE else View.INVISIBLE
-        atualProg?.let { infoProgresso.progress = (guia.progresso(it, agora) * 1000).toInt() }
     }
 
     // ---------------------------------------------------------------- opções, gravação, TV de volta e pausa curta
@@ -1011,7 +888,7 @@ class PlayerActivity : Activity() {
 
     // ---------------------------------------------------------------- lista completa (PlayerListaTela)
 
-    private fun abrirLista(focarCategorias: Boolean = false) {
+    internal fun abrirLista(focarCategorias: Boolean = false) {
         if (canais.isEmpty()) return
         info.visibility = View.GONE
         lista.abrir(visiveis, guia, favoritos, recentes, categoria, atual, PlayerFiltro.resumo(filtro),
@@ -1025,7 +902,7 @@ class PlayerActivity : Activity() {
     }
 
     /** Recalcula as ocultas e a lista visível (depois de carregar, mudar filtro ou esconder um grupo). */
-    private fun refiltrar() {
+    internal fun refiltrar() {
         filtro = filtro.copy(ocultas = PlayerFiltro.ocultasEfetivas(canais, escondidos, liberados), parental = parental)
         familias = VariantesCanal.agrupar(PlayerFiltro.aplicar(canais, filtro))
         visiveis = familias.canais
@@ -1148,7 +1025,7 @@ class PlayerActivity : Activity() {
     private fun vidro(raio: Int) = Estilo.fundo(this, Estilo.alfa(Estilo.FUNDO, 0xD9), raio)
 
     /** "19 min" ou "1 h 05 min". */
-    private fun minutosTexto(m: Int) = BarraTempo.duracao(m * 60_000L - 59_999L)
+    internal fun minutosTexto(m: Int) = BarraTempo.duracao(m * 60_000L - 59_999L)
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
+    internal fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 }

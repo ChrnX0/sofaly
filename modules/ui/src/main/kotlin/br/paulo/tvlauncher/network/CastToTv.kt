@@ -41,13 +41,22 @@ object CastToTv {
     fun procurar(ctx: Context, pronto: (List<CastDevice>) -> Unit) {
         val app = ctx.applicationContext
         // Só para teste (adb EXTRAS --es o cast_propria --ez ligado true): a TV se oferece a si mesma.
-        val proprios = if (Extras.numero(app, "cast_propria", 0) == 1) emptySet() else meusIps()
+        val teste = Extras.numero(app, "cast_propria", 0) == 1
+        val proprios = if (teste) emptySet() else meusIps()
         Fundo.rodar("cast-procurar") {
             val todos = CastFinder.scan(app)
             android.util.Log.i("TvLauncher.Cast", "achou ${todos.size}: " + todos.joinToString { "${it.name}@${it.host}" } + " | ignorando próprios=$proprios")
-            pronto(todos.filter { it.host !in proprios && it.hasVideoOut })
+            val lista = todos.filter { it.host !in proprios && it.hasVideoOut }.toMutableList()
+            // O mDNS do Android não devolve o que o próprio aparelho anuncia (Sala, 03/12/2026: achou 0): no teste, a porta 8009 da TV é o destino.
+            if (teste && lista.none { it.host in meusIps() }) lista += propriaPorPorta()
+            pronto(lista)
         }
     }
+
+    /** Só para teste: um destino por IP desta TV que atende na porta Cast (8009). O pino do certificado vale pelo id. */
+    private fun propriaPorPorta(): List<CastDevice> = meusIps().filter { ip ->
+        runCatching { java.net.Socket().use { it.connect(java.net.InetSocketAddress(ip, 8009), 800); true } }.getOrDefault(false)
+    }.map { CastDevice("propria-$it", "Esta TV (teste)", null, it, 8009, null) }
 
     /** Os IPv4 desta TV: um Chromecast com Google TV que roda o Sofaly aparece no mDNS e não deve ser oferecido a si mesmo. */
     fun meusIps(): Set<String> = runCatching {

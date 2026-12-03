@@ -1,0 +1,98 @@
+package br.paulo.tvlauncher
+
+import java.io.File
+import org.json.JSONArray
+import org.json.JSONObject
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Assume
+import org.junit.Test
+
+/**
+ * Scripts do painel rodando de verdade no Node (03/12/2026), sem navegador: o i18n.js com cada língua e o testador de
+ * teclas do extras.js. Sem Node na máquina o teste é pulado (como o openssl no CertificadoX509Test); os runners do
+ * GitHub já trazem Node. Os roteiros JS ficam em test/resources/panel-node/.
+ */
+class PanelScriptsNodeTest {
+    private val LINGUAS = listOf("en", "es", "fr", "de", "it", "pl", "ru", "tr", "ar", "hi", "id", "ja", "ko", "zh",
+        "nl", "sv", "da", "nb", "fi", "cs", "el", "hu", "ro", "uk", "vi", "th")
+
+    private fun pasta(): File = listOf("src/main/assets/painel", "app/src/main/assets/painel").map(::File).first { it.isDirectory }
+
+    private fun node(): String? {
+        val doPath = System.getenv("PATH").orEmpty().split(File.pathSeparator).map { File(it, "node") }
+        return (doPath + listOf(File("/usr/bin/node"), File("/usr/local/bin/node"), File("/opt/node22/bin/node")))
+            .firstOrNull { it.canExecute() }?.path
+    }
+
+    private fun roteiro(nome: String): String = File(javaClass.getResource("/panel-node/$nome")!!.toURI()).path
+
+    private fun rodar(vararg args: String): String {
+        val n = node()
+        Assume.assumeNotNull(n)
+        val p = ProcessBuilder(listOf(n!!) + args).redirectErrorStream(false).start()
+        val saida = p.inputStream.bufferedReader().readText()
+        val erro = p.errorStream.bufferedReader().readText()
+        assertEquals("node saiu com erro: $erro", 0, p.waitFor())
+        return saida
+    }
+
+    private fun traduzir(lingua: String, textos: List<String>): List<String?> {
+        val entrada = File.createTempFile("textos", ".json").apply { writeText(JSONArray(textos).toString()); deleteOnExit() }
+        val r = JSONArray(rodar(roteiro("translate.js"), pasta().path, lingua, entrada.path))
+        return (0 until r.length()).map { if (r.isNull(it)) null else r.getString(it) }
+    }
+
+    /**
+     * O traduzir() apara o texto antes de procurar; chaves e padrões que começam ou terminam com espaço (pedaços
+     * montados com append: " · ligado", "1. Toque em ") nunca casavam e ficavam em português nas 25 línguas.
+     */
+    @Test fun pedacosComEspacoNaPontaSaoTraduzidos() {
+        val textos = listOf(" · ligado", " · desligado", " · entrando…", " · conectado", " · conectado como maria@x",
+            "1. Toque em ", " Top 250 · Trakt · 250 títulos · x")
+        for (l in LINGUAS) {
+            val r = traduzir(l, textos)
+            for (i in textos.indices) assertNotNull("i18n-$l.js: \"${textos[i]}\" ficou em português", r[i])
+        }
+        assertEquals(listOf("· on", "· off", "· signing in…", "· connected", "· connected as maria@x", "1. Tap",
+            "Top 250 · Trakt · 250 titles · x"), traduzir("en", textos))
+    }
+
+    /** Frases da página de Apps montadas com o nome do app ou uma contagem (desinstalar, esconder, lote...). */
+    @Test fun frasesDaPaginaDeAppsSaoTraduzidas() {
+        val textos = listOf("Desinstalar Netflix?", "Esconder Netflix?", "Mostrar Netflix?", "Abrir Netflix?", "Parar Netflix?",
+            "Netflix desinstalado.", "3 selecionado(s)", "Desinstalar 3 app(s)?", "Esconder 2 app(s): Netflix, YouTube.",
+            "Netflix aberto na TV.", "Netflix 1.2.3 instalado.", "Shizuku vai rodar como o launcher e ler os dados dele.",
+            "Esconder: 2 de 3 feito(s).", "Parar: 1 de 3 feito(s). Falhou: X: erro", "Desinstalar: 2 feito(s) antes de cancelar.")
+        for (l in LINGUAS) {
+            val r = traduzir(l, textos)
+            // null = nenhuma entrada casou (ficou em português). Igual ao original pode ser certo: "desinstalado" em espanhol.
+            for (i in textos.indices) assertNotNull("i18n-$l.js: \"${textos[i]}\" ficou em português", r[i])
+        }
+        assertEquals(listOf("Uninstall Netflix?", "Hide Netflix?", "Show Netflix?", "Open Netflix?", "Stop Netflix?",
+            "Netflix uninstalled.", "3 selected", "Uninstall 3 app(s)?", "Hide 2 app(s): Netflix, YouTube.",
+            "Netflix opened on the TV.", "Netflix 1.2.3 installed.", "Shizuku will run as the launcher and read its data.",
+            "Hide: 2 of 3 done.", "Stop: 1 of 3 done. Failed: X: erro", "Uninstall: 2 done before canceling."), traduzir("en", textos))
+    }
+
+    private fun testador(cenario: String): JSONObject =
+        JSONObject(rodar(roteiro("key-tester.js"), File(pasta(), "extras.js").path, cenario))
+
+    private fun porVolta(o: JSONObject) = o.getJSONArray("leiturasPorVolta").let { a -> (0 until a.length()).map { a.getInt(it) } }
+
+    /** Dois cliques em "Testar teclas" = uma volta só (antes eram duas, 2 pedidos por segundo à TV). */
+    @Test fun testadorDeTeclasNaoDobraAVolta() {
+        val o = testador("dois-cliques")
+        assertEquals(listOf(1, 1, 1), porVolta(o))
+        assertEquals(1, o.getInt("pendentes"))
+    }
+
+    /** Uma leitura que falha mostra o erro e a volta continua (antes morria calada, presa em "Armado"). */
+    @Test fun testadorDeTeclasSobreviveALeituraQueFalha() {
+        val o = testador("leitura-falha")
+        assertEquals(listOf(1, 1, 1), porVolta(o))
+        assertTrue(o.toString(), o.getJSONArray("saidas").toString().contains("pedido demorou demais"))
+        assertEquals("OK (23) selecionar · controle", o.getString("saidaFinal"))
+    }
+}

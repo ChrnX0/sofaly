@@ -13,6 +13,20 @@ import java.io.File
 class PlanosTest {
     @Test fun vendaDesligadaNaoBloqueiaNada() = assertFalse("ligar a venda é decisão do Paulo", Planos.VENDA_ATIVA)
 
+    /** A venda só liga com a build da Play E a chave -Pvenda; a Play de hoje (teste fechado) sai sem venda. */
+    @Test fun vendaPrecisaDaPlayEDaChave() {
+        assertFalse(Planos.vendaLigada(play = true, venda = false))
+        assertFalse(Planos.vendaLigada(play = false, venda = true))
+        assertFalse(Planos.vendaLigada(play = false, venda = false))
+        assertTrue(Planos.vendaLigada(play = true, venda = true))
+    }
+
+    /** Sem a chave -Pvenda o BuildConfig sai com VENDA_PLAY = false (a chave é lida em resources/build.gradle.kts). */
+    @Test fun chaveDaVendaNasceDesligada() {
+        val g = java.io.File(br.paulo.tvlauncher.CodeSource.repo, "resources/build.gradle.kts").readText()
+        assertTrue(g.contains("\"VENDA_PLAY\", \"boolean\" to (play && project.hasProperty(\"venda\")).toString()"))
+    }
+
     @Test fun ultraTemTudoEBasicoNadaPago() {
         Recurso.values().forEach { assertTrue(Planos.permite(Plano.ULTRA, it)); assertFalse(it.name, Planos.permite(Plano.BASICO, it)) }
     }
