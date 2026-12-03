@@ -274,4 +274,59 @@ class PlayerFilterScriptsTest {
         assertEquals("שלום", PlayerFiltro.normalizar("שָׁלוֹם"))
         assertEquals(listOf("ar"), PlayerFiltro.buscar(canais, "الاخبارية").map { it.id })
     }
+
+    // ---------------------------------------------------------------- (e) erro de digitação só em alfabeto
+
+    /**
+     * Revisão de 03/12/2026: com as chaves CJK, a tolerância de 1-2 letras erradas do [CanalBusca] e da [BuscaUnica]
+     * passou a valer em ideograma, kana, hangul e nas abugidas, contando cada caractere como uma letra latina. Canais de
+     * província diferem em UM ideograma ("湖南卫视" x "湖北卫视", "东方" x "西方") e o [CanalBusca.escolher] toca o 1º
+     * resultado: voz ou IA tocavam o canal errado. Fora dos alfabetos (latino, cirílico, grego, armênio, georgiano) o
+     * nome tem de bater certo.
+     */
+    @Test fun erroDeDigitacaoSoValeEmAlfabeto() {
+        val hunan = c("hn", "湖南卫视"); val hubei = c("hb", "湖北卫视")
+        assertEquals(listOf("hn"), CanalBusca.buscar(listOf(hunan, hubei), "湖南卫视").map { it.canal.id })
+        assertEquals(listOf("hb"), CanalBusca.buscar(listOf(hunan, hubei), "湖北卫视").map { it.canal.id })
+        assertTrue(CanalBusca.escolher(listOf(hubei), "湖南卫视", { true }) is CanalBusca.Escolha.NaoAchou)
+        assertTrue(CanalBusca.escolher(listOf(hunan), "湖北卫视", { true }) is CanalBusca.Escolha.NaoAchou)
+        assertTrue(CanalBusca.buscar(listOf(c("xf", "西方卫视")), "东方卫视").isEmpty())
+        assertTrue(CanalBusca.buscar(listOf(c("tb", "テレビ東京")), "テレビ東北").isEmpty())       // kana + kanji
+        assertTrue(CanalBusca.buscar(listOf(c("kb", "연합뉴스")), "연합뉴수").isEmpty())            // hangul
+        assertTrue(CanalBusca.buscar(listOf(c("th", "ไทยรัฐ")), "ไทยรัด").isEmpty())                // tailandês (abugida)
+        assertTrue(CanalBusca.buscar(listOf(c("hi", "आज तकनीक")), "आज तकनीख").isEmpty())         // devanágari (abugida)
+        assertTrue(CanalBusca.buscar(listOf(c("ar", "الجزيرة")), "الجزيرت").isEmpty())            // árabe (abjad)
+        assertTrue(CanalBusca.buscar(listOf(c("mx", "CCTV5体育")), "CCTV5新育").isEmpty())         // parte CJK do nome misto
+        // O latino (e o cirílico/grego) seguem tolerantes, também na parte latina de um nome misto.
+        assertEquals(listOf("g"), CanalBusca.buscar(listOf(c("g", "TV Globo")), "glob0").map { it.canal.id })
+        assertEquals(listOf("g"), CanalBusca.buscar(listOf(c("g", "TV Globo")), "glbo").map { it.canal.id })
+        assertEquals(listOf("ru"), CanalBusca.buscar(canais, "перый").map { it.canal.id })
+        assertEquals(listOf("el"), CanalBusca.buscar(canais, "ειδησις").map { it.canal.id })
+        assertEquals(listOf("mx"), CanalBusca.buscar(listOf(c("mx", "CCTV5体育")), "CCVT5体育").map { it.canal.id })
+        // A busca única (HOME) e a dos ajustes: a mesma regra na tolerância de uma letra.
+        assertEquals(null, BuscaUnica.pontosNorm("湖北卫视", BuscaUnica.palavras("湖南卫视"), tolerante = true))
+        assertEquals(null, BuscaUnica.pontosNorm("ไทยรัฐ", BuscaUnica.palavras("ไทยรัด"), tolerante = true))
+        assertEquals(null, BuscaUnica.pontosNorm("абв台", BuscaUnica.palavras("абвг"), tolerante = true))
+        assertEquals(4, BuscaUnica.pontosNorm(PlayerFiltro.normalizar("Первый канал"), BuscaUnica.palavras("првый"), tolerante = true))
+        assertEquals(4, BuscaUnica.pontosNorm("netflix", BuscaUnica.palavras("netflx"), tolerante = true))
+        assertTrue(BuscaUnica.filtrar(listOf(hubei), "湖南卫视", tolerante = true) { it.nome }.isEmpty())
+    }
+
+    // ---------------------------------------------------------------- (f) dígito de outra escrita = dígito ASCII
+
+    /**
+     * Revisão de 03/12/2026: o dígito de outra escrita virava 0-9 mas com a marca de "outra escrita", e o ASCII com a de
+     * latino: "شبکه۳" saía "شبکه3" (colado) e "شبکه3" saía "شبکه 3"; "MBC٢" saía "mbc 2" e "MBC2" "mbc2". Agora é igual.
+     */
+    @Test fun digitoDeOutraEscritaSeComportaComoAscii() {
+        assertEquals(PlayerFiltro.normalizar("شبکه3"), PlayerFiltro.normalizar("شبکه۳"))
+        assertEquals("شبکه 3", PlayerFiltro.normalizar("شبکه۳"))
+        assertEquals(PlayerFiltro.normalizar("MBC2"), PlayerFiltro.normalizar("MBC٢"))
+        assertEquals("mbc2", PlayerFiltro.normalizar("MBC٢"))
+        assertEquals("2023", PlayerFiltro.normalizar("٢٠٢٣"))
+        assertEquals("डीडी 1", PlayerFiltro.normalizar("डीडी१"))                                 // devanágari
+        assertEquals(listOf("f"), PlayerFiltro.buscar(listOf(c("f", "شبکه 3")), "شبکه۳").map { it.id })
+        assertEquals(listOf("m"), PlayerFiltro.buscar(listOf(c("m", "MBC2")), "MBC٢").map { it.id })
+        assertEquals(M3uVod.idSerie("MBC2", "x"), M3uVod.idSerie("MBC٢", "x"))
+    }
 }

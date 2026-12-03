@@ -35,14 +35,19 @@ object BuscaUnica {
     /**
      * [pontos] com o nome já normalizado ([PlayerFiltro.normalizar]): a busca normaliza cada nome uma vez só.
      * [tolerante] (elevação 3.11): palavra de 4 letras ou mais com UMA letra errada, faltando, sobrando ou trocada de
-     * lugar com a vizinha ainda bate ("netflx", "glbo", "previsoa"), com nota 4 (depois de tudo que bate certo).
+     * lugar com a vizinha ainda bate ("netflx", "glbo", "previsoa"), com nota 4 (depois de tudo que bate certo). Só em
+     * escrita de alfabeto ([PlayerFiltro.allowsTypo]): ideograma, kana, hangul, abugida e árabe/hebraico têm de vir certos.
      */
     fun pontosNorm(n: String, palavras: List<String>, tolerante: Boolean = false): Int? {
         if (palavras.isEmpty()) return null
         if (palavras.any { it !in n }) {
             if (!tolerante) return null
             val doNome = n.split(' ')
-            val ok = palavras.all { p -> p in n || (p.length >= 4 && doNome.any { w -> umaLetra(p, w) || (w.length > p.length && umaLetra(p, w.take(p.length))) }) }
+            // Só em letra de alfabeto (PlayerFiltro.allowsTypo): em CJK, kana, hangul, abugidas e árabe uma letra trocada
+            // é outro nome ("湖南卫视" x "湖北卫视"), não erro de digitação (revisão de 03/12/2026).
+            fun parecida(p: String, w: String) = PlayerFiltro.allowsTypos(w) && umaLetra(p, w)
+            val ok = palavras.all { p -> p in n || (p.length >= 4 && PlayerFiltro.allowsTypos(p) &&
+                doNome.any { w -> parecida(p, w) || (w.length > p.length && parecida(p, w.take(p.length))) }) }
             return if (ok) 4 else null
         }
         val t = palavras.joinToString(" ")

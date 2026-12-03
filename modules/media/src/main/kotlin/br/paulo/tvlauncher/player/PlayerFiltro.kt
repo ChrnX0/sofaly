@@ -137,7 +137,8 @@ object PlayerFiltro {
      *    devanágari, kana etc. é parte da letra e fica ("ช่อง", "हिन्दी", "ガ"); a saída volta composta (NFC);
      *  - latino colado em outra escrita vira duas palavras ("CCTV5体育" = "cctv5 体育"): as palavras latinas saem as
      *    mesmas de antes, e as regras por palavra latina (esporte, país, número) seguem valendo;
-     *  - largura cheia/meia vira a normal ("ＣＣＴＶ１" = "cctv1", antes sumia); dígito de outra escrita vira 0-9 ("٢" = "2");
+     *  - largura cheia/meia vira a normal ("ＣＣＴＶ１" = "cctv1", antes sumia); dígito de outra escrita vira 0-9 e se
+ *    comporta como o ASCII ("MBC٢" = "MBC2" = "mbc2", "شبکه۳" = "شبکه3" = "شبکه 3");
      *    o tatweel árabe (alongamento, "ـ") e o ZWNJ/ZWJ (U+200C/U+200D, que só mudam a forma da letra no persa, árabe e
      *    índicas) somem sem separar dentro de palavra de outra escrita ("می‌خواهم" = "میخواهم"); no latino separam, como antes.
      * Pedaço no meio de nome em escrita sem espaço (CJK, tailandês...): ver [insideMatchMinLength].
@@ -187,7 +188,9 @@ object PlayerFiltro {
                         out.appendCodePoint(cp); ascii = false
                     } else { separar = true; marcasFicam = false; semEspaco = false }
                 }
-                Character.isDigit(cp) -> { por('0'.code + Character.digit(cp, 10), OUTRA); marcasFicam = false; semEspaco = false }
+                // Dígito de outra escrita: vira 0-9 e daí em diante é o dígito ASCII (mesma marca de latino), para
+                // "شبکه۳" sair como "شبکه3" ("شبکه 3") e "MBC٢" como "MBC2" ("mbc2"); antes colava/separava ao contrário.
+                Character.isDigit(cp) -> { por('0'.code + Character.digit(cp, 10), LATINO); marcasFicam = false; semEspaco = false }
                 Character.isLetter(cp) || tipo == Character.LETTER_NUMBER.toInt() -> {
                     por(if (lc == SIGMA_FINAL) SIGMA else lc, OUTRA)
                     marcasFicam = escrita !in MARCAS_SAEM
@@ -255,6 +258,24 @@ object PlayerFiltro {
         }
         return 4
     }
+
+    /**
+     * Escritas em que trocar, tirar ou pôr UMA letra é erro de digitação/voz: os alfabetos latino, cirílico, grego, armênio
+     * e georgiano (e os dígitos 0-9). Ideograma, kana e hangul (cada caractere é sílaba ou palavra: "湖南卫视" x "湖北卫视"
+     * são canais diferentes), abugidas (tailandês, devanágari...) e abjads (árabe, hebraico: a palavra é um esqueleto curto
+     * de consoantes) ficam de fora: lá a busca tolerante (CanalBusca, BuscaUnica) exige o
+     * nome certo (revisão de 03/12/2026). [ch] já normalizado ([normalizar]).
+     */
+    fun allowsTypo(ch: Char): Boolean =
+        ch in 'a'..'z' || ch in '0'..'9' || (ch >= '\u0080' && !ch.isSurrogate() && Character.UnicodeScript.of(ch.code) in ALFABETOS)
+
+    /** Toda letra de [palavra] admite erro de digitação ([allowsTypo]). */
+    fun allowsTypos(palavra: String): Boolean = palavra.all { allowsTypo(it) }
+
+    private val ALFABETOS = java.util.EnumSet.of(
+        Character.UnicodeScript.LATIN, Character.UnicodeScript.CYRILLIC, Character.UnicodeScript.GREEK,
+        Character.UnicodeScript.ARMENIAN, Character.UnicodeScript.GEORGIAN,
+    )
 
     private const val NADA = 0
     private const val LATINO = 1

@@ -14,7 +14,8 @@ import org.json.JSONObject
  *
  * O problema: a pessoa fala "globo", mas na lista de IPTV o canal se chama "BR: TV Globo HD". Por isso a busca compara
  * uma CHAVE do nome, sem acento, sem caixa e sem as palavras que não identificam o canal (TV, HD, FHD, canal, o país
- * no começo...). E tolera um erro pequeno de digitação/reconhecimento de voz ("glbo", "sportv" x "sport tv").
+ * no começo...). E tolera um erro pequeno de digitação/reconhecimento de voz ("glbo", "sportv" x "sport tv"), só em
+ * letra de alfabeto (latino, cirílico, grego...): em ideograma, kana, hangul, abugidas e árabe o nome tem de vir certo.
  */
 object CanalBusca {
     const val MAX_TERMO = 60
@@ -94,6 +95,29 @@ object CanalBusca {
         return anterior[b.length]
     }
 
+    /**
+     * [distancia] para erro de digitação/voz: só letra de alfabeto ([PlayerFiltro.allowsTypo]) pode ser trocada, faltar ou
+     * sobrar. Mexer num ideograma, kana, hangul, letra tailandesa, devanágari ou árabe custa mais que qualquer tolerância:
+     * "湖南卫视" não acha "湖北卫视" (outro canal), mas "ccvt5体育" ainda acha "cctv5体育" (revisão de 03/12/2026).
+     */
+    private fun distanciaDigitacao(a: String, b: String): Int {
+        if (a == b) return 0
+        fun custo(ch: Char) = if (PlayerFiltro.allowsTypo(ch)) 1 else PROIBIDO
+        var anterior = IntArray(b.length + 1)
+        for (j in 1..b.length) anterior[j] = minOf(anterior[j - 1] + custo(b[j - 1]), PROIBIDO)
+        for (i in 1..a.length) {
+            val linha = IntArray(b.length + 1)
+            linha[0] = minOf(anterior[0] + custo(a[i - 1]), PROIBIDO)
+            for (j in 1..b.length) {
+                val troca = when { a[i - 1] == b[j - 1] -> 0; PlayerFiltro.allowsTypo(a[i - 1]) && PlayerFiltro.allowsTypo(b[j - 1]) -> 1; else -> PROIBIDO }
+                linha[j] = minOf(linha[j - 1] + custo(b[j - 1]), anterior[j] + custo(a[i - 1]), anterior[j - 1] + troca, PROIBIDO)
+            }
+            anterior = linha
+        }
+        return anterior[b.length]
+    }
+    private const val PROIBIDO = 1000
+
     /** Quantos erros aceitar: palavra curta tem de vir certa ("sbt" não pode virar "sic"); longa aceita 1 ou 2. */
     private fun tolerancia(tamanho: Int): Int = when { tamanho <= 3 -> 0; tamanho <= 6 -> 1; else -> 2 }
 
@@ -112,12 +136,13 @@ object CanalBusca {
         // com "music box" e "classic movies" (palavra curta tem de vir certa). CJK (nome sem espaço, uma palavra só): no
         // meio com 2+ ideogramas ("新闻" em "中央新闻"), mas "台" sozinho não (caça e revisão de 03/12/2026).
         if (pt.all { p -> pn.any { it.startsWith(p) || (p.codePointCount(0, p.length) >= PlayerFiltro.insideMatchMinLength(p) && it.contains(p)) } }) return 500
-        // Erro pequeno: o nome inteiro ("glbo" -> "globo"; "sport tv" -> "sportv") ou palavra por palavra.
-        val inteiro = distancia(termo.replace(" ", ""), nome.replace(" ", ""))
+        // Erro pequeno: o nome inteiro ("glbo" -> "globo"; "sport tv" -> "sportv") ou palavra por palavra. Só em letra de
+        // alfabeto: em CJK, kana, hangul, abugidas e árabe/hebraico um caractere a mais ou a menos é outro canal.
+        val inteiro = distanciaDigitacao(termo.replace(" ", ""), nome.replace(" ", ""))
         if (inteiro <= tolerancia(termo.length)) return 400 - 50 * inteiro
         var soma = 0
         for (p in pt) {
-            val melhor = pn.minOf { distancia(p, it) }
+            val melhor = pn.minOf { distanciaDigitacao(p, it) }
             if (melhor > tolerancia(p.length)) return 0
             soma += melhor
         }
