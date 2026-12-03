@@ -3,6 +3,7 @@
 <resources>
     <string name="uso_titulo">Menu ustawień</string>
     <string name="uso_det">Podstawowy ukrywa karty techniczne (Dom i automatyzacje, Dostęp zdalny, Zaawansowane). Nic nie jest wyłączane.</string>
+    <string name="uso_det_cuida">„Dla bliskiej osoby” ukrywa karty techniczne (Dom i automatyzacje, Dostęp zdalny, Zaawansowane). Nic nie jest wyłączane.</string>
     <string name="uso_simples">Podstawowy</string>
     <string name="uso_completo">Pełny</string>
     <string name="uso_cuida">Dla bliskiej osoby</string>

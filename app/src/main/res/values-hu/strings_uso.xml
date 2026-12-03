@@ -3,6 +3,7 @@
 <resources>
     <string name="uso_titulo">Beállítások menü</string>
     <string name="uso_det">Az Alap elrejti az Otthon és automatizálás, a Távoli hozzáférés és a Haladó részt. Semmi sem kapcsol ki.</string>
+    <string name="uso_det_cuida">Az „Egy szerettemnek” elrejti az Otthon és automatizálás, a Távoli hozzáférés és a Haladó részt. Semmi sem kapcsol ki.</string>
     <string name="uso_simples">Alap</string>
     <string name="uso_completo">Teljes</string>
     <string name="uso_cuida">Egy szerettemnek</string>

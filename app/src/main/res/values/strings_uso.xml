@@ -3,6 +3,7 @@
 <resources>
     <string name="uso_titulo">Settings menu</string>
     <string name="uso_det">Essential hides Home and automations, Remote access and Advanced. Nothing is turned off.</string>
+    <string name="uso_det_cuida">“For someone I look after” hides Home and automations, Remote access and Advanced. Nothing is turned off.</string>
     <string name="uso_simples">Essential</string>
     <string name="uso_completo">Complete</string>
     <string name="uso_cuida">For someone I look after</string>

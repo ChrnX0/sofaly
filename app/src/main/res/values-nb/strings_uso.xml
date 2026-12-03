@@ -3,6 +3,7 @@
 <resources>
     <string name="uso_titulo">Innstillingsmeny</string>
     <string name="uso_det">Basis skjuler Hjem og automatiseringer, Fjerntilgang og Avansert. Ingenting slås av.</string>
+    <string name="uso_det_cuida">«For noen jeg passer på» skjuler Hjem og automatiseringer, Fjerntilgang og Avansert. Ingenting slås av.</string>
     <string name="uso_simples">Basis</string>
     <string name="uso_completo">Komplett</string>
     <string name="uso_cuida">For noen jeg passer på</string>

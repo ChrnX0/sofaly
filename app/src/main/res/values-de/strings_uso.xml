@@ -3,6 +3,7 @@
 <resources>
     <string name="uso_titulo">Einstellungsmenü</string>
     <string name="uso_det">Wesentlich blendet die technischen Reiter aus (Zuhause und Automationen, Fernzugriff, Erweitert). Nichts wird ausgeschaltet.</string>
+    <string name="uso_det_cuida">„Betreuung“ blendet die technischen Reiter aus (Zuhause und Automationen, Fernzugriff, Erweitert). Nichts wird ausgeschaltet.</string>
     <string name="uso_simples">Wesentlich</string>
     <string name="uso_completo">Vollständig</string>
     <string name="uso_cuida">Betreuung</string>

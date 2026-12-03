@@ -3,6 +3,7 @@
 <resources>
     <string name="uso_titulo">Nabídka nastavení</string>
     <string name="uso_det">Základní skryje Domácnost a automatizace, Vzdálený přístup a Pokročilé. Nic se nevypne.</string>
+    <string name="uso_det_cuida">„Pro blízkého člověka“ skryje Domácnost a automatizace, Vzdálený přístup a Pokročilé. Nic se nevypne.</string>
     <string name="uso_simples">Základní</string>
     <string name="uso_completo">Úplný</string>
     <string name="uso_cuida">Pro blízkého člověka</string>

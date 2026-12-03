@@ -15,7 +15,13 @@ object MidiaArmazem {
     private const val TAG = "TvLauncher.Midia"
     private fun arquivo(ctx: Context) = File(PlayerArmazem.pasta(ctx), "midia.json")
 
-    fun contas(ctx: Context): List<ContaMidia> = runCatching { lerOuFalhar(ctx) }.getOrDefault(emptyList())
+    /**
+     * As contas guardadas. Um arquivo que a chave deste app nunca vai abrir já vai para o lado na LEITURA (item 596 do
+     * checklist, 03/12/2026: a Sala, migrada antes da cópia em claro, registrava "contas de mídia ilegíveis" a cada
+     * leitura, para sempre). Fica guardado como midia.json.ilegivel; soluço do Keystore continua sem apagar nada.
+     */
+    @Synchronized
+    fun contas(ctx: Context): List<ContaMidia> = runCatching { lerParaGravar(ctx) }.getOrDefault(emptyList())
 
     /**
      * Como [contas], mas lança se o arquivo existe e não deu para ler/decifrar (soluço do Keystore). Quem vai GRAVAR usa
