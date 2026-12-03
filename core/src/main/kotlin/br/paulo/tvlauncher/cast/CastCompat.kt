@@ -49,10 +49,38 @@ object CastCompat {
         return Verdict.Ok
     }
 
-    /** O aparelho de destino não alcança localhost nem 127.x: quem chama precisa servir o arquivo pelo IP da rede. */
+    /**
+     * O aparelho de destino não alcança localhost nem 127.x: quem chama precisa servir o arquivo pelo IP da rede.
+     * cast-9 (02/12/2026): o host agora é lido com colchetes de IPv6, ponto final e porta; reconhece ::1, ::ffff:127.x,
+     * 0.0.0.0, `localhost.` e `*.localhost` e IPv4 escrito como número só (http://2130706433/). Não bloqueia link-local
+     * (169.254.x, fe80::): pode ser o endereço válido de uma rede sem DHCP, e bloquear errado é pior que deixar passar.
+     * Nunca resolve nome (sem DNS): só literais de IP e nomes de loopback.
+     */
     fun isLocalHost(lowerUrl: String): Boolean {
-        val host = lowerUrl.substringAfter("://").substringBefore('/').substringBefore('?').substringAfterLast('@')
-            .substringBefore(':')
-        return host == "localhost" || host.startsWith("127.") || host == "::1" || host == "[::1]" || host == "0.0.0.0"
+        val host = hostOf(lowerUrl) ?: return false
+        if (host == "localhost" || host.endsWith(".localhost")) return true
+        if (host.all { it.isDigit() }) {               // IPv4 como número único (decimal)
+            val n = host.toLongOrNull() ?: return false
+            return n == 0L || (n ushr 24) == 127L
+        }
+        if (host.contains(':')) {                      // IPv6 literal (só hex, ':' e '.'; evita DNS)
+            if (!host.all { it in '0'..'9' || it in 'a'..'f' || it == ':' || it == '.' || it == '%' }) return false
+            val a = runCatching { java.net.InetAddress.getByName(host.substringBefore('%')) }.getOrNull() ?: return false
+            return a.isLoopbackAddress || a.isAnyLocalAddress
+        }
+        if (host.all { it.isDigit() || it == '.' } && host.count { it == '.' } == 3) {   // IPv4 pontuado
+            val a = runCatching { java.net.InetAddress.getByName(host) }.getOrNull() ?: return false
+            return a.isLoopbackAddress || a.isAnyLocalAddress
+        }
+        return false
+    }
+
+    /** Host da URL em minúsculo, sem usuário, porta, colchetes nem ponto final; null se não achar. */
+    fun hostOf(lowerUrl: String): String? {
+        val rest = lowerUrl.substringAfter("://", "")
+        if (rest.isEmpty()) return null
+        val auth = rest.substringBefore('/').substringBefore('?').substringBefore('#').substringAfterLast('@')
+        val host = if (auth.startsWith("[")) auth.substring(1).substringBefore(']') else auth.substringBefore(':')
+        return host.trimEnd('.').ifEmpty { null }
     }
 }

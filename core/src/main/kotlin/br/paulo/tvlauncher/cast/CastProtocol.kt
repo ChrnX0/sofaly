@@ -17,6 +17,7 @@ object CastProtocol {
     const val NS_HEARTBEAT = "urn:x-cast:com.google.cast.tp.heartbeat"
     const val NS_RECEIVER = "urn:x-cast:com.google.cast.receiver"
     const val NS_MEDIA = "urn:x-cast:com.google.cast.media"
+    const val NS_DEVICEAUTH = "urn:x-cast:com.google.cast.tp.deviceauth"
 
     fun connect(dest: String) = msg(dest, NS_CONNECTION, JSONObject().put("type", "CONNECT"))
     fun close(dest: String) = msg(dest, NS_CONNECTION, JSONObject().put("type", "CLOSE"))
@@ -76,7 +77,9 @@ object CastProtocol {
         data class Receiver(val appId: String?, val transportId: String?, val sessionId: String?,
                             val volume: Double?, val muted: Boolean?) : Incoming()
         data class Media(val mediaSessionId: Long, val state: String, val idleReason: String?,
-                         val currentTime: Double?, val duration: Double?) : Incoming()
+                         val currentTime: Double?, val duration: Double?,
+                         /** requestId do comando que originou esta resposta; 0/null = difusão (não é resposta a ninguém). */
+                         val requestId: Int? = null, val contentId: String? = null) : Incoming()
         data class Failure(val kind: String, val requestId: Int?) : Incoming()
         object Other : Incoming()
     }
@@ -107,6 +110,8 @@ object CastProtocol {
                     s.optString("idleReason").ifEmpty { null },
                     if (s.has("currentTime")) s.optDouble("currentTime") else null,
                     if (media != null && media.has("duration")) media.optDouble("duration") else null,
+                    if (j.has("requestId")) j.optInt("requestId") else null,
+                    media?.optString("contentId")?.ifEmpty { null },
                 )
             }
             "LOAD_FAILED", "LOAD_CANCELLED", "INVALID_REQUEST", "INVALID_PLAYER_STATE", "LAUNCH_ERROR" ->
