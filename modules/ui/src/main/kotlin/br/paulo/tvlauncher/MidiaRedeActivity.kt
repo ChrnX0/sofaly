@@ -45,6 +45,7 @@ import br.paulo.tvlauncher.player.InfoExternaCache
 import br.paulo.tvlauncher.player.Jellyfin
 import br.paulo.tvlauncher.player.MidiaArmazem
 import br.paulo.tvlauncher.player.Plex
+import br.paulo.tvlauncher.settings.SettingsHost
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 import br.paulo.tvlauncher.image.Images
@@ -360,7 +361,23 @@ class MidiaRedeActivity : Activity() {
         if (!usando) br.paulo.tvlauncher.screensaver.SleepingHome.setBackground(this, br.paulo.tvlauncher.screensaver.SleepingHome.BG_PHOTOS)
         val nivel = pilha.lastOrNull() ?: return
         pilha[pilha.lastIndex] = Nivel(nivel.titulo, nivel.origem, nivel.itens.toMutableList().also { it[pos] = linhaFotos(f) }, pos, nivel.lidos)
+        // Com a home que só escurece (o padrão) o descanso não abre na HOME e as fotos não apareciam ali, mas a tela dizia
+        // que estavam em uso (caça 03/12/2026; o painel já avisava, PanelScreensaver.homeEscurece). Pergunta se troca o
+        // modo: a escolha é da casa, nada muda sozinho.
+        if (!usando && SettingsHost.homeDims(this)) { perguntarModoDasFotos(); return }
         desenhar(getString(if (usando) R.string.rede_fotos_paradas else R.string.rede_fotos_usando))
+    }
+
+    /** As fotos foram escolhidas com a home em "vai escurecendo": trocar para o descanso de tela ou manter (e dizer onde aparecem). */
+    private fun perguntarModoDasFotos() {
+        val modo = getString(R.string.sh_modo); val escurecer = getString(R.string.sh_modo_escurecer); val descanso = getString(R.string.sh_modo_descanso)
+        Estilo.lista(this, getString(R.string.net_photos_dim_title),
+            listOf(getString(R.string.net_photos_dim_switch, descanso), getString(R.string.net_photos_dim_keep, escurecer)),
+            rodape = getString(R.string.net_photos_dim_text, modo, escurecer, descanso),
+            // Manter ou VOLTAR: as fotos ficam escolhidas e a tela diz onde elas aparecem.
+            aoFechar = { if (!isDestroyed && SettingsHost.homeDims(this)) desenhar(getString(R.string.net_photos_dim_kept)) }) { i ->
+            if (i == 0) { SettingsHost.setHomeDims(this, false); desenhar(getString(R.string.rede_fotos_usando)) }
+        }
     }
 
     // ---------------------------------------------------------------- elevação 7.1: biblioteca única

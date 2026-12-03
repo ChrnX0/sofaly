@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tradução (vi) de values/strings_idle_recap.xml; os nomes seguem iguais. -->
+<resources>
+    <string name="net_photos_dim_title">Màn hình chính khi nghỉ chỉ tối dần</string>
+    <string name="net_photos_dim_text">“%1$s” đang đặt là “%2$s”, chế độ này không hiển thị ảnh. Để xem ảnh, hãy chuyển sang “%3$s”.</string>
+    <string name="net_photos_dim_switch">Chuyển sang “%1$s”</string>
+    <string name="net_photos_dim_keep">Giữ “%1$s”</string>
+    <string name="net_photos_dim_kept">Đã chọn ảnh. Khi màn hình chính chỉ tối dần, ảnh chỉ hiện khi trình bảo vệ màn hình bật trên một ứng dụng khác.</string>
+    <string name="energy_watts">Công suất TV</string>
+    <string name="energy_watts_det">Số watt của TV cộng Chromecast, theo nhãn hoặc ổ cắm đo điện. Bản tổng kết tuần đổi số giờ thành kWh.</string>
+    <string name="energy_price">Giá điện</string>
+    <string name="energy_price_det">Giá mỗi kWh theo đơn vị tiền nhỏ nhất, từ hóa đơn điện (ví dụ 2500). Thêm chi phí vào bản tổng kết tuần.</string>
+    <string name="energy_not_set">Chưa đặt</string>
+    <string name="energy_range">Nhập một số từ 0 đến %1$d (0 để xóa).</string>
+</resources>

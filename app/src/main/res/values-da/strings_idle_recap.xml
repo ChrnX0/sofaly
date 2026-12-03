@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tradução (da) de values/strings_idle_recap.xml; os nomes seguem iguais. -->
+<resources>
+    <string name="net_photos_dim_title">Den stillestående startskærm bliver kun mørkere</string>
+    <string name="net_photos_dim_text">“%1$s” står på “%2$s”, som ikke viser billeder. Skift til “%3$s” for at se dem.</string>
+    <string name="net_photos_dim_switch">Skift til “%1$s”</string>
+    <string name="net_photos_dim_keep">Behold “%1$s”</string>
+    <string name="net_photos_dim_kept">Billeder valgt. Når startskærmen kun bliver mørkere, vises de kun, når pauseskærmen starter oven på en anden app.</string>
+    <string name="energy_watts">Tv\'ets effekt</string>
+    <string name="energy_watts_det">Watt for tv\'et plus Chromecast, fra mærkaten eller en målestik. Ugens overblik regner timerne om til kWh.</string>
+    <string name="energy_price">Elpris</string>
+    <string name="energy_price_det">Øre pr. kWh, fra elregningen (for eksempel 250). Lægger prisen til ugens overblik.</string>
+    <string name="energy_not_set">Ikke angivet</string>
+    <string name="energy_range">Skriv et tal fra 0 til %1$d (0 sletter det).</string>
+</resources>

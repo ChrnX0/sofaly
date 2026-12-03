@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Caça de 03/12/2026: fotos da rede com a home que escurece e watts/tarifa da Retrospectiva. -->
+<resources>
+    <string name="net_photos_dim_title">The idle home only dims</string>
+    <string name="net_photos_dim_text">“%1$s” is set to “%2$s”, which shows no photos. To see them, switch to “%3$s”.</string>
+    <string name="net_photos_dim_switch">Switch to “%1$s”</string>
+    <string name="net_photos_dim_keep">Keep “%1$s”</string>
+    <string name="net_photos_dim_kept">Photos chosen. With the home only dimming, they show only when the screensaver starts over another app.</string>
+    <string name="energy_watts">TV power</string>
+    <string name="energy_watts_det">Watts of the TV plus the Chromecast, from the label or a plug meter. The weekly recap turns the hours into kWh.</string>
+    <string name="energy_price">Electricity price</string>
+    <string name="energy_price_det">Cents per kWh, from the power bill (for example 95). Adds the cost to the weekly recap.</string>
+    <string name="energy_not_set">Not set</string>
+    <string name="energy_range">Type a number from 0 to %1$d (0 clears it).</string>
+</resources>

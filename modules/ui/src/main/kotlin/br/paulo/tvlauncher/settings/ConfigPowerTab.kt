@@ -152,3 +152,28 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
     linhaQr(c, DestinoPainel.MURAL, R.string.qrd_mural, R.string.qrd_mural_det)
     extrasDaAba(c, ExtrasAbas.Aba.ENERGIA)
 }
+
+/**
+ * Watts da TV e tarifa da luz para a energia da Retrospectiva da semana (Sofy, ideia 30; caça 03/12/2026: só o adb
+ * `energy` gravava, e a linha "≈ X kWh (R$)" nunca aparecia). Os watts ficam em 0 até a casa dizer: o consumo da TV não
+ * é inventado. A tarifa é em centavos por kWh (o mesmo número do adb) e aparece na moeda do idioma da TV.
+ */
+internal fun ConfigLauncherActivity.linhasEnergia(c: LinearLayout) {
+    fun rotuloWatts(w: Int) = if (w <= 0) getString(R.string.energy_not_set) else "$w W"
+    fun rotuloPreco(cents: Int) = if (cents <= 0) getString(R.string.energy_not_set)
+        else java.text.NumberFormat.getCurrencyInstance().format(cents / 100.0) + "/kWh"
+    fun linhaNumero(titulo: Int, det: Int, chave: String, max: Int, ok: (Int) -> Boolean, rotulo: (Int) -> String) {
+        lateinit var l: LinhaCfg
+        l = linha(getString(titulo), getString(det), valor = rotulo(Extras.numero(this, chave, 0))) {
+            pedirNumero(getString(titulo), Extras.numero(this, chave, 0), max) { n ->
+                if (n == null || !ok(n)) { aviso(getString(R.string.energy_range, max)); return@pedirNumero }
+                Extras.definirNumero(this, chave, n); l.valor(rotulo(n))
+            }
+        }
+        c.addView(l, lp())
+    }
+    linhaNumero(R.string.energy_watts, R.string.energy_watts_det, Extras.KEY_ENERGY_WATTS, Extras.ENERGY_WATTS_MAX,
+        { Extras.energyWattsOk(it) }, ::rotuloWatts)
+    linhaNumero(R.string.energy_price, R.string.energy_price_det, Extras.KEY_ENERGY_CENTS_KWH, Extras.ENERGY_CENTS_MAX,
+        { Extras.energyCentsOk(it) }, ::rotuloPreco)
+}

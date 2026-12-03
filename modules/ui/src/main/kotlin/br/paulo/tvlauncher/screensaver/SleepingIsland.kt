@@ -72,10 +72,20 @@ object SleepingIsland {
                 Mural.linhaIlha(Mural.visiveis(ctx), { ctx.getString(R.string.mur_ilha_um, it) },
                     { n, u -> ctx.getString(R.string.mur_ilha_varios, n, u) })
             }.getOrNull(),
+            resumo = runCatching { resumo(ctx, agora) }.getOrNull(),
             amanha = runCatching { br.paulo.tvlauncher.weather.TomorrowLine.ler(ctx, agora) }.getOrNull(),
         )
         return Leitura(estado)
     }
+
+    /**
+     * Retrospectiva da semana (quando ligada, até segunda ao meio-dia) ou, em dezembro, "Sua TV no ano", numa linha para a
+     * fila (caça 03/12/2026: só a faixa do Clássico as desenhava, e o jeito padrão é a ilha). A HOME usa a mesma. O do ano
+     * pode consultar o uso (uma vez por dia, guardado): FORA da thread da tela.
+     */
+    fun resumo(ctx: Context, agora: Long = System.currentTimeMillis()): String? = BarraIlha.linhaResumo(
+        runCatching { br.paulo.tvlauncher.Retrospectiva.cartao(ctx, agora) }.getOrNull()
+            ?: runCatching { br.paulo.tvlauncher.family.RetrospectivaAno.cartao(ctx, agora) }.getOrNull())
 
     /**
      * "Título · artista" para a fila (a pílula da HOME mostra o artista em outra linha; no descanso é uma só). Artista

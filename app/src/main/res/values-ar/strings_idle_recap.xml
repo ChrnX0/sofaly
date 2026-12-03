@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tradução (ar) de values/strings_idle_recap.xml; os nomes seguem iguais. -->
+<resources>
+    <string name="net_photos_dim_title">الشاشة الرئيسية الخاملة تخفت فقط</string>
+    <string name="net_photos_dim_text">«%1$s» مضبوط على «%2$s»، وهو لا يعرض الصور. لرؤيتها، انتقل إلى «%3$s».</string>
+    <string name="net_photos_dim_switch">الانتقال إلى «%1$s»</string>
+    <string name="net_photos_dim_keep">الإبقاء على «%1$s»</string>
+    <string name="net_photos_dim_kept">تم اختيار الصور. ما دامت الشاشة الرئيسية تخفت فقط، فلن تظهر إلا عندما تبدأ شاشة التوقف فوق تطبيق آخر.</string>
+    <string name="energy_watts">قدرة التلفاز</string>
+    <string name="energy_watts_det">واط التلفاز مع Chromecast، من الملصق أو من مقبس قياس. ملخص الأسبوع يحوّل الساعات إلى كيلوواط ساعة.</string>
+    <string name="energy_price">سعر الكهرباء</string>
+    <string name="energy_price_det">سنتات لكل كيلوواط ساعة، من فاتورة الكهرباء (مثلًا 20). يضيف التكلفة إلى ملخص الأسبوع.</string>
+    <string name="energy_not_set">غير محدد</string>
+    <string name="energy_range">اكتب رقمًا من 0 إلى %1$d (0 يمسحه).</string>
+</resources>

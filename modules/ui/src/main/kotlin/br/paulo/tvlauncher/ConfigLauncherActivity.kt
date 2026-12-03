@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.settings.abaEnergia
+import br.paulo.tvlauncher.settings.linhasEnergia
 import br.paulo.tvlauncher.settings.abaFamilia
 import br.paulo.tvlauncher.settings.secaoHospede
 import br.paulo.tvlauncher.settings.pedirRegrasHospede
@@ -621,6 +622,8 @@ class ConfigLauncherActivity : Activity() {
                 }
             }
             c.addView(l, lp())
+            // Watts e tarifa logo abaixo da Retrospectiva da semana, que transforma as horas em kWh (caça 03/12/2026).
+            if (k == Extras.Chave.RETROSPECTIVA) linhasEnergia(c)
         }
     }
 
