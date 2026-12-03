@@ -45,12 +45,20 @@ object AcordarPc {
     /** Manda o pacote (3 vezes, para o caso de perder um). Fora da thread da tela. Devolve se conseguiu enviar. */
     fun acordar(ctx: Context): Boolean {
         val m = mac(macGuardado(ctx)) ?: return false
-        val dados = pacoteMagico(m)
+        return send(ctx, m)
+    }
+
+    /**
+     * Manda o pacote mágico para [mac] em 255.255.255.255 e na difusão da rede Wi-Fi, 3 vezes, em cada uma das [ports].
+     * Também usado pelo wake_on_lan do MCP (03/12/2026), que antes só mandava para 255.255.255.255.
+     */
+    fun send(ctx: Context, mac: ByteArray, ports: List<Int> = listOf(PORTA)): Boolean {
+        val dados = pacoteMagico(mac)
         return try {
             DatagramSocket().use { s ->
                 s.broadcast = true
                 val destinos = listOfNotNull(InetAddress.getByName("255.255.255.255"), difusaoDaRede(ctx))
-                repeat(3) { destinos.forEach { d -> s.send(DatagramPacket(dados, dados.size, d, PORTA)) } }
+                repeat(3) { destinos.forEach { d -> ports.forEach { p -> s.send(DatagramPacket(dados, dados.size, d, p)) } } }
             }
             Log.i(TAG, "pacote mágico enviado"); true
         } catch (e: Exception) { Log.w(TAG, "falhou: $e"); false }
