@@ -45,8 +45,17 @@ object CidadesOffline {
         }).also { cache = it }
     }
 
-    /** O arquivo .gz do repositório (testes). */
-    fun ler(entrada: InputStream): List<Cidade> = linhas(GZIPInputStream(entrada).bufferedReader(Charsets.UTF_8))
+    /** GZIP (o arquivo do repositório) ou texto puro (o que o APK traz): decide pelos 2 bytes mágicos 1f 8b (vindo do #1189). */
+    fun texto(entrada: InputStream): BufferedReader {
+        val b = java.io.BufferedInputStream(entrada)
+        b.mark(2)
+        val gz = b.read() == 0x1f && b.read() == 0x8b
+        b.reset()
+        return (if (gz) GZIPInputStream(b) else b).bufferedReader(Charsets.UTF_8)
+    }
+
+    /** O arquivo, comprimido ou não ([texto]). */
+    fun ler(entrada: InputStream): List<Cidade> = linhas(texto(entrada))
 
     /** As linhas em texto (TSV), como saem do APK. */
     fun linhas(leitor: BufferedReader): List<Cidade> = leitor.useLines { linhas ->
@@ -103,8 +112,8 @@ object CidadesOffline {
         } catch (e: Exception) { null }
     }
 
-    /** Puro (CidadesOfflineTest): a primeira linha válida do fuso no .gz do repositório, parando de ler ali. */
-    fun doFusoEm(entrada: InputStream, fuso: String): Cidade? = doFusoNasLinhas(GZIPInputStream(entrada).bufferedReader(Charsets.UTF_8), fuso)
+    /** Puro (CidadesOfflineTest): a primeira linha válida do fuso, comprimido ou não ([texto]), parando de ler ali. */
+    fun doFusoEm(entrada: InputStream, fuso: String): Cidade? = doFusoNasLinhas(texto(entrada), fuso)
 
     /** O mesmo em texto (TSV), como sai do APK. */
     fun doFusoNasLinhas(leitor: BufferedReader, fuso: String): Cidade? =
