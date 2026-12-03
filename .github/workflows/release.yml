@@ -138,7 +138,10 @@ jobs:
         (github.event.action != 'ready_for_review' || !contains(github.event.pull_request.labels.*.name, 'run-ci')))
     concurrency:
       group: ${{ github.event_name == 'workflow_dispatch' && format('build-{0}', github.run_id) || format('ci-{0}', github.ref) }}
-      cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+      # Só push novo no mesmo PR cancela a execução antiga. Na main a que está rodando termina e só a mais nova espera
+      # (queue: single, o padrão do job): com merges a cada 3-5 min, cancelar fazia nenhum build da main chegar ao fim
+      # (02/12/2026, do #1109 ao #1126 nenhum fechou; quebra da main ficava invisível). Custo: ~10% a mais de minutos.
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     # 17/11/2026: a chave de assinatura e as chaves dos serviços ficam no Environment "publicar" (só main + aprovação do
     # Paulo), não nos segredos do repositório: um workflow alterado numa branch não consegue lê-las. PR = sem Environment.
     environment: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && 'publicar' || '' }}
