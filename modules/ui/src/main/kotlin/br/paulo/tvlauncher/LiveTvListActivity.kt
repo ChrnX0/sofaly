@@ -21,6 +21,9 @@ class LiveTvListActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         if (VigiaAtualizacao.fechada(this)) return
+        // Versão da Play: o catálogo oficial está desligado (PlayPolicy.Power.OFFICIAL_CATALOG); quem chega por busca,
+        // voz ou IA volta (caça 03/12/2026).
+        if (!br.paulo.tvlauncher.player.CatalogoOficialConfig.existe()) { finish(); return }
         // Modo infantil: as lives são de emissoras de notícia, fora das categorias que os pais marcaram (caça
         // 02/12/2026). O card some da HOME; quem chega por outro caminho (busca, voz) volta.
         if (runCatching { br.paulo.tvlauncher.player.PlayerArmazem.parental(this).infantil }.getOrDefault(false)) { finish(); return }
