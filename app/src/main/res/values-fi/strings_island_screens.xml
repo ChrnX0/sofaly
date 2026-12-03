@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="isl_tocando_telas">Nyt toistossa muissa näkymissä</string>
-    <string name="isl_tocando_telas_det">Näyttää soivan kappaleen tai radion pienellä tekstillä kellopillerin alla luettelonäkymissä. Näkyy vain, kun jokin soi, eikä koskaan sisällön päällä.</string>
+    <string name="isl_tocando_telas_det">Näyttää soivan kappaleen tai radion pienellä tekstillä kellosaaren alla luettelonäkymissä. Näkyy vain, kun jokin soi, eikä koskaan sisällön päällä.</string>
 </resources>

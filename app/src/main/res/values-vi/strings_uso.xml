@@ -11,7 +11,7 @@
     <string name="uso_completo_det">Mọi thứ: điều khiển từ điện thoại, thiết bị trong nhà, ổ mạng và tùy chọn nâng cao.</string>
     <string name="uso_cuidar_longe">Chăm sóc từ xa</string>
     <string name="uso_cuidar_longe_det">Tắt cho đến khi người sống ở đó đồng ý trên TV.</string>
-    <string name="uso_cartoes">Thẻ lớn trên màn hình chính</string>
-    <string name="uso_cartoes_det">Vài ứng dụng lớn, đọc to tên và nút \"Nhờ giúp đỡ\". Tắt cần PIN.</string>
+    <string name="uso_cartoes">Thẻ lớn thay cho màn hình chính</string>
+    <string name="uso_cartoes_det">Vài ứng dụng lớn, đọc to tên và nút \"Nhờ giúp đỡ\" (sau khi thiết lập điện thoại gia đình). Tắt cần PIN.</string>
     <string name="uso_trocar_det">Hiện tại: %1$s.</string>
 </resources>

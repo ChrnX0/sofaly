@@ -11,7 +11,7 @@
     <string name="uso_completo_det">Wszystko: sterowanie z telefonu, urządzenia domowe, dysk sieciowy i opcje zaawansowane.</string>
     <string name="uso_cuidar_longe">Opieka na odległość</string>
     <string name="uso_cuidar_longe_det">Wyłączone, dopóki mieszkająca tam osoba nie zgodzi się na telewizorze.</string>
-    <string name="uso_cartoes">Duże karty na ekranie głównym</string>
-    <string name="uso_cartoes_det">Kilka dużych aplikacji, nazwa czytana na głos i przycisk \"Poproś o pomoc\". Wyłączenie wymaga PIN-u.</string>
+    <string name="uso_cartoes">Duże karty zamiast ekranu głównego</string>
+    <string name="uso_cartoes_det">Kilka dużych aplikacji, nazwy czytane na głos i przycisk „Wezwij pomoc” (po skonfigurowaniu telefonu rodziny). Wyłączenie wymaga PIN-u.</string>
     <string name="uso_trocar_det">Teraz: %1$s.</string>
 </resources>

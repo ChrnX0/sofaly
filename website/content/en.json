@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Cozy time on your TV",
-    "description": "Sofaly is the home screen for Google TV and Android TV: everything organized in rows (Watch, Listen, Play, Apps), large text and no ads.",
+    "description": "Sofaly is the home screen for Google TV and Android TV: one bar of apps by category, large text and no ads.",
     "eyebrow": "Home screen for Google TV and Android TV",
     "h1": "Cozy time on your TV.",
     "lead": "Sofaly replaces your TV's home screen with a tidy cross: Watch, Listen, Play and Apps, in large text and with no ads. It also looks after the house, wakes you up and talks to your phone.",
@@ -153,7 +153,7 @@
       [
         "access",
         "Grandparents too",
-        "Large text, a simple mode that says the app's name, high contrast and the screen reader. In 27 languages."
+        "Large text, an easy screen that says the app's name, high contrast and the screen reader. In 27 languages."
       ],
       [
         "alarm",
@@ -307,13 +307,13 @@
     ],
     "now-playing": [
       "Now playing",
-      "A pill at the top with the cover and title of what's playing. OK pauses or resumes, holding OK opens the app.",
+      "An island at the top with the cover and title of what's playing. OK pauses or resumes, holding OK opens the app.",
       "Turn it on in Home screen › More options."
     ],
     "themes": [
       "Themes and backgrounds",
-      "Dark, with the art of what's in focus. Gallery, with a painting from The Met every day. Sky, with satellite and map. Or a background of your own, photo or video. Plugin backgrounds work too, like the aerial footage from Overflight.",
-      "Dark, Gallery and Sky in Basic; the others in Pro."
+      "Dark, with the art of what's in focus. Gallery, with a painting from The Met every day. Real sky, with satellite and map. Or a background of your own, photo or video. Plugin backgrounds work too, like the aerial footage from Overflight.",
+      "Dark, Gallery, Real sky and My background in Basic; the others in Pro."
     ],
     "icons": [
       "Icons you like",
@@ -323,40 +323,40 @@
     "card-moon": [
       "Moon phase",
       "Tonight's moon and how much of it is lit, worked out on the TV itself, with no internet.",
-      "In the forecast, on the screensaver and on the weather icon at night. Settings › Appearance."
+      "In the forecast, on the screensaver and on the weather icon at night. Settings › Home screen."
     ],
     "card-countdown": [
       "Countdown",
       "How many days are left until the date you pick, or until the next holiday.",
-      "In the pill at the top of the screen. Settings › Appearance."
+      "In the island at the top of the screen. Settings › Home screen."
     ],
     "card-reminder": [
       "House reminder",
       "A note that comes back on the weekdays you choose: recycling day, medicine, a class.",
-      "In the pill at the top of the screen. Settings › Appearance."
+      "In the island at the top of the screen. Settings › Home screen."
     ],
     "card-status": [
       "Your service's status",
       "The TV checks an address you give it and shows whether it's up: the home server, the shop's website.",
-      "In the pill at the top of the screen. Settings › Appearance."
+      "In the island at the top of the screen. Panel › Extras."
     ],
     "card-rates": [
       "Today's rates",
       "Currencies, bitcoin and ether at today's value, from open official sources.",
-      "Next to the weather, in the top bar. Settings › Appearance."
+      "Next to the weather, in the top bar. Settings › Home screen."
     ],
     "card-match": [
       "Your team's next match",
       "When and against whom your team plays next, on a card on the home screen.",
-      "On the home screen. Settings › Appearance."
+      "On the home screen, next to TV. Panel › Extras."
     ],
     "plugin-cards": [
       "Cards from other apps",
       "Besides Sofaly's own cards, partner apps put theirs on the home screen: the delivery order, the bus, the notice from the building.",
-      "Cards show at the end of Watch."
+      "They show on the home screen; manage them in Settings › Home screen › Plugins."
     ],
     "network-library": [
-      "From computer",
+      "From the network",
       "Videos, music and photos from Plex, Jellyfin, Emby, PC or NAS folders (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP and USB drives.",
       "Servers that are on and USB drives show up by themselves; the rest go in Add."
     ],
@@ -387,8 +387,8 @@
     ],
     "auto-subtitles": [
       "Automatic subtitles",
-      "When there's no subtitle in your language, the TV translates the one there is.",
-      "Pick it in the player's subtitle menu."
+      "When the movie's audio isn't in your language, the TV looks for a subtitle online by itself.",
+      "Automatic: no need to pick it. Settings › TV and movies."
     ],
     "movie-pages": [
       "Full movie pages",
@@ -423,16 +423,16 @@
     "podcast-player": [
       "Full-screen player",
       "Big cover, chapters, speed and a sleep timer that pauses at the end of the episode.",
-      "Listen › Now playing › Open the player."
+      "Listen › Podcasts › OK on Continue."
     ],
     "phone-sound": [
       "Sound in your headphones",
       "The movie's sound goes to your phone's headphones, in sync, to watch at night without waking anyone.",
-      "Player ▼ menu › Sound on phone."
+      "Player MENU key › Sound on headphones (phone)."
     ],
     "games-hub": [
       "All your games in one place",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch and the TV's games leave the apps row and live in Play, grouped into Cloud, From the PC, Retro and On the TV.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch and the TV's games leave Apps and live in Play, grouped into Cloud, From the PC, Retro and On the TV.",
       "Hold OK on a game to change its group."
     ],
     "pc-games": [
@@ -462,8 +462,8 @@
     ],
     "apps-top": [
       "Your favorites up front",
-      "Apps shows the 8 apps you open most, and “All apps” brings the rest in a grid.",
-      "In the Apps row."
+      "The apps you open most come first in each category, and “All apps” brings the rest in a grid.",
+      "On the home screen."
     ],
     "apps-organize": [
       "Your way",
@@ -496,7 +496,7 @@
       "Screen and power › Turn off when idle."
     ],
     "recipes": [
-      "Ready-made recipes",
+      "Ready-made scenes",
       "Sleep, Soap opera and Match set up the TV in one go (sound, screen and notices). One OK applies, another undoes.",
       "Quick panel."
     ],
@@ -537,7 +537,7 @@
     ],
     "forecast": [
       "Full-screen forecast",
-      "The next 24 hours, a rain chart, 9 days, air quality, the sun and the moon.",
+      "Now and tips, the next hours with the chance of rain, 9 days, details, the sun and the moon.",
       "OK on the weather."
     ],
     "rain-alert": [
@@ -618,7 +618,7 @@
     "video-message": [
       "Video messages",
       "A short video from the family shows up on the TV with the sender's name.",
-      "From the panel on the phone."
+      "Sent through the family link."
     ],
     "web-panel": [
       "Panel on your phone and computer",
@@ -711,9 +711,9 @@
       "Home screen › Text size."
     ],
     "simple-mode": [
-      "Simple mode",
+      "Easy screen",
       "Big cards, fewer things on screen and the app's name spoken aloud. For people who find the remote hard.",
-      "Home screen › More options."
+      "Settings › Home screen › Easy screen."
     ],
     "read-aloud": [
       "Read aloud",
@@ -723,7 +723,7 @@
     "contrast": [
       "High contrast",
       "Text at a 7:1 contrast ratio and every screen readable by Android's screen reader.",
-      "Follows the TV's accessibility settings."
+      "Settings › Home screen › Reading › High contrast."
     ],
     "no-ads": [
       "No ads at all",
@@ -748,7 +748,7 @@
     "usage": [
       "Internet per app",
       "How much internet each app used and who it talked to, kept on the TV for 7 days.",
-      "Advanced › Network."
+      "Advanced › Extras › Tools."
     ],
     "google-inside": [
       "Google keeps working",
@@ -758,7 +758,7 @@
     "motion": [
       "Animations that fit your TV",
       "Strong TVs animate everything; simpler ones animate only what you picked and slow down by themselves when frames drop.",
-      "Settings › Appearance."
+      "Settings › Screen and power."
     ],
     "frame-rate": [
       "Movies without judder",
@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Internet speed test",
-      "Measures your internet in one tap and shows Wi-Fi signal, latency and speed in plain words.",
+      "Measures your internet speed in one tap, in plain words. Wi-Fi signal and latency are in Diagnostics.",
       "Settings › Advanced › Network."
     ]
   },
@@ -780,7 +780,7 @@
     "basic_who": "For whoever is on the couch",
     "pro_who": "For whoever looks after the TV",
     "ultra_who": "For the house and the family",
-    "basic_text": "The home screen in rows, the player, Listen, Play, the alarm clock, the screensaver and all the accessibility.",
+    "basic_text": "The home screen, the player, Listen, Play, the alarm clock, the screensaver and all the accessibility.",
     "pro_text": "Everything in Basic, plus the phone, automations, the connected home, messages from afar, ready-made home screen cards and full personalization.",
     "ultra_text": "Everything in Pro, plus weather from three models, full movie pages, automatic subtitles, several homes and watching together.",
     "includes": "Includes",

@@ -11,7 +11,7 @@
     <string name="uso_completo_det">Allt: fjärrstyrning från telefonen, hemenheter, nätverksenhet och avancerade alternativ.</string>
     <string name="uso_cuidar_longe">Se efter på distans</string>
     <string name="uso_cuidar_longe_det">Av tills den som bor där godkänner det på tv:n.</string>
-    <string name="uso_cartoes">Stora kort på startskärmen</string>
-    <string name="uso_cartoes_det">Några stora appar, namn som läses upp och en knapp \"Få hjälp\". Att stänga av det kräver PIN-koden.</string>
+    <string name="uso_cartoes">Stora kort i stället för startskärmen</string>
+    <string name="uso_cartoes_det">Några stora appar, namn som läses upp och en knapp \"Be om hjälp\" (när en familjetelefon är konfigurerad). Att stänga av det kräver PIN-koden.</string>
     <string name="uso_trocar_det">Nu: %1$s.</string>
 </resources>

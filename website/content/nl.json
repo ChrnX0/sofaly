@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Gezellige tijd op je tv",
-    "description": "Sofaly is het startscherm voor Google TV en Android TV: alles geordend in rijen (Kijken, Luisteren, Spelen, Apps), grote tekst en geen advertenties.",
+    "description": "Sofaly is het startscherm voor Google TV en Android TV: één balk met apps per categorie, grote tekst en geen advertenties.",
     "eyebrow": "Startscherm voor Google TV en Android TV",
     "h1": "Gezellige tijd op je tv.",
     "lead": "Sofaly vervangt het startscherm van je tv door een overzichtelijk kruis: Kijken, Luisteren, Spelen en Apps, in grote tekst en zonder advertenties. Het let ook op het huis, maakt je wakker en praat met je telefoon.",
@@ -153,7 +153,7 @@
       [
         "access",
         "Ook voor opa en oma",
-        "Grote tekst, een eenvoudige modus die de naam van de app uitspreekt, hoog contrast en de schermlezer. In 27 talen."
+        "Grote tekst, een eenvoudig scherm dat de naam van de app uitspreekt, hoog contrast en de schermlezer. In 27 talen."
       ],
       [
         "alarm",
@@ -307,13 +307,13 @@
     ],
     "now-playing": [
       "Speelt nu",
-      "Een pil bovenaan met de hoes en titel van wat er speelt. OK pauzeert of hervat, OK ingedrukt houden opent de app.",
+      "Een eiland bovenaan met de hoes en titel van wat er speelt. OK pauzeert of hervat, OK ingedrukt houden opent de app.",
       "Zet het aan in Startscherm › Meer opties."
     ],
     "themes": [
       "Thema's en achtergronden",
-      "Donker, met de afbeelding van wat de focus heeft. Galerij, met elke dag een schilderij uit The Met. Hemel, met satelliet en kaart. Of een eigen achtergrond, foto of video. Achtergronden van plug-ins werken ook, zoals de luchtopnamen van Overflight.",
-      "Donker, Galerij en Hemel in Basic; de andere in Pro."
+      "Donker, met de afbeelding van wat de focus heeft. Galerij, met elke dag een schilderij uit The Met. Echte lucht, met satelliet en kaart. Of een eigen achtergrond, foto of video. Achtergronden van plug-ins werken ook, zoals de luchtopnamen van Overflight.",
+      "Donker, Galerij, Echte lucht en Mijn achtergrond in Basic; de andere in Pro."
     ],
     "icons": [
       "Pictogrammen die je mooi vindt",
@@ -323,40 +323,40 @@
     "card-moon": [
       "Maanfase",
       "De maan van vannacht en hoeveel ervan verlicht is, berekend op de tv zelf, zonder internet.",
-      "In de verwachting, op de schermbeveiliging en op het weerpictogram 's nachts. Instellingen › Uiterlijk."
+      "In de verwachting, op de schermbeveiliging en op het weerpictogram 's nachts. Instellingen › Startscherm."
     ],
     "card-countdown": [
       "Aftellen",
       "Hoeveel dagen het nog is tot de datum die je kiest, of tot de volgende feestdag.",
-      "In de pil bovenaan het scherm. Instellingen › Uiterlijk."
+      "In het eiland bovenaan het scherm. Instellingen › Startscherm."
     ],
     "card-reminder": [
       "Huisherinnering",
       "Een notitie die terugkomt op de weekdagen die je kiest: afvaldag, medicijnen, een les.",
-      "In de pil bovenaan het scherm. Instellingen › Uiterlijk."
+      "In het eiland bovenaan het scherm. Instellingen › Startscherm."
     ],
     "card-status": [
       "Status van je dienst",
       "De tv controleert een adres dat je opgeeft en laat zien of het werkt: de thuisserver, de website van de winkel.",
-      "In de pil bovenaan het scherm. Instellingen › Uiterlijk."
+      "In het eiland bovenaan het scherm. Paneel › Extras."
     ],
     "card-rates": [
       "Koersen van vandaag",
       "Valuta, bitcoin en ether tegen de koers van vandaag, uit open officiële bronnen.",
-      "Naast het weer, in de bovenste balk. Instellingen › Uiterlijk."
+      "Naast het weer, in de bovenste balk. Instellingen › Startscherm."
     ],
     "card-match": [
       "De volgende wedstrijd van je team",
       "Wanneer en tegen wie je team de volgende keer speelt, op een kaart op het startscherm.",
-      "Op het startscherm. Instellingen › Uiterlijk."
+      "Op het startscherm, naast Tv. Paneel › Extras."
     ],
     "plugin-cards": [
       "Kaarten van andere apps",
       "Naast de eigen kaarten van Sofaly zetten partner-apps hun kaarten op het startscherm: de bezorging van je bestelling, de bus, het bericht van de VvE.",
-      "Kaarten staan aan het eind van Kijken."
+      "Ze staan op het startscherm; beheer ze in Instellingen › Startscherm › Plug-ins."
     ],
     "network-library": [
-      "Van de computer",
+      "Van het netwerk",
       "Video's, muziek en foto's uit Plex, Jellyfin, Emby, mappen op pc of NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP en USB-sticks.",
       "Servers die aanstaan en USB-sticks verschijnen vanzelf; de rest voeg je toe met Toevoegen."
     ],
@@ -387,8 +387,8 @@
     ],
     "auto-subtitles": [
       "Automatische ondertitels",
-      "Als er geen ondertitel in je taal is, vertaalt de tv de ondertitel die er wel is.",
-      "Kies het in het ondertitelmenu van de speler."
+      "Als de audio van de film niet in je taal is, zoekt de tv zelf online een ondertitel.",
+      "Automatisch: je hoeft het niet te kiezen. Instellingen › Tv en films."
     ],
     "movie-pages": [
       "Volledige filmpagina's",
@@ -423,16 +423,16 @@
     "podcast-player": [
       "Speler op volledig scherm",
       "Grote hoes, hoofdstukken, snelheid en een slaaptimer die pauzeert aan het eind van de aflevering.",
-      "Luisteren › Speelt nu › Speler openen."
+      "Luisteren › Podcasts › OK op Verder."
     ],
     "phone-sound": [
       "Geluid in je koptelefoon",
       "Het geluid van de film gaat naar de koptelefoon van je telefoon, synchroon, om 's avonds te kijken zonder iemand wakker te maken.",
-      "▼-menu van de speler › Geluid op telefoon."
+      "MENU-toets van de speler › Geluid op een koptelefoon (telefoon)."
     ],
     "games-hub": [
       "Al je games op één plek",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch en de games van de tv verlaten de rij met apps en wonen in Spelen, gegroepeerd in Cloud, Van de pc, Retro en Op de tv.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch en de games van de tv verlaten Apps en wonen in Spelen, gegroepeerd in Cloud, Van de pc, Retro en Op de tv.",
       "Houd OK ingedrukt op een game om de groep te wijzigen."
     ],
     "pc-games": [
@@ -462,8 +462,8 @@
     ],
     "apps-top": [
       "Je favorieten vooraan",
-      "Apps toont de 8 apps die je het meest opent, en “Alle apps” toont de rest in een raster.",
-      "In de rij Apps."
+      "De apps die je het meest opent komen eerst in elke categorie, en “Alle apps” toont de rest in een raster.",
+      "Op het startscherm."
     ],
     "apps-organize": [
       "Op jouw manier",
@@ -496,7 +496,7 @@
       "Scherm en stroom › Uitzetten bij geen gebruik."
     ],
     "recipes": [
-      "Kant-en-klare recepten",
+      "Kant-en-klare scènes",
       "Slapen, Soap en Wedstrijd stellen de tv in één keer in (geluid, scherm en meldingen). Eén OK past toe, nog een maakt het ongedaan.",
       "Snelpaneel."
     ],
@@ -537,7 +537,7 @@
     ],
     "forecast": [
       "Verwachting op volledig scherm",
-      "De komende 24 uur, een regengrafiek, 9 dagen, luchtkwaliteit, de zon en de maan.",
+      "Nu en tips, de komende uren met de kans op regen, 9 dagen, details, de zon en de maan.",
       "OK op het weer."
     ],
     "rain-alert": [
@@ -618,7 +618,7 @@
     "video-message": [
       "Videoberichten",
       "Een korte video van de familie verschijnt op de tv met de naam van de afzender.",
-      "Vanuit het paneel op de telefoon."
+      "Verstuurd via de familielink."
     ],
     "web-panel": [
       "Paneel op je telefoon en computer",
@@ -711,9 +711,9 @@
       "Startscherm › Tekstgrootte."
     ],
     "simple-mode": [
-      "Eenvoudige modus",
+      "Eenvoudig scherm",
       "Grote kaarten, minder dingen op het scherm en de naam van de app hardop uitgesproken. Voor wie de afstandsbediening lastig vindt.",
-      "Startscherm › Meer opties."
+      "Instellingen › Startscherm › Eenvoudig scherm."
     ],
     "read-aloud": [
       "Voorlezen",
@@ -723,7 +723,7 @@
     "contrast": [
       "Hoog contrast",
       "Tekst met een contrastverhouding van 7:1 en elk scherm leesbaar voor de schermlezer van Android.",
-      "Volgt de toegankelijkheidsinstellingen van de tv."
+      "Instellingen › Startscherm › Lezen › Hoog contrast."
     ],
     "no-ads": [
       "Helemaal geen advertenties",
@@ -748,7 +748,7 @@
     "usage": [
       "Internet per app",
       "Hoeveel internet elke app gebruikte en met wie hij praatte, 7 dagen bewaard op de tv.",
-      "Geavanceerd › Netwerk."
+      "Geavanceerd › Extra's › Gereedschap."
     ],
     "google-inside": [
       "Google blijft werken",
@@ -758,7 +758,7 @@
     "motion": [
       "Animaties die bij je tv passen",
       "Krachtige tv's animeren alles; eenvoudigere animeren alleen wat jij kiest en vertragen vanzelf als er frames wegvallen.",
-      "Instellingen › Uiterlijk."
+      "Instellingen › Scherm en stroom."
     ],
     "frame-rate": [
       "Films zonder haperingen",
@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Snelheidstest van internet",
-      "Meet je internet met één tik en toont wifisignaal, vertraging en snelheid in gewone woorden.",
+      "Meet je internetsnelheid met één tik, in gewone woorden. Wifisignaal en vertraging staan in Diagnose.",
       "Instellingen › Geavanceerd › Netwerk."
     ]
   },
@@ -780,7 +780,7 @@
     "basic_who": "Voor wie op de bank zit",
     "pro_who": "Voor wie voor de tv zorgt",
     "ultra_who": "Voor het huis en het gezin",
-    "basic_text": "Het startscherm in rijen, de speler, Luisteren, Spelen, de wekker, de schermbeveiliging en alle toegankelijkheid.",
+    "basic_text": "Het startscherm, de speler, Luisteren, Spelen, de wekker, de schermbeveiliging en alle toegankelijkheid.",
     "pro_text": "Alles uit Basic, plus de telefoon, automatiseringen, het slimme huis, berichten van ver weg, kant-en-klare kaarten voor het startscherm en volledige personalisatie.",
     "ultra_text": "Alles uit Pro, plus weer uit drie modellen, volledige filmpagina's, automatische ondertitels, meerdere huizen en samen kijken.",
     "includes": "Inbegrepen",
