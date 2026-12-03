@@ -338,7 +338,7 @@
     "card-status": [
       "Status do seu serviço",
       "A TV testa um endereço que você indicar e mostra se ele está no ar: o servidor de casa, o site da loja.",
-      "Na ilha do alto da tela. Configurações › Tela inicial."
+      "Na ilha do alto da tela. Painel › Extras."
     ],
     "card-rates": [
       "Cotação do dia",
@@ -348,7 +348,7 @@
     "card-match": [
       "Próximo jogo do seu time",
       "Quando e contra quem o seu time joga de novo, num cartão na tela inicial.",
-      "Na tela inicial. Configurações › Tela inicial."
+      "Na tela inicial, junto de TV. Painel › Extras."
     ],
     "plugin-cards": [
       "Cartões de outros apps",
@@ -423,12 +423,12 @@
     "podcast-player": [
       "Player em tela cheia",
       "Capa grande, capítulos, velocidade e um timer para dormir que pausa no fim do episódio.",
-      "Ouvir › Tocando agora › Abrir o player."
+      "Ouvir › Podcasts › OK em Continuar."
     ],
     "phone-sound": [
       "O som no seu fone",
       "O som do filme vai para o fone do celular, sincronizado, para ver de noite sem acordar ninguém.",
-      "Tecla MENU do player › Som no celular."
+      "Tecla MENU do player › Som no fone (celular)."
     ],
     "games-hub": [
       "Todos os jogos num lugar",
@@ -618,7 +618,7 @@
     "video-message": [
       "Recado em vídeo",
       "Um vídeo curto da família aparece na TV com o nome de quem mandou.",
-      "Pelo painel no celular."
+      "Enviado pelo link da família."
     ],
     "web-panel": [
       "Painel no celular e no computador",

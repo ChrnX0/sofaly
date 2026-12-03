@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Momente plăcute la televizorul tău",
-    "description": "Sofaly este ecranul principal pentru Google TV și Android TV: totul organizat pe rânduri (Vizionare, Ascultare, Joc, Aplicații), text mare și fără reclame.",
+    "description": "Sofaly este ecranul principal pentru Google TV și Android TV: o singură bară de aplicații pe categorii, text mare și fără reclame.",
     "eyebrow": "Ecran principal pentru Google TV și Android TV",
     "h1": "Momente plăcute la televizorul tău.",
     "lead": "Sofaly înlocuiește ecranul principal al televizorului cu o cruce ordonată: Vizionare, Ascultare, Joc și Aplicații, cu text mare și fără reclame. În plus, are grijă de casă, te trezește dimineața și vorbește cu telefonul tău.",
@@ -153,7 +153,7 @@
       [
         "access",
         "Și pentru bunici",
-        "Text mare, un mod simplu care rostește numele aplicației, contrast ridicat și cititor de ecran. În 27 de limbi."
+        "Text mare, un ecran simplu care rostește numele aplicației, contrast ridicat și cititor de ecran. În 27 de limbi."
       ],
       [
         "alarm",
@@ -307,13 +307,13 @@
     ],
     "now-playing": [
       "Se redă acum",
-      "O pastilă sus, cu coperta și titlul a ceea ce rulează. OK pune pauză sau reia, iar ținut apăsat deschide aplicația.",
+      "O insulă sus, cu coperta și titlul a ceea ce rulează. OK pune pauză sau reia, iar ținut apăsat deschide aplicația.",
       "Pornește-o în Ecran principal › Mai multe opțiuni."
     ],
     "themes": [
       "Teme și fundaluri",
-      "Întunecată, cu imaginea a ceea ce e în focus. Galerie, cu un tablou de la The Met în fiecare zi. Cer, cu satelit și hartă. Sau un fundal propriu, fotografie ori video. Merg și fundalurile din pluginuri, precum filmările aeriene Overflight.",
-      "Întunecată, Galerie și Cer în Basic; celelalte în Pro."
+      "Întunecat, cu imaginea a ceea ce e în focus. Galerie, cu un tablou de la The Met în fiecare zi. Cerul real, cu satelit și hartă. Sau un fundal propriu, fotografie ori video. Merg și fundalurile din pluginuri, precum filmările aeriene Overflight.",
+      "Întunecat, Galerie, Cerul real și Fundalul meu în Basic; celelalte în Pro."
     ],
     "icons": [
       "Pictograme pe placul tău",
@@ -323,40 +323,40 @@
     "card-moon": [
       "Faza lunii",
       "Luna din seara asta și cât din ea e luminată, calculate chiar pe televizor, fără internet.",
-      "În prognoză, pe screensaver și pe pictograma vremii noaptea. Setări › Aspect."
+      "În prognoză, pe screensaver și pe pictograma vremii noaptea. Setări › Ecran principal."
     ],
     "card-countdown": [
       "Numărătoare inversă",
       "Câte zile mai sunt până la data aleasă sau până la următoarea sărbătoare.",
-      "În pastila din partea de sus a ecranului. Setări › Aspect."
+      "În insula din partea de sus a ecranului. Setări › Ecran principal."
     ],
     "card-reminder": [
       "Memento pentru casă",
       "O notă care revine în zilele săptămânii pe care le alegi: ziua reciclării, medicamentul, un curs.",
-      "În pastila din partea de sus a ecranului. Setări › Aspect."
+      "În insula din partea de sus a ecranului. Setări › Ecran principal."
     ],
     "card-status": [
       "Starea serviciului tău",
       "Televizorul verifică o adresă dată de tine și arată dacă funcționează: serverul de acasă, site-ul magazinului.",
-      "În pastila din partea de sus a ecranului. Setări › Aspect."
+      "În insula din partea de sus a ecranului. Panou › Extra."
     ],
     "card-rates": [
       "Cursurile de azi",
       "Valute, bitcoin și ether la valoarea de azi, din surse oficiale deschise.",
-      "Lângă vreme, în bara de sus. Setări › Aspect."
+      "Lângă vreme, în bara de sus. Setări › Ecran principal."
     ],
     "card-match": [
       "Următorul meci al echipei tale",
       "Când și cu cine joacă echipa ta data viitoare, pe un card pe ecranul principal.",
-      "Pe ecranul principal. Setări › Aspect."
+      "Pe ecranul principal, lângă TV. Panou › Extra."
     ],
     "plugin-cards": [
       "Carduri din alte aplicații",
       "Pe lângă cardurile Sofaly, aplicațiile partenere își pun cardurile pe ecranul principal: comanda care vine, autobuzul, anunțul de la bloc.",
-      "Cardurile apar la finalul lumii Vizionare."
+      "Apar pe ecranul principal; le gestionați în Setări › Ecran principal › Pluginuri."
     ],
     "network-library": [
-      "De pe computer",
+      "Din rețea",
       "Videoclipuri, muzică și fotografii din Plex, Jellyfin, Emby, foldere de pe PC sau NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP și stickuri USB.",
       "Serverele pornite și stickurile USB apar singure; restul se pun din Adaugă."
     ],
@@ -387,8 +387,8 @@
     ],
     "auto-subtitles": [
       "Subtitrări automate",
-      "Când nu există subtitrare în limba ta, televizorul o traduce pe cea care există.",
-      "Alege-o în meniul de subtitrări al playerului."
+      "Când sunetul filmului nu este în limba ta, televizorul caută singur o subtitrare pe internet.",
+      "Automat: nu trebuie să o alegi. Setări › TV și filme."
     ],
     "movie-pages": [
       "Pagini complete de film",
@@ -423,16 +423,16 @@
     "podcast-player": [
       "Player pe tot ecranul",
       "Copertă mare, capitole, viteză și un temporizator de somn care pune pauză la finalul episodului.",
-      "Ascultare › Se redă acum › Deschide playerul."
+      "Ascultare › Podcasturi › OK pe Continuă."
     ],
     "phone-sound": [
       "Sunetul în căștile tale",
       "Sunetul filmului merge în căștile telefonului, sincronizat, ca să te uiți noaptea fără să trezești pe nimeni.",
-      "Meniul ▼ al playerului › Sunet pe telefon."
+      "Tasta MENU a playerului › Sunet în căști (telefon)."
     ],
     "games-hub": [
       "Toate jocurile tale într-un singur loc",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch și jocurile televizorului ies din rândul de aplicații și stau în Joc, grupate în Cloud, De pe PC, Retro și Pe TV.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch și jocurile televizorului ies din Aplicații și stau în Joc, grupate în În cloud, De pe PC și consolă, Retro și Jocuri pe TV.",
       "Ține apăsat OK pe un joc ca să-i schimbi grupul."
     ],
     "pc-games": [
@@ -462,8 +462,8 @@
     ],
     "apps-top": [
       "Favoritele tale în față",
-      "Aplicații arată cele 8 aplicații pe care le deschizi cel mai des, iar „Toate aplicațiile” aduce restul într-o grilă.",
-      "Pe rândul Aplicații."
+      "Aplicațiile pe care le deschizi cel mai des vin primele în fiecare categorie, iar „Toate aplicațiile” aduce restul într-o grilă.",
+      "Pe ecranul principal."
     ],
     "apps-organize": [
       "Cum vrei tu",
@@ -496,7 +496,7 @@
       "Ecran și energie › Oprire când nu e folosit."
     ],
     "recipes": [
-      "Rețete gata făcute",
+      "Scene gata făcute",
       "Somn, Telenovelă și Meci configurează televizorul dintr-odată (sunet, ecran și avize). Un OK aplică, altul anulează.",
       "Panou rapid."
     ],
@@ -537,7 +537,7 @@
     ],
     "forecast": [
       "Prognoză pe tot ecranul",
-      "Următoarele 24 de ore, un grafic al ploii, 9 zile, calitatea aerului, soarele și luna.",
+      "Acum și sfaturi, orele următoare cu șansa de ploaie, 9 zile, detalii, soarele și luna.",
       "OK pe vreme."
     ],
     "rain-alert": [
@@ -618,7 +618,7 @@
     "video-message": [
       "Mesaje video",
       "Un videoclip scurt de la familie apare pe televizor cu numele celui care l-a trimis.",
-      "Din panoul de pe telefon."
+      "Trimis prin linkul familiei."
     ],
     "web-panel": [
       "Panou pe telefon și computer",
@@ -713,7 +713,7 @@
     "simple-mode": [
       "Ecran simplu",
       "Carduri mari, mai puține lucruri pe ecran și numele aplicației rostit cu voce tare. Pentru cei cărora telecomanda li se pare grea.",
-      "Ecran principal › Mai multe opțiuni."
+      "Setări › Ecran principal › Ecran simplu."
     ],
     "read-aloud": [
       "Citire cu voce tare",
@@ -748,7 +748,7 @@
     "usage": [
       "Internet pe aplicație",
       "Cât internet a folosit fiecare aplicație și cu cine a vorbit, păstrat pe televizor 7 zile.",
-      "Avansat › Rețea."
+      "Avansat › Extra › Instrumente."
     ],
     "google-inside": [
       "Google funcționează în continuare",
@@ -758,7 +758,7 @@
     "motion": [
       "Animații pe măsura televizorului",
       "Televizoarele puternice animă totul; cele mai simple animă doar ce ai ales și încetinesc singure când scad cadrele.",
-      "Setări › Aspect."
+      "Setări › Ecran și alimentare."
     ],
     "frame-rate": [
       "Filme fără sacadări",
@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Test de viteză a internetului",
-      "Îți măsoară internetul dintr-o atingere și arată semnalul Wi-Fi, latența și viteza în cuvinte simple.",
+      "Îți măsoară viteza internetului dintr-o atingere, în cuvinte simple. Semnalul Wi-Fi și latența sunt în Diagnosticare.",
       "Setări › Avansat › Rețea."
     ]
   },
@@ -780,7 +780,7 @@
     "basic_who": "Pentru cine stă pe canapea",
     "pro_who": "Pentru cine are grijă de televizor",
     "ultra_who": "Pentru casă și familie",
-    "basic_text": "Ecranul principal pe rânduri, playerul, Ascultare, Joc, ceasul deșteptător, screensaverul și toată accesibilitatea.",
+    "basic_text": "Ecranul principal, playerul, Ascultare, Joc, ceasul deșteptător, screensaverul și toată accesibilitatea.",
     "pro_text": "Tot ce e în Basic, plus telefonul, automatizările, casa conectată, mesajele de departe, cardurile gata făcute pentru ecranul principal și personalizarea completă.",
     "ultra_text": "Tot ce e în Pro, plus vremea din trei modele, pagini complete de film, subtitrări automate, mai multe case și vizionarea împreună.",
     "includes": "Include",

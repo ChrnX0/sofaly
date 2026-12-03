@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Waktu hangat di TV Anda",
-    "description": "Sofaly adalah layar utama untuk Google TV dan Android TV: semuanya tertata dalam baris (Tonton, Dengar, Main, Aplikasi), huruf besar, dan tanpa iklan.",
+    "description": "Sofaly adalah layar utama untuk Google TV dan Android TV: satu bilah aplikasi per kategori, huruf besar, dan tanpa iklan.",
     "eyebrow": "Layar utama untuk Google TV dan Android TV",
     "h1": "Waktu hangat di TV Anda.",
     "lead": "Sofaly mengganti layar utama TV Anda dengan salib yang rapi: Tonton, Dengar, Main, dan Aplikasi, dengan huruf besar dan tanpa iklan. Ia juga menjaga rumah, membangunkan Anda, dan berbicara dengan ponsel Anda.",
@@ -153,7 +153,7 @@
       [
         "access",
         "Kakek-nenek juga bisa",
-        "Huruf besar, mode sederhana yang menyebut nama aplikasi, kontras tinggi, dan pembaca layar. Dalam 27 bahasa."
+        "Huruf besar, layar mudah yang menyebut nama aplikasi, kontras tinggi, dan pembaca layar. Dalam 27 bahasa."
       ],
       [
         "alarm",
@@ -307,13 +307,13 @@
     ],
     "now-playing": [
       "Sedang diputar",
-      "Pil di atas dengan sampul dan judul yang sedang diputar. OK menjeda atau melanjutkan, menahan OK membuka aplikasinya.",
+      "Pulau di atas dengan sampul dan judul yang sedang diputar. OK menjeda atau melanjutkan, menahan OK membuka aplikasinya.",
       "Aktifkan di Layar utama › Opsi lainnya."
     ],
     "themes": [
       "Tema dan latar",
-      "Gelap, dengan gambar dari yang sedang disorot. Galeri, dengan lukisan dari The Met setiap hari. Langit, dengan satelit dan peta. Atau latar Anda sendiri, foto atau video. Latar dari plugin juga bisa, seperti rekaman udara dari Overflight.",
-      "Gelap, Galeri, dan Langit di Basic; lainnya di Pro."
+      "Gelap, dengan gambar dari yang sedang disorot. Galeri, dengan lukisan dari The Met setiap hari. Langit asli, dengan satelit dan peta. Atau latar Anda sendiri, foto atau video. Latar dari plugin juga bisa, seperti rekaman udara dari Overflight.",
+      "Gelap, Galeri, Langit asli, dan Latar saya di Basic; lainnya di Pro."
     ],
     "icons": [
       "Ikon yang Anda suka",
@@ -323,40 +323,40 @@
     "card-moon": [
       "Fase bulan",
       "Bulan malam ini dan seberapa terang bagiannya, dihitung di TV sendiri, tanpa internet.",
-      "Di prakiraan, screensaver, dan ikon cuaca saat malam. Setelan › Tampilan."
+      "Di prakiraan, screensaver, dan ikon cuaca saat malam. Setelan › Layar utama."
     ],
     "card-countdown": [
       "Hitung mundur",
       "Berapa hari lagi menuju tanggal yang Anda pilih, atau hari libur berikutnya.",
-      "Di pil bagian atas layar. Setelan › Tampilan."
+      "Di pulau di bagian atas layar. Setelan › Layar utama."
     ],
     "card-reminder": [
       "Pengingat rumah",
       "Catatan yang muncul lagi di hari yang Anda pilih: hari sampah daur ulang, obat, les.",
-      "Di pil bagian atas layar. Setelan › Tampilan."
+      "Di pulau di bagian atas layar. Setelan › Layar utama."
     ],
     "card-status": [
       "Status layanan Anda",
       "TV menguji alamat yang Anda berikan dan menunjukkan apakah sedang aktif: server rumah, situs toko.",
-      "Di pil bagian atas layar. Setelan › Tampilan."
+      "Di pulau di bagian atas layar. Panel › Extras."
     ],
     "card-rates": [
       "Kurs hari ini",
       "Mata uang, bitcoin, dan ether dengan nilai hari ini, dari sumber resmi terbuka.",
-      "Di samping cuaca, di bilah atas. Setelan › Tampilan."
+      "Di samping cuaca, di bilah atas. Setelan › Layar utama."
     ],
     "card-match": [
       "Laga berikutnya tim Anda",
       "Kapan dan melawan siapa tim Anda bertanding lagi, di kartu layar utama.",
-      "Di layar utama. Setelan › Tampilan."
+      "Di layar utama, di samping TV. Panel › Extras."
     ],
     "plugin-cards": [
       "Kartu dari aplikasi lain",
       "Selain kartu Sofaly, aplikasi mitra menaruh kartu mereka di layar utama: pesanan, bus, pengumuman gedung.",
-      "Kartu muncul di akhir Tonton."
+      "Muncul di layar utama; kelola di Setelan › Layar utama › Plugin."
     ],
     "network-library": [
-      "Dari komputer",
+      "Dari jaringan",
       "Video, musik, dan foto dari Plex, Jellyfin, Emby, folder PC atau NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP, dan flashdisk.",
       "Server yang menyala dan flashdisk muncul sendiri; sisanya lewat Tambah."
     ],
@@ -387,8 +387,8 @@
     ],
     "auto-subtitles": [
       "Subtitel otomatis",
-      "Jika tidak ada subtitel dalam bahasa Anda, TV menerjemahkan subtitel yang ada.",
-      "Pilih di menu subtitel pemutar."
+      "Saat audio film tidak dalam bahasa Anda, TV mencari subtitel di internet sendiri.",
+      "Otomatis: tidak perlu dipilih. Setelan › TV dan film."
     ],
     "movie-pages": [
       "Halaman film lengkap",
@@ -423,16 +423,16 @@
     "podcast-player": [
       "Pemutar layar penuh",
       "Sampul besar, bab, kecepatan, dan timer tidur yang berhenti di akhir episode.",
-      "Dengar › Sedang diputar › Buka pemutar."
+      "Dengar › Podcast › OK pada Lanjutkan."
     ],
     "phone-sound": [
       "Suara di earphone Anda",
       "Suara film masuk ke earphone ponsel Anda, tersinkron, untuk menonton malam hari tanpa membangunkan siapa pun.",
-      "Menu ▼ pemutar › Suara di ponsel."
+      "Tombol MENU pemutar › Suara di headset (ponsel)."
     ],
     "games-hub": [
       "Semua game di satu tempat",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch, dan game TV keluar dari baris aplikasi dan tinggal di Main, dikelompokkan ke Cloud, Dari PC, Retro, dan Di TV.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch, dan game TV keluar dari Aplikasi dan tinggal di Main, dikelompokkan ke Di cloud, Dari PC dan konsol, Retro, dan Game di TV.",
       "Tahan OK pada game untuk mengganti kelompoknya."
     ],
     "pc-games": [
@@ -462,8 +462,8 @@
     ],
     "apps-top": [
       "Favorit di depan",
-      "Aplikasi menampilkan 8 aplikasi yang paling sering Anda buka, dan “Semua aplikasi” membawa sisanya dalam kisi.",
-      "Di baris Aplikasi."
+      "Aplikasi yang paling sering Anda buka tampil lebih dulu di tiap kategori, dan “Semua aplikasi” membawa sisanya dalam kisi.",
+      "Di layar utama."
     ],
     "apps-organize": [
       "Sesuka Anda",
@@ -496,7 +496,7 @@
       "Layar dan daya › Matikan saat diam."
     ],
     "recipes": [
-      "Resep siap pakai",
+      "Adegan siap pakai",
       "Tidur, Sinetron, dan Pertandingan mengatur TV sekaligus (suara, layar, dan notifikasi). Satu OK menerapkan, satu lagi membatalkan.",
       "Panel cepat."
     ],
@@ -537,7 +537,7 @@
     ],
     "forecast": [
       "Prakiraan layar penuh",
-      "24 jam ke depan, grafik hujan, 9 hari, kualitas udara, matahari, dan bulan.",
+      "Sekarang dan tips, beberapa jam ke depan dengan peluang hujan, 9 hari, detail, matahari, dan bulan.",
       "OK pada cuaca."
     ],
     "rain-alert": [
@@ -618,7 +618,7 @@
     "video-message": [
       "Pesan video",
       "Video singkat dari keluarga muncul di TV dengan nama pengirimnya.",
-      "Dari panel di ponsel."
+      "Dikirim lewat tautan keluarga."
     ],
     "web-panel": [
       "Panel di ponsel dan komputer",
@@ -711,9 +711,9 @@
       "Layar utama › Ukuran teks."
     ],
     "simple-mode": [
-      "Mode sederhana",
+      "Layar mudah",
       "Kartu besar, lebih sedikit hal di layar, dan nama aplikasi diucapkan. Untuk yang merasa remote itu sulit.",
-      "Layar utama › Opsi lainnya."
+      "Setelan › Layar utama › Layar mudah."
     ],
     "read-aloud": [
       "Bacakan",
@@ -748,7 +748,7 @@
     "usage": [
       "Internet per aplikasi",
       "Berapa banyak internet yang dipakai setiap aplikasi dan dengan siapa ia berbicara, disimpan di TV selama 7 hari.",
-      "Lanjutan › Jaringan."
+      "Lanjutan › Ekstra › Alat."
     ],
     "google-inside": [
       "Google tetap jalan",
@@ -758,7 +758,7 @@
     "motion": [
       "Animasi sesuai TV-mu",
       "TV yang kuat menganimasikan semuanya; yang lebih sederhana hanya yang kamu pilih, dan mengurangi sendiri saat frame turun.",
-      "Setelan › Tampilan."
+      "Setelan › Layar dan daya."
     ],
     "frame-rate": [
       "Film tanpa patah-patah",
@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Tes kecepatan",
-      "Mengukur internet dengan satu ketukan dan menampilkan sinyal Wi-Fi, latensi, serta kecepatan dengan kata-kata sederhana.",
+      "Mengukur kecepatan internet Anda dengan satu ketukan, dengan kata-kata sederhana. Sinyal Wi-Fi dan latensi ada di Diagnostik.",
       "Setelan › Lanjutan › Jaringan."
     ]
   },
@@ -780,7 +780,7 @@
     "basic_who": "Untuk yang duduk di sofa",
     "pro_who": "Untuk yang mengurus TV",
     "ultra_who": "Untuk rumah dan keluarga",
-    "basic_text": "Layar utama berbaris, pemutar, Dengar, Main, alarm, screensaver, dan semua aksesibilitas.",
+    "basic_text": "Layar utama, pemutar, Dengar, Main, alarm, screensaver, dan semua aksesibilitas.",
     "pro_text": "Semua di Basic, plus ponsel, otomatisasi, rumah pintar, pesan dari jauh, kartu siap pakai di layar utama, dan personalisasi penuh.",
     "ultra_text": "Semua di Pro, plus cuaca dari tiga model, halaman film lengkap, subtitel otomatis, beberapa rumah, dan nonton bareng.",
     "includes": "Termasuk",

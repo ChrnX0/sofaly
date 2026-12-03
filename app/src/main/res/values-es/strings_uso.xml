@@ -11,7 +11,7 @@
     <string name="uso_completo_det">Todo: control desde el móvil, aparatos de casa, unidad de red y opciones avanzadas.</string>
     <string name="uso_cuidar_longe">Cuidar a distancia</string>
     <string name="uso_cuidar_longe_det">Apagado hasta que quien vive ahí lo acepte en la TV.</string>
-    <string name="uso_cartoes">Tarjetas grandes en la pantalla de inicio</string>
-    <string name="uso_cartoes_det">Pocas apps grandes, nombre leído en voz alta y botón \"Pedir ayuda\". Para apagarlo, pide el PIN.</string>
+    <string name="uso_cartoes">Tarjetas grandes en lugar de la pantalla de inicio</string>
+    <string name="uso_cartoes_det">Pocas apps grandes, nombres leídos en voz alta y un botón \"Pedir ayuda\" (cuando hay un teléfono de la familia configurado). Para apagarlo, pide el PIN.</string>
     <string name="uso_trocar_det">Ahora: %1$s.</string>
 </resources>

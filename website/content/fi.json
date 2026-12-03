@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Kodikasta aikaa television ääressä",
-    "description": "Sofaly on aloitusnäyttö Google TV:lle ja Android TV:lle: kaikki järjestettynä riveihin (Katso, Kuuntele, Pelaa, Sovellukset), isolla tekstillä ja ilman mainoksia.",
+    "description": "Sofaly on aloitusnäyttö Google TV:lle ja Android TV:lle: yksi sovelluspalkki luokittain, iso teksti ja ei mainoksia.",
     "eyebrow": "Aloitusnäyttö Google TV:lle ja Android TV:lle",
     "h1": "Kodikasta aikaa television ääressä.",
     "lead": "Sofaly korvaa TV:si aloitusnäytön siistillä ristillä: Katso, Kuuntele, Pelaa ja Sovellukset, isolla tekstillä ja ilman mainoksia. Se myös pitää huolta kodista, herättää sinut ja puhuu puhelimesi kanssa.",
@@ -153,7 +153,7 @@
       [
         "saavutettavuus",
         "Isovanhemmillekin",
-        "Iso teksti, yksinkertainen tila, joka sanoo sovelluksen nimen, korkea kontrasti ja näytönlukija. 27 kielellä."
+        "Iso teksti, helppo näyttö, joka sanoo sovelluksen nimen, korkea kontrasti ja näytönlukija. 27 kielellä."
       ],
       [
         "herätys",
@@ -307,13 +307,13 @@
     ],
     "now-playing": [
       "Nyt soi",
-      "Pilleri ylhäällä soivan sisällön kannella ja nimellä. OK keskeyttää tai jatkaa, OK:n pitäminen avaa sovelluksen.",
+      "Saari ylhäällä soivan sisällön kannella ja nimellä. OK keskeyttää tai jatkaa, OK:n pitäminen avaa sovelluksen.",
       "Kytke päälle kohdassa Aloitusnäyttö › Lisää vaihtoehtoja."
     ],
     "themes": [
       "Teemat ja taustat",
-      "Tumma, kohdistetun sisällön kuvalla. Galleria, joka päivä uudella The Metin maalauksella. Taivas, satelliittikuvalla ja kartalla. Tai oma tausta, kuva tai video. Laajennustaustat toimivat myös, kuten Overflightin ilmakuvat.",
-      "Tumma, Galleria ja Taivas Basicissa; muut Prossa."
+      "Tumma, kohdistetun sisällön kuvalla. Galleria, joka päivä uudella The Metin maalauksella. Oikea taivas, satelliittikuvalla ja kartalla. Tai oma tausta, kuva tai video. Laajennustaustat toimivat myös, kuten Overflightin ilmakuvat.",
+      "Tumma, Galleria, Oikea taivas ja Oma taustani Basicissa; muut Prossa."
     ],
     "icons": [
       "Kuvakkeet, joista pidät",
@@ -323,40 +323,40 @@
     "card-moon": [
       "Kuun vaihe",
       "Tämän illan kuu ja kuinka suuri osa siitä on valaistu, laskettuna TV:ssä itsessään, ilman internetiä.",
-      "Ennusteessa, näytönsäästäjässä ja sääkuvakkeessa yöllä. Asetukset › Ulkoasu."
+      "Ennusteessa, näytönsäästäjässä ja sääkuvakkeessa yöllä. Asetukset › Aloitusnäyttö."
     ],
     "card-countdown": [
       "Lähtölaskenta",
       "Kuinka monta päivää on jäljellä valitsemaasi päivään tai seuraavaan pyhään.",
-      "Pillerissä näytön yläosassa. Asetukset › Ulkoasu."
+      "Saaressa näytön yläosassa. Asetukset › Aloitusnäyttö."
     ],
     "card-reminder": [
       "Kodin muistutus",
       "Muistiinpano, joka palaa valitsemina viikonpäivinä: kierrätyspäivä, lääke, harrastus.",
-      "Pillerissä näytön yläosassa. Asetukset › Ulkoasu."
+      "Saaressa näytön yläosassa. Asetukset › Aloitusnäyttö."
     ],
     "card-status": [
       "Palvelusi tila",
       "TV tarkistaa antamasi osoitteen ja näyttää, onko se toiminnassa: kotipalvelin, kaupan verkkosivu.",
-      "Pillerissä näytön yläosassa. Asetukset › Ulkoasu."
+      "Saaressa näytön yläosassa. Paneeli › Extras."
     ],
     "card-rates": [
       "Päivän kurssit",
       "Valuutat, bitcoin ja ether päivän arvoon, avoimista virallisista lähteistä.",
-      "Sään vieressä yläpalkissa. Asetukset › Ulkoasu."
+      "Sään vieressä yläpalkissa. Asetukset › Aloitusnäyttö."
     ],
     "card-match": [
       "Joukkueesi seuraava ottelu",
       "Milloin ja ketä vastaan joukkueesi pelaa seuraavaksi, kortilla aloitusnäytöllä.",
-      "Aloitusnäytöllä. Asetukset › Ulkoasu."
+      "Aloitusnäytöllä TV:n vieressä. Paneeli › Extras."
     ],
     "plugin-cards": [
       "Kortit muista sovelluksista",
       "Sofalyn omien korttien lisäksi kumppanisovellukset tuovat omansa aloitusnäytölle: tilauksen toimitus, bussi, taloyhtiön tiedote.",
-      "Kortit näkyvät Katso-maailman lopussa."
+      "Ne näkyvät aloitusnäytöllä; hallitse niitä kohdassa Asetukset › Aloitusnäyttö › Laajennukset."
     ],
     "network-library": [
-      "Tietokoneelta",
+      "Verkosta",
       "Videot, musiikki ja kuvat Plexistä, Jellyfinistä, Embystä, PC:n tai NAS:n kansioista (SMB, WebDAV, FTP, SFTP, NFS), OneDrivesta, Dropboxista, Boxista, Google Drivesta, UPnP:stä ja USB-asemilta.",
       "Päällä olevat palvelimet ja USB-asemat näkyvät itsestään; muut lisätään kohdassa Lisää."
     ],
@@ -387,8 +387,8 @@
     ],
     "auto-subtitles": [
       "Automaattiset tekstitykset",
-      "Kun omalla kielelläsi ei ole tekstitystä, TV kääntää olemassa olevan.",
-      "Valitse se soittimen tekstitysvalikosta."
+      "Kun elokuvan ääni ei ole omalla kielelläsi, TV etsii tekstityksen netistä itse.",
+      "Automaattinen: sitä ei tarvitse valita. Asetukset › TV ja elokuvat."
     ],
     "movie-pages": [
       "Täydet elokuvasivut",
@@ -423,16 +423,16 @@
     "podcast-player": [
       "Koko näytön soitin",
       "Iso kansi, kappaleet, nopeus ja uniajastin, joka pysäyttää jakson lopussa.",
-      "Kuuntele › Nyt soi › Avaa soitin."
+      "Kuuntele › Podcastit › OK kohdassa Jatka."
     ],
     "phone-sound": [
       "Ääni kuulokkeisiisi",
       "Elokuvan ääni menee puhelimesi kuulokkeisiin synkronoituna, jotta voit katsoa yöllä herättämättä ketään.",
-      "Soittimen ▼-valikko › Ääni puhelimessa."
+      "Soittimen MENU-näppäin › Ääni kuulokkeisiin (puhelin)."
     ],
     "games-hub": [
       "Kaikki pelisi yhdessä paikassa",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch ja TV:n pelit lähtevät sovellusriviltä ja asuvat Pelaa-maailmassa ryhmiteltyinä: Pilvi, PC:ltä, Retro ja TV:ssä.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch ja TV:n pelit lähtevät Sovellukset-luokasta ja asuvat Pelaa-luokassa ryhmiteltyinä: Pilvessä, PC:ltä ja konsolilta, Retro ja Pelit TV:ssä.",
       "Pidä OK painettuna pelin kohdalla vaihtaaksesi sen ryhmää."
     ],
     "pc-games": [
@@ -462,8 +462,8 @@
     ],
     "apps-top": [
       "Suosikkisi edessä",
-      "Sovellukset näyttää 8 eniten avaamaasi sovellusta, ja “Kaikki sovellukset” tuo loput ruudukkona.",
-      "Sovellukset-rivillä."
+      "Eniten avaamasi sovellukset tulevat ensin kussakin luokassa, ja ”Kaikki sovellukset” tuo loput ruudukkona.",
+      "Aloitusnäytöllä."
     ],
     "apps-organize": [
       "Sinun tapasi",
@@ -496,7 +496,7 @@
       "Näyttö ja virta › Sammuta käyttämättömänä."
     ],
     "recipes": [
-      "Valmiit reseptit",
+      "Valmiit tilanteet",
       "Uni, Saippuasarja ja Ottelu säätävät TV:n kerralla (ääni, näyttö ja ilmoitukset). Yksi OK ottaa käyttöön, toinen peruu.",
       "Pikapaneeli."
     ],
@@ -537,7 +537,7 @@
     ],
     "forecast": [
       "Koko näytön ennuste",
-      "Seuraavat 24 tuntia, sadekaavio, 9 päivää, ilmanlaatu, aurinko ja kuu.",
+      "Nyt ja vinkit, seuraavat tunnit sateen todennäköisyyksineen, 9 päivää, yksityiskohdat, aurinko ja kuu.",
       "OK sään kohdalla."
     ],
     "rain-alert": [
@@ -618,7 +618,7 @@
     "video-message": [
       "Videoviestit",
       "Lyhyt video perheeltä näkyy TV:ssä lähettäjän nimellä.",
-      "Puhelimen paneelista."
+      "Lähetetty perhelinkin kautta."
     ],
     "web-panel": [
       "Paneeli puhelimessa ja tietokoneella",
@@ -711,9 +711,9 @@
       "Aloitusnäyttö › Tekstin koko."
     ],
     "simple-mode": [
-      "Yksinkertainen tila",
+      "Helppo näyttö",
       "Isot kortit, vähemmän asioita näytöllä ja sovelluksen nimi ääneen luettuna. Niille, joille kaukosäädin on hankala.",
-      "Aloitusnäyttö › Lisää vaihtoehtoja."
+      "Asetukset › Aloitusnäyttö › Helppo näyttö."
     ],
     "read-aloud": [
       "Lue ääneen",
@@ -748,7 +748,7 @@
     "usage": [
       "Internet sovelluksittain",
       "Kuinka paljon internetiä kukin sovellus käytti ja kenen kanssa se puhui, säilytettynä TV:ssä 7 päivää.",
-      "Lisäasetukset › Verkko."
+      "Lisäasetukset › Extras › Työkalut."
     ],
     "google-inside": [
       "Google toimii edelleen",
@@ -758,7 +758,7 @@
     "motion": [
       "TV:llesi sopivat animaatiot",
       "Tehokkaat TV:t animoivat kaiken; yksinkertaisemmat animoivat vain valitsemasi ja hidastavat itse, kun kuvia putoaa.",
-      "Asetukset › Ulkoasu."
+      "Asetukset › Näyttö ja virta."
     ],
     "frame-rate": [
       "Elokuvat ilman nykimistä",
@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Internetin nopeustesti",
-      "Mittaa internetisi yhdellä napautuksella ja näyttää Wi-Fi-signaalin, viiveen ja nopeuden selkokielellä.",
+      "Mittaa internetisi nopeuden yhdellä napautuksella, selkokielellä. Wi-Fi-signaali ja viive ovat Diagnostiikassa.",
       "Asetukset › Lisäasetukset › Verkko."
     ]
   },
@@ -780,7 +780,7 @@
     "basic_who": "Sille, joka on sohvalla",
     "pro_who": "Sille, joka pitää huolta TV:stä",
     "ultra_who": "Kodille ja perheelle",
-    "basic_text": "Riveihin järjestetty aloitusnäyttö, soitin, Kuuntele, Pelaa, herätyskello, näytönsäästäjä ja kaikki saavutettavuus.",
+    "basic_text": "Aloitusnäyttö, soitin, Kuuntele, Pelaa, herätyskello, näytönsäästäjä ja kaikki saavutettavuus.",
     "pro_text": "Kaikki Basicista sekä puhelin, automaatiot, älykoti, viestit kaukaa, valmiit aloitusnäytön kortit ja täysi personointi.",
     "ultra_text": "Kaikki Prosta sekä sää kolmesta mallista, täydet elokuvasivut, automaattiset tekstitykset, useita koteja ja yhdessä katsominen.",
     "includes": "Sisältää",
