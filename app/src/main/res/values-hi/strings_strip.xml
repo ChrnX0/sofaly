@@ -7,7 +7,7 @@
     <string name="strip_desc_apps">जो कुछ इंस्टॉल है</string>
     <string name="strip_desc_tools">अलार्म, मौसम और सेटिंग</string>
     <string name="strip_apps_count">%1$d ऐप</string>
-    <string name="st_desc">दुनिया का विवरण</string>
+    <string name="st_desc">श्रेणी का विवरण</string>
     <string name="st_desc_fixa">तय वाक्य</string>
     <string name="st_desc_viva">अभी क्या चल रहा है</string>
     <string name="st_formato">कार्ड का आकार</string>
@@ -38,7 +38,7 @@
     <string name="st_grade2">2 पंक्तियों का ग्रिड</string>
     <string name="st_redondo">गोल</string>
     <string name="st_so_escolhido">सिर्फ़ चुना हुआ</string>
-    <string name="wo_cards">इस दुनिया में कार्ड का आकार</string>
+    <string name="wo_cards">इस श्रेणी में कार्ड का आकार</string>
     <string name="wo_cards_geral">बारीक समायोजन जैसा (%1$s)</string>
     <string name="st_telas">स्क्रीन की शैली</string>
     <string name="st_telas_gaveta">दराज़</string>
@@ -54,7 +54,7 @@
     <string name="st_personalidade">कार्ड आइकन</string>
     <string name="st_pers_cor">अपना रंग</string>
     <string name="st_pers_brilho">रंग की चमक</string>
-    <string name="st_anim_mundo">दुनिया का एनिमेशन</string>
+    <string name="st_anim_mundo">श्रेणी आइकन की हलचल</string>
     <string name="st_anim_cena">छोटा दृश्य</string>
     <string name="st_anim_luz">रोशनी की लकीर</string>
     <string name="st_anim_pulo">उछाल और चमक</string>

@@ -7,7 +7,7 @@
     <string name="strip_desc_apps">Всё установленное</string>
     <string name="strip_desc_tools">Будильник, погода и настройки</string>
     <string name="strip_apps_count">Приложений: %1$d</string>
-    <string name="st_desc">Описание мира</string>
+    <string name="st_desc">Описание категории</string>
     <string name="st_desc_fixa">Постоянная фраза</string>
     <string name="st_desc_viva">Что сейчас идёт</string>
     <string name="st_formato">Форма карточек</string>
@@ -38,7 +38,7 @@
     <string name="st_grade2">Сетка в 2 ряда</string>
     <string name="st_redondo">Круглые</string>
     <string name="st_so_escolhido">Только выбранный</string>
-    <string name="wo_cards">Форма карточек в этом мире</string>
+    <string name="wo_cards">Форма карточек в этой категории</string>
     <string name="wo_cards_geral">Как в Тонкой настройке (%1$s)</string>
     <string name="st_telas">Стиль экранов</string>
     <string name="st_telas_gaveta">Шторка</string>
@@ -54,7 +54,7 @@
     <string name="st_personalidade">Значки карточек</string>
     <string name="st_pers_cor">Свой цвет</string>
     <string name="st_pers_brilho">Свечение цвета</string>
-    <string name="st_anim_mundo">Анимация мира</string>
+    <string name="st_anim_mundo">Анимация категории</string>
     <string name="st_anim_cena">Маленькая сцена</string>
     <string name="st_anim_luz">Световой след</string>
     <string name="st_anim_pulo">Прыжок и свечение</string>

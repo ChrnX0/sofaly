@@ -7,7 +7,7 @@
     <string name="strip_desc_apps">インストール済みのすべて</string>
     <string name="strip_desc_tools">アラーム、天気、設定</string>
     <string name="strip_apps_count">%1$d 個のアプリ</string>
-    <string name="st_desc">ワールドの説明</string>
+    <string name="st_desc">カテゴリの説明</string>
     <string name="st_desc_fixa">固定の文</string>
     <string name="st_desc_viva">いま見られるもの</string>
     <string name="st_formato">カードの形</string>
@@ -38,7 +38,7 @@
     <string name="st_grade2">2行グリッド</string>
     <string name="st_redondo">丸形</string>
     <string name="st_so_escolhido">選択中のみ</string>
-    <string name="wo_cards">このワールドのカードの形</string>
+    <string name="wo_cards">このカテゴリのカードの形</string>
     <string name="wo_cards_geral">微調整と同じ（%1$s）</string>
     <string name="st_telas">画面のスタイル</string>
     <string name="st_telas_gaveta">引き出し</string>
@@ -54,7 +54,7 @@
     <string name="st_personalidade">カードのアイコン</string>
     <string name="st_pers_cor">固有の色</string>
     <string name="st_pers_brilho">色の輝き</string>
-    <string name="st_anim_mundo">ワールドのアニメーション</string>
+    <string name="st_anim_mundo">カテゴリのアイコンの動き</string>
     <string name="st_anim_cena">小さなシーン</string>
     <string name="st_anim_luz">光のライン</string>
     <string name="st_anim_pulo">はずみと光</string>

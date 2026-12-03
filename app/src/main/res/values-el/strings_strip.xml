@@ -7,7 +7,7 @@
     <string name="strip_desc_apps">Όλα τα εγκατεστημένα</string>
     <string name="strip_desc_tools">Ξυπνητήρι, καιρός και ρυθμίσεις</string>
     <string name="strip_apps_count">%1$d εφαρμογές</string>
-    <string name="st_desc">Περιγραφή κόσμου</string>
+    <string name="st_desc">Περιγραφή κατηγορίας</string>
     <string name="st_desc_fixa">Σταθερή φράση</string>
     <string name="st_desc_viva">Τι παίζει τώρα</string>
     <string name="st_formato">Σχήμα καρτών</string>
@@ -45,7 +45,7 @@
     <string name="st_grade2">Πλέγμα 2 σειρών</string>
     <string name="st_redondo">Στρογγυλό</string>
     <string name="st_so_escolhido">Μόνο το επιλεγμένο</string>
-    <string name="wo_cards">Σχήμα καρτών σε αυτόν τον κόσμο</string>
+    <string name="wo_cards">Σχήμα καρτών σε αυτή την κατηγορία</string>
     <string name="wo_cards_geral">Όπως στη Λεπτή ρύθμιση (%1$s)</string>
     <string name="st_proprios">Κάρτες συντόμευσης</string>
     <string name="st_proprios_branco">Λευκό</string>
@@ -54,7 +54,7 @@
     <string name="st_personalidade">Εικονίδια καρτών</string>
     <string name="st_pers_cor">Δικό του χρώμα</string>
     <string name="st_pers_brilho">Λάμψη χρώματος</string>
-    <string name="st_anim_mundo">Κίνηση κόσμου</string>
+    <string name="st_anim_mundo">Κίνηση εικονιδίου κατηγορίας</string>
     <string name="st_anim_cena">Μικρή σκηνή</string>
     <string name="st_anim_luz">Ίχνος φωτός</string>
     <string name="st_anim_pulo">Αναπήδηση και λάμψη</string>

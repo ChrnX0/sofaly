@@ -7,7 +7,7 @@
     <string name="strip_desc_apps">Wszystko zainstalowane</string>
     <string name="strip_desc_tools">Budzik, pogoda i ustawienia</string>
     <string name="strip_apps_count">Aplikacje: %1$d</string>
-    <string name="st_desc">Opis świata</string>
+    <string name="st_desc">Opis kategorii</string>
     <string name="st_desc_fixa">Stałe zdanie</string>
     <string name="st_desc_viva">Co jest teraz</string>
     <string name="st_formato">Kształt kart</string>
@@ -38,7 +38,7 @@
     <string name="st_grade2">Siatka 2 rzędów</string>
     <string name="st_redondo">Okrągłe</string>
     <string name="st_so_escolhido">Tylko wybrany</string>
-    <string name="wo_cards">Kształt kart w tym świecie</string>
+    <string name="wo_cards">Kształt kart w tej kategorii</string>
     <string name="wo_cards_geral">Jak w Dostrajaniu (%1$s)</string>
     <string name="st_telas">Styl ekranów</string>
     <string name="st_telas_gaveta">Szuflada</string>
@@ -54,7 +54,7 @@
     <string name="st_personalidade">Ikony kart</string>
     <string name="st_pers_cor">Własny kolor</string>
     <string name="st_pers_brilho">Poświata koloru</string>
-    <string name="st_anim_mundo">Animacja świata</string>
+    <string name="st_anim_mundo">Animacja kategorii</string>
     <string name="st_anim_cena">Mała scena</string>
     <string name="st_anim_luz">Smuga światła</string>
     <string name="st_anim_pulo">Podskok i blask</string>

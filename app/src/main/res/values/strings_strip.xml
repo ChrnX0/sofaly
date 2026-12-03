@@ -7,7 +7,7 @@
     <string name="strip_desc_apps">Everything installed</string>
     <string name="strip_desc_tools">Alarm, weather and settings</string>
     <string name="strip_apps_count">%1$d apps</string>
-    <string name="st_desc">World description</string>
+    <string name="st_desc">Category description</string>
     <string name="st_desc_fixa">Fixed phrase</string>
     <string name="st_desc_viva">What\'s on now</string>
     <string name="st_formato">Card shape</string>
@@ -38,7 +38,7 @@
     <string name="st_grade2">2-row grid</string>
     <string name="st_redondo">Round</string>
     <string name="st_so_escolhido">Focused only</string>
-    <string name="wo_cards">Card shape in this world</string>
+    <string name="wo_cards">Card shape in this category</string>
     <string name="wo_cards_geral">Same as Fine-tune (%1$s)</string>
     <string name="st_telas">Other screens</string>
     <string name="st_telas_gaveta">Drawer</string>
@@ -54,7 +54,7 @@
     <string name="st_personalidade">Card icons</string>
     <string name="st_pers_cor">Own colour</string>
     <string name="st_pers_brilho">Colour glow</string>
-    <string name="st_anim_mundo">World icon motion</string>
+    <string name="st_anim_mundo">Category icon motion</string>
     <string name="st_anim_cena">Little scene</string>
     <string name="st_anim_luz">Trail of light</string>
     <string name="st_anim_pulo">Bounce and glow</string>
