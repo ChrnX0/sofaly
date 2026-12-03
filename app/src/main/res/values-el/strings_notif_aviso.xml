@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de ligar o ouvinte de notificações (Play): NotificacaoAvisoActivity. -->
+<resources>
+    <string name="notif_aviso_titulo">Να επιτρέψετε στο Sofaly να διαβάζει ειδοποιήσεις;</string>
+    <string name="notif_aviso_texto">Το Sofaly μπορεί να διαβάζει τις ειδοποιήσεις των εφαρμογών σας (εφαρμογή, τίτλο και κείμενο) για να τις δείχνει στην προστασία οθόνης και στο γρήγορο πάνελ, και να βλέπει τι παίζουν άλλες εφαρμογές (τίτλο και καλλιτέχνη) στο «Παίζει τώρα». Μένουν μόνο στη μνήμη της τηλεόρασης: το Sofaly δεν τις αποθηκεύει ούτε τις στέλνει πουθενά. Μπορείτε να το απενεργοποιήσετε οποτεδήποτε στην Πρόσβαση σε ειδοποιήσεις, στις ρυθμίσεις του Android.</string>
+    <string name="notif_aviso_sim">Συμφωνώ</string>
+    <string name="notif_aviso_nao">Όχι τώρα</string>
+</resources>

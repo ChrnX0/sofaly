@@ -74,15 +74,6 @@ object PlayPolicy {
          * quer o Device Owner usa o PC (`dpm set-device-owner`, docs/device-owner.md). Fora da Play nada muda.
          */
         DEVICE_OWNER_TRICK,
-        /**
-         * Ouvinte de notificações (03/12/2026, Paulo pelo coordenador: fora do teste fechado, volta depois com aviso
-         * próprio): ele é ligado pelo shell (`cmd notification allow_listener`), sem a tela de consentimento do Android, e lê
-         * as notificações de todos os apps para o descanso e o painel rápido. Sem ele somem o "Tocando agora" dos outros apps
-         * e as notificações no descanso; o som do nosso player e a nossa sessão de mídia continuam.
-         */
-        NOTIFICATION_LISTENER,
-        /** Farejador de vídeo do navegador (03/12/2026, mesma decisão): achar o endereço de vídeo da página e tocar no nosso player. */
-        PAGE_VIDEO_SNIFFER,
     }
 
     /** O poder existe nesta versão? Fora da Play, todos. */

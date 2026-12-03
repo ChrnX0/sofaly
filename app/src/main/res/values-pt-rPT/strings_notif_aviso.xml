@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de ligar o ouvinte de notificações (Play): NotificacaoAvisoActivity. -->
+<resources>
+    <string name="notif_aviso_titulo">Deixar a Sofaly ler as notificações?</string>
+    <string name="notif_aviso_texto">A Sofaly pode ler as notificações das suas aplicações (aplicação, título e texto) para as mostrar no protetor de ecrã e no painel rápido, e ver o que as outras aplicações estão a reproduzir (título e artista) em \"A tocar agora\". Ficam apenas na memória da TV: a Sofaly não as guarda nem as envia para lado nenhum. Pode desligar quando quiser em Acesso às notificações, nas definições do Android.</string>
+    <string name="notif_aviso_sim">Concordo</string>
+    <string name="notif_aviso_nao">Agora não</string>
+</resources>

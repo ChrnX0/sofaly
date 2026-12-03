@@ -363,7 +363,7 @@ class BrowserActivity : Activity() {
             if (BrowserKids.blocksSubframe(infantil, sitesLiberados, u, r.isForMainFrame, r.requestHeaders)) {
                 return WebResourceResponse("text/html", "utf-8", java.io.ByteArrayInputStream(ByteArray(0)))
             }
-            if (farejador && VideoSniffer.kindOf(u) != null && videos.size < MAX_VIDEOS && !videos.contains(u)) {
+            if (VideoSniffer.kindOf(u) != null && videos.size < MAX_VIDEOS && !videos.contains(u)) {
                 videos.add(u)
                 runOnUiThread { atualizarBotao() }
             }
@@ -493,15 +493,12 @@ class BrowserActivity : Activity() {
             "function(e){return e.currentSrc||e.src||''}).join('\\n')}catch(e){return ''}})()"
         v.evaluateJavascript(js) { r ->
             val texto = runCatching { org.json.JSONTokener(r).nextValue() as? String }.getOrNull().orEmpty()
-            if (farejador) texto.split('\n').map { it.trim() }.filter { it.isNotEmpty() && VideoSniffer.kindOf(it) != null }.forEach {
+            texto.split('\n').map { it.trim() }.filter { it.isNotEmpty() && VideoSniffer.kindOf(it) != null }.forEach {
                 if (videos.size < MAX_VIDEOS && !videos.contains(it)) videos.add(it)
             }
             atualizarBotao()
         }
     }
-
-    /** Na Play o navegador não fareja vídeo (PlayPolicy.Power.PAGE_VIDEO_SNIFFER). */
-    private val farejador get() = PlayPolicy.allowed(PlayPolicy.Power.PAGE_VIDEO_SNIFFER, BuildConfig.PLAY)
 
     private fun atualizarBotao() {
         botaoVideo.visibility = if (VideoSniffer.find(videos.toList()).isEmpty()) View.GONE else View.VISIBLE

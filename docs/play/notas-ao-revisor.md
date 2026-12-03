@@ -34,7 +34,9 @@ podcast transcripts and Pro weather to their providers (keys stay server-side); 
 **4. No lending of powers** — this build does not share the shell or Device Owner with other apps (no Shizuku- or
 Dhizuku-compatible server components in the manifest).
 
-**5. Notification listener** — not in this build (service removed from the manifest). "Now playing" shows only Sofaly's own player audio.
+**5. Notification listener** — in this build, OFF until the person agrees. Turning on "Now playing" (screensaver, screen captions) opens a full-screen notice (`NotificacaoAvisoActivity`) that says what is read (notifications of other apps: app, title, text; and what other apps are playing), what for (screensaver, quick panel, "Now playing"), that it stays only in the TV's memory (never on disk, never sent off the TV) and that it can be turned off in Android's Notification access. Nothing is switched on before "I agree" (`NotificationConsent`). Sofaly then enables the access through its own shell (`cmd notification allow_listener`), the same way as the other own-shell features.
+
+**5b. Page video finder in the browser** — in this build. It looks at the addresses the web page itself loads and offers "Play in Sofaly" for a video the page already shows; it does not download, store or send anything, and does not bypass DRM.
 
 **6. Help from afar (family)**
 - The only action is a help request started by the person: holding BACK for 3 s. Consent is given on the TV, with a

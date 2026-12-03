@@ -67,8 +67,6 @@ class PlayPolicyTest {
             PlayPolicy.Power.ADDON_STREAMS to listOf("AddonsTv.kt", "AddonsProtocolo.kt"),
             PlayPolicy.Power.HOME_VPN to listOf("PrivilegioDO.kt", "ConfigHomeNetworkTab.kt"),
             PlayPolicy.Power.OFFICIAL_CATALOG to listOf("CatalogoOficialConfig.kt"),
-            PlayPolicy.Power.NOTIFICATION_LISTENER to listOf("TocandoAgoraTv.kt"),
-            PlayPolicy.Power.PAGE_VIDEO_SNIFFER to listOf("BrowserActivity.kt"),
             PlayPolicy.Power.DEVICE_OWNER_TRICK to listOf("VirarDono.kt", "BoasVindasActivity.kt", "Recursos.kt"),
         )
         assertTrue(usos.keys == PlayPolicy.Power.values().toSet())

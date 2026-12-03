@@ -27,7 +27,8 @@ object TocandoAgoraTv {
 
     /** Liga ou desliga o acesso do ouvinte pelo shell próprio. Fora da thread da tela (o shell espera até 40 s). */
     fun ajustar(ctx: Context, ligar: Boolean): String =
-        if (!PlayPolicy.allowed(PlayPolicy.Power.NOTIFICATION_LISTENER, BuildConfig.PLAY)) "não existe na versão da Play" else
+        // Na Play o ouvinte só liga depois do aviso com "Concordo" (NotificationConsent); sem ele, nada é ligado.
+        if (ligar && !NotificationConsent.given(ctx)) "precisa do aviso (a pessoa ainda não concordou)" else
         // O protetor Galeria (notificações na tela), o "Tocando agora" do descanso e a legenda das telas de lista também
         // usam o ouvinte: desligar a pílula da HOME não o desliga enquanto um deles está ligado.
         if (!ligar && TocandoAgora.ouvinteNecessario(Extras.ligado(ctx, Extras.Chave.TOCANDO_AGORA), Protetor.estilo(ctx) == Protetor.GALERIA,

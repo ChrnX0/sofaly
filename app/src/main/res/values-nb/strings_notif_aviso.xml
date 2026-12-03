@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de ligar o ouvinte de notificações (Play): NotificacaoAvisoActivity. -->
+<resources>
+    <string name="notif_aviso_titulo">La Sofaly lese varsler?</string>
+    <string name="notif_aviso_texto">Sofaly kan lese varslene fra appene dine (app, tittel og tekst) for å vise dem på skjermspareren og i hurtigpanelet, og se hva andre apper spiller (tittel og artist) for «Spilles nå». De blir bare i TV-ens minne: Sofaly lagrer dem ikke og sender dem ingen steder. Du kan slå det av når som helst under Tilgang til varsler i Android-innstillingene.</string>
+    <string name="notif_aviso_sim">Jeg godtar</string>
+    <string name="notif_aviso_nao">Ikke nå</string>
+</resources>

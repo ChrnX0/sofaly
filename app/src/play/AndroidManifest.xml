@@ -39,8 +39,6 @@
              código que baixa e instala APK sai do pacote pelo R8 (Atualizador e PainelApps param em BuildConfig.PLAY). -->
         <receiver android:name=".Atualizador$Resultado" tools:node="remove" />
         <service android:name=".GravacaoServico" tools:node="remove" />
-        <!-- Ouvinte de notificações: fora do teste fechado (PlayPolicy.Power.NOTIFICATION_LISTENER). -->
-        <service android:name=".OuvinteNotificacoes" tools:node="remove" />
     </application>
 
     <queries>
