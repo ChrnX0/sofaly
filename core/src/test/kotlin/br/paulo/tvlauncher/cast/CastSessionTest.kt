@@ -93,9 +93,18 @@ class CastSessionTest {
     @Test fun pararDeTransmitirEncerraOAppEDepoisNadaMais() {
         val s = CastSession(job); s.start(); s.onMessage(receiverRodando()); s.onMessage(media("PLAYING"))
         val out = s.stopCasting()
-        assertEquals("STOP", type(out.single())); assertEquals("s-1", JSONObject(out.single().payload).getString("sessionId"))
+        // Primeiro a mídia (namespace media), depois o app (namespace receiver).
+        assertEquals(2, out.size)
+        assertEquals("STOP", type(out[0])); assertEquals(CastProtocol.NS_MEDIA, out[0].namespace)
+        assertEquals("STOP", type(out[1])); assertEquals("s-1", JSONObject(out[1].payload).getString("sessionId"))
         assertTrue(s.onMessage(media("PLAYING")).isEmpty())
         assertEquals(CastSession.State.Ended, s.state)
+    }
+
+    @Test fun pararAntesDaMidiaCarregarManda_soOStopDoApp() {
+        val s = CastSession(job); s.start(); s.onMessage(receiverRodando())
+        val out = s.stopCasting()
+        assertEquals(1, out.size); assertEquals(CastProtocol.NS_RECEIVER, out.single().namespace)
     }
 
     @Test fun volumeEmGrausLimitados() {

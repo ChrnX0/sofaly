@@ -400,7 +400,6 @@
     <string name="diag_erro">Lỗi launcher</string>
     <string name="diag_apagar">Xóa các lỗi đã ghi</string>
     <string name="diag_apagar_det">Xóa danh sách bên trên (không đụng gì khác)</string>
-    <string name="diag_rodape">%1$s · mũi tên để cuộn · BACK để quay lại</string>
     <string name="diag_app_ok">Không có lỗi, treo hay thoát bất thường trong 7 ngày qua.\n\nNếu ứng dụng mở nhưng không tải gì, thường là do mạng: xem mục Mạng ở màn hình trước.</string>
     <!-- Atualizador.kt -->
     <string name="atu_nunca">chưa kiểm tra</string>

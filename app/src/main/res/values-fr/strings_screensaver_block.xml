@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
+<resources>
+    <string name="ds_secao">Économiseur d’écran</string>
+    <string name="ds_comecar">Commencer après</string>
+    <string name="ds_comecar_det">Sans touche de télécommande pendant ce temps, tout disparaît de l’accueil sauf le fond d’écran, et l’économiseur apparaît.</string>
+    <string name="ds_desligar_det">Ensuite, le fond d’écran s’assombrit jusqu’à ce que la TV s’éteigne à ce moment. Un son en cours compte comme utilisation (jusqu’à 3 h) ; un avertissement s’affiche 60 s avant.</string>
+</resources>

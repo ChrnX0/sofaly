@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
+<resources>
+    <string name="ds_secao">Näytönsäästäjä</string>
+    <string name="ds_comecar">Aloita kun on kulunut</string>
+    <string name="ds_comecar_det">Jos kaukosäätimeen ei kosketa näin pitkään aikaan, aloitusnäytöltä katoaa kaikki paitsi taustakuva ja näytönsäästäjä tulee esiin.</string>
+    <string name="ds_desligar_det">Sen jälkeen taustakuva tummuu, kunnes TV sammuu tämän ajan kuluttua. Soiva ääni lasketaan käytöksi (enintään 3 h); varoitus näkyy 60 s ennen.</string>
+</resources>

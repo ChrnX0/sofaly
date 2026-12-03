@@ -8,4 +8,7 @@
     <string name="live_via_youtube">Офіційний ефір на YouTube</string>
     <string name="live_via_direct">Офіційний сигнал</string>
     <string name="live_via_youtube_app">Opens in the YouTube app</string>
+    <string name="live_country">Країна</string>
+    <string name="live_country_all">Усі країни</string>
+    <string name="live_country_intl">Міжнародні</string>
 </resources>

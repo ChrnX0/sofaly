@@ -143,6 +143,39 @@ function textoErro(e) {
 
 function mostrar(el, texto) { el.textContent = texto; el.hidden = !texto; }
 
+/**
+ * Quem pediu por último vence (Sala 03/12/2026, item 379): abrir Sistema duas vezes rápido rodava duas cargas ao mesmo
+ * tempo, e a lista que as duas limpavam antes de esperar a TV saía dobrada. Cada carga pega um número; a que volta e
+ * já não é a última não mexe em nada. Uso: const atual = novoPedido('copias'); r = await ...; if (!atual()) return;
+ */
+function novoPedido(chave) {
+  const ultimos = novoPedido.ultimos || (novoPedido.ultimos = {});
+  const meu = (ultimos[chave] || 0) + 1;
+  ultimos[chave] = meu;
+  return () => ultimos[chave] === meu;
+}
+
+/**
+ * PNG em base64 (o QR que a TV desenha) num <img>. A CSP do painel (PainelHttp: img-src 'self' blob:) bloqueia
+ * imagem em data: (base64 no endereço), e o QR do convite e o da chave de recuperação apareciam quebrados (Sala 03/12, itens 343 e 377):
+ * vira um blob: e o anterior do mesmo <img> é solto.
+ */
+function imagemDeBase64(img, base64, tipo = 'image/png') {
+  soltarImagem(img);
+  const bin = atob(base64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const url = URL.createObjectURL(new Blob([bytes], { type: tipo }));
+  img.dataset.blob = url;
+  img.src = url;
+  return url;
+}
+/** Tira a imagem do <img> e solta o blob: dela (some da memória da página). */
+function soltarImagem(img) {
+  if (img.dataset.blob) { URL.revokeObjectURL(img.dataset.blob); delete img.dataset.blob; }
+  img.removeAttribute('src');
+}
+
 // ---------- entrar ----------
 
 function mostrarEntrar(aviso) {
@@ -955,7 +988,7 @@ async function criarConvite(papel) {
     : 'Quem abrir o link usa o controle remoto, abre apps e manda recados e fotos, até você revogar.',
     'Criar', () => chamar('POST', '/api/papeis/convite', { papel }));
   if (!r) return;
-  $('qrConvite').src = 'data:image/png;base64,' + r.qr;
+  imagemDeBase64($('qrConvite'), r.qr);   // blob:, a CSP não deixa data: (item 343)
   $('linkConvite').textContent = r.link;
   $('mostraConvite').hidden = false;
   carregarConvites();
@@ -967,7 +1000,7 @@ $('btnCopiarConvite').addEventListener('click', async () => {
   catch (e) { mostrar($('statusConvites'), 'Não deu para copiar: selecione o link e copie.'); }
 });
 $('btnFecharConvite').addEventListener('click', () => {
-  $('mostraConvite').hidden = true; $('qrConvite').removeAttribute('src'); $('linkConvite').textContent = '';
+  $('mostraConvite').hidden = true; soltarImagem($('qrConvite')); $('linkConvite').textContent = '';
 });
 
 // ---------- chave de recuperação do backup (elevação 19.6; PainelWeb "/api/backup/recuperacao") ----------
@@ -989,7 +1022,7 @@ $('btnCriarRecuperacao').addEventListener('click', async () => {
     'A chave aparece uma vez só, nesta tela.',
     'Criar', () => chamar('POST', '/api/backup/recuperacao', {}));
   if (!r) return;
-  $('qrRecuperacao').src = 'data:image/png;base64,' + r.qr;
+  imagemDeBase64($('qrRecuperacao'), r.qr);   // blob:, a CSP não deixa data: (item 377)
   $('codigoRecuperacao').textContent = r.codigo;
   $('mostraRecuperacao').hidden = false;
   carregarRecuperacao();
@@ -997,7 +1030,7 @@ $('btnCriarRecuperacao').addEventListener('click', async () => {
 function fecharRecuperacao() {
   // Some da tela e da memória da página: o código não fica em lugar nenhum depois de fechado.
   $('mostraRecuperacao').hidden = true;
-  $('qrRecuperacao').removeAttribute('src');
+  soltarImagem($('qrRecuperacao'));
   $('codigoRecuperacao').textContent = '';
 }
 $('btnFecharRecuperacao').addEventListener('click', fecharRecuperacao);
@@ -1142,11 +1175,13 @@ function diaDaCopia(nome) {
 async function carregarCopias() {
   const lista = $('listaCopias');
   const status = $('statusCopias');
-  lista.replaceChildren();
-  mostrar(status, '');
+  const atual = novoPedido('copias');
   let r;
-  try { r = await chamar('GET', '/api/backup/automaticos'); } catch (e) { mostrar(status, textoErro(e)); return; }
-  if (!r.copias.length) { mostrar(status, 'Nenhuma cópia ainda: a primeira sai quando a HOME abrir.'); return; }
+  try { r = await chamar('GET', '/api/backup/automaticos'); } catch (e) { if (atual()) { lista.replaceChildren(); mostrar(status, textoErro(e)); } return; }
+  if (!atual()) return;   // outra carga começou depois desta: a dela vale (item 379, linhas dobradas)
+  mostrar(status, '');
+  const linhas = [];
+  if (!r.copias.length) mostrar(status, 'Nenhuma cópia ainda: a primeira sai quando a HOME abrir.');
   for (const c of r.copias) {
     const linha = document.createElement('div');
     linha.className = 'linha-registro';
@@ -1169,8 +1204,9 @@ async function carregarCopias() {
       esperarVoltar(status);
     });
     linha.append(dia, ' ', baixarBtn, ' · ', voltarBtn);
-    lista.appendChild(linha);
+    linhas.push(linha);
   }
+  lista.replaceChildren(...linhas);
 }
 
 // ---------- backup noturno cifrado (BackupNoturno.kt) ----------
@@ -1487,9 +1523,24 @@ async function carregarConfig() {
   carregarServicos();
 }
 
-/** Grava um campo. Se a TV pedir o PIN, o confirmar() mostra o campo do PIN; cancelado, a tela volta ao estado gravado. */
-async function gravarConfig(corpo, ok, titulo = 'Confirme o PIN') {
+/**
+ * Erro ao gravar uma opção: em [status] (o do cartão de quem pediu) ou no #statusConfig quando a página dele está aberta.
+ * gravarConfig é chamado de várias páginas (Família, Tela e energia, Acesso remoto, Avançado...) e o #statusConfig vive
+ * na Tela inicial: escondido, o erro some (Sala 03/12, item 342). Nesse caso vai num aviso, que aparece em qualquer página.
+ */
+function erroDeConfig(texto, status) {
+  const alvo = status || $('statusConfig');
+  const pagina = alvo.closest('.painel-aba');
+  if (!pagina || !pagina.hidden) mostrar(alvo, texto); else aviso(texto, 'erro');
+}
+
+/**
+ * Grava um campo. Se a TV pedir o PIN, o confirmar() mostra o campo do PIN; cancelado, a tela volta ao estado gravado.
+ * [status]: onde mostrar o erro (o parágrafo do cartão de quem pediu); sem ele, veja erroDeConfig.
+ */
+async function gravarConfig(corpo, ok, titulo = 'Confirme o PIN', status = null) {
   mostrar($('statusConfig'), '');
+  if (status) mostrar(status, '');
   // Estudo do painel (PR 4): opção de liga/desliga ganha "Desfazer" no aviso; as outras seguem com o aviso simples.
   const feito = () => {
     if (typeof corpo.valor === 'boolean' && corpo.campo !== 'atalhos' && typeof avisoDesfazer === 'function') {
@@ -1502,7 +1553,7 @@ async function gravarConfig(corpo, ok, titulo = 'Confirme o PIN') {
     if (e instanceof PrecisaPin) {
       const r = await confirmar(titulo, 'Esta opção pede o PIN do painel.', 'Confirmar', () => chamar('POST', '/api/config', corpo), false);
       if (r) { desenharConfig(r); feito(); return true; }
-    } else mostrar($('statusConfig'), textoErro(e));
+    } else erroDeConfig(textoErro(e), status);
     if (estadoConfig) desenharConfig(estadoConfig);
     return false;
   }
@@ -1537,15 +1588,16 @@ $('btnMtpEsquecer').addEventListener('click', () => gravarConfig({ campo: 'mtpEs
 $('cfgLiberarTudo').addEventListener('change', (e) => gravarConfig({ campo: 'liberarTudo', valor: e.target.checked }, e.target.checked ? 'Liberar tudo ligado.' : 'Liberar tudo desligado.'));
 $('btnPinFamilia').addEventListener('click', async () => {
   const pin = $('cfgPinFamilia').value;
-  if (!/^[0-9]{6,12}$/.test(pin)) { mostrar($('statusConfig'), 'O PIN das crianças precisa ter de 6 a 12 números.'); return; }
-  if (await gravarConfig({ campo: 'pinFamilia', valor: pin }, 'PIN das crianças gravado.')) $('cfgPinFamilia').value = '';
+  // Os recados dos dois PINs ficam no cartão de cada um (Sala 03/12, item 342: iam para o #statusConfig, na Tela inicial).
+  if (!/^[0-9]{6,12}$/.test(pin)) { mostrar($('statusPinFamilia'), 'O PIN das crianças precisa ter de 6 a 12 números.'); return; }
+  if (await gravarConfig({ campo: 'pinFamilia', valor: pin }, 'PIN das crianças gravado.', undefined, $('statusPinFamilia'))) $('cfgPinFamilia').value = '';
 });
-$('btnApagarPinFamilia').addEventListener('click', () => gravarConfig({ campo: 'pinFamilia', valor: '' }, 'PIN das crianças apagado: agora só o PIN do painel destrava.'));
+$('btnApagarPinFamilia').addEventListener('click', () => gravarConfig({ campo: 'pinFamilia', valor: '' }, 'PIN das crianças apagado: agora só o PIN do painel destrava.', undefined, $('statusPinFamilia')));
 $('btnPinPainel').addEventListener('click', async () => {
   const pin = $('cfgPinNovo').value;
-  if (!/^[0-9]{6,12}$/.test(pin)) { mostrar($('statusConfig'), 'O PIN precisa ter de 6 a 12 números.'); return; }
-  if (pin !== $('cfgPinNovo2').value) { mostrar($('statusConfig'), 'Os dois PINs não bateram.'); return; }
-  if (await gravarConfig({ campo: 'pinPainel', valor: pin }, 'PIN do painel trocado. Use o novo da próxima vez.', 'Confirme o PIN atual')) {
+  if (!/^[0-9]{6,12}$/.test(pin)) { mostrar($('statusPinPainel'), 'O PIN precisa ter de 6 a 12 números.'); return; }
+  if (pin !== $('cfgPinNovo2').value) { mostrar($('statusPinPainel'), 'Os dois PINs não bateram.'); return; }
+  if (await gravarConfig({ campo: 'pinPainel', valor: pin }, 'PIN do painel trocado. Use o novo da próxima vez.', 'Confirme o PIN atual', $('statusPinPainel'))) {
     $('cfgPinNovo').value = ''; $('cfgPinNovo2').value = '';
   }
 });
@@ -2005,9 +2057,11 @@ function avisarModoEscurece(r) {
 
 async function carregarFotos() {
   const grade = $('gradeFotos');
-  grade.replaceChildren();
+  const atual = novoPedido('fotos');   // duas cargas cruzadas (enviar + apagar) não dobram a grade (item 379)
   let r;
-  try { r = await chamar('GET', '/api/fotos'); } catch (e) { mostrar($('statusFotos'), textoErro(e)); return; }
+  try { r = await chamar('GET', '/api/fotos'); } catch (e) { if (atual()) { grade.replaceChildren(); mostrar($('statusFotos'), textoErro(e)); } return; }
+  if (!atual()) return;
+  grade.replaceChildren();
   avisarModoEscurece(r);
   if (!r.fotos.length) { mostrar($('statusFotos'), 'Nenhuma foto ainda.'); return; }
   mostrar($('statusFotos'), `${r.fotos.length} foto(s) na TV.`);
@@ -2090,10 +2144,13 @@ function botaoTransmitir(de, nome, status) {
 /** "Transmitir para outra TV" do que toca agora (canal ao vivo ou rádio; o player é quem envia, ver CastAgora.kt). */
 $('btnCastAgora').addEventListener('click', async () => {
   const status = $('statusCast'), lista = $('listaCast');
+  const atual = novoPedido('cast');   // dois toques seguidos não dobram as TVs (item 379)
   lista.replaceChildren();
   mostrar(status, 'Procurando TVs…');
   let r;
-  try { r = await chamar('GET', '/api/cast/aparelhos'); } catch (e) { mostrar(status, textoErro(e)); return; }
+  try { r = await chamar('GET', '/api/cast/aparelhos'); } catch (e) { if (atual()) mostrar(status, textoErro(e)); return; }
+  if (!atual()) return;
+  lista.replaceChildren();
   if (!r.aparelhos.length) { mostrar(status, 'Nenhuma TV encontrada.'); return; }
   for (const a of r.aparelhos) {
     const b = document.createElement('button');
@@ -2129,9 +2186,11 @@ function nomeDeVideo(nome) {
 
 async function carregarVideos() {
   const lista = $('listaVideos');
-  lista.replaceChildren();
+  const atual = novoPedido('videos');   // item 379: limpar só com a resposta na mão, e só a da última carga
   let r;
-  try { r = await chamar('GET', '/api/videos'); } catch (e) { mostrar($('statusVideos'), textoErro(e)); return; }
+  try { r = await chamar('GET', '/api/videos'); } catch (e) { if (atual()) { lista.replaceChildren(); mostrar($('statusVideos'), textoErro(e)); } return; }
+  if (!atual()) return;
+  lista.replaceChildren();
   avisarModoEscurece(r);
   if (!r.videos.length) { mostrar($('statusVideos'), 'Nenhum vídeo ainda.'); return; }
   mostrar($('statusVideos'), `${r.videos.length} vídeo(s) na TV.`);
@@ -2276,9 +2335,11 @@ $('formPerfilLocal').addEventListener('submit', async (ev) => {
 
 async function carregarRegistro() {
   const lista = $('listaRegistro');
-  lista.replaceChildren();
+  const atual = novoPedido('registro');   // item 379: limpar só com a resposta na mão, e só a da última carga
   try {
     const r = await chamar('GET', '/api/registro');
+    if (!atual()) return;
+    lista.replaceChildren();
     if (!r.itens.length) { const p = document.createElement('p'); p.className = 'aviso'; p.textContent = 'Nenhum acesso ainda.'; lista.appendChild(p); }
     for (const i of r.itens) {
       const linha = document.createElement('div');
@@ -2292,7 +2353,8 @@ async function carregarRegistro() {
       lista.appendChild(linha);
     }
   } catch (e) {
-    const p = document.createElement('p'); p.className = 'erro'; p.textContent = textoErro(e); lista.appendChild(p);
+    if (!atual()) return;
+    const p = document.createElement('p'); p.className = 'erro'; p.textContent = textoErro(e); lista.replaceChildren(p);
   }
 }
 
@@ -2309,9 +2371,11 @@ $('tvTipo').addEventListener('change', ajustarFormTv);
 
 async function carregarTv() {
   const lista = $('listaContasTv');
-  lista.replaceChildren();
+  const atual = novoPedido('tv');   // item 379: limpar só com a resposta na mão, e só a da última carga
   try {
     const r = await chamar('GET', '/api/tv/contas');
+    if (!atual()) return;
+    lista.replaceChildren();
     // Versão da Play enxuta (PlayPolicy.Power.LIVE_TV_LISTS): o cartão das contas de TV ao vivo some.
     lista.closest('.cartao').hidden = r.existe === false;
     if (r.existe === false) return;
@@ -2338,7 +2402,8 @@ async function carregarTv() {
     }
     $('formContaTv').querySelector('button[type=submit]').disabled = r.contas.length >= r.maximo;
   } catch (e) {
-    const p = document.createElement('p'); p.className = 'erro'; p.textContent = textoErro(e); lista.appendChild(p);
+    if (!atual()) return;
+    const p = document.createElement('p'); p.className = 'erro'; p.textContent = textoErro(e); lista.replaceChildren(p);
   }
 }
 
@@ -2600,10 +2665,13 @@ $('btnReconectarTv').addEventListener('click', async () => {
 
 $('btnWifiTv').addEventListener('click', async () => {
   const dicas = $('dicasWifiTv');
+  const atual = novoPedido('wifiTv');   // dois toques seguidos não dobram as dicas (item 379)
   dicas.replaceChildren();
   $('estadoWifiTv').textContent = 'Medindo…';
   try {
     const w = await chamar('GET', '/api/roteador/wifi-tv');
+    if (!atual()) return;
+    dicas.replaceChildren();
     if (!w.noWifi) { $('estadoWifiTv').textContent = 'A TV não está no Wi-Fi (no cabo ou desconectada): nada a ajustar no Wi-Fi.'; return; }
     const partes = [`Sinal ${w.dbm} dBm`];
     if (w.banda) partes.push(`${w.banda.replace('.', ',')} GHz`);
@@ -2627,7 +2695,7 @@ $('btnWifiTv').addEventListener('click', async () => {
     $('estadoWifiTv').textContent = partes.join(' · ');
     const lista = w.dicas.length ? w.dicas : ['Wi-Fi da TV está bom: nada a ajustar.'];
     for (const d of lista) { const li = document.createElement('li'); li.textContent = d; dicas.appendChild(li); }
-  } catch (e) { $('estadoWifiTv').textContent = textoErro(e); }
+  } catch (e) { if (atual()) $('estadoWifiTv').textContent = textoErro(e); }
 });
 
 $('btnLerCert').addEventListener('click', async () => {
@@ -3367,23 +3435,25 @@ async function carregarClima() {
   try { mostrarClima(await chamar('GET', '/api/clima')); } catch (e) { $('estadoClima').textContent = textoErro(e); }
 }
 
+// Os recados do cartão do clima vão no #statusClima, dentro dele (Sala 03/12, item 300: iam para o #statusControle,
+// que fica na página Controle, e a pessoa não via nada).
 $('formClima').addEventListener('submit', async (ev) => {
   ev.preventDefault();
   try {
-    mostrar($('statusControle'), 'Procurando o endereço…');
+    mostrar($('statusClima'), 'Procurando o endereço…');
     // Sem CEP e com cidade: busca a cidade (qualquer país, ideia 40). Com CEP, o CEP vence (é mais preciso).
     const cep = $('cepClima').value.trim(), cidade = $('cidadeClima').value.trim();
     mostrarClima(await chamar('POST', '/api/clima', !cep && cidade ? { cidade } : { cep, numero: $('numeroClima').value.trim() }));
-    mostrar($('statusControle'), 'Endereço salvo.');
-  } catch (e) { mostrar($('statusControle'), textoErro(e)); }
+    mostrar($('statusClima'), 'Endereço salvo.');
+  } catch (e) { mostrar($('statusClima'), textoErro(e)); }
 });
 
 $('btnClimaAuto').addEventListener('click', async () => {
   try {
     mostrarClima(await chamar('POST', '/api/clima', { automatico: true }));
     $('cepClima').value = ''; $('numeroClima').value = ''; $('cidadeClima').value = '';
-    mostrar($('statusControle'), 'Endereço apagado: a TV se acha só pelo Wi-Fi ou pela internet.');
-  } catch (e) { mostrar($('statusControle'), textoErro(e)); }
+    mostrar($('statusClima'), 'Endereço apagado: a TV se acha só pelo Wi-Fi ou pela internet.');
+  } catch (e) { mostrar($('statusClima'), textoErro(e)); }
 });
 
 // ---------- Alto contraste (estudo global 20/11/2026, ideia 3) ----------
@@ -3615,11 +3685,53 @@ function irPara(ir) {
   const pagina = alvo && alvo.closest('.painel-aba');
   mudarAba(pagina ? pagina.id.slice(3).charAt(0).toLowerCase() + pagina.id.slice(4) : aba);
   if (!alvo) return;
-  setTimeout(() => {
-    alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => manterNaVista(alvo), 150);
+}
+
+/**
+ * Rola até [alvo] e o segue enquanto a página se arma (Sala 03/12/2026, item 279). Os carregadores da página (Sistema:
+ * saúde, backup, Drive; Avançado: roteador, AdGuard, Wi-Fi) enchem cartões ACIMA depois da primeira rolagem, e o cartão
+ * ia parar 360 a 2200 px abaixo da tela. Por até [ms]: quando a posição do cartão no documento muda (cresceu algo acima),
+ * rola de novo, sem animação; a animação da primeira rolagem não muda essa posição, então não é interrompida. Para
+ * quando a pessoa mexe (roda, toque, clique, tecla), quando a página dele fecha ou quando outra ida começa. O realce
+ * dura até 2,4 s depois do último ajuste.
+ */
+function manterNaVista(alvo, ms = 3000) {
+  if (manterNaVista.parar) manterNaVista.parar();
+  const pagina = alvo.closest('.painel-aba');
+  const SINAIS = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+  const fim = Date.now() + ms;
+  let timer = 0, timerRealce = 0, parado = false;
+  const noDocumento = () => alvo.getBoundingClientRect().top + window.scrollY;
+  const realcar = () => {
     alvo.classList.add('realce');
-    setTimeout(() => alvo.classList.remove('realce'), 2400);
-  }, 150);
+    clearTimeout(timerRealce);
+    timerRealce = setTimeout(() => alvo.classList.remove('realce'), 2400);
+  };
+  const parar = () => {
+    if (parado) return;
+    parado = true;
+    clearTimeout(timer);
+    for (const s of SINAIS) window.removeEventListener(s, parar, true);
+    if (manterNaVista.parar === parar) manterNaVista.parar = null;
+  };
+  manterNaVista.parar = parar;
+  for (const s of SINAIS) window.addEventListener(s, parar, true);
+  alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  realcar();
+  let antes = noDocumento();
+  const passo = () => {
+    if (parado) return;
+    if (pagina && pagina.hidden) { parar(); return; }
+    const agora = noDocumento();
+    if (Math.abs(agora - antes) > 1) {
+      antes = agora;
+      alvo.scrollIntoView({ block: 'start' });
+      realcar();
+    }
+    if (Date.now() < fim) timer = setTimeout(passo, 100); else parar();
+  };
+  timer = setTimeout(passo, 100);
 }
 
 async function entrarPeloQr(qr) {

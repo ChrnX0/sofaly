@@ -8,4 +8,7 @@
     <string name="live_via_youtube">Oficiální živě na YouTube</string>
     <string name="live_via_direct">Oficiální signál</string>
     <string name="live_via_youtube_app">Opens in the YouTube app</string>
+    <string name="live_country">Země</string>
+    <string name="live_country_all">Všechny země</string>
+    <string name="live_country_intl">Mezinárodní</string>
 </resources>

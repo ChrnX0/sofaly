@@ -8,4 +8,7 @@
     <string name="live_via_youtube">Официальный эфир на YouTube</string>
     <string name="live_via_direct">Официальный сигнал</string>
     <string name="live_via_youtube_app">Opens in the YouTube app</string>
+    <string name="live_country">Страна</string>
+    <string name="live_country_all">Все страны</string>
+    <string name="live_country_intl">Международные</string>
 </resources>

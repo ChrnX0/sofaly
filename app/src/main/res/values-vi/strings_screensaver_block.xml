@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
+<resources>
+    <string name="ds_secao">Trình bảo vệ màn hình</string>
+    <string name="ds_comecar">Bắt đầu sau</string>
+    <string name="ds_comecar_det">Nếu không ai bấm điều khiển trong khoảng này, mọi thứ trên màn hình chính biến mất trừ hình nền, và trình bảo vệ màn hình xuất hiện.</string>
+    <string name="ds_desligar_det">Sau đó hình nền tối dần cho đến khi TV tắt vào thời điểm này. Âm thanh đang phát được tính là sử dụng (tối đa 3 giờ); cảnh báo trước 60 giây.</string>
+</resources>

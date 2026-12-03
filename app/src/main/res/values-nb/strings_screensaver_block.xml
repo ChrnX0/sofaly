@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
+<resources>
+    <string name="ds_secao">Skjermsparer</string>
+    <string name="ds_comecar">Start etter</string>
+    <string name="ds_comecar_det">Uten tastetrykk på fjernkontrollen så lenge forsvinner alt på startskjermen unntatt bakgrunnen, og skjermspareren kommer.</string>
+    <string name="ds_desligar_det">Deretter blir bakgrunnen mørkere til TV-en slår seg av ved denne tiden. Lyd som spilles teller som bruk (opptil 3 t); et varsel vises 60 s før.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
+<resources>
+    <string name="ds_secao">स्क्रीनसेवर</string>
+    <string name="ds_comecar">इतनी देर बाद शुरू करें</string>
+    <string name="ds_comecar_det">इतनी देर तक रिमोट न दबाने पर होम से वॉलपेपर के सिवा सब हट जाता है और स्क्रीनसेवर आ जाता है।</string>
+    <string name="ds_desligar_det">इसके बाद वॉलपेपर धीरे-धीरे गहरा होता है, जब तक इस समय पर टीवी बंद न हो जाए। चलती आवाज़ को इस्तेमाल माना जाता है (3 घंटे तक); 60 से. पहले चेतावनी आती है।</string>
+</resources>

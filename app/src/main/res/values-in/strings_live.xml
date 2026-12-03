@@ -8,4 +8,7 @@
     <string name="live_via_youtube">Siaran langsung resmi di YouTube</string>
     <string name="live_via_direct">Sinyal resmi</string>
     <string name="live_via_youtube_app">Opens in the YouTube app</string>
+    <string name="live_country">Negara</string>
+    <string name="live_country_all">Semua negara</string>
+    <string name="live_country_intl">Internasional</string>
 </resources>

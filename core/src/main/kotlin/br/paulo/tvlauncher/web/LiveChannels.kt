@@ -20,57 +20,93 @@ object LiveChannels {
      * (TV Câmara, CC BY 4.0): então toca no nosso player em vez do player do YouTube. [embeds] = false quando o dono bloqueia o player embutido
      * (erro 150 conferido na Sala em 02/12: CNN Brasil, SBT News, Jovem Pan News, Sky News, NASA): o canal abre direto no app do YouTube, sem passar pelo erro.
      */
-    data class Channel(val id: String, val name: String, val youtubeId: String, val handle: String?, val hls: String? = null, val embeds: Boolean = true) {
+    data class Channel(val id: String, val name: String, val youtubeId: String, val handle: String?, val hls: String? = null, val embeds: Boolean = true,
+                       /** País da emissora (ISO 3166-1 alfa-2, minúsculas); null = internacional (Euronews, Africanews: redação de vários países). */
+                       val country: String?,
+                       /** Língua da transmissão (ISO 639-1): quem não tem canal do próprio país vê primeiro os na sua língua. */
+                       val lang: String) {
         /** Caminho do canal no youtube.com: "@handle" ou "channel/UC...". */
         val youtubePath: String get() = handle?.let { "@$it" } ?: "channel/$youtubeId"
     }
 
     /** Só canais conferidos (02/12/2026) com live no ar naquele dia. TV Brasil, TV Senado, Canção Nova e RedeTV só tinham evento agendado: ficam de fora até terem live contínua. */
     val ALL = listOf(
-        Channel("sbt", "SBT", "UCR3TOnFWDeAlT-Ho6LueDmg", "sbt"),
-        Channel("record-news", "Record News", "UCuiLR4p6wQ3xLEm15pEn1Xw", "recordnews"),
-        Channel("cnn-brasil", "CNN Brasil", "UCvdwhh_fDyWccR42-rReZLw", "CNNbrasil", embeds = false),
-        Channel("sbt-news", "SBT News", "UC376n347Ob5Lwzq2WGzF1AA", "SBTNews", embeds = false),
-        Channel("jovem-pan-news", "Jovem Pan News", "UCP391YRAjSOdM_bwievgaZA", "jovempannews", embeds = false),
-        Channel("tv-aparecida", "TV Aparecida", "UCfYrK5JU5EznsnK3wQE7iIg", "TVAparecida"),
-        Channel("canal-rural", "Canal Rural", "UCPumJ2ayrr-JDsA9JDCUDDQ", "canalrural"),
+        Channel("sbt", "SBT", "UCR3TOnFWDeAlT-Ho6LueDmg", "sbt", country = "br", lang = "pt"),
+        Channel("record-news", "Record News", "UCuiLR4p6wQ3xLEm15pEn1Xw", "recordnews", country = "br", lang = "pt"),
+        Channel("cnn-brasil", "CNN Brasil", "UCvdwhh_fDyWccR42-rReZLw", "CNNbrasil", embeds = false, country = "br", lang = "pt"),
+        Channel("sbt-news", "SBT News", "UC376n347Ob5Lwzq2WGzF1AA", "SBTNews", embeds = false, country = "br", lang = "pt"),
+        Channel("jovem-pan-news", "Jovem Pan News", "UCP391YRAjSOdM_bwievgaZA", "jovempannews", embeds = false, country = "br", lang = "pt"),
+        Channel("tv-aparecida", "TV Aparecida", "UCfYrK5JU5EznsnK3wQE7iIg", "TVAparecida", country = "br", lang = "pt"),
+        Channel("canal-rural", "Canal Rural", "UCPumJ2ayrr-JDsA9JDCUDDQ", "canalrural", country = "br", lang = "pt"),
         // Internacionais (em inglês), conferidos no ar em 02/12/2026 pela página /live de cada canal.
-        Channel("al-jazeera", "Al Jazeera English", "UCNye-wNBqNL5ZzHSJj3l8Bg", "aljazeeraenglish"),
-        Channel("france-24", "France 24 English", "UCCCPCZNChQdGa9EkATeye4g", "france24"),
-        Channel("euronews", "Euronews English", "UCSrZ3UV4jOidv8ppoVuvW9Q", "euronews"),
+        Channel("al-jazeera", "Al Jazeera English", "UCNye-wNBqNL5ZzHSJj3l8Bg", "aljazeeraenglish", country = "qa", lang = "en"),
+        Channel("france-24", "France 24 English", "UCCCPCZNChQdGa9EkATeye4g", "france24", country = "fr", lang = "en"),
+        Channel("euronews", "Euronews English", "UCSrZ3UV4jOidv8ppoVuvW9Q", "euronews", country = null, lang = "en"),
         // Mais países (02/12/2026): a página /live de cada um mostrou, no próprio player, o nome do canal, "assistindo agora" e o mesmo
         // channelId daqui. São emissoras públicas ou jornalísticas que publicam o sinal delas no YouTube; se o dono bloquear o player
         // embutido, a tela cai no app do YouTube sozinha.
-        Channel("dw-news", "DW News", "UCknLrEdhRCp1aegoMqRaCZg", "dwnews"),
-        Channel("euronews-pt", "Euronews Português", "UCUmEPYxmnyQDeRUcFkslmQw", "euronewspt"),
-        Channel("france-24-es", "France 24 Español", "UCUdOoVWuWmgo1wByzcsyKDQ", "france24_es"),
-        Channel("nhk-world", "NHK World-Japan", "UCSPEjw8F2nQDtmUKPFNF7_A", "NHKWORLDJAPAN"),
-        Channel("abc-australia", "ABC News Australia", "UCVgO39Bk5sMo66-6o6Spn6Q", "abcnewsaustralia"),
-        Channel("sky-news", "Sky News", "UCoMdktPbSTixAyNGwb-UYkQ", "skynews", embeds = false),
+        Channel("dw-news", "DW News", "UCknLrEdhRCp1aegoMqRaCZg", "dwnews", country = "de", lang = "en"),
+        Channel("euronews-pt", "Euronews Português", "UCUmEPYxmnyQDeRUcFkslmQw", "euronewspt", country = null, lang = "pt"),
+        Channel("france-24-es", "France 24 Español", "UCUdOoVWuWmgo1wByzcsyKDQ", "france24_es", country = "fr", lang = "es"),
+        Channel("nhk-world", "NHK World-Japan", "UCSPEjw8F2nQDtmUKPFNF7_A", "NHKWORLDJAPAN", country = "jp", lang = "en"),
+        Channel("abc-australia", "ABC News Australia", "UCVgO39Bk5sMo66-6o6Spn6Q", "abcnewsaustralia", country = "au", lang = "en"),
+        Channel("sky-news", "Sky News", "UCoMdktPbSTixAyNGwb-UYkQ", "skynews", embeds = false, country = "gb", lang = "en"),
         // Idiomas para quem mora no Brasil (02/12/2026): a página /live mostrou o nome do canal no player, a contagem de quem assiste e o mesmo channelId daqui.
-        Channel("dw-es", "DW Español", "UCT4Jg8h03dD0iN3Pb5L0PMA", "DWEspanol"),
-        Channel("euronews-es", "Euronews Español", "UCyoGb3SMlTlB8CLGVH4c8Rw", "euronewses"),
-        Channel("euronews-it", "Euronews Italiano", "UC1mX9vuLOYf8fhaXS_KcDRg", "euronewsit"),
-        Channel("euronews-fr", "Euronews Français", "UCW2QcKZiU8aUGg4yxCIditg", "euronewsfr"),
-        Channel("euronews-de", "Euronews Deutsch", "UCACdxU3VrJIJc7ujxtHWs1w", "euronewsde"),
-        Channel("abc-news-live", "ABC News Live (EUA)", "UCBi2mrWuNuyYy4gbM6fU18Q", "ABCNews"),
+        Channel("dw-es", "DW Español", "UCT4Jg8h03dD0iN3Pb5L0PMA", "DWEspanol", country = "de", lang = "es"),
+        Channel("euronews-es", "Euronews Español", "UCyoGb3SMlTlB8CLGVH4c8Rw", "euronewses", country = null, lang = "es"),
+        Channel("euronews-it", "Euronews Italiano", "UC1mX9vuLOYf8fhaXS_KcDRg", "euronewsit", country = null, lang = "it"),
+        Channel("euronews-fr", "Euronews Français", "UCW2QcKZiU8aUGg4yxCIditg", "euronewsfr", country = null, lang = "fr"),
+        Channel("euronews-de", "Euronews Deutsch", "UCACdxU3VrJIJc7ujxtHWs1w", "euronewsde", country = null, lang = "de"),
+        Channel("abc-news-live", "ABC News Live (EUA)", "UCBi2mrWuNuyYy4gbM6fU18Q", "ABCNews", country = "us", lang = "en"),
         // Mais quatro (02/12/2026, mesma prova): WION (Índia, privado), CBS News 24/7, NBC News NOW e Bloomberg Television (EUA). Fora de propósito:
         // canais controlados por governo sem independência editorial (TRT World, RT, CGTN, Press TV), decisão do coordenador.
-        Channel("wion", "WION", "UC_gUM8rL-Lrg6O3adPW9K1g", "WION"),
-        Channel("cbs-news", "CBS News 24/7", "UC8p1vwvWtl6T73JiExfWs1g", "CBSNews"),
-        Channel("nbc-news-now", "NBC News NOW", "UCeY0bbntWzzVIaj2z3QigXg", "NBCNews"),
-        Channel("bloomberg", "Bloomberg Television", "UCIALMKvObZNtJ6AmdCLP7Lg", "markets"),
-        Channel("rtve-noticias", "RTVE Noticias (Espanha)", "UC7QZIf0dta-XPXsp9Hv4dTw", "RTVEnoticias"),
-        Channel("tv5monde", "TV5MONDE", "UCJsZHPR1jqKu-soDmKNMBFg", "tv5monde"),
-        Channel("africanews", "Africanews", "UC1_E8NeF5QHY2dtdLRBCCLA", "africanews"),
-        Channel("nasa", "NASA", "UCLA_DiR1FfKNvjuUpBHmylQ", "nasa", embeds = false),
+        Channel("wion", "WION", "UC_gUM8rL-Lrg6O3adPW9K1g", "WION", country = "in", lang = "en"),
+        Channel("cbs-news", "CBS News 24/7", "UC8p1vwvWtl6T73JiExfWs1g", "CBSNews", country = "us", lang = "en"),
+        Channel("nbc-news-now", "NBC News NOW", "UCeY0bbntWzzVIaj2z3QigXg", "NBCNews", country = "us", lang = "en"),
+        Channel("bloomberg", "Bloomberg Television", "UCIALMKvObZNtJ6AmdCLP7Lg", "markets", country = "us", lang = "en"),
+        Channel("rtve-noticias", "RTVE Noticias (Espanha)", "UC7QZIf0dta-XPXsp9Hv4dTw", "RTVEnoticias", country = "es", lang = "es"),
+        Channel("tv5monde", "TV5MONDE", "UCJsZHPR1jqKu-soDmKNMBFg", "tv5monde", country = "fr", lang = "fr"),
+        Channel("africanews", "Africanews", "UC1_E8NeF5QHY2dtdLRBCCLA", "africanews", country = null, lang = "en"),
+        Channel("nasa", "NASA", "UCLA_DiR1FfKNvjuUpBHmylQ", "nasa", embeds = false, country = "us", lang = "en"),
         // TV Câmara: a Câmara dos Deputados libera a retransmissão ao vivo do sinal dela sob CC BY 4.0 (camara.leg.br/tv/562840-t),
         // com a marca d'água dela, que vai gravada no vídeo (canto superior direito) e NÃO pode ser coberta, cortada nem retirada.
         // O fluxo é o do próprio portal (HLS 1080p, conferido em 02/12/2026).
-        Channel("tv-camara", "TV Câmara", "UC-ZkSRh-7UEuwXJQ9UMCFJA", null, hls = "https://stream3.camara.gov.br/tv1/manifest.m3u8"),
+        Channel("tv-camara", "TV Câmara", "UC-ZkSRh-7UEuwXJQ9UMCFJA", null, hls = "https://stream3.camara.gov.br/tv1/manifest.m3u8", country = "br", lang = "pt"),
     )
 
     fun byId(id: String?): Channel? = ALL.firstOrNull { it.id == id?.trim() }
+
+    /** Escolhas do filtro de país da tela (03/12/2026): [ALL_COUNTRIES] = todos; [INTERNATIONAL] = os sem país; senão o código. */
+    const val ALL_COUNTRIES = ""
+    const val INTERNATIONAL = "intl"
+
+    /**
+     * A ordem da tela: primeiro os canais do país da TV, depois os na língua dela, depois o resto, cada grupo na ordem de
+     * [ALL]. Porquê: a lista mistura 8 países e 6 línguas; quem mora no Brasil quer o SBT em cima, quem mora em Portugal
+     * (sem canal português) quer a Euronews em português antes da NHK. [tvCountry]/[tvLang] vêm do idioma do sistema.
+     */
+    fun ordered(tvCountry: String?, tvLang: String?, list: List<Channel> = ALL): List<Channel> {
+        val pais = tvCountry?.trim()?.lowercase().orEmpty()
+        val lingua = tvLang?.trim()?.lowercase().orEmpty()
+        return list.sortedBy { c -> when {
+            pais.isNotEmpty() && c.country == pais -> 0
+            lingua.isNotEmpty() && c.lang == lingua -> 1
+            else -> 2
+        } }   // sortedBy é estável: dentro de cada grupo fica a ordem de ALL
+    }
+
+    /** As escolhas do filtro: os países que têm canal, na ordem de [ordered] (o da TV primeiro), e [INTERNATIONAL] se houver. */
+    fun countryChoices(tvCountry: String?, tvLang: String?): List<String> =
+        ordered(tvCountry, tvLang).map { it.country ?: INTERNATIONAL }.distinct()
+
+    /** Os canais de uma escolha do filtro, na ordem de [ordered]. Escolha que não existe mais = todos. */
+    fun filtered(choice: String?, tvCountry: String?, tvLang: String?): List<Channel> {
+        val todos = ordered(tvCountry, tvLang)
+        val c = choice?.trim()?.lowercase().orEmpty()
+        if (c == ALL_COUNTRIES) return todos
+        val sel = todos.filter { (it.country ?: INTERNATIONAL) == c }
+        return sel.ifEmpty { todos }
+    }
 
     /** Origem que o YouTube vê como "quem está embutindo" (Referer do baseUrl da página). */
     const val ORIGIN = "https://sofaly.tv/"
