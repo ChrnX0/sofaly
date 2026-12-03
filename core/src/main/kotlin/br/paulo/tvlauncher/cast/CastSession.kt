@@ -56,7 +56,8 @@ class CastSession(private val job: Job) {
         if (state is State.Failed || state == State.Ended || state == State.Finished) return emptyList()
         return when (val inc = CastProtocol.parse(m)) {
             is CastProtocol.Incoming.Ping -> listOf(CastProtocol.pong())
-            is CastProtocol.Incoming.Closed -> { state = State.Ended; emptyList() }
+            // Receptor fechou antes de a mídia tocar (ex.: formato que ele não abre): é falha, não fim — senão ninguém fica sabendo.
+            is CastProtocol.Incoming.Closed -> { state = if (state == State.Launching || state == State.Loading) State.Failed("CLOSED") else State.Ended; emptyList() }
             is CastProtocol.Incoming.Receiver -> onReceiver(inc)
             is CastProtocol.Incoming.Media -> { onMedia(inc, m.source); emptyList() }
             is CastProtocol.Incoming.Failure -> { onFailure(inc); emptyList() }

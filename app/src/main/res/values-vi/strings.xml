@@ -580,6 +580,7 @@
     <string name="rede_sub_smb">Thư mục Windows, Mac hoặc NAS</string>
     <string name="rede_sub_webdav">Nextcloud, ownCloud, NAS có WebDAV</string>
     <string name="rede_sub_link">địa chỉ http, HLS (.m3u8) hoặc danh sách M3U</string>
+    <string name="rede_sub_link_play">địa chỉ http hoặc HLS (.m3u8)</string>
     <string name="rede_acao_smb">Thư mục chia sẻ</string>
     <string name="rede_acao_webdav">WebDAV hoặc Nextcloud</string>
     <string name="rede_acao_link">Liên kết hoặc danh sách video</string>
@@ -623,8 +624,10 @@
     <string name="rede_dav_explica">Địa chỉ thư mục (Nextcloud: cloud.example.com/remote.php/dav/files/YOUR_USER). Không có http thì TV dùng https. Với Nextcloud, nên dùng mật khẩu ứng dụng.</string>
     <string name="rede_dav_endereco">Địa chỉ WebDAV</string>
     <string name="rede_link_explica">Một video (mp4, mkv…), một luồng HLS (.m3u8) hoặc danh sách M3U có nhiều video. Nó được lưu ở đây.</string>
+    <string name="rede_link_explica_play">Một video (mp4, mkv…) hoặc một luồng HLS (.m3u8). Nó được lưu ở đây.</string>
     <string name="rede_link_endereco">https://…</string>
     <string name="rede_link_erro">Hãy dùng địa chỉ bắt đầu bằng http:// hoặc https://.</string>
+    <string name="rede_link_lista_play">Liên kết này là một danh sách video. Phiên bản này phát một video cho mỗi liên kết.</string>
     <string name="rede_plex_titulo">Đăng nhập Plex</string>
     <string name="rede_plex_explica">Trên điện thoại hoặc máy tính, mở plex.tv/link và nhập mã bên dưới. Hoặc hướng camera điện thoại vào mã QR.</string>
     <string name="rede_plex_pedindo">Đang xin mã từ Plex…</string>

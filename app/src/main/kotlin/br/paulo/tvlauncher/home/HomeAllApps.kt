@@ -370,7 +370,8 @@ internal fun MainActivity.congelarTodos(p: String) {
 
 /** Congelado: descongela (com o PIN do dono, como no painel) e abre; pode pedir para congelar de novo na volta. */
 internal fun MainActivity.abrirCongelado(card: AllAppsScreen.Card) {
-    val opcoes = listOf<CharSequence>(getString(R.string.aa_unfreeze_open), getString(R.string.aa_unfreeze_refreeze))
+    // Versão da Play (PlayPolicy.Power.FREEZE_APPS): descongelar vale; "congelar de novo ao voltar" não existe lá.
+    val opcoes = listOfNotNull<CharSequence>(getString(R.string.aa_unfreeze_open), getString(R.string.aa_unfreeze_refreeze).takeIf { podeCongelar() })
     menuAberto = Estilo.lista(this, card.name, opcoes) { i ->
         comPinDoDono(getString(R.string.aa_unfreeze_open)) {
             mostrarAviso(getString(R.string.aa_unfreezing, card.name))
@@ -391,6 +392,8 @@ internal fun MainActivity.abrirCongelado(card: AllAppsScreen.Card) {
 
 /** Volta à HOME: congela de novo o que foi aberto com "congelar de novo ao voltar" (com a prova do Observador). */
 internal fun MainActivity.recongelarPendentes() {
+    // Versão da Play: nada de congelar de novo (também o que ficou marcado antes de virar a versão da Play).
+    if (!podeCongelar()) { prefsApps().edit().remove("recongelar").apply(); return }
     val pendentes = prefsApps().getStringSet("recongelar", null).orEmpty()
     if (pendentes.isEmpty()) return
     prefsApps().edit().remove("recongelar").apply()
@@ -437,7 +440,7 @@ internal fun MainActivity.menuAppCruz(pacote: String) {
     // Congelar sob demanda (OnDemandTv): só existia no menu da HOME antiga; na cruz ficava sem caminho (21/11/2026).
     when {
         OnDemandTv.marked(this, pacote) -> opcoes += Opcao(getString(R.string.home_sob_demanda_tirar)) { mudarSobDemanda(pacote, false) }
-        OnDemandTv.eligible(this, pacote) -> opcoes += Opcao(getString(R.string.home_sob_demanda)) { mudarSobDemanda(pacote, true) }
+        OnDemandTv.available() && OnDemandTv.eligible(this, pacote) -> opcoes += Opcao(getString(R.string.home_sob_demanda)) { mudarSobDemanda(pacote, true) }
     }
     when (AppStorage.opcaoMenu(this, pacote)) {
         true -> opcoes += Opcao(getString(R.string.home_instalar_externo)) { mudarArmazenamento(pacote, true) }

@@ -514,7 +514,8 @@ class JogosActivity : Activity() {
     /** Congelar sob demanda (OnDemandTv), como no menu dos apps da HOME: jogos moram aqui, não na lista de apps. */
     private fun sobDemanda(j: JogosTv.App): List<Pair<String, () -> Unit>> {
         val marcado = OnDemandTv.marked(this, j.pacote)
-        if (!marcado && !OnDemandTv.eligible(this, j.pacote)) return emptyList()
+        // Versão da Play: só tirar do sob demanda (descongelar); pôr não existe (OnDemandTv.available).
+        if (!marcado && (!OnDemandTv.available() || !OnDemandTv.eligible(this, j.pacote))) return emptyList()
         return listOf(getString(if (marcado) R.string.home_sob_demanda_tirar else R.string.home_sob_demanda) to {
             Fundo.rodar("sob-demanda-jogos") {
                 val motivo = if (marcado) OnDemandTv.unmark(this, j.pacote) else OnDemandTv.mark(this, j.pacote)

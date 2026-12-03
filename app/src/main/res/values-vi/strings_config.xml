@@ -3,6 +3,7 @@
     <!-- Settings screen (ConfigLauncherActivity) and the texts it shows from ContaIptv, Confirmacoes, Debloat and VirarDono. -->
     <string name="cl_aba_conta">TV và phim</string>
     <string name="cl_aba_conta_det">Tài khoản IPTV, dịch vụ phim và phim bộ, âm thanh và phụ đề</string>
+    <string name="cl_aba_conta_det_play">Dịch vụ phim và phim bộ, âm thanh và phụ đề</string>
     <string name="cl_aba_parental">Kiểm soát của phụ huynh</string>
     <string name="cl_aba_energia">Màn hình và nguồn</string>
     <string name="cl_aba_energia_det">Trình bảo vệ màn hình và tự tắt</string>

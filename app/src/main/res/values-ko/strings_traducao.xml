@@ -276,6 +276,7 @@
         <item quantity="other">끊김 %d회</item>
     </plurals>
     <string name="vod_vazio_texto">영화와 시리즈는 TV 목록에서 가져옵니다. 설정의 계정에서 목록을 추가하세요.</string>
+    <string name="vod_vazio_texto_play">이 버전에서는 여기에 표시할 항목이 없습니다.</string>
     <string name="vod_adicionar_lista">목록 추가</string>
     <string name="uso_recomendado">추천</string>
     <string name="aut_nenhuma_acao">동작 없음</string>

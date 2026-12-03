@@ -39,6 +39,10 @@
              código que baixa e instala APK sai do pacote pelo R8 (Atualizador e PainelApps param em BuildConfig.PLAY). -->
         <receiver android:name=".Atualizador$Resultado" tools:node="remove" />
         <service android:name=".GravacaoServico" tools:node="remove" />
+        <!-- Filmes e Séries só vêm das contas de TV (PlayPolicy.Power.LIVE_TV_LISTS): na Play os atalhos de voz "Filmes" e
+             "Séries" abririam um catálogo sempre vazio, que manda adicionar uma lista que lá não existe. -->
+        <activity-alias android:name=".VozFilmes" tools:node="remove" />
+        <activity-alias android:name=".VozSeries" tools:node="remove" />
     </application>
 
     <queries>

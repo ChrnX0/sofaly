@@ -3,12 +3,14 @@ package br.paulo.tvlauncher.settings
 import android.content.Intent
 import android.widget.LinearLayout
 import br.paulo.tvlauncher.BloqueioCanaisActivity
+import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.ConfigLauncherActivity
 import br.paulo.tvlauncher.ConfigLauncherActivity.Companion.PIN_VALE_MS
 import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
 import br.paulo.tvlauncher.ConfirmacoesTv
 import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.Classificacao
 import br.paulo.tvlauncher.family.ControleParental
@@ -51,13 +53,16 @@ internal fun ConfigLauncherActivity.abaParental(c: LinearLayout) {
         }
     }
     c.addView(chave, lp())
-    c.addView(linha(getString(R.string.cl_escolher_bloqueados), getString(R.string.cl_escolher_bloqueados_det), seta = true) {
+    // Canais e categorias só vêm das contas de TV (PlayPolicy.Power.LIVE_TV_LISTS): na Play a escolha abriria uma lista
+    // sempre vazia que manda adicionar uma conta que lá não existe.
+    val temCanais = PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, BuildConfig.PLAY)
+    if (temCanais) c.addView(linha(getString(R.string.cl_escolher_bloqueados), getString(R.string.cl_escolher_bloqueados_det), seta = true) {
         pedirPinParental {
             reconstruirAoVoltar = true
             startActivity(Intent(this, BloqueioCanaisActivity::class.java))
         }
     }, lp())
-    if (!r.vazio) {
+    if (temCanais && !r.vazio) {
         c.addView(linha(getString(R.string.cl_liberar_todos), getString(R.string.cl_liberar_todos_det), seta = true) {
             pedirPinParental {
                 CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert)
@@ -86,7 +91,7 @@ internal fun ConfigLauncherActivity.abaParental(c: LinearLayout) {
         }
     }
     c.addView(chaveInf, lp())
-    c.addView(linha(getString(R.string.cfg_infantil_escolher), getString(R.string.cfg_infantil_escolher_det), seta = true) {
+    if (temCanais) c.addView(linha(getString(R.string.cfg_infantil_escolher), getString(R.string.cfg_infantil_escolher_det), seta = true) {
         pedirPinParental {
             reconstruirAoVoltar = true
             startActivity(Intent(this, BloqueioCanaisActivity::class.java).putExtra(BloqueioCanaisActivity.EXTRA_INFANTIS, true))
@@ -215,6 +220,9 @@ internal fun ConfigLauncherActivity.confirmacoes(c: LinearLayout) {
  * o PIN (liberar mais); desligar não. Cada app ainda pede na TV, com PIN, na primeira vez.
  */
 internal fun ConfigLauncherActivity.emprestimoShell(c: LinearLayout) {
+    // Versão da Play enxuta (PlayPolicy.Power.LEND_POWERS): emprestar o shell e o dono não existe lá; sem as linhas, a
+    // tela não oferece (nem vende como plano pago) o que os servidores parados nunca vão fazer.
+    if (!PlayPolicy.allowed(PlayPolicy.Power.LEND_POWERS, BuildConfig.PLAY)) return
     secao(c, getString(R.string.emp_secao))
     val modo = SettingsHost.shellLendingMode(this)
     val rotulo = when (modo) {

@@ -3,6 +3,7 @@
 <resources>
     <string name="cl_aba_conta">ТВ и фильмы</string>
     <string name="cl_aba_conta_det">Аккаунт IPTV, сервисы фильмов и сериалов, звук и субтитры</string>
+    <string name="cl_aba_conta_det_play">Сервисы фильмов и сериалов, звук и субтитры</string>
     <string name="cl_aba_parental">Родительский контроль</string>
     <string name="cl_aba_energia">Экран и питание</string>
     <string name="cl_aba_energia_det">Заставка и автовыключение</string>

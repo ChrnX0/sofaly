@@ -3,6 +3,7 @@
 <resources>
     <string name="cl_aba_conta">التلفزيون والأفلام</string>
     <string name="cl_aba_conta_det">حساب IPTV وخدمات الأفلام والمسلسلات والصوت والترجمة</string>
+    <string name="cl_aba_conta_det_play">خدمات الأفلام والمسلسلات والصوت والترجمة</string>
     <string name="cl_aba_parental">الرقابة الأبوية</string>
     <string name="cl_aba_energia">الشاشة والطاقة</string>
     <string name="cl_aba_energia_det">شاشة التوقف والإطفاء التلقائي</string>

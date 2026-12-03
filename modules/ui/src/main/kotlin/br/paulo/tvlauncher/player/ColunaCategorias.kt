@@ -21,7 +21,9 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.TextView
+import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Rtl
 import br.paulo.tvlauncher.home.IconeMidia
@@ -496,6 +498,9 @@ object JanelaIcones {
  * onde a lista de TV é adicionada. [titulo] = "Nenhum filme ainda" / "Nenhuma série ainda".
  */
 fun vazioDoCatalogo(act: Activity, titulo: String): View {
+    // Versão da Play (PlayPolicy.Power.LIVE_TV_LISTS): lista de TV não existe lá; nada de mandar adicionar uma.
+    if (!PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, BuildConfig.PLAY))
+        return Estilo.estadoVazio(act, null, titulo, act.getString(R.string.vod_vazio_texto_play))
     val botao = Estilo.botao(act, act.getString(R.string.vod_adicionar_lista)).apply {
         isFocusable = true
         setOnClickListener {

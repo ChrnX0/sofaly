@@ -283,6 +283,7 @@
         <item quantity="other">%d Ausfälle</item>
     </plurals>
     <string name="vod_vazio_texto">Filme und Serien kommen aus deiner TV-Liste. Füge eine unter Einstellungen, Konto hinzu.</string>
+    <string name="vod_vazio_texto_play">In dieser Version gibt es hier nichts anzuzeigen.</string>
     <string name="vod_adicionar_lista">Liste hinzufügen</string>
     <string name="uso_recomendado">Empfohlen</string>
     <string name="aut_nenhuma_acao">keine Aktion</string>
