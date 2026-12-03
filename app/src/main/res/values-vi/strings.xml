@@ -469,7 +469,6 @@
     <string name="filmes_assistido">Đã xem</string>
     <string name="filmes_selo_leg">PHỤ ĐỀ</string>
     <string name="vod_sem_conta">Tài khoản của video này không còn tồn tại.</string>
-    <string name="vod_erro">Không phát được video này. BACK để thoát.</string>
     <string name="vod_faixa">Bản nhạc</string>
     <string name="vod_audio">Âm thanh</string>
     <string name="vod_legenda">Phụ đề</string>

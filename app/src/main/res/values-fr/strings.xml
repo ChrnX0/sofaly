@@ -409,7 +409,6 @@
     <string name="filmes_assistido">Vu</string>
     <string name="filmes_selo_leg">VOST</string>
     <string name="vod_sem_conta">Le compte de cette vidéo n’existe plus.</string>
-    <string name="vod_erro">Impossible de lire cette vidéo. RETOUR pour quitter.</string>
     <string name="vod_faixa">Piste</string>
     <string name="vod_audio">Audio</string>
     <string name="vod_legenda">Sous-titres</string>

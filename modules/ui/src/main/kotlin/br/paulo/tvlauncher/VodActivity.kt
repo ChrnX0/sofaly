@@ -64,6 +64,7 @@ import br.paulo.tvlauncher.player.PlayerBar
 import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.PlayerEngine
 import br.paulo.tvlauncher.player.PlayerImagem
+import br.paulo.tvlauncher.player.PlaybackFailure
 import br.paulo.tvlauncher.player.SegundaLegenda
 import br.paulo.tvlauncher.player.Series
 import br.paulo.tvlauncher.player.ServicosSync
@@ -74,6 +75,7 @@ import br.paulo.tvlauncher.player.SubtitleSync
 import br.paulo.tvlauncher.player.TaxaQuadros
 import br.paulo.tvlauncher.player.TunnelGuard
 import br.paulo.tvlauncher.player.Vod
+import br.paulo.tvlauncher.player.VodLoadPolicy
 import br.paulo.tvlauncher.player.acharAoLado
 import br.paulo.tvlauncher.player.aplicarMemoriaSerie
 import br.paulo.tvlauncher.player.avisar
@@ -303,8 +305,13 @@ class VodActivity : Activity() {
     // Ideia 19: tecla apertada neste vídeo, e "desligar quando este acabar" (vale só para este vídeo, nada fica salvo).
     internal var apertouTecla = false
     internal var desligarAoFim = false
-    // Ideia 20: novas tentativas depois de erro de rede (zera quando o vídeo volta a tocar).
+    // Ideia 20: novas tentativas depois de erro de rede (zera quando o vídeo volta a tocar e a cada player novo).
     internal var tentativas = 0
+    // O vídeo já tocou (1º STATE_READY): daí em diante um 404 é de um pedaço do HLS e merece as tentativas
+    // (PlaybackFailure, VodLoadPolicy, que lê isto na thread de carga do Media3).
+    @Volatile internal var jaTocou = false
+    // Pendrive, pasta da rede, FTP, WebDAV (PlaybackFailure.localSource): a caixa de falha não fala de provedor nem de conta.
+    private var fonteLocal = false
     internal var tamLegendaSp = FimDoVideo.LEGENDA_PADRAO   // ideia 21
     internal val efeitos = EfeitosSom()                      // volume parecido e voz mais clara (PlayerAcessivel)
     internal val assAjustes = AssAjustes()                   // legenda ASS (libass): área do vídeo, tamanho, fontes do MKV
@@ -389,6 +396,7 @@ class VodActivity : Activity() {
         proximoContagem = if (serie && intent.hasExtra(EXTRA_PROXIMO_CONTAGEM)) intent.getIntExtra(EXTRA_PROXIMO_CONTAGEM, -1) else -1
         ligarJunto(direto)
         podeSondar = direto != null
+        fonteLocal = PlaybackFailure.localSource(direto)
 
         val raiz = FrameLayout(this).apply { setBackgroundColor(Color.BLACK) }
         video = SurfaceView(this)
@@ -546,6 +554,8 @@ class VodActivity : Activity() {
     override fun onStart() { super.onStart(); visivel = true; if (url != null && player == null) tocar() }
 
     override fun onStop() {
+        // A caixa de falha não fica para a volta: o onStart toca de novo sozinho (o vídeo pode abrir dessa vez).
+        caixaFalha?.let { caixaFalha = null; runCatching { it.dismiss() } }
         TaxaQuadros.soltar(this); quadrosDecididos = false   // a HOME e o resto voltam ao modo de sempre
         avanco.cancelar()
         tela.removeCallbacks(vigiaAbertura); esconderPilula()
@@ -581,10 +591,15 @@ class VodActivity : Activity() {
     internal fun tocar() {
         val u = url ?: return
         if (!visivel) return
+        // Player novo (primeira vez ou de volta depois do onStop): as 3 tentativas valem inteiras de novo, e a 1ª carga é
+        // julgada como abertura (um link que venceu enquanto a pessoa estava fora dá 404 na hora, não 30 s de tentativas).
+        tentativas = 0
+        jaTocou = false
         // Motor único (PlayerEngine): o mesmo da TV ao vivo. Fontes (FontesPlayer): ASS crua para o libass; PGS/VobSub/DVB
         // com o Media3; AVI/WMV/RMVB/FLV antigo pelo libavformat.
         val dados = PlayerEngine.data(this, headers = cabecalhos)
-        val fontes = FontesPlayer.fabrica(dados)
+        // 404/410 antes de tocar, 401 e 512 não são pedidos de novo pelo Media3 (VodLoadPolicy): a caixa vem na hora.
+        val fontes = FontesPlayer.fabrica(dados).setLoadErrorHandlingPolicy(VodLoadPolicy { jaTocou })
         val sel = SegundaLegenda.Seletor(this, segunda).also { seletor = it }
         val saida2 = androidx.media3.exoplayer.text.TextOutput { cg -> mostrarSegunda(cg) }
         val p = PlayerEngine.build(this, EfeitosSom.fabrica(this, assAjustes, segunda to saida2)) {
@@ -786,6 +801,7 @@ class VodActivity : Activity() {
                     esconderAviso()
                     medida.pronto()
                     tentativas = 0
+                    jaTocou = true
                     if (!avisouInicio) {
                         avisouInicio = true; avisar(FontesMidia.Momento.COMECOU, player?.currentPosition ?: 0)
                         continuarDeFora()
@@ -808,11 +824,18 @@ class VodActivity : Activity() {
             if (avisouInicio && p.playbackState == Player.STATE_READY) contarFora(if (tocando) ServicosSync.Momento.COMECOU else ServicosSync.Momento.PAUSOU, p.currentPosition)
         }
         override fun onPlayerError(erro: PlaybackException) {
-            // Ideia 20: erro de rede tenta de novo no mesmo ponto (2, 4 e 8 s), como a TV ao vivo; o resto mostra a mensagem.
+            // Ideia 20: erro de rede tenta de novo no mesmo ponto (2, 4 e 8 s), como a TV ao vivo. Arquivo que não existe
+            // (404/410), erro que não é de rede ou a 3ª tentativa: a caixa com a causa, "Sair" e "Tentar de novo"
+            // (PlaybackFailure; antes o 404 insistia uns 30 s e acabava numa linha de texto sem botão, caça 02/12/2026).
             val p = player ?: return
             if (tunel.onError(p, erro.errorCode, erro.errorCodeName)) return   // era o túnel: já seguiu no modo comum
-            val espera = FimDoVideo.esperaAntes(tentativas + 1, FimDoVideo.erroDeRede(erro.errorCode))
-            if (espera == null) { tirarCortina(); mostrarAviso(getString(R.string.vod_erro)); return }
+            val http = VodLoadPolicy.httpStatus(erro)
+            val decisao = PlaybackFailure.decide(erro.errorCode, http, tentativas + 1, started = jaTocou)
+            // Sem o endereço no registro: no Xtream ele leva usuário e senha.
+            android.util.Log.w("TvLauncher.Vod", "erro ${erro.errorCodeName} http=$http tocou=$jaTocou tentativa=${tentativas + 1} -> ${decisao.kind}" +
+                (if (decisao.fatal) " (para)" else " (de novo em ${decisao.retryInMs} ms)"))
+            val espera = decisao.retryInMs
+            if (espera == null) { falhou(decisao.kind); return }
             tentativas++
             mostrarAviso(getString(R.string.vod_tentando, tentativas, FimDoVideo.TENTATIVAS))
             val pos = p.currentPosition
@@ -1140,6 +1163,57 @@ class VodActivity : Activity() {
         val s = (ms / 1000).coerceAtLeast(0)
         return if (s >= 3600) String.format(Locale.ROOT, "%d:%02d:%02d", s / 3600, s / 60 % 60, s % 60)
         else String.format(Locale.ROOT, "%d:%02d", s / 60, s % 60)
+    }
+
+    // ---------------------------------------------------------------- o vídeo não abre (caça 02/12/2026)
+
+    private var caixaFalha: CaixaTv.Janela? = null
+
+    /**
+     * Parou de tentar: some a cortina, o "Carregando" e a barra com "0:00" (ela só se esconde sozinha tocando), e entra
+     * a caixa com o que houve e a causa. O foco começa em "Sair" (o seguro, à esquerda, como toda CaixaTv); VOLTAR na
+     * caixa também sai. "Tentar de novo" pede o vídeo outra vez do mesmo ponto, com as tentativas zeradas.
+     */
+    private fun falhou(k: PlaybackFailure.Kind) {
+        tirarCortina(); esconderAviso()
+        tela.removeCallbacks(tique); tela.removeCallbacks(esconderBarra)
+        barra.visibility = View.GONE; posicionarLegenda()
+        if (isFinishing || isDestroyed || !visivel) return
+        caixaFalha?.let { caixaFalha = null; runCatching { it.dismiss() } }
+        val (frase, causa) = textosFalha(k)
+        caixaFalha = CaixaTv(this).setTitle(frase).setMessage(causa)
+            .setNegativeButton(R.string.home_sair) { _, _ -> caixaFalha = null; finish() }
+            .setPositiveButton(R.string.tentar_de_novo) { _, _ -> caixaFalha = null; tentarDeNovo() }
+            .setOnCancelListener { caixaFalha = null; finish() }
+            .show()
+    }
+
+    /**
+     * A frase e a causa de cada falha (os nomes seguem PlaybackFailure.messageKey; o PlaybackFailureTest confere as
+     * línguas). Fonte do próprio dono ([fonteLocal]): as versões _local, sem provedor nem conta vencida.
+     */
+    private fun textosFalha(k: PlaybackFailure.Kind): Pair<String, String> = when (k) {
+        PlaybackFailure.Kind.GONE -> if (fonteLocal) R.string.vod_fail_gone_title_local to R.string.vod_fail_gone_cause_local
+            else R.string.vod_fail_gone_title to R.string.vod_fail_gone_cause
+        PlaybackFailure.Kind.REFUSED -> R.string.vod_fail_refused_title to
+            if (fonteLocal) R.string.vod_fail_refused_cause_local else R.string.vod_fail_refused_cause
+        PlaybackFailure.Kind.SERVER -> R.string.vod_fail_server_title to
+            if (fonteLocal) R.string.vod_fail_server_cause_local else R.string.vod_fail_server_cause
+        PlaybackFailure.Kind.NETWORK -> R.string.vod_fail_network_title to
+            if (fonteLocal) R.string.vod_fail_network_cause_local else R.string.vod_fail_network_cause
+        PlaybackFailure.Kind.UNPLAYABLE -> R.string.vod_fail_unplayable_title to R.string.vod_fail_unplayable_cause
+    }.let { (a, b) -> getString(a) to getString(b) }
+
+    private fun tentarDeNovo() {
+        val p = player ?: return
+        val u = url ?: return
+        tentativas = 0
+        mostrarAviso(getString(R.string.vod_carregando))
+        val pos = p.currentPosition
+        SpeechTap.proximaPosicao(pos)
+        p.setMediaItem(item(u), pos)
+        p.prepare()
+        p.playWhenReady = true
     }
 
     // Com a cortina na frente o aviso vai para dentro dela, embaixo do título (no meio da tela ficava por cima dele).

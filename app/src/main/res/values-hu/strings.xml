@@ -469,7 +469,6 @@
     <string name="filmes_assistido">Megnézve</string>
     <string name="filmes_selo_leg">FELIRAT</string>
     <string name="vod_sem_conta">Ennek a videónak a fiókja már nem létezik.</string>
-    <string name="vod_erro">Nem sikerült lejátszani ezt a videót. VISSZA a kilépéshez.</string>
     <string name="vod_faixa">Sáv</string>
     <string name="vod_audio">Hang</string>
     <string name="vod_legenda">Feliratok</string>

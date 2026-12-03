@@ -469,7 +469,6 @@
     <string name="filmes_assistido">Sett</string>
     <string name="filmes_selo_leg">TEKST</string>
     <string name="vod_sem_conta">Kontoen til denne videoen finnes ikke lenger.</string>
-    <string name="vod_erro">Kunne ikke spille av denne videoen. TILBAKE for å gå ut.</string>
     <string name="vod_faixa">Spor</string>
     <string name="vod_audio">Lyd</string>
     <string name="vod_legenda">Undertekster</string>

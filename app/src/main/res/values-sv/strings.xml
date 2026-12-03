@@ -469,7 +469,6 @@
     <string name="filmes_assistido">Sedda</string>
     <string name="filmes_selo_leg">TXT</string>
     <string name="vod_sem_conta">Kontot för den här videon finns inte längre.</string>
-    <string name="vod_erro">Kunde inte spela upp videon. TILLBAKA för att lämna.</string>
     <string name="vod_faixa">Spår</string>
     <string name="vod_audio">Ljud</string>
     <string name="vod_legenda">Undertexter</string>
