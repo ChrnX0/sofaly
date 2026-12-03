@@ -43,7 +43,7 @@
     <string name="jogos_loja_tudo">แอปที่แนะนำอยู่บนทีวีนี้แล้ว</string>
     <string name="jogos_loja_explica">เปิดหน้าแอปใน Play Store ถ้า Play Store บอกว่าใช้กับทีวีนี้ไม่ได้ แสดงว่าเป็นข้อจำกัดของแอป</string>
     <string name="jogos_sem_loja">Play Store เปิดไม่ขึ้น</string>
-    <string name="jogos_pc_sem_mac">หากต้องการปลุกคอมพิวเตอร์ ให้บันทึกที่อยู่ MAC ในแผงควบคุมเว็บ: การตั้งค่า › บ้านอัจฉริยะ, การ์ดปลุกคอมพิวเตอร์ คอมพิวเตอร์ต้องเปิด Wake-on-LAN ด้วย และส่วนใหญ่ต้องใช้สายแลน</string>
+    <string name="jogos_pc_sem_mac">หากต้องการปลุกคอมพิวเตอร์ ให้บันทึกที่อยู่ MAC ในแผงควบคุมเว็บ: การตั้งค่า › บ้านและระบบอัตโนมัติ, การ์ดปลุกคอมพิวเตอร์ คอมพิวเตอร์ต้องเปิด Wake-on-LAN ด้วย และส่วนใหญ่ต้องใช้สายแลน</string>
     <string name="jogos_pc_sem_app">หากต้องการเล่นบนคอมพิวเตอร์ ให้ติดตั้ง Moonlight หรือ Steam Link บนทีวี</string>
     <string name="jogos_pc_qual_app">แอปไหนใช้เล่นบนคอมพิวเตอร์</string>
     <string name="jogos_pc_acordando">กำลังปลุกคอมพิวเตอร์… %1$d วินาที</string>

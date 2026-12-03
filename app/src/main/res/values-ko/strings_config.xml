@@ -144,7 +144,7 @@
     <string name="cl_pin_atual">현재 PIN</string>
     <string name="cl_entrar_celular">휴대폰으로 로그인</string>
     <string name="cl_entrar_celular_det">QR 코드 표시: 휴대폰으로 스캔하면 PIN 없이 패널이 열림</string>
-    <string name="cl_ligue_painel">먼저 브라우저 패널을 켜세요(설정 › 원격 액세스)</string>
+    <string name="cl_ligue_painel">먼저 웹 패널을 켜세요(설정 › 원격 액세스)</string>
     <string name="cl_pin_painel">패널 PIN</string>
     <string name="cl_ultimos">최근 접속</string>
     <string name="cl_nenhum_ainda">아직 없음</string>
@@ -200,7 +200,7 @@
     <string name="cl_gravando">저장 중…</string>
     <string name="cl_pin_definido">PIN 설정됨</string>
     <string name="cl_cep">CEP – 브라질 우편번호(8자리)</string>
-    <string name="cl_numero_casa">집 번호(선택 사항, 예보는 바뀌지 않음)</string>
+    <string name="cl_numero_casa">건물 번호(선택 사항, 예보는 바뀌지 않음)</string>
     <string name="cl_ligado">켜짐</string>
     <string name="cl_desligado">꺼짐</string>
     <string name="cl_db_talkback_perde">시각 장애인용 화면 낭독기</string>

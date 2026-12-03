@@ -25,7 +25,7 @@
     <string name="dormir_voltar_padrao">将这一天恢复为默认</string>
     <string name="extras_VER_TELA">让 Claude 查看屏幕（MCP ver_tela；电视会显示提醒）</string>
     <string name="casa_titulo">家居</string>
-    <string name="casa_sem_config">请在手机面板中设置 Home Assistant：设置 › 家居和自动化，家(Home Assistant)卡片。</string>
+    <string name="casa_sem_config">请在手机面板中设置 Home Assistant：设置 › 家居和自动化，家居（Home Assistant）卡片。</string>
     <string name="casa_carregando">正在加载设备…</string>
     <string name="casa_vazio">Home Assistant 中没有灯、插座或场景。</string>
     <string name="casa_google_home">Google Home</string>

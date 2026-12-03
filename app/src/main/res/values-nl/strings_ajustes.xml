@@ -105,7 +105,7 @@
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Startscherm, schermbeveiliging\n• Wekker, eenvoudig scherm\n• Speler en radio\n• 1 IPTV-lijst\n• 3 thema\'s en je eigen foto</string>
     <string name="pl_pro_itens">• Alles uit Basis\n• Veel IPTV-lijsten, opnemen\n• Volledig webpaneel\n• Claude, routines, Home Assistant\n• Alle thema\'s, back-up in de cloud</string>
-    <string name="pl_ultra_itens">• Alles uit Pro\n• Beter weer (3 modellen)\n• Zorgen op afstand\n• Automatische ondertiteling\n• Tot 3 tv\'s</string>
+    <string name="pl_ultra_itens">• Alles uit Pro\n• Beter weer (3 modellen)\n• Zorg op afstand\n• Automatische ondertiteling\n• Tot 3 tv\'s</string>
     <string name="pl_qr">Scan met je telefoon om prijzen te zien en te kopen.</string>
     <string name="pl_assinar">Abonneren</string>
     <string name="pl_assinar_preco">Abonneren · %1$s</string>
