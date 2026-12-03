@@ -105,7 +105,7 @@ class PlayerIsland(private val ctx: Context, private val lerFontes: Boolean = tr
         }
     }
 
-    private val ler = Runnable {
+    private val ler: Runnable = Runnable {
         Fundo.rodar("player-ilha") {
             val l = runCatching { SleepingIsland.ler(ctx, comMidia = false) }.getOrNull() ?: return@rodar
             ui.post { if (visivel) fila(filaDoPlayer(l.estado)) }
