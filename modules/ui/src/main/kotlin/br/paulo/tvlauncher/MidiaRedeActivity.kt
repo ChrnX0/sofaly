@@ -38,6 +38,7 @@ import br.paulo.tvlauncher.panel.Upnp
 import br.paulo.tvlauncher.panel.WebDav
 import br.paulo.tvlauncher.player.CatalogoPasta
 import br.paulo.tvlauncher.player.ContaMidia
+import br.paulo.tvlauncher.player.Conforto
 import br.paulo.tvlauncher.player.FimDoVideo
 import br.paulo.tvlauncher.player.FontesMidia
 import br.paulo.tvlauncher.player.Idioma
@@ -605,15 +606,17 @@ class MidiaRedeActivity : Activity() {
         val prox = FilaRede.proximo(tipos, tocandoPos, tipo)
         val e = ((nivel.itens.getOrNull(prox) as? Linha)?.alvo as? Upnp.Entrada)
         val url = e?.url
-        when (if (url == null) FilaRede.Passo.NADA else FilaRede.depois(tipo, terminou, true, desligou, seguidos)) {
+        // A contagem das Configurações (Conforto.contagem) vale aqui também: 0 = "não começar sozinho" (03/12/2026).
+        val contagem = Conforto.contagem(this)
+        when (if (url == null) FilaRede.Passo.NADA else FilaRede.depois(tipo, terminou, true, desligou, seguidos, contagem)) {
             FilaRede.Passo.TOCAR_JA -> tocar(prox, e!!, url!!)
-            FilaRede.Passo.CONTAR -> contar(prox, e!!, url!!, FimDoVideo.CONTAGEM_S)
+            FilaRede.Passo.CONTAR -> contar(prox, e!!, url!!, contagem)
             FilaRede.Passo.PERGUNTAR -> { lista.setSelection(prox); nivel.foco = prox; aviso.text = getString(R.string.rede_ainda_assistindo, e!!.titulo) }
             FilaRede.Passo.NADA -> {}
         }
     }
 
-    /** "Próximo em 10 s": o foco já fica no próximo (OK começa agora); qualquer outra tecla cancela. */
+    /** "Próximo em N s" (N = Conforto.contagem): o foco já fica no próximo (OK começa agora); qualquer outra tecla cancela. */
     private fun contar(pos: Int, e: Upnp.Entrada, url: String, resta: Int) {
         lista.setSelection(pos); lista.requestFocus()
         aviso.text = getString(R.string.rede_proximo_em, e.titulo, resta)
