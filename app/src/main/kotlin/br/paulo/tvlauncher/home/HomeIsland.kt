@@ -753,6 +753,7 @@ internal fun MainActivity.atualizarIlha() {
         sofy = ilhaSofy?.text,
         recado = ilhaRecado,
         sol = ilhaUv?.takeIf { agora - it.second < 90 * 60_000L }?.let { getString(R.string.ilha_uv, it.first) },
+        amanha = runCatching { br.paulo.tvlauncher.weather.TomorrowLine.ler(this, agora) }.getOrNull(),
     ))
     pintarTrilho(BarraIlha.trilho(ilhaIndicadores))
     atualizarFocoDaIlha()
