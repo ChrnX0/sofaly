@@ -38,7 +38,13 @@ internal fun ConfigLauncherActivity.itemDaBusca(): TextView = TextView(this).app
     itemBusca = this
 }
 
-internal fun ConfigLauncherActivity.mostrarBusca() {
+/**
+ * [termo]: busca que já chega pronta (a busca da TV abre as Configurações com ele). A lista sai na hora e o foco vai para
+ * o 1º resultado, não para a caixa: na TV, a caixa com foco quando a janela abre chama o teclado sozinha (tela grande), a
+ * janela encolhe e o teclado cobre a lista; sobrava um resultado à vista (Sala, v484770, 03/12/2026: "tempo" mostrava só
+ * "Tempo de tela" e "contagem" só "Contagem do próximo episódio"). ▲ volta à caixa para mudar o termo.
+ */
+internal fun ConfigLauncherActivity.mostrarBusca(termo: String? = null) {
     abaMontada = BUSCA
     itensMenu.forEachIndexed { j, t -> pintarItemMenu(t, foco = t.hasFocus(), escolhido = false) }
     conteudo.removeAllViews()
@@ -54,6 +60,7 @@ internal fun ConfigLauncherActivity.mostrarBusca() {
         setPaddingRelative(dp(22), dp(14), dp(22), dp(14))
     }
     campoBusca = campo
+    if (termo != null) { campo.setText(termo); campo.setSelection(termo.length) }   // antes do TextWatcher: desenha uma vez só
     conteudo.addView(campo, LinearLayout.LayoutParams(MATCH, WRAP).apply { bottomMargin = dp(12) })
     val resultados = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; clipChildren = false; clipToPadding = false }
     conteudo.addView(resultados, LinearLayout.LayoutParams(MATCH, WRAP))
@@ -76,7 +83,9 @@ internal fun ConfigLauncherActivity.mostrarBusca() {
         val achados = BuscaAjustes.procurar(indiceDosAjustes(), termo, BuscaAjustes.grupos(getString(R.string.elv_aj_sinonimos)))
         if (achados.isEmpty()) { resultados.addView(info(getString(R.string.elv_aj_nada, termo), getString(R.string.elv_aj_nada_det)), lp()); return }
         achados.forEach { e ->
-            resultados.addView(linha(e.titulo, "${abas[e.aba].titulo} · ${e.detalhe}", seta = true) {
+            // Linha sem explicação (chave do Extras só com o nome): "Tela inicial", sem o " · " solto no fim.
+            val onde = listOf(abas[e.aba].titulo, e.detalhe).filter { it.isNotBlank() }.joinToString(" · ")
+            resultados.addView(linha(e.titulo, onde, seta = true) {
                 if (e.extras) startActivity(android.content.Intent(this, br.paulo.tvlauncher.ExtrasActivity::class.java).putExtra(br.paulo.tvlauncher.ExtrasActivity.EXTRA_FOCO, e.titulo))
                 else irPara(e.aba, e.titulo)
             }, lp())
@@ -89,6 +98,7 @@ internal fun ConfigLauncherActivity.mostrarBusca() {
         override fun afterTextChanged(t: android.text.Editable?) { ui.removeCallbacks(adiada); ui.postDelayed(adiada, 300) }
     })
     desenhar()
+    if (termo != null) conteudo.post { (focaveis(resultados).firstOrNull() ?: campo).requestFocus() }
 }
 
 /**
