@@ -89,4 +89,19 @@
     <string name="cel_apps_carregando">Se încarcă…</string>
     <string name="cel_apps_vazio">Nicio aplicație de deschis</string>
     <string name="cel_apps_so_em_casa">Funcționează doar în Wi-Fi-ul de acasă</string>
+    <string name="cel_cast_botao">Transmite pe alt televizor</string>
+    <string name="cel_cast_titulo">Transmite pe alt televizor</string>
+    <string name="cel_cast_procurando">Se caută televizoare în rețeaua Wi-Fi…</string>
+    <string name="cel_cast_nenhuma">Nu a fost găsit alt televizor. Verifică dacă este pornit și în aceeași rețea Wi-Fi.</string>
+    <string name="cel_cast_so_em_casa">Funcționează doar în rețeaua Wi-Fi de acasă</string>
+    <string name="cel_cast_nada">Nu se redă nimic pe acest televizor de transmis.</string>
+    <string name="cel_cast_enviando">Se trimite către %1$s…</string>
+    <string name="cel_cast_tocando">Se redă pe %1$s</string>
+    <string name="cel_cast_falhou">%1$s nu a putut reda asta. Încearcă alt canal sau alt televizor.</string>
+    <string name="cel_cast_identidade">Acest televizor și-a schimbat identitatea. Aprobă mai întâi pe televizor.</string>
+    <string name="cel_cast_acabou">Transmisia s-a încheiat.</string>
+    <string name="cel_cast_parar">Oprește transmisia</string>
+    <string name="cel_cast_parada">Transmisie oprită.</string>
+    <string name="cel_cast_sem_sinal">Nu s-a putut contacta televizorul. Funcționează doar în rețeaua Wi-Fi de acasă.</string>
+    <string name="cel_cast_de_novo">Caută din nou</string>
 </resources>

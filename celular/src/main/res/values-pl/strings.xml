@@ -85,4 +85,19 @@
     <string name="cel_apps_carregando">Ładowanie…</string>
     <string name="cel_apps_vazio">Brak aplikacji do otwarcia</string>
     <string name="cel_apps_so_em_casa">Działa tylko w domowej sieci Wi-Fi</string>
+    <string name="cel_cast_botao">Prześlij na inny telewizor</string>
+    <string name="cel_cast_titulo">Prześlij na inny telewizor</string>
+    <string name="cel_cast_procurando">Szukam telewizorów w Twojej sieci Wi-Fi…</string>
+    <string name="cel_cast_nenhuma">Nie znaleziono innego telewizora. Sprawdź, czy jest włączony i w tej samej sieci Wi-Fi.</string>
+    <string name="cel_cast_so_em_casa">Działa tylko w domowej sieci Wi-Fi</string>
+    <string name="cel_cast_nada">Na tym telewizorze nic nie gra, więc nie ma czego przesłać.</string>
+    <string name="cel_cast_enviando">Wysyłanie do: %1$s…</string>
+    <string name="cel_cast_tocando">Odtwarzanie na: %1$s</string>
+    <string name="cel_cast_falhou">%1$s nie mógł tego odtworzyć. Spróbuj innego kanału lub telewizora.</string>
+    <string name="cel_cast_identidade">Ten telewizor zmienił tożsamość. Zatwierdź to najpierw na telewizorze.</string>
+    <string name="cel_cast_acabou">Przesyłanie zakończone.</string>
+    <string name="cel_cast_parar">Zatrzymaj przesyłanie</string>
+    <string name="cel_cast_parada">Przesyłanie zatrzymane.</string>
+    <string name="cel_cast_sem_sinal">Nie można połączyć się z telewizorem. Działa tylko w domowej sieci Wi-Fi.</string>
+    <string name="cel_cast_de_novo">Szukaj ponownie</string>
 </resources>

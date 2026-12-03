@@ -89,4 +89,19 @@
     <string name="cel_apps_carregando">Betöltés…</string>
     <string name="cel_apps_vazio">Nincs megnyitható alkalmazás</string>
     <string name="cel_apps_so_em_casa">Csak az otthoni Wi-Fi-n működik</string>
+    <string name="cel_cast_botao">Átküldés másik tévére</string>
+    <string name="cel_cast_titulo">Átküldés másik tévére</string>
+    <string name="cel_cast_procurando">Tévék keresése a Wi-Fi-hálózaton…</string>
+    <string name="cel_cast_nenhuma">Nem található másik tévé. Ellenőrizd, hogy be van kapcsolva és ugyanazon a Wi-Fi-n van.</string>
+    <string name="cel_cast_so_em_casa">Csak az otthoni Wi-Fi-n működik</string>
+    <string name="cel_cast_nada">Ezen a tévén semmi sem megy, amit át lehetne küldeni.</string>
+    <string name="cel_cast_enviando">Küldés ide: %1$s…</string>
+    <string name="cel_cast_tocando">Lejátszás itt: %1$s</string>
+    <string name="cel_cast_falhou">A(z) %1$s nem tudta lejátszani ezt. Próbálj másik csatornát vagy tévét.</string>
+    <string name="cel_cast_identidade">Ez a tévé megváltoztatta az azonosítóját. Először hagyd jóvá magán a tévén.</string>
+    <string name="cel_cast_acabou">Az átküldés véget ért.</string>
+    <string name="cel_cast_parar">Átküldés leállítása</string>
+    <string name="cel_cast_parada">Az átküldés leállt.</string>
+    <string name="cel_cast_sem_sinal">Nem érhető el a tévéd. Csak az otthoni Wi-Fi-n működik.</string>
+    <string name="cel_cast_de_novo">Keresés újra</string>
 </resources>

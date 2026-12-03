@@ -85,4 +85,19 @@
     <string name="cel_apps_carregando">불러오는 중…</string>
     <string name="cel_apps_vazio">열 수 있는 앱이 없습니다</string>
     <string name="cel_apps_so_em_casa">집 Wi-Fi에서만 작동합니다</string>
+    <string name="cel_cast_botao">다른 TV로 전송</string>
+    <string name="cel_cast_titulo">다른 TV로 전송</string>
+    <string name="cel_cast_procurando">Wi-Fi에서 TV를 찾는 중…</string>
+    <string name="cel_cast_nenhuma">다른 TV를 찾지 못했습니다. 전원이 켜져 있고 같은 Wi-Fi에 연결되어 있는지 확인하세요.</string>
+    <string name="cel_cast_so_em_casa">집 Wi-Fi에서만 작동합니다</string>
+    <string name="cel_cast_nada">이 TV에서 전송할 재생 중인 콘텐츠가 없습니다.</string>
+    <string name="cel_cast_enviando">%1$s(으)로 보내는 중…</string>
+    <string name="cel_cast_tocando">%1$s에서 재생 중</string>
+    <string name="cel_cast_falhou">%1$s에서 재생할 수 없습니다. 다른 채널이나 TV를 시도해 보세요.</string>
+    <string name="cel_cast_identidade">이 TV의 신원이 바뀌었습니다. 먼저 TV에서 승인하세요.</string>
+    <string name="cel_cast_acabou">전송이 끝났습니다.</string>
+    <string name="cel_cast_parar">전송 중지</string>
+    <string name="cel_cast_parada">전송을 중지했습니다.</string>
+    <string name="cel_cast_sem_sinal">TV에 연결할 수 없습니다. 집 Wi-Fi에서만 작동합니다.</string>
+    <string name="cel_cast_de_novo">다시 찾기</string>
 </resources>

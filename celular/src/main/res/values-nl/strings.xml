@@ -89,4 +89,19 @@
     <string name="cel_apps_carregando">Laden…</string>
     <string name="cel_apps_vazio">Geen apps om te openen</string>
     <string name="cel_apps_so_em_casa">Werkt alleen op je wifi thuis</string>
+    <string name="cel_cast_botao">Naar een andere tv casten</string>
+    <string name="cel_cast_titulo">Naar een andere tv casten</string>
+    <string name="cel_cast_procurando">Tv’s zoeken op je wifi…</string>
+    <string name="cel_cast_nenhuma">Geen andere tv gevonden. Zorg dat hij aan staat en op hetzelfde wifi zit.</string>
+    <string name="cel_cast_so_em_casa">Werkt alleen op je wifi thuis</string>
+    <string name="cel_cast_nada">Er speelt niets op deze tv dat je kunt casten.</string>
+    <string name="cel_cast_enviando">Verzenden naar %1$s…</string>
+    <string name="cel_cast_tocando">Speelt op %1$s</string>
+    <string name="cel_cast_falhou">%1$s kon dit niet afspelen. Probeer een andere zender of tv.</string>
+    <string name="cel_cast_identidade">Deze tv heeft een andere identiteit. Keur dat eerst goed op de tv.</string>
+    <string name="cel_cast_acabou">Het casten is beëindigd.</string>
+    <string name="cel_cast_parar">Casten stoppen</string>
+    <string name="cel_cast_parada">Casten gestopt.</string>
+    <string name="cel_cast_sem_sinal">Je tv is niet bereikbaar. Werkt alleen op je wifi thuis.</string>
+    <string name="cel_cast_de_novo">Opnieuw zoeken</string>
 </resources>

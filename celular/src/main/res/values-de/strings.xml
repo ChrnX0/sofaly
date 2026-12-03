@@ -85,4 +85,19 @@
     <string name="cel_apps_carregando">Wird geladen…</string>
     <string name="cel_apps_vazio">Keine Apps zum Öffnen</string>
     <string name="cel_apps_so_em_casa">Funktioniert nur im WLAN zu Hause</string>
+    <string name="cel_cast_botao">Auf anderen Fernseher übertragen</string>
+    <string name="cel_cast_titulo">Auf anderen Fernseher übertragen</string>
+    <string name="cel_cast_procurando">Suche nach Fernsehern im WLAN…</string>
+    <string name="cel_cast_nenhuma">Kein weiterer Fernseher gefunden. Er muss eingeschaltet und im selben WLAN sein.</string>
+    <string name="cel_cast_so_em_casa">Funktioniert nur im WLAN zu Hause</string>
+    <string name="cel_cast_nada">Auf diesem Fernseher läuft nichts, das sich übertragen ließe.</string>
+    <string name="cel_cast_enviando">Senden an %1$s…</string>
+    <string name="cel_cast_tocando">Läuft auf %1$s</string>
+    <string name="cel_cast_falhou">%1$s konnte das nicht abspielen. Versuche einen anderen Sender oder Fernseher.</string>
+    <string name="cel_cast_identidade">Dieser Fernseher hat seine Identität geändert. Bestätige das zuerst am Fernseher.</string>
+    <string name="cel_cast_acabou">Die Übertragung wurde beendet.</string>
+    <string name="cel_cast_parar">Übertragung beenden</string>
+    <string name="cel_cast_parada">Übertragung beendet.</string>
+    <string name="cel_cast_sem_sinal">Dein Fernseher ist nicht erreichbar. Funktioniert nur im WLAN zu Hause.</string>
+    <string name="cel_cast_de_novo">Erneut suchen</string>
 </resources>

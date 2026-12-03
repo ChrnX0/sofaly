@@ -85,4 +85,19 @@
     <string name="cel_apps_carregando">読み込み中…</string>
     <string name="cel_apps_vazio">開けるアプリがありません</string>
     <string name="cel_apps_so_em_casa">自宅のWi-Fiでのみ使えます</string>
+    <string name="cel_cast_botao">別のテレビにキャスト</string>
+    <string name="cel_cast_titulo">別のテレビにキャスト</string>
+    <string name="cel_cast_procurando">Wi-Fi 上のテレビを探しています…</string>
+    <string name="cel_cast_nenhuma">ほかのテレビが見つかりません。電源が入っていて同じ Wi-Fi に接続されているか確認してください。</string>
+    <string name="cel_cast_so_em_casa">自宅の Wi-Fi でのみ使えます</string>
+    <string name="cel_cast_nada">このテレビにはキャストできる再生中のものがありません。</string>
+    <string name="cel_cast_enviando">%1$s に送信中…</string>
+    <string name="cel_cast_tocando">%1$s で再生中</string>
+    <string name="cel_cast_falhou">%1$s で再生できませんでした。別のチャンネルかテレビを試してください。</string>
+    <string name="cel_cast_identidade">このテレビの識別情報が変わりました。まずテレビ本体で承認してください。</string>
+    <string name="cel_cast_acabou">キャストが終了しました。</string>
+    <string name="cel_cast_parar">キャストを停止</string>
+    <string name="cel_cast_parada">キャストを停止しました。</string>
+    <string name="cel_cast_sem_sinal">テレビに接続できません。自宅の Wi-Fi でのみ使えます。</string>
+    <string name="cel_cast_de_novo">もう一度探す</string>
 </resources>

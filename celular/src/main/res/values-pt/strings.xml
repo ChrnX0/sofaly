@@ -89,4 +89,19 @@
     <string name="cel_apps_carregando">Carregando…</string>
     <string name="cel_apps_vazio">Nenhum app para abrir</string>
     <string name="cel_apps_so_em_casa">Só funciona no Wi-Fi de casa</string>
+    <string name="cel_cast_botao">Transmitir para outra TV</string>
+    <string name="cel_cast_titulo">Transmitir para outra TV</string>
+    <string name="cel_cast_procurando">Procurando TVs no seu Wi-Fi…</string>
+    <string name="cel_cast_nenhuma">Nenhuma outra TV encontrada. Confira se está ligada e no mesmo Wi-Fi.</string>
+    <string name="cel_cast_so_em_casa">Só funciona no Wi-Fi de casa</string>
+    <string name="cel_cast_nada">Nada está tocando nesta TV para transmitir.</string>
+    <string name="cel_cast_enviando">Enviando para %1$s…</string>
+    <string name="cel_cast_tocando">Tocando em %1$s</string>
+    <string name="cel_cast_falhou">%1$s não conseguiu tocar isto. Tente outro canal ou outra TV.</string>
+    <string name="cel_cast_identidade">Esta TV mudou de identidade. Aprove primeiro na própria TV.</string>
+    <string name="cel_cast_acabou">A transmissão acabou.</string>
+    <string name="cel_cast_parar">Parar a transmissão</string>
+    <string name="cel_cast_parada">Transmissão parada.</string>
+    <string name="cel_cast_sem_sinal">Não deu para falar com a sua TV. Só funciona no Wi-Fi de casa.</string>
+    <string name="cel_cast_de_novo">Procurar de novo</string>
 </resources>

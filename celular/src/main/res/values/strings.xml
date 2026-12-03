@@ -90,4 +90,19 @@
     <string name="cel_apps_carregando">Loading…</string>
     <string name="cel_apps_vazio">No apps to open</string>
     <string name="cel_apps_so_em_casa">Only works on your home Wi-Fi</string>
+    <string name="cel_cast_botao">Cast to another TV</string>
+    <string name="cel_cast_titulo">Cast to another TV</string>
+    <string name="cel_cast_procurando">Looking for TVs on your Wi-Fi…</string>
+    <string name="cel_cast_nenhuma">No other TV found. Make sure it is on and on the same Wi-Fi.</string>
+    <string name="cel_cast_so_em_casa">Only works on your home Wi-Fi</string>
+    <string name="cel_cast_nada">Nothing is playing on this TV to cast.</string>
+    <string name="cel_cast_enviando">Sending to %1$s…</string>
+    <string name="cel_cast_tocando">Playing on %1$s</string>
+    <string name="cel_cast_falhou">%1$s could not play this. Try another channel or TV.</string>
+    <string name="cel_cast_identidade">This TV changed identity. Approve it on the TV first.</string>
+    <string name="cel_cast_acabou">The cast ended.</string>
+    <string name="cel_cast_parar">Stop casting</string>
+    <string name="cel_cast_parada">Casting stopped.</string>
+    <string name="cel_cast_sem_sinal">Could not reach your TV. Only works on your home Wi-Fi.</string>
+    <string name="cel_cast_de_novo">Search again</string>
 </resources>
