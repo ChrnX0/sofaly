@@ -319,10 +319,34 @@ class CastRunnerTest {
         r.tick(6_001); assertEquals(CastSession.State.Ended, s.state); assertTrue(l.closed)
     }
 
-    @Test fun cancelarComAppNoArMandaStopEFechaNaHora() {
+    private fun semApp() = CastMessage("receiver-0", "sender-0", CastProtocol.NS_RECEIVER, """{"type":"RECEIVER_STATUS","status":{}}""")
+    private fun stops(l: Link) = l.sent.count { org.json.JSONObject(it.payload).optString("type") == "STOP" }
+
+    // O STOP sai, mas a conexão só fecha quando o aparelho confirma que o app saiu (fechar na hora perdia a confirmação e a nova tentativa)
+    @Test fun cancelarComAppNoArMandaStopEEsperaAConfirmacao() {
         val l = Link(); val s = CastSession(job); val r = CastRunner(s, l)
         r.start(0); r.onMessage(rs("CC1AD845"), 100); r.stop(200)
-        assertEquals("STOP", org.json.JSONObject(l.sent.last().payload).getString("type")); assertTrue(l.closed)
+        assertEquals("STOP", org.json.JSONObject(l.sent.last().payload).getString("type"))
+        assertFalse(l.closed); assertTrue(r.closing()); assertEquals(CastSession.State.Ended, s.state)
+        r.onMessage(rs("CC1AD845"), 300); assertFalse(l.closed)   // ainda com o app: não é confirmação
+        r.onMessage(semApp(), 400); assertTrue(l.closed); assertFalse(r.closing())
+    }
+
+    @Test fun semConfirmacaoRepeteOStopUmaVezEFechaNoPrazo() {
+        val l = Link(); val s = CastSession(job); val r = CastRunner(s, l, ackWaitMs = 4_000, ackRetryMs = 1_500)
+        r.start(0); r.onMessage(rs("CC1AD845"), 100); r.stop(200)
+        assertEquals(1, stops(l)); r.tick(1_000); assertEquals(1, stops(l))
+        r.tick(1_800); assertEquals(2, stops(l)); r.tick(3_000); assertEquals(2, stops(l)); assertFalse(l.closed)
+        r.tick(4_300); assertTrue(l.closed); assertFalse(r.closing())
+    }
+
+    @Test fun stopQueNaoSaiFechaNaHoraEGuardaOErro() {
+        val l = object : CastLink { var closed = false
+            override fun send(m: CastMessage) { if (org.json.JSONObject(m.payload).optString("type") == "STOP") throw IOException("conexão fechada") }
+            override fun close() { closed = true } }
+        val s = CastSession(job); val r = CastRunner(s, l)
+        r.start(0); r.onMessage(rs("CC1AD845"), 100); r.stop(200)
+        assertTrue(l.closed); assertEquals("conexão fechada", r.stopError)
     }
 
     @Test fun midiaQueAcabaManaStopAntesDeFecharOLink() {

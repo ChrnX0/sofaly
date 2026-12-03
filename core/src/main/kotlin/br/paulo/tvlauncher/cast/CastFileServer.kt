@@ -71,10 +71,11 @@ class CastFileServer(
                 c.soTimeout = 15_000
                 val head = readHead(c.getInputStream()) ?: return
                 val out = c.getOutputStream()
-                if (head.startsWith("GET " + CastRelay.PREFIX) || head.startsWith("HEAD " + CastRelay.PREFIX)) { serveRelay(head, out); return }
+                if (head.startsWith("GET " + CastRelay.PREFIX) || head.startsWith("HEAD " + CastRelay.PREFIX) || head.startsWith("OPTIONS " + CastRelay.PREFIX)) { serveRelay(head, out); return }
                 val r = share.answer(head)
                 val sb = StringBuilder("HTTP/1.1 ${r.status} ${CastShare.statusText(r.status)}\r\n")
                 r.headers.forEach { (k, v) -> sb.append(k).append(": ").append(v).append("\r\n") }
+                sb.append(CORS)
                 sb.append("Connection: close\r\n\r\n")
                 out.write(sb.toString().toByteArray(Charsets.ISO_8859_1))
                 val e = r.body ?: run { out.flush(); return }
@@ -98,11 +99,13 @@ class CastFileServer(
         fun plain(status: Int, vararg h: Pair<String, String>) {
             val sb = StringBuilder("HTTP/1.1 $status ${CastShare.statusText(status)}\r\n")
             (mapOf("Content-Length" to "0") + h).forEach { (k, v) -> sb.append(k).append(": ").append(v).append("\r\n") }
-            out.write(sb.append("Connection: close\r\n\r\n").toString().toByteArray(Charsets.ISO_8859_1)); out.flush()
+            out.write(sb.append(CORS).append("Connection: close\r\n\r\n").toString().toByteArray(Charsets.ISO_8859_1)); out.flush()
         }
         val lines = head.split("\r\n", "\n")
         val parts = lines.first().split(' ')
         val get = parts[0] == "GET"
+        // Pré-voo do navegador do receptor (ele busca a lista HLS por XHR e o Range força a consulta): sem isto ele bloqueia tudo.
+        if (parts[0] == "OPTIONS") return plain(204, "Access-Control-Allow-Methods" to "GET, HEAD, OPTIONS", "Access-Control-Allow-Headers" to "Range, Content-Type, Accept, Origin", "Access-Control-Max-Age" to "600")
         val seg = parts.getOrNull(1)?.substringBefore('?')?.split('/') ?: return plain(400)
         if (seg.size != 4 || seg[1] != "relay") return plain(404)
         val target = relay.find(seg[2]) ?: return plain(404)
@@ -124,7 +127,7 @@ class CastFileServer(
                     val me = "http://" + (hostFor() ?: "0.0.0.0") + ":" + (server?.localPort ?: 0)
                     val body = CastRelay.rewritePlaylist(text, up.url) { u -> me + relay.add(u, target.userAgent) }
                         .toByteArray(Charsets.UTF_8)
-                    val sb = StringBuilder("HTTP/1.1 200 OK\r\nContent-Type: application/vnd.apple.mpegurl\r\nContent-Length: ${body.size}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n")
+                    val sb = StringBuilder("HTTP/1.1 200 OK\r\nContent-Type: application/vnd.apple.mpegurl\r\nContent-Length: ${body.size}\r\nCache-Control: no-store\r\n${CORS}Connection: close\r\n\r\n")
                     out.write(sb.toString().toByteArray(Charsets.ISO_8859_1))
                     if (get) out.write(body)
                     out.flush(); answered = true; return@f
@@ -134,7 +137,7 @@ class CastFileServer(
                 up.header("Content-Length")?.takeIf { l -> l.all { it.isDigit() } && l.isNotEmpty() }?.let { sb.append("Content-Length: ").append(it).append("\r\n") }
                 up.header("Content-Range")?.let { sb.append("Content-Range: ").append(it).append("\r\n") }
                 up.header("Accept-Ranges")?.let { sb.append("Accept-Ranges: ").append(it).append("\r\n") }
-                sb.append("Cache-Control: no-store\r\nConnection: close\r\n\r\n")
+                sb.append("Cache-Control: no-store\r\n").append(CORS).append("Connection: close\r\n\r\n")
                 out.write(sb.toString().toByteArray(Charsets.ISO_8859_1)); answered = true
                 if (get) up.stream()?.use { inp ->
                     val buf = ByteArray(32 * 1024)
@@ -145,6 +148,11 @@ class CastFileServer(
         } catch (e: java.io.IOException) {
             if (!answered) runCatching { plain(502) }   // o Chromecast fechando no meio, ou a origem caindo
         }
+    }
+
+    private companion object {
+        /** O navegador do receptor lê lista HLS e segmentos por XHR a partir de outra origem: sem CORS ele bloqueia. Só vale na LAN, com ficha/endereço secreto. */
+        const val CORS = "Access-Control-Allow-Origin: *\r\nAccess-Control-Expose-Headers: Content-Length, Content-Range, Accept-Ranges\r\n"
     }
 
     private fun readHead(i: InputStream): String? {

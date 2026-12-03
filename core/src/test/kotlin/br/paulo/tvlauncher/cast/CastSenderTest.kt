@@ -60,6 +60,8 @@ class CastSenderTest {
         until { s.state is CastSession.State.Playing }
         s.stop()
         until { d.types().contains("STOP") }
+        assertFalse("espera o aparelho confirmar antes de fechar", d.closed)
+        d.deliver(CastMessage("receiver-0", "sender-0", CastProtocol.NS_RECEIVER, """{"type":"RECEIVER_STATUS","status":{}}"""))
         until { d.closed }
         assertEquals(CastSession.State.Ended, s.state)
     }
