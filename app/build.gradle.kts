@@ -117,9 +117,15 @@ android {
     // (CidadesOffline.kt) fica em src/main/assets desde 19/11/2026: todo build acha a cidade/CEP sem serviço de fora.
     // Sem flavor de propósito: com flavor todas as tarefas mudariam de nome (assembleRelease, testReleaseUnitTest) e os
     // workflows e scripts da Sala quebrariam.
+    if (project.hasProperty("playTest") && !project.hasProperty("play")) throw GradleException("-PplayTest só com -Pplay")
     if (project.hasProperty("play")) {
         if (project.hasProperty("legacy")) throw GradleException("-Pplay e -Plegacy não combinam: a Play é só tv.sofaly.launcher")
         defaultConfig.applicationId = "tv.sofaly.launcher"
+        // Cópia de conferência da versão da Play (`-PplayTest`, 03/12/2026, workflow play-test.yml): outro pacote
+        // (tv.sofaly.launcher.playtest), para instalar AO LADO do launcher da Sala sem tocar nele. Com o mesmo pacote,
+        // a mesma chave substituiria o launcher da Sala (Device Owner incluído) pela versão da Play. Os provedores usam
+        // ${applicationId}, então não colidem; a permissão de assinatura MIGRATION repetida vale porque a chave é a mesma.
+        if (project.hasProperty("playTest")) defaultConfig.applicationIdSuffix = ".playtest"
         sourceSets.getByName("main").assets.srcDir("src/play/assets")
         sourceSets.getByName("release").manifest.srcFile("src/play/AndroidManifest.xml")
         sourceSets.getByName("debug").manifest.srcFile("src/play/AndroidManifest.xml")

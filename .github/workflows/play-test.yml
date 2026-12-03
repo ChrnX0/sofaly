@@ -1,0 +1,155 @@
+# Cópia de conferência da versão da Play (03/12/2026). Pedido da Revisão: sem um APK da variante Play (-Pplay) que se
+# instale na Sala, ninguém confere o que a loja vai mostrar (plano Básico sem assinatura, Cuidar de longe reduzido...).
+#
+# O que sai: a variante Play com OUTRO pacote, tv.sofaly.launcher.playtest (-PplayTest), assinada com a mesma chave
+# dos Releases. Por que outro pacote: com tv.sofaly.launcher e a mesma chave, o `adb install` SUBSTITUIRIA o launcher
+# da Sala (com Device Owner) pela versão da Play. Com pacote próprio ela entra ao lado, como um app comum: sem Device
+# Owner, sem acessibilidade ligada e sem virar HOME (o dono mantém a HOME da Sala). Remover depois não mexe no
+# launcher da Sala.
+#
+# Onde sai: um pré-lançamento com tag "play-test-<versionCode>" e os arquivos sofaly-play-test*.apk. Nenhuma TV pega:
+# o Atualizador só aceita tag "v<número>" (CanalAtualizacao.codigo) e arquivos sofaly-launcher*.apk; o "Promover" só
+# aceita tag v<número>. A variante Play também não se atualiza sozinha (BuildConfig.PLAY): instala-se de novo à mão.
+#
+# Rodar: Actions > "Play test" > Run workflow na main. Em outra branch ou num PR só compila (chave de debug) e deixa
+# o APK como artefato, sem publicar: serve para ver se a variante Play compila.
+name: Play test
+
+on:
+  workflow_dispatch:
+  # PR que mexe neste workflow ou no que só a variante Play usa: compila (sem chave, sem publicar) para ver se ela
+  # ainda monta. O CI de sempre nunca compila com -Pplay.
+  pull_request:
+    paths:
+      - '.github/workflows/play-test.yml'
+      - 'app/src/play/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: play-test-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # Mesmo Environment do "Build e Release": a chave e as chaves dos serviços só existem na main.
+    environment: ${{ github.ref == 'refs/heads/main' && 'publicar' || '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      codigo: ${{ steps.info.outputs.codigo }}
+      tem_chave: ${{ steps.chave.outputs.tem_chave }}
+      commit: ${{ steps.info.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Componentes do Android SDK
+        run: |
+          SDKM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-36" "platforms;android-37.0" "build-tools;36.0.0"
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: tunel/go.mod
+          cache-dependency-path: tunel/go.sum
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Chave de assinatura
+        id: chave
+        if: github.ref == 'refs/heads/main'
+        env:
+          KEYSTORE_B64: ${{ secrets.ASSINATURA_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then echo "::error::Sem o segredo ASSINATURA_KEYSTORE_B64"; exit 1; fi
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/assinatura.keystore"
+          echo "ASSINATURA_ARQUIVO=$RUNNER_TEMP/assinatura.keystore" >> "$GITHUB_ENV"
+          echo "tem_chave=1" >> "$GITHUB_OUTPUT"
+
+      - name: Compilar a variante Play (pacote de conferência)
+        env:
+          ASSINATURA_SENHA: ${{ github.ref == 'refs/heads/main' && secrets.ASSINATURA_SENHA || '' }}
+          ASSINATURA_ALIAS: ${{ github.ref == 'refs/heads/main' && secrets.ASSINATURA_ALIAS || '' }}
+          # As mesmas chaves de serviço do Release (a variante Play esvazia sozinha as que a loja não pode usar).
+          TMDB_CHAVE: ${{ github.ref == 'refs/heads/main' && secrets.TMDB_CHAVE || '' }}
+          TRAKT_ID: ${{ github.ref == 'refs/heads/main' && secrets.TRAKT_ID || '' }}
+          TRAKT_SEGREDO: ${{ github.ref == 'refs/heads/main' && secrets.TRAKT_SEGREDO || '' }}
+          SIMKL_ID: ${{ github.ref == 'refs/heads/main' && secrets.SIMKL_ID || '' }}
+          OPENSUBTITLES_CHAVE: ${{ github.ref == 'refs/heads/main' && secrets.OPENSUBTITLES_CHAVE || '' }}
+          SUPORTE_EMAIL: ${{ vars.SUPORTE_EMAIL || '' }}
+        run: |
+          chmod +x gradlew
+          gradlew=./gradlew; [ -f scripts/gradle-retry.sh ] && gradlew="bash scripts/gradle-retry.sh"
+          CODIGO=$(( ($(date +%s) * 1000 - 1767225600000) / 60000 ))
+          echo "VERSION_CODE=$CODIGO" >> "$GITHUB_ENV"
+          $gradlew :app:assembleRelease -Pplay -PplayTest -PversionCode=$CODIGO --no-daemon --stacktrace
+          mkdir -p publicar
+          cp app/build/outputs/apk/release/app-armeabi-v7a-release.apk publicar/sofaly-play-test.apk
+          cp app/build/outputs/apk/release/app-arm64-v8a-release.apk publicar/sofaly-play-test-arm64.apk
+
+      - name: Conferir pacote e versão
+        id: info
+        run: |
+          AAPT=$(ls "$ANDROID_HOME"/build-tools/36.0.0/aapt2)
+          for APK in sofaly-play-test.apk sofaly-play-test-arm64.apk; do
+            PKG=$("$AAPT" dump badging "publicar/$APK" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")
+            VC=$("$AAPT" dump badging "publicar/$APK" | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p")
+            # Nunca o pacote da Sala nem o antigo: só a cópia de conferência pode sair daqui.
+            if [ "$PKG" != "tv.sofaly.launcher.playtest" ]; then echo "::error::$APK é $PKG, esperado tv.sofaly.launcher.playtest"; exit 1; fi
+            if [ "$VC" != "$VERSION_CODE" ]; then echo "::error::$APK versionCode $VC, esperado $VERSION_CODE"; exit 1; fi
+            # A variante Play não pede instalar apps (src/play/AndroidManifest.xml).
+            if "$AAPT" dump permissions "publicar/$APK" | grep -q REQUEST_INSTALL_PACKAGES; then echo "::error::$APK pede REQUEST_INSTALL_PACKAGES: não é a variante Play"; exit 1; fi
+            (cd publicar && sha256sum "$APK" | cut -d' ' -f1 > "$APK.sha256")
+            echo "$APK  $PKG  versionCode=$VC  $(stat -c%s "publicar/$APK") bytes"
+          done
+          echo "codigo=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: play-test-${{ steps.info.outputs.codigo }}
+          path: publicar/
+          retention-days: 14
+
+  publicar:
+    needs: build
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.tem_chave == '1'
+    environment: espelho
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: play-test-${{ needs.build.outputs.codigo }}
+
+      - name: Publicar o pré-lançamento de conferência
+        env:
+          GH_TOKEN: ${{ vars.REPO_PUBLICO && secrets.PUBLICO_TOKEN || github.token }}
+          DESTINO: ${{ vars.REPO_PUBLICO || github.repository }}
+          V: ${{ needs.build.outputs.codigo }}
+          COMMIT: ${{ needs.build.outputs.commit }}
+        run: |
+          TAG="play-test-$V"
+          # Tag nunca "v<número>": essa é a das TVs (Atualizador.kt). Conferido de novo aqui por segurança.
+          if printf '%s' "$TAG" | grep -Eq '^v'; then echo "::error::tag $TAG pareceria um Release das TVs"; exit 1; fi
+          if [ "$DESTINO" = "$GITHUB_REPOSITORY" ]; then ALVO_TAG="--target $COMMIT"; else ALVO_TAG=""; fi
+          printf 'Cópia de conferência da versão da Play (pacote tv.sofaly.launcher.playtest), commit %s.\nNão é para TVs: nenhuma TV instala isto sozinha. Instalar à mão, ao lado do launcher.\n' "${COMMIT::7}" > notas.md
+          gh release create "$TAG" --prerelease --latest=false \
+            sofaly-play-test.apk sofaly-play-test.apk.sha256 \
+            sofaly-play-test-arm64.apk sofaly-play-test-arm64.apk.sha256 \
+            --repo "$DESTINO" --title "Play test (build $V)" --notes-file notas.md $ALVO_TAG
+          # Só as 2 cópias mais novas ficam: o canal de teste das TVs lê só as 15 primeiras da lista de Releases
+          # (CanalAtualizacao.POR_PAGINA), e cópias de conferência acumuladas empurrariam os v<número> para fora dela.
+          gh api "repos/$DESTINO/releases?per_page=100" --jq '.[] | select(.tag_name | startswith("play-test-")) | .tag_name' \
+            | tail -n +3 | while read -r velha; do gh release delete "$velha" --repo "$DESTINO" --yes --cleanup-tag; done
