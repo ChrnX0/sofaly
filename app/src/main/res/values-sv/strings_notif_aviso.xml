@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de ligar o ouvinte de notificações (Play): NotificacaoAvisoActivity. -->
+<resources>
+    <string name="notif_aviso_titulo">Låta Sofaly läsa aviseringar?</string>
+    <string name="notif_aviso_texto">Sofaly kan läsa aviseringarna från dina appar (app, rubrik och text) för att visa dem på skärmsläckaren och i snabbpanelen, och se vad andra appar spelar (titel och artist) för \"Spelas nu\". De finns bara kvar i tv:ns minne: Sofaly sparar dem inte och skickar dem ingenstans. Du kan stänga av det när som helst under Åtkomst till aviseringar i Androids inställningar.</string>
+    <string name="notif_aviso_sim">Jag godkänner</string>
+    <string name="notif_aviso_nao">Inte nu</string>
+</resources>

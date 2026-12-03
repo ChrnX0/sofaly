@@ -35,4 +35,5 @@
     <string name="l72_guia_nada_agora">%1$s: gerade nichts im Programmführer</string>
     <string name="l72_guia_depois">Danach: %1$s (%2$s)</string>
     <string name="l75_pilula">Läuft gerade: %1$s, %2$s.</string>
+    <string name="l75_pilula_paused">Pausiert: %1$s, %2$s.</string>
 </resources>

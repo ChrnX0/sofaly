@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="isl_tocando_telas">Sedang diputar di layar lain</string>
-    <string name="isl_tocando_telas_det">Menampilkan lagu atau radio yang sedang diputar dengan huruf kecil di bawah pulau pada layar daftar. Hanya muncul saat ada yang diputar dan tidak pernah menutupi isi layar.</string>
+    <string name="isl_tocando_telas_det">Menampilkan lagu atau radio yang sedang diputar dengan huruf kecil di bawah jam pulau pada layar daftar. Hanya muncul saat ada yang diputar dan tidak pernah menutupi isi layar.</string>
 </resources>

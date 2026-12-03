@@ -13,6 +13,7 @@ import br.paulo.tvlauncher.home.CruzLogica
 import br.paulo.tvlauncher.home.SonsCruz
 import br.paulo.tvlauncher.listen.CapaOuvir
 import br.paulo.tvlauncher.listen.CruzOuvir
+import br.paulo.tvlauncher.listen.EpisodeStatus
 import br.paulo.tvlauncher.listen.IconeOuvir
 import br.paulo.tvlauncher.listen.MeuJornal
 import br.paulo.tvlauncher.listen.MenuSom
@@ -301,15 +302,24 @@ class PodcastsActivity : Activity() {
         else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
 
+    /**
+     * O que a linha do episódio diz ([EpisodeStatus]). O do player segue o estado real dele (caça 03/12/2026, Sala:
+     * pausado, o "Continuar" seguia "● Tocando agora"): pausado diz "Pausado" e quanto falta; o [aoMudarSom] remonta a
+     * cada pausar/continuar, e parar ou chegar ao fim solta o episódio (volta a valer o gravado).
+     */
     private fun estadoEp(feed: String, ep: PodcastFeed.Episodio): Pair<String?, Float?> {
-        val tocandoEste = OuvirServico.instancia?.episodio?.let { it.feed == feed && it.ep.guid == ep.guid } == true
-        val p = posicoes[Podcasts.chave(feed, ep.guid)]
-        return when {
-            tocandoEste -> "● " + getString(R.string.ouv_tocando_agora) to p?.takeIf { it.durMs > 0 }?.let { it.ms.toFloat() / it.durMs }
-            p?.ouvido == true -> "✓ " + getString(R.string.pod_ouvido).replaceFirstChar { it.titlecase(Locale.getDefault()) } to null
-            p != null && p.ms >= Podcasts.MIN_CONTINUAR_MS && p.durMs > 0 -> faltamJunto(p.durMs - p.ms) to p.ms.toFloat() / p.durMs
-            else -> duracaoEp(ep) to null
+        val s = OuvirServico.instancia
+        val doPlayer = s?.episodio?.let { it.feed == feed && it.ep.guid == ep.guid } == true
+        val live = if (doPlayer && s != null) EpisodeStatus.Live(s.pausado, s.posicaoMs, s.duracaoMs) else null
+        val st = EpisodeStatus.of(live, posicoes[Podcasts.chave(feed, ep.guid)])
+        val texto = when (st.kind) {
+            EpisodeStatus.Kind.PLAYING -> "● " + getString(R.string.ouv_tocando_agora)
+            EpisodeStatus.Kind.PAUSED -> CruzLogica.juntar(getString(R.string.ouv_pausado), st.remainingMs.takeIf { it > 0 }?.let { faltamJunto(it) })
+            EpisodeStatus.Kind.LISTENED -> "✓ " + getString(R.string.pod_ouvido).replaceFirstChar { it.titlecase(Locale.getDefault()) }
+            EpisodeStatus.Kind.REMAINING -> faltamJunto(st.remainingMs)
+            EpisodeStatus.Kind.DURATION -> duracaoEp(ep)
         }
+        return texto to st.progress
     }
 
     private fun itemEp(prefixo: String, feed: String, ep: PodcastFeed.Episodio, comPodcast: Boolean): CruzOuvir.Item {

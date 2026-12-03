@@ -11,7 +11,7 @@
     <string name="uso_completo_det">Tudo: controlo pelo telemóvel, aparelhos da casa, unidade de rede e opções avançadas.</string>
     <string name="uso_cuidar_longe">Cuidar à distância</string>
     <string name="uso_cuidar_longe_det">Desligado até quem aí vive aceitar na TV.</string>
-    <string name="uso_cartoes">Cartões grandes no ecrã inicial</string>
-    <string name="uso_cartoes_det">Poucos apps grandes, nome dito em voz alta e botão \"Pedir ajuda\". Para desligar, pede o PIN.</string>
+    <string name="uso_cartoes">Cartões grandes em vez do ecrã inicial</string>
+    <string name="uso_cartoes_det">Poucos apps grandes, nome dito em voz alta e botão \"Pedir ajuda\" (depois de configurar um telemóvel da família). Para desligar, pede o PIN.</string>
     <string name="uso_trocar_det">Agora: %1$s.</string>
 </resources>

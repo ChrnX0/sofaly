@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="pi_ilha">Đảo trong video và radio</string>
-    <string name="pi_ilha_det">Khi thanh video hoặc màn hình tối của radio hiện ra, đảo ở trên cùng hiện giờ và chuyện trong nhà: chuông cửa, báo thức, trận đấu, lời nhắn</string>
+    <string name="pi_ilha_det">Khi thanh video hoặc màn hình tối của radio hiện ra, hòn đảo ở trên cùng hiện giờ và chuyện trong nhà: chuông cửa, báo thức, trận đấu, lời nhắn</string>
 </resources>

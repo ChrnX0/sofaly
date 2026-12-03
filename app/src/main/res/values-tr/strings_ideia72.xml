@@ -35,4 +35,5 @@
     <string name="l72_guia_nada_agora">%1$s: şu an yayın akışında bir şey yok</string>
     <string name="l72_guia_depois">Sonraki: %1$s (%2$s)</string>
     <string name="l75_pilula">Şimdi çalıyor: %1$s, %2$s.</string>
+    <string name="l75_pilula_paused">Duraklatıldı: %1$s, %2$s.</string>
 </resources>

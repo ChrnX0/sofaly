@@ -1067,6 +1067,9 @@
         <!-- Aviso com "Concordo" antes de abrir as configurações de Acessibilidade (AcessibilidadeAvisoActivity). -->
         <activity android:name=".AcessibilidadeAvisoActivity" android:exported="false" android:excludeFromRecents="true"
             android:taskAffinity="" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- Aviso com "Concordo" antes de ligar o ouvinte de notificações na versão da Play (NotificacaoAvisoActivity). -->
+        <activity android:name=".NotificacaoAvisoActivity" android:exported="false" android:excludeFromRecents="true"
+            android:taskAffinity="" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <activity android:name=".SaudeAvisoActivity" android:exported="false" android:excludeFromRecents="true"
             android:taskAffinity="" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <receiver android:name=".ManutencaoReceiver" android:exported="false" />
