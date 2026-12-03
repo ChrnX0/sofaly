@@ -55,9 +55,4 @@ app's OWN player audio over the home LAN (private IPs only, port 8097) to up to 
 no MediaProjection, no other apps' audio. "Video message" accepts a ≤30 s video from family via the home's own link,
 only after the resident turns it on, and stores it on the TV only. No new Android permissions.
 
-**10. Access and plans** — The Basic plan is free and needs no account. Pro and Ultra are subscriptions sold only with
-Google Play Billing and add features; they are not on sale during the closed test. All core screens (home, rest screen,
-weather, settings, help request) work without a subscription or sign-in. (To confirm on the Sala TV: what the Play build
-shows without a subscription.)
-
 Test access: no account needed. To see the help-from-afar flow, open Settings › Care from afar.
