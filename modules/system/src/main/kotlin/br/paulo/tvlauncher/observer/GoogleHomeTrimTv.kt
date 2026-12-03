@@ -28,7 +28,8 @@ object GoogleHomeTrimTv {
         val agora = System.currentTimeMillis()
         if (front == GoogleHomeTrim.PACKAGE) { lastFrontAt = agora; return }
         val p = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        if (!GoogleHomeTrim.shouldTrim(front, lastFrontAt, p.getLong("last_at", 0L), agora)) return
+        if (!GoogleHomeTrim.shouldTrim(front, lastFrontAt, p.getLong("last_at", 0L), agora,
+                homeHandedBack = br.paulo.tvlauncher.home.Home.devolvida(app))) return
         if (!running.compareAndSet(false, true)) return
         Fundo.rodar("google-home-trim") {
             try {

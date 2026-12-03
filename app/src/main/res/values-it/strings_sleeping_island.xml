@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slk_ilha">Stile del salvaschermo</string>
+    <string name="slk_ilha_det">Classico, o un solo elemento intelligente come l\'isola: l\'ora, il meteo e ciò che conta adesso</string>
+    <string name="slk_i_classic">Classico</string>
+    <string name="slk_i_corner">Isola nell\'angolo</string>
+    <string name="slk_i_center">Isola al centro</string>
+    <string name="slk_i_capsule">Capsula</string>
+    <string name="slk_i_card_below">Scheda sotto l\'ora</string>
+    <string name="slk_i_card_beside">Scheda accanto all\'ora</string>
+</resources>

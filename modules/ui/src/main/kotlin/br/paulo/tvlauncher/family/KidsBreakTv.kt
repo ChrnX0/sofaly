@@ -34,13 +34,9 @@ object KidsBreakTv {
     /** O modo infantil mora num arquivo do player (parental.json): lido no máximo a cada 30 s, não a cada janela. */
     @Volatile private var infantilCache = false
     @Volatile private var infantilLidoEm = 0L
-    /**
-     * O que a criança está vendo para a pausa: a última janela que muda a frente ([KidsBreak.mudaAFrente]). Não usa a
-     * classe do [JanelaNaFrente] direto porque um diálogo, o teclado ou a voz por cima do player ficavam como "a frente"
-     * depois de fechar (o player não manda evento novo) e a pausa parava de contar (revisão do #801).
-     */
-    @Volatile private var frentePacote: String? = null
-    @Volatile private var frenteClasse: String? = null
+    // O que a criança está vendo mora no [ViewingFront] (:system): o tempo de tela por dia usa a mesma frente (caça
+    // 02/12/2026). Não usa a classe do [JanelaNaFrente] direto porque um diálogo, o teclado ou a voz por cima do player
+    // ficavam como "a frente" depois de fechar (o player não manda evento novo) e a pausa parava de contar (revisão do #801).
 
     fun usoMin(ctx: Context) = KidsBreak.usoValido(Extras.numero(ctx, KidsBreak.CHAVE_USO, KidsBreak.PADRAO_USO))
     fun descansoMin(ctx: Context) = KidsBreak.descansoValido(Extras.numero(ctx, KidsBreak.CHAVE_DESCANSO, KidsBreak.PADRAO_DESCANSO))
@@ -146,11 +142,18 @@ object KidsBreakTv {
         KidsBreak.sobrepostos(translucidaNaFrente ?: (android.os.Build.VERSION.SDK_INT < 30 ||
             runCatching { br.paulo.tvlauncher.home.ScreenStyle.panel(ctx) }.getOrDefault(true)))
 
-    /** Uma janela de [pacote] ([classe] = a Activity) apareceu: arma o relógio e, na pausa, fecha o app que conta. */
-    fun janela(servico: AccessibilityService, pacote: CharSequence?, classe: CharSequence? = null) {
-        val p = pacote?.toString()
+    /**
+     * Uma janela de [pacote] ([classe] = a Activity) apareceu: anota a frente das regras da família ([ViewingFront]) se
+     * ela muda o que se vê. O serviço chama ANTES da hora de dormir, do tempo de tela e da pausa (caça 02/12/2026).
+     */
+    fun frente(servico: AccessibilityService, pacote: CharSequence?, classe: CharSequence?) {
+        val p = pacote?.toString() ?: return
         val c = classe?.toString()
-        if (KidsBreak.mudaAFrente(p, c, NOSSOS, teclados(servico), sobrepostos(servico))) { frentePacote = p; frenteClasse = c }
+        if (KidsBreak.mudaAFrente(p, c, NOSSOS, teclados(servico), sobrepostos(servico))) ViewingFront.set(p, c)
+    }
+
+    /** Uma janela apareceu (a frente já anotada por [frente]): arma o relógio e, na pausa, fecha o app que conta. */
+    fun janela(servico: AccessibilityService) {
         if (usoMin(servico) == 0) return
         armar(servico)
         if (!descansandoAgora(servico)) return
@@ -165,7 +168,8 @@ object KidsBreakTv {
             tique(servico.applicationContext)
             if (!descansandoAgora(servico)) return
         }
-        fecharNaPausa(servico, frentePacote, frenteClasse)
+        val (pacote, classe) = ViewingFront.atual()
+        fecharNaPausa(servico, pacote, classe)
     }
 
     private fun fecharNaPausa(servico: AccessibilityService, pacote: String?, classe: String?) {
@@ -185,10 +189,12 @@ object KidsBreakTv {
     /**
      * O serviço de acessibilidade (re)conectou: o processo acabou de subir. Arma já, sem esperar uma janela nova: com o
      * processo morto por falta de memória e o YouTube tocando, nenhuma janela chegava e a criança via 2 h sem tique
-     * (revisão do #806). A frente, até a 1ª janela, é a do [JanelaNaFrente].
+     * (revisão do #806). A frente, até a 1ª janela, é a do [JanelaNaFrente]. Semeia a frente mesmo com a pausa
+     * desligada: o tempo de tela por dia (TempoTelaTv.aoConectar, chamado logo depois) lê a mesma (caça 02/12/2026).
      */
     fun aoConectar(servico: AccessibilityService) {
-        if (usoMin(servico) > 0) { semearFrente(servico); armar(servico) }
+        semearFrente(servico)
+        if (usoMin(servico) > 0) armar(servico)
     }
 
     /**
@@ -197,14 +203,14 @@ object KidsBreakTv {
      * (revisão do 3º turno). A classe não vem (a janela não diz a Activity): para outros apps não precisa.
      */
     private fun semearFrente(servico: AccessibilityService) {
-        if (frentePacote != null || JanelaNaFrente.pacote != null) return
+        if (ViewingFront.pacote != null || JanelaNaFrente.pacote != null) return
         val p = runCatching {
             servico.windows.firstOrNull { it.type == android.view.accessibility.AccessibilityWindowInfo.TYPE_APPLICATION &&
                 KidsBreak.mudaAFrente(it.root?.packageName?.toString(), null, NOSSOS, teclados(servico), sobrepostos(servico)) }
                 ?.root?.packageName?.toString()
                 ?: servico.rootInActiveWindow?.packageName?.toString()
         }.getOrNull() ?: return
-        if (p !in NOSSOS && KidsBreak.mudaAFrente(p, null, NOSSOS, teclados(servico), sobrepostos(servico))) { frentePacote = p; frenteClasse = null }
+        if (p !in NOSSOS && KidsBreak.mudaAFrente(p, null, NOSSOS, teclados(servico), sobrepostos(servico))) ViewingFront.set(p, null)
     }
 
     /** A TV reiniciou desde o tique gravado: o elapsedRealtime voltou ou a conta de boots mudou. */
@@ -291,9 +297,8 @@ object KidsBreakTv {
         // sono profundo vem grande (a TV dormiu = descansou); depois de reiniciar a TV, o tempo desde o boot.
         val passo = if (reiniciou) KidsBreak.passoDepoisDoBoot(agoraMs, armadoEm) else KidsBreak.passoDesde(marca, agoraMs)
         // A frente da pausa (sem os sobrepostos); antes da 1ª janela deste processo, a do JanelaNaFrente ou a da tela.
-        if (frentePacote == null && JanelaNaFrente.pacote == null) TvAccessibility.service?.let { semearFrente(it) }
-        val pacote = frentePacote ?: JanelaNaFrente.pacote
-        val classe = if (frentePacote != null) frenteClasse else JanelaNaFrente.classe
+        if (ViewingFront.pacote == null && JanelaNaFrente.pacote == null) TvAccessibility.service?.let { semearFrente(it) }
+        val (pacote, classe) = ViewingFront.atual()
         val infantil = infantil(app)
         val usando = acesa && infantil && conta(app, pacote, classe)
         // Esperando a hora certa fora do descanso: a conta não anda (o uso da véspera não pode dar a pausa antes de a

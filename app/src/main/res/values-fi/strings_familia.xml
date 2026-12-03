@@ -27,4 +27,5 @@
     <string name="tm_crono_comecou">Sekuntikello käynnistetty: se näkyy aloitusnäytössä</string>
     <string name="tm_crono_marcou">Sekuntikello pysäytetty kohtaan %1$s</string>
     <string name="som_canal">Viimeinen suoran TV:n kanava</string>
+    <string name="tela_relogio_sem_dono">Ilman Device Owner -oikeutta television kelloa ei lukita: päivämäärää tai aikaa muuttamalla sen voi kiertää</string>
 </resources>

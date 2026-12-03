@@ -469,7 +469,6 @@
     <string name="filmes_assistido">Το έχω δει</string>
     <string name="filmes_selo_leg">ΥΠΟΤ</string>
     <string name="vod_sem_conta">Ο λογαριασμός αυτού του βίντεο δεν υπάρχει πια.</string>
-    <string name="vod_erro">Δεν ήταν δυνατή η αναπαραγωγή αυτού του βίντεο. ΠΙΣΩ για έξοδο.</string>
     <string name="vod_faixa">Κομμάτι</string>
     <string name="vod_audio">Ήχος</string>
     <string name="vod_legenda">Υπότιτλοι</string>

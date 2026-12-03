@@ -95,6 +95,10 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
     lateinit var linhaTocando: LinhaCfg
     linhaTocando = linha(getString(R.string.sh_tocando), getString(R.string.sh_tocando_det), chave = SleepingHome.nowPlaying(this)) {
         SleepingHome.setNowPlaying(this, !SleepingHome.nowPlaying(this)); linhaTocando.ligado(SleepingHome.nowPlaying(this))
+        // Sem o ouvinte de notificações o Android não mostra as sessões de mídia dos outros apps (Spotify, YouTube Music):
+        // ligar a linha liga o ouvinte também (antes só a chave da pílula da HOME ligava). Desligar não o tira: o painel
+        // rápido e outras opções também o usam (TocandoAgoraTv.ajustar confere quem ainda precisa).
+        if (SleepingHome.nowPlaying(this) && !TvNotifications.connected) { val app = applicationContext; Fundo.rodar { TocandoAgoraTv.ajustar(app, true) } }
     }
     c.addView(linhaTocando, lp())
     // Jeito dos widgets do descanso (25/11/2026): a hora (7 jeitos), o que passa embaixo e o canto (SleepingLook).
@@ -108,6 +112,9 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
         }
         c.addView(l, lp())
     }
+    // O descanso igual à Ilha (02/12/2026): o primeiro da lista, porque troca o desenho inteiro.
+    linhaLook(R.string.slk_ilha, R.string.slk_ilha_det, SleepingLook.KEY_ISLAND, SleepingLookNomes.ISLAND,
+        { SleepingLook.island(this).ordinal }, SleepingLook.Island.entries.map { it.name })
     linhaLook(R.string.slk_hora, R.string.slk_hora_det, SleepingLook.KEY_CLOCK, SleepingLookNomes.CLOCK,
         { SleepingLook.clock(this).ordinal }, SleepingLook.Clock.entries.map { it.name })
     linhaLook(R.string.slk_cartao, R.string.slk_cartao_det, SleepingLook.KEY_CARD, SleepingLookNomes.CARD,

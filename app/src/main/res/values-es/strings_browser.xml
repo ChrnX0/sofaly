@@ -25,6 +25,7 @@
     <string name="browser_kids_pin">PIN de los padres para permitir este sitio</string>
     <string name="browser_insecure">No seguro · %1$s</string>
     <string name="browser_ssl_error">%1$s: certificado no válido, página bloqueada</string>
+    <string name="browser_page_crashed">%1$s dejó de funcionar (demasiado pesada para la TV)</string>
     <string name="browser_send_phone">Enviar al móvil</string>
     <string name="browser_send_phone_msg">Apunta la cámara del móvil al código para abrir %1$s allí.</string>
     <string name="browser_send_phone_none">Abre primero una página web</string>

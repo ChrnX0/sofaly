@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"TV에서 거부되었거나 60초 동안 아무도 응답하지 않았습니다",
 "nenhum app da TV abre este link":"이 링크를 여는 TV 앱이 없습니다",
 "nenhum campo de texto em foco na TV":"TV에 선택된 텍스트 입력란이 없습니다",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"비밀번호 입력란에 이미 글자가 있습니다: 입력란을 비우고 비밀번호 전체를 한 번에 보내세요",
 "nome do perfil":"프로필 이름",
 "nome ou endereço inválidos":"잘못된 이름 또는 주소",
 "não achei essa cidade":"그 도시를 찾지 못했습니다",
@@ -2359,6 +2360,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"동영상 보내기…",
 "Nenhum vídeo ainda.":"아직 동영상이 없습니다.",
 "esse vídeo não existe":"그 동영상은 없습니다",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"TV의 “TV가 홈 화면에 머물 때”가 “홈이 천천히 어두워짐”으로 설정되어 있어 사진과 동영상이 표시되지 않습니다. 보려면 설정 › 화면 및 전원에서 “화면 보호기”로 바꾸세요.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","파일 $1개를 보냈습니다."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1이(가) TV에서 adb가 하는 일을 할 수 있게 됩니다."],

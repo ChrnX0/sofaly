@@ -2,6 +2,10 @@
 <resources>
     <string name="ao_titulo">Időjárási figyelmeztetés · %s</string>
     <string name="ao_corpo">%1$s · %2$s, eddig: %3$s</string>
+    <string name="ao_corpo_ate_dia">%1$s · %2$s, eddig: %3$s</string>
+    <string name="ao_corpo_periodo">%1$s · %2$s, %3$s</string>
+    <string name="ao_corpo_desde">%1$s · %2$s, ettől: %3$s</string>
+    <string name="ao_corpo_sem_fim">%1$s · %2$s, további értesítésig</string>
     <string name="ao_nivel_minor">Tájékoztatás</string>
     <string name="ao_nivel_moderate">Sárga figyelmeztetés</string>
     <string name="ao_nivel_severe">Narancs figyelmeztetés</string>

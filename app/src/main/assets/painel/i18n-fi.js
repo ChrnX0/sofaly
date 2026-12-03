@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"evätty TV:ssä, tai kukaan ei vastannut 60 s:ssa",
 "nenhum app da TV abre este link":"mikään TV:n sovellus ei avaa tätä linkkiä",
 "nenhum campo de texto em foco na TV":"TV:ssä ei ole kohdistettua tekstikenttää",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"salasanakentässä on jo tekstiä: tyhjennä kenttä ja lähetä koko salasana kerralla",
 "nome do perfil":"profiilin nimi",
 "nome ou endereço inválidos":"virheellinen nimi tai osoite",
 "não achei essa cidade":"tätä kaupunkia ei löytynyt",
@@ -2359,6 +2360,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"Lähetä videoita…",
 "Nenhum vídeo ainda.":"Ei vielä videoita.",
 "esse vídeo não existe":"sitä videota ei ole",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"TV:n asetus ”Kun TV jää aloitusnäyttöön” on tilassa ”Aloitusnäyttö tummuu”, joka ei näytä kuvia eikä videoita. Jos haluat nähdä ne, vaihda tilaksi ”Näytönsäästäjä” kohdassa Asetukset › Näyttö ja virta.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 tiedosto(a) lähetetty."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 voi tehdä televisiossa sen, mitä adb tekee."],

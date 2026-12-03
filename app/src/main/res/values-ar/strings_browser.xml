@@ -25,6 +25,7 @@
     <string name="browser_kids_pin">رمز PIN للوالدين للسماح بهذا الموقع</string>
     <string name="browser_insecure">غير آمن · %1$s</string>
     <string name="browser_ssl_error">%1$s: شهادة غير صالحة، تم حظر الصفحة</string>
+    <string name="browser_page_crashed">توقفت %1$s عن العمل (ثقيلة جدًا على التلفزيون)</string>
     <string name="browser_send_phone">إرسال إلى الهاتف</string>
     <string name="browser_send_phone_msg">وجّه كاميرا هاتفك إلى الرمز لفتح %1$s هناك.</string>
     <string name="browser_send_phone_none">افتح صفحة ويب أولًا</string>

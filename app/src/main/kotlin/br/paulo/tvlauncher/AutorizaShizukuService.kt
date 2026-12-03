@@ -52,7 +52,8 @@ class AutorizaShizukuService : AccessibilityService() {
         AcordarComLg.iniciar(this)   // LG ligada pelo controle dela acorda o Chromecast: volta também quando o processo renasce com a tela apagada
         UnifiCliente.vigiar(this) // aparelho novo no roteador UniFi (a cada 5 min, só com o aviso ligado no painel)
         FiltroNoturno.iniciar(this)
-        br.paulo.tvlauncher.family.KidsBreakTv.aoConectar(this)   // pausa no modo infantil: o relógio volta com o processo
+        br.paulo.tvlauncher.family.KidsBreakTv.aoConectar(this)   // pausa no modo infantil: o relógio volta com o processo (e semeia a frente)
+        TempoTelaTv.aoConectar(this)   // tempo de tela por dia: também volta com o processo, sem esperar janela nova (caça 02/12/2026)
         SaudeAcesso.vigiar(this)   // aviso "acesso remoto parado" (shell próprio / túnel), ver SaudeAcesso.kt
         ManutencaoNoturna.vigiar(this); ManutencaoNoturna.agendar(this)   // manutenção de madrugada + resumo de manhã
         CuidarDeLongeTv.iniciar(this)   // Cuidar de longe: lê a tecla de ajuda e agenda o próximo lembrete/aviso
@@ -70,15 +71,16 @@ class AutorizaShizukuService : AccessibilityService() {
         if (evento?.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
             Home.janelaApareceu(this, evento.packageName, evento.className)
             JanelaNaFrente.apareceu(evento.packageName, evento.className)   // quem está na frente (MCP, rotinas, Casa, saúde do acesso)
+            br.paulo.tvlauncher.family.KidsBreakTv.frente(this, evento.packageName, evento.className)   // a frente das regras da família (sem teclado e diálogos), antes delas
             ShizukuEmbutido.janelaApareceu(this, evento.packageName)   // shell emprestado sob demanda: cliente na frente sobe o servidor
             SomNavegacaoTv.pacoteNaFrente = evento.packageName?.toString()
             OnDemandTv.onWindow(this, evento.packageName)   // sob demanda: saiu da frente -> congela de novo depois de 2 min
             br.paulo.tvlauncher.observer.GoogleHomeTrimTv.onWindow(evento.packageName)   // launcher do Google: quando foi usado
             SaudeAcesso.janela(this, evento.packageName, evento.className)   // HOME na frente: hora boa para aviso pendente
             br.paulo.tvlauncher.home.TravaCartaoTv.janela(this, evento.packageName, evento.className)   // app travado por PIN aberto por outro caminho
-            HoraDormirTv.janela(this, evento.packageName)   // hora de dormir: app fora da lista volta para a HOME
-            TempoTelaTv.janela(this, evento.packageName)   // tempo de tela por dia (ideia 33): conta e fecha se acabou
-            br.paulo.tvlauncher.family.KidsBreakTv.janela(this, evento.packageName, evento.className)   // pausa no modo infantil: na pausa, app volta para a HOME
+            HoraDormirTv.janela(this, evento.packageName, evento.className)   // hora de dormir: app fora da lista volta para a HOME
+            TempoTelaTv.janela(this)   // tempo de tela por dia (ideia 33): conta e fecha se acabou
+            br.paulo.tvlauncher.family.KidsBreakTv.janela(this)   // pausa no modo infantil: na pausa, app volta para a HOME
             JogosTv.janela(this)   // modo jogo: entrou ou saiu de um jogo -> o filtro noturno se reavalia
             NaoPerturbeTv.janela(this)   // elevação 11.4: o filme acabou -> o resumo dos avisos que esperaram
             VigiaTrailer.janela(this, evento.packageName, evento.className)   // trailer no YouTube: saiu dele por outro caminho -> fecha o YouTube

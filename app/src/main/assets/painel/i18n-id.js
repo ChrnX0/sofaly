@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"ditolak di TV, atau tidak ada yang menjawab dalam 60 dtk",
 "nenhum app da TV abre este link":"tidak ada aplikasi TV yang membuka tautan ini",
 "nenhum campo de texto em foco na TV":"tidak ada kolom teks yang terfokus di TV",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"kolom kata sandi sudah berisi teks: kosongkan kolom lalu kirim seluruh kata sandi sekaligus",
 "nome do perfil":"nama profil",
 "nome ou endereço inválidos":"nama atau alamat tidak valid",
 "não achei essa cidade":"kota ini tidak ditemukan",
@@ -2359,6 +2360,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"Kirim video…",
 "Nenhum vídeo ainda.":"Belum ada video.",
 "esse vídeo não existe":"video itu tidak ada",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"Di TV, “Saat TV diam di layar utama” diatur ke “Layar utama meredup”, yang tidak menampilkan foto atau video. Untuk melihatnya, ganti ke “Screensaver” di Setelan › Layar dan daya.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 file terkirim."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 akan bisa melakukan di TV apa yang dilakukan adb."],

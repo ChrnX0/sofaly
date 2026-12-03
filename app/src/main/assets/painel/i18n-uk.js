@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"відхилено на телевізорі, або ніхто не відповів за 60 с",
 "nenhum app da TV abre este link":"жоден застосунок телевізора не відкриває це посилання",
 "nenhum campo de texto em foco na TV":"на телевізорі немає текстового поля у фокусі",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"у полі пароля вже є текст: очистьте поле й надішліть увесь пароль одразу",
 "nome do perfil":"назва профілю",
 "nome ou endereço inválidos":"неправильна назва або адреса",
 "não achei essa cidade":"не вдалося знайти це місто",
@@ -2359,6 +2360,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"Надіслати відео…",
 "Nenhum vídeo ainda.":"Відео ще немає.",
 "esse vídeo não existe":"такого відео немає",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"На телевізорі «Коли ТВ стоїть на головному екрані» має значення «Головний екран темнішає», а цей режим не показує фото й відео. Щоб їх бачити, виберіть «Заставка» в Налаштування › Екран і живлення.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","Надіслано файлів: $1."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 зможе робити на телевізорі те саме, що й adb."],

@@ -46,9 +46,23 @@ object HoraDormir {
         texto.orEmpty().split(',', ' ', '\n', ';').map { it.trim() }
             .filter { Regex("^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)+$").matches(it) }.toSet()
 
-    /** O app [pacote] deve ser fechado agora? */
-    fun bloqueia(ligado: Boolean, agoraMin: Int, inicio: Int, fim: Int, pacote: String?, permitidos: Set<String>): Boolean =
-        ligado && pacote != null && dentro(agoraMin, inicio, fim) && pacote !in ESSENCIAIS && pacote !in permitidos
+    /** O app [pacote] ([classe] = a tela, quando o sistema diz) deve ser fechado agora? */
+    fun bloqueia(ligado: Boolean, agoraMin: Int, inicio: Int, fim: Int, pacote: String?, permitidos: Set<String>,
+                 classe: String? = null): Boolean =
+        ligado && dentro(agoraMin, inicio, fim) && barra(pacote, classe, permitidos)
+
+    /**
+     * Esta tela fecha na hora de dormir (sem olhar o horário)? No nosso pacote, só as telas de assistir e jogar
+     * (KidsBreak.NOSSAS_QUE_CONTAM: player, Filmes, Séries, TV ao vivo oficial, navegador...): a HOME, os ajustes e os
+     * avisos seguem livres (caça 02/12/2026: o pacote inteiro era essencial, e a criança via o nosso player a noite toda).
+     * Sem a [classe], o nosso pacote não fecha (o lado que não faz laço com a HOME). Nosso pacote na lista dos pais: livre.
+     */
+    fun barra(pacote: String?, classe: String?, permitidos: Set<String>): Boolean {
+        if (pacote == null || pacote in permitidos) return false
+        if (pacote == AppIdentity.NEW_PACKAGE || pacote == AppIdentity.LEGACY_PACKAGE)
+            return classe?.substringAfterLast('.') in br.paulo.tvlauncher.family.KidsBreak.NOSSAS_QUE_CONTAM
+        return pacote !in ESSENCIAIS
+    }
 
     // ---- Horário por dia da semana (pedido do dono, 10/11/2026: "mantém o padrão, mas permita alterar por dia").
 
@@ -132,6 +146,14 @@ object TocandoAgora {
     /** A pílula aparece com título, tocando, ou pausada há no máximo [PAUSADA_MAX_MS] ([pausadaHaMs] < 0 = não se sabe). */
     fun mostrarPilula(titulo: String, tocando: Boolean, pausadaHaMs: Long): Boolean =
         titulo.isNotBlank() && (tocando || pausadaHaMs in 0..PAUSADA_MAX_MS)
+
+    /**
+     * O ouvinte de notificações (que dá acesso às sessões de mídia) pode ser desligado? Só se ninguém mais o usa: a pílula
+     * da HOME ([tocandoAgora]), o protetor Galeria ([protetorGaleria]) e a linha "Tocando agora" do descanso
+     * ([descansoTocando], caça r25: desligar a pílula tirava o acesso e a linha do descanso nunca mostrava o Spotify).
+     */
+    fun ouvinteNecessario(tocandoAgora: Boolean, protetorGaleria: Boolean, descansoTocando: Boolean): Boolean =
+        tocandoAgora || protetorGaleria || descansoTocando
 
     /** O segundo texto da pílula: o artista quando há (música), senão o nome do app (filme, série). */
     fun subtitulo(artista: String, app: String): String = artista.trim().ifEmpty { app.trim() }

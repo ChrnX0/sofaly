@@ -12,6 +12,7 @@ import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.Classificacao
 import br.paulo.tvlauncher.family.ControleParental
+import br.paulo.tvlauncher.family.PinCounter
 import br.paulo.tvlauncher.family.PinFamilia
 import br.paulo.tvlauncher.family.TentativasPin
 import br.paulo.tvlauncher.panel.PainelArmazem
@@ -161,27 +162,22 @@ internal fun ConfigLauncherActivity.exigirPinSeParental(acao: () -> Unit) {
  * Pede o PIN do painel e roda [acao] se acertar. Acertou: vale 2 min nesta tela (não pede a cada OK). Do 5º erro
  * em diante, espera crescente (TentativasPin), guardada mesmo saindo da tela. A conferência (PBKDF2) roda fora da thread da tela.
  */
-internal fun ConfigLauncherActivity.lerTentativas() = TentativasPin.Estado(prefsPin.getInt("erros", 0), prefsPin.getLong("ate", 0), prefsPin.getLong("ultimo", 0))
-
-internal fun ConfigLauncherActivity.gravarTentativas(e: TentativasPin.Estado) =
-    prefsPin.edit().putInt("erros", e.erros).putLong("ate", e.bloqueadoAte).putLong("ultimo", e.ultimoErro).apply()
-        .also { br.paulo.tvlauncher.family.PinTrail.saved(this, br.paulo.tvlauncher.Prefs.CONFIG_PIN, e) }   // a Sofy confere se o contador volta
-
 internal fun ConfigLauncherActivity.pedirPinParental(titulo: String = getString(R.string.cl_pin_parental), acao: () -> Unit) {
     if (!PainelArmazem.temPin(this)) { acao(); return }
     if (System.currentTimeMillis() < pinValidoAte) { acao(); return }
-    val espera = TentativasPin.espera(lerTentativas(), System.currentTimeMillis())
+    val espera = PinCounter.waitMs(this, br.paulo.tvlauncher.Prefs.CONFIG_PIN)
     if (espera > 0) { aviso(getString(R.string.player_pin_espere, TentativasPin.minutos(espera))); return }
     pedirPin(titulo) { pin ->
         trabalho.execute {
-            val certo = PainelArmazem.conferirPin(this, pin)
+            val pinCerto = PainelArmazem.conferirPin(this, pin)
+            // Só o PIN dos pais vale aqui. Grava antes de voltar à tela: sair logo depois de errar não apaga o erro.
+            // null = a espera começou depois que a caixa abriu: nenhum PIN vale (nem o certo), e o aviso diz quanto falta.
+            val certo = PinCounter.checked(this, br.paulo.tvlauncher.Prefs.CONFIG_PIN, parents = pinCerto, family = false) != null && pinCerto
             ui.post {
                 if (isDestroyed) return@post
-                if (certo) { gravarTentativas(TentativasPin.acertou()); pinValidoAte = System.currentTimeMillis() + PIN_VALE_MS; acao() }
+                if (certo) { pinValidoAte = System.currentTimeMillis() + PIN_VALE_MS; acao() }
                 else {
-                    val e = TentativasPin.errou(lerTentativas(), System.currentTimeMillis())
-                    gravarTentativas(e)
-                    val falta = TentativasPin.espera(e, System.currentTimeMillis())
+                    val falta = PinCounter.waitMs(this, br.paulo.tvlauncher.Prefs.CONFIG_PIN)
                     aviso(if (falta > 0) getString(R.string.player_pin_espere, TentativasPin.minutos(falta)) else getString(R.string.player_pin_errado))
                 }
             }

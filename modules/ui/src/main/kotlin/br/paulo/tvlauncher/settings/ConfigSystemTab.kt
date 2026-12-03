@@ -137,6 +137,21 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
     c.addView(linha(getString(R.string.desf_tela), getString(R.string.desf_tela_det), seta = true) {
         TelaMudancas.abrir(this) { recarregarAba() }
     }, lp())
+    // Devolver a tela inicial ao Google e voltar (HomeHandoverRules): o dono continua, só a fixa da HOME sai. Sem Google, sem botão.
+    // Aqui na aba Sistema (caça de defeitos, 02/12/2026): é o caminho que o aviso antes de virar dono ensina (dono_desfazer,
+    // "Configurações > Sistema") e o que o #1014 pediu; estava na Avançado, escondida nos usos Simples e Para quem cuida
+    // (UsoTv.ABAS_TECNICAS).
+    if (br.paulo.tvlauncher.home.Home.devolvida(this) || br.paulo.tvlauncher.home.Home.launcherxAtivo(this)) {
+        lateinit var linhaHome: LinhaCfg
+        val devolvida = br.paulo.tvlauncher.home.Home.devolvida(this)
+        linhaHome = linha(getString(if (devolvida) R.string.home_retomar else R.string.home_devolver),
+            getString(R.string.home_devolver_det), seta = true) {
+            if (br.paulo.tvlauncher.home.Home.devolvida(this)) br.paulo.tvlauncher.home.Home.retomar(this)
+            else br.paulo.tvlauncher.home.Home.devolver(this)
+            ui.postDelayed({ if (!isDestroyed) recarregarAba() }, 500)
+        }
+        c.addView(linhaHome, lp())
+    }
     // Elevação 19.7: TV nova em 2 min (esta TV recebe tudo de outra) e, depois, a fila dos apps que faltam.
     c.addView(linha(getString(R.string.mtv_titulo), getString(R.string.mtv_cfg_det), seta = true) {
         reconstruirAoVoltar = true
@@ -428,19 +443,6 @@ internal fun ConfigLauncherActivity.abaAvancado(c: LinearLayout) {
     }
     if (TvOwner.isOwner(this))
         c.addView(info(getString(R.string.cfg_perm_fixas), Config.PERMISSOES_FIXAS.joinToString { it.substringAfterLast('.') }), lp())
-
-    // Devolver a tela inicial ao Google e voltar (HomeHandoverRules): o dono continua, só a fixa da HOME sai. Sem Google, sem botão.
-    if (br.paulo.tvlauncher.home.Home.devolvida(this) || br.paulo.tvlauncher.home.Home.launcherxAtivo(this)) {
-        lateinit var linhaHome: LinhaCfg
-        val devolvida = br.paulo.tvlauncher.home.Home.devolvida(this)
-        linhaHome = linha(getString(if (devolvida) R.string.home_retomar else R.string.home_devolver),
-            getString(R.string.home_devolver_det), seta = true) {
-            if (br.paulo.tvlauncher.home.Home.devolvida(this)) br.paulo.tvlauncher.home.Home.retomar(this)
-            else br.paulo.tvlauncher.home.Home.devolver(this)
-            ui.postDelayed({ if (!isDestroyed) recarregarAba() }, 500)
-        }
-        c.addView(linhaHome, lp())
-    }
 
     // Shell próprio (cliente ADB Wi-Fi embutido). Até 12/11/2026 esta seção era o "Shizuku do launcher" (servidor do
     // Shizuku embutido para outros apps); o servidor saiu e ficou só o shell que o próprio launcher usa.

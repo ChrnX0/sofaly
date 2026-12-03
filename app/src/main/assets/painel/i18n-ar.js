@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"رُفض على التلفاز، أو لم يُجب أحد خلال 60 ث",
 "nenhum app da TV abre este link":"لا يفتح أي تطبيق على التلفاز هذا الرابط",
 "nenhum campo de texto em foco na TV":"لا يوجد حقل نص محدد على التلفاز",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"حقل كلمة المرور يحتوي على نص بالفعل: امسح الحقل وأرسل كلمة المرور كاملة دفعة واحدة",
 "nome do perfil":"اسم الملف الشخصي",
 "nome ou endereço inválidos":"اسم أو عنوان غير صالح",
 "não achei essa cidade":"لم أجد هذه المدينة",
@@ -2359,6 +2360,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"إرسال فيديوهات…",
 "Nenhum vídeo ainda.":"لا توجد فيديوهات بعد.",
 "esse vídeo não existe":"هذا الفيديو غير موجود",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"على التلفزيون، الخيار «عندما يبقى التلفاز على الشاشة الرئيسية» مضبوط على «الشاشة الرئيسية تخفت»، وهو لا يعرض الصور ولا الفيديوهات. لرؤيتها، اختر «شاشة التوقف» في الإعدادات › الشاشة والطاقة.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","تم إرسال $1 ملف."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","سيتمكن $1 من فعل ما يفعله adb على التلفزيون."],

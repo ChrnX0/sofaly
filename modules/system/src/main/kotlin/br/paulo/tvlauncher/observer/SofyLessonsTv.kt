@@ -159,26 +159,63 @@ object SofyLessonsTv {
         if (d.isNotEmpty()) note(ctx, SofyLessons.Lesson.STORE_ITEM_SKIPPED, d)
         val f = SofyLessons.skipsDetail(HttpFailures.drain())
         if (f.isNotEmpty()) note(ctx, SofyLessons.Lesson.NETWORK_HOST_FAILING, f)
+        val now = System.currentTimeMillis()
+        val ev by lazy { runCatching { SofyBusTv.events(ctx) }.getOrDefault(emptyList()) }
+        // As lições abaixo olham um ESTADO (ou uma janela que anda) a cada autoexame: cada uma só é anotada quando a condição
+        // começa ([SofyLessons.noteState]), não a cada 6 h enquanto dura (caça 02/12/2026).
         // #1023: o livro de imagens agora conta os ícones do sistema; sobe demais = a HOME está perto do low memory killer.
-        val m = runCatching { SofyLessons.imageMemory(br.paulo.tvlauncher.image.ImageTally.group(br.paulo.tvlauncher.image.ImageLedger.live())) }.getOrNull()
-        if (m != null) note(ctx, SofyLessons.Lesson.IMAGE_MEMORY_HIGH, m)
+        runCatching { SofyLessons.imageMemory(br.paulo.tvlauncher.image.ImageTally.group(br.paulo.tvlauncher.image.ImageLedger.live())) }
+            .onSuccess { m -> noteState(ctx, SofyLessons.Lesson.IMAGE_MEMORY_HIGH, m?.let { setOf("") }, m.orEmpty(), now) }
         // #1061: tipo de evento que só falha (31 de 31 em 24 h) = marcação errada do evento.
-        runCatching { SofyLessons.alwaysFailing(br.paulo.tvlauncher.observer.SofyBusTv.events(ctx), System.currentTimeMillis() - 86_400_000L) }
-            .getOrNull()?.let { note(ctx, SofyLessons.Lesson.EVENT_ALWAYS_FAILS, it) }
+        runCatching { SofyLessons.alwaysFailingKinds(ev, now - 86_400_000L) }.onSuccess { k ->
+            noteState(ctx, SofyLessons.Lesson.EVENT_ALWAYS_FAILS, k.map { it.first }.toSet(), SofyLessons.alwaysFailing(ev, now - 86_400_000L).orEmpty(), now)
+        }
         // #1069: descansos com vídeo na lista e nenhum tocado em 7 dias = vídeo enviado e nunca visto.
-        runCatching { SofyLessons.videoNeverPlayed(br.paulo.tvlauncher.observer.SofyBusTv.events(ctx), System.currentTimeMillis() - 7 * 86_400_000L) }
-            .getOrNull()?.let { note(ctx, SofyLessons.Lesson.SLEEP_VIDEO_NEVER_PLAYED, it) }
-        // #1092: espaço interno caindo rápido (medidas "disk_free" a cada 30 min, emitidas pela batida do Observer).
-        runCatching { SofyLessons.diskFalling(br.paulo.tvlauncher.observer.SofyBusTv.events(ctx), System.currentTimeMillis()) }
-            .getOrNull()?.let { note(ctx, SofyLessons.Lesson.DISK_FALLING_FAST, it) }
+        runCatching { SofyLessons.videoNeverPlayed(ev, now - 7 * 86_400_000L) }
+            .onSuccess { v -> noteState(ctx, SofyLessons.Lesson.SLEEP_VIDEO_NEVER_PLAYED, v?.let { setOf("") }, v.orEmpty(), now) }
+        // #1092: espaço interno caindo rápido (medidas guardadas por [diskSample] a cada 30 min, pela batida do Observer).
+        runCatching { SofyLessons.diskFalling(diskSamples(ctx), now) }
+            .onSuccess { d -> noteState(ctx, SofyLessons.Lesson.DISK_FALLING_FAST, d?.let { setOf("") }, d.orEmpty(), now) }
         // #1084: telas fechadas que continuam na memória.
-        SofyLessons.screenLeak(ScreenTrail.presas())?.let { note(ctx, SofyLessons.Lesson.SCREEN_LEAKED, it) }
-        // #1053: com o protetor aberto o processo devia ficar abaixo de ~200 MB. Só mede (Debug.getMemoryInfo é caro) se ele está aberto.
+        runCatching { ScreenTrail.presas() }.onSuccess { p ->
+            noteState(ctx, SofyLessons.Lesson.SCREEN_LEAKED, SofyLessons.screenLeakKeys(p), SofyLessons.screenLeak(p).orEmpty(), now)
+        }
+        // #1053: com o protetor aberto o processo devia ficar abaixo de ~200 MB. Só mede (Debug.getMemoryInfo é caro) se ele está aberto;
+        // fechado, a condição acabou (o próximo descanso pesado conta de novo).
         if (br.paulo.tvlauncher.TvScreensaver.isOpen()) {
             val pssMb = runCatching { android.os.Debug.MemoryInfo().also { android.os.Debug.getMemoryInfo(it) }.totalPss / 1024 }.getOrDefault(0)
-            SofyLessons.sleepMemory(pssMb, true)?.let { note(ctx, SofyLessons.Lesson.SLEEP_MEMORY_HIGH, it) }
-        }
+            val m = SofyLessons.sleepMemory(pssMb, true)
+            noteState(ctx, SofyLessons.Lesson.SLEEP_MEMORY_HIGH, m?.let { setOf("") }, m.orEmpty(), now)
+        } else noteState(ctx, SofyLessons.Lesson.SLEEP_MEMORY_HIGH, null, "", now)
     }
+
+    /** Uma lição de estado ([SofyLessons.noteState]): grava o que está valendo e só avisa o barramento quando começou agora. */
+    @Synchronized fun noteState(ctx: Context, l: SofyLessons.Lesson, keys: Set<String>?, detail: String, at: Long = System.currentTimeMillis()) {
+        runCatching {
+            val b0 = read(ctx)
+            val (b, anotou) = SofyLessons.noteState(b0, l, keys, at, detail)
+            if (b != b0) write(ctx, b)
+            if (!anotou) return
+            SofyBusTv.emit(ctx, SofyBus.Source.SOFY, "lesson_${l.name.lowercase()}", ok = false, detail = detail.take(SofyLessons.MAX_DETAIL))
+            ObserverStore.logShadow(ctx.applicationContext, "lesson", "${l.name.lowercase()} ${detail.take(SofyLessons.MAX_DETAIL)}".trim())
+        }.onFailure { Log.w(TAG, "anotar estado: $it") }
+    }
+
+    /**
+     * Uma medida do espaço livre (MB) da batida do Observer. Fica numa lista própria destas prefs, não no barramento: 48 linhas
+     * por dia empurravam para fora do registro de 500 linhas os eventos que os outros leitores de 7 dias precisam.
+     */
+    @Synchronized fun diskSample(ctx: Context, mb: Long, at: Long = System.currentTimeMillis()) {
+        runCatching {
+            val p = prefs(ctx)
+            val antes = p.getString(KEY_DISK, null)
+            val novo = SofyLessons.diskSamplesToString(SofyLessons.diskSample(SofyLessons.diskSamplesOf(antes), at, mb))
+            if (novo != antes) p.edit().putString(KEY_DISK, novo).apply()
+        }.onFailure { Log.w(TAG, "disco: $it") }
+    }
+
+    private const val KEY_DISK = "disk_samples"
+    private fun diskSamples(ctx: Context) = SofyLessons.diskSamplesOf(prefs(ctx).getString(KEY_DISK, null))
 
     fun json(ctx: Context): JSONObject = SofyLessons.toJson(read(ctx))
     fun report(ctx: Context): String = SofyLessons.report(read(ctx))

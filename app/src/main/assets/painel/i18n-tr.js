@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"TV'de reddedildi veya 60 sn içinde kimse yanıt vermedi",
 "nenhum app da TV abre este link":"bu bağlantıyı hiçbir TV uygulaması açmıyor",
 "nenhum campo de texto em foco na TV":"TV'de odakta metin alanı yok",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"parola alanında zaten metin var: alanı temizleyip parolanın tamamını tek seferde gönderin",
 "nome do perfil":"profil adı",
 "nome ou endereço inválidos":"geçersiz ad veya adres",
 "não achei essa cidade":"bu şehri bulamadım",
@@ -2359,6 +2360,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"Video gönder…",
 "Nenhum vídeo ainda.":"Henüz video yok.",
 "esse vídeo não existe":"bu video yok",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"TV’de “TV ana ekranda kaldığında” ayarı “Ana ekran kararır” durumunda ve bu mod fotoğraf ya da video göstermez. Görmek için Ayarlar › Ekran ve güç bölümünden “Ekran koruyucu” seçin.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 dosya gönderildi."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1, TV'de adb'nin yaptığını yapabilecek."],

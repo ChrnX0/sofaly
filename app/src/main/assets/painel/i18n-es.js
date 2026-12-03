@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"denegado en la TV, o nadie respondió en 60 s",
 "nenhum app da TV abre este link":"ninguna app de la TV abre este enlace",
 "nenhum campo de texto em foco na TV":"ningún campo de texto con foco en la TV",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"el campo de contraseña ya tiene texto: borra el campo y envía la contraseña entera de una vez",
 "nome do perfil":"nombre del perfil",
 "nome ou endereço inválidos":"nombre o dirección no válidos",
 "não achei essa cidade":"no encontré esa ciudad",
@@ -2359,6 +2360,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"Enviar vídeos…",
 "Nenhum vídeo ainda.":"Aún no hay vídeos.",
 "esse vídeo não existe":"ese vídeo no existe",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"En la TV, “Cuando la TV se queda en el inicio” está en “El inicio se oscurece”, que no muestra fotos ni videos. Para verlos, cámbialo a “Protector de pantalla” en Ajustes › Pantalla y energía.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 archivo(s) enviado(s)."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 podrá hacer en la TV lo que hace adb."],

@@ -4,7 +4,6 @@ import android.content.Context
 import android.util.Base64
 import br.paulo.tvlauncher.family.Diario
 import br.paulo.tvlauncher.family.DiarioRegras
-import br.paulo.tvlauncher.family.PinFamilia
 import br.paulo.tvlauncher.mcp.ChaveAcesso
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -87,10 +86,6 @@ object PainelArmazem {
             PinSeguro.confere(pin, Base64.decode(sal, Base64.NO_WRAP), iteracoes, Base64.decode(resumo, Base64.NO_WRAP))
         } catch (e: IllegalArgumentException) { false }
     }
-
-    /** PIN digitado NA TV para destravar algo na frente da criança: vale o das crianças ou o do painel. Lento. */
-    fun conferirPinNaTv(ctx: Context, pin: String): Boolean =
-        PinFamilia.confereNaTv(pin, temPinFamilia(ctx), { conferirPinFamilia(ctx, it) }, { conferirPin(ctx, it) })
 
     /** O dono quer o painel ligado (chave das Configurações). Não liga sozinho sem PIN: ver [podeLigar]. */
     /** Chaves de acesso (digital do celular, ideia 99): só chaves PÚBLICAS; ver ChaveAcesso. */

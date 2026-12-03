@@ -188,6 +188,9 @@ object McpPoder {
         var aviso = ""
         val ascii = if (TextoNaTv.precisaAcessibilidade(texto)) {
             if (PlayPolicy.aiMayUseAccessibility(BuildConfig.PLAY) && DigitarNaTv.escrever(texto)) null
+            // Senha que já tem texto: a TV só lê bolinhas e o "sem acento" daria outra senha. Diz o porquê em vez de errar.
+            else if (PlayPolicy.aiMayUseAccessibility(BuildConfig.PLAY) && DigitarNaTv.senhaComTexto())
+                throw McpProtocolo.ErroFerramenta("o campo de senha já tem texto: apague o campo e digite a senha inteira de uma vez")
             else TextoNaTv.semAcento(texto).also { aviso = " (sem acento: nenhum campo em foco aceitou pela acessibilidade)" }
         } else texto
         if (ascii != null) {

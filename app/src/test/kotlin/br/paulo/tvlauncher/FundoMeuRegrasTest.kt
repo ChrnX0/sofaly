@@ -58,6 +58,15 @@ class FundoMeuRegrasTest {
         assertNull(br.paulo.tvlauncher.image.SampleSize.exactScale(1920, 1080, 1920, 1080, br.paulo.tvlauncher.image.SampleSize.Mode.BOTH_SIDES_HALF, 1))
     }
 
+    /** Caça r25: item do descanso (escolhido != null) não decodifica quadro para a cor do foco, que ele não guarda. */
+    @Test fun descansoNaoDecodificaQuadroParaACor() {
+        val src = CodeSource.file("FundoMeu.kt").readText()
+        assertTrue(src.contains("if (guardaCor) emSegundoPlano {"))
+        assertTrue(src.contains("if (guardaCor) runCatching {"))
+        // Nenhum MediaMetadataRetriever fora do bloco guardado.
+        assertEquals(1, Regex("MediaMetadataRetriever\\(\\)").findAll(src).count())
+    }
+
     /** Vídeo do descanso nunca toca som: volume 0 E faixa de áudio desligada (o teste de áudio real é na TV, pela Revisão). */
     @Test fun videoDoDescansoFicaMudo() {
         val src = CodeSource.file("VideoLayer.kt").readText()

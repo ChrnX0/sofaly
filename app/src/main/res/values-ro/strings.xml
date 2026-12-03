@@ -469,7 +469,6 @@
     <string name="filmes_assistido">Văzute</string>
     <string name="filmes_selo_leg">SUB</string>
     <string name="vod_sem_conta">Contul acestui videoclip nu mai există.</string>
-    <string name="vod_erro">Nu s-a putut reda acest videoclip. ÎNAPOI pentru a ieși.</string>
     <string name="vod_faixa">Pistă</string>
     <string name="vod_audio">Audio</string>
     <string name="vod_legenda">Subtitrări</string>

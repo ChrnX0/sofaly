@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"ถูกปฏิเสธบนทีวี หรือไม่มีใครตอบใน 60 วินาที",
 "nenhum app da TV abre este link":"ไม่มีแอปบนทีวีที่เปิดลิงก์นี้ได้",
 "nenhum campo de texto em foco na TV":"ไม่มีช่องข้อความที่โฟกัสอยู่บนทีวี",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"ช่องรหัสผ่านมีข้อความอยู่แล้ว: ล้างช่องแล้วส่งรหัสผ่านทั้งหมดในครั้งเดียว",
 "nome do perfil":"ชื่อโปรไฟล์",
 "nome ou endereço inválidos":"ชื่อหรือที่อยู่ไม่ถูกต้อง",
 "não achei essa cidade":"หาเมืองนี้ไม่เจอ",
@@ -2359,6 +2360,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"ส่งวิดีโอ…",
 "Nenhum vídeo ainda.":"ยังไม่มีวิดีโอ",
 "esse vídeo não existe":"ไม่มีวิดีโอนั้น",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"บนทีวี “เมื่อทีวีค้างอยู่ที่หน้าหลัก” ตั้งเป็น “หน้าหลักค่อยๆ มืดลง” ซึ่งไม่แสดงรูปภาพหรือวิดีโอ หากต้องการดู ให้เปลี่ยนเป็น “โปรแกรมรักษาหน้าจอ” ใน การตั้งค่า › หน้าจอและพลังงาน",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","ส่งแล้ว $1 ไฟล์"],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 จะทำบนทีวีได้เหมือนที่ adb ทำ"],

@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"在电视上被拒绝，或 60 秒内无人回应",
 "nenhum app da TV abre este link":"电视上没有应用能打开此链接",
 "nenhum campo de texto em foco na TV":"电视上没有获得焦点的文本框",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"密码框里已经有文字：请清空后一次发送完整的密码",
 "nome do perfil":"个人资料名称",
 "nome ou endereço inválidos":"名称或地址无效",
 "não achei essa cidade":"找不到这个城市",
@@ -2359,6 +2360,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"发送视频…",
 "Nenhum vídeo ainda.":"还没有视频。",
 "esse vídeo não existe":"该视频不存在",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"电视上的“电视停留在主屏幕时”设为“主屏幕慢慢变暗”，这种模式不显示照片和视频。要显示它们，请在 设置 › 屏幕和电源 中改为“屏幕保护程序”。",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","已发送 $1 个文件。"],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 将能在电视上执行 adb 能做的操作。"],

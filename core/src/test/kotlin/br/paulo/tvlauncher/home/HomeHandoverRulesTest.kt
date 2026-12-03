@@ -31,4 +31,23 @@ class HomeHandoverRulesTest {
     }
 
     @Test fun chaveNaoMudaPorqueEstaGravadaNaTv() { assertEquals("home_devolvida", HomeHandoverRules.CHAVE) }
+
+    /**
+     * Caça de defeitos (02/12/2026): na prefs "launcher" o marcador entrava no Desfazer (virava sem soltar/refixar a HOME do
+     * dono) e no backup (ia para outra TV). Agora tem prefs própria, fora dos dois; a cópia antiga não vira passo.
+     */
+    @Test fun marcadorForaDoDesfazer() {
+        assertEquals("launcher", HomeHandoverRules.PREFS_ANTIGA)
+        assertTrue(HomeHandoverRules.PREFS !in br.paulo.tvlauncher.DesfazerRegras.PREFS_VIGIADAS)
+        assertEquals(null, br.paulo.tvlauncher.DesfazerRegras.categoria(HomeHandoverRules.PREFS, HomeHandoverRules.CHAVE))
+        assertEquals(null, br.paulo.tvlauncher.DesfazerRegras.categoria("launcher", HomeHandoverRules.CHAVE))
+        // As outras escolhas da "launcher" continuam no Desfazer.
+        assertEquals(br.paulo.tvlauncher.DesfazerRegras.Categoria.AJUSTE, br.paulo.tvlauncher.DesfazerRegras.categoria("launcher", "tema"))
+    }
+
+    @Test fun migracaoTrazOQueODia1Gravou() {
+        assertTrue(HomeHandoverRules.migrado(true))
+        assertFalse(HomeHandoverRules.migrado(false))
+        assertFalse("sem marcador = não devolvida", HomeHandoverRules.migrado(null))
+    }
 }

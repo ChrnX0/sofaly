@@ -27,4 +27,5 @@
     <string name="tm_crono_comecou">ストップウォッチを開始しました: ホーム画面に表示されます</string>
     <string name="tm_crono_marcou">ストップウォッチを %1$s で停止しました</string>
     <string name="som_canal">最後に見たライブ TV チャンネル</string>
+    <string name="tela_relogio_sem_dono">Device Owner がないとテレビの時計はロックされません。日付や時刻を変えると回避できます</string>
 </resources>

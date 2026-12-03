@@ -46,6 +46,7 @@ import br.paulo.tvlauncher.panel.PainelControle
 import br.paulo.tvlauncher.panel.PainelPermissoes
 import br.paulo.tvlauncher.player.OnDemandTv
 import br.paulo.tvlauncher.privilege.PrivilegioDO
+import br.paulo.tvlauncher.preencherApps
 
 /** "Todos os apps" da HOME (AllAppsScreen) e a contagem de aberturas dos apps da cruz. Saiu da MainActivity na refatoração de 21/11/2026: funções de extensão; o estado continua na MainActivity. */
 

@@ -1,0 +1,66 @@
+# Trava antes do merge, no CI (02/12/2026): compila a junção de um PR com a main DE AGORA.
+#
+# Por quê: o CI de um PR testa o PR junto da main do momento em que rodou. Com merges a cada poucos minutos, a main anda
+# antes do merge, e dois PRs verdes podem quebrar a main juntos (o #1109 tirou um import que o #1107, mesclado no meio,
+# passou a usar). scripts/merge-gate.sh dispara este workflow (sessões sem Android SDK) ou compila na própria máquina.
+# Disparo: gh api -X POST repos/<dono>/<repo>/actions/workflows/merge-gate.yml/dispatches -f ref=main -f "inputs[pr]=<N>"
+# Só compila (código e testes Kotlin de todos os módulos); não roda testes, não assina, não publica, não grava nada.
+name: Merge gate
+run-name: "merge-gate #${{ inputs.pr }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Número do PR
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  juncao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Juntar o PR com a main atual
+        env:
+          PR: ${{ inputs.pr }}
+        run: |
+          if ! printf '%s' "$PR" | grep -Eq '^[0-9]{1,6}$'; then echo "::error::PR inválido: use o número"; exit 1; fi
+          git fetch -q origin "refs/pull/$PR/head"
+          head=$(git rev-parse FETCH_HEAD); main=$(git rev-parse HEAD)
+          # O token não fica disponível para o código do PR, que roda no build abaixo.
+          git config --local --unset-all http.https://github.com/.extraheader || true
+          # A linha que o scripts/merge-gate.sh procura no log: o que exatamente foi compilado.
+          echo "merge-gate: testado main=$main head=$head"
+          echo "PR #$PR: head \`$head\` sobre a main \`$main\`" >> "$GITHUB_STEP_SUMMARY"
+          if ! git -c user.name=merge-gate -c user.email=merge-gate@localhost merge -q --no-edit "$head"; then
+            echo "::error::o PR #$PR tem conflito com a main atual"; exit 1
+          fi
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Componentes do Android SDK
+        run: |
+          SDKM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-36" "platforms;android-37.0" "build-tools;36.0.0"
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: true   # não grava cache de uma junção que nunca vai existir na main
+
+      - name: Compilar a junção
+        run: |
+          chmod +x gradlew   # no git o gradlew está sem o bit de execução (100644); o scripts/gradle-retry.sh chama ./gradlew
+          gradlew=./gradlew; [ -f scripts/gradle-retry.sh ] && gradlew="bash scripts/gradle-retry.sh"
+          $gradlew compileReleaseKotlin compileReleaseUnitTestKotlin --no-daemon

@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"avvist på TV-en, eller ingen svarte innen 60 s",
 "nenhum app da TV abre este link":"ingen TV-app åpner denne lenken",
 "nenhum campo de texto em foco na TV":"ikke noe tekstfelt i fokus på TV-en",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"passordfeltet har allerede tekst: tøm feltet og send hele passordet på én gang",
 "nome do perfil":"profilnavn",
 "nome ou endereço inválidos":"ugyldig navn eller adresse",
 "não achei essa cidade":"fant ikke denne byen",
@@ -2359,6 +2360,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"Send videoer…",
 "Nenhum vídeo ainda.":"Ingen videoer ennå.",
 "esse vídeo não existe":"den videoen finnes ikke",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"På TV-en står «Når TV-en står på startskjermen» på «Startskjermen blir mørkere», som ikke viser bilder eller videoer. Bytt til «Skjermsparer» under Innstillinger › Skjerm og strøm for å se dem.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 fil(er) sendt."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 vil kunne gjøre på TV-en det adb gjør."],

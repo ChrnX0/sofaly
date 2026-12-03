@@ -168,7 +168,7 @@ import br.paulo.tvlauncher.image.Images
 private const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
 private const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
 
-private const val ICONE_ECLIPSE = "eclipse"  // no lugar de um emoji: sol coberto pela lua (IconeEclipse). So aparece durante um eclipse solar REAL (ver Eclipse.kt e o Config.kt)
+internal const val ICONE_ECLIPSE = "eclipse"  // no lugar de um emoji: sol coberto pela lua (IconeEclipse). So aparece durante um eclipse solar REAL (ver Eclipse.kt e o Config.kt)
 
 /**
  * A tela inicial inteira. A interface é montada por código (sem arquivos XML de layout):
@@ -179,7 +179,7 @@ class MainActivity : Activity() {
     /** Um app instalado: pacote (identificador), nome e o ícone redondo. */
 
     internal val ui = Handler(Looper.getMainLooper())          // roda código na thread da tela
-    private val rede = Executors.newSingleThreadExecutor()    // roda chamadas de internet fora da thread da tela
+    internal val rede = Executors.newSingleThreadExecutor()    // roda chamadas de internet fora da thread da tela
 
     // Paleta: tons frios e quase neutros, para a tela não competir com os banners dos apps.
     internal val textoClaro = 0xFFE8EEEA.toInt()
@@ -192,27 +192,27 @@ class MainActivity : Activity() {
     internal val fonteUi by lazy { Fontes.ui(this, tema) }
 
     internal var fundo: View? = null                 // o fundo vivo do tema (céu, pintura, mostrador)
-    @Volatile private var pontoAtual: Localizacao.Ponto? = null
-    private var ultimoCodigo = -1
-    private var ultimoChovendo = false
-    private var ultimoChuvaAgora = false   // chuva provável agora: só o ícone (o fundo segue a chuva de verdade)
+    @Volatile internal var pontoAtual: Localizacao.Ponto? = null
+    internal var ultimoCodigo = -1
+    internal var ultimoChovendo = false
+    internal var ultimoChuvaAgora = false   // chuva provável agora: só o ícone (o fundo segue a chuva de verdade)
 
-    private lateinit var txtIcone: TextView   // so para o texto de reserva
-    private lateinit var imgIcone: ImageView   // o icone do clima (imagem de assets/clima/)
+    internal lateinit var txtIcone: TextView   // so para o texto de reserva
+    internal lateinit var imgIcone: ImageView   // o icone do clima (imagem de assets/clima/)
     internal lateinit var txtTemp: TextView
     internal lateinit var txtChuva: TextView   // a linha informativa embaixo da temperatura: chuva prevista ou a condicao de agora
     internal lateinit var linhaChuva: LinearLayout
     // Chance de chuva curta na linha do clima (Paulo, 30/11/2026: "trocar o Chuva por um ícone de guarda-chuva e a
     // porcentagem"): guarda-chuva + "61%". A frase inteira ("Chuva 61% em 3 h") segue em txtChuva, escondida, e é o que a
     // Ilha mostra com o foco no clima (detalheDoFoco) e o que as outras cópias da linha leem.
-    private lateinit var iconeChance: ImageView
-    private lateinit var txtChance: TextView
+    internal lateinit var iconeChance: ImageView
+    internal lateinit var txtChance: TextView
     /** Asas da barra única: a linha do clima só aparece na forma curta (guarda-chuva + %); a frase fica para a Ilha. */
     internal var chuvaSoCurta = false
     internal var ultimaChance = -1   // a última chance passada a mostrarChance
     internal lateinit var txtMax: TextView   // "↑ 32°" ao lado da temperatura
     internal lateinit var txtMin: TextView   // "↓ 18°"
-    private lateinit var iconeEclipse: IconeEclipse   // sol parcialmente coberto pela lua, desenhado em codigo
+    internal lateinit var iconeEclipse: IconeEclipse   // sol parcialmente coberto pela lua, desenhado em codigo
     // Lugar do clima trocado no painel (LocalClima.kt; o painel roda neste mesmo processo): busca o clima na hora.
     // Campo (e não lambda solta): o SharedPreferences guarda o ouvinte por referência fraca.
     private val ouvinteLocal = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, chave ->
@@ -228,11 +228,11 @@ class MainActivity : Activity() {
     private val ouvinteTimer = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
         ui.post { ui.removeCallbacks(tarefaTimer); ui.post(tarefaTimer) }
     }
-    private lateinit var fotoPerfil: ImageView        // a bolinha do perfil, no canto superior direito
+    internal lateinit var fotoPerfil: ImageView        // a bolinha do perfil, no canto superior direito
     internal var bolinhaPerfil: View? = null            // o botão em volta da foto (o que recebe o foco)
     // Abriu o popup do perfil: ao voltar de uma tela aberta por ele (Configurações, Wi-Fi...), o foco volta para a bolinha,
     // e não para o 1º app (visto na Sala em 07/11/2026). Apaga quando outra coisa da HOME ganha o foco.
-    private var voltarAoPerfil = false
+    internal var voltarAoPerfil = false
     // Passada na TV (12/11/2026): voltar da previsão (pílula do clima) ou do calendário (data) jogava o foco no 1º app ou no
     // último. Quem abriu uma tela pelo topo recebe o foco de volta, como a bolinha do perfil já fazia.
     internal var topoRaiz: View? = null
@@ -242,10 +242,10 @@ class MainActivity : Activity() {
     internal lateinit var capa: CapaFoco
     private lateinit var conteudo: FrameLayout          // tudo menos o fundo e a capa: sobe quando o foco vai para o Continuar
     // Banner (ou cor) por pacote, lido uma vez e FORA da thread da tela (06/11: ler na hora do foco engasgava a HOME).
-    private val capas = java.util.concurrent.ConcurrentHashMap<String, Pair<Bitmap?, IntArray>>()
+    internal val capas = java.util.concurrent.ConcurrentHashMap<String, Pair<Bitmap?, IntArray>>()
     // Arte do último filme e da última série no fundo (12/11/2026): endereço -> imagem, para não baixar/decodificar de novo
     // a cada volta à HOME. E a ficha curta deles, para o destaque (lidas em preencherContinuar, fora da tela).
-    private val arteAtalho = java.util.concurrent.ConcurrentHashMap<IconeApp.Tipo, Pair<String, Bitmap>>()
+    internal val arteAtalho = java.util.concurrent.ConcurrentHashMap<IconeApp.Tipo, Pair<String, Bitmap>>()
     // Régua (`EXTRAS --es o leveza`, imagens.caches; refatoração G etapa 5, 02/12/2026): quanto cada mapa de imagens da HOME
     // segura. O livro guarda esta tela numa referência fraca e as medidas não a capturam (usam o parâmetro): não prende a tela.
     private fun mapasNaRegua() {
@@ -261,9 +261,9 @@ class MainActivity : Activity() {
     internal var capaPedida: String? = null   // o pacote cuja capa a tela espera (se o foco andar, a que chegar atrasada não aparece)
     internal var instalados: List<Item> = emptyList()          // todos os apps de TV instalados (inclui os ocultos)
     internal var visiveis: List<Item> = emptyList()            // os que a cruz mostra, em ordem (HomeAppLoader.visible)
-    private var iconeClima: String? = null        // icone que o CLIMA mandou na ultima busca (o eclipse so o substitui enquanto dura)
-    private var ceuCoberto = false                // nuvens ou chuva (codigo > 2): o eclipse nao seria visto, entao fica o icone do clima
-    private var eclipseAgora: Eclipse.Estado? = null   // null = nao ha eclipse neste minuto
+    internal var iconeClima: String? = null        // icone que o CLIMA mandou na ultima busca (o eclipse so o substitui enquanto dura)
+    internal var ceuCoberto = false                // nuvens ou chuva (codigo > 2): o eclipse nao seria visto, entao fica o icone do clima
+    internal var eclipseAgora: Eclipse.Estado? = null   // null = nao ha eclipse neste minuto
 
     // Tarefas que se repetem enquanto a tela está visível (e param em onPause, para não gastar rede à toa).
     private val tarefaClima = object : Runnable {
@@ -289,99 +289,19 @@ class MainActivity : Activity() {
 
     // Portao de rede: no boot, a TV demora a conectar e o primeiro buscarClima() falha calado -> o widget ficaria
     // ate 5 min mostrando nada/velho. Este observador dispara uma busca ASSIM QUE a rede sobe, se o clima estiver velho.
-    private var vigiaRede: android.net.ConnectivityManager.NetworkCallback? = null
-
-    private fun vigiarRedeParaClima() {
-        if (vigiaRede != null) return
-        val cm = getSystemService(android.net.ConnectivityManager::class.java) ?: return
-        vigiaRede = object : android.net.ConnectivityManager.NetworkCallback() {
-            override fun onAvailable(rede: android.net.Network) {
-                // Clima fresco (< 2 min)? Entao nao precisa; senao, busca agora, fora da fila dos 5 min.
-                val em = br.paulo.tvlauncher.weather.SavedWeather.savedAt(this@MainActivity)
-                if (System.currentTimeMillis() - em > 2 * 60_000L) ui.post { buscarClima() }
-                ui.post { avaliarSemInternet() }
-            }
-            // Ideia 88: a internet caiu ou voltou (validação do Android) -> a pílula "Sem internet" aparece ou some.
-            override fun onLost(rede: android.net.Network) { ui.post { avaliarSemInternet() } }
-            override fun onCapabilitiesChanged(rede: android.net.Network, caps: android.net.NetworkCapabilities) { ui.post { avaliarSemInternet() } }
-        }
-        try { cm.registerDefaultNetworkCallback(vigiaRede!!) } catch (e: Exception) { vigiaRede = null }
-    }
+    internal var vigiaRede: android.net.ConnectivityManager.NetworkCallback? = null
 
     // ---- Ideia 88 (14/11/2026): sem internet, a HOME diz em uma linha o que continua funcionando (SemInternet.kt).
     internal lateinit var pilulaSemInternet: LinearLayout
+    internal val semInternetPronta get() = ::pilulaSemInternet.isInitialized
     internal lateinit var txtSemInternet: TextView
-    private var semInternetDesde = 0L
+    internal var semInternetDesde = 0L
     /** Sem internet confirmada (a pílula está à vista): na cruz, o que depende dela diz "Precisa de internet". */
     internal var semInternetCruz = false
-    private val tarefaSemInternet = Runnable { avaliarSemInternet() }
-
-    /**
-     * (internet, rede local). Olha TODAS as redes, não só a padrão: com a VPN sempre ligada a padrão é o túnel, e a
-     * validação dele nem sempre reflete a internet de baixo. Internet = alguma rede validada pelo Android.
-     */
-    private fun estadoInternet(): Pair<Boolean, Boolean> {
-        val cm = getSystemService(android.net.ConnectivityManager::class.java) ?: return true to true
-        val caps = runCatching { @Suppress("DEPRECATION") cm.allNetworks.mapNotNull { cm.getNetworkCapabilities(it) } }.getOrNull() ?: return true to true
-        val internet = caps.any { it.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED) }
-        val local = caps.any { it.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) || it.hasTransport(android.net.NetworkCapabilities.TRANSPORT_ETHERNET) }
-        return internet to local
-    }
+    internal val tarefaSemInternet = Runnable { avaliarSemInternet() }
 
     /** Uma pílula do topo vai sumir com o foco nela: o foco vai para a cruz (não pode ficar num texto invisível). */
-    private fun focoPadrao() { cruz?.requestFocus() }
-
-    private fun avaliarSemInternet() {
-        ui.removeCallbacks(tarefaSemInternet)
-        if (isDestroyed || !::pilulaSemInternet.isInitialized) return
-        val (internet, local) = estadoInternet()
-        if (internet) {
-            semInternetDesde = 0L
-            if (semInternetCruz) { semInternetCruz = false; atualizarCruz() }
-            if (pilulaSemInternet.visibility != View.GONE) {
-                if (pilulaSemInternet.hasFocus()) focoPadrao()
-                pilulaSemInternet.visibility = View.GONE
-                atualizarAvisos()
-            }
-            return
-        }
-        // Espera um pouco: no boot e na troca de Wi-Fi o Android leva alguns segundos para validar a internet.
-        val agora = android.os.SystemClock.elapsedRealtime()
-        if (semInternetDesde == 0L) semInternetDesde = agora
-        val falta = semInternetDesde + SemInternet.ESPERA_MS - agora
-        if (falta > 0) { ui.postDelayed(tarefaSemInternet, falta); return }
-        val app = applicationContext
-        Fundo.rodar {
-            // Fora da thread da tela: as contas de Na rede são decifradas do disco.
-            val pendrive = runCatching { GravacaoDestino.pendrive(app) != null }.getOrDefault(false)
-            val servidores = runCatching { MidiaArmazem.contas(app).map { it.servidor } }.getOrDefault(emptyList())
-            val destino = when {
-                pendrive -> "pendrive"
-                runCatching { GravacaoDestino.pastaRede(app) }.getOrDefault("").isNotEmpty() -> "rede"
-                else -> null
-            }
-            val itens = SemInternet.itens(SemInternet.Estado(local, pendrive, servidores, destino))
-            val frase = SemInternet.frase(itens, getString(R.string.si_sem_internet), { getString(R.string.si_funcionam, it) },
-                mapOf(SemInternet.Item.PENDRIVE to getString(R.string.si_pendrive),
-                    SemInternet.Item.NA_REDE to getString(R.string.home_card_rede),
-                    SemInternet.Item.GRAVACOES to getString(R.string.grv_tela)))
-            ui.post {
-                if (isDestroyed || estadoInternet().first) return@post
-                // A mesma frase de 1 min atrás não é texto novo (cada setText avisa o leitor de tela).
-                if (txtSemInternet.text.toString() != frase) txtSemInternet.text = frase
-                pilulaSemInternet.visibility = View.VISIBLE
-                if (!semInternetCruz) { semInternetCruz = true; atualizarCruz() }
-                atualizarAvisos()
-            }
-        }
-        ui.postDelayed(tarefaSemInternet, 60_000L)   // pendrive ligado ou tirado muda a frase
-    }
-
-    private fun pararVigiaRede() {
-        val cm = getSystemService(android.net.ConnectivityManager::class.java)
-        vigiaRede?.let { try { cm?.unregisterNetworkCallback(it) } catch (e: Exception) {} }
-        vigiaRede = null
-    }
+    internal fun focoPadrao() { cruz?.requestFocus() }
 
     // ---------------------------------------------------------------- ciclo de vida
 
@@ -1176,40 +1096,12 @@ class MainActivity : Activity() {
     }
 
     /** Passa ao fundo vivo a hora, o lugar e o clima de agora (ver Fundos.kt). */
-    private fun atualizarFundo() {
+    internal fun atualizarFundo() {
         val p = pontoAtual
         // Antes da primeira busca, o lugar salvo com o clima (como recalcularDiaNoite): sem ele o fundo calculava o sol
         // em 0°/0° e "Com o tempo" trocava para a Noite numa tarde de sol (revisão do #825).
         val (lat, lon) = if (p != null) p.lat to p.lon else br.paulo.tvlauncher.weather.SavedWeather.place(this)
         (fundo as? FundoVivo)?.atualizar(EstadoCeu(System.currentTimeMillis(), lat, lon, ultimoCodigo, ultimoChovendo))
-    }
-
-    /** A bolinha do perfil, no canto superior direito: mostra a foto/inicial da conta ativa e abre o popup (OK). */
-    private fun botaoPerfil(): View {
-        fotoPerfil = ImageView(this).apply {
-            setImageBitmap(avatarDaBolinha())
-            scaleType = ImageView.ScaleType.CENTER_CROP
-            clipToOutline = true
-            outlineProvider = object : ViewOutlineProvider() {
-                override fun getOutline(view: View, outline: Outline) {
-                    outline.setOval(0, 0, view.width, view.height)   // recorte redondo
-                }
-            }
-        }
-        return FrameLayout(this).apply {
-            contentDescription = getString(R.string.home_perfil)
-            isFocusable = true
-            isClickable = true
-            setPaddingRelative(dp(3), dp(3), dp(3), dp(3))
-            background = anel(false)
-            addView(fotoPerfil, FrameLayout.LayoutParams(MATCH, MATCH))   // ocupa a bolinha toda (40 dp no topo Palco)
-            setOnClickListener { abrirPopup() }
-            setOnFocusChangeListener { v, temFoco ->
-                v.background = anel(temFoco)
-                val escala = if (temFoco) 1.12f else 1f
-                v.animate().scaleX(escala).scaleY(escala).setDuration(br.paulo.tvlauncher.DesignTokens.MS_QUICK).start()
-            }
-        }
     }
 
     internal lateinit var txtAlarme: TextView          // "⏰ amanhã 6:30" na pílula do despertador
@@ -1244,16 +1136,7 @@ class MainActivity : Activity() {
         }
     }
 
-    /** Redesenha a bolinha: a conta ativa mudou, ou chegou uma foto nova. */
-    internal fun atualizarFotoPerfil() {
-        fotoPerfil.setImageBitmap(avatarDaBolinha())
-    }
-
-    /** A foto da conta ativa; no modo visita, o boneco genérico (conta = null), para não mostrar quem é o dono. */
-    private fun avatarDaBolinha() =
-        if (ModoVisita.ativo(this)) PerfilAvatar.avatar(this, dp(44), conta = null) else PerfilAvatar.avatar(this, dp(44))
-
-    private var ultimaTemp: Int? = null   // a temperatura mostrada no topo (para a linha "Hoje" da previsao bater com ela)
+    internal var ultimaTemp: Int? = null   // a temperatura mostrada no topo (para a linha "Hoje" da previsao bater com ela)
 
     /** Abre a tela da previsao (ver PrevisaoActivity.kt); leva a temperatura do topo para as duas telas baterem. */
     internal fun abrirPrevisao() {
@@ -1286,39 +1169,6 @@ class MainActivity : Activity() {
         return true
     }
 
-    /** Abre o painel rápido (perfis, Wi-Fi, timer, notificações...): ver PainelRapidoActivity.kt. */
-    private fun abrirPopup() {
-        // No modo visita o painel (perfis, Configurações, Wi-Fi) não abre: só a pergunta para sair do modo.
-        if (ModoVisita.ativo(this)) { perguntarSairDaVisita(); return }
-        voltarAoPerfil = true
-        PainelRapidoActivity.abrir(this)
-    }
-
-    /** Modo visita: o OK na bolinha pergunta se é para sair. O foco começa em "Continuar", para não sair sem querer. */
-    private fun perguntarSairDaVisita() {
-        val dialogo = CaixaTv(this)
-            .setTitle(getString(R.string.home_visita_titulo))
-            .setMessage(getString(R.string.home_visita_msg))
-            .setNegativeButton(getString(R.string.home_continuar), null)
-            .setPositiveButton(getString(R.string.home_sair)) { _, _ ->
-                val voltar = { atualizarFotoPerfil(); reorganizar() }   // os apps já estão carregados: só refaz a linha
-                // Modo hóspede (degrau 2): sair pede o PIN do painel.
-                if (ModoHospede.ativo(this)) ModoHospede.desligarComPin(this) { voltar() }
-                else { ModoVisita.definir(this, false); voltar() }
-            }
-            .show()
-        dialogo.getButton(AlertDialog.BUTTON_NEGATIVE)?.requestFocus()
-        menuAberto = dialogo
-    }
-
-    /** Anel ao redor da foto: quase invisível normalmente, branco quando o botão está focado. */
-    private fun anel(focado: Boolean): GradientDrawable = GradientDrawable().apply {
-        shape = GradientDrawable.OVAL
-        // Foco do sistema (26/11/2026): borda creme cheia de ANEL_DP. A branca a 85% quase sumia sobre a foto (Sala 30/11).
-        setColor(Color.TRANSPARENT)
-        if (focado) setStroke(dp(Estilo.ANEL_DP), Estilo.TEXTO) else setStroke(dp(3), 0x33FFFFFF)
-    }
-
     // ---------------------------------------------------------------- apps, pilhas e ocultos
 
     /** pacote -> (APK|activity, Item). Vive enquanto o processo da HOME viver (sobrevive à troca de tema). */
@@ -1336,7 +1186,7 @@ class MainActivity : Activity() {
         /** A abertura com a logo do boot já foi decidida neste processo (recriar a HOME não mostra de novo). */
         @Volatile var splashBootDecidido = false
         /** Último veredito de [ultimoLiberado] (#554): chave (canal + arquivos do player) -> pode aparecer. */
-        @Volatile private var liberadoMemo: Pair<String, Boolean>? = null
+        @Volatile internal var liberadoMemo: Pair<String, Boolean>? = null
         // Concorrente: cada MainActivity tem a sua filaApps, e depois de um recriar() a fila da velha ainda termina a
         // carga em curso enquanto a da nova já lê/grava aqui (caçada 27/11/2026).
         internal val cacheApps get() = HomeAppLoader.cache   // HomeAppLoader (HOME passo 1 da G)
@@ -1387,147 +1237,20 @@ class MainActivity : Activity() {
 
     /** Categoria que o app declara (-1 = nenhuma): HomeAppLoader guarda (home-9). */
     internal fun categoria(pacote: String): Int = HomeAppLoader.category(this, pacote)
-    internal fun preencherApps() {
-        // Carregar os apps (PackageManager + ícone redondo de cada um) roda FORA da thread da tela (04/11/2026: um ANR de
-        // 5 s tinha iconeRedondo na pilha da thread principal, no 1º onResume do processo). Só o desenho volta para ela.
-        val t0 = android.os.SystemClock.elapsedRealtime()
-        filaApps.execute {
-            // Abertura a frio (item 27, Brainstorm 26/11): desenha já com a lista guardada em disco e troca depois.
-            if (cacheApps.isEmpty()) runCatching { desenharDoDisco(t0) }
-            val carga = HomeAppLoader.load(this)   // cacheApps é compartilhado com a fila de uma HOME recriada: ConcurrentHashMap
-            val todos = carga.apps
-            // APK novo: a capa e o ícone da cruz guardados podem ser a arte antiga (home-6); app desinstalado sai também.
-            // O banner da grade Todos os apps também (caça 02/12/2026): o loadBanner dela lê bannersTodos antes das capas.
-            for (p in carga.staleArt) { capas.remove(p); iconeCruzApp.remove(p); bannersTodos.remove(p) }
-            val pacotes = todos.map { it.pacote }.toSet()
-            capas.keys.retainAll(pacotes)
-            bannersTodos.keys.retainAll(pacotes)
-            jogosNaTv = carga.gamesOnTv   // a frase do card Jogos (resumoJogos) e da coluna Jogar
-            val doJogos = todos.filter { JogosTv.ehJogo(this, it.pacote) }
-            // Uso recente também aqui fora (04/11/2026): antes rodava na thread da tela.
-            val uso = if (Config.ORDENAR_POR_USO_RECENTE) Uso.ultimoUso(this) else emptyMap()
-            // Card Jogos em foco (esboço A, 14/11/2026): o fundo é o banner oficial do jogo usado por último.
-            ultimoJogo = Jogos.ultimoUsado(doJogos.map { it.pacote }, uso)?.let { p -> p to doJogos.first { it.pacote == p }.nome }
-            // Os retângulos mostram o banner de cada app: lê os que faltam ANTES de desenhar (só na 1ª vez do processo).
-            for (app in todos) if (!capas.containsKey(app.pacote)) runCatching { lerCapa(app.pacote, app.icone) }
-            // Ícones da cruz no estilo escolhido (banner, redondo, solto): feitos aqui, fora da tela, uma vez por app.
-            for (app in todos) prepararIconeCruz(app)
-            iconeCruzApp.keys.retainAll(todos.map { it.pacote }.toSet())
-            val t1 = android.os.SystemClock.elapsedRealtime()
-            // Depois do desenho, na mesma fila. Se a HOME já foi destruída (recriar() no meio da carga), a fila está
-            // fechada e execute() jogaria RejectedExecutionException nesta thread, derrubando o processo: grava aqui mesmo.
-            try { filaApps.execute { runCatching { guardarNoDisco(todos, uso) } } }
-            catch (_: java.util.concurrent.RejectedExecutionException) { runCatching { guardarNoDisco(todos, uso) } }
-            ui.post {
-                if (isDestroyed) return@post
-                val mudou = carga.staleArt.isNotEmpty() || instalados.map { it.pacote } != todos.map { it.pacote }
-                instalados = todos
-                ultimoUso = uso   // reorganizar() reaproveita este mapa até a próxima volta à HOME
-                visiveis = HomeAppLoader.visible(this, instalados, ultimoUso)
-                atualizarCruz()
-                // Grade Todos os apps aberta e a lista mudou (desinstalado, congelado, instalado): redesenha com a lista nova.
-                // Antes o card do app removido ficava na grade até reabri-la (caça 02/12/2026).
-                if (todosAbertos && mudou) montarTodos((currentFocus?.tag as? AllAppsScreen.Card)?.pkg)
-                // Medir para não deixar crescer: a thread da tela também atende as teclas do controle.
-                val desenhou = android.os.SystemClock.elapsedRealtime() - t1
-                android.util.Log.i("TvLauncher.Apps", "preencherApps: carregar=${t1 - t0} ms (fora da tela), desenhar=$desenhou ms")
-                LevezaTv.anotarHome(t1 - t0, desenhou)   // números de leveza (degrau 2): `EXTRAS --es o leveza`
-                // Placar (elevação 2.1, pilar 1): volta à HOME até os apps desenhados; e, na 1ª vez do processo, desde
-                // o processo nascer (a TV ligou ou o launcher reiniciou).
-                MedidasTv.anotar(this, Placar.Chave.HOME, t1 - t0 + desenhou)
-                val fria = !homeFriaMedida
-                Fundo.rodar("prehome") { runCatching { br.paulo.tvlauncher.observer.AppProfileTv.homeShown(this, fria) } }
-                if (!homeFriaMedida) {
-                    homeFriaMedida = true
-                    MedidasTv.anotar(this, Placar.Chave.HOME_FRIA, android.os.SystemClock.uptimeMillis() - android.os.Process.getStartUptimeMillis())
-                }
-            }
-        }
-    }
-    /**
-     * Item 27 (Brainstorm 26/11): na 1ª volta à HOME do processo, desenha com a lista do disco (AppsEmDisco) e semeia
-     * os caches com ela; o HomeAppLoader.load logo depois reaproveita cada app cuja chave (APK) não mudou.
-     */
-    private fun desenharDoDisco(t0: Long) {
-        val (estilo, lidos) = AppsEmDisco.ler(this) ?: return
-        if (lidos.isEmpty()) return
-        val mesmoEstilo = estilo == estiloAppCruz.name
-        val itens = lidos.map { l ->
-            val r = l.registro
-            HomeAppLoader.rememberCategory(r.pacote, r.categoria)
-            if (!r.pacote.startsWith("entrada:")) JogosTv.primar(this, r.pacote, r.categoria)
-            if (r.doPacote) iconeDePacote += r.pacote
-            if (mesmoEstilo && l.cruz != null) iconeCruzApp[r.pacote] = estiloAppCruz to l.cruz!!
-            Item(r.pacote, r.nome, android.graphics.drawable.BitmapDrawable(resources, l.icone)).also { cacheApps[r.pacote] = r.chave to it }
-        }
-        val uso = lidos.filter { it.registro.uso > 0 }.associate { it.registro.pacote to it.registro.uso }
-        val t1 = android.os.SystemClock.elapsedRealtime()
-        ui.post {
-            if (isDestroyed || instalados.isNotEmpty()) return@post   // o carregamento de verdade já chegou
-            instalados = itens
-            ultimoUso = uso
-            visiveis = HomeAppLoader.visible(this, instalados, ultimoUso)
-            atualizarCruz()
-            android.util.Log.i("TvLauncher.Apps", "preencherApps: do disco=${t1 - t0} ms (${itens.size} apps), desenhar=${android.os.SystemClock.elapsedRealtime() - t1} ms")
-        }
-    }
 
     /** Assinatura do que está no disco (só nesta fila): grava de novo só quando muda algo. */
-    @Volatile private var assinaturaDisco: String? = null
-
-    private fun guardarNoDisco(todos: List<Item>, uso: Map<String, Long>) {
-        val regs = todos.mapNotNull { item ->
-            val chave = cacheApps[item.pacote]?.first ?: return@mapNotNull null
-            Triple(AppsEmDisco.Registro(item.pacote, item.nome, chave, HomeAppLoader.knownCategory(item.pacote) ?: -1, item.pacote in iconeDePacote,
-                uso[item.pacote] ?: 0L), item.icone, iconeCruzApp[item.pacote]?.takeIf { it.first == estiloAppCruz }?.second)
-        }
-        val ass = AppsEmDisco.assinatura(regs.map { it.first }, estiloAppCruz.name, regs.filter { it.third != null }.map { it.first.pacote }.toSet())
-        if (ass == assinaturaDisco) return
-        // Só marca como gravado se gravou (disco cheio, por exemplo): senão a próxima volta à HOME tenta de novo.
-        if (AppsEmDisco.gravar(this, estiloAppCruz.name, regs)) assinaturaDisco = ass
-    }
+    @Volatile internal var assinaturaDisco: String? = null
 
     internal val filaApps = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "Apps") }
     /** pacote -> último uso (ms), lido por preencherApps na filaApps. Só lido/escrito na thread da tela. */
     internal var ultimoUso: Map<String, Long> = emptyMap()
 
-    /** Só reorganiza (ordem, ocultos) com os apps já carregados: síncrono, quem chama lê [visiveis] em seguida. */
-    internal fun reorganizar() {
-        visiveis = HomeAppLoader.visible(this, instalados, ultimoUso)
-        atualizarCruz()
-    }
-
     // ---------------------------------------------------------------- HOME recomendada: capa do foco e Continuar
-
-    /** Pílula de vidro do topo: o componente padrão do sistema de design (Estilo.pilula), com o foco padrão. */
-    private fun pilula(icone: android.graphics.drawable.Drawable? = null, vidro: Boolean = true): LinearLayout =
-        Estilo.pilula(this, icone, vidro = vidro)
 
     internal lateinit var pilulaVencimento: LinearLayout
     internal lateinit var avisos: LinearLayout   // 2ª cápsula do topo: despertador, timer e lista vencendo
 
-    /** A cápsula dos avisos só aparece com pelo menos um deles (vazia, sobrava uma bolha de vidro sem nada). */
-    private fun atualizarAvisos() {
-        val algum = (0 until avisos.childCount).any { avisos.getChildAt(it).visibility == View.VISIBLE }
-        avisos.visibility = if (algum) View.VISIBLE else View.GONE
-    }
     internal lateinit var txtVencimento: TextView
-
-    /** Lê o vencimento das listas fora da tela (decifra as contas) e mostra/esconde a pílula. */
-    private fun atualizarPilulaVencimento() {
-        if (!PlayerArmazem.temContas(this)) { pilulaVencimento.visibility = View.GONE; atualizarAvisos(); return }
-        Fundo.rodar {
-            val texto = runCatching { ContaIptv.avisoVencimento(PlayerArmazem.vencimentos(this), System.currentTimeMillis(),
-                t = ContaIptv.Textos(venceHoje = getString(R.string.cl_ci_vence_hoje), venceuCurto = getString(R.string.ci_venceu),
-                    venceAmanha = getString(R.string.ci_vence_amanha), venceEmDias = { d -> getString(R.string.ci_vence_em, d) })) }.getOrNull()
-            ui.post {
-                if (isDestroyed) return@post
-                if (texto == null) { if (pilulaVencimento.hasFocus()) focoPadrao(); pilulaVencimento.visibility = View.GONE }
-                else { txtVencimento.text = texto; pilulaVencimento.visibility = View.VISIBLE }
-                atualizarAvisos()
-            }
-        }
-    }
 
     internal lateinit var txtJogo: TextView
     // Cartões próprios da tela inicial (HomeCards, 18/11/2026)
@@ -1544,40 +1267,6 @@ class MainActivity : Activity() {
     /** Próximo jogo do "Meu time" para a linha do item TV da cruz (HomeCards, chave CARTAO_PLACAR). */
     @Volatile internal var jogoCruz: String? = null
 
-    /**
-     * As pílulas dos cartões próprios: lê o guardado (rápido) e mostra; depois, fora da tela, busca a cotação e testa os
-     * serviços (cada um tem o seu intervalo) e, se algo mudou, mostra de novo.
-     */
-    private fun atualizarPilulasCartoes(buscar: Boolean = false) {
-        Fundo.rodar("cartoes") {
-            if (buscar) {
-                val mudou = runCatching { HomeCardsTv.atualizarCotacoes(this) }.getOrDefault(false) or
-                    runCatching { HomeCardsTv.testarServicos(this) }.getOrDefault(false)
-                if (mudou) ui.post { if (!isDestroyed) atualizarPilulasCartoes() }
-                runCatching { HomeCardsTv.avisarLembretes(this) }
-            }
-            val cotacao = runCatching { HomeCardsTv.textoCotacao(this) }.getOrNull()
-            val lembretes = runCatching { HomeCardsTv.textosLembretes(this) }.getOrDefault(emptyList())
-            val contagem = runCatching { HomeCardsTv.textoContagem(this) }.getOrNull()
-            val servico = runCatching { HomeCardsTv.textoServicoFora(this) }.getOrNull()
-            val jogo = runCatching { if (Extras.ligado(this, Extras.Chave.CARTAO_PLACAR)) LembretesTv.proximoJogo(this) else null }.getOrNull()
-            ui.post {
-                if (isDestroyed) return@post
-                cortadas.clear()   // de novo com todos; o ajuste da barra (esquerda) corta o que não couber
-                fun mostrar(p: LinearLayout, t: TextView, texto: String?) {
-                    if (texto == null) { if (p.hasFocus()) focoPadrao(); p.visibility = View.GONE }
-                    else { t.text = texto; p.visibility = View.VISIBLE }
-                }
-                mostrar(pilulaCotacao, txtCotacao, cotacao)
-                mostrar(pilulaLembreteCasa, txtLembreteCasa, lembretes.firstOrNull()?.let { it + if (lembretes.size > 1) "  +${lembretes.size - 1}" else "" })
-                mostrar(pilulaContagem, txtContagem, contagem)
-                mostrar(pilulaServico, txtServico, servico)
-                atualizarAvisos()
-                atualizarIlha()
-                if (jogo != jogoCruz) { jogoCruz = jogo; atualizarCruz() }
-            }
-        }
-    }
     internal lateinit var pilulaAniversario: LinearLayout
     internal lateinit var txtAniversario: TextView
     internal lateinit var pilulaJogo: LinearLayout
@@ -1586,18 +1275,18 @@ class MainActivity : Activity() {
     internal val capsulaPronta get() = ::capsulaTocando.isInitialized
     internal lateinit var capsulaTocando: LinearLayout
     internal lateinit var pilulaTocando: LinearLayout
-    private lateinit var capaTocando: ImageView
+    internal lateinit var capaTocando: ImageView
     internal lateinit var barrasTocando: BarrasSom
     internal lateinit var txtTocandoTitulo: TextView
-    private lateinit var txtTocandoSub: TextView
-    private var pacoteTocando: String? = null
-    private var tocandoNosso = false   // a pílula é a nossa rádio (OuvirServico), não outro app
-    private var tipoNosso = ""          // "radio" ou "podcast"
-    private var capaTocandoDe: String? = null   // pacote + título da capa na tela (não redesenha a mesma)
+    internal lateinit var txtTocandoSub: TextView
+    internal var pacoteTocando: String? = null
+    internal var tocandoNosso = false   // a pílula é a nossa rádio (OuvirServico), não outro app
+    internal var tipoNosso = ""          // "radio" ou "podcast"
+    internal var capaTocandoDe: String? = null   // pacote + título da capa na tela (não redesenha a mesma)
     private val vigiaTocando by lazy { TocandoAgoraTv.Vigia(this) { ui.removeCallbacks(tarefaTocando); ui.post(tarefaTocando) } }
 
     /** Lê o que toca fora da thread da tela e mostra ou esconde a pílula. Pausada e visível: confere de novo em 1 min. */
-    private val tarefaTocando = Runnable {
+    internal val tarefaTocando = Runnable {
         filaApps.execute {
             val p = runCatching { TocandoAgoraTv.paraHome(this) }.getOrNull()
             val icone = if (p != null && p.capa == null) runCatching { Images.systemIcon("MainActivity", packageManager, p.pacote) }.getOrNull() else null
@@ -1607,85 +1296,6 @@ class MainActivity : Activity() {
 
     /** O que o NOSSO som toca agora (tipo "radio"/"podcast" -> título): a linha de baixo de Rádio/Podcasts na cruz diz. */
     internal var ouvindoCruz: Pair<String, String>? = null
-
-    private fun mostrarTocando(p: TocandoAgoraTv.Pilula?, icone: android.graphics.drawable.Drawable?) {
-        ui.removeCallbacks(tarefaTocando)
-        // Plugin de fundo que pediu "tocando agora" (24/11/2026): título e artista, nada mais (nem o pacote).
-        (fundo as? br.paulo.tvlauncher.screensaver.WallpaperPluginView)?.tocando(p?.tocando == true, p?.titulo, p?.subtitulo)
-        val ouvindo = p?.takeIf { it.nosso && it.tocando }?.let { it.tipoNosso.ifEmpty { "radio" } to it.titulo }
-        if (ouvindo != ouvindoCruz) { ouvindoCruz = ouvindo; atualizarCruz() }
-        if (p == null) {
-            if (pilulaTocando.hasFocus()) focoPadrao()   // o foco não pode ficar numa pílula invisível
-            capsulaTocando.visibility = View.GONE
-            barrasTocando.tocando = false
-            pacoteTocando = null; capaTocandoDe = null; capaTocando.setImageDrawable(null); tocandoNosso = false
-            return
-        }
-        pacoteTocando = p.pacote
-        tocandoNosso = p.nosso; tipoNosso = p.tipoNosso
-        txtTocandoTitulo.text = p.titulo
-        txtTocandoSub.text = p.subtitulo
-        barrasTocando.tocando = p.tocando
-        val de = p.pacote + "\u0000" + p.titulo + (if (p.capa != null) "" else "\u0000icone")
-        if (de != capaTocandoDe) {
-            capaTocandoDe = de
-            if (p.capa != null) capaTocando.setImageBitmap(p.capa) else capaTocando.setImageDrawable(icone)
-        }
-        pilulaTocando.contentDescription = getString(R.string.l75_pilula, p.titulo, p.subtitulo)
-        capsulaTocando.visibility = View.VISIBLE
-        // Pausada: some sozinha depois do prazo. A nossa rádio: confere também tocando (se o ":player" cair, não há aviso).
-        if (!p.tocando || p.nosso) ui.postDelayed(tarefaTocando, 60_000)
-        atualizarIlha()   // pausar/continuar não muda o tamanho de nada: a Ilha não veria pela arrumação da tela
-    }
-
-    /** Ideia 93: aniversário hoje ou amanhã (lista da TV). Mais de um: o primeiro e "+N". */
-    private fun atualizarPilulaAniversario() {
-        Fundo.rodar {
-            val textos = runCatching { Aniversarios.textos(this) }.getOrDefault(emptyList())
-            ui.post {
-                if (isDestroyed) return@post
-                if (textos.isEmpty()) { if (pilulaAniversario.hasFocus()) focoPadrao(); pilulaAniversario.visibility = View.GONE }
-                else {
-                    txtAniversario.text = "\uD83C\uDF82 " + textos.first() + if (textos.size > 1) "  +${textos.size - 1}" else ""
-                    pilulaAniversario.visibility = View.VISIBLE
-                }
-                atualizarAvisos()
-            }
-        }
-    }
-
-    /** Ideia 12: lê os lembretes fora da tela e mostra/esconde a pílula do próximo jogo do "Meu time" (LembretesTv). */
-    private fun atualizarPilulaJogo() {
-        Fundo.rodar {
-            val texto = runCatching { LembretesTv.proximoJogo(this) }.getOrNull()
-            ui.post {
-                if (isDestroyed) return@post
-                if (texto == null) { if (pilulaJogo.hasFocus()) focoPadrao(); pilulaJogo.visibility = View.GONE }
-                else { txtJogo.text = texto; pilulaJogo.visibility = View.VISIBLE }
-                atualizarAvisos()
-            }
-        }
-    }
-
-    /** O próximo despertador na pílula: "hoje 18:30", "amanhã 6:30" ou "sáb 7:00". Sem alarme, a pílula some. */
-    private fun atualizarPilulaAlarme() {
-        val prox = runCatching { Despertador.proximo(this) }.getOrNull()
-        if (prox == null) { alarmeEm = null; if (pilulaAlarme.hasFocus()) focoPadrao(); pilulaAlarme.visibility = View.GONE; atualizarAvisos(); return }
-        val quando = java.util.Calendar.getInstance().apply { timeInMillis = prox.second }
-        val hoje = java.util.Calendar.getInstance()
-        val dias = ((java.time.LocalDate.of(quando.get(java.util.Calendar.YEAR), quando.get(java.util.Calendar.MONTH) + 1, quando.get(java.util.Calendar.DAY_OF_MONTH)).toEpochDay()) -
-            java.time.LocalDate.of(hoje.get(java.util.Calendar.YEAR), hoje.get(java.util.Calendar.MONTH) + 1, hoje.get(java.util.Calendar.DAY_OF_MONTH)).toEpochDay())
-        val hora = TimeText.clock(prox.second)   // segue o 12/24 h do relógio (caça 02/12)
-        val dia = when (dias) {
-            0L -> getString(R.string.home_alarme_hoje)
-            1L -> getString(R.string.home_alarme_amanha)
-            else -> java.text.SimpleDateFormat("EEE", java.util.Locale.getDefault()).format(java.util.Date(prox.second)).trimEnd('.')
-        }
-        alarmeEm = prox.second
-        txtAlarme.text = "$dia $hora"
-        pilulaAlarme.visibility = View.VISIBLE
-        atualizarAvisos()
-    }
 
     /**
      * "Diga o que quer ver": abre o Gemini, igual ao botão do microfone do controle.
@@ -1722,183 +1332,8 @@ class MainActivity : Activity() {
         capa.setLayerType(if (TesteHome.capaCamada) View.LAYER_TYPE_HARDWARE else View.LAYER_TYPE_NONE, null)
     }
 
-    /** "T1 E2" (como fica gravado) vira "Temporada 1, episódio 2": sigla é jargão (crítica de design 19/11/2026). */
-    internal fun epLegivel(e: String): String {
-        val m = Regex("""^T(\d+) ?E(\d+)$""").find(e.trim()) ?: return e
-        return getString(R.string.serie_ep_longo, m.groupValues[1].toInt(), m.groupValues[2].toInt())
-    }
-
-    internal fun duracaoTexto(min: Int): String {
-        val h = min / 60; val m = min % 60
-        return when { h == 0 -> "$m min"; m == 0 -> "$h h"; else -> "$h h $m min" }
-    }
-
-    /**
-     * Linha de baixo de um app (dono, 10/11/2026, opção A): uma frase curta escrita à mão para os apps desta TV
-     * ([DESCRICAO_APPS]); para app novo, a categoria que ele declara no idioma da TV (ex.: "Vídeo"); sem nada, "App".
-     * (Medido: YouTube, Netflix e cia. não declaram categoria, por isso a tabela.)
-     */
-    internal fun subApp(pacote: String, nome: String): String {
-        // Ideia 13 (14/11/2026): entre a frase à mão e a categoria, a ficha do painel (FrasesApps decide).
-        val c = categoria(pacote)
-        val frase = FrasesApps.escolher(pacote, nome, DESCRICAO_APPS[pacote]?.let { getString(it) }, fichasHome,
-            resources.configuration.locales[0].language == "pt",
-            if (c >= 0) ApplicationInfo.getCategoryTitle(this, c)?.toString() else null) ?: getString(R.string.home_destaque_app)
-        // A mão da Sofy no cartão (ideia 15): pronto para abrir (ela preparou a memória) ou ligando só quando abrir.
-        val mao = when (br.paulo.tvlauncher.observer.AppProfileTv.hand[pacote]) {
-            br.paulo.tvlauncher.observer.AppProfileTv.Hand.READY -> getString(R.string.sofy_hand_ready)
-            br.paulo.tvlauncher.observer.AppProfileTv.Hand.ON_DEMAND -> getString(R.string.sofy_hand_on_demand)
-            br.paulo.tvlauncher.observer.AppProfileTv.Hand.HOUR -> getString(R.string.sofy_hand_hour)
-            null -> null
-        }
-        return if (mao == null) frase else "$frase · $mao"
-    }
-
-    /** Lê o banner (ou a cor do ícone) de um app. Roda em qualquer thread; o resultado vai para [capas]. */
-    private fun lerCapa(pacote: String, icone: Drawable?): Pair<Bitmap?, IntArray> =
-        HomeAppArt.cover(this, pacote, icone).also { capas[pacote] = it }   // HomeAppArt (HOME passo 2)
-
-    internal fun mostrarCapaDoApp(pacote: String, icone: Drawable?) {
-        capaPedida = pacote
-        val pronta = capas[pacote]
-        if (pronta != null) { capa.mostrar(pronta.first, if (pronta.first == null) pronta.second else null); return }
-        // Ainda não lida (app novo, ou a leitura antecipada não chegou nele): lê fora e mostra se o foco ainda for dele.
-        filaApps.execute {
-            val (img, cores) = lerCapa(pacote, icone)
-            ui.post { if (!isDestroyed && capaPedida == pacote) capa.mostrar(img, if (img == null) cores else null) }
-        }
-    }
-
-    internal fun preencherContinuar() {
-        filaApps.execute {
-            val temTv = PlayerArmazem.temContas(this)
-            val ultimo = if (temTv) PlayerArmazem.ultimo(this)?.takeIf { ultimoLiberado(it) }?.let { programasDeAgora(it) } else null
-            // Séries e Filmes: conta Xtream, ou lista M3U que traz filmes/episódios (ideia 26). fontes() decifra: fora da tela.
-            val temVod = temTv && PlayerCarga.temVod(this)
-            gravandoTv = if (temTv) Gravacoes.resumoParaHome(this) else null
-            // Os "apps recentes" saíram desta linha (10/11/2026, dono: "por que esses cards repetem os apps de baixo?").
-            // A linha de apps já vem ordenada por uso recente, então os 4 recentes eram sempre os 4 primeiros apps de
-            // baixo, em tamanho grande. E o "continuar assistindo" de verdade de Netflix/YouTube não é alcançável: a
-            // tabela Watch Next do Android está vazia nesta TV (medido: content query watch_next_program = vazio).
-            // Ficha e arte do último filme/série (gravadas por FilmesActivity/SeriesActivity ao tocar). Só com catálogo.
-            val filme = if (temVod) PlayerArmazem.capaHome(this, serie = false) else null
-            val serie = if (temVod) PlayerArmazem.capaHome(this, serie = true) else null
-            fichaFilme = filme?.ficha
-            fichaSerie = serie?.ficha
-            posicoesHome = if (temVod) PlayerArmazem.posicoes(this) else emptyMap()
-            if (cruz != null) lerContinuarCruz()
-            ui.post { if (!isDestroyed) desenharContinuar(temTv, temVod, ultimo) }
-            // Plugins (degrau 3, PluginsTv): desenha já com os cartões da última leitura e só redesenha se mudaram. Sem
-            // plugin permitido, cartoes() volta na hora; com plugin, cada um tem 2 s de prazo (aqui, fora da tela).
-            val novos = PluginsTv.cartoes(this)
-            if (novos != cartoesPlugin) {
-                // Imagens dos cartões v2: lidas aqui, fora da tela, antes de trocar a lista (a HOME só desenha o que já tem).
-                imagensPlugin = novos.mapNotNull { c -> c.imagem?.let { u -> (imagensPlugin[c.pacote + "|" + u] ?: PluginsTv.imagem(this, c))?.let { c.pacote + "|" + u to it } } }.toMap()
-                cartoesPlugin = novos; ui.post { if (!isDestroyed) desenharContinuar(temTv, temVod, ultimo) }
-            }
-            carregarArte(IconeApp.Tipo.FILMES, filme)
-            carregarArte(IconeApp.Tipo.SERIES, serie)
-        }
-    }
-
-    /**
-     * O card TV com o programa de AGORA (12/11/2026, dono: "TV não mostra nada diferente"): os programas que o player
-     * gravou no ultimo.json envelhecem (o player foi aberto horas atrás). Aqui lê o guia em cache (guia.db, só leitura,
-     * nunca baixa) para o canal e troca pelos próximos de agora. Sem guia, ou canal sem guia: fica o que veio.
-     * Roda na fila dos apps. Canal de ultimo.json antigo (sem guiaId): procura na lista em cache, uma vez por canal.
-     */
-    private fun programasDeAgora(u: PlayerArmazem.Ultimo): PlayerArmazem.Ultimo {
-        val agora = System.currentTimeMillis()
-        if (u.programas.any { it.inicio <= agora && agora < it.fim }) return u   // o gravado ainda vale
-        val guiaId = u.guiaId.ifEmpty {
-            guiaIdAchado?.takeIf { it.first == u.id }?.second ?: runCatching {
-                PlayerCarga.canaisDoCache(this).firstOrNull { it.id == u.id }?.guiaId.orEmpty()
-            }.getOrDefault("").also { guiaIdAchado = u.id to it }
-        }
-        if (guiaId.isEmpty()) return u
-        val novos = runCatching { PlayerCarga.guiaDoCache(this, setOf(guiaId)).proximos(guiaId, agora, 4) }.getOrNull()
-        if (novos.isNullOrEmpty()) atualizarGuiaNoFundo()
-        return if (novos.isNullOrEmpty()) u else u.copy(programas = novos)
-    }
-
-    /**
-     * O guia acabou (visto na Sala, 19/11/2026: a TV ficou o dia sem abrir o player e o item TV perdeu o "No ar"; o guia
-     * cobre só ~14 h e só o player o baixava). A HOME pede o guia de novo, fora da tela: [PlayerCarga.guia] só baixa se
-     * estiver velho ou sem nada passando agora, e no máximo 1 vez por hora; daqui também 1 pedido por hora. Pronto, o
-     * Continuar é lido de novo.
-     */
-    private fun atualizarGuiaNoFundo() {
-        val agora = System.currentTimeMillis()
-        if (agora - guiaPedidoEm < 3_600_000L) return
-        guiaPedidoEm = agora
-        Fundo.rodar("guia-home") {
-            val canais = runCatching { PlayerCarga.canaisDoCache(this) }.getOrDefault(emptyList())
-            if (canais.isEmpty()) return@rodar
-            if (runCatching { PlayerCarga.guia(this, canais) }.isSuccess) ui.post { if (!isDestroyed) preencherContinuar() }
-        }
-    }
-    @Volatile private var guiaPedidoEm = 0L
-    @Volatile private var guiaIdAchado: Pair<String, String>? = null   // canal -> guiaId (só para ultimo.json antigo)
-
-    /**
-     * Baixa (ou lê do cache de disco do player) a arte de um card: a 1ª cena (backdrop, larga) ou o pôster. Roda na fila
-     * dos apps. Só refaz quando o endereço muda (outro filme/série). Pronta, troca o fundo se o card estiver em foco.
-     */
-    private fun carregarArte(tipo: IconeApp.Tipo, c: PlayerArmazem.CapaHome?) {
-        val url = c?.cenas?.firstOrNull() ?: c?.poster.orEmpty()
-        if (url.isEmpty()) { arteAtalho.remove(tipo); return }
-        if (arteAtalho[tipo]?.first == url) return
-        // 640 px: a capa é desenhada em 300 dp (metade, ampliada 2x) e escurecida; mais que isso só gasta memória.
-        val img = PlayerLogos.bitmapAgora(this, url, LARGURA_ARTE, opaco = true) ?: return
-        arteAtalho[tipo] = url to img
-        ui.post { if (!isDestroyed && currentFocus?.getTag(R.id.tag_capa_atalho) == tipo) mostrarCapaAtalho(tipo) }
-    }
-
-    /** Fundo de um card de Assistir: o ícone grande, ou o degradê da cor enquanto ele não fica pronto. Parado, sem zoom. */
-    internal fun mostrarCapaAtalho(tipo: IconeApp.Tipo) {
-        capaPedida = null
-        // Jogos: o banner (logo oficial) do jogo usado por último, como o de um app em foco. Sem jogo usado, o controle.
-        if (tipo == IconeApp.Tipo.JOGOS) ultimoJogo?.first?.let { p -> capas[p]?.first?.let { capa.mostrar(it, null); return } }
-        // Séries e Filmes: a arte do último título, grande à direita (12/11/2026). Sem arte, o ícone como os outros.
-        arteAtalho[tipo]?.second?.let { capa.mostrar(it, null, arte = true); return }
-        // Sem arte não vai o ícone gigante esmaecido atrás do foco (crítica de design 19/11/2026: cruzava o eixo
-        // e encostava no mundo da direita). Fica o fundo limpo.
-        capa.esconder()
-    }
-
-    /**
-     * O último canal ainda pode aparecer no "Continuar"? A mesma regra do player (PlayerFiltro.podeIrParaHome): nada de
-     * canal bloqueado pelo controle parental nem fora do modo infantil, que podem ter sido ligados DEPOIS de o canal
-     * ser gravado. Sem parental valendo, não lê a lista (o player já conferiu ao gravar, e a HOME precisa abrir rápido).
-     * Roda fora da thread da tela (filaApps): a lista de canais pode ter milhares de linhas.
-     */
-    private fun ultimoLiberado(u: PlayerArmazem.Ultimo): Boolean {
-        val parental = PlayerArmazem.parental(this)
-        if (!parental.ativo) return true
-        // Ler e montar a lista inteira (dezenas de milhares de canais) a cada volta à HOME pesava na TV de 32 bits (#554).
-        // O veredito só muda quando muda o canal ou um arquivo do player (listas, parental, grupos): guarda o último.
-        // As listas podem estar no pen drive (PlayerArmazem.pastaCatalogo, 29/11/2026): entram na chave também.
-        val pastaPlayer = java.io.File(filesDir, "player")
-        val catalogo = PlayerArmazem.pastaCatalogo(this)
-        val arquivos = pastaPlayer.listFiles().orEmpty().toList() +
-            (if (catalogo.absolutePath == pastaPlayer.absolutePath) emptyList() else catalogo.listFiles().orEmpty().toList())
-        val chave = u.id + "|" + (arquivos
-            .filter { it.isFile && it.name != "ultimo.json" }.sortedBy { it.name }
-            .joinToString(",") { "${it.name}:${it.length()}:${it.lastModified()}" })
-        liberadoMemo?.let { (k, v) -> if (k == chave) return v }
-        val canais = runCatching { PlayerCarga.canaisDoCache(this) }.getOrDefault(emptyList())
-        val ocultas = PlayerFiltro.ocultasEfetivas(canais, PlayerArmazem.gruposEscondidos(this), PlayerArmazem.gruposLiberados(this))
-        return PlayerFiltro.ultimoPodeAparecer(u.id, canais.firstOrNull { it.id == u.id }, ocultas, parental)
-            .also { liberadoMemo = chave to it }
-    }
-
-    /** O que preencherContinuar leu (TV, Séries/Filmes, último canal) chega à cruz, na thread da tela. */
-    private fun desenharContinuar(temTv: Boolean, temVod: Boolean, ultimo: PlayerArmazem.Ultimo?) {
-        ultimoTv = ultimo; cruzTemTv = temTv; cruzTemVod = temVod; cruzContinuarLido = true
-        // Quando a TV foi vista por último (o player regrava o ultimo.json a cada troca de canal): ordena o Continuar de Assistir.
-        ultimoTvEm = runCatching { java.io.File(java.io.File(filesDir, "player"), "ultimo.json").lastModified() }.getOrDefault(0L)
-        atualizarCruz()
-    }
+    @Volatile internal var guiaPedidoEm = 0L
+    @Volatile internal var guiaIdAchado: Pair<String, String>? = null   // canal -> guiaId (só para ultimo.json antigo)
 
     /** Cartões dos plugins permitidos (PluginsTv), da última leitura na filaApps. */
     /** A camada dos widgets de outros apps na HOME (PluginWidgetsTv.Camada). */
@@ -1908,9 +1343,9 @@ class MainActivity : Activity() {
     @Volatile internal var imagensPlugin: Map<String, Drawable> = emptyMap()
 
     /** Quantos apps de jogo a TV tem (lido em preencherApps, fora da tela). */
-    @Volatile private var jogosNaTv = 0
+    @Volatile internal var jogosNaTv = 0
     /** pacote e nome do jogo usado por último (UsageStats), ou null. Lido em preencherApps. */
-    @Volatile private var ultimoJogo: Pair<String, String>? = null
+    @Volatile internal var ultimoJogo: Pair<String, String>? = null
 
     /** Linha de baixo do item "Sofá": a turma do Discord (última vista na tela Jogos) ou os controles ligados. */
     internal fun resumoSofa(): String {
@@ -1968,6 +1403,8 @@ class MainActivity : Activity() {
     }
     internal var cruzTemTv = false
     internal var cruzTemVod = false
+    /** Modo infantil (lido fora da tela no preencherContinuar): o card da TV ao vivo oficial some (caça 02/12/2026). */
+    @Volatile internal var cruzInfantil = false
     /** A 1ª leitura do player chegou (sem ela a cruz montaria sem a TV e pularia de lugar logo depois). */
     internal var cruzContinuarLido = false
     private val estiloCruz by lazy { LayoutHome.iconesCruz(this) }
@@ -2018,16 +1455,16 @@ class MainActivity : Activity() {
     }
 
     /** Como os apps aparecem na cruz (LayoutHome.IconeAppCruz), lido uma vez por abertura da HOME. */
-    private val estiloAppCruz by lazy { LayoutHome.iconeAppCruz(this) }
+    internal val estiloAppCruz by lazy { LayoutHome.iconeAppCruz(this) }
     /** Ícone de cada app no estilo da cruz, feito na fila dos apps (fora da tela): pacote -> (estilo, bitmap). */
-    private val iconeCruzApp = java.util.concurrent.ConcurrentHashMap<String, Pair<LayoutHome.IconeAppCruz, Bitmap>>()
+    internal val iconeCruzApp = java.util.concurrent.ConcurrentHashMap<String, Pair<LayoutHome.IconeAppCruz, Bitmap>>()
 
     /**
      * Faz o ícone de [item] no estilo escolhido (roda na fila dos apps). Banner: a arte de TV em 16:9 com cantos
      * arredondados, ou o ícone sobre a cor dele quando o app não tem banner. Redondo: o ícone num círculo. Solto: o
      * traço do ícone sem fundo (sem traço legível, o redondo). Tamanho: o do ícone grande da cruz, em pixels da TV.
      */
-    private fun prepararIconeCruz(item: Item) {
+    internal fun prepararIconeCruz(item: Item) {
         if (cruz == null || iconeCruzApp[item.pacote]?.first == estiloAppCruz) return
         // Ícone de pacote (ou trocado à mão): só o banner usa (vence a arte do app); HomeAppArt desenha (HOME passo 2).
         val doPacote = if (estiloAppCruz == LayoutHome.IconeAppCruz.BANNER && item.pacote in iconeDePacote)
@@ -2445,144 +1882,13 @@ class MainActivity : Activity() {
     // ---------------------------------------------------------------- clima, lua e rede
 
     /** Quando a última busca começou (thread da tela). O onAvailable da rede chega logo depois do onResume. */
-    private var ultimaBuscaClimaMs = 0L
-
-    private fun buscarClima() {
-        // Uma busca só por volta à HOME (auditoria 10/11/2026, home-2): o onResume e o onAvailable imediato da rede
-        // pediam duas buscas completas seguidas.
-        val agora = System.currentTimeMillis()
-        if (agora - ultimaBuscaClimaMs < 2 * 60_000L) return
-        ultimaBuscaClimaMs = agora
-        rede.execute {
-            try {
-                val r = ClimaFontes.buscar(this) ?: return@execute   // a conta toda mora em ClimaFontes.kt
-                ui.post {
-                    if (isDestroyed) return@post   // busca que terminou depois de um recriar(): a Activity nova busca a sua
-                    pontoAtual = r.ponto
-                    ultimoCodigo = r.codigo
-                    ultimoChovendo = r.chovendo
-                    ultimoChuvaAgora = r.chuvaAgora
-                    ultimoEDia = r.eDia
-                    iconeClima = r.icone
-                    ceuCoberto = r.codigo > 2 || r.chovendo
-                    // Item Clima da cruz copia a temperatura na montagem: refaz quando ela muda (teste 100%, 23/11/2026: 28° × 33°).
-                    val mudou = txtTemp.text.toString() != "${r.temp}°"
-                    txtTemp.text = "${r.temp}°"
-                    ultimaTemp = r.temp
-                    ilhaUv = r.uvAviso?.let { it to System.currentTimeMillis() }
-                    if (mudou) atualizarCruz()
-                    // Guarda o que o topo mostra: a previsão aberta por voz ("Boletim do Tempo") e o protetor de tela
-                    // (ProtetorTela.kt, sem rede própria) não passam por aqui e leem isto.
-                    br.paulo.tvlauncher.weather.SavedWeather.save(this, r, idiomaAtual())
-                    // Depois de salvar: "Com o tempo" lê a cena do clima salvo (StripBackground.savedInput), a entrada
-                    // única da HOME, do descanso, do vidro e do painel; antes de salvar ele veria o clima anterior.
-                    atualizarFundo()
-                    txtMax.text = "↑ ${r.max}°"
-                    txtMin.text = "↓ ${r.min}°"
-                    txtChuva.text = r.linha
-                    mostrarChance(if (r.chovendo) -1 else r.picoChuva)
-                    atualizarEclipse()   // escolhe o icone: o do clima ou, num eclipse real, o sol coberto
-                }
-            } catch (e: Exception) {
-                // Sem internet ou API fora do ar: mantem o ultimo valor mostrado. Libera a próxima tentativa (o onAvailable
-                // da rede, quando ela voltar, não pode ficar barrado pela trava de 2 min).
-                ui.post { ultimaBuscaClimaMs = 0L }
-            }
-        }
-    }
-
-    /**
-     * Clima instantâneo (auditoria 10/11/2026): ao abrir a HOME, mostra na hora o último clima salvo (até 3 h), sem esperar
-     * a rede. Dia/noite é recalculado para agora. A busca de verdade vem depois, pela tarefaClima.
-     */
-    private fun mostrarClimaSalvo() {
-        if (ultimaTemp != null) return   // a tela já mostra um clima desta Activity
-        val c = br.paulo.tvlauncher.weather.SavedWeather.recent(this, idiomaAtual(), 3 * 3600_000L) ?: return
-        val eDia = Astronomia.eDia(System.currentTimeMillis(), c.lat, c.lon, c.eDia)
-        ultimoCodigo = c.codigo
-        ultimoChovendo = c.chovendo
-        ultimoChuvaAgora = c.chuvaAgora
-        ultimoEDia = eDia
-        ceuCoberto = c.codigo > 2 || c.chovendo
-        iconeClima = ClimaFontes.iconeDoClima(c.codigo, eDia, c.chovendo || ultimoChuvaAgora, c.lat)
-        txtTemp.text = "${c.temp}°"
-        ultimaTemp = c.temp
-        txtMax.text = "↑ ${c.max}°"
-        txtMin.text = "↓ ${c.min}°"
-        // Linha salva em outro idioma (a pessoa trocou): não mostra texto no idioma errado; a busca já vem.
-        txtChuva.text = c.linha ?: ""
-        mostrarChance(if (txtChuva.text.isNullOrBlank()) -1 else c.chance)
-        atualizarEclipse()
-    }
-
-    /**
-     * Linha do clima com chuva prevista: guarda-chuva + a chance ("61%", ou a palavra, conforme RainChance) no lugar da
-     * frase. [pct] <= 0 (sem chuva anunciada, ou chovendo agora): volta a frase (condição do céu ou "Chovendo agora").
-     */
-    internal fun mostrarChance(pct: Int) {
-        ultimaChance = pct
-        val curta = pct > 0
-        txtChance.text = if (curta) br.paulo.tvlauncher.weather.RainChance.texto(this, pct) else ""
-        txtChance.visibility = if (curta) View.VISIBLE else View.GONE
-        iconeChance.visibility = txtChance.visibility
-        txtChuva.visibility = if (curta || chuvaSoCurta) View.GONE else View.VISIBLE
-        if (chuvaSoCurta) linhaChuva.visibility = txtChance.visibility
-    }
-
-    /** Idioma em que as strings desta Activity saem (o do app, ou o do sistema). */
-    private fun idiomaAtual(): String = resources.configuration.locales[0].toLanguageTag()
+    internal var ultimaBuscaClimaMs = 0L
 
     /**
      * Dia/noite andando com o relógio, sem rede (auditoria 10/11/2026, home-3): antes só mudava numa busca de clima que deu
      * certo, e sem internet o sol ficava depois do pôr. Chamado pela tarefaEclipse.
      */
-    private var ultimoEDia: Boolean? = null
-    private fun recalcularDiaNoite() {
-        if (ultimoCodigo < 0) return
-        val p = pontoAtual
-        val (lat, lon) = if (p != null) p.lat to p.lon else br.paulo.tvlauncher.weather.SavedWeather.place(this)
-        val eDia = Astronomia.eDia(System.currentTimeMillis(), lat, lon, ultimoEDia ?: true)
-        if (eDia == ultimoEDia) return
-        ultimoEDia = eDia
-        iconeClima = ClimaFontes.iconeDoClima(ultimoCodigo, eDia, ultimoChovendo || ultimoChuvaAgora, lat)
-        br.paulo.tvlauncher.weather.SavedWeather.rememberDay(this, eDia)   // o protetor e a previsão leem daqui
-    }
-
-    /**
-     * Durante um eclipse solar REAL (tabela do Config.kt) e com o ceu visivel, o icone do clima vira o sol coberto
-     * pela lua, na cobertura do minuto. Com nuvem ou chuva fica o icone do clima (o eclipse nao seria visto).
-     * Fora do eclipse, volta para o ultimo icone do clima.
-     */
-    private fun atualizarEclipse() {
-        val e = Eclipse.estado(System.currentTimeMillis())
-        eclipseAgora = e
-        if (e != null) Log.i("TvLauncher.Eclipse", "lua x=${e.luaX} y=${e.luaY} coberto=${"%.1f".format(e.coberto * 100)}% ceuCoberto=$ceuCoberto")
-        if (e != null && !ceuCoberto) {
-            iconeEclipse.definir(e.luaX, e.luaY, e.raioLua)
-            mostrarIcone(ICONE_ECLIPSE)
-        } else {
-            iconeClima?.let { mostrarIcone(it) }
-        }
-    }
-
-    /** Troca o icone do clima: o eclipse e desenhado em codigo; os outros sao emojis. */
-    private fun mostrarIcone(icone: String) {
-        if (icone == ICONE_ECLIPSE) {
-            iconeEclipse.visibility = View.VISIBLE
-            txtIcone.visibility = View.GONE
-            imgIcone.visibility = View.GONE
-        } else if (IconesClima.ehIcone(icone) && IconesClima.bitmap(this, icone) != null) {
-            imgIcone.setImageBitmap(IconesClima.bitmap(this, icone))
-            imgIcone.visibility = View.VISIBLE
-            txtIcone.visibility = View.GONE
-            iconeEclipse.visibility = View.GONE
-        } else {
-            imgIcone.visibility = View.GONE
-            txtIcone.text = icone
-            txtIcone.visibility = View.VISIBLE
-            iconeEclipse.visibility = View.GONE
-        }
-    }
+    internal var ultimoEDia: Boolean? = null
 
     // ---------------------------------------------------------------- utilidades
 

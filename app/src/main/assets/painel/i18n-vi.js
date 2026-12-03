@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"bị từ chối trên TV, hoặc không ai trả lời trong 60 giây",
 "nenhum app da TV abre este link":"không có ứng dụng TV nào mở được liên kết này",
 "nenhum campo de texto em foco na TV":"không có ô nhập văn bản nào được chọn trên TV",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"ô mật khẩu đã có chữ: xóa ô rồi gửi toàn bộ mật khẩu một lần",
 "nome do perfil":"tên hồ sơ",
 "nome ou endereço inválidos":"tên hoặc địa chỉ không hợp lệ",
 "não achei essa cidade":"không tìm thấy thành phố này",
@@ -2359,6 +2360,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"Gửi video…",
 "Nenhum vídeo ainda.":"Chưa có video nào.",
 "esse vídeo não existe":"video đó không tồn tại",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"Trên TV, “Khi TV đứng yên ở màn hình chính” đang là “Màn hình chính tối dần”, chế độ này không hiện ảnh hay video. Để xem chúng, hãy chuyển sang “Trình bảo vệ màn hình” trong Cài đặt › Màn hình và nguồn.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","Đã gửi $1 tệp."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 sẽ có thể làm trên TV những gì adb làm."],

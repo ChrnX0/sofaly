@@ -36,6 +36,7 @@ import br.paulo.tvlauncher.player.InfoExternaCache
 import br.paulo.tvlauncher.player.MidiaArmazem
 import br.paulo.tvlauncher.player.OndeAssistir
 import br.paulo.tvlauncher.player.PlayerArmazem
+import br.paulo.tvlauncher.player.IdadesTmdb
 import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.PlayerFiltro
 import br.paulo.tvlauncher.player.Serie
@@ -139,8 +140,11 @@ class BuscaActivity : Activity() {
             val canais = todos.filter { PlayerFiltro.podeIrParaHome(it, ocultas, parental) }
             fun <T> semOcultas(l: List<T>, grupo: (T) -> String) = VodFiltro.visiveis(l, VodFiltro.ocultas(l.map(grupo),
                 PlayerArmazem.gruposEscondidos(this), PlayerArmazem.gruposLiberados(this), parental), grupo)
-            val filmes = semOcultas(runCatching { PlayerCarga.filmes(this, soCache = true) }.getOrDefault(emptyList())) { it.grupo }
-            val series = semOcultas(runCatching { PlayerCarga.series(this, soCache = true) }.getOrDefault(emptyList())) { it.grupo }
+            // Modo infantil com idade máxima: a mesma regra das telas Filmes e Séries (caça 02/12/2026).
+            val filmes = runCatching { PlayerCarga.filmes(this, soCache = true) }.getOrDefault(emptyList())
+                .let { l -> IdadesTmdb.filmesVisiveis(this, l) ?: semOcultas(l) { it.grupo } }
+            val series = runCatching { PlayerCarga.series(this, soCache = true) }.getOrDefault(emptyList())
+                .let { l -> IdadesTmdb.seriesVisiveis(this, l) ?: semOcultas(l) { it.grupo } }
             val t0 = System.currentTimeMillis()
             val listaApps = apps()
             Dados(canais, BuscaUnica.indexar(canais) { it.nome }, BuscaUnica.indexar(filmes) { it.nome },

@@ -27,4 +27,5 @@
     <string name="tm_crono_comecou">Cronómetro começou: aparece na HOME</string>
     <string name="tm_crono_marcou">Cronómetro parado em %1$s</string>
     <string name="som_canal">Último canal da TV em direto</string>
+    <string name="tela_relogio_sem_dono">Sem o Device Owner o relógio da TV não fica bloqueado: mudar a data ou a hora contorna-o</string>
 </resources>

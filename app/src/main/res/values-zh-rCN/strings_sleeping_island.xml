@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slk_ilha">屏保样式</string>
+    <string name="slk_ilha_det">经典，或像灵动岛一样的单个智能元素：时间、天气和此刻重要的事</string>
+    <string name="slk_i_classic">经典</string>
+    <string name="slk_i_corner">角落灵动岛</string>
+    <string name="slk_i_center">居中灵动岛</string>
+    <string name="slk_i_capsule">胶囊</string>
+    <string name="slk_i_card_below">时钟下方卡片</string>
+    <string name="slk_i_card_beside">时钟旁卡片</string>
+</resources>

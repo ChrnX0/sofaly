@@ -2145,6 +2145,7 @@ traduzirPainelCom({T:{
 "negado na TV, ou ninguém respondeu em 60 s":"odmówiono na telewizorze lub nikt nie odpowiedział w 60 s",
 "nenhum app da TV abre este link":"żadna aplikacja telewizora nie otwiera tego linku",
 "nenhum campo de texto em foco na TV":"brak aktywnego pola tekstowego na telewizorze",
+"o campo de senha já tem texto: apague o campo e envie a senha inteira de uma vez":"pole hasła zawiera już tekst: wyczyść pole i wyślij całe hasło naraz",
 "nome do perfil":"nazwa profilu",
 "nome ou endereço inválidos":"nieprawidłowa nazwa lub adres",
 "não achei essa cidade":"nie znalazłem tego miasta",
@@ -2359,6 +2360,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"Wyślij filmy…",
 "Nenhum vídeo ainda.":"Brak filmów.",
 "esse vídeo não existe":"ten film nie istnieje",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"Na telewizorze „Gdy telewizor stoi na ekranie głównym” ma ustawione „Ekran główny ciemnieje”, a ten tryb nie pokazuje zdjęć ani filmów. Aby je zobaczyć, zmień na „Wygaszacz ekranu” w Ustawienia › Ekran i zasilanie.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","Wysłano plików: $1."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 będzie mógł robić na telewizorze to, co robi adb."],
