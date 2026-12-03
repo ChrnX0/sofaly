@@ -16,9 +16,11 @@ Base: páginas da Play de Projectivy, AT4K, Monet, Capybaba, Sideload Launcher e
 - **Título:** `Sofaly: Android TV Launcher` (27) no lugar de `Sofaly: Cozy TV Launcher`: é a frase que se digita na busca.
 - **Curta (en-US):** `Ad-free Android TV launcher: big text, weather, family help, photo screensaver.` (79). Todos os rivais fortes
   dizem "ad-free" de cara; nós não dizíamos.
-- **Longa:** bloco "Your home, your way" (pacotes de ícones, mover/empilhar/ocultar apps, fundo próprio, backup trancado,
-  perfis com PIN, 27 idiomas), cada linha conferida no APK da Play antes de publicar. Não citar religar botões do controle,
-  TV ao vivo, Shizuku, VPN nem instalar APK.
+- **Longa:** bloco "Your home, your way" (pacotes de ícones, mover/empilhar/ocultar/renomear apps, fundo próprio em foto,
+  GIF ou vídeo, entradas HDMI, abrir um app ao ligar, backup trancado, perfis com PIN, 27 idiomas, tamanho do texto).
+  Cada linha foi conferida **no código** de `main` em 03/12/2026 e existe na variante Play; **falta conferir no APK**.
+  Ressalva: na Play o pacote de ícones não é "congelado" (continua na lista de apps). Não citar religar botões do
+  controle, TV ao vivo, Shizuku, VPN nem instalar APK. Entradas HDMI só aparecem em TV com entrada (não em stick).
 - **Capturas:** de 6 para 8-10 (ícones, fundo/tema, perfil de criança com PIN, menu do OK em um app). Rivais têm 10-36.
 
 ## en-US
