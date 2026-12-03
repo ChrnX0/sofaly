@@ -105,6 +105,42 @@ class ManualTest {
         assertTrue(CodeSource.file("AjudaActivity.kt").readText().contains("Manual.recurso(id, parte, BuildConfig.PLAY)"))
     }
 
+    /**
+     * Assunto "Tela inicial" (varredura de 03/12/2026): a ajuda ainda ensinava a cruz (◀ ▶ trocando de categoria) e mandava
+     * procurar "Jeito da tela inicial: cruz ou barra embaixo" e "Legenda dos ícones" no Ajuste fino, que saíram em 01/12.
+     * Na barra única (StripHome.passo) ▲ ▼ trocam a categoria, ▲ na 1ª sobe para a barra de cima e ◀ ▶ andam nos cards.
+     * Em todas as línguas o texto cita as duas setas e linhas que existem no Ajuste fino, com o nome daquela língua.
+     */
+    @Test fun inicioDescreveABarraUnica() {
+        // As teclas que o texto ensina são as do código.
+        val cima = br.paulo.tvlauncher.home.StripHome.passo(br.paulo.tvlauncher.home.CruzLogica.Tecla.CIMA, cat = 0, sel = 0)
+        assertTrue("▲ no 1º mundo sobe para a barra de cima", cima.subirTopo)
+        assertEquals("▼ troca o mundo", br.paulo.tvlauncher.home.CruzLogica.Tecla.DIREITA,
+            br.paulo.tvlauncher.home.StripHome.passo(br.paulo.tvlauncher.home.CruzLogica.Tecla.BAIXO, cat = 0, sel = 0).tecla)
+        assertEquals("▶ anda nos cards", br.paulo.tvlauncher.home.CruzLogica.Tecla.BAIXO,
+            br.paulo.tvlauncher.home.StripHome.passo(br.paulo.tvlauncher.home.CruzLogica.Tecla.DIREITA, cat = 1, sel = 0).tecla)
+
+        val res = arquivo("res/values/strings_ajuda.xml").absoluteFile.parentFile!!.parentFile!!
+        val pastas = res.listFiles { d -> d.isDirectory && d.name.startsWith("values") && File(d, "strings_ajuda.xml").isFile }!!
+        assertTrue(pastas.size >= 28)
+        for (d in pastas) {
+            val texto = strings(d.name)["aj_inicio_texto"]
+            assertTrue("${d.name}: falta aj_inicio_texto", texto?.isNotBlank() == true)
+            val todas = d.listFiles { a -> a.name.endsWith(".xml") }!!.joinToString("\n") { it.readText() }
+            fun nome(n: String) = Regex("""<string name="$n">([^<]+)</string>""").find(todas)?.groupValues?.get(1)
+            assertTrue("${d.name}: o texto não fala de ▲ ▼ (trocar a categoria)", texto!!.contains("▲ ▼"))
+            assertTrue("${d.name}: o texto não fala de ◀ ▶ (andar nos cards)", texto.contains("◀ ▶"))
+            for (linha in listOf("ft_titulo", "st_formato", "st_anim_mundo")) {
+                val n = nome(linha) ?: continue
+                assertTrue("${d.name}: o texto não cita a linha “$n” ($linha) do Ajuste fino", texto.contains(n, ignoreCase = true))
+            }
+        }
+        val en = strings("values")["aj_inicio_texto"]!!
+        val pt = strings("values-pt")["aj_inicio_texto"]!!
+        for (velho in listOf("cross", "Home screen layout", "Icon labels")) assertFalse("inglês ainda cita “$velho”", en.contains(velho))
+        for (velho in listOf("cruz", "Jeito da tela inicial", "Legenda dos ícones")) assertFalse("português ainda cita “$velho”", pt.contains(velho))
+    }
+
     @Test fun vizinhoDaAVolta() {
         val n = Manual.TOPICOS.size
         assertEquals(1, Manual.vizinho(0, 1))
