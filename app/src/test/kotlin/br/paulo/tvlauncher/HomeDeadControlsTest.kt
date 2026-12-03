@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.home.IconeCruz.Estilo as E
 import br.paulo.tvlauncher.home.StripHome
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -19,10 +20,26 @@ class HomeDeadControlsTest {
         assertFalse("padrão: vidro escuro colorido = traço do tema", padrao.iconStyleApplies)
         assertFalse(padrao.copy(mood = StripHome.Mood.GLOW).iconStyleApplies)
         assertFalse("a pele dos ícones vale em todo formato com placa", padrao.copy(format = StripHome.Format.CLASSIC).iconStyleApplies)
-        assertTrue("azulejo desenha o estilo escolhido", padrao.copy(mood = StripHome.Mood.TILE).iconStyleApplies)
+        assertFalse("azulejo: o card nosso é sempre a peça das Configurações", padrao.copy(mood = StripHome.Mood.TILE).iconStyleApplies)
+        assertFalse("Serra (branco + azulejo)", padrao.copy(own = StripHome.Own.WHITE, mood = StripHome.Mood.TILE).iconStyleApplies)
         assertTrue(padrao.copy(own = StripHome.Own.WHITE).iconStyleApplies)
         assertTrue(padrao.copy(own = StripHome.Own.GLASS).iconStyleApplies)
         assertTrue("logo solto: sem placa, o ícone do item como é", padrao.copy(format = StripHome.Format.LOGO).iconStyleApplies)
+        assertTrue("logo solto vale até no azulejo", padrao.copy(format = StripHome.Format.LOGO, mood = StripHome.Mood.TILE).iconStyleApplies)
+    }
+
+    // ---- 0b: no branco e no vidro o Símbolo vira a Linha (StripLayer.iconeProprio): no "Trocar ícone" não aparece repetido
+    @Test fun simboloRepetidoSaiDoTrocarIcone() {
+        val branco = padrao.copy(own = StripHome.Own.WHITE)
+        assertTrue(branco.symbolLooksLikeLine)
+        assertTrue(padrao.copy(own = StripHome.Own.GLASS).symbolLooksLikeLine)
+        assertFalse("logo solto: o Símbolo é ele mesmo", branco.copy(format = StripHome.Format.LOGO).symbolLooksLikeLine)
+        assertFalse(StripHome.iconChoices(branco, null).contains(E.SIMBOLO))
+        assertEquals(E.entries.size - 1, StripHome.iconChoices(branco, null).size)
+        assertTrue("o escolhido continua marcado", StripHome.iconChoices(branco, E.SIMBOLO).contains(E.SIMBOLO))
+        assertEquals(E.entries.toList(), StripHome.iconChoices(branco.copy(format = StripHome.Format.LOGO), null))
+        val icones = CodeSource.file("HomeCrossIcons.kt").readText()
+        assertTrue("o Trocar ícone lista as escolhas do mundo", icones.contains("StripHome.iconChoices(opcoes, atual)"))
     }
 
     @Test fun algumMundoComOutroJeitoTrazAOpcaoDeVolta() {
@@ -44,7 +61,7 @@ class HomeDeadControlsTest {
         assertFalse(CodeSource.file("HomeWorldMenu.kt").readText().contains("wo_icone_mundo"))
         val icones = CodeSource.file("HomeCrossIcons.kt").readText()
         assertFalse("sem 'a categoria dele' no Trocar ícone", icones.contains("cruz_icone_categoria"))
-        assertTrue(Regex("""fun MainActivity\.trocarIconeSofaly\(tipo: IconeCruz\.Tipo, nome: String\)""").containsMatchIn(icones))
+        assertTrue(Regex("""fun MainActivity\.trocarIconeSofaly\(tipo: IconeCruz\.Tipo, nome: String, opcoes: StripHome\.Options\)""").containsMatchIn(icones))
     }
 
     // ---- 2: Redondo / Só o símbolo valem também nos formatos com banner

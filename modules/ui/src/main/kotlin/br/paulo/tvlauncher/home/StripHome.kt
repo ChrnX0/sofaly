@@ -103,10 +103,17 @@ object StripHome {
         val raio get() = if (format == Format.ROUND) cardH / 2f else if (pele) CardSkin.CORNERS else corners.dp
         /**
          * O desenho escolhido para os ícones do Sofaly ("Ícones da tela inicial", "Trocar ícone") aparece nesta barra? No
-         * vidro escuro fora do Azulejo, não: a pele redesenha o card nosso em traço (o `tema` de StripLayer.refazerCards,
-         * Paulo 28-29/11/2026); no logo solto não há placa nem pele. Espelha aquela condição: mudou lá, muda aqui.
+         * logo solto sim: sem placa, o card mostra o ícone do item como é. Com placa, não no Azulejo (StripLayer.iconeProprio
+         * desenha sempre a peça das Configurações) nem no vidro escuro (a pele redesenha o card nosso em traço, o `tema` de
+         * StripLayer.refazerCards, Paulo 28-29/11/2026). Espelha o desenho: StripIconStyleDrawnTest confere no StripLayer.
          */
-        val iconStyleApplies get() = !(own == Own.DARK && mood != Mood.TILE && format != Format.LOGO)
+        val iconStyleApplies get() = format == Format.LOGO || (mood != Mood.TILE && own != Own.DARK)
+        /**
+         * No card nosso de placa branca ou de vidro (fora do Azulejo) o Símbolo sai desenhado como a Linha
+         * (StripLayer.iconeProprio: o Símbolo não tem animação própria, a Linha tem o mesmo traço e se mexe). Ali as duas
+         * escolhas ficam iguais; [iconChoices] tira a repetida do "Trocar ícone".
+         */
+        val symbolLooksLikeLine get() = format != Format.LOGO && mood != Mood.TILE && own != Own.DARK
         /** O "Espaço" do Ajuste fino muda esta barra? Na pele o vão é o das Fileiras ([CardSkin.GAP]). */
         val gapApplies get() = !pele
         /** Os "Cantos" mudam esta barra? Na pele os cantos são os das Fileiras e o redondo é sempre círculo; a placa de vidro usa os escolhidos. */
@@ -134,6 +141,14 @@ object StripHome {
         val mundos = CruzLogica.Categoria.entries.map { WorldOptions.of(ctx, it) }.filterNot { it.hidden }
         return appliesInAnyWorld(options(ctx), mundos.map { it.cards }, rule)
     }
+
+    /**
+     * Os desenhos que o "Trocar ícone" oferece num mundo com as opções [o]: todos, menos o Símbolo onde ele sai igual à
+     * Linha ([Options.symbolLooksLikeLine]); [atual] (a escolha guardada do item) fica sempre, para aparecer marcada.
+     * A linha "Ícones da tela inicial" continua com todos: o conjunto vale também no painel e nos mundos de logo solto.
+     */
+    fun iconChoices(o: Options, atual: IconeCruz.Estilo?): List<IconeCruz.Estilo> =
+        IconeCruz.Estilo.entries.filter { it != IconeCruz.Estilo.SIMBOLO || !o.symbolLooksLikeLine || it == atual }
 
     /** A linha "Ícones da tela inicial" faz efeito em algum mundo? */
     fun iconStyleApplies(ctx: Context): Boolean = appliesInAnyWorld(ctx) { it.iconStyleApplies }

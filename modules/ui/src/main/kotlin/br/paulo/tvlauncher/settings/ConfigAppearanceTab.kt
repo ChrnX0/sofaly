@@ -129,7 +129,8 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
         linhaIcones.valor(rotuloIcones())
     }
     // Só onde o desenho escolhido aparece: na pele do vidro escuro (o padrão) os cards nossos vão em traço, escolha do Paulo
-    // (28-29/11/2026); a linha mudava o valor e a barra ficava igual (varredura de 03/12/2026).
+    // (28-29/11/2026), e no Azulejo (Serra) são a peça das Configurações; a linha mudava o valor e a barra ficava igual
+    // (varredura de 03/12/2026). Fica com todos os desenhos, inclusive o Símbolo: o conjunto vale também no painel.
     if (StripHome.iconStyleApplies(this)) c.addView(linhaIcones, lp())
     // Como os apps aparecem na cruz (18/11/2026): banner de TV, redondo ou solto.
     fun rotuloApps() = getString(when (LayoutHome.iconeAppCruz(this)) {

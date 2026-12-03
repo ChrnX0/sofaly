@@ -9,6 +9,7 @@ import br.paulo.tvlauncher.home.HomeAppLoader.Item
 import br.paulo.tvlauncher.home.IconeCruz
 import br.paulo.tvlauncher.home.LayoutHome
 import br.paulo.tvlauncher.home.PacoteIcones
+import br.paulo.tvlauncher.home.StripHome
 import br.paulo.tvlauncher.home.bannerTodos
 import br.paulo.tvlauncher.home.pacoteDoItem
 import br.paulo.tvlauncher.settings.Planos
@@ -24,9 +25,10 @@ internal fun MainActivity.icCruz(lugar: String, tipo: IconeCruz.Tipo) = iconesCr
 /**
  * "Trocar ícone" de um item do Sofaly (21/11/2026): o desenho, com a prévia de cada conjunto na própria linha. "Seguir o
  * conjunto" apaga a troca. A HOME se refaz para todos os lugares com esse tipo mudarem juntos. A escolha "a categoria
- * dele" saiu em 03/12/2026: a barra única não desenha o ícone do mundo a partir dela (WorldMotion/WorldGlyph).
+ * dele" saiu em 03/12/2026: a barra única não desenha o ícone do mundo a partir dela (WorldMotion/WorldGlyph). [opcoes] =
+ * as da barra no mundo do item: onde o Símbolo sai igual à Linha ele não aparece repetido (StripHome.iconChoices).
  */
-internal fun MainActivity.trocarIconeSofaly(tipo: IconeCruz.Tipo, nome: String) {
+internal fun MainActivity.trocarIconeSofaly(tipo: IconeCruz.Tipo, nome: String, opcoes: StripHome.Options) {
     fun escolherDesenho(t: IconeCruz.Tipo, rotulo: String) {
         val lado = (40 * resources.displayMetrics.density).toInt()
         fun comDesenho(e: IconeCruz.Estilo, texto: String): CharSequence {
@@ -35,13 +37,13 @@ internal fun MainActivity.trocarIconeSofaly(tipo: IconeCruz.Tipo, nome: String) 
                 setSpan(android.text.style.ImageSpan(d, android.text.style.DynamicDrawableSpan.ALIGN_BOTTOM), 0, 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             }
         }
-        val estilos = IconeCruz.Estilo.entries
+        val atual = LayoutHome.iconeTrocado(this, t)
+        val estilos = StripHome.iconChoices(opcoes, atual)
         val conjunto = LayoutHome.iconesCruz(this)
         val nomes = listOf(comDesenho(conjunto, getString(R.string.cruz_icone_seguir, getString(LayoutHome.nomeIcones(conjunto))))) +
             estilos.map { comDesenho(it, getString(LayoutHome.nomeIcones(it))) }
-        val atual = LayoutHome.iconeTrocado(this, t)
         menuAberto = Estilo.lista(this, getString(R.string.cruz_icone_de, rotulo), nomes,
-            marcadas = listOf(if (atual == null) 0 else atual.ordinal + 1)) { i ->
+            marcadas = listOf(if (atual == null) 0 else estilos.indexOf(atual) + 1)) { i ->
             val novo = if (i == 0) null else estilos[i - 1]
             if (novo == atual) return@lista
             LayoutHome.trocarIcone(this, t, novo)

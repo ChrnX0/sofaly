@@ -468,8 +468,10 @@ internal fun MainActivity.atualizarCruz() {
     // mais: a barra única desenha o mundo sempre com o WorldMotion/WorldGlyph (varredura de 03/12/2026).
     val geral = br.paulo.tvlauncher.home.StripHome.options(this)
     c.definir(cats.map { cat ->
-        // Na pele do vidro escuro o card nosso vai em traço (StripLayer): "Trocar ícone" não mudaria nada, então não aparece.
-        val trocaVale = br.paulo.tvlauncher.home.StripHome.doMundo(geral, WorldOptions.of(this, cat.cat).cards).iconStyleApplies
+        // Na pele do vidro escuro (traço) e no Azulejo o card nosso não usa o desenho escolhido (StripLayer): "Trocar ícone" não
+        // mudaria nada, então não aparece.
+        val doMundo = br.paulo.tvlauncher.home.StripHome.doMundo(geral, WorldOptions.of(this, cat.cat).cards)
+        val trocaVale = doMundo.iconStyleApplies
         HomeCruz.Categoria(cat.cat, cat.nome, cat.icone, cat.itens.map { item ->
             val ic = item.icone as? IconeCruz
             if (item.opcoes != null || ic == null) item else item.comOpcoes {
@@ -477,7 +479,7 @@ internal fun MainActivity.atualizarCruz() {
                 if (!trocaVale) { menuDoMundo(cat.cat, cat.nome); return@comOpcoes }
                 val l = listOf<CharSequence>(getString(R.string.wp_trocar_icone), getString(R.string.wo_opcoes, cat.nome))
                 menuAberto = Estilo.lista(this, item.nome, l) { i ->
-                    if (i == 0) trocarIconeSofaly(ic.tipo, item.nome) else menuDoMundo(cat.cat, cat.nome)
+                    if (i == 0) trocarIconeSofaly(ic.tipo, item.nome, doMundo) else menuDoMundo(cat.cat, cat.nome)
                 }
             }
         }, soIcone = cat.soIcone)
