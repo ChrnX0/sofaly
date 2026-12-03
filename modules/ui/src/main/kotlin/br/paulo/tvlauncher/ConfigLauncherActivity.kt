@@ -89,6 +89,15 @@ import br.paulo.tvlauncher.settings.naGrade
 import br.paulo.tvlauncher.settings.recolherNoSimples
 import br.paulo.tvlauncher.weather.LocalClima
 import java.util.concurrent.Executors
+import br.paulo.tvlauncher.settings.focaveis
+import br.paulo.tvlauncher.settings.ehAncestral
+import br.paulo.tvlauncher.settings.mostrarDica
+import br.paulo.tvlauncher.settings.entrarNoConteudo
+import br.paulo.tvlauncher.settings.montarConversas
+import br.paulo.tvlauncher.settings.montarIndice
+import br.paulo.tvlauncher.settings.teclaNoPainel
+import br.paulo.tvlauncher.settings.irmaNaLinha
+import br.paulo.tvlauncher.settings.secao
 
 /** Código do requestPermissions dos recursos (Recursos.kt): a aba Sistema pede, esta tela recebe. */
 internal const val PEDIDO_RECURSOS = 41
@@ -186,7 +195,7 @@ class ConfigLauncherActivity : Activity() {
     internal var itemBusca: TextView? = null
     internal var campoBusca: android.widget.EditText? = null
     internal val prefsBusca by lazy { getSharedPreferences("config_busca", MODE_PRIVATE) }
-    private lateinit var menu: LinearLayout
+    internal lateinit var menu: LinearLayout
     /** Menu + conteúdo (a porta aberta) e a grade das seis portas (ConfigDoors.kt): um dos dois aparece. */
     internal lateinit var colunas: LinearLayout
     internal lateinit var grade: LinearLayout
@@ -509,57 +518,13 @@ class ConfigLauncherActivity : Activity() {
         }
     }
 
-    internal fun focaveis(v: View, r: MutableList<View> = mutableListOf()): List<View> {
-        if (v.visibility != View.VISIBLE) return r
-        if (v.isFocusable) { r += v; return r }
-        if (v is ViewGroup) for (k in 0 until v.childCount) focaveis(v.getChildAt(k), r)
-        return r
-    }
-
-    private fun ehAncestral(pai: View, filho: View): Boolean {
-        var p = filho.parent
-        while (p != null) { if (p === pai) return true; p = p.parent }
-        return false
-    }
-
-    private fun entrarNoConteudo() {
-        ui.removeCallbacks(trocarAba)
-        if (abaMontada != abaAtual) mostrarAba(abaAtual)
-        primeiroFocavel(conteudo)?.requestFocus()
-    }
-
-    internal fun primeiroFocavel(v: View): View? {
-        if (v.visibility != View.VISIBLE) return null
-        if (v.isFocusable) return v
-        if (v is ViewGroup) for (k in 0 until v.childCount) primeiroFocavel(v.getChildAt(k))?.let { return it }
-        return null
-    }
-
-    private fun View.dentroDe(pai: View): Boolean {
+    internal fun View.dentroDe(pai: View): Boolean {
         var v: View? = this
         while (v != null) { if (v === pai) return true; v = v.parent as? View }
         return false
     }
 
-    internal fun mostrarDica(noMenu: Boolean) {
-        dica.removeAllViews()
-        if (painel) {   // painel: abas em cima (◀▶), opções embaixo; ◀▶ também mudam o valor da linha
-            dica.addView(if (noMenu) Estilo.barraDicas(this, "◀▶" to getString(R.string.cl_dica_aba), "▼ OK" to getString(R.string.cl_dica_entrar), getString(R.string.cl_tecla_voltar) to getString(R.string.cl_dica_voltar))
-                else Estilo.barraDicas(this, "▲▼" to getString(R.string.cl_dica_escolher), "◀▶ OK" to getString(R.string.cl_dica_mudar), getString(R.string.cl_tecla_voltar) to getString(R.string.cl_dica_voltar)))
-            return
-        }
-        dica.addView(if (noMenu) Estilo.barraDicas(this, "▲▼" to getString(R.string.cl_dica_aba), "▶ OK" to getString(R.string.cl_dica_entrar), getString(R.string.cl_tecla_voltar) to getString(R.string.cl_dica_sair))
-            else Estilo.barraDicas(this, "▲▼" to getString(R.string.cl_dica_escolher), "OK" to getString(R.string.cl_dica_mudar), "◀ " + getString(R.string.cl_tecla_voltar) to getString(R.string.cl_dica_voltar)))
-    }
-
-    /** ◀ numa pílula do índice/"Conversa com" que tem outra pílula daquele lado: anda entre elas (não volta ao menu). */
-    private fun irmaNaLinha(foco: View, tecla: Int): Boolean {
-        val linha = foco.parent as? WrapRow ?: return false
-        val prox = foco.focusSearch(if (tecla == KeyEvent.KEYCODE_DPAD_LEFT) View.FOCUS_LEFT else View.FOCUS_RIGHT)
-        return prox != null && prox.parent === linha
-    }
-
-    private var engoliuVoltar = false   // o VOLTAR que só levou o foco ao menu não pode fechar a tela ao soltar
+    internal var engoliuVoltar = false   // o VOLTAR que só levou o foco ao menu não pode fechar a tela ao soltar
 
     /** ◀ nas opções volta ao menu; ▶ no menu entra nas opções; ▲▼ não escapam de um lado para o outro. */
     override fun dispatchKeyEvent(e: KeyEvent): Boolean {
@@ -594,39 +559,6 @@ class ConfigLauncherActivity : Activity() {
             }
         }
         return super.dispatchKeyEvent(e)
-    }
-
-    /**
-     * Teclas no painel ao lado: as abas ficam numa fileira em cima, então ▼ entra nas opções e ▲ na 1ª opção volta às
-     * abas; VOLTAR volta às portas. Numa linha de valor, ▶ passa para o próximo (como o OK) e ◀ volta um, quando a linha
-     * sabe voltar; numa chave, ◀ desliga e ▶ liga. null = a tecla segue o caminho normal.
-     */
-    private fun teclaNoPainel(e: KeyEvent): Boolean? {
-        val foco = currentFocus ?: return null
-        val noConteudo = foco.dentroDe(conteudo)
-        val noMenu = foco.dentroDe(menu)
-        val comAbas = caixaMenu.visibility == View.VISIBLE
-        when (Rtl.tecla(e.keyCode, window.decorView)) {
-            KeyEvent.KEYCODE_BACK -> if (noConteudo || noMenu) { engoliuVoltar = true; mostrarPortas(); return true }
-            KeyEvent.KEYCODE_DPAD_DOWN -> {
-                if (noMenu) { if (foco === itemBusca) campoBusca?.requestFocus() else entrarNoConteudo(); return true }
-                if (noConteudo) {
-                    if (foco is android.widget.EditText) focaveis(conteudo).firstOrNull { it !is android.widget.EditText }?.let { it.requestFocus(); return true }
-                    val prox = foco.focusSearch(View.FOCUS_DOWN)
-                    if (prox == null || !prox.dentroDe(conteudo)) { rolagem.smoothScrollBy(0, dp(240)); return true }
-                }
-            }
-            KeyEvent.KEYCODE_DPAD_UP -> if (noConteudo) {
-                val prox = foco.focusSearch(View.FOCUS_UP)
-                if (prox == null || !prox.dentroDe(conteudo)) {
-                    if (comAbas) voltarAoMenu() else rolagem.smoothScrollBy(0, -dp(240))
-                    return true
-                }
-            } else if (noMenu) return true   // acima das abas só tem o título
-            KeyEvent.KEYCODE_DPAD_RIGHT -> if (noConteudo && foco is LinhaCfg && foco.mudaComSeta(direita = true)) return true
-            KeyEvent.KEYCODE_DPAD_LEFT -> if (noConteudo && foco is LinhaCfg) { foco.mudaComSeta(direita = false); return true }
-        }
-        return null
     }
 
     // ================================================================ aba: Conta
@@ -683,88 +615,6 @@ class ConfigLauncherActivity : Activity() {
     // ================================================================ aba: Sistema
 
     // ================================================================ caixas de texto (PIN, endereço)
-
-    /**
-     * Novo PIN, digitado duas vezes. [linhaAviso] recebe os erros (null = aviso na tela). [aoGravar] roda depois de gravar.
-     * Definir o PIN já liga o painel (é para isso que se define) e derruba as sessões antigas.
-     */
-    internal fun definirNovoPin(linhaAviso: LinhaCfg?, aoGravar: () -> Unit) {
-        fun avisar(t: String) { if (linhaAviso != null) linhaAviso.detalhe(t) else aviso(t) }
-        pedirPin(getString(R.string.cl_novo_pin, PinSeguro.MIN_DIGITOS, PinSeguro.MAX_DIGITOS)) { pin ->
-            if (!PinSeguro.valido(pin)) { avisar(getString(R.string.cl_pin_invalido, PinSeguro.MIN_DIGITOS, PinSeguro.MAX_DIGITOS)); return@pedirPin }
-            pedirPin(getString(R.string.cl_pin_de_novo)) { pin2 ->
-                if (pin2 != pin) { avisar(getString(R.string.cl_pin_nao_bateu)); return@pedirPin }
-                avisar(getString(R.string.cl_gravando))
-                // PBKDF2 com 100 mil voltas leva um tempo num ARMv7: fora da thread da tela.
-                trabalho.execute {
-                    PainelArmazem.definirPin(this, pin)
-                    ui.post {
-                        if (isDestroyed) return@post
-                        PainelArmazem.definirLigado(this, true)
-                        PainelWeb.pinTrocado(this)
-                        pinValidoAte = System.currentTimeMillis() + PIN_VALE_MS
-                        avisar(getString(R.string.cl_pin_definido))
-                        aoGravar()
-                    }
-                }
-            }
-        }
-    }
-
-    /**
-     * Caixa para digitar o PIN com o teclado da TV (só números, escondido). [aoConfirmar] recebe o texto digitado.
-     * AlertDialog do próprio Android: o controle remoto já sabe navegar nele (OK confirma, Voltar cancela).
-     */
-    internal fun pedirPin(titulo: String, aoConfirmar: (String) -> Unit) {
-        val campo = android.widget.EditText(this).apply {
-            inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_VARIATION_PASSWORD
-            filters = arrayOf(android.text.InputFilter.LengthFilter(PinSeguro.MAX_DIGITOS))
-            setSingleLine()
-            contentDescription = titulo   // PIN não é lido: o leitor de tela diz o que se pede
-        }
-        val moldura = FrameLayout(this).apply { setPaddingRelative(dp(20), dp(8), dp(20), 0); addView(campo) }
-        val d = CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert)
-            .setTitle(titulo)
-            .setView(moldura)
-            .setPositiveButton("OK") { _, _ -> aoConfirmar(campo.text.toString()) }
-            .setNegativeButton(getString(R.string.cl_cancelar), null)
-            .create()
-        // "Concluído" do teclado da TV já confirma, sem ter de descer até o botão.
-        campo.setOnEditorActionListener { _, acao, _ ->
-            if (acao == android.view.inputmethod.EditorInfo.IME_ACTION_DONE || acao == android.view.inputmethod.EditorInfo.IME_ACTION_GO) {
-                d.dismiss(); aoConfirmar(campo.text.toString()); true
-            } else false
-        }
-        d.setOnShowListener { campo.requestFocus() }
-        d.show()
-    }
-
-    /** CEP e número com o teclado numérico da TV (AlertDialog: OK confirma, Voltar cancela). CEP vazio apaga o endereço. */
-    internal fun pedirEndereco(aoConfirmar: (String, String) -> Unit) {
-        val atual = LocalClima.ler(this)
-        fun campo(dica: String, max: Int, valor: String) = android.widget.EditText(this).apply {
-            inputType = android.text.InputType.TYPE_CLASS_NUMBER
-            filters = arrayOf(android.text.InputFilter.LengthFilter(max))
-            hint = dica; setText(valor); setSingleLine()
-        }
-        val cep = campo(getString(R.string.cl_cep), 8, atual?.cep.orEmpty())
-        val numero = campo(getString(R.string.cl_numero_casa), 6, atual?.numero.orEmpty())
-        val caixa = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPaddingRelative(48, 16, 48, 0)
-            addView(cep); addView(numero)
-        }
-        CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert)
-            .setTitle(getString(R.string.cl_end_clima))
-            .setView(caixa)
-            .setPositiveButton("OK") { _, _ ->
-                if (cep.text.isBlank()) { LocalClima.limpar(this); recarregarAba() }
-                else aoConfirmar(cep.text.toString(), numero.text.toString())
-            }
-            .setNegativeButton(getString(R.string.cl_cancelar), null)
-            .show()
-        cep.requestFocus()
-    }
 
     /** Recado curto: o aviso padrão do app (pílula no canto de cima), não mais um texto trocado no rodapé. */
     internal fun aviso(t: String) = AvisoTv.rapido(this, getString(R.string.cfg_titulo), t, 4)
@@ -875,100 +725,24 @@ class ConfigLauncherActivity : Activity() {
             LinearLayout.LayoutParams(0, WRAP, 0.58f))
     }
 
-    internal fun secao(c: LinearLayout, titulo: String) {
-        val v = Estilo.secao(this, titulo).apply { setPaddingRelative(dp(8), dp(Estilo.E3), 0, dp(Estilo.E1)) }
-        c.addView(v)
-        if (c === conteudo && indexando < 0) secoesDaAba += titulo to v   // para o índice e o "Conversa com"
-    }
-
     // ================================================================ índice e "Conversa com" (iguais ao painel web)
     // PR 6 do estudo "painel com a identidade Sofaly" (20/11/2026): as Configurações da TV com a mesma leitura do painel.
     // O ponto colorido da área já está no menu (PR 1); aqui entram o índice ("Nesta página") no alto das abas longas e,
     // no fim de um grupo, as pílulas "Conversa com" que levam ao grupo que mexe na mesma coisa (regra 3: porta, não sala).
 
     /** Os grupos (cabeçalhos de seção) da aba montada agora, na ordem da tela. */
-    private val secoesDaAba = ArrayList<Pair<String, TextView>>()
+    internal val secoesDaAba = ArrayList<Pair<String, TextView>>()
 
     /**
      * Grupos que conversam (aba, título da seção). O primeiro de cada lista aponta para os outros, e cada outro aponta de
      * volta para o primeiro, como a tabela RELACOES do painel (shortcuts.js). Só pares conferidos no código:
      * o painel abre pelo QR do "Pelo celular"; as Confirmações valem para o Claude pela internet e para o empréstimo.
      */
-    private val relacoes: List<List<Pair<Int, Int>>> = listOf(
+    internal val relacoes: List<List<Pair<Int, Int>>> = listOf(
         listOf(ABA_REMOTO to R.string.cl_painel_navegador, 4 to R.string.cfg2_sec_celular),
         listOf(2 to R.string.cfg2_sec_visitas, 2 to R.string.hos_titulo),
         listOf(ABA_AVANCADO to R.string.cl_sec_confirmacoes, ABA_AVANCADO to R.string.emp_secao, ABA_REMOTO to R.string.cl_claude_internet),
     )
-
-    private fun relacionados(aba: Int, titulo: String): List<Pair<Int, String>> {
-        val r = LinkedHashSet<Pair<Int, String>>()
-        for (g in relacoes) {
-            val l = g.map { (a, res) -> a to getString(res) }
-            val k = l.indexOf(aba to titulo)
-            if (k == 0) r += l.drop(1) else if (k > 0) r += l[0]
-        }
-        return r.toList()
-    }
-
-    /** No fim de cada grupo com parentes: "Conversa com" e uma pílula por grupo (com o nome da aba, se for outra). */
-    private fun montarConversas(aba: Int) {
-        for (n in secoesDaAba.indices.reversed()) {
-            val (titulo, cabeca) = secoesDaAba[n]
-            val alvos = relacionados(aba, titulo)
-            if (alvos.isEmpty()) continue
-            val fim = secoesDaAba.getOrNull(n + 1)?.let { conteudo.indexOfChild(it.second) } ?: conteudo.childCount
-            if (conteudo.indexOfChild(cabeca) < 0 || fim < 0) continue
-            val bloco = blocoDePilulas(getString(R.string.cfg_related_label), alvos.map { (a, t) ->
-                (if (a == aba) t else t + " · " + abas[a].titulo) to { irParaSecao(a, t) }
-            })
-            conteudo.addView(bloco, fim, LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(4); bottomMargin = dp(8) })
-        }
-    }
-
-    /** Aba com 3 grupos ou mais: o índice "Nesta página" logo abaixo da explicação. OK leva ao grupo. */
-    private fun montarIndice() {
-        if (secoesDaAba.size < 3) return
-        val bloco = blocoDePilulas(getString(R.string.cfg_index_label), secoesDaAba.map { (t, cabeca) -> t to { focarSecao(cabeca) } })
-        conteudo.addView(bloco, 2, LinearLayout.LayoutParams(MATCH, WRAP).apply { bottomMargin = dp(8) })
-    }
-
-    private fun blocoDePilulas(rotulo: String, itens: List<Pair<String, () -> Unit>>): LinearLayout = LinearLayout(this).apply {
-        orientation = LinearLayout.VERTICAL
-        clipChildren = false; clipToPadding = false
-        addView(Estilo.texto(context, Estilo.Papel.LEGENDA, rotulo).apply { setPaddingRelative(dp(8), 0, 0, dp(6)) })
-        val linha = WrapRow(context, dp(10), dp(10)).apply { clipChildren = false; clipToPadding = false; setPaddingRelative(dp(4), 0, dp(4), 0) }
-        for ((texto, ir) in itens) linha.addView(Estilo.pilula(context).apply {
-            addView(Estilo.texto(context, Estilo.Papel.CORPO, texto).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END })
-            setOnClickListener { ir() }
-            val foco = onFocusChangeListener
-            setOnFocusChangeListener { v, f -> foco?.onFocusChange(v, f); if (f) mostrarDica(noMenu = false) }
-        })
-        addView(linha, LinearLayout.LayoutParams(MATCH, WRAP))
-    }
-
-    /** Foco na primeira opção depois do cabeçalho [cabeca], rolando até o grupo aparecer inteiro no alto. */
-    private fun focarSecao(cabeca: View) {
-        val k = conteudo.indexOfChild(cabeca)
-        if (k < 0) return
-        val alvo = (k + 1 until conteudo.childCount).firstNotNullOfOrNull { primeiroFocavel(conteudo.getChildAt(it)) }
-        alvo?.requestFocus()
-        rolagem.post { rolagem.smoothScrollTo(0, (cabeca.top - dp(8)).coerceAtLeast(0)) }
-    }
-
-    /** Abre a aba [aba] (se for outra) e leva ao grupo [titulo]; sem o grupo (escondido nesta versão), fica no alto da aba. */
-    private fun irParaSecao(aba: Int, titulo: String) {
-        abasAbertas += aba   // levado a um grupo: mostra a aba inteira (o grupo pode estar depois do "Mais ajustes")
-        if (aba != abaMontada) {
-            abaAtual = aba
-            mostrarAba(aba)
-            mostrarAbasDoUso()
-            itensMenu.forEachIndexed { j, t -> pintarItemMenu(t, foco = false, escolhido = j == abaAtual) }
-        }
-        conteudo.post {
-            val cabeca = secoesDaAba.firstOrNull { it.first == titulo }?.second
-            if (cabeca != null) focarSecao(cabeca) else primeiroFocavel(conteudo)?.requestFocus()
-        }
-    }
 
     internal fun lp() = LinearLayout.LayoutParams(MATCH, WRAP).apply { bottomMargin = dp(8) }
 
@@ -1140,22 +914,6 @@ class ConfigLauncherActivity : Activity() {
         }
     }
 
-    /** O QR do "Compartilhar visual": cartão por cima, com o link curto embaixo para quem não tem leitor de QR. */
-    internal fun mostrarQrVisual() {
-        val link = VisualCodigoTv.link(this)
-        val d = android.app.Dialog(this)
-        val fechar = Estilo.botao(this, getString(R.string.vq_fechar)).apply { setOnClickListener { d.dismiss() } }
-        val qr = android.widget.ImageView(this).apply {
-            setImageBitmap(runCatching { QrCodigo.bitmap(link, dp(280)) }.getOrNull())
-        }
-        val tela = Estilo.dialogo(this, null, getString(R.string.vq_titulo), getString(R.string.vq_texto), listOf(fechar), faixa = false)
-        // o QR entra no cartão antes do título (o cartão é o 1º filho do véu)
-        (tela.getChildAt(0) as android.widget.LinearLayout).addView(qr, 0,
-            android.widget.LinearLayout.LayoutParams(dp(280), dp(280)).apply { bottomMargin = dp(16) })
-        Estilo.vestir(d, tela)
-        d.show()
-        fechar.requestFocus()
-    }
 }
 
 /**

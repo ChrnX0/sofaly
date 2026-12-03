@@ -67,12 +67,13 @@ object CastToTv {
                 override fun send(m: CastMessage) = c.send(m)
                 override fun close() = c.close()
             }
-        }, { st -> aoMudar(st, sender.identityChanged) })
+        }, { st -> if (ativa === sender) aoMudar(st, sender.identityChanged) })   // a parada pelo menu ou uma transmissão trocada não avisa mais a tela
         ativa = sender; destino = d
         sender.start()
     }
 
-    fun parar() { ativa?.stop(); ativa = null }
+    /** Esquece a transmissão ANTES de parar: o fim que o stop publica (às vezes na hora, nesta thread) não volta à tela como "acabou lá". */
+    fun parar() { val a = ativa; ativa = null; a?.stop() }
     fun pausar() { ativa?.pause() }
     fun continuar() { ativa?.play() }
 }

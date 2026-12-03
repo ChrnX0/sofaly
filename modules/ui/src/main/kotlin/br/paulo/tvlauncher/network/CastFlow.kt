@@ -46,6 +46,9 @@ object CastFlow {
                 if (act.isFinishing || act.isDestroyed) return@runOnUiThread
                 when {
                     st is CastSession.State.Playing && !tocou -> { tocou = true; aviso(act.getString(R.string.cast_tocando, d.name)) }
+                    // Acabou do lado de lá (terminou, alguém fechou na outra TV ou outro app tomou o aparelho): volta a tocar aqui.
+                    // O "Parar" do menu não passa por aqui (CastToTv.parar esquece a transmissão antes).
+                    st == CastSession.State.Ended || st == CastSession.State.Finished -> { voltarAqui(); aviso(act.getString(R.string.cast_parou)) }
                     st is CastSession.State.Failed -> {
                         voltarAqui()
                         aviso(act.getString(if (identidadeMudou) R.string.cast_identidade else R.string.cast_falhou, d.name))
