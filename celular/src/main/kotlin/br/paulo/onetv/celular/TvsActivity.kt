@@ -186,10 +186,7 @@ class TvsActivity : Activity() {
 
     /** Arquivos que vieram do "Compartilhar" (um no SEND, vários no SEND_MULTIPLE). Texto puro não tem. */
     @Suppress("DEPRECATION")
-    private fun arquivosDe(c: Intent): List<android.net.Uri> = when (c.action) {
-        Intent.ACTION_SEND_MULTIPLE -> c.getParcelableArrayListExtra<android.net.Uri>(Intent.EXTRA_STREAM).orEmpty()
-        else -> listOfNotNull(c.getParcelableExtra<android.net.Uri>(Intent.EXTRA_STREAM))
-    }.filter { it.scheme == "content" }   // file:// de outro app seria ler arquivo alheio pelo caminho; só content://
+    private fun arquivosDe(c: Intent): List<android.net.Uri> = arquivosCompartilhados(c)
 
     // ---------------------------------------------------------------- QR
 
@@ -352,3 +349,9 @@ class TvsActivity : Activity() {
         try { nsd?.stopServiceDiscovery(b) } catch (_: Exception) {}
     }
 }
+
+/** Arquivos que vieram do "Compartilhar" (um no SEND, vários no SEND_MULTIPLE); só content://, file:// de outro app seria ler arquivo alheio pelo caminho. Fora da Activity para os testes chamarem sem a tela. */
+fun arquivosCompartilhados(c: Intent): List<android.net.Uri> = when (c.action) {
+    Intent.ACTION_SEND_MULTIPLE -> c.getParcelableArrayListExtra<android.net.Uri>(Intent.EXTRA_STREAM).orEmpty()
+    else -> listOfNotNull(c.getParcelableExtra<android.net.Uri>(Intent.EXTRA_STREAM))
+}.filter { it.scheme == "content" }
