@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O vídeo não abre (caça 02/12/2026): frase e causa de cada PlaybackFailure.Kind, mostradas pela VodActivity. -->
+<resources>
+    <string name="vod_fail_gone_title">यह वीडियो अब सर्वर पर नहीं है</string>
+    <string name="vod_fail_gone_cause">प्रदाता ने यह फ़ाइल हटा दी या कहीं और रख दी। जब तक प्रदाता सूची अपडेट नहीं करता, यह उसमें दिख सकती है।</string>
+    <string name="vod_fail_refused_title">सर्वर ने यह वीडियो देने से मना कर दिया</string>
+    <string name="vod_fail_refused_cause">हो सकता है खाते की अवधि खत्म हो गई हो या एक साथ चलने वाली स्क्रीन की सीमा पूरी हो गई हो।</string>
+    <string name="vod_fail_server_title">वीडियो सर्वर में दिक्कत है</string>
+    <string name="vod_fail_server_cause">दिक्कत प्रदाता की ओर से है। कुछ मिनट बाद फिर से कोशिश करें।</string>
+    <string name="vod_fail_network_title">वीडियो सर्वर तक नहीं पहुँच सके</string>
+    <string name="vod_fail_network_cause">टीवी का इंटरनेट कनेक्शन जाँचें, फिर से कोशिश करें।</string>
+    <string name="vod_fail_unplayable_title">यह वीडियो नहीं चल सका</string>
+    <string name="vod_fail_unplayable_cause">फ़ाइल खराब हो सकती है या ऐसे फ़ॉर्मैट में हो सकती है जिसे यह टीवी नहीं चलाता।</string>
+    <!-- Fonte do próprio dono (pendrive, pasta da rede, FTP, WebDAV): sem provedor nem conta (PlaybackFailure.localSource). -->
+    <string name="vod_fail_gone_title_local">यह फ़ाइल अब वहाँ नहीं है</string>
+    <string name="vod_fail_gone_cause_local">हो सकता है इसे कहीं और ले जाया गया हो, इसका नाम बदला गया हो या इसे मिटा दिया गया हो, या जिस ड्राइव या कंप्यूटर पर यह थी वह अब जुड़ा नहीं है।</string>
+    <string name="vod_fail_refused_cause_local">टीवी को यह फ़ाइल खोलने की अनुमति नहीं है। फ़ोल्डर की शेयरिंग अनुमतियाँ या पासवर्ड जाँचें।</string>
+    <string name="vod_fail_server_cause_local">इस फ़ोल्डर को शेयर करने वाले कंप्यूटर या सर्वर ने गड़बड़ी बताई। कुछ मिनट बाद फिर से कोशिश करें।</string>
+    <string name="vod_fail_network_cause_local">जाँचें कि इस फ़ोल्डर को शेयर करने वाला कंप्यूटर या ड्राइव चालू है और टीवी वाले नेटवर्क पर ही है।</string>
+</resources>

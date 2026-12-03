@@ -469,7 +469,6 @@
     <string name="filmes_assistido">Set</string>
     <string name="filmes_selo_leg">UT</string>
     <string name="vod_sem_conta">Kontoen til denne video findes ikke længere.</string>
-    <string name="vod_erro">Kunne ikke afspille denne video. TILBAGE for at gå ud.</string>
     <string name="vod_faixa">Spor</string>
     <string name="vod_audio">Lyd</string>
     <string name="vod_legenda">Undertekster</string>

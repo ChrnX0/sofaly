@@ -469,7 +469,6 @@
     <string name="filmes_assistido">Переглянуто</string>
     <string name="filmes_selo_leg">СУБ</string>
     <string name="vod_sem_conta">Обліковий запис цього відео більше не існує.</string>
-    <string name="vod_erro">Не вдалося відтворити це відео. НАЗАД, щоб вийти.</string>
     <string name="vod_faixa">Доріжка</string>
     <string name="vod_audio">Аудіо</string>
     <string name="vod_legenda">Субтитри</string>
