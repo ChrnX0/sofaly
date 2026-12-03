@@ -99,6 +99,12 @@ object Xmltv {
         runCatching { parser.setFeature("http://xmlpull.org/v1/doc/features.html#relaxed", true) }
         parser.setInput(entrada, null)   // null = respeita o encoding que o próprio arquivo declara
         var lidos = 0
+        // Programa já com fim: na janela vai para aoLer; depois dela (até [alem]), para aoLerAlem.
+        fun entregar(p: Programa) {
+            if (p.fim > desde && p.inicio < ate) { if (lidos < max) { aoLer(p); lidos++ } }
+            else if (aoLerAlem != null && p.inicio >= ate && p.inicio < alem) aoLerAlem(p)
+        }
+        val semFim = SemFim(::entregar)
         try {
             var evento = parser.eventType
             while (evento != XmlPullParser.END_DOCUMENT && lidos < max) {
@@ -106,33 +112,70 @@ object Xmltv {
                     val canal = parser.getAttributeValue(null, "channel").orEmpty()
                     val inicio = data(parser.getAttributeValue(null, "start"))
                     val fim = data(parser.getAttributeValue(null, "stop"))
-                    val quer = (canais.isEmpty() || canal in canais) && inicio != null && fim != null && fim > inicio &&
-                        fim > desde && inicio < ate
-                    val alemDaJanela = !quer && aoLerAlem != null && (canais.isEmpty() || canal in canais) &&
-                        inicio != null && fim != null && fim > inicio && inicio >= ate && inicio < alem
+                    val doCanal = (canais.isEmpty() || canal in canais) && inicio != null
+                    if (doCanal) semFim.chegou(canal, inicio!!)
+                    val quer = doCanal && fim != null && fim > inicio!! && fim > desde && inicio < ate
+                    val alemDaJanela = !quer && aoLerAlem != null && doCanal &&
+                        fim != null && fim > inicio!! && inicio >= ate && inicio < alem
+                    // Sem "stop" (o XMLTV deixa): o fim vem do próximo programa do mesmo canal ([SemFim]).
+                    val semParada = doCanal && fim == null && inicio!! < maxOf(ate, alem)
                     when {
                         quer -> lerPrograma(parser, canal, inicio!!, fim!!)?.let { aoLer(it); lidos++ }
                         alemDaJanela -> lerPrograma(parser, canal, inicio!!, fim!!)?.let { aoLerAlem!!(it) }
+                        semParada -> lerPrograma(parser, canal, inicio!!, inicio + SemFim.SEM_PROXIMO_MS)?.let { semFim.guardar(it) }
                         else -> pularElemento(parser)
                     }
                 }
                 evento = parser.next()
             }
+            semFim.fechar()
         } catch (e: XmlPullParserException) {
             // Arquivo com defeito no meio: fica com o que já leu (antes jogava fora tudo, e o guia sumia).
             // Sem nada lido, o erro sobe: aí o PlayerCarga sabe que este guia não serve.
+            semFim.fechar()
             if (lidos == 0) throw e
         } catch (e: RuntimeException) {
             // Achado do fuzz (elevação 2.5): o kxml no modo tolerante lança NumberFormatException em "&#EXTM3U;" (referência
             // numérica estragada). Vale como arquivo com defeito, igual ao de cima.
+            semFim.fechar()
             if (lidos == 0) throw XmlPullParserException("XMLTV com defeito: ${e.javaClass.simpleName}")
         } catch (e: IOException) {
             // Passou do teto de tamanho: fica com o que já leu (baixar de novo daria o mesmo corte).
             // Rede que caiu no meio NÃO: o erro sobe para o PlayerCarga tentar de novo (senão um guia pela metade
             // valeria como cache "fresco" por 6 h e os canais do fim do arquivo ficariam sem guia).
+            if (e.message == TETO) semFim.fechar()
             if (lidos == 0 || e.message != TETO) throw e
         }
         return lidos
+    }
+
+    /**
+     * Programas sem o atributo "stop" (caça r27, 03/12/2026). O XMLTV o deixa opcional (o fim é o início do próximo do
+     * mesmo canal), e alguns guias (saída crua de tv_grab, fontes grátis) não o mandam; antes esses programas eram todos
+     * pulados e o guia inteiro ficava vazio. Guarda UM programa por canal até o próximo daquele canal começar; o último
+     * (ou um buraco grande até o próximo) fica com [SEM_PROXIMO_MS]/[MAX_SEM_FIM_MS]. O XMLTV vem em ordem por canal.
+     */
+    private class SemFim(private val entregar: (Programa) -> Unit) {
+        private val pendentes = HashMap<String, Programa>()
+
+        /** Começou um programa de [canal] em [inicio]: o pendente dele termina aí. */
+        fun chegou(canal: String, inicio: Long) {
+            val p = pendentes.remove(canal) ?: return
+            entregar(p.copy(fim = if (inicio > p.inicio) minOf(inicio, p.inicio + MAX_SEM_FIM_MS) else p.inicio + SEM_PROXIMO_MS))
+        }
+
+        fun guardar(p: Programa) { pendentes[p.guiaId] = p }
+
+        /** Fim do arquivo: os que ficaram sem próximo vão com a duração padrão. */
+        fun fechar() {
+            val resto = pendentes.values.toList(); pendentes.clear()
+            resto.forEach(entregar)   // já estão com inicio + SEM_PROXIMO_MS
+        }
+
+        companion object {
+            const val SEM_PROXIMO_MS = 60 * 60_000L
+            const val MAX_SEM_FIM_MS = 6 * 60 * 60_000L
+        }
     }
 
     /**
@@ -154,6 +197,12 @@ object Xmltv {
         runCatching { parser.setFeature("http://xmlpull.org/v1/doc/features.html#relaxed", true) }
         parser.setInput(entrada, null)
         var lidos = 0
+        // Um programa (lido com o 1º destino) vai para todos os canais nossos que a mescla deu a ele.
+        fun entregar(p: Programa) {
+            if (p.fim <= desde || p.inicio >= ate) return
+            for (d in mescla.destinos(p.guiaId)) { if (lidos >= max) break; aoLer(if (d == p.guiaId) p else p.copy(guiaId = d)); lidos++ }
+        }
+        val semFim = SemFim(::entregar)
         try {
             var evento = parser.eventType
             while (evento != XmlPullParser.END_DOCUMENT && lidos < max) {
@@ -161,21 +210,30 @@ object Xmltv {
                     val id = parser.getAttributeValue(null, "id").orEmpty()
                     mescla.canal(id, lerNomes(parser))
                 } else if (evento == XmlPullParser.START_TAG && parser.name == "programme") {
-                    val destinos = mescla.destinos(parser.getAttributeValue(null, "channel").orEmpty())
+                    val canal = parser.getAttributeValue(null, "channel").orEmpty()
+                    val destinos = mescla.destinos(canal)
                     val inicio = data(parser.getAttributeValue(null, "start"))
                     val fim = data(parser.getAttributeValue(null, "stop"))
+                    if (destinos.isNotEmpty() && inicio != null) semFim.chegou(canal, inicio)
                     val quer = destinos.isNotEmpty() && inicio != null && fim != null && fim > inicio && fim > desde && inicio < ate
+                    // Sem "stop": guarda com o id do guia EXTRA (a mescla traduz na entrega) até o próximo do canal.
+                    val semParada = destinos.isNotEmpty() && inicio != null && fim == null && inicio < ate
                     if (quer) lerPrograma(parser, destinos[0], inicio!!, fim!!)?.let { p ->
                         for (d in destinos) { if (lidos >= max) break; aoLer(if (d == p.guiaId) p else p.copy(guiaId = d)); lidos++ }
-                    } else pularElemento(parser)
+                    } else if (semParada) lerPrograma(parser, canal, inicio!!, inicio + SemFim.SEM_PROXIMO_MS)?.let { semFim.guardar(it) }
+                    else pularElemento(parser)
                 }
                 evento = parser.next()
             }
+            semFim.fechar()
         } catch (e: XmlPullParserException) {
+            semFim.fechar()
             if (lidos == 0) throw e
         } catch (e: RuntimeException) {   // ver lerEmFluxo (fuzz, elevação 2.5)
+            semFim.fechar()
             if (lidos == 0) throw XmlPullParserException("XMLTV com defeito: ${e.javaClass.simpleName}")
         } catch (e: IOException) {
+            if (e.message == TETO) semFim.fechar()
             if (lidos == 0 || e.message != TETO) throw e
         }
         return lidos

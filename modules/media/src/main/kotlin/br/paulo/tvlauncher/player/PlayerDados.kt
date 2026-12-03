@@ -96,9 +96,16 @@ object PlayerDados {
     // (ver Xtream.urlCanal), então o cache guarda só o número do canal no servidor, e o endereço é remontado na leitura
     // com a conta, que fica cifrada. Assim a senha nunca está em texto puro no disco.
 
+    /**
+     * O cache de canais desta conta sai sem nenhum endereço de vídeo (só a conta Xtream, que remonta o endereço na leitura)?
+     * Lista M3U guarda o endereço de cada canal como veio, e numa lista de revenda (get.php?username=...) ele leva usuário
+     * e senha no caminho (http://host/U/P/123): esse cache é segredo e nunca vai para o pen drive (PlayerArmazem.arquivoCanais).
+     */
+    fun cacheSemSegredo(fonte: FonteTv): Boolean = fonte.tipo == FonteTv.TIPO_XTREAM
+
     fun canaisParaJson(canais: List<Canal>, fonte: FonteTv): String = JSONArray().apply {
         canais.forEach { c ->
-            val url = if (fonte.tipo == FonteTv.TIPO_XTREAM) "" else c.url
+            val url = if (cacheSemSegredo(fonte)) "" else c.url
             put(JSONObject().put("id", c.id).put("nome", c.nome).put("n", c.numero).put("g", c.grupo).put("logo", c.logo)
                 .put("url", url).put("guia", c.guiaId).put("ua", c.agenteUsuario).put("arq", c.arquivoDias)
                 .apply { if (c.adicionado > 0) put("add", c.adicionado) })

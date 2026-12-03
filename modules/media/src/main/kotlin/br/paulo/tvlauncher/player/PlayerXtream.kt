@@ -185,7 +185,7 @@ object Xtream {
                 id = "x$sid",
                 nome = o.optString("name", "").trim().ifEmpty { "Canal $numero" },
                 numero = numero,
-                grupo = grupos[o.opt("category_id")?.toString()].orEmpty(),
+                grupo = PlayerFiltro.grupoDoServidor(grupos[o.opt("category_id")?.toString()].orEmpty(), o.opt("is_adult")),
                 logo = if (M3u.urlAceita(logo)) logo else "",
                 url = urlCanal(conta, sid, formato),
                 guiaId = o.optString("epg_channel_id", "").let { if (it == "null") "" else it.trim() },

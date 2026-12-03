@@ -56,7 +56,8 @@ object Jellyfin {
             while (System.currentTimeMillis() < fim) {
                 val p = DatagramPacket(buf, buf.size)
                 try { s.receive(p) } catch (_: SocketTimeoutException) { continue }
-                lerAchado(String(p.data, 0, p.length, Charsets.UTF_8), emby)?.let { achados[it.endereco] = it }
+                val ip = p.address?.hostAddress ?: continue
+                lerAchado(String(p.data, 0, p.length, Charsets.UTF_8), emby)?.let { doRemetente(it, ip) }?.let { achados[it.endereco] = it }
             }
         }
         return achados.values.toList()
@@ -67,6 +68,30 @@ object Jellyfin {
         val end = o.address.orEmpty().trimEnd('/')
         return if (!end.startsWith("http://") && !end.startsWith("https://")) null else Achado(o.name.orEmpty().ifEmpty { end }, end, emby)
     }
+
+    /**
+     * O achado só vale no aparelho que respondeu (caça r27, 03/12/2026). Antes valia o "Address" da resposta, qualquer
+     * um: um aparelho da rede podia responder com o endereço de outro lugar (até na internet), e a pessoa digitava usuário
+     * e senha para lá. Agora: Address no próprio IP de quem respondeu fica como veio; outro host vira http://<IP>:<porta>
+     * (a porta do Address se for http com porta; senão a padrão 8096, a mesma do Jellyfin e do Emby). Só IPv4 da rede
+     * (o grito é broadcast IPv4), como o Plex faz no GDM. Um nome (https://nas.lan:8920, o PublishedServerUrl) que
+     * resolve para o próprio IP também fica como veio: servidor só com HTTPS não perde o login.
+     */
+    fun doRemetente(a: Achado, ip: String, resolver: (String) -> List<String> = ::ipsDe): Achado? {
+        if (ip.isEmpty() || !ip.all { it.isDigit() || it == '.' } || !MidiaContas.servidorValido(ip)) return null
+        val semEsquema = a.endereco.substringAfter("://")
+        val hostPorta = semEsquema.substringBefore('/')
+        val host = hostPorta.substringBefore(':')
+        if (host == ip) return a
+        if (host.isNotEmpty() && !host.all { it.isDigit() || it == '.' } && ip in resolver(host)) return a
+        val porta = hostPorta.substringAfter(':', "").toIntOrNull()?.takeIf { a.endereco.startsWith("http://") && it in 1..65535 } ?: 8096
+        val novo = "http://$ip:$porta"
+        return a.copy(nome = if (a.nome == a.endereco) novo else a.nome, endereco = novo)
+    }
+
+    /** IPv4 de um nome (rede: só na busca, fora da thread da tela). Vazio se não resolve. */
+    private fun ipsDe(host: String): List<String> =
+        runCatching { java.net.InetAddress.getAllByName(host).mapNotNull { it.hostAddress } }.getOrDefault(emptyList())
 
     // ---------------------------------------------------------------- 2. entrar
 
@@ -114,8 +139,9 @@ object Jellyfin {
     /** Filhos de [pai]: "" = as bibliotecas (com "Continuar assistindo" na frente), CONTINUAR = os começados. */
     fun listar(c: ContaMidia, pai: String, aparelho: String): List<Upnp.Entrada> {
         val base = "${c.servidor}/Users/${c.usuarioId}"
-        // Ideia 29: sinopse (Overview) e só a imagem principal (pôster), para a ficha ao lado da lista.
-        val campos = "Fields=MediaSources,Overview&EnableImageTypes=Primary&ImageTypeLimit=1"
+        // Ideia 29: sinopse (Overview) e só a imagem principal (pôster), para a ficha ao lado da lista. Sem MediaSources
+        // (caça r27): ninguém lia, e com as faixas de áudio e legenda de cada filme era o que estourava o teto da resposta.
+        val campos = "Fields=Overview&EnableImageTypes=Primary&ImageTypeLimit=1"
         return when {
             pai == "" -> listOf(Upnp.Entrada(CONTINUAR, "Continuar assistindo", true, null, Upnp.Tipo.PASTA, null),
                 Upnp.Entrada(RECENTES, "Adicionados há pouco", true, null, Upnp.Tipo.PASTA, null)) +
@@ -125,14 +151,23 @@ object Jellyfin {
                 "&IncludeItemTypes=Movie,Episode,MusicAlbum&Limit=40&$campos", cabecalho(aparelho, c.token)), c, comSerie = true)
             pai.startsWith(BUSCA) -> lerItens(pedir("$base/Items?searchTerm=${enc(pai.removePrefix(BUSCA).take(100))}&Recursive=true" +
                 "&IncludeItemTypes=Movie,Series,Episode,MusicAlbum,Audio&Limit=60&$campos", cabecalho(aparelho, c.token)), c, comSerie = true)
-            else -> lerItens(pedir("$base/Items?ParentId=${enc(pai)}&SortBy=SortName&SortOrder=Ascending&$campos",
-                cabecalho(aparelho, c.token)), c)
+            // Pasta (biblioteca de milhares de filmes) em páginas: num pedido só passava do teto e a pasta inteira dava erro.
+            else -> pastasPrimeiro(MediaPaging.collect({ "${it.id}|${it.url}" }) { inicio ->
+                lerPagina(pedir("$base/Items?ParentId=${enc(pai)}&SortBy=SortName&SortOrder=Ascending" +
+                    "&StartIndex=$inicio&Limit=${MediaPaging.PAGE}&$campos", cabecalho(aparelho, c.token)), c)
+            })
         }
     }
 
+    private fun pastasPrimeiro(l: List<Upnp.Entrada>) = l.filter { it.pasta } + l.filter { !it.pasta }
+
     /** Itens do JSON do Jellyfin viram entradas da lista. Pastas (biblioteca, série, temporada) primeiro. */
-    fun lerItens(texto: String, c: ContaMidia, comSerie: Boolean = false): List<Upnp.Entrada> {
-        val itens = TmdbJson.top(texto, JellyfinItems.serializer())?.items ?: return emptyList()
+    fun lerItens(texto: String, c: ContaMidia, comSerie: Boolean = false): List<Upnp.Entrada> = lerPagina(texto, c, comSerie).items
+
+    /** Como [lerItens], com quantos itens vieram e o total da pasta (TotalRecordCount), para pedir a próxima página. */
+    fun lerPagina(texto: String, c: ContaMidia, comSerie: Boolean = false): MediaPaging.Page<Upnp.Entrada> {
+        val raiz = TmdbJson.top(texto, JellyfinItems.serializer())
+        val itens = raiz?.items ?: return MediaPaging.Page(emptyList(), 0, raiz?.total)
         val lista = itens.filterNotNull().mapNotNull { o ->
             val id = o.id.orEmpty().ifEmpty { return@mapNotNull null }
             val nome = nomeExibido(o, comSerie)
@@ -152,7 +187,7 @@ object Jellyfin {
                 Upnp.Entrada(id, nome, false, "jellyfin://${c.id}/$id$sufixo", tipo, capa, sinopse)
             }
         }
-        return lista.filter { it.pasta } + lista.filter { !it.pasta }
+        return MediaPaging.Page(pastasPrimeiro(lista), itens.size, raiz.total)
     }
 
     /** "T2E5 · Nome do episódio" (com o nome da série na frente em "Continuar"); "Nome (2021)" para filme. */
@@ -212,6 +247,20 @@ object Jellyfin {
 
     private fun enc(s: String) = URLEncoder.encode(s, "UTF-8")
 
+    /**
+     * Redirecionamento que pode ser seguido: só para o mesmo servidor (mesmo host; https nunca volta para http). O token
+     * vai no X-Emby-Authorization, e o sistema só tira o "Authorization" num salto para outro host: seguir sozinho levaria
+     * o token junto (caça r27, 03/12/2026; o Plex já não segue).
+     */
+    fun mesmoServidor(de: String, para: String): Boolean {
+        val a = runCatching { java.net.URL(de) }.getOrNull() ?: return false
+        val b = runCatching { java.net.URL(para) }.getOrNull() ?: return false
+        if (b.protocol != "http" && b.protocol != "https") return false
+        if (a.protocol == "https" && b.protocol != "https") return false
+        val porta = { u: java.net.URL -> if (u.port == -1) u.defaultPort else u.port }
+        return a.host.equals(b.host, ignoreCase = true) && (a.protocol != b.protocol || porta(a) == porta(b))
+    }
+
     private fun pedir(url: String, auth: String, corpoJson: String? = null): String {
         // Http.call fecha a conexão também no 401/erro (antes um token vencido vazava uma por aviso de reprodução).
         return Http.call(Http.Request(url, method = if (corpoJson != null) "POST" else "GET",
@@ -220,7 +269,8 @@ object Jellyfin {
                 "Authorization" to auth,
                 "X-Emby-Authorization" to auth,   // servidores antigos só leem este
                 "Accept" to "application/json",
-            ), connectMs = 6000, readMs = 20000, userAgent = null)) { r ->
+            ), connectMs = 6000, readMs = 20000, userAgent = null,
+            redirects = Http.Redirects.Checked(3) { mesmoServidor(url, it) })) { r ->
             if (r.code == 401) throw SecurityException("401")
             if (r.code !in 200..299) throw java.io.IOException("http ${r.code}")
             if (r.code == 204) "" else r.stream()!!.use { limitado(it) }   // os avisos de reprodução respondem sem corpo

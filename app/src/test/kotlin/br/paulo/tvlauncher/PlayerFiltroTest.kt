@@ -3,6 +3,7 @@ package br.paulo.tvlauncher
 import br.paulo.tvlauncher.player.Canal
 import br.paulo.tvlauncher.player.PlayerFiltro
 import br.paulo.tvlauncher.player.PlayerFiltro.Qualidade
+import br.paulo.tvlauncher.player.Xtream
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -50,6 +51,27 @@ class PlayerFiltroTest {
         val f = PlayerFiltro.Filtro(ocultas = setOf("Adulto"))
         assertEquals(listOf("1", "3"), PlayerFiltro.aplicar(l, f).map { it.id })
         assertEquals(3, PlayerFiltro.aplicar(l, f.copy(mostrarOcultas = true)).size)
+    }
+
+    /** Caça r27 (media-2): nomes adultos em outras línguas e a marca "is_adult" do Xtream numa categoria de nome neutro. */
+    @Test fun adultoEmOutrasLinguasEMarcaDoServidor() {
+        for (g in listOf("Erotik", "Erótica", "EROTICA", "Eróticos", "Érotique", "Für Erwachsene", "Para adultos", "Volwassenen",
+                "Dla dorosłych", "Yetişkin", "Для взрослых", "ДЛЯ ВЗРОСЛЫХ", "Эротика", "Порно", "للكبار فقط", "18+ VIP"))
+            assertTrue(g, PlayerFiltro.ehAdulto(g))
+        for (g in listOf("Esportes", "Filmes", "Infantil", "Kids", "Notícias", "Teoria", "Heróis", "Desenhos", "Новости", "VIP 3", "Premium"))
+            assertFalse(g, PlayerFiltro.ehAdulto(g))
+        assertEquals("VIP 3 +18", PlayerFiltro.grupoDoServidor("VIP 3", "1"))
+        assertEquals("VIP 3 +18", PlayerFiltro.grupoDoServidor(" VIP 3 ", 1))
+        assertEquals("+18", PlayerFiltro.grupoDoServidor("", "1"))
+        assertTrue(PlayerFiltro.ehAdulto(PlayerFiltro.grupoDoServidor("Premium", true)))
+        assertEquals("já denunciado pelo nome: fica", "XXX", PlayerFiltro.grupoDoServidor("XXX", "1"))
+        for (v in listOf("0", 0, null, "", "null", false)) assertEquals("VIP 3", PlayerFiltro.grupoDoServidor("VIP 3", v))
+        // De ponta a ponta: o canal marcado sai da categoria neutra, que segue visível, e some por padrão.
+        val conta = Xtream.Conta("http://h.example", "u", "p")
+        val json = """[{"stream_id":1,"name":"A","category_id":"9","is_adult":"1"},{"stream_id":2,"name":"B","category_id":"9","is_adult":0}]"""
+        val canais = Xtream.lerCanais(json, conta, listOf(Xtream.Categoria("9", "VIP 3")))
+        assertEquals(listOf("VIP 3 +18", "VIP 3"), canais.map { it.grupo })
+        assertEquals(setOf("VIP 3 +18"), PlayerFiltro.ocultasEfetivas(canais, emptySet(), emptySet()))
     }
 
     @Test fun aplicaQualidadeEPais() {

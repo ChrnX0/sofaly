@@ -153,7 +153,8 @@ object M3u {
     fun desduplicarIds(canais: List<Canal>): List<Canal> {
         // Id pelo nome + categoria repetido (HD/SD, reserva): desempata pelo resumo da URL sem segredo, não pela posição,
         // senão a lista mudar de ordem passaria o favorito e o bloqueio para o outro canal. tvg-id repetido segue com
-        // "#2", "#3" como antes de 10/11 (favoritos antigos usam esse id).
+        // "#2", "#3" como antes de 10/11 (favoritos antigos usam esse id). Canal sozinho que ganha uma cópia (ou a perde)
+        // muda de id ("n:x|g" <-> "n:x|g#<url>"): IdCanal.migrar leva o bloqueio e o favorito junto (caça r27).
         val contagem = canais.groupingBy { it.id }.eachCount()
         val desempatados = canais.map { c ->
             if ((contagem[c.id] ?: 0) > 1 && IdCanal.porNome(c.id)) c.copy(id = "${c.id}#${IdCanal.resumoUrl(c.url)}") else c

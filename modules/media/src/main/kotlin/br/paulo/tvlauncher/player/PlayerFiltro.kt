@@ -61,10 +61,28 @@ object PlayerFiltro {
 
     // ---------------------------------------------------------------- categorias ocultas
 
-    private val reAdulto = Regex("""(adult|adulto|xxx|\+ ?18|18 ?\+|porn|erotic|er[oó]tico|hot ?club|sexy)""", RegexOption.IGNORE_CASE)
+    // Caça r27 (03/12/2026): também os nomes comuns em outras línguas. "Erótica", "Erotik", "Érotique" (er[oó]ti + c/k/q),
+    // "Für Erwachsene", "Volwassenen", "Dla dorosłych", "Yetişkin", "Для взрослых", "Эротика", "Порно", "للكبار"/"للبالغين".
+    private val reAdulto = Regex("""(adult|xxx|\+ ?18|18 ?\+|porn|[eé]r[oó]ti[ckq]|hot ?club|sexy|erwachsen|volwassen|doros[lł]|yeti[sş]kin|""" +
+        """взросл|эрот|порн|للكبار|للبالغين)""", RegexOption.IGNORE_CASE)
 
     /** Grupo de conteúdo adulto pelo nome: começa oculto, sem o usuário ter de achar e esconder. */
     fun ehAdulto(grupo: String): Boolean = reAdulto.containsMatchIn(grupo)
+
+    /** O que se soma ao nome da categoria de um item que o servidor marca como adulto ([grupoDoServidor]). */
+    const val MARCA_ADULTO = "+18"
+
+    /**
+     * A categoria de um item de conta Xtream. O servidor marca o conteúdo adulto em cada item ("is_adult": "1" ou 1), e a
+     * categoria pode ter um nome neutro ("VIP 3", "Premium"): sem isso ela aparecia sem PIN, na busca e até como infantil.
+     * Item marcado numa categoria que o nome não denuncia vai para "<categoria> +18", que [ehAdulto] reconhece: some por
+     * padrão, nunca vira infantil e fica de fora da classificação por idade, como as outras adultas (caça r27, 03/12/2026).
+     */
+    fun grupoDoServidor(grupo: String, isAdult: Any?): String {
+        val t = isAdult?.toString()?.trim()?.lowercase().orEmpty()
+        val marcado = t == "true" || t.toDoubleOrNull() == 1.0
+        return if (!marcado || ehAdulto(grupo)) grupo else if (grupo.isBlank()) MARCA_ADULTO else "${grupo.trim()} $MARCA_ADULTO"
+    }
 
     /** Ocultas de fato = as que o usuário escondeu + as adultas, menos as adultas que ele liberou (com PIN). */
     fun ocultasEfetivas(canais: List<Canal>, escondidas: Set<String>, liberadas: Set<String>): Set<String> {

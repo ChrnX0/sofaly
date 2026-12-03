@@ -20,7 +20,8 @@ import org.json.JSONObject
  *   SharedPreferences, porque quem grava é o processo do launcher e quem lê é o do player (":player"), e cada processo
  *   guarda a sua própria cópia das preferências em memória (o player veria a conta velha).
  * - O último canal fica em files/player/ultimo.json (a HOME também lê). Antes do 06/11 era a preferência "player".
- * - Cache de canais e do guia: arquivos em files/player/, sem senha (ver PlayerDados.canaisParaJson).
+ * - Cache de canais e do guia: arquivos em files/player/. O de conta Xtream sai sem senha (ver PlayerDados.canaisParaJson);
+ *   o de lista M3U guarda os endereços como vieram (podem levar usuário e senha) e por isso nunca sai do interno.
  */
 object PlayerArmazem {
     private const val TAG = "TvLauncher.Player"
@@ -35,11 +36,33 @@ object PlayerArmazem {
     /**
      * Catálogos baixados (canais, filmes e séries de cada conta, até dezenas de MB; sem senha): baixam de novo, então
      * vão para o pen drive quando há um (ExternalStore, Paulo 29/11/2026). Sem pen drive, a pasta [pasta] de sempre.
-     * As contas, o último canal e o guia (SQLite) ficam no interno.
+     * As contas, o último canal, o guia (SQLite) e os canais de lista M3U ([arquivoCanais]) ficam no interno.
      */
     fun pastaCatalogo(ctx: Context): File = br.paulo.tvlauncher.ExternalStore.files(ctx, "player-catalog", pasta(ctx)) {
         File(ctx.filesDir, "player").listFiles { f -> ehCatalogo(f.name) }?.forEach { it.delete() }
     }
+
+    /**
+     * O cache de canais da conta. Conta Xtream: no catálogo (pode ir para o pen drive; sai sem senha). Lista M3U: no
+     * interno, com um nome que [ehCatalogo] não aceita (a limpeza do interno não o apaga): os endereços dos canais vão
+     * como vieram, e numa lista de revenda levam usuário e senha (http://host/U/P/123). O pen drive é FAT sem cifra, e
+     * quem o tira (ou abre a unidade de rede) leria a senha em milhares de linhas (caça r27, 03/12/2026). O cache M3U com
+     * o nome antigo (no pen drive ou no interno) é apagado na primeira vez de cada conta no processo.
+     */
+    fun arquivoCanais(ctx: Context, fonte: FonteTv): File {
+        if (PlayerDados.cacheSemSegredo(fonte)) return File(pastaCatalogo(ctx), nomeCanais(fonte))
+        if (m3uLimpas.add(fonte.id)) runCatching {
+            pastaCatalogo(ctx).listFiles { f -> f.name == "${fonte.id}.canais.json" || f.name.startsWith("${fonte.id}.canais.json.tmp-") }
+                ?.forEach { it.delete() }
+        }
+        return File(pasta(ctx), nomeCanais(fonte))
+    }
+
+    private val m3uLimpas = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+
+    /** Nome do cache de canais: o de lista M3U não casa com [ehCatalogo] (fica no interno; ver [arquivoCanais]). */
+    fun nomeCanais(fonte: FonteTv): String =
+        if (PlayerDados.cacheSemSegredo(fonte)) "${fonte.id}.canais.json" else "${fonte.id}.m3u-canais.json"
 
     /** Arquivo de catálogo (pode ir para o pen drive), inclusive os temporários de uma gravação que não terminou. */
     fun ehCatalogo(nome: String): Boolean =
