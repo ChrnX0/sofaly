@@ -904,7 +904,9 @@ class MainActivity : Activity() {
         br.paulo.tvlauncher.home.HomeDimmer(this, fundo = { fundo }, relogio = { br.paulo.tvlauncher.home.DimClock(this) },
             // os minutos do "esmaecer" (ambiente) nas Configurações; com ele desligado, o tempo do descanso do Android
             inicioMs = { if (br.paulo.tvlauncher.home.CruzOnda3.ligado(this, br.paulo.tvlauncher.home.CruzOnda3.CHAVE_AMBIENTE))
-                br.paulo.tvlauncher.home.CruzOnda3.ambienteMs(this) else br.paulo.tvlauncher.privilege.PrivilegioDO.tempoDescanso(this).toLong() })
+                br.paulo.tvlauncher.home.CruzOnda3.ambienteMs(this) else br.paulo.tvlauncher.privilege.PrivilegioDO.tempoDescanso(this).toLong() },
+            // O jeito do descanso escolhido (ilha, AC2 de padrão) também na home que escurece, que é o descanso de verdade.
+            ilha = { br.paulo.tvlauncher.screensaver.SleepingHome(this).let { s -> s.montarIlhaSobreHome()?.let { it to { s.soltar() } } } })
     }
     internal var cruzTemTv = false
     internal var cruzTemVod = false

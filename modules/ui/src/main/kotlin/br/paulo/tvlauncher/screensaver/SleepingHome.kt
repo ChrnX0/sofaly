@@ -755,6 +755,25 @@ class SleepingHome(private val ctx: Context) {
         }
     }
 
+    /**
+     * Só a ilha, sem fundo nem véu, para a HOME que escurece ([br.paulo.tvlauncher.home.HomeDimmer], o padrão): ela põe a
+     * ilha por cima do próprio fundo e do próprio véu, e anda com ela contra marcar a tela. Mesma fila, mesmo rodízio e o
+     * mesmo tempo do descanso de tela. null no Clássico (fica o relógio do canto). Quem chama desliga com [soltar].
+     */
+    fun montarIlhaSobreHome(): View? {
+        val estilo = SleepingLook.island(ctx)
+        if (estilo == SleepingLook.Island.CLASSIC) return null
+        val il = SleepingIslandLayout(ctx, estilo, fina, leve, !semMovimento()).also { ilha = it }
+        preencher(Forecast.recente())
+        Fundo.rodar("descanso-previsao") {
+            val f = Forecast.recenteOuBusca(ctx)
+            ui.post { if (!solto) preencher(f) }
+        }
+        ui.postDelayed(atualizar, ATUALIZAR_MS)
+        ui.post(lerIlha); ui.postDelayed(girarIlha, BarraIlha.RODIZIO_MS)
+        return il.view
+    }
+
     /** O descanso "igual à ilha" ([SleepingLook.Island]); null no Clássico. */
     private var ilha: SleepingIslandLayout? = null
     /** Para o teste de tela pôr uma fila conhecida (campainha, música) sem depender das fontes. */
