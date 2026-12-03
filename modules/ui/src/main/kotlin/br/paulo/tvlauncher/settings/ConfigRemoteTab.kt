@@ -129,12 +129,15 @@ internal fun ConfigLauncherActivity.abaRemoto(c: LinearLayout) {
         TunelTailscale.definirRede(this, !TunelTailscale.redeLigada(this)); linhaRede.ligado(TunelTailscale.redeLigada(this))
     }
     c.addView(linhaRede, lp())
-    lateinit var linhaShell: LinhaCfg
-    linhaShell = linha(getString(R.string.cl_shell_claude), getString(R.string.cl_shell_claude_det),
-        chave = McpServidor.shellLigado(this)) {
-        McpServidor.definirShell(this, !McpServidor.shellLigado(this)); linhaShell.ligado(McpServidor.shellLigado(this))
+    // Na Play a ferramenta executar_shell não existe (PlayPolicy.PLAY_REMOVED_MCP_TOOLS): a chave não ligaria nada.
+    if (PlayPolicy.mcpToolAllowed("executar_shell", BuildConfig.PLAY)) {
+        lateinit var linhaShell: LinhaCfg
+        linhaShell = linha(getString(R.string.cl_shell_claude), getString(R.string.cl_shell_claude_det),
+            chave = McpServidor.shellLigado(this)) {
+            McpServidor.definirShell(this, !McpServidor.shellLigado(this)); linhaShell.ligado(McpServidor.shellLigado(this))
+        }
+        c.addView(linhaShell, lp())
     }
-    c.addView(linhaShell, lp())
     lateinit var linhaLogins: LinhaCfg
     linhaLogins = linha(getString(R.string.cl_logins), "", valor = getString(R.string.cl_ativos, McpServidor.logins(this))) {
         McpServidor.revogar(this)

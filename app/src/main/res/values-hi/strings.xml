@@ -344,7 +344,6 @@
     <string name="diag_erro">लॉन्चर त्रुटि</string>
     <string name="diag_apagar">दर्ज त्रुटियाँ हटाएँ</string>
     <string name="diag_apagar_det">ऊपर की सूची साफ़ करता है (और कुछ नहीं छूता)</string>
-    <string name="diag_rodape">%1$s · तीर से स्क्रॉल · BACK से वापस</string>
     <string name="diag_app_ok">पिछले 7 दिनों में कोई क्रैश, अटकना या असामान्य बंद होना नहीं।\n\nअगर ऐप खुलता है पर कुछ लोड नहीं होता, तो आम तौर पर समस्या नेटवर्क की होती है: पिछली स्क्रीन का नेटवर्क भाग देखें।</string>
     <string name="atu_nunca">अभी तक नहीं देखा</string>
     <string name="atu_android9">Android 9 या नया चाहिए</string>

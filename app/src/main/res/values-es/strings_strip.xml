@@ -7,7 +7,7 @@
     <string name="strip_desc_apps">Todo lo instalado</string>
     <string name="strip_desc_tools">Alarma, clima y ajustes</string>
     <string name="strip_apps_count">%1$d apps</string>
-    <string name="st_desc">Descripción del mundo</string>
+    <string name="st_desc">Descripción de la categoría</string>
     <string name="st_desc_fixa">Frase fija</string>
     <string name="st_desc_viva">Lo que hay ahora</string>
     <string name="st_formato">Formato de tarjetas</string>
@@ -38,7 +38,7 @@
     <string name="st_grade2">Cuadrícula de 2 filas</string>
     <string name="st_redondo">Redondo</string>
     <string name="st_so_escolhido">Solo el elegido</string>
-    <string name="wo_cards">Forma de las tarjetas en este mundo</string>
+    <string name="wo_cards">Forma de las tarjetas en esta categoría</string>
     <string name="wo_cards_geral">Igual que Ajuste fino (%1$s)</string>
     <string name="st_telas">Estilo de pantallas</string>
     <string name="st_telas_gaveta">Cajón</string>
@@ -54,7 +54,7 @@
     <string name="st_personalidade">Iconos de las tarjetas</string>
     <string name="st_pers_cor">Color propio</string>
     <string name="st_pers_brilho">Brillo del color</string>
-    <string name="st_anim_mundo">Animación del mundo</string>
+    <string name="st_anim_mundo">Animación de la categoría</string>
     <string name="st_anim_cena">Pequeña escena</string>
     <string name="st_anim_luz">Trazo de luz</string>
     <string name="st_anim_pulo">Salto y brillo</string>

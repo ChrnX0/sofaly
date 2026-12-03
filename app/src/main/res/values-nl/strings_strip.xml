@@ -7,7 +7,7 @@
     <string name="strip_desc_apps">Alles wat geïnstalleerd is</string>
     <string name="strip_desc_tools">Wekker, weer en instellingen</string>
     <string name="strip_apps_count">%1$d apps</string>
-    <string name="st_desc">Beschrijving van de wereld</string>
+    <string name="st_desc">Beschrijving van de categorie</string>
     <string name="st_desc_fixa">Vaste zin</string>
     <string name="st_desc_viva">Wat er nu op is</string>
     <string name="st_formato">Vorm van de kaart</string>
@@ -38,7 +38,7 @@
     <string name="st_grade2">Raster van 2 rijen</string>
     <string name="st_redondo">Rond</string>
     <string name="st_so_escolhido">Alleen de gekozen</string>
-    <string name="wo_cards">Kaartvorm in deze wereld</string>
+    <string name="wo_cards">Kaartvorm in deze categorie</string>
     <string name="wo_cards_geral">Zoals Fijnafstelling (%1$s)</string>
     <string name="st_telas">Stijl van schermen</string>
     <string name="st_telas_gaveta">Lade</string>
@@ -54,7 +54,7 @@
     <string name="st_personalidade">Kaartpictogrammen</string>
     <string name="st_pers_cor">Eigen kleur</string>
     <string name="st_pers_brilho">Kleurgloed</string>
-    <string name="st_anim_mundo">Wereldanimatie</string>
+    <string name="st_anim_mundo">Animatie van de categorie</string>
     <string name="st_anim_cena">Klein tafereel</string>
     <string name="st_anim_luz">Lichtspoor</string>
     <string name="st_anim_pulo">Stuiter en gloed</string>

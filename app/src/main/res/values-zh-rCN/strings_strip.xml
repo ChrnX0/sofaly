@@ -7,7 +7,7 @@
     <string name="strip_desc_apps">所有已安装的应用</string>
     <string name="strip_desc_tools">闹钟、天气和设置</string>
     <string name="strip_apps_count">%1$d 个应用</string>
-    <string name="st_desc">世界说明</string>
+    <string name="st_desc">类别说明</string>
     <string name="st_desc_fixa">固定文字</string>
     <string name="st_desc_viva">正在播放</string>
     <string name="st_formato">卡片形状</string>
@@ -38,7 +38,7 @@
     <string name="st_grade2">两行网格</string>
     <string name="st_redondo">圆形</string>
     <string name="st_so_escolhido">仅所选项</string>
-    <string name="wo_cards">此世界的卡片形状</string>
+    <string name="wo_cards">此类别的卡片形状</string>
     <string name="wo_cards_geral">与微调相同（%1$s）</string>
     <string name="st_telas">屏幕样式</string>
     <string name="st_telas_gaveta">抽屉</string>
@@ -54,7 +54,7 @@
     <string name="st_personalidade">卡片图标</string>
     <string name="st_pers_cor">专属颜色</string>
     <string name="st_pers_brilho">色彩光晕</string>
-    <string name="st_anim_mundo">世界图标动画</string>
+    <string name="st_anim_mundo">类别图标动画</string>
     <string name="st_anim_cena">小场景</string>
     <string name="st_anim_luz">光之轨迹</string>
     <string name="st_anim_pulo">弹跳与点亮</string>

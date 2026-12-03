@@ -25,6 +25,12 @@
          para uma função que o app não tem. READ_PHONE_STATE vem de uma biblioteca, nenhum código nosso a pede. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" tools:node="remove" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" tools:node="remove" />
+    <!-- 03/12/2026 (revisão por código): sem emprestar poderes (LEND_POWERS) e sem a ponte de migração do pacote antigo,
+         estas três não têm função na Play: a do Shizuku, a do Dhizuku e a da migração. Menos permissão declarada, menos
+         pergunta do revisor. O build normal as mantém. -->
+    <uses-permission android:name="moe.shizuku.manager.permission.API_V23" tools:node="remove" />
+    <uses-permission android:name="com.rosan.dhizuku.permission.API" tools:node="remove" />
+    <uses-permission android:name="tv.sofaly.permission.MIGRATION" tools:node="remove" />
 
     <!-- Versão da Play enxuta (18/11/2026, PlayPolicy.kt / docs/play/politicas.md): emprestar o shell (servidor
          Shizuku) e o Device Owner (servidor Dhizuku) a outros apps não existe na loja. Sem estes componentes nenhum

@@ -94,7 +94,13 @@ object CastToTv {
     /** Esquece a transmissão ANTES de parar: o fim que o stop publica (às vezes na hora, nesta thread) não volta à tela como "acabou lá". */
     fun parar() { pararEnvio(); CastFiles.fechar(); soltarServico() }
     private fun soltarServico() { app?.let { br.paulo.tvlauncher.CastServico.soltar(it) } }
-    private fun pararEnvio() { val a = ativa; ativa = null; a?.stop() }
+    private fun pararEnvio() {
+        val a = ativa; ativa = null
+        // Diário do parar (a Revisão não achou nenhuma linha quando a rádio seguiu tocando, 03/12/2026): havia envio? em que estado?
+        android.util.Log.i("TvLauncher.Cast", "parar: envio=${a != null} estado=${a?.state}")
+        a?.stop()
+        if (a != null) android.util.Log.i("TvLauncher.Cast", "parar: STOP enviado, erro=${a.stopError}")
+    }
     fun pausar() { ativa?.pause() }
     fun continuar() { ativa?.play() }
 }

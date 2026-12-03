@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
+<resources>
+    <string name="ds_secao">Salvaschermo</string>
+    <string name="ds_comecar">Inizia dopo</string>
+    <string name="ds_comecar_det">Senza toccare il telecomando per questo tempo, dalla home sparisce tutto tranne lo sfondo e parte il salvaschermo.</string>
+    <string name="ds_desligar_det">Da lì lo sfondo si scurisce finché la TV si spegne in questo tempo. Un audio in riproduzione conta come uso (fino a 3 h); avvisa 60 s prima.</string>
+</resources>

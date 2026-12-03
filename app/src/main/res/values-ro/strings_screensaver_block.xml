@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
+<resources>
+    <string name="ds_secao">Economizor de ecran</string>
+    <string name="ds_comecar">Pornește după</string>
+    <string name="ds_comecar_det">Fără nicio tastă pe telecomandă în acest timp, de pe ecranul principal dispare totul în afară de imaginea de fundal și apare economizorul.</string>
+    <string name="ds_desligar_det">De atunci fundalul se întunecă până când televizorul se oprește la acest timp. Sunetul redat contează ca utilizare (până la 3 h); un avertisment apare cu 60 s înainte.</string>
+</resources>

@@ -119,4 +119,90 @@ class PanelScriptsNodeTest {
         assertTrue(o.toString(), o.getJSONArray("saidas").toString().contains("pedido demorou demais"))
         assertEquals("OK (23) selecionar · controle", o.getString("saidaFinal"))
     }
+
+    /** Item 400 (Sala, 03/12): o testador armado escrevia por cima do diário de DNS a cada 1 s (os dois usavam #saidaExtras). */
+    @Test fun testadorDeTeclasNaoApagaODiarioDeDns() {
+        val o = testador("diario-durante")
+        assertEquals("    3  exemplo.com  (Navegador)", o.getString("saidaDiario"))
+        assertEquals("OK (23) selecionar · controle", o.getString("saidaFinal"))
+    }
+
+    // ---------- roteiro da Sala (03/12/2026): funções do app.js rodando no Node, panel-node/panel-fixes.js ----------
+
+    private fun cenario(nome: String): JSONObject = JSONObject(rodar(roteiro("panel-fixes.js"), pasta().path, nome))
+
+    /**
+     * Item 379: abrir Sistema duas vezes rápido dobrava as cópias automáticas (as duas cargas limpavam a lista antes de
+     * esperar a TV e as duas acrescentavam depois). O mesmo jeito em fotos, vídeos, acessos e contas de TV. Agora a lista
+     * é montada e trocada de uma vez, e a resposta velha (que chega depois da nova) é ignorada.
+     */
+    @Test fun cargasCruzadasNaoDobramAsListas() {
+        for (carga in listOf("carregarCopias", "carregarFotos", "carregarVideos", "carregarRegistro", "carregarTv")) {
+            val o = cenario("corrida-$carga")
+            assertEquals("$carga: linhas depois da resposta nova", o.getInt("esperado"), o.getInt("depoisDaNova"))
+            assertEquals("$carga: a resposta velha somou ou trocou as linhas", o.getInt("esperado"), o.getInt("final"))
+        }
+    }
+
+    /** Itens 343 e 377: o QR em data: era bloqueado pela CSP (img-src 'self' blob:); vai por blob: e o anterior é solto. */
+    @Test fun qrDoConviteVaiPorBlob() {
+        val o = cenario("qr-convite")
+        assertTrue(o.toString(), o.getString("primeiro").startsWith("blob:"))
+        assertTrue(o.toString(), o.getString("segundo").startsWith("blob:"))
+        assertEquals("image/png", o.getString("tipo"))
+        assertEquals("os bytes do PNG", o.getString("png"), o.getString("bytes"))
+        assertEquals("o QR anterior não foi solto", o.getString("primeiro"), o.getJSONArray("soltos").getString(0))
+    }
+
+    @Test fun qrDaChaveDeRecuperacaoVaiPorBlobESomeAoFechar() {
+        val o = cenario("qr-recuperacao")
+        assertTrue(o.toString(), o.getString("src").startsWith("blob:"))
+        assertEquals("", o.getString("depoisDeFechar"))
+        assertEquals(o.getString("src"), o.getJSONArray("soltos").getString(0))
+    }
+
+    /**
+     * Item 279: ir para um cartão de outra página rolava uma vez só; os carregadores da página enchiam cartões acima
+     * depois e o alvo acabava 360 a 2200 px abaixo. Agora a página acompanha o cartão enquanto ela se arma (até 3 s)
+     * e o realce dura até ela parar.
+     */
+    @Test fun irParaSegueOCartaoEnquantoAPaginaSeArma() {
+        val o = cenario("irpara-assenta")
+        assertEquals("sistema", o.getJSONArray("abas").getString(0))
+        assertEquals(0, o.getInt("topoNoInicio"))
+        assertEquals("o cartão saiu da vista quando a página cresceu acima dele", 0, o.getInt("topoFinal"))
+        assertTrue(o.getBoolean("realceNoMeio"))
+        assertTrue(!o.getBoolean("realceNoFim"))
+        assertEquals(0, o.getInt("pendentes"))
+    }
+
+    /** A pessoa rolou (roda, toque, tecla): o painel para de puxar a página e solta os ouvintes. */
+    @Test fun irParaParaQuandoAPessoaRola() {
+        val o = cenario("irpara-usuario-rola")
+        assertEquals(500, o.getInt("topoFinal"))
+        assertEquals(0, o.getInt("ouvintesSobrando"))
+    }
+
+    /**
+     * Itens 300 e 342: recado escrito num status de outra página não aparece (a outra página está escondida). O cartão do
+     * clima escrevia em #statusControle; o PIN do painel e o das crianças, em #statusConfig (Tela inicial). O roteiro lê o
+     * index.html e cada ouvinte dos scripts (e um nível de função chamada, menos os carregar*) e lista os que erram.
+     */
+    @Test fun recadoApareceNaPaginaDeQuemPediu() {
+        val r = JSONArray(rodar(roteiro("status-places.js"), pasta().path))
+        val lista = (0 until r.length()).map { r.getJSONObject(it) }.joinToString("\n") {
+            "${it.getString("arquivo")}:${it.getInt("linha")} #${it.getString("controle")} (${it.getString("pagina")}) escreve em " +
+                "#${it.getString("status")} (${it.getString("paginaStatus")})" + (it.optString("via").takeIf(String::isNotEmpty)?.let { v -> " via $v()" } ?: "")
+        }
+        assertTrue("recado em outra página:\n$lista", r.length() == 0)
+    }
+
+    /** gravarConfig é chamado por opções de várias páginas: o erro não pode ir só para #statusConfig escondido. */
+    @Test fun erroDeGravarConfigApareceForaDaTelaInicial() {
+        val o = cenario("gravar-config-outra-pagina")
+        val avisos = o.getJSONArray("avisos")
+        assertEquals(o.toString(), 1, avisos.length())
+        assertEquals("valor inválido", avisos.getJSONArray(0).getString(0))
+        assertEquals("erro", avisos.getJSONArray(0).getString(1))
+    }
 }

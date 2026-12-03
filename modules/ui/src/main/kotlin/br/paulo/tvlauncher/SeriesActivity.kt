@@ -555,8 +555,16 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
                 c.barra.visibility = View.VISIBLE; c.barra.fracao = BarraTempo.fracao(prog.vistos.toLong(), prog.total.toLong())
             } else c.barra.visibility = View.GONE
             c.estrela.visibility = if (s.chave in interesses) View.VISIBLE else View.GONE
+            // Leitor de tela (03/12/2026, Sala): o nome some quando o pôster chega, e a célula era lida vazia. O card inteiro
+            // diz o nome, o selo LEG e a etiqueta visível ("Concluída", "3 episódios novos"...).
+            v.contentDescription = listOfNotNull(c.nome.text,
+                if (c.selo.visibility == View.VISIBLE) getString(R.string.idioma_legendado) else null,
+                if (c.etiqueta.visibility == View.VISIBLE) c.etiqueta.text else null).joinToString(", ")
             (c.capa as? CapaCartao)?.semente = Idioma.semMarca(s.nome)   // capa gerada quando não há pôster (ideia 8)
             PlayerLogos.carregar(this@SeriesActivity, s.capa, c.capa, lado = 360)
+            // Nome do pôster para o leitor de tela: título, legendado e etiqueta. O nome escrito some quando o pôster
+            // chega, e o item da grade ficava sem nome no nó (árvore de acessibilidade da Sala, 03/12/2026).
+            v.contentDescription = PosterName.of(c.nome, c.selo, c.etiqueta)
             return v
         }
     }
@@ -620,6 +628,9 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
         // A ficha abre já com o foco nela (a grade de trás não mexe mais), mas o "carregando" só aparece se a ficha do
         // servidor demorar: antes eram 3 desenhos seguidos ao abrir (carregando, servidor, TMDB), cada um com quadros
         // de 50-110 ms na TV (medido em 15/11/2026). Agora os que chegam juntos viram um só.
+        // O painel segura o foco enquanto a ficha carrega (e fica com ele se a ficha não tem ação): o nó leva o nome da
+        // série, senão o TalkBack não dizia nada (árvore de acessibilidade, caça de 03/12/2026).
+        painel.contentDescription = Vod.nomeTela(Idioma.semMarca(s.nome), s.ano)
         painel.removeAllViews(); painel.visibility = View.VISIBLE; painel.requestFocus()
         telaDeTras.visibility = View.INVISIBLE
         pedirDesenho(250)

@@ -23,7 +23,6 @@ object CastProtocol {
     fun close(dest: String) = msg(dest, NS_CONNECTION, JSONObject().put("type", "CLOSE"))
     fun ping() = msg(PLATFORM, NS_HEARTBEAT, JSONObject().put("type", "PING"))
     fun pong() = msg(PLATFORM, NS_HEARTBEAT, JSONObject().put("type", "PONG"))
-    fun getStatus(id: Int) = msg(PLATFORM, NS_RECEIVER, JSONObject().put("type", "GET_STATUS").put("requestId", id))
     fun launch(id: Int, appId: String = DEFAULT_MEDIA_RECEIVER) =
         msg(PLATFORM, NS_RECEIVER, JSONObject().put("type", "LAUNCH").put("appId", appId).put("requestId", id))
     fun stopApp(id: Int, sessionId: String) =
@@ -57,6 +56,8 @@ object CastProtocol {
 
     fun play(id: Int, transport: String, mediaSessionId: Long) = mediaCmd("PLAY", id, transport, mediaSessionId)
     fun pause(id: Int, transport: String, mediaSessionId: Long) = mediaCmd("PAUSE", id, transport, mediaSessionId)
+    /** Para a mídia (sem sair do app): sai antes do STOP do app, para o áudio parar mesmo se o receptor demorar a fechar. */
+    fun stopMedia(id: Int, transport: String, mediaSessionId: Long) = mediaCmd("STOP", id, transport, mediaSessionId)
     fun stop(id: Int, transport: String, mediaSessionId: Long) = mediaCmd("STOP", id, transport, mediaSessionId)
     fun seek(id: Int, transport: String, mediaSessionId: Long, seconds: Double) =
         msg(transport, NS_MEDIA, JSONObject().put("type", "SEEK").put("mediaSessionId", mediaSessionId)
