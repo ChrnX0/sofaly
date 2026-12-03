@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="isl_tocando_telas">Teraz odtwarzane na innych ekranach</string>
+    <string name="isl_tocando_telas_det">Pokazuje odtwarzany utwór lub radio małym tekstem pod pigułką z godziną na ekranach list. Pojawia się tylko podczas odtwarzania i nigdy nad treścią.</string>
+</resources>

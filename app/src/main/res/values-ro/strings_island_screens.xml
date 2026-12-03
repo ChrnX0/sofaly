@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="isl_tocando_telas">Se redă acum pe celelalte ecrane</string>
+    <string name="isl_tocando_telas_det">Arată melodia sau radioul care se redă, cu litere mici sub pastila orei pe ecranele cu liste. Apare doar cât se redă ceva și niciodată peste conținut.</string>
+</resources>

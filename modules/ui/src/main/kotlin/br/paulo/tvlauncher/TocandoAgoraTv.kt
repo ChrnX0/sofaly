@@ -27,8 +27,11 @@ object TocandoAgoraTv {
 
     /** Liga ou desliga o acesso do ouvinte pelo shell próprio. Fora da thread da tela (o shell espera até 40 s). */
     fun ajustar(ctx: Context, ligar: Boolean): String =
-        // O protetor Galeria também usa o ouvinte (notificações na tela): desligar o Tocando agora não o desliga.
-        if (!ligar && Protetor.estilo(ctx) == Protetor.GALERIA) "ok (o protetor de tela continua usando)" else TvShell.run(ctx, "cmd notification ${if (ligar) "allow_listener" else "disallow_listener"} ${alvo(ctx)}")
+        // O protetor Galeria (notificações na tela) e a linha "Tocando agora" do descanso também usam o ouvinte:
+        // desligar a pílula da HOME não o desliga enquanto um deles está ligado.
+        if (!ligar && TocandoAgora.ouvinteNecessario(Extras.ligado(ctx, Extras.Chave.TOCANDO_AGORA), Protetor.estilo(ctx) == Protetor.GALERIA,
+                br.paulo.tvlauncher.screensaver.SleepingHome.nowPlaying(ctx))) "ok (o protetor de tela continua usando)"
+        else TvShell.run(ctx, "cmd notification ${if (ligar) "allow_listener" else "disallow_listener"} ${alvo(ctx)}")
             ?.trim()?.ifEmpty { "ok" } ?: "sem shell (o adb próprio está desligado?)"
 
     private fun controladores(ctx: Context): List<MediaController> = try {
@@ -94,13 +97,29 @@ object TocandoAgoraTv {
      * Para a pílula "Tocando agora" da HOME. Null = não mostrar: chave desligada, nada tocando, sem título ou pausado há
      * mais de [TocandoAgora.PAUSADA_MAX_MS]. Fora da thread da tela (são chamadas ao sistema).
      */
-    fun paraHome(ctx: Context): Pilula? {
+    fun paraHome(ctx: Context): Pilula? = pilula(ctx, exigeChave = true, comCapa = true)
+
+    /**
+     * Para a linha "Tocando agora" do descanso: a opção dela (SleepingHome.nowPlaying) é a chave, então vale sem a chave
+     * da pílula da HOME (caça r25: com só a opção do descanso ligada, Spotify e YouTube Music nunca apareciam). Sem a capa,
+     * que a linha não usa.
+     */
+    fun paraDescanso(ctx: Context): Pilula? = pilula(ctx, exigeChave = false, comCapa = false)
+
+    /**
+     * Para a ilha do descanso (SleepingIsland, lida a cada [br.paulo.tvlauncher.screensaver.SleepingHome.ILHA_MS]): a
+     * mesma chave da ilha da HOME, mas sem a capa, que a ilha do descanso não mostra (a capa inteira vinha pelo binder
+     * a cada leitura).
+     */
+    fun paraIlha(ctx: Context): Pilula? = pilula(ctx, exigeChave = true, comCapa = false)
+
+    private fun pilula(ctx: Context, exigeChave: Boolean, comCapa: Boolean): Pilula? {
         // A rádio: nome da rádio no título (é o que se reconhece de longe), a música (ou "Rádio") ao lado.
         nosso(ctx)?.let { e ->
             return Pilula(ctx.packageName, TocandoAgora.tituloPilula(e.titulo), TocandoAgora.subtitulo(e.detalhe, rotuloNosso(ctx, e)),
                 e.tocando, null, nosso = true, tipoNosso = e.tipo)
         }
-        if (!Extras.ligado(ctx, Extras.Chave.TOCANDO_AGORA)) return null
+        if (exigeChave && !Extras.ligado(ctx, Extras.Chave.TOCANDO_AGORA)) return null
         val c = atual(ctx) ?: return null
         val m = c.metadata
         val titulo = m?.getString(MediaMetadata.METADATA_KEY_TITLE).orEmpty()
@@ -113,7 +132,7 @@ object TocandoAgoraTv {
         val rotulo = try { ctx.packageManager.getApplicationLabel(ctx.packageManager.getApplicationInfo(c.packageName, 0)).toString() }
             catch (e: Exception) { c.packageName }
         val artista = (m?.getString(MediaMetadata.METADATA_KEY_ARTIST) ?: m?.getString(MediaMetadata.METADATA_KEY_ALBUM_ARTIST)).orEmpty()
-        val capa = m?.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART) ?: m?.getBitmap(MediaMetadata.METADATA_KEY_ART)
+        val capa = if (!comCapa) null else m?.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART) ?: m?.getBitmap(MediaMetadata.METADATA_KEY_ART)
             ?: m?.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON)
         return Pilula(c.packageName, TocandoAgora.tituloPilula(titulo), TocandoAgora.subtitulo(artista, rotulo), tocando, capa)
     }
@@ -121,9 +140,10 @@ object TocandoAgoraTv {
     /**
      * Avisa [aoMudar] quando o que toca muda (sessão nova, play/pausa, outro título), sem ficar perguntando a cada
      * segundo: cada pergunta traria a capa inteira pelo binder. Só enquanto a HOME está na frente ([ligar]/[desligar]).
-     * Sem acesso às sessões (ouvinte desligado), não faz nada.
+     * Sem acesso às sessões (ouvinte desligado), não faz nada. [exigeChave] false: vale sem a chave da pílula da HOME
+     * (a linha do descanso, que tem a opção dela e antes perguntava a cada 20 s).
      */
-    class Vigia(private val ctx: Context, private val aoMudar: () -> Unit) {
+    class Vigia(private val ctx: Context, private val exigeChave: Boolean = true, private val aoMudar: () -> Unit) {
         private val ui = android.os.Handler(android.os.Looper.getMainLooper())
         private var vigiados: List<MediaController> = emptyList()
         private val avisar = Runnable { aoMudar() }
@@ -163,7 +183,7 @@ object TocandoAgoraTv {
                 else ctx.registerReceiver(nossoMudou, f)
                 nossoLigado = true
             }
-            if (!Extras.ligado(ctx, Extras.Chave.TOCANDO_AGORA)) { aoMudar(); return }
+            if (exigeChave && !Extras.ligado(ctx, Extras.Chave.TOCANDO_AGORA)) { aoMudar(); return }
             try {
                 val m = ctx.getSystemService(MediaSessionManager::class.java) ?: return
                 m.addOnActiveSessionsChangedListener(sessoes, componente(ctx), ui)
