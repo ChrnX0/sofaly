@@ -20,6 +20,7 @@ import br.paulo.tvlauncher.listen.TocandoAgoraTv
 import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.alarm.Despertador
+import br.paulo.tvlauncher.network.AcordarPc
 import br.paulo.tvlauncher.network.Automacoes
 import br.paulo.tvlauncher.network.Cenas
 import br.paulo.tvlauncher.panel.ChecagensPainel
@@ -30,9 +31,6 @@ import br.paulo.tvlauncher.privilege.Confirmacoes
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.txt
 import java.io.File
-import java.net.DatagramPacket
-import java.net.DatagramSocket
-import java.net.InetAddress
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -88,8 +86,9 @@ object McpPoder2 {
             JSONObject().put("url", s("https://...")).put("nome", s("opcional: nome do arquivo"))
                 .put("pasta", s("opcional: pasta relativa à memória interna, padrão Download")),
             listOf("url")),
-        ferramenta("wake_on_lan", "Liga um computador da casa pela rede (Wake-on-LAN), pelo MAC dele (veja aparelhos_rede).",
-            JSONObject().put("mac", s("AA:BB:CC:DD:EE:FF")), listOf("mac")),
+        ferramenta("wake_on_lan", "Liga um computador da casa pela rede (Wake-on-LAN), pelo MAC dele (veja aparelhos_rede). " +
+            "Sem mac, liga o computador que o dono guardou na TV (painel ou Extras).",
+            JSONObject().put("mac", s("opcional: AA:BB:CC:DD:EE:FF; sem ele, o MAC guardado na TV")), emptyList()),
     )
 
     fun conhece(nome: String) = LISTA.any { it.optString("name") == nome }
@@ -327,14 +326,15 @@ object McpPoder2 {
     }
 
     private fun wol(app: Context, a: JSONObject): String {
-        val mac = McpPoderRegras2.mac(a.optString("mac")) ?: erro("MAC inválido (ex.: AA:BB:CC:DD:EE:FF)")
-        exigir(app, Confirmacoes.Acao.MCP_ACOES, txt(R.string.cf_wol, a.optString("mac").take(17)))
-        val pacote = McpPoderRegras2.pacoteMagico(mac)
-        DatagramSocket().use { s ->
-            s.broadcast = true
-            for (porta in listOf(9, 7)) s.send(DatagramPacket(pacote, pacote.size, InetAddress.getByName("255.255.255.255"), porta))
-        }
-        PainelArmazem.registrar(app, "internet", "wake-on-lan (MCP)", a.optString("mac").take(17))
+        // Sem mac, o que o dono guardou na TV (AcordarPc): a IA não precisa saber o MAC para "ligar o PC".
+        val pedido = if (a.isNull("mac")) null else a.optString("mac")
+        val texto = McpPoderRegras2.macToWake(pedido, AcordarPc.macGuardado(app))
+            ?: erro("sem MAC: mande mac (veja aparelhos_rede) ou guarde o do computador na TV (painel ou Extras)")
+        val mac = McpPoderRegras2.mac(texto) ?: erro("MAC inválido (ex.: AA:BB:CC:DD:EE:FF)")
+        exigir(app, Confirmacoes.Acao.MCP_ACOES, txt(R.string.cf_wol, texto.take(17)))
+        // Mesmo envio do resto do app: também na difusão da rede (192.168.x.255), não só 255.255.255.255.
+        if (!AcordarPc.send(app, mac, listOf(9, 7))) erro("não deu para enviar o pacote mágico pela rede")
+        PainelArmazem.registrar(app, "internet", "wake-on-lan (MCP)", texto.take(17))
         return "pacote mágico enviado (portas 9 e 7). O PC precisa ter o Wake-on-LAN ligado na BIOS e na placa de rede."
     }
 }

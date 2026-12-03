@@ -121,7 +121,7 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
         }
         val lista = JSONArray()
         for (a in l.aparelhos) lista.put(JSONObject().put("nome", a.nome).put("ip", a.ip ?: JSONObject.NULL)
-            .put("tipo", a.tipo).put("desde", a.desde ?: JSONObject.NULL))
+            .put("mac", a.mac ?: JSONObject.NULL).put("tipo", a.tipo).put("desde", a.desde ?: JSONObject.NULL))
         return JSONObject().put("quantos", l.aparelhos.size).put("aparelhos", lista)
     }
 
@@ -175,7 +175,7 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
                 JSONObject().put("horas", JSONObject().put("type", "integer").put("minimum", 1).put("maximum", 168))))
             .put(ferramenta("observer", "O Observador da TV: últimas leituras (memória, aperto de memória, internet, latência, Wi-Fi, quadros lentos da tela inicial, disco), o que ele julga fora do normal agora e por quê, recados na fila, o registro do que apareceu e voltou ao normal (mais novo primeiro), o relatório da manhã, o inventário de pacotes contra as fichas, as provas de congelamento e os apps congelados sob demanda (on_demand). Age numa coisa só: desfaz sozinho um congelamento que fez parar algo que funcionava (voz, loja, Configurações, Cast).",
                 JSONObject().put("lines", JSONObject().put("type", "integer").put("minimum", 1).put("maximum", 300))))
-            .put(ferramenta("aparelhos_rede", "Aparelhos conectados no roteador UniFi da casa (nome, IP, tipo)."))
+            .put(ferramenta("aparelhos_rede", "Aparelhos conectados no roteador UniFi da casa (nome, IP, MAC, tipo)."))
             .put(ferramenta("aparelhos_tailscale", "Aparelhos da conta Tailscale do dono (nome, sistema, online). Só com a opção Rede Tailscale ligada na TV."))
             .put(ferramenta("apps", "Apps que a tela inicial mostra (pacote -> nome). Só estes podem ser abertos."))
             .put(ferramenta("agenda_hoje", "Resumo dos compromissos de hoje do perfil atual da TV."))
@@ -184,7 +184,7 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
                     "desligar em X min, filtro noturno, rodar cena, item no mural, e Filmes e Séries (tocar_titulo, continuar, " +
                     "proximo_episodio, o_que_estava_vendo, tirar_do_continuar; títulos de categoria oculta ou bloqueada não aparecem). " +
                     "plugin_button (campo pacote): aperta o botão de outro app que o dono ligou em Plugins. " +
-                    "Conforme as Confirmações da TV, executa na hora, espera OK no controle (até 3 min; sem resposta, fica nas notificações da TV) ou é recusado; " +
+                    "Conforme as Confirmações da TV, executa na hora, espera OK no controle (até ${PedidoIa.WAIT_MINUTES} min; sem resposta, fica nas notificações da TV) ou é recusado; " +
                     "use ver_pedido para saber o resultado. " +
                     "Máximo ${ComandosIa.MAX_ACOES} ações. " +
                     "tocar_canal: põe a TV ao vivo num canal pelo nome ou número, como a pessoa falou (campo canal, ex.: \"globo\", \"5\"); " +
