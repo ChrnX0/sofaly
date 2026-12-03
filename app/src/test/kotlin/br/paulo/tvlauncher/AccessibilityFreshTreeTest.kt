@@ -181,13 +181,28 @@ class AccessibilityFreshTreeTest {
         cruz.onKeyDown(KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_RIGHT))
         val desc = cruz.contentDescription.toString()
         assertTrue(desc, desc.contains("Segundo"))
-        // O nó que a acessibilidade monta agora já tem o item novo (o app nunca guarda o nome velho).
-        val info = cruz.createAccessibilityNodeInfo()
-        assertTrue(info.contentDescription.toString().contains("Segundo"))
-        assertTrue(info.isFocused)
-        // E o passo manda TYPE_VIEW_FOCUSED da própria cruz (o foco do Android não sai dela).
+        // O leitor fala pelo foco de acessibilidade num filho virtual (A/B, sempre outro a cada passo): o nó dele já tem o
+        // item novo e a cruz em si fica muda (03/12/2026, código do TalkBack da TV; ver HomeCruz.anunciar).
+        val host = cruz.createAccessibilityNodeInfo()
+        assertTrue("a cruz em si não fala", host.contentDescription.isNullOrEmpty())
+        assertEquals(2, host.childCount)
+        fun virtualDe(e: AccessibilityEvent) = ((android.view.accessibility.AccessibilityRecord::class.java.getMethod("getSourceNodeId").invoke(e) as Long) ushr 32).toInt()
         val novos = shadowAm.sentAccessibilityEvents.drop(antes)
-        assertTrue("eventos: " + novos.map { AccessibilityEvent.eventTypeToString(it.eventType) },
-            novos.any { it.eventType == AccessibilityEvent.TYPE_VIEW_FOCUSED })
+        val focos = novos.filter { it.eventType == AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED }
+        assertEquals("eventos: " + novos.map { AccessibilityEvent.eventTypeToString(it.eventType) }, 1, focos.size)
+        assertTrue(focos[0].contentDescription.toString().contains("Segundo"))
+        val noFilho = cruz.accessibilityNodeProvider.createAccessibilityNodeInfo(virtualDe(focos[0]))!!
+        assertTrue(noFilho.contentDescription.toString().contains("Segundo"))
+        assertTrue(noFilho.isFocused && noFilho.isAccessibilityFocused)
+        // Nada do que o TalkBack da TV descarta ou põe na fila: VIEW_FOCUSED, mudança de descrição, soltar o foco.
+        assertFalse(novos.any { it.eventType == AccessibilityEvent.TYPE_VIEW_FOCUSED || it.eventType == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED ||
+            it.eventType == AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUS_CLEARED })
+        // O passo seguinte (de volta ao 1º) usa o OUTRO filho: o mesmo id em menos de 1 s o TalkBack descarta.
+        val antes2 = shadowAm.sentAccessibilityEvents.size
+        cruz.onKeyDown(KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_LEFT))
+        val focos2 = shadowAm.sentAccessibilityEvents.drop(antes2).filter { it.eventType == AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED }
+        assertEquals(1, focos2.size)
+        assertTrue(focos2[0].contentDescription.toString().contains("Primeiro"))
+        assertTrue("o id virtual alterna", virtualDe(focos2[0]) != virtualDe(focos[0]))
     }
 }
