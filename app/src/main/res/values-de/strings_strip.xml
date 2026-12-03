@@ -7,7 +7,7 @@
     <string name="strip_desc_apps">Alles Installierte</string>
     <string name="strip_desc_tools">Wecker, Wetter und Einstellungen</string>
     <string name="strip_apps_count">%1$d Apps</string>
-    <string name="st_desc">Weltbeschreibung</string>
+    <string name="st_desc">Beschreibung der Kategorie</string>
     <string name="st_desc_fixa">Fester Satz</string>
     <string name="st_desc_viva">Was gerade läuft</string>
     <string name="st_formato">Kartenform</string>
@@ -38,7 +38,7 @@
     <string name="st_grade2">Raster mit 2 Zeilen</string>
     <string name="st_redondo">Rund</string>
     <string name="st_so_escolhido">Nur die Auswahl</string>
-    <string name="wo_cards">Kartenform in dieser Welt</string>
+    <string name="wo_cards">Kartenform in dieser Kategorie</string>
     <string name="wo_cards_geral">Wie Feinabstimmung (%1$s)</string>
     <string name="st_telas">Bildschirmstil</string>
     <string name="st_telas_gaveta">Schublade</string>
@@ -54,7 +54,7 @@
     <string name="st_personalidade">Kartensymbole</string>
     <string name="st_pers_cor">Eigene Farbe</string>
     <string name="st_pers_brilho">Farbschein</string>
-    <string name="st_anim_mundo">Welt-Animation</string>
+    <string name="st_anim_mundo">Symbolbewegung der Kategorie</string>
     <string name="st_anim_cena">Kleine Szene</string>
     <string name="st_anim_luz">Lichtspur</string>
     <string name="st_anim_pulo">Hüpfen und Leuchten</string>

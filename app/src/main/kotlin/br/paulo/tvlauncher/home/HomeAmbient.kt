@@ -31,7 +31,8 @@ private const val MATCH = android.view.ViewGroup.LayoutParams.MATCH_PARENT
 internal fun MainActivity.reagendarAmbiente() {
     ui.removeCallbacks(tarefaAmbiente)
     // Com a home que escurece (HomeDimmer, padrão desde 28/11/2026) é ela quem faz o esmaecer, em qualquer home.
-    if (cruz != null && homeNaFrente && CruzOnda3.ligado(this, CruzOnda3.CHAVE_AMBIENTE) && !HomeDimmer.on(this)) ui.postDelayed(tarefaAmbiente, CruzOnda3.ambienteMs(this))
+    // O ambiente da cruz não entra mais sozinho (03/12/2026): a HOME parada segue só o descanso ditado pelo Paulo
+    // (HomeDimmer + ilha, ou o descanso de tela do Android no modo "Descanso de tela").
 }
 
 internal fun MainActivity.tocandoAgora() = capsulaPronta && capsulaTocando.visibility == View.VISIBLE && barrasTocando.tocando
@@ -226,6 +227,10 @@ const val EXTRA_DESCANSAR = TvScreens.MAIN_EXTRA_REST
  * (SCREEN_OFF) pararia o som. Quem chama: Voltar duas vezes na HOME e "Descansar a tela" do ruído para dormir (01/12/2026).
  */
 internal fun MainActivity.descansarAgora() {
+    // Com a home que escurece (o padrão), o descanso é ela + a ilha: entra direto. Antes chamava primeiro o descanso de tela
+    // do Android pelo shell, e com o shell no ar (a Sala) abria o ProtetorTela em vez do descanso que o Paulo ditou (03/12).
+    // Vindo de outra tela (o Rádio), a HOME só fica "na frente" depois do onResume: espera um pouco.
+    if (HomeDimmer.on(this)) { ui.postDelayed({ if (!isDestroyed) dimmer.descansarAgora() }, 600); return }
     br.paulo.tvlauncher.Fundo.rodar("descansar") {
         // `service call dreams 1` = IDreamManager.dream(), como no painel rápido. O `cmd dreams start-dreaming` exige root:
         // com o shell próprio ligado ele devolvia o erro (não null), e Voltar duas vezes não fazia nada (caça 01/12).
@@ -234,7 +239,6 @@ internal fun MainActivity.descansarAgora() {
         // Com a home que escurece (o padrão), ela escurece já, mesmo com o som tocando; senão, o ambiente da cruz.
         if (!br.paulo.tvlauncher.PainelRapidoActivity.chamadaRespondeu(r)) ui.postDelayed({
             if (isDestroyed) return@postDelayed
-            if (HomeDimmer.on(this) && dimmer.descansarAgora()) return@postDelayed
             entrarAmbiente(pedido = true)
         }, 600)
     }

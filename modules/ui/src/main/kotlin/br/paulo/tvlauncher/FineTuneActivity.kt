@@ -88,7 +88,8 @@ class FineTuneActivity : Activity() {
             // Valor longo ("Caber + fundo borrado") quebra em 2 linhas e não esmaga o título (Sala, 26/11/2026)
             maxWidth = (170 * resources.displayMetrics.density).toInt(); gravity = Gravity.END
         }
-        fun mostrar(t: String) { valor.text = if (a.acao) t else "‹  $t  ›" }
+        // Espaços sem quebra junto das setas: com espaço comum o "›" ficava sozinho na 2ª linha.
+        fun mostrar(t: String) { valor.text = if (a.acao) t else "‹\u00A0\u00A0$t\u00A0\u00A0›" }
         mostrar(a.valor())
         fun trocar(p: Int) { mostrar(a.trocar(p)); releituras.forEach { (outro, reler) -> if (outro !== a) reler() } }
         val v = Estilo.linhaOpcao(this, getString(a.titulo), null, valor)

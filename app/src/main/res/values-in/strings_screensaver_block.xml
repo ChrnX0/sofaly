@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
+<resources>
+    <string name="ds_secao">Screensaver</string>
+    <string name="ds_comecar">Mulai setelah</string>
+    <string name="ds_comecar_det">Tanpa tombol remote selama waktu ini, semua di layar utama hilang kecuali wallpaper, lalu screensaver muncul.</string>
+    <string name="ds_desligar_det">Setelah itu wallpaper makin gelap sampai TV mati pada waktu ini. Suara yang diputar dihitung sebagai pemakaian (hingga 3 jam); peringatan muncul 60 dtk sebelumnya.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
+<resources>
+    <string name="ds_secao">Skärmsläckare</string>
+    <string name="ds_comecar">Starta efter</string>
+    <string name="ds_comecar_det">Utan knapptryck på fjärrkontrollen så länge försvinner allt på startskärmen utom bakgrunden, och skärmsläckaren kommer.</string>
+    <string name="ds_desligar_det">Sedan blir bakgrunden mörkare tills tv:n stängs av vid den här tiden. Ljud som spelas räknas som användning (upp till 3 h); en varning visas 60 s innan.</string>
+</resources>

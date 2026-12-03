@@ -7,7 +7,7 @@
     <string name="strip_desc_apps">Tot ce e instalat</string>
     <string name="strip_desc_tools">Alarmă, vreme și setări</string>
     <string name="strip_apps_count">%1$d aplicații</string>
-    <string name="st_desc">Descrierea lumii</string>
+    <string name="st_desc">Descrierea categoriei</string>
     <string name="st_desc_fixa">Frază fixă</string>
     <string name="st_desc_viva">Ce rulează acum</string>
     <string name="st_formato">Forma cardului</string>
@@ -39,7 +39,7 @@
     <string name="st_grade2">Grilă pe 2 rânduri</string>
     <string name="st_redondo">Rotund</string>
     <string name="st_so_escolhido">Doar cel focalizat</string>
-    <string name="wo_cards">Forma cardurilor în această lume</string>
+    <string name="wo_cards">Forma cardurilor în această categorie</string>
     <string name="wo_cards_geral">La fel ca în Ajustare fină (%1$s)</string>
     <string name="st_telas">Stilul ecranelor</string>
     <string name="st_telas_gaveta">Sertar</string>
@@ -55,7 +55,7 @@
     <string name="st_personalidade">Pictogramele cardurilor</string>
     <string name="st_pers_cor">Culoare proprie</string>
     <string name="st_pers_brilho">Strălucire de culoare</string>
-    <string name="st_anim_mundo">Animația lumii</string>
+    <string name="st_anim_mundo">Animația categoriei</string>
     <string name="st_anim_cena">Scenă mică</string>
     <string name="st_anim_luz">Dâră de lumină</string>
     <string name="st_anim_pulo">Salt și strălucire</string>

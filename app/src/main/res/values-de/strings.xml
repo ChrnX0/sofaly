@@ -344,7 +344,6 @@
     <string name="diag_erro">Launcher-Fehler</string>
     <string name="diag_apagar">Aufgezeichnete Fehler löschen</string>
     <string name="diag_apagar_det">Leert die Liste oben (sonst wird nichts angefasst)</string>
-    <string name="diag_rodape">%1$s · Pfeile scrollen · ZURÜCK geht zurück</string>
     <string name="diag_app_ok">Kein Absturz, Einfrieren oder unerwartetes Beenden in den letzten 7 Tagen.\n\nWenn die App öffnet, aber nichts lädt, liegt es meist am Netzwerk: siehe den Abschnitt Netzwerk auf dem vorherigen Bildschirm.</string>
     <string name="atu_nunca">noch nicht geprüft</string>
     <string name="atu_android9">benötigt Android 9 oder neuer</string>

@@ -8,4 +8,7 @@
     <string name="live_via_youtube">Επίσημη μετάδοση στο YouTube</string>
     <string name="live_via_direct">Επίσημο σήμα</string>
     <string name="live_via_youtube_app">Opens in the YouTube app</string>
+    <string name="live_country">Χώρα</string>
+    <string name="live_country_all">Όλες οι χώρες</string>
+    <string name="live_country_intl">Διεθνή</string>
 </resources>

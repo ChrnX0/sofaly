@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
+<resources>
+    <string name="ds_secao">Заставка</string>
+    <string name="ds_comecar">Вмикати через</string>
+    <string name="ds_comecar_det">Якщо стільки часу не натискати пульт, з головного екрана зникає все, крім шпалер, і з’являється заставка.</string>
+    <string name="ds_desligar_det">Далі шпалери поступово темнішають, доки телевізор не вимкнеться через цей час. Звук, що грає, вважається використанням (до 3 год); попередження за 60 с.</string>
+</resources>

@@ -7,7 +7,7 @@
     <string name="strip_desc_apps">Alt installert</string>
     <string name="strip_desc_tools">Alarm, vær og innstillinger</string>
     <string name="strip_apps_count">%1$d apper</string>
-    <string name="st_desc">Verdensbeskrivelse</string>
+    <string name="st_desc">Kategoribeskrivelse</string>
     <string name="st_desc_fixa">Fast setning</string>
     <string name="st_desc_viva">Hva som går nå</string>
     <string name="st_formato">Kortform</string>
@@ -45,7 +45,7 @@
     <string name="st_grade2">Rutenett med 2 rader</string>
     <string name="st_redondo">Rund</string>
     <string name="st_so_escolhido">Bare den valgte</string>
-    <string name="wo_cards">Kortform i denne verdenen</string>
+    <string name="wo_cards">Kortform i denne kategorien</string>
     <string name="wo_cards_geral">Samme som i Finjustering (%1$s)</string>
     <string name="st_proprios">Snarveikort</string>
     <string name="st_proprios_branco">Hvit</string>
@@ -54,7 +54,7 @@
     <string name="st_personalidade">Kortikoner</string>
     <string name="st_pers_cor">Egen farge</string>
     <string name="st_pers_brilho">Fargeglød</string>
-    <string name="st_anim_mundo">Verdensanimasjon</string>
+    <string name="st_anim_mundo">Kategoriens ikonbevegelse</string>
     <string name="st_anim_cena">Liten scene</string>
     <string name="st_anim_luz">Lysspor</string>
     <string name="st_anim_pulo">Hopp og glød</string>

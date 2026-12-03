@@ -39,7 +39,8 @@ object ColunaRegras {
     /** Chave da ordem alfabética de um grupo: o nome que aparece na tela, sem acento e minúsculo. */
     fun chaveAZ(grupo: String): String {
         val n = PlayerFiltro.normalizar(PlayerLista.nomeExibido(grupo))
-        // Grupo só com símbolo ou em outro alfabeto: vai depois das letras, na ordem do próprio texto.
+        // Grupo só com símbolo: vai depois das letras, na ordem do próprio texto. Grupo em outro alfabeto já tem chave
+        // própria (o normalizar guarda as outras escritas) e fica depois dos latinos.
         return n.ifEmpty { "￿" + grupo.lowercase() }
     }
 

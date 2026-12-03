@@ -8,4 +8,7 @@
     <string name="live_via_youtube">بث رسمي على يوتيوب</string>
     <string name="live_via_direct">الإشارة الرسمية</string>
     <string name="live_via_youtube_app">Opens in the YouTube app</string>
+    <string name="live_country">البلد</string>
+    <string name="live_country_all">كل البلدان</string>
+    <string name="live_country_intl">دولي</string>
 </resources>

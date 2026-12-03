@@ -84,7 +84,8 @@ class PlacarActivity : Activity() {
                 val c = tela.card(wide = true)
                 tela.name(c, FalhasTv.frase(this, f))
                 tela.caption(c, FalhasTv.causa(this, f))
-                tela.caption(c, "▶  " + FalhasTv.botao(this, f), Estilo.ATENCAO)
+                val botao = FalhasTv.botao(this, f)
+                tela.caption(c, "▶  $botao", Estilo.ATENCAO).contentDescription = botao   // o leitor diz o conserto, sem o "▶"
                 c.setOnClickListener { FalhasTv.consertar(this, f) }
                 if (primeira == null) primeira = c
             }
@@ -111,7 +112,11 @@ class PlacarActivity : Activity() {
                 false -> Triple("!", getString(R.string.elv_fora), Estilo.ATENCAO)
                 null -> Triple("—", "", Estilo.TEXTO_3)
             }
-            tela.caption(c, if (palavra.isEmpty()) sinal else "$sinal  $palavra", cor).apply { typeface = Estilo.fonte(700) }
+            tela.caption(c, if (palavra.isEmpty()) sinal else "$sinal  $palavra", cor).apply {
+                typeface = Estilo.fonte(700)
+                // O leitor de tela diz a palavra, sem o símbolo; o "—" sozinho (sem medida) não é lido (o "Ainda não medido" já diz).
+                if (palavra.isEmpty()) importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO else contentDescription = palavra
+            }
             // OK no cartão: a promessa do pilar (o que o número quer dizer), num aviso curto.
             c.setOnClickListener { AvisoTv.rapido(this, nome(l.pilar), promessa(l.pilar)) }
             if (primeira == null) primeira = c

@@ -299,7 +299,7 @@ class DiagnosticoActivity : Activity() {
             setPaddingRelative(dp(Estilo.MARGEM_LATERAL), dp(Estilo.MARGEM_VERTICAL + 9), dp(Estilo.MARGEM_LATERAL), dp(Estilo.MARGEM_VERTICAL))
         }
         raiz.addView(Estilo.tituloTela(this, titulo))
-        raiz.addView(Estilo.texto(this, Estilo.Papel.LEGENDA).apply { text = getString(R.string.diag_rodape, subtitulo) })
+        raiz.addView(Estilo.texto(this, Estilo.Papel.LEGENDA).apply { text = subtitulo })   // sem dicas de teclas (regra do Paulo, 26/11)
         val corpo = texto(18f, textoClaro, Typeface.MONOSPACE).apply { text = conteudo; setPaddingRelative(dp(8), dp(8), dp(8), dp(8)) }
         val rolagem = ScrollView(this).apply { isFocusable = true; addView(corpo) }
         raiz.addView(rolagem, LinearLayout.LayoutParams(MATCH, 0, 1f).apply { topMargin = dp(16) })
@@ -328,7 +328,7 @@ class DiagnosticoActivity : Activity() {
             setPaddingRelative(dp(Estilo.MARGEM_LATERAL), dp(Estilo.MARGEM_VERTICAL + 9), dp(Estilo.MARGEM_LATERAL), dp(Estilo.MARGEM_VERTICAL))
         }
         raiz.addView(Estilo.tituloTela(this, nome))
-        raiz.addView(Estilo.texto(this, Estilo.Papel.LEGENDA).apply { text = getString(R.string.diag_rodape, pacote) })
+        raiz.addView(Estilo.texto(this, Estilo.Papel.LEGENDA).apply { text = pacote })   // sem dicas de teclas (regra do Paulo, 26/11)
         val corpo = texto(18f, textoClaro, Typeface.MONOSPACE).apply { text = sb; setPaddingRelative(dp(8), dp(8), dp(8), dp(8)) }
         val rolagem = ScrollView(this).apply {
             isFocusable = true

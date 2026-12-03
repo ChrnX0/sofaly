@@ -7,7 +7,7 @@
     <string name="strip_desc_apps">Kaikki asennettu</string>
     <string name="strip_desc_tools">Herätys, sää ja asetukset</string>
     <string name="strip_apps_count">%1$d sovellusta</string>
-    <string name="st_desc">Maailman kuvaus</string>
+    <string name="st_desc">Luokan kuvaus</string>
     <string name="st_desc_fixa">Kiinteä lause</string>
     <string name="st_desc_viva">Mitä nyt on menossa</string>
     <string name="st_formato">Kortin muoto</string>
@@ -45,7 +45,7 @@
     <string name="st_grade2">2 rivin ruudukko</string>
     <string name="st_redondo">Pyöreä</string>
     <string name="st_so_escolhido">Vain valittu</string>
-    <string name="wo_cards">Korttien muoto tässä maailmassa</string>
+    <string name="wo_cards">Korttien muoto tässä luokassa</string>
     <string name="wo_cards_geral">Sama kuin Hienosäädössä (%1$s)</string>
     <string name="st_proprios">Pikakortit</string>
     <string name="st_proprios_branco">Valkoinen</string>
@@ -54,7 +54,7 @@
     <string name="st_personalidade">Korttien kuvakkeet</string>
     <string name="st_pers_cor">Oma väri</string>
     <string name="st_pers_brilho">Värihehku</string>
-    <string name="st_anim_mundo">Maailman animaatio</string>
+    <string name="st_anim_mundo">Luokan kuvakkeen liike</string>
     <string name="st_anim_cena">Pieni kohtaus</string>
     <string name="st_anim_luz">Valojuova</string>
     <string name="st_anim_pulo">Pomppu ja hehku</string>

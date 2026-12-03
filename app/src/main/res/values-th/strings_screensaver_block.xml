@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
+<resources>
+    <string name="ds_secao">ภาพพักหน้าจอ</string>
+    <string name="ds_comecar">เริ่มหลังจาก</string>
+    <string name="ds_comecar_det">ถ้าไม่มีใครกดรีโมตนานเท่านี้ ทุกอย่างบนหน้าหลักจะหายไปยกเว้นภาพพื้นหลัง แล้วภาพพักหน้าจอจะขึ้นมา</string>
+    <string name="ds_desligar_det">จากนั้นภาพพื้นหลังจะมืดลงเรื่อย ๆ จนทีวีปิดเมื่อถึงเวลานี้ เสียงที่กำลังเล่นนับเป็นการใช้งาน (สูงสุด 3 ชม.) และเตือนก่อน 60 วินาที</string>
+</resources>

@@ -35,8 +35,8 @@ object Eclipse {
     // da tabela, no máximo 3,1 pontos para razões de 0,90 a 1,03 (conta feita em Python, fora do app).
     private const val RAZAO_LUA_SOL = 1.0
 
-    fun estado(agoraMs: Long): Estado? {
-        val e = WeatherConfig.ECLIPSES_SOLARES.firstOrNull { agoraMs in it.inicioMs..it.fimMs } ?: return null
+    fun estado(agoraMs: Long, eclipses: List<EclipseSolar> = WeatherConfig.ECLIPSES_SOLARES): Estado? {
+        val e = eclipses.firstOrNull { agoraMs in it.inicioMs..it.fimMs } ?: return null
         val rl = RAZAO_LUA_SOL
         val dMin = 1 + rl - 2 * e.magnitude                       // distância dos centros no máximo
         val sMax = sqrt((1 + rl) * (1 + rl) - dMin * dMin)        // quanto a lua anda, de cada lado do máximo, entre os contatos

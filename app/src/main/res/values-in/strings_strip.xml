@@ -7,7 +7,7 @@
     <string name="strip_desc_apps">Semua yang terpasang</string>
     <string name="strip_desc_tools">Alarm, cuaca, dan setelan</string>
     <string name="strip_apps_count">%1$d aplikasi</string>
-    <string name="st_desc">Deskripsi dunia</string>
+    <string name="st_desc">Deskripsi kategori</string>
     <string name="st_desc_fixa">Kalimat tetap</string>
     <string name="st_desc_viva">Yang ada sekarang</string>
     <string name="st_formato">Bentuk kartu</string>
@@ -38,7 +38,7 @@
     <string name="st_grade2">Kisi 2 baris</string>
     <string name="st_redondo">Bulat</string>
     <string name="st_so_escolhido">Hanya yang dipilih</string>
-    <string name="wo_cards">Bentuk kartu di dunia ini</string>
+    <string name="wo_cards">Bentuk kartu di kategori ini</string>
     <string name="wo_cards_geral">Sama seperti Penyesuaian halus (%1$s)</string>
     <string name="st_telas">Gaya layar</string>
     <string name="st_telas_gaveta">Laci</string>
@@ -54,7 +54,7 @@
     <string name="st_personalidade">Ikon kartu</string>
     <string name="st_pers_cor">Warna sendiri</string>
     <string name="st_pers_brilho">Pendar warna</string>
-    <string name="st_anim_mundo">Animasi dunia</string>
+    <string name="st_anim_mundo">Animasi kategori</string>
     <string name="st_anim_cena">Adegan kecil</string>
     <string name="st_anim_luz">Jejak cahaya</string>
     <string name="st_anim_pulo">Lompat dan menyala</string>

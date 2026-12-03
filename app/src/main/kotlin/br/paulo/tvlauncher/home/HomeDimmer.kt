@@ -35,6 +35,13 @@ class HomeDimmer(
     private val relogio: () -> View,
     /** Minutos sem tecla até o esmaecer (os do ambiente nas Configurações). */
     private val inicioMs: () -> Long,
+    /**
+     * O descanso "igual à ilha" (Paulo, 02-03/12/2026, AC2 de padrão): a tela inteira com a ilha no jeito escolhido, no
+     * lugar do [relogio] do canto. null = Clássico (fica o relógio). O par traz a view e quem a desliga ao acordar.
+     * Antes a ilha só existia no descanso de tela do Android, que este modo (o padrão) nunca deixa entrar: na Sala o
+     * jeito escolhido não aparecia nunca (03/12/2026).
+     */
+    private val ilha: () -> Pair<View, () -> Unit>? = { null },
 ) {
     companion object {
         const val KEY = "idle_mode"        // "dim" (padrão) | "saver" (descanso de tela)
@@ -48,6 +55,8 @@ class HomeDimmer(
     private val ui = Handler(Looper.getMainLooper())
     private var veu: View? = null
     private var hora: View? = null
+    /** Desliga a ilha que está na tela (leituras e rodízio); null com o relógio do canto. */
+    private var soltarIlha: (() -> Unit)? = null
     /** Feito uma vez só: ele se pendura no texto do clima da home (um ouvinte por relógio). */
     private var relogioFeito: View? = null
     /** Os elementos escondidos e a opacidade que cada um tinha (volta exatamente como estava). */
@@ -133,7 +142,9 @@ class HomeDimmer(
         // quadro por tique.
         veu?.let { v -> if (primeira) v.animate().alpha(alvo).setDuration(FADE_MS).start() else { v.animate().cancel(); v.alpha = alvo } }
         hora?.let { h ->
-            val ah = HomeDimRule.relogio(p, inicio, rampa)
+            // A ilha fica inteira até a TV desligar: quem esmaece é o papel de parede (Paulo, 03/12/2026). O relógio do
+            // canto (Clássico) apaga junto, como antes.
+            val ah = if (soltarIlha != null) 1f else HomeDimRule.relogio(p, inicio, rampa)
             if (primeira) h.animate().alpha(ah).setDuration(FADE_MS).start() else { h.animate().cancel(); h.alpha = ah }
             val (x, y) = HomeDimRule.shift(p, inicio)
             h.translationX = (x * passo).toFloat(); h.translationY = (y * passo).toFloat()
@@ -162,6 +173,15 @@ class HomeDimmer(
             isFocusable = false; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             tela.addView(this, i + 1, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         }
+        val il = runCatching { ilha() }.getOrNull()
+        if (il != null) {
+            soltarIlha = il.second
+            hora = il.first.apply {
+                alpha = 0f
+                tela.addView(this, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+            }
+            return true
+        }
         hora = (relogioFeito ?: relogio().also { relogioFeito = it }).apply {
             animate().cancel(); (parent as? ViewGroup)?.removeView(this)
             alpha = 0f; translationX = 0f; translationY = 0f
@@ -175,6 +195,7 @@ class HomeDimmer(
         val v = veu ?: return
         val h = hora
         veu = null; hora = null
+        soltarIlha?.invoke(); soltarIlha = null
         val d = if (animar) VOLTA_MS else 0L
         escondidos.forEach { (view, alfa) ->
             view.animate().cancel()
