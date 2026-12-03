@@ -264,7 +264,15 @@ object SofyScreenCheckTv {
             motivos += "$nome: janela ${raiz?.packageName ?: "nenhuma"}, na frente ${curto(frente)}"
             return null
         }
-        return ler(raiz, nome)
+        // Abaixo da API 33 não há clearCache: cada nó é relido no app (com teto de tempo) antes de ser lido.
+        val walk = TvAccessibility.Walk()
+        val viva = TvAccessibility.fresh(raiz, walk)
+        if (viva == null) {
+            Log.w(TAG, "$nome: a janela sumiu durante a leitura")
+            motivos += "$nome: janela sumiu"
+            return null
+        }
+        return ler(viva, nome, walk)
     }
 
     /**
@@ -273,6 +281,10 @@ object SofyScreenCheckTv {
      * (flagRetrieveInteractiveWindows) tem a janela do app. Fica a ativa se ela já for nossa.
      */
     private fun raizDoApp(s: AccessibilityService, pacote: String): AccessibilityNodeInfo? {
+        // A tela como está agora, não a do cache do serviço (ver TvAccessibility.freshRoot; API 33+). Abaixo da 33 quem
+        // relê é o TvAccessibility.Walk do ler: um TYPE_WINDOW_STATE_CHANGED só apaga o cache quando a janela muda, e a
+        // tela pode mudar de conteúdo sem isso.
+        TvAccessibility.forgetCache(s)
         runCatching { s.rootInActiveWindow }.getOrNull()?.let { if (it.packageName?.toString() == pacote) return it }
         val janelas = runCatching { s.windows }.getOrNull() ?: return null
         val app = janelas.firstOrNull { it.type == android.view.accessibility.AccessibilityWindowInfo.TYPE_APPLICATION } ?: return null
@@ -381,18 +393,23 @@ object SofyScreenCheckTv {
     /** O nome curto de uma classe (sem o pacote), para o diário. */
     private fun curto(classe: String?) = classe?.substringAfterLast('.') ?: "nada"
 
-    /** Lê a árvore: cada nó com texto vira uma caixa; guarda se existe algo focável. */
-    private fun ler(raiz: AccessibilityNodeInfo, nome: String): SofyScreenCheck.Tela {
+    /**
+     * Lê a árvore: cada nó com texto vira uma caixa; guarda se existe algo focável. [raiz] já vem relida; cada filho é
+     * relido com o mesmo [walk] (abaixo da API 33), e o que sumiu do app fica de fora com os filhos.
+     */
+    private fun ler(raiz: AccessibilityNodeInfo, nome: String, walk: TvAccessibility.Walk): SofyScreenCheck.Tela {
         val tudo = Rect().also { raiz.getBoundsInScreen(it) }
         val caixas = ArrayList<SofyScreenCheck.Caixa>()
         var foco = false
         var nos = 0
         var semNome = 0
+        fun filho(n: AccessibilityNodeInfo, k: Int): AccessibilityNodeInfo? =
+            runCatching { n.getChild(k) }.getOrNull()?.let { TvAccessibility.fresh(it, walk) }
         // Tem o que o TalkBack leria: texto, descrição, ou um filho (até 6 níveis) que tenha.
         fun comNome(n: AccessibilityNodeInfo?, nivel: Int): Boolean {
             if (n == null || nivel > 6) return false
             if (!(n.text ?: n.contentDescription).isNullOrBlank()) return true
-            for (k in 0 until n.childCount) if (comNome(runCatching { n.getChild(k) }.getOrNull(), nivel + 1)) return true
+            for (k in 0 until n.childCount) if (comNome(filho(n, k), nivel + 1)) return true
             return false
         }
         fun andar(n: AccessibilityNodeInfo?, nivel: Int) {
@@ -408,7 +425,7 @@ object SofyScreenCheckTv {
                 val r = Rect().also { n.getBoundsInScreen(it) }
                 caixas += SofyScreenCheck.Caixa(t, r.left, r.top, r.right, r.bottom)
             }
-            for (k in 0 until n.childCount) andar(runCatching { n.getChild(k) }.getOrNull(), nivel + 1)
+            for (k in 0 until n.childCount) andar(filho(n, k), nivel + 1)
         }
         andar(raiz, 0)
         // De onde veio a árvore (#620): a classe da raiz, o título da janela e quantos nós. Um SEM_FOCO numa tela que tem
