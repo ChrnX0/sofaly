@@ -508,6 +508,9 @@ class CasaActivity : Activity() {
             addView(nomeTv)
             addView(estadoTv, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(3) })
             addView(barra, LinearLayout.LayoutParams(-1, dp(3)).apply { topMargin = dp(6) })
+            // Nome no nó do cartão (aparelho e estado, "Luz do teto, Ligado · 75%"), lido na hora: o estado muda sem
+            // refazer o cartão (árvore de acessibilidade da Sala, 03/12/2026: os cartões vinham vazios).
+            Estilo.nomePelosTextos(this)
         }
 
         fun mostrar(estado: String, liga: Boolean, brilho: Int?, indisponivel: Boolean) {
