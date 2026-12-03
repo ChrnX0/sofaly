@@ -24,7 +24,9 @@ internal fun MainActivity.buscarClima() {
     ultimaBuscaClimaMs = agora
     rede.execute {
         try {
-            val r = ClimaFontes.buscar(this) ?: return@execute   // a conta toda mora em ClimaFontes.kt
+            // A conta toda mora em ClimaFontes.kt. Sem resposta (o MET Norway offline devolve null em vez de lançar):
+            // libera a trava como no catch, senão o onAvailable da rede que volta ficava barrado (caça r26, home_split-3).
+            val r = ClimaFontes.buscar(this) ?: run { ui.post { ultimaBuscaClimaMs = 0L }; return@execute }
             ui.post {
                 if (isDestroyed) return@post   // busca que terminou depois de um recriar(): a Activity nova busca a sua
                 pontoAtual = r.ponto

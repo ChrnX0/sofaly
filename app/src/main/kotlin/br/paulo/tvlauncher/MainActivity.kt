@@ -216,8 +216,11 @@ class MainActivity : Activity() {
     // Lugar do clima trocado no painel (LocalClima.kt; o painel roda neste mesmo processo): busca o clima na hora.
     // Campo (e não lambda solta): o SharedPreferences guarda o ouvinte por referência fraca.
     private val ouvinteLocal = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, chave ->
-        if (chave == LocalClima.CHAVE_LAT || chave == LocalClima.CHAVE_LON) { ui.removeCallbacks(tarefaClima); ui.postDelayed(tarefaClima, 300) }
+        if (chave == LocalClima.CHAVE_LAT || chave == LocalClima.CHAVE_LON) { ui.removeCallbacks(buscaPorLugar); ui.postDelayed(buscaPorLugar, 300) }
     }
+    // Busca forçada: a tarefaClima só olha a idade do clima salvo (< 5 min = espera) e o buscarClima tem a trava de
+    // 2 min, e a cidade antiga ficava na tela até 5 min (caça r26, home_split-4). Os 300 ms juntam lat e lon.
+    private val buscaPorLugar = Runnable { if (!isDestroyed) { ultimaBuscaClimaMs = 0L; buscarClima() } }
     /**
      * Despertador ou timer criado ou apagado de fora (MCP, painel, celular) com a HOME na tela: a pílula só mudava na
      * próxima volta à HOME (teste na Sala, 15/11/2026: alarme apagado e timer criado pelo MCP não apareciam).
@@ -597,6 +600,7 @@ class MainActivity : Activity() {
         DesempenhoTv.desligar(this)
         if (::capa.isInitialized) capa.parar()   // zoom da cena: não fica pedindo quadro com a HOME por trás de um app
         ui.removeCallbacks(tarefaClima)
+        ui.removeCallbacks(buscaPorLugar)
         ui.removeCallbacks(tarefaEclipse)
         ui.removeCallbacks(tarefaTimer)
         ui.removeCallbacks(tarefaTocando)
@@ -691,6 +695,7 @@ class MainActivity : Activity() {
         br.paulo.tvlauncher.settings.BackgroundStyle.proximoFundo = null
         vigiaTela?.let { runCatching { unregisterReceiver(it) } }; vigiaTela = null
         rede.shutdownNow()
+        ui.removeCallbacks(tarefaTocando)   // a pílula Tocando agora não confere mais nada numa Activity morta
         // Cada recriar() (troca de tema) cria uma Activity nova com a sua própria fila: sem isto a thread "Apps"
         // da Activity velha ficava viva para sempre. shutdown (não Now): deixa terminar uma carga em curso.
         filaApps.shutdown()
@@ -1278,6 +1283,9 @@ class MainActivity : Activity() {
 
     /** Lê o que toca fora da thread da tela e mostra ou esconde a pílula. Pausada e visível: confere de novo em 1 min. */
     internal val tarefaTocando = Runnable {
+        // Só com a HOME na frente (o vigia religa no onResume): a volta de 1 min seguia com a HOME por trás de um app e,
+        // depois do onDestroy, o execute() na fila fechada derrubava o processo (caça r26, home_split-2).
+        if (isDestroyed || !homeNaFrente) return@Runnable
         filaApps.execute {
             val p = runCatching { TocandoAgoraTv.paraHome(this) }.getOrNull()
             val icone = if (p != null && p.capa == null) runCatching { Images.systemIcon("MainActivity", packageManager, p.pacote) }.getOrNull() else null
