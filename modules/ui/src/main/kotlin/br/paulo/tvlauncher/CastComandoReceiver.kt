@@ -13,7 +13,7 @@ import br.paulo.tvlauncher.network.CastAgora
  */
 class CastComandoReceiver : BroadcastReceiver() {
     override fun onReceive(c: Context, i: Intent) {
-        val app = c.applicationContext
+        val app = CrossProcessPrefs.wrap(c)   // :player: ajustes pelo dono (CrossProcessPrefs.kt), como o OuvirComandoReceiver
         val r = runCatching {
             when (i.action) {
                 ACAO_CONSULTA -> CastAgora.consulta()
