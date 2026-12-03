@@ -21,7 +21,8 @@ class PapeisPainelTest {
     /** Todas as rotas "/api/..." do painel, com GET e POST (o teste não sabe o método de cada uma: confere os dois). */
     private fun rotas(): Set<String> {
         val r = HashSet<String>()
-        val web = fonte[0].readText()
+        // As rotas saíram do PainelWeb.kt para o PanelRoutes.kt na refatoração G (03/12/2026): lê os dois.
+        val web = fonte[0].readText() + CodeSource.file("PanelRoutes.kt").readText()
         Regex("\"(/api/[a-z0-9/_-]+)\"").findAll(web).forEach { r += it.groupValues[1].trimEnd('/') }
         Regex("rota == \"([a-z0-9/_-]+)\"").findAll(fonte[1].readText()).forEach { r += "/api/extras/" + it.groupValues[1] }
         for ((i, base) in listOf(2 to "/api/cuidar", 3 to "/api/addons")) if (fonte[i].exists())

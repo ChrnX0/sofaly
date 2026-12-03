@@ -107,7 +107,8 @@ ListWithSheet.kt letra 1
 ModoSimples.kt cor 2
 ModoSimplesActivity.kt letra 1
 Moldura.kt letra 2
-MtpIp.kt cor 8
+Mtp.kt cor 5
+MtpSessao.kt cor 3
 Nfs.kt cor 1
 OptionList.kt cor 1
 OptionList.kt letra 2
@@ -118,7 +119,8 @@ PedidoDhizukuActivity.kt titulo 1
 PedidoShizukuActivity.kt titulo 1
 Perfil.kt cor 6
 PlayerAcessivel.kt cor 3
-PlayerActivity.kt letra 4
+PlayerActivity.kt letra 3
+PlayerChannelInfo.kt letra 1
 PlayerActivity.kt titulo 1
 PlayerGradeView.kt letra 1
 PlayerListaTela.kt cor 2
