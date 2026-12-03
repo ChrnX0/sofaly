@@ -114,8 +114,9 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
         c.addView(l, lp())
         return l
     }
-    // Hora, faixa de baixo e lugar só valem no Clássico: nos jeitos da Ilha elas somem da lista (não fazem nada lá).
-    val soClassico = mutableListOf<LinhaCfg>()
+    // Só valem no Clássico (a faixa que roda, o vidro dela, "Tocando agora" sob a hora, a hora, o cartão e o canto): com um
+    // jeito da ilha elas somem da lista (não fazem nada lá; caça r26: mudavam e nada mudava na tela).
+    val soClassico = mutableListOf<android.view.View>(linhaRodar, linhaVidro, linhaTocando)
     fun mostrarClassico(ilha: String) {
         val v = if (ilha == SleepingLook.Island.CLASSIC.name) android.view.View.VISIBLE else android.view.View.GONE
         soClassico.forEach { it.visibility = v }

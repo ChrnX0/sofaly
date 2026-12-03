@@ -47,6 +47,19 @@ object ProximoJogo {
         return if (t.length > MAX_TITULO) t.take(MAX_TITULO - 1).trimEnd() + "…" else t
     }
 
+    /**
+     * "Flamengo × Palmeiras · 21:30" hoje (ou já em andamento) e "Flamengo × Palmeiras · amanhã 15:00" quando começa no dia
+     * seguinte: a janela é de 24 h, e só com a hora o jogo de amanhã às 15:00 lido às 20:00 parecia um que já passou (caça
+     * r26, descanso). [hora] formata no 12/24 h da TV (TimeText.clock); [amanha] é o rótulo traduzido.
+     */
+    fun texto(i: Item, agora: Long, fuso: TimeZone, amanha: String, hora: (Long) -> String): String {
+        val z = fuso.toZoneId()
+        val dias = java.time.temporal.ChronoUnit.DAYS.between(
+            java.time.Instant.ofEpochMilli(agora).atZone(z).toLocalDate(), java.time.Instant.ofEpochMilli(i.inicio).atZone(z).toLocalDate())
+        val h = hora(i.inicio)
+        return "${titulo(i.titulo)} · " + if (dias >= 1) "$amanha $h" else h
+    }
+
     /** "Flamengo × Palmeiras · 21:30" (a hora de início no fuso da TV). */
     fun texto(i: Item, fuso: TimeZone): String {
         val c = Calendar.getInstance(fuso).apply { timeInMillis = i.inicio }
