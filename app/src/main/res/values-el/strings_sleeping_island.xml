@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slk_ilha">Εμφάνιση προφύλαξης οθόνης</string>
+    <string name="slk_ilha_det">Κλασική ή ένα έξυπνο στοιχείο σαν το νησί: η ώρα, ο καιρός και ό,τι μετράει τώρα</string>
+    <string name="slk_i_classic">Κλασική</string>
+    <string name="slk_i_corner">Νησί στη γωνία</string>
+    <string name="slk_i_center">Νησί στο κέντρο</string>
+    <string name="slk_i_capsule">Κάψουλα</string>
+    <string name="slk_i_card_below">Κάρτα κάτω από την ώρα</string>
+    <string name="slk_i_card_beside">Κάρτα δίπλα στην ώρα</string>
+</resources>

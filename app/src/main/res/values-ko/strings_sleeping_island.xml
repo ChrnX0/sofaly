@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slk_ilha">화면 보호기 모양</string>
+    <string name="slk_ilha_det">클래식, 또는 아일랜드처럼 똑똑한 요소 하나: 시각, 날씨, 지금 중요한 것</string>
+    <string name="slk_i_classic">클래식</string>
+    <string name="slk_i_corner">구석에 아일랜드</string>
+    <string name="slk_i_center">가운데 아일랜드</string>
+    <string name="slk_i_capsule">캡슐</string>
+    <string name="slk_i_card_below">시계 아래 카드</string>
+    <string name="slk_i_card_beside">시계 옆 카드</string>
+</resources>

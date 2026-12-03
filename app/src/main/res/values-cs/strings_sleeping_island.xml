@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slk_ilha">Vzhled spořiče</string>
+    <string name="slk_ilha_det">Klasický, nebo jeden chytrý prvek jako ostrov: čas, počasí a to, co je teď důležité</string>
+    <string name="slk_i_classic">Klasický</string>
+    <string name="slk_i_corner">Ostrov v rohu</string>
+    <string name="slk_i_center">Ostrov uprostřed</string>
+    <string name="slk_i_capsule">Kapsle</string>
+    <string name="slk_i_card_below">Karta pod hodinami</string>
+    <string name="slk_i_card_beside">Karta vedle hodin</string>
+</resources>
