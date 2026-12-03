@@ -253,4 +253,6 @@
     <string name="cl_sono_branco">ضوضاء بيضاء</string>
     <string name="cl_sono_rosa">ضوضاء وردية</string>
     <string name="cl_sono_marrom">ضوضاء بنية</string>
+    <string name="fb_confirmar_apps">اضغط OK مرة أخرى لإظهار %1$d تطبيقًا من جديد. يبقى Sofaly الشاشة الرئيسية.</string>
+    <string name="fb_confirmar_dns">اضغط OK مرة أخرى لإرجاع DNS. يبقى Sofaly الشاشة الرئيسية.</string>
 </resources>

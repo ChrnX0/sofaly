@@ -43,7 +43,7 @@
     <string name="jogos_loja_tudo">The suggested apps are already on this TV.</string>
     <string name="jogos_loja_explica">Opens the app page in the Play Store. If the Play Store says it does not run on this TV, it is the app\'s limit.</string>
     <string name="jogos_sem_loja">The Play Store did not open.</string>
-    <string name="jogos_pc_sem_mac">To wake the PC, save its MAC address in the web panel: Extras, Wake the computer. The PC also needs Wake-on-LAN turned on and, usually, a network cable.</string>
+    <string name="jogos_pc_sem_mac">To wake the PC, save its MAC address in the web panel: Settings › Home and automations, Wake the computer card. The PC also needs Wake-on-LAN turned on and, usually, a network cable.</string>
     <string name="jogos_pc_sem_app">To play on the PC, install Moonlight or Steam Link on the TV.</string>
     <string name="jogos_pc_qual_app">Which app plays on the PC?</string>
     <string name="jogos_pc_acordando">Waking the PC… %1$d s</string>

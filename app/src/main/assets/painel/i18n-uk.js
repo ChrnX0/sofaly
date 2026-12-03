@@ -1,5 +1,11 @@
 // Painel em uk (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"Будильник",
+"Casa":"Дім",
+"Clima":"Погода",
+"Painel rápido":"Швидка панель",
+"Ajuda":"Довідка",
+"Navegador":"Браузер",
 "Backup noturno ligado.":"Нічне резервне копіювання увімкнено.",
 "Backup noturno desligado.":"Нічне резервне копіювання вимкнено.",
 "Filtro salvo.":"Фільтр збережено.",

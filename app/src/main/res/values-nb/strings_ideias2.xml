@@ -25,7 +25,7 @@
     <string name="extras_VER_TELA">La Claude se skjermen (MCP ver_tela; TV-en viser en melding)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">Hjem</string>
-    <string name="casa_sem_config">Sett opp Home Assistant i telefonpanelet: fanen Extras, kortet Hjem.</string>
+    <string name="casa_sem_config">Sett opp Home Assistant i telefonpanelet: Innstillinger › Hjem og automatiseringer, kortet Hjem (Home Assistant).</string>
     <string name="casa_carregando">Laster inn enheter…</string>
     <string name="casa_vazio">Ingen lys, stikkontakter eller scener i Home Assistant.</string>
     <string name="casa_google_home">Google Home</string>

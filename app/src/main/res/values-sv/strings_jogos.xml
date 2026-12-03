@@ -43,7 +43,7 @@
     <string name="jogos_loja_tudo">De föreslagna apparna finns redan på den här tv:n.</string>
     <string name="jogos_loja_explica">Öppnar appens sida i Play Butik. Om Play Butik säger att den inte fungerar på den här tv:n är det appens begränsning.</string>
     <string name="jogos_sem_loja">Play Butik öppnades inte.</string>
-    <string name="jogos_pc_sem_mac">För att väcka datorn, spara dess MAC-adress i webbpanelen: Extras, Väck datorn. Datorn behöver också ha Wake-on-LAN påslaget och, oftast, en nätverkskabel.</string>
+    <string name="jogos_pc_sem_mac">För att väcka datorn, spara dess MAC-adress i webbpanelen: Inställningar › Hem och automatiseringar, kortet Väck datorn. Datorn behöver också ha Wake-on-LAN påslaget och, oftast, en nätverkskabel.</string>
     <string name="jogos_pc_sem_app">För att spela på datorn, installera Moonlight eller Steam Link på tv:n.</string>
     <string name="jogos_pc_qual_app">Vilken app spelar på datorn?</string>
     <string name="jogos_pc_acordando">Väcker datorn… %1$d s</string>

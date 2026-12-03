@@ -1,5 +1,11 @@
 // Painel em zh (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"闹钟",
+"Casa":"家",
+"Clima":"天气",
+"Painel rápido":"快捷面板",
+"Ajuda":"帮助",
+"Navegador":"浏览器",
 "Backup noturno ligado.":"夜间备份已开启。",
 "Backup noturno desligado.":"夜间备份已关闭。",
 "Filtro salvo.":"筛选已保存。",

@@ -43,7 +43,7 @@
     <string name="jogos_loja_tudo">De voorgestelde apps staan al op deze tv.</string>
     <string name="jogos_loja_explica">Opent de pagina van de app in de Play Store. Als de Play Store zegt dat hij niet op deze tv werkt, is dat de grens van de app.</string>
     <string name="jogos_sem_loja">De Play Store ging niet open.</string>
-    <string name="jogos_pc_sem_mac">Om de pc te wekken, sla je het MAC-adres op in het webpaneel: Extra\'s, De computer wekken. De pc moet ook Wake-on-LAN aan hebben en meestal een netwerkkabel.</string>
+    <string name="jogos_pc_sem_mac">Om de pc te wekken, sla je het MAC-adres op in het webpaneel: Instellingen › Huis en automatiseringen, kaart De computer wekken. De pc moet ook Wake-on-LAN aan hebben en meestal een netwerkkabel.</string>
     <string name="jogos_pc_sem_app">Om op de pc te spelen, installeer je Moonlight of Steam Link op de tv.</string>
     <string name="jogos_pc_qual_app">Welke app speelt op de pc?</string>
     <string name="jogos_pc_acordando">De pc wekken… %1$d s</string>

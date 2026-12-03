@@ -25,7 +25,7 @@
     <string name="extras_VER_TELA">A Claude láthatja a képernyőt (MCP ver_tela; a TV értesítést mutat)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">Otthon</string>
-    <string name="casa_sem_config">Állítsa be a Home Assistantet a telefonos panelen: Extrák lap, Otthon kártya.</string>
+    <string name="casa_sem_config">Állítsa be a Home Assistantet a telefonos panelen: Beállítások › Otthon és automatizálások, Otthon (Home Assistant) kártya.</string>
     <string name="casa_carregando">Eszközök betöltése…</string>
     <string name="casa_vazio">Nincsenek lámpák, konnektorok vagy jelenetek a Home Assistantben.</string>
     <string name="casa_google_home">Google Home</string>

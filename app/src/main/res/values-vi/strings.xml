@@ -744,7 +744,7 @@
     <string name="fp_ok">Xong: ảnh của %1$s đã có trên nút hồ sơ.</string>
     <string name="fp_sem_foto">Đã đăng nhập với %1$s, nhưng không lưu được ảnh. Hãy thử lại, hoặc gửi ảnh từ bảng điều khiển web (thẻ Ảnh trình bảo vệ màn hình).</string>
     <string name="fp_falha">Không thành công: %1$s</string>
-    <string name="fp_sem_google">Đăng nhập Google chưa được thiết lập trên TV này.\n\nHai cách đặt ảnh trên nút hồ sơ:\n• Bảng điều khiển web > thẻ Ảnh trình bảo vệ màn hình > Hồ sơ của TV: chọn bất kỳ ảnh nào từ điện thoại.\n• Thiết lập đăng nhập Google (bảng điều khiển web > thẻ Claude) rồi quay lại đây để lấy ảnh tài khoản.</string>
+    <string name="fp_sem_google">Đăng nhập Google chưa được thiết lập trên TV này.\n\nHai cách đặt ảnh trên nút hồ sơ:\n• Bảng điều khiển web › Cài đặt › TV và phim › Hồ sơ của TV: chọn bất kỳ ảnh nào từ điện thoại.\n• Thiết lập đăng nhập Google (bảng điều khiển web › Cài đặt › Truy cập từ xa › Đăng nhập bằng tài khoản Google) rồi quay lại đây để lấy ảnh tài khoản.</string>
     <!-- Player sem NextLib (15/11/2026): ideias 2 a 8 -->
     <string name="vod_capitulo_n">Chương %1$d</string>
     <string name="vod_capitulos_titulo">Chương</string>

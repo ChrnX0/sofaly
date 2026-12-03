@@ -34,7 +34,7 @@
     <string name="jogos_loja_tudo">推荐的应用已在此电视上。</string>
     <string name="jogos_loja_explica">在 Play 商店中打开应用页面。如果 Play 商店显示它无法在此电视上运行，那是该应用的限制。</string>
     <string name="jogos_sem_loja">Play 商店没有打开。</string>
-    <string name="jogos_pc_sem_mac">要唤醒电脑，请在网页面板中保存其 MAC 地址：附加功能，唤醒电脑。电脑还需要开启 Wake-on-LAN，通常也需要网线。</string>
+    <string name="jogos_pc_sem_mac">要唤醒电脑，请在网页面板中保存其 MAC 地址：设置 › 家居和自动化，唤醒电脑卡片。电脑还需要开启 Wake-on-LAN，通常也需要网线。</string>
     <string name="jogos_pc_sem_app">要在电脑上玩，请在电视上安装 Moonlight 或 Steam Link。</string>
     <string name="jogos_pc_qual_app">用哪个应用在电脑上玩？</string>
     <string name="jogos_pc_acordando">正在唤醒电脑… %1$d 秒</string>

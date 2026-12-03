@@ -253,4 +253,6 @@
     <string name="cl_sono_branco">Beyaz gürültü</string>
     <string name="cl_sono_rosa">Pembe gürültü</string>
     <string name="cl_sono_marrom">Kahverengi gürültü</string>
+    <string name="fb_confirmar_apps">%1$d uygulamayı yeniden göstermek için OK’a tekrar basın. Sofaly ana ekran olarak kalır.</string>
+    <string name="fb_confirmar_dns">DNS’i geri almak için OK’a tekrar basın. Sofaly ana ekran olarak kalır.</string>
 </resources>

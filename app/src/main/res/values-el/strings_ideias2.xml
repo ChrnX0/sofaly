@@ -25,7 +25,7 @@
     <string name="extras_VER_TELA">Το Claude να βλέπει την οθόνη (MCP ver_tela· η τηλεόραση δείχνει ειδοποίηση)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">Σπίτι</string>
-    <string name="casa_sem_config">Ρυθμίστε το Home Assistant στον πίνακα του κινητού: καρτέλα Extras, κάρτα Σπίτι.</string>
+    <string name="casa_sem_config">Ρυθμίστε το Home Assistant στον πίνακα του κινητού: Ρυθμίσεις › Σπίτι και αυτοματισμοί, κάρτα Σπίτι (Home Assistant).</string>
     <string name="casa_carregando">Φόρτωση συσκευών…</string>
     <string name="casa_vazio">Κανένα φως, πρίζα ή σκηνή στο Home Assistant.</string>
     <string name="casa_google_home">Google Home</string>

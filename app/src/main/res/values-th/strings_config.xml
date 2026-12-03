@@ -253,4 +253,6 @@
     <string name="cl_sono_branco">เสียงสีขาว</string>
     <string name="cl_sono_rosa">เสียงสีชมพู</string>
     <string name="cl_sono_marrom">เสียงสีน้ำตาล</string>
+    <string name="fb_confirmar_apps">กด OK อีกครั้งเพื่อแสดง %1$d แอปอีกครั้ง Sofaly ยังคงเป็นหน้าจอหลัก</string>
+    <string name="fb_confirmar_dns">กด OK อีกครั้งเพื่อคืนค่า DNS Sofaly ยังคงเป็นหน้าจอหลัก</string>
 </resources>

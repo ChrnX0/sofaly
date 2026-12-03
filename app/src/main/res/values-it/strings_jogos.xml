@@ -34,7 +34,7 @@
     <string name="jogos_loja_tudo">Le app suggerite sono già su questa TV.</string>
     <string name="jogos_loja_explica">Apre la pagina dell’app nel Play Store. Se il Play Store dice che non funziona su questa TV, è un limite dell’app.</string>
     <string name="jogos_sem_loja">Il Play Store non si è aperto.</string>
-    <string name="jogos_pc_sem_mac">Per risvegliare il PC, salva il suo indirizzo MAC nel pannello web: Extra, Risveglia il computer. Il PC deve avere anche il Wake-on-LAN attivo e, di solito, un cavo di rete.</string>
+    <string name="jogos_pc_sem_mac">Per risvegliare il PC, salva il suo indirizzo MAC nel pannello web: Impostazioni › Casa e automazioni, scheda Risveglia il computer. Il PC deve avere anche il Wake-on-LAN attivo e, di solito, un cavo di rete.</string>
     <string name="jogos_pc_sem_app">Per giocare sul PC, installa Moonlight o Steam Link sulla TV.</string>
     <string name="jogos_pc_qual_app">Quale app gioca sul PC?</string>
     <string name="jogos_pc_acordando">Risveglio del PC… %1$d s</string>

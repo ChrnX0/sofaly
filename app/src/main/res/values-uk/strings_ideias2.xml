@@ -25,7 +25,7 @@
     <string name="extras_VER_TELA">Дозволити Claude бачити екран (MCP ver_tela; телевізор показує повідомлення)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">Дім</string>
-    <string name="casa_sem_config">Налаштуйте Home Assistant у панелі на телефоні: вкладка Extras, картка Дім.</string>
+    <string name="casa_sem_config">Налаштуйте Home Assistant у панелі на телефоні: Налаштування › Дім і автоматизації, картка Дім (Home Assistant).</string>
     <string name="casa_carregando">Завантаження пристроїв…</string>
     <string name="casa_vazio">У Home Assistant немає світла, розеток чи сцен.</string>
     <string name="casa_google_home">Google Home</string>

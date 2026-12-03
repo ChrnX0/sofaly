@@ -253,4 +253,6 @@
     <string name="cl_sono_branco">Witte ruis</string>
     <string name="cl_sono_rosa">Roze ruis</string>
     <string name="cl_sono_marrom">Bruine ruis</string>
+    <string name="fb_confirmar_apps">Druk nog eens op OK om %1$d apps weer te tonen. Sofaly blijft het startscherm.</string>
+    <string name="fb_confirmar_dns">Druk nog eens op OK om de DNS terug te zetten. Sofaly blijft het startscherm.</string>
 </resources>

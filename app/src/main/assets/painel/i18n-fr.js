@@ -1,5 +1,11 @@
 // Painel em fr (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"Réveil",
+"Casa":"Maison",
+"Clima":"Météo",
+"Painel rápido":"Panneau rapide",
+"Ajuda":"Aide",
+"Navegador":"Navigateur",
 "Backup noturno ligado.":"Sauvegarde nocturne activée.",
 "Backup noturno desligado.":"Sauvegarde nocturne désactivée.",
 "Filtro salvo.":"Filtre enregistré.",

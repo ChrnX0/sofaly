@@ -253,4 +253,6 @@
     <string name="cl_sono_branco">White noise</string>
     <string name="cl_sono_rosa">Pink noise</string>
     <string name="cl_sono_marrom">Brown noise</string>
+    <string name="fb_confirmar_apps">Press OK again to show %1$d apps again. Sofaly stays as the home screen.</string>
+    <string name="fb_confirmar_dns">Press OK again to put the DNS back. Sofaly stays as the home screen.</string>
 </resources>

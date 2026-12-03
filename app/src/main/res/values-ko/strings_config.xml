@@ -253,4 +253,6 @@
     <string name="cl_sono_branco">화이트 노이즈</string>
     <string name="cl_sono_rosa">핑크 노이즈</string>
     <string name="cl_sono_marrom">브라운 노이즈</string>
+    <string name="fb_confirmar_apps">OK를 한 번 더 누르면 앱 %1$d개를 다시 표시합니다. Sofaly는 홈 화면으로 유지됩니다.</string>
+    <string name="fb_confirmar_dns">OK를 한 번 더 누르면 DNS를 되돌립니다. Sofaly는 홈 화면으로 유지됩니다.</string>
 </resources>

@@ -253,4 +253,6 @@
     <string name="cl_sono_branco">Biały szum</string>
     <string name="cl_sono_rosa">Różowy szum</string>
     <string name="cl_sono_marrom">Brązowy szum</string>
+    <string name="fb_confirmar_apps">Naciśnij OK jeszcze raz, aby z powrotem pokazać %1$d aplikacji. Sofaly zostaje ekranem głównym.</string>
+    <string name="fb_confirmar_dns">Naciśnij OK jeszcze raz, aby przywrócić DNS. Sofaly zostaje ekranem głównym.</string>
 </resources>

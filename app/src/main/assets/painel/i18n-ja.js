@@ -1,5 +1,11 @@
 // Painel em ja (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"アラーム",
+"Casa":"ホーム",
+"Clima":"天気",
+"Painel rápido":"クイックパネル",
+"Ajuda":"ヘルプ",
+"Navegador":"ブラウザ",
 "Backup noturno ligado.":"夜間バックアップ オン。",
 "Backup noturno desligado.":"夜間バックアップ オフ。",
 "Filtro salvo.":"フィルターを保存しました。",

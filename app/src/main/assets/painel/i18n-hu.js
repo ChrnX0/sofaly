@@ -1,5 +1,11 @@
 // Painel em hu (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"Ébresztő",
+"Casa":"Otthon",
+"Clima":"Időjárás",
+"Painel rápido":"Gyorspanel",
+"Ajuda":"Súgó",
+"Navegador":"Böngésző",
 "Backup noturno ligado.":"Éjszakai mentés bekapcsolva.",
 "Backup noturno desligado.":"Éjszakai mentés kikapcsolva.",
 "Filtro salvo.":"Szűrő mentve.",

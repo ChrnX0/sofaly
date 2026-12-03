@@ -34,7 +34,7 @@
     <string name="jogos_loja_tudo">Предложенные приложения уже есть на этом ТВ.</string>
     <string name="jogos_loja_explica">Открывает страницу приложения в Play Маркете. Если Play Маркет пишет, что оно не работает на этом ТВ, это ограничение приложения.</string>
     <string name="jogos_sem_loja">Play Маркет не открылся.</string>
-    <string name="jogos_pc_sem_mac">Чтобы разбудить ПК, сохраните его MAC-адрес в веб-панели: Дополнительно › Разбудить компьютер. На ПК также должен быть включён Wake-on-LAN и, как правило, подключён сетевой кабель.</string>
+    <string name="jogos_pc_sem_mac">Чтобы разбудить ПК, сохраните его MAC-адрес в веб-панели: Настройки › Дом и автоматизация, карточка Разбудить компьютер. На ПК также должен быть включён Wake-on-LAN и, как правило, подключён сетевой кабель.</string>
     <string name="jogos_pc_sem_app">Чтобы играть на ПК, установите на ТВ Moonlight или Steam Link.</string>
     <string name="jogos_pc_qual_app">Каким приложением играть на ПК?</string>
     <string name="jogos_pc_acordando">Пробуждение ПК… %1$d с</string>

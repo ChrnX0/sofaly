@@ -253,4 +253,6 @@
     <string name="cl_sono_branco">Bílý šum</string>
     <string name="cl_sono_rosa">Růžový šum</string>
     <string name="cl_sono_marrom">Hnědý šum</string>
+    <string name="fb_confirmar_apps">Stiskněte znovu OK, abyste znovu zobrazili %1$d aplikací. Sofaly zůstane domovskou obrazovkou.</string>
+    <string name="fb_confirmar_dns">Stiskněte znovu OK, abyste vrátili DNS. Sofaly zůstane domovskou obrazovkou.</string>
 </resources>

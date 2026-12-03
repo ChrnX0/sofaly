@@ -1,5 +1,11 @@
 // Painel em sv (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"Väckarklocka",
+"Casa":"Hem",
+"Clima":"Väder",
+"Painel rápido":"Snabbpanel",
+"Ajuda":"Hjälp",
+"Navegador":"Webbläsare",
 "Backup noturno ligado.":"Nattlig säkerhetskopia på.",
 "Backup noturno desligado.":"Nattlig säkerhetskopia av.",
 "Filtro salvo.":"Filter sparat.",

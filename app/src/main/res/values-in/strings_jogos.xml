@@ -34,7 +34,7 @@
     <string name="jogos_loja_tudo">Aplikasi yang disarankan sudah ada di TV ini.</string>
     <string name="jogos_loja_explica">Membuka halaman aplikasi di Play Store. Jika Play Store bilang aplikasi tidak berjalan di TV ini, itu batasan aplikasinya.</string>
     <string name="jogos_sem_loja">Play Store tidak terbuka.</string>
-    <string name="jogos_pc_sem_mac">Untuk membangunkan PC, simpan alamat MAC-nya di panel web: Ekstra, Bangunkan komputer. PC juga perlu Wake-on-LAN aktif dan, biasanya, kabel jaringan.</string>
+    <string name="jogos_pc_sem_mac">Untuk membangunkan PC, simpan alamat MAC-nya di panel web: Setelan › Rumah dan otomatisasi, kartu Bangunkan komputer. PC juga perlu Wake-on-LAN aktif dan, biasanya, kabel jaringan.</string>
     <string name="jogos_pc_sem_app">Untuk main di PC, pasang Moonlight atau Steam Link di TV.</string>
     <string name="jogos_pc_qual_app">Aplikasi mana yang memutar dari PC?</string>
     <string name="jogos_pc_acordando">Membangunkan PC… %1$d dtk</string>

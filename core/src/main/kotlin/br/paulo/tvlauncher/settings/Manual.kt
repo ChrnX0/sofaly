@@ -38,9 +38,10 @@ object Manual {
     /**
      * Assuntos com texto próprio na versão da Play (03/12/2026): lá não há atualização pelo próprio launcher nem
      * instalação de APK (PlayPolicy.INSTALL_APK); a ajuda não pode prometer isso. "filmes": sem a conta de IPTV nem a
-     * tela de Filmes (PlayPolicy.LIVE_TV_LISTS). O texto mora em "aj_<id>_texto_play".
+     * tela de Filmes (PlayPolicy.LIVE_TV_LISTS). "servicos" e "familia": sem canais nem listas de catálogo. "claude": sem as
+     * ferramentas de tela e shell (PlayPolicy.PLAY_REMOVED_MCP_TOOLS). O texto mora em "aj_<id>_texto_play".
      */
-    val PLAY_TEXT = setOf("sistema", "celular", "filmes")
+    val PLAY_TEXT = setOf("sistema", "celular", "filmes", "servicos", "familia", "claude")
 
     /** O recurso a mostrar: na Play ([play]), a variante "_play" quando o assunto tem uma; senão, o de sempre. */
     fun recurso(id: String, parte: Parte, play: Boolean): String =

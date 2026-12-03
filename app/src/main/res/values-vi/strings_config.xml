@@ -253,4 +253,6 @@
     <string name="cl_sono_branco">Tiếng ồn trắng</string>
     <string name="cl_sono_rosa">Tiếng ồn hồng</string>
     <string name="cl_sono_marrom">Tiếng ồn nâu</string>
+    <string name="fb_confirmar_apps">Nhấn OK lần nữa để hiện lại %1$d ứng dụng. Sofaly vẫn là màn hình chính.</string>
+    <string name="fb_confirmar_dns">Nhấn OK lần nữa để đặt lại DNS. Sofaly vẫn là màn hình chính.</string>
 </resources>

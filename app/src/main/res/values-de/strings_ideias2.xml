@@ -25,7 +25,7 @@
     <string name="dormir_voltar_padrao">Diesen Tag auf Standard zurücksetzen</string>
     <string name="extras_VER_TELA">Claude den Bildschirm sehen lassen (MCP ver_tela; der Fernseher zeigt einen Hinweis)</string>
     <string name="casa_titulo">Zuhause</string>
-    <string name="casa_sem_config">Richte Home Assistant im Handy-Panel ein: Tab Extras, Karte Zuhause.</string>
+    <string name="casa_sem_config">Richte Home Assistant im Handy-Panel ein: Einstellungen › Zuhause und Automationen, Karte Zuhause (Home Assistant).</string>
     <string name="casa_carregando">Geräte werden geladen …</string>
     <string name="casa_vazio">Keine Lampen, Steckdosen oder Szenen in Home Assistant.</string>
     <string name="casa_google_home">Google Home</string>

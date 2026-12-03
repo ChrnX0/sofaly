@@ -25,7 +25,7 @@
     <string name="dormir_voltar_padrao">Bu günü varsayılana döndür</string>
     <string name="extras_VER_TELA">Claude ekranı görebilsin (MCP ver_tela; TV bir uyarı gösterir)</string>
     <string name="casa_titulo">Ev</string>
-    <string name="casa_sem_config">Home Assistant’ı telefon panelinde ayarlayın: Ekstralar sekmesi, Ev kartı.</string>
+    <string name="casa_sem_config">Home Assistant’ı telefon panelinde ayarlayın: Ayarlar › Ev ve otomasyonlar, Ev (Home Assistant) kartı.</string>
     <string name="casa_carregando">Cihazlar yükleniyor…</string>
     <string name="casa_vazio">Home Assistant’ta ışık, priz veya sahne yok.</string>
     <string name="casa_google_home">Google Home</string>

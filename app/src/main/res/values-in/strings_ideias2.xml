@@ -25,7 +25,7 @@
     <string name="dormir_voltar_padrao">Kembalikan hari ini ke bawaan</string>
     <string name="extras_VER_TELA">Izinkan Claude melihat layar (MCP ver_tela; TV menampilkan pemberitahuan)</string>
     <string name="casa_titulo">Rumah</string>
-    <string name="casa_sem_config">Atur Home Assistant di panel ponsel: tab Ekstra, kartu Rumah.</string>
+    <string name="casa_sem_config">Atur Home Assistant di panel ponsel: Setelan › Rumah dan otomatisasi, kartu Rumah (Home Assistant).</string>
     <string name="casa_carregando">Memuat perangkat…</string>
     <string name="casa_vazio">Tidak ada lampu, colokan, atau adegan di Home Assistant.</string>
     <string name="casa_google_home">Google Home</string>

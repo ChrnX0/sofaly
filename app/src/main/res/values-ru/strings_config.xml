@@ -253,4 +253,6 @@
     <string name="cl_sono_branco">Белый шум</string>
     <string name="cl_sono_rosa">Розовый шум</string>
     <string name="cl_sono_marrom">Коричневый шум</string>
+    <string name="fb_confirmar_apps">Нажмите OK ещё раз, чтобы снова показать приложения (%1$d). Sofaly останется главным экраном.</string>
+    <string name="fb_confirmar_dns">Нажмите OK ещё раз, чтобы вернуть DNS. Sofaly останется главным экраном.</string>
 </resources>

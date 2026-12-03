@@ -1,5 +1,11 @@
 // Painel em ro (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"Alarmă",
+"Casa":"Acasă",
+"Clima":"Vreme",
+"Painel rápido":"Panou rapid",
+"Ajuda":"Ajutor",
+"Navegador":"Browser",
 "Backup noturno ligado.":"Backup de noapte pornit.",
 "Backup noturno desligado.":"Backup de noapte oprit.",
 "Filtro salvo.":"Filtru salvat.",

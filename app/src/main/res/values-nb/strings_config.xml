@@ -253,4 +253,6 @@
     <string name="cl_sono_branco">Hvit støy</string>
     <string name="cl_sono_rosa">Rosa støy</string>
     <string name="cl_sono_marrom">Brun støy</string>
+    <string name="fb_confirmar_apps">Trykk OK igjen for å vise %1$d apper igjen. Sofaly forblir startskjermen.</string>
+    <string name="fb_confirmar_dns">Trykk OK igjen for å sette DNS tilbake. Sofaly forblir startskjermen.</string>
 </resources>

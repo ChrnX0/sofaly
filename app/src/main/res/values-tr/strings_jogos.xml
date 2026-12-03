@@ -34,7 +34,7 @@
     <string name="jogos_loja_tudo">Önerilen uygulamalar zaten bu TV’de.</string>
     <string name="jogos_loja_explica">Uygulamanın Play Store sayfasını açar. Play Store bu TV’de çalışmadığını söylerse bu, uygulamanın sınırıdır.</string>
     <string name="jogos_sem_loja">Play Store açılmadı.</string>
-    <string name="jogos_pc_sem_mac">PC’yi uyandırmak için MAC adresini web panelinde kaydedin: Ekstralar, Bilgisayarı uyandır. PC’de Wake-on-LAN’ın da açık olması ve genellikle bir ağ kablosu gerekir.</string>
+    <string name="jogos_pc_sem_mac">PC’yi uyandırmak için MAC adresini web panelinde kaydedin: Ayarlar › Ev ve otomasyonlar, Bilgisayarı uyandır kartı. PC’de Wake-on-LAN’ın da açık olması ve genellikle bir ağ kablosu gerekir.</string>
     <string name="jogos_pc_sem_app">PC’de oynamak için TV’ye Moonlight veya Steam Link yükleyin.</string>
     <string name="jogos_pc_qual_app">PC’de hangi uygulama oynatsın?</string>
     <string name="jogos_pc_acordando">PC uyandırılıyor… %1$d sn</string>

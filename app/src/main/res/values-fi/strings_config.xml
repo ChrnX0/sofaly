@@ -253,4 +253,6 @@
     <string name="cl_sono_branco">Valkoinen kohina</string>
     <string name="cl_sono_rosa">Vaaleanpunainen kohina</string>
     <string name="cl_sono_marrom">Ruskea kohina</string>
+    <string name="fb_confirmar_apps">Paina OK uudelleen näyttääksesi %1$d sovellusta taas. Sofaly pysyy aloitusnäyttönä.</string>
+    <string name="fb_confirmar_dns">Paina OK uudelleen palauttaaksesi DNS:n. Sofaly pysyy aloitusnäyttönä.</string>
 </resources>

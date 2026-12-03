@@ -1,5 +1,11 @@
 // Painel em el (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Despertador":"Ξυπνητήρι",
+"Casa":"Σπίτι",
+"Clima":"Καιρός",
+"Painel rápido":"Γρήγορος πίνακας",
+"Ajuda":"Βοήθεια",
+"Navegador":"Πρόγραμμα περιήγησης",
 "Backup noturno ligado.":"Νυχτερινό αντίγραφο ενεργό.",
 "Backup noturno desligado.":"Νυχτερινό αντίγραφο ανενεργό.",
 "Filtro salvo.":"Το φίλτρο αποθηκεύτηκε.",
