@@ -118,6 +118,15 @@ object Podcasts {
     fun ehOuvido(ms: Long, durMs: Long): Boolean = durMs > 0 && ms >= (durMs * FRACAO_OUVIDO).toLong()
 
     /**
+     * O episódio acabou (o player chegou ao fim, ou ao trecho do fim que o dono mandou pular): é fim de verdade? Só com a
+     * duração que o PLAYER sabe ([durDoPlayer]), antes de [FRACAO_OUVIDO] é conexão que caiu sem erro, não fim. Chegar ao
+     * "pular o fim" ([pulouFim]) é fim mesmo antes disso: num episódio curto o trecho pulado passa dos 5% (8 min com fim
+     * de 30 s), e ele acabava como "falhou", nunca marcava ouvido e voltava a falhar a cada retomada.
+     */
+    fun fimDeVerdade(posMs: Long, durMs: Long, durDoPlayer: Boolean, pulouFim: Boolean): Boolean =
+        pulouFim || !durDoPlayer || durMs <= 0 || ehOuvido(posMs, durMs)
+
+    /**
      * Grava a posição [p] em [m]. Passou de 95% = ouvido. Já ouvido continua ouvido quando a posição é 0 (abriu e saiu
      * no começo); ouvir de novo (posição > 0) tira a marca, e o episódio volta para "Continuar". Posição tirada ANTES
      * da que já está guardada ([Posicao.em] menor) é ignorada: gravações em paralelo não voltam o relógio do episódio.
