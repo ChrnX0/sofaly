@@ -91,8 +91,10 @@ if [ "$modo" = --ci ]; then
 fi
 
 # --local
-git fetch -q origin main "refs/pull/$pr/head" || { echo "merge-gate: fetch falhou"; exit 2; }
+# Dois fetch separados: com dois refs no mesmo fetch, FETCH_HEAD aponta para o primeiro (a main), não para o PR.
+git fetch -q origin main || { echo "merge-gate: fetch da main falhou"; exit 2; }
 main=$(git rev-parse origin/main)
+git fetch -q origin "refs/pull/$pr/head" || { echo "merge-gate: fetch do PR falhou"; exit 2; }
 head=$(git rev-parse FETCH_HEAD)
 
 # A base que o CI do PR testou: o passo de checkout do job "build" escreve "Merge <head> into <base>".
