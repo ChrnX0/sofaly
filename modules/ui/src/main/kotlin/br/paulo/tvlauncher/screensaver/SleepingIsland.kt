@@ -76,10 +76,13 @@ object SleepingIsland {
      * igual ao título (rádio sem música) ou vazio: só o título. Pura (SleepingIslandTest).
      */
     fun tituloTocando(titulo: String, subtitulo: String): String? {
-        val t = titulo.trim().ifEmpty { return null }
-        val s = subtitulo.trim()
+        val t = semSeparadorSolto(titulo).ifEmpty { return null }
+        val s = semSeparadorSolto(subtitulo)
         return if (s.isEmpty() || s.equals(t, ignoreCase = true)) t else "$t · $s"
     }
+
+    /** Tira hífen, ponto, barra ou travessão pendurado nas pontas: rádio manda "Música - Artista -" (Sala, 03/12/2026). */
+    fun semSeparadorSolto(t: String): String = t.trim().trim('-', '–', '—', '·', '|', '/', ',', ' ').trim()
 
     /** "Aniversário · Ana faz anos hoje  +1" (como a pílula da HOME: o primeiro e quantos mais). Pura (SleepingIslandTest). */
     fun aniversario(rotulo: String, textos: List<String>): String? {
