@@ -281,14 +281,14 @@
   },
   "features": {
     "cross": [
-      "Rândurile",
-      "Continuă, Vizionare, Ascultare, Joc și Aplicații, fiecare pe rândul lui, unul sub altul. Totul la vedere, cu text mare.",
+      "O bară de aplicații",
+      "Aplicațiile dvs. într-o singură bară, cu categoria chiar deasupra (Instrumente, Vizionare, Ascultare, Joc și Aplicații). ◀ ▶ aleg aplicația, ▲ ▼ schimbă categoria. Restul ecranului rămâne liber pentru fundalul dvs., cu litere mari.",
       "Este ecranul principal: apare când apeși HOME."
     ],
     "continue": [
       "Continuă",
       "Un singur loc ca să revii la ce făceai: episodul, postul, podcastul sau ultima aplicație.",
-      "Un rând de pe ecranul principal."
+      "Dezactivat implicit: activați-l în Instrumente › Reglaj fin."
     ],
     "topbar": [
       "Bara de sus",

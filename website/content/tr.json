@@ -281,14 +281,14 @@
   },
   "features": {
     "cross": [
-      "Sıralar",
-      "Devam et, İzle, Dinle, Oyna ve Uygulamalar, her biri kendi sırasında, alt alta. Her şey gözünün önünde, büyük yazıyla.",
+      "Tek bir uygulama çubuğu",
+      "Uygulamalarınız tek bir çubukta, kategori hemen üstünde (Araçlar, İzle, Dinle, Oyna ve Uygulamalar). ◀ ▶ uygulamayı seçer, ▲ ▼ kategoriyi değiştirir. Ekranın geri kalanı arka planınız için boş kalır, büyük yazıyla.",
       "Ana ekranın kendisi: HOME tuşuna basınca açılır."
     ],
     "continue": [
       "Devam et",
       "Yaptığınız şeye dönmek için tek yer: bölüm, istasyon, podcast veya son uygulama.",
-      "Ana ekrandaki sıralardan biri."
+      "Varsayılan olarak kapalı: Araçlar › İnce ayar bölümünden açın."
     ],
     "topbar": [
       "Üst çubuk",

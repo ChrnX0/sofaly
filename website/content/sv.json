@@ -281,14 +281,14 @@
   },
   "features": {
     "cross": [
-      "Raderna",
-      "Fortsätt, Titta, Lyssna, Spela och Appar, var och en i sin egen rad, den ena under den andra. Allt syns, med stor text.",
+      "Ett fält med appar",
+      "Dina appar i ett enda fält, med kategorin precis ovanför (Verktyg, Titta, Lyssna, Spela och Appar). ◀ ▶ väljer app, ▲ ▼ byter kategori. Resten av skärmen lämnas fri för din bakgrund, med stor text.",
       "Det är startskärmen: den visas när du trycker på HOME."
     ],
     "continue": [
       "Fortsätt",
       "Ett ställe för att komma tillbaka till det du höll på med: avsnittet, kanalen, podden eller den senaste appen.",
-      "En rad på startskärmen."
+      "Av som standard: slå på det under Verktyg › Finjustering."
     ],
     "topbar": [
       "Övre listen",

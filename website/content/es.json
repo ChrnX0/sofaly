@@ -281,14 +281,14 @@
   },
   "features": {
     "cross": [
-      "Las filas",
-      "Continuar, Ver, Escuchar, Jugar y Aplicaciones, cada uno en su fila, una debajo de otra. Todo a la vista y con letra grande.",
+      "Una barra de apps",
+      "Tus apps en una sola barra, con la categoría justo encima (Herramientas, Ver, Escuchar, Jugar y Aplicaciones). ◀ ▶ eligen la app, ▲ ▼ cambian de categoría. El resto de la pantalla queda libre para tu fondo, con letra grande.",
       "Es la pantalla de inicio: aparece al pulsar HOME."
     ],
     "continue": [
       "Continuar",
       "Un solo lugar para volver a lo que hacías: el episodio, la emisora, el pódcast o la última app.",
-      "Una fila de la pantalla de inicio."
+      "Viene desactivado: actívalo en Herramientas › Ajuste fino."
     ],
     "topbar": [
       "Barra superior",

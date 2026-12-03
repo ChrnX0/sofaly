@@ -281,14 +281,14 @@
   },
   "features": {
     "cross": [
-      "Rzędy",
-      "Kontynuuj, Oglądaj, Słuchaj, Graj i Aplikacje, każde w swoim rzędzie, jeden pod drugim. Wszystko na widoku, dużymi literami.",
+      "Jeden pasek aplikacji",
+      "Twoje aplikacje w jednym pasku, z kategorią tuż nad nim (Narzędzia, Oglądaj, Słuchaj, Graj i Aplikacje). ◀ ▶ wybierają aplikację, ▲ ▼ zmieniają kategorię. Reszta ekranu zostaje wolna dla Twojego tła, z dużą czcionką.",
       "To ekran główny: pojawia się po naciśnięciu HOME."
     ],
     "continue": [
       "Kontynuuj",
       "Jedno miejsce, by wrócić do tego, co robiłeś: odcinka, stacji, podcastu lub ostatniej aplikacji.",
-      "Jeden z rzędów ekranu głównego."
+      "Domyślnie wyłączone: włącz w Narzędzia › Dostrajanie."
     ],
     "topbar": [
       "Górny pasek",

@@ -281,14 +281,14 @@
   },
   "features": {
     "cross": [
-      "Les rangées",
-      "Reprendre, Regarder, Écouter, Jouer et Applications, chacun dans sa rangée, l'une sous l'autre. Tout est visible, en gros caractères.",
+      "Une barre d’applis",
+      "Vos applis dans une seule barre, avec la catégorie juste au-dessus (Outils, Regarder, Écouter, Jouer et Applications). ◀ ▶ choisissent l’appli, ▲ ▼ changent de catégorie. Le reste de l’écran est libre pour votre fond, en grandes lettres.",
       "C'est l'écran d'accueil : il apparaît quand vous appuyez sur HOME."
     ],
     "continue": [
       "Reprendre",
       "Un seul endroit pour revenir à ce que vous faisiez : l'épisode, la radio, le podcast ou la dernière appli.",
-      "Une rangée de l'écran d'accueil."
+      "Désactivé par défaut : activez-le dans Outils › Réglage fin."
     ],
     "topbar": [
       "Barre du haut",
