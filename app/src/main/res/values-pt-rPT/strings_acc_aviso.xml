@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
+<resources>
+    <string name="acc_aviso_titulo">Usar o serviço de Acessibilidade do Android?</string>
+    <string name="acc_aviso_texto">A Sofaly pede ao serviço de Acessibilidade duas coisas: ver as teclas do seu comando, para o HOME e as teclas de manter premido abrirem a Sofaly em vez do launcher da Google, e perceber que aplicação ou ecrã abriu (só o nome). Se pedir pelo painel web da casa, também pode tirar uma fotografia do ecrã da TV para mostrar no seu telemóvel. Não lê o texto de outras aplicações e não guarda nem envia as teclas que prime. Pode desligar quando quiser nas definições de Acessibilidade.</string>
+    <string name="acc_aviso_sim">Concordo</string>
+    <string name="acc_aviso_nao">Agora não</string>
+</resources>

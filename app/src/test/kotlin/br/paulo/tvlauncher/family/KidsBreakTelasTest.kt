@@ -20,7 +20,7 @@ class KidsBreakTelasTest {
 
     /** HOME, ajustes, ajuda, pedidos e assistentes: não são diversão (o vídeo da família toca no nosso player, que conta). */
     private val ISENTAS = setOf(
-        "AboutActivity", "AgendaFamiliaActivity", "AjudaActivity", "AlarmeTocandoActivity", "AlarmesActivity",
+        "AboutActivity", "AcessibilidadeAvisoActivity", "AgendaFamiliaActivity", "AjudaActivity", "AlarmeTocandoActivity", "AlarmesActivity",
         "AppsEscolhaActivity", "AutomacoesActivity", "BackupNoturnoActivity", "BloqueioCanaisActivity",
         "BluetoothAudioActivity", "BoasVindasActivity", "BuscaActivity", "CalendarioActivity", "CalibracaoActivity",
         "CasaActivity", "CasasActivity", "CenasActivity", "ConectarClaudeActivity", "ConferirTvActivity",

@@ -132,7 +132,7 @@ class BoasVindasActivity : Activity() {
         if (faltam.isNotEmpty()) lista.addView(linha(getString(R.string.bv_perm),
             getString(R.string.bv_perm_det)) { requestPermissions(faltam, PEDIDO) })
         if (!TvAccessibility.on) lista.addView(linha(getString(R.string.bv_teclas),
-            getString(R.string.bv_teclas_det)) { abrir(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) })
+            getString(R.string.bv_teclas_det)) { abrir(TvScreens.intent(this, TvScreens.ACCESSIBILITY_DISCLOSURE)) })
         // Passo a passo do "modo completo" (13/11/2026): teclas (acessibilidade) → opções do desenvolvedor → parear o shell
         // → dono do aparelho. Cada linha só aparece quando a de antes está feita, para a pessoa seguir sem pensar.
         // Para quem cuida (UsoTv.CUIDA): o acesso de longe e a tela fácil para quem mora lá, logo depois do celular.

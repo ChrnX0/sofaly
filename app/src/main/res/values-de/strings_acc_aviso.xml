@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
+<resources>
+    <string name="acc_aviso_titulo">Den Bedienungshilfen-Dienst von Android verwenden?</string>
+    <string name="acc_aviso_texto">Sofaly bittet den Bedienungshilfen-Dienst um zwei Dinge: die Tastendrücke deiner Fernbedienung zu sehen, damit HOME und lange gedrückte Tasten Sofaly statt des Google-Launchers öffnen, und zu bemerken, welche App oder welcher Bildschirm sich öffnet (nur den Namen). Wenn du es im Heim-Webpanel verlangst, kann er auch ein Foto des Fernsehbilds aufnehmen und auf deinem Handy zeigen. Er liest den Text anderer Apps nicht und speichert oder sendet deine Tastendrücke nicht. Du kannst ihn jederzeit in den Bedienungshilfen ausschalten.</string>
+    <string name="acc_aviso_sim">Ich stimme zu</string>
+    <string name="acc_aviso_nao">Jetzt nicht</string>
+</resources>

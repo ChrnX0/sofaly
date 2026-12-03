@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
+<resources>
+    <string name="acc_aviso_titulo">Bruke Androids tilgjengelighetstjeneste?</string>
+    <string name="acc_aviso_texto">Sofaly ber tilgjengelighetstjenesten om to ting: å se tastetrykkene på fjernkontrollen, slik at HOME og lange trykk åpner Sofaly i stedet for Googles launcher, og å merke hvilken app eller skjerm som åpnes (bare navnet). Hvis du ber om det fra hjemmets nettpanel, kan den også ta et bilde av TV-skjermen og vise det på telefonen din. Den leser ikke teksten i andre apper og lagrer eller sender ikke tastetrykkene dine. Du kan slå den av når som helst i tilgjengelighetsinnstillingene.</string>
+    <string name="acc_aviso_sim">Jeg godtar</string>
+    <string name="acc_aviso_nao">Ikke nå</string>
+</resources>
