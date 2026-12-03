@@ -823,7 +823,7 @@ traduzirPainelCom({T:{
 "Palavras separadas por vírgula (\"Flamengo, Fórmula 1\"). Todo programa do guia com uma delas no título vira lembrete: a TV avisa 2 min antes. No guia em grade da TV, OK num programa futuro marca ou desmarca à mão.":"쉼표로 구분한 단어(\"토트넘, F1\"). 제목에 이 중 하나가 있는 편성표 프로그램은 알림이 됩니다: TV가 2분 전에 알려 줍니다. TV의 편성표 그리드에서 앞으로의 프로그램에 OK를 누르면 직접 표시하거나 해제합니다.",
 "Para mostrar de novo um app que estava escondido, digite o PIN.":"숨긴 앱을 다시 표시하려면 PIN을 입력하세요.",
 "Para usar a foto da conta Google, abra na TV: Configurações › TV e filmes › Buscar foto da conta.":"Google 계정 사진을 사용하려면 TV에서 여세요: 설정 › TV 및 영화 › 계정 사진 가져오기.",
-"Parar":"일시정지",
+"Parar":"중지",
 "Passo a passo":"단계별 안내",
 "Pasta":"폴더",
 "Pasta atual":"현재 폴더",

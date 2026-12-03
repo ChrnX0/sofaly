@@ -823,7 +823,7 @@ traduzirPainelCom({T:{
 "Palavras separadas por vírgula (\"Flamengo, Fórmula 1\"). Todo programa do guia com uma delas no título vira lembrete: a TV avisa 2 min antes. No guia em grade da TV, OK num programa futuro marca ou desmarca à mão.":"Wörter durch Kommas getrennt („Bayern München, Formel 1“). Jede Sendung im Programmführer mit einem davon im Titel wird zur Erinnerung: Der Fernseher meldet sich 2 Min. vorher. Im Raster des Programmführers markiert oder entfernt OK auf einer künftigen Sendung sie von Hand.",
 "Para mostrar de novo um app que estava escondido, digite o PIN.":"Um eine ausgeblendete App wieder anzuzeigen, gib die PIN ein.",
 "Para usar a foto da conta Google, abra na TV: Configurações › TV e filmes › Buscar foto da conta.":"Um das Foto des Google-Kontos zu nutzen, öffne am Fernseher: Einstellungen › TV und Filme › Kontofoto holen.",
-"Parar":"Pause",
+"Parar":"Beenden",
 "Passo a passo":"Schritt für Schritt",
 "Pasta":"Ordner",
 "Pasta atual":"Aktueller Ordner",
