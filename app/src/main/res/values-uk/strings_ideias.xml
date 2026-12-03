@@ -8,8 +8,6 @@
     <string name="trava_home_errado">Неправильний PIN</string>
     <string name="extras_cfg_det">Години нічного фільтра й часу сну, тестер клавіш, калібрування та інші інструменти</string>
     <string name="extras_titulo">Extras</string>
-    <string name="extras_ligado">увімк.</string>
-    <string name="extras_desligado">вимк.</string>
     <string name="extras_JANELA_OTA">Оновлення системи лише вночі (3–5)</string>
     <string name="extras_TRAVAR_CRITICOS">Блокувати \"Примусово зупинити\" й \"Очистити дані\" для лаунчера й VPN</string>
     <string name="extras_PIN_HOME">Запитувати PIN для зміни HOME</string>

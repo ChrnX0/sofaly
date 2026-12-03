@@ -8,8 +8,6 @@
     <string name="trava_home_errado">PIN greșit</string>
     <string name="extras_cfg_det">Orele filtrului de noapte și ale orei de culcare, tester de taste, calibrare și alte instrumente</string>
     <string name="extras_titulo">Extra</string>
-    <string name="extras_ligado">activat</string>
-    <string name="extras_desligado">dezactivat</string>
     <string name="extras_JANELA_OTA">Actualizări de sistem doar noaptea (3–5)</string>
     <string name="extras_TRAVAR_CRITICOS">Blochează \"Oprire forțată\" și \"Șterge datele\" pentru launcher și VPN</string>
     <string name="extras_PIN_HOME">Cere PIN-ul pentru a schimba HOME</string>

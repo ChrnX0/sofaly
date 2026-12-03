@@ -8,8 +8,6 @@
     <string name="trava_home_errado">Feil PIN-kode</string>
     <string name="extras_cfg_det">Tider for nattfilter og leggetid, tastetester, kalibrering og andre verktøy</string>
     <string name="extras_titulo">Extras</string>
-    <string name="extras_ligado">på</string>
-    <string name="extras_desligado">av</string>
     <string name="extras_JANELA_OTA">Systemoppdateringer bare om natten (3 til 5)</string>
     <string name="extras_TRAVAR_CRITICOS">Blokker \"Tving avslutning\" og \"Tøm data\" for launcheren og VPN-en</string>
     <string name="extras_PIN_HOME">Be om PIN-koden for å endre HOME</string>

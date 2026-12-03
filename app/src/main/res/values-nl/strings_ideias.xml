@@ -8,8 +8,6 @@
     <string name="trava_home_errado">Verkeerde pincode</string>
     <string name="extras_cfg_det">Uren van nachtfilter en bedtijd, toetsentester, kalibratie en ander gereedschap</string>
     <string name="extras_titulo">Extra\'s</string>
-    <string name="extras_ligado">aan</string>
-    <string name="extras_desligado">uit</string>
     <string name="extras_JANELA_OTA">Systeemupdates alleen \'s nachts (3 tot 5 uur)</string>
     <string name="extras_TRAVAR_CRITICOS">\"Gedwongen stoppen\" en \"Gegevens wissen\" blokkeren voor de launcher en de VPN</string>
     <string name="extras_PIN_HOME">Om de pincode vragen om de HOME te wijzigen</string>

@@ -9,8 +9,6 @@
     <string name="trava_home_errado">Błędny PIN</string>
     <string name="extras_cfg_det">Godziny filtra nocnego i pory snu, tester przycisków, kalibracja i inne narzędzia</string>
     <string name="extras_titulo">Dodatki</string>
-    <string name="extras_ligado">wł.</string>
-    <string name="extras_desligado">wył.</string>
     <string name="extras_JANELA_OTA">Aktualizacje systemu tylko w nocy (3–5)</string>
     <string name="extras_TRAVAR_CRITICOS">Blokuj „Wymuś zatrzymanie” i „Wyczyść dane” dla launchera i VPN</string>
     <string name="extras_PIN_HOME">Wymagaj PIN-u do zmiany HOME</string>

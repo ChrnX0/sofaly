@@ -6,8 +6,6 @@
     <string name="ft_abrir_det">Skrift, klokke, uthevingsfarge og hjørner, direkte</string>
     <string name="cs_destaque">Uthevingsfarge</string>
     <string name="cs_cantos">Hjørner</string>
-    <string name="cs_brilho">Fokusglød</string>
-    <string name="cs_tamanho">Korsets størrelse</string>
     <string name="cs_ceu">Himmel</string>
     <string name="cs_lilas">Syrin</string>
     <string name="cs_retos">Firkantet</string>
@@ -15,8 +13,6 @@
     <string name="cs_sem">Av</string>
     <string name="cs_suave">Myk</string>
     <string name="cs_forte">Sterk</string>
-    <string name="cs_menor">Mindre</string>
-    <string name="cs_maior">Større</string>
     <string name="bg_tintura">Farge over bakgrunnen</string>
     <string name="bg_cor">Bakgrunnsfarge</string>
     <string name="bg_desfoque">Bakgrunnsuskarphet</string>

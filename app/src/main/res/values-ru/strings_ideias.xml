@@ -9,8 +9,6 @@
     <string name="trava_home_errado">Неверный PIN</string>
     <string name="extras_cfg_det">Часы ночного фильтра и времени сна, проверка кнопок, калибровка и другие инструменты</string>
     <string name="extras_titulo">Дополнительно</string>
-    <string name="extras_ligado">вкл</string>
-    <string name="extras_desligado">выкл</string>
     <string name="extras_JANELA_OTA">Системные обновления только ночью (с 3 до 5)</string>
     <string name="extras_TRAVAR_CRITICOS">Блокировать «Остановить» и «Очистить данные» для лаунчера и VPN</string>
     <string name="extras_PIN_HOME">Запрашивать PIN для смены HOME</string>

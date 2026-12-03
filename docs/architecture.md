@@ -306,7 +306,9 @@ ficou sem chamador. O que sobrou:
 - Ligadas em 03/12/2026: `AddonsProtocolo.lerLegendas` (o player pede legenda aos add-ons, `AddonsTv.legendaPara`) e
   `SofyContentCheck.botaoMudo` (conferência noturna na Previsão, Agenda e Ajuda), #1206. `VideoSniffer.fromHtml` saiu
   (#1193): o navegador já lê os `<video>` pelo DOM.
-- `VisualCodigo.proximoPronto`: passa ao próximo tema pronto, sem botão que chame.
+- `VisualCodigo.proximoPronto`/`prontoAtual` saíram (03/12/2026): o `HomeLooks` já troca o visual pronto na TV; os
+  `PRONTOS` ficam para a galeria do site (`site/visual.html`). Saíram também 6 textos sem uso nas 28 línguas (tamanho e
+  brilho da cruz, "ligado"/"desligado" dos Extras).
 
 **Estrutura:** a raiz de `:ui` tinha 142 arquivos, 41 fora do manifesto; 29 foram para o pacote da área em 03/12/2026
 (player, family, network, alarm, backup, observer, panel, privilege, listen, settings, home). Ficam na raiz o kit de
