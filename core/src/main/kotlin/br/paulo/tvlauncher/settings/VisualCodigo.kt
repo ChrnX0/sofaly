@@ -98,8 +98,8 @@ object VisualCodigo {
     }
 
     /**
-     * Visuais prontos (revisão dos degraus, 1b, 17/11/2026): a mesma lista na TV (Configurações › Aparência › Visuais
-     * prontos) e na galeria do site (site/visual.html, que repete estes códigos; VisualCodigoTest confere que batem).
+     * Visuais prontos (revisão dos degraus, 1b, 17/11/2026): a galeria do site (site/visual.html, que repete estes códigos;
+     * VisualCodigoTest confere que batem). Na TV, desde a barra única, quem faz isso é o HomeLooks (Configurações).
      * Não mexem em pacote de ícones (é escolha da pessoa) e não usam "Meu fundo" (pede arquivo).
      */
     data class Pronto(val id: String, val visual: Visual)
@@ -111,14 +111,4 @@ object VisualCodigo {
         Pronto("galeria_grande", Visual(tema = "GALERIA", texto = 110, corDoFundo = false)),
         Pronto("cores", Visual(tema = "ESCURO", texto = 100, corDoFundo = true)),
     )
-
-    /** Qual pronto bate com o visual atual (só os campos que o pronto define), ou null se a pessoa ajustou à mão. */
-    fun prontoAtual(atual: Visual): Pronto? = PRONTOS.firstOrNull { p ->
-        val v = p.visual
-        v.tema == atual.tema && v.texto == atual.texto && v.corDoFundo == atual.corDoFundo
-    }
-
-    /** O próximo da lista (OK na linha da TV); de um visual feito à mão, começa pelo primeiro. */
-    fun proximoPronto(atual: Visual): Pronto =
-        prontoAtual(atual)?.let { PRONTOS[(PRONTOS.indexOf(it) + 1) % PRONTOS.size] } ?: PRONTOS.first()
 }
