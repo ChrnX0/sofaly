@@ -3,8 +3,8 @@
 > Base: `site/privacy.html` (One TV Launcher, 14/11/2026), ajustada ao app da Play. Publicar no site (inglês e português)
 > ANTES de enviar à Play e colar o link no Console. Partes marcadas ⚠ dependem de decisão.
 
-**Em resumo.** A Sofaly não pede conta, não mostra anúncios e não rastreia o que você assiste. Não há análise de uso nem
-telemetria nossa, e não vendemos dados. A biblioteca de tradução de legendas do Google (ML Kit), que roda no aparelho, manda à Google diagnóstico padrão: modelo do aparelho, versão do Android e do app, um identificador por instalação e códigos de evento e erro. Nós não recebemos isso. Temos um servidor pequeno (api.sofaly.tv) que só repassa alguns pedidos (abaixo). O que o app guarda fica na sua TV ou em contas suas que você escolher conectar.
+**Em resumo.** A Sofaly não pede conta, não mostra anúncios e não rastreia o que você assiste. Não há análise de uso, e não vendemos dados. A única
+telemetria nossa é opcional e fica desligada até você dizer "Sim" na TV: "Ajudar outras casas" manda uma vez por dia ao api.sofaly.tv o modelo da TV, a versão do app, o que quebrou e o que consertou (em categorias), memória e rede em faixas e o nome e a versão dos apps que travaram, com um código da casa que troca todo dia; nunca o seu nome, a sua rede, o que você assiste, a lista dos seus apps ou o que você digita. Dá para desligar em Configurações, O que a Sofy sabe. A biblioteca de tradução de legendas do Google (ML Kit), que roda no aparelho, manda à Google diagnóstico padrão: modelo do aparelho, versão do Android e do app, um identificador por instalação e códigos de evento e erro. Nós não recebemos isso. Temos um servidor pequeno (api.sofaly.tv) que só repassa alguns pedidos (abaixo). O que o app guarda fica na sua TV ou em contas suas que você escolher conectar.
 
 **O nosso servidor (api.sofaly.tv).** Serve para usar fornecedores cuja chave não pode ficar dentro do app. Recebe o
 pedido e o IP da TV, sem conta nem nome, e não guarda quem pediu: busca de podcasts (o termo buscado, repassado ao Podcast
