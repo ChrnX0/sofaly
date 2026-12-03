@@ -135,6 +135,12 @@ class RadioActivity : Activity() {
             background = Estilo.fundoEntrada(this@RadioActivity)
             addView(cruz, FrameLayout.LayoutParams(-1, -1))
             addView(veu, FrameLayout.LayoutParams(-1, -1))
+            // A Ilha no Ouvir (03/12/2026): no véu escuro do rádio, a hora e os avisos da casa (campainha, jogo...) no
+            // alto, apagados como o resto do véu; a rádio que toca não se repete ali (PlayerIsland.filaDoPlayer).
+            addView(br.paulo.tvlauncher.player.PlayerIsland(this@RadioActivity).also { it.brilho = 0.55f; it.seguir(veu) }.view,
+                FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply {
+                    topMargin = Estilo.dp(this@RadioActivity, Estilo.MARGEM_VERTICAL)
+                })
         })
         montar(focarInicio = true)
         cruz.requestFocus()

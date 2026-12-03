@@ -479,7 +479,40 @@ object Estilo {
                 }
             }
             focoLinha(this, *pares.toTypedArray())
+            nomePelosTextos(this)
         }
+    }
+
+    /**
+     * Linha que o leitor de tela e a automação (MCP elementos_na_tela, acessibilidade do próprio app) leem pelo nome
+     * (Revisão na Sala, 03/12/2026: na TV ao vivo e na lista de canais do player o nó da linha vinha sem texto). O nome
+     * junta os textos à vista de dentro dela, na hora em que o leitor pergunta (a linha reciclada ou o "Fora do ar" que
+     * chega depois já saem certos). Fica de fora quem tem um interruptor dentro: aí o padrão do Android lê o estado dele,
+     * e um nome fixo o esconderia.
+     */
+    fun nomePelosTextos(linha: View) {
+        linha.accessibilityDelegate = object : View.AccessibilityDelegate() {
+            override fun onInitializeAccessibilityNodeInfo(host: View, info: android.view.accessibility.AccessibilityNodeInfo) {
+                super.onInitializeAccessibilityNodeInfo(host, info)
+                if (!host.contentDescription.isNullOrEmpty() || !info.text.isNullOrEmpty()) return
+                val nome = textosAVista(host) ?: return
+                info.contentDescription = nome
+            }
+        }
+    }
+
+    /** Os textos à vista dentro de [v], separados por vírgula; null se há um interruptor dentro ou nenhum texto. Pura o bastante para teste. */
+    fun textosAVista(v: View): String? {
+        val partes = ArrayList<String>()
+        fun andar(x: View): Boolean {
+            if (x.visibility != View.VISIBLE) return true
+            if (x is android.widget.Checkable) return false
+            if (x is TextView) { x.text?.toString()?.replace("›", "")?.trim()?.takeIf { it.isNotEmpty() }?.let { partes += it }; return true }
+            if (x is ViewGroup) for (i in 0 until x.childCount) if (!andar(x.getChildAt(i))) return false
+            return true
+        }
+        if (!andar(v) || partes.isEmpty()) return null
+        return partes.joinToString(", ")
     }
 
     /**

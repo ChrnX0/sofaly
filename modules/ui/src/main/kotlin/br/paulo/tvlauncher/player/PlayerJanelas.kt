@@ -21,8 +21,11 @@ import br.paulo.tvlauncher.panel.PainelArmazem
 class PlayerJanelas(private val act: Activity) {
     private val tema = android.R.style.Theme_DeviceDefault_Dialog_Alert
     // Erros do PIN guardados em preferência (player-11, PinCounter): reabrir a janela ou o player não zera mais.
-    // Preferência basta: todas as telas que usam esta janela (player, Filmes, Séries) rodam no mesmo processo (":player").
-    private companion object { const val AREA_PIN = "player_pin" }
+    // O mesmo contador das Configurações, da trava da HOME e do PinNaTela (03/12/2026): com um contador só para o player
+    // ("player_pin"), a criança tinha o dobro de palpites no PIN dos pais, metade aqui e metade nas Configurações.
+    // Seguro entre processos: player, Filmes e Séries rodam no ":player" com CrossProcessPrefs.wrap, então ler e gravar
+    // "config_pin" daqui passa pelo dono no processo principal (sem cópia velha gravando por cima).
+    private companion object { const val AREA_PIN = br.paulo.tvlauncher.Prefs.CONFIG_PIN }
 
     /** Pede o termo de busca. `aoBuscar` recebe o texto já sem espaços nas pontas (vazio = desistiu). */
     fun buscar(ultimo: String, aoBuscar: (String) -> Unit) {

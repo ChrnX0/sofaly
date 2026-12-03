@@ -47,6 +47,9 @@ class PlayerIsland(private val ctx: Context, private val lerFontes: Boolean = tr
     private var passo = 0
     private var visivel = false
 
+    /** Até onde a pílula acende: 1 nos vídeos; menos no véu escuro do rádio, para o quarto continuar escuro. */
+    var brilho = 1f
+
     private val hora = TextClock(ctx).apply {
         val p = ClockStyle.pattern(ctx)
         format12Hour = p; format24Hour = p
@@ -93,7 +96,7 @@ class PlayerIsland(private val ctx: Context, private val lerFontes: Boolean = tr
         visivel = mostrar
         if (mostrar) {
             view.visibility = View.VISIBLE
-            view.alpha = 0f; view.animate().alpha(1f).setDuration(180).start()
+            view.alpha = 0f; view.animate().alpha(brilho).setDuration(180).start()
             ui.removeCallbacks(ler); if (lerFontes) ui.post(ler)
             ui.removeCallbacks(girar); ui.postDelayed(girar, BarraIlha.RODIZIO_MS)
         } else {
@@ -102,7 +105,7 @@ class PlayerIsland(private val ctx: Context, private val lerFontes: Boolean = tr
         }
     }
 
-    private val ler = Runnable {
+    private val ler: Runnable = Runnable {
         Fundo.rodar("player-ilha") {
             val l = runCatching { SleepingIsland.ler(ctx, comMidia = false) }.getOrNull() ?: return@rodar
             ui.post { if (visivel) fila(filaDoPlayer(l.estado)) }

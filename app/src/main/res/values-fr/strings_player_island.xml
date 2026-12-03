@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pi_ilha">Îlot dans les vidéos</string>
-    <string name="pi_ilha_det">Quand la barre de la vidéo s\'affiche, une pastille en haut montre l\'heure et ce qui se passe à la maison : sonnette, alarme, match, mot</string>
+    <string name="pi_ilha">Îlot dans les vidéos et la radio</string>
+    <string name="pi_ilha_det">Quand la barre de la vidéo ou l\'écran sombre de la radio s\'affiche, une pastille en haut montre l\'heure et ce qui se passe à la maison : sonnette, alarme, match, mot</string>
 </resources>
