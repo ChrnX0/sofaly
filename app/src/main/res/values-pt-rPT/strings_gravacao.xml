@@ -69,8 +69,8 @@
     <string name="grv_dica_assistir">assistir</string>
     <string name="grv_dica_segurar">segurar OK</string>
     <string name="grv_dica_apagar">apagar</string>
-    <string name="lb_me_avise">Me avise</string>
-    <string name="lb_trocar_sozinho">Troque sozinho na hora</string>
+    <string name="lb_me_avise">Avise-me</string>
+    <string name="lb_trocar_sozinho">Mudar sozinho quando começar</string>
     <string name="lb_troca_sobre">A trocar de canal</string>
     <string name="lb_troca_em">Começa agora no %1$s</string>
     <string name="lb_trocar_agora">Trocar agora (%1$d)</string>

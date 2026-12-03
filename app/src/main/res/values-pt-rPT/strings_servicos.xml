@@ -34,7 +34,7 @@
     <string name="sv_os_titulo">Conta do OpenSubtitles</string>
     <string name="sv_os_texto">Opcional: com conta grátis em opensubtitles.com o limite sobe de 5 para 20 legendas por dia.</string>
     <string name="sv_os_usuario">Utilizador</string>
-    <string name="sv_os_senha">Senha</string>
+    <string name="sv_os_senha">Palavra-passe</string>
     <string name="sv_gravar">Gravar</string>
     <string name="sv_cancelar">Cancelar</string>
     <string name="sv_limite_dia">Acabou o limite de legendas do dia. Renova em 24 h (com conta no OpenSubtitles são 20 por dia).</string>
@@ -52,9 +52,9 @@
     <string name="sv_f_chave_invalida">chave inválida (só letras e números)</string>
     <string name="sv_f_chave_recusada">o %1$s não aceitou esta chave</string>
     <string name="sv_f_respondeu">o %1$s respondeu com erro %2$d. Tente de novo daqui a pouco.</string>
-    <string name="sv_f_falta">introduza o utilizador e a senha</string>
-    <string name="sv_f_longo">utilizador ou senha longos demais</string>
-    <string name="sv_f_senha">utilizador ou senha errados</string>
+    <string name="sv_f_falta">introduza o utilizador e a palavra-passe</string>
+    <string name="sv_f_longo">utilizador ou palavra-passe longos demais</string>
+    <string name="sv_f_senha">utilizador ou palavra-passe errados</string>
     <string name="sv_f_gravar">não consegui gravar na TV. Tente de novo.</string>
     <!-- Ficha sem a conta Simkl: convite para conectar (a nota do Simkl só aparece com a conta; licença). -->
     <string name="sv_simkl_convite">Nota do Simkl</string>
