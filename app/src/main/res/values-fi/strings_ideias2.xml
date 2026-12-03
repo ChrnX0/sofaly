@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="dormir_titulo">Nukkumaanmenoaika</string>
+    <string name="dormir_titulo">Nukkumaan&#173;menoaika</string>
     <string name="dormir_texto">Tämä sovellus ei ole sallittu juuri nyt. Hyvää yötä!</string>
     <string name="dormir_pin">PIN nukkumaanmenoajan muuttamiseen</string>
     <string name="dormir_inicio">Alkaa</string>
