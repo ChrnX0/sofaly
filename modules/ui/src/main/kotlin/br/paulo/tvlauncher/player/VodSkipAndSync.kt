@@ -176,9 +176,13 @@ internal fun VodActivity.talvezLegendaAuto(t: Tracks) {
     if (!IdiomaPlayer.faltaLegenda(t, prefIdioma, idiomaTv, buscaLegenda().versao, prefAcesso.audiodescricao)) return
     autoTentada = true
     val k = chave; val u = url; val b = buscaLegenda()
-    if (b.nome.isBlank()) return
+    val addonTipo = intent.getStringExtra(VodActivity.EXTRA_ADDON_TIPO); val addonId = intent.getStringExtra(VodActivity.EXTRA_ADDON_ID)
+    if (b.nome.isBlank() && addonId == null) return
     val pos = player?.currentPosition ?: 0L
     Fundo.rodar("legenda-auto") {
+        // Proposta 3: vídeo de add-on pergunta antes aos add-ons de legenda (sem conta e sem limite do dia).
+        if (addonTipo != null && addonId != null && legendaDeAddon(k, addonTipo, addonId)) return@rodar
+        if (b.nome.isBlank()) return@rodar
         if (LegendaBaixar.contaEmUso(this) == null) return@rodar
         // Tradução pela metade da última vez: vai direto para a tradução (a busca já foi feita e não achou).
         if (!LegendaTraduzida.pelaMetade(this, k)) {
@@ -199,6 +203,20 @@ internal fun VodActivity.talvezLegendaAuto(t: Tracks) {
         }
         traduzirLegenda(k, u, b, pos)
     }
+}
+
+/** Proposta 3: legenda de um add-on no idioma da TV. true = achou e vai usar. Bloqueia: chamar fora da thread da tela. */
+internal fun VodActivity.legendaDeAddon(k: String, tipo: String, id: String): Boolean {
+    val (nome, texto) = runCatching { AddonsTv.legendaPara(this, tipo, id, idiomaTv) }.getOrNull() ?: return false
+    val f = LegendaBaixar.gravarDeAddon(this, k, texto)
+    tela.post {
+        if (isDestroyed || chave != k || legendaArquivo != null) return@post
+        legendaArquivo = f; legendaTraduzida = false; atrasoLegenda = 0; atrasoManual = false; acertosAuto = 0
+        LegendaTraduzida.esquecer(this, k)
+        avisoBreve(getString(R.string.legenda_auto_pronta_nome) + " · " + nome)
+        recarregarComLegenda()
+    }
+    return true
 }
 
 /**

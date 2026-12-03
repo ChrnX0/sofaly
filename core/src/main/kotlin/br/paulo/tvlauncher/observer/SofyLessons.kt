@@ -158,6 +158,11 @@ object SofyLessons {
          * quanto tempo e o que sobrou. Em sombra (a causa conhecida, o Atualizador, tem conserto próprio).
          */
         DISK_FALLING_FAST(null),
+        /**
+         * Proposta 5 (03/12/2026): na conferência das telas de madrugada, OK no item com foco e nada mudou (nem janela,
+         * nem foco, nem texto; [SofyContentCheck.botaoMudo]). Só em telas onde o OK apenas navega. Detalhe: a tela.
+         */
+        SCREEN_MUTE_BUTTON(null),
     }
 
     /** Queda (MB) dentro da janela e livre (MB) abaixo do qual a queda vira a lição DISK_FALLING_FAST. */

@@ -193,6 +193,33 @@ object AddonsTv {
         return AddonsProtocolo.Ficha(base, videos, "")
     }
 
+    /**
+     * Proposta 3 (03/12/2026): a legenda que um add-on de legendas (o OpenSubtitles do Stremio, por exemplo) tem para este
+     * vídeo no idioma da TV. Pergunta a cada add-on que atende `subtitles`, na ordem da lista, e baixa a primeira que for
+     * SRT de verdade (WebVTT fica de fora: o player carrega a legenda baixada como SRT). Devolve o nome do add-on e o
+     * texto. Não gasta o limite do OpenSubtitles nem precisa de conta. Bloqueia (rede).
+     */
+    fun legendaPara(ctx: Context, tipo: String, videoId: String, idioma: String): Pair<String, String>? {
+        for (a in instalados(ctx).filter { it.m.atende("subtitles", tipo, videoId) }) {
+            val lista = baixar(AddonsProtocolo.url(a.base, "subtitles", tipo, videoId))?.let(AddonsProtocolo::lerLegendas) ?: continue
+            for (l in AddonsProtocolo.legendasNoIdioma(lista, idioma).take(3)) {
+                val texto = baixarLegenda(l.url) ?: continue
+                if (texto.trimStart().startsWith("WEBVTT") || !LegendaExterna.pareceSrt(texto)) continue
+                return a.m.nome to texto
+            }
+        }
+        return null
+    }
+
+    private fun baixarLegenda(url: String): String? {
+        if (!url.startsWith("https://") && !url.startsWith("http://")) return null
+        return runCatching {
+            Http.call(Http.Request(url, connectMs = TEMPO_MS, readMs = TEMPO_MS, userAgent = LegendaExterna.AGENTE)) { r ->
+                if (r.code !in 200..299) null else r.bytes(LegendaExterna.MAX_SRT + 1, cut = true)?.let(LegendaExterna::decodificar)
+            }
+        }.getOrNull()
+    }
+
     /** Fontes HTTP de todos os addons que atendem esse vídeo, com o nome do addon. */
     fun fontes(ctx: Context, tipo: String, videoId: String): List<Pair<AddonsProtocolo.Instalado, AddonsProtocolo.Fonte>> =
         // Versão da Play enxuta (PlayPolicy.Power.ADDON_STREAMS): add-on não diz de onde tocar; catálogo e ficha ficam.
