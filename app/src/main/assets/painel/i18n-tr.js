@@ -2580,6 +2580,7 @@ traduzirPainelCom({T:{
 ["^acesso revogado: (.+)$","erişim iptal edildi: $1"],
 ["^acesso de fora de casa revogado: (.+)$","ev dışı erişim iptal edildi: $1"],
 ["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: baixe a cópia de antes em Backup$","geri yükleme TV'de başarısız oldu ($1) ve her şey eski haline dönmedi: önceki kopyayı Yedek bölümünden indirin"],
+["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: confira as configurações ou restaure de novo um backup completo$","geri yükleme TV'de başarısız oldu ($1) ve her şey eski haline dönmedi: ayarları kontrol edin veya tam yedeği yeniden geri yükleyin"],
 ["^\\(guardada: (.+)\\)$","(kayıtlı: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","Son 24 sa: $1 sorgu, $2 engellendi (%$3)."],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 engellendi)"],

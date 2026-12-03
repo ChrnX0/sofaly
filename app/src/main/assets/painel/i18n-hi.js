@@ -2580,6 +2580,7 @@ traduzirPainelCom({T:{
 ["^acesso revogado: (.+)$","पहुँच हटाई गई: $1"],
 ["^acesso de fora de casa revogado: (.+)$","घर से बाहर की पहुँच हटाई गई: $1"],
 ["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: baixe a cópia de antes em Backup$","टीवी पर रीस्टोर विफल रहा ($1) और सब कुछ पहले जैसा नहीं हुआ: बैकअप में पिछली कॉपी डाउनलोड करें"],
+["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: confira as configurações ou restaure de novo um backup completo$","टीवी पर रीस्टोर विफल रहा ($1) और सब कुछ पहले जैसा नहीं हुआ: सेटिंग्स जाँचें या पूरा बैकअप फिर से रीस्टोर करें"],
 ["^\\(guardada: (.+)\\)$","(सहेजी गई: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","पिछले 24 घंटे: $1 क्वेरी, $2 रोकी गईं ($3%)।"],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 रोकी गईं)"],

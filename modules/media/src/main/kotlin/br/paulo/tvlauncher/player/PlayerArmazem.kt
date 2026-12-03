@@ -55,6 +55,12 @@ object PlayerArmazem {
 
     fun fontes(ctx: Context): List<FonteTv> = if (!contasExistem()) emptyList() else fontesOuNull(ctx) ?: emptyList()
 
+    /**
+     * Para o backup completo: as contas, ou null se o arquivo existe e não deu para ler. [fontes] devolve lista vazia
+     * nesse caso, e o backup guardava "nenhuma conta"; restaurar a cópia depois apagava as contas da TV.
+     */
+    fun fontesParaBackup(ctx: Context): List<FonteTv>? = if (!contasExistem()) emptyList() else fontesOuNull(ctx)
+
     /** As contas; null se o arquivo existe mas não deu para ler (Keystore fora, arquivo estragado). */
     private fun fontesOuNull(ctx: Context): List<FonteTv>? {
         val f = arquivoContas(ctx)

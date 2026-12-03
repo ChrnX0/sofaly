@@ -2580,6 +2580,7 @@ traduzirPainelCom({T:{
 ["^acesso revogado: (.+)$","hozzáférés visszavonva: $1"],
 ["^acesso de fora de casa revogado: (.+)$","otthonon kívüli hozzáférés visszavonva: $1"],
 ["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: baixe a cópia de antes em Backup$","a visszaállítás nem sikerült a tévén ($1), és nem minden lett a régi: töltsd le a korábbi másolatot a Biztonsági mentésben"],
+["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: confira as configurações ou restaure de novo um backup completo$","a visszaállítás nem sikerült a tévén ($1), és nem minden lett a régi: ellenőrizd a beállításokat, vagy állíts vissza újra egy teljes biztonsági mentést"],
 ["^\\(guardada: (.+)\\)$","(mentve: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","Utolsó 24 óra: $1 lekérdezés, $2 tiltva ($3%)."],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 tiltva)"],

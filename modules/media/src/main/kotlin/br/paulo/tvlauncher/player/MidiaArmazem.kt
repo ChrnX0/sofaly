@@ -9,7 +9,7 @@ import java.util.UUID
 /**
  * Onde ficam as contas de mídia da rede (SMB e Jellyfin): files/player/midia.json, CIFRADO com a mesma chave do
  * Android Keystore das contas de TV (PlayerArmazem). Senha e token nunca vão para o log, o Intent ou o endereço do vídeo.
- * Fica fora do backup (como as contas de TV).
+ * Fica fora do backup completo; na troca de pacote vai em claro e é trancada de novo no app novo (BackupCompleto.migrationSecrets).
  */
 object MidiaArmazem {
     private const val TAG = "TvLauncher.Midia"
@@ -30,7 +30,37 @@ object MidiaArmazem {
         return MidiaContas.deJson(claro)
     }
 
+    /**
+     * Para GRAVAR: como [lerOuFalhar], mas um arquivo que a chave DESTE app nunca vai abrir (a tag GCM não confere: veio
+     * de outra instalação, como o midia.json copiado na troca de pacote antes de 03/12/2026) é posto de lado como
+     * midia.json.ilegivel e a lista recomeça vazia. Sem isto salvar e apagar falhavam para sempre e a pessoa não conseguia
+     * cadastrar nem tirar conta nenhuma. Outros erros (soluço do Keystore) continuam lançando: não apagam nada.
+     */
+    private fun lerParaGravar(ctx: Context): List<ContaMidia> = try { lerOuFalhar(ctx) } catch (e: Exception) {
+        if (!chaveDeOutraInstalacao(e)) throw e
+        val f = arquivo(ctx)
+        val deLado = File(f.parentFile, "midia.json.ilegivel")
+        deLado.delete()
+        if (!f.renameTo(deLado)) throw e
+        Log.w(TAG, "contas de mídia de outra instalação postas de lado (midia.json.ilegivel)")
+        emptyList()
+    }
+
+    /** A tag GCM não conferiu: o arquivo foi cifrado por outra chave (outra instalação) e nunca vai abrir aqui. Pura. */
+    fun chaveDeOutraInstalacao(e: Throwable): Boolean = e is javax.crypto.AEADBadTagException
+
     fun conta(ctx: Context, id: String): ContaMidia? = contas(ctx).firstOrNull { it.id == id }
+
+    /** Troca de pacote (PackageMigration): as contas em claro, para o app novo trancar com o Keystore dele. Null = nenhuma. */
+    fun paraMigracao(ctx: Context): String? =
+        runCatching { lerOuFalhar(ctx) }.getOrNull()?.takeIf { it.isNotEmpty() }?.let { MidiaContas.paraJson(it) }
+
+    /** No app novo: grava por cima do midia.json copiado (cifrado pelo Keystore do antigo, não abre aqui). */
+    @Synchronized
+    fun deMigracao(ctx: Context, json: String): Boolean {
+        val contas = MidiaContas.deJson(json)
+        return contas.isNotEmpty() && gravar(ctx, contas)
+    }
 
     @Synchronized
     private fun gravar(ctx: Context, contas: List<ContaMidia>): Boolean = runCatching {
@@ -47,11 +77,11 @@ object MidiaArmazem {
     @Synchronized
     fun salvar(ctx: Context, c: ContaMidia): ContaMidia? {
         val nova = if (c.id.isEmpty()) c.copy(id = UUID.randomUUID().toString().take(8)) else c
-        val atuais = runCatching { lerOuFalhar(ctx) }.getOrElse { return null }.filter { it.id != nova.id }
+        val atuais = runCatching { lerParaGravar(ctx) }.getOrElse { return null }.filter { it.id != nova.id }
         if (atuais.size >= MidiaContas.MAX) return null
         return if (gravar(ctx, atuais + nova)) nova else null
     }
 
     @Synchronized
-    fun apagar(ctx: Context, id: String): Boolean = gravar(ctx, runCatching { lerOuFalhar(ctx) }.getOrElse { return false }.filter { it.id != id })
+    fun apagar(ctx: Context, id: String): Boolean = gravar(ctx, runCatching { lerParaGravar(ctx) }.getOrElse { return false }.filter { it.id != id })
 }

@@ -44,9 +44,12 @@ object ServicosContas {
 
     private val trava = Any()
 
+    /** O arquivo das contas (o backup completo guarda uma cópia para desfazer, se a restauração falhar no meio). */
+    fun arquivo(ctx: Context) = File(PlayerArmazem.pasta(ctx), ARQUIVO)
+
     fun contas(ctx: Context): Map<Servico, ServicosFilmes.Conta> = synchronized(trava) {
         runCatching {
-            val o = JSONObject(File(PlayerArmazem.pasta(ctx), ARQUIVO).readText())
+            val o = JSONObject(arquivo(ctx).readText())
             ServicosFilmes.contasDeJson(PlayerArmazem.decifrar(o.getString("dados"), o.getString("iv")))
         }.getOrDefault(emptyMap())
     }
@@ -69,6 +72,9 @@ object ServicosContas {
         if (c == null) todas.remove(s) else todas[s] = c
         gravar(ctx, todas)
     }
+
+    /** Há contas gravadas que não deu para ler (Keystore fora, arquivo de outra instalação): o backup avisa em vez de calar. */
+    fun ilegivel(ctx: Context): Boolean = arquivo(ctx).exists() && contas(ctx).isEmpty()
 
     /** Para o backup completo (cifrado com a senha do backup). Null = nenhuma conta. */
     fun paraBackup(ctx: Context): String? = contas(ctx).takeIf { it.isNotEmpty() }?.let { ServicosFilmes.contasParaJson(it) }

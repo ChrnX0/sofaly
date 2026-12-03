@@ -2580,6 +2580,7 @@ traduzirPainelCom({T:{
 ["^acesso revogado: (.+)$","access revoked: $1"],
 ["^acesso de fora de casa revogado: (.+)$","away-from-home access revoked: $1"],
 ["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: baixe a cópia de antes em Backup$","the restore failed on the TV ($1) and not everything went back as it was: download the earlier copy in Backup"],
+["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: confira as configurações ou restaure de novo um backup completo$","the restore failed on the TV ($1) and not everything went back as it was: check the settings or restore a full backup again"],
 ["^\\(guardada: (.+)\\)$","(saved: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","Last 24 h: $1 queries, $2 blocked ($3%)."],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 blocked)"],
