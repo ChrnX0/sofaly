@@ -431,8 +431,9 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
     /**
      * Tudo o que se desenha dentro da cruz (StripLayer) é invisível para o leitor (NO_HIDE_DESCENDANTS): quem fala é a
      * cruz, pela descrição. Mesmo assim o Android avisava o TalkBack de cada setText, translationX, alpha, layout e
-     * removeView lá dentro (cerca de 20 pedidos por passo, de views que o TalkBack não acha: "node is null" no log dele),
-     * e da rolagem do texto que não cabe (um pedido por quadro). Aqui eles param. Caça TalkBack lento, 02/12/2026.
+     * removeView lá dentro (cerca de 20 pedidos por passo, de views que o TalkBack não acha: "node is null" no log dele).
+     * Aqui eles param (o teste pega isso nos passos do controle). A rolagem do texto que não cabe também é barrada antes,
+     * pelo ReaderQuiet.Frame da raiz. Caça TalkBack lento, 02/12/2026.
      */
     override fun notifySubtreeAccessibilityStateChanged(child: View, source: View, changeType: Int) {
         if (child === strip) return

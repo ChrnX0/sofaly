@@ -2126,8 +2126,11 @@ class MainActivity : Activity() {
         val d = if (animar) 220L else 0L
         // Leitor de tela (pente fino 19/11/2026): o que está apagado sai da árvore de acessibilidade; antes ele lia
         // "Perfil", "Buscar" e a hora duas vezes com a barra recolhida. O foco do controle não muda com isto.
-        fun leitor(v: View?, visivel: Boolean) {
-            v?.importantForAccessibility = if (visivel) View.IMPORTANT_FOR_ACCESSIBILITY_AUTO else View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+        // sim = YES em vez de AUTO: a pílula da ilha não tem mais live region (caça TalkBack, 02/12/2026), e em AUTO ela
+        // sumia da árvore do leitor quando não é focável (fila vazia), levando junto a hora que ela fala.
+        fun leitor(v: View?, visivel: Boolean, sim: Boolean = false) {
+            v?.importantForAccessibility = if (!visivel) View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+                else if (sim) View.IMPORTANT_FOR_ACCESSIBILITY_YES else View.IMPORTANT_FOR_ACCESSIBILITY_AUTO
         }
         fun mexer(v: View) {
             leitor(v, !recolher)
@@ -2139,7 +2142,7 @@ class MainActivity : Activity() {
         }
         // Na Ilha o que toca está na pílula do centro: a cápsula "Tocando agora" recolhe com as outras.
         for (i in 0 until topo.childCount) mexer(topo.getChildAt(i))
-        leitor(ilhaPilula, recolher || ilhaNoCanto())   // com asas, a ilha fica sempre à vista
+        leitor(ilhaPilula, recolher || ilhaNoCanto(), sim = true)   // com asas, a ilha fica sempre à vista
         // Ilha: recolhida = só a pílula; aberta = a barra de sempre com o véu atrás (a pílula dá lugar à hora dela).
         if (!recolher) { ui.removeCallbacks(tarefaIlhaEncolhe); ilhaDica?.animate()?.cancel(); ilhaDica?.alpha = 0f }
         // Barra única: a ilha não sai do centro nem some; as asas completam a faixa em volta dela.
