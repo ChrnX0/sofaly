@@ -38,16 +38,33 @@ esac
 
 # Depois de compilar: a main andou de novo enquanto isso? Se os commits novos mexem em arquivos do PR, a junção testada
 # já não é a que vai entrar: rode de novo. Se não mexem, o risco que sobra é o de sempre (o CI da main confere).
+# Devolve 0 = pode mesclar, 1 = rode de novo, 2 = não consegui conferir (falha fechada: sem resposta da API não há "pode").
 conferir_depois() {
   local testada=$1 cabeca=$2 main_ag head_ag
-  main_ag=$(agora_main); head_ag=$(agora_head)
+  if ! main_ag=$(agora_main) || [ -z "$main_ag" ]; then
+    echo "merge-gate: não consegui ler a main de agora (gh api) para conferir depois."; return 2
+  fi
+  if ! head_ag=$(agora_head) || [ -z "$head_ag" ]; then
+    echo "merge-gate: não consegui ler o head do PR #$pr (gh api) para conferir depois."; return 2
+  fi
   if [ "$head_ag" != "$cabeca" ]; then
     echo "merge-gate: o PR #$pr recebeu commits novos durante a conferência ($cabeca -> $head_ag). Rode de novo."; return 1
   fi
   [ "$main_ag" = "$testada" ] && return 0
-  local comuns
-  comuns=$(comm -12 <(gh api "repos/$repo/compare/$testada...$main_ag" --jq '.files[].filename' | sort -u) \
-                    <(gh api --paginate "repos/$repo/pulls/$pr/files" --jq '.[].filename' | sort -u))
+  local mudou do_pr comuns n
+  # As listas vão para variáveis antes do comm: dentro de <(...) uma falha do gh api virava lista vazia e "outros arquivos".
+  if ! mudou=$(gh api "repos/$repo/compare/$testada...$main_ag" --jq '.files[].filename'); then
+    echo "merge-gate: não consegui comparar $testada...$main_ag (gh api)."; return 2
+  fi
+  # A compare corta .files em 300 arquivos: com 300 ou mais a sobreposição pode estar escondida.
+  n=$(printf '%s' "$mudou" | grep -c .)
+  if [ "$n" -ge 300 ]; then
+    echo "merge-gate: a main andou em $n arquivos ou mais durante a conferência (a API corta em 300). Rode de novo."; return 1
+  fi
+  if ! do_pr=$(gh api --paginate "repos/$repo/pulls/$pr/files" --jq '.[].filename') || [ -z "$do_pr" ]; then
+    echo "merge-gate: não consegui ler os arquivos do PR #$pr (gh api)."; return 2
+  fi
+  comuns=$(comm -12 <(printf '%s\n' "$mudou" | sort -u) <(printf '%s\n' "$do_pr" | sort -u) | grep .)
   if [ -n "$comuns" ]; then
     echo "merge-gate: a main andou durante a conferência e mexeu em arquivos deste PR:"; echo "$comuns" | head -20
     echo "merge-gate: rode de novo."; return 1
@@ -95,7 +112,7 @@ if [ "$modo" = --ci ]; then
     esac
   fi
   [ -z "$testada" ] && { echo "merge-gate: verde, mas não achei no log o que foi testado"; exit 2; }
-  conferir_depois "$testada" "$cabeca" || exit 1
+  conferir_depois "$testada" "$cabeca" || exit $?
   echo "merge-gate: a junção do PR #$pr com a main $testada compila; pode mesclar."
   exit 0
 fi
@@ -108,8 +125,11 @@ git fetch -q origin "refs/pull/$pr/head" || { echo "merge-gate: fetch do PR falh
 head=$(git rev-parse FETCH_HEAD)
 
 # A base que o CI do PR testou: o passo de checkout do job "build" escreve "Merge <head> into <base>".
+# Só vale uma execução VERDE: o checkout escreve essa linha antes de compilar, então uma execução que falhou ou foi
+# cancelada também a tem. Sem execução verde, testada fica vazia e a junção é compilada aqui.
 testada=""
-run=$(gh api "repos/$repo/actions/workflows/release.yml/runs?event=pull_request&head_sha=$head&per_page=1" --jq '.workflow_runs[0].id // empty')
+run=$(gh api "repos/$repo/actions/workflows/release.yml/runs?event=pull_request&head_sha=$head&status=success&per_page=1" \
+  --jq '[.workflow_runs[] | select(.conclusion=="success")][0].id // empty')
 if [ -n "$run" ]; then
   job=$(gh api "repos/$repo/actions/runs/$run/jobs" --jq '.jobs[] | select(.name=="build") | .id' | head -1)
   [ -n "$job" ] && testada=$(gh api "repos/$repo/actions/jobs/$job/logs" 2>/dev/null \
@@ -133,7 +153,7 @@ fi
 if bash ./gradlew compileReleaseKotlin compileReleaseUnitTestKotlin --no-daemon -q --max-workers=2 \
      -Dorg.gradle.jvmargs=-Xmx3g > "$dir.log" 2>&1; then
   rm -f "$dir.log"
-  conferir_depois "$main" "$head" || exit 1
+  conferir_depois "$main" "$head" || exit $?
   echo "merge-gate: a junção do PR #$pr com a main $main compila; pode mesclar."
   exit 0
 fi
