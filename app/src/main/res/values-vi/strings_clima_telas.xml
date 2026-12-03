@@ -4,6 +4,9 @@
     <string name="cl_pg_agora">Bây giờ và mẹo</string>
     <string name="cl_pg_horas">Vài giờ và vài ngày tới</string>
     <string name="cl_pg_detalhes">Chi tiết, không khí, mặt trời và mặt trăng</string>
+    <string name="cl_pg_detalhes_ar_sol">Chi tiết, không khí và mặt trời</string>
+    <string name="cl_pg_detalhes_sol_lua">Chi tiết, mặt trời và mặt trăng</string>
+    <string name="cl_pg_detalhes_sol">Chi tiết và mặt trời</string>
     <string name="cl_hora">%1$d:00</string>
     <string name="cl_f_parar">Đang mưa. Có thể tạnh khoảng %1$s.</string>
     <string name="cl_f_segue">Đang mưa, và có thể kéo dài trong vài giờ tới.</string>

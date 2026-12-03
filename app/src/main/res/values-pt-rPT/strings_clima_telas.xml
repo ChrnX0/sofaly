@@ -4,6 +4,9 @@
     <string name="cl_pg_agora">Agora e dicas</string>
     <string name="cl_pg_horas">Próximas horas e dias</string>
     <string name="cl_pg_detalhes">Detalhes, ar, sol e lua</string>
+    <string name="cl_pg_detalhes_ar_sol">Detalhes, ar e sol</string>
+    <string name="cl_pg_detalhes_sol_lua">Detalhes, sol e lua</string>
+    <string name="cl_pg_detalhes_sol">Detalhes e sol</string>
     <string name="cl_hora">%1$dh</string>
     <string name="cl_f_parar">Está a chover. Deve parar por volta das %1$s.</string>
     <string name="cl_f_segue">Está a chover, e deve continuar nas próximas horas.</string>

@@ -4,6 +4,9 @@
     <string name="cl_pg_agora">Acum și sfaturi</string>
     <string name="cl_pg_horas">Orele și zilele următoare</string>
     <string name="cl_pg_detalhes">Detalii, aer, soare și lună</string>
+    <string name="cl_pg_detalhes_ar_sol">Detalii, aer și soare</string>
+    <string name="cl_pg_detalhes_sol_lua">Detalii, soare și lună</string>
+    <string name="cl_pg_detalhes_sol">Detalii și soare</string>
     <string name="cl_hora">%1$d:00</string>
     <string name="cl_f_parar">Plouă acum. Ar trebui să se oprească în jur de %1$s.</string>
     <string name="cl_f_segue">Plouă acum și ar trebui să continue în orele următoare.</string>

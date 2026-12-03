@@ -4,6 +4,9 @@
     <string name="cl_pg_agora">Most és tippek</string>
     <string name="cl_pg_horas">Következő órák és napok</string>
     <string name="cl_pg_detalhes">Részletek, levegő, Nap és Hold</string>
+    <string name="cl_pg_detalhes_ar_sol">Részletek, levegő és Nap</string>
+    <string name="cl_pg_detalhes_sol_lua">Részletek, Nap és Hold</string>
+    <string name="cl_pg_detalhes_sol">Részletek és Nap</string>
     <string name="cl_hora">%1$d:00</string>
     <string name="cl_f_parar">Most esik. Körülbelül %1$s-kor áll el.</string>
     <string name="cl_f_segue">Most esik, és a következő órákban is folytatódik.</string>

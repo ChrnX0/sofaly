@@ -4,6 +4,9 @@
     <string name="cl_pg_agora">الآن ونصائح</string>
     <string name="cl_pg_horas">الساعات والأيام القادمة</string>
     <string name="cl_pg_detalhes">التفاصيل والهواء والشمس والقمر</string>
+    <string name="cl_pg_detalhes_ar_sol">التفاصيل والهواء والشمس</string>
+    <string name="cl_pg_detalhes_sol_lua">التفاصيل والشمس والقمر</string>
+    <string name="cl_pg_detalhes_sol">التفاصيل والشمس</string>
     <string name="cl_hora">%1$d:00</string>
     <string name="cl_f_parar">تمطر الآن. يُتوقع أن تتوقف نحو %1$s.</string>
     <string name="cl_f_segue">تمطر الآن، ويُتوقع أن تستمر في الساعات القادمة.</string>

@@ -4,6 +4,9 @@
     <string name="cl_pg_agora">Nu och tips</string>
     <string name="cl_pg_horas">Kommande timmar och dagar</string>
     <string name="cl_pg_detalhes">Detaljer, luft, sol och måne</string>
+    <string name="cl_pg_detalhes_ar_sol">Detaljer, luft och sol</string>
+    <string name="cl_pg_detalhes_sol_lua">Detaljer, sol och måne</string>
+    <string name="cl_pg_detalhes_sol">Detaljer och sol</string>
     <string name="cl_hora">%1$d:00</string>
     <string name="cl_f_parar">Det regnar nu. Det bör sluta runt %1$s.</string>
     <string name="cl_f_segue">Det regnar nu, och det bör fortsätta de kommande timmarna.</string>

@@ -4,6 +4,9 @@
     <string name="cl_pg_agora">Sekarang dan saran</string>
     <string name="cl_pg_horas">Jam dan hari berikutnya</string>
     <string name="cl_pg_detalhes">Detail, udara, matahari, dan bulan</string>
+    <string name="cl_pg_detalhes_ar_sol">Detail, udara, dan matahari</string>
+    <string name="cl_pg_detalhes_sol_lua">Detail, matahari, dan bulan</string>
+    <string name="cl_pg_detalhes_sol">Detail dan matahari</string>
     <string name="cl_hora">%1$d.00</string>
     <string name="cl_f_parar">Sedang hujan. Diperkirakan berhenti sekitar %1$s.</string>
     <string name="cl_f_segue">Sedang hujan, dan diperkirakan berlanjut beberapa jam ke depan.</string>

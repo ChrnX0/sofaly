@@ -92,7 +92,11 @@ object Forecast {
 
     /** Busca na rede (fora da thread da tela). null = sem lugar ([semLugar]) ou sem rede. */
     fun load(ctx: Context): ForecastData? {
-        dadosDeTeste?.let { semLugar = false; return parse(it, Localizacao.Ponto(-23.55, -46.63, "teste", "Bairro de exemplo"), 42) }
+        // O teste de telas tem índice do ar 42, a não ser que a previsão fixa traga o seu "air_quality" (vazio = sem ar,
+        // como no MET Norway e nos modelos abertos).
+        dadosDeTeste?.let { semLugar = false
+            val ar = if (it.has("air_quality")) it.optJSONObject("air_quality")?.optInt("us_aqi", -1)?.takeIf { a -> a >= 0 } else 42
+            return parse(it, Localizacao.Ponto(-23.55, -46.63, "teste", "Bairro de exemplo"), ar) }
         val ponto = Localizacao.atual(ctx) { Http.getText(it) }
         semLugar = ponto == null
         if (ponto == null) return null
@@ -191,6 +195,18 @@ object ForecastText {
     fun uv(ctx: Context, uv: Double) = ctx.getString(when {
         uv < 3 -> R.string.uv_baixo; uv < 6 -> R.string.uv_moderado; uv < 8 -> R.string.uv_alto; uv < 11 -> R.string.uv_muito_alto; else -> R.string.uv_extremo
     })
+
+    /**
+     * O nome da 3ª tela da Previsão pelo que ela mostra de fato (caça 03/12/2026): o cartão do ar só existe com índice
+     * (MET Norway e modelos abertos não mandam; a WeatherAPI só com a chave no servidor) e o da lua só com a chave
+     * CARTAO_LUA. Antes a seta e o leitor de tela diziam "Detalhes, ar, sol e lua" numa tela sem o ar.
+     */
+    fun detailsPageTitle(hasAir: Boolean, hasMoon: Boolean): Int = when {
+        hasAir && hasMoon -> R.string.cl_pg_detalhes
+        hasAir -> R.string.cl_pg_detalhes_ar_sol
+        hasMoon -> R.string.cl_pg_detalhes_sol_lua
+        else -> R.string.cl_pg_detalhes_sol
+    }
 
     /** UV que pede atenção (o fio fica laranja no descanso). */
     fun uvAlto(uv: Double) = uv >= 8

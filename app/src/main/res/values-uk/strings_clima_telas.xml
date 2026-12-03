@@ -4,6 +4,9 @@
     <string name="cl_pg_agora">Зараз і поради</string>
     <string name="cl_pg_horas">Найближчі години й дні</string>
     <string name="cl_pg_detalhes">Подробиці, повітря, сонце й місяць</string>
+    <string name="cl_pg_detalhes_ar_sol">Подробиці, повітря й сонце</string>
+    <string name="cl_pg_detalhes_sol_lua">Подробиці, сонце й місяць</string>
+    <string name="cl_pg_detalhes_sol">Подробиці й сонце</string>
     <string name="cl_hora">%1$d:00</string>
     <string name="cl_f_parar">Зараз дощ. Має припинитися близько %1$s.</string>
     <string name="cl_f_segue">Зараз дощ, і він має тривати найближчі години.</string>
