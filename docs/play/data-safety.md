@@ -1,6 +1,6 @@
 # Formulário "Segurança dos dados" (rascunho para o Paulo conferir antes de enviar)
 
-Base (revisto 24/11/2026): o app **não tem conta nossa, anúncio nem telemetria**. Quase tudo vai direto da TV ao serviço
+Base (revisto 24/11/2026): o app **não tem conta nossa, anúncio nem telemetria nossa**. Uma biblioteca do Google dentro do app (ML Kit, tradução de legenda) manda diagnóstico próprio à Google: ver as linhas "Identificadores do aparelho" e "Diagnóstico / falhas" (achado de 03/12/2026). Quase tudo vai direto da TV ao serviço
 que a pessoa escolheu. O nosso servidor (api.sofaly.tv, Cloudflare Worker) só repassa pedidos a fornecedores cuja chave
 não pode ir no APK: busca de podcasts (termo buscado → Podcast Index), texto e resumo de podcasts (áudio de podcast
 público → Workers AI, sem retenção) e clima do Pro (coordenada arredondada a ~11 km → WeatherAPI). Nada disso fica
@@ -20,8 +20,8 @@ passa pelo aparelho não conta como "coletado". Marquei de forma conservadora.
 | Atividade no app / histórico | Não | sem análise de uso; o "Uso da TV" fica na TV |
 | Atividade no app: pesquisas no app (busca de podcasts) | **Coletado, processado de forma efêmera**, não compartilhado (Podcast Index age como prestador) | o termo vai ao api.sofaly.tv e dele ao Podcast Index; não é guardado |
 | Localização aproximada (clima do Pro) | **Coletado, efêmero**, funcionalidade do app | coordenada arredondada a 0,1° (~11 km) vai ao api.sofaly.tv → WeatherAPI; cache de 30 min por lugar |
-| Identificadores do aparelho | Não | |
-| Diagnóstico / falhas | Não | o registro de erros fica na TV; "Relatar problema" só se a pessoa enviar |
+| Identificadores do aparelho | **Coletado** (ID por instalação, "não destinado a identificar pessoa ou aparelho"), **não compartilhado** com terceiros, finalidade: análise e diagnóstico; a pessoa não consegue desligar | ML Kit (`com.google.mlkit:translate`). Li em developers.google.com/ml-kit/android-data-disclosure (03/12/2026): a Google diz que cifra em HTTPS e não repassa a terceiros. Visto também no log da Sala: pedido a firebaselogging.googleapis.com numa instalação nova |
+| Diagnóstico / falhas | **Coletado** pela biblioteca do Google, **não compartilhado**, finalidade: análise e diagnóstico; sem opção de desligar (não achei nenhuma na documentação) | ML Kit manda desempenho (latência), tipo de evento, códigos de erro, modelo e versão do Android, pacote e versão do app, e as línguas de tradução configuradas. O registro de erros do Sofaly continua só na TV; "Relatar problema" só se a pessoa enviar |
 | Mensagens (push à família) | Compartilhado, opcional | texto curto do aviso vai pelo serviço de push do navegador do celular |
 | Compras | Coletado pela Google Play (não por nós) | o app só lê o plano |
 | Vídeos (recado em vídeo, degrau 4) | Não (fica na TV) | opt-in de quem mora; vídeo de até 30 s mandado pela família pelo link da casa, guardado só na TV e apagado em 30 dias |
