@@ -34,6 +34,24 @@ class PinFamiliaGateTest {
         }
     }
 
+    /**
+     * Um contador só para o PIN dos pais (03/12/2026): o player tinha o seu ("player_pin") e a criança ganhava o dobro de
+     * palpites. Toda chamada do PinCounter usa Prefs.CONFIG_PIN (direto ou por uma constante igual a ele).
+     */
+    @Test fun umContadorSoParaOPinDosPais() {
+        val area = Regex("PinCounter\\.(?:waitMs|checked|current|read|write)\\(\\s*\\w+\\s*,\\s*([\\w.]+)")
+        var achou = 0
+        for ((f, t) in codigo()) {
+            val apelidos = Regex("const val (\\w+) = [\\w.]*Prefs\\.CONFIG_PIN").findAll(t).map { it.groupValues[1] }.toSet()
+            for (m in area.findAll(t)) {
+                achou++
+                val nome = m.groupValues[1]
+                assertTrue("${f.name} conta o PIN em outra área ($nome): use Prefs.CONFIG_PIN", nome.endsWith("Prefs.CONFIG_PIN") || nome in apelidos)
+            }
+        }
+        assertTrue("nenhuma chamada do PinCounter achada? o teste não achou nada", achou >= 5)
+    }
+
     /** O contador anda pelo elapsedRealtime e pela conta de boots: ninguém lê ou grava as preferências dele à mão. */
     @Test fun contadorSoPeloPinCounter() {
         for ((f, t) in codigo()) {
