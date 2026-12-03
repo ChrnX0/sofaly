@@ -178,4 +178,35 @@ class CastSessionTest {
         val s = CastSession(job); s.start(); s.stopCasting(); s.abandonStop()
         assertEquals(CastSession.State.Ended, s.state)
     }
+
+    // Chromecast da Sala (03/12/2026): ao acabar sozinho, a conexão fechava sem STOP e o receptor ficava aberto
+    @Test fun terminarSozinhoMandaStopDoApp() {
+        val s = CastSession(job); s.start(); s.onMessage(receiverRodando()); s.onMessage(media("PLAYING"))
+        val out = s.onMessage(media("IDLE", ",\"idleReason\":\"FINISHED\""))
+        assertEquals(CastSession.State.Finished, s.state)
+        assertEquals("STOP", type(out.single())); assertEquals("s-1", JSONObject(out.single().payload).getString("sessionId"))
+        assertTrue(s.cleanupStop().isEmpty())       // só uma vez
+    }
+
+    @Test fun erroDoCarregamentoTambemMandaStop() {
+        val s = CastSession(job); s.start(); s.onMessage(receiverRodando())
+        val out = s.onMessage(from(CastProtocol.NS_MEDIA, """{"type":"LOAD_FAILED","requestId":2}"""))
+        assertEquals(listOf("STOP"), out.map(::type))
+    }
+
+    @Test fun outroAppQueTomouOAparelhoNaoLevaStop() {
+        val s = CastSession(job); s.start(); s.onMessage(receiverRodando()); s.onMessage(media("PLAYING"))
+        assertTrue(s.onMessage(receiverRodando("YouTube")).isEmpty())
+        assertEquals(CastSession.State.Ended, s.state)
+        assertTrue(s.cleanupStop().isEmpty())
+    }
+
+    @Test fun falhaPorPrazoAindaTentaOStop() {
+        val s = CastSession(job); s.start(); s.onMessage(receiverRodando()); s.fail("mídia não carregou")
+        assertEquals(listOf("STOP"), s.cleanupStop().map(::type))
+        val sem = CastSession(job); sem.start(); sem.fail("app não subiu")
+        assertTrue(sem.cleanupStop().isEmpty())     // nada subiu, nada a parar
+    }
+
+    @Test fun estadosTemNomeLegivel() = assertEquals("Launching", CastSession(job).also { it.start() }.state.toString())
 }

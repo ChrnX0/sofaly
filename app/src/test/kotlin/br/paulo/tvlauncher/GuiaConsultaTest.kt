@@ -79,6 +79,40 @@ class GuiaConsultaTest {
         assertEquals(listOf("sportv2.br" to "Jogo"), vistos.map { it.guiaId to it.titulo })
     }
 
+    /** Caça r27 (media-7): o "stop" é opcional no XMLTV; o fim é o início do próximo programa do mesmo canal. */
+    @Test fun programaSemStopTerminaNoProximoDoCanal() {
+        val semStop = """<?xml version="1.0" encoding="UTF-8"?>
+<tv>
+  <programme channel="a" start="20261106000000 +0000"><title>A0</title></programme>
+  <programme channel="b" start="20261106000000 +0000"><title>B0</title></programme>
+  <programme channel="a" start="20261106013000 +0000"><title>A1</title></programme>
+  <programme channel="a" start="20261106020000 +0000" stop="20261106030000 +0000"><title>A2</title></programme>
+  <programme channel="a" start="20261106030000 +0000"><title>A3</title></programme>
+  <programme channel="c" start="20261106000000 +0000"><title>C0</title></programme>
+  <programme channel="a" start="20261107000000 +0000"><title>Longe</title></programme>
+</tv>"""
+        val vistos = ArrayList<Programa>()
+        val n = Xmltv.lerEmFluxo(KXmlParser(), semStop.byteInputStream(), setOf("a", "b"), t0, t0 + 14 * h) { vistos += it }
+        val m = 60_000L
+        val porTitulo = vistos.associateBy { it.titulo }
+        assertEquals(setOf("A0", "A1", "A2", "A3", "B0"), porTitulo.keys)   // sem o canal "c" e sem o de fora da janela
+        assertEquals(5, n)
+        assertEquals(t0 + 90 * m, porTitulo.getValue("A0").fim)            // até o A1
+        assertEquals(t0 + 2 * h, porTitulo.getValue("A1").fim)             // até o A2 (que tem stop)
+        assertEquals(t0 + 3 * h, porTitulo.getValue("A2").fim)
+        assertEquals("buraco grande até o próximo: no máximo 6 h", t0 + 9 * h, porTitulo.getValue("A3").fim)
+        assertEquals("último do canal: 1 h", t0 + h, porTitulo.getValue("B0").fim)
+        // O guia extra também.
+        val extra = semStop.replace("channel=\"a\"", "channel=\"globo\"")
+        val mescla = GuiaExtra.Mescla(GuiaExtra.faltando(listOf("globo.br" to "Globo"), emptySet()))
+        val doExtra = ArrayList<Programa>()
+        Xmltv.lerExtraEmFluxo(KXmlParser(), ("<tv><channel id=\"globo\"><display-name>Globo</display-name></channel>" +
+            extra.substringAfter("<tv>")).byteInputStream(), mescla, t0, t0 + 14 * h, 100) { doExtra += it }
+        assertEquals(listOf("A0", "A1", "A2", "A3"), doExtra.sortedBy { it.inicio }.map { it.titulo })
+        assertTrue(doExtra.all { it.guiaId == "globo.br" })
+        assertEquals(t0 + 90 * m, doExtra.first { it.titulo == "A0" }.fim)
+    }
+
     @Test fun fluxoRedeQueCaiNoMeioSobeOErroDepoisDeEntregar() {
         // Rede caiu no meio depois de entregar programas: o erro SOBE mesmo assim (é isso que faz o PlayerCarga desfazer o
         // lote e tentar de novo). O desfazer em si é do SQLite (GuiaBanco.Gravador.lote) e não roda no teste JVM.

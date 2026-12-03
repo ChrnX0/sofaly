@@ -5,6 +5,7 @@ import br.paulo.tvlauncher.player.ContaMidia
 import br.paulo.tvlauncher.player.Jellyfin
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -17,6 +18,34 @@ class JellyfinTest {
             Jellyfin.lerAchado("""{"Address":"http://192.168.0.5:8096/","Id":"x","Name":"NAS"}"""))
         assertNull(Jellyfin.lerAchado("""{"Address":"file:///etc","Name":"x"}"""))
         assertNull(Jellyfin.lerAchado("lixo"))
+    }
+
+    /** Caça r27 (media-9): o achado vale no IP de quem respondeu, não no Address que a resposta diz. */
+    @Test fun achadoSoNoAparelhoQueRespondeu() {
+        val doNas = Jellyfin.lerAchado("""{"Address":"http://192.168.0.5:8096","Name":"NAS"}""")!!
+        assertEquals(doNas, Jellyfin.doRemetente(doNas, "192.168.0.5"))
+        val forasteiro = Jellyfin.lerAchado("""{"Address":"https://ataque.example","Name":"Jellyfin"}""")!!
+        assertEquals(Jellyfin.Achado("Jellyfin", "http://192.168.0.9:8096"), Jellyfin.doRemetente(forasteiro, "192.168.0.9") { listOf("203.0.113.4") })
+        // Nome que resolve para quem respondeu (PublishedServerUrl com HTTPS): fica como veio.
+        val nomeHttps = Jellyfin.lerAchado("""{"Address":"https://nas.lan:8920","Name":"NAS"}""")!!
+        assertEquals(nomeHttps, Jellyfin.doRemetente(nomeHttps, "192.168.0.5") { if (it == "nas.lan") listOf("192.168.0.5") else emptyList() })
+        assertEquals("http://192.168.0.9:8096", Jellyfin.doRemetente(nomeHttps, "192.168.0.9") { listOf("192.168.0.5") }!!.endereco)
+        val outroIp = Jellyfin.lerAchado("""{"Address":"http://10.0.0.7:8097"}""")!!
+        assertEquals(Jellyfin.Achado("http://192.168.0.9:8097", "http://192.168.0.9:8097"), Jellyfin.doRemetente(outroIp, "192.168.0.9"))
+        assertNull("só IPv4", Jellyfin.doRemetente(doNas, "fe80::1%wlan0"))
+        assertNull(Jellyfin.doRemetente(doNas, ""))
+    }
+
+    /** Caça r27 (media-10): o token no X-Emby-Authorization não segue um redirecionamento para outro host. */
+    @Test fun redirecionamentoSoNoMesmoServidor() {
+        assertTrue(Jellyfin.mesmoServidor("http://nas:8096/Users/x", "http://nas:8096/jellyfin/Users/x"))
+        assertTrue(Jellyfin.mesmoServidor("http://nas:8096/a", "https://nas/a"))
+        assertTrue(Jellyfin.mesmoServidor("https://jf.example/a", "https://JF.example:443/b"))
+        assertFalse(Jellyfin.mesmoServidor("http://nas:8096/a", "http://outro:8096/a"))
+        assertFalse(Jellyfin.mesmoServidor("https://jf.example/a", "https://sso.example/login"))
+        assertFalse("https não volta para http", Jellyfin.mesmoServidor("https://jf.example/a", "http://jf.example/a"))
+        assertFalse(Jellyfin.mesmoServidor("http://nas:8096/a", "http://nas:9000/a"))
+        assertFalse(Jellyfin.mesmoServidor("http://nas:8096/a", "ftp://nas/a"))
     }
 
     @Test fun login() {

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Transmitir (Google Cast) para outra TV no player. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="cast_menu">投屏到电视</string>
+    <string name="cast_parar">停止投屏到%1$s</string>
+    <string name="cast_parou">已停止投屏</string>
+    <string name="cast_escolha">投屏到</string>
+    <string name="cast_buscando">正在你的网络中查找电视…</string>
+    <string name="cast_nenhuma">未找到电视。请打开电视并连接到同一网络。</string>
+    <string name="cast_enviando">正在发送到%1$s…</string>
+    <string name="cast_tocando">正在%1$s上播放</string>
+    <string name="cast_falhou">无法发送到%1$s。它是否已开机并在同一网络？</string>
+    <string name="cast_identidade">%1$s与上次相比发生了变化。出于安全考虑，未发送任何内容。</string>
+    <string name="cast_nao_da">此频道无法从这里投屏。</string>
+</resources>

@@ -40,6 +40,7 @@ object PainelIdeias {
         val get = metodo == "GET"; val post = metodo == "POST"
         return when {
             get && r == "estado" -> ok(estado(app))
+            get && r == "contexto" -> ok(PainelContexto.json(app))   // a fila da ilha, para o Início do painel (03/12/2026)
             // ---- 1. lembretes e Meu time
             post && r == "palavras" -> {
                 LembretesTv.definirPalavras(app, corpo?.optString("texto") ?: "")

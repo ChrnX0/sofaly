@@ -2580,6 +2580,7 @@ traduzirPainelCom({T:{
 ["^acesso revogado: (.+)$","已撤销访问：$1"],
 ["^acesso de fora de casa revogado: (.+)$","已撤销外出访问：$1"],
 ["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: baixe a cópia de antes em Backup$","电视上的恢复失败（$1），并非所有内容都已还原：请在“备份”中下载之前的副本"],
+["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: confira as configurações ou restaure de novo um backup completo$","电视上的恢复失败（$1），并非所有内容都已还原：请检查设置，或重新恢复一份完整备份"],
 ["^\\(guardada: (.+)\\)$","（已保存：$1）"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","最近 24 小时：$1 次查询，$2 次被拦截（$3%）。"],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1：$2（$3 次被拦截）"],

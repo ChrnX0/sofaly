@@ -2580,6 +2580,7 @@ traduzirPainelCom({T:{
 ["^acesso revogado: (.+)$","tilgang tilbakekalt: $1"],
 ["^acesso de fora de casa revogado: (.+)$","tilgang utenfor hjemmet tilbakekalt: $1"],
 ["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: baixe a cópia de antes em Backup$","gjenopprettingen mislyktes på TV-en ($1), og ikke alt ble som før: last ned den tidligere kopien under Sikkerhetskopi"],
+["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: confira as configurações ou restaure de novo um backup completo$","gjenopprettingen mislyktes på TV-en ($1), og ikke alt ble som før: sjekk innstillingene, eller gjenopprett en full sikkerhetskopi på nytt"],
 ["^\\(guardada: (.+)\\)$","(lagret: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","Siste 24 t: $1 forespørsler, $2 blokkert ($3 %)."],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 blokkert)"],

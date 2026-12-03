@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Transmitir (Google Cast) para outra TV no player. Tradução por IA, sem revisão de nativo. -->
+<resources>
+    <string name="cast_menu">Diffuser sur une télé</string>
+    <string name="cast_parar">Arrêter la diffusion sur %1$s</string>
+    <string name="cast_parou">Diffusion arrêtée</string>
+    <string name="cast_escolha">Diffuser sur</string>
+    <string name="cast_buscando">Recherche de téléviseurs sur votre réseau…</string>
+    <string name="cast_nenhuma">Aucun téléviseur trouvé. Allumez-le et connectez-le au même réseau.</string>
+    <string name="cast_enviando">Envoi vers %1$s…</string>
+    <string name="cast_tocando">Lecture sur %1$s</string>
+    <string name="cast_falhou">Envoi impossible vers %1$s. Est-elle allumée et sur le même réseau ?</string>
+    <string name="cast_identidade">%1$s a changé depuis la dernière fois. Par sécurité, rien n\'a été envoyé.</string>
+    <string name="cast_nao_da">Cette chaîne ne peut pas être diffusée d\'ici.</string>
+</resources>

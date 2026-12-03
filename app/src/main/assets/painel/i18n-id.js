@@ -2580,6 +2580,7 @@ traduzirPainelCom({T:{
 ["^acesso revogado: (.+)$","akses dicabut: $1"],
 ["^acesso de fora de casa revogado: (.+)$","akses dari luar rumah dicabut: $1"],
 ["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: baixe a cópia de antes em Backup$","pemulihan di TV gagal ($1) dan tidak semuanya kembali seperti semula: unduh salinan sebelumnya di Cadangan"],
+["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: confira as configurações ou restaure de novo um backup completo$","pemulihan di TV gagal ($1) dan tidak semuanya kembali seperti semula: periksa pengaturan atau pulihkan lagi cadangan lengkap"],
 ["^\\(guardada: (.+)\\)$","(tersimpan: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","24 jam terakhir: $1 kueri, $2 diblokir ($3%)."],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 diblokir)"],

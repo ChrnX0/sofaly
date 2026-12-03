@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import br.paulo.tvlauncher.alarm.AcenderTela
+import br.paulo.tvlauncher.alarm.RingingAlarm
 
 /**
  * Tela invisível das rotinas (Rotinas.kt): acende a tela do Chromecast (o que liga a TV pelo HDMI-CEC, como o
@@ -20,7 +21,8 @@ class RotinaAcordarActivity : Activity() {
             ?: TvScreens.intent(this, TvScreens.MAIN)
         // Um instante para a TV terminar de acordar antes de trocar de tela (sem isso, o app às vezes abre "atrás").
         window.decorView.postDelayed({
-            try { startActivity(abrir.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { Log.w("TvLauncher.Rotinas", "abrir $pacote: $e") }
+            // O despertador começou a tocar neste 1,5 s: o app espera ele ser parado (RingingAlarm).
+            try { RingingAlarm.startOrQueue(this, abrir.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { Log.w("TvLauncher.Rotinas", "abrir $pacote: $e") }
             finish()
         }, 1500)
     }

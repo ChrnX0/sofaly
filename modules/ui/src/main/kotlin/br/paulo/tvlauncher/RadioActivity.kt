@@ -173,7 +173,9 @@ class RadioActivity : Activity() {
         // "Descansar a tela" do ruído para dormir sai desta tela de propósito: o som segue mesmo no jeito antigo.
         val descansou = descansando && ruido != null
         descansando = false
-        if (!continuarFora(this) && !descansou) OuvirServico.instancia?.parar()
+        // Só o som desta tela (rádio ou ruído): o podcast que tocava antes de abrir a Rádio só para olhar segue (r27 listen-8).
+        val s = OuvirServico.instancia
+        if (!continuarFora(this) && !descansou && s != null && (s.radio != null || s.ruido != null)) s.parar()
     }
 
     override fun onDestroy() { ui.removeCallbacksAndMessages(null); OuvirServico.esquecer(mudou); super.onDestroy() }

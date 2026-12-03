@@ -3,7 +3,10 @@
 // particular; nada é publicado. A Sofy lê a fila (GET com o REPORTS_TOKEN) e transforma em issue só o que é técnico.
 // Rotas:
 //   POST /v1/report     assinada: {kind, version, code, android, model, mode, crashes, freezes, text, errors:[...]}
-//   GET  /v1/reports    Authorization: Bearer <REPORTS_TOKEN>; ?after=<n> devolve os seguintes (até 100)
+//   GET  /v1/reports    Authorization: Bearer <REPORTS_TOKEN>; ?after=<n> devolve os seguintes (até 100), mais as
+//                       enquetes semanais do grupo de testadores (src/telegram.js) em "polls"
+// Relatos de testadores (kind "tester", 03/12/2026) chegam pelo bot do Telegram (src/telegram.js), nunca pela TV: o
+// testador vira um código curto (hash do id do Telegram com sal), sem nome nem @usuário.
 // Privacidade: o servidor guarda só os campos abaixo, já limpos ([scrub]: e-mail, endereço, IP, MAC, números longos e
 // coordenadas viram marcadores), por [KEEP_DAYS] dias. O id da TV é guardado como um código curto (hash), não o id.
 
@@ -14,6 +17,8 @@ export const MAX_FRAMES = 15;
 export const KEEP_DAYS = 30;
 export const MAX_ROWS = 5000;
 const KINDS = new Set(['tv', 'errors']);
+/** Só o bot do Telegram grava este tipo (a TV que mandar "tester" recebe 400). */
+export const TESTER_KINDS = new Set(['tester']);
 
 /** Tira o que identifica uma pessoa ou uma casa de um texto livre. Puro (reports.test.js). */
 export function scrub(t) {
@@ -41,9 +46,9 @@ export function cleanFrame(f) {
   return m && m[1].length <= 200 ? m[1] + (m[2] ?? '') : null;
 }
 
-/** O relato conferido e limpo, ou null (400). */
-export function cleanReport(o) {
-  if (!o || typeof o !== 'object' || !KINDS.has(o.kind)) return null;
+/** O relato conferido e limpo, ou null (400). [kinds] = os tipos aceitos por quem chama. */
+export function cleanReport(o, kinds = KINDS) {
+  if (!o || typeof o !== 'object' || !kinds.has(o.kind)) return null;
   const errors = Array.isArray(o.errors) ? o.errors.slice(0, MAX_ERRORS).map((e) => ({
     type: /^[A-Za-z_$][\w$]*$/.test(e?.type ?? '') ? String(e.type).slice(0, 80) : 'error',
     // typeof antes do regex: um array passava pelo test() e era guardado como array (caça 02/12/2026)
@@ -83,7 +88,7 @@ const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
   status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
 });
 
-const store = (env) => env.REPORTS.get(env.REPORTS.idFromName('reports'));
+export const store = (env) => env.REPORTS.get(env.REPORTS.idFromName('reports'));
 
 /** POST /v1/report, já com o id de quem assinou e a cota conferida em index.js. */
 export async function handleReportPost(body, env, id, take = async () => true) {
@@ -106,5 +111,6 @@ export async function handleReportList(req, url, env) {
   const auth = req.headers.get('authorization') ?? '';
   if (!sameToken(auth.replace(/^Bearer\s+/i, ''), token)) return json({ error: 'unauthorized' }, 401);
   const after = Math.max(0, Number.parseInt(url.searchParams.get('after') ?? '0', 10) || 0);
-  return json({ reports: await store(env).list(after, Date.now()) });
+  const s = store(env);
+  return json({ reports: await s.list(after, Date.now()), polls: await s.polls(Date.now()) });
 }

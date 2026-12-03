@@ -246,7 +246,13 @@ class TodoBotaoFazAlgoTest {
                     }
                     if (feito.isEmpty()) Thread.sleep(50)
                 }
-                if (feito.isEmpty() && SO_LEITURA.none { (t, prefixo) -> t == tela && alvo.startsWith(prefixo) }) mudos += "$tela › $alvo"
+                // "Verificar de novo" do diagnóstico com a 1ª rodada ainda em curso: ele limpa a lista e põe "verificando…" de
+                // novo, igual ao que já estava (no CI lento, sem rede, as verificações da abertura não acabam em 3 s; falhou
+                // no #1137, 03/12/2026). Só vale enquanto a tela ainda mostra "verificando…": com a rodada acabada, o OK
+                // tem que mudar a tela, e um botão quebrado continua pego.
+                val rodadaEmCurso = tela == "diagnostico" && alvo.startsWith(app.getString(br.paulo.tvlauncher.resources.R.string.diag_refazer)) &&
+                    antes.contains(app.getString(br.paulo.tvlauncher.resources.R.string.diag_verificando))
+                if (feito.isEmpty() && !rodadaEmCurso && SO_LEITURA.none { (t, prefixo) -> t == tela && alvo.startsWith(prefixo) }) mudos += "$tela › $alvo"
                 runCatching { ctl.pause().stop().destroy() }
             }
             println("BOTOES $tela: ${alvos.size} clicáveis")

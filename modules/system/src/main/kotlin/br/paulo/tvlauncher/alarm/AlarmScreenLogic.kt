@@ -57,4 +57,28 @@ object AlarmScreenLogic {
 
     fun mudou(antes: Valores, agora: Valores): Boolean = antes != agora.copy(nome = agora.nome.trim())
 
+    /** O que a tela que já está tocando faz com um toque novo que chegou (ela é "singleInstance": onNewIntent). */
+    enum class NovoToque {
+        /** O mesmo alarme de novo (o Android repetiu o pedido): já está tocando. */
+        MESMO,
+        /** Outro timer acabou durante este: entra nesta mesma tela (nome junto) e o próximo timer é armado. */
+        JUNTAR_TIMER,
+        /** Outra coisa (alarme durante o timer, outro alarme): fica na fila e abre quando esta fechar. */
+        FILA,
+    }
+
+    /**
+     * Antes, qualquer timer novo com um timer na tela contava como "o mesmo" e era jogado fora: o Timer.tocou não rodava,
+     * então o timer seguinte nunca era armado e acabava sem tocar (caça 03/12/2026).
+     */
+    fun novoToque(timerNaTela: Boolean, idNaTela: Int, novoTimer: Boolean, novoId: Int): NovoToque = when {
+        timerNaTela && novoTimer -> NovoToque.JUNTAR_TIMER
+        !timerNaTela && !novoTimer && novoId == idNaTela -> NovoToque.MESMO
+        else -> NovoToque.FILA
+    }
+
+    /** O nome na tela com os timers que acabaram depois ("arroz" + "feijão" = "arroz e feijão"); vazios e repetidos saem. */
+    fun juntarNomes(naTela: String, novos: String, e: String): String =
+        listOf(naTela.trim(), novos.trim()).filter { it.isNotEmpty() }.distinct().joinToString(e)
+
 }

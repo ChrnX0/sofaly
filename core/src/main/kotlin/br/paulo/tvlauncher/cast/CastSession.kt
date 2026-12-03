@@ -16,15 +16,15 @@ class CastSession(private val job: Job) {
     )
 
     sealed class State {
-        object Idle : State()
-        object Launching : State()
-        object Loading : State()
+        object Idle : State() { override fun toString() = "Idle" }
+        object Launching : State() { override fun toString() = "Launching" }
+        object Loading : State() { override fun toString() = "Loading" }
         data class Playing(val paused: Boolean, val buffering: Boolean, val position: Double?, val duration: Double?) : State()
         /** Cancelado antes do app subir: esperando o RECEIVER_STATUS para mandar STOP (cast-8). */
-        object Stopping : State()
-        object Finished : State()
+        object Stopping : State() { override fun toString() = "Stopping" }
+        object Finished : State() { override fun toString() = "Finished" }
         data class Failed(val reason: String) : State()
-        object Ended : State()
+        object Ended : State() { override fun toString() = "Ended" }
     }
 
     var state: State = State.Idle
@@ -33,6 +33,7 @@ class CastSession(private val job: Job) {
     private var transport: String? = null
     private var appSession: String? = null
     private var mediaSession: Long? = null
+    private var stopSent = false
     private var launchId = 0
     private var loadId = 0
 
@@ -49,7 +50,9 @@ class CastSession(private val job: Job) {
         return listOf(CastProtocol.connect(CastProtocol.PLATFORM), CastProtocol.launch(launchId))
     }
 
-    fun onMessage(m: CastMessage): List<CastMessage> {
+    fun onMessage(m: CastMessage): List<CastMessage> = withCleanup(handle(m))
+
+    private fun handle(m: CastMessage): List<CastMessage> {
         if (state is State.Failed || state == State.Ended || state == State.Finished) return emptyList()
         return when (val inc = CastProtocol.parse(m)) {
             is CastProtocol.Incoming.Ping -> listOf(CastProtocol.pong())
@@ -60,6 +63,17 @@ class CastSession(private val job: Job) {
             else -> emptyList()
         }
     }
+
+    /**
+     * Fim por conta própria (vídeo acabou, erro do app/carregamento): manda STOP do app para o aparelho voltar à tela
+     * dele em vez de ficar parado no receptor (visto no Chromecast da Sala em 03/12/2026: a conexão fechava antes do STOP e o
+     * mediashell ficava aberto). NÃO manda STOP quando outro app tomou o aparelho ([State.Ended]): derrubaria o app dos outros.
+     */
+    private fun withCleanup(out: List<CastMessage>): List<CastMessage> =
+        if (!stopSent && appSession != null && (state == State.Finished || state is State.Failed)) { stopSent = true; out + CastProtocol.stopApp(nextId(), appSession!!) } else out
+
+    /** Para quando a sessão acabou por prazo ou queda ([fail]): o STOP que ainda dá para tentar mandar. */
+    fun cleanupStop(): List<CastMessage> = withCleanup(emptyList())
 
     /**
      * cast-4: erro só derruba a sessão se for de uma resposta ao LAUNCH ou ao LOAD (ou sem id enquanto ainda

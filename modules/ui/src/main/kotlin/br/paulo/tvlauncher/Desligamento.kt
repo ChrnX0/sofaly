@@ -22,7 +22,9 @@ import br.paulo.tvlauncher.network.VolumeLg
  * Quem liga: os atalhos de voz ("Ok Google, abrir Desligar em 30 minutos", ver AtalhoVozActivity).
  * Como: um alarme do Android (AlarmManager) acorda o [DesligamentoReceiver] 1 min antes (aviso na tela) e na hora
  * (apaga a tela; o Chromecast manda a TV para standby pelo HDMI-CEC, como o botão de ligar do controle).
- * Um alarme do sistema sobrevive ao launcher ser fechado pelo Android; só o reboot o apaga (e aí a TV já desligou).
+ * Um alarme do sistema sobrevive ao launcher ser fechado pelo Android; o reboot o apaga, e a TV pode voltar ligada
+ * (queda de energia, atualização): o BootReceiver arma de novo pelo [reagendar] (antes a HOME seguia mostrando
+ * "desliga às 23:30" e nada desligava; caça 03/12/2026).
  * A hora marcada fica nas preferências "launcher" ([CHAVE], milissegundos; 0 = nenhum).
  */
 object Desligamento {
@@ -47,19 +49,40 @@ object Desligamento {
 
     /** Marca para daqui a [minutos]. Marcar de novo substitui o anterior (não soma). */
     fun agendar(ctx: Context, minutos: Int) {
-        val em = System.currentTimeMillis() + minutos * 60_000L
+        val agora = System.currentTimeMillis()
+        val em = agora + minutos * 60_000L
         prefs(ctx).edit().putLong(CHAVE, em).putInt(CHAVE_MIN, minutos).apply()
+        SonoSuave.parar(ctx)
+        armarEtapas(ctx, em, agora, suaveJa = true)
+        Log.i(TAG, "a TV desliga em $minutos min")
+    }
+
+    /**
+     * Arma o aviso (1 min antes, só se ainda dá), a descida suave (5 min antes; se já está dentro dos 5 min, começa já
+     * quando [suaveJa]) e o desligar, para [em].
+     */
+    private fun armarEtapas(ctx: Context, em: Long, agora: Long, suaveJa: Boolean) {
         val am = ctx.getSystemService(AlarmManager::class.java)
         // Exato quando pode (USE_EXACT_ALARM no build do site; na Play só SCHEDULE_EXACT_ALARM, que o Android 14 nega
         // até o shell próprio liberar). Sem ele, [armar] cai no inexato em vez de derrubar o app (caça 02/12/2026).
-        if (minutos >= 2) armar(am, em - AVISO_MS, pendente(ctx, ACAO_AVISO))
+        if (em - AVISO_MS >= agora + 60_000L) armar(am, em - AVISO_MS, pendente(ctx, ACAO_AVISO))
         // Desligar suave: a descida começa 5 min antes (ou já, se o timer é mais curto que isso).
-        SonoSuave.parar(ctx)
-        if (minutos * 60_000L > SonoSuave.DURACAO_MS)
-            armar(am, em - SonoSuave.DURACAO_MS, pendente(ctx, ACAO_SUAVE))
-        else SonoSuave.comecar(ctx, em)
+        if (em - SonoSuave.DURACAO_MS > agora) armar(am, em - SonoSuave.DURACAO_MS, pendente(ctx, ACAO_SUAVE))
+        else if (suaveJa) SonoSuave.comecar(ctx, em)
         armar(am, em, pendente(ctx, ACAO_DESLIGAR))
-        Log.i(TAG, "a TV desliga em $minutos min")
+    }
+
+    /**
+     * Depois de reiniciar a TV (BootReceiver): o Android esqueceu os alarmes do timer de sono. Ainda no futuro, arma de
+     * novo (sem começar a descida suave na hora do boot); já passou, limpa (a HOME não mostra mais "desliga às ...").
+     */
+    fun reagendar(ctx: Context) {
+        val em = prefs(ctx).getLong(CHAVE, 0)
+        if (em <= 0) return
+        val agora = System.currentTimeMillis()
+        if (em <= agora) { prefs(ctx).edit().remove(CHAVE).remove(CHAVE_MIN).apply(); Log.i(TAG, "timer de sono venceu com a TV fora: limpo"); return }
+        armarEtapas(ctx, em, agora, suaveJa = false)
+        Log.i(TAG, "timer de sono armado de novo: desliga em ${(em - agora) / 60_000} min")
     }
 
     /** Alarme exato se o sistema deixa; senão o inexato (minutos de folga, mas a TV desliga). Nunca lança. */

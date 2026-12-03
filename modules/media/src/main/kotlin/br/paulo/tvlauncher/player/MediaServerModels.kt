@@ -32,7 +32,11 @@ import kotlinx.serialization.json.JsonElement
     @SerialName("ImageTags") val imageTags: JsonElement? = null,
 )
 
-@Serializable class JellyfinItems(@SerialName("Items") @Serializable(with = JellyfinItemListSer::class) val items: List<JellyfinItem?>? = null)
+@Serializable class JellyfinItems(
+    @SerialName("Items") @Serializable(with = JellyfinItemListSer::class) val items: List<JellyfinItem?>? = null,
+    /** Quantos itens a pasta tem ao todo (a lista vem em páginas: MediaPaging). */
+    @SerialName("TotalRecordCount") val total: TmInt = null,
+)
 
 object JellyfinItemListSer : TolerantList<JellyfinItem>(JellyfinItem.serializer())
 
@@ -80,6 +84,8 @@ object JellyfinUserObj : TolerantObject<JellyfinUser>(JellyfinUser.serializer())
 @Serializable class PlexContainer(
     @SerialName("Metadata") @Serializable(with = PlexMetadataListSer::class) val metadata: List<PlexMetadata?>? = null,
     @SerialName("Directory") @Serializable(with = PlexDirectoryListSer::class) val directories: List<PlexDirectory?>? = null,
+    /** Quantos itens a pasta tem ao todo, quando a lista vem em páginas (X-Plex-Container-Start/Size; MediaPaging). */
+    val totalSize: TmInt = null,
 )
 
 @Serializable class PlexRoot(@SerialName("MediaContainer") @Serializable(with = PlexContainerSer::class) val container: PlexContainer? = null)

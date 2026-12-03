@@ -67,7 +67,7 @@ internal fun PainelWeb.restaurarCompleto(req: Requisicao, token: String?, ip: St
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
     val senha = o.optString("senha"); val arquivo = o.optString("arquivo")
     return try {
-        restaurarTexto(arquivo, token, ip, "restaurar backup completo") { BackupCompleto.importar(app, it, senha) }
+        restaurarTexto(arquivo, token, ip, "restaurar backup completo", completo = true) { BackupCompleto.importar(app, it, senha) }
     } catch (e: CofreBackup.SenhaErrada) {
         PainelArmazem.registrar(app, ip, "restaurar backup completo", "senha errada")
         erro(400, "senha do backup errada (ou o arquivo foi alterado)")
@@ -215,15 +215,19 @@ internal fun PainelWeb.driveRestaurar(req: Requisicao, token: String?, ip: Strin
         return erro(502, "o Drive não entregou a cópia: ${e.message ?: e.javaClass.simpleName}")
     }
     return try {
-        restaurarTexto(texto, token, ip, "restaurar do Google Drive") { BackupCompleto.importar(app, it, senha) }
+        restaurarTexto(texto, token, ip, "restaurar do Google Drive", completo = true) { BackupCompleto.importar(app, it, senha) }
     } catch (e: CofreBackup.SenhaErrada) {
         PainelArmazem.registrar(app, ip, "restaurar do Google Drive", "senha errada")
         erro(400, "senha do backup errada (ou o arquivo foi alterado)")
     }
 }
 
-/** Restaura um backup já lido (do arquivo enviado ou de uma cópia automática). [acao] vai para o registro. */
-internal fun PainelWeb.restaurarTexto(texto: String, token: String?, ip: String, acao: String,
+/**
+ * Restaura um backup já lido (do arquivo enviado ou de uma cópia automática). [acao] vai para o registro.
+ * [completo] = backup completo: a "cópia de antes" em Backup (BackupConfig.arquivoAnterior) só tem o básico (grade,
+ * despertador, DNS e rotinas), então, se o desfazer não voltar tudo, o painel não a oferece como se desfizesse a restauração.
+ */
+internal fun PainelWeb.restaurarTexto(texto: String, token: String?, ip: String, acao: String, completo: Boolean = false,
                            importar: (String) -> Int = { BackupConfig.importar(app, it) }): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
     val n = try {
@@ -235,7 +239,8 @@ internal fun PainelWeb.restaurarTexto(texto: String, token: String?, ip: String,
         return erro(400, "backup recusado: ${e.message}")
     } catch (e: br.paulo.tvlauncher.backup.BackupConfig.DesfazerIncompleto) {
         PainelArmazem.registrar(app, ip, acao, "falhou e não voltou tudo: ${e.cause}")
-        return erro(500, "a restauração falhou na TV (${e.cause?.javaClass?.simpleName}) e nem tudo voltou como estava: baixe a cópia de antes em Backup")
+        return erro(500, if (completo) "a restauração falhou na TV (${e.cause?.javaClass?.simpleName}) e nem tudo voltou como estava: confira as configurações ou restaure de novo um backup completo"
+            else "a restauração falhou na TV (${e.cause?.javaClass?.simpleName}) e nem tudo voltou como estava: baixe a cópia de antes em Backup")
     } catch (e: Exception) {
         PainelArmazem.registrar(app, ip, acao, "falhou: $e")
         return erro(500, "a restauração falhou na TV (${e.javaClass.simpleName}); as configurações de antes foram mantidas")
@@ -275,6 +280,10 @@ internal fun PainelWeb.receberDeOutraTv(req: Requisicao, ip: String): Resposta {
         return erro(400, "a TV nova recusou: ${e.message}")
     } catch (e: MudarDeTv.NaoEsperando) {
         return erro(410, "esta TV não está esperando")
+    } catch (e: br.paulo.tvlauncher.backup.BackupConfig.DesfazerIncompleto) {
+        // Não é "nada mudou": o desfazer não voltou tudo (o mesmo aviso do restaurar completo).
+        PainelArmazem.registrar(app, ip, "trazer de outra TV", "falhou e não voltou tudo: ${e.cause}")
+        return erro(500, "a restauração falhou na TV (${e.cause?.javaClass?.simpleName}) e nem tudo voltou como estava: confira as configurações ou restaure de novo um backup completo")
     } catch (e: Exception) {
         PainelArmazem.registrar(app, ip, "trazer de outra TV", "falhou: $e")
         return erro(500, "a restauração falhou na TV nova (${e.javaClass.simpleName}); nada mudou")

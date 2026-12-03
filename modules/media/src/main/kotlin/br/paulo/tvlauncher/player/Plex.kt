@@ -167,7 +167,12 @@ object Plex {
             else -> {
                 require(caminhoValido(pai)) { "caminho inválido" }
                 val sep = if (pai.contains('?')) '&' else '?'
-                lerItens(pedir("${c.servidor}$pai${sep}X-Plex-Container-Start=0&X-Plex-Container-Size=5000", cab), c)
+                // Em páginas (caça r27): o pedido único parava em 5 mil itens e, com os metadados de cada filme, passava
+                // do teto da resposta (a pasta inteira dava erro).
+                val l = MediaPaging.collect({ "${it.id}|${it.url}" }) { inicio ->
+                    lerPagina(pedir("${c.servidor}$pai${sep}X-Plex-Container-Start=$inicio&X-Plex-Container-Size=${MediaPaging.PAGE}", cab), c)
+                }
+                l.filter { it.pasta } + l.filter { !it.pasta }
             }
         }
     }
@@ -186,8 +191,11 @@ object Plex {
     }
 
     /** Itens do Plex. Com arquivo (Media > Part) = tocável; sem = pasta (série, temporada, álbum), aberta pelo "key". */
-    fun lerItens(texto: String, c: ContaMidia, comSerie: Boolean = false): List<Upnp.Entrada> {
-        val mc = TmdbJson.top(texto, PlexRoot.serializer())?.container ?: return emptyList()
+    fun lerItens(texto: String, c: ContaMidia, comSerie: Boolean = false): List<Upnp.Entrada> = lerPagina(texto, c, comSerie).items
+
+    /** Como [lerItens], com quantos itens vieram e o total da pasta (totalSize), para pedir a próxima página. */
+    fun lerPagina(texto: String, c: ContaMidia, comSerie: Boolean = false): MediaPaging.Page<Upnp.Entrada> {
+        val mc = TmdbJson.top(texto, PlexRoot.serializer())?.container ?: return MediaPaging.Page(emptyList(), 0, null)
         val lista = ArrayList<Upnp.Entrada>()
         for (o in mc.metadata.orEmpty().filterNotNull()) {
             val nome = nomeExibido(o, comSerie)
@@ -215,7 +223,8 @@ object Plex {
             val chave = o.key.orEmpty().let { k -> if (k.startsWith("/")) k else null } ?: continue
             if (caminhoValido(chave)) lista += Upnp.Entrada(chave, o.title.orEmpty().ifBlank { "?" }, true, null, Upnp.Tipo.PASTA, null)
         }
-        return lista.filter { it.pasta } + lista.filter { !it.pasta }
+        val recebidos = mc.metadata.orEmpty().size + mc.directories.orEmpty().size
+        return MediaPaging.Page(lista.filter { it.pasta } + lista.filter { !it.pasta }, recebidos, mc.totalSize)
     }
 
     /** "T2E5 · Episódio" (com a série na frente no Continuar), "Filme (2021)", "Álbum" etc. */

@@ -9,7 +9,9 @@ import android.content.Intent
 import android.os.PowerManager
 import android.os.SystemClock
 import android.util.Log
+import br.paulo.tvlauncher.alarm.AutoDesligarRegra
 import br.paulo.tvlauncher.alarm.Despertador
+import br.paulo.tvlauncher.alarm.RingingAlarm
 import br.paulo.tvlauncher.network.Cenas
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
 import org.json.JSONArray
@@ -103,10 +105,25 @@ object Rotinas {
         ctx, 3, TvScreens.intent(ctx, TvScreens.ROUTINE_RECEIVER).putExtra(EXTRA_ID, id),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
-    /** [desde]: a conta começa aí (padrão: agora). O rodar passa a hora da rotina que acabou de rodar (ver lá). */
-    fun agendar(ctx: Context, desde: Long = System.currentTimeMillis()) {
+    /**
+     * [desde]: a conta começa aí (padrão: agora). O rodar passa a hora da rotina que acabou de rodar (ver lá).
+     * [recuperar] = false na restauração de backup: a rotina "armada" que veio no arquivo é de outra hora (ou de outra
+     * TV) e não roda aqui sozinha.
+     */
+    fun agendar(ctx: Context, desde: Long = System.currentTimeMillis(), recuperar: Boolean = true) {
         val am = ctx.getSystemService(AlarmManager::class.java) ?: return
         val sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        // A armada passou da hora há pouco (até 15 min) sem rodar: a TV reiniciou bem na hora, ou o alarme inexato da
+        // Play ainda não tinha chegado quando a HOME reagendou. Roda já; antes o agendar abaixo a empurrava para amanhã
+        // (a de "uma vez" rodava amanhã sozinha). O rodar agenda a seguinte (caça 03/12/2026).
+        val armadaId = sp.getInt(ARMADA_ID, 0)
+        val armadaEm = sp.getLong(ARMADA_EM, 0)
+        // Só se ela ainda existe e está ligada: desligar a rotina logo depois da hora também passa por aqui (gravar).
+        if (recuperar && recuperavel(armadaId, armadaEm, System.currentTimeMillis()) && listar(ctx).any { it.id == armadaId && it.ativa }) {
+            Log.w(TAG, "rotina $armadaId não rodou na hora: rodando agora")
+            rodar(ctx, armadaId, peloAlarme = true)
+            return
+        }
         // "Uma vez" que perdeu a hora (TV desligada da tomada, sem alarme naquele minuto): desliga em vez de rodar amanhã
         // (caça 02/12/2026; o Despertador já fazia isso no AlarmePerdido).
         perdida(sp.getInt(ARMADA_ID, 0), sp.getLong(ARMADA_EM, 0), System.currentTimeMillis(), listar(ctx))?.let { id ->
@@ -139,6 +156,15 @@ object Rotinas {
         return todas.firstOrNull { it.id == id && it.ativa && it.dias == 0 }?.id
     }
 
+    /** A rotina armada para [em] já devia ter rodado, há no máximo 15 min (ainda vale rodar agora)? Puro. */
+    fun recuperavel(id: Int, em: Long, agora: Long): Boolean =
+        id != 0 && em > 0L && em <= agora && agora - em <= 15 * 60_000L
+
+    /** O mesmo toque de rotina rodando duas vezes (o alarme e o [agendar] que recuperou, quase juntos)? Puro. */
+    fun repetida(peloAlarme: Boolean, previsto: Long, rodouEm: Long): Boolean = peloAlarme && previsto > 0 && previsto == rodouEm
+
+    private const val RODOU_EM = "rodou_em"
+
     // ---------------------------------------------------------------- rodar
 
     /** Hora (relógio desde o boot) da última tecla do controle, vista pelo serviço de acessibilidade. */
@@ -155,6 +181,9 @@ object Rotinas {
 
     /** Chamado pelo RotinaReceiver na hora marcada (e pelo adb, para testar). */
     fun rodar(ctx: Context, id: Int, peloAlarme: Boolean = false) {
+        // A armada vai rodar (ou sumiu): o agendar logo abaixo não a recupera de novo.
+        val sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        sp.edit().remove(ARMADA_ID).remove(ARMADA_EM).apply()
         val todas = listar(ctx)
         val r = todas.firstOrNull { it.id == id }
         if (r == null) { agendar(ctx); return }
@@ -174,6 +203,14 @@ object Rotinas {
             return
         }
         val previsto = horaPrevista(r, agora)
+        // Conferir e marcar juntos: a HOME (fila de fundo) e o RotinaReceiver (thread da tela) podem chegar no mesmo instante.
+        val jaRodou = synchronized(this) {
+            repetida(peloAlarme, previsto, sp.getLong(RODOU_EM, 0)).also { if (!it && peloAlarme) sp.edit().putLong(RODOU_EM, previsto).apply() }
+        }
+        if (jaRodou) {
+            Log.i(TAG, "rotina $id já rodou neste horário: não repito")
+            agendar(ctx, maxOf(previsto, agora - 5 * 60_000L)); return
+        }
         // Só há UM alarme no sistema (o da mais próxima). Duas rotinas no mesmo minuto: rodam juntas aqui; antes, a
         // segunda era empurrada para o dia seguinte pelo agendar logo abaixo, e nunca rodava (revisão de 15/11/2026).
         val juntas = listOf(r) + mesmoHorario(todas, r, previsto)
@@ -205,11 +242,13 @@ object Rotinas {
         when (r.acao) {
             // Tela já acesa e sem protetor = alguém pode estar vendo um filme: "ligar" não tem o que fazer, e abrir a
             // HOME por cima tiraria a pessoa do filme. Com o protetor de tela na frente, acorda normalmente.
-            Acao.LIGAR -> if (deveAcordar(r.acao, telaAcesa(ctx), protetorNaTela(ctx), JanelaNaFrente.pacote, ctx.packageName)) acordar(ctx, null)
+            // Com o despertador tocando a TV já acordou: abrir a HOME por cima mandaria o alarme para a soneca.
+            Acao.LIGAR -> if (RingingAlarm.active) Log.i(TAG, "despertador tocando: LIGAR não faz nada")
+                else if (deveAcordar(r.acao, telaAcesa(ctx), protetorNaTela(ctx), JanelaNaFrente.pacote, ctx.packageName)) acordar(ctx, null)
                 else Log.i(TAG, "tela já acesa: LIGAR não faz nada (não interrompo quem está vendo)")
             Acao.ABRIR -> acordar(ctx, r.pacote.ifBlank { null })
-            Acao.DESLIGAR -> if (podeDesligar(r.ocioso, minutosSemTecla(), TvAccessibility.on)) desligar(ctx)
-                else Log.i(TAG, "não desliguei: alguém mexeu no controle há ${minutosSemTecla()} min (limite ${r.ocioso})")
+            Acao.DESLIGAR -> if (podeDesligar(r.ocioso, minutosSemTecla(), TvAccessibility.on, midiaTocando(ctx))) desligar(ctx)
+                else Log.i(TAG, "não desliguei: alguém mexeu no controle há ${minutosSemTecla()} min ou há som tocando (limite ${r.ocioso})")
             // Não acende a tela por conta própria: a cena decide (ex.: "Noite" só apaga a luz).
             Acao.CENA -> Log.i(TAG, Cenas.rodar(ctx, r.cena, "rotina"))
         }
@@ -218,9 +257,19 @@ object Rotinas {
     /**
      * Desligar com condição de ócio: sem o serviço de acessibilidade ninguém vê as teclas, então "ninguém mexeu" não
      * dá para saber; nesse caso NÃO desliga (desligaria no meio do filme). Sem condição (0), desliga sempre.
+     * Com som tocando ([midiaTocando]: filme, TV ao vivo, YouTube) quem assiste um filme não aperta tecla: aí só desliga
+     * depois do teto do "Desligar sem uso" (AutoDesligarRegra.TETO_MIDIA_MIN, ou o tempo escolhido se for maior).
+     * Antes desligava no meio do filme, o que o próprio ajuste promete não fazer (caça 03/12/2026).
      */
-    fun podeDesligar(ocioso: Int, minutosSemTecla: Long, vejoTeclas: Boolean) =
-        ocioso <= 0 || (vejoTeclas && minutosSemTecla >= ocioso)
+    fun podeDesligar(ocioso: Int, minutosSemTecla: Long, vejoTeclas: Boolean, midiaTocando: Boolean = false): Boolean {
+        if (ocioso <= 0) return true
+        val exigido = if (midiaTocando) maxOf(ocioso, AutoDesligarRegra.TETO_MIDIA_MIN) else ocioso
+        return vejoTeclas && minutosSemTecla >= exigido
+    }
+
+    /** Algum app está tocando som agora (o mesmo sinal do "Desligar sem uso"). */
+    private fun midiaTocando(ctx: Context) =
+        runCatching { ctx.getSystemService(android.media.AudioManager::class.java)?.isMusicActive == true }.getOrDefault(false)
 
     /**
      * A rotina deve abrir a tela de acordar? Só o LIGAR depende do estado: pula SÓ quando há sinal de alguém vendo algo,
@@ -251,8 +300,9 @@ object Rotinas {
     private fun acordar(ctx: Context, pacote: String?) {
         // A tela própria acende a tela (setTurnScreenOn) e então abre o app. Vinda de segundo plano: liberado porque o
         // launcher tem a permissão de sobreposição (como o BootReceiver).
+        // Com o despertador tocando, espera ele ser parado (abrir por cima o mandava para a soneca; RingingAlarm).
         try {
-            ctx.startActivity(Intent().setClassName(ctx, AppIdentity.className("RotinaAcordarActivity"))
+            RingingAlarm.startOrQueue(ctx, Intent().setClassName(ctx, AppIdentity.className("RotinaAcordarActivity"))
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
                 .putExtra("pacote", pacote))
         } catch (e: Exception) { Log.w(TAG, "não consegui acordar a TV: $e") }

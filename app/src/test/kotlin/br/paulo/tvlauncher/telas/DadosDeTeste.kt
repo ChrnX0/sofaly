@@ -73,7 +73,7 @@ object DadosDeTeste {
         val fonte = PlayerArmazem.fontes(ctx).firstOrNull { it.nome == NOME_LISTA }
             ?: PlayerArmazem.adicionar(ctx, NOME_LISTA, FonteTv.TIPO_M3U, "http://192.168.0.5:8000/lista.m3u").getOrThrow()
         val canais = M3u.ler(m3u(l))
-        File(PlayerArmazem.pasta(ctx), "${fonte.id}.canais.json").writeText(PlayerDados.canaisParaJson(canais, fonte))
+        PlayerArmazem.arquivoCanais(ctx, fonte).writeText(PlayerDados.canaisParaJson(canais, fonte))
     }
 
     private const val NOME_LISTA = "Lista da casa"

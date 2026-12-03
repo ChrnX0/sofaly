@@ -2580,6 +2580,7 @@ traduzirPainelCom({T:{
 ["^acesso revogado: (.+)$","přístup odebrán: $1"],
 ["^acesso de fora de casa revogado: (.+)$","přístup mimo domov odebrán: $1"],
 ["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: baixe a cópia de antes em Backup$","obnovení na televizi selhalo ($1) a ne vše se vrátilo do původního stavu: stáhněte dřívější kopii v Záloze"],
+["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: confira as configurações ou restaure de novo um backup completo$","obnovení na televizi selhalo ($1) a ne vše se vrátilo do původního stavu: zkontrolujte nastavení nebo znovu obnovte úplnou zálohu"],
 ["^\\(guardada: (.+)\\)$","(uložený: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","Posledních 24 h: $1 dotazů, $2 blokováno ($3 %)."],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 blokováno)"],

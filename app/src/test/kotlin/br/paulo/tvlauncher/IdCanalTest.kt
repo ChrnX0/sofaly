@@ -92,4 +92,30 @@ class IdCanalTest {
         val t = M3u.ler("#EXTINF:-1 tvg-id=\"x\",A\nhttp://e.invalid/1\n#EXTINF:-1 tvg-id=\"x\",A\nhttp://e.invalid/2\n")
         assertEquals(listOf("x", "x#2"), t.map { it.id })
     }
+
+    /**
+     * Caça r27 (media-3): canal bloqueado sozinho ("n:...") ganha uma cópia com o mesmo nome na mesma categoria e as
+     * duas viram "n:...#<url>". O bloqueio (e o favorito) vai para as duas; e volta ao canal quando a cópia sai.
+     */
+    @Test fun bloqueioSegueOCanalQueGanhouOuPerdeuCopia() {
+        val f = FonteTv("a1", "Lista", FonteTv.TIPO_M3U, "http://e.invalid/l.m3u")
+        val um = "#EXTINF:-1 group-title=\"G\",Canal X\nhttp://e.invalid/hd.ts?t=1\n"
+        val outro = "#EXTINF:-1 group-title=\"G\",Canal X\nhttp://e.invalid/sd.ts?t=1\n"
+        val antes = PlayerDados.juntar(listOf(f to M3u.ler(um)))
+        val bloqueado = antes.single().id
+        assertEquals("a1:n:canal x|g", bloqueado)
+        val depois = PlayerDados.juntar(listOf(f to M3u.ler(um + outro)))
+        assertTrue(depois.none { it.id == bloqueado })
+        val migrado = IdCanal.migrar(listOf(bloqueado, "a1:outro"), depois, setOf("a1"))!!
+        assertEquals(depois.map { it.id }.toSet() + "a1:outro", migrado.toSet())
+        // A cópia sai: o id com o resumo da URL volta a ser o do canal sozinho (o mesmo endereço).
+        val hd = depois.first { it.url.contains("hd") }.id
+        val sozinho = PlayerDados.juntar(listOf(f to M3u.ler(um)))
+        assertEquals(listOf("a1:n:canal x|g"), IdCanal.migrar(listOf(hd), sozinho, setOf("a1")))
+        // O id da cópia que saiu (outra URL) não passa para o canal que ficou.
+        val sd = depois.first { it.url.contains("sd") }.id
+        assertNull(IdCanal.migrar(listOf(sd), sozinho, setOf("a1")))
+        // Nada mudou: nada a gravar.
+        assertNull(IdCanal.migrar(listOf(bloqueado), antes, setOf("a1")))
+    }
 }

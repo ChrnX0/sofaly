@@ -409,6 +409,9 @@ class VodActivity : Activity() {
         raiz.addView(cortina, FrameLayout.LayoutParams(-1, -1))
         raiz.addView(montarBarra(intent.getStringExtra(EXTRA_TITULO).orEmpty()),
             FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM).apply { setMargins(dp(32), 0, dp(32), dp(26)) })
+        // A Ilha nos vídeos (03/12/2026): hora e avisos da casa no alto, só enquanto a barra está na tela.
+        raiz.addView(br.paulo.tvlauncher.player.PlayerIsland(this).also { it.seguir(barra) }.view,
+            FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply { topMargin = dp(Estilo.MARGEM_VERTICAL) })
         aviso = TextView(this).apply {
             textSize = 18f; setTextColor(papel); gravity = Gravity.CENTER; background = vidro(16)
             setPaddingRelative(dp(24), dp(16), dp(24), dp(16)); text = getString(R.string.vod_carregando)

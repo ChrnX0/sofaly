@@ -20,8 +20,10 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.alarm.AcenderTela
 import br.paulo.tvlauncher.alarm.AcordarOuvindo
+import br.paulo.tvlauncher.alarm.AlarmScreenLogic
 import br.paulo.tvlauncher.alarm.AlarmeGarantia
 import br.paulo.tvlauncher.alarm.Despertador
+import br.paulo.tvlauncher.alarm.RingingAlarm
 import br.paulo.tvlauncher.alarm.SomAlarme
 import br.paulo.tvlauncher.family.CanalDespertar
 import br.paulo.tvlauncher.network.Cenas
@@ -48,6 +50,12 @@ class AlarmeTocandoActivity : Activity() {
     private var nomeTimer = ""
     private val ui = Handler(Looper.getMainLooper())
     private var id = 0
+    /** O instante do toque (0 = sem hora, ex.: teste pelo adb): acha os alarmes marcados para o mesmo minuto. */
+    private var previsto = 0L
+    /** Título com o nome do alarme ou do timer: um timer que acaba durante este junta o nome dele aqui. */
+    private var titulo: TextView? = null
+    /** Esta tela pausou o "Ouvir" (rádio, podcast) para o fim do timer: devolve ao fechar. */
+    @Volatile private var pausouOuvir = false   // escrito na thread de fundo do calarOuvir, lido no onDestroy
     private var player: MediaPlayer? = null
     private var canal: androidx.media3.exoplayer.ExoPlayer? = null   // ideia 30: o áudio do último canal no lugar do som
     // O som suave já assumiu (20 s sem canal, ou erro): a busca da fonte que chega depois não abre mais nada. Antes ela
@@ -118,6 +126,7 @@ class AlarmeTocandoActivity : Activity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         id = intent.getIntExtra(Despertador.EXTRA_ID, 0)
         timer = intent.getBooleanExtra(EXTRA_TIMER, false)
+        previsto = intent.getLongExtra(AlarmeGarantia.EXTRA_PREVISTO, 0L)
         if (savedInstanceState == null) br.paulo.tvlauncher.observer.SofyBusTv.emit(this, br.paulo.tvlauncher.observer.SofyBus.Source.ALARM, if (timer) "timer_rang" else "rang", detail = if (timer) "" else id.toString())
         // Ideia 15 (estudo global 20/11): avisa no celular de quem cuida, se o aviso estiver ligado no painel (desligado de fábrica).
         if (!timer && savedInstanceState == null) Avisos.enviar(applicationContext, Avisos.Tipo.ALARME_TOCOU,
@@ -130,9 +139,10 @@ class AlarmeTocandoActivity : Activity() {
             // que chegou tarde demais (o relógio pulou para frente) não acorda a casa fora de hora: vira o aviso
             // "não tocou porque a TV estava desligada". Aberto pela conferência (EXTRA_JA_CONFERIDO): ela já decidiu
             // que ainda dá para tocar, então não confere o atraso de novo (uns segundos a mais não podem calar o alarme).
-            val previsto = intent.getLongExtra(AlarmeGarantia.EXTRA_PREVISTO, 0L)
             if (AlarmeGarantia.jaTocou(this, previsto)) { Log.i("TvLauncher.Alarme", "toque repetido (id $id): ignorado"); finish(); return }
-            if (!intent.getBooleanExtra(AlarmeGarantia.EXTRA_JA_CONFERIDO, false) && AlarmeGarantia.atrasado(previsto)) {
+            // Armado inexato (Play sem alarme exato): o Android entrega até 1 h depois, e isso não é "atrasado".
+            if (!intent.getBooleanExtra(AlarmeGarantia.EXTRA_JA_CONFERIDO, false) &&
+                AlarmeGarantia.atrasado(previsto, inexato = intent.getBooleanExtra(AlarmeGarantia.EXTRA_INEXATO, false))) {
                 Log.i("TvLauncher.Alarme", "toque chegou ${(System.currentTimeMillis() - previsto) / 60000} min atrasado: vira aviso")
                 AlarmeGarantia.desistiuAtrasado(this, id, previsto)
                 finish(); return
@@ -144,17 +154,20 @@ class AlarmeTocandoActivity : Activity() {
             if (savedInstanceState == null) nomeTimer = Timer.tocou(this)
             else nomeTimer = savedInstanceState.getString("nomeTimer", "")
         }
+        pausouOuvir = savedInstanceState?.getBoolean("pausouOuvir") == true
+        if (savedInstanceState == null) calarOuvir()
         setContentView(montar())
         tocarSom()
         ui.postDelayed(desistir, 10 * 60_000L)
         tocando = true
+        RingingAlarm.active = true   // rotina ou lembrete que abre tela sozinho espera esta fechar (não a manda para a soneca)
         TvWakeRetry.proxima(0)?.let { ui.postDelayed(ligarTv, it) }
         Log.i("TvLauncher.Alarme", if (timer) "timer acabou ('$nomeTimer')" else "tocando (id $id)")
     }
 
     // Recriada (TV ligando pelo HDMI-CEC): o nome do timer já saiu da lista em Timer.tocou, então vem daqui.
     override fun onSaveInstanceState(out: Bundle) {
-        super.onSaveInstanceState(out); out.putString("nomeTimer", nomeTimer)
+        super.onSaveInstanceState(out); out.putString("nomeTimer", nomeTimer); out.putBoolean("pausouOuvir", pausouOuvir)
         out.putParcelableArrayList(CHAVE_FILA, ArrayList(fila))
     }
 
@@ -188,10 +201,14 @@ class AlarmeTocandoActivity : Activity() {
             includeFontPadding = false
             gravity = Gravity.CENTER   // numa coluna vertical cada linha ocupa a largura toda: o texto precisa se centralizar
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        // Dois alarmes no mesmo minuto tocam nesta tela só: o nome de cada um aparece ("Paulo e Maria").
+        val nomes = if (alarme == null) "" else (listOf(alarme) + Despertador.juntos(this, id, previsto))
+            .map { it.nome.trim() }.filter { it.isNotEmpty() }.distinct().joinToString(getString(R.string.dur_e))
         coluna.addView(Estilo.texto(this, Estilo.Papel.TITULO,
-            if (timer) nomeTimer.ifBlank { getString(R.string.tm_tempo_esgotado) } else alarme?.nome?.takeIf { it.isNotBlank() } ?: getString(R.string.al_titulo)).apply {
+            if (timer) nomeTimer.ifBlank { getString(R.string.tm_tempo_esgotado) } else nomes.ifBlank { getString(R.string.al_titulo) }).apply {
             setPaddingRelative(0, dp(8), 0, dp(40))
             gravity = Gravity.CENTER
+            titulo = this
         })
         val parar = botao(getString(R.string.al_parar)) { parar() }
         val soneca = botao(getString(R.string.al_soneca)) { soneca() }
@@ -342,6 +359,24 @@ class AlarmeTocandoActivity : Activity() {
         ui.post(bipar)   // o bipar cria o ToneGenerator já no volume da rampa
     }
 
+    /**
+     * O som do "Ouvir" (rádio, podcast, som para dormir, no processo ":player") não pede o foco de áudio a este, e o
+     * alarme não pede foco a ninguém: os dois tocavam juntos, o ruído da noite por cima do despertador (caça 03/12/2026).
+     * Despertador: o Ouvir PARA (a noite acabou; acordar com a rádio toca pela própria tela). Timer: só PAUSA e volta
+     * quando a tela fecha (quem ouvia um podcast cozinhando continua de onde estava).
+     */
+    private fun calarOuvir() {
+        val app = applicationContext
+        val doTimer = timer
+        Fundo.rodar("alarme-ouvir") {
+            if (br.paulo.tvlauncher.listen.OuvirEstado.ler(app)?.tocando != true) return@rodar
+            Log.i("TvLauncher.Alarme", "Ouvir tocando: ${if (doTimer) "pausa" else "para"} para o alarme")
+            br.paulo.tvlauncher.listen.OuvirEstado.comandar(app,
+                if (doTimer) br.paulo.tvlauncher.listen.OuvirEstado.PAUSAR else br.paulo.tvlauncher.listen.OuvirEstado.PARAR)
+            if (doTimer) pausouOuvir = true   // direto: pelo runOnUiThread a tela podia fechar antes e o CONTINUAR não ia
+        }
+    }
+
     private fun pararSom() {
         player?.release()
         player = null
@@ -368,24 +403,26 @@ class AlarmeTocandoActivity : Activity() {
         br.paulo.tvlauncher.observer.SofyBusTv.emit(this, br.paulo.tvlauncher.observer.SofyBus.Source.ALARM, if (falar) "stopped" else "nobody_came")
         if (timer) { finish(); return }
         val alarme = Despertador.listar(this).firstOrNull { it.id == id }
-        val bomDia = alarme?.bomDia == true && falar
+        // Os outros alarmes do mesmo minuto tocaram nesta tela: o "Bom dia" e a cena de cada um também valem.
+        val todos = listOfNotNull(alarme) + Despertador.juntos(this, id, previsto)
+        val bomDia = todos.any { it.bomDia } && falar
         // Com o "Bom dia" falando logo em seguida, o volume da TV só volta ao que era depois que ele termina.
         if (bomDia) { AlarmeGarantia.devolverVolume(this, volume, AlarmeGarantia.ESPERA_BOM_DIA_MS); volume = null }
-        Despertador.tocou(this, id)
+        Despertador.tocou(this, id, previsto)
         // "Bom dia" (05/11/2026): abre a previsão, que fala a saudação, a hora, o tempo e a agenda de hoje.
         // Só no Parar: a soneca (e o Voltar, que é soneca) não fala nada, a pessoa quer dormir mais 10 min.
         if (bomDia) startActivity(Intent(this, PrevisaoActivity::class.java)
             .putExtra(PrevisaoActivity.EXTRA_BOM_DIA, true)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         // Cena ao parar (14/11/2026, ideia 5): acende a luz, abre o canal... Só no Parar de alguém (não no "ninguém apareceu").
-        if (falar && !alarme?.cena.isNullOrBlank()) Cenas.rodar(applicationContext, alarme!!.cena, "despertador")
+        if (falar) todos.map { it.cena }.filter { it.isNotBlank() }.distinct().forEach { Cenas.rodar(applicationContext, it, "despertador") }
         finish()
     }
 
     private fun soneca() {
         decidido = true
         br.paulo.tvlauncher.observer.SofyBusTv.emit(this, br.paulo.tvlauncher.observer.SofyBus.Source.ALARM, "snoozed", detail = id.toString())
-        Despertador.soneca(this, id)
+        Despertador.soneca(this, id, previsto = previsto)
         finish()
     }
 
@@ -412,25 +449,40 @@ class AlarmeTocandoActivity : Activity() {
 
     override fun onNewIntent(novo: Intent) {
         super.onNewIntent(novo)
-        val novoTimer = novo.getBooleanExtra(EXTRA_TIMER, false)
-        val mesmo = novoTimer == timer && (timer || novo.getIntExtra(Despertador.EXTRA_ID, 0) == id)
-        if (mesmo) return   // o mesmo toque de novo (ex.: o Android repetiu o pedido): já está tocando
-        Log.i("TvLauncher.Alarme", "outro toque chegou durante este: fica para depois")
-        fila.add(novo)
+        when (AlarmScreenLogic.novoToque(timer, id, novo.getBooleanExtra(EXTRA_TIMER, false), novo.getIntExtra(Despertador.EXTRA_ID, 0))) {
+            AlarmScreenLogic.NovoToque.MESMO -> return   // o mesmo toque de novo (ex.: o Android repetiu o pedido): já está tocando
+            AlarmScreenLogic.NovoToque.JUNTAR_TIMER -> {
+                // Outro timer acabou com esta tela aberta: tira os vencidos e ARMA o próximo (antes o pedido era jogado
+                // fora e o terceiro timer nunca tocava), e o nome dele aparece junto.
+                val mais = Timer.tocou(this)
+                Log.i("TvLauncher.Alarme", "outro timer acabou durante este ('$mais')")
+                nomeTimer = AlarmScreenLogic.juntarNomes(nomeTimer, mais, getString(R.string.dur_e))
+                titulo?.text = nomeTimer.ifBlank { getString(R.string.tm_tempo_esgotado) }
+                ui.removeCallbacks(desistir); ui.postDelayed(desistir, 10 * 60_000L)   // os 10 min contam do timer novo
+            }
+            AlarmScreenLogic.NovoToque.FILA -> {
+                Log.i("TvLauncher.Alarme", "outro toque chegou durante este: fica para depois")
+                fila.add(novo)
+            }
+        }
     }
 
     override fun onDestroy() {
         // Fechou sem decisão (o sistema encerrou a tela depois de ela começar a tocar): o toque conta como tocado, senão
         // um alarme de uma vez só ficava ligado e tocava de novo amanhã, e o próximo não era agendado.
-        if (isFinishing && tocando && !decidido && !timer) runCatching { Despertador.tocou(applicationContext, id) }
+        if (isFinishing && tocando && !decidido && !timer) runCatching { Despertador.tocou(applicationContext, id, previsto) }
         tocando = false
         ui.removeCallbacks(ligarTv)
         pararSom()
         ui.removeCallbacks(desistir)
-        // Abre os toques da fila só agora, com esta tela já fechada (senão o Android os entregaria a ela de novo).
-        if (isFinishing) for (i in fila) {
-            try { applicationContext.startActivity(Intent(i).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-            catch (e: Exception) { Log.w("TvLauncher.Alarme", "não reabri o toque da fila: $e") }
+        // Abre os toques da fila só agora, com esta tela já fechada (senão o Android os entregaria a ela de novo). Depois,
+        // o que rotinas e lembretes pediram para abrir enquanto o alarme tocava (RingingAlarm).
+        if (isFinishing) {
+            if (pausouOuvir) br.paulo.tvlauncher.listen.OuvirEstado.comandar(applicationContext, br.paulo.tvlauncher.listen.OuvirEstado.CONTINUAR)
+            for (i in fila + RingingAlarm.release()) {
+                try { applicationContext.startActivity(Intent(i).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                catch (e: Exception) { Log.w("TvLauncher.Alarme", "não reabri o toque da fila: $e") }
+            }
         }
         fila.clear()
         super.onDestroy()

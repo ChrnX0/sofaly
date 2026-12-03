@@ -44,18 +44,32 @@ object ServicosContas {
 
     private val trava = Any()
 
+    /** O arquivo das contas (o backup completo guarda uma cópia para desfazer, se a restauração falhar no meio). */
+    fun arquivo(ctx: Context) = File(PlayerArmazem.pasta(ctx), ARQUIVO)
+
     fun contas(ctx: Context): Map<Servico, ServicosFilmes.Conta> = synchronized(trava) {
-        runCatching {
-            val o = JSONObject(File(PlayerArmazem.pasta(ctx), ARQUIVO).readText())
-            ServicosFilmes.contasDeJson(PlayerArmazem.decifrar(o.getString("dados"), o.getString("iv")))
-        }.getOrDefault(emptyMap())
+        runCatching { lerOuFalhar(ctx) }.getOrDefault(emptyMap())
+    }
+
+    /**
+     * Como [contas], mas lança se o arquivo existe e não deu para ler ou decifrar (soluço do Keystore). Quem vai GRAVAR
+     * usa esta (caça r27, 03/12/2026; o mesmo conserto do MidiaArmazem): antes, renovar o Trakt ou sair do Simkl num
+     * soluço gravava só aquela conta (ou apagava o arquivo) e levava junto MDBList, OpenSubtitles e as outras.
+     */
+    private fun lerOuFalhar(ctx: Context): Map<Servico, ServicosFilmes.Conta> {
+        val arq = arquivo(ctx)
+        if (!arq.exists()) return emptyMap()
+        val o = JSONObject(arq.readText())
+        val claro = try { PlayerArmazem.decifrar(o.getString("dados"), o.getString("iv")) }
+            catch (e: Exception) { Log.w(TAG, "contas ilegíveis: ${e.javaClass.simpleName}"); throw e }
+        return ServicosFilmes.contasDeJson(claro)
     }
 
     fun conta(ctx: Context, s: Servico): ServicosFilmes.Conta? = contas(ctx)[s]
 
     private fun gravar(ctx: Context, contas: Map<Servico, ServicosFilmes.Conta>): Boolean = synchronized(trava) {
         runCatching {
-            val arq = File(PlayerArmazem.pasta(ctx), ARQUIVO)
+            val arq = arquivo(ctx)
             if (contas.isEmpty()) { arq.delete(); return@runCatching }
             val (dados, iv) = PlayerArmazem.cifrar(ServicosFilmes.contasParaJson(contas))
             val tmp = File(arq.path + ".tmp")
@@ -64,11 +78,33 @@ object ServicosContas {
         }.onFailure { Log.w(TAG, "não gravei as contas: ${it.javaClass.simpleName}") }.isSuccess
     }
 
+    /**
+     * Para GRAVAR: como [lerOuFalhar], mas um arquivo que nunca vai abrir (a tag GCM não confere, chave de outra instalação;
+     * ou nem é JSON) é posto de lado como servicos.json.ilegivel e a lista recomeça vazia. Sem isto entrar em qualquer
+     * serviço falhava para sempre (o mesmo do MidiaArmazem). Soluço do Keystore continua lançando: não apaga nada.
+     */
+    private fun lerParaGravar(ctx: Context): Map<Servico, ServicosFilmes.Conta> = try { lerOuFalhar(ctx) } catch (e: Exception) {
+        if (!nuncaVaiAbrir(e)) throw e
+        val arq = arquivo(ctx)
+        val deLado = File(arq.parentFile, "$ARQUIVO.ilegivel")
+        deLado.delete()
+        if (!arq.renameTo(deLado)) throw e
+        Log.w(TAG, "contas ilegíveis postas de lado ($ARQUIVO.ilegivel)")
+        emptyMap()
+    }
+
+    /** Erro de quem nunca vai abrir aqui (outra chave ou arquivo estragado), não de um soluço do Keystore. Pura. */
+    fun nuncaVaiAbrir(e: Throwable): Boolean = e is javax.crypto.AEADBadTagException || e is org.json.JSONException
+
+    /** Troca (ou tira, [c] null) uma conta. Arquivo ilegível por um soluço: não grava nada e devolve false (as outras ficam). */
     fun definir(ctx: Context, s: Servico, c: ServicosFilmes.Conta?): Boolean = synchronized(trava) {
-        val todas = contas(ctx).toMutableMap()
+        val todas = runCatching { lerParaGravar(ctx) }.getOrElse { return false }.toMutableMap()
         if (c == null) todas.remove(s) else todas[s] = c
         gravar(ctx, todas)
     }
+
+    /** Há contas gravadas que não deu para ler (Keystore fora, arquivo de outra instalação): o backup avisa em vez de calar. */
+    fun ilegivel(ctx: Context): Boolean = arquivo(ctx).exists() && contas(ctx).isEmpty()
 
     /** Para o backup completo (cifrado com a senha do backup). Null = nenhuma conta. */
     fun paraBackup(ctx: Context): String? = contas(ctx).takeIf { it.isNotEmpty() }?.let { ServicosFilmes.contasParaJson(it) }

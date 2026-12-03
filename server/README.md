@@ -48,6 +48,12 @@ O contrato de dados da Cloudflare (DPA v6.4, 03/04/2026) cobre UE, Reino Unido e
 cláusulas-padrão da ANPD (Res. 19/2024). Caixas de casas brasileiras ficam nos EUA: definir a base do art. 33 da LGPD
 (ex.: consentimento específico e destacado) ou pedir as cláusulas à Cloudflare.
 
+## Bot dos testadores (Telegram)
+
+`api/src/telegram.js`: o grupo do teste fechado da Play manda as mensagens para a fila particular de relatos
+(`/v1/reports`, tipo `tester`), responde `/instalar` e `/status`, posta o que mudou e as enquetes de sexta. Configuração
+e o que é do Paulo: `docs/play/tester-bot.md`.
+
 ## Testar
 
 ```sh

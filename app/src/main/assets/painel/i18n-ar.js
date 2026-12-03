@@ -2580,6 +2580,7 @@ traduzirPainelCom({T:{
 ["^acesso revogado: (.+)$","أُلغي الوصول: $1"],
 ["^acesso de fora de casa revogado: (.+)$","أُلغي الوصول من خارج المنزل: $1"],
 ["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: baixe a cópia de antes em Backup$","فشلت الاستعادة على التلفاز ($1) ولم يعد كل شيء كما كان: نزّل النسخة السابقة من النسخ الاحتياطي"],
+["^a restauração falhou na TV \\((.+)\\) e nem tudo voltou como estava: confira as configurações ou restaure de novo um backup completo$","فشلت الاستعادة على التلفاز ($1) ولم يعد كل شيء كما كان: راجع الإعدادات أو استعد نسخة احتياطية كاملة مرة أخرى"],
 ["^\\(guardada: (.+)\\)$","(محفوظ: $1)"],
 ["^Últimas 24 h: (\\d+) consultas, (\\d+) bloqueadas \\((\\d+)%\\)\\.$","آخر 24 ساعة: $1 استعلام، $2 محظور ($3%)."],
 ["^(.+): (\\d+) \\((\\d+) bloqueadas\\)$","$1: $2 ($3 محظور)"],
