@@ -11,12 +11,18 @@
 # o Atualizador só aceita tag "v<número>" (CanalAtualizacao.codigo) e arquivos sofaly-launcher*.apk; o "Promover" só
 # aceita tag v<número>. A variante Play também não se atualiza sozinha (BuildConfig.PLAY): instala-se de novo à mão.
 #
-# Rodar: Actions > "Play test" > Run workflow na main. Em outra branch só compila (chave de debug) e deixa o APK
-# como artefato, sem publicar: serve para ver se a variante Play compila.
+# Rodar: Actions > "Play test" > Run workflow na main. Em outra branch ou num PR só compila (chave de debug) e deixa
+# o APK como artefato, sem publicar: serve para ver se a variante Play compila.
 name: Play test
 
 on:
   workflow_dispatch:
+  # PR que mexe neste workflow ou no que só a variante Play usa: compila (sem chave, sem publicar) para ver se ela
+  # ainda monta. O CI de sempre nunca compila com -Pplay.
+  pull_request:
+    paths:
+      - '.github/workflows/play-test.yml'
+      - 'app/src/play/**'
 
 permissions:
   contents: read
