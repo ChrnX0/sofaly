@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.player.tocarArquivo
+import br.paulo.tvlauncher.player.voltarAoVivo
 import br.paulo.tvlauncher.cast.CastPlan
 import br.paulo.tvlauncher.network.CastAgora
 import br.paulo.tvlauncher.resources.R
