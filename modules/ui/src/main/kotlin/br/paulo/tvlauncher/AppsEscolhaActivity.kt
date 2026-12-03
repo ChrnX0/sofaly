@@ -10,6 +10,8 @@ import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.games.Jogos
 import br.paulo.tvlauncher.games.JogosTv
 import br.paulo.tvlauncher.home.Organizacao
+import br.paulo.tvlauncher.family.ModoHospede
+import br.paulo.tvlauncher.settings.VigiaDesfazer
 
 /**
  * Uma linha por app de TV, com OK para mudar (14/11/2026). Dois usos, mesma tela:

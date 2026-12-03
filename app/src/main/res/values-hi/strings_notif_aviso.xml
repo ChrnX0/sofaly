@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de ligar o ouvinte de notificações (Play): NotificacaoAvisoActivity. -->
+<resources>
+    <string name="notif_aviso_titulo">क्या Sofaly को सूचनाएँ पढ़ने दें?</string>
+    <string name="notif_aviso_texto">Sofaly आपके ऐप्स की सूचनाएँ (ऐप, शीर्षक और टेक्स्ट) पढ़ सकता है, ताकि उन्हें स्क्रीनसेवर और क्विक पैनल में दिखाए, और \"अभी चल रहा है\" के लिए देख सके कि दूसरे ऐप क्या चला रहे हैं (शीर्षक और कलाकार)। वे सिर्फ़ टीवी की मेमोरी में रहती हैं: Sofaly उन्हें न सहेजता है, न कहीं भेजता है। आप इसे कभी भी Android सेटिंग में \"सूचना एक्सेस\" से बंद कर सकते हैं।</string>
+    <string name="notif_aviso_sim">मैं सहमत हूँ</string>
+    <string name="notif_aviso_nao">अभी नहीं</string>
+</resources>

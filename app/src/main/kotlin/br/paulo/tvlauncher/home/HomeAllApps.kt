@@ -31,8 +31,8 @@ import br.paulo.tvlauncher.MainActivity.Companion.fichasHome
 import br.paulo.tvlauncher.MainActivity.DadosTodos
 import br.paulo.tvlauncher.home.HomeAppLoader.Item
 import br.paulo.tvlauncher.MainActivity.Opcao
-import br.paulo.tvlauncher.AppFailureReason
-import br.paulo.tvlauncher.PainelApps
+import br.paulo.tvlauncher.panel.AppFailureReason
+import br.paulo.tvlauncher.panel.PainelApps
 import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.resources.R

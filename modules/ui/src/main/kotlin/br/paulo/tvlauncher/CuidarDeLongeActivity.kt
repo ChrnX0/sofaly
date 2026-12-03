@@ -11,6 +11,8 @@ import br.paulo.tvlauncher.family.CuidarDeLonge
 import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.panel.PainelWeb
+import br.paulo.tvlauncher.family.CuidarDeLongeTv
+import br.paulo.tvlauncher.home.ExtrasPlugin
 
 /**
  * Configurações > Família > Cuidar de longe (ideias 77, 78, 79). Tudo desligado de fábrica. Aqui se escolhe quem recebe,

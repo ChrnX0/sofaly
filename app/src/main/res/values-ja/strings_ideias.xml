@@ -9,8 +9,6 @@
     <string name="trava_home_errado">PIN が違います</string>
     <string name="extras_cfg_det">夜間フィルターと就寝時間、キーテスター、キャリブレーション、その他のツール</string>
     <string name="extras_titulo">追加機能</string>
-    <string name="extras_ligado">オン</string>
-    <string name="extras_desligado">オフ</string>
     <string name="extras_JANELA_OTA">システムアップデートは夜間のみ（3〜5 時）</string>
     <string name="extras_TRAVAR_CRITICOS">ランチャーと VPN の「強制停止」と「データを削除」をブロック</string>
     <string name="extras_PIN_HOME">HOME の変更に PIN を要求</string>

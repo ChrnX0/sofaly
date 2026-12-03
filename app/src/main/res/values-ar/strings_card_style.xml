@@ -6,8 +6,6 @@
     <string name="ft_abrir_det">الخط والساعة ولون التمييز والزوايا، مباشرة</string>
     <string name="cs_destaque">لون التمييز</string>
     <string name="cs_cantos">الزوايا</string>
-    <string name="cs_brilho">توهج التركيز</string>
-    <string name="cs_tamanho">حجم الصليب</string>
     <string name="cs_ceu">سماوي</string>
     <string name="cs_lilas">ليلكي</string>
     <string name="cs_retos">حادة</string>
@@ -15,8 +13,6 @@
     <string name="cs_sem">متوقف</string>
     <string name="cs_suave">خفيف</string>
     <string name="cs_forte">قوي</string>
-    <string name="cs_menor">أصغر</string>
-    <string name="cs_maior">أكبر</string>
     <string name="bg_tintura">لون فوق الخلفية</string>
     <string name="bg_cor">لون الخلفية</string>
     <string name="bg_desfoque">تمويه الخلفية</string>

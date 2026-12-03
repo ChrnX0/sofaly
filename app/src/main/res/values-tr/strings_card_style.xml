@@ -6,8 +6,6 @@
     <string name="ft_abrir_det">Yazı tipi, saat, vurgu rengi ve köşeler, canlı</string>
     <string name="cs_destaque">Vurgu rengi</string>
     <string name="cs_cantos">Köşeler</string>
-    <string name="cs_brilho">Odak parıltısı</string>
-    <string name="cs_tamanho">Haç boyutu</string>
     <string name="cs_ceu">Gök</string>
     <string name="cs_lilas">Leylak</string>
     <string name="cs_retos">Düz</string>
@@ -15,8 +13,6 @@
     <string name="cs_sem">Kapalı</string>
     <string name="cs_suave">Hafif</string>
     <string name="cs_forte">Güçlü</string>
-    <string name="cs_menor">Daha küçük</string>
-    <string name="cs_maior">Daha büyük</string>
     <string name="bg_tintura">Arka plan üstü renk</string>
     <string name="bg_cor">Arka plan rengi</string>
     <string name="bg_desfoque">Arka plan bulanıklığı</string>

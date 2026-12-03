@@ -6,8 +6,6 @@
     <string name="ft_abrir_det">Police, heure, couleur d\'accent et coins, en direct</string>
     <string name="cs_destaque">Couleur d\'accent</string>
     <string name="cs_cantos">Coins</string>
-    <string name="cs_brilho">Halo du focus</string>
-    <string name="cs_tamanho">Taille de la croix</string>
     <string name="cs_ceu">Ciel</string>
     <string name="cs_lilas">Lilas</string>
     <string name="cs_retos">Droits</string>
@@ -15,8 +13,6 @@
     <string name="cs_sem">Désactivé</string>
     <string name="cs_suave">Doux</string>
     <string name="cs_forte">Fort</string>
-    <string name="cs_menor">Plus petite</string>
-    <string name="cs_maior">Plus grande</string>
     <string name="bg_tintura">Couleur sur le fond</string>
     <string name="bg_cor">Couleur du fond</string>
     <string name="bg_desfoque">Flou du fond</string>

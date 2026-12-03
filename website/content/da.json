@@ -26,7 +26,7 @@
   },
   "home": {
     "title": "Sofaly · Hyggelig tid med dit tv",
-    "description": "Sofaly er startskærmen til Google TV og Android TV: alt samlet i rækker (Se, Lyt, Spil, Apps), stor tekst og ingen reklamer.",
+    "description": "Sofaly er startskærmen til Google TV og Android TV: én bjælke med apps efter kategori, stor tekst og ingen reklamer.",
     "eyebrow": "Startskærm til Google TV og Android TV",
     "h1": "Hyggelig tid med dit tv.",
     "lead": "Sofaly erstatter dit tvs startskærm med et overskueligt kors: Se, Lyt, Spil og Apps, med stor tekst og uden reklamer. Den holder også øje med hjemmet, vækker dig og taler med din telefon.",
@@ -153,7 +153,7 @@
       [
         "access",
         "Også bedsteforældre",
-        "Stor tekst, en enkel tilstand, der siger appens navn, høj kontrast og skærmlæser. På 27 sprog."
+        "Stor tekst, en nem skærm, der siger appens navn, høj kontrast og skærmlæser. På 27 sprog."
       ],
       [
         "alarm",
@@ -281,14 +281,14 @@
   },
   "features": {
     "cross": [
-      "Rækkerne",
-      "Fortsæt, Se, Lyt, Spil og Apps, hver i sin egen række, den ene under den anden. Alt er synligt, med stor tekst.",
+      "Én bjælke med apps",
+      "Dine apps i én bjælke, med kategorien lige over (Værktøjer, Se, Lyt, Spil og Apps). ◀ ▶ vælger app, ▲ ▼ skifter kategori. Resten af skærmen er fri til din baggrund, med stor tekst.",
       "Det er startskærmen: den kommer frem, når du trykker på HOME."
     ],
     "continue": [
       "Fortsæt",
       "Ét sted at vende tilbage til det, du var i gang med: afsnittet, stationen, podcasten eller den sidste app.",
-      "En række på startskærmen."
+      "Slået fra som standard: slå det til under Værktøjer › Finjustering."
     ],
     "topbar": [
       "Topbjælke",
@@ -307,13 +307,13 @@
     ],
     "now-playing": [
       "Spiller nu",
-      "En pille øverst med omslag og titel på det, der spiller. OK sætter på pause eller fortsætter, hold OK nede for at åbne appen.",
+      "En ø øverst med omslag og titel på det, der spiller. OK sætter på pause eller fortsætter, hold OK nede for at åbne appen.",
       "Slå det til under Startskærm › Flere muligheder."
     ],
     "themes": [
       "Temaer og baggrunde",
-      "Mørkt, med kunsten fra det, der er i fokus. Galleri, med et maleri fra The Met hver dag. Himmel, med satellit og kort. Eller din egen baggrund, billede eller video. Baggrunde fra plugins virker også, som luftoptagelserne fra Overflight.",
-      "Mørkt, Galleri og Himmel i Basic; de andre i Pro."
+      "Mørkt, med kunsten fra det, der er i fokus. Galleri, med et maleri fra The Met hver dag. Den rigtige himmel, med satellit og kort. Eller din egen baggrund, billede eller video. Baggrunde fra plugins virker også, som luftoptagelserne fra Overflight.",
+      "Mørkt, Galleri, Den rigtige himmel og Min baggrund i Basic; de andre i Pro."
     ],
     "icons": [
       "Ikoner, du kan lide",
@@ -323,40 +323,40 @@
     "card-moon": [
       "Månefase",
       "Aftenens måne, og hvor meget af den der er oplyst, beregnet på selve tv'et uden internet.",
-      "I vejrudsigten, på pauseskærmen og på vejrikonet om natten. Indstillinger › Udseende."
+      "I vejrudsigten, på pauseskærmen og på vejrikonet om natten. Indstillinger › Startskærm."
     ],
     "card-countdown": [
       "Nedtælling",
       "Hvor mange dage der er tilbage til den dato, du vælger, eller til den næste helligdag.",
-      "I pillen øverst på skærmen. Indstillinger › Udseende."
+      "I øen øverst på skærmen. Indstillinger › Startskærm."
     ],
     "card-reminder": [
       "Påmindelse for hjemmet",
       "En note, der kommer igen på de ugedage, du vælger: genbrugsdag, medicin, en undervisningstime.",
-      "I pillen øverst på skærmen. Indstillinger › Udseende."
+      "I øen øverst på skærmen. Indstillinger › Startskærm."
     ],
     "card-status": [
       "Din tjenestes status",
       "Tv'et tjekker en adresse, du giver det, og viser, om den kører: hjemmeserveren, butikkens hjemmeside.",
-      "I pillen øverst på skærmen. Indstillinger › Udseende."
+      "I øen øverst på skærmen. Panel › Extras."
     ],
     "card-rates": [
       "Dagens kurser",
       "Valutaer, bitcoin og ether til dagens værdi, fra åbne officielle kilder.",
-      "Ved siden af vejret i topbjælken. Indstillinger › Udseende."
+      "Ved siden af vejret i topbjælken. Indstillinger › Startskærm."
     ],
     "card-match": [
       "Dit holds næste kamp",
       "Hvornår og mod hvem dit hold spiller næste gang, på et kort på startskærmen.",
-      "På startskærmen. Indstillinger › Udseende."
+      "På startskærmen, ved siden af Tv. Panel › Extras."
     ],
     "plugin-cards": [
       "Kort fra andre apps",
       "Ud over Sofalys egne kort sætter partnerapps deres på startskærmen: madleveringen, bussen, beskeden fra ejendommen.",
-      "Kortene vises sidst i Se."
+      "De vises på startskærmen; administrér dem i Indstillinger › Startskærm › Plugins."
     ],
     "network-library": [
-      "Fra computeren",
+      "Fra netværket",
       "Videoer, musik og billeder fra Plex, Jellyfin, Emby, mapper på pc eller NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drev, UPnP og USB-drev.",
       "Servere, der er tændt, og USB-drev dukker selv op; resten tilføjes under Tilføj."
     ],
@@ -387,8 +387,8 @@
     ],
     "auto-subtitles": [
       "Automatiske undertekster",
-      "Når der ikke er undertekster på dit sprog, oversætter tv'et dem, der findes.",
-      "Vælg det i afspillerens menu for undertekster."
+      "Når filmens lyd ikke er på dit sprog, leder tv'et selv efter undertekster på nettet.",
+      "Automatisk: du behøver ikke vælge dem. Indstillinger › Tv og film."
     ],
     "movie-pages": [
       "Komplette filmsider",
@@ -423,16 +423,16 @@
     "podcast-player": [
       "Afspiller i fuld skærm",
       "Stort omslag, kapitler, hastighed og en sovetimer, der stopper ved slutningen af afsnittet.",
-      "Lyt › Spiller nu › Åbn afspilleren."
+      "Lyt › Podcasts › OK på Fortsæt."
     ],
     "phone-sound": [
       "Lyd i dine hovedtelefoner",
       "Filmens lyd går til hovedtelefonerne på din telefon, synkront, så du kan se om aftenen uden at vække nogen.",
-      "Afspillerens ▼-menu › Lyd på telefonen."
+      "Afspillerens MENU-tast › Lyd i høretelefoner (telefon)."
     ],
     "games-hub": [
       "Alle dine spil ét sted",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch og tv'ets spil forlader apprækken og bor i Spil, grupperet i Cloud, Fra pc'en, Retro og På tv'et.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch og tv'ets spil forlader Apps og bor i Spil, grupperet i Cloud, Fra pc'en, Retro og På tv'et.",
       "Hold OK nede på et spil for at skifte dets gruppe."
     ],
     "pc-games": [
@@ -462,8 +462,8 @@
     ],
     "apps-top": [
       "Dine favoritter forrest",
-      "Apps viser de 8 apps, du åbner mest, og „Alle apps“ viser resten i et gitter.",
-      "I rækken Apps."
+      "De apps, du åbner mest, kommer først i hver kategori, og „Alle apps“ viser resten i et gitter.",
+      "På startskærmen."
     ],
     "apps-organize": [
       "På din måde",
@@ -496,7 +496,7 @@
       "Skærm og strøm › Sluk ved inaktivitet."
     ],
     "recipes": [
-      "Færdige opskrifter",
+      "Færdige scener",
       "Søvn, Sæbeopera og Kamp indstiller tv'et på én gang (lyd, skærm og beskeder). Ét OK anvender, et andet fortryder.",
       "Hurtigpanel."
     ],
@@ -537,7 +537,7 @@
     ],
     "forecast": [
       "Vejrudsigt i fuld skærm",
-      "De næste 24 timer, et regndiagram, 9 dage, luftkvalitet, solen og månen.",
+      "Nu og tips, de næste timer med risikoen for regn, 9 dage, detaljer, solen og månen.",
       "OK på vejret."
     ],
     "rain-alert": [
@@ -618,7 +618,7 @@
     "video-message": [
       "Videobeskeder",
       "En kort video fra familien vises på tv'et med afsenderens navn.",
-      "Fra panelet på telefonen."
+      "Sendt via familielinket."
     ],
     "web-panel": [
       "Panel på din telefon og computer",
@@ -711,9 +711,9 @@
       "Startskærm › Tekststørrelse."
     ],
     "simple-mode": [
-      "Enkel tilstand",
+      "Nem skærm",
       "Store kort, færre ting på skærmen og appens navn læst højt. Til dem, der synes, fjernbetjeningen er svær.",
-      "Startskærm › Flere muligheder."
+      "Indstillinger › Startskærm › Nem skærm."
     ],
     "read-aloud": [
       "Læs højt",
@@ -723,7 +723,7 @@
     "contrast": [
       "Høj kontrast",
       "Tekst med et kontrastforhold på 7:1, og alle skærme kan læses af Androids skærmlæser.",
-      "Følger tv'ets indstillinger for tilgængelighed."
+      "Indstillinger › Startskærm › Læsning › Høj kontrast."
     ],
     "no-ads": [
       "Ingen reklamer overhovedet",
@@ -748,7 +748,7 @@
     "usage": [
       "Internet pr. app",
       "Hvor meget internet hver app brugte, og hvem den talte med, gemt på tv'et i 7 dage.",
-      "Avanceret › Netværk."
+      "Avanceret › Extras › Værktøjer."
     ],
     "google-inside": [
       "Google virker fortsat",
@@ -758,7 +758,7 @@
     "motion": [
       "Animationer, der passer til dit tv",
       "Kraftige tv'er animerer alt; enklere animerer kun det, du har valgt, og sætter selv farten ned, når billeder tabes.",
-      "Indstillinger › Udseende."
+      "Indstillinger › Skærm og strøm."
     ],
     "frame-rate": [
       "Film uden hakken",
@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Test af internethastighed",
-      "Måler dit internet med ét tryk og viser Wi-Fi-signal, forsinkelse og hastighed i almindelige ord.",
+      "Måler dit internet med ét tryk, i almindelige ord. Wi-Fi-signal og forsinkelse findes i Diagnose.",
       "Indstillinger › Avanceret › Netværk."
     ]
   },
@@ -780,7 +780,7 @@
     "basic_who": "Til dem i sofaen",
     "pro_who": "Til den, der passer tv'et",
     "ultra_who": "Til hjemmet og familien",
-    "basic_text": "Startskærmen i rækker, afspilleren, Lyt, Spil, vækkeuret, pauseskærmen og al tilgængeligheden.",
+    "basic_text": "Startskærmen, afspilleren, Lyt, Spil, vækkeuret, pauseskærmen og al tilgængeligheden.",
     "pro_text": "Alt i Basic plus telefonen, automatiseringer, det smarte hjem, beskeder på afstand, færdige kort til startskærmen og fuld tilpasning.",
     "ultra_text": "Alt i Pro plus vejr fra tre modeller, komplette filmsider, automatiske undertekster, flere hjem og se sammen.",
     "includes": "Indeholder",

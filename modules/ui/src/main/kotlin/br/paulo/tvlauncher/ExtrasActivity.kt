@@ -27,6 +27,7 @@ import br.paulo.tvlauncher.privilege.ExtrasDO
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.ExtrasAbas
 import br.paulo.tvlauncher.settings.FiltroNoturno
+import br.paulo.tvlauncher.listen.TocandoAgoraTv
 
 /**
  * Ajustes finos e ferramentas das ideias de 10/11/2026 ([Extras]). As chaves liga/desliga foram para as abas das

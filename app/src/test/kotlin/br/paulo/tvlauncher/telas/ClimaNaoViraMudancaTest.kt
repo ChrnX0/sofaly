@@ -4,7 +4,7 @@ import android.content.Context
 import android.view.KeyEvent
 import androidx.test.platform.app.InstrumentationRegistry
 import br.paulo.tvlauncher.AppsEscolhaActivity
-import br.paulo.tvlauncher.Desfazer
+import br.paulo.tvlauncher.settings.Desfazer
 import br.paulo.tvlauncher.Prefs
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

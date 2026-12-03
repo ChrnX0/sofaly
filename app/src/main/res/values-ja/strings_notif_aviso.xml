@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de ligar o ouvinte de notificações (Play): NotificacaoAvisoActivity. -->
+<resources>
+    <string name="notif_aviso_titulo">Sofaly に通知の読み取りを許可しますか？</string>
+    <string name="notif_aviso_texto">Sofaly は、スクリーンセーバーとクイックパネルに表示するため、アプリの通知（アプリ名・タイトル・本文）を読み取り、「再生中」のため、ほかのアプリが再生しているもの（タイトルとアーティスト）を確認できます。通知はテレビのメモリ内にだけ残り、Sofaly は保存も送信もしません。Android の設定の「通知へのアクセス」からいつでもオフにできます。</string>
+    <string name="notif_aviso_sim">同意する</string>
+    <string name="notif_aviso_nao">今はしない</string>
+</resources>

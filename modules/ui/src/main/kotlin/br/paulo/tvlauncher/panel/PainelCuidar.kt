@@ -4,7 +4,7 @@ import br.paulo.tvlauncher.TvNotice
 import android.content.Context
 import br.paulo.tvlauncher.Avisos
 import br.paulo.tvlauncher.Config
-import br.paulo.tvlauncher.CuidarDeLongeTv
+import br.paulo.tvlauncher.family.CuidarDeLongeTv
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.NaoPerturbe
 import br.paulo.tvlauncher.family.CuidarDeLonge

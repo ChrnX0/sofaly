@@ -8,8 +8,6 @@
     <string name="trava_home_errado">Hibás PIN</string>
     <string name="extras_cfg_det">Az éjszakai szűrő és a lefekvési idő órái, gombtesztelő, kalibráció és más eszközök</string>
     <string name="extras_titulo">Extrák</string>
-    <string name="extras_ligado">be</string>
-    <string name="extras_desligado">ki</string>
     <string name="extras_JANELA_OTA">Rendszerfrissítések csak éjjel (3 és 5 óra között)</string>
     <string name="extras_TRAVAR_CRITICOS">A \"Kényszerített leállítás\" és az \"Adatok törlése\" letiltása a launcherhez és a VPN-hez</string>
     <string name="extras_PIN_HOME">PIN kérése a HOME módosításához</string>

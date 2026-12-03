@@ -4,8 +4,8 @@ import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 import br.paulo.tvlauncher.DeviceName
 import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.ConectarClaudeActivity
-import br.paulo.tvlauncher.CuidarDeLongeTv
-import br.paulo.tvlauncher.PainelApps
+import br.paulo.tvlauncher.family.CuidarDeLongeTv
+import br.paulo.tvlauncher.panel.PainelApps
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.backup.BackupAutomatico

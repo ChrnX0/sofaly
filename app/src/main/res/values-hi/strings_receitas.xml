@@ -5,7 +5,7 @@
     <string name="rec_subtitulo">जब चाहें वापस कर सकते हैं।</string>
     <string name="rec_cfg_det">दादी, बच्चों, गेमर या किराये के लिए तैयार सेटिंग्स। इन्हें कभी भी वापस किया जा सकता है।</string>
     <string name="rec_vo">दादी का टीवी</string>
-    <string name="rec_vo_det">बड़े कार्ड जिनका नाम बोला जाता है, बड़े अक्षर और मदद माँगें बटन।</string>
+    <string name="rec_vo_det">बड़े कार्ड जिनके नाम बोले जाते हैं, बड़े अक्षर और एक मदद माँगें बटन।</string>
     <string name="rec_criancas">बच्चों का टीवी</string>
     <string name="rec_criancas_det">सिर्फ़ बच्चों की सामग्री, सोने का समय और खेलें श्रेणी।</string>
     <string name="rec_gamer">गेमर का टीवी</string>

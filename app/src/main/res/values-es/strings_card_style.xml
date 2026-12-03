@@ -6,8 +6,6 @@
     <string name="ft_abrir_det">Letra, hora, color de realce y esquinas, en vivo</string>
     <string name="cs_destaque">Color de realce</string>
     <string name="cs_cantos">Esquinas</string>
-    <string name="cs_brilho">Brillo del foco</string>
-    <string name="cs_tamanho">Tamaño de la cruz</string>
     <string name="cs_ceu">Cielo</string>
     <string name="cs_lilas">Lila</string>
     <string name="cs_retos">Rectas</string>
@@ -15,8 +13,6 @@
     <string name="cs_sem">Apagado</string>
     <string name="cs_suave">Suave</string>
     <string name="cs_forte">Fuerte</string>
-    <string name="cs_menor">Más pequeña</string>
-    <string name="cs_maior">Más grande</string>
     <string name="bg_tintura">Color sobre el fondo</string>
     <string name="bg_cor">Color del fondo</string>
     <string name="bg_desfoque">Desenfoque del fondo</string>

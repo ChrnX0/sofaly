@@ -6,8 +6,6 @@
     <string name="ft_abrir_det">Carattere, ora, colore di risalto e angoli, dal vivo</string>
     <string name="cs_destaque">Colore di risalto</string>
     <string name="cs_cantos">Angoli</string>
-    <string name="cs_brilho">Bagliore del focus</string>
-    <string name="cs_tamanho">Dimensione della croce</string>
     <string name="cs_ceu">Cielo</string>
     <string name="cs_lilas">Lilla</string>
     <string name="cs_retos">Squadrati</string>
@@ -15,8 +13,6 @@
     <string name="cs_sem">Spento</string>
     <string name="cs_suave">Leggero</string>
     <string name="cs_forte">Forte</string>
-    <string name="cs_menor">Più piccola</string>
-    <string name="cs_maior">Più grande</string>
     <string name="bg_tintura">Colore sopra lo sfondo</string>
     <string name="bg_cor">Colore dello sfondo</string>
     <string name="bg_desfoque">Sfocatura dello sfondo</string>

@@ -1,9 +1,10 @@
 package br.paulo.tvlauncher
 
-import br.paulo.tvlauncher.AppFailureReason.Kind
+import br.paulo.tvlauncher.panel.AppFailureReason.Kind
 import br.paulo.tvlauncher.listen.Podcasts
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import br.paulo.tvlauncher.panel.AppFailureReason
 
 /**
  * Caça 02/12/2026 (ângulo idiomas): os motivos em português de ocultar/desinstalar um app e de seguir um podcast viram

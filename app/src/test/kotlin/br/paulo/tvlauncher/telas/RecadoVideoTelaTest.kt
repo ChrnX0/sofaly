@@ -3,7 +3,7 @@ package br.paulo.tvlauncher.telas
 import android.content.Context
 import android.content.Intent
 import androidx.test.platform.app.InstrumentationRegistry
-import br.paulo.tvlauncher.RecadoVideo
+import br.paulo.tvlauncher.family.RecadoVideo
 import br.paulo.tvlauncher.RecadoVideoActivity
 import java.io.File
 import org.json.JSONArray

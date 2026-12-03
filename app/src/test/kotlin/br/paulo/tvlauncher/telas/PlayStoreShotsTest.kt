@@ -11,7 +11,7 @@ import android.widget.FrameLayout
 import androidx.test.platform.app.InstrumentationRegistry
 import br.paulo.tvlauncher.BoasVindasActivity
 import br.paulo.tvlauncher.ConfigLauncherActivity
-import br.paulo.tvlauncher.CuidarDeLongeTv
+import br.paulo.tvlauncher.family.CuidarDeLongeTv
 import br.paulo.tvlauncher.CuidarTelaActivity
 import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.PrevisaoActivity
@@ -72,7 +72,7 @@ class PlayStoreShotsTest {
         br.paulo.tvlauncher.home.LayoutHome.definirIconesCruz(app, br.paulo.tvlauncher.home.IconeCruz.Estilo.LINHA)
 
         semRede { tela(MainActivity::class.java, "1-tela-inicial", home = true) }
-        descanso("2-descanso", linha = 3)
+        descanso("2-descanso", linha = 0)
         clima("3-clima")
         tela(BoasVindasActivity::class.java, "4-para-quem-e-a-tv")
         cuidar("5-cuidar-de-longe")
@@ -113,11 +113,13 @@ class PlayStoreShotsTest {
         Forecast.dadosDeTeste = ClimaTelaTest().previsao()
         val a = Robolectric.buildActivity(Activity::class.java).setup().get()
         android.provider.Settings.Global.putFloat(a.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
-        br.paulo.tvlauncher.screensaver.SleepingLook.set(a, br.paulo.tvlauncher.screensaver.SleepingLook.KEY_ISLAND, "CLASSIC")
+        // O jeito DE FÁBRICA (cartão ao lado da hora, #1127). A 1ª versão fixava CLASSIC, o descanso de antes, e o Paulo
+        // viu na loja "o descanso não é mais esse" (03/12/2026).
         val s = SleepingHome(a)
         a.setContentView(s.montar(), FrameLayout.LayoutParams(-1, -1))
         fun linhas(): Int = (a.window.decorView as ViewGroup).findViewById<ViewGroup>(android.R.id.content)?.let { contar(it) } ?: 0
-        repeat(150) { if (linhas() < 5) esperar(100) }
+        repeat(150) { if (linha > 0 && linhas() < 5) esperar(100) }
+        repeat(30) { esperar(100) }
         ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
         repeat(linha) { s.tecla(); s.mover(1); ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS) }
         salvar(a, nome)

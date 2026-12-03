@@ -77,9 +77,9 @@ object McpProtocolo {
                     ok(id, resultado("erro na TV: ${e.javaClass.simpleName}", true))
                 }
             }
-            "prompts/list" -> ok(id, JSONObject().put("prompts", JSONArray().apply { PROMPTS.forEach { put(it.json()) } }))
+            "prompts/list" -> ok(id, JSONObject().put("prompts", JSONArray().apply { prompts().forEach { put(it.json()) } }))
             "prompts/get" -> {
-                val p = PROMPTS.firstOrNull { it.nome == params.optString("name") } ?: return erro(id, -32602, "prompt desconhecido")
+                val p = prompts().firstOrNull { it.nome == params.optString("name") } ?: return erro(id, -32602, "prompt desconhecido")
                 val args = semNulos(params.optJSONObject("arguments"))
                 val faltando = p.argumentos.filter { it.third && args.optString(it.first).isBlank() }.map { it.first }
                 if (faltando.isNotEmpty()) return erro(id, -32602, "falta o argumento: ${faltando.joinToString()}")
@@ -121,6 +121,10 @@ object McpProtocolo {
             argumentos.forEach { put(JSONObject().put("name", it.first).put("description", it.second).put("required", it.third)) }
         })
     }
+
+    /** Os roteiros oferecidos nesta versão: na Play some o que depende de ferramenta tirada (ver_tela). */
+    fun prompts(play: Boolean = BuildConfig.PLAY): List<Prompt> =
+        PROMPTS.filter { it.nome != "o_que_esta_passando" || PlayPolicy.mcpToolAllowed("ver_tela", play) }
 
     val PROMPTS = listOf(
         Prompt("diagnosticar_tv", "Checkup completo da TV e da rede", emptyList()) {
@@ -171,7 +175,7 @@ object McpProtocolo {
      */
     fun navegacao(play: Boolean): String =
         if (PlayPolicy.mcpToolAllowed("tocar_elemento", play)) "elementos_na_tela + tocar_elemento (e controle_remoto quando o app não expõe elementos)"
-        else "controle_remoto (setas e OK), conferindo com ver_tela"
+        else "controle_remoto (setas e OK)"
 
     /** Argumento opcional mandado como JSON null = ausente. Sem isto, optString devolvia o texto "null" (o org.json do
      *  Android faz String.valueOf(NULL)) e a ferramenta usava "null" como título, pacote, caminho... (caça 02/12/2026). */

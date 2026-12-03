@@ -9,7 +9,7 @@ import android.util.Log
 import android.view.KeyEvent
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.CasaActivity
-import br.paulo.tvlauncher.CuidarDeLongeTv
+import br.paulo.tvlauncher.family.CuidarDeLongeTv
 import br.paulo.tvlauncher.EscolherAppActivity
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.PainelRapidoActivity

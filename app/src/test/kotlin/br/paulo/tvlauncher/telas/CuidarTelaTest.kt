@@ -10,7 +10,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.test.platform.app.InstrumentationRegistry
 import br.paulo.tvlauncher.CuidarDeLongeActivity
-import br.paulo.tvlauncher.CuidarDeLongeTv
+import br.paulo.tvlauncher.family.CuidarDeLongeTv
 import br.paulo.tvlauncher.CuidarTelaActivity
 import br.paulo.tvlauncher.family.CuidarDeLonge
 import java.io.File
