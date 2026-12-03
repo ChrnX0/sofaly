@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.panel
 
 import android.content.Context
+import br.paulo.tvlauncher.CastComandoReceiver
 import br.paulo.tvlauncher.cast.CastDevice
 import br.paulo.tvlauncher.cast.CastSession
 import br.paulo.tvlauncher.network.CastFiles
@@ -29,8 +30,9 @@ internal object PanelCast {
         val get = metodo == "GET"; val post = metodo == "POST"
         return when {
             get && rota == "aparelhos" -> aparelhos(app)
+            get && rota == "agora" -> pedirAoPlayer(app, CastComandoReceiver.ACAO_CONSULTA)
             get && rota == "estado" -> 200 to estado()
-            post && rota == "parar" -> { CastToTv.parar(); ultimoEstado = ""; PainelArmazem.registrar(app, ip, "transmitir: parar", "ok"); 200 to JSONObject().put("ok", true) }
+            post && rota == "parar" -> { CastToTv.parar(); ultimoEstado = ""; pedirAoPlayer(app, CastComandoReceiver.ACAO_PARAR); PainelArmazem.registrar(app, ip, "transmitir: parar", "ok"); 200 to JSONObject().put("ok", true) }
             post && rota == "enviar" -> enviar(app, consulta, ip)
             else -> null
         }
@@ -54,6 +56,15 @@ internal object PanelCast {
     private fun enviar(app: Context, q: Map<String, String>, ip: String): Pair<Int, JSONObject> {
         val destino = ultimos.firstOrNull { it.id == q["aparelho"] } ?: return 400 to JSONObject().put("erro", "procure as TVs de novo")
         val nome = q["nome"].orEmpty()
+        if (q["de"] == "agora") {
+            // O que toca está no processo :player (canal ao vivo ou rádio): ele monta o plano e envia (CastAgora).
+            val r = pedirAoPlayer(app, CastComandoReceiver.ACAO_ENVIAR) {
+                putExtra("host", destino.host); putExtra("porta", destino.port); putExtra("id", destino.id)
+                putExtra("nome", destino.name); putExtra("modelo", destino.model)
+            }
+            PainelArmazem.registrar(app, ip, "transmitir o que toca para ${destino.name.take(40)}", if (r.second.has("erro")) r.second.optString("erro") else "ok")
+            return if (r.second.optString("erro") == "nada") 409 to JSONObject().put("erro", "nada está tocando para transmitir") else r
+        }
         val arquivo = when (q["de"]) {
             "foto" -> FotosProtetor.listar(app).firstOrNull { it.name == nome }
             "video" -> VideosProtetor.listar(app).firstOrNull { it.name == nome }
@@ -72,5 +83,17 @@ internal object PanelCast {
         }
         PainelArmazem.registrar(app, ip, "transmitir ${q["de"]} ${nome.take(60)} para ${destino.name.take(40)}", "ok")
         return 200 to JSONObject().put("ok", true)
+    }
+
+    /** Manda o pedido ao `:player` (broadcast ordenado explícito) e espera a resposta em JSON por até 4 s. */
+    private fun pedirAoPlayer(app: Context, acao: String, extras: android.content.Intent.() -> Unit = {}): Pair<Int, JSONObject> {
+        val feito = CountDownLatch(1)
+        var texto: String? = null
+        val i = android.content.Intent(acao).setClassName(app.packageName, CastComandoReceiver::class.java.name).apply(extras)
+        app.sendOrderedBroadcast(i, null, object : android.content.BroadcastReceiver() {
+            override fun onReceive(c: Context, r: android.content.Intent) { texto = resultData; feito.countDown() }
+        }, android.os.Handler(android.os.Looper.getMainLooper()), android.app.Activity.RESULT_OK, null, null)
+        if (!feito.await(4, TimeUnit.SECONDS)) return 504 to JSONObject().put("erro", "o player não respondeu")
+        return 200 to (runCatching { JSONObject(texto.orEmpty().ifEmpty { "{}" }) }.getOrDefault(JSONObject()))
     }
 }

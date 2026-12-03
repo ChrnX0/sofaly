@@ -2374,6 +2374,8 @@ traduzirPainelCom({T:{
 "Nenhuma TV encontrada.":"Nem található tévé.",
 "Escolha a TV.":"Válaszd ki a tévét.",
 "Transmissão parada.":"Az átküldés leállt.",
+"Transmitir para outra TV":"Átküldés másik tévére",
+"nada está tocando para transmitir":"nincs lejátszás, amit át lehetne küldeni",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Eltávolít $1 alkalmazást?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Elrejt $1 alkalmazást?"],

@@ -2374,6 +2374,8 @@ traduzirPainelCom({T:{
 "Nenhuma TV encontrada.":"Телевизор не найден.",
 "Escolha a TV.":"Выберите телевизор.",
 "Transmissão parada.":"Трансляция остановлена.",
+"Transmitir para outra TV":"Транслировать на другой телевизор",
+"nada está tocando para transmitir":"ничего не воспроизводится, нечего транслировать",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Удалить приложения ($1)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Скрыть приложения ($1)?"],

@@ -3,6 +3,7 @@
 <resources>
     <string name="rec_titulo">ทีวีนี้สำหรับใคร</string>
     <string name="rec_subtitulo">ยกเลิกได้ทุกเมื่อ</string>
+    <string name="rec_cfg_det">การตั้งค่าสำเร็จรูปสำหรับคุณยาย เด็ก เกมเมอร์ หรือทีวีให้เช่า ยกเลิกได้ทุกเมื่อ</string>
     <string name="rec_vo">ทีวีของคุณยาย</string>
     <string name="rec_vo_det">การ์ดใหญ่ อ่านชื่อออกเสียง ตัวอักษรใหญ่ขึ้น และปุ่มขอความช่วยเหลือ</string>
     <string name="rec_criancas">ทีวีของเด็ก</string>

@@ -2374,6 +2374,8 @@ traduzirPainelCom({T:{
 "Nenhuma TV encontrada.":"Niciun televizor găsit.",
 "Escolha a TV.":"Alege televizorul.",
 "Transmissão parada.":"Transmisie oprită.",
+"Transmitir para outra TV":"Transmite pe alt televizor",
+"nada está tocando para transmitir":"nu se redă nimic de transmis",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Dezinstalați $1 aplicație(i)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Ascundeți $1 aplicație(i)?"],

@@ -2034,6 +2034,36 @@ function botaoTransmitir(de, nome, status) {
   return b;
 }
 
+/** "Transmitir para outra TV" do que toca agora (canal ao vivo ou rádio; o player é quem envia, ver CastAgora.kt). */
+$('btnCastAgora').addEventListener('click', async () => {
+  const status = $('statusCast'), lista = $('listaCast');
+  lista.replaceChildren();
+  mostrar(status, 'Procurando TVs…');
+  let r;
+  try { r = await chamar('GET', '/api/cast/aparelhos'); } catch (e) { mostrar(status, textoErro(e)); return; }
+  if (!r.aparelhos.length) { mostrar(status, 'Nenhuma TV encontrada.'); return; }
+  for (const a of r.aparelhos) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'link'; b.textContent = a.nome;
+    b.addEventListener('click', async () => {
+      lista.replaceChildren();
+      try {
+        await chamar('POST', `/api/cast/enviar?de=agora&aparelho=${encodeURIComponent(a.id)}`);
+        mostrar(status, `Enviando para ${a.nome}…`);
+      } catch (e) { mostrar(status, textoErro(e)); }
+    });
+    lista.append(' ', b);
+  }
+  const parar = document.createElement('button');
+  parar.type = 'button'; parar.className = 'link'; parar.textContent = 'parar transmissão';
+  parar.addEventListener('click', async () => {
+    lista.replaceChildren();
+    try { await chamar('POST', '/api/cast/parar'); mostrar(status, 'Transmissão parada.'); } catch (e) { mostrar(status, textoErro(e)); }
+  });
+  lista.append(' · ', parar);
+  mostrar(status, 'Escolha a TV.');
+});
+
 // ---------- vídeos do protetor (VideosProtetor.kt) ----------
 
 /** Nome que a TV aceita: troca o que não for letra/número/espaço/.-_ por "_" e garante a extensão de vídeo. */

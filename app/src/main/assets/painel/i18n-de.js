@@ -2374,6 +2374,8 @@ traduzirPainelCom({T:{
 "Nenhuma TV encontrada.":"Kein Fernseher gefunden.",
 "Escolha a TV.":"Fernseher wählen.",
 "Transmissão parada.":"Übertragung beendet.",
+"Transmitir para outra TV":"Auf anderen Fernseher übertragen",
+"nada está tocando para transmitir":"es läuft nichts, das übertragen werden könnte",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 App(s) deinstallieren?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 App(s) ausblenden?"],

@@ -1,6 +1,8 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.player.tocarArquivo
+import br.paulo.tvlauncher.cast.CastPlan
+import br.paulo.tvlauncher.network.CastAgora
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.content.Intent
@@ -199,6 +201,14 @@ class PlayerActivity : Activity() {
         super.onCreate(savedInstanceState)
         if (VigiaAtualizacao.fechada(this)) return   // modo seguro: tela que derrubou esta versão (VigiaAtualizacao)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)   // a TV não dorme no meio do jogo
+        // O painel pede "transmitir o que está tocando" (CastAgora, mesmo processo :player): canal ao vivo desta tela.
+        CastAgora.canal = canal@{
+            val c = atual ?: return@canal null
+            if (arquivo != null) return@canal null
+            val job = (CastPlan.of(emCurso(c).url, userAgent = c.agenteUsuario, live = true, title = c.nome,
+                imageUrl = c.logo.takeIf { it.startsWith("https://") }) as? CastPlan.Result.Ok)?.job ?: return@canal null
+            CastAgora.Candidato(c.nome, job, { runOnUiThread { player?.playWhenReady = false } }, { runOnUiThread { voltarAoVivo() } })
+        }
         modoImagem = PlayerImagem.modo(this)
         val raiz = FrameLayout(this).apply { setBackgroundColor(Color.BLACK) }
         video = SurfaceView(this)
@@ -309,6 +319,7 @@ class PlayerActivity : Activity() {
     }
 
     override fun onDestroy() {
+        CastAgora.canal = null
         // O Guia vive no cache do processo :player; o gancho dele apontava para esta tela já fechada.
         if (guia.aoCarregar === aoCarregarGuia) { guia.aoCarregar = null; guia.naTela = { false } }
         junto?.desligar()

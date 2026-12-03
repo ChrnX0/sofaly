@@ -2374,6 +2374,8 @@ traduzirPainelCom({T:{
 "Nenhuma TV encontrada.":"Geen tv gevonden.",
 "Escolha a TV.":"Kies de tv.",
 "Transmissão parada.":"Casten gestopt.",
+"Transmitir para outra TV":"Casten naar een andere tv",
+"nada está tocando para transmitir":"er speelt niets om te casten",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 app(s) verwijderen?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 app(s) verbergen?"],

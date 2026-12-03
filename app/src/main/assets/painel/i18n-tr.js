@@ -2374,6 +2374,8 @@ traduzirPainelCom({T:{
 "Nenhuma TV encontrada.":"TV bulunamadı.",
 "Escolha a TV.":"TV'yi seçin.",
 "Transmissão parada.":"Yayın durduruldu.",
+"Transmitir para outra TV":"Başka bir TV'ye yayınla",
+"nada está tocando para transmitir":"yayınlanacak bir şey oynatılmıyor",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 uygulama kaldırılsın mı?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 uygulama gizlensin mi?"],
