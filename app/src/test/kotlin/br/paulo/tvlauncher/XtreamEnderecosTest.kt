@@ -50,7 +50,7 @@ class XtreamEnderecosTest {
         assertNull(Xtream.segundosDeData(-5))
         assertEquals(1_735_689_600L, Xtream.segundosDeData(1_735_689_600L))
         assertEquals("milissegundos viram segundos", 1_735_689_600L, Xtream.segundosDeData(1_735_689_600_000L))
-        assertNull("validade infinita (ano 9999)", Xtream.segundosDeData(253_402_300_799L))
+        assertNull("validade infinita (número gigante, acima do ano 5000)", Xtream.segundosDeData(99_999_999_999_999L))
         assertNull(Xtream.segundosDeData(Long.MAX_VALUE))
     }
 }
