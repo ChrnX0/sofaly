@@ -2374,6 +2374,8 @@ traduzirPainelCom({T:{
 "Nenhuma TV encontrada.":"未找到电视。",
 "Escolha a TV.":"请选择电视。",
 "Transmissão parada.":"已停止投屏。",
+"Transmitir para outra TV":"投屏到另一台电视",
+"nada está tocando para transmitir":"当前没有可投屏的播放内容",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","卸载 $1 个应用？"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","隐藏 $1 个应用？"],

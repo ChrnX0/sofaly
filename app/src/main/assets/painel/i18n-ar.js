@@ -2374,6 +2374,8 @@ traduzirPainelCom({T:{
 "Nenhuma TV encontrada.":"لم يُعثر على تلفاز.",
 "Escolha a TV.":"اختر التلفاز.",
 "Transmissão parada.":"توقف البث.",
+"Transmitir para outra TV":"البث إلى تلفاز آخر",
+"nada está tocando para transmitir":"لا شيء قيد التشغيل ليتم بثه",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","إلغاء تثبيت $1 تطبيق؟"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","إخفاء $1 تطبيق؟"],

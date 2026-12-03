@@ -2374,6 +2374,8 @@ traduzirPainelCom({T:{
 "Nenhuma TV encontrada.":"ไม่พบทีวี",
 "Escolha a TV.":"เลือกทีวี",
 "Transmissão parada.":"หยุดแคสต์แล้ว",
+"Transmitir para outra TV":"แคสต์ไปทีวีเครื่องอื่น",
+"nada está tocando para transmitir":"ไม่มีสิ่งที่กำลังเล่นให้แคสต์",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","ถอนการติดตั้งแอป $1 รายการหรือไม่"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","ซ่อนแอป $1 รายการหรือไม่"],

@@ -2374,6 +2374,8 @@ traduzirPainelCom({T:{
 "Nenhuma TV encontrada.":"TV를 찾을 수 없습니다.",
 "Escolha a TV.":"TV를 선택하세요.",
 "Transmissão parada.":"전송이 중지되었습니다.",
+"Transmitir para outra TV":"다른 TV로 전송",
+"nada está tocando para transmitir":"전송할 재생 중인 항목이 없습니다",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","앱 $1개를 제거할까요?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","앱 $1개를 숨길까요?"],

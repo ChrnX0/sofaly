@@ -2374,6 +2374,8 @@ traduzirPainelCom({T:{
 "Nenhuma TV encontrada.":"Không tìm thấy TV.",
 "Escolha a TV.":"Chọn TV.",
 "Transmissão parada.":"Đã dừng truyền.",
+"Transmitir para outra TV":"Truyền sang TV khác",
+"nada está tocando para transmitir":"không có gì đang phát để truyền",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Gỡ cài đặt $1 ứng dụng?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Ẩn $1 ứng dụng?"],
