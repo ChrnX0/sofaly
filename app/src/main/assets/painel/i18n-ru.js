@@ -823,7 +823,7 @@ traduzirPainelCom({T:{
 "Palavras separadas por vírgula (\"Flamengo, Fórmula 1\"). Todo programa do guia com uma delas no título vira lembrete: a TV avisa 2 min antes. No guia em grade da TV, OK num programa futuro marca ou desmarca à mão.":"Слова через запятую («Спартак, Формула 1»). Каждая передача в программе, где в названии есть одно из них, становится напоминанием: телевизор предупредит за 2 мин. В сетке программы на телевизоре OK на будущей передаче отмечает или снимает отметку вручную.",
 "Para mostrar de novo um app que estava escondido, digite o PIN.":"Чтобы снова показать скрытое приложение, введите PIN.",
 "Para usar a foto da conta Google, abra na TV: Configurações › TV e filmes › Buscar foto da conta.":"Чтобы использовать фото аккаунта Google, откройте на телевизоре: Настройки › ТВ и фильмы › Получить фото аккаунта.",
-"Parar":"Пауза",
+"Parar":"Остановить",
 "Passo a passo":"Пошагово",
 "Pasta":"Папка",
 "Pasta atual":"Текущая папка",

@@ -823,7 +823,7 @@ traduzirPainelCom({T:{
 "Palavras separadas por vírgula (\"Flamengo, Fórmula 1\"). Todo programa do guia com uma delas no título vira lembrete: a TV avisa 2 min antes. No guia em grade da TV, OK num programa futuro marca ou desmarca à mão.":"كلمات مفصولة بفواصل («الأهلي، فورمولا 1»). كل برنامج في الدليل يحتوي إحداها في عنوانه يصبح تذكيرًا: ينبّه التلفزيون قبلها بدقيقتين. في شبكة الدليل على التلفزيون، OK على برنامج قادم يحدده أو يلغي تحديده يدويًا.",
 "Para mostrar de novo um app que estava escondido, digite o PIN.":"لإظهار تطبيق كان مخفيًا مرة أخرى، أدخل PIN.",
 "Para usar a foto da conta Google, abra na TV: Configurações › TV e filmes › Buscar foto da conta.":"لاستخدام صورة حساب Google، افتح على التلفزيون: الإعدادات › التلفزيون والأفلام › جلب صورة الحساب.",
-"Parar":"إيقاف مؤقت",
+"Parar":"إيقاف",
 "Passo a passo":"خطوة بخطوة",
 "Pasta":"مجلد",
 "Pasta atual":"المجلد الحالي",

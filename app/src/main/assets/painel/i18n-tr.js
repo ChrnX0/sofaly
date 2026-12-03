@@ -823,7 +823,7 @@ traduzirPainelCom({T:{
 "Palavras separadas por vírgula (\"Flamengo, Fórmula 1\"). Todo programa do guia com uma delas no título vira lembrete: a TV avisa 2 min antes. No guia em grade da TV, OK num programa futuro marca ou desmarca à mão.":"Virgülle ayrılmış kelimeler (\"Galatasaray, Formula 1\"). Başlığında bunlardan biri geçen her rehber programı hatırlatıcı olur: TV 2 dk önce bildirir. TV'nin ızgara rehberinde gelecekteki bir programda OK onu elle işaretler veya kaldırır.",
 "Para mostrar de novo um app que estava escondido, digite o PIN.":"Gizlenmiş bir uygulamayı tekrar göstermek için PIN'i girin.",
 "Para usar a foto da conta Google, abra na TV: Configurações › TV e filmes › Buscar foto da conta.":"Google hesabının fotoğrafını kullanmak için TV'de açın: Ayarlar › TV ve filmler › Hesap fotoğrafını al.",
-"Parar":"Duraklat",
+"Parar":"Durdur",
 "Passo a passo":"Adım adım",
 "Pasta":"Klasör",
 "Pasta atual":"Mevcut klasör",

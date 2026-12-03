@@ -823,7 +823,7 @@ traduzirPainelCom({T:{
 "Palavras separadas por vírgula (\"Flamengo, Fórmula 1\"). Todo programa do guia com uma delas no título vira lembrete: a TV avisa 2 min antes. No guia em grade da TV, OK num programa futuro marca ou desmarca à mão.":"カンマ区切りの単語(「浦和レッズ, F1」)。タイトルにどれかを含む番組表の番組はリマインダーになり、テレビが2分前に知らせます。テレビの番組表グリッドでは、未来の番組でOKを押すと手動で印を付けたり外したりできます。",
 "Para mostrar de novo um app que estava escondido, digite o PIN.":"非表示にしたアプリを再表示するにはPINを入力してください。",
 "Para usar a foto da conta Google, abra na TV: Configurações › TV e filmes › Buscar foto da conta.":"Google アカウントの写真を使うには、テレビで開きます: 設定 › TV と映画 › アカウントの写真を取得。",
-"Parar":"一時停止",
+"Parar":"停止",
 "Passo a passo":"手順",
 "Pasta":"フォルダ",
 "Pasta atual":"現在のフォルダ",

@@ -823,7 +823,7 @@ traduzirPainelCom({T:{
 "Palavras separadas por vírgula (\"Flamengo, Fórmula 1\"). Todo programa do guia com uma delas no título vira lembrete: a TV avisa 2 min antes. No guia em grade da TV, OK num programa futuro marca ou desmarca à mão.":"用逗号分隔的词(“国安, 一级方程式”)。标题中含有其中任一词的节目都会变成提醒:电视提前 2 分钟通知。在电视的网格节目表中,对未来节目按 OK 可手动标记或取消。",
 "Para mostrar de novo um app que estava escondido, digite o PIN.":"要重新显示已隐藏的应用,请输入 PIN。",
 "Para usar a foto da conta Google, abra na TV: Configurações › TV e filmes › Buscar foto da conta.":"要使用 Google 账号照片，请在电视上打开：设置 › 电视和电影 › 获取账号照片。",
-"Parar":"暂停",
+"Parar":"停止",
 "Passo a passo":"分步说明",
 "Pasta":"文件夹",
 "Pasta atual":"当前文件夹",

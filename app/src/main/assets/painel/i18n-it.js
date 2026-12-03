@@ -823,7 +823,7 @@ traduzirPainelCom({T:{
 "Palavras separadas por vírgula (\"Flamengo, Fórmula 1\"). Todo programa do guia com uma delas no título vira lembrete: a TV avisa 2 min antes. No guia em grade da TV, OK num programa futuro marca ou desmarca à mão.":"Parole separate da virgole («Juventus, Formula 1»). Ogni programma della guida con una di esse nel titolo diventa un promemoria: la TV avvisa 2 min prima. Nella guida a griglia della TV, OK su un programma futuro lo segna o toglie a mano.",
 "Para mostrar de novo um app que estava escondido, digite o PIN.":"Per mostrare di nuovo un'app nascosta, inserisci il PIN.",
 "Para usar a foto da conta Google, abra na TV: Configurações › TV e filmes › Buscar foto da conta.":"Per usare la foto dell’account Google, apri sulla TV: Impostazioni › TV e film › Prendi la foto dell’account.",
-"Parar":"Pausa",
+"Parar":"Arresta",
 "Passo a passo":"Passo per passo",
 "Pasta":"Cartella",
 "Pasta atual":"Cartella attuale",

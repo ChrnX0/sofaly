@@ -823,7 +823,7 @@ traduzirPainelCom({T:{
 "Palavras separadas por vírgula (\"Flamengo, Fórmula 1\"). Todo programa do guia com uma delas no título vira lembrete: a TV avisa 2 min antes. No guia em grade da TV, OK num programa futuro marca ou desmarca à mão.":"Kata dipisah koma (\"Persib, Formula 1\"). Setiap acara di panduan yang judulnya memuat salah satunya menjadi pengingat: TV memberi tahu 2 menit sebelumnya. Di panduan grid TV, OK pada acara mendatang menandai atau membatalkannya secara manual.",
 "Para mostrar de novo um app que estava escondido, digite o PIN.":"Untuk menampilkan lagi aplikasi yang disembunyikan, masukkan PIN.",
 "Para usar a foto da conta Google, abra na TV: Configurações › TV e filmes › Buscar foto da conta.":"Untuk memakai foto akun Google, buka di TV: Setelan › TV dan film › Ambil foto akun.",
-"Parar":"Jeda",
+"Parar":"Hentikan",
 "Passo a passo":"Langkah demi langkah",
 "Pasta":"Folder",
 "Pasta atual":"Folder saat ini",
