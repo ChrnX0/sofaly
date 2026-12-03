@@ -148,7 +148,7 @@ class SleepingIslandRegrasTest {
      * com a chave da pílula da HOME). Aqui a rádio nossa (o arquivo do ":player" e o processo dele vivo) faz o papel da
      * música, que é a única que o Robolectric consegue tocar.
      */
-    @Test fun opcaoDoDescansoDecideAMusicaDaIlha() {
+    @Test fun nossaRadioSempreNaIlhaDoDescanso() {
         val app = tela.applicationContext
         val am = app.getSystemService(android.app.ActivityManager::class.java)
         shadowOf(am).setProcesses(listOf(android.app.ActivityManager.RunningAppProcessInfo(app.packageName + ":player", 4242, null)))
@@ -156,7 +156,8 @@ class SleepingIslandRegrasTest {
             "radio", "x", "Rádio X", "Hey Jude", true, 4242, android.os.SystemClock.elapsedRealtime()))
         try {
             SleepingHome.setNowPlaying(app, false)
-            assertEquals("opção do descanso desligada: sem música na ilha", null, SleepingIsland.ler(app).estado.tocandoTitulo)
+            assertTrue("opção do descanso desligada: a nossa rádio continua na ilha, como antes",
+                SleepingIsland.ler(app).estado.tocandoTitulo.orEmpty().contains("Rádio X"))
             SleepingHome.setNowPlaying(app, true)
             assertTrue("opção ligada: a música entra na fila", SleepingIsland.ler(app).estado.tocandoTitulo.orEmpty().contains("Rádio X"))
             assertEquals("o player não pergunta", null, SleepingIsland.ler(app, comMidia = false).estado.tocandoTitulo)

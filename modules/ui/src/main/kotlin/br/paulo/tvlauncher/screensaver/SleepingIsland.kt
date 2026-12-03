@@ -40,11 +40,11 @@ object SleepingIsland {
             Agenda.eventosDaTv(ctx, agora - BarraIlha.AGENDA_ATRASO_MS, agora + BarraIlha.AGENDA_JANELA_MS)
                 .filter { !it.diaInteiro && it.inicio + BarraIlha.AGENDA_ATRASO_MS > agora }.minByOrNull { it.inicio }
         }.getOrNull()
-        // O player é a própria mídia tocando (PlayerIsland): lá não pergunta. A música segue a opção do descanso
-        // ("Tocando agora no descanso", SleepingHome.nowPlaying), em todos os jeitos, como no Clássico: com ela ligada
-        // aparece sem a chave da pílula da HOME; desligada, não aparece mesmo com a pílula ligada (caça r29).
-        val midia = if (!comMidia || !SleepingHome.nowPlaying(ctx)) null
-            else runCatching { TocandoAgoraTv.paraDescanso(ctx) }.getOrNull()
+        // O player é a própria mídia tocando (PlayerIsland): lá não pergunta. A nossa rádio aparece sempre, como antes; a
+        // música de outro app aparece com a chave da pílula da HOME (como antes) OU com a opção do descanso ("Tocando
+        // agora no descanso", SleepingHome.nowPlaying), que antes só valia no Clássico (caça r29).
+        val midia = if (!comMidia) null
+            else runCatching { TocandoAgoraTv.paraDescanso(ctx, exigeChave = !SleepingHome.nowPlaying(ctx)) }.getOrNull()
         val estado = BarraIlha.Estado(
             campainha = campainhaEm?.let { "${ctx.getString(R.string.casa_campainha)} · ${hm(it)}" },
             campainhaHaMs = campainhaEm?.let { agora - it },

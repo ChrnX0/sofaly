@@ -104,9 +104,10 @@ object TocandoAgoraTv {
      * Para o "Tocando agora" do descanso (a linha do Clássico e a fila da ilha, SleepingIsland) e para a legenda das telas
      * de lista (Moldura): cada um tem a opção dele, que é a chave, então vale sem a chave da pílula da HOME (caça r25:
      * com só a opção do descanso ligada, Spotify e YouTube Music nunca apareciam; caça r29: o mesmo na ilha e na legenda).
-     * Sem a capa, que nenhum deles mostra (a capa inteira vinha pelo binder a cada leitura).
+     * Sem a capa, que nenhum deles mostra (a capa inteira vinha pelo binder a cada leitura). [exigeChave] = a música de
+     * outro app só com a chave da pílula da HOME (a ilha do descanso com a opção dele desligada); a nossa rádio vale sempre.
      */
-    fun paraDescanso(ctx: Context): Pilula? = pilula(ctx, exigeChave = false, comCapa = false)
+    fun paraDescanso(ctx: Context, exigeChave: Boolean = false): Pilula? = pilula(ctx, exigeChave = exigeChave, comCapa = false)
 
     private fun pilula(ctx: Context, exigeChave: Boolean, comCapa: Boolean): Pilula? {
         // A rádio: nome da rádio no título (é o que se reconhece de longe), a música (ou "Rádio") ao lado.
