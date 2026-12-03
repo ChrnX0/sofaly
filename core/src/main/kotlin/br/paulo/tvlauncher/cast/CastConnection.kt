@@ -61,6 +61,8 @@ class CastConnection(
     private val requireCastChain: Boolean = false,
     private val roots: List<java.security.cert.X509Certificate> = CastRoots.all,
     private val clock: () -> Long = System::currentTimeMillis,
+    /** Diagnóstico opcional (sonda de teste na Sala); o app não liga. Só recebe impressões e flags, nunca segredo. */
+    private val log: (String) -> Unit = {},
 ) : CastLink {
 
     /**
@@ -125,6 +127,7 @@ class CastConnection(
         }
         val result = try { CastDeviceAuth.verify(reply, nonce, leafDer, clock(), roots) }
         catch (e: CastDeviceAuth.AuthException) { throw IOException("identidade do aparelho: ${e.message}") }
+        log("deviceauth ok: certificado do aparelho ${result.fingerprint.take(23)}…, cadeia Cast reconhecida=${result.certified}")
         if (requireCastChain && !result.certified) throw IOException("aparelho sem certificado Cast reconhecido")
         val pinned = pins.get(deviceId)
         if (pinned == null) pins.put(deviceId, result.fingerprint)
