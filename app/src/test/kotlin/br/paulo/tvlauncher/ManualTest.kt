@@ -92,12 +92,15 @@ class ManualTest {
                 val play = s[Manual.recurso(id, Manual.Parte.TEXTO, play = true)]
                 assertTrue("$pasta: falta a variante da Play de $id", play?.isNotBlank() == true)
                 assertTrue("$pasta: variante de $id igual ao texto do site", play != base)
-                assertFalse("$pasta: $id na Play fala em .apk", play!!.contains("apk"))
+                assertFalse("$pasta: $id na Play fala em .apk", play!!.contains("apk", ignoreCase = true))
                 assertTrue("$pasta: $id na Play não cita a Google Play", play.contains("Google Play"))
             }
         }
         val pt = strings("values-pt")[Manual.recurso("sistema", Manual.Parte.TEXTO, play = true)]!!
         assertFalse(pt.contains("confere sozinho"))
+        // A loja curada baixa APK do GitHub e instala por PainelApps.instalar, que a Play recusa: não entra na ajuda de lá.
+        assertFalse(strings("values-pt")[Manual.recurso("celular", Manual.Parte.TEXTO, play = true)]!!.contains("loja curada"))
+        assertFalse(strings("values")[Manual.recurso("celular", Manual.Parte.TEXTO, play = true)]!!.contains("curated store"))
         assertTrue(CodeSource.file("AjudaActivity.kt").readText().contains("Manual.recurso(id, parte, BuildConfig.PLAY)"))
     }
 
