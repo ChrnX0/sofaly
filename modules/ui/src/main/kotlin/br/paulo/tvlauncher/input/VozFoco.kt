@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.input
 
 import android.app.Activity
+import android.media.AudioAttributes
 import android.speech.tts.TextToSpeech
 import android.view.View
 import android.view.ViewGroup
@@ -87,6 +88,10 @@ object VozFoco {
         val app = a.applicationContext
         voz = TextToSpeech(app) { s ->
             if (s != TextToSpeech.SUCCESS) return@TextToSpeech
+            // Voz de acessibilidade (como a do TalkBack), não música: com o padrão (STREAM_MUSIC) a leitura do foco
+            // contava como "outro app tocou" para o OuvirServico, que parava de vez a rádio ou o podcast pausado (r27 listen-3).
+            runCatching { voz?.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()) }
             val r = voz?.setLanguage(Locale.getDefault()) ?: TextToSpeech.LANG_NOT_SUPPORTED
             pronta = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED
         }

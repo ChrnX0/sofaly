@@ -89,6 +89,8 @@ class OuvirServico : Service() {
 
         private const val ACAO_EPISODIO = "br.paulo.tvlauncher.OUVIR_EPISODIO"
         private const val EXTRA_EP = "ep"
+        /** O episódio é o 1º do "Meu jornal" ([tocarFila]): o serviço que liga agora não limpa a fila que veio junto. */
+        private const val EXTRA_DA_FILA = "da_fila"
         private const val SALVAR_MS = 15_000L
         /** ◀ volta, ▶ avança (podcast). */
         const val VOLTAR_MS = 15_000L
@@ -119,9 +121,14 @@ class OuvirServico : Service() {
         const val RETOMAR = -1L
 
         /** Toca o episódio [e] a partir de [inicioMs] ou [RETOMAR] (troca o que estiver tocando). Chame com a tela na frente. */
-        fun tocarEpisodio(ctx: Context, e: EpisodioTocando, inicioMs: Long) {
+        fun tocarEpisodio(ctx: Context, e: EpisodioTocando, inicioMs: Long) = tocarEpisodio(ctx, e, inicioMs, daFila = false)
+
+        private fun tocarEpisodio(ctx: Context, e: EpisodioTocando, inicioMs: Long, daFila: Boolean) {
             instancia?.let { it.tocarEp(e, inicioMs); return }
+            // Só o tocarFila diz "da fila": um episódio escolhido na HOME (processo principal) chega por aqui e tem de
+            // limpar a fila velha do Meu jornal no :player, senão ela tocava sozinha depois dele (r27 listen-2).
             val i = Intent(ctx, OuvirServico::class.java).setAction(ACAO_EPISODIO).putExtra(EXTRA_EP, e.paraJson()).putExtra("inicio", inicioMs)
+                .putExtra(EXTRA_DA_FILA, daFila)
             try {
                 if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(i) else ctx.startService(i)
             } catch (ex: Exception) { Log.w(TAG, "não deu para começar o serviço: $ex") }
@@ -138,7 +145,7 @@ class OuvirServico : Service() {
         /** Toca a lista em sequência, do começo de cada episódio. */
         fun tocarFila(ctx: Context, l: List<EpisodioTocando>) {
             if (l.isEmpty()) return
-            tocarEpisodio(ctx, l.first(), 0L)
+            tocarEpisodio(ctx, l.first(), 0L, daFila = true)
             fila = l.drop(1)   // depois: o tocarEp do primeiro limpa a fila antiga
         }
 
@@ -252,6 +259,7 @@ class OuvirServico : Service() {
         val f = IntentFilter(Intent.ACTION_SCREEN_OFF)
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(telaApagou, f, Context.RECEIVER_NOT_EXPORTED) else registerReceiver(telaApagou, f)
         runCatching { getSystemService(android.media.AudioManager::class.java)?.registerAudioPlaybackCallback(outroTocando, ui) }
+        AtrasoRadio.apagarSobras(this)   // fita do pendrive de um :player que morreu tocando (nenhuma rádio começou ainda)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -268,7 +276,8 @@ class OuvirServico : Service() {
         when {
             r != null -> tocar(r)
             // daFila: o serviço ligou agora para o 1º do Meu jornal; a fila já está no companion (o parar limpa a velha).
-            e != null -> tocarEp(e, intent.getLongExtra("inicio", RETOMAR), daFila = true)
+            // Qualquer outro episódio (da HOME, de outro processo) limpa a fila, como escolher na tela.
+            e != null -> tocarEp(e, intent.getLongExtra("inicio", RETOMAR), daFila = intent.getBooleanExtra(EXTRA_DA_FILA, false))
             rc != null -> ruidoTocar(rc, intent.getLongExtra(EXTRA_DURACAO, 0L))
             !ativo -> parar()
         }
@@ -428,6 +437,12 @@ class OuvirServico : Service() {
         private set
     @Volatile var textoErro = ""
         private set
+    /**
+     * Episódios (feed + guid) com um laço de [gerarTexto] ainda vivo. Trocar de episódio não interrompe o pedaço que está
+     * subindo: voltar ao mesmo episódio e pedir de novo começava um 2º laço, que gastava a cota duas vezes e apagava o
+     * texto do outro ao gravar (r27 listen-7). Só na thread da tela.
+     */
+    private val lacosTexto = HashSet<String>()
 
     /** Dá para pedir o texto à nuvem neste episódio (MP3, sem texto no feed)? */
     fun podeGerarTexto(): Boolean {
@@ -445,44 +460,52 @@ class OuvirServico : Service() {
         textoGerando = true; textoErro = ""; publicar()
         val app = applicationContext
         val guid = e.ep.guid
+        val chave = Podcasts.chave(e.feed, guid)
+        // O laço deste episódio ainda roda (A → B → A no meio de um pedaço): ele segue e mostra o texto daqui.
+        if (!lacosTexto.add(chave)) return
         val dur = duracaoMs.takeIf { it > 0 } ?: (e.ep.duracaoS * 1000L)
         val pos = posicaoMs
         val idioma = java.util.Locale.getDefault().language
         Fundo.rodar("transcricao-nuvem") {
             var erro = ""
-            var g = TranscricaoNuvem.carregar(app, e.feed, guid)
-            // Servidor do podcast que não responde lançava aqui e "gerando" ficava para sempre (revisor 26/11).
-            val total = g?.total?.takeIf { it > 0 } ?: runCatching { TranscricaoNuvem.tamanho(e.ep.url) }.getOrDefault(-1L)
-            if (total <= 0 || dur <= 0) erro = "falhou"
-            else {
-                var feitos = g?.feitos.orEmpty()
-                var trechos = g?.trechos.orEmpty()
-                for (i in TranscricaoNuvem.ordem(total, TranscricaoNuvem.byteDe(pos, total, dur))) {
-                    if (episodio?.ep?.guid != guid) break
-                    if (i in feitos) continue
-                    val de = i * TranscricaoNuvem.PEDACO
-                    val ate = minOf(total - 1, de + TranscricaoNuvem.PEDACO - 1)
-                    val bytes = runCatching { TranscricaoNuvem.baixar(e.ep.url, de, ate) }.getOrNull()
-                    if (bytes == null) { erro = "falhou"; break }
-                    val ini = TranscricaoNuvem.msDe(de, total, dur)
-                    val seg = (TranscricaoNuvem.msDe(ate + 1, total, dur) - ini) / 1000f
-                    val resp = try { TranscricaoNuvem.transcrever(app, bytes, seg, idioma) }
-                        catch (x: TranscricaoNuvem.SemCota) { erro = "cota"; break }
-                        catch (x: Exception) { null }
-                    if (resp == null) { erro = "falhou"; break }
-                    trechos = Transcricao.unir(trechos, TranscricaoNuvem.ler(resp, ini))
-                    feitos = feitos + i
-                    g = TranscricaoNuvem.Guardado(trechos, feitos, total)
-                    TranscricaoNuvem.gravar(app, e.feed, guid, g)
-                    val agora = trechos
-                    ui.post { if (episodio?.ep?.guid == guid) { texto = agora; textoGerado = true; publicar() } }
+            try {
+                var g = TranscricaoNuvem.carregar(app, e.feed, guid)
+                // Servidor do podcast que não responde lançava aqui e "gerando" ficava para sempre (revisor 26/11).
+                val total = g?.total?.takeIf { it > 0 } ?: runCatching { TranscricaoNuvem.tamanho(e.ep.url) }.getOrDefault(-1L)
+                if (total <= 0 || dur <= 0) erro = "falhou"
+                else {
+                    var feitos = g?.feitos.orEmpty()
+                    var trechos = g?.trechos.orEmpty()
+                    for (i in TranscricaoNuvem.ordem(total, TranscricaoNuvem.byteDe(pos, total, dur))) {
+                        if (episodio?.ep?.guid != guid) break
+                        if (i in feitos) continue
+                        val de = i * TranscricaoNuvem.PEDACO
+                        val ate = minOf(total - 1, de + TranscricaoNuvem.PEDACO - 1)
+                        val bytes = runCatching { TranscricaoNuvem.baixar(e.ep.url, de, ate) }.getOrNull()
+                        if (bytes == null) { erro = "falhou"; break }
+                        val ini = TranscricaoNuvem.msDe(de, total, dur)
+                        val seg = (TranscricaoNuvem.msDe(ate + 1, total, dur) - ini) / 1000f
+                        val resp = try { TranscricaoNuvem.transcrever(app, bytes, seg, idioma) }
+                            catch (x: TranscricaoNuvem.SemCota) { erro = "cota"; break }
+                            catch (x: Exception) { null }
+                        if (resp == null) { erro = "falhou"; break }
+                        trechos = Transcricao.unir(trechos, TranscricaoNuvem.ler(resp, ini))
+                        feitos = feitos + i
+                        g = TranscricaoNuvem.Guardado(trechos, feitos, total)
+                        TranscricaoNuvem.gravar(app, e.feed, guid, g)
+                        val agora = trechos
+                        ui.post { if (episodio?.ep?.guid == guid) { texto = agora; textoGerado = true; publicar() } }
+                    }
                 }
-            }
-            ui.post {
-                if (episodio?.ep?.guid == guid) {
-                    textoGerando = false; textoErro = erro; publicar()
-                    // A falha dizia nada: o palco fechava e o botão voltava a "gerar" (revisor 26/11).
-                    if (erro == "falhou") TvNotice.quick(app, app.getString(R.string.tx_titulo), app.getString(R.string.tx_falhou_det), 6)
+            } finally {
+                val fim = erro
+                ui.post {
+                    lacosTexto.remove(chave)
+                    if (episodio?.ep?.guid == guid) {
+                        textoGerando = false; textoErro = fim; publicar()
+                        // A falha dizia nada: o palco fechava e o botão voltava a "gerar" (revisor 26/11).
+                        if (fim == "falhou") TvNotice.quick(app, app.getString(R.string.tx_titulo), app.getString(R.string.tx_falhou_det), 6)
+                    }
                 }
             }
         }
@@ -504,7 +527,9 @@ class OuvirServico : Service() {
     /** O byte da fita que está SAINDO no som agora (o player lê adiantado; a posição dele diz o que já tocou). */
     private fun tocandoNaFita(): Long {
         val p = player ?: return 0
-        return inicioLeitor + p.currentPosition.coerceAtLeast(0) * taxaRadio() / 1000
+        val tocados = p.currentPosition.coerceAtLeast(0) * taxaRadio() / 1000
+        // Com os saltos da leitura (pausa maior que a fita retoma do mais velho): o leitor sabe onde cada um caiu.
+        return leitor?.naFita(tocados) ?: (inicioLeitor + tocados)
     }
 
     /** Segundos atrás do ao vivo (0 = ao vivo). */
@@ -927,7 +952,8 @@ class OuvirServico : Service() {
         Podcasts.naFila { Podcasts.guardarPosicao(app, p) }
     }
 
-    private fun terminouEpisodio() {
+    /** [pulouFim]: chegou ao trecho do fim que o dono mandou pular ([vigiaFim]); é fim, mesmo antes dos 95%. */
+    private fun terminouEpisodio(pulouFim: Boolean = false) {
         if (episodio == null) return
         // Conexão que cai sem erro (áudio sem tamanho declarado) também chega aqui: antes de 95% da duração conhecida
         // não é fim, é queda. Guarda onde parou (o parar grava) e avisa; não marca como ouvido.
@@ -935,7 +961,7 @@ class OuvirServico : Service() {
         // Só com a duração que o PLAYER sabe: a do feed (itunes:duration) costuma vir inflada pela propaganda dinâmica,
         // e um fim de verdade virava "falhou" e nunca marcava ouvido.
         val durDoPlayer = player?.duration?.let { it != C.TIME_UNSET && it > 0 } == true
-        if (durDoPlayer && dur > 0 && !Podcasts.ehOuvido(pos, dur)) {
+        if (!Podcasts.fimDeVerdade(pos, dur, durDoPlayer, pulouFim)) {
             Log.w(TAG, "fim antes da hora ($pos de $dur ms): guardei a posição")
             TvNotice.quick(this, episodio?.ep?.titulo.orEmpty(), getString(R.string.pod_falhou), 6)
             parar(); return
@@ -980,7 +1006,7 @@ class OuvirServico : Service() {
             val e = episodio ?: return
             val fim = efetivo(this@OuvirServico, e.feed).fimS
             val dur = player?.duration?.takeIf { it != C.TIME_UNSET && it > 0 } ?: 0L
-            if (tocando && AjustesPodcast.noFim(posicaoMs, dur, fim)) { Log.i(TAG, "pulei o fim (${fim}s)"); terminouEpisodio(); return }
+            if (tocando && AjustesPodcast.noFim(posicaoMs, dur, fim)) { Log.i(TAG, "pulei o fim (${fim}s)"); terminouEpisodio(pulouFim = true); return }
             // Pular propaganda (texto da fala + Sofy): cada uma uma vez só; ◀ para voltar a ela não pula de novo.
             if (tocando) TranscricaoNuvem.propagandaEm(propagandas, posicaoMs, puladas)?.let { ad ->
                 puladas += ad.first
