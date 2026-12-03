@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
+<resources>
+    <string name="acc_aviso_titulo">Használja az Android kisegítő szolgáltatását?</string>
+    <string name="acc_aviso_texto">A Sofaly két dolgot kér a kisegítő szolgáltatástól: lássa a távirányító gombnyomásait, hogy a HOME és a hosszan nyomott gombok a Google indítója helyett a Sofalyt nyissák meg, és észrevegye, melyik alkalmazás vagy képernyő nyílt meg (csak a nevét). Ha az otthoni webpanelről kéri, a TV képernyőjéről fényképet is készíthet, és megmutathatja a telefonján. Nem olvassa más alkalmazások szövegét, és nem tárolja, nem küldi el a gombnyomásokat. Bármikor kikapcsolhatja a kisegítő lehetőségek beállításaiban.</string>
+    <string name="acc_aviso_sim">Elfogadom</string>
+    <string name="acc_aviso_nao">Most nem</string>
+</resources>

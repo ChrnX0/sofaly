@@ -349,7 +349,7 @@ object KidsBreak {
 
     val NOSSOS_SOBREPOSTOS = setOf(
         "PainelRapidoActivity", "TimerActivity", "LembreteActivity", "PerguntaTvActivity", "AtalhoVozActivity",
-        "ConfirmarIaActivity", "ConfirmarRoteadorActivity", "SaudeAvisoActivity",
+        "ConfirmarIaActivity", "ConfirmarRoteadorActivity", "SaudeAvisoActivity", "AcessibilidadeAvisoActivity",
         // Revisão do #806: as Configurações (painel ao lado, abre pelo painel rápido e pela coluna do player), cuidar da
         // tela, rotina de acordar, guardar dados, ajuste fino e posição dos widgets também são translúcidas.
         // KidsBreakSobrepostosTest confere que toda Activity translúcida do manifesto está aqui.
