@@ -242,7 +242,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 - **Rain from three models.** The chance of rain is the median of three weather models (ECMWF, ICON and GFS), which misses less than any one of them. <sub>Shows up in the forecast by itself.</sub>
 - **Full-screen forecast.** The next 24 hours, a rain chart, 9 days, air quality, the sun and the moon. <sub>OK on the weather.</sub>
 - **Rain alert.** A notice over your app when rain is about to start. Time to bring the laundry in. <sub>Home screen › Weather.</sub>
-- **A screensaver worth leaving on.** Greeting, a big clock, the date, the weather and cards with notifications, the next alarm and messages. In the Gallery theme, the painting of the day drifts slowly so nothing burns in. <sub>Screen and power › Screensaver.</sub>
+- **A screensaver worth leaving on.** A photo, or your own videos, fills the screen with a big clock and, below it, the date, the weather and the chance of rain. Beside the clock, a card shows what matters right now, like the island on the home screen: the doorbell, the next alarm, a reminder, the song playing or a birthday. The screen dims slowly until the TV sleeps. <sub>Screen and power › Screensaver.</sub>
 - **Your photos on the screensaver.** Send photos from your phone or pick a network folder. They stay in a folder only the TV can see. <sub>A QR opens the panel on the right page.</sub>
 - **Good morning.** When you stop the alarm: greeting, time, forecast and today's agenda, and the TV can read it aloud. <sub>“Hey Google, open Good morning”.</sub>
 - **Google Calendar.** Today's events and birthdays on the TV, from one account or all of them together. <sub>OK on the date at the top.</sub>

@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Un salvapantallas que vale la pena",
-      "Saludo, reloj grande, fecha, tiempo y tarjetas con notificaciones, próxima alarma y mensajes. En el tema Galería, el cuadro del día se mueve despacio para no marcar la pantalla.",
+      "Una foto, o tus propios vídeos, llena la pantalla con un reloj grande y, debajo, la fecha, el tiempo y la probabilidad de lluvia. Junto al reloj, una tarjeta muestra lo que importa ahora, como la isla de la pantalla de inicio: el timbre, la próxima alarma, un recordatorio, la canción que suena o un cumpleaños. La pantalla se oscurece poco a poco hasta que la TV se duerme.",
       "Pantalla y energía › Salvapantallas."
     ],
     "photos": [
@@ -780,7 +780,7 @@
     "basic_who": "Para quien está en el sofá",
     "pro_who": "Para quien cuida la TV",
     "ultra_who": "Para la casa y la familia",
-    "basic_text": "La pantalla de inicio en filas, el reproductor, Escuchar, Jugar, el despertador, el salvapantallas y toda la accesibilidad.",
+    "basic_text": "La pantalla de inicio, el reproductor, Escuchar, Jugar, el despertador, el salvapantallas y toda la accesibilidad.",
     "pro_text": "Todo lo de Básico, más el móvil, las automatizaciones, la casa conectada, los mensajes desde lejos, las tarjetas listas de la pantalla de inicio y la personalización completa.",
     "ultra_text": "Todo el Pro, más el tiempo en tres modelos, fichas completas, subtítulos automáticos, varias casas y ver juntos.",
     "includes": "Incluye",
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Salvapantallas",
-        "Una pintura de The Met cada día, el reloj y el tiempo del día. Una TV que da gusto dejar encendida.",
+        "Reloj grande, fecha y tiempo sobre una foto, con una tarjeta de lo que importa ahora. Una TV que da gusto dejar encendida.",
         [
-          "Buenas noches",
-          "Pintura del día · The Met",
-          "Luna creciente"
+          "Próxima alarma",
+          "Despertar · 6:30",
+          "Mañana"
         ]
       ],
       "player": [

@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Trình bảo vệ màn hình đáng để luôn bật",
-      "Lời chào, đồng hồ lớn, ngày, thời tiết và các thẻ với thông báo, báo thức tiếp theo và tin nhắn. Ở giao diện Thư viện ảnh, bức tranh của ngày trôi chậm để không gì bị lưu ảnh trên màn hình.",
+      "Một bức ảnh, hoặc video của chính bạn, phủ kín màn hình với đồng hồ lớn, bên dưới là ngày, thời tiết và khả năng mưa. Cạnh đồng hồ, một thẻ cho thấy điều quan trọng lúc này, giống hòn đảo trên màn hình chính: chuông cửa, báo thức tiếp theo, lời nhắc, bài hát đang phát hoặc sinh nhật. Màn hình mờ dần cho đến khi TV ngủ.",
       "Màn hình và nguồn › Trình bảo vệ màn hình."
     ],
     "photos": [
@@ -780,7 +780,7 @@
     "basic_who": "Cho người ngồi trên sofa",
     "pro_who": "Cho người chăm lo TV",
     "ultra_who": "Cho ngôi nhà và gia đình",
-    "basic_text": "Màn hình chính dạng hàng, trình phát, Nghe, Chơi, báo thức, trình bảo vệ màn hình và toàn bộ tính năng hỗ trợ tiếp cận.",
+    "basic_text": "Màn hình chính, trình phát, Nghe, Chơi, báo thức, trình bảo vệ màn hình và toàn bộ tính năng hỗ trợ tiếp cận.",
     "pro_text": "Mọi thứ trong Basic, thêm điện thoại, tự động hóa, nhà thông minh, tin nhắn từ xa, thẻ có sẵn cho màn hình chính và cá nhân hóa đầy đủ.",
     "ultra_text": "Mọi thứ trong Pro, thêm thời tiết từ ba mô hình, trang phim đầy đủ, phụ đề tự động, nhiều ngôi nhà và xem cùng nhau.",
     "includes": "Bao gồm",
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Trình bảo vệ màn hình",
-        "Một bức tranh của The Met mỗi ngày, đồng hồ và thời tiết trong ngày. Một chiếc TV đáng để luôn bật.",
+        "Đồng hồ lớn, ngày và thời tiết trên một bức ảnh, kèm thẻ cho điều quan trọng lúc này. Một chiếc TV đáng để luôn bật.",
         [
-          "Chào buổi tối",
-          "Tranh của ngày · The Met",
-          "Trăng lưỡi liềm đầu tháng"
+          "Báo thức tiếp theo",
+          "Thức dậy · 6:30",
+          "Ngày mai"
         ]
       ],
       "player": [

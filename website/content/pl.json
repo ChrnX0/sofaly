@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Wygaszacz, który warto zostawić",
-      "Powitanie, duży zegar, data, pogoda i karty z powiadomieniami, następnym budzikiem i wiadomościami. W motywie Galeria obraz dnia przesuwa się powoli, żeby nic się nie wypaliło.",
+      "Zdjęcie albo Twoje własne filmy wypełniają ekran dużym zegarem, a pod nim datą, pogodą i szansą na deszcz. Obok zegara karta pokazuje to, co ważne w tej chwili, jak wyspa na ekranie głównym: dzwonek do drzwi, następny alarm, przypomnienie, graną piosenkę albo urodziny. Ekran powoli przygasa, aż telewizor zaśnie.",
       "Ekran i zasilanie › Wygaszacz."
     ],
     "photos": [
@@ -780,7 +780,7 @@
     "basic_who": "Dla tych na kanapie",
     "pro_who": "Dla tego, kto dba o telewizor",
     "ultra_who": "Dla domu i rodziny",
-    "basic_text": "Ekran główny w rzędach, odtwarzacz, Słuchaj, Graj, budzik, wygaszacz i wszystkie ułatwienia dostępu.",
+    "basic_text": "Ekran główny, odtwarzacz, Słuchaj, Graj, budzik, wygaszacz i wszystkie ułatwienia dostępu.",
     "pro_text": "Wszystko z Basic oraz telefon, automatyzacje, inteligentny dom, wiadomości z daleka, gotowe karty ekranu głównego i pełna personalizacja.",
     "ultra_text": "Wszystko z Pro oraz pogoda z trzech modeli, pełne strony filmów, automatyczne napisy, kilka domów i wspólne oglądanie.",
     "includes": "Zawiera",
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Wygaszacz",
-        "Codziennie obraz z The Met, zegar i pogoda na dziś. Telewizor, który chce się zostawić włączony.",
+        "Duży zegar, data i pogoda na tle zdjęcia, z kartą tego, co ważne teraz. Telewizor, który chce się zostawić włączony.",
         [
-          "Dobry wieczór",
-          "Obraz dnia · The Met",
-          "Przybywający sierp"
+          "Następny alarm",
+          "Pobudka · 6:30",
+          "Jutro"
         ]
       ],
       "player": [

@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Un salvaschermo da lasciare acceso",
-      "Saluto, orologio grande, data, meteo e schede con notifiche, prossima sveglia e messaggi. Nel tema Galleria il quadro del giorno si muove piano per non segnare lo schermo.",
+      "Una foto, o i tuoi video, riempie lo schermo con un grande orologio e, sotto, la data, il meteo e la probabilità di pioggia. Accanto all'orologio, una scheda mostra ciò che conta adesso, come l'isola della home: il campanello, la prossima sveglia, un promemoria, la canzone in riproduzione o un compleanno. Lo schermo si scurisce piano finché la TV va in standby.",
       "Schermo e alimentazione › Salvaschermo."
     ],
     "photos": [
@@ -780,7 +780,7 @@
     "basic_who": "Per chi sta sul divano",
     "pro_who": "Per chi si occupa della TV",
     "ultra_who": "Per la casa e la famiglia",
-    "basic_text": "La home a file, il player, Ascolta, Gioca, la sveglia, il salvaschermo e tutta l'accessibilità.",
+    "basic_text": "La home, il player, Ascolta, Gioca, la sveglia, il salvaschermo e tutta l'accessibilità.",
     "pro_text": "Tutto di Basic, più il telefono, le automazioni, la casa connessa, i messaggi da lontano, le schede pronte della home e la personalizzazione completa.",
     "ultra_text": "Tutto di Pro, più il meteo da tre modelli, le schede complete dei film, i sottotitoli automatici, più case e la visione insieme.",
     "includes": "Include",
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Salvaschermo",
-        "Un dipinto del Met ogni giorno, l'orologio e il meteo del giorno. Una TV che fa piacere lasciare accesa.",
+        "Grande orologio, data e meteo su una foto, con una scheda per ciò che conta adesso. Una TV che fa piacere lasciare accesa.",
         [
-          "Buonasera",
-          "Dipinto del giorno · The Met",
-          "Luna crescente"
+          "Prossima sveglia",
+          "Sveglia · 6:30",
+          "Domani"
         ]
       ],
       "player": [

@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "En pauseskærm, der er værd at lade stå",
-      "Hilsen, et stort ur, datoen, vejret og kort med notifikationer, næste vækkeur og beskeder. I temaet Galleri glider dagens maleri langsomt, så intet brænder fast.",
+      "Et foto, eller dine egne videoer, fylder skærmen med et stort ur og under det datoen, vejret og risikoen for regn. Ved siden af uret viser et kort det, der betyder noget lige nu, som øen på startskærmen: dørklokken, næste alarm, en påmindelse, sangen der spiller eller en fødselsdag. Skærmen dæmpes langsomt, til tv'et sover.",
       "Skærm og strøm › Pauseskærm."
     ],
     "photos": [
@@ -780,7 +780,7 @@
     "basic_who": "Til dem i sofaen",
     "pro_who": "Til den, der passer tv'et",
     "ultra_who": "Til hjemmet og familien",
-    "basic_text": "Startskærmen i rækker, afspilleren, Lyt, Spil, vækkeuret, pauseskærmen og al tilgængeligheden.",
+    "basic_text": "Startskærmen, afspilleren, Lyt, Spil, vækkeuret, pauseskærmen og al tilgængeligheden.",
     "pro_text": "Alt i Basic plus telefonen, automatiseringer, det smarte hjem, beskeder på afstand, færdige kort til startskærmen og fuld tilpasning.",
     "ultra_text": "Alt i Pro plus vejr fra tre modeller, komplette filmsider, automatiske undertekster, flere hjem og se sammen.",
     "includes": "Indeholder",
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Pauseskærm",
-        "Et maleri fra The Met hver dag, uret og dagens vejr. Et tv, der er værd at lade stå tændt.",
+        "Et stort ur, datoen og vejret over et foto, med et kort for det, der betyder noget nu. Et tv, der er værd at lade stå tændt.",
         [
-          "God aften",
-          "Dagens maleri · The Met",
-          "Tiltagende måne"
+          "Næste alarm",
+          "Stå op · 6:30",
+          "I morgen"
         ]
       ],
       "player": [

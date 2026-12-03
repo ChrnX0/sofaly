@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Un screensaver pe care merită să-l lași pornit",
-      "Salut, un ceas mare, data, vremea și carduri cu notificări, următoarea alarmă și mesaje. În tema Galerie, tabloul zilei se mișcă încet, ca nimic să nu rămână imprimat pe ecran.",
+      "O fotografie sau propriile tale videoclipuri umplu ecranul cu un ceas mare și, dedesubt, data, vremea și șansa de ploaie. Lângă ceas, un card arată ce contează acum, ca insula de pe ecranul principal: soneria, următoarea alarmă, un memento, melodia care rulează sau o zi de naștere. Ecranul se întunecă încet până când televizorul adoarme.",
       "Ecran și energie › Screensaver."
     ],
     "photos": [
@@ -780,7 +780,7 @@
     "basic_who": "Pentru cine stă pe canapea",
     "pro_who": "Pentru cine are grijă de televizor",
     "ultra_who": "Pentru casă și familie",
-    "basic_text": "Ecranul principal pe rânduri, playerul, Ascultare, Joc, ceasul deșteptător, screensaverul și toată accesibilitatea.",
+    "basic_text": "Ecranul principal, playerul, Ascultare, Joc, ceasul deșteptător, screensaverul și toată accesibilitatea.",
     "pro_text": "Tot ce e în Basic, plus telefonul, automatizările, casa conectată, mesajele de departe, cardurile gata făcute pentru ecranul principal și personalizarea completă.",
     "ultra_text": "Tot ce e în Pro, plus vremea din trei modele, pagini complete de film, subtitrări automate, mai multe case și vizionarea împreună.",
     "includes": "Include",
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Screensaver",
-        "Un tablou de la The Met în fiecare zi, ceasul și vremea zilei. Un televizor pe care merită să-l lași pornit.",
+        "Ceas mare, data și vremea peste o fotografie, cu un card pentru ce contează acum. Un televizor pe care merită să-l lași pornit.",
         [
-          "Bună seara",
-          "Tabloul zilei · The Met",
-          "Lună în creștere"
+          "Următoarea alarmă",
+          "Trezirea · 6:30",
+          "Mâine"
         ]
       ],
       "player": [

@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Képernyővédő, amelyet érdemes bekapcsolva hagyni",
-      "Üdvözlés, nagy óra, dátum, időjárás és kártyák az értesítésekkel, a következő ébresztővel és az üzenetekkel. A Galéria témában a nap festménye lassan úszik, hogy semmi ne égjen be.",
+      "Egy fotó vagy a saját videóid töltik ki a képernyőt nagy órával, alatta a dátummal, az időjárással és az eső esélyével. Az óra mellett egy kártya mutatja, ami most fontos, mint a kezdőképernyő szigete: a csengőt, a következő ébresztőt, egy emlékeztetőt, a szóló dalt vagy egy születésnapot. A képernyő lassan elsötétül, amíg a TV elalszik.",
       "Képernyő és energia › Képernyővédő."
     ],
     "photos": [
@@ -780,7 +780,7 @@
     "basic_who": "Annak, aki a kanapén ül",
     "pro_who": "Annak, aki a TV-ről gondoskodik",
     "ultra_who": "Az otthonnak és a családnak",
-    "basic_text": "A soros kezdőképernyő, a lejátszó, a Hallgatni, a Játszani, az ébresztőóra, a képernyővédő és az összes kisegítő funkció.",
+    "basic_text": "A kezdőképernyő, a lejátszó, a Hallgatni, a Játszani, az ébresztőóra, a képernyővédő és az összes kisegítő funkció.",
     "pro_text": "Minden, ami a Basicben, plusz a telefon, az automatizálások, az okosotthon, az üzenetek távolról, a kész kezdőképernyő-kártyák és a teljes testreszabás.",
     "ultra_text": "Minden, ami a Próban, plusz időjárás három modellből, teljes filmoldalak, automatikus feliratok, több otthon és közös nézés.",
     "includes": "Tartalmazza",
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Képernyővédő",
-        "Minden nap egy festmény a The Metből, az óra és a nap időjárása. Egy TV, amelyet érdemes bekapcsolva hagyni.",
+        "Nagy óra, dátum és időjárás egy fotón, és egy kártya arról, ami most fontos. Egy TV, amelyet érdemes bekapcsolva hagyni.",
         [
-          "Jó estét",
-          "A nap festménye · The Met",
-          "Növekvő sarló"
+          "Következő ébresztő",
+          "Ébredés · 6:30",
+          "Holnap"
         ]
       ],
       "player": [

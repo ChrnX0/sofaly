@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Een schermbeveiliging die je graag laat aanstaan",
-      "Begroeting, een grote klok, de datum, het weer en kaarten met meldingen, de volgende wekker en berichten. In het thema Galerij beweegt het schilderij van de dag langzaam, zodat er niets inbrandt.",
+      "Een foto, of je eigen video's, vult het scherm met een grote klok en daaronder de datum, het weer en de kans op regen. Naast de klok toont een kaart wat er nu toe doet, zoals het eiland op het startscherm: de deurbel, de volgende wekker, een herinnering, het nummer dat speelt of een verjaardag. Het scherm dimt langzaam tot de tv slaapt.",
       "Scherm en stroom › Schermbeveiliging."
     ],
     "photos": [
@@ -780,7 +780,7 @@
     "basic_who": "Voor wie op de bank zit",
     "pro_who": "Voor wie voor de tv zorgt",
     "ultra_who": "Voor het huis en het gezin",
-    "basic_text": "Het startscherm in rijen, de speler, Luisteren, Spelen, de wekker, de schermbeveiliging en alle toegankelijkheid.",
+    "basic_text": "Het startscherm, de speler, Luisteren, Spelen, de wekker, de schermbeveiliging en alle toegankelijkheid.",
     "pro_text": "Alles uit Basic, plus de telefoon, automatiseringen, het slimme huis, berichten van ver weg, kant-en-klare kaarten voor het startscherm en volledige personalisatie.",
     "ultra_text": "Alles uit Pro, plus weer uit drie modellen, volledige filmpagina's, automatische ondertitels, meerdere huizen en samen kijken.",
     "includes": "Inbegrepen",
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Schermbeveiliging",
-        "Elke dag een schilderij uit The Met, de klok en het weer van de dag. Een tv die je graag laat aanstaan.",
+        "Een grote klok, de datum en het weer over een foto, met een kaart voor wat nu telt. Een tv die je graag laat aanstaan.",
         [
-          "Goedenavond",
-          "Schilderij van de dag · The Met",
-          "Wassende maan"
+          "Volgende wekker",
+          "Opstaan · 6:30",
+          "Morgen"
         ]
       ],
       "player": [

@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Spořič, který stojí za to nechat běžet",
-      "Pozdrav, velké hodiny, datum, počasí a karty s upozorněními, dalším budíkem a zprávami. V motivu Galerie se obraz dne pomalu posouvá, aby se nic nevypálilo.",
+      "Fotka nebo vaše vlastní videa vyplní obrazovku velkými hodinami a pod nimi datem, počasím a pravděpodobností deště. Vedle hodin karta ukazuje, co je právě důležité, jako ostrůvek na domovské obrazovce: zvonek, další budík, připomínku, hrající skladbu nebo narozeniny. Obrazovka pomalu tmavne, dokud televize neusne.",
       "Obrazovka a napájení › Spořič obrazovky."
     ],
     "photos": [
@@ -780,7 +780,7 @@
     "basic_who": "Pro toho, kdo sedí na gauči",
     "pro_who": "Pro toho, kdo se o TV stará",
     "ultra_who": "Pro domácnost a rodinu",
-    "basic_text": "Domovská obrazovka v řadách, přehrávač, Poslouchat, Hrát, budík, spořič obrazovky a veškerá přístupnost.",
+    "basic_text": "Domovská obrazovka, přehrávač, Poslouchat, Hrát, budík, spořič obrazovky a veškerá přístupnost.",
     "pro_text": "Vše z Basic a navíc telefon, automatizace, chytrá domácnost, zprávy z dálky, hotové karty domovské obrazovky a plné přizpůsobení.",
     "ultra_text": "Vše z Pro a navíc počasí ze tří modelů, plnohodnotné stránky filmů, automatické titulky, více domácností a společné sledování.",
     "includes": "Obsahuje",
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Spořič obrazovky",
-        "Každý den obraz z The Met, hodiny a počasí na den. TV, kterou stojí za to nechat zapnutou.",
+        "Velké hodiny, datum a počasí přes fotku a karta s tím, co je teď důležité. TV, kterou stojí za to nechat zapnutou.",
         [
-          "Dobrý večer",
-          "Obraz dne · The Met",
-          "Dorůstající srpek"
+          "Další budík",
+          "Vstávat · 6:30",
+          "Zítra"
         ]
       ],
       "player": [

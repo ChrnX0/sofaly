@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Açık bırakmaya değer ekran koruyucu",
-      "Selamlama, büyük saat, tarih, hava ve bildirim, sonraki alarm ve mesaj kartları. Galeri temasında günün tablosu yavaşça kayar, ekranda iz kalmaz.",
+      "Bir fotoğraf ya da kendi videolarınız ekranı büyük bir saatle doldurur; altında tarih, hava durumu ve yağmur olasılığı yer alır. Saatin yanında bir kart, ana ekrandaki ada gibi şu an önemli olanı gösterir: kapı zili, sonraki alarm, bir hatırlatıcı, çalan şarkı ya da bir doğum günü. Ekran, TV uykuya geçene kadar yavaşça kararır.",
       "Ekran ve güç › Ekran koruyucu."
     ],
     "photos": [
@@ -780,7 +780,7 @@
     "basic_who": "Kanepedekiler için",
     "pro_who": "Televizyonla ilgilenen için",
     "ultra_who": "Ev ve aile için",
-    "basic_text": "Sıralı ana ekran, oynatıcı, Dinle, Oyna, alarm, ekran koruyucu ve tüm erişilebilirlik.",
+    "basic_text": "Ana ekran, oynatıcı, Dinle, Oyna, alarm, ekran koruyucu ve tüm erişilebilirlik.",
     "pro_text": "Basic'teki her şey, artı telefon, otomasyonlar, akıllı ev, uzaktan mesajlar, hazır ana ekran kartları ve tam kişiselleştirme.",
     "ultra_text": "Pro'daki her şey, artı üç modelden hava, tam film sayfaları, otomatik altyazı, birden fazla ev ve birlikte izleme.",
     "includes": "İçerir",
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Ekran koruyucu",
-        "Her gün The Met'ten bir tablo, saat ve günün havası. Açık bırakmak isteyeceğiniz bir TV.",
+        "Bir fotoğrafın üzerinde büyük saat, tarih ve hava, yanında şu an önemli olanın kartı. Açık bırakmak isteyeceğiniz bir TV.",
         [
-          "İyi akşamlar",
-          "Günün tablosu · The Met",
-          "Büyüyen hilal"
+          "Sonraki alarm",
+          "Uyanma · 6:30",
+          "Yarın"
         ]
       ],
       "player": [

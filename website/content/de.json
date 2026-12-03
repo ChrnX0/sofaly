@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Ein Bildschirmschoner, der sich lohnt",
-      "Gruß, große Uhr, Datum, Wetter und Karten mit Benachrichtigungen, nächstem Wecker und Nachrichten. Im Design Galerie bewegt sich das Gemälde langsam, damit nichts einbrennt.",
+      "Ein Foto oder deine eigenen Videos füllen den Bildschirm mit einer großen Uhr und darunter Datum, Wetter und Regenwahrscheinlichkeit. Neben der Uhr zeigt eine Karte, was gerade zählt, wie die Insel auf dem Startbildschirm: die Türklingel, den nächsten Wecker, eine Erinnerung, den laufenden Song oder einen Geburtstag. Der Bildschirm wird langsam dunkler, bis der Fernseher schläft.",
       "Bildschirm und Energie › Bildschirmschoner."
     ],
     "photos": [
@@ -780,7 +780,7 @@
     "basic_who": "Für alle auf dem Sofa",
     "pro_who": "Für alle, die sich um den Fernseher kümmern",
     "ultra_who": "Für Zuhause und Familie",
-    "basic_text": "Der Startbildschirm in Reihen, der Player, Hören, Spielen, der Wecker, der Bildschirmschoner und alle Bedienungshilfen.",
+    "basic_text": "Der Startbildschirm, der Player, Hören, Spielen, der Wecker, der Bildschirmschoner und alle Bedienungshilfen.",
     "pro_text": "Alles aus Basic, dazu das Handy, Automationen, das vernetzte Zuhause, Nachrichten aus der Ferne, fertige Karten für den Startbildschirm und volle Personalisierung.",
     "ultra_text": "Alles aus Pro plus Wetter aus drei Modellen, vollständige Filmseiten, automatische Untertitel, mehrere Zuhause und gemeinsames Schauen.",
     "includes": "Enthält",
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Bildschirmschoner",
-        "Jeden Tag ein Gemälde aus dem Met, die Uhr und das Wetter des Tages. Ein Fernseher, den man gern anlässt.",
+        "Große Uhr, Datum und Wetter über einem Foto, dazu eine Karte für das, was gerade zählt. Ein Fernseher, den man gern anlässt.",
         [
-          "Guten Abend",
-          "Gemälde des Tages · The Met",
-          "Zunehmende Sichel"
+          "Nächster Wecker",
+          "Aufstehen · 6:30",
+          "Morgen"
         ]
       ],
       "player": [

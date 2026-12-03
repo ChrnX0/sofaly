@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Un économiseur qui vaut le coup",
-      "Salutation, grande horloge, date, météo et cartes avec notifications, prochain réveil et messages. En thème Galerie, le tableau du jour bouge lentement pour ne pas marquer l'écran.",
+      "Une photo, ou vos propres vidéos, remplit l'écran avec une grande horloge et, dessous, la date, la météo et le risque de pluie. À côté de l'horloge, une carte montre ce qui compte maintenant, comme l'îlot de l'écran d'accueil : la sonnette, le prochain réveil, un rappel, la chanson en cours ou un anniversaire. L'écran s'assombrit doucement jusqu'à la mise en veille de la TV.",
       "Écran et énergie › Économiseur d'écran."
     ],
     "photos": [
@@ -780,7 +780,7 @@
     "basic_who": "Pour qui est sur le canapé",
     "pro_who": "Pour qui s'occupe de la TV",
     "ultra_who": "Pour la maison et la famille",
-    "basic_text": "L'écran d'accueil en rangées, le lecteur, Écouter, Jouer, le réveil, l'économiseur et toute l'accessibilité.",
+    "basic_text": "L'écran d'accueil, le lecteur, Écouter, Jouer, le réveil, l'économiseur et toute l'accessibilité.",
     "pro_text": "Tout Basic, plus le téléphone, les automatisations, la maison connectée, les messages de loin, les cartes prêtes de l'écran d'accueil et la personnalisation complète.",
     "ultra_text": "Tout le Pro, plus la météo à trois modèles, les fiches complètes, les sous-titres automatiques, plusieurs maisons et regarder ensemble.",
     "includes": "Comprend",
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Économiseur",
-        "Une peinture du Met chaque jour, l'horloge et la météo du jour. Une TV qu'on a envie de laisser allumée.",
+        "Une grande horloge, la date et la météo sur une photo, avec une carte pour ce qui compte maintenant. Une TV qu'on a envie de laisser allumée.",
         [
-          "Bonsoir",
-          "Peinture du jour · The Met",
-          "Premier croissant"
+          "Prochain réveil",
+          "Lever · 6:30",
+          "Demain"
         ]
       ],
       "player": [

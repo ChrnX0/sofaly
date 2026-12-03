@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Screensaver yang layak dibiarkan menyala",
-      "Sapaan, jam besar, tanggal, cuaca, dan kartu berisi notifikasi, alarm berikutnya, dan pesan. Di tema Galeri, lukisan hari ini bergeser pelan agar layar tidak berbekas.",
+      "Sebuah foto, atau video Anda sendiri, memenuhi layar dengan jam besar dan di bawahnya tanggal, cuaca, serta peluang hujan. Di samping jam, sebuah kartu menampilkan hal yang penting saat ini, seperti pulau di layar utama: bel pintu, alarm berikutnya, pengingat, lagu yang diputar, atau ulang tahun. Layar meredup perlahan sampai TV tidur.",
       "Layar dan daya › Screensaver."
     ],
     "photos": [
@@ -780,7 +780,7 @@
     "basic_who": "Untuk yang duduk di sofa",
     "pro_who": "Untuk yang mengurus TV",
     "ultra_who": "Untuk rumah dan keluarga",
-    "basic_text": "Layar utama berbaris, pemutar, Dengar, Main, alarm, screensaver, dan semua aksesibilitas.",
+    "basic_text": "Layar utama, pemutar, Dengar, Main, alarm, screensaver, dan semua aksesibilitas.",
     "pro_text": "Semua di Basic, plus ponsel, otomatisasi, rumah pintar, pesan dari jauh, kartu siap pakai di layar utama, dan personalisasi penuh.",
     "ultra_text": "Semua di Pro, plus cuaca dari tiga model, halaman film lengkap, subtitel otomatis, beberapa rumah, dan nonton bareng.",
     "includes": "Termasuk",
@@ -885,11 +885,11 @@
       ],
       "screensaver": [
         "Screensaver",
-        "Satu lukisan dari The Met setiap hari, jam, dan cuaca hari ini. TV yang betah dibiarkan menyala.",
+        "Jam besar, tanggal, dan cuaca di atas foto, dengan kartu untuk hal yang penting sekarang. TV yang betah dibiarkan menyala.",
         [
-          "Selamat malam",
-          "Lukisan hari ini · The Met",
-          "Bulan sabit muda"
+          "Alarm berikutnya",
+          "Bangun · 6:30",
+          "Besok"
         ]
       ],
       "player": [
