@@ -14,6 +14,25 @@ import java.util.TimeZone
 object AlarmePerdido {
     /** Até 15 min de atraso o alarme ainda toca; mais que isso vira aviso de "não tocou". */
     const val TOLERANCIA_MS = 15 * 60_000L
+    /**
+     * Toque armado INEXATO (build da Play sem a permissão de alarme exato): o Android pode entregá-lo até 1 h depois da
+     * hora. Antes valiam os mesmos 15 min, e o alarme que chegava 20 min atrasado virava "não tocou" em vez de tocar
+     * (caça 03/12/2026). Com folga para a entrega: 65 min.
+     */
+    const val TOLERANCIA_INEXATO_MS = 65 * 60_000L
+
+    fun tolerancia(inexato: Boolean) = if (inexato) TOLERANCIA_INEXATO_MS else TOLERANCIA_MS
+
+    /** O toque chegou tarde demais para tocar ([previsto] 0 = sem hora marcada, ex.: teste pelo adb)? */
+    fun atrasado(previsto: Long, agora: Long, inexato: Boolean = false) =
+        previsto > 0 && agora - previsto > tolerancia(inexato)
+
+    /**
+     * Marca de "já tocou/já resolvido" depois que o relógio VOLTOU: uma marca mais de 1 min no futuro só existe se o
+     * relógio esteve adiantado (o alarme tocou na hora errada). Sem baixar, o toque de verdade naquela hora era tomado
+     * por repetido e ficava mudo (caça 03/12/2026). Baixa para [agora]; marca normal fica como está.
+     */
+    fun marcaNoRelogio(marca: Long, agora: Long): Long = if (marca > agora + 60_000L) agora else marca
     /** Só avisa de alarmes das últimas 24 h: de uma semana atrás ninguém quer saber. */
     const val JANELA_MS = 24 * 60 * 60_000L
 
@@ -38,17 +57,18 @@ object AlarmePerdido {
     /**
      * [devidoEm]/[devidoId]: o toque anotado no último agendamento (0 = nada anotado). [resolvidoAte]: o último toque
      * já tratado (tocou, foi aberto agora ou já foi avisado); o que for até ele não conta de novo.
-     * [itens]: os alarmes como estão agora. [agora]: o relógio da TV.
+     * [itens]: os alarmes como estão agora. [agora]: o relógio da TV. [tolerancia]: até quanto atraso ainda toca
+     * ([tolerancia] do toque anotado: maior quando ele foi armado inexato).
      */
     fun avaliar(
         itens: List<Item>, devidoEm: Long, devidoId: Int, resolvidoAte: Long, agora: Long,
-        fuso: TimeZone = TimeZone.getDefault(),
+        fuso: TimeZone = TimeZone.getDefault(), tolerancia: Long = TOLERANCIA_MS,
     ): Avaliacao {
         // Nada anotado, já tratado, ou ainda no futuro (o relógio pode ter voltado): nada a fazer.
         if (devidoEm <= 0 || devidoEm <= resolvidoAte || devidoEm > agora) return NADA
-        val tocarAgora = if (agora - devidoEm <= TOLERANCIA_MS) itens.firstOrNull { it.id == devidoId && it.ativo }
+        val tocarAgora = if (agora - devidoEm <= tolerancia) itens.firstOrNull { it.id == devidoId && it.ativo }
             ?.let { Toque(it.id, it.hora, it.minuto, devidoEm) } else null
-        val limitePerdido = agora - TOLERANCIA_MS   // daqui para trás, passou da hora de tocar
+        val limitePerdido = agora - tolerancia   // daqui para trás, passou da hora de tocar
         val perdidos = ArrayList<Toque>()
         val desligar = HashSet<Int>()
         for (a in itens) {

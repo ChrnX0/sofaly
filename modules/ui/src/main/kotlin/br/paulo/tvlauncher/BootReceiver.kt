@@ -41,6 +41,7 @@ class BootReceiver : BroadcastReceiver() {
         // ...e o agendar também confere se algum alarme passou da hora com a TV desligada: toca já (até 15 min) ou
         // mostra o aviso "não tocou porque a TV estava desligada" (AlarmeGarantia.conferir).
         Timer.reagendar(context)   // idem para o timer da cozinha (Timer.kt)
+        Desligamento.reagendar(context)   // e o timer de sono ("desligar em 60 min"): antes ficava só a contagem na HOME
         LembretesTv.agendar(context)   // lembretes da grade (12/11/2026)
         Gravacoes.armar(context)   // gravações agendadas (14/11/2026); se a TV religou no meio de uma, retoma
         ManutencaoNoturna.agendar(context)   // idem para a manutenção de madrugada (ManutencaoNoturna.kt)

@@ -67,7 +67,7 @@ object BackupConfig {
      * tabela continua aceita se tiver o mesmo tipo de hoje na TV (ou não existir ainda).
      */
     private val TIPOS_CONHECIDOS = mapOf(
-        "despertador" to mapOf("alarmes" to "s", "soneca_em" to "l", "soneca_id" to "i", "volume_minimo" to "i"),
+        "despertador" to mapOf("alarmes" to "s", "soneca_em" to "l", "soneca_id" to "i", "sonecas" to "s", "volume_minimo" to "i"),
         "launcher" to mapOf("ordem" to "s", "pilhas" to "s", "ocultos" to "ss", "tema" to "s", "perfil_ativo" to "s",
             "protetor_estilo" to "s", "pilhas_auto" to "b", "auto_fora" to "ss", "frente_auto" to "s"),
         "dns" to mapOf("salvos" to "ss", "caiu_de" to "s"),
@@ -170,7 +170,7 @@ object BackupConfig {
             Despertador.agendar(ctx)   // os alarmes restaurados precisam ser agendados de novo
             // As rotinas e o timer também (antes só o despertador: uma rotina restaurada só valia ao reabrir a HOME).
             // Cada um no seu runCatching: um erro aqui não pode desfazer as preferências já gravadas.
-            runCatching { Rotinas.agendar(ctx) }.onFailure { Log.w(TAG, "reagendar rotinas: $it") }
+            runCatching { Rotinas.agendar(ctx, recuperar = false) }.onFailure { Log.w(TAG, "reagendar rotinas: $it") }   // a "armada" do arquivo não roda aqui
             runCatching { Timer.reagendar(ctx) }.onFailure { Log.w(TAG, "reagendar timer: $it") }
             Log.i(TAG, "restaurado: $n chaves")
             return n
