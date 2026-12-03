@@ -2376,6 +2376,13 @@ traduzirPainelCom({T:{
 "Transmissão parada.":"Lähetys pysäytetty.",
 "Transmitir para outra TV":"Lähetä toiseen televisioon",
 "nada está tocando para transmitir":"mitään lähetettävää ei ole toistossa",
+"Sua turma do Discord":"Discord-porukkasi",
+"Na tela Jogos, a TV mostra quem está online no seu servidor. Para o botão Chamar a turma aparecer, cole aqui o webhook de um canal (no Discord: Editar canal › Integrações › Webhooks › Copiar URL).":"Pelit-näytöllä TV näyttää, kuka on paikalla palvelimellasi. Jotta Kutsu porukka -painike tulee näkyviin, liitä tähän kanavan webhook (Discordissa: Muokkaa kanavaa › Integraatiot › Webhookit › Kopioi URL).",
+"ID do servidor (só números)":"Server ID (vain numeroita)",
+"Webhook do canal (https://discord.com/api/webhooks/...)":"Kanavan webhook (https://discord.com/api/webhooks/...)",
+"Webhook guardado na TV (por segurança, ele não aparece aqui).":"Webhook tallennettu televisioon (turvallisuussyistä sitä ei näytetä tässä).",
+"Sem webhook: o botão Chamar a turma não aparece na TV.":"Ei webhookia: Kutsu porukka -painike ei näy televisiossa.",
+"Tirar o webhook":"Poista webhook",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Poistetaanko $1 sovellus(ta)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Piilotetaanko $1 sovellus(ta)?"],

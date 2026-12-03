@@ -2376,6 +2376,13 @@ traduzirPainelCom({T:{
 "Transmissão parada.":"Трансляцію зупинено.",
 "Transmitir para outra TV":"Транслювати на інший телевізор",
 "nada está tocando para transmitir":"нічого не відтворюється, нічого транслювати",
+"Sua turma do Discord":"Ваша команда з Discord",
+"Na tela Jogos, a TV mostra quem está online no seu servidor. Para o botão Chamar a turma aparecer, cole aqui o webhook de um canal (no Discord: Editar canal › Integrações › Webhooks › Copiar URL).":"На екрані «Ігри» телевізор показує, хто в мережі на вашому сервері. Щоб з'явилася кнопка «Покликати команду», вставте сюди вебхук каналу (у Discord: Редагувати канал › Інтеграції › Вебхуки › Копіювати URL).",
+"ID do servidor (só números)":"ID сервера (лише цифри)",
+"Webhook do canal (https://discord.com/api/webhooks/...)":"Вебхук каналу (https://discord.com/api/webhooks/...)",
+"Webhook guardado na TV (por segurança, ele não aparece aqui).":"Вебхук збережено на телевізорі (з міркувань безпеки він тут не показується).",
+"Sem webhook: o botão Chamar a turma não aparece na TV.":"Немає вебхука: кнопка «Покликати команду» не з'являється на телевізорі.",
+"Tirar o webhook":"Прибрати вебхук",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Видалити застосунки ($1)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Приховати застосунки ($1)?"],

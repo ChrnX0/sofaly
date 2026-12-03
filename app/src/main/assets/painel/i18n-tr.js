@@ -2376,6 +2376,13 @@ traduzirPainelCom({T:{
 "Transmissão parada.":"Yayın durduruldu.",
 "Transmitir para outra TV":"Başka bir TV'ye yayınla",
 "nada está tocando para transmitir":"yayınlanacak bir şey oynatılmıyor",
+"Sua turma do Discord":"Discord ekibin",
+"Na tela Jogos, a TV mostra quem está online no seu servidor. Para o botão Chamar a turma aparecer, cole aqui o webhook de um canal (no Discord: Editar canal › Integrações › Webhooks › Copiar URL).":"Oyunlar ekranında TV, sunucunda kimin çevrimiçi olduğunu gösterir. Ekibi çağır düğmesinin görünmesi için bir kanalın webhook'unu buraya yapıştır (Discord'da: Kanalı Düzenle › Entegrasyonlar › Webhook'lar › URL'yi Kopyala).",
+"ID do servidor (só números)":"Sunucu ID’si (yalnızca rakam)",
+"Webhook do canal (https://discord.com/api/webhooks/...)":"Kanal webhook'u (https://discord.com/api/webhooks/...)",
+"Webhook guardado na TV (por segurança, ele não aparece aqui).":"Webhook TV'ye kaydedildi (güvenlik için burada gösterilmez).",
+"Sem webhook: o botão Chamar a turma não aparece na TV.":"Webhook yok: Ekibi çağır düğmesi TV'de görünmez.",
+"Tirar o webhook":"Webhook'u kaldır",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 uygulama kaldırılsın mı?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 uygulama gizlensin mi?"],

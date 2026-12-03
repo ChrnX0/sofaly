@@ -2376,6 +2376,13 @@ traduzirPainelCom({T:{
 "Transmissão parada.":"Transmisi dihentikan.",
 "Transmitir para outra TV":"Transmisikan ke TV lain",
 "nada está tocando para transmitir":"tidak ada yang diputar untuk ditransmisikan",
+"Sua turma do Discord":"Geng Discord-mu",
+"Na tela Jogos, a TV mostra quem está online no seu servidor. Para o botão Chamar a turma aparecer, cole aqui o webhook de um canal (no Discord: Editar canal › Integrações › Webhooks › Copiar URL).":"Di layar Game, TV menampilkan siapa yang online di servermu. Agar tombol Panggil geng muncul, tempel webhook sebuah kanal di sini (di Discord: Edit Kanal › Integrasi › Webhook › Salin URL).",
+"ID do servidor (só números)":"ID server (angka saja)",
+"Webhook do canal (https://discord.com/api/webhooks/...)":"Webhook kanal (https://discord.com/api/webhooks/...)",
+"Webhook guardado na TV (por segurança, ele não aparece aqui).":"Webhook tersimpan di TV (demi keamanan, tidak ditampilkan di sini).",
+"Sem webhook: o botão Chamar a turma não aparece na TV.":"Tidak ada webhook: tombol Panggil geng tidak muncul di TV.",
+"Tirar o webhook":"Hapus webhook",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Copot $1 aplikasi?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Sembunyikan $1 aplikasi?"],

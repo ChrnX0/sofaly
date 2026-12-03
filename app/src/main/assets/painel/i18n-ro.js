@@ -2376,6 +2376,13 @@ traduzirPainelCom({T:{
 "Transmissão parada.":"Transmisie oprită.",
 "Transmitir para outra TV":"Transmite pe alt televizor",
 "nada está tocando para transmitir":"nu se redă nimic de transmis",
+"Sua turma do Discord":"Gașca dvs. de pe Discord",
+"Na tela Jogos, a TV mostra quem está online no seu servidor. Para o botão Chamar a turma aparecer, cole aqui o webhook de um canal (no Discord: Editar canal › Integrações › Webhooks › Copiar URL).":"Pe ecranul Jocuri, televizorul arată cine este online pe serverul dvs. Ca să apară butonul Cheamă gașca, lipiți aici webhook-ul unui canal (în Discord: Editează canalul › Integrări › Webhook-uri › Copiază URL).",
+"ID do servidor (só números)":"Server ID (doar cifre)",
+"Webhook do canal (https://discord.com/api/webhooks/...)":"Webhook-ul canalului (https://discord.com/api/webhooks/...)",
+"Webhook guardado na TV (por segurança, ele não aparece aqui).":"Webhook salvat pe televizor (din motive de securitate, nu este afișat aici).",
+"Sem webhook: o botão Chamar a turma não aparece na TV.":"Fără webhook: butonul Cheamă gașca nu apare pe televizor.",
+"Tirar o webhook":"Elimină webhook-ul",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Dezinstalați $1 aplicație(i)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Ascundeți $1 aplicație(i)?"],

@@ -2376,6 +2376,13 @@ traduzirPainelCom({T:{
 "Transmissão parada.":"전송이 중지되었습니다.",
 "Transmitir para outra TV":"다른 TV로 전송",
 "nada está tocando para transmitir":"전송할 재생 중인 항목이 없습니다",
+"Sua turma do Discord":"Discord 친구들",
+"Na tela Jogos, a TV mostra quem está online no seu servidor. Para o botão Chamar a turma aparecer, cole aqui o webhook de um canal (no Discord: Editar canal › Integrações › Webhooks › Copiar URL).":"게임 화면에서 TV가 서버에 온라인인 사람을 보여 줍니다. 친구들 부르기 버튼이 나타나게 하려면 채널의 웹후크를 여기에 붙여 넣으세요(Discord에서: 채널 편집 › 연동 › 웹후크 › URL 복사).",
+"ID do servidor (só números)":"서버 ID (숫자만)",
+"Webhook do canal (https://discord.com/api/webhooks/...)":"채널 웹후크 (https://discord.com/api/webhooks/...)",
+"Webhook guardado na TV (por segurança, ele não aparece aqui).":"웹후크를 TV에 저장했습니다(보안을 위해 여기에는 표시되지 않습니다).",
+"Sem webhook: o botão Chamar a turma não aparece na TV.":"웹후크 없음: 친구들 부르기 버튼이 TV에 나타나지 않습니다.",
+"Tirar o webhook":"웹후크 삭제",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","앱 $1개를 제거할까요?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","앱 $1개를 숨길까요?"],

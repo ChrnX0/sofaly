@@ -2376,6 +2376,13 @@ traduzirPainelCom({T:{
 "Transmissão parada.":"Az átküldés leállt.",
 "Transmitir para outra TV":"Átküldés másik tévére",
 "nada está tocando para transmitir":"nincs lejátszás, amit át lehetne küldeni",
+"Sua turma do Discord":"A csapata a Discordon",
+"Na tela Jogos, a TV mostra quem está online no seu servidor. Para o botão Chamar a turma aparecer, cole aqui o webhook de um canal (no Discord: Editar canal › Integrações › Webhooks › Copiar URL).":"A Játékok képernyőn a tévé megmutatja, ki van online a szerverén. Hogy megjelenjen A csapat összehívása gomb, illessze be ide egy csatorna webhookját (a Discordban: Csatorna szerkesztése › Integrációk › Webhookok › URL másolása).",
+"ID do servidor (só números)":"Szerverazonosító (csak számok)",
+"Webhook do canal (https://discord.com/api/webhooks/...)":"Csatorna webhookja (https://discord.com/api/webhooks/...)",
+"Webhook guardado na TV (por segurança, ele não aparece aqui).":"A webhook elmentve a tévén (biztonsági okból itt nem jelenik meg).",
+"Sem webhook: o botão Chamar a turma não aparece na TV.":"Nincs webhook: A csapat összehívása gomb nem jelenik meg a tévén.",
+"Tirar o webhook":"Webhook eltávolítása",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Eltávolít $1 alkalmazást?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Elrejt $1 alkalmazást?"],

@@ -2376,6 +2376,13 @@ traduzirPainelCom({T:{
 "Transmissão parada.":"已停止投屏。",
 "Transmitir para outra TV":"投屏到另一台电视",
 "nada está tocando para transmitir":"当前没有可投屏的播放内容",
+"Sua turma do Discord":"你的 Discord 伙伴",
+"Na tela Jogos, a TV mostra quem está online no seu servidor. Para o botão Chamar a turma aparecer, cole aqui o webhook de um canal (no Discord: Editar canal › Integrações › Webhooks › Copiar URL).":"在“游戏”页面，电视会显示你的服务器上谁在线。要出现“叫伙伴”按钮，请在这里粘贴一个频道的 Webhook（在 Discord 中：编辑频道 › 整合 › Webhook › 复制网址）。",
+"ID do servidor (só números)":"服务器 ID（仅数字）",
+"Webhook do canal (https://discord.com/api/webhooks/...)":"频道 Webhook (https://discord.com/api/webhooks/...)",
+"Webhook guardado na TV (por segurança, ele não aparece aqui).":"Webhook 已保存在电视上（出于安全考虑，这里不显示）。",
+"Sem webhook: o botão Chamar a turma não aparece na TV.":"没有 Webhook：电视上不会出现“叫伙伴”按钮。",
+"Tirar o webhook":"移除 Webhook",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","卸载 $1 个应用？"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","隐藏 $1 个应用？"],

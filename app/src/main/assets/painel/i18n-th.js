@@ -2376,6 +2376,13 @@ traduzirPainelCom({T:{
 "Transmissão parada.":"หยุดแคสต์แล้ว",
 "Transmitir para outra TV":"แคสต์ไปทีวีเครื่องอื่น",
 "nada está tocando para transmitir":"ไม่มีสิ่งที่กำลังเล่นให้แคสต์",
+"Sua turma do Discord":"แก๊ง Discord ของคุณ",
+"Na tela Jogos, a TV mostra quem está online no seu servidor. Para o botão Chamar a turma aparecer, cole aqui o webhook de um canal (no Discord: Editar canal › Integrações › Webhooks › Copiar URL).":"ในหน้าจอเกม ทีวีจะแสดงว่าใครออนไลน์อยู่ในเซิร์ฟเวอร์ของคุณ หากต้องการให้ปุ่มเรียกแก๊งปรากฏ ให้วาง webhook ของช่องที่นี่ (ใน Discord: แก้ไขช่อง › การเชื่อมต่อ › Webhooks › คัดลอก URL)",
+"ID do servidor (só números)":"Server ID (ตัวเลขเท่านั้น)",
+"Webhook do canal (https://discord.com/api/webhooks/...)":"Webhook ของช่อง (https://discord.com/api/webhooks/...)",
+"Webhook guardado na TV (por segurança, ele não aparece aqui).":"บันทึก webhook ไว้ในทีวีแล้ว (เพื่อความปลอดภัย จะไม่แสดงที่นี่)",
+"Sem webhook: o botão Chamar a turma não aparece na TV.":"ไม่มี webhook: ปุ่มเรียกแก๊งจะไม่ปรากฏบนทีวี",
+"Tirar o webhook":"ลบ webhook",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","ถอนการติดตั้งแอป $1 รายการหรือไม่"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","ซ่อนแอป $1 รายการหรือไม่"],

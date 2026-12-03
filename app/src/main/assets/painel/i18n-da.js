@@ -2376,6 +2376,13 @@ traduzirPainelCom({T:{
 "Transmissão parada.":"Cast stoppet.",
 "Transmitir para outra TV":"Cast til et andet tv",
 "nada está tocando para transmitir":"der afspilles intet at caste",
+"Sua turma do Discord":"Din Discord-bande",
+"Na tela Jogos, a TV mostra quem está online no seu servidor. Para o botão Chamar a turma aparecer, cole aqui o webhook de um canal (no Discord: Editar canal › Integrações › Webhooks › Copiar URL).":"På skærmen Spil viser tv'et, hvem der er online på din server. For at få knappen Kald på banden skal du indsætte en kanals webhook her (i Discord: Rediger kanal › Integrationer › Webhooks › Kopiér URL).",
+"ID do servidor (só números)":"Server-id (kun tal)",
+"Webhook do canal (https://discord.com/api/webhooks/...)":"Kanalens webhook (https://discord.com/api/webhooks/...)",
+"Webhook guardado na TV (por segurança, ele não aparece aqui).":"Webhook gemt på tv'et (af sikkerhedshensyn vises den ikke her).",
+"Sem webhook: o botão Chamar a turma não aparece na TV.":"Ingen webhook: knappen Kald på banden vises ikke på tv'et.",
+"Tirar o webhook":"Fjern webhooken",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Afinstaller $1 app(s)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Skjul $1 app(s)?"],

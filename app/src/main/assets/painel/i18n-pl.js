@@ -2376,6 +2376,13 @@ traduzirPainelCom({T:{
 "Transmissão parada.":"Przesyłanie zatrzymane.",
 "Transmitir para outra TV":"Prześlij na inny telewizor",
 "nada está tocando para transmitir":"nic nie jest odtwarzane, więc nie ma czego przesłać",
+"Sua turma do Discord":"Twoja ekipa z Discorda",
+"Na tela Jogos, a TV mostra quem está online no seu servidor. Para o botão Chamar a turma aparecer, cole aqui o webhook de um canal (no Discord: Editar canal › Integrações › Webhooks › Copiar URL).":"Na ekranie Gry telewizor pokazuje, kto jest online na Twoim serwerze. Aby pojawił się przycisk Zawołaj ekipę, wklej tutaj webhook kanału (w Discordzie: Edytuj kanał › Integracje › Webhooki › Kopiuj URL).",
+"ID do servidor (só números)":"ID serwera (tylko cyfry)",
+"Webhook do canal (https://discord.com/api/webhooks/...)":"Webhook kanału (https://discord.com/api/webhooks/...)",
+"Webhook guardado na TV (por segurança, ele não aparece aqui).":"Webhook zapisany na telewizorze (ze względów bezpieczeństwa nie jest tu pokazywany).",
+"Sem webhook: o botão Chamar a turma não aparece na TV.":"Brak webhooka: przycisk Zawołaj ekipę nie pojawia się na telewizorze.",
+"Tirar o webhook":"Usuń webhook",
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Odinstaluj aplikacje ($1)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Ukryj aplikacje ($1)?"],

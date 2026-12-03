@@ -1056,6 +1056,20 @@
         </form>
         <p id="statusWol" class="aviso" hidden></p>
       </div>
+      <!-- 03/12/2026: a TV manda colar aqui o webhook do "Chamar a turma" (tela Jogos); a TV nunca devolve o webhook -->
+      <div id="cartaoTurmaDiscord" class="cartao">
+        <h2>Sua turma do Discord</h2>
+        <p class="aviso">Na tela Jogos, a TV mostra quem está online no seu servidor. Para o botão Chamar a turma aparecer, cole aqui o webhook de um canal (no Discord: Editar canal › Integrações › Webhooks › Copiar URL).</p>
+        <form id="formTurma">
+          <input id="idTurma" type="text" inputmode="numeric" maxlength="20" placeholder="ID do servidor (só números)" aria-label="ID do servidor (só números)">
+          <input id="webhookTurma" type="url" inputmode="url" autocomplete="off" spellcheck="false" maxlength="300"
+                 placeholder="Webhook do canal (https://discord.com/api/webhooks/...)" aria-label="Webhook do canal (https://discord.com/api/webhooks/...)">
+          <button type="submit" class="botao-secundario">Guardar</button>
+          <button type="button" class="botao-secundario" id="btnTirarWebhookTurma" hidden>Tirar o webhook</button>
+        </form>
+        <p id="turmaWebhookEstado" class="aviso" hidden></p>
+        <p id="statusTurma" class="aviso" hidden></p>
+      </div>
     </section>
 
     <section id="abaRemoto" class="painel-aba pagina-ajustes" hidden>
