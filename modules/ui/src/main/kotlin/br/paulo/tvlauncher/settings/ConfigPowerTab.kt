@@ -48,14 +48,12 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
         mostrarTempo(novo)
     }
     c.addView(linhaModo, lp())
-    // 1º tempo na home que escurece: o "Ocioso depois de" (CruzOnda3), que antes morava em Tela inicial. Escolher um tempo
-    // liga o esmaecer (com ele desligado valia o tempo do protetor do Android, que este modo nem usa).
+    // 1º tempo na home que escurece: o "Ocioso depois de" (CruzOnda3), que antes morava em Tela inicial.
     fun rotuloComecar() = getString(R.string.rw_min, CruzOnda3.AMBIENTE_MINUTOS.getOrElse(Extras.numero(this, CruzOnda3.CHAVE_AMBIENTE_MIN, 1)) { 2 })
     lateinit var linhaComecar: LinhaCfg
     linhaComecar = linha(getString(R.string.ds_comecar), getString(R.string.ds_comecar_det), valor = rotuloComecar()) {
         val n = CruzOnda3.AMBIENTE_MINUTOS.size
         Extras.definirNumero(this, CruzOnda3.CHAVE_AMBIENTE_MIN, (Extras.numero(this, CruzOnda3.CHAVE_AMBIENTE_MIN, 1).coerceIn(0, n - 1) + 1) % n)
-        if (!CruzOnda3.ligado(this, CruzOnda3.CHAVE_AMBIENTE)) CruzOnda3.alternar(this, CruzOnda3.CHAVE_AMBIENTE)
         linhaComecar.valor(rotuloComecar())
     }
     c.addView(linhaComecar, lp())

@@ -176,7 +176,8 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
         l = linha(getString(titulo), getString(det), valor = rotulo()) { CruzOnda3.alternar(this, chave); l.valor(rotulo()) }
         c.addView(l, lp())
     }
-    linhaOnda3(R.string.cruz_ambiente, R.string.cruz_ambiente_det, CruzOnda3.CHAVE_AMBIENTE)
+    // "Modo ambiente", "Opacidade" e "Hora grande" saíram (03/12/2026): a HOME parada segue só o descanso ditado pelo
+    // Paulo (HomeDimmer + ilha), e o tempo dele mora em Tela e energia › Descanso de tela.
     // Os ajustes do modo ambiente e o "Voltar duas vezes" (moravam no Ajuste fino das Fileiras, que saiu em 01/12/2026):
     // cada OK passa ao próximo valor e volta ao primeiro. Os padrões são os de CruzOnda3.
     fun linhaCiclo(titulo: Int, opcoes: List<String>, chave: String, padrao: Int) {
@@ -190,8 +191,6 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
     }
     val simNao = listOf(getString(R.string.st_sem), getString(R.string.st_com))
     // "Ocioso depois de" foi para Tela e energia › Descanso de tela, junto do "Desligar a TV sem uso" (03/12/2026).
-    linhaCiclo(R.string.rw_ocioso_opacidade, CruzOnda3.AMBIENTE_ALFAS.map { "${(it * 100).toInt()}%" }, CruzOnda3.CHAVE_AMBIENTE_ALFA, 0)
-    linhaCiclo(R.string.rw_ocioso_hora, simNao, CruzOnda3.CHAVE_AMBIENTE_HORA, 1)
     linhaCiclo(R.string.rw_voltar2, simNao, CruzOnda3.CHAVE_VOLTAR2, 0)
     linhaOnda3(R.string.cruz_paralaxe, R.string.cruz_paralaxe_det, CruzOnda3.CHAVE_PARALAXE)
     linhaOnda3(R.string.cruz_quem, R.string.cruz_quem_det, CruzOnda3.CHAVE_QUEM)
