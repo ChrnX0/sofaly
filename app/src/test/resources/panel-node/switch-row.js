@@ -6,7 +6,9 @@ const vm = require('vm'), fs = require('fs');
 const [arquivo, estadoArq, chave] = process.argv.slice(2);
 const fonte = fs.readFileSync(arquivo, 'utf8');
 const ini = fonte.indexOf('function linhaChave(');
-const fim = fonte.indexOf('async function carregarChaves(');
+// Fim = a próxima função de nível de cima (o nome da seguinte já mudou: carregarChaves -> carregarChavesExtras).
+const prox = ini < 0 ? null : /\n(?:async )?function /.exec(fonte.slice(ini + 1));
+const fim = prox ? ini + 1 + prox.index : -1;
 if (ini < 0 || fim < ini) throw new Error('linhaChave não encontrada');
 const iniNomes = fonte.indexOf('const NOMES_CHAVES');
 const fimNomes = fonte.indexOf('\n};', iniNomes);
