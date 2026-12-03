@@ -105,6 +105,14 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
         reconstruirAoVoltar = true
         recreateOnce()
     }, lp())
+    // "Tocando agora" sob a pílula da hora nas telas de lista (02/12/2026): desligado por padrão; vale na próxima tela aberta.
+    lateinit var linhaTocandoTelas: LinhaCfg
+    linhaTocandoTelas = linha(getString(R.string.isl_tocando_telas), getString(R.string.isl_tocando_telas_det),
+        chave = br.paulo.tvlauncher.home.Moldura.tocandoLigado(this)) {
+        br.paulo.tvlauncher.home.Moldura.definirTocando(this, !br.paulo.tvlauncher.home.Moldura.tocandoLigado(this))
+        linhaTocandoTelas.ligado(br.paulo.tvlauncher.home.Moldura.tocandoLigado(this))
+    }
+    c.addView(linhaTocandoTelas, lp())
     secao(c, getString(R.string.cfg_sec_inicio))
     // Tela inicial em cruz (17/11/2026), a única: ícones, apps, barra, arte, sons e a onda 3. A HOME se refaz ao voltar.
     fun rotuloIcones() = getString(LayoutHome.nomeIcones(LayoutHome.iconesCruz(this)))

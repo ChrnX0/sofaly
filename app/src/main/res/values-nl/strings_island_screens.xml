@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="isl_tocando_telas">Nu aan het spelen op andere schermen</string>
+    <string name="isl_tocando_telas_det">Toont het nummer of de radio die speelt in kleine letters onder de klokpil op lijstschermen. Verschijnt alleen terwijl er iets speelt en nooit over de inhoud.</string>
+</resources>

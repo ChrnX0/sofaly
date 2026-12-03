@@ -2,6 +2,10 @@
 <resources>
     <string name="ao_titulo">기상 경보 · %s</string>
     <string name="ao_corpo">%1$s · %2$s, %3$s까지</string>
+    <string name="ao_corpo_ate_dia">%1$s · %2$s, %3$s까지</string>
+    <string name="ao_corpo_periodo">%1$s · %2$s, %3$s</string>
+    <string name="ao_corpo_desde">%1$s · %2$s, %3$s부터</string>
+    <string name="ao_corpo_sem_fim">%1$s · %2$s, 해제 시까지</string>
     <string name="ao_nivel_minor">안내</string>
     <string name="ao_nivel_moderate">황색 경보</string>
     <string name="ao_nivel_severe">주황색 경보</string>

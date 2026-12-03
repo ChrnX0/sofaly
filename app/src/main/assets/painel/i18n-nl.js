@@ -2360,6 +2360,7 @@ traduzirPainelCom({T:{
 "Enviar vídeos…":"Video's sturen…",
 "Nenhum vídeo ainda.":"Nog geen video's.",
 "esse vídeo não existe":"die video bestaat niet",
+"Na TV, “Quando a TV fica parada na home” está em “A home vai escurecendo”, que não mostra fotos nem vídeos. Para vê-los, troque para “Descanso de tela” em Configurações › Tela e energia.":"Op de tv staat “Als de tv op het startscherm blijft” op “Startscherm wordt donkerder”, en dat toont geen foto's of video's. Zet het op “Schermbeveiliging” in Instellingen › Scherm en stroom om ze te zien.",
 },P:[
 ["^(\\d+)\\ arquivo\\(s\\)\\ enviado\\(s\\)\\.$","$1 bestand(en) verzonden."],
 ["^(.+)\\ vai\\ poder\\ fazer\\ na\\ TV\\ o\\ que\\ o\\ adb\\ faz\\.$","$1 kan op de tv doen wat adb doet."],

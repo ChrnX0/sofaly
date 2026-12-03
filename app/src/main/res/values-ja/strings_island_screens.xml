@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="isl_tocando_telas">他の画面にも再生中を表示</string>
+    <string name="isl_tocando_telas_det">リスト画面で、時計のピルの下に再生中の曲やラジオを小さく表示します。何かが再生されている間だけ表示され、画面の内容に重なることはありません。</string>
+</resources>

@@ -2,6 +2,10 @@
 <resources>
     <string name="ao_titulo">मौसम चेतावनी · %s</string>
     <string name="ao_corpo">%1$s · %2$s, %3$s तक</string>
+    <string name="ao_corpo_ate_dia">%1$s · %2$s, %3$s तक</string>
+    <string name="ao_corpo_periodo">%1$s · %2$s, %3$s</string>
+    <string name="ao_corpo_desde">%1$s · %2$s, %3$s से</string>
+    <string name="ao_corpo_sem_fim">%1$s · %2$s, अगली सूचना तक</string>
     <string name="ao_nivel_minor">सूचना</string>
     <string name="ao_nivel_moderate">पीली चेतावनी</string>
     <string name="ao_nivel_severe">नारंगी चेतावनी</string>

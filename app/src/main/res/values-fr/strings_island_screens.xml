@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="isl_tocando_telas">En cours de lecture sur les autres écrans</string>
+    <string name="isl_tocando_telas_det">Affiche le morceau ou la radio en cours, en petits caractères sous la pastille de l\'heure sur les écrans de liste. N\'apparaît que pendant la lecture, jamais par-dessus le contenu.</string>
+</resources>

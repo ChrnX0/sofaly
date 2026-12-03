@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="isl_tocando_telas">In riproduzione nelle altre schermate</string>
+    <string name="isl_tocando_telas_det">Mostra il brano o la radio in riproduzione, in piccolo sotto la pillola dell\'ora nelle schermate a elenco. Appare solo mentre qualcosa suona e mai sopra il contenuto.</string>
+</resources>

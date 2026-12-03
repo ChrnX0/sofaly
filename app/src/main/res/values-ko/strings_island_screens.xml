@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="isl_tocando_telas">다른 화면에도 재생 중 표시</string>
+    <string name="isl_tocando_telas_det">목록 화면에서 시계 알약 아래에 재생 중인 노래나 라디오를 작은 글씨로 보여 줍니다. 무언가 재생될 때만 나타나며 화면 내용을 가리지 않습니다.</string>
+</resources>
