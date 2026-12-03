@@ -14,17 +14,29 @@ object CastPlan {
         data class Blocked(val why: CastCompat.Verdict) : Result()
     }
 
+    private val TS_EXTS = setOf("ts", "m2ts", "mpegts")
+
     fun of(
         url: String, userAgent: String = "", live: Boolean, title: String? = null, imageUrl: String? = null,
         deviceModel: String? = null, startSeconds: Double? = null,
         /** Rádio: sem extensão no endereço, o tipo vem do codec do catálogo ("MP3", "AAC+", "OGG"...). */
         audio: Boolean = false, codec: String = "",
     ): Result {
-        val ext = extensionOf(url)
+        var ext = extensionOf(url)
+        var addr = url.trim()
+        // MPEG-TS solto por http NÃO abre no receptor padrão (Sala, 03/12/2026): o Xtream serve o mesmo canal em HLS trocando
+        // a extensão de /live/usuario/senha/id.ts por .m3u8; fora desse padrão (ou sem extensão ao vivo) o aviso é honesto.
+        if (!audio && addr.lowercase().startsWith("http") && (ext in TS_EXTS || (ext == null && live))) {
+            val path = addr.substringBefore('#').substringBefore('?')
+            if (ext == "ts" && "/live/" in path) {
+                addr = path.removeSuffix(path.substringAfterLast('.')) + "m3u8" + addr.substring(path.length)
+                ext = "m3u8"
+            } else return Result.Blocked(CastCompat.Verdict.Container)
+        }
         val headers = if (userAgent.isNotBlank()) mapOf("User-Agent" to userAgent) else emptyMap()
-        val v = CastCompat.check(CastCompat.Media(url, container = ext, requiredHeaders = headers), deviceModel)
+        val v = CastCompat.check(CastCompat.Media(addr, container = ext, requiredHeaders = headers), deviceModel)
         if (v != CastCompat.Verdict.Ok) return Result.Blocked(v)
-        return Result.Ok(CastSession.Job(url.trim(), contentTypeFor(ext, live, audio, codec), live, title, imageUrl, startSeconds))
+        return Result.Ok(CastSession.Job(addr, contentTypeFor(ext, live, audio, codec), live, title, imageUrl, startSeconds))
     }
 
     /** Extensão do caminho (sem consulta nem fragmento), em minúsculas; null se não tem (ex.: http://servidor:80/usuario/senha/123). */
