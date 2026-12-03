@@ -426,6 +426,7 @@ class PlayerListaTela(
         val estrela = ImageView(act).apply { setImageDrawable(IconePlayer(IconePlayer.Tipo.ESTRELA, ambar)) }
         linha.addView(estrela, LinearLayout.LayoutParams(dp(18), dp(18)).apply { marginStart = dp(10) })
         linha.tag = Linha(numero, logo, nome, sub, tempo, barra, estrela, vivo)
+        Estilo.nomePelosTextos(linha)   // "5, Globo, Jornal Hoje, faltam 22 min" no leitor de tela (a linha vinha sem nome)
         return linha
     }
 
