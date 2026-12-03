@@ -34,5 +34,5 @@
     <string name="sh_modo_escurecer">La home si scurisce</string>
     <string name="sh_modo_descanso">Salvaschermo</string>
     <string name="sh_tocando">In riproduzione nel salvaschermo</string>
-    <string name="sh_tocando_det">Mostra il brano o la radio in corso, in piccolo sotto l\'ora. Compare solo mentre qualcosa suona.</string>
+    <string name="sh_tocando_det">Mostra nel salvaschermo il brano o la radio in corso. Compare solo mentre qualcosa suona.</string>
 </resources>

@@ -34,5 +34,5 @@
     <string name="sh_modo_escurecer">होम धीरे-धीरे गहरा होता है</string>
     <string name="sh_modo_descanso">स्क्रीनसेवर</string>
     <string name="sh_tocando">स्क्रीनसेवर पर अभी चल रहा है</string>
-    <string name="sh_tocando_det">घड़ी के नीचे छोटे अक्षरों में चल रहा गाना या रेडियो दिखाता है। केवल तब दिखता है जब कुछ चल रहा हो।</string>
+    <string name="sh_tocando_det">स्क्रीनसेवर पर चल रहा गाना या रेडियो दिखाता है। केवल तब दिखता है जब कुछ चल रहा हो।</string>
 </resources>

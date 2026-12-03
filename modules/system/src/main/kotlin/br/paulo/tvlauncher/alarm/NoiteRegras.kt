@@ -150,10 +150,11 @@ object TocandoAgora {
     /**
      * O ouvinte de notificações (que dá acesso às sessões de mídia) pode ser desligado? Só se ninguém mais o usa: a pílula
      * da HOME ([tocandoAgora]), o protetor Galeria ([protetorGaleria]) e a linha "Tocando agora" do descanso
-     * ([descansoTocando], caça r25: desligar a pílula tirava o acesso e a linha do descanso nunca mostrava o Spotify).
+     * ([descansoTocando], caça r25: desligar a pílula tirava o acesso e a linha do descanso nunca mostrava o Spotify) e a
+     * legenda "Tocando agora" das telas de lista ([telasTocando], caça r29).
      */
-    fun ouvinteNecessario(tocandoAgora: Boolean, protetorGaleria: Boolean, descansoTocando: Boolean): Boolean =
-        tocandoAgora || protetorGaleria || descansoTocando
+    fun ouvinteNecessario(tocandoAgora: Boolean, protetorGaleria: Boolean, descansoTocando: Boolean, telasTocando: Boolean): Boolean =
+        tocandoAgora || protetorGaleria || descansoTocando || telasTocando
 
     /** O segundo texto da pílula: o artista quando há (música), senão o nome do app (filme, série). */
     fun subtitulo(artista: String, app: String): String = artista.trim().ifEmpty { app.trim() }

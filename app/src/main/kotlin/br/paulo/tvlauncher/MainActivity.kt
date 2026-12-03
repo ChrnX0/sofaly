@@ -276,7 +276,12 @@ class MainActivity : Activity() {
             val ciclo = Config.CLIMA_A_CADA_MIN * 60_000L
             val idade = System.currentTimeMillis() - br.paulo.tvlauncher.weather.SavedWeather.savedAt(this@MainActivity)
             // A linha salva vem pronta no idioma da busca: trocou o idioma, busca já (senão ficava no antigo até o ciclo).
-            if (idade in 0 until ciclo && br.paulo.tvlauncher.weather.SavedWeather.language(this@MainActivity) == idiomaAtual()) { ui.postDelayed(this, ciclo - idade); return }
+            // Trocou o lugar depois do clima salvo (com a HOME pausada o ouvinteLocal não ouve): busca já, sem a trava de
+            // 2 min (caça r29; a troca com a HOME na frente é o buscaPorLugar).
+            val lugarNovo = LocalClima.climaDeAntes(LocalClima.alteradoEm(this@MainActivity),
+                br.paulo.tvlauncher.weather.SavedWeather.savedAt(this@MainActivity))
+            if (idade in 0 until ciclo && !lugarNovo && br.paulo.tvlauncher.weather.SavedWeather.language(this@MainActivity) == idiomaAtual()) { ui.postDelayed(this, ciclo - idade); return }
+            if (lugarNovo) ultimaBuscaClimaMs = 0L
             buscarClima()
             ui.postDelayed(this, ciclo)
         }

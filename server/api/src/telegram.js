@@ -19,7 +19,7 @@
 // (desligar no BotFather com /setprivacy e adicionar o bot de novo ao grupo, ou fazê-lo administrador); no grupo, no
 // máximo 20 mensagens por minuto do bot.
 
-import { cleanReport, deviceTag, sameToken, store, TESTER_KINDS, MAX_TEXT } from './reports.js';
+import { cleanReport, deviceTag, sameToken, scrub, store, TESTER_KINDS, TESTER_PREFIX, MAX_TEXT } from './reports.js';
 import { readTextCapped } from './body.js';
 import { healthBody } from './health.js';
 import { quotaFor } from './quota.js';
@@ -126,7 +126,9 @@ export const replyTo = (msg, text) => ({
   method: 'sendMessage', chat_id: msg.chat.id, text,
   reply_parameters: { message_id: msg.message_id, allow_sending_without_reply: true },
   link_preview_options: { is_disabled: true },
-  ...(msg.message_thread_id ? { message_thread_id: msg.message_thread_id } : {}),
+  // Só em tópico de fórum: numa resposta (reply) de supergrupo sem tópicos o message_thread_id também vem, e mandar
+  // de volta dá "message thread not found" (some sem log, porque a resposta vai no corpo do webhook).
+  ...(msg.is_topic_message && msg.message_thread_id ? { message_thread_id: msg.message_thread_id } : {}),
 });
 export const react = (msg, emoji) => ({
   method: 'setMessageReaction', chat_id: msg.chat.id, message_id: msg.message_id,
@@ -149,10 +151,19 @@ export function plan(update, { group = '', botName = '', joinUrl = '' } = {}) {
   }
   const msg = update?.message;   // edited_message e o resto: ignorados de propósito (o relato já foi guardado)
   if (!msg?.chat || !Number.isSafeInteger(msg.message_id)) return {};
-  if (msg.from?.is_bot) return {};
+  // Admin anônimo chega com from = GroupAnonymousBot (is_bot: true) e sender_chat = o grupo: é gente, não bot.
+  // Post do canal vinculado repassado ao grupo (is_automatic_forward) não é relato de testador.
+  if ((msg.from?.is_bot && !msg.sender_chat) || msg.is_automatic_forward) return {};
   const l = lang(msg.from);
   const inGroup = group !== '' && String(msg.chat.id) === String(group);
   const isPrivate = msg.chat.type === 'private';
+  // Grupo básico que virou supergrupo (bot admin, histórico visível, tópicos...): o id muda para -100... e o bot
+  // ficaria mudo sem aviso. O grupo antigo recebe migrate_to_chat_id (fica no log); o novo, migrate_from_chat_id, e o
+  // bot responde lá o valor novo de TELEGRAM_GROUP_ID (mesmo formato do /id).
+  if (group !== '' && msg.migrate_to_chat_id && inGroup) return { migrated: { from: String(group), to: String(msg.migrate_to_chat_id) } };
+  if (group !== '' && msg.migrate_from_chat_id && String(msg.migrate_from_chat_id) === String(group)) {
+    return { migrated: { from: String(group), to: String(msg.chat.id) }, reply: () => replyTo(msg, `TELEGRAM_GROUP_ID = ${msg.chat.id}`) };
+  }
   // Configuração: antes de existir TELEGRAM_GROUP_ID, "/id" no grupo responde o id dele (é o valor da variável).
   if (!inGroup && !isPrivate && group === '' && /^\/id(@[A-Za-z0-9_]+)?$/.test(String(msg.text ?? '').trim())) {
     return { reply: () => replyTo(msg, `TELEGRAM_GROUP_ID = ${msg.chat.id}`) };
@@ -194,11 +205,12 @@ const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
 
 /** Guarda um relato de testador na fila particular. {ok, n} | {ok:false, limited} | {ok:false}. */
 export async function saveTester(env, author, text, now = Date.now()) {
-  // @usuário citado na mensagem também é nome de gente: vira marcador antes da limpeza comum (scrub).
-  const clean = cleanReport({ kind: 'tester', text: String(text).slice(0, MAX_TEXT * 2).replace(/@[A-Za-z0-9_]{4,32}\b/g, '<user>') }, TESTER_KINDS);
+  // @usuário citado na mensagem também é nome de gente: vira marcador. O scrub vem ANTES: senão "maria.silva@gmail.com"
+  // virava "maria.silva<user>.com" e o e-mail (sem @) escapava da limpeza. O cleanReport limpa de novo (idempotente).
+  const clean = cleanReport({ kind: 'tester', text: scrub(String(text).slice(0, MAX_TEXT * 2)).replace(/@[A-Za-z0-9_]{4,32}\b/g, '<user>') }, TESTER_KINDS);
   if (!clean || !clean.text) return { ok: false };
   const r = { kind: clean.kind, text: clean.text };   // o resto dos campos é da TV (versão, modelo...): vazio aqui
-  const tag = 'tg-' + await deviceTag(author, env.REPORTS_SALT || 'sofaly-reports-v1');
+  const tag = TESTER_PREFIX + await deviceTag(author, env.REPORTS_SALT || 'sofaly-reports-v1');
   // Cota do dia por testador (DAILY.tester em quota.js); a "rede" é o Telegram inteiro, com teto 50x maior.
   if (!(await quotaFor(env, tag, 'telegram')('tester'))) return { ok: false, limited: true };
   try {
@@ -216,6 +228,7 @@ export async function handleWebhook(req, env) {
   if (text === null) return json({ ok: true });
   let update; try { update = JSON.parse(text); } catch { return json({ ok: true }); }
   const p = plan(update, { group: env.TELEGRAM_GROUP_ID ?? '', botName: env.TELEGRAM_BOT_NAME ?? '', joinUrl: env.TESTER_JOIN_URL ?? '' });
+  if (p.migrated) console.log(`telegram: o grupo virou supergrupo; TELEGRAM_GROUP_ID mudou de ${p.migrated.from} para ${p.migrated.to}`);
   if (p.poll) {
     try { await store(env).setPollCounts(p.poll.id, p.poll.counts, p.poll.voters, p.poll.closed); } catch { /* fica a contagem antiga */ }
     return json({ ok: true });

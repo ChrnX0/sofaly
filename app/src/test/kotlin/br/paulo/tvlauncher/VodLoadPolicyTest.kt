@@ -115,4 +115,23 @@ class VodLoadPolicyTest {
         tocou = true
         assertNotEquals(C.TIME_UNSET, p.getRetryDelayMsFor(info(resposta(404))))
     }
+
+    /**
+     * Caça r29: refazer o player no meio do filme (voz mais clara, volume parecido, atraso do áudio) não esquece que ele já
+     * tocou. Antes o tocar() zerava o jaTocou e um 404 passageiro do segmento HLS até o READY virava "o vídeo não existe".
+     * O player é uma Activity com media3 (sem Robolectric para ela aqui): a regra pura é a de cima, e o caminho, pelo código.
+     */
+    @Test fun refazer_no_meio_do_filme_mantem_o_ja_tocou() {
+        val vod = CodeSource.file("VodActivity.kt").readText()
+        val tocar = vod.substring(vod.indexOf("internal fun tocar(")).lineSequence().take(12).joinToString("\n")
+        org.junit.Assert.assertTrue(tocar, tocar.startsWith("internal fun tocar(reabrir: Boolean = false)"))
+        org.junit.Assert.assertTrue("só a abertura zera o jaTocou: $tocar", tocar.contains("if (!reabrir) jaTocou = false"))
+        org.junit.Assert.assertFalse("nada zera o jaTocou sem olhar o reabrir", Regex("""(?m)^\s*jaTocou = false""").containsMatchIn(vod))
+        val refazer = vod.substring(vod.indexOf("internal fun refazerPlayer()")).lineSequence().take(6).joinToString("\n")
+        org.junit.Assert.assertTrue(refazer, refazer.contains("tocar(reabrir = true)"))
+        val som = CodeSource.file("VodSkipAndSync.kt").readText().let { it.substring(it.indexOf("internal fun VodActivity.alternarSom(")) }
+            .lineSequence().take(14).joinToString("\n")
+        org.junit.Assert.assertTrue("a troca do som refaz pelo refazerPlayer: $som", som.contains("refazerPlayer()"))
+        org.junit.Assert.assertFalse(som, som.contains("tocar()"))
+    }
 }

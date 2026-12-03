@@ -9,6 +9,7 @@ const fake = 'data:text/javascript,' + encodeURIComponent(
 register('data:text/javascript,' + encodeURIComponent(
   `export async function resolve(s, c, next) { return s === 'cloudflare:workers' ? { url: ${JSON.stringify(fake)}, shortCircuit: true } : next(s, c); }`));
 const { Reports, POLL_KEEP_DAYS } = await import('../src/reportsStore.js');
+const { MAX_ROWS, MAX_TESTER_ROWS } = await import('../src/reports.js');
 
 function ctx() {
   const db = new DatabaseSync(':memory:');
@@ -35,4 +36,21 @@ test('enquete: só a nossa recebe contagem, e some depois de POLL_KEEP_DAYS', as
   const [p] = await r.polls(NOW);
   assert.deepEqual(p, { id: 'p1', at: NOW, question: 'Gostou?', options: ['Sim', 'Não'], counts: [3, 1], voters: 4, closed: false });
   assert.equal((await r.polls(NOW + (POLL_KEEP_DAYS + 1) * 86_400_000)).length, 0);
+});
+
+test('a conversa do grupo de testadores não enche a fila da TV', async () => {
+  const r = new Reports(ctx(), {});
+  // Fila já cheia só de relatos do grupo (como antes do teto separado): a TV ainda grava.
+  for (let i = 0; i < MAX_ROWS; i++) r.sql.exec('INSERT INTO reports (at, device, data) VALUES (?, ?, ?)', NOW, 'tg-abc', '{}');
+  assert.equal((await r.add('0123456789ab', { kind: 'tv', text: 'travou' }, NOW)).ok, true);
+  assert.deepEqual(await r.add('tg-abc', { kind: 'tester', text: 'mais um' }, NOW), { ok: false, error: 'full' });
+});
+
+test('testadores têm teto próprio; a TV continua com o teto inteiro', async () => {
+  const r = new Reports(ctx(), {});
+  for (let i = 0; i < MAX_TESTER_ROWS; i++) assert.equal((await r.add('tg-abc', { kind: 'tester', text: 'oi' }, NOW)).ok, true);
+  assert.deepEqual(await r.add('tg-def', { kind: 'tester', text: 'oi' }, NOW), { ok: false, error: 'full' });
+  for (let i = 0; i < MAX_ROWS - 1; i++) r.sql.exec('INSERT INTO reports (at, device, data) VALUES (?, ?, ?)', NOW, '0123456789ab', '{}');
+  assert.equal((await r.add('0123456789ab', { kind: 'tv', text: 'travou' }, NOW)).ok, true);
+  assert.deepEqual(await r.add('0123456789ab', { kind: 'tv', text: 'de novo' }, NOW), { ok: false, error: 'full' });
 });

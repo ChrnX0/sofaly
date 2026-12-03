@@ -62,7 +62,7 @@ class SleepingIslandTelaTest {
             s.soltar()
             il!!.fila(SleepingIsland.Leitura(BarraIlha.Estado(
                 campainha = "${a.getString(br.paulo.tvlauncher.resources.R.string.casa_campainha)} · 22:38", campainhaHaMs = 30_000L,
-                tocandoTitulo = SleepingIsland.tituloTocando("Hey Jude", "The Beatles"), tocando = true), null))
+                tocandoTitulo = SleepingIsland.tituloTocando("Hey Jude", "The Beatles"), tocando = true)))
             ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
             assertTrue("$estilo: com a fila, o tempo continua na tela", temTempo())
             assertTrue("$estilo: a campainha vem primeiro", il.textoNaVez.contains("22:38"))
@@ -77,15 +77,14 @@ class SleepingIslandTelaTest {
             assertTrue("$estilo: ↑ volta para a campainha", il.textoNaVez.contains("22:38"))
             s.mover(1)
 
-            // Caça r26: título longo + capa + contador "1/3" + chance de chuva. O evento é quem cede; o tempo fica inteiro.
+            // Caça r26: título longo + contador "1/3" + chance de chuva. O evento é quem cede; o tempo fica inteiro. (Sem a
+            // capa desde a caça r29: a TV nunca a lia, e o teste validava um estado que a tela não mostrava.)
             il.clima(null, "28°", "60%")
             val titulo = "Uma música com um título bem comprido que não acaba"
             val artista = "Uma banda de nome também bem comprido"
             il.fila(SleepingIsland.Leitura(BarraIlha.Estado(
                 tocandoTitulo = SleepingIsland.tituloTocando(titulo, artista), tocando = true,
-                aniversario = "Aniversário · Ana faz anos hoje", jogo = "Jogo · A × B · 21:30"),
-                br.paulo.tvlauncher.TocandoAgoraTv.Pilula("x", titulo, artista, true,
-                    br.paulo.tvlauncher.image.Images.create("teste/ilha", 64, 64, android.graphics.Bitmap.Config.ARGB_8888))))
+                aniversario = "Aniversário · Ana faz anos hoje", jogo = "Jogo · A × B · 21:30")))
             ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
             assertTrue("$estilo: a música longa está na vez", il.textoNaVez.startsWith(titulo))
             val chuva = acharTexto(a.window.decorView) { it.startsWith("☂") }

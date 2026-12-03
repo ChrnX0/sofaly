@@ -34,5 +34,5 @@
     <string name="sh_modo_escurecer">Aloitusnäyttö tummuu</string>
     <string name="sh_modo_descanso">Näytönsäästäjä</string>
     <string name="sh_tocando">Nyt soi näytönsäästäjässä</string>
-    <string name="sh_tocando_det">Näyttää soivan kappaleen tai radion pienellä tekstillä kellon alla. Näkyy vain, kun jotain soi.</string>
+    <string name="sh_tocando_det">Näyttää soivan kappaleen tai radion näytönsäästäjässä. Näkyy vain, kun jotain soi.</string>
 </resources>

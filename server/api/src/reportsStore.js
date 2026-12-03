@@ -1,6 +1,6 @@
 // A fila particular de relatos (regras em reports.js): um Durable Object só, com SQLite.
 import { DurableObject } from 'cloudflare:workers';
-import { KEEP_DAYS, MAX_ROWS } from './reports.js';
+import { KEEP_DAYS, MAX_ROWS, MAX_TESTER_ROWS, TESTER_PREFIX } from './reports.js';
 
 export const POLL_KEEP_DAYS = 90;
 
@@ -21,7 +21,12 @@ export class Reports extends DurableObject {
 
   async add(device, report, now) {
     this.limpar(now);
-    if (this.sql.exec('SELECT COUNT(*) AS c FROM reports').one().c >= MAX_ROWS) return { ok: false, error: 'full' };
+    // Tetos separados: relatos do grupo de testadores (tg-...) contam só contra MAX_TESTER_ROWS e os da TV só contra
+    // MAX_ROWS. Antes os dois somavam no mesmo teto, e a conversa do grupo podia encher a fila e dar 503 às TVs.
+    const tester = String(device).startsWith(TESTER_PREFIX);
+    const count = this.sql.exec(`SELECT COUNT(*) AS c FROM reports WHERE substr(device, 1, ?) ${tester ? '=' : '<>'} ?`,
+      TESTER_PREFIX.length, TESTER_PREFIX).one().c;
+    if (count >= (tester ? MAX_TESTER_ROWS : MAX_ROWS)) return { ok: false, error: 'full' };
     this.sql.exec('INSERT INTO reports (at, device, data) VALUES (?, ?, ?)', now, device, JSON.stringify(report));
     return { ok: true, n: this.sql.exec('SELECT last_insert_rowid() AS n').one().n };
   }

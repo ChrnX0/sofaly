@@ -34,5 +34,5 @@
     <string name="sh_modo_escurecer">الشاشة الرئيسية تخفت</string>
     <string name="sh_modo_descanso">شاشة التوقف</string>
     <string name="sh_tocando">قيد التشغيل الآن في شاشة التوقف</string>
-    <string name="sh_tocando_det">يعرض الأغنية أو الراديو الجاري تشغيله بخط صغير تحت الساعة. يظهر فقط أثناء التشغيل.</string>
+    <string name="sh_tocando_det">يعرض في شاشة التوقف الأغنية أو الراديو الجاري تشغيله. يظهر فقط أثناء التشغيل.</string>
 </resources>

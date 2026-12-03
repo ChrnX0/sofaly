@@ -119,7 +119,7 @@ class FundoMeuRegrasTest {
             val outra = foto(a, "praia.jpg", 20); val mesmoNomeOutraFoto = foto(b, "praia.jpg", 30)
             val viaLink = java.io.File(a, "../usb/praia.jpg")   // mesmo arquivo por outro caminho
             val r = FundoMeuRegras.semRepetidas(listOf(usb, copia, outra, viaLink, mesmoNomeOutraFoto))
-            assertEquals(listOf(usb, outra, mesmoNomeOutraFoto), r)   // cópia (nome+tamanho) e caminho repetido saem; tamanho diferente fica
+            assertEquals(listOf(usb, outra), r)   // cópia, caminho repetido e mesmo nome com OUTRO tamanho (reencodada) saem; a primeira fonte ganha
         } finally { d.deleteRecursively() }
     }
 }

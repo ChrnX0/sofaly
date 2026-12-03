@@ -84,6 +84,24 @@ class HomeSplitGuardsTest {
         assertTrue("onPause solta a busca pendente", trecho(main, "override fun onPause()", 40).contains("ui.removeCallbacks(buscaPorLugar)"))
     }
 
+    // Caça r29 (home-weather-lugar-pausada): o lugar trocado com a HOME pausada (Configurações, painel com um app na frente)
+    // não chega ao ouvinteLocal; na volta, a tarefaClima compara a hora da troca com a do clima salvo e busca já.
+    @Test
+    fun lugarTrocadoComAHomePausadaBuscaNaVolta() {
+        // A regra: clima salvo antes da troca é de outra cidade; depois da troca (ou sem troca nenhuma), não.
+        assertTrue(br.paulo.tvlauncher.weather.LocalClima.climaDeAntes(alteradoEm = 2_000L, salvoEm = 1_000L))
+        assertFalse(br.paulo.tvlauncher.weather.LocalClima.climaDeAntes(alteradoEm = 1_000L, salvoEm = 2_000L))
+        assertFalse(br.paulo.tvlauncher.weather.LocalClima.climaDeAntes(alteradoEm = 0L, salvoEm = 0L))
+        val local = src("LocalClima.kt")
+        assertTrue("gravar marca a hora da troca", trecho(local, "fun gravar(", 6).contains("CHAVE_ALTERADO"))
+        assertTrue("limpar marca a hora da troca", trecho(local, "fun limpar(", 5).contains("CHAVE_ALTERADO"))
+        val tarefa = trecho(src("MainActivity.kt"), "private val tarefaClima = object : Runnable", 18)
+        assertTrue("a tarefaClima olha a troca de lugar", tarefa.contains("LocalClima.climaDeAntes(LocalClima.alteradoEm("))
+        val espera = tarefa.lineSequence().first { it.contains("ui.postDelayed(this, ciclo - idade)") }
+        assertTrue("lugar novo não espera o ciclo: $espera", espera.contains("!lugarNovo"))
+        assertTrue("lugar novo passa pela trava de 2 min", tarefa.contains("if (lugarNovo) ultimaBuscaClimaMs = 0L"))
+    }
+
     // home_split-7: lista de canais ausente não fixa um guiaId vazio para a vida da Activity.
     @Test
     fun guiaIdSoFicaGuardadoQuandoAListaRespondeu() {

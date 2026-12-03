@@ -35,4 +35,14 @@ class PainelContextoTest {
         val js = java.io.File(CodeSource.repo, "app/src/main/assets/painel/app.js").readText()
         assertTrue(js.contains("/api/extras/ideias/contexto") && js.contains("textContent = it.texto"))
     }
+
+    /** A cada 30 s o painel pedia o contexto 2x (o atualizarEstado já pede): cada pedido lê a ilha com as MediaSessions. */
+    @Test fun contextoPedidoUmaVezPorCiclo() {
+        val js = java.io.File(CodeSource.repo, "app/src/main/assets/painel/app.js").readText()
+        val estado = js.substringAfter("async function atualizarEstado()").substringBefore("\n}\n")
+        assertTrue(estado.contains("atualizarContexto()"))
+        val ciclo = js.substringAfter("setInterval(() => {").substringBefore("}, 30000);")
+        assertTrue(ciclo.contains("atualizarEstado()"))
+        assertFalse("o atualizarEstado já pede o contexto", ciclo.contains("atualizarContexto()"))
+    }
 }

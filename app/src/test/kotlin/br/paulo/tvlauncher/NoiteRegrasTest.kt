@@ -237,12 +237,14 @@ class NoiteRegrasTest {
         assertEquals("♪ Rádio X", TocandoAgora.linhaDescanso(true, "Rádio X", "", true))
     }
 
-    /** Caça r25: o ouvinte de notificações só pode sair quando nem a pílula, nem o Galeria, nem a linha do descanso o usam. */
+    /** Caça r25/r29: o ouvinte de notificações só sai quando nem a pílula, nem o Galeria, nem o descanso, nem a legenda o usam. */
     @Test fun ouvinteSoSaiQuandoNinguemUsa() {
-        assertFalse(TocandoAgora.ouvinteNecessario(tocandoAgora = false, protetorGaleria = false, descansoTocando = false))
-        assertTrue(TocandoAgora.ouvinteNecessario(tocandoAgora = false, protetorGaleria = false, descansoTocando = true))
-        assertTrue(TocandoAgora.ouvinteNecessario(tocandoAgora = true, protetorGaleria = false, descansoTocando = false))
-        assertTrue(TocandoAgora.ouvinteNecessario(tocandoAgora = false, protetorGaleria = true, descansoTocando = false))
+        assertFalse(TocandoAgora.ouvinteNecessario(tocandoAgora = false, protetorGaleria = false, descansoTocando = false, telasTocando = false))
+        assertTrue(TocandoAgora.ouvinteNecessario(tocandoAgora = false, protetorGaleria = false, descansoTocando = true, telasTocando = false))
+        assertTrue(TocandoAgora.ouvinteNecessario(tocandoAgora = true, protetorGaleria = false, descansoTocando = false, telasTocando = false))
+        assertTrue(TocandoAgora.ouvinteNecessario(tocandoAgora = false, protetorGaleria = true, descansoTocando = false, telasTocando = false))
+        // Caça r29: a legenda das telas de lista também usa o ouvinte.
+        assertTrue(TocandoAgora.ouvinteNecessario(tocandoAgora = false, protetorGaleria = false, descansoTocando = false, telasTocando = true))
     }
 
     /**

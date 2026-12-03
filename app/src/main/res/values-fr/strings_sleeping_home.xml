@@ -34,5 +34,5 @@
     <string name="sh_modo_escurecer">L\'accueil s\'assombrit</string>
     <string name="sh_modo_descanso">Économiseur d\'écran</string>
     <string name="sh_tocando">En cours de lecture sur l\'écran de veille</string>
-    <string name="sh_tocando_det">Affiche le morceau ou la radio en cours, en petits caractères sous l\'heure. N\'apparaît que pendant la lecture.</string>
+    <string name="sh_tocando_det">Affiche sur l\'écran de veille le morceau ou la radio en cours. N\'apparaît que pendant la lecture.</string>
 </resources>

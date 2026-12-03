@@ -34,5 +34,5 @@
     <string name="sh_modo_escurecer">Startskærmen bliver mørkere</string>
     <string name="sh_modo_descanso">Pauseskærm</string>
     <string name="sh_tocando">Afspiller nu på pauseskærmen</string>
-    <string name="sh_tocando_det">Viser sangen eller radioen, der spiller, med lille skrift under uret. Vises kun, mens noget spiller.</string>
+    <string name="sh_tocando_det">Viser sangen eller radioen, der spiller, på pauseskærmen. Vises kun, mens noget spiller.</string>
 </resources>

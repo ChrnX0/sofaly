@@ -63,8 +63,12 @@ object Moldura {
 
     private fun colocar(a: Activity) {
         if (a.javaClass.simpleName !in TELAS || a.isFinishing) return
-        // Depois do return do painel/guiado abaixo não: lá a pílula também não existe. Aqui só retoma a conferência.
-        a.findViewById<ViewGroup>(android.R.id.content)?.findViewWithTag<android.widget.TextView>(MARCA_TOCANDO)?.let { retomarTocando(it) }
+        // Depois do return do painel/guiado abaixo não: lá a pílula também não existe. Aqui só retoma a conferência, e só
+        // com a opção ainda ligada: desligada nas Configurações, a legenda das telas que ficaram na pilha sai na volta, em
+        // vez de seguir consultando o sistema a cada 20 s (caça r29).
+        a.findViewById<ViewGroup>(android.R.id.content)?.findViewWithTag<android.widget.TextView>(MARCA_TOCANDO)?.let {
+            if (tocandoLigado(a)) retomarTocando(it) else tirarLegenda(it)
+        }
         // Painel ao lado: a HOME de verdade fica à vista atrás, com a hora dela; a moldura no painel seria repetição.
         // Guiado: a coluna da esquerda já diz onde se está e a lista sobe até o alto; a hora em cima só atrapalharia.
         if (a.javaClass.simpleName == "ConfigLauncherActivity" && (ScreenStyle.panel(a) || ScreenStyle.guided(a))) return
@@ -104,8 +108,19 @@ object Moldura {
         visibility = android.view.View.GONE
         val legenda = this
         val conferirLugar = { if (legenda.text.isNotEmpty()) legenda.post { mostrarSeCouber(conteudo, legenda) } }
-        conteudo.viewTreeObserver.addOnScrollChangedListener { conferirLugar() }
-        conteudo.viewTreeObserver.addOnGlobalFocusChangeListener { _, _ -> conferirLugar() }
+        // Os ouvintes vão no observador da janela só enquanto a legenda está nela: quem refaz a tela (setContentView de
+        // novo) tira a legenda, e eles saem junto, em vez de somar dois a cada legenda nova guardando a antiga (caça r29).
+        val rolar = android.view.ViewTreeObserver.OnScrollChangedListener { conferirLugar() }
+        val foco = android.view.ViewTreeObserver.OnGlobalFocusChangeListener { _, _ -> conferirLugar() }
+        addOnAttachStateChangeListener(object : android.view.View.OnAttachStateChangeListener {
+            override fun onViewAttachedToWindow(v: android.view.View) {
+                v.viewTreeObserver.addOnScrollChangedListener(rolar); v.viewTreeObserver.addOnGlobalFocusChangeListener(foco)
+            }
+            override fun onViewDetachedFromWindow(v: android.view.View) {
+                v.viewTreeObserver.takeIf { it.isAlive }?.let { it.removeOnScrollChangedListener(rolar); it.removeOnGlobalFocusChangeListener(foco) }
+                (v.getTag(R.id.moldura_tocando_r) as? Runnable)?.let { v.removeCallbacks(it) }
+            }
+        })
         retomarTocando(this)
     }
 
@@ -115,7 +130,9 @@ object Moldura {
                 val a = legenda.context as? Activity ?: return
                 if (a.isFinishing || a.isDestroyed) return
                 br.paulo.tvlauncher.Fundo.rodar("moldura-tocando") {
-                    val p = runCatching { br.paulo.tvlauncher.TocandoAgoraTv.paraHome(a.applicationContext) }.getOrNull()
+                    // A opção da legenda é a chave (como a do descanso): vale sem a pílula da HOME, e sem a capa, que a
+                    // legenda não mostra (caça r29: paraHome exigia a pílula e trazia a capa pelo binder a cada 20 s).
+                    val p = runCatching { br.paulo.tvlauncher.TocandoAgoraTv.paraDescanso(a.applicationContext) }.getOrNull()
                     val linha = br.paulo.tvlauncher.alarm.TocandoAgora.linhaDescanso(true, p?.titulo.orEmpty(), p?.subtitulo.orEmpty(), p?.tocando == true)
                     legenda.post {
                         legenda.text = linha.orEmpty()
@@ -134,6 +151,12 @@ object Moldura {
     private fun pararTocando(a: Activity) {
         val legenda = a.findViewById<ViewGroup>(android.R.id.content)?.findViewWithTag<android.view.View>(MARCA_TOCANDO) ?: return
         (legenda.getTag(R.id.moldura_tocando_r) as? Runnable)?.let { legenda.removeCallbacks(it) }
+    }
+
+    /** A opção foi desligada: para a conferência e tira a legenda da tela (os ouvintes saem no detach dela). */
+    private fun tirarLegenda(legenda: android.view.View) {
+        (legenda.getTag(R.id.moldura_tocando_r) as? Runnable)?.let { legenda.removeCallbacks(it) }
+        (legenda.parent as? ViewGroup)?.removeView(legenda)
     }
 
     /** Mede a legenda no lugar dela e só a deixa à vista se nada da tela estiver ali. */

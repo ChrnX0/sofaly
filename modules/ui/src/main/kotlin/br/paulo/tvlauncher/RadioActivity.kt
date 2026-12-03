@@ -15,7 +15,10 @@ import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
+import br.paulo.tvlauncher.cast.CastPlan
 import br.paulo.tvlauncher.home.CruzLogica
+import br.paulo.tvlauncher.network.CastFlow
+import br.paulo.tvlauncher.network.CastToTv
 import br.paulo.tvlauncher.home.SonsCruz
 import br.paulo.tvlauncher.listen.CapaOuvir
 import br.paulo.tvlauncher.listen.AtrasoRadio
@@ -336,6 +339,9 @@ class RadioActivity : Activity() {
                 // Som (21/11/2026): voz clara e timer para dormir, como no player de podcast ([MenuSom]).
                 CruzOuvir.Item("som", getString(R.string.som_titulo), somDetalhe(s), IconeOuvir.Tipo.OPCOES,
                     abrir = { MenuSom.abrir(this) { montar() } }),
+                // Transmitir para um Chromecast / TV da casa (03/12/2026): a rádio toca lá e aqui fica em silêncio.
+                CruzOuvir.Item("transmitir", if (CastToTv.transmitindo) getString(R.string.cast_parar, CastToTv.destino?.name.orEmpty()) else getString(R.string.cast_menu),
+                    r.nome, IconeOuvir.Tipo.REDE, abrir = { transmitirRadio(r) }),
                 CruzOuvir.Item("parar", getString(R.string.ra_parar),
                     getString(if (continuarFora(this)) R.string.ra_parar_det else R.string.ra_parar_det_antigo), IconeOuvir.Tipo.PARAR,
                     abrir = { OuvirServico.instancia?.parar() }),
@@ -639,6 +645,16 @@ class RadioActivity : Activity() {
         globo = null
         (g.parent as? android.view.ViewGroup)?.removeView(g)
         montar()
+    }
+
+    private fun transmitirRadio(r: Radios.Radio) {
+        val aviso = { t: String -> AvisoTv.rapido(applicationContext, r.nome, t, 6) }
+        val aqui = { OuvirServico.instancia?.takeIf { !it.pausado }?.alternar(); Unit }   // silencia aqui (e só se estava tocando)
+        val volta = { OuvirServico.instancia?.takeIf { it.pausado }?.alternar(); Unit }
+        if (CastToTv.transmitindo) { CastFlow.parar(this, aviso, volta); montar(); return }
+        val plano = CastPlan.of(r.url, live = true, title = r.nome, imageUrl = r.logo.takeIf { it.startsWith("https://") }, audio = true, codec = r.codec)
+        if (plano !is CastPlan.Result.Ok) { aviso(getString(R.string.cast_nao_da)); return }
+        CastFlow.transmitir(this, plano.job, aviso, aqui, volta)
     }
 
     private fun tocar(r: Radios.Radio) {

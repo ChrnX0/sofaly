@@ -34,5 +34,5 @@
     <string name="sh_modo_escurecer">홈이 천천히 어두워짐</string>
     <string name="sh_modo_descanso">화면 보호기</string>
     <string name="sh_tocando">화면 보호기에 재생 중 표시</string>
-    <string name="sh_tocando_det">재생 중인 노래나 라디오를 시계 아래에 작은 글씨로 보여줍니다. 무언가 재생되는 동안에만 나타납니다.</string>
+    <string name="sh_tocando_det">화면 보호기에 재생 중인 노래나 라디오를 보여줍니다. 무언가 재생되는 동안에만 나타납니다.</string>
 </resources>

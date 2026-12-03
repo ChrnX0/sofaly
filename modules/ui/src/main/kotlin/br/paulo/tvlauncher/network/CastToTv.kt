@@ -8,6 +8,7 @@ import br.paulo.tvlauncher.cast.CastMessage
 import br.paulo.tvlauncher.cast.CastPins
 import br.paulo.tvlauncher.cast.CastSender
 import br.paulo.tvlauncher.cast.CastSession
+import br.paulo.tvlauncher.settings.Extras
 
 /**
  * Liga o botão "Transmitir para a TV" ao envio de verdade: procura os aparelhos, guarda o certificado de cada um
@@ -37,9 +38,15 @@ object CastToTv {
     }
 
     /** Procura em fundo (3 s) e devolve em [pronto] na thread de fundo; quem chama volta à tela com `runOnUiThread`. */
-    fun procurar(ctx: Context, selfHosts: Set<String> = meusIps(), pronto: (List<CastDevice>) -> Unit) {
+    fun procurar(ctx: Context, pronto: (List<CastDevice>) -> Unit) {
         val app = ctx.applicationContext
-        Fundo.rodar("cast-procurar") { pronto(CastFinder.scan(app, selfHosts).filter { it.hasVideoOut }) }
+        // Só para teste (adb EXTRAS --es o cast_propria --ez ligado true): a TV se oferece a si mesma.
+        val proprios = if (Extras.numero(app, "cast_propria", 0) == 1) emptySet() else meusIps()
+        Fundo.rodar("cast-procurar") {
+            val todos = CastFinder.scan(app)
+            android.util.Log.i("TvLauncher.Cast", "achou ${todos.size}: " + todos.joinToString { "${it.name}@${it.host}" } + " | ignorando próprios=$proprios")
+            pronto(todos.filter { it.host !in proprios && it.hasVideoOut })
+        }
     }
 
     /** Os IPv4 desta TV: um Chromecast com Google TV que roda o Sofaly aparece no mDNS e não deve ser oferecido a si mesmo. */

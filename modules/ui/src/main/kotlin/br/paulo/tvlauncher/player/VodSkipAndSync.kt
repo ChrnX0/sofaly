@@ -332,11 +332,8 @@ internal fun VodActivity.alternarSom(chave: String) {
         else -> if (ligou) R.string.acess_voz_ligado else R.string.acess_voz_desligado
     }))
     val p = player ?: return
-    if (antes != depois) {
-        efeitos.soltar()
-        sessao.soltar(); retomarEm = p.currentPosition; p.release(); player = null
-        tocar()
-    } else efeitos.aplicar(p.audioSessionId, EfeitosSom.volumeIgual(this), EfeitosSom.vozClara(this))
+    if (antes != depois) refazerPlayer()   // no meio do filme: reabre sem esquecer que já tocou (caça r29)
+    else efeitos.aplicar(p.audioSessionId, EfeitosSom.volumeIgual(this), EfeitosSom.vozClara(this))
 }
 
 internal fun VodActivity.rotuloTamanho(sp: Int): String {
