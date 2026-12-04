@@ -12,10 +12,16 @@ on:
   # Em todo PR e em todo push na main, sem filtro de caminho (01/12/2026): com a lista de arquivos, a quebra do #874
   # (Ilha em Rádio/Podcasts/Jogos) passou verde, porque a tela mudou num arquivo fora da lista. A refatoração G move
   # arquivos o tempo todo e nenhuma lista acompanha. A economia do rascunho continua no "if" do job.
+  # Exceção única (04/12/2026): paths-ignore só de server/**. O GitHub só pula quando TODOS os arquivos do PR casam com a
+  # lista; um PR que mexe em server/ e em qualquer arquivo do app roda as telas como sempre. A API (Worker em JS) não
+  # desenha tela, e o job "Servidor" (server.yml) já testa o server/. O #1304 (só server/api) estourou o teto de 28 min
+  # do passo duas vezes numa CI cheia, sem relação com o diff.
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, labeled]
+    paths-ignore: ['server/**']
   push:
     branches: [main]
+    paths-ignore: ['server/**']
   workflow_dispatch:
     inputs:
       loja:
