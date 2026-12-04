@@ -83,7 +83,17 @@ object Http {
          * Segue à mão até [hops] saltos, e cada destino (absoluto) passa por [accept] antes de ser pedido; recusado vira
          * [RedirectRefused]. Mais saltos que [hops] vira IOException. Era o laço copiado em PlayerLogos, WallpaperLink etc.
          */
-        class Checked(val hops: Int, val accept: (String) -> Boolean) : Redirects()
+        class Checked(
+            val hops: Int,
+            val accept: (String) -> Boolean,
+            /**
+             * Confere o ENDEREÇO IP de cada salto http (não o nome): [from] é o endereço do salto anterior. O nome é resolvido
+             * uma vez aqui e a conexão vai direto a esse IP (com o cabeçalho Host), então um nome público que passa a
+             * apontar para 192.168.x (nip.io, DNS do atacante, rebinding) não chega ao roteador. Em https o certificado já
+             * barra (o aparelho da rede de casa não tem certificado do nome), então só o http é fixado. null = não confere.
+             */
+            val acceptAddress: ((from: String, addr: java.net.InetAddress) -> Boolean)? = null,
+        ) : Redirects()
     }
 
     class RedirectRefused(val target: String) : IOException("redirecionamento recusado")
@@ -145,10 +155,15 @@ object Http {
 
     private fun <T> callOnce(req: Request, use: (Response) -> T): T {
         var url = req.url
+        var anterior = req.url
         var saltos = 0
         while (true) {
-            val c = URL(url).openConnection() as HttpURLConnection
+            val guarda = (req.redirects as? Redirects.Checked)?.acceptAddress
+            // Só os saltos (o endereço que a pessoa cadastrou, o 1º, segue livre) e só em http (ver Redirects.Checked).
+            val fixado = if (guarda != null && saltos > 0 && url.startsWith("http://", ignoreCase = true)) fixarEndereco(url, anterior, guarda) else null
+            val c = (fixado?.first ?: URL(url)).openConnection() as HttpURLConnection
             try {
+                fixado?.second?.let { c.setRequestProperty("Host", it) }
                 c.connectTimeout = req.connectMs; c.readTimeout = req.readMs
                 c.instanceFollowRedirects = req.redirects === Redirects.Follow
                 if (!req.useCaches) c.useCaches = false
@@ -170,6 +185,7 @@ object Http {
                         if (++saltos > checked.hops) throw IOException("redirecionamentos demais")
                         val prox = URL(URL(url), destino).toString()
                         if (!checked.accept(prox)) throw RedirectRefused(prox)
+                        anterior = url
                         url = prox
                         continue
                     }
@@ -177,6 +193,24 @@ object Http {
                 return use(Response(c))
             } finally { c.disconnect() }
         }
+    }
+
+    /**
+     * Resolve o nome de [url] uma vez, confere cada endereço com [guarda] e devolve a URL com o IP no lugar do nome mais o
+     * cabeçalho Host original. Sem endereço aceito: [RedirectRefused]. Sem userinfo na URL nova (um salto não leva senha).
+     * Público para o teste (HttpTest): a resolução é trocável por [resolver].
+     */
+    fun fixarEndereco(
+        url: String, de: String, guarda: (String, java.net.InetAddress) -> Boolean,
+        resolver: (String) -> List<java.net.InetAddress> = { java.net.InetAddress.getAllByName(it).toList() },
+    ): Pair<URL, String> {
+        val u = URL(url)
+        val enderecos = try { resolver(u.host) } catch (e: java.net.UnknownHostException) { throw IOException("nome não resolvido") }
+        if (enderecos.isEmpty() || !enderecos.all { guarda(de, it) }) throw RedirectRefused(url)   // um endereço ruim entre os bons recusa tudo
+        val ip = (enderecos.firstOrNull { it is java.net.Inet4Address } ?: enderecos.first()).hostAddress ?: throw RedirectRefused(url)   // IPv4 primeiro: é o que a rede de casa fala
+        val literal = if (ip.contains(':')) "[${ip.substringBefore('%')}]" else ip
+        val host = if (u.port != -1) "${u.host}:${u.port}" else u.host
+        return URL("http", literal, u.port, u.file) to host
     }
 
     /** Lê até [max] bytes. Passou do teto: corta ([cut]) ou devolve null. Puro (HttpTest). */
