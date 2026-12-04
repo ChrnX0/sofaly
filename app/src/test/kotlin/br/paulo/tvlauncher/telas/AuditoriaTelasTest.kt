@@ -311,16 +311,18 @@ class AuditoriaTelasTest {
      * Só no relatório; telas de um focável só (lista desenhada à mão) ficam de fora.
      */
     private fun alcanceEOrdem(raiz: View, focaveis: List<View>, dp: Float, w: Int, h: Int): List<String> {
-        val lista = focaveis.filter { it.isFocusable && it.isEnabled && it.visibility == View.VISIBLE }.take(80)
+        val lista = focaveis.filter { it.isFocusable && it.isEnabled && it.visibility == View.VISIBLE }.take(60)
         if (lista.size < 2) return emptyList()
         fun nome(v: View) = nomeFalado(v).replace('\n', ' ').take(28).ifBlank { v.javaClass.simpleName }
         fun topo(v: View) = lugar(v).second / dp
         val achados = mutableListOf<String>()
-        val inicio = raiz.findFocus() ?: lista.first()
+        // Parte do primeiro focável da tela, não de quem tem o foco: o CI (04/12/2026) mostrou o focado devolvendo "nada"
+        // nas quatro setas enquanto o mesmo item, perguntado como item, achava o vizinho (Casas, Cenas, Home segura).
+        val inicio = lista.first()
         val vistos = LinkedHashSet<View>(); val fila = java.util.ArrayDeque<View>()
         vistos += inicio; fila += inicio
         val ordem = LinkedHashSet<String>()
-        while (fila.isNotEmpty() && vistos.size < 250) {
+        while (fila.isNotEmpty() && vistos.size < 120) {
             val v = fila.removeFirst()
             for (d in intArrayOf(View.FOCUS_DOWN, View.FOCUS_UP, View.FOCUS_RIGHT, View.FOCUS_LEFT)) {
                 val prox = runCatching { v.focusSearch(d) }.getOrNull() ?: continue
