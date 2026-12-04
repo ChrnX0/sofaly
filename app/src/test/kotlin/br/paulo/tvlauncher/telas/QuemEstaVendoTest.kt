@@ -90,7 +90,9 @@ class QuemEstaVendoTest {
         val a = home()
         dormirEAcordar(Duration.ofMinutes(61))
         val d = a.menuAberto
-        assertNotNull("a pergunta abriu", d)
+        // Falhou uma vez na CI (#1420, 04/12/2026) e passou na repetição; 31 execuções locais e a suíte de telas inteira
+        // passaram. A mensagem diz qual freio de talvezPerguntarQuemVe barrou (HOME recriada, fora da frente, perfis...).
+        assertNotNull("a pergunta abriu: frente=${a.homeNaFrente} destruida=${a.isDestroyed} dormiu=${a.dormiuMs} acendeu=${a.acendeuEm} agora=${android.os.SystemClock.elapsedRealtime()} perguntou=${a.perguntouNestaVez} perfis=${Perfil.perfis(a).size} quem=${CruzOnda3.ligado(app, CruzOnda3.CHAVE_QUEM)} visita=${br.paulo.tvlauncher.family.ModoVisita.ativo(a)}", d)
         assertTrue(d!!.isShowing)
         val t = textos(d.window!!.decorView)
         assertTrue("título: $t", app.getString(br.paulo.tvlauncher.resources.R.string.cruz_quem_titulo) in t)
