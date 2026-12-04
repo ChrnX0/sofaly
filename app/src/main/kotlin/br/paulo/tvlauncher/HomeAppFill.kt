@@ -36,7 +36,6 @@ internal fun MainActivity.preencherApps() {
         val pacotes = todos.map { it.pacote }.toSet()
         capas.keys.retainAll(pacotes)
         bannersTodos.keys.retainAll(pacotes)
-        jogosNaTv = carga.gamesOnTv   // a frase do card Jogos (resumoJogos) e da coluna Jogar
         val doJogos = todos.filter { JogosTv.ehJogo(this, it.pacote) }
         // Uso recente também aqui fora (04/11/2026): antes rodava na thread da tela.
         val uso = if (Config.ORDENAR_POR_USO_RECENTE) Uso.ultimoUso(this) else emptyMap()

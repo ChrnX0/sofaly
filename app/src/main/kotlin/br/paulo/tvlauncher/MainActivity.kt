@@ -834,8 +834,6 @@ class MainActivity : Activity() {
     /** Imagens dos cartões de plugin (v2), por "pacote|uri". Trocadas junto com [cartoesPlugin]. */
     @Volatile internal var imagensPlugin: Map<String, Drawable> = emptyMap()
 
-    /** Quantos apps de jogo a TV tem (lido em preencherApps, fora da tela). */
-    @Volatile internal var jogosNaTv = 0
     /** pacote e nome do jogo usado por último (UsageStats), ou null. Lido em preencherApps. */
     @Volatile internal var ultimoJogo: Pair<String, String>? = null
 
