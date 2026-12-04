@@ -22,7 +22,7 @@ class PhoneCameraActivity : Activity() {
     private val ui = Handler(Looper.getMainLooper())
     private val vigia = object : Runnable {
         override fun run() {
-            if (System.currentTimeMillis() - PhoneCameraTv.lastAt > 4_000) { finish(); return }
+            if (ClockAge.of(PhoneCameraTv.lastAt) > 4_000) { finish(); return }
             ui.postDelayed(this, 1_000)
         }
     }

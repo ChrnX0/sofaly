@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.util.Log
 import org.json.JSONArray
@@ -98,7 +99,7 @@ object SofyBusTv {
                 raf.seek(0)
                 ByteArray(raf.length().toInt()).also { raf.readFully(it) }.toString(Charsets.UTF_8)
             }
-        } }.lineSequence().mapNotNull { SofyBus.parse(it) }.filter { System.currentTimeMillis() - it.at <= SofyBus.KEEP_MS }.toList()
+        } }.lineSequence().mapNotNull { SofyBus.parse(it) }.filter { ClockAge.of(it.at) <= SofyBus.KEEP_MS }.toList()
     } catch (t: Throwable) { Log.w(TAG, "ler: ${t.javaClass.simpleName}"); emptyList() }
 
     private fun toJson(e: SofyBus.Event): JSONObject = JSONObject().put("at", e.at).put("source", e.source.name.lowercase())

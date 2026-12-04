@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.DeviceName
 import br.paulo.tvlauncher.KeystoreAes
@@ -627,7 +628,7 @@ object CasaHA {
         val midia = try { TocandoAgoraTv.json(ctx) } catch (e: Exception) { JSONObject().put("ligado", false) }
         atributosMidia(midia, atributos)
         val corpo = JSONObject().put("state", if (ligada) "ligada" else "dormindo").put("attributes", atributos).toString()
-        if (corpo == ultimoPublicado && System.currentTimeMillis() - ultimoEnvio < 5 * 60_000) return
+        if (corpo == ultimoPublicado && ClockAge.of(ultimoEnvio) < 5 * 60_000) return
         pedir(ctx, "POST", "/api/states/${idDaTv(nome)}", corpo)
         ultimoPublicado = corpo; ultimoEnvio = System.currentTimeMillis()
     }

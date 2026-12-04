@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.ClockAge
 import android.accessibilityservice.AccessibilityService
 import android.app.usage.StorageStatsManager
 import android.app.usage.UsageStatsManager
@@ -60,7 +61,7 @@ object PainelControle {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null to "Android antigo demais para foto da tela"
         val servico = TvAccessibility.service ?: return null to "o serviço de acessibilidade do launcher está desligado"
         synchronized(trava) {
-            ultimaFoto?.let { (quando, jpg) -> if (System.currentTimeMillis() - quando < 700) return jpg to null }
+            ultimaFoto?.let { (quando, jpg) -> if (ClockAge.of(quando) < 700) return jpg to null }
             val pronto = CountDownLatch(1)
             var jpg: ByteArray? = null
             var erro: String? = null

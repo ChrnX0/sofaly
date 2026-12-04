@@ -193,7 +193,7 @@ object AvisoTv {
         val som = p.getBoolean("som", true)
         val visto = p.getString("visto", null)
         p.edit().clear().apply()
-        if (titulo == null || texto == null || System.currentTimeMillis() - em > VALIDADE_PENDENTE_MS) return
+        if (titulo == null || texto == null || ClockAge.of(em) > VALIDADE_PENDENTE_MS) return
         val h = TimeText.clock(em)
         // historico = false: o aviso já entrou na central quando chegou; entregar de novo o repetia lá com "(enviado às
         // 14:09)" (Sala, 18/11/2026: o mesmo "Aparelho novo na rede" duas vezes).

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Http
@@ -72,7 +73,7 @@ object SofyAi {
         for (slot in listOf("", BACKUP)) {
             val s = settings(app, slot) ?: continue
             val p = prefs(app)
-            if (!force && System.currentTimeMillis() - p.getLong(slot + "models_at", 0L) < 86_400_000L) continue
+            if (!force && ClockAge.of(p.getLong(slot + "models_at", 0L)) < 86_400_000L) continue
             val ids = runCatching { get(s, SofyAiRules.modelsUrl(s))?.let { SofyAiRules.modelIds(it) } }.getOrNull()
             val e = p.edit().putLong(slot + "models_at", System.currentTimeMillis())
             if (!ids.isNullOrEmpty()) e.putString(slot + "models", ids.sorted().joinToString(","))

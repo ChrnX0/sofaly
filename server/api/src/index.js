@@ -48,6 +48,7 @@ import { handleReportPost, handleReportList } from './reports.js';
 import { handleWebhook, handleAnnounce, weeklyPolls, WEEKLY_CRON } from './telegram.js';
 import { BASE_PATH as PD_BASE, handlePublicDomain } from './publicdomain.js';
 import { readCapped } from './body.js';
+import { withSecurityHeaders } from './securityHeaders.js';
 export { Mailbox } from './mailbox.js';
 export { Pairing } from './pairing.js';
 export { Community } from './communityStore.js';
@@ -60,7 +61,7 @@ const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
 });
 const fail = (r) => json({ error: r.error }, r.status ?? 400);
 
-export default {
+const handler = {
   // Crons em wrangler.toml. Toda noite: a rede de Sofys refaz o resumo e as receitas. Sexta: as enquetes dos
   // testadores (src/telegram.js, só com TESTER_POLLS = "1"). Com DISABLED=1, nada.
   async scheduled(event, env, ctx) {
@@ -239,6 +240,12 @@ export default {
 
     return json({ error: 'unknown route' }, 404);
   },
+};
+
+// Toda resposta sai com os cabeçalhos de segurança (src/securityHeaders.js); o agendador não tem resposta.
+export default {
+  scheduled: handler.scheduled,
+  async fetch(req, env, ctx) { return withSecurityHeaders(await handler.fetch(req, env, ctx)); },
 };
 
 // O id do Durable Object vem do id do aparelho: a mesma caixa sempre, em qualquer lugar do mundo.

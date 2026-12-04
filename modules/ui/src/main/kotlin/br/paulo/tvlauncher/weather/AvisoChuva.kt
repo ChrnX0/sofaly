@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.weather
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvNotice
 import android.content.Context
 import android.os.Handler
@@ -85,9 +86,9 @@ object AvisoChuva {
         if (hora < HORA_INICIO || hora >= HORA_FIM) return "fora do horário ($HORA_INICIO h–$HORA_FIM h)"
         val p = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val ultimo = p.getLong("ultimo_aviso", 0)
-        if (System.currentTimeMillis() - ultimo < SILENCIO_H * 3_600_000L) return "já avisou há menos de $SILENCIO_H h"
+        if (ClockAge.of(ultimo) < SILENCIO_H * 3_600_000L) return "já avisou há menos de $SILENCIO_H h"
         // Já chovendo pelo aeroporto (o que a HOME viu nos últimos 40 min): não há o que avisar.
-        if (SavedWeather.now(app)?.let { it.chovendo && System.currentTimeMillis() - it.em < 40 * 60_000L } == true)
+        if (SavedWeather.now(app)?.let { it.chovendo && ClockAge.of(it.em) < 40 * 60_000L } == true)
             return "já está chovendo"
 
         val previsao = try { buscar(app, agora) } catch (e: Exception) {

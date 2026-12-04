@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.weather
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import br.paulo.tvlauncher.DicasClima
 import br.paulo.tvlauncher.Http
@@ -81,7 +82,7 @@ object Forecast {
     @Volatile private var guardada: Pair<Long, ForecastData>? = null
 
     /** A última previsão buscada, se tiver menos de [CACHE_MS]. */
-    fun recente(): ForecastData? = guardada?.takeIf { System.currentTimeMillis() - it.first < CACHE_MS }?.second
+    fun recente(): ForecastData? = guardada?.takeIf { ClockAge.of(it.first) < CACHE_MS }?.second
 
     /**
      * A última [load] parou por falta de lugar (nenhuma fonte disse onde a TV está), não por falta de rede. A tela de
@@ -152,7 +153,7 @@ object Forecast {
     class Topo(val temp: Int?, val chovendo: Boolean, val codigo: Int?, val umidade: Int?)
 
     fun topo(ctx: Context): Topo {
-        val g = SavedWeather.now(ctx)?.takeIf { System.currentTimeMillis() - it.em < 90 * 60_000L } ?: return Topo(null, false, null, null)
+        val g = SavedWeather.now(ctx)?.takeIf { ClockAge.of(it.em) < 90 * 60_000L } ?: return Topo(null, false, null, null)
         return Topo(g.temp, g.chovendo, g.codigo.takeIf { it >= 0 }, g.umidade.takeIf { it >= 0 })
     }
 

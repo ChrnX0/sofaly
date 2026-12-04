@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.DeviceName
 import br.paulo.tvlauncher.TvNotice
 import br.paulo.tvlauncher.TvScreens
@@ -97,7 +98,7 @@ object AdGuardTv {
     fun resumo(ctx: Context, forcar: Boolean = false): AdGuardDns.Resumo? {
         if (!AdGuardStore.ligada(ctx)) return null
         val c = cacheResumo
-        if (!forcar && c != null && System.currentTimeMillis() - c.first < CACHE_RESUMO_MS) return c.second
+        if (!forcar && c != null && ClockAge.of(c.first) < CACHE_RESUMO_MS) return c.second
         val r = api(ctx).resumo24h(AdGuardStore.servidorId(ctx)!!)
         cacheResumo = System.currentTimeMillis() to r
         return r
