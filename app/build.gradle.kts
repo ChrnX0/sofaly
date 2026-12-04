@@ -207,6 +207,8 @@ dependencies {
     // "Merge skipped because there are no existing profiles"). Ou seja: o launcher rodava só interpretado/JIT.
     // O src/main/baseline-prof.txt vai dentro do APK, e este pacote grava o perfil na pasta do app quando ele abre
     // (ou pelo broadcast INSTALL_PROFILE, usado pelo build3.ps1). Depois o compile -m speed-profile passa a valer.
+    // Desde 04/12/2026 o arquivo é o uso real da Sala (mais descanso e player inteiros), não o app todo: -14 MB de código
+    // na HOME. Como regenerar: docs/real-use-profile.md.
     implementation("androidx.profileinstaller:profileinstaller:1.4.1")
     // Corrotinas (21/11/2026, refatoração C): o trabalho de fundo (Fundo.kt) roda nelas. Já vinham no APK por tabela
     // (media3/mlkit puxam a 1.7.3); declarar a MESMA versão deixa explícito sem crescer o APK.
