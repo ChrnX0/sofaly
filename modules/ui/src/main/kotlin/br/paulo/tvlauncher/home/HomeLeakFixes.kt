@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import android.app.Activity
 import android.graphics.drawable.BitmapDrawable
 import android.view.View
 import android.view.ViewGroup
@@ -25,9 +26,19 @@ import android.widget.ImageView
  *   tirados antes do release.
  * - imagens: não acha o culpado, diminui o estrago: no onDestroy a HOME solta as imagens das views (fundo, capas, ícones).
  *   Se alguém ainda segurar a Activity, fica presa uma árvore de views vazia em vez de dezenas de MB de bitmaps.
+ *   Desde a varredura das telas grandes (04/12/2026) vale para TODA tela do launcher ([aoDestruir]): Configurações, Rádio,
+ *   Podcasts, Filmes, Séries, Previsão, Busca, Alarmes, Jogos... (as Configurações também aparecem presas na Sala).
+ * - tts: a Previsão (boletim falado, "Bom dia") e a Tela fácil (nome falado) criam o TextToSpeech com a própria Activity.
+ *   O TextToSpeech liga um serviço de outro processo (o motor de voz) com esse Context, e a conexão e o aviso de "pronto"
+ *   ficam com o motor até o coletor dele rodar. Com a chave: Context da aplicação.
+ *
+ * Varredura das Configurações (04/12/2026): no Robolectric, depois de passar pelas 9 abas e fechar, a tela solta
+ * (ConfigAbasSoltaTest). Pelo código, nenhum registro no sistema usa a Activity (receivers, bindService e o Tocando agora
+ * usam o Context da aplicação); o que pode segurar na TV é trabalho em fundo das abas ainda rodando (rede, PBKDF2,
+ * medir o armazenamento), que solta quando termina. Por isso nelas só a chave "imagens".
  */
 object HomeLeakFixes {
-    val CHAVES = listOf("media_session", "video", "imagens")
+    val CHAVES = listOf("media_session", "video", "imagens", "tts")
 
     @Volatile var ligadas: Set<String> = emptySet()
         private set
@@ -41,7 +52,19 @@ object HomeLeakFixes {
     fun comando(ligar: String?): String {
         ligadas = ler(ligar)
         return "ligadas=${ligadas.joinToString(",").ifEmpty { "nenhuma" }}; chaves: ${CHAVES.joinToString(",")} " +
-            "(recrie a HOME algumas vezes e confira com EXTRAS --es o vazamentos)"
+            "(recrie a HOME algumas vezes, ou abra e feche a tela, e confira com EXTRAS --es o vazamentos)"
+    }
+
+    /** O Context para o TextToSpeech de uma tela: o da aplicação com a chave "tts", senão a própria tela (o jeito antigo). */
+    fun contextoDaVoz(tela: Activity): android.content.Context = if (ligada("tts")) tela.applicationContext else tela
+
+    /**
+     * Toda tela que fecha passa por aqui (LauncherApp, ao lado do LeakWatch): com a chave "imagens" ela solta as imagens da
+     * sua árvore (também na recriada pelo tema: a nova monta views novas). Devolve quantas views soltou (0 sem a chave).
+     */
+    fun aoDestruir(a: Activity): Int {
+        if (!ligada("imagens")) return 0
+        return runCatching { a.window?.peekDecorView()?.let { soltarImagens(it) } ?: 0 }.getOrDefault(0)
     }
 
     /**
