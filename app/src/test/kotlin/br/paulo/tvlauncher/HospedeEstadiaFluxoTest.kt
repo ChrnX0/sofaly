@@ -54,7 +54,7 @@ class HospedeEstadiaFluxoTest {
     @Before fun prepara() {
         AppContext.app = ctx
         TvShell.runner = shell
-        instalar("com.exemplo.alfa"); instalar("com.exemplo.beta"); instalar(Config.PACOTE_CONFIG)
+        instalar("com.exemplo.alfa"); instalar("com.exemplo.beta"); instalar(br.paulo.tvlauncher.Config.PACOTE_CONFIG)
     }
 
     @After fun limpa() {
@@ -66,7 +66,7 @@ class HospedeEstadiaFluxoTest {
         ModoHospede.definirTotal(ctx, true)
         val lista = ModoHospede.paraLimpar(ctx)
         assertTrue(lista.toString(), lista.containsAll(listOf("com.exemplo.alfa", "com.exemplo.beta")))
-        assertFalse("Configurações da TV nunca", Config.PACOTE_CONFIG in lista)
+        assertFalse("Configurações da TV nunca", br.paulo.tvlauncher.Config.PACOTE_CONFIG in lista)
         assertFalse("o próprio launcher nunca", ctx.packageName in lista)
     }
 
@@ -87,7 +87,7 @@ class HospedeEstadiaFluxoTest {
         ModoHospede.definirTotal(ctx, true)
         val resumo = ModoHospede.encerrarEstadia(ctx)
         assertTrue(comandos.toString(), "pm clear com.exemplo.alfa" in comandos && "pm clear com.exemplo.beta" in comandos)
-        assertTrue("nada de pm clear nos protegidos: $comandos", comandos.none { it.contains(Config.PACOTE_CONFIG) || it.contains(ctx.packageName) })
+        assertTrue("nada de pm clear nos protegidos: $comandos", comandos.none { it.contains(br.paulo.tvlauncher.Config.PACOTE_CONFIG) || it.contains(ctx.packageName) })
         assertTrue(resumo, resumo.contains("2"))
         assertEquals("a saída marcada some", 0L, ModoHospede.saida(ctx))
         assertNotNull(ModoHospede.ultimaLimpeza(ctx))
