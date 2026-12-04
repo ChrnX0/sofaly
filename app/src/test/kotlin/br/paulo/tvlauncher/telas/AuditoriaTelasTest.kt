@@ -257,12 +257,12 @@ class AuditoriaTelasTest {
         for ((v, r) in focaveis) {
             val nome = (v.contentDescription ?: (v as? TextView)?.text ?: v.javaClass.simpleName).toString().take(30)
             if (r.height() < 32 * dp) achados += "FOCO PEQUENO \"$nome\" com ${(r.height() / dp).roundToInt()} dp de altura (mínimo 32 dp)"
-            // Alvo (04/12/2026, acessibilidade por código): o lado menor do focável. Só no relatório por enquanto; tela inteira
-            // (lista desenhada à mão num focável só) não é um alvo.
-            val telaInteira = r.width() >= w * 0.9f && r.height() >= h * 0.9f
-            val menor = minOf(r.width(), r.height()) / dp
-            if (!telaInteira && menor < 48f && r.height() >= 32 * dp)
-                achados += "ALVO PEQUENO \"$nome\" com ${(r.width() / dp).roundToInt()}x${(r.height() / dp).roundToInt()} dp (recomendado 48 dp no lado menor)"
+            // Alvo (04/12/2026, acessibilidade por código): o lado menor do focável NO LAYOUT (o retângulo visto vem cortado
+            // quando o item está meio fora da lista que rola, e aí 5 dp seria engano). Só no relatório por enquanto; tela
+            // inteira (lista desenhada à mão num focável só) não é um alvo.
+            val telaInteira = v.width >= w * 0.9f && v.height >= h * 0.9f
+            if (!telaInteira && minOf(v.width, v.height) < 48 * dp)
+                achados += "ALVO PEQUENO \"$nome\" com ${(v.width / dp).roundToInt()}x${(v.height / dp).roundToInt()} dp (recomendado 48 dp no lado menor)"
             if (r.left < 48 * dp || r.right > w - 48 * dp || r.top < 27 * dp || r.bottom > h - 27 * dp)
                 achados += "FOCÁVEL FORA DA MARGEM SEGURA \"$nome\" em ${caixa(r, dp)}"
         }
