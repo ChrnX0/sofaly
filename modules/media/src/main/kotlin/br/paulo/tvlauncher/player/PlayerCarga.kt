@@ -118,7 +118,7 @@ object PlayerCarga {
     private fun baixarCanais(ctx: Context, fonte: FonteTv): List<Canal> {
         // Lista M3U lida linha a linha direto da rede: o texto inteiro (até 30 MB, o dobro na memória) nunca é montado.
         val principal: Xtream.Conta = fonte.xtream
-            ?: return abrir(fonte.endereco, MAX_LISTA).bufferedReader(Charsets.UTF_8).use { M3u.ler(it.lineSequence()) }
+            ?: return abrir(fonte.endereco, MAX_LISTA).bufferedReader(Charsets.UTF_8).use { M3u.ler(M3u.linhas(it)) }
         // Servidor reserva (11/11/2026): o principal primeiro; se ele não responder como Xtream, os reservas, em ordem.
         // O 1º que responde vira o principal (PlayerArmazem.promoverServidor). Conta recusada NÃO troca de servidor:
         // é a mesma conta em todos, e a recusa é dela.
@@ -353,7 +353,7 @@ object PlayerCarga {
         fonte.xtream?.let { return Xtream.urlGuiaXmltv(it) }
         // O link do guia está só na 1ª linha da lista: lê essa linha e fecha (antes baixava a lista inteira para isso).
         return runCatching {
-            abrir(fonte.endereco, MAX_LISTA).bufferedReader(Charsets.UTF_8).use { it.readLine() }?.let { M3u.guiaDaLista(it) }
+            abrir(fonte.endereco, MAX_LISTA).bufferedReader(Charsets.UTF_8).use { M3u.linhas(it).firstOrNull() }?.let { M3u.guiaDaLista(it) }
         }.getOrNull()
     }
 
