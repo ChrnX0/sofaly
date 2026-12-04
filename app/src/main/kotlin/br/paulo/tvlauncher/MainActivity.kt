@@ -1022,14 +1022,9 @@ class MainActivity : Activity() {
     internal var catsFicha: Map<String, String>?
         get() = AppShelf.sheetCats
         set(v) { AppShelf.sheetCats = v }
-    /** Os escondidos aparecem nesta abertura da tela (o PIN foi certo). Fechar a tela tranca de novo. */
-    internal var escondidosLiberados = false
-    /** "Todos os apps": a pasta aberta (id de AppFolders; null = nenhuma) e o filtro da Biblioteca (AllAppsLayout). */
-    internal var pastaAberta: String? = null
-    internal var filtroTodos = br.paulo.tvlauncher.home.AllAppsLayout.Filter.ALL
+    internal val todosEstado = br.paulo.tvlauncher.home.AllAppsState()   // ver AllAppsState
     /** O que custa disco/IPC, lido fora da tela a cada abertura: categoria das fichas, apps de sistema e congelados. */
     internal class DadosTodos(val sistema: Set<String>, val congelados: List<Item>)
-    @Volatile internal var dadosTodos: DadosTodos? = null
     internal val bannersTodos = java.util.concurrent.ConcurrentHashMap<String, Drawable>()
 
     internal val hostTodos = object : AllAppsScreen.Host {
@@ -1050,8 +1045,8 @@ class MainActivity : Activity() {
         }
 
         override fun filter(f: br.paulo.tvlauncher.home.AllAppsLayout.Filter) {
-            if (f == br.paulo.tvlauncher.home.AllAppsLayout.Filter.HIDDEN && !escondidosLiberados) { filtroTodos = f; liberarEscondidos(); return }
-            filtroTodos = f; pastaAberta = null; montarTodos(null)
+            if (f == br.paulo.tvlauncher.home.AllAppsLayout.Filter.HIDDEN && !todosEstado.escondidosLiberados) { todosEstado.filtroTodos = f; liberarEscondidos(); return }
+            todosEstado.filtroTodos = f; todosEstado.pastaAberta = null; montarTodos(null)
         }
 
         override fun focused(card: AllAppsScreen.Card) {
@@ -1094,7 +1089,7 @@ class MainActivity : Activity() {
         // Voltar no "Todos os apps" volta para a cruz (na cruz, Voltar não faz nada).
         // Com uma pasta aberta, Voltar fecha só a pasta (as prateleiras voltam com o foco nela).
         if (todosAbertos && event.keyCode == KeyEvent.KEYCODE_BACK) {
-            if (event.action == KeyEvent.ACTION_UP) pastaAberta?.let { id -> pastaAberta = null; montarTodos(id) } ?: fecharTodos()
+            if (event.action == KeyEvent.ACTION_UP) todosEstado.pastaAberta?.let { id -> todosEstado.pastaAberta = null; montarTodos(id) } ?: fecharTodos()
             return true
         }
         if (todosAbertos && telaTodos?.key(event) == true) return true   // OK curto abre, OK segurado = opções
