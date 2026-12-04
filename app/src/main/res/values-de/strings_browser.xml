@@ -23,6 +23,11 @@
     <string name="browser_kids_msg">%1$s steht nicht auf der Liste, die die Eltern freigegeben haben.</string>
     <string name="browser_kids_allow">Freigeben (Eltern)</string>
     <string name="browser_kids_pin">Eltern-PIN zum Freigeben dieser Website</string>
+    <string name="browser_kids_sites">Im Browser freigegebene Websites</string>
+    <string name="browser_kids_sites_det">Im Kindermodus öffnen sich nur diese Websites · Liste ansehen oder eine entfernen</string>
+    <string name="browser_kids_sites_empty">Noch keine Website freigegeben. Eltern geben Websites im Browser selbst frei, mit der PIN.</string>
+    <string name="browser_kids_remove_q">%1$s aus den freigegebenen Websites entfernen?</string>
+    <string name="browser_kids_remove">Entfernen</string>
     <string name="browser_insecure">Nicht sicher · %1$s</string>
     <string name="browser_ssl_error">%1$s: Zertifikat ungültig, Seite blockiert</string>
     <string name="browser_page_crashed">%1$s funktioniert nicht mehr (zu schwer für den Fernseher)</string>

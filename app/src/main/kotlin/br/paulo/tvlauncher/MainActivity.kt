@@ -349,6 +349,12 @@ class MainActivity : Activity() {
         window.decorView.viewTreeObserver.addOnGlobalFocusChangeListener { _, novo ->
             if (novo != null && novo !== bolinhaPerfil) voltarAoPerfil = false
         }
+        // Medição da HOME (EXTRAS home_pecas, 03/12/2026): desliga peças do desenho ou liga reduções para medir uma por vez
+        // na Sala. Antes de cada quadro, porque o foco troca a sombra dos cards sem novo layout. Com as listas vazias (o
+        // normal) o aplicar volta na hora, sem percorrer nada.
+        window.decorView.viewTreeObserver.addOnPreDrawListener { br.paulo.tvlauncher.home.HomeDrawDebug.aplicar(window.decorView); true }
+        val eu = java.lang.ref.WeakReference(this)   // fraca: a HOME recriada põe a dela, a velha não fica presa aqui
+        br.paulo.tvlauncher.home.HomeDrawDebug.aoMudar = { eu.get()?.let { a -> a.runOnUiThread { a.recriar("home_pecas") } } }
         TesteHome.aplicar = aplicarTesteHome
         aplicarTeste()
         // Foco no topo (hora, pílulas, perfil): a capa fica com o último card em foco, para o meio da tela
@@ -408,9 +414,8 @@ class MainActivity : Activity() {
         ui.removeCallbacks(tarefaProgresso); ui.postDelayed(tarefaProgresso, ateAViradaDoMinuto())
         // A HOME foi recriada (pouca memória) e o pedido de PIN de um app travado veio no Intent do onCreate.
         br.paulo.tvlauncher.home.TravaCartaoTv.doIntent(intent)?.let { abrir(it) }
-        // "Abrir ao ligar" (menu do card, bloco 4 do clone): na 1ª HOME depois de a TV ligar do zero, abre o app escolhido.
-        // Só se a HOME ainda estiver na frente depois da espera (revisor 26/11: a pessoa já podia estar em outro app).
-        br.paulo.tvlauncher.home.CardMenu.takeBootApp(this)?.let { p -> ui.postDelayed({ if (!isDestroyed && homeNaFrente) abrir(p) }, br.paulo.tvlauncher.home.CardMenu.delayMs(this)) }
+        // "Abrir ao ligar" do menu do card é a escolha de "Ao ligar a TV" (StartupApp): quem abre é o BootReceiver e, ao
+        // acordar, o ouvinte do StartupApp (caça 03/12/2026: antes eram dois sistemas e este abria só no boot, após 1 s).
         // #541: "Ajudar outras casas" aceito sob um texto mais velho já parou de mandar; pergunta de novo, uma vez, só com a
         // HOME na frente (nunca por cima de quem está assistindo).
         ui.postDelayed({ if (!isDestroyed && homeNaFrente) HelpOtherHomesActivity.reaskIfChanged(this) }, 2_000)
@@ -639,6 +644,9 @@ class MainActivity : Activity() {
         vigiaTela?.let { runCatching { unregisterReceiver(it) } }; vigiaTela = null
         rede.shutdownNow()
         ui.removeCallbacks(tarefaTocando)   // a pílula Tocando agora não confere mais nada numa Activity morta
+        // Cada recriar() deixa uma Activity velha: o que ainda esperava na fila dela (encolher a dica da ilha, prévia do tema,
+        // congelar atrás, religar a ilha) não pode rodar nem segurá-la na memória depois de morta.
+        ui.removeCallbacksAndMessages(null)
         // Cada recriar() (troca de tema) cria uma Activity nova com a sua própria fila: sem isto a thread "Apps"
         // da Activity velha ficava viva para sempre. shutdown (não Now): deixa terminar uma carga em curso.
         filaApps.shutdown()

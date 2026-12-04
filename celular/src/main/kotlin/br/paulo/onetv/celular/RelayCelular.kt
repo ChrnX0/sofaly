@@ -26,13 +26,20 @@ import org.json.JSONObject
  * Identidade: semente Ed25519 + privada X25519 cifradas por uma chave do Keystore (prefs "relay"; allowBackup=false).
  */
 object RelayCelular {
-    private const val SERVIDOR = "https://api.sofaly.tv"
+    /**
+     * Endereço do relay. var só para os testes apontarem a um relay de mentira em 127.0.0.1 (JoinTwoTvsTest, checklist
+     * 415): nenhum teste pode chegar no api.sofaly.tv de verdade.
+     */
+    @Volatile internal var server = "https://api.sofaly.tv"
     private const val ALIAS = "sofaly-relay"
     private const val PREFS = "relay"
 
     class Eu(val ed: ByteArray, val x: ByteArray) { val id = RelayCrypto.idDe(RelayCrypto.edPublica(ed)) }
 
     @Volatile private var cache: Eu? = null
+
+    /** Testes: esquece a identidade em memória (as prefs do Robolectric zeram a cada teste, o objeto não). */
+    internal fun resetCacheForTest() { cache = null }
 
     @Synchronized fun eu(ctx: Context): Eu? {
         cache?.let { return it }
@@ -108,7 +115,7 @@ object RelayCelular {
         val env = RelayEnvelope.fechar(e.id, e.x, destino.id, destino.x, m)
         val caminho = "/v1/envelope/${destino.id}"
         return runCatching {
-            val c = URL(SERVIDOR + caminho).openConnection() as HttpURLConnection
+            val c = URL(server + caminho).openConnection() as HttpURLConnection
             try {
                 c.requestMethod = "POST"; c.connectTimeout = 8_000; c.readTimeout = 10_000; c.instanceFollowRedirects = false
                 for ((k, v) in RelayCrypto.cabecalhos(e.ed, "POST", caminho, System.currentTimeMillis() / 1000, env)) c.setRequestProperty(k, v)
@@ -125,6 +132,18 @@ object RelayCelular {
         "/api/tela/tecla" -> corpo?.optString("tecla")?.takeIf { it.isNotEmpty() }?.let { RelayPairing.tecla(it, agora) }
         "/api/tela/texto" -> corpo?.optString("texto")?.takeIf { it.isNotEmpty() }?.let { RelayPairing.texto(it, agora) }
         else -> null
+    }
+
+    /**
+     * Como cada TV aparece no "Ligar duas TVs" (checklist 415, 03/12/2026): o nome ou, sem nome, o IP. Quando dois se
+     * repetem (TVs de casas diferentes costumam ter o mesmo nome, "Sala", "Chromecast"), vai a casa entre parênteses; se
+     * ainda repetir (mesma casa), o IP. Antes a lista mostrava "Sala" e "Sala" e não dava para saber qual era qual.
+     * O mesmo rótulo vai no aviso e para a outra TV (uma TV sem nome chegava lá como "TV"). Puro.
+     */
+    fun joinLabels(tvs: List<Pareamento.Tv>, homeName: (String) -> String): List<String> {
+        val base = tvs.map { it.nome.ifEmpty { it.ip } }
+        val comCasa = tvs.mapIndexed { i, t -> if (base.count { it == base[i] } > 1) "${base[i]} (${homeName(t.casa)})" else base[i] }
+        return comCasa.mapIndexed { i, r -> if (comCasa.count { it == r } > 1) "${base[i]} (${tvs[i].ip})" else r }
     }
 
     /**

@@ -25,5 +25,5 @@
     <string name="emd_pin_total">PODER TOTAL: o app pode fazer tudo o que o launcher faz, até apagar a TV. PIN do painel</string>
     <string name="emp_so_controle">Só uma tecla do comando da TV confirma isto.</string>
     <string name="emp_adb_pin_titulo">Substituir o PIN do painel?</string>
-    <string name="emp_adb_pin_texto">Um comando enviado pelo adb quer substituir o PIN do painel. Permita apenas se foi você que o enviou.</string>
+    <string name="emp_adb_pin_texto">Um comando enviado pelo adb quer substituir o PIN do painel. Permita apenas se foi o próprio a enviá-lo.</string>
 </resources>

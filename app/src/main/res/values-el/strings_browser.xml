@@ -23,6 +23,11 @@
     <string name="browser_kids_msg">Το %1$s δεν είναι στη λίστα που επέτρεψαν οι γονείς.</string>
     <string name="browser_kids_allow">Να επιτραπεί (γονείς)</string>
     <string name="browser_kids_pin">PIN γονέων για να επιτραπεί ο ιστότοπος</string>
+    <string name="browser_kids_sites">Επιτρεπόμενοι ιστότοποι στο πρόγραμμα περιήγησης</string>
+    <string name="browser_kids_sites_det">Στη λειτουργία παιδιών ανοίγουν μόνο αυτοί οι ιστότοποι · δείτε τη λίστα ή αφαιρέστε έναν</string>
+    <string name="browser_kids_sites_empty">Δεν επιτρέπεται ακόμη κανένας ιστότοπος. Οι γονείς τον επιτρέπουν στο ίδιο το πρόγραμμα περιήγησης, με το PIN.</string>
+    <string name="browser_kids_remove_q">Αφαίρεση του %1$s από τους επιτρεπόμενους ιστότοπους;</string>
+    <string name="browser_kids_remove">Αφαίρεση</string>
     <string name="browser_insecure">Μη ασφαλές · %1$s</string>
     <string name="browser_ssl_error">%1$s: μη έγκυρο πιστοποιητικό, η σελίδα αποκλείστηκε</string>
     <string name="browser_page_crashed">Η σελίδα %1$s σταμάτησε να λειτουργεί (πολύ βαριά για την τηλεόραση)</string>

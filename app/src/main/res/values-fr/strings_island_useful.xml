@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
+<resources>
+    <string name="sh_ilha_clima">Changement de météo dans l’écran de veille</string>
+    <string name="sh_ilha_clima_det">Prévient quand la pluie devrait commencer ou s’arrêter dans les 3 prochaines heures.</string>
+    <string name="sh_ilha_contagem">Compte à rebours dans l’écran de veille</string>
+    <string name="sh_ilha_contagem_det">Dans la dernière heure avant un événement ou une émission marquée, affiche le temps restant : « dans 25 min ».</string>
+    <string name="sh_ilha_amanha">Événement de demain dans l’écran de veille</string>
+    <string name="sh_ilha_amanha_det">Le soir, dès 18 h, affiche le premier événement de l’agenda de demain.</string>
+    <string name="sh_em_min">dans %1$d min</string>
+    <string name="sh_chuva_as">Pluie vers %1$s</string>
+    <string name="sh_chuva_para">La pluie s’arrête vers %1$s</string>
+</resources>

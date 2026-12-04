@@ -20,7 +20,7 @@ object BarraIlha {
     @Volatile var agora: org.json.JSONArray? = null
 
     /** Em ordem de importância: o primeiro presente abre a fila. */
-    enum class Tipo { SEM_INTERNET, CAMPAINHA, SERVICO_FORA, TIMER, ALARME, LEMBRETE, TOCANDO, SOFY, RECADO, LEMBRETE_CASA, AGENDA, ANIVERSARIO, JOGO, VENCIMENTO, CONTAGEM, CEU, SOL, RESUMO, AMANHA }
+    enum class Tipo { SEM_INTERNET, CAMPAINHA, SERVICO_FORA, TIMER, ALARME, LEMBRETE, TOCANDO, SOFY, RECADO, LEMBRETE_CASA, AGENDA, CLIMA, ANIVERSARIO, JOGO, VENCIMENTO, CONTAGEM, CEU, SOL, RESUMO, AMANHA }
 
     data class Evento(val tipo: Tipo, val texto: String, val tocando: Boolean = false) {
         /** Pede atenção (texto em âmbar e ponto âmbar/vermelho). */
@@ -67,6 +67,10 @@ object BarraIlha {
         val resumo: String? = null,
         /** Previsão de amanhã, à noite ([br.paulo.tvlauncher.weather.TomorrowLine]): a última da fila, só quando cabe. */
         val amanha: String? = null,
+        /** O tempo mudando nas próximas horas ("Chuva por volta das 17h · 70%"): só no descanso, com a chave dele (03/12/2026). */
+        val clima: String? = null,
+        /** À noite, o 1º compromisso da agenda de amanhã ("Amanhã · Reunião · 8:30"): só no descanso, com a chave dele. */
+        val amanhaAgenda: String? = null,
     )
 
     /** O despertador vai para a pílula nas últimas 12 h (antes disso, só na barra aberta). */
@@ -93,7 +97,7 @@ object BarraIlha {
         Tipo.SEM_INTERNET, Tipo.CAMPAINHA, Tipo.SERVICO_FORA -> null
         Tipo.TIMER -> "timer"; Tipo.ALARME -> "despertador"; Tipo.LEMBRETE -> "tv"; Tipo.TOCANDO -> "tocando"
         Tipo.SOFY -> "ia"; Tipo.RECADO -> "recado"; Tipo.LEMBRETE_CASA -> "casa"; Tipo.AGENDA, Tipo.CONTAGEM -> "calendario"
-        Tipo.ANIVERSARIO -> "estrela"; Tipo.JOGO -> "esporte"; Tipo.VENCIMENTO -> "chave"; Tipo.CEU -> "lua"; Tipo.SOL -> "sol"; Tipo.AMANHA -> "clima"
+        Tipo.ANIVERSARIO -> "estrela"; Tipo.JOGO -> "esporte"; Tipo.VENCIMENTO -> "chave"; Tipo.CEU -> "lua"; Tipo.SOL -> "sol"; Tipo.AMANHA, Tipo.CLIMA -> "clima"
         Tipo.RESUMO -> "tv"
     }
 
@@ -127,12 +131,14 @@ object BarraIlha {
         add(Tipo.RECADO, e.recado)
         add(Tipo.LEMBRETE_CASA, e.lembreteCasa)
         if (dentro(e.agendaFaltaMs, AGENDA_JANELA_MS, AGENDA_ATRASO_MS)) add(Tipo.AGENDA, e.agenda)
+        add(Tipo.CLIMA, e.clima)
         add(Tipo.CEU, e.ceu)
         add(Tipo.SOL, e.sol)
         add(Tipo.ANIVERSARIO, e.aniversario)
         add(Tipo.JOGO, e.jogo)
         add(Tipo.VENCIMENTO, e.vencimento)
         add(Tipo.CONTAGEM, e.contagem)
+        add(Tipo.AGENDA, e.amanhaAgenda)
         add(Tipo.RESUMO, e.resumo)
         add(Tipo.AMANHA, e.amanha)
         return l

@@ -105,6 +105,13 @@ object McpPoderRegras2 {
         return ByteArray(6) { limpo.substring(it * 2, it * 2 + 2).toInt(16).toByte() }
     }
 
+    /**
+     * Que MAC o wake_on_lan acorda: o que a IA mandou, ou, sem ele, o que o dono guardou na TV (painel/Extras). Um MAC
+     * mandado e inválido volta como veio, para virar erro claro em vez de acordar outro PC. null = nenhum.
+     */
+    fun macToWake(requested: String?, saved: String?): String? =
+        requested?.trim()?.takeIf { it.isNotEmpty() } ?: saved?.trim()?.takeIf { mac(it) != null }
+
     /** O pacote mágico do Wake-on-LAN: 6 bytes 0xFF e o MAC repetido 16 vezes (102 bytes). */
     fun pacoteMagico(mac: ByteArray): ByteArray {
         require(mac.size == 6)

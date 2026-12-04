@@ -40,4 +40,16 @@ class RelayCelularTest {
         assertEquals(a.id, vaiParaB.id); assertEquals("Sala", vaiParaB.nome)
         assertNull(RelayCelular.apresentar(a, "Sala", a, "Sala", 9L))   // a mesma TV duas vezes
     }
+
+    @Test fun rotulosDoLigarDuasTvsNaoSeRepetem() {
+        val casa: (String) -> String = { it.ifEmpty { "Casa" } }
+        fun tv(nome: String, ip: String, casa: String = "") = Pareamento.Tv(nome, ip, casa = casa)
+        assertEquals(listOf("Sala", "Praia"), RelayCelular.joinLabels(listOf(tv("Sala", "1.1.1.1"), tv("Praia", "2.2.2.2")), casa))
+        assertEquals(listOf("9.9.9.9", "Sala"), RelayCelular.joinLabels(listOf(tv("", "9.9.9.9"), tv("Sala", "1.1.1.1")), casa))
+        // Mesmo nome em casas diferentes: a casa. Mesmo nome na mesma casa: o IP.
+        assertEquals(listOf("Sala (Casa)", "Sala (Praia)", "Quarto"),
+            RelayCelular.joinLabels(listOf(tv("Sala", "1.1.1.1"), tv("Sala", "1.1.1.1", "Praia"), tv("Quarto", "3.3.3.3")), casa))
+        assertEquals(listOf("Sala (1.1.1.1)", "Sala (1.1.1.2)"),
+            RelayCelular.joinLabels(listOf(tv("Sala", "1.1.1.1", "Praia"), tv("Sala", "1.1.1.2", "Praia")), casa))
+    }
 }

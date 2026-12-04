@@ -67,6 +67,18 @@ class McpPoderRegras2Test {
         assertEquals(102, p.size); assertEquals(0xFF.toByte(), p[5]); assertEquals(0xAA.toByte(), p[6]); assertEquals(0xFF.toByte(), p[101])
     }
 
+    /** wake_on_lan sem mac usa o MAC que o dono guardou na TV (painel/Extras); o pedido pela IA vem antes (03/12/2026). */
+    @Test fun macToWakeUsaOGuardadoSemArgumento() {
+        assertEquals("AA:BB:CC:DD:EE:FF", McpPoderRegras2.macToWake("AA:BB:CC:DD:EE:FF", "11:22:33:44:55:66"))
+        assertEquals("11:22:33:44:55:66", McpPoderRegras2.macToWake("", "11:22:33:44:55:66"))
+        assertEquals("11:22:33:44:55:66", McpPoderRegras2.macToWake(null, "11:22:33:44:55:66"))
+        assertEquals("11:22:33:44:55:66", McpPoderRegras2.macToWake("  ", " 11:22:33:44:55:66 "))
+        assertNull(McpPoderRegras2.macToWake(null, ""))
+        assertNull(McpPoderRegras2.macToWake("", "lixo"))
+        // MAC pedido e inválido não cai no guardado em silêncio: vai para a validação e vira erro claro.
+        assertEquals("zz", McpPoderRegras2.macToWake("zz", "11:22:33:44:55:66"))
+    }
+
     @Test fun nomeDaUrl() {
         assertEquals("filme 1.mkv", McpPoderRegras2.nomeDaUrl("https://x.com/a/filme%201.mkv?token=1"))
         assertNull(McpPoderRegras2.nomeDaUrl("https://x.com/"))

@@ -908,8 +908,11 @@ internal fun MainActivity.aplicarIlha() {
     }
     ilhaTemp?.visibility = if (e != null || ilhaTemp?.text.isNullOrEmpty() || ilhaNoCanto()) View.GONE else View.VISIBLE
     // No canto o ponto toma a cor do evento da vez (os de atenção seguem o semáforo, pintado em atualizarIlha)
-    if (ilhaNoCanto() && BarraIlha.ponto(fila) == BarraIlha.Ponto.CALMO) (ilhaPontoView?.background as? GradientDrawable)?.setColor(
-        e?.let { BarraIlha.corDoPonto(it.tipo) }?.let { br.paulo.tvlauncher.settings.IconPalette.cor(it) } ?: ILHA_PONTO_CALMO)
+    // Só pinta se a cor mudou: setColor redesenha sempre, e isto roda a cada leitura da ilha (03/12/2026).
+    if (ilhaNoCanto() && BarraIlha.ponto(fila) == BarraIlha.Ponto.CALMO) (ilhaPontoView?.background as? GradientDrawable)?.let { g ->
+        val cor = e?.let { BarraIlha.corDoPonto(it.tipo) }?.let { br.paulo.tvlauncher.settings.IconPalette.cor(it) } ?: ILHA_PONTO_CALMO
+        if (g.color?.defaultColor != cor) g.setColor(cor)
+    }
 }
 
 /** Ponto + evento + fio da ilha no canto: some com o foco na faixa de cima (a ilha mostra o detalhe) ou sem nada a dizer. */

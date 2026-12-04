@@ -269,7 +269,9 @@ class ConfigLauncherActivity : Activity() {
         val tela = montarTela()
         setContentView(tela)
         if (janelaPainel) SidePanel.entrar(this, tela, previa = !naGradeAoAbrir && PortasConfig.daAba(abaAtual) == 0)
-        mostrarAba(abaAtual)
+        // Abrindo nas portas, a aba fica escondida e abrirPorta a monta de novo: montá-la aqui custava um quadro de ~350 ms
+        // na abertura (Sala, 03/12/2026: a 1ª aba consulta os pacotes de ícones e monta todas as linhas à toa).
+        if (!naGradeAoAbrir || buscaPedida != null) mostrarAba(abaAtual)
         buscaPedida?.let { termo ->
             buscaPedida = null
             mostrarBusca(termo)   // já com o termo: o foco vai para o 1º resultado, sem chamar o teclado por cima da lista

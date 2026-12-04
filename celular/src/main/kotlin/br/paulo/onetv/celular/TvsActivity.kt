@@ -89,7 +89,8 @@ class TvsActivity : Activity() {
                 { abrir(tv) }, { esquecer(tv) }))
         }
         // Duas TVs (de casas diferentes) que este celular já alcança pela internet: liga uma à outra para o Assistir junto.
-        val comRelay = salvas.filter { RelayCelular.tv(this, it) != null }
+        // Uma por id do relay: a mesma TV salva duas vezes não conta como duas (levaria a um "confira a internet" falso).
+        val comRelay = salvas.filter { RelayCelular.tv(this, it) != null }.distinctBy { RelayCelular.tv(this, it)?.id }
         if (comRelay.size >= 2) lista.addView(Visual.botao(this, getString(R.string.cel_juntar_tvs), primario = false) { juntarTvs(comRelay) },
             LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8); bottomMargin = dp(10) })
         // Pelo id anunciado, não só pelo IP: o IP de casa se repete entre casas (caça 02/12/2026, Pareamento.jaSalva).
@@ -121,20 +122,21 @@ class TvsActivity : Activity() {
     /** Escolhe 2 TVs e manda a cada uma a chave da outra (cifrado, pelo api.sofaly.tv). */
     private fun juntarTvs(tvs: List<Pareamento.Tv>) {
         val marcadas = BooleanArray(tvs.size)
+        val rotulos = RelayCelular.joinLabels(tvs) { nomeDaCasa(it) }
         AlertDialog.Builder(this).setTitle(R.string.cel_juntar_tvs)
-            .setMultiChoiceItems(tvs.map { it.nome.ifEmpty { it.ip } }.toTypedArray(), marcadas) { _, i, v -> marcadas[i] = v }
+            .setMultiChoiceItems(rotulos.toTypedArray(), marcadas) { _, i, v -> marcadas[i] = v }
             .setPositiveButton(R.string.cel_juntar_ligar) { _, _ ->
-                val escolha = tvs.filterIndexed { i, _ -> marcadas[i] }
+                val escolha = tvs.indices.filter { marcadas[it] }
                 if (escolha.size != 2) { avisar(getString(R.string.cel_juntar_duas)); return@setPositiveButton }
-                val (a, b) = escolha
+                val a = tvs[escolha[0]]; val b = tvs[escolha[1]]
+                val nomeA = rotulos[escolha[0]]; val nomeB = rotulos[escolha[1]]
                 val app = applicationContext
                 Thread {
                     val ra = RelayCelular.tv(app, a); val rb = RelayCelular.tv(app, b)
-                    val m = if (ra != null && rb != null) RelayCelular.apresentar(ra, a.nome, rb, b.nome, System.currentTimeMillis()) else null
+                    val m = if (ra != null && rb != null) RelayCelular.apresentar(ra, nomeA, rb, nomeB, System.currentTimeMillis()) else null
                     val ok = m != null && RelayCelular.enviar(app, a, m.first) && RelayCelular.enviar(app, b, m.second)
                     runOnUiThread {
-                        if (!isDestroyed) avisar(getString(if (ok) R.string.cel_juntar_pronto else R.string.cel_juntar_falhou,
-                            a.nome.ifEmpty { a.ip }, b.nome.ifEmpty { b.ip }))
+                        if (!isDestroyed) avisar(getString(if (ok) R.string.cel_juntar_pronto else R.string.cel_juntar_falhou, nomeA, nomeB))
                     }
                 }.start()
             }
@@ -184,10 +186,7 @@ class TvsActivity : Activity() {
 
     /** Arquivos que vieram do "Compartilhar" (um no SEND, vários no SEND_MULTIPLE). Texto puro não tem. */
     @Suppress("DEPRECATION")
-    private fun arquivosDe(c: Intent): List<android.net.Uri> = when (c.action) {
-        Intent.ACTION_SEND_MULTIPLE -> c.getParcelableArrayListExtra<android.net.Uri>(Intent.EXTRA_STREAM).orEmpty()
-        else -> listOfNotNull(c.getParcelableExtra<android.net.Uri>(Intent.EXTRA_STREAM))
-    }.filter { it.scheme == "content" }   // file:// de outro app seria ler arquivo alheio pelo caminho; só content://
+    private fun arquivosDe(c: Intent): List<android.net.Uri> = arquivosCompartilhados(c)
 
     // ---------------------------------------------------------------- QR
 
@@ -235,10 +234,9 @@ class TvsActivity : Activity() {
             return
         }
         val salvas = Tvs.lista(this)
-        // A mesma TV de antes: pelo nome no Tailscale (único) ou, numa casa só, pelo IP. Com várias casas o IP não basta.
-        val antiga = salvas.firstOrNull { lido.ts.isNotEmpty() && it.ts == lido.ts }
-            ?: salvas.firstOrNull { lido.id.isNotEmpty() && it.id == lido.id }
-            ?: salvas.filter { it.ip == lido.ip }.takeIf { it.size == 1 && Pareamento.casas(salvas).size <= 1 }?.first()
+        // A mesma TV de antes: pelo nome no Tailscale (único), pelo id ou, numa casa só, pelo IP (se o id não diz que é
+        // outra). Com várias casas o IP não basta (Pareamento.antigaDoQr).
+        val antiga = Pareamento.antigaDoQr(salvas, lido)
         // Certificado diferente do que o app conhecia (TV renovou, ou um QR que não veio da TV): nada da TV antiga passa
         // para a nova. Esquece a entrada com a chave de aparelho e as do relay (senão a chave ia, sem PIN, para quem tem o
         // certificado novo) e não herda o nome no Tailscale (revisão de segurança 02/12/2026). O PIN é pedido de novo.
@@ -277,9 +275,9 @@ class TvsActivity : Activity() {
             val campo = android.widget.EditText(this).apply { setHint(R.string.cel_casa_dica); isSingleLine = true }
             AlertDialog.Builder(this).setTitle(R.string.cel_casa_nova).setView(campo)
                 .setPositiveButton(android.R.string.ok) { _, _ ->
-                    val n = Pareamento.nomeCasa(campo.text.toString())
-                    // Sem nome, ou um nome igual a uma casa existente: fica nela (não cria duas casas iguais).
-                    aoEscolher(n)
+                    // Sem nome, o nome da casa padrão ou o de uma casa existente (sem olhar maiúsculas): fica nela (não
+                    // cria duas casas com o mesmo título na lista).
+                    aoEscolher(Pareamento.casaDigitada(campo.text.toString(), casas, getString(R.string.cel_casa_padrao)))
                 }
                 .setNegativeButton(android.R.string.cancel, null).show()
         }.setNegativeButton(android.R.string.cancel, null).show()
@@ -334,7 +332,10 @@ class TvsActivity : Activity() {
                             Pareamento.seguir(Tvs.lista(this@TvsActivity), id, ip)?.let { Tvs.guardar(this@TvsActivity, it) }
                             // Caça 27/11: a salva com o mesmo id passa a ter o nome que a TV anuncia (não fica "TV").
                             Tvs.lista(this@TvsActivity).firstOrNull { id.isNotEmpty() && it.id == id }?.let { Tvs.renomear(this@TvsActivity, it, nome) }
-                            if (id.isEmpty() || Tvs.lista(this@TvsActivity).none { it.id == id }) achadas[ip] = nome.ifEmpty { ip } to id
+                            // A salva sem certificado que não seguiu o IP novo ainda entra aqui, para abrir com o PIN
+                            // (checklist 403, 03/12/2026; o desenhar filtra as já salvas com Pareamento.jaSalva).
+                            if (id.isEmpty() || Tvs.lista(this@TvsActivity).none { it.id == id && (it.ip == ip || it.fp.isNotEmpty()) })
+                                achadas[ip] = nome.ifEmpty { ip } to id
                             desenhar()
                         }
                     }
@@ -348,3 +349,9 @@ class TvsActivity : Activity() {
         try { nsd?.stopServiceDiscovery(b) } catch (_: Exception) {}
     }
 }
+
+/** Arquivos que vieram do "Compartilhar" (um no SEND, vários no SEND_MULTIPLE); só content://, file:// de outro app seria ler arquivo alheio pelo caminho. Fora da Activity para os testes chamarem sem a tela. */
+fun arquivosCompartilhados(c: Intent): List<android.net.Uri> = when (c.action) {
+    Intent.ACTION_SEND_MULTIPLE -> c.getParcelableArrayListExtra<android.net.Uri>(Intent.EXTRA_STREAM).orEmpty()
+    else -> listOfNotNull(c.getParcelableExtra<android.net.Uri>(Intent.EXTRA_STREAM))
+}.filter { it.scheme == "content" }

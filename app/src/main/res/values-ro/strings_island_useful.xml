@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
+<resources>
+    <string name="sh_ilha_clima">Schimbarea vremii în economizorul de ecran</string>
+    <string name="sh_ilha_clima_det">Anunță când ploaia ar trebui să înceapă sau să se oprească în următoarele 3 ore.</string>
+    <string name="sh_ilha_contagem">Numărătoare inversă în economizorul de ecran</string>
+    <string name="sh_ilha_contagem_det">În ultima oră înainte de un eveniment sau de o emisiune marcată, arată cât a mai rămas: „în 25 min”.</string>
+    <string name="sh_ilha_amanha">Evenimentul de mâine în economizorul de ecran</string>
+    <string name="sh_ilha_amanha_det">Seara, de la ora 18, arată primul eveniment din calendarul de mâine.</string>
+    <string name="sh_em_min">în %1$d min</string>
+    <string name="sh_chuva_as">Ploaie pe la %1$s</string>
+    <string name="sh_chuva_para">Ploaia se oprește pe la %1$s</string>
+</resources>

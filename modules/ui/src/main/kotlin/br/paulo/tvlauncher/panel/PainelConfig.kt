@@ -71,6 +71,13 @@ object PainelConfig {
             .put("horaDescanso", br.paulo.tvlauncher.screensaver.SleepingLook.clock(app).name.lowercase())
             .put("cartaoDescanso", br.paulo.tvlauncher.screensaver.SleepingLook.card(app).name.lowercase())
             .put("ilhaDescanso", br.paulo.tvlauncher.screensaver.SleepingLook.island(app).name.lowercase())   // descanso igual à Ilha (03/12/2026)
+            // Bloco "Descanso de tela" igual ao da TV (03/12/2026): o modo, o 1º tempo (índice de CruzOnda3.AMBIENTE_MINUTOS)
+            // e as 3 linhas da ilha útil (SleepingHome.KEY_ISLAND_*).
+            .put("modoDescanso", if (br.paulo.tvlauncher.settings.SettingsHost.homeDims(app)) "dim" else "saver")
+            .put("comecarDescanso", br.paulo.tvlauncher.settings.Extras.numero(app, br.paulo.tvlauncher.home.CruzOnda3.CHAVE_AMBIENTE_MIN, 1))
+            .put("ilhaClima", br.paulo.tvlauncher.screensaver.SleepingHome.islandOption(app, br.paulo.tvlauncher.screensaver.SleepingHome.KEY_ISLAND_WEATHER))
+            .put("ilhaContagem", br.paulo.tvlauncher.screensaver.SleepingHome.islandOption(app, br.paulo.tvlauncher.screensaver.SleepingHome.KEY_ISLAND_COUNTDOWN))
+            .put("ilhaAmanha", br.paulo.tvlauncher.screensaver.SleepingHome.islandOption(app, br.paulo.tvlauncher.screensaver.SleepingHome.KEY_ISLAND_TOMORROW))
             .put("lugarDescanso", br.paulo.tvlauncher.screensaver.SleepingLook.place(app).name.lowercase())   // o protetor é a home que adormece (21/11/2026)
             .put("parental", par.ligado)
             .put("parentalCanais", par.canais.size + par.grupos.size)
@@ -171,6 +178,21 @@ object PainelConfig {
                 val n = nomes.firstOrNull { it.equals(v as? String, ignoreCase = true) } ?: return Resultado.Erro("valor inválido")
                 L.set(app, when (campo) { "horaDescanso" -> L.KEY_CLOCK; "cartaoDescanso" -> L.KEY_CARD; "ilhaDescanso" -> L.KEY_ISLAND; else -> L.KEY_PLACE }, n)
                 registrar("descanso, $campo: ${n.lowercase()}")
+            }
+            "modoDescanso" -> {
+                val dim = when (v) { "dim" -> true; "saver" -> false; else -> return Resultado.Erro("valor inválido") }
+                br.paulo.tvlauncher.settings.SettingsHost.setHomeDims(app, dim); registrar("descanso: " + if (dim) "a home escurece" else "descanso de tela")
+            }
+            "comecarDescanso" -> {
+                val i = (v as? Number)?.toInt()?.takeIf { it in br.paulo.tvlauncher.home.CruzOnda3.AMBIENTE_MINUTOS.indices } ?: return Resultado.Erro("valor inválido")
+                br.paulo.tvlauncher.settings.Extras.definirNumero(app, br.paulo.tvlauncher.home.CruzOnda3.CHAVE_AMBIENTE_MIN, i)
+                registrar("descanso começa depois de ${br.paulo.tvlauncher.home.CruzOnda3.AMBIENTE_MINUTOS[i]} min")
+            }
+            "ilhaClima", "ilhaContagem", "ilhaAmanha" -> {
+                val b = v as? Boolean ?: return Resultado.Erro("valor inválido")
+                val H = br.paulo.tvlauncher.screensaver.SleepingHome
+                H.setIslandOption(app, when (campo) { "ilhaClima" -> H.KEY_ISLAND_WEATHER; "ilhaContagem" -> H.KEY_ISLAND_COUNTDOWN; else -> H.KEY_ISLAND_TOMORROW }, b)
+                registrar("descanso, $campo: $b")
             }
             "vidroDescanso" -> {
                 val b = v as? Boolean ?: return Resultado.Erro("valor inválido")

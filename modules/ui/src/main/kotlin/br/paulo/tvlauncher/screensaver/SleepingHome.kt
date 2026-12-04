@@ -74,6 +74,11 @@ class SleepingHome(private val ctx: Context) {
         const val KEY_GLASS = "sleeping_glass"
         /** "Tocando agora" sob a hora (desligado por padrão): só aparece enquanto toca algo ([TocandoAgora.linhaDescanso]). */
         const val KEY_NOW_PLAYING = "sleeping_now_playing"
+        /** A ilha do descanso mais útil (03/12/2026, as 3 propostas; desligadas por padrão): o tempo mudando, quanto falta
+         *  para o compromisso e, à noite, o 1º compromisso de amanhã ([SleepingIsland.ler] com idle). */
+        const val KEY_ISLAND_WEATHER = "sleeping_island_weather"
+        const val KEY_ISLAND_COUNTDOWN = "sleeping_island_countdown"
+        const val KEY_ISLAND_TOMORROW = "sleeping_island_tomorrow"
         val ROTATE_OPTIONS = listOf(15, 30, 60, 0)
         const val ESCURECER_MS = 10 * 60_000L
         const val ESCURECER_ANIM_MS = 6_000L
@@ -124,6 +129,8 @@ class SleepingHome(private val ctx: Context) {
         fun setGlass(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean(KEY_GLASS, v).apply()
         fun nowPlaying(ctx: Context): Boolean = prefs(ctx).getBoolean(KEY_NOW_PLAYING, false)
         fun setNowPlaying(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean(KEY_NOW_PLAYING, v).apply()
+        fun islandOption(ctx: Context, key: String): Boolean = prefs(ctx).getBoolean(key, false)
+        fun setIslandOption(ctx: Context, key: String, v: Boolean) = prefs(ctx).edit().putBoolean(key, v).apply()
         private fun prefs(ctx: Context) = ctx.getSharedPreferences(Prefs.LAUNCHER, Context.MODE_PRIVATE)
 
         /** O que uma tecla faz no descanso. Pura (SleepingHomeTest). */

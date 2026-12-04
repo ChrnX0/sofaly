@@ -23,6 +23,11 @@
     <string name="browser_kids_msg">%1$s غير موجود في القائمة التي سمح بها الوالدان.</string>
     <string name="browser_kids_allow">السماح (الوالدان)</string>
     <string name="browser_kids_pin">رمز PIN للوالدين للسماح بهذا الموقع</string>
+    <string name="browser_kids_sites">المواقع المسموح بها في المتصفح</string>
+    <string name="browser_kids_sites_det">في وضع الأطفال تُفتح هذه المواقع فقط · اعرض القائمة أو أزل موقعًا</string>
+    <string name="browser_kids_sites_empty">لا توجد مواقع مسموح بها بعد. يسمح الوالدان بالموقع من المتصفح نفسه، برمز PIN.</string>
+    <string name="browser_kids_remove_q">هل تريد إزالة %1$s من المواقع المسموح بها؟</string>
+    <string name="browser_kids_remove">إزالة</string>
     <string name="browser_insecure">غير آمن · %1$s</string>
     <string name="browser_ssl_error">%1$s: شهادة غير صالحة، تم حظر الصفحة</string>
     <string name="browser_page_crashed">توقفت %1$s عن العمل (ثقيلة جدًا على التلفزيون)</string>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
+<resources>
+    <string name="sh_ilha_clima">تغيّر الطقس في شاشة التوقف</string>
+    <string name="sh_ilha_clima_det">ينبّه متى يُتوقع أن يبدأ المطر أو يتوقف خلال الساعات الثلاث القادمة.</string>
+    <string name="sh_ilha_contagem">العدّ التنازلي في شاشة التوقف</string>
+    <string name="sh_ilha_contagem_det">في الساعة الأخيرة قبل موعد أو برنامج محدد، يعرض الوقت المتبقي: «بعد 25 دقيقة».</string>
+    <string name="sh_ilha_amanha">موعد الغد في شاشة التوقف</string>
+    <string name="sh_ilha_amanha_det">في المساء، من الساعة 6 مساءً، يعرض أول موعد في تقويم الغد.</string>
+    <string name="sh_em_min">بعد %1$d دقيقة</string>
+    <string name="sh_chuva_as">مطر نحو %1$s</string>
+    <string name="sh_chuva_para">يتوقف المطر نحو %1$s</string>
+</resources>

@@ -23,6 +23,11 @@
     <string name="browser_kids_msg">%1$s no está en la lista que permitieron los padres.</string>
     <string name="browser_kids_allow">Permitir (padres)</string>
     <string name="browser_kids_pin">PIN de los padres para permitir este sitio</string>
+    <string name="browser_kids_sites">Sitios permitidos en el navegador</string>
+    <string name="browser_kids_sites_det">En el modo infantil solo se abren estos sitios · ve la lista o quita uno</string>
+    <string name="browser_kids_sites_empty">Todavía no hay sitios permitidos. Los padres los permiten en el propio navegador, con el PIN.</string>
+    <string name="browser_kids_remove_q">¿Quitar %1$s de los sitios permitidos?</string>
+    <string name="browser_kids_remove">Quitar</string>
     <string name="browser_insecure">No seguro · %1$s</string>
     <string name="browser_ssl_error">%1$s: certificado no válido, página bloqueada</string>
     <string name="browser_page_crashed">%1$s dejó de funcionar (demasiado pesada para la TV)</string>

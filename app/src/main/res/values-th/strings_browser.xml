@@ -23,6 +23,11 @@
     <string name="browser_kids_msg">%1$s ไม่อยู่ในรายการที่ผู้ปกครองอนุญาต</string>
     <string name="browser_kids_allow">อนุญาต (ผู้ปกครอง)</string>
     <string name="browser_kids_pin">PIN ผู้ปกครองเพื่ออนุญาตเว็บไซต์นี้</string>
+    <string name="browser_kids_sites">เว็บไซต์ที่อนุญาตในเบราว์เซอร์</string>
+    <string name="browser_kids_sites_det">ในโหมดเด็กจะเปิดได้เฉพาะเว็บไซต์เหล่านี้ · ดูรายการหรือนำออก</string>
+    <string name="browser_kids_sites_empty">ยังไม่มีเว็บไซต์ที่อนุญาต ผู้ปกครองอนุญาตในเบราว์เซอร์ด้วย PIN</string>
+    <string name="browser_kids_remove_q">นำ %1$s ออกจากเว็บไซต์ที่อนุญาตหรือไม่</string>
+    <string name="browser_kids_remove">นำออก</string>
     <string name="browser_insecure">ไม่ปลอดภัย · %1$s</string>
     <string name="browser_ssl_error">%1$s: ใบรับรองไม่ถูกต้อง บล็อกหน้านี้แล้ว</string>
     <string name="browser_page_crashed">%1$s หยุดทำงาน (หนักเกินไปสำหรับทีวี)</string>

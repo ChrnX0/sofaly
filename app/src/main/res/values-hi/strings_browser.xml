@@ -23,6 +23,11 @@
     <string name="browser_kids_msg">%1$s उस सूची में नहीं है जिसे माता-पिता ने अनुमति दी है।</string>
     <string name="browser_kids_allow">अनुमति दें (माता-पिता)</string>
     <string name="browser_kids_pin">इस साइट की अनुमति के लिए माता-पिता का PIN</string>
+    <string name="browser_kids_sites">ब्राउज़र में अनुमति वाली साइटें</string>
+    <string name="browser_kids_sites_det">बच्चों के मोड में सिर्फ़ ये साइटें खुलती हैं · सूची देखें या कोई हटाएँ</string>
+    <string name="browser_kids_sites_empty">अभी कोई साइट अनुमत नहीं है। माता-पिता ब्राउज़र में ही PIN से साइट की अनुमति देते हैं।</string>
+    <string name="browser_kids_remove_q">%1$s को अनुमति वाली साइटों से हटाएँ?</string>
+    <string name="browser_kids_remove">हटाएँ</string>
     <string name="browser_insecure">सुरक्षित नहीं · %1$s</string>
     <string name="browser_ssl_error">%1$s: अमान्य प्रमाणपत्र, पेज ब्लॉक किया गया</string>
     <string name="browser_page_crashed">%1$s ने काम करना बंद कर दिया (टीवी के लिए बहुत भारी)</string>

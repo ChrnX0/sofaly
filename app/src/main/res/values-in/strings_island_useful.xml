@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
+<resources>
+    <string name="sh_ilha_clima">Perubahan cuaca di screensaver</string>
+    <string name="sh_ilha_clima_det">Memberi tahu kapan hujan akan mulai atau berhenti dalam 3 jam ke depan.</string>
+    <string name="sh_ilha_contagem">Hitung mundur di screensaver</string>
+    <string name="sh_ilha_contagem_det">Pada jam terakhir sebelum acara atau program yang ditandai, menunjukkan sisa waktu: “25 mnt lagi”.</string>
+    <string name="sh_ilha_amanha">Acara besok di screensaver</string>
+    <string name="sh_ilha_amanha_det">Malam hari, mulai pukul 18.00, menampilkan acara pertama di kalender besok.</string>
+    <string name="sh_em_min">%1$d mnt lagi</string>
+    <string name="sh_chuva_as">Hujan sekitar %1$s</string>
+    <string name="sh_chuva_para">Hujan berhenti sekitar %1$s</string>
+</resources>

@@ -38,6 +38,19 @@ object Pareamento {
     fun nomeCasa(bruto: String?): String = (bruto ?: "").filter { it.isLetterOrDigit() || it in " .-'" }
         .replace(Regex("\\s+"), " ").trim().take(30)
 
+    /**
+     * O nome digitado em "Outra casa…" vira qual casa (checklist 405, 03/12/2026). Antes só limpava, e "Casa" digitado
+     * (o nome que a lista mostra para a casa sem nome, [nomePadrao]) criava uma segunda casa com o mesmo título, e
+     * "casa da praia" uma segunda "Casa da Praia". Agora: uma casa já salva com o mesmo nome (sem olhar maiúsculas) é
+     * ela; o nome da casa padrão é a casa sem nome (""); vazio também. Pura.
+     */
+    fun casaDigitada(bruto: String?, casas: List<String>, nomePadrao: String): String {
+        val n = nomeCasa(bruto)
+        if (n.isEmpty()) return ""
+        casas.firstOrNull { it.isNotEmpty() && it.equals(n, ignoreCase = true) }?.let { return it }
+        return if (n.equals(nomeCasa(nomePadrao), ignoreCase = true)) "" else n
+    }
+
     /** As casas, na ordem em que aparecem na lista (a da TV usada por último primeiro), com as TVs de cada uma. */
     fun porCasa(l: List<Tv>): List<Pair<String, List<Tv>>> = l.groupBy { it.casa }.toList()
 
@@ -177,6 +190,23 @@ object Pareamento {
     private fun substitui(t: Tv, nova: Tv, antiga: Tv?) = mesma(t, nova) || (antiga != null && chave(t) == chave(antiga))
 
     /**
+     * A TV salva que este QR lido é (a mesma de antes), ou null se é uma TV nova: pelo nome no Tailscale, pelo id e, numa
+     * casa só, pela única salva naquele IP. O IP não vale quando os dois lados têm id (ou nome no Tailscale) e eles
+     * diferem (checklist 405, 03/12/2026): o IP de casa se repete entre casas (192.168.1.50 na sua e na dos pais), e o
+     * QR da TV dos pais era tomado pela TV de casa; com outro certificado a de casa era ESQUECIDA, com a chave de
+     * aparelho e as do relay, e a pergunta "Em qual casa fica?" nunca aparecia. Pura.
+     */
+    fun antigaDoQr(salvas: List<Tv>, l: Lido): Tv? {
+        salvas.firstOrNull { l.ts.isNotEmpty() && it.ts == l.ts }?.let { return it }
+        salvas.firstOrNull { l.id.isNotEmpty() && it.id == l.id }?.let { return it }
+        val noIp = salvas.filter { it.ip == l.ip }.singleOrNull() ?: return null
+        if (casas(salvas).size > 1) return null
+        val outra = (noIp.id.isNotEmpty() && l.id.isNotEmpty() && noIp.id != l.id) ||
+            (noIp.ts.isNotEmpty() && l.ts.isNotEmpty() && noIp.ts != l.ts)
+        return if (outra) null else noIp
+    }
+
+    /**
      * Com várias casas o QR lido não acha a entrada antiga pelo IP, e a tela pergunta a casa. Escolhida a [casa], a mesma
      * TV é a ÚNICA salva nela naquele [ip] sem id e sem nome no Tailscale (pareada antes de a TV mandar o id), qualquer
      * que seja o certificado: quem decide se ela é herdada ou esquecida é [certificadoMudou] (revisor 02/12/2026). Senão
@@ -220,11 +250,13 @@ object Pareamento {
     /**
      * A TV anunciada no mDNS já está salva? Com id, pelo id; numa casa só, também a salva sem id no mesmo IP (pareada
      * antes de a TV mandar o id). Sem id no anúncio, pelo IP. Antes era só o IP, de qualquer casa, e a TV nova da rede
-     * sumia quando outra casa tinha uma TV naquele IP (caça 02/12/2026). Pura.
+     * sumia quando outra casa tinha uma TV naquele IP (caça 02/12/2026). A salva com o mesmo id mas SEM certificado
+     * fixado em outro IP não conta (checklist 403, 03/12/2026): ela não segue o IP novo ([seguir]), e a TV sumia da
+     * lista, sem como abrir com o PIN; agora aparece em "Achadas na rede". Pura.
      */
     fun jaSalva(salvas: List<Tv>, ip: String, id: String): Boolean {
         if (id.isEmpty()) return salvas.any { it.ip == ip }
-        if (salvas.any { it.id == id }) return true
+        if (salvas.any { it.id == id && (it.ip == ip || it.fp.isNotEmpty()) }) return true
         return casas(salvas).size <= 1 && salvas.any { it.id.isEmpty() && it.ip == ip }
     }
 

@@ -5,7 +5,7 @@
     <string name="rec_subtitulo">Bármikor visszavonhatja.</string>
     <string name="rec_cfg_det">Kész beállítások nagymamának, gyerekeknek, játékosnak vagy kiadáshoz. Visszavonhatók.</string>
     <string name="rec_vo">A nagymama TV-je</string>
-    <string name="rec_vo_det">Nagy kártyák felolvasott nevekkel, nagyobb szöveg és Segítség gomb.</string>
+    <string name="rec_vo_det">Nagy kártyák felolvasott nevekkel, nagyobb szöveg és „Segítségkérés” gomb.</string>
     <string name="rec_criancas">A gyerekek TV-je</string>
     <string name="rec_criancas_det">Csak gyerektartalom, lefekvési idő és a Játszani kategória.</string>
     <string name="rec_gamer">A játékos TV-je</string>

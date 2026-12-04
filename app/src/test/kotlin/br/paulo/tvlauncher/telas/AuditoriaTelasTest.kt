@@ -155,10 +155,35 @@ class AuditoriaTelasTest {
         val a = Robolectric.buildActivity(cls).setup().get()
         if (cls == MainActivity::class.java) repeat(10) { Thread.sleep(100); org.robolectric.shadows.ShadowLooper.idleMainLooper(200, java.util.concurrent.TimeUnit.MILLISECONDS) }
         else org.robolectric.shadows.ShadowLooper.idleMainLooper(300, java.util.concurrent.TimeUnit.MILLISECONDS)
+        esperarCarregar(a)
         return medirAberta(a, File(saida, "$arquivo.png")).also { a.finish() }
     }
 
     companion object {
+        /**
+         * Telas que montam a lista numa thread e põem na tela depois (Serviços de filmes, 03/12/2026): a foto saía antes,
+         * vazia, e tela vazia esconde defeito. Espera até a árvore de views parar de mudar (duas olhadas iguais seguidas),
+         * no máximo ~2 s; a tela que já estava pronta custa só 2 x 100 ms.
+         */
+        fun esperarCarregar(a: Activity) {
+            fun assinatura(): Int {
+                var n = 0
+                fun andar(v: View) {
+                    n = n * 31 + v.javaClass.hashCode() + (if (v is TextView) v.text.toString().hashCode() else 0)
+                    if (v is ViewGroup) for (i in 0 until v.childCount) andar(v.getChildAt(i))
+                }
+                andar(a.window.decorView)
+                return n
+            }
+            var antes = assinatura(); var iguais = 0
+            for (i in 0 until 20) {
+                Thread.sleep(100)
+                org.robolectric.shadows.ShadowLooper.idleMainLooper(100, java.util.concurrent.TimeUnit.MILLISECONDS)
+                val agora = assinatura()
+                if (agora == antes) { if (++iguais >= 2) return } else { iguais = 0; antes = agora }
+            }
+        }
+
         /**
          * Mede uma tela já aberta (com ou sem dados). O TelasComDadosTest usa a mesma régua nas telas que só abrem com
          * dados falsos (acessibilidade, 02/12/2026). [png] = onde salvar a foto (null = não salva).

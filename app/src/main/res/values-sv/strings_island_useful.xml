@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
+<resources>
+    <string name="sh_ilha_clima">Väderskifte i skärmsläckaren</string>
+    <string name="sh_ilha_clima_det">Säger när regnet väntas börja eller sluta inom 3 timmar.</string>
+    <string name="sh_ilha_contagem">Nedräkning i skärmsläckaren</string>
+    <string name="sh_ilha_contagem_det">Under sista timmen före en händelse eller ett markerat program visas hur lång tid som är kvar: ”om 25 min”.</string>
+    <string name="sh_ilha_amanha">Morgondagens händelse i skärmsläckaren</string>
+    <string name="sh_ilha_amanha_det">På kvällen, från kl. 18, visas den första händelsen i morgondagens kalender.</string>
+    <string name="sh_em_min">om %1$d min</string>
+    <string name="sh_chuva_as">Regn runt %1$s</string>
+    <string name="sh_chuva_para">Regnet slutar runt %1$s</string>
+</resources>
