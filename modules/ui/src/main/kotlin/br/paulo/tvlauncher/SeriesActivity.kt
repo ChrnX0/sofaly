@@ -818,7 +818,11 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
             verEpisodios = false; desenharFicha(); painel.findViewWithTag<View>("episodios")?.requestFocus(); return true
         }
         if (painel.visibility == View.VISIBLE && keyCode == KeyEvent.KEYCODE_BACK) { fecharFicha(); return true }
-        if (painel.visibility != View.VISIBLE && keyCode == KeyEvent.KEYCODE_BACK && !coluna.temFoco() && itens.isNotEmpty()) { coluna.focar(); return true }
+        if (painel.visibility != View.VISIBLE && keyCode == KeyEvent.KEYCODE_BACK && !coluna.temFoco() && itens.isNotEmpty()) {
+            // Só segura o VOLTAR se a coluna pegou mesmo o foco (caça de D-pad, 04/12/2026): sem categoria focável (catálogo
+            // ainda vazio na coluna) cada VOLTAR era engolido e a tela não tinha saída.
+            coluna.focar(); if (coluna.temFoco()) return true
+        }
         return super.onKeyDown(keyCode, event)
     }
 

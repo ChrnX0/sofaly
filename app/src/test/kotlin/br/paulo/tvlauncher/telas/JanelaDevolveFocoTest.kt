@@ -1,0 +1,162 @@
+package br.paulo.tvlauncher.telas
+
+import android.app.Activity
+import android.app.Dialog
+import android.os.SystemClock
+import android.view.KeyEvent
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
+import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.ConscryptMode
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowDialog
+import org.robolectric.shadows.ShadowLooper
+import org.robolectric.Shadows.shadowOf
+import java.util.concurrent.TimeUnit
+
+/**
+ * Janela que fecha devolve o foco (caça de acessibilidade e D-pad, 04/12/2026). Quem usa o controle ou o TalkBack abre uma
+ * janela com OK e a fecha com VOLTAR; o foco tem de voltar para o item que a abriu. Se ele some (ninguém com o foco) o
+ * próximo toque de seta não faz nada e o leitor fica mudo; se pula para o topo, a pessoa perde onde estava.
+ *
+ * Para cada tela principal e cada item focável, numa tela NOVA: foco, OK; se abriu uma janela, VOLTAR nela, e o foco tem
+ * de estar de novo no item (ou, se o item saiu da tela, em algum lugar). Só roda com -Ptelas.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@ConscryptMode(ConscryptMode.Mode.OFF)
+@Config(sdk = [34], qualifiers = "pt-w960dp-h540dp-land-television-xhdpi")
+class JanelaDevolveFocoTest {
+    private val telas: List<Pair<String, Class<out Activity>>> = listOf(
+        "configuracoes" to br.paulo.tvlauncher.ConfigLauncherActivity::class.java,
+        "despertador" to br.paulo.tvlauncher.AlarmesActivity::class.java,
+        "jogos" to br.paulo.tvlauncher.JogosActivity::class.java,
+        "extras" to br.paulo.tvlauncher.ExtrasActivity::class.java,
+        "automacoes" to br.paulo.tvlauncher.AutomacoesActivity::class.java,
+        "diagnostico" to br.paulo.tvlauncher.DiagnosticoActivity::class.java,
+        "radio" to br.paulo.tvlauncher.RadioActivity::class.java,
+        "filmes" to br.paulo.tvlauncher.FilmesActivity::class.java,
+        "previsao" to br.paulo.tvlauncher.PrevisaoActivity::class.java,
+        "planos" to br.paulo.tvlauncher.ConhecerProActivity::class.java,
+        "sobre" to br.paulo.tvlauncher.AboutActivity::class.java,
+        "home" to br.paulo.tvlauncher.MainActivity::class.java,
+    )
+
+    private fun esperar(ms: Long) = ShadowLooper.idleMainLooper(ms, TimeUnit.MILLISECONDS)
+
+    private fun nome(v: View): String {
+        val t = ArrayList<String>()
+        fun andar(x: View) { if (x is TextView && x.text.isNotBlank()) t += x.text.toString(); if (x is ViewGroup) for (k in 0 until x.childCount) andar(x.getChildAt(k)) }
+        andar(v)
+        return (v.contentDescription?.toString()?.takeIf { it.isNotBlank() } ?: t.joinToString(" / ")).take(60)
+            .ifBlank { v.javaClass.simpleName + "#" + v.id }
+    }
+
+    private fun focaveis(a: Activity): List<View> {
+        val foc = ArrayList<View>(); a.window.decorView.addFocusables(foc, View.FOCUS_DOWN)
+        return foc.filter { it.isShown && it.isEnabled && it !is android.widget.ScrollView && it !is android.widget.EditText &&
+            it !is androidx.core.widget.NestedScrollView }
+    }
+
+    private fun tecla(alvo: (KeyEvent) -> Boolean, k: Int) {
+        val t = SystemClock.uptimeMillis()
+        alvo(KeyEvent(t, t, KeyEvent.ACTION_DOWN, k, 0)); alvo(KeyEvent(t, t + 60, KeyEvent.ACTION_UP, k, 0))
+    }
+
+    @Test fun janelaFechadaDevolveOFoco() = varrer(escolher = false)
+
+    /** OK no que a janela oferece primeiro (o "Cancelar" numa confirmação, a 1ª opção numa lista): a escolha refaz a linha. */
+    @Test fun escolhaNaJanelaDevolveOFoco() = varrer(escolher = true)
+
+    private fun varrer(escolher: Boolean) {
+        InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
+        val app = RuntimeEnvironment.getApplication()
+        br.paulo.tvlauncher.home.SplashOverlay.setEnabled(app, false)
+        GoogleTvTelas.registrar()
+        val falhas = ArrayList<String>()
+        var janelas = 0
+        val app0 = RuntimeEnvironment.getApplication()
+        val nAbas = Robolectric.buildActivity(br.paulo.tvlauncher.ConfigLauncherActivity::class.java).setup().let { c ->
+            esperar(1000)
+            val m = br.paulo.tvlauncher.ConfigLauncherActivity::class.java.declaredMethods
+                .first { (it.name == "getAbas" || it.name.startsWith("getAbas$")) && it.parameterCount == 0 }.apply { isAccessible = true }
+            val n = (m.invoke(c.get()) as List<*>).size; runCatching { c.pause().stop().destroy() }; n
+        }
+        // Cada aba das Configurações é uma tela à parte (as janelas de escolha moram nelas, não na grade de portas).
+        val todas: List<Triple<String, Class<out Activity>, android.content.Intent?>> = telas.map { Triple(it.first, it.second, null) } +
+            (0 until nAbas).map { i -> Triple("configuracoes/aba$i", br.paulo.tvlauncher.ConfigLauncherActivity::class.java,
+                android.content.Intent(app0, br.paulo.tvlauncher.ConfigLauncherActivity::class.java).putExtra(br.paulo.tvlauncher.ConfigLauncherActivity.EXTRA_ABA, i)) }
+        fun abrir(cls: Class<out Activity>, i: android.content.Intent?) = (if (i == null) Robolectric.buildActivity(cls) else Robolectric.buildActivity(cls, i)).setup()
+        for ((tela, cls, intent) in todas) {
+            val alvos = try {
+                val c = abrir(cls, intent); esperar(1500)
+                val l = focaveis(c.get()).map(::nome); runCatching { c.pause().stop().destroy() }; l
+            } catch (e: Throwable) { println("JanelaDevolveFoco: $tela não abriu: $e"); continue }
+            var tentados = 0; var semFoco = 0
+            val vistos = HashMap<String, Int>()
+            for (alvo in alvos.take(MAX_POR_TELA)) {
+                val n = (vistos[alvo] ?: 0) + 1; vistos[alvo] = n
+                val c = runCatching { abrir(cls, intent) }.getOrNull() ?: continue
+                val a = c.get()
+                esperar(1500)
+                if (a is br.paulo.tvlauncher.MainActivity) {
+                    val ate = System.currentTimeMillis() + 5000
+                    while (a.focoInicialNaTv && System.currentTimeMillis() < ate) { Thread.sleep(50); esperar(50) }
+                }
+                val v = focaveis(a).filter { nome(it) == alvo }.getOrNull(n - 1)
+                if (v == null) { runCatching { c.pause().stop().destroy() }; continue }
+                v.requestFocus(); esperar(100)
+                if (!v.isFocused) { semFoco++; runCatching { c.pause().stop().destroy() }; continue }
+                tentados++
+                val posAntes = focaveis(a).indexOf(v)
+                val antes = ShadowDialog.getLatestDialog()
+                tecla(a::dispatchKeyEvent, KeyEvent.KEYCODE_DPAD_CENTER)
+                var d: Dialog? = null
+                val fim = System.currentTimeMillis() + 1500
+                while (d == null && System.currentTimeMillis() < fim && !a.isFinishing) {
+                    esperar(150)
+                    d = ShadowDialog.getLatestDialog()?.takeIf { it !== antes && it.isShowing }
+                }
+                if (d == null || a.isFinishing) { runCatching { c.pause().stop().destroy() }; continue }
+                janelas++
+                if (escolher) {
+                    tecla(d::dispatchKeyEvent, KeyEvent.KEYCODE_DPAD_CENTER); esperar(800)
+                    if (a.isFinishing || shadowOf(a).nextStartedActivity != null) { runCatching { c.pause().stop().destroy() }; continue }   // a escolha saiu da tela
+                    // a escolha abriu outra janela (um passo seguinte): fecha com VOLTAR
+                    ShadowDialog.getLatestDialog()?.takeIf { it.isShowing }?.let { tecla(it::dispatchKeyEvent, KeyEvent.KEYCODE_BACK); esperar(600) }
+                } else {
+                    tecla(d::dispatchKeyEvent, KeyEvent.KEYCODE_BACK)
+                    esperar(600)
+                }
+                ShadowDialog.getLatestDialog()?.takeIf { it.isShowing }?.let { j ->
+                    if (!escolher) falhas += "$tela › $alvo: VOLTAR não fechou a janela"
+                    j.dismiss(); esperar(200)
+                }
+                val foco = a.window.decorView.findFocus()
+                val depois = focaveis(a)
+                when {
+                    foco == null -> falhas += "$tela › $alvo: depois de fechar a janela ninguém tem o foco"
+                    v.isAttachedToWindow && v.isShown && v.isFocusable && foco !== v && !v.hasFocus() ->
+                        falhas += "$tela › $alvo: o foco foi para ${nome(foco)}, não voltou ao item"
+                    !v.isAttachedToWindow && posAntes >= 0 && depois.indexOf(foco).let { it >= 0 && kotlin.math.abs(it - posAntes) > 1 } ->
+                        falhas += "$tela › $alvo: a linha foi refeita e o foco pulou do ${posAntes + 1}º para o ${depois.indexOf(foco) + 1}º item (${nome(foco)})"
+                }
+                runCatching { c.pause().stop().destroy() }
+            }
+            println("JanelaDevolveFoco: $tela ${alvos.size} focáveis, $tentados apertados, $semFoco sem foco")
+        }
+        println("JanelaDevolveFoco: $janelas janelas abertas e fechadas")
+        assertTrue("janelas testadas: $janelas", janelas > 5)
+        assertTrue("Janelas que não devolvem o foco (${falhas.size}):\n" + falhas.joinToString("\n"), falhas.isEmpty())
+    }
+
+    private companion object { const val MAX_POR_TELA = 60 }
+}

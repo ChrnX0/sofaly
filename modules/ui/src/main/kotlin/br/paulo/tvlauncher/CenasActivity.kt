@@ -37,7 +37,9 @@ class CenasActivity : Activity() {
         raiz.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(if (cenas.isEmpty()) R.string.cenas_vazio else R.string.cenas_det)),
             LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(4) })
         val lista = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPaddingRelative(dp(8), dp(4), dp(8), dp(4)); clipChildren = false; clipToPadding = false }
-        raiz.addView(ScrollView(this).apply { isVerticalScrollBarEnabled = false; clipChildren = false; addView(lista) },
+        // A rolagem não pega o foco (caça de D-pad, 04/12/2026): o 1º item da lista pode ser o título "Cenas prontas", que
+        // não é focável, e aí a rolagem ficava com o foco sem destaque. Vai para a 1ª linha de verdade.
+        raiz.addView(ScrollView(this).apply { isVerticalScrollBarEnabled = false; isFocusable = false; clipChildren = false; addView(lista) },
             LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f).apply { topMargin = dp(16) })
         // O que a cena faz, em vez de "3 ações" (Sala, 17/11/2026: as prontas diziam o que faziam e, criadas, viravam um
         // número). As mesmas frases do aviso que a TV mostra ao rodar; sem conseguir ler, fica a contagem.
@@ -63,7 +65,7 @@ class CenasActivity : Activity() {
             }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(8) })
         }
         setContentView(raiz)
-        lista.getChildAt(0)?.requestFocus()
+        (0 until lista.childCount).map { lista.getChildAt(it) }.firstOrNull { it.isFocusable }?.requestFocus()
     }
 
     private fun pedirCanal(titulo: String, aoEscolher: (String) -> Unit) {
