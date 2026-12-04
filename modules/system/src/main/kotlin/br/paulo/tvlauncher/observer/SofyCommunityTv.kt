@@ -14,7 +14,7 @@ import org.json.JSONObject
  */
 object SofyCommunityTv {
     const val URL_LESSONS = "https://api.sofaly.tv/v1/community/lessons"
-    /** "Ajudar outras casas" (Extras, vai no backup): [SofyConsent.SHARE_VERSION] = manda as lições desta TV. 0 = só recebe. */
+    /** "Ajudar outras casas" (Extras; o "Sim" NÃO vai no backup, ver BackupCompleto.CONSENTIMENTOS_DA_TV): [SofyConsent.SHARE_VERSION] = manda as lições desta TV. 0 = só recebe. */
     const val KEY_SHARE = "sofy_community_share"
     private const val GAP_MS = 20 * 3_600_000L
 
