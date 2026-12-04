@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Build
 import android.util.Log
 import br.paulo.tvlauncher.AppContext
+import br.paulo.tvlauncher.ClockAge
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -114,7 +115,7 @@ object ErrosTratados {
                 val depois = juntar(antes, nova)
                 lista = depois
                 val ultima = gravadoEm[nova.chave]
-                if (ultima != null && agora - ultima < REGRAVAR_MS) return
+                if (ultima != null && ClockAge.of(ultima, agora) < REGRAVAR_MS) return   // relógio que voltou: grava de novo
                 gravadoEm[nova.chave] = agora
                 val tmp = File(ctx.filesDir, "$ARQUIVO.tmp")
                 tmp.writeText(paraJson(depois))
