@@ -20,6 +20,7 @@ export const DAILY = {
   community: 4,        // fichas comunitárias (a TV manda 1x por dia)
   report: 5,           // relatos de problema (src/reports.js)
   fleet: 4,            // pacote do dia da rede de Sofys (src/fleet.js; a TV manda 1x por dia)
+  pairing: 20,         // códigos de pareamento pedidos/tentados (revisão 04/12/2026: cada chute criava um Durable Object)
   tester: 30,          // mensagens do grupo de testadores guardadas como relato, por testador (src/telegram.js)
 };
 export const NET_FACTOR = 10;
