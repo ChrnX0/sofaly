@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.home.listenWhileAttached
+
 import br.paulo.tvlauncher.player.lembrarRecente
 import br.paulo.tvlauncher.player.tocarArquivo
 import br.paulo.tvlauncher.player.voltarAoVivo
@@ -258,7 +260,7 @@ class PlayerActivity : Activity() {
         raiz.addView(aviso, FrameLayout.LayoutParams(-2, -2, Gravity.CENTER))
         // Com a lista de canais aberta, o aviso no meio caía em cima das linhas (teste de telas com dados, 28/11/2026):
         // vai para o pé da coluna de detalhes, à direita. Abrir e fechar a lista refaz o layout e passa por aqui.
-        raiz.viewTreeObserver.addOnGlobalLayoutListener { posicionarAviso() }
+        raiz.listenWhileAttached(layout = { posicionarAviso() })   // só enquanto na janela (WindowListeners)
         setContentView(raiz)
         Gravacoes.ouvir(mudouGravacao)
         Gravacoes.canaisNaTela = canaisDaTela   // a gravação acha o canal aqui, sem reler o cache neste processo

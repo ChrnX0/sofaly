@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.home.listenWhileAttached
+
 import android.content.Context
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -86,7 +88,7 @@ class PlayerIsland(
     fun seguir(barra: View) {
         if (!ligado(ctx)) return
         val ouvinte = ViewTreeObserver.OnGlobalLayoutListener { ajustar(barra.visibility == View.VISIBLE && barra.isAttachedToWindow) }
-        barra.viewTreeObserver.addOnGlobalLayoutListener(ouvinte)
+        barra.listenWhileAttached(layout = ouvinte)   // sai da janela junto com a barra (WindowListeners)
         barra.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
             override fun onViewAttachedToWindow(v: View) {}
             override fun onViewDetachedFromWindow(v: View) { soltar() }

@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.home.listenWhileAttached
+
 import android.app.Activity
 import android.view.Gravity
 import android.view.View
@@ -189,13 +191,7 @@ class ColumnsScreen(private val a: Activity, titulo: String, subtitulo: String? 
     private fun ouvirFoco() {
         if (ouvindoFoco) return
         ouvindoFoco = true
-        root.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
-            override fun onViewAttachedToWindow(v: View) { v.viewTreeObserver.addOnGlobalFocusChangeListener(ouvinteFoco) }
-            override fun onViewDetachedFromWindow(v: View) {
-                v.viewTreeObserver.takeIf { it.isAlive }?.removeOnGlobalFocusChangeListener(ouvinteFoco)
-            }
-        })
-        if (root.isAttachedToWindow) root.viewTreeObserver.addOnGlobalFocusChangeListener(ouvinteFoco)
+        root.listenWhileAttached(focus = ouvinteFoco)
     }
 
     private fun onFocus(now: View?) {
