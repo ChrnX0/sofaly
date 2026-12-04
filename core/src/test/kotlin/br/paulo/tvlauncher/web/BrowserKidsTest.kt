@@ -33,6 +33,27 @@ class BrowserKidsTest {
         assertTrue(BrowserKids.allows(lista, "https://youtube.com\\watch"))
     }
 
+    // Redirecionamento aberto e endereço embutido: quem vale é o site de DESTINO. O nome liberado na consulta (?), no
+    // fragmento (#) ou no caminho não pode fazer o destino passar; o destino liberado depois de um redirecionamento
+    // (youtube.com/redirect?q=...) é lido como o site de quem recebe o pedido, e o filtro roda de novo no destino final
+    // (onPageStarted do BrowserActivity). Tabulação e quebra de linha no meio do nome: o Chromium as tira do endereço;
+    // aqui o nome com elas vira "sem site" (o lado seguro), nunca o nome liberado.
+    @Test fun nomeLiberadoEmbutidoNoEnderecoNaoLibera() {
+        assertFalse(BrowserKids.allows(lista, "https://evil.com/?u=https://youtube.com"))
+        assertFalse(BrowserKids.allows(lista, "https://evil.com/redirect?url=https%3A%2F%2Fyoutube.com"))
+        assertFalse(BrowserKids.allows(lista, "https://evil.com?@youtube.com"))
+        assertFalse(BrowserKids.allows(lista, "https://evil.com#@youtube.com"))
+        assertFalse(BrowserKids.allows(lista, "https://evil.com:80/@youtube.com"))
+        assertFalse(BrowserKids.allows(lista, "https://youtube.com:443@evil.com/"))
+        assertFalse(BrowserKids.allows(lista, "https://youtube.com.evil.com/"))
+        assertFalse(BrowserKids.allows(lista, "https://evil.com\t.youtube.com/"))
+        assertFalse(BrowserKids.allows(lista, "https://evil.com\n.youtube.com/"))
+        assertFalse(BrowserKids.allows(lista, "https://youtube.com%00.evil.com/"))
+        // O ponto final do nome é o mesmo site (o Chromium abre youtube.com): continua liberado.
+        assertTrue(BrowserKids.allows(lista, "https://youtube.com./watch"))
+        assertEquals("evil.com", BrowserKids.host("https://evil.com/?u=https://youtube.com"))
+    }
+
     @Test fun esquemaOuEnderecoEstragadoNuncaLibera() {
         assertFalse(BrowserKids.allows(lista, "javascript:alert(1)"))
         assertFalse(BrowserKids.allows(lista, "file:///sdcard/x"))
