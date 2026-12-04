@@ -88,7 +88,7 @@ object TurmaDiscordTv {
         val url = prefs(ctx).getString(CHAVE_WEBHOOK, "") ?: ""
         if (url.isEmpty() || !TurmaDiscord.webhookValido(url)) return Chamado.SEM_WEBHOOK
         val agora = System.currentTimeMillis()
-        if (agora - ultimoChamado < ESPERA_CHAMADO_MS) return Chamado.ESPERE
+        if (ClockAge.of(ultimoChamado, agora) < ESPERA_CHAMADO_MS) return Chamado.ESPERE
         val nomeTv = DeviceName.of(ctx) ?: ""
         return try {
             Http.call(Http.Request(url.trim(), method = "POST", body = TurmaDiscord.corpoChamado(texto, nomeTv).toByteArray(),

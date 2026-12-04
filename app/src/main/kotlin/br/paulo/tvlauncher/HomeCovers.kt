@@ -136,7 +136,7 @@ internal fun MainActivity.programasDeAgora(u: PlayerArmazem.Ultimo): PlayerArmaz
  */
 internal fun MainActivity.atualizarGuiaNoFundo() {
     val agora = System.currentTimeMillis()
-    if (agora - guiaPedidoEm < 3_600_000L) return
+    if (ClockAge.of(guiaPedidoEm, agora) < 3_600_000L) return
     guiaPedidoEm = agora
     Fundo.rodar("guia-home") {
         val canais = runCatching { PlayerCarga.canaisDoCache(this) }.getOrDefault(emptyList())

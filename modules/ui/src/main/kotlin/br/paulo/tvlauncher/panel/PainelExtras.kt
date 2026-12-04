@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvNotice
 import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.TvShell
@@ -72,7 +73,7 @@ object PainelExtras {
         if (!Extras.ligado(app, Extras.Chave.RECADO_LINK) ||
             !RecadoLink.confere(token, Extras.texto(app, RecadoLink.CHAVE_RESUMO))) return erro(404, "não existe")
         val agora = System.currentTimeMillis()
-        if (agora - ultimoRecadoLink < RecadoLink.INTERVALO_MS) return erro(429, "devagar: 1 recado a cada 3 s")
+        if (ClockAge.of(ultimoRecadoLink, agora) < RecadoLink.INTERVALO_MS) return erro(429, "devagar: 1 recado a cada 3 s")
         val p = RecadoLink.ler(corpo) ?: return erro(400, "mande {\"title\":\"...\",\"message\":\"...\",\"duration\":10}")
         ultimoRecadoLink = agora
         val r = TvNotice.show(app, p.titulo.ifEmpty { app.getString(R.string.recado_link_titulo) }, p.texto, p.segundos,

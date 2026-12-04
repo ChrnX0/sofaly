@@ -189,7 +189,7 @@ object PlayerCarga {
         val agora = System.currentTimeMillis()
         return PlayerArmazem.fontes(ctx).filter { it.xtream != null }.any { f ->
             val a = if (series) arquivoSeries(ctx, f.id) else arquivoFilmes(ctx, f.id)
-            !a.exists() || agora - a.lastModified() >= VALIDADE_LISTA
+            !a.exists() || ClockAge.of(a.lastModified(), agora) >= VALIDADE_LISTA
         }
     }
 
@@ -406,8 +406,8 @@ object PlayerCarga {
     fun guiaVelho(ctx: Context): Boolean {
         val agora = System.currentTimeMillis()
         val arquivo = arquivoGuia(ctx)
-        val velho = !arquivo.exists() || agora - arquivo.lastModified() >= VALIDADE_GUIA
-        return velho && agora - ultimaTentativa(ctx) >= 3_600_000L
+        val velho = !arquivo.exists() || ClockAge.of(arquivo.lastModified(), agora) >= VALIDADE_GUIA
+        return velho && ClockAge.of(ultimaTentativa(ctx), agora) >= 3_600_000L
     }
 
     /**
@@ -443,20 +443,20 @@ object PlayerCarga {
         guiaJsonAntigo(ctx).delete()   // migração: o cache antigo (JSON) é só descartado; o guia é baixado de novo
         // Restos de uma gravação que não terminou (TV desligada no meio): apaga os de mais de 1 h.
         pasta.listFiles { f -> f.name.startsWith("guia.db.") && f.name.contains(".tmp") }?.forEach { f ->
-            if (agora - f.lastModified() > 3_600_000L) f.delete()
+            if (ClockAge.of(f.lastModified(), agora) > 3_600_000L) f.delete()
         }
-        if (!forcar && arquivo.exists() && agora - arquivo.lastModified() < VALIDADE_GUIA) {
+        if (!forcar && arquivo.exists() && ClockAge.of(arquivo.lastModified(), agora) < VALIDADE_GUIA) {
             // Banco vazio, cortado ou de outra versão (abrirGuia = null) não vale como "fresco": cai para baixar de novo.
             // Fresco pela data mas sem NENHUM programa passando agora (visto na Sala 16/11/2026: todo canal "Sem guia de
             // programação" até forçar o download, que trouxe 1232 canais com programa): baixa de novo, no máximo 1 vez por hora.
             abrirGuia(arquivo)?.let { g ->
-                if (agora - ultimaTentativa(ctx) < 3_600_000L || g.comProgramaAgora(agora).isNotEmpty()) return g
+                if (ClockAge.of(ultimaTentativa(ctx), agora) < 3_600_000L || g.comProgramaAgora(agora).isNotEmpty()) return g
                 Log.i(TAG, "guia sem nada passando agora: baixando de novo")
             }
         }
         // Sem guia usável (a lista não casa nenhum tvg-id, o xmltv deu erro, banco ilegível), cada abertura do player
         // baixava de novo (até 150 MB, 3 tentativas). Também aqui: no máximo 1 vez por hora.
-        if (!forcar && agora - ultimaTentativa(ctx) < 3_600_000L) return abrirGuia(arquivo) ?: Guia(emptyList())
+        if (!forcar && ClockAge.of(ultimaTentativa(ctx), agora) < 3_600_000L) return abrirGuia(arquivo) ?: Guia(emptyList())
         val guardar = !forcar
         anotarTentativa(ctx, agora)   // antes do "sem tvg-id" abaixo: senão cada zapping abria uma thread à toa
         val ids = canais.mapNotNull { it.guiaId.ifEmpty { null } }.toSet()

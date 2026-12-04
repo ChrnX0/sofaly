@@ -283,7 +283,7 @@ object UnifiCliente {
         if (!UnifiArmazem.pronto(app)) return "a integração com o roteador não está pronta"
         if (estadoReconectar == EstadoReconectar.ESPERANDO_TV || estadoReconectar == EstadoReconectar.FAZENDO) return "já tem um pedido em andamento"
         val agora = System.currentTimeMillis()
-        if (agora - ultimoPedido < INTERVALO_RECONECTAR_MS) return "espere ${(INTERVALO_RECONECTAR_MS - (agora - ultimoPedido)) / 1000 + 1} s para pedir de novo"
+        if (ClockAge.of(ultimoPedido, agora) < INTERVALO_RECONECTAR_MS) return "espere ${(INTERVALO_RECONECTAR_MS - (agora - ultimoPedido)) / 1000 + 1} s para pedir de novo"
         ultimoPedido = agora
         estadoReconectar = EstadoReconectar.ESPERANDO_TV
         detalheReconectar = null

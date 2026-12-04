@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.PlayerActivity
 import br.paulo.tvlauncher.resources.R
 import androidx.media3.common.Player
@@ -49,7 +50,7 @@ internal fun PlayerActivity.programasDe(c: Canal, agora: Long, quantos: Int): Li
     // mostraria de novo o programa de outro canal. Sem guia é melhor que o guia errado.
     if (!SharedGuideId.allowsShortGuide(c)) return doGuia
     val cache = guiaCurto[c.id]
-    if (cache == null || agora - cache.first > 30 * 60_000L) pedirGuiaCurto(c, agora)
+    if (cache == null || ClockAge.of(cache.first, agora) > 30 * 60_000L) pedirGuiaCurto(c, agora)
     return GuiaConsulta.proximos(cache?.second.orEmpty(), agora, quantos)
 }
 

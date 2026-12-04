@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.alarm
 
+import br.paulo.tvlauncher.ClockAge
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -52,7 +53,7 @@ object NaoPerturbe {
         (fila.filterNot { it.titulo == g.titulo && it.texto == g.texto } + g).takeLast(MAX_FILA)
 
     /** O que ainda vale mostrar no resumo. */
-    fun validos(fila: List<Guardado>, agora: Long): List<Guardado> = fila.filter { agora - it.em < VALIDADE_MS }
+    fun validos(fila: List<Guardado>, agora: Long): List<Guardado> = fila.filter { ClockAge.of(it.em, agora) < VALIDADE_MS }
 
     /** O texto do resumo: até 3 títulos, do mais novo para o mais velho, e "+N". */
     fun textoResumo(fila: List<Guardado>, mais: (Int) -> String): String {

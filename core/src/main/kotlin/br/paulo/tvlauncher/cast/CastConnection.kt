@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.cast
 
+import br.paulo.tvlauncher.ClockAge
 import java.io.BufferedInputStream
 import java.io.IOException
 import java.net.InetSocketAddress
@@ -260,9 +261,9 @@ class CastRunner(
             return
         }
         when (session.state) {
-            CastSession.State.Launching -> if (nowMs - startedAt > launchTimeoutMs) fail("app não subiu no aparelho")
-            CastSession.State.Loading -> if (nowMs - loadingSince > loadTimeoutMs) fail("mídia não carregou")
-            CastSession.State.Stopping -> if (nowMs - stoppingSince > stopTimeoutMs) { session.abandonStop(); closeLink() }
+            CastSession.State.Launching -> if (ClockAge.of(startedAt, nowMs) > launchTimeoutMs) fail("app não subiu no aparelho")
+            CastSession.State.Loading -> if (ClockAge.of(loadingSince, nowMs) > loadTimeoutMs) fail("mídia não carregou")
+            CastSession.State.Stopping -> if (ClockAge.of(stoppingSince, nowMs) > stopTimeoutMs) { session.abandonStop(); closeLink() }
             else -> {}
         }
     }

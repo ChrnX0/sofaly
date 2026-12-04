@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.alarm
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvNotice
 import android.accessibilityservice.AccessibilityService
 import android.content.Context
@@ -56,7 +57,7 @@ object HoraDormirTv {
         if (p == tecladoAtual(servico)) return
         servico.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME)
         val agora = SystemClock.elapsedRealtime()
-        if (agora - ultimoAviso > 10_000) {
+        if (ClockAge.of(ultimoAviso, agora) > 10_000) {
             ultimoAviso = agora
             TvNotice.show(servico, servico.getString(R.string.dormir_titulo), servico.getString(R.string.dormir_texto), 8,
                 sound = false, keepIfScreenOff = false, priority = NaoPerturbe.Tipo.REGRA)

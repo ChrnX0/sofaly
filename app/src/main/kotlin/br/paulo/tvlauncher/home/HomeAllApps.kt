@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.confirmarDesinstalar
 import br.paulo.tvlauncher.mostrarAviso
 import br.paulo.tvlauncher.liberarArquivos
@@ -263,7 +264,7 @@ internal fun MainActivity.infoTodos(card: AllAppsScreen.Card): AllAppsScreen.Inf
     val instalado = runCatching { packageManager.getPackageInfo(p, 0).firstInstallTime }.getOrDefault(agora)
     val parado = if (ultimo > 0) dias else ((agora - instalado) / 86_400_000L).toInt()
     val dica = if (card.kind == AllAppsScreen.Kind.APP && risco == "seguro" && podeCongelar() &&
-        agora - instalado > DIAS_PARADO * 86_400_000L && parado >= DIAS_PARADO) getString(R.string.aa_tip_idle, parado) else null
+        ClockAge.of(instalado, agora) > DIAS_PARADO * 86_400_000L && parado >= DIAS_PARADO) getString(R.string.aa_tip_idle, parado) else null
     // Pastas e canais (B): o que o app tem agora (os canais de prévia que ele publica: YouTube, Prime, Max...).
     if (telaTodos?.mode == AllAppsLayout.Mode.FOLDERS) {
         val canais = AppChannels.doApp(cartoesApps, p).take(3)

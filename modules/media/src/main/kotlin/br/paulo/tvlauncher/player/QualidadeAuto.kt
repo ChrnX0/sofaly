@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.player.VariantesCanal.Nivel
 
 /**
@@ -92,7 +93,7 @@ object QualidadeAuto {
         fun zerar() = curtas.clear()
         fun registrar(agora: Long, duracaoMs: Long): Boolean {
             if (duracaoMs >= TRAVADA_LONGA_MS) { curtas.clear(); return true }
-            while (curtas.isNotEmpty() && agora - curtas.first() > JANELA_TRAVADAS_MS) curtas.removeFirst()
+            while (curtas.isNotEmpty() && ClockAge.of(curtas.first(), agora) > JANELA_TRAVADAS_MS) curtas.removeFirst()
             curtas.addLast(agora)
             if (curtas.size >= 2) { curtas.clear(); return true }
             return false

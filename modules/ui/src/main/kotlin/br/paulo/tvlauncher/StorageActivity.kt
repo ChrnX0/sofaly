@@ -251,7 +251,7 @@ class StorageActivity : Activity() {
         trabalhar(getString(R.string.st_copiando_inicio), {
             StorageBackup.copiar(app, raiz, conta) { feito, total ->
                 val agora = System.currentTimeMillis()
-                if (agora - ultimo > 10_000) {   // um aviso a cada 10 s, não a cada bloco
+                if (ClockAge.of(ultimo, agora) > 10_000) {   // um aviso a cada 10 s, não a cada bloco
                     ultimo = agora
                     runOnUiThread { if (!isDestroyed) mostrar(getString(R.string.st_copiando, tam(feito), tam(total))) }
                 }

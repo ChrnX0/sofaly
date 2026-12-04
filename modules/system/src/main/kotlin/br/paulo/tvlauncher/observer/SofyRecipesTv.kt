@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import br.paulo.tvlauncher.Http
 import org.json.JSONObject
@@ -24,7 +25,7 @@ object SofyRecipesTv {
     fun daily(ctx: Context, now: Long) {
         val app = ctx.applicationContext
         val p = prefs(app)
-        if (now - p.getLong("fetched_at", 0L) >= GAP_MS) {
+        if (ClockAge.of(p.getLong("fetched_at", 0L), now) >= GAP_MS) {
             p.edit().putLong("fetched_at", now).apply()
             Http.getTextOrNull(URL_RECIPES, maxBytes = 256 * 1024)?.let { text ->
                 // Só guarda o que passou pela assinatura; sem ela (ou velha) fica a lista anterior.

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -76,7 +77,7 @@ object StripBackground {
 
     /** O código do clima salvo, ou -1 quando passou de [CLIMA_VALE_MS] (ou vem do futuro: relógio acertado). */
     fun codigoValido(codigo: Int, emMs: Long, agoraMs: Long): Int =
-        if (codigo < 0 || agoraMs - emMs > CLIMA_VALE_MS || emMs > agoraMs + CLIMA_VALE_MS) -1 else codigo
+        if (codigo < 0 || ClockAge.elapsed(emMs, agoraMs) > CLIMA_VALE_MS || emMs > agoraMs + CLIMA_VALE_MS) -1 else codigo
 
     /**
      * A entrada da cena, já normalizada (revisão do #827): a leitura mais nova entre o clima salvo pela HOME

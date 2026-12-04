@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.ClockAge
 import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
@@ -70,7 +71,7 @@ object OuvirEstado {
     fun valido(e: Estado?, pidsVivos: Set<Int>, agora: Long): Estado? = when {
         e == null || e.pid !in pidsVivos -> null
         e.desde > agora -> null   // gravado antes de reiniciar a TV (o relógio do boot recomeçou)
-        !e.tocando && e.desde > 0 && agora - e.desde > TocandoAgora.PAUSADA_MAX_MS -> null
+        !e.tocando && e.desde > 0 && ClockAge.of(e.desde, agora) > TocandoAgora.PAUSADA_MAX_MS -> null
         else -> e
     }
 

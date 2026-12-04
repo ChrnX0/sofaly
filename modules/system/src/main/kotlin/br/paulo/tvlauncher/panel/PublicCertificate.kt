@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.relay.RelayTv
@@ -66,7 +67,7 @@ object PublicCertificate {
     private val resolucoes = java.util.concurrent.ConcurrentHashMap<String, Pair<Long, Boolean>>()
     private fun resolveParaMim(nome: String, ip: String): Boolean {
         val agora = System.currentTimeMillis()
-        resolucoes[nome]?.let { (quando, ok) -> if (agora - quando < 600_000L) return ok }
+        resolucoes[nome]?.let { (quando, ok) -> if (ClockAge.of(quando, agora) < 600_000L) return ok }
         val ok = runCatching { InetAddress.getAllByName(nome).any { it.hostAddress == ip } }.getOrDefault(false)
         resolucoes[nome] = agora to ok
         if (!ok) Log.i(TAG, "$nome não resolve para $ip aqui (roteador bloqueia DNS rebinding?): fica o certificado da TV")

@@ -65,7 +65,7 @@ object AppProfileTv {
     /** Na batida da rede (a cada 5 min); só trabalha de [GAP_MS] em [GAP_MS]. Fora da tela. */
     @Synchronized fun tick(ctx: Context) {
         val now = System.currentTimeMillis()
-        if (now - lastRun < GAP_MS) return
+        if (ClockAge.of(lastRun, now) < GAP_MS) return
         lastRun = now
         val app = ctx.applicationContext
         val dev = app.getSharedPreferences("observer", Context.MODE_PRIVATE)
@@ -92,7 +92,7 @@ object AppProfileTv {
         view = HashMap(all)
         ObserverStore.learning(app).edit().putString("apps", AppProfile.toJson(all).toString()).apply()
         dev.edit().putLong("apps_events_at", now).apply()
-        if (now - dev.getLong("apps_tips_at", 0L) >= TIPS_GAP_MS) {
+        if (ClockAge.of(dev.getLong("apps_tips_at", 0L), now) >= TIPS_GAP_MS) {
             dev.edit().putLong("apps_tips_at", now).apply()
             shadowTips(app, profile, s, now)
         }
@@ -199,7 +199,7 @@ object AppProfileTv {
      * dizendo se foi desde a versão nova dele. Sem shell, nada.
      */
     private fun withCrashes(ctx: Context, dev: android.content.SharedPreferences, s: AppProfile.State, now: Long): AppProfile.State? {
-        if (now - dev.getLong("apps_crashes_at", 0L) < CRASHES_GAP_MS) return null
+        if (ClockAge.of(dev.getLong("apps_crashes_at", 0L), now) < CRASHES_GAP_MS) return null
         if (!runCatching { ShellHealth.expected(ctx) }.getOrDefault(false)) return null
         dev.edit().putLong("apps_crashes_at", now).apply()
         val out = runCatching {
@@ -213,7 +213,7 @@ object AppProfileTv {
         val told = JSONObject(dev.getString("crashy_told", null) ?: "{}")
         for (c in cards.values) {
             val n = AppProfile.crashesWeek(c, now)
-            if (n < AppProfile.CRASHY_COUNT || now - told.optLong(c.pkg) < CRASHY_TELL_AGAIN_MS) continue
+            if (n < AppProfile.CRASHY_COUNT || ClockAge.of(told.optLong(c.pkg), now) < CRASHY_TELL_AGAIN_MS) continue
             told.put(c.pkg, now)
             val nome = runCatching { ctx.packageManager.getApplicationLabel(ctx.packageManager.getApplicationInfo(c.pkg, 0)).toString() }.getOrDefault(c.pkg)
             val kind = if (AppProfile.crashesSinceUpdate(c, now)) ObserverCore.Kind.APP_CRASHY_UPDATE else ObserverCore.Kind.APP_CRASHY
@@ -233,7 +233,7 @@ object AppProfileTv {
      * Só conta quando o Android desta TV separa frente e fundo (algumas versões só dão o total).
      */
     private fun withBackground(ctx: Context, dev: android.content.SharedPreferences, s: AppProfile.State, now: Long): AppProfile.State? {
-        if (now - dev.getLong("apps_bg_at", 0L) < TIPS_GAP_MS) return null
+        if (ClockAge.of(dev.getLong("apps_bg_at", 0L), now) < TIPS_GAP_MS) return null
         dev.edit().putLong("apps_bg_at", now).apply()
         val nsm = ctx.getSystemService(android.app.usage.NetworkStatsManager::class.java) ?: return null
         val bytes = HashMap<Int, Long>()
@@ -309,7 +309,7 @@ object AppProfileTv {
     fun beforeOpen(ctx: Context, pkg: String) {
         val app = ctx.applicationContext
         val now = System.currentTimeMillis()
-        if (now - lastRecipe < 10 * 60_000L) return
+        if (ClockAge.of(lastRecipe, now) < 10 * 60_000L) return
         br.paulo.tvlauncher.Fundo.rodar("app-recipe") {
             val profile = runCatching { Perfil.chaveDados(app) }.getOrDefault("")
             val s = snapshot(app)[profile] ?: return@rodar
@@ -394,7 +394,7 @@ object AppProfileTv {
                 val o = runCatching { decide(e.split('|')) }.getOrNull()
                 if (o != null) SofyLearnTv.record(ctx, when (kind) { "recompile" -> SofyScore.Action.RECOMPILE; "prewarm" -> SofyScore.Action.PREWARM
                     else -> SofyScore.Action.ON_DEMAND }, o)
-                o == null && now - (e.split('|').getOrNull(1)?.toLongOrNull() ?: 0L) < RECOMPILE_GIVE_UP_MS
+                o == null && ClockAge.of(e.split('|').getOrNull(1)?.toLongOrNull() ?: 0L, now) < RECOMPILE_GIVE_UP_MS
             }
             dev.edit().putString("score_pending_$kind", fica.joinToString(";")).apply()
         }
@@ -418,7 +418,7 @@ object AppProfileTv {
         each("on_demand") { (pkg, at) ->
             when {
                 pkg !in sobDemanda -> SofyScore.Outcome.UNDONE
-                now - at.toLong() >= ON_DEMAND_CHECK_MS -> SofyScore.Outcome.HIT
+                ClockAge.of(at.toLong(), now) >= ON_DEMAND_CHECK_MS -> SofyScore.Outcome.HIT
                 else -> null
             }
         }
@@ -453,7 +453,7 @@ object AppProfileTv {
      */
     private fun withStarts(ctx: Context, dev: android.content.SharedPreferences, s: AppProfile.State): AppProfile.State {
         val now = System.currentTimeMillis()
-        if (now - dev.getLong("apps_starts_tried", 0L) < STARTS_GAP_MS) return s
+        if (ClockAge.of(dev.getLong("apps_starts_tried", 0L), now) < STARTS_GAP_MS) return s
         if (!runCatching { ShellHealth.expected(ctx) }.getOrDefault(false)) return s
         // Tentativas e o resultado da última: a Sofy se acusa se o tempo de abrir nunca chega (SofySelfCheck, ideia 38).
         dev.edit().putLong("apps_starts_tried", now).putInt("apps_starts_tries", dev.getInt("apps_starts_tries", 0) + 1).apply()

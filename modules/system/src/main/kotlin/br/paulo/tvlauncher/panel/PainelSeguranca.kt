@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.JsonSeguro
 import java.security.MessageDigest
 import java.security.SecureRandom
@@ -137,7 +138,7 @@ class TentativasPorIp(private val relogio: () -> Long, private val maxIps: Int =
     private val ips = LinkedHashMap<String, Estado>()
 
     private fun limpar(agora: Long) {
-        ips.entries.removeAll { agora - it.value.ultimo > OCIOSO_MS && it.value.bloqueadoAte <= agora }
+        ips.entries.removeAll { ClockAge.elapsed(it.value.ultimo, agora) > OCIOSO_MS && it.value.bloqueadoAte <= agora }
     }
 
     /** Quanto falta para este IP poder tentar de novo, em ms (0 = pode). */
@@ -285,7 +286,7 @@ class Sessoes(private val relogio: () -> Long, private val maximoSessoes: Int = 
 
     private fun expirou(s: Sessao): Boolean {
         val agora = relogio()
-        return agora - s.ultimoUso > OCIOSO_MS || agora - s.criada > MAXIMO_MS || agora >= s.venceEm
+        return ClockAge.of(s.ultimoUso, agora) > OCIOSO_MS || ClockAge.of(s.criada, agora) > MAXIMO_MS || agora >= s.venceEm
     }
 
     private fun limpar() { mapa.values.removeAll { expirou(it) } }

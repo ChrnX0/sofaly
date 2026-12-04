@@ -72,7 +72,7 @@ object Gatilhos {
     private val ultimo = HashMap<Evento, Long>()
 
     /** Pura: o evento pode disparar agora? (no máximo um a cada [INTERVALO_MS]) */
-    fun podeDisparar(anterior: Long?, agora: Long): Boolean = anterior == null || agora - anterior >= INTERVALO_MS
+    fun podeDisparar(anterior: Long?, agora: Long): Boolean = anterior == null || ClockAge.of(anterior, agora) >= INTERVALO_MS
 
     /** Aconteceu [e]: roda a cena ligada a ele, se houver. Qualquer thread. */
     fun disparar(ctx: Context, e: Evento) {

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.backup
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.AppContext
 import br.paulo.tvlauncher.panel.PastaArquivos
@@ -470,7 +471,7 @@ class PastaBox(private val c: ContaMidia) : PastaPorId("0") {
     override fun abrir(idArquivo: String, posicao: Long): InputStream {
         val agora = System.currentTimeMillis()
         fun novo() = Nuvem.linkBox(idArquivo, Nuvem.acesso(c)).also { ultimo = Triple(idArquivo, it, System.currentTimeMillis()) }
-        val link = ultimo?.takeIf { it.first == idArquivo && agora - it.third < 10 * 60_000 }?.second ?: novo()
+        val link = ultimo?.takeIf { it.first == idArquivo && ClockAge.of(it.third, agora) < 10 * 60_000 }?.second ?: novo()
         return Nuvem.comLinkNovo({ Nuvem.abrirLink(link, posicao) }) { Nuvem.abrirLink(novo(), posicao) }
     }
 }

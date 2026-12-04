@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.ActiveNetwork
 import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.TvShell
@@ -126,14 +127,14 @@ object SofyRepairBeat {
         val idle = pm?.isInteractive == false || TvScreensaver.isOpen()
         val cal = Calendar.getInstance().apply { timeInMillis = now }
         val p = SofyRepairTv.prefs(app)
-        val runs = p.getString("runs", "").orEmpty().split(',').mapNotNull { it.toLongOrNull() }.filter { now - it < SofyRepair.HOUR }
+        val runs = p.getString("runs", "").orEmpty().split(',').mapNotNull { it.toLongOrNull() }.filter { ClockAge.elapsed(it, now) < SofyRepair.HOUR }
         val indisponiveis = HashSet<Tool>()
         if (!SofyAi.configured(app)) indisponiveis += Tool.ASK_AI
-        if (SettingsJournalTv.load(app).none { !it.undone && now - it.at < SofyRepair.DAY }) indisponiveis += Tool.UNDO_LAST_CHANGE
+        if (SettingsJournalTv.load(app).none { !it.undone && ClockAge.elapsed(it.at, now) < SofyRepair.DAY }) indisponiveis += Tool.UNDO_LAST_CHANGE
         return SofyRepair.Env(
             now, idle, NaoPerturbe.madrugada(cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE)),
             aiAvailable = SofyAi.configured(app), toolsLastHour = runs.size,
-            failsLastHour = SofyRepairTv.loadCases(app).sumOf { c -> c.tried.count { now - it.at < SofyRepair.HOUR && it.tool != Tool.REPORT && it.tool != Tool.ASK_AI &&
+            failsLastHour = SofyRepairTv.loadCases(app).sumOf { c -> c.tried.count { ClockAge.elapsed(it.at, now) < SofyRepair.HOUR && it.tool != Tool.REPORT && it.tool != Tool.ASK_AI &&
                 (it.result == SofyRepair.Result.NOT_FIXED || it.result == SofyRepair.Result.FAILED) } },
             lastRunAt = runs.maxOrNull() ?: 0L,
             lastLauncherRestart = p.getLong("launcher_restart", 0L), lastReboot = p.getLong("reboot", 0L),
@@ -171,7 +172,7 @@ object SofyRepairBeat {
             val last = c.tried.lastOrNull()?.takeIf { it.result == SofyRepair.Result.PENDING } ?: return@map c
             val temSonda = c.key in comSonda
             val voltou = if (temSonda) c.key in ruinsAgora else c.lastAt > last.at
-            val pronto = if (temSonda) SofyRepair.dueToVerify(c, now) else voltou || now - last.at >= QUIET_MS
+            val pronto = if (temSonda) SofyRepair.dueToVerify(c, now) else voltou || ClockAge.elapsed(last.at, now) >= QUIET_MS
             if (!pronto) return@map c
             val (novo, aprender) = SofyRepair.onVerified(c, stillBad = voltou, now = now)
             aprender?.let { (tool, ok) ->
@@ -207,7 +208,7 @@ object SofyRepairBeat {
         // 4. um passo por batida, no caso aberto mais antigo que tenha o que fazer
         val e = env(app, now)
         // A rede de segurança disparou: o detector de laço deixou passar. Defeito da própria Sofy, registrado uma vez por hora.
-        if (SofyRepair.guardTripped(e) && now - p.getLong("guard_tripped_at", 0L) > SofyRepair.HOUR) {
+        if (SofyRepair.guardTripped(e) && ClockAge.elapsed(p.getLong("guard_tripped_at", 0L), now) > SofyRepair.HOUR) {
             p.edit().putLong("guard_tripped_at", now).apply()
             Log.w(TAG, "trava contra laço disparou: ${e.toolsLastHour} ferramentas na última hora")
             val abertos = cases.filter { it.state == SofyRepair.State.OPEN }
@@ -254,7 +255,7 @@ object SofyRepairBeat {
             SofyRepairTv.saveCases(app, SofyRepairTv.loadCases(app).map { if (it.key == c.key) novo else it })
             // Só ferramenta de verdade conta no ritmo (registrar e perguntar à IA não mexem na TV).
             if (step.tool != Tool.REPORT && step.tool != Tool.ASK_AI) {
-                val runs = (p.getString("runs", "").orEmpty().split(',').mapNotNull { it.toLongOrNull() }.filter { now - it < SofyRepair.HOUR } + now)
+                val runs = (p.getString("runs", "").orEmpty().split(',').mapNotNull { it.toLongOrNull() }.filter { ClockAge.elapsed(it, now) < SofyRepair.HOUR } + now)
                 p.edit().putString("runs", runs.joinToString(",")).apply()
             }
             break

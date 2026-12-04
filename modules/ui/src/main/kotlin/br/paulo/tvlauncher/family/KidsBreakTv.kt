@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.TvNotice
 import android.accessibilityservice.AccessibilityService
@@ -112,7 +113,7 @@ object KidsBreakTv {
 
     fun infantil(ctx: Context): Boolean {
         val agora = SystemClock.elapsedRealtime()
-        if (infantilLidoEm == 0L || agora - infantilLidoEm > 30_000L) {
+        if (infantilLidoEm == 0L || ClockAge.of(infantilLidoEm, agora) > 30_000L) {
             infantilCache = runCatching { PlayerArmazem.parental(ctx).infantil }.getOrDefault(infantilCache)
             infantilLidoEm = agora
         }
@@ -176,7 +177,7 @@ object KidsBreakTv {
         if (!conta(servico, pacote, classe)) return
         servico.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME)
         val agora = SystemClock.elapsedRealtime()
-        if (agora - ultimoAviso > 10_000) {
+        if (ClockAge.of(ultimoAviso, agora) > 10_000) {
             ultimoAviso = agora
             avisar(servico, servico.getString(R.string.kids_break_now, KidsBreak.minutosDescanso(estado(servico))))
         }

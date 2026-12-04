@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.os.Build
 import android.util.Log
@@ -36,7 +37,7 @@ object ControllerBatteryTv {
 
     @Synchronized fun tick(ctx: Context) {
         val now = System.currentTimeMillis()
-        if (now - lastRun < GAP_MS) return
+        if (ClockAge.of(lastRun, now) < GAP_MS) return
         lastRun = now
         val app = ctx.applicationContext
         val readings = read().also { last = it }

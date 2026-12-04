@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.BuildConfig
@@ -64,7 +65,7 @@ object InfoExternaCache {
     private fun recarregarSeMudou(arq: File, forcar: Boolean) {
         val agora = System.nanoTime()
         val m = memoria
-        if (m != null && !forcar && agora - conferidoEm < 2_000_000_000L) return
+        if (m != null && !forcar && ClockAge.of(conferidoEm, agora) < 2_000_000_000L) return
         conferidoEm = agora
         val id = identidade(arq)
         if (m != null && id == visto) return
@@ -157,7 +158,7 @@ object InfoExternaCache {
         // 1. O id: o do Xtream vale mais (a não ser que a pessoa tenha recusado); depois o já achado; depois a busca.
         val doXtream = tmdbConhecido?.takeIf { it !in g.recusados }
         if (doXtream != null && doXtream != g.tmdb) g = mudar(app, chave) { it.copy(tmdb = doXtream, detalhe = null, detalheEm = 0, traktNota = null, traktEm = 0, simkl = null, simklNota = null, simklEm = 0) }
-        if (g.tmdb == null && k.tmdb.isNotBlank() && agora - g.buscaEm > BUSCA_DE_NOVO_MS) {
+        if (g.tmdb == null && k.tmdb.isNotBlank() && ClockAge.of(g.buscaEm, agora) > BUSCA_DE_NOVO_MS) {
             val limpo = LegendaExterna.nomeDeBusca(Vod.nomeLimpo(nome)).ifBlank { Vod.nomeLimpo(nome) }
             var respondeu = false   // o TMDB respondeu de verdade (2xx): só aí "não achei" vale por 7 dias
             val achado = runCatching {
@@ -208,7 +209,7 @@ object InfoExternaCache {
         val doXtream = tmdbConhecido?.takeIf { it !in g.recusados }
         if (doXtream != null && doXtream != g.tmdb) g = mudar(app, chave) { it.copy(tmdb = doXtream, detalhe = null, detalheEm = 0, traktNota = null, traktEm = 0, simkl = null, simklNota = null, simklEm = 0) }
         if (g.tmdb == null && g.buscaEm > 0) esquecerBuscasAntigas(app)?.let { g = it[chave] ?: g }
-        if (g.tmdb == null && agora - g.buscaEm > BUSCA_DE_NOVO_MS) {
+        if (g.tmdb == null && ClockAge.of(g.buscaEm, agora) > BUSCA_DE_NOVO_MS) {
             val recusados = g.recusados
             var semResposta = false   // alguma busca não chegou ao Trakt (rede, 429, 5xx): "não achei" não vale por 7 dias
             fun procurar(b: TraktDetails.Busca, anoBusca: Int?): Int? {

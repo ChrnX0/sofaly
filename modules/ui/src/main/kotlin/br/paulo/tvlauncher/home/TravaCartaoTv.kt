@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.ClockAge
 import android.accessibilityservice.AccessibilityService
 import android.app.Activity
 import android.content.Context
@@ -38,7 +39,7 @@ object TravaCartaoTv {
 
     /** Mesmo pacote outra vez em pouco tempo (pura): não manda para a HOME de novo, senão empilham caixas de PIN. */
     fun repetida(pacote: String, ultimo: String?, agora: Long, ultimoEm: Long): Boolean =
-        pacote == ultimo && agora - ultimoEm < JANELA_REPETIDA_MS
+        pacote == ultimo && ClockAge.of(ultimoEm, agora) < JANELA_REPETIDA_MS
 
     fun liberar(pacote: String) { liberados += pacote }
 
@@ -70,7 +71,7 @@ object TravaCartaoTv {
      */
     fun pedirEAbrir(tela: Activity, pacote: String, abrir: () -> Unit) {
         val agora = SystemClock.elapsedRealtime()
-        if (pedindoDesde != 0L && agora - pedindoDesde < PEDINDO_MAX_MS) return
+        if (pedindoDesde != 0L && ClockAge.of(pedindoDesde, agora) < PEDINDO_MAX_MS) return
         pedindoDesde = agora
         PinNaTela.pedir(tela, tela.getString(R.string.rw_travado), aoCancelar = { pedindoDesde = 0L }) {
             pedindoDesde = 0L

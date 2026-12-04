@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
+
 /**
  * A Sofy guardando a casa (24/11/2026, ideias 42, 43, 46, 47 e 48 do estudo "extrapolar a Sofy").
  *
@@ -30,7 +32,7 @@ object SofyGuard {
                 else -> { backs.clear(); homes.clear(); return false }   // navegou (setas, OK): não está perdido
             }
             q.addLast(now)
-            while (q.isNotEmpty() && now - q.first() > w) q.removeFirst()
+            while (q.isNotEmpty() && ClockAge.of(q.first(), now) > w) q.removeFirst()
             if (q.size < n) return false
             q.clear()
             return true

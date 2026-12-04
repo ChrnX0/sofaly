@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvScreens
 import android.content.Context
 import android.os.Handler
@@ -67,7 +68,7 @@ internal fun PainelWeb.transmitirEventos(token: String?, saida: java.io.OutputSt
     var ultimaEscrita = inicio
     while (true) {
         val agora = System.currentTimeMillis()
-        if (agora - inicio > EVENTOS_DURACAO_MS || !ligado() || !sessoes.existe(token) || !atual()) break
+        if (ClockAge.of(inicio, agora) > EVENTOS_DURACAO_MS || !ligado() || !sessoes.existe(token) || !atual()) break
         if (pm != null && !pm.isInteractive) naTela = "em espera"
         else {
             var ultimo: String? = null
@@ -92,7 +93,7 @@ internal fun PainelWeb.transmitirEventos(token: String?, saida: java.io.OutputSt
         if (json != enviado) {
             saida.write("event: estado\ndata: $json\n\n".toByteArray()); saida.flush()
             enviado = json; ultimaEscrita = agora
-        } else if (agora - ultimaEscrita > 5_000) {
+        } else if (ClockAge.of(ultimaEscrita, agora) > 5_000) {
             saida.write(": ping\n\n".toByteArray()); saida.flush()   // a cada 5 s: descobre logo a conexão morta (a vaga volta)
             ultimaEscrita = agora
         }

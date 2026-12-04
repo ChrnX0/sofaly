@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.BuildConfig
@@ -134,7 +135,7 @@ object IdadesTmdb {
         val conhecidos = synchronized(trava) { ler(ctx).optJSONObject(tipo) ?: JSONObject() }
         val faltam = ids.asSequence().distinct().filter { id ->
             val a = conhecidos.optJSONArray(id.toString()) ?: return@filter true
-            agora - a.optLong(1) > if (a.optInt(0, Classificacao.SEM) >= 0) VALE_MS else SEM_VALE_MS
+            ClockAge.of(a.optLong(1), agora) > if (a.optInt(0, Classificacao.SEM) >= 0) VALE_MS else SEM_VALE_MS
         }.take(limite).toList()
         if (faltam.isEmpty()) return 0
         val achados = HashMap<Int, Int>()

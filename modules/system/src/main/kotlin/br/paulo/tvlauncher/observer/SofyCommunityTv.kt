@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.settings.Extras
@@ -52,11 +53,11 @@ object SofyCommunityTv {
         val p = prefs(app)
         // Envio e recebimento têm relógios separados: uma passada com "Ajudar outras casas" ainda desligado não
         // gasta a vaga do envio (30/11: o 1º envio da Sala atrasava até 20 h depois de ligar o switch).
-        if (sharing(app) && now - p.getLong("community_sent_at", 0L) >= GAP_MS) {
+        if (sharing(app) && ClockAge.of(p.getLong("community_sent_at", 0L), now) >= GAP_MS) {
             p.edit().putLong("community_sent_at", now).apply()
             send(app)
         }
-        if (now - p.getLong("community_at", 0L) < GAP_MS) return
+        if (ClockAge.of(p.getLong("community_at", 0L), now) < GAP_MS) return
         p.edit().putLong("community_at", now).apply()
         receive(app, now)
     }
@@ -98,7 +99,7 @@ object SofyCommunityTv {
         val installed = list.mapNotNull { (l, _) -> runCatching { l.pkg to pm.getPackageInfo(l.pkg, 0).longVersionCode }.getOrNull() }.toMap()
         val pr = prefs(app)
         val told = runCatching { JSONObject(pr.getString("community_told", null) ?: "{}") }.getOrDefault(JSONObject())
-        told.keys().asSequence().toList().forEach { if (now - told.optLong(it) > SofyShare.LESSON_TTL_MS) told.remove(it) }
+        told.keys().asSequence().toList().forEach { if (ClockAge.of(told.optLong(it), now) > SofyShare.LESSON_TTL_MS) told.remove(it) }
         // A lição desta TV mesma não precisa vir do servidor: a Sofy daqui já contou.
         val mine = runCatching { AppProfileTv.toldHere(app, now) }.getOrDefault(emptySet())
         val news = SofyShare.relevant(list.map { it.first }, installed, told.keys().asSequence().toSet() + mine)

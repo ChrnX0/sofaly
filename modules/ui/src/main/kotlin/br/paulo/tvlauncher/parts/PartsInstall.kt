@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.parts
 
+import br.paulo.tvlauncher.ClockAge
+
 import br.paulo.tvlauncher.GitHubFiles
 import android.app.PendingIntent
 import android.content.Context
@@ -70,7 +72,7 @@ object PartsInstall {
         val app = ctx.applicationContext
         if (part !in Parts.ALL || Parts.has(app, part)) return
         val agora = System.currentTimeMillis()
-        if (agora - prefs(app).getLong("tentou_$part", 0L) < INTERVALO_MS) return
+        if (ClockAge.of(prefs(app).getLong("tentou_$part", 0L), agora) < INTERVALO_MS) return
         if (!ocupado.compareAndSet(false, true)) return
         prefs(app).edit().putLong("tentou_$part", agora).apply()
         Fundo.rodar("parte-$part") {

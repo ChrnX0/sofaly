@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
@@ -71,7 +72,7 @@ object HomeAssistantFinder {
      */
     @Synchronized fun reencontrar(ctx: Context, token: String, atual: String?, forcar: Boolean = false): String? {
         val agora = System.currentTimeMillis()
-        if (!forcar && agora - ultimaProcura < INTERVALO_MS) return null
+        if (!forcar && ClockAge.of(ultimaProcura, agora) < INTERVALO_MS) return null
         ultimaProcura = agora
         val app = ctx.applicationContext
         val ipTv = UnifiCliente.ipDaTv(app) ?: return null.also { Log.i(TAG, "procura: TV fora do Wi-Fi") }

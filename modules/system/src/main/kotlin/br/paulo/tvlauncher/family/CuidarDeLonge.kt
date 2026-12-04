@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.Avisos
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.TimeText
@@ -490,7 +491,7 @@ object CuidarDeLonge {
             if (desce) {
                 if (repeticao == 0) { desdeMs = agoraMs; disparou = false; return false }
                 if (disparou) return true
-                if (desdeMs >= 0 && agoraMs - desdeMs >= tempoMs) { disparou = true; aoDisparar(); return true }
+                if (desdeMs >= 0 && ClockAge.elapsed(desdeMs, agoraMs) >= tempoMs) { disparou = true; aoDisparar(); return true }
                 return false
             }
             val engole = disparou
@@ -500,7 +501,7 @@ object CuidarDeLonge {
 
         /** O relógio de [tempoMs] venceu. True = dispara agora (a tecla ainda está apertada e não disparou). */
         fun venceu(agoraMs: Long): Boolean {
-            if (desdeMs < 0 || disparou || agoraMs - desdeMs < tempoMs) return false
+            if (desdeMs < 0 || disparou || ClockAge.elapsed(desdeMs, agoraMs) < tempoMs) return false
             disparou = true
             return true
         }
