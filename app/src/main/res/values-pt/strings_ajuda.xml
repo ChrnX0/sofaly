@@ -50,7 +50,7 @@
     <string name="aj_celular_resumo">Controle a TV pelo celular ou computador da casa</string>
 
     <string name="aj_claude_titulo">Claude e outras IAs</string>
-    <string name="aj_claude_resumo">Peça em português; você escolhe o que a IA pode fazer</string>
+    <string name="aj_claude_resumo">Peça em linguagem comum; você escolhe o que a IA pode fazer</string>
 
     <string name="aj_unidade_titulo">Arquivos pela rede</string>
     <string name="aj_unidade_resumo">A TV como unidade de rede no Windows, Mac, Linux e celular</string>
