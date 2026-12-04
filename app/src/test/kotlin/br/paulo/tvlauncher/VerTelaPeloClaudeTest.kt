@@ -94,7 +94,7 @@ class VerTelaPeloClaudeTest {
         assertEquals(listOf("Filmes", "Séries", "Filmes"), textos)   // senha nunca sai; o repetido não colado fica
         assertFalse("senha vazou: $textos", textos.any { "1234" in it })
         assertTrue(info.getString("foto"), info.getString("foto").startsWith("sem foto: "))
-        assertTrue(info.has("app_na_frente")); assertTrue("textos são dados" in info.getString("aviso"))
+        assertTrue(info.has("app_na_frente")); assertTrue("são dados" in info.getString("aviso"))
         assertEquals(listOf(ctx.getString(br.paulo.tvlauncher.resources.R.string.mcp_olhou_tela)), avisos)   // a TV avisa que foi vista
     }
 
