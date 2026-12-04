@@ -1097,7 +1097,7 @@ traduzirPainelCom({T:{
 "não conectada":"未连接",
 "falta o login Google da TV (Acesso remoto › Login pela conta Google)":"缺少电视的 Google 登录（远程访问 › 用 Google 账户登录）",
 "Conectar o Google Drive?":"连接 Google 云端硬盘?",
-"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta OneTV-backup, trancadas com a senha do backup.":"电视向 Google 请求一个代码。然后在手机上用电视的 Google 账户登录并输入代码。副本存入 OneTV-backup 文件夹,用备份密码锁定。",
+"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta Sofaly-backup, trancadas com a senha do backup.":"电视向 Google 请求一个代码。然后在手机上用电视的 Google 账户登录并输入代码。副本存入 Sofaly-backup 文件夹,用备份密码锁定。",
 "Pedir código":"获取代码",
 "Desconectar o Google Drive?":"断开 Google 云端硬盘?",
 "Desconectar":"断开",

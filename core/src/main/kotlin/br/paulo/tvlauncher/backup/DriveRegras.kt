@@ -6,7 +6,7 @@ import org.json.JSONObject
  * As contas do backup no Google Drive (DriveBackup.kt), sem nada de Android: assim dá para testar na JVM (DriveRegrasTest).
  *
  * Escopo `drive.file` (decisão do dono, 13/11/2026: "pasta visível no Drive"): o launcher só enxerga o que ele mesmo
- * criou. A pasta "OneTV-backup" aparece no Drive da pessoa como qualquer outra pasta (dá para baixar uma cópia pelo site
+ * criou. A pasta "Sofaly-backup" aparece no Drive da pessoa como qualquer outra pasta (dá para baixar uma cópia pelo site
  * depois de um reset), e o launcher nunca vê o resto do Drive.
  * https://developers.google.com/workspace/drive/api/guides/api-specific-auth
  */

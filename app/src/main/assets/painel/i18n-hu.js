@@ -1097,7 +1097,7 @@ traduzirPainelCom({T:{
 "não conectada":"nincs csatlakoztatva",
 "falta o login Google da TV (Acesso remoto › Login pela conta Google)":"hiányzik a TV Google-bejelentkezése (Távoli hozzáférés › Bejelentkezés Google-fiókkal)",
 "Conectar o Google Drive?":"Csatlakoztatja a Google Drive-ot?",
-"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta OneTV-backup, trancadas com a senha do backup.":"A TV kódot kér a Google-tól. Ezután a telefonján bejelentkezik a TV Google-fiókjával, és beírja a kódot. A másolatok a OneTV-backup mappába kerülnek, a mentési jelszóval lezárva.",
+"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta Sofaly-backup, trancadas com a senha do backup.":"A TV kódot kér a Google-tól. Ezután a telefonján bejelentkezik a TV Google-fiókjával, és beírja a kódot. A másolatok a Sofaly-backup mappába kerülnek, a mentési jelszóval lezárva.",
 "Pedir código":"Kód kérése",
 "Desconectar o Google Drive?":"Leválasztja a Google Drive-ot?",
 "Desconectar":"Leválasztás",

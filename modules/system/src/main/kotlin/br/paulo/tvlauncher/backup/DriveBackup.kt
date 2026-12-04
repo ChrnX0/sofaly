@@ -18,7 +18,7 @@ import java.security.SecureRandom
  *  2. O Google devolve um "refresh token": uma chave que deixa a TV pedir acesso de novo sozinha, de madrugada, sem
  *     celular. Ela fica cifrada pelo Android Keystore nas prefs "backup_noturno", que ficam FORA de todo backup
  *     (BackupCompleto.FORA_DE_PROPOSITO): um arquivo de backup nunca leva acesso ao Drive de ninguém.
- *  3. Toda noite o backup (já trancado com a senha do dono pelo CofreBackup) sobe para a pasta "OneTV-backup" do Drive,
+ *  3. Toda noite o backup (já trancado com a senha do dono pelo CofreBackup) sobe para a pasta "Sofaly-backup" do Drive (ou a "OneTV-backup" de antes, se é a que já existe),
  *     com a mesma regra de 7 cópias da TV, do NAS e do pendrive. O Google só guarda o arquivo cifrado.
  *
  * HTTP puro (Http.call), sem biblioteca do Google: as 5 chamadas do Drive cabem aqui.
@@ -125,16 +125,17 @@ object DriveBackup {
     }
 
     /**
-     * O id da pasta "OneTV-backup": o guardado, se ainda existe; senão procura (só as criadas pelo launcher aparecem);
+     * O id da pasta "Sofaly-backup" (ou da "OneTV-backup" de antes da marca, se é a única que existe): o guardado, se ainda existe; senão procura (só as criadas pelo launcher aparecem);
      * senão cria. Se a pessoa apagar a pasta no Drive, a próxima noite cria outra.
      */
-    private fun pastaId(ctx: Context, token: String): String = pasta(ctx, token, DriveRegras.PASTA, "drive_pasta")
+    private fun pastaId(ctx: Context, token: String): String = pasta(ctx, token, DriveRegras.PASTA, "drive_pasta", BackupNoturnoRegras.PASTA_LEGADA)
 
     /**
      * A pasta [nome] na raiz do Drive (criada pelo launcher), guardada em [chave]. Também a "Sofaly-gravacoes" das
-     * gravações copiadas (RecordingCloudCopy, 20/11/2026).
+     * gravações copiadas (RecordingCloudCopy, 20/11/2026). [legado] = o nome de antes da marca: se a pasta nova não existe e
+     * a antiga sim, a antiga é adotada (as cópias já feitas continuam na lista e na rotação, sem duplicar a pasta).
      */
-    fun pasta(ctx: Context, token: String, nome: String, chave: String): String {
+    fun pasta(ctx: Context, token: String, nome: String, chave: String, legado: String? = null): String {
         prefs(ctx).getString(chave, null)?.takeIf { DriveRegras.idValido(it) }?.let { id ->
             val (codigo, texto) = pedir("GET", "${DriveRegras.API}/$id?fields=id,trashed", token)
             val naLixeira = GoogleJson.naLixeira(texto)
@@ -142,7 +143,11 @@ object DriveBackup {
         }
         val (c1, t1) = pedir("GET", "${DriveRegras.API}?pageSize=10&fields=files(id)&q=" + enc(DriveRegras.consultaPasta(nome)), token)
         if (c1 !in 200..299) throw IllegalStateException("o Drive recusou (${c1}); a API do Drive está ligada no Google Cloud?")
-        val achada = GoogleJson.primeiroId(t1)?.takeIf { DriveRegras.idValido(it) }
+        var achada = GoogleJson.primeiroId(t1)?.takeIf { DriveRegras.idValido(it) }
+        if (achada == null && legado != null) {
+            val (c0, t0) = pedir("GET", "${DriveRegras.API}?pageSize=10&fields=files(id)&q=" + enc(DriveRegras.consultaPasta(legado)), token)
+            if (c0 in 200..299) achada = GoogleJson.primeiroId(t0)?.takeIf { DriveRegras.idValido(it) }
+        }
         val id = achada ?: run {
             val meta = org.json.JSONObject().put("name", nome).put("mimeType", DriveRegras.TIPO_PASTA).toString()
             val (c2, t2) = pedir("POST", "${DriveRegras.API}?fields=id", token, meta.toByteArray(), "application/json; charset=UTF-8")

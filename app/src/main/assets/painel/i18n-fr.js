@@ -1097,7 +1097,7 @@ traduzirPainelCom({T:{
 "não conectada":"non connecté",
 "falta o login Google da TV (Acesso remoto › Login pela conta Google)":"la connexion Google de la TV manque (Accès à distance › Connexion avec un compte Google)",
 "Conectar o Google Drive?":"Connecter Google Drive ?",
-"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta OneTV-backup, trancadas com a senha do backup.":"La TV demande un code à Google. Ensuite, sur le téléphone, vous vous connectez avec le compte Google de la TV et tapez le code. Les copies vont dans le dossier OneTV-backup, verrouillées par le mot de passe de la sauvegarde.",
+"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta Sofaly-backup, trancadas com a senha do backup.":"La TV demande un code à Google. Ensuite, sur le téléphone, vous vous connectez avec le compte Google de la TV et tapez le code. Les copies vont dans le dossier Sofaly-backup, verrouillées par le mot de passe de la sauvegarde.",
 "Pedir código":"Obtenir le code",
 "Desconectar o Google Drive?":"Déconnecter Google Drive ?",
 "Desconectar":"Déconnecter",

@@ -1097,7 +1097,7 @@ traduzirPainelCom({T:{
 "não conectada":"연결 안 됨",
 "falta o login Google da TV (Acesso remoto › Login pela conta Google)":"TV의 Google 로그인이 없습니다(원격 액세스 › Google 계정으로 로그인)",
 "Conectar o Google Drive?":"Google 드라이브를 연결할까요?",
-"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta OneTV-backup, trancadas com a senha do backup.":"TV가 Google에 코드를 요청합니다. 그런 다음 휴대폰에서 TV의 Google 계정으로 로그인하고 코드를 입력합니다. 사본은 백업 비밀번호로 잠겨 OneTV-backup 폴더에 저장됩니다.",
+"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta Sofaly-backup, trancadas com a senha do backup.":"TV가 Google에 코드를 요청합니다. 그런 다음 휴대폰에서 TV의 Google 계정으로 로그인하고 코드를 입력합니다. 사본은 백업 비밀번호로 잠겨 Sofaly-backup 폴더에 저장됩니다.",
 "Pedir código":"코드 받기",
 "Desconectar o Google Drive?":"Google 드라이브 연결을 해제할까요?",
 "Desconectar":"연결 해제",

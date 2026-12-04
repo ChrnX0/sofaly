@@ -26,7 +26,7 @@ class DriveRegrasTest {
     @Test fun buscaEscapaAspas() {
         assertEquals("'a\\'b'", R.aspas("a'b"))
         assertEquals("'a\\\\b'", R.aspas("a\\b"))
-        assertEquals("name = 'OneTV-backup' and mimeType = 'application/vnd.google-apps.folder' and trashed = false", R.consultaPasta())
+        assertEquals("name = 'Sofaly-backup' and mimeType = 'application/vnd.google-apps.folder' and trashed = false", R.consultaPasta())
         assertEquals("'abc123DEF_-x' in parents and trashed = false", R.consultaCopias("abc123DEF_-x"))
     }
 

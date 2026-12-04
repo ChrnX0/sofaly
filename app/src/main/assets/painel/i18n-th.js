@@ -1097,7 +1097,7 @@ traduzirPainelCom({T:{
 "não conectada":"ไม่ได้เชื่อมต่อ",
 "falta o login Google da TV (Acesso remoto › Login pela conta Google)":"ยังไม่มีการลงชื่อเข้าใช้ Google ของทีวี (การเข้าถึงระยะไกล › ลงชื่อเข้าใช้ด้วยบัญชี Google)",
 "Conectar o Google Drive?":"เชื่อมต่อ Google Drive ไหม",
-"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta OneTV-backup, trancadas com a senha do backup.":"ทีวีจะขอรหัสจาก Google จากนั้นบนโทรศัพท์ คุณลงชื่อเข้าใช้ด้วยบัญชี Google ของทีวีและพิมพ์รหัส สำเนาจะไปที่โฟลเดอร์ OneTV-backup ล็อกด้วยรหัสผ่านสำรองข้อมูล",
+"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta Sofaly-backup, trancadas com a senha do backup.":"ทีวีจะขอรหัสจาก Google จากนั้นบนโทรศัพท์ คุณลงชื่อเข้าใช้ด้วยบัญชี Google ของทีวีและพิมพ์รหัส สำเนาจะไปที่โฟลเดอร์ Sofaly-backup ล็อกด้วยรหัสผ่านสำรองข้อมูล",
 "Pedir código":"รับรหัส",
 "Desconectar o Google Drive?":"ยกเลิกการเชื่อมต่อ Google Drive ไหม",
 "Desconectar":"ยกเลิกการเชื่อมต่อ",

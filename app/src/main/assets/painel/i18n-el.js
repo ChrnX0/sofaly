@@ -1097,7 +1097,7 @@ traduzirPainelCom({T:{
 "não conectada":"μη συνδεδεμένο",
 "falta o login Google da TV (Acesso remoto › Login pela conta Google)":"λείπει η σύνδεση Google της τηλεόρασης (Απομακρυσμένη πρόσβαση › Σύνδεση με λογαριασμό Google)",
 "Conectar o Google Drive?":"Σύνδεση του Google Drive;",
-"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta OneTV-backup, trancadas com a senha do backup.":"Η τηλεόραση ζητά έναν κωδικό από τη Google. Μετά, στο κινητό σας, συνδέεστε με τον λογαριασμό Google της τηλεόρασης και πληκτρολογείτε τον κωδικό. Τα αντίγραφα πηγαίνουν στον φάκελο OneTV-backup, κλειδωμένα με τον κωδικό αντιγράφου.",
+"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta Sofaly-backup, trancadas com a senha do backup.":"Η τηλεόραση ζητά έναν κωδικό από τη Google. Μετά, στο κινητό σας, συνδέεστε με τον λογαριασμό Google της τηλεόρασης και πληκτρολογείτε τον κωδικό. Τα αντίγραφα πηγαίνουν στον φάκελο Sofaly-backup, κλειδωμένα με τον κωδικό αντιγράφου.",
 "Pedir código":"Λήψη κωδικού",
 "Desconectar o Google Drive?":"Αποσύνδεση του Google Drive;",
 "Desconectar":"Αποσύνδεση",

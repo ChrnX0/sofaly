@@ -9,7 +9,7 @@ import org.json.JSONObject
 /**
  * Cópia extra do backup noturno no OneDrive, Dropbox ou Box (ideia 98, 14/11/2026), usando as contas que a pessoa já
  * cadastrou em "Na rede" (Nuvem.kt). O arquivo já vem trancado pelo CofreBackup; aqui é só enviar para a pasta
- * "OneTV-backup" e apagar os mais velhos, deixando as [BackupNoturnoRegras.MANTER] últimas (igual ao NAS e ao Drive).
+ * "Sofaly-backup" e apagar os mais velhos, deixando as [BackupNoturnoRegras.MANTER] últimas (igual ao NAS e ao Drive).
  *
  * Permissão de escrever: OneDrive pede sempre Files.ReadWrite.AppFolder (só a pasta do próprio app, em Aplicativos);
  * Dropbox e Box só escrevem se o dono marcou a permissão de escrita no app dele (os passos na tela dizem). Sem ela,
@@ -50,7 +50,7 @@ object NuvemBackup {
             runCatching { Nuvem.enviar(oneDriveArquivo(velho), "DELETE", Nuvem.acesso(c), null, null) }
     }
 
-    // ---------------------------------------------------------------- Dropbox: /OneTV-backup
+    // ---------------------------------------------------------------- Dropbox: /Sofaly-backup
 
     private const val DBX_CONTEUDO = "https://content.dropboxapi.com"
 
@@ -67,7 +67,7 @@ object NuvemBackup {
             runCatching { Nuvem.postarJson("${Nuvem.DBX_API}/2/files/delete_v2", Nuvem.acesso(c), JSONObject().put("path", "/$PASTA/$velho").toString()) }
     }
 
-    // ---------------------------------------------------------------- Box: pasta OneTV-backup na raiz
+    // ---------------------------------------------------------------- Box: pasta Sofaly-backup na raiz
 
     private const val BOX_ENVIO = "https://upload.box.com/api/2.0/files"
 

@@ -1097,7 +1097,7 @@ traduzirPainelCom({T:{
 "não conectada":"tidak terhubung",
 "falta o login Google da TV (Acesso remoto › Login pela conta Google)":"login Google TV tidak ada (Akses jarak jauh › Masuk dengan akun Google)",
 "Conectar o Google Drive?":"Hubungkan Google Drive?",
-"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta OneTV-backup, trancadas com a senha do backup.":"TV meminta kode ke Google. Lalu, di ponsel, Anda masuk dengan akun Google TV dan mengetik kode. Salinan masuk ke folder OneTV-backup, dikunci dengan kata sandi cadangan.",
+"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta Sofaly-backup, trancadas com a senha do backup.":"TV meminta kode ke Google. Lalu, di ponsel, Anda masuk dengan akun Google TV dan mengetik kode. Salinan masuk ke folder Sofaly-backup, dikunci dengan kata sandi cadangan.",
 "Pedir código":"Dapatkan kode",
 "Desconectar o Google Drive?":"Putuskan Google Drive?",
 "Desconectar":"Putuskan",
