@@ -37,3 +37,31 @@ class WindowListeners(private val decor: () -> View?) {
         foco.clear(); layout.clear(); desenho.clear()
     }
 }
+
+/**
+ * Ouvintes no observador da janela só enquanto esta view está nela: entram no attach e saem no detach. Para telas que
+ * se recriam (recreate() preserva a janela, ver [WindowListeners]) e views que saem da tela antes da Activity: a view velha
+ * sai da janela e leva os ouvintes junto, em vez de ficar presa nela (caça de 04/12/2026).
+ */
+fun View.listenWhileAttached(
+    focus: ViewTreeObserver.OnGlobalFocusChangeListener? = null,
+    layout: ViewTreeObserver.OnGlobalLayoutListener? = null,
+    scroll: ViewTreeObserver.OnScrollChangedListener? = null,
+) {
+    fun por(o: ViewTreeObserver) {
+        focus?.let { o.addOnGlobalFocusChangeListener(it) }
+        layout?.let { o.addOnGlobalLayoutListener(it) }
+        scroll?.let { o.addOnScrollChangedListener(it) }
+    }
+    addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+        override fun onViewAttachedToWindow(v: View) = por(v.viewTreeObserver)
+        override fun onViewDetachedFromWindow(v: View) {
+            v.viewTreeObserver.takeIf { it.isAlive }?.let { o ->
+                focus?.let { o.removeOnGlobalFocusChangeListener(it) }
+                layout?.let { o.removeOnGlobalLayoutListener(it) }
+                scroll?.let { o.removeOnScrollChangedListener(it) }
+            }
+        }
+    })
+    if (isAttachedToWindow) por(viewTreeObserver)
+}
