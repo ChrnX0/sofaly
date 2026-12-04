@@ -141,6 +141,7 @@ class HomeDimmer(
         // inteira para uma mudança que o olho não vê (Sala, 29/11/2026: ~13 quadros/s com a home escurecida). Agora é um
         // quadro por tique.
         veu?.let { v -> if (primeira) v.animate().alpha(alvo).setDuration(FADE_MS).start() else { v.animate().cancel(); v.alpha = alvo } }
+        registrar(alvo, p, inicio, rampa)
         hora?.let { h ->
             // A ilha fica inteira até a TV desligar: quem esmaece é o papel de parede (Paulo, 03/12/2026). O relógio do
             // canto (Clássico) apaga junto, como antes.
@@ -149,6 +150,20 @@ class HomeDimmer(
             val (x, y) = HomeDimRule.shift(p, inicio)
             h.translationX = (x * passo).toFloat(); h.translationY = (y * passo).toFloat()
         }
+    }
+
+    /**
+     * Uma linha no log a cada degrau de 5% do véu (TvLauncher.Descanso): prova pelo `logcat -d -s TvLauncher.Descanso`
+     * que o papel de parede foi escurecendo até a TV desligar, sem precisar de foto da tela (checklist, 04/12/2026).
+     * São ~11 linhas por descanso; o tique de 10 s não escreve nada entre um degrau e outro.
+     */
+    private var degrauLog = -1
+    private fun registrar(alvo: Float, parado: Long, inicio: Long, rampa: Long) {
+        val degrau = (alvo * 20).toInt()
+        if (degrau == degrauLog) return
+        degrauLog = degrau
+        android.util.Log.i("TvLauncher.Descanso", "veu=${"%.2f".format(java.util.Locale.ROOT, alvo)} parado=${parado / 1000}s " +
+            "inicio=${inicio / 1000}s rampa=${rampa / 1000}s ilha=${soltarIlha != null}")
     }
 
     private fun entrar(): Boolean {
@@ -193,6 +208,8 @@ class HomeDimmer(
 
     private fun acordar(animar: Boolean) {
         val v = veu ?: return
+        android.util.Log.i("TvLauncher.Descanso", "acordou veu=${"%.2f".format(java.util.Locale.ROOT, v.alpha)}")
+        degrauLog = -1
         val h = hora
         veu = null; hora = null
         soltarIlha?.invoke(); soltarIlha = null
