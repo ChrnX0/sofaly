@@ -288,7 +288,7 @@ class DiagnosticoActivity : Activity() {
         }
         adicionar(linha(getString(R.string.diag_apagar), getString(R.string.diag_apagar_det), -1) {
             val app = applicationContext
-            trabalho.execute { RegistroErros.apagarTodos(app); ui.post { if (!isDestroyed) verificar() } }
+            trabalho.execute { RegistroErros.apagarTodos(app); br.paulo.tvlauncher.observer.ErrosTratados.apagar(app); ui.post { if (!isDestroyed) verificar() } }
         })
     }
 
