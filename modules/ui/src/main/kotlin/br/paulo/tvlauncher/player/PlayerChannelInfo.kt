@@ -42,6 +42,7 @@ internal fun PlayerActivity.carregar() {
         val esc = PlayerArmazem.gruposEscondidos(this)
         val lib = PlayerArmazem.gruposLiberados(this)
         val par = PlayerArmazem.parental(this)
+        val ultimo = PlayerArmazem.ultimoCanal(this)   // lido aqui, fora da tela (DiscoNasTelasTest, 04/12/2026)
         tela.post {
             if (isDestroyed) return@post
             canais = lidos
@@ -58,7 +59,7 @@ internal fun PlayerActivity.carregar() {
             // Canal pedido de fora que não pode tocar: avisa em vez de cair em outro canal.
             val externo = intent.getStringExtra(PlayerActivity.EXTRA_CANAL)?.ifEmpty { null }
             if (externo != null) { if (!tocarPedido(externo)) mostrarAviso(getString(R.string.player_bloqueado)); return@post }
-            val pedido = (Gravacoes.atual?.canalId ?: PlayerArmazem.ultimoCanal(this))?.let { familias.representante(it) }   // gravando: abre no que grava
+            val pedido = (Gravacoes.atual?.canalId ?: ultimo)?.let { familias.representante(it) }   // gravando: abre no que grava
             sintonizar(visiveis.firstOrNull { it.id == pedido } ?: visiveis.first(), guardarAnterior = false)
             juntoPendente?.let { juntoPendente = null; juntoCanal(it) }
         }

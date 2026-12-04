@@ -360,11 +360,13 @@ class PlayerActivity : Activity() {
     // Também na troca de canal: quem deixa o player ligado a noite toda recebe o guia novo no próximo zapping.
     internal var recarregandoGuia = false
     private fun recarregarGuiaSeVelho() {
-        if (recarregandoGuia || canais.isEmpty() || !PlayerCarga.guiaVelho(this)) return
+        if (recarregandoGuia || canais.isEmpty()) return
         recarregandoGuia = true
         val lidos = canais
         Fundo.rodar {
-            val g = runCatching { PlayerCarga.guia(this, lidos) }.getOrNull()
+            // "O guia está velho?" lê a data do guia.db e a última tentativa: fora da tela, a cada troca de canal
+            // (DiscoNasTelasTest, 04/12/2026).
+            val g = if (!PlayerCarga.guiaVelho(this)) null else runCatching { PlayerCarga.guia(this, lidos) }.getOrNull()
             tela.post {
                 recarregandoGuia = false
                 if (g != null && !isDestroyed) usarGuia(g)
