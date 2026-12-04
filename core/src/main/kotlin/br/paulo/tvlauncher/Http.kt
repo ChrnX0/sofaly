@@ -95,6 +95,16 @@ object Http {
                 private set
 
             fun comEndereco(guarda: (from: String, addr: java.net.InetAddress) -> Boolean): Checked = apply { acceptAddress = guarda }
+
+            /**
+             * O endereço de onde veio o PRIMEIRO pedido (a lista HLS que citou este segmento). Com ele, o primeiro pedido também
+             * passa por [acceptAddress], como um salto: o endereço que um servidor de fora escreveu numa lista não é o que a
+             * pessoa cadastrou. null (o padrão) = o primeiro pedido segue livre.
+             */
+            var origem: String? = null
+                private set
+
+            fun comOrigem(de: String?): Checked = apply { origem = de }
         }
     }
 
@@ -157,12 +167,14 @@ object Http {
 
     private fun <T> callOnce(req: Request, use: (Response) -> T): T {
         var url = req.url
-        var anterior = req.url
+        val conferido = req.redirects as? Redirects.Checked
+        var anterior = conferido?.origem ?: req.url
         var saltos = 0
         while (true) {
             val guarda = (req.redirects as? Redirects.Checked)?.acceptAddress
-            // Só os saltos (o endereço que a pessoa cadastrou, o 1º, segue livre) e só em http (ver Redirects.Checked).
-            val fixado = if (guarda != null && saltos > 0 && url.startsWith("http://", ignoreCase = true)) fixarEndereco(url, anterior, guarda) else null
+            // Só os saltos (o endereço que a pessoa cadastrou, o 1º, segue livre, salvo se veio de uma lista: Checked.origem)
+            // e só em http (ver Redirects.Checked).
+            val fixado = if (guarda != null && (saltos > 0 || conferido?.origem != null) && url.startsWith("http://", ignoreCase = true)) fixarEndereco(url, anterior, guarda) else null
             val c = (fixado?.first ?: URL(url)).openConnection() as HttpURLConnection
             try {
                 fixado?.second?.let { c.setRequestProperty("Host", it) }
