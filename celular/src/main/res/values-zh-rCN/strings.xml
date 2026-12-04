@@ -100,4 +100,10 @@
     <string name="cel_cast_parada">投射已停止。</string>
     <string name="cel_cast_sem_sinal">无法连接到你的电视。仅在家庭 Wi-Fi 下可用。</string>
     <string name="cel_cast_de_novo">重新查找</string>
+    <string name="cel_nome">Sofaly</string>
+    <string name="cel_juntar_tvs">连接两台电视，用于“一起看”</string>
+    <string name="cel_juntar_ligar">连接</string>
+    <string name="cel_juntar_duas">请恰好选择两台电视。</string>
+    <string name="cel_juntar_pronto">%1$s 和 %2$s 已连接。“一起看”现在会在每个家里显示另一台电视。</string>
+    <string name="cel_juntar_falhou">无法连接 %1$s 和 %2$s。请检查网络后重试。</string>
 </resources>

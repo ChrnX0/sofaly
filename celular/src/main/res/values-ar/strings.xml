@@ -100,4 +100,10 @@
     <string name="cel_cast_parada">تم إيقاف البث.</string>
     <string name="cel_cast_sem_sinal">تعذّر الوصول إلى تلفزيونك. يعمل فقط على شبكة Wi-Fi المنزلية.</string>
     <string name="cel_cast_de_novo">البحث مرة أخرى</string>
+    <string name="cel_nome">Sofaly</string>
+    <string name="cel_juntar_tvs">اربط تلفزيونين لميزة المشاهدة معًا</string>
+    <string name="cel_juntar_ligar">ربط</string>
+    <string name="cel_juntar_duas">اختر تلفزيونين بالضبط.</string>
+    <string name="cel_juntar_pronto">%1$s و%2$s متصلان. تعرض ميزة المشاهدة معًا الآن التلفزيون الآخر في كل منزل.</string>
+    <string name="cel_juntar_falhou">تعذّر ربط %1$s و%2$s. تحقق من الإنترنت وحاول مرة أخرى.</string>
 </resources>

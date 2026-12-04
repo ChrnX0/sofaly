@@ -100,4 +100,10 @@
     <string name="cel_cast_parada">Übertragung beendet.</string>
     <string name="cel_cast_sem_sinal">Dein Fernseher ist nicht erreichbar. Funktioniert nur im WLAN zu Hause.</string>
     <string name="cel_cast_de_novo">Erneut suchen</string>
+    <string name="cel_nome">Sofaly</string>
+    <string name="cel_juntar_tvs">Zwei Fernseher für Gemeinsam schauen verbinden</string>
+    <string name="cel_juntar_ligar">Verbinden</string>
+    <string name="cel_juntar_duas">Wähle genau zwei Fernseher aus.</string>
+    <string name="cel_juntar_pronto">%1$s und %2$s sind verbunden. Gemeinsam schauen zeigt jetzt in jedem Zuhause den anderen Fernseher an.</string>
+    <string name="cel_juntar_falhou">%1$s und %2$s konnten nicht verbunden werden. Prüfe das Internet und versuche es erneut.</string>
 </resources>

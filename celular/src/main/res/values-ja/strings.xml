@@ -100,4 +100,10 @@
     <string name="cel_cast_parada">キャストを停止しました。</string>
     <string name="cel_cast_sem_sinal">テレビに接続できません。自宅の Wi-Fi でのみ使えます。</string>
     <string name="cel_cast_de_novo">もう一度探す</string>
+    <string name="cel_nome">Sofaly</string>
+    <string name="cel_juntar_tvs">「一緒に見る」のために2台のテレビをつなぐ</string>
+    <string name="cel_juntar_ligar">つなぐ</string>
+    <string name="cel_juntar_duas">テレビをちょうど2台選んでください。</string>
+    <string name="cel_juntar_pronto">%1$sと%2$sをつなぎました。「一緒に見る」で、それぞれの家にもう一方のテレビが表示されます。</string>
+    <string name="cel_juntar_falhou">%1$sと%2$sをつなげませんでした。インターネットを確認して、もう一度お試しください。</string>
 </resources>

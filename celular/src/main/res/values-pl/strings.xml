@@ -100,4 +100,10 @@
     <string name="cel_cast_parada">Przesyłanie zatrzymane.</string>
     <string name="cel_cast_sem_sinal">Nie można połączyć się z telewizorem. Działa tylko w domowej sieci Wi-Fi.</string>
     <string name="cel_cast_de_novo">Szukaj ponownie</string>
+    <string name="cel_nome">Sofaly</string>
+    <string name="cel_juntar_tvs">Połącz dwa telewizory dla funkcji Oglądaj razem</string>
+    <string name="cel_juntar_ligar">Połącz</string>
+    <string name="cel_juntar_duas">Wybierz dokładnie dwa telewizory.</string>
+    <string name="cel_juntar_pronto">%1$s i %2$s są połączone. Oglądaj razem pokazuje teraz drugi telewizor w każdym domu.</string>
+    <string name="cel_juntar_falhou">Nie udało się połączyć %1$s i %2$s. Sprawdź internet i spróbuj ponownie.</string>
 </resources>

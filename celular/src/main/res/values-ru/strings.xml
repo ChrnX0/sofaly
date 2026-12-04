@@ -100,4 +100,10 @@
     <string name="cel_cast_parada">Трансляция остановлена.</string>
     <string name="cel_cast_sem_sinal">Не удалось связаться с телевизором. Работает только в домашней сети Wi-Fi.</string>
     <string name="cel_cast_de_novo">Искать снова</string>
+    <string name="cel_nome">Sofaly</string>
+    <string name="cel_juntar_tvs">Соедините два телевизора для функции «Смотреть вместе»</string>
+    <string name="cel_juntar_ligar">Соединить</string>
+    <string name="cel_juntar_duas">Выберите ровно два телевизора.</string>
+    <string name="cel_juntar_pronto">%1$s и %2$s соединены. Теперь «Смотреть вместе» показывает другой телевизор в каждом доме.</string>
+    <string name="cel_juntar_falhou">Не удалось соединить %1$s и %2$s. Проверьте интернет и повторите попытку.</string>
 </resources>

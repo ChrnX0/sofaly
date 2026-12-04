@@ -100,4 +100,10 @@
     <string name="cel_cast_parada">Cast dihentikan.</string>
     <string name="cel_cast_sem_sinal">Tidak dapat menghubungi TV Anda. Hanya berfungsi di Wi-Fi rumah.</string>
     <string name="cel_cast_de_novo">Cari lagi</string>
+    <string name="cel_nome">Sofaly</string>
+    <string name="cel_juntar_tvs">Hubungkan dua TV untuk Nonton bareng</string>
+    <string name="cel_juntar_ligar">Hubungkan</string>
+    <string name="cel_juntar_duas">Pilih tepat dua TV.</string>
+    <string name="cel_juntar_pronto">%1$s dan %2$s sudah terhubung. Nonton bareng kini menampilkan TV lainnya di setiap rumah.</string>
+    <string name="cel_juntar_falhou">Tidak dapat menghubungkan %1$s dan %2$s. Periksa internet lalu coba lagi.</string>
 </resources>

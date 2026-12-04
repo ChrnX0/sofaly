@@ -100,4 +100,10 @@
     <string name="cel_cast_parada">कास्ट रोक दिया गया।</string>
     <string name="cel_cast_sem_sinal">आपके टीवी तक पहुँच नहीं हो सकी। केवल घर के Wi-Fi पर काम करता है।</string>
     <string name="cel_cast_de_novo">फिर से खोजें</string>
+    <string name="cel_nome">Sofaly</string>
+    <string name="cel_juntar_tvs">साथ देखें के लिए दो टीवी जोड़ें</string>
+    <string name="cel_juntar_ligar">जोड़ें</string>
+    <string name="cel_juntar_duas">ठीक दो टीवी चुनें।</string>
+    <string name="cel_juntar_pronto">%1$s और %2$s जुड़ गए हैं। साथ देखें अब हर घर में दूसरा टीवी दिखाता है।</string>
+    <string name="cel_juntar_falhou">%1$s और %2$s को जोड़ा नहीं जा सका। इंटरनेट जाँचें और फिर कोशिश करें।</string>
 </resources>
