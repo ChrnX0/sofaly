@@ -795,6 +795,7 @@
     <string name="pv_sem_lugar_titulo">Vilken stad står tv:n i?</string>
     <string name="pv_sem_lugar">För att visa prognosen behöver tv:n veta sin stad. Den används bara för vädret.</string>
     <string name="pv_escolher_cidade">Välj stad</string>
+    <string name="pv_cidade_dica">Stadens namn</string>
     <string name="pv_cidade_nao_achei">Hittade inte staden. Prova en större stad i närheten.</string>
     <string name="bu_voz_grupo">Tala</string>
     <string name="bu_falar">Säg vad du letar efter</string>

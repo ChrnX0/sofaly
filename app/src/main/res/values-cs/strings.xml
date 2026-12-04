@@ -798,6 +798,7 @@
     <string name="pv_sem_lugar_titulo">Ve kterém městě je televize?</string>
     <string name="pv_sem_lugar">Aby mohla ukázat předpověď, potřebuje televize znát své město. Používá se jen pro počasí.</string>
     <string name="pv_escolher_cidade">Vybrat město</string>
+    <string name="pv_cidade_dica">Název města</string>
     <string name="pv_cidade_nao_achei">Toto město se nepodařilo najít. Zkuste větší město poblíž.</string>
     <string name="bu_voz_grupo">Mluvit</string>
     <string name="bu_falar">Řekněte, co hledáte</string>

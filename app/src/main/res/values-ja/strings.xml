@@ -753,6 +753,7 @@
     <string name="pv_sem_lugar_titulo">テレビはどの都市にありますか？</string>
     <string name="pv_sem_lugar">天気予報を表示するには、テレビの都市が必要です。天気にのみ使われます。</string>
     <string name="pv_escolher_cidade">都市を選ぶ</string>
+    <string name="pv_cidade_dica">都市名</string>
     <string name="pv_cidade_nao_achei">その都市が見つかりません。近くの大きな都市を試してください。</string>
     <string name="bu_voz_grupo">話す</string>
     <string name="bu_falar">探しているものを話してください</string>

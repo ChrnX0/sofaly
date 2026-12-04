@@ -795,6 +795,7 @@
     <string name="pv_sem_lugar_titulo">Missä kaupungissa televisio on?</string>
     <string name="pv_sem_lugar">Jotta ennuste voidaan näyttää, television täytyy tietää kaupunkinsa. Sitä käytetään vain säähän.</string>
     <string name="pv_escolher_cidade">Valitse kaupunki</string>
+    <string name="pv_cidade_dica">Kaupungin nimi</string>
     <string name="pv_cidade_nao_achei">Kaupunkia ei löytynyt. Kokeile isompaa kaupunkia läheltä.</string>
     <string name="bu_voz_grupo">Puhu</string>
     <string name="bu_falar">Sano, mitä etsit</string>

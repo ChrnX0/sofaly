@@ -759,6 +759,7 @@
     <string name="pv_sem_lugar_titulo">Em que cidade está a TV?</string>
     <string name="pv_sem_lugar">Para mostrar a previsão, a TV precisa de saber a cidade. Só é usada para o tempo.</string>
     <string name="pv_escolher_cidade">Escolher a cidade</string>
+    <string name="pv_cidade_dica">Nome da cidade</string>
     <string name="pv_cidade_nao_achei">Não encontrei essa cidade. Experimente uma cidade maior perto daí.</string>
     <string name="bu_voz_grupo">Falar</string>
     <string name="bu_falar">Diga o que procura</string>

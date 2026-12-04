@@ -798,6 +798,7 @@
     <string name="pv_sem_lugar_titulo">În ce oraș este televizorul?</string>
     <string name="pv_sem_lugar">Pentru a afișa prognoza, televizorul trebuie să-și știe orașul. Este folosit doar pentru vreme.</string>
     <string name="pv_escolher_cidade">Alege orașul</string>
+    <string name="pv_cidade_dica">Numele orașului</string>
     <string name="pv_cidade_nao_achei">Orașul nu a fost găsit. Încearcă un oraș mai mare din apropiere.</string>
     <string name="bu_voz_grupo">Vorbiți</string>
     <string name="bu_falar">Spuneți ce căutați</string>
