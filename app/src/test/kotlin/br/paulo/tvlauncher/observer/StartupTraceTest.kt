@@ -19,4 +19,15 @@ class StartupTraceTest {
         assertTrue(StartupTrace.texto(listOf("app_onCreate" to 10L), completa = false).startsWith("abertura ainda sem"))
         assertTrue(StartupTrace.texto(emptyList(), completa = false).startsWith("sem etapas"))
     }
+
+    /** A vigia da fila (abertura a frio, 04/12/2026): a linha do Looper vira "Handler callback código". */
+    @Test fun resumoDaMensagemDaFila() {
+        assertEquals("ActivityThread\$H transacao_tela",
+            StartupTrace.resumoMensagem(">>>>> Dispatching to Handler (android.app.ActivityThread\$H) {8a3c2b1} null: 159"))
+        assertEquals("ActivityThread\$H create_service",
+            StartupTrace.resumoMensagem(">>>>> Dispatching to Handler (android.app.ActivityThread\$H) {8a3c2b1} null: 114"))
+        assertEquals("Handler Home\$\$ExternalSyntheticLambda3 0",
+            StartupTrace.resumoMensagem(">>>>> Dispatching to Handler (android.os.Handler) {1f} br.paulo.tvlauncher.Home\$\$ExternalSyntheticLambda3@77aa: 0"))
+        assertEquals("?", StartupTrace.resumoMensagem("lixo"))
+    }
 }
