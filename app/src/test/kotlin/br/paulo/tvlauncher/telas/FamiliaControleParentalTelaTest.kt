@@ -134,6 +134,89 @@ class FamiliaControleParentalTelaTest {
         a.finish()
     }
 
+    /** Sobe da palavra até quem recebe o toque (o item da lista de escolha). */
+    private fun clicavel(v: View, texto: String): View? {
+        val t = linha2(v, texto) ?: return null
+        var p: View? = t
+        while (p != null && !p.hasOnClickListeners()) p = p.parent as? View
+        return p ?: t
+    }
+
+    private fun campo(v: View): android.widget.EditText? {
+        if (v is android.widget.EditText) return v
+        if (v is ViewGroup) for (i in 0 until v.childCount) campo(v.getChildAt(i))?.let { return it }
+        return null
+    }
+
+    /** Digita [pin] na caixa de PIN que está aberta e aperta OK. */
+    private fun digitar(pin: String) {
+        val caixa = ShadowDialog.getLatestDialog()
+        assertNotNull("a caixa do PIN abre", caixa)
+        val raiz = caixa.window!!.decorView
+        campo(raiz)!!.setText(pin)
+        linha2(raiz, "OK")!!.performClick()
+        ShadowLooper.idleMainLooper(500, TimeUnit.MILLISECONDS)
+    }
+
+    private fun esperar(ate: () -> Boolean): Boolean {
+        val fim = System.currentTimeMillis() + 15_000
+        while (System.currentTimeMillis() < fim) {
+            ShadowLooper.idleMainLooper(100, TimeUnit.MILLISECONDS)
+            if (ate()) return true
+            Thread.sleep(50)
+        }
+        return ate()
+    }
+
+    @Test fun idadeMaximaEscolheDaLista() {
+        PainelArmazem.definirPin(app, "123456")
+        val a = abrir(); pinJaDigitado(a)
+        assertEquals(br.paulo.tvlauncher.family.Classificacao.DESLIGADA, PlayerArmazem.parental(app).idadeMax)
+        tocar(a, R.string.idade_titulo)
+        val lista = ShadowDialog.getLatestDialog()
+        assertNotNull("a lista de idades abre", lista)
+        for (i in listOf(app.getString(R.string.idade_so_categorias), app.getString(R.string.idade_livre), app.getString(R.string.idade_anos, 12)))
+            assertNotNull("falta a opção \"$i\"", linha2(lista.window!!.decorView, i))
+        clicavel(lista.window!!.decorView, app.getString(R.string.idade_anos, 12))!!.performClick()
+        ShadowLooper.idleMainLooper(1000, TimeUnit.MILLISECONDS)
+        assertEquals(12, PlayerArmazem.parental(app).idadeMax)
+        a.finish()
+    }
+
+    @Test fun pinDasCriancasGravaQuandoOsDoisConferem() {
+        PainelArmazem.definirPin(app, "123456")
+        val a = abrir(); pinJaDigitado(a)
+        assertFalse(PainelArmazem.temPinFamilia(app))
+        tocar(a, R.string.fam_pin)
+        digitar("654321")
+        digitar("654321")
+        assertTrue("PIN das crianças gravado", esperar { PainelArmazem.temPinFamilia(app) })
+        a.finish()
+    }
+
+    @Test fun pinDasCriancasNaoGravaSeOsDoisDiferem() {
+        PainelArmazem.definirPin(app, "123456")
+        val a = abrir(); pinJaDigitado(a)
+        tocar(a, R.string.fam_pin)
+        digitar("654321")
+        digitar("654322")
+        ShadowLooper.idleMainLooper(1000, TimeUnit.MILLISECONDS)
+        assertFalse(PainelArmazem.temPinFamilia(app))
+        a.finish()
+    }
+
+    @Test fun pinDasCriancasIgualAoDoPainelNaoVale() {
+        PainelArmazem.definirPin(app, "123456")
+        val a = abrir(); pinJaDigitado(a)
+        tocar(a, R.string.fam_pin)
+        digitar("123456")
+        digitar("123456")
+        Thread.sleep(2000)
+        ShadowLooper.idleMainLooper(1000, TimeUnit.MILLISECONDS)
+        assertFalse("igual ao PIN do painel é recusado", PainelArmazem.temPinFamilia(app))
+        a.finish()
+    }
+
     private fun linha2(v: View, texto: String): View? {
         if (v is TextView && v.text.toString() == texto) return v
         if (v is ViewGroup) for (i in 0 until v.childCount) linha2(v.getChildAt(i), texto)?.let { return it }
