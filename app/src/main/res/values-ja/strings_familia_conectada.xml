@@ -11,4 +11,10 @@
     <string name="famc_desligar">オフにする</string>
     <string name="famc_alguem">家族</string>
     <string name="famc_de">%1$sから</string>
+    <string name="famc_validade">リンクの有効期間</string>
+    <string name="famc_validade_det">この期間が過ぎるとリンクは使えなくなり、新しいリンクが作られます</string>
+    <string name="famc_validade_sempre">無期限</string>
+    <string name="famc_validade_7">7日間</string>
+    <string name="famc_validade_30">30日間</string>
+    <string name="famc_silencio">23時から7時までは、メッセージは音を鳴らさず、画面も点灯せずに届きます。</string>
 </resources>

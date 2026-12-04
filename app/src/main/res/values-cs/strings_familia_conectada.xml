@@ -11,4 +11,10 @@
     <string name="famc_desligar">Vypnout</string>
     <string name="famc_alguem">Rodina</string>
     <string name="famc_de">Od: %1$s</string>
+    <string name="famc_validade">Platnost odkazu</string>
+    <string name="famc_validade_det">Po této době odkaz přestane fungovat a vytvoří se nový</string>
+    <string name="famc_validade_sempre">Bez omezení</string>
+    <string name="famc_validade_7">7 dní</string>
+    <string name="famc_validade_30">30 dní</string>
+    <string name="famc_silencio">Od 23:00 do 7:00 zprávy přicházejí bez zvuku a nerozsvítí obrazovku.</string>
 </resources>

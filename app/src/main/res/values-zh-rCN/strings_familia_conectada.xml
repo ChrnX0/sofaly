@@ -11,4 +11,10 @@
     <string name="famc_desligar">关闭</string>
     <string name="famc_alguem">家人</string>
     <string name="famc_de">来自 %1$s</string>
+    <string name="famc_validade">链接有效期</string>
+    <string name="famc_validade_det">超过这个时间后链接将失效，并会生成新的链接</string>
+    <string name="famc_validade_sempre">不限</string>
+    <string name="famc_validade_7">7 天</string>
+    <string name="famc_validade_30">30 天</string>
+    <string name="famc_silencio">晚上 11 点到早上 7 点，消息会静音送达，也不会点亮屏幕。</string>
 </resources>

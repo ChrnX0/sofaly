@@ -11,4 +11,10 @@
     <string name="famc_desligar">Kikapcsolás</string>
     <string name="famc_alguem">Család</string>
     <string name="famc_de">Tőle: %1$s</string>
+    <string name="famc_validade">A link érvényessége</string>
+    <string name="famc_validade_det">Ennyi idő után a link nem működik tovább, és újat készít a rendszer</string>
+    <string name="famc_validade_sempre">Korlátlan</string>
+    <string name="famc_validade_7">7 nap</string>
+    <string name="famc_validade_30">30 nap</string>
+    <string name="famc_silencio">23 és 7 óra között az üzenetek hang nélkül érkeznek, és nem kapcsolják be a képernyőt.</string>
 </resources>

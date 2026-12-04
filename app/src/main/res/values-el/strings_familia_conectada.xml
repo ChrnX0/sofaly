@@ -11,4 +11,10 @@
     <string name="famc_desligar">Απενεργοποίηση</string>
     <string name="famc_alguem">Οικογένεια</string>
     <string name="famc_de">Από %1$s</string>
+    <string name="famc_validade">Ισχύς του συνδέσμου</string>
+    <string name="famc_validade_det">Μετά από αυτό το διάστημα ο σύνδεσμος σταματά να λειτουργεί και δημιουργείται νέος</string>
+    <string name="famc_validade_sempre">Χωρίς όριο</string>
+    <string name="famc_validade_7">7 ημέρες</string>
+    <string name="famc_validade_30">30 ημέρες</string>
+    <string name="famc_silencio">Από τις 23:00 έως τις 7:00 τα μηνύματα φτάνουν χωρίς ήχο και δεν ανάβουν την οθόνη.</string>
 </resources>

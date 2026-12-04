@@ -11,4 +11,10 @@
     <string name="famc_desligar">Slå av</string>
     <string name="famc_alguem">Familie</string>
     <string name="famc_de">Fra %1$s</string>
+    <string name="famc_validade">Lenkens gyldighet</string>
+    <string name="famc_validade_det">Etter denne tiden slutter lenken å virke, og en ny lages</string>
+    <string name="famc_validade_sempre">Ingen grense</string>
+    <string name="famc_validade_7">7 dager</string>
+    <string name="famc_validade_30">30 dager</string>
+    <string name="famc_silencio">Fra kl. 23 til 7 kommer meldinger uten lyd og slår ikke på skjermen.</string>
 </resources>
