@@ -22,8 +22,8 @@ import java.util.concurrent.TimeUnit
  * enquanto a busca em fundo não acaba (o runOnUiThread dela segura a tela por alguns segundos): por isso a espera.
  *
  * A HOME (MainActivity) fica de fora: no Robolectric ela segue viva depois de fechar e a busca não acha quem segura pelas
- * raízes visíveis (nenhuma thread nossa viva, receivers e ouvintes soltos no onPause/onDestroy). Na TV quem diz é o
- * `EXTRAS --es o vazamentos` (LeakWatch). Só roda com -Ptelas.
+ * raízes Java, nem com as entranhas do JDK abertas (threads, ThreadLocal, filas; 04/12/2026): quem segura é nativo (JNI)
+ * ou do próprio Robolectric. Na TV quem diz é o `EXTRAS --es o vazamentos` (LeakWatch). Só roda com -Ptelas.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -105,6 +105,7 @@ class TelaFechadaSoltaTest {
             val filhos = ArrayList<Pair<String, Any>>()
             val k = o.javaClass
             if (k.isArray) { if (!k.componentType.isPrimitive) (o as Array<*>).forEachIndexed { i, x -> if (x != null) filhos += "[$i]" to x } }
+            else if (o.javaClass.name == "java.lang.ref.Finalizer") Unit
             else if (o is java.util.WeakHashMap<*, *>) runCatching { o.values.toList() }.getOrDefault(emptyList()).forEachIndexed { i, v -> if (v != null) filhos += "{valor fraco $i}" to v }
             else if (o.javaClass.name == "java.util.Collections\$SetFromMap") Unit   // em geral sobre WeakHashMap (fraco)
             else if (o is Map<*, *>) runCatching { o.entries.map { it.key to it.value } }.getOrDefault(emptyList()).forEachIndexed { i, (k, v) ->
@@ -116,6 +117,7 @@ class TelaFechadaSoltaTest {
                 while (c != null) {
                     for (fl in c.declaredFields) {
                         if (java.lang.reflect.Modifier.isStatic(fl.modifiers) || fl.type.isPrimitive) continue
+                        if (c == java.lang.ref.Reference::class.java && (fl.name == "referent" || fl.name == "discovered" || fl.name == "next")) continue
                         val v = runCatching { fl.isAccessible = true; fl.get(o) }.getOrNull() ?: continue
                         filhos += "${c.simpleName}.${fl.name}" to v
                     }
