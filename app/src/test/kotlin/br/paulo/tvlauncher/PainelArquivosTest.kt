@@ -51,12 +51,20 @@ class PainelArquivosTest {
         assertEquals(400, codigo { PainelArquivos.paraBaixar("Download/atalho/segredo.txt") })
     }
 
-    @Test fun apagarLinkNaoApagaODestino() {
+    @Test fun apagarLinkParaForaEhRecusadoEODestinoFicaIntacto() {
         File(fora, "segredo.txt").writeText("x")
         Files.createSymbolicLink(File(raiz, "Download/atalho").toPath(), fora.toPath())
-        PainelArquivos.apagar("Download/atalho", avisar, raiz)
+        assertEquals(400, codigo { PainelArquivos.apagar("Download/atalho", avisar, raiz) })
         assertTrue("o destino do link tem de continuar", File(fora, "segredo.txt").exists())
-        assertFalse(File(raiz, "Download/atalho").exists())
+    }
+
+    @Test fun apagarPastaComLinkParaForaNaoEntraNoLink() {
+        File(fora, "segredo.txt").writeText("x")
+        File(raiz, "Download/p").mkdir()
+        Files.createSymbolicLink(File(raiz, "Download/p/atalho").toPath(), fora.toPath())
+        PainelArquivos.apagar("Download/p", avisar, raiz)
+        assertFalse(File(raiz, "Download/p").exists())
+        assertTrue("apagar a pasta não pode entrar no link", File(fora, "segredo.txt").exists())
     }
 
     @Test fun apagarRecusaRaizEPastaPadraoMasApagaOQueTemDentro() {
