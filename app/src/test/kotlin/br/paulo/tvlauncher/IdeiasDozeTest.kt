@@ -246,10 +246,10 @@ class IdeiasDozeTest {
         assertEquals(domingo, Retrospectiva.ultimoDomingo(em(7, 9), Calendar.getInstance(tz)))
         assertEquals(domingo, Retrospectiva.ultimoDomingo(domingo, Calendar.getInstance(tz)))
         assertEquals(domingo - 7 * 24 * h, Retrospectiva.ultimoDomingo(domingo - 1, Calendar.getInstance(tz)))
-        // Montada no domingo: vale até segunda ao meio-dia.
+        // Montada no domingo: vale as 40 h de sempre (até terça ao meio-dia).
         assertTrue(Retrospectiva.cartaoVale(em(6, 21), domingo, Calendar.getInstance(tz)))
-        assertTrue(Retrospectiva.cartaoVale(em(7, 11), domingo, Calendar.getInstance(tz)))
-        assertFalse(Retrospectiva.cartaoVale(em(7, 13), domingo, Calendar.getInstance(tz)))
+        assertTrue(Retrospectiva.cartaoVale(em(8, 11), domingo, Calendar.getInstance(tz)))
+        assertFalse(Retrospectiva.cartaoVale(em(8, 13), domingo, Calendar.getInstance(tz)))
         // Refeita pelo painel/MCP na quinta (Sala, 03/12/2026): não aparece na quinta nem na sexta.
         val quinta = em(3, 23)
         assertFalse(Retrospectiva.cartaoVale(quinta + h, quinta, Calendar.getInstance(tz)))

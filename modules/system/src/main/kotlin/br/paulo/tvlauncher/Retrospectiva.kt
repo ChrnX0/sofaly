@@ -31,7 +31,7 @@ object Retrospectiva {
     private const val TAG = "TvLauncher.Retro"
     private const val PREFS = "retrospectiva"
     const val HORA = 20
-    /** Até quando o cartão fica no protetor depois de pronto: segunda ao meio-dia (~40 h depois de domingo 20h). */
+    /** Quanto o cartão fica no protetor depois do domingo 20h: 40 h (até terça ao meio-dia). */
     const val VALIDADE_CARTAO_MS = 40 * 3_600_000L
 
     data class App(val nome: String, val minutos: Long)
@@ -54,7 +54,7 @@ object Retrospectiva {
     }
 
     /**
-     * Regra pura: o cartão da semana vale de domingo às [HORA]h até segunda ao meio-dia, e só com o resumo montado nesse
+     * Regra pura: o cartão da semana vale [VALIDADE_CARTAO_MS] a partir do domingo às [HORA]h, e só com o resumo montado nesse
      * domingo ([ate] a partir dele; 1 h de folga para o alarme). Antes valia 40 h depois de QUALQUER [montar]: o painel
      * ("montar agora") ou o MCP refaziam a semana numa quinta e o descanso mostrava "Sua semana na TV" até sábado, tapando
      * "Sua TV no ano" (Design 2, 04/12/2026: a Sala mostrava a semana na quinta à noite).
