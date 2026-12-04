@@ -96,7 +96,10 @@ class QuemEstaVendoTest {
         assertTrue("título: $t", app.getString(br.paulo.tvlauncher.resources.R.string.cruz_quem_titulo) in t)
         assertTrue("os dois perfis: $t", t.any { it.startsWith("Ana") } && t.any { it.startsWith("Bia") })
         assertTrue(clicar(d.window!!.decorView, "Bia"))
-        ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
+        // A troca grava no fundo (Fundo.rodar "perfil-trocar"): espera em tempo real, não só a fila da tela. Com 1 s de
+        // fila o CI às vezes olhava antes da gravação (#1384, 04/12/2026: "p-ana" no lugar de "p-bia").
+        val ate = System.currentTimeMillis() + 15_000
+        while (Perfil.ativa(app) != bia && System.currentTimeMillis() < ate) { Thread.sleep(50); ShadowLooper.idleMainLooper(100, TimeUnit.MILLISECONDS) }
         assertEquals("escolher troca o perfil", bia, Perfil.ativa(app))
     }
 
