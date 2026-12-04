@@ -50,6 +50,10 @@ class IdleRecapPhotosTest {
                 }.orEmpty()
             }
 
+    /** Segunda 7/12/2026 às 9h: dentro da janela do cartão da semana (domingo 20h até segunda ao meio-dia). */
+    private fun segundaDeManha(): Long =
+        java.util.Calendar.getInstance().apply { set(2026, java.util.Calendar.DECEMBER, 7, 9, 0, 0); set(java.util.Calendar.MILLISECOND, 0) }.timeInMillis
+
     private fun semanaPronta(ctx: Context, agora: Long) {
         Extras.definir(ctx, Extras.Chave.RETROSPECTIVA, true)
         val r = Retrospectiva.Resumo(agora - 7 * 86_400_000L, agora - 3_600_000L, 600,
@@ -62,7 +66,7 @@ class IdleRecapPhotosTest {
 
     @Test fun retrospectivaDaSemanaEntraNaFilaDaIlhaDoDescanso() {
         val ctx = Robolectric.buildActivity(Activity::class.java).setup().get()
-        val agora = System.currentTimeMillis()
+        val agora = segundaDeManha()
         semanaPronta(ctx, agora)
         val fila = BarraIlha.fila(SleepingIsland.ler(ctx, agora, comMidia = false).estado)
         val titulo = ctx.getString(br.paulo.tvlauncher.resources.R.string.rt_titulo)
@@ -87,9 +91,9 @@ class IdleRecapPhotosTest {
         assertNull(BarraIlha.linhaResumo(Triple(" ", "", "")))
     }
 
-    /** Uma TV em 3 de dezembro de 2026, ao meio-dia, com "Sua TV no ano" já montado hoje (cache das prefs). */
+    /** Uma TV na segunda 7 de dezembro de 2026, às 9h (a semana ainda vale), com "Sua TV no ano" já montado hoje (cache das prefs). */
     private fun dezembroComAno(ctx: Context): Long {
-        val agora = java.util.Calendar.getInstance().apply { set(2026, java.util.Calendar.DECEMBER, 3, 12, 0, 0) }.timeInMillis
+        val agora = segundaDeManha()
         Extras.definir(ctx, Extras.Chave.RETROSPECTIVA, false)
         Extras.definir(ctx, Extras.Chave.RETROSPECTIVA_ANO, true)
         val ano = org.json.JSONObject().put("em", agora).put("ano", 2026).put("min", 54_000L)
@@ -232,7 +236,7 @@ class IdleRecapPhotosTest {
 
     @Test fun energiaComWattsEntraNoCartaoDaSemana() {
         val ctx = Robolectric.buildActivity(Activity::class.java).setup().get()
-        val agora = System.currentTimeMillis()
+        val agora = segundaDeManha()
         semanaPronta(ctx, agora)
         assertFalse(Retrospectiva.cartao(ctx, agora)!!.third.contains("kWh"))
         Extras.definirNumero(ctx, Extras.KEY_ENERGY_WATTS, 120)
