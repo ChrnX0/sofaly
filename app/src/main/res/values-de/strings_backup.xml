@@ -9,9 +9,9 @@
     <string name="bkn_senha">Backup-Passwort</string>
     <string name="bkn_senha_ok">festgelegt</string>
     <string name="bkn_senha_falta">nicht festgelegt</string>
-    <string name="bkn_senha_nova">Backup-Passwort (8 oder mehr Zeichen)</string>
+    <string name="bkn_senha_nova">Backup-Passwort (12 oder mehr Zeichen)</string>
     <string name="bkn_senha_repetir">Passwort erneut eingeben</string>
-    <string name="bkn_senha_curta">Das Passwort braucht 8 bis 128 Zeichen.</string>
+    <string name="bkn_senha_curta">Das Passwort braucht 12 bis 128 Zeichen.</string>
     <string name="bkn_senha_diferente">Die beiden Passwörter stimmen nicht überein.</string>
     <string name="bkn_senha_gravada">Passwort gespeichert. Bewahre es sicher auf.</string>
     <string name="bkn_senha_erro">Das Passwort konnte nicht gespeichert werden.</string>

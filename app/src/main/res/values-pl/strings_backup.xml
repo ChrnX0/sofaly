@@ -9,9 +9,9 @@
     <string name="bkn_senha">Hasło kopii</string>
     <string name="bkn_senha_ok">ustawione</string>
     <string name="bkn_senha_falta">nieustawione</string>
-    <string name="bkn_senha_nova">Hasło kopii (8 lub więcej znaków)</string>
+    <string name="bkn_senha_nova">Hasło kopii (12 lub więcej znaków)</string>
     <string name="bkn_senha_repetir">Wpisz hasło ponownie</string>
-    <string name="bkn_senha_curta">Hasło musi mieć od 8 do 128 znaków.</string>
+    <string name="bkn_senha_curta">Hasło musi mieć od 12 do 128 znaków.</string>
     <string name="bkn_senha_diferente">Hasła się nie zgadzają.</string>
     <string name="bkn_senha_gravada">Hasło zapisane. Przechowuj je w bezpiecznym miejscu.</string>
     <string name="bkn_senha_erro">Nie udało się zapisać hasła.</string>

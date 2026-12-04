@@ -9,9 +9,9 @@
     <string name="bkn_senha">백업 비밀번호</string>
     <string name="bkn_senha_ok">설정됨</string>
     <string name="bkn_senha_falta">설정 안 됨</string>
-    <string name="bkn_senha_nova">백업 비밀번호(8자 이상)</string>
+    <string name="bkn_senha_nova">백업 비밀번호(12자 이상)</string>
     <string name="bkn_senha_repetir">비밀번호를 다시 입력하세요</string>
-    <string name="bkn_senha_curta">비밀번호는 8~128자여야 합니다.</string>
+    <string name="bkn_senha_curta">비밀번호는 12~128자여야 합니다.</string>
     <string name="bkn_senha_diferente">두 비밀번호가 일치하지 않습니다.</string>
     <string name="bkn_senha_gravada">비밀번호가 저장되었습니다. 안전한 곳에 보관하세요.</string>
     <string name="bkn_senha_erro">비밀번호를 저장할 수 없습니다.</string>

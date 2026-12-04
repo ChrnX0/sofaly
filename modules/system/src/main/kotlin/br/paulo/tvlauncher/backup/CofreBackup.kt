@@ -31,8 +31,17 @@ object CofreBackup {
 
     class SenhaErrada : Exception("senha errada ou arquivo alterado")
 
-    /** Senha aceita: 8 a 128 caracteres. Curta demais cairia em força bruta mesmo com o PBKDF2. */
+    /**
+     * Senha que ABRE ou já está guardada: 8 a 128 caracteres. Continua em 8 para que as cópias e a senha do backup noturno
+     * feitas antes de 04/12/2026 sigam valendo (restaurar, rodar a cópia da noite).
+     */
     fun senhaValida(s: String): Boolean = s.length in 8..128
+
+    /**
+     * Senha que a pessoa ESCOLHE agora (04/12/2026): 12 a 128 caracteres. Curta demais cairia em força bruta mesmo com o
+     * PBKDF2 (o arquivo sai da TV: pendrive, nuvem, e-mail). Vale só para definir uma senha nova, nunca para abrir uma antiga.
+     */
+    fun senhaNovaValida(s: String): Boolean = s.length in 12..128
 
     /**
      * Tranca [claro] com a [senha]. Com [recuperacao] (a chave PÚBLICA da chave de recuperação, elevação 19.6) sai a

@@ -8,9 +8,9 @@
     <string name="bkn_senha">Mentés jelszava</string>
     <string name="bkn_senha_ok">beállítva</string>
     <string name="bkn_senha_falta">nincs beállítva</string>
-    <string name="bkn_senha_nova">Mentés jelszava (legalább 8 karakter)</string>
+    <string name="bkn_senha_nova">Mentés jelszava (legalább 12 karakter)</string>
     <string name="bkn_senha_repetir">Írja be újra a jelszót</string>
-    <string name="bkn_senha_curta">A jelszó 8–128 karakter hosszú legyen.</string>
+    <string name="bkn_senha_curta">A jelszó 12–128 karakter hosszú legyen.</string>
     <string name="bkn_senha_diferente">A két jelszó nem egyezik.</string>
     <string name="bkn_senha_gravada">Jelszó mentve. Tartsa biztonságos helyen.</string>
     <string name="bkn_senha_erro">Nem sikerült menteni a jelszót.</string>

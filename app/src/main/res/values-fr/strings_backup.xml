@@ -9,9 +9,9 @@
     <string name="bkn_senha">Mot de passe de sauvegarde</string>
     <string name="bkn_senha_ok">défini</string>
     <string name="bkn_senha_falta">non défini</string>
-    <string name="bkn_senha_nova">Mot de passe de sauvegarde (8 caractères ou plus)</string>
+    <string name="bkn_senha_nova">Mot de passe de sauvegarde (12 caractères ou plus)</string>
     <string name="bkn_senha_repetir">Saisissez à nouveau le mot de passe</string>
-    <string name="bkn_senha_curta">Le mot de passe doit avoir de 8 à 128 caractères.</string>
+    <string name="bkn_senha_curta">Le mot de passe doit avoir de 12 à 128 caractères.</string>
     <string name="bkn_senha_diferente">Les deux mots de passe ne correspondent pas.</string>
     <string name="bkn_senha_gravada">Mot de passe enregistré. Gardez-le en lieu sûr.</string>
     <string name="bkn_senha_erro">Impossible d’enregistrer le mot de passe.</string>

@@ -35,5 +35,11 @@ class CofreBackupTest {
     @Test fun cadaBackupTemSalNovo() {
         assertNotEquals(CofreBackup.trancar(texto, "senha-boa-123"), CofreBackup.trancar(texto, "senha-boa-123"))
         assertFalse(CofreBackup.senhaValida("curta"))
+        // 04/12/2026: senha NOVA pede 12; a de antes (8 a 11) ainda abre e ainda tranca (cópia da noite já configurada).
+        assertFalse(CofreBackup.senhaNovaValida("onzechars11"))
+        assertTrue(CofreBackup.senhaNovaValida("doze-chars-1"))
+        assertFalse(CofreBackup.senhaNovaValida("x".repeat(129)))
+        assertTrue(CofreBackup.senhaNovaValida("x".repeat(128)))
+        assertTrue(CofreBackup.senhaValida("oitochar"))
     }
 }

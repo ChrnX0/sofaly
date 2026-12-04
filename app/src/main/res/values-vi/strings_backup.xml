@@ -8,9 +8,9 @@
     <string name="bkn_senha">Mật khẩu sao lưu</string>
     <string name="bkn_senha_ok">đã đặt</string>
     <string name="bkn_senha_falta">chưa đặt</string>
-    <string name="bkn_senha_nova">Mật khẩu sao lưu (8 ký tự trở lên)</string>
+    <string name="bkn_senha_nova">Mật khẩu sao lưu (12 ký tự trở lên)</string>
     <string name="bkn_senha_repetir">Nhập lại mật khẩu</string>
-    <string name="bkn_senha_curta">Mật khẩu cần từ 8 đến 128 ký tự.</string>
+    <string name="bkn_senha_curta">Mật khẩu cần từ 12 đến 128 ký tự.</string>
     <string name="bkn_senha_diferente">Hai mật khẩu không khớp.</string>
     <string name="bkn_senha_gravada">Đã lưu mật khẩu. Hãy giữ ở nơi an toàn.</string>
     <string name="bkn_senha_erro">Không lưu được mật khẩu.</string>
