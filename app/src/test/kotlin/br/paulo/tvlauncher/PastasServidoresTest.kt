@@ -69,7 +69,7 @@ class PastasServidoresTest {
     /** 20/11/2026: a gravação da TV ao vivo em FTP, FTPS e SFTP (cria a pasta, grava, lê de volta, apaga). */
     private fun gravarELer(c: ContaMidia, base: String) {
         val bytes = java.util.Random(11).let { r -> ByteArray(1_500_000).also { r.nextBytes(it) } }
-        val pasta = MidiaContas.juntar(base, "OneTV-gravacoes/sub")
+        val pasta = MidiaContas.juntar(base, "Sofaly-gravacoes/sub")
         val cam = MidiaContas.juntar(pasta, "2026-11-20 Canal.ts")
         Pastas.abrir(c).use { p ->
             val g = p as PastaGravavel

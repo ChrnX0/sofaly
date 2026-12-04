@@ -9,9 +9,9 @@
     <string name="bkn_senha">Palavra-passe do backup</string>
     <string name="bkn_senha_ok">definida</string>
     <string name="bkn_senha_falta">não definida</string>
-    <string name="bkn_senha_nova">Palavra-passe do backup (8 ou mais caracteres)</string>
+    <string name="bkn_senha_nova">Palavra-passe do backup (12 ou mais caracteres)</string>
     <string name="bkn_senha_repetir">Introduza a palavra-passe de novo</string>
-    <string name="bkn_senha_curta">A palavra-passe precisa ter de 8 a 128 caracteres.</string>
+    <string name="bkn_senha_curta">A palavra-passe precisa ter de 12 a 128 caracteres.</string>
     <string name="bkn_senha_diferente">As duas palavras-passe não bateram.</string>
     <string name="bkn_senha_gravada">Palavra-passe gravada. Anote em lugar seguro.</string>
     <string name="bkn_senha_erro">Não consegui gravar a palavra-passe.</string>

@@ -105,6 +105,10 @@ android {
         }
     }
 
+    // Perfil de abertura (04/12/2026): o R8 põe as classes de src/main/baselineProfiles/startup-prof.txt no começo do dex
+    // (gerado pelo StartupProfileTest). Abertura a frio lê menos páginas do disco; o código em si não muda.
+    experimentalProperties["android.experimental.r8.dex-startup-optimization"] = true
+
     buildTypes {
         release {
             // Release encolhe o APK e remove código não usado. Assina com a chave debug só para instalar via adb.
@@ -276,6 +280,17 @@ tasks.withType<Test>().configureEach {
     systemProperty("telas.comdados", project.hasProperty("comDados").toString())   // telas que só abrem com dados (TelasComDadosTest)
     systemProperty("telas.loja", project.hasProperty("lojaPlay").toString())   // capturas da Play Store com hora real (PlayStoreShotsTest, 03/12/2026)
     systemProperty("telas.recriar", project.hasProperty("recriar").toString())   // com -PcomDados: refaz cada tela do estado guardado e solta memória (caça 02/12/2026)
+    // Perfil de abertura (04/12/2026, StartupProfileTest): com -Ptelas -PstartupProfile o teste lista as classes que a HOME
+    // carregou (log de carga da JVM, -Xlog) e regrava app/src/main/baselineProfiles/.
+    systemProperty("perfil.inicio", project.hasProperty("startupProfile").toString())
+    systemProperty("perfil.inicio.pasta", file("src/main/baselineProfiles").absolutePath)
+    val logCarga = layout.buildDirectory.file("startup-profile/classes.log").get().asFile
+    systemProperty("perfil.inicio.log", logCarga.absolutePath)
+    systemProperty("perfil.inicio.mapping", layout.buildDirectory.file("outputs/mapping/release/mapping.txt").get().asFile.absolutePath)
+    if (project.hasProperty("startupProfile")) {
+        logCarga.parentFile.mkdirs()
+        jvmArgs("-Xlog:class+load=info:file=${logCarga.absolutePath}")
+    }
 }
 
 // Túnel para a internet (opção E, 05/11/2026): o programa Go em tunel/ (Tailscale embutido, tsnet) compilado para ARM

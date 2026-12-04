@@ -253,6 +253,16 @@ class GravacaoTest {
         assertEquals(l, GravacaoRegras.ordenarOpcoes(l, "sumiu") { it })   // pendrive tirado: ordem de sempre
     }
 
+    @Test fun gravacoesDasDuasPastasAparecemJuntas() {
+        assertEquals("Sofaly-gravacoes", GravacaoRegras.PASTA)
+        assertEquals("OneTV-gravacoes", GravacaoRegras.PASTA_LEGADA)
+        val novas = listOf("b.ts", "c.ts")
+        val antigas = listOf("a.ts", "b.ts")   // b.ts nas duas: vale a da pasta nova
+        assertEquals(listOf("b.ts", "c.ts", "a.ts"), GravacaoRegras.mesclarPastas(novas, antigas) { it })
+        assertEquals(antigas, GravacaoRegras.mesclarPastas(emptyList(), antigas) { it })   // só a antiga: tudo aparece
+        assertEquals(novas, GravacaoRegras.mesclarPastas(novas, emptyList()) { it })
+    }
+
     @Test fun soPerguntaComEscolha() {
         assertFalse(GravacaoRegras.perguntarOnde(0)); assertFalse(GravacaoRegras.perguntarOnde(1)); assertTrue(GravacaoRegras.perguntarOnde(2))
     }

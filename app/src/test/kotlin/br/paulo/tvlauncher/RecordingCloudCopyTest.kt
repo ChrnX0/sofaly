@@ -25,11 +25,11 @@ class RecordingCloudCopyTest {
         assertEquals(1235L, CloudCopyRules.proximoDoDrive("bytes=0-1234"))
         assertEquals(0L, CloudCopyRules.proximoDoDrive(null))
         assertEquals("sha=qZk+NkcGgWq6PiVxeFDCbJzQ2J0=", CloudCopyRules.digestBox(java.security.MessageDigest.getInstance("SHA-1").digest("abc".toByteArray())))
-        assertEquals("https://g/me/drive/special/approot:/OneTV-gravacoes/2026-11-20%2021h00%20Globo.ts:/createUploadSession",
+        assertEquals("https://g/me/drive/special/approot:/Sofaly-gravacoes/2026-11-20%2021h00%20Globo.ts:/createUploadSession",
             CloudCopyRules.oneDriveSessao("https://g", "2026-11-20 21h00 Globo.ts"))
         val fim = JSONObject(CloudCopyRules.argDropboxFim("s1", 99, "a.ts"))
         assertEquals(99L, fim.getJSONObject("cursor").getLong("offset"))
-        assertEquals("/OneTV-gravacoes/a.ts", fim.getJSONObject("commit").getString("path"))
+        assertEquals("/Sofaly-gravacoes/a.ts", fim.getJSONObject("commit").getString("path"))
         assertEquals(10L, JSONObject(CloudCopyRules.argDropboxAnexar("s1", 10)).getJSONObject("cursor").getLong("offset"))
     }
 

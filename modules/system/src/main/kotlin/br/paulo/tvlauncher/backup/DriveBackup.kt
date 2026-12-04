@@ -40,7 +40,7 @@ object DriveBackup {
     fun guardarConta(ctx: Context, email: String, refresh: String): Boolean = try {
         val (dados, iv) = PlayerArmazem.cifrar(refresh)
         prefs(ctx).edit().putString("drive_email", email).putString("drive_token_dados", dados)
-            .putString("drive_token_iv", iv).remove("drive_pasta").remove("drive_pasta_gravacoes").commit()
+            .putString("drive_token_iv", iv).remove("drive_pasta").remove("drive_pasta_gravacoes").remove("drive_pasta_gravacoes_sofaly").commit()
     } catch (e: Exception) { Log.w(TAG, "não consegui cifrar o token: ${e.javaClass.simpleName}"); false }
 
     /** Só para a troca de pacote: e-mail e refresh token abertos (o Keystore do app antigo não abre no novo). */
@@ -64,7 +64,7 @@ object DriveBackup {
 
     private fun esquecer(ctx: Context) {
         val p = prefs(ctx)
-        p.edit().remove("drive_email").remove("drive_token_dados").remove("drive_token_iv").remove("drive_pasta").remove("drive_pasta_gravacoes").apply {
+        p.edit().remove("drive_email").remove("drive_token_dados").remove("drive_token_iv").remove("drive_pasta").remove("drive_pasta_gravacoes").remove("drive_pasta_gravacoes_sofaly").apply {
             // Sem conta, o destino Drive não tem como funcionar: volta a "só na TV" (a tela mostra).
             if (p.getString("destino", null) == BackupNoturnoRegras.DRIVE) putString("destino", BackupNoturnoRegras.SO_TV)
         }.commit()
@@ -131,7 +131,7 @@ object DriveBackup {
     private fun pastaId(ctx: Context, token: String): String = pasta(ctx, token, DriveRegras.PASTA, "drive_pasta", BackupNoturnoRegras.PASTA_LEGADA)
 
     /**
-     * A pasta [nome] na raiz do Drive (criada pelo launcher), guardada em [chave]. Também a "OneTV-gravacoes" das
+     * A pasta [nome] na raiz do Drive (criada pelo launcher), guardada em [chave]. Também a "Sofaly-gravacoes" das
      * gravações copiadas (RecordingCloudCopy, 20/11/2026). [legado] = o nome de antes da marca: se a pasta nova não existe e
      * a antiga sim, a antiga é adotada (as cópias já feitas continuam na lista e na rotação, sem duplicar a pasta).
      */

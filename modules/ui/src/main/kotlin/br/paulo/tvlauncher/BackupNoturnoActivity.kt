@@ -231,7 +231,7 @@ class BackupNoturnoActivity : Activity() {
     /** Senha digitada duas vezes (escondida). Esquecer a senha = backup que ninguém abre: a tela avisa para anotar. */
     private fun pedirSenha() {
         caixaSenha(getString(R.string.bkn_senha_nova)) { s1 ->
-            if (!CofreBackup.senhaValida(s1)) { mostrar(getString(R.string.bkn_senha_curta)); return@caixaSenha }
+            if (!CofreBackup.senhaNovaValida(s1)) { mostrar(getString(R.string.bkn_senha_curta)); return@caixaSenha }
             caixaSenha(getString(R.string.bkn_senha_repetir)) { s2 ->
                 if (s2 != s1) { mostrar(getString(R.string.bkn_senha_diferente)); return@caixaSenha }
                 Fundo.rodar {

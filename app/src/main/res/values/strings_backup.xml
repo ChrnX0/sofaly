@@ -8,9 +8,9 @@
     <string name="bkn_senha">Backup password</string>
     <string name="bkn_senha_ok">set</string>
     <string name="bkn_senha_falta">not set</string>
-    <string name="bkn_senha_nova">Backup password (8 or more characters)</string>
+    <string name="bkn_senha_nova">Backup password (12 or more characters)</string>
     <string name="bkn_senha_repetir">Type the password again</string>
-    <string name="bkn_senha_curta">The password needs 8 to 128 characters.</string>
+    <string name="bkn_senha_curta">The password needs 12 to 128 characters.</string>
     <string name="bkn_senha_diferente">The two passwords did not match.</string>
     <string name="bkn_senha_gravada">Password saved. Keep it somewhere safe.</string>
     <string name="bkn_senha_erro">Could not save the password.</string>

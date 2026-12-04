@@ -16,7 +16,10 @@ import java.util.TimeZone
  *  - Espaço: para quando não cabem mais 10 minutos no destino.
  */
 object GravacaoRegras {
-    const val PASTA = "OneTV-gravacoes"
+    /** Pasta onde se grava (marca Sofaly, 04/12/2026). */
+    const val PASTA = "Sofaly-gravacoes"
+    /** O nome de antes: as gravações já feitas continuam lá. Só se lê dela (lista, toca, copia, apaga); nunca se grava. */
+    const val PASTA_LEGADA = "OneTV-gravacoes"
     const val EXTENSAO = ".ts"
     const val PEDACO_MS = 60 * 60_000L
     const val PEDACO_MAX_BYTES = 3_800_000_000L          // abaixo dos 4 GiB do FAT32, com folga
@@ -152,6 +155,15 @@ object GravacaoRegras {
     fun <T> ordenarOpcoes(opcoes: List<T>, ultimo: String, id: (T) -> String): List<T> {
         val i = opcoes.indexOfFirst { id(it) == ultimo }
         return if (i <= 0) opcoes else listOf(opcoes[i]) + opcoes.filterIndexed { k, _ -> k != i }
+    }
+
+    /**
+     * As gravações das duas pastas numa lista só (04/12/2026): [novas] primeiro; da [antigas] entra só o nome que a nova
+     * não tem (o mesmo nome nas duas = vale o da pasta nova).
+     */
+    fun <T> mesclarPastas(novas: List<T>, antigas: List<T>, nome: (T) -> String): List<T> {
+        val vistos = novas.map(nome).toHashSet()
+        return novas + antigas.filter { vistos.add(nome(it)) }
     }
 
     /** Só pergunta quando há escolha de verdade. */

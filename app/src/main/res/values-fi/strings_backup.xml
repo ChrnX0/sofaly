@@ -8,9 +8,9 @@
     <string name="bkn_senha">Varmuuskopion salasana</string>
     <string name="bkn_senha_ok">asetettu</string>
     <string name="bkn_senha_falta">ei asetettu</string>
-    <string name="bkn_senha_nova">Varmuuskopion salasana (vähintään 8 merkkiä)</string>
+    <string name="bkn_senha_nova">Varmuuskopion salasana (vähintään 12 merkkiä)</string>
     <string name="bkn_senha_repetir">Kirjoita salasana uudelleen</string>
-    <string name="bkn_senha_curta">Salasanassa on oltava 8–128 merkkiä.</string>
+    <string name="bkn_senha_curta">Salasanassa on oltava 12–128 merkkiä.</string>
     <string name="bkn_senha_diferente">Salasanat eivät täsmänneet.</string>
     <string name="bkn_senha_gravada">Salasana tallennettu. Säilytä se turvallisessa paikassa.</string>
     <string name="bkn_senha_erro">Salasanan tallentaminen epäonnistui.</string>

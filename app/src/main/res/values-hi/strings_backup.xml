@@ -9,9 +9,9 @@
     <string name="bkn_senha">बैकअप पासवर्ड</string>
     <string name="bkn_senha_ok">सेट</string>
     <string name="bkn_senha_falta">सेट नहीं</string>
-    <string name="bkn_senha_nova">बैकअप पासवर्ड (8 या ज़्यादा अक्षर)</string>
+    <string name="bkn_senha_nova">बैकअप पासवर्ड (12 या ज़्यादा अक्षर)</string>
     <string name="bkn_senha_repetir">पासवर्ड फिर टाइप करें</string>
-    <string name="bkn_senha_curta">पासवर्ड में 8 से 128 अक्षर चाहिए।</string>
+    <string name="bkn_senha_curta">पासवर्ड में 12 से 128 अक्षर चाहिए।</string>
     <string name="bkn_senha_diferente">दोनों पासवर्ड मेल नहीं खाए।</string>
     <string name="bkn_senha_gravada">पासवर्ड सेव हुआ। इसे कहीं सुरक्षित रखें।</string>
     <string name="bkn_senha_erro">पासवर्ड सेव नहीं हो सका।</string>

@@ -8,9 +8,9 @@
     <string name="bkn_senha">Adgangskode til sikkerhedskopi</string>
     <string name="bkn_senha_ok">angivet</string>
     <string name="bkn_senha_falta">ikke angivet</string>
-    <string name="bkn_senha_nova">Adgangskode til sikkerhedskopi (8 tegn eller flere)</string>
+    <string name="bkn_senha_nova">Adgangskode til sikkerhedskopi (12 tegn eller flere)</string>
     <string name="bkn_senha_repetir">Skriv adgangskoden igen</string>
-    <string name="bkn_senha_curta">Adgangskoden skal have 8 til 128 tegn.</string>
+    <string name="bkn_senha_curta">Adgangskoden skal have 12 til 128 tegn.</string>
     <string name="bkn_senha_diferente">De to adgangskoder stemte ikke overens.</string>
     <string name="bkn_senha_gravada">Adgangskoden er gemt. Opbevar den et sikkert sted.</string>
     <string name="bkn_senha_erro">Kunne ikke gemme adgangskoden.</string>

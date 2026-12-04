@@ -3,7 +3,7 @@
  "topicos": {
   "backup": {
    "resumo": "Her gece şifreyle kilitli bir yedek",
-   "texto": "Ayarlar › Sistem › Otomatik yedekleme.\n\n• Yedek şifresini belirleyin (8 karakter veya daha fazla) ve güvenli bir yere yazın: o olmadan kimse, siz bile, kopyayı açamaz.\n• Her gece TV boştayken o şifreyle kilitli tam bir yedek kaydeder. Son 7 tanesi tutulur ve her gece kopyanın geri yüklenebileceği denetlenir.\n• Şimdi yedekle: hemen bir yedek.\n• Ek kopya: bir yer daha seçmek için “Ek kopya”da OK’ye basın: bir NAS klasörü, bir USB bellek, Google Drive (önce “Google Drive”da hesabı bağlayın; kopyalar Drive’ınızda görünen Sofaly-backup klasörüne gider) veya Ağ’a eklenen bir OneDrive, Dropbox ya da Box hesabı.\n• Google Drive’dan geri yükle: kopyayı seçin ve şifreyi yazın; launcher kendiliğinden yeniden başlar.\n\nYedeği web panelinden de indirip geri yükleyebilirsiniz.",
+   "texto": "Ayarlar › Sistem › Otomatik yedekleme.\n\n• Yedek şifresini belirleyin (12 karakter veya daha fazla) ve güvenli bir yere yazın: o olmadan kimse, siz bile, kopyayı açamaz.\n• Her gece TV boştayken o şifreyle kilitli tam bir yedek kaydeder. Son 7 tanesi tutulur ve her gece kopyanın geri yüklenebileceği denetlenir.\n• Şimdi yedekle: hemen bir yedek.\n• Ek kopya: bir yer daha seçmek için “Ek kopya”da OK’ye basın: bir NAS klasörü, bir USB bellek, Google Drive (önce “Google Drive”da hesabı bağlayın; kopyalar Drive’ınızda görünen Sofaly-backup klasörüne gider) veya Ağ’a eklenen bir OneDrive, Dropbox ya da Box hesabı.\n• Google Drive’dan geri yükle: kopyayı seçin ve şifreyi yazın; launcher kendiliğinden yeniden başlar.\n\nYedeği web panelinden de indirip geri yükleyebilirsiniz.",
    "titulo": "Yedekleme ve geri yükleme"
   },
   "casa": {

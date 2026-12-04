@@ -126,8 +126,11 @@ export async function handleCommunity(req, env, { ip, take = async () => true })
   const lessons = cleanReport(o);
   if (!lessons) return json({ error: 'lessons' }, 400);
   if (!lessons.length) return json({ ok: true });
+  // Sem o segredo do sal, o código da casa viraria um hash de sal público, e o IPv4 voltaria por tabela. Falha fechada:
+  // melhor a ficha não entrar do que entrar com um código que não protege (privacidade, 04/12/2026). /health mostra community:false.
+  if (typeof env.COMMUNITY_SALT !== 'string' || env.COMMUNITY_SALT.length < 8) return json({ error: 'unavailable' }, 503);
   // A cota do dia só conta relato válido (como em reports.js): antes, corpo grande ou JSON ruim gastava 1 de 4.
   if (!(await take('community'))) return json({ error: 'slow down' }, 429);   // por dia (src/quota.js)
-  const home = await homeKey(homeNet(ip), env.COMMUNITY_SALT || 'sofaly-community-v1');
+  const home = await homeKey(homeNet(ip), env.COMMUNITY_SALT);
   return json(await stub.report(home, lessons));
 }

@@ -8,9 +8,9 @@
     <string name="bkn_senha">Passord for sikkerhetskopi</string>
     <string name="bkn_senha_ok">angitt</string>
     <string name="bkn_senha_falta">ikke angitt</string>
-    <string name="bkn_senha_nova">Passord for sikkerhetskopi (8 tegn eller mer)</string>
+    <string name="bkn_senha_nova">Passord for sikkerhetskopi (12 tegn eller mer)</string>
     <string name="bkn_senha_repetir">Skriv passordet igjen</string>
-    <string name="bkn_senha_curta">Passordet må ha 8 til 128 tegn.</string>
+    <string name="bkn_senha_curta">Passordet må ha 12 til 128 tegn.</string>
     <string name="bkn_senha_diferente">De to passordene stemte ikke overens.</string>
     <string name="bkn_senha_gravada">Passordet er lagret. Oppbevar det et trygt sted.</string>
     <string name="bkn_senha_erro">Kunne ikke lagre passordet.</string>

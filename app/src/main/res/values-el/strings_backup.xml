@@ -8,9 +8,9 @@
     <string name="bkn_senha">Κωδικός αντιγράφου</string>
     <string name="bkn_senha_ok">ορίστηκε</string>
     <string name="bkn_senha_falta">δεν ορίστηκε</string>
-    <string name="bkn_senha_nova">Κωδικός αντιγράφου (8 ή περισσότεροι χαρακτήρες)</string>
+    <string name="bkn_senha_nova">Κωδικός αντιγράφου (12 ή περισσότεροι χαρακτήρες)</string>
     <string name="bkn_senha_repetir">Πληκτρολογήστε ξανά τον κωδικό</string>
-    <string name="bkn_senha_curta">Ο κωδικός χρειάζεται 8 έως 128 χαρακτήρες.</string>
+    <string name="bkn_senha_curta">Ο κωδικός χρειάζεται 12 έως 128 χαρακτήρες.</string>
     <string name="bkn_senha_diferente">Οι δύο κωδικοί δεν ταιριάζουν.</string>
     <string name="bkn_senha_gravada">Ο κωδικός αποθηκεύτηκε. Κρατήστε τον κάπου ασφαλές.</string>
     <string name="bkn_senha_erro">Δεν ήταν δυνατή η αποθήκευση του κωδικού.</string>
