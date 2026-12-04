@@ -35,7 +35,7 @@
     <string name="cfg2_sec_visitas">मेहमान</string>
     <string name="cfg2_sec_celular">आपके फ़ोन से</string>
     <string name="cfg2_sec_ferramentas">टूल</string>
-    <string name="cfg2_sec_ocultos_sistema">लॉन्चर द्वारा छिपे सिस्टम ऐप</string>
+    <string name="cfg2_sec_ocultos_sistema">Sofaly द्वारा छिपे सिस्टम ऐप</string>
     <string name="cfg2_apps_visita_det">चुनें कि मेहमान मोड चालू रहने पर कौन से ऐप गायब हों</string>
     <string name="cfg2_apps_visita_sub">मेहमान मोड चालू रहने पर ये गायब होते हैं</string>
     <string name="cfg2_some_visita">मेहमानों से छिपा</string>
@@ -49,7 +49,7 @@
     <string name="oc_aparece">होम स्क्रीन पर</string>
     <string name="oc_aviso_titulo">ऐप छिपाया गया</string>
     <string name="oc_aviso">फिर दिखाने के लिए: सेटिंग्स › होम स्क्रीन › छिपे ऐप</string>
-    <string name="extras_LER_FOCO">लॉन्चर की हर स्क्रीन पर फ़ोकस वाली चीज़ ज़ोर से पढ़ें</string>
+    <string name="extras_LER_FOCO">Sofaly की हर स्क्रीन पर फ़ोकस वाली चीज़ ज़ोर से पढ़ें</string>
     <string name="sug_desligar_titulo">TV अपने-आप बंद हो?</string>
     <string name="sug_desligar">इस हफ़्ते %1$d रात TV आधी रात के बाद चालू था। 2 घंटे तक किसी के रिमोट न छूने पर इसे बंद करें? (60 सेकंड पहले चेतावनी देता है।)</string>
     <string name="sug_filtro_titulo">नाइट फ़िल्टर चालू करें?</string>
@@ -60,7 +60,7 @@
     <string name="sug_feito_titulo">हो गया</string>
     <string name="sug_feito">बाद में बदलने के लिए: सेटिंग्स › स्क्रीन और पावर</string>
     <string name="tt_titulo">टेक्स्ट आकार</string>
-    <string name="tt_det">लॉन्चर की हर स्क्रीन पर। फ़िल्में, सीरीज़ और लाइव TV पहले से बड़े थे और साथ बढ़ते हैं</string>
+    <string name="tt_det">Sofaly की हर स्क्रीन पर। फ़िल्में, सीरीज़ और लाइव TV पहले से बड़े थे और साथ बढ़ते हैं</string>
     <string name="tt_normal">सामान्य</string>
     <string name="tt_grande">बड़ा</string>
     <string name="tt_maior">और बड़ा</string>

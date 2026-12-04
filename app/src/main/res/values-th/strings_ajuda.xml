@@ -4,7 +4,7 @@
      when a menu path or a key changes, change it here too. -->
 <resources>
     <string name="aj_aba">ความช่วยเหลือ</string>
-    <string name="aj_aba_det">คู่มือ: Launcher ทำอะไรได้บ้าง และวิธีใช้และตั้งค่าแต่ละส่วน</string>
+    <string name="aj_aba_det">คู่มือ: Sofaly ทำอะไรได้บ้าง และวิธีใช้และตั้งค่าแต่ละส่วน</string>
     <string name="aj_dica_assunto">หัวข้ออื่น</string>
     <string name="aj_dica_rolar">เลื่อน</string>
     <string name="aj_posicao">%1$d จาก %2$d</string>

@@ -107,7 +107,7 @@
     <string name="cl_acao_permissoes_det">Từ bảng điều khiển. Thu hồi quyền thì không bao giờ hỏi.</string>
     <string name="cl_acao_abrir_fora">Mở TV ra ngoài nhà</string>
     <string name="cl_acao_abrir_fora_det">Bật truy cập qua internet (MCP) hoặc mạng Tailscale.</string>
-    <string name="cl_acao_atualizacao">Cập nhật launcher tự động</string>
+    <string name="cl_acao_atualizacao">Cập nhật Sofaly tự động</string>
     <string name="cl_acao_atualizacao_det">Tự cài phiên bản mới khi tắt màn hình. Bị chặn = chỉ thông báo.</string>
     <string name="cl_tema">Giao diện</string>
     <string name="cl_clima">Thời tiết</string>

@@ -17,7 +17,7 @@
     <string name="wp_sem_cert">Die Signatur dieses Plugins konnte nicht gelesen werden.</string>
     <string name="wp_nenhum_fundo">Noch kein Hintergrund-Plugin. Unten steht, wo es welche gibt.</string>
     <string name="wp_nenhum_icone">Noch kein Icon-Paket. Unten steht, wo es welche gibt.</string>
-    <string name="wp_icones_det">Bleibt eingefroren: der Launcher speichert eine Kopie der genutzten Icons.</string>
+    <string name="wp_icones_det">Bleibt eingefroren: Sofaly speichert eine Kopie der genutzten Icons.</string>
     <string name="wp_usar_icones">Nutzen</string>
     <string name="wp_instalado">Installiert</string>
     <string name="wp_instalar">Installieren</string>

@@ -18,7 +18,7 @@
     <string name="cfg_atualizar_det">Versione %1$s · %2$s</string>
     <string name="cfg_procurando">controllo su GitHub…</string>
     <string name="cfg_instalar">Installa ora la versione %1$d</string>
-    <string name="cfg_instalar_det">Il launcher si chiude e torna da solo in pochi secondi</string>
+    <string name="cfg_instalar_det">Sofaly si chiude e torna da solo in pochi secondi</string>
     <string name="cfg_instalando">download e verifica…</string>
     <string name="cfg_sec_rede">Rete</string>
     <string name="cfg_dns">DNS privato</string>
@@ -38,7 +38,7 @@
     <string name="cfg_parear">Abbina senza PC</string>
     <string name="cfg_parear_det">Apre la schermata di abbinamento di Android con un tastierino del launcher sopra</string>
     <string name="cfg_acess_off">il servizio di accessibilità del launcher è disattivato</string>
-    <string name="cfg_versao">Versione del launcher</string>
+    <string name="cfg_versao">Versione di Sofaly</string>
     <string name="cfg_desconhecida">sconosciuta</string>
     <string name="cfg_depuracao">Debug wireless</string>
     <string name="cfg_depuracao_on">tenuto attivo dal launcher</string>
@@ -338,10 +338,10 @@
     <string name="diag_sem_perm">Nessun permesso per leggere i blocchi delle altre app</string>
     <string name="diag_sem_perm_det">Il launcher si concede READ_LOGS e DUMP con la propria shell; attendi qualche minuto o riavvia la TV</string>
     <string name="diag_nada">nulla registrato</string>
-    <string name="diag_erros">Errori del launcher (registrati da lui)</string>
+    <string name="diag_erros">Errori di Sofaly (registrati da Sofaly stessa)</string>
     <string name="diag_sem_erros">Nessun errore registrato</string>
-    <string name="diag_sem_erros_det">Il launcher conserva qui i suoi ultimi %1$d blocchi</string>
-    <string name="diag_erro">Errore del launcher</string>
+    <string name="diag_sem_erros_det">Sofaly conserva qui i suoi ultimi %1$d blocchi</string>
+    <string name="diag_erro">Errore di Sofaly</string>
     <string name="diag_apagar">Elimina gli errori registrati</string>
     <string name="diag_apagar_det">Svuota l’elenco qui sopra (non tocca nient’altro)</string>
     <string name="diag_app_ok">Nessun blocco, stallo o uscita anomala negli ultimi 7 giorni.\n\nSe l’app si apre ma non carica nulla, il problema di solito è la rete: vedi la sezione Rete nella schermata precedente.</string>
@@ -368,7 +368,7 @@
     <string name="vig_aviso_titulo">Aggiornamento in pausa</string>
     <string name="vig_pausada">la versione %1$d si è bloccata due volte subito dopo l’installazione · l’aggiornamento automatico aspetta la prossima</string>
     <string name="vig_pausada_tela">la versione %1$d si è bloccata due volte subito dopo l’installazione · «%2$s» resta disattivato fino alla prossima</string>
-    <string name="vig_tela_bloqueada">Questa schermata è disattivata fino al prossimo aggiornamento (ha bloccato il launcher)</string>
+    <string name="vig_tela_bloqueada">Questa schermata è disattivata fino al prossimo aggiornamento (ha bloccato Sofaly)</string>
     <string name="cfg_vig_liberar">Modalità provvisoria</string>
     <string name="home_voz_indisponivel">La ricerca vocale non si è aperta su questa TV</string>
     <string name="home_alarme_hoje">oggi</string>
@@ -578,7 +578,7 @@
     <string name="pr_dispensar">Ignora</string>
     <string name="pr_ontem">ieri</string>
     <string name="pr_agora">ora</string>
-    <string name="pr_configuracoes">Impostazioni del launcher</string>
+    <string name="pr_configuracoes">Impostazioni di Sofaly</string>
     <string name="pr_tocar_pausar">Riproduci o metti in pausa</string>
     <string name="pr_proxima">Successivo</string>
     <string name="pr_tocando">in riproduzione</string>

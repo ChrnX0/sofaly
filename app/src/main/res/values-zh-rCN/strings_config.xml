@@ -107,7 +107,7 @@
     <string name="cl_acao_permissoes_det">来自面板。撤销权限从不询问。</string>
     <string name="cl_acao_abrir_fora">向家庭外部开放电视</string>
     <string name="cl_acao_abrir_fora_det">开启互联网访问（MCP）或 Tailscale 网络。</string>
-    <string name="cl_acao_atualizacao">启动器自动更新</string>
+    <string name="cl_acao_atualizacao">Sofaly 自动更新</string>
     <string name="cl_acao_atualizacao_det">在屏幕关闭时自动安装新版本。已屏蔽 = 仅通知。</string>
     <string name="cl_tema">主题</string>
     <string name="cl_clima">天气</string>

@@ -17,5 +17,5 @@
     <string name="drv_escolha">أي نسخة؟</string>
     <string name="drv_senha">كلمة مرور النسخة الاحتياطية</string>
     <string name="drv_senha_errada">كلمة مرور النسخة خاطئة (أو تم تعديل الملف). لم تُستعد أي بيانات.</string>
-    <string name="drv_restaurado">تمت الاستعادة. يعيد المشغّل التشغيل بعد لحظة.</string>
+    <string name="drv_restaurado">تمت الاستعادة. يعيد Sofaly التشغيل بعد لحظة.</string>
 </resources>

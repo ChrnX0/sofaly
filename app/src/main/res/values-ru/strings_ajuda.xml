@@ -2,7 +2,7 @@
 <!-- Tradução (ru) de values/strings_ajuda.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="aj_aba">Справка</string>
-    <string name="aj_aba_det">Руководство: что умеет лаунчер и как пользоваться и настраивать каждую часть</string>
+    <string name="aj_aba_det">Руководство: что умеет Sofaly и как пользоваться и настраивать каждую часть</string>
     <string name="aj_dica_assunto">другая тема</string>
     <string name="aj_dica_rolar">прокрутка</string>
     <string name="aj_posicao">%1$d из %2$d</string>

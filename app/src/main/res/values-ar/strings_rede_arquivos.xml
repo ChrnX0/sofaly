@@ -12,5 +12,5 @@
     <string name="rede_erro_nfs_porta">رفض خادم NFS التلفزيون. على NAS، اسمح بالاتصالات من منافذ غير مميزة (Linux: الخيار \"insecure\" في /etc/exports).</string>
     <string name="rede_erro_nfs_ip">لم يسمح خادم NFS لهذا التلفزيون. على NAS، أضف عنوان IP للتلفزيون (أو شبكة منزلك) إلى قاعدة NFS لهذا المجلد.</string>
     <string name="rede_erro_chave_mudou">تغيّر مفتاح هذا الخادم منذ إضافته. إذا أعدت تثبيت الخادم، أزله من هنا وأضفه مجددًا؛ وإلا فقد يكون أحدهم ينتحل صفته.</string>
-    <string name="rede_erro_usb_acesso">لم يمنح التلفزيون المشغّل الوصول إلى ذاكرة USB. حاول مجددًا بعد لحظة.</string>
+    <string name="rede_erro_usb_acesso">لم يمنح التلفزيون Sofaly الوصول إلى ذاكرة USB. حاول مجددًا بعد لحظة.</string>
 </resources>

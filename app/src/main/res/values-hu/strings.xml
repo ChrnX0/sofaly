@@ -19,7 +19,7 @@
     <string name="cfg_atualizar_det">Verzió: %1$s · %2$s</string>
     <string name="cfg_procurando">a GitHub ellenőrzése…</string>
     <string name="cfg_instalar">A(z) %1$d verzió telepítése most</string>
-    <string name="cfg_instalar_det">A launcher bezárul, és néhány másodperc múlva magától visszajön</string>
+    <string name="cfg_instalar_det">A Sofaly bezárul, és néhány másodperc múlva magától visszajön</string>
     <string name="cfg_instalando">letöltés és ellenőrzés…</string>
     <string name="cfg_sec_rede">Hálózat</string>
     <string name="cfg_dns">Privát DNS</string>
@@ -39,7 +39,7 @@
     <string name="cfg_parear">Párosítás számítógép nélkül</string>
     <string name="cfg_parear_det">Megnyitja az Android párosítási képernyőjét, rajta a launcher számbillentyűzetével</string>
     <string name="cfg_acess_off">a launcher kisegítő szolgáltatása ki van kapcsolva</string>
-    <string name="cfg_versao">Launcher verziója</string>
+    <string name="cfg_versao">Sofaly verziója</string>
     <string name="cfg_desconhecida">ismeretlen</string>
     <string name="cfg_depuracao">Vezeték nélküli hibakeresés</string>
     <string name="cfg_depuracao_on">a launcher bekapcsolva tartja</string>
@@ -394,10 +394,10 @@
     <string name="diag_sem_perm">Nincs engedély más alkalmazások összeomlásainak olvasására</string>
     <string name="diag_sem_perm_det">A launcher a saját shelljén át megadja magának a READ_LOGS és DUMP engedélyt; várjon néhány percet, vagy indítsa újra a TV-t</string>
     <string name="diag_nada">nincs rögzítve semmi</string>
-    <string name="diag_erros">Launcher-hibák (általa rögzítve)</string>
+    <string name="diag_erros">Sofaly-hibák (maga a Sofaly rögzítette)</string>
     <string name="diag_sem_erros">Nincs rögzített hiba</string>
-    <string name="diag_sem_erros_det">A launcher itt tartja az utolsó %1$d összeomlását</string>
-    <string name="diag_erro">Launcher-hiba</string>
+    <string name="diag_sem_erros_det">A Sofaly itt tartja az utolsó %1$d összeomlását</string>
+    <string name="diag_erro">Sofaly-hiba</string>
     <string name="diag_apagar">Rögzített hibák törlése</string>
     <string name="diag_apagar_det">Törli a fenti listát (mást nem érint)</string>
     <string name="diag_app_ok">Az elmúlt 7 napban nem volt összeomlás, lefagyás vagy rendellenes kilépés.\n\nHa az alkalmazás megnyílik, de nem tölt be semmit, a probléma általában a hálózat: nézze meg az előző képernyő Hálózat részét.</string>
@@ -427,7 +427,7 @@
     <string name="vig_aviso_titulo">Frissítés szüneteltetve</string>
     <string name="vig_pausada">a(z) %1$d verzió kétszer összeomlott közvetlenül a telepítés után · az automatikus frissítés a következőre vár</string>
     <string name="vig_pausada_tela">a(z) %1$d verzió kétszer összeomlott közvetlenül a telepítés után · a \"%2$s\" kikapcsolva marad a következőig</string>
-    <string name="vig_tela_bloqueada">Ez a képernyő ki van kapcsolva a következő frissítésig (összeomlasztotta a launchert)</string>
+    <string name="vig_tela_bloqueada">Ez a képernyő ki van kapcsolva a következő frissítésig (összeomlasztotta a Sofalyt)</string>
     <string name="cfg_vig_liberar">Csökkentett mód</string>
     <!-- Universal player (06/11/2026) -->
     <string name="home_voz_indisponivel">A hangalapú keresés nem nyílt meg ezen a TV-n</string>
@@ -652,7 +652,7 @@
     <string name="pr_dispensar">Elvetés</string>
     <string name="pr_ontem">tegnap</string>
     <string name="pr_agora">most</string>
-    <string name="pr_configuracoes">Launcher-beállítások</string>
+    <string name="pr_configuracoes">Sofaly-beállítások</string>
     <string name="pr_tocar_pausar">Lejátszás vagy szünet</string>
     <string name="pr_proxima">Következő</string>
     <string name="pr_tocando">lejátszás</string>

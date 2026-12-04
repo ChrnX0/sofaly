@@ -19,7 +19,7 @@
     <string name="cfg_atualizar_det">เวอร์ชัน %1$s · %2$s</string>
     <string name="cfg_procurando">กำลังตรวจสอบ GitHub…</string>
     <string name="cfg_instalar">ติดตั้งเวอร์ชัน %1$d ตอนนี้</string>
-    <string name="cfg_instalar_det">Launcher จะปิดและกลับมาเองในไม่กี่วินาที</string>
+    <string name="cfg_instalar_det">Sofaly จะปิดและกลับมาเองในไม่กี่วินาที</string>
     <string name="cfg_instalando">กำลังดาวน์โหลดและตรวจสอบ…</string>
     <string name="cfg_sec_rede">เครือข่าย</string>
     <string name="cfg_dns">DNS ส่วนตัว</string>
@@ -39,7 +39,7 @@
     <string name="cfg_parear">จับคู่โดยไม่ใช้คอมพิวเตอร์</string>
     <string name="cfg_parear_det">เปิดหน้าจับคู่ของ Android พร้อมแป้นตัวเลขของ Launcher ด้านบน</string>
     <string name="cfg_acess_off">บริการการช่วยเหลือพิเศษของ Launcher ปิดอยู่</string>
-    <string name="cfg_versao">เวอร์ชัน Launcher</string>
+    <string name="cfg_versao">เวอร์ชัน Sofaly</string>
     <string name="cfg_desconhecida">ไม่ทราบ</string>
     <string name="cfg_depuracao">การแก้ไขข้อบกพร่องแบบไร้สาย</string>
     <string name="cfg_depuracao_on">Launcher เปิดค้างไว้</string>
@@ -394,10 +394,10 @@
     <string name="diag_sem_perm">ไม่มีสิทธิ์อ่านการขัดข้องของแอปอื่น</string>
     <string name="diag_sem_perm_det">Launcher ให้สิทธิ์ READ_LOGS และ DUMP แก่ตัวเองผ่านเชลล์ของตัวเอง โปรดรอสักครู่หรือรีสตาร์ททีวี</string>
     <string name="diag_nada">ไม่มีการบันทึก</string>
-    <string name="diag_erros">ข้อผิดพลาดของ Launcher (ที่ Launcher บันทึกไว้)</string>
+    <string name="diag_erros">ข้อผิดพลาดของ Sofaly (ที่ Sofaly บันทึกไว้)</string>
     <string name="diag_sem_erros">ไม่มีข้อผิดพลาดที่บันทึกไว้</string>
-    <string name="diag_sem_erros_det">Launcher เก็บการขัดข้อง %1$d ครั้งล่าสุดไว้ที่นี่</string>
-    <string name="diag_erro">ข้อผิดพลาดของ Launcher</string>
+    <string name="diag_sem_erros_det">Sofaly เก็บการขัดข้อง %1$d ครั้งล่าสุดไว้ที่นี่</string>
+    <string name="diag_erro">ข้อผิดพลาดของ Sofaly</string>
     <string name="diag_apagar">ลบข้อผิดพลาดที่บันทึกไว้</string>
     <string name="diag_apagar_det">ล้างรายการด้านบน (ไม่แตะส่วนอื่น)</string>
     <string name="diag_app_ok">ไม่มีการขัดข้อง ค้าง หรือปิดผิดปกติใน 7 วันที่ผ่านมา\n\nถ้าแอปเปิดได้แต่ไม่โหลดอะไร ปัญหามักอยู่ที่เครือข่าย: ดูส่วนเครือข่ายในหน้าก่อนหน้า</string>
@@ -427,7 +427,7 @@
     <string name="vig_aviso_titulo">หยุดอัปเดตชั่วคราว</string>
     <string name="vig_pausada">เวอร์ชัน %1$d ขัดข้องสองครั้งทันทีหลังติดตั้ง · การอัปเดตอัตโนมัติจะรอเวอร์ชันถัดไป</string>
     <string name="vig_pausada_tela">เวอร์ชัน %1$d ขัดข้องสองครั้งทันทีหลังติดตั้ง · \"%2$s\" จะปิดไว้จนถึงเวอร์ชันถัดไป</string>
-    <string name="vig_tela_bloqueada">หน้าจอนี้ปิดไว้จนถึงการอัปเดตครั้งถัดไป (ทำให้ Launcher ขัดข้อง)</string>
+    <string name="vig_tela_bloqueada">หน้าจอนี้ปิดไว้จนถึงการอัปเดตครั้งถัดไป (ทำให้ Sofaly ขัดข้อง)</string>
     <string name="cfg_vig_liberar">เซฟโหมด</string>
     <!-- Universal player (06/11/2026) -->
     <string name="home_voz_indisponivel">การค้นหาด้วยเสียงไม่เปิดบนทีวีนี้</string>
@@ -652,7 +652,7 @@
     <string name="pr_dispensar">ปิด</string>
     <string name="pr_ontem">เมื่อวาน</string>
     <string name="pr_agora">ตอนนี้</string>
-    <string name="pr_configuracoes">การตั้งค่า Launcher</string>
+    <string name="pr_configuracoes">การตั้งค่า Sofaly</string>
     <string name="pr_tocar_pausar">เล่นหรือหยุดชั่วคราว</string>
     <string name="pr_proxima">ถัดไป</string>
     <string name="pr_tocando">กำลังเล่น</string>

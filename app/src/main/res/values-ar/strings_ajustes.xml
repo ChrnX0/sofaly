@@ -35,7 +35,7 @@
     <string name="cfg2_sec_visitas">الضيوف</string>
     <string name="cfg2_sec_celular">من هاتفك</string>
     <string name="cfg2_sec_ferramentas">الأدوات</string>
-    <string name="cfg2_sec_ocultos_sistema">تطبيقات النظام التي أخفاها المشغّل</string>
+    <string name="cfg2_sec_ocultos_sistema">تطبيقات النظام التي أخفاها Sofaly</string>
     <string name="cfg2_apps_visita_det">اختر التطبيقات التي تختفي أثناء تفعيل وضع الضيوف</string>
     <string name="cfg2_apps_visita_sub">هذه تختفي أثناء تفعيل وضع الضيوف</string>
     <string name="cfg2_some_visita">مخفي عن الضيوف</string>
@@ -49,7 +49,7 @@
     <string name="oc_aparece">في الشاشة الرئيسية</string>
     <string name="oc_aviso_titulo">تم إخفاء التطبيق</string>
     <string name="oc_aviso">لإظهاره مجددًا: الإعدادات › الشاشة الرئيسية › التطبيقات المخفية</string>
-    <string name="extras_LER_FOCO">قراءة ما عليه التركيز بصوت عالٍ، في كل شاشات المشغّل</string>
+    <string name="extras_LER_FOCO">قراءة ما عليه التركيز بصوت عالٍ، في كل شاشات Sofaly</string>
     <string name="sug_desligar_titulo">إطفاء التلفزيون وحده؟</string>
     <string name="sug_desligar">كان التلفزيون يعمل بعد منتصف الليل في %1$d ليالٍ هذا الأسبوع. هل يُطفأ بعد ساعتين دون أن يستخدم أحد جهاز التحكم؟ (ينبّه قبل 60 ثانية.)</string>
     <string name="sug_filtro_titulo">تفعيل الفلتر الليلي؟</string>
@@ -60,7 +60,7 @@
     <string name="sug_feito_titulo">تم</string>
     <string name="sug_feito">لتغييره لاحقًا: الإعدادات › الشاشة والطاقة</string>
     <string name="tt_titulo">حجم النص</string>
-    <string name="tt_det">في كل شاشات المشغّل. الأفلام والمسلسلات والتلفزيون المباشر كانت أكبر بالفعل وتكبر معها</string>
+    <string name="tt_det">في كل شاشات Sofaly. الأفلام والمسلسلات والتلفزيون المباشر كانت أكبر بالفعل وتكبر معها</string>
     <string name="tt_normal">عادي</string>
     <string name="tt_grande">كبير</string>
     <string name="tt_maior">أكبر</string>

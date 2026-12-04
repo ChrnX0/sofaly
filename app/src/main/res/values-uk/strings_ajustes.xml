@@ -39,7 +39,7 @@
     <string name="cfg2_sec_visitas">Гості</string>
     <string name="cfg2_sec_celular">З телефона</string>
     <string name="cfg2_sec_ferramentas">Інструменти</string>
-    <string name="cfg2_sec_ocultos_sistema">Системні застосунки, приховані лаунчером</string>
+    <string name="cfg2_sec_ocultos_sistema">Системні застосунки, приховані Sofaly</string>
     <string name="cfg2_apps_visita_det">Виберіть, які застосунки зникають, поки ввімкнено гостьовий режим</string>
     <string name="cfg2_apps_visita_sub">ці зникають, поки ввімкнено гостьовий режим</string>
     <string name="cfg2_some_visita">приховано для гостей</string>
@@ -53,7 +53,7 @@
     <string name="oc_aparece">на головному екрані</string>
     <string name="oc_aviso_titulo">Застосунок приховано</string>
     <string name="oc_aviso">Щоб показати знову: Налаштування › Головний екран › Приховані застосунки</string>
-    <string name="extras_LER_FOCO">Читати вголос те, що у фокусі, на кожному екрані лаунчера</string>
+    <string name="extras_LER_FOCO">Читати вголос те, що у фокусі, на кожному екрані Sofaly</string>
     <!-- Ideia 44: sugestões -->
     <string name="sug_desligar_titulo">Вимикати телевізор самостійно?</string>
     <string name="sug_desligar">Цього тижня телевізор був увімкнений після півночі %1$d ночей. Вимикати його через 2 години, якщо ніхто не користується пультом? (Попереджає за 60 секунд.)</string>
@@ -66,7 +66,7 @@
     <string name="sug_feito">Щоб змінити пізніше: Налаштування › Екран і живлення</string>
     <!-- Ideia 47: tamanho do texto -->
     <string name="tt_titulo">Розмір тексту</string>
-    <string name="tt_det">На кожному екрані лаунчера. Фільми, серіали й ТБ наживо вже були більшими й зростають разом</string>
+    <string name="tt_det">На кожному екрані Sofaly. Фільми, серіали й ТБ наживо вже були більшими й зростають разом</string>
     <string name="tt_normal">Звичайний</string>
     <string name="tt_grande">Великий</string>
     <string name="tt_maior">Більший</string>

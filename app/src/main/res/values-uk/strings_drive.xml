@@ -17,5 +17,5 @@
     <string name="drv_escolha">Яка копія?</string>
     <string name="drv_senha">Пароль копії</string>
     <string name="drv_senha_errada">Неправильний пароль копії (або файл змінено). Нічого не відновлено.</string>
-    <string name="drv_restaurado">Відновлено. Лаунчер зараз перезапуститься.</string>
+    <string name="drv_restaurado">Відновлено. Sofaly зараз перезапуститься.</string>
 </resources>

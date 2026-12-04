@@ -39,7 +39,7 @@
     <string name="cfg2_sec_visitas">Vieraat</string>
     <string name="cfg2_sec_celular">Puhelimestasi</string>
     <string name="cfg2_sec_ferramentas">Työkalut</string>
-    <string name="cfg2_sec_ocultos_sistema">Launcherin piilottamat järjestelmäsovellukset</string>
+    <string name="cfg2_sec_ocultos_sistema">Sofalyn piilottamat järjestelmäsovellukset</string>
     <string name="cfg2_apps_visita_det">Valitse, mitkä sovellukset katoavat vierastilan ollessa päällä</string>
     <string name="cfg2_apps_visita_sub">nämä katoavat vierastilan ollessa päällä</string>
     <string name="cfg2_some_visita">piilossa vierailta</string>
@@ -53,7 +53,7 @@
     <string name="oc_aparece">aloitusnäytössä</string>
     <string name="oc_aviso_titulo">Sovellus piilotettu</string>
     <string name="oc_aviso">Näytä se taas: Asetukset › Aloitusnäyttö › Piilotetut sovellukset</string>
-    <string name="extras_LER_FOCO">Lue ääneen kohdistettu, launcherin jokaisessa näytössä</string>
+    <string name="extras_LER_FOCO">Lue ääneen kohdistettu, Sofalyn jokaisessa näytössä</string>
     <!-- Ideia 44: sugestões -->
     <string name="sug_desligar_titulo">Sammutetaanko TV itsestään?</string>
     <string name="sug_desligar">TV oli päällä keskiyön jälkeen %1$d yönä tällä viikolla. Sammutetaanko se 2 tunnin jälkeen, kun kukaan ei käytä kaukosäädintä? (Se varoittaa 60 sekuntia etukäteen.)</string>
@@ -66,7 +66,7 @@
     <string name="sug_feito">Muuttaaksesi myöhemmin: Asetukset › Näyttö ja virta</string>
     <!-- Ideia 47: tamanho do texto -->
     <string name="tt_titulo">Tekstin koko</string>
-    <string name="tt_det">Launcherin jokaisessa näytössä. Elokuvat, sarjat ja suora TV olivat jo suurempia ja kasvavat mukana</string>
+    <string name="tt_det">Sofalyn jokaisessa näytössä. Elokuvat, sarjat ja suora TV olivat jo suurempia ja kasvavat mukana</string>
     <string name="tt_normal">Normaali</string>
     <string name="tt_grande">Suuri</string>
     <string name="tt_maior">Suurempi</string>

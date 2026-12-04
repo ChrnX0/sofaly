@@ -10,7 +10,7 @@
     <string name="lbl_claude_internet">通过互联网使用 Claude</string>
     <string name="lbl_entrar_celular">用手机登录</string>
     <string name="lbl_bem_vindo">欢迎</string>
-    <string name="lbl_config">启动器设置</string>
+    <string name="lbl_config">Sofaly 设置</string>
     <string name="lbl_canais_bloqueados">已屏蔽的频道</string>
     <string name="lbl_despertador">闹钟</string>
     <string name="lbl_avisar5">5 分钟后提醒我</string>
@@ -69,7 +69,7 @@
     <string name="cf_abrir">打开 %1$s</string>
     <string name="cf_instalar_de">从 %1$s 安装 APK</string>
     <string name="cf_desinstalar">卸载 %1$s</string>
-    <string name="cf_atualizar">立即更新启动器</string>
+    <string name="cf_atualizar">立即更新 Sofaly</string>
     <string name="cf_aviso">屏幕通知：%1$s</string>
     <string name="cf_criar_despertador">创建闹钟 %1$s</string>
     <string name="cf_despertador">闹钟 %1$s：%2$s</string>
@@ -122,9 +122,9 @@
     <string name="pr_todos_sairam">所有人都已离家，而电视开着无人使用。</string>
     <string name="mn_madrugada">电视在深夜开着</string>
     <string name="mn_madrugada_det">%1$02d:%2$02d 时电视开着。你可以在面板中关闭它。</string>
-    <string name="ii_atualizado">启动器已更新</string>
+    <string name="ii_atualizado">Sofaly 已更新</string>
     <string name="ii_versao">版本 %1$s 已安装到电视。</string>
-    <string name="ii_erro">启动器错误</string>
+    <string name="ii_erro">Sofaly 错误</string>
     <string name="bu_buscar">搜索</string>
     <string name="bu_dica">频道、节目、电影、剧集或应用</string>
     <string name="bu_canais">频道</string>
@@ -173,7 +173,7 @@
     <string name="cc_pin">首先，设置 PIN</string>
     <string name="cc_pin_det">请在 设置 › 家居和远程访问 › 远程访问 › 浏览器面板 中设置 PIN。\n当 Claude 请求登录电视时，你需要输入它。</string>
     <string name="cc_sem_tunel">此版本不含隧道</string>
-    <string name="cc_sem_tunel_det">此启动器构建时未包含 Tailscale。请安装完整版本。</string>
+    <string name="cc_sem_tunel_det">此 Sofaly 构建时未包含 Tailscale。请安装完整版本。</string>
     <string name="cc_desligado">关</string>
     <string name="cc_desligado_det">请在 设置 › 家居和远程访问 › 远程访问 › 通过互联网使用 Claude 中开启。</string>
     <string name="cc_login">1. 登录 Tailscale</string>

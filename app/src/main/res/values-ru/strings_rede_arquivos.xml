@@ -12,5 +12,5 @@
     <string name="rede_erro_nfs_porta">Сервер NFS отказал ТВ. На NAS разрешите подключения с непривилегированных портов (Linux: параметр «insecure» в /etc/exports).</string>
     <string name="rede_erro_nfs_ip">Сервер NFS не допустил этот ТВ. На NAS добавьте IP ТВ (или вашу домашнюю сеть) в правило NFS этой папки.</string>
     <string name="rede_erro_chave_mudou">Ключ этого сервера изменился с момента добавления. Если вы переустановили сервер, удалите его здесь и добавьте снова; если нет, возможно, кто-то выдаёт себя за него.</string>
-    <string name="rede_erro_usb_acesso">ТВ не дал лаунчеру доступ к флешке. Попробуйте чуть позже.</string>
+    <string name="rede_erro_usb_acesso">ТВ не дал Sofaly доступ к флешке. Попробуйте чуть позже.</string>
 </resources>

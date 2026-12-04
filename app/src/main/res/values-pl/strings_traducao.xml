@@ -10,7 +10,7 @@
     <string name="lbl_claude_internet">Claude przez internet</string>
     <string name="lbl_entrar_celular">Logowanie z telefonu</string>
     <string name="lbl_bem_vindo">Witaj</string>
-    <string name="lbl_config">Ustawienia launchera</string>
+    <string name="lbl_config">Ustawienia Sofaly</string>
     <string name="lbl_canais_bloqueados">Zablokowane kanały</string>
     <string name="lbl_despertador">Budzik</string>
     <string name="lbl_avisar5">Przypomnij za 5 minut</string>
@@ -69,7 +69,7 @@
     <string name="cf_abrir">Otwórz %1$s</string>
     <string name="cf_instalar_de">Zainstaluj APK z %1$s</string>
     <string name="cf_desinstalar">Odinstaluj %1$s</string>
-    <string name="cf_atualizar">Zaktualizuj launcher teraz</string>
+    <string name="cf_atualizar">Zaktualizuj Sofaly teraz</string>
     <string name="cf_aviso">Komunikat na ekranie: %1$s</string>
     <string name="cf_criar_despertador">Utwórz budzik %1$s</string>
     <string name="cf_despertador">Budzik %1$s: %2$s</string>
@@ -122,9 +122,9 @@
     <string name="pr_todos_sairam">Wszyscy wyszli z domu, a telewizor był włączony bez widzów.</string>
     <string name="mn_madrugada">Telewizor włączony w środku nocy</string>
     <string name="mn_madrugada_det">O %1$02d:%2$02d telewizor był włączony. Możesz go wyłączyć z panelu.</string>
-    <string name="ii_atualizado">Launcher zaktualizowany</string>
+    <string name="ii_atualizado">Sofaly zaktualizowana</string>
     <string name="ii_versao">Wersja %1$s zainstalowana na telewizorze.</string>
-    <string name="ii_erro">Błąd launchera</string>
+    <string name="ii_erro">Błąd Sofaly</string>
     <string name="bu_buscar">Szukaj</string>
     <string name="bu_dica">Kanał, audycja, film, serial lub aplikacja</string>
     <string name="bu_canais">Kanały</string>
@@ -173,7 +173,7 @@
     <string name="cc_pin">Najpierw PIN</string>
     <string name="cc_pin_det">Ustaw PIN w Ustawienia › Dom i dostęp zdalny › Dostęp zdalny › Panel w przeglądarce.\nWpisujesz go, gdy Claude prosi o zalogowanie do telewizora.</string>
     <string name="cc_sem_tunel">Ta wersja nie ma tunelu</string>
-    <string name="cc_sem_tunel_det">Launcher zbudowano bez Tailscale. Zainstaluj pełną wersję.</string>
+    <string name="cc_sem_tunel_det">Sofaly zbudowano bez Tailscale. Zainstaluj pełną wersję.</string>
     <string name="cc_desligado">Wył.</string>
     <string name="cc_desligado_det">Włącz w Ustawienia › Dom i dostęp zdalny › Dostęp zdalny › Claude przez internet.</string>
     <string name="cc_login">1. Zaloguj się do Tailscale</string>

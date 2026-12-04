@@ -35,7 +35,7 @@
     <string name="cfg2_sec_visitas">Goście</string>
     <string name="cfg2_sec_celular">Z telefonu</string>
     <string name="cfg2_sec_ferramentas">Narzędzia</string>
-    <string name="cfg2_sec_ocultos_sistema">Aplikacje systemowe ukryte przez launcher</string>
+    <string name="cfg2_sec_ocultos_sistema">Aplikacje systemowe ukryte przez Sofaly</string>
     <string name="cfg2_apps_visita_det">Wybierz, które aplikacje znikają w trybie gościa</string>
     <string name="cfg2_apps_visita_sub">te znikają w trybie gościa</string>
     <string name="cfg2_some_visita">ukryta dla gości</string>
@@ -49,7 +49,7 @@
     <string name="oc_aparece">na ekranie głównym</string>
     <string name="oc_aviso_titulo">Aplikacja ukryta</string>
     <string name="oc_aviso">Aby pokazać ją ponownie: Ustawienia › Ekran główny › Ukryte aplikacje</string>
-    <string name="extras_LER_FOCO">Czytaj na głos to, co ma fokus, na każdym ekranie launchera</string>
+    <string name="extras_LER_FOCO">Czytaj na głos to, co ma fokus, na każdym ekranie Sofaly</string>
     <string name="sug_desligar_titulo">Wyłączać telewizor samoczynnie?</string>
     <string name="sug_desligar">W tym tygodniu telewizor był włączony po północy przez %1$d noce. Wyłączać go po 2 godzinach, gdy nikt nie używa pilota? (Ostrzega 60 sekund wcześniej.)</string>
     <string name="sug_filtro_titulo">Włączyć filtr nocny?</string>
@@ -60,7 +60,7 @@
     <string name="sug_feito_titulo">Gotowe</string>
     <string name="sug_feito">Aby zmienić to później: Ustawienia › Ekran i zasilanie</string>
     <string name="tt_titulo">Rozmiar tekstu</string>
-    <string name="tt_det">Na każdym ekranie launchera. Filmy, seriale i telewizja na żywo były już większe i rosną razem</string>
+    <string name="tt_det">Na każdym ekranie Sofaly. Filmy, seriale i telewizja na żywo były już większe i rosną razem</string>
     <string name="tt_normal">Normalny</string>
     <string name="tt_grande">Duży</string>
     <string name="tt_maior">Większy</string>

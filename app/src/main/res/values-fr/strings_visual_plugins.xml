@@ -17,7 +17,7 @@
     <string name="wp_sem_cert">Impossible de lire la signature de ce plugin.</string>
     <string name="wp_nenhum_fundo">Pas encore de plugin de fond. Voyez ci-dessous où en trouver.</string>
     <string name="wp_nenhum_icone">Pas encore de pack d\'icônes. Voyez ci-dessous où en trouver.</string>
-    <string name="wp_icones_det">Reste gelé : le launcher garde une copie des icônes utilisées.</string>
+    <string name="wp_icones_det">Reste gelé : Sofaly garde une copie des icônes utilisées.</string>
     <string name="wp_usar_icones">Utiliser</string>
     <string name="wp_instalado">Installé</string>
     <string name="wp_instalar">Installer</string>

@@ -107,7 +107,7 @@
     <string name="cl_acao_permissoes_det">Vanuit het paneel. Een recht intrekken vraagt nooit.</string>
     <string name="cl_acao_abrir_fora">De tv openen naar buiten het huis</string>
     <string name="cl_acao_abrir_fora_det">Internettoegang (MCP) of het Tailscale-netwerk aanzetten.</string>
-    <string name="cl_acao_atualizacao">Automatische updates van de launcher</string>
+    <string name="cl_acao_atualizacao">Automatische updates van Sofaly</string>
     <string name="cl_acao_atualizacao_det">Installeert de nieuwe versie zelf met het scherm uit. Geblokkeerd = meldt het alleen.</string>
     <string name="cl_tema">Thema</string>
     <string name="cl_clima">Weer</string>

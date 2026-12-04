@@ -29,7 +29,7 @@
     <string name="sync_sair">Von %1$s abmelden</string>
     <string name="sync_bloqueado">Pausiert: Gastmodus oder ein Kinderprofil ist an.</string>
     <string name="sync_outro_perfil">Pausiert: die Synchronisierung gehört zu einem anderen Profil.</string>
-    <string name="sync_trakt_cheia">Deine Trakt-Liste ist voll (kostenlose Konten fassen 100). Der Launcher macht nur auf dem Fernseher weiter.</string>
+    <string name="sync_trakt_cheia">Deine Trakt-Liste ist voll (kostenlose Konten fassen 100). Sofaly macht nur auf dem Fernseher weiter.</string>
     <string name="sync_ligado">An</string>
     <string name="sync_desligado">Aus</string>
     <string name="sync_fonte_trakt">Daten von Trakt (trakt.tv)</string>

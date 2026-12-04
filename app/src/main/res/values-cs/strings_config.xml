@@ -107,7 +107,7 @@
     <string name="cl_acao_permissoes_det">Z panelu. Odebrání oprávnění se nikdy neptá.</string>
     <string name="cl_acao_abrir_fora">Otevřít televizor mimo domov</string>
     <string name="cl_acao_abrir_fora_det">Zapnutí přístupu přes internet (MCP) nebo sítě Tailscale.</string>
-    <string name="cl_acao_atualizacao">Automatické aktualizace launcheru</string>
+    <string name="cl_acao_atualizacao">Automatické aktualizace Sofaly</string>
     <string name="cl_acao_atualizacao_det">Nainstaluje novou verzi sám s vypnutou obrazovkou. Blokováno = jen upozorní.</string>
     <string name="cl_tema">Motiv</string>
     <string name="cl_clima">Počasí</string>

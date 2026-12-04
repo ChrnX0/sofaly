@@ -39,7 +39,7 @@
     <string name="cfg2_sec_visitas">Επισκέπτες</string>
     <string name="cfg2_sec_celular">Από το κινητό</string>
     <string name="cfg2_sec_ferramentas">Εργαλεία</string>
-    <string name="cfg2_sec_ocultos_sistema">Εφαρμογές συστήματος κρυμμένες από τον launcher</string>
+    <string name="cfg2_sec_ocultos_sistema">Εφαρμογές συστήματος κρυμμένες από τη Sofaly</string>
     <string name="cfg2_apps_visita_det">Επιλέξτε ποιες εφαρμογές εξαφανίζονται όσο είναι ενεργή η λειτουργία επισκέπτη</string>
     <string name="cfg2_apps_visita_sub">αυτές εξαφανίζονται όσο είναι ενεργή η λειτουργία επισκέπτη</string>
     <string name="cfg2_some_visita">κρυφή για επισκέπτες</string>
@@ -53,7 +53,7 @@
     <string name="oc_aparece">στην αρχική οθόνη</string>
     <string name="oc_aviso_titulo">Η εφαρμογή κρύφτηκε</string>
     <string name="oc_aviso">Για να εμφανιστεί ξανά: Ρυθμίσεις › Αρχική οθόνη › Κρυφές εφαρμογές</string>
-    <string name="extras_LER_FOCO">Ανάγνωση φωναχτά του επιλεγμένου, σε κάθε οθόνη του launcher</string>
+    <string name="extras_LER_FOCO">Ανάγνωση φωναχτά του επιλεγμένου, σε κάθε οθόνη της Sofaly</string>
     <!-- Ideia 44: sugestões -->
     <string name="sug_desligar_titulo">Να κλείνει μόνη της η τηλεόραση;</string>
     <string name="sug_desligar">Η τηλεόραση ήταν ανοιχτή μετά τα μεσάνυχτα %1$d νύχτες αυτή την εβδομάδα. Να κλείνει μετά από 2 ώρες χωρίς χρήση του τηλεχειριστηρίου; (Προειδοποιεί 60 δευτερόλεπτα πριν.)</string>
@@ -66,7 +66,7 @@
     <string name="sug_feito">Για αλλαγή αργότερα: Ρυθμίσεις › Οθόνη και ενέργεια</string>
     <!-- Ideia 47: tamanho do texto -->
     <string name="tt_titulo">Μέγεθος κειμένου</string>
-    <string name="tt_det">Σε κάθε οθόνη του launcher. Ταινίες, σειρές και ζωντανή TV ήταν ήδη μεγαλύτερα και μεγαλώνουν μαζί</string>
+    <string name="tt_det">Σε κάθε οθόνη της Sofaly. Ταινίες, σειρές και ζωντανή TV ήταν ήδη μεγαλύτερα και μεγαλώνουν μαζί</string>
     <string name="tt_normal">Κανονικό</string>
     <string name="tt_grande">Μεγάλο</string>
     <string name="tt_maior">Μεγαλύτερο</string>

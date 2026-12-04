@@ -19,7 +19,7 @@
     <string name="cfg_atualizar_det">Versio %1$s · %2$s</string>
     <string name="cfg_procurando">tarkistetaan GitHubia…</string>
     <string name="cfg_instalar">Asenna versio %1$d nyt</string>
-    <string name="cfg_instalar_det">Launcher sulkeutuu ja palaa itsestään muutamassa sekunnissa</string>
+    <string name="cfg_instalar_det">Sofaly sulkeutuu ja palaa itsestään muutamassa sekunnissa</string>
     <string name="cfg_instalando">ladataan ja tarkistetaan…</string>
     <string name="cfg_sec_rede">Verkko</string>
     <string name="cfg_dns">Yksityinen DNS</string>
@@ -39,7 +39,7 @@
     <string name="cfg_parear">Parita ilman PC:tä</string>
     <string name="cfg_parear_det">Avaa Androidin paritusnäytön ja sen päälle launcherin näppäimistön</string>
     <string name="cfg_acess_off">launcherin esteettömyyspalvelu on pois päältä</string>
-    <string name="cfg_versao">Launcherin versio</string>
+    <string name="cfg_versao">Sofalyn versio</string>
     <string name="cfg_desconhecida">tuntematon</string>
     <string name="cfg_depuracao">Langaton virheenkorjaus</string>
     <string name="cfg_depuracao_on">launcher pitää sen päällä</string>
@@ -394,10 +394,10 @@
     <string name="diag_sem_perm">Ei oikeutta lukea muiden sovellusten kaatumisia</string>
     <string name="diag_sem_perm_det">Launcher myöntää itselleen READ_LOGS- ja DUMP-oikeudet omalla komentotulkillaan; odota muutama minuutti tai käynnistä TV uudelleen</string>
     <string name="diag_nada">ei mitään tallennettu</string>
-    <string name="diag_erros">Launcherin virheet (sen tallentamat)</string>
+    <string name="diag_erros">Sofalyn virheet (Sofalyn itse tallentamat)</string>
     <string name="diag_sem_erros">Ei tallennettuja virheitä</string>
-    <string name="diag_sem_erros_det">Launcher säilyttää täällä viimeiset %1$d kaatumistaan</string>
-    <string name="diag_erro">Launcherin virhe</string>
+    <string name="diag_sem_erros_det">Sofaly säilyttää täällä viimeiset %1$d kaatumistaan</string>
+    <string name="diag_erro">Sofalyn virhe</string>
     <string name="diag_apagar">Poista tallennetut virheet</string>
     <string name="diag_apagar_det">Tyhjentää yllä olevan luettelon (ei koske muuhun)</string>
     <string name="diag_app_ok">Ei kaatumisia, jumiutumisia tai epänormaaleja lopetuksia viimeisten 7 päivän aikana.\n\nJos sovellus avautuu mutta ei lataa mitään, ongelma on yleensä verkossa: katso edellisen näytön Verkko-osio.</string>
@@ -427,7 +427,7 @@
     <string name="vig_aviso_titulo">Päivitys keskeytetty</string>
     <string name="vig_pausada">versio %1$d kaatui kahdesti heti asennuksen jälkeen · automaattinen päivitys odottaa seuraavaa</string>
     <string name="vig_pausada_tela">versio %1$d kaatui kahdesti heti asennuksen jälkeen · ”%2$s” pysyy pois päältä seuraavaan asti</string>
-    <string name="vig_tela_bloqueada">Tämä näyttö on pois päältä seuraavaan päivitykseen asti (se kaatoi launcherin)</string>
+    <string name="vig_tela_bloqueada">Tämä näyttö on pois päältä seuraavaan päivitykseen asti (se kaatoi Sofalyn)</string>
     <string name="cfg_vig_liberar">Vikasietotila</string>
     <!-- Universal player (06/11/2026) -->
     <string name="home_voz_indisponivel">Puhehaku ei avautunut tällä TV:llä</string>
@@ -652,7 +652,7 @@
     <string name="pr_dispensar">Hylkää</string>
     <string name="pr_ontem">eilen</string>
     <string name="pr_agora">nyt</string>
-    <string name="pr_configuracoes">Launcherin asetukset</string>
+    <string name="pr_configuracoes">Sofalyn asetukset</string>
     <string name="pr_tocar_pausar">Toista tai tauko</string>
     <string name="pr_proxima">Seuraava</string>
     <string name="pr_tocando">toistetaan</string>

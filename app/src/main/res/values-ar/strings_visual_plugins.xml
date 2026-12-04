@@ -17,7 +17,7 @@
     <string name="wp_sem_cert">تعذرت قراءة توقيع هذه الإضافة.</string>
     <string name="wp_nenhum_fundo">لا توجد إضافة خلفية بعد. انظر أدناه من أين تحصل عليها.</string>
     <string name="wp_nenhum_icone">لا توجد حزمة أيقونات بعد. انظر أدناه من أين تحصل عليها.</string>
-    <string name="wp_icones_det">تبقى مجمّدة: يحتفظ المشغّل بنسخة من الأيقونات التي يستخدمها.</string>
+    <string name="wp_icones_det">تبقى مجمّدة: يحتفظ Sofaly بنسخة من الأيقونات التي يستخدمها.</string>
     <string name="wp_usar_icones">استخدام</string>
     <string name="wp_instalado">مثبّت</string>
     <string name="wp_instalar">تثبيت</string>

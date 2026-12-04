@@ -4,7 +4,7 @@
      when a menu path or a key changes, change it here too. -->
 <resources>
     <string name="aj_aba">Trợ giúp</string>
-    <string name="aj_aba_det">Hướng dẫn: launcher làm gì và cách dùng, thiết lập từng phần</string>
+    <string name="aj_aba_det">Hướng dẫn: Sofaly làm gì và cách dùng, thiết lập từng phần</string>
     <string name="aj_dica_assunto">chủ đề khác</string>
     <string name="aj_dica_rolar">cuộn</string>
     <string name="aj_posicao">%1$d trên %2$d</string>

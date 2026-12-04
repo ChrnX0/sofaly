@@ -107,7 +107,7 @@
     <string name="cl_acao_permissoes_det">Din panou. Retragerea unei permisiuni nu întreabă niciodată.</string>
     <string name="cl_acao_abrir_fora">Deschiderea TV-ului spre exteriorul casei</string>
     <string name="cl_acao_abrir_fora_det">Activarea accesului prin internet (MCP) sau a rețelei Tailscale.</string>
-    <string name="cl_acao_atualizacao">Actualizări automate ale launcherului</string>
+    <string name="cl_acao_atualizacao">Actualizări automate ale Sofaly</string>
     <string name="cl_acao_atualizacao_det">Instalează singur versiunea nouă cu ecranul oprit. Blocat = doar anunță.</string>
     <string name="cl_tema">Temă</string>
     <string name="cl_clima">Vreme</string>
