@@ -16,6 +16,7 @@ import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.home.SplashOverlay
 import br.paulo.tvlauncher.mcp.TunelTailscale
 import br.paulo.tvlauncher.panel.PainelArmazem
+import br.paulo.tvlauncher.backup.MudarDeTv
 import br.paulo.tvlauncher.panel.PainelWeb
 import br.paulo.tvlauncher.panel.PinSeguro
 import br.paulo.tvlauncher.resources.R
@@ -67,11 +68,15 @@ class PainelNoNavegadorFluxoTest {
         // (QR) de outro teste deixa modoPrimeira ligado e, sem PIN, a porta aberta. No CI isso fez os testes que esperam
         // a porta fechada falharem (#1370, 04/12/2026). Começa sempre com tudo desligado.
         PainelWeb::class.java.getDeclaredField("modoPrimeira").apply { isAccessible = true }.setBoolean(PainelWeb, false)
+        // A tela "Trazer de outra TV" (TelasTest a desenha antes, na mesma JVM) também deixa a porta aberta sem PIN
+        // enquanto o convite vale (MudarDeTv.recebendo). Fecha o convite.
+        MudarDeTv.parar(app)
         PainelArmazem.definirLigado(app, false)
         PainelWeb.ajustar(app)
         val ate = System.currentTimeMillis() + 5_000
         while (PainelWeb.ligado() && System.currentTimeMillis() < ate) esperar(100)
-        assertFalse("a porta do painel começa fechada", PainelWeb.ligado())
+        assertFalse("a porta do painel começa fechada (podeLigar=${PainelArmazem.podeLigar(app)}, " +
+            "temPin=${PainelArmazem.temPin(app)}, recebendo=${MudarDeTv.recebendo()})", PainelWeb.ligado())
     }
 
     @After fun fecharPorta() {
