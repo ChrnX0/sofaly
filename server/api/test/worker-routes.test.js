@@ -139,3 +139,19 @@ test('envelope grande demais volta 413 SEM gastar o código', async () => {
   const bom = await celular.pedir(env, 'POST', `/v1/pairing/${code}`, enc('ok'), '9.9.9.9');
   assert.equal(bom.status, 200, 'o código ainda vale depois do 413');
 });
+
+test('rotas assinadas: o limite por rede responde 429 antes de qualquer conferência, e sem o binding nada muda', async () => {
+  const env = ambiente(); const tv = await aparelho();
+  const chaves = [];
+  env.SIGNED_IP_LIMITER = { limit: async ({ key }) => { chaves.push(key); return { success: false }; } };
+  const r = await tv.pedir(env, 'POST', '/v1/inbox/ack', enc('{"ids":[]}'), '2001:db8:1:2:aaaa:bbbb:cccc:dddd');
+  assert.equal(r.status, 429);
+  assert.deepEqual(chaves, ['2001:db8:1:2::/64'], 'IPv6 conta pela rede /64');
+  // Sem assinatura nenhuma também volta 429 (o limite vem antes da conferência).
+  const sem = await worker.fetch(new Request('https://api.sofaly.tv/v1/inbox/pending', { headers: { 'cf-connecting-ip': '9.9.9.9' } }), env, {});
+  assert.equal(sem.status, 429);
+  env.SIGNED_IP_LIMITER = { limit: async () => ({ success: true }) };
+  assert.equal((await tv.pedir(env, 'POST', '/v1/inbox/ack', enc('{"ids":[]}'))).status, 200);
+  delete env.SIGNED_IP_LIMITER;
+  assert.equal((await tv.pedir(env, 'POST', '/v1/inbox/ack', enc('{"ids":["z"]}'))).status, 200);
+});

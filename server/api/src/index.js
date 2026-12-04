@@ -38,7 +38,7 @@ import { handlePodcasts } from './podcasts.js';
 import { handleWeather } from './weather.js';
 import { handleWeatherOpen } from './weatherOpen.js';
 import { handleTranscribe, MAX_B64 } from './transcribe.js';
-import { handleCommunity } from './community.js';
+import { handleCommunity, homeNet } from './community.js';
 import { handleFleetPost, handleFleetSummary } from './fleet.js';
 import { handleRecipes, nightly } from './recipes.js';
 import { handleHold } from './updates.js';
@@ -144,6 +144,13 @@ export default {
       return json({ values: await mailbox(env, publicTxt[1]).readTxt() });
     }
 
+    // Limite por rede ANTES de ler o corpo e de conferir a assinatura (04/12/2026): criar uma chave Ed25519 é de graça, e cada id
+    // novo abria um Durable Object (anti-replay). 300/min por IPv4 (ou /64) sobra para várias casas atrás do mesmo IP (CGNAT);
+    // sem o binding (testes, preview) não limita.
+    if (env.SIGNED_IP_LIMITER) {
+      const { success } = await env.SIGNED_IP_LIMITER.limit({ key: homeNet(ip) });
+      if (!success) return json({ error: 'slow down' }, 429);
+    }
     // Daqui para baixo, só quem assinou. O corpo é lido inteiro porque entra na assinatura (máx. 64 KiB + folga).
     const body = await readCapped(req, 70 * 1024);
     if (body === null) return json({ error: 'too large' }, 413);
