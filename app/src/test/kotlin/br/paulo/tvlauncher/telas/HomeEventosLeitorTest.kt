@@ -265,7 +265,12 @@ class HomeEventosLeitorTest {
         // parada por 2 min, a HOME entra no descanso e a barra some.)
         var viaTemporizador = false
         var diag = ""
-        while (tentativas < 3 && maxScroll == 0) {
+        // Reescrita da descrição pelo próprio app (redesenho da barra: tique, mudança de tamanho, dado novo) não é falha da
+        // rolagem: o texto forçado foi trocado antes de andar. Isso não gasta uma das 3 tentativas "de verdade" (texto
+        // intacto e o temporizador não rolou = defeito do StripLayer); as reescritas têm limite próprio, para o teste
+        // não depender de a CI estar lenta ou rápida (instável em 04/12/2026).
+        var reescritas = 0
+        while (tentativas < 3 && reescritas < 12 && maxScroll == 0) {
             tentativas++
             desc.text = forcado
             passar(200)   // mede e desenha o texto novo
@@ -275,7 +280,8 @@ class HomeEventosLeitorTest {
             metodo("rolar").invoke(strip)
             for (i in 0 until 40) { if (maxScroll > 0 || desc.text.toString() != forcado) break; passar(100) }
             if (maxScroll > 0) viaTemporizador = true
-            diag = "strip.nivel=${strip.nivel} textoIgual=${desc.text.toString() == forcado} animador=${(campo("rolagem").get(strip) as? android.animation.ValueAnimator)?.isRunning}"
+            if (maxScroll == 0 && desc.text.toString() != forcado) { reescritas++; tentativas-- }
+            diag = "reescritas=$reescritas strip.nivel=${strip.nivel} textoIgual=${desc.text.toString() == forcado} animador=${(campo("rolagem").get(strip) as? android.animation.ValueAnimator)?.isRunning}"
         }
         // Sem rede de segurança: se o temporizador de verdade (rolar -> ROLA_ESPERA -> andarTexto) não rolar o texto, a fase
         // falha. Um agendamento perdido é defeito do produto (StripLayer), não do teste.
