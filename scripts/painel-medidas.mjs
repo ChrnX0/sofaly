@@ -104,7 +104,10 @@ function medirPagina(celular) {
   for (const el of controles) {
     const b = el.getBoundingClientRect();
     if (celular) {
-      if (b.width < 24 || b.height < 24) achados.push(`ALVO MENOR QUE 24px (2.5.8 AA) "${nome(el)}" ${Math.round(b.width)}x${Math.round(b.height)}`);
+      // WCAG 2.5.8 isenta o link dentro de uma frase (a altura dele é a da linha de texto).
+      const noTexto = el.matches('a[href]') && getComputedStyle(el).display === 'inline' && !!el.closest('p, li');
+      if (noTexto) { /* isento */ }
+      else if (b.width < 24 || b.height < 24) achados.push(`ALVO MENOR QUE 24px (2.5.8 AA) "${nome(el)}" ${Math.round(b.width)}x${Math.round(b.height)}`);
       else if (b.width < 44 || b.height < 44) achados.push(`ALVO MENOR QUE 44px (2.5.5) "${nome(el)}" ${Math.round(b.width)}x${Math.round(b.height)}`);
       if (el.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea, select') && parseFloat(getComputedStyle(el).fontSize) < 16)
         achados.push(`CAMPO COM LETRA < 16px (o iPhone dá zoom) "${nome(el)}" ${getComputedStyle(el).fontSize}`);
@@ -138,20 +141,26 @@ for (const tema of TEMAS) for (const v of VISOES) {
     await page.waitForTimeout(150);
     const r = await page.evaluate(medirPagina, v.nome === 'celular');
     // Foco visível: Tab até 25 controles e compara contorno/sombra com e sem foco.
-    const semFoco = [];
-    await page.evaluate(() => document.activeElement?.blur());
+    const semFoco = []; let antId = '', armadilha = null;
+    await page.evaluate(() => { document.querySelectorAll('[data-tabvisto]').forEach((e) => { delete e.dataset.tabvisto; }); document.activeElement?.blur(); });
     for (let i = 0; i < 25; i++) {
       await page.keyboard.press('Tab');
       const f = await page.evaluate(() => {
         const el = document.activeElement; if (!el || el === document.body) return null;
         const s = getComputedStyle(el);
         const visto = (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || (s.boxShadow && s.boxShadow !== 'none');
-        return { visto, nome: (el.getAttribute('aria-label') || el.textContent || el.tagName).replace(/\s+/g, ' ').trim().slice(0, 40) };
+        const rc = el.getBoundingClientRect(); el.dataset.tabvisto = (+(el.dataset.tabvisto || 0) + 1); el.dataset.tabid ||= String(Math.random());
+        return { visto, topo: Math.round(rc.top + scrollY), vezes: +el.dataset.tabvisto, id: el.dataset.tabid, partes: el.matches('input[type=time],input[type=date],input[type=datetime-local],input[type=month],input[type=week]'), // hora/dia: o Tab anda entre os pedaços do mesmo campo
+           nome: (el.getAttribute('aria-label') || el.textContent || el.tagName).replace(/\s+/g, ' ').trim().slice(0, 40) };
       });
       if (!f) break;
       if (!f.visto) semFoco.push(f.nome);
+      // Deu a volta no documento (voltou a um controle já visto): fim. Travou = o Tab não saiu do mesmo controle.
+      if (f.vezes > 1 && !f.partes) { if (antId === f.id) armadilha = f.nome; break; }
+      antId = f.id;
     }
     if (semFoco.length) r.achados.push(`FOCO INVISÍVEL ao usar Tab (2.4.7): ${[...new Set(semFoco)].slice(0, 6).map((n) => `"${n}"`).join(', ')}`);
+    if (armadilha) r.achados.push(`ARMADILHA DE TECLADO (2.1.2): o Tab não sai de "${armadilha}"`);
     const chave = `${tema}/${v.nome}/${p}`;
     tudo[chave] = r;
     await page.screenshot({ path: path.join(SAIDA, `${tema}-${v.nome}-${p}.png`), fullPage: true });
@@ -173,3 +182,9 @@ for (const [a, ks] of [...porAchado].sort((x, y) => y[1].length - x[1].length)) 
 fs.writeFileSync(path.join(SAIDA, 'medidas.json'), JSON.stringify(tudo, null, 1));
 fs.writeFileSync(path.join(SAIDA, 'relatorio.md'), md.join('\n') + '\n');
 console.log(md.slice(0, 120).join('\n'));
+// --reprova (Sofy, 04/12/2026): o que a norma pede e a CI ainda não cobrava sai com código 1: contraste, foco invisível
+// ao usar Tab e alvo menor que 24 px no celular. O resto (44 px, grade, escala) continua só relatório.
+if (args.includes('--reprova')) {
+  const graves = [...porAchado.keys()].filter((a) => /^(CONTRASTE|FOCO INVISÍVEL|ARMADILHA DE TECLADO|ALVO MENOR QUE 24px)/.test(a));
+  if (graves.length) { console.error('\nREPROVADO (acessibilidade):\n' + graves.map((a) => '- ' + a).join('\n')); process.exit(1); }
+}
