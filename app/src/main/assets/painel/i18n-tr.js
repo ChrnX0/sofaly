@@ -2392,6 +2392,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"Bu kopya indirilsin mi?",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Kopya, gece yedeği parolasıyla kilitlenmiş parolalar ve erişimler içerir: parola olmadan dosya açılmaz.",
 "Restaurar uma cópia desta TV?":"Bu TV’deki bir kopya geri yüklensin mi?",
+"Só funciona com o launcher como dono da TV (Device Owner)":"Yalnızca başlatıcı TV'nin sahibi olduğunda çalışır (Device Owner)",
 "Descanso de tela":"Ekran koruyucu",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"Kumandaya kimse dokunmazsa ana ekrandan duvar kâğıdı dışında her şey kaybolur ve ekran koruyucu gelir. Sonra duvar kâğıdı TV kapanana kadar kararır (hemen aşağıdaki “Kendiliğinden kapan” süresi).",
 "Quando a TV fica parada na home":"TV ana ekranda beklerken",

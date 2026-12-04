@@ -2392,6 +2392,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"Ladda ner den här kopian?",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Kopian innehåller lösenord och inloggningar, låsta med lösenordet för nattbackupen: utan det går filen inte att öppna.",
 "Restaurar uma cópia desta TV?":"Återställa en kopia från den här tv:n?",
+"Só funciona com o launcher como dono da TV (Device Owner)":"Fungerar bara när startprogrammet är TV:ns ägare (Device Owner)",
 "Descanso de tela":"Skärmsläckare",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"När ingen rör fjärrkontrollen försvinner allt från hemskärmen utom bakgrunden och skärmsläckaren kommer. Sedan mörknar bakgrunden tills tv:n stängs av (tiden i ”Stäng av själv”, strax nedanför).",
 "Quando a TV fica parada na home":"När tv:n står kvar på hemskärmen",

@@ -2392,6 +2392,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"Завантажити цю копію?",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"У копії є паролі та доступи, закриті паролем нічної копії: без нього файл не відкриється.",
 "Restaurar uma cópia desta TV?":"Відновити копію з цього телевізора?",
+"Só funciona com o launcher como dono da TV (Device Owner)":"Працює, лише якщо лаунчер — власник телевізора (Device Owner)",
 "Descanso de tela":"Заставка",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"Коли ніхто не торкається пульта, з головного екрана зникає все, крім шпалер, і вмикається заставка. Потім шпалери темнішають, доки телевізор не вимкнеться (час із «Вимикатися самому», нижче).",
 "Quando a TV fica parada na home":"Коли телевізор стоїть на головному екрані",

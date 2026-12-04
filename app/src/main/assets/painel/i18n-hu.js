@@ -2392,6 +2392,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"Letöltöd ezt a másolatot?",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"A másolat jelszavakat és hozzáféréseket tartalmaz, az éjszakai mentés jelszavával lezárva: nélküle a fájl nem nyílik meg.",
 "Restaurar uma cópia desta TV?":"Visszaállítasz egy másolatot erről a tévéről?",
+"Só funciona com o launcher como dono da TV (Device Owner)":"Csak akkor működik, ha a launcher a tévé tulajdonosa (Device Owner)",
 "Descanso de tela":"Képernyővédő",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"Ha senki nem nyúl a távirányítóhoz, a kezdőképernyőről a háttérkép kivételével minden eltűnik, és bejön a képernyővédő. Ezután a háttérkép sötétedik, amíg a tévé ki nem kapcsol (a lent lévő „Magától kikapcsol” ideje).",
 "Quando a TV fica parada na home":"Amikor a tévé a kezdőképernyőn áll",

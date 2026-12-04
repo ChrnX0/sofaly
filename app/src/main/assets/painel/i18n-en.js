@@ -2392,6 +2392,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"Download this copy?",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"The copy carries passwords and logins, locked with the nightly backup password: without it the file won't open.",
 "Restaurar uma cópia desta TV?":"Restore a copy from this TV?",
+"Só funciona com o launcher como dono da TV (Device Owner)":"Only works with the launcher as the TV's owner (Device Owner)",
 "Descanso de tela":"Screensaver",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"When nobody touches the remote, everything leaves the home except the wallpaper, and the screensaver comes in. Then the wallpaper dims until the TV turns off (the “Turn off by itself” time, just below).",
 "Quando a TV fica parada na home":"When the TV sits on the home",

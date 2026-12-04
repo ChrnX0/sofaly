@@ -2392,6 +2392,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"Λήψη αυτού του αντιγράφου;",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Το αντίγραφο περιέχει κωδικούς και προσβάσεις, κλειδωμένα με τον κωδικό του νυχτερινού αντιγράφου: χωρίς αυτόν το αρχείο δεν ανοίγει.",
 "Restaurar uma cópia desta TV?":"Επαναφορά αντιγράφου από αυτή την τηλεόραση;",
+"Só funciona com o launcher como dono da TV (Device Owner)":"Λειτουργεί μόνο όταν το launcher είναι κάτοχος της τηλεόρασης (Device Owner)",
 "Descanso de tela":"Προφύλαξη οθόνης",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"Όταν κανείς δεν αγγίζει το τηλεχειριστήριο, όλα φεύγουν από την αρχική εκτός από την ταπετσαρία και εμφανίζεται η προφύλαξη. Μετά η ταπετσαρία σκουραίνει μέχρι να κλείσει η TV (ο χρόνος του «Αυτόματο κλείσιμο», ακριβώς από κάτω).",
 "Quando a TV fica parada na home":"Όταν η TV μένει στην αρχική",

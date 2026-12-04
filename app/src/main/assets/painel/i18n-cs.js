@@ -2392,6 +2392,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"Stáhnout tuto kopii?",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Kopie obsahuje hesla a přístupy, zamčené heslem noční zálohy: bez něj se soubor neotevře.",
 "Restaurar uma cópia desta TV?":"Obnovit kopii z této televize?",
+"Só funciona com o launcher como dono da TV (Device Owner)":"Funguje jen tehdy, když je launcher vlastníkem televize (Device Owner)",
 "Descanso de tela":"Spořič obrazovky",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"Když nikdo nesahá na ovladač, z domovské obrazovky zmizí vše kromě tapety a spustí se spořič. Pak tapeta tmavne, dokud se TV nevypne (čas z „Vypnout se sama“, hned níže).",
 "Quando a TV fica parada na home":"Když TV zůstane na domovské obrazovce",

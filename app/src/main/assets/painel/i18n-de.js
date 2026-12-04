@@ -2392,6 +2392,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"Diese Kopie herunterladen?",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Die Kopie enthält Passwörter und Zugänge, verschlossen mit dem Passwort der nächtlichen Sicherung: ohne es lässt sich die Datei nicht öffnen.",
 "Restaurar uma cópia desta TV?":"Eine Kopie von diesem Fernseher wiederherstellen?",
+"Só funciona com o launcher como dono da TV (Device Owner)":"Funktioniert nur, wenn der Launcher Geräteinhaber des Fernsehers ist (Device Owner)",
 "Descanso de tela":"Bildschirmschoner",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"Wenn niemand die Fernbedienung benutzt, verschwindet alles vom Startbildschirm außer dem Hintergrund, und der Bildschirmschoner erscheint. Danach wird der Hintergrund dunkler, bis sich der Fernseher ausschaltet (die Zeit von „Selbst ausschalten“, gleich darunter).",
 "Quando a TV fica parada na home":"Wenn der Fernseher auf dem Startbildschirm bleibt",

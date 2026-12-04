@@ -2392,6 +2392,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"Ladataanko tämä kopio?",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Kopio sisältää salasanoja ja käyttöoikeuksia, lukittuna yövarmuuskopion salasanalla: ilman sitä tiedosto ei aukea.",
 "Restaurar uma cópia desta TV?":"Palautetaanko kopio tästä televisiosta?",
+"Só funciona com o launcher como dono da TV (Device Owner)":"Toimii vain, kun käynnistin on television omistaja (Device Owner)",
 "Descanso de tela":"Näytönsäästäjä",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"Kun kukaan ei koske kaukosäätimeen, aloitusnäytöltä katoaa kaikki paitsi taustakuva ja näytönsäästäjä alkaa. Sitten taustakuva himmenee, kunnes TV sammuu (alla olevan ”Sammu itsestään” -ajan mukaan).",
 "Quando a TV fica parada na home":"Kun TV jää aloitusnäytölle",

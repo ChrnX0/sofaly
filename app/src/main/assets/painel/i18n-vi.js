@@ -2392,6 +2392,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"Tải bản sao này xuống?",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Bản sao chứa mật khẩu và quyền truy cập, được khóa bằng mật khẩu sao lưu ban đêm: không có mật khẩu thì không mở được tệp.",
 "Restaurar uma cópia desta TV?":"Khôi phục bản sao trên TV này?",
+"Só funciona com o launcher como dono da TV (Device Owner)":"Chỉ hoạt động khi trình khởi chạy là chủ sở hữu TV (Device Owner)",
 "Descanso de tela":"Màn hình chờ",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"Khi không ai chạm vào điều khiển, mọi thứ biến khỏi màn hình chính trừ hình nền, rồi màn hình chờ xuất hiện. Sau đó hình nền tối dần cho đến khi TV tắt (thời gian “Tự tắt” ngay bên dưới).",
 "Quando a TV fica parada na home":"Khi TV đứng yên ở màn hình chính",

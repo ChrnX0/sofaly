@@ -2392,6 +2392,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"Pobrać tę kopię?",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Kopia zawiera hasła i dostępy, zablokowane hasłem nocnej kopii zapasowej: bez niego pliku nie da się otworzyć.",
 "Restaurar uma cópia desta TV?":"Przywrócić kopię z tego telewizora?",
+"Só funciona com o launcher como dono da TV (Device Owner)":"Działa tylko wtedy, gdy launcher jest właścicielem telewizora (Device Owner)",
 "Descanso de tela":"Wygaszacz",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"Gdy nikt nie używa pilota, z ekranu głównego znika wszystko oprócz tapety i włącza się wygaszacz. Potem tapeta ciemnieje, aż telewizor się wyłączy (czas z „Wyłącz sam”, poniżej).",
 "Quando a TV fica parada na home":"Gdy telewizor stoi na ekranie głównym",

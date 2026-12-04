@@ -2392,6 +2392,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"هل تريد تنزيل هذه النسخة؟",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"تحمل النسخة كلمات مرور وبيانات دخول، مقفلة بكلمة مرور النسخ الاحتياطي الليلي: بدونها لا يُفتح الملف.",
 "Restaurar uma cópia desta TV?":"هل تريد استعادة نسخة من هذا التلفزيون؟",
+"Só funciona com o launcher como dono da TV (Device Owner)":"يعمل فقط عندما يكون المشغّل مالك التلفزيون (Device Owner)",
 "Descanso de tela":"شاشة التوقف",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"عندما لا يلمس أحد جهاز التحكم، يختفي كل شيء من الشاشة الرئيسية إلا الخلفية، وتظهر شاشة التوقف. ثم تخفت الخلفية حتى يُطفأ التلفاز (مدة «إطفاء تلقائي» أدناه).",
 "Quando a TV fica parada na home":"عندما يبقى التلفاز على الشاشة الرئيسية",

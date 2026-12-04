@@ -2392,6 +2392,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"Deze kopie downloaden?",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"De kopie bevat wachtwoorden en toegang, vergrendeld met het wachtwoord van de nachtelijke back-up: zonder dat gaat het bestand niet open.",
 "Restaurar uma cópia desta TV?":"Een kopie van deze tv herstellen?",
+"Só funciona com o launcher como dono da TV (Device Owner)":"Werkt alleen als de launcher eigenaar van de tv is (Device Owner)",
 "Descanso de tela":"Schermbeveiliging",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"Als niemand de afstandsbediening aanraakt, verdwijnt alles van het startscherm behalve de achtergrond en start de schermbeveiliging. Daarna wordt de achtergrond donkerder tot de tv uitgaat (de tijd van ‘Vanzelf uitzetten’, hieronder).",
 "Quando a TV fica parada na home":"Als de tv op het startscherm blijft staan",

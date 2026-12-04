@@ -2392,6 +2392,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"Unduh salinan ini?",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Salinan ini berisi kata sandi dan akses, dikunci dengan kata sandi cadangan malam: tanpanya file tidak bisa dibuka.",
 "Restaurar uma cópia desta TV?":"Pulihkan salinan dari TV ini?",
+"Só funciona com o launcher como dono da TV (Device Owner)":"Hanya berfungsi jika launcher menjadi pemilik TV (Device Owner)",
 "Descanso de tela":"Screensaver",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"Jika tidak ada yang menyentuh remote, semua hilang dari layar utama kecuali wallpaper, lalu screensaver muncul. Kemudian wallpaper meredup sampai TV mati (waktu “Mati sendiri”, tepat di bawah).",
 "Quando a TV fica parada na home":"Saat TV diam di layar utama",

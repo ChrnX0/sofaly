@@ -2392,6 +2392,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"Descărcați această copie?",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"Copia conține parole și accese, blocate cu parola copiei de noapte: fără ea fișierul nu se deschide.",
 "Restaurar uma cópia desta TV?":"Restaurați o copie de pe acest televizor?",
+"Só funciona com o launcher como dono da TV (Device Owner)":"Funcționează doar cu launcherul ca proprietar al televizorului (Device Owner)",
 "Descanso de tela":"Economizor de ecran",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"Când nimeni nu atinge telecomanda, de pe ecranul principal dispare totul în afară de fundal și pornește economizorul. Apoi fundalul se întunecă până se oprește televizorul (timpul de la „Se oprește singur”, mai jos).",
 "Quando a TV fica parada na home":"Când televizorul stă pe ecranul principal",

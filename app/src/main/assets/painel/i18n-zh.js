@@ -2392,6 +2392,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"下载这份副本？",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"副本包含密码和登录信息，已用夜间备份密码锁定：没有密码就无法打开文件。",
 "Restaurar uma cópia desta TV?":"从这台电视的副本恢复？",
+"Só funciona com o launcher como dono da TV (Device Owner)":"仅在启动器是电视的设备所有者（Device Owner）时有效",
 "Descanso de tela":"屏保",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"没人碰遥控器时，主屏幕上除壁纸外的内容都会消失，进入屏保。之后壁纸逐渐变暗，直到电视关闭（即下方“自动关机”的时间）。",
 "Quando a TV fica parada na home":"电视停在主屏幕时",

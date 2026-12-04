@@ -2392,6 +2392,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"यह कॉपी डाउनलोड करें?",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"कॉपी में पासवर्ड और एक्सेस हैं, जो रात के बैकअप के पासवर्ड से लॉक हैं: उसके बिना फ़ाइल नहीं खुलती।",
 "Restaurar uma cópia desta TV?":"इस टीवी की कॉपी रीस्टोर करें?",
+"Só funciona com o launcher como dono da TV (Device Owner)":"केवल तभी काम करता है जब लॉन्चर टीवी का स्वामी (Device Owner) हो",
 "Descanso de tela":"स्क्रीनसेवर",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"जब कोई रिमोट नहीं छूता, तो होम से वॉलपेपर के सिवा सब हट जाता है और स्क्रीनसेवर आता है। फिर वॉलपेपर धीरे-धीरे धुंधला होता है जब तक TV बंद न हो (नीचे “अपने आप बंद हो” का समय)।",
 "Quando a TV fica parada na home":"जब TV होम पर रुका रहे",

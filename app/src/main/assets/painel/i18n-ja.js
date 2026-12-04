@@ -2392,6 +2392,7 @@ traduzirPainelCom({T:{
 "Baixar esta cópia?":"このコピーをダウンロードしますか？",
 "A cópia leva senhas e acessos, trancados com a senha do backup noturno: sem ela o arquivo não abre.":"コピーにはパスワードやログイン情報が含まれ、夜間バックアップのパスワードでロックされています。パスワードがないとファイルは開けません。",
 "Restaurar uma cópia desta TV?":"このテレビのコピーから復元しますか？",
+"Só funciona com o launcher como dono da TV (Device Owner)":"ランチャーがテレビの所有者（Device Owner）のときだけ機能します",
 "Descanso de tela":"スクリーンセーバー",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"リモコンを誰も触らないと、壁紙以外はホームから消えてスクリーンセーバーになります。その後、テレビの電源が切れるまで壁紙が暗くなります（すぐ下の「自動で電源オフ」の時間）。",
 "Quando a TV fica parada na home":"テレビがホームのままのとき",
