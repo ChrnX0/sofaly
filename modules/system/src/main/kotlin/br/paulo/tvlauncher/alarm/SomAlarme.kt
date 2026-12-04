@@ -64,6 +64,9 @@ object SomAlarme {
                 m.setOnPreparedListener { avisar(it) }
                 m.setOnErrorListener { p, o, extra ->
                     Log.w("TvLauncher.Alarme", "som $som falhou: erro $o/$extra")
+                    // Já entregue (tocando): não solta. A tela segue com ele (rampa: setVolume num player solto lança
+                    // IllegalStateException e derrubava o alarme, ex.: mediaserver reiniciou); fica como era antes.
+                    if (avisou) return@setOnErrorListener false
                     p.release(); avisar(null); true
                 }
                 m.prepareAsync()
