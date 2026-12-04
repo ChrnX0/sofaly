@@ -129,10 +129,6 @@ class HomeEventosLeitorTest {
         return m
     }
 
-    // TEMPORARIO (prova de estabilidade, #1404): repete o teste; sai antes do merge.
-    @Test fun repetir2() = eventosDeAcessibilidadeNaHome()
-    @Test fun repetir3() = eventosDeAcessibilidadeNaHome()
-
     @Test fun eventosDeAcessibilidadeNaHome() {
         InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
         semRede()
