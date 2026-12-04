@@ -70,7 +70,7 @@
     <string name="grv_dica_segurar">удерживайте OK</string>
     <string name="grv_dica_apagar">удалить</string>
     <string name="lb_me_avise">Напомнить</string>
-    <string name="lb_trocar_sozinho">Переключить самому при начале</string>
+    <string name="lb_trocar_sozinho">Переключать автоматически при начале</string>
     <string name="lb_troca_sobre">Переключение канала</string>
     <string name="lb_troca_em">Начинается сейчас на %1$s</string>
     <string name="lb_trocar_agora">Переключить сейчас (%1$d)</string>

@@ -62,7 +62,12 @@ class PainelActivity : Activity() {
         if (Visual.claro) window.decorView.systemUiVisibility = android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
         window.navigationBarColor = Visual.FUNDO
         val ip = intent.getStringExtra(EXTRA_IP)
-        tv = Tvs.porChave(this, intent.getStringExtra(EXTRA_CHAVE)) ?: Tvs.porIp(this, ip) ?: ip?.takeIf { Pareamento.privado(it) }?.let { Pareamento.Tv("TV", it) } ?: run { finish(); return }
+        // Checklist 403 (03/12/2026): a TV achada na rede (não salva) vem com a chave "ip:|<ip>". Procurar pelo IP aqui
+        // pegava OUTRA TV salva que já usou aquele IP (outra casa, ou o roteador trocou os IPs) e abria o https dela com o
+        // certificado dela: "outro certificado" e nunca a página do PIN. Com a chave, só a TV salva com ela; senão, o http.
+        val chave = intent.getStringExtra(EXTRA_CHAVE)
+        tv = Tvs.porChave(this, chave) ?: (if (chave == null) Tvs.porIp(this, ip) else null)
+            ?: ip?.takeIf { Pareamento.privado(it) }?.let { Pareamento.Tv("TV", it) } ?: run { finish(); return }
         web = WebView(this).apply {
             setBackgroundColor(Visual.FUNDO)
             settings.javaScriptEnabled = true      // o painel é uma página com scripts

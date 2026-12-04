@@ -205,4 +205,24 @@ class PhotoBackgroundBakedTest {
         assertTrue("pronta depois do 1º quadro", primeira != null)
         assertTrue("2º quadro reaproveita a imagem", campo.get(v) === primeira)
     }
+
+    /** Redução candidata fundo_opaco (EXTRAS home_pecas, 03/12/2026): a imagem pronta sai marcada opaca e com a mesma cara. */
+    @Test fun fundoOpacoMesmaCara() {
+        val campo = PhotoBackground::class.java.getDeclaredField("pronta").apply { isAccessible = true }
+        val antes = Bitmap.createBitmap(480, 270, Bitmap.Config.ARGB_8888)
+        val v0 = fundo(480, 270); v0.draw(Canvas(antes))
+        assertTrue("sem a redução a imagem segue com alfa (como sempre foi)", (campo.get(v0) as Bitmap).hasAlpha())
+        try {
+            br.paulo.tvlauncher.home.HomeDrawDebug.comando(null, "fundo_opaco")
+            val depois = Bitmap.createBitmap(480, 270, Bitmap.Config.ARGB_8888)
+            val v = fundo(480, 270); v.draw(Canvas(depois))
+            assertTrue("com fundo_opaco a imagem pronta é opaca", !(campo.get(v) as Bitmap).hasAlpha())
+            var pior = 0
+            for (y in 0 until 270) for (x in 0 until 480) for (s in intArrayOf(24, 16, 8, 0)) {
+                val d = kotlin.math.abs(((antes.getPixel(x, y) shr s) and 0xFF) - ((depois.getPixel(x, y) shr s) and 0xFF))
+                if (d > pior) pior = d
+            }
+            assertTrue("mesma cara (diferença $pior)", pior <= 1)
+        } finally { br.paulo.tvlauncher.home.HomeDrawDebug.comando(null, null) }
+    }
 }

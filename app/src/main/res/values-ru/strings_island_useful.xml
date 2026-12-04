@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
+<resources>
+    <string name="sh_ilha_clima">Смена погоды на заставке</string>
+    <string name="sh_ilha_clima_det">Сообщает, когда дождь должен начаться или закончиться в ближайшие 3 часа.</string>
+    <string name="sh_ilha_contagem">Обратный отсчёт на заставке</string>
+    <string name="sh_ilha_contagem_det">В последний час перед событием или отмеченной передачей показывает, сколько осталось: «через 25 мин».</string>
+    <string name="sh_ilha_amanha">Завтрашнее событие на заставке</string>
+    <string name="sh_ilha_amanha_det">Вечером, с 18:00, показывает первое событие из завтрашнего календаря.</string>
+    <string name="sh_em_min">через %1$d мин</string>
+    <string name="sh_chuva_as">Дождь около %1$s</string>
+    <string name="sh_chuva_para">Дождь закончится около %1$s</string>
+</resources>

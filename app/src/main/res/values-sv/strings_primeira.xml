@@ -3,7 +3,7 @@
 <resources>
     <string name="pc_titulo">Konfigurera med telefonen</string>
     <string name="pc_linha_det">Rekommenderas. Rikta telefonkameran mot en kod och bli klar med några korta steg: PIN-kod, språk, direkt-tv, stad och filmtjänster.</string>
-    <string name="pc_instrucoes">Rikta telefonkameran mot koden här bredvid. Telefonen öppnar en kort konfiguration steg för steg.\n\nTelefonen måste vara på hemmets wifi. Håll den här skärmen öppen tills du skapat PIN-koden på telefonen (%1$s kvar).</string>
+    <string name="pc_instrucoes">Rikta telefonkameran mot koden här bredvid. Telefonen öppnar en kort konfiguration steg för steg.\n\nTelefonen måste vara på hemmets Wi-Fi. Håll den här skärmen öppen tills du skapat PIN-koden på telefonen (%1$s kvar).</string>
     <string name="pc_entrou">Fortsätt på telefonen.</string>
     <string name="pc_venceu">Koden har gått ut.\nTryck på \"%1$s\" för att visa en ny.</string>
     <string name="pc_sem_rede">Tv:n är inte på något nätverk.\nAnslut den till hemmets wifi och försök igen.</string>

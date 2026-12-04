@@ -36,12 +36,24 @@ object Tvs {
         val c = ctx.getSharedPreferences("controle", Context.MODE_PRIVATE)
         if (c.getString("ultima", null) == de) c.edit().putString("ultima", para).apply()   // ApiTv.ultima
     }
-    /** Esquecer apaga também o acesso: a chave de aparelho, as chaves do relay e a "última TV" (revisor 26/11). */
+    /**
+     * Esquecer apaga também o acesso: a chave de aparelho, as chaves do relay e a "última TV" (revisor 26/11), e ainda o
+     * "já perguntou fora de casa", o que o [ApiTv] lembra desta TV na memória e o cookie da sessão do painel (checklist
+     * 404, 03/12/2026). Só no celular: quem tira o acesso na TV é o painel dela, em "Celulares com acesso".
+     * A "última TV" é conferida ANTES de tirar a TV da lista: [ApiTv.ultima] procura na lista, e depois de regravada ela
+     * não achava mais nada, então a notificação do controle e a "última TV" ficavam para uma TV esquecida (caça 03/12).
+     */
     fun esquecer(ctx: Context, tv: Pareamento.Tv) {
-        prefs(ctx).edit().putString("lista", Pareamento.paraJson(lista(ctx).filter { !Pareamento.mesma(it, tv) })).apply()
+        val eraUltima = ApiTv.ultima(ctx)?.let { Pareamento.mesma(it, tv) } == true
+        val ficam = lista(ctx).filter { !Pareamento.mesma(it, tv) }
+        prefs(ctx).edit().putString("lista", Pareamento.paraJson(ficam)).apply()
         ChaveAparelho.esquecer(ctx, tv)
         RelayCelular.esquecer(ctx, tv)
-        if (ApiTv.ultima(ctx)?.let { Pareamento.mesma(it, tv) } == true) {
+        ctx.getSharedPreferences("controle", Context.MODE_PRIVATE).edit().remove("fora_perguntou:" + Pareamento.chave(tv)).apply()
+        ApiTv.esquecer(tv)
+        // O cookie do WebView é por endereço: outra TV salva no mesmo IP (outra casa) ainda usa a mesma sessão.
+        if (ficam.none { it.ip == tv.ip }) ApiTv.apagarSessao(tv)
+        if (eraUltima) {
             ApiTv.esquecerUltima(ctx)
             (ctx.getSystemService(Context.NOTIFICATION_SERVICE) as android.app.NotificationManager).cancel(ControleNotificacao.ID)
         }

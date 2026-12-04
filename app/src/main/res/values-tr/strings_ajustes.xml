@@ -99,7 +99,7 @@
     <string name="pl_ultra">Ultra</string>
     <string name="pl_basico_itens">• Ana ekran, ekran koruyucu\n• Alarm, kolay ekran\n• Oynatıcı ve radyolar\n• 1 IPTV listesi\n• 3 tema ve kendi fotoğrafınız</string>
     <string name="pl_pro_itens">• Temel’deki her şey\n• Çok sayıda IPTV listesi, kayıt\n• Tam web paneli\n• Claude, rutinler, Home Assistant\n• Tüm temalar, bulut yedeği</string>
-    <string name="pl_ultra_itens">• Pro’daki her şey\n• Daha iyi hava durumu (3 model)\n• Uzaktan ilgilen\n• Otomatik altyazılar\n• En fazla 3 TV</string>
+    <string name="pl_ultra_itens">• Pro’daki her şey\n• Daha iyi hava durumu (3 model)\n• Uzaktan bakım\n• Otomatik altyazılar\n• En fazla 3 TV</string>
     <string name="pl_qr">Fiyatları görmek ve satın almak için telefonunuzla tarayın.</string>
     <string name="pl_assinar">Abone ol</string>
     <string name="pl_assinar_preco">Abone ol · %1$s</string>

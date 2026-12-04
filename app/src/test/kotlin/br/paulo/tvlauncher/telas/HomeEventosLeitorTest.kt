@@ -263,6 +263,8 @@ class HomeEventosLeitorTest {
         // O tique do minuto reescreve a descrição do item (o texto forçado volta a caber e a rolagem recomeça do zero). Se
         // ele cair antes de o texto andar, força de novo: o próximo tique só vem 60 s depois. (Esperar a virada não serve:
         // parada por 2 min, a HOME entra no descanso e a barra some.)
+        var viaTemporizador = false
+        var diag = ""
         while (tentativas < 3 && maxScroll == 0) {
             tentativas++
             desc.text = forcado
@@ -272,10 +274,14 @@ class HomeEventosLeitorTest {
                 "visivel=${strip.isShown && desc.isShown} largura=${desc.width}"
             metodo("rolar").invoke(strip)
             for (i in 0 until 40) { if (maxScroll > 0 || desc.text.toString() != forcado) break; passar(100) }
+            if (maxScroll > 0) viaTemporizador = true
+            diag = "strip.nivel=${strip.nivel} textoIgual=${desc.text.toString() == forcado} animador=${(campo("rolagem").get(strip) as? android.animation.ValueAnimator)?.isRunning}"
         }
+        // Sem rede de segurança: se o temporizador de verdade (rolar -> ROLA_ESPERA -> andarTexto) não rolar o texto, a fase
+        // falha. Um agendamento perdido é defeito do produto (StripLayer), não do teste.
         passar(maxOf(0L, 12_000 - (SystemClock.uptimeMillis() - t0 - ini)))
         desc.setOnScrollChangeListener(null)
-        fases += Fase("texto andando (forçado, $tentativas tentativa(s)) $condicoes animou=$animou scrollX max=$maxScroll", ini, SystemClock.uptimeMillis() - t0, "rolagem")
+        fases += Fase("texto andando (forçado, $tentativas tentativa(s), via temporizador=$viaTemporizador) $condicoes $diag animou=$animou scrollX max=$maxScroll", ini, SystemClock.uptimeMillis() - t0, "rolagem")
         val rolouDeVerdade = animou && maxScroll > 0
 
         // 5) 1º foco com o rótulo velho: a cruz sem foco e sem descrição (como ao abrir a HOME, antes de qualquer anunciar)

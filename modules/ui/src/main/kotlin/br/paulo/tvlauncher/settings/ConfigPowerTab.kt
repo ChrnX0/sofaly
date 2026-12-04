@@ -139,6 +139,17 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
         }
     }
     c.addView(linhaTocando, lp())
+    // A ilha do descanso mais útil (03/12/2026, 3 propostas): cada uma desligada por padrão, só no descanso.
+    for ((chave, titulo, det) in listOf(
+        Triple(SleepingHome.KEY_ISLAND_WEATHER, R.string.sh_ilha_clima, R.string.sh_ilha_clima_det),
+        Triple(SleepingHome.KEY_ISLAND_COUNTDOWN, R.string.sh_ilha_contagem, R.string.sh_ilha_contagem_det),
+        Triple(SleepingHome.KEY_ISLAND_TOMORROW, R.string.sh_ilha_amanha, R.string.sh_ilha_amanha_det))) {
+        lateinit var l: LinhaCfg
+        l = linha(getString(titulo), getString(det), chave = SleepingHome.islandOption(this, chave)) {
+            SleepingHome.setIslandOption(this, chave, !SleepingHome.islandOption(this, chave)); l.ligado(SleepingHome.islandOption(this, chave))
+        }
+        c.addView(l, lp())
+    }
     // Jeito dos widgets do descanso (25/11/2026): a hora (7 jeitos), o que passa embaixo e o canto (SleepingLook).
     fun linhaLook(titulo: Int, det: Int, chave: String, nomes: List<Int>, atual: () -> Int, valores: List<String>,
                   mudou: (String) -> Unit = {}): LinhaCfg {

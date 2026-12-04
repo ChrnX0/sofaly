@@ -180,6 +180,10 @@ class PareamentoTest {
         assertTrue("anúncio sem id: pelo IP", Pareamento.jaSalva(listOf(praia, sala), "192.168.1.50", ""))
         // Uma casa só e a salva sem id (pareada antes do id): o IP basta.
         assertTrue(Pareamento.jaSalva(listOf(Pareamento.Tv("Sala", "192.168.1.50")), "192.168.1.50", "12345678"))
+        // Checklist 403: mesmo id sem certificado fixado em outro IP não segue (seguir), então a do IP novo aparece.
+        val semFp = Pareamento.Tv("Sala", "192.168.1.50", id = "12345678")
+        assertFalse(Pareamento.jaSalva(listOf(semFp), "192.168.1.60", "12345678"))
+        assertTrue(Pareamento.jaSalva(listOf(semFp), "192.168.1.50", "12345678"))
     }
 
     @Test fun `volume do celular vira tecla da TV`() {
@@ -226,5 +230,28 @@ class PareamentoTest {
         assertNull(Pareamento.renomear(nova, a, "Sala de estar"))                // já igual: nada a gravar
         assertNull(Pareamento.renomear(nova, a, "  "))                           // vazio nunca apaga o nome
         assertNull(Pareamento.renomear(listOf(b), a, "Sala"))                    // TV não salva
+    }
+
+    @Test fun `QR de outra TV no mesmo IP nao e a TV salva`() {
+        val casa = Pareamento.Tv("Sala", "192.168.1.50", "a".repeat(64), "", "aaaa0001", "")
+        fun lido(id: String, ts: String = "") = Pareamento.Lido("192.168.1.50", "0".repeat(48), false, "b".repeat(64), ts, "", id)
+        assertNull(Pareamento.antigaDoQr(listOf(casa), lido("cccc0003")))                 // outro id: TV da casa dos pais
+        assertEquals(casa, Pareamento.antigaDoQr(listOf(casa), lido("aaaa0001")))          // mesmo id
+        assertEquals(casa, Pareamento.antigaDoQr(listOf(casa), lido("")))                  // QR sem id: só o IP diz
+        val semId = casa.copy(id = "")
+        assertEquals(semId, Pareamento.antigaDoQr(listOf(semId), lido("cccc0003")))       // salva sem id: o IP diz
+        val comTs = casa.copy(id = "", ts = "onetv-sala.tail1.ts.net")
+        assertNull(Pareamento.antigaDoQr(listOf(comTs), lido("", "onetv-pais.tail2.ts.net")))
+        // Duas casas: o IP sozinho nunca decide.
+        assertNull(Pareamento.antigaDoQr(listOf(semId, semId.copy(ip = "192.168.0.9", casa = "Praia")), lido("")))
+    }
+
+    @Test fun `nome digitado de casa vira a casa que ja existe`() {
+        val casas = listOf("", "Casa da Praia")
+        assertEquals("Casa da Praia", Pareamento.casaDigitada("  casa   DA praia ", casas, "Casa"))
+        assertEquals("", Pareamento.casaDigitada("casa", casas, "Casa"))                    // o nome da casa sem nome
+        assertEquals("", Pareamento.casaDigitada(" !! ", casas, "Casa"))
+        assertEquals("Pais", Pareamento.casaDigitada("Pais", casas, "Casa"))
+        assertEquals("Casa", Pareamento.casaDigitada("Casa", listOf("", "Casa"), "Casa"))   // já existe uma "Casa" salva
     }
 }

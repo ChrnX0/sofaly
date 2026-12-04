@@ -126,7 +126,7 @@ class BrowserActivity : Activity() {
 
         uaPadrao = web.settings.userAgentString
         infantil = PlayerArmazem.parental(this).infantil
-        sitesLiberados = BrowserKids.parse(prefsKids().getString("sites", ""))
+        sitesLiberados = PlayerArmazem.kidsSites(this)
         // Tela recriada (o Android matou o :browser com o vídeo no player, ou mudou a tela): volta às abas e ao histórico
         // guardados em onSaveInstanceState (achado F4); senão abre o endereço pedido.
         val salvas = savedInstanceState?.let { BrowserTabs.fromJson(it.getString(ESTADO_ABAS)) }
@@ -231,8 +231,8 @@ class BrowserActivity : Activity() {
     // atrás da HOME e do player, e a rotina, o painel ou o perfil da criança ligam o modo nesse meio-tempo ou com ele aberto).
     // @Volatile: o shouldInterceptRequest (quadros de outros sites, achado F7) lê os dois em outra thread.
     @Volatile private var infantil = false
+    // A lista mora num arquivo do player (PlayerArmazem.kidsSites, caça 03/12/2026): as Configurações tiram sites dela.
     @Volatile private var sitesLiberados: Set<String> = emptySet()
-    private fun prefsKids() = getSharedPreferences("browser_kids", MODE_PRIVATE)
 
     /** No modo infantil, só abre site da lista dos pais; os outros mostram o aviso e os pais liberam com o PIN. */
     /** O último endereço que o modo infantil parou no começo (o onPageFinished dele não é furo). */
@@ -250,7 +250,7 @@ class BrowserActivity : Activity() {
         if (!::web.isInitialized || isDestroyed) return false
         val antes = infantil
         infantil = infantilNoArquivo()
-        sitesLiberados = BrowserKids.parse(prefsKids().getString("sites", ""))
+        sitesLiberados = PlayerArmazem.kidsSites(this)
         val mudou = BrowserKids.change(antes, infantil)
         if (mudou == BrowserKids.Change.OFF) return false
         val atual = web.url.orEmpty()
@@ -310,8 +310,9 @@ class BrowserActivity : Activity() {
             .setMessage(getString(R.string.browser_kids_msg, site))
             .setPositiveButton(getString(R.string.browser_kids_allow)) { _, _ ->
                 PinNaTela.pedir(this, getString(R.string.browser_kids_pin)) {
-                    sitesLiberados = BrowserKids.add(sitesLiberados, url)
-                    prefsKids().edit().putString("sites", BrowserKids.toJson(sitesLiberados)).apply()
+                    // Parte do disco, não da cópia desta tela: um site tirado nas Configurações não volta junto.
+                    sitesLiberados = BrowserKids.add(PlayerArmazem.kidsSites(this), url)
+                    PlayerArmazem.setKidsSites(this, sitesLiberados)
                     irPara(url)
                 }
             }

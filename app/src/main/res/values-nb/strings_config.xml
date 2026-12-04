@@ -248,7 +248,7 @@
     <string name="cl_vd_sem_resposta">ingen svar</string>
     <string name="cl_vd_pronto">ferdig: launcheren er nå enhetens eier</string>
     <string name="cl_vd_google_voltando">" (Google er fortsatt på vei tilbake; selvreparasjonen er ferdig innen 10 min)"</string>
-    <string name="cl_sono_titulo">Lyd for å sove</string>
+    <string name="cl_sono_titulo">Søvnlyd</string>
     <string name="cl_sono_det">Spiller mens søvntimeren går, til TV-en slår seg av</string>
     <string name="cl_sono_branco">Hvit støy</string>
     <string name="cl_sono_rosa">Rosa støy</string>

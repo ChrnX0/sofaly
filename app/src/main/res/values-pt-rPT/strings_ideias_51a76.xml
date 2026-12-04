@@ -5,10 +5,10 @@
     <string name="l51_ensaio_falhou">a cópia gravada não restauraria (%1$s)</string>
     <string name="l51_wifi_titulo">Wi-Fi das visitas</string>
     <string name="l51_wifi_nao">não configurado: introduza uma vez e a visita lê um QR</string>
-    <string name="l51_wifi_dica">Use a rede de visitas do router: quem está na sala lê a senha no ecrã.</string>
+    <string name="l51_wifi_dica">Use a rede de visitas do router: quem está na sala lê a palavra-passe no ecrã.</string>
     <string name="l51_wifi_rede">Nome da rede</string>
-    <string name="l51_wifi_senha">Senha</string>
-    <string name="l51_wifi_invalido">Nome com até 32 caracteres; senha vazia (rede aberta) ou de 8 a 63 caracteres.</string>
+    <string name="l51_wifi_senha">Palavra-passe</string>
+    <string name="l51_wifi_invalido">Nome com até 32 caracteres; palavra-passe vazia (rede aberta) ou de 8 a 63 caracteres.</string>
     <string name="l51_wifi_qr_titulo">Mostrar o QR do Wi-Fi das visitas</string>
     <string name="l51_uso_titulo">O que é usado</string>
     <string name="l51_uso_det">Ecrãs e opções por uso, contadas só nesta TV (nada sai dela)</string>

@@ -76,8 +76,16 @@ object BrowserKids {
      */
     const val RULES_FILE = "parental.json"
 
-    /** O evento da pasta é o arquivo das regras (e não o temporário "parental.json.123.tmp" nem outro arquivo do player)? */
-    fun isRulesFile(name: String?): Boolean = name == RULES_FILE
+    /**
+     * A lista dos sites liberados (files/player/browser_kids.json). Porquê (caça 03/12/2026): ficava nas preferências do
+     * :browser, e as preferências ficam guardadas na memória de cada processo; as Configurações (processo principal) não
+     * tinham como tirar um site com o navegador vivo atrás da HOME, e o próximo "liberar" gravava a lista velha de volta.
+     * No arquivo, os dois processos leem do disco e a tela aberta relê quando ele muda (vigia da pasta, [isRulesFile]).
+     */
+    const val SITES_FILE = "browser_kids.json"
+
+    /** O evento da pasta é o arquivo das regras ou o dos sites (e não um temporário "parental.json.123.tmp" nem outro arquivo do player)? */
+    fun isRulesFile(name: String?): Boolean = name == RULES_FILE || name == SITES_FILE
 
     /** O que fazer ao reler o modo infantil: [OFF] nada; [JUST_ON] limpar o histórico dos pais; [STILL_ON] só conferir a página. */
     enum class Change { OFF, JUST_ON, STILL_ON }

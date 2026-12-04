@@ -5,7 +5,7 @@
     <string name="rec_subtitulo">Możesz to cofnąć w każdej chwili.</string>
     <string name="rec_cfg_det">Gotowe ustawienia dla babci, dzieci, gracza lub na wynajem. Można je cofnąć.</string>
     <string name="rec_vo">Telewizor babci</string>
-    <string name="rec_vo_det">Duże karty z czytanymi nazwami, większy tekst i przycisk „Wezwij pomoc”.</string>
+    <string name="rec_vo_det">Duże karty z nazwami czytanymi na głos, większy tekst i przycisk „Poproś o pomoc”.</string>
     <string name="rec_criancas">Telewizor dzieci</string>
     <string name="rec_criancas_det">Tylko treści dla dzieci, pora snu i kategoria Graj.</string>
     <string name="rec_gamer">Telewizor gracza</string>

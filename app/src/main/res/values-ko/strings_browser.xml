@@ -23,6 +23,11 @@
     <string name="browser_kids_msg">%1$s은(는) 보호자가 허용한 목록에 없습니다.</string>
     <string name="browser_kids_allow">허용(보호자)</string>
     <string name="browser_kids_pin">이 사이트를 허용하는 보호자 PIN</string>
+    <string name="browser_kids_sites">브라우저에서 허용한 사이트</string>
+    <string name="browser_kids_sites_det">어린이 모드에서는 이 사이트만 열립니다 · 목록을 보거나 하나를 삭제하세요</string>
+    <string name="browser_kids_sites_empty">아직 허용한 사이트가 없습니다. 보호자가 브라우저에서 PIN으로 사이트를 허용합니다.</string>
+    <string name="browser_kids_remove_q">%1$s을(를) 허용한 사이트에서 삭제할까요?</string>
+    <string name="browser_kids_remove">삭제</string>
     <string name="browser_insecure">안전하지 않음 · %1$s</string>
     <string name="browser_ssl_error">%1$s: 인증서가 유효하지 않아 페이지를 차단했습니다</string>
     <string name="browser_page_crashed">%1$s 페이지가 멈췄습니다(TV에서 열기에 너무 무거움)</string>

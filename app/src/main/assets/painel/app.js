@@ -1478,6 +1478,11 @@ function desenharConfig(r) {
   $('cfgHoraDescanso').value = r.horaDescanso || 'thin';
   $('cfgCartaoDescanso').value = r.cartaoDescanso || 'line';
   $('cfgIlhaDescanso').value = r.ilhaDescanso || 'card_beside';
+  $('cfgModoDescanso').value = r.modoDescanso || 'dim';
+  $('cfgComecarDescanso').value = String(r.comecarDescanso ?? 1);
+  $('cfgIlhaClima').checked = !!r.ilhaClima;
+  $('cfgIlhaContagem').checked = !!r.ilhaContagem;
+  $('cfgIlhaAmanha').checked = !!r.ilhaAmanha;
   soClassicoDescanso();
   $('cfgLugarDescanso').value = r.lugarDescanso || 'top_start';
   $('cfgParental').checked = r.parental;
@@ -1572,10 +1577,20 @@ $('cfgVidro').addEventListener('change', (e) => gravarConfig({ campo: 'vidroDesc
 $('cfgHoraDescanso').addEventListener('change', (e) => gravarConfig({ campo: 'horaDescanso', valor: e.target.value }, 'Gravado.'));
 $('cfgCartaoDescanso').addEventListener('change', (e) => gravarConfig({ campo: 'cartaoDescanso', valor: e.target.value }, 'Gravado.'));
 // Hora, faixa de baixo e lugar só valem no descanso Clássico: nos jeitos da Ilha as linhas somem (como na TV).
+// Como na TV (03/12/2026): na home que escurece vale o "Começar depois de"; no descanso do Android, o tempo do protetor.
+// As 3 linhas da ilha útil só valem nos jeitos da ilha.
 function soClassicoDescanso() {
   const classico = $('cfgIlhaDescanso').value === 'classic';
   for (const id of ['cfgHoraDescanso', 'cfgCartaoDescanso', 'cfgLugarDescanso', 'cfgVidro']) $(id).closest('label').hidden = !classico;
+  for (const id of ['cfgIlhaClima', 'cfgIlhaContagem', 'cfgIlhaAmanha']) $(id).closest('label').hidden = classico;
+  const dim = $('cfgModoDescanso').value === 'dim';
+  $('cfgComecarDescanso').closest('label').hidden = !dim;
+  $('cfgProtetor').closest('label').hidden = dim;
 }
+$('cfgModoDescanso').addEventListener('change', (e) => { soClassicoDescanso(); gravarConfig({ campo: 'modoDescanso', valor: e.target.value }, 'Gravado.'); });
+$('cfgComecarDescanso').addEventListener('change', (e) => gravarConfig({ campo: 'comecarDescanso', valor: Number(e.target.value) }, 'Gravado.'));
+for (const [id, campo] of [['cfgIlhaClima', 'ilhaClima'], ['cfgIlhaContagem', 'ilhaContagem'], ['cfgIlhaAmanha', 'ilhaAmanha']])
+  $(id).addEventListener('change', (e) => gravarConfig({ campo, valor: e.target.checked }, 'Gravado.'));
 $('cfgIlhaDescanso').addEventListener('change', (e) => { soClassicoDescanso(); gravarConfig({ campo: 'ilhaDescanso', valor: e.target.value }, 'Gravado.'); });
 $('cfgLugarDescanso').addEventListener('change', (e) => gravarConfig({ campo: 'lugarDescanso', valor: e.target.value }, 'Gravado.'));
 $('cfgParental').addEventListener('change', (e) => gravarConfig({ campo: 'parental', valor: e.target.checked }, e.target.checked ? 'Controle parental ligado.' : 'Controle parental desligado.'));

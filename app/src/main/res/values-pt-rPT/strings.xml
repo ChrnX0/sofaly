@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (pt-rPT) de values/strings.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="descricao_autoriza_shizuku">Teclas do comando do launcher (botões Netflix/YouTube remapeáveis) e janela de pareamento sem PC.</string>
+    <string name="descricao_autoriza_shizuku">Teclas do comando do launcher (botões Netflix/YouTube remapeáveis) e janela de emparelhamento sem PC.</string>
     <string name="cfg_vpn_conectada">conectada</string>
     <string name="cfg_vpn_desconectada">desconectada</string>
     <string name="cfg_titulo">Definições</string>
@@ -33,10 +33,10 @@
     <string name="cfg_perm_fixas">Permissões fixas concedidas</string>
     <string name="cfg_shell_estado">Shell próprio</string>
     <string name="cfg_shell_pareado">já pareado: o launcher se reconecta sozinho pela Depuração sem fio</string>
-    <string name="cfg_shell_nunca">ainda não pareado: use \"Parear sem PC\" abaixo</string>
+    <string name="cfg_shell_nunca">ainda não pareado: use \"Emparelhar sem PC\" abaixo</string>
     <string name="cfg_sec_shizuku">Shell do launcher (ADB Wi-Fi)</string>
-    <string name="cfg_parear">Parear sem PC</string>
-    <string name="cfg_parear_det">Abre o ecrã de pareamento do Android com um teclado do launcher por cima</string>
+    <string name="cfg_parear">Emparelhar sem PC</string>
+    <string name="cfg_parear_det">Abre o ecrã de emparelhamento do Android com um teclado do launcher por cima</string>
     <string name="cfg_acess_off">o serviço de acessibilidade do launcher está desligado</string>
     <string name="cfg_versao">Versão do launcher</string>
     <string name="cfg_desconhecida">desconhecida</string>
@@ -58,7 +58,7 @@
     <string name="rec_uso">Uso dos apps</string>
     <string name="rec_uso_sem">sem ele: os apps não se ordenam pelo uso recente</string>
     <string name="rec_sobre">Sobreposição</string>
-    <string name="rec_sobre_sem">sem ela: recados e o pareamento sem PC não aparecem por cima dos apps</string>
+    <string name="rec_sobre_sem">sem ela: recados e o emparelhamento sem PC não aparecem por cima dos apps</string>
     <string name="rec_seguras">Definições seguras</string>
     <string name="rec_seguras_sem">sem ela: não troca o DNS nem religa sozinho o serviço de teclas e a depuração sem fio (só com PC ou o shell do launcher)</string>
     <string name="rec_teclas">Serviço de teclas</string>
@@ -506,8 +506,8 @@
     <string name="rede_sub_pasta">Pasta compartilhada · %1$s</string>
     <string name="rede_sub_lista">Lista M3U · %1$s</string>
     <string name="rede_sub_video">Link de vídeo · %1$s</string>
-    <string name="rede_sub_plex">Entra com um código, sem escrever senha na TV</string>
-    <string name="rede_sub_jellyfin">Utilizador e senha do servidor</string>
+    <string name="rede_sub_plex">Entra com um código, sem escrever palavra-passe na TV</string>
+    <string name="rede_sub_jellyfin">Utilizador e palavra-passe do servidor</string>
     <string name="rede_sub_smb">Pasta do Windows, do Mac ou de um NAS</string>
     <string name="rede_sub_webdav">Nextcloud, ownCloud, NAS com WebDAV</string>
     <string name="rede_sub_link">Endereço http, HLS (.m3u8) ou lista M3U</string>
@@ -525,7 +525,7 @@
     <string name="rede_tecla_segurar">segurar OK</string>
     <string name="rede_tecla_voltar">VOLTAR</string>
     <string name="rede_erro">O servidor não respondeu. Tente de novo.</string>
-    <string name="rede_erro_senha">Utilizador ou senha não aceitos pelo servidor.</string>
+    <string name="rede_erro_senha">Utilizador ou palavra-passe não aceitos pelo servidor.</string>
     <string name="rede_erro_pasta">O servidor respondeu, mas não tem uma pasta com esse nome.</string>
     <string name="rede_erro_servidor">Não achei o servidor. Confira o endereço e se ele está ligado na mesma rede.</string>
     <string name="rede_erro_certificado">O certificado de segurança do servidor não é válido para esse endereço.</string>
@@ -533,22 +533,22 @@
     <string name="rede_endereco_erro">Endereço incompleto ou inválido.</string>
     <string name="rede_salva">\"%1$s\" adicionado.</string>
     <string name="rede_nome_opcional">Nome para mostrar (opcional)</string>
-    <string name="rede_senha">Senha</string>
+    <string name="rede_senha">Palavra-passe</string>
     <string name="rede_remover_titulo">Remover \"%1$s\"?</string>
-    <string name="rede_remover_explica">O login e a senha dele saem da TV. Nada muda no servidor.</string>
+    <string name="rede_remover_explica">O login e a palavra-passe dele saem da TV. Nada muda no servidor.</string>
     <string name="rede_remover">Remover</string>
     <string name="rede_removida">\"%1$s\" removido.</string>
     <string name="rede_smb_titulo">Pasta compartilhada</string>
-    <string name="rede_smb_explica">Endereço como no Windows: \\\\servidor\\pasta (ex.: \\\\192.168.0.10\\Filmes). Utilizador e senha vazios = convidado.</string>
+    <string name="rede_smb_explica">Endereço como no Windows: \\\\servidor\\pasta (ex.: \\\\192.168.0.10\\Filmes). Utilizador e palavra-passe vazios = convidado.</string>
     <string name="rede_smb_endereco">\\\\servidor\\pasta</string>
     <string name="rede_smb_endereco_erro">Falta o servidor ou a pasta (ex.: \\\\NAS\\Filmes).</string>
     <string name="rede_smb_usuario">Utilizador (opcional)</string>
-    <string name="rede_smb_senha">Senha (opcional)</string>
-    <string name="rede_jf_explica">Endereço do servidor %1$s (ex.: 192.168.0.10 ou nas:8096), utilizador e senha. A senha não fica guardada na TV.</string>
+    <string name="rede_smb_senha">Palavra-passe (opcional)</string>
+    <string name="rede_jf_explica">Endereço do servidor %1$s (ex.: 192.168.0.10 ou nas:8096), utilizador e palavra-passe. A palavra-passe não fica guardada na TV.</string>
     <string name="rede_jf_endereco">Endereço do servidor</string>
     <string name="rede_jf_usuario">Utilizador</string>
     <string name="rede_jf_usuario_falta">Falta o utilizador.</string>
-    <string name="rede_dav_explica">Endereço da pasta (Nextcloud: nuvem.exemplo.com/remote.php/dav/files/SEU_USUÁRIO). Sem http, a TV usa https. No Nextcloud, prefira uma senha de app.</string>
+    <string name="rede_dav_explica">Endereço da pasta (Nextcloud: nuvem.exemplo.com/remote.php/dav/files/O_SEU_UTILIZADOR). Sem http, a TV usa https. No Nextcloud, prefira uma palavra-passe de app.</string>
     <string name="rede_dav_endereco">Endereço WebDAV</string>
     <string name="rede_link_explica">Um vídeo (mp4, mkv…), uma transmissão HLS (.m3u8) ou uma lista M3U com vários vídeos. Fica guardado aqui.</string>
     <string name="rede_link_explica_play">Um vídeo (mp4, mkv…) ou uma transmissão HLS (.m3u8). Fica guardado aqui.</string>
@@ -664,7 +664,7 @@
     <string name="fp_ok">Pronto: a foto de %1$s já está na bolinha do perfil.</string>
     <string name="fp_sem_foto">Entrou como %1$s, mas não deu para guardar a foto. Tente de novo ou escolha uma imagem em: Painel web › Configurações › TV e filmes › Perfis da TV.</string>
     <string name="fp_falha">Não deu certo: %1$s</string>
-    <string name="fp_sem_google">O login Google ainda não está configurado nesta TV.\n\nDois jeitos de pôr uma foto na bolinha do perfil:\n• Painel web › Configurações › TV e filmes › Perfis da TV: escolha qualquer imagem do telemóvel.\n• Configure o login Google (painel web › Configurações › Acesso remoto › Login pela conta Google) e volte aqui para buscar a foto da conta.</string>
+    <string name="fp_sem_google">O login Google ainda não está configurado nesta TV.\n\nDuas formas de pôr uma foto no botão do perfil:\n• Painel web › Definições › TV e filmes › Perfis da TV: escolha qualquer imagem do telemóvel.\n• Configure o login Google (painel web › Definições › Acesso remoto › Login pela conta Google) e volte aqui para obter a foto da conta.</string>
     <string name="vod_capitulo_n">Capítulo %1$d</string>
     <string name="vod_capitulos_titulo">Capítulos</string>
     <string name="vod_capitulos_opcao">Capítulos (%1$d)</string>
@@ -762,7 +762,7 @@
     <string name="pv_cidade_dica">Nome da cidade</string>
     <string name="pv_cidade_nao_achei">Não encontrei essa cidade. Experimente uma cidade maior perto daí.</string>
     <string name="bu_voz_grupo">Falar</string>
-    <string name="bu_falar">Fale o que você procura</string>
+    <string name="bu_falar">Diga o que procura</string>
     <string name="bu_falar_det">Mais rápido do que escrever com o comando</string>
     <string name="bu_recentes">Buscas recentes</string>
     <string name="bu_recente_det">Buscar de novo</string>
@@ -846,7 +846,7 @@
     <string name="dns_nota_familia">família, bloqueia adultos</string>
     <string name="dns_nota_malware">bloqueia malware</string>
     <!-- Diagnóstico "Em uma frase" (InternetEmUmaFrase.PT_TEXTOS: mesmas chaves) -->
-    <string name="ief_sem_wifi" formatted="true">A TV está sem Wi-Fi%1$s. Veja se o router está ligado ou se o nome e a senha da rede mudaram.</string>
+    <string name="ief_sem_wifi" formatted="true">A TV está sem Wi-Fi%1$s. Veja se o router está ligado ou se o nome e a palavra-passe da rede mudaram.</string>
     <string name="ief_roteador_sem_modem" formatted="true">o router perdeu a ligação com o modem do operador</string>
     <string name="ief_roteador_ve_fora" formatted="true">o router também vê a internet fora</string>
     <string name="ief_ha" formatted="true">" (há %1$s)"</string>

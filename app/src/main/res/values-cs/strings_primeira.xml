@@ -3,7 +3,7 @@
 <resources>
     <string name="pc_titulo">Nastavit pomocí telefonu</string>
     <string name="pc_linha_det">Doporučeno. Namiřte fotoaparát telefonu na kód a dokončete v několika krátkých krocích: PIN, jazyk, živá TV, město a filmové služby.</string>
-    <string name="pc_instrucoes">Namiřte fotoaparát telefonu na kód vedle. Telefon otevře krátké nastavení krok za krokem.\n\nTelefon musí být v domácí Wi‑Fi. Nechte tuto obrazovku otevřenou, dokud v telefonu nevytvoříte PIN (zbývá %1$s).</string>
+    <string name="pc_instrucoes">Namiřte fotoaparát telefonu na kód vedle. Telefon otevře krátké nastavení krok za krokem.\n\nTelefon musí být v domácí Wi-Fi. Nechte tuto obrazovku otevřenou, dokud v telefonu nevytvoříte PIN (zbývá %1$s).</string>
     <string name="pc_entrou">Pokračujte v telefonu.</string>
     <string name="pc_venceu">Kód vypršel.\nStiskněte \"%1$s\" pro zobrazení nového.</string>
     <string name="pc_sem_rede">Televizor není v síti.\nPřipojte ho k domácí Wi‑Fi a zkuste to znovu.</string>

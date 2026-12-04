@@ -839,10 +839,16 @@
       <div class="cabeca-pagina">
         <button type="button" class="voltar-pagina" data-aba="ajustes"><svg class="i" aria-hidden="true"><use href="#i-anterior"/></svg><span>Configurações</span></button>
         <h1 class="titulo-pagina">Tela e energia</h1>
-        <p class="explica-pagina">Protetor de tela, fotos e desligar sozinha</p>
+        <p class="explica-pagina">Descanso de tela, fotos e desligar sozinha</p>
       </div>
       <div id="cartaoTelaEEnergia" class="cartao">
-        <h2>Tela e energia</h2>
+        <h2>Descanso de tela</h2>
+        <p class="aviso">Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).</p>
+        <label class="linha-valor"><span class="nome">Quando a TV fica parada na home</span><select id="cfgModoDescanso" aria-label="Quando a TV fica parada na home">
+          <option value="dim">A home vai escurecendo</option><option value="saver">Descanso de tela</option></select></label>
+        <label class="linha-valor"><span class="nome">Começar depois de</span><select id="cfgComecarDescanso" aria-label="Começar depois de">
+          <option value="0">1 min</option><option value="1">2 min</option><option value="2">5 min</option>
+          <option value="3">10 min</option><option value="4">30 min</option></select></label>
         <label class="linha-valor"><span class="nome">Protetor de tela depois de</span><select id="cfgProtetor" aria-label="Protetor de tela depois de">
           <option value="60000">1 min</option><option value="300000">5 min</option><option value="600000">10 min</option>
           <option value="900000">15 min</option><option value="1800000">30 min</option><option value="2147483647">Nunca</option></select></label>
@@ -862,6 +868,9 @@
           <option value="top_start">Em cima, à esquerda</option><option value="top_center">Em cima, no centro</option>
           <option value="top_end">Em cima, à direita</option><option value="bottom_start">Embaixo, à esquerda</option>
           <option value="bottom_center">Embaixo, no centro</option><option value="bottom_end">Embaixo, à direita</option></select></label>
+        <label><input id="cfgIlhaClima" type="checkbox"> Mudança do tempo no descanso (chuva começando ou parando nas próximas 3 horas)</label>
+        <label><input id="cfgIlhaContagem" type="checkbox"> Quanto falta no descanso (“em 25 min” na última hora antes de um compromisso)</label>
+        <label><input id="cfgIlhaAmanha" type="checkbox"> Compromisso de amanhã no descanso (à noite, a partir das 18h)</label>
       </div>
       <div id="cartaoDesligar" class="cartao">
                 <h2>Desligar sozinha</h2>

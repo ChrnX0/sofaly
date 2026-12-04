@@ -46,7 +46,7 @@
     <string name="cuidar_acender_det">Como o despertador, se a TV estiver desligada</string>
     <string name="cuidar_sec_costume">Hora de costume</string>
     <string name="cuidar_costume">Hora em que a TV costuma ser ligada</string>
-    <string name="cuidar_costume_det">Aprendida pelos últimos dias, ou fixada por você</string>
+    <string name="cuidar_costume_det">Aprendida pelos últimos dias, ou fixada por si</string>
     <string name="cuidar_aprender">Aprender sozinha</string>
     <string name="cuidar_aprendida">%1$s (aprendida)</string>
     <string name="cuidar_aprendendo">a aprender (%1$d de %2$d dias)</string>

@@ -24,6 +24,11 @@
     <string name="browser_kids_msg">%1$s isn\'t on the list your parents allowed.</string>
     <string name="browser_kids_allow">Allow (parents)</string>
     <string name="browser_kids_pin">Parents\' PIN to allow this site</string>
+    <string name="browser_kids_sites">Sites allowed in the browser</string>
+    <string name="browser_kids_sites_det">Kids mode only opens these sites · see the list or remove one</string>
+    <string name="browser_kids_sites_empty">No site allowed yet. Parents allow a site in the browser itself, with the PIN.</string>
+    <string name="browser_kids_remove_q">Remove %1$s from the allowed sites?</string>
+    <string name="browser_kids_remove">Remove</string>
     <string name="browser_insecure">Not secure · %1$s</string>
     <string name="browser_ssl_error">%1$s: invalid certificate, page blocked</string>
     <string name="browser_page_crashed">%1$s stopped working (too heavy for the TV)</string>

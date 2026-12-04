@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
+<resources>
+    <string name="sh_ilha_clima">Ekran koruyucuda hava değişimi</string>
+    <string name="sh_ilha_clima_det">Önümüzdeki 3 saatte yağmurun ne zaman başlayıp duracağını söyler.</string>
+    <string name="sh_ilha_contagem">Ekran koruyucuda geri sayım</string>
+    <string name="sh_ilha_contagem_det">Bir etkinlikten veya işaretli bir programdan önceki son saatte ne kadar kaldığını gösterir: “25 dk sonra”.</string>
+    <string name="sh_ilha_amanha">Ekran koruyucuda yarının etkinliği</string>
+    <string name="sh_ilha_amanha_det">Akşam saat 18’den itibaren yarınki takvimin ilk etkinliğini gösterir.</string>
+    <string name="sh_em_min">%1$d dk sonra</string>
+    <string name="sh_chuva_as">Yağmur %1$s civarı</string>
+    <string name="sh_chuva_para">Yağmur %1$s civarı dinecek</string>
+</resources>

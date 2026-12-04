@@ -49,12 +49,12 @@ object BackupCompleto {
     /** Preferências que vão inteiras, além das do backup comum (BackupConfig.ARQUIVOS). */
     val PREFS_EXTRAS = listOf("player", "painel_seguro", "mcp_seguro", "unifi_seguro", "tunel_seguro",
         "adguard_seguro",   // conta AdGuard DNS (27/11/2026): ids do servidor/aparelho da TV e a Família no DNS
-        "browser_kids",   // sites que os pais liberaram no navegador do modo infantil (02/12/2026): é regra da casa, viaja junto
+        "browser_kids",   // lista antiga dos sites liberados no navegador infantil (02/12/2026): vale só até existir o player/browser_kids.json
         "browser_favs",   // favoritos do navegador (01/12/2026): os sites de cada perfil viajam junto
         "browser_zoom",   // tamanho da letra do navegador por site e perfil (02/12/2026): escolha da pessoa, viaja no backup
         "extras", "cenas", "casa_ha", "modo_visita", "aviso_chuva", "aviso_temperatura", "aviso_oficial", "clima",
         "home_vpn",   // VPN da casa (HomeVpn, 01/12/2026): o app de VPN que a família escolheu ("home_vpn_local" fica)
-        "launch_on_boot",   // "Abrir ao ligar" do menu do card (CardMenu, 26/11/2026)
+        "launch_on_boot",   // "Abrir ao ligar" velho do card: só para cópias antigas, migrado no início (CardMenu, 03/12/2026)
         "card_lock",   // controle parental do menu do card (CardMenu, 26/11/2026): apps que pedem o PIN
         "jogos",   // card Jogos (14/11/2026): grupos escolhidos, IP e app do PC
         "busca_recentes",   // 20/11/2026: as últimas buscas da pessoa (6 no máximo) viajam junto
@@ -178,7 +178,8 @@ object BackupCompleto {
     val ARQUIVOS_PLAYER = listOf("favoritos.json", "recentes.json", "ocultas.json", "liberadas.json", "posicoes.json",
         "interesses_series.json", "interesses_filmes.json", "series_ultimos.json", "series_progresso.json",
         "parental.json", "ultimo.json", "radios.json", "ano_canais.json",
-        "podcasts.json", "podcast_posicoes.json")   // rodada 2: rádios favoritas, minutos por canal
+        "podcasts.json", "podcast_posicoes.json",   // rodada 2: rádios favoritas, minutos por canal
+        "browser_kids.json")   // sites liberados no navegador do modo infantil (caça 03/12/2026: saíram das prefs "browser_kids")
     private const val ESTADO_TUNEL = "tailscaled.state"
 
     /**
@@ -223,6 +224,19 @@ object BackupCompleto {
      * perfil (favoritos@ana.json, posicoes@ana.json...; ver PerfilDados.ehCopiaDePerfil).
      */
     fun arquivoPlayerPermitido(nome: String): Boolean = nome in ARQUIVOS_PLAYER || PerfilDados.ehCopiaDePerfil(nome)
+
+    /**
+     * Backup de antes de 03/12/2026 (revisão da caça): a lista dos sites liberados no navegador infantil só vinha nas prefs
+     * "browser_kids". Na TV de hoje vale o arquivo player/browser_kids.json, que o restaurar não tocava (o backup não o
+     * traz): a lista do backup era ignorada calada. Sem o arquivo no backup e com as prefs nele, a lista das prefs vira o
+     * arquivo (vazia = "[]", o lado seguro). Null = nada a converter.
+     */
+    fun kidsSitesFromLegacyPrefs(arquivosDoBackup: Set<String>, extras: JSONObject): ByteArray? {
+        if ("player/${br.paulo.tvlauncher.web.BrowserKids.SITES_FILE}" in arquivosDoBackup) return null
+        val prefs = extras.optJSONObject("browser_kids") ?: return null
+        val sites = prefs.optJSONObject("sites")?.takeIf { it.optString("t") == "s" }?.optString("v")
+        return br.paulo.tvlauncher.web.BrowserKids.toJson(br.paulo.tvlauncher.web.BrowserKids.parse(sites)).toByteArray()
+    }
 
     /**
      * As cópias de perfil na ordem em que entram no backup (cabem só [MAX_COPIAS_PERFIL]): primeiro as dos perfis que
@@ -349,6 +363,7 @@ object BackupCompleto {
             if (b == null || b.size > LIMITE_ARQUIVO) throw IllegalArgumentException("arquivo estragado no backup: $caminho")
             bytes[caminho] = b
         }
+        kidsSitesFromLegacyPrefs(bytes.keys, extras)?.let { bytes["player/${br.paulo.tvlauncher.web.BrowserKids.SITES_FILE}"] = it }
 
         // 2. Restaura. Auditoria de 10/11/2026: antes o túnel era APAGADO logo no começo e, se algo falhasse depois, o
         // painel dizia "as configurações de antes foram mantidas" sem ser verdade. Agora: só mexe no túnel se o backup

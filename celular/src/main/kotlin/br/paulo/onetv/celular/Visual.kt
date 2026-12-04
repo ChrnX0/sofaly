@@ -1,7 +1,6 @@
 package br.paulo.onetv.celular
 
 import android.content.Context
-import android.content.res.Configuration
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.provider.Settings
@@ -12,7 +11,7 @@ import android.widget.TextView
 /**
  * As poucas peças das telas nativas do app, com os MESMOS tokens da TV e do painel (design/tokens.json, 20/11/2026).
  * Por quê: antes o celular tinha fundo, letra e botão próprios e parecia outro produto. Para quê: quem passa da TV para
- * o celular reconhece o Sofaly. Como: cores de [DesignTokens]; tema claro quando o celular está claro; alto contraste
+ * o celular reconhece o Sofaly. Como: cores de [DesignTokens]; sempre escuro, mesmo com o celular no modo claro (03/12/2026); alto contraste
  * quando o Android pede texto de alto contraste; títulos em Nunito (a letra do logo).
  */
 object Visual {
@@ -37,7 +36,10 @@ object Visual {
 
     fun atualizar(ctx: Context) {
         look = runCatching { ctx.getSharedPreferences("visual", Context.MODE_PRIVATE).getString("look", null) }.getOrNull() ?: look
-        claro = (ctx.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_NO
+        // Sempre escuro (passe de design 03/12/2026): a regra do projeto é grafite escuro sem tema claro, e o painel que o
+        // app embute é sempre escuro (#869). Com o celular no modo claro, as telas nativas ficavam creme e o painel
+        // escuro, e pareciam dois apps. As cores claras ficam no código, mas desligadas.
+        claro = false
         altoContraste = altoContraste || runCatching {
             Settings.Secure.getInt(ctx.contentResolver, "high_text_contrast_enabled", 0) == 1
         }.getOrDefault(false)

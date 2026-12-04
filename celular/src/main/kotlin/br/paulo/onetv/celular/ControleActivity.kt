@@ -127,17 +127,19 @@ class ControleActivity : Activity() {
             addView(Visual.botao(context, getString(R.string.cel_ctrl_voltar), primario = false) { tecla("voltar") }.fila(), lp())
             addView(Visual.botao(context, getString(R.string.cel_ctrl_inicio), primario = false) { tecla("inicio") }.fila(), lp())
             // Símbolos sem texto: o leitor de tela precisa do nome (revisor 26/11).
-            addView(Visual.botao(context, "⏯") { tecla("play") }.fila().apply { contentDescription = getString(R.string.cel_ctrl_play) }, lp())
-            addView(Visual.botao(context, "⌨", primario = false) { mostrarTeclado(!tecladoAberto) }.fila()
+            addView(Visual.botao(context, "⏯\uFE0E") { tecla("play") }.fila().apply { contentDescription = getString(R.string.cel_ctrl_play) }, lp())
+            addView(Visual.botao(context, "⌨\uFE0E", primario = false) { mostrarTeclado(!tecladoAberto) }.fila()
                 .apply { contentDescription = getString(R.string.cel_ctrl_digite) },
                 LinearLayout.LayoutParams(0, -2, 1f))
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
         // Voltar e adiantar o vídeo (a TV já aceita; o painel web tem): quem assiste do sofá não acha o controle de verdade.
+        // « e », como no painel (passe de design 03/12/2026): ⏪/⏩ viravam emoji laranja, e o laranja é só da marca e da
+        // seleção. O \uFE0E pede a forma de texto (traço branco) do ⏯ e do ⌨, que alguns celulares pintam como emoji.
         addView(LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
-            addView(Visual.botao(context, "⏪", primario = false) { tecla(ControleTeclas.RETROCEDER) }
+            addView(Visual.botao(context, "«", primario = false) { tecla(ControleTeclas.RETROCEDER) }
                 .apply { contentDescription = getString(R.string.cel_ctrl_retroceder) }, LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(8) })
-            addView(Visual.botao(context, "⏩", primario = false) { tecla(ControleTeclas.AVANCAR) }
+            addView(Visual.botao(context, "»", primario = false) { tecla(ControleTeclas.AVANCAR) }
                 .apply { contentDescription = getString(R.string.cel_ctrl_avancar) }, LinearLayout.LayoutParams(0, -2, 1f))
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
         addView(LinearLayout(context).apply {

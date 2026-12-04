@@ -23,6 +23,11 @@
     <string name="browser_kids_msg">%1$s nu se află pe lista permisă de părinți.</string>
     <string name="browser_kids_allow">Permite (părinți)</string>
     <string name="browser_kids_pin">PIN-ul părinților pentru a permite acest site</string>
+    <string name="browser_kids_sites">Site-uri permise în browser</string>
+    <string name="browser_kids_sites_det">În modul copii se deschid doar aceste site-uri · vezi lista sau elimină unul</string>
+    <string name="browser_kids_sites_empty">Încă nu este permis niciun site. Părinții permit un site chiar din browser, cu PIN-ul.</string>
+    <string name="browser_kids_remove_q">Elimini %1$s din site-urile permise?</string>
+    <string name="browser_kids_remove">Elimină</string>
     <string name="browser_insecure">Nesigur · %1$s</string>
     <string name="browser_ssl_error">%1$s: certificat nevalid, pagină blocată</string>
     <string name="browser_page_crashed">%1$s a încetat să funcționeze (prea grea pentru televizor)</string>

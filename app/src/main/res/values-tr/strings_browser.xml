@@ -23,6 +23,11 @@
     <string name="browser_kids_msg">%1$s, ebeveynlerin izin verdiği listede değil.</string>
     <string name="browser_kids_allow">İzin ver (ebeveyn)</string>
     <string name="browser_kids_pin">Bu siteye izin vermek için ebeveyn PIN\'i</string>
+    <string name="browser_kids_sites">Tarayıcıda izin verilen siteler</string>
+    <string name="browser_kids_sites_det">Çocuk modunda yalnızca bu siteler açılır · listeyi görün veya birini kaldırın</string>
+    <string name="browser_kids_sites_empty">Henüz izin verilen site yok. Ebeveynler siteye tarayıcının içinden, PIN ile izin verir.</string>
+    <string name="browser_kids_remove_q">%1$s izin verilen sitelerden kaldırılsın mı?</string>
+    <string name="browser_kids_remove">Kaldır</string>
     <string name="browser_insecure">Güvenli değil · %1$s</string>
     <string name="browser_ssl_error">%1$s: geçersiz sertifika, sayfa engellendi</string>
     <string name="browser_page_crashed">%1$s çalışmayı durdurdu (TV için fazla ağır)</string>

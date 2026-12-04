@@ -15,7 +15,7 @@
     <string name="drv_falhou">Não deu certo: %1$s</string>
     <string name="drv_nenhuma">Ainda não há cópias na pasta OneTV-backup do Google Drive.</string>
     <string name="drv_escolha">Qual cópia?</string>
-    <string name="drv_senha">Senha do backup</string>
-    <string name="drv_senha_errada">Senha do backup errada (ou o ficheiro foi alterado). Nada foi restaurado.</string>
+    <string name="drv_senha">Palavra-passe do backup</string>
+    <string name="drv_senha_errada">Palavra-passe do backup errada (ou o ficheiro foi alterado). Nada foi restaurado.</string>
     <string name="drv_restaurado">Restaurado. O launcher reinicia em instantes.</string>
 </resources>
