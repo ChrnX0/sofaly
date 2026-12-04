@@ -145,7 +145,8 @@ object AppChannels {
                 } else app.contentResolver.openInputStream(android.net.Uri.parse(uri))?.use { Http.readLimited(it, 3_000_000, false) }
                 val b = bytes ?: return@rodar
                 // Largura em potência de 2 e depois exatamente [larguraPx] (exactTarget): a capa fica do tamanho do cartão.
-                val bmp = Images.decodeSized("home/AppChannels", b, SampleSize.Mode.WIDTH_HALF, larguraPx, exactTarget = true) { w, _ -> w > 0 }
+                // Capa JPEG em RGB_565 (04/12/2026): metade da memória; na Sala eram 10 capas de 480x360, 5,8 MB em ARGB.
+                val bmp = Images.decodeSized("home/AppChannels", b, SampleSize.Mode.WIDTH_HALF, larguraPx, exactTarget = true, jpeg565 = true) { w, _ -> w > 0 }
                     ?: return@rodar
                 ImageCache.put(chave(uri), bmp)
                 pronta(bmp)

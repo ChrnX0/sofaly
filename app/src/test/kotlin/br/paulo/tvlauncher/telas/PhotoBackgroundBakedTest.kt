@@ -186,8 +186,8 @@ class PhotoBackgroundBakedTest {
             val v = fundo(w, h)
             val novo = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
             val direto = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            v.desenharDireto(Canvas(direto))   // antes do draw: depois da pronta a foto é largada
             v.draw(Canvas(novo))
-            v.desenharDireto(Canvas(direto))
             // a foto precisa ter carregado: sem ela os dois seriam só o Noite e o teste não provaria nada
             val centro = direto.getPixel(w / 2, h / 3) and 0xFFFFFF
             assertTrue("foto não carregou ($w x $h)", centro != (br.paulo.tvlauncher.DesignTokens.NIGHT and 0xFFFFFF))
@@ -206,12 +206,28 @@ class PhotoBackgroundBakedTest {
         assertTrue("2º quadro reaproveita a imagem", campo.get(v) === primeira)
     }
 
+    /** Depois da imagem pronta a foto é largada (04/12/2026): a pronta já tem tudo, a foto só ocupava memória. */
+    @Test fun fotoLargadaDepoisDaPronta() {
+        val v = fundo(480, 270)
+        val foto = PhotoBackground::class.java.getDeclaredField("foto").apply { isAccessible = true }
+        val pronta = PhotoBackground::class.java.getDeclaredField("pronta").apply { isAccessible = true }
+        val antes = Bitmap.createBitmap(480, 270, Bitmap.Config.ARGB_8888)
+        v.draw(Canvas(antes))
+        assertTrue("a pronta existe", pronta.get(v) != null)
+        assertTrue("a foto foi largada", foto.get(v) == null)
+        val depois = Bitmap.createBitmap(480, 270, Bitmap.Config.ARGB_8888)
+        v.draw(Canvas(depois))
+        assertTrue("sem a foto o 2º quadro sai igual", antes.sameAs(depois))
+        v.soltar()
+        assertTrue("soltar larga a pronta também", pronta.get(v) == null)
+    }
+
     /** Fundo opaco (04/12/2026): a imagem pronta sai marcada opaca e com a mesma cara do desenho direto. */
     @Test fun fundoOpacoMesmaCara() {
         val campo = PhotoBackground::class.java.getDeclaredField("pronta").apply { isAccessible = true }
         val novo = Bitmap.createBitmap(480, 270, Bitmap.Config.ARGB_8888)
         val direto = Bitmap.createBitmap(480, 270, Bitmap.Config.ARGB_8888)
-        val v = fundo(480, 270); v.draw(Canvas(novo)); v.desenharDireto(Canvas(direto))
+        val v = fundo(480, 270); v.desenharDireto(Canvas(direto)); v.draw(Canvas(novo))
         assertTrue("a imagem pronta é opaca", !(campo.get(v) as Bitmap).hasAlpha())
         val (pior, onde) = diferencaVizinha(novo, direto)
         assertTrue("mesma cara: diferença $pior em $onde", pior <= 8)
