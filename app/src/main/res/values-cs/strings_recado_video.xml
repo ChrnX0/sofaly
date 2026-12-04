@@ -3,7 +3,7 @@
 <resources>
     <string name="vid_de">Video od %1$s</string>
     <string name="vid_mural">poslal(a) video</string>
-    <string name="vid_onde">Ke zhlédnutí: Nastavení › Rodina › Rodinná videa.</string>
+    <string name="vid_onde">Ke zhlédnutí: %1$s.</string>
     <string name="vid_depois">Později</string>
     <string name="vid_assistir">Přehrát</string>
     <string name="vid_lista">Rodinná videa</string>

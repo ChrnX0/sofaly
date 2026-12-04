@@ -3,6 +3,7 @@
 <resources>
     <string name="cuidar_titulo">दूर से देखभाल</string>
     <string name="cuidar_subtitulo">इस घर की देखभाल करने वाले के फ़ोन पर सूचनाएं। जब तक यहां रहने वाला इस टीवी पर सहमति न दे, बंद रहता है।</string>
+    <string name="cuidar_como">टीवी पहले पूछता है, और सिर्फ़ रिमोट से हाँ कहा जा सकता है। फिर चुने गए फ़ोन को नीचे चालू सूचनाएँ मिलती हैं।</string>
     <string name="cuidar_cfg_det">मदद का अनुरोध, पुष्टि वाला रिमाइंडर, टीवी चालू नहीं हुआ। बंद</string>
     <string name="cuidar_cfg_ligado">चालू: सूचनाएं चुने गए फ़ोन पर जाती हैं</string>
     <string name="cuidar_ligar">चालू करें (यहां रहने वाले से पूछें)</string>

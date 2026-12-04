@@ -3,6 +3,7 @@
 <resources>
     <string name="cuidar_titulo">Peduli dari jauh</string>
     <string name="cuidar_subtitulo">Pemberitahuan ke ponsel orang yang menjaga rumah ini. Mati sampai orang yang tinggal di sini setuju di TV ini.</string>
+    <string name="cuidar_como">TV bertanya dulu, dan hanya remote yang bisa menyetujui. Lalu ponsel yang dipilih menerima pemberitahuan yang aktif di bawah.</string>
     <string name="cuidar_cfg_det">Permintaan bantuan, pengingat dengan konfirmasi, TV tidak dinyalakan. Mati</string>
     <string name="cuidar_cfg_ligado">Aktif: pemberitahuan dikirim ke ponsel yang dipilih</string>
     <string name="cuidar_ligar">Aktifkan (tanya orang yang tinggal di sini)</string>

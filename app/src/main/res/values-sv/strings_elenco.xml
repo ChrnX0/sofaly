@@ -21,6 +21,8 @@
     <!-- Ideia 91: idade máxima no modo infantil (Classificacao) -->
     <string name="idade_titulo">Högsta ålder i barnläge</string>
     <string name="idade_det">Filmer och serier med åldersgräns upp till den här åldern visas från vilken kategori som helst (TMDB-klassning). Oklassade bara i barnkategorier.</string>
+    <string name="idade_det_trakt">Filmer och serier med åldersgräns upp till den här åldern visas från vilken kategori som helst (amerikansk klassning från Trakt). Oklassade bara i barnkategorier.</string>
+    <string name="idade_det_sem_fonte">Den här versionen kan inte kontrollera åldern (ingen klassningstjänst): bara titlar från barnkategorier visas.</string>
     <string name="idade_so_categorias">Bara barnkategorier</string>
     <string name="idade_livre">Alla åldrar</string>
     <string name="idade_anos">Upp till %1$d år</string>

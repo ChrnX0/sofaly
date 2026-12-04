@@ -93,6 +93,13 @@ function linhaChave(chave, ligado, e) {
   const nome = document.createElement('span');
   nome.className = 'nome-chave';
   nome.textContent = (NOMES_CHAVES[chave] || chave) + (e.comPin.includes(chave) ? ' (PIN)' : '');
+  // Janela de atualização e diário de DNS só agem com o Device Owner (caça 03/12/2026): sem ele, diz embaixo do nome.
+  if (e.dono === false && (e.soComDono || []).includes(chave)) {
+    const dica = document.createElement('small');
+    dica.className = 'dica-chave';
+    dica.textContent = 'Só funciona com o launcher como dono da TV (Device Owner)';
+    nome.append(dica);
+  }
   rotulo.append(nome, estado, caixa);
   return rotulo;
 }

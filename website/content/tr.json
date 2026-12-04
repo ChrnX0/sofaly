@@ -189,8 +189,8 @@
     "dev_title": "Uygulamanız mı var? Ana ekrana koyun.",
     "dev_text": "Sofaly hazır kartlarla gelir (ay, kurlar, geri sayım, hatırlatıcı). Eklenti, ana ekrana bir kart daha gönderen kendi Android TV uygulamanızdır: yoldaki sipariş, gelen otobüs, apartman duyurusu. SDK yok, ücret yok ve uygulama sizin kalır.",
     "dev_link": "Geliştirici kitini tanıyın",
-    "plans_title": "Ücretsiz başlayın. İstediğinizde büyüyün.",
-    "plans_text": "Basic'te zaten tam ana ekran, oynatıcı, Dinle, Oyna, alarm ve ekran koruyucu var. Pro ve Ultra telefonu, evi ve aileyi ekler.",
+    "plans_title": "Şimdilik her şey ücretsiz.",
+    "plans_text": "Hesap yok, reklam yok, ödenecek bir şey yok: tüm özellikler açık.",
     "plans_link": "Planları karşılaştırın",
     "faq_title": "Kısa sorular",
     "faq": [
@@ -208,7 +208,7 @@
       ],
       [
         "Reklam var mı?",
-        "Hayır, ücretsiz planda bile. Sofaly reklam satmaz ve ne izlediğinizi takip etmez."
+        "Hayır. Sofaly reklam satmaz ve ne izlediğinizi takip etmez."
       ],
       [
         "Kanal veya film içeriyor mu?",
@@ -313,7 +313,7 @@
     "themes": [
       "Temalar ve arka planlar",
       "Koyu, odaktaki şeyin görseliyle. Galeri, her gün The Met’ten bir tabloyla. Gerçek gökyüzü, uydu ve haritayla. Ya da kendi arka planınız, fotoğraf veya video. Overflight’ın havadan çekimleri gibi eklenti arka planları da olur.",
-      "Koyu, Galeri, Gerçek gökyüzü ve Arka planım Basic’te; diğerleri Pro’da."
+      "Ayarlar › Ana ekran."
     ],
     "icons": [
       "Sevdiğiniz simgeler",
@@ -727,7 +727,7 @@
     ],
     "no-ads": [
       "Hiç reklam yok",
-      "Ücretsiz planda bile, tek bir sponsorlu öneri yok. Ekran sizin.",
+      "Sponsorlu öneri yok. Ekran sizin.",
       "Her zaman."
     ],
     "no-tracking": [
@@ -847,7 +847,7 @@
     "rules": [
       "Ana ekrana asla siz çizmezsiniz: metin ve renk gönderirsiniz, Sofaly çizer.",
       "Sofaly size kişinin uygulamaları, hesapları veya ne izlediği hakkında asla bir şey göndermez.",
-      "Eklentiler Pro planının parçasıdır ve hangilerinin görüneceğini kişi seçer."
+      "Hangi eklentilerin TV'de görüneceğini kişi seçer."
     ],
     "soon_title": "Yakında",
     "soon_text": "Arka plan eklentileri ve doğrudan televizyonda bir eklenti vitrini.",

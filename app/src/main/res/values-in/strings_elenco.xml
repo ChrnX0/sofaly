@@ -19,6 +19,8 @@
     <string name="anteriormente_ligar">Tampilkan rekap “Sebelumnya”</string>
     <string name="idade_titulo">Usia maksimum di mode anak</string>
     <string name="idade_det">Film dan serial dengan rating hingga usia ini tampil dari kategori mana pun (rating TMDB). Yang tanpa rating hanya di kategori anak.</string>
+    <string name="idade_det_trakt">Film dan serial dengan rating hingga usia ini tampil dari kategori mana pun (rating AS dari Trakt). Yang tanpa rating hanya di kategori anak.</string>
+    <string name="idade_det_sem_fonte">Versi ini tidak bisa memeriksa usia (tanpa layanan rating): hanya judul dari kategori anak yang tampil.</string>
     <string name="idade_so_categorias">Hanya kategori anak</string>
     <string name="idade_livre">Semua usia</string>
     <string name="idade_anos">Hingga %1$d tahun</string>

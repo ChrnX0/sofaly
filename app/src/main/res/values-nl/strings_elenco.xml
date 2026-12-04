@@ -21,6 +21,8 @@
     <!-- Ideia 91: idade máxima no modo infantil (Classificacao) -->
     <string name="idade_titulo">Maximumleeftijd in kindermodus</string>
     <string name="idade_det">Films en series met een leeftijdsclassificatie tot deze leeftijd verschijnen vanuit elke categorie (classificatie van TMDB). Die zonder classificatie alleen in kindercategorieën.</string>
+    <string name="idade_det_trakt">Films en series met een leeftijdsclassificatie tot deze leeftijd verschijnen vanuit elke categorie (Amerikaanse classificatie, van Trakt). Die zonder classificatie alleen in kindercategorieën.</string>
+    <string name="idade_det_sem_fonte">Deze versie kan de leeftijd niet controleren (geen classificatiedienst): alleen titels uit kindercategorieën verschijnen.</string>
     <string name="idade_so_categorias">Alleen kindercategorieën</string>
     <string name="idade_livre">Alle leeftijden</string>
     <string name="idade_anos">Tot %1$d jaar</string>

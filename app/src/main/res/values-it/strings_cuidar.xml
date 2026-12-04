@@ -3,6 +3,7 @@
 <resources>
     <string name="cuidar_titulo">Assistenza a distanza</string>
     <string name="cuidar_subtitulo">Avvisi sul telefono di chi si prende cura di questa casa. Disattivato finché chi abita qui non accetta su questa TV.</string>
+    <string name="cuidar_como">La TV chiede prima, e solo il telecomando accetta. Poi il telefono scelto riceve gli avvisi attivati qui sotto.</string>
     <string name="cuidar_cfg_det">Richiesta di aiuto, promemoria con conferma, TV non accesa. Disattivato</string>
     <string name="cuidar_cfg_ligado">Attivo: gli avvisi vanno al telefono scelto</string>
     <string name="cuidar_ligar">Attiva (chiedi a chi abita qui)</string>

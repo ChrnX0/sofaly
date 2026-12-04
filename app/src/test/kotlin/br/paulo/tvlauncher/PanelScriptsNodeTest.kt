@@ -76,6 +76,30 @@ class PanelScriptsNodeTest {
             "Hide: 2 of 3 done.", "Stop: 1 of 3 done. Failed: X: erro", "Uninstall: 2 done before canceling."), traduzir("en", textos))
     }
 
+    private fun linhaChave(estado: JSONObject, chave: String): JSONObject {
+        val arq = File.createTempFile("estado", ".json").apply { writeText(estado.toString()); deleteOnExit() }
+        return JSONObject(rodar(roteiro("switch-row.js"), File(pasta(), "extras.js").path, arq.path, chave))
+    }
+
+    private fun dicas(o: JSONObject) = o.getJSONArray("dicas").let { a -> (0 until a.length()).map { a.getString(it) } }
+
+    /**
+     * Janela de atualização e diário de DNS só agem com o Device Owner (ExtrasDO.aplicar volta cedo sem ele; caça
+     * 03/12/2026): sem dono, a chave no painel diz isso embaixo do nome, em vez de parecer ligada e funcionando.
+     */
+    @Test fun chaveSoComDonoAvisaQuandoNaoEDono() {
+        val semDono = JSONObject().put("chaves", JSONObject().put("JANELA_OTA", true).put("DIARIO_DNS", false).put("MODO_LEVE", true))
+            .put("comPin", JSONArray()).put("dono", false).put("soComDono", JSONArray(listOf("JANELA_OTA", "DIARIO_DNS")))
+        val aviso = "Só funciona com o launcher como dono da TV (Device Owner)"
+        assertEquals(listOf(aviso), dicas(linhaChave(semDono, "JANELA_OTA")))
+        assertEquals(listOf(aviso), dicas(linhaChave(semDono, "DIARIO_DNS")))
+        assertEquals(emptyList<String>(), dicas(linhaChave(semDono, "MODO_LEVE")))
+        assertEquals(emptyList<String>(), dicas(linhaChave(JSONObject(semDono.toString()).put("dono", true), "JANELA_OTA")))
+        // O nome continua o mesmo (a estrela de "Seus atalhos" e o Desfazer usam o rótulo).
+        assertEquals("Atualização do sistema só de madrugada (3h às 5h)", linhaChave(semDono, "JANELA_OTA").getString("nome"))
+        for (l in LINGUAS) assertNotNull("i18n-$l.js: \"$aviso\" ficou em português", traduzir(l, listOf(aviso))[0])
+    }
+
     private fun testador(cenario: String): JSONObject =
         JSONObject(rodar(roteiro("key-tester.js"), File(pasta(), "extras.js").path, cenario))
 

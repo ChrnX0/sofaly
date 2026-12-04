@@ -21,6 +21,8 @@
     <!-- Ideia 91: idade máxima no modo infantil (Classificacao) -->
     <string name="idade_titulo">อายุสูงสุดในโหมดเด็ก</string>
     <string name="idade_det">ภาพยนตร์และซีรีส์ที่มีเรตไม่เกินอายุนี้จะแสดงจากหมวดหมู่ใดก็ได้ (เรตของ TMDB) เรื่องที่ไม่มีเรตจะแสดงเฉพาะในหมวดหมู่สำหรับเด็ก</string>
+    <string name="idade_det_trakt">ภาพยนตร์และซีรีส์ที่มีเรตไม่เกินอายุนี้จะแสดงจากหมวดหมู่ใดก็ได้ (เรตของสหรัฐฯ จาก Trakt) เรื่องที่ไม่มีเรตจะแสดงเฉพาะในหมวดหมู่สำหรับเด็ก</string>
+    <string name="idade_det_sem_fonte">เวอร์ชันนี้ตรวจสอบอายุไม่ได้ (ไม่มีบริการจัดเรต): จะแสดงเฉพาะเรื่องจากหมวดหมู่เด็ก</string>
     <string name="idade_so_categorias">เฉพาะหมวดหมู่สำหรับเด็ก</string>
     <string name="idade_livre">ทุกวัย</string>
     <string name="idade_anos">ไม่เกิน %1$d ปี</string>

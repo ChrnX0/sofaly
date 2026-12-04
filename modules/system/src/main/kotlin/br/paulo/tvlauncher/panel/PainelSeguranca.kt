@@ -308,6 +308,16 @@ object ChecagensPainel {
     fun nomeCertificadoValido(nome: String): Boolean =
         NOME_UMA_PALAVRA.matches(nome) && nome != "localhost" && !nome.all { it.isDigit() }
 
+    /**
+     * O caminho do pedido como pode aparecer no log: em /cena/ e /recado/ o próprio caminho é a senha do link (quem tem o
+     * token roda a cena ou mostra um recado na TV), e o logcat se lê pelo adb e entra em relato de erro. Fica só o prefixo.
+     */
+    fun caminhoParaLog(caminho: String): String = when {
+        caminho.startsWith("/cena/") -> "/cena/…"
+        caminho.startsWith("/recado/") -> "/recado/…"
+        else -> caminho
+    }
+
     private val SUFIXOS_LOCAIS = listOf(".lan", ".local", ".localdomain", ".home.arpa")
     private val NOME_UMA_PALAVRA = Regex("^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$")
 

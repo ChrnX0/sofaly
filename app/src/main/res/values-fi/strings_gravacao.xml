@@ -60,10 +60,10 @@
     <string name="grv_apagar_pergunta">Poistetaanko \"%1$s\"? Tätä ei voi kumota.</string>
     <string name="grv_reserva_secao">Ilman USB-asemaa</string>
     <string name="grv_reserva">Verkkokansio</string>
-    <string name="grv_reserva_explica">Minne tallennetaan, kun USB-asemaa ei ole liitetty (Windows- tai NAS-kansio kohdasta ”Verkossa”)</string>
+    <string name="grv_reserva_explica">Minne tallennetaan, kun USB-asemaa ei ole liitetty (Windows- tai NAS-kansio kohdasta ”Verkko”)</string>
     <string name="grv_nenhuma">Ei mitään</string>
     <string name="grv_onde_pergunta">Minne tallennetaan?</string>
-    <string name="grv_sem_smb">Lisää ensin verkkokansio (Windows/NAS, FTP tai SFTP) kohdassa Verkossa.</string>
+    <string name="grv_sem_smb">Lisää ensin verkkokansio (Windows/NAS, FTP tai SFTP) kohdassa Verkko.</string>
     <string name="grv_amanha">Huomenna</string>
     <string name="grv_dica_ok">OK</string>
     <string name="grv_dica_assistir">katso</string>
@@ -86,6 +86,6 @@
     <string name="grv_na_fila">%1$d odottaa</string>
     <string name="grv_apagar_depois">Poista täältä kopioinnin jälkeen</string>
     <string name="grv_apagar_depois_explica">Vapauttaa USB-aseman tai kansion, kun pilvikopio on valmis</string>
-    <string name="grv_sem_nuvem">Kirjaudu OneDriveen, Dropboxiin tai Boxiin kohdassa Verkossa tai yhdistä Google Drive kohdassa Automaattinen varmuuskopiointi.</string>
+    <string name="grv_sem_nuvem">Kirjaudu OneDriveen, Dropboxiin tai Boxiin kohdassa Verkko tai yhdistä Google Drive kohdassa Automaattinen varmuuskopiointi.</string>
     <string name="grv_memoria_tv">TV:n tallennustila</string>
 </resources>

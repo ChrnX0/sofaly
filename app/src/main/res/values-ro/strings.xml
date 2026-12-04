@@ -744,7 +744,7 @@
     <string name="fp_pedindo">Se cere un cod de la Google…</string>
     <string name="fp_passos">1. Pe telefon, deschideți %1$s (sau îndreptați camera spre codul din dreapta).\n2. Conectați-vă cu un cont Google care este pe acest TV și introduceți:\n\n%2$s\n\nAcest ecran continuă singur. Această conectare este folosită doar pentru a aduce fotografia.</string>
     <string name="fp_ok">Gata: fotografia lui %1$s este acum pe butonul de profil.</string>
-    <string name="fp_sem_foto">Conectat ca %1$s, dar fotografia nu a putut fi salvată. Încercați din nou sau trimiteți o fotografie din panoul web (fila Fotografii screensaver).</string>
+    <string name="fp_sem_foto">Conectat ca %1$s, dar fotografia nu a putut fi salvată. Încercați din nou sau alegeți o imagine aici: Panou web › Setări › TV și filme › Profilurile televizorului.</string>
     <string name="fp_falha">Nu a funcționat: %1$s</string>
     <string name="fp_sem_google">Conectarea Google nu este încă configurată pe acest TV.\n\nDouă moduri de a pune o fotografie pe butonul de profil:\n• Panou web › Setări › TV și filme › Profilurile televizorului: alegeți orice imagine de pe telefon.\n• Configurați conectarea Google (panou web › Setări › Acces de la distanță › Conectare cu contul Google) și reveniți aici pentru a aduce fotografia contului.</string>
     <!-- Player sem NextLib (15/11/2026): ideias 2 a 8 -->

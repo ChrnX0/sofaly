@@ -189,8 +189,8 @@
     "dev_title": "Heb je een app? Zet hem op het startscherm.",
     "dev_text": "Sofaly heeft al kant-en-klare kaarten (maan, koersen, aftellen, herinnering). Een plug-in is je eigen Android TV-app die nog een kaart naar het startscherm stuurt: de bezorging van je bestelling, de bus die eraan komt, het bericht van de VvE. Geen SDK, geen kosten, en de app blijft van jou.",
     "dev_link": "Bekijk de ontwikkelaarskit",
-    "plans_title": "Begin gratis. Groei wanneer je wilt.",
-    "plans_text": "Basic heeft al het volledige startscherm, de speler, Luisteren, Spelen, de wekker en de schermbeveiliging. Pro en Ultra voegen de telefoon, het huis en het gezin toe.",
+    "plans_title": "Voorlopig is alles gratis.",
+    "plans_text": "Geen account, geen reclame en niets te betalen: alle functies zijn vrijgegeven.",
     "plans_link": "Vergelijk de abonnementen",
     "faq_title": "Korte vragen",
     "faq": [
@@ -208,7 +208,7 @@
       ],
       [
         "Zijn er advertenties?",
-        "Nee, zelfs niet in het gratis abonnement. Sofaly verkoopt geen advertenties en houdt niet bij wat je kijkt."
+        "Nee. Sofaly verkoopt geen reclame en volgt niet wat je kijkt."
       ],
       [
         "Zitten er kanalen of films bij?",
@@ -313,7 +313,7 @@
     "themes": [
       "Thema's en achtergronden",
       "Donker, met de afbeelding van wat de focus heeft. Galerij, met elke dag een schilderij uit The Met. Echte lucht, met satelliet en kaart. Of een eigen achtergrond, foto of video. Achtergronden van plug-ins werken ook, zoals de luchtopnamen van Overflight.",
-      "Donker, Galerij, Echte lucht en Mijn achtergrond in Basic; de andere in Pro."
+      "Instellingen › Startscherm."
     ],
     "icons": [
       "Pictogrammen die je mooi vindt",
@@ -727,7 +727,7 @@
     ],
     "no-ads": [
       "Helemaal geen advertenties",
-      "Niet in het gratis abonnement, geen enkele gesponsorde tip. Het scherm is van jou.",
+      "Geen gesponsorde tips. Het scherm is van jou.",
       "Altijd."
     ],
     "no-tracking": [
@@ -847,7 +847,7 @@
     "rules": [
       "Je tekent nooit op het startscherm: je stuurt tekst en een kleur, Sofaly tekent.",
       "Sofaly stuurt je nooit iets over de apps, accounts of het kijkgedrag van de persoon.",
-      "Plug-ins horen bij het Pro-abonnement, en de persoon kiest welke er verschijnen."
+      "De persoon kiest welke plug-ins op de tv verschijnen."
     ],
     "soon_title": "Binnenkort",
     "soon_text": "Achtergrondplug-ins en een etalage met plug-ins direct op de tv.",

@@ -3,6 +3,7 @@
 <resources>
     <string name="cuidar_titulo">Omsorg på distans</string>
     <string name="cuidar_subtitulo">Meddelanden på telefonen till någon som ser efter det här hemmet. Av tills den som bor här godkänner det på den här tv:n.</string>
+    <string name="cuidar_como">TV:n frågar först, och bara fjärrkontrollen säger ja. Sedan får den valda telefonen meddelandena som är på nedan.</string>
     <string name="cuidar_cfg_det">Hjälpbegäran, påminnelse med bekräftelse, tv:n inte påslagen. Av</string>
     <string name="cuidar_cfg_ligado">På: meddelanden går till telefonen du valde</string>
     <string name="cuidar_ligar">Slå på (fråga den som bor här)</string>

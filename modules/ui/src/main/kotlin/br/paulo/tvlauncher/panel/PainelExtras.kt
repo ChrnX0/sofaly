@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.panel
 
 import br.paulo.tvlauncher.TvNotice
+import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.alarm.NoiteCasa
 import android.content.Context
@@ -400,6 +401,9 @@ object PainelExtras {
         .put("pcIp", JogosTv.ipPc(app))
         .put("diarioErro", DiarioDns.erro(app))
         .put("otaPendente", ExtrasDO.atualizacaoPendente(app) ?: JSONObject.NULL)
+        // Chaves que só agem com o Device Owner: sem ele o painel avisa embaixo delas (caça 03/12/2026).
+        .put("dono", TvOwner.isOwner(app))
+        .put("soComDono", JSONArray(Extras.OWNER_ONLY.map { it.name }))
         .put("dormir", JSONObject().put("inicio", HoraDormirTv.inicio(app)).put("fim", HoraDormirTv.fim(app))
             .put("teto", HoraDormirTv.teto(app)).put("apps", HoraDormirTv.permitidos(app).joinToString(", "))
             .put("dias", JSONArray().apply { HoraDormirTv.dias(app).forEach { j ->

@@ -60,10 +60,10 @@
     <string name="grv_apagar_pergunta">Видалити \"%1$s\"? Це не можна скасувати.</string>
     <string name="grv_reserva_secao">Без USB-накопичувача</string>
     <string name="grv_reserva">Мережева папка</string>
-    <string name="grv_reserva_explica">Куди записувати, коли USB-накопичувач не підключено (папка Windows або NAS з «У мережі»)</string>
+    <string name="grv_reserva_explica">Куди записувати, коли USB-накопичувач не підключено (папка Windows або NAS з «Мережа»)</string>
     <string name="grv_nenhuma">Немає</string>
     <string name="grv_onde_pergunta">Куди записувати?</string>
-    <string name="grv_sem_smb">Спершу додайте мережеву папку (Windows/NAS, FTP або SFTP) в У мережі.</string>
+    <string name="grv_sem_smb">Спершу додайте мережеву папку (Windows/NAS, FTP або SFTP) у розділі «Мережа».</string>
     <string name="grv_amanha">Завтра</string>
     <string name="grv_dica_ok">OK</string>
     <string name="grv_dica_assistir">дивитися</string>
@@ -86,6 +86,6 @@
     <string name="grv_na_fila">Очікує: %1$d</string>
     <string name="grv_apagar_depois">Видаляти тут після копіювання</string>
     <string name="grv_apagar_depois_explica">Звільняє USB-накопичувач або папку, щойно копія в хмарі завершена</string>
-    <string name="grv_sem_nuvem">Увійдіть в OneDrive, Dropbox або Box в У мережі, або підключіть Google Drive в Автоматичній резервній копії.</string>
+    <string name="grv_sem_nuvem">Увійдіть в OneDrive, Dropbox або Box у розділі «Мережа», або підключіть Google Drive в Автоматичній резервній копії.</string>
     <string name="grv_memoria_tv">Сховище телевізора</string>
 </resources>

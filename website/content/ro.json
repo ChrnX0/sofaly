@@ -189,8 +189,8 @@
     "dev_title": "Ai o aplicație? Pune-o pe ecranul principal.",
     "dev_text": "Sofaly vine deja cu carduri gata făcute (luna, cursuri, numărătoare inversă, memento). Un plugin este propria ta aplicație Android TV care trimite încă un card pe ecranul principal: comanda care vine, autobuzul care sosește, anunțul de la bloc. Fără SDK, fără taxe, iar aplicația rămâne a ta.",
     "dev_link": "Descoperă kitul pentru dezvoltatori",
-    "plans_title": "Începe gratuit. Crește când vrei.",
-    "plans_text": "Basic are deja ecranul principal complet, playerul, Ascultare, Joc, ceasul deșteptător și screensaverul. Pro și Ultra adaugă telefonul, casa și familia.",
+    "plans_title": "Deocamdată totul e gratuit.",
+    "plans_text": "Fără cont, fără reclame și nimic de plătit: toate funcțiile sunt deblocate.",
     "plans_link": "Compară planurile",
     "faq_title": "Întrebări rapide",
     "faq": [
@@ -208,7 +208,7 @@
       ],
       [
         "Are reclame?",
-        "Nu, nici măcar în planul gratuit. Sofaly nu vinde reclame și nu urmărește ce vizionezi."
+        "Nu. Sofaly nu vinde reclame și nu urmărește ce privești."
       ],
       [
         "Vine cu canale sau filme?",
@@ -313,7 +313,7 @@
     "themes": [
       "Teme și fundaluri",
       "Întunecat, cu imaginea a ceea ce e în focus. Galerie, cu un tablou de la The Met în fiecare zi. Cerul real, cu satelit și hartă. Sau un fundal propriu, fotografie ori video. Merg și fundalurile din pluginuri, precum filmările aeriene Overflight.",
-      "Întunecat, Galerie, Cerul real și Fundalul meu în Basic; celelalte în Pro."
+      "Setări › Ecran de pornire."
     ],
     "icons": [
       "Pictograme pe placul tău",
@@ -727,7 +727,7 @@
     ],
     "no-ads": [
       "Deloc reclame",
-      "Nici în planul gratuit, nicio recomandare sponsorizată. Ecranul e al tău.",
+      "Nicio recomandare sponsorizată. Ecranul e al tău.",
       "Mereu."
     ],
     "no-tracking": [
@@ -847,7 +847,7 @@
     "rules": [
       "Nu desenezi niciodată pe ecranul principal: trimiți text și o culoare, iar Sofaly desenează.",
       "Sofaly nu îți trimite niciodată nimic despre aplicațiile, conturile persoanei sau despre ce vizionează.",
-      "Pluginurile fac parte din planul Pro, iar persoana alege care apar."
+      "Persoana alege ce pluginuri apar pe televizor."
     ],
     "soon_title": "În curând",
     "soon_text": "Pluginuri de fundal și o vitrină de pluginuri direct pe televizor.",

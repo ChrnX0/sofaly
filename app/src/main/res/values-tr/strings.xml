@@ -662,7 +662,7 @@
     <string name="fp_pedindo">Google’dan kod isteniyor…</string>
     <string name="fp_passos">1. Telefonunuzda %1$s adresini açın (veya kamerayı sağdaki koda tutun).\n2. Bu TV’de olan bir Google hesabıyla oturum açın ve şunu yazın:\n\n%2$s\n\nBu ekran kendiliğinden devam eder. Bu oturum yalnızca fotoğrafı almak için kullanılır.</string>
     <string name="fp_ok">Tamam: %1$s fotoğrafı artık profil düğmesinde.</string>
-    <string name="fp_sem_foto">%1$s olarak oturum açıldı ama fotoğraf kaydedilemedi. Yeniden deneyin veya web panelinden bir fotoğraf gönderin (Ekran koruyucu fotoğrafları sekmesi).</string>
+    <string name="fp_sem_foto">%1$s olarak oturum açıldı ama fotoğraf kaydedilemedi. Yeniden deneyin veya buradan bir resim seçin: Web paneli › Ayarlar › TV ve filmler › TV profilleri.</string>
     <string name="fp_falha">Olmadı: %1$s</string>
     <string name="fp_sem_google">Google oturumu bu TV’de henüz ayarlanmadı.\n\nProfil düğmesine fotoğraf koymanın iki yolu:\n• Web paneli › Ayarlar › TV ve filmler › TV profilleri: telefonunuzdan herhangi bir resim seçin.\n• Google oturumunu ayarlayın (web paneli › Ayarlar › Uzaktan erişim › Google hesabıyla giriş) ve hesabın fotoğrafını almak için buraya dönün.</string>
     <string name="vod_capitulo_n">Bölüm %1$d</string>

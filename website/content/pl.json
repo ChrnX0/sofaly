@@ -189,8 +189,8 @@
     "dev_title": "Masz aplikację? Umieść ją na ekranie głównym.",
     "dev_text": "Sofaly ma już gotowe karty (księżyc, kursy, odliczanie, przypomnienie). Wtyczka to Twoja własna aplikacja na Android TV, która wysyła kolejną kartę na ekran główny: zamówienie w drodze, nadjeżdżający autobus, ogłoszenie administracji. Bez SDK, bez opłat, a aplikacja zostaje Twoja.",
     "dev_link": "Poznaj zestaw dla twórców",
-    "plans_title": "Zacznij za darmo. Rośnij, kiedy chcesz.",
-    "plans_text": "Basic ma już pełny ekran główny, odtwarzacz, Słuchaj, Graj, budzik i wygaszacz. Pro i Ultra dodają telefon, dom i rodzinę.",
+    "plans_title": "Na razie wszystko jest za darmo.",
+    "plans_text": "Bez konta, bez reklam i bez płacenia: wszystkie funkcje są odblokowane.",
     "plans_link": "Porównaj plany",
     "faq_title": "Szybkie pytania",
     "faq": [
@@ -208,7 +208,7 @@
       ],
       [
         "Czy są reklamy?",
-        "Nie, nawet w darmowym planie. Sofaly nie sprzedaje reklam i nie śledzi tego, co oglądasz."
+        "Nie. Sofaly nie sprzedaje reklam i nie śledzi tego, co oglądasz."
       ],
       [
         "Czy ma kanały albo filmy?",
@@ -313,7 +313,7 @@
     "themes": [
       "Motywy i tła",
       "Ciemny, z grafiką tego, co zaznaczone. Galeria, z obrazem z Met każdego dnia. Prawdziwe niebo, z satelitą i mapą. Albo własne tło, zdjęcie lub wideo. Obsługuje też tła z wtyczek, np. ujęcia z lotu ptaka z Overflight.",
-      "Ciemny, Galeria, Prawdziwe niebo i Moje tło w Basic; pozostałe w Pro."
+      "Ustawienia › Ekran główny."
     ],
     "icons": [
       "Ikony, które lubisz",
@@ -727,7 +727,7 @@
     ],
     "no-ads": [
       "Zero reklam",
-      "Nawet w darmowym planie, ani jednego sponsorowanego polecenia. Ekran jest Twój.",
+      "Żadnych sponsorowanych poleceń. Ekran należy do ciebie.",
       "Zawsze."
     ],
     "no-tracking": [
@@ -847,7 +847,7 @@
     "rules": [
       "Nigdy nie rysujesz na ekranie głównym: wysyłasz tekst i kolor, rysuje Sofaly.",
       "Sofaly nigdy nie wysyła Ci niczego o aplikacjach, kontach ani o tym, co ogląda dana osoba.",
-      "Wtyczki są częścią planu Pro, a osoba sama wybiera, które się pokazują."
+      "Osoba sama wybiera, które wtyczki pojawiają się na telewizorze."
     ],
     "soon_title": "Wkrótce",
     "soon_text": "Wtyczki tła i witryna wtyczek prosto na telewizorze.",

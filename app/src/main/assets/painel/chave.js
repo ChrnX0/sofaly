@@ -90,7 +90,7 @@ function desenharChaves(r) {
   if (!r.disponivel) {
     mostrar($('digitalTexto'), r.endereco
       ? `Funciona só pelo endereço do Tailscale: abra ${r.endereco} neste celular, entre com o PIN e cadastre.`
-      : 'Funciona só pelo endereço do Tailscale (com cadeado). Ligue antes a opção "rede Tailscale" na aba Claude (MCP).');
+      : 'Funciona só pelo endereço do Tailscale (com cadeado). Ligue antes Acesso remoto › Rede Tailscale.');
   } else {
     mostrar($('digitalTexto'), temWebAuthn()
       ? 'Entre sem digitar o PIN: o celular confere a sua digital. O PIN continua valendo.'

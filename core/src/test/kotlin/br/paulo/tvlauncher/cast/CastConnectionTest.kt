@@ -63,7 +63,9 @@ class CastConnectionTest {
             val nonce = CastTestCerts.nonceOf(ch)
             val leaf = tlsId.cert.encoded
             val reply = when (auth) {
-                Auth.Silent -> { Thread.sleep(6_000); return false }
+                // Mudo de verdade: segura a conexão até o CLIENTE fechar. Nunca fecha por conta própria, então só o prazo do
+                // cliente pode fazer o connect falhar (antes dormia 6 s e o teste comparava relógio: falhava em runner lento).
+                Auth.Silent -> { runCatching { c.soTimeout = 0; c.inputStream.read() }; return false }
                 Auth.Error -> CastTestCerts.authError()
                 Auth.Good -> CastTestCerts.authResponse(device, leaf, nonce)
                 Auth.WrongNonce -> CastTestCerts.authResponse(device, leaf, nonce, echoNonce = ByteArray(16) { 1 })
@@ -169,11 +171,11 @@ class CastConnectionTest {
         }
     }
 
-    @Test fun aparelhoQueNaoRespondeAoDesafioDaErro() {
+    /** O cliente desiste sozinho (prazo de 3 s do connect), com o motivo certo; se ficasse esperando para sempre, o timeout trava o teste. */
+    @Test(timeout = 30_000) fun aparelhoQueNaoRespondeAoDesafioDaErro() {
         val r = chromecast(tls("x"), auth = Auth.Silent)
-        val t0 = System.currentTimeMillis()
-        assertThrows(IOException::class.java) { connect(r.port, "d", MemoryCastPins()) }
-        assertTrue(System.currentTimeMillis() - t0 < 6_000)
+        val e = assertThrows(IOException::class.java) { connect(r.port, "d", MemoryCastPins()) }
+        assertTrue("motivo: ${e.message}", e.message.orEmpty().contains("não respondeu ao desafio"))
     }
 
     @Test fun cadeiaCastObrigatoriaSoPassaComRaizConhecida() {

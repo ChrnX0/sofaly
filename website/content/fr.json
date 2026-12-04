@@ -189,8 +189,8 @@
     "dev_title": "Vous avez une appli ? Mettez-la sur l'accueil.",
     "dev_text": "Sofaly apporte déjà des cartes prêtes (lune, cours, compte à rebours, rappel). Un plugin, c'est votre propre app Android TV qui envoie une carte de plus à l'écran d'accueil : la commande en livraison, le bus qui arrive, l'avis de l'immeuble. Sans SDK, sans frais, et l'app reste à vous.",
     "dev_link": "Découvrir le kit développeur",
-    "plans_title": "Commencez gratuitement. Grandissez quand vous voulez.",
-    "plans_text": "Le Basique offre déjà l'écran d'accueil complet, le lecteur, Écouter, Jouer, le réveil et l'économiseur d'écran. Pro et Ultra ajoutent le téléphone, la maison et la famille.",
+    "plans_title": "Tout est gratuit pour l'instant.",
+    "plans_text": "Sans compte, sans pub et rien à payer : toutes les fonctions sont débloquées.",
     "plans_link": "Comparer les offres",
     "faq_title": "Questions rapides",
     "faq": [
@@ -208,7 +208,7 @@
       ],
       [
         "Y a-t-il de la publicité ?",
-        "Non, même pas dans l'offre gratuite. Sofaly ne vend pas de publicité et ne suit pas ce que vous regardez."
+        "Non. Sofaly ne vend pas de pub et ne suit pas ce que vous regardez."
       ],
       [
         "Elle fournit des chaînes ou des films ?",
@@ -313,7 +313,7 @@
     "themes": [
       "Thèmes et fonds",
       "Sombre, avec l'image de ce qui a le focus. Galerie, avec un tableau du Met chaque jour. Ciel réel, avec satellite et carte. Ou votre propre fond, photo ou vidéo. Accepte aussi les fonds de plugin, comme les images aériennes d’Overflight.",
-      "Sombre, Galerie, Ciel réel et Mon fond dans le Basique ; les autres dans le Pro."
+      "Réglages › Écran d'accueil."
     ],
     "icons": [
       "Des icônes à votre goût",
@@ -727,7 +727,7 @@
     ],
     "no-ads": [
       "Aucune publicité",
-      "Même pas dans l'offre gratuite, pas un seul contenu sponsorisé. L'écran est à vous.",
+      "Aucune mise en avant sponsorisée. L'écran est à vous.",
       "Toujours."
     ],
     "no-tracking": [
@@ -847,7 +847,7 @@
     "rules": [
       "Vous ne dessinez jamais sur l'accueil : vous envoyez texte et couleur, Sofaly dessine.",
       "Sofaly ne vous envoie jamais rien sur les applis, les comptes ou ce que regarde la personne.",
-      "Les plugins font partie de l'offre Pro, et la personne choisit lesquels s'affichent."
+      "La personne choisit quels plugins s'affichent sur la TV."
     ],
     "soon_title": "Bientôt",
     "soon_text": "Plugins de fond d'écran et vitrine de plugins directement sur la TV.",

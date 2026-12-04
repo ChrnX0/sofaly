@@ -3,6 +3,7 @@
 <resources>
     <string name="cuidar_titulo">Opieka na odległość</string>
     <string name="cuidar_subtitulo">Powiadomienia na telefon osoby, która opiekuje się tym domem. Wyłączone, dopóki osoba, która tu mieszka, nie wyrazi zgody na tym telewizorze.</string>
+    <string name="cuidar_como">Telewizor najpierw pyta i tylko pilot może się zgodzić. Potem wybrany telefon dostaje powiadomienia włączone poniżej.</string>
     <string name="cuidar_cfg_det">Prośba o pomoc, przypomnienie z potwierdzeniem, telewizor niewłączony. Wyłączone</string>
     <string name="cuidar_cfg_ligado">Włączone: powiadomienia trafiają na wybrany telefon</string>
     <string name="cuidar_ligar">Włącz (zapytaj osobę, która tu mieszka)</string>

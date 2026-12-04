@@ -49,4 +49,31 @@ class PrivacyMatchesCodeTest {
         assertTrue(en.contains("<item>Name and version of apps that crashed or got slow</item>"))
         assertTrue(!en.contains("<item>Your apps and what you type</item>"))
     }
+
+    /**
+     * 04/12/2026 (Sofy, privacidade x código): o que sai do aparelho para terceiros e a política não dizia (IA da Sofy com a
+     * chave do dono e o texto das telas, certificado público do painel, cotações, alertas oficiais, navegador, YouTube).
+     * Cada promessa nova fica amarrada ao trecho do código que a causa: se o código deixar de fazer ou passar a fazer
+     * outra coisa, o teste chama quem muda para ajustar a política.
+     */
+    @Test fun politicaDizOQueSaiParaTerceirosQueOCodigoFaz() {
+        fun fonte(vararg partes: String) = partes.joinToString("\n") { File(repo, it).readText() }
+        val codigo = fonte("modules/ui/src/main/kotlin/br/paulo/tvlauncher/home/HomeCardsTv.kt",
+            "core/src/main/kotlin/br/paulo/tvlauncher/web/BrowserRules.kt", "core/src/main/kotlin/br/paulo/tvlauncher/web/LiveChannels.kt",
+            "core/src/main/kotlin/br/paulo/tvlauncher/weather/OfficialAlerts.kt", "modules/system/src/main/kotlin/br/paulo/tvlauncher/panel/PublicCertificate.kt")
+        val pares = listOf("api.frankfurter.dev" to "Frankfurter", "duckduckgo.com" to "DuckDuckGo", "youtube.com/embed" to "YouTube",
+            "apiprevmet3.inmet.gov.br" to "INMET", "api.weather.gov" to "National Weather Service", "lan.sofaly.tv" to "lan.sofaly.tv")
+        for ((trecho, nome) in pares) {
+            assertTrue("o código ainda usa $trecho: confira a política", trecho in codigo)
+            assertTrue("a política (inglês) precisa nomear $nome", nome in privacy)
+        }
+        for (nome in listOf("Frankfurter", "DuckDuckGo", "YouTube", "INMET", "Serviço Nacional de Meteorologia dos EUA", "lan.sofaly.tv"))
+            assertTrue("a política (português) precisa nomear $nome", nome in privacy)
+        // IA da Sofy: a política lista os provedores de fábrica e diz que o texto das telas pode ir.
+        for (p in br.paulo.tvlauncher.observer.SofyAiRules.Provider.entries.filter { it.base.isNotEmpty() })
+            assertTrue("a política precisa citar o provedor de IA ${p.code}", p.code.replaceFirstChar { it.uppercase() }.replace("Openai", "OpenAI").replace("Openrouter", "OpenRouter") in privacy)
+        assertTrue(privacy.contains("the text on screen of the home screen"))
+        assertTrue(privacy.contains("o texto na tela da tela inicial"))
+        assertTrue(privacy.contains("Sofaly's servers never see it") && privacy.contains("os servidores da Sofaly nunca o veem"))
+    }
 }

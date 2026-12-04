@@ -3,7 +3,7 @@
 <resources>
     <string name="vid_de">%1$s adlı kişiden video</string>
     <string name="vid_mural">bir video gönderdi</string>
-    <string name="vid_onde">İzlemek için: Ayarlar › Aile › Aile videoları.</string>
+    <string name="vid_onde">İzlemek için: %1$s.</string>
     <string name="vid_depois">Sonra</string>
     <string name="vid_assistir">İzle</string>
     <string name="vid_lista">Aile videoları</string>

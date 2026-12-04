@@ -3,7 +3,7 @@
 <resources>
     <string name="vid_de">Film od: %1$s</string>
     <string name="vid_mural">wysłał(a) film</string>
-    <string name="vid_onde">Aby obejrzeć: Ustawienia › Rodzina › Filmy rodziny.</string>
+    <string name="vid_onde">Aby obejrzeć: %1$s.</string>
     <string name="vid_depois">Później</string>
     <string name="vid_assistir">Obejrzyj</string>
     <string name="vid_lista">Filmy rodziny</string>

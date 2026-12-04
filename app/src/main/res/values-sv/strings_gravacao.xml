@@ -60,10 +60,10 @@
     <string name="grv_apagar_pergunta">Ta bort \"%1$s\"? Det går inte att ångra.</string>
     <string name="grv_reserva_secao">Utan USB-minne</string>
     <string name="grv_reserva">Nätverksmapp</string>
-    <string name="grv_reserva_explica">Var det spelas in när inget USB-minne är anslutet (en Windows- eller NAS-mapp från ”På nätverket”)</string>
+    <string name="grv_reserva_explica">Var det spelas in när inget USB-minne är anslutet (en Windows- eller NAS-mapp från ”Nätverk”)</string>
     <string name="grv_nenhuma">Ingen</string>
     <string name="grv_onde_pergunta">Spela in var?</string>
-    <string name="grv_sem_smb">Lägg först till en nätverksmapp (Windows/NAS, FTP eller SFTP) i På nätverket.</string>
+    <string name="grv_sem_smb">Lägg först till en nätverksmapp (Windows/NAS, FTP eller SFTP) under Nätverk.</string>
     <string name="grv_amanha">I morgon</string>
     <string name="grv_dica_ok">OK</string>
     <string name="grv_dica_assistir">titta</string>
@@ -86,6 +86,6 @@
     <string name="grv_na_fila">%1$d väntar</string>
     <string name="grv_apagar_depois">Ta bort här efter kopiering</string>
     <string name="grv_apagar_depois_explica">Frigör USB-minnet eller mappen när molnkopian är klar</string>
-    <string name="grv_sem_nuvem">Logga in på OneDrive, Dropbox eller Box i På nätverket, eller anslut Google Drive i Automatisk säkerhetskopiering.</string>
+    <string name="grv_sem_nuvem">Logga in på OneDrive, Dropbox eller Box under Nätverk, eller anslut Google Drive i Automatisk säkerhetskopiering.</string>
     <string name="grv_memoria_tv">Tv-lagring</string>
 </resources>

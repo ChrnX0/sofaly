@@ -60,7 +60,7 @@
     <string name="grv_apagar_pergunta">Удалить «%1$s»? Отменить нельзя.</string>
     <string name="grv_reserva_secao">Без флешки</string>
     <string name="grv_reserva">Сетевая папка</string>
-    <string name="grv_reserva_explica">Куда записывать, если флешка не подключена (папка Windows/NAS из раздела «В сети»)</string>
+    <string name="grv_reserva_explica">Куда записывать, если флешка не подключена (папка Windows/NAS из раздела «Сеть»)</string>
     <string name="grv_nenhuma">Нет</string>
     <string name="grv_onde_pergunta">Куда записать?</string>
     <string name="grv_sem_smb">Сначала добавьте сетевую папку (Windows/NAS, FTP или SFTP) в разделе «Сеть».</string>

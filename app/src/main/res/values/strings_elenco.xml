@@ -21,6 +21,8 @@
     <!-- Ideia 91: idade máxima no modo infantil (Classificacao) -->
     <string name="idade_titulo">Maximum age in kids mode</string>
     <string name="idade_det">Movies and series rated up to this age show up from any category (TMDB rating). Unrated ones only in kids categories.</string>
+    <string name="idade_det_trakt">Movies and series rated up to this age show up from any category (US rating from Trakt). Unrated ones only in kids categories.</string>
+    <string name="idade_det_sem_fonte">This version can\'t check ages (no rating service): only titles from kids categories show up.</string>
     <string name="idade_so_categorias">Kids categories only</string>
     <string name="idade_livre">All ages</string>
     <string name="idade_anos">Up to %1$d years</string>
