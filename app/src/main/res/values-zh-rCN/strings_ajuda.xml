@@ -17,8 +17,8 @@
     <string name="aj_voz_resumo">“Ok Google，打开…”和电视搜索</string>
     <string name="aj_clima_titulo">天气、预报和日历</string>
     <string name="aj_clima_resumo">在天气上按 OK 看预报，在日期上按 OK 看日历</string>
-    <string name="aj_protetor_titulo">屏保和电源</string>
-    <string name="aj_protetor_resumo">屏保、夜间滤镜、自动关机</string>
+    <string name="aj_protetor_titulo">屏幕和电源</string>
+    <string name="aj_protetor_resumo">屏幕保护、助眠声音、空闲时关机</string>
     <string name="aj_relogio_titulo">闹钟和定时器</string>
     <string name="aj_relogio_resumo">闹钟、带提醒的定时器、秒表、关机</string>
     <string name="aj_tv_titulo">电视直播</string>

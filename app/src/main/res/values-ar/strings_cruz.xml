@@ -31,7 +31,7 @@
     <string name="cruz_soltar">إلغاء التثبيت</string>
     <string name="cruz_tocando">قيد التشغيل: %1$s</string>
     <string name="cruz_precisa_internet">يحتاج إلى الإنترنت</string>
-    <string name="cruz_ambiente">الوضع المحيطي</string>
+    <string name="cruz_ambiente">شاشة التوقف</string>
     <string name="cruz_paralaxe">حركة الصورة</string>
     <string name="cruz_paralaxe_det">تنزلق الصورة قليلًا أثناء التنقل</string>
     <string name="cruz_quem">من يشاهد؟</string>

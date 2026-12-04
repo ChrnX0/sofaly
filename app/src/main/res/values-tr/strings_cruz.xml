@@ -31,7 +31,7 @@
     <string name="cruz_soltar">Sabitlemeyi kaldır</string>
     <string name="cruz_tocando">Çalıyor: %1$s</string>
     <string name="cruz_precisa_internet">İnternet gerekiyor</string>
-    <string name="cruz_ambiente">Ortam modu</string>
+    <string name="cruz_ambiente">Ekran koruyucu</string>
     <string name="cruz_paralaxe">Hareketli görsel</string>
     <string name="cruz_paralaxe_det">Gezinirken görsel hafifçe kayar</string>
     <string name="cruz_quem">Kim izliyor?</string>

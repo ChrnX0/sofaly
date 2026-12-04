@@ -25,8 +25,8 @@
     <string name="aj_clima_titulo">Weather, forecast and calendar</string>
     <string name="aj_clima_resumo">OK on the weather for the forecast, OK on the date for the calendar</string>
 
-    <string name="aj_protetor_titulo">Screensaver and power</string>
-    <string name="aj_protetor_resumo">Screensaver, night filter, turning off by itself</string>
+    <string name="aj_protetor_titulo">Screen and power</string>
+    <string name="aj_protetor_resumo">Screensaver, Sleep sound, Turn off when idle</string>
 
     <string name="aj_relogio_titulo">Alarm clock and timers</string>
     <string name="aj_relogio_resumo">Alarms, timers with a notice, stopwatch, turning off</string>

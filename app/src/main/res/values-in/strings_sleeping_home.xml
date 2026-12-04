@@ -30,7 +30,7 @@
     <string name="sh_fundo_fotos">Foto dan video bergantian</string>
     <string name="sh_fundo_arquivo">Satu file khusus screensaver</string>
     <string name="sh_modo">Saat TV diam di layar utama</string>
-    <string name="sh_modo_det">Jika tidak ada yang memakai remote, layar utama perlahan meredup sampai sangat gelap. Atau screensaver dimulai.</string>
+    <string name="sh_modo_det">Saat tidak ada yang menyentuh remote, item layar utama menghilang, wallpaper tetap ada bersama pulau dan meredup perlahan sampai TV mati. Atau screensaver Android dimulai.</string>
     <string name="sh_modo_escurecer">Layar utama meredup</string>
     <string name="sh_modo_descanso">Screensaver</string>
     <string name="sh_tocando">Sedang diputar di screensaver</string>

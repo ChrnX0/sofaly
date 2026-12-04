@@ -17,8 +17,8 @@
     <string name="aj_voz_resumo">“Ok Google, buka…” dan pencarian TV</string>
     <string name="aj_clima_titulo">Cuaca, prakiraan, dan kalender</string>
     <string name="aj_clima_resumo">OK pada cuaca untuk prakiraan, OK pada tanggal untuk kalender</string>
-    <string name="aj_protetor_titulo">Screensaver dan daya</string>
-    <string name="aj_protetor_resumo">Screensaver, filter malam, mati sendiri</string>
+    <string name="aj_protetor_titulo">Layar dan daya</string>
+    <string name="aj_protetor_resumo">Screensaver, Suara untuk tidur, Matikan saat tidak dipakai</string>
     <string name="aj_relogio_titulo">Jam alarm dan timer</string>
     <string name="aj_relogio_resumo">Alarm, timer dengan pemberitahuan, stopwatch, mematikan</string>
     <string name="aj_tv_titulo">TV Langsung</string>

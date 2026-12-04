@@ -17,8 +17,8 @@
     <string name="aj_voz_resumo">« Ok Google, ouvre… » et la recherche de la TV</string>
     <string name="aj_clima_titulo">Météo, prévisions et agenda</string>
     <string name="aj_clima_resumo">OK sur la météo pour les prévisions, OK sur la date pour l’agenda</string>
-    <string name="aj_protetor_titulo">Économiseur et alimentation</string>
-    <string name="aj_protetor_resumo">Économiseur d’écran, filtre de nuit, extinction automatique</string>
+    <string name="aj_protetor_titulo">Écran et alimentation</string>
+    <string name="aj_protetor_resumo">Économiseur d’écran, Son pour dormir, Éteindre si inutilisée</string>
     <string name="aj_relogio_titulo">Réveil et minuteurs</string>
     <string name="aj_relogio_resumo">Réveils, minuteurs avec avis, chronomètre, extinction</string>
     <string name="aj_tv_titulo">TV en direct</string>

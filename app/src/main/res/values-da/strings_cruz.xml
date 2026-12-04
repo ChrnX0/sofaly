@@ -31,7 +31,7 @@
     <string name="cruz_soltar">Frigør fra toppen</string>
     <string name="cruz_tocando">Afspiller: %1$s</string>
     <string name="cruz_precisa_internet">Kræver internet</string>
-    <string name="cruz_ambiente">Omgivelsestilstand</string>
+    <string name="cruz_ambiente">Pauseskærm</string>
     <string name="cruz_paralaxe">Bevægeligt billede</string>
     <string name="cruz_paralaxe_det">Billedet glider lidt, når du bevæger dig</string>
     <string name="cruz_quem">Hvem ser med?</string>

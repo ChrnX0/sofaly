@@ -25,8 +25,8 @@
     <string name="aj_clima_titulo">Vær, værmelding og kalender</string>
     <string name="aj_clima_resumo">OK på været for værmeldingen, OK på datoen for kalenderen</string>
 
-    <string name="aj_protetor_titulo">Skjermsparer og strøm</string>
-    <string name="aj_protetor_resumo">Skjermsparer, nattfilter, slå av av seg selv</string>
+    <string name="aj_protetor_titulo">Skjerm og strøm</string>
+    <string name="aj_protetor_resumo">Skjermsparer, Søvnlyd, Slå av ved inaktivitet</string>
 
     <string name="aj_relogio_titulo">Vekkerklokke og tidtakere</string>
     <string name="aj_relogio_resumo">Alarmer, tidtakere med melding, stoppeklokke, slå av</string>

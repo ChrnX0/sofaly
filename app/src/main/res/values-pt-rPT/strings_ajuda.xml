@@ -17,8 +17,8 @@
     <string name="aj_voz_resumo">“Ok Google, abrir…” e a pesquisa da TV</string>
     <string name="aj_clima_titulo">Clima, previsão e agenda</string>
     <string name="aj_clima_resumo">OK no clima para a previsão, OK na data para a agenda</string>
-    <string name="aj_protetor_titulo">Protetor de ecrã e energia</string>
-    <string name="aj_protetor_resumo">Protetor, filtro noturno, desligar sozinha</string>
+    <string name="aj_protetor_titulo">Ecrã e energia</string>
+    <string name="aj_protetor_resumo">Descanso de ecrã, Som para adormecer, Desligar a TV sem uso</string>
     <string name="aj_relogio_titulo">Despertador e timers</string>
     <string name="aj_relogio_resumo">Alarmes, timers com aviso, cronómetro, desligar</string>
     <string name="aj_tv_titulo">TV em direto</string>

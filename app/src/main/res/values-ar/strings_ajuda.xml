@@ -17,8 +17,8 @@
     <string name="aj_voz_resumo">“Ok Google، افتح…” وبحث التلفزيون</string>
     <string name="aj_clima_titulo">الطقس والتوقعات والتقويم</string>
     <string name="aj_clima_resumo">OK على الطقس للتوقعات، OK على التاريخ للتقويم</string>
-    <string name="aj_protetor_titulo">شاشة التوقف والطاقة</string>
-    <string name="aj_protetor_resumo">شاشة التوقف، الفلتر الليلي، الإطفاء التلقائي</string>
+    <string name="aj_protetor_titulo">الشاشة والطاقة</string>
+    <string name="aj_protetor_resumo">شاشة التوقف، صوت للنوم، الإطفاء عند عدم الاستخدام</string>
     <string name="aj_relogio_titulo">المنبّه والمؤقتات</string>
     <string name="aj_relogio_resumo">منبّهات، مؤقتات مع تنبيه، ساعة إيقاف، الإطفاء</string>
     <string name="aj_tv_titulo">التلفزيون المباشر</string>

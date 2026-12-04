@@ -17,8 +17,8 @@
     <string name="aj_voz_resumo">„Ok Google, otwórz…” i wyszukiwanie w telewizorze</string>
     <string name="aj_clima_titulo">Pogoda, prognoza i kalendarz</string>
     <string name="aj_clima_resumo">OK na pogodzie – prognoza, OK na dacie – kalendarz</string>
-    <string name="aj_protetor_titulo">Wygaszacz i zasilanie</string>
-    <string name="aj_protetor_resumo">Wygaszacz, filtr nocny, samoczynne wyłączanie</string>
+    <string name="aj_protetor_titulo">Ekran i zasilanie</string>
+    <string name="aj_protetor_resumo">Wygaszacz ekranu, Dźwięk do spania, Wyłącz przy bezczynności</string>
     <string name="aj_relogio_titulo">Budzik i minutniki</string>
     <string name="aj_relogio_resumo">Budziki, minutniki z komunikatem, stoper, wyłączanie</string>
     <string name="aj_tv_titulo">Telewizja na żywo</string>

@@ -25,8 +25,8 @@
     <string name="aj_clima_titulo">Погода, прогноз і календар</string>
     <string name="aj_clima_resumo">OK на погоді — прогноз, OK на даті — календар</string>
 
-    <string name="aj_protetor_titulo">Заставка й живлення</string>
-    <string name="aj_protetor_resumo">Заставка, нічний фільтр, автоматичне вимкнення</string>
+    <string name="aj_protetor_titulo">Екран і живлення</string>
+    <string name="aj_protetor_resumo">Заставка, Звук для сну, Вимикати під час простою</string>
 
     <string name="aj_relogio_titulo">Будильник і таймери</string>
     <string name="aj_relogio_resumo">Будильники, таймери зі сповіщенням, секундомір, вимкнення</string>

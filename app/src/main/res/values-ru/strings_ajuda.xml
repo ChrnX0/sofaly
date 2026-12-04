@@ -17,8 +17,8 @@
     <string name="aj_voz_resumo">«Ok Google, открой…» и поиск по ТВ</string>
     <string name="aj_clima_titulo">Погода, прогноз и календарь</string>
     <string name="aj_clima_resumo">OK на погоде — прогноз, OK на дате — календарь</string>
-    <string name="aj_protetor_titulo">Заставка и питание</string>
-    <string name="aj_protetor_resumo">Заставка, ночной фильтр, автовыключение</string>
+    <string name="aj_protetor_titulo">Экран и питание</string>
+    <string name="aj_protetor_resumo">Заставка, Звук для сна, Выключать при бездействии</string>
     <string name="aj_relogio_titulo">Будильник и таймеры</string>
     <string name="aj_relogio_resumo">Будильники, таймеры с оповещением, секундомер, выключение</string>
     <string name="aj_tv_titulo">ТВ в прямом эфире</string>

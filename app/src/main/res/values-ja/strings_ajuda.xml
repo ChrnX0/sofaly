@@ -17,8 +17,8 @@
     <string name="aj_voz_resumo">「OK Google、…を開いて」と TV の検索</string>
     <string name="aj_clima_titulo">天気、予報、カレンダー</string>
     <string name="aj_clima_resumo">天気で OK で予報、日付で OK でカレンダー</string>
-    <string name="aj_protetor_titulo">スクリーンセーバーと電源</string>
-    <string name="aj_protetor_resumo">スクリーンセーバー、夜間フィルター、自動電源オフ</string>
+    <string name="aj_protetor_titulo">画面と電源</string>
+    <string name="aj_protetor_resumo">スクリーンセーバー、睡眠用サウンド、使っていないときに電源オフ</string>
     <string name="aj_relogio_titulo">目覚ましとタイマー</string>
     <string name="aj_relogio_resumo">アラーム、お知らせ付きタイマー、ストップウォッチ、電源オフ</string>
     <string name="aj_tv_titulo">ライブ TV</string>

@@ -17,8 +17,8 @@
     <string name="aj_voz_resumo">«Ok Google, apri…» e la ricerca della TV</string>
     <string name="aj_clima_titulo">Meteo, previsioni e calendario</string>
     <string name="aj_clima_resumo">OK sul meteo per le previsioni, OK sulla data per il calendario</string>
-    <string name="aj_protetor_titulo">Salvaschermo ed energia</string>
-    <string name="aj_protetor_resumo">Salvaschermo, filtro notturno, spegnimento automatico</string>
+    <string name="aj_protetor_titulo">Schermo ed energia</string>
+    <string name="aj_protetor_resumo">Salvaschermo, Suono per dormire, Spegni se inattiva</string>
     <string name="aj_relogio_titulo">Sveglia e timer</string>
     <string name="aj_relogio_resumo">Sveglie, timer con avviso, cronometro, spegnimento</string>
     <string name="aj_tv_titulo">TV in diretta</string>

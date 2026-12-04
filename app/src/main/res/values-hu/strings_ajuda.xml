@@ -25,8 +25,8 @@
     <string name="aj_clima_titulo">Időjárás, előrejelzés és naptár</string>
     <string name="aj_clima_resumo">OK az időjáráson az előrejelzéshez, OK a dátumon a naptárhoz</string>
 
-    <string name="aj_protetor_titulo">Képernyővédő és energia</string>
-    <string name="aj_protetor_resumo">Képernyővédő, éjszakai szűrő, magától kikapcsolás</string>
+    <string name="aj_protetor_titulo">Képernyő és energia</string>
+    <string name="aj_protetor_resumo">Képernyővédő, Elalvós hang, Kikapcsolás tétlenség esetén</string>
 
     <string name="aj_relogio_titulo">Ébresztőóra és időzítők</string>
     <string name="aj_relogio_resumo">Ébresztők, időzítők értesítéssel, stopper, kikapcsolás</string>

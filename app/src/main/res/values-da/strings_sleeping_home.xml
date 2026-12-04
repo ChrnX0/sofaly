@@ -30,7 +30,7 @@
     <string name="sh_fundo_fotos">Fotos og videoer, der skifter</string>
     <string name="sh_fundo_arquivo">Én fil kun til pauseskærmen</string>
     <string name="sh_modo">Når tv\'et står på startskærmen</string>
-    <string name="sh_modo_det">Når ingen bruger fjernbetjeningen, bliver startskærmen langsomt mørkere, til den er helt mørk. Eller pauseskærmen starter.</string>
+    <string name="sh_modo_det">Når ingen rører fjernbetjeningen, forsvinder startskærmens elementer, baggrunden bliver med øen og bliver langsomt mørkere, til tv\'et slukker. Eller Androids pauseskærm starter.</string>
     <string name="sh_modo_escurecer">Startskærmen bliver mørkere</string>
     <string name="sh_modo_descanso">Pauseskærm</string>
     <string name="sh_tocando">Afspiller nu på pauseskærmen</string>

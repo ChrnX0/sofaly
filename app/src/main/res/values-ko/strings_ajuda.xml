@@ -17,8 +17,8 @@
     <string name="aj_voz_resumo">“Ok Google, 열어 줘…”와 TV 검색</string>
     <string name="aj_clima_titulo">날씨, 예보, 캘린더</string>
     <string name="aj_clima_resumo">날씨에서 OK는 예보, 날짜에서 OK는 캘린더</string>
-    <string name="aj_protetor_titulo">화면 보호기 및 전원</string>
-    <string name="aj_protetor_resumo">화면 보호기, 야간 필터, 자동 꺼짐</string>
+    <string name="aj_protetor_titulo">화면 및 전원</string>
+    <string name="aj_protetor_resumo">화면 보호기, 수면 소리, 사용하지 않을 때 끄기</string>
     <string name="aj_relogio_titulo">알람 및 타이머</string>
     <string name="aj_relogio_resumo">알람, 알림 타이머, 스톱워치, 끄기</string>
     <string name="aj_tv_titulo">실시간 TV</string>

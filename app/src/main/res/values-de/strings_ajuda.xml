@@ -17,8 +17,8 @@
     <string name="aj_voz_resumo">„Ok Google, öffne …“ und die Suche des Fernsehers</string>
     <string name="aj_clima_titulo">Wetter, Vorhersage und Kalender</string>
     <string name="aj_clima_resumo">OK auf dem Wetter für die Vorhersage, OK auf dem Datum für den Kalender</string>
-    <string name="aj_protetor_titulo">Bildschirmschoner und Energie</string>
-    <string name="aj_protetor_resumo">Bildschirmschoner, Nachtfilter, automatisches Ausschalten</string>
+    <string name="aj_protetor_titulo">Bildschirm und Energie</string>
+    <string name="aj_protetor_resumo">Bildschirmschoner, Einschlafgeräusch, Bei Nichtnutzung ausschalten</string>
     <string name="aj_relogio_titulo">Wecker und Timer</string>
     <string name="aj_relogio_resumo">Wecker, Timer mit Hinweis, Stoppuhr, Ausschalten</string>
     <string name="aj_tv_titulo">Live-TV</string>

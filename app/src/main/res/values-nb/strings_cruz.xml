@@ -31,7 +31,7 @@
     <string name="cruz_soltar">Løsne fra toppen</string>
     <string name="cruz_tocando">Spiller: %1$s</string>
     <string name="cruz_precisa_internet">Krever internett</string>
-    <string name="cruz_ambiente">Omgivelsesmodus</string>
+    <string name="cruz_ambiente">Skjermsparer</string>
     <string name="cruz_paralaxe">Bevegelig kunst</string>
     <string name="cruz_paralaxe_det">Kunsten glir litt når du beveger deg</string>
     <string name="cruz_quem">Hvem ser på?</string>

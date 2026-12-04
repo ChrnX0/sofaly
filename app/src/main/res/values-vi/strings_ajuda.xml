@@ -25,8 +25,8 @@
     <string name="aj_clima_titulo">Thời tiết, dự báo và lịch</string>
     <string name="aj_clima_resumo">OK trên thời tiết để xem dự báo, OK trên ngày để xem lịch</string>
 
-    <string name="aj_protetor_titulo">Trình bảo vệ màn hình và nguồn</string>
-    <string name="aj_protetor_resumo">Trình bảo vệ màn hình, bộ lọc ban đêm, tự tắt</string>
+    <string name="aj_protetor_titulo">Màn hình và nguồn</string>
+    <string name="aj_protetor_resumo">Trình bảo vệ màn hình, Âm thanh để ngủ, Tắt khi không dùng</string>
 
     <string name="aj_relogio_titulo">Đồng hồ báo thức và hẹn giờ</string>
     <string name="aj_relogio_resumo">Báo thức, hẹn giờ có thông báo, đồng hồ bấm giờ, tắt TV</string>

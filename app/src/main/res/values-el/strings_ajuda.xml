@@ -25,8 +25,8 @@
     <string name="aj_clima_titulo">Καιρός, πρόγνωση και ημερολόγιο</string>
     <string name="aj_clima_resumo">OK στον καιρό για την πρόγνωση, OK στην ημερομηνία για το ημερολόγιο</string>
 
-    <string name="aj_protetor_titulo">Προφύλαξη οθόνης και ενέργεια</string>
-    <string name="aj_protetor_resumo">Προφύλαξη οθόνης, νυχτερινό φίλτρο, αυτόματο κλείσιμο</string>
+    <string name="aj_protetor_titulo">Οθόνη και ενέργεια</string>
+    <string name="aj_protetor_resumo">Προφύλαξη οθόνης, Ήχος ύπνου, Κλείσιμο σε αδράνεια</string>
 
     <string name="aj_relogio_titulo">Ξυπνητήρι και χρονόμετρα</string>
     <string name="aj_relogio_resumo">Ξυπνητήρια, χρονόμετρα με ειδοποίηση, χρονομέτρηση, κλείσιμο</string>

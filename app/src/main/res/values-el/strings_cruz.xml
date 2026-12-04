@@ -31,7 +31,7 @@
     <string name="cruz_soltar">Ξεκαρφίτσωμα από την κορυφή</string>
     <string name="cruz_tocando">Παίζει: %1$s</string>
     <string name="cruz_precisa_internet">Χρειάζεται internet</string>
-    <string name="cruz_ambiente">Λειτουργία περιβάλλοντος</string>
+    <string name="cruz_ambiente">Προφύλαξη οθόνης</string>
     <string name="cruz_paralaxe">Κινούμενη εικόνα</string>
     <string name="cruz_paralaxe_det">Η εικόνα γλιστρά λίγο καθώς κινείστε</string>
     <string name="cruz_quem">Ποιος βλέπει;</string>

@@ -17,8 +17,8 @@
     <string name="aj_voz_resumo">«Ok Google, aç…» ve TV araması</string>
     <string name="aj_clima_titulo">Hava durumu, tahmin ve takvim</string>
     <string name="aj_clima_resumo">Tahmin için hava durumunda OK, takvim için tarihte OK</string>
-    <string name="aj_protetor_titulo">Ekran koruyucu ve güç</string>
-    <string name="aj_protetor_resumo">Ekran koruyucu, gece filtresi, kendiliğinden kapanma</string>
+    <string name="aj_protetor_titulo">Ekran ve güç</string>
+    <string name="aj_protetor_resumo">Ekran koruyucu, Uyku sesi, Boştayken kapat</string>
     <string name="aj_relogio_titulo">Çalar saat ve zamanlayıcılar</string>
     <string name="aj_relogio_resumo">Alarmlar, uyarılı zamanlayıcılar, kronometre, kapanma</string>
     <string name="aj_tv_titulo">Canlı TV</string>

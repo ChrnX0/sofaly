@@ -17,8 +17,8 @@
     <string name="aj_voz_resumo">“Ok Google, खोलो…” और TV खोज</string>
     <string name="aj_clima_titulo">मौसम, पूर्वानुमान और कैलेंडर</string>
     <string name="aj_clima_resumo">मौसम पर OK से पूर्वानुमान, तारीख़ पर OK से कैलेंडर</string>
-    <string name="aj_protetor_titulo">स्क्रीन सेवर और पावर</string>
-    <string name="aj_protetor_resumo">स्क्रीन सेवर, नाइट फ़िल्टर, अपने-आप बंद होना</string>
+    <string name="aj_protetor_titulo">स्क्रीन और पावर</string>
+    <string name="aj_protetor_resumo">स्क्रीनसेवर, नींद के लिए ध्वनि, निष्क्रिय होने पर बंद करें</string>
     <string name="aj_relogio_titulo">अलार्म घड़ी और टाइमर</string>
     <string name="aj_relogio_resumo">अलार्म, सूचना वाले टाइमर, स्टॉपवॉच, बंद करना</string>
     <string name="aj_tv_titulo">लाइव TV</string>

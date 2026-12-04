@@ -30,7 +30,7 @@
     <string name="sh_fundo_fotos">Fotografii și videoclipuri care se perindă</string>
     <string name="sh_fundo_arquivo">Un fișier doar pentru screensaver</string>
     <string name="sh_modo">Când TV-ul rămâne pe ecranul principal</string>
-    <string name="sh_modo_det">Dacă nimeni nu folosește telecomanda, ecranul principal se întunecă încet până devine foarte întunecat. Sau pornește protecția de ecran.</string>
+    <string name="sh_modo_det">Când nimeni nu atinge telecomanda, elementele ecranului de pornire dispar, rămâne fundalul cu insula și se întunecă încet până când televizorul se oprește. Sau pornește economizorul de ecran al Android.</string>
     <string name="sh_modo_escurecer">Ecranul principal se întunecă</string>
     <string name="sh_modo_descanso">Protecție de ecran</string>
     <string name="sh_tocando">Se redă acum pe screensaver</string>

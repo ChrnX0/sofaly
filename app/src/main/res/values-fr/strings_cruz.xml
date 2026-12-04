@@ -31,7 +31,7 @@
     <string name="cruz_soltar">Désépingler</string>
     <string name="cruz_tocando">En cours : %1$s</string>
     <string name="cruz_precisa_internet">Nécessite Internet</string>
-    <string name="cruz_ambiente">Mode ambiance</string>
+    <string name="cruz_ambiente">Économiseur d’écran</string>
     <string name="cruz_paralaxe">Image en mouvement</string>
     <string name="cruz_paralaxe_det">L’image glisse un peu quand vous bougez</string>
     <string name="cruz_quem">Qui regarde ?</string>

@@ -30,7 +30,7 @@
     <string name="sh_fundo_fotos">Váltakozó fotók és videók</string>
     <string name="sh_fundo_arquivo">Egy fájl csak a képernyővédőhöz</string>
     <string name="sh_modo">Ha a TV a kezdőképernyőn marad</string>
-    <string name="sh_modo_det">Ha senki sem használja a távirányítót, a kezdőképernyő lassan elsötétül, amíg nagyon sötét nem lesz. Vagy elindul a képernyővédő.</string>
+    <string name="sh_modo_det">Ha senki sem nyúl a távirányítóhoz, a kezdőképernyő elemei eltűnnek, a háttérkép a szigettel marad, és lassan elsötétül, amíg a tévé ki nem kapcsol. Vagy elindul az Android képernyővédője.</string>
     <string name="sh_modo_escurecer">A kezdőképernyő elsötétül</string>
     <string name="sh_modo_descanso">Képernyővédő</string>
     <string name="sh_tocando">Most szól a képernyővédőn</string>
