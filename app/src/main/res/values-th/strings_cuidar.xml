@@ -3,6 +3,7 @@
 <resources>
     <string name="cuidar_titulo">ดูแลจากที่ไกล</string>
     <string name="cuidar_subtitulo">ประกาศบนโทรศัพท์ของคนที่ดูแลบ้านนี้ ปิดไว้จนกว่าผู้ที่อาศัยอยู่ที่นี่จะยินยอมบนทีวีนี้</string>
+    <string name="cuidar_como">ทีวีจะถามก่อน และยอมรับได้จากรีโมตเท่านั้น จากนั้นโทรศัพท์ที่เลือกจะได้รับการแจ้งเตือนที่เปิดไว้ด้านล่าง</string>
     <string name="cuidar_cfg_det">ขอความช่วยเหลือ การเตือนพร้อมการยืนยัน ทีวีไม่ได้เปิด ปิดอยู่</string>
     <string name="cuidar_cfg_ligado">เปิด: ประกาศจะส่งไปที่โทรศัพท์ที่คุณเลือก</string>
     <string name="cuidar_ligar">เปิด (ถามผู้ที่อาศัยอยู่ที่นี่)</string>

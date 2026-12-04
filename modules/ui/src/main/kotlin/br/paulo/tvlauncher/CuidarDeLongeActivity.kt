@@ -45,9 +45,11 @@ class CuidarDeLongeActivity : Activity() {
     }
 
     /** [naLinha] = o detalhe fica embaixo do título (o estado, que precisa estar à vista); senão vai para a coluna da direita. */
-    private fun linha(titulo: String, detalhe: String?, valor: String? = null, naLinha: Boolean = false, acao: () -> Unit) {
+    private fun linha(titulo: String, detalhe: String?, valor: String? = null, naLinha: Boolean = false, explica: String? = null, acao: () -> Unit) {
         val l = Estilo.linhaOpcao(this, titulo, if (naLinha) detalhe else null, valor?.let { Estilo.valor(this, it) }).apply { setOnClickListener { acao() } }
         if (!detalhe.isNullOrEmpty() && !naLinha) tela?.describe(l) { ColumnsScreen.Info(null, titulo, detalhe) }
+        // [explica]: a linha com o estado à vista ainda diz, na coluna da direita, como funciona (antes ficava vazia).
+        if (explica != null) tela?.describe(l) { ColumnsScreen.Info(null, getString(R.string.cl_como_funciona), explica) }
         lista.addView(l, tela!!.lpRow())
         linhas += l
     }
@@ -71,11 +73,11 @@ class CuidarDeLongeActivity : Activity() {
             c.consentimento.isNotEmpty() -> getString(R.string.cuidar_estado_mudou)
             else -> getString(R.string.cuidar_estado_desligado)
         }
-        if (consentido) linha(getString(R.string.cuidar_desligar), estado, naLinha = true) {
+        if (consentido) linha(getString(R.string.cuidar_desligar), estado, naLinha = true, explica = getString(R.string.cuidar_como)) {
             // Confirma: é a 1ª linha (onde o foco cai ao entrar); um OK por hábito não pode desligar o cuidado.
             Estilo.lista(this, getString(R.string.cuidar_desligar_pergunta, c.nome), listOf(getString(R.string.cuidar_desligar), getString(R.string.cuidar_cancelar)),
                 listOf(1)) { i -> if (i == 0) { CuidarDeLongeTv.retirar(this, "tv"); montar() } }
-        } else linha(getString(R.string.cuidar_ligar), estado, naLinha = true) {
+        } else linha(getString(R.string.cuidar_ligar), estado, naLinha = true, explica = getString(R.string.cuidar_como)) {
             when (CuidarDeLongeTv.pedirConsentimento(this)) {
                 CuidarDeLonge.Falta.NOME -> pedirNome()
                 CuidarDeLonge.Falta.APARELHO -> escolherAparelhos()

@@ -3,6 +3,7 @@
 <resources>
     <string name="cuidar_titulo">Péče na dálku</string>
     <string name="cuidar_subtitulo">Upozornění do telefonu někoho, kdo se o tuto domácnost stará. Vypnuto, dokud s tím osoba, která zde žije, na tomto televizoru nesouhlasí.</string>
+    <string name="cuidar_como">Televize se nejdřív zeptá a souhlasit jde jen ovladačem. Potom vybraný telefon dostává upozornění zapnutá níže.</string>
     <string name="cuidar_cfg_det">Žádost o pomoc, připomenutí s potvrzením, nezapnutý televizor. Vypnuto</string>
     <string name="cuidar_cfg_ligado">Zapnuto: upozornění jdou do zvoleného telefonu</string>
     <string name="cuidar_ligar">Zapnout (zeptat se toho, kdo zde žije)</string>
