@@ -29,7 +29,7 @@
     <string name="sync_sair">Deconectare de la %1$s</string>
     <string name="sync_bloqueado">În pauză: modul Invitat sau un profil de copil este activ.</string>
     <string name="sync_outro_perfil">În pauză: sincronizarea aparține altui profil.</string>
-    <string name="sync_trakt_cheia">Lista dvs. Trakt este plină (conturile gratuite au 100). Launcherul continuă doar pe TV.</string>
+    <string name="sync_trakt_cheia">Lista dvs. Trakt este plină (conturile gratuite au 100). Sofaly continuă doar pe TV.</string>
     <string name="sync_ligado">Activat</string>
     <string name="sync_desligado">Dezactivat</string>
     <string name="sync_fonte_trakt">Date de la Trakt (trakt.tv)</string>

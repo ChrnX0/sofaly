@@ -35,7 +35,7 @@
     <string name="cfg2_sec_visitas">Invitados</string>
     <string name="cfg2_sec_celular">Desde tu teléfono</string>
     <string name="cfg2_sec_ferramentas">Herramientas</string>
-    <string name="cfg2_sec_ocultos_sistema">Apps del sistema ocultadas por el launcher</string>
+    <string name="cfg2_sec_ocultos_sistema">Apps del sistema ocultadas por Sofaly</string>
     <string name="cfg2_apps_visita_det">Elige qué apps desaparecen mientras el modo invitado está activo</string>
     <string name="cfg2_apps_visita_sub">estas desaparecen mientras el modo invitado está activo</string>
     <string name="cfg2_some_visita">oculta para invitados</string>
@@ -49,7 +49,7 @@
     <string name="oc_aparece">en el inicio</string>
     <string name="oc_aviso_titulo">App oculta</string>
     <string name="oc_aviso">Para volver a mostrarla: Ajustes › Pantalla de inicio › Apps ocultas</string>
-    <string name="extras_LER_FOCO">Leer en voz alta lo que tiene el foco, en todas las pantallas del launcher</string>
+    <string name="extras_LER_FOCO">Leer en voz alta lo que tiene el foco, en todas las pantallas de Sofaly</string>
     <string name="sug_desligar_titulo">¿Apagar la TV sola?</string>
     <string name="sug_desligar">La TV estuvo encendida después de medianoche %1$d noches esta semana. ¿Apagarla tras 2 horas sin que nadie use el control? (Avisa 60 segundos antes.)</string>
     <string name="sug_filtro_titulo">¿Activar el filtro nocturno?</string>
@@ -60,7 +60,7 @@
     <string name="sug_feito_titulo">Listo</string>
     <string name="sug_feito">Para cambiarlo después: Ajustes › Pantalla y energía</string>
     <string name="tt_titulo">Tamaño del texto</string>
-    <string name="tt_det">En todas las pantallas del launcher. Películas, series y TV en vivo ya eran más grandes y crecen también</string>
+    <string name="tt_det">En todas las pantallas de Sofaly. Películas, series y TV en vivo ya eran más grandes y crecen también</string>
     <string name="tt_normal">Normal</string>
     <string name="tt_grande">Grande</string>
     <string name="tt_maior">Más grande</string>

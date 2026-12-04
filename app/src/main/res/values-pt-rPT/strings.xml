@@ -18,7 +18,7 @@
     <string name="cfg_atualizar_det">Versão %1$s · %2$s</string>
     <string name="cfg_procurando">a procurar no GitHub…</string>
     <string name="cfg_instalar">Instalar a versão %1$d agora</string>
-    <string name="cfg_instalar_det">O launcher fecha e volta sozinho em uns segundos</string>
+    <string name="cfg_instalar_det">A Sofaly fecha e volta sozinha em poucos segundos</string>
     <string name="cfg_instalando">a transferir e a conferir…</string>
     <string name="cfg_sec_rede">Rede</string>
     <string name="cfg_dns">DNS privado</string>
@@ -38,7 +38,7 @@
     <string name="cfg_parear">Emparelhar sem PC</string>
     <string name="cfg_parear_det">Abre o ecrã de emparelhamento do Android com um teclado do launcher por cima</string>
     <string name="cfg_acess_off">o serviço de acessibilidade do launcher está desligado</string>
-    <string name="cfg_versao">Versão do launcher</string>
+    <string name="cfg_versao">Versão da Sofaly</string>
     <string name="cfg_desconhecida">desconhecida</string>
     <string name="cfg_depuracao">Depuração sem fio</string>
     <string name="cfg_depuracao_on">mantida ligada pelo launcher</string>
@@ -338,10 +338,10 @@
     <string name="diag_sem_perm">Sem permissão para ler crashes de outros apps</string>
     <string name="diag_sem_perm_det">O launcher se concede READ_LOGS e DUMP pelo próprio shell; aguarde alguns minutos ou religue a TV</string>
     <string name="diag_nada">nada registado</string>
-    <string name="diag_erros">Erros do launcher (gravados por ele)</string>
+    <string name="diag_erros">Erros da Sofaly (gravados por ela)</string>
     <string name="diag_sem_erros">Nenhum erro gravado</string>
-    <string name="diag_sem_erros_det">O launcher guarda aqui os últimos %1$d crashes dele</string>
-    <string name="diag_erro">Erro do launcher</string>
+    <string name="diag_sem_erros_det">A Sofaly guarda aqui as últimas %1$d falhas</string>
+    <string name="diag_erro">Erro da Sofaly</string>
     <string name="diag_apagar">Apagar os erros gravados</string>
     <string name="diag_apagar_det">Limpa a lista acima (não mexe em nada mais)</string>
     <string name="diag_app_ok">Nenhum crash, travada ou encerramento anormal nos últimos 7 dias.\n\nSe o app abre mas não carrega nada, o problema costuma ser rede: veja a secção Rede no ecrã anterior.</string>
@@ -368,7 +368,7 @@
     <string name="vig_aviso_titulo">Atualização pausada</string>
     <string name="vig_pausada">a versão %1$d caiu 2 vezes logo depois de instalar · a atualização automática espera a próxima</string>
     <string name="vig_pausada_tela">a versão %1$d caiu 2 vezes logo depois de instalar · \"%2$s\" fica desligada até a próxima</string>
-    <string name="vig_tela_bloqueada">Este ecrã está desligada até a próxima atualização (ela travou o launcher)</string>
+    <string name="vig_tela_bloqueada">Este ecrã está desativado até à próxima atualização (fazia a Sofaly falhar)</string>
     <string name="cfg_vig_liberar">Modo seguro</string>
     <string name="home_voz_indisponivel">A pesquisa por voz não abriu nesta TV</string>
     <string name="home_alarme_hoje">hoje</string>
@@ -578,7 +578,7 @@
     <string name="pr_dispensar">Dispensar</string>
     <string name="pr_ontem">ontem</string>
     <string name="pr_agora">agora</string>
-    <string name="pr_configuracoes">Definições do launcher</string>
+    <string name="pr_configuracoes">Definições da Sofaly</string>
     <string name="pr_tocar_pausar">Tocar ou pausar</string>
     <string name="pr_proxima">Próxima</string>
     <string name="pr_tocando">a tocar</string>

@@ -17,7 +17,7 @@
     <string name="wp_sem_cert">Não deu para ler a assinatura deste plugin.</string>
     <string name="wp_nenhum_fundo">Não foi possível ler a assinatura deste plugin.</string>
     <string name="wp_nenhum_icone">Nenhum pacote de ícones ainda. Veja abaixo onde conseguir.</string>
-    <string name="wp_icones_det">Fica congelado: o launcher guarda uma cópia dos ícones que usa.</string>
+    <string name="wp_icones_det">Fica congelado: a Sofaly guarda uma cópia dos ícones que utiliza.</string>
     <string name="wp_usar_icones">Usar</string>
     <string name="wp_instalado">Instalado</string>
     <string name="wp_instalar">Instalar</string>

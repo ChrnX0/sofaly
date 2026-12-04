@@ -19,7 +19,7 @@
     <string name="cfg_atualizar_det">Версія %1$s · %2$s</string>
     <string name="cfg_procurando">перевірка GitHub…</string>
     <string name="cfg_instalar">Установити версію %1$d зараз</string>
-    <string name="cfg_instalar_det">Лаунчер закриється й повернеться сам за кілька секунд</string>
+    <string name="cfg_instalar_det">Sofaly закриється й повернеться сама за кілька секунд</string>
     <string name="cfg_instalando">завантаження й перевірка…</string>
     <string name="cfg_sec_rede">Мережа</string>
     <string name="cfg_dns">Приватний DNS</string>
@@ -39,7 +39,7 @@
     <string name="cfg_parear">Сполучення без ПК</string>
     <string name="cfg_parear_det">Відкриває екран сполучення Android з клавіатурою лаунчера поверх</string>
     <string name="cfg_acess_off">службу доступності лаунчера вимкнено</string>
-    <string name="cfg_versao">Версія лаунчера</string>
+    <string name="cfg_versao">Версія Sofaly</string>
     <string name="cfg_desconhecida">невідомо</string>
     <string name="cfg_depuracao">Бездротове налагодження</string>
     <string name="cfg_depuracao_on">лаунчер тримає ввімкненим</string>
@@ -394,10 +394,10 @@
     <string name="diag_sem_perm">Немає дозволу читати збої інших застосунків</string>
     <string name="diag_sem_perm_det">Лаунчер сам надає собі READ_LOGS і DUMP через власну оболонку; зачекайте кілька хвилин або перезапустіть телевізор</string>
     <string name="diag_nada">нічого не записано</string>
-    <string name="diag_erros">Помилки лаунчера (записані ним)</string>
+    <string name="diag_erros">Помилки Sofaly (записані самою Sofaly)</string>
     <string name="diag_sem_erros">Помилок не записано</string>
-    <string name="diag_sem_erros_det">Лаунчер зберігає тут свої останні %1$d збоїв</string>
-    <string name="diag_erro">Помилка лаунчера</string>
+    <string name="diag_sem_erros_det">Sofaly зберігає тут свої останні %1$d збоїв</string>
+    <string name="diag_erro">Помилка Sofaly</string>
     <string name="diag_apagar">Видалити записані помилки</string>
     <string name="diag_apagar_det">Очищає список вище (нічого іншого не чіпає)</string>
     <string name="diag_app_ok">За останні 7 днів жодного збою, зависання чи аварійного виходу.\n\nЯкщо застосунок відкривається, але нічого не завантажує, проблема зазвичай у мережі: див. розділ Мережа на попередньому екрані.</string>
@@ -427,7 +427,7 @@
     <string name="vig_aviso_titulo">Оновлення призупинено</string>
     <string name="vig_pausada">версія %1$d двічі аварійно завершилася одразу після встановлення · автооновлення чекає наступної</string>
     <string name="vig_pausada_tela">версія %1$d двічі аварійно завершилася одразу після встановлення · \"%2$s\" вимкнено до наступної</string>
-    <string name="vig_tela_bloqueada">Цей екран вимкнено до наступного оновлення (він спричинив збій лаунчера)</string>
+    <string name="vig_tela_bloqueada">Цей екран вимкнено до наступного оновлення (він спричинив збій Sofaly)</string>
     <string name="cfg_vig_liberar">Безпечний режим</string>
     <!-- Universal player (06/11/2026) -->
     <string name="home_voz_indisponivel">Голосовий пошук не відкрився на цьому телевізорі</string>
@@ -658,7 +658,7 @@
     <string name="pr_dispensar">Закрити</string>
     <string name="pr_ontem">учора</string>
     <string name="pr_agora">зараз</string>
-    <string name="pr_configuracoes">Налаштування лаунчера</string>
+    <string name="pr_configuracoes">Налаштування Sofaly</string>
     <string name="pr_tocar_pausar">Відтворити або пауза</string>
     <string name="pr_proxima">Далі</string>
     <string name="pr_tocando">відтворюється</string>

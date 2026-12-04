@@ -17,5 +17,5 @@
     <string name="drv_escolha">Welke kopie?</string>
     <string name="drv_senha">Wachtwoord van de back-up</string>
     <string name="drv_senha_errada">Verkeerd back-upwachtwoord (of het bestand is gewijzigd). Er is niets hersteld.</string>
-    <string name="drv_restaurado">Hersteld. De launcher herstart zo meteen.</string>
+    <string name="drv_restaurado">Hersteld. Sofaly herstart zo meteen.</string>
 </resources>

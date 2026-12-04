@@ -39,7 +39,7 @@
     <string name="cfg2_sec_visitas">Hosté</string>
     <string name="cfg2_sec_celular">Z vašeho telefonu</string>
     <string name="cfg2_sec_ferramentas">Nástroje</string>
-    <string name="cfg2_sec_ocultos_sistema">Systémové aplikace skryté launcherem</string>
+    <string name="cfg2_sec_ocultos_sistema">Systémové aplikace skryté Sofaly</string>
     <string name="cfg2_apps_visita_det">Vyberte, které aplikace zmizí, když je zapnutý režim pro hosty</string>
     <string name="cfg2_apps_visita_sub">tyto zmizí, když je zapnutý režim pro hosty</string>
     <string name="cfg2_some_visita">skryto pro hosty</string>
@@ -53,7 +53,7 @@
     <string name="oc_aparece">na domovské obrazovce</string>
     <string name="oc_aviso_titulo">Aplikace skryta</string>
     <string name="oc_aviso">Znovu zobrazit: Nastavení › Domovská obrazovka › Skryté aplikace</string>
-    <string name="extras_LER_FOCO">Číst nahlas to, co má fokus, na každé obrazovce launcheru</string>
+    <string name="extras_LER_FOCO">Číst nahlas to, co má fokus, na každé obrazovce Sofaly</string>
     <!-- Ideia 44: sugestões -->
     <string name="sug_desligar_titulo">Vypínat televizor samočinně?</string>
     <string name="sug_desligar">Televizor byl tento týden zapnutý po půlnoci %1$d nocí. Vypnout ho po 2 hodinách, kdy nikdo nepoužívá ovladač? (Varuje 60 sekund předem.)</string>
@@ -66,7 +66,7 @@
     <string name="sug_feito">Pro pozdější změnu: Nastavení › Obrazovka a napájení</string>
     <!-- Ideia 47: tamanho do texto -->
     <string name="tt_titulo">Velikost textu</string>
-    <string name="tt_det">Na každé obrazovce launcheru. Filmy, seriály a živá TV už byly větší a rostou s ním</string>
+    <string name="tt_det">Na každé obrazovce Sofaly. Filmy, seriály a živá TV už byly větší a rostou s tím</string>
     <string name="tt_normal">Normální</string>
     <string name="tt_grande">Velký</string>
     <string name="tt_maior">Větší</string>

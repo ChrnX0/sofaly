@@ -41,7 +41,7 @@
     <string name="aa_unfreeze_failed">%1$s の凍結を解除できません: %2$s</string>
     <string name="aa_move_auto">自動</string>
     <string name="mo_nao_encontrado">アプリが見つかりません</string>
-    <string name="mo_protegido">システムまたはランチャーが依存しています</string>
+    <string name="mo_protegido">システムまたは Sofaly が依存しています</string>
     <string name="mo_wifi">このアプリが家の保存済み Wi-Fi ネットワークを作成したため、非表示にするとネットワークが消えます</string>
     <string name="mo_sem_dono">ランチャーがテレビの所有者 (Device Owner) ではありません</string>
     <string name="mo_sem_dono_shell">Device Owner またはランチャー自身のペア設定済みシェルが必要です</string>

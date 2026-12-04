@@ -2,7 +2,7 @@
 <!-- Tradução (ko) de values/strings_ajuda.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="aj_aba">도움말</string>
-    <string name="aj_aba_det">설명서: 런처가 하는 일과 각 부분의 사용 및 설정 방법</string>
+    <string name="aj_aba_det">설명서: Sofaly가 하는 일과 각 부분의 사용 및 설정 방법</string>
     <string name="aj_dica_assunto">다른 주제</string>
     <string name="aj_dica_rolar">스크롤</string>
     <string name="aj_posicao">%1$d / %2$d</string>

@@ -29,7 +29,7 @@
     <string name="sync_sair">Kijelentkezés innen: %1$s</string>
     <string name="sync_bloqueado">Szüneteltetve: a vendég mód vagy egy gyerekprofil aktív.</string>
     <string name="sync_outro_perfil">Szüneteltetve: a szinkronizálás egy másik profilhoz tartozik.</string>
-    <string name="sync_trakt_cheia">A Trakt-listája megtelt (az ingyenes fiókokba 100 fér). A launcher csak a TV-n folytatja.</string>
+    <string name="sync_trakt_cheia">A Trakt-listája megtelt (az ingyenes fiókokba 100 fér). A Sofaly csak a TV-n folytatja.</string>
     <string name="sync_ligado">Be</string>
     <string name="sync_desligado">Ki</string>
     <string name="sync_fonte_trakt">Adatok a Trakttól (trakt.tv)</string>

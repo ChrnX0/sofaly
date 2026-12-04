@@ -17,7 +17,7 @@
     <string name="wp_sem_cert">Kunde inte läsa det här pluginets signatur.</string>
     <string name="wp_nenhum_fundo">Inget bakgrundsplugin än. Se nedan var du kan skaffa ett.</string>
     <string name="wp_nenhum_icone">Inget ikonpaket än. Se nedan var du kan skaffa ett.</string>
-    <string name="wp_icones_det">Förblir fryst: launchern behåller en kopia av ikonerna den använder.</string>
+    <string name="wp_icones_det">Förblir fryst: Sofaly behåller en kopia av ikonerna som används.</string>
     <string name="wp_usar_icones">Använd</string>
     <string name="wp_instalado">Installerat</string>
     <string name="wp_instalar">Installera</string>

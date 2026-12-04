@@ -2,7 +2,7 @@
 <!-- Tradução (in) de values/strings_ajuda.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="aj_aba">Bantuan</string>
-    <string name="aj_aba_det">Panduan: apa yang dilakukan launcher dan cara memakai serta mengatur tiap bagian</string>
+    <string name="aj_aba_det">Panduan: apa yang dilakukan Sofaly dan cara memakai serta mengatur tiap bagian</string>
     <string name="aj_dica_assunto">topik lain</string>
     <string name="aj_dica_rolar">gulir</string>
     <string name="aj_posicao">%1$d dari %2$d</string>

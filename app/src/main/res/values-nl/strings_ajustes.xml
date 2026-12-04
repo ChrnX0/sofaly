@@ -39,7 +39,7 @@
     <string name="cfg2_sec_visitas">Gasten</string>
     <string name="cfg2_sec_celular">Vanaf je telefoon</string>
     <string name="cfg2_sec_ferramentas">Gereedschap</string>
-    <string name="cfg2_sec_ocultos_sistema">Systeemapps verborgen door de launcher</string>
+    <string name="cfg2_sec_ocultos_sistema">Systeemapps verborgen door Sofaly</string>
     <string name="cfg2_apps_visita_det">Kies welke apps verdwijnen zolang de gastmodus aan staat</string>
     <string name="cfg2_apps_visita_sub">deze verdwijnen zolang de gastmodus aan staat</string>
     <string name="cfg2_some_visita">verborgen voor gasten</string>
@@ -53,7 +53,7 @@
     <string name="oc_aparece">op het startscherm</string>
     <string name="oc_aviso_titulo">App verborgen</string>
     <string name="oc_aviso">Om hem weer te tonen: Instellingen › Startscherm › Verborgen apps</string>
-    <string name="extras_LER_FOCO">Voorlezen wat de focus heeft, op elk launcherscherm</string>
+    <string name="extras_LER_FOCO">Voorlezen wat de focus heeft, op elk Sofaly-scherm</string>
     <!-- Ideia 44: sugestões -->
     <string name="sug_desligar_titulo">De tv vanzelf uitzetten?</string>
     <string name="sug_desligar">De tv stond deze week %1$d nachten na middernacht aan. Uitzetten na 2 uur zonder dat iemand de afstandsbediening gebruikt? (Hij waarschuwt 60 seconden ervoor.)</string>
@@ -66,7 +66,7 @@
     <string name="sug_feito">Later wijzigen: Instellingen › Scherm en stroom</string>
     <!-- Ideia 47: tamanho do texto -->
     <string name="tt_titulo">Tekstgrootte</string>
-    <string name="tt_det">Op elk launcherscherm. Films, series en live tv waren al groter en groeien mee</string>
+    <string name="tt_det">Op elk Sofaly-scherm. Films, series en live tv waren al groter en groeien mee</string>
     <string name="tt_normal">Normaal</string>
     <string name="tt_grande">Groot</string>
     <string name="tt_maior">Groter</string>

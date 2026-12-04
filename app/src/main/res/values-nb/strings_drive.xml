@@ -17,5 +17,5 @@
     <string name="drv_escolha">Hvilken kopi?</string>
     <string name="drv_senha">Passord for sikkerhetskopien</string>
     <string name="drv_senha_errada">Feil passord for sikkerhetskopien (eller filen ble endret). Ingenting ble gjenopprettet.</string>
-    <string name="drv_restaurado">Gjenopprettet. Launcheren starter på nytt om et øyeblikk.</string>
+    <string name="drv_restaurado">Gjenopprettet. Sofaly starter på nytt om et øyeblikk.</string>
 </resources>

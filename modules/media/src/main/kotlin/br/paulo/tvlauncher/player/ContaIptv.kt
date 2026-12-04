@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.alarm.Datas
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -96,7 +97,7 @@ object ContaIptv {
             dias == 1L -> t.venceAmanha
             else -> t.venceEmDias(dias)
         }
-        return "${nome.take(24)} $quando"
+        return "${nome.takeSafe(24)} $quando"
     }
 
     /** "vence em 12 dias", "vence hoje", "venceu há 3 dias". */

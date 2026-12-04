@@ -35,7 +35,7 @@
     <string name="cfg2_sec_visitas">Tamu</string>
     <string name="cfg2_sec_celular">Dari ponsel</string>
     <string name="cfg2_sec_ferramentas">Alat</string>
-    <string name="cfg2_sec_ocultos_sistema">Aplikasi sistem yang disembunyikan launcher</string>
+    <string name="cfg2_sec_ocultos_sistema">Aplikasi sistem yang disembunyikan Sofaly</string>
     <string name="cfg2_apps_visita_det">Pilih aplikasi yang hilang saat mode tamu aktif</string>
     <string name="cfg2_apps_visita_sub">ini hilang saat mode tamu aktif</string>
     <string name="cfg2_some_visita">disembunyikan untuk tamu</string>
@@ -49,7 +49,7 @@
     <string name="oc_aparece">di layar utama</string>
     <string name="oc_aviso_titulo">Aplikasi disembunyikan</string>
     <string name="oc_aviso">Untuk menampilkannya lagi: Setelan › Layar utama › Aplikasi tersembunyi</string>
-    <string name="extras_LER_FOCO">Bacakan yang sedang difokus, di setiap layar launcher</string>
+    <string name="extras_LER_FOCO">Bacakan yang sedang difokus, di setiap layar Sofaly</string>
     <string name="sug_desligar_titulo">Matikan TV sendiri?</string>
     <string name="sug_desligar">TV menyala lewat tengah malam pada %1$d malam minggu ini. Matikan setelah 2 jam tanpa ada yang memakai remote? (Memperingatkan 60 detik sebelumnya.)</string>
     <string name="sug_filtro_titulo">Nyalakan filter malam?</string>
@@ -60,7 +60,7 @@
     <string name="sug_feito_titulo">Selesai</string>
     <string name="sug_feito">Untuk mengubahnya nanti: Setelan › Layar dan daya</string>
     <string name="tt_titulo">Ukuran teks</string>
-    <string name="tt_det">Di setiap layar launcher. Film, serial, dan TV langsung sudah lebih besar dan ikut membesar</string>
+    <string name="tt_det">Di setiap layar Sofaly. Film, serial, dan TV langsung sudah lebih besar dan ikut membesar</string>
     <string name="tt_normal">Normal</string>
     <string name="tt_grande">Besar</string>
     <string name="tt_maior">Lebih besar</string>

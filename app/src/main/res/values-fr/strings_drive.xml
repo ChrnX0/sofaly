@@ -17,5 +17,5 @@
     <string name="drv_escolha">Quelle copie ?</string>
     <string name="drv_senha">Mot de passe de la sauvegarde</string>
     <string name="drv_senha_errada">Mauvais mot de passe de sauvegarde (ou fichier modifié). Rien n’a été restauré.</string>
-    <string name="drv_restaurado">Restauré. Le launcher redémarre dans un instant.</string>
+    <string name="drv_restaurado">Restauré. Sofaly redémarre dans un instant.</string>
 </resources>

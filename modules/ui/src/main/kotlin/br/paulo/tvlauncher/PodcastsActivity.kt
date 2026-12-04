@@ -422,7 +422,7 @@ class PodcastsActivity : Activity() {
             else eps.map { itemEp("ep:", url, it, comPodcast = false) })
         val sobre = ArrayList<CruzOuvir.Item>()
         val descricao = f?.descricao?.replace(Regex("\\s+"), " ")?.trim().orEmpty()
-        sobre += CruzOuvir.Item("sobre", nome, CruzLogica.linhas(a?.autor?.ifEmpty { null } ?: f?.autor, descricao.take(220)),
+        sobre += CruzOuvir.Item("sobre", nome, CruzLogica.linhas(a?.autor?.ifEmpty { null } ?: f?.autor, descricao.takeSafe(220)),
             capa = a?.capa?.ifEmpty { null } ?: f?.capa.orEmpty(), cor = Estilo.GRAFITE_QUADRO, monograma = CapaOuvir.iniciais(nome), cobrir = true)
         if (a != null) sobre += CruzOuvir.Item("remover", getString(R.string.pod_remover), getString(R.string.ouv_remover_det), IconeOuvir.Tipo.SAIR,
             abrir = { remover(a) })

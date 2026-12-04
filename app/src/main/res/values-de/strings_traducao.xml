@@ -10,7 +10,7 @@
     <string name="lbl_claude_internet">Claude über das Internet</string>
     <string name="lbl_entrar_celular">Mit dem Handy anmelden</string>
     <string name="lbl_bem_vindo">Willkommen</string>
-    <string name="lbl_config">Launcher-Einstellungen</string>
+    <string name="lbl_config">Sofaly-Einstellungen</string>
     <string name="lbl_canais_bloqueados">Gesperrte Sender</string>
     <string name="lbl_despertador">Wecker</string>
     <string name="lbl_avisar5">Erinnere mich in 5 Minuten</string>
@@ -69,7 +69,7 @@
     <string name="cf_abrir">%1$s öffnen</string>
     <string name="cf_instalar_de">APK von %1$s installieren</string>
     <string name="cf_desinstalar">%1$s deinstallieren</string>
-    <string name="cf_atualizar">Launcher jetzt aktualisieren</string>
+    <string name="cf_atualizar">Sofaly jetzt aktualisieren</string>
     <string name="cf_aviso">Hinweis auf dem Bildschirm: %1$s</string>
     <string name="cf_criar_despertador">Wecker %1$s erstellen</string>
     <string name="cf_despertador">Wecker %1$s: %2$s</string>
@@ -122,9 +122,9 @@
     <string name="pr_todos_sairam">Alle haben das Haus verlassen und der Fernseher war an, ohne dass jemand ihn nutzte.</string>
     <string name="mn_madrugada">Fernseher mitten in der Nacht an</string>
     <string name="mn_madrugada_det">Um %1$02d:%2$02d war der Fernseher an. Du kannst ihn über das Panel ausschalten.</string>
-    <string name="ii_atualizado">Launcher aktualisiert</string>
+    <string name="ii_atualizado">Sofaly aktualisiert</string>
     <string name="ii_versao">Version %1$s auf dem Fernseher installiert.</string>
-    <string name="ii_erro">Launcher-Fehler</string>
+    <string name="ii_erro">Sofaly-Fehler</string>
     <string name="bu_buscar">Suchen</string>
     <string name="bu_dica">Sender, Sendung, Film, Serie oder App</string>
     <string name="bu_canais">Sender</string>
@@ -173,7 +173,7 @@
     <string name="cc_pin">Zuerst eine PIN</string>
     <string name="cc_pin_det">Lege die PIN fest unter Einstellungen › Zuhause und Fernzugriff › Fernzugriff › Browser-Panel.\nSie ist, was du eingibst, wenn Claude um Anmeldung am Fernseher bittet.</string>
     <string name="cc_sem_tunel">Diese Version kam ohne Tunnel</string>
-    <string name="cc_sem_tunel_det">Der Launcher wurde ohne Tailscale gebaut. Installiere die vollständige Version.</string>
+    <string name="cc_sem_tunel_det">Sofaly wurde ohne Tailscale gebaut. Installiere die vollständige Version.</string>
     <string name="cc_desligado">Aus</string>
     <string name="cc_desligado_det">Schalte es ein unter Einstellungen › Zuhause und Fernzugriff › Fernzugriff › Claude über das Internet.</string>
     <string name="cc_login">1. Bei Tailscale anmelden</string>

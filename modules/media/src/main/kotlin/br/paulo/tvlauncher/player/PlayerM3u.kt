@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ShortText
 import br.paulo.tvlauncher.TvDeVolta
 import java.io.Reader
 
@@ -67,12 +68,8 @@ object M3u {
         if (grande || sb.isNotEmpty()) yield(if (grande) "" else sb.toString())
     }
 
-    /** Até [max] letras, sem partir um emoji (par de surrogates) ao meio. */
-    fun curto(s: String, max: Int = MAX_NOME): String {
-        if (s.length <= max) return s
-        val corte = if (s[max - 1].isHighSurrogate()) max - 1 else max
-        return s.substring(0, corte).trimEnd()
-    }
+    /** Até [max] letras, sem partir um emoji ao meio e sem controle de direção solto (um "‮" virava a linha). */
+    fun curto(s: String, max: Int = MAX_NOME): String = ShortText.name(s, max).trimEnd()
 
     /**
      * O primeiro número livre a partir de [inicio], para quem numera em sequência. Lembra onde parou: como os números só

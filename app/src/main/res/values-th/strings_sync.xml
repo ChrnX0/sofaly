@@ -29,7 +29,7 @@
     <string name="sync_sair">ออกจากระบบ %1$s</string>
     <string name="sync_bloqueado">หยุดชั่วคราว: โหมดผู้เข้าพักหรือโปรไฟล์เด็กเปิดอยู่</string>
     <string name="sync_outro_perfil">หยุดชั่วคราว: การซิงค์เป็นของโปรไฟล์อื่น</string>
-    <string name="sync_trakt_cheia">ลิสต์ Trakt ของคุณเต็มแล้ว (บัญชีฟรีเก็บได้ 100) Launcher จะทำต่อบนทีวีเท่านั้น</string>
+    <string name="sync_trakt_cheia">ลิสต์ Trakt ของคุณเต็มแล้ว (บัญชีฟรีเก็บได้ 100) Sofaly จะทำต่อบนทีวีเท่านั้น</string>
     <string name="sync_ligado">เปิด</string>
     <string name="sync_desligado">ปิด</string>
     <string name="sync_fonte_trakt">ข้อมูลจาก Trakt (trakt.tv)</string>

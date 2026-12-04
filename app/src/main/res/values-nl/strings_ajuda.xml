@@ -4,7 +4,7 @@
      when a menu path or a key changes, change it here too. -->
 <resources>
     <string name="aj_aba">Help</string>
-    <string name="aj_aba_det">Handleiding: wat de launcher doet en hoe je elk onderdeel gebruikt en instelt</string>
+    <string name="aj_aba_det">Handleiding: wat Sofaly doet en hoe je elk onderdeel gebruikt en instelt</string>
     <string name="aj_dica_assunto">ander onderwerp</string>
     <string name="aj_dica_rolar">scrollen</string>
     <string name="aj_posicao">%1$d van %2$d</string>

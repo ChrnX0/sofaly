@@ -10,7 +10,7 @@
     <string name="lbl_claude_internet">Claude через інтернет</string>
     <string name="lbl_entrar_celular">Увійти з телефона</string>
     <string name="lbl_bem_vindo">Ласкаво просимо</string>
-    <string name="lbl_config">Налаштування лаунчера</string>
+    <string name="lbl_config">Налаштування Sofaly</string>
     <string name="lbl_canais_bloqueados">Заблоковані канали</string>
     <string name="lbl_despertador">Будильник</string>
     <string name="lbl_avisar5">Нагадай через 5 хвилин</string>
@@ -87,7 +87,7 @@
     <string name="cf_abrir">Відкрити %1$s</string>
     <string name="cf_instalar_de">Установити APK з %1$s</string>
     <string name="cf_desinstalar">Видалити %1$s</string>
-    <string name="cf_atualizar">Оновити лаунчер зараз</string>
+    <string name="cf_atualizar">Оновити Sofaly зараз</string>
     <string name="cf_aviso">Повідомлення на екрані: %1$s</string>
     <string name="cf_criar_despertador">Створити будильник %1$s</string>
     <string name="cf_despertador">Будильник %1$s: %2$s</string>
@@ -146,9 +146,9 @@
     <string name="pr_todos_sairam">Усі пішли з дому, а телевізор був увімкнений і ним ніхто не користувався.</string>
     <string name="mn_madrugada">Телевізор увімкнений посеред ночі</string>
     <string name="mn_madrugada_det">О %1$02d:%2$02d телевізор був увімкнений. Вимкнути його можна з панелі.</string>
-    <string name="ii_atualizado">Лаунчер оновлено</string>
+    <string name="ii_atualizado">Sofaly оновлено</string>
     <string name="ii_versao">Версію %1$s установлено на телевізор.</string>
-    <string name="ii_erro">Помилка лаунчера</string>
+    <string name="ii_erro">Помилка Sofaly</string>
     <plurals name="ii_erros_novos">
         <item quantity="one">%d нова помилка. Див. вебпанель › Система.</item>
         <item quantity="few">%d нові помилки. Див. вебпанель › Система.</item>
@@ -209,7 +209,7 @@
     <string name="cc_pin">Спершу PIN</string>
     <string name="cc_pin_det">Задайте PIN у Налаштування › Дім і віддалений доступ › Віддалений доступ › Панель у браузері.\nСаме його ви вводите, коли Claude просить увійти в телевізор.</string>
     <string name="cc_sem_tunel">Ця версія вийшла без тунелю</string>
-    <string name="cc_sem_tunel_det">Лаунчер зібрано без Tailscale. Установіть повну версію.</string>
+    <string name="cc_sem_tunel_det">Sofaly зібрано без Tailscale. Установіть повну версію.</string>
     <string name="cc_desligado">Вимк.</string>
     <string name="cc_desligado_det">Увімкніть у Налаштування › Дім і віддалений доступ › Віддалений доступ › Claude через інтернет.</string>
     <string name="cc_login">1. Увійдіть у Tailscale</string>

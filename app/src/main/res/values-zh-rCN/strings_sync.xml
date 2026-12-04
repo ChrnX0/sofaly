@@ -29,7 +29,7 @@
     <string name="sync_sair">退出 %1$s</string>
     <string name="sync_bloqueado">已暂停：访客模式或儿童资料已开启。</string>
     <string name="sync_outro_perfil">已暂停：同步属于另一个个人资料。</string>
-    <string name="sync_trakt_cheia">你的 Trakt 清单已满（免费账号最多 100 个）。启动器仅在电视上继续记录。</string>
+    <string name="sync_trakt_cheia">你的 Trakt 清单已满（免费账号最多 100 个）。Sofaly 仅在电视上继续记录。</string>
     <string name="sync_ligado">开</string>
     <string name="sync_desligado">关</string>
     <string name="sync_fonte_trakt">数据来自 Trakt（trakt.tv）</string>

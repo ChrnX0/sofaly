@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.ShortText
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Http
@@ -123,7 +124,7 @@ object Radios {
             val n = nome.lowercase()
             val pais = o.countryCode.orEmpty()
             if (!vistos.add("$n|$url") or !vistos.add("$n|pais:" + pais.lowercase())) return@mapNotNull null
-            Radio(o.id.orEmpty().ifBlank { "url:" + url.hashCode() }, nome.take(80), url, pais,
+            Radio(o.id.orEmpty().ifBlank { "url:" + url.hashCode() }, ShortText.name(nome, 80), url, pais,
                 o.tags.orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() }.take(3).joinToString(", "),
                 o.bitrate ?: 0, o.codec.orEmpty(), logoValido(o.favicon),
                 o.geoLat?.takeIf { it in -90.0..90.0 } ?: Double.NaN,

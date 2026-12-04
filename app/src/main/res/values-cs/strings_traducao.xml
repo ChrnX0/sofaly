@@ -10,7 +10,7 @@
     <string name="lbl_claude_internet">Claude přes internet</string>
     <string name="lbl_entrar_celular">Přihlásit se telefonem</string>
     <string name="lbl_bem_vindo">Vítejte</string>
-    <string name="lbl_config">Nastavení launcheru</string>
+    <string name="lbl_config">Nastavení Sofaly</string>
     <string name="lbl_canais_bloqueados">Blokované kanály</string>
     <string name="lbl_despertador">Budík</string>
     <string name="lbl_avisar5">Připomenout za 5 minut</string>
@@ -84,7 +84,7 @@
     <string name="cf_abrir">Otevřít %1$s</string>
     <string name="cf_instalar_de">Nainstalovat APK z %1$s</string>
     <string name="cf_desinstalar">Odinstalovat %1$s</string>
-    <string name="cf_atualizar">Aktualizovat launcher teď</string>
+    <string name="cf_atualizar">Aktualizovat Sofaly teď</string>
     <string name="cf_aviso">Upozornění na obrazovce: %1$s</string>
     <string name="cf_criar_despertador">Vytvořit budík %1$s</string>
     <string name="cf_despertador">Budík %1$s: %2$s</string>
@@ -142,9 +142,9 @@
     <string name="pr_todos_sairam">Všichni odešli z domu a televizor byl zapnutý, aniž by ho někdo používal.</string>
     <string name="mn_madrugada">Televizor zapnutý uprostřed noci</string>
     <string name="mn_madrugada_det">V %1$02d:%2$02d byl televizor zapnutý. Můžete ho vypnout z panelu.</string>
-    <string name="ii_atualizado">Launcher aktualizován</string>
+    <string name="ii_atualizado">Sofaly byla aktualizována</string>
     <string name="ii_versao">Na televizoru nainstalována verze %1$s.</string>
-    <string name="ii_erro">Chyba launcheru</string>
+    <string name="ii_erro">Chyba Sofaly</string>
     <plurals name="ii_erros_novos">
         <item quantity="one">%d nová chyba. Viz webový panel › Systém.</item>
         <item quantity="few">%d nové chyby. Viz webový panel › Systém.</item>
@@ -203,7 +203,7 @@
     <string name="cc_pin">Nejdřív PIN</string>
     <string name="cc_pin_det">Nastavte PIN v Nastavení › Domácnost a vzdálený přístup › Vzdálený přístup › Panel v prohlížeči.\nTen zadáte, když Claude požádá o přihlášení k televizoru.</string>
     <string name="cc_sem_tunel">Tato verze přišla bez tunelu</string>
-    <string name="cc_sem_tunel_det">Launcher byl sestaven bez Tailscale. Nainstalujte plnou verzi.</string>
+    <string name="cc_sem_tunel_det">Sofaly byla sestavena bez Tailscale. Nainstalujte plnou verzi.</string>
     <string name="cc_desligado">Vypnuto</string>
     <string name="cc_desligado_det">Zapněte to v Nastavení › Domácnost a vzdálený přístup › Vzdálený přístup › Claude přes internet.</string>
     <string name="cc_login">1. Přihlaste se k Tailscale</string>

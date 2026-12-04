@@ -39,7 +39,7 @@
     <string name="cfg2_sec_visitas">Vendégek</string>
     <string name="cfg2_sec_celular">A telefonjáról</string>
     <string name="cfg2_sec_ferramentas">Eszközök</string>
-    <string name="cfg2_sec_ocultos_sistema">A launcher által elrejtett rendszeralkalmazások</string>
+    <string name="cfg2_sec_ocultos_sistema">A Sofaly által elrejtett rendszeralkalmazások</string>
     <string name="cfg2_apps_visita_det">Válassza ki, mely alkalmazások tűnjenek el, amíg a vendég mód be van kapcsolva</string>
     <string name="cfg2_apps_visita_sub">ezek eltűnnek, amíg a vendég mód be van kapcsolva</string>
     <string name="cfg2_some_visita">rejtett a vendégek elől</string>
@@ -53,7 +53,7 @@
     <string name="oc_aparece">a kezdőképernyőn</string>
     <string name="oc_aviso_titulo">Alkalmazás elrejtve</string>
     <string name="oc_aviso">Újbóli megjelenítéshez: Beállítások › Kezdőképernyő › Rejtett alkalmazások</string>
-    <string name="extras_LER_FOCO">A kijelölt elem felolvasása a launcher minden képernyőjén</string>
+    <string name="extras_LER_FOCO">A kijelölt elem felolvasása a Sofaly minden képernyőjén</string>
     <!-- Ideia 44: sugestões -->
     <string name="sug_desligar_titulo">Kapcsoljon ki a TV magától?</string>
     <string name="sug_desligar">A TV ezen a héten %1$d éjjel volt bekapcsolva éjfél után. Kikapcsoljon 2 óra után, ha senki sem használja a távirányítót? (60 másodperccel előtte figyelmeztet.)</string>
@@ -66,7 +66,7 @@
     <string name="sug_feito">Későbbi módosítás: Beállítások › Képernyő és energia</string>
     <!-- Ideia 47: tamanho do texto -->
     <string name="tt_titulo">Szövegméret</string>
-    <string name="tt_det">A launcher minden képernyőjén. A filmek, sorozatok és az élő TV már eleve nagyobbak voltak, és velük nőnek</string>
+    <string name="tt_det">A Sofaly minden képernyőjén. A filmek, sorozatok és az élő TV már eleve nagyobbak voltak, és velük nőnek</string>
     <string name="tt_normal">Normál</string>
     <string name="tt_grande">Nagy</string>
     <string name="tt_maior">Nagyobb</string>

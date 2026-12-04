@@ -18,7 +18,7 @@
     <string name="cfg_atualizar_det">バージョン %1$s · %2$s</string>
     <string name="cfg_procurando">GitHub を確認中…</string>
     <string name="cfg_instalar">バージョン %1$d を今すぐインストール</string>
-    <string name="cfg_instalar_det">ランチャーが閉じて数秒で自動的に戻ります</string>
+    <string name="cfg_instalar_det">Sofaly が閉じて数秒で自動的に戻ります</string>
     <string name="cfg_instalando">ダウンロードして確認中…</string>
     <string name="cfg_sec_rede">ネットワーク</string>
     <string name="cfg_dns">プライベート DNS</string>
@@ -38,7 +38,7 @@
     <string name="cfg_parear">PC なしでペアリング</string>
     <string name="cfg_parear_det">Android のペアリング画面を開き、上にランチャーのキーパッドを表示します</string>
     <string name="cfg_acess_off">ランチャーのユーザー補助サービスがオフです</string>
-    <string name="cfg_versao">ランチャーのバージョン</string>
+    <string name="cfg_versao">Sofaly のバージョン</string>
     <string name="cfg_desconhecida">不明</string>
     <string name="cfg_depuracao">ワイヤレスデバッグ</string>
     <string name="cfg_depuracao_on">ランチャーがオンに保持</string>
@@ -338,10 +338,10 @@
     <string name="diag_sem_perm">他のアプリのクラッシュを読む権限がありません</string>
     <string name="diag_sem_perm_det">ランチャーは専用シェルで READ_LOGS と DUMP を自分に付与します。数分待つか、TV を再起動してください</string>
     <string name="diag_nada">記録なし</string>
-    <string name="diag_erros">ランチャーのエラー（ランチャーが記録）</string>
+    <string name="diag_erros">Sofaly のエラー（Sofaly が記録）</string>
     <string name="diag_sem_erros">記録されたエラーはありません</string>
-    <string name="diag_sem_erros_det">ランチャーは直近 %1$d 件のクラッシュをここに保存します</string>
-    <string name="diag_erro">ランチャーのエラー</string>
+    <string name="diag_sem_erros_det">Sofaly は直近 %1$d 件のクラッシュをここに保存します</string>
+    <string name="diag_erro">Sofaly のエラー</string>
     <string name="diag_apagar">記録されたエラーを削除</string>
     <string name="diag_apagar_det">上のリストを消去します（他には何も触れません）</string>
     <string name="diag_app_ok">過去 7 日間にクラッシュ、フリーズ、異常終了はありません。\n\nアプリが開いても何も読み込まない場合、原因はたいていネットワークです。前の画面の「ネットワーク」を確認してください。</string>
@@ -368,7 +368,7 @@
     <string name="vig_aviso_titulo">アップデートを一時停止</string>
     <string name="vig_pausada">バージョン %1$d がインストール直後に 2 回クラッシュしました · 自動アップデートは次のバージョンを待ちます</string>
     <string name="vig_pausada_tela">バージョン %1$d がインストール直後に 2 回クラッシュしました · 「%2$s」は次のバージョンまでオフです</string>
-    <string name="vig_tela_bloqueada">この画面は次のアップデートまでオフです（ランチャーをクラッシュさせました）</string>
+    <string name="vig_tela_bloqueada">この画面は次のアップデートまでオフです（Sofaly をクラッシュさせました）</string>
     <string name="cfg_vig_liberar">セーフモード</string>
     <string name="home_voz_indisponivel">この TV では音声検索が開きませんでした</string>
     <string name="home_alarme_hoje">今日</string>
@@ -578,7 +578,7 @@
     <string name="pr_dispensar">閉じる</string>
     <string name="pr_ontem">昨日</string>
     <string name="pr_agora">今</string>
-    <string name="pr_configuracoes">ランチャーの設定</string>
+    <string name="pr_configuracoes">Sofaly の設定</string>
     <string name="pr_tocar_pausar">再生/一時停止</string>
     <string name="pr_proxima">次へ</string>
     <string name="pr_tocando">再生中</string>

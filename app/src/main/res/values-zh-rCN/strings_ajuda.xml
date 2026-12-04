@@ -2,7 +2,7 @@
 <!-- Tradução (zh-rCN) de values/strings_ajuda.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="aj_aba">帮助</string>
-    <string name="aj_aba_det">手册：启动器能做什么，以及各部分的使用和设置方法</string>
+    <string name="aj_aba_det">手册：Sofaly 能做什么，以及各部分的使用和设置方法</string>
     <string name="aj_dica_assunto">其他主题</string>
     <string name="aj_dica_rolar">滚动</string>
     <string name="aj_posicao">%1$d / %2$d</string>

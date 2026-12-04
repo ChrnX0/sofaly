@@ -35,7 +35,7 @@
     <string name="cfg2_sec_visitas">Invités</string>
     <string name="cfg2_sec_celular">Depuis le téléphone</string>
     <string name="cfg2_sec_ferramentas">Outils</string>
-    <string name="cfg2_sec_ocultos_sistema">Apps système masquées par le launcher</string>
+    <string name="cfg2_sec_ocultos_sistema">Apps système masquées par Sofaly</string>
     <string name="cfg2_apps_visita_det">Choisissez quelles apps disparaissent en mode invité</string>
     <string name="cfg2_apps_visita_sub">celles-ci disparaissent en mode invité</string>
     <string name="cfg2_some_visita">masquée pour les invités</string>
@@ -49,7 +49,7 @@
     <string name="oc_aparece">sur l’accueil</string>
     <string name="oc_aviso_titulo">App masquée</string>
     <string name="oc_aviso">Pour la réafficher : Paramètres › Écran d’accueil › Apps masquées</string>
-    <string name="extras_LER_FOCO">Lire à voix haute l’élément sélectionné, sur tous les écrans du launcher</string>
+    <string name="extras_LER_FOCO">Lire à voix haute l’élément sélectionné, sur tous les écrans de Sofaly</string>
     <string name="sug_desligar_titulo">Éteindre la TV toute seule ?</string>
     <string name="sug_desligar">La TV était allumée après minuit %1$d nuits cette semaine. L’éteindre après 2 heures sans utiliser la télécommande ? (Elle prévient 60 secondes avant.)</string>
     <string name="sug_filtro_titulo">Activer le filtre de nuit ?</string>
@@ -60,7 +60,7 @@
     <string name="sug_feito_titulo">C’est fait</string>
     <string name="sug_feito">Pour changer plus tard : Paramètres › Écran et alimentation</string>
     <string name="tt_titulo">Taille du texte</string>
-    <string name="tt_det">Sur tous les écrans du launcher. Films, séries et TV en direct étaient déjà plus grands et grandissent aussi</string>
+    <string name="tt_det">Sur tous les écrans de Sofaly. Films, séries et TV en direct étaient déjà plus grands et grandissent aussi</string>
     <string name="tt_normal">Normale</string>
     <string name="tt_grande">Grande</string>
     <string name="tt_maior">Plus grande</string>

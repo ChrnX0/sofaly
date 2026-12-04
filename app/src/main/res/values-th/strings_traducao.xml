@@ -10,7 +10,7 @@
     <string name="lbl_claude_internet">Claude ผ่านอินเทอร์เน็ต</string>
     <string name="lbl_entrar_celular">ลงชื่อเข้าใช้ด้วยโทรศัพท์</string>
     <string name="lbl_bem_vindo">ยินดีต้อนรับ</string>
-    <string name="lbl_config">การตั้งค่า Launcher</string>
+    <string name="lbl_config">การตั้งค่า Sofaly</string>
     <string name="lbl_canais_bloqueados">ช่องที่ถูกบล็อก</string>
     <string name="lbl_despertador">นาฬิกาปลุก</string>
     <string name="lbl_avisar5">เตือนในอีก 5 นาที</string>
@@ -81,7 +81,7 @@
     <string name="cf_abrir">เปิด %1$s</string>
     <string name="cf_instalar_de">ติดตั้ง APK จาก %1$s</string>
     <string name="cf_desinstalar">ถอนการติดตั้ง %1$s</string>
-    <string name="cf_atualizar">อัปเดต Launcher ตอนนี้</string>
+    <string name="cf_atualizar">อัปเดต Sofaly ตอนนี้</string>
     <string name="cf_aviso">ประกาศบนหน้าจอ: %1$s</string>
     <string name="cf_criar_despertador">สร้างนาฬิกาปลุก %1$s</string>
     <string name="cf_despertador">นาฬิกาปลุก %1$s: %2$s</string>
@@ -138,9 +138,9 @@
     <string name="pr_todos_sairam">ทุกคนออกจากบ้านแล้ว และทีวีเปิดอยู่โดยไม่มีใครใช้</string>
     <string name="mn_madrugada">ทีวีเปิดอยู่กลางดึก</string>
     <string name="mn_madrugada_det">เวลา %1$02d:%2$02d ทีวีเปิดอยู่ คุณปิดได้จากแผงควบคุม</string>
-    <string name="ii_atualizado">อัปเดต Launcher แล้ว</string>
+    <string name="ii_atualizado">อัปเดต Sofaly แล้ว</string>
     <string name="ii_versao">ติดตั้งเวอร์ชัน %1$s บนทีวีแล้ว</string>
-    <string name="ii_erro">ข้อผิดพลาดของ Launcher</string>
+    <string name="ii_erro">ข้อผิดพลาดของ Sofaly</string>
     <plurals name="ii_erros_novos">
         <item quantity="one">ข้อผิดพลาดใหม่ %d รายการ ดูที่แผงควบคุมเว็บ › ระบบ</item>
         <item quantity="other">ข้อผิดพลาดใหม่ %d รายการ ดูที่แผงควบคุมเว็บ › ระบบ</item>
@@ -197,7 +197,7 @@
     <string name="cc_pin">ก่อนอื่น ตั้ง PIN</string>
     <string name="cc_pin_det">ตั้ง PIN ใน การตั้งค่า › บ้านและการเข้าถึงระยะไกล › การเข้าถึงระยะไกล › แผงควบคุมในเบราว์เซอร์\nเป็นรหัสที่คุณพิมพ์เมื่อ Claude ขอลงชื่อเข้าใช้ทีวี</string>
     <string name="cc_sem_tunel">เวอร์ชันนี้ไม่มีอุโมงค์มาด้วย</string>
-    <string name="cc_sem_tunel_det">Launcher นี้สร้างโดยไม่มี Tailscale ติดตั้งเวอร์ชันเต็ม</string>
+    <string name="cc_sem_tunel_det">Sofaly นี้สร้างโดยไม่มี Tailscale ติดตั้งเวอร์ชันเต็ม</string>
     <string name="cc_desligado">ปิด</string>
     <string name="cc_desligado_det">เปิดได้ใน การตั้งค่า › บ้านและการเข้าถึงระยะไกล › การเข้าถึงระยะไกล › Claude ผ่านอินเทอร์เน็ต</string>
     <string name="cc_login">1. ลงชื่อเข้าใช้ Tailscale</string>

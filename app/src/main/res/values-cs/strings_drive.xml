@@ -17,5 +17,5 @@
     <string name="drv_escolha">Která kopie?</string>
     <string name="drv_senha">Heslo zálohy</string>
     <string name="drv_senha_errada">Nesprávné heslo zálohy (nebo byl soubor změněn). Nic nebylo obnoveno.</string>
-    <string name="drv_restaurado">Obnoveno. Launcher se za chvíli restartuje.</string>
+    <string name="drv_restaurado">Obnoveno. Sofaly se za chvíli restartuje.</string>
 </resources>

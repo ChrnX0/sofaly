@@ -10,7 +10,7 @@
     <string name="lbl_claude_internet">Claude qua internet</string>
     <string name="lbl_entrar_celular">Đăng nhập bằng điện thoại</string>
     <string name="lbl_bem_vindo">Chào mừng</string>
-    <string name="lbl_config">Cài đặt launcher</string>
+    <string name="lbl_config">Cài đặt Sofaly</string>
     <string name="lbl_canais_bloqueados">Kênh bị chặn</string>
     <string name="lbl_despertador">Đồng hồ báo thức</string>
     <string name="lbl_avisar5">Nhắc tôi sau 5 phút</string>
@@ -81,7 +81,7 @@
     <string name="cf_abrir">Mở %1$s</string>
     <string name="cf_instalar_de">Cài APK từ %1$s</string>
     <string name="cf_desinstalar">Gỡ cài đặt %1$s</string>
-    <string name="cf_atualizar">Cập nhật launcher ngay</string>
+    <string name="cf_atualizar">Cập nhật Sofaly ngay</string>
     <string name="cf_aviso">Thông báo trên màn hình: %1$s</string>
     <string name="cf_criar_despertador">Tạo báo thức %1$s</string>
     <string name="cf_despertador">Báo thức %1$s: %2$s</string>
@@ -138,9 +138,9 @@
     <string name="pr_todos_sairam">Mọi người đã rời nhà và TV vẫn bật mà không ai dùng.</string>
     <string name="mn_madrugada">TV bật lúc nửa đêm</string>
     <string name="mn_madrugada_det">Lúc %1$02d:%2$02d TV đang bật. Bạn có thể tắt từ bảng điều khiển.</string>
-    <string name="ii_atualizado">Đã cập nhật launcher</string>
+    <string name="ii_atualizado">Đã cập nhật Sofaly</string>
     <string name="ii_versao">Đã cài phiên bản %1$s trên TV.</string>
-    <string name="ii_erro">Lỗi launcher</string>
+    <string name="ii_erro">Lỗi Sofaly</string>
     <plurals name="ii_erros_novos">
         <item quantity="one">%d lỗi mới. Xem bảng điều khiển web › Hệ thống.</item>
         <item quantity="other">%d lỗi mới. Xem bảng điều khiển web › Hệ thống.</item>
@@ -197,7 +197,7 @@
     <string name="cc_pin">Trước tiên, một PIN</string>
     <string name="cc_pin_det">Đặt PIN trong Cài đặt › Nhà và truy cập từ xa › Truy cập từ xa › Bảng điều khiển trình duyệt.\nĐó là mã bạn nhập khi Claude xin đăng nhập vào TV.</string>
     <string name="cc_sem_tunel">Phiên bản này không có đường hầm</string>
-    <string name="cc_sem_tunel_det">Launcher được tạo không có Tailscale. Hãy cài phiên bản đầy đủ.</string>
+    <string name="cc_sem_tunel_det">Sofaly được tạo không có Tailscale. Hãy cài phiên bản đầy đủ.</string>
     <string name="cc_desligado">Tắt</string>
     <string name="cc_desligado_det">Bật trong Cài đặt › Nhà và truy cập từ xa › Truy cập từ xa › Claude qua internet.</string>
     <string name="cc_login">1. Đăng nhập Tailscale</string>

@@ -39,7 +39,7 @@
     <string name="cfg2_sec_visitas">Khách</string>
     <string name="cfg2_sec_celular">Từ điện thoại</string>
     <string name="cfg2_sec_ferramentas">Công cụ</string>
-    <string name="cfg2_sec_ocultos_sistema">Ứng dụng hệ thống bị launcher ẩn</string>
+    <string name="cfg2_sec_ocultos_sistema">Ứng dụng hệ thống bị Sofaly ẩn</string>
     <string name="cfg2_apps_visita_det">Chọn ứng dụng nào biến mất khi chế độ khách bật</string>
     <string name="cfg2_apps_visita_sub">các ứng dụng này biến mất khi chế độ khách bật</string>
     <string name="cfg2_some_visita">ẩn với khách</string>
@@ -53,7 +53,7 @@
     <string name="oc_aparece">trên màn hình chính</string>
     <string name="oc_aviso_titulo">Đã ẩn ứng dụng</string>
     <string name="oc_aviso">Để hiện lại: Cài đặt › Màn hình chính › Ứng dụng đã ẩn</string>
-    <string name="extras_LER_FOCO">Đọc to mục đang chọn, trên mọi màn hình của launcher</string>
+    <string name="extras_LER_FOCO">Đọc to mục đang chọn, trên mọi màn hình của Sofaly</string>
     <!-- Ideia 44: sugestões -->
     <string name="sug_desligar_titulo">Để TV tự tắt?</string>
     <string name="sug_desligar">TV bật sau nửa đêm %1$d đêm trong tuần này. Tắt sau 2 giờ không ai dùng điều khiển? (Báo trước 60 giây.)</string>
@@ -66,7 +66,7 @@
     <string name="sug_feito">Để đổi sau: Cài đặt › Màn hình và nguồn</string>
     <!-- Ideia 47: tamanho do texto -->
     <string name="tt_titulo">Cỡ chữ</string>
-    <string name="tt_det">Trên mọi màn hình của launcher. Phim, phim bộ và TV trực tiếp vốn đã lớn hơn và cũng tăng theo</string>
+    <string name="tt_det">Trên mọi màn hình của Sofaly. Phim, phim bộ và TV trực tiếp vốn đã lớn hơn và cũng tăng theo</string>
     <string name="tt_normal">Bình thường</string>
     <string name="tt_grande">Lớn</string>
     <string name="tt_maior">Lớn hơn</string>

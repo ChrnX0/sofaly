@@ -29,7 +29,7 @@
     <string name="sync_sair">Sign out of %1$s</string>
     <string name="sync_bloqueado">Paused: Guest mode or a kids profile is on.</string>
     <string name="sync_outro_perfil">Paused: syncing belongs to another profile.</string>
-    <string name="sync_trakt_cheia">Your Trakt list is full (free accounts hold 100). The launcher keeps going on the TV only.</string>
+    <string name="sync_trakt_cheia">Your Trakt list is full (free accounts hold 100). Sofaly keeps going on the TV only.</string>
     <string name="sync_ligado">On</string>
     <string name="sync_desligado">Off</string>
     <string name="sync_fonte_trakt">Data from Trakt (trakt.tv)</string>

@@ -17,7 +17,7 @@
     <string name="wp_sem_cert">Tämän laajennuksen allekirjoitusta ei voitu lukea.</string>
     <string name="wp_nenhum_fundo">Ei vielä taustalaajennusta. Katso alta, mistä sellaisen saa.</string>
     <string name="wp_nenhum_icone">Ei vielä kuvakepakettia. Katso alta, mistä sellaisen saa.</string>
-    <string name="wp_icones_det">Pidetään jäädytettynä: launcher säilyttää kopion käyttämistään kuvakkeista.</string>
+    <string name="wp_icones_det">Pidetään jäädytettynä: Sofaly säilyttää kopion käyttämistään kuvakkeista.</string>
     <string name="wp_usar_icones">Käytä</string>
     <string name="wp_instalado">Asennettu</string>
     <string name="wp_instalar">Asenna</string>

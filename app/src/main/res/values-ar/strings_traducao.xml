@@ -10,7 +10,7 @@
     <string name="lbl_claude_internet">Claude عبر الإنترنت</string>
     <string name="lbl_entrar_celular">سجّل الدخول بهاتفك</string>
     <string name="lbl_bem_vindo">مرحبًا</string>
-    <string name="lbl_config">إعدادات المشغّل</string>
+    <string name="lbl_config">إعدادات Sofaly</string>
     <string name="lbl_canais_bloqueados">القنوات المحظورة</string>
     <string name="lbl_despertador">المنبّه</string>
     <string name="lbl_avisar5">ذكّرني بعد 5 دقائق</string>
@@ -69,7 +69,7 @@
     <string name="cf_abrir">فتح %1$s</string>
     <string name="cf_instalar_de">تثبيت APK من %1$s</string>
     <string name="cf_desinstalar">إلغاء تثبيت %1$s</string>
-    <string name="cf_atualizar">تحديث المشغّل الآن</string>
+    <string name="cf_atualizar">تحديث Sofaly الآن</string>
     <string name="cf_aviso">تنبيه على الشاشة: %1$s</string>
     <string name="cf_criar_despertador">إنشاء المنبّه %1$s</string>
     <string name="cf_despertador">المنبّه %1$s: %2$s</string>
@@ -122,9 +122,9 @@
     <string name="pr_todos_sairam">غادر الجميع المنزل وكان التلفزيون يعمل دون أن يستخدمه أحد.</string>
     <string name="mn_madrugada">التلفزيون يعمل في منتصف الليل</string>
     <string name="mn_madrugada_det">في الساعة %1$02d:%2$02d كان التلفزيون يعمل. يمكنك إطفاؤه من اللوحة.</string>
-    <string name="ii_atualizado">تم تحديث المشغّل</string>
+    <string name="ii_atualizado">تم تحديث Sofaly</string>
     <string name="ii_versao">ثُبّت الإصدار %1$s على التلفزيون.</string>
-    <string name="ii_erro">خطأ في المشغّل</string>
+    <string name="ii_erro">خطأ في Sofaly</string>
     <string name="bu_buscar">بحث</string>
     <string name="bu_dica">قناة أو برنامج أو فيلم أو مسلسل أو تطبيق</string>
     <string name="bu_canais">القنوات</string>
@@ -173,7 +173,7 @@
     <string name="cc_pin">أولًا، PIN</string>
     <string name="cc_pin_det">عيّن PIN في الإعدادات › المنزل والوصول عن بُعد › الوصول عن بُعد › لوحة المتصفح.\nإنه ما تكتبه عندما يطلب Claude تسجيل الدخول إلى التلفزيون.</string>
     <string name="cc_sem_tunel">هذا الإصدار جاء بلا نفق</string>
-    <string name="cc_sem_tunel_det">بُني المشغّل بدون Tailscale. ثبّت الإصدار الكامل.</string>
+    <string name="cc_sem_tunel_det">بُني Sofaly بدون Tailscale. ثبّت الإصدار الكامل.</string>
     <string name="cc_desligado">متوقف</string>
     <string name="cc_desligado_det">فعّله في الإعدادات › المنزل والوصول عن بُعد › الوصول عن بُعد › Claude عبر الإنترنت.</string>
     <string name="cc_login">1. سجّل الدخول إلى Tailscale</string>

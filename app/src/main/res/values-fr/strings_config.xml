@@ -107,7 +107,7 @@
     <string name="cl_acao_permissoes_det">Depuis le panneau. Retirer une autorisation ne demande jamais.</string>
     <string name="cl_acao_abrir_fora">Ouvrir la TV vers l’extérieur</string>
     <string name="cl_acao_abrir_fora_det">Activer l’accès via internet (MCP) ou le réseau Tailscale.</string>
-    <string name="cl_acao_atualizacao">Mises à jour automatiques du launcher</string>
+    <string name="cl_acao_atualizacao">Mises à jour automatiques de Sofaly</string>
     <string name="cl_acao_atualizacao_det">Installe la nouvelle version seule, écran éteint. Bloqué = avertit seulement.</string>
     <string name="cl_tema">Thème</string>
     <string name="cl_clima">Météo</string>

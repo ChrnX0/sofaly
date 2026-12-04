@@ -17,5 +17,5 @@
     <string name="drv_escolha">Vilken kopia?</string>
     <string name="drv_senha">Säkerhetskopians lösenord</string>
     <string name="drv_senha_errada">Fel lösenord för säkerhetskopian (eller så har filen ändrats). Inget återställdes.</string>
-    <string name="drv_restaurado">Återställt. Launchern startar om om ett ögonblick.</string>
+    <string name="drv_restaurado">Återställt. Sofaly startar om om ett ögonblick.</string>
 </resources>

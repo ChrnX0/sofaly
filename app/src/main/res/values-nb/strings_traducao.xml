@@ -10,7 +10,7 @@
     <string name="lbl_claude_internet">Claude over internett</string>
     <string name="lbl_entrar_celular">Logg inn med telefonen</string>
     <string name="lbl_bem_vindo">Velkommen</string>
-    <string name="lbl_config">Launcherens innstillinger</string>
+    <string name="lbl_config">Sofalys innstillinger</string>
     <string name="lbl_canais_bloqueados">Blokkerte kanaler</string>
     <string name="lbl_despertador">Vekkerklokke</string>
     <string name="lbl_avisar5">Påminn meg om 5 minutter</string>
@@ -81,7 +81,7 @@
     <string name="cf_abrir">Åpne %1$s</string>
     <string name="cf_instalar_de">Installer APK fra %1$s</string>
     <string name="cf_desinstalar">Avinstaller %1$s</string>
-    <string name="cf_atualizar">Oppdater launcheren nå</string>
+    <string name="cf_atualizar">Oppdater Sofaly nå</string>
     <string name="cf_aviso">Melding på skjermen: %1$s</string>
     <string name="cf_criar_despertador">Lag alarm %1$s</string>
     <string name="cf_despertador">Alarm %1$s: %2$s</string>
@@ -138,9 +138,9 @@
     <string name="pr_todos_sairam">Alle forlot hjemmet, og TV-en var på uten at noen brukte den.</string>
     <string name="mn_madrugada">TV på midt på natten</string>
     <string name="mn_madrugada_det">Kl. %1$02d:%2$02d var TV-en på. Du kan slå den av fra panelet.</string>
-    <string name="ii_atualizado">Launcher oppdatert</string>
+    <string name="ii_atualizado">Sofaly oppdatert</string>
     <string name="ii_versao">Versjon %1$s installert på TV-en.</string>
-    <string name="ii_erro">Launcherfeil</string>
+    <string name="ii_erro">Sofaly-feil</string>
     <plurals name="ii_erros_novos">
         <item quantity="one">%d ny feil. Se nettpanel › System.</item>
         <item quantity="other">%d nye feil. Se nettpanel › System.</item>
@@ -197,7 +197,7 @@
     <string name="cc_pin">Først en PIN-kode</string>
     <string name="cc_pin_det">Angi PIN-koden i Innstillinger › Hjem og fjerntilgang › Fjerntilgang › Nettleserpanel.\nDet er den du skriver når Claude ber om å logge inn på TV-en.</string>
     <string name="cc_sem_tunel">Denne versjonen kom uten tunnelen</string>
-    <string name="cc_sem_tunel_det">Launcheren ble bygget uten Tailscale. Installer den fullstendige versjonen.</string>
+    <string name="cc_sem_tunel_det">Sofaly ble bygget uten Tailscale. Installer den fullstendige versjonen.</string>
     <string name="cc_desligado">Av</string>
     <string name="cc_desligado_det">Slå det på i Innstillinger › Hjem og fjerntilgang › Fjerntilgang › Claude over internett.</string>
     <string name="cc_login">1. Logg inn på Tailscale</string>

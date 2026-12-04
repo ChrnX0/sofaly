@@ -17,5 +17,5 @@
     <string name="drv_escolha">Salinan yang mana?</string>
     <string name="drv_senha">Kata sandi cadangan</string>
     <string name="drv_senha_errada">Kata sandi cadangan salah (atau file sudah diubah). Tidak ada yang dipulihkan.</string>
-    <string name="drv_restaurado">Dipulihkan. Launcher dimulai ulang sebentar lagi.</string>
+    <string name="drv_restaurado">Dipulihkan. Sofaly dimulai ulang sebentar lagi.</string>
 </resources>

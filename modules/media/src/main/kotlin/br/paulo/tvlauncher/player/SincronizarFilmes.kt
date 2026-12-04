@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ShortText
 import br.paulo.tvlauncher.ClockAge
 import java.time.Instant
 import org.json.JSONArray
@@ -190,7 +191,7 @@ object SincronizarFilmes {
         if (o == null) return null
         val id = o.ids?.trakt ?: return null
         val nome = o.name?.trim()?.takeIf { it.isNotEmpty() } ?: return null
-        return ListaFora("trakt", id.toString(), nome.take(80), o.itemCount ?: 0, dono)
+        return ListaFora("trakt", id.toString(), ShortText.name(nome, 80), o.itemCount ?: 0, dono)
     }
 
     // ================================================================ Simkl
@@ -354,7 +355,7 @@ object SincronizarFilmes {
             if (o == null) return@mapNotNull null
             val id = o.id ?: return@mapNotNull null
             val nome = o.name?.trim()?.takeIf { it.isNotEmpty() && it != "null" } ?: return@mapNotNull null
-            ListaFora("mdblist", id.toString(), nome.take(80), o.items ?: 0, o.userName?.takeIf { it != "null" }.orEmpty())
+            ListaFora("mdblist", id.toString(), ShortText.name(nome, 80), o.items ?: 0, o.userName?.takeIf { it != "null" }.orEmpty())
         }
     }
 

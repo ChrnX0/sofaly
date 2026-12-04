@@ -107,7 +107,7 @@
     <string name="cl_acao_permissoes_det">Fra panelet. Å fjerne en tillatelse spør aldri.</string>
     <string name="cl_acao_abrir_fora">Åpne TV-en utenfor hjemmet</string>
     <string name="cl_acao_abrir_fora_det">Slå på internettilgang (MCP) eller Tailscale-nettverket.</string>
-    <string name="cl_acao_atualizacao">Automatiske launcheroppdateringer</string>
+    <string name="cl_acao_atualizacao">Automatiske Sofaly-oppdateringer</string>
     <string name="cl_acao_atualizacao_det">Installerer den nye versjonen av seg selv med skjermen av. Blokkert = varsler bare.</string>
     <string name="cl_tema">Tema</string>
     <string name="cl_clima">Vær</string>

@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.takeSafe
+import br.paulo.tvlauncher.ShortText
 import br.paulo.tvlauncher.family.Recado
 import java.security.MessageDigest
 import org.json.JSONObject
@@ -68,7 +70,7 @@ object Unifi {
             val id = a.optString("id").takeIf { it.isNotEmpty() } ?: continue
             val mac = a.optString("macAddress").takeIf { it.isNotEmpty() }
             val nome = a.optString("name").trim().takeIf { it.isNotEmpty() } ?: mac ?: "sem nome"
-            lista.add(Aparelho(id, nome.take(80), a.optString("ipAddress").takeIf { it.isNotEmpty() }, mac,
+            lista.add(Aparelho(id, ShortText.name(nome, 80), a.optString("ipAddress").takeIf { it.isNotEmpty() }, mac,
                 a.optString("type", "?"), a.optString("connectedAt").takeIf { it.isNotEmpty() },
                 a.optString("uplinkDeviceId").takeIf { it.isNotEmpty() }))
         }
@@ -143,7 +145,7 @@ object Unifi {
      * [eMais] traduz o fim (02/12/2026: era só em português); o padrão fica para os testes.
      */
     fun textoNovos(novos: List<Aparelho>, eMais: (Int) -> String = { " e mais $it" }): String {
-        val nomes = novos.take(3).map { a -> a.nome.take(40) + (a.ip?.let { " ($it)" } ?: "") }
+        val nomes = novos.take(3).map { a -> a.nome.takeSafe(40) + (a.ip?.let { " ($it)" } ?: "") }
         val resto = novos.size - nomes.size
         return nomes.joinToString("\n") + if (resto > 0) eMais(resto) else ""
     }

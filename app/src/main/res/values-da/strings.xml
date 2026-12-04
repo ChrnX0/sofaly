@@ -19,7 +19,7 @@
     <string name="cfg_atualizar_det">Version %1$s · %2$s</string>
     <string name="cfg_procurando">tjekker GitHub…</string>
     <string name="cfg_instalar">Installer version %1$d nu</string>
-    <string name="cfg_instalar_det">Launcheren lukker og kommer selv tilbage om få sekunder</string>
+    <string name="cfg_instalar_det">Sofaly lukker og kommer selv tilbage om få sekunder</string>
     <string name="cfg_instalando">downloader og tjekker…</string>
     <string name="cfg_sec_rede">Netværk</string>
     <string name="cfg_dns">Privat DNS</string>
@@ -39,7 +39,7 @@
     <string name="cfg_parear">Par uden computer</string>
     <string name="cfg_parear_det">Åbner Androids parringsskærm med et tastatur fra launcheren ovenpå</string>
     <string name="cfg_acess_off">launcherens tilgængelighedstjeneste er slået fra</string>
-    <string name="cfg_versao">Launcherversion</string>
+    <string name="cfg_versao">Sofaly-version</string>
     <string name="cfg_desconhecida">ukendt</string>
     <string name="cfg_depuracao">Trådløs fejlfinding</string>
     <string name="cfg_depuracao_on">holdes slået til af launcheren</string>
@@ -394,10 +394,10 @@
     <string name="diag_sem_perm">Ingen tilladelse til at læse andre apps\' nedbrud</string>
     <string name="diag_sem_perm_det">Launcheren giver sig selv READ_LOGS og DUMP via sin egen shell; vent et par minutter, eller genstart tv\'et</string>
     <string name="diag_nada">intet registreret</string>
-    <string name="diag_erros">Launcherfejl (registreret af den)</string>
+    <string name="diag_erros">Sofaly-fejl (registreret af Sofaly selv)</string>
     <string name="diag_sem_erros">Ingen fejl registreret</string>
-    <string name="diag_sem_erros_det">Launcheren gemmer sine seneste %1$d nedbrud her</string>
-    <string name="diag_erro">Launcherfejl</string>
+    <string name="diag_sem_erros_det">Sofaly gemmer sine seneste %1$d nedbrud her</string>
+    <string name="diag_erro">Sofaly-fejl</string>
     <string name="diag_apagar">Slet registrerede fejl</string>
     <string name="diag_apagar_det">Rydder listen ovenfor (rører intet andet)</string>
     <string name="diag_app_ok">Intet nedbrud, ingen frysning eller unormal afslutning de seneste 7 dage.\n\nHvis appen åbner, men ikke indlæser noget, er problemet som regel netværket: se afsnittet Netværk på forrige skærm.</string>
@@ -427,7 +427,7 @@
     <string name="vig_aviso_titulo">Opdatering sat på pause</string>
     <string name="vig_pausada">version %1$d gik ned to gange lige efter installationen · den automatiske opdatering venter på den næste</string>
     <string name="vig_pausada_tela">version %1$d gik ned to gange lige efter installationen · \"%2$s\" er slået fra indtil den næste</string>
-    <string name="vig_tela_bloqueada">Denne skærm er slået fra indtil næste opdatering (den fik launcheren til at gå ned)</string>
+    <string name="vig_tela_bloqueada">Denne skærm er slået fra indtil næste opdatering (den fik Sofaly til at gå ned)</string>
     <string name="cfg_vig_liberar">Fejlsikret tilstand</string>
     <!-- Universal player (06/11/2026) -->
     <string name="home_voz_indisponivel">Stemmesøgning åbnede ikke på dette tv</string>
@@ -652,7 +652,7 @@
     <string name="pr_dispensar">Afvis</string>
     <string name="pr_ontem">i går</string>
     <string name="pr_agora">nu</string>
-    <string name="pr_configuracoes">Launcherindstillinger</string>
+    <string name="pr_configuracoes">Sofaly-indstillinger</string>
     <string name="pr_tocar_pausar">Afspil eller pause</string>
     <string name="pr_proxima">Næste</string>
     <string name="pr_tocando">afspiller</string>

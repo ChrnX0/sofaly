@@ -124,7 +124,7 @@ object DesfazerRegras {
             }
             // Voltou ao que era: some do passo (mover para a direita e de volta = nada a desfazer).
             topo.copy(quando = agora, mudancas = porChave.values.filterNot { igual(it.antes, it.depois) })
-        } else Passo(id, agora, categoria, rotulo.take(120), novas, rev)
+        } else Passo(id, agora, categoria, rotulo.takeSafe(120), novas, rev)
         val resto = if (juntar) lista.drop(1) else lista
         val nova = if (passo.mudancas.isEmpty() && passo.reverso.isEmpty()) resto else listOf(passo) + resto
         return podar(nova, agora) to passo.takeIf { it.mudancas.isNotEmpty() || it.reverso.isNotEmpty() }

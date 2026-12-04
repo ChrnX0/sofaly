@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.ClockAge
 import android.app.ActivityManager
 import android.content.Context
@@ -60,7 +61,7 @@ object OuvirEstado {
         val titulo = o.optString("titulo").trim()
         val pid = o.optInt("pid", 0)
         if (titulo.isEmpty() || pid <= 0) null
-        else Estado(o.optString("tipo", "radio"), o.optString("id"), titulo.take(120), o.optString("detalhe").trim().take(200),
+        else Estado(o.optString("tipo", "radio"), o.optString("id"), titulo.takeSafe(120), o.optString("detalhe").trim().take(200),
             o.optBoolean("tocando"), pid, o.optLong("desde", 0L), o.optLong("ate", 0L))
     }.getOrNull()
 

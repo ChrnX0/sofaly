@@ -29,7 +29,7 @@
     <string name="sync_sair">%1$s से साइन आउट करें</string>
     <string name="sync_bloqueado">रुका: मेहमान मोड या बच्चे की प्रोफ़ाइल चालू है।</string>
     <string name="sync_outro_perfil">रुका: सिंक दूसरी प्रोफ़ाइल का है।</string>
-    <string name="sync_trakt_cheia">आपकी Trakt सूची भरी है (मुफ़्त खाते में 100)। लॉन्चर सिर्फ़ TV पर जारी रखता है।</string>
+    <string name="sync_trakt_cheia">आपकी Trakt सूची भरी है (मुफ़्त खाते में 100)। Sofaly सिर्फ़ TV पर जारी रखता है।</string>
     <string name="sync_ligado">चालू</string>
     <string name="sync_desligado">बंद</string>
     <string name="sync_fonte_trakt">Trakt (trakt.tv) से डेटा</string>

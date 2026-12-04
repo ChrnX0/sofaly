@@ -10,7 +10,7 @@
     <string name="lbl_claude_internet">Claude μέσω internet</string>
     <string name="lbl_entrar_celular">Σύνδεση με το κινητό</string>
     <string name="lbl_bem_vindo">Καλώς ήρθατε</string>
-    <string name="lbl_config">Ρυθμίσεις launcher</string>
+    <string name="lbl_config">Ρυθμίσεις της Sofaly</string>
     <string name="lbl_canais_bloqueados">Αποκλεισμένα κανάλια</string>
     <string name="lbl_despertador">Ξυπνητήρι</string>
     <string name="lbl_avisar5">Υπενθύμισε μου σε 5 λεπτά</string>
@@ -81,7 +81,7 @@
     <string name="cf_abrir">Άνοιγμα %1$s</string>
     <string name="cf_instalar_de">Εγκατάσταση APK από %1$s</string>
     <string name="cf_desinstalar">Απεγκατάσταση %1$s</string>
-    <string name="cf_atualizar">Ενημέρωση του launcher τώρα</string>
+    <string name="cf_atualizar">Ενημέρωση της Sofaly τώρα</string>
     <string name="cf_aviso">Ειδοποίηση στην οθόνη: %1$s</string>
     <string name="cf_criar_despertador">Δημιουργία ξυπνητηριού %1$s</string>
     <string name="cf_despertador">Ξυπνητήρι %1$s: %2$s</string>
@@ -138,9 +138,9 @@
     <string name="pr_todos_sairam">Όλοι έφυγαν από το σπίτι και η τηλεόραση ήταν ανοιχτή χωρίς να τη χρησιμοποιεί κανείς.</string>
     <string name="mn_madrugada">Η τηλεόραση ανοιχτή στη μέση της νύχτας</string>
     <string name="mn_madrugada_det">Στις %1$02d:%2$02d η τηλεόραση ήταν ανοιχτή. Μπορείτε να την κλείσετε από τον πίνακα.</string>
-    <string name="ii_atualizado">Ο launcher ενημερώθηκε</string>
+    <string name="ii_atualizado">Η Sofaly ενημερώθηκε</string>
     <string name="ii_versao">Η έκδοση %1$s εγκαταστάθηκε στην τηλεόραση.</string>
-    <string name="ii_erro">Σφάλμα launcher</string>
+    <string name="ii_erro">Σφάλμα της Sofaly</string>
     <plurals name="ii_erros_novos">
         <item quantity="one">%d νέο σφάλμα. Δείτε πίνακα web › Σύστημα.</item>
         <item quantity="other">%d νέα σφάλματα. Δείτε πίνακα web › Σύστημα.</item>
@@ -197,7 +197,7 @@
     <string name="cc_pin">Πρώτα, ένα PIN</string>
     <string name="cc_pin_det">Ορίστε το PIN στις Ρυθμίσεις › Σπίτι και απομακρυσμένη πρόσβαση › Απομακρυσμένη πρόσβαση › Πίνακας browser.\nΑυτό πληκτρολογείτε όταν το Claude ζητά σύνδεση στην τηλεόραση.</string>
     <string name="cc_sem_tunel">Αυτή η έκδοση ήρθε χωρίς τη σήραγγα</string>
-    <string name="cc_sem_tunel_det">Ο launcher φτιάχτηκε χωρίς Tailscale. Εγκαταστήστε την πλήρη έκδοση.</string>
+    <string name="cc_sem_tunel_det">Η Sofaly φτιάχτηκε χωρίς Tailscale. Εγκαταστήστε την πλήρη έκδοση.</string>
     <string name="cc_desligado">Ανενεργό</string>
     <string name="cc_desligado_det">Ενεργοποιήστε το στις Ρυθμίσεις › Σπίτι και απομακρυσμένη πρόσβαση › Απομακρυσμένη πρόσβαση › Claude μέσω internet.</string>
     <string name="cc_login">1. Σύνδεση στο Tailscale</string>

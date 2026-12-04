@@ -17,7 +17,7 @@
     <string name="wp_sem_cert">Не вдалося прочитати підпис цього плагіна.</string>
     <string name="wp_nenhum_fundo">Плагіна тла ще немає. Нижче — де його взяти.</string>
     <string name="wp_nenhum_icone">Пакета іконок ще немає. Нижче — де його взяти.</string>
-    <string name="wp_icones_det">Зберігається замороженим: лаунчер тримає копію іконок, які використовує.</string>
+    <string name="wp_icones_det">Зберігається замороженим: Sofaly тримає копію іконок, які використовує.</string>
     <string name="wp_usar_icones">Використати</string>
     <string name="wp_instalado">Установлено</string>
     <string name="wp_instalar">Установити</string>

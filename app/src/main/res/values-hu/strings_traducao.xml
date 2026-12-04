@@ -10,7 +10,7 @@
     <string name="lbl_claude_internet">Claude az interneten</string>
     <string name="lbl_entrar_celular">Csatlakozás a telefonnal</string>
     <string name="lbl_bem_vindo">Üdvözöljük</string>
-    <string name="lbl_config">Launcher-beállítások</string>
+    <string name="lbl_config">Sofaly-beállítások</string>
     <string name="lbl_canais_bloqueados">Letiltott csatornák</string>
     <string name="lbl_despertador">Ébresztő</string>
     <string name="lbl_avisar5">Emlékeztess 5 perc múlva</string>
@@ -81,7 +81,7 @@
     <string name="cf_abrir">%1$s megnyitása</string>
     <string name="cf_instalar_de">APK telepítése innen: %1$s</string>
     <string name="cf_desinstalar">%1$s eltávolítása</string>
-    <string name="cf_atualizar">A launcher frissítése most</string>
+    <string name="cf_atualizar">A Sofaly frissítése most</string>
     <string name="cf_aviso">Értesítés a képernyőn: %1$s</string>
     <string name="cf_criar_despertador">%1$s ébresztő létrehozása</string>
     <string name="cf_despertador">%1$s ébresztő: %2$s</string>
@@ -138,9 +138,9 @@
     <string name="pr_todos_sairam">Mindenki elment otthonról, és a TV bekapcsolva volt úgy, hogy senki sem használta.</string>
     <string name="mn_madrugada">A TV bekapcsolva az éjszaka közepén</string>
     <string name="mn_madrugada_det">%1$02d:%2$02d-kor a TV be volt kapcsolva. A panelről kikapcsolhatja.</string>
-    <string name="ii_atualizado">A launcher frissült</string>
+    <string name="ii_atualizado">A Sofaly frissült</string>
     <string name="ii_versao">A(z) %1$s verzió települt a TV-re.</string>
-    <string name="ii_erro">Launcher-hiba</string>
+    <string name="ii_erro">Sofaly-hiba</string>
     <plurals name="ii_erros_novos">
         <item quantity="one">%d új hiba. Lásd: webpanel › Rendszer.</item>
         <item quantity="other">%d új hiba. Lásd: webpanel › Rendszer.</item>
@@ -197,7 +197,7 @@
     <string name="cc_pin">Először egy PIN</string>
     <string name="cc_pin_det">Állítsa be a PIN-t a Beállítások › Otthon és távoli hozzáférés › Távoli hozzáférés › Böngészőpanel menüben.\nEzt írja be, amikor a Claude csatlakozást kér a TV-hez.</string>
     <string name="cc_sem_tunel">Ez a verzió az alagút nélkül érkezett</string>
-    <string name="cc_sem_tunel_det">A launcher Tailscale nélkül készült. Telepítse a teljes verziót.</string>
+    <string name="cc_sem_tunel_det">A Sofaly Tailscale nélkül készült. Telepítse a teljes verziót.</string>
     <string name="cc_desligado">Ki</string>
     <string name="cc_desligado_det">Kapcsolja be a Beállítások › Otthon és távoli hozzáférés › Távoli hozzáférés › Claude az interneten menüben.</string>
     <string name="cc_login">1. Bejelentkezés a Tailscale-be</string>

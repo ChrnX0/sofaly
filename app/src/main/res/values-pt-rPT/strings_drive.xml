@@ -17,5 +17,5 @@
     <string name="drv_escolha">Qual cópia?</string>
     <string name="drv_senha">Palavra-passe do backup</string>
     <string name="drv_senha_errada">Palavra-passe do backup errada (ou o ficheiro foi alterado). Nada foi restaurado.</string>
-    <string name="drv_restaurado">Restaurado. O launcher reinicia em instantes.</string>
+    <string name="drv_restaurado">Restaurado. A Sofaly reinicia em instantes.</string>
 </resources>
