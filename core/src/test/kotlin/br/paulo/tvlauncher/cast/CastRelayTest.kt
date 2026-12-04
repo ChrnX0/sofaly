@@ -85,4 +85,33 @@ class CastRelayTest {
         assertTrue(CastRelay.isPlaylist(null, "http://h/a.m3u8?t=1"))
         assertFalse(CastRelay.isPlaylist("video/mp4", "http://h/a.mp4"))
     }
+
+    // Revisão de segurança 04/12/2026: lista pública não alcança a rede de casa; o endereço cadastrado em casa segue livre.
+    @Test fun listaPublicaNaoAlcancaRedeDeCasa() {
+        val src = "#EXTM3U\nhttp://192.168.1.1/admin\nhttp://10.0.0.9/cam.ts\nhttp://169.254.1.1/x\nhttp://[fd00::1]/x\nhttp://[fe80::1]/x\nhttp://nas/x\nhttp://impressora.local/x\nhttp://8.8.8.8/ok.ts\nseg.ts\n"
+        val out = CastRelay.rewritePlaylist(src, "https://h.com/a.m3u8") { "R" }
+        assertEquals("#EXTM3U\n\n\n\n\n\n\n\nR\nR\n", out)
+    }
+
+    @Test fun listaDeCasaSegueLivre() {
+        val out = CastRelay.rewritePlaylist("#EXTM3U\nhttp://192.168.1.9/seg.ts\n", "http://192.168.1.5:32400/a.m3u8") { "R" }
+        assertEquals("#EXTM3U\nR\n", out)
+        assertTrue(CastRelay.allowedHop("http://192.168.1.5/a", "http://192.168.1.9/b"))
+        assertFalse(CastRelay.allowedHop("http://192.168.1.5/a", "http://127.0.0.1/b"))
+    }
+
+    @Test fun saltoDeRedirecionamentoDePublicoParaCasaERecusado() {
+        assertFalse(CastRelay.allowedHop("https://h.com/a", "http://192.168.1.1/"))
+        assertTrue(CastRelay.allowedHop("https://h.com/a", "https://cdn.h.com/b"))
+        assertFalse(CastRelay.allowedHop("https://h.com/a", "http://0xc0a80101/"))   // 192.168.1.1 em hexa
+    }
+
+    @Test fun faixasDeCasaReconhecidas() {
+        for (u in listOf("http://172.16.0.1", "http://172.31.255.1", "http://192.168.0.1:8080", "http://10.1.2.3", "http://169.254.9.9", "http://[fc00::1]", "http://tv", "http://x.home.arpa"))
+            assertTrue(u, CastCompat.isPrivateHost(u))
+        for (u in listOf("http://172.32.0.1", "http://172.15.0.1", "http://100.64.0.1", "http://1.1.1.1", "https://cdn.exemplo.com", "http://[2001:db8::1]"))
+            assertFalse(u, CastCompat.isPrivateHost(u))
+        assertTrue(CastCompat.isLoopbackOrLinkLocal("http://169.254.1.1/"))
+        assertFalse(CastCompat.isLoopbackOrLinkLocal("http://192.168.1.1/"))
+    }
 }

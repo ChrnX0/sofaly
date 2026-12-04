@@ -73,6 +73,36 @@ object CastCompat {
     }
 
     /**
+     * Endereço de rede de casa ou do próprio aparelho: loopback, 10/8, 172.16/12, 192.168/16, 169.254/16 (link-local),
+     * IPv6 fc00::/7 e fe80::/10, nome sem ponto e `.local`/`.lan`/`.home.arpa`. Segurança (04/12/2026): uma lista IPTV de
+     * fora não pode mandar a TV buscar (e repassar) coisas do roteador, de câmeras ou do painel de outra TV. Nunca resolve
+     * nome: um nome público que aponte para IP de casa não é pego aqui (rebinding de DNS: limite conhecido).
+     */
+    fun isPrivateHost(lowerUrl: String): Boolean {
+        if (isLocalHost(lowerUrl)) return true
+        val host = hostOf(lowerUrl) ?: return false
+        if (host.contains(':')) {
+            if (!host.all { it in '0'..'9' || it in 'a'..'f' || it == ':' || it == '.' || it == '%' }) return false
+            val a = runCatching { java.net.InetAddress.getByName(host.substringBefore('%')) }.getOrNull() ?: return false
+            return a.isSiteLocalAddress || a.isLinkLocalAddress || (a.address.size == 16 && (a.address[0].toInt() and 0xFE) == 0xFC)
+        }
+        ipv4Antigo(host)?.let { n ->
+            val a = (n ushr 24).toInt(); val b = ((n ushr 16) and 255).toInt()
+            return a == 10 || (a == 172 && b in 16..31) || (a == 192 && b == 168) || (a == 169 && b == 254)
+        }
+        if (host.all { it.isDigit() || it == '.' }) return false   // IPv4 público
+        return '.' !in host || host.endsWith(".local") || host.endsWith(".lan") || host.endsWith(".home.arpa")
+    }
+
+    /** Só loopback e link-local (169.254/16, fe80::/10): nunca é um servidor legítimo de mídia na casa. */
+    fun isLoopbackOrLinkLocal(lowerUrl: String): Boolean {
+        if (isLocalHost(lowerUrl)) return true
+        val host = hostOf(lowerUrl) ?: return false
+        if (host.contains(':')) return runCatching { java.net.InetAddress.getByName(host.substringBefore('%')).isLinkLocalAddress }.getOrDefault(false)
+        return ipv4Antigo(host)?.let { (it ushr 16) == 0xA9FEL } ?: false
+    }
+
+    /**
      * Formas que o navegador e o `inet_aton` aceitam e o teste acima não via: partes em hexa (`0x7f.1`), octal (`0177.0.0.1`)
      * e de 2 ou 3 partes (`127.1`, `127.0.1`). Todas chegam a 127.0.0.1 numa conexão de verdade, então o alvo "local" passava
      * por "estranho". Devolve o endereço como número de 32 bits, ou null se o texto não é desse tipo.

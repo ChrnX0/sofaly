@@ -8,6 +8,8 @@ import android.os.SystemClock
 import android.widget.ImageView
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.Http
+import br.paulo.tvlauncher.cast.CastCompat
+import br.paulo.tvlauncher.network.HomeLan
 import java.io.File
 import br.paulo.tvlauncher.image.ImageCache
 import br.paulo.tvlauncher.image.ImageDisk
@@ -167,9 +169,21 @@ object PlayerLogos {
      * conferido por [M3u.urlAceita] antes de ser pedido. TLS padrão. null: recusado, outro código ou maior que 2 MB.
      */
     private fun baixar(endereco: String): ByteArray? {
-        if (!M3u.urlAceita(endereco)) return null
+        if (!urlSegura(endereco)) return null
         return ImageCache.download(Http.Request(endereco, connectMs = 8_000, readMs = 10_000, userAgent = "TvLauncher-Player/1.0",
-            redirects = Http.Redirects.Checked(4) { M3u.urlAceita(it) }), MAX_BYTES.toInt())
+            redirects = Http.Redirects.Checked(4) { urlSegura(it) }), MAX_BYTES.toInt())
+    }
+
+    /**
+     * Segurança (04/12/2026): o endereço do logo vem da lista, então uma lista maliciosa não pode mandar a TV a si mesma
+     * (127.x, o painel pelo IP da TV) nem a 169.254.x. Servidor de capas na rede de casa (Plex, Jellyfin) segue permitido.
+     */
+    fun urlSegura(url: String): Boolean {
+        if (!M3u.urlAceita(url)) return false
+        val l = url.trim().lowercase()
+        if (CastCompat.isLoopbackOrLinkLocal(l)) return false
+        val host = CastCompat.hostOf(l) ?: return false
+        return host !in HomeLan.ips()
     }
 }
 

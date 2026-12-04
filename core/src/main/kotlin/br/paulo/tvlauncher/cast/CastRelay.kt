@@ -99,6 +99,14 @@ class CastRelay(
             return (l.startsWith("http://") || l.startsWith("https://")) && !CastCompat.isLocalHost(l)
         }
 
+        /**
+         * Vale seguir de [from] (endereço que estamos buscando) para [to] (segmento da lista ou salto de redirecionamento)?
+         * Regra (04/12/2026): [allowedTarget] sempre; e endereço de rede de casa só quando [from] já é de casa. O endereço que
+         * o usuário cadastrou segue livre (Plex, IPTV local); uma lista pública não alcança roteador, câmera nem painel.
+         */
+        fun allowedHop(from: String, to: String): Boolean =
+            allowedTarget(to) && (!CastCompat.isPrivateHost(to.trim().lowercase()) || CastCompat.isPrivateHost(from.trim().lowercase()))
+
         /** O nome que enfeita o endereço: o último pedaço do caminho (a extensão ajuda o receptor), só caracteres seguros. */
         fun nameOf(url: String): String {
             val last = url.substringBefore('#').substringBefore('?').substringAfterLast('/')
@@ -122,7 +130,7 @@ class CastRelay(
         fun rewritePlaylist(text: String, baseUrl: String, register: (String) -> String): String {
             fun mapped(ref: String): String? {
                 val abs = runCatching { URL(URL(baseUrl), ref.trim()).toString() }.getOrNull() ?: return null
-                return if (allowedTarget(abs)) register(abs) else null
+                return if (allowedHop(baseUrl, abs)) register(abs) else null
             }
             return text.lines().joinToString("\n") { raw ->
                 val line = raw.trimEnd('\r')
