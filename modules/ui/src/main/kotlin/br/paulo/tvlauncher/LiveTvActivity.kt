@@ -40,6 +40,9 @@ class LiveTvActivity : Activity() {
     private var raiz: FrameLayout? = null
     /** Quedas recentes do renderizador (BrowserCrash): o player caindo sem parar vai para o app do YouTube, sem laço. */
     private var quedas: List<Long> = emptyList()
+    /** Entre onResume e onPause. A resposta do parental chega depois do onResume; fora da tela, o canal espera [aAbrir]. */
+    private var retomada = false
+    private var aAbrir: LiveChannels.Channel? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,7 +57,9 @@ class LiveTvActivity : Activity() {
             val infantil = runCatching { br.paulo.tvlauncher.player.PlayerArmazem.parental(this).infantil }.getOrDefault(false)
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
-                if (infantil) finish() else abrirCanal(c)
+                // Já saiu da tela (HOME, outra tela) antes da resposta: abre ao voltar, sem tocar som nem abrir o
+                // player ou o YouTube por cima de onde a pessoa foi.
+                if (infantil) finish() else if (retomada) abrirCanal(c) else aAbrir = c
             }
         }
     }
@@ -149,8 +154,13 @@ class LiveTvActivity : Activity() {
     }
 
     /** Foi para a HOME ou outra tela: o WebView para (senão o som da live continua com a tela fora). */
-    override fun onPause() { web?.onPause(); super.onPause() }
-    override fun onResume() { super.onResume(); web?.onResume() }
+    override fun onPause() { retomada = false; web?.onPause(); super.onPause() }
+    override fun onResume() {
+        super.onResume()
+        retomada = true
+        aAbrir?.let { aAbrir = null; abrirCanal(it); return }
+        web?.onResume()
+    }
 
     /** A página avisa o código de erro do player; só os de "não pode embutir" levam ao app do YouTube. */
     private inner class Ponte {

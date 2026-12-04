@@ -57,7 +57,7 @@ class PedidoDhizukuActivity : Activity() {
         }
         LendRequestCard.mostrar(this, ai, getString(R.string.emd_pedido_titulo, ai.loadLabel(packageManager).toString()),
             getString(R.string.emd_pedido_texto),
-            listOf(getString(R.string.emp_negar) to { responder(false) }, getString(R.string.emp_permitir) to { permitir(false) },
+            listOf(getString(R.string.emp_negar) to { if (!autorizando) responder(false) }, getString(R.string.emp_permitir) to { permitir(false) },
                 getString(R.string.emd_total) to { permitir(true) }),
             largura = 700, folgaBotao = 24, entreBotoes = 12)
     }
