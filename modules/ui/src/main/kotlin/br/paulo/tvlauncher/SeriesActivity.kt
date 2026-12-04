@@ -177,8 +177,7 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
         // O controle parental pode ter mudado nas Configurações (igual à tela de Filmes): relê as categorias ocultas.
         val lista = catalogo
         if (lista.isNotEmpty()) Fundo.rodar {
-            val oc = VodFiltro.ocultas(lista.map { it.grupo }, PlayerArmazem.gruposEscondidos(this),
-                PlayerArmazem.gruposLiberados(this), PlayerArmazem.parental(this))
+            val oc = PlayerArmazem.gruposOcultos(this, lista.map { it.grupo })
             val pi = IdiomaPlayer.prefs(this)   // trocar o áudio num episódio muda a escolha da série
             val fi = IdadesTmdb.filtro(this, lista.map { it.grupo }, serie = true)
             tela.post {
@@ -241,16 +240,10 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
 
     private fun carregar() {
         Fundo.rodar {
-            // Abre pelo cache na hora; vencido, atualiza em segundo plano para a próxima vez (mesma regra de Filmes).
-            val cache = PlayerCarga.series(this, soCache = true)
-            val s = cache.ifEmpty { PlayerCarga.series(this) }
-            if (cache.isNotEmpty() && PlayerCarga.catalogoVelho(this, series = true))
-                Fundo.rodar("series-atualizar") { runCatching { PlayerCarga.series(this) } }
-            // A outra tela do catálogo (Filmes/Séries) vai para a memória agora: trocar de uma para a outra abre sem espera.
-            Fundo.rodar("catalogo-aquecer") { PlayerCarga.aquecer(applicationContext) }
+            // Pelo cache na hora (vencido: atualiza em segundo plano) e a tela de Filmes vai para a memória junto.
+            val s = PlayerCarga.seriesParaTela(this)
             // Categorias ocultas: a mesma regra do player (adultas, escondidas) + as bloqueadas no controle parental.
-            val oc = VodFiltro.ocultas(s.map { it.grupo }, PlayerArmazem.gruposEscondidos(this),
-                PlayerArmazem.gruposLiberados(this), PlayerArmazem.parental(this))
+            val oc = PlayerArmazem.gruposOcultos(this, s.map { it.grupo })
             val fi = IdadesTmdb.filtro(this, s.map { it.grupo }, serie = true)
             val u = PlayerArmazem.ultimosEpisodios(this)
             val p = PlayerArmazem.posicoes(this)

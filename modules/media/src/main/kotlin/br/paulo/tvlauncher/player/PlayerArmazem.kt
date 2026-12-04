@@ -335,6 +335,14 @@ object PlayerArmazem {
      * grava são as Configurações (processo do launcher) e quem lê é o player (":player").
      */
     fun parental(ctx: Context): ControleParental.Regras = ControleParental.deJson(lerArquivo(ctx, "parental.json"))
+
+    /**
+     * As categorias de [grupos] que somem das telas (refatoração G, 04/12/2026: a mesma conta estava copiada em seis telas):
+     * as escondidas à mão, as adultas não liberadas e as bloqueadas no controle parental (VodFiltro.ocultas). Lê arquivos:
+     * fora da thread da tela. [regras] muda só para quem precisa de outra regra (IdadesTmdb, busca com modo infantil).
+     */
+    fun gruposOcultos(ctx: Context, grupos: Collection<String>, regras: ControleParental.Regras = parental(ctx)): Set<String> =
+        VodFiltro.ocultas(grupos, gruposEscondidos(ctx), gruposLiberados(ctx), regras)
     // Grava o que receber: canal bloqueado pelo id antigo (URL) só sai pela migração (migrarIdsAntigos), que o troca pelo
     // id novo. Filtrar aqui soltava o bloqueio se alguém mexesse nas Configurações antes de o player abrir (revisão 10/11).
     fun definirParental(ctx: Context, r: ControleParental.Regras): Boolean {

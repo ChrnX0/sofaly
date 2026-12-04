@@ -244,6 +244,25 @@ object PlayerCarga {
         return lista
     }
 
+    /**
+     * O catálogo para abrir a tela de Filmes ou Séries (refatoração G, 04/12/2026; a regra estava copiada nas duas telas):
+     * pelo cache na hora; se ele venceu, baixa em segundo plano para a próxima vez (sem trocar a grade na mão de quem já
+     * está navegando). Sem cache nenhum, espera o download. A outra tela do catálogo vai para a memória junto: trocar de
+     * uma para a outra abre sem espera. Fora da thread da tela.
+     */
+    fun filmesParaTela(ctx: Context): List<Filme> = paraTela(ctx, series = false) { filmes(ctx, soCache = it) }
+
+    fun seriesParaTela(ctx: Context): List<Serie> = paraTela(ctx, series = true) { series(ctx, soCache = it) }
+
+    private fun <T> paraTela(ctx: Context, series: Boolean, ler: (soCache: Boolean) -> List<T>): List<T> {
+        val cache = ler(true)
+        val lista = cache.ifEmpty { ler(false) }
+        if (cache.isNotEmpty() && catalogoVelho(ctx, series))
+            br.paulo.tvlauncher.Fundo.rodar(if (series) "series-atualizar" else "filmes-atualizar") { runCatching { ler(false) } }
+        br.paulo.tvlauncher.Fundo.rodar("catalogo-aquecer") { aquecer(ctx.applicationContext) }
+        return lista
+    }
+
     /** Lê os catálogos de filmes e séries para a memória (fora da tela), para a outra tela abrir sem espera. */
     fun aquecer(ctx: Context) {
         runCatching { filmes(ctx, soCache = true) }
