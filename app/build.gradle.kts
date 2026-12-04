@@ -246,7 +246,16 @@ dependencies {
 tasks.withType<Test>().configureEach {
     if (!project.hasProperty("telas")) exclude("br/paulo/tvlauncher/telas/**")
     else {
-        filter { includeTestsMatching("br.paulo.tvlauncher.telas.*") }
+        // 04/12/2026: o passo único passava de 28 min no CI. -PtelasSo=A,B roda só essas classes e -PtelasSem=A,B tira
+        // essas (nomes simples, dentro de telas/); sem nenhum dos dois roda tudo, como sempre. O telas.yml usa os dois
+        // para dividir o app em dois jobs.
+        val telasSo = project.findProperty("telasSo")?.toString()?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
+        val telasSem = project.findProperty("telasSem")?.toString()?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
+        filter {
+            if (telasSo.isEmpty()) includeTestsMatching("br.paulo.tvlauncher.telas.*")
+            else telasSo.forEach { includeTestsMatching("br.paulo.tvlauncher.telas.$it") }
+            telasSem.forEach { excludeTestsMatching("br.paulo.tvlauncher.telas.$it") }
+        }
         // 25/11/2026: com -PtelasTodas o TodoBotaoFazAlgoTest abre as 79 telas na mesma JVM e o padrão de 512 MB acabava;
         // o executor morria com "exit value 1" sem relatório. Com 3 GB passa (127 testes); o ubuntu-latest tem 16 GB.
         maxHeapSize = "3g"

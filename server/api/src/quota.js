@@ -7,7 +7,7 @@
 //     pelo mesmo IP (CGNAT das operadoras). TV antiga, sem assinatura, conta só aqui, com o mesmo teto.
 // Só gasta o que custa: no clima e nos podcasts, só o pedido que passou do cache e vai ao fornecedor.
 // Contadores num Durable Object por chave (quotaStore.js, SQLite), um dia UTC por linha; somem depois de 2 dias.
-import { verifySignature } from './rules.js';
+import { verifySignature, LIMITS } from './rules.js';
 import { homeNet } from './community.js';
 
 // Teto por dia, por aparelho. A rede (IP) ganha [NET_FACTOR] vezes isso.
@@ -78,4 +78,26 @@ export function quotaFor(env, id, ip, now = () => Date.now()) {
     }
     return true;
   };
+}
+
+// Leituras que entregam dado do dono e por isso também valem uma vez só (revisão de segurança 04/12/2026: quem gravou um
+// GET /v1/inbox/pending assinado lia a caixa de novo durante 5 min). Um segundo pedido no MESMO segundo (assinatura
+// igual) volta 409; a TV e o celular tratam qualquer resposta que não seja 200 como "não falou com o servidor" e
+// tentam de novo no próximo gatilho, e já ignoram envelope repetido (vistos), então o cliente antigo segue funcionando.
+export const READS_ONCE = new Set(['/v1/inbox/pending']);
+
+/**
+ * Pedido assinado repetido (replay): true = é a primeira vez e pode seguir; false = a mesma assinatura já foi usada dentro da
+ * janela de relógio. Sem o binding QUOTA (testes, preview) ou com o Durable Object fora do ar, deixa passar: disponibilidade
+ * antes de proteção extra (a janela e a assinatura continuam valendo). Vale para método que muda algo e, entre as leituras,
+ * só para as de READS_ONCE; o resto de GET fica livre, e a TV reconecta o WebSocket no mesmo segundo.
+ */
+export async function firstUse(env, who, signature, method, nowSec, path = '') {
+  if (!env.QUOTA || !signature || (method === 'GET' && !READS_ONCE.has(path))) return true;
+  try {
+    const stub = env.QUOTA.get(env.QUOTA.idFromName(`sig:${who}`));
+    const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(signature));
+    const h = [...new Uint8Array(d)].slice(0, 16).map((b) => b.toString(16).padStart(2, '0')).join('');
+    return await stub.once(h, nowSec + 2 * LIMITS.clockSkewSec + 60, nowSec);
+  } catch { return true; }
 }
