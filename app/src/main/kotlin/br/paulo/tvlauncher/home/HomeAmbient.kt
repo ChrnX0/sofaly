@@ -156,7 +156,7 @@ const val EXTRA_DESCANSAR = TvScreens.MAIN_EXTRA_REST
 
 /**
  * Descansa a tela agora: o protetor de tela do sistema (o nosso ProtetorTela, que mostra o que o Ouvir toca) pelo shell
- * próprio ([br.paulo.tvlauncher.TvShell]), ou a home que escurece (o padrão). Escurece sem apagar: apagar a tela
+ * próprio ([br.paulo.tvlauncher.TvShell]), ou a home que escurece com a ilha (o padrão, e a reserva sem shell). Escurece sem apagar: apagar a tela
  * (SCREEN_OFF) pararia o som. Quem chama: Voltar duas vezes na HOME e "Descansar a tela" do ruído para dormir (01/12/2026).
  */
 internal fun MainActivity.descansarAgora() {
@@ -168,8 +168,11 @@ internal fun MainActivity.descansarAgora() {
         // `service call dreams 1` = IDreamManager.dream(), como no painel rápido. O `cmd dreams start-dreaming` exige root:
         // com o shell próprio ligado ele devolvia o erro (não null), e Voltar duas vezes não fazia nada (caça 01/12).
         val r = br.paulo.tvlauncher.TvShell.run(this, "service call dreams 1", 5_000)
-        // Sem shell não há como chamar o descanso de tela do Android daqui: o modo ambiente da cruz, que era a reserva,
-        // saiu com a espec do descanso (Paulo, 03/12/2026). O descanso do próprio Android segue o tempo dele.
-        if (!br.paulo.tvlauncher.PainelRapidoActivity.chamadaRespondeu(r)) android.util.Log.i("TvLauncher", "descansar: sem shell, o descanso de tela segue o tempo do Android")
+        // Sem shell não há como chamar o descanso de tela do Android daqui. É um pedido explícito: entra o descanso novo
+        // (a home que escurece com a ilha, espec do Paulo de 03/12/2026), o mesmo do tempo 1. Era o modo ambiente da cruz.
+        // Vindo de outra tela (o Rádio), a HOME só fica "na frente" depois do onResume: espera um pouco.
+        if (!br.paulo.tvlauncher.PainelRapidoActivity.chamadaRespondeu(r)) ui.postDelayed({
+            if (!isDestroyed) dimmer.descansarAgora(forcar = true)
+        }, 600)
     }
 }

@@ -67,7 +67,11 @@ class HomeDimmer(
     private var engolir = -1
     private val passo = (2 * a.resources.displayMetrics.density).toInt().coerceAtLeast(1)
     private val tique = object : Runnable {
-        override fun run() { conferir(); ui.postDelayed(this, HomeDimRule.TICK_MS) }
+        override fun run() {
+            // No modo "Descanso de tela" só um descanso pedido roda o tique; acordado, ele para (o Android cuida do resto).
+            if (!on(a) && !pedido) { acordar(animar = true); return }
+            conferir(); ui.postDelayed(this, HomeDimRule.TICK_MS)
+        }
     }
 
     val ativo get() = veu != null
@@ -102,12 +106,15 @@ class HomeDimmer(
      * O descanso foi pedido (Voltar duas vezes na HOME sem shell, "Descansar a tela" do ruído para dormir): escurece já,
      * e o som tocando não o desfaz (o ruído toca a noite toda). A 1ª tecla acorda e volta ao normal. false = não deu
      * (modo desligado ou a home não está montada).
+     * [forcar] = pedido explícito mesmo no modo "Descanso de tela" (sem shell não há como chamar o do Android): o mesmo
+     * descanso do tempo 1, com a ilha, e o tique só enquanto ele durar (coordenador, 04/12/2026).
      */
-    fun descansarAgora(): Boolean {
-        if (!on(a)) return false
+    fun descansarAgora(forcar: Boolean = false): Boolean {
+        if (!on(a) && !forcar) return false
         pedido = true
         ultimaTecla = SystemClock.elapsedRealtime() - inicioMs()
         conferir()
+        if (!on(a) && ativo) { ui.removeCallbacks(tique); ui.postDelayed(tique, HomeDimRule.TICK_MS) }
         return ativo
     }
     private var pedido = false
