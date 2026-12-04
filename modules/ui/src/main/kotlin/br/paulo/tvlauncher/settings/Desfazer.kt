@@ -202,11 +202,28 @@ class VigiaDesfazer private constructor(
             fotos[nome] = agora
         }
         var ultimo: Passo? = null
+        // "Configurações › Tema" em vez de só "Configurações" (Revisão, 04/12/2026: "Mudanças recentes" dizia só a tela e a
+        // categoria, sem qual ajuste mudou). O nome é o da linha com o foco, que é a que a pessoa acabou de apertar.
+        val qual = nomeDaLinha(activity.currentFocus)?.takeIf { it != rotulo }
+        val nome = if (qual == null) rotulo else "$rotulo › $qual"
         mudancas.groupBy { DesfazerRegras.categoria(it.prefs, it.chave)!! }
             .filterKeys { categorias == null || it in categorias }
-            .forEach { (cat, ms) -> Desfazer.registrar(ctx, cat, rotulo, ms)?.let { ultimo = it } }
+            .forEach { (cat, ms) -> Desfazer.registrar(ctx, cat, nome, ms)?.let { ultimo = it } }
         if (mostrarBarra) ultimo?.let { BarraDesfazer.mostrar(activity, it, aoDesfazer) }
     }
+}
+
+/** O primeiro texto de uma linha (o título dela), sem quebras; null sem texto. */
+fun nomeDaLinha(v: View?): String? {
+    when (v) {
+        null -> return null
+        is android.widget.TextView -> return v.text?.toString()?.replace(Regex("\\s+"), " ")?.trim()?.takeIf { it.isNotEmpty() }?.take(60)
+        is ViewGroup -> for (i in 0 until v.childCount) {
+            val f = v.getChildAt(i)
+            if (f.visibility == View.VISIBLE) nomeDaLinha(f)?.let { return it }
+        }
+    }
+    return null
 }
 
 /**
@@ -313,8 +330,10 @@ object TelaMudancas {
             }
             coluna.addView(linha, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = Estilo.dp(activity, 6) })
         }
-        if (passos.isNotEmpty()) caixa.setView(android.widget.ScrollView(activity).apply { addView(coluna) })
+        // A rolagem não pega o foco: ele começa na mudança mais nova (Revisão, 04/12/2026: caía num item sem nome).
+        if (passos.isNotEmpty()) caixa.setView(android.widget.ScrollView(activity).apply { isFocusable = false; addView(coluna) })
         janela = caixa.setNegativeButton(activity.getString(R.string.cl_cancelar), null).create()
+        coluna.getChildAt(0)?.let { primeira -> janela.setOnShowListener { primeira.requestFocus() } }
         janela.show()
     }
 }
