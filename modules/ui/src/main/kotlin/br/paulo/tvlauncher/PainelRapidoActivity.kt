@@ -412,7 +412,7 @@ class PainelRapidoActivity : Activity() {
     private fun mostrarClima() {
         val c = br.paulo.tvlauncher.weather.SavedWeather.now(this)
         val codigo = c?.codigo ?: -1
-        if (c == null || codigo < 0 || System.currentTimeMillis() - c.em > 3 * 3600_000L) {
+        if (c == null || codigo < 0 || ClockAge.of(c.em) > 3 * 3600_000L) {
             sepClima.visibility = View.GONE; imgClima.visibility = View.GONE; txtClima.visibility = View.GONE; return
         }
         val chovendo = c.chovendo

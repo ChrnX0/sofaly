@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.net.wifi.WifiManager
 import android.util.Log
@@ -171,8 +172,8 @@ object AnuncioUpnp {
                         }
                     } catch (_: java.net.SocketTimeoutException) {}
                 }
-                if (System.currentTimeMillis() - ultimo >= REANUNCIO_MS) { mandar(anuncios(true), grupo, Ssdp.PORTA); ultimo = System.currentTimeMillis() }
-                if (System.currentTimeMillis() - conferiuIp >= CONFERE_IP_MS) {
+                if (ClockAge.of(ultimo) >= REANUNCIO_MS) { mandar(anuncios(true), grupo, Ssdp.PORTA); ultimo = System.currentTimeMillis() }
+                if (ClockAge.of(conferiuIp) >= CONFERE_IP_MS) {
                     conferiuIp = System.currentTimeMillis()
                     // O roteador deu outro IP à TV (ou a rede caiu): o endereço anunciado deixou de valer.
                     if (HomeLan.ips().minOrNull() != ip) { trocouIp = true; break }

@@ -25,7 +25,7 @@ internal fun ConfigLauncherActivity.abaFamilia(c: LinearLayout) {
     abaParental(c)
     // Agenda da família (degrau 2, AgendaPerfisTv): o perfil troca sozinho no horário. Atrás do PIN dos pais.
     c.addView(linha(getString(R.string.agf_titulo), getString(R.string.agf_cfg_det, AgendaPerfisTv.lista(this).size), seta = true) {
-        pedirPinParental {
+        pedirPinParental(getString(R.string.cl_pin_painel)) {
             reconstruirAoVoltar = true
             startActivity(Intent(this, AgendaFamiliaActivity::class.java))
         }
@@ -35,7 +35,7 @@ internal fun ConfigLauncherActivity.abaFamilia(c: LinearLayout) {
     c.addView(linha(getString(R.string.famc_titulo), getString(if (FamiliaConectada.ligado(this)) R.string.famc_ligado else R.string.famc_det), seta = true) {
         // Plano (17/11/2026): o link de fora de casa é Pro; quem já ligou antes ainda entra para DESLIGAR.
         if (!FamiliaConectada.ligado(this) && !PlanosTv.pedir(this, Planos.Recurso.FAMILIA_LINK)) return@linha
-        pedirPinParental {
+        pedirPinParental(getString(R.string.cl_pin_painel)) {
             reconstruirAoVoltar = true
             startActivity(TvScreens.intent(this, TvScreens.CONNECTED_FAMILY))
         }
@@ -43,7 +43,7 @@ internal fun ConfigLauncherActivity.abaFamilia(c: LinearLayout) {
     // Outras casas (26/11/2026, CasasActivity): ligar a TV de um parente por código de 8 letras para Assistir junto, sem
     // Tailscale. Atrás do PIN dos pais (uma casa ligada pode mandar convites para esta TV).
     c.addView(linha(getString(R.string.casas_menu), getString(R.string.casas_menu_det), seta = true) {
-        pedirPinParental {
+        pedirPinParental(getString(R.string.cl_pin_painel)) {
             reconstruirAoVoltar = true
             startActivity(Intent(this, CasasActivity::class.java))
         }

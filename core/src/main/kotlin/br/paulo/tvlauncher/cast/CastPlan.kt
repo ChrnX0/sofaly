@@ -39,6 +39,10 @@ object CastPlan {
         return Result.Ok(CastSession.Job(addr, contentTypeFor(ext, live, audio, codec), live, title, imageUrl, startSeconds))
     }
 
+    /** Arquivo desta TV com este nome toca no receptor padrão? (decide pelo nome, antes de publicar o arquivo na rede da casa.) */
+    fun localFileOk(name: String): Boolean =
+        of("http://cast.exemplo/" + CastShare.safeName(name), live = false) is Result.Ok
+
     /** Extensão do caminho (sem consulta nem fragmento), em minúsculas; null se não tem (ex.: http://servidor:80/usuario/senha/123). */
     fun extensionOf(url: String): String? {
         val path = url.trim().substringBefore('#').substringBefore('?').substringAfter("://").substringAfter('/', "")

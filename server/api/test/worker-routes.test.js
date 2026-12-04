@@ -167,3 +167,33 @@ test('GET /v1/inbox/pending?limit=N pagina (teto 50) e devolve more; sem limit �
   assert.deepEqual(await velho.json(), { envelopes: [] });
   assert.deepEqual(env.registro.paginas, [25, 50, 0]);
 });
+
+test('toda resposta da API leva os cabeçalhos de segurança, e CORS não é aberto', async () => {
+  const env = ambiente(); const tv = await aparelho();
+  const rotas = [
+    await worker.fetch(new Request('https://api.sofaly.tv/v1/health', { headers: { origin: 'https://evil.example' } }), env, {}),
+    await worker.fetch(new Request('https://api.sofaly.tv/v1/plugins/recommended'), env, {}),
+    await worker.fetch(new Request('https://api.sofaly.tv/v1/nao-existe'), env, {}),   // 401: sem assinatura
+    await tv.pedir(env, 'GET', '/v1/inbox/pending'),
+    await worker.fetch(new Request('https://api.sofaly.tv/v1/health', { method: 'OPTIONS', headers: { origin: 'https://evil.example', 'access-control-request-method': 'GET' } }), env, {}),
+  ];
+  for (const r of rotas) {
+    assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
+    assert.match(r.headers.get('strict-transport-security'), /^max-age=\d{7,}$/);
+    assert.ok(!/includeSubDomains/i.test(r.headers.get('strict-transport-security')));
+    assert.equal(r.headers.get('content-security-policy'), "default-src 'none'; frame-ancestors 'none'");
+    assert.equal(r.headers.get('x-frame-options'), 'DENY');
+    assert.equal(r.headers.get('referrer-policy'), 'no-referrer');
+    assert.equal(r.headers.get('access-control-allow-origin'), null);   // ninguém de fora lê a API pelo navegador
+  }
+  assert.equal(rotas[1].headers.get('cache-control'), 'public, max-age=3600');   // o que a rota pôs continua
+});
+
+test('withSecurityHeaders deixa passar a troca de protocolo do WebSocket e não sobrescreve cabeçalho da rota', async () => {
+  const { withSecurityHeaders } = await import('../src/securityHeaders.js');
+  const ws = { status: 101, webSocket: {}, headers: new Headers() };
+  assert.equal(withSecurityHeaders(ws), ws);
+  const r = withSecurityHeaders(new Response('x', { headers: { 'x-frame-options': 'SAMEORIGIN' } }));
+  assert.equal(r.headers.get('x-frame-options'), 'SAMEORIGIN');
+  assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
+});

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Fundo
@@ -46,7 +47,7 @@ object SofyShareTv {
     fun confirm(ctx: Context, nonce: String): Pair<Int, JSONObject> {
         if (!EntreTvs.ligado(ctx.applicationContext)) return 403 to JSONObject().put("erro", "desligado")
         val at = synchronized(sent) { sent[nonce] }
-        return if (at != null && System.currentTimeMillis() - at < NONCE_MS) 200 to JSONObject().put("ok", true)
+        return if (at != null && ClockAge.of(at) < NONCE_MS) 200 to JSONObject().put("ok", true)
         else 404 to JSONObject().put("ok", false)
     }
 

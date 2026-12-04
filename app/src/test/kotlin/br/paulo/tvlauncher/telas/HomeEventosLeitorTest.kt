@@ -272,7 +272,12 @@ class HomeEventosLeitorTest {
         var reescritas = 0
         while (tentativas < 3 && reescritas < 12 && maxScroll == 0) {
             tentativas++
-            desc.text = forcado
+            // Pela API do produto (StripLayer.aviso): ela marca o texto como aviso e o redesenho da barra não o troca
+            // enquanto durar (mostrar() sai cedo com avisoAte no futuro). Escrever direto em desc.text deixava o app
+            // reescrever a descrição a cada redesenho (tique, mudança de tamanho, dado novo) e o teste brigava com ele:
+            // 12 reescritas seguidas, texto nunca igual, rolagem nunca provada (instável na CI em 04/12/2026, #1315,
+            // #1343, #1360, #1386). O aviso dura mais que a fase inteira.
+            strip.aviso(forcado, 10 * 60_000L)
             passar(200)   // mede e desenha o texto novo
             sobra = metodo("sobraDoTexto").invoke(strip) as Int
             condicoes = "escala=${android.animation.ValueAnimator.getDurationScale()} nivel=${strip.nivel} sobra=${sobra}px " +
@@ -287,6 +292,9 @@ class HomeEventosLeitorTest {
         // falha. Um agendamento perdido é defeito do produto (StripLayer), não do teste.
         passar(maxOf(0L, 12_000 - (SystemClock.uptimeMillis() - t0 - ini)))
         desc.setOnScrollChangeListener(null)
+        // Fim do aviso de teste: a barra volta a escrever o estado de verdade (as fases seguintes dependem da descrição real).
+        campo("avisoAte").setLong(strip, 0L)
+        @Suppress("UNCHECKED_CAST") (campo("ultimo").get(strip) as? (() -> Unit))?.invoke()
         fases += Fase("texto andando (forçado, $tentativas tentativa(s), via temporizador=$viaTemporizador) $condicoes $diag animou=$animou scrollX max=$maxScroll", ini, SystemClock.uptimeMillis() - t0, "rolagem")
         val rolouDeVerdade = animou && maxScroll > 0
 

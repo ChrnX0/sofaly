@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvShell
 import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
@@ -183,7 +184,7 @@ object AppProfileTv {
         val at = dev.getLong("prehome_at", 0L)
         if (at == 0L) return
         dev.edit().remove("prehome_at").apply()
-        if (System.currentTimeMillis() - at > 3 * 3_600_000L) return
+        if (ClockAge.of(at) > 3 * 3_600_000L) return
         SofyLearnTv.record(app, SofyScore.Action.PREHOME, if (cold) SofyScore.Outcome.MISS else SofyScore.Outcome.HIT)
     }
 

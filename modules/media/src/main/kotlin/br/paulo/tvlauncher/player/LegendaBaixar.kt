@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.Http
 import android.content.Context
 import br.paulo.tvlauncher.Prefs
@@ -236,7 +237,7 @@ object LegendaBaixar {
      * travaria por 7 dias justamente os filmes que já tinham sido tentados.
      */
     fun tentouAuto(ctx: Context, chaveVideo: String): Boolean =
-        System.currentTimeMillis() - ctx.getSharedPreferences(Prefs.PLAYER, Context.MODE_PRIVATE).getLong("legauto2:$chaveVideo", 0) < 7L * 24 * 3_600_000
+        ClockAge.of(ctx.getSharedPreferences(Prefs.PLAYER, Context.MODE_PRIVATE).getLong("legauto2:$chaveVideo", 0)) < 7L * 24 * 3_600_000
 
     /**
      * Ideia 89: busca (pelo hash do arquivo, se der, e pelo nome) e baixa a melhor legenda no idioma da TV. Gasta um
