@@ -136,7 +136,10 @@ class AlarmSnoozeTest {
     }
 
     @Test fun sonecaAntigaDeQuemAtualizouContinua() {
-        val a = Despertador.salvar(ctx, Despertador.Alarme(0, 7, 0, 0b1111111, "A", true))
+        // O alarme fica 12 h longe de agora: com hora fixa (07:00) o teste falhava toda manhã entre 06:55 e 07:00 do relógio
+        // do CI, porque o próximo toque do alarme chegava antes da soneca de 5 min (a main ficou vermelha em 04/12/2026).
+        val hora = (java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY) + 12) % 24
+        val a = Despertador.salvar(ctx, Despertador.Alarme(0, hora, 0, 0b1111111, "A", true))
         val em = System.currentTimeMillis() + 5 * 60_000L
         ctx.getSharedPreferences(Despertador.PREFS, android.content.Context.MODE_PRIVATE).edit()
             .putLong("soneca_em", em).putInt("soneca_id", a.id).commit()
