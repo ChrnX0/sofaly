@@ -32,4 +32,23 @@ class BackupAcessoTest {
         BackupCompleto.mesclarAcesso(backup, JSONObject(), chaves)
         assertEquals("do backup", backup.getJSONObject("pin_resumo").getString("v"))
     }
+
+    private fun n(v: Int) = JSONObject().put("t", "i").put("v", v)
+
+    @Test fun consentimentoDeAjudarOutrasCasasNaoViajaNoBackup() {
+        val k = BackupCompleto.CONSENTIMENTOS_DA_TV.toList()
+        assertEquals(setOf("sofy_community_share", "sofy_fleet_consent"), BackupCompleto.CONSENTIMENTOS_DA_TV)
+        val backup = JSONObject().put(k[0], n(2)).put(k[1], n(2)).put("outra", n(1))
+        BackupCompleto.manterConsentimentosDaTv(backup, JSONObject())   // TV zerada: fica desligado
+        assertFalse(backup.has(k[0])); assertFalse(backup.has(k[1]))
+        assertTrue(backup.has("outra"))
+    }
+
+    @Test fun naMesmaTvOConsentimentoDeHojeFica() {
+        val k = BackupCompleto.CONSENTIMENTOS_DA_TV.toList()
+        val backup = JSONObject().put(k[0], n(2))
+        BackupCompleto.manterConsentimentosDaTv(backup, JSONObject().put(k[1], n(2)))
+        assertFalse(backup.has(k[0]))   // o do backup não entra
+        assertEquals(2, backup.getJSONObject(k[1]).getInt("v"))   // o de hoje fica
+    }
 }

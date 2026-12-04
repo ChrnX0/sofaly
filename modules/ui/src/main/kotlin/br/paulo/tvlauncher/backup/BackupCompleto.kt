@@ -267,6 +267,8 @@ object BackupCompleto {
             prefs.put(nome, p)
         }
         if (outraTv) tirarIdentidadeDaTv(prefs)
+        // O "Sim" de "Ajudar outras casas" é de quem está na frente desta TV: nunca vai no arquivo (04/12/2026).
+        prefs.optJSONObject("extras")?.let { e -> CONSENTIMENTOS_DA_TV.forEach { e.remove(it) } }
         val segredos = JSONObject()
         val ilegiveis = mutableListOf<String>()
         // Existe e não abriu (Keystore fora) é diferente de não existir: antes os dois viravam "nada", e restaurar a cópia
@@ -376,6 +378,7 @@ object BackupCompleto {
         // chave trocada por ter vazado (ou apagava a atual, se o backup era de antes dela). Só adota a do backup sem chave aqui.
         if (RecuperacaoTv.publica(app) != null) extras.remove(RecuperacaoTv.PREFS)
         manterAcessoDaTv(app, extras)
+        extras.optJSONObject("extras")?.let { manterConsentimentosDaTv(it, BackupConfig.exportarArquivo(app.getSharedPreferences("extras", Context.MODE_PRIVATE))) }
         manterChavesIlegiveis(extras, ilegiveis) { BackupConfig.exportarArquivo(app.getSharedPreferences(it, Context.MODE_PRIVATE)) }
 
         // Retrato: as preferências (com as chaves do Keystore, que nesta mesma instalação continuam valendo) e os arquivos.
@@ -533,6 +536,18 @@ object BackupCompleto {
     val ACESSO_DA_TV = mapOf(
         "painel_seguro" to setOf("pin_resumo", "pin_sal", "pin_iteracoes", "fam_resumo", "fam_sal", "fam_iteracoes", "chaves_acesso"),
         "mcp_seguro" to setOf("estado"))
+
+    /**
+     * O "Sim" de "Ajudar outras casas" (fichas e rede de Sofys; ficam nas prefs "extras") é de quem mora com ESTA TV, como
+     * Trakt/Simkl e Cuidar de longe: o backup não leva (a Play e a política dizem "só depois do Sim na TV"). Restaurar numa TV
+     * zerada, ou trazer de outra TV, deixa desligado e a TV pergunta; na mesma TV, o que ela tem hoje fica.
+     */
+    val CONSENTIMENTOS_DA_TV = setOf(br.paulo.tvlauncher.observer.SofyCommunityTv.KEY_SHARE, br.paulo.tvlauncher.observer.SofyCommunityTv.KEY_FLEET)
+
+    /** Puro (BackupAcessoTest): [doBackup] (prefs "extras" do arquivo) perde os consentimentos e ganha os de [hoje], se houver. */
+    fun manterConsentimentosDaTv(doBackup: JSONObject, hoje: JSONObject) {
+        for (k in CONSENTIMENTOS_DA_TV) { doBackup.remove(k); hoje.optJSONObject(k)?.let { doBackup.put(k, it) } }
+    }
 
     internal fun manterAcessoDaTv(app: Context, extras: JSONObject) {
         for ((nome, chaves) in ACESSO_DA_TV) {
