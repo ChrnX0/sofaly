@@ -237,7 +237,7 @@ def page_home(L):
 
     # Hero: real captures of the app (CI "telas" artifact, make_images.py), one per menu key; base.html's own script
     # fades them (shotsEl). Replaced the HTML replica of the old showcase on 03/12/2026.
-    shots = "".join(f'<img class="shot{" on" if n == 0 else ""}" data-k="{k}" alt="" loading="{"eager" if n == 0 else "lazy"}" '
+    shots = "".join(f'<img class="shot{" on" if n == 0 else ""}" data-k="{k}" alt="" loading="{"eager" if n == 0 else "lazy"}"{' fetchpriority="high"' if n == 0 else ''} '
                     f'width="1280" height="720" src="{pre}assets/home/hero-{sl}-{k}.webp">' for n, (k, _, _) in enumerate(SHOWL))
     s = re.sub(r'<img class="shot"[^>]*>', "", s)
     assert s.count('<div class="screen" id="screen">\n') == 1
