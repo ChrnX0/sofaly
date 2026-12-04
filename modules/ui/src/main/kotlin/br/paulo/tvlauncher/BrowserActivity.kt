@@ -31,6 +31,7 @@ import br.paulo.tvlauncher.web.BrowserFavorites
 import br.paulo.tvlauncher.web.BrowserHistory
 import br.paulo.tvlauncher.web.BrowserSuggest
 import br.paulo.tvlauncher.web.BrowserZoom
+import br.paulo.tvlauncher.web.BrowserStore
 import br.paulo.tvlauncher.web.BrowserKids
 import br.paulo.tvlauncher.web.BrowserShare
 import br.paulo.tvlauncher.web.BrowserTabs
@@ -214,7 +215,7 @@ class BrowserActivity : Activity() {
     private fun ajustarPara(url: String) {
         val ua = BrowserRules.userAgentFor(url) ?: uaPadrao
         if (web.settings.userAgentString != ua) web.settings.userAgentString = ua
-        web.settings.textZoom = zoomDe(url)
+        web.settings.textZoom = guardado.zoomFor(url)
     }
 
     /** Quedas recentes do renderizador (BrowserCrash): a mesma página caindo sem parar não entra em laço de recarga. */
@@ -617,12 +618,6 @@ class BrowserActivity : Activity() {
 
     // ---------------------------------------------------------------- tamanho da letra
 
-    // De cada perfil (mesma chave dos favoritos); um valor por site (BrowserZoom).
-    private fun prefsZoom() = getSharedPreferences("browser_zoom", MODE_PRIVATE)
-    private fun chaveZoom() = "zoom:" + chaveDados()
-    private fun zoomSalvo(): Map<String, Int> = BrowserZoom.parse(prefsZoom().getString(chaveZoom(), ""))
-    private fun zoomDe(url: String): Int = BrowserZoom.para(zoomSalvo(), url)
-
     /** "A−  Tamanho da letra 125%  A+": muda a página aberta na hora e o site lembra a escolha (só http/https). */
     private fun linhaTamanhoDaLetra(): View {
         val url = web.url.orEmpty()
@@ -632,7 +627,7 @@ class BrowserActivity : Activity() {
         fun mostrar() { rotulo.text = getString(R.string.browser_text_size, web.settings.textZoom) }
         fun mudar(maior: Boolean) {
             val novo = BrowserZoom.passo(web.settings.textZoom, maior)
-            prefsZoom().edit().putString(chaveZoom(), BrowserZoom.toJson(BrowserZoom.guardar(zoomSalvo(), url, novo))).apply()
+            guardado.saveZoom(url, novo)
             web.settings.textZoom = novo
             mostrar()
         }
@@ -645,15 +640,10 @@ class BrowserActivity : Activity() {
 
     // ---------------------------------------------------------------- favoritos
 
-    // De cada perfil (Perfil.chaveDados: "" = compartilhado), como os favoritos de TV e filmes.
-    private fun prefsFav() = getSharedPreferences("browser_favs", MODE_PRIVATE)
-    private fun chaveFav() = "favs:" + chaveDados()
-    private fun favoritos(): List<BrowserFavorites.Fav> = BrowserFavorites.parse(prefsFav().getString(chaveFav(), ""))
-    private fun guardarFavoritos(l: List<BrowserFavorites.Fav>) { prefsFav().edit().putString(chaveFav(), BrowserFavorites.toJson(l)).apply() }
-
-    // Histórico do perfil (BrowserHistory): mesma chave de perfil dos favoritos, outro arquivo de preferências.
-    private fun prefsHist() = getSharedPreferences("browser_hist", MODE_PRIVATE)
-    private fun chaveHist() = "hist:" + chaveDados()
+    // Letra por site, favoritos e histórico do perfil (Perfil.chaveDados: "" = compartilhado), como os favoritos de TV e filmes.
+    private val guardado = BrowserStore(this) { chaveDados() }
+    private fun favoritos(): List<BrowserFavorites.Fav> = guardado.favorites()
+    private fun guardarFavoritos(l: List<BrowserFavorites.Fav>) = guardado.saveFavorites(l)
 
     /**
      * A chave do perfil ativo (Perfil.chaveDados lê um arquivo): lida no fundo ao abrir e a cada volta à tela, em vez de a
@@ -662,12 +652,8 @@ class BrowserActivity : Activity() {
     @Volatile private var chaveDadosLida: String? = null
     private fun chaveDados(): String = chaveDadosLida ?: Perfil.chaveDados(this).also { chaveDadosLida = it }
     private fun lerChaveDados() { Fundo.rodar("navegador-perfil") { chaveDadosLida = Perfil.chaveDados(this) } }
-    private fun historico(): List<BrowserHistory.Item> = BrowserHistory.parse(prefsHist().getString(chaveHist(), ""))
-    private fun guardarNoHistorico(url: String, titulo: String) {
-        if (url == "about:blank") return
-        val nova = BrowserHistory.add(historico(), url, titulo)
-        prefsHist().edit().putString(chaveHist(), BrowserHistory.toJson(nova)).apply()
-    }
+    private fun historico(): List<BrowserHistory.Item> = guardado.history()
+    private fun guardarNoHistorico(url: String, titulo: String) = guardado.addToHistory(url, titulo)
 
     private fun abrirHistorico() {
         val coluna = LinearLayout(this).apply {
@@ -680,7 +666,7 @@ class BrowserActivity : Activity() {
             coluna.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.browser_history_empty)))
         } else {
             coluna.addView(Estilo.botao(this, getString(R.string.browser_history_clear)).apply {
-                setOnClickListener { prefsHist().edit().remove(chaveHist()).apply(); janela?.dismiss() }
+                setOnClickListener { guardado.clearHistory(); janela?.dismiss() }
             }, LinearLayout.LayoutParams(-1, -2))
             lista.forEach { h ->
                 coluna.addView(Estilo.botao(this, h.title, false).apply {
